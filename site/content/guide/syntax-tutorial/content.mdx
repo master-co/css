@@ -122,6 +122,24 @@ Build a small surface by giving each decision its own class:
 
 Here `b(1)` sets the border width, `b-solid` its style, and `b-line-divider` its color. Change one without restating the others. The padding, corner radius and text treatment stay independent too. This makes a later variation small: a wider layout can change padding while keeping the same surface and text.
 
+### Style a link underline \{#link-underline\}
+
+To draw a blue underline under the usual dark or light text, set the text color and its decoration separately. This link uses the same underline in its resting and hover states.
+
+<DocumentExample>
+
+```html
+<a href="/guide/colors" class="fg-text-strong underline (text-decoration-color:var(--color-blue-60)) (text-decoration-thickness:2px) (text-underline-offset:.2em)">
+  Color guide
+</a>
+```
+
+<Class2CSS classes={['fg-text-strong', 'underline', '(text-decoration-color:var(--color-blue-60))', '(text-decoration-thickness:2px)', '(text-underline-offset:.2em)']} />
+
+</DocumentExample>
+
+`fg-text-strong` sets `color`, which paints the letters. `underline` sets `text-decoration-line: underline`. The three native declarations give the line its blue color, a thickness of 2px and an offset of 0.2em. At a 20px font size that offset is 4px. Remove the decoration-color class and the line follows the text color by default.
+
 ### Class order does not set priority \{#cascade\}
 
 If you write `p-md p(12)`, the direct value wins over the token for this property. Reversing the HTML class order produces the same CSS:

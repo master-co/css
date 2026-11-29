@@ -86,6 +86,22 @@ Publish when ready.</textarea>
 
 让基础样式独立于新选择器。不要让必要控件或内容依赖增强功能。选择器拼写和组合方式请参阅[选择器](/reference/rules/selectors)。
 
+### 关闭图片的原生拖动 \{#native-image-drag\}
+
+试着用鼠标从一张没有链接的图片中央拖动，浏览器通常会开始拖动图片。给图片添加 HTML 属性 `draggable="false"` 即可关闭这个行为。该属性需要指定值，只写 `draggable` 并不表示 false。
+
+图片链接有两个可能的拖动源。即使图片已禁止拖动，外层链接仍可开始拖动网址。示例同时关闭两者，从图片上拖动时都不会启动，点击仍能打开链接。
+
+```html
+<a href="/guide" draggable="false">
+  <img src="/favicon.svg" alt="Master CSS guide" width="48" height="48" draggable="false">
+</a>
+```
+
+CSS 的 `cursor: grab` 会改变指针外观，适合用在确实支持拖动的地方。要控制浏览器内置的图片或链接拖动行为，请使用 [HTML draggable 属性](https://html.spec.whatwg.org/multipage/dnd.html#the-draggable-attribute)。
+
+在可以滚动的页面上，从图片开始向上滑动。使用默认的 [`touch-action: auto`](https://www.w3.org/TR/pointerevents3/#the-touch-action-css-property) 时，即使设置 `draggable="false"`，浏览器仍可滚动页面并处理缩放手势。
+
 ## 将第三方 CSS 纳入层叠 \{#third-party-styles\}
 
 如果普通工具类应覆盖库的普通样式，请将其 CSS 导入较早的 `defaults` 层。在 Master 集成处理的应用 CSS 入口中，于这些导入之前声明层叠层顺序。

@@ -52,6 +52,22 @@ The same approach applies to selector-based enhancements. Here, [`:has(:checked)
 
 Keep the base styling independent of the new selector. Do not make essential controls or content depend on the enhancement. For selector spelling and composition, see [Selectors](/reference/rules/selectors).
 
+### Stop native image dragging \{#native-image-drag\}
+
+Try dragging a standalone image by its center with a mouse. The browser normally starts dragging the image. Add the HTML attribute `draggable="false"` to the image to turn that behavior off. The attribute takes a value; a bare `draggable` attribute does not express false.
+
+A linked image has two possible drag sources. Disabling dragging on the image still lets its enclosing link start a URL drag. In this example both elements opt out, so dragging over the image starts neither drag, and clicking still follows the link.
+
+```html
+<a href="/guide" draggable="false">
+  <img src="/favicon.svg" alt="Master CSS guide" width="48" height="48" draggable="false">
+</a>
+```
+
+A CSS `cursor: grab` changes the pointer shape. Use it when an actual drag action is available. For the browser’s built-in image or link behavior, set the [HTML draggable attribute](https://html.spec.whatwg.org/multipage/dnd.html#the-draggable-attribute).
+
+Swipe upward starting on the image in a scrollable page. With the default [`touch-action: auto`](https://www.w3.org/TR/pointerevents3/#the-touch-action-css-property), the browser can still pan the page and handle zoom gestures when `draggable="false"`.
+
 ## Fit third-party CSS into the cascade \{#third-party-styles\}
 
 When normal utilities should override a library's normal styles, import its CSS into the earlier `defaults` layer. Declare the layer order before those imports, in the app CSS entry processed by your Master integration.

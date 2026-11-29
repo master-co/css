@@ -86,6 +86,22 @@ Publish when ready.</textarea>
 
 讓基礎樣式獨立於新選擇器。不要讓必要控制項或內容依賴增強功能。選擇器拼法與組合方式，請參閱[選擇器](/reference/rules/selectors)。
 
+### 關閉圖片的原生拖曳 \{#native-image-drag\}
+
+用滑鼠從一張沒有連結的圖片中央拖動，瀏覽器通常會開始拖曳圖片。在圖片加上 HTML 屬性 `draggable="false"` 就能關閉這項行為。這個屬性需要指定值，單寫 `draggable` 不代表 false。
+
+圖片連結有兩個可能的拖曳來源。關閉圖片拖曳後，外層連結仍能啟動網址拖曳。範例同時關閉兩者；從圖片上拖動時兩者都不會啟動，點擊則仍可開啟連結。
+
+```html
+<a href="/guide" draggable="false">
+  <img src="/favicon.svg" alt="Master CSS guide" width="48" height="48" draggable="false">
+</a>
+```
+
+CSS 的 `cursor: grab` 會改變游標外觀，適合用在真正有拖曳操作的地方。要設定瀏覽器內建的圖片或連結拖曳行為，請使用 [HTML draggable 屬性](https://html.spec.whatwg.org/multipage/dnd.html#the-draggable-attribute)。
+
+在可捲動的頁面上，試著從圖片開始向上滑。使用預設的 [`touch-action: auto`](https://www.w3.org/TR/pointerevents3/#the-touch-action-css-property) 時，即使指定 `draggable="false"`，瀏覽器仍可捲動頁面並處理縮放手勢。
+
 ## 將第三方 CSS 納入階層串接 \{#third-party-styles\}
 
 若一般 utility 應覆寫函式庫的一般樣式，請將該 CSS 匯入較早的 `defaults` 層。在 Master 整合處理的應用程式 CSS 進入點中，於這些匯入之前宣告串接層順序。

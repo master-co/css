@@ -128,6 +128,24 @@ HTML は空白でクラスを区切ります。引用符付き文字列の外で
 
 ここでは `b(1)` が境界線の幅、`b-solid` がスタイル、`b-line-divider` が色を設定します。1つを変えてもほかを書き直す必要はありません。パディング、角丸、組版設定も独立しているため、後の変更を小さくできます。広いレイアウトでパディングだけ変え、面と文字は保てます。
 
+### リンクの下線を調整する \{#link-underline\}
+
+テーマに合わせた文字色のまま下線だけを青くするには、文字色と下線を別々に設定します。このリンクでは通常時もホバー時も同じ下線を表示します。
+
+<DocumentExample>
+
+```html
+<a href="/guide/colors" class="fg-text-strong underline (text-decoration-color:var(--color-blue-60)) (text-decoration-thickness:2px) (text-underline-offset:.2em)">
+  Color guide
+</a>
+```
+
+<Class2CSS classes={['fg-text-strong', 'underline', '(text-decoration-color:var(--color-blue-60))', '(text-decoration-thickness:2px)', '(text-underline-offset:.2em)']} />
+
+</DocumentExample>
+
+`fg-text-strong` は文字を描く `color` を指定し、`underline` は `text-decoration-line: underline` を生成します。残る 3 つのネイティブ宣言で、下線の色を青、太さを 2px、オフセットを 0.2em に設定します。文字サイズが 20px なら、オフセットは 4px です。下線の色を指定するクラスを外すと、既定で文字と同じ色になります。
+
 ### クラスの順序は優先順位を決めない \{#cascade\}
 
 `p-md p(12)` と書くと、このプロパティでは直接値がトークンに優先します。HTML のクラス順を逆にしても同じ CSS になります。

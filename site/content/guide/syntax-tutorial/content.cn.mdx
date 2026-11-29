@@ -128,6 +128,24 @@ Token class 将前缀连到具名值。`p-md` 与 `gap-md` 都读取间距 token
 
 这里 `b(1)` 设置边框宽度，`b-solid` 设置样式，`b-line-divider` 设置颜色。改变其中一项，无需重复其他项。内边距、圆角与文本样式也保持独立，让之后的变化很小：较宽布局可改变内边距，同时保留表面与文本。
 
+### 设置链接下划线 \{#link-underline\}
+
+要保留当前主题的文字颜色、只把下划线改为蓝色，可以分别设置文字颜色与文本装饰。此链接在常态和鼠标悬停时使用相同的下划线。
+
+<DocumentExample>
+
+```html
+<a href="/guide/colors" class="fg-text-strong underline (text-decoration-color:var(--color-blue-60)) (text-decoration-thickness:2px) (text-underline-offset:.2em)">
+  Color guide
+</a>
+```
+
+<Class2CSS classes={['fg-text-strong', 'underline', '(text-decoration-color:var(--color-blue-60))', '(text-decoration-thickness:2px)', '(text-underline-offset:.2em)']} />
+
+</DocumentExample>
+
+`fg-text-strong` 设置文字的 `color`，`underline` 生成 `text-decoration-line: underline`。其余三个原生声明分别设置蓝色下划线、2px 线宽和 0.2em 的下划线偏移量。字号为 20px 时，偏移量为 4px。移除装饰颜色的类后，下划线默认跟随文字颜色。
+
 ### Class 顺序不决定优先级 \{#cascade\}
 
 写成 `p-md p(12)` 时，此属性的直接值会优先于 token。反转 HTML class 顺序仍生成相同 CSS：

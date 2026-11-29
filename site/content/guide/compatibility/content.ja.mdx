@@ -86,6 +86,22 @@ Publish when ready.</textarea>
 
 ベーススタイルを新しいセレクターから独立させます。不可欠なコントロールや内容を拡張に依存させないでください。セレクターの表記と組み合わせは[セレクター](/reference/rules/selectors)を参照します。
 
+### 画像の標準ドラッグを無効にする \{#native-image-drag\}
+
+リンクに入っていない画像の中央からマウスでドラッグしてみます。通常、ブラウザーはその画像のドラッグを開始します。画像に HTML 属性 `draggable="false"` を指定すると、この動作を無効にできます。値を省略した `draggable` は false を意味しません。
+
+リンク内の画像にはドラッグ元の候補が 2 つあります。画像のドラッグを無効にしても、外側のリンクから URL のドラッグが始まることがあります。この例では両方を無効にします。画像上でドラッグしても開始されず、クリックすればリンク先に移動できます。
+
+```html
+<a href="/guide" draggable="false">
+  <img src="/favicon.svg" alt="Master CSS guide" width="48" height="48" draggable="false">
+</a>
+```
+
+CSS の `cursor: grab` はポインターの形を変えます。実際にドラッグ操作ができる場所で使ってください。ブラウザー標準の画像やリンクのドラッグには [HTML の draggable 属性](https://html.spec.whatwg.org/multipage/dnd.html#the-draggable-attribute)を指定します。
+
+スクロールできるページで、画像の上から上方向にスワイプしてみてください。既定の [`touch-action: auto`](https://www.w3.org/TR/pointerevents3/#the-touch-action-css-property) では、`draggable="false"` を指定してもブラウザーはページをスクロールでき、ズーム操作も処理できます。
+
 ## サードパーティ CSS をカスケードに配置する \{#third-party-styles\}
 
 通常のユーティリティでライブラリーの通常スタイルを上書きしたい場合、その CSS を先の `defaults` レイヤーにインポートします。Master インテグレーションが処理するアプリの CSS エントリーで、それらのインポートより前にレイヤー順序を宣言してください。

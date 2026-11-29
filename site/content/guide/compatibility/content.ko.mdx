@@ -86,6 +86,22 @@ Publish when ready.</textarea>
 
 기본 스타일을 새 선택자와 독립적으로 유지하세요. 필수 컨트롤이나 내용이 향상 기능에 의존하게 하지 마세요. 선택자 표기와 조합은 [선택자](/reference/rules/selectors)를 참고하세요.
 
+### 기본 이미지 드래그 끄기 \{#native-image-drag\}
+
+링크로 감싸지 않은 이미지의 가운데를 마우스로 끌어 봅니다. 일반적으로 브라우저는 해당 이미지의 드래그를 시작합니다. 이미지에 HTML 속성 `draggable="false"`를 지정하면 이 동작을 끌 수 있습니다. 값 없이 `draggable`만 쓰면 false를 뜻하지 않습니다.
+
+링크로 감싼 이미지는 드래그를 시작할 수 있는 요소가 두 개입니다. 이미지 드래그를 꺼도 바깥 링크에서는 URL 드래그가 시작될 수 있습니다. 예제처럼 양쪽 모두 끄면 이미지 위에서 끌어도 어느 쪽도 드래그되지 않으며 클릭하면 여전히 링크로 이동합니다.
+
+```html
+<a href="/guide" draggable="false">
+  <img src="/favicon.svg" alt="Master CSS guide" width="48" height="48" draggable="false">
+</a>
+```
+
+CSS의 `cursor: grab`은 포인터 모양을 바꿉니다. 실제로 드래그 동작을 제공하는 곳에 사용합니다. 브라우저에 내장된 이미지 또는 링크 드래그 동작은 [HTML draggable 속성](https://html.spec.whatwg.org/multipage/dnd.html#the-draggable-attribute)으로 설정합니다.
+
+스크롤 가능한 페이지에서 이미지 위를 위로 쓸어 올려 봅니다. 기본값인 [`touch-action: auto`](https://www.w3.org/TR/pointerevents3/#the-touch-action-css-property)를 사용하면 `draggable="false"`여도 브라우저가 페이지를 스크롤하고 확대·축소 제스처를 처리할 수 있습니다.
+
 ## 서드 파티 CSS를 캐스케이드에 배치하기 \{#third-party-styles\}
 
 일반 유틸리티가 라이브러리의 일반 스타일을 덮어써야 한다면 해당 CSS를 앞선 `defaults` 레이어로 가져오세요. Master 통합이 처리하는 앱 CSS 진입점에서 이 가져오기보다 먼저 레이어 순서를 선언합니다.

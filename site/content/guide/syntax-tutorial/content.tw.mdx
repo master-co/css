@@ -128,6 +128,24 @@ Token class 將前綴連到具名值。`p-md` 與 `gap-md` 都讀取間距 token
 
 這裡 `b(1)` 設定邊框寬度，`b-solid` 設定樣式，`b-line-divider` 設定顏色。改變其中一項，不需重述其他項目。內距、圓角與文字樣式也保持獨立，讓之後的變化很小：較寬版面可改變內距，同時保留表面與文字。
 
+### 設定連結底線 \{#link-underline\}
+
+若要保留目前主題的文字色、只把底線改成藍色，可分別設定文字色與文字裝飾。這個連結在一般狀態與滑鼠移入時都有相同底線。
+
+<DocumentExample>
+
+```html
+<a href="/guide/colors" class="fg-text-strong underline (text-decoration-color:var(--color-blue-60)) (text-decoration-thickness:2px) (text-underline-offset:.2em)">
+  Color guide
+</a>
+```
+
+<Class2CSS classes={['fg-text-strong', 'underline', '(text-decoration-color:var(--color-blue-60))', '(text-decoration-thickness:2px)', '(text-underline-offset:.2em)']} />
+
+</DocumentExample>
+
+`fg-text-strong` 設定文字的 `color`，`underline` 產生 `text-decoration-line: underline`。其餘三個原生宣告分別設定藍色底線、2px 線寬與 0.2em 的底線偏移量。字級為 20px 時，偏移量是 4px。移除底線顏色的 class，底線預設會跟隨文字色。
+
 ### Class 順序不決定優先權 \{#cascade\}
 
 寫成 `p-md p(12)` 時，此屬性的直接值會勝過 token。反轉 HTML class 順序仍產生相同 CSS：
