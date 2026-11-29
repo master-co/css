@@ -9,6 +9,8 @@ const out = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../out')
 
 test('v1 concept pages move to their v2 successor in the same language', () => {
     const rules = legacyDocsRedirects()
+    assert.ok(rules.includes('/docs /guide/installation 301'))
+    assert.ok(rules.includes('/tw/docs/ /tw/guide/installation 301'))
     assert.ok(rules.includes('/docs/setup /guide/installation 301'))
     assert.ok(rules.includes('/en/docs/setup/nextjs/ /guide/installation/nextjs 301'))
     assert.ok(rules.includes('/tw/docs/reusing-design.html /tw/guide/reusing-styles 301'))

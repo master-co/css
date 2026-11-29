@@ -203,6 +203,7 @@ const archivedDocs = [
 export function legacyDocsRedirects() {
     const rules: string[] = []
     for (const [locale, destinationLocale] of [['', ''], ['/en', ''], ['/tw', '/tw']]) {
+        for (const suffix of ['', '/', '.html']) rules.push(`${locale}/docs${suffix} ${destinationLocale}/guide/installation 301`)
         const destinations = [
             ...Object.entries(legacyDocsDestinations).map(([slug, path]) => [slug, destinationLocale + path]),
             ...archivedDocs.map(slug => [slug, `https://v1.css.master.co${destinationLocale}/docs/${slug}`]),
