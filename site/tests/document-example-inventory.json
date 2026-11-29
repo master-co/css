@@ -461,19 +461,25 @@
     "path": "site/content/guide/syntax-tutorial/content.mdx",
     "component": "Class2CSS",
     "ordinal": 6,
+    "classification": "explicit-source-output"
+  },
+  {
+    "path": "site/content/guide/syntax-tutorial/content.mdx",
+    "component": "Class2CSS",
+    "ordinal": 7,
     "classification": "standalone-compiled-query",
     "reason": "Inline padding-priority comparison, without a source fence."
   },
   {
     "path": "site/content/guide/syntax-tutorial/content.mdx",
     "component": "Class2CSS",
-    "ordinal": 7,
+    "ordinal": 8,
     "classification": "explicit-source-output"
   },
   {
     "path": "site/content/guide/syntax-tutorial/content.mdx",
     "component": "Class2CSS",
-    "ordinal": 8,
+    "ordinal": 9,
     "classification": "standalone-compiled-query",
     "reason": "Output for the one-off threshold and condition table, not the preceding separately complete responsive preview."
   },

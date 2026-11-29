@@ -31,7 +31,7 @@ test('malformed boundaries fail instead of swallowing unrelated document content
 
 test('the reviewed inventory distinguishes semantic examples from standalone lookups in every edition', async () => {
   const inventory = JSON.parse(await readFile(path.join(siteRoot, 'tests/document-example-inventory.json'), 'utf8'))
-  assert.equal(inventory.length, 76)
+  assert.equal(inventory.length, 77)
   assert.equal(inventory.filter((item: any) => item.classification === 'standalone-compiled-query').length, 28)
   for (const item of inventory.filter((item: any) => item.component === 'Class2CSS')) {
     for (const locale of ['', '.tw', '.ja', '.ko', '.cn']) {
