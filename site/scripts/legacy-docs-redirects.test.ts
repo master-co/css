@@ -15,12 +15,13 @@ test('v1 concept pages move to their v2 successor in the same language', () => {
     assert.equal(new Set(rules.map(rule => rule.split(' ')[0])).size, rules.length)
 })
 
-test('retired v1 property pages are not redirected to unrelated pages', () => {
-    const sources = legacyDocsRedirects().map(rule => rule.split(' ')[0])
-    assert.ok(!sources.some(source => source.includes('*')))
-    for (const property of ['text-align', 'display', 'margin', 'dynamic-assignment', 'functions']) {
-        assert.ok(!sources.includes(`/docs/${property}`))
+test('archived subjects retain their original version and language', () => {
+    const rules = legacyDocsRedirects()
+    for (const slug of ['text-decoration', 'user-drag', 'cursor', 'dynamic-assignment']) {
+        assert.ok(rules.includes(`/docs/${slug} https://v1.css.master.co/docs/${slug} 301`))
+        assert.ok(rules.includes(`/tw/docs/${slug} https://v1.css.master.co/tw/docs/${slug} 301`))
     }
+    assert.ok(!rules.some(rule => rule.includes('*') || rule.startsWith('/docs/unknown-property')))
 })
 
 test('every destination is a built v2 page in each redirected language', { skip: !existsSync(out) && 'site/out is not built' }, () => {
