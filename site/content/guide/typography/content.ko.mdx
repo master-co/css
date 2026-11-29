@@ -90,4 +90,6 @@ base 레이어는 `--font-family-sans`를 통해 `--font-sans`를 해석하여 `
 
 <GuideStudy id="type-content-height" />
 
+같은 제목에 `Launch notes / 發布紀錄`을 입력해 봅니다. Chrome DevTools에서 제목을 선택하고 **Elements → Computed → Rendered Fonts**에서 실제 사용된 글꼴을 확인합니다. 영문은 Geist, 한자는 다른 글꼴로 표시되어도 `font-family`의 계산값은 같은 목록일 수 있습니다. 공유 글자 크기 토큰을 바꾸기 전에 어느 글자에서 줄이 바뀌는지 확인합니다.
+
 글꼴 패밀리 선언은 요청일 뿐, 글꼴 파일이 로드되었거나 모든 글리프를 포함한다는 증거는 아닙니다. 특히 라틴 문자와 CJK 문자가 한 줄에 섞일 때 실제 렌더링 글꼴을 확인하세요. 컨테이너가 텍스트와 함께 늘어날 수 있게 하세요. 영어 견본 하나의 줄 수를 유지하려고 카드 높이를 고정하지 마세요.

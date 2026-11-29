@@ -129,7 +129,9 @@ Pack the source from the package directory. `npm pack` creates a local archive; 
 npm pack
 ```
 
-With the example name and version, the archive is `acme-ui-theme-0.1.0.tgz`. Check that it contains `master.css` and the expected `package.json` export. The `files` list keeps unrelated source and build artifacts out of the package; npm also includes its standard metadata files.
+After packing, list the files and read the export from the archive itself. For the example above, `tar -tf acme-ui-theme-0.1.0.tgz` should list `package/master.css`. Run `tar -xOf acme-ui-theme-0.1.0.tgz package/package.json` and compare the stylesheet export with that path. An exported path that works only in your checkout will fail when the consumer installs the archive.
+
+The `files` list keeps unrelated source and build artifacts out of the package; npm also includes its standard metadata files.
 
 Install that archive in a small consuming app with Master CSS already integrated:
 

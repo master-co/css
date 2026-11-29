@@ -143,4 +143,6 @@ Astro middleware renders the CSS into prerendered pages and server HTML response
 
 To deliver CSS with the HTML and skip browser generation, use `--mode prerender` in the same command. Verify that the response source contains `style#master-css`. Any Master CSS classes introduced in the browser must already be covered by the delivered CSS.
 
+Try an interactive state in prerender mode. Add `underline[data-current]` to the example paragraph’s `class` in the Astro source, leave `data-current` absent, then rebuild and serve the page. In the browser console, run `document.querySelector('#master-check').toggleAttribute('data-current')` twice. The underline appears and disappears. The class in the server HTML caused its CSS to be emitted; changing the attribute simply makes the browser match the selector.
+
 </DocumentDisclosure>

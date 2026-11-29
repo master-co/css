@@ -163,6 +163,8 @@ Project custom media work inside native rules, beside ordinary media queries:
 
 ## Verify route delivery \{#verify-route-delivery\}
 
+Try a second route containing an element with the same `.home-section` class. Open that route directly in a fresh tab and inspect `padding-block`. Then visit the home page and navigate back to the second route through the app. If the padding now comes from `home.css`, the sheet remains active after navigation. Give the home section a distinct selector or use a CSS Module when both pages must keep different padding.
+
 Open the route directly, then navigate to it from another page. Check that its stylesheet loads, the native selectors match and the expected token values are present. Inspect a shared page as well: local source ownership should not accidentally move route-only CSS into the app entry.
 
 If the output is missing, check the route's CSS import and the integration's project context. If the rule is present but the result differs, inspect the matching selector, layer and computed value. Adding another full `@master/css` import does not fix a selector or cascade problem.

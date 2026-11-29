@@ -169,7 +169,9 @@ token 命名請參閱[主題 token](/guide/theme)，指令語法請參閱 [CSS �
 npm pack
 ```
 
-依範例名稱與版本，封存檔為 `acme-ui-theme-0.1.0.tgz`。確認包含 `master.css` 與預期的 `package.json` 匯出。`files` 清單排除無關原始碼與建置產物；npm 也會包含標準中繼資料檔案。
+打包後直接查看壓縮檔。執行 `tar -tf acme-ui-theme-0.1.0.tgz`，清單應包含 `package/master.css`。再執行 `tar -xOf acme-ui-theme-0.1.0.tgz package/package.json`，核對樣式表的匯出路徑。若匯出指向只存在工作目錄的檔案，使用端安裝壓縮檔後就無法載入。
+
+`files` 清單排除無關原始碼與建置產物；npm 也會包含標準中繼資料檔案。
 
 將封存檔安裝到已整合 Master CSS 的小型使用端應用程式：
 

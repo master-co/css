@@ -39,20 +39,20 @@
     },
     "guide/authoring-packages/content.mdx": {
       "tw": {
-        "sourceHash": "95979de6cbae600ec8aea063f062f01c55b20cf05abda9e000e03819f01e7ea0",
-        "translationHash": "6ff70836f995cb36b98b9040f8a98a116deea1ccab45e1baae548601b59d01d1"
+        "sourceHash": "e79d5ae951a59eb4c9f337e75cc926774bc0e86b4211edcdf0ba41225d26c3d8",
+        "translationHash": "155ca236cb9db1ce82fb08b139f1fa48a6f810d8723a123af21c7e09cf50aa55"
       },
       "ja": {
-        "sourceHash": "95979de6cbae600ec8aea063f062f01c55b20cf05abda9e000e03819f01e7ea0",
-        "translationHash": "7979fef7baffa9f8fdf88bcbf1ea9761a2a63905f576b3be252e956cf919bb74"
+        "sourceHash": "e79d5ae951a59eb4c9f337e75cc926774bc0e86b4211edcdf0ba41225d26c3d8",
+        "translationHash": "b5a20e6da3943361bb30479e4738ccb0dd1518d9cf38937c66cc18bcefbf74eb"
       },
       "ko": {
-        "sourceHash": "95979de6cbae600ec8aea063f062f01c55b20cf05abda9e000e03819f01e7ea0",
-        "translationHash": "e8ae81943ca3a38be60ef939ee563576c35d10e5d360bc54ea9c7e999c12dfa6"
+        "sourceHash": "e79d5ae951a59eb4c9f337e75cc926774bc0e86b4211edcdf0ba41225d26c3d8",
+        "translationHash": "1ea94831c4d9fbf8bdba3691acc7e2fa065cb2e96412274c06a942e5457588c7"
       },
       "cn": {
-        "sourceHash": "95979de6cbae600ec8aea063f062f01c55b20cf05abda9e000e03819f01e7ea0",
-        "translationHash": "36fae2c9b7336cdbe7ab2062afd683ad193359a7edb0846afdcddb5db3ef5a1d"
+        "sourceHash": "e79d5ae951a59eb4c9f337e75cc926774bc0e86b4211edcdf0ba41225d26c3d8",
+        "translationHash": "a4748fe0f621524a1b3d22f7bdee75c5183f5274706a0262b321b1c4a435e510"
       }
     },
     "guide/cascade-layers/content.mdx": {
@@ -273,20 +273,20 @@
     },
     "guide/installation/astro/content.mdx": {
       "tw": {
-        "sourceHash": "80735244b193d575422b6edaf3626655712dd7d7372e2ae2bdca8d637b6fcd89",
-        "translationHash": "a20d6ee2cdbf8d8722e4a78ac50cc944fa1f0f94d03bfdf63e73a439037ff027"
+        "sourceHash": "d515a7187f17d2dc8b4cf8212cddbf4671a0776640e4715d814299d01fcbf578",
+        "translationHash": "f8c1d889f649c78f779c07266ac6c6e8f59938536cb5f63b2c2914251ec27dd1"
       },
       "ja": {
-        "sourceHash": "80735244b193d575422b6edaf3626655712dd7d7372e2ae2bdca8d637b6fcd89",
-        "translationHash": "d218ec2d3e417596bbec9961713e2eadb3c4edbc942bc3f99296fd71aaf70fc6"
+        "sourceHash": "d515a7187f17d2dc8b4cf8212cddbf4671a0776640e4715d814299d01fcbf578",
+        "translationHash": "0b1383a4e9752ce520cb887b1fa262f7cdf70900eb18c828627109c16cfa6c75"
       },
       "ko": {
-        "sourceHash": "80735244b193d575422b6edaf3626655712dd7d7372e2ae2bdca8d637b6fcd89",
-        "translationHash": "2b310bda798158638d163f2f69f2c027aaceba73a981ce7acdc9079b8b724bbf"
+        "sourceHash": "d515a7187f17d2dc8b4cf8212cddbf4671a0776640e4715d814299d01fcbf578",
+        "translationHash": "71db2332e2f11850557c11868110774a58722ae442d555d28273546f63705cf7"
       },
       "cn": {
-        "sourceHash": "80735244b193d575422b6edaf3626655712dd7d7372e2ae2bdca8d637b6fcd89",
-        "translationHash": "d0bfb75c8b36061015ebfeb402ea84231b626ea388caca56b72f7f1c3fd10c4d"
+        "sourceHash": "d515a7187f17d2dc8b4cf8212cddbf4671a0776640e4715d814299d01fcbf578",
+        "translationHash": "baaadc700789827760f3c9e409c5d7323b5008f33f2e71578040a8b6dd1799f7"
       }
     },
     "guide/installation/lit/content.mdx": {
@@ -723,20 +723,20 @@
     },
     "guide/route-level-styles/content.mdx": {
       "tw": {
-        "sourceHash": "217f7340d9f7b40a93a759db164346c97a112847b471482997dfa9d730f7dc8f",
-        "translationHash": "5ae6d96cf1cfcefbca28a8cab2d1c7b64d63627df5b75765beab83323a9a23fc"
+        "sourceHash": "ced925c75e46e9081cbd3683cea33e363680dc3b5696549cfc52f8b5978de6a8",
+        "translationHash": "f459401c67dc65ee0b951152204864b9ec3fa7aff0525f44c7472104f34f89e5"
       },
       "ja": {
-        "sourceHash": "217f7340d9f7b40a93a759db164346c97a112847b471482997dfa9d730f7dc8f",
-        "translationHash": "0799cb0fe6bb76dc4a9e5528d8a2dd428e5fb253552224629bce10e0fc5fd040"
+        "sourceHash": "ced925c75e46e9081cbd3683cea33e363680dc3b5696549cfc52f8b5978de6a8",
+        "translationHash": "7e4d1275c276d2b1a8c2002b1375eb18f637b9c8d8bc4c4f53a4a7bc12dcdf3c"
       },
       "ko": {
-        "sourceHash": "217f7340d9f7b40a93a759db164346c97a112847b471482997dfa9d730f7dc8f",
-        "translationHash": "fab30159aeac8c104e418566b9bbca9ae011f803a0301c5159977f041371ec3d"
+        "sourceHash": "ced925c75e46e9081cbd3683cea33e363680dc3b5696549cfc52f8b5978de6a8",
+        "translationHash": "063a55f606d4c0cbdb55f3e4cb34d012ab33c7bda27edefd7e91777452da235f"
       },
       "cn": {
-        "sourceHash": "217f7340d9f7b40a93a759db164346c97a112847b471482997dfa9d730f7dc8f",
-        "translationHash": "5a721920d4354fc80051004a97769db391e36b20ca1913c0a1fab2a97dca2bf7"
+        "sourceHash": "ced925c75e46e9081cbd3683cea33e363680dc3b5696549cfc52f8b5978de6a8",
+        "translationHash": "27a9517479db16d65cc9389169a8c71f8685e74a365943b0844ad2e51b5d1f59"
       }
     },
     "guide/scanning-and-pruning/content.mdx": {
@@ -831,20 +831,20 @@
     },
     "guide/typography/content.mdx": {
       "tw": {
-        "sourceHash": "156fa54330fc47f58c6960d030ae0b17c5ae24799b08507aaa28a3a5f303fb4d",
-        "translationHash": "2f7ed724b359d45bd3f0bf1596f8c38476074328640ccffbc0d550f95cf12f8f"
+        "sourceHash": "4dea9c9a48f831d63c84de696ec5cc844018f91d13f2a1a7b41cc287e94d8670",
+        "translationHash": "7e64451274f1c10c4f023e008a80ee8b0030dbbc0c368e13b1e47a1fc34490d3"
       },
       "ja": {
-        "sourceHash": "156fa54330fc47f58c6960d030ae0b17c5ae24799b08507aaa28a3a5f303fb4d",
-        "translationHash": "71a154c652fb2e6e103b974e55e54bf4f9c2ef2939c312ebe5221e820c558d40"
+        "sourceHash": "4dea9c9a48f831d63c84de696ec5cc844018f91d13f2a1a7b41cc287e94d8670",
+        "translationHash": "cc53ccdc9370de4eea243564225b4fe7b4ebd2dc7385e89da800dda44bbb7bc0"
       },
       "ko": {
-        "sourceHash": "156fa54330fc47f58c6960d030ae0b17c5ae24799b08507aaa28a3a5f303fb4d",
-        "translationHash": "05d4c5bfd3786f04b466098e883bae1e614ffa7d8c48155d6ae38ca6abd76382"
+        "sourceHash": "4dea9c9a48f831d63c84de696ec5cc844018f91d13f2a1a7b41cc287e94d8670",
+        "translationHash": "a837b2708d4908336d444204e0964ac211574d3c5d8a116abcac8f8ae7f883e6"
       },
       "cn": {
-        "sourceHash": "156fa54330fc47f58c6960d030ae0b17c5ae24799b08507aaa28a3a5f303fb4d",
-        "translationHash": "dc49159f3d6949c0d5b3ff56dc8224c25fa976cb48621c232d0856ca64280f45"
+        "sourceHash": "4dea9c9a48f831d63c84de696ec5cc844018f91d13f2a1a7b41cc287e94d8670",
+        "translationHash": "2660aad7b32e7f2cd300ff9e676ece17bae1776e253e4e2eb0d7545e5335fe4c"
       }
     },
     "guide/variable-modes/contract.mdx": {

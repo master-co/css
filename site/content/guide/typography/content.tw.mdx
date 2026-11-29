@@ -90,4 +90,6 @@ base 層透過 `--font-family-sans` 解析 `--font-sans`，並套用到 `body` �
 
 <GuideStudy id="type-content-height" />
 
+把同一個標題改成 `Launch notes / 發布紀錄`。在 Chrome DevTools 選取標題，打開 **Elements → Computed → Rendered Fonts** 檢查實際字型。即使英文使用 Geist、中文使用另一款字型，兩者的 `font-family` 計算值仍可顯示同一份清單。先確認哪些字換行，再決定是否調整共用字級 token。
+
 宣告字型家族只是提出要求，並不能證明字型檔已載入或包含所有字形。請檢查實際呈現的字型，尤其是拉丁文字與中日韓文字混排時。讓容器能隨文字成長；不要只為維持某個英文範例的行數，就固定卡片高度。

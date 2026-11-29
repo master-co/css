@@ -84,4 +84,6 @@ Check a short heading, a long heading and a full paragraph at the actual content
 
 <GuideStudy id="type-content-height" />
 
+Try `Launch notes / 發布紀錄` in the same heading. In Chrome DevTools, select the heading and open **Elements → Computed → Rendered Fonts**. Compare the typefaces used for the two scripts. If the Latin text uses Geist and the Chinese text uses a different face, both can still have the same computed `font-family` list. Inspect the characters that wrap before adjusting the shared size token.
+
 A declared font family is a request, not proof that its font file loaded or contains every glyph. Inspect the rendered fonts, especially when Latin and CJK text share a line. Keep containers free to grow with the text; do not set a card height just to preserve one English sample's line count.

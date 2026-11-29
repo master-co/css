@@ -90,4 +90,6 @@ base 层通过 `--font-family-sans` 解析 `--font-sans`，并应用到 `body` �
 
 <GuideStudy id="type-content-height" />
 
+把同一个标题改为 `Launch notes / 發布紀錄`。在 Chrome DevTools 中选中标题，打开 **Elements → Computed → Rendered Fonts** 查看实际字体。即使英文使用 Geist、中文使用另一种字体，两者的 `font-family` 计算值仍可能是同一份列表。先查看哪些字符换行，再决定是否调整共享字号令牌。
+
 声明字体族只是提出请求，并不能证明字体文件已加载或包含所有字形。请检查实际渲染的字体，尤其是拉丁文本与中日韩文本混排时。让容器能随文本增长；不要只为维持某个英文示例的行数，就固定卡片高度。

@@ -151,4 +151,6 @@ Astro 中间件会将 CSS 渲染到预渲染页面和服务器 HTML 响应中，
 
 如果要随 HTML 交付 CSS，且不在浏览器中生成规则，请在同一命令中使用 `--mode prerender`。确认响应源码包含 `style#master-css`。浏览器中添加的 Master CSS 类必须已有对应的 CSS 规则。
 
+试着在 prerender 模式下切换状态。在 Astro 源文件中，将 `underline[data-current]` 添加到示例段落的 `class`，先省略 `data-current` 属性。重新构建并打开页面，在浏览器控制台执行两次 `document.querySelector('#master-check').toggleAttribute('data-current')`。下划线会先出现再消失。服务端 HTML 中的类名已经让编译器生成 CSS，切换属性时由浏览器重新匹配选择器。
+
 </DocumentDisclosure>

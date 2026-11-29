@@ -151,4 +151,6 @@ Astro ミドルウェアが事前レンダリングするページとサーバ�
 
 HTML とともに CSS を配信し、ブラウザーでの生成が不要な場合は、同じコマンドで `--mode prerender` を使います。レスポンスのソースに `style#master-css` が含まれることを確認します。ブラウザーで追加する Master CSS クラスのルールは、配信済みの CSS に含めておきます。
 
+prerender モードで状態の切り替えを試します。Astro のソースで段落の `class` に `underline[data-current]` を追加し、`data-current` 属性は付けずに再ビルドします。ページを開き、ブラウザーのコンソールで `document.querySelector('#master-check').toggleAttribute('data-current')` を 2 回実行すると、下線が現れてから消えます。サーバーの HTML にあるクラスに対して CSS がすでに生成されているため、属性の切り替え時にはブラウザーがセレクターを照合するだけです。
+
 </DocumentDisclosure>

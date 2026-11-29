@@ -151,4 +151,6 @@ Astro 中介軟體會將 CSS 渲染到預先渲染的頁面與伺服器 HTML 回
 
 若要隨 HTML 傳遞 CSS，且不在瀏覽器生成規則，請在同一指令中使用 `--mode prerender`。確認回應原始碼含有 `style#master-css`。瀏覽器新增的 Master CSS class 必須已有對應的 CSS 規則。
 
+試著在 prerender 模式切換狀態。在 Astro 原始檔的範例段落上，把 `underline[data-current]` 加進 `class`，先省略 `data-current` 屬性。重新建置並開啟頁面，在瀏覽器主控台執行兩次 `document.querySelector('#master-check').toggleAttribute('data-current')`。第一次出現底線，第二次消失。伺服器 HTML 中的 class 已讓編譯器產生 CSS，切換屬性時由瀏覽器重新比對選擇器。
+
 </DocumentDisclosure>

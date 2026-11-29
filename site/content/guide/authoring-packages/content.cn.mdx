@@ -169,7 +169,9 @@ import PackageAuthoringExample from '~/site/components/demo/PackageAuthoringExam
 npm pack
 ```
 
-按照示例名称和版本，归档文件为 `acme-ui-theme-0.1.0.tgz`。确认其中包含 `master.css` 和预期的 `package.json` 导出。`files` 列表会排除无关源代码和构建产物；npm 还会包含标准元数据文件。
+打包后直接检查压缩包。运行 `tar -tf acme-ui-theme-0.1.0.tgz`，文件列表应包含 `package/master.css`。再运行 `tar -xOf acme-ui-theme-0.1.0.tgz package/package.json`，核对样式表的导出路径。如果目标文件只存在于工作目录，使用方安装压缩包后将无法加载它。
+
+`files` 列表会排除无关源代码和构建产物；npm 还会包含标准元数据文件。
 
 将归档文件安装到已集成 Master CSS 的小型使用方应用：
 

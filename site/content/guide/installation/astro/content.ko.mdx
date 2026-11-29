@@ -151,4 +151,6 @@ Astro 미들웨어는 사전 렌더링된 페이지와 서버 HTML 응답에 CSS
 
 HTML과 함께 CSS를 전달하고 브라우저에서는 규칙을 생성하지 않으려면 같은 명령에서 `--mode prerender`를 사용하세요. 응답 소스에 `style#master-css`가 있는지 확인하세요. 브라우저에서 추가하는 Master CSS 클래스의 규칙은 전달된 CSS에 이미 포함되어야 합니다.
 
+prerender 모드에서 상태 전환을 확인해 봅니다. Astro 소스에서 예제 단락의 `class`에 `underline[data-current]`를 추가하고 `data-current` 속성은 생략한 뒤 다시 빌드합니다. 페이지를 열고 브라우저 콘솔에서 `document.querySelector('#master-check').toggleAttribute('data-current')`를 두 번 실행하면 밑줄이 나타났다가 사라집니다. 서버 HTML에 있는 클래스에 맞춰 CSS가 이미 생성되었으므로 속성을 바꾸면 브라우저가 선택자를 다시 대조합니다.
+
 </DocumentDisclosure>
