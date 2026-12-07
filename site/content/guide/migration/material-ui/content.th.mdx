@@ -1,0 +1,212 @@
+import DocumentComparison from '@master/internal-site/components/DocumentComparison.astro'
+import MaterialUIIllustration from './components/MaterialUIIllustration.astro'
+
+Material UI และ Master CSS สามารถอยู่ร่วมกันได้ โปรเจกต์ส่วนใหญ่มักย้ายเลย์เอาต์ที่แอปเป็นเจ้าของ พื้นผิวของผลิตภัณฑ์ และสไตล์ `sx` ที่ใช้ซ้ำก่อน ในขณะที่ยังคงคอมโพเนนต์ของ Material UI ไว้ในจุดที่การเข้าถึง การจัดการสถานะ สล็อต และพฤติกรรม JavaScript ยังคงให้คุณค่า
+
+อย่ามองว่าเป็นการเขียนใหม่ทีละคอมโพเนนต์ การย้ายระบบที่ดีมักจะคง `Button`, `Dialog`, `Menu`, `Select`, `DataGrid` หรือการเขียนทับคอมโพเนนต์ที่ขับเคลื่อนด้วยธีมไว้จนกว่าผลิตภัณฑ์จะมีสิ่งทดแทนที่ตั้งใจ
+
+---
+
+## กลยุทธ์การย้ายระบบ \{#migration-strategy\}
+ใช้[เวิร์กโฟลว์การย้ายระบบที่ใช้ร่วมกัน](/guide/migration#migration-strategy)สำหรับแต่ละพื้นผิวที่แอปเป็นเจ้าของ คง `ThemeProvider`, `CssBaseline`, แคชของ Emotion และการตั้งค่า SSR ไว้ตราบใดที่ Material UI ยังต้องการอยู่
+
+เลือกขอบเขตก่อนแปล `sx`:
+
+<DocumentComparison>
+
+| สไตล์เป็นของ… | ย้ายหรือคงไว้ |
+| --- | --- |
+| ตัวห่อหุ้มเลย์เอาต์ที่แอปเป็นเจ้าของ | แปลงค่า `sx` แบบสแตติกหลังจากตรวจสอบสเกลธีมจริงแล้ว |
+| พื้นผิวผลิตภัณฑ์ที่ใช้ซ้ำ | กำหนดโทเค็นที่ใช้ร่วมกัน และหากมีประโยชน์ ให้สร้างคลาสคอมโพเนนต์แบบเนทีฟ |
+| สล็อต MUI หรือตัวแปร owner-state | คง `slotProps`, `classes`, `styleOverrides` หรือตัวห่อหุ้มเดิมไว้กับคอมโพเนนต์ของมัน |
+| ไดอะล็อก เมนู ตัวเลือก หรือตารางข้อมูล | รักษาพฤติกรรมคอมโพเนนต์ไว้ และทดสอบโฟกัส แป้นพิมพ์ และสถานะก่อนพิจารณาแทนที่ |
+
+</DocumentComparison>
+
+หลายโปรเจกต์หยุดอยู่ที่การอยู่ร่วมกัน: Master CSS ดูแลเลย์เอาต์แอปและพื้นผิวที่กำหนดเอง ส่วน Material UI ยังคงดูแลวิดเจ็ตแบบโต้ตอบ
+
+<MaterialUIIllustration />
+
+---
+
+## เพิ่ม Master CSS ควบคู่กับ Material UI \{#add-master-css-beside-material-ui\}
+นำเข้า Master CSS จากสไตล์ชีตของแอปและคงโพรไวเดอร์ของ Material UI ที่มีอยู่ไว้ตามเดิม
+
+```css name=app.css
+@import "@master/css";
+```
+
+การค้นหาซอร์สเริ่มต้นเพียงพอสำหรับโปรเจกต์ส่วนใหญ่ เพิ่มไดเรกทีฟซอร์สแบบระบุเจาะจงเมื่อแอปต้องการพฤติกรรม include, exclude, safelist หรือ blocklist แบบกำหนดเองเท่านั้น
+
+ใช้[โหมดการเรนเดอร์](/guide/rendering-modes)ก่อนเริ่มการย้ายระบบขนาดใหญ่ เริ่มต้นด้วยการเรนเดอร์แบบสแตติกที่เป็นค่าเริ่มต้น: เขียนสตริงคลาสที่สมบูรณ์ในคอมโพเนนต์ สลับคลาสที่รู้จักสำหรับสถานะ และส่งค่าที่เปลี่ยนแปลงผ่านตัวแปร CSS เลือกการเรนเดอร์แบบ runtime หรือ progressive เฉพาะเมื่อแอปสร้างชื่อคลาสใหม่ในเบราว์เซอร์
+
+---
+
+## ย้ายค่าธีมเข้าสู่ `@theme` \{#move-theme-values-into--theme\}
+เริ่มต้นด้วยค่าที่ผลิตภัณฑ์เป็นเจ้าของซึ่งควรใช้ร่วมกันภายนอกคอมโพเนนต์ Material UI
+
+```ts name=theme.ts
+import { createTheme } from '@mui/material/styles'
+
+export const theme = createTheme({
+  palette: {
+    primary: { main: '#2563eb' },
+    background: { paper: '#ffffff' },
+    text: { primary: '#172033' }
+  },
+  shape: {
+    borderRadius: 8
+  }
+})
+```
+
+```css name=app.css
+@import "@master/css";
+
+@theme {
+  --color-primary: #2563eb;
+  --color-surface: #ffffff;
+  --color-body: #172033;
+  --radius-control: .5rem;
+  --radius-panel: 1rem;
+}
+
+```
+
+```html
+<section class="b(1) b-solid b-line-divider fg-body bg-surface r-control">
+  ...
+</section>
+```
+
+อย่าสมมติว่าสเกลระยะห่าง เบรกพอยต์ รัศมี หรือจานสีของ Material UI ตรงกับพรีเซ็ตของ Master CSS ย้ายโทเค็นผลิตภัณฑ์อย่างตั้งใจ จากนั้นตรวจสอบการแทนที่โทเค็นเริ่มต้นทั้งหมด
+
+---
+
+## แปลง `sx` ที่แอปเป็นเจ้าของ \{#convert-app-owned--sx\}
+เริ่มต้นด้วยบล็อก `sx` ที่จัดสไตล์ตัวห่อหุ้มเลย์เอาต์ การ์ด ส่วนต่างๆ และ UI ผลิตภัณฑ์อย่างง่าย
+
+```tsx name=DashboardPanel.tsx
+import Box from '@mui/material/Box'
+
+export function DashboardPanel({ children }: { children: React.ReactNode }) {
+  return (
+    <Box component="section" sx={{
+      display: 'grid',
+      gap: 2,
+      p: 3,
+      borderRadius: 2,
+      bgcolor: 'background.paper',
+      color: 'text.primary'
+    }}>
+      {children}
+    </Box>
+  )
+}
+```
+
+```tsx name=DashboardPanel.tsx
+export function DashboardPanel({ children }: { children: React.ReactNode }) {
+  return (
+    <section className="grid gap-md p-lg bg-surface fg-body r-panel">
+      {children}
+    </section>
+  )
+}
+```
+
+ด้วยฟังก์ชันระยะห่างเริ่มต้น `gap: 2` จะแปลงเป็น 16px และ `p: 3` เป็น 24px ค่าพรีเซ็ตที่แปลงแล้วจะตรงกันที่ขนาดตัวอักษรราก 16px ด้วยธีมด้านบน [`borderRadius: 2` ของ MUI](https://mui.com/system/getting-started/the-sx-prop/#borders) จะคูณรัศมีฐาน 8px เป็น 16px `r-panel` แสดงบทบาทแผงนั้นเป็น 1rem ให้เปรียบเทียบผลลัพธ์ที่ขนาดตัวอักษรรากของแอปพลิเคชัน ฟังก์ชันระยะห่างที่ปรับแต่งเองต้องมีการจับคู่ของตัวเอง ตัวอย่างยังคงองค์ประกอบ `section` และคู่พื้นผิว/ข้อความที่ชัดเจนไว้เพื่อไม่ให้การเปลี่ยนแปลงเหล่านี้บดบังการเปรียบเทียบสเกล
+
+คงคอมโพเนนต์ Material UI ไว้สำหรับพฤติกรรมของมันและจัดสไตล์ตัวห่อหุ้มที่แอปเป็นเจ้าของก่อน:
+
+```tsx
+<div className="flex justify-flex-end">
+  <Button variant="contained">Save</Button>
+</div>
+```
+
+กฎปกติของ Material UI/Emotion ที่ไม่อยู่ในเลเยอร์จะชนะยูทิลิตีของ Master CSS ที่อยู่ในเลเยอร์ ไม่ว่าลำดับการนำเข้าจะเป็นอย่างไร การส่งต่อ `className` เพียงอย่างเดียวไม่ได้รับประกันการเขียนทับ คง `sx`, `slotProps` หรือ `classes` ไว้สำหรับภายในคอมโพเนนต์จนกว่าโปรเจกต์จะกำหนดค่าและตรวจสอบเลเยอร์ cascade อย่างตั้งใจแล้ว
+
+---
+
+## แปลงรูปแบบที่ทำซ้ำเป็นคลาสคอมโพเนนต์ \{#convert-repeated-patterns-to-component-classes\}
+เมื่อบล็อก `sx` จำนวนมากเข้ารหัสบทบาทผลิตภัณฑ์เดียวกัน ให้ย้ายบทบาทนั้นเข้าสู่คลาสคอมโพเนนต์ของ Master CSS คงโทเค็นผลิตภัณฑ์ที่กำหนดไว้ด้านบนในไฟล์ CSS หลักเดียวกัน
+
+```css name=app.css
+@import "@master/css";
+
+@layer components {
+  .panel {
+    border-radius: var(--radius-panel);
+    padding: var(--spacing-lg);
+    border: 1px solid var(--color-line-divider);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+    color: var(--color-body);
+  }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    min-height: 3rem;
+  }
+}
+```
+
+```tsx
+<section className="panel">
+  <div className="toolbar">
+    ...
+  </div>
+</section>
+```
+
+ควรเลือกใช้คลาสคอมโพเนนต์สำหรับบทบาทที่โปรเจกต์เป็นเจ้าของ และคงตัวแปรธีมของ Material UI ไว้สำหรับคอมโพเนนต์ Material UI ที่ยังคงเป็นส่วนหนึ่งของระบบการออกแบบ
+
+---
+
+## จัดการสไตล์แบบตอบสนองและสถานะ \{#handle-responsive-and-state-styles\}
+แปล `sx` แบบตอบสนองคงที่เป็นเงื่อนไขที่มีเกณฑ์เดียวกัน [`md` ของ Material UI](https://mui.com/material-ui/customization/breakpoints/) เริ่มต้นที่ 900px ส่วน `md` ในพรีเซ็ตของ Master CSS เริ่มที่ 64rem กำหนดเงื่อนไขสำหรับเกณฑ์เดิมแทนการคัดลอกชื่อ
+
+```tsx
+<Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' }, gap: 2 }} />
+```
+
+```css name=app.css
+@custom-media --mui-md (width >= 900px);
+```
+
+```html
+<section class="grid (grid-template-columns:1fr) gap-md (grid-template-columns:repeat(3,1fr))@mui-md">
+  ...
+</section>
+```
+
+สำหรับสถานะคอมโพเนนต์ ให้เลือกใช้สถานะเนทีฟหรือแอตทริบิวต์เมื่อเป็นของมาร์กอัปของคุณ
+
+```html
+<button type="button" class="bg-blue-60 fg-white bg-blue-70:hover (opacity:.5):disabled">
+  Save
+</button>
+```
+
+คงคลาสสถานะของ MUI เช่น selected, expanded, focused หรือสไตล์ข้อผิดพลาดไว้ในการเขียนทับของ MUI เมื่อกำหนดเป้าหมายไปที่สล็อตภายในหรือพฤติกรรมที่แอปไม่ได้เป็นเจ้าของ
+
+---
+
+## ตรวจสอบการย้ายระบบ \{#validate-the-migration\}
+- รันตัวจัดรูปแบบ ตัวตรวจเช็กโค้ด การตรวจสอบชนิดข้อมูล การทดสอบ และการบิลด์สำหรับการผลิตหลังแต่ละชุดงาน
+- เปรียบเทียบหน้าจอสำคัญในโหมดสว่าง โหมดมืด เบรกพอยต์แบบตอบสนอง สถานะ hover, focus-visible, disabled, selected และสถานะกำลังโหลด
+- ทดสอบไดอะล็อก เมนู ตัวเลือก ป๊อปโอเวอร์ พอร์ทัล ทรานซิชัน และกับดักโฟกัสก่อนลบคอมโพเนนต์ Material UI ใดๆ
+- คงแคชของ Emotion และการตั้งค่า SSR ไว้จนกว่าจะไม่มีเส้นทาง Material UI หรือ Emotion ใดเหลืออยู่ต้องการมัน
+- ลบแพ็กเกจ Material UI ออกเฉพาะหลังจากแทนที่ทั้งสไตล์ภาพและพฤติกรรมคอมโพเนนต์แล้ว
+
+---
+
+## เอกสารอ้างอิงที่เป็นประโยชน์ \{#useful-references\}
+- [การติดตั้ง](/guide/installation) สำหรับการเพิ่ม Master CSS
+- [โหมดการเรนเดอร์](/guide/rendering-modes) สำหรับการเลือกการส่งมอบ CSS
+- [การประกาศสไตล์](/reference/rules/declarations) สำหรับไวยากรณ์คลาส
+- [โทเค็นธีม](/guide/theme) สำหรับค่าที่ใช้ร่วมกัน, [การออกแบบที่ตอบสนอง](/guide/responsive-design) สำหรับเบรกพอยต์ และ [ตัวแปรและโหมด](/reference/rules/modes) สำหรับโหมด
+- [สไตล์ส่วนกลาง](/guide/global-styles#shared-vocabulary) สำหรับยูทิลิตีมาร์กอัป คลาสคอมโพเนนต์ และยูทิลิตีแบบกำหนดเอง

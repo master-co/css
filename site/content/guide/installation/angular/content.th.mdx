@@ -1,0 +1,146 @@
+---
+{
+  "title": "ตั้งค่า Master CSS ใน Angular",
+  "description": "เชื่อมต่อ CSS ที่สร้างโดย CLI เข้ากับ Angular, รันตัวเฝ้าดูทั้งสองตัวระหว่างการพัฒนา และตรวจสอบ stylesheet สำหรับ production หรือรันไทม์ฝั่งเบราว์เซอร์",
+  "category": "การผสานรวม"
+}
+---
+
+import DocumentDisclosure from '@master/internal-site/components/DocumentDisclosure.astro'
+import DemoConfiguredExample from '@master/internal-site/demo/DemoConfiguredExample.astro'
+import StepSection from '@master/internal-site/components/StepSection.astro'
+import Step from '@master/internal-site/components/Step.astro'
+import IntegrationCover from '~/site/components/IntegrationCover.astro'
+import light from '~/site/assets/images/integrations/angular/cover-light.webp'
+import dark from '~/site/assets/images/integrations/angular/cover-dark.webp'
+
+<IntegrationCover images={{ light, dark }} alt="Master CSS × Angular" />
+
+คง builder ของ Angular ไว้และใช้ Master CSS CLI เพื่อสร้าง stylesheet ที่ Angular สามารถโหลดได้ ระหว่างการพัฒนา ให้รันตัวเฝ้าดูทั้งสองตัว: Master CSS จะอัปเดต CSS ที่สร้างขึ้น และ Angular จะให้บริการแอปที่นำเข้าไฟล์นั้น
+
+การตั้งค่านี้อิงตามแอป Angular ที่เรนเดอร์ในเบราว์เซอร์ซึ่งมี `src/styles.css` แบบโกลบอล, คำสั่ง `npm start` ที่ใช้งานได้ และ Node.js 24 ขึ้นไป โดยใช้ [emulated encapsulation](https://angular.dev/guide/components/styling#viewencapsulationemulated) ซึ่งเป็นค่าเริ่มต้นของ Angular ซึ่งช่วยให้สไตล์โกลบอลเข้าถึงเทมเพลตของ component ได้ ส่วน component แบบ Shadow DOM จำเป็นต้องมีสไตล์อยู่ภายใน shadow root ของตัวเอง
+
+## การติดตั้ง \{#installation\}
+
+<StepSection>
+  <Step>
+    ### เพิ่ม Master CSS \{#add-master-css\}
+
+    รันตัวติดตั้งจากรูทของโปรเจกต์ Angular:
+
+    ```bash
+    npm create @master/css@VERSION -- --framework angular --yes
+    ```
+
+    การตั้งค่าแบบ static จะเพิ่ม `@master/css` และ `@master/css-cli` สำหรับเครื่องมือเสริมและตัวเลือกการแสดงตัวอย่างของตัวติดตั้ง ดูได้ที่ [Installation](/guide/installation#installation)
+  </Step>
+  <Step>
+    ### ตรวจสอบการเชื่อมต่อ stylesheet \{#check-the-stylesheet-connection\}
+
+    ตัวติดตั้งจะสร้างไฟล์ต้นทาง Master CSS ที่รูทของโปรเจกต์:
+
+    ```css name=master.css
+    @import '@master/css';
+    ```
+
+    และเพิ่มการนำเข้านี้ลงใน stylesheet โกลบอลของ Angular โดยคงเนื้อหาเดิมไว้:
+
+    ```css name=src/styles.css
+    @import './master.generated.css';
+    ```
+
+    เก็บ `src/styles.css` ไว้ในอาร์เรย์ `build.options.styles` ของแอปพลิเคชันใน `angular.json` [การตั้งค่า global styles](https://angular.dev/reference/configs/workspace-config#styles-and-scripts-configuration) ของ Angular จะเป็นตัวกำหนดว่า CSS ที่สร้างขึ้นจะไปถึงหน้าเว็บหรือไม่ สำหรับโครงสร้าง workspace ที่ไม่เป็นมาตรฐาน ให้ปรับเส้นทางเอาต์พุตและการนำเข้าให้ตรงกัน
+
+    ใส่คำนิยาม Master CSS เช่น `@theme` และ `@utility` ไว้ใน `master.css` Angular จะใช้งาน native CSS ที่ถูกสร้างขึ้น CSS builder ปกติของมันไม่ได้คอมไพล์คำนิยามเหล่านั้น อย่าแก้ไข `src/master.generated.css` หรือนำเข้ากลับเข้าไปใน `master.css`
+  </Step>
+  <Step>
+    ### สร้าง CSS \{#generate-the-css\}
+
+    ในเทอร์มินัลหนึ่ง ให้สร้าง stylesheet และเฝ้าดูการเปลี่ยนแปลงค้างไว้:
+
+    ```bash
+    npx master-css generate --output src/master.generated.css --watch
+    ```
+
+    รอให้การสร้างครั้งแรกเสร็จสิ้น จากนั้นเริ่ม Angular ในเทอร์มินัลที่สอง:
+
+    ```bash
+    npm start
+    ```
+
+    เปิดทิ้งไว้ทั้งสองโปรเซส ตัวเฝ้าดูของ Angular เพียงอย่างเดียวจะไม่สร้าง Master CSS ใหม่เมื่อคุณเพิ่มคลาส
+  </Step>
+  <Step>
+    ### เริ่มใช้งาน Master CSS \{#start-using-master-css\}
+
+    เพิ่ม markup นี้ลงในเทมเพลตที่ root component ของคุณอ้างอิง ด้วย [ข้อกำหนดการตั้งชื่อปัจจุบัน](https://angular.dev/cli/new#file-name-style-guide) ของ Angular มักจะเป็น `src/app/app.html` ส่วนโปรเจกต์เดิมอาจใช้ `src/app/app.component.html`
+
+    <DemoConfiguredExample name="angular-check" title="ตรวจสอบสไตล์ของเทมเพลต" source="" caption="ย่อหน้ามีพื้นผิวสีกลาง เส้นขอบบาง มุมโค้งเล็กน้อย และระยะห่างภายใน 1rem ทุกด้าน" html={`<p id="master-check" class="w-fit m(0) p-md b-solid b(1) b-line-divider r-md text-sm font-regular bg-surface-raised fg-text-strong">
+  Hello Angular
+</p>`} />
+  </Step>
+</StepSection>
+
+## ตรวจสอบผลลัพธ์ \{#verify-the-result\}
+
+เปิดแอป Angular ย่อหน้าควรตรงกับระยะห่างและพื้นผิวของตัวอย่าง ลองเปลี่ยน `p-md` เป็น `p-lg` ในเทมเพลต: เมื่อตัวเฝ้าดูทั้งสองทำงานอยู่ ระยะห่างภายในควรขยายจาก `1rem` เป็น `1.5rem` แล้วเปลี่ยนกลับหลังตรวจสอบการอัปเดตเสร็จ
+
+หากสไตล์ไม่ปรากฏ ให้ไล่ตรวจสอบการเชื่อมต่อตามลำดับ:
+
+- ตรวจสอบเทอร์มินัลของ Master CSS ว่ามีข้อผิดพลาดในการสร้างหรือไม่ และยืนยันว่ามีไฟล์ `src/master.generated.css` อยู่
+- ตรวจสอบการนำเข้าใน `src/styles.css` และการลงทะเบียนไฟล์นั้นใน `angular.json`
+- ตรวจสอบย่อหน้าใน browser devtools เพื่อดูกฎที่ตรงกันและสไตล์ของ component ที่อาจเขียนทับอยู่
+
+การสร้างแบบ static ต้องการสตริงคลาสที่สมบูรณ์ในต้นทางหรือ safelist ที่ระบุชัดเจน รักษาชื่อคลาสแบบมีเงื่อนไขให้สมบูรณ์ และใช้ CSS custom properties สำหรับค่าแบบไดนามิก ดูได้ที่ [Scanning class names](/guide/scanning-and-pruning) เมื่อมีคลาสขาดหายไปจากเอาต์พุตที่สร้างขึ้น
+
+ชอบ Master CSS ไหม? [ติดดาวบน GitHub](https://github.com/master-co/css) เพื่อช่วยให้นักพัฒนาคนอื่นค้นพบ
+
+## Build สำหรับการ deploy \{#build-for-deployment\}
+
+สร้าง CSS ก่อนที่ Angular จะแพ็กเกจแอป:
+
+```bash
+npx master-css generate --output src/master.generated.css
+npm run build
+```
+
+ใช้ลำดับเดียวกันนี้ใน CI การให้บริการไฟล์ที่สร้างไว้เก่าอาจซ่อนสไตล์ที่ขาดหายไปได้ ดังนั้นควรตรวจสอบ production build หลังจากสร้างใหม่สดๆ
+
+คำว่า static อธิบายขั้นตอนการสร้าง CSS แอป Angular ที่เรนเดอร์ในเบราว์เซอร์ยังคงต้องการ JavaScript เพื่อสร้าง HTML ของมัน
+
+## เลือกโหมดการเรนเดอร์อื่น \{#rendering-modes\}
+
+การเรนเดอร์แบบ static เป็นค่าเริ่มต้น ใช้การเรนเดอร์แบบ runtime เมื่อคลาสต้องถูกสร้างจากการเปลี่ยนแปลง DOM ในเบราว์เซอร์แทนสตริงต้นทางที่ทราบอยู่แล้ว
+
+| โหมด | ตัวเลือกตัวติดตั้ง | การส่งมอบ CSS |
+| --- | --- | --- |
+| Static | ไม่มี | เอาต์พุต CLI ที่นำเข้าโดย `src/styles.css` |
+| Runtime | `--mode runtime` | รันไทม์เบราว์เซอร์ที่เริ่มจาก `src/main.ts` |
+
+<DocumentDisclosure title="สร้างคลาสใหม่ในเบราว์เซอร์">
+
+สำหรับการตั้งค่าแบบ runtime ให้รัน:
+
+```bash
+npm create @master/css@VERSION -- --framework angular --mode runtime --yes
+```
+
+ตัวติดตั้งจะเริ่ม `MasterCSSRuntime` จาก `src/main.ts`, โหลด `@master/css-runtime/default-program` และสังเกตการเปลี่ยนแปลงคลาสในเอกสาร
+
+**ตั้งค่า global stylesheet ให้เสร็จก่อนเริ่ม Angular** ปัจจุบันตัวติดตั้งจะเพิ่ม `@import '@master/css';` ลงใน `src/styles.css` ให้แทนที่การนำเข้านั้นด้วย native base stylesheet ด้านล่าง โดยคงการนำเข้าและกฎ native CSS อื่นๆ ที่แอปของคุณต้องการไว้ หากเปลี่ยนมาจากการตั้งค่าแบบ static ให้ลบการนำเข้า `./master.generated.css` ออกด้วย เส้นทาง runtime นี้ไม่ต้องการตัวเฝ้าดู CSS
+
+```css name=src/styles.css
+@import '@master/css/base.css';
+```
+
+โปรแกรมเริ่มต้นจะให้คำศัพท์ของ preset การเพิ่ม `@theme` หรือ `@utility` ลงใน CSS ปกติของ Angular ไม่ได้คอมไพล์โปรแกรม runtime แบบกำหนดเอง สำหรับคำศัพท์ที่นิยามในโปรเจกต์ ให้ใช้เส้นทาง static CLI หรือส่งมอบโปรแกรมที่คอมไพล์แยกต่างหากผ่าน [runtime API](/reference/packages#css-runtime)
+
+Build และให้บริการแอป Angular จากนั้นรันคำสั่งนี้ในคอนโซลของเบราว์เซอร์ ย่อหน้าตัวอย่างควรมีเส้นใต้เพิ่มขึ้นโดยไม่ต้อง build ใหม่:
+
+```js
+document.querySelector('#master-check').classList.add('underline')
+```
+
+รันไทม์นี้เริ่มทำงานใน entry ของเบราว์เซอร์ แอป Angular SSR ต้องการกลยุทธ์ initial-CSS แยกต่างหาก คู่มือนี้ครอบคลุมการตั้งค่าที่เรนเดอร์ในเบราว์เซอร์
+
+</DocumentDisclosure>

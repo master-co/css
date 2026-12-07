@@ -1,0 +1,173 @@
+---
+{
+  "title": "สไตล์โกลบอล",
+  "description": "โหลด entry point เดียวของแอป แยก CSS ที่ใช้ร่วมกันตามบทบาท และจัดวางค่าเริ่มต้นของเอกสาร กฎของ component และสไตล์เฉพาะเส้นทางให้อยู่ในขอบเขตที่เหมาะสม",
+  "category": "การเขียนสไตล์",
+  "figures": {
+    "GlobalIllustration": {
+      "title": "หลายไฟล์ต้นทางใน entry point เดียวของแอป",
+      "alt": "แอปโหลด app.css และการนำเข้านั้นรวบรวม theme.css, defaults.css และ components.css เข้าสู่กราฟ entry point เดียวกันของ Master CSS โดยแต่ละไฟล์ยังคงบทบาทของตัวเองไว้",
+      "caption": "โหลด entry point จากรูทของแอปพลิเคชัน แยกต้นทางตามความเป็นเจ้าของ และไม่จำเป็นต้อง @import '@master/css' ซ้ำในแต่ละไฟล์ที่นำเข้า",
+      "description": [
+        {
+          "title": "โหลดครั้งเดียว",
+          "text": "รูทของแอปพลิเคชันโหลด app.css ซึ่งเริ่มต้นด้วยการนำเข้า @master/css ตามค่าเริ่มต้น"
+        },
+        {
+          "title": "แยกตามความเป็นเจ้าของ",
+          "text": "app.css นำเข้า theme.css สำหรับค่าที่ใช้ร่วมกัน, defaults.css สำหรับค่าเริ่มต้นของเอกสารแบบ native และ components.css สำหรับกฎของ component ที่ใช้ร่วมกัน"
+        },
+        {
+          "title": "รักษากราฟเดียว",
+          "text": "การนำเข้าเหล่านี้ประกอบกันเป็นกราฟ entry เดียว ไฟล์ต้นทางทั้งสามไม่จำเป็นต้องนำเข้า Master CSS entry ทั้งหมดแยกกัน"
+        }
+      ]
+    },
+    "GuideStudy:defaults-inheritance": {
+      "title": "ค่าเริ่มต้นของเอกสารที่สืบทอดลงตาม DOM",
+      "alt": "ค่าเริ่มต้นของ body ส่งต่อการตั้งค่าข้อความไปยังองค์ประกอบลูกทั้งสอง ส่วนฟอนต์ code เฉพาะจุดจะเขียนทับตระกูลฟอนต์เฉพาะภายในองค์ประกอบ code เท่านั้น",
+      "caption": "การสืบทอดเป็นไปตามโครงสร้างเอกสาร การประกาศเฉพาะจุดจะเปลี่ยนเฉพาะ property ที่มันกำหนดเท่านั้น"
+    }
+  }
+}
+---
+
+import GuideStudy from '~/site/content/guide/components/GuideStudy.astro'
+import DemoConfiguredExample from '@master/internal-site/demo/DemoConfiguredExample.astro'
+import GlobalIllustration from './components/GlobalIllustration.astro'
+
+## ภาพรวม [sr-only] \{#overview\}
+ให้แอปพลิเคชันมีจุดเดียวสำหรับโหลดสไตล์ที่ทุกหน้าต้องการ Entry นั้นสามารถนำเข้าไฟล์ต้นทางได้หลายไฟล์: เก็บค่าที่ใช้ร่วมกัน ค่าเริ่มต้นของเอกสาร และกฎของ component ไว้กับเจ้าของของมัน จากนั้นประกอบเข้าด้วยกันผ่าน app stylesheet เดียวกัน
+
+ทำการ [ติดตั้งเฟรมเวิร์ก](/guide/installation#integrations) ให้เสร็จก่อน ตัวอย่างด้านล่างจะขยาย CSS entry ที่มีอยู่แล้ว โดยไม่จำเป็นต้องติดตั้ง Master CSS ซ้ำเป็นครั้งที่สอง
+
+## เริ่มจาก app entry เดียว \{#entry-stylesheet\}
+
+เก็บการนำเข้าเริ่มต้นไว้ที่ด้านบนสุดของ stylesheet ที่แอปของคุณโหลดอยู่แล้ว:
+
+```css name=styles/app.css
+@import '@master/css';
+```
+
+การนำเข้านี้จะดึงคำนิยามของ preset และ base styles เข้ามา รวมถึงลำดับ `theme, base, defaults, components, utilities` ตัว integration จะใช้ entry นี้เพื่อส่งมอบ CSS ที่สร้างขึ้นของโปรเจกต์ ให้นำเข้าจาก app root, root layout หรือ build entry ของเฟรมเวิร์กตามที่ระบุไว้ในคู่มือการติดตั้ง
+
+การแยกไฟล์ต้นทางไม่จำเป็นต้องมี entry เต็มอีกอัน ให้นำเข้าไฟล์ของคุณเองจาก `app.css`:
+
+```css name=styles/app.css
+@import '@master/css';
+@import './theme.css';
+@import './defaults.css';
+@import './components.css';
+```
+
+<GlobalIllustration />
+
+ไฟล์เหล่านี้ประกอบกันเป็นกราฟ entry เดียว คำนิยามที่ใช้ร่วมกันจะยังคงใช้งานได้ไม่ว่าคุณจะเขียนไว้ใน `app.css` โดยตรงหรือในไฟล์ที่นำเข้าก็ตาม หลีกเลี่ยงการนำเข้า Master CSS entry เต็มซ้ำจากทุก route stylesheet เพราะจะทำให้แต่ละไฟล์กลายเป็น entry และอาจทำให้เกิด global native CSS ซ้ำซ้อนได้
+
+---
+
+## กำหนดค่าเริ่มต้นของเอกสาร \{#base-layer\}
+
+เก็บ preset reset ไว้ใน `base` แล้ววางค่าเริ่มต้นของเอกสารสำหรับผลิตภัณฑ์ของคุณไว้ใน `defaults` ซึ่งการประกาศ component และ utility ปกติสามารถเขียนทับได้:
+
+```css name=styles/defaults.css
+@layer defaults {
+  body {
+    background-color: var(--color-surface-base);
+    color: var(--color-text-body);
+  }
+}
+```
+
+ใช้ native selector สำหรับองค์ประกอบที่ควรได้รับค่าเริ่มต้นโดยไม่ต้องใส่คลาสเพิ่ม กำหนดขอบเขตของ selector อย่างตั้งใจ: กฎ `button` แบบโกลบอลจะมีผลกับปุ่มภายในทุกฟีเจอร์ด้วย ให้ใช้ component class เมื่อกฎนั้นเป็นของบทบาทหนึ่งๆ ในผลิตภัณฑ์
+
+Base styles ของ preset ได้นำ font token ไปใช้กับเอกสารแล้ว หากต้องการเลือกแบบอักษร ให้เปลี่ยน token เหล่านั้นตามที่อธิบายไว้ใน [Typography](/guide/typography#site-typeface) ดู [Cascade layers](/guide/cascade-layers) เมื่อการประกาศแข่งขันกัน การโหลดกฎทีหลังไม่ได้ย้ายมันไปยัง layer ที่แรงกว่า
+
+---
+
+<GuideStudy id="defaults-inheritance" />
+
+## ตัดสินใจว่าสิ่งใดควรอยู่ในกราฟที่ใช้ร่วมกัน \{#shared-vocabulary\}
+
+| การตัดสินใจร่วมกัน | จุดที่นิยาม | อ่านต่อที่ |
+| --- | --- | --- |
+| ค่าที่ผู้ใช้งานควรเปลี่ยนไปพร้อมกัน | `@theme` ใน `theme.css` | [Theme tokens](/guide/theme) |
+| ค่าเริ่มต้นที่ทุกหน้าต้องการ | Native selector ใน `@layer defaults` | ตัวอย่างด้านบน |
+| องค์ประกอบของผลิตภัณฑ์ที่เกิดซ้ำ | Native class ใน `@layer components` | [Reusing styles](/guide/reusing-styles#keep-a-components-shared-appearance-together) |
+| ความสามารถของคลาสที่สร้างเมื่อถูกใช้ | `@utility` ใน stylesheet ที่นำเข้า | ตัวอย่างตัวช่วยด้านล่าง |
+| การประกาศ CSS หรือ nested style ที่ซ้ำกัน | `@mixin` ขยายด้วย `@apply` | [CSS reuse](/guide/reusing-styles) |
+| เงื่อนไข viewport หรือ container ที่มีชื่อ | `@custom-media` หรือ `@custom-container` | [Responsive design](/guide/responsive-design) |
+
+สำหรับ `theme.css` ที่นำเข้า ให้เริ่มจากค่าที่โปรเจกต์ของคุณต้องการ:
+
+```css name=styles/theme.css
+@theme {
+  --spacing-card: 1.5rem;
+}
+```
+
+Token นี้จะลงทะเบียน `p-card`, `gap-card` และ spacing family อื่นๆ ที่รับคีย์นี้ การประกาศของมันจะถูกปล่อยออกมาเมื่อโปรเจกต์ต้องการ การวางไว้ในกราฟ entry ไม่ได้ทำให้ token ปกติกลายเป็น static
+
+แชร์คำนิยามเพราะความหมายของมันถูกใช้ร่วมกัน สองฟีเจอร์ที่ใช้ตัวเลขเดียวกันในวันนี้อาจยังต้องการ token แยกกัน และองค์ประกอบเดียวที่ใช้หลายคลาสก็ไม่ได้จำเป็นต้องแยกเป็น component abstraction เสมอไป
+
+### รักษาความเป็นเจ้าของของ component ให้ชัดเจน \{#component-classes\}
+
+ตัวอย่างเช่น การแจ้งเตือนที่ใช้ร่วมกันสามารถอยู่ใน `components.css`:
+
+```css name=styles/components.css
+@layer components {
+  .notice {
+    padding: var(--spacing-md);
+    border: 1px solid var(--color-line-divider);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-raised);
+    color: var(--color-text-body);
+  }
+}
+```
+
+```html
+<aside class="notice">Your changes are saved locally.</aside>
+```
+
+Native selector นี้จัดสไตล์ให้ `.notice` โดยไม่ได้ลงทะเบียน utility ชื่อ `notice` ให้เขียนสถานะและเงื่อนไขที่ใช้ร่วมกันไว้ในกฎของ component สำหรับ class recipe ที่รับตัวปรับแต่งของ Master CSS ให้ใช้ `@utility` แทน [Reusing styles](/guide/reusing-styles) เปรียบเทียบทางเลือกเหล่านั้นพร้อมตัวอย่างที่ใช้งานได้จริง
+
+Native CSS ในกราฟ entry จะถูกปล่อยออกมาตามค่าเริ่มต้น รวมถึงกฎของ component ที่ไม่ได้ใช้ การตัดทอนแบบ native เป็นทางเลือกที่ต้องระบุเอง ดูได้ที่ [native pruning](/guide/optimizing-css-delivery#native-pruning) อย่าย้าย stylesheet ขนาดใหญ่ที่ใช้เฉพาะเส้นทางเข้ามาในกราฟโกลบอลเพียงเพื่อทำให้คำนิยามของมันมองเห็นได้
+
+---
+
+## เพิ่มตัวช่วยที่ใช้ร่วมกัน \{#custom-utilities\}
+
+คำนิยามแบบโกลบอลสามารถอธิบายพฤติกรรมที่จำเป็นในหลายฟีเจอร์ได้โดยไม่ต้องสร้างกฎสำหรับทุกคลาสที่เป็นไปได้ ตัวช่วยเหล่านี้จัดเรียงลิงก์ที่เกี่ยวข้อง อนุญาตให้เนื้อหานอกหน้าจอข้ามงานการเรนเดอร์ และยกเว้นกลุ่มนั้นออกจากการพิมพ์:
+
+<DemoConfiguredExample name="global-related-guides" title="ตัวช่วยที่ใช้ร่วมกัน กลุ่มลิงก์หนึ่งชุด" source={`@utility flow {
+  display: grid;
+  gap: var(--spacing-md);
+}
+
+@utility content-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 32rem;
+}
+
+@utility print-hidden {
+  @media print {
+    display: none;
+  }
+}`} html={`<section class="content-auto flow print-hidden p-md b-solid b(1) b-line-divider r-md bg-surface-raised">
+  <h2 class="m(0) text-lg font-regular">Related guides</h2>
+  <a class="text-sm fg-text-body underline" href="/guide/theme" target="_top">Choose shared theme values</a>
+  <a class="text-sm fg-text-body underline" href="/guide/responsive-design" target="_top">Adapt a layout to its available space</a>
+</section>`} caption="flow ให้ grid และ gap, print-hidden ลบกลุ่มออกในสื่อสิ่งพิมพ์, content-auto สามารถข้ามการเรนเดอร์นอกหน้าจอได้ โดย intrinsic size 32rem เป็นค่าประมาณสำรอง ไม่ใช่ความสูงคงที่ของส่วน" />
+
+วางคำนิยามเหล่านี้ไว้หลังการนำเข้า Master CSS ที่มีอยู่ หรือนำเข้าไฟล์ `utilities.css` จาก app entry คลาสเหล่านี้จะสร้าง CSS เมื่อถูกค้นพบใน markup ในแอปของคุณ ให้เปิดตัวอย่างก่อนพิมพ์เพื่อตรวจสอบ `print-hidden` และลบคลาสออกเมื่อต้องการให้ลิงก์ปรากฏในการพิมพ์ด้วย เลือกค่า [intrinsic-size estimate](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/contain-intrinsic-size) ให้เหมาะกับเนื้อหาในเลย์เอาต์ของคุณเอง
+
+---
+
+สำหรับการตรวจสอบข้ามหน้าและลำดับการปรับแต่งตามเอาต์พุต ดูได้ที่ [Optimizing CSS delivery](/guide/optimizing-css-delivery)
+
+## เก็บการส่งมอบเฉพาะจุดไว้เฉพาะจุด \{#organize-global-files\}
+
+ให้ app entry มุ่งเน้นไปที่สไตล์ที่ใช้ร่วมกันข้ามหน้า Integration จะส่งมอบคำนิยามของโปรเจกต์ให้กับ route stylesheet โดยไม่ต้องนำเข้า Master CSS เต็มอีกครั้ง ใช้ `@reference` สำหรับคำนิยามเพิ่มเติมที่อยู่นอกกราฟนั้น ซึ่งจะไม่ส่งมอบ native CSS ที่ถูกอ้างอิง ตัวโหลดของเส้นทางยังคงเป็นเจ้าของในการส่งมอบกฎเฉพาะจุดของตัวเอง
+
+ใช้ [Route-level styles](/guide/route-level-styles) สำหรับการตั้งค่านั้น และ [Monorepo](/guide/monorepo) เมื่อแอปที่แยกกันต้องการกราฟ entry ที่แยกกัน หลังจากแยกไฟล์โกลบอลแล้ว ให้ตรวจสอบทั้งหน้าที่ใช้คำนิยามของมันและหน้าที่ไม่ได้ใช้: สไตล์ที่ใช้ร่วมกันควรยังคงมาผ่าน app entry และกฎเฉพาะเส้นทางควรยังคงมีเจ้าของเฉพาะจุดของตัวเอง

@@ -1,0 +1,89 @@
+import DocumentExample from '@master/internal-site/components/DocumentExample.astro'
+import ReferenceIllustration from '~/site/reference/ReferenceIllustration.astro'
+import GuideStudy from '~/site/content/guide/components/GuideStudy.astro'
+import TypeIllustration from './components/TypeIllustration.astro'
+import Class2CSS from '~/site/components/Class2CSS.astro'
+import FoundationTypography from '@master/internal-site/demo/foundations/FoundationTypography.astro'
+import FoundationTypeComparison from '@master/internal-site/demo/foundations/FoundationTypeComparison.astro'
+
+## ภาพรวม [sr-only] \{#overview\}
+
+ใช้ `text-<token>` สำหรับการจัดการตัวอักษรแบบครบชุด: ขนาดฟอนต์ ความสูงบรรทัด และระยะห่างระหว่างตัวอักษรในคลาสเดียว ส่วนน้ำหนัก ตระกูลฟอนต์ และสี ให้เพิ่มเป็นคลาสแยกต่างหาก
+
+<FoundationTypography />
+
+<DocumentExample>
+
+```html
+<!-- @MARK text-xs --><!-- @MARK text-2xl --><!-- @MARK text-sm --><!-- @MARK font-regular -->
+<p class="text-xs font-regular fg-text-muted">Field notes / 024</p>
+<h2 class="text-2xl font-regular fg-text-strong">Make room for the details.</h2>
+<p class="text-sm">A consistent type scale helps readers move from the main idea to the supporting detail.</p>
+```
+
+<Class2CSS classes={['text-2xl', 'font-regular']} />
+
+</DocumentExample>
+
+ลำดับชั้นนี้ใช้ขนาด ระยะห่าง และบทบาทของข้อความ โดยยังคงน้ำหนักตัวอักษรแบบปกติ เพิ่มการเน้นเฉพาะจุดที่เนื้อหาต้องการเท่านั้น หัวข้อไม่จำเป็นต้องใช้น้ำหนักตัวหนาเป็นค่าเริ่มต้น ดู [Text](/reference/tokens/text) สำหรับรูปแบบทั้งหมดและวิธีเพิ่มรูปแบบใหม่
+
+---
+
+## รูปแบบข้อความและขนาดฟอนต์ \{#without-vs-with-text-token\}
+
+`font-<size>` เปลี่ยนเฉพาะขนาดฟอนต์ โดยยังคงความสูงบรรทัดและระยะห่างระหว่างตัวอักษรที่สืบทอดมา ส่วน `text-<token>` จะกำหนดค่าทั้งสามอย่างพร้อมกัน ลองเปรียบเทียบขนาดเดียวกันในทั้งสองรูปแบบ:
+
+<TypeIllustration />
+
+<FoundationTypeComparison />
+
+<DocumentExample>
+
+```html
+<!-- @MARK font-3xl --><!-- @MARK text-3xl -->
+<div class="leading-md tracking-normal">
+  <p class="font-3xl">Designing for a clearer reading experience.</p>
+  <p class="text-3xl">Designing for a clearer reading experience.</p>
+</div>
+```
+
+<Class2CSS classes={['font-3xl', 'text-3xl']} />
+
+</DocumentExample>
+
+ใช้ `text-<token>` สำหรับสไตล์เนื้อหา หัวข้อ และข้อความแสดงผล ใช้ `font-<size>`, `leading-<token>` หรือ `tracking-<token>` เฉพาะเมื่อการออกแบบต้องการแยกออกจากรูปแบบมาตรฐานอย่างตั้งใจ
+
+คำนำหน้า `font-` ยังรองรับคีย์ตระกูลฟอนต์และน้ำหนักด้วย: `font-sans` เลือกตระกูลฟอนต์ และ `font-bold` กำหนดน้ำหนัก ตั้งชื่อคัสตอมให้แตกต่างกันในแต่ละเนมสเปซ ดู [Font](/reference/tokens/font) สำหรับรายการค่าและกฎการแก้ไขชื่อ
+
+---
+
+## ฟอนต์หลักของเว็บไซต์ \{#site-typeface\}
+
+กำหนดฟอนต์ของแอปพลิเคชันเพียงครั้งเดียวใน `@theme` เลเยอร์ฐานของพรีเซ็ตจะนำไปใช้กับเอกสารโดยอัตโนมัติ มาร์กอัปจึงไม่จำเป็นต้องใส่คลาสฟอนต์
+
+```css name=globals.css
+@import "@master/css";
+
+@theme {
+  --font-sans: "Geist", "Noto Sans TC";
+  --font-mono: "IBM Plex Mono";
+  --font-feature-sans: "ss02", "ss03", "ss04", "ss06", "ss07", "ss08";
+  --font-feature-mono: "cv01", "cv02", "cv29";
+}
+```
+
+เลเยอร์ฐานจะแปลง `--font-sans` ผ่าน `--font-family-sans` และนำไปใช้กับ `body` และ shadow host และแปลง `--font-mono` ผ่าน `--font-family-mono` เพื่อใช้กับ `code`, `kbd`, `samp` และ `pre` ส่วนโทเค็น `--font-feature-*` เป็นทางเลือกและจะย้อนกลับเป็น `normal` หากไม่ได้กำหนด ขณะที่ตัวควบคุมฟอร์มจะสืบทอดฟอนต์จากองค์ประกอบโดยรอบ โหลดไฟล์ฟอนต์ด้วย `@font-face` หรือสไตล์ชีตของผู้ให้บริการ สำหรับองค์ประกอบเดี่ยว ให้ใช้คลาสอย่าง `font-mono` แทน
+
+<ReferenceIllustration id="font-loading-boundary" />
+
+## ตรวจสอบด้วยข้อความจริง \{#verify-with-real-text\}
+
+ทดสอบหัวข้อสั้น หัวข้อยาว และย่อหน้าเต็มตามความกว้างเนื้อหาจริง ทำซ้ำบนหน้าจอแคบและขนาดตัวอักษรที่ใหญ่ขึ้น สังเกตการตัดบรรทัด รวมถึงวรรณยุกต์หรือหางตัวอักษรที่อาจถูกตัด ไม่ใช่ดูแค่ขนาดฟอนต์ที่คำนวณได้
+
+<ReferenceIllustration id="reading-measure" />
+
+<GuideStudy id="type-content-height" />
+
+ลองใส่ `Launch notes / 發布紀錄` ในหัวข้อเดียวกัน ใน Chrome DevTools ให้เลือกหัวข้อนั้นแล้วเปิด **Elements → Computed → Rendered Fonts** เพื่อเปรียบเทียบฟอนต์ที่ใช้กับอักษรทั้งสองชุด หากข้อความละตินใช้ Geist และข้อความภาษาจีนใช้อีกฟอนต์หนึ่ง ทั้งคู่ก็ยังอาจมีรายการ `font-family` ที่คำนวณได้เหมือนกัน ตรวจสอบอักขระที่ขึ้นบรรทัดใหม่ก่อนปรับโทเค็นขนาดที่ใช้ร่วมกัน
+
+การประกาศชื่อตระกูลฟอนต์เป็นเพียงคำขอ ไม่ใช่เครื่องยืนยันว่าไฟล์ฟอนต์โหลดสำเร็จหรือมีอักขระครบทุกตัว ควรตรวจสอบฟอนต์ที่เรนเดอร์จริง โดยเฉพาะเมื่อข้อความละตินและ CJK อยู่ร่วมบรรทัดเดียวกัน ปล่อยให้คอนเทนเนอร์ขยายความสูงตามข้อความได้อิสระ อย่าล็อกความสูงของการ์ดเพียงเพื่อรักษาจำนวนบรรทัดของตัวอย่างภาษาอังกฤษ

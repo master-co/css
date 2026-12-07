@@ -1,0 +1,281 @@
+import DocumentExample from '@master/internal-site/components/DocumentExample.astro'
+import DocumentComparison from '@master/internal-site/components/DocumentComparison.astro'
+import TransitionIllustration from './components/TransitionIllustration.astro'
+import Class2CSS from '~/site/components/Class2CSS.astro'
+import DemoViewTransition from '@master/internal-site/demo/DemoViewTransition.astro'
+
+## ภาพรวม [sr-only] \{#overview\}
+เชื่อมโยงรูปภาพและหัวข้อของบทความให้ต่อเนื่องกันเมื่อผู้อ่านย้ายจากหน้ารวมไปยังหน้ารายละเอียด ใช้ Master CSS สำหรับเลย์เอาต์ ใช้ CSS เนทีฟสำหรับการเปลี่ยนผ่าน และใช้ JavaScript สำหรับการเปลี่ยนสถานะ อินเทอร์เฟซที่ใช้งานได้ต้องมาก่อน: ผู้อ่านต้องยังเข้าถึงบทความได้แม้ไม่มีแอนิเมชัน
+
+## จากรายการบทความสู่หน้ารายละเอียด \{#article-list-to-detail\}
+
+(คลิก) เปิดบทความใดก็ได้ แล้วกลับมายังการ์ดของมัน สังเกตรูปภาพ ชื่อเรื่อง และวันที่เมื่อตำแหน่งเปลี่ยนไป โฟกัสของคีย์บอร์ดจะย้ายไปยังหัวข้อบทความ และย้อนกลับไปยังปุ่มที่เลือกไว้
+
+<DemoViewTransition example="articles" />
+
+นี่คือการเปลี่ยนผ่านแบบ **same-document**: JavaScript แทนที่ชุดข้อมูลโดยไม่ได้นำทางไปยัง URL อื่น เบราว์เซอร์จะสร้างแอนิเมชันการส่งต่อภาพให้ ส่วนการกำหนดเส้นทาง การโหลดข้อมูล ประวัติเบราว์เซอร์ และโฟกัสยังคงเป็นหน้าที่ของแอปพลิเคชัน สำหรับการนำทางข้ามหน้าจริง ให้ใช้ [สูตร cross-document](#cross-document-transitions) ในส่วนท้ายของคู่มือนี้
+
+<TransitionIllustration />
+
+## สิ่งที่เบราว์เซอร์สร้างแอนิเมชัน \{#what-the-browser-animates\}
+
+CSS `transition` จะค่อยๆ เปลี่ยนค่าพร็อพเพอร์ตี้บนองค์ประกอบที่ยังคงอยู่ในหน้าเดิม แต่ view transition สามารถเชื่อมโยงโหนด DOM และเลย์เอาต์ที่ต่างกันได้: เบราว์เซอร์จะจับภาพมุมมองเก่า รันการอัปเดตของคุณ จากนั้นสร้างต้นไม้ pseudo-element ชั่วคราวสำหรับภาพเก่าและมุมมองใหม่ แล้วสร้างแอนิเมชันให้ต้นไม้นั้นเหนือเอกสาร เมื่อแอนิเมชันเริ่มขึ้น DOM ได้เปลี่ยนไปแล้ว
+
+หากไม่มีองค์ประกอบที่ตั้งชื่อไว้ เบราว์เซอร์มักจะ crossfade มุมมองหลัก การเพิ่มชื่อที่ตรงกันช่วยให้ส่วนที่เลือกเคลื่อนที่และปรับขนาดแยกจากกันได้ เบราว์เซอร์จัดเตรียมแอนิเมชันเริ่มต้นเหล่านั้นให้ คุณไม่จำเป็นต้องวัดเลย์เอาต์ทั้งสองหรือเขียน keyframe การเคลื่อนที่เอง ดู [โมเดลการเรนเดอร์ View Transition](https://www.w3.org/TR/css-view-transitions-1/#rendering-model)
+
+<TransitionIllustration name="capture-lifecycle" />
+
+## สร้างการเปลี่ยนผ่านของบทความ \{#build-the-article-transition\}
+
+สมมติว่าคุณได้ [ติดตั้ง](/guide/installation) Master CSS แล้ว วางมาร์กอัปต่อไปนี้ใน body ของเอกสาร โหลด `article-transitions.css` ใน head และโหลด `article-transitions.js` เป็นโมดูล แทนที่พาธรูปภาพด้วยพาธจากโปรเจกต์ของคุณ ตัวอย่างย่อนี้ทำสำหรับหนึ่งบทความ ส่วนตัวอย่างสดใช้รูปแบบการตั้งชื่อเดียวกันกับสองบทความ
+
+คงยูทิลิตีเลย์เอาต์ไว้บนองค์ประกอบ แอตทริบิวต์ `style` แบบเนทีฟให้ตัวตนของแต่ละการจับภาพ ส่วน `.article-capture` กำหนดกลุ่มสไตล์การเปลี่ยนผ่านที่ใช้ร่วมกัน
+
+```html name=article-list.html
+<section data-articles class="max-w-xl mx-auto p-md">
+  <article class="grid gap-md">
+    <img class="article-capture block w-full h-auto"
+      style="view-transition-name: article-aurora-image"
+      src="/images/article-aurora.jpg" width="1200" height="750"
+      alt="A mountain ridge under soft light" />
+    <time class="article-capture block text-sm"
+      style="view-transition-name: article-aurora-date"
+      datetime="2026-05-12">May 12, 2026</time>
+    <h2 class="article-capture text-xl m(0)"
+      style="view-transition-name: article-aurora-title">
+      Designing transitions that preserve context
+    </h2>
+    <button type="button" data-read-more>Read article</button>
+  </article>
+</section>
+
+<template id="article-detail">
+  <article class="grid gap-lg">
+    <img class="article-capture block w-full h-auto"
+      style="view-transition-name: article-aurora-image"
+      src="/images/article-aurora.jpg" width="1200" height="750"
+      alt="A mountain ridge under soft light" />
+    <time class="article-capture block text-sm"
+      style="view-transition-name: article-aurora-date"
+      datetime="2026-05-12">May 12, 2026</time>
+    <h1 tabindex="-1" class="article-capture text-3xl m(0)"
+      style="view-transition-name: article-aurora-title">
+      Designing transitions that preserve context
+    </h1>
+    <p>The image, title and date retain their identity in a new layout.</p>
+    <button type="button" data-back>Back to collection</button>
+  </article>
+</template>
+```
+
+เทมเพลตจะยังไม่ทำงานจนกว่าจะถูกแทรกลงใน DOM ชื่อของมันจึงไม่ชนกับหน้ารวม โหลดสไตล์ชีตนี้หนึ่งครั้งสำหรับฟีเจอร์นี้ จังหวะเวลาจะมีผลกับการจับภาพบทความ ส่วนที่เหลือของมุมมองยังคงใช้ crossfade เริ่มต้นของเบราว์เซอร์
+
+```css name=article-transitions.css
+@layer components {
+  .article-capture {
+    view-transition-class: article;
+  }
+
+  ::view-transition-group(.article) {
+    animation-duration: .5s;
+    animation-timing-function: ease-in-out;
+  }
+}
+```
+
+เบราว์เซอร์ที่รองรับการเปลี่ยนผ่านแบบตั้งชื่อแต่ไม่รองรับ `view-transition-class` ยังคงจับคู่ชื่อได้ โดยจะใช้จังหวะเวลาเริ่มต้น สำหรับชื่อคงที่ `::view-transition-group(article-aurora-image)` ก็เป็นเป้าหมายโดยตรงที่ถูกต้องเช่นกัน
+
+เตรียมเนื้อหาให้พร้อมก่อนเริ่มการเปลี่ยนผ่าน ในเส้นทางที่มีแอนิเมชัน การถอดรหัสรูปภาพจะเกิดขึ้นก่อนการจับภาพ; รูปภาพที่โหลดไม่สำเร็จยังคงอนุญาตให้นำทางได้และคงข้อความ alternative text ไว้ การแทนที่ DOM จริงเกิดขึ้นภายใน callback:
+
+```js name=article-transitions.js
+const root = document.querySelector('[data-articles]')
+const detail = document.querySelector('#article-detail')
+const list = document.createElement('template')
+list.content.append(...root.cloneNode(true).childNodes)
+const motion = matchMedia('(prefers-reduced-motion: reduce)')
+let active
+let revision = 0
+
+motion.addEventListener('change', () => {
+  if (motion.matches) active?.skipTransition()
+})
+
+async function changeView(content, focusSelector) {
+  const request = ++revision
+  active?.skipTransition()
+  const update = () => {
+    if (request !== revision) return
+    root.replaceChildren(content)
+    const target = root.querySelector(focusSelector)
+    target.focus({ preventScroll: true })
+    target.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+  }
+  if (!document.startViewTransition || motion.matches) {
+    update()
+    return
+  }
+
+  await Promise.all([...content.querySelectorAll('img')].map(image =>
+    image.decode().catch(() => {})
+  ))
+  if (request !== revision) return
+  if (motion.matches) { update(); return }
+  const transition = document.startViewTransition(update)
+  active = transition
+  // Skipping an animation does not mean the DOM update failed.
+  transition.ready.catch(() => {})
+  const clear = () => { if (active === transition) active = undefined }
+  transition.finished.then(clear, clear)
+  // Let the caller handle an actual update error. Do not run update twice.
+  await transition.updateCallbackDone
+}
+
+root.addEventListener('click', event => {
+  if (!(event.target instanceof Element)) return
+  if (event.target.closest('[data-read-more]')) {
+    changeView(document.importNode(detail.content, true), 'h1').catch(reportError)
+  } else if (event.target.closest('[data-back]')) {
+    changeView(document.importNode(list.content, true), '[data-read-more]').catch(reportError)
+  }
+})
+```
+
+สำหรับหลายบทความ ให้กำหนดชื่อที่เสถียรแก่แต่ละส่วนโดยอิงจาก ID ของบทความ และคืนโฟกัสกลับไปยังปุ่มของบทความนั้น ดึงข้อมูลให้เสร็จก่อนเริ่มการเปลี่ยนผ่านแทนการค้างการเรนเดอร์ไว้ระหว่างรอคำขอเครือข่าย ใน React ให้ commit การอัปเดตสถานะด้วย `flushSync()` ภายใน callback; การเรียก state setter เพียงอย่างเดียวไม่ได้รับประกันว่า DOM ใหม่จะพร้อมสำหรับการจับภาพ เฟรมเวิร์กที่มีการเชื่อมต่อ transition ของตัวเองควรเป็นผู้จัดการขอบเขตการ commit นั้น
+
+## การตั้งชื่อสแนปช็อต \{#naming-snapshots\}
+
+`view-transition-name` เดียวกันต้องไม่ซ้ำกันในบรรดาองค์ประกอบที่เรนเดอร์อยู่ในแต่ละสถานะที่ถูกจับภาพ การใช้ซ้ำ **ข้าม** สถานะเก่าและใหม่คือสิ่งที่สร้างคู่; การใช้ซ้ำสองครั้ง **ภายใน** สถานะใดสถานะหนึ่งจะทำให้การเปลี่ยนผ่านถูกข้ามไป ชื่อที่มีเฉพาะในสถานะเก่าจะออก; ชื่อที่มีเฉพาะในสถานะใหม่จะเข้า
+
+| ตัวระบุ | วัตถุประสงค์ | ใช้ร่วมกันภายในหนึ่งสถานะได้หรือไม่? |
+| --- | --- | --- |
+| HTML `class="article-capture"` | เลือกองค์ประกอบจริงด้วย CSS ปกติ | ได้ |
+| `view-transition-name: article-aurora-image` | จับคู่การจับภาพเก่าหนึ่งอันกับใหม่หนึ่งอัน | ไม่ได้ |
+| `view-transition-class: article` | เลือกกลุ่มที่ตั้งชื่อไว้หลายกลุ่มด้วย `::view-transition-group(.article)` | ได้ |
+
+จุดใน `::view-transition-group(.article)` อ้างถึง **transition class** ไม่ใช่คลาส HTML การกำหนด transition class เพียงอย่างเดียวไม่ได้สร้างการจับภาพที่มีชื่อ [ตัวอย่างการจัดกลุ่มของแพลตฟอร์ม](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/view-transition-class#examples) แสดงความแตกต่างนี้
+
+<TransitionIllustration name="capture-identity" />
+
+ใช้ตัวระบุ CSS ที่เสถียรและถูกต้อง เช่น `article-aurora-image`; อย่าใช้ชื่อเรื่องหรือข้อความผู้ใช้ทั่วไปเป็นชื่อ `view-transition-name: match-element` ให้เบราว์เซอร์กำหนดตัวตนเมื่อ **องค์ประกอบ DOM เดิม** ยังคงอยู่หลังการอัปเดต เช่น การเรียงลำดับรายการที่มีคีย์ใหม่ มันไม่ได้จับคู่โหนดที่ถูกแทนที่หรือเอกสารที่แยกจากกัน ตัวอย่างนี้แทนที่โหนด จึงใช้ชื่อที่ระบุชัดเจน
+
+## การจัดสไตล์ pseudo-element ของการเปลี่ยนผ่าน \{#styling-transition-pseudo-elements\}
+
+สำหรับการเปลี่ยนผ่านระดับเอกสาร pseudo-element จะเริ่มต้นที่ document root แม้ว่าองค์ประกอบที่ตั้งชื่อไว้จะอยู่ลึกเข้าไปในคอมโพเนนต์ก็ตาม ต้นไม้เริ่มต้นประกอบด้วยกลุ่มสำหรับ `root` และกลุ่มสำหรับแต่ละการจับภาพที่มีชื่อ แต่ละกลุ่มประกอบด้วยคู่ภาพที่มีลูก old และ/หรือ new
+
+<TransitionIllustration name="capture-tree" />
+
+ลูก old เก็บสแนปช็อตแบบนิ่ง; ลูก new แสดงการเรนเดอร์สดขององค์ประกอบที่อัปเดตแล้ว สิ่งเหล่านี้คือการแสดงผลทางภาพ ไม่ใช่สำเนาอินเทอร์แอกทีฟเพิ่มเติมของมาร์กอัปของคุณ
+
+กำหนด duration และ easing บน `::view-transition-group(...)` เพื่อปรับการเคลื่อนที่และการปรับขนาด แอนิเมชัน old/new เริ่มต้นของเบราว์เซอร์จะสืบทอดจังหวะเวลามาจากกลุ่มของมัน เลือก `::view-transition-old(...)` และ `::view-transition-new(...)` เมื่อต้องการเปลี่ยนวิธีผสานเนื้อหาที่ออกและเข้า การใช้ shorthand `animation` บนกลุ่มอาจแทนที่แอนิเมชันการเคลื่อนที่ที่เบราว์เซอร์สร้างขึ้น ดังนั้นให้เขียนทับเฉพาะพร็อพเพอร์ตี้ที่ตั้งใจจะเปลี่ยน
+
+เก็บตัวเลือกไว้ในสไตล์ชีตระดับโกลบอลที่ฟีเจอร์เป็นเจ้าของ: `.card::view-transition-old(...)` ที่จำกัดสโคปในคอมโพเนนต์ไม่สามารถจับคู่กับต้นไม้ระดับ document-root ได้ คำว่า “โกลบอล” ในที่นี้หมายถึงระยะการเข้าถึงของตัวเลือก ไม่ได้บังคับให้ต้องรวมกฎของทุกฟีเจอร์ไว้ในไฟล์เดียวทั้งแอปพลิเคชัน
+
+## การเลือกระหว่างคลาสหรือ CSS เนทีฟ \{#choosing-classes-or-native-css\}
+
+Master CSS สามารถเขียนพร็อพเพอร์ตี้และตัวเลือกเนทีฟเหล่านี้ได้ สำหรับการจับภาพคงที่ขนาดเล็ก โค้ดต่อไปนี้เทียบเท่ากับการประกาศเนทีฟ:
+
+<DocumentExample>
+
+```html
+<html class="(animation-duration:.5s)::view-transition-group(.article)">
+  <body>
+    <img class="(view-transition-name:article-aurora-image) (view-transition-class:article)"
+      src="/images/article-aurora.jpg" alt="A mountain ridge" />
+  </body>
+</html>
+```
+
+<Class2CSS classes={[
+  '(view-transition-name:article-aurora-image)',
+  '(view-transition-class:article)',
+  '(animation-duration:.5s)::view-transition-group(.article)'
+]} />
+
+</DocumentExample>
+
+ยูทิลิตี pseudo-element ต้องอยู่บน `html` ไม่ใช่บนรูปภาพ ในคอมโพเนนต์ที่ mount ขึ้นมา การเพิ่มคลาสนั้นหมายถึงต้องจัดการอายุการใช้งานของมันบน root ที่ใช้ร่วมกันด้วย เมื่อตัวเลือกแอนิเมชัน keyframe และเงื่อนไขการเคลื่อนไหวมีมากขึ้น สไตล์ชีตเนทีฟจะช่วยรวมการตัดสินใจที่เกี่ยวข้องไว้ด้วยกันและทำให้ตรวจสอบสโคปได้ง่ายขึ้น
+
+สำหรับตัวตนที่ขับเคลื่อนด้วยข้อมูล ให้กำหนดพร็อพเพอร์ตี้เนทีฟแทนการประกอบคลาสยูทิลิตีใหม่:
+
+```js
+// article.id is a stable slug controlled by the application, such as "aurora".
+image.style.viewTransitionName = `article-${article.id}-image`
+```
+
+การสแกนแบบสแตติกไม่ได้รันการแทรกสตริง คลาสที่ประกอบขึ้นอย่าง `'(view-transition-name:article-' + id + '-image)'` ไม่ใช่คลาสฉบับเต็มในซอร์ส ค่า style เนทีฟไม่จำเป็นต้องสร้างกฎใหม่ อีกทางเลือกที่ถูกต้องคือคลาสยูทิลิตีฉบับเต็มที่อ้างอิงคัสตอมพร็อพเพอร์ตี้ CSS ดู [การเปลี่ยนค่าโดยไม่เปลี่ยนคลาส](/guide/scanning-and-pruning#keep-changing-values-out-of-class-names)
+
+ใช้คลาสในจุดที่ช่วยให้การตัดสินใจเฉพาะจุดอ่านง่าย สำหรับฟีเจอร์นี้ ค่าเริ่มต้นคือยูทิลิตีเลย์เอาต์ในมาร์กอัป ตัวตนในข้อมูลหรือสไตล์เนทีฟ และตัวเลือกการเปลี่ยนผ่านใน CSS การแบ่งแบบนี้ช่วยให้ผู้ช่วย AI มีตำแหน่งที่ชัดเจนในการแก้ไขแต่ละส่วน เป็นคำแนะนำในการเขียน ไม่ใช่ข้อจำกัดใน Master CSS
+
+## การเปลี่ยนผ่านข้ามเอกสาร \{#cross-document-transitions\}
+
+เมื่อบทความมี URL ของตัวเอง ให้คงลิงก์ปกติไว้และปล่อยให้เบราว์เซอร์นำทาง ทั้งสองหน้าต้องอยู่บน origin เดียวกันและเปิดใช้งานร่วมกัน ใส่โค้ดนี้ในสไตล์ชีตที่โหลดโดย **ทั้งสอง** เอกสาร:
+
+```css name=page-transitions.css
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+```
+
+ในหน้ารวม ให้ลิงก์ไปยัง URL จริงของบทความ รูปภาพที่ใช้ร่วมกันใช้ชื่อที่ระบุชัดเจนเหมือนกันในทั้งสองหน้า:
+
+```html name=collection.html
+<a href="/articles/aurora/">
+  <img src="/images/article-aurora.jpg" alt="Read the Aurora article"
+    style="view-transition-name: article-aurora-image" />
+</a>
+```
+
+```html name=article.html
+<article>
+  <img src="/images/article-aurora.jpg" alt="A mountain ridge"
+    style="view-transition-name: article-aurora-image" />
+  <h1>The Aurora article</h1>
+  <a href="/articles/">Back to collection</a>
+</article>
+```
+
+<TransitionIllustration name="capture-navigation" />
+
+อย่าห่อ `location.href` ไว้ใน `startViewTransition()`: callback นั้นควบคุมการอัปเดตเอกสารปัจจุบัน การเปลี่ยนผ่านข้ามเอกสารใช้การนำทางของเบราว์เซอร์ที่เข้าเงื่อนไข ไม่ใช่ callback ของแอปพลิเคชัน หากเราเตอร์ดักจับลิงก์และสลับ DOM ปัจจุบัน ให้ใช้การเชื่อมต่อแบบ same-document แทน เบราว์เซอร์ที่ไม่รองรับยังคงตามลิงก์ไปได้ตามปกติ การรองรับ API แบบ same-document ไม่ได้แปลว่ารองรับแบบ cross-document; ตรวจสอบ [ข้อกำหนดและวงจรชีวิตแบบ cross-document](https://developer.chrome.com/docs/web-platform/view-transitions/cross-document)
+
+## การลดการเคลื่อนไหว \{#reduced-motion\}
+
+ตัวอย่างแบบ same-document จะตรวจสอบค่ากำหนดของผู้ใช้ก่อนเริ่มและข้ามแอนิเมชันที่กำลังเล่นอยู่หากค่ากำหนดเปลี่ยนไป ส่วนสไตล์ชีตแบบ cross-document จะปิดแอนิเมชันการนำทางภายใต้ค่ากำหนดเดียวกัน ทั้งสองแบบไม่ได้เปลี่ยนปลายทางหรือขัดขวางการโต้ตอบ
+
+การเขียนทับระยะเวลาด้วย `@motion-safe` เพียงอย่างเดียว **ไม่ได้** ปิดการเปลี่ยนผ่านเริ่มต้นของเบราว์เซอร์: เมื่อการเขียนทับนั้นไม่ตรงเงื่อนไข แอนิเมชันเริ่มต้นจะยังคงอยู่ ให้ควบคุมที่ตัวการเปลี่ยนผ่านเอง หากเราเตอร์เป็นผู้เริ่มต้น ให้ใช้การจัดการการเคลื่อนไหวของมัน หรือปิดแอนิเมชันของ pseudo-element ที่เกี่ยวข้องในกฎ reduced-motion
+
+## ค่าสำรองเมื่อไม่รองรับ \{#fallbacks\}
+
+อ็อบเจ็กต์ transition เปิดเผยหมุดหมายสำคัญสามจุดที่ต่างกัน:
+
+<DocumentComparison>
+
+| Promise | สิ่งที่บอกให้รู้ |
+| --- | --- |
+| `updateCallbackDone` | callback อัปเดต DOM เสร็จสมบูรณ์ หรือล้มเหลว |
+| `ready` | แอนิเมชันพร้อมทำงาน หรือถูกข้ามก่อนเริ่ม |
+| `finished` | การเปลี่ยนผ่านจบลงแล้ว รวมถึงแอนิเมชันที่ถูกข้าม; จะ reject หากการอัปเดตล้มเหลว |
+
+</DocumentComparison>
+
+การที่ `finished` resolve ไม่ได้พิสูจน์ว่าแอนิเมชันเล่นจนจบ ตัวอย่างหลักจัดการการ reject ของ `ready` โดยไม่รันการอัปเดตซ้ำ และส่งต่อข้อผิดพลาดของการอัปเดตไปยัง `reportError` ในแอปพลิเคชันจริง ให้แทนที่การรายงานนั้นด้วย error boundary หรือ UI กู้คืนของคุณ ดู [สัญญาของ update callback](https://developer.mozilla.org/en-US/docs/Web/API/ViewTransition/updateCallbackDone)
+
+## ตรวจสอบการโต้ตอบทั้งหมด \{#verify-the-complete-interaction\}
+
+เปิดบทความทั้งสองด้วยตัวชี้และคีย์บอร์ด จากนั้นย้อนกลับ ตรวจสอบโฟกัส ตัวตนของบทความ และการเลื่อนหน้าจอที่ใช้งานได้ รวมถึงบนหน้าจอแคบ ทำซ้ำโดยเปิดการลดการเคลื่อนไหวและเมื่อปิดใช้งาน API: การเปลี่ยนเนื้อหาเดิมต้องยังคงทำงานได้
+
+หากเนื้อหาเปลี่ยนแต่ไม่มีการเคลื่อนไหว ให้ตรวจสอบเงื่อนไขเหล่านี้:
+
+- แต่ละชื่อที่เรนเดอร์ปรากฏหนึ่งครั้งในสถานะเก่าและหนึ่งครั้งในสถานะใหม่เมื่อต้องการจับคู่
+- callback ได้ commit การเปลี่ยนแปลง DOM จริงก่อนที่จะเสร็จสิ้น
+- ตัวเลือก pseudo-element ชี้ไปที่ document root และ CSS ของมันถูกโหลดแล้ว
+- รูปภาพมีขนาดและพร้อมแสดงผล; รูปภาพที่โหลดไม่ได้ต้องไม่บล็อกการอัปเดต
+- viewport คงที่ตลอดการจับภาพและแอนิเมชัน iframe ที่ปรับขนาดตามเนื้อหาซึ่งเปลี่ยนความสูงอาจยกเลิกการเปลี่ยนผ่านที่ถูกต้องได้ การใช้ viewport คงที่พร้อมการเลื่อนภายในช่วยหลีกเลี่ยงปัญหานี้
+
+สังเกตเฟรมระหว่างที่แอนิเมชันกำลังเล่น ไม่ใช่ดูแค่ DOM สุดท้ายหรือ promise `finished` [อัลกอริทึมเฟรมของ view transition](https://www.w3.org/TR/css-view-transitions-1/#handle-transition-frame) จะข้ามแอนิเมชันอย่างชัดเจนเมื่อขนาดของ snapshot containing block เปลี่ยนไป

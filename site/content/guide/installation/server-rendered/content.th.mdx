@@ -1,0 +1,468 @@
+---
+{
+  "title": "ตั้งค่า Master CSS ในแอปที่เรนเดอร์จากเซิร์ฟเวอร์",
+  "description": "Build Master CSS ด้วย Vite แล้วโหลดจากเทมเพลต PHP, Laravel, Rails, WordPress, Shopify, ASP.NET Core, Blazor หรือ Express",
+  "category": "การผสานรวม"
+}
+---
+
+import DocumentComparison from '@master/internal-site/components/DocumentComparison.astro'
+import DocumentDisclosure from '@master/internal-site/components/DocumentDisclosure.astro'
+import InstallationPreview from '@master/internal-site/demo/DemoInstallation.astro'
+import StepSection from '@master/internal-site/components/StepSection.astro'
+import Step from '@master/internal-site/components/Step.astro'
+import StepL from '@master/internal-site/components/StepL.astro'
+import StepR from '@master/internal-site/components/StepR.astro'
+import IntegrationCover from '~/site/components/IntegrationCover.astro'
+import light from '~/site/assets/images/integrations/server-rendered/cover-light.webp'
+import dark from '~/site/assets/images/integrations/server-rendered/cover-dark.webp'
+
+<IntegrationCover images={{ light, dark }} alt="Master CSS พร้อมสัญลักษณ์เซิร์ฟเวอร์" />
+
+เมื่อเซิร์ฟเวอร์หรือ CMS เป็นผู้เรนเดอร์ HTML, Vite จะ build asset ของ Master CSS และโฮสต์จะโหลดไฟล์ที่ build แล้ว ซึ่งครอบคลุม PHP, Rails, WordPress, Shopify, ASP.NET Core, Blazor และ Express ส่วน [Laravel](#laravel) ใช้ Vite pipeline ของตัวเอง โฮสต์ยังคงให้บริการหน้าเว็บ เส้นทาง และ asset อื่นๆ เลือก [ส่วนของโฮสต์ของคุณ](#hosts) ก่อนทำตามขั้นตอนร่วมกัน: เส้นทางเทมเพลตและ public directory ของมันจะเป็นตัวกำหนดว่าอะไรถูกสแกนและให้บริการ stylesheet จากที่ใด โปรเจกต์ Laravel สามารถข้ามไปยัง [Vite pipeline ที่มีอยู่เดิม](#laravel) ได้เลย
+
+## การติดตั้ง \{#installation\}
+
+<StepSection>
+  <Step $row>
+    <StepL>
+      ### ติดตั้ง Vite และ Master CSS \{#install-vite-and-master-css\}
+      ในรูทของโปรเจกต์ที่มีอยู่หรือไดเรกทอรีธีม ให้ติดตั้ง Vite และ Master CSS Vite integration รัน `npm init -y` ก่อนหากไดเรกทอรียังไม่มี `package.json`
+    </StepL>
+    <StepR>
+      ```bash
+      npm install @master/css@VERSION
+      npm install -D vite @master/css-vite@VERSION
+      ```
+    </StepR>
+  </Step>
+  <Step $row>
+    <StepL>
+      ### ตั้งค่า Vite \{#configure-vite\}
+      Build asset entry ลงในไดเรกทอรี public asset ของโฮสต์ ตั้งค่า `outDir` ตาม [ตารางโฮสต์](#hosts); `emptyOutDir: false` จะช่วยเก็บไฟล์อื่นๆ ของโฮสต์ไว้
+    </StepL>
+    <StepR>
+      ```ts name=vite.config.ts
+      import { defineConfig } from 'vite'
+      import masterCSS from '@master/css-vite'
+
+      export default defineConfig({
+        base: './',
+        plugins: [
+          masterCSS({ mode: 'static' })
+        ],
+        build: {
+          outDir: 'public/assets',
+          emptyOutDir: false,
+          rollupOptions: {
+            input: 'src/master.ts',
+            output: {
+              entryFileNames: '[name].js',
+              assetFileNames: '[name][extname]'
+            }
+          }
+        }
+      })
+      ```
+    </StepR>
+  </Step>
+  <Step $row>
+    <StepL>
+      ### สร้าง asset entry \{#create-the-asset-entry\}
+      นำเข้า Master CSS จาก entry เนื่องจากเทมเพลตไม่ได้เป็นส่วนหนึ่งของ module graph ของ Vite ให้ต่อท้ายบรรทัด `@source` จาก [ส่วนของโฮสต์](#hosts) ลงใน stylesheet นี้
+    </StepL>
+    <StepR>
+      ```ts name=src/master.ts
+      import './master.css'
+      ```
+
+      ```css name=src/master.css
+      @import "@master/css";
+      ```
+    </StepR>
+  </Step>
+  <Step $row>
+    <StepL>
+      ### เพิ่มสคริปต์ build \{#add-build-scripts\}
+      ผสานสคริปต์เหล่านี้ลงใน `package.json` ให้ build ก่อนเริ่มหรือเผยแพร่โฮสต์ และเปิดตัวเฝ้าดูทำงานควบคู่กับเซิร์ฟเวอร์ของโฮสต์ระหว่างการพัฒนา
+    </StepL>
+    <StepR>
+      ```json name=package.json
+      {
+        "scripts": {
+          "build:assets": "vite build",
+          "watch:assets": "vite build --watch"
+        }
+      }
+      ```
+    </StepR>
+  </Step>
+  <Step>
+    ### โหลด stylesheet \{#load-the-stylesheet\}
+    รัน `npm run build:assets` ลิงก์ `master.css` ที่ build แล้วจาก layout ของโฮสต์ตามที่แสดงในส่วนของโฮสต์นั้น และเพิ่มย่อหน้าลงในเทมเพลตที่ถูกเรนเดอร์
+  </Step>
+  <InstallationPreview>
+
+```html
+<p id="master-check" class="w-fit m(0) p-md b-solid b(1) b-line-divider r-md text-sm font-regular bg-surface-raised fg-text-strong">
+  Hello World
+</p>
+```
+
+  </InstallationPreview>
+</StepSection>
+
+## ตรวจสอบการเชื่อมต่อ asset \{#check-the-asset-connection\}
+
+รันเซิร์ฟเวอร์ของโฮสต์และโหลดหน้าที่เรนเดอร์เทมเพลตตัวอย่างจริง ย่อหน้าควรมีพื้นผิวที่ยกขึ้น มุมโค้ง และระยะห่างภายใน `1rem` เมื่อทั้งโฮสต์และ `npm run watch:assets` ทำงานอยู่ ให้เปลี่ยน `p-md` เป็น `p-lg`: ระยะห่างภายในควรขยายเป็น `1.5rem` หลังจาก build CSS ใหม่และโหลดหน้าเว็บซ้ำ แล้วคืนค่าคลาสเดิมหลังตรวจสอบเสร็จ
+
+หากหน้าเว็บไม่มีสไตล์ ให้ไล่ตรวจสอบการเชื่อมต่อทั้งสามตามลำดับ:
+
+- **เทมเพลตไปยัง scanner:** ต่อท้ายบรรทัด `@source` ของโฮสต์ลงใน `src/master.css` เส้นทางจะอ้างอิงเทียบกับ stylesheet นั้น และคง `@import` ไว้เมื่อเพิ่มเข้าไป
+- **Build ไปยัง public directory:** ยืนยันว่า `npm run build:assets` เขียน `master.css` ลงใน `outDir` ที่ตั้งค่าไว้ก่อนที่โฮสต์จะให้บริการ
+- **Public URL ไปยังหน้าเว็บ:** ตรวจสอบว่าคำขอ stylesheet ของ layout ส่งคืน CSS ไม่ใช่ 404 หรือ HTML fallback จากนั้นตรวจสอบกฎที่ตรงกันของย่อหน้า
+
+การสร้างแบบ static ต้องการสตริงคลาสแบบสมบูรณ์ ให้แมปค่าจากฐานข้อมูลหรือ editor เป็นชื่อคลาสแบบสมบูรณ์ หรือเพิ่ม candidate ที่มีขอบเขตด้วย [`@safelist`](/reference/directives/scanning#safelist) การต่อสตริงเช่น `bg-${color}` ไม่ได้บอก scanner ว่าต้องสร้างคลาสใด
+
+Deploy `master.css` และไฟล์ CSS ทุกไฟล์ที่มันนำเข้าไว้ด้วยกัน โดยคงชื่อและเส้นทางสัมพัทธ์ไว้ ตรวจสอบหน้าเว็บที่ deploy โดยปิดการใช้งาน JavaScript เมื่อโฮสต์เป็นผู้ส่งมอบ HTML; Blazor WebAssembly แบบสแตนด์อโลนยังคงต้องการ JavaScript เพื่อเรนเดอร์หน้าเว็บ ชื่อ asset แบบคงที่ยังต้องการกลยุทธ์ cache-versioning ของโฮสต์ ดังที่แสดงด้านล่างสำหรับ Rails, WordPress และ ASP.NET Core
+
+ชอบ Master CSS ไหม? [ติดดาวบน GitHub](https://github.com/master-co/css) เพื่อช่วยให้นักพัฒนาคนอื่นค้นพบ
+
+## โหลด asset ที่ build แล้ว \{#hosts\}
+
+| โฮสต์ | `outDir` | ต้นทางเทมเพลต |
+| --- | --- | --- |
+| [PHP](#php) | `public/assets` | ไฟล์ `.php` |
+| [Rails](#rails) | `public/assets` | มุมมอง ERB |
+| [WordPress](#wordpress) | `assets` ในธีม | เทมเพลต `.php` ของธีม |
+| [Shopify](#shopify) | `assets` ในธีม | ไฟล์ Liquid และ template JSON |
+| [ASP.NET Core](#aspnet-core) | `wwwroot/assets` | Razor Pages และ MVC views |
+| [Blazor](#blazor) | `wwwroot/assets` | `.razor`, `.cshtml` และ host HTML |
+| [Express](#express) | `public/assets` | มุมมองของ template engine |
+
+### PHP \{#php\}
+สแกนเทมเพลต PHP และลิงก์ stylesheet จาก `<head>` ของหน้าเว็บ สำหรับ CodeIgniter ให้สแกน `app/Views/**/*.php` และโหลด `/assets/master.css` ด้วย asset helper ปกติ
+
+```css name=src/master.css
+@source "../app/**/*.php";
+@source "../public/**/*.php";
+```
+
+```html name=public/index.php
+<link rel="stylesheet" href="/assets/master.css">
+```
+
+สำหรับโปรเจกต์ PHP ทั่วไป ให้รัน `php -S localhost:8000 -t public` หลังจาก build โดยสมมติว่า `public` เป็น web root
+
+### Rails \{#rails\}
+สแกนมุมมอง ERB และอ้างอิง stylesheet จาก application layout:
+
+```css name=src/master.css
+@source "../app/views/**/*.erb";
+```
+
+```erb name=app/views/layouts/application.html.erb
+<%= stylesheet_link_tag "/assets/master.css", "data-turbo-track": "reload" %>
+```
+
+เรนเดอร์ย่อหน้าจากมุมมองที่ route และ controller เข้าถึงได้ จากนั้นเริ่ม `bin/rails server` URL เหล่านี้ให้บริการไฟล์ภายใต้ `public/assets` โดยตรง สำหรับการปล่อยเวอร์ชันใหม่ ให้ใส่เวอร์ชันใน URL เช่น `/assets/master.css?v=2`: [asset tracking](https://turbo.hotwired.dev/handbook/drive#reloading-when-assets-change) ของ Turbo จะเปรียบเทียบแท็ก ดังนั้นการเขียนทับไฟล์ที่ URL เดิมจะไม่ทริกเกอร์การโหลดใหม่
+
+### WordPress \{#wordpress\}
+ทำงานในไดเรกทอรีธีมที่ใช้งานอยู่หรือ child theme และตั้งค่า `outDir: 'assets'` สแกนเทมเพลต PHP ของธีม รวมถึงไฟล์ที่เขียนทับเช่น `woocommerce/**/*.php` แต่ไม่รวมไฟล์ภายในปลั๊กอิน:
+
+```css name=src/master.css
+@source "../**/*.php";
+@source not "../vendor/**";
+@source not "../node_modules/**";
+```
+
+Enqueue stylesheet จาก `functions.php` โดยคงการตั้งค่าเดิมไว้ [ตัวช่วย stylesheet-directory](https://developer.wordpress.org/reference/functions/get_stylesheet_directory_uri/) จะชี้ไปยัง child theme เมื่อมีการเปิดใช้งานอยู่:
+
+```php name=functions.php
+add_action('wp_enqueue_scripts', function () {
+  wp_enqueue_style(
+    'master-css',
+    get_stylesheet_directory_uri() . '/assets/master.css',
+    [],
+    filemtime(get_stylesheet_directory() . '/assets/master.css')
+  );
+});
+```
+
+Build ก่อนโหลดหน้าเว็บเพื่อให้ `filemtime()` อ่านไฟล์ได้ และเก็บ `wp_head()` กับ `wp_footer()` ไว้ในธีมเพื่อให้ WordPress พิมพ์ asset ที่ enqueue ไว้
+
+### Shopify \{#shopify\}
+ทำงานในไดเรกทอรีธีมในเครื่องและตั้งค่า `outDir: 'assets'` สแกน [เทมเพลต Liquid, sections, blocks และ snippets](https://shopify.dev/docs/storefronts/themes/architecture) ของธีม:
+
+```css name=src/master.css
+@source "../layout/**/*.liquid";
+@source "../sections/**/*.liquid";
+@source "../blocks/**/*.liquid";
+@source "../snippets/**/*.liquid";
+@source "../templates/**/*.liquid";
+@source "../templates/**/*.json";
+```
+
+เพิ่มแท็กภายใน `<head>` ของ theme layout โดยคง `content_for_header`, `content_for_layout` และ asset อื่นๆ ของธีมไว้:
+
+```liquid name=layout/theme.liquid
+{{ 'master.css' | asset_url | stylesheet_tag }}
+```
+
+วางย่อหน้าไว้ใน section ที่เทมเพลตปัจจุบันเรนเดอร์ และรันตัวเฝ้าดูของ Vite ควบคู่กับ `shopify theme dev` การอัปเดต preview ไม่ได้ build CSS ใหม่ Preset มี base styles แบบโกลบอลอยู่ด้วย ดังนั้นควรตรวจสอบ component ที่มีอยู่ของหน้าร้านและใช้ [Cascade layers](/guide/cascade-layers) เพื่อตัดสินใจว่าจะเก็บสไตล์ใดของธีมไว้ ธีมที่ไม่มี asset build สามารถใช้ [CLI](/guide/installation#cli) กับต้นทางเดียวกันได้
+
+### ASP.NET Core \{#aspnet-core\}
+ตั้งค่า `outDir: 'wwwroot/assets'` สแกน Razor Pages และ MVC views และอ้างอิง stylesheet จาก shared layout:
+
+```css name=src/master.css
+@source "../Pages/**/*.cshtml";
+@source "../Views/**/*.cshtml";
+@source not "../bin/**";
+@source not "../obj/**";
+```
+
+```html name=Pages/Shared/_Layout.cshtml
+<link rel="stylesheet" href="~/assets/master.css" asp-append-version="true">
+```
+
+Build Vite assets ก่อน `dotnet build` หรือ `dotnet publish` เพื่อให้ .NET รวมไฟล์เหล่านั้นไว้ในเอาต์พุต static asset เทมเพลต .NET ใหม่อาจมี Bootstrap รวมอยู่ด้วย ซึ่งการประกาศที่ไม่อยู่ใน layer ของมันสามารถเขียนทับ utility ที่อยู่ใน layer ของ Master CSS ได้ ดูได้ที่ [Cascade layers](/guide/cascade-layers)
+
+### Blazor \{#blazor\}
+Blazor ใช้การตั้งค่าเดียวกับ ASP.NET Core โดยใช้ `outDir: 'wwwroot/assets'` สแกน component และหน้าโฮสต์:
+
+```css name=src/master.css
+@source "../**/*.{razor,cshtml,html}";
+@source not "../bin/**";
+@source not "../obj/**";
+@source not "../node_modules/**";
+@source not "../wwwroot/assets/**";
+```
+
+เพิ่ม stylesheet ลงใน `<head>` ของ [เอกสารโฮสต์สำหรับโมเดล Blazor ของคุณ](https://learn.microsoft.com/en-us/aspnet/core/blazor/project-structure?view=aspnetcore-10.0) เช่น `Components/App.razor`, `wwwroot/index.html` หรือ `Pages/_Host.cshtml` คง `<base>`, `<HeadOutlet />`, เส้นทาง และ Blazor bootstrap script ไว้ เส้นทางสัมพัทธ์จะอ้างอิงเทียบกับ `<base>`
+
+```html name=Components/App.razor
+<link rel="stylesheet" href="assets/master.css">
+```
+
+Component ที่เรนเดอร์จากเซิร์ฟเวอร์ยังคงถูกจัดสไตล์เมื่อปิดใช้งาน JavaScript ส่วนแอปแบบ WebAssembly-only ยังคงต้องการ JavaScript ของเฟรมเวิร์กเพื่อเรนเดอร์ component
+
+### Express \{#express\}
+สแกนมุมมองของ template engine ให้บริการ public directory และลิงก์ stylesheet จาก layout ที่เรนเดอร์หน้าเว็บ:
+
+```css name=src/master.css
+@source "../views/**/*.{ejs,hbs,pug}";
+```
+
+```js name=app.js
+app.use(express.static('public'))
+```
+
+```html name=views/layout.ejs
+<link rel="stylesheet" href="/assets/master.css">
+```
+
+ในแผง Network `/assets/master.css` ต้องส่งคืน CSS แทนที่จะเป็นหน้า HTML fallback
+
+### Laravel \{#laravel\}
+Laravel build assets ด้วย Vite อยู่แล้ว จึงข้ามขั้นตอนด้านบนได้ ใน [โปรเจกต์ Laravel](https://laravel.com/docs/installation) ที่มีอยู่แล้ว ให้รันตัวติดตั้ง มันจะเพิ่ม Master CSS ลงใน `resources/css/app.css` และลงทะเบียนปลั๊กอินข้างๆ `laravel-vite-plugin`:
+
+```bash
+npm create @master/css@VERSION -- --framework laravel --mode static --yes
+```
+
+สแกน Blade views จาก CSS entry และเก็บไว้ในรายการ `input` ของปลั๊กอิน Laravel แอปเดิมยังคง JavaScript entries และปลั๊กอินอื่นๆ ไว้:
+
+```css name=resources/css/app.css
+@import '@master/css';
+@source '../views/**/*.blade.php';
+```
+
+```js name=vite.config.js
+import { defineConfig } from 'vite'
+import laravel from 'laravel-vite-plugin'
+import masterCSS from '@master/css-vite'
+
+export default defineConfig({
+  plugins: [
+    laravel({ input: ['resources/css/app.css'], refresh: true }),
+    masterCSS({ mode: 'static' })
+  ]
+})
+```
+
+โหลด entry ด้วย `@vite` ซึ่งจะแปลงไฟล์ที่มีเวอร์ชันจาก build manifest ของ Laravel จากนั้นรัน `npm run build` และโหลดหน้าผ่าน Laravel:
+
+```html name=resources/views/app.blade.php
+<head>
+  @vite('resources/css/app.css')
+</head>
+```
+
+หากแอปพลิเคชันนำเข้า CSS จาก JavaScript entry แทน ให้คง entry นั้นไว้และหลีกเลี่ยงการโหลด CSS เดียวกันผ่านทั้งสองเส้นทาง ดูได้ที่ [Laravel's Vite integration](https://laravel.com/docs/vite)
+
+---
+
+## เลือกโหมดการเรนเดอร์อื่น \{#rendering-modes\}
+โหมด static เป็นค่าเริ่มต้น เก็บ asset entry ไว้เมื่อเปลี่ยนโหมด:
+
+| โหมด | โฮสต์ | สิ่งที่เปลี่ยนแปลง |
+| --- | --- | --- |
+| Static | ทุกโฮสต์ | ไม่มีอะไรเปลี่ยนแปลงในรันไทม์ |
+| Prerender | Express | เซิร์ฟเวอร์เรนเดอร์ CSS สำหรับ response แรกโดยไม่มีรันไทม์ฝั่งเบราว์เซอร์ |
+| Runtime | PHP, Rails, WordPress, ASP.NET Core, Blazor, Express | `mode: 'runtime'`, runtime entry และ module script |
+| Progressive | Express | เซิร์ฟเวอร์เรนเดอร์ CSS สำหรับ response แรก; รันไทม์จัดการคลาสที่ตามมาทีหลัง |
+
+<DocumentDisclosure title="สร้างคลาสใหม่ในเบราว์เซอร์">
+
+ติดตั้งรันไทม์ ตั้งค่า `masterCSS({ mode: 'runtime' })` ใน `vite.config.ts` และเริ่มใช้งานจาก asset entry การสร้างแบบ runtime ไม่ต้องการบรรทัด `@source`:
+
+```bash
+npm install @master/css-runtime@VERSION
+```
+
+```ts name=src/master.ts
+/// <reference types="@master/css/client" />
+
+import { MasterCSSRuntime } from '@master/css-runtime'
+import program from 'virtual:master-css-program'
+import emittedGlobals from 'virtual:master-css-emitted-globals'
+import './master.css'
+
+const runtime = await MasterCSSRuntime.start({ program, emittedGlobals })
+runtime.observe()
+```
+
+โหลด `master.js` เป็นโมดูลข้างๆ stylesheet โดยคงแท็กอื่นๆ ของ layout ไว้:
+
+<DocumentComparison>
+
+| โฮสต์ | Module script |
+| --- | --- |
+| PHP, Express | `<script type="module" src="/assets/master.js"></script>` ก่อน `</body>` |
+| Rails | `<%= javascript_include_tag "/assets/master.js", type: "module", "data-turbo-track": "reload" %>` |
+| ASP.NET Core | `<script type="module" src="~/assets/master.js" asp-append-version="true"></script>` |
+| Blazor | `<script type="module" src="assets/master.js"></script>` หลัง Blazor bootstrap script |
+
+</DocumentComparison>
+
+WordPress 6.5 ขึ้นไปโหลดโมดูลด้วย [`wp_enqueue_script_module()`](https://developer.wordpress.org/reference/functions/wp_enqueue_script_module/) ภายใน hook เดียวกัน:
+
+```php name=functions.php
+wp_enqueue_script_module(
+  'master-css-runtime',
+  get_stylesheet_directory_uri() . '/assets/master.js',
+  [],
+  filemtime(get_stylesheet_directory() . '/assets/master.js')
+);
+```
+
+Blazor Web Apps จะแพตช์ DOM ระหว่าง [enhanced navigation](https://learn.microsoft.com/en-us/aspnet/core/blazor/fundamentals/navigation?view=aspnetcore-10.0) ซึ่งอาจลบ stylesheet ของรันไทม์ออกได้ ให้รีสตาร์ทรันไทม์หลัง `enhancedload` แต่ละครั้งโดยจัดลำดับการอัปเดตที่สตรีมเข้ามา ส่วน WebAssembly แบบสแตนด์อโลนและโฮสต์ Blazor Server รุ่นเก่าใช้ entry ด้านบน
+
+```ts name=src/master.ts
+/// <reference types="@master/css/client" />
+
+import { MasterCSSRuntime } from '@master/css-runtime'
+import program from 'virtual:master-css-program'
+import emittedGlobals from 'virtual:master-css-emitted-globals'
+import './master.css'
+
+declare const Blazor: {
+  addEventListener(name: 'enhancedload', listener: () => void): void
+}
+
+async function startRuntime() {
+  const runtime = await MasterCSSRuntime.start({ program, emittedGlobals })
+  runtime.observe()
+  return runtime
+}
+
+let runtime = await startRuntime()
+let navigation = Promise.resolve()
+
+Blazor.addEventListener('enhancedload', () => {
+  navigation = navigation.then(async () => {
+    runtime.dispose()
+    runtime = await startRuntime()
+  }).catch(console.error)
+})
+```
+
+Deploy stylesheet, import และ program asset ที่สร้างขึ้นทุกตัวไปด้วยกัน การจัดสไตล์ฝั่งรันไทม์จะเริ่มหลังจาก JavaScript โหลด; คงเอกสารให้มองเห็นได้เมื่อสคริปต์ไม่พร้อมใช้งานตามที่อธิบายไว้ใน [Rendering modes](/guide/rendering-modes#prevent-premature-rendering) หลังเริ่มทำงาน ให้รันคำสั่งนี้ในคอนโซลของเบราว์เซอร์ ย่อหน้าควรมีเส้นใต้เพิ่มขึ้นโดยไม่ต้อง build ใหม่:
+
+```js
+document.querySelector('#master-check').classList.add('underline')
+```
+
+รันไทม์สังเกตเอกสารของหน้าเว็บ เนื้อหาภายใน iframe หรือ shadow root แยกต่างหากต้องการการส่งมอบ CSS ของตัวเอง
+
+</DocumentDisclosure>
+
+<DocumentDisclosure title="รวมสไตล์ที่เรนเดอร์จากเซิร์ฟเวอร์ด้วย Express">
+
+สำหรับการเรนเดอร์แบบ progressive, Express จะเรนเดอร์เทมเพลต, `@master/css-server` จะแทรก CSS สำหรับ response แรก และรันไทม์จะรับช่วงต่อสำหรับคลาสที่ตามมาทีหลัง ติดตั้ง server renderer และ preset ข้างๆ รันไทม์:
+
+```bash
+npm install @master/css-runtime@VERSION @master/css-server@VERSION @master/css-preset@VERSION
+```
+
+คง `masterCSS({ mode: 'runtime' })` ไว้และให้ entry โหลดโปรแกรมแบบ lazy เพื่อที่หน้าที่ครอบคลุมครบแล้วจะได้ชะลอการโหลด engine จนกว่าจะมีคลาสใหม่ที่ต้องการใช้งาน:
+
+```ts name=src/master.ts
+/// <reference types="@master/css/client" />
+
+import { MasterCSSRuntime } from '@master/css-runtime'
+import emittedGlobals from 'virtual:master-css-emitted-globals'
+import './master.css'
+
+const runtime = await MasterCSSRuntime.start({
+  program: () => import('virtual:master-css-program').then(module => module.default),
+  emittedGlobals
+})
+runtime.observe()
+```
+
+เรนเดอร์เทมเพลตก่อน จากนั้นส่งเอกสารทั้งหมดไปยัง renderer เซิร์ฟเวอร์แบบ ES module ต้องการ `"type": "module"` ใน `package.json`:
+
+```js name=app.js
+import express from 'express'
+import ejs from 'ejs'
+import { createServerRenderer } from '@master/css-server'
+import manifest from '@master/css-preset/default-manifest.json' with { type: 'json' }
+
+const app = express()
+const renderer = createServerRenderer({ manifest })
+
+app.use('/assets', express.static('public/assets'))
+
+app.get('/', async (_request, response) => {
+  const body = await ejs.renderFile('views/index.ejs')
+  const document = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/assets/master.css">
+</head>
+<body>
+  ${body}
+  <script type="module" src="/assets/master.js"></script>
+</body>
+</html>`
+
+  const rendered = renderer.renderHTML(document, {
+    hydrationManifest: 'inject'
+  })
+  response.send(rendered.html)
+})
+
+const server = app.listen(3000)
+server.on('close', () => renderer.dispose())
+```
+
+Response แรกจะพก `style#master-css` และบันทึก hydration ขนาดเล็กไปด้วย ส่วน server manifest จะอยู่บนเซิร์ฟเวอร์ ตัวอย่างนี้เรนเดอร์ด้วย default preset manifest ซึ่งตรงกับ preset ใน `src/master.css` หากคุณเพิ่ม token หรือ utility ของโปรเจกต์ ให้คอมไพล์ project manifest สำหรับเซิร์ฟเวอร์ด้วย มิฉะนั้น CSS เริ่มต้นจะไม่ตรงกับคำนิยามของเบราว์เซอร์
+
+เมื่อปิดการใช้งาน JavaScript ย่อหน้าควรถูกจัดสไตล์อยู่แล้ว เปิดใช้งาน JavaScript อีกครั้ง โหลดหน้าใหม่ แล้วเพิ่ม `underline` จากคอนโซล มันควรมีผลทันทีโดยไม่ต้องขอ response ใหม่จากเซิร์ฟเวอร์
+
+สำหรับการส่งมอบแบบ prerender ให้คงขั้นตอนการเรนเดอร์ของเซิร์ฟเวอร์ Express ไว้ ส่ง `hydrationManifest: false` ไปยัง `renderHTML()` และลบการเริ่ม Master CSS runtime ออกจาก `src/master.ts` จากนั้นตรวจสอบว่าซอร์สของ response มี `style#master-css`
+
+</DocumentDisclosure>

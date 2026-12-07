@@ -1,0 +1,257 @@
+import DocumentExample from '@master/internal-site/components/DocumentExample.astro'
+import DocumentComparison from '@master/internal-site/components/DocumentComparison.astro'
+import ReferenceIllustration from '~/site/reference/ReferenceIllustration.astro'
+import GuideStudy from '~/site/content/guide/components/GuideStudy.astro'
+import Class2CSS from '~/site/components/Class2CSS.astro'
+import DemoConfiguredExample from '@master/internal-site/demo/DemoConfiguredExample.astro'
+import TokenValues from '~/site/reference/TokenValues.astro'
+import SyntaxIllustration from './components/SyntaxIllustration.astro'
+
+การ์ดคู่มือที่ดีต้องการระยะห่าง ข้อความที่อ่านง่าย และลิงก์ที่ตอบสนองต่อการโต้ตอบ Master CSS ช่วยให้คุณตัดสินใจเรื่องเหล่านี้ได้ใน HTML: เลือกสไตล์ จากนั้นเพิ่มตัวเลือกหรือเงื่อนไขในจุดที่สไตล์นั้นควรทำงาน
+
+ทำตาม [การติดตั้ง](/guide/installation) ให้เรียบร้อยก่อน ตัวอย่างเหล่านี้ใช้พรีเซ็ตเริ่มต้น โดยไม่มีการนิยามยูทิลิตีเพิ่มเติม เก็บมาร์กอัปไว้ในไฟล์ซอร์สที่ระบบเชื่อมต่อของคุณสแกน และโหลดสไตล์ชีตของแอป:
+
+```css name=app.css
+@import '@master/css';
+```
+
+ส่วนเปิดเผย **Generated CSS** แต่ละจุดจะแสดงผลลัพธ์ที่คอมไพล์จากคลาสที่อยู่คู่กัน เปิดดูเพื่อตรวจสอบว่าอะไรถูกส่งไปยังเบราว์เซอร์ โดยคุณไม่จำเป็นต้องคัดลอกผลลัพธ์นั้นลงในสไตล์ชีตของคุณ
+
+## อ่านคลาสให้เป็น \{#declarations\}
+
+เริ่มจากลิงก์ที่เปลี่ยนเป็นสีน้ำเงินเมื่อชี้เมาส์ แต่ทำงานเฉพาะเมื่อขนาดหน้าจอตรงกับ query `sm` ของพรีเซ็ต:
+
+<DocumentExample>
+
+```html
+<a href="/guide/reusing-styles" class="fg-blue-60:hover@sm">
+  Read the guide
+</a>
+```
+
+<Class2CSS classes={['fg-blue-60:hover@sm']} />
+
+</DocumentExample>
+
+คลาสนี้มีสามส่วน `fg-blue-60` เลือกสไตล์, `:hover` เลือกสถานะ และ `@sm` เพิ่มเงื่อนไข สไตล์จะทำงานเฉพาะเมื่อทั้งตัวเลือกและเงื่อนไขตรงกัน หากไม่มีคำต่อท้ายเหล่านี้ `fg-blue-60` จะทำงานโดยไม่สนการชี้เมาส์หรือความกว้างหน้าจอ
+
+<SyntaxIllustration />
+
+กฎที่สร้างขึ้นจะกำหนด `color` ผ่านตัวแปร CSS และอยู่ภายใน media query ตัวเลือกของมันจะ escape เครื่องหมายวรรคตอนให้ตรงกับชื่อคลาส HTML ตามจริง ให้เขียนรูปแบบที่อ่านง่ายใน HTML ส่วนตัวเลือก CSS ที่ถูก escape เป็นหน้าที่ของผลลัพธ์ที่สร้างขึ้น
+
+<ReferenceIllustration id="suffix-ownership" />
+
+## เลือกวิธีส่งค่า \{#values\}
+
+ใช้ชื่อจากพรีเซ็ตสำหรับการตัดสินใจทั่วไป เมื่อคุณต้องการค่าเฉพาะจุดที่แม่นยำ ให้ส่งตัวเลขให้ฟังก์ชันที่รองรับ หรือเขียนการประกาศเนทีฟ:
+
+<DocumentComparison>
+
+| เขียน | การตัดสินใจ |
+| --- | --- |
+| `flex` | ยูทิลิตีแบบคงที่สำหรับ `display: flex` |
+| `p-md` | คลาสโทเค็นสำหรับระยะห่างที่ตั้งชื่อไว้ |
+| `p(12)` | ค่าโดยตรง: padding ขนาด 12 พิกเซล |
+| `(max-width:32rem)` | การประกาศเนทีฟพร้อมพร็อพเพอร์ตี้และค่า CSS แบบเต็ม |
+| `text-sm` | สูตรสำเร็จ (recipe) ที่ประสานขนาดข้อความ ความสูงบรรทัด และระยะห่างตัวอักษร |
+
+</DocumentComparison>
+
+<Class2CSS classes={['flex', 'p-md', 'p(12)', '(max-width:32rem)', 'text-sm']} />
+
+ยูทิลิตีแบบคงที่อย่าง `items-center` และ `text-center` ครอบคลุมการประกาศที่ใช้บ่อย ฟังก์ชันค่าโดยตรงอย่าง `m(4)`, `b(1)` และ `grow(1)` รับตัวเลข; ฟังก์ชันความยาวใช้หน่วยพิกเซล ในขณะที่ `grow(1)` ส่งค่าตัวคูณ flex แบบไม่มีหน่วย การประกาศเนทีฟจะเก็บชื่อพร็อพเพอร์ตี้เต็มไว้ในวงเล็บ สูตรสำเร็จอย่าง `text-sm` หรือ `grid-cols(2)` สามารถประสานหลายการประกาศพร้อมกันได้ ทุกรูปแบบเหล่านี้รองรับคำต่อท้ายตัวเลือกและเงื่อนไข
+
+### เก็บช่องว่างไว้ภายในคลาสเดียว \{#keep-spaces-inside-one-class\}
+
+HTML แยกคลาสออกจากกันด้วยช่องว่าง นอกสตริงที่มีเครื่องหมายคำพูด ให้เขียน `_` ในจุดที่ค่า CSS ต้องการช่องว่าง ซึ่งเป็นตัวอักษรเดียวกับที่ตัวเลือกใช้สำหรับช่องว่างแบบ descendant ส่วนจุลภาค ทับ และวงเล็บให้คงไว้ตามเดิม:
+
+<DocumentExample>
+
+```html
+<div class="(transform:translate(0,1rem)) (color:rgb(30_60_90/80%))">
+  <span class="(content:'New_collection')::before"></span>
+</div>
+```
+
+<Class2CSS classes={['(transform:translate(0,1rem))', '(color:rgb(30_60_90/80%))', "(content:'New_collection')::before"]} />
+
+</DocumentExample>
+
+ค่าสีจะกลายเป็น `rgb(30 60 90 / 80%)` ภายในสตริง content ที่มีเครื่องหมายคำพูด ขีดล่างจะยังคงเป็นตัวอักษรตามจริง: ข้อความจึงเป็น `New_collection` ในจุดอื่นของค่า ให้ escape ขีดล่างที่เป็นส่วนหนึ่งของชื่อ เช่น `slide\_in` นอกจากนี้ Master CSS ยังจัดรูปแบบช่องว่างของตัวดำเนินการในนิพจน์อย่าง `calc(100%-2rem)` ให้เป็นมาตรฐาน แล้วให้เบราว์เซอร์ประเมินนิพจน์นั้น ดู [การประกาศและค่า](/reference/rules/declarations) สำหรับขอบเขตการประกาศเนทีฟ ค่าที่มีเครื่องหมายคำพูด และการ escape
+
+<GuideStudy id="pipes-and-quotes" />
+
+## ใช้โทเค็นสำหรับค่าร่วมกัน \{#token-families\}
+
+คลาสโทเค็นเชื่อมคำนำหน้าเข้ากับค่าที่ตั้งชื่อไว้ `p-md` และ `gap-md` ต่างอ่านโทเค็นระยะห่าง `--spacing-md` แต่กำหนดคนละพร็อพเพอร์ตี้:
+
+<DocumentComparison>
+
+| คลาส | การประกาศ |
+| --- | --- |
+| `p-md` | `padding: var(--spacing-md)` |
+| `gap-md` | `gap: var(--spacing-md)` |
+| `fg-text-muted` | `color: var(--color-text-muted)` |
+
+</DocumentComparison>
+
+<Class2CSS classes={['p-md', 'gap-md', 'fg-text-muted']} />
+
+ค่าระยะห่างที่เลือกมาเหล่านี้มาจากพรีเซ็ตโดยตรง:
+
+<TokenValues namespace="spacing" keys={['sm', 'md', 'lg']} />
+
+`p-md` และ `(padding:1rem)` อาจดูเหมือนกัน แต่แสดงถึงการตัดสินใจที่ต่างกัน การเปลี่ยน `--spacing-md` จะเปลี่ยน padding ที่อิงโทเค็น ส่วนค่าคงที่จะยังคงอยู่ที่ `1rem` ใช้โทเค็นเมื่อสไตล์ควรเปลี่ยนตามค่าร่วมกัน [โทเค็นธีม](/guide/theme) อธิบายวิธีนิยามและจำกัดสโคปค่าของคุณเอง ส่วน [ดัชนีตระกูลคลาส](/reference/tokens/families) แสดงรายการคำนำหน้าและเนมสเปซ
+
+## ประกอบการตัดสินใจที่เป็นอิสระต่อกัน \{#composition\}
+
+สร้างพื้นผิวขนาดเล็กโดยให้แต่ละการตัดสินใจมีคลาสของตัวเอง:
+
+<DocumentExample>
+
+```html
+<article class="p-md r-lg b(1) b-solid b-line-divider bg-surface-raised">
+  <h2 class="m(0) text-lg fg-text-strong">Field notes</h2>
+  <p class="mt-sm mb(0) text-sm fg-text-muted">Keep useful ideas close.</p>
+</article>
+```
+
+<Class2CSS classes={['p-md', 'r-lg', 'b(1)', 'b-solid', 'b-line-divider', 'bg-surface-raised', 'm(0)', 'text-lg', 'fg-text-strong', 'mt-sm', 'mb(0)', 'text-sm', 'fg-text-muted']} />
+
+</DocumentExample>
+
+ในที่นี้ `b(1)` กำหนดความกว้างขอบ, `b-solid` กำหนดรูปแบบขอบ และ `b-line-divider` กำหนดสีขอบ เปลี่ยนอย่างใดอย่างหนึ่งได้โดยไม่ต้องเขียนส่วนอื่นซ้ำ ระยะขอบ มุมโค้ง และรูปแบบข้อความยังคงเป็นอิสระต่อกันด้วย ทำให้การปรับรูปแบบในภายหลังทำได้เล็กน้อย: เลย์เอาต์ที่กว้างขึ้นสามารถเปลี่ยน padding ได้โดยยังคงพื้นผิวและข้อความเดิมไว้
+
+### ตกแต่งเส้นใต้ลิงก์ \{#link-underline\}
+
+หากต้องการวาดเส้นใต้สีน้ำเงินใต้ข้อความสีเข้มหรือสีอ่อนตามปกติ ให้กำหนดสีข้อความและการตกแต่งแยกกัน ลิงก์นี้ใช้เส้นใต้แบบเดียวกันทั้งในสถานะปกติและเมื่อชี้เมาส์
+
+<DocumentExample>
+
+```html
+<a href="/guide/colors" class="fg-text-strong underline (text-decoration-color:var(--color-blue-60)) (text-decoration-thickness:2px) (text-underline-offset:.2em)">
+  Color guide
+</a>
+```
+
+<Class2CSS classes={['fg-text-strong', 'underline', '(text-decoration-color:var(--color-blue-60))', '(text-decoration-thickness:2px)', '(text-underline-offset:.2em)']} />
+
+</DocumentExample>
+
+`fg-text-strong` กำหนด `color` ซึ่งใช้ระบายสีตัวอักษร `underline` กำหนด `text-decoration-line: underline` การประกาศเนทีฟทั้งสามตัวกำหนดสีน้ำเงินให้เส้น ความหนา 2px และระยะห่าง 0.2em ที่ขนาดฟอนต์ 20px ระยะห่างนั้นคือ 4px หากนำคลาสสีเส้นออก เส้นใต้ก็จะใช้สีเดียวกับข้อความตามค่าเริ่มต้น
+
+### ลำดับคลาสไม่ได้กำหนดลำดับความสำคัญ \{#cascade\}
+
+หากคุณเขียน `p-md p(12)` ค่าโดยตรงจะชนะโทเค็นสำหรับพร็อพเพอร์ตี้นี้ การสลับลำดับคลาสใน HTML ก็จะได้ CSS เหมือนเดิม:
+
+<Class2CSS classes={['p-md', 'p(12)']} />
+
+เลือกใช้ padding พื้นฐานเพียงแบบเดียว เว้นแต่ตั้งใจจะเขียนทับ เมื่อใช้ CSS คอมโพเนนต์แบบเนทีฟร่วมกับยูทิลิตี ลำดับเลเยอร์ก็มีผลเช่นกัน: พรีเซ็ตวางการประกาศ `utilities` ปกติไว้หลัง `components` [Cascade layers](/guide/cascade-layers) ครอบคลุมกฎที่แข่งกัน ส่วน [การนำสไตล์กลับมาใช้ใหม่](/guide/reusing-styles) แสดงวิธีคงรูปลักษณ์ร่วมกันของคอมโพเนนต์ไว้ในขณะที่ปรับเปลี่ยนเฉพาะจุด
+
+## เพิ่มสถานะและความสัมพันธ์ของตัวเลือก \{#states\}
+
+แนบตัวเลือกเข้ากับคลาสที่พฤติกรรมเปลี่ยนไป ปุ่มนี้เปลี่ยนพื้นผิวเมื่อชี้เมาส์ และเพิ่มเส้นขอบเมื่อเข้าถึงด้วยคีย์บอร์ด:
+
+<DemoConfiguredExample
+  name="syntax-button"
+  title="A surface change and a focus outline"
+  source=""
+  html={`<button type="button" class="px-md py-xs text-sm r-md b(1) b-solid b-line-divider bg-surface-raised fg-text-strong shadow-sm bg-surface-inset:hover outline-offset(3) outline(2):focus-visible outline-solid:focus-visible">
+  Save changes
+</button>`}
+  caption="ชี้เมาส์ที่ปุ่ม จากนั้นเลื่อนไปหาด้วยปุ่ม Tab การชี้เมาส์จะเปลี่ยนพื้นผิว ส่วนการโฟกัสด้วยคีย์บอร์ดจะเพิ่มเส้นขอบ ปุ่มนี้ใช้สาธิตการจัดสไตล์และไม่ได้บันทึกข้อมูล"
+/>
+
+คำต่อท้าย hover เป็นของ `bg-surface-inset:hover` เท่านั้น ไม่ได้ทำให้คลาสข้างเคียงมีเงื่อนไขตามไปด้วย pseudo-class และ pseudo-element แบบเนทีฟใช้ได้ที่นี่ รวมถึง `:disabled`, `:nth-child(2)` และ `::before` ฟังก์ชันตัวเลือกก็ใช้ได้เช่นกัน: `fg-blue-60:is(:hover,:focus-visible)` ทำงานเมื่อตรงกับสถานะใดสถานะหนึ่ง
+
+ตัวเลือกสามารถชี้ไปยังองค์ประกอบอื่นได้ ในตัวอย่างนี้ article เป็นเจ้าของคลาส แต่ลิงก์ที่เป็นลูกโดยตรงจะได้รับสีเมื่อชี้เมาส์ที่ article:
+
+<DocumentExample>
+
+```html
+<article class="fg-blue-60:hover>a">
+  <h3>Field notes</h3>
+  <a href="/guide/reusing-styles">Read the guide</a>
+</article>
+```
+
+<Class2CSS classes={['fg-blue-60:hover>a']} />
+
+</DocumentExample>
+
+ใช้ `>` สำหรับลูกโดยตรง และ `_` สำหรับลูกหลาน: `fg-blue-60_a` เข้าถึงลิงก์ที่เป็นลูกหลาน องค์ประกอบที่ถือคลาสยังคงเป็นจุดยึดของคำต่อท้าย [Selectors](/reference/rules/selectors) ครอบคลุมตัวเชื่อมพี่น้อง แอตทริบิวต์ รายการตัวเลือก และความจำเพาะ
+
+## เพิ่มเงื่อนไข \{#conditions\}
+
+เงื่อนไขควบคุมว่าคลาสจะทำงานเมื่อใด เพิ่ม `@sm` เพื่อเปลี่ยนสไตล์เฉพาะเมื่อขนาดหน้าจอตรงกับ query ที่ตั้งชื่อไว้ ตัวอย่างนี้ทำให้ตัวอย่างเปิดเรื่องสังเกตเห็นได้จริง:
+
+<DemoConfiguredExample
+  name="syntax-viewport"
+  title="Hover color depends on viewport width"
+  source=""
+  html={`<div class="p-sm p-lg@sm">
+  <a href="/guide/responsive-design" target="_top" class="inline-flex py-xs text-sm fg-text-body underline fg-blue-60:hover@sm">
+    Explore responsive design
+  </a>
+</div>`}
+  responsive
+  widthPresets={[{ label: 'Below sm', width: 640 }, { label: 'Above sm', width: 900 }]}
+  caption="เลือก Above sm แล้วชี้เมาส์ที่ลิงก์: มันจะเปลี่ยนเป็นสีน้ำเงิน หากเลือก Below sm การชี้เมาส์จะยังคงสีข้อความเดิม ระยะขอบจะเพิ่มขึ้นที่ sm ด้วย ตัวควบคุมเหล่านี้ปรับขนาดหน้าจอของตัวอย่างแยกจากหน้าเว็บโดยรอบ"
+/>
+
+`@sm` อ้างอิงถึง custom media query ของพรีเซ็ต สำหรับเกณฑ์ขนาดหน้าจอเฉพาะจุด ให้เขียน query แบบเนทีฟ เช่น `p-lg@media(width>=48rem)` รูปแบบเงื่อนไขอื่นก็ใช้รูปแบบเดียวกัน:
+
+<DocumentComparison>
+
+| คลาส | เงื่อนไข |
+| --- | --- |
+| `hidden@media(print)` | การพิมพ์ |
+| `grid@supports(display:grid)` | การรองรับการประกาศนั้น |
+| `grid@sm@supports(display:grid)` | ทั้ง query ขนาดหน้าจอที่ตั้งชื่อไว้และการรองรับการประกาศ |
+
+</DocumentComparison>
+
+<Class2CSS classes={['p-lg@media(width>=48rem)', 'hidden@media(print)', 'grid@supports(display:grid)', 'grid@sm@supports(display:grid)']} />
+
+เงื่อนไขหลายตัวจะซ้อนกันจากซ้ายไปขวา ดังนั้นทุกตัวห่อหุ้มจึงต้องตรงกัน ดู [Conditions](/reference/rules/conditions) สำหรับ custom media และตัวห่อหุ้มอื่นๆ
+
+<GuideStudy id="conditions-intersection" />
+
+### ปรับตามพื้นที่ว่างของคอมโพเนนต์ \{#follow-a-components-available-space\}
+
+การ์ดในแถบด้านข้างมีพื้นที่น้อยกว่าการ์ดในพื้นที่เนื้อหาหลัก แม้จะอยู่บนหน้าจอความกว้างเดียวกัน กำหนด `container-inline` ให้องค์ประกอบแม่ จากนั้นใส่เงื่อนไขคอนเทนเนอร์บนคลาสเลย์เอาต์ของการ์ด ตัวอย่างสุดท้ายใช้ `(container-name:card)` เพื่อตั้งชื่อองค์ประกอบแม่ และ `@container(card_width>=28rem)` เพื่อตรวจสอบขนาด
+
+องค์ประกอบแม่เป็นผู้สร้างคอนเทนเนอร์ ส่วนองค์ประกอบลูกเป็นผู้เปลี่ยนเลย์เอาต์ เกณฑ์ `28rem` เป็นค่า query ที่ระบุชัดเจน แยกต่างหากจากโทเค็นขนาดอย่าง `--container-md` [Responsive design](/guide/responsive-design#based-on-container-sizes) ขยายความแตกต่างนี้ด้วยคอนเทนเนอร์ที่มีชื่อและคอนเทนเนอร์ซ้อนกัน
+
+## รวมทุกอย่างเข้าด้วยกัน \{#complete-card\}
+
+การ์ดนี้รวมการตัดสินใจข้างต้นเข้าด้วยกัน เริ่มต้นด้วยคอลัมน์เดียว; เมื่อองค์ประกอบแม่ที่ตั้งชื่อไว้กว้างถึง `28rem` ลิงก์จะย้ายมาอยู่ข้างข้อความและระยะขอบจะเพิ่มขึ้น สไตล์ hover และ focus ของลิงก์ยังคงเป็นอิสระจากเลย์เอาต์
+
+<DemoConfiguredExample
+  name="syntax-complete"
+  title="A guide card that fits its space"
+  source=""
+  html={`<section class="container-inline (container-name:card)">
+  <article class="grid gap-lg p-md r-lg b(1) b-solid b-line-divider bg-surface-raised shadow-sm (grid-template-columns:1fr_auto)@container(card_width>=28rem) p-lg@container(card_width>=28rem)">
+    <div>
+      <h3 class="m(0) text-lg font-regular fg-text-strong">Reusable styles</h3>
+      <p class="mt-sm mb(0) text-sm fg-text-muted (max-width:38ch)">Keep shared appearance together and local choices in markup.</p>
+    </div>
+    <a href="/guide/reusing-styles" target="_top" class="inline-flex items-center justify-center self-start self-center@container(card_width>=28rem) gap-xs px-md py-xs text-sm (text-decoration-line:none) r-md b(1) b-solid b-line-divider bg-surface-raised fg-text-strong shadow-sm bg-surface-inset:hover outline-offset(3) outline(2):focus-visible outline-solid:focus-visible">
+      Read the guide <span aria-hidden="true">→</span>
+    </a>
+  </article>
+</section>`}
+  responsive
+  container
+  widthPresets={[{ label: 'Narrow', width: 320 }, { label: 'Wide', width: 640 }]}
+  caption="สลับระหว่าง Narrow และ Wide คอนเทนเนอร์ที่ตั้งชื่อไว้จะควบคุมคอลัมน์และระยะขอบของการ์ด ชี้เมาส์หรือกด Tab ไปที่ Read the guide เพื่อดูสถานะของมัน; การกดใช้งานจะเปิดหน้า Reusing styles"
+/>
+
+เก็บชื่อคลาสฉบับเต็มไว้ในซอร์สของคุณเมื่อเลือกตัวแปร เช่น `'p-md'` และ `'p-lg'` การประกอบคลาสจากชิ้นส่วนอย่าง `'p-' + size` ไม่ได้ให้ชื่อคลาสเต็มแก่ตัวสแกนซอร์ส สำหรับค่าที่เปลี่ยนต่อเนื่อง ให้ใช้คัสตอมพร็อพเพอร์ตี้เนทีฟคู่กับคลาสคงที่ เช่น `(width:var(--progress))` [การสแกนชื่อคลาส](/guide/scanning-and-pruning) อธิบายการค้นหาซอร์ส ส่วน [โหมดการเรนเดอร์](/guide/rendering-modes) ครอบคลุมช่วงเวลาที่ CSS ถูกสร้างขึ้น
+
+หากสไตล์ที่คาดไว้หายไป ให้เปิด **Generated CSS** และตรวจสอบคลาสเป็นอันดับแรก จากนั้นตรวจสอบว่าตัวเลือกชี้ไปที่องค์ประกอบใด เงื่อนไขตรงหรือไม่ คัสตอมพร็อพเพอร์ตี้ที่แก้ไขได้ และกฎที่แข่งกันในเบราว์เซอร์ การเรียงลำดับคลาสใน HTML ใหม่ไม่ใช่ทางแก้ปัญหา cascade
+
+อ่านต่อที่ [โทเค็นธีม](/guide/theme) เพื่อกำหนดค่าร่วมกัน หรือ [การนำสไตล์กลับมาใช้ใหม่](/guide/reusing-styles) เพื่อเลือกระหว่างคลาสคอมโพเนนต์ ยูทิลิตี และมิกซ์อิน สัญญาฉบับเต็มของพวกมันอยู่ในส่วน Reference
+
+ชอบ Master CSS ไหม? [ติดดาวบน GitHub](https://github.com/master-co/css) เพื่อช่วยให้นักพัฒนาคนอื่นค้นพบได้ง่ายขึ้น

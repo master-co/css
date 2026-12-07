@@ -1,0 +1,170 @@
+import DocumentExample from '@master/internal-site/components/DocumentExample.astro'
+import ReferenceIllustration from '~/site/reference/ReferenceIllustration.astro'
+import GuideStudy from '~/site/content/guide/components/GuideStudy.astro'
+import LayoutIllustration from './components/LayoutIllustration.astro'
+import Class2CSS from '~/site/components/Class2CSS.astro'
+import DemoPageViewport from '@master/internal-site/demo/DemoPageViewport.astro'
+
+## ภาพรวม [sr-only] \{#overview\}
+จัดองค์ประกอบหน้าเว็บจากการตัดสินใจสามอย่าง: ตัวห่อหุ้มที่จำกัดความกว้าง โทเค็นระยะห่างสำหรับช่องว่างและระยะขอบ และกริดคอลัมน์สำหรับแต่ละพื้นที่ [Grid](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout) และ [Flexbox](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout) แบบเนทีฟทำหน้าที่จัดวาง ส่วน Master CSS ตั้งชื่อให้ค่าต่างๆ
+
+(resize) ปรับขนาดวิวพอร์ตด้วยแถบเลื่อนหรือปุ่มลูกศรเพื่อดูพื้นผิวเปลี่ยนจากการจัดวางแบบซ้อนกะทัดรัดไปเป็นองค์ประกอบ 8 คอลัมน์
+
+<DemoPageViewport src="/examples/layout-system" title="เลย์เอาต์เวิร์กสเปซ" height={540} />
+
+<DocumentExample>
+
+```html
+<!-- @MARK max-w-3xl --><!-- @MARK grid-cols(4) --><!-- @MARK grid-cols(8)@2xs --><!-- @MARK gap-md@2xs -->
+<main class="w-full max-w-3xl mx-auto p-md">
+  <section class="grid-cols(4) gap-sm grid-cols(8)@2xs gap-md@2xs">
+    <header class="grid-col-span(4) grid-col-span(8)@2xs"><h1>Project overview</h1></header>
+    <article class="grid-col-span(4)"><h2>Revenue</h2><p>$128.4k</p></article>
+    <article class="grid-col-span(4)"><h2>Activation</h2><p>64.2%</p></article>
+    <article class="grid-col-span(4) grid-col-span(5)@2xs"><h2>Weekly demand</h2></article>
+    <aside class="grid-col-span(4) grid-col-span(3)@2xs"><h2>Launch tasks</h2></aside>
+  </section>
+</main>
+```
+
+<Class2CSS classes={['max-w-3xl', 'p-md', 'grid-cols(4)', 'grid-cols(8)@2xs', 'gap-md@2xs', 'grid-col-span(5)@2xs']} />
+
+</DocumentExample>
+
+<LayoutIllustration />
+
+ต่ำกว่า `2xs` แต่ละพื้นที่จะพาดผ่านทั้งสี่คอลัมน์ ที่ `2xs` ส่วนหัวจะพาดผ่านแปดคอลัมน์ ตัวชี้วัดทั้งสองใช้แถวเดียวกัน และพื้นที่ความต้องการกับงานจะแบ่งแถวถัดไปในอัตราส่วนห้าต่อสาม
+
+---
+
+## เลือกค่าระยะห่าง \{#namespace-for-spacing\}
+
+คลาสระยะห่างเช่น `p-`, `m-` และ `gap-` รองรับสามรูปแบบ:
+
+| รูปแบบ | คลาส | ผลลัพธ์ที่สร้าง |
+| --- | --- | --- |
+| โทเค็นระยะห่าง | `p-md` | `padding: var(--spacing-md)` |
+| ค่าโดยตรง | `p(1)` | `padding: calc(1 * 1px)` |
+| ความยาวเนทีฟ | `(padding:0.5rem)` | `padding: 0.5rem` |
+
+<Class2CSS classes={['p-md', 'p(1)', '(padding:0.5rem)']} />
+
+ใช้โทเค็นสำหรับจังหวะที่หน้าเว็บใช้ร่วมกัน: ช่องว่าง ระยะห่างภายใน และระยะห่างระหว่างส่วน ความยาวแบบค่าโดยตรงแสดงเป็นพิกเซล ดังนั้น `p(1)` คือระยะห่างภายในหนึ่งพิกเซล ไม่ใช่หนึ่งขั้นของสเกล ให้ใช้สำหรับเส้นบางและการรีเซ็ตเช่น `m(0)` เขียนหน่วยอื่นๆ เป็นการประกาศแบบเนทีฟ ดู[ระยะห่าง](/reference/tokens/spacing)สำหรับสเกล และ[ค่าโดยตรง](/reference/direct-values)สำหรับทุกฟังก์ชัน
+
+<a id="do-not-use-numeric-keys-as-tokens"></a>
+เมื่อระยะทางกลายเป็นการตัดสินใจที่ใช้ซ้ำ ให้ตั้งชื่อตามบทบาท คีย์ตัวเลขเช่น `--spacing-1` จะอ่านดูเหมือนค่าโดยตรง `p(1)`
+
+```css name=index.css
+@theme {
+  --spacing-section: 6rem;
+}
+```
+
+```html
+<!-- @MARK py-section -->
+<section class="py-section">…</section>
+```
+
+`px-*` และ `py-*` กำหนดระยะห่างภายในแนวอินไลน์และบล็อกเชิงตรรกะ ทิศทางจริงขึ้นอยู่กับโหมดการเขียนขององค์ประกอบ:
+
+<ReferenceIllustration id="logical-inline-axis" />
+
+`p-*` กำหนดทั้งสี่ด้าน เพิ่มคลาสเฉพาะด้านเมื่อมีเพียงด้านเดียวที่ควรต่างออกไป:
+
+<ReferenceIllustration id="padding-coverage" />
+
+---
+
+## จำกัดความกว้างด้วยขนาดคอนเทนเนอร์ \{#use-container-tokens\}
+
+`w-`, `max-w-`, `h-`, `min-w-` และ `basis-` อ่านโทเค็น `--container-*` ดังนั้น `max-w-5xl` คือ `max-width: var(--container-5xl)` ส่วนขนาดเต็มและขนาดตามเนื้อหาเป็นยูทิลิตีคงที่แทน: `w-full`, `w-fit`, `w-max` และ `w-min` จะตั้งค่าเป็น `100%`, `fit-content`, `max-content` และ `min-content` เสมอ และโทเค็น `--container-full` ของโปรเจกต์จะไม่เปลี่ยนค่าเหล่านี้
+
+<Class2CSS classes={['max-w-5xl', 'w-full', 'w-fit']} />
+
+โทเค็นคอนเทนเนอร์กำหนดความยาวเท่านั้น ไม่ได้ย้ายเกณฑ์ของ container query ดู[ขนาดคอนเทนเนอร์](/reference/tokens/container)สำหรับสเกลทั้งหมด
+
+---
+
+<GuideStudy id="width-cap-growth" />
+
+## เริ่มต้นด้วยตัวห่อหุ้มหน้าเว็บ \{#start-with-a-page-container\}
+
+ให้ตัวห่อหุ้มขยายเต็มพื้นที่แม่ จำกัดด้วยขนาดคอนเทนเนอร์ จัดกึ่งกลาง และให้ช่องว่างด้านข้างแก่เนื้อหาจากสเกลระยะห่าง:
+
+<DocumentExample>
+
+```html
+<!-- @MARK w-full --><!-- @MARK max-w-7xl --><!-- @MARK mx-auto --><!-- @MARK px-md --><!-- @MARK px-xl@md -->
+<main class="w-full max-w-7xl mx-auto px-md px-xl@md">…</main>
+```
+
+<Class2CSS classes={['w-full', 'max-w-7xl', 'mx-auto', 'px-md', 'px-xl@md']} />
+
+</DocumentExample>
+
+เก็บการจัดแนวหน้าไว้ที่ตัวห่อหุ้ม และเก็บความสัมพันธ์ของเนื้อหาไว้ที่กริดภายใน
+
+---
+
+## สร้างกริดคอลัมน์ \{#build-column-grids\}
+
+`grid-cols(<count>)` สร้างกริดที่มีคอลัมน์เท่ากัน และ `grid-col-span(<count>)` วางรายการพาดผ่านหลายคอลัมน์ เมื่อเบรกพอยต์เปลี่ยนจำนวนคอลัมน์ ให้เปลี่ยนจำนวนคอลัมน์ที่พาดผ่านที่เบรกพอยต์เดียวกันด้วย
+
+(x) กริดขยายเป็น 12 คอลัมน์ แต่บทความยังคงพาดผ่าน 4 คอลัมน์ ทำให้เหลือ 4 คอลัมน์ว่าง
+
+```html
+<section class="grid-cols(4) gap-lg grid-cols(12)@md">
+  <article class="grid-col-span(4)">…</article>
+  <aside class="grid-col-span(4)">…</aside>
+</section>
+```
+
+(o) บทความพาดผ่าน 8 คอลัมน์ที่เบรกพอยต์เดียวกัน
+
+<DocumentExample>
+
+```html
+<!-- @MARK grid-col-span(8)@md -->
+<section class="grid-cols(4) gap-lg grid-cols(12)@md">
+  <article class="grid-col-span(4) grid-col-span(8)@md">…</article>
+  <aside class="grid-col-span(4)">…</aside>
+</section>
+```
+
+<Class2CSS classes={['grid-cols(4)', 'grid-cols(12)@md', 'grid-col-span(8)@md']} />
+
+</DocumentExample>
+
+<ReferenceIllustration id="span-includes-gaps" />
+
+ใช้ `col-gap-*` และ `row-gap-*` เมื่อทั้งสองแกนต้องการโทเค็นระยะห่างที่ต่างกัน ดู[แทร็กกริด](/reference/grid-tracks)
+
+---
+
+## เพิ่มแทร็กแบบระบุเจาะจง \{#add-explicit-tracks-only-when-needed\}
+
+สำหรับแทร็กคงที่หรือแบบผสม ให้เขียนค่า `grid-template-columns` แบบเนทีฟ คั่นแต่ละแทร็กด้วย `_` ซึ่งจะกลายเป็นช่องว่างใน CSS ที่ถูกสร้าง:
+
+<DocumentExample>
+
+```html
+<!-- @MARK (grid-template-columns:4.5rem_minmax(0,1fr)) -->
+<section class="grid (grid-template-columns:4.5rem_minmax(0,1fr)) gap-md">
+  <nav>…</nav>
+  <main class="min-w(0)">…</main>
+</section>
+```
+
+<Class2CSS classes={['(grid-template-columns:4.5rem_minmax(0,1fr))', 'min-w(0)']} />
+
+</DocumentExample>
+
+`min-w(0)` ช่วยให้พื้นที่หลักหดตัวลงต่ำกว่าความกว้างของเนื้อหาได้ ใช้คอลัมน์เท่ากันและการพาดผ่านสำหรับเนื้อหาทั่วไป ส่วนแทร็กแบบระบุเจาะจงใช้สำหรับโครงแอปและหน้าต่างแบ่งส่วน
+
+<GuideStudy id="grid-long-content" />
+
+## ตรวจสอบเลย์เอาต์ด้วยเนื้อหาที่ยาวขึ้น \{#verify-the-layout-with-longer-content\}
+
+ปรับขนาดข้ามแต่ละเบรกพอยต์และตรวจสอบทั้งจำนวนกริดและการพาดผ่านของลูก ลองใช้หัวข้อและป้ายงานที่ยาวขึ้นเพื่อให้แน่ใจว่าเนื้อหาสามารถขยายในแนวตั้งได้ เก็บขนาดคงที่ไว้สำหรับวัตถุที่วัดขนาดหรือวิวพอร์ตที่ตั้งใจ การ์ดบนหน้าเว็บมักต้องการเพียงระยะห่างภายในและการจำกัดความกว้าง
+
+ลองใช้ช่องทำเครื่องหมายงานในตัวอย่างด้วยแป้นพิมพ์ และติดตามลิงก์ส่วนต่างๆ เลย์เอาต์ควรยังคงใช้งานได้เมื่อเนื้อหาขึ้นบรรทัดใหม่ การย่อขนาดตัวอักษรเพื่อบังคับให้อยู่ในการ์ดความสูงคงที่จะซ่อนข้อจำกัดที่แท้จริงเอาไว้

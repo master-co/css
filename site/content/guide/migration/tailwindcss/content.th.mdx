@@ -1,0 +1,500 @@
+import DocumentComparison from '@master/internal-site/components/DocumentComparison.astro'
+import TailwindIllustration from './components/TailwindIllustration.astro'
+
+Tailwind CSS v4 และ Master CSS ต่างสร้าง CSS จากชื่อคลาสและไดเรกทีฟ CSS แต่ไม่ใช่สิ่งที่ใช้แทนกันได้ทันที ให้มองการย้ายระบบเป็นการเปลี่ยนวิธีการจัดสไตล์: ติดตั้ง Master CSS ควบคู่กับ Tailwind แปลงทีละเส้นทางหรือทีละตระกูลคอมโพเนนต์ และลบ Tailwind ออกเฉพาะหลังจากที่พื้นผิวที่ย้ายแล้วบิลด์ผ่านและตรงกับการออกแบบที่ตั้งใจ
+
+คู่มือนี้มุ่งเน้นเวิร์กโฟลว์แบบ CSS-first ของ Tailwind CSS v4: `@import "tailwindcss"`, `@theme`, `@utility`, `@variant`, `@custom-variant`, `@source` และ `@apply` สำหรับพฤติกรรมของ Tailwind ให้ใช้เอกสารอ้างอิงอย่างเป็นทางการสำหรับ[ฟังก์ชันและไดเรกทีฟ](https://tailwindcss.com/docs/functions-and-directives), [ตัวแปรธีม](https://tailwindcss.com/docs/theme), [การตรวจหาคลาสในไฟล์ซอร์ส](https://tailwindcss.com/docs/detecting-classes-in-source-files) และ[สถานะและตัวแปร](https://tailwindcss.com/docs/hover-focus-and-other-states)
+
+---
+
+## กลยุทธ์การย้ายระบบ \{#migration-strategy\}
+สำหรับงานที่มีเอเจนต์ช่วย ให้ใช้สกิล `master-css` อย่างเป็นทางการกับคอมโพเนนต์ HTML หรือ JSX แบบสแตติกหนึ่งตัว ไฟล์สไตล์ชีตหลัก และเวอร์ชัน Tailwind เดิม ขอให้เอเจนต์รักษารูปลักษณ์และการโต้ตอบไว้ และรายงาน CSS ที่คงไว้และการพึ่งพา Tailwind ที่เหลืออยู่ สกิลนี้ให้เวิร์กโฟลว์ที่ตรวจสอบได้ ไม่ใช่ตัวแปลงทั้งโปรเจกต์โดยอัตโนมัติ
+
+บิลด์ซอร์สด้วยเครื่องมือ Tailwind ที่ติดตั้งไว้ก่อนแปลชื่อคลาส CSS ที่คอมไพล์แล้วจะให้ค่าจริง ตัวแปร และการพึ่งพาตัวแปร สำหรับโค้ดส่วนย่อยที่ไม่มีการกำหนดค่าธีมหรือปลั๊กอิน ให้สร้างบริบทนั้นก่อนอ้างว่าแปลงได้ตรงกัน ใช้ `mastercss_suggest_classes` เฉพาะสำหรับบล็อกการประกาศที่แยกออกมา คงตัวเลือกที่ซับซ้อนและนิพจน์ไดนามิกที่ยังไม่ได้แปลงค่าไว้ใน CSS แบบเนทีฟ ตรวจสอบ `tailwind-merge` หรือการประมวลผลคลาสเฉพาะของ Tailwind อื่นๆ ก่อนส่งคลาส Master ผ่านมัน
+
+เปรียบเทียบทั้งสองเวอร์ชันด้วยรีเซ็ต ฟอนต์ ธีม และสถานะเบราว์เซอร์เดียวกัน
+`hover:` ของ Tailwind v4 ยังต้องการเงื่อนไขสื่อ `(hover: hover)` ด้วย การคัดลอกเพียง pseudo-class จะเปลี่ยนพฤติกรรมของมัน `mastercss_css_compare` เปรียบเทียบผลลัพธ์ของ Master ให้ใช้เบราว์เซอร์เปรียบเทียบคอมโพเนนต์เดิมกับผลลัพธ์ที่แปลงแล้ว
+
+ใช้[เวิร์กโฟลว์การย้ายระบบที่ใช้ร่วมกัน](/guide/migration#migration-strategy)สำหรับการอยู่ร่วมกัน การบันทึกค่าพื้นฐาน และการตรวจสอบการลบ ในระหว่างชุดแรก ให้จัดทำรายการสัญญาเฉพาะของ Tailwind เหล่านี้:
+
+<DocumentComparison>
+
+| สัญญา | สิ่งที่ต้องรักษาหรือแทนที่ |
+| --- | --- |
+| อินพุตคอมไพเลอร์ | คงไดเรกทีฟของ Tailwind ไว้กับคอมไพเลอร์ของ Tailwind; โหลด CSS ปกติที่สร้างขึ้นหลังไฟล์หลักของ Master |
+| ธีมและตัวแปร | ตรวจสอบค่าโทเค็นจริงและเงื่อนไขก่อนเลือกคลาส Master |
+| Preflight, ปลั๊กอิน และ CSS ส่วนกลาง | รักษากฎที่หน้าจอที่ยังไม่ได้แตะต้องยังคงต้องการ |
+| การประมวลผลคลาส | แทนที่การผสานและการประกอบเศษสตริงเฉพาะของ Tailwind ด้วยแผนที่คลาสที่ตั้งใจ |
+| โครงสร้างภายในคอมโพเนนต์ | คง CSS ของผู้ขายและตัวเลือกที่ซับซ้อนไว้จนกว่าคอมโพเนนต์นั้นจะถูกย้าย |
+
+</DocumentComparison>
+
+หลีกเลี่ยงการค้นหาและแทนที่ทั้งโปรเจกต์ ทั้งสองระบบมีรีเซ็ต สเกล โมเดลวงแหวน และสัญญาไดเรกทีฟที่ต่างกัน แม้แต่คีย์เวิร์ดที่เหมือนกันก็อาจหมายถึงการทำงานที่ต่างกันได้
+
+<TailwindIllustration />
+
+---
+
+## ติดตั้ง Master CSS ควบคู่กับ Tailwind \{#install-master-css-beside-tailwind\}
+ให้คอมไพเลอร์ของ Tailwind รับผิดชอบไฟล์หลักของตัวเอง คอมไพล์ไฟล์หลักนั้นเป็น CSS ปกติ จากนั้นโหลดผลลัพธ์หลังไฟล์หลักของ Master CSS ทั้งสองระบบใช้ชื่อไดเรกทีฟเช่น `@theme`, `@utility` และ `@apply` ด้วยสัญญาที่ต่างกัน อย่าส่งคำจำกัดความของ Tailwind ที่ยังไม่ได้ประมวลผลผ่านคอมไพเลอร์ของ Master CSS
+
+```css name=app.css
+@layer properties, theme, base, defaults, components, utilities;
+@import "@master/css";
+```
+
+```ts name=main.ts
+import './app.css'
+import './legacy-tailwind.generated.css'
+```
+
+คงบิลด์ Tailwind เดิมให้สร้าง `legacy-tailwind.generated.css` ต่อไป ประกาศลำดับเลเยอร์ก่อน: ผลลัพธ์ของ Tailwind ประกาศ `properties` และเลเยอร์ของตัวเองโดยไม่มี `defaults` และเลเยอร์ที่ปรากฏครั้งแรกในคำสั่งถัดไปจะถูกจัดไว้ท้ายสุดของลำดับ หากไม่มีคำสั่งนี้ `defaults` จะชนะ `utilities`
+
+ทั้งสองระบบสามารถสร้างกฎสำหรับชื่อคลาสเดียวกันได้ เช่น `text-sm` ในเลเยอร์ `utilities` และทั้งคู่กำหนดตัวแปรธีมเดียวกันบางตัว การโหลดผลลัพธ์ของ Tailwind ทีหลังจะคงกฎและค่าของมันไว้สำหรับมาร์กอัปที่ยังไม่ได้แปลง เปรียบเทียบรีเซ็ตและชื่อที่ซ้อนทับกันระหว่างการอยู่ร่วมกัน [การย้ายจาก shadcn/ui](/guide/migration/shadcn-ui#load-master-css-beside-the-shadcn-ui-build) แสดงวิธีระบุชื่อที่ซ้อนทับกันและคงตัวอักษรของเอกสารไว้ไม่เปลี่ยนแปลง
+
+สำหรับการผสานรวมส่วนใหญ่ ไม่จำเป็นต้องใช้ไดเรกทีฟซอร์สของ Master CSS ที่นี่ ตัวสแกนของการผสานรวมหรือ CLI จะค้นหาไฟล์แอปทั่วไปเอง เพิ่ม `@source` เฉพาะสำหรับมาร์กอัปที่ย้ายแล้วซึ่งอยู่นอกขอบเขตเริ่มต้นนั้น
+
+จากนั้นทำตาม[การติดตั้ง](/guide/installation)สำหรับเฟรมเวิร์กหรือเครื่องมือบิลด์ของโปรเจกต์ React ใช้คู่มือของ bundler ของตัวเอง; Laravel และ Blazor ใช้ส่วนเฉพาะโฮสต์ใน[แอปที่เรนเดอร์ฝั่งเซิร์ฟเวอร์](/guide/installation/server-rendered)
+
+อย่าเพิ่งลบ Tailwind ในขั้นตอนนี้ เป้าหมายแรกคือโปรเจกต์ที่ยังคงดูเหมือนเดิมในขณะที่ Master CSS สามารถสร้างกฎสำหรับมาร์กอัปใหม่หรือที่แปลงแล้วได้
+
+---
+
+## เลือกโหมดการเรนเดอร์ \{#choose-a-rendering-mode\}
+เริ่มต้นด้วย[การเรนเดอร์แบบสแตติก](/guide/rendering-modes): โปรเจกต์ Tailwind ส่วนใหญ่เก็บสตริงคลาสที่สมบูรณ์ไว้ในซอร์สอยู่แล้ว การสลับคลาสเหล่านั้นและการอัปเดตตัวแปร CSS ต่อองค์ประกอบทำงานได้โดยไม่ต้องใช้รันไทม์เบราว์เซอร์
+
+ใช้การเรนเดอร์แบบ runtime หรือ progressive เฉพาะเมื่อแอปสร้างชื่อคลาสใหม่หลังการบิลด์จริงๆ ก่อนเลือกโหมด ให้แทนที่การประกอบเศษสตริงด้วยแผนที่คลาสที่สมบูรณ์และตรวจสอบขอบเขตซอร์สที่บิลด์เดิมพึ่งพา
+
+---
+
+## แปลค่าธีมแบบ CSS-first \{#translate-css-first-theme-values\}
+ตัวแปร `@theme` ของ Tailwind v4 สร้างคลาสยูทิลิตีและตัวแปร ส่วนตัวแปร `@theme` ของ Master CSS กำหนดโทเค็นการออกแบบสำหรับเนมสเปซของ Master CSS รูปแบบคล้ายกัน แต่ไวยากรณ์คลาสที่ถูกสร้างต่างกัน
+
+```css name=tailwind.css
+@import "tailwindcss";
+
+@theme {
+  --color-brand: oklch(0.62 0.2 265);
+  --spacing-card: 1.5rem;
+  --radius-card: 1rem;
+  --breakpoint-dashboard: 72rem;
+}
+```
+
+```css name=app.css
+@import "@master/css";
+
+@theme {
+  --color-brand: oklch(0.62 0.2 265);
+  --spacing-card: 1.5rem;
+  --radius-card: 1rem;
+}
+
+@custom-media --dashboard (width >= 72rem);
+```
+
+```html
+<article class="grid r-card grid-cols(3)@dashboard bg-brand p-card">
+  ...
+</article>
+```
+
+Master CSS แปลงชื่อโทเค็นตามเนมสเปซ โทเค็นอย่าง `--color-brand` จะพร้อมใช้กับยูทิลิตีสีเช่น `bg-brand`, `fg-brand` และยูทิลิตีสีเส้นขอบ โทเค็นอย่าง `--spacing-card` จะพร้อมใช้กับยูทิลิตีระยะห่างเช่น `p-card`, `gap-card` และ `m-card`
+
+| แนวคิดธีม Tailwind v4 | สิ่งที่เทียบเท่าใน Master CSS | หมายเหตุ |
+| --- | --- | --- |
+| `--color-*` | `--color-*` | ใช้โทเค็นสีกับ `bg-*`, `fg-*`, ยูทิลิตีสีเส้นขอบและโครงร่าง `text-*` เป็นสูตรตัวอักษร ไม่ใช่ชื่อแทนสี |
+| `--spacing-*` หรือระยะห่างพื้นฐาน | `--spacing-*` | ใช้โทเค็นระยะห่างที่มีชื่อสำหรับการตัดสินใจของผลิตภัณฑ์ และใช้หน่วยเนทีฟที่ชัดเจนสำหรับค่าโดยตรง |
+| `--radius-*` | `--radius-*` | ใช้กับยูทิลิตีรัศมีที่มีชื่อเช่น `r-card` หรือเขียนคลาสประกาศ `border-radius` เต็มรูปแบบ |
+| `--shadow-*` | `--shadow-*` | ใช้กับยูทิลิตีเงาที่มีชื่อเช่น `shadow-card` หรือเขียนคลาสประกาศ `box-shadow` เต็มรูปแบบ |
+| `--font-*`, `--text-*`, `--leading-*`, `--tracking-*` | เนมสเปซ Font, text, leading และ tracking | เลือกใช้ `text-*` เมื่อต้องการใช้การจัดการตัวอักษรทั้งชุดร่วมกัน |
+| `--breakpoint-*` | `@custom-media --md (width >= 48rem);` | กำหนดคำต่อท้ายวิวพอร์ตเช่น `@md`; คุณสมบัติแบบกำหนดเองไม่ได้ลงทะเบียนเงื่อนไข |
+
+`@theme inline` แทนที่ค่าโทเค็นหนึ่งครั้งในคำสั่งที่ถูกสร้าง; `@theme static` คงโทเค็นและการพึ่งพาไว้โดยไม่ต้องมีผู้ใช้ สามารถใช้ตัวปรับแต่งทั้งสองร่วมกันได้ เฉพาะการประกาศคุณสมบัติแบบกำหนดเองเท่านั้นที่อยู่ในบล็อกธีม วางคีย์เฟรมไว้ใน CSS แบบเนทีฟและใช้ `@prune native;` ในไฟล์ที่เป็นเจ้าของสำหรับผลลัพธ์ตามการใช้งาน
+
+วางตัวเลือก `.light` และ `.dark` แบบระบุเจาะจงไว้นอก `@theme` สำหรับการสลับธีมด้วยตนเอง กำหนดมิกซินตัวเลือกแยกต่างหากเมื่อมาร์กอัปใช้คำต่อท้าย `@apply(--manual-light)` หรือ `@apply(--manual-dark)`
+
+```css name=app.css
+@import "@master/css";
+
+@mixin --manual-light { &:where(.light, .light *) { @contents; } }
+@mixin --manual-dark { &:where(.dark, .dark *) { @contents; } }
+
+@theme {
+  --color-panel:#fff;
+  --color-text-body:#111827;
+}
+
+.light {
+  --color-panel: #fff;
+  --color-text-body: #111827;
+}
+
+.dark {
+  --color-panel: #111827;
+  --color-text-body: #f9fafb;
+}
+
+```
+
+```html
+<section class="fg-text-body bg-panel">
+  ...
+</section>
+```
+
+ธีมเริ่มต้นของ Tailwind และธีมเริ่มต้นของ Master CSS ไม่เหมือนกัน แปลงโทเค็นผลิตภัณฑ์ที่กำหนดเองก่อน จากนั้นตรวจสอบการแทนที่จานสีและสเกลเริ่มต้นอย่างตั้งใจ
+
+พรีเซ็ตของ Master CSS ยังกำหนดโทเค็นที่ธีมเริ่มต้นของ Tailwind ไม่มี เช่น `--duration-fast` เมื่อ CSS แบบเนทีฟอ่านชื่อเหล่านั้นตัวใดตัวหนึ่งสำหรับตัวแปรของตัวเอง Master CSS จะส่งมอบค่าพรีเซ็ตที่ `:root, :host` ทำให้องค์ประกอบนอกขอบเขตของโปรเจกต์ได้รับค่าที่ไม่เคยมีมาก่อน ลบโทเค็นพรีเซ็ตออกเมื่อชื่อนั้นเป็นของโปรเจกต์:
+
+```css name=app.css
+@import "@master/css";
+@theme { --duration-fast: initial; }
+
+.panel { --duration-fast: 120ms; transition-duration: var(--duration-fast); }
+```
+
+ดู[การลบโทเค็น](/reference/directives/theme#theme-removal)
+
+---
+
+## แปลยูทิลิตี \{#translate-utilities\}
+เริ่มต้นด้วยคำสั่ง Master CSS แบบระบุเจาะจง จากนั้นย่อให้สั้นลงในจุดที่คำศัพท์เฉพาะจุดชัดเจน
+
+| รูปแบบ Tailwind v4 | รูปแบบ Master CSS | หมายเหตุ |
+| --- | --- | --- |
+| `p-6`, `px-4`, `mt-8` | `(padding:1.5rem)`, `(padding-inline:1rem)`, `(margin-top:2rem)` | ค่าเหล่านี้สมมติสเกล .25rem เริ่มต้นของ Tailwind; ตรวจสอบการกำหนดค่าโปรเจกต์เดิม ใช้โทเค็นที่กำหนดไว้เช่น `p-card` สำหรับระยะห่างผลิตภัณฑ์ |
+| `-mt-4` | `(margin-top:-1rem)` | ใช้ค่าดิบติดลบ หรือ `-mt-card` สำหรับโทเค็นตัวเลขที่กำหนดไว้ |
+| `w-full`, `h-screen`, `min-w-0` | `w-full`, `(height:100vh)`, `min-w(0)` | ค่าพิกเซลและศูนย์ใช้ฟังก์ชันค่าโดยตรง ส่วนหน่วยอื่นคงเป็นแบบเนทีฟ |
+| `rounded-lg` | `r-lg` | ค่าเริ่มต้นทั้งคู่คือ .5rem; ยืนยันการเขียนทับของโปรเจกต์ก่อนนำชื่อมาใช้ซ้ำ |
+| `bg-blue-600`, `text-white` | `bg-blue-60`, `fg-white` | ขั้นสีในพรีเซ็ตของ Master CSS ต่างจากจานสีเริ่มต้นของ Tailwind |
+| `bg-zinc-50`, `text-zinc-500` | `bg-zinc-5`, `fg-zinc-60` | สเกลต่างกัน ขั้นข้อความที่เข้มขึ้นนี้ช่วยให้พื้นผิวสว่างคงที่อ่านง่าย; เปรียบเทียบค่าจริงแทนการหารขั้นของ Tailwind ด้วยสิบ |
+| `text-lg`, `font-semibold`, `leading-7` | `font-lg`, `font-semibold`, `(line-height:1.75rem)` | ใช้ `text-*` เฉพาะเมื่อต้องการการจัดการตัวอักษรทั้งชุด |
+| `flex`, `items-center`, `justify-between` | `flex`, `items-center`, `justify-between` | ยูทิลิตีคงที่เหล่านี้มีชื่อและคำสั่งเหมือนกัน ตรวจสอบ[แคตตาล็อกยูทิลิตีคงที่](/reference/rules/declarations#fixed-utilities)ก่อนถอยกลับไปใช้ `(property:value)` |
+| `grid-cols-3`, `gap-4` | `grid-cols(3)`, `(gap:1rem)` | ใช้สูตรกริดแบบระบุเจาะจงและคุณสมบัติ `gap` แบบเนทีฟ |
+| ค่าตามอำเภอใจเช่น `w-[min(100%,72rem)]` | `(width:min(100%,72rem))` | เขียนค่าฟังก์ชัน CSS แบบเนทีฟโดยตรง |
+| คุณสมบัติตามอำเภอใจเช่น `[scroll-margin-top:4rem]` | `(scroll-margin-top:4rem)` | Master CSS เขียนทุกการประกาศแบบเนทีฟในวงเล็บ |
+| ตัวปรับแต่งสำคัญเช่น `mt-0!` | `mt(0)!` | เครื่องหมายสำคัญอยู่ที่ท้ายคลาสทั้งใน Tailwind v4 ปัจจุบันและ Master CSS |
+
+เลย์เอาต์ Master CSS ที่ใช้ค่าพรีเซ็ต (ไม่ใช่การแปลงแบบพิกเซลต่อพิกเซลของเลย์เอาต์ Tailwind ที่ไม่ได้ระบุ):
+
+```html
+<section class="grid gap-lg w-full max-w-5xl mx-auto px-md py-2xl grid-cols(3)@md">
+  <article class="p-lg r-lg bg-surface-base shadow-sm">
+    <h2 class="m(0) font-2xl font-regular fg-text-neutral">Account</h2>
+    <p class="mt-xs fg-text-muted">Review profile settings.</p>
+  </article>
+</section>
+```
+
+เมื่อคลาส Tailwind ไม่มีชื่อแทนสั้นๆ ของ Master CSS ให้ใช้คุณสมบัติ CSS โดยตรง:
+
+{ }
+```html
+<div class="(scroll-margin-top:4rem) (text-wrap:balance)">
+  ...
+</div>
+```
+{ }
+
+---
+
+## แปลตัวแปรและสถานะ \{#translate-variants-and-states\}
+Tailwind เขียนตัวแปรไว้หน้ายูทิลิตี ส่วน Master CSS ต่อท้ายตัวเลือกและเงื่อนไขไว้หลังการประกาศ
+
+| รูปแบบ Tailwind v4 | รูปแบบ Master CSS | หมายเหตุ |
+| --- | --- | --- |
+| `hover:bg-blue-700` | `bg-blue-70:hover@media(hover:hover)` | คงเงื่อนไขความสามารถในการโฮเวอร์ของ Tailwind v4 ไว้ สีเป็นการเลือกพรีเซ็ตใหม่; คัดลอกโทเค็นเดิมเพื่อความแม่นยำของสี |
+| `focus-visible:outline-2` | `outline(2):focus-visible` | สิ่งนี้จับคู่ความกว้าง รักษาสไตล์และสีของโครงร่างไว้; ความกว้างเพียงอย่างเดียวไม่ได้สร้างการจัดการโฟกัสแบบเดียวกัน |
+| `disabled:opacity-50` | `(opacity:.5):disabled` | รองรับตัวเลือกแอตทริบิวต์และ pseudo-class |
+| `md:grid-cols-3` | `grid-cols(3)@tailwind-md` | รักษาเกณฑ์เดิมไว้ด้วยเงื่อนไขที่ระบุเจาะจง; ทั้งสองพรีเซ็ตใช้ค่า `md` ต่างกัน |
+| `dark:bg-slate-950` | `bg-slate-95@apply(--manual-dark)` | ผลลัพธ์เป็นไปตามมิกซินตัวเลือก `--manual-dark` ที่ระบุเจาะจง |
+| `motion-safe:animate-spin` | `animate-rotate@motion-safe` | การหมุนในพรีเซ็ตคือ 1s, linear และ infinite; `@motion-safe` เคารพการลดการเคลื่อนไหว |
+| `supports-[display:grid]:grid` | `grid@supports(display:grid)` | ใช้ `@supports()` แบบดิบสำหรับเงื่อนไขเฉพาะจุด |
+| `data-[state=open]:...` | `bg-blue-5[data-state=open]` | ตัวเลือกแอตทริบิวต์แบบเนทีฟต่อท้ายได้โดยตรง |
+| `has-[:checked]:...` | `bg-blue-5:has(:checked)` | รองรับ `:has()` แบบเนทีฟ |
+
+```html
+<button type="button" class="inline-flex items-center (min-height:2.5rem) px-md r-md bg-blue-60 fg-white bg-blue-70:hover@media(hover:hover) (opacity:.5):disabled">
+  Save
+</button>
+```
+
+`md` เริ่มต้นของ Tailwind เริ่มที่ 48rem ส่วน `md` ในพรีเซ็ตของ Master CSS เริ่มที่ 64rem แถวแบบตอบสนองด้านบนรักษาเกณฑ์ของ Tailwind ไว้ผ่านเงื่อนไขที่มีชื่อ:
+
+```css name=app.css
+@custom-media --tailwind-md (width >= 48rem);
+```
+
+รักษาเกณฑ์ `max-md:` ของ Tailwind ไว้ด้วย `@custom-media --max-tailwind-md not (--tailwind-md);` และคำต่อท้าย `@max-tailwind-md` ส่วน `@max-md` ในพรีเซ็ตของ Master จะคู่กับเกณฑ์ 64rem ของตัวเอง ใช้ `@custom-media` สำหรับคิวรีสื่อที่ใช้ซ้ำได้และใช้มิกซินที่มี `@contents` สำหรับตัวห่อหุ้มอื่นๆ คงสถานะตัวเลือกไว้เป็นคำต่อท้ายตัวเลือกหรือตัวเลือกแบบซ้อน
+
+```css name=app.css
+@import "@master/css";
+
+@custom-media --compact (width < 48rem);
+
+```
+
+{ }
+```html
+<button type="button" class="bg-blue-70:hover@media(hover:hover) fg-white:hover@media(hover:hover) px-sm@compact">
+  Save
+</button>
+```
+{ }
+
+สำหรับรูปแบบ `group-*` และ `peer-*` ของ Tailwind ให้เลือกใช้ตัวเลือกแบบเนทีฟเมื่อทำได้ Master CSS สามารถกำหนดเป้าหมายไปยังลูกหลาน ลูก พี่น้อง แอตทริบิวต์ และ `:has()` แต่ไม่ได้นำการตั้งชื่อตัวแปร group และ peer ของ Tailwind มาใช้
+
+```html
+<article class="bg-blue-5:hover_h2@media(hover:hover) fg-blue-60:hover_h2@media(hover:hover)">
+  <h2 class="fg-text-neutral">Project</h2>
+</article>
+```
+
+---
+
+## แทนที่การประกอบยูทิลิตีด้วย CSS แบบเนทีฟ \{#replace-utility-composition-with-native-css\}
+เขียนการประกอบยูทิลิตีของ Tailwind ใหม่เป็นการประกาศและตัวเลือกแบบเนทีฟ โดยรักษาการอ้างอิงโทเค็นและสถานะไว้ ใช้ยูทิลิตีของ Master โดยตรงในมาร์กอัป `@apply` ของ Master CSS ขยาย `@mixin` ที่มีชื่อหนึ่งตัว ไม่ได้รับรายการคลาสยูทิลิตี และไม่รองรับ `@compose`
+
+```css name=tailwind.css
+.btn {
+  @apply inline-flex items-center gap-2 rounded-md bg-blue-600 px-4 py-2 text-white shadow-sm;
+}
+```
+
+```css name=app.css
+@import "@master/css";
+
+.btn {
+  display: inline-flex;
+  border-radius: var(--radius-md);
+  gap: var(--spacing-xs);
+  padding-block: var(--spacing-xs);
+  padding-inline: var(--spacing-md);
+  background-color: var(--color-blue-60);
+  box-shadow: var(--shadow-sm);
+  color: oklch(100% 0 none);
+  align-items: center;
+}
+```
+
+ตัวอย่างนี้นำจานสีและเงาในพรีเซ็ตของ Master มาใช้ จึงไม่ได้ตรงกับค่าเริ่มต้นของ Tailwind ทุกประการ สำหรับการแปลงที่ตรงกันทุกส่วน ให้รักษาสีและค่าเงาเดิมที่แปลงแล้วไว้จนกว่าโปรเจกต์จะเปลี่ยนการออกแบบอย่างชัดเจน
+
+เมื่อกลุ่มการประกาศต้องการใช้ซ้ำภายใน CSS ให้ตั้งชื่อมิกซินให้มัน นี่คือความหมายของ `@apply` ใน Master CSS:
+
+```css name=app.css
+@mixin --control {
+  padding-inline: 1rem;
+  padding-block: .5rem;
+}
+
+.btn {
+  @apply --control;
+}
+```
+
+สำหรับสไตล์เฉพาะคอมโพเนนต์ การประกาศแบบเนทีฟสามารถแสดงกฎทั้งหมดได้:
+
+```css name=app.css
+.form-panel {
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  background-color: oklch(100% 0 none);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid color-mix(in oklab, currentColor 12%, transparent);
+}
+```
+
+CSS Modules และบล็อกสไตล์ของเฟรมเวิร์กจะได้รับโทเค็น มิกซิน และ custom media ของโปรเจกต์โดยอัตโนมัติในการผสานรวม Vite, Next.js และ Webpack ใช้ `@reference` เฉพาะสำหรับไฟล์คำจำกัดความเพิ่มเติมหรือการคอมไพล์แบบสแตนด์อโลน
+
+```css name=Button.module.css
+.button {
+  display: inline-flex;
+  border-radius: var(--radius-md);
+  padding-inline: var(--spacing-md);
+  background-color: var(--color-blue-60);
+  color: oklch(100% 0 none);
+  align-items: center;
+  height: 2.5rem;
+}
+```
+
+คงสตริงอัญประกาศ ค่าเนื้อหาที่ซับซ้อน และตัวเลือกที่ไม่ธรรมดาไว้เป็นการประกาศ CSS ปกติหรือ CSS แบบซ้อน
+
+---
+
+## ย้ายยูทิลิตีและคอมโพเนนต์แบบกำหนดเอง \{#migrate-custom-utilities-and-components\}
+`@utility` ของ Tailwind สร้างยูทิลิตีแบบกำหนดเองที่ทำงานร่วมกับตัวแปร ใน Master CSS ใช้ `@utility` สำหรับสูตรคลาส ใช้ `@mixin` เพื่อนำการประกาศ CSS มาใช้ซ้ำ และใช้ `@layer components` สำหรับบทบาทของผลิตภัณฑ์
+
+```css name=tailwind.css
+@utility content-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 32rem;
+}
+```
+
+```css name=app.css
+@import "@master/css";
+
+@utility content-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 32rem;
+}
+```
+
+```html
+<section class="content-auto">
+  ...
+</section>
+```
+
+ใช้ `@layer components` เมื่อชื่ออธิบายบทบาท UI ของผลิตภัณฑ์มากกว่าองค์ประกอบพื้นฐานระดับต่ำ
+
+```css name=app.css
+@layer components {
+  .btn {
+    display: inline-flex;
+    border-radius: var(--radius-md);
+    gap: var(--spacing-xs);
+    padding-block: var(--spacing-xs);
+    padding-inline: var(--spacing-md);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-blue-60);
+    color: oklch(100% 0 none);
+
+    &:disabled {
+      opacity: .5;
+      pointer-events: none;
+    }
+
+    @media (--md) {
+      padding-inline: var(--spacing-lg);
+    }
+  }
+}
+```
+
+```html
+<button class="btn">
+  Submit
+</button>
+```
+
+คงการเขียนทับของบุคคลที่สามที่ซับซ้อนไว้เป็น CSS แบบเนทีฟเมื่อการประกอบยูทิลิตีจะทำให้กฎอ่านยากขึ้น
+
+---
+
+## จัดการคลาสแบบไดนามิก \{#handle-dynamic-classes\}
+การเรนเดอร์แบบสแตติกของทั้ง Tailwind และ Master CSS ต่างพึ่งพาชื่อคลาสที่สามารถค้นพบได้ก่อนที่หน้าเว็บจะทำงาน สตริงที่สมบูรณ์คือเป้าหมายการย้ายระบบที่ปลอดภัยที่สุด
+
+(x) หลีกเลี่ยงการประกอบเศษสตริง
+
+```ts
+const className = '(background:' + tone + ')'
+```
+
+(o) ใช้แผนที่คลาสที่สมบูรณ์
+
+```ts
+const toneClasses = {
+  neutral: 'bg-surface-base fg-text-neutral',
+  success: 'bg-green-80 fg-white',
+  danger: 'bg-red-70 fg-white'
+}
+```
+
+เมื่อมีเพียงค่าเท่านั้นที่เป็นไดนามิก ให้คงคลาสเป็นแบบสแตติกและส่งค่ารันไทม์ผ่านตัวแปร CSS
+
+```tsx
+function Progress({ value }: { value: number }) {
+  const percent = Number.isFinite(value) ? Math.max(0, Math.min(100, value)) : 0
+  return (
+    <div role="progressbar" aria-label="Progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}
+      className="overflow-hidden (height:1rem) pill bg-surface-inset">
+      <div
+        className="h-full (width:var(--progress)) bg-text-muted (transition-property:width) (transition-duration:var(--duration-fast))@motion-safe (transition-timing-function:var(--easing-smooth))"
+        style={{ '--progress': `${percent}%` } as React.CSSProperties}
+      />
+    </div>
+  )
+}
+```
+
+ขอบเขต `@source` ของ Tailwind ส่วนใหญ่สามารถลบออกได้เมื่อเปลี่ยนมาใช้ Master CSS คงหรือเพิ่ม `@source` ของ Master CSS เฉพาะสำหรับซอร์สที่การผสานรวมหรือ CLI ไม่ได้สแกนอยู่แล้ว เช่น แพ็กเกจเวิร์กสเปซที่ใช้ร่วมกันหรือเนื้อหาภายนอก
+
+```css name=app.css
+@import "@master/css";
+
+@source "../content/**/*.mdx";
+@source "../packages/ui/**/*.{ts,tsx}";
+@source not "../packages/ui/**/*.stories.tsx";
+```
+
+ใช้ `@safelist` สำหรับคลาสที่มีขอบเขตชัดเจนซึ่งไม่มีอยู่ในซอร์สที่สแกน และ `@blocklist` สำหรับผลบวกลวง
+
+```css name=app.css
+@import "@master/css";
+
+@safelist "bg-blue-60 bg-red-60@dark";
+@blocklist "debug-*";
+```
+
+`@source inline()` ของ Tailwind สามารถสร้างคลาสจากสตริงอินไลน์และการขยายวงเล็บปีกกาได้ ส่วน `@safelist` ของ Master CSS เป็นแบบระบุเจาะจง: ระบุรายการคลาสที่โปรเจกต์ต้องการ
+
+---
+
+## ตรวจสอบการย้ายระบบ \{#validate-the-migration\}
+ตรวจสอบแต่ละชุดงานทั้งในแง่โค้ดและ UI
+
+- รันตัวจัดรูปแบบ ตัวตรวจเช็กโค้ด การตรวจสอบชนิดข้อมูล การทดสอบ และการบิลด์สำหรับการผลิตของโปรเจกต์
+- ใช้[การตรวจเช็กโค้ด](/guide/code-linting)เพื่อตรวจสอบสตริงคลาส Master CSS และจับข้อขัดแย้ง
+- เปรียบเทียบหน้าที่ย้ายแล้วกับเวอร์ชัน Tailwind เดิมในโหมดสว่าง โหมดมืด เบรกพอยต์แบบตอบสนอง สถานะ hover/focus และการพิมพ์หากเกี่ยวข้อง
+- ตรวจสอบเส้นทางที่พึ่งพา Tailwind Preflight, ค่าธีมเริ่มต้น, ยูทิลิตี ring, `container`, ปลั๊กอินอย่างเป็นทางการ หรือตัวแปร group/peer
+- คง Tailwind ให้โหลดต่อไปจนกว่าหน้าที่แปลงแล้วจะไม่พึ่งพาคลาส Tailwind หรือผลลัพธ์ของปลั๊กอินอีกต่อไป
+
+หลังจากชุดงานผ่านการตรวจสอบแล้ว ให้ลบเฉพาะยูทิลิตี Tailwind ที่ไม่ได้ใช้อีกต่อไป การย้ายระบบแบบค่อยเป็นค่อยไปสามารถคง Tailwind และ Master CSS ไว้เคียงข้างกันได้นานเท่าที่ผลิตภัณฑ์ต้องการ
+
+---
+
+## ลบ Tailwind \{#remove-tailwind\}
+ลบ Tailwind ออกเฉพาะหลังจากที่เส้นทางที่แปลงแล้วบิลด์ผ่านและตรงกับการออกแบบที่ตั้งใจ
+
+1. ลบการนำเข้า Tailwind CSS ที่ถูกสร้างขึ้นออกจากรากของแอป จากนั้นปลดระวางอินพุตบิลด์ Tailwind ที่แยกต่างหาก
+2. ลบการใช้งาน `@theme`, `@utility`, `@custom-variant`, `@variant`, `@apply`, `@source inline()` และ `@plugin` เฉพาะของ Tailwind ที่ถูกแทนที่แล้ว
+3. ลบแพ็กเกจ Tailwind และโค้ดการผสานรวม PostCSS หรือ Vite ออกเมื่อไม่มีสไตล์ชีตใดนำเข้า Tailwind
+4. รันชุดการตรวจสอบทั้งหมดของโปรเจกต์
+5. ตรวจสอบหน้าสำคัญในเบราว์เซอร์อีกครั้ง
+
+หากปลั๊กอินบุคคลที่สามหรือสไตล์ชีตของผู้ขายยังคงให้ CSS ที่เป็นประโยชน์ ให้คงไว้เป็น CSS ปกติจนกว่าจะมีสิ่งทดแทนเฉพาะของผลิตภัณฑ์
+
+---
+
+## เอกสารอ้างอิงที่เป็นประโยชน์ \{#useful-references\}
+- [การติดตั้ง](/guide/installation) สำหรับการเพิ่ม Master CSS ลงในโปรเจกต์
+- [โหมดการเรนเดอร์](/guide/rendering-modes) สำหรับการเลือกการเรนเดอร์แบบ static, prerender, runtime หรือ progressive
+- [การประกาศสไตล์](/reference/rules/declarations) สำหรับไวยากรณ์คลาส
+- [โทเค็นธีม](/guide/theme) สำหรับโทเค็น `@theme`, [ตัวแปรและโหมด](/reference/rules/modes) สำหรับโหมด และ [เงื่อนไข](/reference/rules/conditions) สำหรับไวยากรณ์คิวรี
+- [ไดเรกทีฟ CSS](/reference#directives) สำหรับ `@source`, `@safelist`, `@blocklist` และ `@apply`
+- [การสแกนชื่อคลาส](/guide/scanning-and-pruning) สำหรับพฤติกรรมการสแกนซอร์สแบบสแตติก
+- [สไตล์ส่วนกลาง](/guide/global-styles#shared-vocabulary) สำหรับการตัดสินใจเลือกระหว่างยูทิลิตีมาร์กอัป โทเค็นธีม ยูทิลิตีแบบกำหนดเอง และคลาสคอมโพเนนต์
+- [การตรวจเช็กโค้ด](/guide/code-linting) สำหรับการตรวจสอบคลาส Master CSS ระหว่างการย้ายระบบ
+
+---
+
+## ความสามารถของ Tailwind CSS ที่ไม่มีสิ่งที่เทียบเท่าโดยตรงใน Master CSS \{#tailwind-css-capabilities-without-a-direct-master-css-equivalent\}
+| ความสามารถของ Tailwind | สถานะใน Master CSS | เส้นทางการย้ายระบบ |
+| --- | --- | --- |
+| ไวยากรณ์คลาส Tailwind และความเข้ากันได้แบบใช้แทนกันได้ทันที | Master CSS ไม่อ่านไวยากรณ์คลาสของ Tailwind | เขียนคลาสใหม่เป็นไวยากรณ์ Master CSS หรือคง Tailwind ให้โหลดต่อไปจนกว่าแต่ละส่วนจะถูกย้าย |
+| การโหลดปลั๊กอิน Tailwind CSS ผ่าน `@plugin` | Master CSS ไม่ได้รันปลั๊กอินของ Tailwind | สร้างผลลัพธ์ที่ต้องการใหม่ด้วย CSS แบบเนทีฟ, `@theme`, `@mixin` หรือ `@layer components`; คง CSS ของปลั๊กอินไว้ชั่วคราวเมื่อจำเป็น |
+| พฤติกรรมตัวแปลงธีมแบบ CSS-first ของ Tailwind | Master CSS มีเนมสเปซโทเค็นและการจับคู่ยูทิลิตีของตัวเอง | ย้ายค่าที่ใช้ร่วมกันเข้าสู่ไดเรกทีฟ `@theme` ของ Master CSS และตรวจสอบชื่อคลาสที่ถูกสร้าง |
+| `prefix(...)` ของ Tailwind | Master CSS ไม่มีโหมดคำนำหน้าคลาส | ใช้ไวยากรณ์ Master CSS โดยตรง; ใช้ตัวเลือกแบบเนทีฟเพื่อจำกัดขอบเขตสไตล์ไปยังรากของแอป |
+| การทำ safelist ด้วยการขยายวงเล็บปีกกา `@source inline()` ของ Tailwind | Master CSS ไม่มีไดเรกทีฟขยายวงเล็บปีกกาที่เทียบเท่า | ใช้รายการ `@safelist` แบบระบุเจาะจงและสตริงคลาสที่สมบูรณ์ |
+| Tailwind Preflight แบบตรงตัว | สไตล์พื้นฐานของ Master CSS ไม่ใช่ Tailwind Preflight | เปรียบเทียบ UI และเพิ่ม CSS แบบเนทีฟในจุดที่โปรเจกต์พึ่งพารายละเอียดการรีเซ็ตของ Tailwind |
+| ตัวสำรอง `@property` ของ Tailwind | Tailwind เพิ่มกฎ `@layer properties` ที่ป้องกันด้วย `@supports` พร้อมค่าเริ่มต้น `@property` ระดับบนสุดแต่ละตัว รวมถึงที่โปรเจกต์เขียนเอง สำหรับเบราว์เซอร์ที่ไม่มี `@property` ส่วน Master CSS คง `@property` ไว้ตามที่เขียน | เมื่อบิลด์กำหนดเป้าหมายไปยังเบราว์เซอร์เหล่านั้น ให้ประกาศค่าเริ่มต้นเดียวกันแบบเนทีฟ เช่น `@layer base { :root { --content-gutter: 24px; } }` สำหรับคุณสมบัติที่สืบทอดได้ |
+| ผลลัพธ์ของปลั๊กอินอย่างเป็นทางการ เช่น typography หรือ forms | Master CSS ไม่ได้สร้าง CSS ของปลั๊กอิน Tailwind ขึ้นมาใหม่โดยอัตโนมัติ | คง CSS ของปลั๊กอินไว้ชั่วคราว หรือเขียนคอมโพเนนต์และยูทิลิตีเฉพาะของผลิตภัณฑ์ |
+| ความหมายของยูทิลิตี `container` ของ Tailwind | Master CSS ใช้การประกาศ `container-type` แบบเนทีฟสำหรับขอบเขตคิวรี | ใช้ `w-full (max-width:72rem) mx-auto (padding-inline:1rem)` สำหรับตัวห่อหุ้มหน้าเว็บ และ `container-inline` สำหรับคอนเทนเนอร์คิวรีบรรพบุรุษ |
+| โมเดลยูทิลิตี ring ของ Tailwind | Master CSS ไม่มีตระกูลยูทิลิตี ring แบบเดียวกัน | ใช้ `(outline:*)`, `(outline-offset:*)`, `(box-shadow:*)` หรือยูทิลิตีแบบกำหนดเอง |
+| ไวยากรณ์ตัวแปร group และ peer ของ Tailwind | Master CSS ไม่ได้นำตัวแปร `group-*` หรือ `peer-*` มาใช้ | ใช้ตัวเลือกแบบเนทีฟ, `:has()` และตัวเชื่อม |

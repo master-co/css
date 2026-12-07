@@ -1,0 +1,247 @@
+---
+{
+  "title": "ติดตั้ง Master CSS",
+  "description": "เลือก framework integration ทดลองใช้ CDN หรือสร้าง stylesheet ด้วย CLI",
+  "category": "เริ่มต้นใช้งาน",
+  "figures": {
+    "InstallationIllustration": {
+      "title": "เชื่อมต่อจากต้นทางไปสู่หน้าเว็บ",
+      "alt": "Markup ของแอปและ stylesheet ของแอปส่งเข้าสู่ build integration และ CSS ที่สร้างขึ้นจะส่งไปยังหน้าเว็บที่แสดง Hello World",
+      "caption": "Integration จะอ่านชื่อคลาสจากต้นทางและอ่านคำนิยามจาก stylesheet แอปของคุณต้องโหลด stylesheet นั้นเพื่อให้ CSS ที่สร้างขึ้นไปถึงหน้าเว็บ",
+      "description": [
+        {
+          "title": "ต้นทาง",
+          "text": "คลาสแบบสมบูรณ์อย่าง p-md ปรากฏในไฟล์ต้นทางที่ integration สแกน ส่วน app stylesheet จะนำเข้า @master/css เพื่อส่งมอบคำนิยามของ preset"
+        },
+        {
+          "title": "Build integration",
+          "text": "ต้นทางทั้งสองถูกส่งเข้าสู่ integration ที่ตั้งค่าไว้เพื่อสร้าง CSS สำหรับคลาสที่รู้จัก ตัวติดตั้งจะตั้งค่าการเชื่อมต่อนี้ให้ และ integration จะทำงานระหว่างการพัฒนาและ build"
+        },
+        {
+          "title": "หน้าเว็บ",
+          "text": "แอปโหลด stylesheet เพื่อส่งมอบ CSS ที่สร้างขึ้นไปยังเบราว์เซอร์ กฎ p-md ของ preset จะเพิ่มระยะห่างภายใน 1rem การติดตั้งแพ็กเกจเพียงอย่างเดียวไม่ได้เชื่อมต่อการนำเข้า stylesheet ให้"
+        }
+      ]
+    },
+    "GuideStudy:installation-observation": {
+      "title": "ตรวจสอบเส้นทางทั้งหมดด้วยการแก้ไขเล็กน้อย",
+      "alt": "การเปลี่ยน p-md เป็น p-lg ในต้นทางจะเปลี่ยนระยะห่างภายในที่คอมไพล์แล้ว และทำให้กล่องในเบราว์เซอร์ใหญ่ขึ้นอย่างเห็นได้ชัด",
+      "caption": "การติดตั้งสำเร็จเป็นเพียงก้าวแรก การเปลี่ยนคลาสช่วยยืนยันการค้นพบ การสร้าง และการส่งมอบ stylesheet ไปพร้อมกัน"
+    }
+  }
+}
+---
+
+import GuideStudy from '~/site/content/guide/components/GuideStudy.astro'
+import StepSection from '@master/internal-site/components/StepSection.astro'
+import Step from '@master/internal-site/components/Step.astro'
+import DocumentDisclosure from '@master/internal-site/components/DocumentDisclosure.astro'
+import DemoConfiguredExample from '@master/internal-site/demo/DemoConfiguredExample.astro'
+import AgentPrompt from '~/site/components/AgentPrompt.astro'
+import InstallationGuides from '~/site/components/InstallationGuides.astro'
+import InstallationPreview from '@master/internal-site/demo/DemoInstallation.astro'
+import InstallationIllustration from './components/InstallationIllustration.astro'
+import IntegrationCover from '~/site/components/IntegrationCover.astro'
+import light from '~/site/assets/images/integrations/installation/cover-light.webp'
+import dark from '~/site/assets/images/integrations/installation/cover-dark.webp'
+
+<IntegrationCover images={{ light, dark }} alt="Master CSS with Astro, Vite, Nuxt, Svelte, Next.js, Angular, Lit, webpack and Storybook" />
+
+เลือกการตั้งค่าที่เหมาะกับโปรเจกต์ของคุณ: [Integrations](#integrations) เชื่อมต่อ Master CSS เข้ากับเฟรมเวิร์กหรือ build tool และ [CLI](#cli) สร้าง stylesheet สำหรับโปรเจกต์ที่ไม่มี bundler ส่วน [CDN](#cdn) ให้การตั้งค่าแบบ HTML ล้วนสำหรับ preset เริ่มต้น
+
+## Integrations \{#integrations\}
+
+ใช้ integration สำหรับแอปที่มีอยู่แล้ว การเรนเดอร์แบบ static เป็นค่าเริ่มต้น: build จะค้นหาชื่อคลาสแบบสมบูรณ์ในต้นทางและส่งมอบ stylesheet ไปยังเบราว์เซอร์ เลือกเฟรมเวิร์กของคุณเพื่อดูไฟล์ตั้งค่าและคำแนะนำ หรือใช้ตัวติดตั้งอัตโนมัติด้านล่าง
+
+<InstallationGuides />
+
+โหมดการเรนเดอร์ทั้งสี่คือ `static`, `prerender`, `runtime` และ `progressive` ดูตัวเลือกที่รองรับสำหรับเฟรมเวิร์กของคุณได้ที่ [rendering support by integration](/guide/rendering-modes#integration-support)
+
+### ตั้งค่าด้วย AI agent \{#set-up-with-an-ai-agent\}
+
+Coding agent สามารถรันการตั้งค่านี้ให้คุณได้ วาง prompt ด้านล่างลงใน agent จากไดเรกทอรีรากของแอป ระบบจะตรวจสอบโปรเจกต์และถามคุณเกี่ยวกับโหมดการเรนเดอร์ ขอบเขตการตั้งค่า และว่าจะย้ายสไตล์เดิมมาที่ Master CSS หรือไม่ก่อนแก้ไขไฟล์ จากนั้นจึงรันตัวติดตั้ง ลงทะเบียน MCP server และตรวจสอบสไตล์แรกในเบราว์เซอร์
+
+<AgentPrompt name="install" />
+
+### ก่อนเริ่มต้น \{#installation\}
+
+ใช้ Node.js 24 ขึ้นไป และเปิดไดเรกทอรีรากของแอปที่มีไฟล์ `package.json` อยู่ ตัวติดตั้งจะอัปเดตโปรเจกต์ที่มีอยู่แล้ว ไม่ได้สร้างโปรเจกต์เริ่มต้นของเฟรมเวิร์กใหม่ แอปของคุณควรมีคำสั่งสำหรับพัฒนาที่ทำงานได้อยู่แล้ว
+
+### เวอร์ชันแพ็กเกจ \{#package-availability\}
+
+ใช้เวอร์ชันที่แสดงในเอกสารนี้สำหรับตัวติดตั้ง integration และแพ็กเกจ Master CSS อื่นๆ ให้คงแพ็กเกจเหล่านี้ไว้ที่เวอร์ชันเดียวกันเมื่อติดตั้งหรืออัปเกรดด้วยตนเอง แพ็กเกจที่มีอยู่ภายใต้ npm tag อื่นไม่ได้รับประกันความเข้ากันได้กับการตั้งค่านี้
+
+สำหรับการประเมินผลรันไทม์ในเครื่อง ให้ใช้ [built-checkout CDN example](#cdn) โดยเก็บสคริปต์ โปรแกรมที่คอมไพล์แล้ว และ base stylesheet จาก build เดียวกัน
+
+สำหรับการตั้งค่าด้วยตนเองหรือไฟล์เฉพาะเฟรมเวิร์ก ให้ใช้ [integration guides](/guide/installation#integrations) หากโปรเจกต์ของคุณไม่มี build integration ที่ตรงกัน ให้ทำตาม [standalone CLI setup](/guide/installation#cli)
+
+<StepSection>
+  <Step>
+    ### เพิ่ม Master CSS \{#add-master-css\}
+
+    รันตัวติดตั้งจากรูทของโปรเจกต์ ระบบจะตรวจหาเฟรมเวิร์กและ package manager อัปเดตไฟล์ตั้งค่า และติดตั้งแพ็กเกจ Master CSS ที่ตรงกับเวอร์ชันของตัวติดตั้ง
+
+    ```bash
+    npm create @master/css@VERSION -- --yes
+    ```
+
+    <DocumentDisclosure title="ตรวจสอบหรือจำกัดการตั้งค่า">
+
+    `--yes` ยอมรับค่าเริ่มต้นที่แนะนำ ซึ่งรวมถึง core integration, การตั้งค่า ESLint, แพ็กเกจ MCP และคำแนะนำ Master CSS ใน `AGENTS.md` คำสั่งลงทะเบียน MCP และติดตั้ง skill ที่พิมพ์ออกมาเป็นขั้นตอนถัดไปแบบทางเลือกสำหรับเครื่องมือเขียนโค้ดของคุณ ตัวติดตั้งไม่ได้รันคำสั่งเหล่านั้นให้
+
+    เพิ่ม `--dry-run` เพื่อตรวจสอบแผนโดยไม่แก้ไขไฟล์โปรเจกต์หรือติดตั้ง dependency ที่วางแผนไว้:
+
+    ```bash
+    npm create @master/css@VERSION -- --yes --dry-run
+    ```
+
+    หากต้องการเฉพาะการตั้งค่าเฟรมเวิร์กหลัก ให้เพิ่ม `--minimal` ในคำสั่งติดตั้ง เพื่อข้ามการเพิ่ม ESLint, MCP และคำแนะนำสำหรับ agent หากคุณต้องการติดตั้ง dependency ด้วยตัวเอง ให้เพิ่ม `--no-install`
+
+    </DocumentDisclosure>
+  </Step>
+  <Step>
+    ### ตรวจสอบการเชื่อมต่อ stylesheet \{#check-the-stylesheet-connection\}
+
+    อ่านสรุปการตั้งค่าและทำตามคำแนะนำเฉพาะเฟรมเวิร์กที่พิมพ์ออกมาให้ครบ บาง integration ต้องการคำสั่งตั้งค่าเพิ่มเติมหรือกระบวนการสร้าง CSS แยกต่างหาก ดูขั้นตอนเหล่านั้นได้ใน [คู่มือเฟรมเวิร์กของคุณ](/guide/installation#integrations)
+
+    ยืนยันว่าแอปของคุณโหลด stylesheet ที่ตัวติดตั้งสร้างหรืออัปเดตไว้ Stylesheet นั้นควรมี:
+
+    ```css
+    @import '@master/css';
+    ```
+
+    ตัวอย่างเช่น แอป Vite ทั่วไปมักจะนำเข้า `./style.css` จาก `src/main.js` ชื่อไฟล์ CSS และตำแหน่งที่นำเข้าขึ้นอยู่กับเฟรมเวิร์ก การติดตั้งแพ็กเกจเพียงอย่างเดียวไม่ได้โหลด stylesheet เข้าสู่หน้าเว็บของคุณ
+
+    <InstallationIllustration />
+  </Step>
+  <Step>
+    ### เริ่มใช้งาน Master CSS \{#start-using-master-css\}
+
+    เริ่มหรือรีสตาร์ทเซิร์ฟเวอร์พัฒนาของแอปด้วยคำสั่งที่มีอยู่ เช่น `npm run dev` วาง markup นี้ลงในหน้าเว็บหรือ component ที่มองเห็นได้ ใน JSX ให้เขียน `className` แทน `class`
+
+    <DemoConfiguredExample name="installation-check" title="ตรวจสอบสไตล์แรกของคุณ" source="" caption="ด้วย preset นี้ p-md จะเพิ่มระยะห่างภายใน 1rem ในทุกด้านของข้อความ" html={`<p class="w-fit mx-auto my(0) p-md r-md b(1) b-solid b-line-divider bg-surface-raised text-sm fg-text-strong">
+  Hello World
+</p>`} />
+
+    คุณควรเห็นข้อความอยู่ภายในพื้นผิวที่มีเส้นขอบขนาดเล็ก ลองเปลี่ยน `p-md` เป็น `p-lg` แล้วบันทึก: ระยะห่างภายในควรขยายจาก `1rem` เป็น `1.5rem` ทั้งสี่ด้าน สิ่งนี้ช่วยตรวจสอบว่าการเปลี่ยนแปลงในต้นทางส่งผลถึงหน้าเว็บจริง นอกเหนือจากการที่ตัวติดตั้งทำงานเสร็จสมบูรณ์
+  </Step>
+</StepSection>
+
+<GuideStudy id="installation-observation" />
+
+## CDN \{#cdn\}
+
+การติดตั้งแบบ CDN จะรัน Master CSS ในเบราว์เซอร์โดยไม่ต้องใช้ build tool เหมาะสำหรับต้นแบบ HTML ทั่วไป โดยสไตล์ที่สร้างขึ้นจะขึ้นอยู่กับ JavaScript ให้ใช้ integration หรือ CLI เมื่อหน้าเว็บต้องการสไตล์โดยไม่ต้องพึ่ง JavaScript
+
+เก็บ runtime script, โปรแกรมที่คอมไพล์แล้ว และ preset stylesheet ให้อยู่ใน Master CSS เวอร์ชันเดียวกัน เทมเพลตนี้ใช้ URL ที่มีเวอร์ชันตรงกัน [ข้อกำหนดเวอร์ชันแพ็กเกจ](#package-availability) เดียวกันนี้ใช้กับ [Integrations](#integrations) และ [CLI](#cli) ด้วย
+
+บันทึกเทมเพลตนี้เป็น `index.html`:
+
+```html name=index.html
+<!DOCTYPE html>
+<html lang="en" hidden>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preload" as="style" href="https://cdn.master.co/css-preset@VERSION/src/base.css">
+  <link rel="preload" as="script" href="https://cdn.master.co/css-runtime@VERSION">
+  <link rel="preload" as="fetch" crossorigin href="https://cdn.jsdelivr.net/npm/@master/css-runtime@VERSION/dist/default-program.bin">
+  <link rel="stylesheet" href="https://cdn.master.co/css-preset@VERSION/src/base.css">
+  <script src="https://cdn.master.co/css-runtime@VERSION"></script>
+</head>
+
+<body>
+  <h1 class="m-2xl italic font-5xl font-heavy fg-text-strong">Hello World</h1>
+</body>
+
+</html>
+```
+
+หัวข้อควรมีระยะห่างภายนอก `3rem` ฟอนต์ตัวเอียงขนาด `2.5rem` น้ำหนัก `900` และสีข้อความเข้มของ preset ลองเปลี่ยน `font-5xl` เป็น `font-6xl`: ข้อความจะขยายเป็น `3rem` นอกจากนี้ runtime ยังคอยสังเกตการเปลี่ยนแปลงคลาสที่ทำโดย JavaScript ด้วย
+
+Stylesheet จะให้กฎพื้นฐานและลำดับ layer ส่วน classic script จะเริ่มทำงานอัตโนมัติ โหลดโปรแกรมที่คอมไพล์แล้วที่ตรงกัน จากนั้นสร้างคลาสเริ่มต้นหลังจากเอกสารแยกวิเคราะห์เสร็จ และจะลบ `hidden` ออกเมื่อกฎเหล่านั้นพร้อม ลิงก์ preload ทั้งสามจะเริ่มคำขอ stylesheet, script และ program ล่วงหน้า โดยไฟล์ไบนารีใช้ `as="fetch" crossorigin` เพราะ runtime ดึงข้อมูลไม่ใช่โมดูล การ preload ไบนารีและการดึงข้อมูลของ runtime ใช้ปลายทาง jsDelivr โดยตรงเพราะการเปลี่ยนเส้นทางของ Master CDN ไม่ได้ส่ง CORS header มาด้วย การตั้งค่าแบบ CDN ใช้ preset เริ่มต้น ให้ใช้ integration เพื่อคอมไพล์คำนิยาม `@theme` หรือ `@utility` แบบกำหนดเอง
+
+<DocumentDisclosure title="ลองใช้ build ในเครื่อง">
+
+จาก checkout ที่ build แล้ว ให้คัดลอก `packages/preset/src/base.css`, `packages/runtime/dist/global.min.js` และ `packages/runtime/dist/default-program.bin` ลงในไดเรกทอรีเดียวกันข้างๆ `index.html` โดยเก็บสคริปต์และโปรแกรมจาก build เดียวกัน
+
+แทนที่ URL ของ stylesheet ทั้งสองด้วย `./base.css`, URL ของ script ทั้งสองด้วย `./global.min.js` และ URL ของ program preload ด้วย `./default-program.bin` จากนั้นให้บริการไดเรกทอรีผ่าน HTTP แล้วเปิด `index.html` Runtime จะแปลงตำแหน่งโปรแกรมข้างๆ ไฟล์สคริปต์ที่ระบุชัดเจน ส่วนที่ Master CDN หรือ jsDelivr npm package entry ระบบจะแปลง `dist/default-program.bin` ภายในแพ็กเกจนั้น
+
+</DocumentDisclosure>
+
+`hidden` เป็นทางเลือก ใช้เพื่อป้องกันการแสดงผลครั้งแรกที่ยังไม่มีสไตล์ ข้อผิดพลาดการโหลดโปรแกรมที่จัดการไว้และ startup timeout สามวินาทีของ runtime จะแสดงเนื้อหาออกมา หาก JavaScript ถูกปิดใช้งานหรือตัวสคริปต์ไม่สามารถดาวน์โหลดได้ ระบบจะไม่สามารถลบแอตทริบิวต์นี้ได้ ให้ละเว้น `hidden` เมื่อเนื้อหาต้องยังคงอ่านได้ในกรณีเหล่านั้น หรือส่งมอบ static CSS
+
+สำหรับ Content Security Policy ให้อนุญาต CDN และปลายทางการเปลี่ยนเส้นทาง jsDelivr สำหรับสคริปต์ การโหลด stylesheet และการดึงโปรแกรม (`connect-src`) รวมถึงอนุญาต stylesheet ที่สร้างโดย runtime ไม่มีการดึง Wasm ดูพฤติกรรมการโหลดและ hydration ได้ที่ [Runtime rendering](/guide/rendering-modes#runtime-rendering)
+
+## CLI \{#cli\}
+
+สร้าง static stylesheet จาก HTML ของคุณโดยไม่ต้องเพิ่ม bundler CLI จะสแกนชื่อคลาสแบบสมบูรณ์และเขียน CSS ที่คุณโหลดด้วยลิงก์ stylesheet ปกติ ใช้การตั้งค่านี้เมื่อโปรเจกต์ของคุณไม่มี [framework integration](/guide/installation#integrations) ที่ตรงกัน
+
+<StepSection>
+  <Step>
+    ### ติดตั้ง Master CSS \{#install-master-css\}
+    ติดตั้ง Master CSS [CLI](https://www.npmjs.com/package/@master/css-cli) เป็น development dependency
+
+    ```bash
+    npm install -D @master/css-cli@VERSION
+    ```
+  </Step>
+  <Step>
+    ### สร้าง CSS entry ของคุณ \{#create-your-css-entry\}
+    สร้าง stylesheet ที่นำเข้า Master CSS entry เริ่มต้น
+
+    ```css name=main.css
+    @import "@master/css";
+    ```
+  </Step>
+  <Step>
+    ### รันคำสั่ง build \{#run-the-build-command\}
+    รันคำสั่งเพื่อสแกนต้นทางและเขียนไฟล์ `master.css`
+
+    ```bash
+    npx @master/css-cli generate "index.html" --output master.css --watch
+    ```
+  </Step>
+  <Step>
+    ### โหลด stylesheet ที่สร้างขึ้น \{#load-the-generated-stylesheet\}
+    บันทึกเอกสารด้านล่างเป็น `index.html` ตัว watcher จะสร้าง `master.css` จากชื่อคลาสในนั้น ให้บริการไดเรกทอรีและเปิดหน้าเว็บเพื่อดูย่อหน้าที่จัดสไตล์แล้ว
+    <InstallationPreview>
+
+```html name=index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="./master.css"> <!-- [!code highlight] -->
+</head>
+<body>
+  <p id="master-check" class="w-fit m(0) p-md b-solid b(1) b-line-divider r-md text-sm font-regular bg-surface-raised fg-text-strong">Hello World</p>
+</body>
+</html>
+```
+
+    </InstallationPreview>
+  </Step>
+</StepSection>
+
+### Build สำหรับการ deploy \{#build-for-deployment\}
+
+คำสั่ง watch จะทำงานค้างไว้และอัปเดตเอาต์พุตเมื่อต้นทางที่เลือกเปลี่ยนแปลง สำหรับ production build ให้ละเว้น `--watch` เพื่อให้คำสั่งเขียนเอาต์พุตแล้วจบการทำงาน:
+
+```bash
+npx @master/css-cli generate "index.html" --output master.css
+```
+
+Deploy `index.html`, `master.css` และ CSS asset ข้างเคียงที่ถูกอ้างอิงโดย stylesheet ที่สร้างขึ้น รักษาเส้นทางสัมพัทธ์ของพวกมันไว้: การคัดลอกเฉพาะ `master.css` อาจทำให้สไตล์ที่นำเข้าขาดหายไปได้ เก็บชุด asset ที่สร้างขึ้นแต่ละชุดไว้ด้วยกันเมื่อเผยแพร่ build ใหม่
+
+โหลดหน้าเว็บที่ deploy แล้วตรวจสอบว่าคำขอ stylesheet ทุกตัวสำเร็จ ย่อหน้าควรยังคงระยะห่างภายใน เส้นขอบ และสีพื้นผิวที่สร้างขึ้นแม้ปิดการใช้งาน JavaScript [Scanning class names](/guide/scanning-and-pruning) อธิบายวิธีรวมต้นทางที่อยู่นอกขอบเขตแอปพลิเคชันปกติ
+
+## หากสไตล์ไม่ปรากฏ \{#if-the-style-does-not-appear\}
+
+ตรวจสอบว่าหน้าเว็บเรนเดอร์ markup ที่คุณแก้ไขและโหลด app stylesheet จากนั้นตรวจสอบว่า build integration ถูกเปิดใช้งานและสแกนไฟล์ต้นทางนั้นอยู่ คงชื่อคลาสให้สมบูรณ์ เช่น `p-lg` การประกอบชื่อคลาสจากส่วนย่อยอย่าง `p-${size}` จะทำให้การสแกนแบบ static มองไม่เห็นคลาสสุดท้าย
+
+หากตัวติดตั้งรายงานว่าไม่รู้จักเฟรมเวิร์กหรือการตั้งค่าไม่สมบูรณ์ ให้ทำตาม [integration guide](/guide/installation#integrations) ที่ตรงกันหรือ [CLI guide](/guide/installation#cli) สำหรับไฟล์ที่อยู่นอกขอบเขตแอปพลิเคชันปกติ ดูได้ที่ [Scanning class names](/guide/scanning-and-pruning)
+
+เมื่อการเปลี่ยนระยะห่างทำงานได้แล้ว ให้ไปต่อที่ [Syntax tutorial](/guide/syntax-tutorial) เพื่อสร้างการ์ดที่มีสถานะการโต้ตอบและเงื่อนไขแบบ responsive
