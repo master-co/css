@@ -1,0 +1,214 @@
+import DocumentExample from '@master/internal-site/components/DocumentExample.astro'
+import Class2CSS from '~/site/components/Class2CSS.astro'
+import ConfiguredExample from '@master/internal-site/css/ConfiguredExample.astro'
+import ReferenceIllustration from '~/site/reference/ReferenceIllustration.astro'
+
+<a id="overview"></a>
+
+Condition suffix ใช้จำกัดว่ากฎของคลาสจะถูกนำไปใช้เมื่อใด Master CSS จะแปลงคำนิยามที่มีชื่อและสร้างเป็น CSS query แบบ native จากนั้นเบราว์เซอร์จะเป็นผู้ประเมิน query เหล่านั้น การคอมไพล์ไม่ได้ทดสอบ viewport ปัจจุบัน อุปกรณ์อินพุต หรือการรองรับของเบราว์เซอร์
+
+หน้านี้อธิบาย suffix ที่รองรับ การเข้ารหัส query และการจัดองค์ประกอบ สำหรับการเลือกขอบเขตของ viewport หรือ component ดูได้ที่ [Responsive design](/guide/responsive-design) สำหรับ progressive enhancement ดูได้ที่ [Compatibility](/guide/compatibility)
+
+<ReferenceIllustration id="condition-eligibility" />
+
+## รูปแบบ Query \{#arbitrary-conditions-and-queries\}
+
+ต่อท้าย condition หลัง utility และ [selector suffix](/reference/rules/selectors) ใดๆ วงเล็บในคลาสใช้สำหรับคั่น query ดังนั้นไม่ต้องใส่วงเล็บซ้อนอีกชั้นรอบ media feature, range หรือ supports declaration
+
+| Query | Class suffix | Native condition |
+| --- | --- | --- |
+| Named media | `@sm` | แปลง `@custom-media --sm` |
+| Media type | `@media(print)` | `@media print` |
+| Boolean media feature | `@media(hover)` | `@media (hover)` |
+| Media feature | `@media(pointer:coarse)` | `@media (pointer:coarse)` |
+| Media range | `@media(width>=40rem)` | `@media (width>=40rem)` |
+| Supports declaration | `@supports(display:grid)` | `@supports (display:grid)` |
+| Container size | `@container(width>=40rem)` | `@container (width>=40rem)` |
+| Named container | `@container(card_width>=40rem)` | `@container card (width>=40rem)` |
+| Custom container condition | `@container(card_--md)` | แปลง `@custom-container --md` สำหรับ `card` |
+| Container style | `@container(style(--density:compact))` | `@container style(--density:compact)` |
+
+<Class2CSS classes={['hidden@media(print)', 'hidden@media(pointer:coarse)', 'grid@supports(display:grid)']} />
+
+`_` ใช้แทนช่องว่างนอกสตริง คอมเมนต์ และ CSS escape เช่นเดียวกับในค่าทั่วไป และใช้แยกชื่อ container ออกจากเงื่อนไขใน `@container(card_width>=40rem)` ส่วนสตริงในเครื่องหมายคำพูด escape และชื่อที่ขึ้นต้นด้วย `--` จะคงขีดล่างไว้ หากต้องการใส่ขีดล่างในชื่อ container ให้เขียนเป็น `\_` ส่วน `|` ที่เลิกใช้งานแล้วยังคงใช้แทนช่องว่างได้ การเข้ารหัสนี้ใช้เฉพาะในคลาสเท่านั้น ให้เขียนช่องว่างปกติในคำนิยาม CSS
+
+<a id="simple-queries-in-classes"></a>
+
+แต่ละ suffix รองรับ simple query ได้หนึ่งรายการ โดยฟังก์ชันที่มีวงเล็บสมดุลภายในค่าเดียวจะถูกคงไว้ Master CSS ไม่ได้จำกัดชื่อฟีเจอร์ตามฐานข้อมูลการรองรับของเบราว์เซอร์ การสร้างผลลัพธ์สำเร็จไม่ได้หมายความว่าเบราว์เซอร์จะรองรับหรือตรงกับเงื่อนไขนั้น ดู [queries that belong in CSS](#queries-in-css) สำหรับนิพจน์แบบผสมและรายการ query
+
+## การรวมเงื่อนไข \{#grouping-conditions\}
+
+ต่อ suffix ของ simple query ซ้อนกันเพื่อบังคับให้ต้องตรงตามทุกเงื่อนไข suffix แรกจะกลายเป็น query ชั้นนอก และ suffix ถัดไปจะซ้อนอยู่ด้านใน การครอบซ้ำประเภทเดียวกันก็ยังคงลำดับเดิมเช่นกัน
+
+<ReferenceIllustration id="nested-conditions" />
+
+<DocumentExample>
+
+```html
+<div class="grid@media(width>=40rem)@supports(display:grid)">Content</div>
+```
+
+<Class2CSS classes={['grid@media(width>=40rem)@supports(display:grid)', 'grid@media(width>=40rem)@media(hover:hover)@supports(display:grid)']} />
+
+</DocumentExample>
+
+สิ่งเหล่านี้คือเงื่อนไข CSS ที่ซ้อนกัน ไม่ใช่ขั้นตอนที่ทำงานตามลำดับ ทั้งสอง query ต้องตรงกันก่อนที่การประกาศ `display: grid` จะเข้าร่วมใน cascade โดย selector ยังคงเป็นผู้กำหนดว่าองค์ประกอบใดจะได้รับการประกาศนี้
+
+### Selectors และการพึ่งพา token \{#composition\}
+
+`fg-red:hover@sm` ผสมผสาน utility ที่อิงจาก token, selector และ named media condition เข้าด้วยกัน:
+
+<a id="complete-generated-css"></a>
+
+<DocumentExample>
+
+```html
+<div class="fg-red:hover@sm">Hover at sm and above</div>
+```
+
+<Class2CSS classes={['fg-red:hover@sm']} />
+
+</DocumentExample>
+
+ด้วย preset นี้ `fg-red` ใช้ `--color-red`, `:hover` ทดสอบองค์ประกอบที่มีคลาส และ `@sm` ต้องการความกว้างของ viewport อย่างน้อย `52.125rem` ค่า alias สีแดงของ preset มีสีคงที่ แต่โปรเจกต์สามารถเขียนทับค่าได้ คลาสเพียงอย่างเดียวไม่สามารถกำหนดสีสุดท้ายได้โดยไม่ทราบค่า token และ CSS ที่แข่งขันกัน
+
+CSS ที่สร้างขึ้นจะรวม token dependency ที่จำเป็นไว้ด้วย แต่จะไม่แทรกคำสั่งลำดับ layer พื้นฐาน ดังนั้นให้โหลด [base stylesheet](/reference/rules/layers) ซึ่งโดยปกติทำผ่าน `@import '@master/css'`
+
+## Named media conditions \{#common-condition-variants\}
+
+Suffix เปล่า เช่น `@sm` จะแปลงคำนิยาม `@custom-media` ชื่อที่ไม่ได้นิยามไว้จะถือเป็นข้อผิดพลาด ชื่อ mixin ใช้ syntax `@apply(--name)` แยกต่างหาก และเงื่อนไขของ container ใช้ `@container(--name)` ทั้งสองอย่างนี้ไม่ได้ถูกเลือกด้วย suffix เปล่า
+
+| Preset suffix | ความหมาย |
+| --- | --- |
+| `@sm`, `@md`, … | Viewport กว้างอย่างน้อยเท่า breakpoint นั้น |
+| `@max-sm`, `@max-md`, … | ส่วนกลับของ breakpoint ที่สอดคล้องกัน |
+| `@landscape`, `@portrait` | แนวนอน/แนวตั้งของ viewport |
+| `@motion-safe`, `@motion-reduce` | การตั้งค่าลดการเคลื่อนไหว |
+| `@light`, `@dark` | การตั้งค่าโหมดสีของระบบ |
+
+### Breakpoints \{#sm--md--lg--and-more\}
+
+`media.css` ของ preset ลงทะเบียน viewport breakpoint ไว้สิบเอ็ดค่า การนำเข้า `theme.css` เพียงอย่างเดียวไม่ได้ลงทะเบียนค่าเหล่านี้ เนื่องจากตัวแปร theme ไม่ได้นิยาม media condition ดูค่าทั้งหมดได้ที่ [breakpoint reference](/reference/rules/named-conditions#viewport-widths)
+
+โปรเจกต์สามารถแทนที่ query โดยยังคงหน่วยแบบ native ไว้ได้ คำนิยาม `--max-*` ของ preset จะปฏิเสธชื่อที่สอดคล้องกัน เช่น `--max-md` คือ `not (--md)` เมื่อคำนิยามเหล่านี้ถูกคอมไพล์ร่วมกัน การแทนที่ `--md` จะอัปเดตทั้งสองช่วงโดยไม่มีการซ้อนทับที่ขอบเขต
+
+<a id="compiled-condition-definitions"></a>
+
+Manifest ที่คอมไพล์แล้วจะมี query ที่ขยายค่าไว้เรียบร้อยแล้ว การเพิ่มคำนิยามเข้าไปใน manifest นั้นจะไม่ขยายเงื่อนไขที่พึ่งพากันที่มีอยู่ซ้ำ ส่วน configuration ที่ต้องแทนที่ทั้งสองช่วงควรประกาศทั้งสองชื่ออย่างชัดเจน:
+
+<ConfiguredExample source={'@custom-media --md (width >= 60rem);\n@custom-media --max-md not (--md);'} classes={['hidden@md', 'hidden@max-md']} />
+
+<ReferenceIllustration id="compiled-query-snapshot" />
+
+### การตั้งค่าโหมดสีของระบบ \{#light--dark--and-custom-modes\}
+
+`@light` และ `@dark` ของ preset จะตรวจสอบ `prefers-color-scheme` โดยไม่ได้แทรก ancestor selector หรืออิงตามธีมของเว็บไซต์ที่ผู้ใช้เลือกเอง การเปิดใช้งานด้วยตนเองใช้ selector mixin อย่างชัดเจน เช่น `@apply(--manual-dark)` ดูได้ที่ [Variables and modes](/reference/rules/modes#mode-triggers)
+
+## Native queries \{#native-queries\}
+
+### Media features และ ranges \{#mediafeature\}
+
+ใช้ชื่อฟีเจอร์และหน่วยแบบ native เต็มรูปแบบ Media type เช่น `print`, `screen` และ `all` จะถูกสร้างโดยไม่มีวงเล็บครอบ ชื่อเดี่ยวที่ไม่ใช่ media type จะเป็น boolean feature เช่น `@media(hover)` จะสร้าง `@media (hover)`
+
+<a id="comparison-operators"></a>
+
+Range รองรับ `<`, `<=`, `>`, `>=` และ `=` รวมถึงการเปรียบเทียบแบบต่อเนื่อง ค่าทศนิยมและหน่วยแบบ native จะถูกคงไว้ หน่วยความละเอียด `x` ของ CSS ยังคงความหมายแบบ native ของมัน
+
+<Class2CSS classes={['hidden@media(width<40rem)', 'grid-cols(2)@media(40rem<=width<64rem)', 'hidden@media(resolution>=2x)']} />
+
+Range ที่เปรียบเทียบกันได้ในหน่วยเดียวกันจะคงลำดับความสำคัญของ range ไว้ Named media condition และ native query ที่เทียบเท่ากันจะใช้หลักฐานการจัดเรียงร่วมกัน หน่วยและนิพจน์ที่ต่างกันจะใช้การจัดเรียงตาม syntax ที่เสถียร Master CSS ไม่ได้สมมติขนาดฟอนต์รากของเบราว์เซอร์หรือแปลงหน่วยเพื่อจัดเรียง โดเมนของ container query ยังคงแยกออกจาก media query ภายใต้เงื่อนไขที่เทียบเท่ากันและขอบเขต property เดียวกัน ค่าโดยตรงจะตามหลัง named token
+
+สำหรับการตีความฟีเจอร์และ range ของเบราว์เซอร์ ดูได้ที่ [Media Queries](https://www.w3.org/TR/mediaqueries-5/)
+
+### Supports declarations \{#supportsfeature\}
+
+`@supports(property:value)` รับการประกาศ CSS หนึ่งรายการ เช่น `@supports(display:grid)` เบราว์เซอร์จะทดสอบการรองรับคู่ property-value นั้น ให้ใส่การตรวจสอบ `selector()`, การปฏิเสธ และเงื่อนไข support แบบผสมไว้ใน [CSS mixin](#queries-in-css)
+
+<Class2CSS classes={['grid@supports(display:grid)']} />
+
+### Containers \{#containersize\}
+
+Size query จะวัด ancestor query container ที่เข้าเกณฑ์ กำหนด container นั้นด้วย CSS ปกติ แล้วเพิ่มชื่อเมื่อ query ต้องการเลือก container เฉพาะเจาะจงแทน container ที่เข้าเกณฑ์ที่ใกล้ที่สุด ในตัวอย่างนี้ องค์ประกอบที่ถูก query คือ descendant:
+
+<DocumentExample>
+
+```html
+<aside class="(container-name:card) container-inline">
+  <div class="grid-cols(2)@container(card_width>=40rem)">
+    <div>First item</div>
+    <div>Second item</div>
+  </div>
+</aside>
+```
+
+<Class2CSS classes={['(container-name:card) container-inline', 'grid-cols(2)@container(card_width>=40rem)']} />
+
+</DocumentExample>
+
+Recipe นี้กำหนดทั้ง `display: grid` และสองคอลัมน์ที่เท่ากันเมื่อเงื่อนไขตรงกัน หากต่ำกว่าเกณฑ์จะไม่ให้การประกาศใดๆ ดังนั้นบล็อกลูกทั้งสองจึงเรียงซ้อนกันตาม normal flow ความกว้างของ container เองถูกกำหนดโดยเลย์เอาต์รอบข้าง
+
+Style query แบบ custom-property จะตรวจสอบค่าบน ancestor container โดยไม่จำเป็นต้องใช้ `container-inline`:
+
+<DocumentExample>
+
+```html
+<div style="--density:compact">
+  <div class="p(8)@container(style(--density:compact))">Compact content</div>
+</div>
+```
+
+<Class2CSS classes={['p(8)@container(style(--density:compact))']} />
+
+</DocumentExample>
+
+[Container queries](https://www.w3.org/TR/css-conditional-5/#container-queries) แบบ native เป็นตัวกำหนดคุณสมบัติและการจับคู่ของ container การเปลี่ยน sizing token เช่น `--container-md` ไม่ได้เปลี่ยนเกณฑ์ query ที่ระบุไว้ชัดเจนหรือ named container condition ดูบทบาทการกำหนดขนาดที่แยกกันได้ที่ [container tokens](/reference/tokens/container)
+
+### Named container conditions \{#named-container-conditions\}
+
+`@container(--md)` จะแปลง `@custom-container --md` ส่วน `@container(card_--md)` จะใช้เงื่อนไขเดียวกันกับ container ที่เข้าเกณฑ์ชื่อ `card` คำนิยามนี้ให้เงื่อนไข ไม่ใช่ชื่อ container
+
+`container.css` ของ preset ลงทะเบียนความกว้างของ component ไว้สิบสามค่าพร้อมส่วนกลับ `max-` สำหรับแต่ละค่า ค่าเหล่านี้เป็นอิสระจาก viewport breakpoint: `@container(--md)` คือ `28rem` ในขณะที่ `@md` คือ `64rem`
+
+ดูสเกล container ทั้งหมดของ preset และส่วนกลับได้ที่ [Named conditions](/reference/rules/named-conditions#container-widths)
+
+ชื่อ `--max-*` แต่ละชื่อคือการปฏิเสธของเงื่อนไขความกว้างต่ำสุดของมัน เช่น `--max-md` คือ `not (--md)` เช่นเดียวกับเงื่อนไข media คำนิยามที่คอมไพล์ร่วมกันจะตามการเขียนทับของชื่อที่อ้างอิง ส่วน [คำนิยาม manifest ที่ขยายค่าไว้แล้ว](#compiled-condition-definitions) จะไม่ขยายซ้ำเมื่อมีส่วนย่อยมาแทนที่เฉพาะชื่อนั้น
+
+<Class2CSS classes={['grid-cols(2)@container(card_--md)', 'hidden@container(--max-sm)']} />
+
+นิยามหรือแทนที่ชื่อด้วย [`@custom-container`](/reference/directives/queries#custom-container) ชื่อที่ไม่ได้นิยามจะถือเป็นข้อผิดพลาด
+
+## Query ที่ควรอยู่ใน CSS \{#queries-in-css\}
+
+<a id="upgrading-rc-conditions"></a>
+
+Class query ตั้งใจรับไวยากรณ์ที่เล็กกว่า native CSS ให้นิยามรายการ media query เงื่อนไขแบบผสม และการปฏิเสธด้วย `@custom-media` สำหรับ query อื่นๆ ให้ใช้ `@mixin` ที่มี `@contents` เพื่อระบุตำแหน่งที่จะแทรกการประกาศของคลาส
+
+| รูปแบบคลาสที่ถูกปฏิเสธ | เหตุผล | ทางเลือกที่ยอมรับ |
+| --- | --- | --- |
+| `@media((width>=50rem))` | วงเล็บกลุ่มเกิน | `@media(width>=50rem)` |
+| `@media(screen_and_(width>=50rem))` | Compound query | `@custom-media` ที่มีชื่อ |
+| `@media(not_print)` | Negated query | `@custom-media` ที่มีชื่อ |
+| `@media(screen,print)` | Query list | `@custom-media` ที่มีชื่อ |
+| `@supports(selector([lang\|=en]))` | การทดสอบการรองรับ selector | `@mixin` ที่มี `@supports` แบบ native |
+
+วงเล็บกลุ่มที่เกินจะรายงาน `CLASS_SYNTAX_ERROR` พร้อมรูปแบบคลาสที่ควรใช้ ส่วนรูปแบบที่ซับซ้อนจะรายงาน `MASTER_QUERY_REQUIRES_CSS` และไม่สร้างกฎใดๆ การใส่เครื่องหมายคำพูดให้ query ไม่ได้ช่วยขยายไวยากรณ์ที่ยอมรับ ให้เก็บ pipe ตามตัวอักษร เช่น ตัวดำเนินการแอตทริบิวต์ `|=` ไว้ใน native CSS แทนการเข้ารหัสใน class query
+
+<ConfiguredExample source={'@custom-media --wide-screen screen and (width >= 50rem);\n@mixin --language-selector {\n  @supports selector([lang|=en]) { @contents; }\n}'} classes={['p-md@wide-screen', 'block@apply(--language-selector)']} />
+
+สำหรับ wrapper ที่ใช้ซ้ำได้และอาร์กิวเมนต์ ดูได้ที่ [Utilities and mixins](/reference/directives/definitions#reusing-a-matched-value)
+
+## Suffix อื่นๆ \{#other-suffixes\}
+
+Suffix เหล่านี้ใช้สัญลักษณ์ `@` ร่วมกันแต่ไม่ได้ทดสอบเงื่อนไข media, support หรือ container
+
+### การเลือก Cascade layer \{#base--default--component--utility\}
+
+`@layer(base)`, `@layer(defaults)`, `@layer(components)` และ `@layer(utilities)` ใช้เลือก layer สำหรับทั้งคลาส โดยไม่ได้สร้าง sublayer อนุญาตให้ระบุ layer เดิมซ้ำได้ แต่การเลือก layer ต่างกันในคลาสเดียวถือเป็นข้อผิดพลาด ดูลำดับและข้อจำกัดได้ที่ [Cascade layers](/reference/rules/layers)
+
+### Starting styles \{#starting-style\}
+
+`@starting-style` จะครอบกฎไว้ใน at-rule แบบ native โดยให้สไตล์ก่อนการเปลี่ยนแปลงเมื่อองค์ประกอบยังไม่มีสไตล์ที่เรนเดอร์มาก่อนหน้า เพื่อให้สามารถทำ entry transition ได้ ตัวมันเองไม่ได้สร้าง transition หรือทำหน้าที่เป็น selector สำหรับ "การเรนเดอร์ครั้งแรก" แบบทั่วไป ดูพฤติกรรมแบบ native ได้ที่ [`@starting-style`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@starting-style)
+
+<Class2CSS classes={['(opacity:0)@starting-style']} />
+
+`@starting-style` และ `@layer(...)` เป็น suffix ในตัวและไม่ต้องการคำนิยามจาก preset ส่วน CSS wrapper ที่ใช้ซ้ำได้ให้ใช้ [`@apply(--name)`](/reference/directives/definitions#reusing-a-matched-value) แทน

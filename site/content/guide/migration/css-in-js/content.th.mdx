@@ -1,0 +1,214 @@
+import CSSInJSIllustration from './components/CSSInJSIllustration.astro'
+
+การย้ายระบบจาก CSS-in-JS จะประสบความสำเร็จมากที่สุดเมื่อย้ายสไตล์ภาพแบบสแตติกก่อนและย้ายพฤติกรรมรันไทม์ทีหลัง Styled Components และ Emotion สามารถอยู่ในโปรเจกต์ต่อไปได้ในขณะที่ Master CSS เข้ามารับช่วงการจัดสไตล์ด้วยคลาสทีละตระกูลคอมโพเนนต์
+
+คู่มือนี้ครอบคลุม `styled-components`, `@emotion/react` และ `@emotion/styled` โดยไม่จำเป็นต้องลบ CSS-in-JS ออกจากคอมโพเนนต์ที่ยังต้องการตัวเลือกหรือค่าที่สร้างขึ้นขณะรันไทม์
+
+---
+
+## กลยุทธ์การย้ายระบบ \{#migration-strategy\}
+ใช้[เวิร์กโฟลว์การย้ายระบบที่ใช้ร่วมกัน](/guide/migration#migration-strategy)เพื่อสร้างค่าพื้นฐาน จากนั้นแยกหน้าที่ที่ปะปนอยู่ในตัวห่อหุ้มแต่ละตัว:
+
+| อินพุต | ปลายทาง | สิ่งที่ยังคงอยู่ในคอมโพเนนต์ |
+| --- | --- | --- |
+| การประกาศแบบสแตติก | คลาสมาร์กอัปที่สมบูรณ์หรือ `@layer components` | โครงสร้าง DOM และตัวจัดการอีเวนต์ |
+| ตัวแปรภาพที่มีจำนวนจำกัด | แผนที่ของสตริงคลาสที่สมบูรณ์ | พร็อพ variant สาธารณะและค่าเริ่มต้น |
+| ค่าที่เปลี่ยนแปลงต่อเนื่อง | คุณสมบัติแบบกำหนดเองของ CSS ที่ส่งผ่าน `style` | การวัดค่า การตรวจสอบ และสถานะ |
+| ตัวเลือกหรือคีย์เฟรมที่สร้างขึ้น | CSS-in-JS เดิมจนกว่าจะมีสิ่งทดแทนที่ชัดเจน | ตรรกะรันไทม์ที่สร้างสิ่งเหล่านั้น |
+
+ตรวจสอบ `as`, refs, การกรองพร็อพ และการตั้งค่า SSR ก่อนแทนที่ตัวห่อหุ้ม คอมโพเนนต์ที่มีบล็อกสไตล์เล็กๆ อาจยังมีสัญญาสาธารณะที่ใหญ่ได้
+
+<CSSInJSIllustration />
+
+---
+
+## แปลง styled component แบบสแตติก \{#convert-static-styled-components\}
+เริ่มต้นด้วยตัวห่อหุ้มที่ใช้เฉพาะสไตล์ภาพที่คงที่
+
+```tsx name=Button.tsx
+import styled from 'styled-components'
+
+const Button = styled.button`
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: .5rem;
+  background: ${({ theme }) => theme.colors.primary};
+  color: white;
+`
+```
+
+ย้ายค่าที่ใช้ซ้ำได้เข้าสู่ `@theme` จากนั้นใช้สตริงคลาสในจุดที่เรนเดอร์ปุ่ม
+
+```css name=app.css
+@import "@master/css";
+
+@theme {
+  --color-primary: #2563eb;
+}
+
+```
+
+```tsx name=Button.tsx
+export function Button(props: React.ButtonHTMLAttributes<HTMLButtonElement>) {
+  const { className, type = 'button', ...buttonProps } = props
+  return (
+    <button
+      className={['inline-flex items-center gap-xs (min-height:2.5rem) py(0) px-md r-lg bg-primary fg-white', className].filter(Boolean).join(' ')}
+      type={type}
+      {...buttonProps}
+    />
+  )
+}
+```
+
+รัศมีเดิม `.5rem` ตรงกับ `r-lg` ในพรีเซ็ต ไม่ใช่ `r-md` เปรียบเทียบค่าที่คำนวณแล้วเมื่อแทนที่ค่าคงที่ด้วยโทเค็นที่มีชื่อ ตัวห่อหุ้มนี้มีค่าเริ่มต้นเป็น `type="button"` ให้ส่ง `type="submit"` เมื่อใช้ส่งฟอร์ม ตรวจสอบจุดเรียกฟอร์มที่มีอยู่เพราะปุ่มเนทีฟที่ไม่มี type จะมีค่าเริ่มต้นเป็นการส่งฟอร์ม
+
+ตัวอย่างนี้แทนที่ตัวห่อหุ้มเชิงภาพ ให้รักษาการส่งต่อ ref, พร็อพ `as` แบบโพลีมอร์ฟิก หรือพฤติกรรมอีเวนต์ที่มีอยู่แยกต่างหากก่อนแทนที่คอมโพเนนต์ที่มีสัญญากว้างกว่า
+
+หากโปรเจกต์ต้องการคลาสคอมโพเนนต์ที่มีชื่อ ให้คงบล็อก `@theme` ด้านบนไว้และเพิ่มเลเยอร์คอมโพเนนต์ด้านล่าง:
+
+```css name=app.css
+@import "@master/css";
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-lg);
+    gap: var(--spacing-xs);
+    padding-block: 0;
+    padding-inline: var(--spacing-md);
+    background-color: var(--color-primary);
+    color: oklch(100% 0 none);
+    min-height: 2.5rem;
+    &:hover {
+      background-color: var(--color-blue-70);
+    }
+    &:disabled { opacity: 0.5; }
+  }
+}
+```
+
+```html
+<button type="button" class="btn">Save</button>
+```
+
+---
+
+## แปลงตัวแปรเป็นแผนที่คลาส \{#convert-variants-to-class-maps\}
+หลีกเลี่ยงการสร้างชื่อคลาส Master CSS จากเศษสตริง การเรนเดอร์แบบสแตติกและการตรวจเช็กโค้ดทำงานได้ดีที่สุดกับสตริงคลาสที่สมบูรณ์
+
+```tsx
+const toneClasses = {
+  neutral: 'bg-surface-base fg-text-body b-line-divider b-solid b(1)',
+  primary: 'bg-blue-60 fg-white bg-blue-70:hover',
+  danger: 'bg-red-70 fg-white bg-red-80:hover'
+}
+
+const sizeClasses = {
+  sm: '(min-height:2rem) px-sm font-sm',
+  md: '(min-height:2.5rem) px-md font-sm',
+  lg: '(min-height:3rem) px-lg font-md'
+}
+
+type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
+  tone?: keyof typeof toneClasses
+  size?: keyof typeof sizeClasses
+}
+
+export function Button({ tone = 'neutral', size = 'md', className, type = 'button', ...props }: ButtonProps) {
+  return (
+    <button
+      className={['inline-flex items-center r-md', sizeClasses[size], toneClasses[tone], className].filter(Boolean).join(' ')}
+      type={type}
+      {...props}
+    />
+  )
+}
+```
+
+ตัวห่อหุ้มจะใช้ `tone` และ `size` ก่อนกระจายพร็อพเนทีฟที่เหลือ รักษาการกรองนี้ไว้เมื่อแทนที่ [transient props หรือ `shouldForwardProp`](https://styled-components.com/docs/api) ของ styled-components: พร็อพสำหรับสไตล์เท่านั้นไม่ควรรั่วไหลไปยังองค์ประกอบเนทีฟ หาก API สาธารณะเดิมใช้ `$tone` ให้คงการสะกดนั้นไว้จนกว่าจุดเรียกจะถูกย้ายอย่างตั้งใจ
+
+เมื่อตัวแปรควบคุมมากกว่าสไตล์ภาพ ให้คงพร็อพนั้นไว้และย้ายเฉพาะการประกาศเชิงภาพ ความสูงขั้นต่ำช่วยให้ป้ายกำกับขึ้นบรรทัดใหม่หรือขยายใหญ่ขึ้นได้โดยไม่บังคับให้ตัวควบคุมอยู่ในกล่องความสูงคงที่
+
+การต่อท้าย `className` ช่วยรักษาคลาสของผู้เรียกไว้ แต่ไม่ได้ทำให้ชนะยูทิลิตีที่ขัดแย้งกัน ลำดับคลาสใน HTML ไม่ได้ตัดสิน [cascade](/guide/cascade-layers) ใช้พร็อพตัวแปรเพื่อเลือกค่าหนึ่ง หรือวางค่าเริ่มต้นที่เขียนทับได้ไว้ใน `@layer components` เพื่อให้ยูทิลิตีของผู้เรียกเขียนทับได้
+
+---
+
+## ใช้ตัวแปร CSS สำหรับค่าแบบไดนามิก \{#use-css-variables-for-dynamic-values\}
+ค่ารันไทม์ไม่ควรกลายเป็นชื่อคลาสที่ถูกสร้างขึ้น คงคลาสให้เป็นแบบสแตติกและส่งค่าที่เปลี่ยนแปลงผ่านตัวแปร CSS สิ่งนี้สอดคล้องกับการแยกส่วนแบบเดียวกับที่อธิบายไว้ใน[คำแนะนำของ Emotion สำหรับสไตล์ไดนามิก](https://emotion.sh/docs/best-practices#use-the-style-prop-for-dynamic-styles): ค่าที่เปลี่ยนแปลงเป็นขององค์ประกอบ ส่วนการประกาศที่ใช้ซ้ำได้ยังคงเสถียร
+
+```tsx
+export function Meter({ value }: { value: number }) {
+  const percent = Number.isFinite(value) ? Math.max(0, Math.min(100, value)) : 0
+  return (
+    <div role="progressbar" aria-label="Progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}
+      className="overflow-hidden (height:0.5rem) pill bg-surface-inset">
+      <div
+        className="h-full (width:var(--value)) bg-text-muted (transition-property:width) (transition-duration:var(--duration-fast))@motion-safe (transition-timing-function:var(--easing-smooth))"
+        style={{ '--value': `${percent}%` } as React.CSSProperties}
+      />
+    </div>
+  )
+}
+```
+
+ที่ 25% และ 75% องค์ประกอบภายในยังคงใช้ `(width:var(--value))` มีเพียง `--value` ที่เปลี่ยน ตัวเลขที่ถูกจำกัดขอบเขตยังส่งไปยัง `aria-valuenow` ด้วย ดังนั้นค่าที่มองเห็นและค่าสำหรับการเข้าถึงจึงตรงกัน
+
+คง CSS-in-JS ไว้สำหรับกรณีที่คอมโพเนนต์ต้องสร้างตัวเลือก คีย์เฟรม หรือบล็อกสไตล์จากข้อมูลรันไทม์ที่ไม่สามารถแทนด้วยตัวแปร CSS ได้อย่างชัดเจน
+
+---
+
+## ย้ายสไตล์ส่วนกลางอย่างระมัดระวัง \{#move-global-styles-carefully\}
+สไตล์ส่วนกลางมักมีโครงสร้างพื้นฐานของแอปที่สำคัญ ให้ย้ายเป็นกลุ่มเล็กๆ
+
+```tsx name=GlobalStyles.tsx
+import { Global, css } from '@emotion/react'
+
+export function GlobalStyles() {
+  return <Global styles={css`
+    body {
+      margin: 0;
+      background: var(--color-surface-base);
+    }
+  `} />
+}
+```
+
+```css name=app.css
+@import "@master/css";
+
+@layer base {
+  body {
+    margin: 0;
+  }
+}
+
+@layer defaults {
+  body { background: var(--color-surface-base); }
+}
+```
+
+คงสไตล์ส่วนกลางของ CSS-in-JS ไว้จนกว่าไฟล์ CSS หลักทดแทนจะถูกโหลดในทุกเส้นทาง เชลล์ และเส้นทางที่เรนเดอร์ฝั่งเซิร์ฟเวอร์ที่เคยได้รับสไตล์เหล่านั้น
+
+---
+
+## ตรวจสอบการย้ายระบบ \{#validate-the-migration\}
+- รันตัวจัดรูปแบบ ตัวตรวจเช็กโค้ด การตรวจสอบชนิดข้อมูล การทดสอบ และการบิลด์สำหรับการผลิตหลังแต่ละชุดงาน
+- เปรียบเทียบผลลัพธ์ที่เรนเดอร์ฝั่งเซิร์ฟเวอร์หากการตั้งค่า CSS-in-JS มีการแยก SSR หรือตรรกะ hydration
+- ตรวจสอบโหมดมืด เบรกพอยต์แบบตอบสนอง สถานะ hover, focus-visible, disabled, selected และสถานะ `as` แบบโพลีมอร์ฟิก
+- ลบปลั๊กอิน Babel การตั้งค่าแคชของ Emotion การเชื่อมต่อ SSR ของ styled-components และการพึ่งพาแพ็กเกจออกเฉพาะหลังจากที่ไม่มีคอมโพเนนต์ใดเหลืออยู่ต้องการมันอีกต่อไป
+
+---
+
+## เอกสารอ้างอิงที่เป็นประโยชน์ \{#useful-references\}
+- [การติดตั้ง](/guide/installation) สำหรับการเพิ่ม Master CSS ลงในโปรเจกต์
+- [โหมดการเรนเดอร์](/guide/rendering-modes) สำหรับการเรนเดอร์แบบ static, prerender, runtime และ progressive
+- [การประกาศสไตล์](/reference/rules/declarations) สำหรับไวยากรณ์คลาส
+- [โทเค็นธีม](/guide/theme) สำหรับโทเค็นการออกแบบ และ [ตัวแปรและโหมด](/reference/rules/modes) สำหรับโหมด
+- [การสแกนชื่อคลาส](/guide/scanning-and-pruning) สำหรับแผนที่คลาสและการแยกแบบสแตติก
+- [สไตล์ส่วนกลาง](/guide/global-styles#shared-vocabulary) สำหรับการเลือกคลาสมาร์กอัป โทเค็นธีม ยูทิลิตีแบบกำหนดเอง และคอมโพเนนต์

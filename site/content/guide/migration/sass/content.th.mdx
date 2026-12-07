@@ -1,0 +1,240 @@
+import DocumentComparison from '@master/internal-site/components/DocumentComparison.astro'
+import SassIllustration from './components/SassIllustration.astro'
+
+Sass และ Master CSS สามารถอยู่ร่วมกันได้ คง Sass ไว้สำหรับการนำเข้าของผู้ขาย ตัวเลือกที่ถูกสร้างขึ้น การซ้อนที่ซับซ้อน และสไตล์ที่อ่านเข้าใจได้ดีกว่าเมื่อเป็น CSS ย้ายค่าภาพที่ทำซ้ำและสไตล์คอมโพเนนต์ที่มาร์กอัปเป็นเจ้าของมาไว้ใน Master CSS เมื่อผลลัพธ์ดูแลรักษาง่ายกว่า
+
+คู่มือนี้ครอบคลุมโปรเจกต์ `.scss` และ `.sass` ที่ใช้ตัวแปร แผนที่ มิกซิน ฟังก์ชัน ตัวแทนตำแหน่ง พาร์เชียล และตัวเลือกแบบซ้อน
+
+---
+
+`@mixin` ของ CSS และ `@mixin` ของ Sass ใช้คีย์เวิร์ดเดียวกัน เก็บคำจำกัดความของ Master CSS ไว้ในไฟล์ `.css` หรือใช้[รูปแบบการแทรก SCSS](/reference/directives/definitions#sass-interoperability) เมื่อปล่อยออกมาจาก Sass [ไวยากรณ์มิกซินของ Sass](https://sass-lang.com/documentation/at-rules/mixin/) ปฏิเสธชื่อมิกซินที่ขึ้นต้นด้วย `--` คำจำกัดความของ Master CSS ต้องส่งถึงคอมไพเลอร์ Master โดยไม่ถูกตีความว่าเป็นมิกซินของ Sass
+
+## กลยุทธ์การย้ายระบบ \{#migration-strategy\}
+เริ่มต้นจากไฟล์หลัก Sass ที่แอปบิลด์อยู่แล้ว ทำตาม[เวิร์กโฟลว์การย้ายระบบที่ใช้ร่วมกัน](/guide/migration#migration-strategy) และแยกงานเวลาคอมไพล์ออกจากค่าที่เบราว์เซอร์ควรได้รับ
+
+<DocumentComparison>
+
+| หน้าที่ของ Sass ที่มีอยู่ | คงไว้หรือย้าย |
+| --- | --- |
+| สี ระยะห่าง และรัศมีของผลิตภัณฑ์ | ย้ายค่าที่ใช้ร่วมกันไปที่ `@theme` เมื่อผู้ใช้พร้อม |
+| ลูป ตัวเลือกที่สร้างขึ้น การนำเข้าของผู้ขาย และฟังก์ชัน | คง Sass เป็นคอมไพเลอร์ไว้จนกว่าจะมีสิ่งทดแทนที่ตั้งใจ |
+| กลุ่มการประกาศที่ทำซ้ำ | ใช้ CSS คอมโพเนนต์แบบเนทีฟหรือมิกซินของ Master CSS ขึ้นอยู่กับจุดที่ใช้งาน |
+| กฎเชิงภาพเฉพาะจุด | ใช้คลาสมาร์กอัปเมื่อผลลัพธ์อ่านเข้าใจง่ายกว่า |
+| การซ้อนเชิงโครงสร้าง กฎการพิมพ์ และแอนิเมชันที่ซับซ้อน | คง CSS แบบเนทีฟที่มีประโยชน์ไว้ |
+
+</DocumentComparison>
+
+ตัวแปร Sass จะถูกแปลงค่าในระหว่างการประมวลผลล่วงหน้า ส่วนคุณสมบัติแบบกำหนดเองของ CSS จะมีส่วนร่วมใน cascade ของเบราว์เซอร์ การย้ายค่าระหว่างทั้งสองอย่างจะเปลี่ยนเวลาและตำแหน่งที่ค่าสามารถเปลี่ยนแปลงได้ ดังนั้นควรตรวจสอบการใช้งานทุกจุดก่อนแทนที่
+
+<SassIllustration />
+
+---
+
+## เพิ่ม Master CSS ควบคู่กับ Sass \{#add-master-css-beside-sass\}
+นำเข้า Master CSS จากสไตล์ชีตที่แอปของคุณโหลดอยู่แล้ว และคงการคอมไพล์ Sass ไว้ตามเดิม
+
+```css name=app.css
+@import "@master/css";
+@import "./legacy.css";
+```
+
+คอมไพล์ไฟล์หลัก Sass ที่มีอยู่เป็น `legacy.css` ก่อนที่ Master CSS จะประมวลผลกราฟการนำเข้านี้ เก็บไวยากรณ์ Sass ไว้ในอินพุตของตัวเอง ผลลัพธ์ที่นำเข้าต้องเป็น CSS ปกติ ในการตั้งค่าแบบ watch ให้รักษาลำดับนั้นด้วย: การแก้ไข Sass ต้องอัปเดต `legacy.css` ก่อนที่ CSS ของแอปจะถูกบิลด์ใหม่ อย่าแก้ไขไฟล์ที่ถูกสร้างขึ้นด้วยมือ
+
+การค้นหาซอร์สเริ่มต้นเพียงพอสำหรับไฟล์แอปทั่วไป เพิ่มไดเรกทีฟซอร์สแบบระบุเจาะจงเมื่อแอปต้องการพฤติกรรม include, exclude, safelist หรือ blocklist แบบกำหนดเองเท่านั้น
+
+หากปัจจุบัน Sass ปล่อยรีเซ็ตส่วนกลาง CSS ของผู้ขาย หรือตัวเลือกที่สร้างขึ้น ให้คงการนำเข้าเหล่านั้นไว้ระหว่างการย้ายระบบ ตัวแปร Sass เวลาคอมไพล์และคุณสมบัติแบบกำหนดเองของ CSS เวลารันไทม์มีพฤติกรรมต่างกัน: คงค่า Sass ที่ใช้โดยลูป การสร้างตัวเลือก หรือการคำนวณไว้จนกว่าการใช้งานเหล่านั้นจะมีสิ่งทดแทน
+
+---
+
+## ย้ายตัวแปรและแผนที่เข้าสู่ `@theme` \{#move-variables-and-maps-into--theme\}
+ตัวแปรและแผนที่ของ Sass ที่กำหนดค่าผลิตภัณฑ์มักจะกลายเป็นโทเค็นธีมของ Master CSS
+
+```scss name=_tokens.scss
+$color-primary: #2563eb;
+$color-body: #172033;
+$space-card: 1.5rem;
+$radius-card: .75rem;
+```
+
+```css name=app.css
+@import "@master/css";
+
+@theme {
+  --color-primary: #2563eb;
+  --color-body: #172033;
+  --spacing-card: 1.5rem;
+  --radius-card: .75rem;
+}
+
+```
+
+```html
+<article class="b(1) b-solid b-line-divider r-card bg-white fg-body p-card">
+  ...
+</article>
+```
+
+ใช้ชื่อโทเค็นที่อธิบายบทบาทของผลิตภัณฑ์ อย่ารักษาชื่อตัวแปร Sass ไว้เมื่อเป็นเพียงรายละเอียดการใช้งานภายใน
+
+---
+
+## แปลงสไตล์คอมโพเนนต์เฉพาะจุด \{#convert-local-component-styles\}
+ย้ายกฎเชิงภาพเฉพาะจุดมาไว้ในมาร์กอัปเมื่อสไตล์นั้นเป็นขององค์ประกอบเดียวหรืออินสแตนซ์คอมโพเนนต์เดียว
+
+```scss name=Card.module.scss
+.card {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-radius: .75rem;
+  background: #fff;
+  color: #172033;
+}
+```
+
+```tsx name=Card.tsx
+export function Card({ children }: { children: React.ReactNode }) {
+  return (
+    <section className="grid gap-md r-card bg-white fg-body p-card">
+      {children}
+    </section>
+  )
+}
+```
+
+คง Sass หรือ CSS ปกติไว้เมื่อตัวเลือกอธิบายโครงสร้างเอกสาร เนื้อหาที่สร้างขึ้น กฎการพิมพ์ ไทม์ไลน์แอนิเมชันที่ซับซ้อน หรือมาร์กอัปของบุคคลที่สาม
+
+---
+
+## แทนที่ตัวแทนตำแหน่งและมิกซินอย่างตั้งใจ \{#replace-placeholders-and-mixins-intentionally\}
+ตัวแทนตำแหน่งและมิกซินของ Sass มักแทนบทบาทของผลิตภัณฑ์หรือองค์ประกอบพื้นฐานระดับต่ำ เลือกเป้าหมายของ Master CSS ตามความเป็นเจ้าของ
+
+ใช้ `@layer components` สำหรับบทบาทของผลิตภัณฑ์ คงค่า `@theme` จากตัวอย่างก่อนหน้าไว้ในไฟล์หลักของโปรเจกต์เดียวกัน:
+
+```css name=app.css
+@import "@master/css";
+
+@layer components {
+  .card {
+    display: grid;
+    border-radius: var(--radius-card);
+    gap: var(--spacing-md);
+    padding: var(--spacing-card);
+    border: 1px solid var(--color-line-divider);
+    background-color: oklch(100% 0 none);
+    color: var(--color-body);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    gap: var(--spacing-xs);
+    padding-inline: var(--spacing-md);
+    background-color: var(--color-primary);
+    color: oklch(100% 0 none);
+    min-height: 2.5rem;
+  }
+}
+```
+
+```html
+<article class="card">...</article>
+<button type="button" class="btn">Save</button>
+```
+
+ใช้ `@utility` สำหรับสูตรคลาสที่ใช้ซ้ำได้ และใช้ `@mixin` เมื่อการประกาศต้องการใช้ซ้ำภายในกฎ CSS:
+
+```css name=app.css
+@utility content-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 32rem;
+}
+```
+
+```html
+<section class="content-auto">...</section>
+```
+
+สำหรับกลุ่มการประกาศที่ทำซ้ำซึ่งควรอยู่ใน CSS ให้แทนที่ `@include` ด้วยการเรียกใช้มิกซินของ Master CSS:
+
+```scss name=_stack.scss
+@mixin stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.article-summary {
+  @include stack;
+}
+```
+
+```css name=app.css
+@mixin --stack {
+  display: grid;
+  gap: var(--spacing-md);
+}
+
+.article-summary {
+  @apply --stack;
+}
+```
+
+เก็บคำจำกัดความนี้ไว้ในไฟล์ `.css` หลักของ Master CSS มันไม่ได้สร้างคลาสยูทิลิตี `stack`; `@utility` เป็นผู้รับผิดชอบงานนั้นแยกต่างหาก
+
+คงมิกซิน Sass ไว้เมื่อสร้างตัวเลือกจำนวนมาก เข้ารหัสวิธีแก้ปัญหาเบราว์เซอร์ หรือสร้าง CSS ที่อาจเข้าใจยากขึ้นเมื่อเป็นคลาส
+
+---
+
+## คงการซ้อนที่มีประโยชน์ไว้เป็น CSS \{#keep-useful-nesting-as-css\}
+Sass แบบซ้อนสามารถจับคู่กับสถานะของ Master CSS ได้อย่างสะอาดตาเมื่อเป้าหมายเป็นองค์ประกอบเดียว
+
+```html
+<button type="button" class="bg-blue-60 fg-white bg-blue-70:hover (opacity:.5):disabled">
+  Save
+</button>
+```
+
+คงตัวเลือกแบบซ้อนไว้ใน CSS เมื่อแสดงโครงสร้างภายใน:
+
+```css name=app.css
+.article-content {
+  h2 {
+    margin-top: 2rem;
+  }
+
+  pre code {
+    white-space: pre;
+  }
+}
+```
+
+ตัวแปรธีมของโปรเจกต์พร้อมใช้งานโดยอัตโนมัติหลังการประมวลผลล่วงหน้าของ Sass ในการผสานรวม Vite, Next.js และ Webpack
+
+```css name=Article.module.css
+.article {
+  display: grid;
+  gap: var(--spacing-lg);
+}
+```
+
+---
+
+## ตรวจสอบการย้ายระบบ \{#validate-the-migration\}
+- รันคอมไพเลอร์ Sass ตัวจัดรูปแบบ ตัวตรวจเช็กโค้ด การตรวจสอบชนิดข้อมูล การทดสอบ และการบิลด์สำหรับการผลิตหลังแต่ละชุดงาน
+- เปรียบเทียบหน้าที่แปลงแล้วในเบรกพอยต์แบบตอบสนอง โหมดมืด สถานะ hover, focus-visible, disabled และสถานะการพิมพ์
+- คง Sass ไว้สำหรับการนำเข้าของผู้ขาย CSS ที่ถูกสร้างขึ้น การซ้อนที่ซับซ้อน มิกซินที่มีวิธีแก้ปัญหาเบราว์เซอร์ และกฎเฉพาะจุดที่ชัดเจนกว่าเมื่อเป็น CSS
+- ลบแพ็กเกจ Sass และการกำหนดค่าบิลด์ออกเฉพาะหลังจากที่ไม่มีสไตล์ชีต คอมโพเนนต์ หรือแพ็กเกจใดที่นำเข้าพึ่งพา Sass อีกต่อไป
+
+---
+
+## เอกสารอ้างอิงที่เป็นประโยชน์ \{#useful-references\}
+- [การติดตั้ง](/guide/installation) สำหรับการเพิ่ม Master CSS
+- [โหมดการเรนเดอร์](/guide/rendering-modes) สำหรับการเลือกการเรนเดอร์แบบ static, prerender, runtime หรือ progressive
+- [การประกาศสไตล์](/reference/rules/declarations) สำหรับไวยากรณ์คลาส
+- [โทเค็นธีม](/guide/theme) สำหรับโทเค็น, [ตัวแปรและโหมด](/reference/rules/modes) สำหรับโหมด และ [เงื่อนไข](/reference/rules/conditions) สำหรับไวยากรณ์คิวรี
+- [ไดเรกทีฟ CSS](/reference#directives) สำหรับ `@theme`, `@mixin` และ `@reference`; [เลเยอร์ของ Cascade](/guide/cascade-layers) สำหรับเลเยอร์คอมโพเนนต์แบบเนทีฟ
+- [สไตล์ระดับเส้นทาง](/guide/route-level-styles) สำหรับไฟล์ CSS เฉพาะจุดที่ใช้คำจำกัดความโปรเจกต์และการประกาศแบบเนทีฟ
+- [สไตล์ส่วนกลาง](/guide/global-styles#shared-vocabulary) สำหรับการตัดสินใจเลือกระหว่างคลาสมาร์กอัป โทเค็นธีม ยูทิลิตีแบบกำหนดเอง และคลาสคอมโพเนนต์

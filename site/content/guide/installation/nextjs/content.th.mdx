@@ -1,0 +1,170 @@
+---
+{
+  "title": "ตั้งค่า Master CSS ใน Next.js",
+  "description": "เชื่อมต่อ Master CSS เข้ากับ Next.js App Router และตรวจสอบการส่งมอบ CSS สำหรับหน้าที่ pre-render และหน้าเว็บที่เรนเดอร์ตามคำขอ",
+  "category": "การผสานรวม"
+}
+---
+
+import DocumentDisclosure from '@master/internal-site/components/DocumentDisclosure.astro'
+import InstallationPreview from '@master/internal-site/demo/DemoInstallation.astro'
+import StepSection from '@master/internal-site/components/StepSection.astro'
+import Step from '@master/internal-site/components/Step.astro'
+import StepL from '@master/internal-site/components/StepL.astro'
+import StepR from '@master/internal-site/components/StepR.astro'
+import IntegrationCover from '~/site/components/IntegrationCover.astro'
+import light from '~/site/assets/images/integrations/nextjs/cover-light.webp'
+import dark from '~/site/assets/images/integrations/nextjs/cover-dark.webp'
+
+<IntegrationCover images={{ light, dark }} alt="Master CSS × Next.js" />
+
+เพิ่ม Master CSS ลงในโปรเจกต์ Next.js App Router ที่มีไดเรกทอรี `app` ระดับบนสุด Master CSS ควบคุมวิธีการส่งมอบสไตล์ ส่วน Next.js ยังคงควบคุมวิธีการเรนเดอร์ HTML ของหน้าเว็บ
+
+## การติดตั้ง \{#installation\}
+
+<StepSection>
+  <Step $row>
+    <StepL>
+      ### เพิ่ม Master CSS \{#add-master-css\}
+      ใน [โปรเจกต์ Next.js](https://nextjs.org/docs/app/getting-started/installation) ที่มีอยู่แล้ว ให้รันตัวติดตั้งจากรูทของโปรเจกต์ โหมด static เป็นค่าเริ่มต้น: อะแดปเตอร์จะเตรียม stylesheet ที่สร้างขึ้นสำหรับ Next.js build
+
+      (i) เก็บ `@import '@master/css';` ที่ตัวติดตั้งเพิ่มให้ไว้ใน `app/globals.css` อะแดปเตอร์จะประมวลผล entry นั้นและส่งมอบสไตล์ที่สร้างขึ้นจากการสแกนต้นทาง
+    </StepL>
+    <StepR>
+      ```bash
+      npm create @master/css@VERSION -- --framework nextjs --yes
+      ```
+    </StepR>
+  </Step>
+  <Step>
+    ### ตรวจสอบการตั้งค่าที่โหลด \{#verify-the-loaded-configuration\}
+
+    ให้ [root layout](https://nextjs.org/docs/app/getting-started/css#global-css) นำเข้า global stylesheet ของคุณไว้ โดยคง provider, metadata และโครงสร้างเอกสารเดิมไว้ Layout ด้านล่างเป็นตัวอย่างแบบย่อ เมื่อใช้การตั้งค่าแบบ TypeScript ให้ส่งคืน integration จากฟังก์ชัน async configuration เพื่อไม่ให้โหมด asynchronous build ต้องการ top-level await ใน config loader:
+
+    ```ts name=next.config.ts
+    import type { NextConfig } from 'next'
+    import withMasterCSS from '@master/css-next'
+
+    const nextConfig: NextConfig = {}
+
+    export default async () => withMasterCSS(nextConfig, { mode: 'static' })
+    ```
+
+    คงตัวเลือก Next.js เดิมของคุณไว้ใน `nextConfig`
+
+    ```css name=app/globals.css
+    @import '@master/css';
+    ```
+
+    ```tsx name=app/layout.tsx
+    import './globals.css'
+
+    export default function RootLayout({ children }: { children: React.ReactNode }) {
+      return <html lang="en"><body>{children}</body></html>
+    }
+    ```
+  </Step>
+  <Step>
+    ### เริ่มใช้งาน Master CSS \{#start-using-master-css\}
+    เริ่ม dev server และจัดสไตล์หน้าแรกของคุณ
+  </Step>
+  <InstallationPreview>
+
+```tsx name=app/page.tsx
+export default function Home() {
+  return (
+    <p id="master-check" className="w-fit m(0) p-md b-solid b(1) b-line-divider r-md text-sm font-regular bg-surface-raised fg-text-strong">
+      Hello World
+    </p>
+  )
+}
+```
+
+  </InstallationPreview>
+</StepSection>
+
+<DocumentDisclosure title="การใช้ token ของโปรเจกต์ใน CSS Modules">
+
+Local CSS และ CSS Modules จะได้รับคำนิยามของโปรเจกต์โดยอัตโนมัติทั้งใน Turbopack และ Webpack ให้ใช้ native declarations ร่วมกับ token ของโปรเจกต์โดยตรง และใช้ native selectors สำหรับพฤติกรรมที่ใช้ร่วมกัน ทรัพยากร theme ที่จำเป็นจะถูกปล่อยออกมาแบบโกลบอล ในขณะที่ local selectors ยังคงขอบเขตปกติของเฟรมเวิร์ก ใช้ `@reference` สำหรับไฟล์คำนิยามเพิ่มเติมที่อยู่นอกบริบทโปรเจกต์
+
+ในเส้นทาง Webpack ทรัพยากร theme ที่สร้างขึ้นจะถูกส่งมอบผ่าน global stylesheet ปกติ Local Module selectors ยังคงได้รับการตั้งชื่อของ Next.js ส่วน `:root`, `:host` และ mode selectors ยังคงขอบเขตเดิมไว้ สิ่งนี้ช่วยให้ component สืบทอด token จาก ancestor หรือ nested theme ได้โดยไม่ต้องประกาศซ้ำบน component Component ที่ใช้ซ้ำจะแชร์ทรัพยากรที่สร้างขึ้นร่วมกัน `var(--token)` แบบ native ทำงานได้ใน CSS ปกติและ CSS Modules กับ bundler ทั้งสองตัวเมื่อ token ถูกส่งมอบโดย global entry
+
+</DocumentDisclosure>
+
+## ตรวจสอบการตั้งค่า \{#check-the-setup\}
+
+รัน `npm run dev` และเปลี่ยน `p-md` เป็น `p-lg` ในหน้าเว็บ ระยะห่างภายในควรขยายจาก `1rem` เป็น `1.5rem` คืนค่าเดิม แล้วตรวจสอบการส่งมอบใน production:
+
+```bash
+npm run build
+npm run start
+```
+
+ปิดการใช้งาน JavaScript แล้วโหลดหน้า production ใหม่ ย่อหน้าควรยังคงระยะห่างภายใน มุมโค้ง และพื้นผิวที่ยกขึ้นไว้ได้ นอกจากนี้ให้ตรวจสอบ nested route ด้วย: การนำเข้า global entry จาก root layout จะทำให้ CSS พร้อมใช้งานทั่วทั้งแอปพลิเคชัน
+
+หากสไตล์ขาดหายไป ให้ตรวจสอบการนำเข้าใน layout และตรวจสอบว่า Next.js โหลดไฟล์ตั้งค่าที่มี `withMasterCSS()` จริงๆ ให้เหลือไฟล์ตั้งค่าที่ใช้งานอยู่เพียงไฟล์เดียว สำหรับโปรเจกต์ที่ใช้ `src/app` ให้ปรับทั้ง stylesheet entry และเส้นทาง layout ให้สอดคล้องกัน สูตรของตัวติดตั้งในหน้านี้กำหนดเป้าหมายไปที่ `app` ระดับบนสุด
+
+ชอบ Master CSS ไหม? [ติดดาวบน GitHub](https://github.com/master-co/css) เพื่อช่วยให้นักพัฒนาคนอื่นค้นพบ
+
+---
+
+## เลือกโหมดการเรนเดอร์อื่น \{#rendering-modes\}
+โหมด static เป็นค่าเริ่มต้น ตัวเลือกของตัวติดตั้งจะตั้งค่าโหมด `withMasterCSS()` ที่ตรงกัน ให้คง global stylesheet ไว้เมื่อเปลี่ยนโหมด:
+
+| โหมด | ตัวเลือกตัวติดตั้ง | การส่งมอบ |
+| --- | --- | --- |
+| Static | ไม่มี | Stylesheet ที่สร้างจากการสแกนต้นทาง |
+| Prerender | `--mode prerender` | CSS ใน HTML ตอน build โดยไม่มีรันไทม์ฝั่งเบราว์เซอร์ |
+| Runtime | `--mode runtime` | รันไทม์ฝั่งเบราว์เซอร์ผ่าน Next.js client instrumentation |
+| Progressive | `--mode progressive` | CSS ที่ pre-render ไว้พร้อมการส่งต่อให้รันไทม์ |
+
+<DocumentDisclosure title="สร้างคลาสใหม่ในเบราว์เซอร์">
+
+โหมด runtime จะแทรก Master CSS runtime ผ่าน Next.js client instrumentation โดยไม่ใช้ build adapter เพื่อ pre-render CSS ของหน้าเว็บ:
+
+```bash
+npm create @master/css@VERSION -- --framework nextjs --mode runtime --yes
+```
+
+ตัวติดตั้งจะตั้งค่า `withMasterCSS(nextConfig, { mode: 'runtime' })` รัน `npm run build` และ `npm run start` จากนั้นเพิ่มคลาสที่ไม่ได้อยู่ใน DOM เริ่มต้น:
+
+```js
+document.querySelector('#master-check').classList.add('underline')
+```
+
+ย่อหน้าควรมีเส้นใต้เพิ่มขึ้นโดยไม่ต้อง build ใหม่ โหมด runtime ไม่ได้ส่งมอบกฎที่สร้างขึ้นเหล่านั้นก่อนที่ JavaScript จะเริ่มทำงาน ตรวจสอบคอนโซลของเบราว์เซอร์และคำขอ runtime program หากการอัปเดตไม่มีผล
+
+</DocumentDisclosure>
+
+<DocumentDisclosure title="รวมสไตล์ที่ pre-render ไว้">
+
+การเรนเดอร์แบบ progressive จะเพิ่ม CSS ที่ pre-render ไว้และ hydration manifest ลงในหน้า Next.js แบบ static หรือแบบ pre-render:
+
+```bash
+npm create @master/css@VERSION -- --framework nextjs --mode progressive --yes
+```
+
+ในตอนแรก รันไทม์จะติดตามคลาสที่ครอบคลุมไว้ คลาสที่อยู่นอก page manifest จะเริ่ม engine ของมัน ซึ่งจะตรวจสอบและรับกฎที่ตรงกันก่อนสร้าง CSS เพิ่มเติม ส่วน dynamic SSR response ตามคำขออยู่นอกเหนือเอาต์พุตที่ pre-render ของ build adapter ดังนั้นสไตล์ utility ที่สร้างขึ้นจึงขึ้นอยู่กับรันไทม์ฝั่งเบราว์เซอร์ ให้ใช้โหมด static หากเส้นทางเหล่านั้นต้องมีสไตล์ utility โดยไม่ต้องพึ่ง JavaScript
+
+หลังจาก `npm run build` และ `npm run start` ให้ตรวจสอบซอร์ส response ของเส้นทางที่ pre-render ไว้เพื่อหา `style#master-css` ก่อนที่ JavaScript จะทำงาน จากนั้นทดสอบคลาสที่เพิ่มทีหลังเหมือนด้านบน ทดสอบ dynamic SSR route แยกต่างหาก: อะแดปเตอร์นี้ไม่ได้เพิ่ม CSS ที่สร้างจากเซิร์ฟเวอร์ลงใน HTML ตามคำขอ
+
+ใช้ `--mode prerender` ในคำสั่งเดียวกันเพื่อส่งมอบ CSS ไปพร้อมกับหน้าตอน build และละเว้นรันไทม์ฝั่งเบราว์เซอร์ของ Master CSS ตรวจสอบ `style#master-css` ใน response ของหน้าเว็บที่ build แล้ว สำหรับเส้นทางตามคำขอที่ใช้ชื่อคลาสแบบสมบูรณ์ที่มองเห็นได้ในต้นทาง ให้เลือกโหมด static เพื่อส่งมอบกฎเหล่านั้น
+
+</DocumentDisclosure>
+
+หาก Turbopack production build ในโหมด runtime หรือ progressive รายงานว่าไม่สามารถแปลง `.master/stylesheets/...-entry.css` ที่สร้างขึ้นได้ ให้ตรวจสอบ Webpack build ด้วย `npx next build --webpack` และตรวจสอบหน้าเว็บที่ได้ด้วย `npm run start` ก่อน deploy การ build ด้วย Webpack ที่สำเร็จไม่ได้เป็นการยืนยันเส้นทางของ Turbopack
+
+## คง deployment adapter ที่มีอยู่เดิมไว้ \{#adapter-composition\}
+
+หากโปรเจกต์ใช้ [`adapterPath`](https://nextjs.org/docs/app/api-reference/config/next-config-js/adapterPath) ของ Next.js อยู่แล้ว ให้คงค่านั้นไว้ใน `nextConfig` ก่อนส่งการตั้งค่านั้นไปยัง `withMasterCSS()` ตัว integration จะผสานอะแดปเตอร์ที่ตั้งค่าไว้เข้ากับ build adapter ของตัวเอง นอกจากนี้ยังรู้จัก deployment adapter ที่ส่งผ่าน `NEXT_ADAPTER_PATH` เมื่อไม่ได้ตั้งค่า external adapter path ไว้อย่างชัดเจน
+
+Master CSS จะทำงานก่อนตามค่าเริ่มต้น จากนั้น external adapter ที่แพ็กเกจ HTML ที่เสร็จสมบูรณ์แล้วจึงสามารถใช้งาน CSS ที่สร้างขึ้นและการอ้างอิง page manifest ได้ ใช้ `adapterOrder: 'external-first'` เฉพาะเมื่ออะแดปเตอร์อื่นต้องประมวลผลเอาต์พุต build ก่อนเท่านั้น แก้ไข export ของการตั้งค่าที่มีอยู่ โดยคงตัวเลือกของโปรเจกต์และโหมดที่เลือกไว้:
+
+```ts
+export default async () => withMasterCSS(nextConfig, {
+  mode: 'progressive',
+  adapterOrder: 'external-first'
+})
+```
+
+รัน production build โดยเปิดใช้งานอะแดปเตอร์ทั้งสองตัว ตรวจสอบเส้นทางที่ pre-render ในเอาต์พุตการ deploy สุดท้าย จากนั้นตรวจสอบ response ที่ให้บริการ: `style#master-css` ต้องยังคงอยู่ และ hydration manifest ที่อ้างถึงต้องโหลดจาก URL ที่ deploy ได้ ทดสอบ dynamic route แยกต่างหาก การผสานอะแดปเตอร์ไม่ได้เพิ่มการเรนเดอร์ CSS ตามคำขอให้กับ Master CSS

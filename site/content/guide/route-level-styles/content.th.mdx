@@ -1,0 +1,208 @@
+---
+{
+  "title": "สไตล์ระดับเส้นทาง (Route-Level Styles)",
+  "description": "เรียนรู้วิธีโหลด CSS ตามเส้นทางและนำโทเค็นดีไซน์ที่ใช้ร่วมกันกลับมาใช้ใหม่ด้วย @reference พร้อมตรวจสอบว่าสไตล์ใดถูกโหลดเมื่อเปลี่ยนหน้า",
+  "category": "การเขียนสไตล์",
+  "figures": {
+    "GuideStudy:delivery-not-scope": {
+      "title": "การโหลดสไตล์ชีตระดับเส้นทางไม่ได้จำกัดขอบเขตของซีเล็กเตอร์",
+      "alt": "ไฟล์เส้นทางโหลดกฎ .note มี element .note ที่ตรงกันอยู่ในสองพื้นที่ของเอกสาร และทั้งคู่ถูกไฮไลต์",
+      "caption": "การ import ควบคุมเวลาที่ส่งมอบ CSS เมื่อโหลดแล้ว ซีเล็กเตอร์คลาสเนทีฟสามารถจับคู่ได้ทั่วทั้งเอกสาร"
+    }
+  },
+  "demos": {
+    "DeliveryFlow:route": {
+      "title": "คำนิยามที่ใช้ร่วมกันและการส่งมอบ CSS เฉพาะที่",
+      "alt": "คำนิยาม spacing-lg ที่ใช้ร่วมกันมอบบริบทให้กับ home.css กฎ pricing-card และตัวแปรระยะห่างที่จำเป็นจะถูกรวมไว้ในเอาต์พุตเฉพาะที่ที่เฟรมเวิร์กโหลด การอ้างอิงคำนิยามไม่ได้โหลดกฎเนทีฟที่ไม่เกี่ยวข้อง",
+      "caption": "บริบทของคำนิยามไม่ได้โหลดกฎเนทีฟส่วนกลาง CSS ของเส้นทางถูกส่งมอบโดยเฟรมเวิร์ก และการ import ไม่ได้แยกขอบเขตของซีเล็กเตอร์",
+      "steps": [
+        {
+          "title": "อ้างอิง",
+          "description": "อ่านโทเค็นโปรเจกต์และคำศัพท์ที่ใช้ร่วมกันในเวลาคอมไพล์"
+        },
+        {
+          "title": "คอมไพล์",
+          "description": "ส่งออกกฎเนทีฟของเส้นทางพร้อมตัวแปรหรือ keyframe ที่จัดการซึ่งใช้งาน โดยไม่คัดลอกกฎเนทีฟส่วนกลางที่ไม่เกี่ยวข้อง"
+        },
+        {
+          "title": "โหลด",
+          "description": "ให้เฟรมเวิร์กหรือตัวบันเดิลส่งมอบเอาต์พุต CSS ของเส้นทาง"
+        }
+      ]
+    }
+  }
+}
+---
+
+import GuideStudy from '~/site/content/guide/components/GuideStudy.astro'
+import DeliveryFlow from '~/site/components/DeliveryFlow.astro'
+import ExplorerView from '@master/internal-site/components/ExplorerView.astro'
+import DemoConfiguredExample from '@master/internal-site/demo/DemoConfiguredExample.astro'
+
+## ภาพรวม [sr-only] \{#overview\}
+เก็บเลย์เอาต์ของหน้าและสไตล์ที่ใช้ครั้งเดียวไว้ข้างๆ หน้านั้น และให้เส้นทางหรือคอมโพเนนต์ของมันเป็นผู้โหลดสไตล์ชีต โทเค็นที่ใช้ร่วมกันยังคงสามารถจัดเตรียมค่าให้ได้ การแชร์คำนิยามไม่ได้บังคับให้ต้องส่งมอบทุกกฎเนทีฟแบบส่วนกลาง
+
+ทำตาม[คู่มือการติดตั้ง](/guide/installation)ของเฟรมเวิร์กของคุณให้เรียบร้อยก่อน การผสานรวม Vite, Next.js และ Webpack ช่วยให้สไตล์เฉพาะที่เหล่านี้สามารถใช้โทเค็น มิกซ์อิน และ custom media ของโปรเจกต์ได้:
+
+<ExplorerView items={[
+  { name: 'app', children: [
+    { name: 'globals.css' },
+    { name: 'home', children: [
+      { name: 'page.tsx' },
+      { name: 'home.css' }
+    ]}
+  ]}
+]} />
+
+เขียนซีเล็กเตอร์และการประกาศทั่วไป อ้างอิงโทเค็นที่ใช้ร่วมกันเมื่อค่าควรคงที่ข้ามหลายหน้า:
+
+```css name=app/home/home.css
+.home-section {
+  padding-block: var(--spacing-5xl);
+}
+```
+
+โหลดสไตล์ชีตของเส้นทางจากเส้นทาง โมดูลหน้า หรือจุดเริ่มต้นคอมโพเนนต์ที่เป็นเจ้าของมัน:
+
+```tsx name=app/home/page.tsx
+import "./home.css"
+```
+
+คงสไตล์ชีตส่วนกลางที่โหลดจาก app shell ไว้สำหรับลำดับเลเยอร์และสไตล์ที่ใช้ร่วมกัน มันเริ่มต้นด้วย `@import '@master/css'` ที่มีอยู่ อย่าเพิ่มการนำเข้าแบบเต็มนั้นลงใน `home.css`
+
+การนำเข้าของเส้นทางควบคุม**การส่งมอบ** ไม่ใช่ขอบเขตของซีเล็กเตอร์ เมื่อโหลดแล้ว `.home-section` สามารถจับคู่กับ element ใดก็ได้ที่มีคลาสนั้นในเอกสาร เลือกชื่อที่แสดงความเป็นเจ้าของ หรือใช้การรองรับ CSS Modules ของเฟรมเวิร์กเมื่อคุณต้องการชื่อคลาสที่มีขอบเขตเฉพาะที่ เฟรมเวิร์กยังเป็นตัวกำหนดว่า CSS ของเส้นทางจะโหลดเมื่อใดและจะยังคงอยู่หลังการนำทางหรือไม่
+
+---
+
+<GuideStudy id="delivery-not-scope" />
+
+## ใช้คำนิยามของโปรเจกต์ \{#use-project-definitions\}
+
+<DeliveryFlow name="route" />
+การผสานรวมจะมอบบริบทคำนิยามของโปรเจกต์ให้กับสไตล์ชีตเฉพาะที่ ใช้โทเค็น มิกซ์อิน และเงื่อนไขที่มีชื่อเหล่านั้นใน CSS เนทีฟทั่วไป เฟรมเวิร์กยังคงเป็นเจ้าของในการโหลดสไตล์ชีตที่ได้
+
+```css name=app/home/home.css
+.pricing-card {
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-raised);
+}
+```
+
+เอาต์พุตของเส้นทางจะรวมกฎเนทีฟเหล่านี้และตัวแปรธีมหรือ keyframe ที่จัดการซึ่งพวกมันใช้งาน มันยังคงสมบูรณ์ในตัวเองแม้ว่า entry อื่นจะใช้ทรัพยากรเหล่านั้นด้วย กฎเนทีฟส่วนกลางและคลาสยูทิลิตี้จะไม่ถูกคัดลอกเข้าไปในนั้น
+
+### อ้างอิงคำนิยามโดยไม่โหลดกฎเนทีฟของมัน \{#reference-definitions-without-loading-their-native-rules\}
+
+ใช้ `@reference` เมื่อคำนิยามอยู่นอกกราฟ entry ของแอป ตัวอย่างเช่น สไตล์ชีตการตลาดเฉพาะที่อาจจัดเตรียมโทเค็นสีรวมถึงคอมโพเนนต์ของตัวเองด้วย:
+
+```css name=styles/marketing.css
+@theme {
+  --color-campaign: var(--color-blue-60);
+}
+
+@layer components {
+  .campaign-root { color: var(--color-campaign); }
+}
+```
+
+อ้างอิงไฟล์นั้นจากสไตล์ชีตของเส้นทาง จากนั้นใช้โทเค็นของมันในกฎที่เส้นทางเป็นเจ้าของ:
+
+```css name=app/home/home.css
+@reference "../../styles/marketing.css";
+
+@layer components {
+  .campaign-banner {
+    border-color: var(--color-campaign);
+  }
+}
+```
+
+เอาต์พุตของเส้นทางจะมี `.campaign-banner` และทรัพยากรสีที่ต้องการ มันจะ**ไม่มี** `.campaign-root` โหลดสไตล์ชีตการตลาดผ่านการนำเข้าของแอปหรือเส้นทางที่เหมาะสมหากคุณต้องการคอมโพเนนต์เนทีฟนั้นด้วย ความแตกต่างเดียวกันนี้ใช้กับสไตล์ชีตที่ส่งออกจากแพ็กเกจด้วย ดู [คำสั่ง reference](/reference/directives/imports#reference) สำหรับพฤติกรรมเฉพาะคำนิยาม
+
+---
+
+## เขียนซีเล็กเตอร์เนทีฟ \{#write-native-selectors\}
+เขียนกฎเนทีฟของเส้นทางใน `app/home/home.css` จากนั้นใช้คลาสของพวกมันในมาร์กอัปของเส้นทาง เก็บไว้ใน `@layer components` เมื่อคลาสยูทิลิตี้ควรสามารถเขียนทับตัวเลือกแต่ละรายการได้
+
+การโหลดกฎเนทีฟไม่ได้ลงทะเบียนยูทิลิตี้ Master CSS ใหม่ การ์ดทั้งสองด้านล่างใช้คลาสเนทีฟเดียวกัน การ์ดที่สองเพิ่ม `p-md` ดังนั้นยูทิลิตี้ของมันจึงเขียนทับ padding `var(--spacing-lg)` ของคอมโพเนนต์ ชื่อคลาสไม่จำเป็นต้องลงทะเบียน `@utility`
+
+<DemoConfiguredExample
+  name="route-native-card"
+  title="CSS ของเส้นทางพร้อมการปรับยูทิลิตี้เฉพาะที่"
+  source={`@layer components {
+  .home-bento {
+    display: grid;
+    gap: var(--spacing-md);
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
+  }
+
+  .home-bento-card {
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    border: 1px solid var(--color-line-divider);
+    background-color: var(--color-surface-raised);
+    color: var(--color-text-body);
+  }
+
+  .home-bento-card > h2 {
+    font-size: var(--font-size-lg);
+    line-height: 1.4;
+    font-weight: var(--font-weight-regular);
+    margin-block: 0 0.5rem;
+  }
+
+  .home-bento-card > p {
+    color: var(--color-text-muted);
+    line-height: var(--leading-lg);
+    margin: 0;
+  }
+}`}
+  html={`<section class="home-bento" aria-label="Workspace options">
+  <article class="home-bento-card">
+    <h2>Team workspace</h2>
+    <p>Shared route styles set the card's surface, typography and spacing.</p>
+  </article>
+  <article class="home-bento-card p-md">
+    <h2>Compact workspace</h2>
+    <p>A utility adjusts padding without another native class.</p>
+  </article>
+</section>`}
+  caption="เปรียบเทียบพื้นที่ภายในแต่ละการ์ด ทั้งคู่ใช้ CSS เนทีฟของเส้นทางร่วมกัน มีเพียงการ์ดที่สองเท่านั้นที่เปลี่ยน padding ด้วยยูทิลิตี้"
+/>
+
+การเก็บกฎไว้ใน `@layer components` ช่วยให้คลาสสามารถเขียนทับได้ ดู [Cascade layers](/guide/cascade-layers)
+
+กฎเนทีฟเหล่านี้จะถูกส่งออกพร้อมกับสไตล์ชีตโดยค่าเริ่มต้น หากซอร์สโค้ดนั้นเลือกใช้ [การตัดแต่ง CSS เนทีฟ](/guide/optimizing-css-delivery#native-pruning) การใช้งานคลาสที่ตรวจพบจะเป็นตัวกำหนดว่ากฎใดจะยังคงอยู่ หากซีเล็กเตอร์ถูกนำมาใช้ซ้ำในหลายหน้า ให้ย้ายบทบาทที่ใช้ร่วมกันไปยัง [สไตล์ส่วนกลาง](/guide/global-styles#shared-vocabulary)
+
+---
+
+## ใช้ตัวแปรรูปแบบเฉพาะที่ \{#use-variants-locally\}
+custom media ของโปรเจกต์ทำงานได้ภายในกฎเนทีฟ ควบคู่ไปกับ media query ทั่วไป:
+
+```css name=app/home/home.css
+.home-note {
+  color: var(--color-blue-60);
+
+  @media (--dark) {
+    color: var(--color-blue-40);
+  }
+
+  @media (width < 52.125rem) {
+    width: 100%;
+  }
+}
+```
+
+`--dark` ทำตามการตั้งค่า `prefers-color-scheme` ของระบบ แอตทริบิวต์ `data-theme` ที่ตั้งค่าเองไม่ได้เปลี่ยน query นั้น ใช้ [โทเค็นสีแบบปรับตัว](/guide/colors#native-color-scheme-and-manual-themes) สำหรับพื้นผิวที่ควรทำตามโทนสีที่เลือกด้วยตนเอง
+
+
+## ตรวจสอบการส่งมอบของเส้นทาง \{#verify-route-delivery\}
+
+ลองสร้างเส้นทางที่สองที่มี element พร้อมคลาส `.home-section` เดียวกัน เปิดเส้นทางนั้นโดยตรงในแท็บใหม่และตรวจสอบ `padding-block` จากนั้นไปที่หน้าแรกและนำทางกลับไปยังเส้นทางที่สองผ่านแอป หากตอนนี้ padding มาจาก `home.css` แสดงว่าสไตล์ชีตยังคงทำงานอยู่หลังการนำทาง ให้ซีเล็กเตอร์ที่แตกต่างกันแก่ส่วนหน้าแรกหรือใช้ CSS Module เมื่อทั้งสองหน้าต้องคง padding ที่แตกต่างกันไว้
+
+เปิดเส้นทางโดยตรง จากนั้นนำทางไปยังเส้นทางนั้นจากหน้าอื่น ตรวจสอบว่าสไตล์ชีตของมันโหลดขึ้น ซีเล็กเตอร์เนทีฟตรงกัน และมีค่าโทเค็นที่คาดไว้ ตรวจสอบหน้าที่ใช้ร่วมกันด้วย: ความเป็นเจ้าของซอร์สโค้ดเฉพาะที่ต้องไม่ย้าย CSS เฉพาะเส้นทางเข้าไปใน app entry โดยไม่ได้ตั้งใจ
+
+หากเอาต์พุตหายไป ให้ตรวจสอบการนำเข้า CSS ของเส้นทางและบริบทโปรเจกต์ของการผสานรวม หากมีกฎอยู่แต่ผลลัพธ์ต่างออกไป ให้ตรวจสอบซีเล็กเตอร์ที่ตรงกัน เลเยอร์ และค่าที่คำนวณได้ การเพิ่มการนำเข้า `@master/css` แบบเต็มอีกครั้งไม่ได้ช่วยแก้ปัญหาซีเล็กเตอร์หรือ cascade
+
+สำหรับการวัดผลก่อนและหลังข้ามหน้าเว็บ การตัดแต่งแบบเลือกสรร และงบประมาณของโปรเจกต์ ให้ศึกษาต่อที่ [การปรับแต่งการส่งมอบ CSS](/guide/optimizing-css-delivery)

@@ -1,0 +1,143 @@
+---
+title: "สี (Colors)"
+description: "สร้างสีของอินเทอร์เฟซจากบทบาทที่ปรับตัวได้ ยกระดับพื้นผิวด้วยรัศมีและเงา และเลือกโหมดสว่างหรือโหมดมืด"
+figures: {"ColorIllustration":{"title":"บทบาทคงเดิมแม้เปลี่ยนชุดสี","alt":"พื้นที่สว่างและพื้นที่มืดแสดงพื้นผิว เส้นขอบ หัวข้อ และข้อความรองเดียวกัน ทั้งคู่ใช้ bg-surface-raised, b-line-divider, fg-text-strong และ fg-text-muted โดยสีที่ตีความจะเปลี่ยนตามชุดสีของแต่ละพื้นที่","caption":"เลือกบทบาทเพียงครั้งเดียว ค่า light-dark() จะตามชุดสีขององค์ประกอบ รวมถึงพื้นที่เฉพาะจุดที่อยู่ในชุดสีอื่นด้วย","description":[{"title":"คงบทบาทไว้","text":"ทั้งสองพื้นที่ใช้คลาสพื้นผิว เส้นคั่น ข้อความเด่น และข้อความรองเดียวกัน"},{"title":"ตีความตามพื้นที่","text":"ค่าของบทบาทใช้ light-dark() โดย color-scheme ของแต่ละพื้นที่จะเลือกสีสว่างหรือสีมืดให้โดยไม่ต้องเปลี่ยนคลาส"}]},"GuideStudy:palette-or-role":{"title":"แยกระหว่างขั้นสีคงที่กับบทบาทเชิงความหมาย","alt":"สองเส้นทางแยกระหว่างขั้นสีในพาเลตต์ที่คงที่กับบทบาทที่เลือกค่าสว่างหรือมืด","caption":"เลือกขั้นสีในพาเลตต์สำหรับสีที่เจาะจง และเลือกบทบาทสำหรับการตัดสินใจที่ต้องปรับตามบริบท"},"GuideStudy:local-color-scheme":{"title":"ชุดสีที่ใกล้ที่สุดเป็นตัวเลือกสี","alt":"เอกสารสว่างครอบพื้นที่มืด โทเค็นเชิงความหมายเดียวกันวาดพื้นผิวสว่างด้านนอกและพื้นผิวมืดด้านในพื้นที่","caption":"ขอบเขตที่ซ้อนกันระบุ color-scheme ชื่อโทเค็นและมาร์กอัปยังคงเดิม"}}
+demos: {"DemoRaisedSurface":{"title":"พื้นผิวที่ยกนูน","caption":"เอกสารทั้งสองใช้คลาสเดียวกัน โหมดที่ใช้งานอยู่จะให้สีของพื้นผิว ข้อความ และเงา ในขณะที่รูปทรงเงายังคงเดิม"}}
+---
+
+import DocumentExample from '@master/internal-site/components/DocumentExample.astro'
+import ReferenceIllustration from '~/site/reference/ReferenceIllustration.astro'
+import GuideStudy from '~/site/content/guide/components/GuideStudy.astro'
+import ColorIllustration from './components/ColorIllustration.astro'
+import Class2CSS from '~/site/components/Class2CSS.astro'
+import DemoConfiguredExample from '@master/internal-site/demo/DemoConfiguredExample.astro'
+import FoundationColorRoles from '@master/internal-site/demo/foundations/FoundationColorRoles.astro'
+import DemoRaisedSurface from './components/DemoRaisedSurface.astro'
+
+## ภาพรวม [sr-only] \{#overview\}
+
+สร้างสีของอินเทอร์เฟซจากบทบาท (roles): สีพื้นผิว เส้น และข้อความที่คลาสยังคงเดิมทั้งในโหมดสว่างและโหมดมืด ใช้ขั้นสีในพาเลตต์เมื่อตัวสีเองเป็นจุดสำคัญ เช่น ภาพประกอบหรือสีเน้นของแบรนด์ ให้การเปลี่ยนสีผูกกับบทบาท สถานะ หรือความแตกต่างที่ผู้อ่านจำเป็นต้องเห็น
+
+<ColorIllustration />
+
+---
+
+## เลือกบทบาทหรือขั้นสีในพาเลตต์ \{#choose-a-color-token\}
+
+| การตัดสินใจ | ใช้ | ตัวอย่าง |
+| --- | --- | --- |
+| โครงสร้างหน้าและลำดับชั้นข้อความ | บทบาทสี (Color roles) | `bg-surface-raised`, `b-line-divider`, `fg-text-muted` |
+| เฉดสีเฉพาะเจาะจง | ขั้นสีในพาเลตต์ (Palette steps) | `bg-blue-5`, `fg-blue-60` |
+
+<FoundationColorRoles />
+
+<DocumentExample>
+
+```html
+<!-- @MARK bg-surface-raised --><!-- @MARK b-line-divider --><!-- @MARK fg-text-strong --><!-- @MARK fg-text-muted --><!-- @MARK fg-text-link -->
+<section class="p-md r-lg b(1) b-solid b-line-divider bg-surface-raised fg-text-body">
+  <h2 class="m(0) text-lg font-regular fg-text-strong">Project updates</h2>
+  <p class="mt-xs mb-md text-sm fg-text-muted">Three milestones changed this week.</p>
+  <a class="fg-text-link underline" href="/updates">Continue</a>
+</section>
+```
+
+<Class2CSS classes={['bg-surface-raised', 'b-line-divider', 'fg-text-muted']} />
+
+</DocumentExample>
+
+บทบาทเป็นส่วนหนึ่งของคีย์สี: `bg-surface-raised` อ่าน `--color-surface-raised` และ `b-line-divider` อ่าน `--color-line-divider` บทบาทของเส้นจะกำหนดเฉพาะสี ดังนั้นให้กำหนดความกว้างและรูปแบบเส้นขอบแยกต่างหาก ดู [บทบาทสี](/reference/tokens/color-roles) สำหรับทุกบทบาท และ [พาเลตต์สี](/reference/tokens/color) สำหรับพาเลตต์
+
+<ReferenceIllustration id="border-ingredients" />
+
+---
+
+<GuideStudy id="palette-or-role" />
+
+## นามแฝงเฉดสีแบบคงที่และแบบปรับตัว \{#mode-aware-hue-aliases\}
+
+นามแฝงเฉดสี เช่น `fg-yellow` เป็นเฉดสีคงที่ที่มีค่าเดียวกันในทุกโหมด ส่วนนามแฝงเฉดสีสำหรับข้อความ เช่น `fg-text-yellow` จะเลือกขั้นสีพื้นหน้าสำหรับข้อความในแต่ละโหมด ตรวจสอบความคมชัดบนพื้นหลังจริงด้วย นามแฝงแบบปรับตัวไม่สามารถรับประกันความเข้ากันได้ของทุกคู่สี
+
+<DocumentExample>
+
+```html
+<!-- @MARK fg-yellow --><!-- @MARK fg-text-yellow -->
+<svg class="fg-yellow" fill="currentColor" aria-hidden="true">…</svg>
+<p class="fg-text-yellow">Pending review</p>
+```
+
+<Class2CSS classes={['fg-yellow', 'fg-text-yellow']} />
+
+</DocumentExample>
+
+ใช้นามแฝงเฉดสีสำหรับข้อความกับป้ายกำกับที่มีสี และคงข้อความเนื้อหา การเน้น และลิงก์ไว้กับบทบาทข้อความ
+
+---
+
+## พื้นผิวที่ยกนูน \{#raised-surfaces\}
+
+พื้นผิวที่ยกนูนผสมผสานบทบาทพื้นผิว โทเค็นรัศมี และโทเค็นเงา ยกเงาขึ้นหนึ่งขั้นเมื่อพื้นผิวแบบโต้ตอบถูกชี้เมาส์หรือโฟกัส ใช้รัศมีขนาดเล็กสำหรับการ์ดและตัวควบคุมทั่วไป และสงวน `pill` ไว้สำหรับรูปทรงโค้งมนเต็มที่โดยตั้งใจ เช่น ป้ายกำกับด้านล่าง
+
+<DemoRaisedSurface />
+
+<DocumentExample>
+
+```html
+<!-- @MARK r-lg --><!-- @MARK shadow-sm --><!-- @MARK shadow-md:hover --><!-- @MARK shadow-md:focus-visible --><!-- @MARK pill -->
+<a class="block p-md r-lg bg-surface-raised fg-text-body shadow-sm shadow-md:hover shadow-md:focus-visible" href="/notes">
+  <span class="flex items-center justify-between gap-sm">
+    <span class="fg-text-strong">Field notes</span>
+    <span class="px-xs py-3xs pill bg-line-subtle text-xs fg-text-muted">12 new</span>
+  </span>
+</a>
+```
+
+<Class2CSS classes={['r-lg', 'shadow-sm', 'shadow-md:hover', 'pill']} />
+
+</DocumentExample>
+
+เงาของพรีเซ็ตใช้ `light-dark()` สำหรับสี ดังนั้น `shadow-sm` จึงรักษารูปทรงเดิมและปรับตามชุดสีขององค์ประกอบ `pill` เป็นยูทิลิตี้คงที่ ไม่ใช่โทเค็นรัศมี เมื่อความกว้างและความสูงเท่ากันจะวาดเป็นวงกลม ทำมุมมนเฉพาะมุมด้วย `rtl-lg`, `rtr-lg`, `rbl-lg` และ `rbr-lg` ดู [รัศมี](/reference/tokens/radius) และ [เงา](/reference/tokens/shadow) สำหรับสเกลและการปรับแต่ง
+
+<ReferenceIllustration id="pill-aspect" />
+
+---
+
+## โหมดสว่างและโหมดมืด \{#native-color-scheme-and-manual-themes\}
+
+พรีเซ็ตกำหนด `color-scheme: light dark` ที่ root และบทบาทกับเงาของมันใช้ `light-dark()` ดังนั้นหน้าเว็บจึงปรับตามการตั้งค่าระบบโดยไม่ต้องเพิ่มคลาส หากต้องการเลือกโหมด ให้กำหนด `data-theme="light"` หรือ `data-theme="dark"` ที่ root พื้นที่ที่ซ้อนกัน หรือ shadow host:
+
+<DemoConfiguredExample name="nested-color-schemes" title="หนึ่งโทเค็น สองชุดสีเฉพาะจุด" source={`@theme {
+  --color-surface-notes: light-dark(#f4f4f5, #27272a);
+}
+
+@layer base {
+  [data-theme="light"] { color-scheme: light; }
+  [data-theme="dark"] { color-scheme: dark; }
+}`} html={'<section data-theme="dark" class="p-md r-lg bg-surface-notes fg-text-body wrap-anywhere"><h2 class="m(0) text-lg font-regular">Dark notes</h2><p class="mt-xs mb-md text-sm">This region chooses dark.</p><article data-theme="light" class="p-md r-md bg-surface-notes fg-text-body"><h3 class="m(0) text-md font-regular">A light region inside</h3><p class="mt-xs mb(0) text-sm">The same surface token follows this article’s light scheme.</p></article></section>'} caption="ทั้งสองพื้นที่ใช้ bg-surface-notes แอตทริบิวต์ data-theme ของพวกมันเลือกชุดสีที่ต่างกัน ดังนั้น light-dark() จึงให้พื้นผิวด้านนอกสีเข้มและด้านในสีสว่าง" />
+
+พรีเซ็ตส่งมอบตัวเลือก `data-theme` ทั้งสองนี้มาให้อยู่แล้ว CSS นี้แสดงซ้ำเพื่อสาธิตการเปิดใช้งาน สีที่กำหนดเองด้วย `light-dark()` ก็ปรับตัวในลักษณะเดียวกัน และการเปลี่ยนโหมดไม่ต้องคอมไพล์ใหม่ พื้นที่ที่ซ้อนกันจะสืบทอดโทเค็นของพาเรนต์เว้นแต่จะประกาศใหม่ ให้กำหนดตัวเลือกของธีมแบรนด์เอง เช่น `[data-brand="ocean"]` แล้วประกาศโทเค็นบทบาทใหม่ที่นั่น
+
+ส่วนต่อท้าย `@light` และ `@dark` เป็น media queries ของ `prefers-color-scheme` การกำหนด `data-theme` ด้วยตนเองจะเปลี่ยนโทเค็นแต่ไม่ได้เปิดใช้งานส่วนต่อท้ายเหล่านั้น เมื่อคลาสต้องตอบสนองต่อการเลือกด้วยตนเอง ให้ประกาศ selector mixin แล้วนำไปใช้:
+
+```css name=index.css
+@mixin --manual-dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) { @contents; }
+}
+```
+
+```html
+<!-- @MARK @apply(--manual-dark) -->
+<img class="(opacity:.85)@apply(--manual-dark)" src="/chart.png" alt="Weekly usage" />
+```
+
+มิกซ์อินนี้ยังตรงกันภายในพื้นที่สว่างที่ซ้อนอยู่ด้วย เพราะมันทดสอบแอตทริบิวต์แทนที่จะเป็นชุดสีที่ใช้งานจริง ควรเลือกใช้โทเค็นแบบปรับตัว ดู [ตัวแปรและโหมด](/reference/rules/modes) สำหรับขอบเขตและการแก้ไขค่า
+
+<ReferenceIllustration id="manual-wrapper-reach" />
+
+<GuideStudy id="local-color-scheme" />
+
+## ตรวจสอบบทบาทในบริบทจริง \{#check-the-roles-in-context\}
+
+ตรวจสอบเนื้อหาเดียวกันในทั้งสองชุดสี ตรวจสอบข้อความเด่นและข้อความรองเทียบกับพื้นผิวจริง ลิงก์ในสถานะปกติและสถานะโฟกัส รวมถึงขอบเขตที่ระบุตัวควบคุม โทเค็นสีให้ค่าสี แต่ไม่ได้สร้างความคมชัด การมองเห็นโฟกัส หรือความหมายของสถานะด้วยตัวมันเอง
+
+สำหรับรายการที่เลือกหรือสถานะ ให้จับคู่สีกับป้ายกำกับ ไอคอน หรือสัญญาณที่มองเห็นได้อื่นๆ ตรวจสอบพื้นที่ที่ซ้อนกันแยกต่างหาก: พื้นที่สว่างที่กำหนดเองภายในหน้ามืดยังคงต้องการคู่สีพื้นผิวและพื้นหน้าที่อ่านออกได้ด้วยตนเอง

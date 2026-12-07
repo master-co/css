@@ -1,0 +1,125 @@
+---
+{
+  "title": "ตั้งค่า Master CSS ใน Nuxt",
+  "description": "โหลด CSS entry ของโปรเจกต์ผ่าน Nuxt และตรวจสอบสไตล์แบบ static, การสร้างในเบราว์เซอร์ หรือการเรนเดอร์ผ่าน Nitro response",
+  "category": "การผสานรวม"
+}
+---
+
+import DocumentDisclosure from '@master/internal-site/components/DocumentDisclosure.astro'
+import InstallationPreview from '@master/internal-site/demo/DemoInstallation.astro'
+import StepSection from '@master/internal-site/components/StepSection.astro'
+import Step from '@master/internal-site/components/Step.astro'
+import StepL from '@master/internal-site/components/StepL.astro'
+import StepR from '@master/internal-site/components/StepR.astro'
+import IntegrationCover from '~/site/components/IntegrationCover.astro'
+import light from '~/site/assets/images/integrations/nuxtjs/cover-light.webp'
+import dark from '~/site/assets/images/integrations/nuxtjs/cover-dark.webp'
+
+<IntegrationCover images={{ light, dark }} alt="Master CSS × Nuxt" />
+
+ติดตั้งโมดูล Master CSS Nuxt และโหลด CSS entry ผ่านตัวเลือก `css` ของ Nuxt โมดูลนี้จะจัดการการส่งมอบ CSS โดยไม่เปลี่ยนโหมดการเรนเดอร์ HTML ของ Nuxt
+
+## การติดตั้ง \{#installation\}
+
+<StepSection>
+  <Step $row>
+    <StepL>
+      ### เพิ่ม Master CSS \{#add-master-css\}
+      ใน [โปรเจกต์ Nuxt](https://nuxt.com/docs/getting-started/installation) ที่มีอยู่แล้ว ให้รันตัวติดตั้งจากรูทของโปรเจกต์ โหมด static เป็นค่าเริ่มต้น: ระบบจะสแกนสตริงคลาสแบบสมบูรณ์และปล่อย CSS ปกติออกมา
+    </StepL>
+    <StepR>
+      ```bash
+      npm create @master/css@VERSION -- --framework nuxt --yes
+      ```
+    </StepR>
+  </Step>
+  <Step>
+    ### โหลด stylesheet ของโปรเจกต์ \{#load-the-project-stylesheet\}
+
+    คงการลงทะเบียนโมดูลไว้และโหลด CSS entry ที่ตัวติดตั้งสร้างขึ้นอย่างชัดเจน `~~/` ชี้ไปยังรูทของโปรเจกต์ รวมถึงในโปรเจกต์ Nuxt ที่ไดเรกทอรีแอปพลิเคชันคือ `app/`
+
+    ```ts name=nuxt.config.ts
+    export default defineNuxtConfig({
+      modules: [['@master/css-nuxt', { mode: 'static' }]],
+      css: ['~~/assets/css/master.css']
+    })
+    ```
+
+    ```css name=assets/css/master.css
+    @import '@master/css';
+    ```
+  </Step>
+  <Step>
+    ### เริ่มใช้งาน Master CSS \{#start-using-master-css\}
+    เริ่ม dev server และจัดสไตล์ component แรกของคุณ ตัวอย่างเหล่านี้ใช้ไดเรกทอรี `app/` ของ Nuxt 4
+  </Step>
+  <InstallationPreview>
+
+```vue name=app/app.vue
+<template>
+  <p id="master-check" class="w-fit m(0) p-md b-solid b(1) b-line-divider r-md text-sm font-regular bg-surface-raised fg-text-strong">
+    Hello World
+  </p>
+</template>
+```
+
+  </InstallationPreview>
+</StepSection>
+
+## ตรวจสอบการตั้งค่า \{#check-the-setup\}
+
+เปลี่ยน `p-md` เป็น `p-lg` ใน `app/app.vue` ขณะที่ dev server ทำงานอยู่: ระยะห่างภายในควรขยายจาก `1rem` เป็น `1.5rem` คืนค่าเดิม จากนั้น build และให้บริการแอป สำหรับ Node server preset เริ่มต้นของ Nuxt:
+
+```bash
+npm run build
+node .output/server/index.mjs
+```
+
+สำหรับ Nitro deployment preset อื่น ให้ใช้ขั้นตอนการให้บริการของ preset นั้น เมื่อเปิดใช้งาน Nuxt SSR ให้ปิด JavaScript แล้วโหลดหน้าใหม่: ย่อหน้าควรยังคงระยะห่างภายใน มุมโค้ง และพื้นผิวที่ยกขึ้นไว้ได้ คำว่า static อธิบายการสร้าง CSS ไม่ได้เปลี่ยนหน้า Nuxt แบบ client-only ให้เป็นหน้าที่เรนเดอร์จากเซิร์ฟเวอร์
+
+หากหน้าเว็บไม่มีสไตล์ ให้ยืนยันว่าตัวเลือก `css` โหลด root stylesheet จากนั้นตรวจสอบว่าโมดูลถูกลงทะเบียนเพียงครั้งเดียว ตรวจสอบ CSS ที่โหลดมาเพื่อหา `.p-md` การ build สำเร็จเพียงอย่างเดียวไม่ได้ยืนยันว่า entry ไปถึงหน้าเว็บแล้ว
+
+ชอบ Master CSS ไหม? [ติดดาวบน GitHub](https://github.com/master-co/css) เพื่อช่วยให้นักพัฒนาคนอื่นค้นพบ
+
+---
+
+## เลือกโหมดการเรนเดอร์อื่น \{#rendering-modes\}
+โหมด static เป็นค่าเริ่มต้น ตัวเลือกของตัวติดตั้งจะตั้งค่า `mode` ของโมดูล ให้คง CSS entry ไว้เมื่อเปลี่ยนโหมด:
+
+| โหมด | ตัวเลือกตัวติดตั้ง | การส่งมอบ |
+| --- | --- | --- |
+| Static | ไม่มี | Stylesheet ที่สร้างจากการสแกนต้นทาง |
+| Prerender | `--mode prerender` | CSS ใน Nitro HTML response ที่มี string body โดยไม่มีรันไทม์ฝั่งเบราว์เซอร์ |
+| Runtime | `--mode runtime` | รันไทม์ฝั่งเบราว์เซอร์ โดยไม่มี CSS หน้าแรกจากฝั่งเซิร์ฟเวอร์ |
+| Progressive | `--mode progressive` | CSS สำหรับ response แรกจาก Nitro พร้อมการส่งต่อให้รันไทม์ |
+
+<DocumentDisclosure title="สร้างคลาสใหม่ในเบราว์เซอร์">
+
+```bash
+npm create @master/css@VERSION -- --framework nuxt --mode runtime --yes
+```
+
+ตัวติดตั้งจะลงทะเบียน `['@master/css-nuxt', { mode: 'runtime' }]` เมื่อเปิดใช้งาน SSR, Nuxt ยังคงเรนเดอร์ HTML บนเซิร์ฟเวอร์ ในขณะที่รันไทม์จะส่งมอบกฎคลาสที่สร้างขึ้นในเบราว์เซอร์ หลังจาก build และให้บริการเอาต์พุต Nitro แล้ว ให้รันคำสั่งนี้ในคอนโซลของเบราว์เซอร์:
+
+```js
+document.querySelector('#master-check').classList.add('underline')
+```
+
+ย่อหน้าควรมีเส้นใต้เพิ่มขึ้นโดยไม่ต้อง build ใหม่ หากไม่เป็นเช่นนั้น ให้ตรวจสอบคำขอ runtime program และข้อมูลวินิจฉัยในคอนโซล
+
+</DocumentDisclosure>
+
+<DocumentDisclosure title="รวมสไตล์ที่เรนเดอร์จากเซิร์ฟเวอร์">
+
+```bash
+npm create @master/css@VERSION -- --framework nuxt --mode progressive --yes
+```
+
+โหมด progressive จะเพิ่ม CSS สำหรับ response แรกลงใน Nitro HTML response ที่มี string body ส่วน streaming body จะไม่ถูกแปลง ตรวจสอบสไตล์เริ่มต้นโดยปิดการใช้งาน JavaScript จากนั้นทดสอบคลาสที่เพิ่มทีหลังซึ่งไม่มีอยู่ใน page manifest เหมือนด้านบน
+
+นอกจากนี้ให้ทดสอบ deployment artifact ที่คัดลอกไปในไดเรกทอรีเป้าหมายด้วย: การ build ในที่เดิมไม่ได้ยืนยันว่าเส้นทาง manifest และ program ทั้งหมดสามารถย้ายที่ได้ หากเซิร์ฟเวอร์ที่คัดลอกไปรายงานเส้นทาง `ENOENT` ภายใต้ `node_modules/.master-css/manifest/` ของโปรเจกต์เดิม แสดงว่ายังพึ่งพา manifest บนเครื่อง build และยังไม่พร้อมสำหรับการ deploy แบบอิสระ ให้ใช้โหมด static หรือ runtime เมื่อโหมดใดโหมดหนึ่งตอบโจทย์การส่งมอบของแอปพลิเคชัน และตรวจสอบเอาต์พุตที่เลือกหลังจากย้ายตำแหน่งด้วย
+
+ใช้ `--mode prerender` ในคำสั่งเดียวกันเพื่อส่งมอบ CSS ที่เรนเดอร์โดย Nitro โดยไม่มีรันไทม์ฝั่งเบราว์เซอร์ของ Master CSS ตรวจสอบหา `style#master-css` ในซอร์สของ response และทดสอบเอาต์พุตที่ deploy ตามที่อธิบายไว้ข้างต้น
+
+</DocumentDisclosure>

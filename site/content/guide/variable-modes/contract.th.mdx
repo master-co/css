@@ -1,0 +1,155 @@
+import ConfiguredExample from '@master/internal-site/css/ConfiguredExample.astro'
+import ReferenceIllustration from '~/site/reference/ReferenceIllustration.astro'
+
+<a id="overview"></a>
+
+โทเค็นธีมมีสองบทบาท: ชื่อของมันช่วยให้ตระกูลยูทิลิตีที่ลงทะเบียนไว้เข้าถึงค่าได้ และคัสตอมพร็อพเพอร์ตี้ที่ส่งออกก็ทำงานร่วมกับ CSS เนทีฟได้ Master CSS จะแก้ไขคลาสและเก็บตัวแปรที่เกี่ยวข้องไว้ จากนั้นเบราว์เซอร์จะคำนวณค่าของคัสตอมพร็อพเพอร์ตี้ผ่าน cascade และการสืบทอด
+
+หน้านี้อธิบายการค้นหาโทเค็น การส่งออกตัวแปรที่เกี่ยวข้อง การแทนที่ค่า และการเปิดใช้งานโหมด ดู [Theme](/guide/theme) เพื่อเรียนรู้ว่าเมื่อใดควรใช้โทเค็นร่วมกันและวิธีสร้างธีมของโปรเจกต์ ส่วน [ดัชนีโทเค็น](/reference#tokens) แสดงรายการค่าพรีเซ็ต
+
+## การลงทะเบียนและการค้นหา \{#namespace-resolution\}
+
+ประกาศโทเค็นในบล็อก `@theme` ระดับบนสุด คัสตอมพร็อพเพอร์ตี้เนทีฟที่ประกาศนอก `@theme` สามารถใช้ใน CSS ได้ แต่ไม่ได้ลงทะเบียนคลาสที่อิงโทเค็นโดยอัตโนมัติ ส่วนตัวเลือกและ query แบบเนทีฟให้เขียนไว้นอกบล็อก ดู [`@theme`](/reference/directives/theme#theme) สำหรับไวยากรณ์ในสไตล์ชีต
+
+<a id="contextual-token-lookup"></a>
+
+ตระกูลของโทเค็นจะเป็นตัวกำหนดว่าต้องค้นหาในเนมสเปซใด ส่วนคีย์คือส่วนที่เหลือของชื่อโทเค็น โดยยังคงขีดกลาง (`-`) ภายในคีย์ไว้
+
+| โทเค็น | คลาส | การประกาศที่สร้างขึ้น |
+| --- | --- | --- |
+| `--spacing-card` | `p-card` | `padding: var(--spacing-card)` |
+| `--radius-card` | `r-card` | `border-radius: var(--radius-card)` |
+| `--color-brand` | `bg-brand` | `background-color: var(--color-brand)` |
+| `--color-text-action` | `fg-text-action` | `color: var(--color-text-action)` |
+| `--color-line-divider` | `b-line-divider` | `border-color: var(--color-line-divider)` |
+
+`text-action` และ `line-divider` เป็นคีย์ในเนมสเปซ `color` โดย `outline-line-divider` สามารถใช้ `--color-line-divider` ได้ แต่ `outline-divider` จะไม่แทรก `line-` ให้โดยอัตโนมัติ คีย์เดียวกันในสองเนมสเปซสามารถให้ค่าต่างกันได้ เช่น `p-card` และ `r-card` จะถูกแก้ไขค่าแยกกัน
+
+<ConfiguredExample source={'@theme {\n  --spacing-card: 1.5rem;\n  --radius-card: .5rem;\n  --color-brand: #1d4ed8;\n  --color-text-action: var(--color-brand);\n  --color-line-divider: rgb(0 0 0 / 12%);\n}'} html={'<article class="p-card r-card b(1) b-solid b-line-divider">\n  <a class="fg-text-action" href="/settings">Settings</a>\n</article>'} />
+
+<a id="default-namespace-sources"></a>
+
+[ดัชนีตระกูลคลาส](/reference/tokens/families) เป็นผู้กำหนดการจับคู่คำนำหน้ากับเนมสเปซทั้งหมด ชื่อพร็อพเพอร์ตี้ CSS แบบเต็มไม่ได้สร้างตระกูลโทเค็นโดยอัตโนมัติ ให้ลงทะเบียนรูปแบบคัสตอมด้วย [`@utility`](/reference/directives/definitions#utilities) เมื่อโปรเจกต์ต้องการการจับคู่ใหม่ ชื่อแบบคงที่อย่าง `w-full` จะยังคงนิยามคงที่ของตัวเองไว้ แม้จะมีโทเค็นชื่อเดียวกันอยู่ก็ตาม ดู [การแก้ไขคลาส](/reference/rules/declarations)
+
+<ReferenceIllustration id="registration-boundary" />
+
+## การส่งออกตัวแปรที่เกี่ยวข้อง \{#variable-lifecycle\}
+
+โดยปกติการประกาศที่สร้างขึ้นจะยังคงการอ้างอิง `var()` ไว้ โทเค็นที่ถูกจัดการและมีการใช้งานจะถูกส่งออกภายใต้ `:root, :host` ในเลเยอร์ `theme` พร้อมกับตัวแปรที่ถูกจัดการซึ่งเชื่อมโยงถึงกัน
+
+<a id="custom-spacing-example"></a>
+
+<ConfiguredExample source={'@theme { --spacing-card: 1.5rem; }'} classes={['p-card']} />
+
+เมื่อโทเค็นถูกใช้งาน การประกาศที่ซ้ำกันจะยังคงเรียงตามลำดับในซอร์ส และตัวแปรที่ค่านั้นอ้างอิงถึงก็ยังคงถูกเก็บไว้ การอ้างอิงในสไตล์ชีตเนทีฟสามารถรักษาโทเค็นที่ถูกจัดการไว้ได้ ส่วนการประกาศคัสตอมพร็อพเพอร์ตี้เนทีฟและการเขียนทับแบบจำกัดสโคปจะยังคงอยู่ในสไตล์ชีตเจ้าของไฟล์และปฏิบัติตามนโยบายการเก็บรักษาของไฟล์นั้น
+
+Master CSS ไม่ได้เลือกค่าเฉพาะสำหรับโหมดสว่าง โหมดมืด หรือขนาดหน้าจอในขณะที่สร้างคลาส การตรวจสอบสามารถรายงานการประกาศที่เขียนไว้และตัวแปรที่เกี่ยวข้องได้ แต่ไม่สามารถระบุค่าที่คำนวณได้จริงโดยไม่มีองค์ประกอบ บรรพบุรุษของมัน และสภาพแวดล้อมของเบราว์เซอร์
+
+<ReferenceIllustration id="token-dependency-chain" />
+
+### ชื่อที่ไม่รู้จักและค่าที่ไม่ถูกต้อง \{#missing-names-and-invalid-values\}
+
+คีย์โทเค็นที่ไม่รู้จักไม่สามารถสร้างคลาสตระกูลโทเค็นที่ตรงกันได้ ซึ่งต่างจากคลาสที่ถูกต้องแต่ `var()` ที่ส่งออกมานั้นไปแก้ค่าในเบราว์เซอร์แล้วได้ค่าที่ไม่ถูกต้อง การสืบทอด วงจรอ้างอิง ค่าสำรอง และความถูกต้องของค่าพร็อพเพอร์ตี้เป็นไปตาม [กฎคัสตอมพร็อพเพอร์ตี้เนทีฟ](https://www.w3.org/TR/css-variables-1/) การเก็บการประกาศไว้ไม่ได้รับประกันว่าค่าที่คำนวณได้ในท้ายที่สุดจะถูกต้อง
+
+## การสืบทอดและชื่อแทนแบบจำกัดสโคป \{#mode-buckets\}
+
+ประกาศการเขียนทับเฉพาะจุดด้วยตัวเลือกเนทีฟ เพื่อให้คลาสเดียวกันรับค่าต่างกันในแต่ละสโคปได้:
+
+```css
+@theme { --color-panel: white; }
+[data-theme="ocean"] { --color-panel: #082f49; }
+```
+
+```html
+<section data-theme="ocean">
+  <div class="bg-panel">Ocean panel</div>
+</section>
+```
+
+### ค่าที่คำนวณสืบเนื่อง \{#derived-mode-aware-values\}
+
+ชื่อแทนอย่าง `--color-link: var(--color-brand)` จะถูกแก้ไขค่าบนองค์ประกอบที่ประกาศชื่อแทนนั้น ก่อนที่ค่าที่คำนวณได้จะถูกสืบทอดลงไป การเขียนทับเฉพาะ `--color-brand` ในองค์ประกอบลูกจะไม่ผูกชื่อแทนที่สืบทอดมาใหม่ ให้ประกาศชื่อแทนซ้ำในสโคปขององค์ประกอบลูกเมื่อต้องการให้คำนวณจากแบรนด์เฉพาะจุด
+
+กฎสโคปเดียวกันนี้ใช้กับนิพจน์ที่คำนวณสืบเนื่องอย่าง `color-mix()` ด้วย:
+
+```css
+@theme {
+  --color-brand: #1d4ed8;
+  --color-link: var(--color-brand);
+  --color-link-hover: color-mix(in oklab, var(--color-brand), black 15%);
+}
+[data-theme="plum"] {
+  --color-brand: #86198f;
+  --color-link: var(--color-brand);
+  --color-link-hover: color-mix(in oklab, var(--color-brand), black 15%);
+}
+```
+
+ฟังก์ชันเหล่านี้ยังคงเป็นนิพจน์ CSS Master CSS ไม่ได้คำนวณสีแยกไว้ให้ทุกสโคปที่เขียนขึ้น ดู [ตัวอย่างชื่อแทนแบบโต้ตอบ](/guide/theme#alias-and-override-tokens) เพื่อเปรียบเทียบผลลัพธ์แบบสืบทอดกับแบบผูกค่าใหม่เคียงข้างกัน
+
+## การแทนที่แบบ inline และการส่งออกแบบ static \{#inline-and-static-variables\}
+
+`inline` เปลี่ยนสิ่งที่การประกาศที่สร้างขึ้นอ้างอิง ส่วน `static` เปลี่ยนว่าการประกาศคัสตอมพร็อพเพอร์ตี้ของโทเค็นต้องมีผู้ใช้งานที่ตรวจพบหรือไม่ พฤติกรรมทั้งสองนี้เป็นอิสระต่อกัน
+
+| นิยาม | การประกาศคลาสที่สร้างขึ้น | การส่งออกคัสตอมพร็อพเพอร์ตี้ |
+| --- | --- | --- |
+| `@theme` | คงการอ้างอิงโทเค็นไว้ | เก็บไว้เมื่อมีการใช้งาน |
+| `@theme inline` | แทนที่ค่าโทเค็นลงไปหนึ่งครั้ง | คลาสที่ถูกแทนที่ไม่ได้บังคับให้ต้องมีการประกาศโทเค็นนั้น |
+| `@theme static` | คงการอ้างอิงโทเค็นไว้ | เก็บไว้แม้ไม่มีผู้ใช้งานที่ตรวจพบ |
+| `@theme static inline` | แทนที่ค่าโทเค็นลงไปหนึ่งครั้ง | เก็บไว้แม้ไม่มีผู้ใช้งานที่ตรวจพบ |
+
+การแทนที่แบบ inline จะลดการอ้างอิงทางอ้อมลงหนึ่งชั้น การอ้างอิงภายในค่าที่ถูกแทนที่ยังคงถูกแก้ไขในเบราว์เซอร์; `inline` ไม่ได้แทนที่ค่าเหล่านั้นซ้ำแบบวนจนเป็นค่าคงที่ มีผลกับการประกาศที่สร้างโดย Master รวมถึงการขยาย `@apply` ส่วน CSS เนทีฟที่เขียนด้วยมือจะยังคงการอ้างอิง `var()` เดิมไว้
+
+### จุดที่ตัวแปรที่เหลือถูกแก้ไขค่า \{#where-the-remaining-variable-resolves\}
+
+การตั้งค่าทั้งสองด้านล่างกำหนด `--color-brand: var(--app-brand)` และใช้ `bg-brand` โดยมีเพียงตัวปรับแต่ง `inline` ที่ต่างกัน ในทั้งสองกรณี root ของเอกสารเป็นสีน้ำเงิน และ section ที่ซ้อนอยู่เขียนทับ `--app-brand` เป็นสี plum
+
+<ReferenceIllustration id="inline-resolution" />
+
+เมื่อใช้ `@theme` ปกติ การประกาศที่สร้างขึ้นจะอ่าน `--color-brand` ซึ่ง `var(--app-brand)` ของโทเค็นนั้นถูกแก้ไขค่าที่ root แล้ว องค์ประกอบที่ซ้อนอยู่จึงสืบทอดค่าสีน้ำเงินที่ได้มานั้น
+
+<ConfiguredExample source={'@theme { --color-brand: var(--app-brand); }\n:root { --app-brand: #1d4ed8; }\n[data-theme="plum"] { --app-brand: #86198f; }'} html={'<section data-theme="plum">\n  <div class="bg-brand">Inherited blue</div>\n</section>'} />
+
+เมื่อใช้ `@theme inline` การประกาศที่สร้างขึ้นจะอ่าน `--app-brand` โดยตรงบนองค์ประกอบที่กำหนดสไตล์ จึงได้รับค่าสี plum จาก section ของมัน
+
+<ConfiguredExample source={'@theme inline { --color-brand: var(--app-brand); }\n:root { --app-brand: #1d4ed8; }\n[data-theme="plum"] { --app-brand: #86198f; }'} html={'<section data-theme="plum">\n  <div class="bg-brand">Local plum</div>\n</section>'} />
+
+ใช้ `static` แยกต่างหากเมื่อผู้ใช้งานภายนอกต้องการโทเค็นที่การสแกนมองไม่เห็น ดู [ตัวปรับแต่งของ theme](/reference/directives/theme#theme-static) สำหรับรูปแบบที่รองรับและขอบเขตของนิยาม
+
+## การเปิดใช้งานโหมด \{#mode-triggers\}
+
+โหมดคือสโคปหรือเงื่อนไข CSS ที่เขียนขึ้น ไม่ใช่เนมสเปซโทเค็นชุดที่สอง การเปลี่ยนค่าโทเค็นกับการจำกัดให้กฎทำงานเฉพาะโหมดเป็นการดำเนินการคนละส่วนกัน
+
+| กลไก | สิ่งที่เปลี่ยน | สิ่งที่เปิดใช้งาน |
+| --- | --- | --- |
+| การเขียนทับคัสตอมพร็อพเพอร์ตี้เนทีฟ | ค่าที่สืบทอดในสโคปนั้น | ตัวเลือกหรือ query เนทีฟที่เขียนไว้ |
+| โทเค็น `light-dark()` | ค่าสีที่ถูกเลือก | `color-scheme` ที่ใช้งานอยู่ขององค์ประกอบ |
+| คำต่อท้าย `@dark` หรือ `@light` ของพรีเซ็ต | กฎสามารถทำงานได้หรือไม่ | media query `prefers-color-scheme` ของระบบ |
+| มิกซ์อินตัวเลือกผ่าน `@apply(--name)` | ตำแหน่งที่กฎที่สร้างขึ้นจับคู่ | ตัวเลือกที่เขียนไว้ในมิกซ์อินอย่างตรงตัว |
+
+### สโคปแบบกำหนดเองและตัวห่อหุ้มกฎ \{#manual-scopes-and-rule-wrappers\}
+
+คลาสโทเค็นอย่าง `bg-surface` จะเปลี่ยนตามตัวแปรที่มันสืบทอดมา หากต้องการให้การประกาศอีกแบบทำงานเฉพาะในสโคป ocean ให้เขียนสโคปนั้นอย่างชัดเจนในมิกซ์อิน `&` แทนตัวเลือกที่สร้างขึ้น ส่วนกิ่งของลูกหลานด้านล่างถูกเขียนขึ้นอย่างตั้งใจ ไม่ได้ถูกแทรกโดย Master CSS
+
+<ConfiguredExample source={'@theme { --color-surface: white; }\n[data-theme="ocean"] { --color-surface: #082f49; }\n@mixin --ocean {\n  &:where([data-theme="ocean"], [data-theme="ocean"] *) { @contents; }\n}'} html={'<section data-theme="ocean">\n  <div class="bg-surface p(16)@apply(--ocean)">Ocean panel</div>\n</section>'} />
+
+การเขียนทับโทเค็นเปลี่ยนค่าพื้นหลัง ส่วนมิกซ์อินเปลี่ยนตำแหน่งที่ padding มีผล กลไกทั้งสองไม่ได้เป็นตัวกำหนดซึ่งกันและกัน ดูอาร์กิวเมนต์และการวางตำแหน่งของตัวห่อหุ้มได้ที่ [Utilities และ mixins](/reference/directives/definitions#reusing-a-matched-value)
+
+### ค่ากำหนดของระบบและชุดสีแบบกำหนดเอง \{#system-preference-and-manual-color-schemes\}
+
+พรีเซ็ตฉบับเต็มให้กฎ `color-scheme` เนทีฟมาด้วย: root อนุญาตทั้ง `light dark` ส่วน `data-theme="light"` หรือ `data-theme="dark"` จะล็อกชุดสีบนพื้นที่นั้น โทเค็นสามารถใช้ `light-dark(white, #111827)` เพื่อปรับตามชุดสีดังกล่าว เบราว์เซอร์จะเลือกค่าให้โดยไม่ต้องใช้คลาสชุดที่สอง ดู [`light-dark()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark) สำหรับพฤติกรรมเนทีฟ
+
+คำต่อท้าย `@dark` และ `@light` ของพรีเซ็ตยังคงเป็น media query ของระบบ แม้จะอยู่ภายในพื้นที่ที่กำหนดธีมด้วยตนเอง การเปลี่ยน `data-theme` จะไม่เปิดใช้งานคำต่อท้ายเหล่านี้ [Color](/guide/colors#native-color-scheme-and-manual-themes) แสดงตัวอย่างการเปิดใช้งานด้วยตนเองและพื้นที่ซ้อนกัน
+
+### การซ้อนทับเฉพาะจุดและ Shadow DOM \{#local-overlap-and-shadow-dom\}
+
+สโคปที่ซ้อนทับกันเป็นไปตาม cascade ปกติ รวมถึงลำดับเลเยอร์และความจำเพาะ ค่าเฉพาะจุดไม่ได้มีน้ำหนักมากกว่าโดยอัตโนมัติเพียงเพราะตัวเลือกของมันระบุถึงธีม ดู [Cascade layers](/reference/rules/layers)
+
+การประกาศธีมเริ่มต้นรวม `:host` ไว้ด้วย ให้เขียนการเขียนทับเฉพาะจุดสำหรับ host อย่างชัดเจนและโหลดสไตล์ชีตที่จำเป็นใน shadow tree:
+
+```css
+@theme { --color-panel: white; }
+:host([data-theme="dark"]) { --color-panel: #111827; }
+```
+
+โทเค็นไม่ได้มาแทนที่การส่งออกทรัพยากร keyframe เนทีฟและการเก็บตัวแปรที่เกี่ยวข้องถูกครอบคลุมใน [สัญญาของ keyframe](/reference/directives/pruning#native-keyframes) และการเก็บรักษาสไตล์ชีตใน [การตัดแต่ง CSS เนทีฟ](/reference/directives/pruning)

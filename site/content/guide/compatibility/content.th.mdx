@@ -1,0 +1,134 @@
+---
+{
+  "title": "ความเข้ากันได้",
+  "description": "ใช้ฟีเจอร์ CSS ใหม่โดยยังคงมี fallback ที่ใช้งานได้ ตรวจสอบพฤติกรรมของเบราว์เซอร์ และจัดวางสไตล์จากภายนอกลงใน cascade",
+  "category": "เริ่มต้นใช้งาน",
+  "figures": {
+    "CompatibilityIllustration": {
+      "title": "การปรับปรุงเพิ่มเติมเปลี่ยนขนาดแต่ยังคงเข้าถึงบันทึกได้",
+      "alt": "Feature query แตกแขนงเป็น textarea สองช่องที่มีบันทึกหกบรรทัดเหมือนกัน ช่อง fallback จะสั้นกว่าและเลื่อนได้ ส่วนช่องที่รองรับจะขยายเพื่อแสดงครบทั้งหกบรรทัด",
+      "caption": "บันทึก ความกว้าง และขีดจำกัดเหมือนกัน หากไม่มีการปรับปรุงเพิ่มเติมจะใช้การเลื่อน และหากมี ช่องจะขยายแล้วจึงเลื่อนเมื่อถึงความสูงสูงสุด",
+      "description": [
+        {
+          "title": "ค่าพื้นฐานร่วมกัน",
+          "text": "textarea ทั้งสองช่องมีหกบรรทัดเดียวกัน พร้อมความกว้าง ระยะห่างภายใน และขีดจำกัดความสูงเท่ากัน ตัวควบคุมยังคงแก้ไข ปรับขนาดแนวตั้ง และเลื่อนได้"
+        },
+        {
+          "title": "Query ไม่ตรงกัน",
+          "text": "ช่องใช้ขนาดเริ่มต้นตามปกติ บางบรรทัดอยู่ใต้พื้นที่ที่มองเห็นแต่ยังอ่านได้ด้วยการเลื่อน"
+        },
+        {
+          "title": "Query ตรงกัน",
+          "text": "การประกาศ field-sizing: content ทำให้ช่องขยายตามบันทึก การขยายจะหยุดที่ความสูงสูงสุดและบันทึกที่ยาวกว่าจะเลื่อนได้"
+        }
+      ]
+    },
+    "GuideStudy:fallback-addition": {
+      "title": "การปรับปรุงเพิ่มเติมที่เริ่มจาก fallback ที่ใช้งานได้",
+      "alt": "ทั้งสองแขนงเริ่มจากค่าพื้นฐานเดียวกัน เบราว์เซอร์ที่ไม่รองรับจะคงค่าเดิมไว้ ส่วนเบราว์เซอร์ที่รองรับจะเพิ่มการปรับปรุงแบบมีเงื่อนไข",
+      "caption": "@supports ควบคุมการปรับปรุงเพิ่มเติม ส่วน fallback ยังคงเป็นการประกาศปกติที่อยู่นอกเงื่อนไข"
+    }
+  }
+}
+---
+
+import GuideStudy from '~/site/content/guide/components/GuideStudy.astro'
+import DemoConfiguredExample from '@master/internal-site/demo/DemoConfiguredExample.astro'
+import DemoFeatureSupport from '@master/internal-site/demo/DemoFeatureSupport.svelte'
+import CompatibilityIllustration from './components/CompatibilityIllustration.astro'
+
+Master CSS ทำหน้าที่สร้าง CSS ส่วนเบราว์เซอร์จะเป็นผู้ตัดสินใจว่าสามารถใช้ property, value และ selector ใดได้บ้าง สร้างค่าพื้นฐานที่ใช้งานได้ เพิ่มฟีเจอร์ใหม่ในจุดที่ช่วยปรับปรุงให้ดีขึ้น และตรวจสอบว่าสไตล์ที่มีอยู่เข้าร่วมใน cascade อย่างไร
+
+ตัวอย่างเหล่านี้ถือว่าคุณได้ติดตั้ง [Installation](/guide/installation) เสร็จสมบูรณ์แล้ว และแอปของคุณโหลด `@import '@master/css';` แล้ว
+
+## ตรวจสอบค่าพื้นฐานของเบราว์เซอร์ \{#overview\}
+
+Preset เริ่มต้นใช้ cascade layers, สี OKLCH และ `light-dark()` สำหรับค่าที่ปรับตามโหมด การมี fallback สำหรับการปรับปรุงเพิ่มเติมไม่ได้ลบข้อกำหนดพื้นฐานเหล่านั้นออกไป ตรวจสอบ [browser baseline and vendor prefixes](/reference/rules/declarations#vendor-prefixes) เทียบกับเบราว์เซอร์ที่คุณต้องรองรับ
+
+คลาสที่ระบบรู้จักไม่ได้รับประกันความเข้ากันได้ของเบราว์เซอร์ Master จะสร้าง prefix เพื่อความเข้ากันได้สำหรับบาง property เท่านั้น ไม่ได้ทำ polyfill ให้กับทุกฟีเจอร์ใหม่ ในทำนองเดียวกัน ผลลัพธ์จากเครื่องมือที่ระบุว่า `unknown` หมายความว่าการตรวจสอบนั้นยังไม่ได้ยืนยัน CSS ดังกล่าว ไม่ได้พิสูจน์ว่าไม่ถูกต้องหรือปลอดภัยที่จะนำไปใช้จริง
+
+## เพิ่มฟีเจอร์โดยไม่เสีย fallback \{#new-css-features\}
+
+### Native declarations \{#native-declarations\}
+
+ช่องบันทึกควรยังคงแก้ไขได้แม้ในขณะที่การปรับขนาดอัตโนมัติไม่พร้อมใช้งาน กำหนดขนาด textarea ปกติและอนุญาตให้ปรับขนาดแนวตั้งได้ จากนั้นเพิ่ม [`field-sizing: content`](https://drafts.csswg.org/css-forms/#field-sizing) เป็นการปรับปรุงเพิ่มเติม Property แบบ native สามารถปรับขนาดตัวควบคุมตามเนื้อหาได้ โดยความสูงต่ำสุดและสูงสุดจะช่วยควบคุมให้อยู่ในช่วงที่เหมาะสม
+
+<DemoFeatureSupport client:idle={{ timeout: 500 }} condition="field-sizing: content" />
+
+<DemoConfiguredExample name="compatibility-field" title="ช่องบันทึกที่มี fallback" source="" caption="ลองเพิ่มหรือลบบรรทัด เบราว์เซอร์ที่รองรับจะขยายช่องได้สูงสุด 12rem มิฉะนั้นจะคงขนาดเริ่มต้นไว้ คุณสามารถเลื่อนและปรับขนาดได้ทั้งสองกรณี" html={`<div class="w-full (max-width:28rem) mx-auto">
+  <label for="project-note" class="block mb-xs text-sm fg-text-strong">Project notes</label>
+  <textarea id="project-note" name="note" rows="3" class="block w-full p-sm r-md b(1) b-solid b-line-divider bg-surface-inset text-sm fg-text-strong (resize:vertical) (min-height:6rem) (max-height:12rem) outline(2):focus-visible outline-solid:focus-visible outline-offset(3) (field-sizing:content)@supports(field-sizing:content)">Plan the next release.
+Review the draft.
+Check the examples.
+Test with a keyboard.
+Verify the small screen.
+Publish when ready.</textarea>
+</div>`} />
+
+`(field-sizing:content)` ทำหน้าที่กำหนด native declaration โดยส่วนต่อท้าย `@supports(field-sizing:content)` จะวางการประกาศนั้นไว้ภายใน [CSS feature query](https://www.w3.org/TR/css-conditional-3/#at-supports) หาก query ไม่ตรงกัน สไตล์พื้นฐานและพฤติกรรมปกติของ textarea จะยังคงอยู่
+
+<CompatibilityIllustration />
+
+ตัวอย่างแสดงผลจะตรวจสอบการรองรับ syntax ในเบราว์เซอร์ปัจจุบันของคุณ คุณควรทดสอบพฤติกรรมการแก้ไขจริงในเบราว์เซอร์เป้าหมายด้วย หากต้องการตรวจสอบ fallback ในเบราว์เซอร์ที่รองรับ ให้ลองลบคลาสแบบมีเงื่อนไขออกชั่วคราว: ช่องควรหยุดขยายอัตโนมัติในขณะที่ยังคงเข้าถึงข้อความทั้งหมดได้ด้วยการเลื่อน วิธีนี้ช่วยแยกทดสอบเฉพาะการปรับปรุงเพิ่มเติม แต่ไม่ได้จำลองเบราว์เซอร์รุ่นเก่า
+
+ใช้ **Generated CSS** เพื่อตรวจสอบเงื่อนไขที่ถูกสร้างขึ้น [Conditions](/reference/rules/conditions#supportsfeature) อธิบาย syntax ของคลาส ส่วน native CSS สามารถเขียน feature query ที่ซับซ้อนกว่านี้ได้
+
+<GuideStudy id="fallback-addition" />
+
+### Selector ใหม่ \{#new-selectors\}
+
+แนวทางเดียวกันนี้ใช้ได้กับการปรับปรุงเพิ่มเติมที่ใช้ selector ในตัวอย่างนี้ [`:has(:checked)`](https://www.w3.org/TR/selectors-4/#relational) จะทำให้ label มีเส้นขอบสีน้ำเงินเมื่อ checkbox ถูกเลือก แต่ checkbox แบบ native ก็ยังคงบันทึกตัวเลือกได้ตามปกติหากไม่รองรับ selector นั้น:
+
+<DemoConfiguredExample name="compatibility-selector" title="สถานะถูกเลือกพร้อมการเน้นเสริม" source="" caption="เลือกที่ checkbox เบราว์เซอร์ที่รองรับจะเปลี่ยนสีขอบของ label ด้วย ส่วนเครื่องหมายถูกยังคงเป็นตัวบ่งชี้หลักของการเลือก" html={`<label class="flex items-center gap-sm w-fit mx-auto p-sm r-md b(1) b-solid b-line-divider bg-surface-raised text-sm fg-text-strong b-blue-60:has(:checked)">
+  <input type="checkbox" name="updates" class="m(0) shrink(0) (accent-color:currentColor)">
+  <span>Send me release notes</span>
+</label>`} />
+
+แยกสไตล์พื้นฐานให้เป็นอิสระจาก selector ใหม่ อย่าทำให้ตัวควบคุมหรือเนื้อหาหลักต้องพึ่งพาการปรับปรุงเพิ่มเติม สำหรับการเขียนและการประกอบ selector ดูเพิ่มเติมที่ [Selectors](/reference/rules/selectors)
+
+### หยุดการลากรูปภาพแบบ native \{#native-image-drag\}
+
+ลองลากรูปภาพเดี่ยวๆ จากตรงกลางด้วยเมาส์ ปกติเบราว์เซอร์จะเริ่มลากรูปภาพนั้น ให้เพิ่มแอตทริบิวต์ HTML `draggable="false"` ให้กับรูปภาพเพื่อปิดพฤติกรรมดังกล่าว แอตทริบิวต์นี้ต้องรับค่า การใส่เพียง `draggable` เปล่าๆ ไม่ได้สื่อถึงค่า false
+
+รูปภาพที่มีลิงก์ครอบอยู่จะมีแหล่งที่มาของการลากได้สองทาง การปิดการลากที่รูปภาพยังคงปล่อยให้ลิงก์ที่ครอบอยู่เริ่มการลาก URL ได้ ในตัวอย่างนี้ทั้งสององค์ประกอบปิดการใช้งานไว้ ดังนั้นการลากบนรูปภาพจะไม่เริ่มการลากใดๆ และการคลิกจะยังคงเปิดลิงก์ตามปกติ
+
+```html
+<a href="/guide" draggable="false">
+  <img src="/favicon.svg" alt="Master CSS guide" width="48" height="48" draggable="false">
+</a>
+```
+
+CSS `cursor: grab` ใช้สำหรับเปลี่ยนรูปร่างของเคอร์เซอร์ ให้ใช้เมื่อมีการกระทำการลากจริงอยู่เท่านั้น สำหรับพฤติกรรมการลากรูปภาพหรือลิงก์ในตัวของเบราว์เซอร์ ให้ตั้งค่าที่ [HTML draggable attribute](https://html.spec.whatwg.org/multipage/dnd.html#the-draggable-attribute)
+
+เมื่อปัดขึ้นโดยเริ่มจากบนรูปภาพในหน้าที่เลื่อนได้ ด้วยค่าเริ่มต้น [`touch-action: auto`](https://www.w3.org/TR/pointerevents3/#the-touch-action-css-property) เบราว์เซอร์ยังคงสามารถเลื่อนหน้าและจัดการท่าทางซูมได้ตามปกติเมื่อตั้งค่า `draggable="false"`
+
+## จัดวาง CSS จากภายนอกลงใน cascade \{#third-party-styles\}
+
+เมื่อต้องการให้ utility ปกติเขียนทับสไตล์ปกติของไลบรารีได้ ให้นำเข้า CSS ของไลบรารีนั้นเข้าไปใน layer `defaults` ที่มาก่อนหน้า ประกาศลำดับ layer ก่อนคำสั่ง import เหล่านั้นในไฟล์ CSS หลักของแอปที่ประมวลผลโดย Master integration ของคุณ
+
+สำหรับโปรเจกต์ที่ใช้ [สไตล์หลัก, navigation และ pagination ของ Swiper](https://swiperjs.com/get-started) อยู่แล้ว ให้โหลดผ่านไฟล์หลักนี้แทนการนำเข้าแบบไม่มี layer ในที่อื่น:
+
+```css name=app.css
+@layer theme, base, defaults, components, utilities;
+@import 'swiper/css' layer(defaults);
+@import 'swiper/css/navigation' layer(defaults);
+@import 'swiper/css/pagination' layer(defaults);
+@import '@master/css';
+
+@layer components {
+  .swiper-slide {
+    background-color: var(--color-surface-raised);
+  }
+}
+```
+
+ภายใน markup เดิมของ slider สไลด์หนึ่งสามารถคงพื้นผิวของ component ไว้ได้ในขณะที่อีกสไลด์เพิ่ม utility เฉพาะจุดเข้าไป:
+
+```html
+<div class="swiper-slide">Default surface</div>
+<div class="swiper-slide bg-blue-60 fg-white">Featured slide</div>
+```
+
+การประกาศพื้นหลังปกติใน `utilities` จะชนะการประกาศใน `components` ซึ่งอยู่เหนือ `defaults` อีกที การสลับลำดับชื่อคลาสใน HTML จะไม่เปลี่ยนผลลัพธ์นี้
+
+ตรวจสอบการประกาศที่แข่งขันกันใน devtools ของเบราว์เซอร์ก่อนที่จะเพิ่มการเขียนทับที่รุนแรงขึ้น ภายใน author origin และบริบทเดียวกัน สไตล์ปกติที่ไม่อยู่ใน layer จะมีความสำคัญเหนือกว่าสไตล์ปกติที่อยู่ใน layer นอกจากนี้การประกาศ `!important` ของ vendor ก็ชนะ utility ปกติด้วย โดยการประกาศแบบ important จะกลับลำดับของ layer สิ่งเหล่านี้คือ [กฎ cascade แบบ native](https://www.w3.org/TR/css-cascade-5/#layer-order) ไม่ใช่ระบบลำดับความสำคัญเฉพาะของ Master ดูแนวทางการวินิจฉัยได้ที่ [Cascade layers](/guide/cascade-layers)

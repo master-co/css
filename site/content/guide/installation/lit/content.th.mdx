@@ -1,0 +1,168 @@
+---
+{
+  "title": "ตั้งค่า Master CSS ใน Lit",
+  "description": "จัดสไตล์ให้ shadow root ของ Lit ด้วย static CSS หรือรันไทม์ฝั่งเบราว์เซอร์ที่ทำงานตามวงจรชีวิตของ component",
+  "category": "การผสานรวม"
+}
+---
+
+import DemoConfiguredExample from '@master/internal-site/demo/DemoConfiguredExample.astro'
+import DocumentDisclosure from '@master/internal-site/components/DocumentDisclosure.astro'
+import StepSection from '@master/internal-site/components/StepSection.astro'
+import Step from '@master/internal-site/components/Step.astro'
+import StepL from '@master/internal-site/components/StepL.astro'
+import StepR from '@master/internal-site/components/StepR.astro'
+import IntegrationCover from '~/site/components/IntegrationCover.astro'
+import light from '~/site/assets/images/integrations/lit/cover-light.webp'
+import dark from '~/site/assets/images/integrations/lit/cover-dark.webp'
+
+<IntegrationCover images={{ light, dark }} alt="Master CSS × Lit" />
+
+โดยปกติ Lit component จะเรนเดอร์ลงใน shadow root สไตล์ระดับเอกสารไม่สามารถเข้าถึงองค์ประกอบเหล่านั้นได้ ดังนั้นจึงต้องส่งมอบ CSS ที่สร้างขึ้นเข้าไปภายใน shadow tree ของแต่ละ component
+
+## การติดตั้ง \{#installation\}
+
+<StepSection>
+  <Step $row>
+    <StepL>
+      ### เพิ่ม Master CSS \{#add-master-css\}
+      ใน [โปรเจกต์ Lit](https://lit.dev/docs/getting-started/) ที่มีอยู่แล้วซึ่ง build ด้วย Vite ให้รันตัวติดตั้งจากรูทของโปรเจกต์ Lit ใช้โหมด static ของ Vite เป็นค่าเริ่มต้น คงชื่อคลาสแบบสมบูรณ์ไว้ในต้นทาง และใช้โหมด runtime อย่างชัดเจนหากต้องสร้างคลาสจากชื่อใหม่ในเบราว์เซอร์
+    </StepL>
+    <StepR>
+      ```bash
+      npm create @master/css@VERSION -- --framework lit --yes
+      ```
+    </StepR>
+  </Step>
+  <Step>
+    ### เก็บ CSS source entry \{#keep-a-css-source-entry\}
+    ตัวติดตั้งจะสร้าง `src/index.css` และลงทะเบียน Vite integration เก็บคำนิยามไว้ในไฟล์ต้นทางนี้:
+
+    ```css name=src/index.css
+    @import '@master/css';
+    ```
+
+    Component ด้านล่างใช้การนำเข้า `?inline` ของ Vite เพื่อรับข้อความ CSS ที่ประมวลผลแล้ว การนำเข้า stylesheet ระดับเอกสารปกติไม่สามารถจัดสไตล์ภายใน shadow root ได้
+
+    สำหรับการส่งมอบ inline-CSS ในปัจจุบัน ให้ใช้ `base` แบบสัมพัทธ์ของ Vite URL ของ asset ที่อ้างอิงจากรูทอาจทำให้เกิด `Invalid base URL` เมื่อ production component โหลด ให้ผสานการตั้งค่านี้ลงใน Vite configuration ที่มีอยู่ โดยคงปลั๊กอินอื่นไว้และลงทะเบียน Master CSS เพียงครั้งเดียว:
+
+    ```ts name=vite.config.ts
+    import { defineConfig } from 'vite'
+    import masterCSS from '@master/css-vite'
+
+    export default defineConfig({
+      base: './',
+      plugins: [masterCSS()]
+    })
+    ```
+  </Step>
+  <Step $row>
+    <StepL>
+      ### รวมสไตล์ไว้ใน shadow root \{#include-styles-in-the-shadow-root\}
+      นำเข้า stylesheet ที่สร้างขึ้นเป็นข้อความและรวมเข้ากับ [`unsafeCSS`](https://lit.dev/docs/components/styles/#static-styles) ของ Lit เนื่องจาก CSS มาจาก build input ของคุณ อย่าส่งข้อความผู้ใช้ที่ไม่น่าเชื่อถือเข้าไปใน `unsafeCSS` ตัวติดตั้งจะคงสไตล์เดิมของ component มาตรฐานไว้เมื่อเพิ่ม stylesheet นี้
+    </StepL>
+    <StepR>
+      ```ts name=src/my-element.ts
+      import { LitElement, html, unsafeCSS } from 'lit'
+      import { customElement } from 'lit/decorators.js'
+      import masterCSSStyles from './index.css?inline'
+
+      @customElement('my-element')
+      export class MyElement extends LitElement {
+        static styles = [unsafeCSS(masterCSSStyles)]
+
+        render() {
+          return html`<p id="master-check" class="w-fit m(0) p-md b-solid b(1) b-line-divider r-md text-sm font-regular bg-surface-raised fg-text-strong">Hello Lit</p>`
+        }
+      }
+      ```
+    </StepR>
+  </Step>
+  <Step>
+    ### เริ่มใช้งาน Master CSS \{#start-using-master-css\}
+    ให้ application entry นำเข้าโมดูลของ component ไว้ จากนั้นวางองค์ประกอบที่ลงทะเบียนแล้วลงในหน้าเว็บ:
+
+    ```ts name=src/main.ts
+    import './my-element'
+    ```
+
+    ```html
+    <my-element></my-element>
+    ```
+
+    ไฟล์ `index.html` ที่มีอยู่ต้องโหลด `src/main.ts` เป็นโมดูล รัน `npm run dev` แล้ว Lit จะสร้างย่อหน้าภายใน shadow root ขององค์ประกอบนั้น
+  </Step>
+  <DemoConfiguredExample
+    name="lit-shadow-check"
+    title="ตรวจสอบสไตล์ภายใน shadow root"
+    source=""
+    html={'<p id="master-check" class="w-fit m(0) p-md b-solid b(1) b-line-divider r-md text-sm font-regular bg-surface-raised fg-text-strong">Hello Lit</p>'}
+    caption="ตัวอย่างนี้โหลด stylesheet ที่สร้างขึ้นภายใน shadow root จริงควบคู่กับย่อหน้า"
+    shadow
+    code={false}
+  />
+</StepSection>
+
+## ตรวจสอบ shadow stylesheet \{#check-the-shadow-stylesheet\}
+เปลี่ยน `p-md` เป็น `p-lg` ในเทมเพลตของ Lit ระยะห่างภายในควรขยายจาก `1rem` เป็น `1.5rem` จากนั้นคืนค่าเดิมก่อนตรวจสอบ production build:
+
+```bash
+npm run build
+npm run preview
+```
+
+ตรวจสอบย่อหน้าภายใน `<my-element>` ในเครื่องมือพัฒนาของเบราว์เซอร์ ควรมีระยะห่างภายใน `1rem`, พื้นผิวที่ยกขึ้น และมุมโค้ง หากมีเพียงองค์ประกอบระดับเอกสารเท่านั้นที่ถูกจัดสไตล์ ให้ตรวจสอบการนำเข้า `?inline` และ `static styles` ภายใน component
+
+โหมด static ไม่ต้องการรันไทม์ฝั่งเบราว์เซอร์ของ Master CSS แต่ Lit ยังคงต้องการ JavaScript เพื่อสร้าง component ที่เรนเดอร์ฝั่งไคลเอนต์นี้
+
+<DocumentDisclosure title="สร้างคลาสใหม่ภายใน shadow root">
+
+สำหรับชื่อคลาสที่ถูกเพิ่มเข้ามาครั้งแรกในเบราว์เซอร์ ให้รันตัวติดตั้งในโหมด runtime:
+
+```bash
+npm create @master/css@VERSION -- --framework lit --mode runtime --yes
+```
+
+ตัวติดตั้งจะเพิ่ม runtime decorator ให้กับ component มาตรฐาน `src/my-element.ts` และตั้งค่า `masterCSS({ mode: 'runtime' })` ใน Vite ให้คง `base` แบบสัมพัทธ์ด้านบนไว้ Component อื่นๆ ก็ต้องการการตั้งค่าเดียวกัน โหลดข้อความ CSS ก่อน runtime stylesheet เพื่อกำหนดลำดับ layer ก่อนกฎที่ถูกสร้างขึ้น:
+
+```ts name=src/my-element.ts
+/// <reference types="@master/css/client" />
+
+import { LitElement, html } from 'lit'
+import { customElement } from 'lit/decorators.js'
+import { withMasterCSSRuntime } from '@master/css-runtime'
+import program from 'virtual:master-css-program'
+import emittedGlobals from 'virtual:master-css-emitted-globals'
+import masterCSSStyles from './index.css?inline'
+
+@customElement('my-element')
+@withMasterCSSRuntime({ program, emittedGlobals })
+export class MyElement extends LitElement {
+  protected createRenderRoot() {
+    const root = super.createRenderRoot()
+    const styles = document.createElement('style')
+    styles.textContent = masterCSSStyles
+    root.append(styles)
+    return root
+  }
+
+  render() {
+    return html`<p id="master-check" class="w-fit m(0) p-md b-solid b(1) b-line-divider r-md text-sm font-regular bg-surface-raised fg-text-strong">Hello Lit</p>`
+  }
+}
+```
+
+ตัวอย่างนี้แทรก base stylesheet เป็นองค์ประกอบ `<style>` ก่อนที่รันไทม์จะเริ่มทำงาน `static styles` ของ Lit ใช้ adopted stylesheets ซึ่ง [ลำดับ stylesheet ของ CSSOM](https://drafts.csswg.org/cssom/#css-style-sheet-collections) จะวางไว้หลังองค์ประกอบ `<style>` ปกติ การวางคำประกาศลำดับ layer ไว้ที่นั่นอาจทำให้ base layer ไปอยู่หลัง utility ของรันไทม์
+
+Component ที่ตกแต่งด้วย decorator แต่ละตัวจะเริ่มรันไทม์สำหรับ shadow root ของตัวเองและยกเลิกเมื่อถูกตัดการเชื่อมต่อ รันไทม์ระดับเอกสารไม่สามารถสังเกตคลาสภายใน root นั้นได้
+
+หลังจาก component ปรากฏขึ้น ให้รันคำสั่งนี้ในคอนโซลของเบราว์เซอร์ ย่อหน้าควรมีเส้นใต้เพิ่มขึ้นโดยไม่ต้อง build ใหม่:
+
+```js
+document.querySelector('my-element').shadowRoot
+  .querySelector('#master-check').classList.add('underline')
+```
+
+</DocumentDisclosure>
+
+ชอบ Master CSS ไหม? [ติดดาวบน GitHub](https://github.com/master-co/css) เพื่อช่วยให้นักพัฒนาคนอื่นค้นพบ

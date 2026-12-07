@@ -1,0 +1,692 @@
+import StylesheetExample from '@master/internal-site/css/StylesheetExample.astro'
+import ReferenceIllustration from '~/site/reference/ReferenceIllustration.astro'
+
+## Entry markers \{#entry-markers\}
+ใช้ `@import` เพื่อส่งมอบ stylesheet และทำให้คำนิยามภายในพร้อมใช้งาน ใช้ `@reference` เมื่อการคอมไพล์เฉพาะจุดต้องการคำนิยามเหล่านั้นแต่มีเอาต์พุตอื่นเป็นเจ้าของ native stylesheet สำหรับการตั้งค่าแอปพลิเคชัน ให้ทำตาม [Installation](/guide/installation) สำหรับการเป็นเจ้าของเฉพาะเส้นทาง ดูได้ที่ [Route-level styles](/guide/route-level-styles)
+
+<ReferenceIllustration id="import-reference-output" />
+
+### `@import "@master/css"` \{#import-mastercss\}
+การนำเข้าแพ็กเกจนี้เป็น entry marker เพียงหนึ่งเดียวของโปรเจกต์ โดยจะโหลด native CSS ของ preset รวมถึงลำดับ layer ที่เสถียรและ base styles พร้อมทั้งระบุ stylesheet ที่จะรับ utility CSS ที่ถูกสร้างขึ้น
+
+```css
+@import "@master/css";
+```
+
+API ของคอมไพเลอร์แบบสแตนด์อโลนและ manifest ยังคงใช้งานได้ตามปกติ Manifest เพียงอย่างเดียวไม่ได้โหลด native CSS แอปพลิเคชันที่ใช้การเรนเดอร์ฝั่งรันไทม์หรือเซิร์ฟเวอร์ต้องส่งมอบ native stylesheet ที่เกี่ยวข้องด้วย
+
+### Local file URLs \{#local-file-urls\}
+
+การคอมไพล์ไฟล์ใน Node จะอ่านชื่อการนำเข้า CSS โดยใช้กฎ CSS escaping และตัวพิมพ์เล็ก-ใหญ่
+URL ของ `@import` และ `@reference` แบบสัมพัทธ์จะอ้างอิง pathname เทียบกับไฟล์ต้นทาง:
+percent escape ใช้ระบุอักขระชื่อไฟล์ ในขณะที่ query string และ fragment
+จะถูกตัดออกจากเส้นทางระบบไฟล์ ตัวอย่างเช่น
+`"./tokens%20%23.css?v=1#theme"` จะอ่านไฟล์ที่อยู่ระดับเดียวกันชื่อ `tokens #.css`
+เส้นทาง CSS แบบสัมพัทธ์ที่ไม่มี prefix เช่น `"tokens.css"` ก็จะถูกขยายเช่นกัน
+การนำเข้าแพ็กเกจโดยไม่มีไฟล์ในเครื่องที่ตรงกันจะยังคงส่งต่อให้ host resolver
+ไฟล์อ้างอิงยังคงเป็นบริบทตอนคอมไพล์และไม่ปล่อย native CSS ออกมา
+สำหรับ virtual stylesheet ที่เตรียมไว้ เจ้าของต้นทางบนระบบไฟล์ที่ระบุโดยโฮสต์
+จะเป็นตัวกำหนดฐานสำหรับการอ้างอิง CSS แบบสัมพัทธ์ ทรัพยากรใน theme token
+ที่ถูกอ้างอิงยังคงอ้างอิงเทียบกับไฟล์อ้างอิงเมื่อนำไปใช้ที่อื่น
+
+### ขอบเขต Stylesheet และ URL ของทรัพยากร \{#stylesheet-boundaries-and-resource-urls\}
+
+Media, supports และ layer qualifier ของการนำเข้าจะมีผลกับ stylesheet ที่นำเข้า จงรักษาขอบเขตเหล่านั้นเมื่อเผยแพร่ CSS และแปลง URL ของรูปภาพและฟอนต์จากไฟล์ต้นทางดั้งเดิม Token ที่ใช้ผ่าน `@reference` ก็ยังคงมีไฟล์ที่นิยามมันเป็นเจ้าของทรัพยากรเช่นกัน
+
+คำนิยาม Master แบบโกลบอลควรอยู่ใน import หรือ reference ที่ไม่มี qualifier ส่วน import ที่มี qualifier สามารถมี native CSS ได้ รวมถึงกฎ native ที่ใช้ mixin ที่มีอยู่ก่อนหน้า แต่ไม่สามารถลงทะเบียนคำนิยาม `@theme`, `@utility`, `@mixin`, `@custom-media` หรือ `@custom-container` ได้
+
+```css
+@import "./tokens.css";
+@import "./print.css" print;
+@import "./components.css" layer(components);
+```
+
+`@import` แต่ละครั้งจะแทรก stylesheet ของมันซ้ำอีกครั้ง ดังนั้นไฟล์ที่ถูกนำเข้าจากหลายที่ก็จะถูกทำซ้ำ กราฟการนำเข้าหนึ่งกราฟแทรกได้สูงสุด 10,000 stylesheets และ CSS 64 MiB ควรนำเข้าไฟล์ที่ใช้ร่วมกันเพียงครั้งเดียวแทนการนำเข้าจากทุกไฟล์ที่ใช้งาน
+
+การโหลดคำนิยามและการสแกนเมทาดาต้าไม่ได้เผยแพร่ไฟล์ การส่งออกไฟล์ของ CLI และการสร้าง production build ของ Vite จะเผยแพร่ stylesheet และทรัพยากรที่จำเป็น ส่วนโฮสต์คอมไพเลอร์แบบกำหนดเองต้องเผยแพร่ทุกทรัพยากรที่ API การส่งมอบส่งคืนมา Manifest เพียงอย่างเดียวไม่ได้ส่งมอบกฎ native ดูได้ที่ [rendering and stylesheet delivery](/guide/rendering-modes#native-css-entries) และ [compiler entrypoints](/reference/packages#css-compiler)
+
+
+### เผยแพร่ชุดทรัพยากรให้ครบถ้วน \{#publish-stylesheet-assets\}
+
+CSS entry ที่คอมไพล์แล้วยังสามารถนำเข้าไฟล์ CSS อื่นหรืออ้างถึงรูปภาพและฟอนต์ได้ การเผยแพร่เฉพาะข้อความของ entry จะทำให้ dependency เหล่านั้นใช้งานไม่ได้ จงรักษา URL และ import qualifier ที่ส่งคืนมาทุกตัว การรวมไฟล์ลูกที่มี external import เข้าด้วยกันอาจเปลี่ยนลำดับการโหลดหรือขอบเขตเงื่อนไขได้
+
+<ReferenceIllustration id="stylesheet-asset-graph" />
+
+| เส้นทางการส่งมอบ | เจ้าของของการเผยแพร่ |
+| --- | --- |
+| CLI `generate --output dist/app.css` | CLI จะรวม local import เข้าไปใน entry และเขียนไฟล์ทรัพยากรรวมถึง CSS ระดับเดียวกันที่ขอบเขตซึ่งคงไว้ต้องการ ให้ deploy ทั้งชุดนั้น |
+| Vite production build | Integration จะรวม managed import เข้าไปใน CSS asset ของ Vite และปล่อยทรัพยากรที่เหลือลงใน build ให้ deploy ผลลัพธ์ทั้งหมดพร้อม public base ที่ตั้งค่าไว้ |
+| `compileManifestFileSync()` พร้อม `delivery` | API จะส่งคืนเนื้อหา stylesheet และปลายทางของทรัพยากร โฮสต์แบบกำหนดเองจะเป็นผู้เขียนหรือให้บริการไฟล์เหล่านั้น |
+| Manifest หรือ CSS string | ทั้งสองอย่างไม่ได้เผยแพร่ไฟล์ ผู้เรียกใช้ยังคงเป็นเจ้าของของการส่งมอบ native CSS และทรัพยากรที่อ้างถึง |
+
+การรวมไฟล์สำหรับ production จะยังคงรักษา cascade: คำสั่ง layer จะอยู่ที่เดิม, qualifier อย่าง `layer()`, `supports()` และ media จะกลายเป็นบล็อก `@layer`, `@supports` และ `@media` ที่เทียบเท่ากัน และ stylesheet ที่ว่างเปล่าจะหายไป External import ที่อยู่ด้านบนของ stylesheet จะเลื่อนขึ้นตามไปด้วยเมื่อมีเพียง external import อื่นนำหน้าเท่านั้น Stylesheet ที่ยังคงมี namespace หรือ import ภายใต้ qualifier หรือมี external import ที่จะตามหลังกฎที่ถูกแทรก จะยังคงเป็นไฟล์แยกต่างหาก เช่นเดียวกับ import ที่อยู่ก่อนหน้านั้นในไฟล์เดียวกัน เนื่องจาก `@import` ไม่สามารถตามหลังกฎได้
+
+รูปภาพและฟอนต์ยังคงมี stylesheet ที่นิยามเป็นเจ้าของต้นทาง รวมถึงทรัพยากรที่ใช้ผ่าน `@reference` การเผยแพร่จะเขียน URL ใหม่โดยยังคง query string และ fragment ไว้ Stylesheet สำหรับอ้างอิงอย่างเดียวจะไม่ถูกเผยแพร่เพียงเพราะมีการอ่านคำนิยามของมัน
+
+เส้นทาง `--no-export` ของ CLI จะพิมพ์ CSS ออกมาโดยไม่คัดลอกทรัพยากร ส่วนเส้นทาง watch สำหรับส่งออกไฟล์จะเก็บผลลัพธ์ที่สำเร็จล่าสุดไว้เมื่อ stylesheet หรือทรัพยากรที่นำเข้าขาดหายไป รายงานข้อผิดพลาด และสร้างใหม่เมื่อกู้คืนแล้ว อย่าถือว่าผลลัพธ์เก่าเป็น build ล่าสุดที่สำเร็จ
+
+สำหรับโฮสต์แบบกำหนดเอง ให้ใช้ [compiler delivery contract](/reference/packages#css-compiler) สำหรับการนำเข้า processed-text, raw-source และ URL ของ Vite ให้ใช้ [Stylesheet loading](/guide/installation/vite#stylesheet-loading) และ [Route-level styles](/guide/route-level-styles) อธิบายว่าหน้าใดเป็นเจ้าของ local stylesheet
+
+## Reference context \{#reference-context\}
+### `@reference` \{#reference\}
+ใช้ reference เมื่อการคอมไพล์ต้องการคำนิยามจาก stylesheet อื่นโดยไม่ต้องนำเข้ากฎ native ของไฟล์นั้น ตัวอย่างนี้โหลด spacing token และ selector mixin จาก entry ของแอป:
+
+```css name=app.css
+@import "@master/css";
+
+@mixin --manual-dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) { @contents; }
+}
+```
+
+```css name=Button.module.css
+@reference "../app.css";
+
+.button {
+  padding: var(--spacing-md);
+  @apply --manual-dark { color: white; }
+}
+```
+
+Reference จะให้ token, utility, mixin, custom media, custom container และคำนิยาม native keyframe สำหรับการแปลงค่า โดยไม่ได้ส่งมอบ native CSS ของไฟล์ที่อ้างอิง ไม่ได้สร้างคลาสของไฟล์นั้น และไม่ได้เพิ่มแหล่งสแกนของไฟล์นั้น Managed token และ keyframe ที่ถูกใช้งานยังคงทำให้เอาต์พุตเฉพาะจุดรวม dependency ของพวกมันไปด้วยได้ กฎ native ที่ถูกอ้างอิงจะไม่เป็น usage root การเขียนทับแบบ native จำเป็นต้องใช้ `@import` จริงหรือ stylesheet อื่นที่ถูกส่งมอบ Keyframe ที่ถูกอ้างอิงจะถูกปล่อยออกมาเฉพาะเมื่อถูกใช้งานในจุดนั้นเท่านั้น
+
+<ReferenceIllustration id="reference-no-roots" />
+
+Reference ต้องเป็นคำสั่งระดับบนสุดที่มีทรัพยากรในเครื่องหมายคำพูดหนึ่งรายการ เส้นทางสัมพัทธ์จะใช้ไดเรกทอรีของ stylesheet ที่ประกาศ Reference ของแพ็กเกจจะแปลง CSS entry ที่ส่งออก Reference ไม่ใช่ entry marker
+
+Vite, Next.js และ Webpack จะส่งมอบบริบทคำนิยามของโปรเจกต์ให้กับ local stylesheet, CSS Modules และสไตล์ของ SFC Reference ที่ระบุชัดเจนมีประโยชน์สำหรับ dependency ที่อยู่นอกบริบทนั้นหรือการคอมไพล์แบบสแตนด์อโลน Local stylesheet จะไม่กลายเป็น scanning root หรือ pruning root ส่วน CSS Modules และ scoped host ต้องส่งมอบ theme selector ที่สร้างขึ้นแบบโกลบอล
+
+บริบทคำนิยามจะโหลดก่อนคำนิยามเฉพาะจุด ดังนั้นคำนิยามเฉพาะจุดจึงสามารถแทนที่คำนิยามที่นำเข้าหรืออ้างอิงได้ โฮสต์คอมไพเลอร์ที่แยกเอาต์พุต CSS ต้องติดตามด้วยว่าเอาต์พุตใดเป็นตัวส่งมอบตัวแปรและ keyframe ที่ใช้ร่วมกัน ดูได้ที่ [compiler resource ownership](/reference/packages#css-compiler)
+
+## การประกาศ Theme \{#theme-declarations\}
+`@theme` ลงทะเบียน token สำหรับคำนิยามของ utility ตัวปรับแต่งของมันควบคุมอย่างอิสระว่าจะส่งมอบการประกาศ token ใด และค่าที่สร้างขึ้นจะใช้ `var()` หรือแทนที่ด้วยค่าที่เขียนไว้ [Theme tokens](/guide/theme) สอนการตั้งค่าโปรเจกต์ ส่วน [Variables and modes](/reference/rules/modes) อธิบายขอบเขต การสืบทอด และการแปลงค่า
+
+### `@theme` \{#theme\}
+ประกาศ utility token เป็น custom property บล็อก theme ต้องอยู่ระดับบนสุดและรับเฉพาะการประกาศ custom-property token เท่านั้น ให้ประกาศ keyframe ใน native CSS นอกบล็อก
+
+```css
+@theme {
+  --color-brand: #4f46e5;
+  --spacing-card: 1.5rem;
+}
+```
+
+ตัวปรับแต่งที่ไม่รู้จักหรือซ้ำกันถือเป็นข้อผิดพลาด ตัวปรับแต่ง `static` และ `inline` สามารถวางสลับลำดับกันได้
+
+| การประกาศ | การส่งมอบ Token | ค่าที่สร้างขึ้น |
+| --- | --- | --- |
+| `@theme` | ตามการใช้งานจริง | `var(--token)` |
+| `@theme static` | เสมอ | `var(--token)` |
+| `@theme inline` | เฉพาะเมื่อถูกคงไว้โดยการอ้างอิงหรือ dependency อื่น | ค่าที่ประกาศไว้ |
+| `@theme static inline` | เสมอ | ค่าที่ประกาศไว้ |
+
+Token จะถูกปล่อยออกมาใน `@layer theme` ภายใต้ `:root, :host` คอมไพเลอร์จะรักษาลำดับการประกาศและค่าที่ซ้ำกัน Token ที่ถูกใช้งานจะคง transitive variable dependency ของมันไว้ ส่วน selector และกฎแบบมีเงื่อนไขควรอยู่ใน native CSS นอกบล็อก
+
+มีเพียง `@theme` เท่านั้นที่ลงทะเบียน named token สำหรับรูปแบบ utility การประกาศแบบ native เช่น `:root { --app-brand: red; }` ยังคงเป็น CSS ปกติ ให้ใช้โดยตรงด้วย `(color:var(--app-brand))` หรือเชื่อมผ่าน inline theme token
+
+<ReferenceIllustration id="theme-modifier-axes" />
+
+### `@theme inline` \{#theme-inline\}
+ใช้ `inline` เพื่อแทนที่ค่าที่ประกาศไว้ของ token ลงในการประกาศที่ Master สร้างขึ้น:
+
+```css
+@theme inline { --color-brand: var(--app-brand); }
+:root { --app-brand: #4f46e5; }
+[data-theme="ocean"] { --app-brand: #0369a1; }
+```
+
+`bg-brand` จะสร้าง `background-color:var(--app-brand)` ซึ่งแปลงค่าตัวแปร native บนองค์ประกอบที่ใช้คลาสนั้น การแทนที่แบบเดียวกันนี้ใช้กับ direct declaration classes, utility classes และการขยาย `@apply` แบบ native ส่วนการประกาศ native ที่เขียนด้วยมือจะยังคงการอ้างอิง `var()` ตามที่เขียนไว้
+
+การแทนที่จะทำงานเพียงครั้งเดียว ตัวแปร ฟังก์ชัน และ fallback ภายในค่าที่แทนที่จะยังคงความหมายแบบ native CSS Dependency จะถูกรวบรวมจากการประกาศผลลัพธ์ การใช้ inline utility เพียงอย่างเดียวไม่ได้บังคับให้ token ที่ถูกแทนที่ต้องถูกปล่อยออกมา การอ้างอิงแบบ native โดยตรงไปยัง token ยังคงสามารถรักษาการประกาศของมันไว้ได้
+
+สำหรับการประกาศ theme ซ้ำกัน ความสำคัญ (importance) และลำดับต้นทางจะเลือกค่า inline และโหมด `!important` ของ custom-property ไม่ได้ทำให้ utility ที่สร้างขึ้นเป็น important Alias ปกติจะแปลงค่าในขอบเขตที่ประกาศ ให้ใช้ inline เมื่อตัวเชื่อมต้องอ่านตัวแปรอื่น ณ จุดที่ใช้งาน
+
+### `@theme static` \{#theme-static\}
+ใช้ `static` เมื่อต้องปล่อย token ออกมาแม้จะไม่มีคลาสหรือการอ้างอิงแบบ native:
+
+```css
+@theme static { --color-integration: #4f46e5; }
+@theme static inline { --color-brand: var(--app-brand); }
+```
+
+`static` ควบคุมการส่งมอบ token ส่วน `inline` ควบคุมค่าที่สร้างขึ้น สามารถใช้ร่วมกันในลำดับใดก็ได้ Token ที่มีการประกาศ static ใดๆ จะถูกคงไว้พร้อมกับ dependency ของมันจนกว่าคำนิยามของมันจะถูกลบออก Stylesheet ที่ถูกอ้างอิงจะไม่กลายเป็น output root เพียงเพราะ token ของมันเป็น static
+
+### การเขียนทับ Theme แบบ Native \{#theme-mode\}
+ลงทะเบียนค่าเริ่มต้นใน `@theme` จากนั้นเขียนทับตัวแปรโดยใช้ selector หรือ query แบบ native:
+
+```css
+@theme { --color-panel: white; }
+[data-theme="ocean"] { --color-panel: #082f49; }
+@media (prefers-color-scheme: dark) {
+  :root { --color-panel: #111827; }
+}
+```
+
+การเขียนทับแบบ native จะยังคงขอบเขต layer และการส่งมอบ stylesheet ตามที่เขียนไว้ การเขียนทับปกติที่ไม่อยู่ใน layer จะมีความสำคัญเหนือกว่าการประกาศ theme-layer ปกติบนองค์ประกอบเดียวกัน Layer ที่มาทีหลังอย่าง `defaults` ก็ให้ความสำคัญกับการเขียนทับได้เช่นกันในขณะที่ยังยอมให้ component layer และ utility layer มีความสำคัญเหนือกว่า ให้นำเข้า native stylesheet ในทุกที่ที่ต้องการการเขียนทับ `@reference` จะส่งมอบคำนิยามโดยไม่ส่งมอบกฎเหล่านั้น
+
+Preset ใช้ `light-dark()` แบบ native สำหรับสีและเงาที่ปรับตามโหมด ทั้งสองแขนงของตัวแปรยังคงเป็น dependency Base CSS แบบ native ของมันกำหนดให้ root เป็น `color-scheme: light dark` พร้อมกับ `data-theme` selector แบบ light/dark สำหรับองค์ประกอบและ shadow host ดูได้ที่ [Colors](/guide/colors#native-color-scheme-and-manual-themes)
+
+<StylesheetExample title="Scoped tokens in native CSS" source={"@theme { --color-brand: #4f46e5; }  .dark { --color-brand: #111827; } .card { color: var(--color-brand); }"} />
+
+### การลบ Token \{#theme-removal\}
+การประกาศ theme ที่มีค่าเป็น `initial` จะลบ token นั้นออกแทนการประกาศ คำนิยามก่อนหน้าทั้งหมดของชื่อนั้นจะถูกตัดออก รวมถึง token ของ preset และของ base manifest และจะไม่มีการส่งมอบทั้งค่าก่อนหน้าหรือ `initial` Utility จะไม่แปลงคีย์ที่ถูกลบอีกต่อไป การประกาศชื่อเดียวกันในภายหลังจะนิยาม token ขึ้นมาใหม่
+
+```css
+@import "@master/css";
+@theme { --duration-fast: initial; }
+
+/* ตัวแปรของโปรเจกต์เอง ไม่เกี่ยวข้องกับ token ของ preset ที่มีชื่อเดียวกัน */
+.panel { --duration-fast: 120ms; transition-duration: var(--duration-fast); }
+```
+
+หากไม่มีการลบออก การอ้างอิง `var(--duration-fast)` แบบ native จะคง `--duration-fast` ของ preset ไว้ที่ `:root, :host` ทำให้องค์ประกอบนอก `.panel` ได้รับค่าที่ไม่เคยมีมาก่อน ให้ลบ token ออกเมื่อ native CSS ใช้ชื่อนั้นเพื่ออย่างอื่น และคงไว้พร้อมเขียนทับแบบ native เมื่อโปรเจกต์ยังต้องการค่าเริ่มต้นของ preset
+
+## คำนิยาม Query \{#query-definitions\}
+ตั้งชื่อเงื่อนไขที่ใช้ซ้ำได้หนึ่งครั้ง แล้วนำไปใช้ใน native CSS หรือ class suffix ชื่อ media อธิบายเงื่อนไขของ viewport หรืออุปกรณ์ ส่วนชื่อ container อธิบายเงื่อนไขที่ทดสอบกับ container ที่เลือก ณ จุดที่ใช้งาน คำนิยามต้องอยู่ระดับบนสุดและไม่มีเงื่อนไขครอบ
+
+[Conditions](/reference/rules/conditions) ดูแล syntax ของ class suffix, [Named conditions](/reference/rules/named-conditions) แสดงรายการเงื่อนไขของ preset ทั้งหมด และ [Responsive design](/guide/responsive-design) สอนการเลือกขอบเขตเลย์เอาต์
+
+<ReferenceIllustration id="container-condition-expansion" />
+
+### `@custom-media` \{#custom-media\}
+นิยาม named media query โดยใช้ [ข้อกำหนด CSS Media Queries](https://drafts.csswg.org/mediaqueries-5/#custom-mq):
+
+```css
+@custom-media --wide (width >= 60rem);
+@custom-media --reading (--wide), print;
+@custom-media --outside not (--reading);
+@custom-media --enabled true;
+@custom-media --disabled false;
+
+@media (--reading) { .article { max-width: 70ch; } }
+```
+
+ชื่อขึ้นต้นด้วย `--` การอ้างอิงใน CSS ใช้ `(--name)` ใน markup ใช้ `@name` และบล็อกที่มีชื่อเฉพาะจุดใช้ `@media (--name)` มีการใช้ registry เดียวกันใน native CSS, คำนิยาม utility และ mixin รวมถึง query ใน markup
+
+คำนิยามรองรับ query list, forward reference, `true`, `false`, นิพจน์บูลีนซ้อนกัน, การปฏิเสธ และ media type การขยายค่าเป็นแบบตรรกะ: list จะคง disjunction ไว้ และการปฏิเสธจะมีผลกับนิพจน์ที่อ้างอิงทั้งหมด แต่ละ query ใน list จะกลายเป็นแขนงแยกกัน และแขนงของทุกเงื่อนไขบนคลาสจะคูณกัน คลาสที่ขยายได้มากกว่า 4,096 แขนง เช่น คลาสที่ซ้ำ `@reading` สิบกว่าครั้ง จะไม่สร้างกฎใดๆ คอมไพเลอร์จะปล่อย media query ปกติ โดยใช้บล็อกซ้อนกันในจุดที่ query เดียวไม่สามารถแสดง media type แบบผสมได้ ไม่จำเป็นต้องใช้ browser custom-media API หรือการลงทะเบียน JavaScript runtime
+
+การอ้างอิงที่ไม่ได้นิยาม วนซ้ำ และไม่ถูกต้องถือเป็นข้อผิดพลาดในการคอมไพล์ คำนิยามชื่อเดียวกันที่มาทีหลังจะชนะ ชื่อ media และ mixin เป็นอิสระต่อกัน: `@name` เลือก media ในขณะที่ `@apply(--name)` เรียกใช้ mixin ชื่อ `--starting-style` ถูกสงวนไว้เนื่องจาก `@starting-style` มีอยู่แล้วในตัว Preset ไม่มี token `--breakpoint-*` Custom property ของโปรเจกต์ที่มี prefix นั้นยังคงเป็น CSS ปกติและไม่เคยประกาศ media condition โดยปริยาย ให้ใช้ความยาวแบบ native หรือ layout token ที่ตั้งชื่อแยกต่างหากสำหรับการจำกัดความกว้าง Import ที่ยังคง external URL ไว้ไม่สามารถมี custom-media query ที่ยังไม่ได้แปลงได้ ให้แปลง stylesheet import เหล่านั้นก่อนลดรูป หรือใช้ native query ปกติบน import
+
+<StylesheetExample title="A named media condition" source={"@custom-media --card (width >= 40rem); .card { @media (--card) { display: grid; } }"} />
+
+### `@custom-container` \{#custom-container\}
+Master CSS จะขยายคำนิยาม `@custom-container` ระหว่างการคอมไพล์ เบราว์เซอร์จะได้รับกฎ `@container` ปกติ คำนิยามจะเก็บเฉพาะเงื่อนไข ให้เลือก container ที่จะวัด ณ จุดที่ใช้งานเงื่อนไข
+
+```css
+@custom-container --md (width >= 28rem);
+@custom-container --max-md not (--md);
+@custom-container --compact style(--density: compact);
+@custom-container --dense (--md) and (--compact);
+
+@container card (--md) { .title { font-size: 1.25rem; } }
+```
+
+ชื่อขึ้นต้นด้วย `--` การอ้างอิงใน CSS ใช้ `(--name)` หลังชื่อ container ที่เลือกใส่หรือไม่ใส่ก็ได้ เช่น `@container card not (--md)` ใน markup ใช้การอ้างอิงเดียวกันภายใน container query: `@container(--md)` วัด container ที่ใกล้ที่สุด และ `@container(card_--md)` วัด container ที่มีชื่อ Native CSS, คำนิยาม utility และ mixin รวมถึง markup ใช้ registry เดียวกัน
+
+คำนิยามคือเงื่อนไข container ใดๆ: size และ style query, `not`, `and`, `or` และการอ้างอิงถึง custom container อื่น รวมถึง forward reference การขยายค่าจะแทนที่เงื่อนไขที่อ้างอิง โดยใส่วงเล็บครอบเว้นแต่จะเป็นกลุ่มเดียวหรือทั้งเงื่อนไขอยู่แล้ว ดังนั้น `@container card (--dense)` จะปล่อย `@container card (width >= 28rem) and style(--density: compact)` เงื่อนไข container จะพอดีกับ prelude เดียวเสมอ การขยายค่าไม่เคยเพิ่มแขนง คอมไพเลอร์จะปล่อย container query ปกติและเก็บแต่ละเงื่อนไขที่ขยายแล้วไว้ใน `customContainers` ของ manifest
+
+การอ้างอิงที่ไม่ได้นิยาม วนซ้ำ และว่างเปล่าถือเป็นข้อผิดพลาดในการคอมไพล์ เช่นเดียวกับคำนิยามที่ขึ้นต้นด้วยชื่อ container คำนิยามชื่อเดียวกันที่มาทีหลังจะชนะ และคำนิยามที่อ้างอิงถึงมันจะใช้ตัวสุดท้าย ชื่อ container เป็นอิสระจาก custom media และ mixin: `@md` เปล่าๆ จะเลือก custom media เสมอ ไม่ใช่เงื่อนไข container ส่วน token `--container-*` ใช้กำหนดขนาดองค์ประกอบและไม่เคยให้เกณฑ์ของ container
+
+<StylesheetExample title="A named container condition" source={"@custom-container --roomy (width >= 40rem); .card { @container (--roomy) { display: grid; } }"} />
+
+## Utilities และ native styles \{#managed-definitions\}
+`@utility` ลงทะเบียนคลาสที่สร้างขึ้นตามการใช้งาน `@mixin` ตั้งชื่อให้เนื้อหา CSS ที่ใช้ซ้ำได้ `@apply` ขยายเนื้อหานั้น ณ จุดที่ถูกเรียก ส่วน native selector ยังคงเป็น CSS ปกติ [Reusing styles](/guide/reusing-styles) สอนการเลือกรูปแบบที่เหมาะสม หน้านี้กำหนดไวยากรณ์และกฎการแทนที่ของพวกมัน
+
+### `@utility` \{#utilities\}
+ประกาศรูปแบบคลาสอย่างชัดเจนที่ระดับบนสุด:
+
+```css
+@utility card-layout {
+  display: grid;
+  gap: var(--spacing-md);
+  &:hover { outline: 1px solid currentColor; }
+}
+
+@utility col-gap-(--spacing) {
+  column-gap: var(--spacing);
+}
+
+@utility grid-cols(--cols <integer>) {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+}
+```
+
+ใช้ `card-layout`, `col-gap-sm` และ `grid-cols(3)@sm` ใน markup ส่วนหัวจะเป็นตัวกำหนดว่าคำนิยามนั้นลงทะเบียนคลาสคงที่, token pattern หรือฟังก์ชัน แต่ละรูปแบบลงทะเบียนเฉพาะรูปแบบนั้นเท่านั้น Token pattern ไม่ได้สร้างการเรียกฟังก์ชันด้วย การเพิ่มการประกาศหรือกฎซ้อนที่รองรับไม่ได้เปลี่ยนการลงทะเบียน
+
+ชื่อ utility หรือ token prefix ไม่สามารถมี `_` ได้ เนื่องจาก `_` เป็นตัวเริ่ม descendant selector ในคลาส คำนิยามดังกล่าวจะรายงานข้อผิดพลาดที่ต้นทางของมัน ส่วน token key สามารถมี `_` ได้: พวกมันยังคงเป็นตัวแปรที่ถูกต้องสำหรับ `var()` แต่ไม่ได้สร้างคลาส token เปล่าหรือการเติมคำอัตโนมัติ ชื่อ mixin, custom property และคลาสของ native stylesheet ยังคงใช้ `_` ได้
+
+### การลงทะเบียนและ preset \{#named-and-enumerated-classes\}
+Theme เป็นตัวให้ token ส่วนคำนิยาม utility เป็นตัวกำหนดว่า token เหล่านั้นสามารถสร้างคลาสใดได้บ้าง นำเข้า `"@master/css"` เพื่อรับ preset ทั้งหมด หรือโหลด `"@master/css/utilities.css"` ควบคู่กับ token ของคุณเองเมื่อประกอบ stylesheet อย่างชัดเจน
+
+[Family index](/reference/tokens/families) ดูแลการจับคู่ token-to-property ทั้งหมด [Fixed utilities](/reference/rules/declarations#fixed-utilities) และ [Direct values](/reference/direct-values) แสดงรายการการลงทะเบียนที่สอดคล้องกัน ทั้งหมดใช้รูปแบบคำนิยามเดียวกันกับที่อธิบายไว้ที่นี่
+
+### Token patterns \{#named-token-patterns\}
+Pattern มี placeholder ต่อท้ายหนึ่งตัว พารามิเตอร์ของมันตั้งชื่อ token namespace ส่วนคงที่ตั้งชื่อ class prefix และ placeholder ที่ไม่ระบุประเภทจะผูกค่าของ token:
+
+```css
+@utility p-(--spacing) { padding: var(--spacing); }
+@utility m-(--spacing) { margin: var(--spacing); }
+@utility fg-(--color) { color: var(--color); }
+@utility size-(--spacing) {
+  width: var(--spacing);
+  height: var(--spacing);
+}
+```
+
+`p-md` ผูก `var(--spacing-md)` ส่วน `size-md` ใช้การอ้างอิงนั้นในการประกาศทั้งสอง Token ปกติยังคงการอ้างอิงที่ประเมินโดยเบราว์เซอร์ ในขณะที่ inline token แทนที่ค่าที่ประกาศไว้หนึ่งครั้ง Token ที่ไม่รู้จักไม่ได้สร้างคลาส Value pattern รับคีย์ตัวเลขและ Unicode รวมถึงคีย์ที่มี `--`
+
+Placeholder แบบ `<string>` จะผูกคีย์ของ token ทำให้สามารถอ้างอิง companion อย่างชัดเจนได้:
+
+```css
+@theme {
+  --text-hero: var(--font-size-5xl);
+  --text-hero--line-height: 1.15;
+  --text-hero--letter-spacing: -.03em;
+}
+@utility text-(--text <string>) {
+  font-size: var(ident("--text-" var(--text)));
+  line-height: var(ident("--text-" var(--text) "--line-height"), normal);
+  letter-spacing: var(ident("--text-" var(--text) "--letter-spacing"), normal);
+}
+```
+
+`text-hero` ผูกสตริง `"hero"` จำเป็นต้องมี primary token ที่ตรงกัน Companion key ที่มี `--` ไม่ได้สร้างคลาส และ companion ที่ขาดหายไปจะใช้ fallback ที่เขียนไว้ `ident()` จะยุบตัวแบบสถิตเป็น CSS identifier ปกติ Namespace มาจากพารามิเตอร์ ดังนั้น `@utility type-(--text <string>)` จึงใช้ token เดียวกันกับ class prefix ที่ต่างกัน Token placeholder ไม่รับค่าเริ่มต้นหรือประเภทอื่น
+
+Prefix ที่ใช้ร่วมกันสามารถเปิดเผยหลาย namespace อย่างชัดเจนได้:
+
+```css
+@utility font-(--font-family) { font-family: var(--font-family); }
+@utility font-(--font-size) { font-size: var(--font-size); }
+@utility font-(--font-weight) { font-weight: var(--font-weight); }
+```
+
+`font-sans`, `font-sm` และ `font-bold` แต่ละตัวจะเลือก namespace เดียวที่มีคีย์นั้น คีย์ที่ปรากฏในหลายแขนงจะรายงาน `AMBIGUOUS_TOKEN` เมื่อถูกใช้งานและไม่สร้าง CSS ใดๆ ให้ใช้คีย์ที่แตกต่างกันหรือ native declaration เช่น `(font-size:var(--font-size-brand))` กฎนี้ใช้กับ recipe แบบ string-key และเนื้อหาที่มีหลายการประกาศด้วย การปฏิเสธและความทึบแสงจะถูกตรวจสอบหลังจากเลือกแขนงที่ไม่ซ้ำกันได้แล้วเท่านั้น
+
+คลาสคงที่จะมีความสำคัญเหนือกว่า pattern: การสะกดคลาสทั้งคำถูกสงวนไว้ ไม่ใช่ token key ดังนั้น `text-center` จึงตั้งค่า `text-align` แม้ว่าจะมี `--text-center` อยู่ก็ตาม ในขณะที่ `fg-solid`, `b-solid/.5` และ `-mx-auto` ยังคงเข้าถึง token ชื่อ `solid` หรือ `auto` ได้ Pattern จะใช้ prefix ที่ยาวที่สุด Token ที่ไม่รู้จักใน family ที่เลือกจะรายงานข้อผิดพลาดโดยไม่ลอง prefix ที่สั้นกว่าใหม่ Token pattern ที่ใช้ prefix ร่วมกันสามารถอยู่ร่วมกันได้เมื่อ parameter namespace ต่างกัน Pattern ที่มาทีหลังจะแทนที่คำนิยามทั้งหมดที่มี prefix ที่ถอดรหัสแล้วและ namespace เดียวกัน รวมถึงโหมดพารามิเตอร์ เนื้อหา ต้นทาง และ dependency การลงทะเบียนแบบคงที่และแบบฟังก์ชันจะแทนที่รูปแบบและชื่อเดียวกันอย่างอิสระ
+
+ค่าลบและความทึบแสงใช้ได้กับชุดย่อยของ direct-value: placeholder ที่ไม่ระบุประเภทหนึ่งตัวและ native declaration หนึ่งรายการที่มีค่าทั้งหมดเป็น `var(--parameter)` `-m-md` ปฏิเสธ spacing token แบบตัวเลข ส่วน `-p-md` ไม่ถูกต้องเนื่องจาก padding ไม่รองรับค่าลบ `fg-red/.5` ใช้ความทึบแสงกับ color token โดยมีค่าความทึบแสงระหว่างศูนย์ถึงหนึ่ง ความสามารถเหล่านี้ไม่ได้ขยายไปยัง recipe แบบหลายการประกาศหรือ string-key ทั่วไป
+
+<ReferenceIllustration id="ambiguous-namespace" />
+
+### Static arguments \{#dynamic-values\}
+Function utility และ mixin รับพารามิเตอร์ตามตำแหน่ง: ไม่ระบุประเภท, `<integer>`, `<number>`, `<string>` หรือ `<custom-ident>` ค่าเริ่มต้นแบบสถิตใช้โคลอน เช่น `--cols <integer>: 2` ตัวเลขต้องเป็น numeric literal จำนวนคอลัมน์และ span ของ grid ต้องเป็นจำนวนเต็มบวก อาร์กิวเมนต์สตริงต้องมีเครื่องหมายคำพูด
+
+```css
+@utility pair(--size) {
+  width: var(--size);
+  height: var(--size);
+}
+```
+
+ใช้ `pair(2rem)` อาร์กิวเมนต์ของฟังก์ชันทั่วไปต้องทราบค่าแบบสถิต ฟังก์ชันหรือ mixin ที่มีพารามิเตอร์เดียวที่ไม่ระบุประเภทและไม่มีค่าเริ่มต้น พร้อม native declaration หนึ่งรายการที่มีค่าสมบูรณ์เป็น `var(--parameter)` จะรับนิพจน์ `var()` เชิงสัญลักษณ์ด้วย การอ้างอิงของผู้เรียกใช้ยังคงอยู่ครบถ้วนสำหรับการประเมินโดยเบราว์เซอร์ ฟังก์ชันอื่นจะปฏิเสธ `var()` ภายนอก, `attr()` และอาร์กิวเมนต์ที่ขึ้นกับเบราว์เซอร์ พารามิเตอร์ภายนอกที่ทราบค่าอาจถูกส่งต่อผ่าน `var(--parameter)`
+
+<StylesheetExample title="A parameter utility" source={"@utility pair(--size) { width: var(--size); height: var(--size); } @safelist 'pair(2rem)';"} />
+
+<ReferenceIllustration id="parameter-known-vs-live" />
+
+### `@mixin` และ `@apply` \{#reusing-a-matched-value\}
+Master คอมไพล์ชุดย่อยแบบสถิตของ [ข้อกำหนด CSS Mixins](https://drafts.csswg.org/css-mixins-1/#mixin-rule) ที่ยังอยู่ในขั้นทดลอง คำนิยามมีชื่อขึ้นต้นด้วยขีดกลางและต้องเป็นกฎระดับ stylesheet ที่ไม่มีเงื่อนไข Mixin ให้การนำ CSS กลับมาใช้ใหม่ โดยไม่ได้ลงทะเบียนคลาสของ Master
+
+```css
+@mixin --caption {
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+}
+.caption {
+  color: currentColor;
+  @apply --caption;
+  font-weight: 600;
+}
+@utility caption {
+  @apply --caption;
+}
+```
+
+`@apply` รับการเรียก mixin หนึ่งครั้งภายในกฎ native, utility หรือ mixin อื่น โดยไม่รับชื่อ utility หรือรายการคลาส การขยายค่าเกิดขึ้น ณ ตำแหน่งการประกาศที่เขียนไว้ โดยยังคงรายการซ้ำ, importance, selector, เงื่อนไข และการเป็นเจ้าของ URL ไว้
+
+กฎ native ที่ใช้ mixin จะถูกยุบให้แบนตามที่ CSS nesting อ่าน รายการ selector ของมันยังคงเป็นรายการ ดังนั้นแต่ละแขนงจึงยังคง specificity ของตัวเองและอาจตั้งชื่อ pseudo-element เช่น `::before` ได้ `&` แต่ละตัวใน nested selector จะรับทุกแขนงตามลำดับและอยู่ใน `:is()` เฉพาะในจุดที่การเขียนแขนงออกมาจะเปลี่ยนสิ่งที่มันจับคู่ กฎอาจอยู่ในบล็อก `@media`, `@supports`, `@container`, `@layer`, `@scope` และ `@starting-style` หรือบรรจุบล็อกเหล่านั้นไว้ได้ ส่วนบล็อก descriptor เช่น `@font-face` และ `@page` ไม่สามารถบรรจุ `@apply` ได้
+
+พารามิเตอร์สามารถใช้บนองค์ประกอบที่เรียกใช้ได้ รวมถึง `&:hover` และ condition wrapper การใช้พารามิเตอร์ข้ามองค์ประกอบ การกำหนดค่าใหม่ การแทรกค่าใน selector หรือเงื่อนไข คำนิยามแบบเรียกซ้ำ การโอเวอร์โหลด `@private` และประเภทที่ไม่รองรับจะรายงานข้อผิดพลาดในการคอมไพล์ ชุดย่อยแบบสถิตไม่ได้ดำเนินการประเมินพารามิเตอร์ที่ขึ้นกับเบราว์เซอร์, private property หรือฟังก์ชันอเนกประสงค์
+
+<ReferenceIllustration id="mixin-splice" />
+
+### Contents และ class wrappers \{#contents\}
+ใช้ `@contents` เพื่อระบุตำแหน่งที่การประกาศหรือกฎซ้อนของผู้เรียกใช้จะเข้าไปใน wrapper ที่ใช้ซ้ำได้
+
+```css
+@mixin --card-wide() {
+  @container card (width >= 40rem) { @contents { display: grid; } }
+}
+.card { @apply --card-wide { gap: 1rem; } }
+```
+
+`@contents;` แทรกเนื้อหาที่ส่งมาให้ `@contents { … }` ให้เนื้อหา fallback เฉพาะเมื่อการเรียกใช้ละเว้นบล็อกของมัน การระบุ `@apply --card-wide {}` ที่ว่างเปล่าอย่างชัดเจนจะระงับ fallback แต่ละตำแหน่ง contents จะแทรกบล็อกหนึ่งครั้ง โดยคงการประกาศ รายการซ้ำ และกฎซ้อนไว้ Mixin ที่ไม่มี `@contents` จะละเว้นบล็อกที่ส่งมาให้
+
+<ReferenceIllustration id="contents-default-vs-empty" />
+
+เนื้อหาที่ส่งมาให้ยังคงการผูกพารามิเตอร์ของผู้เรียกใช้ รวมถึงเมื่อถูกส่งต่อผ่านการเรียกใช้ซ้อนกัน Fallback ใช้การผูกของ mixin ที่นิยาม Custom property ปกติยังคงพฤติกรรม native CSS cascade การเรียกซ้อนกันแบบจำกัดได้รับอนุญาต ส่วนคำนิยามแบบเรียกซ้ำและการละเมิดขีดจำกัดความลึก/โหนดของการขยายค่าถือเป็นข้อผิดพลาด
+
+```css
+@mixin --hocus {
+  &:is(:hover, :focus-visible) { @contents; }
+}
+@utility emphasis { color: red; display: block; }
+```
+
+```html
+<button class="(color:red)@apply(--hocus)">Save</button>
+<div class="grid-cols(3)@apply(--card-wide)"></div>
+<div class="emphasis@apply(--hocus)!"></div>
+```
+
+`@apply(--name(...))` รับอาร์กิวเมนต์แบบสถิต Wrapper `@` หลายตัวจะซ้อนจากซ้ายไปขวา: `(color:red)@apply(--a)@apply(--b)` วาง `--a` ไว้นอก `--b` Utility จะส่งมอบการประกาศของมันเป็นหนึ่งบล็อก ดังนั้นการประกาศของตัว wrapper เองจึงถูกปล่อยออกมาหนึ่งครั้งต่อคลาส Selector suffix ยังคงตำแหน่งเดิมของมัน เครื่องหมาย `!` ที่ท้ายสุดจะทำเครื่องหมายให้ทุกการประกาศที่ขยายออกมาเป็น important ส่วนหัวของคลาสและ condition suffix อื่นๆ นอกเหนือจาก `@apply` เป็นตัวจัดลำดับคลาส: แต่ละแขนงเงื่อนไขชั้นนอกเป็นหนึ่งกฎที่จัดเรียงด้วยตัวเอง ในขณะที่ inner selector และเงื่อนไขของ mixin จะอยู่ในข้อความที่ปล่อยออกมาโดยไม่ย้ายคลาสไปยังระดับที่ช้ากว่า และการขยายค่ายังคงลำดับตามที่เขียนไว้ การขยายค่าที่ไม่ได้เพิ่มการประกาศ selector หรือเงื่อนไขจะจัดเรียงร่วมกับ single-declaration utilities หรือร่วมกับ native declarations สำหรับหัว `(property:value)` ส่วนการขยายค่าอื่นๆ จะจัดเรียงเป็น recipe การตรวจสอบและความขัดแย้งจะใช้กฎที่ขยายแล้ว
+
+คำนิยามที่ไม่ได้ใช้ เนื้อหาที่ถูกทิ้ง และบล็อก fallback ที่ไม่ได้ใช้จะไม่คง token หรือ keyframe ไว้ Native `@apply` ที่ถูกส่งมอบยังคงเป็น resource root ผ่านสัญญา emitted-globals ตำแหน่งการประกาศและ URL แบบสัมพัทธ์ยังคงไฟล์ที่นิยามหรือไฟล์ที่เรียกใช้ไว้
+
+<ReferenceIllustration id="contents-insertion" />
+
+### การแทนที่ทั้งคำนิยาม \{#whole-definition-replacement\}
+คำนิยามที่มาทีหลังจะแทนที่เนื้อหาทั้งหมดของการลงทะเบียนเดียวกัน การประกาศจะไม่ถูกผสานรวมกัน Static utility และ function utility ที่มีชื่อเดียวกันเป็นการลงทะเบียนแยกกัน Token pattern จะแทนที่เฉพาะแขนงที่มี prefix ที่ถอดรหัสแล้วและ namespace เดียวกัน
+
+```css
+@utility badge { color: red; padding: 1rem; }
+@utility badge { color: blue; }
+```
+
+`badge` ตอนนี้ปล่อยเฉพาะ `color: blue` เท่านั้น Padding ก่อนหน้าและ dependency ของมันหายไปแล้ว
+
+<ReferenceIllustration id="definition-replacement" />
+
+ชื่อ mixin มีคำนิยามสุดท้ายเพียงหนึ่งเดียว รวมถึงรายการพารามิเตอร์ เนื้อหา และ dependency คำนิยามที่ว่างเปล่าก็ยังคงถูกลงทะเบียนไว้ การเรียกซ้อนไปข้างหน้าจะแปลงค่าเทียบกับ registry สุดท้าย ไม่มีการโอเวอร์โหลดพารามิเตอร์
+
+<ReferenceIllustration id="independent-registrations" />
+
+### ขอบเขตคำนิยามและการนำเข้า \{#definition-scope-and-imports\}
+`@theme`, `@utility`, `@mixin`, `@custom-media` และ `@custom-container` เป็นคำนิยามระดับบนสุด การลงทะเบียนพวกมันภายใน layer หรือ conditional wrapper ถือเป็นข้อผิดพลาด เนื้อหาของ mixin อาจมี declaration, nested selector, เงื่อนไข native ที่รองรับ, `@apply` ซ้อน และ `@contents` การวางตำแหน่ง layer อยู่ที่จุดเรียกใช้
+
+คลาสจากการสแกนต้นทาง, safelist, engine API และการเปลี่ยนแปลง DOM ฝั่งรันไทม์ถือเป็น usage root `@apply` ใน native CSS ที่ถูกส่งมอบก็เป็น root เช่นกัน ส่วนที่อยู่ใน utility หรือ mixin ที่ไม่ได้ใช้ หรือใน stylesheet `@reference` ที่ไม่ได้ส่งมอบจะไม่เป็น การรวบรวม dependency เกิดขึ้นหลังจากการผูกพารามิเตอร์และการยุบ `ident()` Token ที่ถูกใช้งานจะคงลำดับการประกาศและ transitive dependency ไว้ Static token ยังคงเป็น root แม้ไม่มีผู้ใช้งาน การลบ root สุดท้ายจะปล่อยทรัพยากรของมัน ส่วนทรัพยากร native CSS ยังคงถูกตรึงไว้ผ่าน `emittedGlobals`
+
+Runtime manifest จะคงคำนิยามที่ไม่ได้ใช้ไว้สำหรับคลาส DOM ในอนาคต การสร้างตามการใช้งานจริงเกี่ยวข้องกับเอาต์พุต CSS และทรัพยากร การตัดทอน native CSS ยังคงเป็นแบบเลือกเปิดใช้ Keyframe ใช้กติกาการรักษาและตัดทอนแบบ native เดียวกันกับไฟล์ที่ประกาศมัน Qualified import ต้องมีเฉพาะ native CSS เท่านั้น ให้โหลดคำนิยามผ่าน import หรือ reference ที่ไม่มี qualifier
+
+### ลำดับความสำคัญของ Native property \{#literal-and-raw-values\}
+คลาส `(property:value)` แบบ native ยังคงความหมายของ CSS property อย่างอิสระจากการลงทะเบียน utility ภายใต้เงื่อนไขที่เท่ากัน single-declaration utilities และคลาส native declaration สามารถเขียนทับบางส่วนของ recipe ได้ ดูรายละเอียดกฎการจัดลำดับและการเขียนทับทั้งหมดได้ที่ [Declarations and values](/reference/rules/declarations#combining-declarations)
+
+### Native defaults \{#defaults\}
+เขียน native defaults ใน `@layer defaults`
+
+### Native components \{#components\}
+เขียน native component selectors ใน `@layer components`
+
+```css
+@layer components {
+  .button {
+    display: inline-flex;
+    padding: var(--spacing-md);
+    &:focus-visible { outline: 2px solid currentColor; }
+  }
+}
+```
+
+กฎ native จะถูกส่งมอบตามกราฟการนำเข้า stylesheet คำนิยาม utility ลงทะเบียนชื่อคลาส ส่วนคำนิยาม mixin ให้การนำ CSS กลับมาใช้ใหม่ผ่าน `@apply` ทั้งสองอย่างถูกใช้ระหว่างการคอมไพล์และปล่อย CSS ออกมาเฉพาะเมื่อถูกใช้งานเท่านั้น
+
+### การทำงานร่วมกับ Sass \{#sass-interoperability\}
+
+วางคำนิยาม CSS mixin ไว้ในไฟล์ `.css` เมื่อใช้ Sass ปัจจุบัน Dart Sass สงวน `@mixin --name` ไว้สำหรับการรองรับ CSS ในอนาคตและปฏิเสธไม่ให้เป็น Sass mixin ดูได้ที่ [ประกาศความเข้ากันได้ของ Sass](https://sass-lang.com/documentation/breaking-changes/css-function-mixin/) ไฟล์ SCSS อาจปล่อย at-rule แบบ native ออกมาผ่านการแทรกค่า (interpolation) ก่อนที่ Master CSS จะคอมไพล์:
+
+```scss
+@#{'mixin'} --card {
+  padding: 1rem;
+}
+
+.card { @apply --card; }
+```
+
+นี่คือการแทรกค่าของ Sass ไม่ใช่ syntax เพิ่มเติมของ Master CSS `@include` ของ Sass และ `@apply` ของ CSS ยังคงเป็นโครงสร้างที่แยกจากกัน
+
+### Theme selector wrappers \{#theme-wrappers\}
+Native selector และ query ใช้เปิดใช้งานการเขียนทับ theme Mixin สามารถให้เงื่อนไขคลาสที่ตรงกันได้:
+
+```css
+@mixin --ocean {
+  &:where([data-theme="ocean"], [data-theme="ocean"] *) { @contents; }
+}
+```
+
+ใช้ `(color:white)@apply(--ocean)` เพิ่ม `:host(...)` selector อย่างชัดเจนเมื่อกำหนดเป้าหมายไปที่ shadow host
+
+## ขอบเขตต้นทาง \{#source-boundaries\}
+นโยบายไฟล์เลือกตำแหน่งที่จะอ่าน candidate ส่วนนโยบาย candidate เลือกว่าสตริงคลาสแบบสมบูรณ์ใดที่ยังคงมีสิทธิ์ Directive เหล่านี้ไม่ได้เปลี่ยน parser หรือเปลี่ยนข้อความต้นทางใดๆ ให้กลายเป็น utility ที่ถูกต้อง ดูการตั้งค่าและการแก้ไขปัญหาได้ที่ [Scanning class names](/guide/scanning-and-pruning) และดู syntax ต้นทางที่รองรับและวงจรชีวิตได้ที่ [Extraction](/reference/rules/extraction)
+
+<ReferenceIllustration id="scanning-two-filters" />
+
+### `@source` \{#source\}
+ต้นทางแอปพลิเคชันทั่วไปใช้การค้นหาเริ่มต้นของ integration และ CLI เพิ่มข้อยกเว้นอย่างชัดเจนเมื่อจำเป็น:
+
+```css
+@source "../content/**/*.mdx";
+```
+
+### `@source not` \{#source-not\}
+ยกเว้นไฟล์ที่ตรงกันออกจากชุดต้นทาง:
+
+```css
+@source not "../content/drafts/**";
+```
+
+กลุ่มปีกกาเช่น `{a,b}` จะขยายเป็น pattern แยกกัน หนึ่ง pattern อาจมีกลุ่มปีกกาได้สูงสุด 64 กลุ่มและขยายได้สูงสุด 1,024 pattern
+
+Include จะถูกรวมเข้าด้วยกันแบบ union จากนั้น exclude ทั้งหมดจะถูกหักออก Pattern สัมพัทธ์ทุกตัวจะแปลงค่าจาก stylesheet ที่ประกาศมัน รวมถึง `src/**` เปล่าๆ, `./src/**`, ไฟล์ที่นำเข้า และ `@source not` ส่วน reference ไม่ได้เพิ่มแหล่งสแกน
+
+API ที่แปลงค่าไฟล์ต้องการไฟล์ที่ประกาศหรือ base file ที่ระบุชัดเจน การตรวจสอบ directive เฉพาะต้นทางสามารถส่งคืนเมทาดาต้าที่ยังไม่ได้แปลงค่าได้ และต้องไม่สร้างฐานระบบไฟล์ขึ้นมาเอง ตัวเลือก `cwd` แบบ programmatic ของ scanner ยังคงความหมายเดิมสำหรับตัวเลือก scanner ที่ส่งผ่าน API นั้นโดยตรง
+
+## นโยบาย Candidate \{#candidate-policy\}
+### `@safelist` \{#safelist\}
+เพิ่ม candidate คลาสแบบสมบูรณ์ที่ไม่สามารถปรากฏตรงๆ ในต้นทางที่สแกน:
+
+```css
+@safelist "(opacity:1)";
+@safelist "bg-blue-60@dark";
+```
+
+Candidate ใช้นโยบายการจับคู่และการวินิจฉัยเดียวกันกับคลาสที่ถูกค้นพบ ให้จำกัดทางเลือกแบบไดนามิกไว้และระบุให้ชัดเจน
+
+เพื่อรักษาคำนิยามแอนิเมชันที่มีชื่อไว้โดยไม่ต้องสร้างคลาสหรือการประกาศแอนิเมชัน ให้ใช้เป้าหมาย keyframe อย่างชัดเจน:
+
+```css
+@safelist keyframes "fade" "pop";
+```
+
+แต่ละสตริงในเครื่องหมายคำพูดคือชื่อ CSS animation แบบสมบูรณ์หนึ่งชื่อ ชื่อคำนึงถึงตัวพิมพ์เล็ก-ใหญ่และรองรับ CSS escape ช่องว่างภายในสตริงเป็นส่วนหนึ่งของชื่อ ไม่มีการขยาย wildcard หรือการแยกคลาส ชื่อที่ขาดหายไป ชื่อที่ไม่มีเครื่องหมายคำพูด เครื่องหมายจุลภาค และ safelist directive ซ้อนกันถือเป็นข้อผิดพลาด ชื่อที่ไม่มีอยู่ในกราฟ import/reference ทั้งหมดจะสร้างคำเตือน Safelist จะผสานรวมกันภายในกราฟของแต่ละ entry และถูกถอนออกเมื่อต้นทางหรือ directive ของมันถูกลบ `@reference` ไม่ได้นำเข้า safelist root ไม่มี keyframe blocklist หรือเป้าหมาย prune/preserve keyframe แยกต่างหาก
+
+### `@blocklist` \{#blocklist\}
+ลบ candidate แบบสมบูรณ์ที่ไม่ต้องการด้วยสตริงตรงตัวหรือ wildcard pattern `*` และ `?`:
+
+```css
+@blocklist "debug-*";
+@blocklist "example-token";
+```
+
+ไวยากรณ์ของ stylesheet ไม่ได้ตีความ pattern ที่คั่นด้วยเครื่องหมายทับเป็น regular expression นโยบาย wildcard อยู่ใน blocklist ส่วน safelist ใช้สำหรับคลาสแบบสมบูรณ์
+
+## การรักษา Native CSS \{#native-css-preservation\}
+การตัดทอน native CSS จะลบแขนง class-selector ที่ไม่ได้ใช้งานออกและทำให้ keyframe พร้อมใช้งานตามความต้องการ เป็นนโยบายของ stylesheet ที่แยกจากการสร้าง utility class [Optimizing CSS delivery](/guide/optimizing-css-delivery#native-pruning) สอนว่าควรเปิดใช้งานเมื่อใด ส่วน [Scanning directives](/reference/directives/scanning) ดูแลตัวกรองต้นทางและ candidate
+
+<ReferenceIllustration id="pruning-file-boundary" />
+
+Native CSS จะถูกเก็บรักษาไว้ตามค่าเริ่มต้น แม้ว่าจะมีการส่งรายการคลาสให้ก็ตาม ตั้งค่า
+`pruneNativeCSS: true` ใน integration หรือ stylesheet API เพื่อตัดทอนต้นทางที่เป็นของโปรเจกต์
+Package CSS จะยังคงถูกเก็บรักษาไว้เว้นแต่ต้นทางของมันเองจะเลือกเปิดใช้อย่างชัดเจน
+
+### `@prune native` \{#prune-native\}
+
+```css
+@prune native;
+.used { color: red; }
+.unused { color: blue; }
+```
+
+Directive นี้เลือกเปิดใช้การตัดทอนเฉพาะไฟล์ที่ประกาศมันเท่านั้น ไม่ได้ส่งต่อไปยัง
+stylesheet ที่นำเข้า `@preserve native;` มีความสำคัญเหนือกว่าในไฟล์เดียวกัน
+รวมถึงเมื่อ integration เปิดใช้การตัดทอนทั้งโปรเจกต์ สวิตช์เอาต์พุตแบบ native
+`preserveNativeCSS: false` แยกต่างหากและจะระงับเอาต์พุตแบบ native
+โดยไม่คำนึงถึง directive ทั้งสอง
+
+### `@preserve native` \{#preserve-native\}
+ใช้ `@preserve native;` เมื่อ stylesheet ที่จัดการโดย Master มีกฎคลาส native CSS ที่ต้องไม่ถูกลบออกโดยการตัดทอน native CSS
+
+```css
+@import "@master/css";
+@preserve native;
+
+.injected-by-payment-widget {
+  color: blue;
+}
+```
+
+Stylesheet ยังคงถูกประมวลผลโดย Master CSS กฎคลาสแบบ native จะถูกคงไว้แม้ว่าจะไม่มีต้นทางที่สแกนใช้คลาสเหล่านั้นก็ตาม การปรับมาตรฐานของคอมไพเลอร์ตามปกติยังคงมีผล นโยบายนี้ไม่ได้บังคับให้คลาสที่จัดการแล้วซึ่งไม่ได้ใช้งานเข้าไปในเอาต์พุตที่สร้างขึ้น และไม่ได้หมายความว่าไบต์ CSS ดั้งเดิมจะถูกเก็บรักษาไว้
+
+<ReferenceIllustration id="preserve-wins" />
+
+### กราฟการนำเข้า \{#import-graph\}
+CSS import ที่แปลงค่าแล้วจะยังคงขอบเขตต้นทางของตัวเองไว้ ดังนั้นนโยบายของแต่ละไฟล์จึง
+มีผลกับไฟล์นั้นเพียงไฟล์เดียว ไฟล์ที่นำเข้าไม่สามารถเปิดใช้การตัดทอนใน
+dependency ของมันได้ ภายใต้ `pruneNativeCSS: true` dependency ที่เป็นของโปรเจกต์จะเข้าร่วมด้วย
+เว้นแต่จะประกาศ `@preserve native;` ส่วนสไตล์ของแพ็กเกจและระยะไกลไม่ได้กลายเป็น
+ของโปรเจกต์เพียงเพราะโปรเจกต์นำเข้าพวกมัน Qualified import ยังคงรักษา
+media, supports และ layer wrapper ของมันไว้
+
+```css name=src/style.css
+@prune native;
+@import "@master/css";
+@import "./cards.css";
+```
+
+```css name=src/cards.css
+@prune native;
+.card { border: 1px solid rgb(0 0 0 / 12%); }
+.unused-card { color: red; }
+```
+
+เมื่อมี `card` ในต้นทางที่สแกน เอาต์พุตจะเก็บ `.card` และลบ `.unused-card`
+หากไม่มี directive ใน `cards.css` กฎทั้งสองจะยังคงอยู่
+
+### ขอบเขต Root \{#root-scope\}
+การเปิดใช้งานเป็นของแต่ละไฟล์ต้นทาง การกรองใช้ขอบเขตการใช้งานของ root
+ที่นำเข้ามัน ดังนั้นไฟล์ที่ใช้ร่วมกันซึ่งเลือกเปิดใช้จึงสามารถเก็บคลาสที่แตกต่างกันภายใต้
+root ที่ต่างกันได้ ไฟล์ที่ถูกนำเข้าโดยตรงจาก JavaScript หรือเส้นทางของเฟรมเวิร์ก
+จะกลายเป็น root ของตัวเองก็ต่อเมื่อการนำเข้านั้นเข้าสู่ pipeline ของ Master CSS
+
+ตามค่าเริ่มต้น root จะใช้ขอบเขต scanner แบบโกลบอล `@source`, `@source not`,
+`@safelist` และ `@blocklist` ที่ใดก็ตามในกราฟการนำเข้าของ root จะทำให้มันแคบลงหรือกว้างขึ้น
+directive ในไฟล์ที่นำเข้าจะผสานรวมเข้ากับทุก root ที่นำเข้ามัน และ
+pattern สัมพัทธ์จะแปลงค่าจากไฟล์ที่ประกาศ
+
+```css name=app/a/a.css
+@prune native;
+@import "@master/css";
+@source "./page.html";
+@import "../shared.css";
+```
+
+```css name=app/shared.css
+@prune native;
+@blocklist "debug-*";
+.shared-card { border: 1px solid rgb(0 0 0 / 12%); }
+.only-used-in-b { color: blue; }
+.debug-outline { outline: 1px solid red; }
+```
+
+หาก `app/a/page.html` ใช้เฉพาะ `shared-card` เอาต์พุตของ `a.css` จะเก็บ
+`.shared-card` และลบ `.only-used-in-b` กับ `.debug-outline` ส่วน root ระดับเดียวกัน
+`b.css` ที่หน้าของมันใช้ `only-used-in-b` จะเก็บกฎนั้นจากไฟล์เดียวกัน
+
+### การกรองกฎ \{#rule-filtering\}
+กฎ class selector จะถูกเก็บไว้เมื่อคลาสใดๆ ในแขนง selector ของมันถูก
+ใช้งาน แขนงที่ไม่ได้ใช้งานจะถูกลบออกจากรายการ selector การตรวจสอบใช้ชื่อคลาส
+ไม่ใช่ความสัมพันธ์ของ DOM: สำหรับ `.card .title` การพบ `card` หรือ `title` อย่างใดอย่างหนึ่ง
+จะคงแขนงนั้นไว้ ดังนั้นกฎที่ถูกคงไว้จึงอาจยังไม่ตรงกับองค์ประกอบใดเลยก็ได้
+
+```css
+@prune native;
+body { margin: 0; }
+.card, .unused:hover { border: 1px solid rgb(0 0 0 / 12%); }
+@media (width >= 48rem) {
+  .card .title { font-weight: 700; }
+  .debug-card { outline: 1px solid red; }
+}
+```
+
+เมื่อ `card` และ `title` ถูกใช้งาน เอาต์พุตจะเก็บ `body`, `.card` และ
+`.card .title` และลบ `.unused:hover` กับ `.debug-card` กฎที่ไม่มี class
+selector เช่น `body`, `html` และ `:root` จะถูกเก็บไว้เสมอ บล็อก at-rule ที่
+ว่างเปล่าจากการตัดทอนจะถูกลบออก
+
+<ReferenceIllustration id="pruning-selector-branches" />
+
+### การอ้างอิง Manifest \{#manifest-references\}
+กฎ native ที่ถูกเก็บไว้ซึ่งอ่าน `var(--*)` หรือระบุชื่อ manifest animation จะคง
+ตัวแปร theme และ keyframe ที่ตรงกันจากกราฟ entry ของโปรเจกต์ไว้ กฎที่ถูกลบ
+จะไม่คงสิ่งใดไว้ [Token ที่ถูกลบ](/reference/directives/theme#theme-removal) ไม่ใช่ตัวแปร
+theme ดังนั้นการอ่านชื่อของมันจึงไม่คงสิ่งใดไว้
+
+```css
+@prune native;
+@import "@master/css";
+@theme { --color-primary: #175cff; }
+
+.notice { color: var(--color-primary); }
+.unused-notice { color: var(--color-primary); }
+```
+
+หากใช้เฉพาะ `notice` ระบบจะปล่อย `--color-primary` เพราะ `.notice` ถูกเก็บไว้
+ส่วน `.unused-notice` จะถูกลบออก
+
+### คลาสที่ถูกรวมไว้ \{#included-classes\}
+`@safelist` ทำเครื่องหมายคลาส native ว่าถูกใช้งานเมื่อมาจากต้นทางภายนอกที่มีขอบเขตจำกัด
+ดังนั้นการตัดทอนจึงเก็บกฎของพวกมันไว้ แต่ไม่ได้แทนที่คลาสแอปพลิเคชันที่
+เขียนไว้ในต้นทางที่สแกน
+
+```css
+@prune native;
+@safelist "dialog-open dialog-closing";
+.dialog-open { overflow: hidden; }
+.dialog-closing { pointer-events: none; }
+```
+
+### Native keyframes \{#native-keyframes\}
+ประกาศ keyframe ใน native CSS และเลือกเปิดใช้เอาต์พุตตามการใช้งานในไฟล์ที่เป็นเจ้าของ:
+
+```css
+@prune native;
+@theme { --animate-reveal: reveal .2s ease-out both; }
+@keyframes reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@safelist keyframes "external-enter" "external-exit";
+@keyframes external-enter { from { opacity: 0; } to { opacity: 1; } }
+@keyframes external-exit { from { opacity: 1; } to { opacity: 0; } }
+```
+
+Keyframe ใช้กติกาไฟล์เดียวกับกฎคลาส native ตามค่าเริ่มต้นพวกมันคือ native CSS: พวกมันจะอยู่ในเอาต์พุตตามตำแหน่งและตรงตามตัวอักษร และ Master CSS จะไม่ปล่อยพวกมันซ้ำอีก `@prune native;` เปลี่ยน keyframe ของไฟล์ให้เป็นคำนิยามตามการใช้งาน เช่นเดียวกับ token: พวกมันจะออกจากเอาต์พุต native และเอาต์พุตที่ใช้งานจะปล่อยมันออกมาพร้อมกับ CSS ที่สร้างขึ้น `@preserve native;` ชนะเมื่อปรากฏทั้งคู่ นโยบายนี้มีผลเฉพาะไฟล์ที่ประกาศเท่านั้นและไม่ได้ส่งต่อผ่านการนำเข้า ตัวเลือก `pruneNativeCSS` ยังคงขอบเขตไฟล์ที่เป็นของโปรเจกต์ Package CSS ยังคงถูกเก็บรักษาไว้เว้นแต่จะเลือกเปิดใช้การตัดทอนอย่างชัดเจน `preserveNativeCSS: false` ระงับการส่งมอบแบบ native แต่คำนิยามตามการใช้งานยังคงถูกปล่อยออกมาในจุดที่ถูกใช้
+
+### Keyframe usage roots \{#keyframe-usage-roots\}
+
+Animation utilities, การประกาศแอนิเมชันแบบ native, static animation token และ keyframe safelist จะใช้คำนิยามที่ตรงกัน การวิเคราะห์จะติดตามค่า shorthand, รายการชื่อแอนิเมชัน, ตัวแปรซ้อนกัน, fallback, การเขียนทับตามขอบเขต และ transitive token dependency คำนิยามที่ถูกใช้งานจะใช้ token ที่เฟรมของมันอ่านด้วย ส่วนคำนิยามแบบ native จะให้เฉพาะ token เหล่านั้น เนื่องจาก stylesheet ของมันเป็นตัวส่งมอบเฟรม ชื่อแบบไดนามิกที่ยังไม่ได้แปลงค่าจะใช้คำนิยามที่เป็นไปได้ทั้งหมดในกราฟการคอมไพล์อย่างระมัดระวังและสร้างข้อมูลวินิจฉัย
+
+<ReferenceIllustration id="keyframe-reachability" />
+
+### เงื่อนไขและข้อจำกัดของ Keyframe \{#keyframe-conditions-and-restrictions\}
+
+คำนิยามตามการใช้งานที่ถูกปล่อยออกมาจะถูกครอบด้วยกฎเงื่อนไขและ layer ที่มันถูกประกาศไว้ รวมถึง layer ของ qualified import และจะตามหลัง layer ที่ถูกสร้างขึ้น คำนิยามของหนึ่ง container ใช้ wrapper เดียวกัน คำนิยามชื่อเดียวกันยังคงแยกจากกันตามลำดับการประกาศ เบราว์เซอร์จะเป็นผู้ตัดสินว่าคำนิยามใดชนะ ชื่อจะถูกถอดรหัสและคำนึงถึงตัวพิมพ์เล็ก-ใหญ่ Anonymous layer ไม่สามารถเข้าซ้ำได้ ดังนั้น on-demand keyframe ที่อยู่ในนั้นหรือนำเข้าสู่สิ่งนั้นจึงเป็นข้อผิดพลาดในการคอมไพล์ ให้ตั้งชื่อ layer หรือเก็บรักษาไฟล์ไว้ เฟรมของพวกมันถูกปล่อยออกมาห่างจาก stylesheet ดังนั้น `url()` แบบสัมพัทธ์ภายในนั้นจึงเป็นข้อผิดพลาดในการคอมไพล์ ให้ใช้ URL แบบสัมบูรณ์หรือเก็บรักษาไฟล์ไว้ Definition ID มาจาก `package.json` ที่มีชื่อที่ใกล้ที่สุดของไฟล์ที่ประกาศและเส้นทางสัมพัทธ์ของแพ็กเกจ ดังนั้นโปรเจกต์เดียวกันจึงปล่อย CSS ที่เหมือนกันทุกประการจากไดเรกทอรี checkout หรือการติดตั้งใดๆ การเปลี่ยนชื่อแพ็กเกจนั้นจะเปลี่ยน ID ไฟล์ที่อยู่นอกแพ็กเกจที่มีชื่อใดๆ จะกลับไปใช้เส้นทางสัมบูรณ์
+
+### การเป็นเจ้าของทรัพยากร Keyframe \{#keyframe-resource-ownership\}
+
+เฟรมบรรจุการประกาศแบบ native ไม่รองรับ directive ซ้อนกันและ `@apply` ภายในเฟรม Utility และ mixin ที่ไม่ได้ใช้ กฎ native ที่ถูกตัดทอน และสไตล์อ้างอิงที่ไม่ได้ส่งมอบไม่ได้สร้าง usage root `@reference` ทำให้คำนิยามพร้อมใช้งานตามความต้องการโดยไม่ได้นำเข้านโยบายการเก็บรักษาหรือ safelist ของมัน Native keyframe ที่มี URL แบบสัมพัทธ์ยังคงอยู่กับ stylesheet ของมัน Native keyframe ของโปรเจกต์หรือ base manifest ก็เป็นแบบตามการใช้งานเช่นกันใน stylesheet ที่ไม่ได้ส่งมอบพวกมัน Emitted globals จะแสดงรายการ keyframe ที่เอาต์พุตส่งมอบ ไม่ว่าจะแบบ native หรือตามการใช้งาน เพื่อไม่ให้เอาต์พุตอื่นปล่อยซ้ำอีก สำหรับชื่อแอนิเมชันที่ถูกเพิ่มเข้ามาโดย JavaScript เท่านั้น ให้ใช้ `@safelist keyframes "reveal";`
+
+### อายุการใช้งานของ Runtime keyframe \{#runtime-keyframe-lifetime\}
+
+รันไทม์ติดตาม definition ID แยกจากชื่อและแทรกคำนิยามตามการใช้งานลงใน stylesheet ของตัวเอง การลบออกจาก DOM จะปล่อยคำนิยามก็ต่อเมื่อไม่มีการใช้งานแบบ native, static token หรือ safelist ใดใช้อยู่อีกต่อไป HMR จะแทนที่คำนิยามและ emitted globals ไปพร้อมกัน ส่วน SSR hydration ใช้ ID และลำดับทรัพยากรเดียวกัน Linked stylesheet ยังคงเป็น CSS ปกติโดยไม่มีไฟล์คู่กันหรือ marker ใดๆ
+
+<StylesheetExample title="Native keyframes" source={"@keyframes fade-in { to { opacity: 1; } }"} />

@@ -1,0 +1,95 @@
+---
+{
+  "title": "ตั้งค่า Master CSS ใน Storybook",
+  "description": "โหลดสไตล์ของแอปพลิเคชันเข้าไปใน preview iframe ของ Storybook และตรวจสอบ story ทั้งในโหมดพัฒนาและ production ด้วย Vite builder",
+  "category": "การผสานรวม"
+}
+---
+
+import InstallationPreview from '@master/internal-site/demo/DemoInstallation.astro'
+import IntegrationCover from '~/site/components/IntegrationCover.astro'
+import light from '~/site/assets/images/integrations/storybook/cover-light.webp'
+import dark from '~/site/assets/images/integrations/storybook/cover-dark.webp'
+
+<IntegrationCover images={{ light, dark }} alt="Master CSS × Storybook" />
+
+ใช้ CSS entry ของแอปพลิเคชันใน preview iframe ของ Storybook ซึ่งเป็นจุดที่ story ถูกเรนเดอร์ เริ่มต้นจากแอปพลิเคชันที่ใช้ Master CSS อยู่แล้วและ [ติดตั้ง Storybook แล้ว](https://storybook.js.org/docs/get-started/install) สูตรนี้ใช้ React, Vite builder และ Master CSS โหมด static ให้ตั้งค่าแอปพลิเคชันด้วย [Vite integration](/guide/installation/vite#react) ก่อน เฟรมเวิร์กอื่นที่ใช้ Vite จะใช้แพ็กเกจ Storybook และไวยากรณ์ story ของตัวเอง
+
+## นำเข้า CSS entry ที่ใช้ร่วมกัน \{#import-the-shared-css-entry\}
+โดยปกติ [Vite builder](https://storybook.js.org/docs/builders/vite) ของ Storybook จะอ่านการตั้งค่า Vite ของแอปพลิเคชัน ให้คงการลงทะเบียน `masterCSS()` ไว้ที่นั่นเพียงครั้งเดียว จากนั้นนำเข้า stylesheet ของแอปพลิเคชันจาก `.storybook/preview.ts` โดยคง preview decorators และ parameters ที่มีอยู่เดิมไว้
+
+การนำเข้านี้จะจัดสไตล์ให้กับ story ภายใน preview iframe ไม่ได้จัดสไตล์ให้กับแถบด้านข้างหรือแถบเครื่องมือของ Storybook
+
+```ts name=.storybook/preview.ts
+import type { Preview } from '@storybook/react-vite'
+
+import '../src/index.css'
+
+const preview: Preview = {
+  parameters: {},
+}
+
+export default preview
+```
+
+## ตรวจสอบ story จริง \{#verify-an-actual-story\}
+คง `@import '@master/css';` ของแอปพลิเคชันไว้ใน `src/index.css` สร้าง story นี้ภายใน story glob ที่ตั้งค่าไว้ ชื่อคลาสแบบสมบูรณ์ของมันจะกลายเป็นส่วนหนึ่งของ static CSS build:
+
+<InstallationPreview>
+
+```tsx name=src/MasterCSS.stories.tsx
+import type { Meta, StoryObj } from '@storybook/react-vite'
+
+const meta = { title: 'Master CSS/Installation' } satisfies Meta
+export default meta
+
+type Story = StoryObj<typeof meta>
+
+export const Check: Story = {
+  render: () => (
+    <p id="master-check" className="w-fit m(0) p-md b-solid b(1) b-line-divider r-md text-sm font-regular bg-surface-raised fg-text-strong">
+      Hello World
+    </p>
+  )
+}
+```
+
+</InstallationPreview>
+
+รัน `npm run storybook` และเปิด **Master CSS / Installation / Check** ย่อหน้าควรมีพื้นผิวที่ยกขึ้น มุมโค้ง และระยะห่างภายใน `1rem` ลองเปลี่ยน `p-md` เป็น `p-lg` ใน story: ระยะห่างภายในควรขยายเป็น `1.5rem` คืนค่าเดิม จากนั้น build preview สำหรับ production:
+
+```bash
+npm run build-storybook
+```
+
+ให้บริการ `storybook-static` ด้วย HTTP server และเปิด story เดิม ตรวจสอบ preview iframe ของมัน ไม่ใช่เอกสาร manager: stylesheet และย่อหน้าอยู่ในเอกสารที่แยกกันนั้น โหมด static จะสร้าง CSS ไว้ล่วงหน้า แต่ Storybook ยังคงต้องการ JavaScript เพื่อเรนเดอร์ story
+
+หากแอปถูกจัดสไตล์แต่ story ไม่ถูกจัดสไตล์ ให้ตรวจสอบการนำเข้า CSS ใน `preview.ts` ก่อน จากนั้นยืนยันว่าปลั๊กอิน Master CSS ทำงานใน builder ของ Storybook ด้วยการเรนเดอร์แบบ static ให้คงสตริงคลาสแบบสมบูรณ์ไว้ในต้นทางของ story หรือเพิ่มไดเรกทอรี story ลงใน `@source` เมื่อมันอยู่นอกไฟล์ที่แอปพลิเคชันสแกน
+
+ชอบ Master CSS ไหม? [ติดดาวบน GitHub](https://github.com/master-co/css) เพื่อช่วยให้นักพัฒนาคนอื่นค้นพบ
+
+## ลงทะเบียน Vite integration แยกต่างหากเมื่อจำเป็น \{#register-a-separate-vite-integration-when-needed\}
+หากการตั้งค่า Storybook ของคุณตั้งใจไม่โหลดการตั้งค่า Vite ของแอปพลิเคชัน ให้ลงทะเบียน Master CSS ใน `viteFinal` ผสานสิ่งนี้เข้ากับการตั้งค่าที่มีอยู่ โดยคง story globs, addons และ framework settings เดิมไว้ ข้ามการลงทะเบียนนี้เมื่อปลั๊กอินของแอปพลิเคชันถูกโหลดอยู่แล้ว
+
+```ts name=.storybook/main.ts
+import type { StorybookConfig } from '@storybook/react-vite'
+
+const config: StorybookConfig = {
+  framework: '@storybook/react-vite',
+  stories: ['../src/**/*.stories.@(js|jsx|mjs|ts|tsx)'],
+  async viteFinal(config) {
+    const { mergeConfig } = await import('vite')
+    const { default: masterCSS } = await import('@master/css-vite')
+
+    return mergeConfig(config, {
+      plugins: [
+        masterCSS()
+      ]
+    })
+  }
+}
+
+export default config
+```
+
+ใช้แพ็กเกจ Storybook ที่ตรงกับเฟรมเวิร์กและ builder ของคุณ Hook `viteFinal` ใช้กับ Vite builder ส่วน Storybook ที่ใช้ Webpack ต้องการ [Webpack integration](/guide/installation/webpack) ของตัวเอง

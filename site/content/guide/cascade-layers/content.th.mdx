@@ -1,0 +1,66 @@
+---
+title: "เลเยอร์คาสเคด (Cascade layers)"
+description: "แทนที่ค่าของคอมโพเนนต์ที่ใช้ร่วมกันด้วยยูทิลิตี้ และวินิจฉัยความขัดแย้งของกฎ, CSS นอกเลเยอร์ และผลกระทบของความสำคัญ (importance)"
+figures: {"CascadeIllustration":{"title":"เลเยอร์ที่อยู่ด้านหลังกำหนด padding เฉพาะจุด","alt":"เลเยอร์ที่มีชื่อเรียงตามลำดับ theme, base, defaults, components, utilities คอมโพเนนต์ประกาศ padding 1.5rem แต่ p-sm ในเลเยอร์ utilities ที่อยู่ด้านหลังใช้ค่า 0.75rem กับองค์ประกอบเดียวกัน","caption":"ในบรรดาการประกาศปกติเหล่านี้ utilities ชนะ components การสลับลำดับคลาสใน HTML ก็ยังได้ผลลัพธ์เดิม","description":[{"title":"กำหนดลำดับ","text":"พรีเซ็ตประกาศเลเยอร์ตามลำดับ theme, base, defaults, components, utilities"},{"title":"เปรียบเทียบการประกาศ","text":"คอมโพเนนต์ collection-card แบบเนทีฟกำหนด padding 1.5rem ส่วน p-sm ที่ใช้กับองค์ประกอบเดียวกันกำหนด padding 0.75rem ในเลเยอร์ utilities ที่อยู่ถัดมา"},{"title":"สังเกตผลลัพธ์","text":"ในบรรดาการประกาศปกติเหล่านี้ ยูทิลิตี้เป็นฝ่ายชนะ ที่ขนาดฟอนต์ราก 16px ค่า computed padding จะเป็น 12px"}]},"GuideStudy:unlayered-obstacle":{"title":"กฎนอกเลเยอร์ชนะกฎปกติในเลเยอร์","alt":"แผนภาพวาง utilities ถัดจาก components และวางกฎนอกเลเยอร์ไว้เหนือทั้งสองเลเยอร์ padding ที่ชนะมาจากกฎนอกเลเยอร์","caption":"เปรียบเทียบการประกาศปกติของผู้เขียนสไตล์ ส่วนการประกาศแบบ important จะใช้ลำดับความสำคัญของเลเยอร์ที่ต่างออกไป"}}
+---
+
+import GuideStudy from '~/site/content/guide/components/GuideStudy.astro'
+import CascadeIllustration from './components/CascadeIllustration.astro'
+import DemoConfiguredExample from '@master/internal-site/demo/DemoConfiguredExample.astro'
+
+## ภาพรวม [sr-only] \{#overview\}
+ปรับแต่งเฉพาะจุดได้โดยไม่ต้องเพิ่ม specificity ของตัวเลือก วางกฎคอมโพเนนต์ที่ใช้ร่วมกันไว้ในเลเยอร์ `components` และให้ยูทิลิตี้ของแต่ละอินสแตนซ์แทนที่พร็อพเพอร์ตี้ที่ต้องการเปลี่ยน
+
+<CascadeIllustration />
+
+## แทนที่ค่าคอมโพเนนต์เฉพาะจุด \{#override-a-component-locally\}
+
+CSS cascade layers กำหนดลำดับให้กับกลุ่มของการประกาศก่อนที่จะเปรียบเทียบ specificity ของตัวเลือก เก็บการจัดสไตล์คอมโพเนนต์ที่ใช้ซ้ำได้ไว้ในเลเยอร์ components จากนั้นใช้ยูทิลิตี้เมื่อมีอินสแตนซ์หนึ่งต้องการค่าที่ต่างออกไป:
+
+<DemoConfiguredExample name="layer-local-override" title="คอมโพเนนต์ที่ใช้ร่วมกัน กับการปรับแต่งเฉพาะจุด" source={`@layer components {
+  .collection-card {
+    padding: 1.5rem;
+    border: 1px solid var(--color-line-divider);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface-raised);
+  }
+}`} html={'<div class="grid-cols(1) gap-lg wrap-anywhere"><article class="collection-card"><h2 class="m(0) text-lg font-regular">Release notes</h2><p class="mt-xs mb(0) text-sm fg-text-muted">Updates for your workspace.</p></article><article class="collection-card p-sm"><h2 class="m(0) text-lg font-regular">Release notes</h2><p class="mt-xs mb(0) text-sm fg-text-muted">Updates for your workspace.</p></article></div>'} caption="การ์ดทั้งสองมีเนื้อหาและคลาสคอมโพเนนต์เหมือนกัน ใบแรกมี padding 24px ใบที่สองเพิ่ม p-sm และมี padding 12px ที่ขนาดฟอนต์ราก 16px ของพรีวิว ส่วนรัศมี เส้นขอบ และพื้นผิวยังคงเหมือนเดิม" />
+
+พรีเซ็ตกำหนดลำดับนี้สำหรับการประกาศปกติ:
+
+```css
+@layer theme, base, defaults, components, utilities;
+```
+
+ยูทิลิตี้ `p-sm` มีลำดับความสำคัญเหนือกว่าการประกาศ padding ของคอมโพเนนต์ ไม่ว่าคลาสนั้นจะปรากฏในตำแหน่งใดของแอตทริบิวต์ HTML ดู [สัญญาคาสเคด](/reference/rules/layers#how-layers-control-the-cascade) เพื่อศึกษาลำดับและขอบเขต
+
+ยูทิลิตี้จะเปลี่ยนเฉพาะ padding เท่านั้น ไม่ได้แทนที่คอมโพเนนต์หรือลบการประกาศอื่นๆ ออก ทำให้ปรับแต่งเฉพาะจุดเล็กๆ น้อยๆ ได้โดยไม่ต้องสร้างตัวแปรคอมโพเนนต์เพิ่มหรือใช้ `!important`
+
+## เก็บกฎเนทีฟไว้ในเลเยอร์ที่ตั้งใจ \{#keep-native-rules-in-the-intended-layer\}
+
+กฎปกติที่อยู่นอกทุกเลเยอร์จะมีลำดับความสำคัญเหนือกว่ากฎปกติที่อยู่ในเลเยอร์ที่มีชื่อ หากยูทิลิตี้คอมไพล์แล้วแต่ดูเหมือนไม่ทำงาน ให้มองหากฎคอมโพเนนต์ที่อยู่นอกเลเยอร์:
+
+```css
+/* กฎปกตินี้ชนะยูทิลิตี้ padding ที่อยู่ในเลเยอร์ */
+.collection-card {
+  padding: 1.5rem;
+}
+```
+
+ย้ายกฎที่ใช้ร่วมกันนั้นเข้าไปใน `@layer components` เมื่อต้องการให้ยูทิลิตี้สามารถแทนที่ค่าได้ หลีกเลี่ยงการเพิ่ม `!important` เพียงเพื่อชดเชยขอบเขตเลเยอร์ที่ไม่ได้ตั้งใจ
+
+<GuideStudy id="unlayered-obstacle" />
+
+เลเยอร์ไม่ได้มาแทนที่ส่วนที่เหลือของคาสเคด ความสำคัญ (importance) จะถูกพิจารณาก่อนลำดับความสำคัญของเลเยอร์ปกติ และ `!important` จะกลับลำดับระหว่างเลเยอร์ การประกาศแบบ inline, แอนิเมชัน และ transition ต่างก็มีลำดับความสำคัญของตนเอง ดู [ข้อกำหนด CSS cascade](https://www.w3.org/TR/css-cascade-5/#layer-order) สำหรับกฎเหล่านั้น และ [สัญญาเลเยอร์ของ Master CSS](/reference/rules/layers#how-layers-control-the-cascade) สำหรับลำดับของพรีเซ็ต
+
+## วินิจฉัยการประกาศที่แข่งขันกัน \{#diagnose-a-competing-declaration\}
+
+1. เลือกองค์ประกอบใน DevTools ของเบราว์เซอร์และหาพร็อพเพอร์ตี้ใน Computed styles จากนั้นตามไปยังการประกาศที่ชนะ
+2. ยืนยันว่ากฎทั้งสองเล็งเป้าไปที่องค์ประกอบนั้นและเงื่อนไขของทั้งคู่ตรงกัน
+3. ตรวจสอบว่าเลเยอร์ใดเป็นเจ้าของแต่ละการประกาศ รวมถึง CSS เนทีฟที่อยู่นอกเลเยอร์ด้วย
+4. เก็บค่าเริ่มต้นทั่วไปไว้ในเลเยอร์ที่ตั้งใจก่อนที่จะเพิ่มการแทนที่เฉพาะจุด
+5. ตรวจสอบความสำคัญ (importance) และคาสเคดเนทีฟเมื่อลำดับเลเยอร์เพียงอย่างเดียวยังอธิบายผลลัพธ์ไม่ได้
+
+โหลด stylesheet พื้นฐานผ่านจุดเริ่มต้น Master CSS ปกติ กฎที่สร้างขึ้นจะมีบล็อกเลเยอร์ของตนเองอยู่แล้ว โดยไม่ได้เพิ่มคำสั่งประกาศเลเยอร์พื้นฐานเข้าไปเอง
+
+การสลับ `collection-card p-sm` เป็น `p-sm collection-card` ไม่ใช่วิธีแก้ไข: ลำดับคลาสใน HTML ไม่ได้ควบคุมคาสเคด หากยูทิลิตี้สองตัวในเงื่อนไขเดียวกันซ้อนทับกัน ให้ใช้ [การตรวจสอบโค้ด (Code linting)](/guide/code-linting#no-conflicting-classes) เพื่อค้นหาความขัดแย้ง แล้วตรวจสอบว่าต้องการเก็บการประกาศใดไว้

@@ -1,0 +1,267 @@
+---
+{
+  "title": "การนำสไตล์กลับมาใช้ใหม่",
+  "description": "เลือกใช้โทเค็น คลาสคอมโพเนนต์ ยูทิลิตี้ หรือมิกซ์อินตามสิ่งที่ควรเปลี่ยนแปลงร่วมกัน พร้อมคงความยืดหยุ่นให้การปรับแต่งเฉพาะจุด",
+  "category": "การเขียนสไตล์",
+  "figures": {
+    "ReuseIllustration": {
+      "title": "หนึ่งคำนิยาม กับสองจุดที่ใช้งาน",
+      "alt": "คำนิยาม action หนึ่งชุดถูกนำไปใช้กับปุ่ม Save changes ทั้งสองปุ่ม ปุ่มที่สองใช้ px-lg ด้วย จึงมี padding แนวนอนที่กว้างกว่าซึ่งแสดงด้วยเส้นไกด์ตรวจสอบสีน้ำเงิน",
+      "caption": "ปุ่มทั้งสองใช้ .action ร่วมกัน เส้นไกด์แสดง padding แนวนอน: คอมโพเนนต์ใช้ด้านละ 1rem ส่วน px-lg ใช้ 1.5rem แถบสีน้ำเงินเป็นคำอธิบายประกอบ ไม่ใช่สไตล์ของปุ่ม",
+      "description": [
+        {
+          "title": "คำนิยามที่ใช้ร่วมกัน",
+          "text": "กฎ .action เนทีฟในเลเยอร์ components มอบรูปลักษณ์ สถานะการโต้ตอบ และ padding เริ่มต้นให้กับปุ่มทั้งสอง"
+        },
+        {
+          "title": "อินสแตนซ์แรก",
+          "text": "class=\"action\" ใช้ padding แนวนอนของคอมโพเนนต์ที่ด้านละ 1rem"
+        },
+        {
+          "title": "อินสแตนซ์ที่สอง",
+          "text": "class=\"action px-lg\" ร้องขอ padding แนวนอนด้านละ 1.5rem เนื่องจากเลเยอร์ utilities อยู่หลัง components คลาส px-lg จึงเขียนทับ padding แนวนอนของอินสแตนซ์นี้โดยยังคงสไตล์คอมโพเนนต์อื่นๆ ไว้ แถบสีน้ำเงินและมาตราส่วนในภาพเป็นคำอธิบายประกอบเพื่อแสดง padding ไม่ใช่สไตล์ที่ยูทิลิตี้เพิ่มเข้ามา"
+        }
+      ]
+    },
+    "GuideStudy:reuse-ownership": {
+      "title": "ยูทิลิตี้เป็นเจ้าของคลาส ส่วนมิกซ์อินเติมเต็มซีเล็กเตอร์",
+      "alt": "การเรียกใช้ยูทิลิตี้ stack จะส่งออก .stack ที่มี display:grid การใช้มิกซ์อิน --stack ภายใน .card จะส่งออกการประกาศเดียวกันภายใต้ .card โดยผู้เรียกเป็นเจ้าของซีเล็กเตอร์",
+      "caption": "กล่องเหล่านี้คือผลลัพธ์ CSS การขยายด้วย @apply ไม่ได้ลงทะเบียนคลาสมาร์กอัปเพิ่มอีกตัว"
+    },
+    "GuideStudy:independent-parameters": {
+      "title": "หนึ่งคำนิยาม กับค่าที่เรียกใช้แยกจากกัน",
+      "alt": "ยูทิลิตี้ action-size เดียวกันถูกเรียกใช้ด้วยค่าเริ่มต้น 2.5rem และ 3rem ตัวควบคุมที่สองมีความสูงขั้นต่ำและ padding แนวนอนมากกว่า โดยทั้งสองตัวควบคุมยังคงรักษาอาร์กิวเมนต์ของตัวเอง",
+      "caption": "ที่ขนาด root 16px ความสูงขั้นต่ำคือ 40px และ 48px และ padding-inline คือครึ่งหนึ่งของความสูงที่เลือก พื้นที่ด้านในที่ไฮไลต์คือเส้นไกด์วัดระยะ"
+    }
+  }
+}
+---
+
+import DocumentComparison from '@master/internal-site/components/DocumentComparison.astro'
+import GuideStudy from '~/site/content/guide/components/GuideStudy.astro'
+import DemoConfiguredExample from '@master/internal-site/demo/DemoConfiguredExample.astro'
+import ConfiguredExample from '@master/internal-site/css/ConfiguredExample.astro'
+import ReuseIllustration from './components/ReuseIllustration.astro'
+
+สองหน้าจอสามารถใช้ปุ่ม Save ร่วมกันได้ในขณะที่ให้อินสแตนซ์หนึ่งมีพื้นที่มากกว่า ให้นำรูปลักษณ์ที่ใช้ร่วมกันของปุ่มไว้ในคลาสคอมโพเนนต์ แล้วเก็บการปรับแต่งเฉพาะจุดนั้นไว้ในมาร์กอัป แนวทางเดียวกันนี้ใช้ได้ในระดับที่เล็กลง: ตั้งชื่อค่าเมื่อผู้ใช้งานควรเปลี่ยนแปลงร่วมกัน หรือแชร์ชิ้นส่วน CSS เมื่อหลายกฎต้องการมัน
+
+ทำตาม[คู่มือการติดตั้ง](/guide/installation)และ[บทเรียนไวยากรณ์](/guide/syntax-tutorial)ให้เรียบร้อยก่อน แต่ละตัวอย่างด้านล่างมี CSS และมาร์กอัปของตัวเอง เพิ่ม CSS ของตัวอย่างต่อจากการนำเข้าพรีเซ็ตที่มีอยู่ในสไตล์ชีตของแอป และวางมาร์กอัปไว้ในไฟล์ซอร์สโค้ดที่การผสานรวมของคุณสแกน:
+
+```css name=app.css
+@import '@master/css';
+```
+
+## เก็บรูปลักษณ์ที่ใช้ร่วมกันของคอมโพเนนต์ไว้ด้วยกัน \{#keep-a-components-shared-appearance-together\}
+
+บทบาทของผลิตภัณฑ์ เช่น ปุ่มการทำงาน (action button) ต้องการรูปลักษณ์ที่จดจำได้ในทุกที่ที่ใช้งาน นิยามบทบาทนั้นเป็นคลาสเนทีฟใน `@layer components` รวมถึงสถานะที่เป็นของทุกอินสแตนซ์
+
+<DemoConfiguredExample
+  name="reuse-component"
+  title="หนึ่งปุ่ม กับการปรับระยะห่างเฉพาะจุด"
+  source={`@theme {
+  --spacing-action-x: 1rem;
+  --color-action: var(--color-surface-raised);
+}
+
+@layer components {
+  .action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.375rem;
+    padding: .5rem var(--spacing-action-x);
+    border: 1px solid var(--color-line-divider);
+    border-radius: var(--radius-md);
+    background-color: var(--color-action);
+    color: var(--color-text-strong);
+    box-shadow: var(--shadow-sm);
+    font: inherit;
+    font-size: var(--font-size-sm);
+    font-weight: 400;
+    line-height: 1.2;
+
+    &:is(:hover, :focus-visible) {
+      box-shadow: var(--shadow-md);
+    }
+
+    &:active {
+      background-color: var(--color-surface-inset);
+      box-shadow: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-text-strong);
+      outline-offset: 3px;
+    }
+  }
+}`}
+  html={`<div class="flex flex-wrap items-start gap-lg">
+  <div class="flex flex-col items-start gap-sm">
+    <p class="m(0) text-xs fg-text-muted">Shared component</p>
+    <button type="button" class="action">Save changes</button>
+  </div>
+  <div class="flex flex-col items-start gap-sm">
+    <p class="m(0) text-xs fg-text-muted">Local adjustment</p>
+    <button type="button" class="action px-lg">Save changes</button>
+  </div>
+</div>`}
+  caption="เปรียบเทียบ padding แนวนอน จากนั้นวางเมาส์เหนือปุ่มแต่ละปุ่มหรือกด Tab ไปยังปุ่ม ทั้งคู่ใช้สถานะ action ร่วมกัน มีเพียงปุ่มที่สองเท่านั้นที่ใช้ px-lg ปุ่มเหล่านี้ใช้เพื่อสาธิตการจัดสไตล์และไม่ได้บันทึกข้อมูลจริง"
+/>
+
+การประกาศยูทิลิตี้ปกติจาก `px-lg` ชนะ padding ของคอมโพเนนต์เนื่องจากพรีเซ็ตวางเลเยอร์ `utilities` ไว้หลัง `components` ลำดับของคลาสใน HTML ไม่ได้เป็นผู้ตัดสินผู้ชนะ เก็บการปรับแต่งเฉพาะจุดนี้ไว้ที่ปุ่มที่สอง ใส่ไว้ใน `.action` เฉพาะเมื่อทุกอินสแตนซ์ควรได้รับมัน ดู [Cascade layers](/guide/cascade-layers) สำหรับการประกาศที่แข่งขันกัน
+
+<ReuseIllustration />
+
+กฎคอมโพเนนต์เนทีฟจะถูกส่งออกพร้อมกับสไตล์ชีตโดยค่าเริ่มต้น [การตัดแต่งเนทีฟ](/guide/optimizing-css-delivery#native-pruning) เป็นการเลือกเปิดใช้งานอย่างชัดเจน เขียนสถานะของคอมโพเนนต์ไว้ภายในกฎ CSS ของมัน คำนิยาม `.action` เนทีฟไม่ได้ลงทะเบียนยูทิลิตี้ `action:hover`
+
+รูปลักษณ์ที่ใช้ร่วมกันและการส่งมอบที่ใช้ร่วมกันเป็นการตัดสินใจที่แตกต่างกัน ดู [การปรับแต่งการส่งมอบ CSS](/guide/optimizing-css-delivery#ownership) เมื่อคอมโพเนนต์ที่นำกลับมาใช้ใหม่ได้ทำให้หน้าเว็บที่ไม่เกี่ยวข้องต้องโหลดกฎของมัน
+
+## เลือกว่าสิ่งใดควรเปลี่ยนแปลงร่วมกัน \{#choose-what-should-change-together\}
+
+ก่อนแยกรายการคลาสที่ซ้ำกันออกมา ให้ระบุการตัดสินใจที่ใช้ร่วมกันก่อน element ที่ดูคล้ายกันไม่จำเป็นต้องเปลี่ยนแปลงร่วมกันเสมอไป
+
+<DocumentComparison>
+
+| สิ่งที่ต้องการแชร์ | ใช้ |
+| --- | --- |
+| ค่าหนึ่งข้ามหลายสไตล์ | โทเค็นธีม (Theme token) |
+| บทบาทของผลิตภัณฑ์และสถานะของมัน | คลาสคอมโพเนนต์เนทีฟ |
+| ความสามารถที่ประกอบขึ้นในมาร์กอัป | ยูทิลิตี้ (Utility) |
+| การประกาศหรือตัวห่อหุ้มภายใน CSS | มิกซ์อิน (Mixin) |
+
+</DocumentComparison>
+
+ตัวอย่างแรกมอบโทเค็นของตัวเองให้กับสีและ padding ของ action คอมโพเนนต์อื่นสามารถอ่าน `--spacing-action-x` ผ่าน `var()` ใน CSS หรือ `px-action-x` ในมาร์กอัป โดยไม่ต้องรับพื้นหลัง รูปร่าง หรือสถานะของปุ่มมาด้วย เปลี่ยนโทเค็นนั้นเมื่อผู้ใช้งานทั้งสองควรเปลี่ยนพร้อมกัน ใช้โทเค็นแยกกันเมื่อค่าบังเอิญตรงกันแต่มีวัตถุประสงค์ต่างกัน [โทเค็นธีม](/guide/theme) ครอบคลุมการตั้งชื่อ นามแฝง และการเขียนทับแบบกำหนดขอบเขต
+
+คอมโพเนนต์ที่ซ้ำกันสามารถเก็บรายการคลาสไว้ภายในคอมโพเนนต์ของเฟรมเวิร์กได้เช่นกัน สร้างชื่อ CSS เมื่อมันมอบสัญญาการจัดสไตล์ที่ใช้ร่วมกันอย่างมีประโยชน์ แทนที่จะถือเอาความยาวของแอตทริบิวต์คลาสเป็นเหตุผลในการแยกออกมา
+
+## ลงทะเบียนยูทิลิตี้สำหรับความสามารถในการจัดสไตล์ \{#register-a-utility-for-a-styling-capability\}
+
+สมมติว่าตัวควบคุมหลายตัวต้องการแถวแบบอินไลน์ที่มีเนื้อหาจัดกึ่งกลางและช่องว่างเล็กน้อย แต่แต่ละตัวคงสีสันและระยะห่างของตัวเองไว้ ให้ลงทะเบียนเฉพาะเลย์เอาต์ที่ใช้ร่วมกันเป็น `@utility`:
+
+<DemoConfiguredExample
+  name="reuse-utility"
+  title="เลย์เอาต์เดียวกัน ตัวควบคุมต่างกัน"
+  source={`@utility action-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+}`}
+  html={`<div class="flex flex-wrap items-center gap-md">
+  <button type="button" class="action-row px-md py-xs text-sm r-md b(1) b-solid b-line-divider bg-surface-raised fg-text-strong shadow-sm shadow-md:hover bg-surface-inset:active">
+    <span aria-hidden="true">＋</span> Add note
+  </button>
+  <a href="/guide/theme" target="_top" class="action-row px-sm py-xs text-sm fg-text-body fg-text-strong:hover underline">
+    Choose tokens <span aria-hidden="true">→</span>
+  </a>
+</div>`}
+  caption="action-row มอบการจัดตำแหน่งและช่องว่างแบบเดียวกันให้กับตัวควบคุมทั้งสอง คลาสอื่นๆ ของพวกมันมอบรูปลักษณ์ให้ Add note เป็นตัวอย่างการจัดสไตล์ ส่วน Choose tokens จะเปิดคู่มือธีม"
+/>
+
+ยูทิลิตี้จะสร้างกฎเมื่อมีคลาสที่สมบูรณ์มาร้องขอ นอกจากนี้ยังรับส่วนต่อท้ายซีเล็กเตอร์และเงื่อนไขเหมือนยูทิลิตี้ของพรีเซ็ต เช่น `action-row@sm` ชื่อของมันอธิบายความสามารถด้านเลย์เอาต์ ไม่ได้กำหนดรูปร่างของปุ่มทั้งหมด
+
+ใช้ยูทิลิตี้ที่มีอยู่ของพรีเซ็ตเมื่อพวกมันแสดงการตัดสินใจที่ใช้ร่วมกันได้อยู่แล้ว ตัวอย่างเช่น การเปลี่ยนเฉพาะช่องว่างต้องการเพียง `gap-sm` หรือ `gap(8)` ไม่ใช่ยูทิลิตี้แบบกำหนดเองอีกตัว นิยาม recipe เมื่อการประกาศของมันประกอบเป็นความสามารถที่มีประโยชน์ซึ่งผู้เรียกควรนำกลับมาใช้ร่วมกัน [สัญญาของยูทิลิตี้](/reference/directives/definitions#utilities) กำหนดการลงทะเบียนและการแทนที่
+
+## นำ CSS กลับมาใช้ใหม่ด้วยมิกซ์อิน \{#reuse-css-with-a-mixin\}
+
+หากกฎ CSS เนทีฟต้องการเลย์เอาต์แถวนั้น ให้นิยามมิกซ์อินและขยายด้วย `@apply` ตัวอย่างนี้เก็บ action และ toolbar link ไว้เป็นบทบาทคอมโพเนนต์ที่แยกจากกันในขณะที่แชร์การจัดตำแหน่งร่วมกัน:
+
+<ConfiguredExample source={`@mixin --action-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+}
+
+@layer components {
+  .action {
+    @apply --action-row;
+    padding: .5rem 1rem;
+    border: 1px solid var(--color-line-divider);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-raised);
+    color: var(--color-text-strong);
+    box-shadow: var(--shadow-sm);
+    font: inherit;
+    font-size: var(--font-size-sm);
+  }
+
+  .toolbar-link {
+    @apply --action-row;
+    color: var(--color-text-body);
+    font: inherit;
+    font-size: var(--font-size-sm);
+    text-decoration-line: underline;
+  }
+}`} html={`<button type="button" class="action">
+  <span aria-hidden="true">＋</span> Add note
+</button>
+<a href="/guide/theme" class="toolbar-link">
+  Choose tokens <span aria-hidden="true">→</span>
+</a>`} />
+
+เปิด **Generated CSS**: การประกาศของแถวจะปรากฏในกฎเนทีฟทั้งสอง และแต่ละกฎยังคงการประกาศที่เหลือของตัวเองไว้ การนิยาม `--action-row` ไม่ได้สร้างคลาสมาร์กอัป `@apply` ใช้ระบุชื่อมิกซ์อิน ไม่ได้ใช้รับรายการคลาสยูทิลิตี้
+
+เมื่อทั้ง CSS และมาร์กอัปต้องการความสามารถเดียวกัน ให้เก็บมิกซ์อินไว้เป็นแหล่งการประกาศ และเพิ่มยูทิลิตี้ที่เรียกใช้มัน:
+
+```css
+@utility action-row {
+  @apply --action-row;
+}
+```
+
+เพิ่มคำนิยามนี้ลงในสไตล์ชีตของตัวอย่างมิกซ์อิน มันจะแทนที่เนื้อหายูทิลิตี้แบบสแตนด์อโลนก่อนหน้านี้: การแก้ไข `--action-row` ในตอนนี้จะส่งผลถึงทั้งคอมโพเนนต์เนทีฟและยูทิลิตี้ ใช้ [สไตล์ส่วนกลาง](/guide/global-styles#organize-global-files) เพื่อจัดระเบียบคำนิยามเหล่านี้ในกราฟ entry ของแอป
+
+<GuideStudy id="reuse-ownership" />
+
+## แชร์ตัวห่อหุ้มด้วย contents \{#share-a-wrapper-with-contents\}
+
+บางครั้งส่วนที่ซ้ำกันคือเงื่อนไขที่ล้อมรอบการประกาศที่แตกต่างกัน มิกซ์อินสำหรับ hover และการโฟกัสด้วยคีย์บอร์ดสามารถจัดเตรียมซีเล็กเตอร์ให้ ในขณะที่ผู้เรียกแต่ละรายส่งสไตล์ของตัวเองผ่าน `@contents`:
+
+<DemoConfiguredExample
+  name="reuse-wrapper"
+  title="หนึ่งตัวห่อหุ้มการโต้ตอบ สองจุดที่เรียกใช้"
+  source={`@mixin --hocus {
+  &:is(:hover, :focus-visible) { @contents; }
+}
+
+@layer components {
+  .action {
+    @apply --hocus {
+      text-decoration-line: underline;
+    }
+  }
+}`}
+  html={`<div class="flex flex-wrap gap-md">
+  <button type="button" class="action px-md py-xs text-sm r-md b(1) b-solid b-line-divider bg-surface-raised fg-text-strong shadow-sm outline(2):focus-visible outline-solid:focus-visible outline-offset(3)">CSS call site</button>
+  <button type="button" class="px-md py-xs text-sm r-md b(1) b-solid b-line-divider bg-surface-raised fg-text-strong shadow-sm underline@apply(--hocus) outline(2):focus-visible outline-solid:focus-visible outline-offset(3)">Class call site</button>
+</div>`}
+  caption="วางเมาส์เหนือปุ่มใดปุ่มหนึ่งหรือกด Tab ไปยังปุ่ม: ป้ายกำกับของปุ่มจะถูกขีดเส้นใต้ ปุ่มแรกส่งการประกาศเข้าไปใน CSS เนทีฟ ปุ่มที่สองห่อหุ้มยูทิลิตี้ underline เส้นขอบโฟกัสถูกระบุแยกต่างหาก"
+/>
+
+ใน CSS บล็อกหลัง `@apply --hocus` จะเติมลงใน `@contents` ในมาร์กอัป `@apply(--hocus)` จะห่อหุ้มการประกาศที่สร้างโดยคลาสนั้น ตัวห่อหุ้มไม่ได้ลงทะเบียนโทเค็นหรือรวบรวมคลาสข้างเคียงเข้ามาในตัวมัน หากต้องการนำชุดการประกาศกลับมาใช้ใหม่ ให้ใช้ยูทิลิตี้หรือมิกซ์อิน ใช้ contents เมื่อผู้เรียกจำเป็นต้องเลือกสิ่งที่อยู่ภายในซีเล็กเตอร์หรือเงื่อนไขที่ใช้ร่วมกัน ดู [เนื้อหาของมิกซ์อิน](/reference/directives/definitions#contents) สำหรับพฤติกรรมการส่งต่อและค่าสำรอง
+
+## เปิดเผยพารามิเตอร์เมื่อผู้เรียกต้องการ \{#expose-a-parameter-when-callers-need-one\}
+
+ขนาดตัวควบคุมที่ใช้ร่วมกันอาจประสานงานหลายพร็อพเพอร์ตี้เข้าด้วยกัน ให้พารามิเตอร์แสดงความสัมพันธ์นั้นเมื่อการใช้ยูทิลิตี้พรีเซ็ตแยกกันจะทำให้ผู้เรียกต้องคำนวณซ้ำ:
+
+<DemoConfiguredExample
+  name="reuse-parameter"
+  title="หนึ่งขนาดควบคุมทั้งความสูงและ padding"
+  source={`@utility action-size(--height: 2.5rem) {
+  min-height: var(--height);
+  padding-inline: calc(var(--height) / 2);
+}`}
+  html={`<div class="flex flex-wrap items-center gap-md">
+  <button type="button" class="action-size() text-sm r-md b(1) b-solid b-line-divider bg-surface-raised fg-text-strong shadow-sm">Default size</button>
+  <button type="button" class="action-size(3rem) text-sm r-md b(1) b-solid b-line-divider bg-surface-raised fg-text-strong shadow-sm">Larger size</button>
+</div>`}
+  caption="action-size() ใช้ 2.5rem; action-size(3rem) ใช้ 3rem ทั้งความสูงขั้นต่ำและ padding แนวนอนปรับตามอาร์กิวเมนต์ ปุ่มเหล่านี้ใช้เพื่อสาธิตการกำหนดขนาดเท่านั้น"
+/>
+
+<GuideStudy id="independent-parameters" />
+
+การเรียกแบบว่างจะใช้ค่าเริ่มต้นที่ประกาศไว้ อาร์กิวเมนต์ต้องทราบได้ระหว่างการคอมไพล์ ใช้สตริงคลาสที่สมบูรณ์เมื่อเลือกขนาดต่างๆ ค่าที่เปลี่ยนแปลงอย่างต่อเนื่องใน JavaScript ควรอยู่ในคุณสมบัติกำหนดเองของ CSS เนทีฟแทน [สัญญาของพารามิเตอร์](/reference/directives/definitions#dynamic-values) ครอบคลุมชนิดที่ยอมรับและข้อจำกัดต่างๆ
+
+ก่อนที่จะเปลี่ยนคำนิยามที่ใช้ร่วมกัน ให้เปรียบเทียบจุดที่เรียกใช้อย่างน้อยสองจุด รวมถึงจุดที่มีการเขียนทับเฉพาะจุดด้วย ตรวจสอบสถานะ hover และคีย์บอร์ดของพวกมัน และตรวจสอบ CSS ที่สร้างขึ้น หากผู้เรียกไม่ต้องการพฤติกรรมเดียวกันอีกต่อไป ให้แยกคำนิยามของพวกมันออกจากกันแทนที่จะเพิ่มข้อยกเว้นให้กับทุกอินสแตนซ์ สำหรับการแชร์คำศัพท์ที่เสถียรระหว่างโปรเจกต์ ให้ศึกษาต่อที่ [การเขียนแพ็กเกจ](/guide/authoring-packages)

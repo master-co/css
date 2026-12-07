@@ -1,0 +1,287 @@
+---
+title: "การตรวจสอบโค้ด Master CSS"
+description: "ตรวจสอบความถูกต้องของคลาส Master CSS, ตรวจจับความขัดแย้ง, จัดเรียงรายการคลาส และบังคับใช้นโยบายของโปรเจกต์ด้วย ESLint"
+figures: {"LintIllustration":{"title":"แก้ไขการจัดรูปแบบ แต่เลือกความหมายเอง","alt":"แสดงผลลัพธ์ lint สองแบบ: การจัดเรียง p-md flex flex จะลบตัวซ้ำและจัดเป็น flex p-md โดยอัตโนมัติ ส่วนค่า font-size ดิบ 15px จะยังคงอยู่เพื่อให้คนเลือกโทเค็นหรืออนุญาตค่านั้นเอง","caption":"การแก้ไขอัตโนมัติสามารถจัดลำดับคลาสและลบตัวซ้ำได้ คำเตือนค่าดิบไม่ได้เลือกบทบาททางดีไซน์แทนคุณ","description":[{"title":"การแก้ไขการจัดรูปแบบที่ปลอดภัย","text":"sort-classes เปลี่ยน p-md flex flex เป็น flex p-md โดยลบตัวซ้ำออกและไม่เปลี่ยนการประกาศที่สร้างขึ้น"},{"title":"การตัดสินใจด้านดีไซน์","text":"เมื่อเปิดใช้งาน no-unapproved-raw-values ระบบอาจเตือนที่ (font-size:15px) โดยไม่มีการแก้ไขอัตโนมัติ: ให้เลือกโทเค็นเชิงความหมายหรืออนุญาตค่านั้นอย่างชัดเจน"}]},"GuideStudy:lint-ownership":{"title":"ความขัดแย้งต้องอาศัยการตัดสินใจด้านดีไซน์","alt":"รายการคลาสที่จัดเรียงได้มีเอาต์พุตการจัดลำดับใหม่ที่ย้อนกลับได้ ส่วนคลาส padding สองตัวที่ขัดแย้งกันแยกออกเป็นสองค่าที่อาจตั้งใจไว้","caption":"การจัดเรียงไม่สามารถตัดสินใจระยะห่างที่ดีไซน์ของคุณต้องการได้ ควรแก้ไขการประกาศที่แข่งขันกันอย่างตั้งใจ"}}
+---
+
+import ReferenceIllustration from '~/site/reference/ReferenceIllustration.astro'
+import GuideStudy from '~/site/content/guide/components/GuideStudy.astro'
+import LintIllustration from './components/LintIllustration.astro'
+
+## ภาพรวม [sr-only] \{#overview\}
+ตรวจจับคลาสที่ไม่ถูกต้อง การประกาศที่ขัดแย้งกัน และไวยากรณ์ที่ไม่สอดคล้องกันขณะที่คุณแก้ไขโค้ด การผสานรวม ESLint ใช้ธีมและนิยามที่กำหนดเองของโปรเจกต์ของคุณ ดังนั้นข้อวินิจฉัยจึงสะท้อนถึงคลาสที่โปรเจกต์ของคุณสามารถสร้างได้จริง
+
+เริ่มต้นด้วยชุดการตั้งค่าที่แนะนำด้านล่าง หรือใช้ [การผสานรวมในการติดตั้ง](/guide/installation#integrations) เพื่อเพิ่มพร้อมกับการตั้งค่าเฟรมเวิร์กของคุณ การตรวจสอบโค้ด (Linting) จะตรวจการเขียนคลาส ให้ใช้เบราว์เซอร์เพื่อตรวจสอบเลย์เอาต์ ความคมชัด และการโต้ตอบ ผลลัพธ์ lint ที่สะอาดไม่ใช่การรีวิวดีไซน์
+
+<LintIllustration />
+
+---
+
+## ติดตั้งชุดการตั้งค่าที่แนะนำ \{#install-the-recommended-config\}
+ติดตั้ง ESLint และชุดการตั้งค่าที่แนะนำในโปรเจกต์ คงการตั้งค่า parser ของเฟรมเวิร์กไว้เมื่อโปรเจกต์ต้องการ
+
+```bash
+npm install -D eslint @master/eslint-config-css@VERSION
+```
+
+เพิ่มชุดการตั้งค่าที่แนะนำลงใน flat config ของคุณ:
+
+```js name=eslint.config.js
+import { defineConfig } from 'eslint/config'
+import masterCSS from '@master/eslint-config-css'
+
+export default defineConfig([
+  ...masterCSS
+])
+```
+
+ชุดการตั้งค่านี้เปิดใช้งานกฎสี่ข้อด้านล่าง ดู [ค่าเริ่มต้นของกฎและการแก้ไข](/reference/packages#eslint-config-css) รันการตรวจสอบจาก root ของแอปเพื่อให้ค้นหาจุดเริ่มต้น CSS ของโปรเจกต์พบ:
+
+```bash
+npx eslint .
+```
+
+ตรวจสอบการแก้ไขอัตโนมัติในเครื่องก่อนนำไปใช้ทั่วทั้งโปรเจกต์:
+
+```bash
+npx eslint . --fix
+```
+
+การจัดเรียง การลบตัวซ้ำ และคลาสที่ถูกแทนที่โดยสมบูรณ์สามารถแก้ไขได้โดยอัตโนมัติ ค่าที่ไม่ถูกต้องและคำเตือนนโยบายดีไซน์อาจยังต้องรอการตัดสินใจหลังจากคำสั่งทำงานเสร็จ เก็บคำสั่งแบบไม่แก้ไขไว้ใน CI เพื่อให้ความล้มเหลวยังคงมองเห็นได้
+
+### Parser ของเฟรมเวิร์ก \{#framework-parsers\}
+ESLint จะตรวจสอบเฉพาะไฟล์ `.js`, `.mjs` และ `.cjs` จนกว่าจะมีรายการ config ที่ตรงกับไฟล์อื่น และไฟล์เทมเพลตก็ต้องใช้ parser ของเฟรมเวิร์กนั้นด้วย หากไม่มี `npx eslint .` จะผ่านโดยไม่ได้ตรวจสอบคลาสในไฟล์เหล่านั้น เพิ่มรายการสำหรับแต่ละประเภทไฟล์ที่โปรเจกต์ใช้:
+
+```js name=eslint.config.js
+import { defineConfig } from 'eslint/config'
+import masterCSS from '@master/eslint-config-css'
+import * as astroParser from 'astro-eslint-parser'
+import tseslint from 'typescript-eslint'
+
+export default defineConfig([
+  ...masterCSS,
+  {
+    files: ['**/*.{ts,tsx}'],
+    languageOptions: { parser: tseslint.parser }
+  },
+  {
+    files: ['**/*.astro'],
+    languageOptions: {
+      parser: astroParser,
+      parserOptions: { parser: tseslint.parser, extraFileExtensions: ['.astro'] }
+    }
+  }
+])
+```
+
+ใช้ `svelte-eslint-parser` สำหรับ `.svelte`, `vue-eslint-parser` สำหรับ `.vue` และ `@angular-eslint/template-parser` สำหรับเทมเพลต Angular ในลักษณะเดียวกัน ปลั๊กอินเฟรมเวิร์กอย่าง `eslint-plugin-astro` และ `eslint-plugin-vue` ก็ตั้งค่า parser เหล่านี้ให้เช่นกัน ตัวติดตั้งจะเตือนเมื่อ config ที่แก้ไขไม่มี parser สำหรับไฟล์ซอร์สของโปรเจกต์
+
+---
+
+## กฎการตรวจสอบ \{#linting-rules\}
+### จัดเรียงคลาส \{#sort-classes\}
+`@master/css/sort-classes` ช่วยให้สตริงคลาสคงที่และรีวิวได้ง่าย โดยจะจัดเรียงคลาส Master CSS ที่รู้จักไว้ก่อนคลาสที่ไม่รู้จัก เรียงตามลำดับความสำคัญของเลเยอร์และเงื่อนไขที่สร้างขึ้น และจัดกลุ่มคลาสพื้นฐานตามเจตนาของ CSS ที่สร้าง: ตำแหน่งและเลย์เอาต์, ขนาด, ระยะห่าง, กล่อง, ตัวอักษร, สี และเอฟเฟกต์
+
+```mcss
+bg-white font-md flex px-md relative w-full shadow-lg r-md (z-index:10) (gap:0.5rem) <!-- [!code --] -->
+relative (z-index:10) flex (gap:0.5rem) w-full px-md r-md font-md bg-white shadow-lg <!-- [!code ++] -->
+```
+
+ตัวแปร เช่น `:hover`, `@dark` และ `@sm` จะอยู่ต่อท้ายตัวคลาสพื้นฐานตามลำดับเงื่อนไขที่สร้างขึ้น
+
+```mcss
+bg-black:hover flex p-sm w-full block@dark text-center <!-- [!code --] -->
+flex w-full p-sm text-center bg-black:hover block@dark <!-- [!code ++] -->
+```
+
+การจัดเรียงยังลบค่าคลาสที่ซ้ำกันในสตริงคลาสเดียวกันออกด้วย
+
+```mcss
+inline-flex px-md inline-flex <!-- [!code --] -->
+inline-flex px-md <!-- [!code ++] -->
+```
+
+การจัดลำดับเป็นนโยบายการจัดรูปแบบ โดยไม่ได้เปลี่ยน CSS ที่สร้างขึ้น แต่ช่วยให้รีวิวสตริงคลาสได้ง่ายขึ้นและทำให้การแก้ไขอัตโนมัติสอดคล้องกันในทุกเฟรมเวิร์กและเอดิเตอร์
+
+### ห้ามมีคลาสที่ไม่ถูกต้อง \{#no-invalid-classes\}
+`@master/css/no-invalid-classes` รายงานไวยากรณ์คลาส Master CSS ที่รูปแบบผิด และคลาสที่รู้จักซึ่งสร้าง CSS ที่ไม่ถูกต้อง สิ่งเหล่านี้เป็นความล้มเหลวคนละแบบ: คลาสที่รูปแบบผิดอาจถูกปฏิเสธก่อนที่จะสร้างกฎใดๆ ในขณะที่การประกาศที่ยอมรับแล้วก็ยังอาจมีค่าที่ไม่ถูกต้องได้
+
+```html
+<button class="(font-size:16)">Save</button>
+```
+
+(x) `(font-size:16)` มีความยาวที่ไม่ใช่ศูนย์แบบไม่มีหน่วย ใช้ความยาวแบบเนทีฟ เช่น `(font-size:16px)` หรือโทเค็นขนาดที่กำหนดไว้ เช่น `font-md`
+
+โดยค่าเริ่มต้น คลาสที่ไม่ตรงกับกฎใดจะถูกข้ามไป เพื่อให้ทีมสามารถผสม Master CSS กับคลาสโกลบอลแบบเนทีฟได้
+
+ค่า CSS ที่ไม่รู้จักเป็นอีกกรณีหนึ่ง: คลาสอาจตรงกับภาษาในขณะที่ตัวตรวจสอบไม่สามารถตรวจสอบค่าได้อย่างสมบูรณ์ ตัวอย่างเช่น ตัวตรวจสอบปัจจุบันรายงาน `(display:banana)` เป็น `unknown` และกฎนี้ไม่ได้แจ้งเตือน ผลลัพธ์ lint ที่สะอาดจึงไม่ได้ยืนยันการรองรับของเบราว์เซอร์หรือรูปลักษณ์ที่ตั้งใจไว้
+
+หากต้องการปฏิเสธชื่อคลาสที่ไม่ตรงกับกฎใดด้วย ให้เปิดใช้งาน [`disallowUnknownClass`](#team-policy)
+
+### เลือกใช้คลาสมาตรฐาน \{#prefer-canonical-classes\}
+`@master/css/prefer-canonical-classes` ตรวจสอบรูปแบบมาตรฐานที่เทียบเท่ากัน โดยยังคงรักษาตัวตนของโทเค็น แหล่งที่มาของค่า การซ้อนเงื่อนไข และลำดับของกฎที่สร้างขึ้น
+
+คลาสเหล่านี้จะยังคงไม่เปลี่ยนแปลง:
+
+```mcss
+(margin:16px) block@dark@sm
+```
+
+กฎนี้จะไม่แทนที่ค่า literal ด้วยโทเค็นที่มีค่าเดียวกันในปัจจุบัน ไม่แปลงหน่วย และไม่จัดลำดับเงื่อนไขที่เขียนไว้ใหม่ เลือกโทเค็นเชิงความหมายอย่างตั้งใจ และใช้นโยบายค่าดิบด้านล่างเมื่อทีมต้องการ
+
+กฎนี้จะเขียน `|` ที่เลิกใช้แล้วซึ่งแทนช่องว่างให้เป็น `_` เช่น `(margin:0|auto)` เป็น `(margin:0_auto)` เมื่อทุกกฎที่สร้างขึ้นยังคงเหมือนเดิม ส่วน `|` ในตัวเลือก สตริง หรือ URL เป็นค่า literal และจะคงอยู่
+
+### ห้ามมีคลาสที่ขัดแย้งกัน \{#no-conflicting-classes\}
+`@master/css/no-conflicting-classes` รายงานคลาสที่ส่งออกพร็อพเพอร์ตี้การประกาศเดียวกันในขอบเขตตัวแปรเดียวกัน
+
+```mcss
+(margin:0.625rem) (margin:1.25rem) <!-- [!code --] -->
+(margin:1.25rem) <!-- [!code ++] -->
+```
+
+(!) `"(margin:0.625rem)" ถูกแทนที่โดย "(margin:1.25rem)"`
+
+ขอบเขตตัวแปรมีความสำคัญ คลาสที่มีตัวเลือก โหมด หรือเงื่อนไขต่างกันจะไม่ขัดแย้งกัน
+
+```mcss
+(margin:2.5rem)@sm (margin:3.125rem)@md
+```
+
+<ReferenceIllustration id="lint-overlap-context" />
+
+คลาสที่ถูกแทนที่โดยสมบูรณ์สามารถถูกลบออกได้โดยอัตโนมัติ ผู้ชนะเป็นไปตามลำดับ CSS ที่สร้างขึ้น ไม่ใช่ลำดับของชื่อคลาสใน HTML การสลับคลาส margin สองตัวข้างต้นก็ยังคงทำให้ `(margin:1.25rem)` เป็นผู้ชนะ
+
+การซ้อนทับของการประกาศบางส่วนต้องได้รับการตรวจสอบ ตัวอย่างเช่น การแทนที่เส้นขอบด้านบนด้านล่างถูกรายงาน แต่กฎจะไม่แยก shorthand หรือลบเส้นขอบอีกสามด้านออก:
+
+```mcss
+b-solid bt-dashed
+```
+
+เปรียบเทียบการประกาศที่สร้างขึ้นและตรวจสอบองค์ประกอบในเบราว์เซอร์ก่อนลบการแทนที่ที่ตั้งใจไว้
+
+ในเทมเพลต Vue และ HTML [`master-css lint`](/reference/tools/cli#lint) ยังเปรียบเทียบ `class` แบบคงที่ขององค์ประกอบกับคลาสที่ `:class` binding เพิ่มเข้ามา คลาสแบบมีเงื่อนไขที่คลาสแบบคงที่แทนที่อยู่เสมอจะไม่มีวันถูกใช้งาน จึงถูกรายงานโดยไม่มีการแก้ไขอัตโนมัติ:
+
+```vue
+<button class="(cursor:pointer)" :class="{ '(cursor:not-allowed)': disabled }"> <!-- [!code --] -->
+<button class="(cursor:pointer) (cursor:not-allowed):disabled" :disabled="disabled"> <!-- [!code ++] -->
+```
+
+ทำให้คลาสพื้นฐานมีเงื่อนไขด้วย หรือกำหนดขอบเขตของคลาสสถานะด้วยตัวเลือก
+
+---
+
+<GuideStudy id="lint-ownership" />
+
+## ซอร์สที่รองรับ \{#supported-sources\}
+ปลั๊กอินจะตรวจสอบสตริงคลาสในแอตทริบิวต์ `class` และ `className`, ตัวช่วย เช่น `clsx` และ `cva` รวมถึงเมธอด `classList` ดู [การตั้งค่าและค่าเริ่มต้น](/reference/packages#eslint-plugin-css)
+
+ปรับแต่งการตั้งค่าภายใต้คีย์การตั้งค่า `@master/css` อาร์เรย์จะแทนที่ค่าเริ่มต้น ดังนั้นให้ระบุตัวช่วยหรือแอตทริบิวต์ทุกตัวที่คุณต้องการให้ ESLint ตรวจสอบ:
+
+```js name=eslint.config.js
+import { defineConfig } from 'eslint/config'
+import masterCSS from '@master/eslint-config-css'
+
+export default defineConfig([
+  ...masterCSS,
+  {
+    settings: {
+      '@master/css': {
+        classAttributes: ['class', 'className', 'containerClass'],
+        classFunctions: ['clsx', 'cva'],
+        classDeclarations: ['classes']
+      }
+    }
+  }
+])
+```
+
+---
+
+## นโยบายทีม \{#team-policy\}
+ใช้การตรวจสอบที่เข้มงวดขึ้นเมื่อทีมต้องการให้ทุกคลาสมาจากไวยากรณ์ Master CSS หรือ manifest ของโปรเจกต์ `disallowUnknownClass` จะปฏิเสธชื่อคลาสที่ไม่ตรงกับกฎใด แต่ไม่ได้เปลี่ยนข้อวินิจฉัยค่า CSS ที่ไม่รู้จัก:
+
+```js name=eslint.config.js
+import { defineConfig } from 'eslint/config'
+import masterCSS from '@master/eslint-config-css'
+
+export default defineConfig([
+  ...masterCSS,
+  {
+    rules: {
+      '@master/css/no-invalid-classes': ['error', {
+        disallowUnknownClass: true
+      }]
+    }
+  }
+])
+```
+
+```html
+<button class="btn">...</button>
+```
+
+(x) `"btn" ไม่ใช่คลาสที่ถูกต้องหรือเป็นที่รู้จัก`
+
+กำหนดคลาสโปรเจกต์ที่ตั้งใจไว้ในจุดเริ่มต้น CSS เช่น `.btn` ภายใน `@layer components` เพื่อให้เข้าสู่ manifest
+
+เปิดใช้งานนโยบายค่าดิบเมื่อทีมต้องการให้ยูทิลิตี้ที่อิงโทเค็นใช้โทเค็น เว้นแต่ค่านั้นจะได้รับอนุญาตอย่างชัดเจน:
+
+```js name=eslint.config.js
+import { defineConfig } from 'eslint/config'
+import masterCSS from '@master/eslint-config-css'
+
+export default defineConfig([
+  ...masterCSS,
+  {
+    rules: {
+      '@master/css/no-unapproved-raw-values': ['warn', {
+        allowProperties: ['width', 'height'],
+        allowedPatterns: ['^var\\(', '^calc\\(']
+      }]
+    }
+  }
+])
+```
+
+```mcss
+(font-size:15px) (margin:17px) (color:#123456)
+```
+
+(!) ค่าดิบที่ไม่คาดคิด `"15px"` ใน `"(font-size:15px)"` ใช้โทเค็นหรืออนุญาตอย่างชัดเจน
+
+กฎนี้ไม่มีการแก้ไขอัตโนมัติ: โทเค็นที่มีค่าปัจจุบันเท่ากันไม่จำเป็นต้องเป็นบทบาทที่ถูกต้องเสมอไป ดู [ตัวเลือก](/reference/packages#eslint-plugin-css) เพื่อจำกัดขอบเขตนโยบายเฉพาะพร็อพเพอร์ตี้ที่เลือก
+
+เมื่อองค์ประกอบหนึ่งจัดสไตล์องค์ประกอบอื่นจำนวนมากผ่านตัวเชื่อม (combinators) รายการคลาสนั้นได้กลายเป็นคอมโพเนนต์แล้ว เปิดใช้งาน `prefer-component-classes` เพื่อรายงานรายการที่มีคลาสมากกว่า `max` (ค่าเริ่มต้น `3`) ที่ส่งผลถึงองค์ประกอบอื่น:
+
+```js name=eslint.config.js
+import { defineConfig } from 'eslint/config'
+import masterCSS from '@master/eslint-config-css'
+
+export default defineConfig([
+  ...masterCSS,
+  {
+    rules: {
+      '@master/css/prefer-component-classes': 'warn'
+    }
+  }
+])
+```
+
+```mcss
+flex block_h4 hidden_h4 grid_svg flex>li
+```
+
+(!) `มี 4 คลาสที่จัดสไตล์องค์ประกอบอื่นผ่านตัวเชื่อม ("_h4", "_svg", ">li"); ขีดจำกัดคือ 3 ย้ายพวกมันเข้าไปในคลาสคอมโพเนนต์ใน @layer components`
+
+สถานะขององค์ประกอบเอง ตัวเลือกสัมพัทธ์ภายใน `:has()` หรือ `:is()` และเงื่อนไข เช่น `@sm` จะไม่ถูกนับ ย้ายกฎเหล่านั้นเข้าไปใน [คลาสคอมโพเนนต์](/guide/global-styles#component-classes)
+
+---
+
+## CSS คอมโพเนนต์แบบเนทีฟ \{#native-component-css\}
+หากต้องการตรวจสอบการอ้างอิงโทเค็นใน CSS เนทีฟ ให้รัน [`master-css inspect --design-system`](/guide/ai-coding#review-the-second-change) และส่ง stylesheet ของ route ที่นำเข้าจาก JavaScript เป็นพาธซอร์สโค้ด; ESLint ตรวจสอบเฉพาะรายการคลาสเท่านั้น
+
+## ผลตอบรับในเอดิเตอร์ \{#editor-feedback\}
+สำหรับการเติมคลาสอัตโนมัติและข้อมูลเมื่อชี้เมาส์ ให้ทำตาม [Language service](/guide/language-service) ESLint เป็นเจ้าของกฎ lint และการตั้งค่าจัดเรียงเมื่อบันทึก โดยเครื่องมือทั้งสองสามารถใช้นิยามโปรเจกต์เดียวกันได้
+
+## ตรวจสอบโค้ดจากสคริปต์และเครื่องมือ AI \{#lint-from-scripts-and-ai-tools\}
+เก็บ `eslint .` ไว้ในสคริปต์พัฒนาและ CI; สำหรับข้อวินิจฉัยแบบ JSON โดยไม่ต้องใช้ parser ของ ESLint ให้ใช้ [`master-css lint`](/reference/tools/cli#lint) และสำหรับเอเจนต์ ให้ใช้ [`mastercss_lint_project`](/reference/tools/mcp#mastercss_lint_project)

@@ -1,0 +1,217 @@
+import BootstrapIllustration from './components/BootstrapIllustration.astro'
+
+Bootstrap และ Master CSS สามารถทำงานร่วมกันได้ คง Bootstrap ให้โหลดต่อไปในขณะที่มาร์กอัปที่มีอยู่ยังคงพึ่งพากริด ยูทิลิตี คอมโพเนนต์ พฤติกรรม JavaScript ตัวแปร Sass หรือการเขียนทับตัวเลือกของมัน แปลงทีละหน้าจอหรือทีละตระกูลคอมโพเนนต์ จากนั้นค่อยลบ Bootstrap ออกเมื่อผลิตภัณฑ์ไม่พึ่งพามันอีกต่อไป
+
+คู่มือนี้มุ่งเน้นการใช้งาน Bootstrap ที่แอปเป็นเจ้าของ ส่วนมาร์กอัปของผู้ขาย ปลั๊กอินบุคคลที่สาม HTML ที่สร้างขึ้น และคอมโพเนนต์ JavaScript ของ Bootstrap สามารถอยู่บน Bootstrap ต่อไปได้จนกว่าโปรเจกต์จะมีสิ่งทดแทนที่ตั้งใจ
+
+---
+
+## กลยุทธ์การย้ายระบบ \{#migration-strategy\}
+ทำตาม[เวิร์กโฟลว์การย้ายระบบที่ใช้ร่วมกัน](/guide/migration#migration-strategy) โดยเริ่มจากเลย์เอาต์ที่แอปเป็นเจ้าของรอบๆ วิดเจ็ตที่มีอยู่ คงผลลัพธ์ CSS, JavaScript และ Sass ของ Bootstrap ไว้ตราบใดที่คอมโพเนนต์ที่เหลือยังพึ่งพาอยู่
+
+ก่อนแปลงหน้าจอ ให้ระบุขอบเขตสามประการ:
+
+- **ค่า:** ตรวจสอบ `$spacers`, `$grid-breakpoints` และความกว้างของคอนเทนเนอร์ที่ปรับแต่งไว้ ชื่อสเกลที่ตรงกันไม่ได้หมายความว่าค่าจะตรงกัน
+- **ตัวเลือก:** เก็บมาร์กอัปของผู้ขายและการเขียนทับที่ผูกกับภายในของ Bootstrap ไว้ด้วยกันจนกว่าคอมโพเนนต์นั้นจะถูกแทนที่
+- **พฤติกรรม:** ปล่อยให้โมดอล ดรอปดาวน์ และพื้นที่ยุบขยายอยู่บน Bootstrap จนกว่าการจัดการโฟกัส สถานะ ARIA และอีเวนต์จะมีสิ่งทดแทนที่ชัดเจน
+
+ผลลัพธ์แรกที่มีประโยชน์คือเลย์เอาต์ที่แปลงแล้วรอบๆ คอมโพเนนต์ที่ใช้งานได้ การลบการพึ่งพาจะตามมาหลังจากคอมโพเนนต์เหล่านั้นมีสิ่งทดแทนแล้ว
+
+<BootstrapIllustration />
+
+---
+
+## เพิ่ม Master CSS ควบคู่กับ Bootstrap \{#add-master-css-beside-bootstrap\}
+นำเข้า Master CSS จากสไตล์ชีตที่แอปของคุณโหลดอยู่แล้ว อย่าเพิ่งลบการนำเข้า Bootstrap
+
+```css name=app.css
+@import "bootstrap/dist/css/bootstrap.css";
+@import "@master/css";
+```
+
+การค้นหาซอร์สเริ่มต้นเพียงพอสำหรับไฟล์แอปทั่วไป เพิ่มไดเรกทีฟซอร์สแบบระบุเจาะจงเมื่อแอปต้องการพฤติกรรม include, exclude, safelist หรือ blocklist แบบกำหนดเองเท่านั้น
+
+ลำดับการนำเข้าเพียงอย่างเดียวไม่ได้วางกฎ Bootstrap ที่ไม่อยู่ในเลเยอร์ไว้ใต้ยูทิลิตีปกติที่อยู่ในเลเยอร์ เพื่อให้คอมโพเนนต์และยูทิลิตีของ Master CSS มีลำดับความสำคัญเหนือกว่า ให้ประกาศลำดับเลเยอร์ก่อนนำเข้า Bootstrap เข้าสู่ `defaults`:
+
+```css name=app.css
+@layer theme, base, defaults, components, utilities;
+@import "bootstrap/dist/css/bootstrap.css" layer(defaults);
+@import "@master/css";
+```
+
+สิ่งนี้เปลี่ยนพฤติกรรมของ cascade เปรียบเทียบการเขียนทับที่มีอยู่ในเบราว์เซอร์ก่อนนำไปใช้ทั่วทั้งแอปพลิเคชัน ยูทิลิตีของ Bootstrap อาจใช้ `!important` ด้วย คำสั่งปกติของ Master CSS จะไม่เขียนทับสิ่งเหล่านั้นเพียงเพราะอยู่ในเลเยอร์ที่อยู่ถัดไป
+
+---
+
+## ย้ายค่า Bootstrap Sass เข้าสู่ `@theme` \{#move-bootstrap-sass-values-into--theme\}
+ตัวแปร Bootstrap Sass มักบรรจุการตัดสินใจของผลิตภัณฑ์ ย้ายการตัดสินใจเหล่านั้นเข้าสู่โทเค็นของ Master CSS เมื่อควรถูกใช้โดยมาร์กอัปนอกคอมโพเนนต์ Bootstrap
+
+```scss name=bootstrap-theme.scss
+$primary: #2563eb;
+$body-color: #172033;
+$border-radius: .5rem;
+$spacer: 1rem;
+```
+
+```css name=app.css
+@import "@master/css";
+
+@theme {
+  --color-primary: #2563eb;
+  --color-body: #172033;
+  --radius-control: .5rem;
+  --spacing-page: 1rem;
+}
+
+```
+
+```html
+<section class="bg-white fg-body p-page r-control">
+  ...
+</section>
+```
+
+อย่าสมมติว่าชื่อสเกลของ Bootstrap ตรงกับพรีเซ็ตของ Master CSS ย้ายค่าที่สำคัญต่อผลิตภัณฑ์ จากนั้นเลือกชื่อโทเค็นของ Master CSS ที่อธิบายบทบาทของมัน
+
+---
+
+## แปลงคลาสกริดและยูทิลิตี \{#convert-grid-and-utility-classes\}
+เริ่มต้นด้วยตัวห่อหุ้มเลย์เอาต์และมาร์กอัปที่ใช้เฉพาะยูทิลิตีอย่างง่าย
+
+แทนที่จะรักษาการสะกดคลาสของ Bootstrap ให้รักษาเจตนาของเลย์เอาต์ไว้:
+
+```html
+<!-- Before: container py-5 -->
+<!-- Before: row g-4 -->
+<!-- Before: col-md-4 -->
+```
+
+[`md` เบรกพอยต์](https://getbootstrap.com/docs/5.3/layout/breakpoints/#available-breakpoints)เริ่มต้นของ Bootstrap เริ่มที่ 768px ส่วน `md` ในพรีเซ็ตของ Master CSS เริ่มที่ 64rem รักษาเกณฑ์คอลัมน์เดิมไว้ด้วยเงื่อนไขที่มีชื่อในไฟล์ CSS หลักของแอป:
+
+```css name=app.css
+@custom-media --bootstrap-md (width >= 768px);
+```
+
+```html
+<section class="w-full max-w-6xl mx-auto px-md py-2xl">
+  <div class="grid gap-lg grid-cols(3)@bootstrap-md">
+    <article class="p-lg b(1) b-solid b-line-divider r-lg bg-white fg-body">
+      ...
+    </article>
+  </div>
+</section>
+```
+
+วิธีนี้รักษาเกณฑ์สามคอลัมน์ไว้ในขณะที่เลือกความกว้างคอนเทนเนอร์และช่องว่างกริดใหม่ ตรวจสอบที่ 767px และ 768px ด้วยรายการจริงสามรายการ การคัดลอก `@md` จะทำให้รายการซ้อนกันจนถึง 64rem ในพรีเซ็ต เปรียบเทียบขนาดเหล่านั้นก่อนแทนที่กฎคอนเทนเนอร์และช่องว่างของ Bootstrap การระบุ `fg-body` อย่างชัดเจนช่วยให้การ์ดสีขาวคงที่จับคู่กับสีข้อความเข้มของผลิตภัณฑ์
+
+ใช้ไวยากรณ์การประกาศแบบเนทีฟเมื่อชัดเจนกว่าชื่อแทนยูทิลิตี:
+
+{ }
+```html
+<div class="(scroll-margin-top:4rem) contents@md">
+  ...
+</div>
+```
+{ }
+
+คงคลาสเลย์เอาต์ของ Bootstrap ไว้ในเทมเพลตที่ยังต้องการความกว้างคอนเทนเนอร์ สมมติฐานช่องว่าง หรือโครงสร้างภายในของคอมโพเนนต์ Bootstrap
+
+---
+
+## แปลงคอมโพเนนต์อย่างง่าย \{#convert-simple-components\}
+ปุ่ม การ์ด การแจ้งเตือน และป้ายมักเป็นรูปแบบภาพที่แอปเป็นเจ้าของ แปลงเป็นคลาสมาร์กอัปหรือคลาสคอมโพเนนต์ของ Master CSS เมื่อโปรเจกต์เป็นเจ้าของพฤติกรรม ใช้ชื่อคลาสใหม่ระหว่างการทำงานร่วมกันเพื่อไม่ให้การแทนที่ไปเปลี่ยนปุ่ม Bootstrap ที่ยังไม่ได้แตะต้อง คงโทเค็นธีมที่กำหนดไว้ด้านบนไว้
+
+```css name=app.css
+@import "@master/css";
+
+@layer components {
+  .action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-control);
+    gap: var(--spacing-xs);
+    padding-inline: var(--spacing-md);
+    background-color: var(--color-primary);
+    color: oklch(100% 0 none);
+    min-height: 2.5rem;
+    &:hover {
+      background-color: var(--color-blue-70);
+    }
+    &:disabled { opacity: 0.5; }
+  }
+
+  .panel {
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    border: 1px solid var(--color-line-divider);
+    background-color: oklch(100% 0 none);
+    box-shadow: var(--shadow-sm);
+    color: var(--color-body);
+  }
+}
+```
+
+```html
+<button type="button" class="action-button">Save</button>
+<article class="panel">...</article>
+```
+
+คงคอมโพเนนต์ของ Bootstrap ไว้เมื่อยังต้องพึ่งพาพฤติกรรม การเข้าถึง หรือโครงสร้างภายใน เช่น ดรอปดาวน์ โมดอล แท็บ คารูเซล และพื้นที่ยุบขยาย คุณยังสามารถเพิ่มคลาส Master CSS เล็กๆ ให้กับองค์ประกอบรากของ Bootstrap ได้เมื่อคอมโพเนนต์ส่งต่อคลาสและ cascade ชัดเจน
+
+---
+
+## รักษาคอมโพเนนต์ที่ขับเคลื่อนด้วย JavaScript \{#preserve-javascript-driven-components\}
+คอมโพเนนต์ JavaScript ของ Bootstrap ไม่ใช่แค่ CSS แต่จัดการโฟกัส แอตทริบิวต์ ARIA ทรานซิชัน การล็อกการเลื่อนของ body การจัดตำแหน่งด้วย Popper และอีเวนต์ ขึ้นอยู่กับแต่ละคอมโพเนนต์ ใช้ [JavaScript API ของคอมโพเนนต์](https://getbootstrap.com/docs/5.3/getting-started/javascript/) เพื่อจัดทำรายการพฤติกรรมที่ต้องคงอยู่
+
+เก็บมาร์กอัปที่มีแอตทริบิวต์ `data-bs-*` ไว้บน Bootstrap จนกว่าพฤติกรรมทดแทนจะถูกสร้างและทดสอบแล้ว แปลงเฉพาะเลย์เอาต์โดยรอบหรือตัวห่อหุ้มที่ผลิตภัณฑ์เป็นเจ้าของก่อน
+
+```html
+<section class="grid gap-md">
+  <!-- Bootstrap modal trigger and modal markup can remain unchanged here. -->
+</section>
+```
+
+เมื่อแทนที่คอมโพเนนต์แล้ว ให้ลบการนำเข้า Bootstrap JavaScript และแอตทริบิวต์ data ที่เกี่ยวข้องออกในชุดงานเดียวกันที่ตรวจสอบได้
+
+---
+
+## จัดการการเขียนทับและ CSS ของผู้ขาย \{#handle-overrides-and-vendor-css\}
+โปรเจกต์ Bootstrap จำนวนมากพึ่งพาการเขียนทับตัวเลือก เช่น คลาสสถานะคอมโพเนนต์ ตัวเลือกมาร์กอัปที่ซ้อนกัน หรือการแก้ปัญหา specificity อย่าแปลสิ่งเหล่านั้นโดยไม่ตรวจสอบ
+
+คงการเขียนทับไว้เป็น CSS เมื่อกำหนดเป้าหมายไปที่ภายในของ Bootstrap:
+
+```css name=bootstrap-overrides.css
+.navbar .dropdown-menu {
+  min-width: 16rem;
+}
+```
+
+ย้ายการเขียนทับไปยัง Master CSS เฉพาะหลังจากที่มาร์กอัปเป็นของแอปแล้วเท่านั้น:
+
+```html
+<nav class="flex items-center gap-md">
+  <div class="min-w-3xs">...</div>
+</nav>
+```
+
+CSS ของผู้ขายและธีม Bootstrap ของบุคคลที่สามควรคงเป็น CSS ปกติต่อไปจนกว่าโปรเจกต์จะแทนที่สัญญาของผู้ขายนั้น
+
+---
+
+## ตรวจสอบการย้ายระบบ \{#validate-the-migration\}
+- รันตัวจัดรูปแบบ ตัวตรวจเช็กโค้ด การตรวจสอบชนิดข้อมูล การทดสอบ และการบิลด์สำหรับการผลิตของโปรเจกต์หลังแต่ละชุดงาน
+- เปรียบเทียบหน้าที่ใช้กริด คอนเทนเนอร์ ฟอร์ม โมดอล ดรอปดาวน์ การยุบขยาย ทูลทิป ป๊อปโอเวอร์ และยูทิลิตีแบบตอบสนองของ Bootstrap
+- ทดสอบสถานะ hover, focus-visible, disabled, expanded, selected, การตรวจสอบความถูกต้อง และโหมดมืดหากโปรเจกต์รองรับ
+- คง Bootstrap ให้โหลดต่อไปจนกว่าจะไม่มีเทมเพลต คอมโพเนนต์ ปลั๊กอิน หรือการเขียนทับใดที่เหลืออยู่พึ่งพามัน
+- ลบการนำเข้า Sass, CSS, JavaScript และแพ็กเกจของ Bootstrap ออกเฉพาะหลังจากที่ชุดการทดสอบทั้งหมดผ่านแล้ว
+
+---
+
+## เอกสารอ้างอิงที่เป็นประโยชน์ \{#useful-references\}
+- [การติดตั้ง](/guide/installation) สำหรับการเพิ่ม Master CSS
+- [โหมดการเรนเดอร์](/guide/rendering-modes) สำหรับการเลือกการเรนเดอร์แบบ static, prerender, runtime หรือ progressive
+- [การประกาศสไตล์](/reference/rules/declarations) สำหรับไวยากรณ์คลาส
+- [โทเค็นธีม](/guide/theme) สำหรับโทเค็น, [ตัวแปรและโหมด](/reference/rules/modes) สำหรับโหมด และ [เงื่อนไข](/reference/rules/conditions) สำหรับไวยากรณ์คิวรี
+- [สไตล์ส่วนกลาง](/guide/global-styles#shared-vocabulary) สำหรับการตัดสินใจเลือกระหว่างคลาสมาร์กอัป โทเค็นธีม ยูทิลิตีแบบกำหนดเอง และคลาสคอมโพเนนต์
+- [การตรวจเช็กโค้ด](/guide/code-linting) สำหรับการตรวจสอบความถูกต้องของสตริงคลาสระหว่างการย้ายระบบ

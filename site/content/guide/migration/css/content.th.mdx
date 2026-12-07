@@ -1,0 +1,183 @@
+import CSSMigrationIllustration from './components/CSSMigrationIllustration.astro'
+import DemoConfiguredExample from '@master/internal-site/demo/DemoConfiguredExample.astro'
+
+CSS ปกติและ CSS Modules สามารถอยู่ร่วมกับ Master CSS ได้นานเท่าที่โปรเจกต์ต้องการ ให้มองการย้ายระบบเป็นการทำความสะอาดโค้ด ไม่ใช่กฎว่าทุกคำสั่งต้องกลายเป็นคลาส
+
+ย้ายสไตล์ภาพที่ทำซ้ำและมาร์กอัปเป็นเจ้าของมาไว้ในคลาส Master CSS ส่วนรีเซ็ตส่วนกลาง สไตล์ของผู้ขาย ตัวเลือกที่ซับซ้อน CSS ที่ถูกสร้างขึ้น และกฎเฉพาะจุดที่อ่านยากให้คงไว้ใน CSS ปกติ
+
+---
+
+## กลยุทธ์การย้ายระบบ \{#migration-strategy\}
+เลือกคอมโพเนนต์ขนาดเล็กที่คุณสามารถตรวจสอบ CSS เดิมและสถานะที่เรนเดอร์ได้ ทำตาม[เวิร์กโฟลว์การย้ายระบบที่ใช้ร่วมกัน](/guide/migration#migration-strategy)สำหรับค่าพื้นฐานและการตรวจสอบชุดงาน คู่มือนี้มุ่งเน้นการตัดสินใจว่าคำสั่งใดควรอยู่ในมาร์กอัปและสัญญา CSS เฉพาะจุดใดควรคงไว้
+
+ชุดแรกที่ดีมีคำสั่งเชิงภาพที่เสถียรและไม่มีตัวเลือกของผู้ขาย คงโมดูลไว้เมื่อชื่อคลาสเฉพาะจุดเป็น API เมื่อกำหนดเป้าหมายไปที่โครงสร้างภายใน หรือเมื่อการแทนที่จะกระจายตัวเลือกที่ซับซ้อนไปทั่วจุดเรียก
+
+<CSSMigrationIllustration />
+
+---
+
+## เพิ่ม Master CSS ควบคู่กับ CSS ที่มีอยู่ \{#add-master-css-beside-existing-css\}
+คงไฟล์ CSS ปัจจุบันให้โหลดต่อไปในขณะที่ Master CSS เริ่มสร้างกฎสำหรับมาร์กอัปใหม่หรือที่แปลงแล้ว ตรวจสอบ cascade ก่อนลบกฎเฉพาะจุด: คำสั่งเดิมที่ไม่อยู่ในเลเยอร์จะชนะยูทิลิตีปกติที่อยู่ในเลเยอร์ แม้ว่าการนำเข้า Master CSS จะอยู่ทีหลังก็ตาม การคงตัวเลือกทั้งสองไว้บนองค์ประกอบเดียวกันจึงอาจบดบังการแปลงได้
+
+```css name=app.css
+@import "@master/css";
+```
+
+การค้นหาซอร์สเริ่มต้นเพียงพอสำหรับโปรเจกต์ส่วนใหญ่ เพิ่ม `@source`, `@source not`, `@safelist` หรือ `@blocklist` เฉพาะเมื่อการย้ายระบบต้องการขอบเขตการสแกนที่ชัดเจนหรือคลาสที่ไม่ได้ปรากฏเป็นสตริงซอร์สที่สมบูรณ์
+
+ใช้[โหมดการเรนเดอร์](/guide/rendering-modes)เพื่อตัดสินใจว่าโปรเจกต์ควรใช้การเรนเดอร์แบบ static, prerender, runtime หรือ progressive ก่อนแปลงหลายไฟล์
+
+---
+
+## แปลง CSS เฉพาะจุดเป็นคลาสมาร์กอัป \{#convert-local-css-to-markup-classes\}
+ย้ายคำสั่งเชิงภาพเฉพาะจุดเข้ามาในมาร์กอัปเมื่อรายการคลาสตรวจสอบได้ง่ายกว่าตัวเลือกที่แยกออกไป ตัวอย่างนี้ใช้บทบาทพื้นผิวและข้อความที่ใช้ร่วมกันจากพรีเซ็ตที่ติดตั้งไว้แล้ว การแปลงจึงคงค่าเหล่านั้นไว้ไม่เปลี่ยนแปลง
+
+```css name=Card.module.css
+.card {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-radius: .5rem;
+  background: var(--color-surface-raised);
+  color: var(--color-text-body);
+}
+```
+
+```tsx name=Card.tsx
+export function Card({ children }: { children: React.ReactNode }) {
+  return (
+    <section className="grid gap-md p-lg r-lg bg-surface-raised fg-text-body">
+      {children}
+    </section>
+  )
+}
+```
+
+<DemoConfiguredExample
+  name="migration-card-equivalence"
+  title="การ์ดเดียวกันด้วยแนวทางการจัดสไตล์สองแบบ"
+  source={`@layer components {
+  .legacy-card {
+    display: grid;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-radius: .5rem;
+    background: var(--color-surface-raised);
+    color: var(--color-text-body);
+  }
+}`}
+  html={`<div class="container-inline wrap-anywhere">
+  <div class="grid gap-md grid-cols(2)@container(--md)">
+    <div class="grid gap-xs">
+      <p class="m(0) font-sm">กฎ CSS</p>
+      <section class="legacy-card">
+        <h3 class="m(0) text-lg font-regular">Account</h3>
+        <p class="m(0) text-sm">Review profile settings.</p>
+      </section>
+    </div>
+    <div class="grid gap-xs">
+      <p class="m(0) font-sm">คลาสมาร์กอัป</p>
+      <section class="grid gap-md p-lg r-lg bg-surface-raised fg-text-body">
+        <h3 class="m(0) text-lg font-regular">Account</h3>
+        <p class="m(0) text-sm">Review profile settings.</p>
+      </section>
+    </div>
+  </div>
+</div>`}
+  caption="การ์ดทั้งสองใช้ gap, padding, radius และพื้นหลังเดียวกัน รัศมี .5rem ตรงกับโทเค็น r-lg ในพรีเซ็ต ทั้งสองเวอร์ชันใช้บทบาทพื้นผิวและข้อความแบบปรับตัวเดียวกัน"
+  code={false}
+/>
+
+ควรเลือกใช้โทเค็นธีมที่มีชื่อ เช่น `bg-surface-card`, `p-card` หรือ `r-card` เมื่อค่านั้นเป็นการตัดสินใจของผลิตภัณฑ์ และเลือกใช้คลาสประกาศแบบเนทีฟโดยตรงเช่น `(scroll-margin-top:4rem)` เมื่อคุณสมบัติ CSS ชัดเจนกว่าการคิดนามธรรมใหม่
+
+---
+
+## คง CSS Modules ไว้เมื่อเป็น API ของคอมโพเนนต์ \{#keep-css-modules-when-they-are-the-component-api\}
+CSS Modules ยังคงมีประโยชน์เมื่อคอมโพเนนต์เปิดเผยชื่อคลาสเฉพาะจุดที่เสถียร ต้องการตัวเลือกที่กำหนดเป้าหมายไปยังโครงสร้างภายใน หรือใช้โทเค็นของโปรเจกต์ในตัวแปรเฉพาะจุด
+
+Vite, Next.js และ Webpack ส่งมอบคำจำกัดความธีมของโปรเจกต์ไปยังสไตล์ชีตเฉพาะจุดโดยอัตโนมัติ การประกาศแบบเนทีฟจะปล่อยตัวแปรที่ต้องการโดยไม่ต้องนำเข้าผลลัพธ์ CSS ของแอปซ้ำอีกครั้ง
+
+```css name=Button.module.css
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  gap: var(--spacing-xs);
+  padding-inline: var(--spacing-md);
+  background-color: var(--color-blue-60);
+  color: oklch(100% 0 none);
+  min-height: 2.5rem;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+```
+
+```tsx name=Button.tsx
+import styles from './Button.module.css'
+
+export function Button(props: React.ButtonHTMLAttributes<HTMLButtonElement>) {
+  const { className, type = 'button', ...buttonProps } = props
+  return <button className={[styles.button, className].filter(Boolean).join(' ')} type={type} {...buttonProps} />
+}
+```
+
+ใช้รูปแบบนี้เมื่อการลบโมดูลจะบังคับให้จุดเรียกจำนวนมากต้องเปลี่ยนพร้อมกัน ค่อยแปลงโมดูลออกภายหลังหากคลาสเฉพาะจุดไม่ได้เพิ่มคุณค่าแล้ว
+
+โมดูลด้านบนไม่ได้อยู่ในเลเยอร์ ดังนั้นคำสั่งปกติของมันจึงชนะยูทิลิตีที่อยู่ในเลเยอร์ซึ่งส่งผ่าน `className` หากผู้เรียกควรเขียนทับค่าเริ่มต้นของคอมโพเนนต์ด้วยยูทิลิตีได้ ให้วางค่าเริ่มต้นเหล่านั้นใน `@layer components` และตรวจสอบ [cascade](/guide/cascade-layers) ที่ได้
+
+ตัวห่อหุ้มนี้มีค่าเริ่มต้นเป็น `type="button"` ให้ส่ง `type="submit"` สำหรับการส่งฟอร์ม รักษาการส่งต่อ ref และสัญญาอีเวนต์ของคอมโพเนนต์ที่มีอยู่เมื่อนำตัวห่อหุ้มมาใช้
+
+---
+
+## ย้ายค่าที่ใช้ร่วมกันเข้าสู่ `@theme` \{#move-shared-values-into--theme\}
+คุณสมบัติแบบกำหนดเองที่โปรเจกต์เป็นเจ้าของมักควรอยู่ใน `@theme` ก่อนการแปลงคลาสขนานใหญ่ ซึ่งช่วยให้มาร์กอัปใช้ชื่อโทเค็นแทนค่าที่เขียนตายตัวได้
+
+```css name=app.css
+@import "@master/css";
+
+@theme {
+  --color-surface-card: var(--color-surface-raised);
+  --color-body: var(--color-text-body);
+  --spacing-card: 1.5rem;
+  --radius-card: .5rem;
+}
+
+```
+
+```html
+<article class="grid r-card fg-body grid-cols(3)@md bg-surface-card p-card">
+  ...
+</article>
+```
+
+คงคุณสมบัติแบบกำหนดเองของ CSS ธรรมดาไว้เมื่อค่านั้นเป็นของรันไทม์ เป็นส่วนตัวของคอมโพเนนต์ หรืออยู่นอกระบบการออกแบบโดยตั้งใจ
+
+```tsx
+<div className="(width:var(--progress)) bg-blue-60" style={{ '--progress': `${value}%` } as React.CSSProperties} />
+```
+
+---
+
+## ตรวจสอบการย้ายระบบ \{#validate-the-migration\}
+ตรวจสอบแต่ละชุดงานทั้งในแง่โค้ดและ UI
+
+- รันตัวจัดรูปแบบ ตัวตรวจเช็กโค้ด การตรวจสอบชนิดข้อมูล การทดสอบ และการบิลด์สำหรับการผลิตของโปรเจกต์
+- ใช้[การตรวจเช็กโค้ด](/guide/code-linting)เพื่อตรวจสอบความถูกต้องของสตริงคลาส Master CSS
+- เปรียบเทียบหน้าจอที่ย้ายแล้วในโหมดสว่าง โหมดมืด เบรกพอยต์แบบตอบสนอง สถานะ hover และ focus
+- คง CSS ไว้สำหรับตัวเลือก แอนิเมชัน และผลลัพธ์ของผู้ขายที่อาจเข้าใจยากขึ้นเมื่อเป็นสตริงคลาส
+- ลบ CSS เก่าออกเฉพาะหลังจากที่ไม่มีคอมโพเนนต์หรือหน้าใดพึ่งพามันอีกต่อไป
+
+---
+
+## เอกสารอ้างอิงที่เป็นประโยชน์ \{#useful-references\}
+- [การติดตั้ง](/guide/installation) สำหรับการเพิ่ม Master CSS ลงในโปรเจกต์
+- [โหมดการเรนเดอร์](/guide/rendering-modes) สำหรับการเลือกการเรนเดอร์แบบ static, prerender, runtime หรือ progressive
+- [การประกาศสไตล์](/reference/rules/declarations) สำหรับไวยากรณ์คลาส
+- [โทเค็นธีม](/guide/theme) สำหรับโทเค็น `@theme`, [ตัวแปรและโหมด](/reference/rules/modes) สำหรับโหมด และ [เงื่อนไข](/reference/rules/conditions) สำหรับไวยากรณ์คิวรี
+- [ไดเรกทีฟ CSS](/reference#directives) สำหรับ `@reference`, `@source`, `@safelist` และ `@blocklist`
+- [สไตล์ระดับเส้นทาง](/guide/route-level-styles) สำหรับ CSS Modules เฉพาะจุดและสไตล์เส้นทางที่ประกอบบริบทของโปรเจกต์
+- [สไตล์ส่วนกลาง](/guide/global-styles#shared-vocabulary) สำหรับการตัดสินใจเลือกระหว่างยูทิลิตีมาร์กอัป โทเค็นธีม ยูทิลิตีแบบกำหนดเอง และคลาสคอมโพเนนต์

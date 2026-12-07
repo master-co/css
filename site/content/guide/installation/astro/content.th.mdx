@@ -1,0 +1,156 @@
+---
+{
+  "title": "ตั้งค่า Master CSS ใน Astro",
+  "description": "เชื่อมต่อ Astro integration เข้ากับ CSS entry ที่ใช้ร่วมกัน แล้วตรวจสอบสไตล์ production สำหรับโหมดการเรนเดอร์ที่คุณเลือก",
+  "category": "การผสานรวม"
+}
+---
+
+import DocumentDisclosure from '@master/internal-site/components/DocumentDisclosure.astro'
+import InstallationPreview from '@master/internal-site/demo/DemoInstallation.astro'
+import StepSection from '@master/internal-site/components/StepSection.astro'
+import Step from '@master/internal-site/components/Step.astro'
+import StepL from '@master/internal-site/components/StepL.astro'
+import StepR from '@master/internal-site/components/StepR.astro'
+import IntegrationCover from '~/site/components/IntegrationCover.astro'
+import light from '~/site/assets/images/integrations/astro/cover-light.webp'
+import dark from '~/site/assets/images/integrations/astro/cover-dark.webp'
+
+<IntegrationCover images={{ light, dark }} alt="Master CSS × Astro" />
+
+เชื่อมต่อ Master CSS เข้ากับเว็บไซต์ Astro ผ่าน CSS entry ที่ใช้ร่วมกัน Astro จะเรนเดอร์หน้าเว็บ และ Master CSS จะส่งมอบสไตล์ในโหมด static, prerender, runtime หรือ progressive
+
+## การติดตั้ง \{#installation\}
+
+<StepSection>
+  <Step $row>
+    <StepL>
+      ### เพิ่ม Master CSS \{#add-master-css\}
+      ใน [โปรเจกต์ Astro](https://docs.astro.build/en/install-and-setup/) ที่มีอยู่แล้ว ให้รันตัวติดตั้งจากรูทของโปรเจกต์ โหมด static เป็นค่าเริ่มต้น: ระบบจะสแกนสตริงคลาสแบบสมบูรณ์และปล่อย CSS ปกติออกมา
+    </StepL>
+    <StepR>
+      ```bash
+      npm create @master/css@VERSION -- --framework astro --yes
+      ```
+    </StepR>
+  </Step>
+  <Step>
+    ### เชื่อมต่อ stylesheet \{#connect-the-stylesheet\}
+    ตัวติดตั้งจะสร้าง CSS entry แบบสแตนด์อโลน:
+
+    ```css name=src/styles/global.css
+    @import '@master/css';
+    ```
+
+    [นำเข้าจาก frontmatter ของหน้าเว็บหรือ layout](https://docs.astro.build/en/guides/imports/#import-statements) Layout ที่ใช้ร่วมกันจะส่งมอบไปยังทุกหน้าที่ใช้ layout นั้น เก็บ Master CSS integration ไว้ข้างๆ integration ที่มีอยู่เดิมของโปรเจกต์ใน `astro.config.mjs`
+  </Step>
+  <Step>
+    ### เริ่มใช้งาน Master CSS \{#start-using-master-css\}
+    เริ่ม dev server นำเข้า `src/styles/global.css` จาก frontmatter ของหน้า จากนั้นเพิ่มย่อหน้า ใช้การนำเข้าเดียวกันใน shared layout เมื่อหลายหน้าต้องการใช้งาน
+  </Step>
+  <InstallationPreview>
+
+```astro name=src/pages/index.astro
+---
+import '../styles/global.css'
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Hello Master CSS</title>
+  </head>
+  <body>
+    <p id="master-check" class="w-fit m(0) p-md b-solid b(1) b-line-divider r-md text-sm font-regular bg-surface-raised fg-text-strong">
+      Hello World
+    </p>
+  </body>
+</html>
+```
+
+  </InstallationPreview>
+</StepSection>
+
+## ตรวจสอบการตั้งค่า \{#check-the-setup\}
+รัน `npm run dev` เปลี่ยน `p-md` เป็น `p-lg` แล้วตรวจสอบว่าระยะห่างภายในขยายจาก `1rem` เป็น `1.5rem` คืนค่าเดิมแล้วทดสอบหน้า production:
+
+```bash
+npm run build
+npm run preview
+```
+
+ปิดใช้งาน JavaScript แล้วโหลดหน้าใหม่ ย่อหน้าควรยังคงระยะห่างภายใน มุมโค้ง และพื้นผิวที่ยกขึ้นไว้ได้ หากไม่มีสไตล์ปรากฏ ให้ยืนยันว่าหน้าเว็บหรือ layout ของมันนำเข้า `global.css` และไฟล์ตั้งค่า Astro มี Master CSS integration อยู่ สำหรับคำนิยามแบบกำหนดเองและสไตล์แบบมีขอบเขต ดูได้ที่ [Global styles](/guide/global-styles)
+
+ชอบ Master CSS ไหม? [ติดดาวบน GitHub](https://github.com/master-co/css) เพื่อช่วยให้นักพัฒนาคนอื่นค้นพบ
+
+## Build static CSS ด้วย CLI \{#cli-build\}
+
+ใช้เป็นทางเลือกแทน Astro integration ให้ลบการลงทะเบียนออกจาก `astro.config.mjs` โดยคง integration อื่นๆ ไว้ และลบการนำเข้า `global.css` ออกจากหน้าเว็บหรือ layout จากนั้นติดตั้ง CLI:
+
+```bash
+npm install -D @master/css-cli@VERSION
+```
+
+สร้างไฟล์ต้นทางที่รูทของโปรเจกต์ และใส่คำนิยามของโปรเจกต์ไว้ที่นี่ด้วย:
+
+```css name=master.css
+@import '@master/css';
+```
+
+ลิงก์ stylesheet ที่สร้างขึ้นจาก `<head>` ของหน้าเว็บหรือ shared layout:
+
+```html
+<link rel="stylesheet" href="/master.css" />
+```
+
+สร้าง CSS ก่อน build Astro:
+
+```bash
+npx @master/css-cli generate "src/**/*.{astro,html,js,jsx,ts,tsx,vue,svelte}" --output public/master.css
+npm run build
+npm run preview
+```
+
+ระหว่างการพัฒนา ให้เพิ่ม `--watch` ในคำสั่งสร้างและรัน `npm run dev` ในเทอร์มินัลที่สอง Astro จะคัดลอก `public/` เข้าสู่ build ให้ deploy stylesheet ที่สร้างขึ้นและไฟล์นำเข้าที่เกี่ยวข้องไปด้วยกัน สำหรับเว็บไซต์ที่มีการตั้งค่า base path ให้เติม base นั้นไว้หน้า URL ของ stylesheet และตรวจสอบย่อหน้าโดยปิดการใช้งาน JavaScript
+
+---
+
+## เลือกโหมดการเรนเดอร์อื่น \{#rendering-modes\}
+โหมด static เป็นค่าเริ่มต้น Integration จะแทรกสคริปต์หน้าเว็บในโหมด runtime และ progressive ส่วนในโหมด prerender มิดเดิลแวร์ของ Astro จะเพิ่ม CSS ลงใน HTML โดยไม่มีรันไทม์ฝั่งเบราว์เซอร์
+
+| โหมด | ตัวเลือกตัวติดตั้ง | การส่งมอบ |
+| --- | --- | --- |
+| Static | ไม่มี | Stylesheet ที่สร้างจากการสแกนต้นทาง |
+| Prerender | `--mode prerender` | CSS ในหน้าเว็บที่ build และ HTML response จากเซิร์ฟเวอร์ โดยไม่มีรันไทม์ฝั่งเบราว์เซอร์ |
+| Runtime | `--mode runtime` | รันไทม์ฝั่งเบราว์เซอร์ โดยไม่มีการ pre-render จากมิดเดิลแวร์ของ Astro |
+| Progressive | `--mode progressive` | CSS ที่เรนเดอร์โดยมิดเดิลแวร์พร้อมการส่งต่อให้รันไทม์ |
+
+<DocumentDisclosure title="สร้างคลาสใหม่ในเบราว์เซอร์">
+
+```bash
+npm create @master/css@VERSION -- --framework astro --mode runtime --yes
+```
+
+รันสคริปต์ build และ preview ย่อหน้าควรถูกจัดสไตล์หลังจากรันไทม์เริ่มทำงาน โหมด runtime ขึ้นอยู่กับ JavaScript และการโหลดโปรแกรมที่คอมไพล์แล้วให้สำเร็จ ดังนั้นให้ตรวจสอบคอนโซลและคำขอเครือข่ายหากยังไม่ถูกจัดสไตล์ หากต้องการทดสอบคลาสที่เพิ่มเข้ามาหลังจากหน้าเว็บถูกสร้างแล้ว ให้รัน:
+
+```js
+document.querySelector('#master-check').classList.add('underline')
+```
+
+ย่อหน้าควรมีเส้นใต้เพิ่มขึ้นโดยไม่ต้อง build ใหม่
+
+</DocumentDisclosure>
+
+<DocumentDisclosure title="รวมสไตล์ที่เรนเดอร์จากเซิร์ฟเวอร์">
+
+```bash
+npm create @master/css@VERSION -- --framework astro --mode progressive --yes
+```
+
+มิดเดิลแวร์ของ Astro จะเรนเดอร์ CSS ลงในหน้าที่ถูก prerender และ HTML response จากเซิร์ฟเวอร์ จากนั้นรันไทม์จะจัดการการเปลี่ยนแปลงคลาสในภายหลัง ปิดการใช้งาน JavaScript แล้วโหลดหน้าใหม่: ย่อหน้าควรยังคงถูกจัดสไตล์อยู่ เปิดใช้งาน JavaScript อีกครั้ง โหลดหน้าใหม่ แล้วเพิ่ม `underline` จากคอนโซลเหมือนด้านบน
+
+หากต้องการส่งมอบ CSS ไปพร้อมกับ HTML และข้ามการสร้างในเบราว์เซอร์ ให้ใช้ `--mode prerender` ในคำสั่งเดียวกัน ตรวจสอบว่าซอร์สของ response มี `style#master-css` คลาส Master CSS ใดๆ ที่ถูกเพิ่มเข้ามาในเบราว์เซอร์ต้องถูกครอบคลุมโดย CSS ที่ส่งมอบไว้แล้ว
+
+ลองสถานะโต้ตอบในโหมด prerender เพิ่ม `underline[data-current]` ลงใน `class` ของย่อหน้าตัวอย่างในต้นทาง Astro โดยไม่ต้องใส่ `data-current` จากนั้น build ใหม่และให้บริการหน้าเว็บ ในคอนโซลของเบราว์เซอร์ ให้รัน `document.querySelector('#master-check').toggleAttribute('data-current')` สองครั้ง เส้นใต้จะปรากฏและหายไป คลาสใน HTML ของเซิร์ฟเวอร์ทำให้ CSS ของมันถูกปล่อยออกมา การเปลี่ยนแอตทริบิวต์เพียงแค่ทำให้เบราว์เซอร์จับคู่ selector เท่านั้น
+
+</DocumentDisclosure>
