@@ -108,7 +108,7 @@ test('motion lookup owns the animation shorthand family and all ten preset value
 })
 
 test('acceptance queries find localized Reference editions in the first three results', async () => {
-  for (const locale of ['en', 'tw', 'ja', 'ko', 'cn']) {
+  for (const locale of ['en', 'tw', 'ja', 'ko', 'cn', 'th']) {
     const pages = JSON.parse(await readFile(path.join(root, `public/search/${locale}.json`), 'utf8'))
     const search = createDocumentationSearch(pages)
     const tasks = searchTasks.map(([query, id]) => {
@@ -412,9 +412,9 @@ test('Syntax tutorial preserves its learning path, executable examples and searc
   assert.match(tutorial.markdown, /fg-blue-60 sets color to var\(--color-blue-60\)/)
   assert.match(tutorial.markdown, /selector and condition must both match/)
   assert.doesNotMatch(tutorial.markdown, /<SyntaxIllustration/)
-  for (const locale of ['en', 'tw', 'ja', 'ko', 'cn']) {
+  for (const locale of ['en', 'tw', 'ja', 'ko', 'cn', 'th']) {
     const searchPages = JSON.parse(await readFile(path.join(root, `public/search/${locale}.json`), 'utf8'))
-    const canonical = (url: string) => url.replace(/^\/(en|tw|ja|ko|cn)(?=\/)/, '')
+    const canonical = (url: string) => url.replace(/^\/(en|tw|ja|ko|cn|th)(?=\/)/, '')
     const page = searchPages.find((page: any) => canonical(page.url) === '/guide/syntax-tutorial')
     const localizedTutorial = await syntaxTutorialContent(root, locale)
     assert.deepEqual(page.nodes, extractSearchNodesFromMarkdown(localizedTutorial.markdown))

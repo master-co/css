@@ -1,6 +1,6 @@
 ---
 import { siteOf } from '@master/internal-site/astro/site-context'
-import { referenceLabel } from './ui'
+import { referenceLabel, referenceListEnd } from './ui'
 import Link from '@master/internal-site/components/Link.svelte'
 import InlineText from './InlineText.astro'
 import ReferenceIllustration from './ReferenceIllustration.astro'
@@ -21,5 +21,5 @@ const l = (key: Parameters<typeof referenceLabel>[1], values?: Record<string, st
   <p><InlineText text={explanation.paragraphs[0]} /></p>
   <ReferenceIllustration id={explanation.illustration} />
   {explanation.paragraphs.slice(1).map(paragraph => <p><InlineText text={paragraph} /></p>)}
-  {!!explanation.links?.length && <p class="ref-links">{l('see')} {explanation.links.map((link, index) => <Fragment>{index ? l('and') : ''}<Link href={link.href}>{link.label}</Link></Fragment>)}.</p>}
+  {!!explanation.links?.length && <p class="ref-links">{l('see')} {explanation.links.map((link, index) => <Fragment>{index ? l('and') : ''}<Link href={link.href}>{link.label}</Link></Fragment>)}{referenceListEnd(locale)}</p>}
 </Fragment>}

@@ -51,7 +51,7 @@ test('MDX render and Markdown export share the exact projection without changing
   const root = resolve('/tmp/master-css-release-site')
   const plugin = releaseCodeMdx({ siteRoot: root, version: '2.0.0' })
   const body = '## Install \\{#installation\\}\n\n```bash\nnpm create @master/css@VERSION -- --yes\n```\n'
-  for (const locale of ['en', 'tw', 'ja', 'ko', 'cn']) {
+  for (const locale of ['en', 'tw', 'ja', 'ko', 'cn', 'th']) {
     const filename = locale === 'en' ? 'content.mdx' : `content.${locale}.mdx`
     assert.equal(plugin.transform(body, resolve(root, 'content/guide/installation', filename)).code, releaseCode(body, '2.0.0'))
   }

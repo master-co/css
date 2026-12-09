@@ -7,7 +7,7 @@ import { organizationRedirects, legacyDesignAssets } from './organization-redire
 import { legacyDocsRedirects } from './legacy-docs-redirects'
 import { finalizeSeo, markdownCanonicalHeaders } from './static-seo'
 import { stabilizeIslandIds } from './stable-island-ids'
-import { locales } from '@master/internal-site/common/locales.js'
+import { locales } from '../i18n/config.ts'
 
 const siteDir = path.resolve(fileURLToPath(import.meta.url), '..', '..')
 const outDir = path.join(siteDir, 'out')

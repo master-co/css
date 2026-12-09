@@ -8,8 +8,9 @@ import type { BenchmarkBarItem } from '@master/internal-site/benchmarks/types.ts
 
 import clsx from 'clsx'
 import { siteOf } from '@master/internal-site/astro/site-context'
+import { sentenceBreak } from '~/site/i18n/config'
 
-const { t } = siteOf(Astro)
+const { t, locale } = siteOf(Astro)
 
 const pages = snapshot.pages
 const masterCSSPage = pages.find((page) => page.name === 'Master CSS') || pages[0]
@@ -78,5 +79,5 @@ function items(kind: 'rawBytes' | 'brotliBytes'): BenchmarkBarItem[] {
     <BenchmarkBars slot="Brotli" items={items('brotliBytes')} max={maxTotalRawBytes / 1000} unit="kB" />
   </Segments>
   <p class="font-xs fg-text-muted">{t('Both views use the same scale and the committed page snapshot.')}</p>
-  <figcaption><Link href="https://github.com/master-co/css/tree/rc/benchmarks/docs-page-css-size/snapshot.json">{t('Recorded CSS body sizes from documentation page snapshots')}</Link>. {t('Brotli sums independently compressed bodies.')}</figcaption>
+  <figcaption><Link href="https://github.com/master-co/css/tree/rc/benchmarks/docs-page-css-size/snapshot.json">{t('Recorded CSS body sizes from documentation page snapshots')}</Link>{sentenceBreak(locale)}{t('Brotli sums independently compressed bodies.')}</figcaption>
 </figure>

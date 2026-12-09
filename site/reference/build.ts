@@ -3,7 +3,8 @@ import path from 'node:path'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { readLocalizedDocument } from '@master/internal-site/build/localization.ts'
-import { locales, languageOf, localizableOrigins } from '@master/internal-site/common/locales.js'
+import { languageOf, localizableOrigins, localesOfOrigin } from '@master/internal-site/common/locales.js'
+import { locales } from '../i18n/config.ts'
 import { localizePathname } from '@master/internal-site/utils/i18n-pathname.ts'
 import { transformMarkdownLinks } from '@master/internal-site/utils/markdown-links.ts'
 import { extractSearchNodesFromMarkdown } from '@master/internal-site/utils/search-pages'
@@ -36,7 +37,7 @@ export function localizeReferenceMarkdown(markdown: string, locale = 'en') {
   if (locale === 'en') return markdown
   return transformMarkdownLinks(markdown, url => /^\/(?:reference|guide|benchmarks)(?:\/[^?#]*)?\.md(?=[?#]|$)/.test(url)
     ? referencePath(url, locale)
-    : localizePathname(url, { defaultLocale: 'en', locale, locales, localizablePathnameRoots: localizableOrigins['https://css.master.co'], localizableOrigins }))
+    : localizePathname(url, { defaultLocale: 'en', locale, locales, localizablePathnameRoots: localizableOrigins['https://css.master.co'], localizableOrigins, localesOfOrigin }))
 }
 
 /** Contracts are required catalog inputs, even when an ordinary article would be omitted as a draft. */
@@ -165,13 +166,14 @@ export async function generateReference(siteRoot: string, searchPages?: Record<s
     expectedFiles.add(overviewFile)
     await mkdir(path.dirname(overviewFile), { recursive: true })
     await writeIfChanged(overviewFile, `# ${text('overview', 'title', locale)}\n\n${text('overview', 'description', locale)}\n\n- Canonical: ${referencePath('/reference', locale)}\n- Language: ${languageOf(locale)}\n\n${localizeReferenceMarkdown(overview, locale)}`)
+    const localizedReferenceUrl = new RegExp(`^/(?:(?:${locales.join('|')})/)?reference(?:/|$)`)
     const existing = searchPages?.[locale] ?? JSON.parse(await readFile(path.join(siteRoot, `public/search/${locale}.json`), 'utf8').catch(() => '[]'))
     const pages = [{ title: text('overview', 'title', locale), description: text('overview', 'description', locale), category: 'Overview', url: referencePath('/reference', locale), nodes: extractSearchNodesFromMarkdown(overview) }, ...catalog.documents.map(doc => ({
       title: doc.title, description: doc.description, category: doc.category, kind: doc.kind, url: referencePath(doc.url, locale),
       identifiers: doc.aliases.map(value => ({ text: value, id: doc.identifierAnchors?.[value] ?? doc.rows.find(row => row.identifiers.includes(value))?.id, detail: doc.rows.find(row => row.identifiers.includes(value))?.declarations })), terms: doc.terms,
       nodes: [...doc.rows.map(row => ({ id: row.id, tag: 'code', text: `${row.syntax} → ${row.declarations}` })), ...extractSearchNodesFromMarkdown(doc.markdown)],
     }))]
-    const merged = [...existing.filter((page: SearchPage) => !/^\/(?:en\/|tw\/|ja\/|ko\/|cn\/)?reference(?:\/|$)/.test(page.url)), ...pages]
+    const merged = [...existing.filter((page: SearchPage) => !localizedReferenceUrl.test(page.url)), ...pages]
     if (searchPages) searchPages[locale] = merged
     else {
       const file = path.join(siteRoot, `public/search/${locale}.json`)

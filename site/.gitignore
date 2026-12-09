@@ -16,6 +16,7 @@
 /public/ja/reference
 /public/ko/reference
 /public/cn/reference
+/public/th/reference
 /public/**/*.md
 /public/*/llms.txt
 /public/*/llms-full.txt

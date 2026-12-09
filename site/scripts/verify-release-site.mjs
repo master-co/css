@@ -245,7 +245,8 @@ if (!process.argv.includes('--static-only')) {
     { prefix: '/ja', language: 'ja', search: 'ドキュメントを検索' },
     { prefix: '/tw', language: 'zh-TW', search: '搜尋文件' },
     { prefix: '/ko', language: 'ko', search: '문서 검색' },
-    { prefix: '/cn', language: 'zh-CN', search: '搜索文档' }
+    { prefix: '/cn', language: 'zh-CN', search: '搜索文档' },
+    { prefix: '/th', language: 'th', search: 'ค้นหาเอกสาร' }
   ]
   const routes = editions.flatMap(edition => ['', '/guide/installation', '/reference/packages'].map(suffix => ({
     ...edition, route: edition.prefix + suffix || '/'

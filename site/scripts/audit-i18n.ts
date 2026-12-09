@@ -12,6 +12,7 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { auditTranslations, rehashTranslationReviews, type TranslationReviews } from '@master/internal-site/build/localization.ts'
 import translationResources, { missingUIKeys } from '../i18n/resources.ts'
+import { locales } from '../i18n/config.ts'
 
 const reviewsFile = new URL('../i18n/reviews.json', import.meta.url)
 const [command] = process.argv.slice(2)
@@ -23,7 +24,7 @@ if (command === 'rehash') {
   console.log(`Moved ${count} unchanged reviews to the current source fingerprint.`)
 } else if (command === 'audit' || !command) {
   const resources = await translationResources()
-  const diagnostics = auditTranslations(resources, reviews)
+  const diagnostics = auditTranslations(resources, reviews, { locales })
   for (const issue of diagnostics) console.error(`${issue.id} [${issue.locale}] ${issue.reason}: ${issue.message}`)
   for (const [locale, keys] of Object.entries(await missingUIKeys())) {
     if (keys.length) console.error(`Missing ${locale} interface copy (${keys.length}):\n${keys.map(key => `  ${JSON.stringify(key)}`).join('\n')}`)

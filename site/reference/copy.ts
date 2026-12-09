@@ -3,6 +3,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseFrontmatter } from '@astrojs/markdown-remark'
 import type { TranslationResource } from '@master/internal-site/build/localization.ts'
+import { locales as siteLocales } from '../i18n/config.ts'
 import { referenceUiCopy } from './ui.ts'
 
 const root = fileURLToPath(new URL('./content/', import.meta.url))
@@ -79,7 +80,7 @@ export function referenceEditorial<T>(value: T, id: string, locale = 'en', prefi
   return walk(value, prefix ? [prefix] : []) as T
 }
 
-export function referenceCopyResources(siteRoot: string, locales: readonly string[] = ['en', 'tw', 'ja', 'ko', 'cn']): TranslationResource[] {
+export function referenceCopyResources(siteRoot: string, locales: readonly string[] = siteLocales): TranslationResource[] {
   const contentRoot = path.join(siteRoot, 'reference/content')
   const resources: TranslationResource[] = []
   const walk = (directory: string) => {

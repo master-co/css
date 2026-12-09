@@ -1,6 +1,6 @@
 ---
 import { siteOf } from '@master/internal-site/astro/site-context'
-import { referenceLabel, referenceHeader } from './ui'
+import { referenceLabel, referenceHeader, referenceListSeparator, referenceListEnd } from './ui'
 import './sheet-blocks'
 import { referenceEditorial } from './copy'
 import Link from '@master/internal-site/components/Link.svelte'
@@ -47,4 +47,4 @@ const l = (key: Parameters<typeof referenceLabel>[1], values?: Record<string, st
 <h2 id="customize">{l('customize')}</h2>
 <p><InlineText text={namedConditionText.customize} /></p>
 <SheetExampleBlock example={sheet.customize} preview={false} />
-<p class="ref-links">{l('see')} <Link href="/reference/rules/conditions">{l('grammar')}</Link>, <Link href="/reference/rules/conditions#compiled-condition-definitions">{l('conditionScope')}</Link>, <Link href="/reference/directives/queries#custom-container">{l('queryDefinitions')}</Link>, <Link href="/reference/tokens/container">{l('containerTokens')}</Link> {l('and')} <Link href="/guide/responsive-design">{l('responsive')}</Link>.</p>
+<p class="ref-links">{l('see')} <Link href="/reference/rules/conditions">{l('grammar')}</Link>{referenceListSeparator(locale)}<Link href="/reference/rules/conditions#compiled-condition-definitions">{l('conditionScope')}</Link>{referenceListSeparator(locale)}<Link href="/reference/directives/queries#custom-container">{l('queryDefinitions')}</Link>{referenceListSeparator(locale)}<Link href="/reference/tokens/container">{l('containerTokens')}</Link> {l('and')} <Link href="/guide/responsive-design">{l('responsive')}</Link>{referenceListEnd(locale)}</p>
