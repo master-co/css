@@ -48,7 +48,7 @@ For the Pages Git source, use the production delivery branch `pages-stable`, dis
 
 | Cloudflare build variable | Value |
 | --- | --- |
-| `NODE_VERSION` | `26.13.0` for the current stable source, matching its Node 26 toolchain |
+| `NODE_VERSION` | The exact release in `.nvmrc`; the build image installs the `.nvmrc` release, which CI also uses |
 | `BUN_VERSION` | `1.4.4` |
 | `SKIP_DEPENDENCY_INSTALL` | `1`; the hosted script runs the frozen install itself |
 | `MASTER_CSS_PAGES_PROJECT` | That project's actual name |

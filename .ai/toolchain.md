@@ -40,9 +40,10 @@ The local `sv/testing` patch installs temporary test workspaces with Bun.
 
 Node 24 remains the consumer compatibility floor: every package declares
 `engines.node: ">=24"` with no upper bound, because pnpm and Yarn silently skip
-optional native bindings whose `engines` exclude the running Node. Development and
-CI default to Node 26 (`.nvmrc`); release consumer proofs pin Node 24 to keep the
-floor tested. These development operations also explicitly use Node:
+optional native bindings whose `engines` exclude the running Node. Development, CI and
+the Pages build use the exact Node 26 release in `.nvmrc`: Pages rebuilds the site
+byte for byte against CI, and a patch release can change rendered output. Release
+consumer proofs pin Node 24 to keep the floor tested. These development operations also explicitly use Node:
 
 - TS7 synchronous API users: package/API contract checks, site preparation,
   Reference generation/tests, documentation example tests, translation audits,

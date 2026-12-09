@@ -2,8 +2,8 @@ name: Setup Bun workspace
 description: Configure Bun and Node.js, then install dependencies.
 inputs:
   node-version:
-    description: Node.js version to install.
-    default: "26"
+    description: Node.js version to install; defaults to the exact release in .nvmrc.
+    default: ""
   install:
     description: Whether to install workspace dependencies.
     default: "true"
@@ -26,9 +26,11 @@ runs:
   using: composite
   steps:
     # Node is retained for TS7's synchronous API, publishing, and consumer checks.
+    # The Pages build installs the same .nvmrc release and must rebuild the site byte for byte.
     - uses: actions/setup-node@v6
       with:
         node-version: ${{ inputs.node-version }}
+        node-version-file: ${{ inputs.node-version == '' && '.nvmrc' || '' }}
     - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
       with:
         bun-version: "1.4.4"
