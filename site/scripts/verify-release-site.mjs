@@ -20,6 +20,11 @@ const files = directory => readdirSync(directory, { withFileTypes: true }).flatM
 const inventory = files(out)
 const html = inventory.filter(file => file.endsWith('.html'))
 const routeOf = file => '/' + path.relative(out, file).split(path.sep).join('/').replace(/\.html$/, '').replace(/(^|\/)index$/, '')
+// Route prefixes of the localized editions; English is unprefixed.
+const localeSegment = 'ja|tw|ko|cn|th'
+const referenceRoute = new RegExp(`^/(?:(?:${localeSegment})/)?reference(?:/|$)`)
+const notFoundRoute = new RegExp(`^/(?:(?:${localeSegment})/)?404$`)
+const localePrefix = new RegExp(`^/(?:${localeSegment})(?=/|$)`)
 const documents = new Map()
 const indexable = new Map()
 const redirectText = readFileSync(path.join(out, '_redirects'), 'utf8')
@@ -86,7 +91,7 @@ await check('built route inventory', () => assert.ok(html.length > 0, 'productio
 for (const [file, { nodes, ids, metadata, title, structuredData }] of documents) await check(routeOf(file), () => {
   const route = routeOf(file)
   assert.equal(new Set(ids).size, ids.length, 'document IDs are unique')
-  if (/^\/(?:(?:ja|tw|ko|cn)\/)?reference(?:\/|$)/.test(route)) {
+  if (referenceRoute.test(route)) {
     const main = nodes.filter(node => node.tag === 'main')
     assert.equal(main.length, 1, 'Reference has one main landmark')
     assert.ok(main[0].class?.split(/\s+/).includes('reference-document'), 'Reference main retains reference-document styles in every locale')
@@ -97,7 +102,7 @@ for (const [file, { nodes, ids, metadata, title, structuredData }] of documents)
   const markdown = metadata.filter(node => node.rel === 'alternate' && node.type === 'text/markdown')
   const breadcrumb = structuredData.map(data => JSON.parse(data)).filter(data => data['@type'] === 'BreadcrumbList')
   const noindex = metadata.some(node => node.name === 'robots' && /\bnoindex\b/i.test(node.content))
-  if (/^\/(?:(?:ja|tw|ko|cn)\/)?404$/.test(route) || route.startsWith('/examples/')) {
+  if (notFoundRoute.test(route) || route.startsWith('/examples/')) {
     assert.ok(noindex, '404 and embedded examples stay out of search indexes')
     assert.equal(canonical.length, 0, 'noindex pages omit the canonical URL')
     assert.equal(alternateLinks.length, 0, 'noindex pages omit hreflang')
@@ -109,7 +114,7 @@ for (const [file, { nodes, ids, metadata, title, structuredData }] of documents)
     indexable.set(canonical[0].href, alternateLinks.map(({ hreflang, href }) => [hreflang, href]))
     assert.ok(title?.trim(), 'page has a title')
     assert.doesNotMatch(title, /Master CSS.* - Master CSS$/i, 'redundant brand suffix')
-    const prefix = route.match(/^\/(?:ja|tw|ko|cn)(?=\/|$)/)?.[0] ?? ''
+    const prefix = route.match(localePrefix)?.[0] ?? ''
     const identity = route.slice(prefix.length) || '/'
     const hasMarkdown = /^\/(?:guide|reference)(?:\/|$)|^\/benchmarks$/.test(identity)
     assert.deepEqual(describedBy.map(link => link.href), [origin + prefix + '/llms.txt'], 'local LLM index')

@@ -23,7 +23,7 @@ const publicHead = route => {
     'twitter:card': 'summary_large_image',
     'twitter:image': 'https://css.master.co/card.png'
   }
-  const prefix = route.match(/^\/(?:tw|cn|ko|ja)(?=\/|$)/)?.[0] ?? ''
+  const prefix = route.match(/^\/(?:tw|cn|ko|ja|th)(?=\/|$)/)?.[0] ?? ''
   const alternate = route.includes('/reference/') || route.endsWith('/reference') ? `<link rel="alternate" type="text/markdown" href="${url}.md">` : ''
   return `<title>Master CSS</title><link rel="canonical" href="${url}"><link rel="describedby" href="${base}${prefix}/llms.txt">${alternate}` + Object.entries(metadata).map(([key, value]) =>
     `<meta ${key.startsWith('og:') ? 'property' : 'name'}="${key}" content="${value}">`).join('')
@@ -39,7 +39,7 @@ const verify = (redirects, link = '/old#section', extraDocuments = {}) => {
     for (const [name, html] of Object.entries(documents)) {
       mkdirSync(path.dirname(path.join(directory, name)), { recursive: true })
       const route = '/' + name.slice(0, -5)
-      const prefix = route.match(/^\/(?:tw|cn|ko|ja)(?=\/|$)/)?.[0] ?? ''
+      const prefix = route.match(/^\/(?:tw|cn|ko|ja|th)(?=\/|$)/)?.[0] ?? ''
       let headExtra = ''
       if (route.includes('/reference/') || route.endsWith('/reference')) {
         writeFileSync(path.join(directory, route + '.md'), '# Reference\n')
