@@ -4,6 +4,7 @@ import './home-code-colors.css'
 import { createRenderSessionSync } from '@master/css/node'
 import IconCheck from '@master/icons-astro/native/16/soft/check'
 import { siteOf } from '@master/internal-site/astro/site-context'
+import { sentenceBreak } from '~/site/i18n/config'
 import { uniqueId } from '@master/internal-site/utils/unique-id'
 import preset from '@master/internal-site/css/preset-manifest.ts'
 import { cascadeProbe } from './design-system-content'
@@ -20,13 +21,13 @@ function getUtilityRule() {
 }
 
 /** An exploded drawing in one SVG: no CSS 3D surfaces or scroll-driven style inheritance. */
-const { t } = siteOf(Astro)
+const { t, locale } = siteOf(Astro)
 const id = uniqueId(Astro, 'home-layers')
 const rule = getUtilityRule()
 const face = 'matrix(.78 -.32 .66 .45 48 36)'
 ---
 
-<div aria-label={`${t('Cascade layers from theme at the bottom to utilities at the top')}. ${t('The px-lg utility sets the padding over the btn component rule, because utilities come later.')}`} class="home-bento-visual home-layers" role="img">
+<div aria-label={`${t('Cascade layers from theme at the bottom to utilities at the top')}${sentenceBreak(locale)}${t('The px-lg utility sets the padding over the btn component rule, because utilities come later.')}`} class="home-bento-visual home-layers" role="img">
   <p aria-hidden="true" class="home-layers-element"><span class="home-code-punct">&lt;</span><span class="home-code-tag">{cascadeProbe.tag}</span> <span class="home-code-attr">class</span><span class="home-code-punct">=</span><span class="home-code-string">&quot;{cascadeProbe.classes.join(' ')}&quot;</span><span class="home-code-punct">&gt;</span></p>
   <div aria-hidden="true" class="home-layers-figure">
     <svg class="home-layers-drawing" fill="none" viewBox="0 0 400 460">

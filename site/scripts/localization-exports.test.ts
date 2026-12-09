@@ -3,7 +3,8 @@ import { test } from 'node:test'
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
-import { locales, languageOf } from '@master/internal-site/common/locales.js'
+import { languageOf, localesOfOrigin } from '@master/internal-site/common/locales.js'
+import { locales } from '../i18n/config.ts'
 import { auditTranslations, emptyReviews, headingAnchors } from '@master/internal-site/build/localization.ts'
 import { extractSearchNodesFromMarkdown } from '@master/internal-site/utils/search-pages'
 import resources, { missingUIKeys } from '../i18n/resources'
@@ -17,7 +18,7 @@ const fenceBodies = (source: string) => [...source.matchAll(/^\s*```[^\n]*\n([\s
 test('all published editions have complete source anchors, metadata and local UI copy', async () => {
   const inventory = await resources()
   assert.deepEqual(auditTranslations(inventory, emptyReviews()).filter(issue => issue.reason !== 'unreviewed'), [])
-  assert.deepEqual(await missingUIKeys(), { tw: [], ja: [], ko: [], cn: [] })
+  assert.deepEqual(await missingUIKeys(), Object.fromEntries(locales.filter(locale => locale !== 'en').map(locale => [locale, []])))
   for (const resource of inventory.filter(item => item.checkAnchors)) {
     for (const locale of locales.filter(item => item !== 'en')) {
       const body = resource.translations[locale]!
@@ -82,7 +83,9 @@ test('reader links preserve locale across sites while inline and fenced sample c
   const sample = '[Blog](https://master.co/blog/example#part) [Guide](/guide/theme)\n\n`[Code](/guide/theme)`\n\n```html\n<a href="/guide/theme">Example</a>\n```'
   for (const locale of locales.filter(item => item !== 'en')) {
     const result = localizedMarkdownLinks(sample, locale)
-    assert.ok(result.includes(`https://master.co/${locale}/blog/example#part`))
+    // master.co keeps an unlocalized link for a locale it does not publish, such as Thai.
+    const blog = localesOfOrigin['https://master.co'].includes(locale) ? `https://master.co/${locale}/blog/example#part` : 'https://master.co/blog/example#part'
+    assert.ok(result.includes(`](${blog})`), locale)
     assert.ok(result.includes(`](/${locale}/guide/theme)`))
     assert.ok(result.includes('`[Code](/guide/theme)`'))
     assert.ok(result.includes('<a href="/guide/theme">Example</a>'))

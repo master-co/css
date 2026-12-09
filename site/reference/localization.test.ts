@@ -26,11 +26,12 @@ async function writeRequiredContracts(siteRoot: string) {
   }
 }
 
-test('local Reference prose preserves one semantic sheet across all five languages', () => {
+test('local Reference prose preserves one semantic sheet across every language', () => {
   const original = tokenPages.find(page => page.id === 'color')!
   const baseline = tokenSheet(original)
   const titles = new Set<string>()
-  for (const locale of ['en', 'tw', 'ja', 'ko', 'cn']) {
+  const editions = ['en', 'tw', 'ja', 'ko', 'cn', 'th']
+  for (const locale of editions) {
     const localized = referenceEditorial(original, 'tokens/color', locale)
     const sheet = tokenSheet(localized, locale)
     titles.add(sheet.title)
@@ -42,7 +43,7 @@ test('local Reference prose preserves one semantic sheet across all five languag
     }
     assert.equal(localized.title, referenceText('tokens/color', 'title', locale))
   }
-  assert.equal(titles.size, 5)
+  assert.equal(titles.size, editions.length)
   assert.equal(original.title, referenceText('tokens/color', 'title'))
 })
 
@@ -122,7 +123,7 @@ test('required Reference contracts reject a draft source in every locale and a d
     await writeFile(translation, document('已發布契約'))
     assert.ok((await readRequiredReferenceContract(source, 'tw')).content.includes('已發布契約'))
     await writeFile(source, document('Private contract', true))
-    for (const locale of ['en', 'tw', 'ja', 'ko', 'cn']) {
+    for (const locale of ['en', 'tw', 'ja', 'ko', 'cn', 'th']) {
       await assert.rejects(readRequiredReferenceContract(source, locale), /Required Reference document cannot be a draft:.*contract\.mdx/)
     }
     await writeFile(source, document('Published contract again'))
@@ -186,7 +187,7 @@ test('translated contracts keep stable anchors and identical executable examples
     const directory = new URL(`../content/guide/${slug}/`, import.meta.url)
     const source = await extractReferenceMdx(fileURLToPath(new URL('contract.mdx', directory)))
     const facts = (examples: typeof source.examples) => examples.map(({ classes, css, configuration }) => ({ classes, css, configuration }))
-    for (const locale of ['tw', 'ja', 'ko', 'cn']) {
+    for (const locale of ['tw', 'ja', 'ko', 'cn', 'th']) {
       const localized = await extractReferenceMdx(fileURLToPath(new URL(`contract.${locale}.mdx`, directory)))
       assert.deepEqual(localized.notes, [])
       assert.deepEqual(facts(localized.examples), facts(source.examples))
@@ -199,7 +200,7 @@ test('translated contracts keep stable anchors and identical executable examples
 test('every token and recipe edition retains the same complete facts and generated CSS', async () => {
   const root = fileURLToPath(new URL('../', import.meta.url))
   const source = [...buildTokenContracts(), ...await buildRecipeContracts(root)]
-  for (const locale of ['tw', 'ja', 'ko', 'cn']) {
+  for (const locale of ['tw', 'ja', 'ko', 'cn', 'th']) {
     const documents = [...buildTokenContracts(locale), ...await buildRecipeContracts(root, locale)]
     assert.deepEqual(documents.map(doc => doc.id), source.map(doc => doc.id))
     for (const [index, doc] of documents.entries()) {
@@ -219,7 +220,7 @@ test('the fixed-utility lookup is one generated fact table in every authored edi
   assert.equal(declarations['b-none'], 'border-style: none')
   assert.equal(declarations['select-none'], 'user-select: none', 'vendor compatibility output does not replace the authored property')
   const rows = fixedUtilitiesMarkdown().split('\n').slice(2)
-  for (const locale of ['en', 'tw', 'ja', 'ko', 'cn']) {
+  for (const locale of ['en', 'tw', 'ja', 'ko', 'cn', 'th']) {
     const suffix = locale === 'en' ? '' : `.${locale}`
     const file = new URL(`../content/guide/style-declarations/contract${suffix}.mdx`, import.meta.url)
     const source = await readFile(file, 'utf8')

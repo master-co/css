@@ -2,7 +2,7 @@ import { readFile, readdir } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { discoverDocumentResources, sharedInterfaceKeys, type TranslationResource } from '@master/internal-site/build/localization.ts'
-import { locales } from '@master/internal-site/common/locales.js'
+import { locales } from './config.ts'
 import sharedTranslations from '@master/internal-site/common/translations.js'
 import { referenceCopyResources } from '../reference/copy.ts'
 import { componentTexts, translationKeys } from '../scripts/component-text.ts'
@@ -75,7 +75,7 @@ export default async function translationResources(): Promise<TranslationResourc
   const keys = await productUIKeys()
   const dictionaries = Object.fromEntries(await Promise.all(locales.map(async locale => [locale, { ...sharedTranslations[locale], ...JSON.parse(await readFile(path.join(siteRoot, 'public/dictionaries', `${locale}.json`), 'utf8')) }])))
   return [
-    ...await discoverDocumentResources({ contentRoot: path.join(siteRoot, 'content') }),
+    ...await discoverDocumentResources({ contentRoot: path.join(siteRoot, 'content'), locales }),
     ...referenceCopyResources(siteRoot, locales),
     dictionaryResource('ui/product', keys, dictionaries),
     dictionaryResource('ui/shared', [...new Set([...Object.keys(sharedTranslations.en), ...await sharedInterfaceKeys()])], sharedTranslations)

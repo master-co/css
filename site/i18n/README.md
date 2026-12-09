@@ -1,7 +1,7 @@
 # Local translations
 
 English is the source language. Articles and contracts keep complete sibling
-MDX files for `tw`, `ja`, `ko` and `cn`; their localized title and description
+MDX files for `tw`, `ja`, `ko`, `cn` and `th`; their localized title and description
 belong in frontmatter. Do not send source to an external translation API or
 replace local documents with translated string segments.
 
@@ -10,7 +10,10 @@ vocabulary for both sites. Translate complete
 ideas and preserve prerequisites, defaults, restrictions and certainty. Japanese
 uses consistent polite technical prose; Korean uses consistent formal technical
 prose. Traditional Chinese uses Taiwan vocabulary. Simplified Chinese is edited
-independently, not produced by converting Traditional Chinese characters.
+independently, not produced by converting Traditional Chinese characters. Thai
+uses formal written technical prose with the shared terminology's Thai forms:
+no politeness particles, a space between Thai and Latin text or code, sentences
+separated by a space instead of a full stop, and `ๆ` spaced on both sides.
 
 Preserve code fences, comments, identifiers, commands, classes, technical sample
 content, URLs and stable anchor IDs. Translate article prose, reader-facing

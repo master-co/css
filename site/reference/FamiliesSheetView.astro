@@ -1,6 +1,6 @@
 ---
 import { siteOf } from '@master/internal-site/astro/site-context'
-import { referenceLabel, referenceHeader } from './ui'
+import { referenceLabel, referenceHeader, referenceListSeparator, referenceListEnd } from './ui'
 import './sheet-blocks'
 import { referenceEditorial } from './copy'
 import Link from '@master/internal-site/components/Link.svelte'
@@ -45,8 +45,8 @@ const l = (key: Parameters<typeof referenceLabel>[1], values?: Record<string, st
       <td class="table-cell"><code>{row.property}</code></td>
     </tr>)}
   </SheetTable>
-  {group && <p class="ref-links">{l('valuesIn')} {group.pages.map((page, index) => <Fragment>{index ? l('and') : ''}<Link href={page.href}>{page.title}</Link></Fragment>)}.</p>}
+  {group && <p class="ref-links">{l('valuesIn')} {group.pages.map((page, index) => <Fragment>{index ? l('and') : ''}<Link href={page.href}>{page.title}</Link></Fragment>)}{referenceListEnd(locale)}</p>}
 </Fragment>)}
 <h2 id="resolution-boundaries">{l('resolution')}</h2>
 {[familyText.shared, familyText.registration, familyText.roles, familyText.limits].map(paragraph => <p><InlineText text={paragraph} /></p>)}
-<p class="ref-links">{l('see')} <Link href="/reference/rules/modes#namespace-resolution">{l('registration')}</Link>, <Link href="/reference/directives/definitions#utilities">{l('utilityDefinitions')}</Link>, <Link href="/reference/rules/declarations">{l('declarationForms')}</Link> {l('and')} <Link href="/guide/theme#define-tokens">{l('buildingTheme')}</Link>.</p>
+<p class="ref-links">{l('see')} <Link href="/reference/rules/modes#namespace-resolution">{l('registration')}</Link>{referenceListSeparator(locale)}<Link href="/reference/directives/definitions#utilities">{l('utilityDefinitions')}</Link>{referenceListSeparator(locale)}<Link href="/reference/rules/declarations">{l('declarationForms')}</Link> {l('and')} <Link href="/guide/theme#define-tokens">{l('buildingTheme')}</Link>{referenceListEnd(locale)}</p>

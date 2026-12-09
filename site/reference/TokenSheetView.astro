@@ -1,6 +1,6 @@
 ---
 import { siteOf } from '@master/internal-site/astro/site-context'
-import { referenceLabel, referenceHeader } from './ui'
+import { referenceLabel, referenceHeader, referenceListEnd } from './ui'
 import '@master/internal-site/styles/system/stage.ts'
 import '@master/internal-site/styles/system/tray.ts'
 import { keyWidth } from './sheet-blocks'
@@ -87,4 +87,4 @@ const l = (key: Parameters<typeof referenceLabel>[1], values?: Record<string, st
 
 <h2 id="customize">{l('customize')}</h2>
 <SheetExampleBlock example={sheet.customize} preview={false} source={false} />
-<p class="ref-links">{l('see')} <Link href="/reference/directives/theme">{l('themeDirectives')}</Link>{sheet.guide && <Fragment> {l('and')} <Link href={sheet.guide.href}>{sheet.guide.label}</Link></Fragment>}.</p>
+<p class="ref-links">{l('see')} <Link href="/reference/directives/theme">{l('themeDirectives')}</Link>{sheet.guide && <Fragment> {l('and')} <Link href={sheet.guide.href}>{sheet.guide.label}</Link></Fragment>}{referenceListEnd(locale)}</p>

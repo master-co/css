@@ -55,7 +55,7 @@ test('prose-separated examples retain complete ordered sources and output throug
     ['scanning-and-pruning', 'content', ["error ? 'bg-red-60'", 'const statusClasses']],
     ['syntax-tutorial', 'content', ['fg-blue-60:hover@sm']]
   ] as const
-  for (const [slug, basename, sources] of cases) for (const locale of ['en', 'tw', 'ja', 'ko', 'cn']) {
+  for (const [slug, basename, sources] of cases) for (const locale of ['en', 'tw', 'ja', 'ko', 'cn', 'th']) {
     const file = path.join(siteRoot, `content/guide/${slug}/${basename}${locale === 'en' ? '' : `.${locale}`}.mdx`)
     const content = slug === 'syntax-tutorial' ? await syntaxTutorialContent(siteRoot, locale)
       : ['rendering-modes', 'scanning-and-pruning'].includes(slug) ? await deliveryGuideContent(siteRoot, slug, locale)

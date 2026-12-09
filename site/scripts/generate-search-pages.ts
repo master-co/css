@@ -1,4 +1,4 @@
-import i18n from '@master/internal-site/common/i18n.config.js'
+import i18n from '../i18n/config.ts'
 import { generateSearchPages } from '@master/internal-site/utils/search-pages'
 
 await generateSearchPages({

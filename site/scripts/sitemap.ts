@@ -1,4 +1,5 @@
-import { languageOf, locales } from '@master/internal-site/common/locales.js'
+import { languageOf } from '@master/internal-site/common/locales.js'
+import { locales } from '../i18n/config.ts'
 
 const escape = (value: string) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
 

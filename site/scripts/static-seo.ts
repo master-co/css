@@ -1,10 +1,10 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { parseFragment } from 'parse5'
-import { defaultLocale, locales } from '@master/internal-site/common/locales.js'
+import { defaultLocale, locales } from '../i18n/config.ts'
 import { renderSitemap } from './sitemap'
 
-const graphLocales: Record<string, string> = { en: 'en_US', tw: 'zh_TW', ja: 'ja_JP', ko: 'ko_KR', cn: 'zh_CN' }
+const graphLocales: Record<string, string> = { en: 'en_US', tw: 'zh_TW', ja: 'ja_JP', ko: 'ko_KR', cn: 'zh_CN', th: 'th_TH' }
 const generatedTags = /<!--master-css-seo-->[\s\S]*?<!--\/master-css-seo-->(?=<\/head>)/i
 const attribute = (value: string) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
 

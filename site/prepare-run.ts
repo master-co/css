@@ -1,7 +1,7 @@
 import { pages as basePages } from './scripts/generate-page-categories'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import i18n from '@master/internal-site/common/i18n.config.js'
+import i18n from './i18n/config.ts'
 import { writeIfChanged } from './scripts/write-if-changed'
 import { extractSearchNodesFromMarkdown, generateSearchPages } from '@master/internal-site/utils/search-pages'
 import { generateReference } from './reference/build'

@@ -1,4 +1,4 @@
-import { locales } from '@master/internal-site/common/locales.js'
+import { locales, sentenceBreak } from '../i18n/config.ts'
 import { readLocalizedDocument } from '@master/internal-site/build/localization.ts'
 import { benchmarkContent } from '../utils/benchmark-content'
 import { introductionContent } from '../utils/introduction-content'
@@ -142,7 +142,7 @@ export function renderLlmsIndex(pages: IndexPage[], siteUrl = defaultStableUrl, 
 
   const lines = [
     `# ${PROJECT_NAME}`, '', `> ${t(productDescription)}`, '',
-    `${t('Reference discovery')}: [${t('structured index')}](${siteUrl}${prefix}/reference/index.json). ${t('Individual Reference links below return Markdown with source revision, prerequisites and generated CSS.')}`,
+    `${t('Reference discovery')}: [${t('structured index')}](${siteUrl}${prefix}/reference/index.json)${sentenceBreak(locale)}${t('Individual Reference links below return Markdown with source revision, prerequisites and generated CSS.')}`,
     `[llms-full.txt](${siteUrl}${prefix}/llms-full.txt)`, ''
   ]
   for (const [heading, items] of sections) {

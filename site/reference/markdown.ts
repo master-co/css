@@ -27,7 +27,7 @@ function documentReleaseVersion() {
 
 /** Product-only facts adapt the shared MDX exporter without copying its renderer. */
 export async function extractReferenceMdx(file: string, rows: SyntaxRow[] = [], stack: string[] = [], options: MdxContentOptions & { locale?: string } = {}) {
-  const locale = options.locale ?? file.match(/\.(tw|ja|ko|cn)\.mdx$/)?.[1] ?? 'en'
+  const locale = options.locale ?? file.match(/\.(tw|ja|ko|cn|th)\.mdx$/)?.[1] ?? 'en'
   const frontmatter = locale === 'en' ? {} : (await readLocalizedDocument({ sourceFile: file, locale })).frontmatter
   const result = await extract(file, rows, stack, {
     ...options,

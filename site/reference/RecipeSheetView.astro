@@ -1,6 +1,6 @@
 ---
 import { siteOf } from '@master/internal-site/astro/site-context'
-import { referenceLabel } from './ui'
+import { referenceLabel, referenceListEnd } from './ui'
 import { referenceText } from './copy'
 import { keyWidth } from './sheet-blocks'
 import InlineText from './InlineText.astro'
@@ -41,4 +41,4 @@ const l = (key: Parameters<typeof referenceLabel>[1], values?: Record<string, st
     <DocumentDisclosure title={l('allDefinitions', { count: definitions.length })}><Code lang="css" code={sheet.definitions} /></DocumentDisclosure>
   </Fragment>
   : <Code lang="css" code={sheet.definitions} />}
-<p class="ref-links">{l('see')} <Link href="/reference/directives/definitions">{l('utilityDefinitions')}</Link>{sheet.guide && <Fragment> {l('and')} <Link href={sheet.guide.href}>{sheet.guide.label}</Link></Fragment>}.</p>
+<p class="ref-links">{l('see')} <Link href="/reference/directives/definitions">{l('utilityDefinitions')}</Link>{sheet.guide && <Fragment> {l('and')} <Link href={sheet.guide.href}>{sheet.guide.label}</Link></Fragment>}{referenceListEnd(locale)}</p>
