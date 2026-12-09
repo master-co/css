@@ -1,8 +1,8 @@
 ---
 {
   "title": "ตั้งค่า Master CSS ใน Vite",
-  "description": "เชื่อมต่อ Master CSS เข้ากับ Vite, React, Vue, React Router หรือ TanStack Start และตรวจสอบ static CSS รวมถึงการสร้างฝั่งเบราว์เซอร์",
-  "category": "การผสานรวม"
+  "description": "เชื่อมต่อ Master CSS กับ Vite, React, Vue, React Router หรือ TanStack Start แล้วตรวจสอบ CSS แบบสแตติกและการสร้าง CSS ในเบราว์เซอร์ที่เป็นตัวเลือกเสริม",
+  "category": "อินทิเกรชัน"
 }
 ---
 
@@ -19,7 +19,7 @@ import dark from '~/site/assets/images/integrations/vite/cover-dark.webp'
 
 <IntegrationCover images={{ light, dark }} alt="Master CSS × Vite" />
 
-เพิ่ม Master CSS ลงในแอปพลิเคชันที่ build ด้วย Vite รวมถึง React, Vue, React Router framework mode และ TanStack Start ตัว integration จะสร้าง CSS จากชื่อคลาสแบบสมบูรณ์ในต้นทาง คงปลั๊กอิน Vite และโค้ด mount เดิมของเฟรมเวิร์กไว้ Master CSS จะเข้าร่วม build นั้นผ่าน stylesheet ที่ใช้ร่วมกัน
+เพิ่ม Master CSS ลงในแอปพลิเคชันที่บิลด์ด้วย Vite รวมถึง React, Vue, React Router ในโหมดเฟรมเวิร์ก และ TanStack Start อินทิเกรชันนี้สร้าง CSS จากชื่อคลาสแบบเต็มในซอร์ส ให้คงปลั๊กอิน Vite และโค้ดเมานต์เดิมของเฟรมเวิร์กไว้ Master CSS จะเข้าร่วมบิลด์นั้นผ่านสไตล์ชีตที่ใช้ร่วมกัน
 
 ## การติดตั้ง \{#installation\}
 
@@ -27,7 +27,7 @@ import dark from '~/site/assets/images/integrations/vite/cover-dark.webp'
   <Step $row>
     <StepL>
       ### เพิ่ม Master CSS \{#add-master-css\}
-      ใน [โปรเจกต์ Vite](https://vite.dev/guide/) ที่มีอยู่แล้ว ให้รันตัวติดตั้งจากรูทของโปรเจกต์พร้อมค่า `--framework` จาก [ตารางเฟรมเวิร์ก](#frameworks) โหมด static เป็นค่าเริ่มต้น: ชื่อคลาสแบบสมบูรณ์ในต้นทางจะกลายเป็น CSS ปกติ
+      ใน [โปรเจกต์ Vite](https://vite.dev/guide/) ที่มีอยู่ ให้รันตัวติดตั้งจากรูทของโปรเจกต์ พร้อมค่า `--framework` จาก [ตารางเฟรมเวิร์ก](#frameworks) โหมดเริ่มต้นคือสแตติก: ชื่อคลาสแบบเต็มในซอร์สจะกลายเป็น CSS ปกติ
     </StepL>
     <StepR>
       ```bash
@@ -36,18 +36,18 @@ import dark from '~/site/assets/images/integrations/vite/cover-dark.webp'
     </StepR>
   </Step>
   <Step>
-    ### ตรวจสอบ CSS entry \{#check-the-css-entry\}
-    ตัวติดตั้งจะเพิ่ม `masterCSS()` ลงในปลั๊กอินของ Vite และอัปเดต stylesheet ที่ระบุไว้ใน [Framework entries](#frameworks) ในโปรเจกต์เริ่มต้นแบบ JavaScript ทั่วไป ไฟล์นั้นคือ:
+    ### ตรวจสอบไฟล์ entry ของ CSS \{#check-the-css-entry\}
+    ตัวติดตั้งเพิ่ม `masterCSS()` ลงในรายการปลั๊กอินของ Vite และอัปเดตสไตล์ชีตที่ระบุไว้ใน [ไฟล์ entry ของแต่ละเฟรมเวิร์ก](#frameworks) สำหรับโปรเจกต์ตั้งต้นแบบ JavaScript ล้วน ไฟล์นั้นคือ:
 
     ```css name=src/style.css
     @import '@master/css';
     ```
 
-    ให้แอปพลิเคชันนำเข้า entry นี้ไว้ หากโปรเจกต์ใช้ชื่อไฟล์อื่น ให้ตรวจสอบเอาต์พุตของตัวติดตั้งและชี้การนำเข้าไปยังไฟล์นั้น ตัวติดตั้งไม่ได้สร้างแอปพลิเคชันเฟรมเวิร์กใหม่หรือแทนที่โค้ด mount เดิม
+    ให้แอปพลิเคชันนำเข้าไฟล์ entry นี้ต่อไป หากโปรเจกต์ใช้ชื่อไฟล์อื่น ให้ตรวจสอบเอาต์พุตของตัวติดตั้ง และให้การนำเข้าชี้ไปที่ไฟล์นั้น ตัวติดตั้งไม่ได้สร้างแอปพลิเคชันของเฟรมเวิร์กให้ และไม่ได้แทนที่โค้ดเมานต์ของแอปพลิเคชัน
   </Step>
   <Step>
-    ### เริ่มใช้งาน Master CSS \{#start-using-master-css\}
-    สำหรับโปรเจกต์เริ่มต้นแบบ JavaScript ทั่วไปที่มีองค์ประกอบ `#app` ให้ใช้ entry นี้และรัน `npm run dev` สำหรับแอปพลิเคชันเฟรมเวิร์ก ให้ใช้ [ตัวอย่าง component](#frameworks) ด้านล่างแทน
+    ### เริ่มใช้ Master CSS \{#start-using-master-css\}
+    สำหรับโปรเจกต์ตั้งต้นแบบ JavaScript ล้วนที่มีเอลิเมนต์ `#app` ให้ใช้ไฟล์ entry นี้แล้วรัน `npm run dev` ส่วนแอปพลิเคชันที่ใช้เฟรมเวิร์ก ให้ใช้ [ตัวอย่างคอมโพเนนต์](#frameworks) ของเฟรมเวิร์กนั้นด้านล่างแทน
   </Step>
   <InstallationPreview>
 
@@ -64,19 +64,19 @@ document.querySelector('#app').innerHTML = `
   </InstallationPreview>
 </StepSection>
 
-## Framework entries \{#frameworks\}
-เลือกค่าของตัวติดตั้งสำหรับแอปพลิเคชันของคุณ เหล่านี้คือเส้นทางเริ่มต้นตามมาตรฐาน การตั้งค่า React และ Vue สามารถใช้ CSS entry อื่นที่มีอยู่แล้วและรองรับได้ หากไม่ระบุ flag ตัวติดตั้งจะตรวจหาเฟรมเวิร์กจากโปรเจกต์
+## ไฟล์ entry ของแต่ละเฟรมเวิร์ก \{#frameworks\}
+เลือกค่าสำหรับตัวติดตั้งให้ตรงกับแอปพลิเคชัน พาธต่อไปนี้เป็นพาธตามแบบแผนของโปรเจกต์ตั้งต้น ส่วนโปรเจกต์ React และ Vue นำไฟล์ entry ของ CSS ไฟล์อื่นที่มีอยู่แล้วและตัวติดตั้งรองรับมาใช้แทนได้ หากไม่ระบุแฟล็กนี้ ตัวติดตั้งจะตรวจหาเฟรมเวิร์กจากโปรเจกต์เอง
 
-| เฟรมเวิร์ก | `--framework` | CSS entry |
+| เฟรมเวิร์ก | `--framework` | ไฟล์ entry ของ CSS |
 | --- | --- | --- |
-| Vite พร้อม JavaScript ทั่วไป | `vite` | `src/style.css` |
+| Vite กับ JavaScript ล้วน | `vite` | `src/style.css` |
 | [React](#react) | `react` | `src/index.css` |
 | [Vue](#vue) | `vue` | `src/assets/main.css` |
-| [React Router](#react-router) framework mode | `react-router` | `app/app.css` |
+| [React Router](#react-router) ในโหมดเฟรมเวิร์ก | `react-router` | `app/app.css` |
 | [TanStack Start](#tanstack-start) | `tanstack-start` | `src/styles/app.css` |
 
 ### React \{#react\}
-ใน [โปรเจกต์ React ที่ build ด้วย Vite](https://vite.dev/guide/#scaffolding-your-first-vite-project) ให้แทนที่ `src/App.tsx` โดยคงการนำเข้า `src/index.css` ไว้ใน `src/main.tsx`
+ใน [โปรเจกต์ React ที่บิลด์ด้วย Vite](https://vite.dev/guide/#scaffolding-your-first-vite-project) ให้แทนที่ `src/App.tsx` และคงการนำเข้า `src/index.css` ไว้ใน `src/main.tsx`
 
 ```tsx name=src/App.tsx
 export default function App() {
@@ -89,7 +89,7 @@ export default function App() {
 ```
 
 ### Vue \{#vue\}
-ใน [โปรเจกต์ Vue](https://vuejs.org/guide/quick-start) ให้แทนที่ `src/App.vue` โดยคงการนำเข้า `src/assets/main.css` ไว้ใน application entry
+ใน [โปรเจกต์ Vue](https://vuejs.org/guide/quick-start) ให้แทนที่ `src/App.vue` และคงการนำเข้า `src/assets/main.css` ไว้ในไฟล์ entry ของแอปพลิเคชัน
 
 ```vue name=src/App.vue
 <template>
@@ -100,7 +100,7 @@ export default function App() {
 ```
 
 ### React Router \{#react-router\}
-ในโปรเจกต์ [React Router framework mode](https://reactrouter.com/start/framework/installation) ตัวติดตั้งจะนำเข้า `app/app.css` จาก `app/root.tsx` ให้แทนที่ home route และคงการลงทะเบียนไว้ใน `app/routes.ts` คง `Links`, `Scripts`, `Outlet` และโครงสร้างเอกสารไว้ใน `app/root.tsx` เพราะส่วนเหล่านี้ทำหน้าที่ส่งมอบหน้าเว็บและ stylesheet
+ในโปรเจกต์ [React Router โหมดเฟรมเวิร์ก](https://reactrouter.com/start/framework/installation) ตัวติดตั้งจะนำเข้า `app/app.css` จาก `app/root.tsx` ให้แทนที่เส้นทาง (route) หน้าแรก และคงการลงทะเบียนเส้นทางนี้ไว้ใน `app/routes.ts` คง `Links`, `Scripts`, `Outlet` และโครงสร้างเอกสารใน `app/root.tsx` ไว้ เพราะส่วนเหล่านี้ทำหน้าที่ส่งมอบหน้าเว็บและสไตล์ชีตของหน้า
 
 ```tsx name=app/routes/home.tsx
 export default function Home() {
@@ -113,7 +113,7 @@ export default function Home() {
 ```
 
 ### TanStack Start \{#tanstack-start\}
-ในโปรเจกต์ [TanStack Start](https://tanstack.com/start/latest) ที่ build ด้วย Vite ให้แทนที่ index route ตัวติดตั้งจะนำเข้า `src/styles/app.css` จาก `src/routes/__root.tsx` เพื่อให้ทุกเส้นทางโหลด CSS entry เดียวกัน
+ในโปรเจกต์ [TanStack Start](https://tanstack.com/start/latest) ที่บิลด์ด้วย Vite ให้แทนที่เส้นทาง index ตัวติดตั้งจะนำเข้า `src/styles/app.css` จาก `src/routes/__root.tsx` ทุกเส้นทางจึงโหลดไฟล์ entry ของ CSS เดียวกัน
 
 ```tsx name=src/routes/index.tsx
 import { createFileRoute } from '@tanstack/react-router'
@@ -132,47 +132,47 @@ function Home() {
 ```
 
 ## ตรวจสอบการตั้งค่า \{#check-the-setup\}
-เปลี่ยน `p-md` เป็น `p-lg` ในต้นทางขณะที่ dev server ทำงานอยู่ ระยะห่างภายในควรขยายจาก `1rem` เป็น `1.5rem` คืนค่า `p-md` แล้ว build แอปพลิเคชัน:
+ขณะที่เซิร์ฟเวอร์สำหรับพัฒนาทำงานอยู่ ให้เปลี่ยน `p-md` เป็น `p-lg` ในซอร์ส ระยะห่างภายในควรเพิ่มจาก `1rem` เป็น `1.5rem` จากนั้นเปลี่ยนกลับเป็น `p-md` แล้วบิลด์แอปพลิเคชัน:
 
 ```bash
 npm run build
 ```
 
-ให้บริการเอาต์พุต production ด้วยคำสั่ง preview หรือ start ของโปรเจกต์ โปรเจกต์เริ่มต้นแบบ Vite, React และ Vue ปกติใช้ `npm run preview` ส่วน React Router และ TanStack Start ใช้เซิร์ฟเวอร์หรือ deployment adapter ที่ตั้งค่าไว้ ตรวจสอบว่าย่อหน้ายังคงมีระยะห่างภายใน `1rem` และไม่มีการส่งรันไทม์ฝั่งเบราว์เซอร์ของ Master CSS ในโหมด static
+เสิร์ฟเอาต์พุตสำหรับโปรดักชันด้วยคำสั่ง preview หรือ start ของโปรเจกต์ โปรเจกต์ตั้งต้นของ Vite ล้วน, React และ Vue ปกติใช้ `npm run preview` ส่วน React Router และ TanStack Start ใช้เซิร์ฟเวอร์หรืออะแดปเตอร์สำหรับดีพลอยที่ตั้งค่าไว้ ตรวจสอบว่าย่อหน้ายังมีระยะห่างภายใน `1rem` และในโหมดสแตติกไม่มีการส่งรันไทม์ฝั่งเบราว์เซอร์ของ Master CSS ไปกับหน้าเว็บ
 
-แอปพลิเคชันที่เรนเดอร์ฝั่งไคลเอนต์ต้องการ JavaScript เพื่อสร้างย่อหน้า สำหรับเส้นทาง React Router หรือ TanStack Start ที่เปิดใช้งาน server rendering ให้ปิดการใช้งาน JavaScript แล้วโหลดหน้าใหม่เพื่อตรวจสอบว่า HTML ของเซิร์ฟเวอร์ได้รับ stylesheet เดียวกัน
+แอปพลิเคชันที่เรนเดอร์ฝั่งไคลเอนต์ต้องใช้ JavaScript ในการสร้างย่อหน้านี้ สำหรับเส้นทางของ React Router หรือ TanStack Start ที่เปิดการเรนเดอร์ฝั่งเซิร์ฟเวอร์ไว้ ให้ปิด JavaScript แล้วโหลดหน้าใหม่ เพื่อตรวจสอบว่า HTML จากเซิร์ฟเวอร์ได้รับสไตล์ชีตเดียวกัน
 
-หากไฟล์โหลดได้แต่มีคลาสหนึ่งขาดหายไป ให้คงชื่อเต็มของคลาสไว้ในต้นทาง ดูได้ที่ [Scanning class names](/guide/scanning-and-pruning) หากไม่มี utility ใดทำงาน ให้ยืนยันว่า CSS entry ถูกนำเข้าและไฟล์ตั้งค่า Vite มี `masterCSS()` อยู่ข้างๆ ปลั๊กอินของเฟรมเวิร์ก หากสไตล์เริ่มต้นบดบังผลลัพธ์ ให้ลบกฎลักษณะภายนอกของพวกมันออกโดยยังคง `@import '@master/css';` ไว้
+หากไฟล์โหลดได้แต่ขาดคลาสใดคลาสหนึ่ง ให้เขียนชื่อเต็มของคลาสนั้นไว้ในซอร์ส ดู [การสแกนชื่อคลาส](/guide/scanning-and-pruning) หากยูทิลิตีไม่ทำงานเลย ให้ยืนยันว่ามีการนำเข้าไฟล์ entry ของ CSS แล้ว และการตั้งค่า Vite มี `masterCSS()` อยู่คู่กับปลั๊กอินของเฟรมเวิร์ก หากสไตล์ของโปรเจกต์ตั้งต้นบดบังผลลัพธ์ ให้ลบกฎด้านรูปลักษณ์ของสไตล์เหล่านั้นออก โดยคง `@import '@master/css';` ไว้
 
-ชอบ Master CSS ไหม? [ติดดาวบน GitHub](https://github.com/master-co/css) เพื่อช่วยให้นักพัฒนาคนอื่นค้นพบ
+หากชอบ Master CSS [กดดาวให้บน GitHub](https://github.com/master-co/css) เพื่อช่วยให้นักพัฒนาคนอื่นพบโปรเจกต์นี้
 
 ---
 
 ## เลือกโหมดการเรนเดอร์อื่น \{#rendering-modes\}
-โหมด static เป็นค่าเริ่มต้นและไม่ต้องการโค้ดเริ่มต้นของ Master CSS ให้คง CSS entry ไว้เมื่อเปลี่ยนโหมด
+โหมดสแตติกเป็นค่าเริ่มต้นและไม่ต้องใช้โค้ดเริ่มทำงานของ Master CSS เมื่อเปลี่ยนโหมด ให้คงไฟล์ entry ของ CSS ไว้
 
-| โหมด | ตัวเลือกตัวติดตั้ง | การส่งมอบ CSS |
+| โหมด | ตัวเลือกของตัวติดตั้ง | การส่ง CSS |
 | --- | --- | --- |
-| `static` | ไม่มี | Stylesheet ที่สร้างจากการสแกนต้นทาง |
-| `prerender` | `--mode prerender` | CSS ที่สร้างจาก HTML ที่ประมวลผลโดย Vite |
+| `static` | ไม่มี | สไตล์ชีตที่สร้างจากการสแกนซอร์ส |
+| `prerender` | `--mode prerender` | CSS ที่สร้างจาก HTML ที่ Vite ประมวลผล |
 | `runtime` | `--mode runtime` | รันไทม์ฝั่งเบราว์เซอร์ |
-| `progressive` | `--mode progressive` | CSS ที่สร้างจาก HTML ที่ประมวลผลโดย Vite พร้อมรันไทม์ฝั่งเบราว์เซอร์ |
+| `progressive` | `--mode progressive` | CSS ที่สร้างจาก HTML ที่ Vite ประมวลผล พร้อมรันไทม์ฝั่งเบราว์เซอร์ |
 
-โหมด prerender และ progressive สามารถสร้าง CSS เริ่มต้นได้เฉพาะคลาสที่ปรากฏใน HTML ที่ Vite ประมวลผลเท่านั้น จุด mount ของแอปที่ว่างเปล่าจะไม่มีคลาสจาก component ที่ mount ทีหลัง สำหรับ React Router, TanStack Start และโฮสต์อื่นที่เรนเดอร์ HTML ของตัวเอง เซิร์ฟเวอร์ต้องรัน [HTML renderer](/guide/rendering-modes#pre-rendering--ssg-ssr) สำหรับ CSS เริ่มต้น
+โหมดพรีเรนเดอร์และโหมดโปรเกรสซีฟสร้าง CSS เริ่มต้นได้เฉพาะคลาสที่ปรากฏใน HTML ที่ Vite ประมวลผล จุดเมานต์ของแอปที่ว่างอยู่ไม่มีคลาสของคอมโพเนนต์ที่เมานต์ภายหลัง สำหรับ React Router, TanStack Start และโฮสต์อื่นที่เรนเดอร์ HTML เอง เซิร์ฟเวอร์ต้องรัน [ตัวเรนเดอร์ HTML](/guide/rendering-modes#pre-rendering--ssg-ssr) เพื่อให้ได้ CSS เริ่มต้น
 
-สำหรับ Vite HTML entry ที่มี markup เริ่มต้น ให้รันตัวติดตั้งด้วย `--mode prerender` หรือ `--mode progressive`, build แอป และตรวจสอบซอร์สของ response เพื่อหา `style#master-css` ในโหมด progressive ให้ตรวจสอบด้วยว่าคลาสที่เพิ่มทีหลังได้รับกฎของมันในเบราว์เซอร์
+สำหรับไฟล์ entry แบบ HTML ของ Vite ที่มีมาร์กอัปเริ่มต้น ให้รันตัวติดตั้งด้วย `--mode prerender` หรือ `--mode progressive` บิลด์แอป แล้วตรวจหา `style#master-css` ในซอร์สของการตอบกลับ ในโหมดโปรเกรสซีฟ ให้ตรวจสอบด้วยว่าคลาสที่เพิ่มภายหลังได้รับกฎของตัวเองในเบราว์เซอร์
 
 <DocumentDisclosure title="สร้างคลาสใหม่ในเบราว์เซอร์">
 
-รันตัวติดตั้งด้วย `--mode runtime` และค่า `--framework` ของคุณ:
+รันตัวติดตั้งด้วย `--mode runtime` และค่า `--framework` ของโปรเจกต์:
 
 ```bash
 npm create @master/css@VERSION -- --framework vite --mode runtime --yes
 ```
 
-สำหรับ Vite, React และ Vue ปลั๊กอินจะแทรกรันไทม์ลงใน `index.html` และปล่อยโปรแกรมที่คอมไพล์แล้วออกมา อย่าเพิ่มการนำเข้ารันไทม์ซ้ำเป็นครั้งที่สอง
+สำหรับ Vite, React และ Vue ปลั๊กอินจะแทรกรันไทม์ลงใน `index.html` และสร้างโปรแกรมที่คอมไพล์แล้วของรันไทม์ออกมา อย่าเพิ่มการนำเข้ารันไทม์ซ้ำอีก
 
-React Router และ TanStack Start สร้าง HTML ของตัวเอง ซึ่งไม่ได้ผ่านการแทรก `index.html` ของ Vite ให้เพิ่มการนำเข้ารันไทม์เฉพาะเบราว์เซอร์ไว้ข้างๆ การนำเข้า stylesheet ใน root route ที่มีอยู่ โดยคง route definitions และ component exports เดิมไว้:
+React Router และ TanStack Start สร้าง HTML เอง HTML นี้จึงไม่ผ่านการแทรกลงใน `index.html` ของ Vite ให้เพิ่มการนำเข้ารันไทม์ที่ทำงานเฉพาะในเบราว์เซอร์ไว้ข้างการนำเข้าสไตล์ชีตในเส้นทางรากที่มีอยู่ โดยคงนิยามเส้นทางและการส่งออกคอมโพเนนต์ของไฟล์นั้นไว้:
 
 ```tsx name=app/root.tsx
 import './app.css'
@@ -190,40 +190,40 @@ if (!import.meta.env.SSR) {
 }
 ```
 
-เงื่อนไขป้องกันนี้จะกัน virtual runtime ออกจากการทำงานฝั่งเซิร์ฟเวอร์ ให้โหลดเพียงครั้งเดียวต่อเอกสาร เพิ่ม client types ในไฟล์ประกาศเช่น `app/master-css.d.ts` หรือ `src/master-css.d.ts`:
+เงื่อนไขป้องกันนี้กันไม่ให้รันไทม์เสมือนทำงานฝั่งเซิร์ฟเวอร์ ให้โหลดรันไทม์เพียงครั้งเดียวต่อเอกสาร เพิ่มไทป์ฝั่งไคลเอนต์ในไฟล์ประกาศไทป์ เช่น `app/master-css.d.ts` หรือ `src/master-css.d.ts`:
 
 ```ts
 /// <reference types="@master/css/client" />
 ```
 
-Build และ preview แอป จากนั้นรันคำสั่งนี้ในคอนโซลของเบราว์เซอร์ ย่อหน้าควรมีเส้นใต้เพิ่มขึ้นโดยไม่ต้อง build ใหม่:
+บิลด์และพรีวิวแอป แล้วรันโค้ดนี้ในคอนโซลของเบราว์เซอร์ ย่อหน้าควรมีเส้นใต้โดยไม่ต้องบิลด์ใหม่:
 
 ```js
 document.querySelector('#master-check').classList.add('underline')
 ```
 
-HTML ที่เรนเดอร์จากเซิร์ฟเวอร์ไม่ได้รวม CSS ที่สร้างฝั่งรันไทม์ก่อนที่ JavaScript จะทำงาน หากคลาสไม่มีผล ให้ตรวจสอบคอนโซลและคำขอโปรแกรมที่ถูกปล่อยออกมา
+HTML ที่เรนเดอร์ฝั่งเซิร์ฟเวอร์ไม่มี CSS ที่รันไทม์สร้างขึ้นจนกว่า JavaScript จะทำงาน หากคลาสไม่มีผล ให้ตรวจสอบคอนโซลและคำขอที่โหลดโปรแกรมซึ่งปลั๊กอินสร้างออกมา
 
 </DocumentDisclosure>
 
 
-## เลือกวิธีโหลด stylesheet \{#stylesheet-loading\}
+## เลือกวิธีโหลดสไตล์ชีต \{#stylesheet-loading\}
 
-คง [การนำเข้า CSS ปกติ](https://vite.dev/guide/features#css) ไว้สำหรับ document stylesheet ใช้คำขอแบบอื่นเฉพาะเมื่อผู้บริโภคอื่นต้องการข้อความ CSS หรือ URL ของมัน คำขอเหล่านี้ไม่ได้แทนที่ Master CSS entry ของแอปหรือเปลี่ยนโหมดการเรนเดอร์
+สำหรับสไตล์ชีตของเอกสาร ให้ใช้ [การนำเข้า CSS ตามปกติ](https://vite.dev/guide/features#css) ต่อไป ใช้คำขอรูปแบบอื่นเฉพาะเมื่อมีส่วนอื่นที่ต้องใช้ข้อความ CSS หรือ URL ของ CSS คำขอเหล่านี้ไม่ได้แทนที่ไฟล์ entry ของ Master CSS ในแอป และไม่ได้เปลี่ยนโหมดการเรนเดอร์ของแอป
 
 <DocumentComparison>
 
-| คำขอ | ผลลัพธ์และความรับผิดชอบ |
+| คำขอ | ผลลัพธ์และสิ่งที่ต้องรับผิดชอบ |
 | --- | --- |
-| `import './app.css'` | Vite โหลด stylesheet ที่ประมวลผลแล้วสำหรับเอกสาร |
-| `import styles from './Card.module.css'` | Vite โหลด scoped CSS และส่งคืนการจับคู่ชื่อคลาสเฉพาะจุด |
-| `import css from './app.css?inline'` | ส่งคืนข้อความ CSS ที่ประมวลผลแล้วโดยไม่แทรกให้; ผู้เรียกต้องแนบเอง |
-| `import source from './app.css?raw'` | ส่งคืนต้นทางที่เขียนไว้ รวมถึง Master directives ใดๆ ไม่ใช่ CSS ที่พร้อมสำหรับเบราว์เซอร์ |
-| `import href from './local.css?url'` | ส่งคืน URL; แนบเป็น stylesheet link เมื่อเอกสารต้องการสไตล์เหล่านั้น |
+| `import './app.css'` | Vite โหลดสไตล์ชีตที่ประมวลผลแล้วให้กับเอกสาร |
+| `import styles from './Card.module.css'` | Vite โหลด CSS แบบมีขอบเขตและคืนตารางจับคู่ชื่อคลาสเฉพาะที่ |
+| `import css from './app.css?inline'` | คืนข้อความ CSS ที่ประมวลผลแล้วโดยไม่แทรกลงในหน้า ส่วนที่นำไปใช้ต้องแนบเอง |
+| `import source from './app.css?raw'` | คืนซอร์สตามที่เขียนไว้ รวมถึงไดเรกทีฟของ Master ที่มีอยู่ ผลลัพธ์นี้ไม่ใช่ CSS ที่พร้อมใช้ในเบราว์เซอร์ |
+| `import href from './local.css?url'` | คืน URL เมื่อเอกสารต้องใช้สไตล์เหล่านั้น ให้แนบ URL นี้เป็นลิงก์สไตล์ชีต |
 
 </DocumentComparison>
 
-ตัวอย่างเช่น แทรกเอาต์พุต build ที่เชื่อถือได้ลงในเอกสารที่คุณเป็นเจ้าของ:
+ตัวอย่างเช่น แทรกเอาต์พุตจากการบิลด์ที่เชื่อถือได้ลงในเอกสารที่คุณควบคุมเอง:
 
 ```js
 import css from './app.css?inline'
@@ -233,24 +233,24 @@ style.textContent = css
 document.head.append(style)
 ```
 
-ข้อความที่ประมวลผลแล้วยังคงสามารถมี import อยู่ได้ ใช้ `CSSStyleSheet.replaceSync()` กับเอาต์พุตที่ไม่มี import เท่านั้น เพราะมันไม่ได้โหลด stylesheet ที่นำเข้า สำหรับ shadow root ให้ทำตาม [การตั้งค่า Lit](/guide/installation/lit) รวมถึงข้อกำหนดลำดับ stylesheet และ asset-base
+ข้อความที่ประมวลผลแล้วยังอาจมีการนำเข้าอยู่ ใช้ `CSSStyleSheet.replaceSync()` กับเอาต์พุตที่ไม่มีการนำเข้าเท่านั้น เพราะเมธอดนี้ไม่โหลดสไตล์ชีตที่นำเข้า สำหรับ shadow root ให้ทำตามหน้า [ตั้งค่า Master CSS ใน Lit](/guide/installation/lit) รวมถึงข้อกำหนดเรื่องลำดับสไตล์ชีตและ base ของแอสเซต
 
 ### Sass และ CSS Modules \{#sass-and-css-modules\}
 
-คง Sass dependency และตัวเลือกการประมวลผลล่วงหน้าของ Vite ในโปรเจกต์ไว้ เขียนการนำเข้า Master CSS entry เป็น CSS URL import เพื่อที่ Sass จะได้ปล่อยไว้ให้ Master CSS:
+คงดีเพนเดนซี Sass และตัวเลือกการพรีโพรเซสของ Vite ในโปรเจกต์ไว้ เขียนการนำเข้าไฟล์ entry ของ Master CSS เป็นการนำเข้าแบบ CSS URL เพื่อให้ Sass ข้ามบรรทัดนี้ไปให้ Master CSS จัดการ:
 
 ```scss name=src/app.scss
 @import url("@master/css");
 ```
 
-Sass partials ที่แปลงค่าแล้วจะยังคงไดเรกทอรีทรัพยากรของตัวเองไว้ Source maps จะเชื่อมโยงข้อมูลวินิจฉัยไปยังไฟล์ต้นฉบับเท่าที่เป็นไปได้ เนื้อหาที่สร้างขึ้นหรือไม่ได้แมปสามารถระบุได้เพียงตำแหน่งที่ผ่านการประมวลผลล่วงหน้าเท่านั้น เก็บคำนิยาม Master mixin ไว้ใน `.css` หรือใช้ [รูปแบบการทำงานร่วมกับ Sass](/reference/directives/definitions#sass-interoperability)
+ไฟล์ partial ของ Sass ที่หาพาธพบแล้วยังคงใช้ไดเรกทอรีของตัวเองเป็นฐานในการหาทรัพยากร ซอร์สแมปเชื่อมผลการวินิจฉัยกลับไปยังไฟล์ต้นฉบับเท่าที่ทำได้ ส่วนเนื้อหาที่สร้างขึ้นหรือไม่มีแมปจะระบุได้เพียงตำแหน่งหลังการพรีโพรเซส เก็บนิยามมิกซ์อินของ Master ไว้ในไฟล์ `.css` หรือใช้ [รูปแบบการทำงานร่วมกับ Sass](/reference/directives/definitions#sass-interoperability)
 
-CSS Modules ยังคง scoped exports และความสัมพันธ์ `composes` ไว้ Native declarations สามารถใช้คำนิยามของโปรเจกต์ได้โดยไม่ต้องนำเข้าเอาต์พุตโกลบอลซ้ำ Framework HMR หรือโมดูลที่ใช้งานต้องยอมรับ export ชื่อคลาสที่เปลี่ยนไปเพื่ออัปเดตโดยไม่ต้องโหลดหน้าใหม่ `?inline` ส่งคืนข้อความ scoped CSS ส่วน `?raw` ส่งคืนต้นทางดั้งเดิม Vite 8.3.5 ปฏิเสธคำขอ `?url` สำหรับ `.module.css` และ `.module.scss` ดังนั้นอย่าใช้เส้นทางนั้นสำหรับ module stylesheet
+CSS Modules ยังคงการส่งออกแบบมีขอบเขตและความสัมพันธ์ `composes` ไว้ การประกาศแบบเนทีฟใช้นิยามของโปรเจกต์ได้โดยไม่ต้องนำเข้าเอาต์พุตส่วนกลางซ้ำ HMR ของเฟรมเวิร์กหรือโมดูลที่นำไปใช้ต้องรับการส่งออกชื่อคลาสที่เปลี่ยนไป จึงจะอัปเดตได้โดยไม่ต้องโหลดหน้าใหม่ `?inline` คืนข้อความ CSS แบบมีขอบเขต ส่วน `?raw` คืนซอร์สต้นฉบับ Vite 8.3.5 ปฏิเสธคำขอ `?url` สำหรับ `.module.css` และ `.module.scss` จึงอย่าใช้วิธีนี้กับสไตล์ชีตแบบโมดูล
 
-### ตรวจสอบ asset ที่ deploy \{#check-the-deployed-assets\}
+### ตรวจสอบแอสเซตที่ดีพลอย \{#check-the-deployed-assets\}
 
-Deploy เอาต์พุต production ทั้งหมด รวมถึง child stylesheet ที่คงไว้, รูปภาพ, ฟอนต์ และ runtime program ใดๆ Master CSS จะรักษา media, supports และ layer qualifiers ของการนำเข้าไว้ และเขียน URL ของทรัพยากรใหม่จากเจ้าของต้นทางดั้งเดิม ดังนั้น inline string จึงอาจต้องการ asset แยกต่างหากด้วย [Imports contract](/reference/directives/imports#publish-stylesheet-assets) อธิบายขอบเขตนี้
+ดีพลอยเอาต์พุตสำหรับโปรดักชันทั้งหมด รวมถึงสไตล์ชีตลูกที่คงไว้ รูปภาพ ฟอนต์ และโปรแกรมรันไทม์ถ้ามี Master CSS รักษาตัวระบุ media, supports และ layer ของการนำเข้าไว้ และเขียน URL ของทรัพยากรใหม่โดยอิงจากไฟล์ซอร์สต้นทางที่เป็นเจ้าของ URL นั้น สตริงแบบอินไลน์จึงอาจต้องใช้แอสเซตแยกต่างหากด้วย [ข้อตกลงของการนำเข้า](/reference/directives/imports#publish-stylesheet-assets) อธิบายขอบเขตนี้
 
-สำหรับผู้บริโภค SSR `?inline`, URL จะใช้ public `base` ที่ตั้งค่าไว้ Vite ไม่ได้ปล่อย SSR asset ตามค่าเริ่มต้น: ให้ deploy asset ของ client build ที่ตรงกัน หรือเปิดใช้งาน [`build.ssrEmitAssets`](https://vite.dev/config/build-options#build-ssremitassets) เมื่อ server build ต้องเผยแพร่พวกมัน ตรวจสอบ response ที่ให้บริการและแผง Network หลังจากย้าย build ไปยังตำแหน่ง deploy แล้ว การ build ในที่เดิมไม่สามารถยืนยันความสามารถในการย้าย URL ได้
+URL ของส่วนที่ใช้ `?inline` ใน SSR จะใช้ `base` สาธารณะที่ตั้งค่าไว้ โดยค่าเริ่มต้น Vite ไม่สร้างแอสเซตของ SSR ออกมา: ให้ดีพลอยแอสเซตจากบิลด์ฝั่งไคลเอนต์ที่ตรงกัน หรือเปิด [`build.ssrEmitAssets`](https://vite.dev/config/build-options#build-ssremitassets) เมื่อบิลด์ฝั่งเซิร์ฟเวอร์ต้องเผยแพร่แอสเซตเหล่านั้นเอง หลังย้ายบิลด์ไปยังตำแหน่งที่ดีพลอยแล้ว ให้ตรวจสอบการตอบกลับที่เซิร์ฟเวอร์ส่งมาและแผง Network เพราะบิลด์ที่ทดสอบในตำแหน่งเดิมยืนยันไม่ได้ว่า URL ยังใช้ได้เมื่อย้ายตำแหน่ง
 
-ระหว่างการพัฒนา การลบทรัพยากรที่ถูกอ้างอิงจะรายงานข้อผิดพลาดในการคอมไพล์ เวอร์ชันทรัพยากรที่เผยแพร่ไปแล้วอาจยังคงใช้งานได้จนกว่าบริบทเซิร์ฟเวอร์นั้นจะปิดลง ให้กู้คืน dependency และยืนยันว่าผู้บริโภคอัปเดตและข้อผิดพลาดหายไป หน้าเว็บที่ยังคงถูกจัดสไตล์อยู่เพียงอย่างเดียวไม่ได้พิสูจน์ว่าการคอมไพล์ล่าสุดสำเร็จ
+ระหว่างการพัฒนา การลบทรัพยากรที่มีการอ้างอิงอยู่จะรายงานข้อผิดพลาดในการคอมไพล์ แต่ทรัพยากรเวอร์ชันที่เผยแพร่ไปแล้วอาจยังใช้ได้จนกว่าบริบทของเซิร์ฟเวอร์นั้นจะปิด ให้กู้คืนทรัพยากรที่ต้องพึ่งพานั้น แล้วยืนยันว่าส่วนที่ใช้ทรัพยากรอัปเดตแล้วและข้อผิดพลาดหายไป หน้าที่ยังมีสไตล์อยู่เพียงอย่างเดียวไม่ได้พิสูจน์ว่าการคอมไพล์ครั้งล่าสุดสำเร็จ

@@ -1,0 +1,69 @@
+# Reference prose: tokens/color-roles
+
+## title \{#copy-title\}
+
+บทบาทสี
+
+## summary \{#copy-summary\}
+
+บทบาทของข้อความ พื้นผิว และเส้น ซึ่งมีค่าหนึ่งสำหรับชุดสีสว่างและอีกค่าหนึ่งสำหรับชุดสีมืด
+
+## groups-0-title \{#copy-groups-0-title\}
+
+ข้อความ
+
+## groups-1-title \{#copy-groups-1-title\}
+
+พื้นผิว
+
+## groups-2-title \{#copy-groups-2-title\}
+
+เส้น
+
+## note \{#copy-note\}
+
+บทบาทเป็นส่วนหนึ่งของคีย์สี: `fg-text-muted` อ่านค่า `--color-text-muted` ผ่านเนมสเปซ color ตระกูลคลาสสีทุกตระกูลรับคีย์บทบาทได้ รวมถึง `bg-text-link` และ `outline-line-control` ชื่อบทบาทไม่ได้จำกัดพร็อพเพอร์ตีที่ใช้
+
+## valuesLead \{#copy-valuesLead\}
+
+ค่าโหมดสว่างและค่าโหมดมืดคืออาร์กิวเมนต์สองตัวของค่า light-dark() แต่ละค่าในพรีเซ็ต ค่าที่ใช้ขึ้นอยู่กับชุดสีที่เอลิเมนต์ใช้จริง ไม่ได้ขึ้นอยู่กับคำนำหน้าคลาสหรือระบบปฏิบัติการเพียงอย่างเดียว
+
+## explanation-title \{#copy-explanation-title\}
+
+ชุดสีในบริเวณนั้นเป็นตัวกำหนดค่า
+
+## explanation-paragraphs-0 \{#copy-explanation-paragraphs-0\}
+
+`fg-text-muted` สร้าง `color: var(--color-text-muted)` ค่าพรีเซ็ตของโทเค็นนี้ใช้ `light-dark(var(--color-zinc-60), var(--color-zinc-40))` โดยชุดสีสว่างเลือกสีแรก ส่วนชุดสีมืดเลือกสีที่สอง คลาสและกฎที่สร้างขึ้นยังคงเหมือนเดิม
+
+## explanation-paragraphs-1 \{#copy-explanation-paragraphs-1\}
+
+พรีเซ็ตเปิดใช้ `color-scheme: light dark` ที่เอลิเมนต์ราก ซีเล็กเตอร์ `data-theme="light"` และ `data-theme="dark"` ของพรีเซ็ตเลือกชุดสีได้ทั้งที่เอลิเมนต์ราก พื้นที่ที่ซ้อนอยู่ภายใน หรือ shadow host การเลือกค่าเป็นหน้าที่ของ CSS เนทีฟ การสลับชุดสีจึงไม่ต้องสร้างยูทิลิตีนี้ใหม่
+
+## explanation-paragraphs-2 \{#copy-explanation-paragraphs-2\}
+
+ส่วนต่อท้ายคลาส `@dark` และ `@light` ตรวจสอบค่าที่ตั้งไว้ในระบบ การเลือก `data-theme` ด้วยตนเองไม่ได้ทำให้มีเดียคิวรีเหล่านั้นทำงาน สำหรับเงื่อนไขที่อิงซีเล็กเตอร์ ให้ใช้ข้อตกลงของโหมด
+
+## explanation-paragraphs-3 \{#copy-explanation-paragraphs-3\}
+
+บทบาทให้ค่าสี ไม่ได้ให้คอมโพเนนต์ และไม่ได้รับประกันคอนทราสต์กับพื้นหลังทุกแบบ พื้นผิวแบบกลับสี (inverse) มีบทบาทข้อความแบบกลับสีที่จับคู่ไว้ เส้นแบ่ง (divider) และเส้นแบบจาง (subtle) มีไว้ตกแต่ง ส่วนเส้นของตัวควบคุม (control) ใช้ระบุขอบเขต เมื่อเปลี่ยนพื้นผิว ความทึบแสง หรือค่าโทเค็น ให้ตรวจสอบคู่สีที่ใช้จริงอีกครั้ง
+
+## explanation-links-0-label \{#copy-explanation-links-0-label\}
+
+ตัวแปรและโหมด
+
+## explanation-links-1-label \{#copy-explanation-links-1-label\}
+
+การเลือกค่าด้วย light-dark() แบบเนทีฟ
+
+## usage-lead \{#copy-usage-lead\}
+
+สร้างการ์ดจากบทบาท: พื้นผิวแบบยกระดับ (raised) เส้นแบ่ง และข้อความระดับเน้น (strong) ระดับเนื้อความ (body) และระดับจาง (muted)
+
+## customize-lead \{#copy-customize-lead\}
+
+เพิ่มบทบาทโดยกำหนดค่าหนึ่งค่าต่อชุดสี: `--color-text-brand` จะสร้าง `fg-text-brand`
+
+## guide-label \{#copy-guide-label\}
+
+สี

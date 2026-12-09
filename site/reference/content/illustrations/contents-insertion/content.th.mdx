@@ -1,0 +1,25 @@
+# Reference prose: illustrations/contents-insertion
+
+## title \{#copy-title\}
+
+ตัวครอบ (wrapper) เป็นผู้กำหนดตำแหน่งการประกาศของผู้เรียก
+
+## alt \{#copy-alt\}
+
+text-decoration-line: underline จากคลาส underline เข้าไปเติมสล็อต contents ภายในซีเล็กเตอร์ is ที่ตรงกับ hover หรือ focus-visible
+
+## caption \{#copy-caption\}
+
+สล็อตที่ไฮไลต์และการประกาศที่แทรกเข้าไปอยู่ในตำแหน่งเดียวกันภายในขอบเขตของซีเล็กเตอร์ ตัวครอบเป็นผู้ควบคุมว่าการประกาศจะมีผลที่ใด
+
+## description-0 \{#copy-description-0\}
+
+@mixin --hocus \{ &:is(:hover, :focus-visible) \{ @contents; \} \} นิยามตัวครอบซีเล็กเตอร์ที่มีสล็อต contents ระบุไว้อย่างชัดเจน
+
+## description-1 \{#copy-description-1\}
+
+underline@apply(--hocus) ส่ง text-decoration-line: underline เข้าสล็อตนั้น กฎที่สร้างออกมาตรงกับเจ้าของคลาสเมื่ออยู่ในสถานะใดสถานะหนึ่งจากสองสถานะนี้
+
+## description-2 \{#copy-description-2\}
+
+ผลลัพธ์ในภาพย่อซีเล็กเตอร์เจ้าของคลาสที่ escape แล้วเป็น & เพื่อให้อ่านตำแหน่งได้ง่าย ส่วน CSS ที่สร้างขึ้นยังคงซีเล็กเตอร์เจ้าของคลาสแบบเต็มไว้

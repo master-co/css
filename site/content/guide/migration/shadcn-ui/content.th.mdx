@@ -1,38 +1,44 @@
+---
+title: "การย้ายจาก shadcn/ui"
+description: "ย้ายคอมโพเนนต์ของ shadcn/ui มาใช้ Master CSS โดยให้ primitive ยังดูแลพฤติกรรม ตัวแปรธีมยังใช้ร่วมกัน และให้คาสเคดเลเยอร์ตัดสินการเขียนทับจากผู้เรียกใช้"
+figures: {"ShadcnIllustration": {"title": "ให้เลเยอร์เป็นตัวตัดสินการเขียนทับ", "alt": "Button ที่แปลงแล้วเรนเดอร์ data-slot=\"button\" และรับคลาส px-lg จากผู้เรียกใช้ แอตทริบิวต์ data-slot เลือกกฎในเลเยอร์ components ที่มี padding-inline: 1rem ส่วน px-lg สร้างกฎในเลเยอร์ utilities ที่มี padding-inline: 1.5rem กฎทั้งสองตรงกับปุ่ม และกฎใน utilities มีผลเหนือกว่า", "caption": "กฎทั้งสองยังอยู่ในสไตล์ชีตและตรงกับปุ่มทั้งคู่ utilities อยู่หลัง components ในลำดับเลเยอร์ ระยะห่างภายในจากผู้เรียกใช้จึงมีผลโดยไม่ต้องลบคลาสของคอมโพเนนต์", "description": [{"title": "ค่าเริ่มต้นของคอมโพเนนต์", "text": "สไตล์ของ Button เองเลือก [data-slot=button] ภายใน @layer components และกำหนด padding-inline: 1rem"}, {"title": "การปรับจากผู้เรียกใช้", "text": "ผู้เรียกใช้ส่ง px-lg ผ่าน className แล้ว Master CSS สร้างกฎของคลาสนี้ใน @layer utilities ด้วย padding-inline: 1.5rem"}, {"title": "ลำดับเลเยอร์", "text": "utilities มาหลัง components ปุ่มจึงมีค่าที่คำนวณได้เป็น 24px เมื่อขนาดฟอนต์ราก เป็น 16px และไม่มีการลบคลาสใดออกจากสตริง"}]}}
+---
+
 import DocumentComparison from '@master/internal-site/components/DocumentComparison.astro'
 import ShadcnIllustration from './components/ShadcnIllustration.astro'
 
-shadcn/ui คัดลอกซอร์สโค้ดของคอมโพเนนต์มาไว้ในโปรเจกต์ของคุณ คอมโพเนนต์แต่ละตัวผสานคลาส Tailwind CSS, ตัวแปร `cva`, ตัวช่วย `cn()` ที่สร้างบน `tailwind-merge`, ตัวแปรธีมใน `:root` และ `.dark` และ primitive จาก Radix UI, Base UI หรือ React Aria Master CSS สามารถเข้ามารับช่วงการจัดสไตล์ในขณะที่ primitive ยังคงจัดการโฟกัส การควบคุมด้วยแป้นพิมพ์ แอตทริบิวต์ ARIA และสถานะไว้เหมือนเดิม
+shadcn/ui คัดลอกซอร์สของคอมโพเนนต์มาไว้ในโปรเจกต์ของคุณ คอมโพเนนต์แต่ละตัวประกอบด้วยคลาสของ Tailwind CSS วาเรียนต์ (variant) ของ `cva` ฟังก์ชันตัวช่วย `cn()` ที่สร้างบน `tailwind-merge` ตัวแปรธีมใน `:root` และ `.dark` และ primitive จาก Radix UI, Base UI หรือ React Aria Master CSS สามารถรับหน้าที่ด้านสไตล์แทนได้ โดยที่ primitive ยังคงดูแลการจัดการโฟกัส การรับอินพุตจากคีย์บอร์ด แอตทริบิวต์ ARIA และสถานะเหมือนเดิม
 
-Master CSS ไม่อ่านไวยากรณ์คลาสของ Tailwind ดังนั้นคอมโพเนนต์จึงต้องถูกเขียนใหม่แทนที่จะนำมาใช้ซ้ำตามเดิม คง Tailwind ให้บิลด์คอมโพเนนต์ที่ยังไม่ได้แปลงต่อไป แปลงทีละคอมโพเนนต์ แล้วค่อยลบ Tailwind ออกหลังจากตัวสุดท้าย คู่มือนี้ครอบคลุมส่วนเฉพาะของ shadcn/ui ส่วน[การย้ายจาก Tailwind CSS](/guide/migration/tailwindcss) ครอบคลุมยูทิลิตี ตัวแปร และค่าธีมโดยทั่วไป
+Master CSS ไม่อ่านไวยากรณ์คลาสของ Tailwind จึงต้องเขียนคอมโพเนนต์ใหม่แทนการนำกลับมาใช้ตามเดิม ให้ Tailwind บิลด์คอมโพเนนต์ที่ยังไม่ได้แปลงต่อไป แปลงทีละคอมโพเนนต์ และนำ Tailwind ออกหลังแปลงคอมโพเนนต์สุดท้ายเสร็จ คู่มือนี้ครอบคลุมเฉพาะส่วนที่เกี่ยวกับ shadcn/ui ส่วนยูทิลิตี วาเรียนต์ และค่าธีมโดยทั่วไปอยู่ใน [การย้ายระบบจาก Tailwind CSS](/guide/migration/tailwindcss)
 
 ---
 
 ## กลยุทธ์การย้ายระบบ \{#migration-strategy\}
 
-ใช้[เวิร์กโฟลว์การย้ายระบบที่ใช้ร่วมกัน](/guide/migration#migration-strategy)สำหรับค่าพื้นฐาน ชุดงาน และการตรวจสอบการลบ คอมโพเนนต์ shadcn/ui มีส่วนประกอบเหล่านี้:
+ใช้ [เวิร์กโฟลว์การย้ายระบบที่ใช้ร่วมกัน](/guide/migration#migration-strategy) สำหรับการเก็บค่าฐาน (baseline) การแบ่งงานเป็นชุด และการตรวจเมื่อนำของเดิมออก คอมโพเนนต์ของ shadcn/ui มีส่วนต่าง ๆ ดังนี้:
 
 <DocumentComparison>
 
-| ส่วนประกอบ | ย้ายหรือคงไว้ |
+| ส่วน | ย้ายหรือคงไว้ |
 | --- | --- |
-| primitive จาก Radix UI, Base UI หรือ React Aria | คงไว้ มันเป็นเจ้าของโฟกัส พฤติกรรมแป้นพิมพ์ ARIA และแอตทริบิวต์สถานะที่สไตล์ของคุณเลือกใช้ |
-| ตัวแปรธีมใน `:root` และ `.dark` | คงตัวแปรไว้และจับคู่กับโทเค็นของ Master CSS ด้วย `@theme inline` |
-| คลาสพื้นฐานและตัวแปรของ `cva` | ย้ายเข้าสู่ `@layer components` โดยเลือกตามแอตทริบิวต์ `data-*` ของคอมโพเนนต์ |
-| `cn()` และ `tailwind-merge` | ให้เลเยอร์ cascade จัดการการเขียนทับของผู้เรียก; `cn()` ไม่จำเป็นต้องลบคลาสอีกต่อไป |
-| คลาส `tw-animate-css` | แทนที่ด้วยคีย์เฟรมแบบเนทีฟที่เลือกตามสถานะเปิดและปิดของ primitive |
-| คอมโพเนนต์ที่เพิ่มโดย shadcn CLI | ปฏิบัติต่อผลลัพธ์ใหม่เป็นซอร์ส Tailwind ที่ยังไม่ได้แปลงจนกว่าคุณจะแปลงมัน |
+| primitive จาก Radix UI, Base UI หรือ React Aria | คงไว้ primitive เป็นผู้ดูแลโฟกัส พฤติกรรมของคีย์บอร์ด ARIA และแอตทริบิวต์สถานะที่สไตล์ของคุณใช้เลือก |
+| ตัวแปรธีมใน `:root` และ `.dark` | คงตัวแปรไว้ และแมปเข้ากับโทเค็นของ Master CSS ด้วย `@theme inline` |
+| คลาสพื้นฐานและวาเรียนต์ของ `cva` | ย้ายไปไว้ใน `@layer components` โดยเลือกด้วยแอตทริบิวต์ `data-*` ของคอมโพเนนต์ |
+| `cn()` และ `tailwind-merge` | ให้คาสเคดเลเยอร์ตัดสินการเขียนทับจากผู้เรียกใช้ `cn()` จึงไม่ต้องลบคลาสอีกต่อไป |
+| คลาสของ `tw-animate-css` | แทนที่ด้วยคีย์เฟรมเนทีฟที่เลือกด้วยสถานะเปิดและปิดของ primitive |
+| คอมโพเนนต์ที่เพิ่มด้วย shadcn CLI | ถือว่าเอาต์พุตใหม่เป็นซอร์ส Tailwind ที่ยังไม่ได้แปลง จนกว่าคุณจะแปลง |
 
 </DocumentComparison>
 
-Button เป็นคอมโพเนนต์แรกที่ดี ตัวแปร ขนาด และสถานะของมันครอบคลุมรูปแบบส่วนใหญ่ในคอมโพเนนต์อื่น และคอมโพเนนต์อื่นก็เรียกใช้มันซ้ำด้วย
+Button เหมาะเป็นคอมโพเนนต์แรก วาเรียนต์ ขนาด และสถานะของ Button ครอบคลุมรูปแบบส่วนใหญ่ที่พบในคอมโพเนนต์อื่น และคอมโพเนนต์อื่นก็นำ Button ไปใช้ซ้ำด้วย
 
 ---
 
 ## โหลด Master CSS ควบคู่กับบิลด์ของ shadcn/ui \{#load-master-css-beside-the-shadcn-ui-build\}
 
-คงสไตล์ชีตของ shadcn/ui ไว้เป็นไฟล์หลักของ Tailwind และบิลด์เป็น CSS ปกติ Master CSS ไม่ควรคอมไพล์ไดเรกทีฟของ Tailwind เช่น `@theme`, `@custom-variant` หรือ `@apply` เพราะทั้งสองระบบใช้ชื่อเหล่านี้บางส่วนด้วยสัญญาที่ต่างกัน
+คงสไตล์ชีตของ shadcn/ui ไว้เป็นไฟล์ entry ของ Tailwind และบิลด์เป็น CSS ธรรมดา Master CSS ไม่ควรคอมไพล์ไดเรกทีฟของ Tailwind เช่น `@theme`, `@custom-variant` หรือ `@apply` เพราะทั้งสองระบบต่างใช้ชื่อบางชื่อเหล่านี้ แต่มีข้อตกลงต่างกัน
 
-แยกคอมโพเนนต์ทุกตัวที่คุณแปลงแล้วออกจากการสแกนของ Tailwind:
+นำคอมโพเนนต์ทุกตัวที่แปลงแล้วออกจากการสแกนของ Tailwind:
 
 ```css name=src/shadcn-tailwind.css
 @import "tailwindcss";
@@ -49,7 +55,7 @@ Button เป็นคอมโพเนนต์แรกที่ดี ตั
 }
 ```
 
-สร้างไฟล์หลักของ Master CSS และประกาศลำดับเลเยอร์ก่อนสิ่งอื่นใด:
+สร้างไฟล์ entry ของ Master CSS และประกาศลำดับเลเยอร์ก่อนสิ่งอื่นทั้งหมด:
 
 ```css name=src/app.css
 @layer properties, theme, base, defaults, components, utilities;
@@ -57,18 +63,18 @@ Button เป็นคอมโพเนนต์แรกที่ดี ตั
 @import "./components/ui/button.css";
 ```
 
-คำสั่งนี้ต้องมาก่อน ผลลัพธ์ของ Tailwind ประกาศ `properties` และ `theme, base, components, utilities` โดยไม่มี `defaults` เลเยอร์ที่ปรากฏครั้งแรกในคำสั่งถัดไปจะถูกจัดไว้ท้ายสุดของลำดับ หากไม่มีคำสั่งนี้ `defaults` จะชนะ `utilities` และรวมถึงตัวสำรอง `properties` ของ Tailwind สำหรับ Safari และ Firefox รุ่นเก่าด้วย
+คำสั่งประกาศเลเยอร์นี้ต้องอยู่ก่อนเสมอ เอาต์พุตของ Tailwind ประกาศ `properties` และ `theme, base, components, utilities` โดยไม่มี `defaults` เลเยอร์ที่ปรากฏครั้งแรกในคำสั่งที่มาทีหลังจะไปอยู่ท้ายลำดับ หากไม่มีคำสั่งนี้ `defaults` จะมีผลเหนือ `utilities` และค่าสำรองใน `properties` ของ Tailwind สำหรับ Safari และ Firefox รุ่นเก่าก็จะมีผลเหนือ `utilities` เช่นกัน
 
-นำเข้าผลลัพธ์ของ Tailwind หลังไฟล์หลักของ Master CSS จากรากของแอป:
+นำเข้าเอาต์พุตของ Tailwind หลังไฟล์ entry ของ Master CSS จาก root ของแอป:
 
 ```tsx name=src/main.tsx
 import './app.css'
 import './shadcn-tailwind.generated.css'
 ```
 
-Master CSS สแกนไฟล์แอปพลิเคชันทั้งหมด รวมถึงคอมโพเนนต์ที่ยังไม่ได้แปลง เมื่อพบชื่อคลาส Tailwind ที่รู้จัก เช่น `text-sm`, `shadow-xs` หรือ `inline-flex` ระบบจะสร้างกฎของตัวเองสำหรับชื่อนั้นในเลเยอร์ `utilities` เดียวกัน ทั้งสองระบบยังกำหนดตัวแปรธีมเดียวกันบางตัว เช่น `--text-sm--line-height` การโหลดผลลัพธ์ของ Tailwind ทีหลังจะให้กฎและตัวแปรของ Tailwind มีลำดับความสำคัญเหนือกว่า เพื่อให้คอมโพเนนต์ที่ยังไม่ได้แปลงคงรูปลักษณ์เดิมไว้ จนกว่าจะลบ Tailwind ออก องค์ประกอบที่แปลงแล้วซึ่งใช้ชื่อเหล่านั้นก็จะได้รับค่าของ Tailwind ด้วย หากต้องการดูรายการชื่อที่ Master CSS รู้จักในคอมโพเนนต์ ให้รัน `npx master-css inspect src/components/ui/card.tsx` แล้วอ่าน `scanner.classes.valid`
+Master CSS สแกนทุกไฟล์ของแอปพลิเคชัน รวมถึงคอมโพเนนต์ที่ยังไม่ได้แปลง เมื่อพบชื่อคลาสของ Tailwind ที่ตัวเองรู้จัก เช่น `text-sm`, `shadow-xs` หรือ `inline-flex` Master CSS จะสร้างกฎของตัวเองสำหรับชื่อนั้นในเลเยอร์ `utilities` เดียวกัน ทั้งสองระบบยังกำหนดตัวแปรธีมบางตัวที่ชื่อซ้ำกันด้วย เช่น `--text-sm--line-height` การโหลดเอาต์พุตของ Tailwind ทีหลังทำให้กฎและตัวแปรของ Tailwind มีผลเหนือกว่า คอมโพเนนต์ที่ยังไม่ได้แปลงจึงหน้าตาเหมือนเดิม ระหว่างที่ยังไม่นำ Tailwind ออก เอลิเมนต์ที่แปลงแล้วซึ่งใช้ชื่อเหล่านั้นก็จะได้ค่าของ Tailwind ไปด้วย หากต้องการดูรายชื่อที่ Master CSS รู้จักในคอมโพเนนต์ ให้รัน `npx master-css inspect src/components/ui/card.tsx` แล้วอ่าน `scanner.classes.valid`
 
-สุดท้าย เปรียบเทียบสไตล์พื้นฐานของ Master CSS กับ Preflight ของ Tailwind Master CSS ตั้งค่า `font-family` และ `line-height: 1.2` บน `body` ขณะที่ Preflight ตั้งค่าฟอนต์และ `line-height: 1.5` บน `html` เพื่อคงตัวอักษรของเอกสารเดิมไว้ระหว่างที่โหลดทั้งคู่ ให้ `body` สืบทอดค่าเหล่านั้น:
+สุดท้าย ให้เปรียบเทียบสไตล์พื้นฐานของ Master CSS กับ Preflight ของ Tailwind โดย Master CSS กำหนด `font-family` และ `line-height: 1.2` ให้ `body` ส่วน Preflight กำหนดฟอนต์และ `line-height: 1.5` ให้ `html` หากต้องการคงไทโปกราฟีเดิมของเอกสารไว้ระหว่างที่โหลดทั้งสองระบบ ให้ `body` สืบทอดค่าเหล่านั้น:
 
 ```css name=src/app.css
 @layer defaults {
@@ -79,13 +85,13 @@ Master CSS สแกนไฟล์แอปพลิเคชันทั้ง
 }
 ```
 
-ลบกฎนี้เมื่อคุณลบ Tailwind ออก และเลือกตัวอักษรของเอกสารอย่างตั้งใจ
+ลบกฎนี้เมื่อนำ Tailwind ออก แล้วเลือกไทโปกราฟีของเอกสารอย่างตั้งใจ
 
 ---
 
-## จับคู่ตัวแปรธีม \{#map-the-theme-variables\}
+## แมปตัวแปรธีม \{#map-the-theme-variables\}
 
-ย้ายบล็อก `:root` และ `.dark` จากสไตล์ชีตของ shadcn/ui เข้ามาในไฟล์หลักของ Master CSS โดยไม่เปลี่ยนแปลง จากนั้นคอมไพเลอร์ทั้งสองจะอ่านตัวแปรเดียวกัน จับคู่กับโทเค็นของ Master CSS ด้วยบล็อก `@theme inline` เดียวกันกับที่ shadcn/ui ให้กับ Tailwind:
+ย้ายบล็อก `:root` และ `.dark` จากสไตล์ชีตของ shadcn/ui มาไว้ในไฟล์ entry ของ Master CSS โดยไม่แก้ไข แล้วคอมไพเลอร์ทั้งสองจะอ่านตัวแปรชุดเดียวกัน แมปตัวแปรเหล่านี้เข้ากับโทเค็นของ Master CSS ด้วยบล็อก `@theme inline` แบบเดียวกับที่ shadcn/ui ให้ Tailwind:
 
 ```css name=src/app.css
 :root {
@@ -132,11 +138,11 @@ Master CSS สแกนไฟล์แอปพลิเคชันทั้ง
 }
 ```
 
-คลาสอย่าง `bg-primary`, `fg-primary-foreground`, `b-input` และ `r-md` ตอนนี้จะสร้าง `var(--primary)`, `var(--primary-foreground)`, `var(--input)` และ `calc(var(--radius) * 0.8)` ความทึบแสงของสีทำงานตามปกติ: `bg-primary/.9` ผสมตัวแปรเข้ากับความโปร่งใส
+ตอนนี้คลาสอย่าง `bg-primary`, `fg-primary-foreground`, `b-input` และ `r-md` จะสร้าง `var(--primary)`, `var(--primary-foreground)`, `var(--input)` และ `calc(var(--radius) * 0.8)` ตามลำดับ ความทึบของสีใช้ได้ตามปกติ: `bg-primary/.9` ผสมตัวแปรกับความโปร่งใส
 
-คงตัวปรับแต่ง `inline` ไว้ หากไม่มีมัน Master CSS จะกำหนด `--color-primary: var(--primary)` บน `:root` ซึ่งเบราว์เซอร์จะแปลงค่า `var(--primary)` เพียงครั้งเดียว คลาส `.dark` บนองค์ประกอบที่ซ้อนอยู่จะเปลี่ยน `--primary` แต่ไม่เปลี่ยน `--color-primary` โทเค็นแบบ inline จะใส่ `var(--primary)` ในแต่ละคำสั่ง ทำให้บรรพบุรุษ `.dark` ที่ใกล้ที่สุดมีผลบังคับใช้
+คงตัวปรับ (modifier) `inline` ไว้ หากไม่มีตัวปรับนี้ Master CSS จะกำหนด `--color-primary: var(--primary)` ไว้ที่ `:root` ซึ่งเบราว์เซอร์จะหาค่า `var(--primary)` เพียงครั้งเดียว คลาส `.dark` บนเอลิเมนต์ที่ซ้อนอยู่ด้านในจะเปลี่ยน `--primary` ได้ แต่ไม่เปลี่ยน `--color-primary` โทเค็นแบบ inline ใส่ `var(--primary)` ไว้ในทุกการประกาศ จึงใช้ค่าจาก `.dark` บนเอลิเมนต์บรรพบุรุษที่ใกล้ที่สุด
 
-โทเค็นรัศมีของตัวอย่างนี้แทนที่รัศมี `sm`, `md` และ `lg` ของพรีเซ็ต จับคู่ตัวแปร shadcn/ui ที่เหลือ เช่น `card`, `popover`, `muted`, `chart-*` และ `sidebar-*` ด้วยวิธีเดียวกัน ย้ายกฎ `@layer base` ของ shadcn/ui เข้ามาในไฟล์หลักของ Master CSS เป็น CSS แบบเนทีฟด้วย:
+โทเค็นความโค้งมุมในตัวอย่างนี้แทนที่ความโค้งมุม `sm`, `md` และ `lg` ของพรีเซ็ต แมปตัวแปรที่เหลือของ shadcn/ui เช่น `card`, `popover`, `muted`, `chart-*` และ `sidebar-*` ด้วยวิธีเดียวกัน และย้ายกฎใน `@layer base` ของ shadcn/ui มาไว้ในไฟล์ entry ของ Master CSS เป็น CSS เนทีฟด้วย:
 
 ```css name=src/app.css
 @layer defaults {
@@ -154,13 +160,13 @@ Master CSS สแกนไฟล์แอปพลิเคชันทั้ง
 
 ---
 
-## ย้ายค่าเริ่มต้นของคอมโพเนนต์เข้าสู่ `@layer components` \{#move-component-defaults-into-layer-components\}
+## ย้ายค่าเริ่มต้นของคอมโพเนนต์ไปไว้ใน `@layer components` \{#move-component-defaults-into-layer-components\}
 
-คอมโพเนนต์ shadcn/ui ให้ผู้เรียกปรับแต่งได้: `<Button className="px-6">` ส่ง `px-6` ไปยัง `cn()` และ `tailwind-merge` จะลบ `px-4` ของ Button เองออกจากสตริง Master CSS ไม่ได้ผสานสตริงคลาส ให้วางสไตล์ของคอมโพเนนต์เองไว้ใน `@layer components` แทน ยูทิลิตีของผู้เรียกจะถูกสร้างใน `@layer utilities` ซึ่งมาทีหลังในลำดับเลเยอร์ จึงมีผลบังคับใช้โดยไม่ต้องลบอะไรออก
+คอมโพเนนต์ของ shadcn/ui ให้ผู้เรียกใช้ปรับแต่งได้: `<Button className="px-6">` ส่ง `px-6` ให้ `cn()` แล้ว `tailwind-merge` จะลบ `px-4` ของ Button เองออกจากสตริง Master CSS ไม่รวม (merge) สตริงคลาส ให้วางสไตล์ของคอมโพเนนต์เองไว้ใน `@layer components` แทน Master CSS สร้างยูทิลิตีของผู้เรียกใช้ไว้ใน `@layer utilities` ซึ่งอยู่ถัดไปในลำดับเลเยอร์ ยูทิลิตีนั้นจึงมีผลโดยไม่ต้องลบสิ่งใดออก
 
 <ShadcnIllustration />
 
-Radix UI Button เรนเดอร์ `data-slot`, `data-variant` และ `data-size` อยู่แล้ว เลือกแอตทริบิวต์เหล่านั้นในสไตล์ชีตแบบเนทีฟข้างคอมโพเนนต์ กฎเหล่านี้สร้างสไตล์พื้นฐานของ Button ขนาดเริ่มต้น และตัวแปร `default` กับ `outline` ขึ้นมาใหม่:
+Button ของ Radix UI เรนเดอร์ `data-slot`, `data-variant` และ `data-size` อยู่แล้ว ให้เลือกแอตทริบิวต์เหล่านี้ในสไตล์ชีตเนทีฟที่วางไว้ข้างคอมโพเนนต์ กฎต่อไปนี้สร้างสไตล์พื้นฐานของ Button ขนาดเริ่มต้น และวาเรียนต์ `default` กับ `outline` ขึ้นใหม่:
 
 ```css name=src/components/ui/button.css
 @layer components {
@@ -252,9 +258,9 @@ Radix UI Button เรนเดอร์ `data-slot`, `data-variant` และ `
 }
 ```
 
-ขนาดและตัวแปรอื่นๆ ทำตามรูปแบบเดียวกัน ตัวแปร outline ตั้งค่าเฉพาะความกว้างและสไตล์ของเส้นขอบ สีของมันมาจากกฎ `*` ใน `defaults` ดังนั้นสีโฟกัสและ `aria-invalid` จึงสามารถแทนที่ได้ วงแหวนโฟกัสใช้ `outline` แทนวงแหวน `box-shadow` ของ Tailwind จึงไม่จำเป็นต้องรวมเข้ากับเงาของตัวแปร
+ขนาดและวาเรียนต์อื่น ๆ ใช้รูปแบบเดียวกัน วาเรียนต์ outline กำหนดเฉพาะความกว้างและสไตล์ของเส้นขอบ ส่วนสีของเส้นขอบมาจากกฎ `*` ใน `defaults` สีของสถานะโฟกัสและ `aria-invalid` จึงแทนที่สีนี้ได้ วงแหวนโฟกัส (focus ring) ใช้ `outline` แทน ring แบบ `box-shadow` ของ Tailwind จึงไม่ต้องรวมเข้ากับเงาของวาเรียนต์
 
-คอมโพเนนต์ไม่ต้องการ `cva` หรือ `cn()` อีกต่อไป มันเรนเดอร์แอตทริบิวต์ของตัวเองและส่งผ่าน `className` ไปพร้อมกับพร็อพอื่นๆ:
+คอมโพเนนต์ไม่ต้องใช้ `cva` หรือ `cn()` อีกต่อไป คอมโพเนนต์เรนเดอร์แอตทริบิวต์ของตัวเอง และส่ง `className` ต่อไปพร้อมกับ props อื่น ๆ:
 
 ```tsx name=src/components/ui/button.tsx
 import * as React from 'react'
@@ -272,7 +278,7 @@ export function Button({ variant = 'default', size = 'default', asChild = false,
 }
 ```
 
-ผู้เรียกปรับแต่ง Button ด้วยคลาส Master CSS ในลำดับใดก็ได้:
+ผู้เรียกใช้ปรับ Button ด้วยคลาสของ Master CSS โดยเรียงลำดับอย่างไรก็ได้:
 
 ```tsx
 <Button variant="outline" className="px-lg r-lg">
@@ -280,19 +286,19 @@ export function Button({ variant = 'default', size = 'default', asChild = false,
 </Button>
 ```
 
-`px-lg` และ `r-lg` ชนะระยะห่างภายในและรัศมีของคอมโพเนนต์ ส่วนเส้นขอบและสีของตัวแปรยังคงอยู่ ผู้เรียกไม่สามารถลบคำสั่งของคอมโพเนนต์โดยการละเว้นคลาสได้ ดังนั้นควรให้คอมโพเนนต์มี variant, size หรือแอตทริบิวต์สำหรับทางเลือกที่ลบหรือรีเซ็ตสไตล์ของมัน
+`px-lg` และ `r-lg` มีผลเหนือระยะห่างภายในและความโค้งมุมของคอมโพเนนต์ ส่วนเส้นขอบและสีของวาเรียนต์ยังคงอยู่ ผู้เรียกใช้ไม่สามารถลบการประกาศของคอมโพเนนต์ด้วยการไม่ใส่คลาส ดังนั้นหากต้องการทางเลือกที่ลบหรือรีเซ็ตสไตล์ ให้เพิ่มวาเรียนต์ ขนาด หรือแอตทริบิวต์ให้คอมโพเนนต์
 
-บางคอมโพเนนต์เรนเดอร์เฉพาะ `data-slot` ตัวอย่างเช่น Base UI Button ไม่ได้เรนเดอร์ variant ของตัวเอง ให้เพิ่มแอตทริบิวต์ที่สไตล์ของคุณต้องการ ซอร์สคอมโพเนนต์เป็นของคุณที่จะแก้ไขได้ คอมโพเนนต์อื่นเรียก `buttonVariants()` เพื่อจัดสไตล์ลิงก์หรือทริกเกอร์ให้เป็นปุ่ม ให้เรนเดอร์ `data-slot="button"` พร้อม `data-variant` และ `data-size` ที่ตรงกันบนองค์ประกอบเหล่านั้นแทน
+บางคอมโพเนนต์เรนเดอร์เฉพาะ `data-slot` ตัวอย่างเช่น Button ของ Base UI ไม่เรนเดอร์วาเรียนต์ของตัวเอง ให้เพิ่มแอตทริบิวต์ที่สไตล์ของคุณต้องการ เพราะซอร์สของคอมโพเนนต์เป็นของคุณและแก้ไขได้ คอมโพเนนต์อื่น ๆ เรียก `buttonVariants()` เพื่อจัดสไตล์ลิงก์หรือทริกเกอร์ให้เป็นปุ่ม ให้เรนเดอร์ `data-slot="button"` พร้อม `data-variant` และ `data-size` ที่ตรงกันบนเอลิเมนต์เหล่านั้นแทน
 
-`cn()` สามารถคงอยู่เป็นการเรียก `clsx` ธรรมดาในจุดที่คอมโพเนนต์ยังคงต่อคลาสตามเงื่อนไข การตรวจเช็กโค้ดและบริการภาษาตรวจสอบคลาสภายใน `cn()` โดยค่าเริ่มต้น
+ในจุดที่คอมโพเนนต์ยังต่อคลาสแบบมีเงื่อนไข `cn()` ยังคงอยู่ได้ในฐานะการเรียก `clsx` ธรรมดา การ lint โค้ดและ language service ตรวจคลาสภายในการเรียก `cn()` โดยค่าเริ่มต้น
 
 ---
 
-## แปลตัวแปรของ shadcn/ui \{#translate-shadcn-ui-variants\}
+## แปลงวาเรียนต์ของ shadcn/ui \{#translate-shadcn-ui-variants\}
 
-ภายในสไตล์ชีตของคอมโพเนนต์ เขียนตัวแปร shadcn/ui เป็นตัวเลือกหรือเงื่อนไขแบบเนทีฟ ในมาร์กอัป ใช้คำต่อท้ายของ Master CSS ที่ตรงกัน คอลัมน์ตัวเลือกแสดง CSS ของคอมโพเนนต์ คอลัมน์คลาสแสดงแนวคิดเดียวกันในมาร์กอัป
+ภายในสไตล์ชีตของคอมโพเนนต์ ให้เขียนวาเรียนต์ของ shadcn/ui เป็นซีเล็กเตอร์หรือเงื่อนไขแบบเนทีฟ ส่วนในมาร์กอัป ให้ใช้ส่วนต่อท้าย (suffix) ของ Master CSS ที่ตรงกัน คอลัมน์ซีเล็กเตอร์แสดง CSS ของคอมโพเนนต์ ส่วนคอลัมน์คลาสแสดงแนวคิดเดียวกันในมาร์กอัป
 
-| รูปแบบ shadcn/ui | CSS ของคอมโพเนนต์ | คลาส Master CSS |
+| รูปแบบของ shadcn/ui | CSS ของคอมโพเนนต์ | คลาสของ Master CSS |
 | --- | --- | --- |
 | `data-[state=open]:bg-accent` | `&[data-state="open"]` | `bg-accent[data-state=open]` |
 | `data-open:bg-accent` (Base UI) | `&[data-open]` | `bg-accent[data-open]` |
@@ -301,13 +307,13 @@ export function Button({ variant = 'default', size = 'default', asChild = false,
 | `[&_svg]:pointer-events-none` | `& svg` | `(pointer-events:none)_svg` |
 | `*:[a]:underline` | `& > a` | `underline>a` |
 | `hover:bg-primary/90` | `@media (hover: hover) { &:hover }` | `bg-primary/.9:hover@media(hover:hover)` |
-| `focus-visible:ring-[3px] ring-ring/50` | `&:focus-visible` with `outline` | `outline(3):focus-visible outline-solid:focus-visible outline-ring/.5:focus-visible` |
+| `focus-visible:ring-[3px] ring-ring/50` | `&:focus-visible` ที่ใช้ `outline` | `outline(3):focus-visible outline-solid:focus-visible outline-ring/.5:focus-visible` |
 | `dark:bg-input/30` | `.dark &` | `bg-input/.3@apply(--manual-dark)` |
 | `group-data-[collapsible=icon]:hidden` | `[data-collapsible="icon"] &` | `hidden@apply(--sidebar-icon)` |
 | `sm:max-w-lg` | `@media (width >= 40rem)` | `(max-width:32rem)@tailwind-sm` |
 | `size-4` | `width: 1rem; height: 1rem` | `w(16) h(16)` |
 
-คำต่อท้าย `@apply(...)` และ `@tailwind-sm` ต้องการคำจำกัดความในไฟล์หลักของ Master CSS:
+ส่วนต่อท้าย `@apply(...)` และ `@tailwind-sm` ต้องมีนิยามในไฟล์ entry ของ Master CSS:
 
 ```css name=src/app.css
 @mixin --manual-dark { &:where(.dark, .dark *) { @contents; } }
@@ -315,13 +321,13 @@ export function Button({ variant = 'default', size = 'default', asChild = false,
 @custom-media --tailwind-sm (width >= 40rem);
 ```
 
-`sm` ของ Tailwind เริ่มที่ 40rem ส่วน `@sm` ในพรีเซ็ตของ Master CSS เริ่มที่ความกว้างต่างกัน รักษาเกณฑ์เดิมไว้ด้วยเงื่อนไขที่มีชื่อ Master CSS ไม่มีตัวแปร `group-*` หรือ `peer-*`: มิกซินตัวเลือกเช่น `--sidebar-icon` ทดสอบแอตทริบิวต์ของบรรพบุรุษโดยตรงโดยไม่ต้องมีคลาส `group`
+`sm` ของ Tailwind เริ่มที่ 40rem ส่วน `@sm` ของพรีเซ็ต Master CSS เริ่มที่ความกว้างอื่น ให้คงค่าเกณฑ์เดิมไว้ด้วยเงื่อนไขที่ตั้งชื่อไว้ Master CSS ไม่มีวาเรียนต์ `group-*` หรือ `peer-*`: มิกซ์อินซีเล็กเตอร์อย่าง `--sidebar-icon` ตรวจแอตทริบิวต์ของเอลิเมนต์บรรพบุรุษโดยตรงโดยไม่ต้องใช้คลาส `group`
 
 ---
 
-## แทนที่แอนิเมชัน tw-animate-css \{#replace-tw-animate-css-animations\}
+## แทนที่แอนิเมชันของ tw-animate-css \{#replace-tw-animate-css-animations\}
 
-ไดอะล็อก ป๊อปโอเวอร์ เมนู และชีตทำแอนิเมชันด้วยคลาส `tw-animate-css` เช่น `data-[state=open]:animate-in` และ `data-[state=closed]:zoom-out-95` แทนที่ด้วยคีย์เฟรมแบบเนทีฟที่เลือกตามแอตทริบิวต์สถานะเดียวกัน:
+ไดอะล็อก ป๊อปโอเวอร์ เมนู และชีตใช้คลาสของ `tw-animate-css` อย่าง `data-[state=open]:animate-in` และ `data-[state=closed]:zoom-out-95` ในการทำแอนิเมชัน ให้แทนที่คลาสเหล่านี้ด้วยคีย์เฟรมเนทีฟที่เลือกด้วยแอตทริบิวต์สถานะเดียวกัน:
 
 ```css name=src/components/ui/dialog.css
 @keyframes dialog-overlay-in { from { opacity: 0; } }
@@ -354,38 +360,38 @@ export function Button({ variant = 'default', size = 'default', asChild = false,
 }
 ```
 
-แอนิเมชันตอนปิดเป็นส่วนหนึ่งของพฤติกรรม Radix UI จะคงองค์ประกอบที่กำลังปิดให้ mount อยู่จนกว่าแอนิเมชันที่ `data-state="closed"` เริ่มไว้จะจบลง และ Base UI ก็รอแอนิเมชันขององค์ประกอบในลักษณะเดียวกัน หากไม่มีแอนิเมชันขาออก องค์ประกอบจะหายไปทันที คอมโพเนนต์ของ Base UI เลือก `[data-open]` และ `[data-closed]` แทน `data-state`
+แอนิเมชันตอนปิดเป็นส่วนหนึ่งของพฤติกรรม Radix UI ยังคงเมานต์เอลิเมนต์ที่กำลังปิดไว้จนกว่าแอนิเมชันที่ `data-state="closed"` สั่งให้เริ่มจะจบ และ Base UI ก็รอแอนิเมชันของเอลิเมนต์ในลักษณะเดียวกัน หากไม่มีแอนิเมชันขาออก เอลิเมนต์จะหายไปทันที คอมโพเนนต์ของ Base UI เลือกด้วย `[data-open]` และ `[data-closed]` แทน `data-state`
 
-ตั้งชื่อคีย์เฟรมให้เฉพาะเจาะจงกับคอมโพเนนต์: Master CSS คงคีย์เฟรมแบบเนทีฟไว้ตามที่เขียนและไม่เปลี่ยนชื่อ
-
----
-
-## ทำให้ผลลัพธ์ของ shadcn CLI ตรวจสอบได้ง่าย \{#keep-the-shadcn-cli-output-reviewable\}
-
-`npx shadcn add` ยังคงใช้งานได้ระหว่างการย้ายระบบ มันเขียนคอมโพเนนต์ใหม่ด้วยไวยากรณ์ Tailwind และอ่าน `components.json` เพื่อหาเส้นทางของสไตล์ชีต Tailwind ชี้ `tailwind.css` ไปที่ `src/shadcn-tailwind.css` เพื่อให้ตัวแปรธีมที่ CLI เพิ่มเข้ามาไปอยู่ที่ไฟล์หลักของ Tailwind จากนั้นย้ายเข้าสู่ไฟล์หลักของ Master CSS เหมือนกับตัวแปรที่มีอยู่
-
-คอมโพเนนต์ใหม่เป็นซอร์สที่ยังไม่ได้แปลง: Tailwind จะบิลด์มันและทำงานร่วมกับคอมโพเนนต์ที่แปลงแล้วได้ การเพิ่มคอมโพเนนต์ที่คุณแปลงไปแล้วซ้ำอีกครั้งจะแทนที่ไฟล์ของคุณด้วยเวอร์ชัน Tailwind เมื่อคุณยอมรับการเขียนทับ ตรวจสอบการเปลี่ยนแปลงนั้นเป็น diff ย้ายความแตกต่างที่ตั้งใจเข้ามา แล้วคงการแปลงของคุณไว้
+ตั้งชื่อคีย์เฟรมให้เฉพาะกับคอมโพเนนต์: Master CSS คงคีย์เฟรมเนทีฟไว้ตามที่เขียนและไม่เปลี่ยนชื่อให้
 
 ---
 
-## ตรวจสอบและลบ Tailwind \{#validate-and-remove-tailwind\}
+## ทำให้เอาต์พุตของ shadcn CLI ตรวจทานได้ \{#keep-the-shadcn-cli-output-reviewable\}
 
-ตรวจสอบคอมโพเนนต์ที่แปลงแล้วแต่ละตัวเทียบกับเวอร์ชันที่คุณเริ่มต้น:
+`npx shadcn add` ยังใช้งานได้ระหว่างการย้ายระบบ คำสั่งนี้เขียนคอมโพเนนต์ใหม่ด้วยไวยากรณ์ของ Tailwind และอ่าน `components.json` เพื่อหาพาธของสไตล์ชีต Tailwind ให้ชี้ `tailwind.css` ไปที่ `src/shadcn-tailwind.css` เพื่อให้ตัวแปรธีมที่ CLI เพิ่มเข้ามาไปอยู่ในไฟล์ entry ของ Tailwind แล้วย้ายตัวแปรเหล่านั้นไปไว้ในไฟล์ entry ของ Master CSS เช่นเดียวกับตัวแปรที่มีอยู่เดิม
 
-- เปรียบเทียบธีมสว่างและมืด แต่ละตัวแปรและขนาด และสถานะ hover, focus-visible, disabled และ `aria-invalid`
-- เปิดและปิดไดอะล็อก เมนู และป๊อปโอเวอร์ด้วยแป้นพิมพ์และเมาส์ ยืนยันว่าโฟกัสย้ายและกลับมาได้ และแอนิเมชันขาออกทำงานจนจบ
-- ส่งการปรับแต่ง `className` จากผู้เรียกและยืนยันว่าคำสั่งอื่นๆ ของคอมโพเนนต์ยังคงอยู่
-- ตรวจสอบค่าที่คำนวณแล้วในเครื่องมือนักพัฒนาของเบราว์เซอร์สำหรับองค์ประกอบที่ใช้ชื่อคลาสที่ทั้งสองระบบสร้างขึ้น
-
-หลังจากแปลงคอมโพเนนต์สุดท้ายเสร็จแล้ว ให้ลบการนำเข้า Tailwind ออกจากรากของแอป จากนั้นลบ `src/shadcn-tailwind.css`, รายการ `@source not` และแพ็กเกจ Tailwind ลบ `tw-animate-css`, `tailwind-merge` และ `class-variance-authority` เมื่อไม่มีคอมโพเนนต์ใดนำเข้าแล้ว ลบกฎการสืบทอดของ `body` จากขั้นตอนการทำงานร่วมกันแล้วตรวจสอบหน้าเว็บอีกครั้ง เนื่องจาก Preflight ไม่ได้ให้การรีเซ็ตอีกต่อไป ทำตาม[ลบ Tailwind](/guide/migration/tailwindcss#remove-tailwind)สำหรับขั้นตอนที่เหลือ
+คอมโพเนนต์ใหม่คือซอร์สที่ยังไม่ได้แปลง: Tailwind เป็นผู้บิลด์ และคอมโพเนนต์นั้นทำงานต่อไปได้ควบคู่กับคอมโพเนนต์ที่แปลงแล้ว หากเพิ่มคอมโพเนนต์ที่แปลงไปแล้วซ้ำอีกครั้งและยอมรับการเขียนทับ ไฟล์ของคุณจะถูกแทนที่ด้วยเวอร์ชัน Tailwind ให้ตรวจทานการเปลี่ยนแปลงนั้นในรูปแบบ diff นำส่วนต่างที่ตั้งใจไว้มาปรับใช้ และคงงานแปลงของคุณไว้
 
 ---
 
-## เอกสารอ้างอิงที่เป็นประโยชน์ \{#useful-references\}
+## ตรวจสอบและนำ Tailwind ออก \{#validate-and-remove-tailwind\}
 
-- [การย้ายจาก Tailwind CSS](/guide/migration/tailwindcss) สำหรับยูทิลิตี ตัวแปร และค่าธีม
-- [เลเยอร์ของ Cascade](/guide/cascade-layers) สำหรับลำดับเลเยอร์ที่จัดการการเขียนทับคอมโพเนนต์
-- [โทเค็นธีม](/guide/theme) สำหรับ `@theme` และตัวปรับแต่ง `inline`
-- [การใช้สไตล์ซ้ำ](/guide/reusing-styles) สำหรับการเลือกระหว่างคลาสคอมโพเนนต์ ยูทิลิตี และมิกซิน
-- [การตรวจเช็กโค้ด](/guide/code-linting) สำหรับการตรวจสอบคลาสในการเรียก `cn()`, `clsx()` และ `cva()`
-- [การกำหนดธีม](https://ui.shadcn.com/docs/theming) และ [`components.json`](https://ui.shadcn.com/docs/components-json) ของ shadcn/ui สำหรับตัวแปรและการกำหนดค่า CLI ที่คู่มือนี้รักษาไว้
+ตรวจคอมโพเนนต์ที่แปลงแล้วแต่ละตัวเทียบกับเวอร์ชันตั้งต้น:
+
+- เปรียบเทียบธีมสว่างและธีมมืด ทุกวาเรียนต์และขนาด รวมถึงสถานะ hover, focus-visible, disabled และ `aria-invalid`
+- เปิดและปิดไดอะล็อก เมนู และป๊อปโอเวอร์ด้วยคีย์บอร์ดและอุปกรณ์ชี้ตำแหน่ง ยืนยันว่าโฟกัสย้ายไปและย้ายกลับ และแอนิเมชันขาออกเล่นจนจบ
+- ส่งการปรับแต่งผ่าน `className` จากผู้เรียกใช้ และยืนยันว่าการประกาศอื่นของคอมโพเนนต์ยังคงอยู่
+- สำหรับเอลิเมนต์ที่ใช้ชื่อคลาสที่ทั้งสองระบบสร้างกฎ ให้ตรวจค่าที่คำนวณได้ใน DevTools ของเบราว์เซอร์
+
+หลังแปลงคอมโพเนนต์สุดท้ายแล้ว ให้ลบการนำเข้า Tailwind ออกจาก root ของแอป แล้วจึงลบ `src/shadcn-tailwind.css`, รายการ `@source not` และแพ็กเกจของ Tailwind ลบ `tw-animate-css`, `tailwind-merge` และ `class-variance-authority` เมื่อไม่มีคอมโพเนนต์ใดนำเข้าแพ็กเกจเหล่านี้แล้ว ลบกฎการสืบทอดของ `body` จากขั้นตอนการใช้งานร่วมกัน และตรวจหน้าต่าง ๆ อีกครั้ง เพราะ Preflight ไม่ได้รีเซ็ตสไตล์ให้หน้าเหล่านั้นแล้ว ทำขั้นตอนที่เหลือตาม [นำ Tailwind ออก](/guide/migration/tailwindcss#remove-tailwind)
+
+---
+
+## แหล่งอ้างอิงที่เป็นประโยชน์ \{#useful-references\}
+
+- [การย้ายระบบจาก Tailwind CSS](/guide/migration/tailwindcss) สำหรับยูทิลิตี วาเรียนต์ และค่าธีม
+- [คาสเคดเลเยอร์](/guide/cascade-layers) สำหรับลำดับเลเยอร์ที่ตัดสินการเขียนทับคอมโพเนนต์
+- [โทเค็นธีม](/guide/theme) สำหรับ `@theme` และตัวปรับ `inline`
+- [การใช้สไตล์ซ้ำ](/guide/reusing-styles) สำหรับการเลือกระหว่างคลาสคอมโพเนนต์ ยูทิลิตี และมิกซ์อิน
+- [การ lint โค้ด](/guide/code-linting) สำหรับการตรวจคลาสในการเรียก `cn()`, `clsx()` และ `cva()`
+- [การกำหนดธีม](https://ui.shadcn.com/docs/theming) และ [`components.json`](https://ui.shadcn.com/docs/components-json) ของ shadcn/ui สำหรับตัวแปรและการตั้งค่า CLI ที่คู่มือนี้คงไว้

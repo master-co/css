@@ -1,22 +1,67 @@
+---
+{
+  "title": "โทเค็นธีม",
+  "description": "นิยามค่าการออกแบบที่ใช้ร่วมกัน ดูว่าการแก้ไขโทเค็นส่งผลต่อจุดที่ใช้อย่างไร และเลือกใช้การเขียนทับเฉพาะที่ การส่งแบบ static และการแทนค่าแบบ inline",
+  "category": "การเขียนสไตล์",
+  "figures": {
+    "ThemeIllustration": {
+      "title": "ค่าเดียวที่ใช้ร่วมกันเปลี่ยนระยะห่างภายในและระยะห่างระหว่างรายการไปพร้อมกัน",
+      "alt": "ก่อนและหลังเปลี่ยน --spacing-card จาก 1.5rem เป็น 2rem: ระยะห่างภายในของ p-card เพิ่มจาก 24 เป็น 32 พิกเซล และระยะห่าง gap-card ระหว่างรายการสองรายการก็เพิ่มขึ้นเท่ากัน",
+      "caption": "มาร์กอัปในทั้งสองคอลัมน์เหมือนกัน ค่าที่วัดได้ถือว่าขนาดฟอนต์ราก เป็น 16px และบริเวณที่ไฮไลต์แสดงระยะห่างภายในและระยะห่างระหว่างรายการตามขนาดสัมพัทธ์จริง",
+      "description": [
+        {
+          "title": "ก่อนเปลี่ยน",
+          "text": "เมื่อขนาดฟอนต์ราก เป็น 16px --spacing-card: 1.5rem ให้ระยะห่างภายใน 24px ผ่าน p-card และระยะห่างระหว่างรายการ 24px ผ่าน gap-card"
+        },
+        {
+          "title": "หลังเปลี่ยน",
+          "text": "การเปลี่ยนโทเค็นเป็น 2rem ทำให้ระยะทั้งสองเพิ่มเป็น 32px โดยไม่ต้องแก้ไขคลาส"
+        },
+        {
+          "title": "เลือกการผูกค่า",
+          "text": "ใช้โทเค็นเดียวเฉพาะเมื่อระยะเหล่านี้ควรเปลี่ยนไปพร้อมกัน การตัดสินใจด้านการออกแบบที่แยกกันต้องใช้โทเค็นแยกกัน แม้ค่าปัจจุบันจะตรงกัน"
+        }
+      ]
+    },
+    "GuideStudy:inherited-alias": {
+      "title": "ชื่อแทนที่สืบทอดมาคงค่าที่คำนวณแล้วไว้",
+      "alt": "root หาค่าชื่อแทน action ได้เป็นสีน้ำเงิน เอลิเมนต์ลูกเปลี่ยน brand เป็นสีพลัม: ชื่อแทนที่สืบทอดมายังคงเป็นสีน้ำเงินจนกว่าจะประกาศซ้ำในเอลิเมนต์ลูกนั้น",
+      "caption": "เครื่องหมายสีน้ำเงินและสีม่วงระบุเส้นทางของค่าทั้งสอง แผนภาพนี้แสดงขอบเขต (scope) ไม่ใช่ตัวสลับธีมเพิ่มเติม"
+    },
+    "GuideStudy:delivery-substitution": {
+      "title": "เลือกการคงไว้และการแทนค่าแยกจากกัน",
+      "alt": "แกนสองแกนที่ตั้งฉากกันแยกการคงโทเค็นไว้แม้ไม่มีจุดที่ใช้ ออกจากการแทนค่าของโทเค็นลงในการประกาศที่สร้างขึ้น",
+      "caption": "static ควบคุมการคงไว้ ส่วน inline ควบคุมการแทนค่า การใช้อย่างหนึ่งไม่ได้หมายความว่าใช้อีกอย่างหนึ่งด้วย"
+    }
+  },
+  "demos": {
+    "FoundationDialog": {
+      "title": "การเคลื่อนไหวเกิดขึ้นตามการกระทำจริง",
+      "caption": "ไดอะล็อกปรากฏเข้ามาครั้งเดียวเมื่อเปิด การกด Escape หรือ Close details คืนโฟกัสไปยังตัวที่เปิดไดอะล็อก เมื่อขอลดการเคลื่อนไหว ไดอะล็อกจะเปิดขึ้นทันที และขอบเขตแบบโมดัลของไดอะล็อกอยู่ภายในพรีวิวนี้"
+    }
+  }
+}
+---
+
 import GuideStudy from '~/site/content/guide/components/GuideStudy.astro'
 import ThemeIllustration from './components/ThemeIllustration.astro'
 import DemoConfiguredExample from '@master/internal-site/demo/DemoConfiguredExample.astro'
 import DemoDialogEntrance from './components/DemoDialogEntrance.astro'
 
 ## ภาพรวม [sr-only] \{#overview\}
-กำหนดโทเค็นเมื่อมีหลายองค์ประกอบที่ควรเปลี่ยนแปลงพร้อมกัน เช่น ระยะขอบการ์ด สีของปุ่มหลัก หรือความกว้างของคอลัมน์อ่านเนื้อหา ใส่ไว้ใน `@theme` ต่อจาก `@import '@master/css'` ในสไตล์ชีตของแอป แล้วใช้คลาสที่ตรงกันในมาร์กอัป
+นิยามโทเค็นเมื่อหลายเอลิเมนต์ควรเปลี่ยนไปพร้อมกัน เช่น ระยะห่างของการ์ด สีสำหรับแอ็กชัน หรือความกว้างของคอลัมน์สำหรับอ่าน วางโทเค็นไว้ใน `@theme` ต่อจาก `@import '@master/css'` ที่มีอยู่ในสไตล์ชีตของแอป แล้วใช้คลาสที่ตรงกันในมาร์กอัป
 
-<DemoConfiguredExample name="theme-first-card" title="Three shared values, one card" source={`@theme {
+<DemoConfiguredExample name="theme-first-card" title="ค่าที่ใช้ร่วมกันสามค่าบนการ์ดใบเดียว" source={`@theme {
   --color-brand: #4f46e5;
   --spacing-card: 1.5rem;
   --radius-card: 0.5rem;
-}`} html={'<article class="max-w-sm mx-auto p-card r-card bg-surface-raised fg-text-body shadow-sm"><p class="flex items-center gap-xs m(0) text-xs fg-text-muted"><span aria-hidden="true" class="h(8) w(8) pill bg-brand"></span>Brand color</p><h2 class="mt-sm mb-xs text-lg font-regular">Field notes</h2><p class="m(0) text-sm fg-text-muted">Keep the details that matter.</p></article>'} caption="p-card และ r-card กำหนดระยะขอบและมุมโค้งที่ใช้ร่วมกัน จุดสีเล็กๆ ใช้ bg-brand เพื่อแสดงโทเค็นสีโดยไม่เปลี่ยนพื้นผิวสีกลางของการ์ด" />
+}`} html={'<article class="max-w-sm mx-auto p-card r-card bg-surface-raised fg-text-body shadow-sm"><p class="flex items-center gap-xs m(0) text-xs fg-text-muted"><span aria-hidden="true" class="h(8) w(8) pill bg-brand"></span>Brand color</p><h2 class="mt-sm mb-xs text-lg font-regular">Field notes</h2><p class="m(0) text-sm fg-text-muted">Keep the details that matter.</p></article>'} caption="p-card และ r-card กำหนดระยะห่างภายในและความโค้งมุมที่ใช้ร่วมกัน มาร์กเกอร์เล็ก ๆ ใช้ bg-brand เพื่อให้เห็นโทเค็นสีโดยไม่เปลี่ยนพื้นผิวสีกลางของการ์ด" />
 
-`p-card` จะสร้าง `padding: var(--spacing-card)` โดยเบราว์เซอร์จะอ่านค่าคัสตอมพร็อพเพอร์ตี้นั้นบนการ์ด เปลี่ยนค่าโทเค็นเมื่อทุกจุดที่ใช้งานควรเปลี่ยนพร้อมกัน และใช้ค่าเฉพาะจุดเมื่อการเปลี่ยนแปลงนั้นเป็นขององค์ประกอบเดียว
+`p-card` สร้าง `padding: var(--spacing-card)` และเบราว์เซอร์หาค่าคัสตอมพร็อพเพอร์ตีนี้บนการ์ด เปลี่ยนโทเค็นเมื่อทุกจุดที่ใช้ควรเปลี่ยนไปพร้อมกัน และใช้ค่าเฉพาะที่เมื่อการเปลี่ยนแปลงนั้นเป็นของเอลิเมนต์เดียว
 
-## เปลี่ยนค่าเดียวให้มีผลกับทุกจุดที่ใช้งาน \{#change-one-value-across-its-consumers\}
+## เปลี่ยนค่าเดียวให้มีผลกับทุกจุดที่ใช้ \{#change-one-value-across-its-consumers\}
 
-`--spacing-card` สามารถใช้ได้ทั้งเป็นระยะขอบของการ์ดและระยะห่างของรายการ เมื่อเปลี่ยนค่าจาก `1.5rem` เป็น `2rem` ทั้งสองจุดจะเปลี่ยนตามโดยไม่ต้องแก้ไขมาร์กอัป:
+`--spacing-card` ใช้เป็นได้ทั้งระยะห่างภายในของการ์ดและระยะห่างระหว่างรายการของลิสต์ เมื่อเปลี่ยนค่าจาก `1.5rem` เป็น `2rem` ทั้งสองจุดจะเปลี่ยนตามโดยไม่ต้องแก้ไขมาร์กอัป:
 
 ```html
 <article class="p-card">Field notes</article>
@@ -28,13 +73,13 @@ import DemoDialogEntrance from './components/DemoDialogEntrance.astro'
 
 <ThemeIllustration />
 
-การผูกค่าร่วมกันนี้เป็นการตัดสินใจด้านการออกแบบ หากการ์ดควรกว้างขึ้นในขณะที่ระยะห่างของรายการยังเท่าเดิม ให้แยกโทเค็นสำหรับแต่ละจุด การใช้ตัวเลขเดียวกันในวันนี้ไม่ได้หมายความว่าสองส่วนของอินเทอร์เฟซจะต้องเปลี่ยนพร้อมกันเสมอไป
+การผูกค่าไว้ด้วยกันแบบนี้เป็นการตัดสินใจด้านการออกแบบ หากการ์ดควรโปร่งขึ้นแต่ระยะห่างของลิสต์ยังคงเดิม ให้แยกโทเค็นสำหรับการตัดสินใจทั้งสอง การใช้ตัวเลขเดียวกันในตอนนี้ไม่ได้หมายความว่าอินเทอร์เฟซทั้งสองส่วนควรเปลี่ยนไปพร้อมกันเสมอ
 
 ---
 
 ## ตั้งชื่อโทเค็นตามเนมสเปซ \{#define-tokens\}
 
-คำนำหน้าของโทเค็นจะเป็นตัวเลือกเนมสเปซ และแต่ละตระกูลคลาสจะอ่านค่าจากเนมสเปซที่รองรับ `--spacing-card` ใช้กับ `p-card`, `m-card` และ `gap-card`; `--radius-card` ใช้กับ `r-card`; `--container-panel` ใช้กับ `max-w-panel` คีย์เดียวกันอาจหมายถึงคนละค่าในคนละตระกูล เช่น `p-lg` อ่านค่าจาก spacing ส่วน `r-lg` อ่านค่าจาก radius
+คำนำหน้าของโทเค็นเป็นตัวกำหนดเนมสเปซ และตระกูลคลาสแต่ละตระกูลอ่านเนมสเปซที่ตนเข้าใจ `--spacing-card` ใช้กับ `p-card`, `m-card` และ `gap-card` ส่วน `--radius-card` ใช้กับ `r-card` และ `--container-panel` ใช้กับ `max-w-panel` คีย์เดียวกันอาจหมายถึงค่าต่างกันในตระกูลคลาสต่างกัน: `p-lg` อ่านค่าระยะห่าง และ `r-lg` อ่านค่าความโค้งมุม
 
 ```css name=index.css
 @theme {
@@ -44,15 +89,15 @@ import DemoDialogEntrance from './components/DemoDialogEntrance.astro'
 }
 ```
 
-เฉพาะการประกาศใน `@theme` เท่านั้นที่ลงทะเบียนโทเค็นคลาส คัสตอมพร็อพเพอร์ตี้ทั่วไปที่อื่นจะไม่ลงทะเบียน ควรตั้งชื่อโทเค็นตามการตัดสินใจที่ใช้ร่วมกัน เช่น `brand` หรือ `card` ไม่ใช่ตามคอมโพเนนต์แรกที่นำไปใช้ หากต้องการเปลี่ยนค่าของพรีเซ็ตทั้งโปรเจกต์ ให้ประกาศคีย์เดิมซ้ำ เช่น `--spacing-lg` ดู [ดัชนีตระกูลคลาส](/reference/tokens/families) เพื่อตรวจสอบว่าแต่ละคลาสอ่านจากเนมสเปซใด และ [ตัวแปรและโหมด](/reference/rules/modes#namespace-resolution) สำหรับลำดับการแก้ไขค่า
+การประกาศใน `@theme` เท่านั้นที่ลงทะเบียนโทเค็นให้คลาส คัสตอมพร็อพเพอร์ตีเนทีฟที่ประกาศไว้ที่อื่นไม่ได้ลงทะเบียน ตั้งชื่อโทเค็นตามการตัดสินใจที่ใช้ร่วมกัน เช่น `brand` หรือ `card` ไม่ใช่ตามคอมโพเนนต์แรกที่ใช้โทเค็นนั้น นิยามคีย์ของพรีเซ็ตซ้ำ เช่น `--spacing-lg` เพื่อเปลี่ยนค่าของคีย์นั้นทั้งโปรเจกต์ ดู [ดัชนีตระกูลโทเค็น](/reference/tokens/families) ว่าแต่ละคลาสอ่านเนมสเปซใด และ [ตัวแปรและโหมด](/reference/rules/modes#namespace-resolution) สำหรับการหาค่า
 
 ---
 
-## การตั้งชื่อแทนและการเขียนทับโทเค็น \{#alias-and-override-tokens\}
+## ชื่อแทนและการเขียนทับโทเค็น \{#alias-and-override-tokens\}
 
-ใช้ `var()` เมื่อโทเค็นหนึ่งควรอ้างอิงตามอีกโทเค็นหนึ่ง [การอ้างอิงชื่อแทนจะถูกแก้ไขก่อนการสืบทอด](https://www.w3.org/TR/css-variables-1/#cycles): หาก `--color-text-action` ถูกประกาศที่ root การเขียนทับ `--color-brand` ในองค์ประกอบลูกจะไม่ผูกชื่อแทนที่สืบทอดมาใหม่ ให้ประกาศชื่อแทนซ้ำในสโคปนั้น
+ใช้ `var()` เมื่อโทเค็นหนึ่งควรเปลี่ยนตามอีกโทเค็นหนึ่ง [การหาค่าชื่อแทนเกิดขึ้นก่อนการสืบทอด](https://www.w3.org/TR/css-variables-1/#cycles): ถ้าประกาศ `--color-text-action` ไว้ที่ root การเขียนทับ `--color-brand` ในเอลิเมนต์ลูกหลานจะไม่ผูกชื่อแทนที่สืบทอดมาใหม่ ให้ประกาศชื่อแทนซ้ำในขอบเขตนั้น
 
-<DemoConfiguredExample name="theme-local-alias" title="A local brand and an inherited alias" source={`@theme {
+<DemoConfiguredExample name="theme-local-alias" title="แบรนด์เฉพาะที่กับชื่อแทนที่สืบทอดมา" source={`@theme {
   --color-brand: light-dark(#1d4ed8, #93c5fd);
   --color-text-action: var(--color-brand);
 }
@@ -64,32 +109,32 @@ import DemoDialogEntrance from './components/DemoDialogEntrance.astro'
   [data-rebind-action] {
     --color-text-action: var(--color-brand);
   }
-}`} html={'<section data-brand="plum" class="p-lg r-lg bg-surface-raised"><h2 class="m(0) text-lg font-regular fg-brand">Plum brand scope</h2><p class="mt-md mb(0) text-sm font-regular fg-text-action">Inherited action: blue</p><p data-rebind-action class="mt-sm mb(0) text-sm font-regular fg-text-action">Rebound action: plum</p></section>'} caption="ป้าย action ทั้งสองใช้ fg-text-action อันแรกสืบทอดชื่อแทนที่คำนวณไว้ที่ root ส่วนอันที่สองประกาศซ้ำในจุดที่ --color-brand เป็นสี plum" />
+}`} html={'<section data-brand="plum" class="p-lg r-lg bg-surface-raised"><h2 class="m(0) text-lg font-regular fg-brand">Plum brand scope</h2><p class="mt-md mb(0) text-sm font-regular fg-text-action">Inherited action: blue</p><p data-rebind-action class="mt-sm mb(0) text-sm font-regular fg-text-action">Rebound action: plum</p></section>'} caption="ป้ายข้อความแอ็กชันทั้งสองใช้ fg-text-action ป้ายแรกสืบทอดชื่อแทนที่คำนวณไว้ที่ root ส่วนป้ายที่สองประกาศชื่อแทนซ้ำในจุดที่ --color-brand เป็นสีพลัม" />
 
 <GuideStudy id="inherited-alias" />
 
-สำหรับสีที่ปรับตามโหมดสว่างและมืด ให้กำหนดค่าด้วย `light-dark()` และตั้งชื่อให้เป็นกลางต่อโหมด เช่น `--color-surface-card` ดู [Color](/guide/colors#native-color-scheme-and-manual-themes) สำหรับการเปิดใช้งานโหมด
+สำหรับสีที่เปลี่ยนตามโหมดสว่างและโหมดมืด ให้กำหนดค่าโทเค็นด้วย `light-dark()` และตั้งชื่อที่ไม่ผูกกับโหมด เช่น `--color-surface-card` ดูวิธีเปิดใช้โหมดได้ที่ [สี](/guide/colors#native-color-scheme-and-manual-themes)
 
 ---
 
 <a id="use-inline-and-static-tokens" />
 
-## เลือกการส่งออกโทเค็นและการแทนที่ค่า \{#choose-token-delivery-and-value-substitution\}
-ตัวปรับแต่งทั้งสองแบบตอบโจทย์ต่างกัน:
+## เลือกวิธีส่งโทเค็นและการแทนค่า \{#choose-token-delivery-and-value-substitution\}
+ตัวปรับ (modifier) ทั้งสองตัวตอบคำถามต่างกัน:
 
-| ความต้องการ | เลือกใช้ | ผลลัพธ์ |
+| ความต้องการ | เลือก | ผลลัพธ์ |
 | --- | --- | --- |
-| ส่งออกค่าเมื่อโปรเจกต์มีการใช้งาน | `@theme` ปกติ | สร้างการประกาศตามการใช้งาน; คลาสยังคงอ้างอิงโทเค็น |
-| เก็บค่าไว้แม้ไม่มีผู้ใช้งานที่ตรวจพบ | `@theme static` | การประกาศโทเค็นยังคงอยู่ เช่น สำหรับการเชื่อมต่อภายนอก |
-| แก้ไขตัวแปรที่อ้างอิงบนแต่ละองค์ประกอบ | `@theme inline` | การประกาศที่สร้างขึ้นจะแทนที่ค่าโทเค็นลงไปโดยตรงหนึ่งครั้ง |
+| ส่งค่าออกเมื่อโปรเจกต์ใช้ค่านั้น | `@theme` ทั่วไป | สร้างการประกาศตามที่ใช้จริง และคลาสยังคงอ้างอิงโทเค็น |
+| คงค่าไว้แม้ไม่พบจุดที่ใช้ | `@theme static` | การประกาศโทเค็นยังพร้อมใช้ เช่น สำหรับอินทิเกรชันภายนอก |
+| หาค่าตัวแปรที่อ้างอิงบนแต่ละเอลิเมนต์ที่กำหนดสไตล์ | `@theme inline` | การประกาศที่สร้างขึ้นแทนค่าโทเค็นลงไปครั้งเดียว |
 
-ใช้ `static` สำหรับค่าที่ถูกอ่านโดยระบบภายนอกซึ่งการสแกนแบบสแตติกมองไม่เห็น:
+ใช้ `static` กับค่าที่อินทิเกรชันอ่าน แต่การค้นหาแบบสแตติกมองไม่เห็น:
 
 ```css
 @theme static { --color-integration-brand: #4f46e5; }
 ```
 
-ใช้ `inline` เพื่อเชื่อมตัวแปรเนทีฟที่ควรแก้ไขค่าบนองค์ประกอบที่ใช้คลาสนั้น:
+ใช้ `inline` เพื่อเชื่อมกับตัวแปรเนทีฟที่ควรหาค่าบนเอลิเมนต์ที่ใช้คลาสนั้น:
 
 ```css
 @theme inline { --color-brand: var(--app-brand); }
@@ -103,19 +148,19 @@ import DemoDialogEntrance from './components/DemoDialogEntrance.astro'
 </section>
 ```
 
-ในตัวอย่างนี้ `bg-brand` จะสร้าง `background-color: var(--app-brand)` ดังนั้นองค์ประกอบด้านในจึงอ่านค่า ocean ที่สืบทอดมาจาก section ของมัน การแทนที่นี้เพียงนำการอ้างอิง `--color-brand` ขั้นกลางออก ไม่ได้คัดลอกค่าสีคงที่ลงในทุกองค์ประกอบ
+ในที่นี้ `bg-brand` สร้าง `background-color: var(--app-brand)` เอลิเมนต์ด้านในจึงอ่านค่า ocean ที่สืบทอดมาจาก section ที่ครอบอยู่ การแทนค่านี้ตัดการอ้างอิง `--color-brand` ที่อยู่ตรงกลางออก แต่ไม่ได้คัดลอกสีตายตัวลงในทุกเอลิเมนต์
 
-รวมตัวปรับแต่งเป็น `@theme static inline` เมื่อต้องการทั้งสองพฤติกรรม การแทนที่แบบ inline มีผลกับคลาสและ `@apply` ส่วน CSS เนทีฟที่เขียนด้วยมือจะยังคงการอ้างอิงเดิมไว้ ดู [สัญญาของ theme](/reference/directives/theme#theme-static)
+รวมตัวปรับทั้งสองเป็น `@theme static inline` เมื่อต้องการทั้งสองพฤติกรรม การแทนค่าแบบ inline มีผลกับคลาสและ `@apply` ส่วน CSS เนทีฟที่เขียนเองยังคงการอ้างอิงตามที่เขียนไว้ ดู [ข้อตกลงของธีม](/reference/directives/theme#theme-static)
 
 ---
 
 <GuideStudy id="delivery-substitution" />
 
-## กำหนดโทเค็นการเคลื่อนไหว \{#define-motion-tokens\}
+## นิยามโทเค็นการเคลื่อนไหว \{#define-motion-tokens\}
 
 <a id="animation-tokens-and-definitions"></a>
 
-โทเค็น `--animate-*` เป็นค่า `animation` แบบย่อครบชุด จึงสามารถรวมชื่อ keyframe เข้ากับโทเค็นระยะเวลาและ easing ได้ เขียน keyframe เป็น CSS เนทีฟไว้ข้างๆ กัน:
+โทเค็น `--animate-*` เป็นชอร์ตแฮนด์ `animation` แบบครบชุด จึงรวมชื่อคีย์เฟรมเข้ากับโทเค็นระยะเวลาและ easing ได้ เขียนคีย์เฟรมเป็น CSS เนทีฟไว้ข้างกัน:
 
 <DemoDialogEntrance />
 
@@ -136,4 +181,4 @@ import DemoDialogEntrance from './components/DemoDialogEntrance.astro'
 <dialog class="animate-dialog-in@motion-safe">…</dialog>
 ```
 
-โทเค็นนี้ไม่ได้ระบุจำนวนรอบ ดังนั้นแอนิเมชันตอนเปิดจึงเล่นเพียงครั้งเดียว ต่างจากโทเค็น `animate-*` ของพรีเซ็ตที่จะเล่นซ้ำ `@motion-safe` ช่วยให้ dialog นิ่งเมื่อผู้ใช้ร้องขอการลดการเคลื่อนไหว โดยค่าเริ่มต้น keyframe จะยังคงอยู่ในสไตล์ชีตของมัน และเมื่อใช้ `@prune native` โทเค็นแอนิเมชันที่ถูกอ้างอิงจะเก็บ keyframe ของตัวเองไว้ เพิ่ม `@safelist keyframes "dialog-in";` สำหรับชื่อที่เรียกใช้ผ่าน JavaScript เท่านั้น ดู [Motion](/reference/tokens/motion) และ [สัญญาของ keyframe](/reference/directives/pruning#native-keyframes)
+โทเค็นนี้ไม่ได้ระบุจำนวนรอบ แอนิเมชันตอนเปิดจึงเล่นครั้งเดียว ส่วนโทเค็น `animate-*` ของพรีเซ็ตเล่นซ้ำ `@motion-safe` ทำให้ไดอะล็อกอยู่นิ่งเมื่อผู้ใช้ขอลดการเคลื่อนไหว โดยค่าเริ่มต้น คีย์เฟรมจะคงอยู่ในสไตล์ชีตของตน และเมื่อใช้ `@prune native` โทเค็นแอนิเมชันที่มีการอ้างอิงจะคงคีย์เฟรมของตนไว้ เพิ่ม `@safelist keyframes "dialog-in";` สำหรับชื่อที่ใช้ผ่าน JavaScript เท่านั้น ดู [การเคลื่อนไหว](/reference/tokens/motion) และ [ข้อตกลงของคีย์เฟรม](/reference/directives/pruning#native-keyframes)

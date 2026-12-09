@@ -1,0 +1,57 @@
+# Reference prose: tokens/container
+
+## title \{#copy-title\}
+
+ขนาดคอนเทนเนอร์
+
+## summary \{#copy-summary\}
+
+ความยาวพรีเซ็ตสำหรับความกว้าง ความสูง ขนาดต่ำสุด และขนาดสูงสุด
+
+## note \{#copy-note\}
+
+โทเค็นคอนเทนเนอร์กำหนดความยาว ไม่ได้นิยามคิวรีของวิวพอร์ตหรือคอนเทนเนอร์คิวรี ขนาดเต็มและขนาดตามเนื้อหา (intrinsic) เช่น `w-full`, `max-w-fit` และ `basis-min` เป็นยูทิลิตีแบบคงที่ที่ไม่ขึ้นกับโทเค็นเหล่านี้
+
+## valuesLead \{#copy-valuesLead\}
+
+แต่ละค่าเป็นความยาวที่พร็อพเพอร์ตีด้านขนาดนำไปใช้ ค่าพิกเซลที่เทียบไว้คำนวณโดยถือว่าขนาดฟอนต์ของเอลิเมนต์รากเป็น 16px ค่าเหล่านี้ไม่ใช่เบรกพอยต์ของวิวพอร์ตหรือนิยามของคอนเทนเนอร์คิวรี
+
+## explanation-title \{#copy-explanation-title\}
+
+ค่าสูงสุดคือขีดจำกัดบน
+
+## explanation-paragraphs-0 \{#copy-explanation-paragraphs-0\}
+
+`max-w-3xs` กำหนด `max-width: var(--container-3xs)` ซึ่งมีค่าพรีเซ็ตเป็น `16rem` บล็อกทั่วไปที่มีความกว้างแบบ auto อาจแคบกว่านี้ได้เมื่อ containing block มีพื้นที่น้อยกว่า
+
+## explanation-paragraphs-1 \{#copy-explanation-paragraphs-1\}
+
+ส่วน `w-3xs` กำหนดความกว้างแทน ทั้งสองคลาสไม่ได้เพิ่มการจัดกึ่งกลาง ระยะห่างภายใน หรือ containment สำหรับคิวรี การเปลี่ยน `--container-md` ไม่ได้เปลี่ยนนิยามของ `@container(--md)` หรือค่าเกณฑ์ที่ระบุไว้ในคิวรีโดยตรง เมื่อต้องการสร้างคอนเทนเนอร์สำหรับคิวรี ให้ใช้ `container-type` และ `container-name` แบบเนทีฟ
+
+## explanation-paragraphs-2 \{#copy-explanation-paragraphs-2\}
+
+เลย์เอาต์แบบเนทีฟยังมีผลอยู่: ขนาดต่ำสุด การกำหนด box sizing รวมทั้ง Flexbox และ Grid ล้วนส่งผลต่อขนาดที่ใช้จริงได้ ค่าสูงสุดไม่ได้เปลี่ยนกฎการตัดบรรทัดหรือการล้นของเนื้อหา (overflow) สำหรับตัวครอบหน้าเพจและการตัดสินใจด้านเลย์เอาต์แบบเรสปอนซีฟ ให้อ่านต่อในคู่มือเลย์เอาต์
+
+## explanation-links-0-label \{#copy-explanation-links-0-label\}
+
+เงื่อนไขคิวรีที่ตั้งชื่อไว้
+
+## explanation-links-1-label \{#copy-explanation-links-1-label\}
+
+ไวยากรณ์ของคอนเทนเนอร์คิวรี
+
+## explanation-links-2-label \{#copy-explanation-links-2-label\}
+
+กฎการกำหนดขนาดแบบเนทีฟ
+
+## usage-lead \{#copy-usage-lead\}
+
+จำกัดความกว้างสูงสุดของกล่องโต้ตอบและความยาวบรรทัดของข้อความภายใน
+
+## customize-lead \{#copy-customize-lead\}
+
+เปลี่ยนค่าพรีเซ็ตหรือเพิ่มขนาดใหม่: `--container-prose` จะสร้าง `max-w-prose`, `w-prose` และคลาสขนาดอื่น ๆ
+
+## guide-label \{#copy-guide-label\}
+
+เลย์เอาต์

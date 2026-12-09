@@ -1,0 +1,25 @@
+# Reference prose: illustrations/contents-default-vs-empty
+
+## title \{#copy-title\}
+
+บล็อก contents ที่ละไว้ต่างจากบล็อกว่าง
+
+## alt \{#copy-alt\}
+
+การเรียกมิกซ์อินเดียวกันสามครั้งแสดงการประกาศ grid ที่เป็นค่าเริ่มต้น การไม่มีการประกาศใดเมื่อส่งบล็อกว่างอย่างชัดเจน และเนื้อหา flex ที่ส่งมาแทนที่ค่าเริ่มต้น
+
+## caption \{#copy-caption\}
+
+มิกซ์อินนี้มี @contents \{ display: grid; \} วงเล็บปีกกาที่จุดเรียกใช้ช่วยแยกบล็อกว่างที่ตั้งใจใส่ออกจากบล็อกที่ละไว้
+
+## description-0 \{#copy-description-0\}
+
+@apply --panel; ละบล็อก contents ไว้และใช้ค่าสำรอง display: grid
+
+## description-1 \{#copy-description-1\}
+
+@apply --panel \{\} ส่งบล็อกว่าง ซึ่งระงับค่าสำรองและไม่เพิ่มการประกาศใดในตัวอย่างนี้
+
+## description-2 \{#copy-description-2\}
+
+@apply --panel \{ display: flex; \} ส่งเนื้อหาของตัวเองแทนค่าสำรอง ระบบไม่รวมการประกาศ display ทั้งสองเข้าด้วยกัน

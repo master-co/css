@@ -1,0 +1,29 @@
+# Reference prose: illustrations/screen-reader-name
+
+## title \{#copy-title\}
+
+ข้อความที่ถูกตัดจนมองไม่เห็นยังใช้เป็นชื่อของตัวควบคุมที่มองเห็นได้
+
+## alt \{#copy-alt\}
+
+ลิงก์หนึ่งมีลูกศรที่มองเห็นได้และข้อความ sr-only ในมุมมองภาพจะเห็นเพียงลูกศร ส่วนในมุมมองการเข้าถึงจะเป็นลิงก์ชื่อ Read the utility definition
+
+## caption \{#copy-caption\}
+
+ลูกศรมี aria-hidden="true" sr-only ตัดข้อความป้ายกำกับจนมองไม่เห็น และข้อความนี้เป็นชื่อที่เข้าถึงได้ (accessible name) ของลิงก์ ตัวลิงก์เองยังมองเห็นได้และรับโฟกัสได้
+
+## description-0 \{#copy-description-0\}
+
+ลิงก์มีลูกศรที่ไม่นำมาคำนวณชื่อที่เข้าถึงได้ และ span ที่มีข้อความ Read the utility definition
+
+## description-1 \{#copy-description-1\}
+
+span ใช้พรีเซ็ต sr-only จริง: การจัดตำแหน่งแบบ absolute กล่องขนาด 1px การซ่อน overflow และการตัดขอบ (clipping) ทั้งนี้ span ยังอยู่ใน DOM โดยไม่มี aria-hidden
+
+## description-2 \{#copy-description-2\}
+
+ลิงก์ที่มองเห็นได้ยังคงใช้พื้นที่สี่เหลี่ยมจัตุรัสขนาด 40px และแสดงลูกศร บทบาทที่เข้าถึงได้ (accessible role) ของลิงก์คือ link และชื่อคือ Read the utility definition
+
+## description-3 \{#copy-description-3\}
+
+สองแขนงนี้เป็นสองมุมมองของตัวควบคุมเดียวกัน ไม่ใช่การทำงานที่เกิดตามลำดับ การซ่อนเอลิเมนต์บรรพบุรุษจากทรีการเข้าถึง (accessibility tree) จะซ่อนเอลิเมนต์ลูกหลานไปด้วย

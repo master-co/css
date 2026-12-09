@@ -1,0 +1,29 @@
+# Reference prose: illustrations/scanning-two-filters
+
+## title \{#copy-title\}
+
+การเลือกไฟล์และการเลือกคลาสที่เข้าข่ายเป็นตัวกรองคนละตัว
+
+## alt \{#copy-alt\}
+
+main.html ให้ grid และ hidden ส่วน draft.html ถูกยกเว้นตั้งแต่ก่อนการดึงคลาส การ safelist เพิ่ม block และการ blocklist นำ hidden ออก ชุดคลาสที่เข้าข่ายสุดท้ายคือ grid และ block
+
+## caption \{#copy-caption\}
+
+การยกเว้น draft.html ทำให้ flex ซึ่งเป็นคลาสที่เข้าข่ายจากไฟล์นั้นไม่เข้าสู่ขอบเขตซอร์สนี้ การ blocklist hidden นำคลาสที่เข้าข่ายออกหลังการรวบรวม ส่วนการ safelist block เพิ่มคลาสที่เข้าข่ายแบบระบุชัดเจน
+
+## description-0 \{#copy-description-0\}
+
+@source รวมไฟล์ HTML เข้ามา และ @source not ยกเว้น draft.html มีเพียง main.html ที่ให้สตริงคลาส grid และ hidden
+
+## description-1 \{#copy-description-1\}
+
+@safelist "block" เพิ่มคลาสที่เข้าข่ายแบบเต็มโดยไม่ขึ้นกับไฟล์ซอร์สใด
+
+## description-2 \{#copy-description-2\}
+
+@blocklist "hidden" นำคลาสที่เข้าข่ายนั้นออก ชุดที่เข้าเกณฑ์ในท้ายที่สุดคือ grid และ block ส่วน flex ไม่เคยเข้าสู่ขอบเขตนี้เลย
+
+## description-3 \{#copy-description-3\}
+
+นโยบายระดับไฟล์และระดับคลาสที่เข้าข่ายแยกจากกัน การเข้าเกณฑ์ไม่ได้พิสูจน์ว่าสตริงคลาสใด ๆ ถูกต้อง การจับคู่และผลการวินิจฉัยตามปกติยังคงมีผล

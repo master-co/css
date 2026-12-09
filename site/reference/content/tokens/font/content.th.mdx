@@ -1,0 +1,73 @@
+# Reference prose: tokens/font
+
+## title \{#copy-title\}
+
+ฟอนต์
+
+## summary \{#copy-summary\}
+
+ตระกูลฟอนต์ ขนาด และน้ำหนัก ซึ่งทั้งหมดเขียนในรูป font-*
+
+## groups-0-title \{#copy-groups-0-title\}
+
+ตระกูลฟอนต์
+
+## groups-1-title \{#copy-groups-1-title\}
+
+ขนาด
+
+## groups-2-title \{#copy-groups-2-title\}
+
+น้ำหนัก
+
+## note \{#copy-note\}
+
+เนมสเปซทั้งสามใช้คำนำหน้า `font-` ร่วมกัน ชื่อจึงต้องไม่ซ้ำกันระหว่างเนมสเปซเหล่านี้ ชื่อที่ประกาศไว้ในมากกว่าหนึ่งเนมสเปซจะรายงาน `AMBIGUOUS_TOKEN` และไม่สร้าง CSS
+
+## valuesLead \{#copy-valuesLead\}
+
+ตระกูลฟอนต์เป็นรายการฟอนต์สำรองที่เรียงตามลำดับ ขนาดเป็นความยาวหน่วย rem และน้ำหนักเป็นค่าตัวเลขที่ร้องขอ ค่าพิกเซลที่เทียบไว้คำนวณโดยถือว่าขนาดฟอนต์ของเอลิเมนต์รากเป็น 16px หน้าตาฟอนต์ที่เรนเดอร์จริงและน้ำหนักที่มีให้ใช้ขึ้นอยู่กับฟอนต์ที่หน้าเว็บโหลดไว้
+
+## explanation-title \{#copy-explanation-title\}
+
+คำนำหน้าเดียว พร็อพเพอร์ตีอิสระต่อกัน
+
+## explanation-paragraphs-0 \{#copy-explanation-paragraphs-0\}
+
+`font-serif`, `font-4xl` และ `font-semibold` เขียน `font-family`, `font-size` และ `font-weight` ตามลำดับ คลาสเหล่านี้ใช้ร่วมกันได้เพราะกำหนดคนละพร็อพเพอร์ตี แต่ไม่มีคลาสใดเป็นชุดสไตล์ข้อความที่สมบูรณ์
+
+## explanation-paragraphs-1 \{#copy-explanation-paragraphs-1\}
+
+คลาสขนาดปล่อยให้ความสูงบรรทัดและระยะห่างตัวอักษรมาจากการประกาศของพร็อพเพอร์ตีนั้นเองหรือจากการสืบทอด หากต้องการให้ค่าทั้งสามมาจากชุดสไตล์ข้อความชุดเดียว ให้ใช้ `text-<name>` ตระกูลฟอนต์และน้ำหนักยังคงแยกกันในทั้งสองรูปแบบ
+
+## explanation-paragraphs-2 \{#copy-explanation-paragraphs-2\}
+
+โทเค็นตระกูลฟอนต์ระบุชื่อฟอนต์ แต่ไม่ได้ดาวน์โหลดฟอนต์ สแตกฟอนต์ sans, mono และ serif ของพรีเซ็ตขึ้นต้นด้วยฮุก `--font-sans`, `--font-mono` และ `--font-serif` ซึ่งจะกำหนดหรือไม่ก็ได้ การโหลดฟอนต์และการเลือกสแตกฟอนต์สำหรับทั้งเว็บไซต์อธิบายไว้ในคู่มือไทโปกราฟี
+
+## explanation-paragraphs-3 \{#copy-explanation-paragraphs-3\}
+
+ตั้งคีย์ที่กำหนดเองไม่ให้ซ้ำกันในทั้งสามเนมสเปซ หากมีทั้ง `--font-family-brand` และ `--font-size-brand` คลาส `font-brand` จะกำกวม การประกาศแบบเนทีฟที่ระบุชัดเจน เช่น `(font-size:var(--font-size-brand))` จะระบุพร็อพเพอร์ตีและตัวแปรที่ต้องการ
+
+## explanation-links-0-label \{#copy-explanation-links-0-label\}
+
+ชุดสไตล์ข้อความ
+
+## explanation-links-1-label \{#copy-explanation-links-1-label\}
+
+การหาค่าผ่านเนมสเปซ
+
+## explanation-links-2-label \{#copy-explanation-links-2-label\}
+
+การเลือกฟอนต์แบบเนทีฟ
+
+## usage-lead \{#copy-usage-lead\}
+
+กำหนดหัวข้อให้มีขนาดใหญ่ขึ้นและน้ำหนักปานกลาง และให้ตัวอย่างโค้ดใช้ตระกูลฟอนต์ mono
+
+## customize-lead \{#copy-customize-lead\}
+
+แต่ละเนมสเปซรับโทเค็นของตัวเอง: `--font-family-display` จะสร้าง `font-display` และ `--font-size-hero` จะสร้าง `font-hero`
+
+## guide-label \{#copy-guide-label\}
+
+ไทโปกราฟี

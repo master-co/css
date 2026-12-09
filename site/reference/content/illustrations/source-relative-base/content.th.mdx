@@ -1,0 +1,25 @@
+# Reference prose: illustrations/source-relative-base
+
+## title \{#copy-title\}
+
+พาธของซอร์สเริ่มนับจากสไตล์ชีตที่ประกาศพาธนั้น
+
+## alt \{#copy-alt\}
+
+styles/shared.css ที่ถูกนำเข้าประกาศ ./views/*.html และชี้ไปยัง styles/views ส่วนไดเรกทอรีทำงาน (working directory) ของแอปพลิเคชันแสดงแยกไว้ต่างหาก
+
+## caption \{#copy-caption\}
+
+แผนผังต้นไม้นี้แสดงระบบไฟล์เดียว การนำเข้าสไตล์ชีตจาก apps/shop ไม่ได้ทำให้แพตเทิร์น @source ที่เขียนไว้ในสไตล์ชีตเปลี่ยนไปนับจากแอปนั้น
+
+## description-0 \{#copy-description-0\}
+
+รีโพซิทอรีมี styles/shared.css และ styles/views/card.html โดย shared.css ประกาศ @source "./views/*.html"
+
+## description-1 \{#copy-description-1\}
+
+แพตเทิร์นแบบสัมพัทธ์หาตำแหน่งโดยเทียบจาก styles/shared.css จึงรวม styles/views/card.html แม้แอปที่ใช้สไตล์ชีตนี้จะรันอยู่ใน apps/shop
+
+## description-2 \{#copy-description-2\}
+
+ตัวเลือก cwd ที่ส่งให้ตัวสแกนผ่านโค้ดแยกต่างหากมีข้อตกลงของตัวเอง ส่วนภาพนี้อธิบายไดเรกทีฟที่เขียนใน CSS

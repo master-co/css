@@ -1,0 +1,29 @@
+# Reference prose: illustrations/theme-modifier-axes
+
+## title \{#copy-title\}
+
+static ควบคุมการคงไว้ ส่วน inline ควบคุมค่าที่สร้างขึ้น
+
+## alt \{#copy-alt\}
+
+ตาราง 2 × 2 เปรียบเทียบบล็อกธีมแบบปกติ แบบ inline แบบ static และแบบ static inline โดย static คงโทเค็นที่ประกาศไว้ทั้งสองตัว ส่วน inline เปลี่ยนค่าพื้นหลังที่สร้างขึ้นจาก var(--color-brand) เป็นค่าสีแบบลิเทอรัล
+
+## caption \{#copy-caption\}
+
+ทุกกรณีประกาศ brand และ spare และใช้เพียง bg-brand เมื่อใช้ inline อย่างเดียว โทเค็นทั้งสองไม่ต้องมีการประกาศ การเพิ่ม static จะคงโทเค็นทั้งสองไว้โดยไม่เปลี่ยนค่าที่แทนลงในคลาส
+
+## description-0 \{#copy-description-0\}
+
+ทั้งสี่กรณีประกาศ --color-brand: #4f46e5 และ --color-spare: #0d9488 โดยมี bg-brand เป็นผู้ใช้โทเค็นเพียงรายเดียว และไม่มีการอ้างอิงโทเค็นจาก CSS เนทีฟ
+
+## description-1 \{#copy-description-1\}
+
+@theme แบบปกติสร้างโทเค็น brand ที่ใช้งานอยู่และ background-color: var(--color-brand) โดยละโทเค็น spare ที่ไม่ได้ใช้ออก
+
+## description-2 \{#copy-description-2\}
+
+@theme inline แทนค่า #4f46e5 ลงในการประกาศที่สร้างขึ้น ยูทิลิตีนั้นไม่ได้อ่านโทเค็นใดอีกต่อไป ในกรณีนี้จึงไม่มีการสร้างการประกาศของโทเค็นทั้งสอง
+
+## description-3 \{#copy-description-3\}
+
+@theme static คงโทเค็นทั้งสองไว้ @theme static inline ก็คงไว้ทั้งสองเช่นกัน โดย background-color ที่สร้างขึ้นยังคงเป็น #4f46e5 การคงไว้และการแทนค่าเป็นอิสระต่อกัน

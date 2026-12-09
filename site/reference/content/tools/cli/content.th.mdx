@@ -1,0 +1,223 @@
+# Reference prose: tools/cli
+
+## editorial-suggest-examples-0-description \{#copy-editorial-suggest-examples-0-description\}
+
+เสนอคลาสจากการประกาศโดยใช้แมนิเฟสต์ของโปรเจกต์ที่ใช้งานอยู่:
+
+## editorial-suggest-examples-1-description \{#copy-editorial-suggest-examples-1-description\}
+
+อ่านบล็อกการประกาศจาก stdin:
+
+## editorial-suggest-notes-0 \{#copy-editorial-suggest-notes-0\}
+
+ส่งบล็อกการประกาศที่อยู่ในเครื่องหมายคำพูดหนึ่งบล็อก หรือ `--stdin` อย่างใดอย่างหนึ่ง ห้ามส่งทั้งสองอย่าง เลือกรูทของโปรเจกต์ด้วย `--cwd` (ค่าเริ่มต้น: ไดเรกทอรีปัจจุบัน) สำหรับอาร์กิวเมนต์ที่ขึ้นต้นด้วย `--` ให้ใช้ stdin หรือวาง `--` ไว้หน้าอาร์กิวเมนต์นั้น อินพุตต้องประกอบด้วยการประกาศเท่านั้น โดยไม่มีซีเล็กเตอร์หรือวงเล็บปีกกาที่ครอบอยู่
+
+## editorial-suggest-notes-1 \{#copy-editorial-suggest-notes-1\}
+
+เอนเวโลป JSON เวอร์ชัน 1 มี `cwd`, `manifest`, `result`, `validation` และ `diagnostics` ฟิลด์ `manifest.entries` แสดงรายการไฟล์ entry ของ Master CSS ที่ค้นพบ หากไม่พบเลย การเสนอคลาสจะใช้พรีเซ็ตเริ่มต้น ไฟล์ entry ที่ค้นพบแต่โหลดไม่สำเร็จถือเป็นข้อผิดพลาด และจะไม่ใช้พรีเซ็ตเป็นทางสำรอง ตรวจสอบไฟล์ entry ก่อนพึ่งพาโทเค็นของโปรเจกต์หรือการเขียนทับยูทิลิตี
+
+## editorial-suggest-notes-2 \{#copy-editorial-suggest-notes-2\}
+
+`result` คือรายงานข้อเสนอสำหรับการประกาศที่มีเวอร์ชันกำกับ ประกอบด้วยคลาส, CSS ที่สร้างขึ้น, `remainingCss`, หมายเหตุ และการตรวจยืนยัน ผลลัพธ์ `preserved` จะคงบล็อกต้นฉบับไว้ทั้งหมดและจบการทำงานโดยสำเร็จ ให้เก็บ CSS นั้นไว้และอ่านหมายเหตุ ผลลัพธ์ `suggested` ตรวจความสอดคล้องของการประกาศ ไม่ได้ตรวจคาสเคดหรือการเรนเดอร์ในเบราว์เซอร์ ผลการวินิจฉัยเฉพาะคลาสจะระบุ `className` ส่วน `validation` แยกการจับคู่ ไวยากรณ์ CSS ค่า CSS และการรองรับของเบราว์เซอร์ออกจากกัน
+
+## editorial-suggest-notes-3 \{#copy-editorial-suggest-notes-3\}
+
+รายงานจะส่งไปยัง stdout ในรูป JSON เสมอ ข้อผิดพลาดจะเขียนลง stderr ด้วยและจบการทำงานด้วยสถานะ 1 ความล้มเหลวของอินพุต แมนิเฟสต์ หรือการทำงานจะคืน `result: null` ส่วน CSS ที่เสนอซึ่งทราบแน่ว่าไม่ถูกต้องจะทำให้เกิดข้อผิดพลาดโดยยังคงข้อเสนอไว้ ค่าที่ไม่รู้จักไม่ถือเป็นข้อผิดพลาด และการรองรับของเบราว์เซอร์ยังคงเป็น `not-checked` ข้อผิดพลาดจากตัวแยกวิเคราะห์อาร์กิวเมนต์ เช่น แฟล็กที่ไม่รู้จัก จะใช้ผลการวินิจฉัยแบบข้อความช่วยเหลือของ CLI ตามปกติ
+
+## editorial-generate-notes-0 \{#copy-editorial-generate-notes-0\}
+
+`--output` กำหนดชื่อไฟล์ entry ของ CSS (ค่าเริ่มต้น: `master.css`) ให้เผยแพร่สไตล์ชีตและแอสเซตทรัพยากรที่อยู่คู่กันไปด้วย เพราะการนำเข้าและทรัพยากรแบบโลคัลอาจยังเป็นไฟล์แยกเพื่อรักษาลำดับ เงื่อนไข และความเป็นเจ้าของ URL การคัดลอกเฉพาะไฟล์ entry อาจได้ผลลัพธ์ไม่ครบ ดูขอบเขตของสไตล์ชีตได้ที่ [การนำเข้า](/reference/directives/imports)
+
+## editorial-generate-notes-1 \{#copy-editorial-generate-notes-1\}
+
+`--strict` ปฏิเสธข้อผิดพลาดด้านไวยากรณ์หรือค่าของ CSS ที่ทราบแน่ก่อนเผยแพร่แอสเซต ความสามารถของเบราว์เซอร์ที่ไม่รู้จักจะไม่นับเป็นการรองรับที่ยืนยันแล้ว `--prune-native-css` เลือกให้ไฟล์ที่โปรเจกต์เป็นเจ้าของเข้าสู่การตัด CSS เนทีฟทิ้ง ส่วนไฟล์ของแพ็กเกจคงนโยบายของตนเอง และ `@preserve native` มีผลเหนือกว่าภายในไฟล์ที่ประกาศ [การตัด CSS เนทีฟทิ้ง](/reference/directives/pruning) กำหนดพฤติกรรมของกฎและคีย์เฟรม
+
+## editorial-generate-notes-2 \{#copy-editorial-generate-notes-2\}
+
+`--no-export` พิมพ์ผลลัพธ์ CSS หนึ่งชุดและไม่เผยแพร่ทรัพยากรที่ CSS นั้นอ้างอิง ให้รักษา URL ฐานของสไตล์ชีตและทรัพยากรที่จำเป็นไว้เอง `--verbose 0` ปิดการแสดงล็อกความคืบหน้า หยุดโหมด watch ด้วย Ctrl+C ตัวเฝ้าดูไฟล์ (watcher) ที่ยังทำงานอยู่ก็อาจบิลด์ใหม่ล้มเหลวได้ โดยยังคงผลการส่งออกที่สำเร็จครั้งล่าสุดไว้
+
+## editorial-generate-examples-0-description \{#copy-editorial-generate-examples-0-description\}
+
+ตรวจดู CSS ที่สร้างขึ้นโดยไม่เขียนไฟล์เอาต์พุต:
+
+## editorial-generate-examples-1-description \{#copy-editorial-generate-examples-1-description\}
+
+เผยแพร่ CSS ไปยังไฟล์ที่ระบุ:
+
+## editorial-generate-examples-2-description \{#copy-editorial-generate-examples-2-description\}
+
+สร้างเอาต์พุตนั้นใหม่เมื่อซอร์สของโปรเจกต์เปลี่ยน และหยุดด้วย Ctrl+C:
+
+## editorial-lint-notes-0 \{#copy-editorial-lint-notes-0\}
+
+รายงาน lint v5 แยกอินพุตที่ตรวจแล้วออกจากไฟล์ที่มีผลการวินิจฉัย ฟิลด์ `coverage.checkedFiles` แสดงรายการอินพุตทุกรายการที่ส่งให้ lint รวมถึงไฟล์ที่ไม่มีปัญหาและพาธเสมือนของ stdin ฟิลด์ `summary.checkedFiles` นับจำนวนอินพุตเหล่านั้น ส่วน `summary.filesWithDiagnostics` นับไฟล์ที่ตรวจแล้วและมีผลการวินิจฉัย อาร์เรย์ `files` ยังคงจำกัดอยู่ที่ผลการวินิจฉัย และอาร์เรย์ว่างไม่ได้หมายความว่าไม่มีการตรวจเกิดขึ้น
+
+## editorial-lint-notes-1 \{#copy-editorial-lint-notes-1\}
+
+อ่าน `coverage.status` ก่อนตีความผลการวินิจฉัยที่เป็นศูนย์: `complete` หมายถึงตรวจอินพุตที่เลือกแล้ว `no-inputs` หมายถึงไม่มีอินพุตซอร์สที่ตรงกัน และ `not-run` หมายถึงการโหลดแมนิเฟสต์ขัดขวางการ lint ซอร์ส ผลการวินิจฉัยของแมนิเฟสต์ไม่นับเป็นไฟล์ซอร์สที่ตรวจแล้ว เมื่อใช้ `--fix` จำนวนผลการวินิจฉัยจะอธิบายเนื้อหาที่ตรวจซ้ำแล้ว stdin ที่ไม่มีปัญหายังนับเป็นหนึ่งอินพุตโดยไม่สร้างไฟล์บนดิสก์ เอาต์พุตแบบ stylish แสดงสรุปความครอบคลุมทาง stderr
+
+## editorial-lint-notes-2 \{#copy-editorial-lint-notes-2\}
+
+`coverage.description` อธิบายผลลัพธ์และแยกไฟล์ entry ของสไตล์ชีตในแมนิเฟสต์ออกจากอินพุตซอร์สที่นำมา lint ฟิลด์ `manifest.entries` ที่ว่างไม่ได้หมายความว่าไม่มีการตรวจซอร์ส ความครอบคลุมใช้กับอินพุตที่เลือกและกฎ lint ที่เปิดใช้เท่านั้น ความครอบคลุมไม่ได้ยืนยันพฤติกรรมของเบราว์เซอร์หรือพิสูจน์ว่าได้ตรวจทั้งโปรเจกต์แล้ว สถานะการออกที่เป็นศูนย์ร่วมกับ `no-inputs` ไม่ใช่หลักฐานว่าการตรวจซอร์สสำเร็จ
+
+## editorial-lint-examples-0-description \{#copy-editorial-lint-examples-0-description\}
+
+ตรวจดูข้อเสนอการเรียงลำดับคลาสในไฟล์ซอร์สที่มีอยู่หนึ่งไฟล์:
+
+## editorial-lint-examples-1-description \{#copy-editorial-lint-examples-1-description\}
+
+นำการแก้ไขลำดับคลาสเหล่านั้นไปใช้หลังจากตรวจทานข้อเสนอแล้ว:
+
+## editorial-lint-examples-2-description \{#copy-editorial-lint-examples-2-description\}
+
+ตรวจดูบัฟเฟอร์ซอร์สจาก stdin โดยไม่แก้ไขไฟล์เสมือนของบัฟเฟอร์นั้น:
+
+## editorial-inspect-examples-0-description \{#copy-editorial-inspect-examples-0-description\}
+
+ตรวจสอบคลาสที่ไฟล์ซอร์สที่มีอยู่ใช้ และรวม CSS ที่สร้างขึ้นไว้ด้วย:
+
+## editorial-inspect-examples-1-description \{#copy-editorial-inspect-examples-1-description\}
+
+อ่านรายงานในรูปแบบที่คนอ่านได้ง่ายทาง stderr:
+
+## editorial-inspect-examples-2-description \{#copy-editorial-inspect-examples-2-description\}
+
+บันทึก JSON สำหรับงานอัตโนมัติ โดยยังคงสถานะการออกตามผลการวินิจฉัยไว้:
+
+## editorial-inspect-examples-3-description \{#copy-editorial-inspect-examples-3-description\}
+
+ตรวจสอบการอ้างอิงโทเค็นและการชนกันทั่วทั้ง CSS ของโปรเจกต์ที่อยู่ในการดูแล:
+
+## editorial-inspect-examples-4-description \{#copy-editorial-inspect-examples-4-description\}
+
+อ่านเมทาดาทาและนโยบายค่าดิบจากไฟล์ตัวเลือกเวอร์ชัน 1 ที่มีอยู่:
+
+## editorial-inspect-examples-5-description \{#copy-editorial-inspect-examples-5-description\}
+
+เพิ่มสไตล์ชีตของเส้นทาง (route) และของคอมโพเนนต์ที่นำเข้าจาก JavaScript ซึ่งกราฟของไฟล์ entry ของ CSS เข้าไม่ถึง:
+
+## editorial-inspect-notes-0 \{#copy-editorial-inspect-notes-0\}
+
+### สแนปชอตของโปรเจกต์ \{#project-snapshots\}
+
+## editorial-inspect-notes-1 \{#copy-editorial-inspect-notes-1\}
+
+`--snapshot` เขียนสแนปชอตของโปรเจกต์ที่หาค่าแล้วไปยัง stdout ให้บันทึกสแนปชอตไว้ก่อนการเปลี่ยนแปลง แล้วใช้ `--compare` เพื่อเปรียบเทียบสแนปชอตนั้นกับโปรเจกต์ปัจจุบัน สองโหมดนี้ใช้ร่วมกันไม่ได้และคืน JSON เสมอ ทั้งสองโหมดเปรียบเทียบนิยามและจุดใช้งานที่ทราบ ไม่ใช่พิกเซลในเบราว์เซอร์
+
+## editorial-inspect-notes-2 \{#copy-editorial-inspect-notes-2\}
+
+```sh
+master-css inspect --snapshot > before.json
+# After the intended source change:
+master-css inspect --compare before.json > comparison.json
+```
+
+## editorial-inspect-notes-3 \{#copy-editorial-inspect-notes-3\}
+
+### ตัวเลือกระบบการออกแบบ \{#design-system-options\}
+
+## editorial-inspect-notes-4 \{#copy-editorial-inspect-notes-4\}
+
+`--design-system-options` อ่านไฟล์ JSON และต้องใช้ร่วมกับ `--design-system` ออบเจ็กต์เดียวกันนี้ใช้ได้กับอินพุต `designSystem` ของ `mastercss_scan_project` ใน MCP (เฉพาะบริบทของโปรเจกต์) และการตั้งค่า `designSystem` ของ language server โดยทั้งสามแบบคืนรายงานเดียวกัน
+
+## editorial-inspect-notes-5 \{#copy-editorial-inspect-notes-5\}
+
+```json name=design-system.json
+{
+  "version": 1,
+  "metadata": {
+    "--color-brand-old": {
+      "description": "Previous brand color",
+      "deprecated": true,
+      "replacement": "--color-brand"
+    }
+  },
+  "rawValuePolicy": {
+    "requireProperties": ["color", "background-color"]
+  }
+}
+```
+
+## editorial-inspect-notes-6 \{#copy-editorial-inspect-notes-6\}
+
+| ฟิลด์ | ข้อตกลง |
+| --- | --- |
+| `version` | ต้องระบุ โดยมีค่าเป็น `1` |
+| `metadata` | ไม่บังคับ เป็นแมปจากชื่อโทเค็นในโปรเจกต์ที่ใช้งานอยู่ไปยัง `description`, `deprecated` และ `replacement` คำเตือนการเลิกใช้ครอบคลุมการอ้างอิง `var()` ใน CSS ที่เขียนเอง ส่วนค่าแทนที่เป็นเพียงข้อเสนอสำหรับการตรวจทานและจะไม่นำไปใช้โดยอัตโนมัติ |
+| `rawValuePolicy.requireProperties` | ไม่บังคับ การประกาศแบบเนทีฟของพร็อพเพอร์ตีที่มีโทเค็นรองรับเหล่านี้ต้องใช้โทเค็น ส่วนประกอบ `var()` ทั้งก้อนได้รับการยกเว้น รวมถึงค่าสำรองภายในส่วนประกอบนั้นด้วย ละนโยบายนี้ไว้หากต้องการข้ามการตรวจค่าดิบ |
+
+## editorial-inspect-notes-7 \{#copy-editorial-inspect-notes-7\}
+
+ระบบจะปฏิเสธฟิลด์ที่ไม่รู้จัก ตัวเลือกเหล่านี้มีผลกับรายงานการตรวจสอบเท่านั้น และไม่มีผลกับ CSS ที่สร้างขึ้นหรือโปรแกรมฝั่งเบราว์เซอร์เลย `components` แสดงรายการชุดคำศัพท์แอตทริบิวต์ของแต่ละคลาสจากซีเล็กเตอร์แอตทริบิวต์ในซีเล็กเตอร์แบบผสม (compound) เดียวกัน เช่น `.button[data-variant="primary"]` ได้แก่ `values` ที่ตรงตัว และการมีอยู่ของซีเล็กเตอร์ `[name]` แบบเปล่า (`presence`) ส่วนแอตทริบิวต์ภายในซูโดคลาสแบบฟังก์ชัน เช่น `:where()` จะไม่นำมารวบรวม รายงานครอบคลุมไฟล์ entry ของโปรเจกต์และดีเพนเดนซีแบบโลคัลของไฟล์เหล่านั้น รวมถึงสไตล์ชีตใด ๆ ที่ระบุเป็นพาธซอร์ส (แสดงใน `project.routeStylesheets` โดยไม่มีไฟล์ผู้นำเข้า) เมื่อใช้ `--design-system` พาธซอร์สต้องตรงกับไฟล์ `.css` CSS ของแพ็กเกจและไฟล์นอกรูทของโปรเจกต์จะไม่รวมอยู่ในรายงาน เส้นเชื่อม `@reference` ให้บริบทของนิยามโดยไม่ส่ง CSS ออกไป และ `browser` ยังคงเป็น `not-checked`
+
+## body-23 \{#copy-body-23\}
+
+ติดตั้ง CLI ตาม [คู่มือการตั้งค่า](/guide/installation#cli) แล้วรันจากรูทของโปรเจกต์ คำสั่ง generate, lint และ inspect ค้นหาซอร์สของแอปทั่วไปได้เองโดยไม่ต้องระบุอาร์กิวเมนต์ซอร์ส ส่วนอาร์กิวเมนต์พาธที่ระบุอย่างชัดเจนจะแทนที่ชุดที่เลือกนั้น คำสั่ง suggest รับบล็อกการประกาศ CSS
+
+## body-24 \{#copy-body-24\}
+
+ใส่เครื่องหมายคำพูดครอบ glob ของซอร์ส เพื่อให้ CLI เป็นผู้ขยาย glob แทนเชลล์ คำสั่งเหล่านี้ทำงานกับไดเรกทอรีทำงานปัจจุบัน และมีเพียง `suggest` ที่มี `--cwd` ให้ใช้ [การดึงคลาส](/reference/rules/extraction) ดูแลการแยกวิเคราะห์ซอร์ส ส่วน [การสแกน](/reference/directives/scanning) ดูแลนโยบายซอร์สของสไตล์ชีต
+
+## body-25 \{#copy-body-25\}
+
+รัน `master-css --help` เพื่อแสดงรายการคำสั่ง และรัน `master-css <command> --help` เพื่ออ่านตัวเลือกทั้งหมดของเวอร์ชันที่คุณติดตั้งไว้ นิยามคำสั่งปัจจุบันอยู่ใน [ซอร์สของ CLI](https://github.com/master-co/css/blob/rc/packages/cli/src/core.ts)
+
+## body-26 \{#copy-body-26\}
+
+เสนอคลาสและตรวจสอบการประกาศที่คลาสเหล่านั้นสร้างขึ้นโดยไม่แก้ไขไฟล์ ใช้แมนิเฟสต์ของโปรเจกต์ที่ใช้งานอยู่ และคงบล็อกที่ไม่แน่ชัดไว้เป็น CSS ตรวจทานคาสเคดและพฤติกรรมของเบราว์เซอร์ก่อนนำข้อเสนอไปใช้
+
+## body-27 \{#copy-body-27\}
+
+เผยแพร่ CSS และทรัพยากรของสไตล์ชีตที่เกี่ยวข้อง ใช้ `--no-export --verbose 0` เพื่อพิมพ์เฉพาะ CSS โดยไม่เผยแพร่ไฟล์ `--watch` ทำงานจนกว่าจะมีการขัดจังหวะ ให้ตรวจข้อผิดพลาดของการบิลด์ใหม่แม้โปรเซสยังทำงานอยู่
+
+## body-28 \{#copy-body-28\}
+
+โดยค่าเริ่มต้นจะรายงานผลการวินิจฉัยคลาสโดยไม่เขียนซอร์ส `--fix` นำการแก้ไขที่รองรับไปใช้ ส่วน `--fix-dry-run` คืนข้อเสนอโดยไม่นำไปใช้ CLI ไม่เขียนเนื้อหาจาก stdin กลับไปยังพาธเสมือนของเนื้อหานั้นเลย
+
+## body-29 \{#copy-body-29\}
+
+รายงานการค้นหาซอร์ส ไฟล์ entry ของสไตล์ชีต และ CSS ที่ขาดหาย โดยไม่เผยแพร่ CSS หรือเขียนไฟล์ซอร์สใหม่ `--classes` ตรวจผลการสแกน แต่ไม่ได้เพิ่มคลาสเหล่านั้นลงใน safelist อ่านผลการวินิจฉัยและความครอบคลุมก่อนตีความผลลัพธ์ที่ว่างเปล่า
+
+## body-30 \{#copy-body-30\}
+
+## ผลของคำสั่ง \{#command-effects\}
+
+## body-31 \{#copy-body-31\}
+
+| คำสั่ง | เอาต์พุตเริ่มต้น | ผลต่อไฟล์ |
+
+## body-32 \{#copy-body-32\}
+
+| [`generate`](#generate) | ไฟล์ entry ของ CSS และแอสเซตที่จำเป็น | เผยแพร่เอาต์พุต ส่วน `--no-export` จะพิมพ์ CSS แทน |
+
+## body-33 \{#copy-body-33\}
+
+| [`lint`](#lint) | ผลการวินิจฉัยแบบ JSON | อ่านซอร์ส ส่วน `--fix` จะเขียนการแก้ไขที่รองรับ |
+
+## body-34 \{#copy-body-34\}
+
+| [`inspect`](#inspect) | รายงานการตรวจสอบแบบ JSON | อ่านซอร์ส และบันทึกรายงานได้ด้วยการ redirect ของเชลล์ |
+
+## body-35 \{#copy-body-35\}
+
+| [`suggest`](#suggest) | ข้อเสนอการประกาศแบบ JSON | อ่านการประกาศ และไม่นำข้อเสนอไปใช้ |
+
+## body-36 \{#copy-body-36\}
+
+## ตรวจสอบผลลัพธ์ \{#check-results\}
+
+## body-37 \{#copy-body-37\}
+
+สำหรับ lint และ inspect รายงาน JSON เริ่มต้นจะเขียนไปยัง stdout ส่วน `--format stylish` จะเขียนผลการวินิจฉัยที่อ่านง่ายไปยัง stderr ข้อผิดพลาดจากการวินิจฉัยโดยปกติจะทำให้สถานะการออกไม่เป็นศูนย์ `--exit-code never` ระงับความล้มเหลวที่มาจากผลการวินิจฉัย ดังนั้นให้อ่านรายงานก่อนถือว่าการรันสำเร็จ ดูวิธีแก้ปัญหาได้ที่ [การ lint โค้ด](/guide/code-linting) และ [การสแกนชื่อคลาส](/guide/scanning-and-pruning) ลิงก์ซอร์สอ้างอิงตามแบรนช์ `rc`
+
+## title \{#copy-title\}
+
+คำสั่ง CLI
+
+## description \{#copy-description\}
+
+เลือกคำสั่ง ตรวจสอบผลที่มีต่อไฟล์ และค้นหาตัวเลือกทั้งหมดในข้อความช่วยเหลือและซอร์สของ CLI
+
+## command-help \{#copy-command-help\}
+
+รัน `master-css %%command%% --help` เพื่อดูตัวเลือกทั้งหมด [ซอร์สโค้ดของคำสั่ง](https://github.com/master-co/css/blob/rc/packages/cli/src/%%command%%.ts)

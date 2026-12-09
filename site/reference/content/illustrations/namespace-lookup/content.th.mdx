@@ -1,0 +1,29 @@
+# Reference prose: illustrations/namespace-lookup
+
+## title \{#copy-title\}
+
+คีย์เดียวกันเลือกโทเค็นต่างกันได้
+
+## alt \{#copy-alt\}
+
+สามแถวที่เป็นอิสระต่อกันแมป p-md ไปยัง spacing-md และ padding แมป max-w-md ไปยัง container-md และ max-width และแมป font-md ไปยัง font-size-md และ font-size แต่ละแถวมีคีย์ md ซ้ำอยู่ภายในชื่อโทเค็นที่ต่างกัน
+
+## caption \{#copy-caption\}
+
+แต่ละแถวหาค่าแยกกันอย่างอิสระ md ที่ซ้ำกันคือคีย์ภายในเนมสเปซ ไม่ใช่ค่าส่วนกลางค่าเดียวที่คลาสเหล่านี้ใช้ร่วมกัน
+
+## description-0 \{#copy-description-0\}
+
+p-md เลือก --spacing-md และเขียน padding: var(--spacing-md)
+
+## description-1 \{#copy-description-1\}
+
+max-w-md เลือก --container-md และเขียน max-width: var(--container-md)
+
+## description-2 \{#copy-description-2\}
+
+font-md เลือก --font-size-md และเขียน font-size: var(--font-size-md) ในพรีเซ็ต คีย์ md ชี้ไปที่เนมสเปซ font-size เพียงเนมสเปซเดียวในบรรดาตระกูล font-
+
+## description-3 \{#copy-description-3\}
+
+ส่วน md ที่ไฮไลต์คือคีย์เดียวกันในเนมสเปซที่แยกกัน ลูกศรแสดงการค้นหาและการแมปพร็อพเพอร์ตี ไม่ใช่ดีเพนเดนซีระหว่างสามแถว ภาพนี้ละค่าธีมและตัวครอบเลเยอร์ไว้ ส่วนตัวอย่าง CSS ที่สร้างขึ้นด้านล่างมีทั้งสองอย่าง

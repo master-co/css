@@ -1,8 +1,8 @@
 ---
 {
   "title": "ตั้งค่า Master CSS ใน SvelteKit",
-  "description": "ติดตั้ง SvelteKit add-on เชื่อมต่อ root stylesheet และเลือกระหว่างการส่งมอบ CSS แบบ static, prerender-only, runtime หรือ progressive",
-  "category": "การผสานรวม"
+  "description": "ติดตั้งแอดออนของ SvelteKit เชื่อมสไตล์ชีตระดับราก และเลือกการส่ง CSS แบบสแตติก พรีเรนเดอร์ รันไทม์ หรือโปรเกรสซีฟ",
+  "category": "อินทิเกรชัน"
 }
 ---
 
@@ -18,7 +18,7 @@ import dark from '~/site/assets/images/integrations/svelte/cover-dark.webp'
 
 <IntegrationCover images={{ light, dark }} alt="Master CSS × Svelte" />
 
-เพิ่ม Master CSS ลงในแอปพลิเคชัน SvelteKit ตัว add-on จะลงทะเบียน Vite integration และนำเข้า CSS entry จาก root layout เพื่อให้ทุกเส้นทางได้รับสไตล์ที่ใช้ร่วมกัน
+เพิ่ม Master CSS ให้แอปพลิเคชัน SvelteKit แอดออนจะลงทะเบียนอินทิเกรชันของ Vite และนำเข้าไฟล์ entry CSS จากเลย์เอาต์ราก ทุกเส้นทาง (route) จึงได้รับสไตล์ที่ใช้ร่วมกัน
 
 ## การติดตั้ง \{#installation\}
 
@@ -26,7 +26,7 @@ import dark from '~/site/assets/images/integrations/svelte/cover-dark.webp'
   <Step $row>
     <StepL>
       ### เพิ่ม Master CSS \{#add-master-css\}
-      ใน [โปรเจกต์ SvelteKit](https://svelte.dev/docs/kit/creating-a-project) ที่มีอยู่แล้ว ให้รัน Svelte CLI add-on จากรูทของโปรเจกต์ ระบบจะติดตั้งการเรนเดอร์แบบ static และไม่เปลี่ยนแปลง server hook ที่มีอยู่เดิม
+      ใน [โปรเจกต์ SvelteKit](https://svelte.dev/docs/kit/creating-a-project) ที่มีอยู่ ให้รันแอดออนผ่าน Svelte CLI จากรูทของโปรเจกต์ แอดออนนี้ติดตั้งการเรนเดอร์แบบสแตติก และไม่แก้ไขฮุกฝั่งเซิร์ฟเวอร์ที่มีอยู่เดิม
     </StepL>
     <StepR>
       ```bash
@@ -35,14 +35,14 @@ import dark from '~/site/assets/images/integrations/svelte/cover-dark.webp'
     </StepR>
   </Step>
   <Step>
-    ### ตรวจสอบ entry ที่ใช้ร่วมกัน \{#check-the-shared-entry\}
-    ตัว add-on จะอัปเดต CSS entry ของโปรเจกต์ด้วย `@import '@master/css';` และนำเข้า entry นั้นจาก `src/routes/+layout.svelte` ให้คงสคริปต์ การเรนเดอร์องค์ประกอบลูก และการนำเข้าอื่นๆ ที่มีอยู่เดิมของ layout ไว้ อย่าวาง global entry ไว้ในหน้าที่เส้นทางอื่นไม่เคยโหลด
+    ### ตรวจไฟล์ entry ที่ใช้ร่วมกัน \{#check-the-shared-entry\}
+    แอดออนจะเพิ่ม `@import '@master/css';` ในไฟล์ entry CSS ของโปรเจกต์ และนำเข้าไฟล์ entry นั้นจาก `src/routes/+layout.svelte` ให้คงสคริปต์ การเรนเดอร์เนื้อหาลูก และการนำเข้าอื่นที่มีอยู่เดิมของเลย์เอาต์ไว้ อย่าวางไฟล์ entry ส่วนกลางไว้ในหน้าที่เส้นทางอื่นไม่เคยโหลด
 
-    ใน `vite.config.ts` ให้คงทั้ง `masterCSS()` และ `sveltekit(...)` ไว้ โหมด static ไม่ต้องการ client hook หรือ server hook ของ Master CSS
+    ใน `vite.config.ts` ให้คงทั้ง `masterCSS()` และ `sveltekit(...)` ไว้ โหมดสแตติกไม่ต้องใช้ฮุกฝั่งไคลเอนต์หรือฝั่งเซิร์ฟเวอร์ของ Master CSS
   </Step>
   <Step>
-    ### เริ่มใช้งาน Master CSS \{#start-using-master-css\}
-    เริ่ม dev server และแทนที่ `src/routes/+page.svelte` ด้วยย่อหน้านี้ โดยคงการนำเข้า stylesheet ที่เพิ่มไว้ใน `src/routes/+layout.svelte`
+    ### เริ่มใช้ Master CSS \{#start-using-master-css\}
+    เริ่มเซิร์ฟเวอร์สำหรับพัฒนา แล้วแทนที่เนื้อหาของ `src/routes/+page.svelte` ด้วยย่อหน้านี้ ให้คงการนำเข้าสไตล์ชีตที่เพิ่มไว้ใน `src/routes/+layout.svelte`
   </Step>
   <InstallationPreview>
 
@@ -55,41 +55,41 @@ import dark from '~/site/assets/images/integrations/svelte/cover-dark.webp'
   </InstallationPreview>
 </StepSection>
 
-## ตรวจสอบการตั้งค่าแบบ static \{#check-the-static-setup\}
-รัน `npm run dev` และเปลี่ยน `p-md` เป็น `p-lg` ในหน้าเว็บ ระยะห่างภายในควรขยายจาก `1rem` เป็น `1.5rem` คืนค่าเดิม จากนั้นตรวจสอบ production build:
+## ตรวจการตั้งค่าแบบสแตติก \{#check-the-static-setup\}
+รัน `npm run dev` แล้วเปลี่ยน `p-md` เป็น `p-lg` ในหน้า ระยะห่างภายในของย่อหน้าควรเพิ่มจาก `1rem` เป็น `1.5rem` จากนั้นเปลี่ยนกลับแล้วตรวจบิลด์โปรดักชัน:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-เมื่อเปิดใช้งาน server rendering ย่อหน้าควรยังคงระยะห่างภายใน มุมโค้ง และพื้นผิวที่ยกขึ้นไว้ได้เมื่อปิดใช้งาน JavaScript ลองเข้าชมเส้นทางอื่นเพื่อยืนยันว่า root layout โหลด entry ที่นั่นด้วย หากสไตล์ขาดหายไป ให้ตรวจสอบปลั๊กอิน Master CSS ใน `vite.config.ts` และการนำเข้า CSS ใน root layout
+เมื่อเปิดการเรนเดอร์ฝั่งเซิร์ฟเวอร์ไว้ ย่อหน้าควรยังมีระยะห่างภายใน มุมโค้ง และพื้นผิวแบบยกระดับแม้ปิด JavaScript เข้าเส้นทางอื่นเพื่อยืนยันว่าเลย์เอาต์รากโหลดไฟล์ entry ที่เส้นทางนั้นด้วย หากสไตล์หายไป ให้ตรวจปลั๊กอิน Master CSS ใน `vite.config.ts` และการนำเข้า CSS ในเลย์เอาต์ราก
 
-บล็อก `<style>` ของ component สามารถใช้ token ของโปรเจกต์ใน native declarations ได้ ให้คงการโหลด global CSS entry ไว้สำหรับ reset, กฎของ native component และ utility ที่สร้างขึ้น ใช้ `@reference` สำหรับไฟล์คำนิยามที่อยู่นอกบริบทโปรเจกต์
+บล็อก `<style>` ในคอมโพเนนต์ใช้โทเค็นของโปรเจกต์ในการประกาศแบบเนทีฟได้ ให้โหลดไฟล์ entry CSS ส่วนกลางไว้เสมอสำหรับสไตล์รีเซ็ต กฎของคอมโพเนนต์เนทีฟ และยูทิลิตีที่สร้างขึ้น ใช้ `@reference` สำหรับไฟล์นิยามที่อยู่นอกบริบทของโปรเจกต์
 
-ชอบ Master CSS ไหม? [ติดดาวบน GitHub](https://github.com/master-co/css) เพื่อช่วยให้นักพัฒนาคนอื่นค้นพบ
+หากชอบ Master CSS [กดดาวให้บน GitHub](https://github.com/master-co/css) เพื่อช่วยให้นักพัฒนาคนอื่นพบโปรเจกต์นี้
 
 ---
 
 ## เลือกโหมดการเรนเดอร์อื่น \{#rendering-modes\}
-โหมด static เป็นค่าเริ่มต้นและไม่ต้องการ hook ของ Master CSS ให้คง CSS entry ไว้เมื่อเปลี่ยนโหมด:
+โหมดสแตติกเป็นค่าเริ่มต้นและไม่ต้องใช้ฮุกของ Master CSS เมื่อเปลี่ยนโหมด ให้คงไฟล์ entry CSS ไว้:
 
-| โหมด | โหมด Vite | Master CSS hooks |
+| โหมด | โหมดใน Vite | ฮุกของ Master CSS |
 | --- | --- | --- |
-| Static | `static` | ไม่มี |
-| Prerender | `prerender` | Server โดยปิด hydration manifest |
-| Runtime | `runtime` | Client |
-| Progressive | `progressive` | Client และ server |
+| สแตติก | `static` | ไม่มี |
+| พรีเรนเดอร์ | `prerender` | ฝั่งเซิร์ฟเวอร์ โดยปิดแมนิเฟสต์สำหรับไฮเดรชัน |
+| รันไทม์ | `runtime` | ฝั่งไคลเอนต์ |
+| โปรเกรสซีฟ | `progressive` | ฝั่งไคลเอนต์และฝั่งเซิร์ฟเวอร์ |
 
 <DocumentDisclosure title="สร้างคลาสใหม่ในเบราว์เซอร์">
 
-ใน `vite.config.ts` ให้แทนที่การเรียก `masterCSS()` เดิมด้วยตัวเลือกนี้ โดยคงการเรียก `sveltekit(...)`, การตั้งค่าอะแดปเตอร์ และปลั๊กอินอื่นๆ ไว้:
+ใน `vite.config.ts` ให้แทนที่การเรียก `masterCSS()` เดิมด้วยตัวเลือกนี้ และคงการเรียก `sveltekit(...)` การตั้งค่าอะแดปเตอร์ในการเรียกนั้น และปลั๊กอินอื่นทั้งหมดไว้:
 
 ```ts
 masterCSS({ mode: 'runtime' })
 ```
 
-โหลด bootstrap หนึ่งครั้งจาก client hook โดยคง export อื่นๆ ที่มีอยู่ของ hook ไว้:
+โหลดโค้ดเริ่มต้น (bootstrap) ครั้งเดียวจากฮุกฝั่งไคลเอนต์ และคงการส่งออกฮุกที่มีอยู่เดิมไว้:
 
 ```ts name=src/hooks.client.ts
 /// <reference types="@master/css/client" />
@@ -97,9 +97,9 @@ masterCSS({ mode: 'runtime' })
 import 'virtual:master-css-runtime'
 ```
 
-SvelteKit เรนเดอร์ HTML ของตัวเอง ดังนั้นตัวเลือกโหมด Vite เพียงอย่างเดียวจึงไม่ได้แทรก runtime script การนำเข้าฝั่ง client จะเริ่มรันไทม์พร้อมโปรแกรมของโปรเจกต์และจัดการ Vite HMR
+SvelteKit เรนเดอร์ HTML เอง ตัวเลือกโหมดของ Vite เพียงอย่างเดียวจึงไม่ได้แทรกสคริปต์รันไทม์ การนำเข้าฝั่งไคลเอนต์นี้จะเริ่มรันไทม์ด้วยโปรแกรมของโปรเจกต์และจัดการ HMR ของ Vite
 
-หลังเริ่มทำงาน ให้รันคำสั่งนี้ในคอนโซลของเบราว์เซอร์ ย่อหน้าควรมีเส้นใต้เพิ่มขึ้นโดยไม่ต้อง build ใหม่:
+หลังเริ่มทำงานแล้ว ให้รันโค้ดนี้ในคอนโซลของเบราว์เซอร์ ย่อหน้าควรมีเส้นใต้เพิ่มขึ้นโดยไม่ต้องบิลด์ใหม่:
 
 ```js
 document.querySelector('#master-check').classList.add('underline')
@@ -109,13 +109,13 @@ document.querySelector('#master-check').classList.add('underline')
 
 <DocumentDisclosure title="รวมสไตล์ที่เรนเดอร์จากเซิร์ฟเวอร์">
 
-สำหรับการเรนเดอร์แบบ progressive ให้เปลี่ยนตัวเลือก Vite ด้านบนเป็น `mode: 'progressive'`, คง client hook ไว้ และเพิ่ม server handle:
+สำหรับการเรนเดอร์แบบโปรเกรสซีฟ ให้เปลี่ยนตัวเลือก Vite ข้างต้นเป็น `mode: 'progressive'` คงฮุกฝั่งไคลเอนต์ไว้ และเพิ่มฟังก์ชัน handle ฝั่งเซิร์ฟเวอร์:
 
 ```ts name=src/hooks.server.ts
 export { handle } from '@master/css-svelte/hooks.server'
 ```
 
-หากแอปพลิเคชันมี server handle อยู่แล้ว ให้คงไว้และวาง handle ของ Master CSS ไว้เป็นตัวแรกใน [`sequence()`](https://svelte.dev/docs/kit/@sveltejs-kit-hooks#sequence) ของ SvelteKit การแปลงหน้าเว็บจะทำงานย้อนลำดับ ดังนั้น Master CSS จึงเห็น HTML ที่ถูกสร้างโดย handler ตัวหลัง ตัวอย่างเช่น ย้าย handle เดิมของคุณไปไว้ใน `src/hooks.application.ts` โดยไม่เปลี่ยนพฤติกรรม จากนั้นรวมทั้งสองเข้าด้วยกัน:
+หากแอปพลิเคชันมี handle ฝั่งเซิร์ฟเวอร์อยู่แล้ว ให้คง handle นั้นไว้ และวาง handle ของ Master CSS เป็นลำดับแรกใน [`sequence()`](https://svelte.dev/docs/kit/@sveltejs-kit-hooks#sequence) ของ SvelteKit การแปลงหน้า (page transform) ทำงานในลำดับย้อนกลับ Master CSS จึงเห็น HTML ที่ handle ลำดับหลังสร้างขึ้นแล้ว ตัวอย่างเช่น ย้าย handle เดิมของคุณไปไว้ใน `src/hooks.application.ts` โดยไม่เปลี่ยนพฤติกรรม แล้วประกอบทั้งสองเข้าด้วยกัน:
 
 ```ts name=src/hooks.server.ts
 import { sequence } from '@sveltejs/kit/hooks'
@@ -125,11 +125,11 @@ import { handle as application } from './hooks.application'
 export const handle = sequence(masterCSS, application)
 ```
 
-คง export ที่ไม่เกี่ยวข้อง เช่น `handleError` ไว้ใน `hooks.server.ts`
+คงการส่งออกอื่นที่ไม่เกี่ยวข้อง เช่น `handleError` ไว้ใน `hooks.server.ts`
 
-หน้าที่ถูกครอบคลุมด้วยคลาสที่ pre-render ไว้แล้วสามารถชะลอการโหลด runtime engine ได้ ตรวจสอบสไตล์เริ่มต้นโดยปิดการใช้งาน JavaScript จากนั้นเปิดใช้งานอีกครั้งแล้วทดสอบคลาสใหม่
+หากคลาสของหน้ามี CSS ที่พรีเรนเดอร์ไว้ครอบคลุมแล้ว หน้านั้นเลื่อนการโหลดเอนจินรันไทม์ออกไปได้ ตรวจสไตล์เริ่มต้นโดยปิด JavaScript จากนั้นเปิดอีกครั้งแล้วทดสอบคลาสใหม่
 
-สำหรับโหมด prerender ให้เลือก `mode: 'prerender'`, ลบเฉพาะ client bootstrap ของ Master CSS ออก และใช้การตั้งค่าเซิร์ฟเวอร์นี้:
+สำหรับโหมดพรีเรนเดอร์ ให้เลือก `mode: 'prerender'` ลบเฉพาะโค้ดเริ่มต้นฝั่งไคลเอนต์ของ Master CSS และใช้การตั้งค่าฝั่งเซิร์ฟเวอร์นี้:
 
 ```ts name=src/hooks.server.ts
 /// <reference types="@master/css/client" />
@@ -145,6 +145,6 @@ export const handle = createMasterCSSHandle({
 })
 ```
 
-วิธีนี้จะส่งมอบ CSS สำหรับ HTML ที่เรนเดอร์แล้วโดยไม่มีรันไทม์ฝั่งเบราว์เซอร์ของ Master CSS คลาสที่เพิ่มเข้ามาทีหลังจำเป็นต้องมี stylesheet ที่ส่งมอบแยกต่างหากหรือโหมดที่มีการสร้างฝั่งรันไทม์
+การตั้งค่านี้ให้ CSS สำหรับ HTML ที่เรนเดอร์แล้วโดยไม่ใช้รันไทม์ของ Master CSS ในเบราว์เซอร์ คลาสที่เพิ่มเข้ามาภายหลังต้องใช้สไตล์ชีตที่ส่งแยกต่างหาก หรือใช้โหมดที่สร้าง CSS ขณะรันไทม์
 
 </DocumentDisclosure>

@@ -1,0 +1,25 @@
+# Reference prose: illustrations/mixin-splice
+
+## title \{#copy-title\}
+
+มิกซ์อินขยายออกที่ตำแหน่งที่เรียกใช้
+
+## alt \{#copy-alt\}
+
+การประกาศที่ไฮไลต์สองรายการเข้ามาแทนที่บรรทัด apply ที่ไฮไลต์ในกฎเนทีฟ caption โดยอยู่ระหว่างบรรทัด color และ font-weight ที่ไม่เปลี่ยนแปลง
+
+## caption \{#copy-caption\}
+
+บรรทัดที่ตรงกันยังคงเรียงตรงกันรอบตำแหน่งที่แทรก ซีเล็กเตอร์ ลำดับการประกาศ และเลเยอร์โดยรอบยังคงเป็นของกฎที่เรียกใช้
+
+## description-0 \{#copy-description-0\}
+
+มิกซ์อิน --caption ให้ font-size: 14px และ line-height: 1.5
+
+## description-1 \{#copy-description-1\}
+
+ภายใน .caption ไดเรกทีฟ @apply --caption ขยายออกระหว่าง color: currentColor และ font-weight: 600
+
+## description-2 \{#copy-description-2\}
+
+การขยายไม่ได้ลงทะเบียนคลาส และไม่ได้ย้ายกฎเนทีฟไปไว้ในเลเยอร์ที่สร้างขึ้น การประกาศที่ซ้ำกันและลำดับที่เขียนไว้ยังคงอยู่ครบ

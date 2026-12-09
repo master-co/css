@@ -1,0 +1,25 @@
+# Reference prose: illustrations/ambiguous-namespace
+
+## title \{#copy-title\}
+
+เนมสเปซที่ตรงกันสองแห่งไม่ได้สร้างการประกาศสองรายการ
+
+## alt \{#copy-alt\}
+
+font-brand ไปถึงคีย์ brand ที่ตรงกันสองคีย์ คีย์หนึ่งอยู่ใน font-family และอีกคีย์อยู่ใน font-size ทั้งสองแขนงไปบรรจบที่แนวกั้นความกำกวม โดยไม่มีการสร้างกฎใดออกมา
+
+## caption \{#copy-caption\}
+
+คีย์โทเค็นทั้งสองมีอยู่ในธีมที่กำหนดเองนี้ Master CSS ต้องเลือกเนมสเปซได้เพียงหนึ่งเดียวก่อนจึงจะสร้างคลาสได้
+
+## description-0 \{#copy-description-0\}
+
+เมื่อมี --font-family-brand: monospace และ --font-size-brand: 2rem คลาส font-brand จะตรงกับตระกูล font- ของพรีเซ็ตสองตระกูล
+
+## description-1 \{#copy-description-1\}
+
+ผลลัพธ์คือ AMBIGUOUS_TOKEN และไม่มี CSS สำหรับคลาสนั้น ระบบไม่รวมทั้งสองแขนงเข้าด้วยกัน
+
+## description-2 \{#copy-description-2\}
+
+ให้ใช้คีย์ที่แตกต่างกัน หรือใช้การประกาศแบบเนทีฟที่ระบุชัดเจน เช่น (font-size:var(--font-size-brand))

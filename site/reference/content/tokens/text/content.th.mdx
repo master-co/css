@@ -1,0 +1,65 @@
+# Reference prose: tokens/text
+
+## title \{#copy-title\}
+
+ข้อความ
+
+## summary \{#copy-summary\}
+
+ชุดสไตล์ข้อความที่กำหนดขนาดฟอนต์ ความสูงบรรทัด และระยะห่างตัวอักษรไปพร้อมกัน
+
+## note \{#copy-note\}
+
+โทเค็นหลัก `--text-<name>` เป็นตัวสร้างคลาส ส่วนโทเค็นประกอบ `--line-height` และ `--letter-spacing` จะมีหรือไม่ก็ได้ และหากไม่มีจะใช้ค่าสำรอง `normal` ตระกูลฟอนต์ น้ำหนัก และสียังคงเป็นคลาสแยกกัน
+
+## valuesLead \{#copy-valuesLead\}
+
+แต่ละแถวแสดงค่าสามค่าที่คลาสหนึ่งคลาสอ่าน ขนาดในพรีเซ็ตอ้างอิงโทเค็น font-size ที่ตรงกัน และตารางหาค่าของการอ้างอิงนั้นไว้ให้เพื่อให้อ่านง่าย ชุดสไตล์ข้อความในพรีเซ็ตทุกชุดมีโทเค็นประกอบครบทั้งสองตัว
+
+## explanation-title \{#copy-explanation-title\}
+
+โทเค็นหลักหนึ่งตัว การประกาศสามรายการ
+
+## explanation-paragraphs-0 \{#copy-explanation-paragraphs-0\}
+
+`--text-card` ลงทะเบียน `text-card` คลาสนี้สร้างการประกาศขนาดฟอนต์ ความสูงบรรทัด และระยะห่างตัวอักษรเสมอ หากไม่มี `--text-card--line-height` หรือ `--text-card--letter-spacing` การประกาศที่ตรงกันจะใช้ `normal` และไม่คงค่าที่สืบทอดมา
+
+## explanation-paragraphs-1 \{#copy-explanation-paragraphs-1\}
+
+โทเค็นประกอบเพียงอย่างเดียวไม่ได้ลงทะเบียนชุดสไตล์ข้อความ ให้เพิ่มโทเค็นขนาดหลักด้วย แม้ค่าที่ต้องการปรับจะมีเพียงความสูงบรรทัดหรือระยะห่างตัวอักษร
+
+## explanation-paragraphs-2 \{#copy-explanation-paragraphs-2\}
+
+โทเค็นประกอบคือค่าที่สูตรคลาส (recipe) นี้ใช้ ไม่ใช่ชื่อคลาสอีกชื่อหนึ่ง การปรับแต่ละค่าแยกกันใช้ `font-<size>`, `leading-<name>` หรือ `tracking-<name>` ภายใต้เงื่อนไขเดียวกัน ยูทิลิตีที่กำหนดพร็อพเพอร์ตีเดียวเหล่านี้จะเรียงอยู่หลังสูตรคลาสของข้อความ และเขียนทับการประกาศที่ตรงกันได้ ลำดับในแอตทริบิวต์ class ไม่ได้เป็นตัวตัดสินผลลัพธ์
+
+## explanation-paragraphs-3 \{#copy-explanation-paragraphs-3\}
+
+สูตรคลาสนี้ไม่ได้โหลดฟอนต์ ไม่ได้เลือกตระกูลฟอนต์หรือน้ำหนัก ไม่ได้เพิ่มระยะห่างภายนอก และไม่ได้กำหนดความกว้างของย่อหน้า การเลือกและผสมชุดสไตล์ข้อความให้เป็นลำดับชั้นอธิบายไว้ในคู่มือไทโปกราฟี
+
+## explanation-links-0-label \{#copy-explanation-links-0-label\}
+
+ฟอนต์
+
+## explanation-links-1-label \{#copy-explanation-links-1-label\}
+
+ความสูงบรรทัด
+
+## explanation-links-2-label \{#copy-explanation-links-2-label\}
+
+ระยะห่างตัวอักษร
+
+## explanation-links-3-label \{#copy-explanation-links-3-label\}
+
+ลำดับของกฎที่สร้างขึ้น
+
+## usage-lead \{#copy-usage-lead\}
+
+กำหนดชุดสไตล์ข้อความหนึ่งชุดให้ย่อหน้า โดยตระกูลฟอนต์ น้ำหนัก และสียังคงกำหนดแยกกันได้
+
+## customize-lead \{#copy-customize-lead\}
+
+เพิ่มชุดสไตล์ข้อความพร้อมโทเค็นประกอบ: `--text-display` จะสร้าง `text-display`
+
+## guide-label \{#copy-guide-label\}
+
+ไทโปกราฟี

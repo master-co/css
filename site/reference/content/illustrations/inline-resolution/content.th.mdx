@@ -1,0 +1,29 @@
+# Reference prose: illustrations/inline-resolution
+
+## title \{#copy-title\}
+
+การแทนค่าแบบ inline เปลี่ยนการอ้างอิงที่เหลืออยู่
+
+## alt \{#copy-alt\}
+
+นิยามธีมแบบปกติและแบบ inline สร้างการอ้างอิงตัวแปรต่างกัน ใน section สีพลัมที่เหมือนกัน โทเค็นแบบปกติยังคงเป็นสีน้ำเงิน ส่วนคลาสแบบ inline อ่านตัวแปรสีพลัมเฉพาะที่
+
+## caption \{#copy-caption\}
+
+ตัวอย่างทั้งสองใช้ bg-brand ในมาร์กอัปเดียวกัน โทเค็นแบบปกติสืบทอดค่าที่หาไว้แล้วที่ root ส่วน inline ทำให้การประกาศที่สร้างขึ้นอ่าน --app-brand บนเอลิเมนต์ที่รับสไตล์
+
+## description-0 \{#copy-description-0\}
+
+การตั้งค่าทั้งสองแบบนิยาม --color-brand: var(--app-brand) เอลิเมนต์ root กำหนด --app-brand เป็น #1d4ed8 และ section ที่ซ้อนอยู่เขียนทับค่านี้เป็น #86198f
+
+## description-1 \{#copy-description-1\}
+
+เมื่อใช้ @theme แบบปกติ คลาส bg-brand จะสร้าง background-color: var(--color-brand) เอลิเมนต์ root คำนวณ --color-brand ได้เป็นสีน้ำเงิน และเอลิเมนต์ที่ซ้อนอยู่ภายในซึ่งใช้ค่านี้จะสืบทอดค่าที่คำนวณแล้วนั้น
+
+## description-2 \{#copy-description-2\}
+
+เมื่อใช้ @theme inline คลาส bg-brand จะสร้าง background-color: var(--app-brand) เอลิเมนต์ที่ใช้ค่าจะอ่านค่าสีพลัมที่สืบทอดมาจาก section ของตัวเอง
+
+## description-3 \{#copy-description-3\}
+
+ช่องสีแสดงพื้นหลังที่ได้ ค่าของ root ในภาพเป็นค่าที่คำนวณแล้ว ไม่ได้หมายความว่าคอมไพเลอร์เป็นผู้ประเมินค่าสี

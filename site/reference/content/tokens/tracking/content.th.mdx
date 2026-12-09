@@ -1,0 +1,61 @@
+# Reference prose: tokens/tracking
+
+## title \{#copy-title\}
+
+ระยะห่างตัวอักษร
+
+## summary \{#copy-summary\}
+
+สเกล letter-spacing ของพรีเซ็ต
+
+## note \{#copy-note\}
+
+คีย์กลุ่ม tight มีความยาวค่าลบอยู่แล้ว ให้ใช้ `tracking-tight` โดยตรง ไม่รองรับรูปแบบโทเค็นที่มีเครื่องหมาย เช่น `-tracking-tight`
+
+## valuesLead \{#copy-valuesLead\}
+
+ค่าพรีเซ็ตที่ไม่ใช่ศูนย์ใช้หน่วย em ซึ่งอิงขนาดฟอนต์ของเอลิเมนต์ที่ประกาศ letter-spacing ไว้ ส่วน `tracking-normal` ให้ค่าศูนย์ หากต้องการคีย์เวิร์ดแบบเนทีฟ ให้ใช้ `(letter-spacing:normal)`
+
+## explanation-title \{#copy-explanation-title\}
+
+ระยะห่างที่สืบทอดมาคงความยาวที่คำนวณแล้วไว้
+
+## explanation-paragraphs-0 \{#copy-explanation-paragraphs-0\}
+
+`tracking-widest` ให้ค่า `.12em` ที่ขนาดฟอนต์ 16px ค่านี้คำนวณได้ 1.92px เอลิเมนต์ลูกที่ใช้ฟอนต์ 32px จะสืบทอดความยาวนั้นไป ระยะห่างไม่ได้เพิ่มเป็นสองเท่าโดยอัตโนมัติ
+
+## explanation-paragraphs-1 \{#copy-explanation-paragraphs-1\}
+
+ใช้ `tracking-widest` กับเอลิเมนต์ลูกเพื่อคำนวณ `.12em` จากขนาดฟอนต์ 32px ของเอลิเมนต์ลูกเอง ซึ่งจะได้ 3.84px ลักษณะนี้ต่างจากอัตราส่วนแบบไม่มีหน่วยที่ใช้ในหน้าความสูงบรรทัด
+
+## explanation-paragraphs-2 \{#copy-explanation-paragraphs-2\}
+
+ระยะห่างตัวอักษรปรับระยะห่างของข้อความ ไม่ได้ยืดรูปทรงของอักขระ ค่านี้อาจเปลี่ยนตำแหน่งการตัดบรรทัด ให้ปล่อยให้คอนเทนเนอร์ขยายได้ และตรวจสอบกับฟอนต์และภาษาที่ใช้จริง
+
+## explanation-paragraphs-3 \{#copy-explanation-paragraphs-3\}
+
+ชุดสไตล์ข้อความ `text-*` มีการประกาศ letter-spacing อยู่ด้วย บนเอลิเมนต์เดียวกันและภายใต้เงื่อนไขเดียวกัน ยูทิลิตี `tracking-*` จะเรียงอยู่หลังสูตรคลาส (recipe) นั้นและเขียนทับระยะห่างได้ หากต้องการความยาวที่ระบุค่าตรงตัว ให้ใช้การประกาศแบบเนทีฟ เช่น `(letter-spacing:-.03em)`
+
+## explanation-links-0-label \{#copy-explanation-links-0-label\}
+
+ความสูงบรรทัด
+
+## explanation-links-1-label \{#copy-explanation-links-1-label\}
+
+โทเค็นประกอบของชุดสไตล์ข้อความ
+
+## explanation-links-2-label \{#copy-explanation-links-2-label\}
+
+พฤติกรรมของระยะห่างตัวอักษรแบบเนทีฟ
+
+## usage-lead \{#copy-usage-lead\}
+
+เปรียบเทียบวลีเดียวกันที่ขนาดฟอนต์เดียวกันด้วยค่าระยะห่างตัวอักษรสองค่า
+
+## customize-lead \{#copy-customize-lead\}
+
+เปลี่ยนค่าพรีเซ็ตหรือเพิ่มโทเค็น: `--tracking-display` จะสร้าง `tracking-display`
+
+## guide-label \{#copy-guide-label\}
+
+ไทโปกราฟี

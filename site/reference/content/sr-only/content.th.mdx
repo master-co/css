@@ -1,0 +1,45 @@
+# Reference prose: sr-only
+
+## title \{#copy-title\}
+
+ข้อความสำหรับโปรแกรมอ่านหน้าจอ
+
+## summary \{#copy-summary\}
+
+ซ่อนข้อความจากการมองเห็น แต่ยังคงข้อความไว้ใน accessibility tree
+
+## note \{#copy-note\}
+
+ใช้คลาสนี้กับข้อความที่ควรให้เทคโนโลยีสิ่งอำนวยความสะดวกยังเข้าถึงได้ คลาสนี้ไม่ใช่วิธีปิดใช้งานเอลิเมนต์หรือนำเอลิเมนต์ออกจากการนำทางด้วยคีย์บอร์ด
+
+## explanation-title \{#copy-explanation-title\}
+
+การตัดการแสดงผลแยกจากการกำหนดชื่อที่เข้าถึงได้
+
+## explanation-paragraphs-0 \{#copy-explanation-paragraphs-0\}
+
+`sr-only` นำเอลิเมนต์ออกจากโฟลว์ปกติ กำหนดกล่องขนาด 1px และตัดส่วนที่วาดไม่ให้มองเห็น คลาสนี้ไม่ใช้ `display: none`, `visibility: hidden` หรือ `aria-hidden` ข้อความจึงยังเป็นส่วนหนึ่งของชื่อที่เข้าถึงได้ (accessible name) ได้
+
+## explanation-paragraphs-1 \{#copy-explanation-paragraphs-1\}
+
+ใส่คลาสนี้ที่ข้อความป้ายกำกับภายในตัวควบคุม ให้ตัวควบคุมเองยังมองเห็นได้และรับโฟกัสได้ ไอคอนที่ระบุ `aria-hidden="true"` จะไม่อยู่ในชื่อ จึงเหลือเพียงข้อความที่อธิบายการกระทำนั้น
+
+## explanation-paragraphs-2 \{#copy-explanation-paragraphs-2\}
+
+อย่าใส่ตัวควบคุมที่รับโฟกัสได้ไว้ในพื้นที่ที่ตัดการแสดงผลไว้ตลอดเวลา เพราะผู้ใช้คีย์บอร์ดอาจไปถึงตัวควบคุมที่มองไม่เห็น ลิงก์ข้ามไปยังเนื้อหา (skip link) ต้องมีสไตล์ของตัวเองที่ทำให้มองเห็นเมื่อได้รับโฟกัส พรีเซ็ตไม่มียูทิลิตี `not-sr-only` สำหรับย้อนผลของคลาสนี้
+
+## explanation-paragraphs-3 \{#copy-explanation-paragraphs-3\}
+
+หากเอลิเมนต์บรรพบุรุษนำทรีย่อยออกจาก accessibility tree ข้อความนี้ก็จะออกจาก accessibility tree ไปด้วย `sr-only` ไม่สามารถหักล้าง `hidden`, `display: none` หรือ `aria-hidden="true"` ที่อยู่บนเอลิเมนต์บรรพบุรุษได้ ให้ทดสอบบทบาท (role) และชื่อที่ได้กับตัวควบคุมจริง
+
+## explanation-links-0-label \{#copy-explanation-links-0-label\}
+
+ชื่อที่เข้าถึงได้
+
+## usage-lead \{#copy-usage-lead\}
+
+ตั้งชื่อให้ลิงก์ที่มีเพียงไอคอนซึ่งพาไปยังนิยามยูทิลิตีด้านล่าง
+
+## caption \{#copy-caption\}
+
+ชื่อที่เข้าถึงได้ของลิงก์คือ “Read the utility definition” และลูกศรไม่รวมอยู่ในชื่อนั้น

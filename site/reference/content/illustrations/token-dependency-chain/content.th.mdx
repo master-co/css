@@ -1,0 +1,25 @@
+# Reference prose: illustrations/token-dependency-chain
+
+## title \{#copy-title\}
+
+โทเค็นที่ใช้งานจะนำดีเพนเดนซีของตัวเองมาด้วย
+
+## alt \{#copy-alt\}
+
+fg-action โยงไปถึง color-action แล้วต่อไปยัง color-brand ส่วนโทเค็น color-unused ที่แยกอยู่ต่างหากไม่มีการเชื่อมโยงกับสายนั้น
+
+## caption \{#copy-caption\}
+
+ลูกศรหมายถึง “อ้างอิง” ไม่ใช่ลำดับการทำงานหรือลำดับความสำคัญในคาสเคด ตัวอย่างนี้ไม่มีโทเค็นแบบ static ไม่มี safelist และไม่มีผู้ใช้โทเค็นรายอื่น
+
+## description-0 \{#copy-description-0\}
+
+ธีมกำหนด --color-action: var(--color-brand), --color-brand: #175cff และ --color-unused ที่ไม่เกี่ยวข้อง
+
+## description-1 \{#copy-description-1\}
+
+การใช้ fg-action ทำให้ --color-action และดีเพนเดนซีทางอ้อม --color-brand คงอยู่ในเลเยอร์ theme
+
+## description-2 \{#copy-description-2\}
+
+โทเค็นที่ไม่เกี่ยวข้องไม่มีรากการใช้งาน (usage root) ในตัวอย่างนี้ จึงไม่ถูกสร้างออกมา การประกาศ color ที่สร้างขึ้นยังคงใช้ var(--color-action) โดยเบราว์เซอร์เป็นผู้หาค่า

@@ -1,8 +1,8 @@
 ---
 {
   "title": "ตั้งค่า Master CSS ใน Webpack, Rspack และ Rsbuild",
-  "description": "เชื่อมต่อ CSS entry และปลั๊กอิน HTML ใน Webpack, Rspack หรือ Rsbuild และตรวจสอบ stylesheet สำหรับ production",
-  "category": "การผสานรวม"
+  "description": "เชื่อมไฟล์ entry ของ CSS และปลั๊กอิน HTML ใน Webpack, Rspack หรือ Rsbuild แล้วตรวจสอบสไตล์ชีตสำหรับโปรดักชัน",
+  "category": "อินทิเกรชัน"
 }
 ---
 
@@ -19,7 +19,7 @@ import dark from '~/site/assets/images/integrations/webpack/cover-dark.webp'
 
 <IntegrationCover images={{ light, dark }} alt="Master CSS × webpack" />
 
-Build Master CSS เข้ากับแอปพลิเคชัน Webpack, Rspack หรือ Rsbuild ทั้งสามตัวใช้ `@master/css-webpack`: CSS entry เป็นตัวให้คำนิยาม ปลั๊กอินสร้างกฎของ utility และปลั๊กอิน HTML เชื่อมต่อเอาต์พุตเข้ากับหน้าเว็บ เริ่มจากแอปพลิเคชันที่ทำงานได้ซึ่งมี entry และเทมเพลต HTML
+บิลด์ Master CSS เข้ากับแอปพลิเคชัน Webpack, Rspack หรือ Rsbuild ทั้งสามตัวใช้ `@master/css-webpack`: ไฟล์ entry ของ CSS ให้นิยามต่าง ๆ ปลั๊กอินสร้างกฎของยูทิลิตี และปลั๊กอิน HTML ลิงก์เอาต์พุตเข้ากับหน้าเว็บ เริ่มจากแอปพลิเคชันที่ทำงานได้และมีไฟล์ entry กับเทมเพลต HTML อยู่แล้ว
 
 ## การติดตั้ง \{#installation\}
 
@@ -27,7 +27,7 @@ Build Master CSS เข้ากับแอปพลิเคชัน Webpack,
   <Step $row>
     <StepL>
       ### เพิ่ม Master CSS \{#add-master-css\}
-      ในโปรเจกต์ [Webpack](https://webpack.js.org/guides/getting-started/), [Rspack](https://rspack.dev/guide/start/quick-start) หรือ [Rsbuild](https://rsbuild.rs/guide/start/quick-start) ที่มีอยู่แล้ว ให้รันตัวติดตั้งจากรูทของโปรเจกต์พร้อม `--framework webpack`, `rspack` หรือ `rsbuild` โหมด static เป็นค่าเริ่มต้น: ระบบจะลงทะเบียนปลั๊กอินและสร้าง `src/index.css`
+      ในโปรเจกต์ [Webpack](https://webpack.js.org/guides/getting-started/), [Rspack](https://rspack.dev/guide/start/quick-start) หรือ [Rsbuild](https://rsbuild.rs/guide/start/quick-start) ที่มีอยู่ ให้รันตัวติดตั้งจากรูทของโปรเจกต์พร้อม `--framework webpack`, `rspack` หรือ `rsbuild` โหมดสแตติกเป็นค่าเริ่มต้น: ตัวติดตั้งจะลงทะเบียนปลั๊กอินและสร้าง `src/index.css`
     </StepL>
     <StepR>
       ```bash
@@ -37,8 +37,8 @@ Build Master CSS เข้ากับแอปพลิเคชัน Webpack,
   </Step>
   <Step $row>
     <StepL>
-      ### นำเข้า CSS entry \{#import-the-css-entry\}
-      ตัวติดตั้งจะสร้าง `src/index.css` พร้อม `@import '@master/css';` ให้นำเข้าไฟล์นี้จาก JavaScript หรือ TypeScript entry ของแอปพลิเคชัน โดยคงโค้ด mount เดิมไว้ ใช้ global entry เพื่อให้ทุกหน้าที่ต้องการ utility เหล่านี้โหลดมัน
+      ### นำเข้าไฟล์ entry ของ CSS \{#import-the-css-entry\}
+      ตัวติดตั้งจะสร้าง `src/index.css` ที่มี `@import '@master/css';` ให้นำเข้าไฟล์นี้จากไฟล์ entry ที่เป็น JavaScript หรือ TypeScript ของแอปพลิเคชัน โดยคงโค้ดสำหรับ mount แอปที่มีอยู่ไว้ตามเดิม ใช้ไฟล์ entry ส่วนกลางเพื่อให้ทุกหน้าที่ต้องใช้ยูทิลิตีเหล่านี้โหลดไฟล์นี้
     </StepL>
     <StepR>
       ```js name=src/index.js
@@ -48,8 +48,8 @@ Build Master CSS เข้ากับแอปพลิเคชัน Webpack,
   </Step>
   <Step $row>
     <StepL>
-      ### รวมเทมเพลต HTML \{#include-html-template\}
-      หากคุณวางย่อหน้าไว้ในเทมเพลต `index.html` แบบสแตนด์อโลน ให้รวมไฟล์นั้นด้วย `@source` เส้นทางจะอ้างอิงเทียบกับ `src/index.css` ให้ปรับเส้นทางหากปลั๊กอิน HTML ของคุณใช้เทมเพลตอื่น คลาสใน component ของเฟรมเวิร์กจะถูกตรวจจับจาก module graph
+      ### รวมเทมเพลต HTML ในการสแกน \{#include-html-template\}
+      หากวางย่อหน้าตัวอย่างไว้ในเทมเพลต `index.html` ที่แยกเป็นไฟล์เดี่ยว ให้รวมไฟล์นั้นเข้ามาด้วย `@source` พาธนี้อ้างอิงจาก `src/index.css` ให้ปรับพาธหากปลั๊กอิน HTML ของคุณใช้เทมเพลตอื่น ส่วนคลาสในคอมโพเนนต์ของเฟรมเวิร์กจะตรวจพบได้จากกราฟโมดูล (module graph)
     </StepL>
     <StepR>
       ```css name=src/index.css
@@ -60,7 +60,7 @@ Build Master CSS เข้ากับแอปพลิเคชัน Webpack,
   </Step>
   <Step>
     ### เริ่มใช้งาน Master CSS \{#start-using-master-css\}
-    วางย่อหน้าลงในเทมเพลต HTML หรือ component ของเฟรมเวิร์ก จากนั้นเริ่ม dev server หลังจากแก้ไขเทมเพลตแบบสแตนด์อโลน ให้โหลดหน้าใหม่เมื่อ dev server build ใหม่เสร็จแล้ว
+    วางย่อหน้าตัวอย่างในเทมเพลต HTML หรือคอมโพเนนต์ของเฟรมเวิร์ก แล้วเริ่มเซิร์ฟเวอร์สำหรับพัฒนา หลังแก้ไขเทมเพลตที่แยกเป็นไฟล์เดี่ยว ให้โหลดหน้าใหม่เมื่อเซิร์ฟเวอร์สำหรับพัฒนาบิลด์ใหม่เสร็จแล้ว
   </Step>
   <InstallationPreview>
 
@@ -83,11 +83,11 @@ Build Master CSS เข้ากับแอปพลิเคชัน Webpack,
   </InstallationPreview>
 </StepSection>
 
-## การตั้งค่า Bundler \{#configuration\}
-ตัวติดตั้งจะเขียนส่วนตั้งค่าของ Master CSS ให้ ให้ผสานเข้ากับการตั้งค่าที่มีอยู่ โดยคงปลั๊กอินของเฟรมเวิร์ก entry points และการสร้าง HTML เดิมไว้ และลงทะเบียนปลั๊กอินเพียงครั้งเดียว
+## การตั้งค่าบันเดิลเลอร์ \{#configuration\}
+ตัวติดตั้งจะเขียนส่วนที่เกี่ยวกับ Master CSS ในการตั้งค่า ให้รวมส่วนนี้เข้ากับการตั้งค่าที่มีอยู่ โดยคงปลั๊กอินของเฟรมเวิร์ก ไฟล์ entry และการสร้าง HTML ไว้ และลงทะเบียนปลั๊กอินเพียงครั้งเดียว
 
 ### Webpack \{#webpack\}
-ปลั๊กอินต้องการการจัดการ native CSS และ `HtmlWebpackPlugin` เพื่อส่งมอบ stylesheet ที่สร้างขึ้น:
+ปลั๊กอินต้องใช้การจัดการ CSS แบบเนทีฟและ `HtmlWebpackPlugin` เพื่อส่งสไตล์ชีตที่สร้างขึ้นไปยังหน้าเว็บ:
 
 ```js name=webpack.config.mjs
 import HtmlWebpackPlugin from 'html-webpack-plugin'
@@ -107,7 +107,7 @@ export default {
 ```
 
 ### Rspack \{#rspack\}
-Rspack ใช้ปลั๊กอินที่เข้ากันได้กับ Webpack ตัวเดียวกันร่วมกับการรองรับ CSS ในตัวและ `HtmlRspackPlugin`:
+Rspack ใช้ปลั๊กอินตัวเดียวกันที่เข้ากันได้กับ Webpack ร่วมกับการรองรับ CSS ในตัวของ Rspack และ `HtmlRspackPlugin`:
 
 ```js name=rspack.config.mjs
 import { HtmlRspackPlugin } from '@rspack/core'
@@ -131,7 +131,7 @@ export default {
 ```
 
 ### Rsbuild \{#rsbuild\}
-Rsbuild ลงทะเบียนปลั๊กอินผ่าน hook `tools.rspack` ให้คงปลั๊กอินของเฟรมเวิร์กและ entry ที่ mount แอปพลิเคชันไว้ hook นี้เพียงแค่เพิ่มการประมวลผลของ Master CSS เท่านั้น
+Rsbuild ลงทะเบียนปลั๊กอินผ่านฮุก `tools.rspack` คงปลั๊กอินของเฟรมเวิร์กและไฟล์ entry ที่ mount แอปพลิเคชันไว้ ฮุกนี้เพียงเพิ่มการประมวลผลของ Master CSS
 
 ```ts name=rsbuild.config.ts
 import { defineConfig } from '@rsbuild/core'
@@ -148,7 +148,7 @@ export default defineConfig({
 })
 ```
 
-ในโปรเจกต์เริ่มต้นแบบ React ให้วางย่อหน้าไว้ใน `src/App.tsx`:
+ในโปรเจกต์ตั้งต้น (starter) ของ React ให้วางย่อหน้าตัวอย่างใน `src/App.tsx`:
 
 ```tsx name=src/App.tsx
 export default function App() {
@@ -161,13 +161,13 @@ export default function App() {
 ```
 
 ## ตรวจสอบการตั้งค่า \{#check-the-setup\}
-ขั้นแรก เปลี่ยน `p-md` เป็น `p-lg` ในต้นทางขณะที่ dev server ทำงานอยู่ ระยะห่างภายในของย่อหน้าควรขยายจาก `1rem` เป็น `1.5rem` จากนั้นคืนค่าเดิม
+ขั้นแรก ขณะที่เซิร์ฟเวอร์สำหรับพัฒนายังทำงานอยู่ ให้เปลี่ยน `p-md` เป็น `p-lg` ในซอร์ส ระยะห่างภายในของย่อหน้าควรเพิ่มจาก `1rem` เป็น `1.5rem` จากนั้นเปลี่ยนกลับดังเดิม
 
-Build ด้วยคำสั่งสำหรับ bundler ของคุณ:
+บิลด์ด้วยคำสั่งของบันเดิลเลอร์ที่ใช้:
 
 <DocumentComparison>
 
-| Bundler | Production build |
+| บันเดิลเลอร์ | บิลด์โปรดักชัน |
 | --- | --- |
 | Webpack | `npx webpack --mode production` |
 | Rspack | `npx rspack build --mode production` |
@@ -175,35 +175,35 @@ Build ด้วยคำสั่งสำหรับ bundler ของคุ�
 
 </DocumentComparison>
 
-ให้บริการไดเรกทอรีที่ถูกปล่อยออกมาด้วย HTTP server ย่อหน้าควรมีระยะห่างภายใน `1rem`, พื้นผิวที่ยกขึ้น และมุมโค้ง ในโหมด static ยูทิลิตี้ของมันมาจาก CSS ที่ลิงก์ไว้โดยไม่มีรันไทม์ของ Master CSS เนื้อหาในเทมเพลต HTML ยังคงถูกจัดสไตล์เมื่อปิดการใช้งาน JavaScript ส่วนเฟรมเวิร์กที่เรนเดอร์ฝั่งไคลเอนต์ยังคงต้องการ JavaScript เพื่อสร้างเนื้อหา
+เสิร์ฟไดเรกทอรีที่ได้จากการบิลด์ด้วยเซิร์ฟเวอร์ HTTP ย่อหน้าควรมีระยะห่างภายใน `1rem` พื้นผิวแบบยกระดับ และมุมโค้งมน ในโหมดสแตติก ยูทิลิตีของย่อหน้ามาจาก CSS ที่ลิงก์ไว้โดยไม่มีรันไทม์ของ Master CSS เนื้อหาในเทมเพลต HTML ยังคงมีสไตล์แม้ปิด JavaScript แต่เฟรมเวิร์กที่เรนเดอร์ฝั่งไคลเอนต์ยังต้องใช้ JavaScript เพื่อสร้างเนื้อหา
 
-ปลั๊กอิน HTML จะปล่อยลิงก์ stylesheet และ runtime script ใดๆ ออกมา ไฟล์ที่ให้บริการโดยตรงจาก static directory ของเซิร์ฟเวอร์พัฒนาจะไม่ได้รับสิ่งเหล่านั้น หากคำขอ CSS ขาดหายไป ให้ตรวจสอบการสร้าง HTML ก่อน หากโหลดได้แต่ไม่มี utility ให้ตรวจสอบ CSS entry, การจัดการ native CSS และการลงทะเบียนปลั๊กอิน
+ปลั๊กอิน HTML สร้างลิงก์สไตล์ชีตและสคริปต์รันไทม์ (ถ้ามี) ไฟล์ที่เสิร์ฟจากไดเรกทอรีสแตติกของเซิร์ฟเวอร์สำหรับพัฒนาโดยตรงจะไม่ได้รับสิ่งเหล่านี้ หากไม่มีคำขอ CSS ให้ตรวจการสร้าง HTML ก่อน หากโหลดได้แต่ไม่มียูทิลิตี ให้ตรวจไฟล์ entry ของ CSS การจัดการ CSS แบบเนทีฟ และการลงทะเบียนปลั๊กอิน
 
-ชอบ Master CSS ไหม? [ติดดาวบน GitHub](https://github.com/master-co/css) เพื่อช่วยให้นักพัฒนาคนอื่นค้นพบ
+หากชอบ Master CSS [กดดาวให้บน GitHub](https://github.com/master-co/css) เพื่อช่วยให้นักพัฒนาคนอื่นพบโปรเจกต์นี้
 
 ---
 
 ## เลือกโหมดการเรนเดอร์อื่น \{#rendering-modes\}
-โหมด static เป็นค่าเริ่มต้น ตัวเลือก `mode` ของปลั๊กอินจะเลือกการส่งมอบแบบอื่น และปลั๊กอิน HTML จะพกพา runtime script ของมันไปด้วย:
+โหมดสแตติกเป็นค่าเริ่มต้น ตัวเลือก `mode` ของปลั๊กอินใช้เลือกวิธีส่ง CSS แบบอื่น และปลั๊กอิน HTML จะนำสคริปต์รันไทม์ของโหมดนั้นไปใส่ในหน้า:
 
-| โหมด | ตัวเลือกปลั๊กอิน | ตัวเลือกตัวติดตั้ง |
+| โหมด | ตัวเลือกของปลั๊กอิน | ตัวเลือกของตัวติดตั้ง |
 | --- | --- | --- |
-| Static | `mode: 'static'` | ไม่มี |
-| Prerender | `mode: 'prerender'` | `--mode prerender` |
-| Runtime | `mode: 'runtime'` | `--mode runtime` |
-| Progressive | `mode: 'progressive'` | `--mode progressive` |
+| สแตติก | `mode: 'static'` | ไม่มี |
+| พรีเรนเดอร์ | `mode: 'prerender'` | `--mode prerender` |
+| รันไทม์ | `mode: 'runtime'` | `--mode runtime` |
+| โปรเกรสซีฟ | `mode: 'progressive'` | `--mode progressive` |
 
-ปลั๊กอิน Webpack รองรับ `prerender` และ `progressive` ด้วย Webpack แบบสแตนด์อโลนในโหมด `prerender` จะสร้าง CSS ที่สแกนได้เหมือนกับ `static` ในโหมด `progressive` ปลั๊กอินจะส่งมอบรันไทม์ฝั่งเบราว์เซอร์ หากต้องการสร้าง CSS เริ่มต้นจากเอกสารที่เรนเดอร์แล้วในโหมดใดโหมดหนึ่ง โฮสต์ HTML ต้องเรียกใช้ [server renderer](/guide/rendering-modes#pre-rendering--ssg-ssr) และให้ข้อมูล hydration สำหรับ `progressive`
+ปลั๊กอิน Webpack รับ `prerender` และ `progressive` ได้ด้วย Webpack ที่ใช้งานเดี่ยว ๆ ในโหมด `prerender` จะสร้าง CSS จากการสแกนแบบเดียวกับ `static` ในโหมด `progressive` ปลั๊กอินจะจัดหารันไทม์ฝั่งเบราว์เซอร์ให้ หากต้องการสร้าง CSS ตั้งต้นจากเอกสารที่เรนเดอร์แล้วในโหมดใดโหมดหนึ่ง โฮสต์ที่ให้บริการ HTML ต้องเรียก [ตัวเรนเดอร์ฝั่งเซิร์ฟเวอร์](/guide/rendering-modes#pre-rendering--ssg-ssr) และต้องส่งข้อมูลไฮเดรชันด้วยสำหรับ `progressive`
 
 <DocumentDisclosure title="สร้างคลาสใหม่ในเบราว์เซอร์">
 
-รันตัวติดตั้งด้วย `--mode runtime` และค่า `--framework` ของคุณ ระบบจะตั้งค่าตัวเลือกปลั๊กอินเป็น `mode: 'runtime'`:
+รันตัวติดตั้งพร้อม `--mode runtime` และค่า `--framework` ของคุณ ตัวติดตั้งจะตั้งตัวเลือกของปลั๊กอินเป็น `mode: 'runtime'`:
 
 ```bash
 npm create @master/css@VERSION -- --framework webpack --mode runtime --yes
 ```
 
-Build และให้บริการเอาต์พุต production HTML ที่ถูกปล่อยออกมาควรโหลด runtime script ของ Master CSS หลังเริ่มทำงาน ให้รันคำสั่งนี้ในคอนโซลของเบราว์เซอร์ ย่อหน้าควรมีเส้นใต้เพิ่มขึ้นโดยไม่ต้อง build ใหม่:
+บิลด์และเสิร์ฟเอาต์พุตสำหรับโปรดักชัน HTML ที่สร้างขึ้นควรโหลดสคริปต์รันไทม์ของ Master CSS หลังหน้าเริ่มทำงานแล้ว ให้รันโค้ดนี้ในคอนโซลของเบราว์เซอร์ ย่อหน้าควรมีเส้นใต้โดยไม่ต้องบิลด์ใหม่:
 
 ```js
 document.querySelector('#master-check').classList.add('underline')

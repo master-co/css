@@ -1,0 +1,317 @@
+# Reference prose: tools/mcp
+
+## editorial-mastercss_suggest_classes-purpose \{#copy-editorial-mastercss_suggest_classes-purpose\}
+
+เสนอคลาสสำหรับบล็อกการประกาศ CSS ที่แยกออกมาเดี่ยว ๆ โดยใช้แมนิเฟสต์ที่ใช้งานอยู่ ให้อ่าน `remainingCss` และ `validation` แยกกัน ความสอดคล้องของการประกาศไม่ได้พิสูจน์พฤติกรรมของคาสเคดรอบข้างหรือพฤติกรรมของเบราว์เซอร์
+
+## editorial-mastercss_suggest_classes-lifecycle \{#copy-editorial-mastercss_suggest_classes-lifecycle\}
+
+การทำงานนี้ไม่เขียนไฟล์ใด ๆ บล็อกที่ไม่แน่ชัดจะคงไว้ทั้งบล็อกในรูป CSS เนทีฟ
+
+## editorial-mastercss_workspace_info-purpose \{#copy-editorial-mastercss_workspace_info-purpose\}
+
+เริ่มจากเครื่องมือนี้เพื่อยืนยันรูทของเซิร์ฟเวอร์ การหาตำแหน่งแพ็กเกจ และไฟล์ entry ของ CSS ที่ค้นพบ ก่อนตีความผลลัพธ์ที่ขึ้นกับโปรเจกต์
+
+## editorial-mastercss_workspace_info-lifecycle \{#copy-editorial-mastercss_workspace_info-lifecycle\}
+
+การทำงานนี้ไม่เขียนไฟล์ในเวิร์กสเปซ
+
+## editorial-mastercss_setup_audit-purpose \{#copy-editorial-mastercss_setup_audit-purpose\}
+
+ตรวจหาแพ็กเกจที่ขาดหาย ไฟล์ entry ของ CSS ที่ค้นไม่พบ และการตั้งค่าอินทิเกรชัน หลังจากตรวจสอบรูทของเวิร์กสเปซแล้ว
+
+## editorial-mastercss_setup_audit-lifecycle \{#copy-editorial-mastercss_setup_audit-lifecycle\}
+
+การทำงานนี้ไม่เขียนไฟล์ในเวิร์กสเปซ
+
+## editorial-mastercss_inspect_class-purpose \{#copy-editorial-mastercss_inspect_class-purpose\}
+
+ตรวจสอบว่าแมนิเฟสต์ที่ใช้งานอยู่ตีความคลาสหนึ่งคลาสอย่างไร หากคำถามคือการสแกนโปรเจกต์พบคลาสนั้นจริงหรือไม่ ให้ใช้ `mastercss_trace_class`
+
+## editorial-mastercss_inspect_class-lifecycle \{#copy-editorial-mastercss_inspect_class-lifecycle\}
+
+การทำงานนี้ไม่เขียนไฟล์ในเวิร์กสเปซ
+
+## editorial-mastercss_trace_class-purpose \{#copy-editorial-mastercss_trace_class-purpose\}
+
+เทรซคลาสผ่านการค้นหาซอร์ส สถานะของตัวสแกน และ CSS ที่สร้างขึ้น เพื่ออธิบายว่าเหตุใดคลาสนั้นจึงมีอยู่หรือหายไป
+
+## editorial-mastercss_trace_class-lifecycle \{#copy-editorial-mastercss_trace_class-lifecycle\}
+
+การทำงานนี้ไม่เขียนไฟล์ในเวิร์กสเปซ
+
+## editorial-mastercss_extract_classes-purpose \{#copy-editorial-mastercss_extract_classes-purpose\}
+
+ค้นหาโทเค็นคลาสแบบตรงตัวและตำแหน่งในซอร์สภายในบัฟเฟอร์ หรือตรวจสอบการดึงคลาสในไฟล์โปรเจกต์ที่เลือก
+
+## editorial-mastercss_extract_classes-lifecycle \{#copy-editorial-mastercss_extract_classes-lifecycle\}
+
+การทำงานนี้ไม่เขียนไฟล์ในเวิร์กสเปซ
+
+## editorial-mastercss_inspect_directives-purpose \{#copy-editorial-mastercss_inspect_directives-purpose\}
+
+ตรวจสอบโครงสร้างของไดเรกทีฟและผลของการคอมไพล์จากไฟล์ entry ของสไตล์ชีตหรือบัฟเฟอร์ CSS ให้ระบุ `entryPath` หรือ `content` เพราะออบเจ็กต์อาร์กิวเมนต์ที่ว่างเปล่าคอมไพล์ไม่ได้
+
+## editorial-mastercss_inspect_directives-lifecycle \{#copy-editorial-mastercss_inspect_directives-lifecycle\}
+
+การทำงานนี้ไม่เขียนไฟล์ในเวิร์กสเปซ
+
+## editorial-mastercss_render_css-purpose \{#copy-editorial-mastercss_render_css-purpose\}
+
+สร้าง CSS สำหรับรายการคลาสแบบลิเทอรัลขนาดเล็กหรือส่วนย่อยของ HTML โดยใช้บริบทของโปรเจกต์ที่เชื่อมต่ออยู่
+
+## editorial-mastercss_render_css-lifecycle \{#copy-editorial-mastercss_render_css-lifecycle\}
+
+การทำงานนี้ไม่เขียนไฟล์ในเวิร์กสเปซ
+
+## editorial-mastercss_scan_project-purpose \{#copy-editorial-mastercss_scan_project-purpose\}
+
+ตรวจสอบไฟล์ที่สแกน ไฟล์ entry ของสไตล์ชีต CSS ที่สร้างขึ้น และการตรวจหาคลาสที่ขาดหายซึ่งเลือกเปิดได้ ในขอบเขตซอร์สที่เลือก เพิ่มการตรวจสอบระบบการออกแบบเพื่อตรวจการอ้างอิงโทเค็นและนโยบายใน CSS ของโปรเจกต์ที่อยู่ในการดูแล
+
+## editorial-mastercss_scan_project-lifecycle \{#copy-editorial-mastercss_scan_project-lifecycle\}
+
+การทำงานนี้ไม่เขียนไฟล์ในเวิร์กสเปซ
+
+## editorial-mastercss_manifest_query-purpose \{#copy-editorial-mastercss_manifest_query-purpose\}
+
+ค้นหาโทเค็น ยูทิลิตี มิกซ์อินเนทีฟ custom media และตระกูลโทเค็นในรูปแบบมาตรฐานในแมนิเฟสต์ที่ใช้งานอยู่
+
+## editorial-mastercss_manifest_query-lifecycle \{#copy-editorial-mastercss_manifest_query-lifecycle\}
+
+การทำงานนี้ไม่เขียนไฟล์ในเวิร์กสเปซ
+
+## editorial-mastercss_css_compare-purpose \{#copy-editorial-mastercss_css_compare-purpose\}
+
+ส่งสแนปชอตของโปรเจกต์ทั้งสองชุดเพื่อเปรียบเทียบนิยามที่เป็นอิสระต่อกันและจุดใช้งานที่ทราบ รวมถึงการแก้ไขที่มาร์กอัปไม่เปลี่ยน มิฉะนั้นให้เปรียบเทียบชุดคลาสสองชุดโดยใช้แมนิเฟสต์ที่ใช้งานอยู่ตัวเดียวกัน ผลลัพธ์อธิบายความแตกต่างของ CSS ที่สร้างขึ้น แต่ไม่ได้ยืนยันว่าผลทางภาพเหมือนกัน
+
+## editorial-mastercss_css_compare-lifecycle \{#copy-editorial-mastercss_css_compare-lifecycle\}
+
+การทำงานนี้ไม่เขียนไฟล์ในเวิร์กสเปซ
+
+## editorial-mastercss_lint_project-purpose \{#copy-editorial-mastercss_lint_project-purpose\}
+
+รันการวินิจฉัยคลาสแบบเนทีฟกับไฟล์ที่เลือก ในเพย์โหลด lint v5 ฟิลด์ `coverage.checkedFiles` แสดงรายการอินพุตที่ตรวจแล้ว `summary.checkedFiles` นับจำนวนอินพุตเหล่านั้น และ `summary.filesWithDiagnostics` นับไฟล์ที่มีผลการวินิจฉัย ฟิลด์ `files` มีเฉพาะผลการวินิจฉัย ค่า `coverage.status` เป็น `complete` หรือ `no-inputs` และผลการวินิจฉัยที่เป็นศูนย์ขณะไม่มีอินพุตไม่ได้หมายความว่าซอร์สผ่านการตรวจ ฟิลด์ `coverage.description` อธิบายฟิลด์เหล่านี้: ไฟล์ entry ของสไตล์ชีตในแมนิเฟสต์ไม่ใช่อินพุตซอร์สที่นำมา lint ความล้มเหลวของแมนิเฟสต์ยังคงเป็นผลลัพธ์ข้อผิดพลาดของ MCP ให้ใช้คำสั่ง ESLint ของโปรเจกต์แยกต่างหากสำหรับ parser การตั้งค่าปลั๊กอิน และกฎของทีม
+
+## editorial-mastercss_lint_project-lifecycle \{#copy-editorial-mastercss_lint_project-lifecycle\}
+
+การทำงานนี้ไม่เขียนไฟล์ในเวิร์กสเปซ
+
+## editorial-mastercss_lint_content-purpose \{#copy-editorial-mastercss_lint_content-purpose\}
+
+ตรวจบัฟเฟอร์ซอร์สที่ยังไม่ได้บันทึกด้วยการวินิจฉัยคลาสแบบเนทีฟและแมนิเฟสต์ของเวิร์กสเปซที่เชื่อมต่ออยู่ เพย์โหลด lint v5 รายงานพาธเสมือนของบัฟเฟอร์ใน `coverage.checkedFiles` และรายงาน `summary.checkedFiles: 1` แม้บัฟเฟอร์จะไม่มีปัญหา สำหรับบัฟเฟอร์ที่ไม่มีปัญหา `summary.filesWithDiagnostics` จะเป็นศูนย์ และ `files` จะว่างเปล่า ความครอบคลุม (coverage) อธิบายบัฟเฟอร์นี้และกฎ lint ที่เปิดใช้ ไม่ใช่พฤติกรรมของเบราว์เซอร์หรือทั้งโปรเจกต์
+
+## editorial-mastercss_lint_content-lifecycle \{#copy-editorial-mastercss_lint_content-lifecycle\}
+
+การทำงานนี้ไม่เขียนไฟล์ในเวิร์กสเปซ
+
+## editorial-mastercss_suggest_syntax-purpose \{#copy-editorial-mastercss_suggest_syntax-purpose\}
+
+ขอรายการคำแนะนำสำหรับการเติมโค้ดอัตโนมัติและข้อมูลเมื่อชี้เมาส์จาก language service ณ ตำแหน่งหนึ่งในเอกสารที่ยังไม่ได้บันทึก
+
+## editorial-mastercss_suggest_syntax-lifecycle \{#copy-editorial-mastercss_suggest_syntax-lifecycle\}
+
+การทำงานนี้ไม่เขียนไฟล์ในเวิร์กสเปซ
+
+## editorial-mastercss_contract_list-purpose \{#copy-editorial-mastercss_contract_list-purpose\}
+
+ค้นหาข้อตกลงคอมโพเนนต์จากระบบการออกแบบที่เวิร์กสเปซนี้พึ่งพา โดยรวมเข้ากับข้อตกลงของโปรเจกต์เอง กรองด้วย `query`, `tier` หรือ `category` และทุกรายการระบุ `source` ของตน รายการว่างที่มี `note` หมายความว่าไม่มีสิ่งใดประกาศข้อตกลงไว้ ไม่ใช่ความล้มเหลว
+
+## editorial-mastercss_contract_list-lifecycle \{#copy-editorial-mastercss_contract_list-lifecycle\}
+
+การทำงานนี้ไม่เขียนไฟล์ในเวิร์กสเปซและไม่รันโค้ดของแพ็กเกจ
+
+## editorial-mastercss_contract_get-purpose \{#copy-editorial-mastercss_contract_get-purpose\}
+
+อ่านข้อตกลงฉบับเต็มหนึ่งฉบับก่อนเขียนมาร์กอัปของคอมโพเนนต์นั้น ได้แก่ คลาสและตำแหน่งที่ต้องใส่ สถานะ พร็อพเพอร์ตีสาธารณะ และตัวอย่างที่เล็กที่สุดที่ยังถูกต้อง `name` คือชื่อข้อตกลงหรือคลาสใดก็ได้ที่ข้อตกลงนิยามไว้ ดังนั้น `btn-primary` จะคืนข้อตกลงของปุ่ม ชื่อที่ไม่รู้จักจะได้ผลลัพธ์ข้อผิดพลาดที่แสดงชื่อข้อตกลงและชื่อคลาสที่ใกล้เคียงที่สุด
+
+## editorial-mastercss_contract_get-lifecycle \{#copy-editorial-mastercss_contract_get-lifecycle\}
+
+การทำงานนี้ไม่เขียนไฟล์ในเวิร์กสเปซและไม่รันโค้ดของแพ็กเกจ
+
+## editorial-mastercss_contract_check-purpose \{#copy-editorial-mastercss_contract_check-purpose\}
+
+ตรวจบัฟเฟอร์ที่ยังไม่ได้บันทึก (`content` โดยระบุ `filePath` สำหรับข้อความได้หากต้องการ) หรือไฟล์ของโปรเจกต์ (`patterns`) เทียบกับข้อตกลงที่รวมแล้ว ผลการวินิจฉัยมาจากตัวตรวจที่ระบบการออกแบบซึ่งเป็นดีเพนเดนซีประกาศไว้ และ `checkers` ระบุตัวตรวจแต่ละตัวที่ได้รัน ค่า `classValidation` และ `strict` รายงานว่าแมนิเฟสต์ของโปรเจกต์ได้บอกตัวตรวจหรือไม่ว่ามีคลาสอื่นใดอยู่บ้าง ค่า `coverage.status` จะเป็น `no-checker` หรือ `no-contracts` เมื่อไม่มีสิ่งใดได้รัน และผลการวินิจฉัยที่เป็นศูนย์ในกรณีนั้นไม่ได้ยืนยันสิ่งใดเลย
+
+## editorial-mastercss_contract_check-lifecycle \{#copy-editorial-mastercss_contract_check-lifecycle\}
+
+การทำงานนี้ไม่เขียนไฟล์ในเวิร์กสเปซ แต่จะรันโค้ดจากแพ็กเกจที่ประกาศตัวตรวจใน worker thread ที่จำกัดเวลาและหน่วยความจำ
+
+## editorial-mastercss_preview_fixes-purpose \{#copy-editorial-mastercss_preview_fixes-purpose\}
+
+เตรียม diff ที่ตรวจทานได้สำหรับการแก้ไขจาก lint แบบเนทีฟหรือเอาต์พุต CSS ที่สร้างขึ้น คำขอนี้ไม่นำการเปลี่ยนแปลงไปใช้
+
+## editorial-mastercss_preview_fixes-lifecycle \{#copy-editorial-mastercss_preview_fixes-lifecycle\}
+
+ไฟล์ในเวิร์กสเปซจะไม่เปลี่ยนจนกว่าจะเรียก `mastercss_apply_preview` พรีวิวที่ไม่ว่างจะเก็บโทเค็นไว้ในโปรเซสของเซิร์ฟเวอร์นี้ เมื่อโทเค็นหมดอายุ เซิร์ฟเวอร์รีสตาร์ต หรือนำไปใช้สำเร็จแล้ว ต้องสร้างพรีวิวใหม่ ผลลัพธ์ที่ไม่มีการเปลี่ยนแปลงจะไม่มีโทเค็นยืนยัน
+
+## editorial-mastercss_preview_directive_format-purpose \{#copy-editorial-mastercss_preview_directive_format-purpose\}
+
+จัดรูปแบบไดเรกทีฟในบัฟเฟอร์ซอร์ส หรือสร้างพรีวิวการจัดรูปแบบไฟล์ โหมดเนื้อหาจะคืนข้อความที่จัดรูปแบบแล้วโดยตรงและไม่สร้างโทเค็นสำหรับการนำไปใช้
+
+## editorial-mastercss_preview_directive_format-lifecycle \{#copy-editorial-mastercss_preview_directive_format-lifecycle\}
+
+โหมดเนื้อหาไม่เขียนไฟล์และไม่เก็บโทเค็น ในโหมดไฟล์ ไฟล์ในเวิร์กสเปซจะไม่เปลี่ยนจนกว่าจะเรียก `mastercss_apply_preview` พรีวิวที่ไม่ว่างจะเก็บโทเค็นไว้ในโปรเซสของเซิร์ฟเวอร์นี้ เมื่อโทเค็นหมดอายุ เซิร์ฟเวอร์รีสตาร์ต หรือนำไปใช้สำเร็จแล้ว ต้องสร้างพรีวิวใหม่ ผลลัพธ์ที่ไม่มีการเปลี่ยนแปลงจะไม่มีโทเค็นยืนยัน
+
+## editorial-mastercss_apply_preview-purpose \{#copy-editorial-mastercss_apply_preview-purpose\}
+
+นำการเปลี่ยนแปลงจากพรีวิวที่ตรวจทานแล้วไปใช้ตามนั้นทุกประการภายในเซสชันเดียวกันของเซิร์ฟเวอร์ที่กำลังทำงานอยู่ เครื่องมือนี้เขียนไฟล์ในเวิร์กสเปซ
+
+## editorial-mastercss_apply_preview-lifecycle \{#copy-editorial-mastercss_apply_preview-lifecycle\}
+
+ก่อนเขียนเนื้อหาที่เสนอ เซิร์ฟเวอร์จะตรวจสอบแฮชของไฟล์ต้นฉบับทั้งหมดและพาธที่เขียนได้ การนำไปใช้ที่สำเร็จจะใช้โทเค็นนั้นหมดไป การเขียนไฟล์ทำทีละไฟล์ตามลำดับ จึงไม่ใช่กลไกย้อนกลับหลายไฟล์แบบทรานแซกชัน หลังจากนั้นให้รันการตรวจสอบของโปรเจกต์และตรวจดู UI ที่เปลี่ยนไป
+
+## prompts-0-use \{#copy-prompts-0-use\}
+
+ตรวจสอบความครอบคลุมของตัวสแกน การโหลดแมนิเฟสต์ ไวยากรณ์ การตัด CSS เนทีฟทิ้ง และการตั้งค่าไฟล์ entry ของสไตล์ชีต เมื่อคลาสไม่สร้าง CSS
+
+## prompts-1-use \{#copy-prompts-1-use\}
+
+รันการวินิจฉัยคลาสและเสนอเฉพาะพรีวิวการเขียนไฟล์ที่ปลอดภัยและจำกัดขอบเขต
+
+## prompts-2-use \{#copy-prompts-2-use\}
+
+ตรวจประเมินระบบสไตล์ภายนอกและวางแผนงานเป็นชุดย่อยแบบค่อยเป็นค่อยไป พร้อมโหมดการเรนเดอร์ คำสั่งตรวจสอบ และความเสี่ยงด้านภาพ โดยไม่แก้ไขไฟล์
+
+## results-0 \{#copy-results-0\}
+
+ทุกเครื่องมือคืนออบเจ็กต์เวอร์ชัน 3 ที่มี `metadata`, `diagnostics` และ `result` ซึ่งต้องมีเสมอ เมื่อสำเร็จจะได้ `result: { status: 'success', data }` เมื่อล้มเหลวจะได้ `result: { status: 'error', error: { code, message } }` และตั้งค่า `isError` ของ MCP ด้วย ข้อความ JSON และ `structuredContent` มีออบเจ็กต์เดียวกัน ให้ตรวจสอบทั้งสองกรณีด้วย `outputSchema` ของเครื่องมือ
+
+## results-1 \{#copy-results-1\}
+
+`metadata` รายงานเวอร์ชันของแพ็กเกจ ภาษา และ binding รวมถึงบริบทที่ใช้จริง fingerprint ของแมนิเฟสต์ ไฟล์ entry และดีเพนเดนซี ค่าที่ไม่มีให้จะเป็น null หรืออาร์เรย์ว่าง บริบทของโปรเจกต์คือค่าเริ่มต้น: ไฟล์ entry ที่ขาดหายหรือการคอมไพล์ที่ล้มเหลวถือเป็นข้อผิดพลาด และจะไม่สลับไปใช้พรีเซ็ตอย่างเงียบ ๆ สำหรับคิวรีที่ใช้เฉพาะพรีเซ็ต ให้ส่ง `context: 'preset'` อย่างชัดแจ้ง
+
+## results-2 \{#copy-results-2\}
+
+การตรวจสอบคลาสรายงาน `matchStatus`, `cssSyntaxStatus`, `cssValueStatus` และ `browserSupport` แยกกัน และบันทึกการตรวจแต่ละรายการระบุเวอร์ชัน ขั้นตอน และขอบเขตของตน ข้อผิดพลาดทางไวยากรณ์ของ CSS ไม่ใช่สิ่งเดียวกับความสามารถในอนาคตที่ยังไม่รู้จัก การใช้ `var()` ไม่ได้ทำให้ทราบค่าที่คำนวณแล้ว (computed value) และ `browserSupport` จะคงเป็น `not-checked` เว้นแต่จะมีการตรวจในเบราว์เซอร์ ระบบตรวจชนิดทางคณิตศาสตร์ของ CSS ที่รู้จักโดยไม่คำนวณความยาวหรือแปลงหน่วย ส่วนนิยามโทเค็นที่ต่างกันยังคงกำกวมแม้ค่าจะเท่ากัน
+
+## results-3 \{#copy-results-3\}
+
+การดึงคลาสจาก Markdown และ MDX แยกมาร์กอัปและโค้ดที่มีผลจริงออกจากข้อความที่แสดงผล และคืนช่วง UTF-16 ดั้งเดิมพร้อมเหตุผลที่รวมหรือไม่รวม โดย CLI เอดิเตอร์ และ MCP ใช้การดึงคลาสและการจับคู่ที่เขียนด้วย Rust ชุดเดียวกัน เวอร์ชันของรายงาน CLI เป็นอิสระจากเอนเวโลปนี้ ในเพย์โหลดของ MCP `root` คือรูทของเวิร์กสเปซที่ตั้งค่าไว้ ส่วนในรายงานของ CLI `cwd` คือรูทของคำสั่ง
+
+## results-4 \{#copy-results-4\}
+
+การเปรียบเทียบโปรเจกต์: เรียก `mastercss_scan_project` พร้อม `includeSnapshot: true` ทั้งก่อนและหลังแก้ไข แล้วส่งออบเจ็กต์ `result.data.snapshot` ทั้งสองไปยัง `mastercss_css_compare` เป็น `beforeSnapshot` และ `afterSnapshot` ออบเจ็กต์ทั้งสองนี้ใช้ร่วมกับอินพุตคลาส เนื้อหา `filePath` หรือ `context` ไม่ได้ ผลลัพธ์คือ `{ version: 3, mode: 'project', comparison }` โดย `comparison.version` เป็น 1 และแสดงรายการนิยามที่เปลี่ยน จุดใช้งานและไฟล์ที่ทราบ กฎก่อน/หลัง การอ้างอิงแบบเนทีฟ แอสเซตเอาต์พุต ลำดับการส่ง CSS และ `coverage` จุดใช้งานแบบเนทีฟประเมินอย่างระมัดระวังโดยนับในระดับทั้งสไตล์ชีต
+
+## results-5 \{#copy-results-5\}
+
+การตรวจสอบระบบการออกแบบ: `mastercss_scan_project.designSystem` รับออบเจ็กต์ [ตัวเลือกระบบการออกแบบ](/reference/tools/cli#design-system-options) และใช้ร่วมกับ `context: 'preset'` ไม่ได้ รายงานเวอร์ชัน 1 ใน `result.data.designSystem` แสดงรายการการอ้างอิง `var()` ที่เขียนไว้พร้อมช่วงในซอร์ส ลำดับบรรพบุรุษของซีเล็กเตอร์และ at-rule ไฟล์ผู้นำเข้า (importer) การชนกันของตระกูลโทเค็น ชุดคำศัพท์แอตทริบิวต์ของคอมโพเนนต์ (`components`) และผลการวินิจฉัยตามนโยบาย สำหรับสไตล์ชีตที่นำเข้าจาก JavaScript ให้เพิ่ม glob ใน `routeStylesheets` และให้อ่าน `project.routeStylesheets`, `project.excluded` และ `coverage` คัสตอมพร็อพเพอร์ตีที่ไม่ได้ลงทะเบียนยังหาค่าผ่าน CSS เนทีฟได้ และไม่ถือเป็นข้อผิดพลาดโดยอัตโนมัติ
+
+## body-1 \{#copy-body-1\}
+
+ใช้ [คู่มือการตั้งค่า MCP](/guide/ai-coding#connect-the-mcp-server) เพื่อเชื่อมต่อไคลเอนต์กับโปรเจกต์ของคุณ เรียก `tools/list` จากเซิร์ฟเวอร์ที่เชื่อมต่ออยู่เพื่ออ่านสคีมาอินพุตและเอาต์พุตปัจจุบัน แค็ตตาล็อกนี้ช่วยให้เลือกเครื่องมือได้ ส่วนการลงทะเบียนและสคีมาฉบับสมบูรณ์อยู่ใน [ซอร์สของเซิร์ฟเวอร์](https://github.com/master-co/css/blob/rc/packages/mcp/src/server.ts)
+
+## body-2 \{#copy-body-2\}
+
+เซิร์ฟเวอร์ใช้เวิร์กสเปซที่ส่งให้ `--root` เริ่มจาก `mastercss_workspace_info` เพื่อตรวจสอบรูทและไฟล์ entry ของสไตล์ชีต การเชื่อมต่อเซิร์ฟเวอร์ได้เพียงอย่างเดียวไม่ได้ยืนยันว่าได้โหลดแมนิเฟสต์ของโปรเจกต์ที่ตั้งใจไว้แล้ว
+
+## body-3 \{#copy-body-3\}
+
+## เลือกเครื่องมือ \{#choose-a-tool\}
+
+## body-4 \{#copy-body-4\}
+
+| คำถาม | เครื่องมือ |
+
+## body-5 \{#copy-body-5\}
+
+| เป็นโปรเจกต์และการตั้งค่าที่ตั้งใจไว้หรือไม่ | [`workspace_info`](#mastercss_workspace_info), [`setup_audit`](#mastercss_setup_audit) |
+
+## body-6 \{#copy-body-6\}
+
+| มีนิยามใดให้ใช้ได้บ้าง | [`manifest_query`](#mastercss_manifest_query), [`inspect_directives`](#mastercss_inspect_directives) |
+
+## body-7 \{#copy-body-7\}
+
+| คลาสหมายถึงอะไร และพบคลาสนั้นหรือไม่ | [`inspect_class`](#mastercss_inspect_class), [`extract_classes`](#mastercss_extract_classes), [`trace_class`](#mastercss_trace_class), [`scan_project`](#mastercss_scan_project) |
+
+## body-8 \{#copy-body-8\}
+
+| ควรใช้ CSS หรือไวยากรณ์คลาสแบบใด | [`render_css`](#mastercss_render_css), [`suggest_classes`](#mastercss_suggest_classes), [`suggest_syntax`](#mastercss_suggest_syntax) |
+
+## body-9 \{#copy-body-9\}
+
+| อะไรเปลี่ยนไปหรือต้องแก้ไข | [`css_compare`](#mastercss_css_compare), [`lint_project`](#mastercss_lint_project), [`lint_content`](#mastercss_lint_content) |
+
+## body-10 \{#copy-body-10\}
+
+| จะตรวจทานและนำการแก้ไขไปใช้อย่างไร | [`preview_fixes`](#mastercss_preview_fixes), [`preview_directive_format`](#mastercss_preview_directive_format), [`apply_preview`](#mastercss_apply_preview) |
+
+## body-11 \{#copy-body-11\}
+
+ตารางนี้ย่อชื่อเครื่องมือ ชื่อในโปรโตคอลทุกชื่อด้านล่างขึ้นต้นด้วย `mastercss_` ตัวอย่างคำขอแสดงออบเจ็กต์อาร์กิวเมนต์ที่ส่งให้ `tools/call` ไม่ใช่เอนเวโลป JSON-RPC ฉบับสมบูรณ์
+
+## body-12 \{#copy-body-12\}
+
+## อายุการใช้งานของพรีวิว \{#preview-lifetime\}
+
+## body-13 \{#copy-body-13\}
+
+พรีวิวบันทึกข้อมูลระบุตัวตนของไฟล์ต้นฉบับและเนื้อหาที่เสนอไว้ในโปรเซสของเซิร์ฟเวอร์หนึ่งโปรเซส พรีวิวไม่ได้จองไฟล์และไม่ได้ติดตามการแก้ไขที่เกิดขึ้นภายหลัง พรีวิวไฟล์ที่ไม่ว่างจะคืน `confirmToken` และ `expiresAt` ส่วนผลลัพธ์ที่ไม่มีการเปลี่ยนแปลงและการจัดรูปแบบในหน่วยความจำจะไม่คืนค่าเหล่านี้ ก่อนเขียนไฟล์ ขั้นตอนการนำไปใช้จะตรวจสอบอายุของโทเค็น การอยู่ภายในเวิร์กสเปซ และไฟล์ต้นฉบับทุกไฟล์ การนำไปใช้ที่สำเร็จจะใช้โทเค็นนั้นหมดไป การเขียนไฟล์ทำทีละไฟล์ตามลำดับ จึงไม่ได้รับประกันการย้อนกลับแบบทรานแซกชัน
+
+## body-14 \{#copy-body-14\}
+
+ใช้ [เวิร์กโฟลว์การเขียนโค้ดด้วย AI](/guide/ai-coding#safe-write-previews) เพื่อตรวจทานการเปลี่ยนแปลงที่เป็นรูปธรรมและตรวจสอบผลลัพธ์ที่เรนเดอร์ ข้อตกลงในหน้านี้กำหนดว่าเครื่องมือรับอะไรและเขียนอะไร
+
+## body-15 \{#copy-body-15\}
+
+## พรอมต์ \{#prompts\}
+
+## body-16 \{#copy-body-16\}
+
+ขอพรอมต์ผ่าน `prompts/get` ในไคลเอนต์ที่เชื่อมต่ออยู่
+
+## body-17 \{#copy-body-17\}
+
+| พรอมต์ | การใช้งาน |
+
+## body-18 \{#copy-body-18\}
+
+## ผลลัพธ์ \{#results\}
+
+## body-19 \{#copy-body-19\}
+
+## อ่านข้อตกลงฉบับเต็ม \{#read-the-full-contract\}
+
+## body-20 \{#copy-body-20\}
+
+ใช้ `tools/list` ในเซสชันเดียวกันของเซิร์ฟเวอร์ที่เชื่อมต่ออยู่เพื่อดูอาร์กิวเมนต์ที่รับได้ บน GitHub ให้อ่าน [การลงทะเบียนเครื่องมือ](https://github.com/master-co/css/blob/rc/packages/mcp/src/server.ts) [สคีมาเอาต์พุต](https://github.com/master-co/css/blob/rc/packages/mcp/src/output-schema.ts) และ [เอนเวโลปผลลัพธ์](https://github.com/master-co/css/blob/rc/packages/mcp/src/result.ts) ลำดับการสร้างพรีวิวจนถึงการนำไปใช้ฉบับสมบูรณ์อยู่ใน [คู่มือเวิร์กโฟลว์](/guide/ai-coding#safe-write-previews) ลิงก์ซอร์สอ้างอิงตามแบรนช์ `rc` ส่วนเซิร์ฟเวอร์ที่เชื่อมต่ออยู่จะอธิบายเวอร์ชันที่คุณติดตั้งไว้
+
+## body-21 \{#copy-body-21\}
+
+| คอมโพเนนต์ของระบบการออกแบบต้องการอะไร | [`contract_list`](#mastercss_contract_list), [`contract_get`](#mastercss_contract_get), [`contract_check`](#mastercss_contract_check) |
+
+## body-22 \{#copy-body-22\}
+
+## ข้อตกลงของระบบการออกแบบ \{#contracts-of-a-design-system\}
+
+## body-23 \{#copy-body-23\}
+
+ระบบการออกแบบที่สร้างบน Master CSS สามารถอธิบายแต่ละคอมโพเนนต์ไว้ในข้อตกลง ได้แก่ คลาสและตำแหน่งที่ต้องใส่ สถานะ พร็อพเพอร์ตีสาธารณะ และมาร์กอัปที่เล็กที่สุดที่ยังถูกต้อง ไลบรารีประกาศข้อตกลงของตนไว้ใน `package.json` ของไลบรารีเอง:
+
+```json
+{
+  "name": "your-design-system",
+  "masterCSS": {
+    "contracts": "./dist/contracts.json",
+    "check": "./check/index.js"
+  }
+}
+```
+
+`contracts` คือพาธภายในแพ็กเกจที่ชี้ไปยังไฟล์ JSON ซึ่งเก็บ `{ "contracts": [...] }` ข้อตกลงหนึ่งฉบับคือออบเจ็กต์ที่มี `name` เป็นสตริงและมีอาร์เรย์ `classes` ส่วนฟิลด์อื่นทั้งหมดเป็นของไลบรารีเอง ฟิลด์ `check` ซึ่งไม่บังคับคือพาธภายในแพ็กเกจที่ชี้ไปยังโมดูล ES ที่ส่งออก `check(source, contracts, { knows, strict })` และคืนผลการวินิจฉัยที่มี `code`, `severity`, `message`, `line`, `column` รวมถึง `className` และ `contract` เมื่อเกี่ยวข้อง [`@master/ui`](https://ui.master.co) เป็นไลบรารีแรกที่ส่งมอบข้อตกลงด้วยวิธีนี้
+
+## body-24 \{#copy-body-24\}
+
+เซิร์ฟเวอร์อ่าน `dependencies`, `devDependencies` และ `peerDependencies` จาก `package.json` ในรูทของเวิร์กสเปซ หาตำแหน่งแพ็กเกจแต่ละตัวจากรูทนั้น และเก็บไว้เฉพาะแพ็กเกจที่ประกาศ `masterCSS.contracts` หากไม่มีแพ็กเกจใดประกาศไว้ เซิร์ฟเวอร์จะอ่านฟิลด์เดียวกันจากรูทของโมโนรีโปที่อยู่ระดับบนขึ้นไป ซึ่งก็คือไดเรกทอรีที่ใกล้ที่สุดที่ `package.json` ระบุ `workspaces` หรือมีไฟล์ `pnpm-workspace.yaml` โดยไม่ออกไปนอกรีโพสิทอรี โปรเจกต์เพิ่มข้อตกลงของตนเองได้ด้วย glob ในฟิลด์เดียวกันของ `package.json` ที่รูท เช่น `"masterCSS": { "contracts": "contracts/*.json" }` ไลบรารีที่อยู่ในรีโพสิทอรีของตนเองยังประกาศ `masterCSS.check` ไว้ที่ตำแหน่งนั้นได้ด้วย เพื่อตรวจข้อตกลงเหล่านั้นด้วยตัวตรวจของตนเอง โปรเจกต์ที่มี `master-ui.json` จะเพิ่มไฟล์ JSON ใน `directory` (ค่าเริ่มต้นคือ `ui`) และ glob ใน `contracts` ของไฟล์นั้นเข้ามาด้วย ข้อตกลงของโปรเจกต์จะแทนที่ข้อตกลงของไลบรารีที่มี `name` เดียวกัน ทุกข้อตกลงในผลลัพธ์มี `source` ของตน ได้แก่ แพ็กเกจและเวอร์ชัน หรือไฟล์ของโปรเจกต์และข้อตกลงของไลบรารีที่ข้อตกลงนั้นแทนที่
+
+## body-25 \{#copy-body-25\}
+
+เซิร์ฟเวอร์นำเข้าเฉพาะตัวตรวจที่ดีเพนเดนซีที่ประกาศไว้หรือ `package.json` ของเวิร์กสเปซเองระบุชื่อ และนำเข้าจากพาธที่อยู่ภายในแพ็กเกจนั้นเท่านั้น ส่วนไฟล์ข้อตกลงของโปรเจกต์จะอ่านในฐานะข้อมูลและไม่มีการรันเลย ตัวตรวจคือโค้ดจากแพ็กเกจนั้น เซิร์ฟเวอร์รันตัวตรวจใน worker thread และหยุดการทำงานพร้อม `CONTRACT_CHECKER_FAILED` เมื่อไฟล์หนึ่งใช้เวลานานกว่า 10 วินาทีหรือตัวตรวจใช้หน่วยความจำเกินขีดจำกัด การตรวจแต่ละครั้งจะโหลดตัวตรวจใหม่ ไลบรารีที่อัปเกรดแล้วจึงมีผลโดยไม่ต้องรีสตาร์ต ตัวตรวจจะได้รับ `knows(className)` ซึ่งตอบจากแมนิเฟสต์ของโปรเจกต์ว่าคลาสหนึ่งเป็นคลาส Master CSS ที่ถูกต้องหรือเป็นคลาสเนทีฟในสไตล์ชีตของโปรเจกต์หรือไม่ และได้รับ `strict: true` เฉพาะเมื่อโหลดแมนิเฟสต์นั้นสำเร็จ มิฉะนั้นจะไม่มี `knows` และ `strict` เป็น false ตัวตรวจอ่านมาร์กอัปตามที่เขียนไว้ และไม่ได้ยืนยันคลาสที่เกิดขึ้นในรันไทม์หรือพฤติกรรมของเบราว์เซอร์
+
+## title \{#copy-title\}
+
+เครื่องมือ MCP
+
+## description \{#copy-description\}
+
+เลือกเครื่องมือ ทำความเข้าใจผลที่มีต่อไฟล์ และค้นหาข้อตกลงของโปรโตคอลฉบับปัจจุบัน
