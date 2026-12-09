@@ -20,7 +20,9 @@ test('policy distinguishes class composition from native CSS and structured valu
   } finally { audit.dispose() }
 })
 
-test('site and official markup examples use atomic class authoring', async () => {
+// The audit reads every site, shared and example source, including each localized edition; on CI runners that
+// takes several seconds, so it gets a budget above the five-second default.
+test('site and official markup examples use atomic class authoring', { timeout: 30_000 }, async () => {
   const shared = path.join(path.dirname(fileURLToPath(import.meta.resolve('@master/internal-site/package.json'))), 'src')
   const result = await auditAuthoringRoots([
     { name: 'site', directory: path.join(root, 'site'), patterns: ['{content,components,layouts,sections,reference,utils,scripts}/**/*.{astro,svelte,mdx,html,ts,tsx,js,jsx}'] },
