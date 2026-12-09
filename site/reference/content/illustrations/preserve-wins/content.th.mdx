@@ -1,0 +1,25 @@
+# Reference prose: illustrations/preserve-wins
+
+## title \{#copy-title\}
+
+preserve มีผลเหนือ prune ในไฟล์เดียวกัน
+
+## alt \{#copy-alt\}
+
+การเรียงไดเรกทีฟสองแบบที่สลับลำดับกันต่างก็คงกฎเนทีฟของ widget ไว้ แสดงว่า preserve มีผลเหนือโดยไม่ขึ้นกับลำดับที่เขียนในไฟล์
+
+## caption \{#copy-caption\}
+
+ทั้งสองกรณีเปิดการส่ง CSS เนทีฟไว้ นโยบายนี้คง CSS เนทีฟไว้ แต่ไม่ได้ safelist ยูทิลิตีที่ Master CSS จัดการซึ่งไม่ได้ใช้
+
+## description-0 \{#copy-description-0\}
+
+เมื่อ @preserve native และ @prune native อยู่ในไฟล์เดียวกัน การคงไว้จะมีผลเหนือไม่ว่าจะเรียงลำดับแบบใด
+
+## description-1 \{#copy-description-1\}
+
+ด้วยเหตุนี้กฎ .widget แบบเนทีฟจึงยังคงอยู่ แม้การสแกนจะไม่พบคลาส widget
+
+## description-2 \{#copy-description-2\}
+
+preserveNativeCSS: false เป็นตัวเลือกควบคุมเอาต์พุตอีกตัวหนึ่ง และระงับการส่ง CSS เนทีฟได้โดยไม่ขึ้นกับไดเรกทีฟทั้งสอง

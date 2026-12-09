@@ -1,0 +1,573 @@
+# Reference prose: packages
+
+## editorial--master-css-introduction \{#copy-editorial--master-css-introduction\}
+
+รันแมนิเฟสต์ที่คอมไพล์แล้วหรือโปรแกรมรันไทม์ สร้างกฎสำหรับชื่อคลาส และตรวจดูสถานะของเอนจิน ส่วน entrypoint ฝั่ง CSS ให้เลเยอร์สไตล์ชีตของพรีเซ็ต
+
+## editorial--master-css-entries- \{#copy-editorial--master-css-entries-\}
+
+การสร้างเอนจินแบบอะซิงโครนัสและการเรนเดอร์คลาสแบบครั้งเดียวจบ
+
+## editorial--master-css-entries--node \{#copy-editorial--master-css-entries--node\}
+
+เอนจินเนทีฟแบบซิงโครนัส การคอมไพล์โปรแกรมรันไทม์ และเซสชันการเรนเดอร์ที่ใช้ซ้ำได้ใน Node.js
+
+## editorial--master-css-entries--client \{#copy-editorial--master-css-entries--client\}
+
+การประกาศแบบ ambient ของ TypeScript สำหรับโมดูลเสมือนที่สร้างขึ้น
+
+## editorial--master-css-entries--index-css \{#copy-editorial--master-css-entries--index-css\}
+
+ไฟล์ entry ของสไตล์ชีตพรีเซ็ตแบบครบชุด
+
+## editorial--master-css-entries--base-css \{#copy-editorial--master-css-entries--base-css\}
+
+สไตล์พื้นฐานและลำดับคาสเคดเลเยอร์ที่คงที่
+
+## editorial--master-css-entries--theme-css \{#copy-editorial--master-css-entries--theme-css\}
+
+นิยามธีมของพรีเซ็ต
+
+## editorial--master-css-entries--media-css \{#copy-editorial--master-css-entries--media-css\}
+
+เงื่อนไขวิวพอร์ตและค่ากำหนดผู้ใช้ของพรีเซ็ต
+
+## editorial--master-css-entries--container-css \{#copy-editorial--master-css-entries--container-css\}
+
+เงื่อนไขความกว้างคอนเทนเนอร์ของพรีเซ็ต
+
+## editorial--master-css-entries--utilities-css \{#copy-editorial--master-css-entries--utilities-css\}
+
+การลงทะเบียนยูทิลิตีของพรีเซ็ต
+
+## editorial--master-css-compiler-introduction \{#copy-editorial--master-css-compiler-introduction\}
+
+คอมไพล์ไดเรกทีฟในสไตล์ชีต โหลดแมนิเฟสต์ของโปรเจกต์ และประกอบ CSS ที่สร้างขึ้นเข้ากับสไตล์ที่เขียนเอง เลือก entrypoint ที่ตรงกับงานและสภาพแวดล้อมที่ใช้รัน
+
+## editorial--master-css-compiler-entries- \{#copy-editorial--master-css-compiler-entries-\}
+
+เซสชันคอมไพเลอร์แบบอะซิงโครนัสและการคอมไพล์ไดเรกทีฟในหน่วยความจำ
+
+## editorial--master-css-compiler-entries--node \{#copy-editorial--master-css-compiler-entries--node\}
+
+การคอมไพล์แบบเนทีฟและซิงโครนัส และการหาตำแหน่งไฟล์ในระบบไฟล์
+
+## editorial--master-css-compiler-entries--project \{#copy-editorial--master-css-compiler-entries--project\}
+
+การค้นหาไฟล์ entry ของโปรเจกต์และการโหลดแมนิเฟสต์แบบอะซิงโครนัส
+
+## editorial--master-css-compiler-entries--project-sync \{#copy-editorial--master-css-compiler-entries--project-sync\}
+
+การค้นหาไฟล์ entry ของโปรเจกต์และการโหลดแมนิเฟสต์แบบซิงโครนัส
+
+## editorial--master-css-compiler-entries--stylesheet \{#copy-editorial--master-css-compiler-entries--stylesheet\}
+
+การหาตำแหน่งสไตล์ชีต การประกอบสไตล์ชีต และแอสเซตสำหรับการส่ง CSS ใน Node.js
+
+## editorial--master-css-compiler-entries--stylesheet-browser \{#copy-editorial--master-css-compiler-entries--stylesheet-browser\}
+
+การคอมไพล์ในเบราว์เซอร์จากซอร์สที่ส่งเข้ามาและแมนิเฟสต์ฐาน
+
+## editorial--master-css-compiler-entries--diagnostics \{#copy-editorial--master-css-compiler-entries--diagnostics\}
+
+รายงานการตรวจสอบโปรเจกต์ที่มีคลาส ไฟล์ และผลการวินิจฉัย
+
+## editorial--master-create-css-introduction \{#copy-editorial--master-create-css-introduction\}
+
+วางแผนและนำการตั้งค่า Master CSS ไปใช้กับโปรเจกต์ที่มีอยู่แล้ว แผนจะระบุการเปลี่ยนแปลงดีเพนเดนซี การแก้ไขไฟล์ คำสั่ง และคำเตือนก่อนนำไปใช้จริง
+
+## editorial--master-create-css-usage \{#copy-editorial--master-create-css-usage\}
+
+เรียก `planMasterCSSSetup()` เพื่อตรวจดูการเปลี่ยนแปลงที่เสนอ `applyMasterCSSSetupPlan()` จะตรวจเงื่อนไขตั้งต้นของไฟล์ที่บันทึกไว้ก่อนเขียนไฟล์ หากไฟล์เหล่านั้นเปลี่ยนไป ให้สร้างแผนใหม่ การตั้งค่านี้อาจแก้ไขไฟล์ของโปรเจกต์และติดตั้งดีเพนเดนซี ดูขั้นตอนแบบโต้ตอบได้ที่ [การติดตั้ง](/guide/installation)
+
+## editorial--master-create-css-entries- \{#copy-editorial--master-create-css-entries-\}
+
+การวางแผนและการนำการตั้งค่าไปใช้ พร้อมชนิดข้อมูลของตัวเลือกและผลลัพธ์
+
+## editorial--master-css-svelte-addon-introduction \{#copy-editorial--master-css-svelte-addon-introduction\}
+
+ส่วนเสริม (add-on) อย่างเป็นทางการของ Svelte CLI ตั้งค่า Master CSS ในโปรเจกต์ SvelteKit ครอบคลุมดีเพนเดนซี อินทิเกรชันกับ Vite การนำเข้าสไตล์ชีต และฮุกฝั่งเซิร์ฟเวอร์
+
+## editorial--master-css-svelte-addon-usage \{#copy-editorial--master-css-svelte-addon-usage\}
+
+รันส่วนเสริมนี้ผ่าน Svelte CLI ขั้นตอน setup ของส่วนเสริมจะปฏิเสธโปรเจกต์ที่ไม่มี SvelteKit และขั้นตอน run ต้องมีดีเพนเดนซี Svelte ดูการตั้งค่าทั้งหมดได้ที่ [การติดตั้งใน Svelte](/guide/installation/svelte)
+
+## editorial--master-css-svelte-addon-entries- \{#copy-editorial--master-css-svelte-addon-entries-\}
+
+ส่วนเสริมแบบ default export ที่ Svelte CLI นำไปใช้
+
+## editorial--master-eslint-config-css-introduction \{#copy-editorial--master-eslint-config-css-introduction\}
+
+ใช้พรีเซ็ต flat config อย่างเป็นทางการเพื่อเปิดใช้กฎ lint ของ Master CSS ใน ESLint ทั้ง default export และ `recommended` อ้างถึงการตั้งค่าเดียวกัน
+
+## editorial--master-eslint-config-css-entries- \{#copy-editorial--master-eslint-config-css-entries-\}
+
+การตั้งค่าแบบ flat config ของ ESLint ที่แนะนำ
+
+## editorial--master-eslint-plugin-css-introduction \{#copy-editorial--master-eslint-plugin-css-introduction\}
+
+ปลั๊กอิน ESLint เชื่อมไวยากรณ์ของ JavaScript และเทมเพลตเข้ากับการตรวจสอบความถูกต้อง การจัดลำดับคลาส และการแก้ไขของ Master CSS ทั้ง default export และการส่งออก `masterCSS` ให้ปลั๊กอินตัวเดียวกัน
+
+## editorial--master-eslint-plugin-css-entries- \{#copy-editorial--master-eslint-plugin-css-entries-\}
+
+กฎของปลั๊กอินและการตั้งค่าที่แนะนำ
+
+## editorial--master-css-language-server-introduction \{#copy-editorial--master-css-language-server-introduction\}
+
+ให้บริการการเติมโค้ดอัตโนมัติ ข้อมูลเมื่อชี้เมาส์ สี การจัดรูปแบบ และ semantic token ของ Master CSS ผ่าน Language Server Protocol โดย entry แบบไลบรารีรองรับวงจรชีวิตที่โฮสต์เป็นผู้จัดการ ส่วน entry ของเซิร์ฟเวอร์จะเริ่มโพรเซส
+
+## editorial--master-css-language-server-usage \{#copy-editorial--master-css-language-server-usage\}
+
+เมื่อฝัง `MasterCSSLanguageServer` ไว้ในโฮสต์ ให้สร้างและเริ่มเซิร์ฟเวอร์เอง แล้วปล่อยทรัพยากรของเซิร์ฟเวอร์ระหว่างการปิดระบบ การโหลด entry `/server` จะสร้างและเริ่มเซิร์ฟเวอร์ทันที ดูเวิร์กโฟลว์ฝั่งเอดิเตอร์ได้ที่ [Language service](/guide/language-service)
+
+## editorial--master-css-language-server-entries- \{#copy-editorial--master-css-language-server-entries-\}
+
+Language server ค่าที่ตั้งไว้ของเวิร์กสเปซ และชื่อคำขอ semantic token
+
+## editorial--master-css-language-server-entries--server \{#copy-editorial--master-css-language-server-entries--server\}
+
+entry สำหรับเริ่มเซิร์ฟเวอร์ที่รันได้โดยตรง ไม่มี named export หรือ default export
+
+## editorial--master-css-language-service-introduction \{#copy-editorial--master-css-language-service-introduction\}
+
+แมปผลลัพธ์จาก tooling ของ Master CSS ไปยังเอกสารในเอดิเตอร์ ฟีเจอร์ด้านภาษา และการไฮไลต์ไวยากรณ์ ใช้ entrypoint ของ Shiki เพื่อแสดงโค้ดที่เรนเดอร์ฝั่งเซิร์ฟเวอร์
+
+## editorial--master-css-language-service-usage \{#copy-editorial--master-css-language-service-usage\}
+
+ส่งเซสชัน tooling เข้าไปเมื่อสร้าง `MasterCSSLanguageService` ฟังก์ชันตัวช่วยของ Shiki รับเซสชันภาษาที่ใช้ซ้ำได้หรือแมนิเฟสต์ผ่านตัวเลือกของฟังก์ชัน นำเข้า `@master/css-language-service/shiki.css` เพื่อไฮไลต์มาร์กอัปเมื่อชี้เมาส์ ดูการตั้งค่าและตัวอย่างได้ที่ [Language service](/guide/language-service)
+
+## editorial--master-css-language-service-entries- \{#copy-editorial--master-css-language-service-entries-\}
+
+บริการสำหรับเอกสารในเอดิเตอร์ ค่าที่ตั้งไว้ และอักขระทริกเกอร์
+
+## editorial--master-css-language-service-entries--common \{#copy-editorial--master-css-language-service-entries--common\}
+
+อักขระทริกเกอร์การเติมโค้ดอัตโนมัติที่ใช้ร่วมกัน
+
+## editorial--master-css-language-service-entries--shiki \{#copy-editorial--master-css-language-service-entries--shiki\}
+
+transformer ของ Shiki การตกแต่งเชิงความหมาย และการลงทะเบียนภาษา
+
+## editorial--master-css-language-service-entries--shiki-css \{#copy-editorial--master-css-language-service-entries--shiki-css\}
+
+สีของคลาสในมาร์กอัปที่แสดงเมื่อชี้เมาส์ สำหรับเอาต์พุตของ Shiki
+
+## editorial--master-css-language-service-entries--syntaxes-master-css-tmLanguage-json \{#copy-editorial--master-css-language-service-entries--syntaxes-master-css-tmLanguage-json\}
+
+แอสเซตแกรมมาร์ของ TextMate สำหรับไฮไลต์ไดเรกทีฟ
+
+## editorial--master-css-mcp-introduction \{#copy-editorial--master-css-mcp-introduction\}
+
+สร้างเซิร์ฟเวอร์ Model Context Protocol ของ Master CSS หรือเริ่มทรานสปอร์ต stdio ของเซิร์ฟเวอร์ แค็ตตาล็อกเครื่องมือระบุการดำเนินการแต่ละรายการและผลที่มีต่อไฟล์
+
+## editorial--master-css-mcp-usage \{#copy-editorial--master-css-mcp-usage\}
+
+ใช้ `createMasterCSSMCPServer()` เมื่อโฮสต์เป็นผู้ตั้งค่าทรานสปอร์ตเอง หรือใช้ `startMasterCSSMCPStdioServer()` สำหรับ stdio ดูการลงทะเบียนไคลเอนต์ได้ที่ [เซิร์ฟเวอร์ MCP](/guide/ai-coding#connect-the-mcp-server) และวิธีใช้งานได้ที่ [แค็ตตาล็อกเครื่องมือ](/reference/tools/mcp) ส่วนข้อตกลงฉบับสมบูรณ์ให้อ่านผ่าน `tools/list`
+
+## editorial--master-css-mcp-entries- \{#copy-editorial--master-css-mcp-entries-\}
+
+ฟังก์ชัน factory ของเซิร์ฟเวอร์และการเริ่มทำงานผ่าน stdio
+
+## editorial--master-css-next-introduction \{#copy-editorial--master-css-next-introduction\}
+
+เชื่อม Master CSS เข้ากับการตั้งค่าและเอาต์พุตการบิลด์ของ Next.js การส่งออกจากพาธรากจะครอบการตั้งค่า Next ส่วน entry ของอะแดปเตอร์รองรับอินทิเกรชันกับการบิลด์และการประกอบอะแดปเตอร์
+
+## editorial--master-css-next-usage \{#copy-editorial--master-css-next-usage\}
+
+ใช้ default export จากพาธรากในการตั้งค่า Next เมื่อใช้โหมดการเรนเดอร์ที่ประมวลผลเอาต์พุตการบิลด์ ให้ await ตัวครอบ (wrapper) ดูการตั้งค่าและโหมดการเรนเดอร์ที่รองรับได้ที่ [การติดตั้งใน Next.js](/guide/installation/nextjs)
+
+## editorial--master-css-next-entries- \{#copy-editorial--master-css-next-entries-\}
+
+ตัวครอบการตั้งค่า Next และตัวเลือกของอินทิเกรชัน
+
+## editorial--master-css-next-entries--adapter \{#copy-editorial--master-css-next-entries--adapter\}
+
+อะแดปเตอร์การบิลด์ ฟังก์ชันตัวช่วยสำหรับการประกอบ และรายงานเอาต์พุตที่เรนเดอร์แล้ว
+
+## editorial--master-css-nuxt-introduction \{#copy-editorial--master-css-nuxt-introduction\}
+
+ลงทะเบียน Master CSS เป็นโมดูล Nuxt ทั้ง default export และการส่งออก `masterCSSNuxtModule` อ้างถึงโมดูลเดียวกัน
+
+## editorial--master-css-nuxt-usage \{#copy-editorial--master-css-nuxt-usage\}
+
+ลงทะเบียนโมดูลผ่านการตั้งค่า Nuxt เพื่อให้เฟรมเวิร์กเป็นผู้ดูแลการเตรียมใช้งานและวงจรชีวิตของโมดูล ดูการตั้งค่าได้ที่ [การติดตั้งใน Nuxt](/guide/installation/nuxtjs)
+
+## editorial--master-css-nuxt-entries- \{#copy-editorial--master-css-nuxt-entries-\}
+
+โมดูล Nuxt
+
+## editorial--master-css-preset-introduction \{#copy-editorial--master-css-preset-introduction\}
+
+พรีเซ็ตให้โทเค็นธีม เงื่อนไข ยูทิลิตี และแมนิเฟสต์เริ่มต้นที่คอมไพล์แล้ว การนำเข้า CSS และแมนิเฟสต์ JSON มีไว้ให้ฝั่งที่นำไปใช้ต่างกัน
+
+## editorial--master-css-preset-usage \{#copy-editorial--master-css-preset-usage\}
+
+นำเข้า CSS เมื่อเขียนสไตล์ชีต และส่งแมนิเฟสต์ JSON ให้ API ที่รันหรือคอมไพล์โดยอิงแมนิเฟสต์ฐาน [โทเค็นธีม](/guide/theme) อธิบายวิธีเขียนโทเค็นและการเขียนทับ
+
+## editorial--master-css-preset-entries- \{#copy-editorial--master-css-preset-entries-\}
+
+ไฟล์ entry ของสไตล์ชีตพรีเซ็ตแบบครบชุด
+
+## editorial--master-css-preset-entries--default-manifest-json \{#copy-editorial--master-css-preset-entries--default-manifest-json\}
+
+แมนิเฟสต์เริ่มต้นที่คอมไพล์แล้วสำหรับ API ของเอนจิน คอมไพเลอร์ และ tooling
+
+## editorial--master-css-preset-entries--index-css \{#copy-editorial--master-css-preset-entries--index-css\}
+
+ไฟล์ entry ของสไตล์ชีตพรีเซ็ตแบบครบชุด
+
+## editorial--master-css-preset-entries--base-css \{#copy-editorial--master-css-preset-entries--base-css\}
+
+สไตล์พื้นฐานและลำดับคาสเคดเลเยอร์ที่คงที่
+
+## editorial--master-css-preset-entries--theme-css \{#copy-editorial--master-css-preset-entries--theme-css\}
+
+นิยามธีมของพรีเซ็ต
+
+## editorial--master-css-preset-entries--media-css \{#copy-editorial--master-css-preset-entries--media-css\}
+
+เงื่อนไขวิวพอร์ตและค่ากำหนดผู้ใช้ของพรีเซ็ต
+
+## editorial--master-css-preset-entries--container-css \{#copy-editorial--master-css-preset-entries--container-css\}
+
+เงื่อนไขความกว้างคอนเทนเนอร์ของพรีเซ็ต
+
+## editorial--master-css-preset-entries--utilities-css \{#copy-editorial--master-css-preset-entries--utilities-css\}
+
+การลงทะเบียนยูทิลิตีของพรีเซ็ต
+
+## editorial--master-css-runtime-introduction \{#copy-editorial--master-css-runtime-introduction\}
+
+เฝ้าดูคลาสในเอกสารหรือ shadow root และดูแล CSS ที่สร้างขึ้นสำหรับคลาสเหล่านั้น การเริ่มรันไทม์ต้องใช้โปรแกรมรันไทม์ ซึ่งคือแมนิเฟสต์ของโปรเจกต์ที่คอมไพล์สำหรับเอนจินฝั่งเบราว์เซอร์ และจะคืนเซสชันที่ผู้เรียกเป็นเจ้าของ
+
+## editorial--master-css-runtime-entries- \{#copy-editorial--master-css-runtime-entries-\}
+
+การเริ่มรันไทม์ การเฝ้าดู สแนปชอต และอินทิเกรชันกับคัสตอมเอลิเมนต์
+
+## editorial--master-css-runtime-entries--default-program \{#copy-editorial--master-css-runtime-entries--default-program\}
+
+พรีเซ็ตเริ่มต้นที่คอมไพล์เป็นโปรแกรมรันไทม์แล้ว สำหรับแอปที่ไม่มีอินทิเกรชันการบิลด์ของ Master CSS
+
+## editorial--master-css-schema-introduction \{#copy-editorial--master-css-schema-introduction\}
+
+ชนิดข้อมูลและโคเดกที่ใช้ร่วมกันอธิบายแมนิเฟสต์ ผลการวินิจฉัย ไฮเดรชัน และตัวเลือกของอินทิเกรชัน ข้อตกลงเหล่านี้ช่วยให้โฮสต์แลกเปลี่ยนข้อมูล Master CSS แบบมีโครงสร้างได้
+
+## editorial--master-css-schema-entries- \{#copy-editorial--master-css-schema-entries-\}
+
+การส่งออกทั่วไปสำหรับแมนิเฟสต์ ผลการวินิจฉัย และโหมดการเรนเดอร์
+
+## editorial--master-css-schema-entries--manifest \{#copy-editorial--master-css-schema-entries--manifest\}
+
+ชนิดข้อมูลของแมนิเฟสต์ v6 ฟังก์ชันตัวช่วยสำหรับตัวแปร และการ serialize
+
+## editorial--master-css-schema-entries--hydration-manifest \{#copy-editorial--master-css-schema-entries--hydration-manifest\}
+
+กฎไฮเดรชัน ลำดับทรัพยากร และฟังก์ชันตัวช่วยสำหรับการ serialize
+
+## editorial--master-css-schema-entries--css-directives \{#copy-editorial--master-css-schema-entries--css-directives\}
+
+ผลลัพธ์ของไดเรกทีฟ ช่วงตำแหน่งในซอร์ส และการแมปเอาต์พุต
+
+## editorial--master-css-schema-entries--css-syntax \{#copy-editorial--master-css-schema-entries--css-syntax\}
+
+ชนิดข้อมูลที่ใช้แทนยูทิลิตี ซีเล็กเตอร์ และค่า
+
+## editorial--master-css-schema-entries--utility-type \{#copy-editorial--master-css-schema-entries--utility-type\}
+
+ค่าคงที่สำหรับจำแนกประเภทยูทิลิตีและชนิดข้อมูลของค่าคงที่เหล่านั้น
+
+## editorial--master-css-schema-entries--runtime-style \{#copy-editorial--master-css-schema-entries--runtime-style\}
+
+ตัวระบุเอลิเมนต์ style ของรันไทม์
+
+## editorial--master-css-schema-entries--emitted-globals \{#copy-editorial--master-css-schema-entries--emitted-globals\}
+
+จำนวนทรัพยากรที่ปล่อยออกไปแล้วภายนอกเซสชัน
+
+## editorial--master-css-schema-entries--css-common \{#copy-editorial--master-css-schema-entries--css-common\}
+
+ตัวระบุ vendor ของ CSS ที่ใช้ร่วมกัน
+
+## editorial--master-css-schema-entries--diagnostics \{#copy-editorial--master-css-schema-entries--diagnostics\}
+
+เวอร์ชันของผลการวินิจฉัย ช่วงตำแหน่งในซอร์ส และเพย์โหลดของข้อผิดพลาด
+
+## editorial--master-css-schema-entries--integration \{#copy-editorial--master-css-schema-entries--integration\}
+
+โหมดการเรนเดอร์และตัวเลือกอินทิเกรชันที่ใช้ร่วมกัน
+
+## editorial--master-css-server-introduction \{#copy-editorial--master-css-server-introduction\}
+
+เรนเดอร์ CSS ที่สร้างขึ้นลงใน HTML และสร้างข้อมูลไฮเดรชันสำหรับเบราว์เซอร์ เลือกใช้ฟังก์ชันตัวช่วยแบบครั้งเดียวจบ ตัวเรนเดอร์ที่ใช้ซ้ำได้ หรือเซสชัน HTML แบบสตรีมมิงให้ตรงกับวงจรชีวิตของโฮสต์
+
+## editorial--master-css-server-entries- \{#copy-editorial--master-css-server-entries-\}
+
+การเรนเดอร์ HTML เซสชันแบบสตรีมมิง และตัวเลือกไฮเดรชัน
+
+## editorial--master-css-svelte-introduction \{#copy-editorial--master-css-svelte-introduction\}
+
+ผสาน Master CSS เข้ากับการบิลด์ของ Svelte และการตอบกลับจากเซิร์ฟเวอร์ของ SvelteKit การบิลด์และการจัดการคำขอใช้ entrypoint แยกกัน
+
+## editorial--master-css-svelte-usage \{#copy-editorial--master-css-svelte-usage\}
+
+ลงทะเบียนปลั๊กอิน Vite ในการตั้งค่าการบิลด์ และลงทะเบียน named export `handle` ในฮุกฝั่งเซิร์ฟเวอร์ของ SvelteKit ดูการเชื่อมต่อทั้งหมดได้ที่ [การติดตั้งใน Svelte](/guide/installation/svelte)
+
+## editorial--master-css-svelte-entries--vite \{#copy-editorial--master-css-svelte-entries--vite\}
+
+ปลั๊กอิน Vite ที่รองรับ Svelte และตัวเลือกของปลั๊กอิน
+
+## editorial--master-css-svelte-entries--hooks-server \{#copy-editorial--master-css-svelte-entries--hooks-server\}
+
+ตัวจัดการคำขอของ SvelteKit แบบ named export
+
+## editorial--master-css-tooling-introduction \{#copy-editorial--master-css-tooling-introduction\}
+
+วิเคราะห์ไวยากรณ์ของคลาส ดึงคลาสที่เข้าข่าย ตรวจสอบความถูกต้องของกฎ และให้ผลลัพธ์ lint หรือผลลัพธ์ด้านภาษา เลือก entrypoint ที่เน้นงานเฉพาะด้าน หรือใช้เซสชัน tooling เดียวซ้ำในหลายการดำเนินการ
+
+## editorial--master-css-tooling-usage \{#copy-editorial--master-css-tooling-usage\}
+
+ส่งแมนิเฟสต์ของโปรเจกต์เข้าไปเมื่อสร้างเซสชันหรือเรียกฟังก์ชันตัวช่วยเชิงความหมาย ใช้เซสชันซ้ำสำหรับการวิเคราะห์ที่ทำหลายครั้ง แล้วจึงปล่อยทรัพยากรของเซสชัน ซับพาธสำหรับ Node ให้การดำเนินการแบบเนทีฟและซิงโครนัส ส่วนการสแกนระบบไฟล์มีวงจรชีวิตแบบอะซิงโครนัสของตัวเอง
+
+## editorial--master-css-tooling-entries- \{#copy-editorial--master-css-tooling-entries-\}
+
+เซสชัน tooling แบบอะซิงโครนัสที่ใช้ซ้ำได้และครอบคลุมความสามารถด้านการวิเคราะห์
+
+## editorial--master-css-tooling-entries--node \{#copy-editorial--master-css-tooling-entries--node\}
+
+เซสชันเนทีฟแบบซิงโครนัสและการรองรับการประกาศแบบเนทีฟ
+
+## editorial--master-css-tooling-entries--lexer \{#copy-editorial--master-css-tooling-entries--lexer\}
+
+การวิเคราะห์รายการคลาสและซอร์ส CSS
+
+## editorial--master-css-tooling-entries--lexer-node \{#copy-editorial--master-css-tooling-entries--lexer-node\}
+
+การวิเคราะห์รายการคลาสแบบเนทีฟและซิงโครนัส
+
+## editorial--master-css-tooling-entries--source \{#copy-editorial--master-css-tooling-entries--source\}
+
+การดึงคลาสที่เข้าข่ายจากซอร์สและชนิดข้อมูลของช่วงตำแหน่งในซอร์ส
+
+## editorial--master-css-tooling-entries--source-node \{#copy-editorial--master-css-tooling-entries--source-node\}
+
+การดึงคลาสจากซอร์สแบบเนทีฟและซิงโครนัส
+
+## editorial--master-css-tooling-entries--scanner-node \{#copy-editorial--master-css-tooling-entries--scanner-node\}
+
+สแกนเนอร์ระบบไฟล์ คลาสที่เข้าข่ายซึ่งเก็บไว้ และวงจรชีวิตของสแกนเนอร์
+
+## editorial--master-css-tooling-entries--validator \{#copy-editorial--master-css-tooling-entries--validator\}
+
+การตรวจสอบความถูกต้องของคลาสเทียบกับแมนิเฟสต์ที่ส่งเข้ามา
+
+## editorial--master-css-tooling-entries--validator-node \{#copy-editorial--master-css-tooling-entries--validator-node\}
+
+การตรวจสอบความถูกต้องของคลาสแบบเนทีฟและซิงโครนัส
+
+## editorial--master-css-tooling-entries--lint \{#copy-editorial--master-css-tooling-entries--lint\}
+
+ผลการวินิจฉัยของ lint การแก้ไข คำแนะนำรูปแบบมาตรฐาน และฟังก์ชันตัวช่วยสำหรับเนื้อหา
+
+## editorial--master-css-tooling-entries--lint-node \{#copy-editorial--master-css-tooling-entries--lint-node\}
+
+การ lint คลาสแบบเนทีฟและซิงโครนัส
+
+## editorial--master-css-tooling-entries--language \{#copy-editorial--master-css-tooling-entries--language\}
+
+การวิเคราะห์ การเติมโค้ดอัตโนมัติ สี และ semantic token ที่ไม่ผูกกับเอดิเตอร์ใด
+
+## editorial--master-css-tooling-entries--language-node \{#copy-editorial--master-css-tooling-entries--language-node\}
+
+เซสชันภาษาและการวิเคราะห์แบบเนทีฟและซิงโครนัส
+
+## editorial--master-css-vite-introduction \{#copy-editorial--master-css-vite-introduction\}
+
+ลงทะเบียน Master CSS ใน Vite เพื่อคอมไพล์สไตล์ของโปรเจกต์และประสานการทำงานของโหมดการเรนเดอร์ที่เลือก ทั้ง default export และ `createMasterCSSVitePlugin` เป็นฟังก์ชัน factory ตัวเดียวกัน
+
+## editorial--master-css-vite-usage \{#copy-editorial--master-css-vite-usage\}
+
+เรียกฟังก์ชัน factory ในการตั้งค่า Vite และปล่อยให้ Vite ดูแลวงจรชีวิตของปลั๊กอินที่ได้คืนมา ดูไฟล์ entry ของสไตล์ชีตและการตั้งค่าโหมดการเรนเดอร์ได้ที่ [การติดตั้งใน Vite](/guide/installation/vite)
+
+## editorial--master-css-vite-entries- \{#copy-editorial--master-css-vite-entries-\}
+
+ฟังก์ชัน factory ของปลั๊กอิน Vite และตัวเลือก
+
+## editorial--master-css-webpack-introduction \{#copy-editorial--master-css-webpack-introduction\}
+
+ลงทะเบียน Master CSS กับ Webpack ทั้ง default export และ `MasterCSSWebpackPlugin` ให้คลาสของปลั๊กอิน ส่วนตัวเลือกใช้กำหนดพฤติกรรมการเรนเดอร์และการสแกนของปลั๊กอิน
+
+## editorial--master-css-webpack-usage \{#copy-editorial--master-css-webpack-usage\}
+
+สร้างอินสแตนซ์ของปลั๊กอินในการตั้งค่า Webpack เพื่อให้ Webpack ควบคุมฮุกการคอมไพล์ของปลั๊กอิน ดูการตั้งค่าสไตล์ชีตและ loader ได้ที่ [การติดตั้งใน Webpack](/guide/installation/webpack)
+
+## editorial--master-css-webpack-entries- \{#copy-editorial--master-css-webpack-entries-\}
+
+คลาสปลั๊กอิน Webpack และตัวเลือก
+
+## editorial--master-css-astro-introduction \{#copy-editorial--master-css-astro-introduction\}
+
+เชื่อม Master CSS เข้ากับการตั้งค่าและการจัดการคำขอของ Astro อินทิเกรชันกำหนดพฤติกรรมการบิลด์ ส่วน entry ของมิดเดิลแวร์ให้ฮุกคำขอของ Astro
+
+## editorial--master-css-astro-usage \{#copy-editorial--master-css-astro-usage\}
+
+ใช้ฟังก์ชัน factory ของอินทิเกรชันที่เป็น default export ในการตั้งค่า Astro ดูการตั้งค่าการบิลด์และมิดเดิลแวร์ได้ที่ [การติดตั้งใน Astro](/guide/installation/astro)
+
+## editorial--master-css-astro-entries- \{#copy-editorial--master-css-astro-entries-\}
+
+ฟังก์ชัน factory ของอินทิเกรชัน Astro และตัวเลือก
+
+## editorial--master-css-astro-entries--middleware \{#copy-editorial--master-css-astro-entries--middleware\}
+
+มิดเดิลแวร์คำขอของ Astro
+
+## editorial--master-css-usage \{#copy-editorial--master-css-usage\}
+
+ส่งแมนิเฟสต์ที่ระบุอย่างชัดเจนให้ API ของเอนจินและการเรนเดอร์ใน Node.js หรือส่งโปรแกรมรันไทม์จาก `compileRuntimeProgram()` ได้ในทุกสภาพแวดล้อม โดยเบราว์เซอร์รันได้เฉพาะโปรแกรม ใช้เซสชันเดิมซ้ำสำหรับงานที่ทำหลายครั้ง และปล่อยทรัพยากรของเซสชันเมื่อเสร็จ สำหรับการเขียนสไตล์ชีตและการโหลดโปรเจกต์ ให้ใช้ [คอมไพเลอร์](/reference/packages#css-compiler) ส่วนการเฝ้าดู DOM ให้ใช้ [รันไทม์](/reference/packages#css-runtime)
+
+อินทิเกรชันการบิลด์เปิดให้ใช้อาร์ติแฟกต์สำหรับการส่ง CSS เป็นโมดูลเสมือนที่ประกาศไว้ใน `./client` ดังนี้: `virtual:master-css-manifest` คือ `MasterCSSManifest` ที่คอมไพล์แล้วสำหรับเอนจินฝั่ง Node ตัวเรนเดอร์ฝั่งเซิร์ฟเวอร์ และ tooling ส่วน `virtual:master-css-program` คือโปรแกรมของเอนจินฝั่งเบราว์เซอร์ ซึ่งในการบิลด์สำหรับโปรดักชันจะเป็นแอสเซต `.bin` ที่มีแฮช และ `virtual:master-css-emitted-globals` แสดงรายการตัวแปรและคีย์เฟรมที่ไฟล์ entry ของ CSS ปล่อยออกมาแล้ว เพื่อไม่ให้รันไทม์สร้างซ้ำ แมนิเฟสต์ไฮเดรชันของหน้าเป็นข้อมูลแยกต่างหากที่อธิบายการตอบกลับหนึ่งครั้ง
+
+การสร้าง CSS ขณะบิลด์และฝั่งเซิร์ฟเวอร์ใช้ semantics ของ Rust ส่วนเอนจินฝั่งเบราว์เซอร์รันโปรแกรมที่คอมไพล์แล้ว และให้ CSS เดียวกันเมื่อนิยามและคลาสเหมือนกัน ให้คอมไพล์ด้วยคอมไพเลอร์ เซิร์ฟเวอร์ และรันไทม์ที่มีรีลีสตรงกัน ระบบจะปฏิเสธเวอร์ชันการรันหรือเวอร์ชันภาษาที่ไม่รองรับ
+
+`executionState(names)` อ่านการอ้างอิงกฎที่เก็บไว้ตามลำดับที่ร้องขอ รวมถึงรายการที่ซ้ำ โดยไม่สร้างกฎ การอ้างอิงของคลาสที่ไม่รู้จักหรือไม่เคยผ่านการ ensure จะว่าง ใช้ `snapshot()` เพื่อดูกฎและ CSS ทั้งหมด เอนจินฝั่งเบราว์เซอร์ไม่มีเซสชันการตรวจดูหรือเซสชันการเรนเดอร์ โฮสต์ต้องซิงโครไนซ์สถานะทรัพยากรแม้การเปลี่ยนสถานะครั้งนั้นจะไม่มีการเปลี่ยนแปลง CSS และตัวครอบ (wrapper) ต้องส่งต่อสมาชิกทุกตัวของ `MasterCSSEngine` รวมถึง `executionState`, `registerEmittedGlobals`, `replaceEmittedGlobals`, `refresh`, `dispose` และ `Symbol.dispose`
+
+## editorial--master-css-compiler-usage \{#copy-editorial--master-css-compiler-usage\}
+
+ระบุแมนิเฟสต์ฐานอย่างชัดเจนเมื่อ API ต้องใช้ ตรวจดูผลการวินิจฉัยที่ได้คืนมาก่อนนำผลลัพธ์ไปใช้ ผลลัพธ์ของการส่ง CSS เป็นชุดแอสเซต ให้เผยแพร่สไตล์ชีตและทรัพยากรทุกรายการตาม URL ที่กำหนดให้ ดูขอบเขตของการหาตำแหน่งและการส่ง CSS ได้ที่ [การนำเข้า](/reference/directives/imports)
+
+**การเผยแพร่ผลการคอมไพล์ไฟล์**
+
+`compileManifestFileSync(file, { baseManifest, delivery })` อ่านกราฟไฟล์และคืนแอสเซตโดยไม่เขียนแอสเซตเหล่านั้นลงไฟล์ `delivery` ระบุ `entryURL`, `stylesheetURL(file)` และ `resourceURL(file)` ให้กำหนด URL ปลายทางที่ต่างกันให้สไตล์ชีตที่ต่างกัน เผยแพร่ทุกรายการใน `stylesheets` ที่ได้คืนมาไว้ที่ `href` ของรายการนั้น และคัดลอกแต่ละรายการใน `resources` จาก `file` ไปยัง `href` ค่า `css`, `nativeCSS` และ `generatedCSS` ระดับบนสุดอธิบายเฉพาะไฟล์ entry URL ทรัพยากรแบบสัมพัทธ์จะคงไฟล์ซอร์สที่เป็นเจ้าของเดิม คิวรี และแฟรกเมนต์ไว้ ส่วนสไตล์ชีตที่ใช้อ้างอิงอย่างเดียวจะไม่กลายเป็นแอสเซตที่เผยแพร่ หากทรัพยากรขาดหายหรือ URL ของสไตล์ชีตชนกัน การคอมไพล์จะล้มเหลวก่อนเผยแพร่ หากไม่ระบุ `delivery` จะได้ผลลัพธ์เป็นสตริงเดียวโดยไม่มีข้อตกลงการเผยแพร่แอสเซตนี้
+
+`preserveNativeCSS` มีค่าเริ่มต้นเป็น `true` การระบุ `false` อย่างชัดเจนจะระงับ CSS เนทีฟดิบ แต่ยังคงการเรียกใช้มิกซ์อินเนทีฟที่คอมไพล์แล้วไว้ในเอาต์พุตที่รวมเข้ามา ตัวเลือกนี้ไม่ได้เปิดการตัดทิ้ง คอลเลกชันสไตล์ชีตเลือก CSS เนทีฟ CSS พื้นฐานของ Master และยูทิลิตีที่สร้างขึ้นแยกกันผ่าน `includeNativeCSS`, `includeMasterBaseCSS` และ `includeGeneratedCSS` การไม่รวมเอาต์พุตเนทีฟไม่ได้ลบนิยามที่ยูทิลิตีที่สร้างขึ้นใช้อยู่ ดูนโยบายระดับไฟล์ได้ที่ [การตัด CSS เนทีฟทิ้ง](/reference/directives/pruning)
+
+`validation: 'report'` เป็นค่าเริ่มต้น โดยเก็บผลลัพธ์ไว้และให้คุณตรวจดูผลการวินิจฉัยเอง `validation: 'error'` จะปฏิเสธ CSS ที่ทราบว่าไม่ถูกต้องในผลลัพธ์ทั้งหมดก่อนคืนแอสเซต แต่ความสามารถที่ไม่รู้จักเพียงอย่างเดียวไม่ทำให้ล้มเหลว ผลการวินิจฉัยที่มีช่วงตำแหน่งจะระบุซอร์สของสไตล์ชีตต้นฉบับเมื่อมีซอร์สแมปที่ใช้ได้ หากการแปลงของโฮสต์แมปส่วนที่สร้างขึ้นกลับไปยังซอร์สไม่ได้ การแปลงนั้นต้องไม่แต่งตำแหน่งต้นฉบับขึ้นมาเอง
+
+**การเตรียม CSS เนทีฟสำหรับ transformer อื่น**
+
+โฮสต์ของคอมไพเลอร์เลือกเปิด `preserveNativeSource: true` ได้เมื่อ transformer อื่นต้องใช้ส่วนเนทีฟของสไตล์ชีตในสภาพเดิม คอมไพเลอร์ยังคงรับนิยามของ Master ไปประมวลผลและยังแปลงกฎ `@apply` เนทีฟลงเป็น CSS ทั่วไป แต่จะเก็บคอมเมนต์ที่ไม่เกี่ยวข้อง กฎว่าง การสะกดค่า และขอบเขตของกฎไว้ตามเดิม ตัวเลือกนี้มีค่าเริ่มต้นเป็น `false` ซึ่งคงการจัดรูปแบบ CSS เนทีฟให้เป็นมาตรฐาน (normalization) ตามปกติของคอมไพเลอร์ไว้
+
+ใช้การคงซอร์สร่วมกับการตัด CSS เนทีฟทิ้งที่เปิดอยู่ไม่ได้ การส่งรายการคลาสเพียงอย่างเดียวไม่ได้เปิดการตัดทิ้ง `preserveNativeCSS: false` ยังคงระงับเอาต์พุตเนทีฟ ตัวเลือกนี้ไม่ได้ป้องกันการแปลงของโฮสต์ในขั้นถัดไปจากการปรับผลลัพธ์ให้เหมาะสมหรือเขียนซอร์สแมปใหม่ และไม่ได้ค้นหานิยาม Master ใหม่หรือการอ้างอิงถึงค่า global ที่สร้างขึ้นซึ่งการแปลงในภายหลังเพิ่มเข้ามา
+
+**การเรนเดอร์ทรัพยากรต่อหลังการแปลงของโฮสต์**
+
+เมื่อเอาต์พุตอื่นมีตัวแปรธีมหรือนิยามคีย์เฟรมที่สร้างขึ้นอยู่แล้ว `compileRenderedStylesheet()` และ `compileBrowserStylesheet()` รับสแนปชอตจำนวนทรัพยากร `emittedGlobals` เป็นตัวเลือกเสริมได้ จำนวนที่เป็นบวกจะระงับการปล่อยซ้ำ แต่จำนวนศูนย์จะไม่ระงับ การอ้างอิงใหม่ยังคงปล่อยทรัพยากรทั้งหมดที่อ้างถึงต่อกันเป็นทอด ๆ (transitive closure) สแนปชอตที่ได้คืนมารวมบริบทภายนอกและทรัพยากรที่การเรนเดอร์ครั้งนี้ต้องใช้ โดยไม่เปลี่ยนสแนปชอตอินพุต หากไม่ระบุตัวเลือกนี้ การเรนเดอร์จะเป็นแบบสแตนด์อโลนตามปกติ
+
+บริบทนี้ป้องกันไม่ให้การเรนเดอร์ครั้งหลังแทนที่ตัวแปรที่ประมวลผลแล้วด้วยค่าเดิมจากแมนิเฟสต์ บริบทนี้ไม่ได้รันปลั๊กอินของโฮสต์กับ CSS ที่สร้างขึ้นใหม่ โฮสต์ยังคงมีหน้าที่ประมวลผล CSS ใหม่นั้นและเผยแพร่ทรัพยากรของ CSS ดังกล่าว โดยคงลำดับของปลั๊กอินและความเป็นเจ้าของซอร์สไว้
+
+## editorial--master-eslint-config-css-usage \{#copy-editorial--master-eslint-config-css-usage\}
+
+เพิ่มพรีเซ็ตลงใน flat config ของ ESLint กำหนดพฤติกรรมเฉพาะโปรเจกต์ผ่าน [ค่าที่ตั้งไว้ของปลั๊กอิน](/reference/packages#eslint-plugin-css) ส่วน [การ lint โค้ด](/guide/code-linting) แสดงกฎแต่ละข้อ
+
+| กฎ | ค่าเริ่มต้น | แก้อัตโนมัติได้ | สิ่งที่รายงาน |
+| --- | --- | --- | --- |
+| `@master/css/sort-classes` | `warn` | ได้ | คลาสที่ไม่เรียงตามลำดับของกฎที่สร้างขึ้น และคลาสที่ซ้ำกัน |
+| `@master/css/no-invalid-classes` | `error` | ไม่ได้ | ไวยากรณ์ Master CSS ที่ไม่ถูกต้องและ CSS ที่สร้างขึ้นซึ่งไม่ถูกต้อง ส่วนคลาสที่จับคู่ไม่ได้จะรายงานเฉพาะเมื่อใช้ `disallowUnknownClass` |
+| `@master/css/no-conflicting-classes` | `warn` | ได้ | การประกาศที่ขัดแย้งกันทั้งแบบเต็มและบางส่วนในขอบเขต variant เดียวกัน โดยแก้อัตโนมัติเฉพาะการเขียนทับแบบเต็ม |
+| `@master/css/prefer-canonical-classes` | `warn` | ได้ | รูปแบบที่ไม่ใช่รูปแบบมาตรฐาน เฉพาะกรณีที่ยังคงโทเค็นเดิมและพฤติกรรมของกฎที่สร้างขึ้นไว้ได้ |
+
+`@master/css/no-unapproved-raw-values` และ `@master/css/prefer-component-classes` ไม่ได้อยู่ในพรีเซ็ต
+
+## editorial--master-eslint-plugin-css-usage \{#copy-editorial--master-eslint-plugin-css-usage\}
+
+ใช้ [พรีเซ็ตอย่างเป็นทางการ](/reference/packages#eslint-config-css) สำหรับกฎมาตรฐาน หรือลงทะเบียนปลั๊กอินใน flat config ของคุณเอง ดูพฤติกรรมของกฎได้ที่ [การ lint โค้ด](/guide/code-linting)
+
+ค่าที่ตั้งไว้อยู่ใต้คีย์ `@master/css` ในส่วน settings ค่าที่เป็นอาร์เรย์จะแทนที่ค่าเริ่มต้นของรายการนั้น
+
+| ค่าที่ตั้งไว้ | ค่าเริ่มต้น | การใช้งาน |
+| --- | --- | --- |
+| `classAttributes` | `['class', 'className']` | แอตทริบิวต์ในมาร์กอัปที่มีสตริงคลาส |
+| `classFunctions` | `clsx`, `cn`, `cva`, `ctl`, `cv`, `class`, `classnames`, `classVariant`, `styled`, `classList.add/remove/toggle/replace` | ฟังก์ชันที่เรียกใช้ (callee) และ tagged template ที่อาร์กิวเมนต์อาจมีสตริงคลาส โดย `styled` ยังรับรูปแบบการเข้าถึงสมาชิกอย่าง `styled.button` ด้วย |
+| `classDeclarations` | `[]` | ตัวแปรหรือพร็อพเพอร์ตีของออบเจ็กต์ในโปรเจกต์ที่ถือเป็นการประกาศคลาส |
+| `ignoredKeys` | `['compoundVariants', 'defaultVariants']` | คีย์ของออบเจ็กต์ที่ข้ามไประหว่างไล่ดูออบเจ็กต์การตั้งค่า variant |
+
+`@master/css/no-unapproved-raw-values` รายงานค่าดิบในยูทิลิตีที่อิงโทเค็น `requireProperties` จำกัดกฎนี้ให้ตรวจเฉพาะพร็อพเพอร์ตีเนทีฟที่ระบุไว้ (หากว่างหรือไม่ระบุจะตรวจทุกพร็อพเพอร์ตีที่อิงโทเค็น) `allowProperties` และ `allowedPatterns` ใช้เพิ่มข้อยกเว้น ส่วน `allowRawValues` ปิดกฎนี้ การอ้างอิงคัสตอมพร็อพเพอร์ตีเนทีฟยังถือว่าใช้ได้ `data` ในผลการวินิจฉัยของกฎนี้ระบุขอบเขตพร็อพเพอร์ตีและตระกูลโทเค็นในรูปแบบมาตรฐาน และกฎนี้ไม่มีการแก้อัตโนมัติ
+
+`@master/css/prefer-component-classes` รายงานรายการคลาสที่มีคลาสมากกว่า `max` คลาส (ค่าเริ่มต้น `3`) ซึ่งจัดสไตล์ให้เอลิเมนต์อื่นผ่านคอมบิเนเตอร์ `_`, `>`, `+` หรือ `~` ระดับบนสุด `data` ในผลการวินิจฉัยแสดงรายการ `classNames` และ `targets` ของคลาสเหล่านั้น และกฎนี้ไม่มีการแก้อัตโนมัติ
+
+## editorial--master-css-runtime-usage \{#copy-editorial--master-css-runtime-usage\}
+
+ให้ await `MasterCSSRuntime.start()` ก่อนใช้เซสชัน และเรียก `dispose()` เมื่อเจ้าของเซสชันใช้งานเสร็จ `withMasterCSSRuntime()` ผูกการเริ่มทำงานและการปล่อยทรัพยากรเข้ากับคอลแบ็กการเชื่อมต่อของคัสตอมเอลิเมนต์ และต้องมี shadow root ดูเวิร์กโฟลว์ฝั่งเบราว์เซอร์ได้ที่ [โหมดการเรนเดอร์](/guide/rendering-modes)
+
+อินทิเกรชันอย่างเป็นทางการจะแทรกขั้นตอนเริ่มทำงานให้เอง ไฟล์ entry ที่เขียนเองจะส่ง `program` เป็นตัวโหลด เช่น `() => import('virtual:master-css-program').then(module => module.default)` พร้อม `emittedGlobals` แล้วจึงเรียก `observe()` หน้าที่ใช้รันไทม์อย่างเดียวจะโหลดโปรแกรมระหว่างการเริ่มทำงาน ส่วนหน้าแบบโปรเกรสซีฟที่มี `hydrationManifest` ที่ถูกต้องจะเลื่อนการเริ่มเอนจินไปจนกว่าจะพบคลาสที่อยู่นอกแมนิเฟสต์นั้น เว้นแต่จะตั้ง `engine: 'eager'` หรือ `enginePrefetch: 'idle'` ไว้ `emittedGlobals` มีผลกับทุกหน้าที่ใช้บันเดิลนั้น รันไทม์แทรกกฎที่สร้างขึ้นและคีย์เฟรมที่สร้างตามต้องการลงในสไตล์ชีตของตัวเอง และไม่เขียนลงในสไตล์ชีตที่ลิงก์ไว้เลย
+
+`snapshot()` แยก `usageCounts` ซึ่งคือการใช้งานใน DOM ที่เชื่อมต่ออยู่ ออกจาก `classRules` ซึ่งอาจมีกฎที่เตรียมไว้ล่วงหน้า กฎที่ไฮเดรตแล้ว หรือกฎที่คงไว้ด้วย `engine` มีค่าเป็น `'deferred'`, `'loading'`, `'ready'` หรือ `'failed'` ก่อนที่เอนจินแบบเลื่อนเวลาจะเริ่ม สแนปชอตของคลาสจะไม่มีรายการกฎและ `layers` จะว่าง `ensureClassRules()` และ `deleteClassRules()` ทำงานเป็นอิสระจากการใช้งานใน DOM การลบเป็นแบบซิงโครนัสและข้ามกลไกการคงไว้ หากเรียกก่อนเอนจินพร้อม ทั้งสองฟังก์ชันจะโยน `RUNTIME_ENGINE_NOT_READY` และเริ่มเอนจิน ดังนั้นให้ await `ready()` ก่อน
+
+## editorial--master-css-schema-usage \{#copy-editorial--master-css-schema-usage\}
+
+นำเข้าชนิดข้อมูลจากซับพาธเฉพาะที่เป็นเจ้าของชนิดข้อมูลนั้น การประกาศชนิดข้อมูลอธิบายรูปร่างของข้อมูล แต่ไม่ได้ตรวจสอบความถูกต้องของอินพุตใด ๆ หรือคอมไพล์ไดเรกทีฟในสไตล์ชีต คงฟิลด์เวอร์ชันไว้เมื่อส่งแมนิเฟสต์และผลการวินิจฉัยระหว่าง API การแก้ไขฟิลด์เหล่านั้นด้วยมือไม่ได้ทำให้แมนิเฟสต์เข้ากันได้
+
+จัดเก็บแมนิเฟสต์ด้วย `serializeMasterCSSManifest()` การ serialize จะปรับฟิลด์ที่ได้มาจากฟิลด์อื่นให้เป็นรูปแบบมาตรฐาน แต่ไม่ได้ใช้แทนการตรวจสอบความถูกต้องของเอนจิน และไม่เก็บคอมเมนต์หรือรูปแบบ CSS ที่แก้ไขได้ไว้ ฟิลด์ที่ไม่รู้จักไม่ใช่กลไกสำหรับขยายความสามารถ แม้ซองข้อมูลชั้นนอกจะเก็บฟิลด์เหล่านั้นไว้ ก็ไม่ได้ทำให้ฟิลด์ที่ซ้อนอยู่ภายในได้รับการยอมรับหรือรันได้
+
+## editorial--master-css-server-usage \{#copy-editorial--master-css-server-usage\}
+
+ส่งแมนิเฟสต์ที่คอมไพล์แล้วก่อนเรนเดอร์ รักษาเมทาดาตา emitted-global และไฮเดรชันให้ตรงกับ CSS ที่ส่งถึงไคลเอนต์ และปล่อยทรัพยากรของเซสชันที่ใช้ซ้ำได้หลังใช้งาน ดูตัวอย่าง HTML แบบครบถ้วนได้ที่ [โหมดการเรนเดอร์](/guide/rendering-modes)
+
+`createServerRenderer()` แคชกฎข้ามการเรนเดอร์แต่ละครั้ง จึงให้สร้างตัวเรนเดอร์ใหม่เมื่อแมนิเฟสต์เปลี่ยน และกำหนดขีดจำกัดด้วย `maxCachedClasses` ในเซิร์ฟเวอร์ที่ทำงานต่อเนื่องเป็นเวลานาน โฮสต์แบบกำหนดเองสามารถส่ง `stylesheets` สุดท้ายที่หน้าอาจลิงก์ไว้ ในรูป `{ href, css, imports }` จาก `describeLinkedStylesheet()` ใน `@master/css-compiler/stylesheet` พร้อม `documentURL` ที่ใช้หาตำแหน่งของสไตล์ชีตเหล่านั้น ตัวแปรธีมและคีย์เฟรมเนทีฟที่สไตล์ชีตเหล่านั้นส่งมาแล้วจะไม่ปรากฏซ้ำใน `style#master-css` การเรนเดอร์ติดตามนิยามคีย์เฟรมแต่ละรายการแยกกัน รวมถึงนิยามชื่อเดียวกันที่อยู่ต่างเลเยอร์หรือต่างเงื่อนไข
+
+## body-0 \{#copy-body-0\}
+
+เลือกแพ็กเกจตามงานที่แพ็กเกจนั้นรับผิดชอบ แต่ละส่วนแสดงพาธนำเข้าสาธารณะและลิงก์ไปยังซอร์สปัจจุบันบน GitHub อ่านซิกเนเจอร์ โอเวอร์โหลด และชนิดข้อมูลได้ที่นั่น หน้านี้ไม่ได้นำการประกาศมาแสดงซ้ำ
+
+## body-1 \{#copy-body-1\}
+
+ลิงก์ซอร์สชี้ไปยังแบรนช์ `rc` ของรีโพซิทอรี สำหรับรีลีสที่ติดตั้งไว้ ให้ตรวจดูการประกาศที่มาพร้อมแพ็กเกจนั้นด้วย
+
+## body-2 \{#copy-body-2\}
+
+## เลือก entrypoint \{#choose-an-entrypoint\}
+
+## body-3 \{#copy-body-3\}
+
+| งาน | เริ่มจาก |
+
+## body-4 \{#copy-body-4\}
+
+| เชื่อมต่อเฟรมเวิร์กหรือเครื่องมือบิลด์ | [การติดตั้ง →](/guide/installation) และแพ็กเกจอินทิเกรชันที่เกี่ยวข้องด้านล่าง |
+
+## body-5 \{#copy-body-5\}
+
+| คอมไพล์นิยาม CSS หรือหาตำแหน่งไฟล์สไตล์ชีต | [`@master/css-compiler`](#css-compiler) |
+
+## body-6 \{#copy-body-6\}
+
+| สร้างกฎของคลาสจากนิยามที่คอมไพล์แล้ว | [`@master/css`](#css) |
+
+## body-7 \{#copy-body-7\}
+
+| เฝ้าดูคลาสใน DOM ของเบราว์เซอร์ | [`@master/css-runtime`](#css-runtime) |
+
+## body-8 \{#copy-body-8\}
+
+| เรนเดอร์และไฮเดรตการตอบกลับจากเซิร์ฟเวอร์ | [`@master/css-server`](#css-server) |
+
+## body-9 \{#copy-body-9\}
+
+| ดึงคลาสจากซอร์สหรือตรวจสอบความถูกต้องของซอร์ส | [`@master/css-tooling`](#css-tooling) |
+
+## body-10 \{#copy-body-10\}
+
+| พัฒนาฟีเจอร์ของเอดิเตอร์ | [`@master/css-language-service`](#css-language-service) |
+
+## body-11 \{#copy-body-11\}
+
+| ทำงานอัตโนมัติจากเทอร์มินัลหรือเอเจนต์ | [คำสั่ง CLI](/reference/tools/cli) หรือ [เครื่องมือ MCP](/reference/tools/mcp) |
+
+## body-12 \{#copy-body-12\}
+
+แมนิเฟสต์อธิบายนิยาม ไม่ใช่สไตล์ชีตเนทีฟ ให้ส่ง CSS เนทีฟจากคอมไพเลอร์ไปพร้อมกับเอาต์พุตยูทิลิตีที่โหมดการเรนเดอร์ของคุณสร้างขึ้น เอนจินฝั่ง Node ใช้แมนิเฟสต์ ส่วนเอนจินฝั่งเบราว์เซอร์ใช้โปรแกรมรันไทม์ที่คอมไพล์แล้ว [โหมดการเรนเดอร์](/guide/rendering-modes) อธิบายว่าควรเลือกวิธีส่ง CSS แบบใด
+
+## body-13 \{#copy-body-13\}
+
+| พาธนำเข้า | จุดประสงค์ |
+
+## description \{#copy-description\}
+
+เลือกแพ็กเกจสาธารณะ ค้นหาพาธนำเข้า และเปิดซอร์สของ API บน GitHub
+
+## title \{#copy-title\}
+
+แพ็กเกจ
+
+## source-links \{#copy-source-links\}
+
+[ซอร์สและ README](%%source%%) · [การแมปการส่งออกสาธารณะ](%%exports%%)

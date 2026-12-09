@@ -1,3 +1,9 @@
+---
+title: "Language service สำหรับ Master CSS"
+description: "ตั้งค่า VS Code ยืนยันการเติมโค้ดอัตโนมัติที่รู้จักโทเค็นของโปรเจกต์ ตรวจดู CSS ที่สร้างขึ้น และตั้งค่าซอร์สของคลาสและเวิร์กสเปซ"
+figures: {"LanguageIllustration":{"title":"นิยามในโปรเจกต์กลายเป็นชุดคำศัพท์ของเอดิเตอร์","alt":"โทเค็น spacing-card ใน app.css ทำให้เกิดคำแนะนำ p-card ในการเติมโค้ดภายในแอตทริบิวต์ class ของ HTML หลังเลือกคำแนะนำนั้นแล้ว การชี้เมาส์ที่ p-card จะแสดง padding: var(--spacing-card)","caption":"โทเค็นของโปรเจกต์หนึ่งตัว ตรวจในเอดิเตอร์สองขั้น: เติมชื่อคลาสให้สมบูรณ์ แล้วตรวจดูการประกาศ พรีวิวในเอดิเตอร์ไม่ได้ยืนยันว่ากฎใดมีผลเหนือกว่าในเบราว์เซอร์","description":[{"title":"กำหนด","text":"สไตล์ชีตของแอปนำเข้า @master/css และประกาศ --spacing-card: 1.5rem ใน @theme"},{"title":"เติมโค้ด","text":"ภายในแอตทริบิวต์ class ของ HTML การพิมพ์ p-ca จะได้คำแนะนำ p-card ซึ่งอิงจากโปรเจกต์"},{"title":"ตรวจดู","text":"การชี้เมาส์ที่ p-card แสดงการประกาศ padding: var(--spacing-card) ที่สร้างขึ้น อินทิเกรชันของเฟรมเวิร์กยังคงเป็นผู้ส่ง CSS ให้หน้าเว็บ ให้ตรวจผลที่เรนเดอร์แยกต่างหาก"}]},"GuideStudy:editor-build-boundary":{"title":"พรีวิวในเอดิเตอร์ไม่ได้ส่งมอบสไตล์ชีต","alt":"คลาสในซอร์สหนึ่งคลาสแยกออกเป็นสองทาง: language service แสดง CSS ที่สร้างขึ้นให้ผู้เขียนเห็น ส่วนอินทิเกรชันส่ง CSS ให้เบราว์เซอร์","caption":"การเติมโค้ดอัตโนมัติและข้อมูลเมื่อชี้เมาส์ใช้ยืนยันบริบทขณะเขียน ให้ตรวจหน้าจริงผ่านบิลด์และเบราว์เซอร์ด้วย"}}
+---
+
 import DocumentComparison from '@master/internal-site/components/DocumentComparison.astro'
 import DocumentDisclosure from '@master/internal-site/components/DocumentDisclosure.astro'
 import DocumentOptionList from '@master/internal-site/components/DocumentOptionList.astro'
@@ -6,14 +12,14 @@ import GuideStudy from '~/site/content/guide/components/GuideStudy.astro'
 import LanguageIllustration from './components/LanguageIllustration.astro'
 
 ## ภาพรวม [sr-only] \{#overview\}
-ใช้ Master CSS Language Service เพื่อค้นหาคลาสที่โปรเจกต์ของคุณรองรับจริงและตรวจสอบ CSS ของคลาสเหล่านั้นขณะแก้ไข คำแนะนำจะอ่านจากโทเค็นและคำจำกัดความของโปรเจกต์ รวมถึงยูทิลิตี มิกซิน ตัวเลือก และเงื่อนไขของคุณเองด้วย
+ใช้ Master CSS Language Service เพื่อค้นหาคลาสที่โปรเจกต์รองรับจริงและตรวจดู CSS ของคลาสเหล่านั้นระหว่างแก้ไขโค้ด คำแนะนำของ language service อ่านโทเค็นและนิยามของโปรเจกต์ รวมถึงยูทิลิตี มิกซ์อิน ซีเล็กเตอร์ และเงื่อนไขที่คุณกำหนดเอง
 
-เริ่มต้นด้วยโปรเจกต์ที่[ติดตั้ง Master CSS](/guide/installation) แล้ว ส่วนขยายนี้ช่วยในการเขียนซอร์สโค้ด ส่วนการผสานรวมกับเฟรมเวิร์กของคุณยังคงทำหน้าที่ส่งมอบสไตล์ชีตไปยังเบราว์เซอร์
+เริ่มจากโปรเจกต์ที่ [ติดตั้ง Master CSS](/guide/installation) แล้ว ส่วนขยายช่วยในการเขียนซอร์ส ส่วนการส่งสไตล์ชีตไปยังเบราว์เซอร์ยังเป็นหน้าที่ของอินทิเกรชันเฟรมเวิร์กของคุณ
 
 ---
 
 ## ตั้งค่า VS Code \{#set-up-vs-code\}
-ติดตั้ง[ส่วนขยาย Master CSS อย่างเป็นทางการ](https://marketplace.visualstudio.com/items?itemName=masterco.master-css-vscode) เปิดโฟลเดอร์โปรเจกต์ใน VS Code และเปิดใช้งานการเติมคำอัตโนมัติภายในสตริง:
+ติดตั้ง [ส่วนขยาย Master CSS อย่างเป็นทางการ](https://marketplace.visualstudio.com/items?itemName=masterco.master-css-vscode) เปิดโฟลเดอร์โปรเจกต์ใน VS Code แล้วเปิดใช้การเติมโค้ดอัตโนมัติภายในสตริง:
 
 ```json name=.vscode/settings.json
 {
@@ -23,11 +29,11 @@ import LanguageIllustration from './components/LanguageIllustration.astro'
 }
 ```
 
-ส่วนขยายจะค้นหาบริบทของโปรเจกต์จากไฟล์ CSS ที่นำเข้า `@master/css` หรือ `package.json` ที่ประกาศแพ็กเกจ Master CSS ในคลังที่มีหลายแอป ให้เปิดไฟล์ซอร์สในแอปที่คุณต้องการใช้ธีมนั้น
+ส่วนขยายค้นหาบริบทของโปรเจกต์จากไฟล์ entry CSS ที่นำเข้า `@master/css` หรือจาก `package.json` ที่ประกาศแพ็กเกจ Master CSS ในรีโพซิทอรีที่มีหลายแอป ให้เปิดไฟล์ซอร์สในแอปที่มีธีมที่คุณต้องการใช้
 
-## ตรวจสอบโทเค็นของโปรเจกต์ \{#check-a-project-token\}
+## ตรวจโทเค็นของโปรเจกต์ \{#check-a-project-token\}
 
-เพิ่มโทเค็นระยะห่างต่อจากคำสั่งนำเข้าที่มีอยู่ในไฟล์ CSS หลักของแอป:
+เพิ่มโทเค็นระยะห่างต่อจากบรรทัดนำเข้าที่มีอยู่ในไฟล์ entry CSS ของแอป:
 
 ```css name=app.css
 @import '@master/css';
@@ -37,7 +43,7 @@ import LanguageIllustration from './components/LanguageIllustration.astro'
 }
 ```
 
-ในไฟล์ HTML ให้พิมพ์ `p-ca` ภายในแอตทริบิวต์ `class` เลือก `p-card` จากคำแนะนำ จากนั้นวางเมาส์เหนือคลาสที่เติมเสร็จแล้ว:
+ในไฟล์ HTML ให้พิมพ์ `p-ca` ภายในแอตทริบิวต์ class เลือก `p-card` จากคำแนะนำ แล้วชี้เมาส์ที่คลาสที่เติมเสร็จแล้ว:
 
 ```html
 <article class="p-card">Field notes</article>
@@ -45,15 +51,15 @@ import LanguageIllustration from './components/LanguageIllustration.astro'
 
 <LanguageIllustration />
 
-กฎที่ถูกสร้างในหน้าต่างโฮเวอร์ควรมี `padding: var(--spacing-card)` ชื่อคลาสมาจากโทเค็นของโปรเจกต์ ส่วนคำสั่งภายในยังคงการอ้างอิงตัวแปรไว้ ตรวจสอบหน้าเว็บในเบราว์เซอร์เพื่อดูระยะห่างภายในที่ได้ หากไม่พบ `p-card` ให้ตรวจสอบ[บริบทของเวิร์กสเปซ](#workspace-aware-manifests)ก่อนเพิ่มการตั้งค่าตัวแก้ไขเพิ่มเติม
+กฎที่สร้างขึ้นในข้อมูลเมื่อชี้เมาส์ควรมี `padding: var(--spacing-card)` ชื่อคลาสมาจากโทเค็นของโปรเจกต์ ส่วนการประกาศยังคงอ้างอิงตัวแปร ตรวจหน้าในเบราว์เซอร์เพื่อดูระยะห่างภายในที่ได้ หาก `p-card` ไม่ปรากฏ ให้จัดการ [บริบทของเวิร์กสเปซ](#workspace-aware-manifests) ให้ถูกต้องก่อนเพิ่มการตั้งค่าเอดิเตอร์เพิ่มเติม
 
 ---
 
 <GuideStudy id="editor-build-boundary" />
 
-## เพิ่มการจัดเรียงคลาสเมื่อบันทึก \{#add-class-sorting-on-save\}
+## เพิ่มการเรียงคลาสเมื่อบันทึก \{#add-class-sorting-on-save\}
 
-สำหรับการวินิจฉัยนโยบายคลาสและการจัดเรียงเมื่อบันทึก ให้ตั้งค่า[การตรวจเช็กโค้ด](/guide/code-linting)และติดตั้ง[ส่วนขยาย ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)ก่อน จากนั้นเพิ่มตัวเลือกเหล่านี้ควบคู่กับ `editor.quickSuggestions`:
+หากต้องการผลการวินิจฉัยนโยบายคลาสและการเรียงคลาสเมื่อบันทึก ให้ตั้งค่า [การ lint โค้ด](/guide/code-linting) และติดตั้ง [ส่วนขยาย ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) ก่อน แล้วเพิ่มตัวเลือกเหล่านี้ไว้คู่กับ `editor.quickSuggestions`:
 
 ```json name=.vscode/settings.json
 {
@@ -66,16 +72,16 @@ import LanguageIllustration from './components/LanguageIllustration.astro'
 }
 ```
 
-ตอนนี้การบันทึกแบบระบุเจตนาสามารถจัดเรียงคลาสโดยใช้การกำหนดค่า ESLint ของโปรเจกต์ได้แล้ว รายการกฎเพียงอย่างเดียวไม่ได้เปิดใช้งานการทำงานเมื่อบันทึก ให้คง `eslint.codeActionsOnSave.mode` ไว้ที่ค่าเริ่มต้น `all` เพราะโหมด `problems` ของส่วนขยายจะละเว้นตัวกรองกฎนี้ ดู[การตั้งค่าส่วนขยาย ESLint](https://github.com/microsoft/vscode-eslint#settings-options)
+ตอนนี้การบันทึกแบบชัดแจ้ง (explicit save) จะเรียงคลาสตามการตั้งค่า ESLint ของโปรเจกต์ได้ รายการกฎเพียงอย่างเดียวไม่ได้เปิดการทำงานเมื่อบันทึก ให้คง `eslint.codeActionsOnSave.mode` ไว้ที่ค่าเริ่มต้น `all`: โหมด `problems` ของส่วนขยายจะไม่สนใจตัวกรองกฎนี้ ดู [การตั้งค่าของส่วนขยาย ESLint](https://github.com/microsoft/vscode-eslint#settings-options)
 
 ---
 
-## ตรวจสอบสไตล์ขณะแก้ไข \{#inspect-styles-as-you-edit\}
-### เติมคลาสและเงื่อนไข \{#complete-classes-and-conditions\}
-การเติมคำอัตโนมัติทำงานภายในแหล่งคลาสที่กำหนดไว้: แอตทริบิวต์ในมาร์กอัป แอตทริบิวต์ที่ผูกกับเฟรมเวิร์ก การเรียกตัวช่วยใน JavaScript เทมเพลตที่ติดแท็ก และการประกาศคลาสเฉพาะโปรเจกต์ คำแนะนำประกอบด้วยยูทิลิตี ค่าคุณสมบัติ โทเค็นสี ตัวเลือก คิวรี และไวยากรณ์ไดเรกทีฟ โดยโทเค็นของโปรเจกต์จะปรากฏขึ้นเมื่อโหลดแมนิเฟสต์ของเวิร์กสเปซแล้ว
+## ตรวจสไตล์ระหว่างแก้ไขโค้ด \{#inspect-styles-as-you-edit\}
+### เติมคลาสและเงื่อนไขอัตโนมัติ \{#complete-classes-and-conditions\}
+การเติมโค้ดอัตโนมัติทำงานภายในซอร์สของคลาสที่ตั้งค่าไว้ ได้แก่ แอตทริบิวต์ในมาร์กอัป แอตทริบิวต์ที่ผูกค่าของเฟรมเวิร์ก การเรียกฟังก์ชันตัวช่วยใน JavaScript, tagged template และการประกาศคลาสเฉพาะโปรเจกต์ คำแนะนำครอบคลุมยูทิลิตี ค่าของพร็อพเพอร์ตี โทเค็นสี ซีเล็กเตอร์ คิวรี และไวยากรณ์ไดเรกทีฟ และโทเค็นของโปรเจกต์จะปรากฏเมื่อแมนิเฟสต์ของเวิร์กสเปซโหลดเสร็จ
 
-### อ่านกฎที่ถูกสร้าง \{#read-the-generated-rule\}
-วางเมาส์เหนือคลาสเช่น `fg-blue-60:hover@sm` เพื่อตรวจสอบคำสั่ง สถานะตัวเลือก และคิวรี ตัวอย่างนี้ใช้โทเค็นสีน้ำเงินจากพรีเซ็ตเฉพาะสำหรับสถานะโฮเวอร์ที่ขนาด `sm` ขึ้นไป:
+### อ่านกฎที่สร้างขึ้น \{#read-the-generated-rule\}
+ชี้เมาส์ที่คลาส เช่น `fg-blue-60:hover@sm` เพื่อตรวจการประกาศ สถานะในซีเล็กเตอร์ และคิวรีของคลาสนั้น ตัวอย่างนี้ใช้โทเค็นสีน้ำเงินของพรีเซ็ตเฉพาะสถานะ hover ที่ `sm` ขึ้นไป:
 
 ```html
 <a class="fg-text-body fg-blue-60:hover@sm" href="/notes">
@@ -83,10 +89,10 @@ import LanguageIllustration from './components/LanguageIllustration.astro'
 </a>
 ```
 
-### การเน้นไวยากรณ์ \{#syntax-highlighting\}
-ส่วนขยายจะเน้นไวยากรณ์ไดเรกทีฟในเอกสารตระกูล CSS และใช้โทเค็นเชิงความหมายสำหรับช่วงรายการคลาส: คำสั่ง ค่า ตัวเลือก คิวรี หน่วย เครื่องหมายสำคัญ ช่วงอัญประกาศ และขอบเขตคอมโพเนนต์ โดยค่าเริ่มต้นจะเน้นเฉพาะสตริงคลาสที่อยู่ใต้เคอร์เซอร์เพื่อให้มาร์กอัปยาวๆ อ่านง่าย หากสีเชิงความหมายไม่ปรากฏ ให้เปิดใช้งาน semantic highlighting ในธีม VS Code ที่ใช้อยู่
+### การไฮไลต์ไวยากรณ์ \{#syntax-highlighting\}
+ส่วนขยายไฮไลต์ไวยากรณ์ไดเรกทีฟในเอกสารตระกูล CSS และใช้ semantic token กับช่วงข้อความในรายการคลาส ได้แก่ การประกาศ ค่า ซีเล็กเตอร์ คิวรี หน่วย มาร์กเกอร์ important ส่วนที่อยู่ในเครื่องหมายคำพูด และขอบเขตของแต่ละส่วนประกอบ โดยค่าเริ่มต้น ส่วนขยายไฮไลต์เฉพาะสตริงคลาสที่เคอร์เซอร์อยู่ เพื่อให้มาร์กอัปยาว ๆ ดูไม่รก หากสีแบบ semantic ไม่ปรากฏ ให้เปิด semantic highlighting ในธีม VS Code ที่ใช้อยู่
 
-ตัวอย่างโค้ด Shiki ใช้ค่าเริ่มต้นแบบเดียวกันสำหรับแอตทริบิวต์คลาสในมาร์กอัป โดยใช้การวางเมาส์แทนเคอร์เซอร์ นำเข้าสไตล์ชีตสาธารณะควบคู่กับ `transformerMasterCSS`:
+ตัวอย่างโค้ดของ Shiki ใช้ค่าเริ่มต้นแบบเรียบเดียวกันนี้กับแอตทริบิวต์คลาสในมาร์กอัป โดยใช้การชี้เมาส์แทนเคอร์เซอร์ ให้นำเข้าสไตล์ชีตสาธารณะคู่กับ `transformerMasterCSS`:
 
 ```ts
 import '@master/css-language-service/shiki.css'
@@ -94,19 +100,19 @@ import { transformerMasterCSS } from '@master/css-language-service/shiki'
 ```
 
 ### เครื่องมือสี \{#color-tools\}
-ยูทิลิตีสีของ Master CSS และสีในแมนิเฟสต์ใช้ตัวตกแต่งสีและตัวเลือกสีของ VS Code ให้เปิดใช้งานทั้ง `masterCSS.renderSyntaxColors` และ [`editor.colorDecorators`](https://code.visualstudio.com/docs/languages/css) ของ VS Code
+ยูทิลิตีสีของ Master CSS และสีในแมนิเฟสต์ใช้ color decorator และเครื่องมือเลือกสีของ VS Code ให้เปิดใช้ทั้ง `masterCSS.renderSyntaxColors` และ [`editor.colorDecorators`](https://code.visualstudio.com/docs/languages/css) ของ VS Code ไว้
 
 ### การจัดรูปแบบไดเรกทีฟ \{#directive-formatting\}
-การจัดรูปแบบเอกสารและช่วงจะซ่อมแซมซอร์สไดเรกทีฟในเอกสาร CSS, SCSS และ LESS รวมถึงบล็อก `<style>` ตระกูล CSS ใน Vue, Svelte และ Astro โดยไม่เปลี่ยน CSS ที่ถูกสร้าง สำหรับไดเรกทีฟรายการคลาส ระบบจะคงเครื่องหมายสำคัญให้ติดกับคลาส: `@safelist "(background-color:transparent) !";` จะกลายเป็น `@safelist "(background-color:transparent)!";`
+การจัดรูปแบบทั้งเอกสารและเฉพาะช่วงจะปรับซอร์สของไดเรกทีฟในเอกสาร CSS, SCSS และ LESS รวมถึงในบล็อก `<style>` ตระกูล CSS ของ Vue, Svelte และ Astro ให้เรียบร้อย โดยไม่เปลี่ยน CSS ที่สร้างขึ้น สำหรับไดเรกทีฟที่รับรายการคลาส ระบบจะให้มาร์กเกอร์ important ติดอยู่กับคลาสของตัวเอง: `@safelist "(background-color:transparent) !";` จะกลายเป็น `@safelist "(background-color:transparent)!";`
 
-### การวินิจฉัย \{#diagnostics\}
-เซิร์ฟเวอร์ภาษารายงานข้อผิดพลาดของไดเรกทีฟในเอกสารเดียวกันและข้อผิดพลาดในการโหลดแมนิเฟสต์ของโปรเจกต์ การวินิจฉัยไวยากรณ์สตริงคลาส นโยบาย และการจัดเรียงเป็นหน้าที่ของ[การตรวจเช็กโค้ด](/guide/code-linting)และจะไม่ทำซ้ำ ไคลเอนต์เซิร์ฟเวอร์ภาษายังสามารถเลือกเปิดใช้การตรวจสอบการอ้างอิงโทเค็นสำหรับไฟล์ CSS ที่จัดการและเปิดอยู่ได้ด้วยการตั้งค่า `designSystem` ซึ่งรับ[ตัวเลือก design-system](/reference/tools/cli#design-system-options) แบบเดียวกับ `master-css inspect`
+### ผลการวินิจฉัย \{#diagnostics\}
+language server รายงานข้อผิดพลาดของไดเรกทีฟในเอกสารชุดเดียวกันนี้ และข้อผิดพลาดในการโหลดแมนิเฟสต์ของโปรเจกต์ ผลการวินิจฉัยด้านไวยากรณ์ นโยบาย และการเรียงของสตริงคลาสเป็นหน้าที่ของ [การ lint โค้ด](/guide/code-linting) และไม่รายงานซ้ำ ไคลเอนต์ของ language server ยังเลือกเปิดการตรวจการอ้างอิงโทเค็นสำหรับไฟล์ CSS ที่อยู่ในการจัดการและกำลังเปิดอยู่ได้ด้วยการตั้งค่า `designSystem` ซึ่งรับ [ตัวเลือกของระบบการออกแบบ](/reference/tools/cli#design-system-options) ชุดเดียวกับ `master-css inspect`
 
 ---
 
-## จดจำแหล่งคลาสของคุณ \{#supported-class-sources\}
+## ให้ระบบรู้จักซอร์สของคลาส \{#supported-class-sources\}
 
-แหล่งที่มาในตัวประกอบด้วย `class` และ `className` การผูกของเฟรมเวิร์ก การเรียกตัวช่วยทั่วไป และเทมเพลตที่ติดแท็ก เมื่อโปรเจกต์ของคุณใช้ตัวช่วยหรือแอตทริบิวต์อื่น ให้เพิ่มชื่อเข้าไป:
+ซอร์สในตัวรวมถึง `class` และ `className` การผูกค่าของเฟรมเวิร์ก การเรียกฟังก์ชันตัวช่วยที่ใช้กันทั่วไป และ tagged template เมื่อโปรเจกต์ใช้ตัวช่วยหรือแอตทริบิวต์อื่น ให้เพิ่มชื่อนั้น:
 
 ```json name=.vscode/settings.json
 {
@@ -116,19 +122,19 @@ import { transformerMasterCSS } from '@master/css-language-service/shiki'
 }
 ```
 
-ตัวอย่างเช่น `cx("p-card")` จะได้รับการเติมคำอัตโนมัติของคลาสแล้ว อาร์เรย์ของบริการภาษาจะ**ขยาย**แหล่งคลาสในตัว ดังนั้น `clsx` จึงยังคงทำงานได้ แต่การตั้งค่าแหล่งที่มาของ ESLint จะ**แทนที่**ค่าเริ่มต้น ให้กำหนดค่าทั้งสองเครื่องมือเมื่อนำข้อตกลงของโปรเจกต์มาใช้
+ตัวอย่างเช่น ตอนนี้ `cx("p-card")` จะได้การเติมคลาสอัตโนมัติ อาร์เรย์ของ language service **ต่อเพิ่ม** จากซอร์สของคลาสในตัว `clsx` จึงยังใช้ได้ ส่วนการตั้งค่าซอร์สของ ESLint จะ **แทนที่** ค่าเริ่มต้นของตัวเอง เมื่อเริ่มใช้ธรรมเนียมเฉพาะของโปรเจกต์ ให้ตั้งค่าทั้งสองเครื่องมือ
 
-<DocumentDisclosure title="การตั้งค่า VS Code ที่มีให้ใช้">
+<DocumentDisclosure title="การตั้งค่า VS Code ที่ใช้ได้">
 
-กำหนดตัวเลือกใน `.vscode/settings.json` หรือการตั้งค่าผู้ใช้ของ VS Code ค่าเริ่มต้นครอบคลุม HTML, PHP, JavaScript, TypeScript, JSX, TSX, CSS, SCSS, LESS, Vue, Svelte, Rust, Astro, Markdown และ MDX
+กำหนดตัวเลือกใน `.vscode/settings.json` หรือในการตั้งค่าผู้ใช้ของ VS Code ค่าเริ่มต้นครอบคลุม HTML, PHP, JavaScript, TypeScript, JSX, TSX, CSS, SCSS, LESS, Vue, Svelte, Rust, Astro, Markdown และ MDX
 
 <DocumentOptionList label="การตั้งค่า VS Code">
 
 <DocumentOptionEntry name="masterCSS.includedLanguages">
 
-ค่าเริ่มต้น: ID ภาษาเว็บและเทมเพลตทั่วไป
+ค่าเริ่มต้น: ID ภาษาของเว็บและเทมเพลตที่ใช้กันทั่วไป
 
-ภาษาที่ได้รับฟีเจอร์ของบริการภาษา
+ภาษาที่ได้รับฟีเจอร์ของ language service
 
 </DocumentOptionEntry>
 
@@ -136,15 +142,15 @@ import { transformerMasterCSS } from '@master/css-language-service/shiki'
 
 ค่าเริ่มต้น: `class`, `className`
 
-แอตทริบิวต์ในมาร์กอัปที่ค่าภายในมีสตริงคลาส
+แอตทริบิวต์ในมาร์กอัปที่มีค่าเป็นสตริงคลาส
 
 </DocumentOptionEntry>
 
 <DocumentOptionEntry name="masterCSS.classAttributeBindings">
 
-ค่าเริ่มต้น: ค่าเริ่มต้นการผูกของเฟรมเวิร์ก
+ค่าเริ่มต้น: ค่าเริ่มต้นของการผูกค่าในแต่ละเฟรมเวิร์ก
 
-แอตทริบิวต์ที่ผูกไว้ เช่น `:class`, `v-bind:class`, `[ngClass]` และ `class:list`
+แอตทริบิวต์ที่ผูกค่า เช่น `:class`, `v-bind:class`, `[ngClass]` และ `class:list`
 
 </DocumentOptionEntry>
 
@@ -152,7 +158,7 @@ import { transformerMasterCSS } from '@master/css-language-service/shiki'
 
 ค่าเริ่มต้น: `clsx`, `cn`, `cva`, `ctl`, `cv`, `class`, `classnames`, `classVariant`, `styled`, `classList.add/remove/toggle/replace`
 
-ฟังก์ชันที่อาร์กิวเมนต์สตริงมีสตริงคลาส; `styled` ยังรองรับรูปแบบสมาชิกเช่น `styled.button` ด้วย
+ฟังก์ชันที่เรียก (callee) ซึ่งมีสตริงคลาสอยู่ในอาร์กิวเมนต์สตริง ส่วน `styled` รองรับรูปแบบการเข้าถึงสมาชิกด้วย เช่น `styled.button`
 
 </DocumentOptionEntry>
 
@@ -160,7 +166,7 @@ import { transformerMasterCSS } from '@master/css-language-service/shiki'
 
 ค่าเริ่มต้น: `[]`
 
-ตัวแปรหรือคุณสมบัติของออบเจกต์ที่สตริงเป็นการประกาศคลาส
+ตัวแปรหรือพร็อพเพอร์ตีของออบเจกต์ที่มีสตริงเป็นการประกาศคลาส
 
 </DocumentOptionEntry>
 
@@ -168,7 +174,7 @@ import { transformerMasterCSS } from '@master/css-language-service/shiki'
 
 ค่าเริ่มต้น: `.git`, `node_modules`, `.hg`
 
-ไฟล์ที่ถูกยกเว้นจากฟีเจอร์ทั้งหมด
+ไฟล์ที่ยกเว้นจากทุกฟีเจอร์
 
 </DocumentOptionEntry>
 
@@ -176,7 +182,7 @@ import { transformerMasterCSS } from '@master/css-language-service/shiki'
 
 ค่าเริ่มต้น: `true`
 
-รายการเติมคำอัตโนมัติ
+รายการคำแนะนำในการเติมโค้ดอัตโนมัติ
 
 </DocumentOptionEntry>
 
@@ -184,7 +190,7 @@ import { transformerMasterCSS } from '@master/css-language-service/shiki'
 
 ค่าเริ่มต้น: `true`
 
-การตรวจสอบเมื่อวางเมาส์และตัวอย่าง CSS ที่ถูกสร้าง
+การตรวจดูเมื่อชี้เมาส์และพรีวิว CSS ที่สร้างขึ้น
 
 </DocumentOptionEntry>
 
@@ -192,7 +198,7 @@ import { transformerMasterCSS } from '@master/css-language-service/shiki'
 
 ค่าเริ่มต้น: `true`
 
-ตัวตกแต่งสีสำหรับไวยากรณ์สีของ Master CSS
+color decorator สำหรับไวยากรณ์สีของ Master CSS
 
 </DocumentOptionEntry>
 
@@ -208,7 +214,7 @@ import { transformerMasterCSS } from '@master/css-language-service/shiki'
 
 ค่าเริ่มต้น: `active`
 
-`active` เน้นคลาสใต้เคอร์เซอร์, `always` เน้นทุกคลาสที่ฝังอยู่, `off` ไม่เน้น; ไวยากรณ์ไดเรกทีฟยังคงถูกเน้น
+`active` ไฮไลต์คลาสที่เคอร์เซอร์อยู่ `always` ไฮไลต์ทุกคลาสที่ฝังอยู่ และ `off` ไม่ไฮไลต์คลาสใดเลย ส่วนไวยากรณ์ไดเรกทีฟยังคงไฮไลต์อยู่
 
 </DocumentOptionEntry>
 
@@ -226,8 +232,8 @@ import { transformerMasterCSS } from '@master/css-language-service/shiki'
 
 ---
 
-## แมนิเฟสต์ที่รับรู้เวิร์กสเปซ \{#workspace-aware-manifests\}
-ในโหมด `auto` เซิร์ฟเวอร์ภาษาจะตรวจหาเวิร์กสเปซสำหรับไฟล์ CSS แต่ละไฟล์ที่นำเข้า `@master/css` และ `package.json` แต่ละไฟล์ที่ประกาศแพ็กเกจ Master CSS แล้วให้แมนิเฟสต์ของตัวเองแก่แต่ละเวิร์กสเปซ ใน monorepo การเติมคำ ตัวอย่างเมื่อวางเมาส์ สี และการวินิจฉัยจะติดตามโปรเจกต์ Master CSS ที่ใกล้ที่สุด ระบุไดเรกทอรีเวิร์กสเปซเมื่อการตรวจหาไม่ตรงกับโครงสร้างคลัง และดู [Monorepo](/guide/monorepo) สำหรับขอบเขตโปรเจกต์:
+## แมนิเฟสต์แยกตามเวิร์กสเปซ \{#workspace-aware-manifests\}
+ในโหมด `auto` language server ตรวจหาเวิร์กสเปซจากไฟล์ CSS แต่ละไฟล์ที่นำเข้า `@master/css` และจาก `package.json` แต่ละไฟล์ที่ประกาศแพ็กเกจ Master CSS แล้วให้แต่ละเวิร์กสเปซมีแมนิเฟสต์ของตัวเอง ในโมโนรีโป การเติมโค้ดอัตโนมัติ พรีวิวเมื่อชี้เมาส์ สี และผลการวินิจฉัยจะอิงโปรเจกต์ Master CSS ที่ใกล้ที่สุด หากการตรวจหาไม่ตรงกับโครงสร้างของรีโพซิทอรี ให้ระบุไดเรกทอรีของเวิร์กสเปซเอง และดูขอบเขตของโปรเจกต์ได้ที่ [โมโนรีโป](/guide/monorepo):
 
 ```json name=.vscode/settings.json
 {
@@ -235,16 +241,16 @@ import { transformerMasterCSS } from '@master/css-language-service/shiki'
 }
 ```
 
-รัน `Master CSS: Restart Language Server` หลังจากเปลี่ยนการพึ่งพา เปลี่ยนโครงสร้างเวิร์กสเปซ หรือแก้ไขแมนิเฟสต์ที่ VS Code ยังไม่ได้รับรู้
+เรียกใช้ `Master CSS: Restart Language Server` หลังเปลี่ยนดีเพนเดนซี เปลี่ยนโครงสร้างเวิร์กสเปซ หรือแก้ไขแมนิเฟสต์ที่ VS Code ยังไม่รับรู้
 
-## การแก้ไขปัญหา \{#troubleshooting\}
+## การแก้ปัญหา \{#troubleshooting\}
 <DocumentComparison>
 
-| อาการ | วิธีแก้ไข |
+| อาการ | วิธีแก้ |
 | --- | --- |
-| การเติมคำไม่แสดงภายในสตริง | เปิดใช้งาน `editor.quickSuggestions.strings` |
-| โทเค็นหรือยูทิลิตีของโปรเจกต์หายไป | ตรวจสอบว่าโทเค็นอยู่ในไฟล์ CSS หลักที่ตรวจพบหรือไฟล์ที่นำเข้า แก้ไขข้อผิดพลาดแมนิเฟสต์ แล้วรีสตาร์ทเซิร์ฟเวอร์ภาษาหากจำเป็น |
-| ใช้แพ็กเกจ monorepo ผิดตัว | ตั้งค่า `masterCSS.workspaces` เป็นไดเรกทอรีเวิร์กสเปซแบบระบุเจาะจง |
-| ตัวตกแต่งสีไม่ปรากฏ | เปิดใช้งาน `masterCSS.renderSyntaxColors` และ `editor.colorDecorators` และตรวจสอบการตั้งค่าเฉพาะภาษา |
+| การเติมโค้ดอัตโนมัติไม่แสดงภายในสตริง | เปิดใช้ `editor.quickSuggestions.strings` |
+| ไม่พบโทเค็นหรือยูทิลิตีของโปรเจกต์ | ตรวจว่าโทเค็นอยู่ในไฟล์ entry CSS ที่ระบบตรวจพบหรือในไฟล์ที่ไฟล์นั้นนำเข้า แก้ข้อผิดพลาดของแมนิเฟสต์ แล้วรีสตาร์ต language server หากจำเป็น |
+| ระบบใช้แพ็กเกจผิดตัวในโมโนรีโป | ตั้ง `masterCSS.workspaces` เป็นไดเรกทอรีเวิร์กสเปซที่ระบุชัดเจน |
+| color decorator ไม่ปรากฏ | เปิดใช้ `masterCSS.renderSyntaxColors` และ `editor.colorDecorators` แล้วตรวจการตั้งค่าที่เขียนทับเฉพาะภาษา |
 
 </DocumentComparison>

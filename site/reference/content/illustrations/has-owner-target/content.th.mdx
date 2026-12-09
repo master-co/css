@@ -1,0 +1,21 @@
+# Reference prose: illustrations/has-owner-target
+
+## title \{#copy-title\}
+
+has() ทดสอบเอลิเมนต์ลูกและจัดสไตล์ให้เอลิเมนต์เจ้าของคลาส
+
+## alt \{#copy-alt\}
+
+ตัวควบคุม label สองตัว ตัวหนึ่งมี input ที่ไม่ได้เลือก อีกตัวมี input ที่เลือกไว้ มีเพียงเอลิเมนต์ลูกที่เลือกไว้ที่ทำให้เส้นขอบของ label ที่ครอบอยู่เป็นสีน้ำเงิน
+
+## caption \{#copy-caption\}
+
+คลาสอยู่บน label สิ่งที่ทดสอบคือสถานะ checked ของ input ส่วน border-color มีผลกับ label
+
+## description-0 \{#copy-description-0\}
+
+b-blue-60:has(>input:checked) ทดสอบว่าเอลิเมนต์ที่มีคลาสนี้มี input ที่เป็นเอลิเมนต์ลูกโดยตรงและอยู่ในสถานะ checked หรือไม่
+
+## description-1 \{#copy-description-1\}
+
+เมื่อตรงเงื่อนไข สีเส้นขอบจะเปลี่ยนที่ label ซึ่งเป็นเจ้าของคลาส ไม่ใช่ที่ input ภาพแสดง input ไว้ภายในขอบเขตเดียวกันนั้นเพื่อแยกตำแหน่งที่ทดสอบออกจากเป้าหมายของสไตล์

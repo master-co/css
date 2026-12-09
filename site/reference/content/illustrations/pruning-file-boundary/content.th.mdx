@@ -1,0 +1,29 @@
+# Reference prose: illustrations/pruning-file-boundary
+
+## title \{#copy-title\}
+
+ไดเรกทีฟการตัดทิ้งมีผลเพียงภายในขอบเขตไฟล์ของตัวเอง
+
+## alt \{#copy-alt\}
+
+app.css เลือกเปิดการตัดทิ้งและนำเข้า cards.css คลาสที่ใช้มีเพียง local กฎเฉพาะที่ซึ่งไม่ได้ใช้จะถูกตัดทิ้ง ส่วนกฎทั้งสองจาก cards.css ยังคงอยู่เพราะไฟล์นั้นไม่ได้เลือกเปิดการตัดทิ้ง
+
+## caption \{#copy-caption\}
+
+ในการคอมไพล์ครั้งนี้ใช้เพียง local ไฟล์ app.css เลือกเปิดการตัดทิ้ง ส่วน cards.css ไม่ได้เลือก การนำเข้า cards.css ไม่ได้ส่งต่อไดเรกทีฟการตัดทิ้งเข้าไปในไฟล์นั้น
+
+## description-0 \{#copy-description-0\}
+
+app.css มี @prune native นำเข้า cards.css และกำหนด .local กับ .unused-local คลาสเดียวที่ใช้คือ local
+
+## description-1 \{#copy-description-1\}
+
+เอาต์พุตของไฟล์นี้คง .local ไว้และตัด .unused-local ทิ้ง
+
+## description-2 \{#copy-description-2\}
+
+cards.css ไม่มีไดเรกทีฟการตัดทิ้งหรือการคงไว้เลย นโยบายเริ่มต้นของไฟล์นี้คงทั้ง .card และ .unused-card ไว้ แม้ไม่ได้ใช้คลาสทั้งสองเลย
+
+## description-3 \{#copy-description-3\}
+
+ตัวเลือก pruneNativeCSS ระดับโปรเจกต์สามารถเลือกเปิดการตัดทิ้งให้ไฟล์ในโปรเจกต์แยกต่างหากได้ @preserve native มีผลเหนือภายในไฟล์ของตัวเอง ตัวอย่างนี้แยกดูเฉพาะนโยบายรายไฟล์ที่ระบุชัดเจน

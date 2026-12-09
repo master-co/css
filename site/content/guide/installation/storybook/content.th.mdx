@@ -1,8 +1,8 @@
 ---
 {
   "title": "ตั้งค่า Master CSS ใน Storybook",
-  "description": "โหลดสไตล์ของแอปพลิเคชันเข้าไปใน preview iframe ของ Storybook และตรวจสอบ story ทั้งในโหมดพัฒนาและ production ด้วย Vite builder",
-  "category": "การผสานรวม"
+  "description": "โหลดสไตล์ของแอปพลิเคชันเข้าสู่ iframe พรีวิวของ Storybook และตรวจสอบสตอรีทั้งระหว่างการพัฒนาและในโปรดักชันด้วยบิลเดอร์ Vite",
+  "category": "อินทิเกรชัน"
 }
 ---
 
@@ -13,12 +13,12 @@ import dark from '~/site/assets/images/integrations/storybook/cover-dark.webp'
 
 <IntegrationCover images={{ light, dark }} alt="Master CSS × Storybook" />
 
-ใช้ CSS entry ของแอปพลิเคชันใน preview iframe ของ Storybook ซึ่งเป็นจุดที่ story ถูกเรนเดอร์ เริ่มต้นจากแอปพลิเคชันที่ใช้ Master CSS อยู่แล้วและ [ติดตั้ง Storybook แล้ว](https://storybook.js.org/docs/get-started/install) สูตรนี้ใช้ React, Vite builder และ Master CSS โหมด static ให้ตั้งค่าแอปพลิเคชันด้วย [Vite integration](/guide/installation/vite#react) ก่อน เฟรมเวิร์กอื่นที่ใช้ Vite จะใช้แพ็กเกจ Storybook และไวยากรณ์ story ของตัวเอง
+ใช้ไฟล์ CSS entry ของแอปพลิเคชันใน iframe พรีวิวของ Storybook ที่ใช้เรนเดอร์สตอรี เริ่มจากแอปพลิเคชันที่ใช้ Master CSS อยู่แล้วและ [ติดตั้ง Storybook](https://storybook.js.org/docs/get-started/install) ไว้แล้ว ขั้นตอนนี้ใช้ React, บิลเดอร์ Vite และโหมดสแตติกของ Master CSS ให้ตั้งค่าแอปพลิเคชันด้วย [อินทิเกรชัน Vite](/guide/installation/vite#react) ก่อน เฟรมเวิร์กอื่นที่ใช้ Vite จะใช้แพ็กเกจ Storybook และไวยากรณ์สตอรีของเฟรมเวิร์กนั้นเอง
 
-## นำเข้า CSS entry ที่ใช้ร่วมกัน \{#import-the-shared-css-entry\}
-โดยปกติ [Vite builder](https://storybook.js.org/docs/builders/vite) ของ Storybook จะอ่านการตั้งค่า Vite ของแอปพลิเคชัน ให้คงการลงทะเบียน `masterCSS()` ไว้ที่นั่นเพียงครั้งเดียว จากนั้นนำเข้า stylesheet ของแอปพลิเคชันจาก `.storybook/preview.ts` โดยคง preview decorators และ parameters ที่มีอยู่เดิมไว้
+## นำเข้าไฟล์ CSS entry ที่ใช้ร่วมกัน \{#import-the-shared-css-entry\}
+โดยปกติ [บิลเดอร์ Vite](https://storybook.js.org/docs/builders/vite) ของ Storybook จะอ่านการตั้งค่า Vite ของแอปพลิเคชัน ให้ลงทะเบียน `masterCSS()` ไว้ในการตั้งค่านั้นเพียงครั้งเดียว แล้วนำเข้าสไตล์ชีตของแอปพลิเคชันจาก `.storybook/preview.ts` คงเดคอเรเตอร์และพารามิเตอร์ของพรีวิวที่มีอยู่เดิมไว้
 
-การนำเข้านี้จะจัดสไตล์ให้กับ story ภายใน preview iframe ไม่ได้จัดสไตล์ให้กับแถบด้านข้างหรือแถบเครื่องมือของ Storybook
+การนำเข้านี้จัดสไตล์ให้สตอรีภายใน iframe พรีวิว แต่ไม่ได้จัดสไตล์ให้แถบด้านข้างหรือแถบเครื่องมือของ Storybook
 
 ```ts name=.storybook/preview.ts
 import type { Preview } from '@storybook/react-vite'
@@ -32,8 +32,8 @@ const preview: Preview = {
 export default preview
 ```
 
-## ตรวจสอบ story จริง \{#verify-an-actual-story\}
-คง `@import '@master/css';` ของแอปพลิเคชันไว้ใน `src/index.css` สร้าง story นี้ภายใน story glob ที่ตั้งค่าไว้ ชื่อคลาสแบบสมบูรณ์ของมันจะกลายเป็นส่วนหนึ่งของ static CSS build:
+## ตรวจสอบด้วยสตอรีจริง \{#verify-an-actual-story\}
+คง `@import '@master/css';` ของแอปพลิเคชันไว้ใน `src/index.css` แล้วสร้างสตอรีนี้ในตำแหน่งที่ตรงกับ glob ของสตอรีที่ตั้งค่าไว้ ชื่อคลาสแบบเต็มในสตอรีนี้จะเป็นส่วนหนึ่งของการบิลด์ CSS แบบสแตติก:
 
 <InstallationPreview>
 
@@ -56,20 +56,20 @@ export const Check: Story = {
 
 </InstallationPreview>
 
-รัน `npm run storybook` และเปิด **Master CSS / Installation / Check** ย่อหน้าควรมีพื้นผิวที่ยกขึ้น มุมโค้ง และระยะห่างภายใน `1rem` ลองเปลี่ยน `p-md` เป็น `p-lg` ใน story: ระยะห่างภายในควรขยายเป็น `1.5rem` คืนค่าเดิม จากนั้น build preview สำหรับ production:
+รัน `npm run storybook` แล้วเปิด **Master CSS / Installation / Check** ย่อหน้าควรมีพื้นผิวแบบยกขึ้น มุมโค้งมน และระยะห่างภายใน `1rem` เปลี่ยน `p-md` เป็น `p-lg` ในสตอรี แล้วระยะห่างภายในควรเพิ่มเป็น `1.5rem` จากนั้นเปลี่ยนกลับ แล้วบิลด์พรีวิวสำหรับโปรดักชัน:
 
 ```bash
 npm run build-storybook
 ```
 
-ให้บริการ `storybook-static` ด้วย HTTP server และเปิด story เดิม ตรวจสอบ preview iframe ของมัน ไม่ใช่เอกสาร manager: stylesheet และย่อหน้าอยู่ในเอกสารที่แยกกันนั้น โหมด static จะสร้าง CSS ไว้ล่วงหน้า แต่ Storybook ยังคงต้องการ JavaScript เพื่อเรนเดอร์ story
+เสิร์ฟ `storybook-static` ด้วยเซิร์ฟเวอร์ HTTP แล้วเปิดสตอรีเดียวกัน ให้ตรวจสอบ iframe พรีวิวของสตอรี ไม่ใช่เอกสารของส่วน manager เพราะสไตล์ชีตและย่อหน้าอยู่ในเอกสารที่แยกต่างหากนั้น โหมดสแตติกสร้าง CSS ไว้ล่วงหน้า แต่ Storybook ยังต้องใช้ JavaScript เพื่อเรนเดอร์สตอรี
 
-หากแอปถูกจัดสไตล์แต่ story ไม่ถูกจัดสไตล์ ให้ตรวจสอบการนำเข้า CSS ใน `preview.ts` ก่อน จากนั้นยืนยันว่าปลั๊กอิน Master CSS ทำงานใน builder ของ Storybook ด้วยการเรนเดอร์แบบ static ให้คงสตริงคลาสแบบสมบูรณ์ไว้ในต้นทางของ story หรือเพิ่มไดเรกทอรี story ลงใน `@source` เมื่อมันอยู่นอกไฟล์ที่แอปพลิเคชันสแกน
+หากแอปมีสไตล์แต่สตอรีไม่มี ให้ตรวจการนำเข้า CSS ใน `preview.ts` ก่อน แล้วยืนยันว่าปลั๊กอิน Master CSS ทำงานในบิลเดอร์ของ Storybook เมื่อใช้การเรนเดอร์แบบสแตติก ให้เขียนสตริงคลาสแบบเต็มไว้ในซอร์สของสตอรี หรือเพิ่มไดเรกทอรีของสตอรีลงใน `@source` เมื่อไดเรกทอรีนั้นอยู่นอกไฟล์ที่แอปพลิเคชันสแกน
 
-ชอบ Master CSS ไหม? [ติดดาวบน GitHub](https://github.com/master-co/css) เพื่อช่วยให้นักพัฒนาคนอื่นค้นพบ
+หากชอบ Master CSS [กดดาวให้บน GitHub](https://github.com/master-co/css) เพื่อช่วยให้นักพัฒนาคนอื่นพบโปรเจกต์นี้
 
-## ลงทะเบียน Vite integration แยกต่างหากเมื่อจำเป็น \{#register-a-separate-vite-integration-when-needed\}
-หากการตั้งค่า Storybook ของคุณตั้งใจไม่โหลดการตั้งค่า Vite ของแอปพลิเคชัน ให้ลงทะเบียน Master CSS ใน `viteFinal` ผสานสิ่งนี้เข้ากับการตั้งค่าที่มีอยู่ โดยคง story globs, addons และ framework settings เดิมไว้ ข้ามการลงทะเบียนนี้เมื่อปลั๊กอินของแอปพลิเคชันถูกโหลดอยู่แล้ว
+## ลงทะเบียนอินทิเกรชัน Vite แยกต่างหากเมื่อจำเป็น \{#register-a-separate-vite-integration-when-needed\}
+หากการตั้งค่า Storybook ของคุณตั้งใจไม่โหลดการตั้งค่า Vite ของแอปพลิเคชัน ให้ลงทะเบียน Master CSS ใน `viteFinal` ผสานโค้ดนี้เข้ากับการตั้งค่าที่มีอยู่ โดยคง glob ของสตอรี แอดออน และการตั้งค่าเฟรมเวิร์กไว้ตามเดิม ข้ามการลงทะเบียนนี้หากโหลดปลั๊กอินของแอปพลิเคชันอยู่แล้ว
 
 ```ts name=.storybook/main.ts
 import type { StorybookConfig } from '@storybook/react-vite'
@@ -92,4 +92,4 @@ const config: StorybookConfig = {
 export default config
 ```
 
-ใช้แพ็กเกจ Storybook ที่ตรงกับเฟรมเวิร์กและ builder ของคุณ Hook `viteFinal` ใช้กับ Vite builder ส่วน Storybook ที่ใช้ Webpack ต้องการ [Webpack integration](/guide/installation/webpack) ของตัวเอง
+ใช้แพ็กเกจ Storybook ที่ตรงกับเฟรมเวิร์กและบิลเดอร์ของคุณ ฮุก `viteFinal` ใช้กับบิลเดอร์ Vite ส่วน Storybook ที่ใช้ Webpack ต้องใช้ [อินทิเกรชัน Webpack](/guide/installation/webpack) ของตัวเอง

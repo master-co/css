@@ -1,0 +1,65 @@
+# Reference prose: tokens/color
+
+## title \{#copy-title\}
+
+พาเลตต์สี
+
+## summary \{#copy-summary\}
+
+ขั้นสีแบบมีหมายเลขในพาเลตต์ ชื่อแทนเฉดสีแบบคงที่ และโทเค็นสีอื่น ๆ ทั้งหมดในพรีเซ็ต
+
+## groups-0-title \{#copy-groups-0-title\}
+
+พาเลตต์
+
+## groups-1-title \{#copy-groups-1-title\}
+
+ชื่อแทนเฉดสี
+
+## groups-2-title \{#copy-groups-2-title\}
+
+สีอื่น ๆ
+
+## note \{#copy-note\}
+
+คลาสสีกำหนดเฉพาะพร็อพเพอร์ตีที่ชื่อคลาสระบุ หากต้องการเส้นขอบที่มองเห็นได้ ให้ใช้ความกว้าง เช่น `b(1)` สไตล์เส้น เช่น `b-solid` และสี เช่น `b-blue-60` ร่วมกัน บทบาทสีใช้ตระกูลคลาสชุดเดียวกันนี้และมีตารางค่าของตัวเอง
+
+## valuesLead \{#copy-valuesLead\}
+
+หมายเลขในพาเลตต์คือคีย์โทเค็น ไม่ใช่เปอร์เซ็นต์ของความทึบแสงหรือความสว่าง ขั้นที่มีหมายเลขสูงกว่าจะมีความสว่าง OKLCH ต่ำกว่า ช่องตัวอย่างสีแต่ละช่องคัดลอกค่า CSS หรือการอ้างอิงตัวแปรของตัวเอง ส่วนชื่อแทนเฉดสีด้านล่างคงการอ้างอิงโทเค็นตามที่เขียนไว้เดิม
+
+## explanation-title \{#copy-explanation-title\}
+
+ชื่อแทนเฉดสีเลือกขั้นสีที่คงที่
+
+## explanation-paragraphs-0 \{#copy-explanation-paragraphs-0\}
+
+`bg-blue` อ่านค่า `--color-blue` ซึ่งมีค่าพรีเซ็ตเป็น `var(--color-blue-60)` ส่วน `bg-yellow` ชี้ไปที่ `--color-yellow-40` แทน ชื่อแทนไม่ได้บ่งบอกว่าทุกเฉดสีใช้หมายเลขขั้นเดียวกัน
+
+## explanation-paragraphs-1 \{#copy-explanation-paragraphs-1\}
+
+ขั้นสีแบบมีหมายเลขและชื่อแทนเฉดสีไม่เปลี่ยนตามชุดสี ชื่อแทนสีข้อความที่ปรับตามชุดสี เช่น `fg-text-blue` อยู่ในกลุ่มบทบาทสี การกำหนดโทเค็นใหม่สามารถเปลี่ยนพฤติกรรมของทั้งสองกลุ่มได้
+
+## explanation-paragraphs-2 \{#copy-explanation-paragraphs-2\}
+
+`bg-current` อ่านค่า `currentColor` ผลลัพธ์จึงเป็นไปตามสีข้อความของเอลิเมนต์ พรีเซ็ตไม่มีโทเค็น `--color-transparent` หากต้องการความโปร่งใสหรือสีที่ระบุค่าตรงตัวแบบอื่น ให้ใช้การประกาศแบบเนทีฟ เช่น `(background-color:transparent)` หรือ `(background-color:#175fe9)`
+
+## explanation-links-0-label \{#copy-explanation-links-0-label\}
+
+บทบาทสี
+
+## explanation-links-1-label \{#copy-explanation-links-1-label\}
+
+ค่าแบบเนทีฟและความทึบแสง
+
+## usage-lead \{#copy-usage-lead\}
+
+ป้ายสถานะเหล่านี้ระบุขั้นสีของข้อความและพื้นหลังไว้อย่างชัดเจน ถ้อยคำยังสื่อความหมายได้แม้ไม่มีสี และสีที่เลือกไว้คงเดิมในทั้งสองชุดสี
+
+## customize-lead \{#copy-customize-lead\}
+
+ลงทะเบียนสีใน `@theme` เพื่อให้ตระกูลคลาสสีใช้คีย์ของสีนั้นได้ ในตัวอย่างนี้ `brand` ใช้ได้ในรูป `bg-brand`, `fg-brand` และ `b-brand` รวมถึงคลาสอื่น ๆ
+
+## guide-label \{#copy-guide-label\}
+
+สี

@@ -1,0 +1,25 @@
+# Reference prose: illustrations/fixed-name-reservation
+
+## title \{#copy-title\}
+
+ชื่อที่สะกดตายตัวคงนิยามของตัวเองไว้
+
+## alt \{#copy-alt\}
+
+w-full ขยายเต็มเอลิเมนต์แม่ ส่วนการประกาศ width แบบเนทีฟที่ระบุชัดเจนอ่านโทเค็น container-full แบบกำหนดเองที่มีค่า 12rem และกำหนดขนาดให้เอลิเมนต์ลูกซึ่งเหมือนกันทุกอย่างในส่วนอื่น
+
+## caption \{#copy-caption\}
+
+เอลิเมนต์แม่ทั้งสองกว้าง 240px --container-full ที่กำหนดเองมีค่า 12rem (192px เมื่อขนาดฟอนต์รากเป็น 16px) ส่วน w-full ยังคงเป็นยูทิลิตีแบบคงที่ที่มีค่า 100%
+
+## description-0 \{#copy-description-0\}
+
+การตั้งค่านิยาม @theme \{ --container-full: 12rem; \} ส่วนพรีเซ็ตลงทะเบียนชื่อคงที่แบบเต็ม w-full ด้วย width: 100% ไว้แล้ว
+
+## description-1 \{#copy-description-1\}
+
+ดังนั้น w-full จึงขยายเต็มเอลิเมนต์แม่ที่กว้าง 240px คลาส (width:var(--container-full)) ที่ระบุชัดเจนอ่าน --container-full และทำให้บล็อกที่สองกว้าง 192px
+
+## description-2 \{#copy-description-2\}
+
+โทเค็นนี้ยังใช้งานได้ผ่านการอ้างอิง var() ที่ระบุชัดเจน การนิยามโทเค็นไม่ได้แทนที่การลงทะเบียน w-full ที่เป็นชื่อคงที่
