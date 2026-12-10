@@ -63,7 +63,7 @@ export class StyleSheet extends MutationObserver {
             const removeClassName = (className: string) => {
                 if (className in correctionOfClassName) {
                     correctionOfClassName[className]--;
-                } else {
+                } else if (className in this.countOfName) {
                     correctionOfClassName[className] = -1;
                 }
             }
@@ -94,8 +94,7 @@ export class StyleSheet extends MutationObserver {
                      * regardless of whether the value is being changed or set to the current value
                      */
                     if (
-                        target['className'] === oldValue // prevent same class to execute
-                        || attributeMutationRecords
+                        attributeMutationRecords
                             .find((eachAttributeMutationRecord) => eachAttributeMutationRecord.target === target)
                     ) {
                         continue;
@@ -108,7 +107,11 @@ export class StyleSheet extends MutationObserver {
                 } else {
                     // 先判斷節點新增或移除
                     handleNodes(addedNodes, false);
-                    handleNodes(removedNodes, true);
+
+                    // 忽略處理新元素的已刪除子節點
+                    if (!target.isConnected || !updatedElements.includes(target)) {
+                        handleNodes(removedNodes, true);
+                    }
                 }
             }
 
@@ -139,20 +142,14 @@ export class StyleSheet extends MutationObserver {
                             }
                         }
                     }
-                } else {
-                    if (target.isConnected) {
-                        classNames.forEach((className) => {
-                            if (!oldClassNames.includes(className)) {
-                                addClassName(className);
-                            }
-                        })
-                        for (const oldClassName of oldClassNames) {
-                            if (!classNames.contains(oldClassName)) {
-                                removeClassName(oldClassName);
-                            }
+                } else if (target.isConnected) {
+                    classNames.forEach((className) => {
+                        if (!oldClassNames.includes(className)) {
+                            addClassName(className);
                         }
-                    } else {
-                        for (const oldClassName of oldClassNames) {
+                    })
+                    for (const oldClassName of oldClassNames) {
+                        if (!classNames.contains(oldClassName)) {
                             removeClassName(oldClassName);
                         }
                     }
@@ -179,7 +176,7 @@ export class StyleSheet extends MutationObserver {
                          */
                         this.findAndInsert(className);
                     }
-                  
+
                     this.countOfName[className] = count;
                 }
             }
@@ -200,28 +197,28 @@ export class StyleSheet extends MutationObserver {
                         const selectorTexts = cssRule.selectorText.split(', ');
                         const escapedClassNames = selectorTexts[0].split(' ');
 
-                        for (let i = 0; i <  escapedClassNames.length; i++) {
+                        for (let i = 0; i < escapedClassNames.length; i++) {
                             const eachSelectorText = escapedClassNames[i];
                             if (eachSelectorText[0] === '.') {
                                 const escapedClassName = eachSelectorText.slice(1);
-                                
+
                                 let className = '';
                                 for (let j = 0; j < escapedClassName.length; j++) {
                                     const char = escapedClassName[j];
                                     const nextChar = escapedClassName[j + 1];
-        
+
                                     if (char === '\\') {
                                         j++;
-        
+
                                         if (nextChar !== '\\') {
                                             className += nextChar;
-        
+
                                             continue;
                                         }
                                     } else if (selectorSymbols.includes(char)) {
                                         break;
                                     }
-        
+
                                     className += char;
                                 }
 
@@ -261,23 +258,27 @@ export class StyleSheet extends MutationObserver {
     static Styles: typeof Style[] = [];
 
     observe(target: Node, options: MutationObserverInit = { subtree: true, childList: true }) {
+
+        const handleClassList = (classList: DOMTokenList) => {
+            classList.forEach((className) => {
+                if (className in this.countOfName) {
+                    this.countOfName[className]++
+                } else {
+                    this.countOfName[className] = 1
+
+                    this.findAndInsert(className)
+                }
+            })
+        }
+        handleClassList((target as Element).classList)
+
         if (options.subtree) {
             /**
              * 待所有 DOM 結構完成解析後，開始繪製 Style 樣式
              */
             (target as Element)
                 .querySelectorAll('[class]')
-                .forEach((element) => {
-                    element.classList.forEach((className) => {
-                        if (className in this.countOfName) {
-                            this.countOfName[className]++;
-                        } else {
-                            this.countOfName[className] = 1;
-
-                            this.findAndInsert(className);
-                        }
-                    })
-                });
+                .forEach((element) => handleClassList(element.classList));
         }
         super.observe(target, {
             ...options,
@@ -298,8 +299,10 @@ export class StyleSheet extends MutationObserver {
         this.styles.length = 0;
 
         const sheet = this.element.sheet;
-        for (let i = sheet.cssRules.length - 1; i >= 0; i--) {
-            sheet.deleteRule(i);
+        if (sheet) {
+            for (let i = sheet.cssRules.length - 1; i >= 0; i--) {
+                sheet.deleteRule(i);
+            }
         }
     }
 
@@ -377,9 +380,9 @@ export class StyleSheet extends MutationObserver {
     }
 
     destroy() {
-        this.element.remove();
         this.disconnect();
         sheets.splice(sheets.indexOf(this), 1);
+        this.element.remove();
     }
 
     /**

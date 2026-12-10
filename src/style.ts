@@ -47,9 +47,9 @@ const sliderRunnableTrackPseudoRegexp = new RegExp(SLIDER_RUNNABLE_TRACK_PSEUDO,
 const sliderThumbPseudoRegexp = new RegExp(SLIDER_THUMB_PSEUDO, 'g');
 const resizerPseudoRegexp = new RegExp(RESIZER_PSEUDO, 'g');
 const progressPseudoRegexp = new RegExp(PROGRESS_PSEUDO, 'g');
-const selectorSplitRegexp = /(\\'(?:.*?)[^\\]\\')(?=[*_>~+,)])/;
+const selectorSplitRegexp = /(\\'(?:.*?)[^\\]\\')(?=[*_>~+,)])|(\[[^=]+='(?:.*?)[^\\]'\])/;
 const transformSelectorUnderline = (selector: string) => selector.split(selectorSplitRegexp)
-    .map((eachToken, i) => i % 2 ? eachToken : eachToken.replace(/\_/g, ' '))
+    .map((eachToken, i) => i % 3 ? eachToken : eachToken.replace(/\_/g, ' '))
     .join('');
 
 export interface StyleMatching {
@@ -87,6 +87,7 @@ export class Style {
     static symbol: string;
     static unit = REM;
     static colorful: boolean;
+    static rootSize: number = 16;
     static readonly values: Record<string, any>;
     static readonly semantics: { [key: string]: any };
     static readonly breakpoints: { [key: string]: number };
@@ -160,7 +161,7 @@ export class Style {
                 return;
             }
         }
-        let { id, semantics, unit, colors, key, values, colorful, breakpoints, mediaQueries, colorSchemes } = TargetStyle;
+        let { id, semantics, unit, colors, key, values, colorful, breakpoints, mediaQueries, colorSchemes, rootSize } = TargetStyle;
         let token = name;
 
         // 防止非色彩 style 的 token 被解析
@@ -243,7 +244,7 @@ export class Style {
                             if (isString) {
                                 valueTokens.push(currentValueToken);
                             } else {
-                                uv = parseValue(currentValueToken, unit, colors, values);
+                                uv = parseValue(currentValueToken, unit, colors, values, rootSize);
                                 valueTokens.push(uv.value + uv.unit);
                             }
 
@@ -256,7 +257,7 @@ export class Style {
                         analyze(START_SYMBOL[val], depth === undefined ? 0 : depth + 1, func);
                     } else if (val === '|' && end !== '}' && (!isString || func === 'path')) {
                         if (!end) {
-                            uv = parseValue(currentValueToken, unit, colors, values);
+                            uv = parseValue(currentValueToken, unit, colors, values, rootSize);
                             valueTokens.push(uv.value + uv.unit);
                             currentValueToken = '';
                         } else {
@@ -271,7 +272,7 @@ export class Style {
                                     currentValueToken += '0';
                                 }
                             } else if (val === ',') {
-                                uv = parseValue(currentValueToken, unit, colors, values);
+                                uv = parseValue(currentValueToken, unit, colors, values, rootSize);
                                 valueTokens.push(uv.value + uv.unit, ',');
                                 currentValueToken = '';
                                 continue;
@@ -292,7 +293,7 @@ export class Style {
             })();
 
             if (currentValueToken) {
-                uv = parseValue(currentValueToken, unit, colors, values);
+                uv = parseValue(currentValueToken, unit, colors, values, rootSize);
                 valueTokens.push(uv.value + uv.unit);
             }
 
@@ -507,7 +508,10 @@ export class Style {
                     }
 
                     if (queryText) {
-                        this.at[type] = queryText.replace(/\_/g, ' ');
+                        this.at[type] = (type in this.at
+                            ? this.at[type] + ' and '
+                            : '')
+                            + queryText.replace(/\_/g, ' ');
                     }
                 }
             }
@@ -529,7 +533,7 @@ export class Style {
             + CSS.escape(this.name)
             + this.suffixSelector
             + (this.name in Style.relations
-                ? Style.relations[this.name].map(eachClassName => ', ' + prefixText + '.' + eachClassName + this.suffixSelector).join('')
+                ? Style.relations[this.name].map(eachClassName => ', ' + prefixText + '.' + CSS.escape(eachClassName) + this.suffixSelector).join('')
                 : '')
             + '{'
             + (typeof this.value === 'object'
@@ -554,8 +558,6 @@ export class Style {
             // @ts-ignore
             this.order = 0;
         }
-
-        // console.log(this);
     }
 
     static extend(
@@ -638,7 +640,7 @@ export class Style {
                         if (colorNameIndex === -1) {
                             this.colorNames.push(colorName);
                         }
-                        
+
                         return generateLevelColors(data);
                     },
                     (colorName) => {
