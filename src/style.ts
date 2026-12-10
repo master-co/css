@@ -7,6 +7,7 @@ import { StyleSheet } from './sheet';
 import { START_SYMBOL } from './constants/start-symbol';
 import { GROUP } from './constants/css-property-keyword';
 import { transformSelectorUnderline } from './utils/transform-selector-underline';
+import { isSafeCssFragment } from './utils/is-safe-css-fragment';
 const generateLevelColors = require('./utils/generate-level-colors');
 
 const MATCHES = 'matches';
@@ -48,6 +49,7 @@ const sliderRunnableTrackPseudoRegexp = new RegExp(SLIDER_RUNNABLE_TRACK_PSEUDO,
 const sliderThumbPseudoRegexp = new RegExp(SLIDER_THUMB_PSEUDO, 'g');
 const resizerPseudoRegexp = new RegExp(RESIZER_PSEUDO, 'g');
 const progressPseudoRegexp = new RegExp(PROGRESS_PSEUDO, 'g');
+const atRuleNameRegexp = /^-?[a-z][a-z0-9-]*$/i;
 const MAX_NESTING_DEPTH = 32;
 
 export interface StyleMatching {
@@ -551,6 +553,22 @@ export class Style {
                     .map((propertyName) => getCssPropertyText(propertyName, props[propertyName])).join(';')
                 : getCssPropertyText(key, this);
 
+        const atKeys = Object.keys(this.at);
+        /**
+         * class 名稱可能來自不受信任的內容；產生的規則若能跳出該 class 的範圍
+         * （例如 `*,*_{…}`、`*:not(_{…}:is(*))`、`@supports_(x){*{…}` 或值內的 `}`），
+         * 就會影響頁面上其他元素，因此不產生這類規則。
+         */
+        if (
+            !isSafeCssFragment(this.prefixSelector, 'selector')
+            || !isSafeCssFragment(this.suffixSelector || '', 'selector')
+            || !isSafeCssFragment(declarations, 'declarations')
+            || atKeys.some((eachKey) => !atRuleNameRegexp.test(eachKey) || !isSafeCssFragment(this.at[eachKey], 'prelude'))
+        ) {
+            console.warn(name + ' generates CSS outside of its own rule and is ignored.');
+            return;
+        }
+
         this.text = prefixText
             + '.'
             + CSS.escape(this.name)
@@ -561,7 +579,7 @@ export class Style {
             + '{'
             + declarations
             + '}';
-        for (const key of Object.keys(this.at).sort((a, b) => b === 'supports' ? -1 : 1)) {
+        for (const key of atKeys.sort((a, b) => b === 'supports' ? -1 : 1)) {
             this.text = '@' + key + ' ' + this.at[key] + '{' + this.text + '}';
         }
 

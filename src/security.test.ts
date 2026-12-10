@@ -1,4 +1,4 @@
-import { css } from './utils/test-css';
+import { css, testCSS } from './utils/test-css';
 import { transformSelectorUnderline } from './utils/transform-selector-underline';
 
 const timeOf = (task: () => void) => {
@@ -38,4 +38,35 @@ test('the linear underline transform matches the previous split', () => {
 
 test('a class that fails to parse does not stop the others', () => {
     expect(css('{'.repeat(20000) + '} bg:red')).toBe('.bg\\:red{background-color:#d11a1e}');
+});
+
+test('rules that would style elements outside their class are ignored', () => {
+    for (const className of [
+        '*,*_{bg:red}',
+        'input[value^=a],_{bg:url(//x)}',
+        '*:not(_{hide}:is(*))',
+        'bg:red:hover,*',
+        'hide_:is(*),*',
+        '@supports_(display:grid){*{color:red}',
+        'hide@supports_(x){*{color:red}',
+        'hide@x;y_(a)',
+        'bg:red_/*',
+        'content:\'x\'}*{color:red',
+        'content:\'x',
+        'f:red_[a=\'x',
+    ]) {
+        expect(css(className)).toBe('');
+    }
+});
+
+test('selector, group and query syntax stays the same', () => {
+    testCSS('{my:0;flex:1}_.code', '.\\{my\\:0\\;flex\\:1\\}_\\.code .code{margin-top:0rem;margin-bottom:0rem;flex:1}');
+    testCSS('b:1|solid|gray-90_:where(td,th)', '.b\\:1\\|solid\\|gray-90_\\:where\\(td\\,th\\) :where(td,th){border:0.0625rem solid #f4f4f6}');
+    testCSS('display:grid@supports_(display:grid)', '@supports  (display:grid){.display\\:grid\\@supports_\\(display\\:grid\\){display:grid}}');
+    testCSS('hide@<md&landscape', '@media (max-width:1023.98px) and (orientation:landscape){.hide\\@\\<md\\&landscape{display:none}}');
+    testCSS('content:\'a,b\'', '.content\\:\\\'a\\,b\\\'{content:\'a,b\'}');
+    testCSS('content:\'{_}\'', '.content\\:\\\'\\{_\\}\\\'{content:\'{_}\'}');
+    testCSS('bg:red_:is(\\\'a_b\\\',.c)', '.bg\\:red_\\:is\\(\\\\\\\'a_b\\\\\\\'\\,\\.c\\) :is(\\\'a_b\\\',.c){background-color:#d11a1e}');
+    testCSS('f:red[data-x=\'a_b\']', '.f\\:red\\[data-x\\=\\\'a_b\\\'\\][data-x=\'a_b\']{color:#d11a1e}');
+    testCSS('{bg:red;f:white}:hover', '.\\{bg\\:red\\;f\\:white\\}\\:hover:hover{background-color:#d11a1e;color:#ffffff}');
 });

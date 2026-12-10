@@ -319,7 +319,9 @@ export class StyleSheet extends MutationObserver {
                 for (const EachStyle of this.Styles) {
                     const matching = EachStyle.match(className);
                     if (matching) {
-                        return new EachStyle(className, matching);
+                        const style = new EachStyle(className, matching);
+                        // 無法產生安全規則的 class 不會有 text
+                        return style.text ? style : undefined;
                     }
                 }
             } catch (error) {
