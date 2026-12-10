@@ -1,3 +1,5 @@
+import { StyleSheet } from '.';
+import { render } from './render';
 import { css, testCSS } from './utils/test-css';
 import { transformSelectorUnderline } from './utils/transform-selector-underline';
 
@@ -38,6 +40,13 @@ test('the linear underline transform matches the previous split', () => {
 
 test('a class that fails to parse does not stop the others', () => {
     expect(css('{'.repeat(20000) + '} bg:red')).toBe('.bg\\:red{background-color:#d11a1e}');
+});
+
+test('render keeps </style> inside the stylesheet', () => {
+    const result = render('<html><head></head><body><p class="content:\'</style><script>alert(1)</script>\'"></p></body></html>', { StyleSheet });
+    expect(result.css).toBe('.content\\:\\\'\\<\\/style\\>\\<script\\>alert\\(1\\)\\<\\/script\\>\\\'{content:\'<\\/style><script>alert(1)<\\/script>\'}');
+    const head = result.html.slice(0, result.html.indexOf('</head>'));
+    expect(head.match(/<\/style/gi)).toHaveLength(1);
 });
 
 test('rules that would style elements outside their class are ignored', () => {

@@ -24,7 +24,12 @@ export function render(html: string, options: { StyleSheet: typeof StyleSheet })
             }
         }
     }
-    const css = styleSheet.styles.map(eachStyle => eachStyle.text).join('');
+    const css = styleSheet.styles.map(eachStyle => eachStyle.text).join('')
+        /**
+         * CSS 會被放進 <style>，值裡的 `</style>` 會提早結束元素並讓後續內容被當成 HTML。
+         * `\/` 在 CSS 字串、url() 與識別字中都等於 `/`，所以改寫成 `<\/` 不會改變樣式。
+         */
+        .replace(/<\//g, '<\\/');
     return {
         css,
         html: html.includes('<head>')
