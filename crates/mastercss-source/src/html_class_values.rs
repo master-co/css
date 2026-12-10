@@ -211,7 +211,12 @@ fn parts_with(source: &str, expressions: bool) -> Vec<Part<'_>> {
             ]
             .iter()
             .any(|name| tag.eq_ignore_ascii_case(name));
-        if !void && !(self_closing && namespace != Namespace::Html) {
+        // HTML ignores the slash of a self-closing tag on its own elements, so `<script />`
+        // opens a script. An Astro template closes any element that way, as JSX does: a
+        // `<script is:inline set:html={code} />` holds nothing, and the markup after it is
+        // markup, not the script's text.
+        let closed = self_closing && (namespace != Namespace::Html || expressions);
+        if !void && !closed {
             elements.push((
                 tag,
                 if html_children {
@@ -224,7 +229,7 @@ fn parts_with(source: &str, expressions: bool) -> Vec<Part<'_>> {
         if namespace == Namespace::Html && tag.eq_ignore_ascii_case("plaintext") {
             break;
         }
-        if (!self_closing || namespace == Namespace::Html)
+        if !closed
             && (namespace == Namespace::Html || tag.eq_ignore_ascii_case("script"))
             && [
                 "style", "script", "title", "textarea", "xmp", "iframe", "noembed", "noframes",

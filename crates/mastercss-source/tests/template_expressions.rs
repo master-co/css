@@ -163,3 +163,34 @@ fn quoted_astro_class_attributes_stay_class_lists() {
         .collect::<Vec<_>>();
     assert_eq!(html, ["block", "p:2px"]);
 }
+
+#[test]
+fn astro_self_closing_elements_hold_nothing() {
+    // A self-closing script in an Astro template is closed: what follows is markup. HTML
+    // would read the same tag as the start of a script that runs to the end of the file.
+    let content = "---\nconst code = 'window.a = 1'\n---\n<head><script is:inline set:html={code} /><title>A / B</title><style is:global set:html={css} /></head>\n<body class=\"grid gap:8\"><div class=\"flex\">x</div><textarea class=\"p:2\" /><span class=\"m:1\">y</span></body>\n";
+    let result = extract("page.astro", content);
+    assert!(result.diagnostics.is_empty(), "{:?}", result.diagnostics);
+    for expected in ["grid", "gap:8", "flex", "p:2", "m:1"] {
+        assert!(
+            result.candidates.contains(&expected.to_owned()),
+            "{expected} in {:?}",
+            result.candidates
+        );
+    }
+    // The same tag in an HTML file still opens a script.
+    let html = extract(
+        "page.html",
+        "<script />// <i class=\"flex\"></i>\n</script><p class=\"block\">y</p>",
+    );
+    assert!(
+        html.candidates.contains(&"block".to_owned()),
+        "{:?}",
+        html.candidates
+    );
+    assert!(
+        !html.candidates.contains(&"flex".to_owned()),
+        "{:?}",
+        html.candidates
+    );
+}
