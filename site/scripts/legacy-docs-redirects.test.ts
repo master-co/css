@@ -17,6 +17,14 @@ test('v1 concept pages move to their v2 successor in the same language', () => {
     assert.equal(new Set(rules.map(rule => rule.split(' ')[0])).size, rules.length)
 })
 
+test('v1 property pages whose family has a v2 Reference page move to it, not to the archive', () => {
+    const rules = legacyDocsRedirects()
+    assert.ok(rules.includes('/docs/font-weight /reference/tokens/font 301'))
+    assert.ok(rules.includes('/tw/docs/grid-template-columns /tw/reference/grid-tracks 301'))
+    assert.ok(rules.includes('/en/docs/letter-spacing.html /reference/tokens/tracking 301'))
+    assert.ok(!rules.some(rule => /\/docs\/(?:font-weight|grid-template-columns|letter-spacing) https:\/\/v1\./.test(rule)))
+})
+
 test('archived subjects retain their original version and language', () => {
     const rules = legacyDocsRedirects()
     for (const slug of ['text-decoration', 'user-drag', 'cursor', 'dynamic-assignment']) {
