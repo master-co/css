@@ -491,5 +491,6 @@
   "Migration": "การย้ายระบบ",
   "AI coding": "การเขียนโค้ดด้วย AI",
   "Code linting": "การ lint โค้ด",
+  "Language service": "Language service",
   "Evidence": "หลักฐานการวัดผล"
 }
