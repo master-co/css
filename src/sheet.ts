@@ -311,11 +311,19 @@ export class StyleSheet extends MutationObserver {
      */
     static findAndNew(name: string) {
         const findAndNewStyle = (className: string) => {
-            for (const EachStyle of this.Styles) {
-                const matching = EachStyle.match(className);
-                if (matching) {
-                    return new EachStyle(className, matching);
+            /**
+             * 單一 class 解析失敗（例如過深的巢狀造成堆疊溢位）不應中斷其他 class 的處理，
+             * 否則頁面上的一個 class 就能讓後續所有樣式都無法產生
+             */
+            try {
+                for (const EachStyle of this.Styles) {
+                    const matching = EachStyle.match(className);
+                    if (matching) {
+                        return new EachStyle(className, matching);
+                    }
                 }
+            } catch (error) {
+                console.error(error);
             }
         };
 
