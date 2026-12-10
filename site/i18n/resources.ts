@@ -38,6 +38,12 @@ export async function productUIKeys() {
     if (filename.includes('/content/components/') && filename.endsWith('-content.ts')) {
       for (const item of componentTexts(filename, { properties, attributes })) if (item.text.trim()) keys.add(item.text)
     }
+    // The documentation sidebar renders t(category) and t(other.subject) from page metadata.
+    if (filename.endsWith(`${path.sep}metadata.ts`)) {
+      for (const item of componentTexts(filename, { properties: new Set(['category', 'subject']), attributes: new Set() })) {
+        if (item.text.trim()) keys.add(item.text)
+      }
+    }
     if (catalogSources.includes(filename)) {
       for (const item of componentTexts(filename, { properties: new Set(['name', 'title', 'description']), attributes: new Set() })) {
         if (['name', 'title', 'description'].includes(item.kind) && item.text.trim()) keys.add(item.text)
