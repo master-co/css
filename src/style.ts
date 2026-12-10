@@ -528,6 +528,24 @@ export class Style {
             prefixText += '[dir=' + this.direction + '] ';
         }
 
+        /**
+         * props 可能是 getter（例如 Group），每次讀取都會重新解析內層的 class；
+         * 只讀一次，否則巢狀的 `{` 會讓解析時間隨層數呈指數成長。
+         */
+        let props: Record<string, any>;
+        const declarations = typeof this.value === 'object'
+            ? Object.keys(this.value)
+                .map((propertyName) => getCssPropertyText(propertyName, {
+                    ...this,
+                    unit: '',
+                    value: this.value[propertyName]
+                }))
+                .join(';')
+            : (props = this.props)
+                ? Object.keys(props)
+                    .map((propertyName) => getCssPropertyText(propertyName, props[propertyName])).join(';')
+                : getCssPropertyText(key, this);
+
         this.text = prefixText
             + '.'
             + CSS.escape(this.name)
@@ -536,19 +554,7 @@ export class Style {
                 ? Style.relations[this.name].map(eachClassName => ', ' + prefixText + '.' + CSS.escape(eachClassName) + this.suffixSelector).join('')
                 : '')
             + '{'
-            + (typeof this.value === 'object'
-                ? Object.keys(this.value)
-                    .map((propertyName) => getCssPropertyText(propertyName, {
-                        ...this,
-                        unit: '',
-                        value: this.value[propertyName]
-                    }))
-                    .join(';')
-                : this.props
-                    ? Object.keys(this.props)
-                        .map((propertyName) => getCssPropertyText(propertyName, this.props[propertyName])).join(';')
-                    : getCssPropertyText(key, this)
-            )
+            + declarations
             + '}';
         for (const key of Object.keys(this.at).sort((a, b) => b === 'supports' ? -1 : 1)) {
             this.text = '@' + key + ' ' + this.at[key] + '{' + this.text + '}';
