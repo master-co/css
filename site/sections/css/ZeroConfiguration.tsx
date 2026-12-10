@@ -18,7 +18,7 @@ const ZeroConfigurationSection = () => {
                     <p className="max-w:750">This&#39;s a standalone javascript package that doesn&#39;t depend on any build tools, just import it ( or use CDNs ) to
                         start production right away:</p>
                     <Code lang="html" scrollbar={false}>{`
-                        <script src="https://cdn.master.co/css"></script>
+                        <script src="https://cdn.master.co/css@1"></script>
                     `}</Code>
                     <StylesHomeLearnMore href="/docs/setup" className="mt:30">Get started with zero configuration</StylesHomeLearnMore>
                     <div className="flex gap:50 mt:50 overflow-x:auto mx:-30@<md px:30@<md">

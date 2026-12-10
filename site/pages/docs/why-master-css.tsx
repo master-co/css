@@ -451,7 +451,7 @@ export default function Why({ t }: any) {
             </p>
             <p>{t('With one line of code, JIT mode can be enabled for any framework/platform.')}</p>
             <Code lang="html">{`
-                <script src="https://cdn.master.co/css"></script>
+                <script src="https://cdn.master.co/css@1"></script>
             `}</Code>
             <p>
                 <Trans i18nKey='$HybridRendering' t={t}>

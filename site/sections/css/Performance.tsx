@@ -83,7 +83,7 @@ const PerformanceSection = () => {
                                         <title>Master CSS - A Virtual CSS language with enhanced syntax</title>
                                         <meta charset="utf-8">
                                         <meta name="viewport" content="width=device-width, initial-scale=1">
-                                        <script src="https://cdn.master.co/css"></script>
+                                        <script src="https://cdn.master.co/css@1"></script>
                                     </head>
                                     <body>
                                         <h1 class="**block** **font:48@md** **p:12**">Hello World</h1>
@@ -134,7 +134,7 @@ const homeHtml = `
         <title>Master CSS - A Virtual CSS language with enhanced syntax</title>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <script src="https://cdn.master.co/css"></script>
+        <script src="https://cdn.master.co/css@1"></script>
     </head>
     <body>
         <h1 class="**block** **font:48@md** **p:12**">Hello World</h1>

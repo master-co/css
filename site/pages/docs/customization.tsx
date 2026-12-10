@@ -73,7 +73,7 @@ export default function Customization() {
                         /* 1. Prevent @master/css from initializing automatically */
                         window.MasterCSSManual = true;
                     </script>
-                    <script src="https://cdn.master.co/css"></script>
+                    <script src="https://cdn.master.co/css@1"></script>
                     <script >
                         /* 2. Configure your initial options here ... */
                         const Style = window.MasterStyle;

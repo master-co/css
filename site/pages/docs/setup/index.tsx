@@ -58,7 +58,7 @@ export default function Setup({ t }: any) {
                     <head>
                         <meta charset="utf-8">
                         <meta name="viewport" content="width=device-width, initial-scale=1">
-                        <script src="https://cdn.master.co/css"></script>
+                        <script src="https://cdn.master.co/css@1"></script>
                     </head>
                     <body>
                         <h1 class="**font:40** **font:heavy** **italic** **m:50** **text:center**">Hello World</h1>
@@ -66,8 +66,8 @@ export default function Setup({ t }: any) {
                     </html>
                 `}
             </Code>
-            <p className="t:12">* The example above points to the latest version of the scales.</p>
-            <p className="t:12 mt:-1em">* Pinning your scales to a specific version in production, like <code>https://cdn.master.co/css@1.0.0</code></p>
+            <p className="t:12">* The example above points to the latest v1 release; <code>https://cdn.master.co/css</code> without a version now serves Master CSS v2.</p>
+            <p className="t:12 mt:-1em">* Pin an exact version in production, like <code>https://cdn.master.co/css@1.37.9</code></p>
             <h2 id="download">{t('Download')}</h2>
             <h3 id="install-to-your-project">{t('1. Install to your project')}</h3>
             <InstallStyles />
