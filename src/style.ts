@@ -51,6 +51,7 @@ const selectorSplitRegexp = /(\\'(?:.*?)[^\\]\\')(?=[*_>~+,)])|(\[[^=]+='(?:.*?)
 const transformSelectorUnderline = (selector: string) => selector.split(selectorSplitRegexp)
     .map((eachToken, i) => i % 3 ? eachToken : eachToken.replace(/\_/g, ' '))
     .join('');
+const MAX_NESTING_DEPTH = 32;
 
 export interface StyleMatching {
     origin: 'matches' | 'semantics' | 'symbol';
@@ -207,6 +208,13 @@ export class Style {
             let i = 0;
             let uv;
             (function analyze(end?, depth?, func: string = '') {
+                /**
+                 * 巢狀的 `(`、`{` 每一層都會遞迴，Group 還會逐層重新解析內層 class，
+                 * 不設上限時一個很長的巢狀 class 就能卡住主執行緒或造成堆疊溢位
+                 */
+                if (depth > MAX_NESTING_DEPTH) {
+                    throw new Error(name.slice(0, 100) + ' is nested too deeply.');
+                }
                 let varIndex: number;
                 let isString = false;
                 if (end) {
