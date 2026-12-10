@@ -8,6 +8,7 @@ import StyleResponsiveBreakpoints from '~/components/Css/StyleResponsiveBreakpoi
 import StyleSelectors from '~/components/Css/StyleSelectors'
 import Demo from '~/components/Demo'
 import CssDoc from '~/layouts/CssDoc'
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations'
 
 export default function FontStyle() {
     return (
@@ -66,3 +67,11 @@ FontStyle.page = {
     mdn: true,
     canIUse: true
 };
+
+export async function getStaticProps({ locale }: any) {
+    return {
+        props: {
+            ...(await serverSideTranslations(locale, ['common', 'css'])),
+        },
+    };
+}

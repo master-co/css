@@ -1,8 +1,4 @@
 User-agent: *
-Disallow: /wp-admin/
-Disallow: /wp-includes
-Disallow: /wp-login.php
+Allow: /
 
-Sitemap: https://master.co/sitemap
-Sitemap: https://css.master.co/sitemap
-Sitemap: https://docs.master.co/sitemap_index
+Sitemap: https://v1.css.master.co/sitemap.xml
