@@ -6,6 +6,7 @@ import { PRIORITY_SELECTORS } from './constants/priority-selectors';
 import { StyleSheet } from './sheet';
 import { START_SYMBOL } from './constants/start-symbol';
 import { GROUP } from './constants/css-property-keyword';
+import { transformSelectorUnderline } from './utils/transform-selector-underline';
 const generateLevelColors = require('./utils/generate-level-colors');
 
 const MATCHES = 'matches';
@@ -47,10 +48,6 @@ const sliderRunnableTrackPseudoRegexp = new RegExp(SLIDER_RUNNABLE_TRACK_PSEUDO,
 const sliderThumbPseudoRegexp = new RegExp(SLIDER_THUMB_PSEUDO, 'g');
 const resizerPseudoRegexp = new RegExp(RESIZER_PSEUDO, 'g');
 const progressPseudoRegexp = new RegExp(PROGRESS_PSEUDO, 'g');
-const selectorSplitRegexp = /(\\'(?:.*?)[^\\]\\')(?=[*_>~+,)])|(\[[^=]+='(?:.*?)[^\\]'\])/;
-const transformSelectorUnderline = (selector: string) => selector.split(selectorSplitRegexp)
-    .map((eachToken, i) => i % 3 ? eachToken : eachToken.replace(/\_/g, ' '))
-    .join('');
 const MAX_NESTING_DEPTH = 32;
 
 export interface StyleMatching {
