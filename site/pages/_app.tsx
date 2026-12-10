@@ -5,6 +5,8 @@ import { appWithTranslation } from 'next-i18next';
 import { isBrowser } from '~/utils/isBrowser';
 import Head from 'next/head';
 import Script from 'next/script';
+import { useRouter } from 'next/router';
+import { canonicalUrl } from '~/utils/archive';
 
 if (isBrowser) {
     const htmlClassList = document.documentElement.classList
@@ -17,7 +19,18 @@ if (isBrowser) {
     })
 }
 
-function MyApp({ Component, pageProps }: any) {
+function Indexing() {
+    const canonical = canonicalUrl(useRouter().pathname);
+    return (
+        <Head>
+            {canonical
+                ? <link key="canonical" rel="canonical" href={canonical} />
+                : <meta key="robots" name="robots" content="noindex, follow" />}
+        </Head>
+    )
+}
+
+function Page({ Component, pageProps }: any) {
     const page = Component.page;
     if (page?.layout) {
         const i18nNamespaces = pageProps._nextI18Next?.initialI18nStore[pageProps._nextI18Next.initialLocale];
@@ -47,6 +60,15 @@ function MyApp({ Component, pageProps }: any) {
     } else {
         return <Component {...pageProps} />
     }
+}
+
+function MyApp(props: any) {
+    return (
+        <>
+            <Indexing />
+            <Page {...props} />
+        </>
+    )
 }
 
 export default appWithTranslation(MyApp);

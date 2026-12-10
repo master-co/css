@@ -17,6 +17,7 @@ import ALink from '~/components/ALink'
 import copy from 'copy-to-clipboard'
 import ChevronRightSvg from '~/svgs/chevron-right.svg';
 import { useRouter } from 'next/router'
+import VersionNotice from './VersionNotice'
 
 export interface DocProps extends MetaProps {
     contents?: any,
@@ -172,6 +173,7 @@ export default function Doc(props: any) {
                             copy(link)
                         }
                     }}>
+                    <VersionNotice />
                     {subtitle && <div className="f:semibold mb:.5em">
                         {t(subtitle)}
                     </div>

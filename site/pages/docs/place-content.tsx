@@ -108,7 +108,7 @@ PlaceContent.page = {
 export async function getStaticProps({ locale }: any) {
     return {
         props: {
-            ...(await serverSideTranslations(locale, ['c【ommon', 'css', localeNamespace])),
+            ...(await serverSideTranslations(locale, ['common', 'css', localeNamespace])),
         },
     };
 };
