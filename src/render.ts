@@ -33,7 +33,8 @@ export function render(html: string, options: { StyleSheet: typeof StyleSheet })
     return {
         css,
         html: html.includes('<head>')
-            ? html.replace(/(<head>)/, `$1<style id="master-css">${css}</style>`)
+            // 以函式取代，避免 CSS 中的 `$&`、`` $` ``、`$'` 被當成取代樣式
+            ? html.replace('<head>', (head) => head + '<style id="master-css">' + css + '</style>')
             : html
     };
 }

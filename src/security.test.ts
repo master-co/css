@@ -49,6 +49,11 @@ test('render keeps </style> inside the stylesheet', () => {
     expect(head.match(/<\/style/gi)).toHaveLength(1);
 });
 
+test('render inserts CSS with $ replacement patterns verbatim', () => {
+    const result = render('<html><head></head><body><p class="content:\'$`$&\'"></p></body></html>', { StyleSheet });
+    expect(result.html).toContain('<head><style id="master-css">' + result.css + '</style>');
+});
+
 test('rules that would style elements outside their class are ignored', () => {
     for (const className of [
         '*,*_{bg:red}',
