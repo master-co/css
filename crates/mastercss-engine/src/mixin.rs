@@ -211,6 +211,8 @@ fn visit_definition<'a>(
     Ok(())
 }
 
+const IDENT_EMPTY: &str = "ident() cannot produce an empty identifier";
+
 fn ident(value: &str) -> Result<String, String> {
     let mut result = String::new();
     for token in tokenize_css_syntax(value) {
@@ -223,9 +225,137 @@ fn ident(value: &str) -> Result<String, String> {
         }
     }
     if result.is_empty() {
-        return Err("ident() cannot produce an empty identifier".into());
+        return Err(IDENT_EMPTY.into());
     }
     Ok(css_escape(&result))
+}
+
+/// Recipes expand with no outer bindings, so an `ident()` that still reads anything
+/// but static text once every parameter on its call path is bound can never fold, and
+/// every class of the recipe would be invalid. Mixins are not checked on their own:
+/// the mixins a caller applies still see the caller's parameters. The compiler runs
+/// this for authored definitions; loading a manifest does not, so a manifest built
+/// before this check still loads.
+pub fn validate_utility_identifiers(
+    mixins: &[MixinDefinition],
+    definitions: &[mastercss_schema::UtilityDefinition],
+) -> Result<(), String> {
+    let registry = mixin_registry(mixins);
+    for definition in definitions {
+        let recipe = &definition.recipe;
+        let mut walk = IdentifierWalk {
+            registry: &registry,
+            steps: 0,
+        };
+        let Err(error) = walk.nodes(
+            &recipe.body,
+            &bind_parameters(&HashMap::default(), recipe),
+            0,
+            false,
+        ) else {
+            continue;
+        };
+        let message = if error == IDENT_EMPTY {
+            concat_text!(
+                "ident() in ",
+                recipe.name,
+                " cannot produce an empty identifier"
+            )
+        } else {
+            concat_text!(
+                "ident() in ",
+                recipe.name,
+                " requires static strings, identifiers, integers or parameters; write dynamic names in native CSS"
+            )
+        };
+        return Err(match &recipe.source {
+            Some(source) => concat_text!(
+                message,
+                "; ",
+                recipe.name,
+                " defined at ",
+                source.file.as_deref().unwrap_or("stylesheet.css"),
+                ":",
+                decimal(source.range.start as usize)
+            ),
+            None => message,
+        });
+    }
+    Ok(())
+}
+
+/// Binds every parameter of `definition` over `outer` to a static placeholder: only
+/// whether `ident()` can fold matters, not the name it folds to.
+fn bind_parameters(
+    outer: &HashMap<String, String>,
+    definition: &MixinDefinition,
+) -> HashMap<String, String> {
+    let mut environment = outer.clone();
+    for parameter in &definition.parameters {
+        environment.insert(parameter.name.clone(), "x".into());
+    }
+    environment
+}
+
+/// Follows a recipe's call path with the bindings expansion would have: a callee sees
+/// its caller's bindings plus its own parameters, and supplied contents keep the
+/// caller's. A `@contents` fallback is followed only where the call omits its block,
+/// so the recipe's own fallbacks, which a caller may replace, are not. Past the
+/// expansion limits the walk stops without an error, leaving the class-time error.
+struct IdentifierWalk<'a> {
+    registry: &'a HashMap<&'a str, &'a MixinDefinition>,
+    steps: usize,
+}
+
+impl IdentifierWalk<'_> {
+    fn nodes(
+        &mut self,
+        nodes: &[MixinNode],
+        environment: &HashMap<String, String>,
+        depth: usize,
+        fallback: bool,
+    ) -> Result<(), String> {
+        for node in nodes {
+            self.steps += 1;
+            if self.steps > 100000 || depth >= 64 {
+                return Ok(());
+            }
+            match node {
+                MixinNode::Declaration { value, .. } => {
+                    evaluate_value(value, environment)?;
+                }
+                MixinNode::Rule { body, .. } | MixinNode::Condition { body, .. } => {
+                    self.nodes(body, environment, depth, fallback)?
+                }
+                MixinNode::Contents { fallback: body } if fallback => {
+                    self.nodes(body, environment, depth, fallback)?
+                }
+                MixinNode::Contents { .. } => {}
+                MixinNode::Apply {
+                    name,
+                    arguments,
+                    contents,
+                    ..
+                } => {
+                    for argument in arguments {
+                        evaluate_value(argument, environment)?;
+                    }
+                    if let Some(contents) = contents {
+                        self.nodes(contents, environment, depth, fallback)?;
+                    }
+                    if let Some(definition) = self.registry.get(name.as_str()) {
+                        self.nodes(
+                            &definition.body,
+                            &bind_parameters(environment, definition),
+                            depth + 1,
+                            contents.is_none(),
+                        )?;
+                    }
+                }
+            }
+        }
+        Ok(())
+    }
 }
 
 /// Evaluates a mixin value outside any expansion, where no parameter is bound.

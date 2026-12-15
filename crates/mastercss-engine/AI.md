@@ -30,6 +30,7 @@ emitted globals as `EmittedGlobals` values; hosts that receive JSON use
 - `condition.rs`: custom media, variants, selectors, and conditional wrappers.
 - `generation.rs`, `render.rs`: generated rule assembly and render IR. `render.rs` owns compatibility declarations for every utility declaration.
 - `ordering.rs`: rule shape (recipe, named atomic, native) and the property family and coverage that `compare_rule_priority` sorts atomics by. Shapes come from the expanded structure before compatibility declarations and are stored in `RulePriorityIr` when a rule is generated.
+- `mixin.rs`: the static mixin subset: definition validation, expansion of mixins and utility recipes, parameters and `ident()` folding. `validate_utility_identifiers` rejects recipe `ident()` that can never fold; only the compiler calls it, so manifests built before it still load and only the affected class stays invalid.
 - `class_apply.rs`: `@apply` classes, one stored rule per outer condition branch; inner mixin selectors and conditions never raise the outer tier.
 - `resources.rs`, `stylesheet_resources.rs`: scoped variables and references.
 - `manifest.rs`: manifest validation, compilation into a `Program`, and `finish_program`.

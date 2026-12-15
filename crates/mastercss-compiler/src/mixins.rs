@@ -375,6 +375,7 @@ pub(crate) fn resolve_definitions(
     utilities.retain(|definition| seen.insert(definition.identity()));
     utilities.reverse();
     mastercss_engine::validate_utilities(&definitions, &utilities).map_err(fail)?;
+    mastercss_engine::validate_utility_identifiers(&definitions, &utilities).map_err(fail)?;
     for definition in &mut utilities {
         definition.recipe.body = resolve(&definition.recipe.body, registry)?;
     }

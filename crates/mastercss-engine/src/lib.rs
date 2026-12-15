@@ -373,6 +373,7 @@ mod mixin;
 pub use mixin::{
     ExpandedMixinRule, evaluate_mixin_value, expand_mixin, expand_mixin_with_contents,
     expand_utility, validate_mixin_argument, validate_mixins, validate_utilities,
+    validate_utility_identifiers,
 };
 mod token_family;
 mod utility_matching;

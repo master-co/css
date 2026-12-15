@@ -58,3 +58,26 @@ fn utility_validation_still_rejects_invalid_mixins() {
         "Invalid mixin name bad"
     );
 }
+
+#[test]
+fn unfoldable_recipe_identifiers_fail_authoring_but_still_load() {
+    // `ident("--color-" var(--mode))` in a recipe that binds no `--mode`.
+    let utilities = r#"{"kind":"static","name":"tone","body":[{"type":"declaration","property":"color","value":[{"type":"function","name":"var","value":[{"type":"function","name":"ident","value":[{"type":"text","value":"\"--color-\" "},{"type":"function","name":"var","value":[{"type":"text","value":"--mode"}]}]}]}]}]}"#;
+    let mixins: Vec<mastercss_schema::MixinDefinition> =
+        serde_json::from_str(&format!("[{PADDING_MIXIN}]")).unwrap();
+    let definitions: Vec<mastercss_schema::UtilityDefinition> =
+        serde_json::from_str(&format!("[{utilities}]")).unwrap();
+    assert_eq!(
+        crate::validate_utility_identifiers(&mixins, &definitions),
+        Err("ident() in tone requires static strings, identifiers, integers or parameters; write dynamic names in native CSS".into())
+    );
+    // Manifests built before the compiler check still load; only the class is invalid.
+    let mut engine =
+        EngineSession::create(&utility_validation_manifest(PADDING_MIXIN, utilities)).unwrap();
+    engine.ensure_class_rules(["tone", "pad"]).unwrap();
+    assert_eq!(engine.css_text(), "");
+    assert_eq!(
+        engine.inspect("tone").unwrap().diagnostics[0].message,
+        "ident() requires static strings, identifiers or integers"
+    );
+}

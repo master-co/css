@@ -543,7 +543,7 @@ fn same_element_selector_lists_and_ancestor_variants_keep_parameters() {
 
 #[test]
 fn builtin_function_names_and_escaped_parameter_identifiers_follow_css_rules() {
-    let source = r#"@theme {--step-hero:2rem}@mixin --label(--step <string>){font-size:VAR(IDENT("--step-" VaR(--st\65 p))) } @utility label(--step <string>) {font-size:VAR(IDENT("--step-" VaR(--st\65 p))) }@utility label-(--label <string>) {font-size:VAR(IDENT("--label-" VaR(--st\65 p))) }@mixin --outer(--step <string>){@apply --label(VAR(--step))} @utility outer(--step <string>) {@apply --label(VAR(--step))}@utility outer-(--outer <string>) {@apply --label(VAR(--outer))}"#;
+    let source = r#"@theme {--step-hero:2rem}@mixin --label(--step <string>){font-size:VAR(IDENT("--step-" VaR(--st\65 p))) } @utility label(--step <string>) {font-size:VAR(IDENT("--step-" VaR(--st\65 p))) }@utility label-(--label <string>) {font-size:VAR(IDENT("--label-" VaR(--l\61 bel))) }@mixin --outer(--step <string>){@apply --label(VAR(--step))} @utility outer(--step <string>) {@apply --label(VAR(--step))}@utility outer-(--outer <string>) {@apply --label(VAR(--outer))}"#;
     let output = css(source, &["outer('hero')"]);
     assert!(output.contains("font-size:VAR(--step-hero)"), "{output}");
     assert!(output.contains("--step-hero:2rem"), "{output}");
@@ -562,4 +562,73 @@ fn builtin_function_names_and_escaped_parameter_identifiers_follow_css_rules() {
     ] {
         assert!(compile(source).is_err(), "{source}");
     }
+}
+
+/// A recipe expands with no outer bindings: an `ident()` that still reads anything but
+/// static text once every parameter on its call path is bound leaves every class of the
+/// recipe invalid, so the definition is rejected with its name and source.
+#[test]
+fn recipe_ident_that_can_never_fold_is_a_definition_error() {
+    for source in [
+        r#"@utility tone { color: var(ident("--color-" var(--mode))); }"#,
+        r#"@utility tone(--t <custom-ident>) { color: var(ident("--color-" var(--t) var(--mode))); }"#,
+        r#"@utility tone { &:hover { color: var(ident("--color-" attr(data-mode))); } }"#,
+        r#"@mixin --inner { color: var(ident("--color-" var(--mode))); } @utility tone { @apply --inner; }"#,
+        r#"@mixin --paint(--v) { color: var(--v); } @utility tone { @apply --paint(var(ident("--color-" var(--mode)))); }"#,
+        // Supplied contents keep the recipe's bindings, not the wrapper's.
+        r#"@mixin --wrap(--mode <custom-ident>) { &:hover { @contents; } } @utility tone { @apply --wrap(dark) { color: var(ident("--color-" var(--mode))); } }"#,
+        // A call without a block expands the fallback.
+        r#"@mixin --wrap { &:hover { @contents { color: var(ident("--color-" var(--mode))); } } } @utility tone { @apply --wrap; }"#,
+    ] {
+        let error = compile(source).unwrap_err().to_string();
+        assert!(
+            error.contains(
+                "ident() in tone requires static strings, identifiers, integers or parameters; write dynamic names in native CSS; tone defined at "
+            ),
+            "{source}: {error}"
+        );
+    }
+    let error = compile(r#"@utility tone { color: var(ident(""), red); }"#)
+        .unwrap_err()
+        .to_string();
+    assert!(
+        error.contains("ident() in tone cannot produce an empty identifier"),
+        "{error}"
+    );
+}
+
+/// Parameters bind on the whole call path: a callee sees its caller's parameters, and
+/// a mixin alone is not checked, since its callers may bind what it reads. Native
+/// rules keep `ident()` as authored.
+#[test]
+fn recipe_ident_folds_from_parameters_anywhere_on_the_call_path() {
+    let source = r#"
+        @mixin --inner { color: var(ident("--color-" var(--mode))); }
+        @mixin --paint(--n <custom-ident>) { background: var(ident("--color-" var(--n))); }
+        @mixin --wrap(--side <custom-ident>) { &:hover { @contents; } }
+        @utility tone(--mode <custom-ident>) {
+            @apply --inner;
+            @apply --paint(var(--mode));
+            @apply --wrap(start) { border-color: var(ident("--color-" var(--mode))); }
+        }
+        .native { color: var(ident("--color-" var(--mode))); }
+    "#;
+    let output = css(source, &["tone(dark)"]);
+    assert!(output.contains("color:var(--color-dark)"), "{output}");
+    assert!(output.contains("background:var(--color-dark)"), "{output}");
+    assert!(
+        output.contains(":hover{border-color:var(--color-dark)}"),
+        "{output}"
+    );
+    let result = compile(source).unwrap();
+    let native = result.css.unwrap_or(result.generated_css);
+    assert!(
+        native.contains(r#"color: var(ident("--color-" var(--mode)))"#),
+        "{native}"
+    );
+    assert!(compile(r#"@mixin --inner { color: var(ident("--color-" var(--mode))); }"#).is_ok());
+    // A fallback the call replaces never expands, so it is not checked.
+    let replaced = r#"@mixin --wrap { &:hover { @contents { color: var(ident("--color-" var(--mode))); } } } @utility tone { @apply --wrap { color: red; } }"#;
+    let output = css(replaced, &["tone"]);
+    assert!(output.contains(":hover{color:red}"), "{output}");
 }
