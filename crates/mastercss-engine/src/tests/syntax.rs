@@ -411,3 +411,48 @@ fn rejects_selector_suffixes_that_are_not_selectors() {
         "@layer utilities{.block\\+div+div{display:block}.block\\>\\*>*{display:block}.block_\\* *{display:block}.hidden\\.a\\,\\.b.a,.hidden\\.a\\,\\.b.b{display:none}}"
     );
 }
+
+#[test]
+fn heading_pseudo_classes_keep_escapes_function_commas_and_one_branch() {
+    // `:heading()` (Selectors 5) stays a pseudo-class: it is not expanded into a
+    // tag list, its argument commas are not selector-list commas, and each class
+    // renders one rule. Specificity comes from the selector text the browser reads.
+    let manifest = r#"{"version":6,"languageVersion":18,"utilities":[{"kind":"static","name":"underline","body":[{"type":"declaration","property":"text-decoration-line","value":[{"type":"text","value":"underline"}]}]}]}"#;
+    for (class_name, selector) in [
+        ("underline:heading", r".underline\:heading:heading"),
+        (
+            "underline:heading(1,2,3)",
+            r".underline\:heading\(1\,2\,3\):heading(1,2,3)",
+        ),
+        (
+            "underline:where(:heading(1,2))",
+            r".underline\:where\(\:heading\(1\,2\)\):where(:heading(1,2))",
+        ),
+        (
+            "underline:not(:heading(1,2))",
+            r".underline\:not\(\:heading\(1\,2\)\):not(:heading(1,2))",
+        ),
+    ] {
+        let mut engine = EngineSession::create(manifest).unwrap();
+        engine.ensure_class_rules([class_name]).unwrap();
+        assert_eq!(
+            engine.css_text(),
+            format!("@layer utilities{{{selector}{{text-decoration-line:underline}}}}"),
+            "{class_name}"
+        );
+    }
+}
+
+#[test]
+fn system_colors_stay_keywords_in_arbitrary_properties() {
+    // A system color is a keyword the browser resolves, never a fixed RGB
+    // value. The runtime e2e checks the same classes against the preset tokens.
+    let mut engine = EngineSession::create(r#"{"version":6,"languageVersion":18}"#).unwrap();
+    engine
+        .ensure_class_rules(["(background-color:AccentColor)", "(color:AccentColorText)"])
+        .unwrap();
+    assert_eq!(
+        engine.css_text(),
+        r"@layer utilities{.\(background-color\:AccentColor\){background-color:AccentColor}.\(color\:AccentColorText\){color:AccentColorText}}"
+    );
+}
