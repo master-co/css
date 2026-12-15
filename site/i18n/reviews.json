@@ -3501,24 +3501,24 @@
     },
     "ui/product": {
       "tw": {
-        "sourceHash": "a354a6ef04695f3971bc721a7bf87b4aae26fa1b9cb6600753c26a36b145f6e5",
-        "translationHash": "49132ab2f9ac92147fac80cb738c197d778820008ec889e641f0b6b945a8e1e5"
+        "sourceHash": "a140a8d4c21208ee4bdad00cc8df7e177c353d1c1a285523b239e632f03cee60",
+        "translationHash": "706758609e02344e33c354e9f5683b20fd90e226531d7aeda812f5809d29e343"
       },
       "ja": {
-        "sourceHash": "a354a6ef04695f3971bc721a7bf87b4aae26fa1b9cb6600753c26a36b145f6e5",
-        "translationHash": "fdc4df4bab56146ac0841386a23fe94a8b2b0a23689ce34a368fd542ac7bace4"
+        "sourceHash": "a140a8d4c21208ee4bdad00cc8df7e177c353d1c1a285523b239e632f03cee60",
+        "translationHash": "3dfe5c5ae436e3a2bbd0e6b5ea05b6f1fa2ebc9c78ff9bbaf6bce00fbfa1ba5c"
       },
       "ko": {
-        "sourceHash": "a354a6ef04695f3971bc721a7bf87b4aae26fa1b9cb6600753c26a36b145f6e5",
-        "translationHash": "697b8fbcef94c1a73c5f33bcc12b73105d9f495acc01e49f05557eff331f13fc"
+        "sourceHash": "a140a8d4c21208ee4bdad00cc8df7e177c353d1c1a285523b239e632f03cee60",
+        "translationHash": "15cfbb43eb34d90a5705f1925760ffbec75f34c7bdb15917e485a350a5ed85ac"
       },
       "cn": {
-        "sourceHash": "a354a6ef04695f3971bc721a7bf87b4aae26fa1b9cb6600753c26a36b145f6e5",
-        "translationHash": "42fdcf9e6b7916b70460ffb8d961fb3450f0d0e0efd44b687691f9196f7812e3"
+        "sourceHash": "a140a8d4c21208ee4bdad00cc8df7e177c353d1c1a285523b239e632f03cee60",
+        "translationHash": "704a3b77a8904a1d8c4faee9ad2cd158ee41f3a0c00e681ba060c861cacc2bd4"
       },
       "th": {
-        "sourceHash": "a354a6ef04695f3971bc721a7bf87b4aae26fa1b9cb6600753c26a36b145f6e5",
-        "translationHash": "f99f94e586ecf270862634ac87c05492121aa70bb415936c5e9dc09974cde706"
+        "sourceHash": "a140a8d4c21208ee4bdad00cc8df7e177c353d1c1a285523b239e632f03cee60",
+        "translationHash": "836229ea9742075f1e29e1266becd6de0dfa20861fd5f889696caf6d49b03946"
       }
     },
     "ui/shared": {

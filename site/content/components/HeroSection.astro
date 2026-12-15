@@ -1,7 +1,6 @@
 ---
 import '@master/internal-site/home/hero.css'
 import IconArrowRight from '@master/icons-astro/native/16/soft/arrow-right'
-import Link from '@master/internal-site/components/Link.svelte'
 import { siteOf } from '@master/internal-site/astro/site-context'
 import CopyCommand from './CopyCommand.svelte'
 import HeroVideo from './HeroVideo.svelte'
@@ -16,13 +15,9 @@ const { t } = siteOf(Astro)
 <section data-glyph-host id={homeSections.hero} class="relative overflow-hidden isolate home-hero">
   <HeroCanvas client:load class="home-hero-field" />
   <div class="relative app-wrapper home-hero-body home-section-wrap">
-    <Link class="home-glass home-hero-pill" href="/guide/ai-coding#connect-the-mcp-server">
-      <span class="home-hero-pill-badge">{t('New')}</span>
-      <span class="home-hero-pill-label">{t('An MCP server for your AI agents')}</span>
-      <IconArrowRight aria-hidden="true" size={14} />
-    </Link>
-    {/* One line of markup: the title's text nodes are exactly its words and the single gap the glass mask walks. */}
-    <h1 class="home-display" data-glass-title><span class="home-display-line">{t('A markup-driven CSS orchestration language')}</span><span class="home-title-gap">{' '}</span><span class="home-display-line">{t('for developers and AI agents.')}</span></h1>
+    {/* One line of markup: the title's text nodes are exactly its words and the single gap the glass mask walks.
+        The title opens the body, so it drops the top margin the shared hero keeps for an announcement above it. */}
+    <h1 class="home-display mt(0)" data-glass-title><span class="home-display-line">{t('A markup-driven CSS orchestration language')}</span><span class="home-title-gap">{' '}</span><span class="home-display-line">{t('for developers and AI agents.')}</span></h1>
     <div class="home-hero-actions">
       <HomeAction href="/guide/introduction" variant="primary">
         {t('Get started')}

@@ -195,7 +195,7 @@ for (const width of full ? [320, 390, 768, 1440, 1920] : [390, 1440]) {
         assert.ok(scheme === 'light' ? state.actionBackground[0] < 80 && state.actionInk[0] > 200 : state.actionBackground[0] > 200 && state.actionInk[0] < 80, 'the primary action reverses the page theme')
         assert.equal(await section.locator('.home-command-label').textContent(), setupLabels[locale])
         assert.equal(await section.locator('.home-action-primary').getAttribute('href'), `${locale === 'tw' ? '/tw' : ''}/guide/introduction`)
-        assert.equal(await section.locator('.home-hero-pill').getAttribute('href'), `${locale === 'tw' ? '/tw' : ''}/guide/ai-coding#connect-the-mcp-server`)
+        assert.equal(await section.locator('.home-hero-pill').count(), 0, 'the hero carries no announcement badge')
         assert.deepEqual(errors, [])
       } finally { await context.close() }
     })
@@ -456,7 +456,7 @@ for (const scheme of ['light', 'dark']) test(`${browserName} ${scheme}: stone an
       const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
       const ratio = image.naturalWidth / innerWidth
       const luminance = rgb => rgb.map(value => value / 255).map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4).reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0)
-      return ['.home-hero-pill', '.home-action-primary', '.home-command-copy'].map(selector => {
+      return ['.home-action-primary', '.home-command-copy'].map(selector => {
         const control = element.querySelector(selector)
         const box = control.getBoundingClientRect()
         const x = Math.floor((box.right - 7) * ratio)

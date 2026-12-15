@@ -464,7 +464,6 @@
   "Height: chroma": "高度：彩度",
   "Start": "開始",
   "CSS per documentation page": "每個文件頁的 CSS",
-  "An MCP server for your AI agents": "給 AI agents 用的 MCP 伺服器",
   "Tokens, defined once": "Token，只定義一次",
   "Wide-gamut color": "廣色域色彩",
   "Hover a class to see the CSS it generates, including its state and query.": "游標移到 class 上，就能看到它產生的 CSS，包含狀態與查詢條件。",
