@@ -107,7 +107,9 @@ fn compile_css_directives_impl(
         })
         .collect::<Vec<_>>();
     let extraction_policy = extraction_policy_from_statements(&standalone_directives);
-    let rewritten_source = &source_without_entry;
+    let (parsed_source, protected) =
+        crate::protected_syntax::ProtectedSyntax::protect(&source_without_entry, false);
+    let rewritten_source: &str = &parsed_source;
     let mut parser = ThemeAtRuleParser::default();
     let mut stylesheet = StyleSheet::parse_with(
         rewritten_source,
@@ -311,6 +313,10 @@ fn compile_css_directives_impl(
             }
         }
     }
+    protected.restore_definitions(&mut style_definitions, &options.from)?;
+    for slot in slots.as_deref_mut().into_iter().flatten() {
+        protected.restore_definitions(&mut slot.definitions, &options.from)?;
+    }
     crate::output_mappings::refine_native_declaration_sources(source, &mut style_definitions);
     stylesheet.rules.0 = native_rules;
     if !extraction_policy.preserve_native
@@ -331,7 +337,9 @@ fn compile_css_directives_impl(
             &stylesheet.rules.0,
             &css,
         );
-        crate::native_keyframes::restore(&css, &mappings, &keyframes, &options.from)
+        let (css, mappings) =
+            crate::native_keyframes::restore(&css, &mappings, &keyframes, &options.from)?;
+        protected.restore(&css, &mappings, &options.from)
     };
     let preserved = if options.preserve_native_source && options.preserve_native_css {
         Some(crate::native_source::preserve_native_source(

@@ -1,7 +1,12 @@
 #[test]
 fn simple_query_diagnostics_and_selectors_are_shared_by_generation() {
     let engine = EngineSession::create(MANIFEST).unwrap();
-    for class in ["block@media(screen|and|(width>=50rem))", "block@supports(selector([lang|=en]))"] {
+    for class in [
+        "block@media(screen|and|(width>=50rem))",
+        "block@supports(selector([lang|=en]))",
+        // Native container lists compile in CSS; a class suffix stays one query.
+        "block@container(card_width>30em,style(--large:true))",
+    ] {
         let inspection = engine.inspect(class).unwrap();
         assert!(inspection.rules.is_empty());
         assert_eq!(inspection.diagnostics[0].code, super::ErrorCode::MasterQueryRequiresCss);

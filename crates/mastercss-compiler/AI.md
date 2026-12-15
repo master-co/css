@@ -9,6 +9,7 @@ and compiler report IR.
 
 - `directives.rs`, `syntax.rs`, `mixins.rs`, `theme.rs`, `variant.rs`: authoring IR.
 - `imports.rs`, `native_style.rs`: import and native CSS processing. `theme.rs` owns token registration and modes.
+- `protected_syntax.rs`: text Lightning CSS cannot parse or would print with another meaning (ratio math folding to a negative number, `@container` query lists, `var()`/`env()` with a computed name) is swapped for same-length placeholders before parsing and restored after printing, keeping byte offsets and mappings. Native CSS, directive output and `@theme` declarations share it; `custom_container.rs` expands list items one by one. `tests/upstream_lightningcss.rs` pins each limitation, and the `background-position: left` to `0` printing left as is, as a minimal Lightning CSS reproduction at the locked version: when an upgrade fails one, run the tests it names, then remove its workaround or update the pin.
 - `manifest/`: normalization, preset merge, mixins, variants, and variables.
 - `lower/`: public lowering API, resolution, merge, render, and focused tests.
 - `pattern.rs`: pattern semantics shared by compiler domains.

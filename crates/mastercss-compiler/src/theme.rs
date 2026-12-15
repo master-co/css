@@ -143,23 +143,24 @@ impl ThemeContext<'_> {
         let mut masked = self.body.as_bytes().to_vec();
         let mut nodes = Vec::new();
         for range in runs {
-            let block = super::DeclarationBlock::parse_string(
-                &self.body[range.clone()],
-                ParserOptions::default(),
-            )
-            .map_err(|error| {
-                directive_error(
-                    self.source,
-                    self.filename,
-                    self.offset + range.start,
-                    format!("Invalid @theme declaration: {error}"),
-                )
-            })?;
+            let (parsed, protected) =
+                crate::protected_syntax::ProtectedSyntax::protect_declarations(
+                    &self.body[range.clone()],
+                );
+            let block = super::DeclarationBlock::parse_string(&parsed, ParserOptions::default())
+                .map_err(|error| {
+                    directive_error(
+                        self.source,
+                        self.filename,
+                        self.offset + range.start,
+                        format!("Invalid @theme declaration: {error}"),
+                    )
+                })?;
             nodes.push((
                 range.start,
                 vec![ThemeNode::Rule {
                     prelude: ":root,:host".into(),
-                    children: self.declarations(&block, range.start)?,
+                    children: self.declarations(&block, range.start, &protected)?,
                 }],
             ));
             for byte in &mut masked[range] {
@@ -175,8 +176,14 @@ impl ThemeContext<'_> {
         &self,
         block: &lightningcss::declaration::DeclarationBlock<'_>,
         start: usize,
+        protected: &crate::protected_syntax::ProtectedSyntax,
     ) -> Result<Vec<ThemeNode>, CompilerError> {
         let mut declarations = crate::collect_ordered_declarations(block, self.filename)?;
+        for declaration in &mut declarations {
+            if let serde_json::Value::String(value) = &mut declaration.value {
+                *value = protected.restore_text(value, self.filename)?;
+            }
+        }
         crate::declarations::preserve_ordered_declaration_sequence(
             self.body,
             start,

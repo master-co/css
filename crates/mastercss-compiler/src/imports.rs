@@ -569,8 +569,9 @@ pub fn compile_native_css(
         });
     }
 
+    let (parsed, protected) = crate::protected_syntax::ProtectedSyntax::protect(&source, true);
     let mut stylesheet = StyleSheet::parse(
-        &source,
+        &parsed,
         ParserOptions {
             filename: options.from.clone(),
             ..ParserOptions::default()
@@ -596,9 +597,8 @@ pub fn compile_native_css(
             message: error.to_string(),
             filename: options.from.clone(),
         })?
-        .code
-        .trim()
-        .to_owned();
+        .code;
+    let css = protected.restore_text(css.trim(), &options.from)?;
 
     Ok(CompileNativeCssResult {
         native_css: css.clone(),

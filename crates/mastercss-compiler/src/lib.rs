@@ -721,6 +721,7 @@ pub use graph_inline::{CompileCssStylesheetGraphInput, compile_css_stylesheet_gr
 pub use graph_memo::{CompileCssStylesheetGraphJsonError, compile_css_stylesheet_graph_json};
 mod output_mappings;
 mod pattern;
+mod protected_syntax;
 mod source_index;
 mod source_spans;
 mod stylesheet_bundle;

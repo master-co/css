@@ -117,17 +117,32 @@ pub(crate) fn resolve(
 }
 
 /// A container prelude with its references expanded, or `None` when it has none.
+/// Each item of a comma-separated list expands on its own, with its own name.
 pub(crate) fn lower_prelude(prelude: &str, registry: &Registry) -> Result<Option<String>, String> {
     if mastercss_engine::custom_container_references(prelude).is_empty() {
         return Ok(None);
     }
-    mastercss_engine::expand_custom_container_query(prelude, &mut |name| {
-        registry
-            .get(name)
-            .cloned()
-            .ok_or_else(|| format!("Undefined custom container {name}"))
-    })
-    .map(Some)
+    let mut expanded = String::with_capacity(prelude.len());
+    let mut copied = 0;
+    for item in crate::protected_syntax::list_items(prelude) {
+        let text = &prelude[item.clone()];
+        let leading = &text[..text.len() - text.trim_start().len()];
+        let trailing = &text[text.trim_end().len()..];
+        expanded.push_str(&prelude[copied..item.start]);
+        expanded.push_str(leading);
+        expanded.push_str(&mastercss_engine::expand_custom_container_query(
+            text.trim(),
+            &mut |name| {
+                registry
+                    .get(name)
+                    .cloned()
+                    .ok_or_else(|| format!("Undefined custom container {name}"))
+            },
+        )?);
+        expanded.push_str(trailing);
+        copied = item.end;
+    }
+    Ok(Some(expanded))
 }
 
 /// Collapses whitespace and comments between tokens into one space, so the
