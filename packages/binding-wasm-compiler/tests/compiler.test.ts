@@ -168,7 +168,7 @@ test('static mixins decode parameter identifiers and CSS function names in Wasm'
   const compiler = await initCompilerWasm({ input })
   const source = `@theme {
   --step-hero:2rem;
-}@mixin --label(--step <string>){font-size:VAR(IDENT("--step-" VaR(--st\\65 p)))} @utility label(--step <string>) {font-size:VAR(IDENT("--step-" VaR(--st\\65 p)))}@utility label-(--label <string>) {font-size:VAR(IDENT("--label-" VaR(--st\\65 p)))}.caption{@apply --label("hero")}`
+}@mixin --label(--step <string>){font-size:VAR(IDENT("--step-" VaR(--st\\65 p)))} @utility label(--step <string>) {font-size:VAR(IDENT("--step-" VaR(--st\\65 p)))}@utility label-(--label <string>) {font-size:VAR(IDENT("--label-" VaR(--l\\61 bel)))}.caption{@apply --label("hero")}`
   const result = JSON.parse(compiler.compileCSSStylesheetGraph(JSON.stringify({
     graph: { entry: '/entry.css', files: { '/entry.css': source }, edges: [] },
     urls: { '/entry.css': '/out/entry.css' }
