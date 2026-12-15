@@ -134,6 +134,8 @@ import DemoDialogEntrance from './components/DemoDialogEntrance.astro'
 @theme static { --color-integration-brand: #4f46e5; }
 ```
 
+`var(ident("--color-" var(--mode)))` のようにトークン名をブラウザーで計算するネイティブの値も、静的な検出では見つかりません。候補のトークンを `@theme static` に列挙してください。詳しくは[計算されるトークン名](/reference/directives/theme#computed-token-names)を参照してください。
+
 クラスを使う要素上で解決すべきネイティブ変数との橋渡しには、`inline` を使います：
 
 ```css

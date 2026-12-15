@@ -189,11 +189,27 @@ Class queries deliberately accept a smaller grammar than native CSS. Define medi
 | `@media(screen_and_(width>=50rem))` | Compound query | A named `@custom-media` |
 | `@media(not_print)` | Negated query | A named `@custom-media` |
 | `@media(screen,print)` | Query list | A named `@custom-media` |
+| `@container(card_width>30em,style(--large:true))` | Query list | A native `@container` list or an `@mixin` |
 | `@supports(selector([lang\|=en]))` | Selector support test | An `@mixin` with native `@supports` |
 
 Extra group parentheses report `CLASS_SYNTAX_ERROR` with the class form to use. The complex forms report `MASTER_QUERY_REQUIRES_CSS` and generate no rule. Quoting the query does not extend the accepted grammar. Keep literal pipes, such as the `|=` attribute operator, in native CSS rather than class query encoding.
 
 <ConfiguredExample source={'@custom-media --wide-screen screen and (width >= 50rem);\n@mixin --language-selector {\n  @supports selector([lang|=en]) { @contents; }\n}'} classes={['p-md@wide-screen', 'block@apply(--language-selector)']} />
+
+In native CSS, a comma-separated `@container` list matches when any of its queries matches, and each query selects its own container. Nesting requires both conditions:
+
+```css
+@container card (inline-size > 30em), style(--large: true) {
+  .panel { display: grid; } /* either condition */
+}
+@container card (inline-size > 30em) {
+  @container style(--large: true) {
+    .panel { display: grid; } /* both conditions */
+  }
+}
+```
+
+With the list, a `card` ancestor wider than `30em` or `--large: true` on the nearest container is enough; the nested form needs both. Custom container names in a list expand query by query, so `@container (--md), sidebar (--md)` keeps both queries and the `sidebar` name.
 
 For reusable wrappers and arguments, see [Utilities and mixins](/reference/directives/definitions#reusing-a-matched-value).
 

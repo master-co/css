@@ -134,6 +134,8 @@ token 前綴決定命名空間，各類別家族讀取自己支援的命名空�
 @theme static { --color-integration-brand: #4f46e5; }
 ```
 
+在瀏覽器中計算 token 名稱的原生值，例如 `var(ident("--color-" var(--mode)))`，同樣無法被靜態探索發現：請在 `@theme static` 中列出候選 token，做法見[計算出的 token 名稱](/reference/directives/theme#computed-token-names)。
+
 需要在使用類別的元素上解析原生變數時，可使用 `inline` 建立銜接：
 
 ```css

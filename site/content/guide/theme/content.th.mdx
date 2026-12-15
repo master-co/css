@@ -134,6 +134,8 @@ import DemoDialogEntrance from './components/DemoDialogEntrance.astro'
 @theme static { --color-integration-brand: #4f46e5; }
 ```
 
+ค่าเนทีฟที่คำนวณชื่อโทเค็นในเบราว์เซอร์ เช่น `var(ident("--color-" var(--mode)))` ก็มองไม่เห็นจากการค้นหาแบบสแตติกเช่นกัน ให้ระบุโทเค็นที่เป็นไปได้ไว้ใน `@theme static` ตามที่แสดงใน [ชื่อโทเค็นที่คำนวณขึ้น](/reference/directives/theme#computed-token-names)
+
 ใช้ `inline` เพื่อเชื่อมกับตัวแปรเนทีฟที่ควรหาค่าบนเอลิเมนต์ที่ใช้คลาสนั้น:
 
 ```css

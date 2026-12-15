@@ -189,11 +189,27 @@ class 查詢刻意只接受比原生 CSS 更小的文法。媒體查詢清單、
 | `@media(screen_and_(width>=50rem))` | 複合查詢 | 具名 `@custom-media` |
 | `@media(not_print)` | 否定查詢 | 具名 `@custom-media` |
 | `@media(screen,print)` | 查詢清單 | 具名 `@custom-media` |
+| `@container(card_width>30em,style(--large:true))` | 查詢清單 | 原生 `@container` 清單或 `@mixin` |
 | `@supports(selector([lang\|=en]))` | 選擇器支援測試 | 包含原生 `@supports` 的 `@mixin` |
 
 多餘的群組括號會回報 `CLASS_SYNTAX_ERROR`，並提示應使用的 class 形式。複雜形式會回報 `MASTER_QUERY_REQUIRES_CSS`，且不產生規則。替查詢加上引號不會擴充支援文法。`|=` 屬性運算子這類字面管線符號，請留在原生 CSS，不要放進 class 查詢編碼。
 
 <ConfiguredExample source={'@custom-media --wide-screen screen and (width >= 50rem);\n@mixin --language-selector {\n  @supports selector([lang|=en]) { @contents; }\n}'} classes={['p-md@wide-screen', 'block@apply(--language-selector)']} />
+
+在原生 CSS 中，以逗號分隔的 `@container` 清單只要任一查詢符合就會套用，且每個查詢各自選擇查詢容器。巢狀寫法則需要兩個條件都成立：
+
+```css
+@container card (inline-size > 30em), style(--large: true) {
+  .panel { display: grid; } /* either condition */
+}
+@container card (inline-size > 30em) {
+  @container style(--large: true) {
+    .panel { display: grid; } /* both conditions */
+  }
+}
+```
+
+使用清單時，寬度超過 `30em` 的 `card` 祖先容器，或最近容器上的 `--large: true`，任一即可；巢狀寫法則兩者都需要。清單中的自訂容器名稱會在每個查詢中分別展開，因此 `@container (--md), sidebar (--md)` 會保留兩個查詢與 `sidebar` 名稱。
 
 可重用的包覆與參數請見 [Utilities 與 mixins](/reference/directives/definitions#reusing-a-matched-value)。
 

@@ -120,7 +120,7 @@ Unknown or repeated modifiers are errors. The `static` and `inline` modifiers ca
 | `@theme inline` | Only if retained by another reference or dependency | Declared value |
 | `@theme static inline` | Always | Declared value |
 
-Tokens emit in `@layer theme` under `:root, :host`. The compiler preserves declaration order and repeated values. Used tokens retain their transitive variable dependencies. Selectors and conditional rules belong in native CSS outside the block.
+Tokens emit in `@layer theme` under `:root, :host`. The compiler preserves declaration order and repeated values. Used tokens retain their transitive variable dependencies: every token a value reads with `var()` or with the parent-value [`inherit()`](https://drafts.csswg.org/css-values-5/#inherit-notation) function, fallbacks included. Selectors and conditional rules belong in native CSS outside the block.
 
 Only `@theme` registers named tokens for utility patterns. A native declaration such as `:root { --app-brand: red; }` remains ordinary CSS; use it directly with `(color:var(--app-brand))` or bridge it through an inline theme token.
 
@@ -139,6 +139,13 @@ Use `inline` to substitute a token's declared value into Master-generated declar
 
 Substitution runs once. Variables, functions, and fallbacks inside the replacement value keep native CSS semantics. Dependencies are collected from the resulting declarations; using an inline utility alone does not force its replaced token to emit. A direct native reference to the token can still retain its declaration.
 
+```css
+@theme { --spacing-base: 16px; }
+@theme inline { --spacing-card: calc(inherit(--spacing-base, 0px) + 4px); }
+```
+
+`p-card` emits `padding: calc(inherit(--spacing-base, 0px) + 4px)` and delivers `--spacing-base`, but not `--spacing-card`. The substituted `inherit()` reads the parent of each element using the class. An ordinary token evaluates `inherit()` where it is declared, under `:root, :host`, so use `inline` when the value should come from the element's parent.
+
 For repeated theme definitions, importance and then source order select the inline value and mode. Custom-property `!important` does not make the generated utility important. Ordinary aliases resolve in their declaring scope; use inline when a bridge must read another variable at its use site.
 
 ### `@theme static` \{#theme-static\}
@@ -150,6 +157,28 @@ Use `static` when tokens must be emitted even without a class or native referenc
 ```
 
 `static` controls token delivery; `inline` controls generated values. They can be combined in either order. A token with any static declaration stays retained, together with its dependencies, until its definition is removed. Referenced stylesheets do not become output roots merely because their tokens are static.
+
+### Computed token names \{#computed-token-names\}
+Native values can compute a custom-property name in the browser:
+
+```css
+.a { color: var(var(--key), var(--color-fallback)); }
+.b { color: var(ident("--color-" var(--mode)), var(--color-fallback)); }
+.c { color: var(attr(data-theme-prop type(<custom-ident>))); }
+.d { padding-top: env(var(--safe-area-block-start)); }
+```
+
+The compiler keeps these values as written, in native CSS and in `@theme` declarations, and retains the tokens it can name: the variables that compute the name, such as `--key` and `--mode`, and the fallbacks, together with their dependencies. It never treats the computed result, a string prefix such as `"--color-"`, an element attribute or an environment variable name as a token. The browser computes the name. A browser that does not support the function ignores the declaration when it parses the stylesheet, so an earlier declaration of the same property still applies.
+
+When the computed name can be a theme token, declare every candidate in `@theme static`:
+
+```css
+@theme static { --color-light: white; --color-dark: black; }
+@theme { --color-unused: orange; }
+.card { --mode: dark; color: var(ident("--color-" var(--mode))); }
+```
+
+Both candidates are delivered while `--color-unused` is still pruned, and setting `--mode: light` on an element switches its color without recompiling. A token outside the static list is delivered only when something else uses it. Inside `@utility` and `@mixin` bodies, `ident()` instead folds statically from known arguments, and a utility whose `ident()` can never fold is a compilation error; see [Token patterns](/reference/directives/definitions#named-token-patterns).
 
 ### Native theme overrides \{#theme-mode\}
 Register the default value in `@theme`, then override the variable using native selectors or queries:
@@ -223,7 +252,7 @@ Master CSS expands `@custom-container` definitions during compilation; browsers 
 
 Names begin with `--`. CSS references use `(--name)` after an optional container name, such as `@container card not (--md)`. Markup uses the same reference inside the container query: `@container(--md)` measures the nearest container and `@container(card_--md)` a named one. Native CSS, utility and mixin definitions, and markup share one registry.
 
-A definition is any container condition: size and style queries, `not`, `and`, `or`, and references to other custom containers, including forward references. Expansion substitutes the referenced condition, parenthesized unless it is already one group or the whole condition, so `@container card (--dense)` emits `@container card (width >= 28rem) and style(--density: compact)`. A container condition always fits one prelude; expansion never adds branches. The compiler emits ordinary container queries and stores each expanded condition in the manifest's `customContainers`.
+A definition is any container condition: size and style queries, `not`, `and`, `or`, and references to other custom containers, including forward references. Expansion substitutes the referenced condition, parenthesized unless it is already one group or the whole condition, so `@container card (--dense)` emits `@container card (width >= 28rem) and style(--density: compact)`. A container condition always fits one prelude; expansion never adds branches. In a native `@container` query list such as `@container (--md), sidebar (--compact)`, each query expands its own references and keeps its container name and order, and all queries share the one rule body. The compiler emits ordinary container queries and stores each expanded condition in the manifest's `customContainers`.
 
 Undefined, cyclic, and empty references are compilation errors, as is a definition that starts with a container name. A later same-name definition wins, and definitions that reference it use the final one. Container names are independent of custom media and mixins: a bare `@md` always selects custom media, never a container condition. `--container-*` tokens size elements and never supply container thresholds.
 
@@ -291,7 +320,7 @@ A `<string>` placeholder binds the token key, allowing explicit companion refere
 }
 ```
 
-`text-hero` binds the string `"hero"`. A matching primary token is required. Companion keys containing `--` do not create classes, and missing companions use the authored fallback. `ident()` folds statically into an ordinary CSS identifier. The namespace comes from the parameter, so `@utility type-(--text <string>)` uses the same tokens with a different class prefix. Token placeholders accept no defaults or other types.
+`text-hero` binds the string `"hero"`. A matching primary token is required. Companion keys containing `--` do not create classes, and missing companions use the authored fallback. `ident()` folds statically into an ordinary CSS identifier from static strings, identifiers, integers and the parameters bound where it expands, a caller's included. A utility whose `ident()` reads anything else, such as `var(--mode)` with no `--mode` parameter, could never match a class and is a compilation error; compute such names in a native rule, as in [Computed token names](/reference/directives/theme#computed-token-names). The namespace comes from the parameter, so `@utility type-(--text <string>)` uses the same tokens with a different class prefix. Token placeholders accept no defaults or other types.
 
 A shared prefix can expose several namespaces explicitly:
 

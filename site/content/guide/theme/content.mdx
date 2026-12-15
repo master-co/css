@@ -89,6 +89,8 @@ Use `static` for a value read by an integration that static discovery cannot see
 @theme static { --color-integration-brand: #4f46e5; }
 ```
 
+A native value that computes a token name in the browser, such as `var(ident("--color-" var(--mode)))`, is just as invisible to static discovery: list its candidate tokens in `@theme static`, as [Computed token names](/reference/directives/theme#computed-token-names) shows.
+
 Use `inline` to bridge a native variable that should resolve on the element using the class:
 
 ```css

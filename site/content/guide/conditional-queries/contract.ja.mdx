@@ -189,11 +189,27 @@ import ReferenceIllustration from '~/site/reference/ReferenceIllustration.astro'
 | `@media(screen_and_(width>=50rem))` | 複合クエリー | 名前付き `@custom-media` |
 | `@media(not_print)` | 否定クエリー | 名前付き `@custom-media` |
 | `@media(screen,print)` | クエリーリスト | 名前付き `@custom-media` |
+| `@container(card_width>30em,style(--large:true))` | クエリーリスト | ネイティブの `@container` リストまたは `@mixin` |
 | `@supports(selector([lang\|=en]))` | セレクターの対応検査 | ネイティブの `@supports` を含む `@mixin` |
 
 余分なグループ化の括弧は、使うべきクラス形式とともに `CLASS_SYNTAX_ERROR` を報告します。複雑な形式は `MASTER_QUERY_REQUIRES_CSS` を報告し、ルールを生成しません。クエリーを引用符で囲んでも文法は広がりません。`|=` 属性演算子などのリテラルなパイプは、クラスのクエリーではなくネイティブ CSS に記述してください。
 
 <ConfiguredExample source={'@custom-media --wide-screen screen and (width >= 50rem);\n@mixin --language-selector {\n  @supports selector([lang|=en]) { @contents; }\n}'} classes={['p-md@wide-screen', 'block@apply(--language-selector)']} />
+
+ネイティブ CSS では、カンマ区切りの `@container` リストはいずれかのクエリーが一致すると適用され、各クエリーは自身のコンテナーを選びます。入れ子にすると両方の条件が必要です。
+
+```css
+@container card (inline-size > 30em), style(--large: true) {
+  .panel { display: grid; } /* either condition */
+}
+@container card (inline-size > 30em) {
+  @container style(--large: true) {
+    .panel { display: grid; } /* both conditions */
+  }
+}
+```
+
+リストでは、幅が `30em` を超える祖先コンテナー `card` か、最も近いコンテナーの `--large: true` のどちらかで足ります。入れ子の形式では両方が必要です。リスト内の独自のコンテナー名はクエリーごとに展開するため、`@container (--md), sidebar (--md)` は両方のクエリーと `sidebar` の名前を保ちます。
 
 再利用できるラッパーと引数は、[ユーティリティとミックスイン](/reference/directives/definitions#reusing-a-matched-value)を参照してください。
 

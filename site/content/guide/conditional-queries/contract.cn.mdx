@@ -189,11 +189,27 @@ import ReferenceIllustration from '~/site/reference/ReferenceIllustration.astro'
 | `@media(screen_and_(width>=50rem))` | 复合查询 | 具名 `@custom-media` |
 | `@media(not_print)` | 否定查询 | 具名 `@custom-media` |
 | `@media(screen,print)` | 查询列表 | 具名 `@custom-media` |
+| `@container(card_width>30em,style(--large:true))` | 查询列表 | 原生 `@container` 列表或 `@mixin` |
 | `@supports(selector([lang\|=en]))` | 选择器支持测试 | 包含原生 `@supports` 的 `@mixin` |
 
 多余的分组括号报告 `CLASS_SYNTAX_ERROR`，并提示应使用的类形式。复杂形式报告 `MASTER_QUERY_REQUIRES_CSS`，且不生成规则。给查询加引号不会扩展支持的语法。`|=` 属性运算符这类字面竖线，请留在原生 CSS 中，不要放进类查询编码。
 
 <ConfiguredExample source={'@custom-media --wide-screen screen and (width >= 50rem);\n@mixin --language-selector {\n  @supports selector([lang|=en]) { @contents; }\n}'} classes={['p-md@wide-screen', 'block@apply(--language-selector)']} />
+
+在原生 CSS 中，以逗号分隔的 `@container` 列表只要任一查询匹配即会应用，且每个查询各自选择容器。嵌套写法则要求两个条件同时成立：
+
+```css
+@container card (inline-size > 30em), style(--large: true) {
+  .panel { display: grid; } /* either condition */
+}
+@container card (inline-size > 30em) {
+  @container style(--large: true) {
+    .panel { display: grid; } /* both conditions */
+  }
+}
+```
+
+使用列表时，宽度超过 `30em` 的 `card` 祖先容器，或最近容器上的 `--large: true`，满足其一即可；嵌套写法需要两者都满足。列表中的自定义容器名称按查询逐一展开，因此 `@container (--md), sidebar (--md)` 保留两个查询及 `sidebar` 名称。
 
 可复用的包裹与参数见[工具类与混入](/reference/directives/definitions#reusing-a-matched-value)。
 

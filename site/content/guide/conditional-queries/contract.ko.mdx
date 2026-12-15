@@ -189,11 +189,27 @@ import ReferenceIllustration from '~/site/reference/ReferenceIllustration.astro'
 | `@media(screen_and_(width>=50rem))` | 복합 쿼리 | 이름이 있는 `@custom-media` |
 | `@media(not_print)` | 부정 쿼리 | 이름이 있는 `@custom-media` |
 | `@media(screen,print)` | 쿼리 목록 | 이름이 있는 `@custom-media` |
+| `@container(card_width>30em,style(--large:true))` | 쿼리 목록 | 네이티브 `@container` 목록 또는 `@mixin` |
 | `@supports(selector([lang\|=en]))` | 선택자 지원 검사 | 네이티브 `@supports`를 포함한 `@mixin` |
 
 추가 그룹 괄호는 사용해야 할 클래스 형식과 함께 `CLASS_SYNTAX_ERROR`를 보고합니다. 복잡한 형식은 `MASTER_QUERY_REQUIRES_CSS`를 보고하고 규칙을 생성하지 않습니다. 쿼리에 따옴표를 붙여도 허용 문법은 확장되지 않습니다. `|=` 속성 연산자 같은 리터럴 파이프는 클래스 쿼리 인코딩이 아니라 네이티브 CSS에 작성하세요.
 
 <ConfiguredExample source={'@custom-media --wide-screen screen and (width >= 50rem);\n@mixin --language-selector {\n  @supports selector([lang|=en]) { @contents; }\n}'} classes={['p-md@wide-screen', 'block@apply(--language-selector)']} />
+
+네이티브 CSS에서 쉼표로 구분한 `@container` 목록은 쿼리 중 하나라도 일치하면 적용되며, 각 쿼리는 자신의 컨테이너를 선택합니다. 중첩하면 두 조건이 모두 필요합니다.
+
+```css
+@container card (inline-size > 30em), style(--large: true) {
+  .panel { display: grid; } /* either condition */
+}
+@container card (inline-size > 30em) {
+  @container style(--large: true) {
+    .panel { display: grid; } /* both conditions */
+  }
+}
+```
+
+목록에서는 너비가 `30em`보다 큰 `card` 상위 컨테이너나 가장 가까운 컨테이너의 `--large: true` 중 하나만 있으면 됩니다. 중첩 형식은 둘 다 필요합니다. 목록 안의 사용자 지정 컨테이너 이름은 쿼리별로 확장되므로 `@container (--md), sidebar (--md)`는 두 쿼리와 `sidebar` 이름을 유지합니다.
 
 재사용 가능한 래퍼와 인수는 [유틸리티와 믹스인](/reference/directives/definitions#reusing-a-matched-value)을 참고하세요.
 

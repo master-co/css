@@ -134,6 +134,8 @@ import DemoDialogEntrance from './components/DemoDialogEntrance.astro'
 @theme static { --color-integration-brand: #4f46e5; }
 ```
 
+`var(ident("--color-" var(--mode)))`처럼 브라우저에서 토큰 이름을 계산하는 네이티브 값도 정적 탐색이 볼 수 없습니다. 후보 토큰을 `@theme static`에 나열하세요. 자세한 내용은 [계산되는 토큰 이름](/reference/directives/theme#computed-token-names)을 참고하세요.
+
 클래스를 사용하는 요소에서 해석해야 하는 네이티브 변수를 연결하려면 `inline`을 사용하세요:
 
 ```css

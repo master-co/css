@@ -134,6 +134,8 @@ import DemoDialogEntrance from './components/DemoDialogEntrance.astro'
 @theme static { --color-integration-brand: #4f46e5; }
 ```
 
+在浏览器中计算令牌名称的原生值（例如 `var(ident("--color-" var(--mode)))`）同样无法被静态发现过程识别：请在 `@theme static` 中列出候选令牌，做法见[计算得出的令牌名称](/reference/directives/theme#computed-token-names)。
+
 需要在使用类名的元素上解析原生变量时，可使用 `inline` 建立连接：
 
 ```css

@@ -189,11 +189,27 @@ CSS ที่สร้างขึ้นรวมโทเค็นที่จ�
 | `@media(screen_and_(width>=50rem))` | คิวรีแบบผสม | `@custom-media` ที่ตั้งชื่อไว้ |
 | `@media(not_print)` | คิวรีแบบนิเสธ | `@custom-media` ที่ตั้งชื่อไว้ |
 | `@media(screen,print)` | รายการคิวรี | `@custom-media` ที่ตั้งชื่อไว้ |
+| `@container(card_width>30em,style(--large:true))` | รายการคิวรี | รายการ `@container` แบบเนทีฟหรือ `@mixin` |
 | `@supports(selector([lang\|=en]))` | การทดสอบการรองรับซีเล็กเตอร์ | `@mixin` ที่ใช้ `@supports` เนทีฟ |
 
 วงเล็บจัดกลุ่มที่เกินมาจะรายงาน `CLASS_SYNTAX_ERROR` พร้อมรูปแบบคลาสที่ควรใช้ รูปแบบที่ซับซ้อนจะรายงาน `MASTER_QUERY_REQUIRES_CSS` และไม่สร้างกฎใดเลย การใส่เครื่องหมายคำพูดครอบคิวรีไม่ได้ขยายไวยากรณ์ที่รับได้ ให้เขียนเครื่องหมายไปป์แบบลิเทอรัล เช่น ตัวดำเนินการแอตทริบิวต์ `|=` ไว้ใน CSS เนทีฟ แทนการเข้ารหัสในคิวรีของคลาส
 
 <ConfiguredExample source={'@custom-media --wide-screen screen and (width >= 50rem);\n@mixin --language-selector {\n  @supports selector([lang|=en]) { @contents; }\n}'} classes={['p-md@wide-screen', 'block@apply(--language-selector)']} />
+
+ใน CSS เนทีฟ รายการ `@container` ที่คั่นด้วยจุลภาคจะตรงเงื่อนไขเมื่อคิวรีใดคิวรีหนึ่งตรง และแต่ละคิวรีเลือกคอนเทนเนอร์ของตัวเอง ส่วนการเขียนแบบซ้อนต้องตรงทั้งสองเงื่อนไข:
+
+```css
+@container card (inline-size > 30em), style(--large: true) {
+  .panel { display: grid; } /* either condition */
+}
+@container card (inline-size > 30em) {
+  @container style(--large: true) {
+    .panel { display: grid; } /* both conditions */
+  }
+}
+```
+
+เมื่อใช้รายการ เอลิเมนต์บรรพบุรุษ `card` ที่กว้างกว่า `30em` หรือ `--large: true` บนคอนเทนเนอร์ที่ใกล้ที่สุดก็เพียงพอ ส่วนรูปแบบซ้อนต้องมีทั้งสองอย่าง ชื่อ custom container ในรายการจะขยายทีละคิวรี ดังนั้น `@container (--md), sidebar (--md)` จึงคงทั้งสองคิวรีและชื่อ `sidebar` ไว้
 
 สำหรับตัวครอบที่นำกลับมาใช้ซ้ำได้และอาร์กิวเมนต์ ดู [ยูทิลิตีและมิกซ์อิน](/reference/directives/definitions#reusing-a-matched-value)
 

@@ -110,7 +110,7 @@ Vite、Next.js 與 Webpack 為本地樣式表、CSS Modules 與 SFC 樣式提供
 | `@theme inline` | 僅在其他參照或相依關係保留時 | 宣告值 |
 | `@theme static inline` | 一律交付 | 宣告值 |
 
-token 會輸出於 `@layer theme` 中的 `:root, :host`。編譯器保留宣告順序與重複值。已使用的 token 會保留遞移變數相依關係。選擇器與條件規則應置於區塊外的原生 CSS。
+token 會輸出於 `@layer theme` 中的 `:root, :host`。編譯器保留宣告順序與重複值。已使用的 token 會保留遞移變數相依關係：值透過 `var()` 或讀取父元素值的 [`inherit()`](https://drafts.csswg.org/css-values-5/#inherit-notation) 函式讀取的每個 token，包含備援值中的 token。選擇器與條件規則應置於區塊外的原生 CSS。
 
 只有 `@theme` 會為 utility 模式註冊具名 token。`:root { --app-brand: red; }` 這類原生宣告仍是一般 CSS；可直接以 `(color:var(--app-brand))` 使用，或透過 inline 主題 token 橋接。
 
@@ -129,6 +129,13 @@ token 會輸出於 `@layer theme` 中的 `:root, :host`。編譯器保留宣告�
 
 代入只執行一次。替換值中的變數、函式與備援值保留原生 CSS 語意。相依關係從代入後的宣告收集；僅使用 inline utility，不會強制輸出被替換的 token。直接以原生方式參照該 token，仍可保留它的宣告。
 
+```css
+@theme { --spacing-base: 16px; }
+@theme inline { --spacing-card: calc(inherit(--spacing-base, 0px) + 4px); }
+```
+
+`p-card` 輸出 `padding: calc(inherit(--spacing-base, 0px) + 4px)`，並交付 `--spacing-base`，但不交付 `--spacing-card`。代入後的 `inherit()` 會讀取每個使用該 class 之元素的父元素。一般 token 在宣告處（`:root, :host`）計算 `inherit()`，因此值需要來自元素的父元素時，請用 `inline`。
+
 重複的主題定義會先依重要性、再依來源順序選擇 inline 值與模式。自訂屬性的 `!important` 不會讓生成的 utility 也變成重要。一般別名在宣告的作用範圍解析；橋接值需要在使用處讀取其他變數時，請用 inline。
 
 ### `@theme static` \{#theme-static\}
@@ -140,6 +147,28 @@ token 會輸出於 `@layer theme` 中的 `:root, :host`。編譯器保留宣告�
 ```
 
 `static` 控制 token 交付，`inline` 控制生成值，兩者可依任意順序組合。只要 token 有任何 static 宣告，就會與其相依資源一起保留，直到定義移除。被參照樣式表不會只因 token 是 static 就成為輸出根節點。
+
+### 計算出的 token 名稱 \{#computed-token-names\}
+原生值可以在瀏覽器中計算自訂屬性名稱：
+
+```css
+.a { color: var(var(--key), var(--color-fallback)); }
+.b { color: var(ident("--color-" var(--mode)), var(--color-fallback)); }
+.c { color: var(attr(data-theme-prop type(<custom-ident>))); }
+.d { padding-top: env(var(--safe-area-block-start)); }
+```
+
+編譯器會依原樣保留這些值，包括原生 CSS 與 `@theme` 宣告中的值，並保留能確定名稱的 token：計算名稱所用的變數（例如 `--key` 與 `--mode`）、備援值，以及它們的相依資源。計算結果、`"--color-"` 這類字串前綴、元素屬性或環境變數名稱，都不會被當成 token。名稱由瀏覽器計算。不支援該函式的瀏覽器會在解析樣式表時忽略這條宣告，因此同一屬性先前的宣告仍會生效。
+
+計算出的名稱可能是主題 token 時，請在 `@theme static` 中宣告每個候選 token：
+
+```css
+@theme static { --color-light: white; --color-dark: black; }
+@theme { --color-unused: orange; }
+.card { --mode: dark; color: var(ident("--color-" var(--mode))); }
+```
+
+兩個候選 token 都會交付，`--color-unused` 仍會被修剪；在元素上設定 `--mode: light`，不必重新編譯即可切換顏色。不在 static 清單中的 token，只有在其他地方使用時才會交付。在 `@utility` 與 `@mixin` 本體中，`ident()` 則會從已知引數靜態摺疊，而 utility 中永遠無法摺疊的 `ident()` 會造成編譯錯誤；請見 [token 模式](/reference/directives/definitions#named-token-patterns)。
 
 ### 原生主題覆寫 \{#theme-mode\}
 在 `@theme` 註冊預設值，再使用原生選擇器或查詢覆寫變數：
@@ -213,7 +242,7 @@ Master CSS 在編譯時展開 `@custom-container` 定義；瀏覽器接收一般
 
 名稱以 `--` 開頭。CSS 參照在選填容器名稱後使用 `(--name)`，例如 `@container card not (--md)`。標記在容器查詢內使用相同參照：`@container(--md)` 測量最近的容器，`@container(card_--md)` 則測量具名容器。原生 CSS、utility 與 mixin 定義，以及標記共用同一註冊表。
 
-定義可以是任何容器條件：尺寸與樣式查詢、`not`、`and`、`or`，以及其他自訂容器的參照，包含向前參照。展開時代入被參照條件；除非原本已是一個群組或完整條件，否則會加上括號，因此 `@container card (--dense)` 輸出 `@container card (width >= 28rem) and style(--density: compact)`。容器條件始終可放在單一規則前置部分，展開絕不增加分支。編譯器輸出一般容器查詢，並將各展開條件存入 manifest 的 `customContainers`。
+定義可以是任何容器條件：尺寸與樣式查詢、`not`、`and`、`or`，以及其他自訂容器的參照，包含向前參照。展開時代入被參照條件；除非原本已是一個群組或完整條件，否則會加上括號，因此 `@container card (--dense)` 輸出 `@container card (width >= 28rem) and style(--density: compact)`。容器條件始終可放在單一規則前置部分，展開絕不增加分支。在 `@container (--md), sidebar (--compact)` 這類原生 `@container` 查詢清單中，每個查詢各自展開其參照，並保留自己的容器名稱與順序，所有查詢共用唯一的規則主體。編譯器輸出一般容器查詢，並將各展開條件存入 manifest 的 `customContainers`。
 
 未定義、循環與空參照都會造成編譯錯誤，以容器名稱開頭的定義也是如此。同名定義以較後者為準，參照該名稱的定義會使用最終版本。容器名稱與自訂 media、mixin 彼此獨立：裸 `@md` 一律選取自訂 media，絕不選取容器條件。`--container-*` token 用於設定元素尺寸，絕不提供容器斷點。
 
@@ -281,7 +310,7 @@ utility 名稱與 token 前綴不能包含 `_`，因為 `_` 在 class 中開始�
 }
 ```
 
-`text-hero` 綁定字串 `"hero"`，且必須存在對應的主要 token。含 `--` 的伴隨鍵不會建立 class；缺少伴隨值時使用原本撰寫的備援值。`ident()` 會靜態摺疊為一般 CSS 識別名稱。命名空間來自參數，因此 `@utility type-(--text <string>)` 使用相同 token，搭配不同 class 前綴。token 佔位符不接受預設值或其他型別。
+`text-hero` 綁定字串 `"hero"`，且必須存在對應的主要 token。含 `--` 的伴隨鍵不會建立 class；缺少伴隨值時使用原本撰寫的備援值。`ident()` 會從靜態字串、識別名稱、整數，以及展開處已綁定的參數（包括呼叫端的參數）靜態摺疊為一般 CSS 識別名稱。utility 中的 `ident()` 若讀取其他內容，例如沒有 `--mode` 參數時的 `var(--mode)`，該 utility 就永遠比對不到任何 class，因此會造成編譯錯誤；這類名稱請改在原生規則中計算，見[計算出的 token 名稱](/reference/directives/theme#computed-token-names)。命名空間來自參數，因此 `@utility type-(--text <string>)` 使用相同 token，搭配不同 class 前綴。token 佔位符不接受預設值或其他型別。
 
 共用前綴可以明確提供數個命名空間：
 
