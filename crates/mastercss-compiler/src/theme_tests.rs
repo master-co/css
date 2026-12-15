@@ -312,3 +312,114 @@ fn initial_removes_base_manifest_tokens() {
     assert!(!text.contains("duration-fast"), "{text}");
     assert!(text.contains("duration-slow"), "{text}");
 }
+
+const PARENT_REFERENCE_THEME: &str = "@theme{--spacing-base:16px;--spacing-unused:8px}";
+const PARENT_REFERENCE_UTILITY: &str = "@utility p-(--spacing){padding:var(--spacing)}";
+const PARENT_REFERENCE_CARD: &str = "--spacing-card:calc(inherit(--spacing-base, 0px) + 4px)";
+
+fn parent_reference_engine(mode: &str) -> EngineSession {
+    engine(&format!(
+        "{PARENT_REFERENCE_THEME}@theme {mode}{{{PARENT_REFERENCE_CARD}}}{PARENT_REFERENCE_UTILITY}"
+    ))
+}
+
+#[test]
+fn parent_inherit_references_retain_the_parent_token() {
+    // Default mode: the class delivers the card token and the parent token it reads.
+    let mut e = parent_reference_engine("");
+    e.ensure_class_rules(["p-card", "p-card:hover"]).unwrap();
+    let css = e.css_text();
+    assert!(
+        css.contains(".p-card{padding:var(--spacing-card)}"),
+        "{css}"
+    );
+    assert!(css.contains("--spacing-base:16px"), "{css}");
+    assert!(css.contains(PARENT_REFERENCE_CARD), "{css}");
+    assert!(!css.contains("--spacing-unused"), "{css}");
+    // Two users: removing one keeps both tokens; removing the last releases them.
+    e.delete_class_rules(["p-card:hover"]).unwrap();
+    let css = e.css_text();
+    assert!(
+        css.contains("--spacing-base:16px") && css.contains(PARENT_REFERENCE_CARD),
+        "{css}"
+    );
+    e.delete_class_rules(["p-card"]).unwrap();
+    assert_eq!(e.css_text(), "");
+
+    // Inline: substituted once, `inherit()` stays, and only the parent token is delivered.
+    let mut e = parent_reference_engine("inline");
+    e.ensure_class_rules(["p-card", "(margin:inherit(--spacing-base,0px))"])
+        .unwrap();
+    let css = e.css_text();
+    assert!(
+        css.contains(".p-card{padding:calc(inherit(--spacing-base, 0px) + 4px)}"),
+        "{css}"
+    );
+    assert!(css.contains("--spacing-base:16px"), "{css}");
+    assert!(!css.contains("--spacing-card"), "{css}");
+    assert!(!css.contains("--spacing-unused"), "{css}");
+    e.delete_class_rules(["p-card"]).unwrap();
+    assert!(e.css_text().contains("--spacing-base:16px"));
+    e.delete_class_rules(["(margin:inherit(--spacing-base,0px))"])
+        .unwrap();
+    assert_eq!(e.css_text(), "");
+
+    // Static and static inline retain the card and its parent token after the last class.
+    for mode in ["static", "static inline"] {
+        let mut e = parent_reference_engine(mode);
+        for step in 0..3 {
+            let css = e.css_text();
+            assert!(css.contains("--spacing-base:16px"), "{mode} {step}: {css}");
+            assert!(css.contains(PARENT_REFERENCE_CARD), "{mode} {step}: {css}");
+            assert!(!css.contains("--spacing-unused"), "{mode} {step}: {css}");
+            if step == 0 {
+                e.ensure_class_rules(["p-card"]).unwrap();
+                let padding = if mode == "static" {
+                    "padding:var(--spacing-card)"
+                } else {
+                    "padding:calc(inherit(--spacing-base, 0px) + 4px)"
+                };
+                assert!(e.css_text().contains(padding), "{mode}: {}", e.css_text());
+            } else {
+                e.delete_class_rules(["p-card"]).unwrap();
+            }
+        }
+    }
+}
+
+#[test]
+fn parent_inherit_dependencies_follow_fallbacks_chains_and_same_names() {
+    let (_, manifest) = compile(
+        "@theme{--spacing-root:12px;--spacing-base:calc(var(--spacing-root) + 4px);--spacing-alt:2px;--spacing-gap:calc(inherit(--spacing-gap, 0px) + 4px);--spacing-empty:inherit(--spacing-base,);--spacing-nested:inherit(--spacing-missing, inherit(--spacing-base, var(--spacing-alt)))}",
+    );
+    let dependencies = |key: &str| {
+        manifest["variables"]["spacing"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|variable| variable["key"] == key)
+            .unwrap()["dependencies"]
+            .clone()
+    };
+    assert_eq!(dependencies("gap"), serde_json::json!(["spacing-gap"]));
+    assert_eq!(dependencies("empty"), serde_json::json!(["spacing-base"]));
+    assert_eq!(
+        dependencies("nested"),
+        serde_json::json!(["spacing-missing", "spacing-base", "spacing-alt"])
+    );
+    let mut e = EngineSession::create(&manifest.to_string()).unwrap();
+    e.ensure_class_rules(["(margin:var(--spacing-nested))", "(gap:var(--spacing-gap))"])
+        .unwrap();
+    let css = e.css_text();
+    for token in ["root", "base", "alt", "gap", "nested"] {
+        assert_eq!(
+            css.matches(&format!("--spacing-{token}:")).count(),
+            1,
+            "{token}: {css}"
+        );
+    }
+    assert!(!css.contains("--spacing-empty"), "{css}");
+    e.delete_class_rules(["(margin:var(--spacing-nested))", "(gap:var(--spacing-gap))"])
+        .unwrap();
+    assert_eq!(e.css_text(), "");
+}

@@ -45,6 +45,52 @@ fn collects_only_active_css_variable_references() {
 }
 
 #[test]
+fn collects_only_known_names_inside_computed_names() {
+    // A computed name is opaque: only the references it computes from are known.
+    assert_eq!(
+        collect_css_variable_references("var(var(--key), var(--color-fallback))"),
+        ["key", "color-fallback"]
+    );
+    assert_eq!(
+        collect_css_variable_references(
+            r#"var(ident("--color-" var(--mode)), var(--color-fallback))"#
+        ),
+        ["mode", "color-fallback"]
+    );
+    assert!(
+        collect_css_variable_references("var(attr(data-theme-prop type(<custom-ident>)))")
+            .is_empty()
+    );
+    assert_eq!(
+        collect_css_variable_references("env(var(--safe-area-block-start))"),
+        ["safe-area-block-start"]
+    );
+}
+
+#[test]
+fn collects_parent_inherit_references_in_source_order() {
+    // `inherit()` reads the parent's computed value, so its property is a
+    // dependency the element needs delivered, like `var()`.
+    assert_eq!(
+        collect_css_variable_references("inherit(--spacing-base, var(--alt))"),
+        ["spacing-base", "alt"]
+    );
+    assert_eq!(
+        collect_css_variable_references(
+            r#"INHERIT( --outer, inherit(--inner,)) var(--outer) "inherit(--quoted)" /* inherit(--commented) */ url(inherit(--url)) xinherit(--ignored) inherit(--) inherit(-- a) inherit(--\61 b)"#,
+        ),
+        ["outer", "inner", "ab"]
+    );
+    // Substitution owns `var()` only: a parent reference is never replaced.
+    let source = "calc(inherit(--spacing, 0px) + var(--spacing))";
+    assert_eq!(
+        transform_css_variable_references(source, |name, _| Ok::<_, ()>(Some(format!("[{name}]"))))
+            .unwrap(),
+        "calc(inherit(--spacing, 0px) + [spacing])"
+    );
+}
+
+#[test]
 fn transforms_balanced_css_variable_references_without_touching_literals() {
     let source =
         r#"var(--real) "var(--quoted)" /* var(--commented) */ VAR( --brand, var(--fallback))"#;

@@ -126,7 +126,7 @@ const isVarReference = (tokens: Token[], index: number, end: number) => {
     && (index + 2 === end || (tokens[index + 2]?.kind === DELIM && tokens[index + 2].value === ','))
 }
 
-/** The custom properties a value references with `var()`, in source order, outside strings, comments and URLs. */
+/** The custom properties a value references with `var()` or the parent-value `inherit()`, in source order, outside strings, comments and URLs. */
 export function collectCssVariableReferences(source: string) {
   const names: string[] = []
   if (!source.includes('(')) return names
@@ -139,7 +139,7 @@ export function collectCssVariableReferences(source: string) {
       index = Math.min(end + 1, tokens.length) - 1
       continue
     }
-    if (isAsciiCase(token.value, 'var') && isVarReference(tokens, index, end)) {
+    if ((isAsciiCase(token.value, 'var') || isAsciiCase(token.value, 'inherit')) && isVarReference(tokens, index, end)) {
       const name = tokens[index + 1].value.slice(2)
       if (!names.includes(name)) names.push(name)
     }

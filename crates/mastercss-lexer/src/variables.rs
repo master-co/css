@@ -1,7 +1,9 @@
 /// Collects syntactically active CSS custom-property references in source order.
 ///
-/// References inside strings and comments are ignored. Nested fallback references
-/// are collected independently from their containing `var()` function.
+/// `var()` and the parent-value `inherit()` both reference a custom property the
+/// element needs delivered. References inside strings, comments and URLs are
+/// ignored. Nested fallback references are collected independently from their
+/// containing function.
 pub fn collect_css_variable_references(source: &str) -> Vec<String> {
     let tokens = crate::tokenize_css_syntax(source);
     use crate::CssSyntaxKind as Kind;
@@ -15,7 +17,7 @@ pub fn collect_css_variable_references(source: &str) -> Vec<String> {
             index = (end + 1).min(tokens.len());
             continue;
         }
-        if matches!(&token.kind, Kind::Function(name) if name.eq_ignore_ascii_case("var"))
+        if matches!(&token.kind, Kind::Function(name) if name.eq_ignore_ascii_case("var") || name.eq_ignore_ascii_case("inherit"))
             && let Some(Kind::Ident(name)) = tokens.get(index + 1).map(|token| &token.kind)
             && let Some(name) = name.strip_prefix("--").filter(|name| !name.is_empty())
             && (index + 2 == end

@@ -13,6 +13,8 @@ const RECIPES_CSS = `
   --color-brand: var(--color-red-60);
   --spacing-sm: .5rem;
   --spacing-md: 1rem;
+  --spacing-base: 16px;
+  --spacing-pad: calc(inherit(--spacing-base, 0px) + 4px);
   --text-sm: .875rem;
   --text-sm--line-height: 1.5;
   --text-lg: 1.25rem;
@@ -20,8 +22,8 @@ const RECIPES_CSS = `
   --animate-pulse: pulse 2s infinite;
   --animate-pair: spin 1s, wiggle 2s;
 }
-@theme static { --animate-glow: glow 2s infinite; }
-@theme inline { --color-ink: #111; --spacing-gap: 3px; }
+@theme static { --animate-glow: glow 2s infinite; --spacing-frame: inherit(--spacing-sm, inherit(--spacing-md)); }
+@theme inline { --color-ink: #111; --spacing-gap: 3px; --spacing-card: calc(inherit(--spacing-base, 0px) + 4px); }
 @custom-media --sm (width >= 40rem);
 @custom-media --md (width >= 64rem);
 @custom-media --dark (prefers-color-scheme: dark);
@@ -108,7 +110,7 @@ const HEADS = [
   'ink-red-60', 'ink-ink', '-ink-red-60', 'ink-red-60/.5', 'ink-brand/50',
   'animate-spin', 'animate-pulse', 'animate-glow', 'animate-pair', 'animate-nope',
   'size-sm', 'size-lg', 'size-xl', 'size-sm--line-height', 'size-"sm"', 'size-a--b',
-  'gap-md', 'gap-gap', '-gap-md',
+  'gap-md', 'gap-gap', '-gap-md', 'gap-pad', 'gap-card', 'gap-frame', '(margin:inherit(--spacing-base,0px))', '(margin:calc(inherit(--spacing-pad)_+_var(--spacing-card)))',
   'paint(red)', 'paint(var(--color-red-60))', 'paint(var(--color-ink))', 'paint(attr(x))', 'paint(env(x))', 'paint(random(1,2))', 'paint(inherit)', 'paint(INITIAL)',
   'paint()', 'paint(red,blue)', 'paint(red|blue)', 'paint("a;b")', 'paint(a!b)', 'paint({x})', 'paint(--x)', 'paint(--x())', 'paint(rgb(1,2,3))', 'paint( red )',
   'paint(red))', 'paint(red', 'paint(red)x', 'PAINT(red)', 'paint([x)', 'paint(\'a|b\')', 'paint(a\\|b)',
