@@ -227,8 +227,77 @@ export interface PreparedCSSImportGraph {
   sourceMaps?: Record<string, string>
 }
 
+/** CSS bundlers resolve a stylesheet import through these package export conditions. */
+const STYLESHEET_EXPORT_CONDITIONS = new Set(['style', 'default'])
+
+/** Node's export target resolution under the stylesheet conditions; null excludes the path. */
+function resolveExportTarget(target: unknown, match: string | undefined): string | null | undefined {
+  if (typeof target === 'string') {
+    // An invalid target, such as one that leaves the package, falls through to the next fallback.
+    const resolved = match === undefined ? target : target.replaceAll('*', match)
+    const segments = resolved.split(/[\\/]/).slice(1)
+    if (!target.startsWith('./') || segments.some(segment => ['', '.', '..', 'node_modules'].includes(segment.toLowerCase()))) return
+    return resolved
+  }
+  if (target === null) return null
+  if (typeof target !== 'object') return
+  // An array lists fallbacks; a conditions object is read in its own key order.
+  const candidates = Array.isArray(target)
+    ? target
+    : Object.entries(target).filter(([condition]) => STYLESHEET_EXPORT_CONDITIONS.has(condition)).map(([, value]) => value)
+  for (const candidate of candidates) {
+    const resolved = resolveExportTarget(candidate, match)
+    if (resolved !== undefined) return resolved
+  }
+}
+
+/** The package-relative target `exports` gives `subpath` (`.` or `./…`), as Node matches subpath patterns. */
+function resolvePackageExports(exports: unknown, subpath: string) {
+  const subpaths = typeof exports === 'object' && exports !== null && !Array.isArray(exports)
+    && Object.keys(exports).some(key => key.startsWith('.'))
+    ? exports as Record<string, unknown>
+    : { '.': exports }
+  if (Object.hasOwn(subpaths, subpath) && !subpath.includes('*')) return resolveExportTarget(subpaths[subpath], undefined)
+  let best: { key: string, base: string, match: string } | undefined
+  for (const key of Object.keys(subpaths)) {
+    const star = key.indexOf('*')
+    if (star < 0 || star !== key.lastIndexOf('*')) continue
+    const base = key.slice(0, star)
+    const trailer = key.slice(star + 1)
+    if (subpath === base || !subpath.startsWith(base)) continue
+    if (trailer && !(subpath.endsWith(trailer) && subpath.length >= key.length)) continue
+    if (best && (best.base.length > base.length || (best.base.length === base.length && best.key.length >= key.length))) continue
+    best = { key, base, match: subpath.slice(base.length, subpath.length - trailer.length) }
+  }
+  return best && resolveExportTarget(subpaths[best.key], best.match)
+}
+
+/**
+ * The target a bare specifier names in its package's `exports` under the `style`, then `default`
+ * condition, or in its `style` field. Undefined leaves the specifier to Node resolution.
+ */
+function resolvePackageStylesheet(specifier: string, fromFile: string) {
+  const parts = specifier.split('/')
+  const nameLength = specifier.startsWith('@') ? 2 : 1
+  if (parts.length < nameLength || parts.slice(0, nameLength).some(part => !part)) return
+  const root = findNodeModulesPackageRoot(dirname(fromFile), parts.slice(0, nameLength).join('/'))
+  if (!root) return
+  const subpath = ['.', ...parts.slice(nameLength)].join('/')
+  const { exports, style } = root.packageJSON
+  const target = exports !== undefined && exports !== null
+    ? resolvePackageExports(exports, subpath)
+    : subpath === '.' && typeof style === 'string' ? style : undefined
+  return target ? resolve(root.directory, target) : undefined
+}
+
+/**
+ * The CSS file a bare package import names, as a CSS bundler resolves it: the package's `style`
+ * export condition, then `default`, or its `style` field, before Node's own resolution.
+ */
 export function resolveNodePackageCSS(importSource: string, fromFile: string) {
   if (importSource.startsWith('.') || importSource.startsWith('/') || /^[a-z][a-z\d+.-]*:/i.test(importSource)) return
+  const stylesheet = isAbsolute(fromFile) ? resolvePackageStylesheet(importSource, fromFile) : undefined
+  if (stylesheet) return extname(stylesheet).toLowerCase() === '.css' ? stylesheet : undefined
   try {
     const file = createRequire(fromFile).resolve(importSource)
     if (extname(file).toLowerCase() === '.css') return file

@@ -233,8 +233,11 @@ the compiler cannot infer a deployment directory from filesystem paths.
 Node delivery hosts can use `resolveStylesheetSync(..., { preserveImports: true })`
 for graph-based classification without flattening. `compilationSource` then stays
 unexpanded. Set collection delivery's `resolveNodePackageImports: true` to resolve
-CSS package exports with Node and preserve their native rules when project CSS is
-pruned. Host-specific aliases and virtual CSS resolvers require separate integration.
+CSS package exports and preserve their native rules when project CSS is pruned. A
+bare import resolves as CSS bundlers resolve it: through the package's `style`
+export condition, then `default`, or its `style` field without `exports`, before
+Node's own resolution. `@reference` and project manifests resolve packages the
+same way. Host-specific aliases and virtual CSS resolvers require separate integration.
 
 Placeholders in comments, strings, and larger selectors are not insertion points.
 Every matching rule is retained, including repeated occurrences. Supported wrapper
