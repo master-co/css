@@ -91,6 +91,9 @@ impl ThemeContext<'_> {
             .filter(|statement| statement.parent == Some(0))
             .collect::<Vec<_>>();
         children.sort_by_key(|statement| statement.tokens.start);
+        // A byte of `wrapped` in the body. Text left open where the body ends, as in a
+        // truncated block, runs into the closing brace this wrapper adds after it.
+        let body_byte = |byte: usize| byte.saturating_sub(2).min(self.body.len());
         let mut runs: Vec<std::ops::Range<usize>> = Vec::new();
         let mut adjacent = false;
         for statement in children {
@@ -105,8 +108,8 @@ impl ThemeContext<'_> {
                 return Err(crate::syntax::ranged_directive_diagnostic(
                     self.source,
                     self.filename,
-                    self.offset + token.bytes.start - 2,
-                    self.offset + token.bytes.end - 2,
+                    self.offset + body_byte(token.bytes.start),
+                    self.offset + body_byte(token.bytes.end),
                     mastercss_schema::ErrorCode::CssDirectiveError,
                     message,
                 ));
@@ -118,13 +121,23 @@ impl ThemeContext<'_> {
                 return Err(crate::syntax::ranged_directive_diagnostic(
                     self.source,
                     self.filename,
-                    self.offset + property.bytes.start - 2,
-                    self.offset + property.bytes.end - 2,
+                    self.offset + body_byte(property.bytes.start),
+                    self.offset + body_byte(property.bytes.end),
                     mastercss_schema::ErrorCode::CssDirectiveError,
                     "@theme only accepts custom-property declarations",
                 ));
             }
-            let start = tokens[statement.tokens.start].bytes.start - 2;
+            let start = body_byte(property.bytes.start);
+            if tokens[statement.tokens.end - 1].bytes.end - 2 > self.body.len() {
+                return Err(crate::syntax::ranged_directive_diagnostic(
+                    self.source,
+                    self.filename,
+                    self.offset + start,
+                    self.offset + self.body.len(),
+                    mastercss_schema::ErrorCode::CssDirectiveError,
+                    "Unclosed block, function or string in @theme declaration",
+                ));
+            }
             let end = tokens
                 .get(statement.tokens.end)
                 .filter(|token| token.kind == mastercss_lexer::CssSyntaxKind::Delim(';'))

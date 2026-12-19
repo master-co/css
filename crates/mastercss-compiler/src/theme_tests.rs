@@ -235,6 +235,58 @@ fn invalid_theme_declarations_point_to_the_offending_unicode_position() {
 }
 
 #[test]
+fn unclosed_theme_declarations_report_a_diagnostic_at_any_truncation() {
+    // A block, function or string left open runs to the end of the source, past
+    // where the block's body ends.
+    for (source, declaration) in [
+        ("@theme{--a:(", "--a:("),
+        (
+            "@theme { --a: red; --b: var(--a, (blue",
+            "--b: var(--a, (blue",
+        ),
+        ("@theme { --a: 'red", "--a: 'red"),
+        (
+            "@theme { --a: (red } .p { color: red }",
+            "--a: (red } .p { color: red }",
+        ),
+    ] {
+        let error = compile_css_directives(source, &Default::default()).unwrap_err();
+        let start = source.find(declaration).unwrap() as u32;
+        assert_eq!(
+            error.diagnostic().message,
+            "Unclosed block, function or string in @theme declaration",
+            "{source}"
+        );
+        assert_eq!(
+            error.diagnostic().range,
+            Some(mastercss_schema::SourceRange {
+                start,
+                end: source.len() as u32
+            }),
+            "{source}"
+        );
+    }
+    let source = "@theme static {\n  --color-a: red;\n  --color-b: var(--color-a, (blue));\n  --font: \"Inter\", [x], {y};\n  --image: url(a.png);\n}\n@theme { @media (width > 1px) { --c: 1 } \"q\" }\n.p { color: var(--color-a) }\n";
+    for end in (0..=source.len()).filter(|end| source.is_char_boundary(*end)) {
+        let source = &source[..end];
+        let result = std::panic::catch_unwind(|| {
+            compile_css_directives(source, &Default::default()).map(|_| ())
+        });
+        let Ok(result) = result else {
+            panic!("compiling {source:?} panicked");
+        };
+        if let Err(error) = result
+            && let Some(range) = error.diagnostic().range
+        {
+            assert!(
+                range.start <= range.end && range.end as usize <= source.len(),
+                "{source:?}: {range:?}"
+            );
+        }
+    }
+}
+
+#[test]
 fn inline_wrapper_applications_substitute_each_authored_reference_once() {
     let mut e = engine(
         "@theme inline{--color-base:red;--color-alias:var(--color-base)}@mixin --hover{&:hover{@contents}} @utility hover {&:hover{@contents}}@mixin --paint{color:var(--color-alias)} @utility paint {color:var(--color-alias)}",
