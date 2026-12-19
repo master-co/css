@@ -49,22 +49,33 @@ pub fn native_query_features(query: &str) -> Vec<ConditionFeature> {
         ("media".to_owned(), body.trim())
     } else if let Some(body) = query.strip_prefix("@container ") {
         let body = body.trim();
-        if body.starts_with('(') {
-            ("container:".to_owned(), body)
-        } else {
-            let Some((name, body)) = body.split_once(char::is_whitespace) else {
-                return features;
-            };
-            if !name.chars().all(mastercss_lexer::is_name_code_point) {
-                return features;
+        match body.split_once(char::is_whitespace) {
+            // `not` negates the query; it is never a container name.
+            Some((name, rest)) if !body.starts_with('(') && !is_not(name) => {
+                if !name.chars().all(mastercss_lexer::is_name_code_point) {
+                    return features;
+                }
+                (concat_text!("container:", name), rest.trim())
             }
-            (concat_text!("container:", name), body.trim())
+            Some(_) => ("container:".to_owned(), body),
+            None if body.starts_with('(') => ("container:".to_owned(), body),
+            None => return features,
         }
     } else {
         return features;
     };
+    // `not (range)` orders as the range it leaves, so `@media not (width >= 64rem)`,
+    // the preset's `@max-md`, sorts as `@media (width < 64rem)` does. Only a
+    // one-sided range has a range for its complement.
+    let (negated, body) = match body.split_once(char::is_whitespace) {
+        Some((keyword, rest)) if is_not(keyword) => (true, rest.trim()),
+        _ => (false, body),
+    };
+    if negated && body.contains(" and ") {
+        return features;
+    }
     // Numeric ordering is only justified for a conjunction of simple ranges.
-    // Negation, disjunction, functions and nested expressions use stable syntax.
+    // Disjunction, functions and nested expressions use stable syntax.
     for part in body.split(" and ") {
         let Some(body) = part
             .trim()
@@ -80,11 +91,31 @@ pub fn native_query_features(query: &str) -> Vec<ConditionFeature> {
             return Vec::new();
         }
     }
+    if negated {
+        let [feature] = features.as_mut_slice() else {
+            return Vec::new();
+        };
+        match (feature.lower.take(), feature.upper.take()) {
+            (Some(mut lower), None) => {
+                lower.inclusive = !lower.inclusive;
+                feature.upper = Some(lower);
+            }
+            (None, Some(mut upper)) => {
+                upper.inclusive = !upper.inclusive;
+                feature.lower = Some(upper);
+            }
+            _ => return Vec::new(),
+        }
+    }
     for feature in &mut features {
         feature.domain = domain.clone();
     }
     sort_features(&mut features);
     features
+}
+
+fn is_not(word: &str) -> bool {
+    word.eq_ignore_ascii_case("not")
 }
 
 /// Orders features by domain, feature and unit. A stable insertion sort: the lists

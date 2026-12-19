@@ -431,7 +431,9 @@ const CONDITIONS = [
   '@media(--dark)', '@media(--unknown)', '@media((--sm)|and|(--dark))', '@media(not|(--sm))', '@media(--sm)', '@media((width>=40rem)|and|(hover))',
   '@supports(display:grid)', '@supports(display:grid)', '@supports(--x:1)', '@container(width>=30rem)', '@container(card|width>=30rem)', '@container(card_width>=30rem)', '@media(--sm_and_--dark)', '@media(not_(--sm))',
   '@container(style(--x))', '@container(card|style(--density))', '@container(card_style(--density_mode))', '@container(--md)', '@container(card|--max-sm)', '@container(--unknown)', '@starting-style', '@layer(base)', '@layer(defaults)', '@layer(components)',
-  '@layer(utilities)', '@layer(other)', '@print', '@media(height<=600px)', '@media(width<64rem)', '@media(width>=40em)', '@media()', '@'
+  '@layer(utilities)', '@layer(other)', '@print', '@media(height<=600px)', '@media(width<64rem)', '@media(width>=40em)', '@media()', '@',
+  '@max-md', '@max-xl', '@container(--max-xl)', '@container(--max-3xl)', '@media(not|(width>=40rem))', '@media(not_(min-width:40rem))',
+  '@media(not_(40rem<=width<64rem))', '@container(not_(width>=30rem))', '@container(card|not_(width<30rem))'
 ]
 
 /** Selector states and conditions, alone and combined, on a few bases each. */

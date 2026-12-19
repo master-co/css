@@ -249,6 +249,13 @@ function addRangeFeatures(features: ConditionFeature[], body: string) {
 const sortFeatures = (features: ConditionFeature[]) => features.sort((left, right) =>
   naturalCompare(left.domain, right.domain) || naturalCompare(left.feature, right.feature) || naturalCompare(left.unit, right.unit))
 
+/** Rust `split_once(char::is_whitespace)`: the text before the first whitespace and after it. */
+function splitWord(value: string): [word: string, rest: string] | undefined {
+  let space = 0
+  while (space < value.length && !isWhitespace(value.charCodeAt(space))) space++
+  return space === value.length ? undefined : [value.slice(0, space), value.slice(space + 1)]
+}
+
 /** Numeric ranges of a conjunction of simple range features with identical units; empty otherwise. */
 export function nativeQueryFeatures(query: string): ConditionFeature[] {
   let domain: string
@@ -258,19 +265,26 @@ export function nativeQueryFeatures(query: string): ConditionFeature[] {
     body = trim(query.slice(7))
   } else if (query.startsWith('@container ')) {
     body = trim(query.slice(11))
-    if (body[0] === '(') {
+    const split = splitWord(body)
+    // `not` negates the query; it is never a container name.
+    if (body[0] === '(' || (split && isAsciiCase(split[0], 'not'))) {
       domain = 'container:'
     } else {
-      let space = 0
-      while (space < body.length && !isWhitespace(body.charCodeAt(space))) space++
-      if (space === body.length) return []
-      const name = body.slice(0, space)
+      if (!split) return []
+      const name = split[0]
       for (let index = 0; index < name.length; index++) if (!isNameCodePoint(name.charCodeAt(index))) return []
       domain = `container:${name}`
-      body = trim(body.slice(space + 1))
+      body = trim(split[1])
     }
   } else {
     return []
+  }
+  // `not (range)` orders as the range it leaves (condition.rs); only a one-sided range has one.
+  const split = splitWord(body)
+  const negated = split !== undefined && isAsciiCase(split[0], 'not')
+  if (negated) {
+    body = trim(split[1])
+    if (body.includes(' and ')) return []
   }
   const features: ConditionFeature[] = []
   for (const part of body.split(' and ')) {
@@ -278,6 +292,14 @@ export function nativeQueryFeatures(query: string): ConditionFeature[] {
     if (trimmed[0] !== '(' || !trimmed.endsWith(')')) return []
     const inner = trimmed.slice(1, -1)
     if (/[()'"]/.test(inner) || !addRangeFeatures(features, trim(inner))) return []
+  }
+  if (negated) {
+    if (features.length !== 1) return []
+    const [feature] = features
+    const { lower, upper } = feature
+    if ((lower === null) === (upper === null)) return []
+    feature.lower = upper && { value: upper.value, inclusive: !upper.inclusive }
+    feature.upper = lower && { value: lower.value, inclusive: !lower.inclusive }
   }
   for (const feature of features) feature.domain = domain
   return sortFeatures(features)
