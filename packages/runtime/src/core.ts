@@ -23,6 +23,7 @@ import {
 } from './debuggers'
 import HydratedGeneratedRule from './generated-rule'
 import RuntimeLayer from './layer'
+import { THEME_TOKENS_LAYER } from './theme-layer'
 import registerGlobal from './register-global'
 import RuntimeHost, { LAYER_ORDER, getGeneratedRuleNodeTexts, isLayerBlockRule } from './host'
 import { applyDeferredMutationDelta, applyRuntimeMutationDelta } from './mutation'
@@ -468,7 +469,7 @@ export class MasterCSSRuntime extends RuntimeHost implements Disposable {
       if (!expectedRules) return false
       const checkedLayers = new Set<string>()
       for (const layer of expectedRules) {
-        if (!isLayerBlockRule(layer) || layer.name === 'theme' || checkedLayers.has(layer.name)
+        if (!isLayerBlockRule(layer) || layer.name === THEME_TOKENS_LAYER || checkedLayers.has(layer.name)
           || !snapshot.rules.some(rule => rule.layer === layer.name)) continue
         checkedLayers.add(layer.name)
         const nodeCount = snapshot.rules

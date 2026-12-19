@@ -476,21 +476,21 @@
             "bg-red-60",
             "m-md"
           ],
-          "expectedCss": "@layer theme{:root,:host{--color-red-60:oklch(60.94% .2501 29.2)}:root,:host{--spacing-md:1rem}}@layer utilities{.bg-red-60{background-color:var(--color-red-60)}.fg-red-60{color:var(--color-red-60)}.m-md{margin:var(--spacing-md)}}"
+          "expectedCss": "@layer theme.tokens{:root,:host{--color-red-60:oklch(60.94% .2501 29.2)}:root,:host{--spacing-md:1rem}}@layer utilities{.bg-red-60{background-color:var(--color-red-60)}.fg-red-60{color:var(--color-red-60)}.m-md{margin:var(--spacing-md)}}"
         },
         {
           "op": "delete",
           "classes": [
             "fg-red-60"
           ],
-          "expectedCss": "@layer theme{:root,:host{--color-red-60:oklch(60.94% .2501 29.2)}:root,:host{--spacing-md:1rem}}@layer utilities{.bg-red-60{background-color:var(--color-red-60)}.m-md{margin:var(--spacing-md)}}"
+          "expectedCss": "@layer theme.tokens{:root,:host{--color-red-60:oklch(60.94% .2501 29.2)}:root,:host{--spacing-md:1rem}}@layer utilities{.bg-red-60{background-color:var(--color-red-60)}.m-md{margin:var(--spacing-md)}}"
         },
         {
           "op": "delete",
           "classes": [
             "bg-red-60"
           ],
-          "expectedCss": "@layer theme{:root,:host{--spacing-md:1rem}}@layer utilities{.m-md{margin:var(--spacing-md)}}"
+          "expectedCss": "@layer theme.tokens{:root,:host{--spacing-md:1rem}}@layer utilities{.m-md{margin:var(--spacing-md)}}"
         },
         {
           "op": "delete",
@@ -710,7 +710,7 @@
           "classes": [
             "bg-surface-raised"
           ],
-          "expectedCss": "@layer theme{:root,:host{--color-white:oklch(100% 0 none);--color-brand:var(--color-white);--color-gray-90:oklch(23.5% 0 none)}.light{--color-surface-raised:var(--color-brand)}.dark{--color-surface-raised:var(--color-gray-90)}}@layer utilities{.bg-surface-raised{background-color:var(--color-surface-raised)}}"
+          "expectedCss": "@layer theme.tokens{:root,:host{--color-white:oklch(100% 0 none);--color-brand:var(--color-white);--color-gray-90:oklch(23.5% 0 none)}.light{--color-surface-raised:var(--color-brand)}.dark{--color-surface-raised:var(--color-gray-90)}}@layer utilities{.bg-surface-raised{background-color:var(--color-surface-raised)}}"
         },
         {
           "op": "delete",
@@ -756,7 +756,7 @@
             "fg-blue-60@dark",
             "bg-white@light"
           ],
-          "expectedCss": "@layer theme{:root,:host{--color-blue-60:oklch(51.83% .2687 266.1)}:root,:host{--color-white:oklch(100% 0 none)}}@layer utilities{@media (prefers-color-scheme: dark){.fg-blue-60\\@dark{color:var(--color-blue-60)}}@media (prefers-color-scheme: light){.bg-white\\@light{background-color:var(--color-white)}}}"
+          "expectedCss": "@layer theme.tokens{:root,:host{--color-blue-60:oklch(51.83% .2687 266.1)}:root,:host{--color-white:oklch(100% 0 none)}}@layer utilities{@media (prefers-color-scheme: dark){.fg-blue-60\\@dark{color:var(--color-blue-60)}}@media (prefers-color-scheme: light){.bg-white\\@light{background-color:var(--color-white)}}}"
         }
       ]
     },
@@ -771,7 +771,7 @@
             "(background-color:oklch(60%|.2|240/.5))",
             "-m-md"
           ],
-          "expectedCss": "@layer theme{:root,:host{--spacing-md:1rem}}@layer utilities{.-m-md{margin:calc(var(--spacing-md) * -1)}.\\(background-color\\:oklch\\(60\\%\\|\\.2\\|240\\/\\.5\\)\\){background-color:oklch(60% .2 240/.5)}.\\(width\\:calc\\(100\\%-2rem\\)\\){width:calc(100% - 2rem)}}"
+          "expectedCss": "@layer theme.tokens{:root,:host{--spacing-md:1rem}}@layer utilities{.-m-md{margin:calc(var(--spacing-md) * -1)}.\\(background-color\\:oklch\\(60\\%\\|\\.2\\|240\\/\\.5\\)\\){background-color:oklch(60% .2 240/.5)}.\\(width\\:calc\\(100\\%-2rem\\)\\){width:calc(100% - 2rem)}}"
         }
       ]
     },
@@ -801,7 +801,7 @@
             "-m-3xs",
             "-ml-3xs"
           ],
-          "expectedCss": "@layer theme{:root,:host{--spacing-3xs:.25rem}}@layer utilities{.-m-3xs{margin:calc(var(--spacing-3xs) * -1)}.-ml-3xs{margin-left:calc(var(--spacing-3xs) * -1)}}"
+          "expectedCss": "@layer theme.tokens{:root,:host{--spacing-3xs:.25rem}}@layer utilities{.-m-3xs{margin:calc(var(--spacing-3xs) * -1)}.-ml-3xs{margin-left:calc(var(--spacing-3xs) * -1)}}"
         }
       ]
     },
@@ -1019,7 +1019,7 @@
             "r-md",
             "rtl-lg"
           ],
-          "expectedCss": "@layer theme{:root,:host{--color-blue-60:oklch(51.83% .2687 266.1);--color-red-60:oklch(60.94% .2501 29.2)}:root,:host{--radius-md:.375rem;--radius-lg:.5rem}}@layer utilities{.r-md{border-radius:var(--radius-md)}.rtl-lg{border-top-left-radius:var(--radius-lg)}.\\(border-top\\:1px\\|solid\\|var\\(--color-blue-60\\)\\){border-top:1px solid var(--color-blue-60)}.\\(border\\:2px\\|solid\\|var\\(--color-red-60\\)\\){border:2px solid var(--color-red-60)}}"
+          "expectedCss": "@layer theme.tokens{:root,:host{--color-blue-60:oklch(51.83% .2687 266.1);--color-red-60:oklch(60.94% .2501 29.2)}:root,:host{--radius-md:.375rem;--radius-lg:.5rem}}@layer utilities{.r-md{border-radius:var(--radius-md)}.rtl-lg{border-top-left-radius:var(--radius-lg)}.\\(border-top\\:1px\\|solid\\|var\\(--color-blue-60\\)\\){border-top:1px solid var(--color-blue-60)}.\\(border\\:2px\\|solid\\|var\\(--color-red-60\\)\\){border:2px solid var(--color-red-60)}}"
         }
       ]
     },
@@ -1033,7 +1033,7 @@
             "(display:block):nth-child(2n+1)",
             "bg-red-60:hover@sm"
           ],
-          "expectedCss": "@layer theme{:root,:host{--color-red-60:oklch(60.94% .2501 29.2)}}@layer utilities{.\\(display\\:block\\)\\:nth-child\\(2n\\+1\\):nth-child(2n+1){display:block}@media (width >= 52.125rem){.bg-red-60\\:hover\\@sm:hover{background-color:var(--color-red-60)}}}"
+          "expectedCss": "@layer theme.tokens{:root,:host{--color-red-60:oklch(60.94% .2501 29.2)}}@layer utilities{.\\(display\\:block\\)\\:nth-child\\(2n\\+1\\):nth-child(2n+1){display:block}@media (width >= 52.125rem){.bg-red-60\\:hover\\@sm:hover{background-color:var(--color-red-60)}}}"
         }
       ]
     },
@@ -1306,7 +1306,7 @@
           "classes": [
             "(background:var(--stripe))"
           ],
-          "expectedCss": "@layer theme{:root,:host{--stripe:0 / 7.5px 7.5px linear-gradient(red,blue) transparent}}@layer utilities{.\\(background\\:var\\(--stripe\\)\\){background:var(--stripe)}}"
+          "expectedCss": "@layer theme.tokens{:root,:host{--stripe:0 / 7.5px 7.5px linear-gradient(red,blue) transparent}}@layer utilities{.\\(background\\:var\\(--stripe\\)\\){background:var(--stripe)}}"
         }
       ]
     },
@@ -1353,14 +1353,14 @@
           "classes": [
             "(background:var(--stripe))"
           ],
-          "expectedCss": "@layer theme{:root,:host{--stripe:linear-gradient(red,blue)}}@layer utilities{.\\(background\\:var\\(--stripe\\)\\){background:var(--stripe)}}"
+          "expectedCss": "@layer theme.tokens{:root,:host{--stripe:linear-gradient(red,blue)}}@layer utilities{.\\(background\\:var\\(--stripe\\)\\){background:var(--stripe)}}"
         },
         {
           "op": "ensure",
           "classes": [
             "(background:var(--stripe))"
           ],
-          "expectedCss": "@layer theme{:root,:host{--stripe:linear-gradient(red,blue)}}@layer utilities{.\\(background\\:var\\(--stripe\\)\\){background:var(--stripe)}}"
+          "expectedCss": "@layer theme.tokens{:root,:host{--stripe:linear-gradient(red,blue)}}@layer utilities{.\\(background\\:var\\(--stripe\\)\\){background:var(--stripe)}}"
         }
       ]
     },

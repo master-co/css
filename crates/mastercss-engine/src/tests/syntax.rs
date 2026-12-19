@@ -318,7 +318,7 @@ fn lets_native_key_aliases_handle_variables_outside_managed_namespaces() {
         .unwrap();
     assert_eq!(
         engine.css_text(),
-        "@layer theme{:root,:host{--stripe:0 / 7.5px 7.5px linear-gradient(red,blue) transparent}}@layer utilities{.\\(background\\:var\\(--stripe\\)\\){background:var(--stripe)}}"
+        "@layer theme.tokens{:root,:host{--stripe:0 / 7.5px 7.5px linear-gradient(red,blue) transparent}}@layer utilities{.\\(background\\:var\\(--stripe\\)\\){background:var(--stripe)}}"
     );
 }
 
@@ -342,7 +342,7 @@ fn repeated_native_declarations_share_one_rule() {
     );
     assert_eq!(
         engine.css_text(),
-        "@layer theme{:root,:host{--stripe:linear-gradient(red,blue)}}@layer utilities{.\\(background\\:var\\(--stripe\\)\\){background:var(--stripe)}}"
+        "@layer theme.tokens{:root,:host{--stripe:linear-gradient(red,blue)}}@layer utilities{.\\(background\\:var\\(--stripe\\)\\){background:var(--stripe)}}"
     );
 }
 

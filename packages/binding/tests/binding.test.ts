@@ -69,7 +69,7 @@ describe('binding loader', () => {
     try {
       nativeDeclarationSession.ensureClassRules(["(background:var(--stripe))"])
       expect(nativeDeclarationSession.snapshot().text).toBe(
-        '@layer theme{:root,:host{--stripe:linear-gradient(red,blue)}}'
+        '@layer theme.tokens{:root,:host{--stripe:linear-gradient(red,blue)}}'
         + "@layer utilities{.\\(background\\:var\\(--stripe\\)\\){background:var(--stripe)}}"
       )
     } finally {

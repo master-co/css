@@ -13,7 +13,7 @@ import { MASTER_CSS_RUNTIME_STYLE_ID } from '@master/css-schema/runtime-style'
 import HydratedGeneratedRule from './generated-rule'
 import KeyframeHost from './keyframe-host'
 import RuntimeLayer, { getRuleNodeCount, type RuntimeLayerRule, type RuntimeResourceRule } from './layer'
-import RuntimeThemeLayer from './theme-layer'
+import RuntimeThemeLayer, { THEME_TOKENS_LAYER } from './theme-layer'
 import RuntimeUtilityLayer from './utility-layer'
 import { isDocumentRoot } from './hydration'
 
@@ -280,7 +280,7 @@ export default class RuntimeHost {
     this.themeLayer.native = null
     this.themeLayer.resourceText = text
     if (sheet && text) {
-      const index = sheet.insertRule(`@layer theme{${text}}`, this.getLayerInsertIndex('theme'))
+      const index = sheet.insertRule(this.themeLayer.text, this.getLayerInsertIndex('theme'))
       this.themeLayer.native = sheet.cssRules.item(index) as CSSLayerBlockRule
     }
   }
@@ -443,7 +443,7 @@ export default class RuntimeHost {
     for (const rule of sheet.cssRules) {
       if (isLayerBlockRule(rule)) nativeLayers.set(rule.name, rule)
     }
-    this.themeLayer.native = nativeLayers.get('theme') || null
+    this.themeLayer.native = nativeLayers.get(THEME_TOKENS_LAYER) || null
     this.themeLayer.resourceText = snapshot.resources.themeText || ''
 
     const layerNativeIndexes = new Map<string, number>()

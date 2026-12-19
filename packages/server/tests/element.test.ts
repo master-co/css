@@ -10,7 +10,7 @@ it('render elements', () => {
     "<div class=\"(text-align:center)\"></div>",
     '<div class="bg-white"></div>'
   ].join(''), { manifest: defaultManifest }).html).toEqual([
-    "<style id=\"master-css\">@layer theme{:root,:host{--color-white:oklch(100% 0 none)}}@layer utilities{.bg-white{background-color:var(--color-white)}.\\(text-align\\:center\\){text-align:center}}</style>",
+    "<style id=\"master-css\">@layer theme.tokens{:root,:host{--color-white:oklch(100% 0 none)}}@layer utilities{.bg-white{background-color:var(--color-white)}.\\(text-align\\:center\\){text-align:center}}</style>",
     "<div class=\"(text-align:center)\"></div>",
     '<div class="bg-white"></div>'
   ].join(''))

@@ -104,7 +104,7 @@ it('loads the packaged Wasm artifact in Node without fetch support for file URLs
 }))
   nativeDeclarationSession.ensureClassRules(["(background:var(--stripe))"])
   expect(nativeDeclarationSession.snapshot().text).toBe(
-    '@layer theme{:root,:host{--stripe:linear-gradient(red,blue)}}'
+    '@layer theme.tokens{:root,:host{--stripe:linear-gradient(red,blue)}}'
     + "@layer utilities{.\\(background\\:var\\(--stripe\\)\\){background:var(--stripe)}}"
   )
   nativeDeclarationSession.dispose()

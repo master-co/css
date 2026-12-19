@@ -361,7 +361,7 @@ mod tests {
         assert_eq!(cached_snapshot, fresh_snapshot);
         assert_eq!(
             cached_snapshot.snapshot.text,
-            "@layer theme{:root,:host{--stripe:linear-gradient(red,blue)}}@layer utilities{.\\(background\\:var\\(--stripe\\)\\)\\:hover:hover{background:var(--stripe)}}"
+            "@layer theme.tokens{:root,:host{--stripe:linear-gradient(red,blue)}}@layer utilities{.\\(background\\:var\\(--stripe\\)\\)\\:hover:hover{background:var(--stripe)}}"
         );
     }
 

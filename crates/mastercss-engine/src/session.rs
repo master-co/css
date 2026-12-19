@@ -1043,7 +1043,9 @@ impl EngineSession {
     pub fn css_text(&self) -> String {
         let mut output = String::new();
         if let Some(theme) = self.theme_rule_text() {
-            output.push_str("@layer theme{");
+            // Tokens are defaults: the `theme.tokens` sublayer ranks them below
+            // every declaration written in `theme` itself, wherever that comes.
+            output.push_str("@layer theme.tokens{");
             output.push_str(&theme);
             output.push('}');
         }

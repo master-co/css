@@ -681,7 +681,7 @@ test('progressive hydration rejects reordered theme variable buckets', async ({ 
   })
   await init(
     page,
-    '@layer theme{.dark{--color-primary:#ffffff}.light{--color-primary:#000000}}@layer utilities{.fg-primary{color:var(--color-primary)}}',
+    '@layer theme.tokens{.dark{--color-primary:#ffffff}.light{--color-primary:#000000}}@layer utilities{.fg-primary{color:var(--color-primary)}}',
     {
       variables: [
         { namespace: 'color', key: 'primary', values: [{ path: [".light"], value: '#000000' }] },
@@ -728,7 +728,7 @@ test('removes shared alias variable dependencies when classes disappear', async 
     counts: Object.fromEntries(globalThis.__MASTER_CSS_RUNTIME_TEST__.themeLayer.tokenCounts)
   }))
   expect(initial).toEqual({
-    text: '@layer theme{:root,:host{--surface:#ffffff;--brand:var(--surface)}}',
+    text: '@layer theme.tokens{:root,:host{--surface:#ffffff;--brand:var(--surface)}}',
     counts: {
       brand: 2,
       surface: 2
@@ -745,7 +745,7 @@ test('removes shared alias variable dependencies when classes disappear', async 
     retainedClassNames: [...globalThis.__MASTER_CSS_RUNTIME_TEST__.retainedClassNames]
   }))
   expect(afterOneRemoval).toEqual({
-    text: '@layer theme{:root,:host{--surface:#ffffff;--brand:var(--surface)}}',
+    text: '@layer theme.tokens{:root,:host{--surface:#ffffff;--brand:var(--surface)}}',
     counts: {
       brand: 2,
       surface: 2
@@ -764,7 +764,7 @@ test('removes shared alias variable dependencies when classes disappear', async 
     nativeAttached: !!globalThis.__MASTER_CSS_RUNTIME_TEST__.themeLayer.native?.parentStyleSheet
   }))
   expect(afterAllRemoved).toEqual({
-    text: '@layer theme{:root,:host{--surface:#ffffff;--brand:var(--surface)}}',
+    text: '@layer theme.tokens{:root,:host{--surface:#ffffff;--brand:var(--surface)}}',
     counts: {
       brand: 2,
       surface: 2
@@ -810,7 +810,7 @@ test('retains scoped variables with runtime theme counts', async ({ page }) => {
   })
 
   expect(result).toEqual({
-    text: '@layer theme{:root,:host{--color-brand:#123456}}@layer utilities{.fg-brand{color:var(--color-brand)}}',
+    text: '@layer theme.tokens{:root,:host{--color-brand:#123456}}@layer utilities{.fg-brand{color:var(--color-brand)}}',
     counts: { 'color-brand': 1 }
   })
 })

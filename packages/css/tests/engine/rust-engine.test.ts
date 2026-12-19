@@ -89,7 +89,7 @@ const scopedThemeManifest = { theme: [{ type: 'rule' as const, prelude: ':root,:
 
 } as unknown as MasterCSSManifest
 const scopedThemeCSS = [
-  '@layer theme{',
+  '@layer theme.tokens{',
   ':root,:host{--color-white:oklch(100% 0 none);--color-gray-90:oklch(23.5% 0 none)}',
   '.light{--color-surface-raised:var(--color-white)}',
   '.dark{--color-surface-raised:var(--color-gray-90)}',

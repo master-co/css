@@ -28,7 +28,7 @@ test.each([
   const layered = await transformStylesheet(join(root, 'layered.css'), source, options)
   expect(layered.code).toMatch(opening)
   expect(layered.code).toContain('.x{color:var(--color-project);outline:2px solid var(--color-project)}.x:hover{color:#00f}')
-  expect(layered.code).toContain('@layer theme{:root,:host{--color-project:red}}')
+  expect(layered.code).toContain('@layer theme.tokens{:root,:host{--color-project:red}}')
   expect(layered.compilation?.nativeClassNames).toEqual(flat.compilation?.nativeClassNames)
   expect(layered.compilation?.nativeClassNames).toEqual(['x', 'y'])
   // Pruned native keyframes are emitted on demand inside the layers that declared them.

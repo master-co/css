@@ -168,7 +168,7 @@ fn tracks_variable_resources_across_aliases_and_deletion() {
         .unwrap();
     assert_eq!(
         engine.css_text(),
-        "@layer theme{:root,:host{--color-red-60:#d00;--spacing-md:1rem}}@layer utilities{.bg-red-60{background-color:var(--color-red-60)}.fg-red-60{color:var(--color-red-60)}.m-md{margin:var(--spacing-md)}}"
+        "@layer theme.tokens{:root,:host{--color-red-60:#d00;--spacing-md:1rem}}@layer utilities{.bg-red-60{background-color:var(--color-red-60)}.fg-red-60{color:var(--color-red-60)}.m-md{margin:var(--spacing-md)}}"
     );
     engine.delete_class_rules(["fg-red-60"]).unwrap();
     assert!(engine.css_text().contains("--color-red-60:#d00"));
@@ -184,7 +184,7 @@ fn preserves_custom_property_names_inside_generated_math() {
     engine.ensure_class_rules(["-m-3xs"]).unwrap();
     assert_eq!(
         engine.css_text(),
-        "@layer theme{:root,:host{--spacing-3xs:.25rem}}@layer utilities{.-m-3xs{margin:calc(var(--spacing-3xs) * -1)}}"
+        "@layer theme.tokens{:root,:host{--spacing-3xs:.25rem}}@layer utilities{.-m-3xs{margin:calc(var(--spacing-3xs) * -1)}}"
     );
 }
 

@@ -183,7 +183,7 @@ const expectLayers = (
     keyframe?: string
   }
 ) => {
-  if (layers.theme) expect(cssText).toContain(`@layer theme{${layers.theme ?? ''}}`)
+  if (layers.theme) expect(cssText).toContain(`@layer theme.tokens{${layers.theme ?? ''}}`)
   if (layers.components) expect(cssText).toContain(`@layer components{${layers.components ?? ''}}`)
   if (layers.utilities) expect(cssText).toContain(`@layer utilities{${layers.utilities ?? ''}}`)
   if (layers.keyframe) expect(cssText).toContain(`${layers.keyframe ?? ''}`)

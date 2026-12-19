@@ -492,7 +492,8 @@ class Session implements EngineSession {
 
   snapshot(): Snapshot {
     this.assertActive()
-    let text = this.themeText === undefined ? '' : `@layer theme{${this.themeText}}`
+    // Tokens sit in the `theme.tokens` sublayer, as in session.rs.
+    let text = this.themeText === undefined ? '' : `@layer theme.tokens{${this.themeText}}`
     for (const [index, rules] of this.layers.entries()) {
       if (rules.length) text += `@layer ${UTILITY_LAYERS[index]}{${rules.map((rule) => rule.ir.text).join('')}}`
     }

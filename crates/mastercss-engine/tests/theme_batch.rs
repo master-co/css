@@ -64,6 +64,9 @@ fn assert_replay(
         .map(|(layer, rules)| {
             let content = rules.into_iter().map(|(_, text)| text).collect::<String>();
             let name = serde_json::to_value(layer).unwrap();
+            if layer == RuleTarget::Theme {
+                return format!("@layer theme.tokens{{{content}}}");
+            }
             format!("@layer {}{{{content}}}", name.as_str().unwrap())
         })
         .collect::<String>();

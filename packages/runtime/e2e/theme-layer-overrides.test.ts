@@ -1,0 +1,49 @@
+import { expect, test } from '@playwright/test'
+import { compileManifestSync } from '@master/css-compiler/node'
+import { renderClassNamesSync } from '@master/css/node'
+import { createServerRenderer } from '@master/css-server'
+import { getRuntimeLoaderURL } from './init'
+
+// A package overrides its own tokens natively in the theme layer, before or after the
+// generated token rule: tokens are defaults, so these overrides win wherever they come.
+const compiled = compileManifestSync(`
+@mixin --fg(--color){color:var(--color)} @utility fg(--color) {color:var(--color)}@utility fg-(--color) {color:var(--color)}
+@layer theme, base, defaults, components, utilities;
+@theme { --color-ink: red; --color-accent: red; }
+@layer theme {
+  @media (prefers-contrast: more) { :root, :host { --color-ink: blue; } }
+  [data-tone=calm] { --color-accent: green; }
+}
+`, { baseManifest: { version: 6, languageVersion: 18 } })
+const manifest = compiled.manifest.manifest()
+const html = `<!doctype html><html><head><style id="native">${compiled.css}</style></head><body>
+  <p id="ink" class="fg-ink">Ink</p>
+  <p id="accent" class="fg-accent">Accent</p>
+</body></html>`
+
+for (const mode of ['static', 'ssr', 'runtime', 'progressive'] as const) {
+  test(`${mode}: native theme-layer declarations override the tokens they redeclare`, async ({ page }) => {
+    const generated = renderClassNamesSync(['fg-ink', 'fg-accent'], { manifest })
+    expect(generated.cssText).toContain('--color-ink:red')
+    if (mode === 'static') {
+      await page.setContent(html.replace('</head>', `<style>${generated.cssText}</style></head>`))
+    } else if (mode === 'runtime') {
+      await page.setContent(html)
+    } else {
+      using renderer = createServerRenderer({ manifest })
+      await page.setContent(renderer.renderHTML(html, { hydrationManifest: 'inject' }).html)
+    }
+    if (mode === 'runtime' || mode === 'progressive') {
+      await page.evaluate(async ({ loader, manifest }) => {
+        const { startCSSRuntime } = await import(loader)
+        await startCSSRuntime({ manifest })
+      }, { loader: await getRuntimeLoaderURL(), manifest })
+    }
+    await expect(page.locator('#ink')).toHaveCSS('color', 'rgb(255, 0, 0)')
+    await expect(page.locator('#accent')).toHaveCSS('color', 'rgb(255, 0, 0)')
+    await page.emulateMedia({ contrast: 'more' })
+    await expect(page.locator('#ink')).toHaveCSS('color', 'rgb(0, 0, 255)')
+    await page.locator('html').evaluate(element => element.setAttribute('data-tone', 'calm'))
+    await expect(page.locator('#accent')).toHaveCSS('color', 'rgb(0, 128, 0)')
+  })
+}

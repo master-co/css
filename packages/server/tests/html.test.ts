@@ -27,7 +27,7 @@ it('injects generated CSS into documents with or without a head', () => {
     '</html>'
   ].join('')).html).toEqual([
     '<html class="bg-white">',
-    "<head><style id=\"master-css\">@layer theme{:root,:host{--color-white:oklch(100% 0 none)}}@layer utilities{.bg-white{background-color:var(--color-white)}.\\(text-align\\:center\\){text-align:center}}</style></head>",
+    "<head><style id=\"master-css\">@layer theme.tokens{:root,:host{--color-white:oklch(100% 0 none)}}@layer utilities{.bg-white{background-color:var(--color-white)}.\\(text-align\\:center\\){text-align:center}}</style></head>",
     "<body><div class=\"(text-align:center)\"></div></body>",
     '</html>'
   ].join(''))
@@ -42,7 +42,7 @@ it('updates an existing master style without duplicating it', () => {
 
   expect(result.html).toEqual([
     '<html class="bg-white">',
-    '<head><style id="master-css">@layer theme{:root,:host{--color-white:oklch(100% 0 none)}}@layer utilities{.bg-white{background-color:var(--color-white)}}</style></head>',
+    '<head><style id="master-css">@layer theme.tokens{:root,:host{--color-white:oklch(100% 0 none)}}@layer utilities{.bg-white{background-color:var(--color-white)}}</style></head>',
     '</html>'
   ].join(''))
   expect(result.html.match(/id="master-css"/g)).toHaveLength(1)
