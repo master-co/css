@@ -246,23 +246,23 @@
     "guide/directives/contract.mdx": {
       "tw": {
         "sourceHash": "3ab48fe38b23fe218d6f22c372b21f394ce693f7736e7e93423b372087652796",
-        "translationHash": "b75ab7c8ef52a40d110294a6d43a3cf48db8196603547462a42aac1759beebeb"
+        "translationHash": "99add335dd3b7e03bb2358c007867595bdc380a063e255d3df58296b0b156607"
       },
       "ja": {
         "sourceHash": "3ab48fe38b23fe218d6f22c372b21f394ce693f7736e7e93423b372087652796",
-        "translationHash": "f60ed48cc6a689b55cb7b602dc7e21dcf881c6bacbc11d05dbd9c07ba3d0d8fd"
+        "translationHash": "40a27fa1deb10d325ef4f40292a249036b2a5c5b4dfbbbc98cdadfdfdc5fd735"
       },
       "ko": {
         "sourceHash": "3ab48fe38b23fe218d6f22c372b21f394ce693f7736e7e93423b372087652796",
-        "translationHash": "adeb70f7d6e58ea6f64701ae15648deecffbab216bea3dcab15481cec75af266"
+        "translationHash": "fba3da98f8ac1e7a1e43852723de06963d94392d65664a92d6133641a2375c56"
       },
       "cn": {
         "sourceHash": "3ab48fe38b23fe218d6f22c372b21f394ce693f7736e7e93423b372087652796",
-        "translationHash": "34c7d11ff2bc8e6d9450ffe54b87b24e2845417c5482ee292bc4f4352935c960"
+        "translationHash": "8921fece4007fecdd3ca43c26be2a49c544997a2cb632b5a76bbe0ad6c3098de"
       },
       "th": {
         "sourceHash": "3ab48fe38b23fe218d6f22c372b21f394ce693f7736e7e93423b372087652796",
-        "translationHash": "d7054eba7cedc0c763d70ecbff051d63f3da023f7f4639de504af1d8e6da5abc"
+        "translationHash": "ccd0c3374b3f516881973a39adb28addc5bb35029c8b69b0524272e6d39b5946"
       }
     },
     "guide/global-styles/content.mdx": {

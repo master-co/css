@@ -181,7 +181,7 @@ token 會輸出於 `@layer theme` 中的 `:root, :host`。編譯器保留宣告�
 }
 ```
 
-原生覆寫保留原本的作用範圍、串接層與樣式表交付方式。同一元素上，不在串接層中的一般覆寫優先於 theme 層的一般宣告。`defaults` 這類較後的串接層，也能讓覆寫優先，同時仍讓 `components` 與 `utilities` 層取得更高優先順序。產生的 token 位於 `theme.tokens` 子層，因此直接寫在 `theme` 層的宣告，例如套件以查詢或選擇器所做的覆寫，不論在樣式表中位於 token 之前或之後，都優先於 token。也因此，`@theme` 宣告不會取代原生 CSS 在 `theme` 層宣告的值；這類值請以原生 CSS 覆寫。需要覆寫的地方都要匯入原生樣式表；`@reference` 只提供定義，不交付這些規則。
+原生覆寫保留原本的作用範圍、串接層與樣式表交付方式。同一元素上，不在串接層中的一般覆寫優先於 theme 層的一般宣告。`defaults` 這類較後的串接層，也能讓覆寫優先，同時仍讓 `components` 與 `utilities` 層取得更高優先順序。生成的 token 位於 `theme.tokens` 子層，因此直接寫在 `theme` 層的宣告，例如套件以查詢或選擇器所做的覆寫，不論在樣式表中位於 token 之前或之後，都同樣優先於 token。也因此，`@theme` 宣告不會取代原生 CSS 在 `theme` 層宣告的值；這類值請以原生 CSS 覆寫。需要覆寫的地方都要匯入原生樣式表；`@reference` 只提供定義，不交付這些規則。
 
 預設集使用原生 `light-dark()` 提供自適應色彩與陰影。兩個變數分支都保留為相依關係。其原生基礎 CSS 在根元素設定 `color-scheme: light dark`，並提供適用元素與 shadow host 的明暗 `data-theme` 選擇器。請見[色彩](/guide/colors#native-color-scheme-and-manual-themes)。
 
