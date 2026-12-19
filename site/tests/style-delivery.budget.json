@@ -1,573 +1,573 @@
 {
   "version": 1,
-  "reference": "style-delivery-qa-2026-11-03.md; homepage ceilings tightened by home-refactor-qa-2026-11-03.md; table-wrapper deltas measured in Master site/tests/document-table-qa-2026-11-03.md; homepage version visibility reviewed in header-version-qa-2026-11-04.md; canonical multilingual split-bundle measurements in local-i18n-style-qa-2026-11-05.md; public0.2.1 tree icon media exclusion measured in tree-icon-height-qa-2026-11-05.md; homepage segmented-control selectors in segmented-control-order-qa-2026-11-05.md; @master/internal-site 0.2.3 adds 392–398 gzip bytes, 350–357 Brotli bytes, and 150 inline CSS bytes on document routes without new stylesheet requests; shadcn/ui migration guide routes in migration-shadcn-ui-qa-2026-11-08.md; canonical Master UI ownership and final surface import graph reviewed in ownership-migration-qa-2026-11-12.md (only exceeded compression ceilings updated to measured bytes); full canonical UI material and singleton module entries reviewed in ownership-migration-qa-2026-11-12.md (only exceeded file/gzip/Brotli ceilings set to exact audited values; depth, inline and family guards retained); explicit document grouping, contained output, identifier-table geometry and copy overlay contour reviewed in document-composition-qa-2026-11-12.md (exact exceeded gzip/Brotli fields only); Master UI 0.0.5 texture and internal site 0.2.12: documentation stages draw with the shared texture stylesheet, raising routes with stages by up to 237 gzip and 237 Brotli bytes and others by 4 bytes for the texture ink token (exact measured ceilings, 2026-11-12); shared site 0.2.16 on Master CSS 2.1.7: Master UI stylesheets load as modules and are delivered once instead of once per importing stylesheet, the declared global style entry emits the project theme variables and keyframes of every local stylesheet once, and the document head declares the layer order inline (52 inline bytes), lowering the 81 budgeted routes from 3429792 to 2736170 gzip bytes in total; /examples/responsive-button alone grows, by 473 gzip and 383 Brotli bytes, because the shared entry now carries globals its bare page does not use (exact measured ceilings, 2026-11-17); Master UI 0.0.11 (from 0.0.5) and shared site 0.2.18: components are in the components.ui sublayer, the shared site's and this site's rules in components.site, and the document head declares that order (39 inline bytes); the six UI releases' own growth raises the 81 budgeted routes from 2736170 to 2934724 gzip bytes in total (exact measured ceilings, 2026-11-17); shared site 0.3.1 (from 0.3.0): Master Icons in the shell, 8px external link marks, the search dialog composed from the Master UI command palette and the removal of unused shell rules and of the Reference API index lower the 81 budgeted routes from 2934724 to 2879736 gzip bytes in total; /404 gains 8 gzip and 7 Brotli bytes and /examples/responsive-button 13 and 9, with stable file count, import depth and inline CSS (exact measured ceilings in css-contract-qa-2026-11-21-shared-site-0.3.1.md); shared site 0.3.2 on Master UI 2.1.0 (from 0.3.1 on 0.0.11): accordion chevrons and pager arrows drawn as Master Icons in the markup lower the 81 budgeted routes from 2879736 to 2863371 gzip bytes in total; / and /404 gain 148 gzip and 104 Brotli bytes from the redrawn control glyphs and /examples/article-transitions 3 and 2, with stable file count, import depth and inline CSS (exact measured ceilings in css-contract-qa-2026-11-22-shared-site-0.3.2.md); compact highlighted code in shared site 0.3.3 adds eight syntax color rules to every route: exactly +65 gzip and +59 Brotli bytes on all 81 (css-contract-qa-2026-11-24-shared-site-0.3.3.md); Master UI 2.2.1 (from 2.1.0), Master Icons 1.0.5 and internal-site 0.3.6: the UI releases' new blocks, sections and native-state rules and the shared New badge rules raise 79 routes over their ceilings by 23 to 1210 gzip and 25 to 1030 Brotli bytes with unchanged files, import depth and inline CSS (exact measured ceilings, 2026-11-25); Master UI 2.3.0 (from 2.2.1) and internal-site 0.3.7 (2026-11-28): UI 2.3.0 components read the theme's new font-size roles and add btn-xs, baseline-aligned badges, fields and table rows, selected table rows, the raised select lift, tabs indicators drawn as backgrounds and other fixes, raising all 81 routes over their ceilings by 52 to 684 gzip and 48 to 610 Brotli bytes; internal-site 0.3.7 balanced text adds at most 4 gzip and 14 Brotli bytes per route, within the previous ceilings; files, import depth and inline CSS unchanged (exact measured ceilings); Master UI 2.4.0 (2026-12-11): its segmented fades, table and data-list rules, quiet buttons on ink, input-group hosts and badge addons raise all 81 routes over their ceilings by 74 to 1699 gzip and 70 to 1543 Brotli bytes; internal-site 0.3.10's narrowing tray heads add at most 4 gzip and 6 Brotli bytes of that; files, import depth and inline CSS unchanged (exact measured ceilings); removing the homepage hero's announcement badge leaves its stylesheets unchanged, and the title's mt(0), which replaces the top margin the shared hero keeps for an announcement, adds one 34-byte inline rule, raising / and its five locales by 7 gzip and 7 Brotli bytes (exact measured ceilings, css-contract-qa-2026-12-15-hero-badge.md)",
+  "reference": "style-delivery-qa-2026-11-03.md; homepage ceilings tightened by home-refactor-qa-2026-11-03.md; table-wrapper deltas measured in Master site/tests/document-table-qa-2026-11-03.md; homepage version visibility reviewed in header-version-qa-2026-11-04.md; canonical multilingual split-bundle measurements in local-i18n-style-qa-2026-11-05.md; public0.2.1 tree icon media exclusion measured in tree-icon-height-qa-2026-11-05.md; homepage segmented-control selectors in segmented-control-order-qa-2026-11-05.md; @master/internal-site 0.2.3 adds 392–398 gzip bytes, 350–357 Brotli bytes, and 150 inline CSS bytes on document routes without new stylesheet requests; shadcn/ui migration guide routes in migration-shadcn-ui-qa-2026-11-08.md; canonical Master UI ownership and final surface import graph reviewed in ownership-migration-qa-2026-11-12.md (only exceeded compression ceilings updated to measured bytes); full canonical UI material and singleton module entries reviewed in ownership-migration-qa-2026-11-12.md (only exceeded file/gzip/Brotli ceilings set to exact audited values; depth, inline and family guards retained); explicit document grouping, contained output, identifier-table geometry and copy overlay contour reviewed in document-composition-qa-2026-11-12.md (exact exceeded gzip/Brotli fields only); Master UI 0.0.5 texture and internal site 0.2.12: documentation stages draw with the shared texture stylesheet, raising routes with stages by up to 237 gzip and 237 Brotli bytes and others by 4 bytes for the texture ink token (exact measured ceilings, 2026-11-12); shared site 0.2.16 on Master CSS 2.1.7: Master UI stylesheets load as modules and are delivered once instead of once per importing stylesheet, the declared global style entry emits the project theme variables and keyframes of every local stylesheet once, and the document head declares the layer order inline (52 inline bytes), lowering the 81 budgeted routes from 3429792 to 2736170 gzip bytes in total; /examples/responsive-button alone grows, by 473 gzip and 383 Brotli bytes, because the shared entry now carries globals its bare page does not use (exact measured ceilings, 2026-11-17); Master UI 0.0.11 (from 0.0.5) and shared site 0.2.18: components are in the components.ui sublayer, the shared site's and this site's rules in components.site, and the document head declares that order (39 inline bytes); the six UI releases' own growth raises the 81 budgeted routes from 2736170 to 2934724 gzip bytes in total (exact measured ceilings, 2026-11-17); shared site 0.3.1 (from 0.3.0): Master Icons in the shell, 8px external link marks, the search dialog composed from the Master UI command palette and the removal of unused shell rules and of the Reference API index lower the 81 budgeted routes from 2934724 to 2879736 gzip bytes in total; /404 gains 8 gzip and 7 Brotli bytes and /examples/responsive-button 13 and 9, with stable file count, import depth and inline CSS (exact measured ceilings in css-contract-qa-2026-11-21-shared-site-0.3.1.md); shared site 0.3.2 on Master UI 2.1.0 (from 0.3.1 on 0.0.11): accordion chevrons and pager arrows drawn as Master Icons in the markup lower the 81 budgeted routes from 2879736 to 2863371 gzip bytes in total; / and /404 gain 148 gzip and 104 Brotli bytes from the redrawn control glyphs and /examples/article-transitions 3 and 2, with stable file count, import depth and inline CSS (exact measured ceilings in css-contract-qa-2026-11-22-shared-site-0.3.2.md); compact highlighted code in shared site 0.3.3 adds eight syntax color rules to every route: exactly +65 gzip and +59 Brotli bytes on all 81 (css-contract-qa-2026-11-24-shared-site-0.3.3.md); Master UI 2.2.1 (from 2.1.0), Master Icons 1.0.5 and internal-site 0.3.6: the UI releases' new blocks, sections and native-state rules and the shared New badge rules raise 79 routes over their ceilings by 23 to 1210 gzip and 25 to 1030 Brotli bytes with unchanged files, import depth and inline CSS (exact measured ceilings, 2026-11-25); Master UI 2.3.0 (from 2.2.1) and internal-site 0.3.7 (2026-11-28): UI 2.3.0 components read the theme's new font-size roles and add btn-xs, baseline-aligned badges, fields and table rows, selected table rows, the raised select lift, tabs indicators drawn as backgrounds and other fixes, raising all 81 routes over their ceilings by 52 to 684 gzip and 48 to 610 Brotli bytes; internal-site 0.3.7 balanced text adds at most 4 gzip and 14 Brotli bytes per route, within the previous ceilings; files, import depth and inline CSS unchanged (exact measured ceilings); Master UI 2.4.0 (2026-12-11): its segmented fades, table and data-list rules, quiet buttons on ink, input-group hosts and badge addons raise all 81 routes over their ceilings by 74 to 1699 gzip and 70 to 1543 Brotli bytes; internal-site 0.3.10's narrowing tray heads add at most 4 gzip and 6 Brotli bytes of that; files, import depth and inline CSS unchanged (exact measured ceilings); removing the homepage hero's announcement badge leaves its stylesheets unchanged, and the title's mt(0), which replaces the top margin the shared hero keeps for an announcement, adds one 34-byte inline rule, raising / and its five locales by 7 gzip and 7 Brotli bytes (exact measured ceilings, css-contract-qa-2026-12-15-hero-badge.md); the theme.tokens sublayer adds 7 bytes to each generated token block, raising all 81 routes by 18 to 28 gzip, up to 37 Brotli and 7 to 14 inline bytes; files and import depth unchanged (exact measured ceilings, css-contract-qa-2026-12-19-theme-tokens.md)",
   "routes": {
     "/404": {
       "files": 7,
       "depth": 1,
-      "gzip": 19478,
-      "brotli": 16771,
-      "inlineBytes": 1795
+      "gzip": 19499,
+      "brotli": 16784,
+      "inlineBytes": 1802
     },
     "/benchmarks": {
       "files": 20,
       "depth": 1,
-      "gzip": 37543,
-      "brotli": 32282,
-      "inlineBytes": 2785
+      "gzip": 37563,
+      "brotli": 32294,
+      "inlineBytes": 2792
     },
     "/examples/article-transitions": {
       "files": 5,
       "depth": 1,
-      "gzip": 11529,
-      "brotli": 9891,
-      "inlineBytes": 4007
+      "gzip": 11549,
+      "brotli": 9904,
+      "inlineBytes": 4014
     },
     "/examples/layout-system": {
       "files": 3,
       "depth": 1,
-      "gzip": 9237,
-      "brotli": 7981,
-      "inlineBytes": 5448
+      "gzip": 9256,
+      "brotli": 7987,
+      "inlineBytes": 5455
     },
     "/examples/responsive-button": {
       "files": 2,
       "depth": 1,
-      "gzip": 5945,
-      "brotli": 5063,
-      "inlineBytes": 1522
+      "gzip": 5964,
+      "brotli": 5076,
+      "inlineBytes": 1529
     },
     "/examples/view-transitions": {
       "files": 5,
       "depth": 1,
-      "gzip": 10215,
-      "brotli": 8750,
-      "inlineBytes": 2443
+      "gzip": 10235,
+      "brotli": 8765,
+      "inlineBytes": 2450
     },
     "/guide": {
       "files": 16,
       "depth": 1,
-      "gzip": 31491,
-      "brotli": 27031,
-      "inlineBytes": 1795
+      "gzip": 31512,
+      "brotli": 27044,
+      "inlineBytes": 1802
     },
     "/guide/ai-coding": {
       "files": 27,
       "depth": 1,
-      "gzip": 42098,
-      "brotli": 36044,
-      "inlineBytes": 1876
+      "gzip": 42117,
+      "brotli": 36058,
+      "inlineBytes": 1883
     },
     "/guide/authoring-packages": {
       "files": 24,
       "depth": 1,
-      "gzip": 38098,
-      "brotli": 32648,
-      "inlineBytes": 1795
+      "gzip": 38119,
+      "brotli": 32661,
+      "inlineBytes": 1802
     },
     "/guide/cascade-layers": {
       "files": 24,
       "depth": 1,
-      "gzip": 39286,
-      "brotli": 33673,
-      "inlineBytes": 1795
+      "gzip": 39307,
+      "brotli": 33686,
+      "inlineBytes": 1802
     },
     "/guide/code-linting": {
       "files": 20,
       "depth": 1,
-      "gzip": 32688,
-      "brotli": 28026,
-      "inlineBytes": 1795
+      "gzip": 32709,
+      "brotli": 28039,
+      "inlineBytes": 1802
     },
     "/guide/colors": {
       "files": 26,
       "depth": 1,
-      "gzip": 42049,
-      "brotli": 36009,
-      "inlineBytes": 1876
+      "gzip": 42068,
+      "brotli": 36023,
+      "inlineBytes": 1883
     },
     "/guide/compatibility": {
       "files": 24,
       "depth": 1,
-      "gzip": 39357,
-      "brotli": 33739,
-      "inlineBytes": 1932
+      "gzip": 39376,
+      "brotli": 33776,
+      "inlineBytes": 1939
     },
     "/guide/global-styles": {
       "files": 25,
       "depth": 1,
-      "gzip": 41746,
-      "brotli": 35770,
-      "inlineBytes": 1876
+      "gzip": 41765,
+      "brotli": 35784,
+      "inlineBytes": 1883
     },
     "/guide/installation": {
       "files": 29,
       "depth": 1,
-      "gzip": 41393,
+      "gzip": 41412,
       "brotli": 35363,
-      "inlineBytes": 2238
+      "inlineBytes": 2245
     },
     "/guide/installation/angular": {
       "files": 26,
       "depth": 1,
-      "gzip": 42322,
-      "brotli": 36254,
-      "inlineBytes": 1876
+      "gzip": 42341,
+      "brotli": 36268,
+      "inlineBytes": 1883
     },
     "/guide/installation/astro": {
       "files": 25,
       "depth": 1,
-      "gzip": 40691,
-      "brotli": 34871,
-      "inlineBytes": 1876
+      "gzip": 40710,
+      "brotli": 34885,
+      "inlineBytes": 1883
     },
     "/guide/installation/lit": {
       "files": 25,
       "depth": 1,
-      "gzip": 39862,
-      "brotli": 34157,
-      "inlineBytes": 1795
+      "gzip": 39883,
+      "brotli": 34170,
+      "inlineBytes": 1802
     },
     "/guide/installation/nextjs": {
       "files": 25,
       "depth": 1,
-      "gzip": 40691,
-      "brotli": 34871,
-      "inlineBytes": 1876
+      "gzip": 40710,
+      "brotli": 34885,
+      "inlineBytes": 1883
     },
     "/guide/installation/nuxtjs": {
       "files": 25,
       "depth": 1,
-      "gzip": 40691,
-      "brotli": 34871,
-      "inlineBytes": 1876
+      "gzip": 40710,
+      "brotli": 34885,
+      "inlineBytes": 1883
     },
     "/guide/installation/server-rendered": {
       "files": 26,
       "depth": 1,
-      "gzip": 40872,
-      "brotli": 35010,
-      "inlineBytes": 1876
+      "gzip": 40891,
+      "brotli": 35024,
+      "inlineBytes": 1883
     },
     "/guide/installation/storybook": {
       "files": 23,
       "depth": 1,
-      "gzip": 37422,
-      "brotli": 32099,
-      "inlineBytes": 1795
+      "gzip": 37443,
+      "brotli": 32112,
+      "inlineBytes": 1802
     },
     "/guide/installation/svelte": {
       "files": 25,
       "depth": 1,
-      "gzip": 40691,
-      "brotli": 34871,
-      "inlineBytes": 1876
+      "gzip": 40710,
+      "brotli": 34885,
+      "inlineBytes": 1883
     },
     "/guide/installation/vite": {
       "files": 26,
       "depth": 1,
-      "gzip": 40872,
-      "brotli": 35010,
-      "inlineBytes": 1876
+      "gzip": 40891,
+      "brotli": 35024,
+      "inlineBytes": 1883
     },
     "/guide/installation/webpack": {
       "files": 26,
       "depth": 1,
-      "gzip": 40872,
-      "brotli": 35010,
-      "inlineBytes": 1876
+      "gzip": 40891,
+      "brotli": 35024,
+      "inlineBytes": 1883
     },
     "/guide/introduction": {
       "files": 25,
       "depth": 1,
-      "gzip": 40436,
-      "brotli": 34627,
-      "inlineBytes": 1795
+      "gzip": 40457,
+      "brotli": 34640,
+      "inlineBytes": 1802
     },
     "/guide/language-service": {
       "files": 23,
       "depth": 1,
-      "gzip": 35848,
-      "brotli": 30682,
-      "inlineBytes": 1876
+      "gzip": 35867,
+      "brotli": 30696,
+      "inlineBytes": 1883
     },
     "/guide/layout-system": {
       "files": 25,
       "depth": 1,
-      "gzip": 40302,
-      "brotli": 34536,
-      "inlineBytes": 1876
+      "gzip": 40321,
+      "brotli": 34550,
+      "inlineBytes": 1883
     },
     "/guide/migration": {
       "files": 24,
       "depth": 1,
-      "gzip": 35976,
-      "brotli": 30764,
-      "inlineBytes": 1976
+      "gzip": 35995,
+      "brotli": 30776,
+      "inlineBytes": 1983
     },
     "/guide/migration/bootstrap": {
       "files": 20,
       "depth": 1,
-      "gzip": 32733,
-      "brotli": 28063,
-      "inlineBytes": 1910
+      "gzip": 32752,
+      "brotli": 28075,
+      "inlineBytes": 1917
     },
     "/guide/migration/css-in-js": {
       "files": 21,
       "depth": 1,
-      "gzip": 35186,
-      "brotli": 30162,
-      "inlineBytes": 1991
+      "gzip": 35205,
+      "brotli": 30171,
+      "inlineBytes": 1998
     },
     "/guide/migration/css": {
       "files": 24,
       "depth": 1,
-      "gzip": 39331,
-      "brotli": 33710,
-      "inlineBytes": 1910
+      "gzip": 39350,
+      "brotli": 33722,
+      "inlineBytes": 1917
     },
     "/guide/migration/material-ui": {
       "files": 22,
       "depth": 1,
-      "gzip": 35367,
-      "brotli": 30301,
-      "inlineBytes": 1991
+      "gzip": 35386,
+      "brotli": 30310,
+      "inlineBytes": 1998
     },
     "/guide/migration/sass": {
       "files": 22,
       "depth": 1,
-      "gzip": 35367,
-      "brotli": 30301,
-      "inlineBytes": 1991
+      "gzip": 35386,
+      "brotli": 30310,
+      "inlineBytes": 1998
     },
     "/guide/migration/shadcn-ui": {
       "files": 22,
       "depth": 1,
-      "gzip": 35329,
-      "brotli": 30262,
-      "inlineBytes": 1876
+      "gzip": 35348,
+      "brotli": 30276,
+      "inlineBytes": 1883
     },
     "/guide/migration/tailwindcss": {
       "files": 22,
       "depth": 1,
-      "gzip": 35367,
-      "brotli": 30301,
-      "inlineBytes": 1991
+      "gzip": 35386,
+      "brotli": 30310,
+      "inlineBytes": 1998
     },
     "/guide/monorepo": {
       "files": 21,
       "depth": 1,
-      "gzip": 33131,
-      "brotli": 28384,
-      "inlineBytes": 1795
+      "gzip": 33152,
+      "brotli": 28397,
+      "inlineBytes": 1802
     },
     "/guide/rendering-modes": {
       "files": 23,
       "depth": 1,
-      "gzip": 36138,
-      "brotli": 30937,
-      "inlineBytes": 1876
+      "gzip": 36157,
+      "brotli": 30951,
+      "inlineBytes": 1883
     },
     "/guide/responsive-design": {
       "files": 27,
       "depth": 1,
-      "gzip": 44254,
-      "brotli": 37940,
-      "inlineBytes": 3228
+      "gzip": 44274,
+      "brotli": 37952,
+      "inlineBytes": 3235
     },
     "/guide/reusing-styles": {
       "files": 26,
       "depth": 1,
-      "gzip": 41927,
-      "brotli": 35909,
-      "inlineBytes": 1876
+      "gzip": 41946,
+      "brotli": 35923,
+      "inlineBytes": 1883
     },
     "/guide/route-level-styles": {
       "files": 25,
       "depth": 1,
-      "gzip": 39729,
-      "brotli": 34031,
-      "inlineBytes": 1795
+      "gzip": 39750,
+      "brotli": 34044,
+      "inlineBytes": 1802
     },
     "/guide/scanning-and-pruning": {
       "files": 20,
       "depth": 1,
-      "gzip": 32688,
-      "brotli": 28026,
-      "inlineBytes": 1795
+      "gzip": 32709,
+      "brotli": 28039,
+      "inlineBytes": 1802
     },
     "/guide/syntax-tutorial": {
       "files": 26,
       "depth": 1,
-      "gzip": 41927,
-      "brotli": 35909,
-      "inlineBytes": 1876
+      "gzip": 41946,
+      "brotli": 35923,
+      "inlineBytes": 1883
     },
     "/guide/theme": {
       "files": 25,
       "depth": 1,
-      "gzip": 41746,
-      "brotli": 35770,
-      "inlineBytes": 1876
+      "gzip": 41765,
+      "brotli": 35784,
+      "inlineBytes": 1883
     },
     "/guide/typography": {
       "files": 23,
       "depth": 1,
-      "gzip": 37655,
-      "brotli": 32290,
-      "inlineBytes": 1795
+      "gzip": 37676,
+      "brotli": 32303,
+      "inlineBytes": 1802
     },
     "/guide/view-transitions": {
       "files": 26,
       "depth": 1,
-      "gzip": 40483,
-      "brotli": 34675,
-      "inlineBytes": 1876
+      "gzip": 40502,
+      "brotli": 34689,
+      "inlineBytes": 1883
     },
     "/": {
       "files": 10,
       "depth": 1,
-      "gzip": 61437,
-      "brotli": 50924,
-      "inlineBytes": 11362
+      "gzip": 61465,
+      "brotli": 50930,
+      "inlineBytes": 11376
     },
     "/reference": {
       "files": 17,
       "depth": 1,
-      "gzip": 31976,
-      "brotli": 27424,
-      "inlineBytes": 1795
+      "gzip": 31997,
+      "brotli": 27437,
+      "inlineBytes": 1802
     },
     "/reference/direct-values": {
       "files": 26,
       "depth": 1,
-      "gzip": 38684,
-      "brotli": 33113,
-      "inlineBytes": 2624
+      "gzip": 38704,
+      "brotli": 33123,
+      "inlineBytes": 2631
     },
     "/reference/directives/definitions": {
       "files": 26,
       "depth": 1,
-      "gzip": 38416,
-      "brotli": 32865,
-      "inlineBytes": 1795
+      "gzip": 38437,
+      "brotli": 32878,
+      "inlineBytes": 1802
     },
     "/reference/directives/imports": {
       "files": 26,
       "depth": 1,
-      "gzip": 38446,
-      "brotli": 32886,
-      "inlineBytes": 1876
+      "gzip": 38465,
+      "brotli": 32900,
+      "inlineBytes": 1883
     },
     "/reference/directives/pruning": {
       "files": 26,
       "depth": 1,
-      "gzip": 38416,
-      "brotli": 32865,
-      "inlineBytes": 1795
+      "gzip": 38437,
+      "brotli": 32878,
+      "inlineBytes": 1802
     },
     "/reference/directives/queries": {
       "files": 26,
       "depth": 1,
-      "gzip": 38416,
-      "brotli": 32865,
-      "inlineBytes": 1795
+      "gzip": 38437,
+      "brotli": 32878,
+      "inlineBytes": 1802
     },
     "/reference/directives/scanning": {
       "files": 26,
       "depth": 1,
-      "gzip": 38416,
-      "brotli": 32865,
-      "inlineBytes": 1795
+      "gzip": 38437,
+      "brotli": 32878,
+      "inlineBytes": 1802
     },
     "/reference/directives/theme": {
       "files": 26,
       "depth": 1,
-      "gzip": 38446,
-      "brotli": 32886,
-      "inlineBytes": 1876
+      "gzip": 38465,
+      "brotli": 32900,
+      "inlineBytes": 1883
     },
     "/reference/grid-tracks": {
       "files": 26,
       "depth": 1,
-      "gzip": 38746,
-      "brotli": 33167,
-      "inlineBytes": 2705
+      "gzip": 38767,
+      "brotli": 33179,
+      "inlineBytes": 2712
     },
     "/reference/packages": {
       "files": 26,
       "depth": 1,
-      "gzip": 38446,
-      "brotli": 32886,
-      "inlineBytes": 1876
+      "gzip": 38465,
+      "brotli": 32900,
+      "inlineBytes": 1883
     },
     "/reference/rules/conditions": {
       "files": 26,
       "depth": 1,
-      "gzip": 38446,
-      "brotli": 32886,
-      "inlineBytes": 1876
+      "gzip": 38465,
+      "brotli": 32900,
+      "inlineBytes": 1883
     },
     "/reference/rules/declarations": {
       "files": 26,
       "depth": 1,
-      "gzip": 38446,
-      "brotli": 32886,
-      "inlineBytes": 1876
+      "gzip": 38465,
+      "brotli": 32900,
+      "inlineBytes": 1883
     },
     "/reference/rules/extraction": {
       "files": 26,
       "depth": 1,
-      "gzip": 38446,
-      "brotli": 32886,
-      "inlineBytes": 1876
+      "gzip": 38465,
+      "brotli": 32900,
+      "inlineBytes": 1883
     },
     "/reference/rules/layers": {
       "files": 26,
       "depth": 1,
-      "gzip": 38446,
-      "brotli": 32886,
-      "inlineBytes": 1876
+      "gzip": 38465,
+      "brotli": 32900,
+      "inlineBytes": 1883
     },
     "/reference/rules/modes": {
       "files": 26,
       "depth": 1,
-      "gzip": 38446,
-      "brotli": 32886,
-      "inlineBytes": 1876
+      "gzip": 38465,
+      "brotli": 32900,
+      "inlineBytes": 1883
     },
     "/reference/rules/named-conditions": {
       "files": 26,
       "depth": 1,
-      "gzip": 38685,
-      "brotli": 33112,
-      "inlineBytes": 2527
+      "gzip": 38705,
+      "brotli": 33125,
+      "inlineBytes": 2534
     },
     "/reference/rules/selectors": {
       "files": 26,
       "depth": 1,
-      "gzip": 38446,
-      "brotli": 32886,
-      "inlineBytes": 1876
+      "gzip": 38465,
+      "brotli": 32900,
+      "inlineBytes": 1883
     },
     "/reference/sr-only": {
       "files": 26,
       "depth": 1,
-      "gzip": 38706,
-      "brotli": 33118,
-      "inlineBytes": 2662
+      "gzip": 38725,
+      "brotli": 33134,
+      "inlineBytes": 2669
     },
     "/reference/tokens/color-roles": {
       "files": 29,
       "depth": 1,
-      "gzip": 45037,
-      "brotli": 38573,
-      "inlineBytes": 3315
+      "gzip": 45056,
+      "brotli": 38586,
+      "inlineBytes": 3322
     },
     "/reference/tokens/color": {
       "files": 29,
       "depth": 1,
-      "gzip": 45094,
-      "brotli": 38630,
-      "inlineBytes": 3125
+      "gzip": 45114,
+      "brotli": 38641,
+      "inlineBytes": 3132
     },
     "/reference/tokens/container": {
       "files": 29,
       "depth": 1,
-      "gzip": 45097,
-      "brotli": 38624,
-      "inlineBytes": 3243
+      "gzip": 45116,
+      "brotli": 38635,
+      "inlineBytes": 3250
     },
     "/reference/tokens/families": {
       "files": 29,
       "depth": 1,
-      "gzip": 44694,
-      "brotli": 38258,
-      "inlineBytes": 1876
+      "gzip": 44713,
+      "brotli": 38272,
+      "inlineBytes": 1883
     },
     "/reference/tokens/font": {
       "files": 29,
       "depth": 1,
-      "gzip": 44841,
-      "brotli": 38400,
-      "inlineBytes": 2344
+      "gzip": 44860,
+      "brotli": 38412,
+      "inlineBytes": 2351
     },
     "/reference/tokens/leading": {
       "files": 29,
       "depth": 1,
-      "gzip": 44796,
-      "brotli": 38357,
-      "inlineBytes": 2127
+      "gzip": 44814,
+      "brotli": 38371,
+      "inlineBytes": 2134
     },
     "/reference/tokens/motion": {
       "files": 29,
       "depth": 1,
-      "gzip": 45040,
-      "brotli": 38566,
-      "inlineBytes": 2988
+      "gzip": 45059,
+      "brotli": 38581,
+      "inlineBytes": 2995
     },
     "/reference/tokens/radius": {
       "files": 29,
       "depth": 1,
-      "gzip": 45214,
-      "brotli": 38738,
-      "inlineBytes": 3633
+      "gzip": 45233,
+      "brotli": 38750,
+      "inlineBytes": 3640
     },
     "/reference/tokens/shadow": {
       "files": 29,
       "depth": 1,
-      "gzip": 45217,
-      "brotli": 38752,
-      "inlineBytes": 3811
+      "gzip": 45237,
+      "brotli": 38772,
+      "inlineBytes": 3818
     },
     "/reference/tokens/spacing": {
       "files": 29,
       "depth": 1,
-      "gzip": 45027,
-      "brotli": 38567,
-      "inlineBytes": 3032
+      "gzip": 45046,
+      "brotli": 38579,
+      "inlineBytes": 3039
     },
     "/reference/tokens/text": {
       "files": 29,
       "depth": 1,
-      "gzip": 44808,
-      "brotli": 38367,
-      "inlineBytes": 2215
+      "gzip": 44827,
+      "brotli": 38381,
+      "inlineBytes": 2222
     },
     "/reference/tokens/tracking": {
       "files": 29,
       "depth": 1,
-      "gzip": 44833,
-      "brotli": 38389,
-      "inlineBytes": 2244
+      "gzip": 44853,
+      "brotli": 38401,
+      "inlineBytes": 2251
     },
     "/reference/tools/cli": {
       "files": 26,
       "depth": 1,
-      "gzip": 38446,
-      "brotli": 32886,
-      "inlineBytes": 1876
+      "gzip": 38465,
+      "brotli": 32900,
+      "inlineBytes": 1883
     },
     "/reference/tools/mcp": {
       "files": 26,
       "depth": 1,
-      "gzip": 38446,
-      "brotli": 32886,
-      "inlineBytes": 1876
+      "gzip": 38465,
+      "brotli": 32900,
+      "inlineBytes": 1883
     },
     "/reference/truncation": {
       "files": 26,
       "depth": 1,
-      "gzip": 38883,
-      "brotli": 33300,
-      "inlineBytes": 3200
+      "gzip": 38903,
+      "brotli": 33312,
+      "inlineBytes": 3207
     },
     "/guide/optimizing-css-delivery": {
       "files": 23,
       "depth": 1,
-      "gzip": 35772,
-      "brotli": 30620,
-      "inlineBytes": 1876
+      "gzip": 35791,
+      "brotli": 30634,
+      "inlineBytes": 1883
     }
   }
 }
