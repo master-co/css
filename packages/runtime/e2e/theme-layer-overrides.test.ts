@@ -6,12 +6,16 @@ import { getRuntimeLoaderURL } from './init'
 
 // A package overrides its own tokens natively in the theme layer, before or after the
 // generated token rule: tokens are defaults, so these overrides win wherever they come.
+// A query, a preference and a selector each make the override conditional. The width
+// query is what every engine can be driven to here; Firefox does not apply an emulated
+// prefers-contrast, so that case is asserted where the page reports the preference.
 const compiled = compileManifestSync(`
 @mixin --fg(--color){color:var(--color)} @utility fg(--color) {color:var(--color)}@utility fg-(--color) {color:var(--color)}
 @layer theme, base, defaults, components, utilities;
-@theme { --color-ink: red; --color-accent: red; }
+@theme { --color-ink: red; --color-accent: red; --color-edge: red; }
 @layer theme {
-  @media (prefers-contrast: more) { :root, :host { --color-ink: blue; } }
+  @media (width >= 40rem) { :root, :host { --color-ink: blue; } }
+  @media (prefers-contrast: more) { :root, :host { --color-edge: blue; } }
   [data-tone=calm] { --color-accent: green; }
 }
 `, { baseManifest: { version: 6, languageVersion: 18 } })
@@ -19,11 +23,13 @@ const manifest = compiled.manifest.manifest()
 const html = `<!doctype html><html><head><style id="native">${compiled.css}</style></head><body>
   <p id="ink" class="fg-ink">Ink</p>
   <p id="accent" class="fg-accent">Accent</p>
+  <p id="edge" class="fg-edge">Edge</p>
 </body></html>`
 
 for (const mode of ['static', 'ssr', 'runtime', 'progressive'] as const) {
   test(`${mode}: native theme-layer declarations override the tokens they redeclare`, async ({ page }) => {
-    const generated = renderClassNamesSync(['fg-ink', 'fg-accent'], { manifest })
+    await page.setViewportSize({ width: 480, height: 480 })
+    const generated = renderClassNamesSync(['fg-ink', 'fg-accent', 'fg-edge'], { manifest })
     expect(generated.cssText).toContain('--color-ink:red')
     if (mode === 'static') {
       await page.setContent(html.replace('</head>', `<style>${generated.cssText}</style></head>`))
@@ -39,11 +45,13 @@ for (const mode of ['static', 'ssr', 'runtime', 'progressive'] as const) {
         await startCSSRuntime({ manifest })
       }, { loader: await getRuntimeLoaderURL(), manifest })
     }
-    await expect(page.locator('#ink')).toHaveCSS('color', 'rgb(255, 0, 0)')
-    await expect(page.locator('#accent')).toHaveCSS('color', 'rgb(255, 0, 0)')
-    await page.emulateMedia({ contrast: 'more' })
+    for (const id of ['ink', 'accent', 'edge']) await expect(page.locator(`#${id}`)).toHaveCSS('color', 'rgb(255, 0, 0)')
+    await page.setViewportSize({ width: 800, height: 480 })
     await expect(page.locator('#ink')).toHaveCSS('color', 'rgb(0, 0, 255)')
     await page.locator('html').evaluate(element => element.setAttribute('data-tone', 'calm'))
     await expect(page.locator('#accent')).toHaveCSS('color', 'rgb(0, 128, 0)')
+    await page.emulateMedia({ contrast: 'more' })
+    if (await page.evaluate(() => matchMedia('(prefers-contrast: more)').matches)) await expect(page.locator('#edge')).toHaveCSS('color', 'rgb(0, 0, 255)')
+    else test.info().annotations.push({ type: 'unsupported', description: 'this browser does not apply an emulated prefers-contrast' })
   })
 }
