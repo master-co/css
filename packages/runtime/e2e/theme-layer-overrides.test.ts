@@ -7,8 +7,9 @@ import { getRuntimeLoaderURL } from './init'
 // A package overrides its own tokens natively in the theme layer, before or after the
 // generated token rule: tokens are defaults, so these overrides win wherever they come.
 // A query, a preference and a selector each make the override conditional. The width
-// query is what every engine can be driven to here; Firefox does not apply an emulated
-// prefers-contrast, so that case is asserted where the page reports the preference.
+// query is what every engine can be driven to here. Firefox reports an emulated
+// prefers-contrast through matchMedia but does not restyle the page with it, so the
+// preference is asserted in the other engines.
 const compiled = compileManifestSync(`
 @mixin --fg(--color){color:var(--color)} @utility fg(--color) {color:var(--color)}@utility fg-(--color) {color:var(--color)}
 @layer theme, base, defaults, components, utilities;
@@ -27,7 +28,7 @@ const html = `<!doctype html><html><head><style id="native">${compiled.css}</sty
 </body></html>`
 
 for (const mode of ['static', 'ssr', 'runtime', 'progressive'] as const) {
-  test(`${mode}: native theme-layer declarations override the tokens they redeclare`, async ({ page }) => {
+  test(`${mode}: native theme-layer declarations override the tokens they redeclare`, async ({ page, browserName }) => {
     await page.setViewportSize({ width: 480, height: 480 })
     const generated = renderClassNamesSync(['fg-ink', 'fg-accent', 'fg-edge'], { manifest })
     expect(generated.cssText).toContain('--color-ink:red')
@@ -51,7 +52,7 @@ for (const mode of ['static', 'ssr', 'runtime', 'progressive'] as const) {
     await page.locator('html').evaluate(element => element.setAttribute('data-tone', 'calm'))
     await expect(page.locator('#accent')).toHaveCSS('color', 'rgb(0, 128, 0)')
     await page.emulateMedia({ contrast: 'more' })
-    if (await page.evaluate(() => matchMedia('(prefers-contrast: more)').matches)) await expect(page.locator('#edge')).toHaveCSS('color', 'rgb(0, 0, 255)')
-    else test.info().annotations.push({ type: 'unsupported', description: 'this browser does not apply an emulated prefers-contrast' })
+    if (browserName !== 'firefox') await expect(page.locator('#edge')).toHaveCSS('color', 'rgb(0, 0, 255)')
+    else test.info().annotations.push({ type: 'unsupported', description: 'Firefox does not restyle a page for an emulated prefers-contrast' })
   })
 }
