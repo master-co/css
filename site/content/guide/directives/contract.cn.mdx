@@ -181,7 +181,7 @@ Vite、Next.js 和 Webpack 为本地样式表、CSS Modules 与 SFC 样式提供
 }
 ```
 
-原生覆盖保留原有作用域、层与样式表交付方式。同一元素上，无层的普通覆盖优先于 theme 层的普通声明。`defaults` 这类较后的层也能使覆盖优先，同时允许 `components` 与 `utilities` 层取得更高优先级。需要覆盖的地方都要导入原生样式表；`@reference` 仅提供定义，不交付这些规则。
+原生覆盖保留原有作用域、层与样式表交付方式。同一元素上，无层的普通覆盖优先于 theme 层的普通声明。`defaults` 这类较后的层也能使覆盖优先，同时允许 `components` 与 `utilities` 层取得更高优先级。生成的令牌位于 `theme.tokens` 子层，因此直接写在 `theme` 层的声明，例如包以查询或选择器进行的覆盖，无论在样式表中位于令牌之前还是之后，都优先于令牌。所以，`@theme` 声明不会替换原生 CSS 在 `theme` 层声明的值；这类值请用原生 CSS 覆盖。需要覆盖的地方都要导入原生样式表；`@reference` 仅提供定义，不交付这些规则。
 
 预设使用原生 `light-dark()` 提供自适应颜色与阴影。两个变量分支均保留为依赖。其原生基础 CSS 在根元素设置 `color-scheme: light dark`，并提供适用于元素和 shadow host 的明暗 `data-theme` 选择器。请见[颜色](/guide/colors#native-color-scheme-and-manual-themes)。
 

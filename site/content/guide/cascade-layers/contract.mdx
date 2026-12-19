@@ -36,7 +36,7 @@ Layer precedence is considered before selector specificity. A more specific comp
 
 | Layer | Generated content | Native CSS convention |
 | --- | --- | --- |
-| `theme` | Retained managed token declarations under `:root, :host` | Token defaults |
+| `theme` | Retained managed token declarations under `:root, :host`, in the `theme.tokens` sublayer | Token defaults |
 | `base` | Classes with `@layer(base)` | Normalization and document baselines |
 | `defaults` | Classes with `@layer(defaults)` | Broad project or content defaults |
 | `components` | Classes with `@layer(components)` | Reusable product classes |
