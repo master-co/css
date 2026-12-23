@@ -196,8 +196,8 @@
     font-weight: inherit;
   }
 
-  /* Hide elements marked with the hidden attribute. */
-  [hidden] {
+  /* Hide elements marked with the hidden attribute. The browser hides `until-found` content itself, so that find-in-page and links can reveal it. */
+  [hidden]:where(:not([hidden="until-found" i])) {
     display: none;
   }
 }

@@ -7,7 +7,7 @@ import type { MasterCSSManifest } from '@master/css-schema/manifest'
 
 const base = readFileSync(new URL('../src/default-native.css', import.meta.url), 'utf8')
 for (const browserType of [chromium, firefox, webkit]) {
-  test(`${browserType.name()}: preset leaves document sizing, selection and font rasterization to the project`, async () => {
+  test(`${browserType.name()}: preset smooths document text and leaves its sizing and selection to the project`, async () => {
     const browser = await browserType.launch()
     const css = createTestCSS(manifest as unknown as MasterCSSManifest)
     try {
@@ -28,12 +28,27 @@ for (const browserType of [chromium, firefox, webkit]) {
         boxSizing: getComputedStyle(document.querySelector('button')!).boxSizing
       }))
       expect(actual.bodyHeight).toBeLessThan(150)
-      expect(actual).toMatchObject({ ...inherited, boxSizing: 'border-box' })
+      // Firefox reads the value as its own `grayscale`.
+      expect(actual).toMatchObject({ ...inherited, smoothing: browserType === firefox ? 'grayscale' : 'antialiased', boxSizing: 'border-box' })
       await page.evaluate(() => { document.body.className = '(min-height:100dvh)'; document.querySelector('button')!.className = '(user-select:none)' })
       expect(await page.locator('body').evaluate(element => element.getBoundingClientRect().height)).toBeGreaterThanOrEqual(700)
       expect(await page.locator('button').evaluate(element => getComputedStyle(element).userSelect)).toBe('none')
       await page.setViewportSize({ width: 390, height: 500 })
       expect(await page.locator('body').evaluate(element => element.getBoundingClientRect().height)).toBeGreaterThanOrEqual(500)
+    } finally { await browser.close() }
+  })
+
+  test(`${browserType.name()}: hidden content keeps the display of its hidden state`, async () => {
+    const browser = await browserType.launch()
+    try {
+      const page = await browser.newPage()
+      await page.setContent('<!doctype html><p hidden>a</p><p hidden="">b</p><p hidden="until-found">c</p><p hidden="Until-Found">d</p>')
+      const displays = () => page.locator('p').evaluateAll(elements => elements.map(element => getComputedStyle(element).display))
+      const native = await displays()
+      expect(native.slice(0, 2)).toEqual(['none', 'none'])
+      if (browserType === chromium) expect(native.slice(2)).toEqual(['block', 'block'])
+      await page.addStyleTag({ content: base })
+      expect(await displays()).toEqual(native)
     } finally { await browser.close() }
   })
 }

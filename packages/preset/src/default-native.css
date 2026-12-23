@@ -157,7 +157,7 @@
     font-weight: inherit;
   }
 
-  [hidden] {
+  [hidden]:where(:not([hidden="until-found" i])) {
     display: none;
   }
 }

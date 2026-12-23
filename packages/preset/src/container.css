@@ -1,4 +1,4 @@
-/* Component widths, measured on the nearest query container: `x@container(--md)`, or `x@container(card|--md)` for a named one. Independent of the viewport breakpoints in media.css and of the --container-* sizing tokens. */
+/* Component widths, measured on the nearest query container: `x@container(--md)`, or `x@container(card_--md)` for a named one. Independent of the viewport breakpoints in media.css and of the --container-* sizing tokens. */
 @custom-container --3xs (width >= 16rem);
 @custom-container --2xs (width >= 18rem);
 @custom-container --xs (width >= 20rem);
