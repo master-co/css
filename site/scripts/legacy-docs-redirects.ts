@@ -7,6 +7,14 @@ export const legacyDocsDestinations: Readonly<Record<string, string>> = {
     'setup/nuxtjs': '/guide/installation/nuxtjs',
     'setup/svelte': '/guide/installation/svelte',
     'setup/webpack': '/guide/installation/webpack',
+    'setup/vite': '/guide/installation/vite',
+    'setup/react': '/guide/installation/vite',
+    'setup/remix': '/guide/installation/vite',
+    'setup/vuejs': '/guide/installation/vite',
+    'setup/blazor': '/guide/installation/server-rendered',
+    'setup/laravel': '/guide/installation/server-rendered',
+    'setup/language-service': '/guide/language-service',
+    'code-linting': '/guide/code-linting',
     'why-master-css': '/guide/introduction',
     'syntax-tutorial': '/guide/syntax-tutorial',
     'reusing-design': '/guide/reusing-styles',
@@ -46,6 +54,8 @@ export const legacyDocsDestinations: Readonly<Record<string, string>> = {
 
 /** Verified pages still served by the v1 archive in English and Traditional Chinese. */
 const archivedDocs = [
+    'setup/ionic',
+    'setup/parcel',
     'accent-color',
     'align-content',
     'align-items',
