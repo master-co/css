@@ -23,7 +23,8 @@ function toolRegistration(name: string) {
 test('the agent session calls registered MCP tools with arguments they accept', () => {
   for (const call of Object.values(agentSessionCalls)) {
     const registration = toolRegistration(call.name)
-    for (const key of Object.keys(call.args)) assert.match(registration, new RegExp(`\\b${key}: z\\.`), `${call.name} accepts ${key}`)
+    // An argument that several tools take is one shared `…Input` schema.
+    for (const key of Object.keys(call.args)) assert.match(registration, new RegExp(`\\b${key}: (?:z\\.|\\w+Input\\b)`), `${call.name} accepts ${key}`)
   }
 })
 
