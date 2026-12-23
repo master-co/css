@@ -18,9 +18,13 @@ let bindHTMLRenderSession: (
   ownsRenderer: boolean
 ) => MasterCSSHTMLRenderSession
 
+/** A document that has not completed the prefix by this length is not going to. */
+const MAX_PREFIX_SEARCH_LENGTH = 1024
+
 export class MasterCSSHTMLRenderSession implements Disposable {
   #sourceHTML = ''
   #emittedPrefix = ''
+  #prefixSettled = false
   #ended = false
   #renderer!: MasterCSSServerRenderer
   #options!: MasterCSSHTMLDocumentOptions
@@ -31,15 +35,17 @@ export class MasterCSSHTMLRenderSession implements Disposable {
   write(chunk: string): string {
     this.assertWritable()
     this.#sourceHTML += chunk
-    if (this.#emittedPrefix) return ''
+    if (this.#prefixSettled) return ''
 
     // CSS and hydration assets are inserted inside <head>, so a canonical document
     // prefix through the opening <head> tag can be forwarded before the document
-    // snapshot is known. Be deliberately conservative: emitting normalized tag
-    // syntax or attributes would make a later DOM serialization impossible to join.
+    // snapshot is known.
     const prefix = this.#sourceHTML.match(
       /^(?:(?:<!doctype html>|<!DOCTYPE html>)\s*)?<html>\s*<head>/
     )?.[0]
+    // Most documents have no such prefix. Matching the growing source on every write
+    // would make a long stream quadratic.
+    this.#prefixSettled = prefix !== undefined || this.#sourceHTML.length > MAX_PREFIX_SEARCH_LENGTH
     if (!prefix) return ''
     this.#emittedPrefix = prefix
     return prefix

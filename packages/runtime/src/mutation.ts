@@ -8,7 +8,7 @@ interface RuntimeMutationContext {
   queueAdded(classNames: string[]): void
   queueRemoved(classNames: string[]): void
   cancelAdded(classNames: string[]): void
-  debug(): [Document | ShadowRoot, Element, MasterCSSRuntimeSnapshot]
+  debug(): [Document | ShadowRoot, MasterCSSRuntimeSnapshot]
 }
 
 function countMutationDelta(deltaCounts: Map<string, number>, classCounts: Map<string, number>) {
@@ -48,7 +48,6 @@ export function applyRuntimeMutationDelta(
     context.queueRemoved(removedClassNames)
   }
   if (process.env.NODE_ENV === 'development') {
-    const [root, host, snapshot] = context.debug()
-    debugRuntimeMutation(records, deltaCounts, root, host, snapshot)
+    debugRuntimeMutation(records, deltaCounts, ...context.debug())
   }
 }

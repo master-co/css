@@ -63,13 +63,15 @@ Use this package for the HTML step of the [`prerender` and `progressive` renderi
 
 The one-shot API owns and releases its render session. Its result is an immutable
 snapshot and does not expose DOM nodes, bindings, or disposable CSS state.
+`result.html` is the input with only the `style#master-css` and hydration manifest
+elements written; all other markup keeps its source text.
 
 ```ts
 import { renderHTML } from '@master/css-server'
 
 const result = renderHTML('<div class="text-center"></div>', {
   manifest,
-  hydrationManifest: 'inline'
+  hydrationManifest: 'inject'
 })
 
 console.log(result.html)

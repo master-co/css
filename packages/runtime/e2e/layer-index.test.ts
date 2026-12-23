@@ -101,3 +101,42 @@ test('shared rule ownership only updates referring classes', async ({ page }) =>
   })
   expect(result).toEqual({ removed: true, singleOwnerPreserved: true, unrelatedPreserved: true, hiddenIndexed: true })
 })
+
+test('rules with rejected nodes keep the native indexes of rules with several nodes', async ({ page }) => {
+  const declaration = (property: string, value: string) =>
+    ({ type: 'declaration' as const, property, value: [{ type: 'text' as const, value }] })
+  await init(page, undefined, {
+    utilities: [
+      { kind: 'static', name: 'probe-two', body: [declaration('color', 'red'), { type: 'rule', selector: '&:hover', body: [declaration('color', 'blue')] }] },
+      // No browser accepts this pseudo-element, so the rule keeps no native node.
+      { kind: 'static', name: 'probe-bad', body: [{ type: 'rule', selector: '&::-probe-unknown', body: [declaration('color', 'red')] }] },
+      { kind: 'static', name: 'probe-one', body: [declaration('margin', '0')] },
+      { kind: 'static', name: 'probe-solo', body: [declaration('padding', '0')] }
+    ]
+  })
+  const mismatches = await page.evaluate(() => {
+    const runtime = globalThis.__MASTER_CSS_RUNTIME_TEST__
+    console.error = () => {}
+    const names = ['probe-two', 'probe-bad', 'probe-one', 'probe-solo']
+    const mismatches: string[] = []
+    const permutations = (list: string[]): string[][] => list.length < 2
+      ? [list]
+      : list.flatMap((name, index) => permutations(list.toSpliced(index, 1)).map(rest => [name, ...rest]))
+    const native = (style: HTMLStyleElement) => [...style.sheet!.cssRules].map(rule => rule.cssText).join('')
+    for (const added of permutations(names)) for (const removed of permutations(names)) {
+      for (const name of added) runtime.ensureClassRules([name])
+      for (const name of removed.slice(0, 3)) {
+        runtime.deleteClassRules([name])
+        const expected = document.createElement('style')
+        expected.media = 'not all'
+        expected.textContent = runtime.snapshot().cssText
+        document.head.append(expected)
+        if (native(document.querySelector('#master-css')!) !== native(expected)) mismatches.push(`${added} -> ${removed}`)
+        expected.remove()
+      }
+      runtime.deleteClassRules(names)
+    }
+    return mismatches
+  })
+  expect(mismatches).toEqual([])
+})

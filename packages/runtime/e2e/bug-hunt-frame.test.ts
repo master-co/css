@@ -109,3 +109,27 @@ test('starts on an XHTML document as a document root, not a shadow root', async 
   expect(result.usage).toEqual({ '(display:none)': 1 })
   expect(result.display).toBe('none')
 })
+
+test('disposes a runtime whose iframe has been removed', async ({ page }) => {
+  await init(page)
+  const result = await page.evaluate(async (program) => {
+    const frame = document.createElement('iframe')
+    document.body.appendChild(frame)
+    const root = frame.contentDocument!
+    root.body.className = 'block'
+    const runtime = await globalThis.MasterCSSRuntime.start({ root, program })
+    runtime.observe()
+    // A document without a browsing context has no `defaultView`.
+    frame.remove()
+    const errors: string[] = []
+    for (let count = 0; count < 2; count++) {
+      try {
+        runtime.dispose()
+      } catch (error) {
+        errors.push(String(error))
+      }
+    }
+    return { defaultView: root.defaultView, errors, ready: await runtime.ready().then(() => 'ready', error => error.code) }
+  }, compileProgram())
+  expect(result).toEqual({ defaultView: null, errors: [], ready: 'RUNTIME_DISPOSED' })
+})

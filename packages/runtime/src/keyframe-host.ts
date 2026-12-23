@@ -55,7 +55,13 @@ export default class KeyframeHost {
     const order = this.definitions().indexOf(definition)
     const parent = this.parent(definition, order)
     if (!parent) return
-    const index = parent.insertRule(text, this.insertionIndex(parent, order))
+    let index: number
+    try {
+      index = parent.insertRule(text, this.insertionIndex(parent, order))
+    } catch (error) {
+      this.removeEmptyContainer(parent)
+      throw error
+    }
     const native = parent.cssRules[index]
     this.order.set(native, order)
     return native
@@ -74,6 +80,17 @@ export default class KeyframeHost {
     const index = [...parent.cssRules].indexOf(native)
     if (index >= 0) parent.deleteRule(index)
     this.order.delete(native)
+    this.removeEmptyContainer(parent)
+  }
+
+  /** A container placed for keyframes goes with its last one, like in the engine's CSS. */
+  private removeEmptyContainer(parent: Parent) {
+    for (const [id, container] of this.containers) {
+      if (container !== parent || container.cssRules.length) continue
+      this.containers.delete(id)
+      this.remove(container)
+      return
+    }
   }
 
   /** Claims the pre-rendered rule of `id`, with its containers, from the runtime stylesheet. */

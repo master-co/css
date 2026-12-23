@@ -22,6 +22,8 @@ export default class RuntimeLayer {
   private readonly byKey = new Map<string, RuntimeLayerRule>()
   private offsets: number[] | undefined
   private nodeCount = 0
+  /** Rules without exactly one node: several, or none when the browser rejected them. */
+  private irregularCount = 0
   native: CSSLayerBlockRule | null = null
 
   constructor(
@@ -49,6 +51,7 @@ export default class RuntimeLayer {
     const count = getRuleNodeCount(rule)
     const nativeIndex = this.nativeIndex(index)
     if (count !== 1) {
+      this.irregularCount++
       this.offsets ??= Array.from({ length: this.rules.length }, (_, index) => index)
     }
     if (this.offsets) {
@@ -88,7 +91,8 @@ export default class RuntimeLayer {
     this.rules.splice(foundIndex, 1)
     this.byKey.delete(key)
     this.nodeCount -= count
-    if (this.nodeCount === this.rules.length) this.offsets = undefined
+    if (count !== 1) this.irregularCount--
+    if (!this.irregularCount) this.offsets = undefined
     if (this.offsets) {
       this.offsets.splice(foundIndex, 1)
       for (let next = foundIndex; next < this.offsets.length; next++) {
@@ -104,6 +108,7 @@ export default class RuntimeLayer {
     this.byKey.clear()
     this.offsets = undefined
     this.nodeCount = 0
+    this.irregularCount = 0
   }
 
   reset() {

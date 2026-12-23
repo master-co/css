@@ -5,5 +5,3 @@ import RuntimeLayer from './layer'
  * resources, and lifecycle are owned by the Rust engine session.
  */
 export default class RuntimeUtilityLayer extends RuntimeLayer { }
-
-export declare type RuntimeUtilityLayerInstance = RuntimeUtilityLayer

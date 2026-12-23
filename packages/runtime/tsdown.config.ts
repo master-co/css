@@ -84,6 +84,8 @@ export default defineConfig([
       index: 'src/index.ts'
     },
     platform: 'browser',
+    // The browser platform would resolve it to "development" here; applications decide it.
+    define: { 'process.env.NODE_ENV': 'process.env.NODE_ENV' },
     tsconfig: './tsconfig.prod.json',
     dts: false,
     plugins: [browserBindingLoader, defaultProgram],

@@ -88,13 +88,7 @@ export default class RuntimeHost {
   protected readonly utilitiesLayer = new RuntimeUtilityLayer('utilities', this.insertRuntimeLayerRule, this.deleteRuntimeLayerRule)
   private readonly keyframeHost: KeyframeHost
   protected readonly keyframes = new RuntimeLayer('keyframes',
-    (_layer, rule) => {
-      rule.nativeNodeCount = 0
-      try {
-        rule.native = this.keyframeHost.insert(rule.key, rule.text)
-        rule.nativeNodeCount = rule.native ? 1 : 0
-      } catch (error) { console.error(error, rule) }
-    },
+    (_layer, rule) => this.insertKeyframeRule(rule),
     (_layer, rule) => this.keyframeHost.remove(rule.native))
   protected readonly classUtilities = new Map<string, HydratedGeneratedRule[]>()
   private readonly ruleClasses = new Map<HydratedGeneratedRule, string | Set<string>>()
@@ -157,12 +151,6 @@ export default class RuntimeHost {
 
   protected adoptEmittedGlobals(emittedGlobals: MasterCSSEmittedGlobals) {
     Object.assign(this.emittedGlobals, cloneEmittedGlobals(emittedGlobals))
-  }
-
-  protected replaceEmittedGlobals(emittedGlobals: MasterCSSEmittedGlobals) {
-    const transition = this.engine.replaceEmittedGlobals(emittedGlobals)
-    Object.assign(this.emittedGlobals, cloneEmittedGlobals(emittedGlobals))
-    this.applyTransition(transition)
   }
 
   protected setHydrationManifest(hydrationManifest?: MasterCSSHydrationManifest): this {
@@ -289,6 +277,17 @@ export default class RuntimeHost {
     for (const rule of this.keyframes.rules) this.keyframeHost.remove(rule.native)
   }
 
+  /** A rule the browser rejects stays without a native one and costs no other rule. */
+  private insertKeyframeRule(rule: RuntimeLayerRule) {
+    rule.nativeNodeCount = 0
+    try {
+      rule.native = this.keyframeHost.insert(rule.key, rule.text)
+      rule.nativeNodeCount = rule.native ? 1 : 0
+    } catch (error) {
+      console.error(error, rule)
+    }
+  }
+
   /** Places keyframes rules the runtime stylesheet lost or could not take yet. */
   protected reconcileKeyframeRules() {
     // Keyframe rules come from the engine, which reconciles them when it starts.
@@ -301,9 +300,9 @@ export default class RuntimeHost {
       if (rule.native && claimed.has(rule.native)) continue
       this.keyframeHost.remove(rule.native)
       rule.native = this.keyframeHost.adopt(rule.key, claimed)
-        || this.keyframeHost.insert(rule.key, rule.text)
+      if (rule.native) rule.nativeNodeCount = 1
+      else this.insertKeyframeRule(rule)
       if (rule.native) claimed.add(rule.native)
-      rule.nativeNodeCount = rule.native ? 1 : 0
     }
   }
 
@@ -441,7 +440,8 @@ export default class RuntimeHost {
 
     const nativeLayers = new Map<string, CSSLayerBlockRule>()
     for (const rule of sheet.cssRules) {
-      if (isLayerBlockRule(rule)) nativeLayers.set(rule.name, rule)
+      // Keyframes declared in a layer of the same name follow in a block of their own.
+      if (isLayerBlockRule(rule) && !nativeLayers.has(rule.name)) nativeLayers.set(rule.name, rule)
     }
     this.themeLayer.native = nativeLayers.get(THEME_TOKENS_LAYER) || null
     this.themeLayer.resourceText = snapshot.resources.themeText || ''

@@ -5,7 +5,6 @@ export default function debugRuntimeMutation(
   records: MutationRecord[],
   classCounts: Map<string, number>,
   root: Document | ShadowRoot,
-  host: Element,
   snapshot: MasterCSSRuntimeSnapshot
 ) {
   const actualClassCounts: any = {}
@@ -17,13 +16,10 @@ export default function debugRuntimeMutation(
       actualClassCounts[className] = 1
     }
   }
-  (root.constructor.name === 'HTMLDocument' ? host : root)
-    .querySelectorAll('[class]')
-    .forEach((element) => {
-      element.classList.forEach(resolveClass)
-    })
-
-  host.classList.forEach(resolveClass)
+  // The elements the runtime counts: a shadow host's own classes belong to its outer root.
+  root.querySelectorAll('[class]').forEach((element) => {
+    element.classList.forEach(resolveClass)
+  })
 
   for (const className in actualClassCounts) {
     const eachCount = snapshot.usageCounts[className]
@@ -58,7 +54,8 @@ function serializeMutations(mutations: MutationRecord[]) {
       target: {
         tagName: (target as Element).tagName,
         id: (target as Element).id,
-        classList: Array.from((target as Element).classList),
+        // A document or shadow root target has no classes.
+        classList: Array.from((target as Element).classList ?? []),
       },
       added: Array.from(m.addedNodes)
         .filter(n => n.nodeType === 1)

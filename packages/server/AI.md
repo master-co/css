@@ -35,14 +35,14 @@ session, and live CSS state are internal.
 - `src/render-html.ts`
 - `src/html-render-session.ts`
 - `src/create-server-renderer.ts`
-- `src/parse-html.ts` (internal)
+- `src/parse-html.ts`, `src/source-handler.ts`, `src/source-edits.ts` (internal)
 
 ## Risk Areas
 
 - HTML entity decoding in class names.
 - Existing `style#master-css` replacement.
 - Injecting into documents without `<head>` or `<html>`.
-- Serialization preserving source expectations.
+- Source offsets: elements whose closing tag is omitted, unclosed placeholders, and pages that end inside a tag.
 - Fixture `generated.css` output changes.
 - Hydration manifest v5 `classNames`: rendered rule-producing classes in rule order, rendered classes without rules, rule-free classes referenced by the page's generated rule `selectorText` (`EngineSession::class_names_without_rules_in()`), then rule-free classes referenced by project selectors (`selector_class_names_without_rules()`, computed once per render session). A missing class makes a progressive page start its runtime engine; a reordered one changes resource discovery. Whether to inject or externalize the manifest follows the snapshot's rules.
 
@@ -51,7 +51,9 @@ session, and live CSS state are internal.
 - Keep CSS generation semantics in the engine.
 - Preserve sorted CSS output.
 - Update existing `style#master-css` instead of injecting duplicates.
-- Replace the parser/serializer only for a demonstrated need.
+- Edit the page source by offsets and never reserialize it: htmlparser2 follows neither the CDATA, script-escaping nor optional-tag rules of browsers, so a serialized page can differ from the authored DOM.
+- Insert into the document's own `<head>`, or after the doctype when a page has neither `<html>` nor `<head>`.
+- Replace the parser only for a demonstrated need.
 - Treat `className` as HTML class only when required.
 
 ## Validation

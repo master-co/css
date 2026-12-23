@@ -391,3 +391,42 @@ test('loads the engine at start when eager startup is requested', async ({ page 
     programLoads: globalThis.__MASTER_CSS_RUNTIME_PROGRAM_LOADS__
   }))).toEqual({ engine: 'ready', programLoads: 1 })
 })
+
+test('a restart on a stylesheet the engine changed keeps every class and its keyframes styled', async ({ page }) => {
+  const classNames = ['(display:block)', '(animation:fade_1s)']
+  const { loaderURL } = await openPrerenderedPage(page, '<p id="target" class="(display:block) (animation:fade_1s)"></p>', classNames)
+  await startDeferredRuntime(page, loaderURL)
+  const keyframes = () => page.evaluate(() => [...document.querySelector<HTMLStyleElement>('#master-css')!.sheet!.cssRules]
+    .filter(rule => rule.constructor.name === 'CSSKeyframesRule').length)
+  await page.evaluate(async () => {
+    const runtime = globalThis.__MASTER_CSS_RUNTIME_TEST__
+    await runtime.ready()
+    document.getElementById('target')!.classList.remove('(display:block)')
+  })
+  await waitForFrames(page)
+  await page.evaluate(() => {
+    const runtime = globalThis.__MASTER_CSS_RUNTIME_TEST__
+    runtime.flushRetainedClassRules()
+    runtime.dispose()
+  })
+  // The page keeps its pre-rendered animation while no runtime owns it.
+  expect(await keyframes()).toBe(1)
+  await startDeferredRuntime(page, loaderURL)
+  await page.evaluate(() => document.getElementById('target')!.classList.add('(display:block)'))
+  await waitForFrames(page)
+  expect(await page.locator('#target').evaluate((element) => {
+    element.append('x')
+    return { display: getComputedStyle(element).display, rule: [...document.querySelector<HTMLStyleElement>('#master-css')!.sheet!.cssRules].some(rule => rule.cssText.includes('display: block')) }
+  })).toEqual({ display: 'block', rule: true })
+  expect(await keyframes()).toBe(1)
+})
+
+test('observing again after disconnect() hydrates the pre-rendered keyframes again', async ({ page }) => {
+  const { loaderURL } = await openPrerenderedPage(page, '<p class="(animation:fade_1s)"></p>', ['(animation:fade_1s)'])
+  await startDeferredRuntime(page, loaderURL, { engine: 'eager' })
+  expect(await page.evaluate(() => {
+    const runtime = globalThis.__MASTER_CSS_RUNTIME_TEST__
+    runtime.disconnect().observe()
+    return runtime.snapshot().hydration
+  })).toEqual({ state: 'progressive', manifestLoaded: true })
+})

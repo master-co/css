@@ -1,6 +1,10 @@
 import { test, expect } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { createServer, type ServerResponse } from 'node:http'
+import { renderClassNamesSync } from '@master/css/node'
+import defaultManifestJSON from '@master/css-preset/default-manifest.json' with { type: 'json' }
+import type { MasterCSSManifest } from '@master/css-schema/manifest'
+import { serializeMasterCSSHydrationManifest } from '@master/css-schema/hydration-manifest'
 
 const runtimeScript = readFileSync(new URL('../dist/global.min.js', import.meta.url))
 const defaultProgram = readFileSync(new URL('../dist/default-program.bin', import.meta.url))
@@ -114,4 +118,75 @@ test('keeps streamed HTML hidden until all initial classes can be rendered', asy
     server.closeAllConnections()
     await new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve()))
   }
+})
+
+for (const [name, script, engine, programRequests] of [
+  ['blocking', '<script src="/runtime/global.min.js"></script>', 'ready', 1],
+  ['deferred', '<script defer src="/runtime/global.min.js"></script>', 'deferred', 0]
+] as const) {
+  test(`hydrates pre-rendered CSS that follows a ${name} script in the head`, async ({ page }) => {
+    const origin = 'https://assets.example'
+    const warnings: string[] = []
+    page.on('console', message => { if (['warning', 'error'].includes(message.type())) warnings.push(message.text()) })
+    const requests: string[] = []
+    const { cssText, hydrationManifest } = renderClassNamesSync(['font-5xl'], { manifest: defaultManifestJSON as unknown as MasterCSSManifest })
+    await page.route(`${origin}/**`, (route) => {
+      const { pathname } = new URL(route.request().url())
+      if (pathname === '/runtime/global.min.js') return route.fulfill({ contentType: 'text/javascript', body: runtimeScript })
+      if (pathname === '/runtime/default-program.bin') {
+        requests.push(pathname)
+        return route.fulfill({ contentType: 'application/octet-stream', body: defaultProgram })
+      }
+      return route.fulfill({
+        contentType: 'text/html',
+        // `@master/css-server` appends its elements to the head, after the page's own scripts.
+        body: `<!doctype html><html><head><link rel="icon" href="data:,">${script}<style id="master-css" data-rendered>${cssText}</style>`
+          + `<script type="application/json" id="master-css-hydration-manifest">${serializeMasterCSSHydrationManifest(hydrationManifest)}</script>`
+          + '</head><body><h1 class="font-5xl">Hello World</h1></body></html>'
+      })
+    })
+    await page.goto(`${origin}/`)
+    await page.waitForFunction(() => globalThis.masterCSSRuntime?.snapshot().observing)
+    expect(await page.evaluate(() => {
+      const { engine, hydration } = globalThis.masterCSSRuntime!.snapshot()
+      return { engine, hydration, rendered: document.querySelector('style#master-css')!.hasAttribute('data-rendered') }
+    })).toEqual({ engine, hydration: { state: 'progressive', manifestLoaded: true }, rendered: true })
+    expect(requests).toHaveLength(programRequests)
+    expect(warnings).toEqual([])
+  })
+}
+
+test('a page that disposes the runtime while its manifest loads stays without one', async ({ page }) => {
+  const origin = 'https://assets.example'
+  const errors: string[] = []
+  page.on('console', message => { if (message.type() === 'error') errors.push(message.text()) })
+  const { cssText, hydrationManifest } = renderClassNamesSync(['font-5xl'], { manifest: defaultManifestJSON as unknown as MasterCSSManifest })
+  let releaseManifest!: () => void
+  const manifestReleased = new Promise<void>(resolve => { releaseManifest = resolve })
+  await page.route(`${origin}/**`, async (route) => {
+    const { pathname } = new URL(route.request().url())
+    if (pathname === '/runtime/global.min.js') return route.fulfill({ contentType: 'text/javascript', body: runtimeScript })
+    if (pathname === '/runtime/default-program.bin') return route.fulfill({ contentType: 'application/octet-stream', body: defaultProgram })
+    if (pathname === '/manifest.json') {
+      await manifestReleased
+      return route.fulfill({ contentType: 'application/json', body: serializeMasterCSSHydrationManifest(hydrationManifest) })
+    }
+    return route.fulfill({
+      contentType: 'text/html',
+      body: '<!doctype html><html><head><link rel="icon" href="data:,"><script src="/runtime/global.min.js"></script>'
+        + `<style id="master-css" data-master-css-hydration-manifest="/manifest.json">${cssText}</style>`
+        + '</head><body><h1 class="font-5xl">Hello World</h1></body></html>'
+    })
+  })
+  const manifestRequested = page.waitForRequest(`${origin}/manifest.json`)
+  await page.goto(`${origin}/`)
+  await manifestRequested
+  await page.waitForFunction(() => globalThis.masterCSSRuntime)
+  await page.evaluate(() => globalThis.masterCSSRuntime!.dispose())
+  const manifestLoaded = page.waitForResponse(`${origin}/manifest.json`)
+  releaseManifest()
+  await (await manifestLoaded).finished()
+  await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 100)))
+  expect(await page.evaluate(() => Boolean(globalThis.masterCSSRuntime))).toBe(false)
+  expect(errors).toEqual([])
 })

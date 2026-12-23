@@ -436,3 +436,49 @@ test('registers emittedGlobals counts once on a new runtime', async ({ page }) =
   expect(result.variables).toMatchObject({ 'color-primary': 1 })
   expect(result.variableCounts).toMatchObject({ 'color-primary': 1 })
 })
+
+test('a disposed runtime cannot observe again', async ({ page }) => {
+  await init(page)
+  expect(await page.evaluate(() => {
+    const runtime = globalThis.__MASTER_CSS_RUNTIME_TEST__
+    runtime.dispose()
+    let code: string | undefined
+    try {
+      runtime.observe()
+    } catch (error) {
+      code = (error as { code?: string }).code
+    }
+    const { observing } = runtime as unknown as { observing: boolean }
+    return { code, observing, styles: document.querySelectorAll('style#master-css').length }
+  })).toEqual({ code: 'RUNTIME_DISPOSED', observing: false, styles: 0 })
+})
+
+test('releases classes without rules from the engine once they leave the document', async ({ page }) => {
+  await init(page)
+  const result = await page.evaluate(async () => {
+    const runtime = globalThis.__MASTER_CSS_RUNTIME_TEST__
+    const { bindingEngine: engine } = runtime as unknown as {
+      bindingEngine: { ensureClassRules(names: readonly string[]): unknown, deleteClassRules(names: readonly string[]): unknown }
+    }
+    const held = new Set<string>()
+    const { ensureClassRules, deleteClassRules } = engine
+    engine.ensureClassRules = (names) => { names.forEach(name => held.add(name)); return ensureClassRules.call(engine, names) }
+    engine.deleteClassRules = (names) => { names.forEach(name => held.delete(name)); return deleteClassRules.call(engine, names) }
+    const frames = async (count: number) => {
+      for (let index = 0; index < count; index++) await new Promise(resolve => requestAnimationFrame(resolve))
+    }
+    const element = document.createElement('p')
+    document.body.append(element)
+    let peak = 0
+    for (let index = 0; index < 5; index++) {
+      element.className = `css-generated-${index} state`
+      await frames(4)
+      peak = Math.max(peak, held.size)
+    }
+    const connected = [...held].sort()
+    element.remove()
+    await frames(4)
+    return { peak, connected, held: held.size }
+  })
+  expect(result).toEqual({ peak: 2, connected: ['css-generated-4', 'state'], held: 0 })
+})

@@ -180,6 +180,16 @@ test('returns a complete final chunk when no prefix can be emitted safely', () =
   expect(ended.result.cssText).toBe("@layer utilities{.\\(display\\:block\\){display:block}}")
 })
 
+test('buffers a long stream that has no canonical prefix in linear time', () => {
+  using session = createHTMLRenderSession({ manifest: defaultManifest })
+  session.write('<!doctype html><html lang="en"><head></head><body class="block">')
+  const chunk = '<p>x</p>'.repeat(32)
+  const startedAt = performance.now()
+  // 2 MB took about four seconds when every write matched the whole buffer again.
+  for (let index = 0; index < 8192; index++) session.write(chunk)
+  expect(performance.now() - startedAt).toBeLessThan(1000)
+})
+
 test('renders on-demand keyframes with the page CSS and leaves native ones to their stylesheet', async () => {
   const { compileRenderedStylesheet } = await import('@master/css-compiler/stylesheet')
   const compiled = await compileRenderedStylesheet('/ssr.css', '@prune native;@layer motion{@keyframes probe{to{opacity:.25}}}@keyframes spin{to{rotate:1turn}}@layer motion{@keyframes spin{to{rotate:-1turn}}}', {

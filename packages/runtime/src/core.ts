@@ -114,6 +114,8 @@ function runtimeDisposedError() {
 export class MasterCSSRuntime extends RuntimeHost implements Disposable {
   static #instances = new WeakMap<Document | ShadowRoot, MasterCSSRuntime>()
   static #starts = new WeakMap<Document | ShadowRoot, PendingRuntimeStart>()
+  /** Pre-rendered styles an engine took over: their manifest no longer tells which classes have CSS. */
+  static #engineStyles = new WeakSet<HTMLStyleElement>()
 
   private readonly classCounts = new Map<string, number>()
   private readonly retainedClassNames = new Set<string>()
@@ -236,7 +238,8 @@ export class MasterCSSRuntime extends RuntimeHost implements Disposable {
         return loaded
       })
     // Only a pre-rendered stylesheet can defer the engine; its hydration manifest decides.
-    const deferrable = options.engine !== 'eager' && Boolean(findRuntimeStyleElement(root))
+    const style = findRuntimeStyleElement(root)
+    const deferrable = options.engine !== 'eager' && style !== null && !MasterCSSRuntime.#engineStyles.has(style)
     const enginePromise = deferrable ? undefined : startEngine()
     const hydrationPromise = resolveHydrationManifest(root, options.hydrationManifest)
 
@@ -369,22 +372,22 @@ export class MasterCSSRuntime extends RuntimeHost implements Disposable {
   private register(): this {
     const registered = MasterCSSRuntime.#instances.get(this.root) === this
     MasterCSSRuntime.#instances.set(this.root, this)
-    if (isDocumentRoot(this.root)) {
-      this.root.defaultView!.globalThis.masterCSSRuntime = this.getGlobalFacade()
-    }
+    const view = this.getRootWindow()
+    if (view) view.masterCSSRuntime = this.getGlobalFacade()
     if (!registered && process.env.NODE_ENV === 'development') debugRuntimeCreated(this)
     return this
   }
 
   private unregister(): this {
     MasterCSSRuntime.#instances.delete(this.root)
-    if (
-      isDocumentRoot(this.root)
-      && this.root.defaultView!.globalThis.masterCSSRuntime === this.globalFacade
-    ) {
-      this.root.defaultView!.globalThis.masterCSSRuntime = undefined
-    }
+    const view = this.getRootWindow()
+    if (view && view.masterCSSRuntime === this.globalFacade) view.masterCSSRuntime = undefined
     return this
+  }
+
+  /** The window a document runtime registers on; a removed iframe's document has none. */
+  private getRootWindow() {
+    return isDocumentRoot(this.root) ? this.root.defaultView?.globalThis : undefined
   }
 
   private getGlobalFacade(): MasterCSSRuntimeFacade {
@@ -703,6 +706,7 @@ export class MasterCSSRuntime extends RuntimeHost implements Disposable {
 
   private retainRemovedClassRules(classNames: string[]) {
     const release: string[] = []
+    const ruleless: string[] = []
     for (const className of classNames) {
       if (this.classCounts.has(className)) continue
       // Rust's rule IR identifies animation roots. A warm utility cache must
@@ -712,11 +716,16 @@ export class MasterCSSRuntime extends RuntimeHost implements Disposable {
         continue
       }
       const retainedRule = this.retainedClassRules.get(className) || this.estimateRetainedClassRule(className)
-      if (!retainedRule) continue
+      if (!retainedRule) {
+        ruleless.push(className)
+        continue
+      }
       this.retainedClassNames.add(className)
       this.retainedClassRules.set(className, retainedRule)
     }
     if (release.length) this.deleteClassRules(release)
+    // The engine remembers these too, and replays them on every refresh; the CSSOM has nothing to update.
+    if (ruleless.length) this.engine.deleteClassRules(ruleless)
     this.scheduleRetainedClassRuleCleanup()
   }
 
@@ -793,7 +802,7 @@ export class MasterCSSRuntime extends RuntimeHost implements Disposable {
       queueAdded: (classNames) => this.queueAddedClassNames(classNames),
       queueRemoved: (classNames) => this.queueRemovedClassNames(classNames),
       cancelAdded: (classNames) => this.cancelPendingAddedClassNames(classNames),
-      debug: () => [this.root, this.host, this.snapshot()]
+      debug: () => [this.root, this.snapshot()]
     })
   }
 
@@ -828,6 +837,7 @@ export class MasterCSSRuntime extends RuntimeHost implements Disposable {
   }
 
   observe(): this {
+    if (this.disposed) throw runtimeDisposedError()
     if (this.observing) return this
     this.detectRuntimeStyle()
     const connectedNames = this.collectConnectedClasses()
@@ -855,11 +865,12 @@ export class MasterCSSRuntime extends RuntimeHost implements Disposable {
     if (activeClassNames.length) this.bindingEngine?.deleteClassRules(activeClassNames)
     this.classCounts.clear()
     this.classTracker.reset()
-    this.clearKeyframeRules()
     this.resetHostRuleState()
     if (!this.progressive) {
       this.style?.remove()
       this.style = null
+    } else if (this.style && this.bindingEngine) {
+      MasterCSSRuntime.#engineStyles.add(this.style)
     }
     if (process.env.NODE_ENV === 'development') debugRuntimeDisconnected(this)
     return this
@@ -965,10 +976,10 @@ export class MasterCSSRuntime extends RuntimeHost implements Disposable {
 
   dispose() {
     if (this.disposed) return
+    this.disposed = true
     this.disconnect()
     this.bindingEngine?.dispose()
     this.unregister()
-    this.disposed = true
     if (process.env.NODE_ENV === 'development') debugRuntimeDestroyed(this)
   }
 

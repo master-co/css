@@ -118,3 +118,48 @@ test.each([
   const result = renderHTML(`<html><head>${open}@layer theme{:root,:host{--color-white:#fff}}</style></head><body><div class="bg-white"></div></body></html>`, { manifest })
   expect(result.cssText.includes('--color-white:'), result.cssText).toBe(!delivered)
 })
+
+test.each([
+  ['<template>', '</template>', false],
+  ['<template shadowrootmode="open">', '</template>', false],
+  ['<noscript>', '</noscript>', false],
+  ['<svg>', '</svg>', true]
+])('native styles inside %s count only when they apply to the document', (open, close, delivered) => {
+  const theme = '@layer theme{:root,:host{--color-white:#fff}}'
+  const page = (content: string) => `<html><head></head><body><div class="bg-white">${open}${content}${close}</div></body></html>`
+  expect(renderHTML(page(`<style>${theme}</style>`), { manifest }).cssText.includes('--color-white:')).toBe(!delivered)
+  if (delivered) return
+  const linked = renderHTML(page('<link rel="stylesheet" href="/a.css">'), {
+    manifest,
+    stylesheets: [{ href: '/a.css', css: theme }]
+  })
+  expect(linked.cssText).toContain('--color-white:')
+})
+
+test('unparsable stylesheet and import URLs link nothing', () => {
+  const css = '@layer theme{:root,:host{--color-white:#fff}}'
+  const page = '<html><head><link rel="stylesheet" href="/a.css"></head><body><div class="bg-white"></div></body></html>'
+  const result = renderHTML(page, {
+    manifest,
+    stylesheets: [{ href: 'http://[', css: '' }, { href: '/a.css', css: '', imports: ['http://[', 'b.css'] }, { href: '/b.css', css }],
+    documentURL: 'https://example.com/'
+  })
+  expect(result.cssText).toContain('.bg-white')
+  expect(result.cssText).not.toContain('--color-white:')
+})
+
+test.each([
+  ['<base href="https://cdn.example/x/"><link rel="stylesheet" href="/a.css">', false],
+  ['<base href="https://cdn.example/x/"><link rel="stylesheet" href="b.css">', true],
+  ['<base target="_top"><base href="/x/"><base href="/y/"><link rel="stylesheet" href="../a.css">', true],
+  ['<template><base href="https://cdn.example/"></template><link rel="stylesheet" href="/a.css">', true],
+  ['<base href="http://["><link rel="stylesheet" href="/a.css">', true]
+])('linked stylesheets resolve against the document base URL: %s', (head, delivered) => {
+  const css = '@layer theme{:root,:host{--color-white:#fff}}'
+  const result = renderHTML(`<html><head>${head}</head><body><div class="bg-white"></div></body></html>`, {
+    manifest,
+    stylesheets: [{ href: '/a.css', css }, { href: 'https://cdn.example/x/b.css', css }],
+    documentURL: 'https://example.com/'
+  })
+  expect(result.cssText.includes('--color-white:'), result.cssText).toBe(!delivered)
+})

@@ -1,4 +1,5 @@
 import { MasterCSSRuntime } from './core'
+import { resolveHydrationManifest } from './hydration'
 
 function resolveDefaultProgramURL(scriptURL: string) {
   const defaultProgramURL = new URL(scriptURL)
@@ -39,7 +40,8 @@ async function loadDefaultProgram(defaultProgramURL: URL): Promise<ArrayBuffer> 
 const currentScript = document.currentScript as HTMLScriptElement | null
 // Start loading immediately, but scan only once the initial document is parsed.
 // A cached program can otherwise reveal a streamed page before its body arrives.
-const documentReady = document.readyState === 'loading'
+const documentLoading = document.readyState === 'loading'
+const documentReady = documentLoading
   ? new Promise<void>(resolve => document.addEventListener('DOMContentLoaded', () => resolve(), { once: true }))
   : Promise.resolve()
 
@@ -47,12 +49,20 @@ if (currentScript?.src) {
   const defaultProgramURL = resolveDefaultProgramURL(currentScript.src)
   // The runtime fetches the program when its engine starts, which progressive
   // pages defer.
+  const program = () => loadDefaultProgram(defaultProgramURL)
   void MasterCSSRuntime.start({
-    program: () => loadDefaultProgram(defaultProgramURL),
+    program,
     onDiagnostic: diagnostic => console.error(diagnostic)
   })
     .then(async (runtime) => {
       await documentReady
+      // A blocking script runs before the pre-rendered CSS and manifest after it are parsed.
+      const hydrationManifest = documentLoading
+        ? await resolveHydrationManifest(document, undefined).catch(error => console.error(error))
+        : undefined
+      // The page may have disposed the runtime meanwhile.
+      if (!globalThis.masterCSSRuntime) return
+      if (hydrationManifest) await MasterCSSRuntime.start({ program, hydrationManifest })
       runtime.observe()
     })
     .catch((error) => {

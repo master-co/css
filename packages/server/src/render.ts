@@ -7,10 +7,16 @@ import {
   type MasterCSSHydrationManifest
 } from '@master/css-schema/hydration-manifest'
 import { MASTER_CSS_RUNTIME_STYLE_ID } from '@master/css-schema/runtime-style'
-import { Element, Text, type ChildNode } from 'domhandler'
-import serialize from 'dom-serializer'
-import { isPlaceholderContext, type default as parseHTML } from './parse-html'
+import type { ParsedHTML } from './parse-html'
 import type { MasterCSSServerStylesheet } from './native-stylesheets'
+import {
+  applySourceEdits,
+  escapeAttributeValue,
+  openingTag,
+  removeElement,
+  replaceElement,
+  type SourceEdit
+} from './source-edits'
 
 export type MasterCSSExternalHydrationManifestSource =
   | string
@@ -44,75 +50,34 @@ export interface MasterCSSHTMLRenderResult {
   readonly diagnostics: readonly MasterCSSDiagnostic[]
 }
 
-function hydrationScript(hydrationManifest: MasterCSSHydrationManifest) {
-  return new Element('script', {
-    type: 'application/json',
-    id: MASTER_CSS_HYDRATION_MANIFEST_SCRIPT_ID
-  }, [new Text(serializeMasterCSSHydrationManifest(hydrationManifest))])
+/** Elements a `<head>` may hold; any other one ends a head whose closing tag is omitted. */
+const HEAD_CONTENT = new Set(['base', 'link', 'meta', 'noscript', 'template', 'title'])
+
+function headEnd({ element, contentEnd, closed }: NonNullable<ParsedHTML['headElement']>) {
+  if (closed) return contentEnd
+  const next = element.childNodes.find(node => node.type === 'text'
+    ? node.data.trim()
+    : node.type === 'tag' && !HEAD_CONTENT.has(node.name))
+  return next?.startIndex ?? contentEnd
 }
 
-function isHydrationScript(node: ChildNode): node is Element {
-  return node.type === 'script'
-    && node.name === 'script'
-    && node.attribs.id === MASTER_CSS_HYDRATION_MANIFEST_SCRIPT_ID
-    && isPlaceholderContext(node)
-}
-
-function findHydrationScripts(
-  childNodes: ChildNode[],
-  matches: { element: Element, childNodes: ChildNode[], index: number }[] = []
-) {
-  for (let index = 0; index < childNodes.length; index++) {
-    const node = childNodes[index]
-    if (isHydrationScript(node)) matches.push({ element: node, childNodes, index })
-    if ('childNodes' in node) findHydrationScripts(node.childNodes, matches)
-  }
-  return matches
-}
-
-function removeHydrationScripts(nodes: ChildNode[]) {
-  const scripts = findHydrationScripts(nodes)
-  for (let index = scripts.length - 1; index >= 0; index--) {
-    const script = scripts[index]
-    script.childNodes.splice(script.index, 1)
-  }
-}
-
-function removeNode(nodes: ChildNode[], target: ChildNode): boolean {
-  const index = nodes.indexOf(target)
-  if (index !== -1) {
-    nodes.splice(index, 1)
-    return true
-  }
+/** Fragments start with the inserted elements, but nothing may precede a doctype: browsers would use quirks mode. */
+function documentStart(nodes: ParsedHTML['nodes']) {
   for (const node of nodes) {
-    if ('childNodes' in node && removeNode(node.childNodes, target)) return true
+    if (node.type === 'directive') {
+      if (node.name === '!doctype') return node.endIndex! + 1
+    } else if (node.type !== 'comment' && !(node.type === 'text' && !node.data.trim())) break
   }
-  return false
+  return 0
 }
 
-function injectHydrationScript(
-  nodes: ChildNode[],
-  htmlElement: Element | null,
-  headElement: Element | null,
-  styleElement: Element | null,
-  hydrationManifest: MasterCSSHydrationManifest
-) {
-  if (styleElement) delete styleElement.attribs[MASTER_CSS_HYDRATION_MANIFEST_ATTR]
-  const scripts = findHydrationScripts(nodes)
-  if (scripts.length) {
-    const [first, ...duplicates] = scripts
-    first.element.attribs.type = 'application/json'
-    first.element.childNodes = [new Text(serializeMasterCSSHydrationManifest(hydrationManifest))]
-    for (let index = duplicates.length - 1; index >= 0; index--) {
-      const duplicate = duplicates[index]
-      duplicate.childNodes.splice(duplicate.index, 1)
-    }
-    return
-  }
-  const script = hydrationScript(hydrationManifest)
-  if (headElement) headElement.childNodes.push(script)
-  else if (htmlElement) htmlElement.childNodes.unshift(new Element('head', {}, [script]))
-  else nodes.unshift(script)
+function insertIntoHead({ nodes, htmlElement, headElement }: ParsedHTML, style: string, script: string): SourceEdit {
+  const [offset, text] = headElement
+    ? [headEnd(headElement), style + script]
+    : htmlElement
+      ? [htmlElement.contentStart, `<head>${style}${script}</head>`]
+      : [documentStart(nodes), script + style]
+  return { start: offset, end: offset, text }
 }
 
 function externalSource(
@@ -152,65 +117,60 @@ function styleText(css: string) {
 
 export function renderHTMLWithSnapshot(
   html: string,
-  context: ReturnType<typeof parseHTML>,
+  document: ParsedHTML,
   snapshot: MasterCSSRenderSnapshot | undefined,
   options: MasterCSSHTMLDocumentOptions
 ) {
-  const { nodes, htmlElement, classes: classNames } = context
-  let { headElement, styleElement } = context
+  const { styleElement, hydrationScripts, classes: classNames } = document
   const hydrationOption = options.hydrationManifest ?? 'return'
   const hydrationManifest = hydrationOption === false
     ? undefined
     : snapshot?.hydrationManifest as MasterCSSHydrationManifest | undefined
   const external = typeof hydrationOption === 'object' ? hydrationOption : undefined
-
   // Injected and external manifests own the document's hydration scripts: a
   // re-rendered page with nothing to hydrate must not keep a stale one.
   const ownsHydrationScripts = hydrationOption === 'inject' || external !== undefined
+  const edits: SourceEdit[] = []
+
   if (!snapshot?.cssText) {
-    if (ownsHydrationScripts && styleElement) {
-      removeNode(nodes, styleElement)
-      styleElement = null
+    if (styleElement && ownsHydrationScripts) {
+      edits.push(removeElement(styleElement))
+    } else if (styleElement && (styleElement.element.attribs[MASTER_CSS_HYDRATION_MANIFEST_ATTR] !== undefined
+      || html.slice(styleElement.contentStart, styleElement.contentEnd).trim())) {
+      edits.push(replaceElement(html, styleElement, '', { [MASTER_CSS_HYDRATION_MANIFEST_ATTR]: undefined }))
     }
-    const staleScripts = ownsHydrationScripts && findHydrationScripts(nodes).length > 0
-    if (staleScripts) removeHydrationScripts(nodes)
-    const nextHTML = external || staleScripts || styleElement !== context.styleElement
-      ? serialize(nodes, { decodeEntities: false, encodeEntities: false })
-      : html
-    return result(nextHTML, classNames, snapshot, hydrationManifest)
+    if (ownsHydrationScripts) edits.push(...hydrationScripts.map(removeElement))
+    return result(applySourceEdits(html, edits), classNames, snapshot, hydrationManifest)
   }
 
-  const safeStyleText = styleText(snapshot.cssText)
+  const hydrated = snapshot.rules.length ? hydrationManifest : undefined
+  const source = external && hydrated && escapeAttributeValue(externalSource(external, hydrated))
+  const script = hydrationOption === 'inject' && hydrated && serializeMasterCSSHydrationManifest(hydrated)
+
+  let insertedStyle = ''
+  let insertedScript = ''
+  const css = styleText(snapshot.cssText)
   if (styleElement) {
-    styleElement.childNodes = [new Text(safeStyleText)]
+    edits.push(replaceElement(html, styleElement, css, { [MASTER_CSS_HYDRATION_MANIFEST_ATTR]: source }))
   } else {
-    styleElement = new Element('style', { id: MASTER_CSS_RUNTIME_STYLE_ID }, [
-      new Text(safeStyleText)
-    ])
-    if (headElement) headElement.childNodes.push(styleElement)
-    else if (htmlElement) {
-      headElement = new Element('head', {}, [styleElement])
-      htmlElement.childNodes.unshift(headElement)
-    } else nodes.unshift(styleElement)
+    insertedStyle = openingTag('style', {
+      id: MASTER_CSS_RUNTIME_STYLE_ID,
+      ...(source === undefined ? {} : { [MASTER_CSS_HYDRATION_MANIFEST_ATTR]: source })
+    }) + css + '</style>'
   }
-
-  if (hydrationOption === 'inject' && hydrationManifest && snapshot.rules.length) {
-    injectHydrationScript(nodes, htmlElement, headElement, styleElement, hydrationManifest)
-  } else if (external && hydrationManifest && snapshot.rules.length) {
-    removeHydrationScripts(nodes)
-    styleElement.attribs[MASTER_CSS_HYDRATION_MANIFEST_ATTR] = externalSource(
-      external,
-      hydrationManifest
-    )
-  } else {
-    delete styleElement.attribs[MASTER_CSS_HYDRATION_MANIFEST_ATTR]
-    if (ownsHydrationScripts) removeHydrationScripts(nodes)
+  if (script) {
+    const [first, ...duplicates] = hydrationScripts
+    if (first) edits.push(replaceElement(html, first, script, { type: 'application/json' }), ...duplicates.map(removeElement))
+    else {
+      insertedScript = openingTag('script', {
+        type: 'application/json',
+        id: MASTER_CSS_HYDRATION_MANIFEST_SCRIPT_ID
+      }) + script + '</script>'
+    }
+  } else if (ownsHydrationScripts) {
+    edits.push(...hydrationScripts.map(removeElement))
   }
+  if (insertedStyle || insertedScript) edits.push(insertIntoHead(document, insertedStyle, insertedScript))
 
-  return result(
-    serialize(nodes, { decodeEntities: false, encodeEntities: false }),
-    classNames,
-    snapshot,
-    hydrationManifest
-  )
+  return result(applySourceEdits(html, edits), classNames, snapshot, hydrationManifest)
 }

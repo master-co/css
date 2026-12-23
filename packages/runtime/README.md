@@ -115,6 +115,8 @@ The program is fetched binary data, so its preload uses `as="fetch" crossorigin`
 
 The optional `hidden` attribute prevents the unstyled first paint. Handled startup failures, including a three-second timeout, reveal the content. If the runtime script itself cannot load or JavaScript is disabled, it cannot remove `hidden`; omit it when content must remain readable or use static CSS.
 
+Load the script with `defer` on a page that carries pre-rendered CSS and a hydration manifest. A blocking script in the `<head>` runs before that CSS is parsed, so it downloads the program even when the page never needs it; it still hydrates the CSS once the document is parsed.
+
 To try a local build, serve `packages/preset/src/base.css`, `dist/global.min.js`, and `dist/default-program.bin` in one directory. Replace the corresponding URLs above with relative URLs. The IIFE does not read global options or custom programs. Use ESM `await MasterCSSRuntime.start({ program, emittedGlobals })` for custom inputs.
 
 ## API
@@ -135,7 +137,7 @@ cssRuntime.observe()
 | --- | --- | --- |
 | `MasterCSSRuntime.start(options)` | `Promise<MasterCSSRuntime>` | Initializes or reuses the runtime for `options.root`. |
 | `ready()` | `Promise<this>` | Starts the engine if it is deferred and resolves when it is ready; rejects when engine startup fails, or with `RUNTIME_DISPOSED` after `dispose()`. |
-| `observe()` | `this` | Observes class attribute changes. |
+| `observe()` | `this` | Observes class attribute changes. Throws `RUNTIME_DISPOSED` after `dispose()`. |
 | `disconnect()` | `this` | Stops observation and clears non-hydrated runtime state. A pending engine startup continues. |
 | `refresh(program?, emittedGlobals?)` | `this` | Replaces the runtime program and, when provided, the emitted global CSS state; without a program it re-executes the current one. A deferred or failed runtime starts its engine from the new inputs; during engine startup the refresh is applied once the engine is ready. |
 | `ensureClassRules(classNames)` | `MasterCSSEngineTransition` | Synchronously ensures rules for a readonly class-name collection. |
@@ -168,6 +170,8 @@ cssRuntime.observe()
 ```
 
 `start()` resolves explicit, inline, or external hydration data before returning. When `style#master-css` has a valid, non-empty hydration manifest, the engine is deferred: `start()` does not load the engine module or the runtime program, and the runtime leaves the pre-rendered CSSOM untouched while it tracks class usage. The hydration manifest's `classNames` lists every server-rendered class, including ordinary authored CSS classes that generate no Master CSS rules, and classes that selectors reference without generating rules: state classes such as `active` in the page's generated rules, and project selector classes such as a `dark` mode class a page script adds. The first connected class outside that list starts the engine. The runtime then replays the listed classes in the engine, verifies the pre-rendered CSS against its output, generates the uncovered classes, and releases hydrated classes that are no longer connected. A page whose classes are all pre-rendered never downloads the engine.
+
+Pre-rendered CSS stays in the document after `disconnect()` and `dispose()`. Once an engine has worked on it, some of its rules may be released, so the next `start()` on the same `style#master-css` starts the engine at once to verify the CSS, and rebuilds it when it no longer matches.
 
 `snapshot().engine` reports `'deferred'`, `'loading'`, `'ready'`, or `'failed'`. While the engine is deferred or loading, `ensureClassRules()` and `deleteClassRules()` throw `RUNTIME_ENGINE_NOT_READY` and start the engine; call `await cssRuntime.ready()` before using them. Until the engine is ready, `snapshot().classRules` lists connected classes with their usage counts and no rules, `cssText` comes from `style#master-css`, and no layers are reported. If engine startup fails, `onDiagnostic` receives the failure, pre-rendered CSS stays in place, and classes outside the hydration manifest remain unstyled. Rule APIs keep throwing `RUNTIME_ENGINE_NOT_READY` without restarting the engine; `refresh()` or a new `start()` retries.
 
