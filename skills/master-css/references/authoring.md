@@ -5,26 +5,26 @@ values, native CSS in `@layer components` for shared component styles, `@utility
 for on-demand classes, and `@mixin` for CSS reuse. Native component classes do not
 automatically acquire Master selector or condition suffixes.
 
-## Small syntax bridge
+## Spell values
 
-These are preset examples; verify names against the active manifest:
+[SKILL.md](../SKILL.md#write-classes) has the grammar and the spellings that do not
+exist. These rules decide between the correct ones:
 
 | CSS intent | Class |
 | --- | --- |
-| `display:flex` | `flex` |
-| `align-items:center` | `items-center` |
-| `padding:16px` | `p(16)` |
+| `padding:16px` | `p(16)`, or the token when the project's scale has one |
 | `gap:1rem` | `(gap:1rem)` |
 | `padding:var(--spacing-card)` | `p-card`, if that token family is registered |
-| `scroll-margin-top:4rem` | `(scroll-margin-top:4rem)` |
+| `background-color` at half opacity | `bg-black/.5` |
+| `transition:opacity 200ms` | `(transition:opacity_200ms)` |
+| A style of a hovered ancestor | `flex:is(.group:hover_*)` |
+| `[aria-expanded=true]` | `block[aria-expanded=true]` |
+| A container query | `flex@container(--md)`; its sizes are not the breakpoints |
 
 Direct-value number utilities use their defined units: `p(16)` emits
 `padding:calc(16 * 1px)`. Never turn `1rem` into `16px` by assuming a root font size.
 Use fixed utilities such as `flex`, `hidden`, `w-full` and `text-center` when they
-exist. Native declarations require parentheses and full CSS property names.
-
-Selectors follow the head (`bg-brand:hover`); conditions follow as suffixes
-(`grid-cols(3)@md`). Query `custom-media` before assuming a breakpoint's threshold.
+exist. Query `custom-media` before assuming a breakpoint's threshold.
 Whitespace in a native value or query is encoded as `_` outside strings, `url()`
 and escapes, as in `(border:1px_solid_red)`; write `\_` for an underscore that
 belongs to a name (`slide\_in`). `var(--brand_primary)` keeps its name and `__`
@@ -34,12 +34,13 @@ in native CSS when their class encoding is uncertain.
 
 ## Ask for class suggestions
 
-Use the project's installed CLI when MCP is not connected. Confirm that
-`master-css suggest --help` is available; do not install a different release just
-to obtain it. Run from the app root, or select it with `--cwd`:
+Without MCP, use the project's CLI. When the project has no `@master/css-cli`, `npx`
+can run the version that matches its `@master/css` without changing the project
+(`npx @master/css-cli@<version> suggest …`); do not use a different release. Run from
+the app root, or select it with `--cwd`:
 
 ```sh
-master-css suggest 'display:flex; align-items:center; padding:16px; gap:1rem;'
+npx master-css suggest 'display:flex; align-items:center; padding:16px; gap:1rem;'
 ```
 
 The JSON envelope contains `result` (classes, CSS, `remainingCss` and declaration

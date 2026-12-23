@@ -5,6 +5,7 @@
 | Missing project manifest | `mastercss_workspace_info`, then `mastercss_setup_audit` |
 | Uncertain class spelling or token | `mastercss_manifest_query`, then `mastercss_inspect_class` |
 | Valid class absent from the page | `mastercss_trace_class` for extraction, entry and delivery evidence |
+| An element is unstyled and nothing reports an error | Lint the file and read `unrecognizedClasses`: a wrong spelling generates no CSS |
 | Invalid or conflicting classes | Lint the relevant buffer, then inspect the actual class output and native rules |
 | CSS exists but looks wrong | Browser cascade, layer, specificity, variables, conditions and computed styles |
 | A definition edit affects other components | `mastercss_scan_project` snapshots and `mastercss_css_compare` |
@@ -32,12 +33,18 @@ inputs were checked successfully. Manifest stylesheet entries are not lint input
 Selected files and enabled rules do not establish whole-project coverage; no-input
 and blocked runs are not successful source checks.
 
-Default lint permits unknown authored CSS names. A clean result or class-order
-autofix cannot prove a replacement is a registered utility. Inspect the final
-markup with the current project stylesheets loaded. For CLI inspection, reconcile
-each markup file's `discovered.valid`, `discovered.usedNative` and
-`discovered.invalid` with actual class occurrences. These lists can overlap: a
-native selector may be invalid as a utility and still be used native CSS.
+Unknown names can belong to author CSS or scripts, so lint reports them outside
+`files`, in `unrecognizedClasses`, and they never change the exit code. A class is
+listed there when it generates no CSS and no stylesheet the manifest loads defines
+it; `suggestions` holds verified spellings. An empty list covers the checked files
+only, and a stylesheet outside the project's entry is not loaded. Reports of older
+releases have no such field and say nothing about unknown names: a clean result or
+class-order autofix there cannot prove that a replacement is a registered utility.
+
+To see what the scanner extracts, use `inspect` and reconcile each markup file's
+`discovered.valid`, `discovered.usedNative` and `discovered.invalid` with actual
+class occurrences. These lists can overlap: a native selector may be invalid as a
+utility and still be used native CSS.
 An explicit `inspect --classes` request reports presence reasons such as
 `generated` or `native-css`; an empty `missingCSS.checked` list proves no such
 requested check. Check diagnostics as well as the exit status.
@@ -97,12 +104,15 @@ Use the project's installed, version-matched `@master/css-cli`, and confirm its
 as described in [authoring](authoring.md). A `preserved` result exits successfully
 and retains the entire CSS block; it is not a conversion success. Known invalid
 suggested values produce a nonzero exit status; `unknown` values still need review.
-Existing JSON diagnostic commands include:
+JSON is the default format of the diagnostic commands:
 
 ```sh
-npx @master/css-cli lint --format json --exit-code never
-npx @master/css-cli inspect --format json --exit-code never
+npx master-css lint 'src/**/*.tsx' --exit-code never
+npx master-css inspect 'src/**/*.tsx' --exit-code never
 ```
+
+When the project has no `@master/css-cli`, replace `master-css` with
+`@master/css-cli@<version>`, using the version of its `@master/css`.
 
 `--exit-code never` supports consuming diagnostics as data; read them before
 declaring success. Use the project's normal failing lint/build commands for final
