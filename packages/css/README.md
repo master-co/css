@@ -101,12 +101,12 @@ See the [MCP server README](https://github.com/master-co/css/blob/main/packages/
 - [GitHub Issues](https://github.com/master-co/css/issues) — Report reproducible bugs and track implementation work.
 - [Releases](https://github.com/master-co/css/releases) — Follow version changes and release notes.
 
-Use Discussions for technical support so answers remain available to other users. [Discord](https://discord.com/invite/sZNKpAAAw6) remains a secondary community space; real-time support is not guaranteed. See the [support guide](https://github.com/master-co/css/blob/rc/.github/SUPPORT.md).
+Use Discussions for technical support so answers remain available to other users. [Discord](https://discord.com/invite/sZNKpAAAw6) remains a secondary community space; real-time support is not guaranteed. See the [support guide](https://github.com/master-co/css/blob/main/.github/SUPPORT.md).
 
-Our [Code of Conduct](https://github.com/master-co/css/blob/rc/.github/CODE_OF_CONDUCT.md) applies to all Master CSS community channels.
+Our [Code of Conduct](https://github.com/master-co/css/blob/main/.github/CODE_OF_CONDUCT.md) applies to all Master CSS community channels.
 
 ## Contributing
-Please see our [CONTRIBUTING](https://github.com/master-co/css/blob/rc/.github/CONTRIBUTING.md) for workflow.
+Please see our [CONTRIBUTING](https://github.com/master-co/css/blob/main/.github/CONTRIBUTING.md) for workflow.
 
 ## Inspiration
 Some of the core concepts and designs are inspired by these giants.
