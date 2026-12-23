@@ -13,7 +13,7 @@
 <p align="center">Master CSS Runtime CDN out of the box in the browser</p>
 
 <p align="center">
-  <a aria-label="overview" href="https://github.com/master-co/css/tree/rc">
+  <a aria-label="overview" href="https://github.com/master-co/css">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%E2%AC%85%20back-%20?color=212022&style=for-the-badge">
       <source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/%E2%AC%85%20back-%20?color=f6f7f8&style=for-the-badge">
@@ -50,16 +50,16 @@
   </a>
   <a aria-label="Github Actions" href="https://github.com/master-co/css/actions/workflows/release.yml">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/actions/workflow/status/master-co/css/release.yml?branch=rc&label=%20&color=212022&logo=githubactions&style=for-the-badge">
-      <source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/github/actions/workflow/status/master-co/css/release.yml?branch=rc&label=%20&color=f6f7f8&logo=githubactions&style=for-the-badge&logoColor=%23000">
-      <img alt="Github release actions" src="https://img.shields.io/github/actions/workflow/status/master-co/css/release.yml?branch=rc&label=%20&color=f6f7f8&logo=githubactions&style=for-the-badge&logoColor=%23000">
+      <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/actions/workflow/status/master-co/css/release.yml?branch=main&label=%20&color=212022&logo=githubactions&style=for-the-badge">
+      <source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/github/actions/workflow/status/master-co/css/release.yml?branch=main&label=%20&color=f6f7f8&logo=githubactions&style=for-the-badge&logoColor=%23000">
+      <img alt="Github release actions" src="https://img.shields.io/github/actions/workflow/status/master-co/css/release.yml?branch=main&label=%20&color=f6f7f8&logo=githubactions&style=for-the-badge&logoColor=%23000">
     </picture>
   </a>
 </p>
 
 </div>
 
-This template targets the CSS-first runtime. Replace every `VERSION` with the same published CSS-first version of the runtime and preset. The current `rc` channel still serves the earlier RC88 runtime and cannot run this example. Until a matching release is available, use the local files described below.
+This template targets the CSS-first runtime. Replace every `VERSION` with the same published version of the runtime and preset, 2.0.0 or later. To try unpublished changes, use the local files described below.
 
 ```html
 <!DOCTYPE html>
