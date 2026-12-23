@@ -93,27 +93,29 @@ test('reloads for a changed stylesheet only when it belongs to a project', async
     'public/build.css': '.a { color: red }'
   })
   using client = await startClient(project)
-  const notify = async (file: string, type: FileChangeType) => {
+  // A reload publishes the diagnostics of every open document again.
+  const notify = async (file: string, type: FileChangeType, publications: number) => {
     await client.connection.sendNotification(DidChangeWatchedFilesNotification.type, { changes: [{ uri: project.uri(file), type }] })
     await client.colors('a.html')
-    // A reload publishes the diagnostics of every open document again.
+    await vi.waitFor(() => expect(client.diagnostics('a.html').length).toBeGreaterThanOrEqual(publications), { timeout: 15_000 })
+    // Leaves time for a publication that should not happen; a later one still fails the next count.
     await new Promise((resolve) => setTimeout(resolve, 50))
-    return client.diagnostics('a.html').length
+    expect(client.diagnostics('a.html')).toHaveLength(publications)
   }
   await client.open('a.html')
   await client.colors('a.html')
   await vi.waitFor(() => expect(client.diagnostics('a.html').at(-1)).toHaveLength(1))
+  const published = client.diagnostics('a.html').length
   project.write('missing.css', '@theme { --color-late: #123456; }')
-  await notify('missing.css', FileChangeType.Created)
+  await notify('missing.css', FileChangeType.Created, published + 1)
   expect(client.diagnostics('a.html').at(-1)).toEqual([])
   expect(await client.colors('a.html')).toBe(2)
-  const published = client.diagnostics('a.html').length
-  expect(await notify('public/build.css', FileChangeType.Changed)).toBe(published)
-  expect(await notify('public/build.css', FileChangeType.Deleted)).toBe(published)
-  expect(await notify('missing.css', FileChangeType.Changed)).toBe(published + 1)
+  await notify('public/build.css', FileChangeType.Changed, published + 1)
+  await notify('public/build.css', FileChangeType.Deleted, published + 1)
+  await notify('missing.css', FileChangeType.Changed, published + 2)
   project.write('public/build.css', entry('built'))
-  expect(await notify('public/build.css', FileChangeType.Changed)).toBe(published + 2)
-})
+  await notify('public/build.css', FileChangeType.Changed, published + 3)
+}, 60_000)
 
 test('discovers a workspace that is created after startup', async () => {
   using project = createProject({ 'index.css': entry('brand'), 'app/a.html': '<div class="fg-app"></div>' })
