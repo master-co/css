@@ -113,7 +113,7 @@
 ## editorial-mastercss_lint_project-purpose \{#copy-editorial-mastercss_lint_project-purpose\}
 
 
-선택 파일에 네이티브 클래스 진단을 실행합니다. lint 페이로드 v5의 `coverage.checkedFiles`는 검사 입력을, `summary.checkedFiles`는 그 수를, `summary.filesWithDiagnostics`는 진단이 있는 파일 수를 나타냅니다. `files`는 진단 결과만 포함합니다. `coverage.status`는 `complete` 또는 `no-inputs`이며 입력 없는 진단 0은 소스를 검증하지 않습니다. `coverage.description`이 설명하듯 manifest 스타일시트 진입점은 lint한 소스 입력이 아닙니다. manifest 실패는 MCP 오류 결과로 남습니다. 프로젝트 파서, 플러그인 설정, 팀 규칙에는 별도로 프로젝트 ESLint 명령을 사용하세요.
+선택 파일에 네이티브 클래스 진단을 실행합니다. `unrecognizedClasses`는 CSS를 생성하지 않고 프로젝트 스타일시트에도 정의되지 않은 클래스를 검증된 `suggestions`와 함께 나열합니다. 잘못된 표기이거나 스크립트 또는 다른 스타일시트에 속한 이름입니다. lint 페이로드 v6의 `coverage.checkedFiles`는 검사 입력을, `summary.checkedFiles`는 그 수를, `summary.filesWithDiagnostics`는 진단이 있는 파일 수를 나타냅니다. `files`는 진단 결과만 포함합니다. `coverage.status`는 `complete` 또는 `no-inputs`이며 입력 없는 진단 0은 소스를 검증하지 않습니다. `coverage.description`이 설명하듯 manifest 스타일시트 진입점은 lint한 소스 입력이 아닙니다. manifest 실패는 MCP 오류 결과로 남습니다. 프로젝트 파서, 플러그인 설정, 팀 규칙에는 별도로 프로젝트 ESLint 명령을 사용하세요.
 
 ## editorial-mastercss_lint_project-lifecycle \{#copy-editorial-mastercss_lint_project-lifecycle\}
 
@@ -123,7 +123,7 @@
 ## editorial-mastercss_lint_content-purpose \{#copy-editorial-mastercss_lint_content-purpose\}
 
 
-네이티브 클래스 진단과 연결 작업공간의 manifest로 저장하지 않은 소스 버퍼를 검사합니다. lint 페이로드 v5는 문제가 없어도 `coverage.checkedFiles`에 가상 경로를 보고하고 `summary.checkedFiles: 1`을 반환합니다. 깨끗한 버퍼의 `summary.filesWithDiagnostics`는 0이며 `files`는 비어 있습니다. 검사 범위는 이 버퍼와 활성 lint 규칙이며 브라우저 동작이나 전체 프로젝트가 아닙니다.
+네이티브 클래스 진단과 연결 작업공간의 manifest로 저장하지 않은 소스 버퍼를 검사하고 `unrecognizedClasses`도 보고합니다. lint 페이로드 v6는 문제가 없어도 `coverage.checkedFiles`에 가상 경로를 보고하고 `summary.checkedFiles: 1`을 반환합니다. 깨끗한 버퍼의 `summary.filesWithDiagnostics`는 0이며 `files`는 비어 있습니다. 검사 범위는 이 버퍼와 활성 lint 규칙이며 브라우저 동작이나 전체 프로젝트가 아닙니다.
 
 ## editorial-mastercss_lint_content-lifecycle \{#copy-editorial-mastercss_lint_content-lifecycle\}
 
@@ -143,7 +143,7 @@
 ## editorial-mastercss_contract_list-purpose \{#copy-editorial-mastercss_contract_list-purpose\}
 
 
-이 작업공간이 의존하는 디자인 시스템의 컴포넌트 계약을 프로젝트 자체 계약과 병합해 찾습니다. `query`, `tier`, `category`로 걸러낼 수 있으며 각 항목은 `source`를 표시합니다. `note`가 있는 빈 목록은 계약을 선언한 패키지나 프로젝트가 없다는 뜻이며 실패가 아닙니다.
+이 작업공간이 의존하는 디자인 시스템의 컴포넌트 계약을 프로젝트 자체 계약과 병합해 찾습니다. `query`, `tier`, `category`로 걸러낼 수 있습니다. 가장 잘 맞는 계약이 먼저 나오며, 모든 단어와 일치하는 계약이 없으면 가장 가까운 계약을 `note`와 함께 반환합니다. 빈 목록은 실패가 아닙니다. 일치하는 계약이 없는지, 계약을 선언한 패키지나 프로젝트가 없는지를 `note`가 알려 줍니다.
 
 ## editorial-mastercss_contract_list-lifecycle \{#copy-editorial-mastercss_contract_list-lifecycle\}
 
@@ -153,7 +153,7 @@
 ## editorial-mastercss_contract_get-purpose \{#copy-editorial-mastercss_contract_get-purpose\}
 
 
-컴포넌트 마크업을 작성하기 전에 해당 계약 전체를 읽습니다. 클래스와 위치, 상태, 공개 속성, 가장 작은 올바른 예제가 들어 있습니다. `name`은 계약 이름이거나 계약이 정의한 임의의 클래스이므로 `btn-primary`는 버튼 계약을 반환합니다. 알 수 없는 이름은 오류 결과이며 가장 가까운 계약 이름과 클래스 이름을 나열합니다.
+컴포넌트 마크업을 작성하기 전에 해당 계약을 읽습니다. 클래스와 위치, 상태, 가장 작은 올바른 예제가 들어 있습니다. `name`은 계약 이름이거나 계약이 정의한 임의의 클래스이므로 `btn-primary`는 버튼 계약을 반환합니다. `names`로 한 번에 여러 계약을 읽을 수 있습니다. 라이브러리는 핵심 필드를 지정할 수 있습니다. 나머지는 `omittedFields`에 나열되며 `fields`로 다른 필드를, `["*"]`로 전체를 선택합니다. 존재하지 않는 이름은 가장 가까운 계약 이름 및 클래스 이름과 함께 `notFound`에 나열되고, 모든 이름이 존재하지 않을 때만 호출이 오류가 됩니다.
 
 ## editorial-mastercss_contract_get-lifecycle \{#copy-editorial-mastercss_contract_get-lifecycle\}
 
@@ -223,7 +223,7 @@
 ## results-1 \{#copy-results-1\}
 
 
-`metadata`는 패키지·언어·바인딩 버전, 실제 사용 맥락, manifest 지문, 진입점과 의존성을 보고합니다. 사용할 수 없는 값은 null이나 빈 배열입니다. 기본값은 프로젝트 맥락이며 진입점 누락이나 컴파일 실패는 오류이고 프리셋으로 조용히 전환하지 않습니다. 프리셋만 조회하려면 `context: 'preset'`을 명시하세요.
+`metadata`는 패키지·언어·바인딩 버전, 실제 사용 맥락, manifest 지문, 진입점과 프로젝트 자체 스타일시트를 보고합니다. 전체 의존성은 `mastercss_workspace_info`가 나열합니다. 사용할 수 없는 값은 null이나 빈 배열입니다. 기본값은 프로젝트 맥락이며 진입점 누락이나 컴파일 실패는 오류이고 프리셋으로 조용히 전환하지 않습니다. 프리셋만 조회하려면 `context: 'preset'`을 명시하세요. 대규모 프로젝트의 보고서는 처리가 필요한 항목을 먼저 표시하고, `omitted`는 생략한 개수를 셉니다. 나머지를 읽으려면 `patterns`를 전달하세요. 4 MB를 넘는 결과는 `RESULT_TOO_LARGE`로 실패합니다. MCP 클라이언트는 더 큰 메시지를 받으면 연결을 닫기 때문입니다.
 
 ## results-2 \{#copy-results-2\}
 
@@ -365,22 +365,23 @@ Master CSS로 만든 디자인 시스템은 각 컴포넌트를 계약으로 기
   "name": "your-design-system",
   "masterCSS": {
     "contracts": "./dist/contracts.json",
-    "check": "./check/index.js"
+    "check": "./check/index.js",
+    "essentials": ["use", "classes", "example"]
   }
 }
 ```
 
-`contracts`는 패키지 안의 경로로, `{ "contracts": [...] }`를 담은 JSON 파일을 가리킵니다. 계약은 문자열 `name`과 `classes` 배열을 가진 객체이며 나머지 필드는 라이브러리가 정합니다. 선택 사항인 `check`는 패키지 안의 경로로, `check(source, contracts, { knows, strict })`를 내보내는 ES 모듈을 가리킵니다. 이 함수는 `code`, `severity`, `message`, `line`, `column`과, 해당하는 경우 `className`과 `contract`를 가진 진단을 반환합니다. [`@master/ui`](https://ui.master.co)는 이 방식으로 계약을 제공하는 첫 라이브러리입니다.
+`contracts`는 패키지 안의 경로로, `{ "contracts": [...] }`를 담은 JSON 파일을 가리킵니다. 계약은 문자열 `name`과 `classes` 배열을 가진 객체이며 나머지 필드는 라이브러리가 정합니다. 검색은 `use`, `description`, `keywords`가 있으면 함께 읽습니다. 선택 사항인 `essentials`는 에이전트에게 먼저 필요한 필드를 지정합니다. 선택 사항인 `check`는 패키지 안의 경로로, 한 파일씩 검사하는 `check(source, contracts, options)` 또는 모든 파일을 한 번에 검사하는 `checkProject(files, contracts, options)`를 내보내는 ES 모듈을 가리킵니다. 이 함수는 `code`, `severity`, `message`, `line`, `column`과, 해당하는 경우 `className`, `contract`, `hint`를 가진 진단을 반환합니다. 입력을 지정하지 않은 호출에서 검사할 glob을 `patterns`로 내보낼 수도 있습니다. [`@master/ui`](https://ui.master.co)는 이 방식으로 계약을 제공하는 첫 라이브러리입니다.
 
 ## body-24 \{#copy-body-24\}
 
 
-서버는 작업공간 루트의 `package.json`에서 `dependencies`, `devDependencies`, `peerDependencies`를 읽고, 그 루트에서 각 패키지를 해석해 `masterCSS.contracts`를 선언한 패키지를 사용합니다. 해당하는 패키지가 없으면 상위 monorepo 루트의 같은 필드를 읽습니다. 대상은 `package.json`에 `workspaces`가 있거나 `pnpm-workspace.yaml`이 있는 가장 가까운 디렉터리이며, 저장소 밖으로는 나가지 않습니다. 프로젝트는 루트 `package.json`의 같은 필드에 glob을 적어 자체 계약을 추가할 수 있습니다. 예: `"masterCSS": { "contracts": "contracts/*.json" }`. 자체 저장소에 있는 라이브러리는 같은 곳에 `masterCSS.check`도 선언해 그 계약을 자체 검사기로 검사할 수 있습니다. `master-ui.json`이 있는 프로젝트는 그 `directory`(기본값 `ui`) 안의 JSON 파일과 `contracts` glob도 함께 제공합니다. 프로젝트 계약은 같은 `name`의 라이브러리 계약을 대체합니다. 결과의 모든 계약에는 `source`가 있습니다. 패키지와 버전, 또는 프로젝트 파일과 그것이 대체한 라이브러리 계약입니다.
+서버는 작업공간 루트의 `package.json`에서 `dependencies`, `devDependencies`, `peerDependencies`를 읽고, 그 루트에서 각 패키지를 해석해 `masterCSS.contracts`를 선언한 패키지를 사용합니다. 해당하는 패키지가 없으면 상위 monorepo 루트의 같은 필드를 읽습니다. 대상은 `package.json`에 `workspaces`가 있거나 `pnpm-workspace.yaml`이 있는 가장 가까운 디렉터리이며, 저장소 밖으로는 나가지 않습니다. 프로젝트는 루트 `package.json`의 같은 필드에 glob을 적어 자체 계약을 추가할 수 있습니다. 예: `"masterCSS": { "contracts": "contracts/*.json" }`. 자체 저장소에 있는 라이브러리는 같은 곳에 `masterCSS.check`도 선언해 그 계약을 자체 검사기로 검사할 수 있습니다. `master-ui.json`이 있는 프로젝트는 그 `directory`(기본값 `ui`) 안의 JSON 파일과 `contracts` glob도 함께 제공합니다. 프로젝트 계약은 같은 `name`의 라이브러리 계약을 대체합니다. `mastercss_contract_get`이 반환하는 계약에는 `source`가 있습니다. 패키지와 버전, 또는 프로젝트 파일과 그것이 대체한 라이브러리 계약입니다.
 
 ## body-25 \{#copy-body-25\}
 
 
-선언된 의존성이나 작업공간 자체의 `package.json`이 지정한 검사기만 가져오며, 경로는 해당 패키지 안에 있어야 합니다. 프로젝트의 계약 파일은 데이터로만 읽고 실행하지 않습니다. 검사기는 해당 패키지가 제공하는 코드입니다. 서버는 이를 worker thread에서 실행하며, 한 파일 검사가 10초를 넘기거나 검사기가 메모리 한도를 넘으면 중지하고 `CONTRACT_CHECKER_FAILED`를 보고합니다. 검사할 때마다 검사기를 다시 불러오므로 업그레이드한 라이브러리는 재시작 없이 반영됩니다. 검사기는 `knows(className)`을 받습니다. 이 함수는 클래스가 유효한 Master CSS 클래스인지, 프로젝트 스타일시트가 정의한 네이티브 클래스인지를 프로젝트 manifest로 답합니다. `strict: true`는 그 manifest를 불러온 경우에만 전달됩니다. 그렇지 않으면 `knows`는 생략되고 `strict`는 false입니다. 검사기는 작성된 마크업을 그대로 읽으며 런타임에 만들어지는 클래스나 브라우저 동작은 확인하지 않습니다.
+선언된 의존성이나 작업공간 자체의 `package.json`이 지정한 검사기만 가져오며, 경로는 해당 패키지 안에 있어야 합니다. 프로젝트의 계약 파일은 데이터로만 읽고 실행하지 않습니다. 검사기는 해당 패키지가 제공하는 코드입니다. 서버는 이를 worker thread에서 실행하며, 한 번의 호출이 10초(파일이 하나 늘 때마다 50밀리초 추가)를 넘기거나 검사기가 메모리 한도를 넘으면 중지하고 `CONTRACT_CHECKER_FAILED`를 보고합니다. 검사할 때마다 검사기를 다시 불러오므로 업그레이드한 라이브러리는 재시작 없이 반영됩니다. 검사기는 `knows(className)`을 받습니다. 이 함수는 클래스가 실제로 스타일을 적용하는지를 프로젝트 manifest로 답합니다. 프로젝트 스타일시트가 정의한 네이티브 클래스나, 브라우저가 규칙을 버리지 않는 Master CSS 클래스가 해당합니다. `strict: true`는 그 manifest를 불러온 경우에만 전달됩니다. 그렇지 않으면 `knows`는 생략되고 `strict`는 false입니다. 검사기는 작성된 마크업을 그대로 읽으며 런타임에 만들어지는 클래스나 브라우저 동작은 확인하지 않습니다.
 
 ## title \{#copy-title\}
 

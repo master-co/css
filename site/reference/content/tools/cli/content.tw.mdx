@@ -63,7 +63,7 @@
 ## editorial-lint-notes-0 \{#copy-editorial-lint-notes-0\}
 
 
-Lint 報告 v5 將已檢查輸入與有診斷的檔案分開。`coverage.checkedFiles` 列出所有傳入 lint 的輸入，包含無問題檔案與 stdin 虛擬路徑。`summary.checkedFiles` 計算這些輸入；`summary.filesWithDiagnostics` 計算有診斷的已檢查檔案。`files` 陣列仍只包含診斷結果；空陣列不表示沒有執行檢查。
+Lint 報告 v5 將已檢查輸入與有診斷的檔案分開。`coverage.checkedFiles` 列出所有傳入 lint 的輸入，包含無問題檔案與 stdin 虛擬路徑。`summary.checkedFiles` 計算這些輸入；`summary.filesWithDiagnostics` 計算有診斷的已檢查檔案。`files` 陣列仍只包含診斷結果；空陣列不表示沒有執行檢查。`unrecognizedClasses` 列出每個不產生 CSS、已載入的專案樣式表也未定義的 class，並附上 `count`、最先出現的 `locations` 與已驗證的 `suggestions`；它不會改變結束狀態。
 
 ## editorial-lint-notes-1 \{#copy-editorial-lint-notes-1\}
 

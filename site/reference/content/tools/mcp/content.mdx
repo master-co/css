@@ -90,7 +90,7 @@ This operation does not write workspace files.
 
 ## editorial-mastercss_lint_project-purpose \{#copy-editorial-mastercss_lint_project-purpose\}
 
-Run native class diagnostics over selected files. In lint payload v5, `coverage.checkedFiles` lists checked inputs, `summary.checkedFiles` counts them, and `summary.filesWithDiagnostics` counts files with diagnostics. `files` contains diagnostic results only. `coverage.status` is `complete` or `no-inputs`; zero diagnostics with no inputs does not verify source. `coverage.description` explains these fields: manifest stylesheet entries are not linted source inputs. Manifest failures remain MCP error results. Use the project’s ESLint command separately for its parser, plugin settings, and team rules.
+Run native class diagnostics over selected files. `unrecognizedClasses` lists each class that generates no CSS and that no project stylesheet defines, with verified `suggestions`. Each one is a wrong spelling, or a name that belongs to a script or another stylesheet. In lint payload v6, `coverage.checkedFiles` lists checked inputs, `summary.checkedFiles` counts them, and `summary.filesWithDiagnostics` counts files with diagnostics. `files` contains diagnostic results only. `coverage.status` is `complete` or `no-inputs`; zero diagnostics with no inputs does not verify source. `coverage.description` explains these fields: manifest stylesheet entries are not linted source inputs. Manifest failures remain MCP error results. Use the project’s ESLint command separately for its parser, plugin settings, and team rules.
 
 ## editorial-mastercss_lint_project-lifecycle \{#copy-editorial-mastercss_lint_project-lifecycle\}
 
@@ -98,7 +98,7 @@ This operation does not write workspace files.
 
 ## editorial-mastercss_lint_content-purpose \{#copy-editorial-mastercss_lint_content-purpose\}
 
-Check an unsaved source buffer with the native class diagnostics and the connected workspace’s manifest. Lint payload v5 reports its virtual path in `coverage.checkedFiles` and `summary.checkedFiles: 1`, even when clean. `summary.filesWithDiagnostics` is zero for a clean buffer, and `files` is then empty. Coverage describes this buffer and the enabled lint rules, not browser behavior or the whole project.
+Check an unsaved source buffer with the native class diagnostics and the connected workspace’s manifest, including its `unrecognizedClasses`. Lint payload v6 reports its virtual path in `coverage.checkedFiles` and `summary.checkedFiles: 1`, even when clean. `summary.filesWithDiagnostics` is zero for a clean buffer, and `files` is then empty. Coverage describes this buffer and the enabled lint rules, not browser behavior or the whole project.
 
 ## editorial-mastercss_lint_content-lifecycle \{#copy-editorial-mastercss_lint_content-lifecycle\}
 
@@ -114,7 +114,7 @@ This operation does not write workspace files.
 
 ## editorial-mastercss_contract_list-purpose \{#copy-editorial-mastercss_contract_list-purpose\}
 
-Find the component contracts of the design systems this workspace depends on, merged with the project's own. Filter with `query`, `tier` or `category`; every entry names its `source`. An empty list with a `note` means nothing declares contracts, not a failure.
+Find the component contracts of the design systems this workspace depends on, merged with the project's own. Filter with `query`, `tier` or `category`; the best match comes first, and when nothing matches every word, the closest contracts are returned with a `note`. An empty list is not a failure: its `note` says whether nothing matches or nothing declares contracts.
 
 ## editorial-mastercss_contract_list-lifecycle \{#copy-editorial-mastercss_contract_list-lifecycle\}
 
@@ -122,7 +122,7 @@ This operation does not write workspace files or run package code.
 
 ## editorial-mastercss_contract_get-purpose \{#copy-editorial-mastercss_contract_get-purpose\}
 
-Read one full contract before writing that component's markup: its classes and where they go, its states, public properties and smallest correct example. `name` is a contract name or any class a contract defines, so `btn-primary` returns the button contract. An unknown name is an error result that lists the closest contract and class names.
+Read a component's contract before writing its markup: its classes and where they go, its states and its smallest correct example. `name` is a contract name or any class a contract defines, so `btn-primary` returns the button contract; `names` reads several in one call. A library can name its essential fields: the rest are listed in `omittedFields`, and `fields` selects others or `["*"]` for all. A name that does not exist is listed in `notFound` with the closest contract and class names, and the call is an error when none exists.
 
 ## editorial-mastercss_contract_get-lifecycle \{#copy-editorial-mastercss_contract_get-lifecycle\}
 
@@ -178,7 +178,7 @@ Every tool returns a version 3 object with `metadata`, `diagnostics` and a requi
 
 ## results-1 \{#copy-results-1\}
 
-`metadata` reports package, language and binding versions, the context actually used, the manifest fingerprint, entries and dependencies; unavailable values are null or empty arrays. Project context is the default: a missing entry or failed compilation is an error, never a silent switch to the preset. Pass `context: 'preset'` explicitly for preset-only queries.
+`metadata` reports package, language and binding versions, the context actually used, the manifest fingerprint, the entries and the project's own stylesheets; `mastercss_workspace_info` lists all dependencies. Unavailable values are null or empty arrays. Project context is the default: a missing entry or failed compilation is an error, never a silent switch to the preset. Pass `context: 'preset'` explicitly for preset-only queries. A report about a large project puts findings that need attention first, and `omitted` counts what it leaves out: pass `patterns` to read the rest. A result over 4 MB fails with `RESULT_TOO_LARGE`, because MCP clients close the connection on larger messages.
 
 ## results-2 \{#copy-results-2\}
 
@@ -293,20 +293,21 @@ A design system built on Master CSS can describe each component in a contract: i
   "name": "your-design-system",
   "masterCSS": {
     "contracts": "./dist/contracts.json",
-    "check": "./check/index.js"
+    "check": "./check/index.js",
+    "essentials": ["use", "classes", "example"]
   }
 }
 ```
 
-`contracts` is a path inside the package to a JSON file holding `{ "contracts": [...] }`. A contract is an object with a string `name` and a `classes` array; every other field belongs to the library. The optional `check` is a path inside the package to an ES module that exports `check(source, contracts, { knows, strict })` and returns diagnostics with `code`, `severity`, `message`, `line`, `column` and, when they apply, `className` and `contract`. [`@master/ui`](https://ui.master.co) is the first library that ships its contracts this way.
+`contracts` is a path inside the package to a JSON file holding `{ "contracts": [...] }`. A contract is an object with a string `name` and a `classes` array; every other field belongs to the library. Search reads `use`, `description` and `keywords` when they exist. The optional `essentials` names the fields an agent needs first. The optional `check` is a path inside the package to an ES module that exports `check(source, contracts, options)` for one file, or `checkProject(files, contracts, options)` for all files at once, and returns diagnostics with `code`, `severity`, `message`, `line`, `column` and, when they apply, `className`, `contract` and `hint`. It can also export `patterns`, the globs to check when a call names no input. [`@master/ui`](https://ui.master.co) is the first library that ships its contracts this way.
 
 ## body-24 \{#copy-body-24\}
 
-The server reads `dependencies`, `devDependencies` and `peerDependencies` from the `package.json` in the workspace root, resolves each package from that root and keeps those that declare `masterCSS.contracts`. When none does, it reads the same fields of the monorepo root above: the nearest directory whose `package.json` lists `workspaces` or that holds a `pnpm-workspace.yaml`, without leaving the repository. A project adds contracts of its own with globs in the same field of its root `package.json`, such as `"masterCSS": { "contracts": "contracts/*.json" }`. A library in its own repository can also declare `masterCSS.check` there to check those contracts with its own checker. A project with a `master-ui.json` also contributes the JSON files of its `directory` (`ui` by default) and its `contracts` globs. A project contract replaces a library contract of the same `name`. Every contract in a result carries its `source`: the package and version, or the project file and the library contract it replaces.
+The server reads `dependencies`, `devDependencies` and `peerDependencies` from the `package.json` in the workspace root, resolves each package from that root and keeps those that declare `masterCSS.contracts`. When none does, it reads the same fields of the monorepo root above: the nearest directory whose `package.json` lists `workspaces` or that holds a `pnpm-workspace.yaml`, without leaving the repository. A project adds contracts of its own with globs in the same field of its root `package.json`, such as `"masterCSS": { "contracts": "contracts/*.json" }`. A library in its own repository can also declare `masterCSS.check` there to check those contracts with its own checker. A project with a `master-ui.json` also contributes the JSON files of its `directory` (`ui` by default) and its `contracts` globs. A project contract replaces a library contract of the same `name`. A contract that `mastercss_contract_get` returns carries its `source`: the package and version, or the project file and the library contract it replaces.
 
 ## body-25 \{#copy-body-25\}
 
-Only the checker that a declared dependency or the workspace's own `package.json` names is imported, and only from a path that stays inside that package; a project contract file is read as data and never executed. A checker is code from that package. The server runs it in a worker thread and stops it with `CONTRACT_CHECKER_FAILED` when one file takes longer than 10 seconds or the checker exceeds its memory limit. Each check loads the checker again, so an upgraded library takes effect without a restart. The checker receives `knows(className)`, which answers from the project manifest whether a class is a valid Master CSS class or a native class of the project's stylesheets, and `strict: true` only when that manifest loaded. Otherwise `knows` is omitted and `strict` is false. A checker reads markup as written; it does not establish run-time classes or browser behavior.
+Only the checker that a declared dependency or the workspace's own `package.json` names is imported, and only from a path that stays inside that package; a project contract file is read as data and never executed. A checker is code from that package. The server runs it in a worker thread and stops it with `CONTRACT_CHECKER_FAILED` when a call takes longer than 10 seconds, with 50 ms more for each further file, or the checker exceeds its memory limit. Each check loads the checker again, so an upgraded library takes effect without a restart. The checker receives `knows(className)`, which answers from the project manifest whether a class styles something: a native class of the project's stylesheets, or a Master CSS class whose rule browsers keep, and `strict: true` only when that manifest loaded. Otherwise `knows` is omitted and `strict` is false. A checker reads markup as written; it does not establish run-time classes or browser behavior.
 
 ## title \{#copy-title\}
 

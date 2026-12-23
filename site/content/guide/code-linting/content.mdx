@@ -106,7 +106,13 @@ Ordering is a formatting policy. It does not change generated CSS, but it makes 
 
 (x) `(font-size:16)` has a unitless nonzero length. Use a native length such as `(font-size:16px)` or a defined size token such as `font-md`.
 
-By default, unmatched classes are ignored so teams can mix Master CSS with native global classes.
+The rule also reports a class whose rule browsers drop: an unknown pseudo-class such as `flex:col`, or a misspelled property such as `(widht:50%)`. When a verified spelling exists, the message names it:
+
+```txt
+Class "flex:col" selects unknown pseudo :col; browsers drop the whole rule. Use "flex-col".
+```
+
+By default, unmatched classes are ignored so teams can mix Master CSS with native global classes. [`master-css lint`](/reference/tools/cli#lint) and the MCP lint tools list them apart from the diagnostics, in `unrecognizedClasses`, without failing.
 
 An unknown CSS value is a different case: the class can match the language while the validator cannot fully check its value. For example, the current validator reports `(display:banana)` as `unknown`, and this rule does not flag it. A clean lint result therefore does not establish browser support or the intended appearance.
 

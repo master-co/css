@@ -112,7 +112,13 @@ inline-flex px-md <!-- [!code ++] -->
 
 (x) `(font-size:16)` は単位のない非ゼロ長です。`(font-size:16px)` などのネイティブ長、または `font-md` など定義済みサイズトークンを使います。
 
-既定では一致しないクラスを無視するので、ネイティブのグローバルクラスと混在できます。
+ブラウザーがルールごと破棄するクラスも報告します。`flex:col` のような未知の疑似クラスや、`(widht:50%)` のような綴りを誤ったプロパティです。検証済みの綴りがあれば、メッセージに示します。
+
+```txt
+Class "flex:col" selects unknown pseudo :col; browsers drop the whole rule. Use "flex-col".
+```
+
+既定では一致しないクラスを無視するので、ネイティブのグローバルクラスと混在できます。[`master-css lint`](/reference/tools/cli#lint) と MCP の lint ツールは、それらを診断とは別に `unrecognizedClasses` へ列挙し、失敗にはしません。
 
 未知の CSS 値は別のケースです。言語に一致しても、検証器が値を完全に調べられない場合があります。たとえば現在は `(display:banana)` を `unknown` と報告し、このルールは指摘しません。lint が通ってもブラウザー対応や意図した見た目の証明にはなりません。
 

@@ -20,7 +20,7 @@ import DemoConfiguredExample from '@master/internal-site/demo/DemoConfiguredExam
 
 - `@master/eslint-config-css`와 이를 펼치는 `eslint.config.js`를 추가하여 에이전트 출력을 [코드 린팅](/guide/code-linting)으로 검사합니다.
 - 개발 의존성 `@master/css-mcp`를 추가하고 MCP 클라이언트에 등록할 stdio 명령을 출력합니다.
-- `AGENTS.md`에 `## Master CSS` 규칙 블록을 추가해 문서, 프로젝트 용어, MCP, ESLint를 안내합니다.
+- `AGENTS.md`에 `## Master CSS` 규칙 블록을 추가해 클래스 문법, 흔한 잘못된 표기, 편집 후 실행할 검사를 에이전트에 알려 줍니다.
 
 `--no-eslint`, `--no-mcp`, `--no-ai`로 각 항목을 건너뛰거나 `--minimal`로 프레임워크만 설정할 수 있습니다. 생성된 `AGENTS.md` 블록 아래에 실제 검증 명령을 추가해 에이전트가 추측하지 않게 하세요.
 
@@ -75,7 +75,7 @@ codex mcp add master-css -- npx -y @master/css-mcp@VERSION --root /absolute/path
 
 `--root`에는 절대 경로를 사용하세요. 경로는 기기마다 다르므로 커밋할 프로젝트 범위 설정을 검토하세요. 클라이언트를 다시 시작하거나 새 세션을 열고 에이전트에 `mastercss_workspace_info` 호출을 요청해 반환된 루트와 스타일시트 진입점이 이 프로젝트에 속하는지 확인하세요. 매니페스트 로드 실패는 프로젝트 맥락을 고쳐야 한다는 뜻입니다. 서버는 프리셋으로 조용히 대체해 응답하지 않습니다.
 
-[MCP 도구 목록](/reference/tools/mcp)에는 모든 도구, `debug-missing-css` 같은 내장 프롬프트, 기계가 읽을 수 있는 결과 형식이 나열됩니다. 클라이언트에서 MCP를 쓸 수 없다면 프로젝트 루트에서 [CLI](/reference/tools/cli)를 실행하세요. 예를 들어 `master-css lint --format json --exit-code never` 또는 `master-css inspect --format json --exit-code never`를 사용할 수 있습니다.
+서버는 연결할 때 클래스 문법과 도구 사용 순서를 스스로 알려 주므로 스킬이 없는 에이전트도 같은 규칙에서 시작합니다. [MCP 도구 목록](/reference/tools/mcp)에는 모든 도구, `debug-missing-css` 같은 내장 프롬프트, 기계가 읽을 수 있는 결과 형식이 나열됩니다. 클라이언트에서 MCP를 쓸 수 없다면 프로젝트 루트에서 [CLI](/reference/tools/cli)를 실행하세요. 예를 들어 `master-css lint --format json --exit-code never` 또는 `master-css inspect --format json --exit-code never`를 사용할 수 있습니다.
 
 Master CSS가 마음에 드셨나요? [GitHub에서 스타를 눌러](https://github.com/master-co/css) 더 많은 개발자가 찾을 수 있도록 도와주세요.
 
@@ -136,6 +136,7 @@ After editing, inspect the final classes against the project manifest and run th
 | 증거 | 확인할 내용 |
 | --- | --- |
 | Lint 보고서 | `coverage.checkedFiles`와 활성 규칙을 읽으세요. `summary.checkedFiles`는 검사한 입력 수이고 `summary.filesWithDiagnostics`는 진단이 있는 파일 수입니다. 진단 `files`가 비었다고 아무 검사도 실행되지 않은 것은 아닙니다. |
+| 인식되지 않은 클래스 | lint 보고서의 `unrecognizedClasses`를 읽으세요. 각 이름은 CSS를 생성하지 않으며 프로젝트 스타일시트에도 정의되어 있지 않습니다. `suggestions`가 있으면 잘못된 표기입니다. |
 | 클래스 검사 | 최종 마크업을 로드된 프로젝트 스타일시트와 비교하세요. 생성 유틸리티, 네이티브 CSS 선택자 훅, 해석되지 않은 표기를 구분하세요. |
 | 브라우저 검증 | 이전에 정상 작동한 상태를 포함해 영향을 받는 상태의 계산 값과 일치 규칙을 비교하세요. 생성 규칙이 존재해도 어느 선언이 우선하는지는 입증되지 않습니다. |
 
@@ -155,7 +156,7 @@ After editing, inspect the final classes against the project manifest and run th
 
 ### 검사 범위 읽기 \{#read-inspection-coverage\}
 
-기본 lint는 알 수 없는 작성 CSS 이름을 허용하므로 오류가 없다고 모든 클래스가 등록 유틸리티라는 뜻은 아닙니다. CLI 검사는 네이티브 선택자를 `discovered.invalid`와 `discovered.usedNative` 양쪽에 보고할 수 있습니다. 유틸리티는 생성하지 않아도 스타일시트 규칙은 존재할 수 있습니다. 명시적 `inspect --classes` 요청에서는 마크업과 네이티브 규칙을 함께 보며 `missingCSS`의 존재 사유를 읽으세요. `missingCSS.checked`가 비어 있으면 클래스 검사가 완료된 것이 아닙니다. [CLI 목록](/reference/tools/cli#inspect)에 검사 계약이 설명되어 있습니다.
+`md:flex`나 `rounded-lg` 같은 잘못된 클래스 이름은 CSS를 생성하지 않으며 빌드도 이를 보고하지 않습니다. 스크립트나 다른 스타일시트에 속한 이름일 수도 있으므로 lint는 실패로 처리하지 않고 `unrecognizedClasses`에 나열합니다. 에이전트에게 제안이 있는 항목은 모두 고치고, 남기는 항목은 이유를 설명하도록 요청하세요. CLI 검사는 네이티브 선택자를 `discovered.invalid`와 `discovered.usedNative` 양쪽에 보고할 수 있습니다. 유틸리티는 생성하지 않아도 스타일시트 규칙은 존재할 수 있습니다. 명시적 `inspect --classes` 요청에서는 마크업과 네이티브 규칙을 함께 보며 `missingCSS`의 존재 사유를 읽으세요. `missingCSS.checked`가 비어 있으면 클래스 검사가 완료된 것이 아닙니다. [CLI 목록](/reference/tools/cli#inspect)에 검사 계약이 설명되어 있습니다.
 
 네이티브 규칙과 유틸리티가 같은 속성에 영향을 주면 프로젝트의 실제 레이어 순서에 따라 [캐스케이드 진단](/guide/cascade-layers#diagnose-a-competing-declaration)을 진행하세요. 수정 보고서에는 검사 결과와 브라우저에서 우선한 선언을 함께 남기세요.
 
@@ -220,7 +221,7 @@ MCP가 연결되면 `mastercss_suggest_classes`는 같은 선언 블록을 받�
 프로젝트가 [`@master/ui`](https://ui.master.co)처럼 계약을 제공하는 디자인 시스템에 의존하면 같은 MCP 서버가 그 계약을 제공합니다. 계약은 컴포넌트의 클래스와 위치, 상태, 공개 속성, 가장 작은 올바른 마크업을 명시합니다. 에이전트에게 컴포넌트 마크업을 작성하기 전에 계약을 읽고, 그다음 결과를 검사하도록 요청하세요.
 
 1. `mastercss_contract_list`는 컴포넌트를 찾습니다. `query`, `tier`, `category`로 걸러낼 수 있습니다.
-2. `mastercss_contract_get`은 계약 이름이나 그 클래스 중 하나로 전체 계약을 반환하므로 `btn-primary`는 버튼 계약을 반환합니다.
+2. `mastercss_contract_get`은 계약 이름이나 계약에 속한 클래스로 지정한 하나 이상의 계약을 반환하므로 `btn-primary`는 버튼 계약을 반환합니다.
 3. `mastercss_contract_check`는 라이브러리가 제공하는 검사기로 저장하지 않은 버퍼나 프로젝트 파일을 검사합니다.
 
 예를 들어 기본 클래스가 빠진 버튼입니다.
@@ -232,7 +233,7 @@ MCP가 연결되면 `mastercss_suggest_classes`는 같은 선언 블록을 받�
 }
 ```
 
-`@master/ui`에서는 `missing-base`를 보고합니다. `btn-primary`가 `btn`을 수식하기 때문입니다. 프로젝트가 소유한 컴포넌트는 계약을 프로젝트 안에 둡니다. 그 계약은 같은 이름의 라이브러리 계약을 대체하며 모든 결과는 `source`를 표시합니다. 라이브러리는 `package.json`에 계약과 검사기를 선언합니다. 이 필드와 프로젝트 소유 계약은 [디자인 시스템의 계약](/reference/tools/mcp#contracts-of-a-design-system)을 참고하세요. 이 검사는 작성된 마크업을 그대로 읽습니다. lint나 렌더링 결과 확인을 대신하지 않습니다.
+`@master/ui`에서는 `missing-base`를 보고합니다. `btn-primary`가 `btn`을 수식하기 때문입니다. 프로젝트가 소유한 컴포넌트는 계약을 프로젝트 안에 둡니다. 그 계약은 같은 이름의 라이브러리 계약을 대체하며 `mastercss_contract_get`이 그 `source`를 표시합니다. 라이브러리는 `package.json`에 계약과 검사기를 선언합니다. 이 필드와 프로젝트 소유 계약은 [디자인 시스템의 계약](/reference/tools/mcp#contracts-of-a-design-system)을 참고하세요. 이 검사는 작성된 마크업을 그대로 읽습니다. lint나 렌더링 결과 확인을 대신하지 않습니다.
 
 ---
 

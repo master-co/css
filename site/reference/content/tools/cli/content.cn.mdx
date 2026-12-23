@@ -63,7 +63,7 @@
 ## editorial-lint-notes-0 \{#copy-editorial-lint-notes-0\}
 
 
-Lint 报告 v5 将已检查输入与有诊断的文件分开。`coverage.checkedFiles` 列出所有传给 lint 的输入，包括无问题文件及 stdin 虚拟路径。`summary.checkedFiles` 统计这些输入；`summary.filesWithDiagnostics` 统计有诊断的已检查文件。`files` 数组仍仅包含诊断结果；空数组不代表没有执行检查。
+Lint 报告 v5 将已检查输入与有诊断的文件分开。`coverage.checkedFiles` 列出所有传给 lint 的输入，包括无问题文件及 stdin 虚拟路径。`summary.checkedFiles` 统计这些输入；`summary.filesWithDiagnostics` 统计有诊断的已检查文件。`files` 数组仍仅包含诊断结果；空数组不代表没有执行检查。`unrecognizedClasses` 列出每个不生成 CSS、已加载的项目样式表也未定义的类，并附上 `count`、最先出现的 `locations` 与已验证的 `suggestions`；它不会改变退出状态。
 
 ## editorial-lint-notes-1 \{#copy-editorial-lint-notes-1\}
 

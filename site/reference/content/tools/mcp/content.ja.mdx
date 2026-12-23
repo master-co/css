@@ -113,7 +113,7 @@
 ## editorial-mastercss_lint_project-purpose \{#copy-editorial-mastercss_lint_project-purpose\}
 
 
-選択ファイルにネイティブのクラス診断を実行します。lint ペイロード v5 は `coverage.checkedFiles` に検査入力、`summary.checkedFiles` に件数、`summary.filesWithDiagnostics` に診断のある件数を示します。`files` は診断結果だけです。`coverage.status` は `complete` または `no-inputs` で、入力なしの診断ゼロはソースの検証ではありません。`coverage.description` が説明するように manifest のエントリーは lint したソースではありません。manifest 失敗は MCP エラーのままです。プロジェクトのパーサー、プラグイン設定、チーム規則には別途その ESLint コマンドを使います。
+選択ファイルにネイティブのクラス診断を実行します。`unrecognizedClasses` は、CSS を生成せず、プロジェクトのどのスタイルシートでも定義されていないクラスを、検証済みの `suggestions` とともに列挙します。綴りの誤りか、スクリプトや別のスタイルシートに属する名前です。lint ペイロード v6 は `coverage.checkedFiles` に検査入力、`summary.checkedFiles` に件数、`summary.filesWithDiagnostics` に診断のある件数を示します。`files` は診断結果だけです。`coverage.status` は `complete` または `no-inputs` で、入力なしの診断ゼロはソースの検証ではありません。`coverage.description` が説明するように manifest のエントリーは lint したソースではありません。manifest 失敗は MCP エラーのままです。プロジェクトのパーサー、プラグイン設定、チーム規則には別途その ESLint コマンドを使います。
 
 ## editorial-mastercss_lint_project-lifecycle \{#copy-editorial-mastercss_lint_project-lifecycle\}
 
@@ -123,7 +123,7 @@
 ## editorial-mastercss_lint_content-purpose \{#copy-editorial-mastercss_lint_content-purpose\}
 
 
-未保存のソースバッファーをネイティブ診断と接続ワークスペースの manifest で調べます。lint ペイロード v5 は問題がなくても `coverage.checkedFiles` に仮想パスを示し、`summary.checkedFiles: 1` を報告します。問題がなければ `summary.filesWithDiagnostics` はゼロ、`files` は空です。対象はこのバッファーと有効な lint 規則であり、ブラウザー動作や全プロジェクトではありません。
+未保存のソースバッファーをネイティブ診断と接続ワークスペースの manifest で調べ、`unrecognizedClasses` も報告します。lint ペイロード v6 は問題がなくても `coverage.checkedFiles` に仮想パスを示し、`summary.checkedFiles: 1` を報告します。問題がなければ `summary.filesWithDiagnostics` はゼロ、`files` は空です。対象はこのバッファーと有効な lint 規則であり、ブラウザー動作や全プロジェクトではありません。
 
 ## editorial-mastercss_lint_content-lifecycle \{#copy-editorial-mastercss_lint_content-lifecycle\}
 
@@ -143,7 +143,7 @@
 ## editorial-mastercss_contract_list-purpose \{#copy-editorial-mastercss_contract_list-purpose\}
 
 
-このワークスペースが依存するデザインシステムのコンポーネントコントラクトを、プロジェクト独自のものと統合して探します。`query`、`tier`、`category` で絞り込めます。各項目は `source` を示します。`note` 付きの空リストは、コントラクトを宣言しているパッケージもプロジェクトもないことを示し、失敗ではありません。
+このワークスペースが依存するデザインシステムのコンポーネントコントラクトを、プロジェクト独自のものと統合して探します。`query`、`tier`、`category` で絞り込めます。最もよく一致するものが先頭に並び、すべての語に一致するものがなければ、最も近いコントラクトを `note` 付きで返します。空のリストは失敗ではありません。一致するコントラクトがないのか、コントラクトを宣言しているパッケージもプロジェクトもないのかを `note` が示します。
 
 ## editorial-mastercss_contract_list-lifecycle \{#copy-editorial-mastercss_contract_list-lifecycle\}
 
@@ -153,7 +153,7 @@
 ## editorial-mastercss_contract_get-purpose \{#copy-editorial-mastercss_contract_get-purpose\}
 
 
-コンポーネントのマークアップを書く前に、そのコントラクト全体を読みます。クラスとその配置、状態、公開プロパティ、最小の正しい例が含まれます。`name` はコントラクト名、またはコントラクトが定義する任意のクラスで、`btn-primary` はボタンのコントラクトを返します。未知の名前はエラー結果となり、最も近いコントラクト名とクラス名を示します。
+コンポーネントのマークアップを書く前に、そのコントラクトを読みます。クラスとその配置、状態、最小の正しい例が含まれます。`name` はコントラクト名、またはコントラクトが定義する任意のクラスで、`btn-primary` はボタンのコントラクトを返します。`names` を使うと 1 回の呼び出しで複数を読めます。ライブラリは主要なフィールドを指定できます。残りは `omittedFields` に列挙され、`fields` で別のフィールドを、`["*"]` ですべてを選べます。存在しない名前は、最も近いコントラクト名とクラス名とともに `notFound` に列挙され、どの名前も存在しない場合にだけ呼び出しがエラーになります。
 
 ## editorial-mastercss_contract_get-lifecycle \{#copy-editorial-mastercss_contract_get-lifecycle\}
 
@@ -223,7 +223,7 @@
 ## results-1 \{#copy-results-1\}
 
 
-`metadata` はパッケージ・言語・バインディングのバージョン、実際の文脈、manifest の指紋、エントリー、依存先を報告し、取得不能値は null または空配列です。既定はプロジェクト文脈で、エントリー欠落やコンパイル失敗はエラーとなり、暗黙にプリセットへ切り替えません。プリセットのみの検索は `context: 'preset'` を明示します。
+`metadata` はパッケージ・言語・バインディングのバージョン、実際の文脈、manifest の指紋、エントリー、プロジェクト自身のスタイルシートを報告します。すべての依存先は `mastercss_workspace_info` が列挙します。取得不能値は null または空配列です。既定はプロジェクト文脈で、エントリー欠落やコンパイル失敗はエラーとなり、暗黙にプリセットへ切り替えません。プリセットのみの検索は `context: 'preset'` を明示します。大規模なプロジェクトのレポートでは、対応が必要な項目が先に並び、`omitted` が省略した件数を示します。残りを読むには `patterns` を渡します。4 MB を超える結果は `RESULT_TOO_LARGE` で失敗します。MCP クライアントは、それより大きなメッセージを受け取ると接続を閉じるためです。
 
 ## results-2 \{#copy-results-2\}
 
@@ -365,22 +365,23 @@ Master CSS で構築したデザインシステムは、各コンポーネント
   "name": "your-design-system",
   "masterCSS": {
     "contracts": "./dist/contracts.json",
-    "check": "./check/index.js"
+    "check": "./check/index.js",
+    "essentials": ["use", "classes", "example"]
   }
 }
 ```
 
-`contracts` はパッケージ内のパスで、`{ "contracts": [...] }` を持つ JSON ファイルを指します。コントラクトは文字列の `name` と `classes` 配列を持つオブジェクトで、ほかのフィールドはライブラリが定めます。任意の `check` はパッケージ内のパスで、`check(source, contracts, { knows, strict })` をエクスポートする ES モジュールを指します。この関数は `code`、`severity`、`message`、`line`、`column` と、該当する場合は `className` と `contract` を持つ診断を返します。[`@master/ui`](https://ui.master.co) は、この方法でコントラクトを提供する最初のライブラリです。
+`contracts` はパッケージ内のパスで、`{ "contracts": [...] }` を持つ JSON ファイルを指します。コントラクトは文字列の `name` と `classes` 配列を持つオブジェクトで、ほかのフィールドはライブラリが定めます。検索は、`use`、`description`、`keywords` があれば読み取ります。任意の `essentials` は、エージェントが最初に必要とするフィールドを示します。任意の `check` はパッケージ内のパスで、1 ファイルずつ検査する `check(source, contracts, options)`、または全ファイルをまとめて検査する `checkProject(files, contracts, options)` をエクスポートする ES モジュールを指します。関数は `code`、`severity`、`message`、`line`、`column` と、該当する場合は `className`、`contract`、`hint` を持つ診断を返します。入力を指定しない呼び出しで検査する glob を `patterns` としてエクスポートすることもできます。[`@master/ui`](https://ui.master.co) は、この方法でコントラクトを提供する最初のライブラリです。
 
 ## body-24 \{#copy-body-24\}
 
 
-サーバーはワークスペースルートの `package.json` から `dependencies`、`devDependencies`、`peerDependencies` を読み、そのルートから各パッケージを解決して、`masterCSS.contracts` を宣言するものを採用します。該当するものがない場合は、上位にある monorepo ルートの同じフィールドを読みます。対象は、`package.json` に `workspaces` があるか `pnpm-workspace.yaml` を含む最も近いディレクトリで、リポジトリの外には出ません。プロジェクトは、ルートの `package.json` の同じフィールドに glob を書いて独自のコントラクトを追加できます。たとえば `"masterCSS": { "contracts": "contracts/*.json" }` です。自身のリポジトリにあるライブラリは、同じ場所に `masterCSS.check` も宣言して、それらのコントラクトを自身のチェッカーで検査できます。`master-ui.json` があるプロジェクトでは、その `directory`（既定は `ui`）内の JSON ファイルと `contracts` の glob も加わります。プロジェクトのコントラクトは、同じ `name` のライブラリのコントラクトを置き換えます。結果の各コントラクトは `source` を持ちます。パッケージとバージョン、またはプロジェクトのファイルとそれが置き換えるライブラリのコントラクトです。
+サーバーはワークスペースルートの `package.json` から `dependencies`、`devDependencies`、`peerDependencies` を読み、そのルートから各パッケージを解決して、`masterCSS.contracts` を宣言するものを採用します。該当するものがない場合は、上位にある monorepo ルートの同じフィールドを読みます。対象は、`package.json` に `workspaces` があるか `pnpm-workspace.yaml` を含む最も近いディレクトリで、リポジトリの外には出ません。プロジェクトは、ルートの `package.json` の同じフィールドに glob を書いて独自のコントラクトを追加できます。たとえば `"masterCSS": { "contracts": "contracts/*.json" }` です。自身のリポジトリにあるライブラリは、同じ場所に `masterCSS.check` も宣言して、それらのコントラクトを自身のチェッカーで検査できます。`master-ui.json` があるプロジェクトでは、その `directory`（既定は `ui`）内の JSON ファイルと `contracts` の glob も加わります。プロジェクトのコントラクトは、同じ `name` のライブラリのコントラクトを置き換えます。`mastercss_contract_get` が返すコントラクトは `source` を持ちます。パッケージとバージョン、またはプロジェクトのファイルとそれが置き換えるライブラリのコントラクトです。
 
 ## body-25 \{#copy-body-25\}
 
 
-インポートされるのは、宣言済みの依存パッケージまたはワークスペース自身の `package.json` が指定するチェッカーだけで、パスはそのパッケージ内に限られます。プロジェクトのコントラクトファイルはデータとして読まれ、実行されることはありません。チェッカーはそのパッケージが提供するコードです。サーバーはそれを worker thread で実行し、1 ファイルの検査が 10 秒を超えた場合や、チェッカーがメモリ上限を超えた場合は停止して `CONTRACT_CHECKER_FAILED` を返します。チェッカーは検査のたびに読み込み直されるため、更新したライブラリは再起動なしで反映されます。チェッカーは `knows(className)` を受け取ります。これは、クラスが有効な Master CSS クラスか、プロジェクトのスタイルシートが定義するネイティブクラスかを、プロジェクト manifest に基づいて答えます。`strict: true` になるのは、その manifest を読み込めた場合だけです。それ以外では `knows` は渡されず、`strict` は false です。チェッカーは書かれたとおりのマークアップを読みます。実行時に生成されるクラスやブラウザーの動作は確認しません。
+インポートされるのは、宣言済みの依存パッケージまたはワークスペース自身の `package.json` が指定するチェッカーだけで、パスはそのパッケージ内に限られます。プロジェクトのコントラクトファイルはデータとして読まれ、実行されることはありません。チェッカーはそのパッケージが提供するコードです。サーバーはそれを worker thread で実行し、1 回の呼び出しが 10 秒（ファイルが 1 つ増えるごとに 50 ミリ秒を加算）を超えた場合や、チェッカーがメモリ上限を超えた場合は停止して `CONTRACT_CHECKER_FAILED` を返します。チェッカーは検査のたびに読み込み直されるため、更新したライブラリは再起動なしで反映されます。チェッカーは `knows(className)` を受け取ります。これは、クラスが実際にスタイルを与えるかどうかを、プロジェクト manifest に基づいて答えます。該当するのは、プロジェクトのスタイルシートが定義するネイティブクラスと、ルールがブラウザーに破棄されない Master CSS クラスです。`strict: true` になるのは、その manifest を読み込めた場合だけです。それ以外では `knows` は渡されず、`strict` は false です。チェッカーは書かれたとおりのマークアップを読みます。実行時に生成されるクラスやブラウザーの動作は確認しません。
 
 ## title \{#copy-title\}
 

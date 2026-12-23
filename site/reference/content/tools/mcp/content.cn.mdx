@@ -113,7 +113,7 @@
 ## editorial-mastercss_lint_project-purpose \{#copy-editorial-mastercss_lint_project-purpose\}
 
 
-对所选文件运行原生类诊断。在 lint 载荷 v5 中，`coverage.checkedFiles` 列出已检查输入，`summary.checkedFiles` 统计数量，`summary.filesWithDiagnostics` 统计有诊断文件。`files` 仅含诊断结果。`coverage.status` 为 `complete` 或 `no-inputs`；无输入时的零诊断不代表源已验证。`coverage.description` 解释这些字段：manifest 样式表入口不是已 lint 源输入。manifest 失败仍为 MCP 错误结果。项目解析器、插件设置与团队规则请另用其 ESLint 命令。
+对所选文件运行原生类诊断。`unrecognizedClasses` 列出每个不生成 CSS、项目样式表也未定义的类，并附上已验证的 `suggestions`。这类 class 可能是错误拼写，也可能是属于脚本或其他样式表的名称。在 lint 载荷 v6 中，`coverage.checkedFiles` 列出已检查输入，`summary.checkedFiles` 统计数量，`summary.filesWithDiagnostics` 统计有诊断文件。`files` 仅含诊断结果。`coverage.status` 为 `complete` 或 `no-inputs`；无输入时的零诊断不代表源已验证。`coverage.description` 解释这些字段：manifest 样式表入口不是已 lint 源输入。manifest 失败仍为 MCP 错误结果。项目解析器、插件设置与团队规则请另用其 ESLint 命令。
 
 ## editorial-mastercss_lint_project-lifecycle \{#copy-editorial-mastercss_lint_project-lifecycle\}
 
@@ -123,7 +123,7 @@
 ## editorial-mastercss_lint_content-purpose \{#copy-editorial-mastercss_lint_content-purpose\}
 
 
-使用原生类诊断及已连接工作区的 manifest 检查未保存源缓冲区。lint 载荷 v5 即使无问题，也会在 `coverage.checkedFiles` 报告虚拟路径，并报告 `summary.checkedFiles: 1`。无问题缓冲区的 `summary.filesWithDiagnostics` 为零，`files` 为空。覆盖范围仅描述此缓冲区与启用的 lint 规则，并非浏览器行为或整个项目。
+使用原生类诊断及已连接工作区的 manifest 检查未保存源缓冲区，并报告其 `unrecognizedClasses`。lint 载荷 v6 即使无问题，也会在 `coverage.checkedFiles` 报告虚拟路径，并报告 `summary.checkedFiles: 1`。无问题缓冲区的 `summary.filesWithDiagnostics` 为零，`files` 为空。覆盖范围仅描述此缓冲区与启用的 lint 规则，并非浏览器行为或整个项目。
 
 ## editorial-mastercss_lint_content-lifecycle \{#copy-editorial-mastercss_lint_content-lifecycle\}
 
@@ -143,7 +143,7 @@
 ## editorial-mastercss_contract_list-purpose \{#copy-editorial-mastercss_contract_list-purpose\}
 
 
-找出此工作区依赖的设计系统所提供的组件契约，并与项目自己的契约合并。可用 `query`、`tier` 或 `category` 筛选；每个条目都标明 `source`。列表为空并附带 `note`，表示没有任何包或项目声明契约，并非失败。
+找出此工作区依赖的设计系统所提供的组件契约，并与项目自己的契约合并。可用 `query`、`tier` 或 `category` 筛选；最匹配的排在最前面，没有契约匹配所有词时，会返回最接近的契约并附带 `note`。列表为空并非失败：`note` 会说明是没有匹配的契约，还是没有任何包或项目声明契约。
 
 ## editorial-mastercss_contract_list-lifecycle \{#copy-editorial-mastercss_contract_list-lifecycle\}
 
@@ -153,7 +153,7 @@
 ## editorial-mastercss_contract_get-purpose \{#copy-editorial-mastercss_contract_get-purpose\}
 
 
-编写组件标记前，先读取该组件的完整契约：它的类与放置位置、状态、公开属性，以及最小的正确示例。`name` 可以是契约名称，或任何契约定义的类，因此 `btn-primary` 会返回按钮契约。名称不存在时返回错误结果，并列出最接近的契约与类名称。
+编写组件标记前，先读取该组件的契约：它的类与放置位置、状态，以及最小的正确示例。`name` 可以是契约名称，或任何契约定义的类，因此 `btn-primary` 会返回按钮契约；`names` 可在一次调用中读取多个契约。库可以指定重点字段：其余字段列在 `omittedFields` 中，可用 `fields` 选择其他字段，或用 `["*"]` 获取全部。不存在的名称会列在 `notFound` 中，并附上最接近的契约与类名称；所有名称都不存在时，这次调用才是错误。
 
 ## editorial-mastercss_contract_get-lifecycle \{#copy-editorial-mastercss_contract_get-lifecycle\}
 
@@ -223,7 +223,7 @@
 ## results-1 \{#copy-results-1\}
 
 
-`metadata` 报告包、语言与绑定版本、实际使用的上下文、manifest 指纹、入口和依赖；无法获取的值为 null 或空数组。默认为项目上下文：缺少入口或编译失败均报错，绝不静默改用预设。仅查询预设时，请显式传入 `context: 'preset'`。
+`metadata` 报告包、语言与绑定版本、实际使用的上下文、manifest 指纹、入口和项目自己的样式表；`mastercss_workspace_info` 会列出所有依赖文件。无法获取的值为 null 或空数组。默认为项目上下文：缺少入口或编译失败均报错，绝不静默改用预设。仅查询预设时，请显式传入 `context: 'preset'`。大型项目的报告会先列出需要处理的条目，`omitted` 则统计省略的数量；传入 `patterns` 即可读取其余内容。超过 4 MB 的结果会以 `RESULT_TOO_LARGE` 失败，因为 MCP 客户端收到更大的消息时会关闭连接。
 
 ## results-2 \{#copy-results-2\}
 
@@ -365,22 +365,23 @@ Markdown 与 MDX 提取将实际标记、代码与展示文本分开，返回原
   "name": "your-design-system",
   "masterCSS": {
     "contracts": "./dist/contracts.json",
-    "check": "./check/index.js"
+    "check": "./check/index.js",
+    "essentials": ["use", "classes", "example"]
   }
 }
 ```
 
-`contracts` 是包内的路径，指向内容为 `{ "contracts": [...] }` 的 JSON 文件。契约是带有字符串 `name` 与 `classes` 数组的对象；其他字段都由库自行定义。可选的 `check` 是包内的路径，指向一个 ES 模块；该模块导出 `check(source, contracts, { knows, strict })`，返回的诊断包含 `code`、`severity`、`message`、`line`、`column`，并在适用时包含 `className` 与 `contract`。[`@master/ui`](https://ui.master.co) 是第一个以这种方式提供契约的库。
+`contracts` 是包内的路径，指向内容为 `{ "contracts": [...] }` 的 JSON 文件。契约是带有字符串 `name` 与 `classes` 数组的对象；其他字段都由库自行定义。搜索会读取 `use`、`description` 与 `keywords`（如有提供）。可选的 `essentials` 列出代理最需要先读的字段。可选的 `check` 是包内的路径，指向一个 ES 模块；该模块导出一次检查一个文件的 `check(source, contracts, options)`，或一次检查所有文件的 `checkProject(files, contracts, options)`，返回的诊断包含 `code`、`severity`、`message`、`line`、`column`，并在适用时包含 `className`、`contract` 与 `hint`。模块也可以导出 `patterns`：调用未指定输入时要检查的 glob。[`@master/ui`](https://ui.master.co) 是第一个以这种方式提供契约的库。
 
 ## body-24 \{#copy-body-24\}
 
 
-服务器读取工作区根目录 `package.json` 的 `dependencies`、`devDependencies` 与 `peerDependencies`，从该根目录解析每个包，并保留声明了 `masterCSS.contracts` 的包。如果都没有，服务器会改读上层 monorepo 根目录的相同字段：即最近一个 `package.json` 列出 `workspaces`、或包含 `pnpm-workspace.yaml` 的目录，且不会超出该代码仓库。项目可在根目录 `package.json` 的同一字段用 glob 加入自己的契约，例如 `"masterCSS": { "contracts": "contracts/*.json" }`。库在自己的代码仓库中，也可以在同一处声明 `masterCSS.check`，用自己的检查器检查这些契约。有 `master-ui.json` 的项目，还会加入其 `directory`（默认为 `ui`）内的 JSON 文件与其 `contracts` glob。项目契约会替换同 `name` 的库契约。结果中的每个契约都带有 `source`：包与版本，或项目文件及其替换的库契约。
+服务器读取工作区根目录 `package.json` 的 `dependencies`、`devDependencies` 与 `peerDependencies`，从该根目录解析每个包，并保留声明了 `masterCSS.contracts` 的包。如果都没有，服务器会改读上层 monorepo 根目录的相同字段：即最近一个 `package.json` 列出 `workspaces`、或包含 `pnpm-workspace.yaml` 的目录，且不会超出该代码仓库。项目可在根目录 `package.json` 的同一字段用 glob 加入自己的契约，例如 `"masterCSS": { "contracts": "contracts/*.json" }`。库在自己的代码仓库中，也可以在同一处声明 `masterCSS.check`，用自己的检查器检查这些契约。有 `master-ui.json` 的项目，还会加入其 `directory`（默认为 `ui`）内的 JSON 文件与其 `contracts` glob。项目契约会替换同 `name` 的库契约。`mastercss_contract_get` 返回的契约带有 `source`：包与版本，或项目文件及其替换的库契约。
 
 ## body-25 \{#copy-body-25\}
 
 
-服务器只导入已声明依赖包或工作区自身 `package.json` 所指定的检查器，而且路径必须位于该包内；项目的契约文件只作为数据读取，绝不执行。检查器是该包提供的代码。服务器在 worker thread 中运行它；单个文件超过 10 秒，或检查器超出内存上限时，会停止它并报告 `CONTRACT_CHECKER_FAILED`。每次检查都会重新加载检查器，因此升级后的库无需重启即可生效。检查器会收到 `knows(className)`，它根据项目 manifest 回答某个类是否为有效的 Master CSS 类，或项目样式表定义的原生类；只有在 manifest 加载成功时才会收到 `strict: true`。否则不提供 `knows`，且 `strict` 为 false。检查器按照编写的标记判读，无法确认运行时生成的类或浏览器行为。
+服务器只导入已声明依赖包或工作区自身 `package.json` 所指定的检查器，而且路径必须位于该包内；项目的契约文件只作为数据读取，绝不执行。检查器是该包提供的代码。服务器在 worker thread 中运行它；单次调用超过 10 秒（每多一个文件增加 50 毫秒），或检查器超出内存上限时，会停止它并报告 `CONTRACT_CHECKER_FAILED`。每次检查都会重新加载检查器，因此升级后的库无需重启即可生效。检查器会收到 `knows(className)`，它根据项目 manifest 回答某个类是否真的有样式：项目样式表定义的原生类，或规则会被浏览器保留的 Master CSS 类；只有在 manifest 加载成功时才会收到 `strict: true`。否则不提供 `knows`，且 `strict` 为 false。检查器按照编写的标记判读，无法确认运行时生成的类或浏览器行为。
 
 ## title \{#copy-title\}
 

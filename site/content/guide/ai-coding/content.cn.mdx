@@ -20,7 +20,7 @@ import DemoConfiguredExample from '@master/internal-site/demo/DemoConfiguredExam
 
 - `@master/eslint-config-css`，以及展开此配置的 `eslint.config.js`，让代理输出接受[代码检查](/guide/code-linting)。
 - 开发依赖 `@master/css-mcp`，并打印在 MCP 客户端注册的 stdio 命令。
-- `AGENTS.md` 中的 `## Master CSS` 规则块，引导代理使用文档、项目词汇、MCP 与 ESLint。
+- `AGENTS.md` 中的 `## Master CSS` 规则块，为代理提供 class 语法、常见的错误拼写，以及编辑后要运行的检查。
 
 传入 `--no-eslint`、`--no-mcp` 或 `--no-ai` 可跳过其中一项；`--minimal` 则只设置框架。在生成的 `AGENTS.md` 块下方补上项目实际验证命令，让代理无需自行猜测。
 
@@ -75,7 +75,7 @@ codex mcp add master-css -- npx -y @master/css-mcp@VERSION --root /absolute/path
 
 `--root` 使用绝对路径；提交项目范围配置前须审查，因为此路径因机器而异。重启客户端或打开新会话后，请代理调用 `mastercss_workspace_info`，确认返回的根目录与样式表入口属于此项目。Manifest 加载失败表示项目上下文需要修正；服务器不会静默改用预设回答。
 
-[MCP 工具目录](/reference/tools/mcp)列出所有工具、`debug-missing-css` 等内置提示，以及机器可读的结果封装。客户端无法使用 MCP 时，改从项目根目录运行 [CLI](/reference/tools/cli)，例如 `master-css lint --format json --exit-code never` 或 `master-css inspect --format json --exit-code never`。
+服务器在连接时会自行说明 class 语法与工具的使用顺序，因此没有安装 skill 的代理也能从相同规则开始。[MCP 工具目录](/reference/tools/mcp)列出所有工具、`debug-missing-css` 等内置提示，以及机器可读的结果封装。客户端无法使用 MCP 时，改从项目根目录运行 [CLI](/reference/tools/cli)，例如 `master-css lint --format json --exit-code never` 或 `master-css inspect --format json --exit-code never`。
 
 觉得 Master CSS 好用吗？[在 GitHub 上给它一颗星](https://github.com/master-co/css)，让更多开发者发现它。
 
@@ -136,6 +136,7 @@ After editing, inspect the final classes against the project manifest and run th
 | 证据 | 检查内容 |
 | --- | --- |
 | Lint 报告 | 读取 `coverage.checkedFiles` 与启用的规则。`summary.checkedFiles` 统计已检查输入，`summary.filesWithDiagnostics` 统计有诊断的文件。诊断 `files` 为空不代表未运行任何检查。 |
+| 无法识别的 class | 读取 lint 报告的 `unrecognizedClasses`。其中每个名称都不生成 CSS，也没有任何项目样式表定义它。附有 `suggestions` 的是错误拼写。 |
 | Class 检查 | 比较最终标记与加载的项目样式表，区分生成的工具类、原生 CSS 选择器挂钩，以及未解析的写法。 |
 | 浏览器验证 | 在受影响状态中比较计算值与匹配规则，包括先前正常的状态。生成规则不代表该声明会胜出。 |
 
@@ -155,7 +156,7 @@ After editing, inspect the final classes against the project manifest and run th
 
 ### 读懂检查覆盖范围 \{#read-inspection-coverage\}
 
-默认 lint 允许未知的手写 CSS 名称，因此没有 lint 问题不代表每个 class 都是已注册工具类。CLI 检查可能同时在 `discovered.invalid` 与 `discovered.usedNative` 报告原生选择器：它不会生成工具类，但样式表规则仍可能存在。明确请求 `inspect --classes` 时，应结合标记与原生规则读取 `missingCSS` 的存在原因。`missingCSS.checked` 列表为空，不代表 class 检查已完成。[CLI 目录](/reference/tools/cli#inspect)记录完整检查行为。
+`md:flex` 或 `rounded-lg` 这类错误的 class 名称不会生成 CSS，构建也不会报告。它也可能是属于脚本或其他样式表的名称，因此 lint 会把它列在 `unrecognizedClasses` 中，而不会失败。请要求代理修正所有附有建议的条目，并说明所保留条目的原因。CLI 检查可能同时在 `discovered.invalid` 与 `discovered.usedNative` 报告原生选择器：它不会生成工具类，但样式表规则仍可能存在。明确请求 `inspect --classes` 时，应结合标记与原生规则读取 `missingCSS` 的存在原因。`missingCSS.checked` 列表为空，不代表 class 检查已完成。[CLI 目录](/reference/tools/cli#inspect)记录完整检查行为。
 
 原生规则与工具类影响同一属性时，请按项目实际层顺序进行[层叠诊断](/guide/cascade-layers#diagnose-a-competing-declaration)。修复报告应同时保留检查结果与浏览器中胜出的声明。
 
@@ -220,7 +221,7 @@ master-css suggest 'display:flex; align-items:center; padding:16px; gap:1rem;'
 项目依赖的设计系统若提供契约，例如 [`@master/ui`](https://ui.master.co)，同一个 MCP 服务器也会提供这些契约。契约说明组件的类与放置位置、状态、公开属性，以及最小的正确标记。请代理在编写组件标记前先读取契约，再检查结果：
 
 1. `mastercss_contract_list` 找出组件；可用 `query`、`tier` 或 `category` 筛选。
-2. `mastercss_contract_get` 按契约名称或其中任何类返回完整契约，因此 `btn-primary` 会返回按钮契约。
+2. `mastercss_contract_get` 按契约名称或其中任何类返回一个或多个契约，因此 `btn-primary` 会返回按钮契约。
 3. `mastercss_contract_check` 用库提供的检查器检查未保存的缓冲区或项目文件。
 
 例如，缺少基础类的按钮：
@@ -232,7 +233,7 @@ master-css suggest 'display:flex; align-items:center; padding:16px; gap:1rem;'
 }
 ```
 
-使用 `@master/ui` 时，这会报告 `missing-base`，因为 `btn-primary` 修饰的是 `btn`。项目自有的组件把契约留在项目内；该契约会替换库的同名契约，而每个结果都会标明 `source`。库在 `package.json` 中声明契约与检查器；该字段与项目自有契约的说明请见[设计系统的契约](/reference/tools/mcp#contracts-of-a-design-system)。这项检查按照编写的标记判读，不能替代 lint，也不能替代查看渲染结果。
+使用 `@master/ui` 时，这会报告 `missing-base`，因为 `btn-primary` 修饰的是 `btn`。项目自有的组件把契约留在项目内；该契约会替换库的同名契约，而 `mastercss_contract_get` 会标明其 `source`。库在 `package.json` 中声明契约与检查器；该字段与项目自有契约的说明请见[设计系统的契约](/reference/tools/mcp#contracts-of-a-design-system)。这项检查按照编写的标记判读，不能替代 lint，也不能替代查看渲染结果。
 
 ---
 

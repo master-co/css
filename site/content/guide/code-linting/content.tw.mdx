@@ -112,7 +112,13 @@ inline-flex px-md <!-- [!code ++] -->
 
 (x) `(font-size:16)` 使用無單位的非零長度。請改用 `(font-size:16px)` 這類原生長度，或 `font-md` 這類已定義尺寸 token。
 
-預設忽略未相符 class，讓團隊可混用 Master CSS 與原生全域 class。
+此規則也會回報整條規則會被瀏覽器捨棄的 class：例如 `flex:col` 這類未知的偽類別，或 `(widht:50%)` 這類拼錯的屬性。有已驗證的拼法時，訊息會直接寫出：
+
+```txt
+Class "flex:col" selects unknown pseudo :col; browsers drop the whole rule. Use "flex-col".
+```
+
+預設忽略未相符 class，讓團隊可混用 Master CSS 與原生全域 class。[`master-css lint`](/reference/tools/cli#lint) 與 MCP lint 工具會把它們與診斷分開，列在 `unrecognizedClasses`，且不會因此失敗。
 
 未知 CSS 值是另一種情況：class 可以符合語言，但驗證器無法完整檢查其值。例如目前驗證器將 `(display:banana)` 回報為 `unknown`，此規則不會標記它。因此沒有 lint 問題，仍不能證明瀏覽器支援或外觀符合預期。
 

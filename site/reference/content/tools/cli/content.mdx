@@ -50,7 +50,7 @@ Regenerate that output when project sources change; stop with Ctrl+C:
 
 ## editorial-lint-notes-0 \{#copy-editorial-lint-notes-0\}
 
-Lint report v5 separates checked inputs from diagnostic files. `coverage.checkedFiles` lists every input passed to lint, including clean files and stdin virtual paths. `summary.checkedFiles` counts those inputs; `summary.filesWithDiagnostics` counts checked files with diagnostics. The `files` array remains limited to diagnostic results; an empty array does not mean no checks ran.
+Lint report v5 separates checked inputs from diagnostic files. `coverage.checkedFiles` lists every input passed to lint, including clean files and stdin virtual paths. `summary.checkedFiles` counts those inputs; `summary.filesWithDiagnostics` counts checked files with diagnostics. The `files` array remains limited to diagnostic results; an empty array does not mean no checks ran. `unrecognizedClasses` lists each class that generates no CSS and that no loaded project stylesheet defines, with its `count`, first `locations` and verified `suggestions`; it never changes the exit status.
 
 ## editorial-lint-notes-1 \{#copy-editorial-lint-notes-1\}
 

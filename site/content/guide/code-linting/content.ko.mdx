@@ -112,7 +112,13 @@ inline-flex px-md <!-- [!code ++] -->
 
 (x) `(font-size:16)`은 단위 없는 0이 아닌 길이입니다. `(font-size:16px)` 같은 네이티브 길이나 `font-md` 같은 정의된 크기 토큰을 사용하세요.
 
-기본적으로 일치하지 않는 클래스는 무시하여 Master CSS와 네이티브 전역 클래스를 함께 사용할 수 있습니다.
+브라우저가 규칙 전체를 버리는 클래스도 보고합니다. `flex:col` 같은 알 수 없는 의사 클래스나 `(widht:50%)` 같은 철자가 틀린 속성입니다. 검증된 표기가 있으면 메시지에 표시합니다.
+
+```txt
+Class "flex:col" selects unknown pseudo :col; browsers drop the whole rule. Use "flex-col".
+```
+
+기본적으로 일치하지 않는 클래스는 무시하여 Master CSS와 네이티브 전역 클래스를 함께 사용할 수 있습니다. [`master-css lint`](/reference/tools/cli#lint)와 MCP lint 도구는 이를 진단과 구분해 `unrecognizedClasses`에 나열하며 실패로 처리하지 않습니다.
 
 알 수 없는 CSS 값은 별개입니다. 클래스가 언어와 일치해도 검증기가 값을 완전히 검사하지 못할 수 있습니다. 예를 들어 현재 검증기는 `(display:banana)`를 `unknown`으로 보고하며 이 규칙은 이를 표시하지 않습니다. 따라서 lint가 깨끗해도 브라우저 지원이나 의도한 외관을 입증하지는 않습니다.
 

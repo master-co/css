@@ -14,7 +14,7 @@ The [installer](/guide/installation) prepares a project for agents by default. A
 
 - `@master/eslint-config-css` and an `eslint.config.js` that spreads it, so agent output is checked by [Code linting](/guide/code-linting).
 - `@master/css-mcp` as a dev dependency, and prints the stdio command for registering it in your MCP client.
-- A `## Master CSS` rules block in `AGENTS.md` that points agents at the documentation, the project's vocabulary, MCP and ESLint.
+- A `## Master CSS` rules block in `AGENTS.md` that gives agents the class grammar, common wrong spellings, and the checks to run after an edit.
 
 Pass `--no-eslint`, `--no-mcp` or `--no-ai` to skip one of them, or `--minimal` for the framework setup only. Add the project's actual validation commands below the generated `AGENTS.md` block so the agent does not have to infer them.
 
@@ -69,7 +69,7 @@ codex mcp add master-css -- npx -y @master/css-mcp@VERSION --root /absolute/path
 
 Use an absolute `--root`; review a committed project-scoped config, because that path is machine-specific. Restart the client or open a new session, then ask the agent to call `mastercss_workspace_info` and confirm that the returned root and stylesheet entries belong to this project. A manifest load failure means the project context needs fixing; the server does not silently answer from the preset.
 
-The [MCP tool catalog](/reference/tools/mcp) lists every tool, the built-in prompts such as `debug-missing-css`, and the machine-readable result envelope. When a client cannot use MCP, run the [CLI](/reference/tools/cli) from the project root instead, for example `master-css lint --format json --exit-code never` or `master-css inspect --format json --exit-code never`.
+The server introduces itself with the class grammar and the order to use its tools in, so an agent without the skill starts from the same rules. The [MCP tool catalog](/reference/tools/mcp) lists every tool, the built-in prompts such as `debug-missing-css`, and the machine-readable result envelope. When a client cannot use MCP, run the [CLI](/reference/tools/cli) from the project root instead, for example `master-css lint --format json --exit-code never` or `master-css inspect --format json --exit-code never`.
 
 Enjoying Master CSS? [Star it on GitHub](https://github.com/master-co/css) to help other developers find it.
 
@@ -138,6 +138,7 @@ Different checks answer different questions:
 | Evidence | What to check |
 | --- | --- |
 | Lint report | Read `coverage.checkedFiles` and the enabled rules. `summary.checkedFiles` counts checked inputs; `summary.filesWithDiagnostics` counts those with diagnostics. Empty diagnostic `files` does not mean nothing ran. |
+| Unrecognized classes | Read `unrecognizedClasses` in the lint report. Each name generates no CSS and no project stylesheet defines it. One with `suggestions` is a wrong spelling. |
 | Class inspection | Check the final markup against the loaded project stylesheets. Distinguish generated utilities, native CSS selector hooks and unresolved spellings. |
 | Browser verification | Compare computed values and matched rules in the affected states, including previously working states. A generated rule does not establish which declaration wins. |
 
@@ -157,8 +158,10 @@ Generating another `p-md` rule would not fix this result. If the notice should f
 
 ### Read inspection coverage \{#read-inspection-coverage\}
 
-Default lint permits unknown authored CSS names, so a clean lint result does not
-prove every class is a registered utility. CLI inspection can report a native
+A wrong class name such as `md:flex` or `rounded-lg` generates no CSS, and no build
+reports it. Lint cannot tell it from a name that belongs to a script or another
+stylesheet, so it lists both in `unrecognizedClasses` instead of failing. Ask the agent to fix
+every entry that has suggestions, and to explain the ones it keeps. CLI inspection can report a native
 selector in both `discovered.invalid` and `discovered.usedNative`: it does not
 generate a utility, but its stylesheet rule can still be present. For an explicit
 `inspect --classes` request, read the `missingCSS` presence reasons alongside the
@@ -260,7 +263,7 @@ declaration check does not verify surrounding styles or browser rendering.
 When the project depends on a design system that ships contracts, such as [`@master/ui`](https://ui.master.co), the same MCP server serves them. A contract states a component's classes and where they go, its states, public properties and smallest correct markup. Ask the agent to read the contract before it writes a component's markup, then check the result:
 
 1. `mastercss_contract_list` finds the component; filter with `query`, `tier` or `category`.
-2. `mastercss_contract_get` returns the full contract by its name or by any of its classes, so `btn-primary` returns the button contract.
+2. `mastercss_contract_get` returns one or more contracts by name or by any of their classes, so `btn-primary` returns the button contract.
 3. `mastercss_contract_check` checks an unsaved buffer or project files with the checker the library ships.
 
 For example, a button that is missing its base class:
@@ -272,7 +275,7 @@ For example, a button that is missing its base class:
 }
 ```
 
-With `@master/ui` this reports `missing-base`, because `btn-primary` modifies `btn`. A component the project owns keeps its contract in the project; that contract replaces the library's contract of the same name, and every result names its `source`. A library declares its contracts and checker in its `package.json`; see [contracts of a design system](/reference/tools/mcp#contracts-of-a-design-system) for that field and for project-owned contracts. The check reads markup as written. It does not replace lint or a look at the rendered result.
+With `@master/ui` this reports `missing-base`, because `btn-primary` modifies `btn`. A component the project owns keeps its contract in the project; that contract replaces the library's contract of the same name, and `mastercss_contract_get` names its `source`. A library declares its contracts and checker in its `package.json`; see [contracts of a design system](/reference/tools/mcp#contracts-of-a-design-system) for that field and for project-owned contracts. The check reads markup as written. It does not replace lint or a look at the rendered result.
 
 ---
 

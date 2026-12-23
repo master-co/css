@@ -20,7 +20,7 @@ import DemoConfiguredExample from '@master/internal-site/demo/DemoConfiguredExam
 
 - `@master/eslint-config-css`，以及展開此設定的 `eslint.config.js`，讓代理輸出接受[程式碼檢查](/guide/code-linting)。
 - 開發相依套件 `@master/css-mcp`，並印出在 MCP 用戶端註冊的 stdio 指令。
-- `AGENTS.md` 中的 `## Master CSS` 規則區塊，指引代理使用文件、專案詞彙、MCP 與 ESLint。
+- `AGENTS.md` 中的 `## Master CSS` 規則區塊，提供代理 class 文法、常見的錯誤拼法，以及編輯後要執行的檢查。
 
 傳入 `--no-eslint`、`--no-mcp` 或 `--no-ai` 可略過其中一項；`--minimal` 則只設定框架。在產生的 `AGENTS.md` 區塊下方補上專案實際驗證指令，讓代理不必自行猜測。
 
@@ -75,7 +75,7 @@ codex mcp add master-css -- npx -y @master/css-mcp@VERSION --root /absolute/path
 
 `--root` 使用絕對路徑；提交專案範圍設定前須檢閱，因為此路徑依機器而異。重新啟動用戶端或開啟新工作階段後，請代理呼叫 `mastercss_workspace_info`，確認回傳的根目錄與樣式表進入點屬於此專案。Manifest 載入失敗表示專案脈絡需要修正；伺服器不會默默改以預設集回答。
 
-[MCP 工具目錄](/reference/tools/mcp)列出所有工具、`debug-missing-css` 等內建提示，以及機器可讀的結果封裝。用戶端無法使用 MCP 時，改從專案根目錄執行 [CLI](/reference/tools/cli)，例如 `master-css lint --format json --exit-code never` 或 `master-css inspect --format json --exit-code never`。
+伺服器連線時會自行說明 class 文法與工具的使用順序，因此沒有安裝 skill 的代理也能從相同規則開始。[MCP 工具目錄](/reference/tools/mcp)列出所有工具、`debug-missing-css` 等內建提示，以及機器可讀的結果封裝。用戶端無法使用 MCP 時，改從專案根目錄執行 [CLI](/reference/tools/cli)，例如 `master-css lint --format json --exit-code never` 或 `master-css inspect --format json --exit-code never`。
 
 覺得 Master CSS 好用嗎？[在 GitHub 給它一顆星](https://github.com/master-co/css)，讓更多開發者找到它。
 
@@ -136,6 +136,7 @@ After editing, inspect the final classes against the project manifest and run th
 | 證據 | 檢查內容 |
 | --- | --- |
 | Lint 報告 | 讀取 `coverage.checkedFiles` 與啟用的規則。`summary.checkedFiles` 計算已檢查輸入，`summary.filesWithDiagnostics` 計算有診斷的檔案。診斷 `files` 為空不代表未執行任何檢查。 |
+| 無法識別的 class | 讀取 lint 報告的 `unrecognizedClasses`。其中每個名稱都不產生 CSS，也沒有任何專案樣式表定義它。附有 `suggestions` 的是錯誤拼法。 |
 | Class 檢查 | 比對最終標記與載入的專案樣式表，區分產生的 utility、原生 CSS 選擇器掛鉤，以及未解析的拼寫。 |
 | 瀏覽器驗證 | 在受影響狀態中比較計算值與相符規則，包括先前正常的狀態。產生規則不代表該宣告會勝出。 |
 
@@ -155,7 +156,7 @@ After editing, inspect the final classes against the project manifest and run th
 
 ### 讀懂檢查涵蓋範圍 \{#read-inspection-coverage\}
 
-預設 lint 允許未知的手寫 CSS 名稱，因此沒有 lint 問題不代表每個 class 都是已註冊 utility。CLI 檢查可能同時在 `discovered.invalid` 與 `discovered.usedNative` 回報原生選擇器：它不會產生 utility，但樣式表規則仍可能存在。明確要求 `inspect --classes` 時，應搭配標記與原生規則讀取 `missingCSS` 的存在原因。`missingCSS.checked` 清單為空，不代表 class 檢查已完成。[CLI 目錄](/reference/tools/cli#inspect)記錄完整檢查行為。
+`md:flex` 或 `rounded-lg` 這類錯誤的 class 名稱不會產生 CSS，建置也不會回報。它也可能是屬於指令碼或其他樣式表的名稱，因此 lint 會把它列在 `unrecognizedClasses`，而不會失敗。請要求代理修正所有附有建議的項目，並說明所保留項目的原因。CLI 檢查可能同時在 `discovered.invalid` 與 `discovered.usedNative` 回報原生選擇器：它不會產生 utility，但樣式表規則仍可能存在。明確要求 `inspect --classes` 時，應搭配標記與原生規則讀取 `missingCSS` 的存在原因。`missingCSS.checked` 清單為空，不代表 class 檢查已完成。[CLI 目錄](/reference/tools/cli#inspect)記錄完整檢查行為。
 
 原生規則與 utility 影響同一屬性時，請依專案實際串接層順序進行[階層串接診斷](/guide/cascade-layers#diagnose-a-competing-declaration)。修復報告應同時保留檢查結果與瀏覽器中勝出的宣告。
 
@@ -220,7 +221,7 @@ master-css suggest 'display:flex; align-items:center; padding:16px; gap:1rem;'
 專案相依的設計系統若提供契約，例如 [`@master/ui`](https://ui.master.co)，同一個 MCP 伺服器也會提供這些契約。契約說明元件的 class 與放置位置、狀態、公開屬性，以及最小的正確標記。請代理在撰寫元件標記前先讀取契約，再檢查結果：
 
 1. `mastercss_contract_list` 找出元件；可用 `query`、`tier` 或 `category` 篩選。
-2. `mastercss_contract_get` 依契約名稱或其中任何 class 回傳完整契約，因此 `btn-primary` 會回傳按鈕契約。
+2. `mastercss_contract_get` 依契約名稱或其中任何 class 回傳一或多個契約，因此 `btn-primary` 會回傳按鈕契約。
 3. `mastercss_contract_check` 以函式庫提供的檢查器檢查未儲存的緩衝區或專案檔案。
 
 例如，缺少基礎 class 的按鈕：
@@ -232,7 +233,7 @@ master-css suggest 'display:flex; align-items:center; padding:16px; gap:1rem;'
 }
 ```
 
-使用 `@master/ui` 時，這會回報 `missing-base`，因為 `btn-primary` 修飾的是 `btn`。專案自有的元件把契約留在專案內；該契約會取代函式庫的同名契約，而每個結果都會標示 `source`。函式庫在 `package.json` 宣告契約與檢查器；該欄位與專案自有契約的說明請見[設計系統的契約](/reference/tools/mcp#contracts-of-a-design-system)。這項檢查依照撰寫的標記判讀，不能取代 lint，也不能取代檢視渲染結果。
+使用 `@master/ui` 時，這會回報 `missing-base`，因為 `btn-primary` 修飾的是 `btn`。專案自有的元件把契約留在專案內；該契約會取代函式庫的同名契約，而 `mastercss_contract_get` 會標示其 `source`。函式庫在 `package.json` 宣告契約與檢查器；該欄位與專案自有契約的說明請見[設計系統的契約](/reference/tools/mcp#contracts-of-a-design-system)。這項檢查依照撰寫的標記判讀，不能取代 lint，也不能取代檢視渲染結果。
 
 ---
 

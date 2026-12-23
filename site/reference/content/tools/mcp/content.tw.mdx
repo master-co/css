@@ -113,7 +113,7 @@
 ## editorial-mastercss_lint_project-purpose \{#copy-editorial-mastercss_lint_project-purpose\}
 
 
-對所選檔案執行原生 class 診斷。在 lint 酬載 v5，`coverage.checkedFiles` 列出已檢查輸入，`summary.checkedFiles` 計算其數量，`summary.filesWithDiagnostics` 計算有診斷的檔案。`files` 只含診斷結果。`coverage.status` 為 `complete` 或 `no-inputs`；沒有輸入時的零診斷不代表來源已驗證。`coverage.description` 說明這些欄位：manifest 樣式表入口不是已 lint 的來源輸入。manifest 失敗仍是 MCP 錯誤結果。專案的剖析器、外掛設定與團隊規則，請另外使用其 ESLint 指令。
+對所選檔案執行原生 class 診斷。`unrecognizedClasses` 列出每個不產生 CSS、專案樣式表也未定義的 class，並附上已驗證的 `suggestions`。這類 class 可能是錯誤拼法，也可能是屬於指令碼或其他樣式表的名稱。在 lint 酬載 v6，`coverage.checkedFiles` 列出已檢查輸入，`summary.checkedFiles` 計算其數量，`summary.filesWithDiagnostics` 計算有診斷的檔案。`files` 只含診斷結果。`coverage.status` 為 `complete` 或 `no-inputs`；沒有輸入時的零診斷不代表來源已驗證。`coverage.description` 說明這些欄位：manifest 樣式表入口不是已 lint 的來源輸入。manifest 失敗仍是 MCP 錯誤結果。專案的剖析器、外掛設定與團隊規則，請另外使用其 ESLint 指令。
 
 ## editorial-mastercss_lint_project-lifecycle \{#copy-editorial-mastercss_lint_project-lifecycle\}
 
@@ -123,7 +123,7 @@
 ## editorial-mastercss_lint_content-purpose \{#copy-editorial-mastercss_lint_content-purpose\}
 
 
-使用原生 class 診斷與已連線工作區的 manifest，檢查未儲存來源緩衝區。lint 酬載 v5 即使無問題，也會在 `coverage.checkedFiles` 回報虛擬路徑，並回報 `summary.checkedFiles: 1`。無問題緩衝區的 `summary.filesWithDiagnostics` 為零，`files` 則為空。涵蓋範圍只描述此緩衝區與啟用的 lint 規則，不是瀏覽器行為或整個專案。
+使用原生 class 診斷與已連線工作區的 manifest，檢查未儲存來源緩衝區，並回報其 `unrecognizedClasses`。lint 酬載 v6 即使無問題，也會在 `coverage.checkedFiles` 回報虛擬路徑，並回報 `summary.checkedFiles: 1`。無問題緩衝區的 `summary.filesWithDiagnostics` 為零，`files` 則為空。涵蓋範圍只描述此緩衝區與啟用的 lint 規則，不是瀏覽器行為或整個專案。
 
 ## editorial-mastercss_lint_content-lifecycle \{#copy-editorial-mastercss_lint_content-lifecycle\}
 
@@ -143,7 +143,7 @@
 ## editorial-mastercss_contract_list-purpose \{#copy-editorial-mastercss_contract_list-purpose\}
 
 
-找出此工作區相依的設計系統所提供的元件契約，並與專案自己的契約合併。可用 `query`、`tier` 或 `category` 篩選；每個項目都標示 `source`。清單為空並附帶 `note`，表示沒有任何套件或專案宣告契約，並非失敗。
+找出此工作區相依的設計系統所提供的元件契約，並與專案自己的契約合併。可用 `query`、`tier` 或 `category` 篩選；最相符的排在最前面，沒有契約符合所有字詞時，會回傳最接近的契約並附帶 `note`。清單為空並非失敗：`note` 會說明是沒有相符的契約，還是沒有任何套件或專案宣告契約。
 
 ## editorial-mastercss_contract_list-lifecycle \{#copy-editorial-mastercss_contract_list-lifecycle\}
 
@@ -153,7 +153,7 @@
 ## editorial-mastercss_contract_get-purpose \{#copy-editorial-mastercss_contract_get-purpose\}
 
 
-撰寫元件標記前，先讀取該元件的完整契約：它的 class 與放置位置、狀態、公開屬性，以及最小的正確範例。`name` 可以是契約名稱，或任何契約定義的 class，因此 `btn-primary` 會回傳按鈕契約。名稱不存在時回傳錯誤結果，並列出最接近的契約與 class 名稱。
+撰寫元件標記前，先讀取該元件的契約：它的 class 與放置位置、狀態，以及最小的正確範例。`name` 可以是契約名稱，或任何契約定義的 class，因此 `btn-primary` 會回傳按鈕契約；`names` 可在一次呼叫中讀取多個契約。函式庫可以指定重點欄位：其餘欄位列在 `omittedFields`，可用 `fields` 選取其他欄位，或以 `["*"]` 取得全部。不存在的名稱會列在 `notFound`，並附上最接近的契約與 class 名稱；所有名稱都不存在時，這次呼叫才是錯誤。
 
 ## editorial-mastercss_contract_get-lifecycle \{#copy-editorial-mastercss_contract_get-lifecycle\}
 
@@ -223,7 +223,7 @@ class 未產生 CSS 時，檢查掃描涵蓋範圍、manifest 載入、語法、
 ## results-1 \{#copy-results-1\}
 
 
-`metadata` 回報套件、語言與綁定版本、實際使用的情境、manifest 指紋、入口與相依關係；無法取得的值為 null 或空陣列。預設為專案情境：缺少入口或編譯失敗會造成錯誤，絕不無聲改用預設集。僅查詢預設集時，請明確傳入 `context: 'preset'`。
+`metadata` 回報套件、語言與綁定版本、實際使用的情境、manifest 指紋、入口與專案自己的樣式表；`mastercss_workspace_info` 會列出所有相依檔案。無法取得的值為 null 或空陣列。預設為專案情境：缺少入口或編譯失敗會造成錯誤，絕不無聲改用預設集。僅查詢預設集時，請明確傳入 `context: 'preset'`。大型專案的報告會先列出需要處理的項目，`omitted` 則計算省略的數量；傳入 `patterns` 即可讀取其餘內容。超過 4 MB 的結果會以 `RESULT_TOO_LARGE` 失敗，因為 MCP 用戶端收到更大的訊息時會關閉連線。
 
 ## results-2 \{#copy-results-2\}
 
@@ -365,22 +365,23 @@ Markdown 與 MDX 擷取會將實際標記、程式碼與展示文字分開，回
   "name": "your-design-system",
   "masterCSS": {
     "contracts": "./dist/contracts.json",
-    "check": "./check/index.js"
+    "check": "./check/index.js",
+    "essentials": ["use", "classes", "example"]
   }
 }
 ```
 
-`contracts` 是套件內的路徑，指向內容為 `{ "contracts": [...] }` 的 JSON 檔案。契約是帶有字串 `name` 與 `classes` 陣列的物件；其他欄位都由函式庫自行定義。選用的 `check` 是套件內的路徑，指向一個 ES 模組；該模組匯出 `check(source, contracts, { knows, strict })`，回傳的診斷包含 `code`、`severity`、`message`、`line`、`column`，並在適用時包含 `className` 與 `contract`。[`@master/ui`](https://ui.master.co) 是第一個以這種方式提供契約的函式庫。
+`contracts` 是套件內的路徑，指向內容為 `{ "contracts": [...] }` 的 JSON 檔案。契約是帶有字串 `name` 與 `classes` 陣列的物件；其他欄位都由函式庫自行定義。搜尋會讀取 `use`、`description` 與 `keywords`（若有提供）。選用的 `essentials` 列出代理最需要先讀的欄位。選用的 `check` 是套件內的路徑，指向一個 ES 模組；該模組匯出一次檢查一個檔案的 `check(source, contracts, options)`，或一次檢查所有檔案的 `checkProject(files, contracts, options)`，回傳的診斷包含 `code`、`severity`、`message`、`line`、`column`，並在適用時包含 `className`、`contract` 與 `hint`。模組也可以匯出 `patterns`：呼叫未指定輸入時要檢查的 glob。[`@master/ui`](https://ui.master.co) 是第一個以這種方式提供契約的函式庫。
 
 ## body-24 \{#copy-body-24\}
 
 
-伺服器讀取工作區根目錄 `package.json` 的 `dependencies`、`devDependencies` 與 `peerDependencies`，從該根目錄解析每個套件，並保留宣告了 `masterCSS.contracts` 的套件。若都沒有，伺服器會改讀上層 monorepo 根目錄的相同欄位：也就是最近一個 `package.json` 列出 `workspaces`、或含有 `pnpm-workspace.yaml` 的目錄，且不會超出該 儲存庫。專案可在根目錄 `package.json` 的同一欄位用 glob 加入自己的契約，例如 `"masterCSS": { "contracts": "contracts/*.json" }`。函式庫在自己的 儲存庫 中，也可以在同一處宣告 `masterCSS.check`，用自己的檢查器檢查這些契約。有 `master-ui.json` 的專案，還會加入其 `directory`（預設為 `ui`）內的 JSON 檔案與其 `contracts` glob。專案契約會取代同 `name` 的函式庫契約。結果中的每個契約都帶有 `source`：套件與版本，或專案檔案及其取代的函式庫契約。
+伺服器讀取工作區根目錄 `package.json` 的 `dependencies`、`devDependencies` 與 `peerDependencies`，從該根目錄解析每個套件，並保留宣告了 `masterCSS.contracts` 的套件。若都沒有，伺服器會改讀上層 monorepo 根目錄的相同欄位：也就是最近一個 `package.json` 列出 `workspaces`、或含有 `pnpm-workspace.yaml` 的目錄，且不會超出該儲存庫。專案可在根目錄 `package.json` 的同一欄位用 glob 加入自己的契約，例如 `"masterCSS": { "contracts": "contracts/*.json" }`。函式庫在自己的儲存庫中，也可以在同一處宣告 `masterCSS.check`，用自己的檢查器檢查這些契約。有 `master-ui.json` 的專案，還會加入其 `directory`（預設為 `ui`）內的 JSON 檔案與其 `contracts` glob。專案契約會取代同 `name` 的函式庫契約。`mastercss_contract_get` 回傳的契約帶有 `source`：套件與版本，或專案檔案及其取代的函式庫契約。
 
 ## body-25 \{#copy-body-25\}
 
 
-伺服器只匯入已宣告相依套件或工作區本身 `package.json` 所指定的檢查器，而且路徑必須位於該套件內；專案的契約檔案只當作資料讀取，絕不執行。檢查器是該套件提供的程式碼。伺服器在 worker thread 中執行它；單一檔案超過 10 秒，或檢查器超出記憶體上限時，會停止它並回報 `CONTRACT_CHECKER_FAILED`。每次檢查都會重新載入檢查器，因此升級後的函式庫不必重新啟動就會生效。檢查器會收到 `knows(className)`，它依專案 manifest 回答某個 class 是否為有效的 Master CSS class，或專案樣式表定義的原生 class；只有在 manifest 載入成功時才會收到 `strict: true`。否則不提供 `knows`，且 `strict` 為 false。檢查器依照撰寫的標記判讀，無法確認執行階段產生的 class 或瀏覽器行為。
+伺服器只匯入已宣告相依套件或工作區本身 `package.json` 所指定的檢查器，而且路徑必須位於該套件內；專案的契約檔案只當作資料讀取，絕不執行。檢查器是該套件提供的程式碼。伺服器在 worker thread 中執行它；單次呼叫超過 10 秒（每多一個檔案增加 50 毫秒），或檢查器超出記憶體上限時，會停止它並回報 `CONTRACT_CHECKER_FAILED`。每次檢查都會重新載入檢查器，因此升級後的函式庫不必重新啟動就會生效。檢查器會收到 `knows(className)`，它依專案 manifest 回答某個 class 是否真的有樣式：專案樣式表定義的原生 class，或規則會被瀏覽器保留的 Master CSS class；只有在 manifest 載入成功時才會收到 `strict: true`。否則不提供 `knows`，且 `strict` 為 false。檢查器依照撰寫的標記判讀，無法確認執行階段產生的 class 或瀏覽器行為。
 
 ## title \{#copy-title\}
 
