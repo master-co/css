@@ -123,7 +123,8 @@ describe('shared scanner plugins', () => {
       expect(calls).toEqual([
         '/proj/src/data.json',
         '/proj/src/icon.png',
-        '/proj/src/icon.svg',
+        // Requests of one file can differ in content, so each keeps its own ID.
+        '/proj/src/icon.svg?url',
         '/proj/src/audio.mp3',
         '/proj/src/style.css',
       ])

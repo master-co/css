@@ -16,8 +16,8 @@ export default function DevStylesheetPlugin(context: MasterCSSVitePluginContext)
     configureServer(server) {
       server.middlewares.use((request, response, next) => {
         const state = devStylesheetState(context)
-        const url = new URL(request.url ?? '/', 'http://localhost')
-        if (!url.pathname.startsWith(state.prefix)) return next()
+        const url = URL.parse(request.url ?? '/', 'http://localhost')
+        if (!url?.pathname.startsWith(state.prefix)) return next()
         const css = state.stylesheets.get(url.pathname)
         if (css !== undefined) {
           response.setHeader('Content-Type', 'text/css')

@@ -69,6 +69,17 @@ test('class edits reuse the stylesheet collection, while CSS and processed input
   expect(await text(state.outputPath)).toMatch(/color:\s*green/)
 })
 
+test('a bare import of a neighboring file is only part of the generated CSS', async () => {
+  const { root, entry, state } = await fixture()
+  await writeFile(join(root, 'local.css'), '.local{color:red}')
+  const source = '@import "@master/css";@import "local.css";'
+  await writeFile(entry, source)
+  const host = await transformStaticStyleSource(state.statePath, entry, source)
+  expect(host).toMatch(/^@import "[^"]+";$/)
+  expect(host).not.toContain('local.css')
+  expect(await text(state.outputPath)).toContain('.local')
+})
+
 test('new CSS entries invalidate publication reuse even with unchanged markup', async () => {
   const { root, source, state } = await fixture()
   await writeFile(join(root, 'extra.css'), "@import url(\"@master/css\");.new-entry{color:red}")

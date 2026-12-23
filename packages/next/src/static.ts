@@ -20,7 +20,7 @@ import {
   composeStylesheetHostSync,
   resolveStylesheetSync
 } from '@master/css-compiler/node'
-import { mkdir, writeFile } from 'node:fs/promises'
+import { mkdir } from 'node:fs/promises'
 import { existsSync, readFileSync } from 'node:fs'
 import { basename, dirname, relative, resolve } from 'node:path'
 import { resolveOptions, type MasterCSSNextOptions, type ResolvedMasterCSSNextOptions } from './options'
@@ -28,14 +28,12 @@ import { resolveOptions, type MasterCSSNextOptions, type ResolvedMasterCSSNextOp
 const STATE_VERSION = 3
 const DEFAULT_STATIC_OUTPUT = '.master/next.css'
 const DEFAULT_STATE_FILE = 'next-static-state.json'
-const DEFAULT_SCAN_LOG_FILE = 'next-static-scanned-sources.log'
 
 export interface StaticState {
   version: 3
   fingerprint: string
   projectDir: string
   outputPath: string
-  scanLogPath: string
   options: {
     scanner: MasterCSSScannerConfiguration
     debug: boolean
@@ -110,7 +108,7 @@ export async function transformStaticStyleSource(statePath: string, resourcePath
   const input = await captureStaticStyleInput(resourcePath, source, dependencies)
   const session = await getOrCreateStaticSession(state.projectDir, state.outputPath, options)
   await session.write(input)
-  return composeStylesheetHostSync(source, { masterImport: toCSSImportPath(resourcePath, state.outputPath) })
+  return composeStylesheetHostSync(source, { file: resourcePath, masterImport: toCSSImportPath(resourcePath, state.outputPath) })
 }
 
 async function publishStaticCSS(projectDir: string, outputPath: string, session: StaticSession, verifySnapshot: (dependencies: readonly string[]) => Promise<void>, repair?: ReadonlyMap<string, string>) {
@@ -267,10 +265,6 @@ export function resolveStaticStatePath(outputPath: string) {
   return resolve(dirname(outputPath), DEFAULT_STATE_FILE)
 }
 
-export function resolveStaticScanLogPath(outputPath: string) {
-  return resolve(dirname(outputPath), DEFAULT_SCAN_LOG_FILE)
-}
-
 class SnapshotChangedError extends Error {}
 function resolveScannerStateOptions(options: ResolvedMasterCSSNextOptions) {
   return { scanner: resolveScannerOptions(options), pruneNativeCSS: options.pruneNativeCSS, debug: options.debug }
@@ -280,14 +274,12 @@ export async function writeStaticState(
   projectDir: string,
   outputPath: string,
   statePath: string,
-  scanLogPath: string,
   options: ResolvedMasterCSSNextOptions
 ) {
   const state: StaticState = {
     version: STATE_VERSION,
     projectDir,
     outputPath,
-    scanLogPath,
     fingerprint: staticFingerprint(resolveScannerStateOptions(options)),
     options: resolveScannerStateOptions(options)
   }
@@ -377,26 +369,15 @@ export async function prepareNextStatic(rawOptions: MasterCSSNextOptions = {}, s
   const projectDir = setupOptions.projectDir ?? process.cwd()
   const outputPath = resolveStaticOutputPath(projectDir)
   const statePath = resolveStaticStatePath(outputPath)
-  const scanLogPath = resolveStaticScanLogPath(outputPath)
   options.scanner.outputDirectories = [...(options.scanner.outputDirectories ?? []), resolve(projectDir, setupOptions.distDir ?? '.next')]
-  await writeStaticState(projectDir, outputPath, statePath, scanLogPath, options)
+  await writeStaticState(projectDir, outputPath, statePath, options)
   await getOrCreateStaticSession(projectDir, outputPath, options)
 
   return {
     projectDir,
     outputPath,
-    statePath,
-    scanLogPath
+    statePath
   }
-}
-
-function appendScannedSource(scanLogPath: string, resourcePath: string) {
-  const existing = existsSync(scanLogPath)
-    ? new Set(readFileSync(scanLogPath, 'utf-8').split(/\r?\n/).filter(Boolean))
-    : new Set<string>()
-  if (existing.has(resourcePath)) return Promise.resolve()
-  existing.add(resourcePath)
-  return writeFile(scanLogPath, Array.from(existing).sort().join('\n') + '\n')
 }
 
 export async function scanStaticModule(statePath: string, resourcePath: string, _source: string) {
@@ -410,7 +391,6 @@ export async function scanStaticModule(statePath: string, resourcePath: string, 
     debug: state.options.debug
   })
   const session = await getOrCreateStaticSession(state.projectDir, state.outputPath, options)
-  await appendScannedSource(state.scanLogPath, resourcePath)
   // Every worker publishes the same original source snapshot. Loader-transformed
   // display strings must never become a second owner of MDX/Vue/Svelte content.
   await session.write()

@@ -4,7 +4,8 @@ import { MasterCSSVitePluginContext } from '../core'
 import { HTML_ENTRIES } from '../common'
 import { ResolvedMasterCSSVitePluginOptions } from '../options'
 
-const HTML_OPEN_TAG_RE = /<html(\s[^>]*)?>/ig
+// A quoted value may contain `>`, as child-selector classes do.
+const HTML_OPEN_TAG_RE = /<html(\s(?:"[^"]*"|'[^']*'|[^"'>])*)?>/ig
 // One attribute, with its value: a `hidden` inside another attribute's value is not the attribute.
 const HTML_ATTRIBUTE_RE = /([^\s"'>/=]+)(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?/g
 
@@ -43,7 +44,7 @@ export default function AvoidFOUCPlugin(options?: ResolvedMasterCSSVitePluginOpt
     },
     transform(code, id) {
       for (const entry of HTML_ENTRIES) {
-        if (id.endsWith(entry)) {
+        if (id === entry || id.endsWith(`/${entry}`)) {
           const magicString = new MagicString(code)
           const replacedCode = replace(code)
           if (replacedCode !== code) {

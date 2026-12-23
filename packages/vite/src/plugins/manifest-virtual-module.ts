@@ -13,7 +13,6 @@ import { createManifestRecovery } from '../utils/manifest-recovery'
 import type { DependencyHost } from '../utils/failed-stylesheet-dependencies'
 
 const manifestHost = {
-  discoverManifestEntries,
   loadProjectManifest,
   collectStylesheetDependencies(entry: string, options: { root?: string }) {
     return collectStylesheetDependenciesSync(entry, undefined, {
@@ -30,7 +29,10 @@ export default function ManifestVirtualModulePlugin(
       const result = await loadMasterCSSVirtualManifest({
         ...options,
         onDependency: file => options.onDependency(normalizePath(file)),
-        host: manifestHost
+        host: {
+          ...manifestHost,
+          async discoverManifestEntries(options) { return context.manifestEntries = await discoverManifestEntries(options) }
+        }
       })
       return { ...result, dependencies: result.dependencies.map(normalizePath) }
     },

@@ -111,7 +111,12 @@ for (const managed of [false, true]) for (const mode of ["static", 'runtime', 'p
     await fixture(mode, async state => {
       expect((await state.next()).code).toBe('ERROR')
       state.write('.paint{@contents;} .paint{@contents;}')
-      const invalid = await state.next();expect(invalid.code).toBe('ERROR');expect(String(invalid.error)).toContain('@contents is only valid inside @mixin')
+      // Creating the folders is a change of its own: a build that starts before the
+      // file is written still reports it as missing. No other error may come first.
+      const deadline = Date.now() + watchDeadline
+      let invalid = await state.next()
+      while (String(invalid.error).includes('CSS file not found')) invalid = await state.next(Math.max(0, deadline - Date.now()))
+      expect(invalid.code).toBe('ERROR');expect(String(invalid.error)).toContain(invalidContents)
       // Rolldown's native watcher and the adapter's recovery watcher can both
       // observe this edit. Validate any queued duplicate, then require a quiet
       // window so a continuing recovery loop still fails the test. An empty

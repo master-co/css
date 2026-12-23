@@ -68,7 +68,7 @@ function writeFixture(fixtureDir: string, display = 'inline-flex') {
   writeFileSync(join(fixtureDir, 'next.config.js'), [
     `import { withMasterCSS } from ${JSON.stringify(nextIntegrationSpecifier)}`,
     '',
-    `const configured = withMasterCSS(${JSON.stringify({ reactStrictMode: true, ...(process.env.MASTER_NEXT_HMR_TURBOPACK_ROOT ? { turbopack: { root: process.env.MASTER_NEXT_HMR_TURBOPACK_ROOT } } : {}) })})`,
+    `const configured = withMasterCSS(${JSON.stringify({ reactStrictMode: true, experimental: { agentUpgrade: false }, ...(process.env.MASTER_NEXT_HMR_TURBOPACK_ROOT ? { turbopack: { root: process.env.MASTER_NEXT_HMR_TURBOPACK_ROOT } } : {}) })})`,
     `let result = configured`,
     `if (process.env.MASTER_NEXT_HMR_TRACE_REPORT) {`,
     `  result = Promise.resolve(configured).then(config => {`,

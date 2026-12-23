@@ -78,6 +78,8 @@ Import the default stylesheet from a global Vue style block:
 
 In `mode: 'runtime'`, the module publishes a hashed runtime program asset and preloads it with `<link rel="preload" as="fetch">` from the Nuxt document head when it also injects the client runtime plugin. To omit the browser runtime, choose `static` or `prerender`; `runtime: false` conflicts with `runtime` and `progressive` modes and is rejected.
 
+`static` and `runtime` modes also work with `ssr: false`. `prerender` and `progressive` need server rendering for their initial CSS; with `ssr: false` the module warns, `prerender` generates no utility rules, and `progressive` only starts the browser runtime.
+
 ## Options
 
 The module options extend `@master/css-vite` options.
@@ -99,6 +101,6 @@ Default options:
 | `enabled` | `true` | Enables the module. |
 | `mode` | `'static'` | Selects `static`, `prerender`, `runtime`, or `progressive` rendering. |
 | `scanner` | `{}` | Scanner configuration passed through to the shared Vite pipeline. |
-| `runtime` | `{ enabled: false }` | Enabled by runtime/progressive modes; optional FOUC protection. Explicit enabled values must agree with the mode. |
+| `runtime` | `{ enabled: false }` | Enabled by runtime/progressive modes. Explicit enabled values must agree with the mode. `avoidFOUC` has no effect in Nuxt, whose HTML is rendered by Nitro. |
 
 See the [Nuxt installation guide](https://css.master.co/guide/installation/nuxtjs) for a full project setup.

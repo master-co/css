@@ -103,6 +103,6 @@ Default options:
 | `enabled` | `true` | Enables the integration. |
 | `mode` | `'static'` | Selects `static`, `prerender`, `runtime`, or `progressive` rendering. |
 | `scanner` | `{}` | Scanner configuration passed through to the shared Vite pipeline. |
-| `runtime` | `{ enabled: false }` | Enabled by runtime/progressive modes; optional FOUC protection. Explicit enabled values must agree with the mode. |
+| `runtime` | `{ enabled: false }` | Enabled by runtime/progressive modes. In `runtime` mode, `avoidFOUC` (default `true`) adds `hidden` to the `<html>` of `src/layouts/Layout.astro` until the runtime has generated the first rules; other layouts are left unchanged. Explicit enabled values must agree with the mode. |
 
 See the [Astro installation guide](https://css.master.co/guide/installation/astro) for a full project setup.

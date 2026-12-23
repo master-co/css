@@ -160,6 +160,26 @@ describe('css manifest import loader', () => {
     })).resolves.toBe(source)
   })
 
+  it.each(['entry.ts', 'entry.js'])('rewrites only module specifiers of %s', async (name) => {
+    const projectDir = createFixtureDir()
+    writeFileSync(join(projectDir, 'theme.css'), '@theme { --color-brand: #123; }')
+    const source = [
+      `// import old from './removed.css?master-css-manifest'`,
+      `/* export { default } from "./removed.css?master-css-program" */`,
+      `const documentation = "import manifest from './removed.css?master-css-manifest'"`,
+      `const text = \`import './removed.css?master-css-manifest'\``,
+      name.endsWith('.ts') ? `const identity = <T,>(value: T) => value` : `const element = <p title="it's">import</p>`,
+      `export { default } from './theme.css?master-css-manifest'`,
+      `export const load = () => import(/* webpackChunkName: "theme" */ "./theme.css?master-css-program")`
+    ].join('\n')
+
+    const result = await runManifestImportLoader({ projectDir, resourcePath: join(projectDir, name), source })
+
+    expect(result.split('\n').slice(0, 5)).toEqual(source.split('\n').slice(0, 5))
+    expect(result).toMatch(/export \{ default \} from '\.\/node_modules\/\.master-css\/[^/']+\.manifest\.js'/)
+    expect(result).toMatch(/import\(\/\* webpackChunkName: "theme" \*\/ "\.\/node_modules\/\.master-css\/[^/"]+\.program\.js"\)/)
+  })
+
   it('rebuilds tracked ESM inputs after source changes and output cleanup', async () => {
     const projectDir = createFixtureDir()
     const manifestPath = join(projectDir, 'theme.css')

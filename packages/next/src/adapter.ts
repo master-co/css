@@ -99,10 +99,9 @@ async function writeBuildReport(ctx: BuildCompleteContext, files: RenderedOutput
 
 function toNextHydrationManifestPublicURL(ctx: BuildCompleteContext, fileName: string) {
   const config = ctx.config as { assetPrefix?: string, basePath?: string }
-  const pathname = `${config.basePath || ''}/_next/static/master-css/hydration/${fileName}`
-  return config.assetPrefix
-    ? `${config.assetPrefix.replace(/\/$/, '')}${pathname.startsWith('/') ? pathname : '/' + pathname}`
-    : pathname
+  // Next serves assets under the asset prefix, which defaults to the base path.
+  const prefix = (config.assetPrefix || config.basePath || '').replace(/\/$/, '')
+  return `${prefix}/_next/static/master-css/hydration/${fileName}`
 }
 
 function resolveStaticExportRoot(output: HTMLBuildOutput) {
@@ -243,14 +242,22 @@ export function createComposedAdapter(
   externalAdapter: AdapterLoader,
   { order = 'master-first' }: ComposedAdapterOptions = {}
 ): NextAdapter {
+  const resolveAdapters = async () => {
+    const resolvedExternalAdapter = await resolveAdapter(externalAdapter)
+    return order === 'master-first'
+      ? [masterAdapter, resolvedExternalAdapter]
+      : [resolvedExternalAdapter, masterAdapter]
+  }
   return {
     name: '@master/css-next+adapter',
+    async modifyConfig(config, ctx) {
+      for (const adapter of await resolveAdapters()) {
+        config = await adapter.modifyConfig?.(config, ctx) ?? config
+      }
+      return config
+    },
     async onBuildComplete(ctx) {
-      const resolvedExternalAdapter = await resolveAdapter(externalAdapter)
-      const adapters = order === 'master-first'
-        ? [masterAdapter, resolvedExternalAdapter]
-        : [resolvedExternalAdapter, masterAdapter]
-      for (const adapter of adapters) {
+      for (const adapter of await resolveAdapters()) {
         await adapter.onBuildComplete?.(ctx)
       }
     }

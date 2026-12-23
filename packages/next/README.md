@@ -97,7 +97,7 @@ The `options` object is passed to `withMasterCSS(nextConfig, options)`.
 | --- | --- | --- | --- |
 | `enabled` | `boolean` | `true` | Enables the integration. Use `false` to disable it. |
 | `mode` | `'runtime' \| 'prerender' \| 'static' \| 'progressive'` | `'static'` | Next.js integration mode. |
-| `runtime` | `boolean \| { enabled?: boolean; avoidFOUC?: boolean }` | `{ enabled: false }` | Enabled by runtime/progressive modes. Explicit enabled values must agree with the mode. |
+| `runtime` | `boolean \| { enabled?: boolean; avoidFOUC?: boolean }` | `{ enabled: false }` | Enabled by runtime/progressive modes. Explicit enabled values must agree with the mode. `avoidFOUC` has no effect in Next.js. |
 | `pruneNativeCSS` | `boolean` | `false` | Opts project-owned native CSS into pruning. |
 | `scanner` | `MasterCSSScannerConfiguration` | `{}` | Scanner configuration for static mode. |
 | `buildReport` | `boolean \| string` | `false` | Write a build report with rendered files. `true` writes `.next/master-css-build-report.json`; a string is resolved from `distDir`. |

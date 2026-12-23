@@ -4,10 +4,11 @@ import type { MasterCSSStylesheetCollection } from '@master/css-compiler/stylesh
 import type { Plugin, ResolvedConfig } from 'vite'
 import ManifestLoaderPlugin from './plugins/manifest-loader'
 import ManifestVirtualModulePlugin from './plugins/manifest-virtual-module'
+import ManifestEntriesPlugin from './plugins/manifest-entries'
 import EmittedGlobalsVirtualModulePlugin, { type EmittedGlobalsPluginAPI } from './plugins/emitted-globals-virtual-module'
 import ContextPlugin from './plugins/context'
 import ScannerPlugin from './plugins/scanner'
-import UsageGraphPlugin from './plugins/usage-graph'
+import UsageGraphPlugin, { type UsageGraphPluginAPI } from './plugins/usage-graph'
 import LocalStylesPlugin from './plugins/local-styles'
 import StylesheetRecoveryPlugin from './plugins/stylesheet-recovery'
 import BuildStylesheetRecoveryPlugin from './plugins/build-stylesheet-recovery'
@@ -39,6 +40,10 @@ export interface MasterCSSVitePluginContext {
   refreshEmittedGlobals?: () => Promise<void>
   /** Local stylesheets changed which globals a global style entry emits for them. */
   onSharedGlobalsChange?: () => void
+  /** The project entries the virtual manifest and program were last loaded from. */
+  manifestEntries?: readonly string[]
+  /** Reload the prerendering manifest when an event for this file changed its entries. */
+  refreshPrerenderEntries?: (file: string) => Promise<void>
   defaultManifestAssetReferenceId?: string
   defaultManifestAssetSource?: string
   defaultProgramAssetReferenceId?: string
@@ -50,13 +55,14 @@ export function createMasterCSSVitePlugin(
 ): Plugin[] {
   const options = resolveMasterCSSVitePluginOptions(specifiedOptions)
   if (!options.enabled) return []
-  // Adapters reach every environment's emitted globals through one API, even
+  // Adapters reach every environment's emitted globals and class usage through one API, even
   // when the environments of a build resolve separate configurations.
   const emittedGlobalsAPI: EmittedGlobalsPluginAPI = {}
-  return scopePlugins(() => createPlugins(options, emittedGlobalsAPI))
+  const usageGraphAPI: UsageGraphPluginAPI = {}
+  return scopePlugins(() => createPlugins(options, emittedGlobalsAPI, usageGraphAPI))
 }
 
-function createPlugins(options: ResolvedMasterCSSVitePluginOptions, emittedGlobalsAPI: EmittedGlobalsPluginAPI): Plugin[] {
+function createPlugins(options: ResolvedMasterCSSVitePluginOptions, emittedGlobalsAPI: EmittedGlobalsPluginAPI, usageGraphAPI: UsageGraphPluginAPI): Plugin[] {
   const runtimeBootstrap = RuntimeBootstrapPlugin(options.mode === 'progressive')
   const context = {
     pruneNativeCSS: options.pruneNativeCSS,
@@ -67,10 +73,11 @@ function createPlugins(options: ResolvedMasterCSSVitePluginOptions, emittedGloba
     runtimeBootstrap,
     ContextPlugin(options, context),
     ManifestVirtualModulePlugin(context),
+    ManifestEntriesPlugin(context),
     EmittedGlobalsVirtualModulePlugin(context, emittedGlobalsAPI),
     ManifestLoaderPlugin(context),
     ScannerPlugin(options, context),
-    UsageGraphPlugin(options, context),
+    UsageGraphPlugin(options, context, usageGraphAPI),
     StylesheetRecoveryPlugin(context),
     BuildStylesheetRecoveryPlugin(context),
     SassSourcePlugin(context),

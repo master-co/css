@@ -728,6 +728,7 @@ describe('MasterCSSWebpackPlugin (C1 race fix)', () => {
     const plugin = makePlugin({ mode: 'runtime' })
     // A manifest that server code imports is not what the browser runtime executes.
     ;(plugin as any).manifestJSONAssets.set('assets/master-css-manifest.12345678.json', '{}')
+    ;(plugin as any).manifestJSONAssets.set('assets/master-css-manifest.87654321.json', '{}')
     ;(plugin as any).programAssets.set('master-css-program.12345678.bin', new Uint8Array([1, 2, 3]))
     const assets: Record<string, { source: () => string }> = {
       'index.html': {
@@ -739,7 +740,13 @@ describe('MasterCSSWebpackPlugin (C1 race fix)', () => {
       entryFiles: ['assets/master-css-runtime.js'],
       publicPath: '/static/'
     })
-    ;(compilation as any).modules = new Set([makeProgramModule('master-css-program.12345678.bin')])
+    ;(compilation as any).modules = new Set([
+      makeProgramModule('master-css-program.12345678.bin'),
+      {
+        resource: path.join(process.cwd(), 'node_modules', '.master-css', 'master-css-manifest.js'),
+        originalSource: () => ({ source: () => 'fetch(__webpack_public_path__ + "assets/master-css-manifest.12345678.json")' })
+      }
+    ])
 
     plugin.apply(compiler as any)
     compiler.hooks.thisCompilation.call(compilation as any)

@@ -58,7 +58,7 @@ async function transformStyleSource(resourcePath: string, source: string, projec
     return { code: source, dependencies: [], sourceMap: typeof inputMap === 'string' ? inputMap : inputMap ? JSON.stringify(inputMap) : undefined }
   }
   const rawSass = !options.preprocessed && ['.scss', '.sass'].includes(extname(resourcePath))
-  const prepared = rawSass ? await prepareNextStylesheet(resourcePath, source, projectDir, options, onDependency) : undefined
+  const prepared = rawSass ? await prepareNextStylesheet(resourcePath, source, projectDir, options, onDependency, loaderContext) : undefined
   source = prepared?.source ?? source
   const dependencies: string[] = [...prepared?.dependencies ?? []]
   let sourceMap = prepared?.sourceMap ?? (typeof inputMap === 'string' ? inputMap : inputMap ? JSON.stringify(inputMap) : undefined)

@@ -20,6 +20,9 @@ interface TransformStyleSourceOptions {
   projectDir?: string
   masterImport?: string
   preserveImports?: boolean
+  /** The host's Sass loader already compiled the source of this `.scss` or `.sass` file. */
+  preprocessed?: boolean
+  sourceMap?: string
   onDependency?: (file: string) => void
 }
 
@@ -34,13 +37,18 @@ export async function transformStyleSource(
 ) {
   const { projectDir, masterImport = VIRTUAL_CSS_ID } = options
   const dependencies: string[] = []
+  // The original file name stays the base of relative URLs; its CSS must not compile as Sass again.
+  const input = options.preprocessed
+    ? { baseFile: resourcePath, sourceMap: options.sourceMap, loadSass: () => ({ compileStringAsync: async (css: string) => ({ css }) }) }
+    : {}
   const resolution = options.preserveImports
     ? await resolveStylesheet(resourcePath, source, {
       projectDir, preserveImports: true,
       resolveImport: () => undefined,
-      onDependency: options.onDependency
+      onDependency: options.onDependency,
+      ...input
     })
-    : resolveStylesheetSync(resourcePath, source, { projectDir, preserveImports: true })
+    : resolveStylesheetSync(resourcePath, source, { projectDir, preserveImports: true, baseFile: input.baseFile, sourceMap: input.sourceMap })
   if (!resolution) {
     return { code: source, dependencies }
   }
@@ -79,10 +87,12 @@ export async function transformStyleSource(
         referenceFiles: entries,
         transformNativeStylesheets: true,
         generatedGlobals: /\.module\.(?:css|scss|sass)$/u.test(resourcePath) ? 'separate' : 'inline',
-        onDependency: options.onDependency
+        onDependency: options.onDependency,
+        ...input
       })
       return {
         code: result.code,
+        sourceMap: result.sourceMap,
         globalStylesheet: result.globalStylesheet,
         dependencies: [...new Set([
           ...projectManifest.dependencies,
@@ -96,6 +106,7 @@ export async function transformStyleSource(
   dependencies.push(...resolution.dependencies)
   return {
     code: composeStylesheetHostSync(source, {
+      file: resourcePath,
       masterImport,
       ...(options.preserveImports ? { masterSource: stylesheetSlot(resourcePath) } : {})
     }),

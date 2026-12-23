@@ -31,7 +31,9 @@
 ## Risk Areas
 
 - SSR and Nitro virtual manifest aliases.
-- Nitro renders from one manifest file and the client runtime executes the program compiled from it, served under `/_master-css/program/`; outside `nuxt.options.dev` both omit `source` provenance (`toProductionManifestJSON`).
+- Nitro renders from one manifest file, which development rewrites on `builder:watch` before reloading the Nitro worker, and the client runtime executes the program compiled from it, served under `/_master-css/program/`; outside `nuxt.options.dev` both omit `source` provenance (`toProductionManifestJSON`).
+- The client build owns the delivered stylesheet and never contains server components or pages; `server-components.ts` scans them there, with the registered components and `.vue` files they use.
+- `ssr: false` keeps the Vite integration and client runtime; only the Nitro renderer needs server rendering.
 - Nuxt inline styles behavior in static mode.
 - Client/server mode differences.
 - The progressive client runtime plugin (`css-runtime-progressive.ts`) passes the runtime program as a dynamic import loader; only runtime mode preloads the program.

@@ -26,7 +26,8 @@ export default function SassSourcePlugin(context: MasterCSSVitePluginContext): P
       server.middlewares.use((request, response, next) => {
         const requestURL = request.url
         if (!requestURL || !request.headers.accept?.includes('text/css')) return next()
-        const url = new URL(requestURL, 'http://master-css.invalid')
+        const url = URL.parse(requestURL, 'http://master-css.invalid')
+        if (!url) return next()
         const base = server.config.base
         if (base !== '/' && url.pathname.startsWith(base)) url.pathname = '/' + url.pathname.slice(base.length)
         const servedPath = url.pathname

@@ -2,6 +2,7 @@ import { toProgramPreloadLinkTag } from '@master/css-internal/program-module'
 import type { Compilation, Compiler } from 'webpack'
 import { posix } from 'node:path'
 import type { MasterCSSWebpackContext, WebpackSubPlugin } from '../plugin'
+import { cleanAssetName } from '../utils/path'
 import { collectProgramAssetReferences } from '../utils/program-module'
 
 const JS_FILE_PATTERN = /\.m?js(?:[?#].*)?$/
@@ -32,18 +33,28 @@ function hasScriptWithSrc(html: string, src: string) {
   ).test(html)
 }
 
+// Comments, raw text elements and quoted attributes can contain text that looks like a tag.
+const HTML_TOKEN_PATTERN = /<!--[\s\S]*?(?:-->|$)|<(script|style|textarea|title)\b(?:"[^"]*"|'[^']*'|[^"'>])*>[\s\S]*?(?:<\/\1\s*>|$)|<(!doctype|\/?[a-z][^\s/>]*)(?:"[^"]*"|'[^']*'|[^"'>])*>/gi
+
+function findTag(html: string, name: string) {
+  for (const token of html.matchAll(HTML_TOKEN_PATTERN)) {
+    if (token[2]?.toLowerCase() === name) return { start: token.index, end: token.index + token[0].length }
+  }
+}
+
+function insertAt(html: string, index: number, tag: string) {
+  return `${html.slice(0, index)}${tag}${html.slice(index)}`
+}
+
 function injectBeforeHeadClose(html: string, tag: string) {
-  const headCloseIndex = html.search(/<\/head\s*>/i)
-  return headCloseIndex === -1
-    ? `${tag}${html}`
-    : `${html.slice(0, headCloseIndex)}${tag}${html.slice(headCloseIndex)}`
+  // HTML may omit the head tags, but nothing may precede the doctype.
+  const index = findTag(html, '/head')?.start
+    ?? (findTag(html, 'head') ?? findTag(html, 'html') ?? findTag(html, '!doctype'))?.end
+  return insertAt(html, index ?? 0, tag)
 }
 
 function injectBeforeBodyClose(html: string, tag: string) {
-  const bodyCloseIndex = html.search(/<\/body\s*>/i)
-  return bodyCloseIndex === -1
-    ? `${html}${tag}`
-    : `${html.slice(0, bodyCloseIndex)}${tag}${html.slice(bodyCloseIndex)}`
+  return insertAt(html, findTag(html, '/body')?.start ?? html.length, tag)
 }
 
 function toPublicHref(compilation: Compilation, fileName: string, htmlFileName: string) {
@@ -138,9 +149,9 @@ export default function RuntimeHTMLAssetsPlugin(context: MasterCSSWebpackContext
               ? collectProgramAssetReferences(compilation.modules).defaultFileName
               : undefined
             for (const [fileName, asset] of Object.entries(assets)) {
-              if (!fileName.endsWith('.html') && !fileName.endsWith('.htm')) continue
+              if (!/\.html?$/.test(cleanAssetName(fileName))) continue
               const source = asset.source().toString()
-              const nextSource = transformHTML(source, context, compilation, assets, fileName, programFileName)
+              const nextSource = transformHTML(source, context, compilation, assets, cleanAssetName(fileName), programFileName)
               if (nextSource === source) continue
               compilation.updateAsset(fileName, new RawSource(nextSource))
             }

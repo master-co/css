@@ -77,6 +77,17 @@ function moveSequenceHandleFirst(ast: AstTypes.Program, handleName: string) {
   })
 }
 
+function hasCall(ast: AstTypes.Program, functionName: string) {
+  let found = false
+  Walker.walk(ast as AstTypes.Node, null, {
+    CallExpression(node, { next }) {
+      found ||= isIdentifier(node.callee, functionName)
+      next()
+    }
+  })
+  return found
+}
+
 // sv-utils 1.x types TransformFn as `string | false`; these callbacks never abort.
 function applyTransform(transform: TransformFn, content: string): string {
   const output = transform(content)
@@ -103,6 +114,8 @@ export function addMasterCSSVitePlugin(content: string) {
         as: pluginName
       })
     }
+    // The configured call may carry options, which `addPlugin` does not recognize.
+    if (hasCall(ast, pluginName)) return
     js.vite.addPlugin(ast, {
       code: `${pluginName}()`
     })
@@ -111,6 +124,9 @@ export function addMasterCSSVitePlugin(content: string) {
 
 export function addMasterCSSStylesheetImport(content: string) {
   return applyTransform(transforms.css(({ ast, css }) => {
+    const imported = ast.children.some(node => node.type === 'Atrule' && node.name.toLowerCase() === 'import'
+      && /^(?:url\(\s*)?["']?([^"')\s]+)/i.exec(node.prelude)?.[1] === MASTER_CSS_PACKAGE)
+    if (imported) return false
     css.addImports(ast, {
       imports: [`'${MASTER_CSS_PACKAGE}'`]
     })

@@ -149,6 +149,7 @@ export class MasterCSSWebpackPlugin {
   manifestJSONAssets = new Map<string, string>()
   programAssets = new Map<string, Uint8Array>()
   /** Only builds that import `virtual:master-css-program` compile the default program. */
+  private defaultManifestRequested = false
   private defaultProgramRequested = false
   defaultManifestDependencies: string[] = []
   emittedGlobals: MasterCSSEmittedGlobals = {}
@@ -280,6 +281,7 @@ export class MasterCSSWebpackPlugin {
   }
 
   private async createDefaultManifestModule() {
+    this.defaultManifestRequested = true
     return this.toManifestModule(await this.loadDefaultManifest())
   }
 
@@ -546,7 +548,7 @@ export class MasterCSSWebpackPlugin {
       writeDefaultManifestModules: async () => {
         if (!context.virtualModule || !context.virtualManifestModuleId) return
         const manifest = await this.loadDefaultManifest()
-        context.writeVirtualModule(context.virtualManifestModuleId, this.toManifestModule(manifest))
+        if (this.defaultManifestRequested) context.writeVirtualModule(context.virtualManifestModuleId, this.toManifestModule(manifest))
         if (!this.defaultProgramRequested) return
         // The program is compiled from the same manifest, so HMR refreshes the runtime with it.
         context.writeVirtualModule(context.virtualProgramModuleId, await this.createProgramModule(manifest))

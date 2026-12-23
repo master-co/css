@@ -124,7 +124,7 @@ test('a configuration change during composition rejects the older publisher', as
     const next = resolveOptions({ mode: 'static', scanner: { ...readStaticState(state.statePath).options.scanner, blocklist: ["(padding:19px)"] } })
     const spy = vi.spyOn(session.stylesheets, 'compose').mockImplementationOnce(async options => {
       const result = await compose(options)
-      await writeStaticState(root, state.outputPath, state.statePath, state.scanLogPath, next)
+      await writeStaticState(root, state.outputPath, state.statePath, next)
       return result
     })
     writeFileSync(join(root, 'app/page.tsx'), "<main className=\"(padding:20px)\" />")

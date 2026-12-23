@@ -1,9 +1,7 @@
-import { readFile, readdir, stat, writeFile } from 'node:fs/promises'
-import { basename, dirname, join, relative, sep } from 'node:path'
+import { readFile, readdir, writeFile } from 'node:fs/promises'
+import { basename, join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { toProgramPreloadLinkTag } from '@master/css-internal/program-module'
-
-const RUNTIME_PROGRAM_REFERENCE_PATTERN = /new URL\((["'])([^"']*master-css-program[^"']*\.bin)\1\s*,\s*import\.meta\.url\)\.href/g
 
 function escapeRegExp(source: string) {
   return source.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
@@ -22,7 +20,7 @@ export type AstroAssetsPrefix = string | ({ fallback: string } & Record<string, 
 
 // Link built assets the way Astro links its own scripts and stylesheets, so the
 // preload is the request the page makes.
-function toPublicAssetHref(root: string, file: string, base?: string, assetsPrefix?: AstroAssetsPrefix) {
+export function toPublicAssetHref(root: string, file: string, base?: string, assetsPrefix?: AstroAssetsPrefix) {
   const outputPath = relative(root, file).split(sep).join('/').replace(/^\/+/, '')
   const prefix = typeof assetsPrefix === 'string'
     ? assetsPrefix
@@ -73,14 +71,6 @@ function injectRuntimePreloads(
   return html.replace(/<head\b[^>]*>/i, (openingTag) => `${openingTag}${tags.join('')}`)
 }
 
-async function pathExists(file: string) {
-  try {
-    return (await stat(file)).isFile()
-  } catch {
-    return false
-  }
-}
-
 async function collectOutputFiles(dir: string, files: string[] = []) {
   const entries = await readdir(dir, { withFileTypes: true })
   for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name))) {
@@ -100,24 +90,16 @@ function isProgramAssetFile(file: string) {
 }
 
 async function findRuntimePreloadAssets(files: string[]) {
+  const programFiles = files.filter(isProgramAssetFile)
+  if (!programFiles.length) return
   for (const file of files) {
     if (!file.endsWith('.js')) continue
+    // Vite writes the asset URL as a public path or relative to the module; the hashed name is in both.
     const source = await readFile(file, 'utf8')
-    for (const match of source.matchAll(RUNTIME_PROGRAM_REFERENCE_PATTERN)) {
-      const specifier = match[2]
-      if (!specifier) continue
-      const programFile = join(dirname(file), specifier)
-      if (await pathExists(programFile)) {
-        return {
-          programFile,
-          runtimeScriptFile: file
-        }
-      }
-    }
+    const programFile = programFiles.find(programFile => source.includes(basename(programFile)))
+    if (programFile) return { programFile, runtimeScriptFile: file }
   }
-  const programFile = files.find(isProgramAssetFile)
-  if (!programFile) return
-  return { programFile }
+  return { programFile: programFiles[0] }
 }
 
 export async function preloadAstroRuntimeAssets(dir: URL | string, base?: string, assetsPrefix?: AstroAssetsPrefix) {

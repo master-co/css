@@ -6,7 +6,6 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import {
   prepareNextStatic,
   resolveStaticOutputPath,
-  resolveStaticScanLogPath,
   resolveStaticStatePath
 } from '../src/static'
 import masterCSSNextStaticCSSLoader from '../src/static-css-loader'
@@ -328,7 +327,6 @@ describe('Next static mode', () => {
     const root = createFixture()
     const outputPath = resolveStaticOutputPath(root)
     const statePath = resolveStaticStatePath(outputPath)
-    const scanLogPath = resolveStaticScanLogPath(outputPath)
 
     await prepareNextStatic({ mode: 'static' }, { projectDir: root })
 
@@ -343,7 +341,6 @@ describe('Next static mode', () => {
     const css = readStaticCSS(outputPath)
     expect(css).toContain('display:block')
     expect(css).toContain('margin:0')
-    expect(readFileSync(scanLogPath, 'utf-8')).toContain(modulePath)
   })
 
   it('does not scan excluded node_modules modules from the static loader', async () => {

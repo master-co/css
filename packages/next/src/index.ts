@@ -84,7 +84,8 @@ function resolveStylesheetLoaderPath() {
 
 function createInstrumentationClientSource(progressive: boolean) {
   return [
-    `import 'private-next-master-css-user-instrumentation-client'`,
+    // Next reads router hooks from the module that takes the user's place.
+    `export * from 'private-next-master-css-user-instrumentation-client'`,
     `import { MasterCSSRuntime } from '@master/css-runtime'`,
     ...(progressive ? [] : [`import masterCSSProgram from 'virtual:master-css-program'`]),
     `import masterCSSEmittedGlobals from 'virtual:master-css-emitted-globals'`,
@@ -597,7 +598,8 @@ function applyMasterCSSStaticTurbopackConfig(
       {
         loader: staticCSSLoaderPath,
         options: {
-          statePath
+          statePath,
+          sassOptions: nextConfig.sassOptions ?? {}
         }
       }
     ],

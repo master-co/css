@@ -115,6 +115,10 @@ imported CSS or resource contents participate in the entry CSS content hash.
 Each emitted resource uses the same captured bytes for its filename and contents.
 Later builds read a fresh snapshot, including changes made during publication.
 
+The flattening step does not produce a source map, so a production CSS asset
+that contains Master CSS has none, even with `devtool: 'source-map'`.
+Development builds keep the map of the authored CSS in the same asset.
+
 In production static watch builds, missing imported CSS or resources are
 reported as compilation errors. Restoring those files triggers a new build.
 Removing a managed stylesheet entry also releases its unused graph dependencies.

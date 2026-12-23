@@ -53,22 +53,16 @@ describe('@master/css-astro integration', () => {
     expect(resolveMasterCSSAstroIntegrationOptions().mode).toBe("static")
   })
 
-  it('uses the final Astro output when a later adapter switches to server output', async () => {
-    const { integration, plugins } = await setup()
-    let buildOutput: 'static' | 'server' = 'static'
-    await integration.hooks['astro:config:done']?.({
-      config: { base: '/' },
-      get buildOutput() { return buildOutput }
-    } as never)
+  it('scans class usage in every Astro build environment', async () => {
+    const { plugins } = await setup()
+    // Astro builds all its environments with one server-flagged Vite configuration.
+    expect(plugins.find(plugin => plugin.name === 'master-css:usage-graph')).not.toHaveProperty('apply')
+  })
 
-    const apply = plugins.find(plugin => plugin.name === 'master-css:usage-graph')?.apply
-    if (typeof apply !== 'function') throw new Error('Expected the Vite usage graph apply hook')
-    const environment = { command: 'build', mode: 'production', isSsrBuild: true } as const
-    expect(apply({}, environment)).toBe(true)
-    // A later integration's setAdapter call changes Astro's shared settings.
-    buildOutput = 'server'
-    expect(apply({}, environment)).toBe(false)
-    expect(apply({}, { ...environment, isSsrBuild: false })).toBe(true)
+  it('leaves runtime preloads to Astro output processing', async () => {
+    const { pluginNames } = await setup({ mode: 'runtime' })
+    expect(pluginNames).not.toContain('master-css:runtime-preload')
+    expect(pluginNames).not.toContain('master-css:program-preload')
   })
 
   it('adds Astro middleware and runtime script in progressive mode', async () => {

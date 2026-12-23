@@ -5,6 +5,7 @@ import {
   discoverManifestEntries,
   loadProjectManifest
 } from '@master/css-compiler/project'
+import { manifestEntriesChanged } from '../utils/manifest-entries'
 import { defaultBuildManifest } from '@master/css-internal/project'
 import {
   transformStylesheet,
@@ -14,7 +15,6 @@ import {
   collectStylesheetDependenciesSync,
   inspectCSSSync
 } from '@master/css-compiler/node'
-import { readFileSync } from 'node:fs'
 import type { MasterCSSVitePluginContext } from '../core'
 import type { ResolvedMasterCSSVitePluginOptions } from '../options'
 import { includesFile } from '../utils/path'
@@ -27,14 +27,6 @@ import { inlineDelivery, isInlineStylesheet, registerLocalInlineStylesheet } fro
 import { clearLocalStylesheets, registerLocalStylesheet } from '../utils/local-stylesheet'
 import { clearSharedGlobals, mayShareGlobals, registerSharedGlobals } from '../utils/shared-globals'
 import { clearDuplicatedImports, reportDuplicatedImports } from '../utils/duplicated-imports'
-
-function declaresManifestEntry(file: string) {
-  try {
-    return inspectCSSSync(readFileSync(file, 'utf8')).hasMasterEntry
-  } catch {
-    return false
-  }
-}
 
 interface StylesheetDependencyHost { addWatchFile?: (id: string) => void }
 
@@ -209,13 +201,7 @@ export default function LocalStylesPlugin(options: ResolvedMasterCSSVitePluginOp
       }))
     },
     async hotUpdate({ type, file, modules }) {
-      // Discovery walks the whole project, and this runs for every stylesheet
-      // event in every environment. Only CSS files are entries, so discovery can
-      // change only when this file declares an entry or a known entry stopped
-      // declaring one (including its deletion).
-      const entriesChanged = file.endsWith('.css')
-        && (declaresManifestEntry(file) || projectManifestEntries.some(entry => !declaresManifestEntry(entry)))
-        && JSON.stringify(await discoverManifestEntries({ root: context.config?.root })) !== JSON.stringify(projectManifestEntries)
+      const entriesChanged = await manifestEntriesChanged(file, projectManifestEntries, context.config?.root)
       if (!includesFile(projectManifestDependencies, file) && !includesFile([...(loadingManifest?.dependencies ?? [])], file) && !entriesChanged) return
       projectManifest = undefined
       manifestGeneration++

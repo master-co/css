@@ -12,7 +12,7 @@ beforeAll(() => {
   try {
     process.chdir(root);withMasterCSS({}, { mode: 'runtime' })
     source = readFileSync(join(root, 'node_modules/.master-css/master-css-next-instrumentation-client.js'), 'utf8')
-      .replace(/^import .*\n/gm, '')
+      .replace(/^(?:import|export) .*\n/gm, '')
       .replaceAll("import('virtual:master-css-program')", 'Promise.resolve({ default: modules.program })')
       .replaceAll("import('virtual:master-css-emitted-globals')", 'Promise.resolve({ default: modules.emittedGlobals })')
       .replaceAll('import.meta.', 'importMeta.')

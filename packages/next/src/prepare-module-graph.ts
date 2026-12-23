@@ -104,7 +104,7 @@ export function createNextModuleGraph(context: ModuleContext, projectDir: string
           if (!sources.has(baseFile)) sources.set(baseFile, readFileSync(baseFile, 'utf8'))
           input = { source: sources.get(baseFile)! }
         }
-        const prepared = await prepareNextStylesheet(baseFile, input.source, projectDir, options, onDependency)
+        const prepared = await prepareNextStylesheet(baseFile, input.source, projectDir, options, onDependency, context)
         source = prepared.source
         sourceMap = prepared.sourceMap ?? input.sourceMap
       }

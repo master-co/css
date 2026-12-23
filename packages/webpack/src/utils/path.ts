@@ -17,3 +17,8 @@ export function hasModifiedFile(modifiedFiles: ReadonlySet<string> | undefined, 
   }
   return false
 }
+
+/** Webpack file name templates may end in a query, such as `[name].js?v=[contenthash]`. */
+export function cleanAssetName(assetName: string) {
+  return assetName.replace(/[?#].*$/, '')
+}

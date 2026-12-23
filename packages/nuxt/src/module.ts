@@ -1,10 +1,11 @@
-import { defineNuxtModule, addServerPlugin, createResolver, addPlugin, setGlobalHead } from '@nuxt/kit'
+import { defineNuxtModule, addServerPlugin, createResolver, addPlugin, setGlobalHead, useLogger } from '@nuxt/kit'
 import type { NuxtModule } from '@nuxt/schema'
 import { mkdirSync, realpathSync, writeFileSync } from 'node:fs'
-import { dirname, resolve as resolvePath } from 'node:path'
+import { resolve as resolvePath } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { name } from '../package.json'
 import { createMasterCSSVitePlugin } from '@master/css-vite'
+import ServerComponentUsagePlugin from './server-components'
 import {
   VIRTUAL_MANIFEST_ID,
   toProductionManifestJSON
@@ -18,6 +19,7 @@ import {
 } from '@master/css-internal/program-module'
 import { compileRuntimeProgram } from '@master/css/node'
 import {
+  normalizeEmittedGlobals,
   toEmittedGlobalsModule,
   VIRTUAL_EMITTED_GLOBALS_ID
 } from '@master/css-internal/emitted-globals-module'
@@ -100,14 +102,11 @@ function toProgramPublicAssetBase(baseURL = '/') {
 }
 
 
-function toNodeManifestReadFileModule(urlExpression: string) {
+function toNodeJSONReadFileModule(file: string) {
   return [
     `import { readFile } from 'node:fs/promises';`,
-    `import { fileURLToPath } from 'node:url';`,
     ``,
-    `const masterCSSManifestURL = ${urlExpression};`,
-    `const masterCSSManifestFile = fileURLToPath(new URL(masterCSSManifestURL, import.meta.url));`,
-    `export default JSON.parse(await readFile(masterCSSManifestFile, 'utf8'));`,
+    `export default JSON.parse(await readFile(new URL(${JSON.stringify(pathToFileURL(file).href)}), 'utf8'));`,
     ``
   ].join('\n')
 }
@@ -203,42 +202,76 @@ export const masterCSSNuxtModule: NuxtModule<MasterCSSNuxtModuleOptions> = defin
   async setup(specifiedOptions: MasterCSSNuxtModuleOptions, nuxt) {
     const options = resolveMasterCSSNuxtModuleOptions(specifiedOptions)
     if (!options.enabled) return
-    if (!nuxt.options.ssr || nuxt.options._prepare) return
+    if (nuxt.options._prepare) return
     const { resolve } = createResolver(import.meta.url)
-    const manifestResult = await loadMasterCSSVirtualManifest({
-      host: manifestHost,
-      root: nuxt.options.rootDir
-    })
-    const emittedGlobalsResult = await collectStylesheetEmittedGlobals([...manifestResult.entries], {
-      baseManifest: manifestResult.manifest,
-      projectDir: nuxt.options.rootDir
-    })
-    const manifestDependencies = [...new Set([
-      ...manifestResult.dependencies,
-      ...emittedGlobalsResult.dependencies
-    ])]
-    const emittedGlobalsModule = toEmittedGlobalsModule(emittedGlobalsResult.emittedGlobals)
-    // Nitro renders from this manifest file and the client runtime executes the
-    // program compiled from it, so both run the same project.
-    const manifestJSON = nuxt.options.dev
-      ? serializeMasterCSSManifest(manifestResult.manifest)
-      : toProductionManifestJSON(manifestResult.manifest)
-    const manifestFileName = toHashedManifestAssetFileName(manifestJSON)
-    const manifestAssetPath = resolvePath(nuxt.options.rootDir, 'node_modules', '.master-css', 'manifest', manifestFileName)
+    const { dev, rootDir } = nuxt.options
+    const loadServerInputs = async () => {
+      const manifestResult = await loadMasterCSSVirtualManifest({
+        host: manifestHost,
+        root: rootDir
+      })
+      const emittedGlobalsResult = await collectStylesheetEmittedGlobals([...manifestResult.entries], {
+        baseManifest: manifestResult.manifest,
+        projectDir: rootDir
+      })
+      return {
+        manifestJSON: dev
+          ? serializeMasterCSSManifest(manifestResult.manifest)
+          : toProductionManifestJSON(manifestResult.manifest),
+        emittedGlobals: normalizeEmittedGlobals(emittedGlobalsResult.emittedGlobals),
+        dependencies: [...new Set([
+          ...manifestResult.dependencies,
+          ...emittedGlobalsResult.dependencies
+        ])]
+      }
+    }
+    // Nitro renders from these files and the client runtime executes the
+    // program compiled from the manifest, so both run the same project.
+    let serverInputs = await loadServerInputs()
+    const { manifestJSON } = serverInputs
+    const serverInputDir = resolvePath(rootDir, 'node_modules', '.master-css', 'manifest')
+    // Development rewrites one stable file, which a restarted Nitro worker reads again.
+    const manifestAssetPath = resolvePath(serverInputDir, dev ? 'master-css-manifest.dev.json' : toHashedManifestAssetFileName(manifestJSON))
+    const devEmittedGlobalsPath = resolvePath(serverInputDir, 'master-css-emitted-globals.dev.json')
     const hasClientRuntime = (options.mode === 'runtime' || options.mode === 'progressive') && options.injectRuntime
-    const program = hasClientRuntime ? await compileRuntimeProgram(JSON.parse(manifestJSON)) : undefined
+    // Development inlines the program into its client module.
+    const program = hasClientRuntime && !dev ? await compileRuntimeProgram(JSON.parse(manifestJSON)) : undefined
     const programFileName = program ? toHashedProgramAssetFileName(program) : ''
-    const programDir = resolvePath(nuxt.options.rootDir, 'node_modules', '.master-css', 'program')
+    const programDir = resolvePath(rootDir, 'node_modules', '.master-css', 'program')
     const publicProgramHref = `${toProgramPublicAssetBase(nuxt.options.app.baseURL)}${programFileName}`
     const ensureRuntimeAssets = () => {
-      mkdirSync(dirname(manifestAssetPath), { recursive: true })
-      writeFileSync(manifestAssetPath, manifestJSON)
+      mkdirSync(serverInputDir, { recursive: true })
+      writeFileSync(manifestAssetPath, serverInputs.manifestJSON)
+      if (dev) writeFileSync(devEmittedGlobalsPath, JSON.stringify(serverInputs.emittedGlobals))
       if (!program) return
       mkdirSync(programDir, { recursive: true })
       writeFileSync(resolvePath(programDir, programFileName), program)
     }
     ensureRuntimeAssets()
-    if (options.mode === 'runtime' && options.injectRuntime) {
+    if (dev) {
+      let reloadServer: (() => unknown) | undefined
+      let refresh = Promise.resolve()
+      nuxt.hook('nitro:init', (nitro) => {
+        reloadServer = () => nitro.hooks.callHook('dev:reload')
+      })
+      nuxt.hook('builder:watch', (_event, path) => {
+        // A new stylesheet can become an entry before anything depends on it.
+        const file = resolvePath(nuxt.options.srcDir, path)
+        if (!file.endsWith('.css') && !includesFile(serverInputs.dependencies, file)) return
+        return refresh = refresh.then(async () => {
+          const next = await loadServerInputs()
+          const changed = next.manifestJSON !== serverInputs.manifestJSON
+            || JSON.stringify(next.emittedGlobals) !== JSON.stringify(serverInputs.emittedGlobals)
+          serverInputs = next
+          if (!changed) return
+          ensureRuntimeAssets()
+          await reloadServer?.()
+        }).catch((error: unknown) => {
+          useLogger(name).error('The server keeps the last valid Master CSS project:', error)
+        })
+      })
+    }
+    if (program && options.mode === 'runtime') {
       setGlobalHead({
         link: [
           toProgramPreloadLinkAttrs(publicProgramHref)
@@ -246,15 +279,15 @@ export const masterCSSNuxtModule: NuxtModule<MasterCSSNuxtModuleOptions> = defin
       })
     }
     nuxt.hook('nitro:config', async (config) => {
-      addNitroWatchDependencies(config, manifestDependencies)
+      addNitroWatchDependencies(config, serverInputs.dependencies)
       ensureRuntimeAssets()
       config.virtual ??= {}
-      config.virtual[VIRTUAL_MANIFEST_ID] = toNodeManifestReadFileModule(
-        `new URL(${JSON.stringify(pathToFileURL(manifestAssetPath).href)})`
-      )
-      config.virtual[VIRTUAL_EMITTED_GLOBALS_ID] = emittedGlobalsModule
+      config.virtual[VIRTUAL_MANIFEST_ID] = toNodeJSONReadFileModule(manifestAssetPath)
+      config.virtual[VIRTUAL_EMITTED_GLOBALS_ID] = dev
+        ? toNodeJSONReadFileModule(devEmittedGlobalsPath)
+        : toEmittedGlobalsModule(serverInputs.emittedGlobals)
       config.virtual['virtual:master-css-nuxt-hydration'] = `export default ${options.mode === 'progressive'}`
-      if (hasClientRuntime) {
+      if (program) {
         addNitroPublicAsset(config, programDir, MASTER_CSS_PROGRAM_ASSET_BASE)
       }
     })
@@ -264,13 +297,14 @@ export const masterCSSNuxtModule: NuxtModule<MasterCSSNuxtModuleOptions> = defin
         if (hasClientRuntime) {
           viteConfig.plugins.push(RuntimeVirtualModulesPlugin(publicProgramHref, nuxt.options.rootDir))
         }
-        viteConfig.plugins.push(createMasterCSSVitePlugin({
+        const masterCSSPlugins = createMasterCSSVitePlugin({
           // Nuxt owns client startup and Nitro rendering; Vite still compiles CSS.
           mode: options.mode,
           scanner: options.scanner,
           pruneNativeCSS: options.pruneNativeCSS,
           runtime: options.runtime
-        }).filter(plugin => !['master-css:prerender', 'master-css:inject-runtime', 'master-css:inject-runtime:serve', 'master-css:runtime-preload', 'master-css:program-preload'].includes(plugin.name)) as unknown as Plugin)
+        }).filter(plugin => !['master-css:prerender', 'master-css:inject-runtime', 'master-css:inject-runtime:serve', 'master-css:runtime-preload', 'master-css:program-preload'].includes(plugin.name))
+        viteConfig.plugins.push([...masterCSSPlugins, ServerComponentUsagePlugin(nuxt, masterCSSPlugins)] as unknown as Plugin)
       })
     }
     switch (options.mode) {
@@ -300,6 +334,10 @@ export const masterCSSNuxtModule: NuxtModule<MasterCSSNuxtModuleOptions> = defin
     switch (options.mode) {
       case 'prerender':
       case 'progressive':
+        if (!nuxt.options.ssr) {
+          useLogger(name).warn(`Master CSS cannot render initial CSS with \`ssr: false\`, so \`mode: '${options.mode}'\` ${options.mode === 'progressive' ? 'only starts the browser runtime' : 'generates no utility rules'}. Use \`static\` or \`runtime\` for a client-rendered app.`)
+          break
+        }
         nuxt.hook('nitro:config', (config) => {
           externalizeNitroServerRenderer(config)
         })

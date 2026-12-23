@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import withMasterCSS from '../src'
 import { getRegisteredOptions } from '../src/options'
 import { VIRTUAL_MANIFEST_ID } from '@master/css-internal/manifest-module'
@@ -35,7 +36,7 @@ const AsyncFunction = async function () { }.constructor as new (...args: string[
 
 function toRunnableInstrumentationClientSource(source: string) {
   return source
-    .replace(`import 'private-next-master-css-user-instrumentation-client'`, `await importModule('private-next-master-css-user-instrumentation-client')`)
+    .replace(`export * from 'private-next-master-css-user-instrumentation-client'`, `await importModule('private-next-master-css-user-instrumentation-client')`)
     .replace(`import { MasterCSSRuntime } from '@master/css-runtime'`, `const { MasterCSSRuntime } = await importModule('@master/css-runtime')`)
     .replace(`import masterCSSProgram from 'virtual:master-css-program'`, `const masterCSSProgram = await importDefault('virtual:master-css-program')`)
     .replace(`import masterCSSEmittedGlobals from 'virtual:master-css-emitted-globals'`, `const masterCSSEmittedGlobals = await importDefault('virtual:master-css-emitted-globals')`)
@@ -413,6 +414,22 @@ describe('withMasterCSS', () => {
       expect(source).not.toContain('require(')
       expect(source).not.toContain('module.hot')
       expect(source).not.toContain('module.exports')
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
+  })
+
+  it.each(['runtime', 'progressive'] as const)('exposes the router hooks of the user instrumentation-client in %s mode', async (mode) => {
+    const root = mkdtempSync(join(tmpdir(), 'master-css-next-router-hooks-'))
+    try {
+      const file = join(root, 'instrumentation.mjs')
+      const module = (source: string) => `data:text/javascript,${encodeURIComponent(source)}`
+      writeFileSync(file, readGeneratedInstrumentationClientSource(root, mode)
+        .replace(`'private-next-master-css-user-instrumentation-client'`, JSON.stringify(module('export const onRouterTransitionStart = () => "user"')))
+        .replace(`'@master/css-runtime'`, JSON.stringify(module('export const MasterCSSRuntime = {}')))
+        .replace(/'virtual:[^']+'/g, JSON.stringify(module('export default {}'))))
+      const { onRouterTransitionStart } = await import(/* @vite-ignore */ pathToFileURL(file).href)
+      expect(onRouterTransitionStart()).toBe('user')
     } finally {
       rmSync(root, { recursive: true, force: true })
     }

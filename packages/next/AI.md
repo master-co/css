@@ -71,7 +71,7 @@
   loaders: source and directory watches belong to CSS entries and imported
   `.master/next.css`. Publish assets before the entry and the receipt after it.
 - Webpack root-context watching excludes publication locks, receipts, processed-input
-  storage, scan logs and atomic temporary files. Generated CSS/assets and configuration
+  storage and atomic temporary files. Generated CSS/assets and configuration
   state remain observable; do not ignore the entire `.master` directory.
 
 ## Safe Changes

@@ -1,3 +1,5 @@
+import { inspectCSSSync } from '@master/css-compiler/node'
+import masterCSSStylesheetLoader from './stylesheet-loader'
 import { addStaticCSSDependencies, readStaticState, refreshStaticOutput, transformStaticStyleSource } from './static'
 
 const generatedCSSPath = /[/\\]\.master[/\\]next\.css$/
@@ -12,10 +14,16 @@ interface LoaderContext {
   async?: () => (error: Error | null, content?: string) => void
   getOptions?: () => {
     statePath?: string
+    sassOptions?: Record<string, unknown>
   }
 }
 
 export default function masterCSSNextStaticCSSLoader(this: LoaderContext, source: string) {
+  // The rule matches text, so a commented import also brings a local stylesheet here.
+  if (!generatedCSSPath.test(this.resourcePath) && !inspectCSSSync(source).hasMasterEntry) {
+    masterCSSStylesheetLoader.call(this, source)
+    return
+  }
   this.cacheable?.(false)
   const callback = this.async?.()
   const statePath = this.getOptions?.().statePath

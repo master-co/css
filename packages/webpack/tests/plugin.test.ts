@@ -276,6 +276,26 @@ describe('MasterCSSWebpackPlugin (C1 race fix)', () => {
     }
   })
 
+  test('leaves a bare import of a neighboring file to the generated CSS', async () => {
+    const root = mkdtempSync(path.join(tmpdir(), 'master-css-webpack-bare-import-'))
+    const entryPath = path.join(root, 'app.css')
+    try {
+      writeFileSync(path.join(root, 'local.css'), '.local { color: red; }')
+      writeFileSync(entryPath, '@import "@master/css";\n@import "local.css";\n@import "https://example.com/remote.css";')
+
+      const result = await transformStyleSource(entryPath, readFileSync(entryPath, 'utf-8'), {
+        projectDir: root,
+        masterImport: './master-utilities.css'
+      })
+
+      expect(result.code).toContain('@import "./master-utilities.css";')
+      expect(result.code).toContain('https://example.com/remote.css')
+      expect(result.code).not.toContain('local.css')
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
+  })
+
   test('keeps imported native CSS and keyframes in the generated CSS virtual module', async () => {
     const root = mkdtempSync(path.join(tmpdir(), 'master-css-webpack-native-css-'))
     const entryPath = path.join(root, 'app.css')

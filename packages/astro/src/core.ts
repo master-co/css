@@ -24,13 +24,14 @@ const ASTRO_OMITTED_VITE_PLUGINS = new Set([
   'master-css:inject-runtime',
   'master-css:inject-runtime:serve',
   'master-css:runtime-preload',
-  'master-css:manifest-preload'
+  'master-css:program-preload'
 ])
 const MANIFEST_MODULE_PLUGINS = new Set([
   'master-css:virtual-module:manifest',
   'master-css:manifest-loader'
 ])
 const EMITTED_GLOBALS_PLUGIN = 'master-css:virtual-module:emitted-globals'
+const USAGE_GRAPH_PLUGIN = 'master-css:usage-graph'
 
 // Use the plugin type @master/css-vite produces; Astro may resolve another Vite instance.
 type Plugin = ReturnType<typeof createMasterCSSVitePlugin>[number]
@@ -99,25 +100,25 @@ export function deliverServerEmittedGlobals(plugins: readonly Plugin[]) {
   }
 }
 
-export function createAstroVitePlugins(options: MasterCSSVitePluginOptions, isStaticOutput?: () => boolean): Plugin[] {
+/**
+ * Astro bundles prerendered and on-demand pages in separate server environments.
+ * When both contain the same CSS modules it keeps one file, with the content of the
+ * environment built last, so that one also generates the classes of the earlier one.
+ */
+function shareServerClassUsage(plugins: readonly Plugin[]) {
+  const api = plugins.find(plugin => plugin.name === USAGE_GRAPH_PLUGIN)?.api as { serverClassNames?: Set<string> } | undefined
+  if (api) api.serverClassNames = new Set()
+}
+
+export function createAstroVitePlugins(options: MasterCSSVitePluginOptions): Plugin[] {
   const plugins = createMasterCSSVitePlugin(options)
+  shareServerClassUsage(plugins)
   // Progressive hydration manifests carry each page's emitted globals instead;
   // a union across server environments could claim more than a page links.
   if (options.mode === 'runtime') deliverServerEmittedGlobals(plugins)
   return plugins
     .filter(plugin => !ASTRO_OMITTED_VITE_PLUGINS.has(plugin.name))
     .map(inlineServerManifests)
-    .map(plugin => {
-      if ((options.mode ?? 'static') !== 'static' || !isStaticOutput || plugin.name !== 'master-css:usage-graph') return plugin
-      const apply = plugin.apply
-      if (typeof apply !== 'function') return plugin
-      return {
-        ...plugin,
-        // Astro bundles its static pages and their linked CSS on the server.
-        // Include those modules before the stylesheet is finalized.
-        apply: (config, env) => (env.command === 'build' && env.isSsrBuild && isStaticOutput()) || apply(config, env)
-      }
-    })
 }
 
 function getViteOptions(options: ResolvedMasterCSSAstroIntegrationOptions): MasterCSSVitePluginOptions {
@@ -143,9 +144,8 @@ export function createMasterCSSAstroIntegration(
   }
   let astroBase: string | undefined
   let astroAssetsPrefix: AstroAssetsPrefix | undefined
-  let buildOutput: 'static' | 'server' | undefined
   let getBuildOutput: (() => 'static' | 'server') | undefined
-  let clientDir: URL | undefined
+  let clientDir: URL | string | undefined
   let outputStylesheets: ReturnType<typeof describeOutputStylesheets> | undefined
   return {
     name: '@master/css-astro',
@@ -178,7 +178,7 @@ export function createMasterCSSAstroIntegration(
           vite: {
             define: { __MASTER_CSS_ASTRO_PROGRESSIVE__: JSON.stringify(options.mode === 'progressive') },
             // Vite owns one manifest/emitted-globals pipeline.
-            plugins: createAstroVitePlugins(getViteOptions(options), () => getBuildOutput?.() === 'static') as never,
+            plugins: createAstroVitePlugins(getViteOptions(options)) as never,
             ssr: {
               external: ASTRO_SSR_EXTERNAL
             },
@@ -191,24 +191,28 @@ export function createMasterCSSAstroIntegration(
         })
       },
       'astro:config:done': async context => {
-        const { config, buildOutput: output } = context
+        const { config } = context
         // Another integration can still register an adapter and change the output.
         getBuildOutput = () => context.buildOutput
         astroBase = config.base
         astroAssetsPrefix = config.build?.assetsPrefix as AstroAssetsPrefix | undefined
-        buildOutput = output
-        clientDir = output === 'static' ? config.outDir : config.build?.client
+        clientDir = context.buildOutput === 'static' ? config.outDir : config.build?.client
       },
       'astro:build:start': () => {
         outputStylesheets = undefined
         if (options.mode !== 'prerender' && options.mode !== 'progressive') return
         providePrerenderStylesheets({
-          stylesheets: () => outputStylesheets ??= describeOutputStylesheets(clientDir!, astroBase)
+          stylesheets: () => outputStylesheets ??= describeOutputStylesheets(clientDir!, astroBase, astroAssetsPrefix)
         })
+      },
+      'astro:build:setup': ({ vite, target }) => {
+        // The adapter decides whether Astro keeps the client directory; its Vite config
+        // carries the result. Astro 5 builds the client from a configuration of its own.
+        clientDir = vite.environments?.client?.build?.outDir ?? (target === 'client' ? vite.build?.outDir : undefined) ?? clientDir
       },
       'astro:build:done': async ({ dir }) => {
         providePrerenderStylesheets(undefined)
-        if (options.mode === 'runtime' && options.injectRuntime && buildOutput !== 'server') {
+        if (options.mode === 'runtime' && options.injectRuntime && getBuildOutput?.() !== 'server') {
           await preloadAstroRuntimeAssets(dir, astroBase, astroAssetsPrefix)
         }
         switch (options.mode) {

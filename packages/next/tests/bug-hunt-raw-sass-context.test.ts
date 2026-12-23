@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, realpathSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { tmpdir } from 'node:os'
@@ -17,8 +17,9 @@ async function fixture(run: (root: string) => Promise<void>) {
     await run(root)
   } finally { rmSync(root, { recursive: true, force: true }) }
 }
-function compile(root: string, file: string, source: string, dependencies: string[], sassOptions?: Record<string, unknown>) {
+function compile(root: string, file: string, source: string, dependencies: string[], sassOptions?: Record<string, unknown>, getResolve?: NonNullable<ThisParameterType<typeof loader>['getResolve']>) {
   return new Promise<string>((resolve, reject) => loader.call({
+    getResolve,
     resourcePath: file, rootContext: root, getOptions: () => ({ sassOptions }), addDependency: file => dependencies.push(file),
     async: () => (error: Error | null, output?: string) => error ? reject(error) : resolve(readStylesheetText(file, output!))
   }, source))
@@ -47,6 +48,36 @@ test('Next raw Sass uses configured implementation, load paths and additional da
     })
     expect(css).toMatch(/padding:\s*3rem/)
     expect(css).toMatch(/margin:\s*4rem/)
+  })
+})
+test('Next raw Sass uses sass-embedded when the project installs only that', async () => {
+  await fixture(async root => {
+    renameSync(join(root, 'node_modules/sass'), join(root, 'node_modules/sass-embedded'))
+    expect(await compile(root, join(root, 'card.module.scss'), '$gap: 7rem;.card{padding:$gap}', [], {})).toMatch(/padding:\s*7rem/)
+  })
+})
+test.each([
+  '@use "kit/mixins" as kit;', '@use "~kit/mixins" as kit;', '@use "pkg:kit/mixins" as kit;', '@use "kit" as kit;', '@use "~kit" as kit;', '@import "kit/mixins";'
+])('Next raw Sass resolves package imports with the host resolver: %s', async statement => {
+  await fixture(async root => {
+    const kit = join(root, 'node_modules/kit')
+    mkdirSync(join(kit, 'scss/nested'), { recursive: true })
+    writeFileSync(join(kit, 'package.json'), '{"name":"kit","sass":"_mixins.scss"}')
+    writeFileSync(join(kit, '_mixins.scss'), '@import "scss/values";')
+    writeFileSync(join(kit, 'scss/_values.scss'), '$gap: 7rem;')
+    const { create } = createRequire(require.resolve('webpack'))('enhanced-resolve') as { create(options: object): (context: string, request: string, callback: (error: Error | null, file: string) => void) => void }
+    const getResolve = (options: Record<string, unknown>) => {
+      // Webpack replaces `...` with its defaults; none of them matter here.
+      const { dependencyType: _, ...own } = Object.fromEntries(Object.entries(options).map(([name, value]) => [name, Array.isArray(value) ? value.filter(item => item !== '...') : value]))
+      const resolve = create(own)
+      return (context: string, request: string) => new Promise<string>((settle, reject) => resolve(context, request, (error, file) => error ? reject(error) : settle(file)))
+    }
+    const dependencies: string[] = [], file = join(root, 'card.module.scss')
+    const value = statement.startsWith('@import') ? '$gap' : 'kit.$gap'
+    const css = await compile(root, file, `${statement}@reference "./master.css";.card{@media all {padding:${value};}}`, dependencies, { quietDeps: true }, getResolve)
+    expect(css).toMatch(/padding:\s*7rem/)
+    expect(dependencies).toEqual(expect.arrayContaining([join(kit, '_mixins.scss'), join(kit, 'scss/_values.scss')]))
+    await expect(compile(root, file, '@use "missing/mixins";', [], {}, getResolve)).rejects.toThrow("Can't find stylesheet to import")
   })
 })
 test('Next registers missing mapped CSS reference before error and recovers on creation', async () => {

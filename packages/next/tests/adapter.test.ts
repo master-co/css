@@ -255,6 +255,32 @@ describe('renderNextBuildOutputs', () => {
     expect(style).not.toContain('--color-primary:')
   })
 
+  // Next resolves `assetPrefix` to the base path unless it is set, and links assets under it alone.
+  it.each([
+    { config: {}, prefix: '', outputPrefix: '' },
+    { config: { basePath: '/docs', assetPrefix: '/docs' }, prefix: '/docs', outputPrefix: '/docs' },
+    { config: { basePath: '', assetPrefix: 'https://cdn.example.com/' }, prefix: 'https://cdn.example.com', outputPrefix: '' },
+    { config: { basePath: '/docs', assetPrefix: 'https://cdn.example.com' }, prefix: 'https://cdn.example.com', outputPrefix: '/docs' },
+    { config: { basePath: '/docs', assetPrefix: '/docs', deploymentId: 'abc' }, prefix: '/docs', outputPrefix: '/docs', query: '?dpl=abc' }
+  ])('addresses assets the way Next links them with $config', async ({ config, prefix, outputPrefix, query = '' }) => {
+    const projectDir = createFixtureDir()
+    const htmlFile = join(projectDir, '.next/server/app/index.html')
+    const cssFile = join(projectDir, '.next/static/chunks/app.css')
+    for (const file of [htmlFile, cssFile]) mkdirSync(dirname(file), { recursive: true })
+    writeFileSync(cssFile, '@layer theme.tokens{:root,:host{--color-red-60:red}}')
+    writeFileSync(htmlFile, `<!doctype html><html><head><link rel="stylesheet" href="${prefix}/_next/static/chunks/app.css${query}"></head><body><h1 class="fg-red-60">Hello</h1></body></html>`)
+    const context = createBuildContext(projectDir, htmlFile)
+    Object.assign(context.config, config)
+    context.outputs.staticFiles.push({ ...context.outputs.staticFiles[1], id: 'css', filePath: cssFile, pathname: `${outputPrefix}/_next/static/chunks/app.css` })
+
+    const [output] = await renderNextBuildOutputs(context, { mode: 'progressive' })
+
+    const html = readFileSync(htmlFile, 'utf-8')
+    expect(readHydrationManifestSource(html)).toBe(`${prefix}/_next/static/master-css/hydration/${basename(output.hydrationManifestFile!)}`)
+    expect(readMasterStyle(html)).toContain('.fg-red-60{')
+    expect(readMasterStyle(html)).not.toContain('--color-red-60:')
+  })
+
   it('writes static export hydration manifests into the default export root', async () => {
     const projectDir = createFixtureDir()
     const exportDir = join(projectDir, 'out')
@@ -440,6 +466,21 @@ describe('createComposedAdapter', () => {
 
     expect(calls).toEqual(['external', 'master'])
   })
+})
+
+it('passes the Next config through the modifyConfig hook of both adapters in order', async () => {
+  const context = { phase: 'phase-production-build', nextVersion: '16.4.3', projectDir: '/project' } as Parameters<NonNullable<NextAdapter['modifyConfig']>>[1]
+  const append = (name: string): NextAdapter => ({
+    name,
+    modifyConfig(config, received) {
+      expect(received).toBe(context)
+      return { ...config, distDir: config.distDir + name }
+    }
+  })
+  const modify = (adapter: NextAdapter) => adapter.modifyConfig?.({ distDir: '' } as Parameters<NonNullable<NextAdapter['modifyConfig']>>[0], context)
+  expect(await modify(createComposedAdapter({ name: 'master' }, append('external')))).toEqual({ distDir: 'external' })
+  expect(await modify(createComposedAdapter(append('m'), async () => ({ default: append('e') })))).toEqual({ distDir: 'me' })
+  expect(await modify(createComposedAdapter(append('m'), append('e'), { order: 'external-first' }))).toEqual({ distDir: 'em' })
 })
 
 it('pre-renders on-demand keyframes into the page CSS and leaves linked assets untouched', async () => {

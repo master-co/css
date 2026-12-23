@@ -33,6 +33,24 @@ export default defineConfig({
     expect(once).toContain('body {')
   })
 
+  test.each([
+    `import masterCSS from '@master/css-svelte/vite'\nexport default defineConfig({ plugins: [sveltekit(), masterCSS({ mode: 'progressive' })] })\n`,
+    `import { createMasterCSSVitePlugin as styles } from '@master/css-svelte/vite'\nexport default defineConfig({ plugins: [styles({ mode: 'runtime' }), sveltekit()] })\n`
+  ])('keeps a configured Vite plugin: %s', input => {
+    const output = addMasterCSSVitePlugin(input)
+
+    expect(output.match(/(?:masterCSS|styles)\(/g)).toHaveLength(1)
+    expect(output).toContain('mode:')
+  })
+
+  test.each(['@import "@master/css";\n', "@import url('@master/css') layer(app);\n", '@import url(@master/css);\n.a { color: red; }\n'])('keeps an equivalent stylesheet import: %s', input => {
+    expect(addMasterCSSStylesheetImport(input)).toBe(input)
+  })
+
+  test('adds the entry import beside an import of another stylesheet', () => {
+    expect(addMasterCSSStylesheetImport('@import "@master/css/base.css";\n')).toContain("@import '@master/css';")
+  })
+
   test('imports the stylesheet from an empty SvelteKit layout and preserves child rendering', () => {
     const output = addStylesheetImportToLayout('', 'ts', './layout.css', '5.56.3')
 

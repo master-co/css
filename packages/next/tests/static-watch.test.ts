@@ -3,7 +3,7 @@ import { staticWatchIgnores } from '../src/static-watch'
 
 test('publication bookkeeping never feeds back into the project watcher; CSS and state remain inputs', () => {
   const ignored = staticWatchIgnores(/node_modules/i) as RegExp
-  for (const name of ['publish.lock', 'publish.lock.recovery', 'next-static-publication.json', 'next-static-inputs.json', 'next-static-scanned-sources.log', 'next.css.tmp-uuid']) {
+  for (const name of ['publish.lock', 'publish.lock.recovery', 'next-static-publication.json', 'next-static-inputs.json', 'next.css.tmp-uuid']) {
     expect(ignored.test(`/project/.master/${name}`), name).toBe(true)
     expect(ignored.test(`C:\\project\\.master\\${name}`), name).toBe(true)
   }

@@ -1,4 +1,5 @@
 import type { MasterCSSWebpackContext, WebpackSubPlugin } from '../plugin'
+import { cleanAssetName } from '../utils/path'
 
 export const EMITTED_GLOBALS_PLACEHOLDER = '__MASTER_CSS_FINAL_EMITTED_GLOBALS__'
 export const finalEmittedGlobalsModule = `export default JSON.parse(${JSON.stringify(EMITTED_GLOBALS_PLACEHOLDER)});`
@@ -13,7 +14,7 @@ export default function RuntimeMetadataPlugin(context: MasterCSSWebpackContext):
         compilation.hooks.processAssets.tapPromise({ name: 'master-css:runtime-metadata', stage: compiler.webpack.Compilation.PROCESS_ASSETS_STAGE_OPTIMIZE_INLINE }, async assets => {
           const result = await context.createGeneratedCSSResult()
           for (const [name, asset] of Object.entries(assets)) {
-            if (!/\.[cm]?js$/.test(name)) continue
+            if (!/\.[cm]?js$/.test(cleanAssetName(name))) continue
             const source = String(asset.source())
             if (!source.includes(EMITTED_GLOBALS_PLACEHOLDER)) continue
             const replacement = new compiler.webpack.sources.ReplaceSource(asset)

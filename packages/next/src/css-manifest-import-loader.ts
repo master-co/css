@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, existsSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import { dirname, isAbsolute, relative, resolve } from 'node:path'
+import { dirname, extname, isAbsolute, relative, resolve } from 'node:path'
 import { compileProjectManifestSync } from '@master/css-compiler/project/sync'
 import {
   isMasterCSSManifestRequest,
@@ -25,7 +25,7 @@ import {
 import { serializeMasterCSSManifest } from '@master/css-schema/manifest'
 import { toRuntimeProgramModule } from './runtime-program'
 
-const MASTER_CSS_MANIFEST_IMPORT_PATTERN = /(\bimport\s+(?:[^'"]*?\s+from\s*)?|\bexport\s+[^'"]*?\s+from\s*|\bimport\s*\(\s*)(['"])([^'"]+)\2/g
+const MODULE_SPECIFIER_PATTERN = /(\bimport\s+(?:[^'"]*?\s+from\s*)?|\bexport\s+[^'"]*?\s+from\s*|\bimport\s*\(\s*)(['"])([^'"]+)\2/g
 
 interface LoaderContext {
   resourcePath: string
@@ -38,6 +38,50 @@ interface LoaderContext {
     projectDir?: string
   }
   resolve?: (context: string, request: string, callback: (error: Error | null, result?: string) => void) => void
+}
+
+interface SyntaxNode {
+  type: string
+  start: number
+  end: number
+  value?: unknown
+  source?: SyntaxNode | null
+  callee?: SyntaxNode
+  arguments?: SyntaxNode[]
+}
+
+/** The string specifiers of import and export declarations and of `import()`, quotes included. */
+function findModuleSpecifiers(file: string, source: string) {
+  const specifiers: { start: number, end: number, request: string }[] = []
+  let program: unknown
+  try {
+    const { parse } = createRequire(createRequire(import.meta.url).resolve('next/package.json'))('next/dist/compiled/babel/parser')
+    program = parse(source, {
+      sourceType: 'unambiguous',
+      allowReturnOutsideFunction: true,
+      errorRecovery: true,
+      plugins: [extname(file) === '.ts' ? 'typescript' : 'jsx', 'decorators-legacy']
+    }).program
+  } catch {
+    // Syntax this parser rejects still reaches the bundler, which reports its errors.
+    for (const match of source.matchAll(MODULE_SPECIFIER_PATTERN)) {
+      const start = match.index + match[1].length
+      specifiers.push({ start, end: match.index + match[0].length, request: match[3] })
+    }
+    return specifiers
+  }
+  const visit = (value: unknown) => {
+    if (Array.isArray(value)) return value.forEach(visit)
+    if (!value || typeof value !== 'object' || typeof (value as SyntaxNode).type !== 'string') return
+    const node = value as SyntaxNode
+    const specifier = /^(?:Import|ExportNamed|ExportAll)Declaration$/.test(node.type)
+      ? node.source
+      : node.callee?.type === 'Import' ? node.arguments?.[0] : undefined
+    if (specifier?.type === 'StringLiteral') specifiers.push({ start: specifier.start, end: specifier.end, request: String(specifier.value) })
+    Object.values(node).forEach(visit)
+  }
+  visit(program)
+  return specifiers.sort((left, right) => left.start - right.start)
 }
 
 function toModuleSpecifier(from: string, to: string) {
@@ -124,20 +168,18 @@ async function transformManifestImports(context: LoaderContext, source: string) 
   let lastIndex = 0
   let matched = false
 
-  for (const match of source.matchAll(MASTER_CSS_MANIFEST_IMPORT_PATTERN)) {
-    const [fullMatch, prefix, quote, request] = match
+  for (const { start, end, request } of findModuleSpecifiers(context.resourcePath, source)) {
     const program = isMasterCSSProgramRequest(request)
     if (!program && !isMasterCSSManifestRequest(request)) continue
-    if (match.index === undefined) continue
 
     matched = true
     const manifestPath = await resolveRequest(context, program
       ? stripMasterCSSProgramQuery(request)
       : stripMasterCSSManifestQuery(request))
     const virtualModulePath = await writeCSSManifestModule(context, manifestPath, program)
-    result += source.slice(lastIndex, match.index)
-    result += `${prefix}${quote}${toModuleSpecifier(context.resourcePath, virtualModulePath)}${quote}`
-    lastIndex = match.index + fullMatch.length
+    const quote = source[start]
+    result += `${source.slice(lastIndex, start)}${quote}${toModuleSpecifier(context.resourcePath, virtualModulePath)}${quote}`
+    lastIndex = end
   }
 
   if (!matched) return source

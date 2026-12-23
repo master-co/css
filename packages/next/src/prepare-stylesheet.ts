@@ -1,3 +1,5 @@
+import type { ModuleContext } from './prepare-module'
+import { createSassPackageImporter } from './sass-importer'
 import { removeSassPrefixMap, removeSassPrefixError } from './sass-source-context'
 import { createRequire } from 'node:module'
 import { join, resolve } from 'node:path'
@@ -9,12 +11,23 @@ export interface NextStylesheetLoaderOptions {
   sassOptions?: Record<string, unknown>
 }
 
-export function prepareNextStylesheet(file: string, source: string, projectDir: string | undefined, options: NextStylesheetLoaderOptions, onDependency: (file: string) => void) {
+/** Next.js's own sass-loader prefers `sass-embedded` too, so a project may install only that one. */
+function resolveSassImplementation(require: NodeJS.Require) {
+  try {
+    return require.resolve('sass-embedded')
+  } catch {
+    return 'sass'
+  }
+}
+
+export function prepareNextStylesheet(file: string, source: string, projectDir: string | undefined, options: NextStylesheetLoaderOptions, onDependency: (file: string) => void, context?: ModuleContext) {
   const configured = options.sassOptions
   const loadSass = configured ? () => {
     const { implementation, prependData, additionalData, includePaths, ...sassOptions } = configured
+    const importer = context && createSassPackageImporter(context)
+    if (importer) sassOptions.importers = [...(Array.isArray(sassOptions.importers) ? sassOptions.importers : []), importer]
     const require = createRequire(join(projectDir ?? process.cwd(), 'package.json'))
-    const sass = require(typeof implementation === 'string' ? implementation : 'sass') as MasterCSSSassCompiler
+    const sass = require(typeof implementation === 'string' ? implementation : resolveSassImplementation(require)) as MasterCSSSassCompiler
     const data = prependData || additionalData
     return {
       async compileStringAsync(source: string, preparation: Parameters<MasterCSSSassCompiler['compileStringAsync']>[1]) {

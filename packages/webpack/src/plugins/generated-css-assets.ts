@@ -1,20 +1,12 @@
 import type { Compiler } from 'webpack'
 import type { MasterCSSWebpackContext, WebpackSubPlugin } from '../plugin'
 import { posix } from 'node:path'
+import { cleanAssetName } from '../utils/path'
 import { getBuildStylesheetDelivery, prepareBuildStylesheets } from '../utils/build-stylesheet-delivery'
 
-function replaceSlotCSSRule(source: string, slotCSSRule: string, realCSS: string) {
-  let replaced = false
-  const slotPattern = source.includes(slotCSSRule)
-    ? slotCSSRule
-    : /#master-css-slot\s*\{\s*--slot\s*:\s*0\s*;?\s*\}/g
-  const nextSource = source.split(slotPattern).map((part, index) => {
-    if (index === 0) return part
-    if (replaced) return part
-    replaced = true
-    return realCSS + part
-  }).join('')
-  return { source: nextSource, replaced }
+function findSlotCSSRules(source: string, slotCSSRule: string) {
+  const exact = [...source.matchAll(new RegExp(slotCSSRule.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'))]
+  return exact.length ? exact : [...source.matchAll(/#master-css-slot\s*\{\s*--slot\s*:\s*0\s*;?\s*\}/g)]
 }
 
 export default function GeneratedCSSAssetsPlugin(context: MasterCSSWebpackContext): WebpackSubPlugin {
@@ -42,14 +34,14 @@ export default function GeneratedCSSAssetsPlugin(context: MasterCSSWebpackContex
             compilation.fileDependencies.add(dependency)
           }
           try {
-            const cssAssetNames = Object.keys(assets).filter((assetName) => assetName.endsWith('.css'))
+            const cssAssetNames = Object.keys(assets).filter((assetName) => cleanAssetName(assetName).endsWith('.css'))
             for (const assetName of cssAssetNames) {
               const asset = compilation.getAsset(assetName)
               const oldSource = String(asset?.source.source() ?? assets[assetName].source())
               if (compiler.options.mode !== 'development') {
                 const result = prepareBuildStylesheets(oldSource, replacements)
                 if (!result) continue
-                const folder = posix.dirname(assetName)
+                const folder = posix.dirname(cleanAssetName(assetName))
                 for (const stylesheet of result.assets) {
                   compilation.emitAsset(posix.join(folder, stylesheet.href), new compiler.webpack.sources.RawSource(stylesheet.css), { immutable: true })
                 }
@@ -62,12 +54,14 @@ export default function GeneratedCSSAssetsPlugin(context: MasterCSSWebpackContex
                 compilation.updateAsset(assetName, new compiler.webpack.sources.RawSource(result.source))
                 continue
               }
-              const result = replaceSlotCSSRule(oldSource, context.slotCSSRule, extracted!.css)
-              if (!result.replaced || result.source === oldSource) continue
-              compilation.updateAsset(
-                assetName,
-                new compiler.webpack.sources.RawSource(result.source)
-              )
+              const slots = findSlotCSSRules(oldSource, context.slotCSSRule)
+              if (!slots.length) continue
+              // Replacing only the slots keeps the source map of the rest of the asset.
+              const replacement = new compiler.webpack.sources.ReplaceSource(asset?.source ?? assets[assetName])
+              for (const [index, slot] of slots.entries()) {
+                replacement.replace(slot.index, slot.index + slot[0].length - 1, index ? '' : extracted!.css)
+              }
+              compilation.updateAsset(assetName, replacement)
             }
           } catch (error) {
             compilation.errors.push(error instanceof Error ? error : new Error(String(error)))

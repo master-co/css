@@ -4,19 +4,36 @@ import type { MasterCSSVitePluginContext } from '../core'
 import type { ResolvedMasterCSSVitePluginOptions } from '../options'
 import { getScanner } from '../utils/scanner-context'
 
-export default function UsageGraphPlugin(_options: ResolvedMasterCSSVitePluginOptions, context: MasterCSSVitePluginContext): Plugin {
-  const sources = new Set<string>()
+export interface UsageGraphPluginAPI {
+  /**
+   * Classes used by the server environments built so far. Adapters set it when
+   * the host keeps one stylesheet file for the environments of a build, so the
+   * environment built last also generates the classes of the earlier ones.
+   */
+  serverClassNames?: Set<string>
+}
+
+export default function UsageGraphPlugin(_options: ResolvedMasterCSSVitePluginOptions, context: MasterCSSVitePluginContext, api: UsageGraphPluginAPI = {}): Plugin {
+  // Requests of one file can carry different module contents, such as the scripts
+  // Vite extracts from HTML, so each request keeps its own extraction.
+  const sources = new Map<string, Set<string>>()
   const closedEnvironments = new WeakSet<object>()
   let watcher: ViteDevServer['watcher'] | undefined
   return {
     name: 'master-css:usage-graph',
     enforce: 'pre',
+    api,
     configureServer(server) { watcher = server.watcher },
-    apply(_, env) {
-      return !env.isSsrBuild
-    },
-    buildStart() {
+    async buildStart() {
       if (this.environment) closedEnvironments.delete(this.environment)
+      if (api.serverClassNames?.size && this.environment?.config.consumer === 'server') {
+        await getScanner(context).reconcileSources('master-css:server-environments', [{ source: 'server-environments', content: '', candidates: [...api.serverClassNames] }])
+      }
+    },
+    generateBundle() {
+      if (!api.serverClassNames || this.environment?.config.consumer !== 'server') return
+      const { validClasses, usedNativeClasses } = getScanner(context)
+      for (const className of [...validClasses, ...usedNativeClasses]) api.serverClassNames.add(className)
     },
     closeBundle() {
       if (this.environment) closedEnvironments.add(this.environment)
@@ -26,16 +43,17 @@ export default function UsageGraphPlugin(_options: ResolvedMasterCSSVitePluginOp
       // A framework can still use a closed SSR child compiler to inspect route exports.
       // The transform may proceed, but its disposed scanner no longer owns any CSS output.
       if (this.environment && closedEnvironments.has(this.environment)) return
-      const source = id.split('?')[0]
+      const file = id.split('?')[0]
       // Framework plugins compile these in load; scan the authored file once.
-      if (/\.(?:mdx?|vue|svelte|astro)$/.test(source)) {
-        if (source !== id) return
-        code = await readFile(source, 'utf8')
+      if (/\.(?:mdx?|vue|svelte|astro)$/.test(file)) {
+        if (file !== id) return
+        code = await readFile(file, 'utf8')
       }
-      sources.add(source)
+      const requests = sources.get(file) ?? new Set()
+      sources.set(file, requests.add(id))
       const scanner = getScanner(context)
-      if (scanner.isModuleAllowed(source)) await scanner.scanModule(source, code)
-      else scanner.removeSource(source)
+      if (scanner.isModuleAllowed(id)) await scanner.scanModule(id, code)
+      else scanner.removeSource(id)
       for (const dependency of scanner.sourcePolicyDependencies) {
         // Dev transform watch files become import-analysis edges in Vite. Ignore
         // files are filesystem policy, including paths that don't exist yet.
@@ -45,11 +63,26 @@ export default function UsageGraphPlugin(_options: ResolvedMasterCSSVitePluginOp
     },
     async watchChange(id, { event }) {
       const scanner = getScanner(context)
-      if (event === 'delete') { sources.delete(id.split('?')[0]); scanner.removeSource(id.split('?')[0]) }
+      if (event === 'delete') {
+        const file = id.split('?')[0]
+        for (const source of [file, ...sources.get(file) ?? []]) scanner.removeSource(source)
+        sources.delete(file)
+      }
       if (scanner.sourcePolicyDependencies.includes(id)) {
-        for (const source of sources) {
-          if (scanner.isModuleAllowed(source)) await scanner.scanModule(source, await readFile(source, 'utf8'))
-          else scanner.removeSource(source)
+        for (const [file, requests] of sources) {
+          if (!scanner.isModuleAllowed(file)) {
+            for (const source of requests) scanner.removeSource(source)
+            continue
+          }
+          let code: string
+          try {
+            code = await readFile(file, 'utf8')
+          } catch (error) {
+            // Another plugin serves this module without a file; its last scan stands.
+            if ((error as NodeJS.ErrnoException).code === 'ENOENT') continue
+            throw error
+          }
+          for (const source of requests) await scanner.scanModule(source, code)
         }
       }
     },

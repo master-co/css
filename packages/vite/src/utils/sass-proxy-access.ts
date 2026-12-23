@@ -5,9 +5,11 @@ import { getSassSourceFile } from './build-sass-source'
 export function installSassProxyAccessCheck(server: ViteDevServer) {
   server.middlewares.use((request, response, next) => {
     const check = async () => {
-      if (!request.url) return next()
-      const url = new URL(request.url, 'http://master-css.invalid')
-      let path = decodeURI(url.pathname)
+      const url = URL.parse(request.url ?? '', 'http://master-css.invalid')
+      let path: string | undefined
+      // Vite answers malformed request paths itself.
+      try { path = url ? decodeURI(url.pathname) : undefined } catch { /* No proxy has such an id. */ }
+      if (!url || path === undefined) return next()
       const base = server.config.base
       if (base !== '/' && path.startsWith(base)) path = '/' + path.slice(base.length)
       const id = (path.startsWith('/@id/') ? path.slice(5).replace('__x00__', '\0') : path) + url.search
