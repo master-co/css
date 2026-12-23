@@ -48,7 +48,7 @@ export function withCSSValueValidation<T extends {
       : declarations.length ? 'valid' : 'not-checked'
   const syntax = result.rules.map(rule => cssSyntaxStatus(rule.text))
   const syntaxStatus: import('@master/css-binding/tooling').MasterCSSSyntaxStatus = result.cssSyntaxStatus === 'invalid' || syntax.includes('invalid') ? 'invalid'
-    : syntax.includes('unknown') ? 'unknown' : syntax.length ? 'valid' : result.cssSyntaxStatus ?? 'not-checked'
+    : result.cssSyntaxStatus === 'unknown' || syntax.includes('unknown') ? 'unknown' : syntax.length ? 'valid' : result.cssSyntaxStatus ?? 'not-checked'
   if (syntax.includes('invalid')) diagnostics.push({ code: 'CSS_PARSE_ERROR', phase: 'css-syntax', severity: 'error', message: 'Invalid CSS token structure in expanded declarations, selectors or queries', range: { start: 0, end: result.className.length }, notes: [] })
   const checks = [...(syntax.length ? [CSS_SYNTAX_CHECK] : []), ...(declarations.length ? [CSS_VALUE_CHECK] : [])]
   return { ...result, cssSyntaxStatus: syntaxStatus, cssValueStatus, browserSupport: 'not-checked' as const, checks, declarations, diagnostics }

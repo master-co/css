@@ -144,3 +144,26 @@ createTester({
     },
   ],
 })
+
+jsxTester.run('classes browsers drop', rule, {
+  valid: [
+    '<div class="flex:hover p-md::before bg-blue-60:not(.on)" />',
+    // Unknown names can belong to author CSS.
+    '<div class="md:flex js-hook" />'
+  ],
+  invalid: [
+    {
+      code: '<div class="flex:col" />',
+      errors: [{ message: /unknown pseudo :col;.*Use "flex-col"\.$/ }]
+    },
+    {
+      code: '<div class="(widht:50%)" />',
+      errors: [{ message: /widht.*Use "\(width:50%\)"\.$/ }]
+    },
+    {
+      code: '<div class="md:flex" />',
+      errors: [{ message: /Unknown Master CSS class "md:flex".*Use "flex@md"\.$/ }],
+      options: [{ disallowUnknownClass: true }] as any
+    }
+  ]
+})

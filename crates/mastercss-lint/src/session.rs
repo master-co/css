@@ -3,8 +3,8 @@ use super::{
     CanonicalClassSuggestionsIr, ClassConflictIr, ClassDescriptor, EngineError, EngineSession,
     HashSet, LINT_BATCH_VERSION, LintBatchIr, LintClassListIr, LintClassListPolicy, LintSession,
     NativeDeclarationCandidateIr, RawValueCandidatesIr, Value,
-    build_canonical_recommendation_index, class_list, find_conflicts, find_partial_conflicts,
-    sort_descriptors,
+    build_canonical_recommendation_index, class_list, corrections::Corrector,
+    corrections::intended_property, find_conflicts, find_partial_conflicts, sort_descriptors,
 };
 
 impl LintSession {
@@ -15,6 +15,7 @@ impl LintSession {
         Ok(Self {
             engine,
             canonical_index,
+            correction_index: std::sync::OnceLock::new(),
         })
     }
 
@@ -158,6 +159,8 @@ impl LintSession {
                 });
             }
         }
+        self.add_dropped_rule_diagnostics(&mut result, class_list)?;
+        self.add_corrections(&mut result, invalid_generated_classes)?;
         if !policy.element_class_names.is_empty() {
             let element_conflicts = self.element_conflicts(
                 class_names,
@@ -188,6 +191,102 @@ impl LintSession {
             );
         }
         Ok(result)
+    }
+
+    /// Pseudos in the selectors of a class that no standard defines.
+    pub(crate) fn unknown_pseudos(&self, class_name: &str) -> Result<Vec<String>, EngineError> {
+        let mut unknown = Vec::new();
+        for rule in self.engine.inspect(class_name)?.rules {
+            for pseudo in rule
+                .selector_text
+                .as_deref()
+                .map(mastercss_lexer::unknown_pseudos)
+                .unwrap_or_default()
+            {
+                if !unknown.contains(&pseudo) {
+                    unknown.push(pseudo);
+                }
+            }
+        }
+        Ok(unknown)
+    }
+
+    /// Classes that generate a rule browsers drop: `flex:col` selects a pseudo
+    /// and `(widht:50%)` declares a property that do not exist.
+    fn add_dropped_rule_diagnostics(
+        &self,
+        result: &mut LintClassListIr,
+        class_list: &str,
+    ) -> Result<(), EngineError> {
+        for item in mastercss_lexer::collect_class_list_token_ranges(class_list) {
+            let class_name = &item.token;
+            if !class_name.contains(':') {
+                continue;
+            }
+            let property = class_name
+                .strip_prefix('(')
+                .and_then(|declaration| declaration.split_once(':'))
+                .and_then(|(name, _)| intended_property(name).map(|intended| (name, intended)))
+                .map(|(name, intended)| {
+                    (
+                        "unknown-property",
+                        name.to_owned(),
+                        format!(
+                            "Class \"{class_name}\" declares unknown property {name}; use {intended}."
+                        ),
+                    )
+                });
+            let pseudos = self.unknown_pseudos(class_name)?.into_iter().map(|pseudo| {
+                let message = format!(
+                    "Class \"{class_name}\" selects unknown pseudo {pseudo}; browsers drop the whole rule."
+                );
+                ("unknown-pseudo", pseudo, message)
+            });
+            for (code, name, message) in property.into_iter().chain(pseudos) {
+                result.diagnostics.push(crate::LintDiagnosticIr {
+                    rule_id: "no-invalid-classes".into(),
+                    code: code.into(),
+                    message,
+                    range: item.range.clone(),
+                    data: serde_json::Map::from_iter([
+                        ("className".into(), Value::String(class_name.clone())),
+                        ("kind".into(), Value::String("unknown".into())),
+                        ("name".into(), Value::String(name)),
+                    ]),
+                    fix: None,
+                });
+            }
+        }
+        Ok(())
+    }
+
+    /// Adds verified spellings to the classes that generate nothing usable.
+    fn add_corrections(
+        &self,
+        result: &mut LintClassListIr,
+        invalid_generated_classes: &HashSet<String>,
+    ) -> Result<(), EngineError> {
+        for diagnostic in &mut result.diagnostics {
+            if diagnostic.rule_id != "no-invalid-classes"
+                || diagnostic
+                    .data
+                    .get("severity")
+                    .is_some_and(|severity| severity != "error")
+            {
+                continue;
+            }
+            let Some(class_name) = diagnostic.data.get("className").and_then(Value::as_str) else {
+                continue;
+            };
+            let suggestions =
+                Corrector::new(self, invalid_generated_classes)?.corrections(class_name)?;
+            if !suggestions.is_empty() {
+                diagnostic
+                    .data
+                    .insert("suggestions".into(), serde_json::json!(suggestions));
+            }
+        }
+        Ok(())
     }
 
     /// Classes of this list that a class the element always receives from

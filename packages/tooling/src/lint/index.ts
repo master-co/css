@@ -49,6 +49,8 @@ export {
   resolveMasterCSSLintRules,
   summarizeMasterCSSLintFiles
 } from './source'
+export { formatClassSuggestions, separateUnrecognizedClasses } from './unrecognized'
+export type { MasterCSSLintFileSource, MasterCSSUnrecognizedClass } from './unrecognized'
 export type {
   MasterCSSCanonicalClassesReportOptions,
   MasterCSSClassListEditOptions,

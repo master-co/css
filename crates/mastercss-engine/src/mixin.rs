@@ -81,9 +81,15 @@ fn validate_argument(
     if valid {
         Ok(())
     } else {
+        let expected = match parameter.syntax {
+            Some(MixinParameterSyntax::Integer) => "a whole number without a unit",
+            Some(MixinParameterSyntax::Number) => "a number without a unit",
+            Some(MixinParameterSyntax::String) => "a quoted string",
+            _ => "a custom identifier",
+        };
         Err(format!(
-            "Argument {} does not match {:?}",
-            parameter.name, parameter.syntax
+            "Argument {} must be {expected}; found {value}",
+            parameter.name
         ))
     }
 }

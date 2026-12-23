@@ -1173,6 +1173,7 @@
           "MasterCSSLintDocumentAnalysis",
           "MasterCSSLintEdit",
           "MasterCSSLintFileResult",
+          "MasterCSSLintFileSource",
           "MasterCSSLintFileSourceKind",
           "MasterCSSLintFix",
           "MasterCSSLintPartialClassConflict",
@@ -1192,6 +1193,7 @@
           "MasterCSSStylesheetAncestor",
           "MasterCSSStylesheetTokenReference",
           "MasterCSSUnapprovedRawValueClassesReportOptions",
+          "MasterCSSUnrecognizedClass",
           "RawValuePolicyOptions",
           "RemoteStylingPolicyOptions",
           "createMasterCSSLintDiagnostics",
@@ -1199,10 +1201,12 @@
           "defaultClassLintSettings",
           "defaultMasterCSSLintRules",
           "fixMasterCSSContent",
+          "formatClassSuggestions",
           "lintClassNames",
           "lintMasterCSSContent",
           "masterCSSLintRuleIds",
           "resolveMasterCSSLintRules",
+          "separateUnrecognizedClasses",
           "suggestClasses",
           "summarizeMasterCSSLintFiles"
         ],
@@ -1273,7 +1277,7 @@
           "inspectClassNameSync"
         ]
       },
-      "surface": "b334d6809922cd4d"
+      "surface": "e73bc63f0b61b760"
     },
     "@master/css-vite": {
       "directory": "vite",

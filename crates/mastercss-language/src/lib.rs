@@ -205,6 +205,40 @@ fn mdn_completion_registry() -> &'static MdnCompletionRegistry {
     })
 }
 
+/// Whether `value` is a keyword of `property`, rather than a name an author
+/// chooses. A property without listed keywords has none.
+pub fn is_native_keyword(property: &str, value: &str) -> bool {
+    match property {
+        "will-change" if mastercss_schema::is_listed_native_css_property(value) => return true,
+        // MDN describes counter styles outside the property's own syntax.
+        "list-style-type" if COUNTER_STYLES.contains(&value) => return true,
+        _ => {}
+    }
+    mdn_completion_registry()
+        .properties
+        .get(canonical_mdn_property(property))
+        .is_some_and(|values| {
+            values.iter().any(|entry| {
+                entry.label == value && matches!(entry.kind, LanguageCompletionKind::Value)
+            })
+        })
+}
+
+const COUNTER_STYLES: &[&str] = &[
+    "disc",
+    "circle",
+    "square",
+    "decimal",
+    "decimal-leading-zero",
+    "lower-alpha",
+    "lower-greek",
+    "lower-latin",
+    "lower-roman",
+    "upper-alpha",
+    "upper-latin",
+    "upper-roman",
+];
+
 fn pseudo_completion_sort_text(label: &str) -> String {
     if label.starts_with("::") {
         let mut sort_text = if let Some(name) = label.strip_prefix("::-") {

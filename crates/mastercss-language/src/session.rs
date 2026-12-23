@@ -368,11 +368,12 @@ impl LanguageSession {
             .into_iter()
             .next()
             .unwrap_or_default();
+        let (css_syntax_status, diagnostics) = pseudo_diagnostics(class_name, &inspection);
         Ok(LanguageInspectionIr {
             version: LANGUAGE_BATCH_VERSION,
             class_name: class_name.to_owned(),
             match_status: inspection.match_status,
-            css_syntax_status: inspection.css_syntax_status,
+            css_syntax_status,
             css_value_status: inspection.css_value_status,
             browser_support: inspection.browser_support,
             kind: semantics.kind,
@@ -393,7 +394,7 @@ impl LanguageSession {
                     .and_then(|definition| definition.source)),
             variables,
             rules: inspection.rules,
-            diagnostics: inspection.diagnostics,
+            diagnostics,
             text,
         })
     }
@@ -547,4 +548,43 @@ impl LanguageSession {
         self.prepared_document = None;
         self.engine.dispose();
     }
+}
+
+/// A pseudo no standard defines makes browsers drop the whole rule, so
+/// `flex:col` never applies even though it generates.
+fn pseudo_diagnostics(
+    class_name: &str,
+    inspection: &mastercss_schema::EngineInspectionIr,
+) -> (
+    mastercss_schema::CssSyntaxStatus,
+    Vec<mastercss_schema::Diagnostic>,
+) {
+    let mut status = inspection.css_syntax_status;
+    let mut diagnostics = inspection.diagnostics.clone();
+    let mut reported = Vec::new();
+    for selector in inspection
+        .rules
+        .iter()
+        .filter_map(|rule| rule.selector_text.as_deref())
+    {
+        for pseudo in mastercss_lexer::unknown_pseudos(selector) {
+            if reported.contains(&pseudo) {
+                continue;
+            }
+            status = mastercss_schema::CssSyntaxStatus::Unknown;
+            diagnostics.push(mastercss_schema::Diagnostic {
+                code: mastercss_schema::ErrorCode::CssParseError,
+                phase: mastercss_schema::DiagnosticPhase::CssSyntax,
+                severity: mastercss_schema::DiagnosticSeverity::Warning,
+                message: format!(
+                    "Unknown pseudo {pseudo}: browsers drop a rule whose selector they cannot parse"
+                ),
+                source: Some(class_name.into()),
+                range: None,
+                notes: Vec::new(),
+            });
+            reported.push(pseudo);
+        }
+    }
+    (status, diagnostics)
 }

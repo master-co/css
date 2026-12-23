@@ -233,6 +233,32 @@ describe('lint command', () => {
     }
   })
 
+  it('lists classes that style nothing without failing on them', () => {
+    const cwd = fs.mkdtempSync(resolve(os.tmpdir(), 'master-css-cli-lint-unrecognized-'))
+    try {
+      fs.writeFileSync(resolve(cwd, 'index.css'), '@import "@master/css";\n@layer components { .panel { padding: 1rem } }')
+      fs.writeFileSync(resolve(cwd, 'index.html'), '<div class="md:flex panel"><p class="js-hook md:flex"></p></div>')
+      const report = JSON.parse(runCLI(['lint', 'index.html'], { cwd }))
+      expect(report.files).toEqual([])
+      expect(report.unrecognizedClasses).toEqual([
+        expect.objectContaining({ className: 'md:flex', suggestions: ['flex@md'], count: 2 }),
+        expect.objectContaining({ className: 'js-hook', suggestions: [], count: 1 })
+      ])
+      expect(report.summary).toMatchObject({ errors: 0, unrecognizedClasses: 2 })
+      const stylish = spawnSync(process.execPath, ['--import', tsxLoaderURL, cliFilepath, 'lint', 'index.html', '--format', 'stylish'], {
+        cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, TSX_TSCONFIG_PATH: tsconfigPath }
+      })
+      expect(stylish.status).toBe(0)
+      expect(stylish.stderr).toContain('md:flex (2 times)  Use "flex@md".')
+      expect(stylish.stderr).toContain('js-hook')
+      // A rule browsers drop is an error with its spelling.
+      const dropped = runFailedCLI(['lint', '--stdin', '--stdin-filepath', 'a.html', '--format', 'stylish'], { cwd, input: '<p class="flex:col"></p>' })
+      expect(String(dropped.stderr)).toContain('Use "flex-col".')
+    } finally {
+      fs.rmSync(cwd, { recursive: true, force: true })
+    }
+  })
+
   it('subtracts stylesheet source exclusions and blocklists from default discovery', () => {
     const cwd = fs.mkdtempSync(resolve(os.tmpdir(), 'master-css-cli-generate-policy-'))
     try {

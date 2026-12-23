@@ -610,3 +610,72 @@ fn points_pre_v2_property_value_classes_to_their_2_0_spelling() {
     // 2.0 classes with selectors are not legacy.
     assert!(analyze("flex:hover block:hover (flex:1) items-center", &[]).is_empty());
 }
+
+#[test]
+fn class_lists_report_dropped_rules_with_verified_suggestions() {
+    let mut lint = LintSession::create(DEFAULT_MANIFEST).unwrap();
+    let mut analyze = |class_list: &str, disallow_unknown_class| {
+        lint.analyze_class_list(
+            class_list,
+            &class_list.split(' ').map(str::to_owned).collect::<Vec<_>>(),
+            None,
+            &HashSet::new(),
+            LintClassListPolicy {
+                disallow_unknown_class,
+                ..LintClassListPolicy::default()
+            },
+        )
+        .unwrap()
+        .diagnostics
+        .into_iter()
+        .filter(|diagnostic| diagnostic.rule_id == "no-invalid-classes")
+        .map(|diagnostic| {
+            (
+                diagnostic.code,
+                diagnostic.data["className"].as_str().unwrap().to_owned(),
+                diagnostic.data.get("suggestions").cloned(),
+            )
+        })
+        .collect::<Vec<_>>()
+    };
+    let suggested = |code: &str, class_name: &str, suggestions: serde_json::Value| {
+        (code.to_owned(), class_name.to_owned(), Some(suggestions))
+    };
+    // Rules a browser drops and syntax errors are reported by default.
+    assert_eq!(
+        analyze(
+            "flex:col (widht:50%) w(50%) hover:p-4 card flex:hover",
+            false
+        ),
+        [
+            suggested(
+                "CSS_DIRECTIVE_ERROR",
+                "w(50%)",
+                serde_json::json!(["(width:50%)"])
+            ),
+            suggested(
+                "unknown-pseudo",
+                "flex:col",
+                serde_json::json!(["flex-col"])
+            ),
+            suggested(
+                "unknown-property",
+                "(widht:50%)",
+                serde_json::json!(["(width:50%)"])
+            ),
+        ]
+    );
+    // Names that can belong to author CSS are reported on request.
+    assert_eq!(
+        analyze("hover:p-4 bg-foo card", true),
+        [
+            suggested(
+                "unknown-class",
+                "hover:p-4",
+                serde_json::json!(["p-md:hover", "p(16):hover"])
+            ),
+            ("unknown-class".into(), "card".into(), None),
+            ("UNKNOWN_TOKEN".into(), "bg-foo".into(), None),
+        ]
+    );
+}

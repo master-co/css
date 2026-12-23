@@ -725,6 +725,7 @@ name = "mastercss-lint"
 version = "0.0.0"
 dependencies = [
  "mastercss-engine",
+ "mastercss-language",
  "mastercss-lexer",
  "mastercss-schema",
  "regex",

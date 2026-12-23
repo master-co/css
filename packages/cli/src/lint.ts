@@ -1,12 +1,15 @@
 import {
   fixMasterCSSContent,
+  formatClassSuggestions,
   lintMasterCSSContent,
   resolveMasterCSSLintRules,
+  separateUnrecognizedClasses,
   summarizeMasterCSSLintFiles,
   type MasterCSSLintFileResult,
   type MasterCSSLintRuleId,
   type MasterCSSLintSourceDiagnostic,
-  type MasterCSSLintSummary
+  type MasterCSSLintSummary,
+  type MasterCSSUnrecognizedClass
 } from '@master/css-tooling/lint'
 import type { MasterCSSToolingSession } from '@master/css-tooling'
 import { createToolingSessionSync } from '@master/css-tooling/node'
@@ -44,8 +47,10 @@ interface CLILintReport {
     diagnostics: MasterCSSLintSourceDiagnostic[]
   }
   files: MasterCSSLintFileResult[]
+  /** Classes without generated CSS that no loaded project stylesheet defines. They never change the exit code. */
+  unrecognizedClasses: MasterCSSUnrecognizedClass[]
   coverage: { status: 'complete' | 'no-inputs' | 'not-run', checkedFiles: string[], description: string }
-  summary: Omit<MasterCSSLintSummary, 'files'> & { checkedFiles: number, filesWithDiagnostics: number }
+  summary: Omit<MasterCSSLintSummary, 'files'> & { checkedFiles: number, filesWithDiagnostics: number, unrecognizedClasses: number }
 }
 
 interface SourceInput {
@@ -109,23 +114,24 @@ function createManifestFileResult(cwd: string, diagnostics: MasterCSSLintSourceD
   }
 }
 
-function createReport(cwd: string, manifest: CLILintReport['manifest'], files: MasterCSSLintFileResult[], checkedFiles: string[]): CLILintReport {
+function createReport(cwd: string, manifest: CLILintReport['manifest'], files: MasterCSSLintFileResult[], checkedFiles: string[], unrecognizedClasses: MasterCSSUnrecognizedClass[] = []): CLILintReport {
   const { files: _files, ...summary } = summarizeMasterCSSLintFiles(files)
   return {
     version: REPORT_VERSION,
     cwd,
     manifest,
     files,
+    unrecognizedClasses,
     coverage: {
       status: manifest.status === 'error' ? 'not-run' : checkedFiles.length ? 'complete' : 'no-inputs',
       checkedFiles,
       description: manifest.status === 'error'
         ? 'Source lint did not run because manifest loading failed. Manifest diagnostics are not checked source files.'
         : checkedFiles.length
-          ? 'Source lint ran on every path in checkedFiles with the enabled rules. The files array lists only diagnostic results; an empty files array means those inputs produced no diagnostics. manifest.entries lists stylesheet entries used to load the manifest, not linted source inputs. Browser behavior is not checked.'
+          ? 'Source lint ran on every path in checkedFiles with the enabled rules. The files array lists only diagnostic results; an empty files array means those inputs produced no diagnostics. unrecognizedClasses lists classes that generate no CSS and that no loaded project stylesheet defines. manifest.entries lists stylesheet entries used to load the manifest, not linted source inputs. Browser behavior is not checked.'
           : 'No source inputs matched, so source lint did not run. Zero diagnostics does not verify any source file or browser behavior.'
     },
-    summary: { ...summary, checkedFiles: checkedFiles.length, filesWithDiagnostics: files.filter(file => file.sourceKind !== 'manifest' && file.diagnostics.length).length }
+    summary: { ...summary, checkedFiles: checkedFiles.length, filesWithDiagnostics: files.filter(file => file.sourceKind !== 'manifest' && file.diagnostics.length).length, unrecognizedClasses: unrecognizedClasses.length }
   }
 }
 
@@ -139,7 +145,15 @@ function formatStylish(report: CLILintReport) {
     if (!result.diagnostics.length) continue
     lines.push(result.filePath)
     for (const diagnostic of result.diagnostics) {
-      lines.push(`  ${diagnostic.loc.start.line}:${diagnostic.loc.start.column}  ${diagnostic.severity}  ${diagnostic.message}  ${diagnostic.ruleId ? `@master/css/${diagnostic.ruleId}` : diagnostic.code}`)
+      const hint = formatClassSuggestions(diagnostic.data?.suggestions)
+      lines.push(`  ${diagnostic.loc.start.line}:${diagnostic.loc.start.column}  ${diagnostic.severity}  ${diagnostic.message}${hint && ` ${hint}`}  ${diagnostic.ruleId ? `@master/css/${diagnostic.ruleId}` : diagnostic.code}`)
+    }
+  }
+  if (report.unrecognizedClasses.length) {
+    lines.push('Classes that generate no CSS and that no loaded project stylesheet defines:')
+    for (const { className, reason, suggestions, count, locations: [first] } of report.unrecognizedClasses) {
+      const hint = formatClassSuggestions(suggestions) || reason
+      lines.push(`  ${className}${count > 1 ? ` (${count} times)` : ''}${hint ? `  ${hint}` : ''}  ${first.filePath}:${first.line}:${first.column}`)
     }
   }
   return lines.length ? `${lines.join('\n')}\n` : ''
@@ -184,8 +198,9 @@ function lintInputs(
     content: input.content,
     filePath: input.filePath,
     rules,
+    ruleOptions: { 'no-invalid-classes': { disallowUnknownClass: true } },
     lintSession
-  })).filter((result) => result.diagnostics.length)
+  }))
 }
 
 function applyFileFixes(
@@ -237,23 +252,33 @@ export default async function runLint(specifiedSourcePaths: string[] = [], optio
   const lintSession = createToolingSessionSync({
     manifest: manifestResult.manifest
   })
-  let files: MasterCSSLintFileResult[]
+  let results: MasterCSSLintFileResult[]
   try {
-    files = lintInputs(inputs, rules, lintSession)
+    results = lintInputs(inputs, rules, lintSession)
     if (options.fix && !options.fixDryRun) {
       applyFileFixes(inputs, rules, lintSession)
-      files = lintInputs(inputs, rules, lintSession)
+      results = lintInputs(inputs, rules, lintSession)
     }
   } finally {
     lintSession.dispose()
   }
 
+  const { files, unrecognizedClasses } = separateUnrecognizedClasses(results, {
+    nativeClassNames: manifestResult.nativeClassNames,
+    sources: inputs
+  })
   const manifest: CLILintReport['manifest'] = {
     status: 'loaded',
     entries: [...manifestResult.entries],
     diagnostics: []
   }
-  const report = createReport(cwd, manifest, files, inputs.map(input => input.filePath))
+  const report = createReport(
+    cwd,
+    manifest,
+    files.filter((file) => file.diagnostics.length),
+    inputs.map(input => input.filePath),
+    unrecognizedClasses
+  )
   outputReport(report, format)
 
   if (exitCode !== 'never' && (report.summary.errors || report.summary.warnings > parseMaxWarnings(options.maxWarnings))) {

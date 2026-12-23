@@ -30,8 +30,8 @@ pub use query::{
 pub use selector::{
     DISTRIBUTED_SELECTOR_LIMIT, distribute_nesting_selector, has_pseudo_element, nest_selector,
     nesting_selector_ranges, replace_class_selector, replace_nesting_selector,
-    replace_rule_class_selector, selector_class_names, split_selector_list, valid_mode_name,
-    valid_mode_selector, valid_selector_structure,
+    replace_rule_class_selector, selector_class_names, split_selector_list, unknown_pseudos,
+    valid_mode_name, valid_mode_selector, valid_selector_structure,
 };
 pub use spaces::single_underscore as is_space_underscore;
 

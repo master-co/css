@@ -264,6 +264,46 @@ fn starts_with_type_selector(selector: &str) -> bool {
         })
 }
 
+/// Pseudo-classes and pseudo-elements of a selector, with their colons, that no
+/// standard defines, in order. Browsers drop a rule whose selector holds one.
+/// Vendor-prefixed names are never reported.
+pub fn unknown_pseudos(selector: &str) -> Vec<String> {
+    use crate::CssSyntaxKind;
+    let tokens = crate::tokenize_css_syntax(selector);
+    let mut unknown = Vec::new();
+    let mut index = 0;
+    while let Some(token) = tokens.get(index) {
+        if let (CssSyntaxKind::Delim('['), Some(close)) = (&token.kind, token.close) {
+            index = close + 1;
+            continue;
+        }
+        index += 1;
+        if token.kind != CssSyntaxKind::Delim(':') {
+            continue;
+        }
+        let element = tokens
+            .get(index)
+            .is_some_and(|next| next.kind == CssSyntaxKind::Delim(':'));
+        index += usize::from(element);
+        let Some(CssSyntaxKind::Ident(name) | CssSyntaxKind::Function(name)) =
+            tokens.get(index).map(|next| &next.kind)
+        else {
+            continue;
+        };
+        let name = name.to_ascii_lowercase();
+        let (colons, listed) = if element {
+            ("::", mastercss_schema::is_listed_pseudo_element(&name))
+        } else {
+            (":", mastercss_schema::is_listed_pseudo_class(&name))
+        };
+        let pseudo = crate::concat_text!(colons, &name);
+        if !listed && !name.starts_with('-') && !unknown.contains(&pseudo) {
+            unknown.push(pseudo);
+        }
+    }
+    unknown
+}
+
 /// Whether a selector names a pseudo-element: `::name`, or one of the four
 /// that CSS 2 spells with one colon.
 pub fn has_pseudo_element(selector: &str) -> bool {
@@ -473,6 +513,24 @@ mod tests {
         }
         for name in ["", "-", "1dark", "-1dark", "dark mode", "dark!"] {
             assert!(!valid_mode_name(name), "{name}");
+        }
+    }
+
+    #[test]
+    fn unknown_pseudos_skip_escapes_attributes_and_vendor_names() {
+        assert_eq!(unknown_pseudos(r".flex\:col:col"), [":col"]);
+        assert_eq!(
+            unknown_pseudos(".a:Foo:is(:hover, :bar)::baz:foo"),
+            [":foo", ":bar", "::baz"]
+        );
+        for selector in [
+            r".flex\:hover:hover",
+            ".a[title=':col']:nth-child(2 of .b)::before",
+            ".a:-moz-focusring::-webkit-scrollbar",
+            ".a:is(.group:hover *):has(:checked):before",
+            "::view-transition-old(root)",
+        ] {
+            assert!(unknown_pseudos(selector).is_empty(), "{selector}");
         }
     }
 

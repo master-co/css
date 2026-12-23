@@ -295,102 +295,17 @@ impl LintSession {
                 "Keep the complete block in native CSS to preserve overlapping properties, duplicates and fallback order.",
             ));
         }
-        let manifest: serde_json::Value =
-            serde_json::from_str(&manifest_json).expect("validated manifest");
-        let utilities: Vec<UtilityDefinition> = serde_json::from_value(
-            manifest
-                .get("utilities")
-                .cloned()
-                .unwrap_or_else(|| serde_json::json!([])),
-        )
-        .expect("validated utilities");
+        let utilities = &self.correction_index()?.utilities;
         let mut result = ClassSuggestions {
             version: 1, status: "suggested", classes: vec![], css: String::new(), remaining_css: String::new(), declarations: vec![],
             notes: vec!["Declaration output is checked against the active manifest. Moving styles into utilities can change cascade winners; review the surrounding styles and browser states. CSS value validity and browser support are separate checks.".into()],
             verification: SuggestionVerification { declarations: true, cascade: false, browser: false },
         };
         for declaration in declarations {
-            let important = if declaration.important { "!" } else { "" };
-            let native = format!(
-                "({}:{}){important}",
-                declaration.property,
-                encoded(&declaration.value)
-            );
-            let source_rules = self.engine.inspect(&native)?.rules;
-            if source_rules.len() != 1 {
-                return Ok(ClassSuggestions::preserved(
-                    source,
-                    "A declaration cannot be represented by a single native class. Keep the complete block in CSS.",
-                ));
-            }
-            let expected = rule_declarations(&source_rules[0].text);
-            let original = vec![(
-                declaration.property.clone(),
-                format!(
-                    "{}{}",
-                    declaration.value,
-                    if declaration.important {
-                        "!important"
-                    } else {
-                        ""
-                    }
-                ),
-            )];
-            if !same_declarations(&expected, &original) {
-                return Ok(ClassSuggestions::preserved(
-                    source,
-                    "Master generation changes the authored declaration, for example through inline theme substitution. Keep the complete original CSS block.",
-                ));
-            }
-            let mut candidates: Vec<(u8, String)> = vec![];
-            for utility in &utilities {
-                let recipe = &utility.recipe;
-                if !matches!(recipe.body.as_slice(), [MixinNode::Declaration { property, .. }] if property == &declaration.property)
-                {
-                    continue;
-                }
-                match utility.kind {
-                    UtilityKind::Static => {
-                        candidates.push((1, format!("{}{important}", recipe.name)))
-                    }
-                    UtilityKind::Function if matches!(recipe.parameters.as_slice(), [p] if matches!(p.syntax, Some(MixinParameterSyntax::Number | MixinParameterSyntax::Integer))) => {
-                        if let Some(argument) = numeric_argument(&declaration.value) {
-                            candidates.push((2, format!("{}({argument}){important}", recipe.name)));
-                        }
-                    }
-                    UtilityKind::Token => {
-                        if let Some(parameter) = recipe.parameters.first()
-                            && let Some(variable) = declaration
-                                .value
-                                .strip_prefix("var(")
-                                .and_then(|v| v.strip_suffix(')'))
-                            && let Some(key) = variable
-                                .trim()
-                                .strip_prefix(&format!("{}-", parameter.name))
-                        {
-                            candidates.push((0, format!("{}-{key}{important}", recipe.name)));
-                        }
-                    }
-                    _ => {}
-                }
-            }
-            candidates.sort_by(|a, b| {
-                a.0.cmp(&b.0)
-                    .then(a.1.len().cmp(&b.1.len()))
-                    .then(a.1.cmp(&b.1))
-            });
-            let mut selected = native;
-            for (_, candidate) in candidates {
-                let rules = self.engine.inspect(&candidate)?.rules;
-                if rules.len() == 1
-                    && rules[0].layer == source_rules[0].layer
-                    && same_declarations(&rule_declarations(&rules[0].text), &expected)
-                    && rules[0].variable_names == source_rules[0].variable_names
-                {
-                    selected = candidate;
-                    break;
-                }
-            }
+            let selected = match self.declaration_class(utilities, &declaration)? {
+                Ok(selected) => selected,
+                Err(reason) => return Ok(ClassSuggestions::preserved(source, reason)),
+            };
             result.classes.push(selected.clone());
             result.declarations.push(SuggestedDeclaration {
                 property: declaration.property,
@@ -403,6 +318,109 @@ impl LintSession {
         engine.ensure_class_rules(&result.classes)?;
         result.css = engine.css_text();
         Ok(result)
+    }
+
+    /// The shortest class that emits exactly `declaration`, or why it stays in CSS.
+    fn declaration_class(
+        &self,
+        utilities: &[UtilityDefinition],
+        declaration: &Declaration,
+    ) -> Result<Result<String, &'static str>, EngineError> {
+        let important = if declaration.important { "!" } else { "" };
+        let native = format!(
+            "({}:{}){important}",
+            declaration.property,
+            encoded(&declaration.value)
+        );
+        let source_rules = self.engine.inspect(&native)?.rules;
+        if source_rules.len() != 1 {
+            return Ok(Err(
+                "A declaration cannot be represented by a single native class. Keep the complete block in CSS.",
+            ));
+        }
+        let expected = rule_declarations(&source_rules[0].text);
+        let original = vec![(
+            declaration.property.clone(),
+            format!(
+                "{}{}",
+                declaration.value,
+                if declaration.important {
+                    "!important"
+                } else {
+                    ""
+                }
+            ),
+        )];
+        if !same_declarations(&expected, &original) {
+            return Ok(Err(
+                "Master generation changes the authored declaration, for example through inline theme substitution. Keep the complete original CSS block.",
+            ));
+        }
+        let mut candidates: Vec<(u8, String)> = vec![];
+        for utility in utilities {
+            let recipe = &utility.recipe;
+            if !matches!(recipe.body.as_slice(), [MixinNode::Declaration { property, .. }] if property == &declaration.property)
+            {
+                continue;
+            }
+            match utility.kind {
+                UtilityKind::Static => candidates.push((1, format!("{}{important}", recipe.name))),
+                UtilityKind::Function if matches!(recipe.parameters.as_slice(), [p] if matches!(p.syntax, Some(MixinParameterSyntax::Number | MixinParameterSyntax::Integer))) => {
+                    if let Some(argument) = numeric_argument(&declaration.value) {
+                        candidates.push((2, format!("{}({argument}){important}", recipe.name)));
+                    }
+                }
+                UtilityKind::Token => {
+                    if let Some(parameter) = recipe.parameters.first()
+                        && let Some(variable) = declaration
+                            .value
+                            .strip_prefix("var(")
+                            .and_then(|v| v.strip_suffix(')'))
+                        && let Some(key) = variable
+                            .trim()
+                            .strip_prefix(&format!("{}-", parameter.name))
+                    {
+                        candidates.push((0, format!("{}-{key}{important}", recipe.name)));
+                    }
+                }
+                _ => {}
+            }
+        }
+        candidates.sort_by(|a, b| {
+            a.0.cmp(&b.0)
+                .then(a.1.len().cmp(&b.1.len()))
+                .then(a.1.cmp(&b.1))
+        });
+        let mut selected = native;
+        for (_, candidate) in candidates {
+            let rules = self.engine.inspect(&candidate)?.rules;
+            if rules.len() == 1
+                && rules[0].layer == source_rules[0].layer
+                && same_declarations(&rule_declarations(&rules[0].text), &expected)
+                && rules[0].variable_names == source_rules[0].variable_names
+            {
+                selected = candidate;
+                break;
+            }
+        }
+        Ok(Ok(selected))
+    }
+
+    /// One class per declaration, or `None` when any stays in CSS. Unlike
+    /// [`Self::suggest_classes`], overlapping properties are the caller's.
+    pub(crate) fn declaration_classes(
+        &self,
+        utilities: &[UtilityDefinition],
+        source: &str,
+    ) -> Result<Option<Vec<String>>, EngineError> {
+        let mut classes = Vec::new();
+        for declaration in parse(source).unwrap_or_default() {
+            match self.declaration_class(utilities, &declaration)? {
+                Ok(class) => classes.push(class),
+                Err(_) => return Ok(None),
+            }
+        }
+        Ok((!classes.is_empty()).then_some(classes))
     }
 }
 

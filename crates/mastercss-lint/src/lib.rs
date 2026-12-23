@@ -1,6 +1,7 @@
 #![forbid(unsafe_code)]
 
 mod class_list;
+mod corrections;
 mod design_system;
 mod suggest;
 pub use design_system::{
@@ -333,6 +334,7 @@ pub struct LintBatchIr {
 pub struct LintSession {
     engine: EngineSession,
     canonical_index: CanonicalRecommendationIndex,
+    correction_index: std::sync::OnceLock<corrections::CorrectionIndex>,
 }
 
 #[derive(Debug, Default)]

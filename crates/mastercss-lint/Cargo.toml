@@ -9,6 +9,7 @@ publish = false
 
 [dependencies]
 mastercss-engine = { path = "../mastercss-engine" }
+mastercss-language = { path = "../mastercss-language" }
 mastercss-lexer = { path = "../mastercss-lexer" }
 mastercss-schema = { path = "../mastercss-schema" }
 regex.workspace = true

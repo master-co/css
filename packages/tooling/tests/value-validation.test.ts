@@ -65,3 +65,11 @@ it('checks custom-property structure separately from its unknown value grammar',
   expect(cssSyntaxStatus('.a{--data:{"x":[1,2]}')).toBe('invalid')
   expect(cssSyntaxStatus('.a{--value:"unterminated}')).toBe('invalid')
 })
+
+it('keeps the syntax status of a selector the binding does not know', () => {
+  const inspect = (cssSyntaxStatus: 'valid' | 'unknown') => withCSSValueValidation({
+    className: 'flex:col', cssSyntaxStatus, rules: [{ text: '.flex\\:col:col{display:flex}' }], diagnostics: []
+  } as any).cssSyntaxStatus
+  expect(inspect('unknown')).toBe('unknown')
+  expect(inspect('valid')).toBe('valid')
+})

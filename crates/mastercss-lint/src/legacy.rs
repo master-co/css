@@ -4,11 +4,12 @@
 //! `suggest_classes` maps the same declaration to, verified by the engine.
 
 use super::{EngineError, HashSet, LintSession};
+use mastercss_schema::UtilityDefinition;
 
 /// Pre-2.0 declaration key aliases, taken from the last release candidate's
 /// built-in key aliases. Entries whose target is not a native property, such as
 /// `max` (`max-size`), have no 2.0 declaration to map to.
-const KEY_ALIASES: &[(&str, &str)] = &[
+pub(super) const KEY_ALIASES: &[(&str, &str)] = &[
     ("b", "border"),
     ("bb", "border-bottom"),
     ("bg", "background"),
@@ -116,14 +117,14 @@ pub(crate) struct LegacyClass {
     pub replacement: Option<String>,
 }
 
-struct LegacyParts<'a> {
-    property: &'a str,
-    value: &'a str,
-    suffix: &'a str,
+pub(super) struct LegacyParts<'a> {
+    pub property: &'a str,
+    pub value: &'a str,
+    pub suffix: &'a str,
     important: bool,
 }
 
-fn legacy_parts(class_name: &str) -> Option<LegacyParts<'_>> {
+pub(super) fn legacy_parts(class_name: &str) -> Option<LegacyParts<'_>> {
     let (source, important) = class_name
         .strip_suffix('!')
         .map_or((class_name, false), |source| (source, true));
@@ -145,7 +146,7 @@ fn legacy_parts(class_name: &str) -> Option<LegacyParts<'_>> {
 }
 
 /// The first `:` or `@` outside parentheses, brackets and quotes.
-fn top_level_suffix_start(value: &str) -> usize {
+pub(super) fn top_level_suffix_start(value: &str) -> usize {
     let mut depth = 0_usize;
     let mut quote = None;
     for (index, character) in value.char_indices() {
@@ -162,7 +163,7 @@ fn top_level_suffix_start(value: &str) -> usize {
     value.len()
 }
 
-fn sizing_property(property: &str) -> bool {
+pub(super) fn sizing_property(property: &str) -> bool {
     matches!(
         property,
         "width"
@@ -201,8 +202,9 @@ impl LintSession {
             if self.generates(class_name, invalid_generated_classes)? {
                 continue;
             }
+            let utilities = &self.correction_index()?.utilities;
             let replacement = self
-                .legacy_base(&parts)?
+                .legacy_base(utilities, &parts)?
                 .map(|base| {
                     format!(
                         "{base}{}{}",
@@ -225,7 +227,7 @@ impl LintSession {
         Ok(legacy)
     }
 
-    fn generates(
+    pub(super) fn generates(
         &self,
         class_name: &str,
         invalid_generated_classes: &HashSet<String>,
@@ -241,7 +243,11 @@ impl LintSession {
     }
 
     /// The 2.0 class for the declaration, without suffixes.
-    fn legacy_base(&self, parts: &LegacyParts<'_>) -> Result<Option<String>, EngineError> {
+    pub(super) fn legacy_base(
+        &self,
+        utilities: &[UtilityDefinition],
+        parts: &LegacyParts<'_>,
+    ) -> Result<Option<String>, EngineError> {
         let value = parts.value.replace('|', " ");
         let value = if sizing_property(parts.property) {
             SIZE_KEYWORDS
@@ -251,7 +257,7 @@ impl LintSession {
         } else {
             value
         };
-        let suggested = self.suggest_single(&format!("{}: {value}", parts.property))?;
+        let suggested = self.suggest_single(utilities, &format!("{}: {value}", parts.property))?;
         if suggested
             .as_ref()
             .is_some_and(|class| !class.starts_with('('))
@@ -263,9 +269,11 @@ impl LintSession {
             .chars()
             .all(|character| character.is_ascii_alphanumeric() || character == '-')
         {
-            for namespace in self.token_namespaces(parts.property)? {
-                let token =
-                    self.suggest_single(&format!("{}: var({namespace}-{value})", parts.property))?;
+            for namespace in token_namespaces(utilities, parts.property) {
+                let token = self.suggest_single(
+                    utilities,
+                    &format!("{}: var({namespace}-{value})", parts.property),
+                )?;
                 if token.as_ref().is_some_and(|class| !class.starts_with('(')) {
                     return Ok(token);
                 }
@@ -274,40 +282,34 @@ impl LintSession {
         Ok(suggested)
     }
 
-    fn suggest_single(&self, declaration: &str) -> Result<Option<String>, EngineError> {
-        let suggestion = self.suggest_classes(declaration)?;
-        Ok(match suggestion.classes.as_slice() {
-            [class] if suggestion.status == "suggested" => Some(class.clone()),
-            _ => None,
-        })
+    fn suggest_single(
+        &self,
+        utilities: &[UtilityDefinition],
+        declaration: &str,
+    ) -> Result<Option<String>, EngineError> {
+        Ok(self
+            .declaration_classes(utilities, declaration)?
+            .filter(|classes| classes.len() == 1)
+            .and_then(|mut classes| classes.pop()))
     }
+}
 
-    /// Variable namespaces of token utilities that emit only `property`.
-    fn token_namespaces(&self, property: &str) -> Result<Vec<String>, EngineError> {
-        let manifest: serde_json::Value =
-            serde_json::from_str(&self.engine.manifest_json()?).unwrap_or(serde_json::Value::Null);
-        let utilities: Vec<mastercss_schema::UtilityDefinition> = serde_json::from_value(
-            manifest
-                .get("utilities")
-                .cloned()
-                .unwrap_or_else(|| serde_json::json!([])),
-        )
-        .unwrap_or_default();
-        let mut namespaces = Vec::new();
-        for utility in utilities {
-            if utility.kind != mastercss_schema::UtilityKind::Token {
-                continue;
-            }
-            if !matches!(utility.recipe.body.as_slice(), [mastercss_schema::MixinNode::Declaration { property: emitted, .. }] if emitted == property)
-            {
-                continue;
-            }
-            if let Some(parameter) = utility.recipe.parameters.first()
-                && !namespaces.contains(&parameter.name)
-            {
-                namespaces.push(parameter.name.clone());
-            }
+/// Variable namespaces of token utilities that emit only `property`.
+fn token_namespaces<'a>(utilities: &'a [UtilityDefinition], property: &str) -> Vec<&'a str> {
+    let mut namespaces = Vec::new();
+    for utility in utilities {
+        if utility.kind != mastercss_schema::UtilityKind::Token {
+            continue;
         }
-        Ok(namespaces)
+        if !matches!(utility.recipe.body.as_slice(), [mastercss_schema::MixinNode::Declaration { property: emitted, .. }] if emitted == property)
+        {
+            continue;
+        }
+        if let Some(parameter) = utility.recipe.parameters.first()
+            && !namespaces.contains(&parameter.name.as_str())
+        {
+            namespaces.push(parameter.name.as_str());
+        }
     }
+    namespaces
 }

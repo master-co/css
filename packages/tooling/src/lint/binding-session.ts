@@ -23,6 +23,7 @@ import type {
   MasterCSSLintCanonicalClassSuggestion,
   MasterCSSLintClassListAnalysis,
   MasterCSSLintClassListOptions,
+  MasterCSSLintDiagnosticInput,
   MasterCSSLintDocumentAnalysis,
   MasterCSSLintRawValueCandidate,
   MasterCSSLintToken
@@ -102,6 +103,28 @@ export function bindLintSession(
       ...resolvedValidation
     }
   }
+  /** Rust verifies that a suggested class generates; the values it emits are a host check. */
+  const withValidSuggestions = (result: MasterCSSLintClassListAnalysis): MasterCSSLintClassListAnalysis => {
+    const suggestionsOf = ({ data }: MasterCSSLintDiagnosticInput) => Array.isArray(data?.suggestions) ? data.suggestions : []
+    const classNames = [...new Set(result.diagnostics.flatMap(suggestionsOf).flatMap((suggestion) => suggestion.split(' ')))]
+    if (!classNames.length) return result
+    const rejected = new Set(resolveInputs(classNames).invalidGeneratedClasses)
+    for (const { className, rules } of (validator.generateClassRules(classNames) as MasterCSSValidatorBatch).classes) {
+      // Authors may write values the grammar cannot confirm; a suggestion may not, apart from references resolved later.
+      const uncertain = rules.some(({ text }) => validateRuleDeclarations(text).some(({ status, value }) => status === 'unknown' && !/\b(?:var|env|attr)\(/.test(value)))
+      if (uncertain) rejected.add(className)
+    }
+    if (!rejected.size) return result
+    return {
+      ...result,
+      diagnostics: result.diagnostics.map((diagnostic) => {
+        if (!diagnostic.data?.suggestions) return diagnostic
+        const { suggestions: _suggestions, ...data } = diagnostic.data
+        const valid = suggestionsOf(diagnostic).filter((suggestion) => !suggestion.split(' ').some((className) => rejected.has(className)))
+        return { ...diagnostic, data: { ...data, ...(valid.length ? { suggestions: valid } : {}) } }
+      })
+    }
+  }
   return {
     inspectDesignSystem: (request) => lint.inspectDesignSystem(request),
     suggestClasses: (declarations) => lint.suggestClasses(declarations),
@@ -171,13 +194,13 @@ export function bindLintSession(
         ...(elementClassNames ? { elementClassNames, conditional: Boolean(options?.conditional) } : {}),
         ...(options?.legacyClasses ? { legacyClasses: true } : {})
       }) as MasterCSSLintClassListAnalysis
-      const result = analyze(invalidGeneratedClasses)
+      const result = withValidSuggestions(analyze(invalidGeneratedClasses))
       if (!options?.legacyClasses) return result
       // CSS value validity is a host check: re-run once without replacements it rejects.
       const replacements = [...new Set(result.diagnostics.flatMap(({ ruleId, data }) =>
         ruleId === 'no-legacy-classes' && typeof data?.replacement === 'string' ? [data.replacement] : []))]
       const rejected = replacements.length ? resolveInputs(replacements).invalidGeneratedClasses : []
-      return rejected.length ? analyze([...invalidGeneratedClasses, ...rejected]) : result
+      return rejected.length ? withValidSuggestions(analyze([...invalidGeneratedClasses, ...rejected])) : result
     },
     dispose() {
       lint.dispose()

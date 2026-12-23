@@ -1,6 +1,6 @@
 import type { RuleContext, RuleFixer } from '@typescript-eslint/utils/ts-eslint'
 import type { TSESTree } from '@typescript-eslint/utils'
-import type { MasterCSSLintDiagnostic, MasterCSSLintFix } from '@master/css-tooling/lint'
+import { formatClassSuggestions, type MasterCSSLintDiagnostic, type MasterCSSLintFix } from '@master/css-tooling/lint'
 import type { ResolvedClassNode } from './resolve-class-node'
 
 type FixRange = [number, number]
@@ -59,7 +59,9 @@ export default function reportLintDiagnostics(
   options: ReportLintDiagnosticsOptions = {}
 ) {
   const { sourceCode } = context
-  for (const diagnostic of diagnostics) {
+  for (const reported of diagnostics) {
+    const hint = formatClassSuggestions(reported.data?.suggestions)
+    const diagnostic = hint ? { ...reported, message: `${reported.message} ${hint}` } : reported
     const range = resolved.sourceRange?.(diagnostic.range.start, diagnostic.range.end) ?? [diagnostic.range.start, diagnostic.range.end]
     const start = resolved.start + range[0]
     const end = resolved.start + range[1]

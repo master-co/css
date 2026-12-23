@@ -3,6 +3,8 @@
 #[path = "native-properties.rs"]
 mod native_properties;
 use native_properties::{NATIVE_CSS_PROPERTY_ENDS, NATIVE_CSS_PROPERTY_NAMES};
+#[path = "native-pseudos.rs"]
+mod native_pseudos;
 
 fn native_css_property(index: usize) -> &'static str {
     let start = index
@@ -28,6 +30,16 @@ pub fn is_listed_native_css_property(property: &str) -> bool {
         }
     }
     false
+}
+
+/// Whether `name`, without its colons, is a standard pseudo-class.
+pub fn is_listed_pseudo_class(name: &str) -> bool {
+    native_pseudos::PSEUDO_CLASSES.binary_search(&name).is_ok()
+}
+
+/// Whether `name`, without its colons, is a standard pseudo-element.
+pub fn is_listed_pseudo_element(name: &str) -> bool {
+    native_pseudos::PSEUDO_ELEMENTS.binary_search(&name).is_ok()
 }
 
 pub fn is_native_css_property(property: &str) -> bool {
