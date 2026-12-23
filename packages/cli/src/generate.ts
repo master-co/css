@@ -2,7 +2,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { createHash } from 'node:crypto'
 import { once } from 'node:events'
 import type {
-  MasterCSSScanner
+  MasterCSSScanner,
+  SourcePolicy
 } from '@master/css-tooling/scanner/node'
 import defaultManifestJSON from '@master/css-preset/default-manifest.json' with { type: 'json' }
 import type { MasterCSSManifest } from '@master/css-schema/manifest'
@@ -22,12 +23,11 @@ const DEFAULT_SOURCE_PATTERNS = ['**/*.{html,htm,js,mjs,jsx,cjs,ts,tsx,mts,cts,s
 type FastGlob = Pick<typeof import('fast-glob'), 'sync' | 'generateTasks'>
 type Chokidar = typeof import('chokidar').default
 type Bytes = (value: number) => string
-type MasterCSSScannerConstructor =
-  typeof import('@master/css-tooling/scanner/node').MasterCSSScanner
+type ScannerModule = typeof import('@master/css-tooling/scanner/node')
 type StylesheetModule = typeof import('@master/css-compiler/stylesheet')
 type ProjectModule = typeof import('@master/css-compiler/project')
 
-let scannerModulePromise: Promise<MasterCSSScannerConstructor> | undefined
+let scannerModulePromise: Promise<ScannerModule> | undefined
 let stylesheetModulePromise: Promise<StylesheetModule> | undefined
 let projectModulePromise: Promise<ProjectModule> | undefined
 let fastGlobModulePromise: Promise<FastGlob> | undefined
@@ -75,24 +75,21 @@ function normalizeSourcePatterns(specifiedSourcePaths?: string[]) {
   return specifiedSourcePaths?.length ? specifiedSourcePaths : DEFAULT_SOURCE_PATTERNS
 }
 
-function normalizeGlobPatterns(patterns: readonly string[]) {
-  return patterns.map((pattern) => pattern.replace(/\\/g, '/'))
-}
-
 function filesystemSourceIdentity(cwd: string, source: string) {
   return path.relative(cwd, path.resolve(cwd, source)).split(path.sep).join('/')
 }
 
 function resolveSourcePaths(
   scanner: MasterCSSScanner,
+  policy: SourcePolicy,
   fg: FastGlob,
   sourcePatterns: string[],
   ignore: readonly string[] = [],
   explicit = false
 ) {
-  const sources = fg.sync(normalizeGlobPatterns(sourcePatterns), {
+  const sources = fg.sync(policy.globPatterns(sourcePatterns), {
     cwd: scanner.cwd,
-    ignore: normalizeGlobPatterns(ignore),
+    ignore: [...ignore],
     // As the source policy and the build integrations do: dot directories such as
     // `.vitepress` hold sources, and links can loop back into the project.
     dot: true,
@@ -125,13 +122,25 @@ async function reportExport(scanner: MasterCSSScanner, css: string, filename = D
   const filepath = path.resolve(scanner.cwd, filename)
   if (scanner.options.verbose) {
     const bytes = await loadBytes()
-    process.stderr.write(`${filename} exported ${bytes(css.length)}\n`)
+    process.stderr.write(`${filename} exported ${bytes(Buffer.byteLength(css))}\n`)
   }
   scanner.emit('export', filename, filepath)
 }
 
 function formatWatchedPath(cwd: string, file: string) {
   return path.isAbsolute(file) ? path.relative(cwd, file) : file
+}
+
+/** Authored stylesheets are inputs: replacing one with generated CSS would lose it. */
+function assertGeneratedOutput(outputPath: string, stylesheets: readonly string[]) {
+  const target = realPath(outputPath)
+  if (target && stylesheets.some(file => realPath(file) === target)) {
+    throw new Error(`Refusing to overwrite the project stylesheet ${outputPath}. Name another file with --output.`)
+  }
+}
+
+function realPath(file: string) {
+  try { return fs.realpathSync.native(file) } catch { return undefined }
 }
 
 function createDependencyWatchPlan(dependencies: Set<string>) {
@@ -172,7 +181,7 @@ export default async function runGenerate(specifiedSourcePaths: string[] = [], o
     loadProjectModule()
   ])
   const [
-    MasterCSSScanner,
+    { MasterCSSScanner, SourcePolicy },
     fg
   ] = await Promise.all([
     loadCSSScanner(),
@@ -186,6 +195,7 @@ export default async function runGenerate(specifiedSourcePaths: string[] = [], o
   }, cwd)
   const { createStylesheetCollection } = await loadStylesheetModule()
   const stylesheets = createStylesheetCollection()
+  const policy = new SourcePolicy(scanner.cwd)
   const sourcePatterns = normalizeSourcePatterns(specifiedSourcePaths)
   const outputPath = path.resolve(scanner.cwd, output || DEFAULT_SCAN_OUTPUT)
   const outputFiles = new Set<string>([outputPath, stylesheetStatePath(outputPath)])
@@ -211,6 +221,7 @@ export default async function runGenerate(specifiedSourcePaths: string[] = [], o
     stylesheetURL: (file, variant) => `./${assetPrefix}-${revision}${hash(path.relative(scanner.cwd, file) + (variant?.slice(file.length) ?? ''))}.css`,
     resourceURL: file => `./${assetPrefix}-${hash(readResource(file))}${encodeURIComponent(path.extname(file))}`,
     relativeResourceURLs: true,
+    resolveNodePackageImports: true,
     // One render-blocking request; only boundaries Rust must retain stay sidecars.
     inlineImports: true
   } : undefined
@@ -230,6 +241,7 @@ export default async function runGenerate(specifiedSourcePaths: string[] = [], o
     try {
       let composition = await compose()
       if (options.export) {
+        assertGeneratedOutput(outputPath, scanner.resetDependencies)
         // Derive a stable revision from rendered content, then let the compiler
         // render imports with those URLs. CSS rewriting remains in Rust.
         revision = `${hash(JSON.stringify({ css: composition.css, stylesheets: composition.stylesheets?.map(({ href, css }) => ({ href, css })) }))}-`
@@ -259,6 +271,7 @@ export default async function runGenerate(specifiedSourcePaths: string[] = [], o
   await scanner.init()
   const scanPaths = () => resolveSourcePaths(
     scanner,
+    policy,
     fg,
     sourcePatterns,
     specifiedSourcePaths.length ? [] : scanner.options.exclude,
@@ -377,7 +390,7 @@ export default async function runGenerate(specifiedSourcePaths: string[] = [], o
     const rebuildDependency = createDependencyRebuild(() => rebuild(), () => pipelineReady)
     // Retain the original ancestor coverage across rotations so deleting and
     // recreating a formerly missing source directory remains observable.
-    const sourcePlan = createSourceWatchPlan(fg, scanner.cwd, sourcePatterns,
+    const sourcePlan = createSourceWatchPlan(fg, policy, sourcePatterns,
       specifiedSourcePaths.length ? [] : scanner.options.exclude)
     const startSourceWatcher = async (reconcile = false) => {
       if (stopped) return
@@ -405,7 +418,12 @@ export default async function runGenerate(specifiedSourcePaths: string[] = [], o
       next.on('unlink', file => {
         if (!sourcePlan.matches(file)) return
         const source = filesystemSourceIdentity(scanner.cwd, file)
-        void enqueue(async () => { scanner.removeSource(source); await writeOutput() })
+        void enqueue(async () => {
+          // A failed build cleared the stylesheets: keep the last export until one succeeds.
+          if (!pipelineReady) return rebuild()
+          scanner.removeSource(source)
+          await writeOutput()
+        })
       })
       next.on('addDir', () => {
         // The initial full scan after readiness already covers startup changes.
@@ -471,7 +489,6 @@ export default async function runGenerate(specifiedSourcePaths: string[] = [], o
 
 function loadCSSScanner() {
   scannerModulePromise ||= import('@master/css-tooling/scanner/node')
-    .then((mod) => mod.MasterCSSScanner)
   return scannerModulePromise
 }
 

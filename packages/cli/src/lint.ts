@@ -20,6 +20,7 @@ import type { MasterCSSManifest } from '@master/css-schema/manifest'
 import fg from 'fast-glob'
 import fs from 'node:fs'
 import path from 'node:path'
+import { parseMaxWarnings } from './options'
 
 const REPORT_VERSION = 5
 const defaultManifest = defaultManifestJSON as unknown as MasterCSSManifest
@@ -57,32 +58,35 @@ interface SourceInput {
   filePath: string
   content: string
   stdin?: boolean
+  /** The file is not UTF-8: writing `content` back would replace its other bytes. */
+  lossy?: boolean
+}
+
+const strictDecoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true })
+
+function readSource(filePath: string): SourceInput {
+  const bytes = fs.readFileSync(filePath)
+  try {
+    return { filePath, content: strictDecoder.decode(bytes) }
+  } catch {
+    return { filePath, content: bytes.toString('utf8'), lossy: true }
+  }
 }
 
 function normalizeSourcePatterns(specifiedSourcePaths?: string[]) {
   return specifiedSourcePaths?.length ? specifiedSourcePaths : DEFAULT_SOURCE_PATTERNS
 }
 
-function normalizeGlobPatterns(patterns: string[]) {
-  return patterns.map((pattern) => pattern.replace(/\\/g, '/'))
-}
-
-function resolveSourcePaths(cwd: string, sourcePatterns: string[], ignore: string[] = []) {
-  return fg.sync(normalizeGlobPatterns(sourcePatterns), {
-    cwd,
-    ignore: normalizeGlobPatterns(ignore),
+function resolveSourcePaths(policy: SourcePolicy, sourcePatterns: string[], ignore: string[] = []) {
+  return fg.sync(policy.globPatterns(sourcePatterns), {
+    cwd: policy.projectDir,
+    ignore,
     onlyFiles: true,
     // As the source policy and the build integrations do: dot directories such as
     // `.vitepress` hold sources, and links can loop back into the project.
     dot: true,
     followSymbolicLinks: false
   }).filter(Boolean)
-}
-
-function parseMaxWarnings(value: string | number | undefined) {
-  if (value === undefined) return Number.POSITIVE_INFINITY
-  const maxWarnings = Number(value)
-  return Number.isFinite(maxWarnings) && maxWarnings >= 0 ? maxWarnings : 0
 }
 
 function createManifestDiagnostic(cwd: string, error: unknown): MasterCSSLintSourceDiagnostic {
@@ -180,13 +184,7 @@ function resolveSourceInputs(cwd: string, specifiedSourcePaths: string[], option
   const sourcePatterns = normalizeSourcePatterns(specifiedSourcePaths)
   const explicit = specifiedSourcePaths.length > 0
   const policy = new SourcePolicy(cwd)
-  return resolveSourcePaths(cwd, sourcePatterns, explicit ? [] : DEFAULT_IGNORE_PATTERNS).filter(source => policy.accepts(source, explicit)).map((source) => {
-    const filePath = path.resolve(cwd, source)
-    return {
-      filePath,
-      content: fs.readFileSync(filePath, 'utf8')
-    }
-  })
+  return resolveSourcePaths(policy, sourcePatterns, explicit ? [] : DEFAULT_IGNORE_PATTERNS).filter(source => policy.accepts(source, explicit)).map(source => readSource(path.resolve(cwd, source)))
 }
 
 function lintInputs(
@@ -217,6 +215,10 @@ function applyFileFixes(
       lintSession
     })
     if (fixed !== input.content) {
+      if (input.lossy) {
+        process.stderr.write(`Cannot fix ${input.filePath}: it is not valid UTF-8.\n`)
+        continue
+      }
       fs.writeFileSync(input.filePath, fixed)
       input.content = fixed
     }

@@ -1,14 +1,22 @@
 import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { Command, Option } from 'commander'
+import { Command, InvalidArgumentError, Option } from 'commander'
 import { DEFAULT_SCAN_OUTPUT } from './constants'
+import { parseMaxWarnings } from './options'
 import type { GenerateOptions } from './generate'
 import type { LintOptions } from './lint'
 import type { InspectOptions } from './inspect'
 import type { SuggestOptions } from './suggest'
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
+
+// Commander reports the error with the option's name and usage.
+const maxWarnings = (value: string) => {
+  try { return parseMaxWarnings(value) } catch (error) { throw new InvalidArgumentError((error as Error).message) }
+}
+const formatOption = () => new Option('--format <format>', 'Diagnostic output format: json or stylish.').choices(['json', 'stylish']).default('json')
+const exitCodeOption = () => new Option('--exit-code <mode>', 'Exit code behavior: diagnostics or never.').choices(['diagnostics', 'never']).default('diagnostics')
 
 const pkg = JSON.parse(readFileSync(resolve(__dirname, '../package.json'), 'utf8'))
 export default async function runProgram(argv: string[] = process.argv) {
@@ -28,9 +36,10 @@ export default async function runProgram(argv: string[] = process.argv) {
     .option('--no-export', 'Print only CSS results.')
     .option('--strict', 'Fail CSS syntax or value validation before publishing any generated assets.')
     .option('--prune-native-css', 'Prune unused native CSS only in project-owned source files.')
-    .action(async (sourcePaths: string[], options: GenerateOptions) => {
+    // Commander derives `pruneNativeCss` from the flag.
+    .action(async (sourcePaths: string[], { pruneNativeCss: pruneNativeCSS, ...options }: GenerateOptions & { pruneNativeCss?: boolean }) => {
       const { default: runGenerate } = await import('./generate')
-      return runGenerate(sourcePaths, options)
+      return runGenerate(sourcePaths, { ...options, pruneNativeCSS })
     })
   program
     .command('lint')
@@ -40,10 +49,10 @@ export default async function runProgram(argv: string[] = process.argv) {
     .option('--stdin-filepath <path>', 'File path used to infer the stdin source language.')
     .option('--fix', 'Apply safe class-list fixes to files.')
     .option('--fix-dry-run', 'Return fix proposals without writing files.')
-    .option('--format <format>', 'Diagnostic output format: json or stylish.', 'json')
+    .addOption(formatOption())
     .option('--rules <rules>', 'Comma-separated lint rules, "recommended", or "all".')
-    .option('--exit-code <mode>', 'Exit code behavior: diagnostics or never.', 'diagnostics')
-    .option('--max-warnings <number>', 'Exit with a non-zero status if warnings exceed this count.')
+    .addOption(exitCodeOption())
+    .option('--max-warnings <number>', 'Exit with a non-zero status if warnings exceed this count.', maxWarnings)
     .action(async (sourcePaths: string[], options: LintOptions) => {
       const { default: runLint } = await import('./lint')
       await runLint(sourcePaths, options)
@@ -58,9 +67,9 @@ export default async function runProgram(argv: string[] = process.argv) {
     .option('--design-system-options <path>', 'JSON file containing version: 1, optional metadata and rawValuePolicy.')
     .option('--snapshot', 'Capture a resolved project snapshot as JSON.')
     .option('--compare <snapshot>', 'Compare a saved JSON snapshot with the current project.')
-    .option('--format <format>', 'Diagnostic output format: json or stylish.', 'json')
-    .option('--exit-code <mode>', 'Exit code behavior: diagnostics or never.', 'diagnostics')
-    .option('--max-warnings <number>', 'Exit with a non-zero status if warnings exceed this count.')
+    .addOption(formatOption())
+    .addOption(exitCodeOption())
+    .option('--max-warnings <number>', 'Exit with a non-zero status if warnings exceed this count.', maxWarnings)
     .action(async (sourcePaths: string[], options: InspectOptions) => {
       const { default: runInspect } = await import('./inspect')
       await runInspect(sourcePaths, options)

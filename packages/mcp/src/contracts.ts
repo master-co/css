@@ -1,6 +1,7 @@
 import { readFile, realpath, stat } from 'node:fs/promises'
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path'
 import fg from 'fast-glob'
+import { isContained } from './paths'
 import type MasterCSSMCPContext from './context'
 import { startChecker, type CheckedFile } from './contract-checker'
 import { closest, searchContracts } from './contract-search'
@@ -73,8 +74,7 @@ const strings = (value: unknown) => (Array.isArray(value) ? value : [value]).fil
 const posix = (path: string) => path.replaceAll('\\', '/')
 
 function inside(directory: string, filePath: string) {
-  const path = relative(directory, filePath)
-  return Boolean(path) && !path.startsWith('..') && !isAbsolute(path)
+  return filePath !== directory && isContained(directory, filePath)
 }
 
 async function readJSON(filePath: string): Promise<{ value: unknown } | { error: string, missing: boolean }> {

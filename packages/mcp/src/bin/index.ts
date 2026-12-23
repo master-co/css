@@ -3,7 +3,9 @@
 import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { startMasterCSSMCPStdioServer } from '../server'
+
+/** The major version of `engines.node`. */
+const MINIMUM_NODE_VERSION = 24
 
 function readPackageVersion() {
     const directory = dirname(fileURLToPath(import.meta.url))
@@ -57,7 +59,14 @@ function parseArgs(argv: string[]) {
 }
 
 try {
-    await startMasterCSSMCPStdioServer(parseArgs(process.argv.slice(2)))
+    const options = parseArgs(process.argv.slice(2))
+    if (Number.parseInt(process.versions.node) < MINIMUM_NODE_VERSION) {
+        throw new Error(`@master/css-mcp requires Node.js ${MINIMUM_NODE_VERSION} or later; this is ${process.version}.`)
+    }
+    // The server uses syntax that older releases cannot parse: load it after the check,
+    // so the reader sees the requirement instead of a SyntaxError.
+    const { startMasterCSSMCPStdioServer } = await import('../server')
+    await startMasterCSSMCPStdioServer(options)
 } catch (error) {
     console.error(error instanceof Error ? error.message : String(error))
     process.exit(1)

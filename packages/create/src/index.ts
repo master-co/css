@@ -9,6 +9,7 @@ import {
   addAngularRuntimeSetup,
   addMasterCSSAstroIntegration,
   addMasterCSSEslintConfig,
+  addMasterCSSImportToPreprocessorStylesheet,
   addMasterCSSImportToStylesheet,
   addMasterCSSNextConfig,
   addMasterCSSNuxtModule,
@@ -34,11 +35,13 @@ import {
   createViteConfig,
   createWebpackConfig
 } from './transforms'
+import { FRAMEWORKS, PACKAGE_MANAGERS } from './choices'
 import { ManualSetupStep } from './config-source'
 
-export type MasterCSSSetupFramework = 'none' | 'vite' | 'react' | 'react-router' | 'tanstack-start' | 'vue' | 'nextjs' | 'svelte' | 'nuxt' | 'astro' | 'webpack' | 'rspack' | 'rsbuild' | 'laravel' | 'lit' | 'angular'
+
+export type MasterCSSSetupFramework = typeof FRAMEWORKS[number]
 export type MasterCSSSetupFrameworkOption = MasterCSSSetupFramework | 'auto'
-export type MasterCSSSetupPackageManager = 'npm' | 'pnpm' | 'yarn' | 'bun'
+export type MasterCSSSetupPackageManager = typeof PACKAGE_MANAGERS[number]
 export type MasterCSSSetupFileAction = 'create' | 'update' | 'skip'
 export interface MasterCSSSetupOptions {
   root?: string
@@ -232,8 +235,10 @@ export function applyMasterCSSSetupPlan(plan: MasterCSSSetupPlan, options: Maste
       stdio: 'inherit',
       shell: process.platform === 'win32'
     })
-    if (result.status) {
-      throw new Error(`${install} install failed with exit code ${result.status}`)
+    // A command that did not start, or was killed, has no exit code.
+    if (result.error) throw new Error(`${install} install could not run: ${result.error.message}`)
+    if (result.status !== 0) {
+      throw new Error(`${install} install failed with ${result.signal ? `signal ${result.signal}` : `exit code ${result.status}`}`)
     }
   }
 }
@@ -284,17 +289,17 @@ function filesForFramework(root: string, framework: MasterCSSSetupFramework, war
       ]
     case 'nextjs':
       return [
-        planTextFile(root, firstExistingPath(root, ['next.config.ts', 'next.config.mjs', 'next.config.js'], 'next.config.js'), (content) => addMasterCSSNextConfig(content, mode), createNextConfig(mode), 'Register the Master CSS Next.js adapter.'),
+        planTextFile(root, firstExistingPath(root, NEXT_CONFIG_FILES, 'next.config.js'), (content) => addMasterCSSNextConfig(content, mode), createNextConfig(mode), 'Register the Master CSS Next.js adapter.'),
         planTextFile(root, nextGlobalStylesheet(root), addMasterCSSImportToStylesheet, createMasterCSSStylesheet(), 'Create or update the Next.js global stylesheet entry.')
       ]
     case 'nuxt':
       return [
-        planTextFile(root, firstExistingPath(root, ['nuxt.config.ts', 'nuxt.config.js'], 'nuxt.config.ts'), (content) => addMasterCSSNuxtModule(content, mode), createNuxtConfig(mode), 'Register the Master CSS Nuxt module.'),
+        planTextFile(root, firstExistingPath(root, NUXT_CONFIG_FILES, 'nuxt.config.ts'), (content) => addMasterCSSNuxtModule(content, mode), createNuxtConfig(mode), 'Register the Master CSS Nuxt module.'),
         planTextFile(root, 'assets/css/master.css', addMasterCSSImportToStylesheet, createMasterCSSStylesheet(), 'Create the Nuxt CSS entry referenced by nuxt.config.')
       ]
     case 'astro':
       return [
-        planTextFile(root, firstExistingPath(root, ['astro.config.mjs', 'astro.config.js', 'astro.config.ts'], 'astro.config.mjs'), (content) => addMasterCSSAstroIntegration(content, mode), createAstroConfig(mode), 'Register the Master CSS Astro integration.'),
+        planTextFile(root, firstExistingPath(root, ASTRO_CONFIG_FILES, 'astro.config.mjs'), (content) => addMasterCSSAstroIntegration(content, mode), createAstroConfig(mode), 'Register the Master CSS Astro integration.'),
         planTextFile(root, 'src/styles/global.css', addMasterCSSImportToStylesheet, createMasterCSSStylesheet(), 'Create the Astro project CSS entry.')
       ]
     case 'laravel': {
@@ -319,19 +324,20 @@ function filesForFramework(root: string, framework: MasterCSSSetupFramework, war
       ]
       const elementPath = findExistingPath(root, ['src/my-element.ts', 'src/my-element.js'])
       if (elementPath) {
-        files.push(planTextFile(root, elementPath, mode === 'runtime' || mode === 'progressive' ? addLitShadowRuntime : addLitShadowStylesheet, '', mode === 'runtime' || mode === 'progressive' ? 'Initialize Master CSS Runtime for the Lit shadow root.' : 'Include generated CSS in the Lit shadow root.'))
+        files.push(planTextFile(root, elementPath, mode === 'runtime' || mode === 'progressive' ? (content) => addLitShadowRuntime(content, elementPath) : addLitShadowStylesheet, '', mode === 'runtime' || mode === 'progressive' ? 'Initialize Master CSS Runtime for the Lit shadow root.' : 'Include generated CSS in the Lit shadow root.'))
       } else {
         warnings.push('No standard src/my-element.ts or src/my-element.js file was found. Add the selected mode’s CSS or runtime to each Lit shadow root using the Lit installation guide.')
       }
       return files
     }
     case 'angular': {
+      const stylesheet = angularGlobalStylesheet(root)
       if (!mode || mode === 'static') return [
         planTextFile(root, 'master.css', addMasterCSSImportToStylesheet, createMasterCSSStylesheet(), 'Create the CLI source entry.'),
-        planTextFile(root, angularGlobalStylesheet(root), addGeneratedStylesheetImport, addGeneratedStylesheetImport(''), 'Import the generated static CSS from Angular’s global stylesheet.')
+        planTextFile(root, stylesheet, (content) => addGeneratedStylesheetImport(content, stylesheet), addGeneratedStylesheetImport(''), 'Import the generated static CSS from Angular’s global stylesheet.')
       ]
       const files = [
-        planTextFile(root, angularGlobalStylesheet(root), addMasterCSSImportToStylesheet, createMasterCSSStylesheet(), 'Create or update the Angular global stylesheet entry.')
+        planTextFile(root, stylesheet, stylesheet.endsWith('.css') ? addMasterCSSImportToStylesheet : addMasterCSSImportToPreprocessorStylesheet, createMasterCSSStylesheet(), 'Create or update the Angular global stylesheet entry.')
       ]
       const mainPath = findExistingPath(root, ['src/main.ts'])
       if (mainPath) {
@@ -343,17 +349,17 @@ function filesForFramework(root: string, framework: MasterCSSSetupFramework, war
     }
     case 'rspack':
       return [
-        planTextFile(root, firstExistingPath(root, ['rspack.config.ts', 'rspack.config.mts', 'rspack.config.mjs', 'rspack.config.js', 'rspack.config.cjs'], 'rspack.config.mjs'), (content) => addMasterCSSRspackPlugin(content, mode), createRspackConfig(mode), 'Register the Master CSS Webpack-compatible plugin in the Rspack config.'),
+        planTextFile(root, firstExistingPath(root, RSPACK_CONFIG_FILES, 'rspack.config.mjs'), (content) => addMasterCSSRspackPlugin(content, mode), createRspackConfig(mode), 'Register the Master CSS Webpack-compatible plugin in the Rspack config.'),
         planTextFile(root, 'src/index.css', addMasterCSSImportToStylesheet, createMasterCSSStylesheet(), 'Create or update the project CSS entry for Rspack.')
       ]
     case 'rsbuild':
       return [
-        planTextFile(root, firstExistingPath(root, ['rsbuild.config.ts', 'rsbuild.config.mts', 'rsbuild.config.mjs', 'rsbuild.config.js'], 'rsbuild.config.ts'), (content) => addMasterCSSRsbuildPlugin(content, mode), createRsbuildConfig(mode), 'Register the Master CSS Webpack-compatible plugin through Rsbuild tools.rspack.'),
+        planTextFile(root, firstExistingPath(root, RSBUILD_CONFIG_FILES, 'rsbuild.config.ts'), (content) => addMasterCSSRsbuildPlugin(content, mode), createRsbuildConfig(mode), 'Register the Master CSS Webpack-compatible plugin through Rsbuild tools.rspack.'),
         planTextFile(root, 'src/index.css', addMasterCSSImportToStylesheet, createMasterCSSStylesheet(), 'Create or update the project CSS entry for Rsbuild.')
       ]
     case 'webpack':
       return [
-        planTextFile(root, firstExistingPath(root, ['webpack.config.ts', 'webpack.config.mts', 'webpack.config.mjs', 'webpack.config.js', 'webpack.config.cjs'], 'webpack.config.mjs'), (content) => addMasterCSSWebpackPlugin(content, mode), createWebpackConfig(mode), 'Register the Master CSS Webpack plugin.'),
+        planTextFile(root, firstExistingPath(root, WEBPACK_CONFIG_FILES, 'webpack.config.mjs'), (content) => addMasterCSSWebpackPlugin(content, mode), createWebpackConfig(mode), 'Register the Master CSS Webpack plugin.'),
         planTextFile(root, 'src/index.css', addMasterCSSImportToStylesheet, createMasterCSSStylesheet(), 'Create or update the project CSS entry for Webpack.')
       ]
     case 'none':
@@ -434,20 +440,20 @@ function applyDependencyChanges(root: string, dependencies: readonly MasterCSSSe
   if (!dependencies.length) return
   const packageJSONPath = join(root, 'package.json')
   if (!existsSync(packageJSONPath)) return
-  const packageJSON = JSON.parse(readFileSync(packageJSONPath, 'utf8')) as PackageJSON
-  packageJSON.dependencies ||= {}
-  packageJSON.devDependencies ||= {}
+  const source = readFileSync(packageJSONPath, 'utf8')
+  const packageJSON = parsePackageJSON(source)
 
+  let changed = false
   for (const dependency of dependencies) {
-    const target = dependency.dev ? packageJSON.devDependencies : packageJSON.dependencies
-    const other = dependency.dev ? packageJSON.dependencies : packageJSON.devDependencies
-    if (other?.[dependency.name]) continue
-    if (!target?.[dependency.name]) {
-      target![dependency.name] = dependency.version
-    }
+    if (packageJSON.dependencies?.[dependency.name] || packageJSON.devDependencies?.[dependency.name]) continue
+    const target = (packageJSON[dependency.dev ? 'devDependencies' : 'dependencies'] ||= {})
+    target[dependency.name] = dependency.version
+    changed = true
   }
 
-  writeFileSync(packageJSONPath, `${JSON.stringify(packageJSON, null, 2)}\n`, 'utf8')
+  // Keep the indentation the project's own package manager keeps.
+  const indent = /^\s*\{\r?\n([ \t]+)"/.exec(source.replace(/^\uFEFF/, ''))?.[1] ?? 2
+  if (changed) writeFileSync(packageJSONPath, `${JSON.stringify(packageJSON, null, indent)}\n`, 'utf8')
 }
 
 function pushDependency(dependencies: MasterCSSSetupDependency[], name: string, dev: boolean, version: string) {
@@ -457,6 +463,15 @@ function pushDependency(dependencies: MasterCSSSetupDependency[], name: string, 
 
 // Vite's own lookup order: a new vite.config.ts would shadow an existing .mjs or .mts config.
 const VITE_CONFIG_FILES = ['vite.config.js', 'vite.config.mjs', 'vite.config.ts', 'vite.config.cjs', 'vite.config.mts', 'vite.config.cts']
+// The same holds for every tool: list each name it loads, in its own order.
+const NEXT_CONFIG_FILES = ['next.config.js', 'next.config.mjs', 'next.config.ts', 'next.config.mts']
+const NUXT_CONFIG_FILES = ['nuxt.config.js', 'nuxt.config.ts', 'nuxt.config.mjs', 'nuxt.config.cjs', 'nuxt.config.mts', 'nuxt.config.cts']
+const ASTRO_CONFIG_FILES = ['astro.config.mjs', 'astro.config.js', 'astro.config.ts', 'astro.config.mts']
+const RSPACK_CONFIG_FILES = ['rspack.config.ts', 'rspack.config.js', 'rspack.config.mts', 'rspack.config.mjs', 'rspack.config.cts', 'rspack.config.cjs']
+const RSBUILD_CONFIG_FILES = ['rsbuild.config.ts', 'rsbuild.config.js', 'rsbuild.config.mts', 'rsbuild.config.mjs', 'rsbuild.config.cts', 'rsbuild.config.cjs']
+const WEBPACK_CONFIG_FILES = ['webpack.config.js', 'webpack.config.mjs', 'webpack.config.cjs', 'webpack.config.ts', 'webpack.config.cts', 'webpack.config.mts']
+const SVELTE_CONFIG_FILES = ['svelte.config.js', 'svelte.config.mjs', 'svelte.config.ts', 'svelte.config.mts']
+const REACT_ROUTER_CONFIG_FILES = ['react-router.config.ts', 'react-router.config.js', 'react-router.config.mjs', 'react-router.config.mts']
 
 /**
  * The Next.js global stylesheet of the project's router, which may live under `src/`.
@@ -509,15 +524,21 @@ function findExistingPath(root: string, paths: string[]): string | undefined {
 }
 
 function readPackageJSON(root: string): PackageJSON | undefined {
+  const file = join(root, 'package.json')
+  return existsSync(file) ? parsePackageJSON(readFileSync(file, 'utf8')) : undefined
+}
+
+function parsePackageJSON(source: string): PackageJSON {
   try {
-    return JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as PackageJSON
-  } catch {
-    return
+    return JSON.parse(source.replace(/^\uFEFF/, '')) as PackageJSON
+  } catch (error) {
+    throw new Error(`package.json is not valid JSON: ${error instanceof Error ? error.message : String(error)}`, { cause: error })
   }
 }
 
 function resolvePackageManager(root: string, packageJSON: PackageJSON | undefined, explicit?: string): MasterCSSSetupPackageManager {
   if (isPackageManager(explicit)) return explicit
+  if (explicit !== undefined) throw new Error(`Unknown package manager "${explicit}". Supported package managers: ${PACKAGE_MANAGERS.join(', ')}.`)
   const declared = packageJSON?.packageManager?.split('@')[0]
   if (isPackageManager(declared)) return declared
   for (const [name, lockfile] of Object.entries(lockfiles) as [MasterCSSSetupPackageManager, string[]][]) {
@@ -527,33 +548,36 @@ function resolvePackageManager(root: string, packageJSON: PackageJSON | undefine
 }
 
 function resolveFramework(root: string, packageJSON: PackageJSON | undefined, framework: MasterCSSSetupFrameworkOption): MasterCSSSetupFramework {
-  if (framework !== 'auto') return framework
+  if (framework !== 'auto') {
+    if (!FRAMEWORKS.includes(framework)) throw new Error(`Unknown framework "${framework}". Supported frameworks: auto, ${FRAMEWORKS.join(', ')}.`)
+    return framework
+  }
   const dependencies = {
     ...packageJSON?.dependencies,
     ...packageJSON?.devDependencies
   }
-  const hasWebpackConfig = existsSync(join(root, 'webpack.config.ts')) || existsSync(join(root, 'webpack.config.mts')) || existsSync(join(root, 'webpack.config.mjs')) || existsSync(join(root, 'webpack.config.js')) || existsSync(join(root, 'webpack.config.cjs'))
-  if (existsSync(join(root, 'next.config.js')) || existsSync(join(root, 'next.config.mjs')) || existsSync(join(root, 'next.config.ts')) || dependencies.next) return 'nextjs'
-  if (existsSync(join(root, 'svelte.config.js')) || existsSync(join(root, 'svelte.config.mjs')) || dependencies['@sveltejs/kit']) return 'svelte'
-  if (existsSync(join(root, 'nuxt.config.ts')) || existsSync(join(root, 'nuxt.config.js')) || dependencies.nuxt) return 'nuxt'
-  if (existsSync(join(root, 'astro.config.mjs')) || existsSync(join(root, 'astro.config.js')) || dependencies.astro) return 'astro'
-  if (existsSync(join(root, 'angular.json')) || dependencies['@angular/core']) return 'angular'
-  if (dependencies['laravel-vite-plugin'] || existsSync(join(root, 'artisan'))) return 'laravel'
-  if (existsSync(join(root, 'rsbuild.config.ts')) || existsSync(join(root, 'rsbuild.config.mts')) || existsSync(join(root, 'rsbuild.config.mjs')) || existsSync(join(root, 'rsbuild.config.js')) || dependencies['@rsbuild/core']) return 'rsbuild'
-  if (existsSync(join(root, 'rspack.config.ts')) || existsSync(join(root, 'rspack.config.mts')) || existsSync(join(root, 'rspack.config.mjs')) || existsSync(join(root, 'rspack.config.js')) || existsSync(join(root, 'rspack.config.cjs')) || dependencies['@rspack/core'] || dependencies['@rspack/cli']) return 'rspack'
-  if (hasWebpackConfig) return 'webpack'
-  if (existsSync(join(root, 'react-router.config.ts')) || existsSync(join(root, 'react-router.config.js')) || existsSync(join(root, 'react-router.config.mjs')) || existsSync(join(root, 'react-router.config.mts')) || dependencies['@react-router/dev']) return 'react-router'
+  const has = (files: string[]) => findExistingPath(root, files) !== undefined
+  if (has(NEXT_CONFIG_FILES) || dependencies.next) return 'nextjs'
+  if (has(SVELTE_CONFIG_FILES) || dependencies['@sveltejs/kit']) return 'svelte'
+  if (has(NUXT_CONFIG_FILES) || dependencies.nuxt) return 'nuxt'
+  if (has(ASTRO_CONFIG_FILES) || dependencies.astro) return 'astro'
+  if (has(['angular.json']) || dependencies['@angular/core']) return 'angular'
+  if (dependencies['laravel-vite-plugin'] || has(['artisan'])) return 'laravel'
+  if (has(RSBUILD_CONFIG_FILES) || dependencies['@rsbuild/core']) return 'rsbuild'
+  if (has(RSPACK_CONFIG_FILES) || dependencies['@rspack/core'] || dependencies['@rspack/cli']) return 'rspack'
+  if (has(WEBPACK_CONFIG_FILES)) return 'webpack'
+  if (has(REACT_ROUTER_CONFIG_FILES) || dependencies['@react-router/dev']) return 'react-router'
   if (dependencies['@tanstack/react-start']) return 'tanstack-start'
-  if (dependencies.vue || dependencies['@vitejs/plugin-vue'] || existsSync(join(root, 'src/App.vue'))) return 'vue'
+  if (dependencies.vue || dependencies['@vitejs/plugin-vue'] || has(['src/App.vue'])) return 'vue'
   if (dependencies.lit) return 'lit'
   if (dependencies.react || dependencies['react-dom']) return 'react'
   if (dependencies.webpack) return 'webpack'
-  if (existsSync(join(root, 'vite.config.ts')) || existsSync(join(root, 'vite.config.js')) || dependencies.vite) return 'vite'
+  if (has(VITE_CONFIG_FILES) || dependencies.vite) return 'vite'
   return 'none'
 }
 
 function isPackageManager(value: unknown): value is MasterCSSSetupPackageManager {
-  return value === 'npm' || value === 'pnpm' || value === 'yarn' || value === 'bun'
+  return PACKAGE_MANAGERS.includes(value as MasterCSSSetupPackageManager)
 }
 
 function resolveRecommendedOption(value: boolean | undefined, minimal: boolean | undefined) {

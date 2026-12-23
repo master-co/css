@@ -1,5 +1,5 @@
 import { SourcePolicy } from '@master/css-tooling/scanner/node'
-import { extname, resolve } from 'node:path'
+import { extname } from 'node:path'
 import fg from 'fast-glob'
 import { renderClassNamesSync } from '@master/css/node'
 import { createMasterCSSInspectionReport, captureMasterCSSProject, type MasterCSSDesignSystemOptions } from '@master/css-compiler/diagnostics'
@@ -41,14 +41,16 @@ export interface InspectClassOptions {
 export async function resolveSourceFiles(context: MasterCSSMCPContext, explicitPatterns?: readonly string[], ignore = DEFAULT_IGNORE_PATTERNS, defaultPatterns: readonly string[] = DEFAULT_SOURCE_PATTERNS) {
   const patterns = [...(explicitPatterns ?? defaultPatterns)]
   context.validateGlobPatterns(patterns)
-  const sources = await fg(patterns, {
+  const policy = new SourcePolicy(context.root, { exclude: ignore })
+  const sources = await fg(policy.globPatterns(patterns), {
     cwd: context.root,
     ignore,
     onlyFiles: true,
+    // Dot directories such as `.vitepress` hold sources, as a project scan reads them.
+    dot: true,
     // Linked directories can loop back into the workspace or walk the whole filesystem.
     followSymbolicLinks: false
   })
-  const policy = new SourcePolicy(context.root, { exclude: ignore })
   return Promise.all(sources.filter(source => policy.accepts(source, explicitPatterns !== undefined)).map((source) => context.resolveExistingFile(source)))
 }
 
@@ -168,17 +170,24 @@ export async function previewGeneratedCSS(
     includeCss: true,
     context: options.context
   })
-  const preview = await context.createPreview([
-    {
-      filePath: resolve(context.root, options.outputPath),
-      afterText: report.css.text ?? ''
-    }
-  ], options.ttlMs)
+  // A failed scan has no stylesheet to offer: an empty one would replace the last good output.
+  if (report.css.text === undefined) {
+    throw Object.assign(new Error('Generated CSS is unavailable because the project scan failed.'), {
+      code: 'GENERATED_CSS_UNAVAILABLE',
+      manifest: report.manifest,
+      diagnostics: report.diagnostics.filter(diagnostic => diagnostic.severity === 'error')
+    })
+  }
+  const outputPath = await context.resolveWritableFile(options.outputPath)
+  if ([...report.manifest.entries, ...report.manifest.dependencies].includes(outputPath)) {
+    throw new Error(`Refusing to overwrite the project stylesheet ${outputPath}; choose another outputPath.`)
+  }
+  const preview = await context.createPreview([{ filePath: outputPath, afterText: report.css.text }], options.ttlMs)
   return {
     manifest: report.manifest,
     diagnostics: report.diagnostics,
     mode: 'generated-css',
-    outputPath: await context.resolveWritableFile(options.outputPath),
+    outputPath,
     preview,
     scan: {
       summary: report.summary,

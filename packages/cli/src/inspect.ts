@@ -14,6 +14,7 @@ import type { MasterCSSManifest } from '@master/css-schema/manifest'
 import fg from 'fast-glob'
 import path from 'node:path'
 import { readFile } from 'node:fs/promises'
+import { parseMaxWarnings } from './options'
 
 const defaultManifest = defaultManifestJSON as unknown as MasterCSSManifest
 
@@ -28,12 +29,6 @@ export interface InspectOptions {
   compare?: string
   designSystem?: boolean
   designSystemOptions?: string
-}
-
-function parseMaxWarnings(value: string | number | undefined) {
-  if (value === undefined) return Number.POSITIVE_INFINITY
-  const maxWarnings = Number(value)
-  return Number.isFinite(maxWarnings) && maxWarnings >= 0 ? maxWarnings : 0
 }
 
 function formatStylish(report: MasterCSSInspectionReport) {

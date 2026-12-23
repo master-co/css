@@ -1,7 +1,7 @@
 // Adapted from the repository MCP bakery gate; CLI cannot depend on the MCP package.
 import { randomUUID } from 'node:crypto'
-import { mkdir, readFile, readdir, rename, unlink, writeFile } from 'node:fs/promises'
-import { platform, userInfo } from 'node:os'
+import { access, constants, mkdir, readFile, readdir, rename, unlink, writeFile } from 'node:fs/promises'
+import { platform, tmpdir, userInfo } from 'node:os'
 import { join } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 
@@ -9,6 +9,7 @@ import { setTimeout as delay } from 'node:timers/promises'
 // cooperative local lock for CLI processes of the same OS user, not a lock on
 // external editors. Use the account's home directory rather than environment
 // overrides so independently configured clients still coordinate.
+const LOCK_NAME = 'cli-publication-lock-v1'
 const NAME = /^(\d+)-[a-f0-9-]+\.json$/
 
 interface Ticket {
@@ -75,13 +76,34 @@ async function tickets(directory: string) {
   return entries
 }
 
+/**
+ * The gate every cooperating process resolves alike. A read-only home, as in
+ * sandboxes and CI, or an account without one falls back to the temporary directory,
+ * where every process of the user meets as well.
+ */
+async function lockDirectory() {
+  let account = String(process.getuid?.() ?? 'user')
+  try {
+    const { homedir, uid } = userInfo()
+    account = String(uid)
+    const directory = join(homedir, '.cache', 'mastercss', LOCK_NAME)
+    await mkdir(directory, { recursive: true, mode: 0o700 })
+    await access(directory, constants.W_OK)
+    return directory
+  } catch {
+    const directory = join(tmpdir(), `mastercss-${account}`, LOCK_NAME)
+    await mkdir(directory, { recursive: true, mode: 0o700 })
+    return directory
+  }
+}
+
 /** Serialize ownership, publication and cleanup across cooperating local CLI processes. */
 export async function withStylesheetPublicationLock<T>(work: () => T | Promise<T>, options: { directory?: string, timeout?: number } = {}) {
-  const directory = options.directory ?? join(userInfo().homedir, '.cache', 'mastercss', 'cli-publication-lock-v1')
+  const directory = options.directory ?? await lockDirectory()
   const deadline = performance.now() + (options.timeout ?? 30_000)
   const id = `${process.pid}-${randomUUID()}.json`
   const file = join(directory, id)
-  await mkdir(directory, { recursive: true, mode: 0o700 })
+  if (options.directory) await mkdir(directory, { recursive: true, mode: 0o700 })
   const publish = async (value: Ticket) => {
     await writeFile(file + '.next', JSON.stringify(value), { mode: 0o600 })
     await withSharingRetry(() => rename(file + '.next', file), Math.min(deadline, performance.now() + 1000))

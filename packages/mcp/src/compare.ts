@@ -82,8 +82,32 @@ function diffValues(before: string[], after: string[]) {
   }
 }
 
+/** The rules of rendered CSS, without the cascade layer that holds them: a neighbour does not change a rule. */
 function splitRules(css: string) {
-  return css.split(/(?<=})/).map((rule) => rule.trim()).filter(Boolean)
+  const rules: string[] = []
+  let start = 0
+  let depth = 0
+  let layer = 0
+  for (const token of css.matchAll(/\\[^]|"(?:\\[^]|[^"\\])*"|'(?:\\[^]|[^'\\])*'|[{};]/g)) {
+    const end = token.index + 1
+    if (token[0] === '{') {
+      if (depth === layer && /^\s*@layer\b/.test(css.slice(start, token.index))) {
+        layer++
+        start = end
+      }
+      depth++
+    } else if (token[0] === '}') {
+      depth--
+      if (depth < layer) layer--
+      else if (depth === layer) rules.push(css.slice(start, end).trim())
+      else continue
+      start = end
+    } else if (token[0] === ';' && depth === layer) {
+      rules.push(css.slice(start, end).trim())
+      start = end
+    }
+  }
+  return rules
 }
 
 function createTextDiff(before: string, after: string) {

@@ -1,7 +1,8 @@
 import { createHash, randomBytes } from 'node:crypto'
 import { existsSync, realpathSync, statSync } from 'node:fs'
 import { lstat, mkdir, readFile, realpath as realpathAsync, stat, writeFile } from 'node:fs/promises'
-import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:path'
+import { dirname, isAbsolute, join, relative, resolve } from 'node:path'
+import { isContained } from './paths'
 import { withPreviewWriteLock } from './preview-write-lock'
 
 export interface MasterCSSMCPContextOptions {
@@ -47,13 +48,8 @@ export interface PreviewResult {
 
 const DEFAULT_PREVIEW_TTL = 5 * 60 * 1000
 
-function sha256(text: string) {
-  return createHash('sha256').update(text).digest('hex')
-}
-
-function isContained(root: string, filePath: string) {
-  const path = relative(root, filePath)
-  return path === '' || Boolean(path && !path.startsWith('..') && !isAbsolute(path))
+function sha256(content: string | Buffer) {
+  return createHash('sha256').update(content).digest('hex')
 }
 
 function pushUniquePath(paths: string[], filePath: string) {
@@ -162,13 +158,18 @@ export default class MasterCSSMCPContext {
       return realPath
     }
     this.assertContained(resolved)
-    // A dangling symbolic link would let the write create its target outside the roots.
-    if ((await lstat(resolved).catch(() => undefined))?.isSymbolicLink()) {
-      throw new Error(`Path is a dangling symbolic link: ${resolved}`)
+    // The write creates missing directories, so containment holds from the nearest existing one.
+    let ancestor = resolved
+    while (!existsSync(ancestor)) {
+      // A dangling symbolic link would let the write create its target outside the roots.
+      if ((await lstat(ancestor).catch(() => undefined))?.isSymbolicLink()) {
+        throw new Error(`Path is a dangling symbolic link: ${ancestor}`)
+      }
+      ancestor = dirname(ancestor)
     }
-    const parent = await realpath(dirname(resolved))
+    const parent = await realpath(ancestor)
     this.assertContained(parent)
-    return join(parent, basename(resolved))
+    return join(parent, relative(ancestor, resolved))
   }
 
   validateGlobPatterns(patterns: readonly string[]) {
@@ -176,18 +177,24 @@ export default class MasterCSSMCPContext {
   }
 
   async createPreview(changes: PreviewChange[], ttl = this.previewTTL): Promise<PreviewResult> {
+    // A token is usually applied or forgotten: expiry has to release the text it holds.
+    const now = Date.now()
+    for (const [token, preview] of this.previews) {
+      if (preview.expiresAt < now && !this.applying.has(token)) this.previews.delete(token)
+    }
     const storedChanges: StoredPreviewChange[] = []
     for (const change of changes) {
       const filePath = await this.resolveWritableFile(change.filePath)
-      const beforeText = change.beforeText ?? await readFileIfExists(filePath)
+      const beforeContent = change.beforeText ?? await readFileIfExists(filePath)
+      const beforeText = String(beforeContent)
       if (beforeText === change.afterText) continue
       const beforeExists = existsSync(filePath)
       storedChanges.push({
         filePath,
-        beforeHash: beforeExists ? sha256(beforeText) : null,
+        beforeHash: beforeExists ? sha256(beforeContent) : null,
         afterHash: sha256(change.afterText),
         beforeExists,
-        beforeBytes: Buffer.byteLength(beforeText, 'utf8'),
+        beforeBytes: Buffer.byteLength(beforeContent),
         afterBytes: Buffer.byteLength(change.afterText, 'utf8'),
         afterText: change.afterText,
         diff: formatDiff(filePath, beforeText, change.afterText)
@@ -259,19 +266,23 @@ export default class MasterCSSMCPContext {
       if (filePath !== change.filePath) {
         throw new Error(`Preview path changed while applying: ${change.filePath}`)
       }
-      const currentText = await readFileIfExists(filePath)
+      const currentContent = await readFileIfExists(filePath)
       const currentExists = existsSync(filePath)
       if (change.beforeHash === null) {
         if (currentExists) {
           throw new Error(`File was created after preview generation: ${filePath}`)
         }
-      } else if (sha256(currentText) !== change.beforeHash) {
+      } else if (sha256(currentContent) !== change.beforeHash) {
         throw new Error(`File changed after preview generation: ${filePath}`)
       }
     }
 
     for (const change of preview.changes) {
-      await mkdir(dirname(change.filePath), { recursive: true })
+      const directory = dirname(change.filePath)
+      await mkdir(directory, { recursive: true })
+      if (await realpath(directory) !== directory) {
+        throw new Error(`Preview path changed while applying: ${change.filePath}`)
+      }
       // New files are created exclusively so a link planted after validation is never followed.
       await writeFile(change.filePath, change.afterText, { flag: change.beforeExists ? 'w' : 'wx' })
     }
@@ -297,9 +308,9 @@ async function realpath(filePath: string) {
 
 async function readFileIfExists(filePath: string) {
   try {
-    return await readFile(filePath, 'utf8')
+    return await readFile(filePath)
   } catch (error) {
-    if (typeof error === 'object' && error && 'code' in error && error.code === 'ENOENT') return ''
+    if (typeof error === 'object' && error && 'code' in error && error.code === 'ENOENT') return Buffer.alloc(0)
     throw error
   }
 }

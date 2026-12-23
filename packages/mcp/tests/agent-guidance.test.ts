@@ -7,7 +7,8 @@ import MasterCSSMCPContext from '../src/context'
 import { renderCSS } from '../src/scan'
 
 // The skill is installed from the repository on its own; its examples have no other check.
-const read = (file: string) => readFileSync(fileURLToPath(new URL(`../../../${file}`, import.meta.url)), 'utf8')
+// A Windows checkout ends the lines of these files with CRLF.
+const read = (file: string) => readFileSync(fileURLToPath(new URL(`../../../${file}`, import.meta.url)), 'utf8').replaceAll('\r\n', '\n')
 const skill = read('skills/master-css/SKILL.md')
 const authoring = read('skills/master-css/references/authoring.md')
 

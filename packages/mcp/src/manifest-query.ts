@@ -85,8 +85,9 @@ export async function queryManifest(context: MasterCSSMCPContext, options: Manif
     .filter(utility => matchesAny(mixinSearchValues(utility), query))
     .map(describe)
 
-  const customMedia = Object.entries(activeManifest.customMedia ?? {}).filter(([name]) => includesQuery(name, query)).map(([name, expression]) => ({ name, expression }))
-  const customContainers = Object.entries(activeManifest.customContainers ?? {}).filter(([name]) => includesQuery(name, query)).map(([name, condition]) => ({ name, condition }))
+  // Neither kind belongs to a token namespace.
+  const customMedia = Object.entries(namespace ? {} : activeManifest.customMedia ?? {}).filter(([name]) => includesQuery(name, query)).map(([name, expression]) => ({ name, expression }))
+  const customContainers = Object.entries(namespace ? {} : activeManifest.customContainers ?? {}).filter(([name]) => includesQuery(name, query)).map(([name, condition]) => ({ name, condition }))
 
   using tooling = createMCPToolingSession(activeManifest)
   const families = tooling.tokenFamilies().families

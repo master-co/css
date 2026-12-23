@@ -215,6 +215,12 @@ export async function traceClass(context: MasterCSSMCPContext, options: TraceCla
     const occurrences = findClassOccurrences(scan, options.className)
     const status = missingResult?.status ?? ((inspection.matchStatus === 'matched') ? 'present' : 'missing')
     const reason = missingResult?.reason ?? ((inspection.matchStatus === 'matched') ? 'generated' : 'not-detected')
+    const diagnostics = scan.diagnostics.filter((diagnostic) => {
+      const data = diagnostic.data as { className?: string } | undefined
+      if (data?.className !== undefined) return data.className === options.className
+      // A source or stylesheet that failed can be why the class was not found.
+      return diagnostic.severity === 'error' || diagnostic.message.includes(options.className)
+    })
     return {
       version: CLASS_TRACE_VERSION,
       root: context.root,
@@ -240,13 +246,7 @@ export async function traceClass(context: MasterCSSMCPContext, options: TraceCla
         emittedGlobals: scan.css.emittedGlobals,
         ...(scan.css.text !== undefined ? { text: scan.css.text } : {})
       },
-      diagnostics: scan.diagnostics.filter((diagnostic) => {
-        if (diagnostic.sourceKind === 'missing-css') {
-          const data = diagnostic.data as { className?: string } | undefined
-          return data?.className === options.className
-        }
-        return diagnostic.message.includes(options.className)
-      }),
+      diagnostics,
       summary: {
         status,
         reason,
@@ -256,7 +256,7 @@ export async function traceClass(context: MasterCSSMCPContext, options: TraceCla
         cssValueStatus: inspection.cssValueStatus,
         browserSupport: inspection.browserSupport,
         rules: inspection.rules.length,
-        diagnostics: scan.diagnostics.length
+        diagnostics: diagnostics.length
       }
     }
   } finally {

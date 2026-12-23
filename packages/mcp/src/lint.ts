@@ -1,4 +1,3 @@
-import { readFile } from 'node:fs/promises'
 import {
   fixMasterCSSContent,
   lintMasterCSSContent,
@@ -9,6 +8,7 @@ import {
 import { createToolingSessionSync } from '@master/css-tooling/node'
 import type MasterCSSMCPContext from './context'
 import { resolveSourceFiles } from './scan'
+import { lossySourceDiagnostic, readSourceFile, type SourceFile } from './source-file'
 import { loadWorkspaceManifest, requireWorkspaceManifest, manifestMetadata, type SemanticContext } from './project'
 import { limitReport, omittedNote } from './report-limits'
 
@@ -43,10 +43,7 @@ async function loadLintState(context: MasterCSSMCPContext, options: LintProjectO
     options.patterns ? [] : DEFAULT_IGNORE_PATTERNS,
     DEFAULT_LINT_SOURCE_PATTERNS
   )
-  const inputs = await Promise.all(files.map(async (filePath) => ({
-    filePath,
-    content: await readFile(filePath, 'utf8')
-  })))
+  const inputs = await Promise.all(files.map(readSourceFile))
   return { rules, manifest, lintSession, inputs }
 }
 
@@ -110,6 +107,7 @@ export async function previewLintFixes(context: MasterCSSMCPContext, options: Pr
   const state = await loadLintState(context, options)
   try {
     const changes = []
+    const diagnostics = []
     const inputs = []
     for (const input of state.inputs) {
       const fixed = fixMasterCSSContent({
@@ -118,8 +116,12 @@ export async function previewLintFixes(context: MasterCSSMCPContext, options: Pr
         rules: state.rules,
         lintSession: state.lintSession,
       })
-      inputs.push({ ...input, content: fixed })
-      if (fixed !== input.content) {
+      const changed = fixed !== input.content
+      // A file that cannot be written back keeps its content, so the report below still covers it.
+      const applied = changed && !input.lossy
+      inputs.push(applied ? { ...input, content: fixed } : input)
+      if (changed && input.lossy) diagnostics.push(lossySourceDiagnostic(input.filePath))
+      if (applied) {
         changes.push({
           filePath: input.filePath,
           beforeText: input.content,
@@ -133,6 +135,7 @@ export async function previewLintFixes(context: MasterCSSMCPContext, options: Pr
     return {
       manifest: manifestMetadata(state.manifest),
       mode: 'lint-fixes',
+      diagnostics,
       preview,
       remaining: { files, unrecognizedClasses, ...(omitted ? { omitted } : {}), summary }
     }

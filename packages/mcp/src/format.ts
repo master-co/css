@@ -1,12 +1,12 @@
-import { readFile } from 'node:fs/promises'
 import { MasterCSSLanguageService } from '@master/css-language-service'
 import { createToolingSessionSync } from '@master/css-tooling/node'
 import type MasterCSSMCPContext from './context'
 import { applyTextEdits, createMCPTextDocument, getLanguageId, type Range, type TextEdit } from './document'
+import { loadWorkspaceManifest, requireWorkspaceManifest, manifestMetadata, type SemanticContext } from './project'
 import { resolveSourceFiles } from './scan'
+import { lossySourceDiagnostic, readSourceFile } from './source-file'
 
 const DIRECTIVE_FORMAT_PREVIEW_VERSION = 1
-import { loadWorkspaceManifest, requireWorkspaceManifest, manifestMetadata, type SemanticContext } from './project'
 const DEFAULT_DIRECTIVE_FORMAT_PATTERNS = ['**/*.{css,scss,less,vue,svelte,astro}']
 
 export interface PreviewDirectiveFormatOptions {
@@ -68,15 +68,15 @@ export async function previewDirectiveFormat(context: MasterCSSMCPContext, optio
 
     const files = await resolveSourceFiles(context, options.patterns, undefined, DEFAULT_DIRECTIVE_FORMAT_PATTERNS)
     const formattedFiles = await Promise.all(files.map(async (filePath) => {
-      const content = await readFile(filePath, 'utf8')
-      return formatContent(service, filePath, content, options.range)
+      const { content, lossy } = await readSourceFile(filePath)
+      return { ...formatContent(service, filePath, content, options.range), content, lossy }
     }))
     const preview = await context.createPreview(
       formattedFiles
-        .filter((file) => file.changed)
+        .filter((file) => file.changed && !file.lossy)
         .map((file) => ({
           filePath: file.filePath,
-          beforeText: undefined,
+          beforeText: file.content,
           afterText: file.formatted
         })),
       options.ttlMs
@@ -90,6 +90,7 @@ export async function previewDirectiveFormat(context: MasterCSSMCPContext, optio
         patterns: options.patterns ?? DEFAULT_DIRECTIVE_FORMAT_PATTERNS,
         files
       },
+      diagnostics: formattedFiles.filter((file) => file.changed && file.lossy).map((file) => lossySourceDiagnostic(file.filePath)),
       preview,
       files: formattedFiles.map((file) => ({
         filePath: file.filePath,

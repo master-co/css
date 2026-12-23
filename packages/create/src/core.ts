@@ -2,8 +2,9 @@ import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { createInterface } from 'node:readline/promises'
 import { fileURLToPath } from 'node:url'
-import { Command, InvalidArgumentError } from 'commander'
+import { Command, InvalidArgumentError, Option } from 'commander'
 import { applyMasterCSSSetupPlan, planMasterCSSSetup } from '.'
+import { FRAMEWORKS, PACKAGE_MANAGERS } from './choices'
 import type { MasterCSSRenderingMode } from '@master/css-schema/integration'
 import { formatRenderingModes, resolveRenderingMode } from './modes'
 import { MASTER_CSS_VERSION } from './constants'
@@ -11,10 +12,9 @@ import { MASTER_CSS_VERSION } from './constants'
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
 const pkg = JSON.parse(readFileSync(resolve(__dirname, '../package.json'), 'utf8'))
-// Keep these local so generated core.d.ts does not emit value imports for root-only types.
-type CommandFramework = 'none' | 'vite' | 'react' | 'react-router' | 'tanstack-start' | 'vue' | 'nextjs' | 'svelte' | 'nuxt' | 'astro' | 'webpack' | 'rspack' | 'rsbuild' | 'laravel' | 'lit' | 'angular'
+type CommandFramework = typeof FRAMEWORKS[number]
 type CommandFrameworkOption = CommandFramework | 'auto'
-type CommandPackageManager = 'npm' | 'pnpm' | 'yarn' | 'bun'
+type CommandPackageManager = typeof PACKAGE_MANAGERS[number]
 
 const newProjectCommands = [
   'npm create vite@latest my-app',
@@ -55,7 +55,7 @@ export default async function runProgram(argv: string[] = process.argv) {
 
   const configure = (command: Command) => command
     .option('-C, --cwd <path>', 'Project root to update.')
-    .option('--framework <framework>', 'Framework: auto, vite, react, react-router, tanstack-start, vue, nextjs, svelte, nuxt, astro, webpack, rspack, rsbuild, laravel, lit, angular, none.', 'auto')
+    .addOption(new Option('--framework <framework>', 'Framework to set up.').choices(['auto', ...FRAMEWORKS]).default('auto'))
     .option('--eslint', 'Add the Master CSS recommended ESLint flat config.')
     .option('--no-eslint', 'Skip the Master CSS recommended ESLint flat config.')
     .option('--mcp', 'Add the Master CSS MCP package and print the stdio registration command.')
@@ -64,7 +64,7 @@ export default async function runProgram(argv: string[] = process.argv) {
     .option('--no-ai', 'Skip Master CSS guidance for coding agents.')
     .option('--minimal', 'Only add core Master CSS framework setup.')
     .option('--mode <mode>', `Rendering mode: ${formatRenderingModes()}. Defaults to static.`, parseRenderingModeOption)
-    .option('--install <package-manager>', 'Run dependency installation with npm, pnpm, yarn, or bun after edits.')
+    .addOption(new Option('--install <package-manager>', 'Run dependency installation with this package manager after edits.').choices(PACKAGE_MANAGERS))
     .option('--no-install', 'Do not run dependency installation.')
     .option('--dry-run', 'Print the setup plan without writing files.')
     .option('--json', 'Print machine-readable JSON.')

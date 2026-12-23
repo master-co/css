@@ -1,16 +1,23 @@
 import { CANONICAL_ESLINT_CONFIG } from './constants'
 import type { MasterCSSRenderingMode } from '@master/css-schema/integration'
-import { ManualSetupStep, addToConfigArray, expressionEnd, isCommonJS, matchingBracket } from './config-source'
+import { ManualSetupStep, addToConfigArray, bindingValue, codeOf, expressionEnd, findConfigObject, findProperty, isCommonJS, matchingBracket, usesIdentifier } from './config-source'
 
 export { ManualSetupStep } from './config-source'
 
-function assertModule(content: string, step: string) {
+/** Whether the module names `pkg` outside comments, as a setup that is already done does. */
+function mentions(content: string, pkg: string) {
+  return codeOf(content, { strings: true }).includes(pkg)
+}
+
+/** The module must take an ES import that binds `name`. */
+function assertModule(content: string, name: string, step: string) {
   if (isCommonJS(content)) throw new ManualSetupStep(`This CommonJS config cannot take an ES import; ${step} manually.`)
+  if (usesIdentifier(content, name)) throw new ManualSetupStep(`This config already uses the name ${name}; ${step} manually.`)
 }
 
 function addConfigEntry(content: string, name: string, entry: string, step: string, options: { factories?: readonly string[], entryIndent: string, propertyIndent: string }) {
   const updated = addToConfigArray(content, name, entry, options)
-  if (updated === undefined) throw new ManualSetupStep(`Setup could not find the exported config object; ${step} manually.`)
+  if (updated === undefined) throw new ManualSetupStep(`Setup could not find the exported config object, or a ${name} array it can extend; ${step} manually.`)
   return updated
 }
 
@@ -58,20 +65,26 @@ function addImport(content: string, statement: string) {
     insertIndex++
   }
   lines.splice(insertIndex, 0, statement + (newline === '\r\n' ? '\r' : ''))
-  return lines.join('\n').replace(/\n{3,}/, '\n\n')
+  return lines.join('\n')
 }
 
-function ensureCSSImport(content: string) {
-  if (/^\s*@import\s+['"]@master\/css['"]\s*;/m.test(content)) return content
-  return `@import '@master/css';\n${content ? `\n${content}` : ''}`
-}
-
-function replaceFirst(content: string, pattern: RegExp, replacement: string) {
-  return pattern.test(content) ? content.replace(pattern, replacement) : content
+/** Add an import before every rule; `@charset` counts only as the first bytes of a stylesheet. */
+function prependCSSImport(content: string, statement: string, separator = '') {
+  const charset = /^\uFEFF?@charset\s+"[^"]*";[^\S\n]*\n?/.exec(content)?.[0] ?? ''
+  const rest = content.slice(charset.length)
+  return `${charset}${charset && !charset.endsWith('\n') ? '\n' : ''}${statement}\n${rest ? `${separator}${rest}` : ''}`
 }
 
 export function addMasterCSSImportToStylesheet(content: string) {
-  return ensureCSSImport(content)
+  const code = content.replace(/\/\*[^]*?\*\//g, comment => comment.replace(/[^\n]/g, ' '))
+  if (/@import\s+(?:url\(\s*)?['"]?@master\/css['"]?\s*\)?[^;'"{}]*;/.test(code)) return content
+  return prependCSSImport(content, "@import '@master/css';", '\n')
+}
+
+/** The same import for a Sass or Less stylesheet, whose compiler resolves it as a file of its own language. */
+export function addMasterCSSImportToPreprocessorStylesheet(content: string): string {
+  if (/@master\/css/.test(content)) return content
+  throw new ManualSetupStep("The preprocessor cannot load the Master CSS entry; import '@master/css' from a .css file and list it before this one in the styles of angular.json manually.")
 }
 
 export function createMasterCSSStylesheet() {
@@ -98,24 +111,24 @@ export function addMasterCSSStaticVitePlugin(content: string) {
 
 export function addMasterCSSTanStackStartVitePlugin(content: string, mode: MasterCSSRenderingMode = 'static') {
   const pluginCall = formatMasterCSSCall(mode)
-  if (content.includes('@master/css-vite')) return content
+  if (mentions(content, '@master/css-vite')) return content
   const step = `add ${pluginCall} from @master/css-vite to the Vite plugins`
-  assertModule(content, step)
+  assertModule(content, 'masterCSS', step)
   const next = addImport(content, "import masterCSS from '@master/css-vite'")
-  const tanStackStartPluginPattern = /^(\s*)tanstackStart\([^)]*\),?/m
-  if (tanStackStartPluginPattern.test(next)) {
-    return next.replace(tanStackStartPluginPattern, (match, indent: string) => {
-      return `${match.endsWith(',') ? match : `${match},`}\n${indent}${pluginCall},`
-    })
+  const call = /^([^\S\n]*)tanstackStart\(/m.exec(codeOf(next))
+  const close = call ? matchingBracket(next, call.index + call[0].length - 1) : undefined
+  if (call && close !== undefined) {
+    const comma = /^\s*,/.exec(next.slice(close + 1))?.[0]
+    return `${next.slice(0, close + 1)},\n${call[1]}${pluginCall},${next.slice(close + 1 + (comma?.length ?? 0))}`
   }
   return addConfigEntry(next, 'plugins', pluginCall, step, { entryIndent: '            ', propertyIndent: '    ' })
 }
 
 function addWebpackCompatiblePlugin(content: string, mode: MasterCSSRenderingMode | undefined, bundler: string) {
-  if (content.includes('@master/css-webpack')) return content
+  if (mentions(content, '@master/css-webpack')) return content
   const pluginCall = formatWebpackPluginCall(mode)
   const step = `add ${pluginCall} from @master/css-webpack to the ${bundler} plugins`
-  assertModule(content, step)
+  assertModule(content, 'MasterCSSPlugin', step)
   const next = addImport(content, "import MasterCSSPlugin from '@master/css-webpack'")
   return addConfigEntry(next, 'plugins', pluginCall, step, { entryIndent: '        ', propertyIndent: '    ' })
 }
@@ -129,10 +142,11 @@ export function addMasterCSSWebpackPlugin(content: string, mode?: MasterCSSRende
 }
 
 export function addMasterCSSRsbuildPlugin(content: string, mode?: MasterCSSRenderingMode) {
-  if (content.includes('@master/css-webpack')) return content
-  assertModule(content, 'register MasterCSSPlugin from @master/css-webpack in tools.rspack')
-  const next = addImport(content, "import MasterCSSPlugin from '@master/css-webpack'")
+  if (mentions(content, '@master/css-webpack')) return content
   const pluginCall = formatWebpackPluginCall(mode)
+  const step = `push ${pluginCall} from @master/css-webpack onto the Rspack plugins in tools.rspack`
+  assertModule(content, 'MasterCSSPlugin', step)
+  const next = addImport(content, "import MasterCSSPlugin from '@master/css-webpack'")
   const rspackSetupBody = `            config.plugins ||= []
       config.plugins.push(${pluginCall})
       return config`
@@ -140,40 +154,44 @@ export function addMasterCSSRsbuildPlugin(content: string, mode?: MasterCSSRende
 ${rspackSetupBody}
     }`
 
-  // An existing hook keeps its own body and return: register the plugin first.
-  const hook = /\brspack\s*(?::\s*(?:function\s*)?)?\(\s*config\b[^)]*\)\s*(?:=>\s*)?\{/.exec(next)
-  if (hook) {
-    const at = hook.index + hook[0].length
-    return `${next.slice(0, at)}
-      config.plugins ||= []
-      config.plugins.push(${pluginCall})${next.slice(at)}`
+  const insert = (at: number, text: string) => `${next.slice(0, at)}${text}${next.slice(at)}`
+  const config = findConfigObject(next)
+  if (config === undefined) throw new ManualSetupStep(`Setup could not find the exported config object; ${step} manually.`)
+  const tools = findProperty(next, config, 'tools')
+  if (tools === undefined) {
+    return insert(config + 1, `
+  tools: {
+    ${rspackSetup}
+  },`)
   }
-  if (/\brspack\s*:/.test(next)) {
-    throw new ManualSetupStep(`Setup cannot extend this tools.rspack form; push ${pluginCall} from @master/css-webpack onto the Rspack plugins manually.`)
-  }
-  if (/tools\s*:\s*\{/.test(next)) {
-    return replaceFirst(next, /tools\s*:\s*\{/, `tools: {
+  const extensible = tools !== 'unknown' && next[tools] === '{'
+  const hook = extensible ? findProperty(next, tools, 'rspack') : 'unknown'
+  if (extensible && hook === undefined) {
+    return insert(tools + 1, `
     ${rspackSetup},`)
   }
-  if (/defineConfig\(\s*\{/.test(next)) {
-    return replaceFirst(next, /defineConfig\(\s*\{/, `defineConfig({
-  tools: {
-    ${rspackSetup}
-  },`)
+  if (extensible) {
+    // An existing hook keeps its own body and return: register the plugin first.
+    const code = codeOf(next.slice(0, matchingBracket(next, tools)))
+    const pattern = typeof hook === 'number'
+      ? /(?:async\s+)?(?:(?:function\b\s*[\w$]*\s*)?\(\s*([A-Za-z_$][\w$]*)[^)]*\)\s*(?:=>\s*)?|([A-Za-z_$][\w$]*)\s*=>\s*)\{/y
+      : /\brspack\s*\(\s*([A-Za-z_$][\w$]*)[^)]*\)\s*\{/g
+    pattern.lastIndex = typeof hook === 'number' ? hook : tools
+    const signature = pattern.exec(code)
+    if (signature) {
+      const parameter = signature[1] ?? signature[2]
+      return insert(signature.index + signature[0].length, `
+      ${parameter}.plugins ||= []
+      ${parameter}.plugins.push(${pluginCall})`)
+    }
   }
-  if (/export\s+default\s+\{/.test(next)) {
-    return replaceFirst(next, /export\s+default\s+\{/, `export default {
-  tools: {
-    ${rspackSetup}
-  },`)
-  }
-  throw new ManualSetupStep(`Setup could not find the exported config object; register ${pluginCall} from @master/css-webpack in tools.rspack manually.`)
+  throw new ManualSetupStep(`Setup cannot extend this tools.rspack form; ${step} manually.`)
 }
 
 function addMasterCSSVitePluginCall(content: string, pluginCall: string) {
-  if (content.includes('@master/css-vite')) return content
+  if (mentions(content, '@master/css-vite')) return content
   const step = `add ${pluginCall} from @master/css-vite to the Vite plugins`
-  assertModule(content, step)
+  assertModule(content, 'masterCSS', step)
   const next = addImport(content, "import masterCSS from '@master/css-vite'")
   return addConfigEntry(next, 'plugins', pluginCall, step, { entryIndent: '            ', propertyIndent: '    ' })
 }
@@ -250,25 +268,40 @@ export default nextConfig
 }
 
 export function addMasterCSSNextConfig(content: string, mode?: MasterCSSRenderingMode) {
-  if (content.includes('@master/css-next')) return updateMasterCSSNextConfig(content, mode)
+  if (mentions(content, '@master/css-next')) return updateMasterCSSNextConfig(content, mode)
   const step = `wrap the exported config object with ${formatNextCall('nextConfig', mode)} from @master/css-next`
-  assertModule(content, step)
+  assertModule(content, 'withMasterCSS', step)
   const next = addImport(content, "import withMasterCSS from '@master/css-next'")
-  const exported = /\bexport\s+default\s+/.exec(next)
+  const code = codeOf(next)
+  // Comments are blank in `code`: the expression starts at the last character matched here.
+  const exported = /\bexport\s+default\s+(?=\S)/.exec(code)
   if (exported) {
     // The exported expression may span lines, such as an object literal.
     const start = exported.index + exported[0].length
-    const expression = next.slice(start, expressionEnd(next, start)).trimEnd()
+    const expression = next.slice(start, expressionEnd(next, start))
     // withMasterCSS takes a config object, not a phase function.
-    if (/^(?:async\s+)?(?:function\b|\([^)]*\)\s*=>|[A-Za-z_$][\w$]*\s*=>)/.test(expression)) {
+    const name = /^[A-Za-z_$][\w$]*$/.test(expression) ? expression.replace(/\$/g, '\\$') : undefined
+    const value = name ? bindingValue(next, expression) : undefined
+    if (isFunction(expression)
+      || (value !== undefined && isFunction(next.slice(value)))
+      || (name && new RegExp(`\\bfunction\\s+${name}\\s*\\(`).test(code))) {
       throw new ManualSetupStep(`Setup cannot wrap a config function; ${step} manually.`)
     }
     return `${next.slice(0, start)}${formatNextExport(expression, mode)}${next.slice(start + expression.length)}`
   }
+  if (/\bas\s+default\b/.test(code)) throw new ManualSetupStep(`Setup cannot edit this default export; ${step} manually.`)
   return `${next.trimEnd()}
 
 export default ${formatNextExport('{}', mode)}
 `
+}
+
+/** Whether the expression at the start of `source` is a function. */
+function isFunction(source: string) {
+  if (/^(?:async\s+)?(?:function\b|[A-Za-z_$][\w$]*\s*=>)/.test(source)) return true
+  const parameters = /^(?:async\s*)?\(/.exec(source)
+  const close = parameters ? matchingBracket(source, parameters[0].length - 1) : undefined
+  return close !== undefined && /^\s*(?::[^=;{]*)?=>/.test(source.slice(close + 1))
 }
 
 function updateMasterCSSNextConfig(content: string, mode?: MasterCSSRenderingMode) {
@@ -302,11 +335,11 @@ function updateMasterCSSNextConfig(content: string, mode?: MasterCSSRenderingMod
 const NUXT_CSS_ENTRY = "'~~/assets/css/master.css'"
 
 export function addMasterCSSNuxtModule(content: string, mode?: MasterCSSRenderingMode) {
-  if (content.includes('@master/css-nuxt')) return content
+  if (mentions(content, '@master/css-nuxt')) return content
   const moduleEntry = formatNuxtModule(mode)
   const options = { factories: ['defineNuxtConfig'], entryIndent: '        ', propertyIndent: '    ' }
   // The module does not load a stylesheet itself; the CSS entry must be listed.
-  const withCSS = content.includes('assets/css/master.css')
+  const withCSS = mentions(content, 'assets/css/master.css')
     ? content
     : addConfigEntry(content, 'css', NUXT_CSS_ENTRY, `add ${NUXT_CSS_ENTRY} to css and ${moduleEntry} to modules`, options)
   return addConfigEntry(withCSS, 'modules', moduleEntry, `add ${moduleEntry} to modules`, options)
@@ -321,10 +354,10 @@ export function createNuxtConfig(mode?: MasterCSSRenderingMode) {
 }
 
 export function addMasterCSSAstroIntegration(content: string, mode?: MasterCSSRenderingMode) {
-  if (content.includes('@master/css-astro')) return content
+  if (mentions(content, '@master/css-astro')) return content
   const pluginCall = formatMasterCSSCall(mode)
   const step = `add ${pluginCall} from @master/css-astro to the integrations`
-  assertModule(content, step)
+  assertModule(content, 'masterCSS', step)
   const next = addImport(content, "import masterCSS from '@master/css-astro'")
   return addConfigEntry(next, 'integrations', pluginCall, step, { entryIndent: '        ', propertyIndent: '    ' })
 }
@@ -355,52 +388,78 @@ export function addViteClientTypes(content: string) {
   return next
 }
 
+/** The class of a Lit element module: where its declaration starts, and its body. */
+function findElementClass(content: string, step: string) {
+  const code = codeOf(content)
+  for (const declaration of code.matchAll(/^[^\S\n]*(?:export\s+(?:default\s+)?)?(?:abstract\s+)?class\b[^{]*\{/gm)) {
+    const open = declaration.index + declaration[0].length - 1
+    const close = matchingBracket(content, open)
+    if (/\bextends\b/.test(declaration[0]) && close !== undefined) {
+      return { start: declaration.index + /^\s*/.exec(declaration[0])![0].length, open, body: code.slice(open, close) }
+    }
+  }
+  throw new ManualSetupStep(`Setup could not find the element class; ${step} manually.`)
+}
+
 /** Preserve the component's own styles while adding build-generated shadow CSS. */
 export function addLitShadowStylesheet(content: string) {
   if (content.includes("import masterCSSStyles from './index.css?inline'")) return content
-  const own = /\bstatic\s+(override\s+)?(get\s+)?styles\b/.exec(content)
+  const { open, body } = findElementClass(content, "add unsafeCSS() of './index.css?inline' to its static styles")
+  const own = /\b(?:public\s+)?static\s+(?:(override)\s+)?(?:readonly\s+)?(get\s+)?styles\b/.exec(body)
   // The renamed member overrides nothing; the new getter overrides LitElement.styles,
   // which `noImplicitOverride` projects such as the Lit starter mark with `override`.
-  let next = own ? content.replace(own[0], `static ${own[2] ?? ''}masterCSSOriginalStyles`) : content
-  next = addImport(next, "import { unsafeCSS } from 'lit'")
-  next = addImport(next, "import masterCSSStyles from './index.css?inline'")
-  return next.replace(/(export\s+class\s+\w+[^\{]*\{)/, `$1\n  static ${own?.[1] ?? ''}get styles() { return [unsafeCSS(masterCSSStyles)${own ? ', this.masterCSSOriginalStyles' : ''}] }\n`)
+  const getter = `\n  static ${own?.[1] ? 'override ' : ''}get styles() { return [unsafeCSS(masterCSSStyles)${own ? ', this.masterCSSOriginalStyles' : ''}] }\n`
+  const rest = own
+    ? `${content.slice(open + 1, open + own.index)}static ${own[2] ?? ''}masterCSSOriginalStyles${content.slice(open + own.index + own[0].length)}`
+    : content.slice(open + 1)
+  let next = `${content.slice(0, open + 1)}${getter}${rest}`
+  if (!usesIdentifier(content, 'unsafeCSS')) next = addImport(next, "import { unsafeCSS } from 'lit'")
+  return addImport(next, "import masterCSSStyles from './index.css?inline'")
 }
 
-export function addGeneratedStylesheetImport(content: string) {
-  const statement = "@import './master.generated.css';"
-  return content.includes(statement) ? content : `${statement}\n${content}`
+/**
+ * Import the generated CSS before every rule. Sass accepts only comments and variables
+ * before `@use` and `@forward`, and moves a plain CSS import to the top of its output.
+ */
+export function addGeneratedStylesheetImport(content: string, path = 'styles.css') {
+  const indented = path.endsWith('.sass')
+  const statement = `@import './master.generated.css'${indented ? '' : ';'}`
+  if (content.includes("@import './master.generated.css'")) return content
+  if (!/\.s[ac]ss$/.test(path)) return prependCSSImport(content, statement)
+  const code = content.replace(/\/\*[^]*?\*\/|\/\/[^\n]*/g, comment => comment.replace(/[^\n]/g, ' '))
+  const uses = [...code.matchAll(indented ? /^@(?:use|forward)\b[^\n]*(?:\n|$)/gm : /^[^\S\n]*@(?:use|forward)\b(?:"[^"]*"|'[^']*'|[^;"'])*;[^\S\n]*\n?/gm)]
+  const last = uses.at(-1)
+  if (!last) return prependCSSImport(content, statement)
+  const at = last.index + last[0].length
+  return `${content.slice(0, at)}${last[0].endsWith('\n') ? '' : '\n'}${statement}\n${content.slice(at)}`
 }
 
-export function addLitShadowRuntime(content: string) {
+export function addLitShadowRuntime(content: string, path = 'my-element.ts') {
   if (
     content.includes('@master/css-runtime')
     && content.includes('virtual:master-css-program')
     && content.includes('@withMasterCSSRuntime({ program, emittedGlobals })')
     && content.includes('masterCSSRuntime?: MasterCSSRuntime')
   ) return content
-  let next = addImport(content, "import { withMasterCSSRuntime } from '@master/css-runtime'")
+  const step = 'wrap the element class with withMasterCSSRuntime({ program, emittedGlobals }) from @master/css-runtime'
+  // The setup below is a decorator with type annotations.
+  if (!/\.[cm]?tsx?$/.test(path)) throw new ManualSetupStep(`This JavaScript element cannot take a decorator; ${step} manually.`)
+  let next = content
+  const { start, open } = findElementClass(next, step)
+  if (!next.includes('masterCSSRuntime?: MasterCSSRuntime')) {
+    next = `${next.slice(0, open + 1)}\n\n    masterCSSRuntime?: MasterCSSRuntime${next.slice(open + 1)}`
+  }
+  if (!next.includes('@withMasterCSSRuntime({ program, emittedGlobals })')) {
+    next = `${next.slice(0, start)}@withMasterCSSRuntime({ program, emittedGlobals })\n${next.slice(start)}`
+  }
+  next = addImport(next, "import { withMasterCSSRuntime } from '@master/css-runtime'")
   next = addImport(next, "import type { MasterCSSRuntime } from '@master/css-runtime'")
   next = addImport(next, "import program from 'virtual:master-css-program'")
-  next = addImport(next, "import emittedGlobals from 'virtual:master-css-emitted-globals'")
-
-  if (!next.includes('@withMasterCSSRuntime({ program, emittedGlobals })')) {
-    if (/@customElement\([^\n]+\)\nexport\s+class\s/.test(next)) {
-      next = next.replace(/(@customElement\([^\n]+\)\n)(export\s+class\s)/, '$1@withMasterCSSRuntime({ program, emittedGlobals })\n$2')
-    } else {
-      next = next.replace(/export\s+class\s/, '@withMasterCSSRuntime({ program, emittedGlobals })\nexport class ')
-    }
-  }
-
-  if (!next.includes('masterCSSRuntime?: MasterCSSRuntime')) {
-    next = next.replace(/(export\s+class\s+\w+[^{]*\{)/, '$1\n\n    masterCSSRuntime?: MasterCSSRuntime')
-  }
-
-  return next
+  return addImport(next, "import emittedGlobals from 'virtual:master-css-emitted-globals'")
 }
 
 export function addAngularRuntimeSetup(content: string) {
-  if (content.includes('@master/css-runtime')) return content
+  if (mentions(content, '@master/css-runtime')) return content
   const next = addImport(content, "import { MasterCSSRuntime } from '@master/css-runtime'")
   // The default preset's program loads as its own chunk.
   const setup = `void MasterCSSRuntime.start({ program: () => import('@master/css-runtime/default-program').then((module) => module.defaultProgram) })
@@ -408,35 +467,37 @@ export function addAngularRuntimeSetup(content: string) {
   .catch((error) => console.error(error))
 
 `
-  if (/bootstrapApplication\s*\(/.test(next)) {
-    return next.replace(/bootstrapApplication\s*\(/, `${setup}bootstrapApplication(`)
-  }
-  if (/platformBrowserDynamic\s*\(/.test(next)) {
-    return next.replace(/platformBrowserDynamic\s*\(/, `${setup}platformBrowserDynamic(`)
-  }
+  // Start before a bootstrap that is a statement of its own. Inside a callback or an
+  // assignment the runtime starts after it: it observes the page either way.
+  const bootstrap = /^(?:void\s+|await\s+)?(?:bootstrapApplication|platformBrowserDynamic|platformBrowser)\s*\(/m.exec(codeOf(next))
+  if (bootstrap) return `${next.slice(0, bootstrap.index)}${setup}${next.slice(bootstrap.index)}`
   return `${next.trimEnd()}
 
 ${setup}`
 }
 
 export function addMasterCSSEslintConfig(content: string) {
-  if (content.includes('@master/eslint-config-css')) return content
+  if (mentions(content, '@master/eslint-config-css')) return content
   if (!content.trim()) return CANONICAL_ESLINT_CONFIG
   const step = 'spread masterCSS from @master/eslint-config-css into the exported flat config array'
-  assertModule(content, step)
-  const wrapped = /\bexport\s+default\s+defineConfig\(\s*\[/.exec(content)
-  const array = wrapped ? undefined : /\bexport\s+default\s+\[/.exec(content)
-  if (!wrapped && !array) throw new ManualSetupStep(`Setup could not find an exported flat config array; ${step} manually.`)
-  // Keep an existing `import { defineConfig, globalIgnores } from 'eslint/config'`.
-  let next = /\bimport\s*\{[^}]*\bdefineConfig\b[^}]*\}\s*from\s*['"]eslint\/config['"]/.test(content)
-    ? content
-    : addImport(content, "import { defineConfig } from 'eslint/config'")
-  next = addImport(next, "import masterCSS from '@master/eslint-config-css'")
-
-  if (wrapped) {
-    return replaceFirst(next, /\bexport\s+default\s+defineConfig\(\s*\[/, 'export default defineConfig([\n  ...masterCSS,')
+  assertModule(content, 'masterCSS', step)
+  const statement = "import masterCSS from '@master/eslint-config-css'"
+  // `defineConfig` is in scope already, whichever package the config imports it from.
+  if (/\bexport\s+default\s+defineConfig\(\s*\[/.test(codeOf(content))) {
+    const next = addImport(content, statement)
+    const wrapped = /\bexport\s+default\s+defineConfig\(\s*\[/.exec(codeOf(next))!
+    const at = wrapped.index + wrapped[0].length
+    return `${next.slice(0, at)}\n  ...masterCSS,${next.slice(at)}`
   }
-  const open = /\bexport\s+default\s+\[/.exec(next)!
+  if (!/\bexport\s+default\s+\[/.test(codeOf(content))) throw new ManualSetupStep(`Setup could not find an exported flat config array; ${step} manually.`)
+  let next = content
+  // Keep an existing `import { defineConfig, globalIgnores } from 'eslint/config'`.
+  if (!/\bimport\s*\{[^}]*\bdefineConfig\b[^}]*\}\s*from\s*['"](?:eslint\/config|@eslint\/config-helpers)['"]/.test(codeOf(content, { strings: true }))) {
+    assertModule(content, 'defineConfig', step)
+    next = addImport(next, "import { defineConfig } from 'eslint/config'")
+  }
+  next = addImport(next, statement)
+  const open = /\bexport\s+default\s+\[/.exec(codeOf(next))!
   const bracket = open.index + open[0].length - 1
   const close = matchingBracket(next, bracket)
   if (close === undefined) throw new ManualSetupStep(`Setup could not read the exported flat config array; ${step} manually.`)
