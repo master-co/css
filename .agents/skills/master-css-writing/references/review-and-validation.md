@@ -34,7 +34,7 @@ Integration guides have no image gate: verify their setup code and useful live p
 
 ## Demo design check
 
-For every demo presented as part of a rewritten article, including retained or reused demos, use [Demo Implementation](../../../../site/AI.md#demo-implementation) and the active [design rules](../../../../site/styles/system/DESIGN.md#rules). Reuse is not evidence of current conformity. A wording-only edit need not reopen unrelated demos.
+For every demo presented as part of a rewritten article, including retained or reused demos, use [Demo Implementation](../../../../site/AI.md#demo-implementation) and the active [Master Design guidelines](../../master-design/SKILL.md). Reuse is not evidence of current conformity. A wording-only edit need not reopen unrelated demos.
 
 Before implementation, identify the lesson's variable and a concrete reference selector in the owning system source. Inspect that reference rendered in the system gallery. Preview controls use the canonical system component. Public teaching samples use reproducible preset styles and native CSS; copying private `ui-*` dependencies into the taught source is not a solution.
 

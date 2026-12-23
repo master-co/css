@@ -156,7 +156,8 @@ document text + cursor / requested range
 
 Main files:
 
-- `packages/tooling/src/language/rust-session.ts`
+- `packages/tooling/src/language/session.ts`
+- `packages/tooling/src/language/binding-session.ts`
 - `crates/mastercss-language/src/lib.rs`
 - `packages/language-service/src/core.ts`
 - `packages/language-service/src/shiki.ts`

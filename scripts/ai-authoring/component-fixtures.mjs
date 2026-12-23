@@ -10,7 +10,7 @@ import { compileRenderedStylesheet } from '@master/css-compiler/stylesheet'
 import { createRenderSessionSync } from '@master/css/node'
 import { createToolingSessionSync, validateRuleDeclarations } from '@master/css-tooling/node'
 import preset from '@master/css-preset/default-manifest.json' with { type: 'json' }
-import { projectStyleExamples } from '../../site/components/demo/project-style-examples.ts'
+import { projectStyleExamples } from '@master/internal-site/demo/project-style-examples.ts'
 import { getStaticFixtureSource } from '../../benchmarks/fixtures/static.ts'
 
 export const classNames = html => [...new Set([...html.matchAll(/class="([^"]*)"/g)].flatMap(m => m[1].split(/\s+/)).filter(Boolean))]
@@ -60,7 +60,7 @@ export async function masterFixture(compiled, suggest) {
   const target = render(compiled.manifest, after)
   return { id: 'master-density', source: { html: before, css: compiled.css + source.css },
     target: { html: after, css: compiled.css + target.css }, checks: [...source.checks, ...target.checks],
-    provenance: 'site/components/demo/project-style-examples.ts#checkedSelector', report }
+    provenance: '@master/internal-site/demo/project-style-examples.ts#checkedSelector', report }
 }
 
 export async function tailwindFixture(compiled, suggest, repository) {

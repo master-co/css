@@ -1,6 +1,6 @@
 # 首頁接入基準
 
-以下位置相對於實際使用的 Master CSS repository 根目錄。基準來自 `rc` 的 `f7205ccdd`；未來如檔案移動，先找目前擁有同一功能的元件，不重建過時的副本。舊 checkout 與開發服務的 port 都不是固定契約。
+以下 `site/` 位置相對於實際使用的 Master CSS repository 根目錄；`@master/internal-site/` 是共用套件的匯出路徑，修改要在該套件的原始碼進行。基準來自 `rc` 的 `f7205ccdd`；未來如檔案移動，先找目前擁有同一功能的元件，不重建過時的副本。舊 checkout 與開發服務的 port 都不是固定契約。
 
 清單圖示依 2026-10-29 使用者更新統一為繪製 WebP，取代先前 SVG 接入；bento 及主圖材質規範不變。
 
@@ -8,15 +8,15 @@
 
 | 位置 | 用途 |
 | --- | --- |
-| `site/assets/images/home/icons/artwork/` | 41 組 light／dark WebP；`source.json` 是製作紀錄 |
-| `site/assets/images/home/icons/artwork.ts` | 型別化主圖對應 |
-| `site/assets/images/home/icons/artwork.css` | `home-icon-artwork` 的 zinc 灰階處理 |
-| `site/assets/images/home/icons/catalog.ts` | 全圖錄、語意 ID、target 與 compact 對應 |
-| `site/assets/images/home/icons/*-compact.svg` | 15 張歷史 32 單位 SVG 研究稿，僅保留於圖錄 |
-| `site/content/components/HomeIllustration.astro`（island 內用 `HomeIllustrationArt.svelte`） | 裝飾性明暗主圖；沿用網站圖片元件 |
-| `site/content/components/HomeCompactIcon.astro` | 重用 HomeIllustration 的裝飾性清單 WebP |
+| `@master/internal-site/home/icons/artwork/` | 41 組 light／dark WebP；`source.json` 是製作紀錄 |
+| `@master/internal-site/home/icons/artwork.ts` | 型別化主圖對應 |
+| `@master/internal-site/home/icons/artwork.css` | `home-icon-artwork` 的 zinc 灰階處理 |
+| `@master/internal-site/home/icons/catalog.ts` | 全圖錄、語意 ID、target 與 compact 對應 |
+| `@master/internal-site/home/icons/*-compact.svg` | 15 張歷史 32 單位 SVG 研究稿，僅保留於圖錄 |
+| `@master/internal-site/home/HomeIllustration.astro`（island 內用 `HomeIllustrationArt.svelte`） | 裝飾性明暗主圖；沿用網站圖片元件 |
+| `@master/internal-site/home/HomeCompactIcon.astro` | 重用 HomeIllustration 的裝飾性清單 WebP |
 | `site/content/components/HomeBento*.astro`、`HomeSectionHeader.astro` | 共用 bento header／card 與 section header |
-| `site/content/home.css` | 實際大小、圖文排列、主題顯示規則 |
+| `@master/internal-site/home/home.css` | 實際大小、圖文排列、主題顯示規則 |
 | `master/site/content/design-system/review/home-icons/` | 圖錄、尺寸預覽與接入說明；路由 `https://master.co/design-system/review/home-icons`，noindex |
 
 `catalog.ts` 的 `recommendedSize: 96` 是圖錄通用基準；**bento 實際尺寸是 112px**。不要只讀 catalog 就把首頁縮回 96px。`Icon` 是舊 SVG 構造研究，`artwork.light/dark` 才是定案主圖。

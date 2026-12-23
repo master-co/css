@@ -40,7 +40,7 @@ with the public host named by the Rust routing pack.
 | `benchmarks/**` | `benchmarks/package.json`, `benchmarks/AI.md`, `performance.md` | Do not commit benchmark history output. |
 | `crates/**`, `Cargo.toml`, `Cargo.lock` | root/affected `Cargo.toml`, `rust-routing.md` | Rust is the semantic source; use crate-local tests first. Engine semantics changes also update `packages/engine-js`. |
 | `parity/**` | `rust-routing.md`, `testing.md` | Corpora are language contracts; do not refresh blindly. |
-| `shared/**` | `shared/package.json`, `package-boundaries.md` | Repo-internal test/build support only. |
+| `shared/**` | `package-boundaries.md` | Repo-internal test/build support only. |
 | `.github/prompts/**`, `AGENTS.md`, `CLAUDE.md`, `.ai/**` | `docs.md` | AI-facing docs and prompt routing. |
 | `.github/workflows/**`, release config, lockfiles | `accuracy-guardrails.md` | Do not modify unless explicitly requested. |
 | root `package.json`, `package.json workspaces`, `tsconfig.json`, `eslint.config.js` | `package-boundaries.md`, `testing.md` | Treat as repo-wide changes. |

@@ -27,7 +27,7 @@ Integration guides are exempt from the image requirement and use commands, confi
 
 ## Project example: container queries
 
-Read the current [Container queries Guide](../../../../site/content/guide/containers/content.mdx), then check the [conditions contract](../../../../site/content/guide/conditional-queries/contract.mdx) and relevant source or tests. These pages provide context rather than permanent gold standards.
+Read the container sections of the current [Responsive design Guide](../../../../site/content/guide/responsive-design/content.mdx#based-on-container-sizes), then check the [conditions contract](../../../../site/content/guide/conditional-queries/contract.mdx) and relevant source or tests. These pages provide context rather than permanent gold standards.
 
 A useful task statement:
 
@@ -75,7 +75,7 @@ Follow with the example and observation procedure, then explain how to choose a 
 
 - Check same-type Guide metadata, page factories, MDX, and categories. Titles and summaries describe reader purposes rather than lists of keywords.
 - Keep necessary entrypoints, imports, and filenames for the setup. Do not assume configuration that the reader has not supplied.
-- Use `Class2CSS` for default classes. For custom settings, inspect the actual [ConfiguredExample interface](../../../../site/reference/ConfiguredExample.astro).
+- Use `Class2CSS` for default classes. For custom settings, inspect the actual ConfiguredExample interface in `@master/internal-site/css/ConfiguredExample.astro`.
 - Retain teaching scales, palettes, and comparisons. Reuse shared data instead of copying preset values.
 - The demo, displayed code, and output must express the same behavior. Internal component wrappers need not appear in framework-neutral examples.
 - For a new data-bearing component, locate its search and Markdown adapter and preserve text equivalents according to [Reference maintenance](../../../../site/reference/MAINTENANCE.md).

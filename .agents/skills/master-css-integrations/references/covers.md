@@ -14,7 +14,7 @@ The homepage **Hero** is the material reference: champagne satin, shallow polish
 
 ## Inputs and generation
 
-1. Confirm the active checkout and development server's actual working directory. Inspect `site/content/components/hero.css` and `hero-shaders.ts` as needed; capture and view the rendered Hero in both themes. Existing captures can be reused when the Hero has not materially changed.
+1. Confirm the active checkout and development server's actual working directory. Inspect `@master/internal-site/home/hero.css` and `hero-shaders.ts` as needed; capture and view the rendered Hero in both themes. Existing captures can be reused when the Hero has not materially changed.
 2. Obtain the project's formal Master mark from `site/public/brand/v2/logo/mark/`. Verify partner artwork against its official source, including version, geometry, colors and usage guidance. Do not use image-search approximations. Preserve the source URL and actual input. If a partner disallows a treatment, retain its approved artwork and express material through the surrounding scene; do not claim permission or endorsement.
 3. Use the available **imagegen** skill and built-in image-generation tool. Supply formal logos as identity references and the Hero capture as a material reference; explicitly distinguish these roles. Inspect local inputs before calling the tool. A raster cover must not be replaced with a procedural SVG stand-in.
 4. Generate the light candidate. Compare it with both original marks: silhouette, disconnected pieces, negative-space channels, flame/letter details, colors, clear space and optical balance. Fix a specific mismatch with a targeted edit; a plausible-looking invented logo is not acceptable.

@@ -84,7 +84,7 @@ async function observe(page, fixture, state, theme) {
 
 try {
   const masterRoot = join(output, 'master-project')
-  const master = await project(masterRoot, `@import '@master/css';\n@import '${join(repository, 'site/styles/docs-shell/theme.css')}';`, repository)
+  const master = await project(masterRoot, `@import '@master/css';\n@import '${fileURLToPath(import.meta.resolve('@master/internal-site/styles/docs-shell/theme.css'))}';`, repository)
   const tailwindRoot = join(output, 'tailwind-target-project')
   const target = await project(tailwindRoot, '@import \'@master/css\';', repository)
   const fixtures = [await masterFixture(master, await connect(masterRoot)), await tailwindFixture(target, await connect(tailwindRoot), repository)]

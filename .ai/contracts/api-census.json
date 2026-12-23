@@ -11,17 +11,17 @@
     "packages/mcp/src/**/*.ts"
   ],
   "summary": {
-    "records": 976,
+    "records": 981,
     "byKind": {
       "bin": 3,
       "cli-command": 4,
-      "export": 789,
+      "export": 792,
       "mcp-prompt": 3,
       "mcp-resource": 3,
       "mcp-tool": 20,
       "package": 34,
       "subpath": 96,
-      "wire-contract": 24
+      "wire-contract": 26
     }
   },
   "records": [
@@ -14878,6 +14878,33 @@
       "lifecycle": "tooling-session",
       "visibility": "public",
       "disposition": "retain",
+      "id": "export:@master/css-tooling:./language#collectStyleElements",
+      "package": "@master/css-tooling",
+      "subpath": "./language",
+      "name": "collectStyleElements"
+    },
+    {
+      "kind": "export",
+      "owner": "@master/css-tooling",
+      "responsibility": "lexer, source, scanner, validator, lint, and language tooling",
+      "consumers": [
+        "@master/css-cli",
+        "@master/css-compiler",
+        "@master/css-language-server",
+        "@master/css-language-service",
+        "@master/css-mcp",
+        "@master/css-next",
+        "@master/css-server",
+        "@master/css-vite",
+        "@master/css-vscode",
+        "@master/css-webpack",
+        "@master/eslint-plugin-css",
+        "site"
+      ],
+      "platform": "universal",
+      "lifecycle": "tooling-session",
+      "visibility": "public",
+      "disposition": "retain",
       "id": "export:@master/css-tooling:./language#createLanguageSession",
       "package": "@master/css-tooling",
       "subpath": "./language",
@@ -15746,6 +15773,33 @@
       "package": "@master/css-tooling",
       "subpath": "./language",
       "name": "MasterCSSNativeDeclarationCompletionRequest"
+    },
+    {
+      "kind": "export",
+      "owner": "@master/css-tooling",
+      "responsibility": "lexer, source, scanner, validator, lint, and language tooling",
+      "consumers": [
+        "@master/css-cli",
+        "@master/css-compiler",
+        "@master/css-language-server",
+        "@master/css-language-service",
+        "@master/css-mcp",
+        "@master/css-next",
+        "@master/css-server",
+        "@master/css-vite",
+        "@master/css-vscode",
+        "@master/css-webpack",
+        "@master/eslint-plugin-css",
+        "site"
+      ],
+      "platform": "universal",
+      "lifecycle": "tooling-session",
+      "visibility": "public",
+      "disposition": "retain",
+      "id": "export:@master/css-tooling:./language#MasterCSSStyleElement",
+      "package": "@master/css-tooling",
+      "subpath": "./language",
+      "name": "MasterCSSStyleElement"
     },
     {
       "kind": "export",
@@ -19337,6 +19391,33 @@
       "package": "@master/css-tooling",
       "subpath": ".",
       "name": "MasterCSSDocumentAnalysisRequest"
+    },
+    {
+      "kind": "export",
+      "owner": "@master/css-tooling",
+      "responsibility": "lexer, source, scanner, validator, lint, and language tooling",
+      "consumers": [
+        "@master/css-cli",
+        "@master/css-compiler",
+        "@master/css-language-server",
+        "@master/css-language-service",
+        "@master/css-mcp",
+        "@master/css-next",
+        "@master/css-server",
+        "@master/css-vite",
+        "@master/css-vscode",
+        "@master/css-webpack",
+        "@master/eslint-plugin-css",
+        "site"
+      ],
+      "platform": "universal",
+      "lifecycle": "tooling-session",
+      "visibility": "public",
+      "disposition": "retain",
+      "id": "export:@master/css-tooling:.#MasterCSSDocumentAnalysisSettings",
+      "package": "@master/css-tooling",
+      "subpath": ".",
+      "name": "MasterCSSDocumentAnalysisSettings"
     },
     {
       "kind": "export",
@@ -25550,10 +25631,40 @@
       "lifecycle": "serialized-value",
       "visibility": "public-protocol",
       "disposition": "retain",
+      "id": "wire-contract:packages/cli/src/constants.ts#MINIMUM_NODE_VERSION",
+      "name": "MINIMUM_NODE_VERSION",
+      "source": "packages/cli/src/constants.ts",
+      "value": 24
+    },
+    {
+      "kind": "wire-contract",
+      "owner": "@master/css-cli",
+      "responsibility": "command-line host",
+      "consumers": [
+        "master-css-nextjs-example"
+      ],
+      "platform": "universal",
+      "lifecycle": "serialized-value",
+      "visibility": "public-protocol",
+      "disposition": "retain",
       "id": "wire-contract:packages/cli/src/lint.ts#REPORT_VERSION",
       "name": "REPORT_VERSION",
       "source": "packages/cli/src/lint.ts",
       "value": 5
+    },
+    {
+      "kind": "wire-contract",
+      "owner": "@master/css-mcp",
+      "responsibility": "Model Context Protocol host",
+      "consumers": [],
+      "platform": "universal",
+      "lifecycle": "serialized-value",
+      "visibility": "public-protocol",
+      "disposition": "retain",
+      "id": "wire-contract:packages/mcp/src/bin/index.ts#MINIMUM_NODE_VERSION",
+      "name": "MINIMUM_NODE_VERSION",
+      "source": "packages/mcp/src/bin/index.ts",
+      "value": 24
     },
     {
       "kind": "wire-contract",

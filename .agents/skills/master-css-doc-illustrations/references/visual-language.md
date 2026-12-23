@@ -2,7 +2,7 @@
 
 ## Reference and status
 
-An illustration is drawn in the site's own interface vocabulary: [`site/styles/system/DESIGN.md`](../../../../site/styles/system/DESIGN.md) (Moonstone / Obsidian) and its [tokens](../../../../site/styles/system/tokens.css). At the desktop article width the figure should be indistinguishable in kind from the UI around it: the same zinc surfaces, hairline contours, small radii, light regular Geist and converged shadows, at the same sizes. Read DESIGN.md before drawing; when it changes, the figures follow it through the shared tokens.
+An illustration is drawn in the site's own interface vocabulary: the [Master Design guidelines](../../master-design/SKILL.md) (Moonstone / Obsidian) and the tokens in `@master/internal-site/styles/system/tokens.css`. At the desktop article width the figure should be indistinguishable in kind from the UI around it: the same zinc surfaces, hairline contours, small radii, light regular Geist and converged shadows, at the same sizes. Read the guidelines before drawing; when they change, the figures follow them through the shared tokens.
 
 The user's earlier refinements still hold: **no background grid**, few labels and frames, strong alignment, deliberate spacing, and an engineering-drawing character. The user later rejected the first set (600 × 400 canvases with 20px labels, a grey canvas and resvg shadows) because, enlarged to the article width, its text and objects were far larger and heavier than the interface. [Hydration](../../../../site/assets/images/rendering-modes/source/hydration.ts) demonstrates the 1:1 material and scale; it is not a mandatory composition or proof that every existing diagram is finished. Later refinement asks for more precise visual meaning, with colour allowed when it helps explain the subject.
 
@@ -58,4 +58,4 @@ Keep identifiers intact when annotating syntax: contiguous spans may carry separ
 
 Light and dark share labels, objects and geometry; only the tokens differ, so dark mode is the design system's obsidian, never an inversion.
 
-The image fills the tray's media width at every screen size and scales proportionally. Illustrations inside a tray are excluded from the prose media outline (`site/styles/docs-shell/prose.css`): the stage is told apart by tone. Other article `<img>` and `<video>` keep that inward 1px outline at 10% opacity; do not bake a perimeter into the image.
+The image fills the tray's media width at every screen size and scales proportionally. Illustrations inside a tray are excluded from the prose media outline (`@master/internal-site/styles/docs-shell/prose.css`): the stage is told apart by tone. Other article `<img>` and `<video>` keep that inward 1px outline at 10% opacity; do not bake a perimeter into the image.
