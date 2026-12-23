@@ -23,7 +23,8 @@ export function documentRequest(service: MasterCSSLanguageService, document: Tex
     settings: {
       classAttributes: service.settings.classAttributes,
       classFunctions: service.settings.classFunctions,
-      classDeclarations: service.settings.classDeclarations
+      classDeclarations: service.settings.classDeclarations,
+      classAttributeBindings: service.settings.classAttributeBindings
     }
   }
 }

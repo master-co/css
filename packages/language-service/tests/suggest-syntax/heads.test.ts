@@ -43,6 +43,20 @@ describe('declaration head roots', () => {
       textEdit: { newText: 'grid-cols(${1:1})$0' }
     })
   })
+
+  test('does not repeat the parentheses that already surround the cursor', () => {
+    const start = '<div class="'.length
+    const closed = complete('grid-cols(', ')')
+    expect(closed.find('grid-cols()')).toMatchObject({
+      insertTextFormat: InsertTextFormat.Snippet,
+      textEdit: { range: closed.range(start, start + 'grid-cols()'.length), newText: 'grid-cols(${1:1})$0' }
+    })
+    const named = complete('grid-co', '(3):hover')
+    expect(named.find('grid-cols()').textEdit).toEqual({ range: named.range(start), newText: 'grid-cols' })
+    expect(named.find('grid-cols()').insertTextFormat).toBeUndefined()
+    const open = complete('grid-cols(')
+    expect(open.find('grid-cols()').textEdit).toEqual({ range: open.range(start), newText: 'grid-cols(${1:1})$0' })
+  })
 })
 
 describe('declaration head values', () => {

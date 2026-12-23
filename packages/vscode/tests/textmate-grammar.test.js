@@ -4,6 +4,8 @@ import { beforeAll, expect, test } from 'vitest'
 import { INITIAL, Registry, parseRawGrammar } from 'vscode-textmate'
 import { createOnigScanner, createOnigString, loadWASM } from 'vscode-oniguruma'
 import cssGrammars from '@shikijs/langs/css'
+import lessGrammars from '@shikijs/langs/less'
+import scssGrammars from '@shikijs/langs/scss'
 import { MASTER_CSS_TEXTMATE_GRAMMAR } from '@master/css-language-service/shiki'
 
 const require = createRequire(import.meta.url)
@@ -13,10 +15,13 @@ const cssGrammarScope = 'source.css'
 const grammarSource = readFileSync(grammarPath, 'utf8')
 const sharedGrammar = JSON.parse(grammarSource)
 const cssGrammar = cssGrammars[cssGrammars.length - 1]
+const styleGrammars = new Map([...cssGrammars, ...scssGrammars, ...lessGrammars].map((entry) => [entry.scopeName, entry]))
 
 let grammar
 let nativeCSSGrammar
 let injectedCSSGrammar
+let injectedSCSSGrammar
+let injectedLESSGrammar
 
 const onigLib = Promise.resolve({
   createOnigScanner,
@@ -25,15 +30,15 @@ const onigLib = Promise.resolve({
 
 function loadGrammar(scopeName) {
   if (scopeName === grammarScope) return parseRawGrammar(grammarSource, grammarPath)
-  if (scopeName === cssGrammarScope) return parseRawGrammar(JSON.stringify(cssGrammar), 'css.tmLanguage.json')
-  return null
+  const styleGrammar = scopeName === cssGrammarScope ? cssGrammar : styleGrammars.get(scopeName)
+  return styleGrammar ? parseRawGrammar(JSON.stringify(styleGrammar), `${scopeName}.tmLanguage.json`) : null
 }
 
 function createRegistry(includeInjection = false) {
   return new Registry({
     onigLib,
     getInjections(scopeName) {
-      return includeInjection && scopeName === cssGrammarScope ? [grammarScope] : []
+      return includeInjection && styleGrammars.has(scopeName) ? [grammarScope] : []
     },
     loadGrammar
   })
@@ -48,6 +53,8 @@ beforeAll(async () => {
   grammar = await registry.loadGrammar(grammarScope)
   nativeCSSGrammar = await nativeCSSRegistry.loadGrammar(cssGrammarScope)
   injectedCSSGrammar = await injectedCSSRegistry.loadGrammar(cssGrammarScope)
+  injectedSCSSGrammar = await injectedCSSRegistry.loadGrammar('source.css.scss')
+  injectedLESSGrammar = await injectedCSSRegistry.loadGrammar('source.css.less')
 })
 
 function tokenizeWith(targetGrammar, source) {
@@ -390,4 +397,144 @@ test('does not highlight directives inside comments or quoted strings', () => {
   expect(directiveTokens).toEqual([
     expect.objectContaining({ text: '@theme' })
   ])
+})
+
+test('keeps line comments and unterminated strings on their own line', () => {
+  for (const target of [injectedSCSSGrammar, injectedLESSGrammar]) {
+    const tokens = tokenizeWith(target, `@theme {
+  // it's a comment
+  --a: 1px; // don't
+}
+@safelist "block", // it's
+  "flex";
+.after { color: red }`)
+    expectSomeScope(tokens, 'it\'s a comment', 'comment.line.double-slash.master-css')
+    expectScope(tokens, '--a', 'support.type.property-name.master-css')
+    expectScope(tokens, 'flex', 'entity.other.attribute-name.class.master-css')
+    expect(tokens.filter(({ text }) => text.includes('after')).every(({ scopes }) => scopes.some((scope) => scope.startsWith('entity.other.attribute-name.class')))).toBe(true)
+    for (const text of ['--a', 'after', 'color']) {
+      expect(tokens.some((token) => token.text.includes(text) && token.scopes.some((scope) => scope.startsWith('string')))).toBe(false)
+    }
+  }
+  for (const directive of ['@safelist "a b', '@source \'a b', '@reference "a']) {
+    const tokens = tokenizeWith(injectedCSSGrammar, `${directive}\n.after { color: red }`)
+    expectScope(tokens, 'after', 'entity.other.attribute-name.class.css')
+    expectScope(tokens, 'color', 'support.type.property-name.css')
+  }
+  const url = tokenizeWith(injectedCSSGrammar, `@theme {
+  --image: url(//cdn.test/a.png);
+  --b: 1px;
+}
+.x { @apply --card(url(https://cdn.test/b.png), 2rem); color: red }`)
+  expectNoSomeScope(url, 'cdn.test', 'comment.line.double-slash.master-css')
+  expectScope(url, '--b', 'support.type.property-name.master-css')
+  expectScope(url, 'color', 'support.type.property-name.css')
+})
+
+test('closes a conditional group that directly follows another block', () => {
+  const minified = tokenizeWith(injectedCSSGrammar, '@utility card{&:hover{color:red}@media print{color:blue}top:0}\n.after { color: red }')
+  expectScope(minified, 'media', 'keyword.control.at-rule.media.css')
+  expectScope(minified, 'print', 'support.constant.media.css')
+  expectScope(minified, 'top', 'support.type.property-name.master-css')
+  expectScope(minified, 'after', 'entity.other.attribute-name.class.css')
+  const nested = tokenizeWith(injectedCSSGrammar, '@layer base{@utility card{color:red}@theme{--a:1px}@layer x{top:0}}\n.after { color: red }')
+  expectScope(nested, '--a', 'support.type.property-name.master-css')
+  expectScope(nested, 'after', 'entity.other.attribute-name.class.css')
+})
+
+test('ends a directive without a semicolon at the block that contains it', () => {
+  for (const source of ['.x { @safelist "a" }', '.x { @apply --box }', '@mixin --y { &:hover { @contents } }', '.x { @preserve native }']) {
+    const rule = '.after { color: red }'
+    const native = tokenizeWith(nativeCSSGrammar, rule)
+    expect(tokenizeWith(injectedCSSGrammar, `${source}\n${rule}`).slice(-native.length), source).toEqual(native)
+  }
+})
+
+test('distinguishes nested type selectors from declarations', () => {
+  const tokens = tokenizeWith(injectedCSSGrammar, `@utility card {
+  a:hover { color: red; }
+  li:nth-child(2n + 1)::before { top: 0; }
+  button:focus,a:active{left:0}
+  margin:auto;p:first-child{right:0}
+  --slot: { a };
+  bottom:0
+}
+.after { color: red }`)
+  for (const name of ['a', 'li', 'button', 'p']) {
+    expectScope(tokens, name, 'entity.name.tag.master-css')
+    expectNoScope(tokens, name, 'support.type.property-name.master-css')
+  }
+  for (const name of ['hover', 'nth-child', 'focus', 'first-child']) expectScope(tokens, name, 'entity.other.attribute-name.pseudo-class.master-css')
+  for (const name of ['color', 'top', 'left', 'margin', 'right', '--slot', 'bottom']) expectScope(tokens, name, 'support.type.property-name.master-css')
+  expectScope(tokens, 'after', 'entity.other.attribute-name.class.css')
+  const interpolated = tokenizeWith(injectedSCSSGrammar, '@utility card {\n  width:calc(#{$gap} * 2);\n  height:auto;\n}')
+  for (const name of ['width', 'height']) expectScope(interpolated, name, 'support.type.property-name.master-css')
+})
+
+test('highlights directive lists, parameters and blocks across lines', () => {
+  const tokens = tokenizeWith(injectedCSSGrammar, `@safelist "fg-blue",
+  "fg-red";
+@safelist
+  keyframes
+  "fade";
+@source
+  not
+  "src";
+@custom-container --card
+  (width >= 1px);
+@mixin --size(
+  --value <integer>: 1,
+  --label: "Card"
+)
+{
+  width: var(--value);
+}
+@theme static
+{
+  --gap: 1px;
+}
+.x {
+  @apply --size(
+    3
+  );
+  color: red;
+}`)
+  expectScope(tokens, 'fg-red', 'entity.other.attribute-name.class.master-css')
+  expectScope(tokens, 'keyframes', 'storage.modifier.master-css')
+  expectNoSomeScope(tokens, 'fade', 'entity.other.attribute-name.class.master-css')
+  expectScope(tokens, 'not', 'storage.modifier.master-css')
+  expectSomeScope(tokens, 'src', 'string.quoted.double.master-css')
+  expectScope(tokens, 'width', 'support.type.property-name.media.css')
+  expectScope(tokens, '--value', 'variable.css.custom-property.master-css')
+  expectScope(tokens, '<integer>', 'support.function.misc.master-css')
+  expectScope(tokens, 'width', 'support.type.property-name.master-css')
+  expectScope(tokens, '--gap', 'support.type.property-name.master-css')
+  expectScope(tokens, '3', 'constant.numeric.master-css')
+  expectScope(tokens, 'color', 'support.type.property-name.css')
+})
+
+test('ends an incomplete directive before the next rule', () => {
+  for (const directive of ['@safelist "a"', '@source', '@utility card', '@custom-container --card', '@theme static', '@mixin --size(']) {
+    for (const [rule, scope] of [['.after { color: red }', 'entity.other.attribute-name.class.css'], ['@layer after { }', 'keyword.control.at-rule.layer.css']]) {
+      const tokens = tokenizeWith(injectedCSSGrammar, `${directive}\n${rule}`)
+      const native = tokenizeWith(nativeCSSGrammar, rule)
+      expect(tokens.slice(-native.length), `${directive} ${scope}`).toEqual(native)
+    }
+  }
+})
+
+test('leaves LESS variables that start with a directive name to LESS', () => {
+  const source = `@theme-color: #fff;
+@source-path: "x";
+@utility: 1px;
+@contents : 2px;
+.a { color: @theme-color; }`
+  const tokens = tokenizeWith(injectedLESSGrammar, source)
+  expect(tokens.filter(({ scopes }) => scopes.some((scope) => scope.endsWith('.master-css')))).toEqual([])
+  expectScope(tokenizeWith(injectedLESSGrammar, '@theme { --a: 1px; }'), '@theme', 'keyword.control.at-rule.master-css')
+})
+
+test('references every repository rule', () => {
+  const references = new Set([...grammarSource.matchAll(/"include": "#([^"]+)"/g)].map(([, name]) => name))
+  expect(Object.keys(sharedGrammar.repository).filter((name) => !references.has(name))).toEqual([])
 })

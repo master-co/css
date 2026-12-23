@@ -45,12 +45,12 @@ For project-aware tokens, create a CSS entry that imports `@master/css`, or decl
 
 ## Features
 
-- **Syntax suggestions**: Completes Master CSS utilities, values, selectors, queries, and directive syntax in configured languages.
+- **Syntax suggestions**: Completes Master CSS utilities, values, selectors, and queries in configured languages, including class lists inside CSS directives.
 - **Hover inspection**: Shows generated CSS previews for Master CSS syntax at the cursor.
 - **Syntax highlighting**: Highlights CSS directive syntax with the bundled TextMate grammar, then uses semantic tokens for embedded class lists, token-backed values, selectors, pseudo states, queries, units, important markers, and quoted strings.
 - **Embedded highlighting modes**: Highlights the active class context by default, can highlight every discovered embedded utility, or can disable embedded utility highlighting.
 - **Color support**: Shows VS Code color decorators for supported Master CSS color syntax and lets the VS Code color picker edit those values.
-- **Directive diagnostics**: Reports Master CSS directive errors in CSS, SCSS, LESS, and style blocks inside Vue, Svelte, and Astro files.
+- **Directive diagnostics**: Reports Master CSS directive errors in CSS, SCSS, LESS, and style blocks inside Vue, Svelte, and Astro files. Sass and LESS syntax is left to its preprocessor.
 - **Manifest diagnostics**: Reports project manifest loading errors without taking over ESLint class policy warnings.
 - **Directive formatting**: Formats Master CSS directives and keeps class important markers attached, such as `(background-color:transparent) !` to `(background-color:transparent)!`.
 - **Workspace-aware manifests**: Loads project manifests from the closest detected Master CSS workspace so completions and tokens reflect project tokens, utility recipes, mixins, and named conditions.
@@ -106,7 +106,7 @@ Set options in `.vscode/settings.json` or VS Code user settings with the `master
 | `masterCSS.renderSyntaxColors` | `boolean`, default `true` | Enables color information for Master CSS syntax. |
 | `masterCSS.formatDirectives` | `boolean`, default `true` | Enables Master CSS directive formatting in CSS-family documents. |
 | `masterCSS.embeddedSyntaxHighlighting` | `"active"`, `"always"`, or `"off"`; default `"active"` | Controls semantic highlighting for embedded utilities in markup and scripts. CSS directive syntax is still highlighted by the TextMate grammar. |
-| `masterCSS.workspaces` | `"auto"` or `string[]`, default `"auto"` | Configures Master CSS workspaces. Auto mode detects CSS entries and Master CSS package dependencies. |
+| `masterCSS.workspaces` | `"auto"`, `string`, or `string[]`; default `"auto"` | Configures Master CSS workspaces. Auto mode detects CSS entries and Master CSS package dependencies. Otherwise, set one glob or a list of globs relative to each workspace folder. |
 
 Default class binding and function detection:
 
@@ -215,7 +215,7 @@ Open the Command Palette and run:
 Master CSS: Restart Language Server
 ```
 
-Use this after changing dependencies, workspace layout, or project manifest files if VS Code has not reloaded the language server automatically. The extension also restarts the Master CSS language server when `masterCSS.*` settings change.
+Use this after changing dependencies, workspace layout, or project manifest files if VS Code has not reloaded the language server automatically. The server reloads project manifests when a CSS entry, one of its imports, or a `package.json` changes on disk. The extension also restarts the Master CSS language server when `masterCSS.*` settings change.
 
 ## Requirements and Limitations
 
@@ -226,7 +226,7 @@ Use this after changing dependencies, workspace layout, or project manifest file
 - Does not support VS Code virtual workspaces or untrusted workspaces.
 - Uses a TextMate injection grammar for CSS directive syntax and semantic tokens for Master CSS class-list spans. It does not contribute a custom `.mcss` language.
 
-Keep only one Master CSS language extension enabled to avoid competing language servers. See the [maintainer release notes](https://github.com/master-co/css/blob/rc/packages/vscode/RELEASE.md).
+Keep only one Master CSS language extension enabled to avoid competing language servers. See the [maintainer release notes](https://github.com/master-co/css/blob/main/packages/vscode/RELEASE.md).
 
 ## Troubleshooting
 
@@ -248,8 +248,8 @@ See the [language service guide](https://css.master.co/guide/language-service), 
 
 [Discord](https://discord.com/invite/sZNKpAAAw6) remains available for informal community chat. Official support requests belong in GitHub Discussions or Issues; Discord has no guaranteed maintainer response.
 
-<sub>Our [《 Code of Conduct 》](https://github.com/master-co/css/blob/rc/.github/CODE_OF_CONDUCT.md) applies to all Master CSS community channels.</sub>
+<sub>Our [《 Code of Conduct 》](https://github.com/master-co/css/blob/main/.github/CODE_OF_CONDUCT.md) applies to all Master CSS community channels.</sub>
 
 ## Contributing
 
-Please see our [CONTRIBUTING](https://github.com/master-co/css/blob/rc/.github/CONTRIBUTING.md) for workflow.
+Please see our [CONTRIBUTING](https://github.com/master-co/css/blob/main/.github/CONTRIBUTING.md) for workflow.

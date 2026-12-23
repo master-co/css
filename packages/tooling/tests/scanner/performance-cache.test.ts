@@ -76,6 +76,33 @@ test.each(['html', 'tsx', 'vue', 'svelte'])('caches %s extraction including comp
   }
 })
 
+test('releases the text of sources that are removed or leave a snapshot', async () => {
+  await using scanner = await new MasterCSSScanner({ manifest, verbose: 0 }).init()
+  const { extractionCache, sourceParents } = scanner as unknown as { extractionCache: Map<string, unknown>, sourceParents: Map<string, string> }
+  const content = "<template><div class=\"(display:block)\" /></template>"
+  const child = { owner: 'view', parentSource: 'page.vue' }
+  await scanner.scanSource('page.vue', content, { owner: 'view' })
+  await scanner.scanSource('page.vue', content + ' ', { owner: 'view' })
+  await scanner.scanSource('block.vue', content, child)
+  expect(extractionCache.size).toBe(2)
+  scanner.removeSource('page.vue', { owner: 'view' })
+  expect([extractionCache.size, sourceParents.size]).toEqual([0, 0])
+
+  const pending = scanner.scanSource('late.vue', content, { owner: 'view' })
+  scanner.removeSource('late.vue', { owner: 'view' })
+  await pending
+  expect(extractionCache.size).toBe(0)
+
+  await scanner.reconcileSources('view', [{ source: 'a.vue', content }, { source: 'b.vue', content }])
+  await scanner.reconcileSources('view', [{ source: 'a.vue', content }])
+  expect(extractionCache.size).toBe(1)
+  await scanner.scanSource('block.vue', content, child)
+  await scanner.scanSource('other.vue', content)
+  scanner.removeOwner('view')
+  expect([extractionCache.size, sourceParents.size]).toEqual([1, 0])
+  expect([...scanner.validClasses]).toEqual(["(display:block)"])
+})
+
 test('adapter failure leaves the source retryable', async () => {
   const scanner = await new MasterCSSScanner({ manifest, verbose: 0 }).init()
   const internals = scanner as unknown as {

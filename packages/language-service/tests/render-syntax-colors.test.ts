@@ -1,4 +1,5 @@
 import { test, it, expect, describe } from 'vitest'
+import { TextDocument } from 'vscode-languageserver-textdocument'
 
 import CSSLanguageService from './helpers/language-service'
 import getRange from '../src/utils/get-range'
@@ -344,4 +345,25 @@ describe.concurrent('color space', () => {
 test.each(['{color:#999}', 'color:#999'])('does not color an invalid class: %s', async (target) => {
   const doc = createDoc('html', `<div class="${target}"></div>`)
   expect(await createLanguageService().renderSyntaxColors(doc)).toEqual([])
+})
+
+test('locates and edits colors after escaped quotes in a script string', async () => {
+  const content = String.raw`clsx('(content:\'red\'):hover (background:url(\'a\')_#f00) (color:#0f0)', '(color:#00f)')`
+  const doc = createDoc('ts', content)
+  const languageService = createLanguageService()
+  const colors = await languageService.renderSyntaxColors(doc) ?? []
+  expect(colors.map(({ range }) => doc.getText(range))).toEqual(['#f00', '#0f0', '#00f'])
+  expect(colors[0].range.start).toEqual(doc.positionAt(content.indexOf('#f00')))
+  const [presentation] = languageService.editSyntaxColors(doc, { red: 0, green: 0, blue: 0, alpha: 1 }, colors[0].range) ?? []
+  expect(TextDocument.applyEdits(doc, [presentation.textEdit!])).toBe(content.replace('#f00', '#000000'))
+})
+
+test('locates and edits colors after a character reference', async () => {
+  const content = '<p class="(content:&quot;a&quot;) (background:url(&quot;a&quot;)_#f00) (color:#0f0)"></p>'
+  const doc = createDoc('html', content)
+  const languageService = createLanguageService()
+  const colors = await languageService.renderSyntaxColors(doc) ?? []
+  expect(colors.map(({ range }) => doc.getText(range))).toEqual(['#f00', '#0f0'])
+  const [presentation] = languageService.editSyntaxColors(doc, { red: 0, green: 0, blue: 0, alpha: 1 }, colors[0].range) ?? []
+  expect(TextDocument.applyEdits(doc, [presentation.textEdit!])).toBe(content.replace('#f00', '#000000'))
 })

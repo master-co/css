@@ -21,3 +21,22 @@ withFixture('monorepo', async (context) => {
     )
   })
 }, settings)
+
+const cases: [label: string, workspaces: MasterCSSLanguageServerSettings['workspaces'], directories: string[]][] = [
+  ['a relative path', './c', ['c']],
+  ['one glob', '{a,b}', ['a', 'b']],
+  ['an empty string', '', []],
+  ['a list of globs with an empty item', ['./c', '', 'd*'], ['c', 'd']],
+  ['an empty list', [], []],
+  ['auto', 'auto', ['a', 'b', 'c', 'd']],
+  ['no value', undefined, ['a', 'b', 'c', 'd']]
+]
+
+for (const [label, workspaces, directories] of cases) {
+  withFixture('monorepo', (context) => {
+    test(`resolves workspaces from ${label}`, ({ expect }) => {
+      expect([...context.server.workspaces.keys()].sort()).toEqual(['', ...directories]
+        .map((directory) => URI.file(resolve('tests/fixtures/monorepo', directory)).toString()))
+    })
+  }, { workspaces })
+}

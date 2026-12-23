@@ -34,3 +34,18 @@ test('document features share analysis until the document or effective settings 
   }
   expect(() => service.getClassPositions(document)).toThrow()
 })
+
+test('classAttributeBindings disables a binding or adds one', () => {
+  const session = createToolingSessionSync({ manifest: defaultManifestJSON as unknown as MasterCSSManifest })
+  const source = '<p :class="[\'block\']" x-look="[\'flex\']"></p>'
+  const document = TextDocument.create('file:///bindings.vue', 'vue', 1, source)
+  const tokens = (classAttributeBindings?: Record<string, [string, string] | false>) => {
+    const service = new MasterCSSLanguageService(classAttributeBindings ? { classAttributeBindings } : {}, { session })
+    return service.getClassPositions(document).map(({ token }) => token)
+  }
+  expect(tokens()).toEqual(['block'])
+  expect(tokens({ ':class': false })).toEqual([])
+  expect(tokens({ 'x-look': ['"', '"'] })).toEqual(['block', 'flex'])
+  expect(tokens({ ':class': ['"', '"'] })).toEqual(['block'])
+  session.dispose()
+})

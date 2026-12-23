@@ -8,6 +8,7 @@ export type {
   MasterCSSLanguageTokenFamilies,
   MasterCSSDocumentAnalysis,
   MasterCSSDocumentAnalysisRequest,
+  MasterCSSDocumentAnalysisSettings,
   MasterCSSFormatDirectivesRequest,
   MasterCSSFormatDirectivesResult,
   MasterCSSLanguageClassListContext,

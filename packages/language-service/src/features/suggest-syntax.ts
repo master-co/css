@@ -62,13 +62,15 @@ function classCompletionItem(
 /**
  * Root candidates for the class typed so far. A `(property:` head also matches the
  * bare property name, and replaces the whole typed class so its parenthesis is
- * never doubled.
+ * never doubled. `next` is the character after the cursor: a functional utility keeps
+ * the arguments that already follow it, and replaces an auto-closed `)`.
  */
 function rootCompletionItems(
   service: MasterCSSLanguageService,
   entries: readonly MasterCSSLanguageCompletionEntry[],
   query: string,
-  range?: Range
+  range?: Range,
+  next?: string
 ) {
   return sortCompletionItems(entries
     .filter(({ label }) => {
@@ -80,7 +82,13 @@ function rootCompletionItems(
       const item = classCompletionItem(service, entry)
       if (range) {
         item.filterText = entry.label.startsWith('(') && !query.startsWith('(') ? entry.label.slice(1) : entry.label
-        item.textEdit = { range, newText: item.insertText ?? entry.label }
+        const hasArguments = entry.kind === 'function' && next === '(' && !query.includes('(')
+        const isClosed = entry.kind === 'function' && next === ')' && query.endsWith('(')
+        item.textEdit = {
+          range: isClosed ? { ...range, end: { ...range.end, character: range.end.character + 1 } } : range,
+          newText: hasArguments ? entry.label.slice(0, -2) : item.insertText ?? entry.label
+        }
+        if (hasArguments) item.insertTextFormat = undefined
         item.insertText = undefined
       }
       return item
@@ -227,5 +235,5 @@ export default function suggestSyntax(
     return []
   }
   if (suffix || inspection.kind === 'declaration') return []
-  return rootCompletionItems(this, entries, field, typed)
+  return rootCompletionItems(this, entries, field, typed, document.getText()[offset])
 }

@@ -24,15 +24,22 @@ export interface MasterCSSLanguageClassPosition {
   readonly token: string
 }
 
+/** The places of a source that hold class lists, added to those every document has. */
+export interface MasterCSSDocumentAnalysisSettings {
+  readonly classAttributes?: readonly string[]
+  readonly classFunctions?: readonly string[]
+  readonly classDeclarations?: readonly string[]
+  /** The delimiters of each class binding, or `false` for one to leave out. */
+  readonly classAttributeBindings?: Readonly<Record<string, readonly [string, string] | false>>
+  /** Leave out strings passed to a function that is not a class function. */
+  readonly knownCallsOnly?: boolean
+}
+
 export interface MasterCSSDocumentAnalysisRequest {
   readonly source: string
   readonly languageId: string
   readonly hostRanges?: readonly MasterCSSLanguageClassListContext[]
-  readonly settings?: Readonly<{
-    classAttributes?: readonly string[]
-    classFunctions?: readonly string[]
-    classDeclarations?: readonly string[]
-  }>
+  readonly settings?: MasterCSSDocumentAnalysisSettings
 }
 
 export interface MasterCSSDocumentAnalysis {
@@ -75,7 +82,9 @@ export interface MasterCSSNativeDeclarationCompletion {
 export interface MasterCSSFormatDirectivesRequest {
   readonly source: string
   readonly range?: Readonly<{ start: number, end: number }>
-  readonly styleRanges?: readonly Readonly<{ start: number, end: number }>[]
+  readonly styleRanges?: readonly Readonly<{ start: number, end: number, lineComments?: boolean }>[]
+  /** Whether the source has the `//` comments of Sass and Less. */
+  readonly lineComments?: boolean
 }
 
 export interface MasterCSSFormatDirectivesResult {

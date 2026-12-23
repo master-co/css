@@ -94,6 +94,24 @@ test('overlapping snapshots and updates converge to the latest owner contents', 
   expect([...scanner.validClasses]).toEqual([])
 })
 
+test('a source that fails to parse during a snapshot keeps the contribution of the snapshot', async () => {
+  await using scanner = await new MasterCSSScanner({ manifest, verbose: 0 }).init()
+  const sources = [
+    { source: 'a.html', content: '<div class="(display:block)"/>' },
+    { source: 'b.svelte', content: '<div class="(display:grid)"/>' }
+  ]
+  await scanner.reconcileSources('project', sources)
+  const snapshot = scanner.reconcileSources('project', sources)
+  const failed = scanner.scanSource('b.svelte', '<div class="(display:grid)" {')
+  await expect(failed).rejects.toThrow()
+  await snapshot
+  expect([...scanner.validClasses]).toEqual(["(display:block)", "(display:grid)"])
+  const pending = scanner.reconcileSources('project', sources)
+  const update = scanner.scanSource('b.svelte', '<div class="(display:flex)"/>')
+  await Promise.all([pending, update])
+  expect([...scanner.validClasses]).toEqual(["(display:block)", "(display:flex)"])
+})
+
 test('failed source and snapshot parsing preserve successful virtual-source ancestry', async () => {
   await using scanner = await new MasterCSSScanner({ manifest, verbose: 0 }).init()
   await scanner.scanSource('parent.html', "<div class=\"(display:block)\"/>")

@@ -8,7 +8,7 @@
 
 - LSP server lifecycle.
 - Workspace folder initialization and closest-workspace selection.
-- Manifest entry loading and restart behavior.
+- Manifest entry loading and reloads after saves, watched-file, settings, and workspace-folder changes.
 - Completion, hover, document color, color presentation, and semantic token request handlers.
 
 ## Does Not Own
@@ -37,7 +37,9 @@
 - `workspaces: 'auto'` discovery from manifest entry files and package dependencies.
 - Closest workspace selection for monorepos.
 - Manifest loading through `@master/css-compiler/project`.
-- Restart behavior after manifest or settings saves.
+- Reloads replace every workspace object. Request handlers must take the document and service from `getReadyDocument()`, which waits for a reload and for the service.
+- Reloads must work with standard LSP messages; `masterCSS/restart` is an optional VS Code request.
+- SCSS and LESS sources reach the CSS compiler with preprocessor statements blanked at the same length; keep offsets intact and drop errors that depend on generated CSS.
 - Advertising LSP capabilities that are not implemented and tested.
 
 ## Safe Changes
@@ -62,4 +64,4 @@ bun run --filter @master/css-language-server type-check
 bun run --filter @master/css-language-server build
 ```
 
-Use or extend `tests/custom-workspace.test.ts`, `tests/monorepo.test.ts`, and `tests/fixtures`.
+Use or extend `tests/custom-workspace.test.ts`, `tests/monorepo.test.ts`, `tests/project-changes.test.ts`, and `tests/fixtures`. `startClient()` in `tests/connection.ts` drives a server over a temporary project with standard messages.

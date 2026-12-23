@@ -204,11 +204,14 @@ export class MasterCSSScanner extends EventEmitter implements AsyncDisposable {
   private lifecycleGeneration = 0
   private sourcePolicy?: SourcePolicy
   private sourceRevisions = new Map<string, number>()
+  /** The revision at which each source was last removed. */
+  private sourceRemovals = new Map<string, number>()
   private ownerRevisions = new Map<string, number>()
   private ownerSnapshots = new Map<string, Promise<unknown>>()
   private sourceParents = new Map<string, string>()
   private committedSources = new Map<string, string>()
-  private extractionCache = new Map<string, { content: string, candidates: string[] }>()
+  /** The last extraction of each source, under the same keys as `sourceRevisions`. */
+  private extractionCache = new Map<string, { options: string, content: string, candidates: string[] }>()
 
   /** Precompiled minimatch patterns for per-module allow/exclude checks. */
   private sourceMatchers?: SourceMatchers
@@ -263,6 +266,7 @@ export class MasterCSSScanner extends EventEmitter implements AsyncDisposable {
     this.committedSources.clear()
     this.extractionCache.clear()
     this.sourceRevisions.clear()
+    this.sourceRemovals.clear()
     this.ownerRevisions.clear()
     this.ownerSnapshots.clear()
     this.sourceParents.clear()
@@ -299,6 +303,7 @@ export class MasterCSSScanner extends EventEmitter implements AsyncDisposable {
     this.committedSources.clear()
     this.extractionCache.clear()
     this.sourceRevisions.clear()
+    this.sourceRemovals.clear()
     this.ownerRevisions.clear()
     this.ownerSnapshots.clear()
     this.sourceParents.clear()
@@ -326,6 +331,7 @@ export class MasterCSSScanner extends EventEmitter implements AsyncDisposable {
     this.committedSources.clear()
     this.extractionCache.clear()
     this.sourceRevisions.clear()
+    this.sourceRemovals.clear()
     this.ownerRevisions.clear()
     this.ownerSnapshots.clear()
     this.sourceParents.clear()
@@ -367,12 +373,14 @@ export class MasterCSSScanner extends EventEmitter implements AsyncDisposable {
   }
 
   private async extractCandidates(source: string, content: string, options: ScannerSourceOptions) {
-    const key = JSON.stringify([options.owner ?? 'project', source, options.kind ?? 'auto', options.extractor ?? ''])
+    const key = JSON.stringify([options.owner ?? 'project', source])
+    const identity = JSON.stringify([options.kind ?? 'auto', options.extractor ?? ''])
     const cached = this.extractionCache.get(key)
-    if (cached?.content === content) return cached.candidates
+    if (cached?.content === content && cached.options === identity) return cached.candidates
+    const removal = this.sourceRemovals.get(key)
     const adapter = options.kind && options.kind !== 'auto' ? undefined : this.resolveSourceAdapter(source)
     const candidates = adapter ? await adapter.extract({ source, content }) : this.getBindingSession().extractCandidates(source, content, options)
-    this.extractionCache.set(key, { content, candidates })
+    if (this.sourceRemovals.get(key) === removal) this.extractionCache.set(key, { options: identity, content, candidates })
     return candidates
   }
 
@@ -406,10 +414,35 @@ export class MasterCSSScanner extends EventEmitter implements AsyncDisposable {
   }
 
   removeSource(source: string, options: ScannerSourceOptions = {}): MasterCSSScannerSourceResult {
-    const key = JSON.stringify([options.owner ?? 'project', source])
-    this.sourceRevisions.set(key, (this.sourceRevisions.get(key) ?? 0) + 1)
+    const owner = options.owner ?? 'project'
+    const key = JSON.stringify([owner, source])
+    const revision = (this.sourceRevisions.get(key) ?? 0) + 1
+    this.sourceRevisions.set(key, revision)
+    this.sourceRemovals.set(key, revision)
     this.committedSources.clear()
+    this.releaseSource(owner, source)
     return this.applyUpdate(this.getBindingSession().removeSource(source, options))
+  }
+
+  /** Drops the text and the parent kept for a source and its virtual descendants. */
+  private releaseSource(owner: string, source: string) {
+    const key = JSON.stringify([owner, source])
+    this.extractionCache.delete(key)
+    this.sourceParents.delete(key)
+    for (const [child, parent] of this.sourceParents) {
+      if (parent !== source) continue
+      const [childOwner, childSource] = JSON.parse(child) as [string, string]
+      if (childOwner === owner) this.releaseSource(owner, childSource)
+    }
+  }
+
+  /** Drops the text and the parents kept for the sources of an owner that it no longer has. */
+  private releaseOwner(owner: string, retained = new Set<string>()) {
+    for (const sources of [this.extractionCache, this.sourceParents]) {
+      for (const key of sources.keys()) {
+        if (!retained.has(key) && (JSON.parse(key) as [string, string])[0] === owner) sources.delete(key)
+      }
+    }
   }
 
   private sourceAncestors(owner: string, source: string, proposed = new Map<string, string | undefined>()): [string, number][] {
@@ -446,19 +479,26 @@ export class MasterCSSScanner extends EventEmitter implements AsyncDisposable {
       return { ...input, options, candidates: input.candidates ?? await this.extractCandidates(input.source, input.content, options), blocklist: input.blocklist ?? serializeScannerBlocklist(this.options.blocklist) }
     }))
     if (generation !== this.lifecycleGeneration || revision !== this.ownerRevisions.get(owner)) return { changed: false, sourceChanged: false, candidates: prepared.flatMap(input => input.candidates) }
+    // A source removed meanwhile stays removed. One that is being scanned keeps this
+    // input: the scan replaces it once it succeeds, and may fail.
     const retained = prepared.filter(input =>
-      revisions.get(input.source)!.every(([key, revision]) => (this.sourceRevisions.get(key) ?? 0) === revision)
+      revisions.get(input.source)!.every(([key, revision]) => (this.sourceRemovals.get(key) ?? 0) <= revision)
     )
     const update = this.getBindingSession().reconcileSources(owner, retained)
     this.committedSources.clear()
-    for (const key of this.sourceParents.keys()) if (JSON.parse(key)[0] === owner) this.sourceParents.delete(key)
-    for (const input of retained) if (input.options.parentSource) this.sourceParents.set(JSON.stringify([owner, input.source]), input.options.parentSource)
+    this.releaseOwner(owner, new Set(retained.map(input => JSON.stringify([owner, input.source]))))
+    for (const input of retained) {
+      const key = JSON.stringify([owner, input.source])
+      if (input.options.parentSource) this.sourceParents.set(key, input.options.parentSource)
+      else this.sourceParents.delete(key)
+    }
     return this.applyUpdate(update)
   }
 
   removeOwner(owner: string): MasterCSSScannerSourceResult {
     this.ownerRevisions.set(owner, (this.ownerRevisions.get(owner) ?? 0) + 1)
     this.committedSources.clear()
+    this.releaseOwner(owner)
     return this.applyUpdate(this.getBindingSession().removeOwner(owner))
   }
 

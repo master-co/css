@@ -5,6 +5,7 @@ import { bindLanguageSession, type LanguageSession } from './session'
 import type {
   MasterCSSDocumentAnalysis,
   MasterCSSDocumentAnalysisRequest,
+  MasterCSSDocumentAnalysisSettings,
   MasterCSSFormatDirectivesRequest,
   MasterCSSFormatDirectivesResult
 } from './contracts'
@@ -55,6 +56,7 @@ export {
   getMasterCSSSemanticTokenScopeKeys,
   MASTER_CSS_SEMANTIC_TOKEN_SCOPE_MAP
 } from './semantic/scopes'
+export { collectStyleElements, type MasterCSSStyleElement } from './style-elements'
 export type {
   MasterCSSTokenFamily,
   MasterCSSLanguageTokenFamilies,

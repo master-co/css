@@ -1,4 +1,5 @@
 import type { MasterCSSManifest } from '@master/css-schema/manifest'
+import { createDefu } from 'defu'
 import {
   CLASS_ATTRIBUTES,
   CLASS_DECLARATIONS,
@@ -81,4 +82,11 @@ export const defaultLanguageServiceSettings: Readonly<MasterCSSLanguageServiceSe
   editSyntaxColors: true,
   formatDirectives: true,
   embeddedSyntaxHighlighting: 'active'
+})
+
+/** Fills in missing settings; a class binding replaces its default delimiters instead of extending the pair. */
+export const mergeSettings = createDefu((settings, key, value, namespace) => {
+  if (namespace !== 'classAttributeBindings') return
+  settings[key] = value
+  return true
 })

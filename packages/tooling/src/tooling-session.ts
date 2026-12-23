@@ -15,6 +15,7 @@ import {
   bindLanguageSession,
   type LanguageSession
 } from './language/session'
+import { defaultClassLintSettings } from './lint/constants'
 import {
   bindLintSession,
   type LintSession
@@ -47,6 +48,7 @@ import type { CanonicalClassNameOptions } from './lint/contracts'
 import type {
   MasterCSSDocumentAnalysis,
   MasterCSSDocumentAnalysisRequest,
+  MasterCSSDocumentAnalysisSettings,
   MasterCSSFormatDirectivesRequest,
   MasterCSSFormatDirectivesResult,
   MasterCSSLanguageClassifications,
@@ -153,9 +155,21 @@ export class MasterCSSToolingSession implements Disposable {
     return freezeToolingResult(this.parts.lint.tokenizeClassList(classList, unescape))
   }
 
-  analyzeLintDocument(source: string, languageId: string): MasterCSSLintDocumentAnalysis {
+  /** `settings` names the places that hold class lists; the defaults are those of the editor. */
+  analyzeLintDocument(
+    source: string,
+    languageId: string,
+    settings: MasterCSSDocumentAnalysisSettings = defaultClassLintSettings
+  ): MasterCSSLintDocumentAnalysis {
     this.assertActive()
-    return freezeToolingResult(this.parts.lint.analyzeDocument(source, languageId))
+    return freezeToolingResult(this.parts.lint.analyzeDocument(source, languageId, {
+      classAttributes: settings.classAttributes,
+      classFunctions: settings.classFunctions,
+      classDeclarations: settings.classDeclarations,
+      classAttributeBindings: settings.classAttributeBindings,
+      // A fix must not rewrite the key or message another function receives.
+      knownCallsOnly: settings.knownCallsOnly ?? true
+    }))
   }
 
   analyzeLintClassList(

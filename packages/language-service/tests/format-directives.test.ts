@@ -84,3 +84,30 @@ test.concurrent('respects range formatting', () => {
   }) ?? []
   expect(applyTextEdits(source, edits, doc)).toBe(".a { @safelist \"bg-red !\"; }\n.b { @safelist \"bg-blue!\"; }")
 })
+
+test('Sass and Less line comments do not hide the directives after them', () => {
+  const source = '// it\'s\n@theme   static{--a:1px} // "x\n@theme // note\n  static {--b:1px}\n'
+  const expected = source.replace('@theme   static{', '@theme static {')
+  expect(format('scss', source)).toBe(expected)
+  expect(format('less', source)).toBe(expected)
+  expect(format('vue', `<style lang="scss">\n${source}</style>`)).toBe(`<style lang="scss">\n${expected}</style>`)
+})
+
+test('formats only real style elements', () => {
+  const directive = '@theme   static{--a:1px}'
+  const formatted = '@theme static {--a:1px}'
+  expect(format('vue', `<!-- <style>${directive}</style> -->`)).toBe(`<!-- <style>${directive}</style> -->`)
+  expect(format('vue', `<style lang="scss" data-a="a>b">${directive}</style>`))
+    .toBe(`<style lang="scss" data-a="a>b">${formatted}</style>`)
+  // A component without a style element holds no style sheet.
+  expect(format('vue', `<p>\n${directive}</p>`)).toBe(`<p>\n${directive}</p>`)
+})
+
+test.concurrent('leaves Sass and Less interpolations and no-break spaces as authored', ({ expect }) => {
+  for (const [language, source] of [
+    ['scss', '.a { @apply   block #{$x}; }'],
+    ['less', '.a { @apply   block @{x}; }'],
+    ['css', '@safelist "(content:\'a\u00a0b\') block";']
+  ] as const) expect(format(language, source)).toBe(source)
+  expect(format('scss', '.a { @apply   block; width: #{$x}; }')).toBe('.a { @apply block; width: #{$x}; }')
+})

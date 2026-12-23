@@ -70,6 +70,21 @@ const languageServer = new MasterCSSLanguageServer(connection, customSettings)
 
 Diagnostics are intentionally limited to language-server-owned behavior: CSS directive diagnostics and project manifest loading diagnostics. Class syntax and policy rules such as sorting, canonical class preference, conflict detection, invalid classes, and raw-value approval are owned by `@master/eslint-plugin-css`.
 
+In SCSS and LESS, including `<style lang>` blocks, the server only reports errors in Master CSS directives that contain plain CSS. Syntax that the preprocessor generates or checks is left to the preprocessor. Documents that `exclude` matches get no diagnostics.
+
+## Project changes
+
+The server rediscovers its workspaces, reloads their manifests, and publishes new diagnostics when:
+
+- A `.css` document is saved.
+- The client reports a changed manifest entry, stylesheet dependency, or `package.json` through `workspace/didChangeWatchedFiles`. The server registers these watchers itself when the client supports dynamic registration.
+- Settings change through `workspace/didChangeConfiguration`, either in its `masterCSS` value or through `workspace/configuration` when the client supports it.
+- Workspace folders are added or removed.
+
+`embeddedSyntaxHighlighting` and `formatDirectives` decide which capabilities the server advertises, so a client must restart the server to change those capabilities. The server also sends a `masterCSS/restart` request that the VS Code extension handles. Other clients can ignore it.
+
+Clients without workspace folders can name their project with `rootUri` or `rootPath`.
+
 ## Semantic tokens
 
 The language server supports full-document and active-position semantic tokens.
@@ -96,7 +111,7 @@ import { defaultLanguageServerSettings } from '@master/css-language-server'
 
 | Setting | Type | Default | Description |
 | --- | --- | --- | --- |
-| `workspaces` | `FastGlobPattern[] \| 'auto'` | `'auto'` | Workspace roots where independent language services are created. The root workspace is always included. |
+| `workspaces` | `'auto' \| FastGlobPattern \| FastGlobPattern[]` | `'auto'` | Workspace roots where independent language services are created, as one glob or a list of globs relative to each workspace folder. The root workspace is always included. |
 | `verbose` | `boolean` | `false` | Print server logs. |
 | `formatDirectives` | `boolean` | `true` | Enables LSP document and range formatting for Master CSS directives. |
 | `embeddedSyntaxHighlighting` | `'active' \| 'always' \| 'off'` | `'active'` | Inherited language-service semantic token mode. |

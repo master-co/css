@@ -1,4 +1,4 @@
-import { createConnection, TextDocuments, InitializeParams, InitializeResult, WorkspaceFolder, Connection, ClientCapabilities, TextDocumentChangeEvent, DidChangeConfigurationParams, HoverParams, CompletionParams, DocumentColorParams, ColorPresentationParams, DocumentFormattingParams, DocumentRangeFormattingParams, RemoteConsole, SemanticTokensParams, TextDocumentPositionParams, DiagnosticSeverity, TextDocumentSyncKind, type Disposable as LSPDisposable, type Diagnostic, type DiagnosticRelatedInformation, type Range, type ServerCapabilities, type TextEdit } from 'vscode-languageserver/node'
+import { createConnection, TextDocuments, InitializeParams, InitializeResult, WorkspaceFolder, Connection, ClientCapabilities, TextDocumentChangeEvent, DidChangeConfigurationParams, DidChangeWatchedFilesNotification, DidChangeWatchedFilesParams, FileChangeType, type FileEvent, WorkspaceFoldersChangeEvent, HoverParams, CompletionParams, DocumentColorParams, ColorPresentationParams, DocumentFormattingParams, DocumentRangeFormattingParams, RemoteConsole, SemanticTokensParams, TextDocumentPositionParams, DiagnosticSeverity, TextDocumentSyncKind, type Disposable as LSPDisposable, type Diagnostic, type DiagnosticRelatedInformation, type Range, type ServerCapabilities, type TextEdit } from 'vscode-languageserver/node'
 import type { Hover, CompletionItem, ColorInformation, ColorPresentation, SemanticTokens } from 'vscode-languageserver/node'
 import { TextDocument } from 'vscode-languageserver-textdocument'
 import path from 'node:path'
@@ -14,8 +14,7 @@ import { discoverBuildWorkspaceDirectories } from '@master/css-internal/workspac
 import {
   resolveMasterCSSWorkspacePackages
 } from '@master/css-internal/workspace'
-import { defu } from 'defu'
-import { defaultLanguageServerSettings } from './settings'
+import { defaultLanguageServerSettings, mergeSettings } from './settings'
 import type { MasterCSSManifest } from '@master/css-schema/manifest'
 import defaultManifestJSON from '@master/css-preset/default-manifest.json' with { type: 'json' }
 import {
@@ -61,10 +60,13 @@ export declare interface MasterCSSWorkspace {
   languageService?: MasterCSSLanguageService
   languageServiceSettings: MasterCSSLanguageServerSettings
   baseManifest?: MasterCSSManifest
+  /** The compiled project, whose definitions every stylesheet of the workspace can use. */
+  projectManifest?: MasterCSSManifest
   manifestResolution?: MasterCSSWorkspacePackageResolution
   manifestSource?: 'workspace' | 'bundled'
   manifestErrors?: unknown[]
   planEntries?: string[]
+  planDependencies?: readonly string[]
   designSystemFiles?: readonly string[]
 }
 
@@ -98,6 +100,7 @@ const SERVER_CAPABILITIES: ServerCapabilities = {
   workspace: {
     workspaceFolders: {
       supported: true,
+      changeNotifications: true
     },
   }
 }
@@ -108,7 +111,8 @@ import {
   getMasterCSSDiagnostics,
   isCSSDiagnosticDocument,
   toCSSDirectiveError,
-  toLSPDiagnosticSeverity
+  toLSPDiagnosticSeverity,
+  usesPreprocessorSyntax
 } from './diagnostics'
 function getInitializationSettings(initializationOptions: unknown): MasterCSSLanguageServerSettings | undefined {
   if (!initializationOptions || typeof initializationOptions !== 'object') return
@@ -146,16 +150,13 @@ function containsFilePath(parentPath: string, childPath: string) {
     )
 }
 
+/** Directories that hold installed packages or build output, which workspace discovery skips. */
+const OUTPUT_DIRECTORY_RE = /(?:^|[\\/])(?:node_modules|dist|out|\.master|\.next|\.nuxt|\.svelte-kit)[\\/]/
+
 export class MasterCSSLanguageServer implements Disposable {
   workspaceFolders: WorkspaceFolder[] = []
   workspaces = new Map<string, MasterCSSWorkspace>()
-  globalWorkspace: MasterCSSWorkspace = {
-    uri: '',
-    openedTextDocuments: [],
-    languageServiceSettings: this.settings as MasterCSSLanguageServerSettings,
-    baseManifest: defaultManifest,
-    manifestSource: 'bundled'
-  }
+  globalWorkspace: MasterCSSWorkspace = this.createGlobalWorkspace()
   documents: TextDocuments<TextDocument>
   initializing?: Promise<void>
   clientCapabilities: ClientCapabilities = {}
@@ -163,6 +164,7 @@ export class MasterCSSLanguageServer implements Disposable {
   console: RemoteConsole
   private disposables: LSPDisposable[] = []
   private workspaceLanguageServiceInitializations = new Map<MasterCSSWorkspace, Promise<void>>()
+  private queuedReload?: Promise<void>
   private disposed = false
 
   constructor(
@@ -172,8 +174,8 @@ export class MasterCSSLanguageServer implements Disposable {
     public customSettings?: MasterCSSLanguageServerSettings
   ) {
     this.documents = new TextDocuments(TextDocument)
-    this.settings = defu(
-      this.customSettings,
+    this.settings = mergeSettings(
+      this.customSettings ?? {},
       defaultLanguageServerSettings
     ) as MasterCSSLanguageServerSettings
     this.globalWorkspace.languageServiceSettings = this.settings as MasterCSSLanguageServerSettings
@@ -193,6 +195,7 @@ export class MasterCSSLanguageServer implements Disposable {
       this.documents.onDidClose(this.onDidClose.bind(this)),
       this.documents.listen(this.connection),
       this.connection.onDidChangeConfiguration(this.onDidChangeConfiguration.bind(this)),
+      this.connection.onDidChangeWatchedFiles(this.onDidChangeWatchedFiles.bind(this)),
       this.connection.onHover(this.onHover.bind(this)),
       this.connection.onDefinition(this.onDefinition.bind(this)),
       this.connection.onCompletion(this.onCompletion.bind(this)),
@@ -204,7 +207,7 @@ export class MasterCSSLanguageServer implements Disposable {
       this.connection.onRequest(DOCUMENT_SEMANTIC_TOKENS_REQUEST, this.onDocumentSemanticTokens.bind(this)),
       this.connection.onRequest(ACTIVE_SEMANTIC_TOKENS_REQUEST, this.onActiveSemanticTokens.bind(this)),
       this.connection.onInitialize(this.onInitialize.bind(this)),
-      this.connection.onInitialized(() => this.init())
+      this.connection.onInitialized(this.onInitialized.bind(this))
     )
     this.connection.listen()
   }
@@ -220,19 +223,94 @@ export class MasterCSSLanguageServer implements Disposable {
       })
   }
 
+  /**
+   * Rediscovers the workspaces, then rebuilds the services and diagnostics of open documents.
+   * Requests wait for the discovery through `init()`. Reloads that arrive before a queued one starts share it.
+   */
+  private reloadWorkspaces() {
+    if (this.queuedReload) return this.queuedReload
+    this.initializing = Promise.resolve(this.initializing)
+      .catch(() => undefined)
+      .then(() => {
+        this.queuedReload = undefined
+        return this.rediscoverWorkspaces()
+      })
+      .catch((error: unknown) => this.console.error(`Failed to reload workspaces: ${error instanceof Error ? error.stack : String(error)}`))
+    return this.queuedReload = this.initializing.then(() => this.refreshOpenedTextDocuments())
+  }
+
+  private async rediscoverWorkspaces() {
+    const workspaces = new Map<string, MasterCSSWorkspace>()
+    await Promise.all(this.workspaceFolders.map((folder) => this.initWorkspaceFolder(folder.uri, workspaces)))
+    if (this.disposed) return
+    const previousWorkspaces = [this.globalWorkspace, ...this.workspaces.values()]
+    this.globalWorkspace = this.createGlobalWorkspace()
+    this.workspaces = workspaces
+    for (const workspace of previousWorkspaces) {
+      const documents = workspace.openedTextDocuments
+      // An initialization still running for this workspace releases its service once no document uses it.
+      workspace.openedTextDocuments = []
+      this.destroyLanguageService(workspace)
+      for (const document of documents) this.findClosestWorkspace(document.uri).openedTextDocuments.push(document)
+    }
+  }
+
+  private async refreshOpenedTextDocuments() {
+    for (const workspace of [this.globalWorkspace, ...this.workspaces.values()]) {
+      if (this.disposed) return
+      if (!workspace.openedTextDocuments.length) continue
+      try {
+        await this.ensureWorkspaceLanguageService(workspace)
+      } catch (error) {
+        this.console.error(error instanceof Error ? error.stack || error.message : String(error))
+        continue
+      }
+      if (this.disposed) return
+      for (const document of workspace.openedTextDocuments) this.publishDiagnostics(document, workspace)
+    }
+    this.refreshSemanticTokens()
+  }
+
+  private createGlobalWorkspace(): MasterCSSWorkspace {
+    return {
+      uri: '',
+      openedTextDocuments: [],
+      languageServiceSettings: this.settings as MasterCSSLanguageServerSettings,
+      baseManifest: defaultManifest,
+      manifestSource: 'bundled'
+    }
+  }
+
+  private async onInitialized() {
+    const capabilities = this.clientCapabilities.workspace
+    if (capabilities?.workspaceFolders) {
+      this.disposables.push(this.connection.workspace.onDidChangeWorkspaceFolders(this.onDidChangeWorkspaceFolders.bind(this)))
+    }
+    if (capabilities?.didChangeWatchedFiles?.dynamicRegistration) {
+      this.connection.client.register(DidChangeWatchedFilesNotification.type, {
+        watchers: [{ globPattern: '**/*.css' }, { globPattern: '**/package.json' }]
+      }).catch((error: unknown) => this.console.error(`Failed to watch project files: ${String(error)}`))
+    }
+    await this.init()
+  }
+
   onInitialize(params: InitializeParams): InitializeResult {
     this.clientCapabilities = params.capabilities
     const initializationSettings = getInitializationSettings(params.initializationOptions)
     if (initializationSettings) {
-      this.customSettings = defu(initializationSettings, this.customSettings) as MasterCSSLanguageServerSettings
-      this.settings = defu(
+      this.customSettings = mergeSettings(initializationSettings, this.customSettings) as MasterCSSLanguageServerSettings
+      this.settings = mergeSettings(
         this.customSettings,
         defaultLanguageServerSettings
       ) as MasterCSSLanguageServerSettings
       this.globalWorkspace.languageServiceSettings = this.settings as MasterCSSLanguageServerSettings
     }
+    // Clients without workspace folders name their only project with one of the older root fields.
+    const rootUri = params.rootUri ?? (params.rootPath ? URI.file(params.rootPath).toString() : undefined)
     if (params.workspaceFolders?.length) {
       this.workspaceFolders = params.workspaceFolders
+    } else if (rootUri) {
+      this.workspaceFolders = [{ uri: rootUri, name: path.basename(URI.parse(rootUri).fsPath) }]
     }
     const capabilities = {
       ...SERVER_CAPABILITIES
@@ -249,87 +327,78 @@ export class MasterCSSLanguageServer implements Disposable {
     }
   }
 
+  /** The open document of a request with its language service, once that service is ready. */
+  private async getReadyDocument(uri: string) {
+    let workspace: MasterCSSWorkspace
+    do {
+      await this.init()
+      workspace = this.findClosestWorkspace(uri)
+      const document = this.documents.get(uri)
+        ?? workspace.openedTextDocuments.find((document) => document.uri === uri)
+      if (!document || this.disposed) return
+      try {
+        await this.ensureWorkspaceLanguageService(workspace)
+      } catch (error) {
+        this.console.error(error instanceof Error ? error.stack || error.message : String(error))
+        return
+      }
+      if (workspace.languageService) return { document, service: workspace.languageService }
+      // A reload replaced this workspace while its service was starting.
+    } while (workspace !== this.findClosestWorkspace(uri))
+  }
+
   async onHover(params: HoverParams): Promise<Hover | undefined> {
-    await this.init()
-    const workspace = this.findClosestWorkspace(params.textDocument.uri)
-    if (workspace?.languageService) {
-      const document = this.documents.get(params.textDocument.uri)
-      if (document) return workspace.languageService.inspectSyntax(document, params.position)
-    }
+    const context = await this.getReadyDocument(params.textDocument.uri)
+    return context?.service.inspectSyntax(context.document, params.position)
   }
 
   async onDefinition(params: TextDocumentPositionParams) {
-    await this.init()
-    const service = this.findClosestWorkspace(params.textDocument.uri)?.languageService
-    const document = this.documents.get(params.textDocument.uri)
-    if (!service || !document) return
+    const context = await this.getReadyDocument(params.textDocument.uri)
+    if (!context?.service.isDocumentAccepted(context.document)) return
+    const { document, service } = context
     const position = service.getClassPosition(document, params.position)
     if (!position) return
     const source = service.session.inspectClassName(position.token).definitionSource
     if (!source?.file) return
     const uri = URI.file(source.file).toString()
-    const target = this.documents.get(uri) ?? TextDocument.create(uri, 'css', 0, await readFile(source.file, 'utf8'))
-    return { uri, range: { start: target.positionAt(source.range.start), end: target.positionAt(source.range.end) } }
+    // The range belongs to the saved file, so unsaved edits can only move its text.
+    const saved = TextDocument.create(uri, 'css', 0, await readFile(source.file, 'utf8'))
+    const definition = saved.getText().slice(source.range.start, source.range.end)
+    const opened = this.documents.get(uri)
+    const moved = opened && definition && opened.getText() !== saved.getText() ? opened.getText().indexOf(definition) : -1
+    const target = opened && moved >= 0 ? opened : saved
+    const start = moved >= 0 ? moved : source.range.start
+    return { uri, range: { start: target.positionAt(start), end: target.positionAt(start + definition.length) } }
   }
 
   async onCompletion(params: CompletionParams): Promise<CompletionItem[] | undefined> {
-    await this.init()
-    const workspace = this.findClosestWorkspace(params.textDocument.uri)
-    if (workspace?.languageService) {
-      const document = this.documents.get(params.textDocument.uri)
-      if (document) return workspace.languageService.suggestSyntax(document, params.position, params.context)
-    }
+    const context = await this.getReadyDocument(params.textDocument.uri)
+    return context?.service.suggestSyntax(context.document, params.position, params.context)
   }
 
   async onDocumentColor(params: DocumentColorParams): Promise<ColorInformation[]> {
-    await this.init()
-    const workspace = this.findClosestWorkspace(params.textDocument.uri)
-    if (workspace?.languageService) {
-      const document = this.documents.get(params.textDocument.uri)
-      if (document) return (await workspace.languageService.renderSyntaxColors(document)) ?? []
-    }
-    return []
+    const context = await this.getReadyDocument(params.textDocument.uri)
+    return await context?.service.renderSyntaxColors(context.document) ?? []
   }
 
   async onColorPresentation(params: ColorPresentationParams): Promise<ColorPresentation[]> {
-    await this.init()
-    const workspace = this.findClosestWorkspace(params.textDocument.uri)
-    if (workspace?.languageService) {
-      const document = this.documents.get(params.textDocument.uri)
-      if (document) return workspace.languageService.editSyntaxColors(document, params.color, params.range) ?? []
-    }
-    return []
-  }
-
-  private getWorkspaceDocument(uri: string) {
-    const workspace = this.findClosestWorkspace(uri)
-    if (!workspace?.languageService) return
-    const document = this.documents.get(uri)
-      ?? workspace.openedTextDocuments.find((document) => document.uri === uri)
-    if (!document) return
-    return {
-      workspace,
-      document
-    }
+    const context = await this.getReadyDocument(params.textDocument.uri)
+    return context?.service.editSyntaxColors(context.document, params.color, params.range) ?? []
   }
 
   async onDocumentFormatting(params: DocumentFormattingParams): Promise<TextEdit[]> {
-    await this.init()
-    const context = this.getWorkspaceDocument(params.textDocument.uri)
-    return context?.workspace.languageService?.formatDirectives(context.document) ?? []
+    const context = await this.getReadyDocument(params.textDocument.uri)
+    return context?.service.formatDirectives(context.document) ?? []
   }
 
   async onDocumentRangeFormatting(params: DocumentRangeFormattingParams): Promise<TextEdit[]> {
-    await this.init()
-    const context = this.getWorkspaceDocument(params.textDocument.uri)
-    return context?.workspace.languageService?.formatDirectives(context.document, params.range) ?? []
+    const context = await this.getReadyDocument(params.textDocument.uri)
+    return context?.service.formatDirectives(context.document, params.range) ?? []
   }
 
   async onSemanticTokens(params: SemanticTokensParams): Promise<SemanticTokens> {
-    await this.init()
-    const context = this.getWorkspaceDocument(params.textDocument.uri)
-    if (context) return context.workspace.languageService?.renderSemanticTokens(context.document) ?? { data: [] }
-    return { data: [] }
+    const context = await this.getReadyDocument(params.textDocument.uri)
+    return context?.service.renderSemanticTokens(context.document) ?? { data: [] }
   }
 
   async onDocumentSemanticTokens(params: SemanticTokensParams): Promise<SemanticTokens> {
@@ -337,10 +406,8 @@ export class MasterCSSLanguageServer implements Disposable {
   }
 
   async onActiveSemanticTokens(params: TextDocumentPositionParams): Promise<SemanticTokens> {
-    await this.init()
-    const context = this.getWorkspaceDocument(params.textDocument.uri)
-    if (context) return context.workspace.languageService?.renderSemanticTokensAtPosition(context.document, params.position) ?? { data: [] }
-    return { data: [] }
+    const context = await this.getReadyDocument(params.textDocument.uri)
+    return context?.service.renderSemanticTokensAtPosition(context.document, params.position) ?? { data: [] }
   }
 
   async onDidOpen(params: TextDocumentChangeEvent<TextDocument>) {
@@ -362,7 +429,10 @@ export class MasterCSSLanguageServer implements Disposable {
     if (!workspace) return
     const documentIndex = workspace.openedTextDocuments
       .findIndex(({ uri }) => uri === params.document.uri)
-    if (documentIndex >= 0) workspace.openedTextDocuments[documentIndex] = params.document
+    if (documentIndex < 0) return
+    workspace.openedTextDocuments[documentIndex] = params.document
+    await this.ensureWorkspaceLanguageService(workspace)
+    if (!workspace.openedTextDocuments.includes(params.document)) return
     this.publishDiagnostics(params.document, workspace)
   }
 
@@ -386,36 +456,65 @@ export class MasterCSSLanguageServer implements Disposable {
     this.publishDiagnostics(params.document, workspace)
     const name = path.basename(URI.parse(params.document.uri).fsPath)
     if (name.endsWith('.css')) {
-      this.refreshSemanticTokens()
-      this.connection.sendRequest('masterCSS/restart', {
-        title: 'Updating Master CSS configuration',
-      })
+      this.requestClientRestart('Updating Master CSS configuration')
+      await this.reloadWorkspaces()
     }
   }
 
-  async onDidChangeConfiguration({ settings: changedSettings }: DidChangeConfigurationParams) {
-    await this.init()
-    if (changedSettings?.masterCSS) {
-      this.connection.sendNotification('masterCSS/globalSettingsChanged', changedSettings.masterCSS)
-      this.customSettings = changedSettings.masterCSS
-      this.settings = defu(
+  async onDidChangeConfiguration({ settings }: DidChangeConfigurationParams) {
+    const changedSettings = settings?.masterCSS as MasterCSSLanguageServerSettings | undefined
+    if (changedSettings) {
+      this.connection.sendNotification('masterCSS/globalSettingsChanged', changedSettings)
+      this.customSettings = changedSettings
+      this.settings = mergeSettings(
         this.customSettings,
         defaultLanguageServerSettings
       ) as MasterCSSLanguageServerSettings
-      this.globalWorkspace.languageServiceSettings = this.settings as MasterCSSLanguageServerSettings
-      this.refreshSemanticTokens()
-      this.connection.sendRequest('masterCSS/restart', {
-        title: 'Updating Master CSS settings',
-      })
-      for (const workspace of [this.globalWorkspace, ...this.workspaces.values()]) {
-        for (const document of workspace.openedTextDocuments) {
-          this.publishDiagnostics(document, workspace)
-        }
-      }
+      this.requestClientRestart('Updating Master CSS settings')
+    } else if (!this.clientCapabilities.workspace?.configuration) return
+    await this.reloadWorkspaces()
+  }
+
+  async onDidChangeWatchedFiles({ changes }: DidChangeWatchedFilesParams) {
+    await this.init()
+    for (const change of changes) {
+      if (await this.isWorkspaceInput(change)) return this.reloadWorkspaces()
     }
   }
 
-  private async initWorkspaceFolder(workspaceFolderURI: string) {
+  async onDidChangeWorkspaceFolders({ added, removed }: WorkspaceFoldersChangeEvent) {
+    const changed = new Set([...added, ...removed].map(({ uri }) => uri))
+    this.workspaceFolders = [...this.workspaceFolders.filter(({ uri }) => !changed.has(uri)), ...added]
+    await this.reloadWorkspaces()
+  }
+
+  /** The VS Code extension restarts its client to refresh providers that LSP cannot; other clients ignore this. */
+  private requestClientRestart(title: string) {
+    this.connection.sendRequest('masterCSS/restart', { title }).catch(() => undefined)
+  }
+
+  /** Whether a changed file can alter the discovered workspaces or their manifests; other stylesheets change too often to reload for. */
+  private async isWorkspaceInput({ uri, type }: FileEvent) {
+    const file = toComparableFilePath(uri)
+    if (!file) return false
+    const workspaces = [...this.workspaces.values()]
+    if (workspaces.some(({ planEntries = [], planDependencies = [] }) => [...planEntries, ...planDependencies]
+      .some((input) => toComparableFilePath(URI.file(input).toString()) === file))) return true
+    const owners = workspaces.filter((workspace) => {
+      const directory = toComparableFilePath(workspace.uri)
+      return !!directory
+        && containsFilePath(directory, file)
+        && !OUTPUT_DIRECTORY_RE.test(getFilePathTools(directory).relative(directory, file))
+    })
+    if (!owners.length) return false
+    if (path.basename(file) === 'package.json') return true
+    if (type === FileChangeType.Deleted) return false
+    // The file may be the import that a failed manifest is missing, or a new entry.
+    if (owners.some(({ manifestErrors }) => manifestErrors?.length)) return true
+    return (await readFile(URI.parse(uri).fsPath, 'utf8').catch(() => '')).includes('@master/css')
+  }
+
+  private async initWorkspaceFolder(workspaceFolderURI: string, targetWorkspaces = this.workspaces) {
     const workspaceFolderCWD = URI.parse(workspaceFolderURI).fsPath
     let customWorkspaceFolderSettings: MasterCSSLanguageServerSettings | undefined
     if (this.clientCapabilities.workspace?.configuration) {
@@ -424,8 +523,8 @@ export class MasterCSSLanguageServer implements Disposable {
         section: 'masterCSS'
       }) as MasterCSSLanguageServerSettings
     }
-    const { workspaces, ...languageServiceSettings } = defu(
-      customWorkspaceFolderSettings,
+    const { workspaces, ...languageServiceSettings } = mergeSettings(
+      customWorkspaceFolderSettings ?? {},
       this.customSettings,
       defaultLanguageServerSettings
     ) as MasterCSSLanguageServerSettings
@@ -443,8 +542,9 @@ export class MasterCSSLanguageServer implements Disposable {
       )) {
         resolvedWorkspaceDirectories.add(workspaceDir)
       }
-    } else if (workspaces?.length) {
-      (await glob([...workspaces], {
+    } else {
+      const patterns = (typeof workspaces === 'string' ? [workspaces] : workspaces ?? []).filter(Boolean);
+      (await glob(patterns, {
         cwd: workspaceFolderCWD,
         absolute: true,
         onlyDirectories: true,
@@ -455,7 +555,7 @@ export class MasterCSSLanguageServer implements Disposable {
     for (const workspaceDir of resolvedWorkspaceDirectories) {
       const workspaceURI = URI.file(workspaceDir).toString()
       this.console.info(`Added workspace ${workspaceURI}`)
-      this.workspaces.set(workspaceURI, {
+      targetWorkspaces.set(workspaceURI, {
         uri: workspaceURI,
         openedTextDocuments: [],
         languageServiceSettings,
@@ -483,6 +583,8 @@ export class MasterCSSLanguageServer implements Disposable {
         this.console.info(`Initialized workspace ${workspace.uri}`)
       }
     }
+    workspace.planDependencies = workspacePlan?.dependencies
+    workspace.projectManifest = workspacePlan?.manifest
     const manifest = workspacePlan?.manifest
       ?? workspace.languageServiceSettings.manifest
       ?? workspace.baseManifest
@@ -590,9 +692,11 @@ export class MasterCSSLanguageServer implements Disposable {
 
   private publishDiagnostics(textDocument: TextDocument, workspace: MasterCSSWorkspace) {
     const diagnostics: Diagnostic[] = []
-    diagnostics.push(...this.createManifestLoadingDiagnostics(textDocument, workspace))
-    diagnostics.push(...this.createCSSDirectiveDiagnostics(textDocument, workspace))
-    diagnostics.push(...this.createDesignSystemDiagnostics(textDocument, workspace))
+    if (workspace.languageService?.isDocumentAccepted(textDocument)) {
+      diagnostics.push(...this.createManifestLoadingDiagnostics(textDocument, workspace))
+      diagnostics.push(...this.createCSSDirectiveDiagnostics(textDocument, workspace))
+      diagnostics.push(...this.createDesignSystemDiagnostics(textDocument, workspace))
+    }
 
     this.connection.sendDiagnostics({
       uri: textDocument.uri,
@@ -637,16 +741,17 @@ export class MasterCSSLanguageServer implements Disposable {
     if (!isCSSDiagnosticDocument(textDocument)) return []
     const diagnostics: Diagnostic[] = []
     const documentFile = path.resolve(URI.parse(textDocument.uri).fsPath)
-    for (const { source, offset } of getCSSDiagnosticSources(textDocument)) {
+    for (const { source, offset, preprocessed } of getCSSDiagnosticSources(textDocument)) {
       try {
         compileManifestSync(source, {
           from: documentFile,
-          baseManifest: workspace.baseManifest ?? defaultManifest
+          baseManifest: workspace.projectManifest ?? workspace.baseManifest ?? defaultManifest
         })
       } catch (error) {
         const structuredDiagnostics = getMasterCSSDiagnostics(error)
         if (structuredDiagnostics?.length) {
           for (const structuredDiagnostic of structuredDiagnostics) {
+            if (preprocessed && !this.isPreprocessorDiagnosticReliable(structuredDiagnostic, source)) continue
             const diagnostic = this.createMasterCSSDiagnostic(
               structuredDiagnostic,
               textDocument,
@@ -659,12 +764,19 @@ export class MasterCSSLanguageServer implements Disposable {
           continue
         }
         const directiveError = toCSSDirectiveError(error)
-        if (!directiveError) continue
+        if (!directiveError || (preprocessed && usesPreprocessorSyntax(source, directiveError.source?.range.start ?? 0))) continue
         const diagnostic = this.createCSSDirectiveDiagnostic(directiveError, textDocument, documentFile, offset)
         if (diagnostic) diagnostics.push(diagnostic)
       }
     }
     return diagnostics
+  }
+
+  /** The CSS compiler judges a preprocessor source only where it is plain CSS around a Master directive. */
+  private isPreprocessorDiagnosticReliable({ code, range }: MasterCSSDiagnostic, source: string) {
+    if (code === 'CSS_PARSE_ERROR' || !range) return false
+    const document = TextDocument.create('inmemory://master-css/diagnostic.css', 'css', 0, source)
+    return !usesPreprocessorSyntax(source, document.offsetAt(range.start))
   }
 
   private createManifestLoadingDiagnostics(textDocument: TextDocument, workspace: MasterCSSWorkspace): Diagnostic[] {

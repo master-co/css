@@ -17,26 +17,32 @@ interface SvelteScript extends SvelteRange {
   content?: SvelteRange
 }
 
-interface SvelteAttributeValue extends SvelteRange {
+interface SvelteExpression extends SvelteRange {
   type?: string
-  data?: string
-  raw?: string
-}
-
-interface SvelteAttribute {
-  type?: string
-  name?: string
-  value?: SvelteAttributeValue[]
-  expression?: SvelteRange
+  right?: SvelteRange
 }
 
 interface SvelteMarkupNode {
-  attributes?: SvelteAttribute[]
+  type?: string
+  name?: string
+  data?: string
+  raw?: string
+  expression?: SvelteExpression
+  /** `true` for an attribute without a value. */
+  value?: SvelteMarkupNode[] | true
+  attributes?: SvelteMarkupNode[]
   children?: SvelteMarkupNode[]
   else?: SvelteMarkupNode
   pending?: SvelteMarkupNode
   then?: SvelteMarkupNode
   catch?: SvelteMarkupNode
+}
+
+interface SvelteMarkup {
+  /** The file name an expression is parsed under, whose extension is its language. */
+  source: string
+  content: string
+  classes: Set<string>
 }
 
 export const SVELTE_SOURCE_EXT = /\.svelte(?:\?|$)/
@@ -66,35 +72,54 @@ function scriptExtension(content: string, script: SvelteScript | undefined): 'js
   return language === 'ts' || language === 'tsx' ? language : 'js'
 }
 
-function visitMarkup(node: SvelteMarkupNode | undefined, source: string, content: string, classes: Set<string>, extension: 'js' | 'ts' | 'tsx') {
-  if (!node || typeof node !== 'object') return
+/** Adds the strings of the expression in a tag, a block or an attribute. */
+function addExpression(node: SvelteMarkupNode, { source, content, classes }: SvelteMarkup) {
+  // `{@const name: string = value}` is a declaration; its value is the expression.
+  const range = node.type === 'ConstTag' ? node.expression?.right : node.expression
+  if (range?.start == null || range.end == null) return
+  const expression = content.slice(range.start, range.end)
+  if (!/['"`]/.test(expression)) return
+  try {
+    // Without parentheses `{ flex: on }` is a block.
+    addOxc(classes, source, `(${expression})`)
+  } catch {
+    // Svelte parsed it, so read what this parser cannot as text, as for a script block.
+    addClassString(classes, expression)
+  }
+}
 
-  if (Array.isArray(node.attributes)) {
-    for (const attribute of node.attributes) {
-      if (attribute.type === 'Class') {
-        addClassString(classes, attribute.name)
-        if (attribute.expression?.start != null && attribute.expression?.end != null) {
-          addOxc(classes, `${source}.${extension}`, content.slice(attribute.expression.start, attribute.expression.end))
-        }
-        continue
-      }
-      if (attribute.type !== 'Attribute' || attribute.name !== 'class') continue
-      for (const value of attribute.value || []) {
-        if (value.type === 'Text') {
-          addClassString(classes, value.data ?? value.raw)
-        } else if (value.start != null && value.end != null) {
-          addOxc(classes, `${source}.${extension}`, content.slice(value.start, value.end))
-        }
+/** Adds the object keys of a class value, which name classes: `{ flex: on }`. */
+function addObjectKeys(node: unknown, classes: Set<string>) {
+  if (!node || typeof node !== 'object') return
+  const { type, computed, key } = node as { type?: string, computed?: boolean, key?: { type?: string, name?: string } }
+  if (type === 'Property' && !computed && key?.type === 'Identifier') addClassString(classes, key.name)
+  for (const value of Object.values(node)) addObjectKeys(value, classes)
+}
+
+function visitMarkup(node: SvelteMarkupNode | undefined, markup: SvelteMarkup) {
+  if (!node || typeof node !== 'object') return
+  const { classes } = markup
+  addExpression(node, markup)
+  for (const attribute of node.attributes || []) {
+    // `style:display={…}` holds a CSS value.
+    if (attribute.type === 'StyleDirective') continue
+    if (attribute.type === 'Class') addClassString(classes, attribute.name)
+    addExpression(attribute, markup)
+    if (!Array.isArray(attribute.value)) continue
+    const isClass = attribute.name === 'class'
+    for (const value of attribute.value) {
+      if (value.type === 'Text') {
+        // A component can pass any of its text on as a class.
+        if (isClass || node.type === 'InlineComponent') addClassString(classes, value.data ?? value.raw)
+      } else {
+        addExpression(value, markup)
+        if (isClass) addObjectKeys(value.expression, classes)
       }
     }
   }
 
-  for (const child of node.children || []) {
-    visitMarkup(child, source, content, classes, extension)
-  }
-  for (const branch of [node.else, node.pending, node.then, node.catch]) {
-    visitMarkup(branch, source, content, classes, extension)
-  }
+  for (const child of node.children || []) visitMarkup(child, markup)
+  for (const branch of [node.else, node.pending, node.then, node.catch]) visitMarkup(branch, markup)
 }
 
 async function loadSvelteCompiler() {
@@ -119,8 +144,8 @@ export async function extractSvelteClasses(source: string, content: string): Pro
     if (ast.instance?.content) {
       addOxc(classes, `${source}.${instanceExtension}`, content.slice(ast.instance.content.start, ast.instance.content.end))
     }
-    visitMarkup(ast.html as SvelteMarkupNode, source, content, classes,
-      moduleExtension === 'tsx' || instanceExtension === 'tsx' ? 'tsx' : moduleExtension === 'ts' || instanceExtension === 'ts' ? 'ts' : 'js')
+    const extension = moduleExtension === 'tsx' || instanceExtension === 'tsx' ? 'tsx' : moduleExtension === 'ts' || instanceExtension === 'ts' ? 'ts' : 'js'
+    visitMarkup(ast.html as SvelteMarkupNode, { source: `${source}.${extension}`, content, classes })
 
     return [...classes]
   } catch (error) {

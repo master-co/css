@@ -13,6 +13,7 @@ import type {
 } from '@master/css-binding/tooling'
 import { MASTER_CSS_LINT_BATCH_VERSION } from '@master/css-binding/tooling'
 import { validateRuleDeclarations } from '../value-validation'
+import type { MasterCSSDocumentAnalysisSettings } from '../language/contracts'
 import type {
   CanonicalClassNameOptions,
   RawValuePolicyOptions
@@ -33,7 +34,7 @@ export interface LintSession {
   suggestClasses: MasterCSSLintBindingSession['suggestClasses']
   inspectDesignSystem: MasterCSSLintBindingSession['inspectDesignSystem']
   tokenizeClassList(classList: string, unescape?: string | false): readonly MasterCSSLintToken[]
-  analyzeDocument(source: string, languageId: string): MasterCSSLintDocumentAnalysis
+  analyzeDocument(source: string, languageId: string, settings?: MasterCSSDocumentAnalysisSettings): MasterCSSLintDocumentAnalysis
   analyze(classNames: string[]): MasterCSSLintAnalysis
   canonicalClassGroups(
     classNames: string[],
@@ -87,6 +88,18 @@ function collectHostRuleErrors(batch: MasterCSSValidatorBatch): string[][][] {
   )))
 }
 
+/**
+ * Classes with a value that CSS does not define, such as the pre-2.0 token name in
+ * `(border:1px_solid_gray-60)`. Authors may write a value the grammar cannot confirm; a
+ * correction may not, apart from a substitution such as `var()`, which is resolved later.
+ */
+function collectUnverifiedClasses(batch: MasterCSSValidatorBatch): string[] {
+  return batch.classes.filter(({ rules }) => rules.some(({ text }) =>
+    validateRuleDeclarations(text).some(({ status, value }) =>
+      status === 'invalid' || (status !== 'valid' && !/\b(?:var|env|attr)\(/i.test(value)))
+  )).map(({ className }) => className)
+}
+
 export function bindLintSession(
   lint: MasterCSSLintBindingSession,
   validator: MasterCSSValidatorBindingSession,
@@ -103,17 +116,16 @@ export function bindLintSession(
       ...resolvedValidation
     }
   }
-  /** Rust verifies that a suggested class generates; the values it emits are a host check. */
+  /** Classes that a correction may not propose: Rust verifies that they generate, the values they emit are a host check. */
+  const rejectedCorrections = (classNames: string[]) => new Set([
+    ...resolveInputs(classNames).invalidGeneratedClasses,
+    ...collectUnverifiedClasses(validator.generateClassRules(classNames) as MasterCSSValidatorBatch)
+  ])
   const withValidSuggestions = (result: MasterCSSLintClassListAnalysis): MasterCSSLintClassListAnalysis => {
     const suggestionsOf = ({ data }: MasterCSSLintDiagnosticInput) => Array.isArray(data?.suggestions) ? data.suggestions : []
     const classNames = [...new Set(result.diagnostics.flatMap(suggestionsOf).flatMap((suggestion) => suggestion.split(' ')))]
     if (!classNames.length) return result
-    const rejected = new Set(resolveInputs(classNames).invalidGeneratedClasses)
-    for (const { className, rules } of (validator.generateClassRules(classNames) as MasterCSSValidatorBatch).classes) {
-      // Authors may write values the grammar cannot confirm; a suggestion may not, apart from references resolved later.
-      const uncertain = rules.some(({ text }) => validateRuleDeclarations(text).some(({ status, value }) => status === 'unknown' && !/\b(?:var|env|attr)\(/.test(value)))
-      if (uncertain) rejected.add(className)
-    }
+    const rejected = rejectedCorrections(classNames)
     if (!rejected.size) return result
     return {
       ...result,
@@ -129,6 +141,8 @@ export function bindLintSession(
     inspectDesignSystem: (request) => lint.inspectDesignSystem(request),
     suggestClasses: (declarations) => lint.suggestClasses(declarations),
     tokenizeClassList(classList, unescape) {
+      // The host range is a class list by definition, but an empty one holds no class.
+      if (/^[\t\n\f\r ]*$/.test(classList)) return []
       return (language.analyzeDocument({
         source: classList,
         languageId: 'class-list',
@@ -139,8 +153,8 @@ export function bindLintSession(
         }]
       }) as ReturnType<LintSession['analyzeDocument']>).classPositions
     },
-    analyzeDocument(source, languageId) {
-      return language.analyzeDocument({ source, languageId }) as ReturnType<LintSession['analyzeDocument']>
+    analyzeDocument(source, languageId, settings) {
+      return language.analyzeDocument({ source, languageId, settings }) as ReturnType<LintSession['analyzeDocument']>
     },
     analyze(classNames) {
       const inputs = resolveInputs(classNames)
@@ -199,7 +213,7 @@ export function bindLintSession(
       // CSS value validity is a host check: re-run once without replacements it rejects.
       const replacements = [...new Set(result.diagnostics.flatMap(({ ruleId, data }) =>
         ruleId === 'no-legacy-classes' && typeof data?.replacement === 'string' ? [data.replacement] : []))]
-      const rejected = replacements.length ? resolveInputs(replacements).invalidGeneratedClasses : []
+      const rejected = replacements.length ? [...rejectedCorrections(replacements)] : []
       return rejected.length ? withValidSuggestions(analyze([...invalidGeneratedClasses, ...rejected])) : result
     },
     dispose() {

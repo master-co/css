@@ -65,6 +65,24 @@ export class SourcePolicy {
     return !this.ignored(this.root, file, false)
   }
 
+  /**
+   * Glob patterns for `patterns`, with `/` separators. One that names an existing file
+   * selects that file, so `app/(shop)/[id]/page.tsx` is a path rather than a glob.
+   */
+  globPatterns(patterns: readonly string[]): string[] {
+    return patterns.map(pattern => {
+      const path = pattern.replace(/\\/g, '/')
+      return this.namesFile(pattern) ? path.replace(/[()*?[\]{|}]|^!|[!+@](?=\()/g, '\\$&') : path
+    })
+  }
+
+  /** Whether `pattern`, read as a path of the project, is an existing file. */
+  namesFile(pattern: string): boolean {
+    try {
+      return statSync(resolve(this.projectDir, pattern)).isFile()
+    } catch { return false }
+  }
+
   /** Whether the ignore files from `root` down to `target` exclude it or a directory above it. */
   private ignored(root: string, target: string, isDirectory: boolean): boolean {
     const directories: string[] = []
@@ -93,7 +111,9 @@ export class SourcePolicy {
         const identity = `${stat.mtimeMs}:${stat.size}:${stat.ino}`
         let cached = this.cache.get(filename)
         if (cached?.identity !== identity) {
-          cached = { identity, matcher: ignore().add(readFileSync(filename, 'utf8')) }
+          // Git matches as the file system does: `build/` is not `Build/` on Linux.
+          const ignorecase = existsSync(resolve(directory, '.GITIGNORE'))
+          cached = { identity, matcher: ignore({ ignorecase }).add(readFileSync(filename, 'utf8')) }
           this.cache.set(filename, cached)
         }
         rules.push({ directory, matcher: cached.matcher })

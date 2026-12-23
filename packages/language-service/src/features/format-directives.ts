@@ -1,15 +1,12 @@
+import { collectStyleElements } from '@master/css-tooling/language'
 import type { MasterCSSLanguageService } from '../core'
 import type { Range, TextEdit } from 'vscode-languageserver-protocol'
 import type { TextDocument } from 'vscode-languageserver-textdocument'
 
 const CSS_FORMAT_LANGUAGE_IDS = new Set(['css', 'scss', 'less'])
 const SFC_FORMAT_LANGUAGE_IDS = new Set(['vue', 'svelte', 'astro'])
-const STYLE_BLOCK_RE = /<style\b([^>]*)>([\s\S]*?)<\/style>/gi
 
-function getSFCStyleLanguage(attributes: string) {
-  const match = /\blang\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/i.exec(attributes)
-  return (match?.[1] || match?.[2] || match?.[3] || 'css').toLowerCase()
-}
+const hasLineComments = (languageId: string) => languageId === 'scss' || languageId === 'less'
 
 function toOffsetRange(document: TextDocument, range?: Range) {
   if (!range) return
@@ -33,18 +30,9 @@ function toTextEdit(
 }
 
 function collectSFCStyleRanges(document: TextDocument) {
-  const source = document.getText()
-  const ranges: { start: number, end: number }[] = []
-  STYLE_BLOCK_RE.lastIndex = 0
-  for (const match of source.matchAll(STYLE_BLOCK_RE)) {
-    const styleLanguage = getSFCStyleLanguage(match[1])
-    if (!CSS_FORMAT_LANGUAGE_IDS.has(styleLanguage)) continue
-    const styleText = match[2]
-    const styleStart = (match.index || 0) + match[0].indexOf('>') + 1
-    const styleEnd = styleStart + styleText.length
-    ranges.push({ start: styleStart, end: styleEnd })
-  }
-  return ranges
+  return collectStyleElements(document.getText())
+    .filter(({ language }) => CSS_FORMAT_LANGUAGE_IDS.has(language))
+    .map(({ language, start, end }) => ({ start, end, lineComments: hasLineComments(language) }))
 }
 
 export default function formatDirectives(
@@ -55,10 +43,14 @@ export default function formatDirectives(
   const isCSS = CSS_FORMAT_LANGUAGE_IDS.has(document.languageId)
   const isSFC = SFC_FORMAT_LANGUAGE_IDS.has(document.languageId)
   if (!isCSS && !isSFC) return
+  const styleRanges = isSFC ? collectSFCStyleRanges(document) : undefined
+  // Without ranges the whole source is read as a style sheet.
+  if (styleRanges && !styleRanges.length) return []
   const result = this.session.formatDirectives({
     source: document.getText(),
     range: toOffsetRange(document, range),
-    styleRanges: isSFC ? collectSFCStyleRanges(document) : undefined
+    styleRanges,
+    lineComments: hasLineComments(document.languageId)
   })
   return result.edits.map(toTextEdit.bind(undefined, document))
 }

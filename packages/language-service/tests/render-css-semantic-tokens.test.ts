@@ -429,3 +429,8 @@ test.concurrent('renders CSS directive class-list semantic tokens when embedded 
   expect(tokens).not.toContainEqual({ text: 'btn', type: 'class', modifiers: ['selector'] })
   expect(tokens).not.toContainEqual({ text: '@contents', type: 'keyword', modifiers: ['directive'] })
 })
+
+test.each(['css', 'scss', 'less'] as const)('renders %s class lists with the default embedded highlighting mode', (ext) => {
+  const { tokens } = renderTokens('@safelist "fg-red-60 block";', ext, { embeddedSyntaxHighlighting: 'active' })
+  expect(tokens.map(({ text }) => text).join(' ')).toContain('block')
+})

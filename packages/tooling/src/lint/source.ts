@@ -11,6 +11,7 @@ import {
   type MasterCSSUnapprovedRawValueClassesReportOptions,
   type MasterCSSComponentClassesReportOptions
 } from './diagnostics'
+import type { MasterCSSDocumentAnalysisSettings } from '../language/contracts'
 import type { MasterCSSToolingSession } from '../tooling-session'
 
 const MAX_FIX_PASSES = 10
@@ -94,6 +95,8 @@ export interface MasterCSSLintContentOptions {
   rules?: Partial<Record<MasterCSSLintRuleId, boolean>>
   ruleOptions?: MasterCSSLintContentRuleOptions
   severities?: Partial<Record<MasterCSSLintRuleId, MasterCSSLintDiagnosticSeverity>>
+  /** The attributes, functions and declarations that hold class lists. */
+  settings?: MasterCSSDocumentAnalysisSettings
   lintSession: Pick<
     MasterCSSToolingSession,
     'analyzeLintClassList' | 'analyzeLintDocument' | 'tokenizeClassList'
@@ -136,7 +139,8 @@ const languageByExtension: Record<string, string> = {
   '.mts': 'typescript',
   '.cts': 'typescript',
   '.php': 'html',
-  '.pug': 'html',
+  '.pug': 'pug',
+  '.rs': 'rust',
   '.scss': 'scss',
   '.svelte': 'svelte',
   '.ts': 'typescript',
@@ -271,8 +275,10 @@ function createContextLintDiagnostics(
   options: MasterCSSLintContentOptions
 ) {
   const shouldAnalyze = Object.values(rules).some(Boolean)
+  // Escapes and character references are not class syntax; check the classes they write.
+  const text = context.transformed ? context.classNames.join(' ') : context.text
   const diagnostics = shouldAnalyze
-    ? options.lintSession.analyzeLintClassList(context.text, context.classNames, {
+    ? options.lintSession.analyzeLintClassList(text, context.classNames, {
       disallowUnknownClass: options.ruleOptions?.['no-invalid-classes']?.disallowUnknownClass,
       rawValuePolicy: rules['no-unapproved-raw-values']
         ? options.ruleOptions?.['no-unapproved-raw-values'] || {}
@@ -343,7 +349,7 @@ function toSourceDiagnostic(
 export function lintMasterCSSContent(options: MasterCSSLintContentOptions): MasterCSSLintFileResult {
   const diagnostics: MasterCSSLintSourceDiagnostic[] = []
   const rules = resolveRules(options.rules)
-  const document = options.lintSession.analyzeLintDocument(options.content, getLanguageId(options.filePath))
+  const document = options.lintSession.analyzeLintDocument(options.content, getLanguageId(options.filePath), options.settings)
   for (const diagnostic of document.diagnostics ?? []) {
     if (diagnostic.severity === 'info') continue
     const range = diagnostic.range ?? { start: 0, end: 0 }

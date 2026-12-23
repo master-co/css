@@ -120,7 +120,7 @@ pkg.set('contributes.configuration', {
         'array'
       ],
       'default': settings.workspaces,
-      'description': 'Configure Master CSS workspaces. The default auto mode detects CSS files with @import "@master/css", and package.json files that declare Master CSS package dependencies.'
+      'description': 'Configure Master CSS workspaces with auto, one glob, or a list of globs relative to each workspace folder. The default auto mode detects CSS files with @import "@master/css", and package.json files that declare Master CSS package dependencies.'
     }
   }
 })

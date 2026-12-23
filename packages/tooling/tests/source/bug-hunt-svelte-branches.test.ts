@@ -40,6 +40,21 @@ const cases = [
     name: 'snippet body nested in alternate',
     markup: '{#if enabled}<div class="(display:block)"/>{:else}{#snippet fallback()}<div class="(display:none)"/>{/snippet}{@render fallback()}{/if}',
     classes: ["(display:block)", "(display:none)"]
+  },
+  {
+    name: 'strings of expressions outside class attributes',
+    markup: `{@const base = on ? 'fg-red' : 'fg-blue'}{#each ['p-1', 'p-2'] as item}<p title={x('m-1')} {...{ class: 'm-2' }} use:tip={{ class: 'm-3' }} onclick={() => set('m-4')}/>{/each}{@render row('m-5')}{x ? 'm-6' : ''}{#key 'm-7'}{/key}{#if y === 'm-8'}{/if}`,
+    classes: ['fg-red', 'fg-blue', 'p-1', 'p-2', 'm-1', 'm-2', 'm-3', 'm-4', 'm-5', 'm-6', 'm-7', 'm-8']
+  },
+  {
+    name: 'object keys of class values',
+    markup: `<p class={{ flex: on, 'fg-red': on, [name]: on }}/><p class={['grid', { hidden: on, 'p-1': on }]}/><Item class={{ block: on }} options={{ other: on }}/>`,
+    classes: ['fg-red', 'flex', 'grid', 'p-1', 'hidden', 'block']
+  },
+  {
+    name: 'text attributes of components',
+    markup: '<Card class="p-1" titleClass="p-2 p-3" open/><svelte:component this={View} bodyClass="p-4"/>',
+    classes: ['p-1', 'p-2', 'p-3', 'p-4']
   }
 ]
 
@@ -50,6 +65,11 @@ for (const { name, markup, classes } of cases) {
     expect(await extractSvelteClasses('App.svelte', content)).toEqual(classes)
   })
 }
+
+test('typed Svelte expressions are parsed as TypeScript', async () => {
+  const content = `<script lang="ts">let on: boolean</script>{#if on}{@const base: string = 'fg-red'}<p title={(on ? 'p-1' : 'p-2') as string} class={{ flex: on as boolean }}/>{/if}`
+  expect(await extractSvelteClasses('App.svelte', content)).toEqual(['fg-red', 'p-1', 'p-2', 'flex'])
+})
 
 test('BH-0011 scanner emits classes from nested Svelte alternatives', async () => {
   const scanner = await new MasterCSSScanner({ manifest: defaultManifest as unknown as MasterCSSManifest, verbose: 0 }).init()

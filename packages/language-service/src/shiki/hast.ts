@@ -13,7 +13,7 @@ interface ShikiDecoration {
 
 function resolveClassNames(value: unknown): string[] {
   if (Array.isArray(value)) return value.flatMap(resolveClassNames)
-  return typeof value === 'string' ? value.split(/\\s+/).filter(Boolean) : []
+  return typeof value === 'string' ? value.split(/\s+/).filter(Boolean) : []
 }
 
 interface HastText {

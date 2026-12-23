@@ -2,7 +2,12 @@ import { expect, it, vi } from 'vitest'
 import { createHighlighter, type ShikiTransformer } from 'shiki'
 import { createLanguageSessionSync } from '@master/css-tooling/language/node'
 import { createToolingSessionSync } from '@master/css-tooling/node'
-import { transformerMasterCSS, type MasterCSSShikiOptions } from '../src/shiki'
+import {
+  createMasterCSSShikiDecorations,
+  isMasterCSSShikiSupportedLanguage,
+  transformerMasterCSS,
+  type MasterCSSShikiOptions
+} from '../src/shiki'
 import { createPresetManifest } from './helpers/create-preset-manifest'
 
 function transformer(options: MasterCSSShikiOptions): ShikiTransformer {
@@ -88,4 +93,35 @@ it('preserves complete HAST across host languages compared with full inspection 
     full.dispose()
     highlighter.dispose()
   }
+})
+
+it('wraps class attribute values when another transformer stores the line class as a string', async () => {
+  const highlighter = await createHighlighter({ langs: ['html'], themes: ['github-dark'] })
+  const stringLineClass: ShikiTransformer = {
+    line(node) { node.properties.class = 'line highlighted' }
+  }
+  const render = (...transformers: ShikiTransformer[]) => highlighter.codeToHtml('<div class="block"></div>', {
+    lang: 'html', theme: 'github-dark', transformers
+  })
+  try {
+    const wrapper = 'mcss-host-role-class-attribute-value'
+    expect(render(transformer({}))).toContain(wrapper)
+    expect(render(stringLineClass, transformer({}))).toContain(wrapper)
+  } finally {
+    highlighter.dispose()
+  }
+})
+
+it('decorates PostCSS and module script aliases like their base language', () => {
+  const decorations = (lang: string, code: string) => createMasterCSSShikiDecorations(code, { lang })
+    .map(({ start, end, properties }) => ({ start, end, properties }))
+  const css = '@safelist "fg-red-60";'
+  expect(decorations('css', css).length).toBeGreaterThan(0)
+  expect(decorations('postcss', css)).toEqual(decorations('css', css))
+  const script = "clsx('fg-red-60 block')"
+  for (const [alias, base] of [['mjs', 'js'], ['cjs', 'js'], ['mts', 'ts'], ['cts', 'ts']]) {
+    expect(isMasterCSSShikiSupportedLanguage(alias), alias).toBe(true)
+    expect(decorations(alias, script), alias).toEqual(decorations(base, script))
+  }
+  expect(decorations('js', script).length).toBeGreaterThan(0)
 })

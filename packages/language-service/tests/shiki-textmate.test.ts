@@ -125,7 +125,7 @@ test.concurrent('defines deterministic directive scopes with native blocks', () 
   expect(masterCSSShikiLanguage.scopeName).toBe(sharedTextMateGrammar.scopeName)
   const directive = grammarEntry('master-directive')
   for (const name of ['theme', 'utility|apply|mixin(?=\\s+--)', 'safelist', 'contents']) {
-    const pattern = findGrammarPattern(directive, pattern => pattern.begin === `(?i)(@)(${name})\\b`)
+    const pattern = findGrammarPattern(directive, pattern => pattern.begin === `(?i)(@)(${name})(?![\\w-]|\\s*:)`)
     expect(pattern.beginCaptures?.['0']?.name).toBe('keyword.control.at-rule.master-css')
   }
   const utility = findGrammarPattern(directive, pattern => pattern.begin?.includes('(utility|apply|mixin') === true)

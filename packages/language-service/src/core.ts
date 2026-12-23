@@ -3,12 +3,12 @@ import {
   type MasterCSSLanguageClassPosition,
   type MasterCSSToolingSession
 } from '@master/css-tooling'
-import { defu } from 'defu'
 import { minimatch } from 'minimatch'
 import type { Position } from 'vscode-languageserver-protocol'
 import type { TextDocument } from 'vscode-languageserver-textdocument'
 import {
   defaultLanguageServiceSettings,
+  mergeSettings,
   type MasterCSSLanguageServiceSettings
 } from './settings'
 import inspectSyntax from './features/inspect-syntax'
@@ -33,8 +33,8 @@ export class MasterCSSLanguageService implements Disposable {
     if (!options?.session) {
       throw new TypeError('MasterCSSLanguageService requires a MasterCSSToolingSession.')
     }
-    this.settings = defu(
-      customSettings,
+    this.settings = mergeSettings(
+      customSettings ?? {},
       defaultLanguageServiceSettings
     ) as MasterCSSLanguageServiceSettings
     this.session = options.session

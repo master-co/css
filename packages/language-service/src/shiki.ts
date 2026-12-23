@@ -824,7 +824,8 @@ function analyzeMasterCSSShikiDocument(
             settings: {
               ...(options.settings.classAttributes ? { classAttributes: options.settings.classAttributes } : {}),
               ...(options.settings.classFunctions ? { classFunctions: options.settings.classFunctions } : {}),
-              ...(options.settings.classDeclarations ? { classDeclarations: options.settings.classDeclarations } : {})
+              ...(options.settings.classDeclarations ? { classDeclarations: options.settings.classDeclarations } : {}),
+              ...(options.settings.classAttributeBindings ? { classAttributeBindings: options.settings.classAttributeBindings } : {})
             }
           }
         : {})

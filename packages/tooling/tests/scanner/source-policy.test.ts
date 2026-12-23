@@ -1,8 +1,30 @@
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
 import { SourcePolicy } from '../../src/scanner/source-policy'
+
+vi.mock('node:fs', async (importOriginal) => {
+  const fs = await importOriginal<typeof import('node:fs')>()
+  return { ...fs, existsSync: vi.fn(fs.existsSync) }
+})
+
+test.each([true, false])('ignore rules match case as the file system does (case-insensitive: %s)', (insensitive) => {
+  const root = mkdtempSync(join(tmpdir(), 'master-case-source-policy-'))
+  const exists = vi.mocked(existsSync)
+  const original = exists.getMockImplementation()!
+  exists.mockImplementation(path => String(path).endsWith('.GITIGNORE') ? insensitive : original(path))
+  try {
+    mkdirSync(join(root, '.git'))
+    writeFileSync(join(root, '.gitignore'), 'build/\n')
+    const policy = new SourcePolicy(root)
+    expect(policy.accepts('build/a.html')).toBe(false)
+    expect(policy.accepts('Build/a.html')).toBe(!insensitive)
+  } finally {
+    exists.mockImplementation(original)
+    rmSync(root, { recursive: true, force: true })
+  }
+})
 
 test('a Bun workspace shares root ignores without Git metadata', () => {
   const root = mkdtempSync(join(tmpdir(), 'master-bun-source-policy-'))
@@ -78,5 +100,22 @@ test('a project inside a directory its repository ignores keeps its own sources'
     // The same layout outside an ignored directory still shares the repository's ignores.
     mkdirSync(join(root, 'apps/web'), { recursive: true })
     expect(new SourcePolicy(join(root, 'apps/web')).root).toBe(root)
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+test('a pattern that names an existing file selects that file only', () => {
+  const root = mkdtempSync(join(tmpdir(), 'master-pattern-source-policy-'))
+  try {
+    mkdirSync(join(root, 'app/(shop)/[...id]'), { recursive: true })
+    writeFileSync(join(root, 'app/(shop)/[...id]/page.tsx'), '')
+    mkdirSync(join(root, 'src'))
+    const policy = new SourcePolicy(root)
+    const file = 'app/(shop)/[...id]/page.tsx'
+    expect(policy.namesFile(file)).toBe(true)
+    expect(policy.namesFile('src')).toBe(false)
+    expect(policy.namesFile('src/*.tsx')).toBe(false)
+    expect(policy.globPatterns([file, 'src/{a,b}.tsx', 'src\\**\\*.tsx'])).toEqual([
+      'app/\\(shop\\)/\\[...id\\]/page.tsx', 'src/{a,b}.tsx', 'src/**/*.tsx'
+    ])
   } finally { rmSync(root, { recursive: true, force: true }) }
 })

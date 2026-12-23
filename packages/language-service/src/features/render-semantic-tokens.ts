@@ -8,7 +8,7 @@ import {
 import type { TextDocument } from 'vscode-languageserver-textdocument'
 import type { SemanticTokens } from 'vscode-languageserver-protocol'
 
-const CSS_LANGUAGE_IDS = new Set(['css', 'scss'])
+const CSS_LANGUAGE_IDS = new Set(['css', 'scss', 'less'])
 
 function encodeSemanticTokens(document: TextDocument, tokens: readonly SemanticTokenItem[]): number[] {
   const data: number[] = []

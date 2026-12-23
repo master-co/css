@@ -14,19 +14,23 @@
           "begin": "/\\*",
           "end": "\\*/",
           "name": "comment.block.css"
+        },
+        {
+          "match": "(?<![:(])//.*$",
+          "name": "comment.line.double-slash.master-css"
         }
       ]
     },
     "master-directive": {
       "patterns": [
         {
-          "begin": "(?i)(@)(source)\\b",
+          "begin": "(?i)(@)(source)(?![\\w-]|\\s*:)",
           "beginCaptures": {
             "0": {
               "name": "keyword.control.at-rule.master-css"
             }
           },
-          "end": "(;)|$",
+          "end": "(;)|(?=[{}])|^(?!\\s*(?:[\"',;]|not\\b|keyframes\\b|native\\b|/[/*]|$))",
           "endCaptures": {
             "1": {
               "name": "punctuation.terminator.rule.master-css"
@@ -34,12 +38,15 @@
           },
           "patterns": [
             {
+              "include": "#comment"
+            },
+            {
               "include": "#master-source-prelude"
             }
           ]
         },
         {
-          "begin": "(?i)(@)(custom-container)\\b",
+          "begin": "(?i)(@)(custom-container)(?![\\w-]|\\s*:)",
           "beginCaptures": {
             "0": {
               "name": "keyword.control.at-rule.custom-container.master-css"
@@ -48,7 +55,7 @@
               "name": "punctuation.definition.keyword.css"
             }
           },
-          "end": "(;)|$",
+          "end": "(;)|(?=[{}])|^(?=\\s*(?:[@&]|\\.[_a-zA-Z-]))",
           "endCaptures": {
             "1": {
               "name": "punctuation.terminator.rule.css"
@@ -73,13 +80,13 @@
           ]
         },
         {
-          "begin": "(?i)(@)(reference|blocklist)\\b",
+          "begin": "(?i)(@)(reference|blocklist)(?![\\w-]|\\s*:)",
           "beginCaptures": {
             "0": {
               "name": "keyword.control.at-rule.master-css"
             }
           },
-          "end": "(;)|$",
+          "end": "(;)|(?=[{}])|^(?!\\s*(?:[\"',;]|not\\b|keyframes\\b|native\\b|/[/*]|$))",
           "endCaptures": {
             "1": {
               "name": "punctuation.terminator.rule.master-css"
@@ -87,47 +94,52 @@
           },
           "patterns": [
             {
-              "include": "#master-plain-string"
+              "include": "#comment"
             },
             {
-              "match": "[;{}]",
-              "name": "punctuation.section.master-css"
+              "include": "#master-plain-string"
             }
           ]
         },
         {
-          "begin": "(?i)(@)(preserve|prune)\\b",
+          "begin": "(?i)(@)(preserve|prune)(?![\\w-]|\\s*:)",
           "beginCaptures": {
             "0": {
               "name": "keyword.control.at-rule.master-css"
             }
           },
-          "end": "(;)|$",
+          "end": "(;)|(?=[{}])|^(?!\\s*(?:[\"',;]|not\\b|keyframes\\b|native\\b|/[/*]|$))",
           "endCaptures": {
             "1": {
               "name": "punctuation.terminator.rule.master-css"
             }
           },
           "patterns": [
+            {
+              "include": "#comment"
+            },
             {
               "include": "#master-preserve-prelude"
             }
           ]
         },
         {
-          "begin": "(?i)(@)(theme)\\b",
+          "begin": "(?i)(@)(theme)(?![\\w-]|\\s*:)",
           "beginCaptures": {
             "0": {
               "name": "keyword.control.at-rule.master-css"
             }
           },
-          "end": "(;)|(?<=\\})|$",
+          "end": "(;)|(?<=\\})|(?=\\})|^(?=\\s*(?:[@&]|\\.[_a-zA-Z-]))",
           "endCaptures": {
             "1": {
               "name": "punctuation.terminator.rule.master-css"
             }
           },
           "patterns": [
+            {
+              "include": "#comment"
+            },
             {
               "match": "\\b(?:static|inline)\\b(?!-)",
               "name": "storage.modifier.master-css"
@@ -138,13 +150,13 @@
           ]
         },
         {
-          "begin": "(?i)(@)(safelist)\\b",
+          "begin": "(?i)(@)(safelist)(?![\\w-]|\\s*:)",
           "beginCaptures": {
             "0": {
               "name": "keyword.control.at-rule.master-css"
             }
           },
-          "end": "(;)|$",
+          "end": "(;)|(?=[{}])|^(?!\\s*(?:[\"',;]|not\\b|keyframes\\b|native\\b|/[/*]|$))",
           "endCaptures": {
             "1": {
               "name": "punctuation.terminator.rule.master-css"
@@ -152,14 +164,20 @@
           },
           "patterns": [
             {
-              "begin": "\\G\\s*(keyframes)\\b(?!-)",
+              "include": "#comment"
+            },
+            {
+              "begin": "\\b(keyframes)\\b(?!-)",
               "beginCaptures": {
                 "1": {
                   "name": "storage.modifier.master-css"
                 }
               },
-              "end": "(?=;)|$",
+              "end": "(?=[;{}])|^(?!\\s*(?:[\"',;]|not\\b|keyframes\\b|native\\b|/[/*]|$))",
               "patterns": [
+                {
+                  "include": "#comment"
+                },
                 {
                   "include": "#master-plain-string"
                 }
@@ -167,21 +185,17 @@
             },
             {
               "include": "#master-string"
-            },
-            {
-              "match": "[;{}]",
-              "name": "punctuation.section.master-css"
             }
           ]
         },
         {
-          "begin": "(?i)(@)(utility|apply|mixin(?=\\s+--))\\b",
+          "begin": "(?i)(@)(utility|apply|mixin(?=\\s+--))(?![\\w-]|\\s*:)",
           "beginCaptures": {
             "0": {
               "name": "keyword.control.at-rule.master-css"
             }
           },
-          "end": "(;)|(?<=\\})|$",
+          "end": "(;)|(?<=\\})|(?=\\})|^(?=\\s*(?:[@&]|\\.[_a-zA-Z-]))",
           "endCaptures": {
             "1": {
               "name": "punctuation.terminator.rule.master-css"
@@ -205,13 +219,13 @@
           ]
         },
         {
-          "begin": "(?i)(@)(contents)\\b",
+          "begin": "(?i)(@)(contents)(?![\\w-]|\\s*:)",
           "beginCaptures": {
             "0": {
               "name": "keyword.control.at-rule.master-css"
             }
           },
-          "end": "(;)|(?<=\\})|$",
+          "end": "(;)|(?<=\\})|(?=\\})|$",
           "endCaptures": {
             "1": {
               "name": "punctuation.terminator.rule.master-css"
@@ -220,39 +234,15 @@
           "patterns": [
             {
               "include": "#master-block"
-            },
-            {
-              "match": "[;{}]",
-              "name": "punctuation.section.master-css"
             }
           ]
-        }
-      ]
-    },
-    "master-prelude": {
-      "patterns": [
-        {
-          "include": "#master-string"
-        },
-        {
-          "include": "#master-query"
-        },
-        {
-          "include": "#master-selector"
-        },
-        {
-          "include": "#master-class-fragment"
-        },
-        {
-          "match": "[;{}]",
-          "name": "punctuation.section.master-css"
         }
       ]
     },
     "master-native-declaration": {
       "patterns": [
         {
-          "begin": "(^|(?<=[{;]))(\\s*)([_a-zA-Z-][_a-zA-Z0-9-]*)(\\s*)(:)",
+          "begin": "(^|(?<=[{;}]))(\\s*)(?![_a-zA-Z][_a-zA-Z0-9-]*::?[_a-zA-Z-](?:[^;{}#@\"']|[#@]\\{[^}]*\\}|[#@](?!\\{)|\"[^\"]*\"|'[^']*')*\\{)([_a-zA-Z-][_a-zA-Z0-9-]*)(\\s*)(:)",
           "beginCaptures": {
             "3": {
               "name": "support.type.property-name.master-css"
@@ -287,91 +277,6 @@
         {
           "match": "\\bnot\\b(?!-)",
           "name": "storage.modifier.master-css"
-        },
-        {
-          "match": "[;{}]",
-          "name": "punctuation.section.master-css"
-        }
-      ]
-    },
-    "master-keyframes": {
-      "patterns": [
-        {
-          "begin": "(?i)(?=@(?:-(?:webkit|moz|o|ms)-)?keyframes([\"';{\\s]|/\\*|$))",
-          "end": "(?<=})(?!\\G)",
-          "patterns": [
-            {
-              "begin": "(?i)\\G(@)(?:-(?:webkit|moz|o|ms)-)?keyframes",
-              "beginCaptures": {
-                "0": {
-                  "name": "keyword.control.at-rule.keyframes.css"
-                },
-                "1": {
-                  "name": "punctuation.definition.keyword.css"
-                }
-              },
-              "end": "(?=\\s*\\{)",
-              "name": "meta.at-rule.keyframes.header.css",
-              "patterns": [
-                {
-                  "include": "source.css#comment-block"
-                },
-                {
-                  "include": "source.css#escapes"
-                },
-                {
-                  "captures": {
-                    "0": {
-                      "patterns": [
-                        {
-                          "include": "source.css#escapes"
-                        }
-                      ]
-                    }
-                  },
-                  "match": "[-A-Z_a-z[^\\x00-\\x7F]](?:[-0-9A-Z_a-z[^\\x00-\\x7F]]|\\\\(?:\\h{1,6}|.))*",
-                  "name": "variable.parameter.keyframe-list.css"
-                }
-              ]
-            },
-            {
-              "begin": "\\{",
-              "beginCaptures": {
-                "0": {
-                  "name": "punctuation.section.keyframes.begin.bracket.curly.css"
-                }
-              },
-              "end": "\\}",
-              "endCaptures": {
-                "0": {
-                  "name": "punctuation.section.keyframes.end.bracket.curly.css"
-                }
-              },
-              "name": "meta.at-rule.keyframes.body.css",
-              "patterns": [
-                {
-                  "include": "source.css#comment-block"
-                },
-                {
-                  "include": "source.css#escapes"
-                },
-                {
-                  "captures": {
-                    "1": {
-                      "name": "entity.other.keyframe-offset.css"
-                    },
-                    "2": {
-                      "name": "entity.other.keyframe-offset.percentage.css"
-                    }
-                  },
-                  "match": "(?i)(?<![-\\w])(from|to)(?![-\\w])|([-+]?(?:\\d+(?:\\.\\d+)?|\\.\\d+)%)"
-                },
-                {
-                  "include": "source.css#rule-list"
-                }
-              ]
-            }
-          ]
         }
       ]
     },
@@ -380,10 +285,6 @@
         {
           "match": "\\bnative\\b",
           "name": "support.constant.property-value.master-css"
-        },
-        {
-          "match": "[;{}]",
-          "name": "punctuation.section.master-css"
         }
       ]
     },
@@ -601,7 +502,7 @@
           "name": "keyword.operator.selector.master-css"
         },
         {
-          "match": "(?<![.#:_a-zA-Z0-9-])([a-zA-Z][_a-zA-Z0-9-]*)(?=\\s*(?:[,)>+~{]|$))",
+          "match": "(?<![.#:_a-zA-Z0-9-])([a-zA-Z][_a-zA-Z0-9-]*)(?=\\s*(?:[,)>+~{]|$)|::?[_a-zA-Z-])",
           "name": "entity.name.tag.master-css"
         },
         {
@@ -688,7 +589,7 @@
               "name": "punctuation.definition.string.begin.master-css"
             }
           },
-          "end": "\"",
+          "end": "\"|(?<!\\\\)(?=$|\\n)",
           "endCaptures": {
             "0": {
               "name": "punctuation.definition.string.end.master-css"
@@ -709,7 +610,7 @@
               "name": "punctuation.definition.string.begin.master-css"
             }
           },
-          "end": "'",
+          "end": "'|(?<!\\\\)(?=$|\\n)",
           "endCaptures": {
             "0": {
               "name": "punctuation.definition.string.end.master-css"
@@ -734,7 +635,7 @@
               "name": "punctuation.definition.string.begin.master-css"
             }
           },
-          "end": "\"",
+          "end": "\"|(?<!\\\\)(?=$|\\n)",
           "endCaptures": {
             "0": {
               "name": "punctuation.definition.string.end.master-css"
@@ -758,7 +659,7 @@
               "name": "punctuation.definition.string.begin.master-css"
             }
           },
-          "end": "'",
+          "end": "'|(?<!\\\\)(?=$|\\n)",
           "endCaptures": {
             "0": {
               "name": "punctuation.definition.string.end.master-css"
@@ -827,7 +728,7 @@
       "patterns": [
         {
           "begin": "(?i)(?=@(?:media|container|supports|layer|scope|starting-style)(?![\\w-]))",
-          "end": "(?<=\\})|(;)",
+          "end": "(?<=\\})(?!\\G)|(;)",
           "endCaptures": {
             "1": {
               "name": "punctuation.terminator.rule.css"

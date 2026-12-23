@@ -33,7 +33,8 @@ interface LSPSemanticTokens {
 
 const CSS_SEMANTIC_TOKEN_LANGUAGE_IDS = new Set(['css', 'scss', 'less'])
 const CSS_FORMAT_LANGUAGE_IDS = new Set(['css', 'scss', 'less'])
-let formattingDelegationDepth = 0
+/** Documents whose other formatters are running; VS Code asks this extension again for them. */
+const delegatedDocumentUris = new Set<string>()
 
 function getMasterCSSSettings(): Partial<MasterCSSLanguageServerSettings> {
   const configuration = workspace.getConfiguration('masterCSS')
@@ -59,17 +60,6 @@ function log(message: string) {
   console.log(`[Master CSS] ${message}`)
 }
 
-function getBundledLanguageServerVersion(context: ExtensionContext) {
-  const packageJSON = context.extension.packageJSON as {
-    dependencies?: Record<string, string>
-    devDependencies?: Record<string, string>
-    version?: string
-  }
-  return packageJSON.dependencies?.['@master/css-language-server']
-    ?? packageJSON.devDependencies?.['@master/css-language-server']
-    ?? packageJSON.version
-}
-
 function resolveWorkspaceServerModule(context: ExtensionContext, bundledServerModule: string) {
   const workspaceFolders = workspace.workspaceFolders?.filter((folder) => folder.uri.scheme === 'file') ?? []
   if (!workspaceFolders.length) {
@@ -77,7 +67,8 @@ function resolveWorkspaceServerModule(context: ExtensionContext, bundledServerMo
     return bundledServerModule
   }
 
-  const bundledVersion = getBundledLanguageServerVersion(context)
+  // The extension shares its major version with the server it bundles; its manifest only has a `workspace:` range for it.
+  const bundledVersion = (context.extension.packageJSON as { version?: string }).version
   const resolvedServers: string[] = []
   for (const workspaceFolder of workspaceFolders) {
     const resolution = resolveMasterCSSWorkspacePackages(workspaceFolder.uri.fsPath)
@@ -135,13 +126,11 @@ function getFullDocumentRange(document: TextDocument) {
 }
 
 function applyTextEdits(document: TextDocument, edits: readonly TextEdit[]) {
-  return [...edits]
-    .sort((a, b) => document.offsetAt(b.range.start) - document.offsetAt(a.range.start))
-    .reduce((text, edit) => {
-      const start = document.offsetAt(edit.range.start)
-      const end = document.offsetAt(edit.range.end)
-      return text.slice(0, start) + edit.newText + text.slice(end)
-    }, document.getText())
+  // Edits apply from the end; insertions at one position keep their order and precede a replacement that starts there.
+  return edits
+    .map(({ range, newText }) => ({ start: document.offsetAt(range.start), end: document.offsetAt(range.end), newText }))
+    .sort((a, b) => a.start - b.start || a.end - b.end)
+    .reduceRight((text, { start, end, newText }) => text.slice(0, start) + newText + text.slice(end), document.getText())
 }
 
 function getDirectiveLanguageSession() {
@@ -171,11 +160,12 @@ async function createDirectiveTextEdits(document: TextDocument, range?: Range) {
 }
 
 async function getDelegatedDocumentFormattingEdits(document: TextDocument, options: FormattingOptions) {
-  formattingDelegationDepth++
+  const uri = document.uri.toString()
+  delegatedDocumentUris.add(uri)
   try {
     return await commands.executeCommand<TextEdit[]>('vscode.executeFormatDocumentProvider', document.uri, options) ?? []
   } finally {
-    formattingDelegationDepth--
+    delegatedDocumentUris.delete(uri)
   }
 }
 
@@ -185,7 +175,7 @@ async function provideDocumentFormattingEdits(
   token: CancellationToken,
   next: (document: TextDocument, options: FormattingOptions, token: CancellationToken) => ProviderResult<TextEdit[]>
 ): Promise<TextEdit[]> {
-  if (formattingDelegationDepth) return []
+  if (delegatedDocumentUris.has(document.uri.toString())) return []
   if (!getMasterCSSSettings().formatDirectives) return []
   if (!isCSSFormattingDocument(document)) return await next(document, options, token) ?? []
 
@@ -204,7 +194,7 @@ async function provideDocumentRangeFormattingEdits(
   token: CancellationToken,
   next: (document: TextDocument, range: Range, options: FormattingOptions, token: CancellationToken) => ProviderResult<TextEdit[]>
 ): Promise<TextEdit[]> {
-  if (formattingDelegationDepth) return []
+  if (delegatedDocumentUris.has(document.uri.toString())) return []
   if (!getMasterCSSSettings().formatDirectives) return []
   if (!isCSSFormattingDocument(document)) return await next(document, range, options, token) ?? []
   return await createDirectiveTextEdits(document, range)
@@ -358,10 +348,6 @@ export function activate(context: ExtensionContext) {
     middleware: {
       provideDocumentFormattingEdits,
       provideDocumentRangeFormattingEdits
-    },
-    synchronize: {
-      // Notify the server about file changes to '.clientrc files contained in the workspace
-      fileEvents: workspace.createFileSystemWatcher('**/.clientrc')
     }
   }
 
@@ -377,9 +363,7 @@ export function activate(context: ExtensionContext) {
   const clientStarted = client.start()
   const semanticTokensFeature = createSemanticTokensFeature(client, clientStarted, documentSelector)
 
-  const restart = async (options = {
-    title: 'Restarting Master CSS'
-  }) => {
+  const restartClient = async (options: { title: string }) => {
     await window.withProgress({
       location: ProgressLocation.Notification,
       title: options.title
@@ -392,6 +376,20 @@ export function activate(context: ExtensionContext) {
         }
       }))
     })
+  }
+
+  // The client cannot restart while it starts or stops. Requests that arrive before a queued restart begins share it.
+  let lastRestart: Promise<unknown> = Promise.resolve(clientStarted)
+  let queuedRestart: Promise<void> | undefined
+  const restart = (options = {
+    title: 'Restarting Master CSS'
+  }) => {
+    if (queuedRestart) return queuedRestart
+    lastRestart = queuedRestart = lastRestart.catch(() => undefined).then(() => {
+      queuedRestart = undefined
+      return restartClient(options)
+    })
+    return queuedRestart
   }
 
   context.subscriptions.push(
@@ -415,6 +413,8 @@ export function activate(context: ExtensionContext) {
         }
       }
       if (shouldRestart) {
+        // The client and the semantic token provider read this array again when they start.
+        documentSelector.splice(0, documentSelector.length, ...createDocumentSelector())
         semanticTokensFeature.configure()
         try {
           await restart({ title: `Setting "${affectedProperties}"` })

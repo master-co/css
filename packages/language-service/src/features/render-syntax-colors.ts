@@ -31,14 +31,36 @@ function evaluateColorExpression(expression: MasterCSSLanguageColorExpression): 
   return color
 }
 
+/** Maps an offset in `token` back to `raw`, which writes it with backslashes or character references. */
+function toRawOffset(session: MasterCSSLanguageService['session'], raw: string, token: string, offset: number) {
+  const references = raw.includes('&') && session.decodeHTMLAttribute(raw)
+  if (references && references.value === token) {
+    return references.spans.find(({ range }) => range.end > offset)?.sourceRange.start ?? raw.length
+  }
+  let rawOffset = 0
+  for (let index = 0; index < offset; index++) {
+    if (raw[rawOffset] !== token[index]) rawOffset++
+    rawOffset++
+  }
+  return rawOffset
+}
+
 export default async function renderSyntaxColors(
   this: MasterCSSLanguageService,
   document: TextDocument
 ): Promise<ColorInformation[]> {
-  const candidates = this.getClassPositions(document).map(({ token, range }) => ({
+  const classPositions = this.getClassPositions(document)
+  const candidates = classPositions.map(({ token, range }) => ({
     className: token,
     start: range.start
   }))
+  const escapedPositions = classPositions.filter(({ raw, token }) => raw !== token)
+  const positionAt = (offset: number) => {
+    const escaped = escapedPositions.find(({ range }) => offset >= range.start && offset <= range.end)
+    return document.positionAt(escaped
+      ? escaped.range.start + toRawOffset(this.session, escaped.raw, escaped.token, offset - escaped.range.start)
+      : offset)
+  }
   const colors: ColorInformation[] = []
   for (const token of this.session.colorTokens(candidates).tokens) {
     try {
@@ -49,8 +71,8 @@ export default async function renderSyntaxColors(
         : 0
       colors.push({
         range: {
-          start: document.positionAt(token.range.start),
-          end: document.positionAt(token.range.end)
+          start: positionAt(token.range.start),
+          end: positionAt(token.range.end)
         },
         color: {
           red: clamp(srgb.r ?? 0),

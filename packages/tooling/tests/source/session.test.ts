@@ -1,4 +1,7 @@
 import { expect, test } from 'vitest'
+import defaultManifest from '@master/css-preset/default-manifest.json' with { type: 'json' }
+import type { MasterCSSManifest } from '@master/css-schema/manifest'
+import { createToolingSession } from '../../src'
 import { createTestToolingSession } from '../helpers/create-tooling-session'
 
 test('extracts built-in source formats through the native Rust session', () => {
@@ -64,5 +67,20 @@ test('extracts classes after valueless attributes with original UTF-16 ranges', 
     expect(result.occurrences[0].range).toEqual({ start: content.indexOf('block'), end: content.indexOf('block') + 5 })
   } finally {
     extractor.dispose()
+  }
+})
+
+test.each(['native', 'wasm'] as const)('reads lone surrogates and rejects unknown kinds alike (%s)', async (binding) => {
+  const session = await createToolingSession({ manifest: defaultManifest as unknown as MasterCSSManifest, binding })
+  try {
+    const content = '<p class="block \ud83d flex">\\ud83d 😀</p>'
+    const [file] = session.extractSource({ files: [{ source: 'a.html', content }] }).files
+    expect(file.diagnostics).toEqual([])
+    expect(file.candidates).toEqual(['block', '\ufffd', 'flex'])
+    expect(file.occurrences.map(({ range }) => content.slice(range.start, range.end))).toEqual(['block', '\ud83d', 'flex'])
+    expect(() => session.extractSource({ files: [{ source: 'a', content: '', kind: 'nope' as 'auto' }] }))
+      .toThrow(expect.objectContaining({ code: 'InvalidArg', message: expect.stringContaining('unknown variant `nope`, expected one of `auto`') }))
+  } finally {
+    session.dispose()
   }
 })
