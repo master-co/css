@@ -26,17 +26,18 @@ export default masterCSS
 
 export const AGENT_RULES_BLOCK = `## Master CSS
 
-- Read installed Master CSS versions and the active manifest before choosing matching documentation; the preview documentation is https://rc.css.master.co.
-- Use the official master-css skill for UI work. Install it for your chosen agent with: npx skills add master-co/css --skill master-css. Check its compatibility with the installed project version.
-- Inspect the framework, package manager, CSS entry, rendering mode, theme tokens, component classes, mixins, custom media, and validation commands before editing styles.
-- Prefer existing @theme tokens and native CSS in @layer defaults or @layer components. Use @utility for on-demand classes and @mixin for CSS reuse and native property names for direct declarations. Write native declarations and selectors in stylesheets.
-- Use fixed utilities such as flex and items-center, direct-value utilities such as p(16), named tokens such as bg-brand, and parenthesized native declarations such as (gap:1rem). Query the active manifest rather than guessing token values.
-- Reuse selector and conditional wrappers with @mixin, @contents and @apply; classes use @apply(--name(...)). Keep wrapper suffixes in their authored nesting order. Choose a class layer with @layer(base|defaults|components|utilities), and use outer @layer blocks in CSS.
-- Use static rendering by default, explicit CSS variables for dynamic values, and enable native pruning only when intended.
+Master CSS class names are not Tailwind's. A wrong name generates no CSS and no build reports it.
+
+- Write the name, then :state, then @condition: bg-blue-60:hover, grid-cols(3)@md. Not hover:bg-blue-500 or md:flex.
+- Use named utilities such as flex, items-center and w-full, project tokens such as p-md, r-lg and fg-gray-50, pixels without a unit such as p(16), and any other declaration in parentheses such as (gap:1rem) or (border:1px_solid_red). Not p-4, rounded-lg, w(50%) or w-[50%].
+- Text color is fg-*, text size is text-*. Colors run from 0 (lightest) to 100. Breakpoints and tokens belong to this project: query the active manifest rather than guessing values.
+- After editing, lint the changed files with mastercss_lint_content, or with master-css lint from @master/css-cli. Fix the diagnostics and every entry of unrecognizedClasses that has suggestions.
+- Use the official master-css skill for UI work. Install it for your chosen agent with: npx skills add master-co/css --skill master-css.
 - Use the Master CSS MCP server with project context when available. A manifest load failure is an error, never permission to switch to the preset.
-- When available, mastercss_suggest_classes proposes classes for isolated CSS declaration blocks. Preserve its remainingCss and review cascade changes; generated CSS alone does not verify browser rendering.
-- Distinguish matching, CSS value validity, and browser support; preserve unknown native CSS and report known invalid values.
-- Use ESLint for class policy diagnostics and the Master CSS Language Service for completion, hover, colors, highlighting, and directive formatting.
-- Do not invent Master CSS APIs, directives, package names, or Tailwind-style syntax.
-- Preserve semantic HTML, accessibility attributes, and behavior.
+- Match documentation to the installed Master CSS version; the current documentation is https://css.master.co. Do not invent APIs, directives or package names.
+- Prefer existing @theme tokens, and native CSS in @layer defaults or @layer components for shared styles. Use @utility for on-demand classes and @mixin for CSS reuse; classes use @apply(--name(...)).
+- mastercss_suggest_classes proposes classes for isolated CSS declarations. Preserve its remainingCss and review cascade changes.
+- Write complete class names in source, and set CSS variables for dynamic values. Enable native pruning only when intended.
+- Distinguish matching, CSS value validity and browser support; preserve unknown native CSS and report known invalid values.
+- Preserve semantic HTML, accessibility attributes and behavior.
 `
