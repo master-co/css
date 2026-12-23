@@ -5,6 +5,7 @@ import {
   lstatSync,
   readdirSync,
   readFileSync,
+  readlinkSync,
   realpathSync,
   rmSync,
   mkdirSync,
@@ -17,6 +18,7 @@ import { fileURLToPath } from 'node:url'
 const DAY = 86_400_000
 const protectedName =
   /^(?:\.git|\.keep|\.retain|\.storage-keep|\.env(?:\..*)?)$/u
+const pinName = /^(?:\.keep|\.retain|\.storage-keep)$/u
 const sourceAsset =
   /\.(?:blend\d*|fbx|gltf|glb|psd|psb|ai|kra|xcf|aep|c4d|ma|mb|usd|usdz)$/iu
 const within = (parent, path) =>
@@ -67,7 +69,29 @@ function safePath(root, path) {
   return absolute
 }
 
-function inspectTree(path) {
+// verification-runtime.mjs writes RUN/runtime.json beside RUN/runtime, a generated copy of the
+// checkout with its own repository, env files and dependency links. Only a manifest that names
+// exactly that directory marks it as generated; a moved or hand-made run stays protected.
+function generatedCopy(run) {
+  try {
+    const manifest = join(run, 'runtime.json')
+    const copy = join(run, 'runtime')
+    if (!lstatSync(manifest).isFile() || !lstatSync(copy).isDirectory())
+      return ''
+    const { version, runtime, gitRoot } = JSON.parse(
+      readFileSync(manifest, 'utf8'),
+    )
+    return version === 1 && runtime === copy && gitRoot === copy ? copy : ''
+  } catch {
+    return ''
+  }
+}
+
+// The generated copy for a candidate: a run that holds one, or the copy itself.
+const copyFor = (path) =>
+  generatedCopy(path) || (generatedCopy(dirname(path)) === path ? path : '')
+
+function inspectTree(path, generated = '') {
   let bytes = 0,
     newest = 0,
     count = 0,
@@ -81,15 +105,30 @@ function inspectTree(path) {
       blocked = 'scan-limit'
       break
     }
+    // Inside a generated copy, a link is a leaf: never followed, and kept only if it stays inside.
+    const copied = generated !== '' && within(generated, item)
     if (stat.isSymbolicLink()) {
-      blocked = 'symlink'
-      break
+      if (
+        !copied ||
+        item === generated ||
+        !within(generated, resolve(dirname(item), readlinkSync(item)))
+      ) {
+        blocked = 'symlink'
+        break
+      }
+      newest = Math.max(newest, stat.mtimeMs)
+      continue
     }
     if (stat.isDirectory() && (stat.mode & 0o222) === 0) {
       blocked = 'read-only-directory'
       break
     }
-    if (protectedName.test(name) || sourceAsset.test(name)) {
+    // The copy's repository, env files and assets are duplicates; explicit pins still hold.
+    if (
+      copied && item !== generated
+        ? pinName.test(name)
+        : protectedName.test(name) || sourceAsset.test(name)
+    ) {
       blocked = 'pinned-or-source'
       break
     }
@@ -219,7 +258,9 @@ export function planRetention(
       ![rule.maxAgeDays, rule.maxGiB, rule.keepNewest, rule.quietHours].every(
         (n) => Number.isFinite(n) && n >= 0,
       ) ||
-      !['children', 'whole', 'turbo'].includes(rule.mode)
+      !['children', 'whole', 'turbo'].includes(rule.mode) ||
+      (rule.generatedCopies !== undefined &&
+        (typeof rule.generatedCopies !== 'boolean' || rule.mode !== 'children'))
     ) {
       throw new Error(`Invalid retention rule: ${rule.path}`)
     }
@@ -232,7 +273,10 @@ export function planRetention(
       .map((p) => resolve(base, p))
     const entries = groupsFor(base, rule)
       .map((paths) => {
-        const stats = paths.map(inspectTree)
+        const generated = rule.generatedCopies === true
+        const stats = paths.map((p) =>
+          inspectTree(p, generated ? copyFor(p) : ''),
+        )
         let blocked = stats.find((s) => s.blocked)?.blocked ?? ''
         if (!activity.available) blocked ||= activity.reason
         if (paths.some((p) => tracked.some((t) => within(p, t))))
@@ -264,6 +308,7 @@ export function planRetention(
         return {
           base,
           mode: rule.mode,
+          generated,
           paths,
           stats,
           newest,
@@ -288,6 +333,16 @@ export function planRetention(
     ) {
       const entry = entries[i]
       if (!entry.blocked && !entry.reason) {
+        // Over budget, a run gives up its rebuildable copy; its evidence stays until it expires.
+        const copy = entry.generated ? generatedCopy(entry.paths[0]) : ''
+        if (copy) {
+          const stats = inspectTree(copy, copy)
+          if (stats.blocked) continue
+          entry.keptBytes = entry.bytes - stats.bytes
+          entry.paths = [copy]
+          entry.stats = [stats]
+          entry.bytes = stats.bytes
+        }
         entry.reason = 'budget'
         retainedBytes -= entry.bytes
       }
@@ -361,7 +416,9 @@ export function applyPlan(
           continue
         }
         // Recheck descendant mtimes, type, pins and size immediately before deletion.
-        const current = entry.paths.map(inspectTree)
+        const current = entry.paths.map((p) =>
+          inspectTree(p, entry.generated ? copyFor(p) : ''),
+        )
         if (
           current.some(
             (s, i) =>
@@ -385,12 +442,25 @@ export function applyPlan(
         entry.error = { code: error.code ?? 'UNKNOWN', message: error.message }
       }
     }
-    rule.retainedBytes = rule.entries
-      .filter((entry) => !entry.removed)
-      .reduce((bytes, entry) => bytes + entry.bytes, 0)
+    rule.retainedBytes = rule.entries.reduce(
+      (bytes, entry) =>
+        bytes + (entry.removed ? (entry.keptBytes ?? 0) : entry.bytes),
+      0,
+    )
     rule.overBudget = rule.retainedBytes > rule.budgetBytes
   }
   return removedBytes
+}
+
+function ownerGone(lock) {
+  try {
+    const pid = Number(readFileSync(join(lock, 'pid'), 'utf8').trim())
+    if (!Number.isInteger(pid) || pid <= 0) return false
+    process.kill(pid, 0)
+    return false
+  } catch (error) {
+    return error.code === 'ESRCH'
+  }
 }
 
 export function runRetention(root, policy, { apply = false, ...options } = {}) {
@@ -401,17 +471,32 @@ export function runRetention(root, policy, { apply = false, ...options } = {}) {
   let locked = false
   try {
     if (apply) {
-      try {
+      const take = () => {
         mkdirSync(gitDir)
         locked = true
         writeFileSync(join(gitDir, 'pid'), String(process.pid))
+      }
+      try {
+        take()
       } catch (error) {
-        if (error.code === 'EEXIST')
+        if (error.code !== 'EEXIST') throw error
+        // A cleanup that was killed leaves its lock behind and every later one would skip.
+        // Take over only when the recorded owner is provably gone.
+        let reclaimed = false
+        if (ownerGone(gitDir)) {
+          try {
+            rmSync(gitDir, { recursive: true })
+            take()
+            reclaimed = true
+          } catch (retry) {
+            if (!['EEXIST', 'ENOENT'].includes(retry.code)) throw retry
+          }
+        }
+        if (!reclaimed)
           return {
             skipped:
               'another cleanup owns the lock (inspect stale locks manually)',
           }
-        throw error
       }
     }
     const plan = planRetention(root, policy, options)
