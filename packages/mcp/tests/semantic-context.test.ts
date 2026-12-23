@@ -28,7 +28,7 @@ it('queries only the families loaded by the workspace, including empty namespace
   writeFileSync(join(entry, 'index.css'), '@layer theme,base,defaults,components,utilities;')
   try {
     const result = await queryManifest(context, { kind: 'family' })
-    expect(result.version).toBe(6)
+    expect(result.version).toBe(7)
     expect(result.results.families).toEqual([
       { type: 'token-family', utility: 'pad', prefix: 'pad', namespace: 'space', argument: 'value', properties: ['padding'] },
       { type: 'token-family', utility: 'ink', prefix: 'ink', namespace: 'color', argument: 'value', properties: ['color'] }
@@ -46,7 +46,7 @@ it('distinguishes missing entries from failed entries without selecting a preset
     const result = await executeTool(() => inspectClass(failed, { className: "(display:block)" }))
     expect(result.isError).toBe(true)
     expect(result.structuredContent).toMatchObject({ version: 3, result: { status: 'error' }, metadata: { context: 'project', manifestFingerprint: null } })
-    expect(result.content[0]).toEqual({ type: 'text', text: JSON.stringify(result.structuredContent, null, 2) })
+    expect(result.content[0]).toEqual({ type: 'text', text: JSON.stringify(result.structuredContent) })
   } finally { missing.dispose(); failed.dispose() }
 })
 
@@ -61,7 +61,8 @@ it('explicit preset context reports matching separately from validity and browse
     const rendered = await renderCSS(context, { context: 'preset', classList: '(font:16px) (width:--space(2))' })
     expect(rendered.css.text).toContain('font:16px')
     expect(rendered.inspections.map(inspection => inspection.cssValueStatus)).toEqual(['invalid', 'unknown'])
-    expect(rendered.diagnostics.map(diagnostic => diagnostic.code)).toEqual(['CSS_VALUE_INVALID', 'CSS_VALUE_UNKNOWN'])
+    // An unknown value is a status, not a problem to fix.
+    expect(rendered.diagnostics.map(({ code, className }) => [code, className])).toEqual([['CSS_VALUE_INVALID', '(font:16px)']])
     const math = await inspectClass(context, { className: '(width:calc(1px|+|1s))', context: 'preset' })
     expect(math.cssValueStatus).toBe('invalid')
   } finally { context.dispose() }

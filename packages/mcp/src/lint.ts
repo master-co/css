@@ -3,19 +3,18 @@ import {
   fixMasterCSSContent,
   lintMasterCSSContent,
   resolveMasterCSSLintRules,
-  summarizeMasterCSSLintFiles,
-  type MasterCSSLintFileResult,
-  type MasterCSSLintRuleId
+  separateUnrecognizedClasses,
+  summarizeMasterCSSLintFiles
 } from '@master/css-tooling/lint'
-import type { MasterCSSToolingSession } from '@master/css-tooling'
 import { createToolingSessionSync } from '@master/css-tooling/node'
 import type MasterCSSMCPContext from './context'
 import { resolveSourceFiles } from './scan'
 import { loadWorkspaceManifest, requireWorkspaceManifest, manifestMetadata, type SemanticContext } from './project'
+import { limitReport, omittedNote } from './report-limits'
 
 const DEFAULT_LINT_SOURCE_PATTERNS = ['**/*.{html,htm,js,mjs,jsx,cjs,ts,tsx,mts,cts,svelte,astro,vue,md,mdx,pug,php,css,scss,less}']
 const DEFAULT_IGNORE_PATTERNS = ['**/node_modules/**', 'node_modules']
-const LINT_REPORT_VERSION = 5
+const LINT_REPORT_VERSION = 6
 
 export interface LintProjectOptions {
   context?: SemanticContext
@@ -51,48 +50,47 @@ async function loadLintState(context: MasterCSSMCPContext, options: LintProjectO
   return { rules, manifest, lintSession, inputs }
 }
 
-function lintInputs(
-  inputs: { filePath: string, content: string }[],
-  rules: Record<MasterCSSLintRuleId, boolean>,
-  lintSession: MasterCSSToolingSession
-) {
-  return inputs.map((input) => lintMasterCSSContent({
-    content: input.content,
-    filePath: input.filePath,
-    rules,
-    lintSession
-  })).filter((result) => result.diagnostics.length)
-}
+type LintState = Pick<Awaited<ReturnType<typeof loadLintState>>, 'rules' | 'manifest' | 'lintSession' | 'inputs'>
 
-function lintCoverage(files: MasterCSSLintFileResult[], checkedFiles: string[]) {
-  const { files: _files, ...summary } = summarizeMasterCSSLintFiles(files)
+function createLintReport(context: MasterCSSMCPContext, { rules, manifest, lintSession, inputs }: LintState) {
+  const separated = separateUnrecognizedClasses(inputs.map(({ content, filePath }) => lintMasterCSSContent({
+    content,
+    filePath,
+    rules,
+    ruleOptions: { 'no-invalid-classes': { disallowUnknownClass: true } },
+    lintSession
+  })), { nativeClassNames: manifest.nativeClassNames, sources: inputs })
+  const reported = separated.files.filter(file => file.diagnostics.length)
+  const { files: _files, ...summary } = summarizeMasterCSSLintFiles(reported)
+  const { files, unrecognizedClasses, checkedFiles, omitted } = limitReport({
+    files: reported,
+    unrecognizedClasses: separated.unrecognizedClasses,
+    checkedFiles: inputs.map(input => input.filePath)
+  })
   return {
+    version: LINT_REPORT_VERSION,
+    root: context.root,
+    manifest: manifestMetadata(manifest),
+    files,
+    unrecognizedClasses,
     coverage: {
-      status: checkedFiles.length ? 'complete' as const : 'no-inputs' as const,
+      status: inputs.length ? 'complete' as const : 'no-inputs' as const,
       checkedFiles,
-      description: checkedFiles.length
-        ? 'Source lint ran on every path in checkedFiles with the enabled rules. The files array lists only diagnostic results; an empty files array means those inputs produced no diagnostics. manifest.entries lists stylesheet entries used to load the manifest, not linted source inputs. Browser behavior is not checked.'
+      description: inputs.length
+        ? 'Source lint ran on every matched file with the enabled rules. files lists only inputs with diagnostics. unrecognizedClasses lists classes that generate no CSS and that no loaded project stylesheet defines: replace each one that has suggestions, and keep only names a script or another stylesheet uses. Browser behavior is not checked.' + omittedNote(omitted)
         : 'No source inputs matched, so source lint did not run. Zero diagnostics does not verify any source file or browser behavior.'
     },
-    summary: { ...summary, checkedFiles: checkedFiles.length, filesWithDiagnostics: files.filter(file => file.diagnostics.length).length }
+    ...(omitted ? { omitted } : {}),
+    summary: { ...summary, checkedFiles: inputs.length, filesWithDiagnostics: reported.length, unrecognizedClasses: separated.unrecognizedClasses.length }
   }
 }
 
 export async function lintProject(context: MasterCSSMCPContext, options: LintProjectOptions = {}) {
   const state = await loadLintState(context, options)
   try {
-    const files = lintInputs(state.inputs, state.rules, state.lintSession)
-
-    return {
-      version: LINT_REPORT_VERSION,
-      root: context.root,
-      manifest: manifestMetadata(state.manifest),
-      files,
-      diagnostics: files.flatMap(file => file.diagnostics),
-      ...lintCoverage(files, state.inputs.map(input => input.filePath))
-    }
+    return createLintReport(context, state)
   } finally {
-    state.lintSession?.dispose()
+    state.lintSession.dispose()
   }
 }
 
@@ -102,18 +100,9 @@ export async function lintContent(context: MasterCSSMCPContext, options: LintCon
   const manifest = await loadWorkspaceManifest(context, options.context)
   const lintSession = createToolingSessionSync({ manifest: requireWorkspaceManifest(manifest), nativeClassNames: manifest.nativeClassNames })
   try {
-    const files = [lintMasterCSSContent({ content: options.content, filePath, rules, lintSession })].filter(file => file.diagnostics.length)
-
-    return {
-      version: LINT_REPORT_VERSION,
-      root: context.root,
-      manifest: manifestMetadata(manifest),
-      files,
-      diagnostics: files.flatMap(file => file.diagnostics),
-      ...lintCoverage(files, [filePath])
-    }
+    return createLintReport(context, { rules, manifest, lintSession, inputs: [{ content: options.content, filePath }] })
   } finally {
-    lintSession?.dispose()
+    lintSession.dispose()
   }
 }
 
@@ -121,6 +110,7 @@ export async function previewLintFixes(context: MasterCSSMCPContext, options: Pr
   const state = await loadLintState(context, options)
   try {
     const changes = []
+    const inputs = []
     for (const input of state.inputs) {
       const fixed = fixMasterCSSContent({
         content: input.content,
@@ -128,6 +118,7 @@ export async function previewLintFixes(context: MasterCSSMCPContext, options: Pr
         rules: state.rules,
         lintSession: state.lintSession,
       })
+      inputs.push({ ...input, content: fixed })
       if (fixed !== input.content) {
         changes.push({
           filePath: input.filePath,
@@ -137,13 +128,15 @@ export async function previewLintFixes(context: MasterCSSMCPContext, options: Pr
       }
     }
     const preview = await context.createPreview(changes, options.ttlMs)
+    // What the fixes leave: the classes and conflicts that need a decision.
+    const { files, unrecognizedClasses, omitted, summary } = createLintReport(context, { ...state, inputs })
     return {
       manifest: manifestMetadata(state.manifest),
       mode: 'lint-fixes',
       preview,
-      lint: await lintProject(context, options)
+      remaining: { files, unrecognizedClasses, ...(omitted ? { omitted } : {}), summary }
     }
   } finally {
-    state.lintSession?.dispose()
+    state.lintSession.dispose()
   }
 }

@@ -30,6 +30,9 @@ export const inspection = z.object({
   declarations: z.array(z.object({ property: z.string(), value: z.string(), status: cssStatus, range: range.optional(), error: z.string().optional() }).passthrough()),
   rules: z.array(rule), variables: z.array(z.object({ key: z.string(), variable })), diagnostics: z.array(diagnostic).optional()
 }).passthrough()
+/** One class of a list: its statuses, and verified spellings when it styles nothing. */
+export const inspectionSummary = inspection.pick({ className: true, matchStatus: true, cssSyntaxStatus: true, cssValueStatus: true, browserSupport: true })
+  .extend({ native: z.literal(true).optional(), suggestions: strings.optional() })
 export const versions = z.object({ languageVersion: z.number(), bindingAbiVersion: z.number(), packageVersion: z.string() }).passthrough()
 export const metadata = z.object({ context: z.enum(['project', 'preset']), status: z.enum(['loaded', 'error']), fingerprint: z.string().nullable(), entries: strings, dependencies: strings, versions: versions.optional() }).passthrough()
 export const envelopeMetadata = z.object({ versions: versions.nullable(), context: z.enum(['project', 'preset']).nullable(), manifestFingerprint: z.string().nullable(), entries: strings, dependencies: strings })
@@ -59,14 +62,15 @@ const mediaQuery: z.ZodType = z.lazy(() => z.union([
   z.object({ type: z.literal('not'), query: mediaQuery }),
   z.object({ type: z.enum(['and', 'or']), queries: z.array(mediaQuery) })
 ]))
+const namedMixin = mixin.partial({ body: true })
 export const manifestResults = z.object({
-  tokens: z.array(variable), mixins: z.array(mixin),
-  utilities: z.array(mixin.extend({ kind: z.enum(['static', 'token', 'function']) })),
+  tokens: z.array(variable), mixins: z.array(namedMixin),
+  utilities: z.array(namedMixin.extend({ kind: z.enum(['static', 'token', 'function']) })),
   customMedia: z.array(z.object({ name: z.string(), expression: mediaQuery })),
   customContainers: z.array(z.object({ name: z.string(), condition: z.string() })),
   families: z.array(z.object({ type: z.literal('token-family'), utility: z.string(), prefix: z.string(), namespace: z.string(), argument: z.enum(['value', 'key']), properties: strings }))
 })
-export const change = z.object({ filePath: z.string(), beforeHash: z.string().nullable(), afterHash: z.string(), beforeExists: z.boolean(), beforeBytes: z.number(), afterBytes: z.number(), afterText: z.string(), diff: z.string() })
+export const change = z.object({ filePath: z.string(), beforeHash: z.string().nullable(), afterHash: z.string(), beforeExists: z.boolean(), beforeBytes: z.number(), afterBytes: z.number(), diff: z.string() })
 export const completion = z.object({ label: z.string(), kind: z.number().optional(), detail: z.string().optional(), insertText: z.string().optional(), sortText: z.string().optional(), documentation: z.union([z.string(), z.object({ kind: z.string(), value: z.string() })]).optional() }).passthrough()
 export const classDiff = z.object({ added: strings, removed: strings, unchanged: strings })
 export const ruleDiff = z.object({ added: strings, removed: strings, unchanged: z.number() })

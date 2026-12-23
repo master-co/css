@@ -6,7 +6,7 @@ import { createMasterCSSInspectionReport, captureMasterCSSProject, type MasterCS
 import { createToolingSessionSync } from '@master/css-tooling/node'
 import type MasterCSSMCPContext from './context'
 import { loadWorkspaceManifest, requireWorkspaceManifest, manifestMetadata, type SemanticContext } from './project'
-import { compactClassInspection, createMCPToolingSession } from './tooling-session'
+import { compactClassInspection, createMCPToolingSession, lintClassName, summarizeClassInspection } from './tooling-session'
 
 const DEFAULT_SOURCE_PATTERNS = ['**/*.{html,htm,js,jsx,mjs,cjs,ts,tsx,mts,cts,svelte,astro,vue,md,mdx,pug,php}']
 const DEFAULT_IGNORE_PATTERNS = ['**/node_modules/**', 'node_modules']
@@ -113,14 +113,14 @@ export async function renderCSS(context: MasterCSSMCPContext, options: RenderCSS
     manifest: requireWorkspaceManifest(manifest)
   })
   const tooling = createMCPToolingSession(requireWorkspaceManifest(manifest), manifest.nativeClassNames)
-  let inspections: ReturnType<typeof compactClassInspection>[]
-  try { inspections = classes.map(className => compactClassInspection(tooling, className, true)) }
+  let inspections: ReturnType<typeof summarizeClassInspection>[]
+  try { inspections = classes.map(className => summarizeClassInspection(tooling, className, manifest.nativeClassNames)) }
   finally { tooling.dispose() }
   return {
     manifest: manifestMetadata(manifest),
     classes,
-    inspections,
-    diagnostics: inspections.flatMap(inspection => inspection.diagnostics ?? []),
+    inspections: inspections.map(({ diagnostics: _diagnostics, ...inspection }) => inspection),
+    diagnostics: inspections.flatMap(({ className, diagnostics }) => diagnostics.map(diagnostic => ({ ...diagnostic, className }))),
     invalid: rendered.invalidClassNames,
     css: {
       bytes: Buffer.byteLength(rendered.cssText, 'utf8'),
@@ -142,9 +142,13 @@ export async function inspectClass(context: MasterCSSMCPContext, options: Inspec
       true,
       inspection
     )
+    // `css` holds the rules of the class; `text` would repeat them after every theme token.
+    const { text: _text, ...details } = compact
+    const { suggestions } = lintClassName(session, options.className, manifest.nativeClassNames)
     return {
       manifest: manifestMetadata(manifest),
-      ...compact,
+      ...details,
+      ...(suggestions.length ? { suggestions } : {}),
       css: inspection.rules.map((rule) => rule.text).join('')
     }
   } finally {
@@ -173,7 +177,6 @@ export async function previewGeneratedCSS(
   return {
     manifest: report.manifest,
     diagnostics: report.diagnostics,
-    inspections: report.inspections,
     mode: 'generated-css',
     outputPath: await context.resolveWritableFile(options.outputPath),
     preview,

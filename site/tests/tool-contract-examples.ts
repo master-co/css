@@ -23,19 +23,21 @@ export async function verifyToolContractExamples() {
   }))
   const connection = await connect(root)
   const reports: Record<string, any> = {}
+  let setupDiagnostics: { code: string }[] = []
   try {
     const tools = await connection.request<{ tools: { name: string }[] }>('tools/list')
     assert.deepEqual(Object.keys(mcpEditorial).sort(), tools.tools.map(tool => tool.name).sort())
     for (const [name, editorial] of Object.entries(mcpEditorial)) {
       if (name === 'mastercss_apply_preview') continue
-      const report = value<any>(await connection.call(name, editorial.example))
-      reports[name.replace('mastercss_', '')] = report
+      const response = await connection.call(name, editorial.example)
+      reports[name.replace('mastercss_', '')] = value<any>(response)
+      if (name === 'mastercss_setup_audit') setupDiagnostics = (response.structuredContent as any).diagnostics
       assert.equal(readFileSync(file, 'utf8'), source, `${name} must not change source`)
     }
     assert.equal(reports.workspace_info.root, root)
     assert.ok(reports.workspace_info.manifest.entries.includes(join(root, 'app.css')))
     assert.equal(reports.setup_audit.status, 'warning')
-    assert.ok(reports.setup_audit.diagnostics.some((d: any) => d.code === 'missing-master-css-package'))
+    assert.ok(setupDiagnostics.some((d) => d.code === 'missing-master-css-package'))
     assert.equal(reports.inspect_class.matchStatus, 'matched')
     assert.match(reports.inspect_class.css, /padding:var\(--spacing-md\)/)
     assert.equal(reports.trace_class.status, 'present')
@@ -55,10 +57,10 @@ export async function verifyToolContractExamples() {
     for (const name of ['lint_project', 'lint_content']) {
       assert.equal(reports[name].summary.warnings, 1)
       assert.equal(reports[name].files[0].diagnostics[0].ruleId, 'sort-classes')
+      assert.deepEqual(reports[name].unrecognizedClasses, [])
     }
     assert.deepEqual(reports.contract_list.contracts.map((item: any) => [item.name, item.source.file]), [['button', 'contracts/button.json']])
-    assert.equal(reports.contract_get.matched, 'class')
-    assert.equal(reports.contract_get.contract.name, 'button')
+    assert.deepEqual(reports.contract_get.contracts.map((item: any) => [item.requested, item.matched, item.contract.name]), [[['btn-primary'], 'class', 'button']])
     assert.equal(reports.contract_check.coverage.status, 'no-checker')
     assert.deepEqual(reports.contract_check.checkers, [])
     assert.equal(reports.suggest_syntax.completions.length, 5)

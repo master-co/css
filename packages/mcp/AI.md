@@ -16,7 +16,10 @@
 - Tool-oriented orchestration around existing project, scanner, stylesheet, language-service, lint, validator, server, and engine APIs.
 - Utility queries expose native properties, explicit utility recipes and named token families.
 - `suggest_classes` delegates isolated CSS declaration suggestions to Rust lint through tooling; it is read-only and does not prove cascade or browser equivalence.
-- Contract tools (`contract_list`, `contract_get`, `contract_check`) serve a design system's component contracts through a package.json protocol: `masterCSS.contracts` and optional `masterCSS.check` in declared dependencies (falling back to the monorepo root's dependencies) or the workspace's own package.json, merged with project-owned contract files. Checkers run in a worker thread with a time and memory limit, never in the server's own thread. The server names no design system and must not import one.
+- Server `instructions` (`src/instructions.ts`) carry the grammar for agents without the skill, below the 2 KB clients cut them at. `tests/authoring-feedback.test.ts` and `tests/agent-guidance.test.ts` generate every class that the instructions and `skills/master-css` teach.
+- Results are read by models: state a fact once, keep complete manifests and dependency lists in `workspace_info`, and summarize inspections outside `inspect_class` and `trace_class`.
+- Classes that style nothing are reported as `unrecognizedClasses` with suggestions verified by Rust lint, never as errors, because they can belong to author CSS.
+- Contract tools (`contract_list`, `contract_get`, `contract_check`) serve a design system's component contracts through a package.json protocol: `masterCSS.contracts` with optional `masterCSS.check` and `masterCSS.essentials` in declared dependencies (falling back to the monorepo root's dependencies) or the workspace's own package.json, merged with project-owned contract files. Checkers run in a worker thread with a time and memory limit, never in the server's own thread. The server names no design system and must not import one.
 - Optional `scan_project.designSystem` passes metadata and native declaration policy to compiler-owned project inspection; it returns the Rust report and authored source graph without changing CSS or runtime programs.
 
 ## Does Not Own
@@ -26,7 +29,7 @@
 - Scanner extraction heuristics, source adapters, or validation semantics.
 - Language service completion/hover logic.
 - CLI command behavior or output contracts.
-- The vocabulary or semantics of a design system's contracts, or its checker's diagnostics; only `name` and `classes` are read.
+- The vocabulary or semantics of a design system's contracts, or its checker's diagnostics; `name` and `classes` are required, and only search and list summaries read other fields.
 - Master CSS repository contributor routing; use the repository-local `scripts/contributor-context.mjs` and canonical `.ai/context/` guidance.
 
 ## Public Surface
@@ -41,7 +44,7 @@
 - Accidentally logging to stdout in stdio mode.
 - Importing private CLI implementation files instead of lower package public APIs.
 - Broad file glob inputs escaping the configured workspace root.
-- Importing a contract checker: only from a declared dependency of the workspace root and a path inside that package; never from a project contract file. A checker runs in the server process, so its console output is kept off stdout.
+- Importing a contract checker: only from a declared dependency of the workspace root and a path inside that package; never from a project contract file. A checker runs in a worker thread, and its console output is kept off stdout.
 
 ## Validation
 

@@ -37,7 +37,7 @@ export interface StoredPreview {
 export interface PreviewResult {
   confirmToken?: string
   expiresAt?: number
-  changes: StoredPreviewChange[]
+  changes: Omit<StoredPreviewChange, 'afterText'>[]
   summary: {
     files: number
     bytesBefore: number
@@ -219,7 +219,8 @@ export default class MasterCSSMCPContext {
     return {
       confirmToken,
       expiresAt,
-      changes: storedChanges,
+      // The diff already shows the new text; the server keeps the whole of it to apply.
+      changes: storedChanges.map(({ afterText: _afterText, ...change }) => change),
       summary
     }
   }

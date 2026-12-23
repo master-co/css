@@ -25609,7 +25609,7 @@
       "id": "wire-contract:packages/mcp/src/contracts.ts#CONTRACT_REPORT_VERSION",
       "name": "CONTRACT_REPORT_VERSION",
       "source": "packages/mcp/src/contracts.ts",
-      "value": 1
+      "value": 2
     },
     {
       "kind": "wire-contract",
@@ -25651,7 +25651,7 @@
       "id": "wire-contract:packages/mcp/src/lint.ts#LINT_REPORT_VERSION",
       "name": "LINT_REPORT_VERSION",
       "source": "packages/mcp/src/lint.ts",
-      "value": 5
+      "value": 6
     },
     {
       "kind": "wire-contract",
@@ -25665,7 +25665,7 @@
       "id": "wire-contract:packages/mcp/src/manifest-query.ts#MANIFEST_QUERY_VERSION",
       "name": "MANIFEST_QUERY_VERSION",
       "source": "packages/mcp/src/manifest-query.ts",
-      "value": 6
+      "value": 7
     },
     {
       "kind": "wire-contract",

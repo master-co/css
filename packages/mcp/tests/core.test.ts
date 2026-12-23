@@ -297,7 +297,7 @@ describe('@master/css-mcp', () => {
           limit: 5
         }
       }))
-      expect(manifest.version).toBe(6)
+      expect(manifest.version).toBe(7)
       expect(manifest.results.tokens.length).toBeGreaterThan(0)
 
       const compare = parseToolJSON(await connection.client.callTool({
@@ -481,7 +481,7 @@ describe('@master/css-mcp', () => {
         }
       }))
 
-      expect(report.version).toBe(5)
+      expect(report.version).toBe(6)
       expect(report.coverage).toEqual({ status: 'complete', checkedFiles: [resolve(root, 'src/Component.tsx')], description: expect.any(String) })
       expect(report.summary).toMatchObject({ checkedFiles: 1, filesWithDiagnostics: 1 })
       expect(report.root).toBe(root)
@@ -509,7 +509,7 @@ describe('@master/css-mcp', () => {
       ] as const) {
         const response = await connection.client.callTool({ name: 'mastercss_lint_project', arguments: { context: 'preset', patterns: [...patterns] } })
         const report = parseToolJSON(response)
-        expect(report.version).toBe(5)
+        expect(report.version).toBe(6)
         expect(report.coverage.status).toBe(status)
         expect(report.coverage.checkedFiles).toHaveLength(checked)
         expect(report.files).toHaveLength(diagnosed)

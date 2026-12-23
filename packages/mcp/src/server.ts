@@ -15,6 +15,8 @@ import { extractClasses, traceClass } from './classes'
 import { queryManifest } from './manifest-query'
 import { previewDirectiveFormat } from './format'
 import { compareCSS } from './compare'
+import { serverInstructions } from './instructions'
+import { limitScan } from './report-limits'
 import { jsonResourceResult, executeTool } from './result'
 import { toolOutputSchema } from './output-schema'
 import { projectSnapshot } from './project-comparison-schema'
@@ -113,7 +115,7 @@ function registerPrompts(server: McpServer) {
           role: 'user',
           content: {
             type: 'text',
-            text: 'Use the Master CSS MCP tools to scan the project, inspect the missing class names, compare generated CSS, and identify whether the issue is extraction, manifest loading, invalid syntax, native CSS pruning, or stylesheet entry configuration.'
+            text: 'Use the Master CSS MCP tools to find out why a class has no effect. Call mastercss_inspect_class first: a class that does not match, or whose CSS browsers drop, comes with the spelling to use instead. For a valid class call mastercss_trace_class, then identify whether the issue is extraction, manifest loading, native CSS pruning, stylesheet entry configuration, or a later rule that wins in the browser.'
           }
         }
       ]
@@ -131,7 +133,7 @@ function registerPrompts(server: McpServer) {
           role: 'user',
           content: {
             type: 'text',
-            text: 'Run Master CSS lint diagnostics through the MCP server, lead with bugs or CSS output risks, and only propose write previews when fixes are safe and scoped to the workspace.'
+            text: 'Run mastercss_lint_project, or mastercss_lint_content for a buffer. Lead with bugs: diagnostics of severity error, then unrecognizedClasses that have suggestions, then conflicts. Say which unrecognized classes are hooks for scripts or other stylesheets instead of replacing them. Only propose write previews when fixes are safe and scoped to the workspace.'
           }
         }
       ]
@@ -165,15 +167,25 @@ function registerPrompts(server: McpServer) {
   )
 }
 
+const contextInput = z.enum(['project', 'preset']).optional()
+  .describe('"project" by default. "preset" ignores the project\'s own tokens and utilities.')
+const patternsInput = z.array(z.string()).optional().describe('Globs from the workspace root, such as "src/**/*.tsx". Every source file by default.')
+const rulesInput = z.string().optional().describe('Comma-separated rule names to run instead of the defaults.')
+const ttlInput = z.number().int().min(1000).max(60 * 60 * 1000).optional().describe('Milliseconds until the confirmation token expires. Five minutes by default.')
+const position = (description: string) => z.object({
+  line: z.number().int().min(0).describe('Zero-based line.'),
+  character: z.number().int().min(0).describe('Zero-based UTF-16 column.')
+}).describe(description)
+
 function registerTools(server: McpServer, context: MasterCSSMCPContext) {
   server.registerTool(
     'mastercss_suggest_classes',
     {
       title: 'Suggest Master CSS Classes',
-      description: 'Suggest project-aware classes for an isolated CSS declaration block. Preserves the complete block when conversion needs review. Checks declaration output, not surrounding cascade or browser rendering. Does not write files.',
+      description: 'Turn CSS declarations into this project\'s classes, such as "display:flex; padding:16px" into "flex p(16)". Use it when you know the CSS but not the class. Returns the classes, the CSS they generate, and in remainingCss what must stay in a stylesheet. Does not check the surrounding cascade or write files.',
       inputSchema: {
-        declarations: z.string().max(32768),
-        context: z.enum(['project', 'preset']).optional()
+        declarations: z.string().max(32768).describe('A declaration block without a selector, such as "display:flex; align-items:center; gap:1rem".'),
+        context: contextInput
       },
       outputSchema: toolOutputSchema('mastercss_suggest_classes'),
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
@@ -181,22 +193,13 @@ function registerTools(server: McpServer, context: MasterCSSMCPContext) {
     async (input) => executeTool(() => suggestClasses(context, input))
   )
 
-  const rangeSchema = z.object({
-    start: z.object({
-      line: z.number().int().min(0),
-      character: z.number().int().min(0)
-    }),
-    end: z.object({
-      line: z.number().int().min(0),
-      character: z.number().int().min(0)
-    })
-  })
+  const rangeSchema = z.object({ start: position('Where the range starts.'), end: position('Where the range ends.') })
 
   server.registerTool(
     'mastercss_workspace_info',
     {
       title: 'Master CSS Workspace Info',
-      description: 'Report workspace roots, resolved Master CSS packages, and project manifest status.',
+      description: 'Report the workspace root, resolved Master CSS packages, stylesheet entries and whether the project manifest loads. Call it first when results look wrong or name another project.',
       outputSchema: toolOutputSchema('mastercss_workspace_info'),
       annotations: {
         readOnlyHint: true,
@@ -205,14 +208,14 @@ function registerTools(server: McpServer, context: MasterCSSMCPContext) {
         openWorldHint: false
       }
     },
-    async () => executeTool(() => getWorkspaceInfo(context))
+    async () => executeTool(() => getWorkspaceInfo(context), { includeManifest: true })
   )
 
   server.registerTool(
     'mastercss_setup_audit',
     {
       title: 'Audit Master CSS Setup',
-      description: 'Audit package, entry stylesheet, manifest, integration, and package-resolution setup for a workspace.',
+      description: 'Find why Master CSS is not set up or not loading: missing packages, no stylesheet entry, integration and package-resolution problems.',
       outputSchema: toolOutputSchema('mastercss_setup_audit'),
       annotations: {
         readOnlyHint: true,
@@ -221,17 +224,17 @@ function registerTools(server: McpServer, context: MasterCSSMCPContext) {
         openWorldHint: false
       }
     },
-    async () => executeTool(() => auditSetup(context))
+    async () => executeTool(() => auditSetup(context), { includeManifest: true })
   )
 
   server.registerTool(
     'mastercss_inspect_class',
     {
       title: 'Inspect Master CSS Class',
-      description: 'Inspect one Master CSS class and return semantic parts, generated rules, variables, and CSS text.',
+      description: 'Check one class: whether it matches, the CSS it generates, the tokens it reads, and in suggestions what to write instead when it generates nothing or invalid CSS. For a whole file use mastercss_lint_content.',
       inputSchema: {
-        context: z.enum(['project', 'preset']).optional(),
-        className: z.string().min(1),
+        context: contextInput,
+        className: z.string().min(1).describe('One class as it would appear in markup, such as "bg-blue-60:hover@md".'),
       },
       outputSchema: toolOutputSchema('mastercss_inspect_class'),
       annotations: {
@@ -248,12 +251,12 @@ function registerTools(server: McpServer, context: MasterCSSMCPContext) {
     'mastercss_trace_class',
     {
       title: 'Trace Master CSS Class',
-      description: 'Trace one class from project extraction through generated CSS, missing CSS classification, and engine inspection.',
+      description: 'Explain why a class is present in or missing from the project\'s CSS: the files it was found in, scanner state, stylesheet output and its inspection. Use it for a valid class that has no effect on the page.',
       inputSchema: {
-        context: z.enum(['project', 'preset']).optional(),
-        className: z.string().min(1),
-        patterns: z.array(z.string()).optional(),
-        includeCss: z.boolean().optional(),
+        context: contextInput,
+        className: z.string().min(1).describe('The class to trace.'),
+        patterns: patternsInput,
+        includeCss: z.boolean().optional().describe('Include the project\'s complete generated CSS, which can be large.'),
       },
       outputSchema: toolOutputSchema('mastercss_trace_class'),
       annotations: {
@@ -270,13 +273,13 @@ function registerTools(server: McpServer, context: MasterCSSMCPContext) {
     'mastercss_extract_classes',
     {
       title: 'Extract Master CSS Classes',
-      description: 'Extract class positions and validation summaries from project files or an in-memory source buffer.',
+      description: 'List the class tokens the scanner reads from a source buffer or project files, with their positions and statuses. Use it when a class in the source is not picked up.',
       inputSchema: {
-        context: z.enum(['project', 'preset']).optional(),
-        content: z.string().optional(),
-        filePath: z.string().optional(),
-        patterns: z.array(z.string()).optional(),
-        includeRules: z.boolean().optional()
+        context: contextInput,
+        content: z.string().optional().describe('Source text to read instead of project files.'),
+        filePath: z.string().optional().describe('The path content has or will have; its extension selects the parser. index.html by default.'),
+        patterns: patternsInput,
+        includeRules: z.boolean().optional().describe('Include each class\'s complete inspection with its generated rules.')
       },
       outputSchema: toolOutputSchema('mastercss_extract_classes'),
       annotations: {
@@ -293,13 +296,13 @@ function registerTools(server: McpServer, context: MasterCSSMCPContext) {
     'mastercss_inspect_directives',
     {
       title: 'Inspect Master CSS Directives',
-      description: 'Inspect CSS-first directives from a stylesheet entry or in-memory CSS content and report manifest/CSS effects.',
+      description: 'Compile a stylesheet and report its directives (@theme, @utility, @mixin, @layer and others), the manifest entries they add, dependencies, warnings and CSS. Pass content or entryPath.',
       inputSchema: {
-        context: z.enum(['project', 'preset']).optional(),
-        content: z.string().optional(),
-        filePath: z.string().optional(),
-        entryPath: z.string().optional(),
-        preserveNativeCSS: z.boolean().optional()
+        context: contextInput,
+        content: z.string().optional().describe('CSS text to compile.'),
+        filePath: z.string().optional().describe('The path content resolves its imports from.'),
+        entryPath: z.string().optional().describe('A stylesheet of the workspace to compile instead of content.'),
+        preserveNativeCSS: z.boolean().optional().describe('Keep native rules in the CSS output.')
       },
       outputSchema: toolOutputSchema('mastercss_inspect_directives'),
       annotations: {
@@ -316,11 +319,11 @@ function registerTools(server: McpServer, context: MasterCSSMCPContext) {
     'mastercss_render_css',
     {
       title: 'Render Master CSS',
-      description: 'Generate CSS from an HTML fragment or a whitespace-separated class list.',
+      description: 'Generate the CSS of a class list or HTML fragment. Lists the classes that generate nothing in invalid, with the spelling to use instead in inspections.',
       inputSchema: {
-        context: z.enum(['project', 'preset']).optional(),
-        html: z.string().optional(),
-        classList: z.string().optional()
+        context: contextInput,
+        html: z.string().optional().describe('An HTML fragment whose classes to render.'),
+        classList: z.string().optional().describe('Classes separated by spaces, such as "flex gap-sm p(16)".')
       },
       outputSchema: toolOutputSchema('mastercss_render_css'),
       annotations: {
@@ -337,15 +340,15 @@ function registerTools(server: McpServer, context: MasterCSSMCPContext) {
     'mastercss_scan_project',
     {
       title: 'Scan Master CSS Project',
-      description: 'Scan source files and stylesheet entries. Set includeSnapshot to capture a resolved project state for later impact comparison. Pass designSystem to inspect stylesheet token references and design policies; add routeStylesheets globs for stylesheets imported from JavaScript.',
+      description: 'Scan source files and stylesheet entries. Set includeSnapshot to capture a resolved project state for later impact comparison. Pass designSystem to inspect stylesheet token references and design policies; add routeStylesheets globs for stylesheets imported from JavaScript. In a large project the lists are shortened; omitted and scanner.counts say by how much.',
       inputSchema: {
-        context: z.enum(['project', 'preset']).optional(),
-        patterns: z.array(z.string()).optional(),
-        classes: z.array(z.string()).optional(),
-        includeCss: z.boolean().optional(),
-        includeSnapshot: z.boolean().optional(),
+        context: contextInput,
+        patterns: patternsInput,
+        classes: z.array(z.string()).optional().describe('Classes to look for in the project\'s CSS; missing ones are reported with a reason.'),
+        includeCss: z.boolean().optional().describe('Include the project\'s complete generated CSS, which can be large.'),
+        includeSnapshot: z.boolean().optional().describe('Return a snapshot to pass to mastercss_css_compare after an edit.'),
         designSystem: designSystemOptions.optional(),
-        routeStylesheets: z.array(z.string()).optional()
+        routeStylesheets: z.array(z.string()).optional().describe('Globs of stylesheets imported from JavaScript. Requires designSystem.')
       },
       outputSchema: toolOutputSchema('mastercss_scan_project'),
       annotations: {
@@ -355,20 +358,20 @@ function registerTools(server: McpServer, context: MasterCSSMCPContext) {
         openWorldHint: false
       }
     },
-    async (input) => executeTool(() => scanProject(context, input))
+    async (input) => executeTool(async () => limitScan(await scanProject(context, input)))
   )
 
   server.registerTool(
     'mastercss_manifest_query',
     {
       title: 'Query Master CSS Manifest',
-      description: 'Query active manifest tokens, utilities, mixins, custom media, custom containers, and token families.',
+      description: 'Look up what this project defines before naming it in a class: tokens and their values, utilities and their declarations, mixins, breakpoints (custom-media) and containers. Exact names come first. Without a query it returns a few of each kind and, in available, every token namespace.',
       inputSchema: {
-        context: z.enum(['project', 'preset']).optional(),
-        query: z.string().optional(),
-        kind: z.enum(['all', 'token', 'utility', 'mixin', 'custom-media', 'custom-container', 'family']).optional(),
-        namespace: z.string().optional(),
-        limit: z.number().int().min(1).max(500).optional()
+        context: contextInput,
+        query: z.string().optional().describe('Text to find in names, keys and values, such as "brand", "sm" or "1rem".'),
+        kind: z.enum(['all', 'token', 'utility', 'mixin', 'custom-media', 'custom-container', 'family']).optional().describe('What to return. "token" for values, "utility" for class names, "custom-media" for breakpoints, "family" for which prefix takes which token namespace.'),
+        namespace: z.string().optional().describe('A token namespace without dashes, such as "color", "spacing", "radius" or "font-size".'),
+        limit: z.number().int().min(1).max(500).optional().describe('Results per kind. 50 by default, 5 when nothing narrows the query.')
       },
       outputSchema: toolOutputSchema('mastercss_manifest_query'),
       annotations: {
@@ -387,16 +390,16 @@ function registerTools(server: McpServer, context: MasterCSSMCPContext) {
       title: 'Compare Master CSS Output',
       description: 'Compare class lists or source buffers under one manifest, or pass beforeSnapshot and afterSnapshot to compare resolved projects, including changed definitions and known consumers. Does not verify browser rendering.',
       inputSchema: {
-        context: z.enum(['project', 'preset']).optional(),
-        beforeClassList: z.string().optional(),
+        context: contextInput,
+        beforeClassList: z.string().optional().describe('Classes separated by spaces. Pair it with afterClassList.'),
         afterClassList: z.string().optional(),
-        beforeHtml: z.string().optional(),
+        beforeHtml: z.string().optional().describe('An HTML fragment. Pair it with afterHtml.'),
         afterHtml: z.string().optional(),
-        beforeContent: z.string().optional(),
+        beforeContent: z.string().optional().describe('Source text in the language of filePath. Pair it with afterContent.'),
         afterContent: z.string().optional(),
-        beforeSnapshot: projectSnapshot.optional(),
-        afterSnapshot: projectSnapshot.optional(),
-        filePath: z.string().optional()
+        beforeSnapshot: projectSnapshot.optional().describe('The snapshot mastercss_scan_project returned before the edit.'),
+        afterSnapshot: projectSnapshot.optional().describe('The snapshot it returned after the edit.'),
+        filePath: z.string().optional().describe('The path the content has; its extension selects the parser.')
       },
       outputSchema: toolOutputSchema('mastercss_css_compare'),
       annotations: {
@@ -413,11 +416,11 @@ function registerTools(server: McpServer, context: MasterCSSMCPContext) {
     'mastercss_lint_project',
     {
       title: 'Lint Master CSS Project',
-      description: 'Run Master CSS class-list diagnostics and return fix proposals without writing files.',
+      description: 'Lint the classes of project files. Reports invalid values, conflicts and order in files, and in unrecognizedClasses every class that generates no CSS and that no loaded project stylesheet defines, with the spelling to use instead. Does not write files.',
       inputSchema: {
-        context: z.enum(['project', 'preset']).optional(),
-        patterns: z.array(z.string()).optional(),
-        rules: z.string().optional()
+        context: contextInput,
+        patterns: patternsInput,
+        rules: rulesInput
       },
       outputSchema: toolOutputSchema('mastercss_lint_project'),
       annotations: {
@@ -434,12 +437,12 @@ function registerTools(server: McpServer, context: MasterCSSMCPContext) {
     'mastercss_lint_content',
     {
       title: 'Lint Master CSS Content',
-      description: 'Run Master CSS class-list diagnostics on an in-memory source buffer without writing files.',
+      description: 'Lint the classes of a file you are writing, before or after saving it. Reports invalid values, conflicts and order in files, and in unrecognizedClasses every class that generates no CSS and that no loaded project stylesheet defines, with the spelling to use instead. Does not write files.',
       inputSchema: {
-        context: z.enum(['project', 'preset']).optional(),
-        content: z.string(),
-        filePath: z.string(),
-        rules: z.string().optional()
+        context: contextInput,
+        content: z.string().describe('The complete source text of the file.'),
+        filePath: z.string().describe('The path it has or will have; its extension selects the parser.'),
+        rules: rulesInput
       },
       outputSchema: toolOutputSchema('mastercss_lint_content'),
       annotations: {
@@ -456,17 +459,14 @@ function registerTools(server: McpServer, context: MasterCSSMCPContext) {
     'mastercss_suggest_syntax',
     {
       title: 'Suggest Master CSS Syntax',
-      description: 'Return language-service completions and hover context for a document position.',
+      description: 'Return editor completions and hover information at a cursor position. To find a name use mastercss_manifest_query; to convert CSS use mastercss_suggest_classes.',
       inputSchema: {
-        context: z.enum(['project', 'preset']).optional(),
-        content: z.string(),
-        filePath: z.string(),
-        position: z.object({
-          line: z.number().int().min(0),
-          character: z.number().int().min(0)
-        }),
-        triggerCharacter: z.string().optional(),
-        limit: z.number().int().min(1).max(200).optional()
+        context: contextInput,
+        content: z.string().describe('The complete source text.'),
+        filePath: z.string().describe('Its path; the extension selects the language.'),
+        position: position('Where the cursor is.'),
+        triggerCharacter: z.string().optional().describe('The character just typed, as an editor reports it.'),
+        limit: z.number().int().min(1).max(200).optional().describe('Completions to return. 50 by default.')
       },
       outputSchema: toolOutputSchema('mastercss_suggest_syntax'),
       annotations: {
@@ -483,11 +483,11 @@ function registerTools(server: McpServer, context: MasterCSSMCPContext) {
     'mastercss_contract_list',
     {
       title: 'List Design System Contracts',
-      description: 'List the component contracts that the workspace\'s design-system dependencies declare in "masterCSS.contracts", merged with the project\'s own. Filter by query, tier, or category. Returns an empty list with a note when nothing declares contracts.',
+      description: 'Find the design-system components this workspace can use, from the contracts its dependencies declare in "masterCSS.contracts" and the project\'s own. Search with query before building a component by hand. Returns each contract\'s name, category and when to use it; read the markup with mastercss_contract_get. An empty list has a note that says whether nothing matches or nothing declares contracts.',
       inputSchema: {
-        query: z.string().optional(),
-        tier: z.string().optional(),
-        category: z.string().optional()
+        query: z.string().optional().describe('Words for the component, such as "dropdown menu" or "date picker". Best matches come first; when nothing answers every word, the nearest contracts are returned with a note.'),
+        tier: z.string().optional().describe('Only contracts of this tier; summary.tiers lists them.'),
+        category: z.string().optional().describe('Only contracts of this category; summary.categories lists them.')
       },
       outputSchema: toolOutputSchema('mastercss_contract_list'),
       annotations: {
@@ -504,9 +504,11 @@ function registerTools(server: McpServer, context: MasterCSSMCPContext) {
     'mastercss_contract_get',
     {
       title: 'Get Design System Contract',
-      description: 'Return one full contract and its source by contract name or by any class name the contract defines. Read it before writing that component\'s markup.',
+      description: 'Read the contracts of the components you are about to write: their classes and where each goes, states, properties and a correct example. Pass every one a screen needs in names. A name is a contract or any class it defines.',
       inputSchema: {
-        name: z.string().min(1)
+        name: z.string().min(1).optional().describe('One contract or class name, such as "button" or "btn-primary".'),
+        names: z.array(z.string().min(1)).max(20).optional().describe('Several at once.'),
+        fields: z.array(z.string().min(1)).optional().describe('Contract fields to return instead of the ones the library calls essential; ["*"] returns all. omittedFields names what was left out.')
       },
       outputSchema: toolOutputSchema('mastercss_contract_get'),
       annotations: {
@@ -523,11 +525,11 @@ function registerTools(server: McpServer, context: MasterCSSMCPContext) {
     'mastercss_contract_check',
     {
       title: 'Check Markup Against Contracts',
-      description: 'Check an in-memory source buffer or project files against the merged contracts with the checker module a design-system dependency, or the workspace package itself, declares in "masterCSS.check". Runs that package\'s code in a worker thread with a time and memory limit. Does not write files; reports when no library provides a checker.',
+      description: 'Check markup against the contracts it uses: missing base classes, misplaced parts, missing accessible names and classes nothing defines. Pass the content you are writing, or patterns for project files. Runs the checker a design-system dependency, or the workspace package itself, declares in "masterCSS.check", in a worker thread with a time and memory limit. Does not write files; reports when no library provides a checker.',
       inputSchema: {
-        content: z.string().max(MAX_CHECK_CONTENT_LENGTH).optional(),
-        filePath: z.string().optional(),
-        patterns: z.array(z.string()).optional()
+        content: z.string().max(MAX_CHECK_CONTENT_LENGTH).optional().describe('The complete source text to check.'),
+        filePath: z.string().optional().describe('The path content has or will have. index.html by default.'),
+        patterns: z.array(z.string()).optional().describe('Globs of project files to check instead of content. Omit both to check the whole project.')
       },
       outputSchema: toolOutputSchema('mastercss_contract_check'),
       annotations: {
@@ -544,14 +546,14 @@ function registerTools(server: McpServer, context: MasterCSSMCPContext) {
     'mastercss_preview_fixes',
     {
       title: 'Preview Master CSS Fixes',
-      description: 'Create a diff preview for lint fixes or generated CSS output and return a confirmation token.',
+      description: 'Preview automatic lint fixes, or the project\'s CSS written to a file, as a diff with a confirmation token for mastercss_apply_preview. remaining lists what the fixes leave for you. Fixes sort classes and remove overridden ones; they do not replace unrecognized classes.',
       inputSchema: {
-        context: z.enum(['project', 'preset']).optional(),
-        mode: z.enum(['lint-fixes', 'generated-css']).optional(),
-        patterns: z.array(z.string()).optional(),
-        rules: z.string().optional(),
-        outputPath: z.string().optional(),
-        ttlMs: z.number().int().min(1000).max(60 * 60 * 1000).optional()
+        context: contextInput,
+        mode: z.enum(['lint-fixes', 'generated-css']).optional().describe('"lint-fixes" by default.'),
+        patterns: patternsInput,
+        rules: rulesInput,
+        outputPath: z.string().optional().describe('The .css file to write. Required by "generated-css".'),
+        ttlMs: ttlInput
       },
       outputSchema: toolOutputSchema('mastercss_preview_fixes'),
       annotations: {
@@ -561,33 +563,31 @@ function registerTools(server: McpServer, context: MasterCSSMCPContext) {
         openWorldHint: false
       }
     },
-    async (input) => {
-      if (input.mode === 'generated-css') {
-        if (!input.outputPath) throw new Error('outputPath is required when mode is "generated-css".')
-        return executeTool(() => previewGeneratedCSS(context, {
-          context: input.context,
-          patterns: input.patterns,
-          includeCss: true,
-          outputPath: input.outputPath!,
-          ttlMs: input.ttlMs
-        }))
-      }
-      return executeTool(() => previewLintFixes(context, input))
-    }
+    async (input) => executeTool(() => {
+      if (input.mode !== 'generated-css') return previewLintFixes(context, input)
+      if (!input.outputPath) throw Object.assign(new Error('outputPath is required when mode is "generated-css".'), { code: 'OUTPUT_PATH_REQUIRED' })
+      return previewGeneratedCSS(context, {
+        context: input.context,
+        patterns: input.patterns,
+        includeCss: true,
+        outputPath: input.outputPath,
+        ttlMs: input.ttlMs
+      })
+    })
   )
 
   server.registerTool(
     'mastercss_preview_directive_format',
     {
       title: 'Preview Master CSS Directive Format',
-      description: 'Create a safe preview for formatting Master CSS directives, or format in-memory content without writing files.',
+      description: 'Format the Master CSS directives of a stylesheet: returns the text for content, or a diff preview with a confirmation token for files. Does not write files.',
       inputSchema: {
-        context: z.enum(['project', 'preset']).optional(),
-        content: z.string().optional(),
-        filePath: z.string().optional(),
-        patterns: z.array(z.string()).optional(),
-        range: rangeSchema.optional(),
-        ttlMs: z.number().int().min(1000).max(60 * 60 * 1000).optional()
+        context: contextInput,
+        content: z.string().optional().describe('CSS text to format.'),
+        filePath: z.string().optional().describe('The path content has, or one file to preview.'),
+        patterns: patternsInput,
+        range: rangeSchema.optional().describe('Format only this part of content.'),
+        ttlMs: ttlInput
       },
       outputSchema: toolOutputSchema('mastercss_preview_directive_format'),
       annotations: {
@@ -604,9 +604,9 @@ function registerTools(server: McpServer, context: MasterCSSMCPContext) {
     'mastercss_apply_preview',
     {
       title: 'Apply Master CSS Preview',
-      description: 'Apply a previously generated preview token after validating hashes and workspace containment.',
+      description: 'Write the changes of a preview to the workspace. Refuses when a file changed since the preview or the token expired.',
       inputSchema: {
-        confirmToken: z.string().min(1)
+        confirmToken: z.string().min(1).describe('The confirmToken a preview returned.')
       },
       outputSchema: toolOutputSchema('mastercss_apply_preview'),
       annotations: {
@@ -625,7 +625,7 @@ export function createMasterCSSMCPServer(options: MasterCSSMCPContextOptions = {
   const server = new McpServer({
     name: '@master/css-mcp',
     version: readPackageVersion()
-  })
+  }, { instructions: serverInstructions })
   registerResources(server, context)
   registerPrompts(server)
   registerTools(server, context)

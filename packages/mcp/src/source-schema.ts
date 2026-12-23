@@ -14,7 +14,7 @@ export const extractedFile = z.object({
   classes: z.array(z.object({
     raw: z.string(), token: z.string(), range, loc: location, contextRange: range,
     sourceKind: z.string(), provenance: occurrence, status: z.string(),
-    matchStatus, cssSyntaxStatus: cssStatus, cssValueStatus: cssStatus, browserSupport, inspection
+    matchStatus, cssSyntaxStatus: cssStatus, cssValueStatus: cssStatus, browserSupport, inspection: inspection.optional()
   }))
 })
 const sourceFix = z.object({
@@ -29,8 +29,15 @@ export const lintFile = z.object({
     source: z.literal('Master CSS'), sourceKind: z.string(), fixes: z.array(sourceFix).optional()
   }))
 })
+export const unrecognizedClass = z.object({
+  className: z.string(), reason: z.string().optional(), suggestions: strings, count,
+  locations: z.array(z.object({ filePath: z.string(), line: count, column: count }))
+})
+/** Present when a report is shortened; `summary` still counts everything. */
+export const omittedItems = counts('diagnostics', 'unrecognizedClasses', 'checkedFiles').optional()
+export const omittedScanItems = counts('diagnostics', 'files', 'inspections').optional()
 export const lintCoverage = z.object({ status: z.enum(['complete', 'no-inputs']), checkedFiles: strings, description: z.string() })
-export const lintSummary = counts('checkedFiles', 'filesWithDiagnostics', 'diagnostics', 'errors', 'warnings', 'fixable', 'safeFixes')
+export const lintSummary = counts('checkedFiles', 'filesWithDiagnostics', 'diagnostics', 'errors', 'warnings', 'fixable', 'safeFixes', 'unrecognizedClasses')
 export const formatFile = z.object({ filePath: z.string(), languageId: z.string(), edits: z.array(z.object({ range: location, newText: z.string() })), changed: z.boolean(), beforeBytes: count, afterBytes: count })
 const discovered = z.object({ latent: strings, valid: strings, invalid: strings, usedNative: strings })
 export const scannedFile = z.object({ filePath: z.string(), source: z.string(), scanned: z.boolean(), changed: z.boolean(), discovered })

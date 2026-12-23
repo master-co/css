@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { isAbsolute, relative } from 'node:path'
 import { getToolingBindingInfo } from '@master/css-tooling/node'
 import {
   discoverManifestEntries,
@@ -17,6 +18,14 @@ export function manifestFingerprint(manifest: MasterCSSManifest) {
 }
 
 export type SemanticContext = 'project' | 'preset'
+
+/** The stylesheets of the workspace itself, without those its packages ship. */
+function projectDependencies(root: string, dependencies: readonly string[]) {
+  return dependencies.filter((filePath) => {
+    const path = relative(root, filePath)
+    return !path.startsWith('..') && !isAbsolute(path) && !/(?:^|[\\/])node_modules[\\/]/.test(path)
+  })
+}
 
 export async function loadWorkspaceManifest(context: MasterCSSMCPContext, requested: SemanticContext = 'project', explicitEntries?: readonly string[]) {
   let entries: readonly string[] = []
@@ -44,6 +53,7 @@ export async function loadWorkspaceManifest(context: MasterCSSMCPContext, reques
       nativeClassNames: result.nativeClassNames,
       entries: result.entries,
       dependencies: result.dependencies ?? [],
+      projectDependencies: projectDependencies(context.root, result.dependencies ?? []),
       diagnostics: result.diagnostics,
       warnings: result.diagnostics.map((diagnostic) => diagnostic.message)
     }
@@ -69,6 +79,7 @@ export function requireWorkspaceManifest(result: Awaited<ReturnType<typeof loadW
   })
 }
 
+/** `projectDependencies` feeds the result envelope; `dependencies` lists every loaded stylesheet. */
 export function manifestMetadata(result: Awaited<ReturnType<typeof loadWorkspaceManifest>>) {
   const { manifest: _manifest, nativeClassNames: _nativeClassNames, ...metadata } = { manifest: undefined, ...result }
   return metadata

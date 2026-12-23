@@ -10,7 +10,7 @@ export async function suggestClasses(context: MasterCSSMCPContext, options: { de
   return {
     ...report,
     manifest: manifestMetadata(manifest),
-    diagnostics: inspections.flatMap(inspection => inspection.diagnostics ?? []),
+    diagnostics: inspections.flatMap(inspection => inspection.diagnostics ?? []).filter(({ severity }) => severity !== 'info'),
     validation: inspections.map(({ className, matchStatus, cssSyntaxStatus, cssValueStatus, browserSupport }) => ({
       className, matchStatus, cssSyntaxStatus, cssValueStatus, browserSupport
     }))

@@ -1,40 +1,41 @@
 import { readFile, realpath, stat } from 'node:fs/promises'
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path'
-import { pathToFileURL } from 'node:url'
-import { Worker } from 'node:worker_threads'
 import fg from 'fast-glob'
 import type MasterCSSMCPContext from './context'
+import { startChecker, type CheckedFile } from './contract-checker'
+import { closest, searchContracts } from './contract-search'
 import { loadWorkspaceManifest, manifestMetadata } from './project'
+import { limitReport, omittedNote } from './report-limits'
 import { getErrorMessage } from './result'
 import { resolveSourceFiles } from './scan'
-import { createMCPToolingSession } from './tooling-session'
+import { createMCPToolingSession, lintClassName } from './tooling-session'
 
 /**
  * Contracts of a design system built on Master CSS.
  *
  * A package declares them in its package.json:
- *   "masterCSS": { "contracts": "./dist/contracts.json", "check": "./check/index.js" }
+ *   "masterCSS": { "contracts": "./dist/contracts.json", "check": "./check/index.js", "essentials": ["use", "classes"] }
  * `contracts` names a JSON file holding `{ contracts: [...] }`; the optional `check` names an ES module
- * exporting `check(source, contracts, { knows, strict })`. A project adds or replaces contracts with its own
- * JSON files, and a library checking itself declares its `check` in the workspace's own package.json. This module
- * only reads that protocol: it knows no design system by name.
+ * exporting `check(source, contracts, { knows, strict })`, or `checkProject(files, contracts, options)` to see
+ * all files at once; the optional `essentials` names the contract fields a reader needs first. A project adds or
+ * replaces contracts with its own JSON files, and a library checking itself declares its `check` in the
+ * workspace's own package.json. This module only reads that protocol: it knows no design system by name.
  */
 
-const CONTRACT_REPORT_VERSION = 1
+const CONTRACT_REPORT_VERSION = 2
 const MAX_CONTRACT_FILE_BYTES = 16 * 1024 * 1024
 const MAX_PROJECT_CONTRACT_FILES = 2000
 const MAX_CHECK_FILES = 5000
 const MAX_CHECK_FILE_BYTES = 2 * 1024 * 1024
-const MAX_DIAGNOSTICS_PER_FILE = 500
 export const MAX_CHECK_CONTENT_LENGTH = MAX_CHECK_FILE_BYTES
 const DEFAULT_CHECK_PATTERNS = ['**/*.{html,htm,jsx,tsx,svelte,astro,vue,mdx,php}']
 const DEFAULT_IGNORE_PATTERNS = ['**/node_modules/**', 'node_modules']
 const PACKAGE_NAME = /^(?:@[a-z0-9~-][a-z0-9._~-]*\/)?[a-z0-9~-][a-z0-9._~-]*$/i
 const NO_CONTRACTS_NOTE = 'No dependency of this workspace declares "masterCSS.contracts" in its package.json, and the project defines no contracts of its own.'
+/** A list up to this long gives each contract's whole `use`; a longer one its first sentence. */
+const MAX_DETAILED_ENTRIES = 12
 const DEPENDENCY_FIELDS = ['dependencies', 'devDependencies', 'peerDependencies'] as const
 
-/** Limits of one checker call, read at every check. A checker that exceeds them is stopped, not the server. */
-export const contractCheckerLimits = { timeoutMs: 10_000, memoryMb: 512 }
 
 type JSONRecord = Record<string, unknown>
 interface ContractOwner { package: string, version: string | null }
@@ -46,7 +47,7 @@ interface LoadedContract {
   /** The library whose checker reads this contract: its own, or the one a project contract replaces. */
   library?: string
 }
-interface ContractLibrary { name: string, version: string | null, count: number, checkPath?: string }
+interface ContractLibrary { name: string, version: string | null, count: number, checkPath?: string, essentials: string[] }
 interface ContractWarning { code: string, phase: 'contract-discovery', severity: 'warning', message: string }
 interface ContractDiagnostic {
   code: string
@@ -56,13 +57,14 @@ interface ContractDiagnostic {
   column: number
   className?: string
   contract?: string
+  /** How to fix it, in the checker's own words. */
+  hint?: string
   /** The package whose checker reported it. */
   source: string
 }
-type ContractChecker = (source: string, contracts: Contract[], options: { knows?: (className: string) => boolean, strict: boolean }) => unknown
 
 export interface ListContractsOptions { query?: string, tier?: string, category?: string }
-export interface GetContractOptions { name: string }
+export interface GetContractOptions { name?: string, names?: string[], fields?: string[] }
 export interface CheckContractsOptions { content?: string, filePath?: string, patterns?: string[] }
 
 const record = (value: unknown): JSONRecord => value && typeof value === 'object' && !Array.isArray(value) ? value as JSONRecord : {}
@@ -144,7 +146,7 @@ async function readLibraries(root: string, pkg: JSONRecord, libraries: ContractL
     const owner = { package: text(pkg.name) ?? dependency, version: text(pkg.version) ?? null }
     // Two dependency names may resolve to one package, such as an alias beside the package itself.
     if (libraries.some(library => library.name === owner.package)) continue
-    const library: ContractLibrary = { name: owner.package, version: owner.version, count: 0 }
+    const library: ContractLibrary = { name: owner.package, version: owner.version, count: 0, essentials: strings(declared.essentials) }
     for (const path of contractPaths) {
       const filePath = await resolveInside(directory, path)
       const file = filePath ? await readJSON(filePath) : { error: 'not a file inside the package', missing: true }
@@ -239,7 +241,7 @@ export async function discoverContracts(context: MasterCSSMCPContext) {
     const checkPath = await resolveInside(await realpath(context.root), ownCheck)
     if (checkPath) {
       const name = text(rootPackage.name) ?? 'workspace'
-      const own: ContractLibrary = { name, version: text(rootPackage.version) ?? null, count: 0, checkPath }
+      const own: ContractLibrary = { name, version: text(rootPackage.version) ?? null, count: 0, checkPath, essentials: strings(record(rootPackage.masterCSS).essentials) }
       for (const item of merged.values()) {
         if (item.source.kind === 'project' && !item.library) { item.library = name; own.count++ }
       }
@@ -253,200 +255,125 @@ export async function discoverContracts(context: MasterCSSMCPContext) {
 
 const describeLibrary = ({ name, version, count, checkPath }: ContractLibrary) => ({ name, version, count, checker: Boolean(checkPath) })
 
+/** How many contracts share each value of a field, most first: the values a filter takes. */
+function tally(contracts: readonly LoadedContract[], field: 'tier' | 'category') {
+  const counts: Record<string, number> = {}
+  for (const { contract } of contracts) {
+    const value = text(contract[field])
+    if (value) counts[value] = (counts[value] ?? 0) + 1
+  }
+  return Object.fromEntries(Object.entries(counts).sort((a, b) => b[1] - a[1]))
+}
+
+const firstSentence = (value: string) => value.match(/^.*?[.!?。！？](?=\s|$)/su)?.[0] ?? value
+
 export async function listContracts(context: MasterCSSMCPContext, options: ListContractsOptions = {}) {
   const discovery = await discoverContracts(context)
-  const terms = (options.query ?? '').toLowerCase().split(/\s+/).filter(Boolean)
   const same = (value: unknown, expected?: string) => !expected?.trim() || text(value)?.toLowerCase() === expected.trim().toLowerCase()
-  const matched = discovery.contracts.filter(({ contract }) => {
-    if (!same(contract.tier, options.tier) || !same(contract.category, options.category)) return false
-    const searched = [contract.name, text(contract.title), text(contract.description), text(contract.use), ...classNamesOf(contract)].join('\n').toLowerCase()
-    return terms.every(term => searched.includes(term))
-  })
+  const filtered = discovery.contracts.filter(({ contract }) => same(contract.tier, options.tier) && same(contract.category, options.category))
+  const { matched, exact } = searchContracts(filtered, options.query ?? '', ({ contract }) => ({
+    name: contract.name,
+    title: text(contract.title),
+    category: text(contract.category),
+    description: text(contract.description),
+    use: text(contract.use),
+    keywords: strings(contract.keywords ?? []),
+    classNames: classNamesOf(contract)
+  }))
+  const detailed = matched.length <= MAX_DETAILED_ENTRIES
+  const note = !discovery.contracts.length ? NO_CONTRACTS_NOTE
+    : !matched.length ? 'No contract matches. Search with another word for the component, or list a category.'
+      : !exact ? 'No contract matches every word of the query. These match the most words of it.'
+        : undefined
   return {
     version: CONTRACT_REPORT_VERSION,
     root: context.root,
     libraries: discovery.libraries.map(describeLibrary),
-    contracts: matched.map(({ contract, source }) => ({
-      name: contract.name,
-      title: text(contract.title),
-      tier: text(contract.tier),
-      category: text(contract.category),
-      description: text(contract.description),
-      use: text(contract.use),
-      script: text(contract.script),
-      source
-    })),
+    contracts: matched.map(({ contract, source }) => {
+      const use = text(contract.use) ?? text(contract.description)
+      return {
+        name: contract.name,
+        category: text(contract.category),
+        use: use && !detailed ? firstSentence(use) : use,
+        // One library is the usual case, and `libraries` names it: say where a contract is from only when it differs.
+        ...(source.kind === 'project' || discovery.libraries.length > 1 ? { source } : {})
+      }
+    }),
     diagnostics: discovery.warnings,
-    summary: { libraries: discovery.libraries.length, contracts: discovery.contracts.length, returned: matched.length },
-    ...(discovery.contracts.length ? {} : { note: NO_CONTRACTS_NOTE })
+    summary: {
+      libraries: discovery.libraries.length, contracts: discovery.contracts.length, returned: matched.length,
+      tiers: tally(discovery.contracts, 'tier'), categories: tally(discovery.contracts, 'category')
+    },
+    ...(note ? { note } : {})
   }
 }
 
-function editDistance(a: string, b: string) {
-  let previous = Array.from({ length: b.length + 1 }, (_, index) => index)
-  for (let i = 1; i <= a.length; i++) {
-    const current = [i]
-    for (let j = 1; j <= b.length; j++) {
-      current[j] = Math.min(previous[j] + 1, current[j - 1] + 1, previous[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1))
-    }
-    previous = current
+/** The fields asked for, or those the library calls essential, and the names of the ones left out. */
+function selectFields(contract: Contract, essentials: readonly string[], fields?: readonly string[]) {
+  const selected = fields?.length ? fields : essentials
+  if (!selected.length || selected.includes('*')) return { contract }
+  const entries = Object.entries(contract)
+  const wanted = new Set(['name', ...selected])
+  return {
+    contract: Object.fromEntries(entries.filter(([field]) => wanted.has(field))) as JSONRecord & { name: string },
+    omittedFields: entries.flatMap(([field]) => wanted.has(field) ? [] : field)
   }
-  return previous[b.length]
-}
-
-/** The names nearest to what was asked: one that contains it first, then a near spelling or a name it contains. */
-function closest(target: string, candidates: readonly string[], limit = 5) {
-  const wanted = target.toLowerCase()
-  return candidates
-    .map(candidate => {
-      const name = candidate.toLowerCase()
-      const gap = Math.abs(name.length - wanted.length) / 100
-      const distance = name.includes(wanted) ? gap : Math.min(editDistance(wanted, name), wanted.includes(name) ? 1 + gap : Infinity)
-      return { candidate, distance }
-    })
-    .sort((a, b) => a.distance - b.distance || a.candidate.localeCompare(b.candidate))
-    .slice(0, limit)
-    .map(item => item.candidate)
 }
 
 export async function getContract(context: MasterCSSMCPContext, options: GetContractOptions) {
+  const names = [...new Set([...strings(options.name ?? []), ...options.names ?? []].map(name => name.trim()).filter(Boolean))]
+  if (!names.length) throw Object.assign(new Error('Pass the contract or class to read in "name", or several in "names".'), { code: 'CONTRACT_NAME_REQUIRED' })
   const discovery = await discoverContracts(context)
-  const name = options.name.trim()
+  const byName = new Map(discovery.contracts.map(item => [item.contract.name, item]))
   const byClass = new Map<string, LoadedContract>()
   for (const item of discovery.contracts) {
     for (const className of classNamesOf(item.contract)) if (!byClass.has(className)) byClass.set(className, item)
   }
-  const named = discovery.contracts.find(item => item.contract.name === name)
-  const found = named ?? byClass.get(name)
-  if (!found) {
+  const found = new Map<LoadedContract, string[]>()
+  const notFound: { name: string, closestContracts: string[], closestClasses: string[] }[] = []
+  for (const name of names) {
+    const item = byName.get(name) ?? byClass.get(name)
+    if (item) {
+      found.set(item, [...found.get(item) ?? [], name])
+      continue
+    }
     const classes = closest(name, [...byClass.keys()])
     // A misspelled class most likely belongs to the contract of its nearest spelling.
     const contracts = [...new Set([
       ...classes.slice(0, 2).map(className => byClass.get(className)!.contract.name),
-      ...closest(name, discovery.contracts.map(item => item.contract.name))
+      ...closest(name, [...byName.keys()])
     ])].slice(0, 5)
-    const missing = `No contract is named "${name}" and no contract has a class "${name}".`
+    notFound.push({ name, closestContracts: contracts, closestClasses: classes })
+  }
+  if (!found.size) {
+    const message = notFound.map(({ name, closestContracts, closestClasses }) => {
+      const missing = `No contract is named "${name}" and no contract has a class "${name}".`
+      return discovery.contracts.length ? `${missing} Closest contracts: ${closestContracts.join(', ')}. Closest classes: ${closestClasses.join(', ')}.` : missing
+    }).join(' ')
     const lookup = (message: string, alternatives: string[]) => ({ code: 'CONTRACT_NOT_FOUND', phase: 'contract-lookup', severity: 'info', message, alternatives })
-    throw Object.assign(new Error(discovery.contracts.length
-      ? `${missing} Closest contracts: ${contracts.join(', ')}. Closest classes: ${classes.join(', ')}. Call mastercss_contract_list for every contract.`
-      : `${missing} ${NO_CONTRACTS_NOTE}`
-    ), {
+    throw Object.assign(new Error(`${message} ${discovery.contracts.length ? 'Search with mastercss_contract_list and "query".' : NO_CONTRACTS_NOTE}`), {
       code: 'CONTRACT_NOT_FOUND',
       diagnostics: [
-        ...(contracts.length ? [lookup('Closest contract names.', contracts)] : []),
-        ...(classes.length ? [lookup('Closest class names.', classes)] : []),
+        ...notFound.flatMap(({ closestContracts, closestClasses }) => [
+          ...(closestContracts.length ? [lookup('Closest contract names.', closestContracts)] : []),
+          ...(closestClasses.length ? [lookup('Closest class names.', closestClasses)] : [])
+        ]),
         ...discovery.warnings
       ]
     })
   }
+  const essentialsOf = (item: LoadedContract) => (discovery.libraries.find(({ name }) => name === item.library) ?? discovery.libraries[0])?.essentials ?? []
   return {
     version: CONTRACT_REPORT_VERSION,
     root: context.root,
-    name,
-    matched: named ? 'contract' as const : 'class' as const,
-    contract: found.contract,
-    source: found.source,
+    contracts: [...found].map(([item, requested]) => ({
+      requested,
+      matched: requested.includes(item.contract.name) ? 'contract' as const : 'class' as const,
+      source: item.source,
+      ...selectFields(item.contract, essentialsOf(item), options.fields)
+    })),
+    ...(notFound.length ? { notFound } : {}),
     diagnostics: discovery.warnings
-  }
-}
-
-const checkerFailure = (library: ContractLibrary, action: string, error: unknown) =>
-  Object.assign(new Error(`The contract checker of ${library.name} ${action}: ${getErrorMessage(error)}`), { code: 'CONTRACT_CHECKER_FAILED' })
-
-/**
- * The worker that runs one checker. It imports the module afresh, so an upgraded library needs no restart, and
- * the server can stop a checker that hangs or exhausts its memory. `knows` stays in the server: the worker asks
- * for each class it has not seen and waits for the answer, so a checker still calls it synchronously.
- */
-const CHECKER_WORKER = `
-const { parentPort, workerData } = require('node:worker_threads')
-const { checkURL, contracts, signal } = workerData
-const answers = new Map()
-function knows(className) {
-  const key = String(className)
-  if (!answers.has(key)) {
-    Atomics.store(signal, 0, 0)
-    parentPort.postMessage({ type: 'knows', className: key })
-    Atomics.wait(signal, 0, 0)
-    answers.set(key, signal[1] === 1)
-  }
-  return answers.get(key)
-}
-const describe = error => error instanceof Error ? error.message : String(error)
-const loading = import(checkURL).then(module => {
-  if (typeof module.check !== 'function') throw new Error('the module does not export a check function')
-  return module.check
-})
-loading.then(() => parentPort.postMessage({ type: 'ready' }), error => parentPort.postMessage({ type: 'failed', message: describe(error) }))
-parentPort.on('message', async ({ content, strict, withKnows }) => {
-  try {
-    const reported = await (await loading)(content, contracts, withKnows ? { knows, strict } : { strict })
-    parentPort.postMessage(Array.isArray(reported)
-      ? { type: 'result', diagnostics: JSON.parse(JSON.stringify(reported.slice(0, ${MAX_DIAGNOSTICS_PER_FILE}))) }
-      : { type: 'failed', message: 'check() did not return an array of diagnostics' })
-  } catch (error) {
-    parentPort.postMessage({ type: 'failed', message: describe(error) })
-  }
-})
-`
-
-/** Start the checker a library ships. Discovery already proved the file is inside that library. */
-async function startChecker(library: ContractLibrary, contracts: Contract[], knows?: (className: string) => boolean) {
-  const { timeoutMs, memoryMb } = contractCheckerLimits
-  const signal = new Int32Array(new SharedArrayBuffer(8))
-  const worker = new Worker(CHECKER_WORKER, {
-    eval: true,
-    stdout: true,
-    workerData: { checkURL: pathToFileURL(library.checkPath!).href, contracts, signal },
-    resourceLimits: { maxOldGenerationSizeMb: memoryMb }
-  })
-  // The stdio transport owns stdout: what a checker prints goes to stderr.
-  worker.stdout.pipe(process.stderr, { end: false })
-  let waiting: { resolve: (message: JSONRecord) => void, reject: (error: unknown) => void } | undefined
-  let ended: Error | undefined
-  const end = (error: Error) => {
-    ended ??= error
-    waiting?.reject(ended)
-    waiting = undefined
-  }
-  worker.on('error', end)
-  worker.on('exit', code => end(new Error(`its worker stopped with exit code ${code}`)))
-  worker.on('message', (message: JSONRecord) => {
-    if (message.type === 'knows') {
-      signal[1] = knows?.(String(message.className)) ? 1 : 0
-      Atomics.store(signal, 0, 1)
-      Atomics.notify(signal, 0)
-      return
-    }
-    const current = waiting
-    waiting = undefined
-    if (message.type === 'failed') current?.reject(new Error(String(message.message)))
-    else current?.resolve(message)
-  })
-  /** The worker's next answer, or the reason it gave none within the time limit. */
-  const answer = (action: string, send?: () => void) => new Promise<JSONRecord>((resolve, reject) => {
-    if (ended) return reject(ended)
-    const timer = setTimeout(() => {
-      end(new Error(`did not finish within ${timeoutMs} ms`))
-      void worker.terminate()
-    }, timeoutMs)
-    waiting = {
-      resolve: (message) => { clearTimeout(timer); resolve(message) },
-      reject: (error) => { clearTimeout(timer); reject(error) }
-    }
-    send?.()
-  }).catch((error: unknown) => { throw checkerFailure(library, action, error) })
-  const dispose = async () => { ended ??= new Error('its worker was stopped'); await worker.terminate() }
-  try {
-    await answer('could not be loaded')
-  } catch (error) {
-    await dispose()
-    throw error
-  }
-  return {
-    check: async (content: string, strict: boolean, filePath: string) =>
-      (await answer(`failed on ${filePath}`, () => worker.postMessage({ content, strict, withKnows: Boolean(knows) }))).diagnostics as unknown[],
-    dispose
   }
 }
 
@@ -456,6 +383,7 @@ function normalizeDiagnostic(value: unknown, source: string): ContractDiagnostic
   const position = (value: unknown) => typeof value === 'number' && Number.isInteger(value) && value >= 0 ? value : 0
   const className = text(diagnostic.className)
   const contract = text(diagnostic.contract)
+  const hint = text(diagnostic.hint)
   return [{
     code: text(diagnostic.code) ?? 'contract',
     severity: diagnostic.severity === 'warning' || diagnostic.severity === 'info' ? diagnostic.severity : 'error',
@@ -464,27 +392,43 @@ function normalizeDiagnostic(value: unknown, source: string): ContractDiagnostic
     column: position(diagnostic.column),
     ...(className ? { className } : {}),
     ...(contract ? { contract } : {}),
+    ...(hint ? { hint } : {}),
     source
   }]
 }
 
-async function readCheckInputs(context: MasterCSSMCPContext, options: CheckContractsOptions) {
+/** Reads the files of a check once, whichever checkers ask for them. */
+function createCheckInputs(context: MasterCSSMCPContext, options: CheckContractsOptions) {
   const skippedFiles: { filePath: string, reason: string }[] = []
-  if (options.content !== undefined) {
-    return { inputs: [{ filePath: context.resolveVirtualPath(options.filePath || 'index.html'), content: options.content }], skippedFiles }
+  const contents = new Map<string, string>()
+  const root = context.root
+  const fileOf = (filePath: string, content: string): CheckedFile & { filePath: string } => ({ filePath, path: posix(relative(root, filePath)), content })
+  return {
+    skippedFiles,
+    async read(defaultPatterns: readonly string[]) {
+      if (options.content !== undefined) return [fileOf(context.resolveVirtualPath(options.filePath || 'index.html'), options.content)]
+      // Without patterns the search follows the project's ignore files, as a scan does.
+      // Sorted, so a report lists files in the same order on every platform.
+      const filePaths = (await resolveSourceFiles(context, options.patterns, options.patterns ? [] : DEFAULT_IGNORE_PATTERNS, defaultPatterns)).sort()
+      if (filePaths.length > MAX_CHECK_FILES) {
+        throw Object.assign(new Error(`The patterns match ${filePaths.length} files; a contract check reads at most ${MAX_CHECK_FILES}. Pass narrower patterns.`), { code: 'CONTRACT_CHECK_TOO_MANY_FILES' })
+      }
+      const files = []
+      for (const filePath of filePaths) {
+        let content = contents.get(filePath)
+        if (content === undefined) {
+          if (skippedFiles.some(file => file.filePath === filePath)) continue
+          if ((await stat(filePath)).size > MAX_CHECK_FILE_BYTES) {
+            skippedFiles.push({ filePath, reason: `larger than ${MAX_CHECK_FILE_BYTES} bytes` })
+            continue
+          }
+          contents.set(filePath, content = await readFile(filePath, 'utf8'))
+        }
+        files.push(fileOf(filePath, content))
+      }
+      return files
+    }
   }
-  // Without patterns the search follows the project's ignore files, as a scan does.
-  // Sorted, so a report lists files in the same order on every platform.
-  const filePaths = (await resolveSourceFiles(context, options.patterns, options.patterns ? [] : DEFAULT_IGNORE_PATTERNS, DEFAULT_CHECK_PATTERNS)).sort()
-  if (filePaths.length > MAX_CHECK_FILES) {
-    throw Object.assign(new Error(`The patterns match ${filePaths.length} files; a contract check reads at most ${MAX_CHECK_FILES}. Pass narrower patterns.`), { code: 'CONTRACT_CHECK_TOO_MANY_FILES' })
-  }
-  const inputs: { filePath: string, content: string }[] = []
-  for (const filePath of filePaths) {
-    if ((await stat(filePath)).size > MAX_CHECK_FILE_BYTES) skippedFiles.push({ filePath, reason: `larger than ${MAX_CHECK_FILE_BYTES} bytes` })
-    else inputs.push({ filePath, content: await readFile(filePath, 'utf8') })
-  }
-  return { inputs, skippedFiles }
 }
 
 export async function checkContracts(context: MasterCSSMCPContext, options: CheckContractsOptions = {}) {
@@ -515,12 +459,12 @@ export async function checkContracts(context: MasterCSSMCPContext, options: Chec
       .filter(item => (checking.some(other => other.name === item.library) ? item.library === library.name : index === 0))
       .map(item => item.contract)
   })).filter(group => group.contracts.length)
-  const { inputs, skippedFiles } = await readCheckInputs(context, options)
 
   // `knows` answers from the project manifest; without one the checker is told nothing and cannot be strict.
   const manifest = await loadWorkspaceManifest(context)
   const session = manifest.status === 'loaded' ? createMCPToolingSession(manifest.manifest, manifest.nativeClassNames) : undefined
-  const checkers: (typeof groups[number] & Awaited<ReturnType<typeof startChecker>>)[] = []
+  const checkers: Awaited<ReturnType<typeof startChecker>>[] = []
+  const checked = new Set<string>()
   try {
     let knows: ((className: string) => boolean) | undefined
     if (session) {
@@ -530,45 +474,58 @@ export async function checkContracts(context: MasterCSSMCPContext, options: Chec
         if (native.has(className)) return true
         let result = known.get(className)
         if (result === undefined) {
-          try { result = session.inspectClassName(className).matchStatus === 'matched' } catch { result = false }
+          try {
+            // A rule browsers drop, such as that of `flex:col` with its unknown pseudo-class, styles nothing.
+            result = session.inspectClassName(className).matchStatus === 'matched' && !lintClassName(session, className).problems.length
+          } catch { result = false }
           known.set(className, result)
         }
         return result
       }
     }
     const strict = Boolean(knows)
-    for (const group of groups) checkers.push({ ...group, ...await startChecker(group.library, group.contracts, knows) })
-    const results: { filePath: string, diagnostics: ContractDiagnostic[] }[] = []
-    for (const input of inputs) {
-      const diagnostics: ContractDiagnostic[] = []
-      for (const { library, check } of checkers) {
-        const reported = await check(input.content, strict, input.filePath)
-        diagnostics.push(...reported.flatMap(diagnostic => normalizeDiagnostic(diagnostic, library.name)))
+    const { skippedFiles, read } = createCheckInputs(context, options)
+    const partial = options.content !== undefined || options.patterns !== undefined
+    const byFile = new Map<string, ContractDiagnostic[]>()
+    for (const { library, contracts } of groups) {
+      const checker = await startChecker({ name: library.name, checkPath: library.checkPath! }, contracts, knows)
+      checkers.push(checker)
+      const files = await read(checker.patterns.length ? checker.patterns : DEFAULT_CHECK_PATTERNS)
+      for (const { filePath } of files) if (!byFile.has(filePath)) byFile.set(filePath, [])
+      const sources = Object.fromEntries(discovery.contracts.map(({ contract, source }) => [contract.name, source]))
+      const results = files.length ? await checker.check(files.map(({ path, content }) => ({ path, content })), { root: context.root, strict, partial, sources }) : []
+      for (const { path, diagnostics } of results) {
+        // A project checker can report a file it was not given, such as the settings it reads.
+        const filePath = resolve(context.root, path)
+        byFile.set(filePath, [...byFile.get(filePath) ?? [], ...diagnostics.flatMap(diagnostic => normalizeDiagnostic(diagnostic, library.name))])
       }
-      diagnostics.sort((a, b) => a.line - b.line || a.column - b.column)
-      results.push({ filePath: input.filePath, diagnostics })
+      for (const { filePath } of files) checked.add(filePath)
     }
-    const files = results.filter(file => file.diagnostics.length)
-    const flat = files.flatMap(file => file.diagnostics.map(diagnostic => ({ ...diagnostic, phase: 'contract-check', filePath: file.filePath })))
+    const reported = [...byFile]
+      .filter(([, diagnostics]) => diagnostics.length)
+      .map(([filePath, diagnostics]) => ({ filePath, diagnostics: diagnostics.sort((a, b) => a.line - b.line || a.column - b.column) }))
+    const flat = reported.flatMap(file => file.diagnostics)
+    const { files, checkedFiles, omitted } = limitReport({ files: reported, checkedFiles: [...checked].sort() })
     return {
       ...report,
       manifest: manifestMetadata(manifest),
-      checkers: checkers.map(({ library, contracts }) => ({ package: library.name, version: library.version, contracts: contracts.length })),
+      checkers: groups.map(({ library, contracts }) => ({ package: library.name, version: library.version, contracts: contracts.length })),
       classValidation: knows ? 'project-manifest' as const : 'none' as const,
       strict,
       files,
-      diagnostics: [...discovery.warnings, ...flat],
+      diagnostics: discovery.warnings,
       coverage: {
-        status: inputs.length ? 'complete' as const : 'no-inputs' as const,
-        checkedFiles: inputs.map(input => input.filePath),
+        status: checkedFiles.length ? 'complete' as const : 'no-inputs' as const,
+        checkedFiles,
         skippedFiles,
-        description: inputs.length
-          ? 'Every path in checkedFiles was read by the checkers listed in checkers. The files array lists only files with diagnostics. A checker reads markup as written: classes built at run time, parts whose root lives in another file, and browser behavior are not checked.'
+        description: checkedFiles.length
+          ? 'Every matched file was read by the checkers listed in checkers. The files array lists only files with diagnostics. A checker reads markup as written: classes built at run time, parts whose root lives in another file, and browser behavior are not checked.' + omittedNote(omitted)
           : 'No markup inputs matched, so no checker ran. Zero diagnostics does not verify any source.'
       },
+      ...(omitted ? { omitted } : {}),
       summary: {
-        checkedFiles: inputs.length,
-        filesWithDiagnostics: files.length,
+        checkedFiles: checked.size,
+        filesWithDiagnostics: reported.length,
         diagnostics: flat.length,
         errors: flat.filter(diagnostic => diagnostic.severity === 'error').length,
         warnings: flat.filter(diagnostic => diagnostic.severity === 'warning').length

@@ -5,7 +5,7 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js'
 import { AjvJsonSchemaValidator } from '@modelcontextprotocol/sdk/validation/ajv'
 import { afterEach, describe, expect, it } from 'vitest'
-import { contractCheckerLimits } from '../src/contracts'
+import { contractCheckerLimits } from '../src/contract-checker'
 import { createMasterCSSMCPServer } from '../src/server'
 
 // The native realpath expands Windows 8.3 temp names (RUNNER~1) as the server's file paths do.
@@ -135,14 +135,14 @@ describe('design system contracts', () => {
     // plain-lib has no masterCSS field, not-installed does not resolve, stray-ui is not a dependency.
     expect(list.libraries).toEqual([{ name: 'fake-ui', version: '1.2.3', count: 2, checker: true }])
     expect(list.contracts.map((contract: any) => contract.name)).toEqual(['button', 'dialog', 'prose'])
-    expect(list.summary).toEqual({ libraries: 1, contracts: 3, returned: 3 })
+    expect(list.summary).toEqual({ libraries: 1, contracts: 3, returned: 3, tiers: { component: 2, layout: 1 }, categories: { Actions: 1, Overlays: 1, Typography: 1 } })
     expect(list.note).toBeUndefined()
     const [ownButton, libraryDialog, prose] = list.contracts
     expect(ownButton).toEqual({
-      name: 'button', title: 'Button', tier: 'component', category: 'Actions', description: 'The project\'s own button.',
-      use: button.use, script: 'none', source: { kind: 'project', file: 'ui/button.json', replaces: { package: 'fake-ui', version: '1.2.3' } }
+      name: 'button', category: 'Actions', use: button.use, source: { kind: 'project', file: 'ui/button.json', replaces: { package: 'fake-ui', version: '1.2.3' } }
     })
-    expect(libraryDialog.source).toEqual({ kind: 'package', package: 'fake-ui', version: '1.2.3' })
+    // The only library needs no name on each of its contracts.
+    expect(libraryDialog).toEqual({ name: 'dialog', category: 'Overlays', use: dialog.use })
     expect(prose.source).toEqual({ kind: 'project', file: 'contracts/prose.json' })
   })
 
@@ -156,18 +156,61 @@ describe('design system contracts', () => {
     expect(await names({ tier: 'layout' })).toEqual(['prose'])
     expect(await names({ category: 'overlays' })).toEqual(['dialog'])
     expect(await names({ tier: 'component', category: 'Actions', query: 'save' })).toEqual(['button'])
-    expect((await data('mastercss_contract_list', { tier: 'layout' })).summary).toEqual({ libraries: 1, contracts: 3, returned: 1 })
+    expect((await data('mastercss_contract_list', { tier: 'layout' })).summary).toMatchObject({ libraries: 1, contracts: 3, returned: 1 })
   })
 
-  it('returns a contract by its name or by any class it defines', async () => {
-    const { data } = await connect(createWorkspace())
-    const byClass = await data('mastercss_contract_get', { name: 'btn-primary' })
-    expect(byClass).toMatchObject({ name: 'btn-primary', matched: 'class', source: { kind: 'project', file: 'ui/button.json' } })
+  it('ranks a query by what the words mean and falls back to the nearest contracts', async () => {
+    const root = createWorkspace()
+    const more = ['menu', 'alert', 'tabs', 'card', 'badge', 'table', 'tooltip', 'avatar', 'switch', 'slider', 'stepper']
+      .map(name => ({ ...dialog, name, title: name, category: 'More', description: 'A part.', use: `A ${name} in a page. It never opens a dialog.`, classes: [{ name, kind: 'root' }] }))
+    write(root, 'node_modules/fake-ui/dist/contracts.json', { contracts: [button, ...more, { ...dialog, keywords: ['modal', 'popup'] }] })
+    const { data } = await connect(root)
+    const search = async (query: string) => {
+      const { contracts, note } = await data('mastercss_contract_list', { query })
+      return { names: contracts.map((contract: any) => contract.name), note }
+    }
+    // The contract of that name comes before those that only mention it.
+    expect((await search('dialog')).names[0]).toBe('dialog')
+    expect(await search('popup')).toEqual({ names: ['dialog'], note: undefined })
+    expect((await search('buttons')).names).toEqual(['button'])
+    expect((await search('a tooltip for the page')).names).toEqual(['tooltip'])
+    const nearest = await search('modal wizard')
+    expect(nearest.names).toEqual(['dialog'])
+    expect(nearest.note).toContain('No contract matches every word')
+    // A long list gives the first sentence of each use, a short one all of it.
+    const all = await data('mastercss_contract_list')
+    expect(all.contracts).toHaveLength(14)
+    expect(all.contracts.find((contract: any) => contract.name === 'menu').use).toBe('A menu in a page.')
+    expect((await data('mastercss_contract_list', { query: 'menu' })).contracts[0].use).toBe('A menu in a page. It never opens a dialog.')
+  })
+
+  it('returns contracts by their names or by any class they define', async () => {
+    const { data, call } = await connect(createWorkspace())
+    const [byClass] = (await data('mastercss_contract_get', { name: 'btn-primary' })).contracts
+    expect(byClass).toMatchObject({ requested: ['btn-primary'], matched: 'class', source: { kind: 'project', file: 'ui/button.json' } })
     expect(byClass.contract.name).toBe('button')
     expect(byClass.contract.classes.map((entry: any) => entry.name)).toEqual(['btn', 'btn-primary', 'btn-ghost'])
-    const byName = await data('mastercss_contract_get', { name: 'dialog' })
-    expect(byName).toMatchObject({ matched: 'contract', source: { kind: 'package', package: 'fake-ui', version: '1.2.3' } })
-    expect(byName.contract).toEqual(dialog)
+    const [byName] = (await data('mastercss_contract_get', { name: 'dialog' })).contracts
+    expect(byName).toEqual({ requested: ['dialog'], matched: 'contract', source: { kind: 'package', package: 'fake-ui', version: '1.2.3' }, contract: dialog })
+
+    // Several names in one call; two names of one contract return it once, and a wrong name does not lose the rest.
+    const several = await data('mastercss_contract_get', { names: ['btn', 'dialog', 'button', 'dialgo'] })
+    expect(several.contracts.map((item: any) => [item.contract.name, item.requested, item.matched])).toEqual([['button', ['btn', 'button'], 'contract'], ['dialog', ['dialog'], 'contract']])
+    expect(several.notFound).toEqual([{ name: 'dialgo', closestContracts: expect.arrayContaining(['dialog']), closestClasses: expect.arrayContaining(['dialog']) }])
+    expect((await call('mastercss_contract_get')).structuredContent.result.error).toMatchObject({ code: 'CONTRACT_NAME_REQUIRED' })
+  })
+
+  it('returns the fields a library calls essential unless others are asked for', async () => {
+    const root = createWorkspace()
+    write(root, 'node_modules/fake-ui/package.json', { name: 'fake-ui', version: '1.2.3', type: 'module', masterCSS: { contracts: './dist/contracts.json', check: './check/index.js', essentials: ['use', 'classes', 'example', 'states'] } })
+    const { data } = await connect(root)
+    const read = async (args: Record<string, unknown>) => (await data('mastercss_contract_get', { name: 'dialog', ...args })).contracts[0]
+    const essential = await read({})
+    expect(essential.contract).toEqual({ name: 'dialog', use: dialog.use, classes: dialog.classes, example: dialog.example })
+    expect(essential.omittedFields).toEqual(['title', 'tier', 'category', 'description', 'script'])
+    expect((await read({ fields: ['script'] })).contract).toEqual({ name: 'dialog', script: 'optional' })
+    expect(await read({ fields: ['*'] })).toMatchObject({ contract: dialog })
+    expect((await read({ fields: ['*'] })).omittedFields).toBeUndefined()
   })
 
   it('answers an unknown name with the closest contract and class names', async () => {
@@ -216,10 +259,44 @@ describe('design system contracts', () => {
 
     write(root, 'app.css', '@import "@master/css";\n@layer components { .text-lede { font-weight: 600 } }')
     const aware = await data('mastercss_contract_check', { content: `${markup}<p class="text text-lede"></p>` })
-    expect(aware).toMatchObject({ classValidation: 'project-manifest', strict: true, manifest: { context: 'project', status: 'loaded' } })
+    expect(aware).toMatchObject({ classValidation: 'project-manifest', strict: true })
+    expect(aware).not.toHaveProperty('manifest')
     expect(aware.note).toBeUndefined()
     // text-center is a Master CSS utility and text-lede a native class of the project; text-nope is neither.
     expect(aware.files[0].diagnostics.map((diagnostic: any) => [diagnostic.className, diagnostic.severity])).toEqual([['text-nope', 'error']])
+    // A class whose rule browsers drop is not one the project knows: `:col` is no pseudo-class.
+    const dropped = await data('mastercss_contract_check', { content: '<p class="text text-center:col text-center:hover"></p>' })
+    expect(dropped.files[0].diagnostics.map((diagnostic: any) => diagnostic.className)).toEqual(['text-center:col'])
+  })
+
+  it('gives a project checker all files at once, with what it needs to read the rest', async () => {
+    const root = createWorkspace()
+    write(root, 'src/a.html', '<a class="btn"></a>')
+    write(root, 'src/b.css', '.btn { color: red }')
+    write(root, 'node_modules/fake-ui/check/index.js', `
+export const patterns = ['src/**/*.{html,css}']
+export const check = () => { throw new Error('checkProject comes first') }
+export async function checkProject(files, contracts, { root, strict, partial, knows, sources }) {
+  const seen = JSON.stringify({ files: files.map(file => file.path), root, strict, partial, knows: typeof knows, sources, contracts: contracts.length })
+  return [
+    { file: files[0].path, diagnostics: [{ code: 'seen', severity: 'warning', message: seen, line: 2, column: 1, hint: 'Do this.' }, { message: 'first', line: 1, column: 1 }] },
+    { file: 'settings.json', diagnostics: [{ message: 'also read' }] }
+  ]
+}
+`)
+    const { data } = await connect(root)
+    const whole = await data('mastercss_contract_check')
+    expect(whole.coverage.checkedFiles).toEqual([join(root, 'src/a.html'), join(root, 'src/b.css')])
+    expect(whole.files.map((file: any) => file.filePath)).toEqual([join(root, 'src/a.html'), join(root, 'settings.json')])
+    const [first, seen] = whole.files[0].diagnostics
+    expect(first.message).toBe('first')
+    expect(seen).toMatchObject({ code: 'seen', hint: 'Do this.', source: 'fake-ui' })
+    expect(JSON.parse(seen.message)).toEqual({
+      files: ['src/a.html', 'src/b.css'], root, strict: false, partial: false, knows: 'undefined', contracts: 3,
+      sources: { button: expect.objectContaining({ kind: 'project', file: 'ui/button.json' }), dialog: { kind: 'package', package: 'fake-ui', version: '1.2.3' }, prose: { kind: 'project', file: 'contracts/prose.json' } }
+    })
+    const buffer = await data('mastercss_contract_check', { content: '<p></p>', filePath: 'src/new.html' })
+    expect(JSON.parse(buffer.files[0].diagnostics[1].message)).toMatchObject({ files: ['src/new.html'], partial: true })
   })
 
   it('checks project files selected by patterns', async () => {
@@ -263,7 +340,7 @@ describe('design system contracts', () => {
     write(root, 'node_modules/@scope/ui/contracts.json', { contracts: [button] })
     const { data } = await connect(root)
     expect((await data('mastercss_contract_list')).libraries).toEqual([{ name: '@scope/ui', version: null, count: 1, checker: false }])
-    expect((await data('mastercss_contract_get', { name: 'btn' })).source).toEqual({ kind: 'package', package: '@scope/ui', version: null })
+    expect((await data('mastercss_contract_get', { name: 'btn' })).contracts[0].source).toEqual({ kind: 'package', package: '@scope/ui', version: null })
     const check = await data('mastercss_contract_check', { content: '<button class="btn-primary"></button>' })
     expect(check).toMatchObject({ checkers: [], files: [], coverage: { status: 'no-checker', checkedFiles: [] } })
     expect(check.note).toContain('masterCSS.check')

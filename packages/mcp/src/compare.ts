@@ -4,7 +4,7 @@ import type { MasterCSSManifest } from '@master/css-schema/manifest'
 import type MasterCSSMCPContext from './context'
 import { createMCPTextDocument } from './document'
 import { loadWorkspaceManifest, requireWorkspaceManifest, manifestMetadata, type SemanticContext } from './project'
-import { createMCPToolingSession, compactClassInspection } from './tooling-session'
+import { createMCPToolingSession, summarizeClassInspection } from './tooling-session'
 import { compareProjectSnapshots, type MasterCSSProjectSnapshot } from '@master/css-compiler/diagnostics'
 
 const CSS_COMPARE_VERSION = 2
@@ -116,11 +116,11 @@ export async function compareCSS(context: MasterCSSMCPContext, options: CompareC
     const afterClasses = resolveClasses(options, 'after', filePath, session)
     const before = renderClasses(activeManifest, beforeClasses)
     const after = renderClasses(activeManifest, afterClasses)
-    const inspections = {
-      before: beforeClasses.map(name => compactClassInspection(session, name, true)),
-      after: afterClasses.map(name => compactClassInspection(session, name, true))
-    }
     const classDiff = diffValues(beforeClasses, afterClasses)
+    const inspections = {
+      before: classDiff.removed.map(name => summarizeClassInspection(session, name, manifest.nativeClassNames)),
+      after: afterClasses.map(name => summarizeClassInspection(session, name, manifest.nativeClassNames))
+    }
     const beforeRules = splitRules(before.text)
     const afterRules = splitRules(after.text)
     const ruleDiff = diffValues(beforeRules, afterRules)
@@ -129,7 +129,6 @@ export async function compareCSS(context: MasterCSSMCPContext, options: CompareC
       root: context.root,
       manifest: manifestMetadata(manifest),
       inspections,
-      diagnostics: [...inspections.before, ...inspections.after].flatMap(inspection => inspection.diagnostics ?? []),
       inputs: {
         filePath,
         before: {

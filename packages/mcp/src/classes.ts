@@ -50,8 +50,21 @@ function classifyExtractedClass(
   return (inspection.matchStatus === 'matched') ? 'generated' : 'unknown'
 }
 
+type Inspect = (token: string) => ReturnType<typeof compactClassInspection>
+
+/** A project repeats its classes; inspect each one once. */
+function createInspector(session: Awaited<ReturnType<typeof createMCPToolingSession>>, includeRules: boolean): Inspect {
+  const inspections = new Map<string, ReturnType<Inspect>>()
+  return (token) => {
+    let inspection = inspections.get(token)
+    if (!inspection) inspections.set(token, inspection = compactClassInspection(session, token, includeRules))
+    return inspection
+  }
+}
+
 function extractFromContent(
   session: Awaited<ReturnType<typeof createMCPToolingSession>>,
+  inspect: Inspect,
   filePath: string,
   content: string,
   includeRules: boolean,
@@ -62,7 +75,7 @@ function extractFromContent(
   if (extracted.diagnostics.length) throw Object.assign(new Error(extracted.diagnostics[0].message), { code: 'SOURCE_PARSE_ERROR', diagnostics: extracted.diagnostics })
   const classes = extracted.occurrences.filter(occurrence => occurrence.included).map(occurrence => {
     const position = { token: occurrence.candidate, range: occurrence.range, raw: content.slice(occurrence.range.start, occurrence.range.end), contextRange: occurrence.contextRange }
-    const inspection = compactClassInspection(session, position.token, includeRules)
+    const inspection = inspect(position.token)
     return {
       raw: position.raw,
       token: position.token,
@@ -79,7 +92,7 @@ function extractFromContent(
       cssSyntaxStatus: inspection.cssSyntaxStatus,
       cssValueStatus: inspection.cssValueStatus,
       browserSupport: inspection.browserSupport,
-      inspection
+      ...(includeRules ? { inspection } : {})
     }
   })
   return { classes, occurrences: extracted.occurrences }
@@ -88,11 +101,12 @@ function extractFromContent(
 export async function extractClasses(context: MasterCSSMCPContext, options: ExtractClassesOptions = {}) {
   const { manifest, session } = await createClassInspectionState(context, options)
   const includeRules = Boolean(options.includeRules)
+  const inspect = createInspector(session, includeRules)
 
   try {
     if (options.content !== undefined) {
       const filePath = context.resolveVirtualPath(options.filePath || 'index.html')
-      const extracted = extractFromContent(session, filePath, options.content, includeRules)
+      const extracted = extractFromContent(session, inspect, filePath, options.content, includeRules)
       const { classes } = extracted
       return {
         version: CLASS_EXTRACTION_VERSION,
@@ -131,7 +145,7 @@ export async function extractClasses(context: MasterCSSMCPContext, options: Extr
       return {
         filePath,
         languageId: getLanguageId(filePath),
-        ...extractFromContent(session, filePath, content, includeRules, discovered)
+        ...extractFromContent(session, inspect, filePath, content, includeRules, discovered)
       }
     }))
     const classes = files.flatMap((file) => file.classes)
@@ -238,9 +252,9 @@ export async function traceClass(context: MasterCSSMCPContext, options: TraceCla
         reason,
         detected: occurrences.length > 0,
         matchStatus: inspection.matchStatus,
-      cssSyntaxStatus: inspection.cssSyntaxStatus,
-      cssValueStatus: inspection.cssValueStatus,
-      browserSupport: inspection.browserSupport,
+        cssSyntaxStatus: inspection.cssSyntaxStatus,
+        cssValueStatus: inspection.cssValueStatus,
+        browserSupport: inspection.browserSupport,
         rules: inspection.rules.length,
         diagnostics: scan.diagnostics.length
       }
