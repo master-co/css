@@ -5,7 +5,7 @@ import { getTokenNamespacePublicKeys, getVariableNamespacePublicKeys, tokenFamil
 test('spacing token namespace public keys contain only loaded family prefixes', () => {
   const keys = getTokenNamespacePublicKeys('spacing')
 
-  for (const expected of ['m', 'mt', 'p', 'px', 'gap', 'col-gap', 'row-gap', 'inset', 'scroll-mt', 'text-indent']) {
+  for (const expected of ['m', 'mt', 'p', 'px', 'gap', 'col-gap', 'row-gap', 'inset', 'scroll-mt']) {
     assert.ok(keys.includes(expected), expected)
   }
   assert.equal(keys.some((key) => !key), false)
@@ -14,10 +14,10 @@ test('spacing token namespace public keys contain only loaded family prefixes', 
 })
 
 test('variable namespace public keys follow the active manifest family catalog', () => {
-  assertIncludes(getVariableNamespacePublicKeys('spacing'), ['p', 'px', 'gap', 'scroll-mt', 'text-indent'])
-  assertIncludes(getVariableNamespacePublicKeys('container'), ['w', 'h', 'size-x', 'size-y', 'min-w', 'max-w', 'flex-basis'])
-  assertIncludes(getVariableNamespacePublicKeys('radius'), ['r', 'rtl', 'rbr', 'border-start-start-radius'])
-  assertIncludes(getVariableNamespacePublicKeys('color'), ['bg', 'fg', 'caret-color', 'b', 'bt', 'outline', 'stroke'])
+  assertIncludes(getVariableNamespacePublicKeys('spacing'), ['p', 'px', 'gap', 'scroll-mt'])
+  assertIncludes(getVariableNamespacePublicKeys('container'), ['w', 'h', 'size-x', 'size-y', 'min-w', 'max-w', 'basis'])
+  assertIncludes(getVariableNamespacePublicKeys('radius'), ['r', 'rtl', 'rbr', 'rss'])
+  assertIncludes(getVariableNamespacePublicKeys('color'), ['bg', 'fg', 'caret', 'b', 'bt', 'outline', 'stroke'])
   assert.deepEqual(getVariableNamespacePublicKeys('text'), ['text'])
   assert.deepEqual(getTokenNamespacePublicKeys('text'), [])
   assert.deepEqual(getVariableNamespacePublicKeys('font-size'), ['font'])
@@ -42,12 +42,12 @@ test('variable namespace public keys follow the active manifest family catalog',
 })
 
 test('family tables omit removed preset definitions and native property aliases', () => {
-  assert.equal(tokenFamilies.filter(family => family.argument === 'value').length, 119)
+  assert.equal(tokenFamilies.filter(family => family.argument === 'value').length, 117)
   assert.equal(tokenFamilies.filter(family => family.argument === 'key').length, 1)
   assert.equal(new Set(tokenFamilies.map(family => `${family.prefix}:${family.namespace}`)).size, tokenFamilies.length)
   assert.equal(tokenFamilies.filter(family => family.prefix === 'font').length, 3)
   const prefixes = tokenFamilies.map(family => family.prefix)
-  for (const name of ['text-gradient', 'text-underline', 'text-decoration', 'text-stroke', 'contain-intrinsic-block-size', 'contain-intrinsic-inline-size', 'content', 'font-feature-settings', 'font-antialiased', 'font-smoothing-auto', 'padding', 'color', 'width']) {
+  for (const name of ['text-gradient', 'text-underline', 'text-decoration', 'text-stroke', 'contain-intrinsic-block-size', 'contain-intrinsic-inline-size', 'content', 'font-feature-settings', 'font-antialiased', 'font-smoothing-auto', 'padding', 'color', 'width', 'text-indent', 'flex-basis', 'caret-color', 'accent-color']) {
     assert.ok(!prefixes.includes(name), name)
   }
 })

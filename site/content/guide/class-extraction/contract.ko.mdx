@@ -20,6 +20,7 @@ import ReferenceIllustration from '~/site/reference/ReferenceIllustration.astro'
 | JSX `className="p-md"` | 완전한 클래스 |
 | `error ? 'bg-red-60' : 'bg-green-60'` | 두 정적 분기 |
 | `{ compact: 'p-sm', roomy: 'p-lg' }` | 객체 안의 완전한 값 |
+| Vue의 `:class`, Angular의 `[ngClass]`와 `[class.p-md]`, Svelte의 `class={…}`와 `class:p-md` | 완전한 문자열과 객체 키, 속성 이름에 쓰인 클래스 |
 | 완전한 정적 클래스 부분이 있는 템플릿 리터럴 | 해당하는 완전한 부분 |
 | `'bg-' + tone` 또는 클래스 이름 안의 템플릿 보간 | `bg-red-60` 같은 완성된 결과를 추론하지 않음 |
 | 런타임에 API에서만 반환하는 클래스 | 추출할 소스 문자열이 없음 |

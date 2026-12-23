@@ -20,6 +20,7 @@ import ReferenceIllustration from '~/site/reference/ReferenceIllustration.astro'
 | JSX `className="p-md"` | 完全なクラス |
 | `error ? 'bg-red-60' : 'bg-green-60'` | 両方の静的な分岐 |
 | `{ compact: 'p-sm', roomy: 'p-lg' }` | オブジェクト内の完全な値 |
+| Vue の `:class`、Angular の `[ngClass]` と `[class.p-md]`、Svelte の `class={…}` と `class:p-md` | 完全な文字列とオブジェクトのキー、および属性名に書かれたクラス |
 | 完全な静的クラス部分を含むテンプレートリテラル | その完全な部分 |
 | `'bg-' + tone`、またはクラス名の途中にあるテンプレート補間 | `bg-red-60` などの完成形は推論しない |
 | ランタイムに API からだけ返されるクラス | 抽出するソース文字列がない |
@@ -74,7 +75,7 @@ const className = `px-md r-md ${tones.destructive}`
 | `@source` | 自動探索や `.gitignore` で除外されたファイルも含め、追加のパスを明示的に対象にする |
 | `@source not` | パスを除外し、包含の指定より優先する |
 
-これらの例外は、共有ワークスペースのソース、外部コンテンツ、範囲を限定したプルーニングのルートに使います。相対パスの規則と対応形式は[スキャンのディレクティブ](/reference/directives/scanning)を参照してください。
+これらの例外は、共有ワークスペースのソース、外部コンテンツ、範囲を限定したプルーニングの起点に使います。相対パスの規則と対応形式は[スキャンのディレクティブ](/reference/directives/scanning)を参照してください。
 
 フレームワーク統合は、コンパイル済みの表示用文字列を再スキャンするより、元の MDX、Vue、Svelte ソースを優先します。Vue と Svelte のコンポーネントファイルでは `<script>` ブロックを JavaScript として読むため、ほかの JavaScript ソースと同じく、文字列とテンプレートリテラルだけが候補になります。`items.length` のようなプロパティアクセスはクラスではありません。script ブロックを始めるのはコンポーネント自身のトップレベルの `<script>` タグだけです。テンプレート式や属性値に書かれた `<script>` はテンプレートのテキストです。JavaScript または TypeScript として解析できない script ブロックは代わりにテキストとして読み、構文エラーの報告はフレームワークのコンパイラーに任せます。`<style>` ブロックはクラスのソースになりません。抽出器の言語種別は重要です。意図的なプレーンテキスト入力には `kind: 'raw'` を使えますが、解析に失敗したソースのフォールバックではありません。
 

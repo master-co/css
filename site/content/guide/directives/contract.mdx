@@ -22,7 +22,7 @@ Relative `@import` and `@reference` URLs resolve their pathname against the sour
 file: percent escapes identify filename characters, while query strings and
 fragments are excluded from the filesystem path. For example,
 `"./tokens%20%23.css?v=1#theme"` reads a sibling file named `tokens #.css`.
-Existing bare relative CSS paths such as `"tokens.css"` are also expanded. Bare
+A path without `./`, such as `"tokens.css"`, is also expanded when that file exists. Bare
 package imports without a matching local file remain available to the host
 resolver. Reference files remain compile-time context and do not emit their native CSS.
 For a prepared virtual stylesheet, the host's explicit filesystem source owner
@@ -60,6 +60,8 @@ A compiled CSS entry can still import other CSS files or refer to images and fon
 | A manifest or CSS string | Neither publishes files. The caller still owns native CSS delivery and referenced resources. |
 
 Production flattening keeps the cascade: layer statements stay in place, `layer()`, `supports()` and media qualifiers become the equivalent `@layer`, `@supports` and `@media` blocks, and empty stylesheets disappear. External imports at the top of a stylesheet move up with it when only other external imports precede it. A stylesheet that keeps a namespace or an import under a qualifier, or whose external imports would follow inlined rules, remains a separate file, as do the imports before it in the same file, because an `@import` cannot follow rules.
+
+Where one CSS string is required, an external import that follows inlined rules moves above them. This is allowed only when both are in different cascade layers; one `@layer` statement before the imports keeps the layer order. Otherwise the move would change which rule wins, so compilation fails with `CSS_IMPORT_ERROR`. Import the external stylesheet first, give it a layer of its own, or deliver separate stylesheets.
 
 Images and fonts retain the defining stylesheet as their source owner, including resources used through `@reference`. Publication rewrites their URLs while retaining query strings and fragments. Reference-only stylesheets are not published merely because their definitions were read.
 
@@ -374,7 +376,7 @@ Master compiles a static subset of the experimental [CSS Mixins specification](h
 
 `@apply` accepts one mixin call inside a native rule, utility, or another mixin. It does not accept utility names or class lists. Expansion occurs at the authored declaration position, preserving duplicates, importance, selectors, conditions and URL ownership.
 
-A native rule that applies a mixin is flattened as CSS nesting reads it. Its selector list stays a list, so each branch keeps its own specificity and may name a pseudo-element such as `::before`. Each `&` in a nested selector takes every branch in turn and stays in `:is()` only where writing a branch out would change what it matches. The rule may sit in `@media`, `@supports`, `@container`, `@layer`, `@scope` and `@starting-style` blocks or hold them; descriptor blocks such as `@font-face` and `@page` cannot hold `@apply`.
+A native rule that applies a mixin is flattened as CSS nesting reads it. Its selector list stays a list, so each branch keeps its own specificity and may name a pseudo-element such as `::before`. Each `&` in a nested selector takes every branch in turn and stays in `:is()` only where writing a branch out would change what it matches. A type selector written right after `&` leads its compound: `&div` in the utility `foo` selects `div.foo`. The rule may sit in `@media`, `@supports`, `@container`, `@layer`, `@scope` and `@starting-style` blocks or hold them; descriptor blocks such as `@font-face` and `@page` cannot hold `@apply`.
 
 Parameters can be used on the applying element, including `&:hover` and condition wrappers. Cross-element parameter use, reassignment, selector or condition interpolation, recursive definitions, overloads, `@private`, and unsupported types report compilation errors. The static subset does not implement browser-dependent parameter evaluation, private properties or general-purpose functions.
 
@@ -432,7 +434,7 @@ A mixin name has one final definition, including its parameter list, body and de
 <ReferenceIllustration id="independent-registrations" />
 
 ### Definition scope and imports \{#definition-scope-and-imports\}
-`@theme`, `@utility`, `@mixin`, `@custom-media`, and `@custom-container` are top-level definitions. Registering them inside a layer or conditional wrapper is an error. Mixin bodies may contain declarations, nested selectors, supported native conditions, nested `@apply`, and `@contents`. Layer placement belongs at the call site.
+`@theme`, `@utility`, `@mixin`, `@custom-media`, and `@custom-container` are top-level definitions. Registering them inside a layer or conditional wrapper is an error. Mixin bodies may contain declarations, nested selectors, supported native conditions, nested `@apply`, and `@contents`. An invalid nested selector, such as `& >`, or an unclosed string in a `@utility` or `@mixin` body or in an `@apply` block reports an error at that position. Layer placement belongs at the call site.
 
 Classes from source scanning, safelists, engine APIs and runtime DOM changes are usage roots. An `@apply` in delivered native CSS is also a root; one inside an unused utility or mixin or undelivered `@reference` stylesheet is not. Dependency collection occurs after parameter binding and `ident()` folding. Used tokens preserve ordered declarations and transitive dependencies. Static tokens remain roots without consumers. Removing the final root releases its resources; native CSS resources remain pinned through `emittedGlobals`.
 
@@ -485,7 +487,7 @@ Native selectors and queries activate theme overrides. A mixin can provide a mat
 Use `(color:white)@apply(--ocean)`. Add explicit `:host(...)` selectors when targeting a shadow host.
 
 ## Source boundaries \{#source-boundaries\}
-File policy chooses where to read candidates; candidate policy chooses which complete class strings remain eligible. These directives do not change the parser or turn arbitrary source text into valid utilities. See [Scanning class names](/guide/scanning-and-pruning) for configuration and troubleshooting, and [Extraction](/reference/rules/extraction) for supported source syntax and lifecycle.
+File policy chooses where to read candidates; candidate policy chooses which complete class strings remain eligible. These directives do not change the parser or turn arbitrary source text into valid utilities. Write `@source`, `@safelist`, `@blocklist`, `@prune`, `@preserve` and `@reference` as top-level statements that end with a semicolon or the end of the file. Inside a rule, with a block, or with a value the directive does not take, they have no effect and compilation reports a warning at the statement. An unquoted `@safelist` value and a misplaced `@safelist keyframes` are errors. See [Scanning class names](/guide/scanning-and-pruning) for configuration and troubleshooting, and [Extraction](/reference/rules/extraction) for supported source syntax and lifecycle.
 
 <ReferenceIllustration id="scanning-two-filters" />
 
@@ -649,7 +651,8 @@ body { margin: 0; }
 With `card` and `title` used, the output keeps `body`, `.card` and
 `.card .title`, and removes `.unused:hover` and `.debug-card`. Rules without class
 selectors, such as `body`, `html` and `:root`, are always kept. At-rule blocks left
-empty by pruning are removed.
+empty by pruning are removed, except named `@layer` blocks and the blocks around
+them: the first mention of a layer decides its order.
 
 <ReferenceIllustration id="pruning-selector-branches" />
 

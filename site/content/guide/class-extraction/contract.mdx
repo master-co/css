@@ -20,6 +20,7 @@ Extractors use the source language's structure. JavaScript and TypeScript string
 | JSX `className="p-md"` | The complete class |
 | `error ? 'bg-red-60' : 'bg-green-60'` | Both static branches |
 | `{ compact: 'p-sm', roomy: 'p-lg' }` | The complete values in the object |
+| Vue `:class`, Angular `[ngClass]` and `[class.p-md]`, Svelte `class={…}` and `class:p-md` | Complete strings and object keys, and the class named in the attribute |
 | A template literal with complete static class portions | Those complete portions |
 | `'bg-' + tone` or a template interpolation inside a class name | No inferred `bg-red-60` or other completed result |
 | A class returned only by an API at runtime | No source string to extract |

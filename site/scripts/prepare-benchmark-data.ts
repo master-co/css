@@ -54,7 +54,7 @@ export async function prepareBenchmarkData(root = siteRoot) {
     const source = snapshots[suite]
     await writeIfChanged(path.join(directory, `${suite}.json`), JSON.stringify(projectBenchmarkSnapshot(suite, source)))
     const file = suite === 'long-session-evidence' ? 'browser-lifecycle/long-session-evidence.json' : `${suite}/snapshot.json`
-    sources[suite] = { generatedAt: source.generatedAt, href: `https://github.com/master-co/css/blob/rc/benchmarks/${file}` }
+    sources[suite] = { generatedAt: source.generatedAt, href: `https://github.com/master-co/css/blob/main/benchmarks/${file}` }
   }
   await writeIfChanged(path.join(directory, 'sources.json'), JSON.stringify(sources))
 }

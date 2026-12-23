@@ -33,7 +33,7 @@ stdin から宣言ブロックを読みます。
 ## editorial-generate-notes-0 \{#copy-editorial-generate-notes-0\}
 
 
-`--output` は CSS エントリー名を指定し、既定は `master.css` です。同じ場所のスタイルシートとリソースも公開してください。順序、条件、URL の所有権を保つため、ローカルインポートやリソースは別ファイルの場合があります。入口のコピーだけでは不完全です。境界は[インポート](/reference/directives/imports)を参照してください。
+`--output` は CSS エントリー名を指定し、既定は `master.css` です。同じ場所のスタイルシートとリソースも公開してください。順序、条件、URL の所有権を保つため、ローカルインポートやリソースは別ファイルの場合があります。エントリーだけをコピーすると、不完全な場合があります。境界は[インポート](/reference/directives/imports)を参照してください。
 
 ## editorial-generate-notes-1 \{#copy-editorial-generate-notes-1\}
 
@@ -195,7 +195,7 @@ master-css inspect --compare before.json > comparison.json
 ## body-25 \{#copy-body-25\}
 
 
-`master-css --help` でコマンド一覧、`master-css <command> --help` でインストール済みバージョンの全オプションを読めます。現在の定義は [CLI ソース](https://github.com/master-co/css/blob/rc/packages/cli/src/core.ts)にあります。
+`master-css --help` でコマンド一覧、`master-css <command> --help` でインストール済みバージョンの全オプションを読めます。現在の定義は [CLI ソース](https://github.com/master-co/css/blob/main/packages/cli/src/core.ts)にあります。
 
 ## body-26 \{#copy-body-26\}
 
@@ -255,7 +255,7 @@ CSS の公開やソースの書き換えなしに、ソース検出、スタイ�
 ## body-37 \{#copy-body-37\}
 
 
-lint と inspect は既定で JSON を stdout に、`--format stylish` は読みやすい診断を stderr に出します。診断エラーは通常ゼロ以外の終了ステータスになります。`--exit-code never` は診断による失敗を抑えるため、成功と扱う前にレポートを読んでください。問題解決は[コード lint](/guide/code-linting)と[クラス名のスキャン](/guide/scanning-and-pruning)を参照してください。ソースリンクは `rc` ブランチです。
+lint と inspect は既定で JSON を stdout に、`--format stylish` は読みやすい診断を stderr に出します。診断エラーは通常ゼロ以外の終了ステータスになります。`--exit-code never` は診断による失敗を抑えるため、成功と扱う前にレポートを読んでください。問題解決は[コード lint](/guide/code-linting)と[クラス名のスキャン](/guide/scanning-and-pruning)を参照してください。ソースリンクは `main` ブランチです。
 
 ## title \{#copy-title\}
 
@@ -270,4 +270,4 @@ CLI コマンド
 ## command-help \{#copy-command-help\}
 
 
-全オプションは `master-css %%command%% --help` を実行してください。[実装](https://github.com/master-co/css/blob/rc/packages/cli/src/%%command%%.ts)。
+全オプションは `master-css %%command%% --help` を実行してください。[実装](https://github.com/master-co/css/blob/main/packages/cli/src/%%command%%.ts)。

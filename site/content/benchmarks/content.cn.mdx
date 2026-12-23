@@ -295,7 +295,7 @@ Tailwind CSS 不是等效运行时实现的比较对象。在面向运行时的�
 
 解读：运行时模式不交付生成 CSS，但会在页面应用样式前获取浏览器运行时与编译后的默认程序。渐进式模式从 HTML 中的服务器／构建时 CSS 开始，由运行时采用；只有类名不在水合数据中时才获取程序，这些初始加载没有发生此情况。
 
-限制：这些数值仅测量本地测试用例的初始加载，加载后变化由交互测试组处理。Master 静态与 Tailwind 静态各加载一份 CLI 生成样式表，根据等效测试用例意图构建，而不是相同类名字符串。运行时与渐进式页面加载自包含的全局运行时包；打包器集成可以加载更小的渐进式入口，其测量见[运行时大小契约](https://github.com/master-co/css/blob/rc/.ai/contracts/runtime-bundle-size.json)。各模式启动方式请参阅[渲染模式](/reference/packages#css-runtime)。
+限制：这些数值仅测量本地测试用例的初始加载，加载后变化由交互测试组处理。Master 静态与 Tailwind 静态各加载一份 CLI 生成样式表，根据等效测试用例意图构建，而不是相同类名字符串。运行时与渐进式页面加载自包含的全局运行时包；打包器集成可以加载更小的渐进式入口，其测量见[运行时大小契约](https://github.com/master-co/css/blob/main/.ai/contracts/runtime-bundle-size.json)。各模式启动方式请参阅[渲染模式](/reference/packages#css-runtime)。
 
 ### 交互成本 \{#interaction-cost\}
 回答的问题：加载后切换类名、首次运行时规则生成、DOM 添加／移除、主题切换、视口调整与清理周期，各有多少成本？
@@ -355,4 +355,4 @@ Tailwind CSS 不是等效运行时实现的比较对象。在面向运行时的�
 ---
 
 ## 数据来源 \{#data-sources\}
-图表读取已提交至 `benchmarks/**/snapshot.json` 与 `benchmarks/browser-lifecycle/long-session-evidence.json`、日期为 2026 年 11 月 4 日的快照。测试用例、指标类别、发布规则、记录命令与验证步骤见[基准测试 README](https://github.com/master-co/css/tree/rc/benchmarks#readme)。复现结果需要匹配的源代码修订版与锁文件，而不只是安装当前软件包。
+图表读取已提交至 `benchmarks/**/snapshot.json` 与 `benchmarks/browser-lifecycle/long-session-evidence.json`、日期为 2026 年 11 月 4 日的快照。测试用例、指标类别、发布规则、记录命令与验证步骤见[基准测试 README](https://github.com/master-co/css/tree/main/benchmarks#readme)。复现结果需要匹配的源代码修订版与锁文件，而不只是安装当前软件包。

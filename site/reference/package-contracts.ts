@@ -43,7 +43,7 @@ export async function buildPackageContracts(repo: string, locale = 'en'): Promis
     const anchor = name.replace('@master/', '')
     aliases.push(name)
     identifierAnchors[name] = anchor
-    const source = `https://github.com/master-co/css/tree/rc/packages/${value.directory}`
+    const source = `https://github.com/master-co/css/tree/main/packages/${value.directory}`
     body.push(`## ${name} {#${anchor}}`, '', editorial.introduction, '', text('packages', 'body-13', locale), '| --- | --- |')
     for (const subpath of Object.keys(manifest.exports)) {
       const specifier = name + (subpath === '.' ? '' : subpath.slice(1))

@@ -228,7 +228,7 @@ class 未產生 CSS 時，檢查掃描涵蓋範圍、manifest 載入、語法、
 ## results-2 \{#copy-results-2\}
 
 
-class 檢查分別回報 `matchStatus`、`cssSyntaxStatus`、`cssValueStatus` 與 `browserSupport`，每項檢查記錄都指定版本、階段與範圍。CSS 文法錯誤不同於未知的未來能力；`var()` 不代表已確定計算值，除非真的執行瀏覽器檢查，`browserSupport` 都維持 `not-checked`。已知 CSS 數學型別會檢查，但不計算長度或轉換單位；不同 token 定義即使值相同，仍屬歧義。
+class 檢查分別回報 `matchStatus`、`cssSyntaxStatus`、`cssValueStatus` 與 `browserSupport`，每項檢查記錄都指定版本、階段與範圍。CSS 文法錯誤不同於未知的未來能力；`var()` 不代表已確定計算值；除非真的執行瀏覽器檢查，否則 `browserSupport` 都維持 `not-checked`。已知 CSS 數學型別會檢查，但不計算長度或轉換單位；不同 token 定義即使值相同，仍屬歧義。
 
 ## results-3 \{#copy-results-3\}
 
@@ -248,7 +248,7 @@ Markdown 與 MDX 擷取會將實際標記、程式碼與展示文字分開，回
 ## body-1 \{#copy-body-1\}
 
 
-使用 [MCP 設定指南](/guide/ai-coding#connect-the-mcp-server)將用戶端連接到專案。向已連線伺服器請求 `tools/list`，閱讀目前輸入與輸出結構描述。此目錄協助選擇工具；完整註冊與結構描述位於[伺服器原始碼](https://github.com/master-co/css/blob/rc/packages/mcp/src/server.ts)。
+使用 [MCP 設定指南](/guide/ai-coding#connect-the-mcp-server)將用戶端連接到專案。向已連線伺服器請求 `tools/list`，閱讀目前輸入與輸出結構描述。此目錄協助選擇工具；完整註冊與結構描述位於[伺服器原始碼](https://github.com/master-co/css/blob/main/packages/mcp/src/server.ts)。
 
 ## body-2 \{#copy-body-2\}
 
@@ -343,7 +343,7 @@ Markdown 與 MDX 擷取會將實際標記、程式碼與展示文字分開，回
 ## body-20 \{#copy-body-20\}
 
 
-在同一已連線伺服器工作階段使用 `tools/list`，查看可接受引數。GitHub 提供[工具註冊](https://github.com/master-co/css/blob/rc/packages/mcp/src/server.ts)、[輸出結構描述](https://github.com/master-co/css/blob/rc/packages/mcp/src/output-schema.ts)與[結果封套](https://github.com/master-co/css/blob/rc/packages/mcp/src/result.ts)。[工作流程指南](/guide/ai-coding#safe-write-previews)展示完整預覽與套用順序。來源連結指向 `rc` 分支；已連線伺服器描述的是你的安裝版本。
+在同一已連線伺服器工作階段使用 `tools/list`，查看可接受引數。GitHub 提供[工具註冊](https://github.com/master-co/css/blob/main/packages/mcp/src/server.ts)、[輸出結構描述](https://github.com/master-co/css/blob/main/packages/mcp/src/output-schema.ts)與[結果封套](https://github.com/master-co/css/blob/main/packages/mcp/src/result.ts)。[工作流程指南](/guide/ai-coding#safe-write-previews)展示完整預覽與套用順序。來源連結指向 `main` 分支；已連線伺服器描述的是你的安裝版本。
 
 ## body-21 \{#copy-body-21\}
 

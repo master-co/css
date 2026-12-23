@@ -4,8 +4,10 @@ import type { Root, RootContent } from 'hast'
 import createHighlighter, { theme } from '@master/internal-site/utils/create-highlighter'
 import highlightCode from './highlight'
 import highlightedCodeText from '@master/internal-site/utils/highlighted-code-text'
+import { compactTokenClasses } from '@master/internal-site/utils/compact-highlight.ts'
 
 const highlighter = await createHighlighter()
+const tokenClasses = new Set<string>(Object.values(compactTokenClasses))
 after(() => highlighter.dispose())
 
 test('native grammars distinguish names, values and structure with the shared roles', () => {
@@ -70,10 +72,18 @@ test('every site language renders copyable text with the adaptive palette', asyn
       const tree = await highlightCode(source, { lang, inline, dedent: false })
       assert.equal(inline ? textContent(tree) : highlightedCodeText(tree), source, `${lang}, inline=${inline}`)
       assert.doesNotMatch(JSON.stringify(tree), /--shiki-(?:dark|light)|dracula|min-light/)
-      if (lang !== 'plaintext') assert.match(JSON.stringify(tree), /var\(--ui-code-/)
+      if (lang === 'plaintext') continue
+      // Blocks write plain tokens as shared role classes; inline code and semantic class tokens keep the palette variable.
+      if (inline || lang === 'mcss') assert.match(JSON.stringify(tree), /var\(--ui-code-/, `${lang}, inline=${inline}`)
+      else assert.ok(classNames(tree).some(name => tokenClasses.has(name)), `${lang}: no palette class`)
     }
   }
 })
+
+function classNames(node: Root | RootContent): string[] {
+  const own = node.type === 'element' ? [node.properties.className ?? []].flat().map(String) : []
+  return 'children' in node ? [...own, ...node.children.flatMap(classNames)] : own
+}
 
 function textContent(node: Root | RootContent): string {
   if (node.type === 'text') return node.value

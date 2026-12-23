@@ -295,7 +295,7 @@ Tailwind CSS 不是等效執行階段實作的比較對象。在執行階段導�
 
 解讀：執行階段模式不傳遞生成 CSS，但會在頁面套用樣式前擷取瀏覽器執行階段與編譯後預設程式。漸進式模式從 HTML 中的伺服器／建置時 CSS 開始，由執行階段採用；只有類別不在 hydration 資料中，才擷取程式，這些初始載入沒有發生該情況。
 
-限制：這些數值只測量本地 fixture 的初始載入，載入後變動由互動測試組處理。Master 靜態與 Tailwind 靜態各載入一份 CLI 生成樣式表，依等效 fixture 意圖建置，不是相同類別字串。執行階段與漸進式頁面載入可獨立運作的全域執行階段 bundle；bundler 整合可載入較小的漸進式進入點，其測量見 [執行階段大小契約](https://github.com/master-co/css/blob/rc/.ai/contracts/runtime-bundle-size.json)。各模式啟動方式請參閱[渲染模式](/reference/packages#css-runtime)。
+限制：這些數值只測量本地 fixture 的初始載入，載入後變動由互動測試組處理。Master 靜態與 Tailwind 靜態各載入一份 CLI 生成樣式表，依等效 fixture 意圖建置，不是相同類別字串。執行階段與漸進式頁面載入可獨立運作的全域執行階段 bundle；bundler 整合可載入較小的漸進式進入點，其測量見 [執行階段大小契約](https://github.com/master-co/css/blob/main/.ai/contracts/runtime-bundle-size.json)。各模式啟動方式請參閱[渲染模式](/reference/packages#css-runtime)。
 
 ### 互動成本 \{#interaction-cost\}
 回答的問題：載入後切換類別、首次執行階段規則生成、DOM 加入／移除、主題切換、檢視區調整與清理週期，各有多少成本？
@@ -355,4 +355,4 @@ Tailwind CSS 不是等效執行階段實作的比較對象。在執行階段導�
 ---
 
 ## 資料來源 \{#data-sources\}
-圖表讀取已提交至 `benchmarks/**/snapshot.json` 與 `benchmarks/browser-lifecycle/long-session-evidence.json`、日期為 2026 年 11 月 4 日的快照。fixtures、指標類別、發布規則、記錄命令與驗證步驟見[基準測試 README](https://github.com/master-co/css/tree/rc/benchmarks#readme)。重現結果需要相符的原始碼修訂版與 lockfile，不是只安裝目前套件即可。
+圖表讀取已提交至 `benchmarks/**/snapshot.json` 與 `benchmarks/browser-lifecycle/long-session-evidence.json`、日期為 2026 年 11 月 4 日的快照。fixtures、指標類別、發布規則、記錄命令與驗證步驟見[基準測試 README](https://github.com/master-co/css/tree/main/benchmarks#readme)。重現結果需要相符的原始碼修訂版與 lockfile，不是只安裝目前套件即可。

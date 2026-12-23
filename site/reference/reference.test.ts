@@ -681,7 +681,7 @@ test('package catalog covers public exports and preserves qualified symbol disco
   for (const [name, pkg] of Object.entries<any>(contract.packages)) {
     if (!pkg.exports.length || !census.records.some((record: any) => record.package === name && record.visibility === 'public')) continue
     assert.ok(doc.aliases.includes(name), name)
-    assert.ok(doc.markdown.includes(`https://github.com/master-co/css/tree/rc/packages/${pkg.directory}`), name)
+    assert.ok(doc.markdown.includes(`https://github.com/master-co/css/tree/main/packages/${pkg.directory}`), name)
     for (const subpath of pkg.exports) {
       const specifier = name + (subpath === '.' ? '' : subpath.slice(1))
       assert.ok(doc.markdown.includes(`| \`${specifier}\` |`), specifier)

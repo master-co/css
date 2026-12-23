@@ -7,12 +7,12 @@ import { fileURLToPath } from 'node:url'
 const site = new URL('../', import.meta.url)
 const sitePath = fileURLToPath(site)
 
-test('Guide MDX resolves demos from the site owner and shell has no demo imports', async () => {
+test('Guide MDX resolves demos from the shared demo family and shell has no demo imports', async () => {
   const shell = await readFile(new URL(import.meta.resolve('@master/internal-site/components/markdown-components')), 'utf8')
   const shellFiles = await readdir(new URL('./', import.meta.resolve('@master/internal-site/components/markdown-components')))
   assert.doesNotMatch(shell, /demoComponents|components\/demo/)
   const installation = await readFile(new URL('content/guide/installation/vite/content.mdx', site), 'utf8')
-  assert.match(installation, /import InstallationPreview from '~\/site\/components\/demo\/DemoInstallation\.astro'/)
+  assert.match(installation, /import InstallationPreview from '@master\/internal-site\/demo\/DemoInstallation\.astro'/)
   for (const name of ['Demo', 'DemoPanel', 'DemoP', 'DemoLabel', 'DemoDark', 'DemoLight', 'IFrame', 'HelloWorld', 'BrowserHeader']) {
     assert.ok(!shellFiles.some(file => file.startsWith(`${name}.`)), `${name} still has a shell implementation`)
     assert.doesNotMatch(shell, new RegExp(`\\b${name}:`))

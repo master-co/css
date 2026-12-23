@@ -113,7 +113,7 @@
 ## editorial-mastercss_lint_project-purpose \{#copy-editorial-mastercss_lint_project-purpose\}
 
 
-对所选文件运行原生类诊断。`unrecognizedClasses` 列出每个不生成 CSS、项目样式表也未定义的类，并附上已验证的 `suggestions`。这类 class 可能是错误拼写，也可能是属于脚本或其他样式表的名称。在 lint 载荷 v6 中，`coverage.checkedFiles` 列出已检查输入，`summary.checkedFiles` 统计数量，`summary.filesWithDiagnostics` 统计有诊断文件。`files` 仅含诊断结果。`coverage.status` 为 `complete` 或 `no-inputs`；无输入时的零诊断不代表源已验证。`coverage.description` 解释这些字段：manifest 样式表入口不是已 lint 源输入。manifest 失败仍为 MCP 错误结果。项目解析器、插件设置与团队规则请另用其 ESLint 命令。
+对所选文件运行原生类诊断。`unrecognizedClasses` 列出每个不生成 CSS、项目样式表也未定义的类，并附上已验证的 `suggestions`。它们可能是错误拼写，也可能是属于脚本或其他样式表的名称。在 lint 载荷 v6 中，`coverage.checkedFiles` 列出已检查输入，`summary.checkedFiles` 统计数量，`summary.filesWithDiagnostics` 统计有诊断文件。`files` 仅含诊断结果。`coverage.status` 为 `complete` 或 `no-inputs`；无输入时的零诊断不代表源已验证。`coverage.description` 解释这些字段：manifest 样式表入口不是已 lint 的源输入。manifest 失败仍为 MCP 错误结果。项目解析器、插件设置与团队规则请另用其 ESLint 命令。
 
 ## editorial-mastercss_lint_project-lifecycle \{#copy-editorial-mastercss_lint_project-lifecycle\}
 
@@ -248,7 +248,7 @@ Markdown 与 MDX 提取将实际标记、代码与展示文本分开，返回原
 ## body-1 \{#copy-body-1\}
 
 
-使用 [MCP 设置指南](/guide/ai-coding#connect-the-mcp-server)将客户端连接到项目。向已连接服务器请求 `tools/list`，读取当前输入和输出模式。此目录帮助选择工具；完整注册与模式位于[服务器源码](https://github.com/master-co/css/blob/rc/packages/mcp/src/server.ts)。
+使用 [MCP 设置指南](/guide/ai-coding#connect-the-mcp-server)将客户端连接到项目。向已连接服务器请求 `tools/list`，读取当前输入和输出 schema。此目录帮助选择工具；完整注册与 schema 位于[服务器源码](https://github.com/master-co/css/blob/main/packages/mcp/src/server.ts)。
 
 ## body-2 \{#copy-body-2\}
 
@@ -343,7 +343,7 @@ Markdown 与 MDX 提取将实际标记、代码与展示文本分开，返回原
 ## body-20 \{#copy-body-20\}
 
 
-在同一已连接服务器会话使用 `tools/list` 查看可接受参数。GitHub 提供[工具注册](https://github.com/master-co/css/blob/rc/packages/mcp/src/server.ts)、[输出模式](https://github.com/master-co/css/blob/rc/packages/mcp/src/output-schema.ts)及[结果封装](https://github.com/master-co/css/blob/rc/packages/mcp/src/result.ts)。[工作流指南](/guide/ai-coding#safe-write-previews)展示完整预览与应用顺序。源链接指向 `rc` 分支；已连接服务器描述的是你的安装版本。
+在同一已连接服务器会话使用 `tools/list` 查看可接受参数。GitHub 提供[工具注册](https://github.com/master-co/css/blob/main/packages/mcp/src/server.ts)、[输出 schema](https://github.com/master-co/css/blob/main/packages/mcp/src/output-schema.ts)及[结果封装](https://github.com/master-co/css/blob/main/packages/mcp/src/result.ts)。[工作流指南](/guide/ai-coding#safe-write-previews)展示完整预览与应用顺序。源链接指向 `main` 分支；已连接服务器描述的是你的安装版本。
 
 ## body-21 \{#copy-body-21\}
 

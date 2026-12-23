@@ -287,7 +287,7 @@ These totals are estimates from the recorded asset fields, not measured network 
 
 Interpretation: runtime mode delivers no generated CSS but fetches the browser runtime and its compiled default program before the page is styled. Progressive mode begins with server/build-time CSS in the HTML and adopts it with the runtime; it fetches the program only when a class is missing from the hydration data, which did not happen during these initial loads.
 
-Limits: these numbers measure initial local fixture loads only. Post-load mutation belongs to the interaction suite. Master static and Tailwind static load one CLI-generated stylesheet each, built from equivalent fixture intent, not identical class strings. Runtime and progressive pages load the self-contained global runtime bundle; a bundler integration can load a smaller progressive entry, measured by the [runtime size contract](https://github.com/master-co/css/blob/rc/.ai/contracts/runtime-bundle-size.json). See [Rendering modes](/reference/packages#css-runtime) for how each mode starts.
+Limits: these numbers measure initial local fixture loads only. Post-load mutation belongs to the interaction suite. Master static and Tailwind static load one CLI-generated stylesheet each, built from equivalent fixture intent, not identical class strings. Runtime and progressive pages load the self-contained global runtime bundle; a bundler integration can load a smaller progressive entry, measured by the [runtime size contract](https://github.com/master-co/css/blob/main/.ai/contracts/runtime-bundle-size.json). See [Rendering modes](/reference/packages#css-runtime) for how each mode starts.
 
 ### Interaction cost \{#interaction-cost\}
 Question answered: how expensive are post-load class toggles, first-time runtime rule generation, DOM append/remove, theme switches, viewport resize, and cleanup cycles?
@@ -347,4 +347,4 @@ Limits: selector matching time remains an inference from CSSOM/rule volume plus 
 ---
 
 ## Data sources \{#data-sources\}
-The charts read committed snapshots under `benchmarks/**/snapshot.json` and `benchmarks/browser-lifecycle/long-session-evidence.json`, dated November 4, 2026. Fixtures, metric families, publication rules, recorded commands and validation steps are in the [benchmarks README](https://github.com/master-co/css/tree/rc/benchmarks#readme). Reproducing a result requires the matching source revision and lockfile, not just a current package installation.
+The charts read committed snapshots under `benchmarks/**/snapshot.json` and `benchmarks/browser-lifecycle/long-session-evidence.json`, dated November 4, 2026. Fixtures, metric families, publication rules, recorded commands and validation steps are in the [benchmarks README](https://github.com/master-co/css/tree/main/benchmarks#readme). Reproducing a result requires the matching source revision and lockfile, not just a current package installation.

@@ -17,7 +17,7 @@ import ReferenceIllustration from '~/site/reference/ReferenceIllustration.astro'
 
 ### 本地文件 URL \{#local-file-urls\}
 
-Node 文件编译按 CSS 转义与大小写规则读取 CSS 导入名称。相对 `@import` 和 `@reference` URL 的路径以源文件为基准解析：百分号转义表示文件名字符，查询字符串和片段不计入文件系统路径。例如，`"./tokens%20%23.css?v=1#theme"` 读取同目录下名为 `tokens #.css` 的文件。现有的裸相对 CSS 路径如 `"tokens.css"` 也会展开。没有对应本地文件的裸包导入仍由宿主解析器处理。引用文件仍仅提供编译时上下文，不输出其原生 CSS。对于准备好的虚拟样式表，宿主显式指定的文件系统源所属文件也提供相对 CSS 引用的基准。引用主题令牌中的资源在其他地方使用时，仍相对于引用文件。
+Node 文件编译按 CSS 转义与大小写规则读取 CSS 导入名称。相对 `@import` 和 `@reference` URL 的路径以源文件为基准解析：百分号转义表示文件名字符，查询字符串和片段不计入文件系统路径。例如，`"./tokens%20%23.css?v=1#theme"` 读取同目录下名为 `tokens #.css` 的文件。不带 `./` 的路径（如 `"tokens.css"`）在文件存在时也会展开。没有对应本地文件的裸包导入仍由宿主解析器处理。引用文件仍仅提供编译时上下文，不输出其原生 CSS。对于准备好的虚拟样式表，宿主显式指定的文件系统源所属文件也提供相对 CSS 引用的基准。引用主题令牌中的资源在其他地方使用时，仍相对于引用文件。
 
 ### 样式表边界与资源 URL \{#stylesheet-boundaries-and-resource-urls\}
 
@@ -50,6 +50,8 @@ Node 文件编译按 CSS 转义与大小写规则读取 CSS 导入名称。相�
 | manifest 或 CSS 字符串 | 两者均不发布文件。调用方仍负责原生 CSS 交付与引用资源。 |
 
 生产环境展平会保留层叠：层语句留在原位，`layer()`、`supports()` 和 media 限定转为等价的 `@layer`、`@supports`、`@media` 块，空样式表则被移除。样式表顶部的外部导入若前面仅有其他外部导入，会随样式表一同上移。若样式表在限定范围内保留 namespace 或导入，或其外部导入会落在内联规则之后，则保留为独立文件；同文件中位于它之前的导入也如此，因为 `@import` 不能放在规则之后。
+
+若输出必须是单个 CSS 字符串，位于内联规则之后的外部导入会移到规则之前。仅当两者属于不同层叠层时才允许这样移动；导入之前的一个 `@layer` 语句会保持层的顺序。否则移动会改变由哪条规则胜出，编译因此以 `CSS_IMPORT_ERROR` 失败。请先导入外部样式表、为它指定单独的层，或改为交付独立的样式表。
 
 图像和字体保留定义样式表作为源所属文件，包括通过 `@reference` 使用的资源。发布时改写 URL，并保留查询字符串和片段。仅供引用的样式表不会仅因定义被读取就发布。
 
@@ -185,7 +187,7 @@ Vite、Next.js 和 Webpack 为本地样式表、CSS Modules 与 SFC 样式提供
 
 预设使用原生 `light-dark()` 提供自适应颜色与阴影。两个变量分支均保留为依赖。其原生基础 CSS 在根元素设置 `color-scheme: light dark`，并提供适用于元素和 shadow host 的明暗 `data-theme` 选择器。请见[颜色](/guide/colors#native-color-scheme-and-manual-themes)。
 
-<StylesheetExample title="Scoped tokens in native CSS" source={"@theme { --color-brand: #4f46e5; }  .dark { --color-brand: #111827; } .card { color: var(--color-brand); }"} />
+<StylesheetExample title="原生 CSS 中限定作用域的令牌" source={"@theme { --color-brand: #4f46e5; }  .dark { --color-brand: #111827; } .card { color: var(--color-brand); }"} />
 
 ### 移除令牌 \{#theme-removal\}
 值为 `initial` 的主题声明会移除该令牌，而不是声明它。该名称此前的所有定义都会被丢弃，包括预设和基础 manifest 中的令牌；之前的值与 `initial` 都不会被交付。工具类也不再解析被移除的键。之后再次声明同名令牌，会重新定义它。
@@ -226,7 +228,7 @@ Vite、Next.js 和 Webpack 为本地样式表、CSS Modules 与 SFC 样式提供
 
 未定义、循环或无效引用会导致编译错误。同名定义以较后者为准。媒体与混入名称相互独立：`@name` 选择媒体，`@apply(--name)` 调用混入。`--starting-style` 为保留名称，因为 `@starting-style` 已内置。预设没有 `--breakpoint-*` 令牌。项目中具有此前缀的自定义属性仍为常规 CSS，绝不会隐式声明媒体条件。宽度上限请用原生长度或独立命名的布局令牌。保留外部 URL 的导入不能包含未解析的 custom-media 查询；降低语法前先解析这些样式表导入，或在导入上使用常规原生查询。
 
-<StylesheetExample title="A named media condition" source={"@custom-media --card (width >= 40rem); .card { @media (--card) { display: grid; } }"} />
+<StylesheetExample title="命名媒体条件" source={"@custom-media --card (width >= 40rem); .card { @media (--card) { display: grid; } }"} />
 
 ### `@custom-container` \{#custom-container\}
 Master CSS 在编译时展开 `@custom-container` 定义；浏览器接收常规 `@container` 规则。定义仅保存条件，测量哪个容器则在使用条件的位置决定。
@@ -246,7 +248,7 @@ Master CSS 在编译时展开 `@custom-container` 定义；浏览器接收常规
 
 未定义、循环和空引用都会导致编译错误，以容器名称开头的定义也一样。同名定义以较后者为准，引用该名称的定义使用最终版本。容器名称与自定义媒体、混入相互独立：裸 `@md` 始终选择自定义媒体，绝不选择容器条件。`--container-*` 令牌用于设置元素尺寸，绝不提供容器断点。
 
-<StylesheetExample title="A named container condition" source={"@custom-container --roomy (width >= 40rem); .card { @container (--roomy) { display: grid; } }"} />
+<StylesheetExample title="命名容器条件" source={"@custom-container --roomy (width >= 40rem); .card { @container (--roomy) { display: grid; } }"} />
 
 ## 工具类与原生样式 \{#managed-definitions\}
 `@utility` 注册按需生成的类。`@mixin` 为可复用 CSS 主体命名；`@apply` 在调用处展开它。原生选择器仍为常规 CSS。[复用样式](/guide/reusing-styles)说明如何选择形式；本页定义其语法与替换规则。
@@ -322,7 +324,7 @@ Master CSS 在编译时展开 `@custom-container` 定义；浏览器接收常规
 
 `font-sans`、`font-sm` 和 `font-bold` 各自选择唯一包含该键的命名空间。键若存在于多个分支，使用时报告 `AMBIGUOUS_TOKEN` 且不产生 CSS。请改用不同键，或 `(font-size:var(--font-size-brand))` 这类原生声明。此规则也适用于字符串键配方和多声明主体。负值与不透明度仅在选定唯一分支后才检查。
 
-固定类优先于模式：保留的是完整类名拼写，而非令牌键。因此即使存在 `--text-center`，`text-center` 仍设置 `text-align`；`fg-solid`、`b-solid/.5` 和 `-mx-auto` 则仍可使用名为 `solid` 或 `auto` 的令牌。模式采用最长前缀；所选家族内若没有令牌，就报告错误，不再尝试较短前缀。参数命名空间不同的令牌模式可共用前缀。较后模式完整替换解码后前缀与命名空间均相同的定义，包括参数模式、主体、来源与依赖。静态和函数注册则各自独立替换同形式、同名称的定义。
+固定类优先于模式：保留的是完整类名拼写，而非令牌键。因此即使存在 `--text-center`，`text-center` 仍设置 `text-align`；`fg-solid`、`b-solid/.5` 和 `-mx-auto` 则仍可使用名为 `solid` 或 `auto` 的令牌。模式采用最长前缀；所选家族内若没有该令牌，就报告错误，不再尝试较短前缀。参数命名空间不同的令牌模式可共用前缀。较后模式完整替换解码后前缀与命名空间均相同的定义，包括参数模式、主体、来源与依赖。静态和函数注册则各自独立替换同形式、同名称的定义。
 
 负值与不透明度适用于直接值子集：一个无类型占位符，以及一条完整值恰为 `var(--parameter)` 的原生声明。`-m-md` 将数值间距令牌转为负值；`-p-md` 无效，因为 padding 不支持负值。`fg-red/.5` 为颜色令牌应用不透明度，范围为零到一。这些能力不扩展到常规多声明或字符串键配方。
 
@@ -340,7 +342,7 @@ Master CSS 在编译时展开 `@custom-container` 定义；浏览器接收常规
 
 使用 `pair(2rem)`。常规函数参数必须能在静态阶段确定。若函数或混入恰有一个无类型、无默认值的参数，且仅有一条完整值恰为 `var(--parameter)` 的原生声明，也接受符号式 `var()` 表达式。调用方引用原样保留，交由浏览器求值。其他函数拒绝外部 `var()`、`attr()` 及依赖浏览器的参数。已知的外层参数可通过 `var(--parameter)` 转发。
 
-<StylesheetExample title="A parameter utility" source={"@utility pair(--size) { width: var(--size); height: var(--size); } @safelist 'pair(2rem)';"} />
+<StylesheetExample title="带参数的工具类" source={"@utility pair(--size) { width: var(--size); height: var(--size); } @safelist 'pair(2rem)';"} />
 
 <ReferenceIllustration id="parameter-known-vs-live" />
 
@@ -364,7 +366,7 @@ Master 编译实验性 [CSS Mixins 规范](https://drafts.csswg.org/css-mixins-1
 
 `@apply` 在原生规则、工具类或另一个混入内接受一个混入调用，不接受工具类名称或类列表。展开位于原有声明位置，并保留重复声明、重要性、选择器、条件与 URL 所有权。
 
-应用混入的原生规则按 CSS 嵌套的解读方式展平。其选择器列表仍为列表，因此每个分支保留自身的选择器优先级，也可以指定 `::before` 等伪元素。嵌套选择器中的每个 `&` 依次替换为每个分支，仅在直接写出分支会改变匹配的元素时才保留在 `:is()` 中。规则可以位于 `@media`、`@supports`、`@container`、`@layer`、`@scope` 与 `@starting-style` 块内，也可以包含这些块；`@font-face`、`@page` 等描述符块不能包含 `@apply`。
+应用混入的原生规则按 CSS 嵌套的解读方式展平。其选择器列表仍为列表，因此每个分支保留自身的选择器优先级，也可以指定 `::before` 等伪元素。嵌套选择器中的每个 `&` 依次替换为每个分支，仅在直接写出分支会改变匹配的元素时才保留在 `:is()` 中。紧接在 `&` 之后的元素选择器会移到复合选择器的开头：工具类 `foo` 中的 `&div` 会选中 `div.foo`。规则可以位于 `@media`、`@supports`、`@container`、`@layer`、`@scope` 与 `@starting-style` 块内，也可以包含这些块；`@font-face`、`@page` 等描述符块不能包含 `@apply`。
 
 参数可用于应用元素上，包括 `&:hover` 与条件包装。跨元素使用参数、重新赋值、选择器或条件插值、递归定义、重载、`@private` 及不支持的类型均报告编译错误。该静态子集未实现依赖浏览器的参数求值、私有属性或通用函数。
 
@@ -422,7 +424,7 @@ Master 编译实验性 [CSS Mixins 规范](https://drafts.csswg.org/css-mixins-1
 <ReferenceIllustration id="independent-registrations" />
 
 ### 定义作用域与导入 \{#definition-scope-and-imports\}
-`@theme`、`@utility`、`@mixin`、`@custom-media` 和 `@custom-container` 是顶层定义，在层或条件包装中注册会产生错误。混入主体可包含声明、嵌套选择器、支持的原生条件、嵌套 `@apply` 与 `@contents`。层位置由调用方决定。
+`@theme`、`@utility`、`@mixin`、`@custom-media` 和 `@custom-container` 是顶层定义，在层或条件包装中注册会产生错误。混入主体可包含声明、嵌套选择器、支持的原生条件、嵌套 `@apply` 与 `@contents`。`@utility`、`@mixin` 主体或 `@apply` 块中若有无效的嵌套选择器（例如 `& >`）或未闭合的字符串，会在该位置报告错误。层位置由调用方决定。
 
 源扫描、安全列表、引擎 API 和运行时 DOM 变更中的类均为使用根节点。已交付原生 CSS 中的 `@apply` 也是根节点；未使用工具类或混入内、或未交付 `@reference` 样式表内的则不是。依赖收集在参数绑定与 `ident()` 折叠后进行。已使用令牌保留有序声明和传递依赖。静态令牌即使没有引用方也保持根节点。移除最后一个根节点会释放资源；原生 CSS 资源则通过 `emittedGlobals` 保持固定。
 
@@ -475,7 +477,7 @@ Master 编译实验性 [CSS Mixins 规范](https://drafts.csswg.org/css-mixins-1
 使用 `(color:white)@apply(--ocean)`。指向 shadow host 时，请显式添加 `:host(...)` 选择器。
 
 ## 源边界 \{#source-boundaries\}
-文件策略决定从哪里读取候选项；候选策略决定哪些完整类字符串仍可使用。这些指令不会改变解析器，也不会将任意源文本转为有效工具类。配置与排错见[扫描类名](/guide/scanning-and-pruning)，支持的源语法与生命周期见[提取](/reference/rules/extraction)。
+文件策略决定从哪里读取候选项；候选策略决定哪些完整类字符串仍可使用。这些指令不会改变解析器，也不会将任意源文本转为有效工具类。请将 `@source`、`@safelist`、`@blocklist`、`@prune`、`@preserve` 和 `@reference` 写成顶层语句，并以分号或文件结尾结束。若放在规则内、带有块，或使用该指令不接受的值，指令就不会生效，编译会在该语句处报告警告。未加引号的 `@safelist` 值和位置错误的 `@safelist keyframes` 则是错误。配置与排错见[扫描类名](/guide/scanning-and-pruning)，支持的源语法与生命周期见[提取](/reference/rules/extraction)。
 
 <ReferenceIllustration id="scanning-two-filters" />
 
@@ -510,7 +512,7 @@ Master 编译实验性 [CSS Mixins 规范](https://drafts.csswg.org/css-mixins-1
 
 候选项采用与发现的类相同的匹配和诊断策略。请让动态选项保持有限且明确。
 
-要保留命名动画定义而不生成类或动画声明，请使用显式 关键帧目标：
+要保留命名动画定义而不生成类或动画声明，请使用显式关键帧目标：
 
 ```css
 @safelist keyframes "fade" "pop";
@@ -613,7 +615,7 @@ body { margin: 0; }
 }
 ```
 
-使用 `card` 和 `title` 时，输出保留 `body`、`.card` 与 `.card .title`，并移除 `.unused:hover` 和 `.debug-card`。`body`、`html`、`:root` 这类没有类选择器的规则始终保留。裁剪后变空的 at-rule 块则移除。
+使用 `card` 和 `title` 时，输出保留 `body`、`.card` 与 `.card .title`，并移除 `.unused:hover` 和 `.debug-card`。`body`、`html`、`:root` 这类没有类选择器的规则始终保留。裁剪后变空的 at-rule 块则移除，但具名的 `@layer` 块及包裹它们的块除外：层的顺序取决于它首次出现的位置。
 
 <ReferenceIllustration id="pruning-selector-branches" />
 
@@ -676,4 +678,4 @@ body { margin: 0; }
 
 运行时分别追踪定义 ID 与名称，并将按需定义插入自身样式表。DOM 移除仅在没有原生使用、静态令牌或安全列表继续使用该定义时才释放它。HMR 一同替换定义与 emitted globals；SSR hydration 使用相同 ID 和资源顺序。链接样式表保持常规 CSS，不添加伴随文件或标记。
 
-<StylesheetExample title="Native keyframes" source={"@keyframes fade-in { to { opacity: 1; } }"} />
+<StylesheetExample title="原生关键帧" source={"@keyframes fade-in { to { opacity: 1; } }"} />

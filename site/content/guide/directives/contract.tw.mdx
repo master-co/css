@@ -17,7 +17,7 @@ import ReferenceIllustration from '~/site/reference/ReferenceIllustration.astro'
 
 ### 本地檔案 URL \{#local-file-urls\}
 
-Node 檔案編譯依 CSS 跳脫與大小寫規則讀取 CSS 匯入名稱。相對 `@import` 與 `@reference` URL 的路徑以來源檔案為基準解析：百分比跳脫代表檔名字元，查詢字串與片段則不納入檔案系統路徑。例如，`"./tokens%20%23.css?v=1#theme"` 讀取同目錄中名為 `tokens #.css` 的檔案。既有的裸相對 CSS 路徑如 `"tokens.css"` 也會展開。沒有對應本地檔案的裸套件匯入，仍交由宿主解析器處理。參照檔案仍只提供編譯階段情境，不會輸出其原生 CSS。對已備妥的虛擬樣式表，宿主明確指定為來源歸屬的檔案，也提供相對 CSS 參照的基準。參照主題 token 中的資源在其他地方使用時，仍以參照檔案為相對基準。
+Node 檔案編譯依 CSS 跳脫與大小寫規則讀取 CSS 匯入名稱。相對 `@import` 與 `@reference` URL 的路徑以來源檔案為基準解析：百分比跳脫代表檔名字元，查詢字串與片段則不納入檔案系統路徑。例如，`"./tokens%20%23.css?v=1#theme"` 讀取同目錄中名為 `tokens #.css` 的檔案。不帶 `./` 的路徑（如 `"tokens.css"`）在檔案存在時也會展開。沒有對應本地檔案的裸套件匯入，仍交由宿主解析器處理。參照檔案仍只提供編譯階段情境，不會輸出其原生 CSS。對已備妥的虛擬樣式表，宿主明確指定為來源歸屬的檔案，也提供相對 CSS 參照的基準。參照主題 token 中的資源在其他地方使用時，仍以參照檔案為相對基準。
 
 ### 樣式表邊界與資源 URL \{#stylesheet-boundaries-and-resource-urls\}
 
@@ -50,6 +50,8 @@ Node 檔案編譯依 CSS 跳脫與大小寫規則讀取 CSS 匯入名稱。相�
 | manifest 或 CSS 字串 | 兩者都不發布檔案。呼叫端仍負責原生 CSS 交付與參照資源。 |
 
 正式環境的攤平會保留階層串接：串接層陳述式留在原位，`layer()`、`supports()` 與 media 限定轉成對等的 `@layer`、`@supports` 與 `@media` 區塊，空樣式表則移除。樣式表頂端的外部匯入，若前方只有其他外部匯入，會隨樣式表一起上移。若樣式表在限定範圍下保留 namespace 或匯入，或其外部匯入會落在內嵌規則之後，就會保留為獨立檔案；同檔案中位於它之前的匯入也會如此，因為 `@import` 不能放在規則之後。
+
+若輸出必須是單一 CSS 字串，位於內嵌規則之後的外部匯入會移到規則之前。只有兩者屬於不同串接層時才允許這樣移動；匯入之前的一個 `@layer` 陳述式會維持串接層順序。否則移動會改變由哪條規則勝出，編譯因此以 `CSS_IMPORT_ERROR` 失敗。請先匯入外部樣式表、給它專屬的串接層，或改為交付獨立的樣式表。
 
 影像與字型保留定義樣式表作為來源所屬檔案，包括透過 `@reference` 使用的資源。發布時會改寫 URL，並保留查詢字串與片段。只供參照的樣式表，不會僅因定義被讀取就發布。
 
@@ -185,7 +187,7 @@ token 會輸出於 `@layer theme` 中的 `:root, :host`。編譯器保留宣告�
 
 預設集使用原生 `light-dark()` 提供自適應色彩與陰影。兩個變數分支都保留為相依關係。其原生基礎 CSS 在根元素設定 `color-scheme: light dark`，並提供適用元素與 shadow host 的明暗 `data-theme` 選擇器。請見[色彩](/guide/colors#native-color-scheme-and-manual-themes)。
 
-<StylesheetExample title="Scoped tokens in native CSS" source={"@theme { --color-brand: #4f46e5; }  .dark { --color-brand: #111827; } .card { color: var(--color-brand); }"} />
+<StylesheetExample title="原生 CSS 中限定作用範圍的 token" source={"@theme { --color-brand: #4f46e5; }  .dark { --color-brand: #111827; } .card { color: var(--color-brand); }"} />
 
 ### 移除 token \{#theme-removal\}
 值為 `initial` 的主題宣告會移除該 token，而不是宣告它。該名稱先前的所有定義都會丟棄，包括預設集與基底 manifest 的 token；先前的值與 `initial` 都不會交付。utility 也不再解析被移除的鍵。之後再次宣告同名 token，會重新定義它。
@@ -203,7 +205,7 @@ token 會輸出於 `@layer theme` 中的 `:root, :host`。編譯器保留宣告�
 ## 查詢定義 \{#query-definitions\}
 替可重複使用的條件命名一次，便可用於原生 CSS 或 class 後綴。media 名稱描述檢視區或裝置條件；container 名稱描述在使用處選定的容器上檢查的條件。定義必須位於頂層且不帶條件。
 
-[條件](/reference/rules/conditions)定義 class 後綴語法，[具名條件](/reference/rules/named-conditions)列出所有預設條件，[響應式設計](/guide/responsive-design)說明如何選擇排版邊界。
+[條件](/reference/rules/conditions)定義 class 後綴語法，[具名條件](/reference/rules/named-conditions)列出預設集的所有條件，[響應式設計](/guide/responsive-design)說明如何選擇排版邊界。
 
 <ReferenceIllustration id="container-condition-expansion" />
 
@@ -226,7 +228,7 @@ token 會輸出於 `@layer theme` 中的 `:root, :host`。編譯器保留宣告�
 
 未定義、循環或無效的參照會造成編譯錯誤。同名定義以較後者為準。media 與 mixin 名稱彼此獨立：`@name` 選取 media，`@apply(--name)` 則呼叫 mixin。`--starting-style` 是保留名稱，因為 `@starting-style` 已內建。預設集沒有 `--breakpoint-*` token。專案中具有此前綴的自訂屬性仍是一般 CSS，絕不會隱含宣告 media 條件。寬度上限請用原生長度或個別命名的排版 token。保留外部 URL 的匯入不能包含未解析的 custom-media 查詢；降低語法前先解析這些樣式表匯入，或在匯入上使用一般原生查詢。
 
-<StylesheetExample title="A named media condition" source={"@custom-media --card (width >= 40rem); .card { @media (--card) { display: grid; } }"} />
+<StylesheetExample title="具名媒體條件" source={"@custom-media --card (width >= 40rem); .card { @media (--card) { display: grid; } }"} />
 
 ### `@custom-container` \{#custom-container\}
 Master CSS 在編譯時展開 `@custom-container` 定義；瀏覽器接收一般 `@container` 規則。定義只保存條件，要測量哪個容器則在使用條件的位置決定。
@@ -246,7 +248,7 @@ Master CSS 在編譯時展開 `@custom-container` 定義；瀏覽器接收一般
 
 未定義、循環與空參照都會造成編譯錯誤，以容器名稱開頭的定義也是如此。同名定義以較後者為準，參照該名稱的定義會使用最終版本。容器名稱與自訂 media、mixin 彼此獨立：裸 `@md` 一律選取自訂 media，絕不選取容器條件。`--container-*` token 用於設定元素尺寸，絕不提供容器斷點。
 
-<StylesheetExample title="A named container condition" source={"@custom-container --roomy (width >= 40rem); .card { @container (--roomy) { display: grid; } }"} />
+<StylesheetExample title="具名容器條件" source={"@custom-container --roomy (width >= 40rem); .card { @container (--roomy) { display: grid; } }"} />
 
 ## utility 與原生樣式 \{#managed-definitions\}
 `@utility` 註冊按需生成的 class。`@mixin` 為可重複使用的 CSS 本體命名；`@apply` 在呼叫處展開它。原生選擇器仍是一般 CSS。[重複使用樣式](/guide/reusing-styles)說明如何選擇形式；本頁定義其語法與取代規則。
@@ -320,9 +322,9 @@ utility 名稱與 token 前綴不能包含 `_`，因為 `_` 在 class 中開始�
 @utility font-(--font-weight) { font-weight: var(--font-weight); }
 ```
 
-`font-sans`、`font-sm` 與 `font-bold` 各自選取唯一含有該鍵的命名空間。鍵若存在於多個分支，使用時會回報 `AMBIGUOUS_TOKEN`，且不產生 CSS。請改用不同鍵，或 `(font-size:var(--font-size-brand))` 這類原生宣告。這項規則同樣適用字串鍵組合樣式與多宣告本體。否定與不透明度只在選定唯一分支後才檢查。
+`font-sans`、`font-sm` 與 `font-bold` 各自選取唯一含有該鍵的命名空間。鍵若存在於多個分支，使用時會回報 `AMBIGUOUS_TOKEN`，且不產生 CSS。請改用不同鍵，或 `(font-size:var(--font-size-brand))` 這類原生宣告。這項規則同樣適用字串鍵組合樣式與多宣告本體。負值與不透明度只在選定唯一分支後才檢查。
 
-固定 class 優先於模式：保留的是完整 class 拼法，不是 token 鍵。因此即使存在 `--text-center`，`text-center` 仍設定 `text-align`；`fg-solid`、`b-solid/.5` 與 `-mx-auto` 則仍可使用名為 `solid` 或 `auto` 的 token。模式採用最長前綴；所選家族內若沒有 token，就回報錯誤，不再嘗試較短前綴。參數命名空間不同的 token 模式可共用前綴。較後模式會完整取代解碼後前綴與命名空間皆相同的定義，包含參數模式、本體、來源與相依關係。靜態與函式註冊則各自獨立取代同形式、同名稱的定義。
+固定 class 優先於模式：保留的是完整 class 拼法，不是 token 鍵。因此即使存在 `--text-center`，`text-center` 仍設定 `text-align`；`fg-solid`、`b-solid/.5` 與 `-mx-auto` 則仍可使用名為 `solid` 或 `auto` 的 token。模式採用最長前綴；所選家族內若沒有該 token，就回報錯誤，不再嘗試較短前綴。參數命名空間不同的 token 模式可共用前綴。較後模式會完整取代解碼後前綴與命名空間皆相同的定義，包含參數模式、本體、來源與相依關係。靜態與函式註冊則各自獨立取代同形式、同名稱的定義。
 
 負值與不透明度適用於直接值子集：一個未標示型別的佔位符，以及一個完整值恰為 `var(--parameter)` 的原生宣告。`-m-md` 將數值間距 token 轉為負值；`-p-md` 無效，因為 padding 不支援負值。`fg-red/.5` 為色彩 token 套用不透明度，範圍為零到一。這些能力不延伸到一般多宣告或字串鍵組合樣式。
 
@@ -340,7 +342,7 @@ utility 名稱與 token 前綴不能包含 `_`，因為 `_` 在 class 中開始�
 
 使用 `pair(2rem)`。一般函式引數必須能在靜態階段確定。若函式或 mixin 恰有一個未標示型別、無預設值的參數，且只有一個完整值恰為 `var(--parameter)` 的原生宣告，也接受符號式 `var()` 運算式。呼叫端的參照會原樣保留，交由瀏覽器求值。其他函式會拒絕外部 `var()`、`attr()` 與相依瀏覽器的引數。已知的外層參數可透過 `var(--parameter)` 轉送。
 
-<StylesheetExample title="A parameter utility" source={"@utility pair(--size) { width: var(--size); height: var(--size); } @safelist 'pair(2rem)';"} />
+<StylesheetExample title="帶參數的 utility" source={"@utility pair(--size) { width: var(--size); height: var(--size); } @safelist 'pair(2rem)';"} />
 
 <ReferenceIllustration id="parameter-known-vs-live" />
 
@@ -364,7 +366,7 @@ Master 編譯實驗性 [CSS Mixins 規範](https://drafts.csswg.org/css-mixins-1
 
 `@apply` 在原生規則、utility 或另一個 mixin 內接受一個 mixin 呼叫，不接受 utility 名稱或 class 清單。展開發生在原本的宣告位置，並保留重複宣告、重要性、選擇器、條件與 URL 所有權。
 
-套用 mixin 的原生規則會依 CSS 巢狀的解讀方式攤平。其選擇器清單仍維持為清單，因此每個分支保有自己的選擇器權重，也可以指定 `::before` 這類偽元素。巢狀選擇器中的每個 `&` 會依序替換為每個分支，只有在直接寫出分支會改變符合的元素時，才保留在 `:is()` 中。規則可以位於 `@media`、`@supports`、`@container`、`@layer`、`@scope` 與 `@starting-style` 區塊內，也可以包含這些區塊；`@font-face`、`@page` 等描述子區塊不能包含 `@apply`。
+套用 mixin 的原生規則會依 CSS 巢狀的解讀方式攤平。其選擇器清單仍維持為清單，因此每個分支保有自己的選擇器權重，也可以指定 `::before` 這類偽元素。巢狀選擇器中的每個 `&` 會依序替換為每個分支，只有在直接寫出分支會改變符合的元素時，才保留在 `:is()` 中。緊接在 `&` 後的元素選擇器會移到複合選擇器的開頭：utility `foo` 中的 `&div` 會選取 `div.foo`。規則可以位於 `@media`、`@supports`、`@container`、`@layer`、`@scope` 與 `@starting-style` 區塊內，也可以包含這些區塊；`@font-face`、`@page` 等描述子區塊不能包含 `@apply`。
 
 參數可用於套用的元素上，包含 `&:hover` 與條件包裝。跨元素使用參數、重新賦值、選擇器或條件插值、遞迴定義、多載、`@private` 與不支援的型別，都會回報編譯錯誤。此靜態子集未實作依賴瀏覽器的參數求值、私有屬性或通用函式。
 
@@ -422,7 +424,7 @@ mixin 名稱只有一個最終定義，包含參數清單、本體與相依關�
 <ReferenceIllustration id="independent-registrations" />
 
 ### 定義作用範圍與匯入 \{#definition-scope-and-imports\}
-`@theme`、`@utility`、`@mixin`、`@custom-media` 與 `@custom-container` 是頂層定義，在串接層或條件包裝內註冊會產生錯誤。mixin 本體可包含宣告、巢狀選擇器、受支援的原生條件、巢狀 `@apply` 與 `@contents`。串接層位置由呼叫端決定。
+`@theme`、`@utility`、`@mixin`、`@custom-media` 與 `@custom-container` 是頂層定義，在串接層或條件包裝內註冊會產生錯誤。mixin 本體可包含宣告、巢狀選擇器、受支援的原生條件、巢狀 `@apply` 與 `@contents`。`@utility`、`@mixin` 本體或 `@apply` 區塊中若有無效的巢狀選擇器（例如 `& >`）或未閉合的字串，會在該位置回報錯誤。串接層位置由呼叫端決定。
 
 來源掃描、安全清單、引擎 API 與執行階段 DOM 變更中的 class，都是使用根節點。已交付原生 CSS 中的 `@apply` 也是根節點；未使用 utility 或 mixin 內，或未交付 `@reference` 樣式表內的 `@apply` 則不是。相依收集在參數綁定與 `ident()` 摺疊後進行。已使用 token 保留有序宣告與遞移相依關係。靜態 token 即使沒有使用端，也維持根節點。移除最後一個根節點會釋放資源；原生 CSS 資源則透過 `emittedGlobals` 保持固定。
 
@@ -475,7 +477,7 @@ mixin 名稱只有一個最終定義，包含參數清單、本體與相依關�
 使用 `(color:white)@apply(--ocean)`。要指向 shadow host 時，請明確加入 `:host(...)` 選擇器。
 
 ## 來源邊界 \{#source-boundaries\}
-檔案政策決定從哪裡讀取候選項；候選政策決定哪些完整 class 字串仍可使用。這些指令不會改變剖析器，也不會將任意來源文字轉成有效 utility。設定與疑難排解請見[掃描 class 名稱](/guide/scanning-and-pruning)，支援的來源語法與生命週期請見[擷取](/reference/rules/extraction)。
+檔案政策決定從哪裡讀取候選項；候選政策決定哪些完整 class 字串仍可使用。這些指令不會改變剖析器，也不會將任意來源文字轉成有效 utility。請將 `@source`、`@safelist`、`@blocklist`、`@prune`、`@preserve` 與 `@reference` 寫成頂層陳述式，並以分號或檔案結尾作結。若放在規則內、帶有區塊，或使用該指令不接受的值，指令就不會生效，編譯會在該陳述式回報警告。未加引號的 `@safelist` 值與位置錯誤的 `@safelist keyframes` 則是錯誤。設定與疑難排解請見[掃描 class 名稱](/guide/scanning-and-pruning)，支援的來源語法與生命週期請見[擷取](/reference/rules/extraction)。
 
 <ReferenceIllustration id="scanning-two-filters" />
 
@@ -613,7 +615,7 @@ body { margin: 0; }
 }
 ```
 
-使用 `card` 與 `title` 時，輸出保留 `body`、`.card` 與 `.card .title`，並移除 `.unused:hover` 與 `.debug-card`。`body`、`html`、`:root` 這類沒有 class 選擇器的規則一律保留。修剪後變空的 at-rule 區塊則移除。
+使用 `card` 與 `title` 時，輸出保留 `body`、`.card` 與 `.card .title`，並移除 `.unused:hover` 與 `.debug-card`。`body`、`html`、`:root` 這類沒有 class 選擇器的規則一律保留。修剪後變空的 at-rule 區塊則移除，但具名的 `@layer` 區塊與包住它們的區塊除外：串接層的順序取決於它第一次出現的位置。
 
 <ReferenceIllustration id="pruning-selector-branches" />
 
@@ -676,4 +678,4 @@ body { margin: 0; }
 
 執行階段分別追蹤定義 ID 與名稱，並將按需定義插入自己的樣式表。DOM 移除只有在沒有原生使用、靜態 token 或安全清單繼續使用定義時，才會釋放它。HMR 一起取代定義與 emitted globals；SSR hydration 使用相同 ID 與資源順序。連結樣式表維持一般 CSS，不加入伴隨檔案或標記。
 
-<StylesheetExample title="Native keyframes" source={"@keyframes fade-in { to { opacity: 1; } }"} />
+<StylesheetExample title="原生關鍵影格" source={"@keyframes fade-in { to { opacity: 1; } }"} />

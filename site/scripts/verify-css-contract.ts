@@ -3,6 +3,7 @@ import { readFile, readdir, stat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadProjectManifestSync } from '@master/css-compiler/project/sync'
+import { findUncompiledDirective } from './uncompiled-directives'
 
 type JSONValue = null | boolean | number | string | JSONValue[] | { [key: string]: JSONValue }
 
@@ -214,9 +215,8 @@ function repositorySourceFiles(value: JSONValue): JSONValue {
 async function assertRouteStylesheetBoundary(route: string, css: string) {
     const foundations = [...css.matchAll(/body,\s*:host\s*\{\s*font-family:\s*var\(--font-family-sans\)/g)]
     if (foundations.length !== 1) throw new Error(`${route} must deliver exactly one preset foundation; found ${foundations.length}.`)
-    if (/(?:^|[;{}])\s*@(compose|reference|light|dark|variant)\b/.test(css)) {
-        throw new Error(`${route} delivers an uncompiled Master CSS directive.`)
-    }
+    const directive = findUncompiledDirective(css)
+    if (directive) throw new Error(`${route} delivers an uncompiled Master CSS directive: @${directive}.`)
     // Each asset boundary may declare layers, so a boundary linked out of order would reorder them.
     const layers = [...css.matchAll(/@layer\s+([\w-]+(?:\s*,\s*[\w-]+)*)\s*[;{]/g)].flatMap(match => match[1].split(/\s*,\s*/))
     const layerOrder = layers.filter((layer, index) => layers.indexOf(layer) === index).join(' > ')

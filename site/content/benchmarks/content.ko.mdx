@@ -148,7 +148,7 @@ Master CSS 문서 페이지는 두 종류의 CSS를 결합합니다. 페이지�
 ---
 
 ## 기술 부록 \{#current-results\}
-이 테스트 모음은 앞선 결과의 비용을 설명합니다. 프로덕션 명령, CSS 규모에 대한 Chromium 반응, 각 Master CSS 렌더링 모드가 브라우저에서 전달하고 수행하는 내용입니다. 렌더링 모드를 고르거나 빌드 시간을 진단할 때 참고하세요.
+이 테스트 모음은 앞선 결과의 비용을 설명합니다. 프로덕션 명령, CSS 규모에 대한 Chromium 반응, 측정한 Master CSS 렌더링 모드가 브라우저에서 전달하고 수행하는 내용입니다. 렌더링 모드를 고르거나 빌드 시간을 진단할 때 참고하세요.
 
 ### 핵심 가설 \{#core-hypothesis\}
 전달의 질문은 더 적은 CSS 규칙을 로드해 절약한 브라우저 작업이 런타임 규칙 생성 비용을 상쇄할 수 있는지입니다. 초기 로드, 이후 상호작용, 장시간 세션 정리를 포함한 전체 페이지 수명 주기를 비교하세요.
@@ -295,7 +295,7 @@ Tailwind CSS는 런타임 동등 비교 대상이 아닙니다. 런타임 지향
 
 해석: 런타임 모드는 생성 CSS를 전달하지 않지만 페이지에 스타일이 적용되기 전에 브라우저 런타임과 컴파일된 기본 프로그램을 가져옵니다. 점진적 모드는 HTML의 서버/빌드 CSS로 시작하고 런타임이 이를 채택합니다. hydration 데이터에 없는 클래스가 있을 때만 프로그램을 가져오며 이번 초기 로드에서는 그런 경우가 없었습니다.
 
-한계: 로컬 픽스처의 초기 로드만 측정합니다. 로드 후 변경은 상호작용 테스트 모음에서 다룹니다. Master 정적과 Tailwind 정적은 같은 클래스 문자열이 아닌 동등한 픽스처 의도로 빌드한 CLI 생성 스타일시트를 하나씩 불러옵니다. 런타임과 점진적 페이지는 독립적인 전역 런타임 번들을 로드합니다. 번들러 통합은 더 작은 점진적 진입점을 로드할 수 있으며 [런타임 크기 계약](https://github.com/master-co/css/blob/rc/.ai/contracts/runtime-bundle-size.json)에서 측정합니다. 모드별 시작은 [렌더링 모드](/reference/packages#css-runtime)를 참고하세요.
+한계: 로컬 픽스처의 초기 로드만 측정합니다. 로드 후 변경은 상호작용 테스트 모음에서 다룹니다. Master 정적과 Tailwind 정적은 같은 클래스 문자열이 아닌 동등한 픽스처 의도로 빌드한 CLI 생성 스타일시트를 하나씩 불러옵니다. 런타임과 점진적 페이지는 독립적인 전역 런타임 번들을 로드합니다. 번들러 통합은 더 작은 점진적 진입점을 로드할 수 있으며 [런타임 크기 계약](https://github.com/master-co/css/blob/main/.ai/contracts/runtime-bundle-size.json)에서 측정합니다. 모드별 시작은 [렌더링 모드](/reference/packages#css-runtime)를 참고하세요.
 
 ### 상호작용 비용 \{#interaction-cost\}
 검증 질문: 로드 후 클래스 전환, 최초 런타임 규칙 생성, DOM 추가/제거, 테마 전환, 뷰포트 크기 조절, 정리 주기의 비용은 얼마인가?
@@ -355,4 +355,4 @@ Tailwind CSS는 런타임 동등 비교 대상이 아닙니다. 런타임 지향
 ---
 
 ## 데이터 출처 \{#data-sources\}
-차트는 `benchmarks/**/snapshot.json`과 `benchmarks/browser-lifecycle/long-session-evidence.json`에 커밋된 2026년 11월 4일 스냅샷을 읽습니다. 픽스처, 지표 계열, 게시 규칙, 기록 명령, 검증 단계는 [벤치마크 README](https://github.com/master-co/css/tree/rc/benchmarks#readme)에 있습니다. 결과 재현에는 일치하는 소스 리비전과 잠금 파일이 필요하며 현재 패키지 설치만으로는 부족합니다.
+차트는 `benchmarks/**/snapshot.json`과 `benchmarks/browser-lifecycle/long-session-evidence.json`에 커밋된 2026년 11월 4일 스냅샷을 읽습니다. 픽스처, 지표 계열, 게시 규칙, 기록 명령, 검증 단계는 [벤치마크 README](https://github.com/master-co/css/tree/main/benchmarks#readme)에 있습니다. 결과 재현에는 일치하는 소스 리비전과 잠금 파일이 필요하며 현재 패키지 설치만으로는 부족합니다.
