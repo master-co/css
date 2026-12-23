@@ -51,6 +51,9 @@ export function encodeJavaScriptLiteral(text: string, quote: string, newline = '
       result += newline
     } else if (character === '\t') {
       result += character
+    } else if (code >= 0xd800 && code <= 0xdbff && /[\udc00-\udfff]/.test(text[index + 1] ?? '')) {
+      // Only a lone surrogate needs an escape.
+      result += character + text[++index]
     } else if (code < 0x20 || code === 0x2028 || code === 0x2029 || (code >= 0xd800 && code <= 0xdfff)) {
       result += '\\u' + code.toString(16).padStart(4, '0')
     } else result += character

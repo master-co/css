@@ -52,6 +52,7 @@ export default createRule({
     if (shouldUseSourceVisitors(context)) {
       return withContextRelease(defineSourceVisitors({
         context,
+        settings,
         tooling,
         ruleId: 'no-unapproved-raw-values',
         ruleOptions: options

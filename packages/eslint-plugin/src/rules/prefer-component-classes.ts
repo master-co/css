@@ -33,6 +33,7 @@ export default createRule({
     if (shouldUseSourceVisitors(context)) {
       return withContextRelease(defineSourceVisitors({
         context,
+        settings,
         tooling,
         ruleId: 'prefer-component-classes',
         ruleOptions: options

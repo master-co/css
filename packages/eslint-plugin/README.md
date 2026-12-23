@@ -156,7 +156,7 @@ export default defineConfig([
 ])
 ```
 
-For example, condition sorting changes `block@dark@sm` to `block@sm@dark`. Canonical fixes preserve value source and ordering: they do not replace literals with currently equal tokens or convert pixels to rem. Keep paired dimensions explicit (`w-sm h-sm`).
+Canonical fixes preserve value source and ordering: they do not replace literals with currently equal tokens, convert pixels to rem, or reorder the authored conditions of `block@dark@sm`. Keep paired dimensions explicit (`w-sm h-sm`).
 
 Canonicalization applies to class lists in markup and class builders; stylesheet declarations use native CSS.
 
@@ -172,8 +172,7 @@ export default defineConfig([
     rules: {
       '@master/css/prefer-canonical-classes': ['warn', {
         preferStaticUtilities: true,
-        preferCompositionUtilities: true,
-        preferConditionOrder: true
+        preferCompositionUtilities: true
       }]
     }
   }
@@ -196,7 +195,7 @@ export default defineConfig([
 ])
 ```
 
-When two classes conflict, the later class is treated as the effective one and the fix removes the earlier class. For partially overlapping spacing, physical inset, radius, and border width/color/style shorthands, the fix preserves the surviving declarations by splitting the earlier class, such as `mx-md ml-lg` to `mr-md ml-lg` or `b-solid bt-dashed` to `br-solid bb-solid bl-solid bt-dashed`.
+A class that others override completely is reported with a fix that removes it. The winner follows the generated CSS order, not the order of the names in the markup: `(margin:1.25rem) (margin:0.625rem)` and its reverse both keep `(margin:1.25rem)`. A partial overlap, such as `b-solid bt-dashed`, is reported without a fix, because the shorthand still sets the other sides.
 
 ### `@master/css/no-unapproved-raw-values`
 

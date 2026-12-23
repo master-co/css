@@ -1,5 +1,6 @@
 import { RuleContext } from '@typescript-eslint/utils/ts-eslint'
 import type { MasterCSSToolingSession } from '@master/css-tooling'
+import { decodeHTMLAttribute } from './html-attribute'
 import { encodeJavaScriptLiteral, javascriptLiteralRange } from './javascript-literal'
 import { resolveVueLiteral } from './vue-literal'
 
@@ -26,6 +27,13 @@ export interface ResolvedClassNode {
   sourceRange?: (start: number, end: number) => [number, number]
   encodeReplacement?: (text: string) => string
   canFix?: boolean
+}
+
+/** The delimiter of an attribute value whose range excludes it, as in Svelte and Angular templates. */
+function attributeQuote(node: any, start: number, text: string) {
+  // A Svelte value may be split by `{expressions}`: its first part follows the delimiter.
+  const quote = text[(node.type === 'SvelteLiteral' ? node.parent?.value?.[0]?.range[0] ?? start : start) - 1]
+  return quote === '"' || quote === "'" ? quote : ''
 }
 
 export default function resolveClassNode(
@@ -55,6 +63,8 @@ export default function resolveClassNode(
       end = node.range[1]
       break
     case 'TextAttribute':
+      // `<p class>` has no value to check.
+      if (!node.valueSpan) return
       value = node.value
       start = node.valueSpan.fullStart.offset
       end = node.valueSpan.end.offset
@@ -99,17 +109,21 @@ export default function resolveClassNode(
     end = contentRange?.[1] ?? end - 1
   }
 
+  // An attribute holds character references: its classes are those of the decoded value.
+  const attribute = !javascript && raw.includes('&')
+    ? decodeHTMLAttribute(raw, unescape || attributeQuote(node, start, sourceCode.text), lintSession)
+    : undefined
   const literalRange = javascript ? javascriptLiteralRange(raw, value) : undefined
-  const sourceRange = literalRange && ((a: number, b: number): [number, number] => {
+  const sourceRange = attribute?.sourceRange ?? (literalRange && ((a: number, b: number): [number, number] => {
     const [first, last] = literalRange(a, b)
     if (!html) return [first, last]
     const [sourceStart, sourceEnd] = html.sourceRange(delimiterOffset + first, delimiterOffset + last)
     return [sourceStart - start, sourceEnd - start]
-  })
+  }))
   // A custom parser with a different literal contract must not receive guessed edits.
   if (javascript && !sourceRange) return
-  const analysisText = javascript ? value : raw
-  const nodes: ResolvedClassListNode[] = lintSession.tokenizeClassList(analysisText, javascript ? false : unescape).map((item) => {
+  const analysisText = javascript ? value : attribute?.value ?? raw
+  const nodes: ResolvedClassListNode[] = lintSession.tokenizeClassList(analysisText, javascript || attribute ? false : unescape).map((item) => {
     const [mappedStart, mappedEnd] = sourceRange?.(item.range.start, item.range.end) ?? [item.range.start, item.range.end]
     const startOffset = start + mappedStart
     const endOffset = start + mappedEnd
@@ -143,7 +157,7 @@ export default function resolveClassNode(
       const newline = raw.match(/\r\n|\r|\n/)?.[0] ?? '\n'
       const replacement = encodeJavaScriptLiteral(text, unescape || '"', newline)
       return html?.encode(replacement) ?? replacement
-    } : undefined,
+    } : attribute?.encode,
     // Unknown custom parser transformations must not receive guessed fix ranges.
     canFix: !javascript || Boolean(html) || rawMatchesSource,
   }

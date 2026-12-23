@@ -25,7 +25,7 @@ export default createRule({
     const { settings, tooling, release } = resolveContext(context)
     if (shouldUseSourceVisitors(context)) {
       return withContextRelease(
-        defineSourceVisitors({ context, tooling, ruleId: 'no-conflicting-classes' }),
+        defineSourceVisitors({ context, settings, tooling, ruleId: 'no-conflicting-classes' }),
         release
       )
     }

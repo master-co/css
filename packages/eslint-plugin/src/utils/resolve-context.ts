@@ -1,5 +1,5 @@
 import type { RuleContext } from '@typescript-eslint/utils/ts-eslint'
-import settings, { Settings } from '../settings'
+import { resolveSettings, type Settings } from '../settings'
 import { MasterCSSManifest, defaultManifest } from './master-css'
 import { loadProjectManifestSync } from '@master/css-compiler/project/sync'
 import path from 'node:path'
@@ -185,7 +185,7 @@ export default function resolveContext(context: RuleContext<any, any[]>) {
     sourceCaches.set(sourceCode, sourceCache)
   }
   sourceCache.references++
-  const resolvedSettings = Object.assign({}, settings, context.settings?.['@master/css'])
+  const resolvedSettings = resolveSettings(context.settings?.['@master/css'])
   const cwd = context.cwd || process.cwd()
   const filename = getContextFilename(context)
   let facade = sourceCache.tooling.find(item => item.cwd === cwd && item.filename === filename

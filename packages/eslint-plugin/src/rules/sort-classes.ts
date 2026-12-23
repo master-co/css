@@ -24,7 +24,7 @@ export default createRule({
     const { settings, tooling, release } = resolveContext(context)
     if (shouldUseSourceVisitors(context)) {
       return withContextRelease(
-        defineSourceVisitors({ context, tooling, ruleId: 'sort-classes' }),
+        defineSourceVisitors({ context, settings, tooling, ruleId: 'sort-classes' }),
         release
       )
     }

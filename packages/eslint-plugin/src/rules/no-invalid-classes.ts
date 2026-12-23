@@ -27,6 +27,7 @@ export default createRule({
     if (shouldUseSourceVisitors(context)) {
       return withContextRelease(defineSourceVisitors({
         context,
+        settings,
         tooling,
         ruleId: 'no-invalid-classes',
         ruleOptions: {

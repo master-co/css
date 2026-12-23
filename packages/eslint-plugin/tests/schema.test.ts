@@ -1,7 +1,6 @@
 import { ESLint, type Linter } from 'eslint'
 import { expect, test } from 'vitest'
 import plugin from '../src'
-import { masterCSSSettingsSchema } from '../src/settings-schema'
 
 const baseConfig: Linter.Config = {
   files: ['**/*.jsx'],
@@ -29,18 +28,23 @@ function createESLint(rules: Linter.RulesRecord) {
   })
 }
 
-test('keeps Master CSS settings schema separate from rule option schemas', () => {
-  expect(masterCSSSettingsSchema).toMatchObject({
-    type: 'object',
-    additionalProperties: false,
-    properties: {
-      classAttributes: expect.any(Object),
-      classFunctions: expect.any(Object),
-      classDeclarations: expect.any(Object),
-      ignoredKeys: expect.any(Object),
-      manifest: expect.any(Object)
-    }
+test('names a setting that is not a list of matchers', async () => {
+  const eslint = new ESLint({
+    overrideConfigFile: true,
+    overrideConfig: [{
+      ...baseConfig,
+      settings: { '@master/css': { classFunctions: 'tw' } },
+      rules: { '@master/css/sort-classes': 'error' }
+    }]
   })
+  await expect(eslint.lintText('<div className="block" />', { filePath: 'index.jsx' }))
+    .rejects.toThrow('settings["@master/css"].classFunctions must be an array of strings.')
+})
+
+test('links each rule to the documentation host', () => {
+  for (const [name, rule] of Object.entries(plugin.rules)) {
+    expect(rule.meta.docs?.url).toBe(`https://css.master.co/guide/code-linting#${name}`)
+  }
 })
 
 test('accepts no-invalid-classes rule options explicitly', async () => {

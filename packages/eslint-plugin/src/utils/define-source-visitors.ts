@@ -7,6 +7,7 @@ import {
 } from '@master/css-tooling/lint'
 import type { MasterCSSToolingSession } from '@master/css-tooling'
 import type { RuleContext, RuleFixer, RuleListener } from '@typescript-eslint/utils/ts-eslint'
+import type { Settings } from '../settings'
 import { messageIdByCode, stringifyLintDiagnosticMessageData } from './report-lint-diagnostics'
 
 type FixRange = [number, number]
@@ -16,6 +17,7 @@ interface DefineSourceVisitorsOptions {
   context: RuleContext<any, any[]>
   ruleId: MasterCSSLintRuleId
   ruleOptions?: SourceRuleOptions
+  settings: Settings
   tooling: MasterCSSToolingSession
 }
 
@@ -79,6 +81,7 @@ export default function defineSourceVisitors({
   context,
   ruleId,
   ruleOptions,
+  settings,
   tooling
 }: DefineSourceVisitorsOptions): RuleListener {
   return {
@@ -88,6 +91,7 @@ export default function defineSourceVisitors({
         filePath: getFilename(context),
         rules: createSingleRuleSet(ruleId),
         ruleOptions: createRuleOptions(ruleId, ruleOptions),
+        settings,
         lintSession: tooling
       })
       for (const diagnostic of result.diagnostics) {

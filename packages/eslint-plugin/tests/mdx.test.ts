@@ -129,3 +129,17 @@ for (const [name, rule] of [
     filename: 'display.mdx', languageOptions: mdxLanguageOptions
   }], invalid: []
 })
+
+jsxTester.run('mdx follows the class matcher settings', OrderRule, {
+  valid: [{ code: 'export const a = tw("p-md flex")', filename: 'test.mdx', languageOptions: mdxLanguageOptions }],
+  invalid: [
+    {
+      code: 'export const a = tw("p-md flex")\n\n<Card bodyClasses="p-md flex" />',
+      output: 'export const a = tw("flex p-md")\n\n<Card bodyClasses="flex p-md" />',
+      errors: [{ messageId: 'invalidClassOrder' }, { messageId: 'invalidClassOrder' }],
+      filename: 'test.mdx',
+      languageOptions: mdxLanguageOptions,
+      settings: { '@master/css': { classFunctions: ['tw'], classAttributes: ['bodyClasses'] } }
+    }
+  ]
+})
