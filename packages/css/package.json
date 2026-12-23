@@ -13,7 +13,7 @@
     "lint": "bun --bun eslint"
   },
   "license": "MIT",
-  "description": "The CSS language and framework for rapidly building modern and high-performance websites",
+  "description": "Open-source CSS framework for styling in markup with class names and design tokens",
   "author": "Aoyue Design LLC.",
   "homepage": "https://css.master.co",
   "bugs": {
@@ -25,6 +25,9 @@
     "directory": "packages/css"
   },
   "keywords": [
+    "css-framework",
+    "design-tokens",
+    "utility-classes",
     "style",
     "styles",
     "html",

@@ -56,10 +56,22 @@
 
 </div>
 
+**Master CSS is an open-source CSS framework for styling in markup with class names and design tokens.** One project manifest generates only the CSS each page uses, and checks every class the same way in your editor, your build and your AI agents.
+
+```html
+<a class="inline-flex px-md py-xs r-md bg-blue-60 bg-blue-70:hover fg-white font-semibold" href="/docs">
+  Read the docs
+</a>
+```
+
+Each class maps to CSS you can predict: `px-md` sets `padding-inline: var(--spacing-md)`, and `bg-blue-70:hover` changes the background while the link is hovered.
+
 ## Getting started
 
-- Check out our [homepage](https://css.master.co/).
-- Read the [installation guide](https://css.master.co/guide/installation) to set up Master CSS for an application.
+- Learn what it does in the [introduction](https://css.master.co/guide/introduction).
+- Set up your framework with the [installation guide](https://css.master.co/guide/installation).
+- Look up classes, tokens and directives in the [Reference](https://css.master.co/reference).
+- Compare output size and build time in the [benchmarks](https://css.master.co/benchmarks).
 
 ## MCP server
 
