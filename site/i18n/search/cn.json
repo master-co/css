@@ -1,0 +1,145 @@
+{
+  "/benchmarks": { "title": "CSS 框架基准测试：Master CSS 与 Tailwind CSS" },
+  "/guide/ai-coding": { "title": "使用 Master CSS 进行 AI 编程：MCP 服务器与 agent skill" },
+  "/guide/authoring-packages": { "title": "发布共享的 CSS 软件包" },
+  "/guide/cascade-layers": { "title": "CSS 层叠层：用工具类覆盖样式" },
+  "/guide/code-linting": { "title": "使用 ESLint 检查 CSS 类" },
+  "/guide/colors": { "title": "CSS 颜色角色、调色板与深色模式" },
+  "/guide/compatibility": { "title": "CSS 浏览器兼容性与回退方案" },
+  "/guide/global-styles": { "title": "全局 CSS：应用入口与共享样式" },
+  "/guide/introduction": { "title": "什么是 Master CSS？CSS 框架入门" },
+  "/guide/language-service": { "title": "Master CSS 的 VS Code 扩展与语言服务" },
+  "/guide/layout-system": { "title": "用网格、间距与容器构建 CSS 布局" },
+  "/guide/monorepo": { "title": "Monorepo 中的 CSS：跨应用共享令牌" },
+  "/guide/rendering-modes": { "title": "CSS 渲染模式：静态、预渲染与运行时" },
+  "/guide/responsive-design": { "title": "用媒体查询与容器查询编写响应式 CSS" },
+  "/guide/reusing-styles": { "title": "用令牌、组件与混入复用 CSS" },
+  "/guide/route-level-styles": { "title": "路由级 CSS 与共享设计令牌" },
+  "/guide/scanning-and-pruning": { "title": "类名扫描与缺失的工具类" },
+  "/guide/syntax-tutorial": { "title": "CSS 类语法教程" },
+  "/guide/theme": { "title": "CSS 主题变量与设计令牌" },
+  "/guide/typography": { "title": "CSS 排版：文本样式与字体令牌" },
+  "/reference": { "title": "类语法、令牌与指令参考文档" },
+  "/reference/direct-values": {
+    "title": "在 CSS 类中直接写像素与数值",
+    "description": "在类中写入精确的长度或数字，例如用 p(1) 表示 1 个 CSS 像素，或使用 order(2)，并查看哪些属性会将数字乘以 1px。"
+  },
+  "/reference/directives/definitions": {
+    "title": "@utility、@mixin 与 @apply 指令",
+    "description": "用 @utility 定义按需生成的工具类，用 @mixin 与 @apply 复用声明，并编写使用层叠层的原生样式。"
+  },
+  "/reference/directives/imports": {
+    "title": "@import 与 @reference 指令",
+    "description": "用 @import 加载预设和其他样式表，或通过 @reference 使用其中的令牌与定义，而不包含它们的 CSS。"
+  },
+  "/reference/directives/pruning": {
+    "title": "用 @prune 与 @preserve 裁剪原生 CSS",
+    "description": "用 @prune native 移除样式表中未使用的原生类规则，用 @preserve native 保留它们，并按需生成关键帧。"
+  },
+  "/reference/directives/queries": {
+    "title": "@custom-media 与 @custom-container",
+    "description": "用 @custom-media 与 @custom-container 定义可复用的媒体和容器条件，再用于样式表与类后缀。"
+  },
+  "/reference/directives/scanning": {
+    "title": "@source、@safelist 与 @blocklist 指令",
+    "description": "用 @source 包含或排除源文件，并用 @safelist 与 @blocklist 添加或移除特定类名。"
+  },
+  "/reference/directives/theme": {
+    "title": "定义设计令牌的 @theme 指令",
+    "description": "用 @theme 注册设计令牌，并以 static 与 inline 修饰符控制保留哪些变量，以及值的替换方式。"
+  },
+  "/reference/grid-tracks": {
+    "title": "CSS 网格的列、行与跨轨道",
+    "description": "用 grid-cols() 与 grid-rows() 创建等分的列与行，并用 grid-col-span() 与 grid-row-span() 让项目跨越多个轨道。"
+  },
+  "/reference/packages": { "title": "npm 软件包与导入路径" },
+  "/reference/rules/conditions": {
+    "title": "在类中使用媒体、容器与 supports 查询",
+    "description": "为类添加媒体、容器与 supports 条件，使用具名条件与嵌套包裹，并了解哪些查询应写在 CSS 中。"
+  },
+  "/reference/rules/declarations": {
+    "title": "类声明、值与单位",
+    "description": "Master CSS 接受的类形式，以及它如何读取原生 CSS 值、单位、!important 与固定工具类。"
+  },
+  "/reference/rules/extraction": {
+    "title": "如何从源代码提取类名",
+    "description": "Master CSS 如何在源文件中找出候选类名：静态提取、源文件边界、分类，以及共享源文件的归属。"
+  },
+  "/reference/rules/layers": {
+    "title": "CSS 层叠层的顺序与重要性",
+    "description": "每条生成规则会进入哪个层叠层、原生规则如何保留自己的层叠层，以及重要性与规则顺序如何决定结果。"
+  },
+  "/reference/rules/modes": {
+    "title": "CSS 变量、令牌与颜色模式",
+    "description": "类如何查找令牌并交付其 CSS 变量，以及 inline 替换、继承、浅色与深色模式如何改变值。"
+  },
+  "/reference/rules/named-conditions": {
+    "title": "CSS 断点与容器查询条件",
+    "description": "所有预设断点、媒体条件与容器条件，例如 @md 与 @container(--md)，并列出完整的查询与测量对象。"
+  },
+  "/reference/rules/selectors": {
+    "title": "在类名中使用 CSS 选择器与伪类",
+    "description": "将伪类、伪元素与关联元素附加到类，并了解选择器列表、字面值编码与选择器优先级的工作方式。"
+  },
+  "/reference/sr-only": {
+    "title": "供屏幕阅读器使用的 sr-only 类",
+    "description": "用 sr-only 类在视觉上隐藏文本，同时将文本保留在无障碍树中，例如为只有图标的链接命名。"
+  },
+  "/reference/tokens/color": {
+    "title": "CSS 调色板与颜色类",
+    "description": "所有调色板色阶、色相别名与预设颜色令牌及其值，以及使用这些颜色的背景、文本与边框类。"
+  },
+  "/reference/tokens/color-roles": {
+    "title": "浅色与深色模式的语义颜色角色",
+    "description": "文本、表面与线条的颜色角色，各自具有浅色与深色值，以及使用这些角色的类。"
+  },
+  "/reference/tokens/container": {
+    "title": "CSS 宽度与最大宽度的容器尺寸",
+    "description": "用于宽度、高度、最小和最大尺寸的预设容器尺寸，并列出每个尺寸的类、CSS 变量与值。"
+  },
+  "/reference/tokens/families": {
+    "title": "设计令牌族与类前缀",
+    "description": "按类前缀查找所有预设令牌族：它读取的令牌命名空间，以及它设置的原生 CSS 属性。"
+  },
+  "/reference/tokens/font": {
+    "title": "CSS 字体族、字号与字重类",
+    "description": "预设的字体族、字号与字重，统一写成 font-* 类，并列出各自的 CSS 变量与值。"
+  },
+  "/reference/tokens/leading": {
+    "title": "CSS 行高尺度（line-height）",
+    "description": "从 leading-xs 到 leading-xl 的预设行高尺度与无单位值，以及继承的比例如何按各元素的字号计算。"
+  },
+  "/reference/tokens/motion": {
+    "title": "CSS 动画、持续时间与缓动令牌",
+    "description": "用于 CSS 动画与过渡的预设动画、持续时间与缓动曲线，并列出各自的类、CSS 变量与值。"
+  },
+  "/reference/tokens/radius": {
+    "title": "CSS 圆角尺度（border-radius）",
+    "description": "从 r-xs 到 r-4xl 的预设圆角尺度与每一级的值，以及用于整个元素或单个角的类。"
+  },
+  "/reference/tokens/shadow": {
+    "title": "浅色与深色模式的 CSS 阴影尺度（box-shadow）",
+    "description": "预设的 box-shadow 类，提供针对浅色与深色调整的多层抬升阴影，并列出每个值的所有阴影层。"
+  },
+  "/reference/tokens/spacing": {
+    "title": "CSS 间距尺度：padding、margin 与 gap",
+    "description": "padding、margin、gap、inset 与偏移类共用的间距尺度，并列出每一级的 CSS 变量与 rem 值。"
+  },
+  "/reference/tokens/text": {
+    "title": "CSS 文本样式：字号、行高与字距",
+    "description": "同时设置字号、行高和字距的文本类，并列出每个预设样式的三个值。"
+  },
+  "/reference/tokens/tracking": {
+    "title": "CSS 字距尺度（letter-spacing）",
+    "description": "从 tracking-tightest 到 tracking-widest 的预设字距尺度与 em 值，以及继承的字距如何计算。"
+  },
+  "/reference/tools/cli": { "title": "Master CSS CLI 命令" },
+  "/reference/tools/mcp": {
+    "title": "Master CSS MCP 服务器的工具",
+    "description": "Master CSS MCP 服务器的工具与提示、每个工具对文件的影响，以及如何查找当前的协议契约。"
+  },
+  "/reference/truncation": {
+    "title": "CSS 文本截断、省略号与行数限制（line-clamp）",
+    "description": "用 truncate 将文本截断为一行，或用 clamp-lines() 限制行数，两者都以省略号结尾，并了解所需的 CSS 与宽度。"
+  }
+}

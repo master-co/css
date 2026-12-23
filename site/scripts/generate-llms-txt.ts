@@ -14,6 +14,7 @@ import { writeArticleMarkdownExports } from './article-exports'
 import { translateSite } from '../utils/translations'
 import sharedTranslations from '@master/internal-site/common/translations.js'
 import { productDescription } from '../utils/product-description'
+import { searchCopy } from '../i18n/search-copy.ts'
 import type { ReferenceCatalog } from '../reference/types'
 import { syntaxTutorialContent } from '../utils/syntax-tutorial'
 import { foundationGuideContent, foundationGuideSlugs } from '../utils/foundation-content'
@@ -142,6 +143,10 @@ export function renderLlmsIndex(pages: IndexPage[], siteUrl = defaultStableUrl, 
 
   const lines = [
     `# ${PROJECT_NAME}`, '', `> ${t(productDescription)}`, '',
+    // Where the name leads: these identify the product among other uses of the words "master CSS".
+    'npm: [@master/css](https://www.npmjs.com/package/@master/css)',
+    'GitHub: [master-co/css](https://github.com/master-co/css) (MIT)',
+    'MCP: [@master/css-mcp](https://www.npmjs.com/package/@master/css-mcp)', '',
     `${t('Reference discovery')}: [${t('structured index')}](${siteUrl}${prefix}/reference/index.json)${sentenceBreak(locale)}${t('Individual Reference links below return Markdown with source revision, prerequisites and generated CSS.')}`,
     `[llms-full.txt](${siteUrl}${prefix}/llms-full.txt)`, ''
   ]
@@ -275,7 +280,7 @@ export async function generate(siteRoot: string): Promise<{ index: string; full:
     const entries: IndexPage[] = [
       ...pages,
       { section: 'reference', url: `${prefix}/reference`, title: t('Reference'), description: t('The language and tool reference for writing, understanding and reviewing Master CSS.') },
-      ...catalog.documents.map(doc => ({ section: `reference / ${doc.kind}`, url: referencePath(doc.url, locale), title: doc.title, description: doc.description }))
+      ...catalog.documents.map(doc => ({ section: `reference / ${doc.kind}`, url: referencePath(doc.url, locale), title: doc.title, description: searchCopy[doc.url]?.[locale]?.description ?? doc.description }))
     ]
     const index = renderLlmsIndex(entries, siteUrl, t, locale)
     const documents = await Promise.all(entries.map(async ({ url }) => ({

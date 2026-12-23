@@ -3501,24 +3501,24 @@
     },
     "ui/product": {
       "tw": {
-        "sourceHash": "a140a8d4c21208ee4bdad00cc8df7e177c353d1c1a285523b239e632f03cee60",
-        "translationHash": "706758609e02344e33c354e9f5683b20fd90e226531d7aeda812f5809d29e343"
+        "sourceHash": "e41ae0eb92b846c38be2e88ff55b4940f93c10d6484ca9f347ac8d3a50450829",
+        "translationHash": "aa98650353d8205145e69e576a9a95c566002d7d823b112fcb7bcd508cdf4218"
       },
       "ja": {
-        "sourceHash": "a140a8d4c21208ee4bdad00cc8df7e177c353d1c1a285523b239e632f03cee60",
-        "translationHash": "3dfe5c5ae436e3a2bbd0e6b5ea05b6f1fa2ebc9c78ff9bbaf6bce00fbfa1ba5c"
+        "sourceHash": "e41ae0eb92b846c38be2e88ff55b4940f93c10d6484ca9f347ac8d3a50450829",
+        "translationHash": "ad0a59a46bb3a962ddb7180b84ceabaecb2ba66fc461f6fa89673775bb3ebf57"
       },
       "ko": {
-        "sourceHash": "a140a8d4c21208ee4bdad00cc8df7e177c353d1c1a285523b239e632f03cee60",
-        "translationHash": "15cfbb43eb34d90a5705f1925760ffbec75f34c7bdb15917e485a350a5ed85ac"
+        "sourceHash": "e41ae0eb92b846c38be2e88ff55b4940f93c10d6484ca9f347ac8d3a50450829",
+        "translationHash": "5b7eea0ae055d0e6bd29aa2144eb9c082b3d273dd544956d29b588b25c17bcd9"
       },
       "cn": {
-        "sourceHash": "a140a8d4c21208ee4bdad00cc8df7e177c353d1c1a285523b239e632f03cee60",
-        "translationHash": "704a3b77a8904a1d8c4faee9ad2cd158ee41f3a0c00e681ba060c861cacc2bd4"
+        "sourceHash": "e41ae0eb92b846c38be2e88ff55b4940f93c10d6484ca9f347ac8d3a50450829",
+        "translationHash": "b72f9a249e0f5f0b06359dd824659373c20c27d2727ca3a0e74a3d516181b233"
       },
       "th": {
-        "sourceHash": "a140a8d4c21208ee4bdad00cc8df7e177c353d1c1a285523b239e632f03cee60",
-        "translationHash": "836229ea9742075f1e29e1266becd6de0dfa20861fd5f889696caf6d49b03946"
+        "sourceHash": "e41ae0eb92b846c38be2e88ff55b4940f93c10d6484ca9f347ac8d3a50450829",
+        "translationHash": "55106a84303e1ba0c239bf904fbec3fbc11c0378511a6007ce4c7b91863b96fd"
       }
     },
     "ui/shared": {
@@ -3563,6 +3563,28 @@
       "th": {
         "sourceHash": "a527bcf12fd8f1b982d10480e5befd948fe1ae2304f92a3c3b79cce128f5493d",
         "translationHash": "8778ba87ad196a8719ad6cf36a3b84d1da4e859dae5952c682a643b3eb69240b"
+      }
+    },
+    "ui/search": {
+      "tw": {
+        "sourceHash": "854faa1b861a1f82a5eca050d69fecc7b53aeec71f6fcdc08be2aeda65410fbe",
+        "translationHash": "f6e8a94586887e9a758ec269078a381a2bf6690e0b132daddb3a5e3466ec98d9"
+      },
+      "ja": {
+        "sourceHash": "854faa1b861a1f82a5eca050d69fecc7b53aeec71f6fcdc08be2aeda65410fbe",
+        "translationHash": "aad22e3d01bfd06a9a2b1a01d2e4e5651046a0592b8f9babd770f5b5e393e344"
+      },
+      "ko": {
+        "sourceHash": "854faa1b861a1f82a5eca050d69fecc7b53aeec71f6fcdc08be2aeda65410fbe",
+        "translationHash": "5f3b43ee988b2c13b1525a5045d3070b3d2785515782e3427df531a1555de4c8"
+      },
+      "cn": {
+        "sourceHash": "854faa1b861a1f82a5eca050d69fecc7b53aeec71f6fcdc08be2aeda65410fbe",
+        "translationHash": "2f6122cb1a132b67cceb96b172e939ae0c2ea2447f9efd0bad22fe87d64bbfe7"
+      },
+      "th": {
+        "sourceHash": "854faa1b861a1f82a5eca050d69fecc7b53aeec71f6fcdc08be2aeda65410fbe",
+        "translationHash": "b66c7080f5e63019655eaa604bcf97bab2ce0bc4f88f5e00ebe3f538d161fa5a"
       }
     }
   }

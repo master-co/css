@@ -3,6 +3,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { discoverDocumentResources, sharedInterfaceKeys, type TranslationResource } from '@master/internal-site/build/localization.ts'
 import { locales } from './config.ts'
+import { searchCopyByLocale } from './search-copy.ts'
 import sharedTranslations from '@master/internal-site/common/translations.js'
 import { referenceCopyResources } from '../reference/copy.ts'
 import { componentTexts, translationKeys } from '../scripts/component-text.ts'
@@ -84,6 +85,11 @@ export default async function translationResources(): Promise<TranslationResourc
     ...await discoverDocumentResources({ contentRoot: path.join(siteRoot, 'content'), locales }),
     ...referenceCopyResources(siteRoot, locales),
     dictionaryResource('ui/product', keys, dictionaries),
+    {
+      id: 'ui/search',
+      source: JSON.stringify(searchCopyByLocale.en),
+      translations: Object.fromEntries(locales.filter(locale => locale !== 'en').map(locale => [locale, JSON.stringify(searchCopyByLocale[locale])]))
+    },
     dictionaryResource('ui/shared', [...new Set([...Object.keys(sharedTranslations.en), ...await sharedInterfaceKeys()])], sharedTranslations)
   ]
 }

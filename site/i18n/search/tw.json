@@ -1,0 +1,145 @@
+{
+  "/benchmarks": { "title": "CSS 框架基準測試：Master CSS 與 Tailwind CSS" },
+  "/guide/ai-coding": { "title": "使用 Master CSS 進行 AI 程式開發：MCP 伺服器與 agent skill" },
+  "/guide/authoring-packages": { "title": "發布共用的 CSS 套件" },
+  "/guide/cascade-layers": { "title": "CSS 串接層：以 utility 覆寫樣式" },
+  "/guide/code-linting": { "title": "使用 ESLint 檢查 CSS class" },
+  "/guide/colors": { "title": "CSS 色彩角色、色盤與深色模式" },
+  "/guide/compatibility": { "title": "CSS 瀏覽器相容性與備援方式" },
+  "/guide/global-styles": { "title": "全域 CSS：應用程式進入點與共用樣式" },
+  "/guide/introduction": { "title": "什麼是 Master CSS？CSS 框架入門" },
+  "/guide/language-service": { "title": "Master CSS 的 VS Code 擴充功能與語言服務" },
+  "/guide/layout-system": { "title": "以網格、間距與容器建立 CSS 版面" },
+  "/guide/monorepo": { "title": "Monorepo 的 CSS：跨應用程式共用 token" },
+  "/guide/rendering-modes": { "title": "CSS 渲染模式：靜態、預先渲染與執行階段" },
+  "/guide/responsive-design": { "title": "以媒體查詢與容器查詢撰寫響應式 CSS" },
+  "/guide/reusing-styles": { "title": "以 token、元件與 mixin 重用 CSS" },
+  "/guide/route-level-styles": { "title": "路由層級 CSS 與共用設計 token" },
+  "/guide/scanning-and-pruning": { "title": "Class 名稱掃描與缺少的 utility class" },
+  "/guide/syntax-tutorial": { "title": "CSS class 語法教學" },
+  "/guide/theme": { "title": "CSS 主題變數與設計 token" },
+  "/guide/typography": { "title": "CSS 排版：文字樣式與字型 token" },
+  "/reference": { "title": "Class 語法、token 與指令參考文件" },
+  "/reference/direct-values": {
+    "title": "在 CSS class 中直接寫像素與數值",
+    "description": "在 class 中寫入精確的長度或數字，例如用 p(1) 表示 1 個 CSS 像素，或使用 order(2)，並查看哪些屬性會將數字乘以 1px。"
+  },
+  "/reference/directives/definitions": {
+    "title": "@utility、@mixin 與 @apply 指令",
+    "description": "用 @utility 定義隨需產生的 utility class，用 @mixin 與 @apply 重用宣告，並撰寫使用串接層的原生樣式。"
+  },
+  "/reference/directives/imports": {
+    "title": "@import 與 @reference 指令",
+    "description": "用 @import 載入預設集與其他樣式表，或透過 @reference 使用其中的 token 與定義，而不包含它們的 CSS。"
+  },
+  "/reference/directives/pruning": {
+    "title": "以 @prune 與 @preserve 修剪原生 CSS",
+    "description": "用 @prune native 移除樣式表中未使用的原生 class 規則，用 @preserve native 保留它們，並隨需產生關鍵影格。"
+  },
+  "/reference/directives/queries": {
+    "title": "@custom-media 與 @custom-container",
+    "description": "用 @custom-media 與 @custom-container 定義可重用的媒體與容器條件，再用於樣式表與 class 後綴。"
+  },
+  "/reference/directives/scanning": {
+    "title": "@source、@safelist 與 @blocklist 指令",
+    "description": "用 @source 納入或排除原始檔，並用 @safelist 與 @blocklist 加入或移除特定的 class 名稱。"
+  },
+  "/reference/directives/theme": {
+    "title": "定義設計 token 的 @theme 指令",
+    "description": "用 @theme 註冊設計 token，並以 static 與 inline 修飾詞控制保留哪些變數，以及值的代入方式。"
+  },
+  "/reference/grid-tracks": {
+    "title": "CSS 網格的欄、列與跨軌道",
+    "description": "用 grid-cols() 與 grid-rows() 建立等分的欄與列，並用 grid-col-span() 與 grid-row-span() 讓項目跨越多個軌道。"
+  },
+  "/reference/packages": { "title": "npm 套件與匯入路徑" },
+  "/reference/rules/conditions": {
+    "title": "在 class 中使用媒體、容器與 supports 查詢",
+    "description": "為 class 加上媒體、容器與 supports 條件，使用具名條件與巢狀包覆，並了解哪些查詢應寫在 CSS 中。"
+  },
+  "/reference/rules/declarations": {
+    "title": "Class 宣告、值與單位",
+    "description": "Master CSS 接受的 class 形式，以及它如何讀取原生 CSS 值、單位、!important 與固定 utility。"
+  },
+  "/reference/rules/extraction": {
+    "title": "如何從原始碼擷取 class 名稱",
+    "description": "Master CSS 如何在原始檔中找出候選的 class 名稱：靜態擷取、來源邊界、分類，以及共用來源的歸屬。"
+  },
+  "/reference/rules/layers": {
+    "title": "CSS 串接層的順序與重要性",
+    "description": "每條生成規則會進入哪個串接層、原生規則如何保留自己的串接層，以及重要性與規則順序如何決定結果。"
+  },
+  "/reference/rules/modes": {
+    "title": "CSS 變數、token 與色彩模式",
+    "description": "Class 如何查找 token 並傳遞其 CSS 變數，以及 inline 代入、繼承、淺色與深色模式如何改變值。"
+  },
+  "/reference/rules/named-conditions": {
+    "title": "CSS 斷點與容器查詢條件",
+    "description": "所有預設斷點、媒體條件與容器條件，例如 @md 與 @container(--md)，並列出完整的查詢與量測對象。"
+  },
+  "/reference/rules/selectors": {
+    "title": "在 class 名稱中使用 CSS 選擇器與偽類別",
+    "description": "將偽類別、偽元素與關聯元素附加到 class，並了解選擇器清單、字面值編碼與選擇器權重的運作方式。"
+  },
+  "/reference/sr-only": {
+    "title": "供螢幕閱讀器使用的 sr-only class",
+    "description": "用 sr-only class 在視覺上隱藏文字，同時將文字保留在無障礙樹中，例如為只有圖示的連結命名。"
+  },
+  "/reference/tokens/color": {
+    "title": "CSS 色盤與色彩 class",
+    "description": "所有色盤色階、色相別名與預設色彩 token 及其值，以及使用這些色彩的背景、文字與邊框 class。"
+  },
+  "/reference/tokens/color-roles": {
+    "title": "淺色與深色模式的語意色彩角色",
+    "description": "文字、表面與線條的色彩角色，各自具有淺色與深色值，以及使用這些角色的 class。"
+  },
+  "/reference/tokens/container": {
+    "title": "CSS 寬度與最大寬度的容器尺寸",
+    "description": "用於寬度、高度、最小與最大尺寸的預設容器尺寸，並列出每個尺寸的 class、CSS 變數與值。"
+  },
+  "/reference/tokens/families": {
+    "title": "設計 token 家族與 class 前綴",
+    "description": "依 class 前綴查找所有預設 token 家族：它讀取的 token 命名空間，以及它設定的原生 CSS 屬性。"
+  },
+  "/reference/tokens/font": {
+    "title": "CSS 字型家族、大小與字重 class",
+    "description": "預設的字型家族、大小與字重，統一寫成 font-* class，並列出各自的 CSS 變數與值。"
+  },
+  "/reference/tokens/leading": {
+    "title": "CSS 行高尺度（line-height）",
+    "description": "從 leading-xs 到 leading-xl 的預設行高尺度與無單位值，以及繼承的比例如何依各元素的字型大小計算。"
+  },
+  "/reference/tokens/motion": {
+    "title": "CSS 動畫、持續時間與緩動 token",
+    "description": "用於 CSS 動畫與轉場的預設動畫、持續時間與緩動曲線，並列出各自的 class、CSS 變數與值。"
+  },
+  "/reference/tokens/radius": {
+    "title": "CSS 圓角尺度（border-radius）",
+    "description": "從 r-xs 到 r-4xl 的預設圓角尺度與每一級的值，以及用於整個元素或單一角落的 class。"
+  },
+  "/reference/tokens/shadow": {
+    "title": "淺色與深色模式的 CSS 陰影尺度（box-shadow）",
+    "description": "預設的 box-shadow class，提供針對淺色與深色調整的多層浮起陰影，並列出每個值的所有陰影層。"
+  },
+  "/reference/tokens/spacing": {
+    "title": "CSS 間距尺度：padding、margin 與 gap",
+    "description": "padding、margin、gap、inset 與位移 class 共用的間距尺度，並列出每一級的 CSS 變數與 rem 值。"
+  },
+  "/reference/tokens/text": {
+    "title": "CSS 文字樣式：大小、行高與字距",
+    "description": "同時設定字型大小、行高與字距的文字 class，並列出每個預設樣式的三個值。"
+  },
+  "/reference/tokens/tracking": {
+    "title": "CSS 字距尺度（letter-spacing）",
+    "description": "從 tracking-tightest 到 tracking-widest 的預設字距尺度與 em 值，以及繼承的字距如何計算。"
+  },
+  "/reference/tools/cli": { "title": "Master CSS CLI 指令" },
+  "/reference/tools/mcp": {
+    "title": "Master CSS MCP 伺服器的工具",
+    "description": "Master CSS MCP 伺服器的工具與提示、每個工具對檔案的影響，以及如何查找目前的協定契約。"
+  },
+  "/reference/truncation": {
+    "title": "CSS 文字截斷、刪節號與行數限制（line-clamp）",
+    "description": "用 truncate 將文字截斷為一行，或用 clamp-lines() 限制行數，兩者都以刪節號結尾，並了解所需的 CSS 與寬度。"
+  }
+}

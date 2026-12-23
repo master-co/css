@@ -28,3 +28,9 @@ the rendered reading flow before recording source and translation hashes in
 Preparation, builds and audits must never acknowledge new hashes automatically.
 Missing or stale reviews block production builds. Published dates, authors and
 slugs stay with the canonical English metadata; drafts stay private.
+
+`search/<locale>.json` localizes document titles and descriptions for search
+results; `ui/search` is its review record. Write what readers search for in that
+language instead of translating the English title word for word, and keep every
+language to the same pages. After changing an article, run
+`bun run --filter site update:dates` so its date in `page-dates.json` follows.

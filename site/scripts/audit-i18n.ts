@@ -13,6 +13,7 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { auditTranslations, rehashTranslationReviews, type TranslationReviews } from '@master/internal-site/build/localization.ts'
 import translationResources, { missingUIKeys } from '../i18n/resources.ts'
 import { locales } from '../i18n/config.ts'
+import { currentPageDates } from './page-dates.ts'
 
 const reviewsFile = new URL('../i18n/reviews.json', import.meta.url)
 const [command] = process.argv.slice(2)
@@ -30,7 +31,9 @@ if (command === 'rehash') {
     if (keys.length) console.error(`Missing ${locale} interface copy (${keys.length}):\n${keys.map(key => `  ${JSON.stringify(key)}`).join('\n')}`)
   }
   console.log(`Checked ${resources.length} local translation resources; ${diagnostics.length} problems.`)
-  if (diagnostics.length) process.exitCode = 1
+  const { stale } = currentPageDates('')
+  if (stale.length) console.error(`${stale.length} pages changed since their date in page-dates.json; run \`bun run --filter site update:dates\`:\n${stale.map(page => '  ' + page).join('\n')}`)
+  if (diagnostics.length || stale.length) process.exitCode = 1
 } else {
   throw new Error(`Unknown command: ${command}`)
 }

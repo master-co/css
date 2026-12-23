@@ -6,8 +6,10 @@ import { readPublicEnv } from '../utils/public-env.js'
 import { organizationRedirects, legacyDesignAssets } from './organization-redirects'
 import { legacyDocsRedirects } from './legacy-docs-redirects'
 import { finalizeSeo, markdownCanonicalHeaders } from './static-seo'
+import { readPageDates } from './page-dates'
 import { stabilizeIslandIds } from './stable-island-ids'
 import { locales } from '../i18n/config.ts'
+import { searchCopy } from '../i18n/search-copy.ts'
 
 const siteDir = path.resolve(fileURLToPath(import.meta.url), '..', '..')
 const outDir = path.join(siteDir, 'out')
@@ -17,8 +19,9 @@ process.chdir(siteDir)
 
 await writeStableIslandIds()
 const origin = new URL(publicEnv.PUBLIC_URL).origin
-await finalizeSeo(outDir, origin, await listFiles(outDir))
+// Structured data names the finished social images, so they are generated first.
 await generateStaticSocialImages({ siteDir, outDir, origin: publicEnv.PUBLIC_URL, logo: new URL('../public/images/css-logotype@light.png', import.meta.url), locales })
+await finalizeSeo(outDir, origin, await listFiles(outDir), { version: publicEnv.PUBLIC_VERSION, dates: readPageDates(), copy: searchCopy })
 await writeHeaders()
 await writeRedirects()
 await validateHydrationManifestReferences()

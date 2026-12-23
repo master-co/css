@@ -27,6 +27,7 @@ const notFoundRoute = new RegExp(`^/(?:(?:${localeSegment})/)?404$`)
 const localePrefix = new RegExp(`^/(?:${localeSegment})(?=/|$)`)
 const documents = new Map()
 const indexable = new Map()
+const modified = new Map()
 const redirectText = readFileSync(path.join(out, '_redirects'), 'utf8')
 const redirects = redirectText.split('\n').filter(line => line && !line.startsWith('#')).map(line => line.trim().split(/\s+/))
 const redirectFor = target => {
@@ -100,15 +101,16 @@ for (const [file, { nodes, ids, metadata, title, structuredData }] of documents)
   const alternateLinks = metadata.filter(node => node.rel === 'alternate' && node.hreflang)
   const describedBy = metadata.filter(node => node.tag === 'link' && node.rel === 'describedby')
   const markdown = metadata.filter(node => node.rel === 'alternate' && node.type === 'text/markdown')
-  const breadcrumb = structuredData.map(data => JSON.parse(data)).filter(data => data['@type'] === 'BreadcrumbList')
-  const noindex = metadata.some(node => node.name === 'robots' && /\bnoindex\b/i.test(node.content))
+  const robots = metadata.filter(node => node.name === 'robots')
+  const noindex = robots.some(node => /\bnoindex\b/i.test(node.content))
   if (notFoundRoute.test(route) || route.startsWith('/examples/')) {
     assert.ok(noindex, '404 and embedded examples stay out of search indexes')
     assert.equal(canonical.length, 0, 'noindex pages omit the canonical URL')
     assert.equal(alternateLinks.length, 0, 'noindex pages omit hreflang')
-    assert.equal(describedBy.length + markdown.length + breadcrumb.length, 0, 'noindex pages omit discovery links and breadcrumbs')
+    assert.equal(describedBy.length + markdown.length + structuredData.length, 0, 'noindex pages omit discovery links and structured data')
   } else {
     assert.ok(!noindex, 'public pages are indexable')
+    assert.ok(robots.length <= 1, 'at most one robots tag')
     assert.equal(canonical.length, 1, 'one canonical URL')
     assert.equal(canonical[0].href, new URL(route, origin).href, 'canonical matches the build origin and route')
     indexable.set(canonical[0].href, alternateLinks.map(({ hreflang, href }) => [hreflang, href]))
@@ -119,20 +121,6 @@ for (const [file, { nodes, ids, metadata, title, structuredData }] of documents)
     const hasMarkdown = /^\/(?:guide|reference)(?:\/|$)|^\/benchmarks$/.test(identity)
     assert.deepEqual(describedBy.map(link => link.href), [origin + prefix + '/llms.txt'], 'local LLM index')
     assert.deepEqual(markdown.map(link => link.href), hasMarkdown ? [origin + route + '.md'] : [], 'matching Markdown alternate')
-    const nested = /^\/(guide|reference)\//.test(identity)
-    assert.equal(breadcrumb.length, nested ? 1 : 0, 'one breadcrumb trail on nested documents')
-    if (nested) {
-      const parts = identity.slice(1).split('/')
-      const ancestors = [prefix || '/', ...parts.map((_, i) => prefix + '/' + parts.slice(0, i + 1).join('/'))]
-        .filter(route => documents.get(findFile(route))?.metadata.some(tag => tag.rel === 'canonical'))
-      const items = breadcrumb[0].itemListElement
-      assert.deepEqual(items.map(item => item.item), ancestors.map(route => origin + route), 'published localized breadcrumb trail')
-      for (const [index, item] of items.entries()) {
-        assert.equal(item.position, index + 1)
-        assert.equal(item['@type'], 'ListItem')
-        assert.ok(item.name?.trim(), 'localized breadcrumb name')
-      }
-    }
     const meta = key => {
       const tags = metadata.filter(node => node.name === key || node.property === key)
       assert.equal(tags.length, 1, `one ${key} tag`)
@@ -148,10 +136,34 @@ for (const [file, { nodes, ids, metadata, title, structuredData }] of documents)
       assert.match(image.pathname, /\.(?:png|jpe?g|webp)$/i, `${key} uses a supported static image`)
       assert.ok(findFile(image.pathname), `${key} image exists in the build`)
     }
+    assert.equal(structuredData.length, 1, 'one structured data block')
+    const graph = JSON.parse(structuredData[0])['@graph']
+    const typed = type => graph.filter(node => node['@type'] === type)
+    const pageNode = graph.find(node => node.url === canonical[0].href && node['@id'] === canonical[0].href + '#page')
+    assert.equal(pageNode?.['@type'], identity === '/' ? 'WebPage' : /^\/(?:guide|reference)$/.test(identity) ? 'CollectionPage' : 'TechArticle', 'structured data describes this page')
+    assert.ok((pageNode.headline ?? pageNode.name)?.trim(), 'structured data names the page')
+    assert.equal(pageNode.description, meta('description'), 'structured data and the page agree on the description')
+    if (pageNode.dateModified) assert.match(pageNode.dateModified, /^\d{4}-\d{2}-\d{2}$/, 'modification date')
+    modified.set(canonical[0].href, pageNode.dateModified)
+    const segments = identity.split('/').filter(Boolean)
+    const ancestors = [prefix || '/', ...segments.map((_, i) => prefix + '/' + segments.slice(0, i + 1).join('/'))]
+      .filter(route => documents.get(findFile(route))?.metadata.some(tag => tag.rel === 'canonical'))
+    const breadcrumb = typed('BreadcrumbList')
+    assert.equal(breadcrumb.length, ancestors.length > 1 ? 1 : 0, 'one breadcrumb trail below the homepage')
+    if (breadcrumb.length) {
+      const items = breadcrumb[0].itemListElement
+      assert.deepEqual(items.map(item => item.item), ancestors.map(route => origin + route), 'published localized breadcrumb trail')
+      for (const [index, item] of items.entries()) {
+        assert.equal(item.position, index + 1)
+        assert.equal(item['@type'], 'ListItem')
+        assert.ok(item.name?.trim(), 'localized breadcrumb name')
+      }
+    }
+    // Search engines read a site name from the WebSite of the domain root only.
+    assert.equal(typed('WebSite').length, route === '/' ? 1 : 0, 'only the domain root declares the site')
     if (route === '/') {
-      const website = structuredData.map(data => JSON.parse(data)).find(data => data['@type'] === 'WebSite')
-      assert.equal(website?.name, 'Master CSS', 'homepage declares the site name')
-      assert.equal(website.url, canonical[0].href, 'WebSite URL matches the homepage canonical URL')
+      assert.equal(typed('WebSite')[0].name, 'Master CSS', 'homepage declares the site name')
+      assert.equal(typed('WebSite')[0].url, canonical[0].href, 'WebSite URL matches the homepage canonical URL')
     }
   }
   for (const node of nodes) for (const value of [node.href, node.src]) {
@@ -182,11 +194,13 @@ await check('sitemap and portable origins', () => {
   const sitemap = readFileSync(path.join(out, 'sitemap.xml'), 'utf8')
   const robots = readFileSync(path.join(out, 'robots.txt'), 'utf8')
   assert.ok(robots.split(/\r?\n/).includes(`Sitemap: ${origin}/sitemap.xml`), 'robots.txt advertises the build sitemap')
+  assert.doesNotMatch(robots, /^Disallow:[ \t]*\S/m, 'robots.txt lets every crawler read the site')
   const locations = []
   for (const [, entry] of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
     const location = entry.match(/<loc>([^<]+)<\/loc>/)?.[1]
     assert.ok(location && indexable.has(location), `sitemap URL is indexable: ${location}`)
     locations.push(location)
+    assert.equal(entry.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1], modified.get(location), `sitemap and page agree on the modification date of ${location}`)
     const htmlAlternates = indexable.get(location)
     const xmlAlternates = [...entry.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\/>/g)].map(match => match.slice(1))
     assert.deepEqual(xmlAlternates.sort(), htmlAlternates.sort(), `sitemap and HTML agree on hreflang for ${location}`)

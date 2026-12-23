@@ -1,0 +1,145 @@
+{
+  "/benchmarks": { "title": "CSS framework benchmarks: Master CSS and Tailwind CSS" },
+  "/guide/ai-coding": { "title": "AI coding with Master CSS: MCP server and agent skill" },
+  "/guide/authoring-packages": { "title": "Publishing a shared CSS package" },
+  "/guide/cascade-layers": { "title": "CSS cascade layers and overriding with utilities" },
+  "/guide/code-linting": { "title": "CSS class linting with ESLint" },
+  "/guide/colors": { "title": "CSS color roles, palettes and dark mode" },
+  "/guide/compatibility": { "title": "CSS browser compatibility and fallbacks" },
+  "/guide/global-styles": { "title": "Global CSS: app entry and shared styles" },
+  "/guide/introduction": { "title": "What is Master CSS? An introduction to the CSS framework" },
+  "/guide/language-service": { "title": "VS Code extension and language service for Master CSS" },
+  "/guide/layout-system": { "title": "CSS layout with grids, spacing and containers" },
+  "/guide/monorepo": { "title": "CSS in a monorepo: sharing tokens across apps" },
+  "/guide/rendering-modes": { "title": "Static, prerendered and runtime CSS rendering" },
+  "/guide/responsive-design": { "title": "Responsive CSS with media and container queries" },
+  "/guide/reusing-styles": { "title": "Reusing CSS with tokens, components and mixins" },
+  "/guide/route-level-styles": { "title": "Route-level CSS and shared design tokens" },
+  "/guide/scanning-and-pruning": { "title": "Class scanning and missing utility classes" },
+  "/guide/syntax-tutorial": { "title": "CSS class syntax tutorial" },
+  "/guide/theme": { "title": "CSS theme variables and design tokens" },
+  "/guide/typography": { "title": "CSS typography: text styles and font tokens" },
+  "/reference": { "title": "Class syntax, token and directive reference" },
+  "/reference/direct-values": {
+    "title": "Direct pixel and number values in CSS classes",
+    "description": "Write an exact length or number in a class, such as p(1) for one CSS pixel or order(2), and see which properties multiply the number by 1px."
+  },
+  "/reference/directives/definitions": {
+    "title": "@utility, @mixin and @apply directives",
+    "description": "Define on-demand utility classes with @utility, reuse declarations with @mixin and @apply, and write layered native styles."
+  },
+  "/reference/directives/imports": {
+    "title": "@import and @reference directives",
+    "description": "Load the preset and other stylesheets with @import, or use their tokens and definitions without their CSS through @reference."
+  },
+  "/reference/directives/pruning": {
+    "title": "Native CSS pruning with @prune and @preserve",
+    "description": "Remove unused native class rules from a stylesheet with @prune native, keep them with @preserve native, and emit keyframes on demand."
+  },
+  "/reference/directives/queries": {
+    "title": "@custom-media and @custom-container",
+    "description": "Define reusable media and container conditions with @custom-media and @custom-container, then use them in stylesheets and class suffixes."
+  },
+  "/reference/directives/scanning": {
+    "title": "@source, @safelist and @blocklist directives",
+    "description": "Include or exclude source files with @source, and add or remove specific class names with @safelist and @blocklist."
+  },
+  "/reference/directives/theme": {
+    "title": "@theme directive for design tokens",
+    "description": "Register design tokens with @theme, and use its static and inline modifiers to control which variables are kept and how values are substituted."
+  },
+  "/reference/grid-tracks": {
+    "title": "CSS grid columns, rows and spans",
+    "description": "Create equal grid columns and rows with grid-cols() and grid-rows(), and span items with grid-col-span() and grid-row-span()."
+  },
+  "/reference/packages": { "title": "npm packages and import paths" },
+  "/reference/rules/conditions": {
+    "title": "Media, container and supports queries in classes",
+    "description": "Add media, container and supports conditions to a class, use named conditions and nested wrappers, and see which queries belong in CSS."
+  },
+  "/reference/rules/declarations": {
+    "title": "Class declarations, values and units",
+    "description": "The class forms Master CSS accepts, and how it reads native CSS values, units, !important and fixed utilities."
+  },
+  "/reference/rules/extraction": {
+    "title": "How class names are extracted from source",
+    "description": "How Master CSS finds candidate class names in source files: static extraction, source boundaries, classification and shared source ownership."
+  },
+  "/reference/rules/layers": {
+    "title": "Cascade layer order and importance",
+    "description": "The cascade layer each generated rule enters, how native rules keep their own, and how importance and rule order decide the result."
+  },
+  "/reference/rules/modes": {
+    "title": "CSS variables, tokens and color modes",
+    "description": "How a class looks up a token and delivers its CSS variable, and how inline substitution, inheritance and light or dark modes change the value."
+  },
+  "/reference/rules/named-conditions": {
+    "title": "CSS breakpoints and container query conditions",
+    "description": "Every preset breakpoint, media condition and container condition, such as @md and @container(--md), with its full query and what it measures."
+  },
+  "/reference/rules/selectors": {
+    "title": "CSS selectors and pseudo-classes in class names",
+    "description": "Attach pseudo-classes, pseudo-elements and related elements to a class, and see how selector lists, literal encoding and specificity work."
+  },
+  "/reference/sr-only": {
+    "title": "sr-only class for screen reader text",
+    "description": "Hide text visually and keep it in the accessibility tree with the sr-only class, for example to name an icon-only link."
+  },
+  "/reference/tokens/color": {
+    "title": "CSS color palette and color classes",
+    "description": "Every color palette step, hue alias and preset color token with its value, and the background, text and border classes that use it."
+  },
+  "/reference/tokens/color-roles": {
+    "title": "Semantic color roles for light and dark mode",
+    "description": "Text, surface and line color roles, each with one value for light and one for dark, and the classes that use them."
+  },
+  "/reference/tokens/container": {
+    "title": "CSS width and max-width container sizes",
+    "description": "Preset container sizes for width, height, minimum and maximum sizes, with the class, CSS variable and value of each."
+  },
+  "/reference/tokens/families": {
+    "title": "Design token families and class prefixes",
+    "description": "Look up every preset token family by class prefix: the token namespace it reads and the native CSS properties it sets."
+  },
+  "/reference/tokens/font": {
+    "title": "CSS font family, size and weight classes",
+    "description": "Preset font families, sizes and weights, all written as font-* classes, with the CSS variable and value of each."
+  },
+  "/reference/tokens/leading": {
+    "title": "CSS line-height scale (leading)",
+    "description": "The preset line-height scale, from leading-xs to leading-xl, with unitless values, and how an inherited ratio follows each font size."
+  },
+  "/reference/tokens/motion": {
+    "title": "CSS animation, duration and easing tokens",
+    "description": "Preset animations, durations and easing curves for CSS animations and transitions, with the class, CSS variable and value of each."
+  },
+  "/reference/tokens/radius": {
+    "title": "CSS border-radius scale",
+    "description": "The preset border-radius scale, from r-xs to r-4xl, with the value of each step and the classes that round a whole element or one corner."
+  },
+  "/reference/tokens/shadow": {
+    "title": "CSS box-shadow scale for light and dark",
+    "description": "Preset box-shadow classes with layered elevation shadows tuned for light and dark, and every shadow layer in each value."
+  },
+  "/reference/tokens/spacing": {
+    "title": "CSS spacing scale for padding, margin and gap",
+    "description": "One spacing scale for padding, margin, gap, inset and offset classes, with the CSS variable and rem value of every step."
+  },
+  "/reference/tokens/text": {
+    "title": "CSS text styles: size, line height, letter spacing",
+    "description": "Text classes that set font size, line height and letter spacing together, with the three values of each preset."
+  },
+  "/reference/tokens/tracking": {
+    "title": "CSS letter-spacing scale (tracking)",
+    "description": "The preset letter-spacing scale, from tracking-tightest to tracking-widest, with em values, and how inherited letter spacing is computed."
+  },
+  "/reference/tools/cli": { "title": "Master CSS CLI commands" },
+  "/reference/tools/mcp": {
+    "title": "Master CSS MCP server tools",
+    "description": "The tools and prompts of the Master CSS MCP server, how each one affects your files, and where to find the current protocol contract."
+  },
+  "/reference/truncation": {
+    "title": "CSS text truncation, ellipsis and line clamp",
+    "description": "Cut text to one line with truncate or to a number of lines with clamp-lines(), both ending in an ellipsis, and see the CSS and width they need."
+  }
+}

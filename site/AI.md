@@ -51,7 +51,7 @@ The site is an Astro static build (`astro.config.ts`, output `site/out`). Astro 
 - Missing or stale translations must fail production. Development may omit incomplete routes, but must not publish English body fallback under a translated URL. Keep drafts outside public output and preserve stable source anchors.
 - Short interface and homepage copy uses local dictionaries through `t()`. Shared shell copy stays in the Master repository. Remove obsolete article prose keys only after their consumers have moved to local MDX.
 - Code, comments and sample UI remain English. English diagram and social artwork stays shared; localize its surrounding text, alt text, captions and social metadata. `figureCopy()` and `demoCopy()` make HTML/search/Markdown consume the same article-owned prose without duplicating executable data.
-- Search, per-page Markdown, per-locale llms, SEO and sitemaps must use the same edition. See `i18n/README.md` for review policy and Taiwan terminology. Do not restore external Batch translation scripts or generated translation exchange files.
+- Search, per-page Markdown, per-locale llms, SEO and sitemaps must use the same edition. See `SEO.md` and `i18n/README.md`. Do not restore external Batch translation scripts or generated translation exchange files.
 
 ## Key Files And Patterns
 

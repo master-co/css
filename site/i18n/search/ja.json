@@ -1,0 +1,145 @@
+{
+  "/benchmarks": { "title": "CSS フレームワークのベンチマーク：Master CSS と Tailwind CSS" },
+  "/guide/ai-coding": { "title": "Master CSS による AI コーディング：MCP サーバーとスキル" },
+  "/guide/authoring-packages": { "title": "共通 CSS パッケージの公開" },
+  "/guide/cascade-layers": { "title": "CSS カスケードレイヤーとユーティリティによる上書き" },
+  "/guide/code-linting": { "title": "ESLint による CSS クラスの lint" },
+  "/guide/colors": { "title": "CSS のカラーロール、パレット、ダークモード" },
+  "/guide/compatibility": { "title": "CSS のブラウザー互換性とフォールバック" },
+  "/guide/global-styles": { "title": "グローバル CSS：アプリのエントリーと共通スタイル" },
+  "/guide/introduction": { "title": "Master CSS とは？CSS フレームワーク入門" },
+  "/guide/language-service": { "title": "Master CSS の VS Code 拡張機能と言語サービス" },
+  "/guide/layout-system": { "title": "グリッド、間隔、コンテナーで作る CSS レイアウト" },
+  "/guide/monorepo": { "title": "モノレポの CSS：アプリ間のトークン共有" },
+  "/guide/rendering-modes": { "title": "CSS の静的生成、事前レンダリング、ランタイム生成" },
+  "/guide/responsive-design": { "title": "レスポンシブ CSS：メディアクエリーとコンテナークエリー" },
+  "/guide/reusing-styles": { "title": "CSS の再利用：トークン、コンポーネント、ミックスイン" },
+  "/guide/route-level-styles": { "title": "ルート単位の CSS と共通デザイントークン" },
+  "/guide/scanning-and-pruning": { "title": "クラスのスキャンと生成されないユーティリティ" },
+  "/guide/syntax-tutorial": { "title": "CSS クラスの構文チュートリアル" },
+  "/guide/theme": { "title": "CSS のテーマ変数とデザイントークン" },
+  "/guide/typography": { "title": "CSS タイポグラフィ：テキストスタイルとフォントトークン" },
+  "/reference": { "title": "クラス構文、トークン、ディレクティブのリファレンス" },
+  "/reference/direct-values": {
+    "title": "CSS クラスにピクセル値と数値を直接書く",
+    "description": "正確な長さや数値をクラスに書きます。p(1) は 1 CSS ピクセルを表し、order(2) は数値をそのまま渡します。数値に 1px を掛けるプロパティも確認できます。"
+  },
+  "/reference/directives/definitions": {
+    "title": "@utility、@mixin、@apply ディレクティブ",
+    "description": "@utility で必要に応じて生成するユーティリティクラスを定義し、@mixin と @apply で宣言を再利用し、レイヤーに属するネイティブスタイルを書きます。"
+  },
+  "/reference/directives/imports": {
+    "title": "@import と @reference ディレクティブ",
+    "description": "@import でプリセットやほかのスタイルシートを読み込みます。@reference を使うと、CSS を含めずにトークンと定義だけを利用できます。"
+  },
+  "/reference/directives/pruning": {
+    "title": "@prune と @preserve によるネイティブ CSS のプルーニング",
+    "description": "@prune native で使われていないネイティブクラスのルールをスタイルシートから除き、@preserve native で残します。キーフレームは必要に応じて出力します。"
+  },
+  "/reference/directives/queries": {
+    "title": "@custom-media と @custom-container",
+    "description": "@custom-media と @custom-container で再利用できるメディア条件とコンテナー条件を定義し、スタイルシートとクラスの接尾辞で使います。"
+  },
+  "/reference/directives/scanning": {
+    "title": "@source、@safelist、@blocklist ディレクティブ",
+    "description": "@source でソースファイルを対象に含めたり除外したりし、@safelist と @blocklist で特定のクラス名を追加または除外します。"
+  },
+  "/reference/directives/theme": {
+    "title": "デザイントークンを定義する @theme ディレクティブ",
+    "description": "@theme でデザイントークンを登録し、static と inline の修飾子で、残す変数と値の置換方法を制御します。"
+  },
+  "/reference/grid-tracks": {
+    "title": "CSS グリッドの列、行、スパン",
+    "description": "grid-cols() と grid-rows() で等分の列と行を作り、grid-col-span() と grid-row-span() でアイテムを複数のトラックにまたがらせます。"
+  },
+  "/reference/packages": { "title": "npm パッケージとインポートパス" },
+  "/reference/rules/conditions": {
+    "title": "クラスで使うメディア、コンテナー、supports クエリー",
+    "description": "クラスにメディア、コンテナー、supports の条件を付け、名前付き条件と入れ子のラッパーを使います。CSS に記述すべきクエリーも確認できます。"
+  },
+  "/reference/rules/declarations": {
+    "title": "クラスの宣言、値、単位",
+    "description": "Master CSS で使えるクラスの形式と、ネイティブの CSS 値、単位、!important、固定ユーティリティの読み取り方。"
+  },
+  "/reference/rules/extraction": {
+    "title": "ソースからクラス名を抽出する仕組み",
+    "description": "Master CSS がソースファイルからクラス名の候補を見つける仕組み。静的な抽出、ソースの境界、分類、共有ソースの所属を扱います。"
+  },
+  "/reference/rules/layers": {
+    "title": "CSS カスケードレイヤーの順序と重要度",
+    "description": "生成ルールが入るカスケードレイヤー、ネイティブルールが自身のレイヤーを保つ仕組み、重要度とルールの順序による結果の決まり方。"
+  },
+  "/reference/rules/modes": {
+    "title": "CSS 変数、トークン、カラーモード",
+    "description": "クラスがトークンを検索して CSS 変数を配信する仕組みと、inline による置換、継承、ライトとダークのモードで値が変わる仕組み。"
+  },
+  "/reference/rules/named-conditions": {
+    "title": "CSS ブレークポイントとコンテナークエリーの条件",
+    "description": "@md や @container(--md) など、プリセットのすべてのブレークポイント、メディア条件、コンテナー条件と、その完全なクエリーおよび測定対象。"
+  },
+  "/reference/rules/selectors": {
+    "title": "クラス名で使う CSS セレクターと疑似クラス",
+    "description": "疑似クラス、疑似要素、関連要素をクラスに付け、セレクターのリスト、リテラルのエンコード、詳細度の扱いを確認します。"
+  },
+  "/reference/sr-only": {
+    "title": "スクリーンリーダー用の sr-only クラス",
+    "description": "sr-only クラスでテキストを視覚的に隠しつつ、アクセシビリティツリーに残します。アイコンだけのリンクに名前を付ける場合などに使います。"
+  },
+  "/reference/tokens/color": {
+    "title": "CSS カラーパレットと色のクラス",
+    "description": "パレットの全カラーステップ、色相エイリアス、プリセットカラートークンとその値、それを使う背景、テキスト、境界線のクラス。"
+  },
+  "/reference/tokens/color-roles": {
+    "title": "ライトモードとダークモードのセマンティックカラーロール",
+    "description": "テキスト、サーフェス、線のカラーロール。それぞれがライト用とダーク用の値を持ちます。ロールを使うクラスも確認できます。"
+  },
+  "/reference/tokens/container": {
+    "title": "CSS の幅と最大幅に使うコンテナーサイズ",
+    "description": "幅、高さ、最小サイズ、最大サイズに使うプリセットのコンテナーサイズ。それぞれのクラス、CSS 変数、値を一覧できます。"
+  },
+  "/reference/tokens/families": {
+    "title": "デザイントークンファミリーとクラスの接頭辞",
+    "description": "プリセットの全トークンファミリーをクラスの接頭辞から調べ、参照するトークンの名前空間と、設定するネイティブの CSS プロパティを確認できます。"
+  },
+  "/reference/tokens/font": {
+    "title": "CSS のフォントファミリー、サイズ、ウェイトのクラス",
+    "description": "font-* クラスで指定するプリセットのフォントファミリー、サイズ、ウェイト。それぞれの CSS 変数と値を一覧できます。"
+  },
+  "/reference/tokens/leading": {
+    "title": "CSS の行の高さスケール（line-height）",
+    "description": "leading-xs から leading-xl までのプリセットの行の高さ（単位なしの値）と、継承した比率が各要素のフォントサイズに従う仕組み。"
+  },
+  "/reference/tokens/motion": {
+    "title": "CSS アニメーション、継続時間、イージングのトークン",
+    "description": "CSS アニメーションとトランジションに使うプリセットのアニメーション、継続時間、イージング曲線。それぞれのクラス、CSS 変数、値を一覧できます。"
+  },
+  "/reference/tokens/radius": {
+    "title": "CSS の角丸スケール（border-radius）",
+    "description": "r-xs から r-4xl までのプリセットの角丸スケールと各段階の値、要素全体または個別の角に使うクラス。"
+  },
+  "/reference/tokens/shadow": {
+    "title": "ライトとダークの CSS シャドウスケール（box-shadow）",
+    "description": "ライトとダークに合わせて調整した、重なりのあるエレベーションシャドウを持つプリセットの box-shadow クラス。各値に含まれるすべての影を確認できます。"
+  },
+  "/reference/tokens/spacing": {
+    "title": "CSS の間隔スケール：padding、margin、gap",
+    "description": "padding、margin、gap、inset、オフセットのクラスに共通する間隔のスケール。各段階の CSS 変数と rem 値を一覧できます。"
+  },
+  "/reference/tokens/text": {
+    "title": "CSS テキストスタイル：サイズ、行の高さ、文字間隔",
+    "description": "フォントサイズ、行の高さ、文字間隔をまとめて設定するテキストのクラス。各プリセットの 3 つの値を一覧できます。"
+  },
+  "/reference/tokens/tracking": {
+    "title": "CSS の文字間隔スケール（letter-spacing）",
+    "description": "tracking-tightest から tracking-widest までのプリセットの文字間隔（em 値）と、継承した文字間隔の計算方法。"
+  },
+  "/reference/tools/cli": { "title": "Master CSS の CLI コマンド" },
+  "/reference/tools/mcp": {
+    "title": "Master CSS MCP サーバーのツール",
+    "description": "Master CSS MCP サーバーのツールとプロンプト、それぞれのファイルへの作用、現在のプロトコル契約の調べ方。"
+  },
+  "/reference/truncation": {
+    "title": "CSS のテキスト省略と行数制限（line-clamp）",
+    "description": "truncate はテキストを 1 行に、clamp-lines() は指定の行数に制限し、どちらも末尾に省略記号を付けます。必要な CSS と幅も確認できます。"
+  }
+}

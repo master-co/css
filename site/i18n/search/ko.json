@@ -1,0 +1,145 @@
+{
+  "/benchmarks": { "title": "CSS 프레임워크 벤치마크: Master CSS와 Tailwind CSS" },
+  "/guide/ai-coding": { "title": "Master CSS로 AI 코딩: MCP 서버와 에이전트 스킬" },
+  "/guide/authoring-packages": { "title": "공유 CSS 패키지 게시" },
+  "/guide/cascade-layers": { "title": "CSS 캐스케이드 레이어: 유틸리티로 컴포넌트 재정의" },
+  "/guide/code-linting": { "title": "ESLint로 CSS 클래스 린팅" },
+  "/guide/colors": { "title": "CSS 색상 역할, 팔레트, 다크 모드" },
+  "/guide/compatibility": { "title": "CSS 브라우저 호환성과 폴백" },
+  "/guide/global-styles": { "title": "전역 CSS: 앱 진입점과 공유 스타일" },
+  "/guide/introduction": { "title": "Master CSS란? CSS 프레임워크 입문" },
+  "/guide/language-service": { "title": "Master CSS의 VS Code 확장과 언어 서비스" },
+  "/guide/layout-system": { "title": "그리드, 간격, 컨테이너로 만드는 CSS 레이아웃" },
+  "/guide/monorepo": { "title": "모노레포의 CSS: 앱 간 토큰 공유" },
+  "/guide/rendering-modes": { "title": "CSS 정적 렌더링, 사전 렌더링, 런타임 렌더링" },
+  "/guide/responsive-design": { "title": "미디어 쿼리와 컨테이너 쿼리로 만드는 반응형 CSS" },
+  "/guide/reusing-styles": { "title": "토큰, 컴포넌트, 믹스인으로 CSS 재사용" },
+  "/guide/route-level-styles": { "title": "라우트 단위 CSS와 공유 디자인 토큰" },
+  "/guide/scanning-and-pruning": { "title": "클래스 스캔과 누락된 유틸리티 클래스" },
+  "/guide/syntax-tutorial": { "title": "CSS 클래스 구문 튜토리얼" },
+  "/guide/theme": { "title": "CSS 테마 변수와 디자인 토큰" },
+  "/guide/typography": { "title": "CSS 타이포그래피: 텍스트 스타일과 글꼴 토큰" },
+  "/reference": { "title": "클래스 구문, 토큰, 지시문 참조 문서" },
+  "/reference/direct-values": {
+    "title": "CSS 클래스에 픽셀과 숫자 값 직접 쓰기",
+    "description": "order(2)나 CSS 픽셀 1개를 뜻하는 p(1)처럼 정확한 길이 또는 숫자를 클래스에 쓰고, 어떤 속성이 숫자에 1px을 곱하는지 확인합니다."
+  },
+  "/reference/directives/definitions": {
+    "title": "@utility, @mixin, @apply 지시문",
+    "description": "@utility로 필요할 때 생성하는 유틸리티 클래스를 정의하고, @mixin과 @apply로 선언을 재사용하며, 레이어에 속하는 네이티브 스타일을 작성합니다."
+  },
+  "/reference/directives/imports": {
+    "title": "@import와 @reference 지시문",
+    "description": "@import로 프리셋과 다른 스타일시트를 불러오거나, @reference로 CSS는 포함하지 않고 토큰과 정의만 사용합니다."
+  },
+  "/reference/directives/pruning": {
+    "title": "@prune과 @preserve로 네이티브 CSS 가지치기",
+    "description": "@prune native로 사용하지 않는 네이티브 클래스 규칙을 스타일시트에서 제거하고, @preserve native로 유지하며, 키프레임은 필요할 때 출력합니다."
+  },
+  "/reference/directives/queries": {
+    "title": "@custom-media와 @custom-container",
+    "description": "@custom-media와 @custom-container로 재사용 가능한 미디어 조건과 컨테이너 조건을 정의하고 스타일시트와 클래스 접미사에서 사용합니다."
+  },
+  "/reference/directives/scanning": {
+    "title": "@source, @safelist, @blocklist 지시문",
+    "description": "@source로 소스 파일을 포함하거나 제외하고, @safelist와 @blocklist로 특정 클래스 이름을 추가하거나 제거합니다."
+  },
+  "/reference/directives/theme": {
+    "title": "디자인 토큰을 정의하는 @theme 지시문",
+    "description": "@theme으로 디자인 토큰을 등록하고, static과 inline 수정자로 유지할 변수와 값의 치환 방식을 제어합니다."
+  },
+  "/reference/grid-tracks": {
+    "title": "CSS 그리드 열, 행, 스팬",
+    "description": "grid-cols()와 grid-rows()로 크기가 같은 열과 행을 만들고, grid-col-span()과 grid-row-span()으로 항목이 여러 트랙에 걸치게 합니다."
+  },
+  "/reference/packages": { "title": "npm 패키지와 가져오기 경로" },
+  "/reference/rules/conditions": {
+    "title": "클래스에서 쓰는 미디어, 컨테이너, supports 쿼리",
+    "description": "클래스에 미디어, 컨테이너, supports 조건을 추가하고 이름이 있는 조건과 중첩 래퍼를 사용하며, CSS에 작성해야 하는 쿼리를 확인합니다."
+  },
+  "/reference/rules/declarations": {
+    "title": "클래스 선언, 값, 단위",
+    "description": "Master CSS가 허용하는 클래스 형식과 네이티브 CSS 값, 단위, !important, 고정 유틸리티를 읽는 방식입니다."
+  },
+  "/reference/rules/extraction": {
+    "title": "소스에서 클래스 이름을 추출하는 방식",
+    "description": "Master CSS가 소스 파일에서 후보 클래스 이름을 찾는 방식입니다. 정적 추출, 소스 경계, 분류, 공유 소스의 소유 범위를 다룹니다."
+  },
+  "/reference/rules/layers": {
+    "title": "CSS 캐스케이드 레이어 순서와 중요도",
+    "description": "생성 규칙이 들어가는 캐스케이드 레이어, 네이티브 규칙이 자신의 레이어를 유지하는 방식, 중요도와 규칙 순서가 결과를 정하는 방식입니다."
+  },
+  "/reference/rules/modes": {
+    "title": "CSS 변수, 토큰, 색상 모드",
+    "description": "클래스가 토큰을 조회해 CSS 변수를 전달하는 방식과 inline 치환, 상속, 라이트 및 다크 모드에 따라 값이 달라지는 방식입니다."
+  },
+  "/reference/rules/named-conditions": {
+    "title": "CSS 중단점과 컨테이너 쿼리 조건",
+    "description": "@md, @container(--md)를 비롯한 모든 프리셋 중단점, 미디어 조건, 컨테이너 조건과 전체 쿼리 및 측정 대상입니다."
+  },
+  "/reference/rules/selectors": {
+    "title": "클래스 이름에서 쓰는 CSS 선택자와 의사 클래스",
+    "description": "의사 클래스, 의사 요소, 관련 요소를 클래스에 연결하고 선택자 목록, 리터럴 인코딩, 명시도가 작동하는 방식을 확인합니다."
+  },
+  "/reference/sr-only": {
+    "title": "스크린 리더용 sr-only 클래스",
+    "description": "sr-only 클래스로 텍스트를 시각적으로 숨기되 접근성 트리에는 유지합니다. 아이콘만 있는 링크에 이름을 붙일 때 사용할 수 있습니다."
+  },
+  "/reference/tokens/color": {
+    "title": "CSS 색상 팔레트와 색상 클래스",
+    "description": "모든 팔레트 색상 단계, 색조 별칭, 프리셋 색상 토큰과 그 값, 이를 사용하는 배경, 텍스트, 테두리 클래스입니다."
+  },
+  "/reference/tokens/color-roles": {
+    "title": "라이트와 다크 모드를 위한 시맨틱 색상 역할",
+    "description": "각각 라이트와 다크 값을 갖는 텍스트, 표면, 선의 색상 역할과 이를 사용하는 클래스입니다."
+  },
+  "/reference/tokens/container": {
+    "title": "CSS 컨테이너 크기: width와 max-width",
+    "description": "너비, 높이, 최소 크기, 최대 크기에 사용하는 프리셋 컨테이너 크기와 각각의 클래스, CSS 변수, 값입니다."
+  },
+  "/reference/tokens/families": {
+    "title": "디자인 토큰 계열과 클래스 접두사",
+    "description": "모든 프리셋 토큰 계열을 클래스 접두사로 찾고, 각 계열이 읽는 토큰 네임스페이스와 설정하는 네이티브 CSS 속성을 확인합니다."
+  },
+  "/reference/tokens/font": {
+    "title": "CSS 글꼴 계열, 크기, 굵기 클래스",
+    "description": "모두 font-* 클래스로 쓰는 프리셋 글꼴 계열, 크기, 굵기와 각각의 CSS 변수 및 값입니다."
+  },
+  "/reference/tokens/leading": {
+    "title": "CSS 줄 높이 척도(line-height)",
+    "description": "leading-xs부터 leading-xl까지의 프리셋 줄 높이 척도와 단위 없는 값, 상속된 비율이 각 글꼴 크기를 따르는 방식입니다."
+  },
+  "/reference/tokens/motion": {
+    "title": "CSS 애니메이션, 지속 시간, 이징 토큰",
+    "description": "CSS 애니메이션과 전환에 사용하는 프리셋 애니메이션, 지속 시간, 이징 곡선과 각각의 클래스, CSS 변수, 값입니다."
+  },
+  "/reference/tokens/radius": {
+    "title": "CSS 모서리 반경 척도(border-radius)",
+    "description": "r-xs부터 r-4xl까지의 프리셋 모서리 반경 척도와 각 단계의 값, 요소 전체 또는 개별 모서리를 둥글게 하는 클래스입니다."
+  },
+  "/reference/tokens/shadow": {
+    "title": "라이트와 다크를 위한 CSS 그림자 척도(box-shadow)",
+    "description": "라이트와 다크에 맞게 조정한 여러 겹의 입체 그림자를 제공하는 프리셋 box-shadow 클래스와 각 값의 모든 그림자 층입니다."
+  },
+  "/reference/tokens/spacing": {
+    "title": "CSS 간격 척도: padding, margin, gap",
+    "description": "padding, margin, gap, inset, 오프셋 클래스에 사용하는 하나의 간격 척도와 각 단계의 CSS 변수 및 rem 값입니다."
+  },
+  "/reference/tokens/text": {
+    "title": "CSS 텍스트 스타일: 크기, 줄 높이, 자간",
+    "description": "글꼴 크기, 줄 높이, 자간을 함께 설정하는 텍스트 클래스와 각 프리셋의 세 가지 값입니다."
+  },
+  "/reference/tokens/tracking": {
+    "title": "CSS 자간 척도(letter-spacing)",
+    "description": "tracking-tightest부터 tracking-widest까지의 프리셋 자간 척도와 em 값, 상속된 자간이 계산되는 방식입니다."
+  },
+  "/reference/tools/cli": { "title": "Master CSS CLI 명령" },
+  "/reference/tools/mcp": {
+    "title": "Master CSS MCP 서버 도구",
+    "description": "Master CSS MCP 서버의 도구와 프롬프트, 각각이 파일에 미치는 영향, 현재 프로토콜 규칙을 찾는 방법입니다."
+  },
+  "/reference/truncation": {
+    "title": "CSS 텍스트 생략, 말줄임표, 줄 수 제한",
+    "description": "truncate로 텍스트를 한 줄로, clamp-lines()로 지정한 줄 수로 제한하고 말줄임표로 끝냅니다. 필요한 CSS와 너비도 확인합니다."
+  }
+}

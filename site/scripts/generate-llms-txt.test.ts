@@ -283,8 +283,7 @@ test('cleanMdx removes MDX-only syntax outside fenced code', () => {
 
 test('renderLlmsIndex emits H1 + summary + per-section H2 with links', () => {
   const out = renderLlmsIndex(fixture, 'https://example.test')
-  assert.match(out, /^# Master CSS\n/)
-  assert.match(out, /\n> .+\n/)
+  assert.match(out, /^# Master CSS\n\n> Master CSS is an open-source CSS framework .+\n\nnpm: \[@master\/css\]/)
   assert.match(out, /\n## Guide\n/)
   assert.match(out, /\n## Reference\n/)
   assert.match(out, /- \[Guide\]\(https:\/\/example\.test\/guide\.md\): Start using Master CSS\./)

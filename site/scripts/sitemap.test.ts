@@ -3,8 +3,13 @@ import { test } from 'node:test'
 import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
+import { locales } from '../i18n/config'
+import { searchCopyByLocale } from '../i18n/search-copy'
+import { currentPageDates } from './page-dates'
 import { finalizeSeo } from './static-seo'
 import { renderSitemap } from './sitemap'
+
+const graphOf = (html: string) => JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)![1])['@graph'] as Record<string, any>[]
 
 test('sitemap bytes do not depend on the order in which pages and locales were discovered', () => {
     const groups = new Map([
@@ -20,6 +25,9 @@ test('sitemap bytes do not depend on the order in which pages and locales were d
     ])
     assert.equal(xml.match(/hreflang="x-default" href="https:\/\/css\.master\.co\/z"/g)?.length, 2)
     assert.ok(!xml.includes('hreflang="zh-TW"'))
+    assert.ok(!xml.includes('<lastmod>'))
+    const dated = renderSitemap(groups, new Map([['https://css.master.co/z', '2026-12-01']]))
+    assert.deepEqual([...dated.matchAll(/<loc>([^<]*)<\/loc>\s*<lastmod>([^<]*)<\/lastmod>/g)].map(match => match.slice(1)), [['https://css.master.co/z', '2026-12-01']])
 })
 
 test('static SEO only links published ancestors and keeps repeated finalization stable', async () => {
@@ -47,8 +55,9 @@ test('static SEO only links published ancestors and keeps repeated finalization 
         const built = await readFile(leaf, 'utf8')
         assert.ok(built.includes('type="text/markdown" href="https://example.test/tw/reference/tools/mcp.md"'))
         assert.ok(built.includes('rel="describedby" href="https://example.test/tw/llms.txt"'))
-        const data = JSON.parse(built.match(/<script type="application\/ld\+json">(.*?)<\/script>/)![1])
-        assert.deepEqual(data.itemListElement.map((item: { item: string; name: string }) => [item.item, item.name]), [
+        const [page, breadcrumbs, ...others] = graphOf(built)
+        assert.deepEqual([page['@type'], page.headline, page.inLanguage, others], ['TechArticle', 'MCP <tools>', 'zh-TW', []])
+        assert.deepEqual(breadcrumbs.itemListElement.map((item: { item: string; name: string }) => [item.item, item.name]), [
             [origin + '/tw', 'Master CSS'], [origin + '/tw/reference', '參考文件'], [origin + '/tw/reference/tools/mcp', 'MCP <tools>']
         ])
         assert.ok(!built.includes('MCP <tools>'))
@@ -70,4 +79,77 @@ test('static SEO only links published ancestors and keeps repeated finalization 
     } finally {
         await rm(dir, { recursive: true, force: true })
     }
+})
+
+test('search copy, dates and structured data reach the page without changing its own words', async () => {
+    const dir = await mkdtemp(path.join(tmpdir(), 'master-seo-'))
+    const origin = 'https://example.test'
+    const page = (route: string) => `<html><head><title>Tracking - Master CSS</title><meta name="description" content="Short."><meta property="og:title" content="Tracking"><meta property="og:image" content="${origin}/card.png"><link rel="canonical" href="${origin}${route}"></head><body><h1>Tracking</h1></body></html>`
+    const png = Buffer.alloc(32)
+    png.write('\x89PNG', 0, 'latin1')
+    png.writeUInt32BE(1200, 16)
+    png.writeUInt32BE(630, 20)
+    const contents: Record<string, string | Buffer> = {
+        'index.html': page('/'), 'tw.html': page('/tw'), 'reference/tracking.html': page('/reference/tracking'),
+        'reference/tracking.md': '# Tracking\n', 'llms.txt': '# Master CSS', 'tw/llms.txt': '# Master CSS', 'card.png': png
+    }
+    const files = Object.keys(contents).map(name => path.join(dir, name))
+    const read = (name: string) => readFile(path.join(dir, name), 'utf8')
+    try {
+        for (const file of files) {
+            await mkdir(path.dirname(file), { recursive: true })
+            await writeFile(file, contents[path.relative(dir, file)])
+        }
+        const options = {
+            version: '9.9.9',
+            dates: { '/reference/tracking': { en: '2026-12-01 abc' } },
+            copy: { '/reference/tracking': { en: { title: 'CSS "tracking" scale', description: 'Every letter-spacing value.' } } }
+        }
+        await finalizeSeo(dir, origin, files, options)
+        const built = await read('reference/tracking.html')
+        assert.ok(built.includes('<title>CSS &quot;tracking&quot; scale - Master CSS</title><meta name="description" content="Every letter-spacing value.">'))
+        assert.ok(built.includes('<meta property="og:title" content="Tracking">') && built.includes('<h1>Tracking</h1>'))
+        assert.ok(built.includes('<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'))
+        assert.ok(built.includes('<meta name="robots" content="max-image-preview:large">'))
+        const [article] = graphOf(built)
+        assert.deepEqual([article.headline, article.description, article.dateModified, article.about['@id']],
+            ['Tracking', 'Every letter-spacing value.', '2026-12-01', origin + '/#software'])
+        assert.match(await read('sitemap.xml'), /\/reference\/tracking<\/loc>\s*<lastmod>2026-12-01<\/lastmod>/)
+        const types = async (name: string) => graphOf(await read(name)).map(node => node['@type'])
+        assert.deepEqual(await types('index.html'), ['WebPage', 'WebSite', 'SoftwareSourceCode', 'Organization'])
+        assert.deepEqual(await types('tw.html'), ['WebPage', 'SoftwareSourceCode', 'Organization'])
+        assert.equal(graphOf(await read('index.html'))[2].version, '9.9.9')
+        await finalizeSeo(dir, origin, files, options)
+        assert.equal(await read('reference/tracking.html'), built)
+    } finally {
+        await rm(dir, { recursive: true, force: true })
+    }
+})
+
+test('search copy covers the same pages in every language, distinctly and within a result line', () => {
+    const wide = /[\u1100-\u11ff\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\uff00-\uff60]/
+    // Combining marks take no room of their own; a full-width character takes that of two Latin ones.
+    const width = (text: string) => [...text.replace(/\p{Mn}/gu, '')].reduce((sum, character) => sum + (wide.test(character) ? 2 : 1), 0)
+    const shape = (locale: string) => Object.entries(searchCopyByLocale[locale]).map(([identity, entry]) => [identity, Object.keys(entry)])
+    for (const locale of locales) {
+        assert.deepEqual(shape(locale), shape('en'), locale)
+        const entries = Object.entries(searchCopyByLocale[locale])
+        for (const field of ['title', 'description'] as const) {
+            const values = entries.flatMap(([, entry]) => entry[field] ?? [])
+            assert.equal(new Set(values).size, values.length, `${locale}: every ${field} is distinct`)
+        }
+        for (const [identity, { title = '', description = '' }] of entries) {
+            assert.ok(width(title) <= 60, `${locale} ${identity}: title is ${width(title)} wide`)
+            assert.ok(width(description) <= 160, `${locale} ${identity}: description is ${width(description)} wide`)
+        }
+    }
+})
+
+test('page dates follow the text of each page and language', () => {
+    const { dates } = currentPageDates('2026-01-01', {})
+    assert.deepEqual(currentPageDates('2026-02-02', dates), { dates, stale: [] })
+    const edited = { ...dates, '/reference/tokens/color': { ...dates['/reference/tokens/color'], ja: '2026-01-01 000000000000' }, '/gone': {} }
+    const { dates: moved, stale } = currentPageDates('2026-02-02', edited)
+    assert.deepEqual(stale, ['/reference/tokens/color [ja]', '/gone [removed]'])
+    assert.deepEqual([moved['/reference/tokens/color'].ja.split(' ')[0], moved['/reference/tokens/color'].en.split(' ')[0], '/gone' in moved], ['2026-02-02', '2026-01-01', false])
 })

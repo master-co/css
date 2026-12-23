@@ -29,34 +29,39 @@ const publicHead = route => {
     `<meta ${key.startsWith('og:') ? 'property' : 'name'}="${key}" content="${value}">`).join('')
 }
 
-const verify = (redirects, link = '/old#section', extraDocuments = {}) => {
+const verify = (redirects, link = '/old#section', extraDocuments = {}, adjust = graph => graph) => {
   const directory = mkdtempSync(path.join(tmpdir(), 'master-site-release-'))
   try {
     const documents = {
-      'index.html': `<html><head>${publicHead('/')}</head><body><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Master CSS","url":"https://css.master.co/"}</script><a href="${link}">Read</a><h1 id="section">Ready</h1></body></html>`,
+      'index.html': `<html><head>${publicHead('/')}</head><body><a href="${link}">Read</a><h1 id="section">Ready</h1></body></html>`,
       ...extraDocuments
     }
     for (const [name, html] of Object.entries(documents)) {
       mkdirSync(path.dirname(path.join(directory, name)), { recursive: true })
       const route = '/' + name.slice(0, -5)
       const prefix = route.match(/^\/(?:tw|cn|ko|ja|th)(?=\/|$)/)?.[0] ?? ''
-      let headExtra = ''
+      const pathname = route === '/index' ? '/' : route
+      const identity = pathname.slice(prefix.length) || '/'
+      const ancestors = [prefix || '/', ...identity.split('/').filter(Boolean).map((_, i, parts) => prefix + '/' + parts.slice(0, i + 1).join('/'))]
+        .filter(route => (route === '/' ? 'index' : route.slice(1)) + '.html' in documents)
+      const graph = [{
+        '@type': identity === '/' ? 'WebPage' : /^\/(?:guide|reference)$/.test(identity) ? 'CollectionPage' : 'TechArticle',
+        '@id': base + pathname + '#page', url: base + pathname, name: 'Master CSS', description: 'A page about Master CSS', dateModified: '2026-12-01'
+      }]
+      if (ancestors.length > 1) graph.push({ '@type': 'BreadcrumbList', itemListElement: ancestors.map((item, i) => ({ '@type': 'ListItem', position: i + 1, name: 'Reference', item: base + item })) })
+      if (pathname === '/') graph.push({ '@type': 'WebSite', name: 'Master CSS', url: base + '/' })
+      const headExtra = html.includes('rel="canonical"') && !html.includes('noindex') ? `<script type="application/ld+json">${JSON.stringify(adjust(graph, pathname))}</script>`.replace(/>(.*)</, '>{"@graph":$1}<') : ''
       if (route.includes('/reference/') || route.endsWith('/reference')) {
         writeFileSync(path.join(directory, route + '.md'), '# Reference\n')
         writeFileSync(path.join(directory, prefix, 'llms.txt'), base + '/reference/')
-        if (route.includes('/reference/')) {
-          const ancestors = [...(prefix ? [] : ['/']), prefix + '/reference', route]
-          const trail = { '@type': 'BreadcrumbList', itemListElement: ancestors.map((item, i) => ({ '@type': 'ListItem', position: i + 1, name: 'Reference', item: base + item })) }
-          headExtra = `<script type="application/ld+json">${JSON.stringify(trail)}</script>`
-        }
       }
       writeFileSync(path.join(directory, name), html.replace('</head>', headExtra + '</head>'))
     }
     writeFileSync(path.join(directory, '_redirects'), redirects)
     const entries = Object.keys(documents).filter(name => !name.endsWith('/404.html') && name !== '404.html' && !name.startsWith('examples/'))
-      .map(name => `<url><loc>https://css.master.co/${name === 'index.html' ? '' : name.slice(0, -5)}</loc></url>`)
+      .map(name => `<url><loc>https://css.master.co/${name === 'index.html' ? '' : name.slice(0, -5)}</loc><lastmod>2026-12-01</lastmod></url>`)
     writeFileSync(path.join(directory, 'sitemap.xml'), `<urlset>${entries.join('')}</urlset>`)
-    writeFileSync(path.join(directory, 'robots.txt'), 'Sitemap: https://css.master.co/sitemap.xml\n')
+    writeFileSync(path.join(directory, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: https://css.master.co/sitemap.xml\n')
     writeFileSync(path.join(directory, 'card.png'), '')
     for (const name of ['llms.txt', 'llms-full.txt']) writeFileSync(path.join(directory, name), 'https://css.master.co/reference/')
     const report = path.join(directory, 'report.json')
@@ -125,4 +130,21 @@ test('all Reference editions require their main styling boundary', () => {
     assert.ok(broken.report.failures.some(({ name, message }) => name === route && message.includes('reference-document')))
   }
   assert.equal(verify('', '/', { 'reference-copy.html': `<html><head>${publicHead('/reference-copy')}</head><body><main>Unrelated page</main></body></html>` }).status, 0)
+})
+
+test('structured data must describe its own page and agree with the sitemap', () => {
+  const documents = { 'reference.html': `<html><head>${publicHead('/reference')}</head><body><main class="reference-document"></main></body></html>` }
+  assert.equal(verify('', '/', documents).status, 0)
+  const cases = [
+    [/describes this page/, node => node['@type'] === 'CollectionPage' ? { ...node, url: base + '/guide' } : node],
+    [/agree on the description/, node => node['@type'] === 'CollectionPage' ? { ...node, description: 'Another page' } : node],
+    [/breadcrumb trail/, node => node['@type'] === 'BreadcrumbList' ? { ...node, itemListElement: node.itemListElement.slice(1) } : node],
+    [/modification date/, node => node['@type'] === 'CollectionPage' ? { ...node, dateModified: '2026-12-02' } : node]
+  ]
+  for (const [message, change] of cases) {
+    const broken = verify('', '/', documents, graph => graph.map(change))
+    assert.ok(broken.report.failures.some(failure => message.test(failure.message)), String(message))
+  }
+  const repeated = verify('', '/', documents, (graph, route) => route === '/reference' ? [...graph, { '@type': 'WebSite' }] : graph)
+  assert.ok(repeated.report.failures.some(({ message }) => message.includes('only the domain root')))
 })

@@ -16,6 +16,7 @@
         "build:llms": "node --import tsx scripts/generate-llms-txt-cli.ts",
         "postbuild:static": "bun scripts/postbuild-static.ts && bun run test:assets && bun run test:style-delivery",
         "audit:i18n": "node --import tsx scripts/audit-i18n.ts",
+        "update:dates": "node --import tsx scripts/page-dates.ts",
         "preview:cloudflare-pages": "bun run build:cloudflare-pages && bun --bun wrangler pages dev site/out --cwd ..",
         "test:home": "node --import tsx --test content/components/home-content.test.ts",
         "test:image-loader": "bun test utils/cloudflare-image-loader.test.ts",

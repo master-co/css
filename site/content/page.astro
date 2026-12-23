@@ -21,23 +21,15 @@ import LintSection from './components/LintSection.astro'
 import WorkflowSection from './components/WorkflowSection.astro'
 
 export const metadata = {
-  title: { absolute: 'Master CSS - A markup-driven CSS orchestration language for developers and AI agents' },
+  title: { absolute: 'Master CSS - Markup-driven CSS framework with design tokens' },
   description: productDescription,
   openGraph: { title: 'Master CSS' },
   cover: { src: '/brand/v2/social/png/master-css-og.png', alt: 'Master CSS', width: 1200, height: 630 }
 }
 
 export const generateMetadata = createPageMetadata(metadata, dictionaries)
-
-const website = Astro.props.params.locale === 'en' && {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'Master CSS',
-  url: new URL('/', Astro.site).href
-}
 ---
 
-{website && <script is:inline type="application/ld+json" set:html={JSON.stringify(website).replace(/</g, '\\u003c')} />}
 <DocHeader client:load class="home-header" stickable />
 <main class="overflow-clip home-page">
   <HeroSection />

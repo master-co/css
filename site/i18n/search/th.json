@@ -1,0 +1,145 @@
+{
+  "/benchmarks": { "title": "เบนช์มาร์กเฟรมเวิร์ก CSS: Master CSS และ Tailwind CSS" },
+  "/guide/ai-coding": { "title": "เขียนโค้ดด้วย AI กับ Master CSS: เซิร์ฟเวอร์ MCP และสกิลเอเจนต์" },
+  "/guide/authoring-packages": { "title": "การเผยแพร่แพ็กเกจ CSS ที่ใช้ร่วมกัน" },
+  "/guide/cascade-layers": { "title": "คาสเคดเลเยอร์ของ CSS และการเขียนทับด้วยยูทิลิตี" },
+  "/guide/code-linting": { "title": "การ lint คลาส CSS ด้วย ESLint" },
+  "/guide/colors": { "title": "บทบาทสี พาเลตต์ และโหมดมืดใน CSS" },
+  "/guide/compatibility": { "title": "ความเข้ากันได้ของ CSS กับเบราว์เซอร์และค่าสำรอง" },
+  "/guide/global-styles": { "title": "CSS ส่วนกลาง: ไฟล์ entry ของแอปและสไตล์ที่ใช้ร่วมกัน" },
+  "/guide/introduction": { "title": "Master CSS คืออะไร แนะนำเฟรมเวิร์ก CSS" },
+  "/guide/language-service": { "title": "ส่วนขยาย VS Code และ language service ของ Master CSS" },
+  "/guide/layout-system": { "title": "เลย์เอาต์ CSS ด้วยกริด ระยะห่าง และคอนเทนเนอร์" },
+  "/guide/monorepo": { "title": "CSS ในโมโนรีโป: ใช้โทเค็นร่วมกันระหว่างแอป" },
+  "/guide/rendering-modes": { "title": "การสร้าง CSS แบบสแตติก พรีเรนเดอร์ และรันไทม์" },
+  "/guide/responsive-design": { "title": "CSS แบบเรสปอนซีฟด้วยมีเดียคิวรีและคอนเทนเนอร์คิวรี" },
+  "/guide/reusing-styles": { "title": "การใช้ CSS ซ้ำด้วยโทเค็น คอมโพเนนต์ และมิกซ์อิน" },
+  "/guide/route-level-styles": { "title": "CSS ระดับเส้นทางและโทเค็นการออกแบบที่ใช้ร่วมกัน" },
+  "/guide/scanning-and-pruning": { "title": "การสแกนคลาสและคลาสยูทิลิตีที่หายไป" },
+  "/guide/syntax-tutorial": { "title": "บทเรียนไวยากรณ์คลาส CSS" },
+  "/guide/theme": { "title": "ตัวแปรธีมของ CSS และโทเค็นการออกแบบ" },
+  "/guide/typography": { "title": "ไทโปกราฟี CSS: สไตล์ข้อความและโทเค็นฟอนต์" },
+  "/reference": { "title": "เอกสารอ้างอิงไวยากรณ์คลาส โทเค็น และไดเรกทีฟ" },
+  "/reference/direct-values": {
+    "title": "การเขียนค่าพิกเซลและตัวเลขในคลาส CSS โดยตรง",
+    "description": "เขียนความยาวหรือตัวเลขที่แน่นอนในคลาส เช่น p(1) สำหรับ 1 พิกเซล CSS หรือ order(2) และดูว่าพร็อพเพอร์ตีใดคูณตัวเลขด้วย 1px"
+  },
+  "/reference/directives/definitions": {
+    "title": "ไดเรกทีฟ @utility, @mixin และ @apply",
+    "description": "กำหนดคลาสยูทิลิตีที่สร้างตามการใช้งานด้วย @utility ใช้การประกาศซ้ำด้วย @mixin และ @apply และเขียนสไตล์เนทีฟที่จัดอยู่ในเลเยอร์"
+  },
+  "/reference/directives/imports": {
+    "title": "ไดเรกทีฟ @import และ @reference",
+    "description": "โหลดพรีเซ็ตและสไตล์ชีตอื่นด้วย @import หรือใช้เฉพาะโทเค็นและนิยามโดยไม่นำ CSS เข้ามาด้วย @reference"
+  },
+  "/reference/directives/pruning": {
+    "title": "การตัด CSS เนทีฟทิ้งด้วย @prune และ @preserve",
+    "description": "ตัดกฎคลาสเนทีฟที่ไม่ได้ใช้ออกจากสไตล์ชีตด้วย @prune native คงกฎเหล่านั้นไว้ด้วย @preserve native และสร้างคีย์เฟรมตามการใช้งาน"
+  },
+  "/reference/directives/queries": {
+    "title": "@custom-media และ @custom-container",
+    "description": "กำหนดเงื่อนไขมีเดียและเงื่อนไขคอนเทนเนอร์ที่นำกลับมาใช้ซ้ำได้ด้วย @custom-media และ @custom-container แล้วใช้ในสไตล์ชีตและส่วนต่อท้ายของคลาส"
+  },
+  "/reference/directives/scanning": {
+    "title": "ไดเรกทีฟ @source, @safelist และ @blocklist",
+    "description": "รวมหรือยกเว้นไฟล์ซอร์สด้วย @source และเพิ่มหรือนำชื่อคลาสที่ระบุออกด้วย @safelist และ @blocklist"
+  },
+  "/reference/directives/theme": {
+    "title": "ไดเรกทีฟ @theme สำหรับโทเค็นการออกแบบ",
+    "description": "ลงทะเบียนโทเค็นการออกแบบด้วย @theme และใช้ตัวปรับ static กับ inline ควบคุมว่าจะคงตัวแปรใดไว้และแทนค่าอย่างไร"
+  },
+  "/reference/grid-tracks": {
+    "title": "คอลัมน์ แถว และการคร่อมแทร็กของกริด CSS",
+    "description": "สร้างคอลัมน์และแถวขนาดเท่ากันด้วย grid-cols() และ grid-rows() และให้รายการคร่อมหลายแทร็กด้วย grid-col-span() และ grid-row-span()"
+  },
+  "/reference/packages": { "title": "แพ็กเกจ npm และพาธนำเข้า" },
+  "/reference/rules/conditions": {
+    "title": "มีเดียคิวรี คอนเทนเนอร์คิวรี และ supports ในคลาส",
+    "description": "เพิ่มเงื่อนไขมีเดีย คอนเทนเนอร์ และ supports ให้คลาส ใช้เงื่อนไขที่ตั้งชื่อไว้และการห่อแบบซ้อนกัน และดูว่าคิวรีใดควรเขียนใน CSS"
+  },
+  "/reference/rules/declarations": {
+    "title": "การประกาศ ค่า และหน่วยในคลาส",
+    "description": "รูปแบบคลาสที่ Master CSS รองรับ และวิธีอ่านค่า CSS แบบเนทีฟ หน่วย !important และยูทิลิตีแบบคงที่"
+  },
+  "/reference/rules/extraction": {
+    "title": "การดึงชื่อคลาสจากซอร์สทำงานอย่างไร",
+    "description": "วิธีที่ Master CSS ค้นหาชื่อคลาสที่เข้าข่ายในไฟล์ซอร์ส ได้แก่ การดึงแบบสแตติก ขอบเขตของซอร์ส การจำแนกประเภท และความเป็นเจ้าของซอร์สที่ใช้ร่วมกัน"
+  },
+  "/reference/rules/layers": {
+    "title": "ลำดับคาสเคดเลเยอร์และ !important ใน CSS",
+    "description": "คาสเคดเลเยอร์ที่กฎแต่ละข้อที่สร้างขึ้นสังกัด วิธีที่กฎเนทีฟคงเลเยอร์ของตนไว้ และผลของ !important กับลำดับของกฎ"
+  },
+  "/reference/rules/modes": {
+    "title": "ตัวแปร CSS โทเค็น และโหมดสี",
+    "description": "วิธีที่คลาสค้นหาโทเค็นและส่งตัวแปร CSS และวิธีที่การแทนค่าแบบ inline การสืบทอด และโหมดสว่างหรือโหมดมืดเปลี่ยนค่า"
+  },
+  "/reference/rules/named-conditions": {
+    "title": "เบรกพอยต์ CSS และเงื่อนไขคอนเทนเนอร์คิวรี",
+    "description": "เบรกพอยต์ เงื่อนไขมีเดีย และเงื่อนไขคอนเทนเนอร์ทั้งหมดในพรีเซ็ต เช่น @md และ @container(--md) พร้อมคิวรีแบบเต็มและสิ่งที่แต่ละเงื่อนไขวัด"
+  },
+  "/reference/rules/selectors": {
+    "title": "ซีเล็กเตอร์และซูโดคลาสของ CSS ในชื่อคลาส",
+    "description": "ต่อซูโดคลาส ซูโดเอลิเมนต์ และเอลิเมนต์ที่เกี่ยวข้องเข้ากับคลาส และดูการทำงานของรายการซีเล็กเตอร์ การเข้ารหัสลิเทอรัล และความเจาะจง"
+  },
+  "/reference/sr-only": {
+    "title": "คลาส sr-only สำหรับโปรแกรมอ่านหน้าจอ",
+    "description": "ซ่อนข้อความจากการมองเห็นแต่ยังคงไว้ใน accessibility tree ด้วยคลาส sr-only เช่น เพื่อตั้งชื่อให้ลิงก์ที่มีเพียงไอคอน"
+  },
+  "/reference/tokens/color": {
+    "title": "พาเลตต์สีและคลาสสีของ CSS",
+    "description": "ขั้นสีในพาเลตต์ ชื่อแทนเฉดสี และโทเค็นสีทั้งหมดในพรีเซ็ตพร้อมค่า รวมถึงคลาสพื้นหลัง ข้อความ และเส้นขอบที่ใช้สีเหล่านี้"
+  },
+  "/reference/tokens/color-roles": {
+    "title": "บทบาทสีเชิงความหมายสำหรับโหมดสว่างและโหมดมืด",
+    "description": "บทบาทสีของข้อความ พื้นผิว และเส้น ซึ่งมีค่าหนึ่งสำหรับชุดสีสว่างและอีกค่าหนึ่งสำหรับชุดสีมืด พร้อมคลาสที่ใช้บทบาทเหล่านี้"
+  },
+  "/reference/tokens/container": {
+    "title": "ขนาดคอนเทนเนอร์ CSS สำหรับ width และ max-width",
+    "description": "ขนาดคอนเทนเนอร์ในพรีเซ็ตสำหรับความกว้าง ความสูง ขนาดต่ำสุด และขนาดสูงสุด พร้อมคลาส ตัวแปร CSS และค่าของแต่ละขนาด"
+  },
+  "/reference/tokens/families": {
+    "title": "ตระกูลโทเค็นการออกแบบและคำนำหน้าคลาส",
+    "description": "ค้นหาตระกูลโทเค็นทั้งหมดของพรีเซ็ตจากคำนำหน้าคลาส พร้อมเนมสเปซของโทเค็นที่อ่านและพร็อพเพอร์ตี CSS เนทีฟที่กำหนด"
+  },
+  "/reference/tokens/font": {
+    "title": "คลาสตระกูลฟอนต์ ขนาด และน้ำหนักของ CSS",
+    "description": "ตระกูลฟอนต์ ขนาด และน้ำหนักในพรีเซ็ต ซึ่งทั้งหมดเขียนเป็นคลาส font-* พร้อมตัวแปร CSS และค่าของแต่ละรายการ"
+  },
+  "/reference/tokens/leading": {
+    "title": "สเกลความสูงบรรทัดของ CSS (line-height)",
+    "description": "สเกลความสูงบรรทัดในพรีเซ็ตตั้งแต่ leading-xs ถึง leading-xl พร้อมค่าแบบไม่มีหน่วย และวิธีที่อัตราส่วนที่สืบทอดปรับตามขนาดฟอนต์"
+  },
+  "/reference/tokens/motion": {
+    "title": "โทเค็นแอนิเมชัน ระยะเวลา และ easing ของ CSS",
+    "description": "แอนิเมชัน ระยะเวลา และเส้นโค้ง easing ในพรีเซ็ตสำหรับแอนิเมชันและทรานซิชันของ CSS พร้อมคลาส ตัวแปร CSS และค่าของแต่ละรายการ"
+  },
+  "/reference/tokens/radius": {
+    "title": "สเกลความโค้งมุมของ CSS (border-radius)",
+    "description": "สเกลความโค้งมุมในพรีเซ็ตตั้งแต่ r-xs ถึง r-4xl พร้อมค่าของแต่ละขั้น และคลาสที่ใช้กับมุมทั้งหมดของเอลิเมนต์หรือมุมเดียว"
+  },
+  "/reference/tokens/shadow": {
+    "title": "สเกลเงาของ CSS สำหรับชุดสีสว่างและมืด (box-shadow)",
+    "description": "คลาส box-shadow ในพรีเซ็ตที่ให้เงาหลายชั้นตามระดับความสูง ซึ่งปรับให้เหมาะกับชุดสีสว่างและมืด พร้อมเงาทุกชั้นในแต่ละค่า"
+  },
+  "/reference/tokens/spacing": {
+    "title": "สเกลระยะห่างของ CSS: padding, margin และ gap",
+    "description": "สเกลระยะห่างชุดเดียวสำหรับคลาส padding, margin, gap, inset และระยะเลื่อน พร้อมตัวแปร CSS และค่า rem ของทุกขั้น"
+  },
+  "/reference/tokens/text": {
+    "title": "สไตล์ข้อความ CSS: ขนาด ความสูงบรรทัด และระยะห่างตัวอักษร",
+    "description": "คลาสข้อความที่กำหนดขนาดฟอนต์ ความสูงบรรทัด และระยะห่างตัวอักษรไปพร้อมกัน พร้อมค่าทั้งสามของแต่ละพรีเซ็ต"
+  },
+  "/reference/tokens/tracking": {
+    "title": "สเกลระยะห่างตัวอักษรของ CSS (letter-spacing)",
+    "description": "สเกลระยะห่างตัวอักษรในพรีเซ็ตตั้งแต่ tracking-tightest ถึง tracking-widest พร้อมค่า em และวิธีคำนวณระยะห่างที่สืบทอดมา"
+  },
+  "/reference/tools/cli": { "title": "คำสั่ง CLI ของ Master CSS" },
+  "/reference/tools/mcp": {
+    "title": "เครื่องมือของเซิร์ฟเวอร์ MCP ของ Master CSS",
+    "description": "เครื่องมือและพรอมต์ของเซิร์ฟเวอร์ MCP ของ Master CSS ผลที่แต่ละรายการมีต่อไฟล์ และวิธีค้นหาข้อตกลงของโปรโตคอลฉบับปัจจุบัน"
+  },
+  "/reference/truncation": {
+    "title": "การตัดข้อความ จุดไข่ปลา และการจำกัดบรรทัดใน CSS",
+    "description": "ตัดข้อความให้เหลือหนึ่งบรรทัดด้วย truncate หรือตามจำนวนบรรทัดด้วย clamp-lines() โดยลงท้ายด้วยจุดไข่ปลาทั้งคู่ พร้อม CSS และความกว้างที่ต้องใช้"
+  }
+}
