@@ -6,6 +6,7 @@ import {
   registerStylesheetSource,
   type StylesheetSources
 } from '../stylesheet'
+import { SourcePolicy } from '@master/css-tooling/scanner/node'
 import { validateClassNames } from '@master/css-tooling/validator'
 import { discoverManifestEntries, loadProjectManifest } from '../project/manifest'
 import fg from 'fast-glob'
@@ -91,7 +92,7 @@ function normalizeGlobPatterns(patterns: readonly string[]) {
 }
 
 function resolveSourcePaths(cwd: string, sourcePatterns: readonly string[], ignore: readonly string[] = []) {
-  return fg.sync(normalizeGlobPatterns(sourcePatterns), {
+  return fg.sync(new SourcePolicy(cwd).globPatterns(sourcePatterns), {
     cwd,
     ignore: normalizeGlobPatterns(ignore),
     onlyFiles: true,

@@ -97,14 +97,20 @@ export function compileResultFieldsInternal(result: CompileCSSResult) {
   }
 }
 
-/** @internal The diagnostics of a compile result, reported as they are produced. */
+/**
+ * @internal The diagnostics of a compile result and of the CSS it delivers. Public
+ * results build them here, so a host sees each one once, reported and returned.
+ */
 export function compileResultDiagnosticsInternal(
-  result: CompileCSSResult,
-  onDiagnostic?: (diagnostic: MasterCSSDiagnostic) => void,
-  validation?: 'report' | 'error',
-  origin?: Omit<ValidationSource, 'css'>
+  result: Readonly<{ warnings: readonly string[], notices?: CompileCSSResult['notices'] }>,
+  delivered: readonly ValidationSource[],
+  options: Pick<MasterCSSCompileOptions, 'validation' | 'onDiagnostic'> = {}
 ): readonly MasterCSSDiagnostic[] {
-  return [...diagnosticsFor(result.warnings, onDiagnostic), ...noticeDiagnostics(result.notices, onDiagnostic), ...validateCompiledCSS([{ css: result.css, mappings: result.outputMappings ?? result.nativeMappings, ...origin }], { onDiagnostic, validation })]
+  return Object.freeze([
+    ...diagnosticsFor(result.warnings, options.onDiagnostic),
+    ...noticeDiagnostics(result.notices, options.onDiagnostic),
+    ...validateCompiledCSS(delivered, options)
+  ])
 }
 
 /** @internal */
@@ -116,7 +122,7 @@ export function toMasterCSSCompileResultInternal(
 ): MasterCSSCompileResult {
   return withDiagnostics(
     () => compileResultFieldsInternal(result),
-    () => Object.freeze(compileResultDiagnosticsInternal(result, onDiagnostic, validation, origin)),
+    () => compileResultDiagnosticsInternal(result, [{ css: result.css, mappings: result.outputMappings ?? result.nativeMappings, ...origin }], { onDiagnostic, validation }),
     { onDiagnostic, validation }
   )
 }
@@ -139,8 +145,8 @@ interface InternalManifestCompileResult {
 /** @internal */
 export function toMasterCSSCompileManifestResultInternal(
   result: InternalManifestCompileResult,
-  onDiagnostic?: (diagnostic: MasterCSSDiagnostic) => void,
-  validation?: 'report' | 'error'
+  options: Pick<MasterCSSCompileOptions, 'validation' | 'onDiagnostic'>,
+  delivered: readonly ValidationSource[] = [{ css: result.css, mappings: result.outputMappings, sources: result.sourceTexts }]
 ): MasterCSSCompileManifestResult {
   return Object.freeze({
     css: result.css,
@@ -149,7 +155,7 @@ export function toMasterCSSCompileManifestResultInternal(
     dependencies: Object.freeze([...result.dependencies]),
     classNames: Object.freeze([...result.classNames]),
     nativeClassNames: Object.freeze([...result.nativeClassNames]),
-    diagnostics: Object.freeze([...diagnosticsFor(result.warnings, onDiagnostic), ...noticeDiagnostics(result.notices, onDiagnostic), ...validateCompiledCSS([{ css: result.css, mappings: result.outputMappings, sources: result.sourceTexts }], { onDiagnostic, validation })]),
+    diagnostics: compileResultDiagnosticsInternal(result, delivered, options),
     directiveSummary: directiveSummary(result.directives),
     manifest: result.manifest instanceof MasterCSSManifestReference ? result.manifest : new MasterCSSManifestReference(undefined, undefined, shareManifest(result.manifest)),
     directives: toMasterCSSCompileResultInternal(result.directives)
@@ -232,7 +238,10 @@ export class MasterCSSCompiler implements Disposable {
       dependencies: Object.freeze([]) as readonly string[],
       manifest: lowered.manifest,
       directives
-    }), () => Object.freeze([...diagnosticsFor(lowered.warnings, options.onDiagnostic), ...noticeDiagnostics(lowered.notices, options.onDiagnostic), ...validateCompiledCSS([{ css, mappings: lowered.outputMappings ?? rawDirectives.nativeMappings, ...origin }], options)]), options)
+    }), () => compileResultDiagnosticsInternal({
+      warnings: lowered.warnings,
+      notices: [...(rawDirectives.notices ?? []), ...(lowered.notices ?? [])]
+    }, [{ css, mappings: lowered.outputMappings ?? rawDirectives.nativeMappings, ...origin }], options), options)
   }
 
   dispose() {
@@ -276,14 +285,13 @@ export class MasterCSSCompiler implements Disposable {
   compileStylesheets(request: MasterCSSCompileStylesheetsRequest, options: MasterCSSCompileOptions = {}): MasterCSSCompileStylesheetsResult {
     this.assertActive()
     const result = this.#session.compileCSSStylesheetGraphWithReferences(request)
-    const directives = toMasterCSSCompileResultInternal(result.directives)
     return Object.freeze({
-      ...directives,
-      diagnostics: Object.freeze([...directives.diagnostics, ...validateCompiledCSS(result.stylesheets.map(asset => ({ css: asset.css, source: asset.id, mappings: asset.outputMappings, sources: request.graph.files })), options)]),
+      ...compileResultFieldsInternal(result.directives),
+      diagnostics: compileResultDiagnosticsInternal(result.directives, result.stylesheets.map(asset => ({ css: asset.css, source: asset.id, mappings: asset.outputMappings, sources: request.graph.files })), options),
       entry: result.entry,
       stylesheets: Object.freeze(result.stylesheets.map(stylesheet => Object.freeze({ ...stylesheet }))),
       manifest: result.manifest,
-      directives
+      directives: toMasterCSSCompileResultInternal(result.directives)
     })
   }
 

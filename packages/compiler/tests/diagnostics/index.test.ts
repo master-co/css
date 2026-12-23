@@ -23,6 +23,15 @@ describe('@master/css-compiler/diagnostics', () => {
       expect(report.scanner.classes.usedNative).toContain('size:20px')
     } finally { rmSync(cwd, { recursive: true, force: true }) }
   })
+  it('inspects a file whose name contains glob characters', async () => {
+    const cwd = createTempDir('master-css-diagnostics-literal-path-')
+    try {
+      writeFileSync(join(cwd, '[id].html'), '<div class="(display:block)"></div>')
+      writeFileSync(join(cwd, 'i.html'), '<div class="(display:grid)"></div>')
+      const report = await createMasterCSSInspectionReport({ manifest: defaultManifest, cwd, patterns: ['[id].html'] })
+      expect(report.scanner.classes.valid).toEqual(['(display:block)'])
+    } finally { rmSync(cwd, { recursive: true, force: true }) }
+  })
   it('reports scanner state, per-file discoveries, and missing CSS diagnostics', async () => {
     const cwd = createTempDir('master-css-diagnostics-inspect-')
     try {

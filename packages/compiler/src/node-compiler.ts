@@ -1,17 +1,14 @@
-import { noticeDiagnostics } from './notices'
 /** @internal Node-only compiler and import-graph implementation. */
 import { createHash } from 'node:crypto'
-import { readFileSync, realpathSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, realpathSync } from 'node:fs'
 import { extname, isAbsolute, resolve } from 'node:path'
-import { fileURLToPath, pathToFileURL } from 'node:url'
+import { pathToFileURL } from 'node:url'
 import { pureCSSCache } from './pure-css-cache'
 import { deepFreeze } from './deep-freeze'
-import { fileStampsCurrent, settledFileStamps, type FileStamp } from './file-stamps'
+import { fileStampsCurrent, fileStats, settledFileStamps, type FileStamp } from './file-stamps'
 import { createCompilerBindingSessionSync, manifestOf, MasterCSSManifestReference, type MasterCSSManifestSource } from '@master/css-binding/compiler/node'
 import {
-  MASTER_CSS_DIAGNOSTIC_VERSION,
-  MasterCSSError,
-  type MasterCSSDiagnostic
+  MasterCSSError
 } from '@master/css-schema'
 import type { MasterCSSManifest } from '@master/css-schema/manifest'
 import type {
@@ -28,8 +25,13 @@ import {
   emptyExtractionPolicy
 } from './contracts'
 
+import { cssFileError, withCSSFileOwner, type CSSFileOwner } from './file-errors'
 import {
+  assertFileExists,
+  collectResolutionProbes,
   isExpandableImportSource,
+  localFilePath,
+  noteResolutionProbes,
   resolveRelativeCSSFile,
   resolveNodePackageCSS,
   resolveMasterCSSPackageEntryFile,
@@ -189,7 +191,7 @@ interface MasterCSSPackageGraph {
 const masterCSSPackageGraphs = new Map<string, MasterCSSPackageGraph>()
 
 function fileStamp(file: string) {
-  const stats = statSync(file, { throwIfNoEntry: false })
+  const stats = fileStats(file)
   return stats ? [stats.mtimeMs, stats.size] as const : [-1, -1] as const
 }
 
@@ -198,7 +200,7 @@ function fileStamp(file: string) {
  * while its entry and every file it read are unchanged.
  */
 function masterCSSPackageGraph(projectDir?: string): MasterCSSPackageGraph {
-  const entry = resolveMasterCSSPackageEntryFile(MASTER_CSS_PACKAGE_ID, projectDir || process.cwd(), projectDir)
+  const entry = resolveMasterCSSPackageEntryFile(MASTER_CSS_PACKAGE_ID, resolve(projectDir || process.cwd(), 'master.css'), projectDir)
   if (!entry) {
     throw new Error(`Cannot resolve ${MASTER_CSS_PACKAGE_ID} CSS entry.`)
   }
@@ -301,9 +303,6 @@ export function compileCSS(source: string, options: CompileCSSOptions = {}): Com
       bindingOptions
     )
   ))))
-  for (const warning of result.warnings) {
-    options.onDiagnostic?.(compilerWarningDiagnostic(warning))
-  }
   return result
 }
 
@@ -320,16 +319,6 @@ function reviveBindingCompileResult(result: CompileCSSResult): CompileCSSResult 
     return entry
   })
   return result
-}
-
-function compilerWarningDiagnostic(message: string): MasterCSSDiagnostic {
-  return Object.freeze({
-    version: MASTER_CSS_DIAGNOSTIC_VERSION,
-    code: 'COMPILER_WARNING',
-    domain: 'compiler',
-    severity: 'warning',
-    message
-  })
 }
 
 function toWireExtractionPolicy(
@@ -451,7 +440,6 @@ function lowerCSSDirectivesWithBinding(
   options: {
     baseManifest?: MasterCSSManifest
     resolutionManifest?: MasterCSSManifest
-    onDiagnostic?: (diagnostic: MasterCSSDiagnostic) => void
     sourceText?: string
   }
 ) {
@@ -471,10 +459,6 @@ function lowerCSSDirectivesWithBinding(
       options.sourceText
     )
   ))
-  for (const warning of lowered.warnings) {
-    options.onDiagnostic?.(compilerWarningDiagnostic(warning))
-  }
-  noticeDiagnostics(lowered.notices, options.onDiagnostic)
   return lowered
 }
 
@@ -485,7 +469,21 @@ function addUnique<T>(target: T[], values: Iterable<T> | undefined) {
   }
 }
 
-export function resolveCSSReferenceFile(reference: CSSDirectiveReference & { resolvedFile?: string }, options: Pick<CompileCSSManifestSourceOptions, 'root'> = {}) {
+/** The stylesheet that declares a reference, and the statement when its source is in the graph. */
+export function cssReferenceOwner(reference: CSSDirectiveReference, graph?: Pick<PreparedCSSImportGraph, 'files'>): CSSFileOwner {
+  const file = reference.file
+  const source = file === undefined ? undefined : graph?.files[file]
+  if (source === undefined) return { file }
+  const statements = inspectCSS(source).directives.filter(({ name }) => name === 'reference')
+  const named = statements.find(({ preludeRange: { start, end } }) => source.slice(start, end).trim().slice(1, -1) === reference.source)
+  return { file, source, range: named?.range ?? (statements.length === 1 ? statements[0].range : undefined) }
+}
+
+export function resolveCSSReferenceFile(
+  reference: CSSDirectiveReference & { resolvedFile?: string },
+  options: Pick<CompileCSSManifestSourceOptions, 'root'> = {},
+  owner: () => CSSFileOwner = () => cssReferenceOwner(reference)
+) {
   if (reference.resolvedFile) return reference.resolvedFile
   const fromFile = reference.file
     ? isAbsolute(reference.file)
@@ -497,7 +495,7 @@ export function resolveCSSReferenceFile(reference: CSSDirectiveReference & { res
   const exportedCSS = resolveNodePackageCSS(reference.source, fromFile)
   if (exportedCSS) return exportedCSS
   if (isExpandableImportSource(reference.source, fromFile)) return resolveRelativeCSSFile(reference.source, fromFile)
-  throw new Error(`@reference only supports relative CSS files or exported package CSS entries: ${reference.source}`)
+  throw cssFileError(`@reference only supports relative CSS files or exported package CSS entries: ${reference.source}`, owner())
 }
 
 function normalizeReferenceStack(stack: string[] | undefined) {
@@ -514,7 +512,6 @@ interface CachedReferenceDefinitions {
   readonly files: ReadonlySet<string>
   /** What the compilation reported, replayed to later hosts in order. */
   readonly observed: readonly string[]
-  readonly diagnostics: readonly MasterCSSDiagnostic[]
   readonly result: ReferenceDefinitions
 }
 
@@ -525,7 +522,7 @@ const referenceDefinitions = new WeakMap<object, Map<string, CachedReferenceDefi
 /**
  * The definitions a stylesheet reads from one `@reference`. Hosts transform
  * every local stylesheet against the same project references, so a compilation
- * is reused while every file it read is unchanged.
+ * is reused while every file it read or looked for is unchanged.
  */
 function compileReferenceDefinitions(
   referenceFile: string,
@@ -534,7 +531,7 @@ function compileReferenceDefinitions(
 ): ReferenceDefinitions {
   const key = JSON.stringify([
     referenceFile, options.root ?? '', options.resolveReferenceResources === true, options.pruneNativeCSS === true,
-    options.preserveNativeSource ?? null, options.classes ?? null, Boolean(options.onDiagnostic)
+    options.preserveNativeSource ?? null, options.classes ?? null
   ])
   const cache = referenceDefinitions.get(baseManifest ?? withoutBaseManifest)
   const cached = cache?.get(key)
@@ -544,23 +541,21 @@ function compileReferenceDefinitions(
     cache!.delete(key)
     cache!.set(key, cached)
     for (const file of cached.observed) options.onDependency?.(file)
-    for (const diagnostic of cached.diagnostics) options.onDiagnostic?.(diagnostic)
+    noteResolutionProbes(cached.stamps.map(([file]) => file))
     return cached.result
   }
   const startedAt = Date.now()
   const observed: string[] = []
-  const diagnostics: MasterCSSDiagnostic[] = []
   const { mapReferences: _mapReferences, ...inherited } = options as CompileCSSManifestInternalOptions & { mapReferences?: unknown }
-  const compiled = compileCSSManifestFileInternal(referenceFile, {
+  const { result: compiled, probed } = collectResolutionProbes(() => compileCSSManifestFileInternal(referenceFile, {
     ...inherited,
     baseManifest,
     preserveNativeCSS: false,
     definitionsOnly: true,
     referenceResources: options.resolveReferenceResources,
     referenceStack: options.referenceStack,
-    onDependency: file => { observed.push(file); options.onDependency?.(file) },
-    ...(options.onDiagnostic ? { onDiagnostic: (diagnostic: MasterCSSDiagnostic) => { diagnostics.push(diagnostic); options.onDiagnostic!(diagnostic) } } : {})
-  })
+    onDependency: file => { observed.push(file); options.onDependency?.(file) }
+  }))
   const result: ReferenceDefinitions = {
     definitionSources: compiled.definitionSources,
     manifest: compiled.manifestReference ?? compiled.manifest,
@@ -568,20 +563,21 @@ function compileReferenceDefinitions(
     warnings: compiled.warnings
   }
   const read = [referenceFile, ...observed, ...compiled.dependencies]
-  const stamps = settledFileStamps(read, startedAt)
+  const stamps = settledFileStamps([...read, ...probed], startedAt)
   if (stamps) {
     let entries = cache
     if (!entries) referenceDefinitions.set(baseManifest ?? withoutBaseManifest, entries = new Map())
     entries.delete(key)
     if (entries.size >= REFERENCE_DEFINITIONS_CAPACITY) entries.delete(entries.keys().next().value!)
-    entries.set(key, { stamps, files: new Set(read.map(resolveComparablePath)), observed, diagnostics, result: Object.freeze({ ...result, definitionSources: deepFreeze(result.definitionSources) }) })
+    entries.set(key, { stamps, files: new Set(read.map(resolveComparablePath)), observed, result: Object.freeze({ ...result, definitionSources: deepFreeze(result.definitionSources) }) })
   }
   return result
 }
 
 function resolveCSSReferenceContext(
   references: CSSDirectiveReference[] | undefined,
-  options: CompileCSSManifestInternalOptions = {}
+  options: CompileCSSManifestInternalOptions = {},
+  graph?: Pick<PreparedCSSImportGraph, 'files'>
 ) {
   const dependencies: string[] = []
   const warnings: string[] = []
@@ -590,12 +586,14 @@ function resolveCSSReferenceContext(
   const definitionSources: CSSDefinitionSource[] = []
 
   for (const reference of references || []) {
-    const referenceFile = resolveCSSReferenceFile(reference, options)
+    const owner = () => cssReferenceOwner(reference, graph)
+    const referenceFile = resolveCSSReferenceFile(reference, options, owner)
     options.onDependency?.(referenceFile)
+    assertFileExists(referenceFile, owner())
     const comparableReferenceFile = resolveComparablePath(referenceFile)
     const stack = normalizeReferenceStack(options.referenceStack)
     if (stack.includes(comparableReferenceFile)) {
-      throw new Error(`Circular CSS reference: ${[...(options.referenceStack || []), referenceFile].join(' -> ')}`)
+      throw cssFileError(`Circular CSS reference: ${[...(options.referenceStack || []), referenceFile].join(' -> ')}`, owner())
     }
     const result = compileReferenceDefinitions(referenceFile, manifest, options)
     definitionSources.push(...(result.definitionSources || []))
@@ -618,12 +616,11 @@ function toCompileCSSManifestResult(
   options: CompileCSSManifestInternalOptions = {}
 ): CompileCSSManifestResult {
   const { manifestInput: _directiveManifestInput, ...directiveData } = result
-  const referenceContext = resolveCSSReferenceContext(result.references, options)
+  const referenceContext = resolveCSSReferenceContext(result.references, options, options.sourceText !== undefined && options.from ? { files: { [options.from]: options.sourceText } } : undefined)
   const definitionSources = [...referenceContext.definitionSources, ...(result.definitionSources || [])]
   const lowerResult = lowerCSSDirectivesWithBinding({ ...result, definitionSources }, {
     baseManifest: options.baseManifest && manifestOf(options.baseManifest),
     resolutionManifest: referenceContext.manifest && manifestOf(referenceContext.manifest),
-    onDiagnostic: options.onDiagnostic,
     sourceText: options.sourceText
   })
   const dependencies: string[] = []
@@ -640,7 +637,7 @@ function toCompileCSSManifestResult(
   return {
     ...directiveData,
     definitionSources: lowerResult.definitionSources,
-    notices: lowerResult.notices,
+    notices: [...(result.notices ?? []), ...(lowerResult.notices ?? [])],
     ...(lowerResult.css === undefined ? {} : { outputMappings: lowerResult.outputMappings ?? [] }),
     dependencies,
     manifest: lowerResult.manifest,
@@ -665,13 +662,13 @@ export function compileCSSManifestGraph(
     const references = parsed.references || []
     return options.mapReferences?.(file, source, references) ?? references
   })
-  const referenceContext = resolveCSSReferenceContext(references, options)
+  const referenceContext = resolveCSSReferenceContext(references, options, graph)
   const resourceDependencies: string[] = []
   const resourceURLs = options.referenceResources ? Object.fromEntries(Object.entries(graph.files).map(([file, source]) => [file,
-    Object.fromEntries(analyzeCSSDependencies(source).resources.flatMap(({ url }) => {
+    Object.fromEntries(analyzeCSSDependencies(source).resources.flatMap(({ url, start, end }) => {
       if (url.startsWith('/') || url.startsWith('#') || /^[a-z][a-z\d+.-]*:/i.test(url)) return []
       const resource = new URL(url, pathToFileURL(file))
-      const owner = fileURLToPath(resource)
+      const owner = withCSSFileOwner({ file, source, range: { start, end } }, () => localFilePath(resource))
       resourceDependencies.push(owner)
       options.onDependency?.(owner)
       return [[url, resource.href]]
@@ -695,8 +692,6 @@ export function compileCSSManifestGraph(
   directives.references = references.length ? references : undefined
   const dependencies = [...new Set([...directives.dependencies, ...referenceContext.dependencies, ...resourceDependencies])]
   const warnings = [...new Set([...directives.warnings, ...referenceContext.warnings])]
-  for (const warning of warnings) options.onDiagnostic?.(compilerWarningDiagnostic(warning))
-  noticeDiagnostics(directives.notices, options.onDiagnostic)
   const entry = compiled.stylesheets.find(sheet => sheet.id === compiled.entry)!
   const result = {
     ...directives, dependencies, warnings, css: entry.css, outputMappings: entry.outputMappings, sourceTexts: graph.files,
@@ -742,11 +737,21 @@ function compileCSSManifestFileInternal(file: string, options: CompileCSSManifes
   const graph = prepareCSSImportGraph(absoluteFile, undefined, {
     projectDir: options.root, onDependency: options.onDependency, resolveNodePackageImports: true
   }, analyzeCSSDependencies)
-  return compileCSSManifestGraph(graph, {
+  const result = compileCSSManifestGraph(graph, {
     ...options, preserveNativeCSS: options.preserveNativeCSS ?? true,
     from: absoluteFile,
     referenceStack: [...(options.referenceStack || []), absoluteFile]
   })
+  if (!options.definitionsOnly && options.preserveNativeCSS !== false) addUnique(result.warnings, retainedImportWarnings(graph, result.stylesheets))
+  return result
+}
+
+/** One string cannot hold a stylesheet whose import has to stay an import, so its rules are not in the result. */
+function retainedImportWarnings(graph: PreparedCSSImportGraph, stylesheets: readonly { id: string }[]) {
+  const retained = new Set(stylesheets.map(({ id }) => id))
+  retained.delete(graph.entry)
+  return graph.edges.filter(({ resolved }) => retained.has(resolved)).map(({ from, specifier }) =>
+    `The CSS keeps @import "${specifier}" of ${from} and omits the rules of that file. Pass \`delivery\` to compile and publish it as its own stylesheet.`)
 }
 
 export function compileCSSManifestFile(file: string, options: CompileCSSManifestOptions = {}): CompileCSSManifestResult {

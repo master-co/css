@@ -16,6 +16,13 @@ export function isCSSManifestRequest(id: string) {
   return extname(cleanCSSManifestRequest(id)) === '.css'
 }
 
+/** Project entries are file paths, where `?` and `#` belong to file and directory names. */
+export function assertProjectEntries(entries: readonly string[] | undefined) {
+  if (entries?.some(entry => extname(entry) !== '.css' && !isCSSManifestRequest(entry))) {
+    throw new TypeError('Master CSS project entries must be CSS files.')
+  }
+}
+
 export { resolveMasterCSSPackageEntryFile }
 
 export function hasMasterCSSManifestEntrypoint(source: string) {

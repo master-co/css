@@ -1,6 +1,7 @@
 import { validateRuleDeclarations, CSS_VALUE_CHECK, cssSyntaxStatus, CSS_SYNTAX_CHECK } from '@master/css-tooling/validator'
 import { MASTER_CSS_DIAGNOSTIC_VERSION, MasterCSSError, type MasterCSSDiagnostic } from '@master/css-schema'
 import type { MasterCSSCompileOptions } from './index'
+import { sourcePosition } from './file-errors'
 import type { CSSOutputMapping } from '@master/css-schema/css-directives'
 
 type OffsetRange = { readonly start: number, readonly end: number }
@@ -11,10 +12,6 @@ export interface ValidationSource {
   readonly mappings?: readonly CSSOutputMapping[]
   readonly sources?: Readonly<Record<string, string>>
   readonly locate?: (range: OffsetRange) => Origin | undefined
-}
-function position(text: string, offset: number) {
-  const lines = text.slice(0, offset).split(/\r\n?|\n/)
-  return { line: lines.length - 1, character: lines[lines.length - 1].length }
 }
 function origin(input: ValidationSource, range: OffsetRange): Origin | undefined {
   if (input.locate) return input.locate(range)
@@ -27,7 +24,7 @@ function origin(input: ValidationSource, range: OffsetRange): Origin | undefined
     const unchanged = mapping.generatedEnd !== undefined && text.slice(reference.range.start, reference.range.end) === input.css.slice(mapping.generatedStart, mapping.generatedEnd)
     const start = unchanged ? reference.range.start + range.start - mapping.generatedStart : reference.range.start
     const end = unchanged ? Math.min(reference.range.end, reference.range.start + range.end - mapping.generatedStart) : reference.range.end
-    return { source, range: { start: position(text, start), end: position(text, end) } }
+    return { source, range: { start: sourcePosition(text, start), end: sourcePosition(text, end) } }
   }
   return { source, ...(reference.loc ? { range: {
     start: { line: reference.loc.start.line - 1, character: reference.loc.start.column - 1 },

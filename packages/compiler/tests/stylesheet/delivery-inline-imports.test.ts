@@ -6,7 +6,7 @@ import { expect, test } from 'vitest'
 import { contentsManifest as defaultManifestJSON } from '../helpers/contents-manifest'
 import type { MasterCSSManifest } from '@master/css-schema/manifest'
 import { MasterCSSScanner } from '@master/css-tooling/scanner/node'
-import { createStylesheetCollection } from '../../src/stylesheet/index-public'
+import { createStylesheetCollection, describeLinkedStylesheet } from '../../src/stylesheet/index-public'
 
 const baseManifest = defaultManifestJSON as unknown as MasterCSSManifest
 const digest = (value: string) => createHash('sha256').update(value).digest('hex').slice(0, 16)
@@ -78,4 +78,12 @@ test('delivered inlining returns only stylesheets that retained boundaries still
   const css = expand(result.css)
   expect([...visited].sort()).toEqual([...assets.keys()].sort())
   expectOrdered(css, ['.from-master', '@import "https://remote.test/font.css";', '.remote', '.after'])
+})
+
+test('describes linked stylesheets without failing on URLs that do not parse', () => {
+  const css = '@import "http://[";@import "./listed.css";@import "./other.css";'
+  expect(describeLinkedStylesheet(css, '/assets/app.css', ['/assets/listed.css', 'http://['])).toEqual({
+    href: '/assets/app.css', css, imports: ['./listed.css']
+  })
+  expect(describeLinkedStylesheet(css, 'http://[').imports).toEqual([])
 })

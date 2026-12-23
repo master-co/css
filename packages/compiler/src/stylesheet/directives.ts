@@ -1,5 +1,5 @@
 import { SourcePolicy } from '@master/css-tooling/scanner/node'
-import { dirname, isAbsolute, relative, resolve } from 'node:path'
+import { dirname, isAbsolute, posix, relative, resolve, sep } from 'node:path'
 import fg from 'fast-glob'
 import {
   compileCSS,
@@ -53,16 +53,20 @@ export function hasStylesheetSourceDirectives(directives?: StylesheetDirectives)
   return Boolean(directives && (directives.include.length || directives.exclude.length))
 }
 
-function normalizePath(source: string) {
-  return source.replace(/\\/g, '/')
+/** A platform path with the separators globs use. Elsewhere than on Windows `\` is a character or a glob escape. */
+function toGlobSeparators(path: string) {
+  return sep === '\\' ? path.replaceAll(sep, '/') : path
 }
 
+/** The pattern relative to `cwd`: the declaring directory is a literal path, only the authored rest is a glob. */
 function normalizeSourcePattern(pattern: string, file?: string, cwd = process.cwd()) {
-  if (isAbsolute(pattern)) return normalizePath(relative(cwd, pattern) || '.')
+  if (isAbsolute(pattern)) return toGlobSeparators(relative(cwd, pattern) || '.')
   if (!file || file.includes('\0') || /^[a-z][a-z\d+.-]*:/i.test(file) && !/^[a-z]:[\\/]/i.test(file)) {
     throw new Error('Resolving @source requires the declaring stylesheet file or baseFile')
   }
-  return normalizePath(relative(cwd, resolve(cwd, dirname(file), pattern)) || '.')
+  const [, parents, rest] = /^((?:\.\.(?:\/|$))*)(.*?)\/?$/su.exec(posix.normalize(pattern))!
+  const directory = toGlobSeparators(relative(cwd, resolve(cwd, dirname(file), parents)))
+  return [directory && fg.escapePath(directory), rest === '.' ? '' : rest].filter(Boolean).join('/') || '.'
 }
 
 export function mergeStylesheetDirectives(...directives: (Partial<StylesheetDirectives> | undefined)[]) {

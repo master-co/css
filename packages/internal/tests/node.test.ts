@@ -52,6 +52,18 @@ describe('@master/css-internal/node', () => {
     expect(createVirtualDefaultManifestModulePathPattern().test(toVirtualDefaultManifestModulePath(root))).toBe(true)
   })
 
+  it('gives every CSS entry a distinct module file name within the file system limit', () => {
+    const file = path.join(path.sep, 'project', 'nested-directory/'.repeat(30), `${'主題 theme'.repeat(20)}.css`)
+    const paths = [file, path.join(path.sep, 'project/theme.css'), path.join(path.sep, 'project/src/theme.css')]
+      .map((entry) => toVirtualCSSManifestModulePath('/project', entry))
+    expect(new Set(paths).size).toBe(3)
+    for (const entry of paths) {
+      expect(path.basename(entry)).toMatch(/^[\w-]+\.[a-f0-9]{16}\.manifest\.js$/)
+      expect(Buffer.byteLength(path.basename(entry))).toBeLessThan(255)
+    }
+    expect(toVirtualCSSManifestModulePath('/project', file)).toBe(paths[0])
+  })
+
   it('hashes manifest asset file names', () => {
     expect(toHashedManifestAssetFileName('{"version":1}')).toMatch(/^master-css-manifest\.[a-f0-9]{8}\.json$/)
     expect(toHashedManifestAssetFileName('{"version":1}', 'manifest')).toMatch(/^manifest\.[a-f0-9]{8}\.json$/)

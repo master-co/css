@@ -4,6 +4,9 @@ import { createRequire } from 'node:module'
 import { dirname, extname, isAbsolute, relative, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
+import { cssFileError, withCSSFileOwner, type CSSFileOwner } from './file-errors'
+import { fileStats } from './file-stamps'
+
 const require = createRequire(import.meta.url)
 const MASTER_CSS_PACKAGE_ID = '@master/css'
 const MASTER_CSS_PACKAGE_IDS = new Set([MASTER_CSS_PACKAGE_ID, '@master/css-preset'])
@@ -24,7 +27,7 @@ export interface PrepareCSSImportGraphOptions {
   sourceMap?: string
 }
 
-type AnalyzeDependencies = (source: string) => { imports: { source: string }[] }
+type AnalyzeDependencies = (source: string) => { imports: { source: string, start: number, end: number }[] }
 
 /** Source supplied by a host loader; virtual IDs retain their null prefix. */
 export interface CSSImportSource {
@@ -44,33 +47,87 @@ export function normalizeStylesheetGraphID(id: string) {
   return id.startsWith('\0') ? id : resolve(id)
 }
 
-export function isExpandableImportSource(source: string, fromFile: string) {
+/** The paths resolutions looked for, while {@link collectResolutionProbes} runs one. */
+let probes: Set<string> | undefined
+
+function probe(file: string) {
+  probes?.add(file)
+  return existsSync(file)
+}
+
+/** Adds the paths a reused result depends on to the resolution that reuses it. */
+export function noteResolutionProbes(files: Iterable<string>) {
+  if (probes) for (const file of files) probes.add(file)
+}
+
+/**
+ * Runs a synchronous resolution and returns the package manifests and candidate
+ * files that decided it, including the missing ones: creating or editing one can
+ * change the result without changing any stylesheet it read.
+ */
+export function collectResolutionProbes<T>(run: () => T): { result: T, probed: ReadonlySet<string> } {
+  const outer = probes
+  const probed = probes = new Set<string>()
+  try {
+    return { result: run(), probed }
+  } finally {
+    probes = outer
+    noteResolutionProbes(probed)
+  }
+}
+
+/** A percent sign that starts no valid sequence is part of the name CSS gives a file. */
+function decodablePathname(pathname: string) {
+  return pathname.replace(/(?:%[\da-f]{2})+|%/gi, (run) => {
+    try {
+      // The bundler drops a decode whose result is unused, and its error with it.
+      return decodeURIComponent(run) && run
+    } catch {
+      return run.replaceAll('%', '%25')
+    }
+  })
+}
+
+/** The local file a stylesheet URL names. */
+export function localFilePath(url: URL) {
+  const file = new URL(url)
+  file.pathname = decodablePathname(url.pathname)
+  return fileURLToPath(file)
+}
+
+/** Whether the import graph inlines an import. A bare specifier is local only next to its importer. */
+export function isExpandableImportSource(source: string, fromFile?: string) {
   if (source.startsWith('/') || /^[a-z][a-z\d+.-]*:/i.test(source)) return false
-  if (extname(decodeURIComponent(new URL(source, 'file:///').pathname)).toLowerCase() !== '.css') return false
-  return source.startsWith('./') || source.startsWith('../') || existsSync(resolveRelativeCSSFile(source, fromFile))
+  if (extname(decodeURIComponent(decodablePathname(new URL(source, 'file:///').pathname))).toLowerCase() !== '.css') return false
+  return source.startsWith('./') || source.startsWith('../') || Boolean(fromFile && probe(resolveRelativeCSSFile(source, fromFile)))
 }
 
 /** The largest stylesheet the Node import graph reads, matching the Rust project loader. */
 const MAX_CSS_FILE_BYTES = 16 << 20
 
 /** Devices, FIFOs and huge files would read forever or exhaust memory. */
-export function readCSSFileSync(file: string) {
-  const stats = statSync(file)
-  if (!stats.isFile()) throw new Error(`CSS file is not a regular file: ${file}`)
-  if (stats.size > MAX_CSS_FILE_BYTES) throw new Error(`CSS file is larger than ${MAX_CSS_FILE_BYTES >> 20} MiB: ${file}`)
-  return readFileSync(file, 'utf8')
+export function readCSSFileSync(file: string, owner: CSSFileOwner = { file }) {
+  const stats = withCSSFileOwner(owner, () => statSync(file))
+  if (!stats.isFile()) throw cssFileError(`CSS file is not a regular file: ${file}`, owner)
+  if (stats.size > MAX_CSS_FILE_BYTES) throw cssFileError(`CSS file is larger than ${MAX_CSS_FILE_BYTES >> 20} MiB: ${file}`, owner)
+  return withCSSFileOwner(owner, () => readFileSync(file, 'utf8'))
+}
+
+/** Rejects a file a stylesheet names that does not exist, before anything reads it. */
+export function assertFileExists(file: string, owner: CSSFileOwner, kind = 'CSS file') {
+  if (!existsSync(file)) throw cssFileError(`${kind} not found: ${file} (ENOENT)`, owner)
 }
 
 /** Rejects existing resources that are not regular files; missing files stay the caller's error. */
 export function assertRegularResourceFile(file: string) {
-  const stats = statSync(file, { throwIfNoEntry: false })
+  const stats = fileStats(file)
   if (stats && !stats.isFile()) throw new Error(`Stylesheet resource is not a regular file: ${file}`)
 }
 
 export function resolveRelativeCSSFile(source: string, fromFile: string) {
   // CSS URLs use URL pathname encoding and request suffixes; the Node host owns
   // mapping these decoded CSS specifiers to local filesystem names.
-  return fileURLToPath(new URL(source, pathToFileURL(fromFile)))
+  return localFilePath(new URL(source, pathToFileURL(fromFile)))
 }
 
 const jsonFiles = new Map<string, { mtimeMs: number, size: number, value: unknown }>()
@@ -89,7 +146,7 @@ function findPackageRoot(entryFile: string, packageName: string) {
   let directory = dirname(entryFile)
   while (true) {
     const packageJSONFile = resolve(directory, 'package.json')
-    if (existsSync(packageJSONFile)) {
+    if (probe(packageJSONFile)) {
       try {
         const packageJSON = readJSONFile<CSSPackageJSON>(packageJSONFile)
         if (packageJSON.name === packageName) {
@@ -119,7 +176,7 @@ export function stylesheetResourceOwner(file: string): string {
   let directory = dirname(file)
   while (true) {
     const manifest = resolve(directory, 'package.json')
-    if (existsSync(manifest)) {
+    if (probe(manifest)) {
       try {
         const { name } = readJSONFile<CSSPackageJSON>(manifest)
         if (typeof name === 'string' && name) return `${name}/${relative(directory, file).replace(/\\/g, '/')}`
@@ -145,7 +202,7 @@ function findNodeModulesPackageRoot(baseDirectory: string, packageName: string) 
   const packagePath = packageName.split('/')
   while (true) {
     const packageJSONFile = resolve(directory, 'node_modules', ...packagePath, 'package.json')
-    if (existsSync(packageJSONFile)) {
+    if (probe(packageJSONFile)) {
       try {
         const packageJSON = readJSONFile<CSSPackageJSON>(packageJSONFile)
         if (packageJSON.name === packageName) {
@@ -165,11 +222,9 @@ function findNodeModulesPackageRoot(baseDirectory: string, packageName: string) 
 }
 
 function resolvePackageRoot(packageName: string, fromFile: string, projectDir?: string) {
-  const resolvedFromFile = resolve(projectDir || '', fromFile)
   const searchDirectories = [
     projectDir,
-    resolvedFromFile,
-    dirname(resolvedFromFile),
+    dirname(resolve(projectDir || '', fromFile)),
     process.cwd()
   ].filter((directory): directory is string => typeof directory === 'string')
 
@@ -203,14 +258,14 @@ function createProjectRequire(fromFile: string, projectDir?: string) {
   return createRequire(resolve(projectDir || dirname(fromFile), 'package.json'))
 }
 
-export function resolveMasterCSSPackageEntryFile(importSource: string, fromFile = process.cwd(), projectDir?: string) {
+export function resolveMasterCSSPackageEntryFile(importSource: string, fromFile = resolve('master.css'), projectDir?: string) {
   if (!MASTER_CSS_PACKAGE_IDS.has(importSource)) return
   const packageRoot = resolvePackageRoot(importSource, fromFile, projectDir)
   if (!packageRoot) return
   const styleEntry = getPackageStyleEntry(packageRoot.packageJSON)
   if (!styleEntry) return
   const styleFile = resolve(packageRoot.directory, styleEntry)
-  if (!existsSync(styleFile)) {
+  if (!probe(styleFile)) {
     throw new Error(`${importSource} CSS style entry was not found: ${styleFile}`)
   }
   return styleFile
@@ -336,24 +391,24 @@ function prepareCSSImportGraphFile(
   options: PrepareCSSImportGraphOptions,
   sourceOverride: string | undefined,
   analyzeDependencies: AnalyzeDependencies,
-  packageCSS = false
+  packageCSS = false,
+  importer?: CSSFileOwner
 ): void {
   const absoluteFile = resolve(file)
   options.onDependency?.(absoluteFile)
   if (packageCSS && !graph.packageFiles?.includes(absoluteFile)) (graph.packageFiles ??= []).push(absoluteFile)
-  if (sourceOverride === undefined && !existsSync(absoluteFile)) {
-    throw new Error(`CSS file not found: ${absoluteFile}`)
-  }
+  if (sourceOverride === undefined) assertFileExists(absoluteFile, importer ?? { file: absoluteFile })
   if (visited.has(absoluteFile)) return
   visited.add(absoluteFile)
 
-  const source = sourceOverride ?? readCSSFileSync(absoluteFile)
+  const source = sourceOverride ?? readCSSFileSync(absoluteFile, importer)
   graph.files[absoluteFile] = source
   ;(graph.resourceOwners ??= {})[absoluteFile] = stylesheetResourceOwner(absoluteFile)
   const analysis = analyzeDependencies(source)
   for (const importStatement of analysis.imports) {
     const importSource = importStatement.source
-    const imported = resolvePreparedImport(importSource, absoluteFile, options)
+    const statement = { file: absoluteFile, source, range: importStatement }
+    const imported = withCSSFileOwner(statement, () => resolvePreparedImport(importSource, absoluteFile, options))
     if (imported) {
       const importedFile = imported.file
       graph.edges.push({
@@ -361,7 +416,7 @@ function prepareCSSImportGraphFile(
         specifier: importSource,
         resolved: importedFile
       })
-      prepareCSSImportGraphFile(importedFile, graph, visited, options, undefined, analyzeDependencies, packageCSS || imported.packageCSS)
+      prepareCSSImportGraphFile(importedFile, graph, visited, options, undefined, analyzeDependencies, packageCSS || imported.packageCSS, statement)
     }
   }
 }
@@ -388,7 +443,7 @@ export async function prepareCSSImportGraphWithResolver(
     if (!isAbsolute(options.baseFile)) throw new TypeError('A stylesheet source baseFile must be an absolute filesystem path.')
     graph.baseFiles = { [graph.entry]: options.baseFile }
   }
-  const pending = [{ file: graph.entry, source: source as string | undefined, packageCSS: false }]
+  const pending: { file: string, source?: string, packageCSS: boolean, importer?: CSSFileOwner }[] = [{ file: graph.entry, source, packageCSS: false }]
   const visited = new Set<string>()
   while (pending.length) {
     options.signal?.throwIfAborted()
@@ -397,11 +452,14 @@ export async function prepareCSSImportGraphWithResolver(
     if (item.packageCSS && !graph.packageFiles?.includes(item.file)) (graph.packageFiles ??= []).push(item.file)
     if (visited.has(item.file)) continue
     visited.add(item.file)
-    const text = item.source ?? readCSSFileSync(item.file)
+    if (item.source === undefined) assertFileExists(item.file, item.importer ?? { file: item.file })
+    const text = item.source ?? readCSSFileSync(item.file, item.importer)
     graph.files[item.file] = text
     ;(graph.resourceOwners ??= {})[item.file] = stylesheetResourceOwner(graph.baseFiles?.[item.file] ?? item.file)
     const children: typeof pending = []
-    for (const { source: specifier } of analyzeDependencies(text).imports) {
+    for (const importStatement of analyzeDependencies(text).imports) {
+      const specifier = importStatement.source
+      const statement = { file: item.file, source: text, range: importStatement }
       const resolved = await resolveImport(specifier, item.file)
       options.signal?.throwIfAborted()
       if (resolved === null) continue
@@ -411,13 +469,13 @@ export async function prepareCSSImportGraphWithResolver(
       if (supplied?.baseFile && !isAbsolute(supplied.baseFile)) throw new TypeError('A stylesheet source baseFile must be an absolute filesystem path.')
       const importer = graph.baseFiles?.[item.file] ?? item.file
       const owner = supplied?.baseFile ?? (id as string)
-      const imported = resolved === undefined ? resolvePreparedImport(specifier, importer, options)
+      const imported = resolved === undefined ? withCSSFileOwner(statement, () => resolvePreparedImport(specifier, importer, options))
         : { file: normalizeStylesheetGraphID(id as string), packageCSS: isAbsolute(owner) && isResolvedPackageCSS(specifier, importer, owner, options.projectDir) }
       if (!imported) continue
       if (supplied?.baseFile) (graph.baseFiles ??= {})[imported.file] = supplied.baseFile
       if (supplied?.sourceMap) (graph.sourceMaps ??= {})[imported.file] = supplied.sourceMap
       graph.edges.push({ from: item.file, specifier, resolved: imported.file })
-      children.push({ file: imported.file, source: supplied?.source, packageCSS: item.packageCSS || imported.packageCSS })
+      children.push({ file: imported.file, source: supplied?.source, packageCSS: item.packageCSS || imported.packageCSS, importer: statement })
     }
     pending.push(...children.reverse())
   }

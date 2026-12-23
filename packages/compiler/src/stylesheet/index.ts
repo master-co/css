@@ -1,8 +1,8 @@
 import { compilePreparedStylesheet } from './compiled-source'
-import { compileRenderedDelivery } from './render-delivery'
+import { compileRenderedDelivery, renderDeliveredEntry } from './render-delivery'
 import { mapStylesheetError } from './source-context'
 import { registerDeliveredStylesheet, composeDeliveredStylesheets, compileStylesheetMetadata, compileDeliveredSource } from './delivery'
-import { prepareCSSImportGraph } from '../node-imports'
+import { isExpandableImportSource, normalizeStylesheetGraphID, prepareCSSImportGraph } from '../node-imports'
 import { pathToFileURL } from 'node:url'
 import {
   createManifestFromCSSResult,
@@ -59,7 +59,7 @@ const VIRTUAL_CSS_ID = 'virtual:master-utilities.css'
 const MASTER_CSS_MODULE_IDS = ['@master/css'] as const
 
 import { prepareSassSource } from './source'
-import type { StylesheetPreparationOptions } from './types'
+import type { PreparedStylesheetSource, StylesheetPreparationOptions } from './types'
 
 import type {
   SassModule,
@@ -117,7 +117,7 @@ function getStyleRequestSearchParams(id: string) {
   return queryStart === -1 ? new URLSearchParams() : new URLSearchParams(id.slice(queryStart + 1))
 }
 
-function getStyleRequestExtension(id: string) {
+export function getStyleRequestExtension(id: string) {
   const cleanExtension = extname(cleanStyleRequest(id))
   if (cleanExtension === '.css' || cleanExtension === '.scss' || cleanExtension === '.sass') {
     return cleanExtension
@@ -151,10 +151,6 @@ export function replaceStylesheetImports(source: string, replacement: string) {
     replaced = true
   }
   return { code, replaced }
-}
-
-function isExpandableStyleImportSource(source: string) {
-  return (source.startsWith('./') || source.startsWith('../')) && extname(source) === '.css'
 }
 
 function findImportStatements(source: string) {
@@ -253,6 +249,7 @@ function isStylesheetHostImport(importSource: string, masterImport: string) {
 export function createStylesheetHostSource(source: string, options: CreateStylesheetHostSourceOptions = {}) {
   const masterImport = options.masterImport || '@master/css'
   const masterSource = options.masterSource
+  const file = options.file && cleanStyleRequest(options.file)
   const hasMasterSource = Object.prototype.hasOwnProperty.call(options, 'masterSource')
   const cleanSource = removeMasterStyleDirectives(source).code
   const imports = findImportStatements(cleanSource)
@@ -266,7 +263,7 @@ export function createStylesheetHostSource(source: string, options: CreateStyles
       }
       continue
     }
-    if (!isExpandableStyleImportSource(importSource)) {
+    if (!isExpandableImportSource(importSource, file)) {
       preservedImports.push(importStatement.statement.trim())
     }
   }
@@ -299,10 +296,10 @@ export function prepareStylesheetSource(id: string, source: string, options: Sty
   return prepareSassSource(cleanStyleRequest(id), source, getStyleRequestExtension(id.startsWith('\0') && options.baseFile ? options.baseFile : id), options)
 }
 
-async function preprocessStylesheet(source: string, id: string, options: CompileStylesheetOptions) {
+async function preprocessStylesheet(source: string, id: string, options: CompileStylesheetOptions): Promise<Pick<PreparedStylesheetSource, 'source' | 'sourceMap' | 'dependencies'>> {
   const extension = getStyleRequestExtension(id)
-  if (extension !== '.scss' && extension !== '.sass') return source
-  return (await prepareStylesheetSource(id, source, options)).source
+  if (extension !== '.scss' && extension !== '.sass') return { source, dependencies: [] }
+  return await prepareStylesheetSource(id, source, options)
 }
 
 export async function compileStylesheet(
@@ -310,10 +307,10 @@ export async function compileStylesheet(
   source: string,
   options: CompileStylesheetOptions
 ): Promise<CompileCSSResult> {
-  const { result, finalizedResult, outputMap } = await compileStylesheetResult(id, source, options)
+  const { dependencies, result, finalizedResult, outputMap } = await compileStylesheetResult(id, source, options)
   return {
     ...result,
-    dependencies: finalizedResult.dependencies,
+    dependencies,
     warnings: finalizedResult.warnings,
     notices: finalizedResult.notices,
     css: finalizedResult.css,
@@ -324,7 +321,8 @@ export async function compileStylesheet(
 
 async function compileStylesheetResult(id: string, source: string, options: CompileStylesheetOptions, resolveImports = false) {
   const prepared = await prepareStylesheetSource(id, source, options)
-  return compilePreparedStylesheet(cleanStyleRequest(id), prepared.source, { ...options, sourceMap: options.sourceMap ?? prepared.sourceMap }, resolveImports)
+  const compiled = compilePreparedStylesheet(cleanStyleRequest(id), prepared.source, { ...options, sourceMap: options.sourceMap ?? prepared.sourceMap }, resolveImports)
+  return { ...compiled, dependencies: [...new Set([...prepared.dependencies, ...compiled.finalizedResult.dependencies])] }
 }
 
 export async function compileRenderedStylesheet(
@@ -348,7 +346,7 @@ export async function compileRenderedStylesheet(
     })
     return { ...result, dependencies: [...new Set([...prepared.dependencies, ...result.dependencies])] }
   }
-  const { compileOptions, finalizedResult, result, outputMap } = await compileStylesheetResult(id, source, options, true)
+  const { compileOptions, dependencies, finalizedResult, result, outputMap } = await compileStylesheetResult(id, source, options, true)
   const renderedCSS = renderCompiledManifestCSS({
     manifest: finalizedResult.resolutionManifestReference ?? finalizedResult.resolutionManifest,
     // Include expanded native mixin applications as well as parsed native CSS.
@@ -358,7 +356,7 @@ export async function compileRenderedStylesheet(
   })
   return {
     ...result,
-    dependencies: finalizedResult.dependencies,
+    dependencies,
     warnings: finalizedResult.warnings,
     notices: finalizedResult.notices,
     css: renderedCSS.css,
@@ -391,10 +389,10 @@ export async function createStyleEntryEmittedGlobals(
 
   for (const entry of [...new Set(entries)].sort()) {
     const filename = cleanStyleRequest(entry)
-    const source = await preprocessStylesheet(readFileSync(filename, 'utf-8'), filename, options)
-    const result = compileStylesheetMetadata(filename, source, { ...options, baseManifest, preserveNativeCSS: true })
+    const prepared = await preprocessStylesheet(readFileSync(filename, 'utf-8'), filename, options)
+    const result = compileStylesheetMetadata(filename, prepared.source, { ...options, baseManifest, preserveNativeCSS: true })
     if (!result) continue
-    for (const dependency of result.directives.dependencies) dependencies.add(cleanStyleRequest(dependency))
+    for (const dependency of [...prepared.dependencies, ...result.directives.dependencies]) dependencies.add(cleanStyleRequest(dependency))
     const renderedCSS = renderCompiledManifestCSS({
       manifest: result.manifest,
       nativeCSS: result.stylesheets.map(stylesheet => stylesheet.css),
@@ -441,12 +439,16 @@ export async function transformLocalStylesheet(
   } = options
   if (generatedGlobals !== 'inline' && generatedGlobals !== 'separate' && generatedGlobals !== 'shared') throw new TypeError('generatedGlobals must be inline, separate or shared.')
   if (options.delivery) {
-    const dependencies = new Set<string>()
-    const compiled = await compileDeliveredSource(cleanStyleRequest(id), await preprocessStylesheet(source, id, options), {
+    const prepared = await preprocessStylesheet(source, id, options)
+    const dependencies = new Set(prepared.dependencies)
+    const sourceMap = options.delivery.sourceMap ?? options.sourceMap ?? prepared.sourceMap
+    const compiled = await compileDeliveredSource(cleanStyleRequest(id), prepared.source, {
       ...compileOptions,
       preserveUnchangedNativeCSS,
-      delivery: { ...options.delivery, onDependency: file => { dependencies.add(file); options.delivery!.onDependency?.(file) } },
+      delivery: { ...options.delivery, sourceMap, onDependency: file => { dependencies.add(file); options.delivery!.onDependency?.(file) } },
       preserveNativeCSS: true
+    }).catch((error: unknown) => {
+      throw mapStylesheetError(error, normalizeStylesheetGraphID(cleanStyleRequest(id)), { baseFile: options.delivery!.baseFile ?? options.baseFile, sourceMap }, prepared.source)
     })
     if (!compiled) return { code: source, dependencies: preserveUnchangedNativeCSS ? [...dependencies] : [], transformed: false }
     const rendered = renderCompiledManifestCSS({
@@ -460,23 +462,24 @@ export async function transformLocalStylesheet(
     // equality proves the base manifest supplies the very same definitions.
     const sharedGlobals = generatedGlobals === 'shared' && Boolean(rendered.generatedCSS)
       && renderCompiledManifestCSS({ manifest: compileOptions.baseManifest, nativeCSS, includeGeneratedCSS: false, emittedGlobals }).generatedCSS === rendered.generatedCSS
-    const code = [compiled.directives.css, generatedGlobals !== 'separate' && !sharedGlobals && rendered.generatedCSS].filter(Boolean).join('\n\n')
+    const inlinesGlobals = generatedGlobals !== 'separate' && !sharedGlobals
+    const { css: code, sourceMap: codeMap } = renderDeliveredEntry(compiled, inlinesGlobals ? rendered : { ...rendered, generatedCSS: '' })
     return {
-      code, transformed: true, dependencies: compiled.directives.dependencies,
+      code, transformed: true, dependencies: [...new Set([...prepared.dependencies, ...compiled.directives.dependencies])],
       ...(sharedGlobals ? { sharedGlobals } : {}),
       ...(generatedGlobals === 'separate' && rendered.generatedCSS ? { globalStylesheet: { css: rendered.generatedCSS } } : {}),
-      stylesheets: compiled.stylesheets.filter(asset => asset.id !== compiled.entry).map(({ id, href, css }) => ({ id, href, css })),
+      stylesheets: compiled.stylesheets.filter(asset => asset.id !== compiled.entry).map(({ id, href, css, sourceMap }) => ({ id, href, css, sourceMap })),
       resources: compiled.resources,
-      result: { ...compiled.directives, css: code, generatedCSS: rendered.generatedCSS }
+      result: { ...compiled.directives, css: code, sourceMap: codeMap, generatedCSS: rendered.generatedCSS }
     }
   }
-  const { result, finalizedResult, outputMap } = await compileStylesheetResult(id, source, {
+  const { dependencies, result, finalizedResult, outputMap } = await compileStylesheetResult(id, source, {
     ...compileOptions,
     preserveNativeSource: compileOptions.preserveNativeSource ?? native,
     preserveNativeCSS: true
   })
   if (native && !hasStylesheetResourceReferences(finalizedResult.resolutionManifestReference ?? finalizedResult.resolutionManifest, finalizedResult.css || result.nativeCSS || '')) {
-    return { code: source, dependencies: finalizedResult.dependencies, transformed: false }
+    return { code: source, dependencies, transformed: false }
   }
   const renderedCSS = renderCompiledManifestCSS({
     manifest: finalizedResult.resolutionManifestReference ?? finalizedResult.resolutionManifest,
@@ -486,7 +489,7 @@ export async function transformLocalStylesheet(
   })
   const transformedResult = {
     ...result,
-    dependencies: finalizedResult.dependencies,
+    dependencies,
     warnings: finalizedResult.warnings,
     notices: finalizedResult.notices,
     css: generatedGlobals === 'separate' ? renderedCSS.nativeCSS : renderedCSS.css,
@@ -496,7 +499,7 @@ export async function transformLocalStylesheet(
   return {
     code: transformedResult.css || transformedResult.nativeCSS || '',
     ...(generatedGlobals === 'separate' && renderedCSS.generatedCSS ? { globalStylesheet: { css: renderedCSS.generatedCSS } } : {}),
-    dependencies: [...new Set([cleanStyleRequest(id), ...(transformedResult.dependencies || [])])],
+    dependencies: [...new Set([cleanStyleRequest(id), ...dependencies])],
     transformed: true,
     result: transformedResult
   }

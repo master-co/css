@@ -1,9 +1,22 @@
-import { mkdtempSync, realpathSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, realpathSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
-import { afterEach, expect, test } from 'vitest'
+import { dirname, join, sep } from 'node:path'
+import { afterEach, expect, test, vi } from 'vitest'
 import type { MasterCSSManifest } from '@master/css-schema/manifest'
+import { fileStampsCurrent, settledFileStamps } from '../src/file-stamps'
+import { assertRegularResourceFile, collectResolutionProbes, prepareCSSImportGraph } from '../src/node-imports'
+import { analyzeCSSDependencies } from '../src/node-compiler'
 import { loadBindingProjectManifest } from '../src/project/binding-project'
+
+// Bun throws ENOTDIR for a path below a file even with `throwIfNoEntry: false`; Node returns nothing.
+vi.mock('node:fs', async importOriginal => {
+  const fs = await importOriginal<typeof import('node:fs')>()
+  const statSync = (file: string, options?: { throwIfNoEntry?: boolean }) => {
+    if (fs.statSync(dirname(file), { throwIfNoEntry: false })?.isFile()) throw Object.assign(new Error(`ENOTDIR: not a directory, stat '${file}'`), { code: 'ENOTDIR' })
+    return fs.statSync(file, options)
+  }
+  return { ...fs, statSync, default: { ...fs, statSync } }
+})
 
 const baseManifest: MasterCSSManifest = { version: 6, languageVersion: 18 }
 const roots: string[] = []
@@ -52,4 +65,38 @@ test('never reuses a load of files written within the timestamp granularity', ()
   write(entry, '@theme { --color-brand: red; }', 0)
   const loaded = loadBindingProjectManifest(root, baseManifest, [entry])
   expect(loadBindingProjectManifest(root, baseManifest, [entry])).not.toBe(loaded)
+})
+
+test('a reused load follows files and package manifests that change what an import means', () => {
+  const root = project()
+  const entry = join(root, 'theme.css'), directory = join(root, 'node_modules/tokens')
+  const load = () => JSON.stringify(loadBindingProjectManifest(root, baseManifest, [entry]).manifest)
+  const style = (file: string) => write(join(directory, 'package.json'), JSON.stringify({ name: 'tokens', exports: { '.': { style: file } } }), file === './one.css' ? 60 : 30)
+  mkdirSync(directory, { recursive: true })
+  write(join(directory, 'one.css'), '@theme { --color-brand: red; }')
+  write(join(directory, 'two.css'), '@theme { --color-brand: blue; }')
+  write(entry, "@reference 'tokens';@import 'tokens';")
+  style('./one.css')
+  expect(load()).toContain('red')
+  style('./two.css')
+  expect(load()).toContain('blue')
+})
+
+test('a path below a file is a missing file in every runtime', () => {
+  const root = project()
+  const file = join(root, 'theme.css'), below = join(file, 'package.json')
+  write(file, '')
+  const stamps = settledFileStamps([file, below])!
+  expect(stamps[1]).toEqual([below, -1, -1])
+  expect(fileStampsCurrent(stamps)).toBe(true)
+  expect(() => assertRegularResourceFile(below)).not.toThrow()
+})
+
+test('packages are looked up from the directory of a stylesheet, not below the file', () => {
+  const root = project()
+  const entry = join(root, 'theme.css')
+  write(entry, '@import "@master/css";')
+  const { probed } = collectResolutionProbes(() => prepareCSSImportGraph(entry, undefined, { projectDir: root }, analyzeCSSDependencies))
+  expect(probed).toContain(join(root, 'node_modules/@master/css/package.json'))
+  expect([...probed].filter(file => file.startsWith(entry + sep))).toEqual([])
 })

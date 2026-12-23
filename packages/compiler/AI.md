@@ -46,6 +46,7 @@
 - `src/project/*`
 - `src/stylesheet/*`
 - `src/stylesheet/types.ts`
+- `src/file-errors.ts`: located errors for files a stylesheet names. `src/node-imports.ts` records the paths a resolution looked for, so cached references follow files created later.
 - `src/diagnostics/index.ts`
 - `crates/mastercss-compiler/src/directives.rs`
 - `crates/mastercss-compiler/src/manifest/*`

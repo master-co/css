@@ -1,6 +1,7 @@
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import fg from 'fast-glob'
 import { describe, expect, it } from 'vitest'
 import { MasterCSSScanner } from '../helpers/scanner'
 import { collectStylesheetDirectives, removeStylesheetDirectiveStatements } from '../../src/stylesheet/directives'
@@ -293,4 +294,22 @@ it('resolves every relative source against its declaring file and preserves sour
   for (const id of ['\0virtual:entry.css', 'virtual:entry.css', 'https://example.test/entry.css']) {
     expect(() => collectStylesheetDirectives(source, id, '/workspace')).toThrow('file or baseFile')
   }
+})
+
+it('treats the declaring directory as a path and only the authored pattern as a glob', () => {
+  const root = createFixture()
+  for (const directory of ['app/(shop)', 'app/[slug]', 'app/s']) {
+    mkdirSync(join(root, directory), { recursive: true })
+    writeFileSync(join(root, directory, 'page.tsx'), '')
+  }
+  const match = (file: string, source: string) => {
+    const { include, exclude } = collectStylesheetDirectives(source, join(root, file), root)
+    return fg.sync(include, { cwd: root, ignore: exclude }).sort()
+  }
+
+  expect(match('app/(shop)/shop.css', '@source "./**/*.tsx";')).toEqual(['app/(shop)/page.tsx'])
+  expect(match('app/[slug]/slug.css', '@source "**/*.tsx";')).toEqual(['app/[slug]/page.tsx'])
+  expect(match('app/[slug]/slug.css', '@source "../**/*.tsx"; @source not "./**";')).toEqual(['app/(shop)/page.tsx', 'app/s/page.tsx'])
+  // An authored escape stays a glob escape instead of a separator.
+  expect(match('app/a/a.css', '@source "../\\\\[slug\\\\]/*.tsx";')).toEqual(['app/[slug]/page.tsx'])
 })

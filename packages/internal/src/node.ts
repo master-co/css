@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+import { basename, dirname, join } from 'node:path'
 import {
   EMPTY_MANIFEST_JSON,
   VIRTUAL_MANIFEST_FILE
@@ -61,8 +61,10 @@ export function toVirtualModulePackageJSONPath(context: string) {
   return join(context, ...VIRTUAL_MODULE_DIR_SEGMENTS, 'package.json')
 }
 
-function encodeVirtualFilename(id: string) {
-  return Buffer.from(id).toString('base64url')
+/** Bounded, because an encoded absolute path can exceed the file name limit of the file system. */
+function encodeVirtualFilename(file: string) {
+  const name = basename(file, '.css').replace(/[^\w-]+/g, '-').slice(0, 64)
+  return `${name}.${createHash('sha256').update(file).digest('hex').slice(0, 16)}`
 }
 
 export function toVirtualCSSManifestModulePath(context: string, file: string) {

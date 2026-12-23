@@ -1,14 +1,15 @@
 /** @internal Filesystem preparation and standalone stylesheet asset composition. */
 import { existsSync, readFileSync, realpathSync } from 'node:fs'
 import { isAbsolute, resolve } from 'node:path'
-import { fileURLToPath, pathToFileURL } from 'node:url'
+import { pathToFileURL } from 'node:url'
 import { createCompilerBindingSessionSync } from '@master/css-binding/compiler/node'
-import { prepareCSSImportGraph, prepareCSSImportGraphWithResolver, normalizeStylesheetGraphID, assertRegularResourceFile, type PreparedCSSImportGraph, type CSSImportFileResolver } from '../node-imports'
-import { analyzeCSSDependencies, compileCSSReferences, inspectCSS, resolveCSSReferenceFile, mergeCSSDirectiveExtractionPolicy } from '../node-compiler'
+import { prepareCSSImportGraph, prepareCSSImportGraphWithResolver, normalizeStylesheetGraphID, assertFileExists, assertRegularResourceFile, localFilePath, collectResolutionProbes, noteResolutionProbes, type PreparedCSSImportGraph, type CSSImportFileResolver } from '../node-imports'
+import { analyzeCSSDependencies, compileCSSReferences, cssReferenceOwner, inspectCSS, resolveCSSReferenceFile, mergeCSSDirectiveExtractionPolicy } from '../node-compiler'
 import { collectStylesheetDirectives, mergeStylesheetDirectives, mergeStylesheetSourceOptions, hasStylesheetSourceDirectives, resolveStylesheetSourcePaths, hasLocalStyleDirectives } from './directives'
 import { hasStylesheetResourceReferences, renderCompiledManifestCSS } from './render'
 import { resolveReferenceOrigins } from './reference-origins'
 import { referenceFileInputs } from './reference-files'
+import { cssFileError, withCSSFileOwner } from '../file-errors'
 import { stylesheetOutputMap } from './output-map'
 import type { CSSOutputMapping } from '@master/css-schema/css-directives'
 import { MasterCSSError } from '@master/css-schema'
@@ -56,18 +57,23 @@ function prepareDelivery(graph: PreparedCSSImportGraph, delivery: StylesheetDeli
     if (!owner.startsWith('\0')) delivery.onDependency?.(owner)
     urls[file] = delivery.stylesheetURL(owner, owners[file] ? file : undefined)
     resourceURLs[file] = {}
-    for (const { url } of analyzeCSSDependencies(source).resources) {
+    for (const { url, start, end } of analyzeCSSDependencies(source).resources) {
       if (url.startsWith('/') || /^[a-z][a-z\d+.-]*:/i.test(url)) continue
       const baseFile = graph.baseFiles?.[file] ?? (isAbsolute(owner) ? owner : undefined)
       if (!baseFile) throw new TypeError(`Relative resource URL requires a source baseFile: ${owner}`)
       const original = new URL(url, pathToFileURL(baseFile))
-      const resourceFile = fileURLToPath(original)
-      // Hosts read and publish resource bytes; a device or FIFO would never finish.
-      assertRegularResourceFile(resourceFile)
+      const value = { file: owner, source, range: { start, end } }
+      const resourceFile = withCSSFileOwner(value, () => {
+        const file = localFilePath(original)
+        // Hosts read and publish resource bytes; a device or FIFO would never finish.
+        assertRegularResourceFile(file)
+        return file
+      })
       if (!metadataOnly) {
         delivery.onDependency?.(resourceFile)
         // Publication verifies assets; metadata collection leaves them to the host.
-        readFileSync(resourceFile)
+        assertFileExists(resourceFile, value, 'Stylesheet resource')
+        withCSSFileOwner(value, () => readFileSync(resourceFile))
       }
       const href = delivery.resourceURL(resourceFile)
       if (!metadataOnly) resources.set(resourceFile, { file: resourceFile, href })
@@ -105,10 +111,12 @@ function prepareGraphReferences(graph: PreparedCSSImportGraph, options: GraphOpt
   const stack = [...referenceStack, ...(entryFile.startsWith('\0') ? [] : [existsSync(entryFile) ? realpathSync(entryFile) : resolve(entryFile)])]
   const reference: GraphReferenceContext = { dependencies: [], warnings: [], resources: [] }
   for (const item of references) {
-    const file = resolveCSSReferenceFile(item, { root: options.projectDir })
+    const owner = () => cssReferenceOwner(item, graph)
+    const file = resolveCSSReferenceFile(item, { root: options.projectDir }, owner)
     delivery.onDependency?.(file)
+    assertFileExists(file, owner())
     const chain = [...stack, ...(item.file && !item.file.startsWith('\0') ? [existsSync(item.file) ? realpathSync(item.file) : resolve(item.file)] : [])]
-    if (chain.includes(realpathSync(file))) throw new Error(`Circular CSS reference: ${[...stack, file].join(' -> ')}`)
+    if (chain.includes(realpathSync(file))) throw cssFileError(`Circular CSS reference: ${[...stack, file].join(' -> ')}`, owner())
     // A reference graph is definition context that is never delivered, so its
     // package imports resolve like the project manifest's, whatever the host's.
     const compiled = compileReferenceGraph(file, reference.manifest ?? options.baseManifest, options, chain, metadataOnly)
@@ -145,7 +153,7 @@ const comparable = (file: string) => existsSync(file) ? realpathSync(file) : res
 /**
  * The definitions a graph reads from one `@reference`. Hosts deliver every local
  * stylesheet against the same project references, so a compilation is reused
- * while every file it read is unchanged. Graphs with resources are compiled
+ * while every file it read or looked for is unchanged. Graphs with resources are compiled
  * each time: their URLs belong to the delivering host.
  */
 function compileReferenceGraph(file: string, baseManifest: MasterCSSManifestSource | undefined, options: GraphOptions, chain: readonly string[], metadataOnly: boolean): CompiledReferenceGraph {
@@ -161,16 +169,18 @@ function compileReferenceGraph(file: string, baseManifest: MasterCSSManifestSour
     cache!.delete(key)
     cache!.set(key, cached)
     for (const dependency of cached.observed) delivery.onDependency?.(dependency)
+    noteResolutionProbes(cached.stamps.map(([file]) => file))
     return cached.result
   }
   const startedAt = Date.now()
   const observed: string[] = []
   const onDependency = (dependency: string) => { observed.push(dependency); delivery.onDependency?.(dependency) }
-  const referenceGraph = prepareCSSImportGraph(file, undefined, { projectDir: options.projectDir, onDependency, resolveNodePackageImports: true }, analyzeCSSDependencies)
-  const compiled = compileGraph(referenceGraph, {
-    ...options, referenceFiles: undefined, references: undefined, baseManifest, referenceContext: true,
-    delivery: { ...delivery, onDependency }
-  }, undefined, chain, {}, {}, [], metadataOnly)
+  const { result: compiled, probed } = collectResolutionProbes(() => compileGraph(
+    prepareCSSImportGraph(file, undefined, { projectDir: options.projectDir, onDependency, resolveNodePackageImports: true }, analyzeCSSDependencies), {
+      ...options, referenceFiles: undefined, references: undefined, baseManifest, referenceContext: true,
+      delivery: { ...delivery, onDependency }
+    }, undefined, chain, {}, {}, [], metadataOnly
+  ))
   const result: CompiledReferenceGraph = {
     manifest: compiled.manifest,
     dependencies: compiled.directives.dependencies,
@@ -178,7 +188,7 @@ function compileReferenceGraph(file: string, baseManifest: MasterCSSManifestSour
     resources: compiled.resources
   }
   const read = [file, ...observed, ...result.dependencies]
-  const stamps = !result.resources.length && settledFileStamps(read, startedAt)
+  const stamps = !result.resources.length && settledFileStamps([...read, ...probed], startedAt)
   if (stamps) {
     let entries = cache
     if (!entries) referenceGraphs.set(baseManifest ?? withoutBaseManifest, entries = new Map())

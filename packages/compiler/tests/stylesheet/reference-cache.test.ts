@@ -63,3 +63,14 @@ for (const delivered of [false, true]) {
     await expect(transform()).rejects.toThrow(/Circular CSS reference/)
   })
 }
+
+for (const delivered of [false, true]) test(`a reused ${delivered ? 'delivered ' : ''}reference follows a file created where it looked`, async () => {
+  const { root, tokens, card } = project()
+  write(tokens, "@import 'late.css'; @mixin --paint { color: red; }")
+  const transform = async () => (await transformStylesheet(card, '.card { @apply --paint; }', {
+    baseManifest, projectDir: root, referenceFiles: [tokens], transformNativeStylesheets: true, ...(delivered ? { delivery } : {})
+  })).dependencies
+  expect(await transform()).not.toContain(join(root, 'late.css'))
+  write(join(root, 'late.css'), '@theme { --color-brand: blue; }')
+  expect(await transform()).toContain(join(root, 'late.css'))
+})

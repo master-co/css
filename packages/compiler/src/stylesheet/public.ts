@@ -25,6 +25,7 @@ import {
   createExtractedCSSResult,
   createStyleEntryEmittedGlobals,
   createStylesheetHostSource,
+  getStyleRequestExtension,
   hasLocalStyleDirectives,
   isMasterCSSPackageStyleFile,
   isStylesheetRequest,
@@ -133,6 +134,8 @@ export interface MasterCSSStylesheetResolution {
 }
 
 export interface MasterCSSStylesheetHostOptions {
+  /** The stylesheet's file, which tells a bare import of a file next to it from a package import. */
+  readonly file?: string
   readonly masterImport?: string
   readonly masterSource?: string
   readonly signal?: AbortSignal
@@ -381,10 +384,12 @@ export async function compileRenderedStylesheet(
     } : {}),
     manifest: Object.freeze(result.manifest),
     emittedGlobals: freezeEmittedGlobals(result.emittedGlobals)
-  }), () => Object.freeze([
-    ...compileResultDiagnosticsInternal(result, options.onDiagnostic, options.validation, stylesheetValidationSource(result.css, id, result.sourceMap)),
-    ...validateCompiledCSS((result.stylesheets ?? []).map(asset => stylesheetValidationSource(asset.css, asset.id, asset.sourceMap)), options)
-  ]), options)
+  }), () => compileResultDiagnosticsInternal(
+    result,
+    // Delivered stylesheets include the entry, whose CSS is the result's.
+    (result.stylesheets ?? [{ css: result.css, id, sourceMap: result.sourceMap }]).map(asset => stylesheetValidationSource(asset.css, asset.id, asset.sourceMap)),
+    options
+  ), options)
 }
 
 export async function collectStylesheetEmittedGlobals(
@@ -419,6 +424,8 @@ export async function transformStylesheet(
     loadSass: compileOptions.loadSass as ((projectDir?: string) => SassModule) | undefined
   })
   options.signal?.throwIfAborted()
+  // Untransformed Sass is still for the host to compile; it is not CSS to validate.
+  const authoredSass = !result.transformed && ['.scss', '.sass'].includes(getStyleRequestExtension(id))
   return withDiagnostics(() => ({
     code: result.code,
     ...(result.globalStylesheet ? { globalStylesheet: Object.freeze({ ...result.globalStylesheet }) } : {}),
@@ -426,18 +433,19 @@ export async function transformStylesheet(
     ...(result.result?.sourceMap ? { sourceMap: result.result.sourceMap } : {}),
     dependencies: Object.freeze([...result.dependencies]),
     transformed: result.transformed,
-    ...(result.stylesheets ? { stylesheets: Object.freeze(result.stylesheets.map(asset => Object.freeze({ ...asset }))) } : {}),
+    ...(result.stylesheets ? { stylesheets: Object.freeze(result.stylesheets.map(({ id, href, css }) => Object.freeze({ id, href, css }))) } : {}),
     ...(result.resources ? { resources: Object.freeze(result.resources.map(asset => Object.freeze({ ...asset }))) } : {}),
     ...(result.result
       ? {
         compilation: toMasterCSSCompileResultInternal(
           result.result,
-          options.onDiagnostic,
-          options.validation
+          undefined,
+          undefined,
+          stylesheetValidationSource(result.result.css, id, result.result.sourceMap)
         )
       }
       : {})
-  }), () => validateCompiledCSS([stylesheetValidationSource(result.code, id, result.result?.sourceMap), ...(result.globalStylesheet ? [stylesheetValidationSource(result.globalStylesheet.css, id, result.globalStylesheet.sourceMap)] : []), ...(result.stylesheets ?? []).map(asset => stylesheetValidationSource(asset.css, asset.id, asset.sourceMap))], options), options)
+  }), () => compileResultDiagnosticsInternal(result.result ?? { warnings: [] }, [...(authoredSass ? [] : [stylesheetValidationSource(result.code, id, result.result?.sourceMap)]), ...(result.globalStylesheet ? [stylesheetValidationSource(result.globalStylesheet.css, id, result.globalStylesheet.sourceMap)] : []), ...(result.stylesheets ?? []).map(asset => stylesheetValidationSource(asset.css, asset.id, asset.sourceMap))], options), options)
 }
 
 /**
@@ -462,6 +470,10 @@ export class MasterCSSStylesheetCollection implements Disposable {
   #disposed = false
   #scanners = new Map<string, MasterCSSScanner>()
   #sourceIDs = new Map<string, string>()
+  /** Registrations and removals in call order; a slower, older registration must not undo a later one. */
+  #revision = 0
+  #clearedRevision = 0
+  #sourceRevisions = new Map<string, number>()
 
   private constructor() { }
 
@@ -490,6 +502,7 @@ export class MasterCSSStylesheetCollection implements Disposable {
         return result
       } } }
     }
+    const revision = ++this.#revision
     const previousSources = new Map(this.#sources)
     const stagedSources = new Map(previousSources)
     const nativeRegistrations: [string, string[]][] = []
@@ -511,6 +524,8 @@ export class MasterCSSStylesheetCollection implements Disposable {
     this.#compositionCache.clear()
     for (const [key, staged] of stagedSources) {
       if (previousSources.get(key) === staged) continue
+      if (revision < Math.max(this.#clearedRevision, this.#sourceRevisions.get(key) ?? 0)) return compilation
+      this.#sourceRevisions.set(key, revision)
       this.#sources.set(key, staged)
       this.#scanners.set(key, scanner)
       this.#sourceIDs.set(id, key)
@@ -522,9 +537,11 @@ export class MasterCSSStylesheetCollection implements Disposable {
   delete(id: string): boolean {
     this.assertActive()
     this.#compositionCache.clear()
-    const key = this.#sourceIDs.get(id) ?? normalizeStylesheetGraphID(cleanStyleRequest(id))
+    const key = this.#sourceKey(id)
+    this.#sourceRevisions.set(key, ++this.#revision)
     this.#sourceIDs.delete(id)
-    this.#scanners.get(key)?.removeOwner(key)
+    const scanner = this.#scanners.get(key)
+    if (scanner?.initialized) scanner.removeOwner(key)
     this.#scanners.delete(key)
     return this.#sources.delete(key)
   }
@@ -532,10 +549,17 @@ export class MasterCSSStylesheetCollection implements Disposable {
   clear(): void {
     this.assertActive()
     this.#compositionCache.clear()
+    this.#clearedRevision = ++this.#revision
+    this.#sourceRevisions.clear()
     for (const [id, scanner] of this.#scanners) { if (scanner.initialized) scanner.removeOwner(id) }
     this.#scanners.clear()
     this.#sourceIDs.clear()
     this.#sources.clear()
+  }
+
+  /** The key of a source, for any ID that registers it. */
+  #sourceKey(id: string) {
+    return this.#sourceIDs.get(id) ?? normalizeStylesheetGraphID(cleanStyleRequest(id))
   }
 
   async compose(
@@ -543,7 +567,7 @@ export class MasterCSSStylesheetCollection implements Disposable {
   ): Promise<MasterCSSStylesheetComposition> {
     this.assertActive()
     const { sourceIds, ...compileOptions } = abortableOptions(options)
-    const selected = sourceIds && new Set(sourceIds.map(cleanStyleRequest))
+    const selected = sourceIds && new Set(sourceIds.map(id => this.#sourceKey(id)))
     const sources = selected ? new Map([...this.#sources].filter(([id]) => selected.has(id))) : this.#sources
     let result = this.#compositionCache.get(options, sources)
     const cached = Boolean(result)

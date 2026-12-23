@@ -1,11 +1,12 @@
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
-import { expect, test } from 'vitest'
-import { MasterCSSError } from '@master/css-schema'
+import { describe, expect, test } from 'vitest'
+import { MasterCSSError, type MasterCSSDiagnostic } from '@master/css-schema'
 import { MasterCSSScanner } from '@master/css-tooling/scanner/node'
 import { createCompiler } from '../src/index'
-import { createStylesheetCollection } from '../src/stylesheet/index-public'
+import { compileManifestFileSync } from '../src/node'
+import { compileRenderedStylesheet, compileStylesheet, createStylesheetCollection, transformStylesheet } from '../src/stylesheet/index-public'
 
 const baseManifest = {
   mixins: [
@@ -76,4 +77,42 @@ test('collection reports removed directives using the original owner', async () 
     await expect(collection.register(scanner, entry, '@import "./child.css";@import \"@master/css\";', { baseManifest, projectDir: cwd }))
       .rejects.toMatchObject({ code: 'CSS_DIRECTIVE_ERROR', diagnostics: [expect.objectContaining({ source: child, range: rangeFor(source, '@contents') })] })
   } finally { await scanner.dispose(); collection.dispose(); rmSync(cwd, { recursive: true, force: true }) }
+})
+
+describe('every diagnostic is reported once and returned once', () => {
+  const manifest = { version: 6 as const, languageVersion: 18 as const }
+  const source = '@safelist keyframes "missing";\n.a{@source "./b.html";color:notacolor}@mixin --m{color:red}.b{@apply --m}'
+  const codes = ['COMPILER_WARNING', 'CSS_DIRECTIVE_ERROR', 'CSS_VALUE_UNKNOWN']
+  const delivery = { entryURL: '/entry.css', stylesheetURL: (file: string) => file, resourceURL: (file: string) => file }
+
+  async function observe(run: (options: { baseManifest: typeof manifest, onDiagnostic: (diagnostic: MasterCSSDiagnostic) => void }, file: string) => unknown) {
+    const root = mkdtempSync(join(tmpdir(), 'master-css-diagnostics-once-'))
+    try {
+      const file = join(root, 'entry.css'), reported: MasterCSSDiagnostic[] = []
+      writeFileSync(file, source)
+      const { diagnostics } = await run({ baseManifest: manifest, onDiagnostic: diagnostic => { reported.push(diagnostic) } }, file) as { diagnostics: readonly MasterCSSDiagnostic[] }
+      expect(diagnostics.map(({ code }) => code).sort()).toEqual(codes)
+      expect(reported).toEqual(diagnostics)
+      const ignored = diagnostics.find(({ code }) => code === 'CSS_DIRECTIVE_ERROR')!
+      expect(ignored).toMatchObject({ severity: 'warning', message: expect.stringContaining('@source has no effect inside a rule') })
+      expect(ignored.range?.start).toEqual({ line: 1, character: 3 })
+    } finally { rmSync(root, { recursive: true, force: true }) }
+  }
+
+  for (const [name, options] of [['', {}], [' with delivery', { delivery }]] as const) {
+    test(`compileManifestFileSync${name}`, () => observe((shared, file) => compileManifestFileSync(file, { ...shared, ...options })))
+    test(`compileStylesheet${name}`, () => observe((shared, file) => compileStylesheet(file, source, { ...shared, ...options })))
+    test(`compileRenderedStylesheet${name}`, () => observe((shared, file) => compileRenderedStylesheet(file, source, { ...shared, ...options })))
+    test(`transformStylesheet${name}`, () => observe((shared, file) => transformStylesheet(file, source, { ...shared, ...options })))
+  }
+  for (const binding of ['native', 'wasm'] as const) {
+    test(`compileManifest on ${binding}`, () => observe(async options => {
+      using compiler = await createCompiler({ binding })
+      return compiler.compileManifest(source, options)
+    }))
+    test(`compileStylesheets on ${binding}`, () => observe(async options => {
+      using compiler = await createCompiler({ binding })
+      return compiler.compileStylesheets({ graph: { entry: 'entry.css', files: { 'entry.css': source }, edges: [] }, urls: { 'entry.css': '/entry.css' }, ...options }, options)
+    }))
+  }
 })

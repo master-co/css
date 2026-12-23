@@ -162,6 +162,7 @@ export interface ResolveStylesheetImportGraphOptions {
 }
 
 export interface CreateStylesheetHostSourceOptions {
+  file?: string
   masterImport?: string
   masterSource?: string
 }

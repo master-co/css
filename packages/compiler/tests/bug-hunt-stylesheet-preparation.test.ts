@@ -152,3 +152,23 @@ test('prepared Sass maps resolve relative references from an imported partial', 
     expect(prepared.dependencies).toContain(partial)
   })
 })
+
+for (const delivered of [false, true]) test(`a local transform keeps the Sass sources with delivery=${delivered}`, async () => {
+  await fixture(async root => {
+    const id = join(root, 'card.scss'), partial = join(root, '_tokens.scss')
+    writeFileSync(partial, '$space: 2rem;')
+    const options = {
+      baseManifest: { version: 6 as const, languageVersion: 18 as const, mixins: [{ name: '--paint', body: [{ type: 'declaration' as const, property: 'width', value: [{ type: 'text' as const, value: 'auto' }] }] }] }, projectDir: root, transformNativeStylesheets: true,
+      ...(delivered ? { delivery: { entryURL: './card.css', stylesheetURL: (file: string) => file, resourceURL: (file: string) => file } } : {})
+    }
+    const source = '@use "tokens";\n\n.card { @apply --paint; padding: tokens.$space; color: notacolor; }'
+    const result = await stylesheets.transformStylesheet(id, source, options)
+    expect(result.dependencies).toContain(partial)
+    expect(result.diagnostics).toMatchObject([{ code: 'CSS_VALUE_UNKNOWN', source: id, range: { start: { line: 2 } } }])
+
+    const invalid = stylesheets.transformStylesheet(id, '@use "tokens";\n\n.card { @apply --missing; }', options)
+    await expect(invalid).rejects.toMatchObject({
+      code: 'CSS_DIRECTIVE_ERROR', diagnostics: [{ source: id, range: { start: { line: 2 } } }]
+    })
+  })
+})

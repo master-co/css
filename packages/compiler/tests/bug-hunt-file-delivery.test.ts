@@ -137,3 +137,23 @@ test('BH-0004 file delivery rejects missing resources and URL collisions before 
     expect(() => compileManifestFileSync(entry, options)).toThrow(/distinct delivery URL/)
   } finally { rmSync(root, { recursive: true, force: true }) }
 })
+
+test('an import kept without delivery is reported with the way to publish it', () => {
+  const root = mkdtempSync(join(tmpdir(), 'master-css-retained-import-'))
+  try {
+    const entry = join(root, 'entry.css'), child = join(root, 'child.css')
+    const delivery = { entryURL: '/entry.css', stylesheetURL: (file: string) => `/${basename(file)}`, resourceURL: (file: string) => `/${basename(file)}` }
+    const options = { root, baseManifest: { version: 6 as const, languageVersion: 18 as const } }
+    writeFileSync(child, '.child{color:red}')
+    writeFileSync(entry, '@import "./child.css";.entry{color:red}')
+    expect(compileManifestFileSync(entry, options).diagnostics).toEqual([])
+
+    // An external import after it keeps the child an import of its own.
+    writeFileSync(entry, '@import "./child.css";@import url(https://remote.test/a.css);.entry{color:red}')
+    const result = compileManifestFileSync(entry, options)
+    expect(result.css).not.toContain('.child')
+    expect(result.diagnostics).toMatchObject([{ severity: 'warning', code: 'COMPILER_WARNING' }])
+    for (const text of ['@import "./child.css"', entry, '`delivery`']) expect(result.diagnostics[0].message).toContain(text)
+    expect(compileManifestFileSync(entry, { ...options, delivery }).diagnostics).toEqual([])
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})

@@ -5,8 +5,13 @@ export const defaultBuildManifest = Object.freeze(
   defaultManifestJSON as unknown as MasterCSSManifest
 )
 
+/**
+ * Matches the text of every stylesheet the compiler accepts as a project entry.
+ * Text alone cannot rule out a comment or string, so a loader that this pattern
+ * selects must still ask the compiler.
+ */
 export function createManifestEntryPattern() {
-  return /(?:@master\s+entry\s*;|@import\s+(?:url\(\s*)?(['"])@master\/css\1\s*\)?[^;]*;)/
+  return /@import(?:\s|\/\*[\s\S]*?\*\/)*(?:(['"])@master\/css\1|url\(\s*(['"]?)@master\/css\2\s*\))/i
 }
 
 export function cleanManifestStylesheetRequest(id: string) {

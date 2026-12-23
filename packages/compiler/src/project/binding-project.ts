@@ -4,12 +4,14 @@ import type { MasterCSSManifest } from '@master/css-schema/manifest'
 import {
   analyzeCSSDependencies,
   compileCSS,
+  cssReferenceOwner,
   resolveCSSReferenceFile,
   stripWindowsExtendedPathPrefix
 } from '../node-compiler'
-import { realpathSync } from 'node:fs'
+import { existsSync, realpathSync } from 'node:fs'
 import { isAbsolute, join, relative, resolve, sep } from 'node:path'
-import { prepareCSSImportGraph } from '../node-imports'
+import { assertFileExists, collectResolutionProbes, prepareCSSImportGraph } from '../node-imports'
+import { cssFileError } from '../file-errors'
 import type { MasterCSSProjectSourceGraph } from './options'
 import { fileStampsCurrent, settledFileStamps, type FileStamp } from '../file-stamps'
 import { deepFreeze } from '../deep-freeze'
@@ -25,7 +27,10 @@ function prepareManifestGraph(entry: string, projectDir: string, onDependency?: 
     if (visited.has(file)) continue
     visited.add(file)
     for (const reference of compileCSS(graph.files[file], { from: file }).references || []) {
-      const target = resolveCSSReferenceFile(reference, { root: projectDir })
+      const owner = () => cssReferenceOwner(reference, graph)
+      const target = resolveCSSReferenceFile(reference, { root: projectDir }, owner)
+      onDependency?.(target)
+      assertFileExists(target, owner())
       const referenced = prepareCSSImportGraph(target, undefined, { projectDir, onDependency, resolveNodePackageImports: true }, analyzeCSSDependencies)
       graph.edges.push({ from: file, specifier: reference.source, resolved: referenced.entry }, ...referenced.edges)
       Object.assign(graph.files, referenced.files)
@@ -81,7 +86,7 @@ const projectManifests = new WeakMap<MasterCSSManifest, Map<string, CachedProjec
 /**
  * Build hosts without a watcher of their own, such as the Next and Webpack
  * loaders, load the project manifest for every stylesheet they transform.
- * Reuse a load while its entries and every file it read are unchanged.
+ * Reuse a load while its entries and every file it read or looked for are unchanged.
  */
 export function loadBindingProjectManifest(
   projectDir: string,
@@ -102,11 +107,11 @@ export function loadBindingProjectManifest(
   }
   const startedAt = Date.now()
   const observed: string[] = []
-  const result = loadProjectManifestNow(projectDir, baseManifest, resolvedEntries, file => {
+  const { result, probed } = collectResolutionProbes(() => loadProjectManifestNow(projectDir, baseManifest, resolvedEntries, file => {
     observed.push(file)
     onDependency?.(file)
-  }, includeSourceGraph)
-  const stamps = settledFileStamps([...result.entries, ...observed, ...result.dependencies], startedAt)
+  }, includeSourceGraph))
+  const stamps = settledFileStamps([...result.entries, ...observed, ...result.dependencies, ...probed], startedAt)
   if (stamps) {
     if (!cache) projectManifests.set(baseManifest, cache = new Map())
     cache.delete(key)

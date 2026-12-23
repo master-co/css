@@ -570,3 +570,20 @@ test('projects immutable native registrations from imported CSS for tooling', as
     }
   } finally { rmSync(root, { recursive: true, force: true }) }
 })
+
+test('loads a project whose path contains URL delimiters', async () => {
+  // Windows reserves `?` in file names.
+  for (const name of process.platform === 'win32' ? ['c#'] : ['c#', 'a?b', 'a?b#c.css']) {
+    const root = join(createFixture(), name)
+    try {
+      mkdirSync(root)
+      writeFileSync(join(root, 'index.css'), '@import "@master/css"; @import "./theme.css";')
+      writeFileSync(join(root, 'theme.css'), '@theme { --color-brand: #123456; }')
+      const options = { root, entries: await findCSSManifestEntryFiles(root), baseManifest: defaultManifest }
+      expect(options.entries, name).toEqual([join(root, 'index.css')])
+      for (const result of [await loadProjectManifest(options), loadProjectManifestSync(options)]) {
+        expect(JSON.stringify(result.manifest), name).toContain('#123456')
+      }
+    } finally { rmSync(join(root, '..'), { recursive: true, force: true }) }
+  }
+})

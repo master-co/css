@@ -3,7 +3,7 @@ import {
   type MasterCSSDiagnostic
 } from '@master/css-schema'
 import { resolve } from 'node:path'
-import { findCSSManifestEntryFilesSync, isCSSManifestRequest } from './entries'
+import { assertProjectEntries, findCSSManifestEntryFilesSync } from './entries'
 import {
   type MasterCSSProjectCompileOptions,
   type MasterCSSProjectDiscoveryOptions,
@@ -23,14 +23,6 @@ export type {
 
 function throwIfAborted(signal: AbortSignal | undefined) {
   signal?.throwIfAborted()
-}
-
-function assertStylesheetEntries(entries: readonly string[] | undefined) {
-  for (const entry of entries ?? []) {
-    if (!isCSSManifestRequest(entry)) {
-      throw new TypeError('Master CSS project entries must be CSS files.')
-    }
-  }
 }
 
 function warningDiagnostic(message: string): MasterCSSDiagnostic {
@@ -73,7 +65,7 @@ export async function loadProjectManifest(
   options: MasterCSSProjectLoadOptions
 ): Promise<MasterCSSProjectResult> {
   throwIfAborted(options.signal)
-  assertStylesheetEntries(options.entries)
+  assertProjectEntries(options.entries)
   const result = loadBindingProjectManifest(
     resolve(options.root ?? process.cwd()),
     options.baseManifest,

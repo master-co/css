@@ -245,8 +245,8 @@ scopes are media, supports, and layers. Other wrapper scopes and invalid namespa
 or import placement currently produce diagnostics. This API returns assets;
 Vite production builds publish these assets automatically. Vite development CSS
 entries serve retained graph assets through the development server; virtual/local
-composition paths and graph lifecycle coverage remain incomplete. Webpack
-asset publishing is not integrated with this delivery path.
+composition paths and graph lifecycle coverage remain incomplete. The Webpack
+integration emits these assets with its compilation.
 
 `collectStylesheetEmittedGlobals()` compiles the managed import/reference graph
 without flattening it. Qualified local imports may retain external imports in
@@ -315,9 +315,10 @@ Relative resource URLs are rewritten for their original source owner and retain
 query strings and fragments. Reference-only stylesheets are not published.
 `preserveNativeCSS` defaults to `true`, retaining raw native CSS alongside compiled
 native `@apply` and its conditions. Set it to `false` to omit raw native rules.
-Omitting `delivery` continues to use the single-string file path, whose
-external-import limitations remain; other build and `--no-export` consumers
-still require their own asset publishing integration.
+Omitting `delivery` continues to use the single-string file path. A local import
+that must stay an import, for example because an external import follows it, is
+then missing from `css`; a warning in `diagnostics` names each one. Other build and
+`--no-export` consumers still require their own asset publishing integration.
 
 ## Browser compilation
 
@@ -357,9 +358,10 @@ compiling shared definitions. A qualified local import containing an external
 import can therefore supply definitions without fetching that external CSS.
 `@reference` supplies definitions for composition and contributes dependencies;
 its native rules, standalone utility classes, and source policies are not imported.
-Relative `@source` and `@source not` patterns beginning with `./` or `../` resolve
-from the file that declares them, including imported files. Bare patterns resolve
-from the project root. Explicit project entries merge in the supplied order.
+Every relative `@source` and `@source not` pattern, bare or beginning with `./` or
+`../`, resolves from the file that declares it, including imported files. Only the
+authored pattern is a glob; the declaring directory matches literally, so folders
+such as `(shop)` and `[slug]` work. Explicit project entries merge in the supplied order.
 These APIs return a manifest and metadata; they do not publish native CSS assets.
 
 These are cohesive compiler host responsibilities.
@@ -411,7 +413,13 @@ Project loading and compilation options accept `onDependency(file)` in both asyn
 and synchronous APIs. The callback observes each CSS file once per operation,
 before reading it, including a missing import or `@reference` target. Hosts can
 retain attempted dependencies when loading throws and retry after a file changes.
-Manifest results and compiler diagnostics keep their existing semantics.
+Manifest results and compiler diagnostics keep their existing semantics. A missing or
+unreadable import, reference or resource and a circular reference throw
+`CSS_IMPORT_ERROR` with a diagnostic at the statement or URL that names the file. A
+circular import throws the same code and names the stylesheet.
+
+Every API reports each diagnostic once: `onDiagnostic` receives the entries of
+`diagnostics` in the same order.
 
 ### Stylesheet source maps
 

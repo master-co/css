@@ -1,5 +1,5 @@
 import { stylesheetValidationSource } from './stylesheet/output-map'
-import { validateCompiledCSS, assertValidationOptions } from './value-validation'
+import { assertValidationOptions } from './value-validation'
 import {
   MasterCSSCompiler,
   bindCompilerSessionInternal,
@@ -103,8 +103,11 @@ export function compileManifestFileSync(
       preserveNativeCSS: options.preserveNativeCSS ?? true
     })
     return Object.freeze({
-      ...toMasterCSSCompileManifestResultInternal({ ...result.directives, manifest: result.manifest, directives: result.directives }, options.onDiagnostic, options.validation),
-      diagnostics: validateCompiledCSS(result.stylesheets.map(asset => stylesheetValidationSource(asset.css, asset.id, undefined, asset.outputMappings)), options),
+      ...toMasterCSSCompileManifestResultInternal(
+        { ...result.directives, manifest: result.manifest, directives: result.directives },
+        options,
+        result.stylesheets.map(asset => stylesheetValidationSource(asset.css, asset.id, undefined, asset.outputMappings))
+      ),
       entry: result.entry,
       stylesheets: Object.freeze(result.stylesheets.map(asset => Object.freeze({ ...asset }))),
       resources: Object.freeze(result.resources.map(asset => Object.freeze({ ...asset })))
@@ -112,8 +115,7 @@ export function compileManifestFileSync(
   }
   return toMasterCSSCompileManifestResultInternal(
     compileCSSManifestFile(file, { ...options, baseManifest: manifestOf(options.baseManifest) }),
-    options.onDiagnostic,
-    options.validation
+    options
   )
 }
 
