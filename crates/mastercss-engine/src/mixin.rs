@@ -87,11 +87,36 @@ fn validate_argument(
             Some(MixinParameterSyntax::String) => "a quoted string",
             _ => "a custom identifier",
         };
-        Err(format!(
-            "Argument {} must be {expected}; found {value}",
-            parameter.name
+        Err(concat_text!(
+            "Argument ",
+            parameter.name,
+            " must be ",
+            expected,
+            "; found ",
+            value
         ))
     }
+}
+
+/// `message` with the authored position of the definition it is about.
+fn defined_at(
+    message: String,
+    name: &str,
+    source: Option<&mastercss_schema::CssDirectiveSourceReference>,
+) -> String {
+    let Some(source) = source else {
+        return message;
+    };
+    let file = source.file.as_deref().unwrap_or("stylesheet.css");
+    let position = source.loc.as_ref().map_or_else(String::new, |loc| {
+        concat_text!(
+            ":",
+            decimal(loc.start.line as usize),
+            ":",
+            decimal(loc.start.column as usize)
+        )
+    });
+    concat_text!(message, "; ", name, " defined at ", file, position)
 }
 
 /// Validate the final registry, including unused definitions. Generation being
@@ -133,22 +158,23 @@ fn visit_definition<'a>(
     if done.contains(name) {
         return Ok(());
     }
-    if !visiting.insert(name) {
-        return Err(format!("Recursive mixin call involving {name}"));
-    }
     let definition = registry
         .get(name)
         .ok_or_else(|| format!("Unknown mixin {name}"))?;
+    let fail = |message: String| defined_at(message, name, definition.source.as_ref());
+    if !visiting.insert(name) {
+        return Err(fail(format!("Recursive mixin call involving {name}")));
+    }
     let mut names = HashSet::default();
     for parameter in &definition.parameters {
         if !parameter.name.starts_with("--") || !names.insert(&parameter.name) {
-            return Err(format!(
+            return Err(fail(format!(
                 "Invalid or duplicate parameter {} in {name}",
                 parameter.name
-            ));
+            )));
         }
         if let Some(default) = &parameter.default {
-            validate_mixin_argument(parameter, default)?;
+            validate_mixin_argument(parameter, default).map_err(fail)?;
         }
     }
     let parameters = definition
@@ -168,7 +194,7 @@ fn visit_definition<'a>(
                 } => {
                     let target_definition = registry
                         .get(target.as_str())
-                        .ok_or_else(|| format!("Unknown mixin {target}"))?;
+                        .ok_or_else(|| fail(format!("Unknown mixin {target}")))?;
                     if arguments.len() > target_definition.parameters.len()
                         || target_definition
                             .parameters
@@ -176,16 +202,18 @@ fn visit_definition<'a>(
                             .skip(arguments.len())
                             .any(|parameter| parameter.default.is_none())
                     {
-                        return Err(format!("Incorrect argument count for {target} in {name}"));
+                        return Err(fail(format!(
+                            "Incorrect argument count for {target} in {name}"
+                        )));
                     }
                     if !same_element
                         && arguments
                             .iter()
                             .any(|value| references_parameters(value, &parameters))
                     {
-                        return Err(format!(
+                        return Err(fail(format!(
                             "Mixin parameters cannot be passed across elements in {name}"
-                        ));
+                        )));
                     }
                     visit_definition(target, registry, visiting, done)?;
                     if let Some(contents) = contents {
@@ -199,14 +227,16 @@ fn visit_definition<'a>(
                     pending.push((body, same_element))
                 }
                 MixinNode::Declaration { property, .. } if names.contains(property) => {
-                    return Err(format!("Mixin parameter {property} cannot be reassigned"));
+                    return Err(fail(format!(
+                        "Mixin parameter {property} cannot be reassigned"
+                    )));
                 }
                 MixinNode::Declaration { value, .. }
                     if !same_element && references_parameters(value, &parameters) =>
                 {
-                    return Err(format!(
+                    return Err(fail(format!(
                         "Mixin parameters cannot be used across elements in {name}"
-                    ));
+                    )));
                 }
                 _ => {}
             }
@@ -274,18 +304,7 @@ pub fn validate_utility_identifiers(
                 " requires static strings, identifiers, integers or parameters; write dynamic names in native CSS"
             )
         };
-        return Err(match &recipe.source {
-            Some(source) => concat_text!(
-                message,
-                "; ",
-                recipe.name,
-                " defined at ",
-                source.file.as_deref().unwrap_or("stylesheet.css"),
-                ":",
-                decimal(source.range.start as usize)
-            ),
-            None => message,
-        });
+        return Err(defined_at(message, &recipe.name, recipe.source.as_ref()));
     }
     Ok(())
 }
@@ -803,22 +822,11 @@ pub fn expand_mixin_with_contents(
         contents.as_ref(),
     ) {
         let definition = expansion.stack.last().map(String::as_str).unwrap_or(name);
-        let location = expansion
+        let source = expansion
             .registry
             .get(definition)
             .and_then(|definition| definition.source.as_ref());
-        return Err(match location {
-            Some(source) => concat_text!(
-                message,
-                "; ",
-                definition,
-                " defined at ",
-                source.file.as_deref().unwrap_or("stylesheet.css"),
-                ":",
-                decimal(source.range.start as usize)
-            ),
-            None => message,
-        });
+        return Err(defined_at(message, definition, source));
     }
     Ok(expansion.output)
 }

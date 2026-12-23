@@ -6,6 +6,11 @@
 /// every branch in turn, written out as the branch's text. Engine templates
 /// are compound selectors there; the compiler flattens arbitrary nesting with
 /// [`distribute_nesting_selector`].
+///
+/// A type selector written after `&` leads its compound: `&div` is `div.parent`. Where a
+/// compound holds more than `&`, a parent that cannot join it stays in `:is()`: a complex
+/// one, or one that starts with a type selector. A name that starts with `-` or `_` is no
+/// type selector here: `&-item` extends the parent's text.
 pub fn replace_nesting_selector(source: &str, parent: &str) -> Option<String> {
     use crate::CssSyntaxKind;
     let mut result = String::with_capacity(source.len());
@@ -13,7 +18,8 @@ pub fn replace_nesting_selector(source: &str, parent: &str) -> Option<String> {
     let mut cursor = 0;
     let branches = split_selector_list(parent);
     if branches.len() > 1 && branches.iter().any(|branch| has_pseudo_element(branch)) {
-        let distributed = split_selector_list(source)
+        let leading = replace_nesting_selector(source, "&");
+        let distributed = split_selector_list(leading.as_deref().unwrap_or(source))
             .into_iter()
             .map(|branch| substitute_nesting_branches(branch, &branches))
             .collect::<Option<Vec<_>>>();
@@ -26,14 +32,30 @@ pub fn replace_nesting_selector(source: &str, parent: &str) -> Option<String> {
     } else {
         parent.to_owned()
     };
-    for token in crate::tokenize_css_syntax(source) {
+    let tokens = crate::tokenize_css_syntax(source);
+    for (index, token) in tokens.iter().enumerate() {
         match token.kind {
             CssSyntaxKind::Delim('[') => attributes += 1,
             CssSyntaxKind::Delim(']') => attributes = attributes.saturating_sub(1),
             CssSyntaxKind::Delim('&') if attributes == 0 => {
                 result.push_str(&source[cursor..token.bytes.start]);
-                result.push_str(&parent);
                 cursor = token.bytes.end;
+                let joined = follows_compound_part(&tokens, index);
+                let leading = type_selector_after(&tokens, index)
+                    .filter(|range| !joined && !extends_parent_text(source, range));
+                if let Some(range) = &leading {
+                    result.push_str(&source[range.clone()]);
+                    cursor = range.end;
+                }
+                if (joined || leading.is_some())
+                    && (!is_compound_selector(&parent) || starts_with_type_selector(&parent))
+                {
+                    result.push_str(":is(");
+                    result.push_str(&parent);
+                    result.push(')');
+                } else {
+                    result.push_str(&parent);
+                }
             }
             _ => {}
         }
@@ -43,6 +65,56 @@ pub fn replace_nesting_selector(source: &str, parent: &str) -> Option<String> {
     }
     result.push_str(&source[cursor..]);
     Some(result)
+}
+
+/// Whether another part of the same compound touches the token before it, as in `.x&`.
+fn follows_compound_part(tokens: &[crate::CssSyntaxToken<'_>], index: usize) -> bool {
+    use crate::CssSyntaxKind;
+    index
+        .checked_sub(1)
+        .map(|previous| &tokens[previous])
+        .is_some_and(|previous| {
+            previous.bytes.end == tokens[index].bytes.start
+                && !matches!(
+                    previous.kind,
+                    CssSyntaxKind::Function(_)
+                        | CssSyntaxKind::Delim('(' | ',' | '>' | '+' | '~' | '|')
+                )
+        })
+}
+
+/// Whether the name after an `&` extends the parent's text, as `&-item` and `&__item` do.
+fn extends_parent_text(source: &str, name: &std::ops::Range<usize>) -> bool {
+    source[name.start..].starts_with(['-', '_'])
+}
+
+/// The type or universal selector that touches the token after it, with its namespace:
+/// `div`, `*`, `svg|a` or `|a`.
+fn type_selector_after(
+    tokens: &[crate::CssSyntaxToken<'_>],
+    index: usize,
+) -> Option<std::ops::Range<usize>> {
+    use crate::CssSyntaxKind;
+    let touching = |index: usize| {
+        tokens
+            .get(index + 1)
+            .filter(|next| next.bytes.start == tokens[index].bytes.end)
+    };
+    let name = |index: usize| {
+        touching(index).filter(|next| {
+            matches!(
+                next.kind,
+                CssSyntaxKind::Ident(_) | CssSyntaxKind::Delim('*')
+            )
+        })
+    };
+    let start = tokens[index].bytes.end;
+    let first = name(index);
+    let separator = index + usize::from(first.is_some());
+    let qualified = touching(separator)
+        .filter(|next| next.kind == CssSyntaxKind::Delim('|'))
+        .and_then(|_| name(separator + 1));
+    Some(start..qualified.or(first)?.bytes.end)
 }
 
 /// Byte ranges of the actual CSS nesting tokens in `source`, in order, each with
@@ -111,7 +183,6 @@ pub const DISTRIBUTED_SELECTOR_LIMIT: usize = 64;
 /// compound (`& + &`, `.x &`) or a type selector would not lead its compound
 /// (`.x&` under `div`). A type selector after `&` (`&div`) moves before it.
 pub fn distribute_nesting_selector(source: &str, parents: &[&str]) -> Option<Vec<String>> {
-    use crate::CssSyntaxKind;
     let ranges = nesting_selector_ranges(source);
     if ranges.is_empty() || ranges.iter().any(|(_, nested)| *nested) {
         return None;
@@ -128,23 +199,8 @@ pub fn distribute_nesting_selector(source: &str, parents: &[&str]) -> Option<Vec
         .iter()
         .map(|(range, _)| {
             let index = tokens.iter().position(|token| token.bytes == *range);
-            let before = index
-                .and_then(|index| index.checked_sub(1))
-                .map(|index| &tokens[index])
-                .filter(|token| token.bytes.end == range.start)
-                .is_some_and(|token| {
-                    !matches!(token.kind, CssSyntaxKind::Delim('>' | '+' | '~' | ','))
-                });
-            let after = index
-                .and_then(|index| tokens.get(index + 1))
-                .filter(|token| token.bytes.start == range.end)
-                .filter(|token| {
-                    matches!(
-                        token.kind,
-                        CssSyntaxKind::Ident(_) | CssSyntaxKind::Delim('*')
-                    )
-                })
-                .map(|token| token.bytes.clone());
+            let before = index.is_some_and(|index| follows_compound_part(&tokens, index));
+            let after = index.and_then(|index| type_selector_after(&tokens, index));
             (range.start == leading, before, after)
         })
         .collect::<Vec<_>>();
@@ -361,6 +417,17 @@ pub fn split_selector_list(source: &str) -> Vec<&str> {
     branches
 }
 
+/// Whether the selector of a nested rule in a mixin body has a valid structure, checked
+/// where [`replace_nesting_selector`] puts its type selectors: `&*` and `&div` are valid.
+/// One that cannot lead its compound is not, as in `.x&div`.
+pub fn valid_nested_selector_structure(source: &str) -> bool {
+    valid_selector_structure(
+        replace_nesting_selector(source, "&")
+            .as_deref()
+            .unwrap_or(source),
+    )
+}
+
 /// Reject definite token-structure errors without a browser capability allowlist.
 pub fn valid_selector_structure(source: &str) -> bool {
     use crate::CssSyntaxKind;
@@ -368,8 +435,9 @@ pub fn valid_selector_structure(source: &str) -> bool {
         return false;
     }
     let tokens = crate::tokenize_css_syntax(source);
-    // A number outside any function's arguments is never part of a selector:
-    // `&.5` lexes as a number, and `[open]1` leaves one after the attribute.
+    // These are never part of a selector outside a function's arguments or an attribute:
+    // `&.5` lexes as a number, `[open]1` leaves one after the attribute, and `:hover%`
+    // ends in a delimiter that only values or attribute matchers use.
     let mut open = Vec::<usize>::new();
     for (index, token) in tokens.iter().enumerate() {
         while open.last().is_some_and(|close| *close <= index) {
@@ -381,6 +449,8 @@ pub fn valid_selector_structure(source: &str) -> bool {
                 CssSyntaxKind::Number(_)
                     | CssSyntaxKind::Dimension(_, _)
                     | CssSyntaxKind::Percentage(_)
+                    | CssSyntaxKind::String(_)
+                    | CssSyntaxKind::Delim('%' | '$' | '^' | '=' | '?' | '`')
             )
         {
             return false;
@@ -420,14 +490,17 @@ pub fn valid_selector_structure(source: &str) -> bool {
                 return false;
             }
             // The universal selector starts a compound: `&*` is not one.
-            CssSyntaxKind::Delim('*')
-                if index > 0
-                    && tokens[index - 1].bytes.end == token.bytes.start
-                    && !matches!(
-                        tokens[index - 1].kind,
-                        CssSyntaxKind::Function(_)
-                            | CssSyntaxKind::Delim('(' | ',' | '>' | '+' | '~' | '|')
-                    ) =>
+            CssSyntaxKind::Delim('*') if follows_compound_part(&tokens, index) => return false,
+            // So does a type selector: `&div` would name another class.
+            CssSyntaxKind::Delim('&')
+                if tokens.get(index + 1).is_some_and(|next| {
+                    next.bytes.start == token.bytes.end
+                        && match next.kind {
+                            CssSyntaxKind::Ident(_) => !extends_parent_text(source, &next.bytes),
+                            CssSyntaxKind::Delim('|') => !source[next.bytes.end..].starts_with('|'),
+                            _ => false,
+                        }
+                }) =>
             {
                 return false;
             }
@@ -456,66 +529,9 @@ pub fn valid_selector_structure(source: &str) -> bool {
     true
 }
 
-/// Shared compiler/manifest boundary check. CSS support is intentionally not tested.
-pub fn valid_mode_selector(selector: &str) -> bool {
-    use crate::CssSyntaxKind;
-    let tokens = crate::tokenize_css_syntax(selector);
-    if tokens.is_empty() || !valid_selector_structure(selector) {
-        return false;
-    }
-    let mut attributes = 0_u32;
-    for (index, token) in tokens.iter().enumerate() {
-        match &token.kind {
-            CssSyntaxKind::Function(_) | CssSyntaxKind::Delim('(' | '[')
-                if token.close.is_none() =>
-            {
-                return false;
-            }
-            CssSyntaxKind::Delim('[') => attributes += 1,
-            CssSyntaxKind::Delim(']') => attributes = attributes.saturating_sub(1),
-            CssSyntaxKind::Delim('{' | '}' | ';' | '@') => return false,
-            CssSyntaxKind::Delim(':') if attributes == 0 => {
-                match tokens.get(index + 1).map(|token| &token.kind) {
-                    Some(CssSyntaxKind::Delim(':')) => return false,
-                    Some(CssSyntaxKind::Ident(name))
-                        if ["before", "after", "first-line", "first-letter"]
-                            .iter()
-                            .any(|item| name.eq_ignore_ascii_case(item)) =>
-                    {
-                        return false;
-                    }
-                    _ => {}
-                }
-            }
-            _ => {}
-        }
-    }
-    true
-}
-
-pub fn valid_mode_name(name: &str) -> bool {
-    !name.is_empty()
-        && name != "-"
-        && !name.starts_with(|c: char| c.is_ascii_digit())
-        && !name
-            .strip_prefix('-')
-            .is_some_and(|s| s.starts_with(|c: char| c.is_ascii_digit()))
-        && name.chars().all(crate::is_name_code_point)
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
-    #[test]
-    fn mode_names_are_css_names() {
-        for name in ["dark", "high-contrast", "暗色", "dark·mode", "☃"] {
-            assert!(valid_mode_name(name), "{name}");
-        }
-        for name in ["", "-", "1dark", "-1dark", "dark mode", "dark!"] {
-            assert!(!valid_mode_name(name), "{name}");
-        }
-    }
-
     #[test]
     fn unknown_pseudos_skip_escapes_attributes_and_vendor_names() {
         assert_eq!(unknown_pseudos(r".flex\:col:col"), [":col"]);
@@ -544,6 +560,71 @@ mod tests {
             replace_nesting_selector(r#"[data-label="&"]"#, ".parent"),
             None
         );
+    }
+
+    #[test]
+    fn a_type_selector_after_the_nesting_selector_leads_its_compound() {
+        for (source, parent, expected) in [
+            ("&div", ".a", "div.a"),
+            ("&h1, &h2", ".a", "h1.a, h2.a"),
+            (".x &div:hover", ".a", ".x div.a:hover"),
+            ("&*", ".a", "*.a"),
+            ("&svg|a", ".a", "svg|a.a"),
+            ("&*|*", ".a", "*|*.a"),
+            ("&|a", ".a", "|a.a"),
+            (":is(&div,.y)", ".a", ":is(div.a,.y)"),
+            ("&div", "&", "div&"),
+            // A parent that cannot join the compound stays in `:is()`.
+            ("&div", ".x .a", "div:is(.x .a)"),
+            ("&div", ".a>b", "div:is(.a>b)"),
+            ("&h1", "div.a", "h1:is(div.a)"),
+            ("&h1", "*|b", "h1:is(*|b)"),
+            ("&div", ".a,.b", "div:is(.a,.b)"),
+            ("&div", r".a\>b:not(.c > .d)", r"div.a\>b:not(.c > .d)"),
+            ("div&", ".x .a", "div:is(.x .a)"),
+            (".x&", "div.a", ".x:is(div.a)"),
+            (".x&", ".a", ".x.a"),
+            ("&", ".x .a", ".x .a"),
+            ("& &", ".x .a", ".x .a .x .a"),
+            (":not(&)", ".x .a", ":not(.x .a)"),
+            // Every branch of a list with a pseudo-element takes it.
+            ("&div", ".a:hover,.a::before", "div.a:hover,div.a::before"),
+            // A name that extends the parent's text is no type selector.
+            ("&-item", ".a", ".a-item"),
+            ("&__item", ".a", ".a__item"),
+        ] {
+            assert_eq!(
+                replace_nesting_selector(source, parent).as_deref(),
+                Some(expected),
+                "{source} in {parent}"
+            );
+        }
+    }
+
+    #[test]
+    fn a_nested_selector_is_valid_where_its_type_selector_can_lead() {
+        for selector in [
+            "&*", "&div", "&*|*", "div&", "&div&", ".x &*", "> a", "&-a", ".x&-a",
+        ] {
+            assert!(valid_nested_selector_structure(selector), "{selector}");
+        }
+        for selector in [
+            ".x&div",
+            "&&div",
+            "&&*",
+            ":is(.x&div)",
+            "&div*",
+            "& >",
+            "&,",
+            "",
+        ] {
+            assert!(!valid_nested_selector_structure(selector), "{selector}");
+        }
+        // A class's own suffix is not moved: `block*` and `block_&div` are no classes.
+        for selector in ["&*", "& &div", "&:is(&div)", "& &svg|a", "& &|a", "& &|"] {
+            assert!(!valid_selector_structure(selector), "{selector}");
+        }
+        assert!(valid_selector_structure("& &:hover, .x&, &-a, [a='&div']"));
     }
 }
 
@@ -705,6 +786,28 @@ mod structure_tests {
             "&:has(a>)",
             "&>+a",
             "&.a,",
+        ] {
+            assert!(!valid_selector_structure(selector), "{selector}");
+        }
+    }
+
+    #[test]
+    fn value_and_attribute_tokens_stay_in_functions_and_attributes() {
+        for selector in [
+            "&:lang(\"en\")",
+            "&:future(50%,a=b,c?)",
+            "&[a^=b][c$=\"d\"][e|=f]",
+        ] {
+            assert!(valid_selector_structure(selector), "{selector}");
+        }
+        for selector in [
+            "&:hover%",
+            "&:hover$",
+            "&:hover^",
+            "&:hover=a",
+            "&:hover?",
+            "&:hover`",
+            "&:hover'a'",
         ] {
             assert!(!valid_selector_structure(selector), "{selector}");
         }

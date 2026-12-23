@@ -5,8 +5,14 @@
 CSS syntax and value-grammar checks for compiler and tooling reports: token
 structure, value status against mdn-data with css-tree's patch, declarations of
 rules with UTF-16 ranges, and css-tree-shaped grammar errors. It is a port of
-css-tree's parser, generator and lexer, so results match `@eslint/css-tree` 4.1.2;
-`tests/parity.rs` holds fixtures recorded from that release.
+css-tree's parser, generator and lexer; `tests/parity.rs` holds fixtures recorded
+from `@eslint/css-tree` 4.1.2. Results differ only where css-tree contradicts a CSS
+specification: `tests/corrections.rs` covers those cases, and a changed fixture
+entry needs a specification that justifies it.
+
+`invalid` fails strict compiles and lint, so it needs proof. Syntax the grammar does
+not know, a match that hits the iteration limit and nesting beyond the parser's
+depth limit are `unknown`.
 
 Grammar knowledge is a report, never permission to generate a declaration.
 

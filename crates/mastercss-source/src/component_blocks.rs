@@ -126,9 +126,51 @@ pub(super) fn expression_end(source: &str, from: usize, close: &str) -> Option<u
             b'/' if bytes.get(cursor + 1) == Some(&b'*') => {
                 cursor = cursor + 2 + source[cursor + 2..].find("*/")? + 1;
             }
+            b'/' => cursor = regex_end(source, cursor).unwrap_or(cursor + 1) - 1,
             _ => {}
         }
         cursor += 1;
+    }
+    None
+}
+
+/// The index after the regular expression that starts at `slash`, or `None` when that `/`
+/// divides or closes a tag. A regular expression follows an operator or a keyword and ends
+/// on its line, so a wrong guess cannot hide the rest of a script.
+pub(super) fn regex_end(source: &str, slash: usize) -> Option<usize> {
+    const MAX_LEN: usize = 1 << 12;
+    let before = source[..slash].trim_end();
+    match before.chars().next_back() {
+        Some(')' | ']' | '}' | '"' | '\'' | '`' | '<') => return None,
+        Some(last) if last.is_alphanumeric() || matches!(last, '_' | '$') => {
+            let word = before
+                .rsplit(|c: char| !(c.is_alphanumeric() || matches!(c, '_' | '$')))
+                .next()?;
+            #[rustfmt::skip]
+            let keyword = matches!(
+                word,
+                "await" | "case" | "delete" | "do" | "else" | "in" | "instanceof" | "new" | "of"
+                    | "return" | "throw" | "typeof" | "void"
+            );
+            if !keyword {
+                return None;
+            }
+        }
+        _ => {}
+    }
+    let mut class = false;
+    let mut escaped = false;
+    let body = &source.as_bytes()[slash + 1..];
+    for (index, byte) in body.iter().take(MAX_LEN).enumerate() {
+        match byte {
+            b'\n' => return None,
+            _ if escaped => escaped = false,
+            b'\\' => escaped = true,
+            b'[' => class = true,
+            b']' => class = false,
+            b'/' if !class => return Some(slash + 1 + index + 1),
+            _ => {}
+        }
     }
     None
 }
@@ -168,7 +210,7 @@ fn template_literal_end(source: &str, from: usize) -> Option<usize> {
 
 /// The index of the `>` that ends an opening tag, skipping quoted attribute values and,
 /// in Svelte, `{expression}` values, which may contain `>` and quotes.
-fn opening_tag_end(source: &str, from: usize, template: Template) -> Option<usize> {
+pub(super) fn opening_tag_end(source: &str, from: usize, template: Template) -> Option<usize> {
     let bytes = source.as_bytes();
     let mut quote = None;
     let mut cursor = from;
@@ -194,7 +236,7 @@ fn opening_tag_end(source: &str, from: usize, template: Template) -> Option<usiz
 }
 
 /// The start and end of `</name>` after `from`.
-fn closing_tag(source: &str, from: usize, name: &str) -> Option<(usize, usize)> {
+pub(super) fn closing_tag(source: &str, from: usize, name: &str) -> Option<(usize, usize)> {
     let bytes = source.as_bytes();
     let mut scan = from;
     while let Some(offset) = source[scan..].find("</") {

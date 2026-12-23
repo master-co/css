@@ -143,6 +143,59 @@ fn animation_declarations_do_not_register_native_keyframes() {
 }
 
 #[test]
+fn a_class_that_assigns_an_animation_token_uses_the_keyframes_it_names() {
+    let manifest = include_str!("../../../../packages/preset/src/default-manifest.json");
+    for class_name in [
+        "(--animate-fade:pulse_1s)",
+        "(--animate-fade:pulse_1s)!",
+        "(--animate-fade:pulse_1s):hover@sm",
+        "(--animate-fade:var(--animate-pulse))",
+    ] {
+        let mut engine = EngineSession::create(manifest).unwrap();
+        engine
+            .ensure_class_rules(["animate-fade", class_name])
+            .unwrap();
+        let css = engine.css_text();
+        assert!(css.contains("@keyframes fade"), "{class_name}");
+        assert!(css.contains("@keyframes pulse"), "{class_name}");
+        assert!(!css.contains("@keyframes float"), "{class_name}");
+        engine.delete_class_rules([class_name]).unwrap();
+        assert!(
+            !engine.css_text().contains("@keyframes pulse"),
+            "{class_name}"
+        );
+    }
+    let keyframes = |engine: &EngineSession| engine.css_text().matches("@keyframes").count();
+    // A math function is a time or a count, never a name.
+    let mut engine = EngineSession::create(manifest).unwrap();
+    engine
+        .ensure_class_rules(["(animation:fade_hypot(3s,4s)_pow(2,2))"])
+        .unwrap();
+    assert_eq!(keyframes(&engine), 1);
+    // An unknown value may name any definition; other tokens name none.
+    let mut engine = EngineSession::create(manifest).unwrap();
+    let definitions = engine.keyframe_definitions().unwrap().len();
+    engine
+        .ensure_class_rules(["(--animate-fade:var(--external))"])
+        .unwrap();
+    assert_eq!(keyframes(&engine), definitions);
+    let mut engine = EngineSession::create(manifest).unwrap();
+    engine
+        .ensure_class_rules(["(--color-red:rgb(1,2,3))", "(--name:pulse)"])
+        .unwrap();
+    assert_eq!(keyframes(&engine), 0);
+    // A property a stylesheet assigns names its keyframes, but an unknown value is no animation.
+    engine
+        .ensure_stylesheet_resources(".card{--motion:fade 1s;--tint:red}")
+        .unwrap();
+    engine
+        .ensure_class_rules(["(--motion:pulse_1s)", "(--tint:rgb(1,2,3))"])
+        .unwrap();
+    assert!(engine.css_text().contains("@keyframes pulse"));
+    assert_eq!(keyframes(&engine), 1);
+}
+
+#[test]
 fn native_keyframe_values_retain_theme_dependencies_as_stylesheet_usage() {
     let manifest = r##"{"version":6,"languageVersion":18,"variables":{"color":[{"key":"primary","values":[{"path":[":root,:host"],"value":"#ff0"}]}]},"theme":[{"type":"rule","prelude":":root,:host","children":[{"type":"declaration","name":"color-primary","value":"#ff0"}]}]}"##;
     let mut engine = EngineSession::create(manifest).unwrap();
@@ -397,11 +450,37 @@ fn rejects_selector_suffixes_that_are_not_selectors() {
         "hidden,.a",
         "block:hover,",
         "(display:block)+",
+        "block:hover%",
+        "block:hover'a'",
+        // A word after `!` or a tag name in a later branch would join the class name.
+        "block!important",
+        "block!foo:hover",
+        "(display:block)!important",
+        "block:hover,a",
+        "block>a,b",
+        "(display:block):hover,b",
+        "block:hover,|a",
+        // A condition is missing after the last `@`.
+        "block@",
+        "block:hover@",
+        "(display:block)@",
     ] {
         let mut engine = EngineSession::create(manifest).unwrap();
         engine.ensure_class_rules([class_name]).unwrap();
         assert_eq!(engine.css_text(), "", "{class_name}");
+        let diagnostics = engine.inspect(class_name).unwrap().diagnostics;
+        // `,` starts no suffix, so `hidden,.a` names no utility at all.
+        let expected = usize::from(class_name != "hidden,.a");
+        assert_eq!(diagnostics.len(), expected, "{class_name}");
     }
+    let mut engine = EngineSession::create(manifest).unwrap();
+    engine
+        .ensure_class_rules(["block!:hover,>a", "block:is(a,b)!"])
+        .unwrap();
+    assert_eq!(
+        engine.css_text(),
+        "@layer utilities{.block\\:is\\(a\\,b\\)\\!:is(a,b){display:block!important}.block\\!\\:hover\\,\\>a:hover,.block\\!\\:hover\\,\\>a>a{display:block!important}}"
+    );
     let mut engine = EngineSession::create(manifest).unwrap();
     engine
         .ensure_class_rules(["block+div", "block>*", "hidden.a,.b", "block_*"])

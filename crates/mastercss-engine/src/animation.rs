@@ -203,10 +203,7 @@ fn parse_names(value: &str, names_only: bool, result: &mut AnimationReferences) 
                 let function = name.to_ascii_lowercase();
                 if matches!(function.as_str(), "steps" | "cubic-bezier" | "linear") {
                     used.insert("timing");
-                } else if !matches!(
-                    function.as_str(),
-                    "calc" | "min" | "max" | "clamp" | "round" | "mod" | "rem" | "abs" | "sign"
-                ) {
+                } else if !crate::value_syntax::is_math_function(name) {
                     result.retain_all = true;
                 }
                 if let Some(close) = token.close {

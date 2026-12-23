@@ -44,6 +44,12 @@ pub(crate) fn compile_manifest(manifest: &MasterCssManifest) -> Result<Program, 
     utility_definitions.reverse();
     super::validate_utilities(&mixins, &utility_definitions)
         .map_err(EngineError::InvalidManifest)?;
+    for mixin in &mut mixins {
+        lead_type_selectors(&mut mixin.body);
+    }
+    for utility in &mut utility_definitions {
+        lead_type_selectors(&mut utility.recipe.body);
+    }
     let (compiled_variables, compiled_variable_order) =
         compile_variables(manifest.variables.as_ref())?;
     let custom_media = manifest
@@ -99,6 +105,29 @@ pub(crate) fn compile_manifest(manifest: &MasterCssManifest) -> Result<Program, 
         crate::custom_media_branches(query).map_err(EngineError::InvalidManifest)?;
     }
     Ok(program)
+}
+
+/// Writes each type selector before the `&` it follows, `&div` as `div&`, so the
+/// JavaScript engine only has to place the parent.
+fn lead_type_selectors(nodes: &mut [mastercss_schema::MixinNode]) {
+    use mastercss_schema::MixinNode;
+    for node in nodes {
+        match node {
+            MixinNode::Rule { selector, body } => {
+                if let Some(leading) = mastercss_lexer::replace_nesting_selector(selector, "&") {
+                    *selector = leading;
+                }
+                lead_type_selectors(body);
+            }
+            MixinNode::Condition { body: nodes, .. }
+            | MixinNode::Apply {
+                contents: Some(nodes),
+                ..
+            }
+            | MixinNode::Contents { fallback: nodes } => lead_type_selectors(nodes),
+            MixinNode::Declaration { .. } | MixinNode::Apply { contents: None, .. } => {}
+        }
+    }
 }
 
 /// Static utilities match before the others; the sort is stable.

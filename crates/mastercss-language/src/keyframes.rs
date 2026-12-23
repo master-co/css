@@ -1,94 +1,97 @@
 use super::*;
-use mastercss_lexer::{CssSyntaxKind as Kind, collect_css_syntax_statements, tokenize_css_syntax};
+use mastercss_lexer::{
+    CssSyntaxKind as Kind, CssWithoutLineComments, collect_css_syntax_statements,
+    remove_css_line_comments, tokenize_css_syntax,
+};
 
-fn regions(source: &str, language: &str) -> Vec<std::ops::Range<usize>> {
-    let mut regions = Vec::new();
-    if matches!(language, "css" | "scss" | "less") {
-        regions.push(0..source.len());
-    } else if matches!(language, "vue" | "svelte" | "astro" | "html") {
-        let mut start = 0;
-        while let Some(open) = source[start..].find("<style") {
-            let Some(content) = source[start + open..].find('>') else {
-                break;
-            };
-            let from = start + open + content + 1;
-            let Some(close) = source[from..].find("</style>") else {
-                break;
-            };
-            regions.push(from..from + close);
-            start = from + close + 8;
-        }
+/// The style sheets of a document that can name keyframes to keep, and whether they
+/// have the `//` comments of Sass and Less.
+pub(crate) fn regions(
+    source: &str,
+    language: &str,
+    settings: &LanguageDocumentSettingsIr,
+) -> Vec<(std::ops::Range<usize>, bool)> {
+    let named = b"safelist";
+    if !source
+        .as_bytes()
+        .windows(named.len())
+        .any(|name| name.eq_ignore_ascii_case(named))
+    {
+        return Vec::new();
     }
-    regions
+    match language {
+        "css" | "postcss" => vec![(0..source.len(), false)],
+        "scss" | "less" => vec![(0..source.len(), true)],
+        "vue" | "svelte" | "astro" | "html" => {
+            let names = crate::class_lists::Names::new(settings);
+            crate::class_lists::document_class_lists(source, language, &names).styles
+        }
+        _ => Vec::new(),
+    }
+}
+
+fn region_css(source: &str, line_comments: bool) -> CssWithoutLineComments<'_> {
+    if line_comments {
+        remove_css_line_comments(source)
+    } else {
+        CssWithoutLineComments::from(source)
+    }
 }
 
 pub(crate) fn positions(
     source: &str,
-    language: &str,
+    regions: &[(std::ops::Range<usize>, bool)],
     index: &DocumentIndex,
 ) -> Vec<ClassPositionIr> {
     let mut result = Vec::new();
-    for region in regions(source, language) {
-        let tokens = tokenize_css_syntax(&source[region.clone()]);
+    for (region, line_comments) in regions {
+        let css = region_css(&source[region.clone()], *line_comments);
+        let bytes = |range: std::ops::Range<usize>| {
+            region.start + css.byte_offset(range.start, false)
+                ..region.start + css.byte_offset(range.end, true)
+        };
+        let utf16 = |range: std::ops::Range<usize>| {
+            let range = bytes(range);
+            SourceRange {
+                start: index.byte_to_utf16(range.start).unwrap(),
+                end: index.byte_to_utf16(range.end).unwrap(),
+            }
+        };
+        let tokens = tokenize_css_syntax(&css.text);
         for statement in collect_css_syntax_statements(&tokens) {
             let head = &tokens[statement.tokens.clone()];
-            if !matches!(head.first().map(|t| &t.kind), Some(Kind::AtKeyword(name)) if name == "safelist")
-                || !matches!(head.get(1).map(|t| &t.kind), Some(Kind::Ident(name)) if name == "keyframes")
+            if !matches!(head.first().map(|t| &t.kind), Some(Kind::AtKeyword(name)) if name.eq_ignore_ascii_case("safelist"))
+                || !matches!(head.get(1).map(|t| &t.kind), Some(Kind::Ident(name)) if name.eq_ignore_ascii_case("keyframes"))
             {
                 continue;
             }
             let end = tokens
                 .get(statement.tokens.end)
-                .map_or(region.len(), |t| t.bytes.start);
-            let context_range = SourceRange {
-                start: index
-                    .byte_to_utf16(region.start + head[1].bytes.end)
-                    .unwrap(),
-                end: index.byte_to_utf16(region.start + end).unwrap(),
-            };
+                .map_or(css.text.len(), |t| t.bytes.start);
+            let context_range = utf16(head[1].bytes.end..end);
             let mut previous = head[1].bytes.end;
+            let gap = |start: usize, end: usize| {
+                let range = utf16(start..end);
+                (range.start < range.end).then(|| ClassPositionIr {
+                    range,
+                    context_range: context_range.clone(),
+                    raw: String::new(),
+                    token: String::new(),
+                })
+            };
             for token in &head[2..] {
                 if let Kind::String(name) = &token.kind {
-                    if previous < token.bytes.start {
-                        result.push(ClassPositionIr {
-                            range: SourceRange {
-                                start: index.byte_to_utf16(region.start + previous).unwrap(),
-                                end: index
-                                    .byte_to_utf16(region.start + token.bytes.start)
-                                    .unwrap(),
-                            },
-                            context_range: context_range.clone(),
-                            raw: String::new(),
-                            token: String::new(),
-                        });
-                    }
+                    result.extend(gap(previous, token.bytes.start));
                     result.push(ClassPositionIr {
-                        range: SourceRange {
-                            start: index
-                                .byte_to_utf16(region.start + token.bytes.start)
-                                .unwrap(),
-                            end: index.byte_to_utf16(region.start + token.bytes.end).unwrap(),
-                        },
+                        range: utf16(token.bytes.clone()),
                         context_range: context_range.clone(),
-                        raw: source
-                            [region.start + token.bytes.start..region.start + token.bytes.end]
-                            .into(),
+                        raw: source[bytes(token.bytes.clone())].into(),
                         token: name.to_string(),
                     });
                     previous = token.bytes.end;
                 }
             }
-            if previous < end {
-                result.push(ClassPositionIr {
-                    range: SourceRange {
-                        start: index.byte_to_utf16(region.start + previous).unwrap(),
-                        end: context_range.end,
-                    },
-                    context_range,
-                    raw: String::new(),
-                    token: String::new(),
-                });
-            }
+            result.extend(gap(previous, end));
         }
     }
     result.sort_by_key(|position| (position.raw.is_empty(), position.range.start));
@@ -144,17 +147,19 @@ pub(crate) fn completions(
 
 pub(crate) fn diagnostics(
     source: &str,
-    language: &str,
+    regions: &[(std::ops::Range<usize>, bool)],
     index: &DocumentIndex,
 ) -> Vec<mastercss_schema::Diagnostic> {
-    regions(source, language)
-        .into_iter()
-        .flat_map(|region| {
+    regions
+        .iter()
+        .flat_map(|(region, line_comments)| {
             let offset = index.byte_to_utf16(region.start).unwrap();
-            mastercss_lexer::keyframe_safelist_diagnostics(&source[region])
+            let css = region_css(&source[region.clone()], *line_comments);
+            mastercss_lexer::keyframe_safelist_diagnostics(&css.text)
                 .into_iter()
                 .map(move |mut diagnostic| {
                     if let Some(range) = &mut diagnostic.range {
+                        *range = css.utf16_range(range);
                         range.start += offset;
                         range.end += offset;
                     }
@@ -223,7 +228,11 @@ mod tests {
     #[test]
     fn malformed_typed_safelists_have_editor_diagnostics_without_class_diagnostics() {
         let source = "<style>/* 😀 */@safelist keyframes fade;</style>";
-        let errors = diagnostics(source, "vue", &DocumentIndex::new(source));
+        let diagnostics = |source: &str, language: &str| {
+            let regions = regions(source, language, &Default::default());
+            diagnostics(source, &regions, &DocumentIndex::new(source))
+        };
+        let errors = diagnostics(source, "vue");
         assert_eq!(errors.len(), 1);
         assert_eq!(
             errors[0].code,
@@ -234,13 +243,36 @@ mod tests {
                 .unwrap()
                 .starts_with("@safelist")
         );
-        assert!(
-            diagnostics(
-                "const text = '@safelist keyframes fade;'",
-                "typescript",
-                &DocumentIndex::new("const text = '@safelist keyframes fade;' ")
-            )
-            .is_empty()
+        assert!(diagnostics("const text = '@safelist keyframes fade;'", "typescript").is_empty());
+    }
+    #[test]
+    fn line_comments_and_commented_elements_hold_no_names() {
+        let source = "<!-- <style>@safelist keyframes a;</style> -->\
+                      <style lang=\"scss\" title=\">\">// it's 😀\n\
+                      @safelist keyframes 'fade' // 'no'\n 'spin'; // x\n\
+                      @safelist keyframes b;</style>";
+        let index = DocumentIndex::new(source);
+        let regions = regions(source, "vue", &Default::default());
+        assert_eq!(regions.len(), 1);
+        let positions = positions(source, &regions, &index);
+        assert_eq!(
+            positions
+                .iter()
+                .filter(|position| !position.raw.is_empty())
+                .map(|position| (
+                    position.token.as_str(),
+                    source_slice(source, &position.range).unwrap()
+                ))
+                .collect::<Vec<_>>(),
+            [("fade", "'fade'"), ("spin", "'spin'")]
+        );
+        let errors = diagnostics(source, &regions, &index);
+        assert_eq!(
+            errors
+                .iter()
+                .map(|error| source_slice(source, error.range.as_ref().unwrap()).unwrap())
+                .collect::<Vec<_>>(),
+            ["@safelist keyframes b"]
         );
     }
 }

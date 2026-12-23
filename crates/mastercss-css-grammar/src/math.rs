@@ -23,6 +23,59 @@ pub fn is_math_function(name: &str) -> bool {
     MATH_FUNCTIONS.contains(&name.to_lowercase().as_str())
 }
 
+const ROUNDING_STRATEGIES: [&str; 4] = ["nearest", "up", "down", "to-zero"];
+
+/// The keywords a function defines for the calculations inside it, and their type: the
+/// channels of a relative color are numbers, `size` in `calc-size()` is a length.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct CalcKeywords {
+    names: &'static [&'static str],
+    ty: Option<Dimension>,
+}
+
+impl CalcKeywords {
+    /// The keywords in scope for the arguments of a function that is itself in this scope.
+    pub fn inside(self, function: &str, children: &[Node]) -> Self {
+        let channels: &[&str] = match function.to_lowercase().as_str() {
+            "rgb" | "rgba" => &["r", "g", "b", "alpha"],
+            "hsl" | "hsla" => &["h", "s", "l", "alpha"],
+            "hwb" => &["h", "w", "b", "alpha"],
+            "lab" | "oklab" => &["l", "a", "b", "alpha"],
+            "lch" | "oklch" => &["l", "c", "h", "alpha"],
+            "color" => &["r", "g", "b", "x", "y", "z", "alpha"],
+            "alpha" => &["alpha"],
+            "calc-size" => {
+                return Self {
+                    names: &["size"],
+                    ty: Some(Dimension::Length),
+                };
+            }
+            _ => return self,
+        };
+        if is_keyword(children.get(..1), &["from"]) {
+            Self {
+                names: channels,
+                ty: None,
+            }
+        } else {
+            Self::default()
+        }
+    }
+
+    /// The type of `name` in this scope: `Some(None)` is a number.
+    fn type_of(self, name: &str) -> Option<Option<Dimension>> {
+        self.names
+            .iter()
+            .any(|keyword| name.eq_ignore_ascii_case(keyword))
+            .then_some(self.ty)
+    }
+}
+
+/// Whether `nodes` is one of `keywords` alone.
+fn is_keyword(nodes: Option<&[Node]>, keywords: &[&str]) -> bool {
+    matches!(nodes, Some([Node::Identifier(name)]) if keywords.iter().any(|keyword| name.eq_ignore_ascii_case(keyword)))
+}
+
 fn one() -> Node {
     Node::Number("1".into())
 }
@@ -46,6 +99,36 @@ fn split_arguments(children: &[Node]) -> Vec<Vec<Node>> {
     arguments
 }
 
+/// The arguments of a math function that are calculations: without the strategy of
+/// `round()` and the `none` bounds of `clamp()`.
+fn calculations(function: &str, children: &[Node]) -> Vec<Vec<Node>> {
+    let mut arguments = split_arguments(children);
+    if function == "round" && is_keyword(arguments.first().map(Vec::as_slice), &ROUNDING_STRATEGIES)
+    {
+        arguments.remove(0);
+    }
+    if function == "clamp" && arguments.len() == 3 {
+        for bound in [2, 0] {
+            if is_keyword(Some(&arguments[bound]), &["none"]) {
+                arguments.remove(bound);
+            }
+        }
+    }
+    arguments
+}
+
+/// Whether a sum misses the white space `+` and `-` need on both sides, which the parser
+/// keeps in the operator. Nested functions are checked on their own.
+fn has_unspaced_sum(nodes: &[Node]) -> bool {
+    nodes.iter().any(|node| match node {
+        Node::Operator(value) => {
+            matches!(value.trim(), "+" | "-") && !(value.starts_with(' ') && value.ends_with(' '))
+        }
+        Node::Parentheses(children) => has_unspaced_sum(children),
+        _ => false,
+    })
+}
+
 fn contains_function(nodes: &[Node]) -> bool {
     nodes.iter().any(|node| match node {
         Node::Function { .. } => true,
@@ -56,8 +139,9 @@ fn contains_function(nodes: &[Node]) -> bool {
     })
 }
 
-/// Replaces nested functions (reporting non-math ones) and dimensions with `1`.
-fn normalize(children: &mut [Node], uncertain: &mut bool) {
+/// Replaces nested functions (reporting non-math ones), dimensions and the keywords in
+/// scope with `1`.
+fn normalize(children: &mut [Node], keywords: CalcKeywords, uncertain: &mut bool) {
     for child in children {
         match child {
             Node::Function { name, .. } => {
@@ -67,8 +151,9 @@ fn normalize(children: &mut [Node], uncertain: &mut bool) {
                 *child = one();
             }
             Node::Dimension { .. } | Node::Percentage(_) => *child = one(),
+            Node::Identifier(name) if keywords.type_of(name).is_some() => *child = one(),
             Node::Parentheses(nested) | Node::Brackets(nested) | Node::Value(nested) => {
-                normalize(nested, uncertain)
+                normalize(nested, keywords, uncertain)
             }
             _ => {}
         }
@@ -78,39 +163,41 @@ fn normalize(children: &mut [Node], uncertain: &mut bool) {
 /// Checks operator structure and arity without inferring the result's
 /// dimension. CSS Values 4 allows dimensional division, so operands are
 /// normalized for grammar-only checks.
-pub fn math_function_status(name: &str, children: &[Node]) -> Option<MathStatus> {
+pub fn math_function_status(
+    name: &str,
+    children: &[Node],
+    keywords: CalcKeywords,
+) -> Option<MathStatus> {
     let lower = name.to_lowercase();
     if !is_math_function(&lower) {
         return None;
     }
     let mut normalized = children.to_vec();
     let mut uncertain = false;
-    normalize(&mut normalized, &mut uncertain);
+    normalize(&mut normalized, keywords, &mut uncertain);
     // A substitution may contain commas or operators; do not validate its assumed
     // expansion. Still check independent arguments and a definitely missing RHS.
     if uncertain {
-        for argument in split_arguments(children) {
+        for argument in calculations(&lower, children) {
             if matches!(argument.last(), Some(Node::Operator(value)) if ["+", "-", "*", "/"].contains(&value.trim()))
             {
                 return Some(MathStatus::Invalid);
             }
             if !contains_function(&argument)
-                && math_function_status("calc", &argument) == Some(MathStatus::Invalid)
+                && math_function_status("calc", &argument, keywords) == Some(MathStatus::Invalid)
             {
                 return Some(MathStatus::Invalid);
             }
         }
         return Some(MathStatus::Unknown);
     }
+    if has_unspaced_sum(children) {
+        return Some(MathStatus::Invalid);
+    }
     if lower == "log" || lower == "round" {
         // The bundled grammar still requires commas for omitted optional
         // arguments. Validate the current arity and reuse its calc-sum grammar.
-        let mut parts = split_arguments(&normalized);
-        if lower == "round"
-            && matches!(parts.first().map(Vec::as_slice), Some([Node::Identifier(keyword)]) if ["nearest", "up", "down", "to-zero"].contains(&keyword.as_str()))
-        {
-            parts.remove(0);
-        }
+        let parts = calculations(&lower, &normalized);
         if parts.is_empty() || parts.len() > 2 {
             return Some(MathStatus::Invalid);
         }
@@ -226,7 +313,7 @@ fn combine(a: &Inferred, b: &Inferred, operator: &str, hint: Hint) -> Inferred {
     Inferred::Known(powers)
 }
 
-fn expression(nodes: &[Node], hint: Hint) -> Inferred {
+fn expression(nodes: &[Node], hint: Hint, keywords: CalcKeywords) -> Inferred {
     let mut offset = 0;
     let operator = |offset: usize| match nodes.get(offset) {
         Some(Node::Operator(value)) => value.trim().to_owned(),
@@ -245,7 +332,9 @@ fn expression(nodes: &[Node], hint: Hint) -> Inferred {
             }
             Node::Percentage(_) => dimension(hint.flatten().unwrap_or(Dimension::Percentage)),
             Node::Identifier(name) => {
-                if ["e", "pi", "infinity", "-infinity", "nan"]
+                if let Some(ty) = keywords.type_of(name) {
+                    ty.map_or_else(number, dimension)
+                } else if ["e", "pi", "infinity", "-infinity", "nan"]
                     .contains(&name.to_lowercase().as_str())
                 {
                     number()
@@ -253,8 +342,8 @@ fn expression(nodes: &[Node], hint: Hint) -> Inferred {
                     Inferred::Unknown
                 }
             }
-            Node::Parentheses(children) => expression(children, hint),
-            Node::Function { name, children } => infer_function(name, children, hint),
+            Node::Parentheses(children) => expression(children, hint, keywords),
+            Node::Function { name, children } => infer_function(name, children, hint, keywords),
             _ => Inferred::Unknown,
         }
     };
@@ -302,26 +391,14 @@ fn primitive(powers: &Powers) -> Option<Option<Dimension>> {
     }
 }
 
-fn infer_function(name: &str, children: &[Node], hint: Hint) -> Inferred {
+fn infer_function(name: &str, children: &[Node], hint: Hint, keywords: CalcKeywords) -> Inferred {
     let name = name.to_lowercase();
     if !is_math_function(&name) {
         return Inferred::Unknown;
     }
-    let mut arguments = split_arguments(children);
-    if name == "round"
-        && matches!(arguments.first().map(Vec::as_slice), Some([Node::Identifier(keyword)]) if ["nearest", "up", "down", "to-zero"].contains(&keyword.as_str()))
-    {
-        arguments.remove(0);
-    }
-    let values: Vec<Inferred> = arguments
+    let values: Vec<Inferred> = calculations(&name, children)
         .iter()
-        .enumerate()
-        .filter(|(index, nodes)| {
-            !(name == "clamp"
-                && *index != 1
-                && matches!(nodes.as_slice(), [Node::Identifier(keyword)] if keyword == "none"))
-        })
-        .map(|(_, nodes)| expression(nodes, hint))
+        .map(|nodes| expression(nodes, hint, keywords))
         .collect();
     if values.contains(&Inferred::Invalid) {
         return Inferred::Invalid;
@@ -406,8 +483,13 @@ fn representative(ty: Option<Dimension>) -> Node {
     }
 }
 
-/// The paths of the outermost math functions in walk order.
-fn math_paths(node: &Node, path: &mut Vec<usize>, paths: &mut Vec<Vec<usize>>) {
+/// The paths of the outermost math functions in walk order, with the keywords in scope.
+fn math_paths(
+    node: &Node,
+    keywords: CalcKeywords,
+    path: &mut Vec<usize>,
+    paths: &mut Vec<(Vec<usize>, CalcKeywords)>,
+) {
     let children = match node {
         Node::Value(children)
         | Node::Parentheses(children)
@@ -415,11 +497,17 @@ fn math_paths(node: &Node, path: &mut Vec<usize>, paths: &mut Vec<Vec<usize>>) {
         | Node::Function { children, .. } => children,
         _ => return,
     };
+    let keywords = match node {
+        Node::Function { name, children } => keywords.inside(name, children),
+        _ => keywords,
+    };
     for (index, child) in children.iter().enumerate() {
         path.push(index);
         match child {
-            Node::Function { name, .. } if is_math_function(name) => paths.push(path.clone()),
-            _ => math_paths(child, path, paths),
+            Node::Function { name, .. } if is_math_function(name) => {
+                paths.push((path.clone(), keywords));
+            }
+            _ => math_paths(child, keywords, path, paths),
         }
         path.pop();
     }
@@ -458,12 +546,17 @@ pub fn validate_math_types(
 ) -> (Node, Option<MathStatus>) {
     let mut normalized = ast.clone();
     let mut paths = Vec::new();
-    math_paths(&normalized, &mut Vec::new(), &mut paths);
+    math_paths(
+        &normalized,
+        CalcKeywords::default(),
+        &mut Vec::new(),
+        &mut paths,
+    );
     if paths.is_empty() {
         return (normalized, None);
     }
     let mut status = MathStatus::Valid;
-    for path in paths {
+    for (path, keywords) in paths {
         let node = node_at(&mut normalized, &path).clone();
         let Node::Function { name, children } = &node else {
             continue;
@@ -478,20 +571,26 @@ pub fn validate_math_types(
         if has_percentage {
             // Infer the context from the complete property grammar at this location.
             // A failed match containing substitutions cannot prove a percentage basis.
+            // Percentages never resolve to `fr`, which grid tracks accept beside them.
             let bases: Vec<Dimension> = DIMENSIONS
                 .iter()
                 .copied()
-                .filter(|&ty| accepts(&normalized, Some(ty)))
+                .filter(|&ty| ty != Dimension::Flex && accepts(&normalized, Some(ty)))
                 .collect();
-            hint = if accepts(&normalized, Some(Dimension::Percentage)) && bases.len() == 1 {
-                Some(Some(bases[0]))
-            } else if bases.is_empty() {
+            hint = if bases.is_empty() {
                 None
-            } else {
+            } else if !accepts(&normalized, Some(Dimension::Percentage)) {
                 Some(None)
+            } else if bases.contains(&Dimension::Length) {
+                // A shorthand may accept an angle or a time beside a <length-percentage>.
+                Some(Some(Dimension::Length))
+            } else if let [basis] = bases[..] {
+                Some(Some(basis))
+            } else {
+                None
             };
         }
-        match infer_function(name, children, hint) {
+        match infer_function(name, children, hint, keywords) {
             Inferred::Invalid => status = MathStatus::Invalid,
             Inferred::Unknown => {
                 if status != MathStatus::Invalid {

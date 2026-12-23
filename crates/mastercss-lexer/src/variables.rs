@@ -78,28 +78,3 @@ pub fn transform_css_variable_references<E>(
     output.push_str(&source[copied..]);
     Ok(output)
 }
-
-pub(crate) fn skip_css_string_or_comment(source: &str, start: usize) -> Option<usize> {
-    let character = source[start..].chars().next()?;
-    if matches!(character, '"' | '\'') {
-        let mut escaped = false;
-        for (offset, next) in source[start + character.len_utf8()..].char_indices() {
-            if escaped {
-                escaped = false;
-            } else if next == '\\' {
-                escaped = true;
-            } else if next == character {
-                return Some(start + character.len_utf8() + offset + next.len_utf8());
-            }
-        }
-        return Some(source.len());
-    }
-    if source[start..].starts_with("/*") {
-        return Some(
-            source[start + 2..]
-                .find("*/")
-                .map_or(source.len(), |offset| start + 2 + offset + 2),
-        );
-    }
-    None
-}

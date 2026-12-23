@@ -27,14 +27,14 @@ export function formatDeclaration(property: string, value: string, important: bo
 /**
  * Compatibility declarations are an engine output policy, not preset recipes: every
  * utility declaration, whether a native head, a token, a static or a function utility
- * emits it, gets the same companions.
+ * emits it, gets the same companions, as do the mixins of an `@apply` class.
  */
 const WEBKIT_PROPERTIES = new Set(['text-decoration', 'backdrop-filter', 'box-decoration-break', 'mask-image', 'user-drag', 'user-select'])
 
-function formatOutputDeclaration(property: string, value: string, important: boolean) {
-  const standard = formatDeclaration(property, value, important)
-  return WEBKIT_PROPERTIES.has(property) ? `${formatDeclaration(`-webkit-${property}`, value, important)};${standard}` : standard
-}
+/** A formatted declaration of `property`, after its companion if it has one. */
+export const withCompanion = (property: string, declaration: string) => WEBKIT_PROPERTIES.has(property) ? `-webkit-${declaration};${declaration}` : declaration
+
+const formatOutputDeclaration = (property: string, value: string, important: boolean) => withCompanion(property, formatDeclaration(property, value, important))
 
 /** A rule a utility emits for a match: its declarations, nested selector template and raw conditions. */
 type EmittedRule = [declarations: string, selector: string | undefined, conditions: string[]]
@@ -131,9 +131,25 @@ export function rulePriority(features: ConditionFeature[], selector: number, con
   return priority
 }
 
-export function declarationAnimationReferences(declarations: string, program: Program): AnimationReferences {
-  if (!declarations.includes('\\') && !/animation/i.test(declarations)) return { names: [], retainAll: false }
-  return analyzeAnimations(stylesheetDeclarations(`a{${declarations}}`), program)
+/**
+ * The keyframes the declarations of one rule use, also through a token they assign for a
+ * rule of another class to animate with, as `(--animate-fade:pulse_1s)` does.
+ */
+export function declarationAnimationReferences(source: string, program: Program): AnimationReferences {
+  if (!source.includes('\\') && !/animation|(?:^|;)--/i.test(source)) return { names: [], retainAll: false }
+  const declarations = stylesheetDeclarations(`a{${source}}`)
+  const references = analyzeAnimations(declarations, program)
+  for (const [property, value] of declarations) {
+    const name = property.slice(2)
+    const animationToken = program.variables.get(name)?.namespace === 'animate'
+    if (property.startsWith('--') && (animationToken || program.animationVariables.has(name))) {
+      const { names, retainAll } = analyzeAnimations([['animation', value]], program)
+      // Any other custom property of a stylesheet may hold no animation at all.
+      references.retainAll ||= animationToken && retainAll
+      references.names = [...new Set([...references.names, ...names])]
+    }
+  }
+  return references
 }
 
 /** Keyframe references of a rule; absent when there are none. */

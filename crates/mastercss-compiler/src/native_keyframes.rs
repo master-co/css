@@ -173,7 +173,7 @@ impl KeyframeCollector<'_> {
         Ok(KeyframeDefinition {
             id: format!("{}-{start:08x}", self.source_identity),
             name,
-            text: text.to_owned(),
+            text: format!("{text}{}", crate::syntax::unclosed_syntax(text)),
             containers: containers.to_vec(),
             native: self.native,
             safelisted: false,
@@ -195,10 +195,13 @@ impl KeyframeCollector<'_> {
             })?;
         let open = crate::pattern::css_statement_delimiter(self.source, start, self.source.len())
             .map(|(open, _)| open);
-        let end = open.and_then(|open| crate::css_block_end(self.source, open, self.source.len()));
-        match (open, end) {
-            (Some(open), Some(end)) => Ok((start, open, end + 1)),
-            _ => Err(crate::directive_error(
+        match open {
+            Some(open) => {
+                // A block the source ends inside closes there.
+                let end = crate::css_block_end(self.source, open, self.source.len());
+                Ok((start, open, end.map_or(self.source.len(), |end| end + 1)))
+            }
+            None => Err(crate::directive_error(
                 self.source,
                 self.filename,
                 start,

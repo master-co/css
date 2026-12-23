@@ -1,7 +1,8 @@
 //! CSS syntax and value-grammar checks.
 //!
 //! The grammar is mdn-data with css-tree's patch (`data/grammar.json`), matched by a port of
-//! css-tree's lexer, parser and generator, so a value is checked exactly as css-tree checks it.
+//! css-tree's lexer, parser and generator. Where css-tree contradicts a CSS specification, the
+//! patch or the checks correct it.
 //! The tokenizer, value definition syntax parser and lexer are adapted from markuplint's Rust
 //! port of css-tree (`markuplint-types`, MIT); see `THIRD_PARTY_NOTICES.md`.
 

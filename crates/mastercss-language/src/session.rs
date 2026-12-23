@@ -29,18 +29,30 @@ impl LanguageSession {
     ) -> Result<LanguageFormatEditsIr, LanguageError> {
         let source_length = utf16_len(&request.source);
         let regions = if request.style_ranges.is_empty() {
-            vec![SourceRange {
+            vec![crate::StyleRangeIr {
                 start: 0,
                 end: source_length,
+                line_comments: request.line_comments,
             }]
         } else {
             request.style_ranges.clone()
         };
         let mut edits = Vec::new();
         for region in regions {
-            let region_source =
-                source_slice(&request.source, &region).ok_or(LanguageError::InvalidRange)?;
-            for directive in find_css_directive_ranges(region_source) {
+            let region_source = source_slice(
+                &request.source,
+                &SourceRange {
+                    start: region.start,
+                    end: region.end,
+                },
+            )
+            .ok_or(LanguageError::InvalidRange)?;
+            let directives = if region.line_comments {
+                find_scss_directive_ranges(region_source)
+            } else {
+                find_css_directive_ranges(region_source)
+            };
+            for directive in directives {
                 let directive_range = SourceRange {
                     start: region.start + directive.range.start,
                     end: region.start + directive.range.end,
@@ -517,6 +529,21 @@ impl LanguageSession {
         let mut tokens = Vec::new();
         for candidate in candidates {
             for token in self.engine.color_tokens(&candidate.class_name)? {
+                // `red` in `(color:red)` is a color, but in `(grid-area:red)` a name.
+                if token.bare_identifier
+                    && mastercss_lexer::parse_native_declaration(
+                        candidate
+                            .class_name
+                            .strip_suffix('!')
+                            .unwrap_or(&candidate.class_name),
+                    )
+                    .and_then(Result::ok)
+                    .is_some_and(|head| {
+                        !crate::accepts_named_color(&candidate.class_name[head.property.clone()])
+                    })
+                {
+                    continue;
+                }
                 let start = candidate
                     .start
                     .checked_add(token.start)

@@ -194,3 +194,100 @@ fn astro_self_closing_elements_hold_nothing() {
         html.candidates
     );
 }
+
+#[test]
+fn bound_class_attributes_of_html_templates_are_class_sources() {
+    for (content, expected) in [
+        (
+            "<p [class]=\"on ? 'flex grid' : 'block'\" [ngClass]=\"{'hidden': off, pill: on}\" [class.p-md]=\"on\" [class.w-1/2]=\"on\">",
+            vec!["flex", "grid", "block", "hidden", "pill", "p-md", "w-1/2"],
+        ),
+        (
+            "<p :class=\"{flex: on, 'p-md': !on}\" x-bind:class=\"open && 'grid'\" v-bind:class=\"['block', {hidden}]\">",
+            vec!["flex", "p-md", "grid", "block", "hidden"],
+        ),
+        (
+            "<p :class=\"{&quot;p-md&quot;: a &amp;&amp; b}\" class=\"flex\">",
+            vec!["p-md", "flex"],
+        ),
+        // Not JavaScript: its strings are still read.
+        ("<p :class=\"on then 'p-md'\">", vec!["p-md"]),
+    ] {
+        assert_has(&candidates("a.component.html", content), &expected);
+    }
+    // A binding is an expression, whose identifiers are not classes.
+    let found = candidates("a.html", "<p :class=\"block ? 'flex' : grid.hidden\">");
+    assert_eq!(found, ["flex"]);
+    let content = "<p>中文</p><p :class=\"{flex: on}\" [class.p-md]=\"on\">";
+    for occurrence in extract("a.html", content).occurrences {
+        let start = content.find(&occurrence.candidate).unwrap();
+        assert_eq!(
+            occurrence.range.start as usize,
+            content[..start].encode_utf16().count()
+        );
+        assert_eq!(occurrence.range_kind, "token");
+    }
+}
+
+#[test]
+fn inline_angular_templates_match_their_html_files() {
+    let found = candidates(
+        "a.component.ts",
+        "@Component({ template: `<p [class.p-md]=\"on\" [ngClass]=\"{flex:on,hidden:!on}\" class=grid>a</p>` }) class A {}",
+    );
+    assert_has(&found, &["p-md", "flex", "hidden", "grid"]);
+}
+
+#[test]
+fn object_keys_of_class_bindings_do_not_depend_on_spacing() {
+    for binding in [
+        "{flex: on, hidden: !on}",
+        "{flex:on,hidden:!on}",
+        "{ flex:on, hidden:!on }",
+        "[{flex: on}, {hidden: !on}]",
+        "{flex,hidden}",
+    ] {
+        for (source, content) in [
+            (
+                "a.vue",
+                format!("<template><p :class=\"{binding}\" /></template>"),
+            ),
+            ("a.php", format!("<p x-bind:class=\"{binding}\"></p>")),
+            ("a.svelte", format!("<p class={{{binding}}}></p>")),
+            ("a.astro", format!("<p class:list={{{binding}}}></p>")),
+        ] {
+            assert_has(&candidates(source, &content), &["flex", "hidden"]);
+        }
+    }
+    // Braces of a declaration or of a rule are not an object.
+    let css = extract_class_candidates("<p class=\"(--x:{a:b}) {color:red}\"></p>");
+    assert_eq!(css, ["(--x:{a:b})"]);
+}
+
+#[test]
+fn regular_expressions_do_not_hide_the_astro_fence() {
+    for script in [
+        "const a = x.replace(/\"/g, '')",
+        "const a = x.replace(/`/g, '')",
+        "const a = /[\"'/]/g.test(x)",
+        "const a = x.split(/\\/*x/)",
+        "const a = (x) => /'/.test(x) || x / 2 > 1",
+        "const a = b / 2 // it's",
+        "const a = (b + 1) / 2, c = '/'",
+    ] {
+        let found = candidates(
+            "a.astro",
+            &format!("---\n{script}\n---\n<p class=\"grid\"/>\n<p>it's</p>\n---\n"),
+        );
+        assert_eq!(found[0], "grid", "{script}: {found:?}");
+    }
+}
+
+#[test]
+fn noscript_markup_is_markup() {
+    let found = candidates(
+        "a.html",
+        "<noscript><style>.a{}</style><div class=\"block\">x</div></noscript><p class=\"flex\">",
+    );
+    assert_eq!(found, ["block", "flex"]);
+}

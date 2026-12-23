@@ -597,6 +597,50 @@ fn recipe_ident_that_can_never_fold_is_a_definition_error() {
     );
 }
 
+/// A message names the type and the position as they are authored, and the diagnostic
+/// points at the definition or call it is about.
+#[test]
+fn definition_errors_name_their_authored_position() {
+    for (source, message, target) in [
+        (
+            "\n\n  @mixin --m(--n <integer>){order:var(--n)}\n.a{@apply --m(x)}",
+            "Argument --n must be a whole number without a unit; found x; --m defined at master.css:3:3",
+            "@apply",
+        ),
+        (
+            "\n@mixin --m(--n <custom-ident>: 1){order:var(--n)}",
+            "Argument --n must be a custom identifier; found 1",
+            "@mixin",
+        ),
+        (
+            ".x{color:red}\n@mixin --a{@apply --a}",
+            "Recursive mixin call involving --a; --a defined at master.css:2:1",
+            "@mixin",
+        ),
+        (
+            ".x{color:red}\n@mixin --a{@apply --missing}",
+            "Unknown mixin --missing; --a defined at master.css:2:1",
+            "@mixin",
+        ),
+        (
+            ".x{color:red}@mixin --a{@media (--none){color:red}}",
+            "--none",
+            "@mixin",
+        ),
+        (
+            ".x{color:red}@utility a{@media (--none){color:red}}",
+            "--none",
+            "@utility",
+        ),
+    ] {
+        let error = compile(source).unwrap_err().diagnostic();
+        assert!(error.message.contains(message), "{source}: {error:?}");
+        assert_eq!(error.source.as_deref(), Some("master.css"), "{source}");
+        let start = error.range.unwrap_or_else(|| panic!("{source}")).start as usize;
+        assert!(source[start..].starts_with(target), "{source}: {start}");
+    }
+}
+
 /// Parameters bind on the whole call path: a callee sees its caller's parameters, and
 /// a mixin alone is not checked, since its callers may bind what it reads. Native
 /// rules keep `ident()` as authored.

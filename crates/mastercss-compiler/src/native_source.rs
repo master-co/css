@@ -39,11 +39,8 @@ pub(crate) fn preserve_native_source(
             let open = tokens
                 .get(statement.tokens.end)
                 .ok_or_else(|| error("Missing source block"))?;
-            tokens
-                .get(open.close.ok_or_else(|| error("Unclosed source block"))?)
-                .ok_or_else(|| error("Missing source block end"))?
-                .bytes
-                .end
+            open.close
+                .map_or(source.len(), |close| tokens[close].bytes.end)
         } else {
             tokens
                 .get(statement.tokens.end)
@@ -144,6 +141,9 @@ pub(crate) fn preserve_native_source(
         if output.css.trim().is_empty() {
             output.css.clear();
             output.mappings.clear();
+        } else {
+            let closing = crate::syntax::unclosed_syntax(&output.css);
+            output.css.push_str(&closing);
         }
     }
     Ok((ordered, plain))

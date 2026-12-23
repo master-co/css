@@ -242,12 +242,12 @@ export function valueClasses(count: number, seed: number) {
     if (roll < 0.67) return pick(STRINGS)
     if (roll < 0.72) return pick(OTHERS)
     if (depth > 2) return number()
-    const name = pick(['calc', 'min', 'max', 'clamp', 'CALC', 'rgb', 'translate', 'repeat', 'oklch', '', 'cubic-bezier', 'env'])
+    const name = pick(['calc', 'min', 'max', 'clamp', 'CALC', 'rgb', 'translate', 'repeat', 'oklch', '', 'cubic-bezier', 'env', 'round', 'hypot', 'Sqrt', 'atan2', 'anchor-size', 'sibling-index'])
     return `${name}(${expression(depth + 1)})`
   }
   const expression = (depth: number): string => {
     let text = atom(depth)
-    for (let terms = Math.floor(random() * 4); terms > 0; terms--) text += pick(['+', '-', '*', '/', ',', '|', ' ', '|+|', '-', '- ', ', ', '_', '_+_', '__', '_|']) + atom(depth)
+    for (let terms = Math.floor(random() * 4); terms > 0; terms--) text += pick(['+', '-', '*', '/', ',', '|', ' ', '|+|', '-', '- ', ', ', '_', '_+_', '__', '_|', '--', '-+']) + atom(depth)
     return text
   }
   const classes = new Set<string>()
@@ -420,9 +420,11 @@ const SELECTORS = [
   ':hover', ':focus', ':focus-visible', ':active', ':disabled', ':hover:focus', '::before', '::after', '::placeholder', ':first-child',
   ':nth-child(2n+1)', ':nth-child(2n+1_of_.item)', ':nth-last-child(odd_of_li_a)', ':not(.disabled)', ':not(:hover)', ':is(_h1,_h2)',
   ':where(.a_.b)', ':has(>img)', ':has(+_.x)', '_div', '_>_p', '>li', '+.x', '~.y', '_.dark_&', '.active', '#main', '[disabled]',
-  '[data-x="a_b"]', "[data-y='&']", '[aria-pressed=true]:hover', ':hover,:focus', '::before,::after', ':is(.a,.b)_span', ':lang(en_US)',
+  '[data-x="a_b"]', "[data-y='&']", '[aria-pressed=true]:hover', ':hover,:focus', '::before,::after', ':is(.a,.b)_span', ':lang(en_US)', '_&a', '.x&', ':not(&-b,&:hover)',
   ':dir(rtl)', ':host(.x)', '::slotted(span_b)', '\\:hover', '_\\_x', '__a', '_a__b', ':nth-child(1)', '.a\\.b', '.', '#', '[x', ':is(',
-  '_', '<x', ':hover!', '::part(a_b)', ':state(checked)', '*', '_*', '>*'
+  '_', '<x', ':hover!', '::part(a_b)', ':state(checked)', '*', '_*', '>*',
+  '_a,_b', '>div,_.x', ':hover_>_img', '_~_.a', ':is(.a_>_.b)', ':is(.foo_,.a)', ':future()', ':nth-child(2n_+_1)', ':nth-of-type(2n_+_1)',
+  ':nth-last-of-type(_2n_-_1_)', ':nth-child(2n_+_1_of_.a_.b)', '_|a', '_svg|a', '._a', ':_hover', '>_', ',_'
 ]
 const CONDITIONS = [
   '@media(width>=40rem)', '@media(40rem<=width<64rem)', '@media(min-width:40rem)', '@media(max-width:63.99rem)', '@media(width>40rem)',

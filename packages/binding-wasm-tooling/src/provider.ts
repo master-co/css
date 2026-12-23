@@ -124,6 +124,16 @@ interface MasterCSSToolingWasmProvider {
   extractAstroClasses(source: string, content: string): readonly string[]
 }
 
+/** Reports a request the module cannot read as the native binding does: it throws the bare message. */
+function sendRequest<T>(send: () => T): T {
+  try {
+    return send()
+  } catch (cause) {
+    if (typeof cause !== 'string') throw cause
+    throw Object.assign(new Error(cause), { code: 'InvalidArg' })
+  }
+}
+
 export async function createMasterCSSToolingWasmProvider(
   options: MasterCSSWasmToolingLoadOptions = {}
 ): Promise<object> {
@@ -143,7 +153,7 @@ export async function createMasterCSSToolingWasmProvider(
       const session = new module.ToolingLexerSession()
       let disposed = false
       return Object.freeze({
-        analyze: (request: unknown) => session.analyze(request),
+        analyze: (request: unknown) => sendRequest(() => session.analyze(request)),
         dispose() {
           if (disposed) return
           disposed = true
@@ -156,7 +166,7 @@ export async function createMasterCSSToolingWasmProvider(
       const session = new module.ToolingSourceSession()
       let disposed = false
       return Object.freeze({
-        extract: (request: unknown) => session.extract(request),
+        extract: (request: unknown) => sendRequest(() => session.extract(request)),
         dispose() {
           if (disposed) return
           disposed = true

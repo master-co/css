@@ -11,15 +11,16 @@ pub use html_attribute::{
 };
 
 use std::collections::HashSet;
+use std::ops::Range;
 use std::path::Path;
 
 use oxc_allocator::Allocator;
 use oxc_ast::ast::{
     BinaryExpression, CallExpression, Directive, ExportAllDeclaration, ExportFromDeclaration,
-    Expression, ImportDeclaration, ImportExpression, StringLiteral, TemplateLiteral,
+    Expression, ImportDeclaration, ImportExpression, ObjectProperty, PropertyKey, StringLiteral,
+    TemplateLiteral,
 };
 use oxc_ast_visit::{Visit, walk};
-use oxc_parser::Parser;
 use oxc_span::SourceType;
 use serde::{Deserialize, Serialize};
 
@@ -92,31 +93,60 @@ pub fn extract_source_batch(request: &SourceBatchRequestIr) -> SourceBatchIr {
 /// Extracts unvalidated Master CSS class-like candidates from arbitrary source.
 /// Validation and CSS generation intentionally remain outside this crate.
 pub fn extract_class_candidates(content: &str) -> Vec<String> {
-    literal_class_candidates(&pre_exclude(content))
+    extraction::extract_classes("", content, SourceExtractorKind::Raw)
 }
 
-/// The candidates of a string value a parser already separated from host code: its
-/// text is class text, so `/*`, `//` and `import(` belong to classes such as
+pub fn extract_oxc_classes(source: &str, content: &str) -> Vec<String> {
+    extraction::extract_classes(source, content, SourceExtractorKind::Oxc)
+}
+
+pub fn extract_html_classes(source: &str, content: &str) -> Vec<String> {
+    extraction::extract_classes(source, content, SourceExtractorKind::Html)
+}
+
+pub fn extract_astro_classes(source: &str, content: &str) -> Vec<String> {
+    extraction::extract_classes(source, content, SourceExtractorKind::Astro)
+}
+
+/// The class-like tokens of a text. Each is a slice of it, so an unchanged text gives
+/// every candidate its source range. The text of a string that a parser already separated
+/// from host code is class text: `/*`, `//` and `import(` belong to classes such as
 /// `(color:red/*keep*/)` or `(background:url(https://a.test/b.png))`.
-pub fn literal_class_candidates(content: &str) -> Vec<String> {
-    let mut candidates = Vec::new();
-    let mut seen = HashSet::new();
+pub(crate) fn class_tokens(text: &str) -> Vec<Range<usize>> {
+    let mut tokens = Vec::new();
     // Classes separate at ASCII whitespace only, as class lists do: a no-break
     // space belongs to a value such as `(content:'a\u{a0}b')`.
-    for block in content
+    for block in text
         .split(|character: char| character.is_ascii_whitespace())
         .filter(|block| !block.is_empty())
     {
-        for candidate in split_by_quotation(block) {
-            push_candidate(&mut candidates, &mut seen, &candidate);
-        }
-        for inner in peel_complete_strings(block) {
-            for candidate in split_by_quotation(&inner) {
-                push_candidate(&mut candidates, &mut seen, &candidate);
+        let start = block.as_ptr() as usize - text.as_ptr() as usize;
+        let mut parts = Vec::from_iter(std::iter::once(start..start + block.len()));
+        let mut index = 0;
+        while let Some(part) = parts.get(index).cloned() {
+            index += 1;
+            // Quotes delimit classes, except in a complete string, which may be part of
+            // one, as in `(content:"a")`. The string can also hold classes of its own.
+            let mut start = part.start;
+            let mut cursor = part.start;
+            for string in complete_string_ranges(&text[part.clone()])
+                .into_iter()
+                .map(|(start, end)| part.start + start..part.start + end)
+                .chain(std::iter::once(part.end..part.end))
+            {
+                for (quote, _) in text[cursor..string.start].match_indices(['\'', '"', '`']) {
+                    push_token(&mut tokens, text, start..cursor + quote);
+                    start = cursor + quote + 1;
+                }
+                cursor = string.end;
+                if string.len() > 2 {
+                    parts.push(string.start + 1..string.end - 1);
+                }
             }
+            push_token(&mut tokens, text, start..part.end);
         }
     }
-    candidates
+    tokens
 }
 
 /// Runs a parse on a stack sized to its source. Parsers and AST visitors recurse once per
@@ -164,27 +194,22 @@ pub(crate) fn with_source_stack<T: Send>(
     parse()
 }
 
-pub fn extract_oxc_classes(source: &str, content: &str) -> Vec<String> {
-    with_source_stack(content.len(), || parse_oxc_classes(source, content))
-}
-
 /// The class names of Svelte `class:name={condition}` and `class:name` directives.
-pub(crate) fn svelte_class_directive_names(template: &str) -> Vec<String> {
+pub(crate) fn svelte_class_directives(template: &str) -> Vec<Range<usize>> {
     let mut names = Vec::new();
-    for (index, _) in template.match_indices("class:") {
+    for (index, directive) in template.match_indices("class:") {
         if !template[..index].ends_with(|character: char| character.is_whitespace()) {
             continue;
         }
-        let rest = &template[index + "class:".len()..];
-        let end = rest
+        let start = index + directive.len();
+        let end = template[start..]
             .find(|character: char| {
                 character.is_whitespace()
                     || matches!(character, '=' | '>' | '/' | '{' | '}' | '"' | '\'' | '`')
             })
-            .unwrap_or(rest.len());
-        let name = &rest[..end];
-        if !name.is_empty() && !names.iter().any(|existing| existing == name) {
-            names.push(name.to_owned());
+            .map_or(template.len(), |length| start + length);
+        if start < end {
+            names.push(start..end);
         }
     }
     names
@@ -205,76 +230,10 @@ pub(crate) fn script_source_type(source: &str) -> Option<SourceType> {
         })
 }
 
-fn parse_oxc_classes(source: &str, content: &str) -> Vec<String> {
-    let source_type = script_source_type(source).unwrap_or_else(SourceType::unambiguous);
-    let allocator = Allocator::default();
-    let parsed = Parser::new(&allocator, content, source_type).parse();
-    if !parsed.diagnostics.is_empty() {
-        return Vec::new();
-    }
-    let mut visitor = ClassCandidateVisitor::default();
-    visitor.visit_program(&parsed.program);
-    visitor.candidates
-}
-
-pub fn extract_html_classes(source: &str, content: &str) -> Vec<String> {
-    let mut candidates = Vec::new();
-    let mut seen = HashSet::new();
-    for part in html_class_values::parts(content) {
-        let extracted = match part {
-            html_class_values::Part::Class(value) => {
-                let decoded = html_attribute::decode(value);
-                // Parsed class values are class lists, not arbitrary source strings.
-                decoded
-                    .split([' ', '\t', '\n', '\r', '\u{c}'])
-                    .filter(|class| !class.is_empty())
-                    .map(str::to_owned)
-                    .collect()
-            }
-            html_class_values::Part::Script(script) => {
-                extract_oxc_classes(&format!("{source}.js"), script)
-            }
-            html_class_values::Part::Expression(expression) => {
-                extract_oxc_classes(&format!("{source}.js"), &format!("({expression})"))
-            }
-        };
-        add_unique_candidates(&mut candidates, &mut seen, extracted);
-    }
-    candidates
-}
-
-pub fn extract_astro_classes(source: &str, content: &str) -> Vec<String> {
-    let (frontmatter, markup) = extract_astro_frontmatter(content);
-    let mut candidates = Vec::new();
-    let mut seen = HashSet::new();
-    if !frontmatter.is_empty() {
-        add_unique_candidates(
-            &mut candidates,
-            &mut seen,
-            extract_oxc_classes(&format!("{source}.ts"), frontmatter),
-        );
-    }
-
-    let template = remove_tag_elements(markup, "script", |script| {
-        add_unique_candidates(
-            &mut candidates,
-            &mut seen,
-            extract_oxc_classes(&format!("{source}.js"), script),
-        );
-    });
-    let template = remove_tag_elements(&template, "style", |_| {});
-    add_unique_candidates(
-        &mut candidates,
-        &mut seen,
-        extract_class_candidates(&template),
-    );
-    candidates
-}
-
 /// Split an Astro component into its frontmatter script and its markup, as Astro's
 /// compiler does: the fences may follow a BOM or blank lines and carry trailing spaces,
 /// the closing fence may end the file or precede markup on its own line, and a `---`
-/// inside a string, template literal or comment does not close the script.
+/// inside a string, template literal, regular expression or comment does not close the script.
 pub(crate) fn extract_astro_frontmatter(content: &str) -> (&str, &str) {
     let open = content.len()
         - content
@@ -292,7 +251,7 @@ pub(crate) fn extract_astro_frontmatter(content: &str) -> (&str, &str) {
     let mut cursor = start;
     while cursor < bytes.len() {
         match bytes[cursor] {
-            b'\n' if content[cursor + 1..].starts_with("---") => {
+            b'\n' if bytes[cursor + 1..].starts_with(b"---") => {
                 let script = &content[start..cursor + 1];
                 let markup = &content[cursor + 4..];
                 return (script, markup);
@@ -323,6 +282,9 @@ pub(crate) fn extract_astro_frontmatter(content: &str) -> (&str, &str) {
                     .find("*/")
                     .map_or(bytes.len(), |end| cursor + 2 + end + 1);
             }
+            b'/' => {
+                cursor = component_blocks::regex_end(content, cursor).unwrap_or(cursor + 1) - 1;
+            }
             _ => {}
         }
         cursor += 1;
@@ -330,34 +292,43 @@ pub(crate) fn extract_astro_frontmatter(content: &str) -> (&str, &str) {
     ("", content)
 }
 
-fn remove_tag_elements(source: &str, tag: &str, mut on_content: impl FnMut(&str)) -> String {
-    let lowercase = source.to_ascii_lowercase();
-    let open = format!("<{tag}");
-    let close = format!("</{tag}>");
-    let mut output = String::with_capacity(source.len());
+/// The ranges of the `<script>` elements of an Astro template.
+pub(crate) fn astro_script_elements(markup: &str) -> Vec<Range<usize>> {
+    use component_blocks::{Template, closing_tag, opening_tag_end};
+    let mut elements = Vec::new();
     let mut cursor = 0;
-    while let Some(relative_start) = lowercase[cursor..].find(&open) {
-        let start = cursor + relative_start;
-        let boundary = lowercase[start + open.len()..].chars().next();
-        if boundary.is_some_and(|character| !character.is_whitespace() && character != '>') {
-            output.push_str(&source[cursor..start + open.len()]);
-            cursor = start + open.len();
+    while let Some(offset) = markup[cursor..].find('<') {
+        let start = cursor + offset;
+        cursor = start + 1;
+        if !starts_tag(markup.as_bytes(), start, b"script") {
             continue;
         }
-        let Some(relative_open_end) = source[start..].find('>') else {
+        let Some(tag_end) = opening_tag_end(markup, start, Template::Svelte) else {
             break;
         };
-        let body_start = start + relative_open_end + 1;
-        let Some(relative_close) = lowercase[body_start..].find(&close) else {
+        if markup[..tag_end].ends_with('/') {
+            cursor = tag_end + 1;
+        } else if let Some((_, end)) = closing_tag(markup, tag_end + 1, "script") {
+            cursor = end;
+        } else {
             break;
-        };
-        let body_end = body_start + relative_close;
-        output.push_str(&source[cursor..start]);
-        on_content(&source[body_start..body_end]);
-        cursor = body_end + close.len();
+        }
+        elements.push(start..cursor);
     }
-    output.push_str(&source[cursor..]);
-    output
+    elements
+}
+
+/// Whether `<name` starts at `start`; `<StyleProvider>` and `<styled-box>` are other
+/// elements than `<style>`.
+fn starts_tag(source: &[u8], start: usize, name: &[u8]) -> bool {
+    let name_start = start + 1;
+    let name_end = name_start + name.len();
+    source
+        .get(name_start..name_end)
+        .is_some_and(|tag| tag.eq_ignore_ascii_case(name))
+        && source
+            .get(name_end)
+            .is_some_and(|byte| byte.is_ascii_whitespace() || matches!(byte, b'>' | b'/'))
 }
 
 fn source_url_literal(value: &str) -> bool {
@@ -370,40 +341,36 @@ fn source_url_literal(value: &str) -> bool {
     })
 }
 
-fn add_unique_candidates(
-    target: &mut Vec<String>,
-    seen: &mut HashSet<String>,
-    source: impl IntoIterator<Item = String>,
-) {
-    for candidate in source {
-        if seen.insert(candidate.clone()) {
-            target.push(candidate);
-        }
-    }
-}
-
+/// Collects the string values of a script, with the source range of each and whether it is
+/// an attribute whose character references the range still holds.
 #[derive(Default)]
 struct ClassCandidateVisitor {
-    records: Vec<(String, std::ops::Range<usize>, bool)>,
-    candidates: Vec<String>,
-    seen: HashSet<String>,
+    records: Vec<(String, Range<usize>, bool)>,
+    /// The source is the value of a class binding, where an object key names a class.
+    class_binding: bool,
 }
 
 impl ClassCandidateVisitor {
     fn add_complete_fragment(
         &mut self,
         value: &str,
-        range: std::ops::Range<usize>,
+        range: Range<usize>,
         open_start: bool,
         open_end: bool,
     ) {
+        // A quote separates classes too: in `<p class="flex">${text}` the expression
+        // follows the attribute, not the class.
         let start = if open_start {
-            value.find(char::is_whitespace).unwrap_or(value.len())
+            value
+                .find(|c: char| c.is_ascii_whitespace() || matches!(c, '\'' | '"' | '`'))
+                .unwrap_or(value.len())
         } else {
             0
         };
         let end = if open_end {
-            value.rfind(char::is_whitespace).unwrap_or(0)
+            let space = value.rfind(|c: char| c.is_ascii_whitespace());
+            let string = complete_string_ranges(value).last().map(|(_, end)| *end);
+            space.max(string).unwrap_or(0)
         } else {
             value.len()
         };
@@ -412,35 +379,72 @@ impl ClassCandidateVisitor {
         }
     }
 
-    fn concatenation(&mut self, expression: &Expression<'_>, open_start: bool, open_end: bool) {
-        match expression {
-            Expression::StringLiteral(literal) => self.add_complete_fragment(
-                &literal.value,
-                literal.span.start as usize + 1..literal.span.end as usize - 1,
-                open_start,
-                open_end,
-            ),
-            Expression::BinaryExpression(binary)
-                if binary.operator == oxc_syntax::operator::BinaryOperator::Addition =>
-            {
-                self.concatenation(&binary.left, open_start, true);
-                self.concatenation(&binary.right, true, open_end);
+    /// A class runs on into the next operand of `+` unless whitespace separates them, as
+    /// in `'flex' + ' ' + name`.
+    fn concatenation(&mut self, binary: &BinaryExpression<'_>) {
+        let mut operands = Vec::new();
+        push_operands(&binary.left, &mut operands);
+        push_operands(&binary.right, &mut operands);
+        let mut open = false;
+        let mut open_ends = operands
+            .iter()
+            .rev()
+            .map(|operand| {
+                let open_end = open;
+                open = match static_text(operand) {
+                    Some(("", _)) => open,
+                    Some((text, _)) => !text.starts_with(|c: char| c.is_ascii_whitespace()),
+                    None => true,
+                };
+                open_end
+            })
+            .collect::<Vec<_>>();
+        let mut open_start = false;
+        for operand in operands {
+            let open_end = open_ends.pop().unwrap_or_default();
+            if let Some((text, range)) = static_text(operand) {
+                self.add_complete_fragment(text, range, open_start, open_end);
+                if !text.is_empty() {
+                    open_start = !text.ends_with(|c: char| c.is_ascii_whitespace());
+                }
+            } else {
+                self.visit_expression(operand);
+                open_start = true;
             }
-            _ => self.visit_expression(expression),
         }
     }
 
-    fn add_class_string(&mut self, value: &str, range: std::ops::Range<usize>) {
+    fn add_class_string(&mut self, value: &str, range: Range<usize>) {
         self.records.push((value.to_owned(), range, false));
-        for candidate in literal_class_candidates(value) {
-            if source_url_literal(&candidate) {
-                continue;
-            }
-            if self.seen.insert(candidate.clone()) {
-                self.candidates.push(candidate);
-            }
-        }
     }
+}
+
+fn push_operands<'e, 'a>(expression: &'e Expression<'a>, operands: &mut Vec<&'e Expression<'a>>) {
+    match expression {
+        Expression::BinaryExpression(binary)
+            if binary.operator == oxc_syntax::operator::BinaryOperator::Addition =>
+        {
+            push_operands(&binary.left, operands);
+            push_operands(&binary.right, operands);
+        }
+        _ => operands.push(expression),
+    }
+}
+
+/// The text of a string or of a template literal without expressions, and its range.
+fn static_text<'e>(expression: &'e Expression<'_>) -> Option<(&'e str, Range<usize>)> {
+    let (text, span) = match expression {
+        Expression::StringLiteral(literal) => (literal.value.as_str(), literal.span),
+        Expression::TemplateLiteral(literal) if literal.expressions.is_empty() => {
+            let value = &literal.quasis.first()?.value;
+            (
+                value.cooked.as_ref().unwrap_or(&value.raw).as_str(),
+                literal.span,
+            )
+        }
+        _ => return None,
+    };
+    Some((text, span.start as usize + 1..span.end as usize - 1))
 }
 
 impl<'a> Visit<'a> for ClassCandidateVisitor {
@@ -459,11 +463,23 @@ impl<'a> Visit<'a> for ClassCandidateVisitor {
 
     fn visit_binary_expression(&mut self, binary: &BinaryExpression<'a>) {
         if binary.operator == oxc_syntax::operator::BinaryOperator::Addition {
-            self.concatenation(&binary.left, false, true);
-            self.concatenation(&binary.right, true, false);
+            self.concatenation(binary);
         } else {
             walk::walk_binary_expression(self, binary);
         }
+    }
+
+    fn visit_object_property(&mut self, property: &ObjectProperty<'a>) {
+        if self.class_binding
+            && !property.computed
+            && let PropertyKey::StaticIdentifier(key) = &property.key
+        {
+            self.add_class_string(
+                key.name.as_str(),
+                key.span.start as usize..key.span.end as usize,
+            );
+        }
+        walk::walk_object_property(self, property);
     }
 
     fn visit_string_literal(&mut self, literal: &StringLiteral<'a>) {
@@ -529,271 +545,172 @@ impl<'a> Visit<'a> for ClassCandidateVisitor {
     }
 }
 
-fn push_candidate(candidates: &mut Vec<String>, seen: &mut HashSet<String>, source: &str) {
-    let candidate = trim_candidate(source);
-    if candidate.is_empty() || should_exclude(&candidate) || !seen.insert(candidate.clone()) {
-        return;
+fn push_token(tokens: &mut Vec<Range<usize>>, text: &str, part: Range<usize>) {
+    let candidate = trim_candidate(&text[part]);
+    if !candidate.is_empty() && !should_exclude(candidate) {
+        let start = candidate.as_ptr() as usize - text.as_ptr() as usize;
+        tokens.push(start..start + candidate.len());
     }
-    candidates.push(candidate);
 }
 
-fn pre_exclude(content: &str) -> String {
-    // An unclosed `/*`, as in `accept="image/*"`, is text; an unclosed `<!--`
-    // comments out the rest, as in HTML.
-    let without_blocks = remove_delimited(content, "/*", "*/", true);
-    let without_html_comments = remove_delimited(&without_blocks, "<!--", "-->", false);
-    let without_styles = remove_style_elements(&without_html_comments);
-    let without_placeholders = remove_template_placeholders(&without_styles);
-    without_placeholders
-        .lines()
-        .map(|line| {
-            let trimmed = line.trim_start();
-            let module_call = trimmed.contains("require(") || trimmed.contains("import(");
-            if trimmed.starts_with("import ")
-                || trimmed.starts_with("export ") && trimmed.contains(" from ")
-                || module_call && !trimmed.contains('<')
-            {
-                String::new()
-            } else if module_call {
-                // In markup only the specifier of a dynamic import or require is not
-                // class text; the rest of the line, such as its attributes, is.
-                remove_module_specifiers(strip_line_comment(line))
-            } else {
-                strip_line_comment(line).to_owned()
-            }
-        })
-        .collect::<Vec<_>>()
-        .join("\n")
-}
-
-/// Blanks the quoted specifier of each `import(` and `require(` call.
-fn remove_module_specifiers(line: &str) -> String {
-    let mut output = String::with_capacity(line.len());
-    let mut rest = line;
-    loop {
-        let call = ["import(", "require("]
-            .iter()
-            .filter_map(|call| rest.find(call).map(|at| (at, at + call.len())))
-            .min();
-        let Some((start, open)) = call else { break };
-        let argument = rest[open..].trim_start();
-        let quote = argument
-            .chars()
-            .next()
-            .filter(|quote| matches!(quote, '\'' | '"' | '`'));
-        let end = quote.and_then(|quote| {
-            argument[1..]
-                .find(quote)
-                .map(|close| rest.len() - argument.len() + 1 + close + 1)
-        });
-        let Some(end) = end else {
-            output.push_str(&rest[..open]);
-            rest = &rest[open..];
-            continue;
-        };
-        output.push_str(&rest[..start]);
-        output.push(' ');
-        rest = &rest[end..];
-    }
-    output.push_str(rest);
-    output
-}
-
-/// Replace the `${` and `}` delimiters of each template-literal placeholder with spaces,
-/// so `class={`grid ${size}`}` in a component template yields `grid` and `size` rather
-/// than an invalid `${size}` candidate, while strings inside the expression, as in
-/// `${on ? 'p:2px' : ''}`, remain candidates. An unclosed placeholder stays text.
-fn remove_template_placeholders(source: &str) -> String {
-    let mut output = String::with_capacity(source.len());
-    let mut rest = source;
-    while let Some(start) = rest.find("${") {
-        let body = &rest[start + 2..];
-        let mut depth = 0usize;
-        let end = body
-            .char_indices()
-            .find_map(|(index, character)| match character {
-                '{' => {
-                    depth += 1;
-                    None
-                }
-                '}' if depth == 0 => Some(index),
-                '}' => {
-                    depth -= 1;
-                    None
-                }
-                _ => None,
-            });
-        let Some(end) = end else { break };
-        output.push_str(&rest[..start]);
-        output.push(' ');
-        output.push_str(&remove_template_placeholders(&body[..end]));
-        output.push(' ');
-        rest = &body[end + 1..];
-    }
-    output.push_str(rest);
-    output
-}
-
-fn remove_delimited(source: &str, open: &str, close: &str, unclosed_is_text: bool) -> String {
-    let mut output = String::with_capacity(source.len());
-    let mut rest = source;
-    while let Some(start) = rest.find(open) {
-        output.push_str(&rest[..start]);
-        let after_open = &rest[start + open.len()..];
-        let Some(end) = after_open.find(close) else {
-            if unclosed_is_text {
-                output.push_str(&rest[start..]);
-            }
-            return output;
-        };
-        rest = &after_open[end + close.len()..];
-    }
-    output.push_str(rest);
-    output
-}
-
-fn remove_style_elements(source: &str) -> String {
-    let lowercase = source.to_ascii_lowercase();
-    let mut output = String::with_capacity(source.len());
-    let mut index = 0;
-    while let Some(relative_start) = lowercase[index..].find("<style") {
-        let start = index + relative_start;
-        // `<StyleProvider>` and `<styled-box>` are other elements.
-        let after = start + "<style".len();
-        if !lowercase[after..].starts_with(|character: char| {
-            character.is_ascii_whitespace() || matches!(character, '>' | '/')
-        }) {
-            output.push_str(&source[index..after]);
-            index = after;
-            continue;
-        }
-        output.push_str(&source[index..start]);
-        let Some(relative_end) = lowercase[start..].find("</style>") else {
-            return output;
-        };
-        index = start + relative_end + "</style>".len();
-    }
-    output.push_str(&source[index..]);
-    output
-}
-
-fn strip_line_comment(line: &str) -> &str {
+/// Blanks the parts of raw text that hold no class text: comments, `<style>` elements,
+/// module specifiers, and the `${` and `}` of placeholders, so `class={`grid ${size}`}`
+/// yields `grid` and `size`. The rest keeps its offsets.
+fn pre_exclude(source: &str) -> String {
+    let bytes = source.as_bytes();
+    let mut text = bytes.to_vec();
+    // In a start tag `//` and `/*` are attribute text, as in `accept="image/*"`, and a
+    // value may run over several lines. The count is that of its open braces, since an
+    // expression may hold `>` and has comments of its own.
+    let mut tag: Option<usize> = None;
+    let mut style = None;
     let mut quote = None;
-    let mut escaped = false;
-    let characters = line.char_indices().collect::<Vec<_>>();
-    for (position, (index, character)) in characters.iter().copied().enumerate() {
-        if escaped {
-            escaped = false;
-            continue;
-        }
-        if character == '\\' {
-            escaped = true;
-            continue;
-        }
-        if let Some(current) = quote {
-            if character == current {
-                quote = None;
-            }
-            continue;
-        }
-        if matches!(character, '\'' | '"' | '`') {
-            quote = Some(character);
-        } else if character == '/'
-            && characters
-                .get(position + 1)
-                .is_some_and(|(_, next)| *next == '/')
-            // `https://` in template text is a URL, not a comment.
-            && position
-                .checked_sub(1)
-                .and_then(|previous| characters.get(previous))
-                .is_none_or(|(_, previous)| *previous != ':')
-        {
-            return &line[..index];
-        }
-    }
-    line
-}
-
-fn split_by_quotation(source: &str) -> Vec<String> {
-    let protected = protect_complete_strings(source);
-    let mut result = Vec::new();
-    for part in protected.text.split(['\'', '"', '`']) {
-        let restored = restore_complete_strings(part, &protected.strings);
-        if !restored.is_empty() {
-            result.push(restored);
-        }
-    }
-    result
-}
-
-fn peel_complete_strings(source: &str) -> Vec<String> {
-    let mut result = Vec::new();
-    let mut seen = HashSet::new();
-    let mut pending = vec![source.to_owned()];
-    while let Some(current) = pending.pop() {
-        for range in complete_string_ranges(&current) {
-            let quoted = &current[range.0..range.1];
-            let quote_len = quoted.chars().next().map_or(0, char::len_utf8);
-            if quoted.len() < quote_len * 2 {
-                continue;
-            }
-            let inner = quoted[quote_len..quoted.len() - quote_len].to_owned();
-            if seen.insert(inner.clone()) {
-                pending.push(inner.clone());
-                result.push(inner);
+    let mut line_start = true;
+    let mut block_comments = true;
+    let mut cursor = 0;
+    while cursor < bytes.len() {
+        let mut excluded = None;
+        let code = tag != Some(0);
+        if std::mem::take(&mut line_start) && tag.is_none() {
+            let line = source[cursor..].lines().next().unwrap_or_default();
+            if imports_module(line) {
+                excluded = Some(cursor + line.len());
             }
         }
-    }
-    result
-}
-
-struct ProtectedStrings {
-    text: String,
-    strings: Vec<String>,
-}
-
-fn protect_complete_strings(source: &str) -> ProtectedStrings {
-    let ranges = complete_string_ranges(source);
-    let mut text = String::with_capacity(source.len());
-    let mut strings = Vec::with_capacity(ranges.len());
-    let mut index = 0;
-    for (start, end) in ranges {
-        text.push_str(&source[index..start]);
-        let id = strings.len();
-        strings.push(source[start..end].to_owned());
-        text.push_str(&format!("COMPLETE-STRING--{id}--"));
-        index = end;
-    }
-    text.push_str(&source[index..]);
-    ProtectedStrings { text, strings }
-}
-
-/// Replaces each placeholder in one pass; replacing them one string at a time
-/// rescanned the whole block per string.
-fn restore_complete_strings(source: &str, strings: &[String]) -> String {
-    const MARKER: &str = "COMPLETE-STRING--";
-    let mut output = String::with_capacity(source.len());
-    let mut rest = source;
-    while let Some(at) = rest.find(MARKER) {
-        let after = &rest[at + MARKER.len()..];
-        let digits = after.bytes().take_while(u8::is_ascii_digit).count();
-        let value = (digits > 0
-            && (digits == 1 || !after.starts_with('0'))
-            && after[digits..].starts_with("--"))
-        .then(|| after[..digits].parse::<usize>().ok())
-        .flatten()
-        .and_then(|index| strings.get(index));
-        if let Some(value) = value {
-            output.push_str(&rest[..at]);
-            output.push_str(value);
-            rest = &after[digits + 2..];
+        match bytes[cursor] {
+            _ if excluded.is_some() => {}
+            b'\n' => {
+                line_start = true;
+                if tag.is_none() {
+                    quote = None;
+                }
+            }
+            b'\\' if code && bytes.get(cursor + 1) != Some(&b'\n') => cursor += 1,
+            byte if quote == Some(byte) => quote = None,
+            b'i' | b'r' => excluded = module_specifier_end(source, cursor),
+            b'<' if tag.is_none() || quote.is_none() => {
+                if bytes[cursor..].starts_with(b"<!--") {
+                    // An unclosed comment hides the rest, as in HTML.
+                    let end = source[cursor..].find("-->");
+                    excluded = Some(end.map_or(bytes.len(), |end| cursor + end + 3));
+                } else if bytes.get(cursor + 1).is_some_and(u8::is_ascii_alphabetic) {
+                    tag = Some(0);
+                    quote = None;
+                    style = starts_tag(bytes, cursor, b"style").then_some(cursor);
+                }
+            }
+            _ if quote.is_some() => {}
+            byte @ (b'\'' | b'"' | b'`') => quote = Some(byte),
+            b'{' => tag = tag.map(|braces| braces + 1),
+            b'}' => tag = tag.map(|braces| braces.saturating_sub(1)),
+            b'>' if tag == Some(0) => {
+                tag = None;
+                if let Some(start) = style.take() {
+                    let end = if bytes[cursor - 1] == b'/' {
+                        cursor + 1
+                    } else {
+                        component_blocks::closing_tag(source, cursor + 1, "style")
+                            .map_or(bytes.len(), |(_, end)| end)
+                    };
+                    cursor = start;
+                    excluded = Some(end);
+                }
+            }
+            b'/' if code && bytes.get(cursor + 1) == Some(&b'*') && block_comments => {
+                excluded = source[cursor + 2..]
+                    .find("*/")
+                    .map(|end| cursor + 2 + end + 2);
+                // Without an end `/*` is text, as in a prose `image/*`.
+                block_comments = excluded.is_some();
+            }
+            // `https://` and `url(//a.test)` in template text are URLs, not comments.
+            b'/' if code
+                && bytes.get(cursor + 1) == Some(&b'/')
+                && !matches!(bytes[..cursor].last(), Some(b':' | b'(')) =>
+            {
+                excluded = Some(line_comment_end(bytes, cursor));
+            }
+            _ => {}
+        }
+        if let Some(end) = excluded {
+            blank(&mut text[cursor..end]);
+            cursor = end;
         } else {
-            output.push_str(&rest[..at + MARKER.len()]);
-            rest = after;
+            cursor += 1;
         }
     }
-    output.push_str(rest);
-    output
+    blank_placeholders(&mut text);
+    String::from_utf8(text).expect("excluded text ends at character boundaries")
+}
+
+/// Overwrites source bytes with spaces, so what follows keeps its offset and its line.
+pub(crate) fn blank(source: &mut [u8]) {
+    for byte in source {
+        if !matches!(*byte, b'\r' | b'\n') {
+            *byte = b' ';
+        }
+    }
+}
+
+/// A line comment ends at the next tag of its line: in markup `//` is text, and what it
+/// would hide may be the rest of a one-line template.
+fn line_comment_end(bytes: &[u8], start: usize) -> usize {
+    (start..bytes.len())
+        .find(|&index| match bytes[index] {
+            b'\n' => true,
+            b'<' => bytes
+                .get(index + 1)
+                .is_some_and(|next| next.is_ascii_alphabetic() || matches!(next, b'/' | b'!')),
+            _ => false,
+        })
+        .unwrap_or(bytes.len())
+}
+
+/// Whether a line of code only names modules. A line of markup never does, whatever its
+/// text says.
+fn imports_module(line: &str) -> bool {
+    let line = line.trim_start();
+    !line.contains('<')
+        && (line.starts_with("import ")
+            || line.starts_with("export ") && line.contains(" from ")
+            || line.contains("import(")
+            || line.contains("require("))
+}
+
+/// The end of the quoted specifier of the `import(` or `require(` call at `start`. In a
+/// template only that is not class text; the rest of the line, such as its attributes, is.
+fn module_specifier_end(source: &str, start: usize) -> Option<usize> {
+    let call = &source[start..];
+    let argument = call
+        .strip_prefix("import(")
+        .or_else(|| call.strip_prefix("require("))?
+        .trim_start();
+    let quote = argument
+        .chars()
+        .next()
+        .filter(|quote| matches!(quote, '\'' | '"' | '`'))?;
+    let specifier = &argument[1..1 + argument[1..].find(quote)?];
+    (!specifier.contains('\n')).then(|| source.len() - argument.len() + 1 + specifier.len() + 1)
+}
+
+/// Blanks the `${` and `}` of each template-literal placeholder and keeps its expression,
+/// whose strings may be classes, as in `${on ? 'p:2px' : ''}`. An unclosed one is text.
+fn blank_placeholders(text: &mut [u8]) {
+    let mut open = Vec::new();
+    for index in 0..text.len() {
+        match text[index] {
+            b'{' => open.push(index),
+            b'}' => {
+                if let Some(start) = open.pop()
+                    && text[..start].ends_with(b"$")
+                {
+                    blank(&mut text[start - 1..=start]);
+                    text[index] = b' ';
+                }
+            }
+            _ => {}
+        }
+    }
 }
 
 fn complete_string_ranges(source: &str) -> Vec<(usize, usize)> {
@@ -839,7 +756,7 @@ fn complete_string_ranges(source: &str) -> Vec<(usize, usize)> {
     ranges
 }
 
-fn trim_candidate(source: &str) -> String {
+fn trim_candidate(source: &str) -> &str {
     // Every step only shortens the slice, so an unchanged length means no change.
     let mut candidate = source;
     loop {
@@ -856,7 +773,7 @@ fn trim_candidate(source: &str) -> String {
             matches!(character, '(' | '[' | '{' | '\\' | ':' | '#' | '=' | '.')
         });
         if candidate.len() == before || candidate.is_empty() {
-            return candidate.to_owned();
+            return candidate;
         }
     }
 }

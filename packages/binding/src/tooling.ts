@@ -31,7 +31,13 @@ function parse<T>(value: string): T {
 }
 
 function request(value: unknown) {
-  return typeof value === 'string' ? value : JSON.stringify(value)
+  if (typeof value === 'string') return value
+  const json = JSON.stringify(value)
+  // `JSON.stringify` escapes a lone surrogate, which a Rust string cannot hold. Its
+  // replacement has the same length, so offsets into the text stay valid.
+  return json?.includes('\\ud')
+    ? JSON.stringify(value, (_key, item) => typeof item === 'string' ? item.toWellFormed() : item)
+    : json
 }
 
 function disposable<T extends { dispose(): void }>(session: T) {

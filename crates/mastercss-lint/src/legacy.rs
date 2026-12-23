@@ -264,18 +264,24 @@ impl LintSession {
         {
             return Ok(suggested);
         }
-        // Token keys such as `fg:blue-60` read the theme variable of a token utility.
-        if value
+        // Token keys such as `fg:blue-60/.5` read the theme variable of a token utility.
+        let (token, alpha) = value
+            .find('/')
+            .map_or((value.as_str(), ""), |slash| value.split_at(slash));
+        // `bg:<color>` set the shorthand; the token utility sets the color alone.
+        let property = match parts.property {
+            "background" => "background-color",
+            property => property,
+        };
+        if token
             .chars()
             .all(|character| character.is_ascii_alphanumeric() || character == '-')
         {
-            for namespace in token_namespaces(utilities, parts.property) {
-                let token = self.suggest_single(
-                    utilities,
-                    &format!("{}: var({namespace}-{value})", parts.property),
-                )?;
-                if token.as_ref().is_some_and(|class| !class.starts_with('(')) {
-                    return Ok(token);
+            for namespace in token_namespaces(utilities, property) {
+                let class = self
+                    .suggest_single(utilities, &format!("{property}: var({namespace}-{token})"))?;
+                if let Some(class) = class.filter(|class| !class.starts_with('(')) {
+                    return Ok(Some(format!("{class}{alpha}")));
                 }
             }
         }

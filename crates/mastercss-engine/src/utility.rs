@@ -98,6 +98,8 @@ pub fn compare_rule_priority(left: &GeneratedRuleIr, right: &GeneratedRuleIr) ->
     left.sort_tier
         .cmp(&right.sort_tier)
         .then_with(|| compare_condition_features(&a.features, &b.features))
+        // A class that nests more conditions follows the ones it adds them to.
+        .then_with(|| a.conditions.len().cmp(&b.conditions.len()))
         .then_with(|| a.conditions.cmp(&b.conditions))
         .then_with(|| a.selector.cmp(&b.selector))
         .then_with(|| a.category.cmp(&b.category))

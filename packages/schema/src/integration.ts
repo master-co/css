@@ -15,6 +15,11 @@ export type MasterCSSRenderingModeOption = MasterCSSRenderingMode | DeprecatedMa
 
 export interface MasterCSSIntegrationRuntimeOptions {
   enabled?: boolean
+  /**
+   * In `runtime` mode, adds `hidden` to the root element until the runtime has generated the first rules.
+   * Only `@master/css-vite` (HTML entries) and `@master/css-astro` (`src/layouts/Layout.astro`) apply it, by default.
+   * Next.js, Nuxt, SvelteKit and Webpack accept the option without effect: their documents are rendered elsewhere.
+   */
   avoidFOUC?: boolean
 }
 

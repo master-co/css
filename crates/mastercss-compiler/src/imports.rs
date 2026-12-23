@@ -95,76 +95,6 @@ pub(crate) fn imported_css_wrappers(
     Ok((prefix, suffix, path))
 }
 
-/// Named cascade layers in authored first-appearance order, or `None` when the
-/// stylesheet declares an order itself.
-fn authored_layer_order(
-    source: &str,
-    imports: &[crate::stylesheet_graph::CssStylesheetImport],
-) -> Option<Vec<String>> {
-    let (without_blocks, blocks) =
-        mastercss_lexer::extract_top_level_at_rule_blocks(source, &["layer"]);
-    if has_layer_statement(&without_blocks) {
-        return None;
-    }
-    let mut ordered = blocks
-        .iter()
-        .filter_map(|block| Some((block.start, layer_block_name(&block.source)?)))
-        .chain(
-            imports
-                .iter()
-                .filter_map(|import| Some((import.start, import_layer_name(&import.statement)?))),
-        )
-        .collect::<Vec<_>>();
-    ordered.sort_by_key(|(start, _)| *start);
-    let mut names: Vec<String> = Vec::new();
-    for (_, name) in ordered {
-        if !names.contains(&name) {
-            names.push(name);
-        }
-    }
-    Some(names)
-}
-
-/// True when a top-level `@layer` ends as a statement rather than a block. Block
-/// forms are already blanked out of `source` by the caller.
-fn has_layer_statement(source: &str) -> bool {
-    let bytes = source.as_bytes();
-    let mut index = 0;
-    while let Some(offset) = source[index..].to_ascii_lowercase().find("@layer") {
-        let start = index + offset;
-        let mut cursor = start + "@layer".len();
-        while cursor < bytes.len() && bytes[cursor] != b'{' && bytes[cursor] != b';' {
-            cursor += 1;
-        }
-        if cursor < bytes.len() && bytes[cursor] == b';' {
-            return true;
-        }
-        index = cursor.max(start + 1);
-    }
-    false
-}
-
-/// Name of a `@layer name {` block; anonymous layers cannot be pinned.
-fn layer_block_name(block: &str) -> Option<String> {
-    let name = block.strip_prefix('@')?.get("layer".len()..)?;
-    let name = name.split('{').next()?.trim();
-    (!name.is_empty() && !name.contains(',')).then(|| name.to_owned())
-}
-
-/// Name an `@import` assigns its stylesheet; anonymous layers cannot be pinned.
-fn import_layer_name(statement: &str) -> Option<String> {
-    let stylesheet = StyleSheet::parse(statement, ParserOptions::default()).ok()?;
-    let CssRule::Import(import) = stylesheet.rules.0.first()? else {
-        return None;
-    };
-    import
-        .layer
-        .as_ref()?
-        .as_ref()?
-        .to_css_string(PrinterOptions::default())
-        .ok()
-}
-
 /// Definition directives an imported stylesheet may declare at its top level.
 pub(crate) const IMPORTED_DEFINITION_DIRECTIVES: [&str; 5] = [
     "theme",
@@ -214,21 +144,6 @@ pub(crate) fn wildcard_regex_source(pattern: &str) -> String {
     source
 }
 
-pub(crate) fn decode_css_quoted_string(source: &str) -> String {
-    let mut decoded = String::with_capacity(source.len());
-    let mut characters = source.chars();
-    while let Some(character) = characters.next() {
-        if character == '\\' {
-            if let Some(escaped) = characters.next() {
-                decoded.push(escaped);
-            }
-        } else {
-            decoded.push(character);
-        }
-    }
-    decoded
-}
-
 pub(crate) fn extraction_policy_from_statements(
     statements: &[StandaloneCssDirectiveStatement],
 ) -> CssDirectiveExtractionPolicy {
@@ -256,7 +171,7 @@ pub(crate) fn extraction_policy_from_statements(
                 for value in statement
                     .args
                     .iter()
-                    .flat_map(|value| value.split_whitespace())
+                    .flat_map(|value| value.split_ascii_whitespace())
                 {
                     add_unique_string(&mut policy.safelist, value);
                 }
@@ -265,7 +180,7 @@ pub(crate) fn extraction_policy_from_statements(
                 for value in statement
                     .args
                     .iter()
-                    .flat_map(|value| value.split_whitespace())
+                    .flat_map(|value| value.split_ascii_whitespace())
                 {
                     if value.contains(['*', '?']) {
                         add_unique_blocklist_entry(
@@ -296,6 +211,7 @@ pub(crate) fn extraction_policy_from_statements(
 }
 
 pub fn inspect_css(source: &str) -> InspectCssResult {
+    let source = &*crate::syntax::blank_byte_order_mark(source);
     let has_master_css_import = find_css_import_statements(source).iter().any(|statement| {
         parse_css_import_source(&statement.statement).as_deref() == Some("@master/css")
     });
@@ -332,6 +248,7 @@ fn load_css_import_source_mapped<P: CssImportProvider>(
         message: format!("Cannot load CSS import {id}: {error}"),
         filename: id.to_owned(),
     })?;
+    let source = crate::syntax::blank_byte_order_mark(&source).into_owned();
     let (source_without_references, file_references) = remove_css_reference_statements(&source);
     let authored = MappedSource::authored(id, source);
     let mut mapped = MappedSource::default();
@@ -351,7 +268,7 @@ fn load_css_import_source_mapped<P: CssImportProvider>(
             start: reference.start,
             end: reference.end,
             statement: reference.statement,
-            source: decode_css_quoted_string(&reference.source),
+            source: reference.source,
             file: Some(id.to_owned()),
         }
     }));
@@ -405,13 +322,11 @@ pub(crate) fn resolve_css_import_graph_file<P: CssImportProvider>(
     stack.push(id.to_owned());
     let mut output = MappedSource::default();
     let mut byte_index = 0;
-    let mut preserved_imports = Vec::new();
     for import in &imports {
         let start = utf16_to_byte_offset(source_without_references, import.start)
             .expect("lexer import start is a valid UTF-16 boundary");
         let end = utf16_to_byte_offset(source_without_references, import.end)
             .expect("lexer import end is a valid UTF-16 boundary");
-        output.push(mapped.slice(byte_index, start));
         let specifier = &import.specifier;
         let resolved = provider
             .resolve(specifier, id)
@@ -419,33 +334,26 @@ pub(crate) fn resolve_css_import_graph_file<P: CssImportProvider>(
                 message: format!("Cannot resolve CSS import {specifier} from {id}: {error}"),
                 filename: id.to_owned(),
             })?;
-        if let Some(resolved) = resolved {
-            let source = resolve_css_import_graph_file(
-                &resolved,
-                provider,
-                dependencies,
-                dependency_set,
-                stack,
-                inclusions,
-                references,
-            )?;
-            let (prefix, suffix, _) = imported_css_wrappers(&import.statement, &source.text, id)?;
-            if prefix.is_empty() {
-                output.push(source);
-            } else {
-                output.push_unmapped(&prefix);
-                output.push(source);
-                output.push_unmapped(&suffix);
-            }
-        } else {
-            let statement = &source_without_references[start..end];
-            let trim_start = statement.len() - statement.trim_start().len();
-            preserved_imports.push(mapped.slice(
-                start + trim_start,
-                start + trim_start + statement.trim().len(),
-            ));
-        }
+        // An external import stays where it is until the graph is complete.
+        let Some(resolved) = resolved else {
+            continue;
+        };
+        output.push(mapped.slice(byte_index, start));
         byte_index = end;
+        let mut source = resolve_css_import_graph_file(
+            &resolved,
+            provider,
+            dependencies,
+            dependency_set,
+            stack,
+            inclusions,
+            references,
+        )?;
+        source.push_unmapped(&crate::syntax::unclosed_syntax(&source.text));
+        let (prefix, suffix, _) = imported_css_wrappers(&import.statement, &source.text, id)?;
+        output.push_unmapped(&prefix);
+        output.push(source);
+        output.push_unmapped(&suffix);
     }
     output.push(mapped.slice(byte_index, source_without_references.len()));
     stack.pop();
@@ -457,37 +365,6 @@ pub(crate) fn resolve_css_import_graph_file<P: CssImportProvider>(
             ),
             filename: id.to_owned(),
         });
-    }
-
-    if preserved_imports.is_empty() {
-        return Ok(output);
-    }
-    let first_import_start = utf16_to_byte_offset(source_without_references, imports[0].start)
-        .expect("lexer import start is a valid UTF-16 boundary");
-    let suffix = output.slice(first_import_start, output.text.len());
-    output = output.slice(0, first_import_start);
-    for (index, import) in preserved_imports.into_iter().enumerate() {
-        if index > 0 {
-            output.push_unmapped("\n");
-        }
-        output.push(import);
-    }
-    if !suffix.text.is_empty() {
-        output.push_unmapped("\n");
-        output.push(suffix);
-    }
-    // Hoisting an unresolved import also hoists the first appearance of the
-    // layer it names, and first appearance is what orders layers. Lead with the
-    // authored order so the hoist cannot reorder the cascade. Only a stylesheet
-    // that names more than one layer can be reordered, and one that declares an
-    // order already wins, so both are left untouched.
-    if let Some(layers) = authored_layer_order(source_without_references, &imports)
-        && layers.len() > 1
-    {
-        let mut pinned = MappedSource::default();
-        pinned.push_unmapped(&format!("@layer {};\n", layers.join(", ")));
-        pinned.push(output);
-        output = pinned;
     }
     Ok(output)
 }
@@ -507,6 +384,7 @@ pub fn resolve_css_import_graph<P: CssImportProvider>(
         &mut 0,
         &mut references,
     )?;
+    let source = crate::import_order::lead_with_external_imports(source, entry)?;
     Ok(ResolvedCssImportGraph {
         source: source.text,
         source_mappings: source.mappings,
@@ -526,6 +404,7 @@ pub fn compile_native_css(
     source: &str,
     options: &CompileNativeCssOptions,
 ) -> Result<CompileNativeCssResult, CompilerError> {
+    let source = &*crate::syntax::blank_byte_order_mark(source);
     crate::native_keyframes::validate_safelists(source, &options.from)?;
     if mastercss_lexer::tokenize_css_syntax(source).iter().any(|token| matches!(&token.kind,
         mastercss_lexer::CssSyntaxKind::AtKeyword(name) if name.eq_ignore_ascii_case("keyframes") || name.eq_ignore_ascii_case("-webkit-keyframes"))) {
@@ -580,11 +459,17 @@ pub fn compile_native_css(
     .map_err(|error| crate::syntax::css_parse_error(&source, &options.from, error))?;
     if options.preserve_native_source {
         drop(stylesheet);
+        let source = format!("{source}{}", crate::syntax::unclosed_syntax(&source));
         return Ok(CompileNativeCssResult {
             native_css: source.clone(),
             css: source,
         });
     }
+    crate::native_selectors::unnest_scope_selectors(
+        &mut stylesheet.rules.0,
+        &crate::source_index::SourceIndex::new(&parsed),
+        false,
+    );
     if prune && let Some(classes) = &options.classes {
         let classes = classes.iter().cloned().collect::<HashSet<_>>();
         stylesheet.rules.0 = filter_native_css_rules(stylesheet.rules.0, &classes);

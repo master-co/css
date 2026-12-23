@@ -422,6 +422,9 @@ struct ClassDescriptor {
     matched: bool,
     rule: Option<GeneratedRuleIr>,
     valid_for_conflicts: bool,
+    /// Whether the rule's declarations are `!important`. A rule that mixes both
+    /// wins and loses at once, so it is not valid for conflicts.
+    important: bool,
     properties: Vec<String>,
     declarations: Vec<(String, String)>,
     group: u8,
@@ -444,7 +447,8 @@ pub(crate) use composition::{
     push_index_value,
 };
 pub(crate) use conflicts::{
-    collect_rule_declarations, equal_rule_scope, find_conflicts, sort_descriptors, split_top_level,
+    collect_rule_declarations, compare_cascade, equal_rule_scope, find_conflicts, sort_descriptors,
+    split_top_level,
 };
 pub(crate) use order::{compare_condition_features, get_property_order};
 pub(crate) use partial_conflicts::find_partial_conflicts;

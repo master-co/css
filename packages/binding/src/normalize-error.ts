@@ -65,7 +65,10 @@ export function normalizeBindingError(
     ? parsed.message
     : cause instanceof Error && cause.message
       ? cause.message
-      : fallbackMessage
+      // Wasm bindings throw plain strings.
+      : typeof cause === 'string' && cause
+        ? cause
+        : fallbackMessage
   const text = typeof sourceText === 'function'
     ? typeof parsed?.source === 'string' ? sourceText(parsed.source) : undefined
     : sourceText

@@ -43,74 +43,83 @@ interface GeneratedCompilerWasmModule {
   }
 }
 
-let modulePromise: Promise<GeneratedCompilerWasmModule> | undefined
-const initializedInputs = new WeakMap<object, NonNullable<InitCompilerWasmOptions['input']>>()
 const defaultWasmURL = new URL('../artifacts/mastercss_binding_wasm_compiler_bg.wasm', import.meta.url)
+
+type CompilerWasmInput = RequestInfo | URL | Response | BufferSource | WebAssembly.Module
 
 export interface InitCompilerWasmOptions {
   module?: object
-  input?: RequestInfo | URL | Response | BufferSource | WebAssembly.Module
+  input?: CompilerWasmInput
 }
 
 async function importGeneratedModule(): Promise<GeneratedCompilerWasmModule> {
   return await import('../artifacts/mastercss_binding_wasm_compiler.js') as unknown as GeneratedCompilerWasmModule
 }
 
-async function resolveWasmInput(
-  input: InitCompilerWasmOptions['input']
-): Promise<NonNullable<InitCompilerWasmOptions['input']>> {
-  return input || defaultWasmURL
+/** The input each module was given, and its initialization. */
+const initializations = new WeakMap<object, { input: CompilerWasmInput, ready: Promise<unknown> }>()
+
+function inputBytes(input: CompilerWasmInput) {
+  if (input instanceof ArrayBuffer) return new Uint8Array(input)
+  if (ArrayBuffer.isView(input)) return new Uint8Array(input.buffer, input.byteOffset, input.byteLength)
 }
 
-function sameInput(
-  left: NonNullable<InitCompilerWasmOptions['input']>,
-  right: NonNullable<InitCompilerWasmOptions['input']>
-) {
-  return left === right || String(left) === String(right)
+function inputURL(input: CompilerWasmInput) {
+  if (typeof input === 'string') return input
+  if (input instanceof URL) return input.href
+  if ('url' in input) return input.url
+}
+
+function sameInput(left: CompilerWasmInput, right: CompilerWasmInput) {
+  if (left === right) return true
+  const bytes = inputBytes(left)
+  const otherBytes = inputBytes(right)
+  if (bytes && otherBytes) {
+    if (bytes.length !== otherBytes.length) return false
+    for (let index = 0; index < bytes.length; index++) {
+      if (bytes[index] !== otherBytes[index]) return false
+    }
+    return true
+  }
+  const url = inputURL(left)
+  return Boolean(url) && url === inputURL(right)
 }
 
 async function initializeModule(
   module: GeneratedCompilerWasmModule,
-  input: NonNullable<InitCompilerWasmOptions['input']>
-) {
-  const initializedInput = initializedInputs.get(module)
-  if (initializedInput !== undefined) {
-    if (!sameInput(initializedInput, input)) {
-      throw new MasterCSSError({
-        code: 'WASM_INPUT_CONFLICT',
-        domain: 'binding',
-        message: 'A Master CSS compiler Wasm module cannot be initialized with two different inputs.'
-      })
+  input: CompilerWasmInput
+): Promise<GeneratedCompilerWasmModule> {
+  const initialization = initializations.get(module)
+  if (!initialization) {
+    const ready = module.default({ module_or_path: input }).then(() => compilerBindingInfo(module))
+    // Set before it settles: a second instantiation would replace the memory that
+    // sessions of the first point into.
+    initializations.set(module, { input, ready })
+    try {
+      await ready
+    } catch (cause) {
+      initializations.delete(module)
+      throw cause
     }
     return module
   }
-  await module.default({ module_or_path: input })
-  initializedInputs.set(module, input)
-  compilerBindingInfo(module)
-  return module
+  if (sameInput(initialization.input, input)) {
+    await initialization.ready
+    return module
+  }
+  // A failed attempt leaves the module free for another input.
+  if (!await initialization.ready.then(() => true, () => false)) return await initializeModule(module, input)
+  throw new MasterCSSError({
+    code: 'WASM_INPUT_CONFLICT',
+    domain: 'binding',
+    message: 'A Master CSS compiler Wasm module cannot be initialized with two different inputs.'
+  })
 }
 
 export async function initCompilerWasm(options: InitCompilerWasmOptions = {}) {
   try {
-    if (options.module) {
-      const module = options.module as GeneratedCompilerWasmModule
-      return await initializeModule(module, await resolveWasmInput(options.input))
-    }
-    if (options.input !== undefined) {
-      return await initializeModule(
-        await importGeneratedModule(),
-        await resolveWasmInput(options.input)
-      )
-    }
-    modulePromise ??= importGeneratedModule()
-      .then(async (module) =>
-        initializeModule(module, await resolveWasmInput(defaultWasmURL))
-      )
-      .catch((cause) => {
-        modulePromise = undefined
-        throw cause
-      })
-    return await modulePromise
+    const module = options.module as GeneratedCompilerWasmModule | undefined
+    return await initializeModule(module ?? await importGeneratedModule(), options.input ?? defaultWasmURL)
   } catch (cause) {
     if (cause instanceof MasterCSSError) throw cause
     throw new MasterCSSError({

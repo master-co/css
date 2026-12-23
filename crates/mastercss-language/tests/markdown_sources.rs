@@ -92,3 +92,33 @@ export const classes = 'block'
         ["flex", "(padding:2px)", "block", "grid", "hidden"]
     );
 }
+
+/// Documents show markup in strings next to the styles it needs. Only the `class` of the
+/// document itself is a class list.
+#[test]
+fn markup_in_an_mdx_string_is_an_example() {
+    let session = LanguageSession::create(include_str!(
+        "../../../packages/preset/src/default-manifest.json"
+    ))
+    .unwrap();
+    for (open, close) in [("'", "'"), ("`", "`")] {
+        let result = session
+            .analyze_document(&AnalyzeDocumentRequestIr {
+                source: format!(
+                    "<Preview class=\"block\" html={{{open}<h2 class=\"m(0)\">A</h2>{close}}} />"
+                ),
+                language_id: "mdx".into(),
+                host_ranges: Vec::new(),
+                settings: Default::default(),
+            })
+            .unwrap();
+        assert_eq!(
+            result
+                .class_positions
+                .iter()
+                .map(|position| position.token.as_str())
+                .collect::<Vec<_>>(),
+            ["block"]
+        );
+    }
+}

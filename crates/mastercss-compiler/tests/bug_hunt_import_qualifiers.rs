@@ -196,14 +196,21 @@ struct ExternalAfterLocal(&'static str);
 impl CssImportProvider for ExternalAfterLocal {
     type Error = String;
     fn load(&self, id: &str) -> Result<String, String> {
-        match id {
-            "entry" => Ok(self.0.into()),
-            "child" => Ok(".example{color:red}".into()),
-            _ => Err("missing".into()),
+        Ok(match id {
+            "entry" => self.0,
+            "./local.css" => ".example{color:red}",
+            "./nested.css" => "@import './local.css';@import './external.css';",
+            "./external.css" => "@import 'https://example.test/style.css'",
+            "./layers.css" => "@layer theme, base;@layer base{.base{color:red}}",
+            "./open-comment.css" => ".example{color:red}/* tail",
+            "./open-block.css" => ".example{color:red",
+            "./open-statement.css" => "@source \"./a\"",
+            _ => return Err("missing".into()),
         }
+        .into())
     }
     fn resolve(&self, specifier: &str, _: &str) -> Result<Option<String>, String> {
-        Ok((specifier == "./local.css").then(|| "child".into()))
+        Ok(specifier.starts_with("./").then(|| specifier.to_owned()))
     }
 }
 
@@ -223,31 +230,94 @@ fn bh_0004_hoisted_external_import_pins_the_authored_layer_order() {
     );
 }
 
+/// Moving an import above rules of its own cascade layer would let them override it.
 #[test]
-fn bh_0004_a_single_named_layer_cannot_be_reordered_so_output_is_unchanged() {
-    let result = resolve_css_import_graph(
-        "entry",
-        &ExternalAfterLocal(
-            "@import './local.css' layer(shared);@import 'https://example.test/style.css' layer(shared);",
-        ),
-    )
-    .unwrap();
-    assert!(
-        !result.source.contains("@layer shared;"),
-        "{}",
-        result.source
-    );
-    assert!(result.source.starts_with("@import "), "{}", result.source);
+fn an_external_import_after_rules_of_its_layer_is_an_error() {
+    for source in [
+        "@import './local.css';@import 'https://example.test/style.css';",
+        "@import './local.css' layer(a);@import 'https://example.test/style.css' layer(a);",
+        "@import './local.css' layer(a.b);@import 'https://example.test/style.css' layer(a);",
+        "@import './local.css' layer;@import 'https://example.test/style.css' layer(a);",
+        "@import './local.css' layer(a) print;@import 'https://example.test/style.css' layer(a);",
+        "@import './nested.css';",
+        // No statement can place the layer `d` after an anonymous one.
+        "@import './local.css' layer(a);@import 'https://example.test/a.css' layer;@layer d{.d{color:red}}@import 'https://example.test/style.css' layer(e);",
+    ] {
+        let error = resolve_css_import_graph("entry", &ExternalAfterLocal(source)).unwrap_err();
+        assert!(
+            matches!(error, mastercss_compiler::CompilerError::Import { .. }),
+            "{source}: {error:?}"
+        );
+        let message = error.to_string();
+        assert!(
+            message.contains("@import 'https://example.test/style.css'"),
+            "{message}"
+        );
+    }
 }
 
 #[test]
-fn bh_0004_unlayered_imports_get_no_layer_statement() {
-    let result = resolve_css_import_graph(
-        "entry",
-        &ExternalAfterLocal("@import './local.css';@import 'https://example.test/style.css';"),
-    )
-    .unwrap();
-    assert!(!result.source.contains("@layer"), "{}", result.source);
+fn external_imports_lead_without_changing_the_cascade() {
+    for (source, expected) in [
+        // Unlayered rules override every layer, wherever the import is.
+        (
+            "@import './local.css' layer(a);@import 'https://example.test/style.css';",
+            "@import 'https://example.test/style.css';\n@layer a{.example{color:red}}",
+        ),
+        (
+            "@import './local.css';@import 'https://example.test/style.css' layer(a);",
+            "@import 'https://example.test/style.css' layer(a);\n.example{color:red}",
+        ),
+        // Definitions are not rules, and an `@layer` in a comment is no statement.
+        (
+            "@theme{--a:red}/* @layer x; */@import './local.css' layer(a);@import 'https://example.test/style.css' layer(b);",
+            "@layer a, b;\n@import 'https://example.test/style.css' layer(b);\n@theme{--a:red}/* @layer x; */@layer a{.example{color:red}}",
+        ),
+        // The layers of inlined files keep their place too.
+        (
+            "@import './layers.css';@import './local.css' layer(c);@import 'https://example.test/style.css' layer(e);",
+            "@layer theme, base;\n@layer c, e;\n@import 'https://example.test/style.css' layer(e);\n@layer base{.base{color:red}}@layer c{.example{color:red}}",
+        ),
+        (
+            "@import './local.css' layer(a);@import 'https://example.test/style.css' layer;@layer d{.d{color:red}}",
+            "@layer a;\n@import 'https://example.test/style.css' layer;\n@layer a{.example{color:red}}@layer d{.d{color:red}}",
+        ),
+        // Imports are not separated: a statement between them would end them.
+        (
+            "@import 'https://example.test/a.css';@import './layers.css';@import 'https://example.test/style.css' layer(e)",
+            "@layer theme, base, e;\n@import 'https://example.test/a.css';\n@import 'https://example.test/style.css' layer(e);\n@layer theme, base;@layer base{.base{color:red}}",
+        ),
+        // One that already leads stays where it is.
+        (
+            "@charset \"utf-8\";@layer a,b;@import 'https://example.test/style.css';@import './local.css';",
+            "@charset \"utf-8\";@layer a,b;@import 'https://example.test/style.css';.example{color:red}",
+        ),
+        (
+            "@import './external.css';@import './local.css';",
+            "@import 'https://example.test/style.css';.example{color:red}",
+        ),
+    ] {
+        let result = resolve_css_import_graph("entry", &ExternalAfterLocal(source)).unwrap();
+        assert_eq!(result.source, expected, "{source}");
+        mastercss_compiler::compile_css_directives(&result.source, &Default::default())
+            .unwrap_or_else(|error| panic!("{source}: {error}"));
+    }
+}
+
+#[test]
+fn an_inlined_file_ends_where_it_ends() {
+    for (child, expected) in [
+        (
+            "open-comment",
+            ".example{color:red}/* tail*/.after{color:red}",
+        ),
+        ("open-block", ".example{color:red}.after{color:red}"),
+        ("open-statement", "@source \"./a\";.after{color:red}"),
+    ] {
+        let source: &'static str = format!("@import './{child}.css';.after{{color:red}}").leak();
+        let result = resolve_css_import_graph("entry", &ExternalAfterLocal(source)).unwrap();
+        assert_eq!(result.source, expected);
+    }
 }
 
 #[test]
@@ -331,4 +401,36 @@ fn repeated_shared_imports_stop_before_growing_exponentially() {
     let error = resolve_css_import_graph("0", &DiamondFiles).unwrap_err();
     assert!(error.to_string().contains("more than"), "{error}");
     assert!(started.elapsed() < std::time::Duration::from_secs(5));
+}
+
+/// `(--name)` in the media queries of a retained import is an alias only a browser
+/// would see. The dashed names of its layer and `supports()` are ordinary CSS.
+#[test]
+fn a_retained_import_keeps_dashed_names_outside_its_media_queries() {
+    use mastercss_compiler::{compile_css_directives, compile_native_css};
+    for qualifiers in [
+        "supports(--css: variables)",
+        "supports(width: var(--x))",
+        "layer(--foo)",
+        "layer supports((--css: variables) and (display: grid)) (width >= 1px)",
+    ] {
+        for url in ["\"https://x.test/a.css\"", "url(https://x.test/a.css)"] {
+            let source = format!("@import {url} {qualifiers};.a{{color:red}}");
+            let result = compile_css_directives(&source, &Default::default())
+                .unwrap_or_else(|error| panic!("{source}: {error}"));
+            assert!(result.native_css.starts_with("@import"), "{source}");
+            compile_native_css(&source, &Default::default())
+                .unwrap_or_else(|error| panic!("{source}: {error}"));
+            let request = serde_json::from_value(serde_json::json!({
+                "graph":{"entry":"a.css","files":{"a.css":source},"edges":[]},
+                "urls":{"a.css":"/a.css"}
+            }))
+            .unwrap();
+            mastercss_compiler::compile_css_stylesheet_graph(&request)
+                .unwrap_or_else(|error| panic!("{source}: {error}"));
+        }
+    }
+    let alias = "@custom-media --wide (width>=1px);@import \"https://x.test/a.css\" layer(--foo) screen and (--wide);";
+    let error = compile_native_css(alias, &Default::default()).unwrap_err();
+    assert!(error.to_string().contains("custom media"), "{error}");
 }

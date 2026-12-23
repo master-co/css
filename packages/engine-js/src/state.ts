@@ -29,7 +29,7 @@ export function resolveStateBranches(stateToken: string, inheritedImportant: boo
   let branches: StateBranch[] = [{ key: '', conditionWrappers: [], important }]
   if (selector) {
     const template = selectorTokenToTemplate(selector)
-    if (!validSelectorStructure(template)) return []
+    if (template === undefined || !validSelectorStructure(template)) return []
     branches[0].key = selector
     branches[0].selectorTemplate = template
   }

@@ -607,8 +607,49 @@ fn points_pre_v2_property_value_classes_to_their_2_0_spelling() {
         "Class \"p:8\" uses pre-2.0 property:value syntax; rewrite it with a 2.0 utility or a \"(padding:<value>)\" native declaration."
     );
     assert!(diagnostics[1].fix.is_none());
+    // Color tokens of the `background` shorthand and alpha modifiers have token utilities.
+    let diagnostics = analyze("bg:blue-60 fg:blue-60/.5 bg:blue-60:hover", &[]);
+    let replacements = diagnostics
+        .iter()
+        .map(|diagnostic| diagnostic.data["replacement"].as_str().unwrap())
+        .collect::<Vec<_>>();
+    assert_eq!(
+        replacements,
+        ["bg-blue-60", "fg-blue-60/.5", "bg-blue-60:hover"]
+    );
     // 2.0 classes with selectors are not legacy.
     assert!(analyze("flex:hover block:hover (flex:1) items-center", &[]).is_empty());
+}
+
+#[test]
+fn an_important_class_wins_over_the_normal_classes_it_conflicts_with() {
+    let mut session = LintSession::create(DEFAULT_MANIFEST).unwrap();
+    let mut analyze = |class_list: &str| {
+        session
+            .analyze(
+                class_list.split_whitespace().collect::<Vec<_>>(),
+                None,
+                &HashSet::new(),
+            )
+            .unwrap()
+    };
+    for (class_list, loser, winner) in [
+        ("block! hidden", "hidden", "block!"),
+        ("hidden block!", "hidden", "block!"),
+        ("block hidden!", "block", "hidden!"),
+        ("p(1)! p(2)", "p(2)", "p(1)!"),
+        // Among important classes the style sheet order decides, as without them.
+        ("block! hidden!", "block!", "hidden!"),
+    ] {
+        let conflicts = analyze(class_list).conflicts;
+        assert_eq!(conflicts.len(), 1, "{class_list}");
+        assert_eq!(conflicts[0].class_name, loser, "{class_list}");
+        assert_eq!(conflicts[0].conflicts, [winner], "{class_list}");
+    }
+    let partial = analyze("p(2)! pt(1)").partial_conflicts;
+    assert_eq!(partial.len(), 1);
+    assert_eq!(partial[0].class_name, "pt(1)");
+    assert_eq!(partial[0].conflict, "p(2)!");
 }
 
 #[test]

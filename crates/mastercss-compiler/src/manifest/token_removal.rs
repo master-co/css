@@ -3,11 +3,14 @@
 //! Earlier definitions of the name, including the base manifest's preset tokens, are
 //! dropped together with the declaration itself, so neither the preset value nor
 //! `initial` reaches `:root`. A later declaration of the same name defines it again.
+use mastercss_lexer::{CssSyntaxKind, tokenize_css_syntax};
 use mastercss_schema::{MasterCssManifest, ThemeNode, flatten_variables, group_variables};
 use std::collections::{HashMap, HashSet};
 
 fn removes(value: &str) -> bool {
-    value.trim().eq_ignore_ascii_case("initial")
+    // A comment is not part of the value.
+    matches!(tokenize_css_syntax(value).as_slice(), [token]
+        if matches!(&token.kind, CssSyntaxKind::Ident(name) if name.eq_ignore_ascii_case("initial")))
 }
 
 /// The theme with its removals applied in declaration order, and the removed names.

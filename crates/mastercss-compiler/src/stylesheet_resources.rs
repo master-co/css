@@ -193,11 +193,20 @@ impl<'i> Visitor<'i> for Resources<'_> {
     }
 
     fn visit_url(&mut self, url: &mut Url<'i>) -> Result<(), Self::Error> {
-        let value = url.url.as_ref();
+        if let Some(target) = self.locate(&url.url)? {
+            url.url = target.into();
+        }
+        Ok(())
+    }
+}
+
+impl Resources<'_> {
+    /// Records a resource URL and returns the one to deliver in its place.
+    fn locate(&mut self, value: &str) -> Result<Option<String>, CompilerError> {
         // Fragment-only URLs are local tree references, not stylesheet resources.
         // Empty URLs must not become requests for the stylesheet/document itself.
         if value.is_empty() || value.starts_with('#') {
-            return Ok(());
+            return Ok(None);
         }
         self.urls.push(value.to_owned());
         if let Some(mappings) = self.mappings {
@@ -210,8 +219,10 @@ impl<'i> Visitor<'i> for Resources<'_> {
                         ),
                     });
                 }
-                self.changed |= value != target;
-                url.url = target.clone().into();
+                if value != target {
+                    self.changed = true;
+                    return Ok(Some(target.clone()));
+                }
             } else if !independent_url(value) {
                 return Err(CompilerError::Import {
                     filename: self.filename.into(),
@@ -219,8 +230,74 @@ impl<'i> Visitor<'i> for Resources<'_> {
                 });
             }
         }
-        Ok(())
+        Ok(None)
     }
+}
+
+/// The URLs of an `image-set()` that only parses once `var()`, `calc()` or another
+/// function in it is computed: its `url()` functions and the strings that are options.
+fn computed_image_set_urls(source: &str) -> Vec<(Range<usize>, String)> {
+    fn collect(input: &mut Parser<'_, '_>, options: bool, urls: &mut Vec<(Range<usize>, String)>) {
+        loop {
+            input.skip_whitespace();
+            let start = input.position().byte_index();
+            let Ok(token) = input.next().cloned() else {
+                break;
+            };
+            match token {
+                Token::UnquotedUrl(url) => {
+                    urls.push((start..input.position().byte_index(), url.to_string()));
+                }
+                Token::QuotedString(url) if options => {
+                    urls.push((start..input.position().byte_index(), url.to_string()));
+                }
+                Token::Function(name) => {
+                    let _: Result<(), cssparser::ParseError<'_, ()>> =
+                        input.parse_nested_block(|nested| {
+                            if name.eq_ignore_ascii_case("url") {
+                                nested.skip_whitespace();
+                                let start = nested.position().byte_index();
+                                if let Ok(url) = nested.expect_string_cloned() {
+                                    urls.push((
+                                        start..nested.position().byte_index(),
+                                        url.to_string(),
+                                    ));
+                                }
+                            } else if !name.eq_ignore_ascii_case("type") {
+                                // A substitution can stand for an option.
+                                let options = options
+                                    && (name.eq_ignore_ascii_case("var")
+                                        || name.eq_ignore_ascii_case("env"));
+                                collect(nested, options, urls);
+                            }
+                            while nested.next().is_ok() {}
+                            Ok(())
+                        });
+                }
+                _ => {}
+            }
+        }
+    }
+    let mut urls = Vec::new();
+    let mut input = ParserInput::new(source);
+    let mut input = Parser::new(&mut input);
+    let computed = match input.next() {
+        Ok(Token::Function(name)) => name.to_ascii_lowercase().ends_with("image-set"),
+        _ => false,
+    };
+    let functions = mastercss_lexer::tokenize_css_syntax(source);
+    if computed
+        && functions[1..].iter().any(|token| {
+            matches!(&token.kind, mastercss_lexer::CssSyntaxKind::Function(name)
+                if !name.eq_ignore_ascii_case("url") && !name.eq_ignore_ascii_case("type"))
+        })
+    {
+        let _: Result<(), cssparser::ParseError<'_, ()>> = input.parse_nested_block(|nested| {
+            collect(nested, true, &mut urls);
+            Ok(())
+        });
+    }
+    urls
 }
 
 // cssparser consumes unquoted URLs as opaque tokens, including their parentheses,
@@ -290,11 +367,6 @@ fn process_resources(
     let mut cursor = 0;
     let index = crate::source_index::SourceIndex::new(source);
     for range in ranges {
-        // The value parser validates the complete URL/image-set grammar. Never
-        // repair an invalid value into a valid one while relocating resources.
-        let Ok(mut value) = Image::parse_string(&source[range.clone()]) else {
-            continue;
-        };
         let mut visitor = Resources {
             filename,
             relative,
@@ -302,7 +374,35 @@ fn process_resources(
             urls: Vec::new(),
             changed: false,
         };
-        value.visit(&mut visitor)?;
+        // The value parser validates the complete URL/image-set grammar. Never
+        // repair an invalid value into a valid one while relocating resources.
+        let authored = &source[range.clone()];
+        let replacement = if let Ok(mut value) = Image::parse_string(authored) {
+            value.visit(&mut visitor)?;
+            visitor
+                .changed
+                .then(|| value.to_css_string(PrinterOptions::default()))
+                .transpose()
+                .map_err(|error| CompilerError::Print {
+                    filename: filename.into(),
+                    message: error.to_string(),
+                })?
+        } else {
+            let mut text = String::new();
+            let mut cursor = 0;
+            for (url, value) in computed_image_set_urls(authored) {
+                if let Some(target) = visitor.locate(&value)? {
+                    text.push_str(&authored[cursor..url.start]);
+                    let quoted = authored[url.start..].starts_with(['"', '\'']);
+                    text.push_str(if quoted { "" } else { "url(" });
+                    cssparser::serialize_string(&target, &mut text).expect("writing to a string");
+                    text.push_str(if quoted { "" } else { ")" });
+                    cursor = url.end;
+                }
+            }
+            text.push_str(&authored[cursor..]);
+            visitor.changed.then_some(text)
+        };
         for url in visitor.urls {
             references.push(CssResourceReference {
                 start: index.utf16_offset(range.start).expect("parser boundary"),
@@ -310,16 +410,10 @@ fn process_resources(
                 url,
             });
         }
-        if visitor.changed {
+        if let Some(replacement) = replacement {
             output.push_str(&source[cursor..range.start]);
             generated_units += source[cursor..range.start].encode_utf16().count() as u32;
             let generated_start = generated_units;
-            let replacement = value
-                .to_css_string(PrinterOptions::default())
-                .map_err(|error| CompilerError::Print {
-                    filename: filename.into(),
-                    message: error.to_string(),
-                })?;
             generated_units += replacement.encode_utf16().count() as u32;
             edits.push(ResourceEdit {
                 original: index.utf16_offset(range.start).expect("parser boundary")
@@ -341,9 +435,14 @@ fn process_resources(
 }
 
 pub fn analyze_css_resources(source: &str) -> Vec<CssResourceReference> {
-    process_resources(source, "", None, false)
-        .expect("analysis does not rewrite URLs")
-        .1
+    process_resources(
+        &crate::syntax::blank_byte_order_mark(source),
+        "",
+        None,
+        false,
+    )
+    .expect("analysis does not rewrite URLs")
+    .1
 }
 
 pub(crate) fn rewrite_css_resources(

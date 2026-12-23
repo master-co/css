@@ -331,6 +331,12 @@ fn initial_removes_a_token_and_its_earlier_definitions() {
         "{css}"
     );
 
+    // A comment is not part of the value.
+    let commented = source.replace("initial", "/* off */ initial /* off */");
+    let (_, commented) = compile(&commented);
+    assert_eq!(commented["theme"], manifest["theme"]);
+    assert_eq!(commented["variables"], manifest["variables"]);
+
     // A later definition declares the name again.
     let (_, manifest) =
         compile("@theme{--color-brand:red}@theme{--color-brand:INITIAL}@theme{--color-brand:blue}");
@@ -342,6 +348,24 @@ fn initial_removes_a_token_and_its_earlier_definitions() {
         manifest["theme"],
         serde_json::json!([{"type":"rule","prelude":":root,:host","children":[{"type":"declaration","name":"color-brand","value":"blue"}]}])
     );
+}
+
+#[test]
+fn a_commented_length_keeps_its_numeric_value() {
+    for value in ["16px", "1rem", "-4", "1.5rem"] {
+        let numeric = |value: &str| {
+            let (_, manifest) = compile(&format!("@theme{{--spacing-md:{value}}}"));
+            manifest["variables"]["spacing"][0]["numeric"].clone()
+        };
+        let expected = numeric(value);
+        assert!(expected.is_object(), "{value}: {expected}");
+        assert_eq!(
+            numeric(&format!("{value} /* gutter */")),
+            expected,
+            "{value}"
+        );
+        assert_eq!(numeric(&format!("/**/{value}")), expected, "{value}");
+    }
 }
 
 #[test]

@@ -1,8 +1,9 @@
 //! Lowering native rules that apply mixins: selector lists, nesting, group
 //! rules, keyframe positions and directive spelling.
 use mastercss_compiler::{
-    CompileNativeCssOptions, LowerCssDirectivesOptions, LowerCssDirectivesRequest,
-    analyze_standalone_directives, compile_css_directives, lower_css_directives_request,
+    CompileCssDirectivesResult, CompileNativeCssOptions, LowerCssDirectivesOptions,
+    LowerCssDirectivesRequest, analyze_standalone_directives, compile_css_directives,
+    lower_css_directives_request,
 };
 
 fn compile(source: &str) -> Result<String, mastercss_compiler::CompilerError> {
@@ -249,6 +250,13 @@ fn directive_keywords_are_case_insensitive() {
         analyze_standalone_directives("@safelist KEYFRAMES \"fade\";").extraction_policy;
     assert_eq!(keyframes.safelist_keyframes, ["fade"]);
     assert!(keyframes.safelist.is_empty());
+    // Class lists separate on ASCII whitespace; other spaces belong to a class.
+    let spaces = analyze_standalone_directives(
+        "@safelist \"(content:'a\u{a0}b')\t.x\u{3000}y\"; @blocklist \"a\u{2003}b\tc\";",
+    )
+    .extraction_policy;
+    assert_eq!(spaces.safelist, ["(content:'a\u{a0}b')", ".x\u{3000}y"]);
+    assert_eq!(spaces.blocklist.len(), 2);
     let sources =
         analyze_standalone_directives("@source NOT \"./dist\"; @source \"./src\" /* \"./old\" */;")
             .extraction_policy;
@@ -258,4 +266,110 @@ fn directive_keywords_are_case_insensitive() {
     assert!(mastercss_lexer::is_keyframe_safelist(
         "@SAFELIST keyframes \"fade\";"
     ));
+}
+
+fn compile_native(source: &str, classes: Option<&[&str]>) -> CompileCssDirectivesResult {
+    compile_css_directives(
+        source,
+        &CompileNativeCssOptions {
+            prune_native_css: classes.is_some(),
+            classes: classes.map(|classes| classes.iter().map(|&class| class.into()).collect()),
+            ..Default::default()
+        },
+    )
+    .unwrap()
+}
+
+/// `:scope` names the scoping root, so it is not looked for inside that root.
+#[test]
+fn scope_selectors_in_a_nested_scope_select_the_root() {
+    for (rule, managed, native) in [
+        (":scope", ":scope", ":scope"),
+        (":scope .z", ":scope .z", ":scope .z"),
+        (":scope,.z", ":scope,:where(:scope) .z", ":scope, & .z"),
+        (
+            ".z:not(:scope)>.y",
+            ".z:not(:scope)>.y",
+            ".z:not(:scope) > .y",
+        ),
+        // An authored `&`, or a selector that names no `:scope`, stays relative.
+        ("& :scope", ":where(:scope) :scope", "& :scope"),
+        (".z", ":where(:scope) .z", "& .z"),
+        (
+            "[a=\":scope\"]",
+            ":where(:scope) [a=\\:scope]",
+            "& [a=\":scope\"]",
+        ),
+    ] {
+        let output = css(&format!(
+            "{SHEET}.a{{@scope(.b){{{rule}{{@apply --sheet}}}}}}"
+        ));
+        assert_eq!(
+            output,
+            format!("@scope (.a .b){{{managed}{{background:red}}}}"),
+            "{rule}"
+        );
+        for source in [
+            format!(".a{{@scope(.b){{{rule}{{color:red}}}}}}"),
+            format!(".a{{@scope(.b){{@media print{{{rule}{{color:red}}}}}}}}"),
+        ] {
+            let result = compile_native(&source, None);
+            assert!(
+                result.native_css.contains(&format!(" {native} {{")),
+                "{rule}\n{}",
+                result.native_css
+            );
+            let again = mastercss_compiler::compile_native_css(&source, &Default::default());
+            assert_eq!(again.unwrap().css, result.native_css, "{rule}");
+        }
+    }
+    // Only the rules directly in the block are relative to the root.
+    let nested = compile_native(".a{@scope(.b){.c{:scope{color:red}}}}", None);
+    assert!(
+        nested.native_css.contains("& :scope"),
+        "{}",
+        nested.native_css
+    );
+}
+
+/// The first block of a named layer sets its order, whatever pruning leaves in it.
+#[test]
+fn pruning_keeps_the_order_of_named_layers() {
+    let compact = |source: &str| {
+        compile_native(source, Some(&["x"]))
+            .native_css
+            .split_whitespace()
+            .collect::<String>()
+            .replace(";}", "}")
+    };
+    for (source, expected) in [
+        (
+            "@layer a{.y{color:red}}@layer b{.x{color:red}}@layer a{.x{color:red}}",
+            "@layera{}@layerb{.x{color:red}}@layera{.x{color:red}}",
+        ),
+        (
+            "@media print{@layer a{.y{color:red}}}.x{color:red}",
+            "@mediaprint{@layera{}}.x{color:red}",
+        ),
+        ("@layer a{@layer b{.y{color:red}}}", "@layera{@layerb{}}"),
+        ("@layer a{}", "@layera{}"),
+        ("@layer a{@keyframes k{to{color:red}}}", "@layera{}"),
+        ("@layer{.y{color:red}}@media print{.y{color:red}}", ""),
+    ] {
+        assert_eq!(compact(source), expected, "{source}");
+    }
+}
+
+#[test]
+fn native_class_names_include_those_in_selector_arguments() {
+    let result = compile_native(
+        ":where(.a) :is(.b,p .c),article:not(.d):has(>.e),:nth-child(2 of .f),:host(.g){color:red}::slotted(.h),:-webkit-any(.i,.a){color:red}@scope(:is(.j)){.k{color:red}}",
+        None,
+    );
+    let mut names = result.native_class_names;
+    names.sort();
+    assert_eq!(
+        names,
+        ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k"]
+    );
 }

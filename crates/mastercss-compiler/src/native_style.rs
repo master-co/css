@@ -8,6 +8,9 @@ use crate::source_index::SourceIndex;
 /// Opens the comment that names one anonymous `@layer` block in a condition path.
 pub(crate) const ANONYMOUS_LAYER_PREFIX: &str = "/*master-css-anonymous-layer:";
 
+/// The scoping root as `&` and declarations directly inside `@scope` select it.
+const SCOPE_ROOT: &str = ":where(:scope)";
+
 #[derive(Debug, Clone)]
 pub(crate) struct NativeStyleContext {
     pub(crate) selectors: Vec<String>,
@@ -181,11 +184,16 @@ pub(crate) fn lower_native_rule_list(
                                 body,
                             );
                         }
-                        Ok::<_, String>(definition.body)
+                        Ok::<_, crate::mixins::DefinitionError>(definition.body)
                     })
                     .transpose()
-                    .map_err(|message| {
-                        super::directive_error(source.text(), filename, rule.start_byte, message)
+                    .map_err(|error| {
+                        error.into_diagnostic(
+                            source.text(),
+                            filename,
+                            rule.start_byte,
+                            rule.body_start_byte,
+                        )
                     })?;
                 let (name, arguments) = crate::mixins::application(
                     rule.prelude
@@ -213,7 +221,23 @@ pub(crate) fn lower_native_rule_list(
                 let child_selectors = printed_selectors(&child.selectors.0, filename)?;
                 let selectors = context
                     .as_ref()
-                    .map(|parent| combine_managed_selectors(&parent.selectors, &child_selectors))
+                    .map(|parent| {
+                        let mut selectors = Vec::new();
+                        for child in &child_selectors {
+                            // A scoped selector without `&` names `:scope` itself.
+                            if parent.selectors == [SCOPE_ROOT]
+                                && mastercss_lexer::nesting_selector_ranges(child).is_empty()
+                            {
+                                selectors.push(child.clone());
+                            } else {
+                                selectors.extend(combine_managed_selectors(
+                                    &parent.selectors,
+                                    std::slice::from_ref(child),
+                                ));
+                            }
+                        }
+                        selectors
+                    })
                     .unwrap_or(child_selectors);
                 let next_context = NativeStyleContext {
                     selectors,
@@ -337,7 +361,7 @@ pub(crate) fn lower_native_rule_list(
                 )?;
             }
             // Scoped rules are relative to the scoping root, which declarations
-            // directly inside the block style as `:where(:scope)`.
+            // directly inside the block style too.
             CssRule::Scope(scope) => {
                 let mut path = condition_path.to_vec();
                 path.push(scope_condition(
@@ -346,7 +370,7 @@ pub(crate) fn lower_native_rule_list(
                     filename,
                 )?);
                 let scoped = context.as_ref().map(|parent| NativeStyleContext {
-                    selectors: vec![":where(:scope)".into()],
+                    selectors: vec![SCOPE_ROOT.into()],
                     selector_source: parent.selector_source.clone(),
                 });
                 lower_native_rule_list(

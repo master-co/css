@@ -5,8 +5,8 @@
 //! stacks are persistent lists, as in css-tree, because a choice point keeps the stacks of its
 //! moment and the identity of the match stack is what `DISALLOW_EMPTY` compares.
 //!
-//! The iteration limit is css-tree's: a syntax and value that need more steps mismatch, as they do
-//! in TS.
+//! The iteration limit is css-tree's. A syntax and value that need more steps mismatch with a
+//! reason of their own, because the match was given up rather than disproved.
 
 use std::rc::Rc;
 
@@ -74,6 +74,23 @@ struct ElseEntry {
     token_index: usize,
     prev: Option<Rc<ElseEntry>>,
 }
+
+/// Frees a stack entry by entry. A derived drop recurses once per entry, which overflows the
+/// call stack for the lists a long value builds before the iteration limit.
+macro_rules! drop_without_recursion {
+    ($($entry:ty),+) => {
+        $(impl Drop for $entry {
+            fn drop(&mut self) {
+                let mut prev = self.prev.take();
+                while let Some(mut entry) = prev.and_then(Rc::into_inner) {
+                    prev = entry.prev.take();
+                }
+            }
+        })+
+    };
+}
+
+drop_without_recursion!(MatchEntry, SyntaxEntry, ThenEntry, ElseEntry);
 
 /// css-tree `syntaxStash`: `null`, `false`, or a stashed state.
 enum Stash {

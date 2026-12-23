@@ -153,6 +153,47 @@ pub(crate) fn name<'a>(source: &'a str, cursor: &mut usize) -> Cow<'a, str> {
     decoded.map_or_else(|| Cow::Borrowed(&source[start..*cursor]), Cow::Owned)
 }
 
+/// Whether a function token named `function`, with `contents` after its parenthesis, is an
+/// unquoted `url()`: one opaque token whose braces, brackets, slashes and commas are URL text.
+fn is_unquoted_url(function: &str, contents: &str) -> bool {
+    function.eq_ignore_ascii_case("url")
+        && !contents
+            .trim_start_matches(whitespace)
+            .starts_with(['"', '\''])
+}
+
+/// The closing parenthesis of the unquoted URL whose text starts at `cursor`, or the end of the
+/// source. A bad URL, such as one with a quote, also runs to its first unescaped parenthesis.
+fn unquoted_url_end(source: &str, mut cursor: usize) -> usize {
+    while let Some(c) = source[cursor..].chars().next() {
+        if c == ')' {
+            break;
+        }
+        cursor += c.len_utf8();
+        if c == '\\' {
+            cursor += source[cursor..].chars().next().map_or(0, char::len_utf8);
+        }
+    }
+    cursor
+}
+
+/// The end of the name or unquoted `url()` at `cursor`, for scans that look for a delimiter by
+/// character: neither the escapes of a name nor the text of a URL hold one.
+pub(crate) fn skip_name_or_url(source: &str, cursor: usize) -> Option<usize> {
+    if !starts_identifier(&source[cursor..]) {
+        return None;
+    }
+    let mut end = cursor;
+    let value = name(source, &mut end);
+    if let Some(contents) = source[end..].strip_prefix('(')
+        && is_unquoted_url(&value, contents)
+    {
+        end = unquoted_url_end(source, end + 1);
+        end += usize::from(end < source.len());
+    }
+    (end > cursor).then_some(end)
+}
+
 /// The decoded leading name and colon offset of a `name:` class, read exactly as the
 /// first two `tokenize_css_syntax` tokens would be, without tokenizing the rest.
 pub fn leading_declaration_name(source: &str) -> Option<(usize, Cow<'_, str>)> {
@@ -166,6 +207,9 @@ pub fn leading_declaration_name(source: &str) -> Option<(usize, Cow<'_, str>)> {
 
 /// Component tokens with decoded CSS names, byte ranges and matched block ends.
 /// This is lexical structure, not validation of property or at-rule grammars.
+///
+/// An unquoted `url()` is a function token and its closing parenthesis with nothing
+/// between them; its text is the source between their ranges.
 ///
 /// A compilation reads the same stylesheet, and the CSS it produces, from many
 /// independent passes; the tokens of recently read texts are kept and returned
@@ -189,9 +233,13 @@ fn tokenize_css_syntax_uncached(source: &str) -> Vec<CssSyntaxToken<'_>> {
             continue;
         }
         if source[cursor..].starts_with("/*") {
-            cursor = super::skip_css_string_or_comment(source, cursor).unwrap();
+            cursor = source[cursor + 2..]
+                .find("*/")
+                .map_or(source.len(), |offset| cursor + 2 + offset + 2);
             continue;
         }
+        // Where the next token starts when it is not where this one ends.
+        let mut next_start = None;
         let kind = if matches!(c, '\'' | '"') {
             cursor += 1;
             let content_start = cursor;
@@ -254,6 +302,9 @@ fn tokenize_css_syntax_uncached(source: &str) -> Vec<CssSyntaxToken<'_>> {
                 CssSyntaxKind::Other
             } else if source[cursor..].starts_with('(') {
                 cursor += 1;
+                if is_unquoted_url(&value, &source[cursor..]) {
+                    next_start = Some(unquoted_url_end(source, cursor));
+                }
                 CssSyntaxKind::Function(value)
             } else {
                 CssSyntaxKind::Ident(value)
@@ -278,6 +329,7 @@ fn tokenize_css_syntax_uncached(source: &str) -> Vec<CssSyntaxToken<'_>> {
             bytes: start..cursor,
             close: None,
         });
+        cursor = next_start.unwrap_or(cursor);
     }
     tokens
 }

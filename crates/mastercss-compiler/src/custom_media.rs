@@ -250,6 +250,32 @@ pub(crate) fn paths(
     Ok(result)
 }
 
+/// Whether the media queries of the `@import` at `statement` contain `(--name)`. The
+/// `layer` and `supports()` before them can hold dashed names of their own.
+fn import_media_has_alias(
+    tokens: &[mastercss_lexer::CssSyntaxToken<'_>],
+    statement: std::ops::Range<usize>,
+) -> bool {
+    let mut start = statement.start + 1;
+    for part in ["url", "layer", "supports"] {
+        match tokens[..statement.end].get(start).map(|token| &token.kind) {
+            Some(Kind::String(_)) if part == "url" => start += 1,
+            Some(Kind::Ident(name)) if part == "layer" && name.eq_ignore_ascii_case(part) => {
+                start += 1;
+            }
+            Some(Kind::Function(name)) if name.eq_ignore_ascii_case(part) => {
+                start = tokens[start].close.map_or(statement.end, |close| close + 1);
+            }
+            _ => {}
+        }
+    }
+    tokens[start..statement.end].windows(3).any(|group| {
+        group[0].kind == Kind::Delim('(')
+            && matches!(&group[1].kind, Kind::Ident(name) if name.starts_with("--"))
+            && group[2].kind == Kind::Delim(')')
+    })
+}
+
 fn has_alias(query: &str) -> bool {
     tokenize_css_syntax(query)
         .iter()
@@ -259,6 +285,7 @@ fn has_alias(query: &str) -> bool {
 /// Whether native `@media` or `@container` rules reference a custom media or
 /// custom container name, which only compilation can expand.
 pub(crate) fn uses_native_alias(source: &str) -> bool {
+    let source = &*crate::syntax::blank_byte_order_mark(source);
     let tokens = tokenize_css_syntax(source);
     collect_css_syntax_statements(&tokens)
         .iter()
@@ -327,9 +354,7 @@ pub(crate) fn lower_css(
     for statement in &statements {
         let header = &tokens[statement.tokens.clone()];
         if matches!(header.first().map(|token| &token.kind), Some(Kind::AtKeyword(name)) if name.eq_ignore_ascii_case("import"))
-            && header
-                .iter()
-                .any(|token| matches!(&token.kind, Kind::Ident(name) if name.starts_with("--")))
+            && import_media_has_alias(&tokens, statement.tokens.clone())
         {
             return Err(crate::directive_error(
                 source,
@@ -361,9 +386,10 @@ pub(crate) fn lower_css(
             continue;
         };
         let open = &tokens[statement.tokens.end];
-        let Some(close) = open.close.map(|index| &tokens[index]) else {
-            continue;
-        };
+        // A block the source ends inside closes there.
+        let (body_end_byte, end_byte) = open.close.map_or((source.len(), source.len()), |index| {
+            (tokens[index].bytes.start, tokens[index].bytes.end)
+        });
         let query = &source[query_start.bytes.start..open.bytes.start];
         let container =
             matches!(&first.kind, Kind::AtKeyword(name) if name.eq_ignore_ascii_case("container"));
@@ -377,8 +403,8 @@ pub(crate) fn lower_css(
         let (start, body_start, body_end, end) = (
             units(first.bytes.start),
             units(open.bytes.end),
-            units(close.bytes.start),
-            units(close.bytes.end),
+            units(body_end_byte),
+            units(end_byte),
         );
         let origin = mappings
             .iter()
@@ -427,11 +453,16 @@ pub(crate) fn lower_css(
             error
         })?;
         let (body, body_mappings) = lower_css(
-            &source[open.bytes.end..close.bytes.start],
+            &source[open.bytes.end..body_end_byte],
             &body_mappings,
             registry,
             filename,
         )?;
+        let closing = if open.close.is_none() {
+            crate::syntax::unclosed_syntax(&body)
+        } else {
+            String::new()
+        };
         let mut text = String::new();
         let mut maps = Vec::new();
         for path in branches {
@@ -452,6 +483,7 @@ pub(crate) fn lower_css(
             }
             text.push_str(&prefix);
             text.push_str(&body);
+            text.push_str(&closing);
             text.push_str(&"}".repeat(path.len()));
             maps.extend(body_mappings.iter().cloned().map(|mut mapping| {
                 mapping.generated_start += offset;
@@ -465,7 +497,7 @@ pub(crate) fn lower_css(
             text,
             mappings: maps,
         });
-        covered_end = close.bytes.end;
+        covered_end = end_byte;
     }
     crate::output_edits::apply_output_edits(source, mappings, edits, filename)
 }

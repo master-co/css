@@ -223,10 +223,9 @@ pub(crate) fn format_declaration(property: &str, value: &str, important: bool) -
 
 /// Compatibility declarations are an engine output policy, not preset recipes: every
 /// utility declaration, whether a native head, a token, a static or a function utility
-/// emits it, gets the same companions.
-pub(crate) fn format_output_declaration(property: &str, value: &str, important: bool) -> String {
-    let standard = format_declaration(property, value, important);
-    if matches!(
+/// emits it, gets the same companions, as do the mixins of an `@apply` class.
+pub(crate) fn companion_property(property: &str) -> Option<String> {
+    matches!(
         property,
         "text-decoration"
             | "backdrop-filter"
@@ -234,13 +233,18 @@ pub(crate) fn format_output_declaration(property: &str, value: &str, important: 
             | "mask-image"
             | "user-drag"
             | "user-select"
-    ) {
-        concat_text!(
-            format_declaration(&concat_text!("-webkit-", property), value, important),
+    )
+    .then(|| concat_text!("-webkit-", property))
+}
+
+pub(crate) fn format_output_declaration(property: &str, value: &str, important: bool) -> String {
+    let standard = format_declaration(property, value, important);
+    match companion_property(property) {
+        Some(companion) => concat_text!(
+            format_declaration(&companion, value, important),
             ";",
             standard
-        )
-    } else {
-        standard
+        ),
+        None => standard,
     }
 }

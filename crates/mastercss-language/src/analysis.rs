@@ -45,7 +45,16 @@ impl LanguageSession {
                 owner: None,
             })
         });
-        let allowed = document::markdown_class_contexts(&request.source, &index, &request.settings);
+        let allowed = if markdown.is_some() {
+            document::markdown_class_contexts(
+                &request.source,
+                &index,
+                &request.language_id,
+                &request.settings,
+            )
+        } else {
+            Vec::new()
+        };
         let mut contexts = if let Some(extracted) = &markdown {
             extracted
                 .occurrences
@@ -106,8 +115,10 @@ impl LanguageSession {
             .filter(|position| seen.insert(position.token.as_str()))
             .map(|position| position.token.clone())
             .collect::<Vec<_>>();
+        let keyframe_regions =
+            keyframes::regions(&request.source, &request.language_id, &request.settings);
         let keyframe_diagnostics =
-            keyframes::diagnostics(&request.source, &request.language_id, &index);
+            keyframes::diagnostics(&request.source, &keyframe_regions, &index);
         let class_list_groups = if markdown.is_some() {
             Vec::new()
         } else {
@@ -118,7 +129,7 @@ impl LanguageSession {
             class_list_groups,
             contexts,
             positions,
-            keyframe_positions: keyframes::positions(&request.source, &request.language_id, &index),
+            keyframe_positions: keyframes::positions(&request.source, &keyframe_regions, &index),
             index,
             class_names,
             native_candidates: Vec::new(),

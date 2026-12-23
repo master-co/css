@@ -157,7 +157,8 @@ pub(crate) fn split_state_token(state_token: &str) -> (String, Vec<String>) {
     }
     if start == 0 {
         selector = state_token.to_owned();
-    } else if start < state_token.len() {
+    } else {
+        // A trailing `@` leaves an empty condition, which is as unknown as one between two.
         conditions.push(state_token[start..].to_owned());
     }
     (selector, conditions)
@@ -221,27 +222,12 @@ pub(crate) fn selector_token_to_template(
     if selector_token.is_empty() {
         return None;
     }
-    let selector = replace_selector_underscores(selector_token);
-    Some(suffix_to_template(&selector))
+    suffix_to_template(&replace_selector_underscores(selector_token))
 }
 
-/// Where the `of <selector>` of an An+B argument begins: the encoded `_` or the
-/// whitespace before `of`. `odd_of_.a` lexes as one identifier, so the keyword
-/// is found in the text.
-fn nth_selector_start(argument: &str) -> Option<usize> {
-    let separator = |byte: &u8| matches!(byte, b'_' | b' ' | b'\t' | b'\n' | b'\r' | b'\x0c');
-    let bytes = argument.as_bytes();
-    (1..bytes.len())
-        .find(|&index| {
-            separator(&bytes[index - 1])
-                && bytes
-                    .get(index..index + 2)
-                    .is_some_and(|keyword| keyword.eq_ignore_ascii_case(b"of"))
-                && bytes.get(index + 2).is_some_and(separator)
-        })
-        .map(|index| index - 1)
-}
-
+/// Writes each single `_` between two parts of a selector as the space it stands for, also
+/// after a comma and around a combinator. One that ends a name or starts a list stays
+/// literal, as in `.foo_` and `:is(_foo)`.
 pub(crate) fn replace_selector_underscores(source: &str) -> String {
     use mastercss_lexer::{CssSyntaxKind as Kind, tokenize_css_syntax};
     let tokens = tokenize_css_syntax(source);
@@ -258,9 +244,9 @@ pub(crate) fn replace_selector_underscores(source: &str) -> String {
         if let Kind::Function(name) = &token.kind
             && let Some(close) = token.close
         {
-            // Only selector-list arguments contain descendant combinators.
-            // Other native function arguments (lang, dir, state, future syntax)
-            // keep identifier underscores as authored.
+            // Only selector lists and An+B arguments, such as `2n_+_1_of_.a`, contain
+            // spaces. Other native function arguments (lang, dir, state, future
+            // syntax) keep identifier underscores as authored.
             if ![
                 "is",
                 "where",
@@ -269,26 +255,19 @@ pub(crate) fn replace_selector_underscores(source: &str) -> String {
                 "host",
                 "host-context",
                 "slotted",
+                "nth-child",
+                "nth-last-child",
+                "nth-of-type",
+                "nth-last-of-type",
             ]
             .iter()
             .any(|candidate| name.eq_ignore_ascii_case(candidate))
             {
-                let start = if ["nth-child", "nth-last-child"]
-                    .iter()
-                    .any(|candidate| name.eq_ignore_ascii_case(candidate))
-                {
-                    nth_selector_start(&source[token.bytes.end..tokens[close].bytes.start])
-                        .map_or(tokens[close].bytes.start, |offset| token.bytes.end + offset)
-                } else {
-                    tokens[close].bytes.start
-                };
-                if start > token.bytes.end {
-                    protected.push(token.bytes.end..start);
+                if tokens[close].bytes.start > token.bytes.end {
+                    protected.push(token.bytes.end..tokens[close].bytes.start);
                 }
-                if start == tokens[close].bytes.start {
-                    index = close + 1;
-                    continue;
-                }
+                index = close + 1;
+                continue;
             }
         }
         if matches!(token.kind, Kind::String(_)) {
@@ -351,12 +330,7 @@ pub(crate) fn replace_selector_underscores(source: &str) -> String {
                             .chars()
                             .next_back()
                     })
-                    .is_none_or(|previous| {
-                        !matches!(
-                            previous,
-                            '(' | ',' | '.' | ':' | '#' | '>' | '+' | '~' | '|'
-                        )
-                    })
+                    .is_none_or(|previous| !matches!(previous, '(' | '.' | ':' | '#' | '|'))
                 && tokens
                     .iter()
                     .find(|token| token.bytes.end > cursor + 1)
@@ -365,7 +339,7 @@ pub(crate) fn replace_selector_underscores(source: &str) -> String {
                             .chars()
                             .next()
                     })
-                    .is_some_and(|next| !matches!(next, ')' | ',' | '>' | '+' | '~' | '|'))
+                    .is_some_and(|next| !matches!(next, ')' | ',' | '|'))
             {
                 ' '
             } else {
@@ -377,20 +351,30 @@ pub(crate) fn replace_selector_underscores(source: &str) -> String {
     output
 }
 
-pub(crate) fn suffix_to_template(suffix: &str) -> String {
+/// `None` when a branch would continue the class name instead of selecting from the class, as
+/// `&a` does: the tag name in `:hover,a`, or the word after `!` in `block!important`.
+pub(crate) fn suffix_to_template(suffix: &str) -> Option<String> {
     // An empty branch stays empty, so `a.b,` is an empty list item rather than
     // the bare class, and the structure check rejects it.
-    split_top_level(suffix, ',')
+    let branches = split_top_level(suffix, ',')
         .into_iter()
         .map(|group| {
             if group.trim().is_empty() {
-                String::new()
+                Some(String::new())
+            } else if group.starts_with(continues_name) {
+                None
             } else {
-                concat_text!("&", group)
+                Some(concat_text!("&", group))
             }
         })
-        .collect::<Vec<_>>()
-        .join(",")
+        .collect::<Option<Vec<_>>>()?;
+    Some(branches.join(","))
+}
+
+/// Whether a character right after a class name joins it. `_` spells the descendant space.
+fn continues_name(character: char) -> bool {
+    character != '_' && mastercss_lexer::is_name_code_point(character)
+        || matches!(character, '\\' | '|')
 }
 
 pub(crate) fn split_top_level(source: &str, delimiter: char) -> Vec<String> {

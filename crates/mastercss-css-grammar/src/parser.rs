@@ -105,6 +105,11 @@ impl Until {
     }
 }
 
+/// The deepest nesting of blocks, functions and brackets the parser reads. Deeper CSS is an
+/// error rather than a stack overflow; no authored stylesheet comes near it.
+const MAX_DEPTH: usize = 256;
+pub const TOO_DEEP: &str = "Nesting is too deep";
+
 const PLUS: u32 = 0x2b;
 const MINUS: u32 = 0x2d;
 const QUESTION: u32 = 0x3f;
@@ -113,6 +118,7 @@ pub struct Parser {
     pub s: Stream,
     pub parse_value: bool,
     pub errors: Vec<ParseError>,
+    depth: usize,
 }
 
 impl Parser {
@@ -121,7 +127,19 @@ impl Parser {
             s: Stream::new(source),
             parse_value,
             errors: Vec::new(),
+            depth: 0,
         }
+    }
+
+    /// Reads one nesting level deeper.
+    fn nested<T>(&mut self, read: impl FnOnce(&mut Self) -> PResult<T>) -> PResult<T> {
+        if self.depth == MAX_DEPTH {
+            return self.s.error(Some(TOO_DEEP.into()), None);
+        }
+        self.depth += 1;
+        let result = read(self);
+        self.depth -= 1;
+        result
     }
 
     /// css-tree `parseWithFallback(consumer, fallback)`, recording the error as `onParseError`.
@@ -231,7 +249,9 @@ impl Parser {
             Some(T::Semicolon) => self.s.next(),
             Some(T::LeftCurlyBracket) => {
                 block = Some(Box::new(match lower.as_str() {
-                    "font-face" | "page" | "nest" => self.block(true, false)?,
+                    "font-face" | "page" | "nest" | "font-feature-values" | "function" => {
+                        self.block(true, false)?
+                    }
                     "media" | "layer" => self.block(is_declaration, allow_nested_rules)?,
                     "container" | "supports" | "scope" | "starting-style" => {
                         self.block(is_declaration, false)?
@@ -253,49 +273,41 @@ impl Parser {
         })
     }
 
-    fn is_element_selector_start(&self) -> bool {
-        if self.s.ty != Some(T::Ident) {
+    /// Whether the identifier at the token `offset` from the cursor starts a selector rather
+    /// than a declaration: `a:hover b{…}` against `color:red`.
+    fn is_element_selector_start(&self, offset: usize) -> bool {
+        let index = self.s.index + offset;
+        if self.s.type_at(index) != Some(T::Ident) {
             return false;
         }
-        let next = self.s.lookup_type_non_sc(1);
-        if !matches!(next, Some(T::Colon | T::Semicolon | T::RightCurlyBracket)) {
-            return true;
+        let next = self.s.lookup_type_non_sc(offset + 1);
+        if next != Some(T::Colon) {
+            return !matches!(next, Some(T::Semicolon | T::RightCurlyBracket));
         }
-        if next == Some(T::Colon) {
-            let after = self.s.lookup_type_non_sc(2);
-            if matches!(after, Some(T::Ident | T::Function)) {
-                let mut offset = 3;
-                while offset <= 15 {
-                    match self.s.lookup_type(offset) {
-                        Some(T::LeftCurlyBracket) => return true,
-                        Some(T::Semicolon | T::RightCurlyBracket) => return false,
-                        _ => offset += 1,
-                    }
-                }
-            }
+        // `--x:` always starts a custom property, whose value may hold a block.
+        let start = self.s.token_start(index);
+        if self.s.cmp_str(start, start + 2, "--") {
             return false;
         }
-        false
+        let after = self.s.lookup_type_non_sc(offset + 2);
+        matches!(after, Some(T::Ident | T::Function | T::Colon)) && self.s.reaches_block(index)
     }
 
     fn is_selector_start(&self) -> bool {
         if self.s.ty == Some(T::Delim) {
             let code = self.s.char_code_at(self.s.start);
-            if [0x26, 0x2e, 0x2a, 0x2b, 0x3e, 0x7e].contains(&code) {
-                if [0x2a, 0x2b, 0x26].contains(&code)
+            if [0x26, 0x2e, 0x2a, 0x2b, 0x3e, 0x7c, 0x7e].contains(&code) {
+                // `*zoom:1` is a declaration hack, `&div{…}` a rule.
+                return !([0x2a, 0x2b, 0x26].contains(&code)
                     && self.s.lookup_type(1) == Some(T::Ident)
-                    && self.s.lookup_type_non_sc(1) == Some(T::Ident)
-                {
-                    return false;
-                }
-                return true;
+                    && !self.is_element_selector_start(1));
             }
         }
         if self.s.ty == Some(T::Hash) {
             return true;
         }
         matches!(self.s.ty, Some(T::LeftSquareBracket | T::Colon))
-            || self.is_element_selector_start()
+            || self.is_element_selector_start(0)
     }
 
     fn consume_declaration(&mut self) -> Node {
@@ -312,6 +324,10 @@ impl Parser {
     }
 
     fn block(&mut self, is_style_block: bool, allow_nested_rules: bool) -> PResult<Node> {
+        self.nested(|p| p.block_contents(is_style_block, allow_nested_rules))
+    }
+
+    fn block_contents(&mut self, is_style_block: bool, allow_nested_rules: bool) -> PResult<Node> {
         let start = self.s.start;
         let mut children = Vec::new();
         self.s.eat(T::LeftCurlyBracket)?;
@@ -535,7 +551,7 @@ impl Parser {
             T::Comma => self.operator(),
             T::LeftParenthesis => {
                 self.s.eat(T::LeftParenthesis)?;
-                let children = self.read_sequence()?;
+                let children = self.nested(Self::read_sequence)?;
                 if !self.s.eof {
                     self.s.eat(T::RightParenthesis)?;
                 }
@@ -543,7 +559,7 @@ impl Parser {
             }
             T::LeftSquareBracket => {
                 self.s.eat(T::LeftSquareBracket)?;
-                let children = self.read_sequence()?;
+                let children = self.nested(Self::read_sequence)?;
                 if !self.s.eof {
                     self.s.eat(T::RightSquareBracket)?;
                 }
@@ -640,7 +656,7 @@ impl Parser {
         let children = match lower.as_str() {
             "expression" => vec![self.raw(None, false)],
             "var" => self.var_function()?,
-            _ => self.read_sequence()?,
+            _ => self.nested(Self::read_sequence)?,
         };
         if !self.s.eof {
             self.s.eat(T::RightParenthesis)?;

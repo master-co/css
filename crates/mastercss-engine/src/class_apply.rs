@@ -283,6 +283,7 @@ impl EngineSession {
             .into_iter()
             .enumerate()
             .map(|(rule_index, rule)| EngineCompositionRuleIr {
+                declarations: self.final_declarations(rule.declarations, important),
                 class_name: class.into(),
                 utility_name: primary.utility_name.clone(),
                 key: concat_text!(key, "\0apply:", decimal(rule_index)),
@@ -293,32 +294,6 @@ impl EngineSession {
                 priority: RulePriorityIr::default(),
                 selector: rule.selector,
                 conditions: rule.conditions,
-                declarations: rule
-                    .declarations
-                    .into_iter()
-                    .map(|mut declaration| {
-                        declaration.value =
-                            super::inline_theme::substitute(&declaration.value, &self.compiled);
-                        CssDeclaration {
-                            property: declaration.property.clone(),
-                            value: if important {
-                                super::render::format_declaration(
-                                    &declaration.property,
-                                    &declaration.value,
-                                    true,
-                                )
-                                .split_once(':')
-                                .expect("declaration")
-                                .1
-                                .to_owned()
-                                .into()
-                            } else {
-                                declaration.value.into()
-                            },
-                            source: declaration.source,
-                        }
-                    })
-                    .collect(),
             })
             .collect();
         let (features, conditions) = super::condition::condition_priority(outer);
@@ -353,6 +328,38 @@ impl EngineSession {
             priority,
             rules,
         }
+    }
+
+    /// Substitutes inline tokens, applies `!important` and adds the compatibility
+    /// declarations the wrapped class body does not already bring.
+    fn final_declarations(
+        &self,
+        expanded: Vec<super::mixin::ExpandedMixinDeclaration>,
+        important: bool,
+    ) -> Vec<CssDeclaration> {
+        let mut declarations: Vec<CssDeclaration> = Vec::with_capacity(expanded.len());
+        for declaration in expanded {
+            let value = super::inline_theme::substitute(&declaration.value, &self.compiled);
+            let value = super::render::format_declaration("", &value, important)[1..].to_owned();
+            if let Some(property) = super::render::companion_property(&declaration.property) {
+                let companion = CssDeclaration {
+                    property,
+                    value: value.clone().into(),
+                    source: declaration.source.clone(),
+                };
+                if declarations.last().is_none_or(|previous| {
+                    (&previous.property, &previous.value) != (&companion.property, &companion.value)
+                }) {
+                    declarations.push(companion);
+                }
+            }
+            declarations.push(CssDeclaration {
+                property: declaration.property,
+                value: value.into(),
+                source: declaration.source,
+            });
+        }
+        declarations
     }
 
     /// One stored rule per outer branch. Each keeps its expansion atomic: sorting its

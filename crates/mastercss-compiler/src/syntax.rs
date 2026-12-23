@@ -1,7 +1,77 @@
+use std::borrow::Cow;
+
 use super::{
     CompilerError, ErrorCode, PrinterError, PrinterOptions, Property, SourceRange, ToCss,
     byte_to_utf16_offset,
 };
+
+/// `source` with its byte order mark, which CSS decoding drops, as a space: the
+/// tokenizer reads the mark as an identifier, and every UTF-16 position stays.
+pub(crate) fn blank_byte_order_mark(source: &str) -> Cow<'_, str> {
+    match source.strip_prefix('\u{feff}') {
+        Some(rest) => format!(" {rest}").into(),
+        None => source.into(),
+    }
+}
+
+/// What closes the comment, string, blocks and statement `source` ends inside. CSS
+/// closes them where a file ends, but not where more CSS follows it.
+pub(crate) fn unclosed_syntax(source: &str) -> String {
+    use mastercss_lexer::{CssSyntaxKind as Kind, tokenize_css_syntax};
+    let tokens = tokenize_css_syntax(source);
+    let Some(last) = tokens.last() else {
+        return if ends_inside_comment(source) {
+            "*/".into()
+        } else {
+            String::new()
+        };
+    };
+    let mut output = String::new();
+    if ends_inside_comment(&source[last.bytes.end..]) {
+        output.push_str("*/");
+    } else if (source.len() - source.trim_end_matches('\\').len()) % 2 == 1 {
+        // The final backslash would escape what follows; a line break ends it.
+        output.push('\n');
+    }
+    if matches!(last.kind, Kind::String(_)) {
+        let text = &source[last.bytes.clone()];
+        // An open string goes on through text added to it.
+        if tokenize_css_syntax(&format!("{text} x")).len() == 1 {
+            output.push_str(&text[..1]);
+        }
+    }
+    for token in tokens.iter().rev().filter(|token| token.close.is_none()) {
+        match token.kind {
+            Kind::Function(_) | Kind::Delim('(') => output.push(')'),
+            Kind::Delim('[') => output.push(']'),
+            Kind::Delim('{') => output.push('}'),
+            _ => {}
+        }
+    }
+    let statements = mastercss_lexer::collect_css_syntax_statements(&tokens);
+    if let Some(statement) = statements
+        .iter()
+        .rfind(|statement| statement.parent.is_none())
+        && !statement.has_block
+        && statement.tokens.end == tokens.len()
+        && matches!(tokens[statement.tokens.start].kind, Kind::AtKeyword(_))
+    {
+        output.push(';');
+    }
+    output
+}
+
+/// Whether `source`, which holds only whitespace and comments, leaves one open.
+fn ends_inside_comment(source: &str) -> bool {
+    let mut rest = source;
+    while let Some(start) = rest.find("/*") {
+        match rest[start + 2..].find("*/") {
+            Some(end) => rest = &rest[start + 2 + end + 2..],
+            None => return true,
+        }
+    }
+    false
+}
 
 pub(crate) fn directive_range(source: &str, byte_offset: usize) -> Option<SourceRange> {
     let token = mastercss_lexer::tokenize_css_syntax(source)

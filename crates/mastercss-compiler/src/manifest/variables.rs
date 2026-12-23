@@ -1,6 +1,7 @@
 use super::{
     BUILTIN_NAMESPACES, CompilerError, CssDirectiveManifestInput, NUMERIC_THEME_NAMESPACES,
 };
+use mastercss_lexer::CssSyntaxKind;
 use mastercss_schema::{
     ManifestVariable, MasterCssManifest, ScopedThemeValue, ThemeNode, UtilityKind, VariableNumeric,
 };
@@ -75,13 +76,16 @@ fn parse_numeric_value(value: &str, namespace: Option<&str>) -> Option<(f64, Opt
     if !namespace.is_some_and(|namespace| NUMERIC_THEME_NAMESPACES.contains(&namespace)) {
         return None;
     }
-    let source = value.trim();
-    let (number, unit) = if let Some(number) = source.strip_suffix("rem") {
-        (number, Some("rem"))
-    } else if let Some(number) = source.strip_suffix("px") {
-        (number, Some("px"))
-    } else {
-        (source, None)
+    let tokens = mastercss_lexer::tokenize_css_syntax(value);
+    let (number, unit) = match tokens.as_slice() {
+        [token] => match &token.kind {
+            CssSyntaxKind::Number(number) => (*number, None),
+            CssSyntaxKind::Dimension(number, unit) if matches!(&**unit, "rem" | "px") => {
+                (*number, Some(&**unit))
+            }
+            _ => return None,
+        },
+        _ => return None,
     };
     let number = number.parse::<f64>().ok()?;
     Some((number, unit.map(str::to_owned)))

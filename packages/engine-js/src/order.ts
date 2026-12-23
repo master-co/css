@@ -77,12 +77,11 @@ export function compareConditionFeatures(left: ConditionFeature[], right: Condit
   return 0
 }
 
+/** A class that nests more conditions follows the ones it adds them to. */
 function compareConditions(left: string[] = [], right: string[] = []) {
-  for (let index = 0; index < Math.min(left.length, right.length); index++) {
-    const order = compareText(left[index], right[index])
-    if (order) return order
-  }
-  return sign(left.length - right.length)
+  let order = sign(left.length - right.length)
+  for (let index = 0; !order && index < left.length; index++) order = compareText(left[index], right[index])
+  return order
 }
 
 export function compareStoredRules(left: StoredRule, right: StoredRule) {

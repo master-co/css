@@ -2,8 +2,10 @@
 // and its priority, as the engine's state.rs and render.rs and the lexer's selector.rs
 // compute them. `&` stands for the class selector.
 import { nativeContent, splitTopLevel } from './class-syntax'
-import { DELIM, DIMENSION, FUNCTION, IDENT, NUMBER, PERCENTAGE, STRING, tokenize } from './css-syntax'
-import { asciiLowercase, isAsciiCase, isAsciiWhitespace, trim } from './text'
+import { DELIM, DIMENSION, FUNCTION, IDENT, isNameCodePoint, NUMBER, PERCENTAGE, STRING, tokenize, type Token } from './css-syntax'
+import { asciiLowercase, trim } from './text'
+
+export const isDelimiter = (token: Token | undefined, values: string) => token?.kind === DELIM && values.includes(token.value)
 
 /** Top-level selector list branches, each trimmed. */
 export function splitSelectorList(source: string) {
@@ -14,7 +16,7 @@ export function splitSelectorList(source: string) {
     const token = tokens[index]
     if (token.close >= 0) {
       index = token.close
-    } else if (token.kind === DELIM && token.value === ',') {
+    } else if (isDelimiter(token, ',')) {
       branches.push(trim(source.slice(cursor, token.start)))
       cursor = token.end
     }
@@ -23,19 +25,18 @@ export function splitSelectorList(source: string) {
   return branches
 }
 
-const LEGACY_PSEUDO_ELEMENTS = ['before', 'after', 'first-line', 'first-letter']
+export const LEGACY_PSEUDO_ELEMENTS = ['before', 'after', 'first-line', 'first-letter']
 
 /** Nesting `&` tokens outside attribute selectors as `[start, end, inside a function or parentheses]`. */
 function nestingSelectorRanges(source: string) {
   const tokens = tokenize(source)
   const ranges: [number, number, boolean][] = []
-  const open: number[] = []
+  let open = 0
   for (let index = 0; index < tokens.length; index++) {
-    while (open[open.length - 1] <= index) open.pop()
-    const { kind, value, start, end, close } = tokens[index]
-    if (kind === DELIM && value === '[' && close >= 0) index = close
-    else if (kind === DELIM && value === '&') ranges.push([start, end, open.length > 0])
-    else if (close >= 0) open.push(close)
+    const token = tokens[index]
+    if (isDelimiter(token, '[') && token.close >= 0) index = token.close
+    else if (isDelimiter(token, '&')) ranges.push([token.start, token.end, index < open])
+    else open = Math.max(open, token.close)
   }
   return ranges
 }
@@ -61,11 +62,28 @@ function hasPseudoElement(selector: string) {
   for (let index = 0; index < tokens.length; index++) {
     const token = tokens[index]
     const next = tokens[index + 1]
-    if (token.kind !== DELIM) continue
-    if (token.value === '[' && token.close >= 0) index = token.close
-    else if (token.value === ':' && next?.start === token.end && (next.kind === DELIM
-      ? next.value === ':'
-      : next.kind === IDENT && LEGACY_PSEUDO_ELEMENTS.includes(asciiLowercase(next.value)))) return true
+    if (isDelimiter(token, '[') && token.close >= 0) index = token.close
+    else if (isDelimiter(token, ':') && next?.start === token.end && (isDelimiter(next, ':')
+      || (next.kind === IDENT && LEGACY_PSEUDO_ELEMENTS.includes(asciiLowercase(next.value))))) return true
+  }
+  return false
+}
+
+/** Whether another part of the same compound touches the token before it, as in `.x&`. */
+function followsCompoundPart(tokens: Token[], index: number) {
+  const previous = tokens[index - 1]
+  return previous?.end === tokens[index].start && previous.kind !== FUNCTION && !isDelimiter(previous, '(,>+~|')
+}
+
+/** Whether a selector is complex or starts with a type selector, so it cannot follow another part of a compound. */
+function cannotFollow(selector: string) {
+  const tokens = tokenize(selector)
+  let end = 0
+  for (let index = 0; index < tokens.length; index++) {
+    const token = tokens[index]
+    if (index ? token.start > end || isDelimiter(token, '>+~') : token.kind === IDENT || isDelimiter(token, '*|>+~')) return true
+    if (token.close >= 0) index = token.close
+    end = tokens[index].end
   }
   return false
 }
@@ -73,23 +91,26 @@ function hasPseudoElement(selector: string) {
 /**
  * Replaces each nesting `&` outside attribute selectors; undefined when there is none. A parent list goes in
  * `:is()`, unless a branch names a pseudo-element, which `:is()` cannot hold: then each top-level `&` distributes.
+ * A parent that cannot follow another part of a compound also goes in `:is()` there. Programs already write a type
+ * selector before the `&` it follows, `&div` as `div&`.
  */
-export function replaceNestingSelector(source: string, parent: string) {
+export function replaceNestingSelector(source: string, parent: string): string | undefined {
   const branches = splitSelectorList(parent)
   if (branches.length > 1 && branches.some(hasPseudoElement)) {
     const distributed = splitSelectorList(source).map((branch) => substituteNestingBranches(branch, branches))
     if (distributed.every(Boolean)) return distributed.flat().join(',')
   }
   const replacement = branches.length > 1 ? `:is(${parent})` : parent
+  const tokens = tokenize(source)
   let result = ''
   let cursor = 0
   let attributes = 0
-  for (const token of tokenize(source)) {
-    if (token.kind !== DELIM) continue
-    if (token.value === '[') attributes++
-    else if (token.value === ']') attributes && attributes--
-    else if (token.value === '&' && !attributes) {
-      result += source.slice(cursor, token.start) + replacement
+  for (const [index, token] of tokens.entries()) {
+    if (isDelimiter(token, '[')) attributes++
+    else if (isDelimiter(token, ']')) attributes && attributes--
+    else if (isDelimiter(token, '&') && !attributes) {
+      result += source.slice(cursor, token.start)
+        + (followsCompoundPart(tokens, index) && cannotFollow(replacement) ? `:is(${replacement})` : replacement)
       cursor = token.end
     }
   }
@@ -108,84 +129,67 @@ export function nestSelector(source: string, parent: string) {
 export function validSelectorStructure(source: string) {
   if (nativeContent(source) === undefined || splitSelectorList(source).includes('')) return false
   const tokens = tokenize(source)
-  // A number outside any function's arguments is never part of a selector: `&.5`, `[open]1`.
-  const open: number[] = []
-  for (let index = 0; index < tokens.length; index++) {
-    while (open.length && open[open.length - 1] <= index) open.pop()
-    const token = tokens[index]
-    if (!open.length && (token.kind === NUMBER || token.kind === DIMENSION || token.kind === PERCENTAGE)) return false
-    if (token.close >= 0) open.push(token.close)
-  }
+  let open = 0
   for (let index = 0; index < tokens.length; index++) {
     const token = tokens[index]
+    const next = tokens[index + 1]
+    const touching = next?.start === token.end
+    // These are never part of a selector outside a function's arguments or an attribute: `&.5`, `[open]1`, `:hover%`.
+    if (index >= open && (token.kind === NUMBER || token.kind === DIMENSION || token.kind === PERCENTAGE || token.kind === STRING
+      || isDelimiter(token, '%$^=?`'))) return false
+    open = Math.max(open, token.close)
     if (token.kind !== DELIM) continue
     if (token.value === '[') {
       if (token.close < 0) return false
       index = token.close
     } else if (token.value === '.' || token.value === '#') {
-      if (tokens[index + 1]?.kind !== IDENT) return false
+      if (next?.kind !== IDENT) return false
     } else if ('<;{}@!/'.includes(token.value)) {
       // `!` and `/` never belong to a selector: `:hover!`, `:hover/2`.
       return false
     } else if ('>+~'.includes(token.value)) {
       // A combinator joins two compounds, so one must follow it: `&+` and `&>` are never selectors.
-      const next = tokens[index + 1]
-      if (!next || (next.kind === DELIM && ',)>+~'.includes(next.value))) return false
+      if (!next || isDelimiter(next, ',)>+~')) return false
     } else if (token.value === '*') {
       // The universal selector starts a compound: `&*` is not one.
-      const previous = tokens[index - 1]
-      if (previous && previous.end === token.start && previous.kind !== FUNCTION
-        && !(previous.kind === DELIM && '(,>+~|'.includes(previous.value))) return false
+      if (followsCompoundPart(tokens, index)) return false
+    } else if (token.value === '&') {
+      // So does a type selector: `&div` would name another class.
+      if (touching && (next.kind === IDENT ? !'-_'.includes(source[next.start]) : next.value === '|' && source[next.end] !== '|')) return false
     } else if (token.value === ':') {
       // A pseudo selector names an identifier or function: `:1|1|auto` never is one.
       const previous = tokens[index - 1]
-      const element = previous?.kind === DELIM && previous.value === ':' && previous.end === token.start
-      const next = tokens[index + 1]
-      const named = next !== undefined && next.start === token.end
-        && (next.kind === IDENT || next.kind === FUNCTION || (next.kind === DELIM && next.value === ':' && !element))
-      if (!named) return false
+      const element = isDelimiter(previous, ':') && previous.end === token.start
+      if (!touching || !(next.kind === IDENT || next.kind === FUNCTION || (!element && isDelimiter(next, ':')))) return false
     }
   }
   return true
 }
 
-const SELECTOR_LIST_FUNCTIONS = ['is', 'where', 'not', 'has', 'host', 'host-context', 'slotted']
-const NTH_FUNCTIONS = ['nth-child', 'nth-last-child']
+/** Functions whose argument is a selector list or an An+B, such as `2n_+_1_of_.a`. */
+const SPACED_FUNCTION = /^(?:is|where|not|has|host(?:-context)?|slotted|nth-(?:last-)?(?:child|of-type))$/i
+/** A CSS escape: up to six hex digits and one whitespace, or any code point. */
+const ESCAPE = /\\(?:[\da-f]{1,6}[\t\n\f\r ]?|[^]?)/iuy
 
-/** Turns descendant `_` into spaces, except inside attributes, strings, escapes and non-selector arguments. */
+/** Turns each `_` that stands for a space into one, except inside attributes, strings, escapes and other functions' arguments. */
 function replaceSelectorUnderscores(source: string) {
   const tokens = tokenize(source)
   const protectedRanges = new Map<number, number>()
-  const protect = (start: number, end: number) => protectedRanges.has(start) || protectedRanges.set(start, end)
   for (let index = 0; index < tokens.length; index++) {
-    const token = tokens[index]
-    if (token.kind === DELIM && token.value === '[' && token.close >= 0) {
-      protect(token.start, tokens[token.close].end)
-      index = token.close
-      continue
+    const { kind, value, start, end, close } = tokens[index]
+    if (kind === STRING) {
+      protectedRanges.set(start, end)
+    } else if (close >= 0 && (kind === FUNCTION ? !SPACED_FUNCTION.test(value) : value === '[')) {
+      protectedRanges.set(end, tokens[close].start)
+      index = close
     }
-    if (token.kind === FUNCTION && token.close >= 0 && !SELECTOR_LIST_FUNCTIONS.some((name) => isAsciiCase(token.value, name))) {
-      // Only selector-list arguments hold combinators; others keep their underscores.
-      const closeStart = tokens[token.close].start
-      let start = closeStart
-      if (NTH_FUNCTIONS.some((name) => isAsciiCase(token.value, name))) {
-        // `odd_of_.a` lexes as one identifier, so the keyword is found in the text.
-        const of = /[_ \t\n\r\f]of[_ \t\n\r\f]/i.exec(source.slice(token.end, closeStart))
-        if (of) start = token.end + of.index
-      }
-      if (start > token.end) protect(token.end, start)
-      if (start === closeStart) {
-        index = token.close
-        continue
-      }
-    }
-    if (token.kind === STRING) protect(token.start, token.end)
   }
   let output = ''
   let cursor = 0
   while (cursor < source.length) {
-    const end = protectedRanges.get(cursor)
-    if (end !== undefined) {
+    const end = protectedRanges.get(cursor) ?? 0
+    // The range of `:foo()` is empty.
+    if (end > cursor) {
       output += source.slice(cursor, end)
       cursor = end
       continue
@@ -199,24 +203,19 @@ function replaceSelectorUnderscores(source: string) {
     }
     const unit = source.charCodeAt(cursor)
     if (unit === 0x5c) {
-      const start = cursor++
-      let digits = 0
-      while (digits < 6 && /[0-9a-fA-F]/.test(source[cursor] ?? '')) {
-        digits++
-        cursor++
-      }
-      if (!digits) cursor += cursor < source.length ? String.fromCodePoint(source.codePointAt(cursor)!).length : 0
-      else if (isAsciiWhitespace(source.charCodeAt(cursor))) cursor++
-      output += source.slice(start, cursor)
+      ESCAPE.lastIndex = cursor
+      output += ESCAPE.exec(source)![0]
+      cursor = ESCAPE.lastIndex
       continue
     }
-    output += unit === 0x5f && isDescendantUnderscore(source, tokens, cursor) ? ' ' : source[cursor]
+    output += unit === 0x5f && isSpaceUnderscore(source, tokens, cursor) ? ' ' : source[cursor]
     cursor++
   }
   return output
 }
 
-function isDescendantUnderscore(source: string, tokens: ReturnType<typeof tokenize>, cursor: number) {
+/** Whether a single `_` parts two pieces of a selector, rather than ending a name or starting a list or name. */
+function isSpaceUnderscore(source: string, tokens: ReturnType<typeof tokenize>, cursor: number) {
   if (source[cursor - 1] === '_' || source[cursor + 1] === '_') return false
   let before: string | undefined
   for (let index = tokens.length - 1; index >= 0; index--) {
@@ -225,17 +224,25 @@ function isDescendantUnderscore(source: string, tokens: ReturnType<typeof tokeni
       break
     }
   }
-  if (before !== undefined && '(,.:#>+~|'.includes(before)) return false
+  if (before !== undefined && '(.:#|'.includes(before)) return false
   const next = tokens.find((token) => token.end > cursor + 1)
   if (!next) return false
   const after = source[Math.max(next.start, cursor + 1)]
-  return after !== undefined && !')+,>~|'.includes(after)
+  return after !== undefined && !'),|'.includes(after)
 }
 
-/** The template of a selector suffix, `&` before each top-level branch. */
+/** Whether a character right after a class name joins it. `_` spells the descendant space. */
+const continuesName = (unit: number) => (unit !== 0x5f && isNameCodePoint(unit)) || unit === 0x5c || unit === 0x7c
+
+/**
+ * The template of a selector suffix, `&` before each top-level branch; undefined when a branch would continue the
+ * class name instead of selecting from the class: the tag name in `:hover,a`, or the word in `block!important`.
+ */
 export function selectorTokenToTemplate(selectorToken: string) {
+  const branches = splitTopLevel(replaceSelectorUnderscores(selectorToken), ',')
+  if (branches.some((branch) => trim(branch) && continuesName(branch.charCodeAt(0)))) return
   // An empty branch stays empty, so `a.b,` is an empty list item rather than the bare class.
-  return splitTopLevel(replaceSelectorUnderscores(selectorToken), ',').map((group) => trim(group) ? `&${group}` : '').join(',')
+  return branches.map((branch) => trim(branch) ? `&${branch}` : '').join(',')
 }
 
 const STATE_PRIORITIES: Record<string, number> = { hover: 1, focus: 2, 'focus-visible': 2, active: 3, disabled: 4 }

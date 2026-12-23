@@ -246,8 +246,9 @@ function addRangeFeatures(features: ConditionFeature[], body: string) {
   return true
 }
 
+/** Descending within one domain, so a list follows the lists it only adds a feature to when compared from the front (condition.rs). */
 const sortFeatures = (features: ConditionFeature[]) => features.sort((left, right) =>
-  naturalCompare(left.domain, right.domain) || naturalCompare(left.feature, right.feature) || naturalCompare(left.unit, right.unit))
+  naturalCompare(right.feature, left.feature) || naturalCompare(right.unit, left.unit))
 
 /** Rust `split_once(char::is_whitespace)`: the text before the first whitespace and after it. */
 function splitWord(value: string): [word: string, rest: string] | undefined {
@@ -307,7 +308,7 @@ export function nativeQueryFeatures(query: string): ConditionFeature[] {
 
 function mergeConditionFeatures(target: ConditionFeature[], source: ConditionFeature[]) {
   for (const feature of source) {
-    const existing = target.find((item) => item.domain === 'media' && item.domain === feature.domain && item.feature === feature.feature && item.unit === feature.unit)
+    const existing = target.find((item) => item.feature === feature.feature && item.unit === feature.unit)
     if (existing) intersectRange(existing, feature)
     else target.push(feature)
   }
@@ -315,28 +316,21 @@ function mergeConditionFeatures(target: ConditionFeature[], source: ConditionFea
 }
 
 /**
- * Ordering evidence of condition wrappers. Only a wholly numeric media conjunction
- * intersects across wrappers; container ancestry and other conditions keep their order.
+ * Ordering evidence of condition wrappers. Media ranges intersect across wrappers and
+ * come first, whatever else nests with them, so `@sm@dark` follows `@sm`; container
+ * ancestry and other conditions keep their order.
  */
 export function conditionPriority(wrappers: [kind: string, wrapper: string][]): [features: ConditionFeature[], conditions: string[]] {
-  const parsed = wrappers.map(([, wrapper]) => nativeQueryFeatures(wrapper))
-  const mediaConjunction = wrappers.every(([kind], index) => kind === 'media' && parsed[index].length)
   const features: ConditionFeature[] = []
+  const containers: ConditionFeature[] = []
   const conditions: string[] = []
-  for (const [index, [, wrapper]] of wrappers.entries()) {
-    const ranges = parsed[index]
-    if (!ranges.length) {
-      conditions.push(`${index}:${trim(wrapper)}`)
-    } else if (mediaConjunction) {
-      mergeConditionFeatures(features, ranges)
-    } else {
-      for (const range of ranges) {
-        range.domain = `${index}:${range.domain}`
-        features.push(range)
-      }
-    }
+  for (const [index, [kind, wrapper]] of wrappers.entries()) {
+    const ranges = nativeQueryFeatures(wrapper)
+    if (!ranges.length) conditions.push(`${index}:${trim(wrapper)}`)
+    else if (kind === 'media') mergeConditionFeatures(features, ranges)
+    else for (const range of ranges) containers.push({ ...range, domain: `${index}:${range.domain}` })
   }
-  return [features, conditions]
+  return [[...features, ...containers], conditions]
 }
 
 /** Unwinds the media query parser; never leaves it. */

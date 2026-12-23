@@ -122,7 +122,53 @@ fn substitutes_parameter(prelude: &str, parameters: &[MixinParameter]) -> bool {
         })
 }
 
-pub(crate) fn definition(prelude: &str, source: &str) -> Result<MixinDefinition, String> {
+/// Why a definition does not compile, with where in its body when that is known.
+pub(crate) struct DefinitionError {
+    pub message: String,
+    pub body_range: Option<std::ops::Range<usize>>,
+}
+
+impl<T: Into<String>> From<T> for DefinitionError {
+    fn from(message: T) -> Self {
+        Self {
+            message: message.into(),
+            body_range: None,
+        }
+    }
+}
+
+impl DefinitionError {
+    /// The diagnostic of a directive that starts at `start`, whose body starts at `body_start`.
+    pub fn into_diagnostic(
+        self,
+        source: &str,
+        filename: &str,
+        start: usize,
+        body_start: Option<usize>,
+    ) -> crate::CompilerError {
+        match body_start.zip(self.body_range) {
+            Some((body, range)) => crate::ranged_directive_diagnostic(
+                source,
+                filename,
+                body + range.start,
+                body + range.end,
+                mastercss_schema::ErrorCode::CssDirectiveError,
+                self.message,
+            ),
+            None => crate::directive_error(source, filename, start, self.message),
+        }
+    }
+}
+
+/// Whether a string token ends without its closing quote, at a line break or the end of
+/// the source. Written out, it would take in the CSS after it.
+fn is_unclosed_string(token: &mastercss_lexer::CssSyntaxToken<'_>, source: &str) -> bool {
+    let text = &source[token.bytes.clone()];
+    text.starts_with(['"', '\''])
+        && (token.kind == Kind::Other || text.len() == 1 || !text.ends_with(&text[..1]))
+}
+
+pub(crate) fn definition(prelude: &str, source: &str) -> Result<MixinDefinition, DefinitionError> {
     let (name, params) = header(prelude)?;
     if !mastercss_lexer::valid_utility_name(name.trim_start_matches("--")) {
         return Err("Mixin names cannot contain Master class delimiters".into());
@@ -146,9 +192,9 @@ pub(crate) fn definition(prelude: &str, source: &str) -> Result<MixinDefinition,
                 "string" => MixinParameterSyntax::String,
                 "custom-ident" => MixinParameterSyntax::CustomIdent,
                 _ => {
-                    return Err(format!(
-                        "Unsupported static mixin parameter type <{syntax}>"
-                    ));
+                    return Err(
+                        format!("Unsupported static mixin parameter type <{syntax}>").into(),
+                    );
                 }
             };
             (Some(syntax), rest.trim())
@@ -175,7 +221,7 @@ pub(crate) fn definition(prelude: &str, source: &str) -> Result<MixinDefinition,
             .iter()
             .any(|previous: &MixinParameter| previous.name == parameter.name)
         {
-            return Err(format!("Duplicate parameter {}", parameter.name));
+            return Err(format!("Duplicate parameter {}", parameter.name).into());
         }
         if let Some(default) = &parameter.default {
             mastercss_engine::validate_mixin_argument(&parameter, default)?;
@@ -184,6 +230,15 @@ pub(crate) fn definition(prelude: &str, source: &str) -> Result<MixinDefinition,
     }
     let wrapped = format!("x{{{source}}}");
     let tokens = tokenize_css_syntax(&wrapped);
+    if let Some(token) = tokens
+        .iter()
+        .find(|token| is_unclosed_string(token, &wrapped))
+    {
+        return Err(DefinitionError {
+            message: "Unclosed string".into(),
+            body_range: Some(token.bytes.start - 2..token.bytes.end.min(source.len() + 2) - 2),
+        });
+    }
     let statements = collect_css_syntax_statements(&tokens);
     fn nodes(
         source: &str,
@@ -191,7 +246,7 @@ pub(crate) fn definition(prelude: &str, source: &str) -> Result<MixinDefinition,
         statements: &[mastercss_lexer::CssSyntaxStatement],
         parent: usize,
         parameters: &[MixinParameter],
-    ) -> Result<Vec<MixinNode>, String> {
+    ) -> Result<Vec<MixinNode>, DefinitionError> {
         let mut children = statements
             .iter()
             .enumerate()
@@ -200,6 +255,9 @@ pub(crate) fn definition(prelude: &str, source: &str) -> Result<MixinDefinition,
         children.sort_by_key(|(_, statement)| statement.tokens.start);
         let mut output = Vec::new();
         for (index, statement) in children {
+            if statement.tokens.is_empty() {
+                return Err("A nested block requires a selector or a condition".into());
+            }
             let first = &tokens[statement.tokens.start];
             let end = tokens[statement.tokens.end - 1].bytes.end;
             let prelude = source[first.bytes.start..end].trim();
@@ -211,7 +269,7 @@ pub(crate) fn definition(prelude: &str, source: &str) -> Result<MixinDefinition,
                     .iter()
                     .any(|parameter| parameter.name == property.as_ref())
                 {
-                    return Err(format!("Mixin parameter {property} cannot be reassigned"));
+                    return Err(format!("Mixin parameter {property} cannot be reassigned").into());
                 }
                 let start = tokens[statement.tokens.start + 1].bytes.end;
                 // A custom property keeps its authored escapes: `--gap-1\.5`
@@ -275,21 +333,27 @@ pub(crate) fn definition(prelude: &str, source: &str) -> Result<MixinDefinition,
                         });
                     }
                     _ => {
-                        return Err(format!(
-                            "@{name} is not supported in the static mixin subset"
-                        ));
+                        return Err(
+                            format!("@{name} is not supported in the static mixin subset").into(),
+                        );
                     }
                 }
             } else if statement.has_block {
                 if substitutes_parameter(prelude, parameters) {
                     return Err("Mixin parameters cannot be substituted into selectors".into());
                 }
+                if !mastercss_lexer::valid_nested_selector_structure(prelude) {
+                    return Err(DefinitionError {
+                        message: format!("Invalid selector: {prelude}"),
+                        body_range: Some(first.bytes.start - 2..end - 2),
+                    });
+                }
                 output.push(MixinNode::Rule {
                     selector: prelude.into(),
                     body: nodes(source, tokens, statements, index, parameters)?,
                 });
             } else {
-                return Err(format!("Invalid mixin body statement: {prelude}"));
+                return Err(format!("Invalid mixin body statement: {prelude}").into());
             }
         }
         Ok(output)
@@ -303,19 +367,53 @@ pub(crate) fn definition(prelude: &str, source: &str) -> Result<MixinDefinition,
     })
 }
 
+/// Points an error without a range at the definition it is about.
+fn at_definition(
+    mut error: crate::CompilerError,
+    definition: &MixinDefinition,
+) -> crate::CompilerError {
+    if let (
+        crate::CompilerError::Directive {
+            filename, range, ..
+        },
+        Some(source),
+    ) = (&mut error, &definition.source)
+        && range.is_none()
+    {
+        if let Some(file) = &source.file {
+            filename.clone_from(file);
+        }
+        *range = Some(source.range.clone());
+    }
+    error
+}
+
 /// Resolve definition overrides and named conditions once, before shipping IR.
 pub(crate) fn resolve_definitions(
     manifest: &mut mastercss_schema::MasterCssManifest,
     registry: &crate::custom_media::Registry,
 ) -> Result<(), crate::CompilerError> {
-    let fail = crate::manifest::definition_error;
+    // Validation names the definition a message is about.
+    fn fail<'a>(
+        message: String,
+        mut definitions: impl Iterator<Item = &'a MixinDefinition>,
+    ) -> crate::CompilerError {
+        let definition = definitions
+            .find(|definition| message.contains(&format!("; {} defined at ", definition.name)));
+        let error = crate::manifest::definition_error(message);
+        match definition {
+            Some(definition) => at_definition(error, definition),
+            None => error,
+        }
+    }
     let has_mixins = manifest.mixins.is_some();
     let mut definitions = manifest.mixins.take().unwrap_or_default();
     let mut seen = std::collections::HashSet::new();
     definitions.reverse();
     definitions.retain(|definition| seen.insert(definition.name.clone()));
     definitions.reverse();
-    mastercss_engine::validate_mixins(&definitions).map_err(fail)?;
+    mastercss_engine::validate_mixins(&definitions)
+        .map_err(|message| fail(message, definitions.iter()))?;
     fn resolve(
         nodes: &[MixinNode],
         registry: &crate::custom_media::Registry,
@@ -366,7 +464,8 @@ pub(crate) fn resolve_definitions(
         Ok(output)
     }
     for definition in &mut definitions {
-        definition.body = resolve(&definition.body, registry)?;
+        definition.body = resolve(&definition.body, registry)
+            .map_err(|error| at_definition(error, definition))?;
     }
     let has_utilities = manifest.utilities.is_some();
     let mut utilities = manifest.utilities.take().unwrap_or_default();
@@ -374,10 +473,15 @@ pub(crate) fn resolve_definitions(
     utilities.reverse();
     utilities.retain(|definition| seen.insert(definition.identity()));
     utilities.reverse();
-    mastercss_engine::validate_utilities(&definitions, &utilities).map_err(fail)?;
-    mastercss_engine::validate_utility_identifiers(&definitions, &utilities).map_err(fail)?;
+    mastercss_engine::validate_utilities(&definitions, &utilities)
+        .and_then(|()| mastercss_engine::validate_utility_identifiers(&definitions, &utilities))
+        .map_err(|message| {
+            let recipes = utilities.iter().map(|definition| &definition.recipe);
+            fail(message, recipes.chain(&definitions))
+        })?;
     for definition in &mut utilities {
-        definition.recipe.body = resolve(&definition.recipe.body, registry)?;
+        definition.recipe.body = resolve(&definition.recipe.body, registry)
+            .map_err(|error| at_definition(error, &definition.recipe))?;
     }
     manifest.mixins = has_mixins.then_some(definitions);
     manifest.utilities = has_utilities.then_some(utilities);
@@ -489,7 +593,7 @@ pub(crate) fn visit_node_sources(
 }
 
 /// Parse a call-site contents block using the same ordered body grammar as a mixin.
-pub(crate) fn contents(source: &str) -> Result<Vec<MixinNode>, String> {
+pub(crate) fn contents(source: &str) -> Result<Vec<MixinNode>, DefinitionError> {
     let definition = definition("--contents-block", source)?;
     fn validate(nodes: &[MixinNode]) -> Result<(), String> {
         for node in nodes {

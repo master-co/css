@@ -1,4 +1,8 @@
-use mastercss_lexer::{CssSyntaxKind as Kind, collect_css_syntax_statements, tokenize_css_syntax};
+use mastercss_lexer::{
+    CssSyntaxKind as Kind, collect_css_syntax_statements, extract_top_level_at_rule_blocks,
+    find_css_directive_ranges, find_css_import_statements, parse_css_import_source,
+    remove_standalone_css_directives, tokenize_css_syntax,
+};
 
 #[test]
 fn numeric_components_keep_signs_exponents_units_and_identifier_boundaries() {
@@ -75,4 +79,102 @@ fn unicode_bytes_and_deep_blocks_do_not_recurse_on_the_call_stack() {
     }
     let statements = collect_css_syntax_statements(&tokens);
     assert_eq!(statements.iter().filter(|s| s.declaration).count(), 1);
+}
+
+#[test]
+fn unquoted_urls_are_opaque() {
+    for url in [
+        "url(//x/*y.png)",
+        "url(/a{y.png)",
+        "url([.png)",
+        "url(a;b)",
+        "URL( a,b )",
+        r"u\72l(a\)b)",
+        "url(it's.png)",
+        "url()",
+    ] {
+        let tokens = tokenize_css_syntax(url);
+        assert_eq!(tokens.len(), 2, "{url}");
+        assert!(
+            matches!(&tokens[0].kind, Kind::Function(name) if name.eq_ignore_ascii_case("url")),
+            "{url}"
+        );
+        assert_eq!(tokens[0].close, Some(1), "{url}");
+        assert_eq!(tokens[1].bytes, url.len() - 1..url.len(), "{url}");
+
+        let source = format!(".b{{background:{url}}}@safelist \"é\";@utility foo{{color:{url}}}");
+        let (output, statements) = remove_standalone_css_directives(&source);
+        assert_eq!(statements.len(), 1, "{url}");
+        assert!(!output.contains("@safelist"), "{url}");
+        let names = find_css_directive_ranges(&source)
+            .into_iter()
+            .map(|directive| directive.name)
+            .collect::<Vec<_>>();
+        assert_eq!(names, ["safelist", "utility"], "{url}");
+        let (_, blocks) = extract_top_level_at_rule_blocks(&source, &["utility"]);
+        assert_eq!(blocks[0].source, format!("@utility foo{{color:{url}}}"));
+    }
+    // A quoted URL and other functions keep their component tokens.
+    for source in ["url( \"a\" )", "src(a)", "xurl(a)"] {
+        assert_eq!(tokenize_css_syntax(source).len(), 3, "{source}");
+    }
+    assert_eq!(tokenize_css_syntax("url(a{}").len(), 1);
+}
+
+#[test]
+fn import_urls_keep_comment_and_block_characters() {
+    let source = r#"@import url(//cdn.x/*b.css);@import url(a{b;c.css) print;@import "./a.css";"#;
+    let sources = find_css_import_statements(source)
+        .iter()
+        .map(|statement| parse_css_import_source(&statement.statement))
+        .collect::<Vec<_>>();
+    assert_eq!(
+        sources,
+        [
+            Some("//cdn.x/*b.css".into()),
+            Some("a{b;c.css".into()),
+            Some("./a.css".into())
+        ]
+    );
+}
+
+#[test]
+fn sass_line_comments_do_not_hide_directives() {
+    let source = "// it's 😀 @theme {\n.a { b: url(//c.d) } /* // ' */\n@theme static { --a: 1px } // \"x\n\
+                  @safelist 'a' // 'b'\n  'c';\n@mixin --m { // }\n  color: red;\n}";
+    let directives = mastercss_lexer::find_scss_directive_ranges(source);
+    let utf16 = source.encode_utf16().collect::<Vec<_>>();
+    let text = |range: &mastercss_schema::SourceRange| {
+        String::from_utf16(&utf16[range.start as usize..range.end as usize]).unwrap()
+    };
+    assert_eq!(
+        directives
+            .iter()
+            .map(|directive| (directive.name.as_str(), text(&directive.prelude_range)))
+            .collect::<Vec<_>>(),
+        [
+            ("theme", " static ".to_owned()),
+            ("mixin", " --m ".to_owned())
+        ]
+    );
+    assert_eq!(text(&directives[0].range), "@theme static { --a: 1px }");
+    assert_eq!(
+        text(&directives[1].range),
+        "@mixin --m { // }\n  color: red;\n}"
+    );
+    // An interpolation's brace does not start a block.
+    let interpolated = mastercss_lexer::find_scss_directive_ranges(
+        ".😀 { @apply  a #{$x}; @apply  b @{y}; @apply  c; }",
+    );
+    assert_eq!(interpolated.len(), 1);
+    assert_eq!(
+        interpolated[0].prelude_range.end - interpolated[0].prelude_range.start,
+        3
+    );
+    // CSS has no line comments, and a source without them is read as CSS.
+    let css = "@theme { --a: 1px }";
+    assert_eq!(
+        mastercss_lexer::find_scss_directive_ranges(css),
+        mastercss_lexer::find_css_directive_ranges(css)
+    );
 }

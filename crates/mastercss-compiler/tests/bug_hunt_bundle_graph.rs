@@ -70,8 +70,14 @@ fn complete_slot_matching_ignores_trivia_but_not_strings_or_larger_rules() {
 
 #[test]
 fn keeps_nested_conditions_and_one_shared_anonymous_layer() {
+    for layer in ["@layer ", "@layer /* no name */"] {
+        shares_one_anonymous_layer(layer);
+    }
+}
+
+fn shares_one_anonymous_layer(layer: &str) {
     let source = format!(
-        "@layer {{.before{{color:red}}@supports (display:grid){{@media print{{{SLOT}}}}}.after{{color:green}}}}"
+        "{layer}{{.before{{color:red}}@supports (display:grid){{@media print{{{SLOT}}}}}.after{{color:green}}}}"
     );
     let result = compose_css_bundle_graph(&source, "bundle", SLOT, &managed()).unwrap();
     let urls = result

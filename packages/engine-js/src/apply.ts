@@ -6,7 +6,7 @@
 import { decodeNativeContent, parseFunctionalClass, parseNativeDeclaration, splitStateToken } from './class-syntax'
 import { conditionPriority, parseCustomMediaQuery, parseNativeQuery, queryRequiresCss, renderConditionToken, resolveLayerCondition } from './condition'
 import { IDENT, tokenize } from './css-syntax'
-import { addAnimationReferences, compositionRules, formatDeclaration, nativeDeclaration, rulePriority, wrapRawConditions } from './generate'
+import { addAnimationReferences, compositionRules, formatDeclaration, nativeDeclaration, rulePriority, withCompanion, wrapRawConditions } from './generate'
 import { expandBody, expandMixin, expandUtility } from './mixin'
 import { atomicShape, NATIVE, RECIPE, type RuleShape, type StoredRule } from './order'
 import { cssEscape } from './program'
@@ -59,7 +59,7 @@ function hasDiagnostics(className: string, program: Program) {
   const states = declaration ? [stateSource] : matches.map(([, matched]) => matched.stateToken)
   for (const state of states) {
     const [selector] = splitStateToken(state[0] === '!' ? state.slice(1) : state)
-    if (selector && !validSelectorStructure(selectorTokenToTemplate(selector))) return true
+    if (selector && !validSelectorStructure(selectorTokenToTemplate(selector) ?? '')) return true
   }
   let layer: UtilityLayer | undefined
   for (const token of splitStateToken(stateSource)[1]) {
@@ -151,12 +151,14 @@ function expandApplication(className: string, head: string, suffixes: string[], 
     const texts: string[] = []
     const selectors: string[] = []
     const declarations = expanded.map((rule) => {
-      // Final declarations: inline tokens substituted, `!important` applied.
+      // Final declarations: inline tokens substituted, `!important` applied, and the
+      // compatibility declarations the wrapped class body does not already bring.
+      let previous = ''
       const text = rule.declarations.map(([property, raw]) => {
-        const value = substituteInlineTokens(raw, program)
-        if (!important) return `${property}:${value}`
-        const declaration = formatDeclaration(property, value, true)
-        return `${property}:${declaration.slice(declaration.indexOf(':') + 1)}`
+        const declaration = formatDeclaration(property, substituteInlineTokens(raw, program), important)
+        const repeated = previous === `-webkit-${declaration}`
+        previous = declaration
+        return repeated ? declaration : withCompanion(property, declaration)
       }).join(';')
       const selector = replaceNestingSelector(rule.selector, anchor) ?? rule.selector
       texts.push(wrapRawConditions(`${selector}{${text}}`, rule.conditions))

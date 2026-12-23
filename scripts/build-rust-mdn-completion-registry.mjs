@@ -31,6 +31,7 @@ const functionalPseudoClasses = new Set([
   ':where'
 ])
 const referenceRE = /<('([^']+)'|([a-zA-Z][\w-]*(?:\(\))?)(?:\s+[^>]*)?)>/g
+const functionRE = /<[^>]*>|(-?[a-zA-Z_][\w-]*)?\(|\)/g
 const tokenRE = /-?[a-zA-Z_][\w-]*/g
 const nonKeywordTokens = new Set(['∞', 'n', 'of'])
 
@@ -42,22 +43,40 @@ function syntaxByReference(name, property) {
   return property ? properties[name]?.syntax : syntaxes[name]?.syntax
 }
 
+/** Separates inline functions such as `minmax( … )`: their arguments are not property values. */
+function takeFunctions(syntax) {
+  const functions = []
+  let rest = ''
+  let depth = 0
+  let index = 0
+  for (const match of syntax.matchAll(functionRE)) {
+    if (!depth) rest += syntax.slice(index, match.index)
+    if (match[0] === ')') depth--
+    else if (match[0].endsWith('(')) {
+      if (!depth && match[1]) functions.push(`${match[1]}()`)
+      depth++
+    } else if (!depth) rest += match[0]
+    index = match.index + match[0].length
+  }
+  return { functions, rest: rest + syntax.slice(index) }
+}
+
 function collectSyntaxValues(syntax, seen = new Set()) {
   if (!syntax) return []
-  const values = []
-  let source = syntax
-  for (const match of syntax.matchAll(referenceRE)) {
+  const { functions, rest } = takeFunctions(syntax)
+  const values = functions.map((label) => ({ label, kind: 'function' }))
+  for (const match of rest.matchAll(referenceRE)) {
     const name = match[2] || match[3]
-    if (!name || seen.has(name)) continue
-    seen.add(name)
+    // `<'color'>` is the property and `<color>` the type.
+    if (seen.has(match[1])) continue
+    seen.add(match[1])
     if (name.endsWith('()')) {
       values.push({ label: name, kind: 'function' })
     } else {
       values.push(...collectSyntaxValues(syntaxByReference(name, !!match[2]), seen))
     }
-    source = source.replace(match[0], ' ')
   }
-  for (const match of source.matchAll(tokenRE)) {
+  for (const match of rest.replace(referenceRE, ' ').matchAll(tokenRE)) {
     const value = match[0]
     if (nonKeywordTokens.has(value) || /^-?\d/u.test(value)) continue
     values.push({ label: value, kind: 'value' })

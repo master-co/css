@@ -49,6 +49,47 @@ pub(crate) fn collect_class_positions_indexed(
             });
             continue;
         }
+        if let Some(decoded) = decoded_references(class_list, &context.unescape) {
+            for item in collect_class_list_token_ranges(&decoded.value) {
+                let source_offset = |offset: u32, end: bool| {
+                    let span = decoded.spans.partition_point(|span| {
+                        if end {
+                            span.range.end < offset
+                        } else {
+                            span.range.start < offset
+                        }
+                    });
+                    decoded.spans.get(span).map(|span| {
+                        context.start
+                            + if end {
+                                span.source_range.end
+                            } else {
+                                span.source_range.start
+                            }
+                    })
+                };
+                let (Some(start), Some(end)) = (
+                    source_offset(item.range.start, false),
+                    source_offset(item.range.end, true),
+                ) else {
+                    return Err(LanguageError::InvalidRange);
+                };
+                let bytes = index
+                    .utf16_to_byte(start)
+                    .zip(index.utf16_to_byte(end))
+                    .ok_or(LanguageError::InvalidRange)?;
+                positions.push(ClassPositionIr {
+                    range: SourceRange { start, end },
+                    context_range: SourceRange {
+                        start: context.start,
+                        end: context.end,
+                    },
+                    token: item.token,
+                    raw: source[bytes.0..bytes.1].to_owned(),
+                });
+            }
+            continue;
+        }
         for range in collect_class_list_token_ranges(class_list) {
             let raw_start = index
                 .utf16_to_byte(context.start + range.range.start)
@@ -189,7 +230,25 @@ fn unescape_token(raw: &str, characters: &[String]) -> String {
     })
 }
 
+/// `text` with its HTML character references decoded, when the context has them.
+fn decoded_references(
+    text: &str,
+    characters: &[String],
+) -> Option<mastercss_source::DecodedHTMLAttribute> {
+    (characters.iter().any(|character| character == "&") && text.contains('&'))
+        .then(|| mastercss_source::decode_html_attribute(text))
+}
+
+/// The offset in `raw` of each UTF-16 offset in the token it decodes to.
 pub(super) fn unescape_offsets(raw: &str, characters: &[String]) -> Vec<u32> {
+    if let Some(decoded) = decoded_references(raw, characters) {
+        return decoded
+            .spans
+            .iter()
+            .flat_map(|span| (span.range.start..span.range.end).map(|_| span.source_range.start))
+            .chain([utf16_len(raw)])
+            .collect();
+    }
     let mut token = raw.to_owned();
     let mut offsets = (0..=utf16_len(raw)).collect::<Vec<_>>();
     for character in characters {

@@ -111,27 +111,64 @@ export interface MasterCSSWasmEngineArtifact {
   load(): Promise<object>
 }
 
-const initializedInputs = new WeakMap<object, MasterCSSWasmInput>()
+/** The input each module was given, and its initialization. */
+const initializations = new WeakMap<object, { input: MasterCSSWasmInput, ready: Promise<unknown> }>()
 
-function sameInput(left: MasterCSSWasmInput, right: MasterCSSWasmInput) {
-  return left === right || String(left) === String(right)
+function inputBytes(input: MasterCSSWasmInput) {
+  if (input instanceof ArrayBuffer) return new Uint8Array(input)
+  if (ArrayBuffer.isView(input)) return new Uint8Array(input.buffer, input.byteOffset, input.byteLength)
 }
 
-async function initializeModule(module: GeneratedWasmModule, input: MasterCSSWasmInput) {
-  const initializedInput = initializedInputs.get(module)
-  if (initializedInput !== undefined) {
-    if (!sameInput(initializedInput, input)) {
-      throw new MasterCSSError({
-        code: 'WASM_INPUT_CONFLICT',
-        domain: 'binding',
-        message: 'A Master CSS Wasm module cannot be initialized with two different inputs.'
-      })
+function inputURL(input: MasterCSSWasmInput) {
+  if (typeof input === 'string') return input
+  if (input instanceof URL) return input.href
+  if ('url' in input) return input.url
+}
+
+function sameInput(left: MasterCSSWasmInput, right: MasterCSSWasmInput) {
+  if (left === right) return true
+  const bytes = inputBytes(left)
+  const otherBytes = inputBytes(right)
+  if (bytes && otherBytes) {
+    if (bytes.length !== otherBytes.length) return false
+    for (let index = 0; index < bytes.length; index++) {
+      if (bytes[index] !== otherBytes[index]) return false
+    }
+    return true
+  }
+  const url = inputURL(left)
+  return Boolean(url) && url === inputURL(right)
+}
+
+async function initializeModule(
+  module: GeneratedWasmModule,
+  input: MasterCSSWasmInput
+): Promise<GeneratedWasmModule> {
+  const initialization = initializations.get(module)
+  if (!initialization) {
+    const ready = module.default({ module_or_path: input })
+    // Set before it settles: a second instantiation would replace the memory that
+    // sessions of the first point into.
+    initializations.set(module, { input, ready })
+    try {
+      await ready
+    } catch (cause) {
+      initializations.delete(module)
+      throw cause
     }
     return module
   }
-  await module.default({ module_or_path: input })
-  initializedInputs.set(module, input)
-  return module
+  if (sameInput(initialization.input, input)) {
+    await initialization.ready
+    return module
+  }
+  // A failed attempt leaves the module free for another input.
+  if (!await initialization.ready.then(() => true, () => false)) return await initializeModule(module, input)
+  throw new MasterCSSError({
+    code: 'WASM_INPUT_CONFLICT',
+    domain: 'binding',
+    message: 'A Master CSS Wasm module cannot be initialized with two different inputs.'
+  })
 }
 
 /**
@@ -139,29 +176,14 @@ async function initializeModule(module: GeneratedWasmModule, input: MasterCSSWas
  * paths, so a bundler only sees the Wasm its entry can load.
  */
 export function createWasmEngineLoader(artifact: MasterCSSWasmEngineArtifact) {
-  let defaultModulePromise: Promise<GeneratedWasmModule> | undefined
-  const importGeneratedModule = async () => await artifact.load() as GeneratedWasmModule
-
   async function loadWasmEngine(
     options: MasterCSSWasmEngineLoadOptions = {}
   ): Promise<object> {
     try {
-      if (options.module) {
-        return await initializeModule(
-          options.module as GeneratedWasmModule,
-          options.input ?? artifact.url
-        )
-      }
-      if (options.input !== undefined) {
-        return await initializeModule(await importGeneratedModule(), options.input)
-      }
-      defaultModulePromise ??= importGeneratedModule()
-        .then((module) => initializeModule(module, artifact.url))
-        .catch((cause) => {
-          defaultModulePromise = undefined
-          throw cause
-        })
-      return await defaultModulePromise
+      return await initializeModule(
+        (options.module ?? await artifact.load()) as GeneratedWasmModule,
+        options.input ?? artifact.url
+      )
     } catch (cause) {
       if (cause instanceof MasterCSSError) throw cause
       throw new MasterCSSError({

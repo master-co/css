@@ -177,3 +177,53 @@ fn inline_theme_urls_keep_definition_ownership_in_apply_and_classes() {
     assert_eq!(css.matches("/assets/child/image.png").count(), 2, "{css}");
     assert!(!css.contains("--image-card:"));
 }
+
+/// `var()` and `calc()` leave an `image-set()` unparsed until it is computed. Its
+/// URLs are still resources, and nothing but their text changes.
+#[test]
+fn image_set_urls_relocate_beside_computed_values() {
+    for (value, expected) in [
+        (
+            r#"image-set(var(--x) 1x, url(b.png) 2x)"#,
+            r#"image-set(var(--x) 1x, url("/r/b.png") 2x)"#,
+        ),
+        (
+            r#"IMAGE-SET("a.png" calc(1x * 2), URL( 'b.png' ) type("image/png") 1x)"#,
+            r#"IMAGE-SET("/r/a.png" calc(1x * 2), URL( "/r/b.png" ) type("image/png") 1x)"#,
+        ),
+        (
+            r#"-webkit-image-set(var(--x, "a.png") 1x, linear-gradient(red, var(--c, "b.png")) 2x)"#,
+            r#"-webkit-image-set(var(--x, "/r/a.png") 1x, linear-gradient(red, var(--c, "b.png")) 2x)"#,
+        ),
+        (
+            r#"image-set(url(https://x.test/a.png) var(--res), "a.png" var(--res))"#,
+            r#"image-set(url(https://x.test/a.png) var(--res), "/r/a.png" var(--res))"#,
+        ),
+        // Without a computed part it is invalid, and stays as authored.
+        (r#"image-set("a.png" 1q)"#, r#"image-set("a.png" 1q)"#),
+    ] {
+        let source = format!(".a{{background:{value}}}/*é*/.b{{@contents}}");
+        let request = |source: &str| {
+            serde_json::from_value(json!({
+                "graph": {"entry":"entry", "files": {"entry":source}, "edges":[]},
+                "urls":{"entry":"/entry.css"},
+                "options":{"preserveNativeCSS":true,"preserveNativeSource":true},
+                "resourceURLs":{"entry":{"a.png":"/r/a.png","b.png":"/r/b.png","https://x.test/a.png":"https://x.test/a.png"}}
+            }))
+            .unwrap()
+        };
+        let output =
+            compile_css_stylesheet_graph(&request(&format!(".a{{background:{value}}}"))).unwrap();
+        assert_eq!(
+            output.stylesheets[0].css,
+            format!(".a{{background:{expected}}}")
+        );
+        let error = compile_css_stylesheet_graph(&request(&source))
+            .unwrap_err()
+            .diagnostic();
+        let start = source[..source.find("@contents").unwrap()]
+            .encode_utf16()
+            .count() as u32;
+        assert_eq!(error.range.unwrap().start, start, "{value}");
+    }
+}

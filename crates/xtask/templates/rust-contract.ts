@@ -128,13 +128,14 @@ export interface MasterCSSEngineSnapshot {
 export interface MasterCSSEngineVariableResource {
   name: string
   refCount: number
-  dependencies: string[]
+  /** Absent when the variable refers to no other. */
+  dependencies?: string[]
 }
 
 export interface MasterCSSEngineResources {
   themeText?: string
   variables: MasterCSSEngineVariableResource[]
-  keyframes: (MasterCSSEngineVariableResource & { id: string, text: string, containers?: { id: string, prelude: string }[] })[]
+  keyframes: (MasterCSSEngineVariableResource & { id: string, text: string, dependencies: string[], containers?: { id: string, prelude: string }[] })[]
 }
 
 export type MasterCSSMatchStatus = 'matched' | 'unmatched' | 'ambiguous' | 'syntax-error'
@@ -685,6 +686,10 @@ export interface MasterCSSLanguageDocumentSettings {
   classAttributes?: readonly string[]
   classFunctions?: readonly string[]
   classDeclarations?: readonly string[]
+  /** The delimiters of each class binding, or `false` for one to leave out. */
+  classAttributeBindings?: Readonly<Record<string, readonly [string, string] | false>>
+  /** Leave out strings passed to a function that is not a class function. */
+  knownCallsOnly?: boolean
 }
 
 export interface MasterCSSLanguageDocumentRequest {

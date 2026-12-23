@@ -435,6 +435,7 @@ pub(crate) fn scan_color_value(
     value_offset: usize,
     class_name: &str,
     manifest: &Program,
+    nested: bool,
     tokens: &mut Vec<EngineColorToken>,
 ) {
     let mut cursor = 0;
@@ -474,12 +475,24 @@ pub(crate) fn scan_color_value(
                     end: utf16_len(&class_name[..value_offset + cursor]),
                     value: value[start..cursor].to_owned(),
                     alpha: None,
+                    bare_identifier: false,
                 });
             }
             continue;
         }
         if mastercss_lexer::is_space_underscore(value, cursor) {
             cursor += 1;
+            continue;
+        }
+        // The unit of a number is no name.
+        if character.is_ascii_digit() {
+            while value[cursor..]
+                .chars()
+                .next()
+                .is_some_and(|character| character.is_ascii_alphanumeric())
+            {
+                cursor += 1;
+            }
             continue;
         }
         if character.is_ascii_alphabetic() || matches!(character, '-' | '_' | '$') {
@@ -511,6 +524,7 @@ pub(crate) fn scan_color_value(
                         end: utf16_len(&class_name[..value_offset + end]),
                         value: mastercss_lexer::decode_native_value(&value[start..end]),
                         alpha: None,
+                        bare_identifier: false,
                     });
                 } else if identifier == "var" {
                     if let Some(resolved) = resolve_color_token_value(
@@ -523,14 +537,19 @@ pub(crate) fn scan_color_value(
                             end: utf16_len(&class_name[..value_offset + closing + 1]),
                             value: resolved,
                             alpha: None,
+                            bare_identifier: false,
                         });
                     }
-                } else {
+                } else if !["url", "src"]
+                    .iter()
+                    .any(|name| identifier.eq_ignore_ascii_case(name))
+                {
                     scan_color_value(
                         &value[opening + 1..closing],
                         value_offset + opening + 1,
                         class_name,
                         manifest,
+                        true,
                         tokens,
                     );
                 }
@@ -545,6 +564,7 @@ pub(crate) fn scan_color_value(
                 end: utf16_len(&class_name[..value_offset + cursor]),
                 value: identifier.to_owned(),
                 alpha: None,
+                bare_identifier: !nested,
             });
             continue;
         }
@@ -576,6 +596,7 @@ pub(crate) fn collect_engine_color_tokens(
             end: utf16_len(prefix) + utf16_len(&value),
             value: resolved,
             alpha,
+            bare_identifier: false,
         }];
     }
     let Some(Ok(head)) = mastercss_lexer::parse_native_declaration(semantic_class_name) else {
@@ -588,6 +609,7 @@ pub(crate) fn collect_engine_color_tokens(
         head.value.start,
         semantic_class_name,
         manifest,
+        false,
         &mut tokens,
     );
     tokens

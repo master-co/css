@@ -190,6 +190,7 @@ pub struct StandaloneDirectiveAnalysis {
 }
 
 pub fn analyze_standalone_directives(source: &str) -> StandaloneDirectiveAnalysis {
+    let source = &*syntax::blank_byte_order_mark(source);
     let (code, statements) = remove_standalone_css_directives(source);
     let extraction_policy = extraction_policy_from_statements(&statements);
     StandaloneDirectiveAnalysis {
@@ -211,6 +212,7 @@ pub fn analyze_standalone_directives(source: &str) -> StandaloneDirectiveAnalysi
 }
 
 pub fn analyze_css_dependencies(source: &str) -> CssDependencyAnalysis {
+    let source = &*syntax::blank_byte_order_mark(source);
     let (source_without_references, _) = remove_css_reference_statements(source);
     let imports = stylesheet_graph::discover_source_imports(&source_without_references)
         .into_iter()
@@ -563,6 +565,36 @@ struct NativeClassNameCollector {
     class_names: Vec<String>,
 }
 
+impl NativeClassNameCollector {
+    /// The visitor does not enter the selector arguments of a selector.
+    fn collect(&mut self, selector: &Selector<'_>) {
+        for component in selector.iter_raw_match_order() {
+            let nested = match component {
+                Component::Class(name) => {
+                    let name = name.0.to_string();
+                    if !self.class_names.contains(&name) {
+                        self.class_names.push(name);
+                    }
+                    continue;
+                }
+                Component::Is(selectors)
+                | Component::Where(selectors)
+                | Component::Any(_, selectors)
+                | Component::Negation(selectors)
+                | Component::Has(selectors) => &**selectors,
+                Component::NthOf(nth) => nth.selectors(),
+                Component::Host(Some(selector)) | Component::Slotted(selector) => {
+                    std::slice::from_ref(selector)
+                }
+                _ => continue,
+            };
+            for selector in nested {
+                self.collect(selector);
+            }
+        }
+    }
+}
+
 impl<'i> Visitor<'i, ThemeAtRule> for NativeClassNameCollector {
     type Error = Infallible;
 
@@ -571,14 +603,7 @@ impl<'i> Visitor<'i, ThemeAtRule> for NativeClassNameCollector {
     }
 
     fn visit_selector(&mut self, selector: &mut Selector<'i>) -> Result<(), Self::Error> {
-        for component in selector.iter_raw_match_order() {
-            if let Component::Class(name) = component {
-                let name = name.0.to_string();
-                if !self.class_names.contains(&name) {
-                    self.class_names.push(name);
-                }
-            }
-        }
+        self.collect(selector);
         selector.visit_children(self)
     }
 }
@@ -632,7 +657,9 @@ fn filter_native_css_rules<'i, R>(
             }
             CssRule::LayerBlock(mut rule) => {
                 rule.rules.0 = filter_native_css_rules(rule.rules.0, classes);
-                (!rule.rules.0.is_empty()).then_some(CssRule::LayerBlock(rule))
+                // The first block of a named layer sets its order, even when empty.
+                (rule.name.is_some() || !rule.rules.0.is_empty())
+                    .then_some(CssRule::LayerBlock(rule))
             }
             CssRule::Container(mut rule) => {
                 rule.rules.0 = filter_native_css_rules(rule.rules.0, classes);
@@ -702,6 +729,7 @@ mod compiled_stylesheet_graph;
 mod custom_container;
 mod custom_media;
 mod directives;
+mod import_order;
 mod imports;
 mod native_conditionals;
 mod native_keyframes;
@@ -724,6 +752,7 @@ mod pattern;
 mod protected_syntax;
 mod source_index;
 mod source_spans;
+mod statement_directives;
 mod stylesheet_bundle;
 mod stylesheet_bundle_api;
 mod stylesheet_bundle_context;
@@ -735,9 +764,7 @@ mod native_selectors;
 mod syntax;
 mod theme;
 
-pub(crate) use imports::{
-    decode_css_quoted_string, default_filename, default_true, extraction_policy_from_statements,
-};
+pub(crate) use imports::{default_filename, default_true, extraction_policy_from_statements};
 pub(crate) use native_selectors::{
     combine_managed_selectors, printed_selectors, validate_contents_placement,
 };

@@ -1,5 +1,5 @@
 //! Read-only overlap diagnostics. Never decompose or rewrite authored classes.
-use super::{ClassDescriptor, PartialClassConflictIr, equal_rule_scope};
+use super::{ClassDescriptor, PartialClassConflictIr, compare_cascade, equal_rule_scope};
 use std::collections::BTreeSet;
 
 fn affected_properties(property: &str) -> BTreeSet<String> {
@@ -57,9 +57,7 @@ pub(crate) fn find_partial_conflicts(
             Some((entry, rule, affected_properties(&entry.declarations[0].0)))
         })
         .collect::<Vec<_>>();
-    entries.sort_by(|(_, left, _), (_, right, _)| {
-        mastercss_engine::compare_rule_priority(left, right)
-    });
+    entries.sort_by(|(left, _, _), (right, _, _)| compare_cascade(left, right));
     let mut conflicts = Vec::new();
     for (index, (entry, rule, properties)) in entries.iter().enumerate() {
         // Different logical/physical coordinate systems are deliberately not equated:

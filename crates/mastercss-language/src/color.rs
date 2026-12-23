@@ -115,7 +115,18 @@ fn split_master_alpha(value: &str) -> Option<(&str, Option<f64>)> {
         .then_some((value[..slash].trim(), Some(alpha)))
 }
 
-fn trailing_percentage(value: &str) -> Option<(&str, Option<f64>)> {
+/// A component of `color-mix()`: a color with a percentage before or after it.
+fn color_and_percentage(value: &str) -> Option<(&str, Option<f64>)> {
+    let value = value.trim();
+    if let Some((first, color)) =
+        value.split_once(|character: char| character.is_ascii_whitespace())
+        && let Some(number) = first.strip_suffix('%')
+    {
+        let percentage = number.parse::<f64>().ok()?;
+        return (0.0..=100.0)
+            .contains(&percentage)
+            .then_some((color.trim(), Some(percentage)));
+    }
     let mut depth = 0_u32;
     let mut boundary = None;
     for (index, character) in value.char_indices() {
@@ -222,10 +233,10 @@ fn parse_expression(
         let Some((space, hue)) = interpolation_method(method.trim()) else {
             return Ok(None);
         };
-        let Some((left, left_percentage)) = trailing_percentage(left) else {
+        let Some((left, left_percentage)) = color_and_percentage(left) else {
             return Ok(None);
         };
-        let Some((right, right_percentage)) = trailing_percentage(right) else {
+        let Some((right, right_percentage)) = color_and_percentage(right) else {
             return Ok(None);
         };
         let (left_weight, right_weight) = match (left_percentage, right_percentage) {

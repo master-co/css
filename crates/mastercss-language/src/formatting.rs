@@ -10,7 +10,7 @@ pub(crate) fn ranges_equal(left: &SourceRange, right: Option<&SourceRange>) -> b
 
 pub(crate) fn format_class_list(class_list: &str) -> String {
     let mut formatted: Vec<String> = Vec::new();
-    for token in class_list.split_whitespace() {
+    for token in class_list.split_ascii_whitespace() {
         let suffix = token.strip_prefix('!').is_some_and(|suffix| {
             suffix.is_empty()
                 || suffix

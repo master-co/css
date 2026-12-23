@@ -1,6 +1,7 @@
 //! Parity with @eslint/css-tree 4.1.2, which these checks replace: the fixtures record what
 //! css-tree's checks reported for a fixed value list against every property and descriptor,
-//! and for rules sampled from this repository's built site.
+//! and for rules sampled from this repository's built site. Entries where css-tree contradicts
+//! a CSS specification hold the specified result; `corrections.rs` covers those rules.
 
 use mastercss_css_grammar::{
     Status, parse_declarations, rule_declarations, syntax_status, validate_css, value_status,

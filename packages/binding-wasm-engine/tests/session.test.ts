@@ -22,6 +22,53 @@ it('keys explicit modules by their initialization input', async () => {
   })
 })
 
+it('initializes an engine module once for concurrent callers', async () => {
+  let finish = () => {}
+  const module = {
+    default: vi.fn(() => new Promise<object>((resolve) => {
+      finish = () => resolve({})
+    }))
+  }
+  const input = new Uint8Array([1])
+  const same = [loadWasmEngine({ module, input }), loadWasmEngine({ module, input: input.slice() })]
+  const other = loadWasmEngine({ module, input: new Uint8Array([2]) })
+  await vi.waitFor(() => expect(module.default).toHaveBeenCalled())
+  finish()
+  expect(await Promise.all(same)).toEqual([module, module])
+  await expect(other).rejects.toMatchObject({ code: 'WASM_INPUT_CONFLICT' })
+  expect(module.default).toHaveBeenCalledTimes(1)
+})
+
+it('initializes an engine module again after a failed attempt', async () => {
+  const module = {
+    default: vi.fn(async (input: { module_or_path: unknown }) => {
+      if (input.module_or_path === bad) throw new TypeError('bad module')
+      return {}
+    })
+  }
+  const bad = new Uint8Array([1])
+  const failed = loadWasmEngine({ module, input: bad })
+  const other = loadWasmEngine({ module, input: new Uint8Array([2]) })
+  await expect(failed).rejects.toMatchObject({ code: 'WASM_LOAD_FAILED' })
+  expect(await other).toBe(module)
+})
+
+it('compares an engine module\'s inputs by their kind', async () => {
+  const bytes = (...values: number[]) => new Uint8Array(values)
+  const url = 'https://example.test/a.wasm'
+  for (const [first, equal, different] of [
+    [bytes(1, 2).buffer, bytes(1, 2).buffer, bytes(1, 3).buffer],
+    [bytes(0, 1, 2).subarray(1), new DataView(bytes(1, 2).buffer), bytes(0, 1, 2)],
+    [new URL(url), url, new URL('b.wasm', url)],
+    [new Request(url), new Request(url), new Request(`${url}?b`)]
+  ]) {
+    const module = { default: vi.fn(async () => ({})) }
+    await loadWasmEngine({ module, input: first })
+    await loadWasmEngine({ module, input: equal })
+    await expect(loadWasmEngine({ module, input: different })).rejects.toMatchObject({ code: 'WASM_INPUT_CONFLICT' })
+  }
+})
+
 it('normalizes Wasm initialization failures', async () => {
   const cause = new TypeError('fetch failed')
   await expect(loadWasmEngine({

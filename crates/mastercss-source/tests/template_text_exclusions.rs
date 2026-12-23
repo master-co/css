@@ -84,3 +84,140 @@ fn vue_templates_extract_after_an_unclosed_block_comment_opener() {
         result.candidates
     );
 }
+
+fn component(source: &str, content: &str) -> Vec<String> {
+    let result = extract_source_result(&SourceExtractionInputIr {
+        source: source.into(),
+        content: content.into(),
+        kind: SourceExtractorKind::Auto,
+        owner: None,
+    });
+    assert!(result.diagnostics.is_empty(), "{:?}", result.diagnostics);
+    result.candidates
+}
+
+#[test]
+fn markup_text_is_not_stripped_as_code() {
+    for (markup, expected) in [
+        (r#"<p>a // b <a class="flex">a</a></p>"#, vec!["flex"]),
+        (
+            r#"<input accept="image/*" class="flex"><input accept="*/*" class="grid">"#,
+            vec!["flex", "grid"],
+        ),
+        (
+            "<p>\nimport <b class=\"flex\">x</b>\nexport it from <b class=\"grid\">y</b></p>",
+            vec!["flex", "grid"],
+        ),
+        (
+            "<p class=\"flex\n  (background:url(//cdn.x/a.png)) grid\"/>",
+            vec!["flex", "(background:url(//cdn.x/a.png))", "grid"],
+        ),
+        (
+            "<Async\n  :is=\"load(() => import('./A.vue'))\" class=\"flex\"\n/>",
+            vec!["flex"],
+        ),
+        (
+            r#"<p title="<style>" class="flex"/><i title="<!--" class="grid"/>"#,
+            vec!["flex", "grid"],
+        ),
+    ] {
+        for source in ["a.vue", "a.svelte", "a.php"] {
+            let content = if source == "a.vue" {
+                format!("<template>{markup}</template>")
+            } else {
+                markup.to_owned()
+            };
+            let candidates = component(source, &content);
+            for class in &expected {
+                assert!(
+                    has(&candidates, class),
+                    "{class} in {source} {markup}: {candidates:?}"
+                );
+            }
+        }
+    }
+}
+
+#[test]
+fn code_comments_and_imports_are_still_stripped() {
+    let candidates = extract_class_candidates(
+        "import a from 'p:1px'\nexport * from 'p:2px'\nconst a = 'flex' // 'p:3px'\n/* 'p:4px'\n'p:5px' */ 'grid'\n<!-- 'p:6px' --> const b = require('p:7px')\n",
+    );
+    assert!(has(&candidates, "flex") && has(&candidates, "grid"));
+    assert!(
+        !candidates.iter().any(|candidate| candidate.contains("px")),
+        "{candidates:?}"
+    );
+}
+
+#[test]
+fn comments_of_expressions_in_start_tags_are_stripped() {
+    for source in ["a.svelte", "a.astro"] {
+        let candidates = component(
+            source,
+            "<p on={() => {\n  // the card's block\n  /* hidden's */ x('flex')\n}} href=//a.test/b class=\"grid\">a</p>",
+        );
+        assert!(
+            has(&candidates, "flex") && has(&candidates, "grid"),
+            "{source}: {candidates:?}"
+        );
+        assert!(
+            !has(&candidates, "block") && !has(&candidates, "card") && !has(&candidates, "hidden"),
+            "{source}: {candidates:?}"
+        );
+    }
+}
+
+#[test]
+fn unquoted_and_encoded_class_attributes_of_templates_are_classes() {
+    for (source, content, expected) in [
+        (
+            "a.vue",
+            "<template><p class=flex>a</p></template>",
+            vec!["flex"],
+        ),
+        ("a.php", "<p class=block>a</p>", vec!["block"]),
+        ("a.svelte", "<p class=block>a</p>", vec!["block"]),
+        (
+            "a.vue",
+            "<template><p class=\"p-md flex@&gt;sm (content:&quot;a&quot;)\" /></template>",
+            vec!["p-md", "flex@>sm", "(content:\"a\")"],
+        ),
+    ] {
+        let candidates = component(source, content);
+        for class in expected {
+            assert!(has(&candidates, class), "{class}: {candidates:?}");
+        }
+        assert!(
+            !candidates.iter().any(|candidate| candidate.contains('&')),
+            "{candidates:?}"
+        );
+    }
+    // Template code in an attribute is not a class list.
+    let php = component("a.php", "<p class=<?= $a ?> id=\"{{ b }}&amp;\">a</p>");
+    assert!(
+        !php.iter()
+            .any(|candidate| candidate.contains(['<', '?', '$', '{'])),
+        "{php:?}"
+    );
+}
+
+#[test]
+fn self_closing_astro_scripts_and_styles_hide_nothing() {
+    for content in [
+        "<script src=\"a.js\" />\n{on && <Comp cls=\"flex\" />}\n<script>const a = 'grid'</script>",
+        "<style is:global set:html={a > b ? c : d} />\n<Comp cls=\"flex\" /><i class=\"grid\"/>\n<style>.x{}</style>",
+        "<script define:vars={{ a: b > c }} />\n<Comp cls=\"flex\" /><p class=\"grid\"/>\n<script>a</script>",
+    ] {
+        let candidates = component("a.astro", content);
+        assert!(
+            has(&candidates, "flex") && has(&candidates, "grid"),
+            "{content}: {candidates:?}"
+        );
+    }
+    let hidden = component(
+        "a.astro",
+        "<style define:vars={{ a: b > c }}>.x{color:red}</style><script>const x = y.z</script><p class=\"flex\"/>",
+    );
+    assert_eq!(hidden, ["flex"]);
+}

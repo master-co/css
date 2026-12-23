@@ -3,6 +3,7 @@
 import { AT_KEYWORD, collectStatements, DELIM, DIMENSION, FUNCTION, IDENT, NUMBER, PERCENTAGE, STRING, tokenize } from './css-syntax'
 import type { Program } from './program-model'
 import { asciiLowercase, isAsciiCase } from './text'
+import { MATH_FUNCTION } from './value'
 
 export interface AnimationReferences {
   names: string[]
@@ -112,7 +113,6 @@ const KEYWORD_CATEGORIES: Record<string, string> = {
   running: 'play', paused: 'play',
   auto: 'duration'
 }
-const MATH = new Set(['calc', 'min', 'max', 'clamp', 'round', 'mod', 'rem', 'abs', 'sign'])
 
 function parseNames(value: string, namesOnly: boolean, result: AnimationReferences) {
   const tokens = tokenize(value)
@@ -142,7 +142,7 @@ function parseNames(value: string, namesOnly: boolean, result: AnimationReferenc
     } else if (token.kind === FUNCTION) {
       const fn = asciiLowercase(token.value)
       if (fn === 'steps' || fn === 'cubic-bezier' || fn === 'linear') used.add('timing')
-      else if (!MATH.has(fn)) result.retainAll = true
+      else if (!MATH_FUNCTION.test(fn)) result.retainAll = true
       if (token.close >= 0) cursor = token.close
       else result.retainAll = true
     } else if (token.kind === NUMBER) {

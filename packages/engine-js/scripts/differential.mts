@@ -262,8 +262,12 @@ const EXPECTED: [classes: string[], texts: string[]][] = [
   [['(color:red)#target'], ['.\\(color\\:red\\)\\#target#target{color:red}']],
   [['block#target'], ['.block\\#target#target{display:block}']],
   [['(font-family:foo\\|!important)'], ['.\\(font-family\\:foo\\\\\\|\\!important\\){font-family:foo\\|!important}']],
-  [['(--x:a!important{})'], ['.\\(--x\\:a\\!important\\{\\}\\){--x:a!important{}}']],
-  [['(--x:a!important[b])'], ['.\\(--x\\:a\\!important\\[b\\]\\){--x:a!important[b]}']],
+  // CSS drops a value with any other top-level `!`.
+  [['(--x:a!important{})', '(--x:a!important[b])', '(color:red!foo)', '(color:red!)!'], []],
+  [['(--x:{a!b})'], ['.\\(--x\\:\\{a\\!b\\}\\){--x:{a!b}}']],
+  // Suffixes that join the class name, are no selector or miss their condition.
+  [['block!important', 'block:hover,a', 'block:hover%', 'block@', '(color:red)!foo'], []],
+  [['block!:hover,>a'], ['.block\\!\\:hover\\,\\>a:hover,.block\\!\\:hover\\,\\>a>a{display:block!important}']],
   [['(\\2d\\2dx:)'], ['.\\(\\\\2d\\\\2dx\\:\\){\\2d\\2dx:}']],
   [['(background:url(/a\u00a0b.png))'], ['.\\(background\\:url\\(\\/a\u00a0b\\.png\\)\\){background:url(/a\u00a0b.png)}']],
   [['select-none', '(user-select:none)'], ['.select-none{-webkit-user-select:none;user-select:none}', '.\\(user-select\\:none\\){-webkit-user-select:none;user-select:none}']],
@@ -277,6 +281,22 @@ const EXPECTED: [classes: string[], texts: string[]][] = [
   [['w-full', 'order-first'], ['.order-first{order:-999999}', '.w-full{width:100%}']],
   [['row-gap(4)', 'col-gap-md', 'gap(8)'], ['.gap\\(8\\){gap:calc(8 * 1px)}', '.col-gap-md{column-gap:var(--spacing-md)}', '.row-gap\\(4\\){row-gap:calc(4 * 1px)}']],
   [['row-gap-md', 'gap-sm', 'col-gap(2)'], ['.gap-sm{gap:var(--spacing-sm)}', '.row-gap-md{row-gap:var(--spacing-md)}', '.col-gap\\(2\\){column-gap:calc(2 * 1px)}']],
+  // Compact subtraction before a function, a group and a negative number.
+  [['(width:calc(100vh-64px-var(--h)))'], ['.\\(width\\:calc\\(100vh-64px-var\\(--h\\)\\)\\){width:calc(100vh - 64px - var(--h))}']],
+  [['(width:calc(9px-(2px--5px)))'], ['.\\(width\\:calc\\(9px-\\(2px--5px\\)\\)\\){width:calc(9px - (2px - -5px))}']],
+  [['(width:hypot(1px+2px,3px))'], ['.\\(width\\:hypot\\(1px\\+2px\\,3px\\)\\){width:hypot(1px + 2px, 3px)}']],
+  // Underscores are spaces after a comma and around a combinator.
+  [['block_a,_b'], ['.block_a\\,_b a,.block_a\\,_b b{display:block}']],
+  [['block:hover_>_img'], ['.block\\:hover_\\>_img:hover > img{display:block}']],
+  [['block:nth-of-type(2n_+_1)'], ['.block\\:nth-of-type\\(2n_\\+_1\\):nth-of-type(2n + 1){display:block}']],
+  // A type selector after `&` would name another class.
+  [['block_&a', 'block_&*', 'block:is(&a)', 'block_&svg|a'], []],
+  [['block_&:hover'], ['.block_\\&\\:hover .block_\\&\\:hover:hover{display:block}']],
+  // A class that adds a condition follows the class it adds it to.
+  [['hidden@sm@dark', 'flex@sm'], [
+    '@media (width >= 52.125rem){.flex\\@sm{display:flex}}',
+    '@media (width >= 52.125rem){@media (prefers-color-scheme: dark){.hidden\\@sm\\@dark{display:none}}}'
+  ]],
   [['pill', 'r-md', 'rtl(4)'], ['.r-md{border-radius:var(--radius-md)}', '.pill{border-radius:calc(infinity * 1px)}', '.rtl\\(4\\){border-top-left-radius:calc(4 * 1px)}']]
 ]
 

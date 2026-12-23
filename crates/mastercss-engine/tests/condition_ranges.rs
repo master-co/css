@@ -154,6 +154,62 @@ fn below_breakpoint_rules_follow_wider_ones() {
 }
 
 #[test]
+fn a_class_with_an_added_condition_follows_the_class_without_it() {
+    let manifest = include_str!("../../../packages/preset/src/default-manifest.json");
+    // Each class adds a condition to the one before it, so it is the more specific choice
+    // wherever both apply, wherever the condition is written and however it is spelled.
+    for classes in [
+        ["bg-white@sm", "bg-black@sm@dark"],
+        ["bg-white@sm", "bg-black@dark@sm"],
+        ["bg-white@max-sm", "bg-black@max-sm@dark"],
+        ["bg-white@dark", "bg-black@sm@dark"],
+        ["flex@sm", "hidden@sm@media(print)"],
+        ["grid@sm", "flex@sm@supports(display:grid)"],
+        ["(opacity:1)@sm", "(opacity:0)@sm@starting-style"],
+        ["flex@sm", "hidden@sm@media(height>=500px)"],
+        [
+            "flex@media(height>=500px)",
+            "hidden@sm@media(height>=500px)",
+        ],
+        ["flex@sm", "hidden@sm@media(resolution>=2x)"],
+        ["flex@sm", "hidden@sm@container(--sm)"],
+        ["flex@container(--sm)", "hidden@container(--sm)@sm"],
+        ["flex@container(--sm)", "hidden@container(--sm)@dark"],
+        ["flex@media(print)", "hidden@dark@media(print)"],
+        [
+            "flex@supports(display:grid)",
+            "hidden@dark@supports(display:grid)",
+        ],
+    ] {
+        for order in [classes, [classes[1], classes[0]]] {
+            let mut engine = mastercss_engine::EngineSession::create(manifest).unwrap();
+            engine.ensure_class_rules(order).unwrap();
+            let rules = engine.snapshot().unwrap().rules;
+            assert_eq!(
+                rules
+                    .iter()
+                    .map(|rule| &rule.class_name)
+                    .collect::<Vec<_>>(),
+                classes
+            );
+        }
+    }
+    // The added condition does not lift a class over a wider range.
+    let mut engine = mastercss_engine::EngineSession::create(manifest).unwrap();
+    engine
+        .ensure_class_rules(["p(3)@md", "p(2)@sm@dark", "p(1)@sm"])
+        .unwrap();
+    let rules = engine.snapshot().unwrap().rules;
+    assert_eq!(
+        rules
+            .iter()
+            .map(|rule| rule.class_name.as_str())
+            .collect::<Vec<_>>(),
+        ["p(1)@sm", "p(2)@sm@dark", "p(3)@md"]
+    );
+}
+
+#[test]
 fn expressions_and_non_ranges_keep_syntax_sorting() {
     for query in [
         "@media (width>=40rem) or (width>=64rem)",

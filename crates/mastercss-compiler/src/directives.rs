@@ -2,9 +2,9 @@ use super::{
     CompileCssDirectivesResult, CompileNativeCssOptions, CompilerError, CssDirectiveManifestInput,
     CssDirectiveReferenceStatement, CssDirectiveStyleDefinition, CssRule, DirectiveName, HashSet,
     NativeClassNameCollector, ParserOptions, PrinterOptions, StyleSheet, ThemeAtRule,
-    ThemeAtRuleParser, Visit, decode_css_quoted_string, directive_error,
-    extraction_policy_from_statements, filter_native_css_rules, lower_theme_rule,
-    remove_empty_native_rules, validate_contents_placement,
+    ThemeAtRuleParser, Visit, directive_error, extraction_policy_from_statements,
+    filter_native_css_rules, lower_theme_rule, remove_empty_native_rules,
+    validate_contents_placement,
 };
 use mastercss_lexer::{
     find_css_reference_statements, find_standalone_css_directive_statements, utf16_to_byte_offset,
@@ -38,6 +38,7 @@ fn compile_css_directives_impl(
     options: &CompileNativeCssOptions,
     slots: Option<&mut Vec<NativeStyleSlot>>,
 ) -> Result<CompileCssDirectivesResult, CompilerError> {
+    let source = &*crate::syntax::blank_byte_order_mark(source);
     let policy = crate::analyze_standalone_directives(source).extraction_policy;
     if options.preserve_native_source
         && !policy.preserve_native
@@ -102,7 +103,7 @@ fn compile_css_directives_impl(
             start: reference.start,
             end: reference.end,
             statement: reference.statement,
-            source: decode_css_quoted_string(&reference.source),
+            source: reference.source,
             file: Some(options.from.clone()),
         })
         .collect::<Vec<_>>();
@@ -129,6 +130,12 @@ fn compile_css_directives_impl(
             format!("@{} must be top-level", name.as_str()),
         ));
     }
+    let rewritten_index = crate::source_index::SourceIndex::new(rewritten_source);
+    crate::native_selectors::unnest_scope_selectors(
+        &mut stylesheet.rules.0,
+        &rewritten_index,
+        false,
+    );
     // Lightning CSS only reports `is_nested` for style-rule nesting, so a
     // directive inside a container at-rule parses as a custom rule the printer
     // cannot emit. Import flattening produces that shape when it wraps a child
@@ -180,7 +187,6 @@ fn compile_css_directives_impl(
     let mut consumed = Vec::new();
     let mut occupied_names = HashSet::new();
     let source_index = crate::source_index::SourceIndex::new(source);
-    let rewritten_index = crate::source_index::SourceIndex::new(rewritten_source);
     if super::native_rule_list_has_directives(&stylesheet.rules.0) {
         for token in mastercss_lexer::tokenize_css_syntax(source) {
             if let mastercss_lexer::CssSyntaxKind::AtKeyword(name) = token.kind {
@@ -226,8 +232,13 @@ fn compile_css_directives_impl(
                             .unwrap_or_default(),
                         body,
                     )
-                    .map_err(|message| {
-                        directive_error(source, &options.from, directive.start_byte, message)
+                    .map_err(|error| {
+                        error.into_diagnostic(
+                            source,
+                            &options.from,
+                            directive.start_byte,
+                            directive.body_start_byte,
+                        )
                     })?;
                     if let Some(body_start) = directive.body_start_byte {
                         crate::mixins::attach_sources(
@@ -266,8 +277,13 @@ fn compile_css_directives_impl(
                             .unwrap_or_default(),
                         body,
                     )
-                    .map_err(|message| {
-                        directive_error(source, &options.from, directive.start_byte, message)
+                    .map_err(|error| {
+                        error.into_diagnostic(
+                            source,
+                            &options.from,
+                            directive.start_byte,
+                            directive.body_start_byte,
+                        )
                     })?;
                     if let Some(body_start) = directive.body_start_byte {
                         crate::mixins::attach_sources(
@@ -407,7 +423,7 @@ fn compile_css_directives_impl(
         manifest_input.animation_variables = Some(variables);
     }
     Ok(CompileCssDirectivesResult {
-        notices: Vec::new(),
+        notices: crate::statement_directives::ignored_notices(source, &options.from),
         definition_sources: crate::definition_sources::collect(source, &options.from),
         native_output,
         native_mappings,

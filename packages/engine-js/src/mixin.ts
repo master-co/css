@@ -5,7 +5,7 @@ import { splitTopLevel } from './class-syntax'
 import { DELIM, FUNCTION, IDENT, NUMBER, STRING, tokenize } from './css-syntax'
 import type { MixinDefinition, MixinNode, MixinValuePart, Program, RecipeDefinition } from './program-model'
 import { cssEscape } from './program'
-import { nestSelector } from './selector'
+import { isDelimiter, LEGACY_PSEUDO_ELEMENTS, nestSelector } from './selector'
 import { asciiLowercase, isWhitespace, trim } from './text'
 import { NATIVE_CSS_PROPERTY_SET } from './native-properties'
 import { decimalIsFinite, parseDecimal } from './value'
@@ -127,8 +127,6 @@ const restricted = (environment: Environment, names: ReadonlySet<string>) => {
   return result
 }
 
-const PSEUDO_ELEMENTS = new Set(['before', 'after', 'first-letter', 'first-line'])
-
 /**
  * A nested selector stays on the invoking element only when it is one compound rooted
  * at `&`, without a pseudo-element. Functional pseudo-classes may hold selector
@@ -149,18 +147,16 @@ function sameSubject(selector: string) {
           break
         }
       }
-      if (token.kind === DELIM) {
-        if (token.value === '&') {
-          ampersands++
-          subject = true
-        } else if ('>+~|'.includes(token.value)) {
-          subject = false
-        } else if (token.value === ':') {
-          const next = tokens[index + 1]
-          if (next && ((next.kind === DELIM && next.value === ':') || (next.kind === IDENT && PSEUDO_ELEMENTS.has(next.value)))) return false
-        }
+      const next = tokens[index + 1]
+      if (isDelimiter(token, '&')) {
+        ampersands++
+        subject = true
+      } else if (isDelimiter(token, '>+~|')) {
+        subject = false
+      } else if (isDelimiter(token, ':') && (isDelimiter(next, ':') || (next?.kind === IDENT && LEGACY_PSEUDO_ELEMENTS.includes(next.value)))) {
+        return false
       }
-      if (token.kind === FUNCTION || (token.kind === DELIM && token.value === '[')) {
+      if (token.kind === FUNCTION || isDelimiter(token, '[')) {
         if (token.close < 0) return false
         index = token.close
       }

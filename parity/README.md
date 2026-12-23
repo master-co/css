@@ -8,6 +8,12 @@ the current language produces. Run it with:
 cargo xtask parity
 ```
 
+The `lexer` entries of `parserCases` are not executed: `cargo xtask parity` checks
+only their shape and the engine's parser test skips them. The Rust tests that
+asserted them were removed with the retired syntax some of them use, and most
+expected values are descriptions. `crates/mastercss-lexer/src/tests.rs` covers the
+lexer.
+
 Native and Wasm tests execute the same corpus. Do not regenerate expected output
 simply to silence a failure; first identify which language contract changed.
 

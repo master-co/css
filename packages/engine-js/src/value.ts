@@ -4,13 +4,17 @@
 import { decodeNativeContent } from './class-syntax'
 import { DELIM, DIMENSION, FUNCTION, IDENT, NUMBER, PERCENTAGE, tokenize, type Token } from './css-syntax'
 import type { Program, Variable } from './program-model'
-import { isAsciiCase, isAsciiDigit, isAsciiWhitespace, trimEnd } from './text'
+import { isAsciiCase, isAsciiWhitespace, trimEnd } from './text'
 
 // ASCII case-insensitive, as `eq_ignore_ascii_case`: non-Unicode `i` never folds other letters to ASCII.
+/** The math functions of CSS Values 4; every argument of one is a calculation. */
+const MATH = 'calc|min|max|clamp|round|mod|rem|abs|sign|a?(?:sin|cos|tan)|atan2|pow|sqrt|hypot|log|exp'
 /** A math payload, also vendor-prefixed (`-webkit-calc`) and with a compact subtraction's minus glued on. */
-const MATH_FUNCTION = /^(?:-webkit-|-moz-|-)?(?:calc|min|max|clamp)$/i
+export const MATH_FUNCTION = new RegExp(`^(?:-webkit-|-moz-|-)?(?:${MATH})$`, 'i')
 /** Functions that stand for a value in math, so a minus glued to their name after an operand subtracts. */
-const OPERAND_FUNCTION = /^(?:var|env|attr|calc|min|max|clamp|round|mod|rem|abs|sign)$/i
+const OPERAND_FUNCTION = new RegExp(`^(?:var|env|attr|anchor(?:-size)?|sibling-(?:index|count)|${MATH})$`, 'i')
+/** A number, whose minus may be its own. */
+const STARTS_NUMBER = /^-?\.?\d/
 /** `MAX_CLASS_NESTING` in crates/mastercss-lexer, which bounds math recursion in Rust. */
 const MAX_MATH_DEPTH = 64
 const isNumeric = (token: Token | undefined) => token !== undefined && (token.kind === NUMBER || token.kind === DIMENSION || token.kind === PERCENTAGE)
@@ -47,8 +51,9 @@ export function normalizeCssMathFunctions(source: string): string {
  * inside compact dimensions are Master's two extensions to CSS tokenization.
  * Each nested parenthesis and compact subtraction recurses once; deeper expressions
  * stay as written, as `MAX_CLASS_NESTING` bounds `normalize_math_expression` in Rust.
+ * `beforeParenthesis` tells whether a `(` follows `source`, then the text of a dimension.
  */
-function normalizeMathExpression(source: string, depth: number): string {
+function normalizeMathExpression(source: string, depth: number, beforeParenthesis?: boolean): string {
   if (depth > MAX_MATH_DEPTH) return source
   const tokens = tokenize(source)
   const edits: [start: number, end: number, replacement: string][] = []
@@ -72,26 +77,27 @@ function normalizeMathExpression(source: string, depth: number): string {
     }
     if (isNumeric(token)) {
       if (operand && (raw[0] === '+' || raw[0] === '-')) edits.push([token.start, token.start + 1, ` ${raw[0]} `])
-      const next = tokens[index + 1]
-      const minus = raw.indexOf('-', token.value.length)
-      if (token.kind === DIMENSION && next?.start === token.end && next.value === '(' && next.kind === DELIM
-        && !raw.includes('\\') && minus >= 0 && OPERAND_FUNCTION.test(raw.slice(minus + 1))) {
+      operand = true
+      // `1px-2px` is one native dimension; only a minus before an operand subtracts.
+      if (token.kind === DIMENSION && !raw.includes('\\')) {
+        const next = tokens[index + 1]
+        const adjacent = next?.start === token.end
         // `1px-var(` lexes as the dimension `1px-var` before a parenthesis.
-        edits.push([token.start + minus, token.end, ` - ${raw.slice(minus + 1)}`])
-      } else if (token.kind === DIMENSION && !raw.includes('\\')) {
-        // `1px-2px` is one native dimension; only a minus before a numeric operand subtracts.
+        const parenthesis = adjacent ? next.kind === DELIM && next.value === '(' : !next && beforeParenthesis
         for (let minus = raw.indexOf('-', token.value.length); minus >= 0; minus = raw.indexOf('-', minus + 1)) {
-          const next = raw.charCodeAt(minus + 1)
-          if ((minus + 1 === raw.length && tokens[index + 1]?.start === token.end && isNumeric(tokens[index + 1]))
-            || isAsciiDigit(next)
-            || (next === 0x2e && isAsciiDigit(raw.charCodeAt(minus + 2)))) {
+          const rest = raw.slice(minus + 1)
+          if (rest && rest !== '-' ? STARTS_NUMBER.test(rest) || (parenthesis && OPERAND_FUNCTION.test(rest)) : parenthesis || (adjacent && isNumeric(next))) {
             // Re-tokenized, so a later exponent sign never becomes another operator.
-            edits.push([token.start + minus, token.end, ` - ${normalizeMathExpression(raw.slice(minus + 1), depth + 1)}`])
+            edits.push([token.start + minus, token.end, ` - ${normalizeMathExpression(rest, depth + 1, parenthesis)}`])
+            // The subtrahend may be the next token, whose sign is its own.
+            operand = !!rest
             break
           }
         }
       }
-      operand = true
+    } else if (operand && token.kind === IDENT && /^--(?:$|\.?\d)/.test(raw)) {
+      // `var(--a)--5px` and `10%--5%` lex the negative operand as an identifier.
+      edits.push([token.start, token.end, ` - ${normalizeMathExpression(raw.slice(1), depth + 1)}`])
     } else if (token.kind === DELIM && operand && '+-*/'.includes(token.value)) {
       edits.push([token.start, token.end, ` ${token.value} `])
       operand = false
@@ -99,20 +105,17 @@ function normalizeMathExpression(source: string, depth: number): string {
       edits.push([token.start, token.end, ', '])
       operand = false
     } else {
-      operand = token.kind === IDENT
+      // Such an identifier leaves the `%` of its percentage behind.
+      operand = token.kind === IDENT || (operand && raw === '%')
     }
     index++
   }
-  // Operator edits absorb adjacent whitespace, never comments.
-  for (const edit of edits) {
-    const replacement = edit[2]
-    if (replacement[0] !== ' ' && replacement[0] !== ',') continue
-    if (replacement[0] === ' ') while (edit[0] > 0 && isAsciiWhitespace(source.charCodeAt(edit[0] - 1))) edit[0]--
-    while (edit[1] < source.length && isAsciiWhitespace(source.charCodeAt(edit[1]))) edit[1]++
-  }
   let output = ''
   let copied = 0
-  for (const [start, end, replacement] of edits) {
+  for (let [start, end, replacement] of edits) {
+    // Operator edits absorb adjacent whitespace, never comments.
+    if (replacement[0] === ' ') while (isAsciiWhitespace(source.charCodeAt(start - 1))) start--
+    if (replacement[0] === ' ' || replacement[0] === ',') while (isAsciiWhitespace(source.charCodeAt(end))) end++
     if (start < copied) continue
     output += source.slice(copied, start) + replacement
     copied = end
@@ -162,10 +165,8 @@ export function substituteInlineTokens(source: string, program: Program) {
         index = close + 1
         continue
       }
-      const name = tokens[index + 1]
-      const value = isAsciiCase(token.value, 'var') && name?.kind === IDENT && name.value.startsWith('--')
-        && (index + 2 === close || (tokens[index + 2].kind === DELIM && tokens[index + 2].value === ','))
-        ? program.variables.get(name.value.slice(2))?.inlineValue
+      const value = isAsciiCase(token.value, 'var') && isVarReference(tokens, index, close)
+        ? program.variables.get(tokens[index + 1].value.slice(2))?.inlineValue
         : undefined
       if (value !== undefined) {
         result += source.slice(copied, token.start) + value

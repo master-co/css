@@ -193,6 +193,22 @@ impl Stream {
         None
     }
 
+    /// Whether a `{` comes after the token `index` before the `;` or `}` that would end a
+    /// declaration, outside functions and brackets.
+    pub fn reaches_block(&self, index: usize) -> bool {
+        let mut index = index;
+        while index < self.count {
+            match self.types[index] {
+                TokenType::LeftCurlyBracket => return true,
+                TokenType::Semicolon | TokenType::RightCurlyBracket => return false,
+                ty if is_block_opener(ty) => index = self.balance[index],
+                _ => {}
+            }
+            index += 1;
+        }
+        false
+    }
+
     pub fn lookup_value(&self, offset: isize, reference: &str) -> bool {
         let index = self.index.wrapping_add_signed(offset);
         if index < self.count {

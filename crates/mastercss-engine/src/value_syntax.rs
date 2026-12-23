@@ -70,9 +70,15 @@ pub(crate) fn normalize_unmanaged_value(value: &str) -> String {
     output
 }
 
+/// The math functions of CSS Values 4; every argument of one is a calculation.
+const MATH_FUNCTIONS: &[&str] = &[
+    "calc", "min", "max", "clamp", "round", "mod", "rem", "abs", "sign", "sin", "cos", "tan",
+    "asin", "acos", "atan", "atan2", "pow", "sqrt", "hypot", "log", "exp",
+];
+
 /// Functions whose payload is a math expression, also vendor-prefixed (`-webkit-calc`)
 /// and with a compact subtraction's minus glued to the name (`100%-calc(`).
-fn is_math_function(name: &str) -> bool {
+pub(crate) fn is_math_function(name: &str) -> bool {
     let name = ["-webkit-", "-moz-", "-"]
         .iter()
         .find_map(|prefix| {
@@ -81,7 +87,7 @@ fn is_math_function(name: &str) -> bool {
                 .map(|_| &name[prefix.len()..])
         })
         .unwrap_or(name);
-    ["calc", "min", "max", "clamp"]
+    MATH_FUNCTIONS
         .iter()
         .any(|math| name.eq_ignore_ascii_case(math))
 }
@@ -90,9 +96,16 @@ fn is_math_function(name: &str) -> bool {
 /// name after an operand (`100%-var(--x)`, `1px-calc(…)`) is a compact subtraction.
 fn is_operand_function(name: &str) -> bool {
     [
-        "var", "env", "attr", "calc", "min", "max", "clamp", "round", "mod", "rem", "abs", "sign",
+        "var",
+        "env",
+        "attr",
+        "anchor",
+        "anchor-size",
+        "sibling-index",
+        "sibling-count",
     ]
     .iter()
+    .chain(MATH_FUNCTIONS)
     .any(|function| name.eq_ignore_ascii_case(function))
 }
 
@@ -114,7 +127,7 @@ pub(crate) fn normalize_css_math_functions(source: &str) -> String {
             let end = tokens[close].bytes.start;
             let inner = normalize_css_math_functions(&source[start..end]);
             let inner = if is_math_function(name) {
-                normalize_math_expression(&inner, 0)
+                normalize_math_expression(&inner, 0, false)
             } else {
                 inner
             };
@@ -137,7 +150,10 @@ pub(crate) fn normalize_css_math_functions(source: &str) -> String {
 /// Each nested parenthesis and each compact subtraction such as `1px-1px-…`
 /// recurses once, so deeper expressions are left as written instead of
 /// exhausting the stack.
-fn normalize_math_expression(source: &str, depth: usize) -> String {
+///
+/// `before_parenthesis` tells whether a `(` follows `source`, which is then the text of
+/// a dimension such as `2px-var` in `1px-2px-var(--x)`.
+fn normalize_math_expression(source: &str, depth: usize, before_parenthesis: bool) -> String {
     if depth > mastercss_lexer::MAX_CLASS_NESTING {
         return source.to_owned();
     }
@@ -154,7 +170,7 @@ fn normalize_math_expression(source: &str, depth: usize) -> String {
                 let range = token.bytes.end..tokens[close].bytes.start;
                 edits.push((
                     range.clone(),
-                    normalize_math_expression(&source[range], depth + 1),
+                    normalize_math_expression(&source[range], depth + 1, false),
                 ));
             } else if let Kind::Function(name) = &token.kind
                 && operand
@@ -176,61 +192,71 @@ fn normalize_math_expression(source: &str, depth: usize) -> String {
                         concat_text!(" ", &raw[..1], " "),
                     ));
                 }
-                let before_parenthesis = tokens.get(index + 1).is_some_and(|next| {
-                    next.bytes.start == token.bytes.end && next.kind == Kind::Delim('(')
-                });
-                if let Kind::Dimension(number, _) = &token.kind
-                    && before_parenthesis
-                    && !raw.contains('\\')
-                    && let Some(at) = raw[number.len()..].find('-').map(|at| number.len() + at)
-                    && is_operand_function(&raw[at + 1..])
-                {
+                operand = true;
+                // `1px-2px` lexes as one dimension in native CSS. Only a minus
+                // followed by an operand is Master subtraction.
+                if matches!(token.kind, Kind::Dimension(_, _)) && !raw.contains('\\') {
+                    let next = tokens
+                        .get(index + 1)
+                        .filter(|next| next.bytes.start == token.bytes.end)
+                        .map(|next| &next.kind);
                     // `1px-var(` lexes as the dimension `1px-var` before a parenthesis.
-                    edits.push((
-                        token.bytes.start + at..token.bytes.end,
-                        concat_text!(" - ", &raw[at + 1..]),
-                    ));
-                } else if matches!(token.kind, Kind::Dimension(_, _)) && !raw.contains('\\') {
-                    // `1px-2px` lexes as one dimension in native CSS. Only a
-                    // minus followed by a numeric operand is Master subtraction.
-                    if let Some(at) =
-                        raw[number.len()..]
-                            .match_indices('-')
-                            .find_map(|(offset, _)| {
-                                let at = number.len() + offset;
-                                let next = raw.as_bytes().get(at + 1);
-                                (next.is_none()
-                                    && tokens.get(index + 1).is_some_and(|next| {
-                                        next.bytes.start == token.bytes.end
-                                            && matches!(
-                                                next.kind,
-                                                Kind::Number(_)
-                                                    | Kind::Dimension(_, _)
-                                                    | Kind::Percentage(_)
-                                            )
-                                    })
-                                    || next.is_some_and(u8::is_ascii_digit)
-                                    || next == Some(&b'.')
-                                        && raw
-                                            .as_bytes()
-                                            .get(at + 2)
-                                            .is_some_and(u8::is_ascii_digit))
-                                .then_some(at)
-                            })
-                    {
-                        // Re-tokenize the remaining numeric expression so a later
-                        // exponent sign never becomes another subtraction operator.
+                    let before_parenthesis = next == Some(&Kind::Delim('('))
+                        || before_parenthesis && token.bytes.end == source.len();
+                    let split = raw[number.len()..]
+                        .match_indices('-')
+                        .map(|(offset, _)| number.len() + offset + 1)
+                        .find(|&start| match &raw[start..] {
+                            "" | "-" => {
+                                before_parenthesis
+                                    || matches!(
+                                        next,
+                                        Some(
+                                            Kind::Number(_)
+                                                | Kind::Dimension(_, _)
+                                                | Kind::Percentage(_)
+                                        )
+                                    )
+                            }
+                            rest => {
+                                starts_number(rest)
+                                    || before_parenthesis && is_operand_function(rest)
+                            }
+                        });
+                    if let Some(start) = split {
+                        // Re-tokenize the remaining expression so a later exponent
+                        // sign never becomes another subtraction operator.
                         edits.push((
-                            token.bytes.start + at..token.bytes.end,
+                            token.bytes.start + start - 1..token.bytes.end,
                             concat_text!(
                                 " - ",
-                                normalize_math_expression(&raw[at + 1..], depth + 1)
+                                normalize_math_expression(
+                                    &raw[start..],
+                                    depth + 1,
+                                    before_parenthesis
+                                )
                             ),
                         ));
+                        // The subtrahend may be the next token, whose sign is its own.
+                        operand = start < raw.len();
                     }
                 }
-                operand = true;
             }
+            // `var(--a)--5px` and `10%--5%` lex the negative operand as an identifier.
+            Kind::Ident(_)
+                if operand
+                    && (raw == "--" || raw.starts_with("--") && starts_number(&raw[1..])) =>
+            {
+                edits.push((
+                    token.bytes.clone(),
+                    concat_text!(
+                        " - ",
+                        normalize_math_expression(&raw[1..], depth + 1, false)
+                    ),
+                ));
+            }
+            // The unit that such an identifier leaves behind.
+            Kind::Delim('%') => {}
             Kind::Delim(op @ ('+' | '-' | '*' | '/')) if operand => {
                 edits.push((token.bytes.clone(), concat_text!(" ", op.to_string(), " ")));
                 operand = false;
@@ -270,6 +296,15 @@ fn normalize_math_expression(source: &str, depth: usize) -> String {
     }
     output.push_str(&source[copied..]);
     output
+}
+
+/// Whether `source` starts with a number, whose minus may be its own: `2px`, `.5`, `-2px`.
+fn starts_number(source: &str) -> bool {
+    let source = source.strip_prefix('-').unwrap_or(source);
+    source
+        .strip_prefix('.')
+        .unwrap_or(source)
+        .starts_with(|character: char| character.is_ascii_digit())
 }
 
 pub(crate) fn find_matching_parenthesis(source: &str, open: usize) -> Option<usize> {

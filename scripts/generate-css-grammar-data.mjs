@@ -11,6 +11,8 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
+import { resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
 
 const require = createRequire(import.meta.url)
 const root = new URL('../crates/mastercss-css-grammar/data/', import.meta.url)
@@ -88,7 +90,7 @@ export const grammar = {
   properties: patchDictionary(mdnProperties, patch.properties)
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   writeFileSync(new URL('grammar.json', root), JSON.stringify({
     source: `mdn-data ${mdnVersion} with data/patch.json`,
     types: sorted(grammar.types),

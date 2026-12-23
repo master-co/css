@@ -1,7 +1,8 @@
 //! Explicit utility headers share the ordered recipe body grammar with mixins.
+use crate::mixins::DefinitionError;
 use mastercss_schema::{UtilityDefinition, UtilityKind};
 
-pub(crate) fn definition(prelude: &str, body: &str) -> Result<UtilityDefinition, String> {
+pub(crate) fn definition(prelude: &str, body: &str) -> Result<UtilityDefinition, DefinitionError> {
     if prelude.starts_with("--") {
         return Err("Utility names are class names, without a -- prefix".into());
     }
@@ -14,8 +15,12 @@ pub(crate) fn definition(prelude: &str, body: &str) -> Result<UtilityDefinition,
         Some(mastercss_lexer::CssSyntaxKind::Function(_)) => UtilityKind::Function,
         _ => return Err("Expected a utility name, token pattern or function header".into()),
     };
-    let mut recipe = crate::mixins::definition(&format!("--{prelude}"), body)
-        .map_err(|message| format!("Invalid utility header or body: {message}"))?;
+    let mut recipe = crate::mixins::definition(&format!("--{prelude}"), body).map_err(|error| {
+        DefinitionError {
+            message: format!("Invalid utility header or body: {}", error.message),
+            ..error
+        }
+    })?;
     recipe.name = recipe.name[2..].to_owned();
     if kind == UtilityKind::Token {
         recipe.name.pop();
@@ -25,7 +30,8 @@ pub(crate) fn definition(prelude: &str, body: &str) -> Result<UtilityDefinition,
         return Err(format!(
             "Utility names cannot contain _, which begins a descendant selector in classes: {}",
             recipe.name
-        ));
+        )
+        .into());
     }
     Ok(UtilityDefinition { kind, recipe })
 }

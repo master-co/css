@@ -266,6 +266,9 @@ pub struct EngineColorToken {
     pub end: u32,
     pub value: String,
     pub alpha: Option<f64>,
+    /// Whether the token is an identifier that is not an argument of a function.
+    /// Only the property decides whether such an identifier is a color.
+    pub bare_identifier: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]

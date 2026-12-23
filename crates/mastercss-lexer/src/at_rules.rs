@@ -1,3 +1,4 @@
+use super::css_syntax::skip_name_or_url;
 use super::{CssAtRuleBlock, CssStatementEnd, CssStatementEndReason, utf16_len};
 
 /// Extracts matching top-level at-rule blocks and replaces them with whitespace.
@@ -111,6 +112,10 @@ pub(crate) fn find_css_statement_end(source: &str, start: usize) -> CssStatement
             index = next_index + 1;
             continue;
         }
+        if let Some(end) = skip_name_or_url(source, index) {
+            index = end;
+            continue;
+        }
         if matches!(character, '\'' | '"') {
             quote = Some(character);
         } else if matches!(character, '(' | '[') {
@@ -168,6 +173,10 @@ pub(crate) fn find_css_block_end(source: &str, block_start: usize) -> Option<usi
         if character == '/' && next == Some('*') {
             comment = true;
             index = next_index + 1;
+            continue;
+        }
+        if let Some(end) = skip_name_or_url(source, index) {
+            index = end;
             continue;
         }
         if matches!(character, '\'' | '"') {

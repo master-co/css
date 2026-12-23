@@ -296,3 +296,37 @@ fn rediscovers_entries_whose_files_changed() {
 
     fs::remove_dir_all(project).unwrap();
 }
+
+/// An entry is found by the import CSS reads, whatever its file's encoding mark,
+/// last semicolon or escapes.
+#[test]
+fn entries_are_found_and_loaded_as_css_reads_them() {
+    for (entry, child) in [
+        (
+            "\u{feff}@import \"@master/css\";@import './a.css';",
+            "\u{feff}@utility a { display: block }",
+        ),
+        (
+            "@import './a.css';@import \"@master/css\"",
+            "@utility a { display: block",
+        ),
+        (
+            "@import \"@master\\/css\";@import './\\61.css'",
+            "@utility a { display: block }",
+        ),
+    ] {
+        let project = temp_project();
+        fs::write(project.join("entry.css"), entry).unwrap();
+        fs::write(project.join("a.css"), child).unwrap();
+        let entries = find_css_manifest_entries(&project);
+        assert_eq!(entries.len(), 1, "{entry}");
+        let result = load_project_manifest_entries(
+            &entries,
+            serde_json::json!({"version":6,"languageVersion":18}),
+        )
+        .unwrap();
+        assert_eq!(result.dependencies.len(), 2, "{entry}");
+        assert_eq!(result.manifest["utilities"][0]["name"], "a", "{entry}");
+        fs::remove_dir_all(project).unwrap();
+    }
+}

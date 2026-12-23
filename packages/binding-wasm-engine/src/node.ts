@@ -20,17 +20,25 @@ function resolveFileURL(input: MasterCSSWasmEngineLoadOptions['input']) {
   return new URL(input)
 }
 
+async function readInput(url: URL) {
+  return new Uint8Array(await readFile(url))
+}
+
+/** The packaged module, read once so its later uses are the same input. */
+let defaultInput: Promise<Uint8Array<ArrayBuffer>> | undefined
+
 export async function withNodeWasmInput(
   options: MasterCSSWasmEngineLoadOptions
 ): Promise<MasterCSSWasmEngineLoadOptions> {
-  const fileURL = options.input === undefined
-    ? wasmEngine.url
-    : resolveFileURL(options.input)
-  if (!fileURL) return options
-  return {
-    ...options,
-    input: new Uint8Array(await readFile(fileURL))
+  if (options.input === undefined) {
+    defaultInput ??= readInput(wasmEngine.url).catch((cause) => {
+      defaultInput = undefined
+      throw cause
+    })
+    return { ...options, input: await defaultInput }
   }
+  const fileURL = resolveFileURL(options.input)
+  return fileURL ? { ...options, input: await readInput(fileURL) } : options
 }
 
 export async function loadWasmEngine(options: MasterCSSWasmEngineLoadOptions = {}) {

@@ -49,13 +49,14 @@ export interface MasterCSSEngineTransition {
 export interface MasterCSSEngineVariableResource {
   readonly name: string
   readonly refCount: number
-  readonly dependencies: readonly string[]
+  /** Absent when the variable refers to no other. */
+  readonly dependencies?: readonly string[]
 }
 
 export interface MasterCSSEngineResources {
   readonly themeText?: string
   readonly variables: readonly MasterCSSEngineVariableResource[]
-  readonly keyframes: readonly (MasterCSSEngineVariableResource & { readonly id: string, readonly text: string, readonly containers?: readonly { readonly id: string, readonly prelude: string }[] })[]
+  readonly keyframes: readonly (MasterCSSEngineVariableResource & { readonly id: string, readonly text: string, readonly dependencies: readonly string[], readonly containers?: readonly { readonly id: string, readonly prelude: string }[] })[]
 }
 
 export interface MasterCSSEngineExecutionState {
@@ -74,6 +75,7 @@ export interface MasterCSSEngineSnapshot {
   readonly rules: readonly MasterCSSHydrationRule[]
   readonly resources: MasterCSSEngineResources
   readonly text: string
+  /** @deprecated Snapshots never include it. */
   readonly stylesheets?: readonly string[]
 }
 

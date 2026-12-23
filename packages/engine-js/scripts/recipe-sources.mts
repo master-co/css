@@ -52,11 +52,16 @@ const RECIPES_CSS = `
 @mixin --spin { animation: spin 1s }
 @mixin --dyn { animation: var(--whatever) }
 @mixin --theme { color: var(--color-ink); background: var(--color-brand) }
+@mixin --lock { user-select: none; @contents; backdrop-filter: blur(1px) }
+@mixin --locked { -webkit-user-select: none; user-select: none; --a\:b: 1; @contents }
+@mixin --typed { &a { color: red } .x &h1, &h2:hover { @contents { color: blue } } :is(&*, .y) { margin: 0 } .z& { padding: 0 } }
 @utility btn { padding: 1px; @apply --hocus { color: red } }
 @utility card { @apply --card; }
 @utility spinner { animation: spin 1s linear infinite }
 @utility glowing { animation: var(--animate-glow) }
+@utility swap { --animate-spin: wiggle 1s; color: red }
 @utility stack { display: flex; & > * + * { margin-top: 4px } @media (width >= 40rem) { flex-direction: row } }
+@utility typed { &div { color: red; &:hover { color: blue } .x& { margin: 0 } &:has(&a) { padding: 0 } } &::before { &h1 { top: 0 } } &-item { left: 0 } @apply --typed { &b { right: 0 } } }
 @utility themed { @apply --theme; text-decoration: underline }
 @utility tint-(--color) { color: var(--color); &:hover { background-color: var(--color) } }
 @utility ink-(--color) { color: var(--color) }
@@ -105,7 +110,7 @@ const CONTAINED_KEYFRAMES = [
 ]
 
 const HEADS = [
-  'btn', 'card', 'spinner', 'glowing', 'stack', 'themed',
+  'btn', 'card', 'spinner', 'glowing', 'stack', 'themed', 'typed',
   'tint-red-60', 'tint-brand', 'tint-ink', 'tint-blue-50', '-tint-red-60', 'tint-red-60/50', 'tint-nope', 'tint-',
   'ink-red-60', 'ink-ink', '-ink-red-60', 'ink-red-60/.5', 'ink-brand/50',
   'animate-spin', 'animate-pulse', 'animate-glow', 'animate-pair', 'animate-nope',
@@ -123,9 +128,11 @@ const HEADS = [
   'spin-for(2s)', 'spin-for(var(--x))',
   'pad()', 'pad(3px)', 'pad(var(--spacing-md))', 'hov(red)', 'hov(var(--color-brand))', 'sized("sm")', 'sized("nope")', 'sized(sm)',
   '(animation:spin|1s)', '(animation-name:wiggle)', '(animation:var(--animate-spin))', '(animation-name:var(--x))', '(animation:glow|1s,pulse|2s)', '(animation-name:hop)', '(-webkit-animation:tile|1s)',
-  '(animation:spin|1s!important)', 'animation:spin|1s'
+  '(animation:spin|1s!important)', 'animation:spin|1s', 'swap',
+  '(--animate-spin:wiggle_1s)', '(--animate-spin:var(--animate-pair))', '(--animate-glow:var(--x))', '(--color-red-60:pulse)', '(--color-red-60:var(--x))', '(--x:pulse)', '(--animate-pulse:nope_1s)',
+  '(animation:spin_hypot(1s,2s)_POW(2,2))', '(animation:spin_-webkit-calc(1s+2s))', '(animation:spin_env(x))'
 ]
-const STATES = ['', ':hover', '!', ':hover!', '@sm', '@dark', ':focus@sm', '@layer(components)', '@media(print)', '@starting-style', '@either', '_span', '::before', '.x', '@sm@dark', '!@md', '@layer(base)@layer(utilities)']
+const STATES = ['', ':hover', '!', ':hover!', '@sm', '@dark', ':focus@sm', '@layer(components)', '@media(print)', '@starting-style', '@either', '_span', '::before', '.x', '@sm@dark', '!@md', '@layer(base)@layer(utilities)', '>b', ':hover,:focus', ':hover,::before', ':not(.a_b)[open]']
 
 function mulberry32(seed: number) {
   return () => {
@@ -139,7 +146,7 @@ function mulberry32(seed: number) {
 
 const APPLY_HEADS = [
   '(color:red)', '(color:red):hover', 'btn', 'card', 'tint-red-60', 'paint(blue)', 'size-sm', '(animation:spin|1s)', '(color:var(--color-ink))', '(p:1px)', '(padding:var(--spacing-md))',
-  'stack', 'fg:red', '(color:red)!', 'nope', '(color:red)_.x', '(color:red)::before', 'paint(attr(x))', 'cols(0)', 'gap-md:focus', 'themed', '(text-decoration:underline)', 'ink-brand',
+  'stack', 'typed', '(color:red):hover,_a', 'fg:red', '(color:red)!', 'nope', '(color:red)_.x', '(color:red)::before', 'paint(attr(x))', 'cols(0)', 'gap-md:focus', 'themed', '(text-decoration:underline)', '(user-select:all)', '(--a\\:b:red)', '(--animate-spin:wiggle_1s)', 'ink-brand',
   '(color:red!important)', '(background-image:url(/a{b.svg))', '(content:\'@apply(--x)\')', 'color:red'
 ]
 const APPLY_CALLS = [
@@ -147,7 +154,7 @@ const APPLY_CALLS = [
   '@apply(--roomy)', '@apply(--gap(3))', '@apply(--gap(x))', '@apply(--gap(0))', '@apply(--size("sm"))', '@apply(--size(sm))', '@apply(--anim(spin))', '@apply(--anim(inherit))',
   '@apply(--fade(.2))', '@apply(--card)', '@apply(--nest)', '@apply(--sandwich)', '@apply(--kids)', '@apply(--before)', '@apply(--spin)', '@apply(--dyn)', '@apply(--theme)',
   '@apply(--nope)', '@apply(hocus)', '@apply()', '@apply(--hocus', '@apply(--pad(2px)more)', '@apply(--hocus|x)', '@apply(--pad(var(--n)))', '@apply(--pad(attr(x)))',
-  '@apply(--pad(;))', '@apply(--anim(wiggle))'
+  '@apply(--pad(;))', '@apply(--anim(wiggle))', '@apply(--lock)', '@apply(--locked)', '@apply(--typed)'
 ]
 const APPLY_EXTRAS = [
   '@sm', '@dark', '@either', '@layer(components)', '@layer(base)', '@media(print)', '@media(--sm)', '@media(--nope)', '@media(screen|and|(min-width:1px))',
@@ -175,7 +182,7 @@ export async function recipeSources(count: number, seed: number) {
 
   const id = (manifest: Manifest, name: string) => manifest.keyframes.find((keyframe) => keyframe.name === name)!.id as string
   const keyframeClasses = ['spinner', 'animate-spin', 'run(spin)', 'run(wiggle)', '(animation-name:hop)', 'animate-pulse', 'glowing', '(animation-name:var(--x))', 'card', '(animation:glow|1s,pulse|2s)',
-    '(color:red)@apply(--spin)', '(color:red)@apply(--dyn)', 'spin-for(1s)@sm', 'animate-pair', '(-webkit-animation:tile|1s)', '(animation:var(--animate-pair))']
+    '(color:red)@apply(--spin)', '(color:red)@apply(--dyn)', 'spin-for(1s)@sm', 'animate-pair', '(-webkit-animation:tile|1s)', '(animation:var(--animate-pair))', 'swap', '(--animate-spin:pulse_1s)', '(--animate-spin:var(--x))']
   const lifecycle: EngineCaseStep[] = [
     { op: 'ensure', classes: keyframeClasses.slice(0, 4) },
     { op: 'ensure', classes: keyframeClasses },

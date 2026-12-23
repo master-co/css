@@ -377,6 +377,10 @@ fn zero(token: &Token) -> usize {
 }
 
 fn number(token: &Token, opts: Option<&TypeRange>) -> usize {
+    // A bare `+` or `-` also reads as a number of its own length. `1\9` is a dimension.
+    if !matches!(token.ty, TokenType::Number | TokenType::Dimension) {
+        return 0;
+    }
     let number_end = consume_number_str(&token.value);
     let is_number = number_end == utf16_len(&token.value);
     if !is_number && !is_postfix_ie_hack(&token.value, number_end) {

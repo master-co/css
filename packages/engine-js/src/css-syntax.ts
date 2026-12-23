@@ -1,7 +1,7 @@
 // CSS component tokens with decoded names, source ranges and matched block ends, as
 // `tokenize_css_syntax` in crates/mastercss-lexer/src/css_syntax.rs produces them.
 // Ranges are UTF-16 offsets where Rust has UTF-8 ones; both fall on the same characters.
-import { isAsciiDigit } from './text'
+import { isAsciiCase, isAsciiDigit } from './text'
 
 export const IDENT = 0
 export const STRING = 1
@@ -149,6 +149,12 @@ function skipComment(source: string, index: number) {
   return end < 0 ? source.length : end + 2
 }
 
+/** The closing parenthesis of the unquoted URL whose text starts at `index`, or the end of the source. */
+function unquotedUrlEnd(source: string, index: number) {
+  while (index < source.length && source.charCodeAt(index) !== 0x29) index += source.charCodeAt(index) === 0x5c ? 2 : 1
+  return Math.min(index, source.length)
+}
+
 /** The name of the leading function token, without tokenizing the rest. */
 export function leadingFunctionName(source: string) {
   let index = 0
@@ -167,6 +173,7 @@ export function leadingFunctionName(source: string) {
   return at > index && source.charCodeAt(at) === 0x28 ? value : undefined
 }
 
+/** An unquoted `url()` is a function token and its closing parenthesis with nothing between them. */
 export function tokenize(source: string): Token[] {
   const tokens: Token[] = []
   const opens: number[] = []
@@ -187,6 +194,8 @@ export function tokenize(source: string): Token[] {
     let value = ''
     let dimension = ''
     let end: number
+    // Where the next token starts when it is not where this one ends.
+    let nextStart = -1
     if (unit === 0x22 || unit === 0x27) {
       at++
       const contentStart = at
@@ -235,6 +244,7 @@ export function tokenize(source: string): Token[] {
       } else if (source.charCodeAt(at) === 0x28) {
         at++
         kind = FUNCTION
+        if (isAsciiCase(value, 'url') && !/^[ \t\n\r\f]*["']/.test(source.slice(at))) nextStart = unquotedUrlEnd(source, at)
       } else {
         kind = IDENT
       }
@@ -251,6 +261,7 @@ export function tokenize(source: string): Token[] {
       tokens[opens.pop()!].close = index
     }
     tokens.push({ kind, value, unit: dimension, start, end: at, close: -1 })
+    if (nextStart >= 0) at = nextStart
   }
   return tokens
 }

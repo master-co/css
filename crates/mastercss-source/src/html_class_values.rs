@@ -3,8 +3,12 @@
 pub(super) enum Part<'a> {
     Class(&'a str),
     Script(&'a str),
-    /// The JavaScript expression of an Astro `class={...}` or `class:list={...}`.
+    /// The JavaScript expression of a `class={...}` or `class:list={...}`.
     Expression(&'a str),
+    /// The value of a `:class` or `[ngClass]` attribute, which holds an expression.
+    Binding(&'a str),
+    /// The class of an Angular `[class.name]` attribute.
+    Name(&'a str),
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -18,9 +22,9 @@ pub(super) fn parts(source: &str) -> Vec<Part<'_>> {
     parts_with(source, false)
 }
 
-/// Astro templates write attribute values and spreads as `{expression}`, which may hold
-/// spaces, quotes and `>`. A class expression is JavaScript, not a class list.
-pub(super) fn astro_parts(source: &str) -> Vec<Part<'_>> {
+/// Astro and Svelte templates write attribute values and spreads as `{expression}`, which
+/// may hold spaces, quotes and `>`. A class expression is JavaScript, not a class list.
+pub(super) fn template_parts(source: &str) -> Vec<Part<'_>> {
     parts_with(source, true)
 }
 
@@ -85,6 +89,7 @@ fn parts_with(source: &str, expressions: bool) -> Vec<Part<'_>> {
         let mut script_type = None;
         let mut self_closing = false;
         let mut ended = false;
+        let mut bindings = Vec::new();
         while cursor < bytes.len() {
             while bytes.get(cursor).is_some_and(|b| space(*b) || *b == b'/') {
                 self_closing = bytes[cursor] == b'/' && bytes.get(cursor + 1) == Some(&b'>');
@@ -110,6 +115,10 @@ fn parts_with(source: &str, expressions: bool) -> Vec<Part<'_>> {
             if bytes.get(cursor) == Some(&b'=') {
                 cursor += 1;
             }
+            // Angular reads a bracketed name to its last bracket: `[class.w-1/2]`.
+            if let Some(end) = bracketed_name_end(bytes, cursor) {
+                cursor = end;
+            }
             while bytes
                 .get(cursor)
                 .is_some_and(|b| !space(*b) && !matches!(b, b'/' | b'>' | b'='))
@@ -117,6 +126,10 @@ fn parts_with(source: &str, expressions: bool) -> Vec<Part<'_>> {
                 cursor += 1;
             }
             let name = &source[name_start..cursor];
+            let toggled = name
+                .strip_prefix("[class.")
+                .and_then(|name| name.strip_suffix(']'));
+            bindings.extend(toggled.map(Part::Name));
             while bytes.get(cursor).is_some_and(|b| space(*b)) {
                 cursor += 1;
             }
@@ -139,7 +152,7 @@ fn parts_with(source: &str, expressions: bool) -> Vec<Part<'_>> {
                     // `class={...}` and `class:list={...}` hold class strings in JavaScript.
                     if name.eq_ignore_ascii_case("class") || name.eq_ignore_ascii_case("class:list")
                     {
-                        values.push(Part::Expression(expression));
+                        bindings.push(Part::Expression(expression));
                     }
                     continue;
                 }
@@ -164,6 +177,9 @@ fn parts_with(source: &str, expressions: bool) -> Vec<Part<'_>> {
             if class.is_none() && name.eq_ignore_ascii_case("class") {
                 class = Some(value);
             }
+            if class_binding(name) {
+                bindings.push(Part::Binding(value));
+            }
             if encoding.is_none() && name.eq_ignore_ascii_case("encoding") {
                 encoding = Some(value);
             }
@@ -177,6 +193,7 @@ fn parts_with(source: &str, expressions: bool) -> Vec<Part<'_>> {
         if !ended {
             break;
         }
+        values.append(&mut bindings);
         values.extend(class.map(Part::Class));
         let parent = elements.last().map_or(Namespace::Html, |(_, ns)| *ns);
         let namespace = if parent == Namespace::Html && tag.eq_ignore_ascii_case("svg") {
@@ -233,7 +250,6 @@ fn parts_with(source: &str, expressions: bool) -> Vec<Part<'_>> {
             && (namespace == Namespace::Html || tag.eq_ignore_ascii_case("script"))
             && [
                 "style", "script", "title", "textarea", "xmp", "iframe", "noembed", "noframes",
-                "noscript",
             ]
             .iter()
             .any(|raw| tag.eq_ignore_ascii_case(raw))
@@ -267,6 +283,42 @@ fn parts_with(source: &str, expressions: bool) -> Vec<Part<'_>> {
         }
     }
     values
+}
+
+/// Whether an attribute binds classes to an expression, in Vue, Alpine.js or Angular.
+fn class_binding(name: &str) -> bool {
+    [
+        ":class",
+        "v-bind:class",
+        "x-bind:class",
+        "[class]",
+        "[className]",
+        "[ngClass]",
+    ]
+    .iter()
+    .any(|binding| name.eq_ignore_ascii_case(binding))
+}
+
+/// The index after the bracket that closes an attribute name starting with `[` at `start`.
+fn bracketed_name_end(bytes: &[u8], start: usize) -> Option<usize> {
+    if bytes.get(start) != Some(&b'[') {
+        return None;
+    }
+    let mut depth = 0usize;
+    for (index, byte) in bytes[start..].iter().enumerate() {
+        match byte {
+            b'[' => depth += 1,
+            b']' => {
+                depth -= 1;
+                if depth == 0 {
+                    return Some(start + index + 1);
+                }
+            }
+            byte if space(*byte) => return None,
+            _ => {}
+        }
+    }
+    None
 }
 
 fn space(byte: u8) -> bool {

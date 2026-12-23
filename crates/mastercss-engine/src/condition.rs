@@ -118,13 +118,15 @@ fn is_not(word: &str) -> bool {
     word.eq_ignore_ascii_case("not")
 }
 
-/// Orders features by domain, feature and unit. A stable insertion sort: the lists
-/// are short, and the standard sort would add its merge code to the engine Wasm.
+/// Puts the features of one domain in descending order, `width` before `height`.
+/// `compare_condition_features` compares lists from the front and ranks `height` before
+/// `width`, so a list then always follows the lists it only adds a feature to.
+/// A stable insertion sort: the lists are short, and the standard sort would add its
+/// merge code to the engine Wasm.
 fn sort_features(features: &mut [ConditionFeature]) {
     let after = |left: &ConditionFeature, right: &ConditionFeature| {
-        natural_compare(&left.domain, &right.domain)
-            .then_with(|| natural_compare(&left.feature, &right.feature))
-            .then_with(|| natural_compare(&left.unit, &right.unit))
+        natural_compare(&right.feature, &left.feature)
+            .then_with(|| natural_compare(&right.unit, &left.unit))
             .is_gt()
     };
     for index in 1..features.len() {
@@ -275,17 +277,12 @@ fn intersect_range(target: &mut ConditionFeature, source: &ConditionFeature) {
     }
 }
 
-pub(crate) fn merge_condition_features(
-    target: &mut Vec<ConditionFeature>,
-    source: &[ConditionFeature],
-) {
+fn merge_condition_features(target: &mut Vec<ConditionFeature>, source: &[ConditionFeature]) {
     for source in source {
-        if let Some(target) = target.iter_mut().find(|target| {
-            target.domain == "media"
-                && target.domain == source.domain
-                && target.feature == source.feature
-                && target.unit == source.unit
-        }) {
+        if let Some(target) = target
+            .iter_mut()
+            .find(|target| target.feature == source.feature && target.unit == source.unit)
+        {
             intersect_range(target, source);
         } else {
             target.push(source.clone());
@@ -294,35 +291,31 @@ pub(crate) fn merge_condition_features(
     sort_features(target);
 }
 
-/// Ordering evidence is independent of emission. Only a wholly numeric media
-/// conjunction can be intersected across wrappers; container ancestry stays ordered.
+/// Ordering evidence is independent of emission. Numeric media ranges intersect across
+/// wrappers and come first, whatever else nests with them, so that `@sm@dark` follows
+/// `@sm` as it adds a condition to it. Container ancestry stays ordered.
 pub fn condition_priority(wrappers: &[(String, String)]) -> (Vec<ConditionFeature>, Vec<String>) {
-    let parsed = wrappers
-        .iter()
-        .map(|(_, wrapper)| native_query_features(wrapper))
-        .collect::<Vec<_>>();
-    let media_conjunction = wrappers
-        .iter()
-        .zip(&parsed)
-        .all(|((kind, _), features)| kind == "media" && !features.is_empty());
     let mut features = Vec::new();
+    let mut containers = Vec::new();
     let mut conditions = Vec::new();
-    for (index, ((_, wrapper), ranges)) in wrappers.iter().zip(parsed).enumerate() {
+    for (index, (kind, wrapper)) in wrappers.iter().enumerate() {
+        let ranges = native_query_features(wrapper);
         if ranges.is_empty() {
             conditions.push(concat_text!(
                 decimal(index),
                 ":",
                 mastercss_lexer::canonical_native_content(wrapper)
             ));
-        } else if media_conjunction {
+        } else if kind == "media" {
             merge_condition_features(&mut features, &ranges);
         } else {
             for mut range in ranges {
                 range.domain = concat_text!(decimal(index), ":", range.domain);
-                features.push(range);
+                containers.push(range);
             }
         }
     }
+    features.append(&mut containers);
     (features, conditions)
 }
 

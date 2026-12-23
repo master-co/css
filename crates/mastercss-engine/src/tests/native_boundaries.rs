@@ -80,6 +80,34 @@ fn selectors_replace_only_nesting_tokens_through_mixin_composition() {
 }
 
 #[test]
+fn apply_classes_add_compatibility_declarations_once() {
+    let mut manifest: serde_json::Value = serde_json::from_str(MANIFEST).unwrap();
+    manifest["mixins"].as_array_mut().unwrap().push(serde_json::json!({
+        "name":"--locked", "parameters":[], "body":[{"type":"declaration","property":"user-select","value":[{"type":"text","value":"none"}]},{"type":"contents","fallback":[]}]
+    }));
+    let engine = EngineSession::create(&manifest.to_string()).unwrap();
+    for (class, declarations) in [
+        ("(color:red)@apply(--locked)", "-webkit-user-select:none;user-select:none;color:red"),
+        (
+            "(color:red)@apply(--locked)!",
+            "-webkit-user-select:none!important;user-select:none!important;color:red!important",
+        ),
+        // The class body already brings its own.
+        (
+            "(user-select:all)@apply(--locked)",
+            "-webkit-user-select:none;user-select:none;-webkit-user-select:all;user-select:all",
+        ),
+        (r"(--a\:b:red)@apply(--locked)!", r"-webkit-user-select:none!important;user-select:none!important;--a\:b:red!important"),
+    ] {
+        let rules = engine.inspect(class).unwrap().rules;
+        assert_eq!(rules.len(), 1, "{class}");
+        assert!(rules[0].text.ends_with(&format!("{{{declarations}}}")), "{}", rules[0].text);
+        let composed = engine.generate_composition_rules(class);
+        assert_eq!(composed[0].declarations.len(), declarations.split(';').count(), "{class}");
+    }
+}
+
+#[test]
 fn token_streams_keep_native_dollars() {
     let engine = EngineSession::create(MANIFEST).unwrap();
     for class in [

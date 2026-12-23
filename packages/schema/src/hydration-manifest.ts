@@ -20,6 +20,14 @@ export interface MasterCSSRulePriority {
   readonly valuePriority?: -1 | 0
   /** Parsed declaration identity, independent of public aliases. */
   readonly sortKey?: string
+  /** Rule shape within a tier: 0 recipe, 1 named atomic utility, 2 native declaration. */
+  readonly category: 0 | 1 | 2
+  /** The property family of an atomic rule, such as `margin` for `margin-top`. */
+  readonly family?: string
+  /** An atomic rule's coverage of its family: 1 axis, 2 side or corner. Absent for the whole family. */
+  readonly coverage?: 1 | 2
+  /** The native property of an atomic rule. */
+  readonly property?: string
   readonly features: readonly MasterCSSConditionRange[]
   readonly conditions?: readonly string[]
   readonly selector: number

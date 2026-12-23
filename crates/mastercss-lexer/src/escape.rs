@@ -36,20 +36,6 @@ pub fn css_escape(value: &str) -> String {
     result
 }
 
-pub fn escape_regexp(value: &str) -> String {
-    let mut output = String::with_capacity(value.len());
-    for character in value.chars() {
-        if matches!(
-            character,
-            '\\' | '^' | '$' | '.' | '*' | '+' | '?' | '(' | ')' | '[' | ']' | '{' | '}' | '|'
-        ) {
-            output.push('\\');
-        }
-        output.push(character);
-    }
-    output
-}
-
 /// Appends `unit` in lowercase hexadecimal without leading zeros.
 fn push_hex(result: &mut String, unit: u16) {
     let mut started = false;

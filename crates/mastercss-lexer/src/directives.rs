@@ -1,4 +1,8 @@
-use super::{CssDirectiveRange, CssQuotedStringRange, SourceRange, byte_to_utf16_offset};
+use super::css_syntax::skip_name_or_url;
+use super::{
+    CssDirectiveRange, CssQuotedStringRange, SourceRange, byte_to_utf16_offset,
+    utf16_to_byte_offset,
+};
 
 pub fn is_keyframe_safelist(source: &str) -> bool {
     let tokens = super::tokenize_css_syntax(source);
@@ -72,6 +76,152 @@ pub fn find_css_directive_ranges(source: &str) -> Vec<CssDirectiveRange> {
     ranges
 }
 
+/// A Sass or Less source without its `//` comments, which CSS does not have.
+pub struct CssWithoutLineComments<'a> {
+    pub text: std::borrow::Cow<'a, str>,
+    comments: Vec<LineComment>,
+}
+
+/// Where a comment was in the text, and the length of the comments up to it, both in
+/// bytes and in UTF-16 units.
+struct LineComment {
+    start: (usize, u32),
+    removed: (usize, u32),
+}
+
+impl<'a> From<&'a str> for CssWithoutLineComments<'a> {
+    /// A style sheet that has no such comments.
+    fn from(source: &'a str) -> Self {
+        Self {
+            text: source.into(),
+            comments: Vec::new(),
+        }
+    }
+}
+
+impl CssWithoutLineComments<'_> {
+    /// The source offset of a byte offset in the text. Where a comment was, the end of
+    /// a range is before it and the start of one after it.
+    #[must_use]
+    pub fn byte_offset(&self, offset: usize, end: bool) -> usize {
+        offset
+            + self
+                .last_before(|comment| comment.start.0 < offset + usize::from(!end))
+                .map_or(0, |comment| comment.removed.0)
+    }
+
+    /// The source range of a UTF-16 range in the text.
+    #[must_use]
+    pub fn utf16_range(&self, range: &SourceRange) -> SourceRange {
+        let offset = |offset: u32, end: bool| {
+            offset
+                + self
+                    .last_before(|comment| comment.start.1 < offset + u32::from(!end))
+                    .map_or(0, |comment| comment.removed.1)
+        };
+        SourceRange {
+            start: offset(range.start, false),
+            end: offset(range.end, true),
+        }
+    }
+
+    fn last_before(&self, before: impl Fn(&LineComment) -> bool) -> Option<&LineComment> {
+        self.comments[..self.comments.partition_point(before)].last()
+    }
+}
+
+pub fn remove_css_line_comments(source: &str) -> CssWithoutLineComments<'_> {
+    let mut text = String::new();
+    let mut comments: Vec<LineComment> = Vec::new();
+    let mut utf16_length = 0;
+    let mut copied = 0;
+    let mut index = 0;
+    while let Some(character) = source[index..].chars().next() {
+        let rest = &source[index..];
+        if let Some(end) = skip_name_or_url(source, index) {
+            index = end;
+        } else if let Some(comment) = rest.strip_prefix("/*") {
+            index = comment
+                .find("*/")
+                .map_or(source.len(), |end| index + end + 4);
+        } else if rest.starts_with("//") {
+            let end = rest
+                .find(['\n', '\r', '\u{c}'])
+                .map_or(source.len(), |end| index + end);
+            text.push_str(&source[copied..index]);
+            utf16_length += super::utf16_len(&source[copied..index]);
+            let removed = comments.last().map_or((0, 0), |comment| comment.removed);
+            comments.push(LineComment {
+                start: (text.len(), utf16_length),
+                removed: (
+                    removed.0 + end - index,
+                    removed.1 + super::utf16_len(&source[index..end]),
+                ),
+            });
+            copied = end;
+            index = end;
+        } else if matches!(character, '\'' | '"') {
+            index += 1;
+            while let Some(next) = source[index..].chars().next() {
+                index += next.len_utf8();
+                if next == '\\' {
+                    index += source[index..].chars().next().map_or(0, char::len_utf8);
+                } else if next == character || matches!(next, '\n' | '\r') {
+                    break;
+                }
+            }
+        } else {
+            index += character.len_utf8();
+        }
+    }
+    if comments.is_empty() {
+        return source.into();
+    }
+    text.push_str(&source[copied..]);
+    CssWithoutLineComments {
+        text: text.into(),
+        comments,
+    }
+}
+
+/// The directives of a Sass or Less source. A directive with a `//` comment or an
+/// interpolation, `#{…}` or `@{…}`, in its prelude is left out: its text is not CSS.
+pub fn find_scss_directive_ranges(source: &str) -> Vec<CssDirectiveRange> {
+    let css = remove_css_line_comments(source);
+    let length = |range: &SourceRange| range.end - range.start;
+    find_css_directive_ranges(&css.text)
+        .into_iter()
+        .filter(|directive| {
+            // The brace of an interpolation reads as the start of the directive's block.
+            directive.block_range.is_none()
+                || utf16_to_byte_offset(&css.text, directive.prelude_range.end)
+                    .is_none_or(|end| !css.text[..end].ends_with(['#', '@']))
+        })
+        .filter_map(|directive| {
+            let prelude_range = css.utf16_range(&directive.prelude_range);
+            (length(&prelude_range) == length(&directive.prelude_range)).then(|| {
+                CssDirectiveRange {
+                    range: css.utf16_range(&directive.range),
+                    name: directive.name,
+                    prelude_range,
+                    block_range: directive
+                        .block_range
+                        .as_ref()
+                        .map(|range| css.utf16_range(range)),
+                    quoted_string_ranges: directive
+                        .quoted_string_ranges
+                        .iter()
+                        .map(|quoted| CssQuotedStringRange {
+                            range: css.utf16_range(&quoted.range),
+                            content_range: css.utf16_range(&quoted.content_range),
+                        })
+                        .collect(),
+                }
+            })
+        })
+        .collect()
+}
+
 pub(crate) fn find_css_quoted_string_ranges(
     source: &str,
     start: usize,
@@ -96,6 +246,10 @@ pub(crate) fn find_css_quoted_string_ranges(
         if character == '/' && next == Some('*') {
             comment = true;
             index = next_index + 1;
+            continue;
+        }
+        if let Some(end) = skip_name_or_url(source, index) {
+            index = end;
             continue;
         }
         if !matches!(character, '\'' | '"') {

@@ -1,7 +1,12 @@
+use crate::source_index::SourceIndex;
+use lightningcss::selector::Combinator;
+use mastercss_lexer::CssSyntaxKind;
+
 use super::{
-    CompilerError, CssDirectiveSourceReference, ErrorCode, PrinterOptions, Selector,
-    SourceLocation, SourceLocationRange, SourceRange, ToCss, byte_to_utf16_offset, css_comment_end,
-    css_escape_end, css_quote_end, next_char_end, ranged_directive_diagnostic,
+    CompilerError, Component, CssDirectiveSourceReference, CssRule, ErrorCode, PrinterOptions,
+    Selector, SourceLocation, SourceLocationRange, SourceRange, StyleRule, ToCss,
+    byte_to_utf16_offset, css_comment_end, css_escape_end, css_quote_end, next_char_end,
+    ranged_directive_diagnostic,
 };
 
 pub(crate) fn source_location(source: &str, byte_offset: usize) -> Option<SourceLocation> {
@@ -127,6 +132,100 @@ pub(crate) fn combine_managed_selectors(parent: &[String], child: &[String]) -> 
         }
     }
     selectors
+}
+
+/// Rules in an `@scope` block are relative to its root, but a selector that names
+/// `:scope` is not, even where a style rule holds the block. Lightning CSS reads
+/// such a selector as `& :scope`, which would look for the root inside itself.
+pub(crate) fn unnest_scope_selectors<R>(
+    rules: &mut [CssRule<'_, R>],
+    source: &SourceIndex<'_>,
+    in_scope: bool,
+) {
+    for rule in rules {
+        match rule {
+            CssRule::Style(rule) => {
+                if in_scope {
+                    unnest_scope_selector_list(rule, source);
+                }
+                unnest_scope_selectors(&mut rule.rules.0, source, false);
+            }
+            CssRule::Nesting(rule) => {
+                unnest_scope_selectors(&mut rule.style.rules.0, source, false);
+            }
+            CssRule::Scope(rule) => unnest_scope_selectors(&mut rule.rules.0, source, true),
+            CssRule::Media(rule) => unnest_scope_selectors(&mut rule.rules.0, source, in_scope),
+            CssRule::Supports(rule) => unnest_scope_selectors(&mut rule.rules.0, source, in_scope),
+            CssRule::Container(rule) => unnest_scope_selectors(&mut rule.rules.0, source, in_scope),
+            CssRule::LayerBlock(rule) => {
+                unnest_scope_selectors(&mut rule.rules.0, source, in_scope);
+            }
+            CssRule::StartingStyle(rule) => {
+                unnest_scope_selectors(&mut rule.rules.0, source, in_scope);
+            }
+            _ => {}
+        }
+    }
+}
+
+fn unnest_scope_selector_list<R>(rule: &mut StyleRule<'_, R>, source: &SourceIndex<'_>) {
+    let names_scope = |selector: &Selector<'_>| {
+        matches!(
+            selector.iter_raw_parse_order_from(0).next(),
+            Some(Component::Nesting)
+        ) && selector
+            .to_css_string(PrinterOptions::default())
+            .is_ok_and(|text| text.contains(":scope"))
+    };
+    if !rule.selectors.0.iter().any(names_scope) {
+        return;
+    }
+    let text = source.text();
+    let Some(authored) = source
+        .byte_offset_for_location(rule.loc.line, rule.loc.column)
+        .and_then(|start| {
+            let (end, _) = super::css_statement_delimiter(text, start, text.len())?;
+            Some(mastercss_lexer::split_selector_list(&text[start..end]))
+        })
+        .filter(|authored| authored.len() == rule.selectors.0.len())
+    else {
+        return;
+    };
+    for (selector, authored) in rule.selectors.0.iter_mut().zip(authored) {
+        let tokens = mastercss_lexer::tokenize_css_syntax(authored);
+        let names_scope = tokens.windows(2).any(|pair| {
+            pair[0].kind == CssSyntaxKind::Delim(':')
+                && matches!(&pair[1].kind, CssSyntaxKind::Ident(name) if name.eq_ignore_ascii_case("scope"))
+        });
+        if !names_scope || !mastercss_lexer::nesting_selector_ranges(authored).is_empty() {
+            continue;
+        }
+        let compounds = selector
+            .iter_raw_match_order()
+            .as_slice()
+            .split(|component| component.is_combinator())
+            .rev()
+            .collect::<Vec<_>>();
+        let combinators = selector
+            .iter_raw_match_order()
+            .filter(|component| component.is_combinator())
+            .rev()
+            .collect::<Vec<_>>();
+        if !matches!(compounds[0], [Component::Nesting])
+            || !matches!(
+                combinators.first(),
+                Some(Component::Combinator(Combinator::Descendant))
+            )
+        {
+            continue;
+        }
+        let mut components = compounds[1].to_vec();
+        for (combinator, compound) in combinators[1..].iter().zip(&compounds[2..]) {
+            components.push((*combinator).clone());
+            components.extend(compound.iter().cloned());
+        }
+        *selector = components.into();
+    }
 }
 
 /// Place a selector from an expanded mixin into the rule that applies it.

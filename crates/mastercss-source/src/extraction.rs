@@ -1,7 +1,8 @@
 use super::*;
+use html_class_values::Part;
 use mastercss_lexer::Utf16Index;
 use mastercss_schema::{Diagnostic, DiagnosticPhase, DiagnosticSeverity, ErrorCode, SourceRange};
-use std::ops::Range;
+use oxc_parser::Parser;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -20,10 +21,26 @@ pub struct SourceOccurrenceIr {
 }
 
 pub fn extract_source_result(input: &SourceExtractionInputIr) -> SourceExtractionIr {
-    crate::with_source_stack(input.content.len(), || extract(input))
+    crate::with_source_stack(input.content.len(), || extract(input, false))
 }
 
-fn extract(input: &SourceExtractionInputIr) -> SourceExtractionIr {
+/// The candidates of a source of one kind. A script of a page that does not parse is
+/// skipped, and the rest of the page still contributes.
+pub(crate) fn extract_classes(
+    source: &str,
+    content: &str,
+    kind: SourceExtractorKind,
+) -> Vec<String> {
+    let input = SourceExtractionInputIr {
+        source: source.into(),
+        content: content.into(),
+        kind,
+        owner: None,
+    };
+    crate::with_source_stack(content.len(), || extract(&input, true)).candidates
+}
+
+fn extract(input: &SourceExtractionInputIr, skip_invalid_scripts: bool) -> SourceExtractionIr {
     let mut output = SourceExtractionIr {
         source: input.source.clone(),
         candidates: Vec::new(),
@@ -36,6 +53,8 @@ fn extract(input: &SourceExtractionInputIr) -> SourceExtractionIr {
         offsets: &offsets,
         output: &mut output,
         seen: HashSet::new(),
+        ranges: HashSet::new(),
+        skip_invalid_scripts,
     };
     let path = input.source.split('?').next().unwrap_or(&input.source);
     let extension = Path::new(path)
@@ -67,14 +86,7 @@ fn extract(input: &SourceExtractionInputIr) -> SourceExtractionIr {
         }
         SourceExtractorKind::Astro => collector.astro(),
         _ => {
-            collector.add(
-                &input.content,
-                0..input.content.len(),
-                "raw",
-                "text",
-                true,
-                None,
-            );
+            collector.text(0..input.content.len(), "text", false);
             Ok(())
         }
     };
@@ -125,7 +137,7 @@ impl Collector<'_> {
                 // does not parse as text, as before script blocks were parsed, instead of
                 // failing the build over a block this reader may have cut wrongly.
                 if parsed.is_err() {
-                    self.template_text(body);
+                    self.text(body, "template", false);
                 }
             }
             cursor = block.range.end;
@@ -137,66 +149,102 @@ impl Collector<'_> {
     /// Template text of a component. A Svelte `class:name={on}` directive, or its
     /// `class:name` shorthand, toggles the class `name`.
     fn component_text(&mut self, range: Range<usize>, template: crate::component_blocks::Template) {
-        self.template_text(range.clone());
-        if template != crate::component_blocks::Template::Svelte {
-            return;
-        }
-        let input = self.input;
-        let names = crate::svelte_class_directive_names(&input.content[range.clone()]);
-        if !names.is_empty() {
-            self.add(
-                &input.content[range.clone()],
-                range,
-                "svelte",
-                "class-directive",
-                true,
-                Some(names),
-            );
+        let svelte = template == crate::component_blocks::Template::Svelte;
+        self.text(range.clone(), "template", svelte);
+        if svelte {
+            let input = self.input;
+            let text = &input.content[range.clone()];
+            let names = crate::svelte_class_directives(text);
+            self.add(text, range, "svelte", "class-directive", true, names);
         }
     }
 
-    fn template_text(&mut self, range: Range<usize>) {
-        if range.is_empty() {
-            return;
+    /// Source read as text, not parsed: templates, and languages without a parser here. In
+    /// a template that writes attribute values as `{expression}`, `expressions` is `true`.
+    fn text(&mut self, range: Range<usize>, content_kind: &str, expressions: bool) {
+        let text = crate::pre_exclude(&self.input.content[range.clone()]);
+        let parts = if expressions {
+            html_class_values::template_parts(&text)
+        } else {
+            html_class_values::parts(&text)
+        };
+        self.text_tokens(&text, range.clone(), "raw", content_kind, &parts);
+        self.class_attributes(&text, range.start, parts);
+    }
+
+    /// The tokens of a text, except in its class attributes with character references:
+    /// those are class lists only once decoded.
+    fn text_tokens(
+        &mut self,
+        text: &str,
+        range: Range<usize>,
+        extractor: &str,
+        content_kind: &str,
+        parts: &[Part<'_>],
+    ) {
+        let mut readable = text.as_bytes().to_vec();
+        for part in parts {
+            if let Part::Class(raw) | Part::Binding(raw) = part
+                && html_attribute::decode(raw) != *raw
+            {
+                let start = offset_in(text, raw);
+                crate::blank(&mut readable[start..start + raw.len()]);
+            }
         }
-        let input = self.input;
-        self.add(
-            &input.content[range.clone()],
-            range,
-            "raw",
-            "template",
-            true,
-            None,
-        );
+        let readable = String::from_utf8(readable).expect("attributes are whole characters");
+        let tokens = crate::class_tokens(&readable);
+        self.add(&readable, range, extractor, content_kind, true, tokens);
+    }
+
+    /// The classes of markup that its text does not spell out: unquoted attributes,
+    /// attributes with character references, and bindings.
+    fn class_attributes(&mut self, text: &str, offset: usize, parts: Vec<Part<'_>>) {
+        for part in parts {
+            match part {
+                Part::Class(raw) => {
+                    let start = offset_in(text, raw);
+                    let quoted = text[..start].ends_with(['"', '\'']);
+                    if !quoted || html_attribute::decode(raw) != raw {
+                        self.html_attribute(raw, offset + start, true);
+                    }
+                }
+                Part::Script(_) => {}
+                part => self.class_binding(text, offset, part),
+            }
+        }
     }
 
     fn astro(&mut self) -> ExtractionResult {
         let input = self.input;
         let (frontmatter, markup) = extract_astro_frontmatter(&input.content);
-        if input.content.starts_with("---") && markup.len() == input.content.len() {
+        if input.content.starts_with("---")
+            && markup.len() == input.content.len()
+            && !self.skip_invalid_scripts
+        {
             return Err(("Unclosed Astro frontmatter".into(), 0..input.content.len()));
         }
         if !frontmatter.is_empty() {
-            let start = frontmatter.as_ptr() as usize - input.content.as_ptr() as usize;
-            self.javascript(frontmatter, start, 0, "astro-frontmatter")?;
+            let start = offset_in(&input.content, frontmatter);
+            let parsed = self.javascript(frontmatter, start, 0, "astro-frontmatter");
+            self.script_result(parsed)?;
         }
         let offset = input.content.len() - markup.len();
         self.html_parts(
             markup,
             offset,
-            html_class_values::astro_parts(markup),
+            html_class_values::template_parts(markup),
             Some(SourceType::ts()),
         )?;
-        // Astro's existing template adapter supplies candidates. Mark enclosing
-        // source spans when it cannot expose a precise original token span.
-        self.add(
-            &input.content,
-            0..input.content.len(),
-            "astro",
-            "template",
-            true,
-            Some(extract_astro_classes(&input.source, &input.content)),
-        );
+        // The rest of a template, such as component properties, is read as text.
+        let mut text = markup.as_bytes().to_vec();
+        for script in crate::astro_script_elements(markup) {
+            crate::blank(&mut text[script]);
+        }
+        let text = String::from_utf8(text).expect("elements are whole characters");
+        let text = crate::pre_exclude(&text);
+        let parts = html_class_values::template_parts(&text);
+        let range = offset..input.content.len();
+        self.text_tokens(&text, range, "astro", "template", &parts);
         Ok(())
     }
 }
@@ -207,6 +255,14 @@ struct Collector<'a> {
     offsets: &'a Utf16Index,
     output: &'a mut SourceExtractionIr,
     seen: HashSet<String>,
+    /// The ranges already reported, as a template is read both by attribute and as text.
+    ranges: HashSet<(u32, u32)>,
+    skip_invalid_scripts: bool,
+}
+
+/// The offset of a slice in the text it was taken from.
+fn offset_in(text: &str, slice: &str) -> usize {
+    slice.as_ptr() as usize - text.as_ptr() as usize
 }
 
 fn utf16_range(offsets: &Utf16Index, range: Range<usize>) -> SourceRange {
@@ -220,89 +276,60 @@ fn utf16_range(offsets: &Utf16Index, range: Range<usize>) -> SourceRange {
     }
 }
 
-/// The most candidate matches one extracted block may scan. Past it, its candidates
-/// report the whole expression, so a block of many overlapping candidates such as
-/// `a aa aaa …` cannot multiply its occurrences.
-const MAX_BLOCK_MATCHES: usize = 1 << 18;
-
-/// The non-overlapping matches of each candidate in `text`, as `str::match_indices`
-/// finds them, from one pass over the text instead of one per candidate.
-fn candidate_matches(text: &str, candidates: &[String]) -> Vec<Vec<Range<usize>>> {
-    let mut matches = vec![Vec::new(); candidates.len()];
-    // An empty pattern would match inside UTF-8 sequences; candidates are never empty.
-    if candidates.iter().any(String::is_empty) {
-        return matches;
-    }
-    let Ok(automaton) = aho_corasick::AhoCorasick::new(candidates) else {
-        return matches;
-    };
-    for (found, matched) in automaton.find_overlapping_iter(text).enumerate() {
-        if found >= MAX_BLOCK_MATCHES {
-            return vec![Vec::new(); candidates.len()];
-        }
-        let ranges: &mut Vec<Range<usize>> = &mut matches[matched.pattern().as_usize()];
-        // Overlapping matches of one candidate arrive in order; keep the leftmost
-        // non-overlapping ones, as a per-candidate search does.
-        if ranges.last().is_none_or(|last| matched.start() >= last.end) {
-            ranges.push(matched.range());
-        }
-    }
-    matches
-}
-
 impl Collector<'_> {
+    /// Adds the `tokens` of `text`, which is the source at `range` or a value made from it.
+    /// A token that is unchanged source has its own range; others report the expression.
     fn add(
         &mut self,
-        value: &str,
+        text: &str,
         range: Range<usize>,
         extractor: &str,
         content_kind: &str,
         included: bool,
-        candidates: Option<Vec<String>>,
+        tokens: Vec<Range<usize>>,
     ) {
-        let original = &self.input.content[range.clone()];
+        let input = self.input;
+        let original = &input.content[range.clone()];
         let context_range = utf16_range(self.offsets, range.clone());
-        let candidates = candidates.unwrap_or_else(|| extract_class_candidates(value));
-        // Only an unchanged value has token ranges; others report the expression.
-        let mut matches = if original == value {
-            candidate_matches(original, &candidates)
-        } else {
-            vec![Vec::new(); candidates.len()]
-        };
-        for (candidate, matches) in candidates.into_iter().zip(matches.iter_mut()) {
-            let url = source_url_literal(&candidate);
-            let included = included && !url;
-            let precise = !matches.is_empty();
-            for matched in if precise {
-                std::mem::take(matches)
-                    .into_iter()
-                    .map(|matched| range.start + matched.start..range.start + matched.end)
-                    .collect()
+        let mut transformed = HashSet::new();
+        for token in tokens {
+            let candidate = &text[token.clone()];
+            let precise =
+                original.len() == text.len() && original.get(token.clone()) == Some(candidate);
+            let source_range = if precise {
+                range.start + token.start..range.start + token.end
+            } else if transformed.insert(candidate) {
+                range.clone()
             } else {
-                vec![range.clone()]
-            } {
-                self.output.occurrences.push(SourceOccurrenceIr {
-                    candidate: candidate.clone(),
-                    source: self.input.source.clone(),
-                    range: utf16_range(self.offsets, matched),
-                    context_range: context_range.clone(),
-                    range_kind: if precise { "token" } else { "expression" }.into(),
-                    extractor: extractor.into(),
-                    content_kind: content_kind.into(),
-                    owner: self.input.owner.clone().unwrap_or_else(|| "project".into()),
-                    included,
-                    reason: if url {
-                        "url-literal"
-                    } else if included {
-                        "static-source"
-                    } else {
-                        "markdown-display"
-                    }
-                    .into(),
-                });
+                continue;
+            };
+            let source_range = utf16_range(self.offsets, source_range);
+            if precise && included && !self.ranges.insert((source_range.start, source_range.end)) {
+                continue;
             }
-            if included && self.seen.insert(candidate.clone()) {
-                self.output.candidates.push(candidate);
+            let url = source_url_literal(candidate);
+            let included = included && !url;
+            self.output.occurrences.push(SourceOccurrenceIr {
+                candidate: candidate.into(),
+                source: input.source.clone(),
+                range: source_range,
+                context_range: context_range.clone(),
+                range_kind: if precise { "token" } else { "expression" }.into(),
+                extractor: extractor.into(),
+                content_kind: content_kind.into(),
+                owner: input.owner.clone().unwrap_or_else(|| "project".into()),
+                included,
+                reason: if url {
+                    "url-literal"
+                } else if included {
+                    "static-source"
+                } else {
+                    "markdown-display"
+                }
+                .into(),
+            });
+            if included && self.seen.insert(candidate.into()) {
+                self.output.candidates.push(candidate.into());
             }
         }
     }
@@ -350,33 +377,78 @@ impl Collector<'_> {
                     ..(offset + source.len().saturating_sub(prefix)).min(self.input.content.len()),
             ));
         }
-        let mut visitor = ClassCandidateVisitor::default();
+        let mut visitor = ClassCandidateVisitor {
+            class_binding: content_kind == "class-expression",
+            ..Default::default()
+        };
         visitor.visit_program(&parsed.program);
+        let input = self.input;
         for (value, range, html) in visitor.records {
             let start = offset + range.start.saturating_sub(prefix);
-            let end = (offset + range.end.saturating_sub(prefix)).min(self.input.content.len());
+            let end = (offset + range.end.saturating_sub(prefix)).min(input.content.len());
+            let original = &input.content[start..end];
             if html {
-                self.html_attribute(&self.input.content[start..end], start);
+                self.html_attribute(original, start, false);
             } else {
-                let candidates = crate::literal_class_candidates(&value);
-                self.add(
-                    &value,
-                    start..end,
-                    "oxc",
-                    content_kind,
-                    true,
-                    Some(candidates),
-                );
+                let tokens = crate::class_tokens(&value);
+                self.add(&value, start..end, "oxc", content_kind, true, tokens);
+                // A string may hold markup, such as an inline Angular template.
+                if original == value && value.contains('<') {
+                    let parts = html_class_values::parts(original);
+                    self.class_attributes(original, start, parts);
+                }
             }
         }
         Ok(())
     }
 
-    fn html_attribute(&mut self, raw: &str, start: usize) {
+    fn script_result(&self, result: ExtractionResult) -> ExtractionResult {
+        if self.skip_invalid_scripts {
+            Ok(())
+        } else {
+            result
+        }
+    }
+
+    /// The classes of a `[class.name]` attribute, a `class={…}` expression or a binding
+    /// such as `:class="{ flex: on }"`: strings and object keys, or, when the value is in
+    /// another syntax than JavaScript, its text.
+    fn class_binding(&mut self, source: &str, offset: usize, part: Part<'_>) {
+        let (raw, value) = match part {
+            Part::Name(name) => (name, name.into()),
+            Part::Expression(expression) => (expression, expression.into()),
+            Part::Binding(raw) => (raw, html_attribute::decode(raw)),
+            Part::Class(_) | Part::Script(_) => return,
+        };
+        let start = offset + offset_in(source, raw);
+        let range = start..start + raw.len();
+        if let Part::Name(_) = part {
+            let name = std::iter::once(0..raw.len()).collect();
+            return self.add(raw, range, "html", "class-binding", true, name);
+        }
+        // Without character references the offsets of the value are those of the source.
+        let expression = format!("({value})");
+        if value != raw
+            || self
+                .javascript(&expression, start, 1, "class-expression")
+                .is_err()
+        {
+            let text = crate::pre_exclude(&value);
+            let tokens = crate::class_tokens(&text);
+            self.add(&text, range, "html", "class-binding", true, tokens);
+        }
+    }
+
+    /// The class list of an attribute. In `text` that no HTML parser would read as is,
+    /// such as a PHP template, only class-like tokens of it are classes.
+    fn html_attribute(&mut self, raw: &str, start: usize, text: bool) {
         let decoded = decode_html_attribute(raw);
         let context_range = utf16_range(self.offsets, start..start + raw.len());
         let base = context_range.start;
         for token in mastercss_lexer::collect_class_list_token_ranges(&decoded.value) {
+            if text && crate::should_exclude(&token.token) {
+                continue;
+            }
             let included = !source_url_literal(&token.token);
             let spans = decoded
                 .spans
@@ -386,13 +458,17 @@ impl Collector<'_> {
                 })
                 .collect::<Vec<_>>();
             if let (Some(first), Some(last)) = (spans.first(), spans.last()) {
+                let range = SourceRange {
+                    start: base + first.source_range.start,
+                    end: base + last.source_range.end,
+                };
+                if !self.ranges.insert((range.start, range.end)) {
+                    continue;
+                }
                 self.output.occurrences.push(SourceOccurrenceIr {
                     candidate: token.token.clone(),
                     source: self.input.source.clone(),
-                    range: SourceRange {
-                        start: base + first.source_range.start,
-                        end: base + last.source_range.end,
-                    },
+                    range,
                     context_range: context_range.clone(),
                     range_kind: "token".into(),
                     extractor: "html".into(),
@@ -422,38 +498,40 @@ impl Collector<'_> {
         &mut self,
         source: &str,
         offset: usize,
-        parts: Vec<html_class_values::Part<'_>>,
+        parts: Vec<Part<'_>>,
         script_type: Option<SourceType>,
     ) -> ExtractionResult {
         for part in parts {
             match part {
-                html_class_values::Part::Class(raw) => {
-                    let start = offset + (raw.as_ptr() as usize - source.as_ptr() as usize);
-                    self.html_attribute(raw, start);
+                Part::Class(raw) => {
+                    self.html_attribute(raw, offset + offset_in(source, raw), false);
                 }
-                html_class_values::Part::Script(script) => self.javascript_as(
-                    script,
-                    offset + (script.as_ptr() as usize - source.as_ptr() as usize),
-                    0,
-                    "script",
-                    script_type,
-                )?,
-                html_class_values::Part::Expression(expression) => {
-                    // An expression such as `{ active: on }` is an object, not a block.
-                    // The template text still supplies its candidates if it does not parse.
-                    let _ = self.javascript(
-                        &format!("({expression})"),
-                        offset + (expression.as_ptr() as usize - source.as_ptr() as usize),
-                        1,
-                        "class-expression",
-                    );
+                Part::Script(script) => {
+                    let start = offset + offset_in(source, script);
+                    let parsed = self.javascript_as(script, start, 0, "script", script_type);
+                    self.script_result(parsed)?;
                 }
+                part => self.class_binding(source, offset, part),
             }
         }
         Ok(())
     }
 
     fn markdown(&mut self, mdx: bool) -> ExtractionResult {
+        let result = self.markdown_document(mdx, false);
+        if !mdx || result.is_ok() {
+            return result;
+        }
+        // Counting braces ends an expression early or late when a string, comment or regular
+        // expression of it holds one. Parsing at every brace is exact, but too slow to do first.
+        self.output.candidates.clear();
+        self.output.occurrences.clear();
+        self.seen.clear();
+        self.ranges.clear();
+        self.markdown_document(mdx, true)
+    }
+
+    fn markdown_document(&mut self, mdx: bool, parse_expressions: bool) -> ExtractionResult {
         let mut options = if mdx {
             markdown::ParseOptions::mdx()
         } else {
@@ -475,12 +553,25 @@ impl Collector<'_> {
                 }
             }));
         }
-        let tree = markdown::to_mdast(&self.input.content, &options)
-            .map_err(|error| (error.to_string(), 0..self.input.content.len()))?;
+        if parse_expressions {
+            let budget = std::cell::Cell::new(MAX_MDX_EXPRESSION_BYTES);
+            options.mdx_expression_parse = Some(Box::new(move |value, kind| {
+                mdx_expression_signal(value, kind, &budget)
+            }));
+        }
+        let tree = markdown_tree(&self.input.content, &options)
+            .map_err(|message| (message, 0..self.input.content.len()))?;
         let mut masked = self.input.content.as_bytes().to_vec();
         mask_display(&tree, &mut masked);
         let masked = String::from_utf8(masked).expect("mask retains UTF-8 boundaries");
         self.markdown_node(&tree, &masked)
+    }
+
+    /// Text that a page shows, whose classes are reported but not included.
+    fn display(&mut self, range: Range<usize>) {
+        let text = crate::pre_exclude(&self.input.content[range.clone()]);
+        let tokens = crate::class_tokens(&text);
+        self.add(&text, range, "markdown-rs", "display", false, tokens);
     }
 
     fn record_nested_display(&mut self, node: &markdown::mdast::Node) {
@@ -491,14 +582,7 @@ impl Collector<'_> {
         ) {
             if let Some(position) = node.position() {
                 let range = position.start.offset..position.end.offset;
-                self.add(
-                    &self.input.content[range.clone()],
-                    range,
-                    "markdown-rs",
-                    "display",
-                    false,
-                    None,
-                );
+                self.display(range);
             }
         } else if let Some(children) = node.children() {
             for child in children {
@@ -546,14 +630,7 @@ impl Collector<'_> {
                 | Node::Text(_)
                 | Node::Yaml(_)
                 | Node::Toml(_) => {
-                    self.add(
-                        &self.input.content[range.clone()],
-                        range,
-                        "markdown-rs",
-                        "display",
-                        false,
-                        None,
-                    );
+                    self.display(range);
                     return Ok(());
                 }
                 _ => {}
@@ -568,6 +645,71 @@ impl Collector<'_> {
     }
 }
 
+/// The most expression source one document may parse to find closing braces. Each brace
+/// parses its expression again, so a long unfinished one would take quadratic time.
+const MAX_MDX_EXPRESSION_BYTES: usize = 8 << 20;
+
+/// Whether an MDX expression is complete at a closing brace.
+fn mdx_expression_signal(
+    value: &str,
+    kind: &markdown::MdxExpressionKind,
+    budget: &std::cell::Cell<usize>,
+) -> markdown::MdxSignal {
+    let wrapped = match kind {
+        markdown::MdxExpressionKind::AttributeExpression => format!("({{{value}}})"),
+        // An expression may be empty or hold only a comment.
+        _ => format!("[{value}]"),
+    };
+    let remaining = budget.get().checked_sub(wrapped.len());
+    budget.set(remaining.unwrap_or(0));
+    let allocator = Allocator::default();
+    if remaining.is_none()
+        || Parser::new(&allocator, &wrapped, SourceType::tsx())
+            .parse()
+            .diagnostics
+            .is_empty()
+    {
+        markdown::MdxSignal::Ok
+    } else {
+        markdown::MdxSignal::Eof(
+            "Invalid MDX expression".into(),
+            Box::new("master-css".into()),
+            Box::new("SOURCE_PARSE_ERROR".into()),
+        )
+    }
+}
+
+/// Parses Markdown. The parser panics on some unfinished documents, such as `1. <p` after
+/// a thematic break, and a panic that reaches the binding aborts its host. Wasm hosts
+/// cannot unwind and trap instead.
+fn markdown_tree(
+    content: &str,
+    options: &markdown::ParseOptions,
+) -> Result<markdown::mdast::Node, String> {
+    thread_local! {
+        static PARSING: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+    }
+    static QUIET: std::sync::Once = std::sync::Once::new();
+    // The failure is reported as a diagnostic, not as a crash.
+    QUIET.call_once(|| {
+        let report = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |panic| {
+            if !PARSING.get() {
+                report(panic);
+            }
+        }));
+    });
+    PARSING.set(true);
+    let parsed = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        markdown::to_mdast(content, options)
+    }));
+    PARSING.set(false);
+    match parsed {
+        Ok(tree) => tree.map_err(|error| error.to_string()),
+        Err(_) => Err("The Markdown parser failed on this document".into()),
+    }
+}
+
 fn mask_display(node: &markdown::mdast::Node, source: &mut [u8]) {
     use markdown::mdast::Node;
     if matches!(
@@ -575,11 +717,7 @@ fn mask_display(node: &markdown::mdast::Node, source: &mut [u8]) {
         Node::Code(_) | Node::InlineCode(_) | Node::Text(_) | Node::Yaml(_) | Node::Toml(_)
     ) {
         if let Some(position) = node.position() {
-            for byte in &mut source[position.start.offset..position.end.offset] {
-                if !matches!(*byte, b'\r' | b'\n') {
-                    *byte = b' ';
-                }
-            }
+            crate::blank(&mut source[position.start.offset..position.end.offset]);
         }
     } else if let Some(children) = node.children() {
         for child in children {
@@ -593,19 +731,35 @@ mod tests {
     use super::*;
 
     #[test]
-    fn candidate_matches_equal_a_search_per_candidate() {
-        let text = "aaaa aa:hover a:a:a aa a:hover 中a:hover文 aaaaa";
-        let candidates = [
-            "a", "aa", "aaa", "a:a", "a:hover", "aa:hover", "missing", "aa",
-        ]
-        .map(String::from);
-        let matches = candidate_matches(text, &candidates);
-        for (candidate, matches) in candidates.iter().zip(matches) {
-            let expected = text
-                .match_indices(candidate.as_str())
-                .map(|(start, _)| start..start + candidate.len())
-                .collect::<Vec<_>>();
-            assert_eq!(matches, expected, "{candidate}");
+    fn occurrences_are_tokens_not_substrings() {
+        for (source, content, expected) in [
+            (
+                "a.vue",
+                "<template><p class=\"flex inline-flex a\">flexible area</p><b class=\"flex\"/></template>",
+                vec![("flex", vec![20, 67]), ("a", vec![37])],
+            ),
+            (
+                "a.tsx",
+                "const b = <p className={'flex inline-flex flex'} />",
+                vec![("flex", vec![25, 42])],
+            ),
+            (
+                "a.astro",
+                "---\n// flex\n---\n<!-- flex --><p class=\"flex\">{'flex'}</p><style>.flex{}</style>",
+                vec![("flex", vec![39, 47])],
+            ),
+        ] {
+            let result = extract(source, content);
+            for (candidate, starts) in expected {
+                let found = result
+                    .occurrences
+                    .iter()
+                    .filter(|entry| entry.candidate == candidate)
+                    .map(|entry| (entry.range.start, entry.range_kind.as_str()))
+                    .collect::<Vec<_>>();
+                let starts = starts.into_iter().map(|start| (start, "token"));
+                assert_eq!(found, starts.collect::<Vec<_>>(), "{source}: {candidate}");
+            }
         }
     }
 
@@ -714,6 +868,49 @@ mod tests {
             ["block", "hidden", "flex", "grid", "inline", "p:2px"]
         );
         assert!(!result.candidates.contains(&"fg-".into()));
+    }
+
+    #[test]
+    fn whitespace_and_quotes_complete_the_classes_of_dynamic_strings() {
+        for (content, expected) in [
+            ("a = 'flex' + ' ' + b", vec!["flex"]),
+            ("a = 'flex' + ' ' + 'grid'", vec!["flex", "grid"]),
+            ("a = 'flex' + ' block'", vec!["flex", "block"]),
+            (
+                "a = x + ' flex' + '' + ' grid' + ` block`",
+                vec!["flex", "grid", "block"],
+            ),
+            ("a = x + 'flex ' + 'grid'", vec!["grid"]),
+            ("a = 'fg-' + '' + b + '-60' + ' ' + b", vec![]),
+            ("a = `fg-` + b", vec![]),
+            ("html`<p class=\"flex\">${x}</p>`", vec!["flex"]),
+            ("html`<p class=\"p-md flex\">${x}`", vec!["p-md", "flex"]),
+            ("html`<p id=${x} class=\"flex\"${y}>`", vec!["flex"]),
+            ("'<p class=\"flex\">' + name + '</p>'", vec!["flex"]),
+            ("html`<p class=\"fg-${x}-60\">${y}`", vec![]),
+        ] {
+            let result = extract("a.js", content);
+            assert!(result.diagnostics.is_empty(), "{:?}", result.diagnostics);
+            assert_eq!(result.candidates, expected, "{content}");
+        }
+    }
+
+    #[test]
+    fn unfinished_markdown_that_the_parser_rejects_is_a_parse_error() {
+        for (source, content) in [
+            ("a.md", "---\n\n1. <p"),
+            ("a.mdx", "1. ```\n*"),
+            ("a.mdx", "a<>\n-\n"),
+            ("a.mdx", "---\n\n>"),
+        ] {
+            let result = extract(source, content);
+            assert!(result.candidates.is_empty());
+            assert_eq!(
+                result.diagnostics[0].code,
+                ErrorCode::SourceParseError,
+                "{content:?}"
+            );
+        }
     }
 
     #[test]
@@ -860,6 +1057,33 @@ const tone = 'fg-red'
             .find(|occurrence| occurrence.candidate == "fg-red")
             .unwrap();
         assert_eq!(tone.extractor, "oxc");
+    }
+
+    #[test]
+    fn braces_in_mdx_strings_and_comments_do_not_end_expressions() {
+        for (content, expected) in [
+            ("<A b={['/a{b']} className=\"p:1px\" />", "p:1px"),
+            ("<A b={'}'} className=\"p:2px\" />\n\ntext", "p:2px"),
+            ("{/* { */ 'p:3px'}", "p:3px"),
+            ("{[ // }\n 'p:4px']}", "p:4px"),
+            ("a {/[}]/.test(x) && 'p:5px'} b", "p:5px"),
+            ("<A {...{ '{': 1, className: 'p:6px' }} />", "p:6px"),
+        ] {
+            let output = extract("a.mdx", content);
+            assert!(
+                output.diagnostics.is_empty(),
+                "{content}: {:?}",
+                output.diagnostics
+            );
+            assert!(
+                output.candidates.iter().any(|class| class == expected),
+                "{content}: {:?}",
+                output.candidates
+            );
+        }
+        // An expression that never ends is still an error, and found in bounded time.
+        let unfinished = format!("{{'{{' + [{}", "{a:'b'},".repeat(20_000));
+        assert_eq!(extract("a.mdx", &unfinished).diagnostics.len(), 1);
     }
 
     #[test]

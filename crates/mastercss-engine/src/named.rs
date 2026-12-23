@@ -185,15 +185,17 @@ fn class_diagnostics(source: &str, manifest: &Program) -> Vec<super::Diagnostic>
     for state in states {
         let state = state.strip_prefix('!').unwrap_or(&state);
         let selector = super::state::split_state_token(state).0;
-        if !selector.is_empty()
-            && super::state::selector_token_to_template(&selector, manifest)
-                .is_none_or(|template| !mastercss_lexer::valid_selector_structure(&template))
-        {
-            return vec![error(
-                super::ErrorCode::ClassSyntaxError,
-                format!("Invalid selector structure: {selector}"),
-            )];
+        if selector.is_empty() {
+            continue;
         }
+        let message = match super::state::selector_token_to_template(&selector, manifest) {
+            Some(template) if mastercss_lexer::valid_selector_structure(&template) => continue,
+            Some(_) => format!("Invalid selector structure: {selector}"),
+            None => format!(
+                "Invalid selector structure: {selector}. Start each branch with a combinator or a pseudo-class, attribute, class or id selector"
+            ),
+        };
+        return vec![error(super::ErrorCode::ClassSyntaxError, message)];
     }
     let mut explicit_layer = None;
     for token in super::state::split_state_token(state_source).1 {

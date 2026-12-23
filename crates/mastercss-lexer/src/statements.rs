@@ -4,26 +4,37 @@ use super::{
     scan_top_level_at_rules, utf16_to_byte_offset,
 };
 
+/// The end of the statement at-rule at `start`: past its semicolon or, as CSS ends
+/// the last statement of a file, past its last token. `None` for a block at-rule.
+fn css_statement_at_rule_end(source: &str, start: usize) -> Option<usize> {
+    let statement_end = find_css_statement_end(source, start);
+    match statement_end.reason {
+        CssStatementEndReason::Semicolon => Some(statement_end.end),
+        CssStatementEndReason::Block => None,
+        CssStatementEndReason::Eof => super::tokenize_css_syntax(&source[start..])
+            .last()
+            .map(|token| start + token.bytes.end),
+    }
+}
+
 pub fn find_css_import_statements(source: &str) -> Vec<CssImportStatement> {
     let mut imports = Vec::new();
     scan_top_level_at_rules(source, |start, name| {
         if name != "import" {
             return None;
         }
-        let statement_end = find_css_statement_end(source, start);
-        if statement_end.reason != CssStatementEndReason::Semicolon {
-            return None;
-        }
+        let end = css_statement_at_rule_end(source, start)?;
         imports.push(CssImportStatement {
             start: byte_to_utf16_offset(source, start).unwrap_or_default(),
-            end: byte_to_utf16_offset(source, statement_end.end).unwrap_or_default(),
-            statement: source[start..statement_end.end].to_owned(),
+            end: byte_to_utf16_offset(source, end).unwrap_or_default(),
+            statement: source[start..end].to_owned(),
         });
-        Some(statement_end.end)
+        Some(end)
     });
     imports
 }
 
+/// The URL an `@import` names, with its CSS escapes decoded.
 pub fn parse_css_import_source(statement: &str) -> Option<String> {
     use super::{CssSyntaxKind as Kind, tokenize_css_syntax};
     let tokens = tokenize_css_syntax(statement);
@@ -32,52 +43,58 @@ pub fn parse_css_import_source(statement: &str) -> Option<String> {
         return None;
     }
     match &tokens.get(1)?.kind {
-        Kind::String(_) => {
-            Some(statement[tokens[1].bytes.start + 1..tokens[1].bytes.end - 1].to_owned())
-        }
+        Kind::String(value) => Some(value.to_string()),
         Kind::Function(name) if name.eq_ignore_ascii_case("url") => {
             let close = tokens[1].close?;
-            if close == 3 && matches!(tokens[2].kind, Kind::String(_)) {
-                return Some(
-                    statement[tokens[2].bytes.start + 1..tokens[2].bytes.end - 1].to_owned(),
-                );
+            if close == 3
+                && let Kind::String(value) = &tokens[2].kind
+            {
+                return Some(value.to_string());
             }
             let value = statement[tokens[1].bytes.end..tokens[close].bytes.start].trim();
-            (!value.is_empty() && !value.chars().any(char::is_whitespace)).then(|| value.to_owned())
+            // Only the space that ends a hex escape can be inside an unquoted URL,
+            // whose escapes read as those of a string.
+            if value.is_empty() || !value.contains('\\') && value.chars().any(char::is_whitespace) {
+                return None;
+            }
+            match tokenize_css_syntax(&format!("\"{value}\"")).as_slice() {
+                [token] => match &token.kind {
+                    Kind::String(value) => Some(value.to_string()),
+                    _ => None,
+                },
+                _ => None,
+            }
         }
         _ => None,
     }
 }
 
+/// Top-level `@reference "…"` statements. Each `source` is its decoded string.
 pub fn find_css_reference_statements(source: &str) -> Vec<CssReferenceStatement> {
     let mut references = Vec::new();
     scan_top_level_at_rules(source, |start, name| {
         if name != "reference" {
             return None;
         }
-        let statement_end = find_css_statement_end(source, start);
-        if statement_end.reason != CssStatementEndReason::Semicolon {
-            return None;
-        }
-        let statement = &source[start..statement_end.end];
+        let end = css_statement_at_rule_end(source, start)?;
+        let statement = &source[start..end];
         let tokens = super::tokenize_css_syntax(statement);
-        let [_, value, semicolon] = tokens.as_slice() else {
-            return Some(statement_end.end);
+        let (_, prelude) = tokens.split_first()?;
+        let prelude = match prelude {
+            [prelude @ .., last] if last.kind == super::CssSyntaxKind::Delim(';') => prelude,
+            _ => prelude,
         };
-        let super::CssSyntaxKind::String(_) = &value.kind else {
-            return Some(statement_end.end);
-        };
-        let value = &statement[value.bytes.start + 1..value.bytes.end - 1];
-        if semicolon.kind != super::CssSyntaxKind::Delim(';') {
-            return Some(statement_end.end);
+        if let [value] = prelude
+            && let super::CssSyntaxKind::String(value) = &value.kind
+        {
+            references.push(CssReferenceStatement {
+                start: byte_to_utf16_offset(source, start).unwrap_or_default(),
+                end: byte_to_utf16_offset(source, end).unwrap_or_default(),
+                statement: statement.to_owned(),
+                source: value.to_string(),
+            });
         }
-        references.push(CssReferenceStatement {
-            start: byte_to_utf16_offset(source, start).unwrap_or_default(),
-            end: byte_to_utf16_offset(source, statement_end.end).unwrap_or_default(),
-            statement: statement.to_owned(),
-            source: value.to_string(),
-        });
-        Some(statement_end.end)
+        Some(end)
     });
     references
 }
@@ -176,16 +193,14 @@ pub fn find_standalone_css_directive_statements(
         ) {
             return None;
         }
-        let statement_end = find_css_statement_end(source, start);
-        if statement_end.reason != CssStatementEndReason::Semicolon {
-            return None;
-        }
-        let statement = &source[start..statement_end.end];
+        let end = css_statement_at_rule_end(source, start)?;
+        let statement = &source[start..end];
         let tokens = super::tokenize_css_syntax(statement);
-        let prelude = &statement[tokens[0].bytes.end..statement.len() - 1];
+        let prelude = &statement[tokens[0].bytes.end..];
+        let prelude = prelude.strip_suffix(';').unwrap_or(prelude);
         statements.push(StandaloneCssDirectiveStatement {
             start: byte_to_utf16_offset(source, start).unwrap_or_default(),
-            end: byte_to_utf16_offset(source, statement_end.end).unwrap_or_default(),
+            end: byte_to_utf16_offset(source, end).unwrap_or_default(),
             at_rule_name: name.to_owned(),
             name: name.to_owned(),
             statement: statement.to_owned(),
@@ -196,7 +211,7 @@ pub fn find_standalone_css_directive_statements(
                 .map(|word| word.to_ascii_lowercase())
                 .collect(),
         });
-        Some(statement_end.end)
+        Some(end)
     });
     statements
 }
@@ -231,8 +246,63 @@ pub fn has_master_css_manifest_entrypoint(source: &str) -> bool {
 }
 
 #[cfg(test)]
-mod quoted_string_tests {
-    use super::parse_quoted_strings;
+mod statement_tests {
+    use super::{
+        find_css_reference_statements, find_standalone_css_directive_statements,
+        has_master_css_manifest_entrypoint, parse_css_import_source, parse_quoted_strings,
+        remove_standalone_css_directives,
+    };
+
+    #[test]
+    fn statements_end_at_the_end_of_the_file() {
+        assert!(has_master_css_manifest_entrypoint(
+            "@import \"@master/css\"\n"
+        ));
+        let source = "/*é*/@reference \"./a.css\" /* end */ ";
+        let references = find_css_reference_statements(source);
+        assert_eq!(references.len(), 1);
+        assert_eq!((references[0].start, references[0].end), (5, 25));
+        assert_eq!(references[0].source, "./a.css");
+        for (source, args, modifiers) in [
+            ("@source not \"é\"", vec!["é"], vec!["not"]),
+            ("@safelist 'block' ", vec!["block"], vec![]),
+            ("@prune native", vec![], vec!["native"]),
+            // CSS closes a string the file ends in.
+            ("@source \"é", vec!["é"], vec![]),
+        ] {
+            let statements = find_standalone_css_directive_statements(source);
+            assert_eq!(statements.len(), 1, "{source}");
+            assert_eq!(statements[0].args, args, "{source}");
+            assert_eq!(statements[0].modifiers, modifiers, "{source}");
+            assert_eq!(remove_standalone_css_directives(source).0.trim(), "");
+        }
+        // A block is not a statement, wherever the file ends.
+        assert!(find_standalone_css_directive_statements("@source \"a\"{").is_empty());
+    }
+
+    #[test]
+    fn import_and_reference_sources_decode_escapes() {
+        for (statement, expected) in [
+            (r#"@import "@master\/css";"#, Some("@master/css")),
+            (r#"@import "\66oo.css";"#, Some("foo.css")),
+            (r#"@import url(\66 oo.css);"#, Some("foo.css")),
+            (r#"@import url("a\)b.css");"#, Some("a)b.css")),
+            ("@import url(a b.css);", None),
+            ("@import url();", None),
+            // The file ends inside the string, after a multi-byte character.
+            ("@import \"é", Some("é")),
+        ] {
+            assert_eq!(
+                parse_css_import_source(statement).as_deref(),
+                expected,
+                "{statement}"
+            );
+        }
+        assert_eq!(
+            find_css_reference_statements(r#"@reference "./a\20 b.css";"#)[0].source,
+            "./a b.css"
+        );
+    }
 
     #[test]
     fn quoted_strings_skip_comments_and_decode_escapes() {

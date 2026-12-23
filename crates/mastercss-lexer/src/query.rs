@@ -74,28 +74,6 @@ fn content(source: &str) -> Option<String> {
     (stack.is_empty() && quote.is_none() && !escaped && !comment).then_some(result)
 }
 
-/// Native preludes keep their token spelling, while rejecting definite top-level
-/// feature operators (which require a parenthesized feature).
-pub fn native_query_structure(source: &str) -> bool {
-    use crate::CssSyntaxKind as Kind;
-    if source.trim().is_empty() || native_content(source).is_none() {
-        return false;
-    }
-    let tokens = crate::tokenize_css_syntax(source);
-    let mut index = 0;
-    while index < tokens.len() {
-        let token = &tokens[index];
-        if matches!(
-            token.kind,
-            Kind::Delim('>' | '<' | '=' | ':' | ';' | '{' | '}')
-        ) {
-            return false;
-        }
-        index = token.close.map_or(index + 1, |close| close + 1);
-    }
-    true
-}
-
 /// A class query names one condition without the native group parentheses: `media(width>=50rem)`,
 /// `media(print)`, `supports(display:grid)`, `container(card_width>=40rem)`. The prelude is the
 /// native query the engine emits, with those parentheses restored.

@@ -207,7 +207,7 @@ fn scan_value(source: &str, start: usize, custom: bool) -> Result<ValueScan, &'s
                 }
             }
             ')' if top => {
-                return Ok(finish(cursor, &items));
+                return finish(cursor, &items);
             }
             ')' | ']' | '}' => {
                 if stack.pop() != Some(character) {
@@ -235,16 +235,20 @@ fn scan_value(source: &str, start: usize, custom: bool) -> Result<ValueScan, &'s
     Err("Unclosed native declaration")
 }
 
-fn finish(close: usize, items: &[Item]) -> ValueScan {
-    let important = match items {
-        [.., Item::Bang(value_end), Item::Important] => Some(*value_end),
-        _ => None,
+fn finish(close: usize, items: &[Item]) -> Result<ValueScan, &'static str> {
+    let (components, important) = match items {
+        [components @ .., Item::Bang(value_end), Item::Important] => (components, Some(*value_end)),
+        _ => (items, None),
     };
-    ValueScan {
+    // CSS drops a declaration with any other top-level `!`, custom properties included.
+    if components.iter().any(|item| matches!(item, Item::Bang(_))) {
+        return Err("A native declaration value holds `!` only in a trailing !important");
+    }
+    Ok(ValueScan {
         close,
         important,
-        significant: items.len() - if important.is_some() { 2 } else { 0 },
-    }
+        significant: components.len(),
+    })
 }
 
 pub(crate) fn skip_string(source: &str, start: usize) -> Result<usize, &'static str> {
@@ -562,10 +566,6 @@ mod tests {
             ("(color:red_!important)", ("color", "red", true, "")),
             ("(color:red_!_IMPORTANT)!", ("color", "red", true, "!")),
             (
-                "(color:red!\\_important)",
-                ("color", "red!\\_important", false, ""),
-            ),
-            (
                 "(flex:1_1_auto):hover",
                 ("flex", "1_1_auto", false, ":hover"),
             ),
@@ -584,6 +584,7 @@ mod tests {
                 ("--x", "var(--y,!important)", false, ""),
             ),
             ("(--x:!important)", ("--x", "", true, "")),
+            ("(--x:{a!b})", ("--x", "{a!b}", false, "")),
             ("(content:'\\'')", ("content", "'\\''", false, "")),
             (
                 "(width:calc(1px+(2px*3)))",
@@ -597,10 +598,6 @@ mod tests {
                 "(font-family:foo\\||!important)",
                 ("font-family", "foo\\|", true, ""),
             ),
-            ("(--x:a!important{})", ("--x", "a!important{}", false, "")),
-            ("(--x:a!{}important)", ("--x", "a!{}important", false, "")),
-            ("(--x:a!important[b])", ("--x", "a!important[b]", false, "")),
-            ("(--x:a!important(b))", ("--x", "a!important(b)", false, "")),
             (
                 "(color:red/*keep*/!important)",
                 ("color", "red/*keep*/", true, ""),
@@ -656,6 +653,17 @@ mod tests {
             "(background:url(a\u{7f}b))",
             "(background:url(a\u{1}b))",
             "(color:red)hover#x",
+            "(color:red!foo)",
+            "(color:red!)",
+            "(color:red!ie!important)",
+            "(--x:a!b)",
+            "(--x:a!important!important)",
+            // Only `!` and the word alone make importance; browsers drop these.
+            "(color:red!\\_important)",
+            "(--x:a!important{})",
+            "(--x:a!{}important)",
+            "(--x:a!important[b])",
+            "(--x:a!important(b))",
         ] {
             assert!(
                 parse_native_declaration(source).unwrap().is_err(),

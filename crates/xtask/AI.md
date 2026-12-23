@@ -9,7 +9,7 @@ Use `artifacts.rs` for build/staging, `codegen.rs` for generated contracts,
 `parity.rs` for parity ledgers, and `main.rs` only for command routing. Never edit a
 generated target to bypass codegen.
 
-`build-native` builds the native binding and CLI into `packages/binding/artifacts`
+`build-native` builds the native binding into `packages/binding/artifacts`
 with the `native-dev` profile, which turbo's `build:artifacts` runs for every local
 package build; `--release` uses `release` for staging and publishing. `native-dev` is
 release optimization without LTO, with incremental compilation: measured on the site,

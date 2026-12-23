@@ -7,6 +7,7 @@ use serde_json::Value;
 
 use crate::lower::Lowering;
 use crate::manifest_store::reference_value;
+use crate::syntax::blank_byte_order_mark;
 use crate::{
     CompileCssDirectivesResult, CompileNativeCssOptions, CompilerError, CssImportGraphRequest,
     CssStylesheetGraph, CssStylesheetNode, compile_css_directives, merge_extraction_policies,
@@ -181,7 +182,7 @@ pub fn compile_css_stylesheet_graph(
                         continue;
                     }
                     let (_, definitions) = mastercss_lexer::extract_top_level_at_rule_blocks(
-                        &request.graph.files[child],
+                        &blank_byte_order_mark(&request.graph.files[child]),
                         &crate::imports::IMPORTED_DEFINITION_DIRECTIVES,
                     );
                     let definitions = definitions
@@ -202,12 +203,13 @@ pub fn compile_css_stylesheet_graph(
             }
         }
     }
+    let mut notices = Vec::new();
     let mut parsed = Vec::with_capacity(graph.stylesheets.len());
     let mut native_slots = Vec::with_capacity(graph.stylesheets.len());
     for node in &graph.stylesheets {
         // Graph discovery removes references, but diagnostics and definition
         // ranges belong to the authored input, before any such removal.
-        let original_source = &request.graph.files[&node.id];
+        let original_source = &*blank_byte_order_mark(&request.graph.files[&node.id]);
         let relocated = request
             .resource_urls
             .as_ref()
@@ -223,7 +225,7 @@ pub fn compile_css_stylesheet_graph(
         let (mut result, mut slots) = crate::directives::compile_css_directives_with_slots(
             relocated
                 .as_ref()
-                .map_or(original_source.as_str(), |css| css.source.as_str()),
+                .map_or(original_source, |css| css.source.as_str()),
             &CompileNativeCssOptions {
                 from: node.id.clone(),
                 resource_owner: request.graph.resource_owners.get(&node.id).cloned(),
@@ -253,7 +255,7 @@ pub fn compile_css_stylesheet_graph(
         crate::output_mappings::refine_native_declaration_sources(
             relocated
                 .as_ref()
-                .map_or(original_source.as_str(), |css| css.source.as_str()),
+                .map_or(original_source, |css| css.source.as_str()),
             &mut refined,
         );
         let mut refined = refined.into_iter();
@@ -296,6 +298,11 @@ pub fn compile_css_stylesheet_graph(
             for definition in &mut result.definition_sources {
                 css.restore_reference(&original, &mut definition.source);
             }
+            for notice in &mut result.notices {
+                if let Some(reference) = &mut notice.source {
+                    css.restore_reference(&original, reference);
+                }
+            }
             for mapping in &mut result.native_mappings {
                 css.restore_reference(&original, &mut mapping.source);
             }
@@ -307,11 +314,13 @@ pub fn compile_css_stylesheet_graph(
                 css.restore_definition(&original, definition);
             }
         }
+        notices.append(&mut result.notices);
         parsed.push(result);
         native_slots.push(slots);
     }
 
     let mut combined = compile_css_directives("", &request.options)?;
+    combined.notices = notices;
     let mut input = CssDirectiveManifestInput::default();
     let mut all_definitions = Vec::new();
     let mut policies = Vec::new();

@@ -84,11 +84,15 @@ impl EngineSession {
         ))
     }
 
+    /// The keyframes the declarations of one rule use, also through a token they assign
+    /// for a rule of another class to animate with, as `(--animate-fade:pulse_1s)` does.
     pub(crate) fn declaration_animation_references(
         &self,
         declarations: &str,
     ) -> AnimationReferences {
         if !declarations.contains('\\')
+            && !declarations.starts_with("--")
+            && !declarations.contains(";--")
             && !declarations
                 .as_bytes()
                 .windows(9)
@@ -96,10 +100,30 @@ impl EngineSession {
         {
             return AnimationReferences::default();
         }
-        animation::analyze(
-            &stylesheet_declarations(&concat_text!("a{", declarations, "}")),
-            &self.compiled,
-        )
+        let declarations = stylesheet_declarations(&concat_text!("a{", declarations, "}"));
+        let mut references = animation::analyze(&declarations, &self.compiled);
+        for (name, value) in declarations {
+            let Some(name) = name.strip_prefix("--") else {
+                continue;
+            };
+            let animation_token = self
+                .compiled
+                .compiled_variables
+                .get(name)
+                .is_some_and(|variable| variable.namespace == "animate");
+            if !animation_token && !self.compiled.animation_variables.contains_key(name) {
+                continue;
+            }
+            let assigned = animation::analyze(&[("animation".into(), value)], &self.compiled);
+            // Any other custom property of a stylesheet may hold no animation at all.
+            references.retain_all |= animation_token && assigned.retain_all;
+            for name in assigned.names {
+                if !references.names.contains(&name) {
+                    references.names.push(name);
+                }
+            }
+        }
+        references
     }
 
     pub(crate) fn register_keyframes(&mut self, names: &[String], all: bool) {

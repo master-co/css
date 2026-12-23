@@ -90,40 +90,73 @@ interface GeneratedToolingWasmModule {
   }
 }
 
-let modulePromise: Promise<GeneratedToolingWasmModule> | undefined
-const initializedInputs = new WeakMap<object, NonNullable<InitToolingWasmOptions['input']>>()
 const defaultWasmURL = new URL('../artifacts/mastercss_binding_wasm_tooling_bg.wasm', import.meta.url)
+
+type ToolingWasmInput = RequestInfo | URL | Response | BufferSource | WebAssembly.Module
 
 export interface InitToolingWasmOptions {
   module?: object
-  input?: RequestInfo | URL | Response | BufferSource | WebAssembly.Module
+  input?: ToolingWasmInput
 }
 
-function sameInput(
-  left: NonNullable<InitToolingWasmOptions['input']>,
-  right: NonNullable<InitToolingWasmOptions['input']>
-) {
-  return left === right || String(left) === String(right)
+/** The input each module was given, and its initialization. */
+const initializations = new WeakMap<object, { input: ToolingWasmInput, ready: Promise<unknown> }>()
+
+function inputBytes(input: ToolingWasmInput) {
+  if (input instanceof ArrayBuffer) return new Uint8Array(input)
+  if (ArrayBuffer.isView(input)) return new Uint8Array(input.buffer, input.byteOffset, input.byteLength)
+}
+
+function inputURL(input: ToolingWasmInput) {
+  if (typeof input === 'string') return input
+  if (input instanceof URL) return input.href
+  if ('url' in input) return input.url
+}
+
+function sameInput(left: ToolingWasmInput, right: ToolingWasmInput) {
+  if (left === right) return true
+  const bytes = inputBytes(left)
+  const otherBytes = inputBytes(right)
+  if (bytes && otherBytes) {
+    if (bytes.length !== otherBytes.length) return false
+    for (let index = 0; index < bytes.length; index++) {
+      if (bytes[index] !== otherBytes[index]) return false
+    }
+    return true
+  }
+  const url = inputURL(left)
+  return Boolean(url) && url === inputURL(right)
 }
 
 async function initializeModule(
   module: GeneratedToolingWasmModule,
-  input: NonNullable<InitToolingWasmOptions['input']>
-) {
-  const initializedInput = initializedInputs.get(module)
-  if (initializedInput !== undefined) {
-    if (!sameInput(initializedInput, input)) {
-      throw new MasterCSSError({
-        code: 'WASM_INPUT_CONFLICT',
-        domain: 'binding',
-        message: 'A Master CSS tooling Wasm module cannot be initialized with two different inputs.'
-      })
+  input: ToolingWasmInput
+): Promise<GeneratedToolingWasmModule> {
+  const initialization = initializations.get(module)
+  if (!initialization) {
+    const ready = module.default({ module_or_path: input })
+    // Set before it settles: a second instantiation would replace the memory that
+    // sessions of the first point into.
+    initializations.set(module, { input, ready })
+    try {
+      await ready
+    } catch (cause) {
+      initializations.delete(module)
+      throw cause
     }
     return module
   }
-  await module.default({ module_or_path: input })
-  initializedInputs.set(module, input)
-  return module
+  if (sameInput(initialization.input, input)) {
+    await initialization.ready
+    return module
+  }
+  // A failed attempt leaves the module free for another input.
+  if (!await initialization.ready.then(() => true, () => false)) return await initializeModule(module, input)
+  throw new MasterCSSError({
+    code: 'WASM_INPUT_CONFLICT',
+    domain: 'binding',
+    message: 'A Master CSS tooling Wasm module cannot be initialized with two different inputs.'
+  })
 }
 
 async function importGeneratedModule(): Promise<GeneratedToolingWasmModule> {
@@ -132,20 +165,8 @@ async function importGeneratedModule(): Promise<GeneratedToolingWasmModule> {
 
 export async function initToolingWasm(options: InitToolingWasmOptions = {}) {
   try {
-    if (options.module) {
-      const module = options.module as GeneratedToolingWasmModule
-      return await initializeModule(module, options.input || defaultWasmURL)
-    }
-    if (options.input !== undefined) {
-      return await initializeModule(await importGeneratedModule(), options.input)
-    }
-    modulePromise ??= importGeneratedModule()
-      .then((module) => initializeModule(module, defaultWasmURL))
-      .catch((cause) => {
-        modulePromise = undefined
-        throw cause
-      })
-    return await modulePromise
+    const module = options.module as GeneratedToolingWasmModule | undefined
+    return await initializeModule(module ?? await importGeneratedModule(), options.input ?? defaultWasmURL)
   } catch (cause) {
     if (cause instanceof MasterCSSError) throw cause
     throw new MasterCSSError({

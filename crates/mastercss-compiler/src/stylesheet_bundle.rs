@@ -102,6 +102,7 @@ pub fn compose_css_bundle_graph(
     slot: &str,
     managed: &CssStylesheetGraph,
 ) -> Result<CssBundleGraph, CompilerError> {
+    let source = &*crate::syntax::blank_byte_order_mark(source);
     let tokens = tokenize_css_syntax(source);
     let statements = collect_css_syntax_statements(&tokens);
     let slot_tokens = tokenize_css_syntax(slot);
@@ -320,7 +321,8 @@ pub fn compose_css_bundle_graph(
                 let suffix = match name.as_str() {
                     "media" => format!(" {prelude}"),
                     "supports" => format!(" supports({prelude})"),
-                    "layer" if prelude.is_empty() => " layer".into(),
+                    // Only the at-keyword: a comment is not a layer name.
+                    "layer" if statement.tokens.len() == 1 => " layer".into(),
                     "layer" => format!(" layer({prelude})"),
                     _ => {
                         return Err(error(

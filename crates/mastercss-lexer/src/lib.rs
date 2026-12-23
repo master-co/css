@@ -25,13 +25,13 @@ mod selector;
 mod spaces;
 pub use query::{
     NativeQuery, canonical_native_content, decode_native_content, legacy_query, native_content,
-    native_query_structure, parse_native_query, query_requires_css,
+    parse_native_query, query_requires_css,
 };
 pub use selector::{
     DISTRIBUTED_SELECTOR_LIMIT, distribute_nesting_selector, has_pseudo_element, nest_selector,
     nesting_selector_ranges, replace_class_selector, replace_nesting_selector,
     replace_rule_class_selector, selector_class_names, split_selector_list, unknown_pseudos,
-    valid_mode_name, valid_mode_selector, valid_selector_structure,
+    valid_nested_selector_structure, valid_selector_structure,
 };
 pub use spaces::single_underscore as is_space_underscore;
 
@@ -93,20 +93,6 @@ pub struct CssDirectiveRange {
     pub prelude_range: SourceRange,
     pub block_range: Option<SourceRange>,
     pub quoted_string_ranges: Vec<CssQuotedStringRange>,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct CssFunction {
-    pub body: String,
-    pub end: u32,
-    pub text: String,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct CssDeclarationRange {
-    pub property_range: SourceRange,
-    pub value_range: SourceRange,
-    pub terminator_range: Option<SourceRange>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
@@ -274,25 +260,23 @@ mod class_list;
 mod css_syntax;
 mod directives;
 mod escape;
-mod functions;
 mod statements;
 mod variables;
 
 pub(crate) use at_rules::{find_css_statement_end, scan_top_level_at_rules};
-pub(crate) use variables::skip_css_string_or_comment;
 
 pub use at_rules::extract_top_level_at_rule_blocks;
-pub use class_list::{collect_class_list_cursor_ranges, collect_class_list_token_ranges};
+pub use class_list::collect_class_list_token_ranges;
 pub use css_syntax::{
     CssSyntaxKind, CssSyntaxStatement, CssSyntaxToken, collect_css_syntax_statements,
     is_name_code_point, leading_declaration_name, tokenize_css_syntax,
 };
 pub use directives::{
-    MASTER_CSS_DIRECTIVE_NAMES, find_css_directive_ranges, is_keyframe_safelist,
-    keyframe_safelist_diagnostics,
+    CssWithoutLineComments, MASTER_CSS_DIRECTIVE_NAMES, find_css_directive_ranges,
+    find_scss_directive_ranges, is_keyframe_safelist, keyframe_safelist_diagnostics,
+    remove_css_line_comments,
 };
-pub use escape::{css_escape, escape_regexp};
-pub use functions::{collect_css_declaration_ranges, read_css_function};
+pub use escape::css_escape;
 pub use statements::{
     find_css_import_statements, find_css_reference_statements,
     find_standalone_css_directive_statements, has_master_css_manifest_entrypoint,

@@ -5,14 +5,14 @@ use mastercss_engine::{
     EngineError, EngineSession, UtilityMatcherType,
 };
 use mastercss_lexer::{
-    CssDirectiveRange, collect_class_list_token_ranges, find_css_directive_ranges, utf16_len,
-    utf16_to_byte_offset,
+    CssDirectiveRange, collect_class_list_token_ranges, find_css_directive_ranges,
+    find_scss_directive_ranges, utf16_len, utf16_to_byte_offset,
 };
 use mastercss_schema::{
     GeneratedRuleIr, LANGUAGE_BATCH_VERSION, NativeDeclarationCandidateIr, SourceRange,
 };
 use serde::{Deserialize, Serialize};
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::sync::OnceLock;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -20,6 +20,7 @@ use std::sync::OnceLock;
 pub struct ClassListContextIr {
     pub start: u32,
     pub end: u32,
+    /// The characters a backslash escapes. `&` stands for HTML character references.
     #[serde(default)]
     pub unescape: Vec<String>,
 }
@@ -64,6 +65,29 @@ pub struct LanguageDocumentSettingsIr {
     pub class_functions: Vec<String>,
     #[serde(default)]
     pub class_declarations: Vec<String>,
+    /// The delimiters of each class binding, or `false` for one to leave out.
+    #[serde(default)]
+    pub class_attribute_bindings: BTreeMap<String, ClassBindingDelimitersIr>,
+    /// Leave out strings passed to a function that is not a class function. They
+    /// look like class lists, but a fix could change a key or a message.
+    #[serde(default)]
+    pub known_calls_only: bool,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(untagged)]
+pub enum ClassBindingDelimitersIr {
+    Delimiters(String, String),
+    Disabled(bool),
+}
+
+impl ClassBindingDelimitersIr {
+    pub(crate) fn open(&self) -> Option<char> {
+        match self {
+            Self::Delimiters(open, _) => open.chars().next(),
+            Self::Disabled(_) => None,
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -87,7 +111,19 @@ pub struct FormatDirectivesRequestIr {
     #[serde(default)]
     pub range: Option<SourceRange>,
     #[serde(default)]
-    pub style_ranges: Vec<SourceRange>,
+    pub style_ranges: Vec<StyleRangeIr>,
+    /// Whether the source has the `//` comments of Sass and Less.
+    #[serde(default)]
+    pub line_comments: bool,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct StyleRangeIr {
+    pub start: u32,
+    pub end: u32,
+    #[serde(default)]
+    pub line_comments: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -269,6 +305,22 @@ fn canonical_mdn_property(name: &str) -> &str {
         }
     }
     name
+}
+
+/// Whether a property takes a color outside of functions. Unknown and custom
+/// properties may. A known property that the completion registry leaves out has
+/// no keyword at all, such as `opacity`.
+pub(crate) fn accepts_named_color(property: &str) -> bool {
+    let property = property.to_ascii_lowercase();
+    let properties = &mdn_completion_registry().properties;
+    property.ends_with("color")
+        || properties
+            .get(&property)
+            .or_else(|| properties.get(canonical_mdn_property(&property)))
+            .map_or_else(
+                || !mastercss_schema::is_listed_native_css_property(&property),
+                |values| values.iter().any(|value| value.label == "red"),
+            )
 }
 
 fn augment_completion_entries(entries: &mut Vec<LanguageCompletionEntryIr>) {
@@ -457,10 +509,12 @@ pub use completion::{
 mod document_index;
 pub use analysis::PreparedDocumentIr;
 use document_index::DocumentIndex;
+mod class_lists;
 mod document;
 mod element_groups;
 pub use element_groups::{ClassListGroupIr, GroupedClassListIr};
 mod formatting;
+mod matcher;
 mod positions;
 mod semantic_tokens;
 mod session;

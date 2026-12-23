@@ -20,6 +20,53 @@ test('keys explicit tooling modules by their initialization input', async () => 
   })
 })
 
+test('initializes a tooling module once for concurrent callers', async () => {
+  let finish = () => {}
+  const module = {
+    default: vi.fn(() => new Promise<object>((resolve) => {
+      finish = () => resolve({})
+    }))
+  }
+  const input = new Uint8Array([1])
+  const same = [initToolingWasm({ module, input }), initToolingWasm({ module, input: input.slice() })]
+  const other = initToolingWasm({ module, input: new Uint8Array([2]) })
+  await vi.waitFor(() => expect(module.default).toHaveBeenCalled())
+  finish()
+  expect(await Promise.all(same)).toEqual([module, module])
+  await expect(other).rejects.toMatchObject({ code: 'WASM_INPUT_CONFLICT' })
+  expect(module.default).toHaveBeenCalledTimes(1)
+})
+
+test('initializes a tooling module again after a failed attempt', async () => {
+  const module = {
+    default: vi.fn(async (input: { module_or_path: unknown }) => {
+      if (input.module_or_path === bad) throw new TypeError('bad module')
+      return {}
+    })
+  }
+  const bad = new Uint8Array([1])
+  const failed = initToolingWasm({ module, input: bad })
+  const other = initToolingWasm({ module, input: new Uint8Array([2]) })
+  await expect(failed).rejects.toMatchObject({ code: 'WASM_LOAD_FAILED' })
+  expect(await other).toBe(module)
+})
+
+test('compares a tooling module\'s inputs by their kind', async () => {
+  const bytes = (...values: number[]) => new Uint8Array(values)
+  const url = 'https://example.test/a.wasm'
+  for (const [first, equal, different] of [
+    [bytes(1, 2).buffer, bytes(1, 2).buffer, bytes(1, 3).buffer],
+    [bytes(0, 1, 2).subarray(1), new DataView(bytes(1, 2).buffer), bytes(0, 1, 2)],
+    [new URL(url), url, new URL('b.wasm', url)],
+    [new Request(url), new Request(url), new Request(`${url}?b`)]
+  ]) {
+    const module = { default: vi.fn(async () => ({})) }
+    await initToolingWasm({ module, input: first })
+    await initToolingWasm({ module, input: equal })
+    await expect(initToolingWasm({ module, input: different })).rejects.toMatchObject({ code: 'WASM_INPUT_CONFLICT' })
+  }
+})
+
 test('normalizes tooling Wasm initialization failures', async () => {
   const cause = new TypeError('fetch failed')
   await expect(initToolingWasm({

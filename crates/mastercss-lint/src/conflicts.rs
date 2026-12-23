@@ -11,6 +11,7 @@ impl ClassDescriptor {
             matched: false,
             rule: None,
             valid_for_conflicts: false,
+            important: false,
             properties: Vec::new(),
             declarations: Vec::new(),
             group: UNKNOWN_PROPERTY_GROUP_ORDER,
@@ -28,7 +29,12 @@ impl ClassDescriptor {
         let Some(rule) = rule else {
             return Self::unknown(class_name);
         };
-        let declarations = collect_rule_declarations(&rule.text);
+        let mut important = false;
+        let mut normal = false;
+        let declarations = rule_declarations(&rule.text, |declaration_important| {
+            important |= declaration_important;
+            normal |= !declaration_important;
+        });
         let mut properties = declarations
             .iter()
             .map(|(property, _)| property.clone())
@@ -47,12 +53,16 @@ impl ClassDescriptor {
         } else {
             2
         };
-        let valid_for_conflicts = valid_for_conflicts && rule_count == 1 && rule.nodes.len() <= 1;
+        let valid_for_conflicts = valid_for_conflicts
+            && rule_count == 1
+            && rule.nodes.len() <= 1
+            && !(important && normal);
         Self {
             class_name: class_name.to_owned(),
             matched: true,
             rule: Some(rule),
             valid_for_conflicts,
+            important,
             properties,
             declarations,
             group,
@@ -111,12 +121,25 @@ pub(crate) fn compare_descriptors(left: &ClassDescriptor, right: &ClassDescripto
         .then_with(|| left.class_name.cmp(&right.class_name))
 }
 
+/// The order in which matched rules of one scope win: an important declaration
+/// beats every normal one, whatever their order in the style sheet.
+pub(crate) fn compare_cascade(left: &ClassDescriptor, right: &ClassDescriptor) -> Ordering {
+    left.important.cmp(&right.important).then_with(|| {
+        left.rule
+            .as_ref()
+            .zip(right.rule.as_ref())
+            .map_or(Ordering::Equal, |(left, right)| {
+                mastercss_engine::compare_rule_priority(left, right)
+            })
+    })
+}
+
 pub(crate) fn find_conflicts(descriptors: &[ClassDescriptor]) -> Vec<ClassConflictIr> {
     // HTML class order does not select the CSS winner. Keep display sorting
     // separate from engine cascade order and report the actually shadowed rule.
     let mut descriptors = descriptors.iter().collect::<Vec<_>>();
     descriptors.sort_by(|left, right| match (&left.rule, &right.rule) {
-        (Some(left), Some(right)) => mastercss_engine::compare_rule_priority(left, right),
+        (Some(_), Some(_)) => compare_cascade(left, right),
         (None, None) => left.class_name.cmp(&right.class_name),
         (None, Some(_)) => Ordering::Greater,
         (Some(_), None) => Ordering::Less,
@@ -203,6 +226,11 @@ pub(crate) fn layer_order(layer: UtilityLayerName) -> u8 {
 }
 
 pub(crate) fn collect_rule_declarations(text: &str) -> Vec<(String, String)> {
+    rule_declarations(text, |_| {})
+}
+
+/// The declarations of a rule without `!important`, which `importance` receives.
+fn rule_declarations(text: &str, mut importance: impl FnMut(bool)) -> Vec<(String, String)> {
     let mut declarations = Vec::new();
     let mut stack = Vec::new();
     let mut quote = None;
@@ -237,10 +265,9 @@ pub(crate) fn collect_rule_declarations(text: &str) -> Vec<(String, String)> {
                     continue;
                 };
                 let property = property.trim();
-                let value = value
-                    .trim()
-                    .strip_suffix("!important")
-                    .unwrap_or(value.trim());
+                let normal = value.trim().strip_suffix("!important");
+                let value = normal.unwrap_or(value.trim());
+                importance(normal.is_some());
                 if !property.is_empty()
                     && !declarations
                         .iter()

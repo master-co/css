@@ -205,8 +205,11 @@ export function parseNativeDeclaration(source: string): NativeDeclarationHead | 
   const [close, items] = scan
   const bang = items.length >= 2 && items[items.length - 1] === IMPORTANT_ITEM ? items[items.length - 2] : -1
   const important = bang >= 0
+  const components = important ? items.length - 2 : items.length
+  // CSS drops a declaration with any other top-level `!`, custom properties included.
+  for (let index = 0; index < components; index++) if (items[index] >= 0) return null
   const valueEnd = important ? Math.max(bang, start) : close
-  if (!custom && items.length === (important ? 2 : 0)) return null
+  if (!custom && !components) return null
   const suffixStart = close + 1
   if (suffixStart < source.length && !isClassSuffixStart(source[suffixStart])) return null
   return { property, value: [start, valueEnd], important, suffixStart }
@@ -411,8 +414,8 @@ export function splitTopLevel(source: string, delimiter: string) {
 
 /** Splits a state token into its selector and the conditions after each top-level `@`. */
 export function splitStateToken(stateToken: string): [selector: string, conditions: string[]] {
-  const parts = splitTopLevel(stateToken, '@')
-  return [parts[0], parts.slice(1).filter((condition, index) => condition || index < parts.length - 2)]
+  const [selector, ...conditions] = splitTopLevel(stateToken, '@')
+  return [selector, conditions]
 }
 
 export interface FunctionalClassHead {

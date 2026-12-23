@@ -2,7 +2,7 @@
 //! and its class binding, so lint can compare classes across them.
 
 use super::*;
-use crate::document::collect_nested_string_contexts;
+use crate::class_lists::{Names, expression_class_lists};
 
 /// A class list of an element, as the same range `classPositions` report.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -33,6 +33,7 @@ pub(crate) fn collect_class_list_groups(
     }
     let bytes = source.as_bytes();
     let lower = source.to_ascii_lowercase();
+    let names = Names::default();
     let mut groups = Vec::new();
     let mut index = 0;
     while index < bytes.len() {
@@ -110,34 +111,23 @@ pub(crate) fn collect_class_list_groups(
                 }
             } else if BOUND_CLASS_ATTRIBUTES.contains(&attribute) {
                 bound = true;
-                let mut contexts = Vec::new();
-                collect_nested_string_contexts(
-                    source,
-                    positions,
-                    value_start,
-                    value_end,
-                    &mut contexts,
-                );
-                for context in contexts
+                for list in expression_class_lists(source, value_start..value_end, &names)
                     .into_iter()
-                    .filter(|context| context.start < context.end)
+                    .filter(|list| list.start < list.end)
                 {
                     let (Some(start), Some(end)) = (
-                        positions.utf16_to_byte(context.start),
-                        positions.utf16_to_byte(context.end),
+                        positions.byte_to_utf16(list.start),
+                        positions.byte_to_utf16(list.end),
                     ) else {
                         continue;
                     };
                     lists.push(GroupedClassListIr {
-                        range: SourceRange {
-                            start: context.start,
-                            end: context.end,
-                        },
+                        range: SourceRange { start, end },
                         conditional: !unconditional_literal(
                             source,
                             value_start..value_end,
-                            start,
-                            end,
+                            list.start,
+                            list.end,
                         ),
                     });
                 }

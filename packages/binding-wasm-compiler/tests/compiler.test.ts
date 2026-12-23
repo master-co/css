@@ -32,6 +32,55 @@ test('keys explicit compiler modules by their initialization input', async () =>
   })
 })
 
+test('initializes a compiler module once for concurrent callers', async () => {
+  let finish = () => {}
+  const module = {
+    default: vi.fn(() => new Promise<object>((resolve) => {
+      finish = () => resolve({})
+    })),
+    bindingInfo: () => ({})
+  }
+  const input = new Uint8Array([1])
+  const same = [initCompilerWasm({ module, input }), initCompilerWasm({ module, input: input.slice() })]
+  const other = initCompilerWasm({ module, input: new Uint8Array([2]) })
+  await vi.waitFor(() => expect(module.default).toHaveBeenCalled())
+  finish()
+  expect(await Promise.all(same)).toEqual([module, module])
+  await expect(other).rejects.toMatchObject({ code: 'WASM_INPUT_CONFLICT' })
+  expect(module.default).toHaveBeenCalledTimes(1)
+})
+
+test('initializes a compiler module again after a failed attempt', async () => {
+  const module = {
+    default: vi.fn(async (input: { module_or_path: unknown }) => {
+      if (input.module_or_path === bad) throw new TypeError('bad module')
+      return {}
+    }),
+    bindingInfo: () => ({})
+  }
+  const bad = new Uint8Array([1])
+  const failed = initCompilerWasm({ module, input: bad })
+  const other = initCompilerWasm({ module, input: new Uint8Array([2]) })
+  await expect(failed).rejects.toMatchObject({ code: 'WASM_LOAD_FAILED' })
+  expect(await other).toBe(module)
+})
+
+test('compares a compiler module\'s inputs by their kind', async () => {
+  const bytes = (...values: number[]) => new Uint8Array(values)
+  const url = 'https://example.test/a.wasm'
+  for (const [first, equal, different] of [
+    [bytes(1, 2).buffer, bytes(1, 2).buffer, bytes(1, 3).buffer],
+    [bytes(0, 1, 2).subarray(1), new DataView(bytes(1, 2).buffer), bytes(0, 1, 2)],
+    [new URL(url), url, new URL('b.wasm', url)],
+    [new Request(url), new Request(url), new Request(`${url}?b`)]
+  ]) {
+    const module = { default: vi.fn(async () => ({})), bindingInfo: () => ({}) }
+    await initCompilerWasm({ module, input: first })
+    await initCompilerWasm({ module, input: equal })
+    await expect(initCompilerWasm({ module, input: different })).rejects.toMatchObject({ code: 'WASM_INPUT_CONFLICT' })
+  }
+})
+
 test('normalizes compiler Wasm initialization failures', async () => {
   const cause = new TypeError('fetch failed')
   await expect(initCompilerWasm({

@@ -5,8 +5,9 @@ fn bh_0013_unicode_before_a_long_line_string_does_not_panic() {
     let session = LanguageSession::create(r#"{"version":6,"languageVersion":18}"#).unwrap();
     for unicode in ["é", "中", "😀", "e\u{301}"] {
         for padding in 0..4 {
+            // `éclsx` would be a function of its own.
             let source = format!(
-                "{}{}clsx(\"block\")",
+                "{}{};clsx(\"block\")",
                 unicode.repeat(300),
                 " ".repeat(padding)
             );

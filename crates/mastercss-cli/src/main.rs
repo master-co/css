@@ -8,6 +8,7 @@ use serde_json::Value;
 use std::collections::HashSet;
 use std::env;
 use std::fs;
+use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
@@ -60,12 +61,10 @@ fn binary_info() -> mastercss_schema::BindingInfo<'static> {
 }
 
 fn print_json(value: &impl Serialize) -> Result<(), CliError> {
-    println!(
-        "{}",
-        serde_json::to_string(value)
-            .map_err(|error| CliError::new("CLI_SERIALIZATION_FAILED", error.to_string()))?
-    );
-    Ok(())
+    write_stdout(
+        &serde_json::to_string(value)
+            .map_err(|error| CliError::new("CLI_SERIALIZATION_FAILED", error.to_string()))?,
+    )
 }
 
 fn self_test() -> Result<(), CliError> {
@@ -88,11 +87,11 @@ fn self_test() -> Result<(), CliError> {
     })
 }
 
-fn print_help() {
-    println!(
+fn print_help() -> Result<(), CliError> {
+    write_stdout(&format!(
         "mcss {}\n\nUsage: mcss [OPTIONS] [source paths...]\n\nOptions:\n  -o, --output <path>  Specify the CSS output path [default: master.css]\n      --no-export      Print only CSS results\n  -v, --verbose <N>   Verbose logging level [default: 1]\n      --binding-info  Print native ABI and schema versions\n      --self-test     Run an engine/load smoke test\n  -V, --version       Print version\n  -h, --help          Print help\n\nCommands kept in the Node host during migration:\n  lint, inspect, --watch",
         env!("CARGO_PKG_VERSION")
-    );
+    ))
 }
 
 fn parse_scan_args(args: &[String]) -> Result<ScanArgs, CliError> {
@@ -100,6 +99,16 @@ fn parse_scan_args(args: &[String]) -> Result<ScanArgs, CliError> {
     let mut output = PathBuf::from(DEFAULT_OUTPUT);
     let mut export = true;
     let mut verbose = 1;
+    // `--output=site.css` is `--output site.css`.
+    let args = args
+        .iter()
+        .flat_map(|arg| match arg.split_once('=') {
+            Some((name @ ("--output" | "--verbose" | "--binding"), value)) => {
+                vec![name.to_owned(), value.to_owned()]
+            }
+            _ => vec![arg.clone()],
+        })
+        .collect::<Vec<_>>();
     let mut index = 0;
     while index < args.len() {
         match args[index].as_str() {
@@ -165,16 +174,41 @@ fn parse_scan_args(args: &[String]) -> Result<ScanArgs, CliError> {
     })
 }
 
+/// Expand `{a,b}` alternatives, which may nest.
 fn expand_braces(pattern: &str) -> Vec<String> {
     let Some(open) = pattern.find('{') else {
         return vec![pattern.to_owned()];
     };
-    let Some(relative_close) = pattern[open + 1..].find('}') else {
+    let mut depth = 0;
+    let mut choices = Vec::new();
+    let mut start = open + 1;
+    let mut close = None;
+    for (index, character) in pattern
+        .char_indices()
+        .skip_while(|(index, _)| *index < open)
+    {
+        match character {
+            '{' => depth += 1,
+            ',' if depth == 1 => {
+                choices.push(&pattern[start..index]);
+                start = index + 1;
+            }
+            '}' => {
+                depth -= 1;
+                if depth == 0 {
+                    choices.push(&pattern[start..index]);
+                    close = Some(index);
+                    break;
+                }
+            }
+            _ => {}
+        }
+    }
+    let Some(close) = close else {
         return vec![pattern.to_owned()];
     };
-    let close = open + 1 + relative_close;
-    pattern[open + 1..close]
-        .split(',')
+    choices
+        .into_iter()
         .flat_map(|choice| {
             expand_braces(&format!(
                 "{}{}{}",
@@ -186,28 +220,44 @@ fn expand_braces(pattern: &str) -> Vec<String> {
         .collect()
 }
 
+/// Match a project-relative path. `**` spans directories only as a whole
+/// segment, so `**/page.html` does not select `homepage.html`.
 fn glob_matches(pattern: &str, path: &str) -> bool {
-    fn matches(pattern: &[u8], path: &[u8]) -> bool {
-        if pattern.is_empty() {
-            return path.is_empty();
-        }
-        if pattern.starts_with(b"**") {
-            let remaining = &pattern[2..];
-            if matches(remaining.strip_prefix(b"/").unwrap_or(remaining), path) {
-                return true;
-            }
-            return !path.is_empty() && matches(pattern, &path[1..]);
-        }
-        match pattern[0] {
-            b'*' => {
-                matches(&pattern[1..], path)
-                    || (!path.is_empty() && path[0] != b'/' && matches(pattern, &path[1..]))
-            }
-            b'?' => !path.is_empty() && path[0] != b'/' && matches(&pattern[1..], &path[1..]),
-            value => !path.is_empty() && value == path[0] && matches(&pattern[1..], &path[1..]),
+    fn segment_matches(pattern: &[char], name: &[char]) -> bool {
+        match pattern.split_first() {
+            None => name.is_empty(),
+            Some(('*', rest)) => (0..=name.len()).any(|skip| segment_matches(rest, &name[skip..])),
+            Some((expected, rest)) => name.split_first().is_some_and(|(character, name)| {
+                (*expected == '?' || expected == character) && segment_matches(rest, name)
+            }),
         }
     }
-    matches(pattern.as_bytes(), path.as_bytes())
+    fn matches(pattern: &[&str], path: &[&str]) -> bool {
+        match pattern.split_first() {
+            None => path.is_empty(),
+            Some((&"**", rest)) => (0..=path.len()).any(|skip| matches(rest, &path[skip..])),
+            Some((segment, rest)) => path.split_first().is_some_and(|(name, path)| {
+                segment_matches(
+                    &segment.chars().collect::<Vec<_>>(),
+                    &name.chars().collect::<Vec<_>>(),
+                ) && matches(rest, path)
+            }),
+        }
+    }
+    matches(
+        &pattern.split('/').collect::<Vec<_>>(),
+        &path.split('/').collect::<Vec<_>>(),
+    )
+}
+
+/// Write to standard output. A reader such as `head` may close the pipe early.
+fn write_stdout(text: &str) -> Result<(), CliError> {
+    match writeln!(std::io::stdout().lock(), "{text}") {
+        Err(error) if error.kind() != std::io::ErrorKind::BrokenPipe => {
+            Err(CliError::new("CLI_OUTPUT_FAILED", error.to_string()))
+        }
+        _ => Ok(()),
+    }
 }
 
 fn normalize_path(path: &Path) -> String {
@@ -223,10 +273,12 @@ fn resolve_source_files(cwd: &Path, patterns: &[String]) -> Vec<PathBuf> {
     let expanded_patterns = patterns
         .iter()
         .flat_map(|pattern| expand_braces(&pattern.replace('\\', "/")))
+        .map(|pattern| pattern.trim_start_matches("./").to_owned())
         .collect::<Vec<_>>();
     let mut files = Vec::new();
-    for pattern in &expanded_patterns {
-        let direct = cwd.join(pattern);
+    // A name may itself hold braces, as `routes/{id}.html`.
+    for pattern in patterns.iter().chain(&expanded_patterns) {
+        let direct = cwd.join(pattern.trim_start_matches("./"));
         if direct.is_file() {
             files.push(direct);
         }
@@ -322,7 +374,7 @@ fn run_scan(args: ScanArgs) -> Result<(), CliError> {
             eprintln!("{} exported {} B", output.display(), css.len());
         }
     } else {
-        println!("{css}");
+        write_stdout(&css)?;
     }
     Ok(())
 }
@@ -330,13 +382,9 @@ fn run_scan(args: ScanArgs) -> Result<(), CliError> {
 fn run() -> Result<(), CliError> {
     let args = env::args().skip(1).collect::<Vec<_>>();
     match args.as_slice() {
-        [flag] if flag == "--help" || flag == "-h" => {
-            print_help();
-            Ok(())
-        }
+        [flag] if flag == "--help" || flag == "-h" => print_help(),
         [flag] if flag == "--version" || flag == "-V" => {
-            println!("mcss {}", env!("CARGO_PKG_VERSION"));
-            Ok(())
+            write_stdout(concat!("mcss ", env!("CARGO_PKG_VERSION")))
         }
         [flag] if flag == "--binding-info" => print_json(&binary_info()),
         [flag] if flag == "--self-test" => self_test(),
@@ -380,5 +428,18 @@ mod tests {
                 .any(|pattern| glob_matches(pattern, "src/a/b.tsx"))
         );
         assert!(!glob_matches("src/**/*.ts", "test/a.ts"));
+        assert!(glob_matches("**/page.html", "page.html"));
+        assert!(glob_matches("**/page.html", "src/a/page.html"));
+        assert!(!glob_matches("**/page.html", "src/homepage.html"));
+        assert!(!glob_matches("src/*.html", "src/a/page.html"));
+    }
+
+    #[test]
+    fn expands_nested_braces() {
+        assert_eq!(
+            expand_braces("{a,b/{c,d}}.{ts,tsx}"),
+            ["a.ts", "a.tsx", "b/c.ts", "b/c.tsx", "b/d.ts", "b/d.tsx"]
+        );
+        assert_eq!(expand_braces("a/{b"), ["a/{b"]);
     }
 }
