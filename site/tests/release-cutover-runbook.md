@@ -49,7 +49,7 @@ For the Pages Git source, use the production delivery branch `pages-stable`, dis
 | Cloudflare build variable | Value |
 | --- | --- |
 | `NODE_VERSION` | The exact release in `.nvmrc`; the build image installs the `.nvmrc` release, which CI also uses |
-| `BUN_VERSION` | `1.4.4` |
+| `BUN_VERSION` | `1.5.0` |
 | `SKIP_DEPENDENCY_INSTALL` | `1`; the hosted script runs the frozen install itself |
 | `MASTER_CSS_PAGES_PROJECT` | That project's actual name |
 | `MASTER_CSS_PAGES_SUBDOMAIN` | That project's actual `pages.dev` subdomain |

@@ -13,7 +13,7 @@ const loader = pathToFileURL(createRequire(import.meta.url).resolve('tsx')).href
 function project(root: string) {
   mkdirSync(root)
   writeFileSync(join(root, 'package.json'), JSON.stringify({ name: 'command-options-fixture', type: 'module',
-    packageManager: 'bun@1.4.4', dependencies: { next: '*' } }))
+    packageManager: 'bun@1.5.0', dependencies: { next: '*' } }))
   writeFileSync(join(root, 'next.config.mjs'), 'export default {}\n')
   writeFileSync(join(root, 'AGENTS.md'), 'Existing project guidance.\n')
 }

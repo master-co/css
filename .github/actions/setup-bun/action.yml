@@ -33,22 +33,22 @@ runs:
         node-version-file: ${{ inputs.node-version == '' && '.nvmrc' || '' }}
     - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
       with:
-        bun-version: "1.4.4"
+        bun-version: "1.5.0"
     - if: ${{ inputs.install == 'true' }}
       uses: actions/cache@v6
       with:
         path: ~/.bun/install/cache
-        key: ${{ runner.os }}-${{ runner.arch }}-bun-1.4.4-${{ hashFiles('bun.lock') }}
+        key: ${{ runner.os }}-${{ runner.arch }}-bun-1.5.0-${{ hashFiles('bun.lock') }}
         restore-keys: |
-          ${{ runner.os }}-${{ runner.arch }}-bun-1.4.4-
+          ${{ runner.os }}-${{ runner.arch }}-bun-1.5.0-
     - if: ${{ inputs.turbo-cache == 'true' }}
       uses: actions/cache/restore@v6
       with:
         path: .turbo/cache
-        key: ${{ runner.os }}-${{ runner.arch }}-bun-1.4.4-turbo-${{ inputs.turbo-cache-scope }}-${{ github.ref_name }}-
+        key: ${{ runner.os }}-${{ runner.arch }}-bun-1.5.0-turbo-${{ inputs.turbo-cache-scope }}-${{ github.ref_name }}-
         restore-keys: |
-          ${{ runner.os }}-${{ runner.arch }}-bun-1.4.4-turbo-${{ inputs.turbo-cache-scope }}-${{ github.ref_name }}-
-          ${{ runner.os }}-${{ runner.arch }}-bun-1.4.4-turbo-${{ inputs.turbo-cache-scope }}-
+          ${{ runner.os }}-${{ runner.arch }}-bun-1.5.0-turbo-${{ inputs.turbo-cache-scope }}-${{ github.ref_name }}-
+          ${{ runner.os }}-${{ runner.arch }}-bun-1.5.0-turbo-${{ inputs.turbo-cache-scope }}-
     - if: ${{ inputs.install == 'true' && inputs.frozen-lockfile == 'true' }}
       shell: bash
       run: bun install --frozen-lockfile --prefer-offline ${{ inputs.ignore-scripts == 'true' && '--ignore-scripts' || '' }} ${{ inputs.all-platforms == 'true' && '--os=* --cpu=* --libc=*' || '' }}

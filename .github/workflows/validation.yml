@@ -383,7 +383,7 @@ jobs:
         uses: actions/cache/save@v6
         with:
           path: .turbo/cache
-          key: ${{ runner.os }}-${{ runner.arch }}-bun-1.4.4-turbo-build-${{ github.ref_name }}-${{ github.run_id }}
+          key: ${{ runner.os }}-${{ runner.arch }}-bun-1.5.0-turbo-build-${{ github.ref_name }}-${{ github.run_id }}
 
   site_browser:
     name: site-${{ matrix.browser }}
@@ -628,7 +628,7 @@ jobs:
         uses: actions/cache/save@v6
         with:
           path: .turbo/cache
-          key: ${{ runner.os }}-${{ runner.arch }}-bun-1.4.4-turbo-e2e-${{ github.ref_name }}-${{ github.run_id }}
+          key: ${{ runner.os }}-${{ runner.arch }}-bun-1.5.0-turbo-e2e-${{ github.ref_name }}-${{ github.run_id }}
 
   compat_windows:
     name: compat-windows
@@ -682,7 +682,7 @@ jobs:
         uses: actions/cache/save@v6
         with:
           path: .turbo/cache
-          key: ${{ runner.os }}-${{ runner.arch }}-bun-1.4.4-turbo-compat-${{ github.ref_name }}-${{ github.run_id }}
+          key: ${{ runner.os }}-${{ runner.arch }}-bun-1.5.0-turbo-compat-${{ github.ref_name }}-${{ github.run_id }}
 
   compat_macos:
     name: compat-macos
@@ -736,7 +736,7 @@ jobs:
         uses: actions/cache/save@v6
         with:
           path: .turbo/cache
-          key: ${{ runner.os }}-${{ runner.arch }}-bun-1.4.4-turbo-compat-${{ github.ref_name }}-${{ github.run_id }}
+          key: ${{ runner.os }}-${{ runner.arch }}-bun-1.5.0-turbo-compat-${{ github.ref_name }}-${{ github.run_id }}
 
   # Every push saves a new 0.3 to 0.5 GB Turbo cache per scope and OS, and each
   # supersedes the previous one. Keeping them all exceeded the repository's

@@ -1,6 +1,6 @@
 # Repository Toolchain
 
-Use Bun 1.4.4 to install dependencies and run workspace scripts. The root
+Use Bun 1.5.0 to install dependencies and run workspace scripts. The root
 `packageManager`, CI setup, and `bun run check:toolchain` enforce this version.
 `bun.lock` is the only maintained dependency lockfile. CI uses
 `bun install --frozen-lockfile`; do not recreate pnpm workspace settings.

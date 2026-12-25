@@ -172,10 +172,10 @@ test('hosted Pages configuration retains build inputs for either cutover without
   try {
     for (const cutover of [false, true]) {
       const input = { ...metadata, legacyDesignCutover: cutover }
-      const result = hostedBuildConfig(config, input, { packageManager: 'bun@1.4.4' })
+      const result = hostedBuildConfig(config, input, { packageManager: 'bun@1.5.0' })
       for (const vars of [result.vars, result.env.production.vars]) {
         assert.equal(vars.NODE_VERSION, process.versions.node)
-        assert.equal(vars.BUN_VERSION, '1.4.4')
+        assert.equal(vars.BUN_VERSION, '1.5.0')
         assert.equal(vars.SKIP_DEPENDENCY_INSTALL, '1')
         assert.equal(vars.MASTER_CSS_PAGES_PROJECT, input.project)
         assert.equal(vars.MASTER_CSS_PAGES_SUBDOMAIN, input.subdomain)
@@ -190,15 +190,15 @@ test('hosted Pages configuration retains build inputs for either cutover without
       assert.deepEqual(result.kv_namespaces, config.kv_namespaces)
       assert.deepEqual(result.env.preview, config.env.preview)
       assert.deepEqual(result.env.production.compatibility_flags, config.env.production.compatibility_flags)
-      assert.deepEqual(hostedBuildConfig(result, input, { packageManager: 'bun@1.4.4' }), result, 'Every subsequent deploy retains the same values')
+      assert.deepEqual(hostedBuildConfig(result, input, { packageManager: 'bun@1.5.0' }), result, 'Every subsequent deploy retains the same values')
     }
   } finally { if (previous === undefined) delete process.env.OPENAI_API_KEY; else process.env.OPENAI_API_KEY = previous }
   assert.deepEqual(config, original)
-  const noProductionVars = hostedBuildConfig({ ...config, env: { production: {} } }, metadata, { packageManager: 'bun@1.4.4' })
+  const noProductionVars = hostedBuildConfig({ ...config, env: { production: {} } }, metadata, { packageManager: 'bun@1.5.0' })
   assert.equal(noProductionVars.env.production.vars.PUBLIC_LABEL, undefined, 'An empty production environment also must not inherit local vars')
-  assert.throws(() => hostedBuildConfig(config, { ...metadata, project: 'not/a/project' }, { packageManager: 'bun@1.4.4' }))
+  assert.throws(() => hostedBuildConfig(config, { ...metadata, project: 'not/a/project' }, { packageManager: 'bun@1.5.0' }))
   assert.throws(() => hostedBuildConfig(config, metadata, { packageManager: 'bun@latest' }), /pinned Bun/)
-  assert.throws(() => hostedBuildConfig(config, metadata, { packageManager: 'bun@1.4.4', nodeVersion: '$(untrusted)' }), /actual hosted Node/)
+  assert.throws(() => hostedBuildConfig(config, metadata, { packageManager: 'bun@1.5.0', nodeVersion: '$(untrusted)' }), /actual hosted Node/)
 })
 
 for (const cutover of [false, true]) test(`the real hosted shell exports the exact release and cutover=${cutover}, rejecting altered bytes`, async t => {
@@ -210,7 +210,7 @@ for (const cutover of [false, true]) test(`the real hosted shell exports the exa
     await copyFile(new URL(name, import.meta.url), path.join(root, 'scripts', name))
   }
   await writeFile(path.join(root, 'packages/css/package.json'), JSON.stringify({ name: '@master/css' }))
-  await writeFile(path.join(root, 'package.json'), JSON.stringify({ packageManager: 'bun@1.4.4' }))
+  await writeFile(path.join(root, 'package.json'), JSON.stringify({ packageManager: 'bun@1.5.0' }))
   const originalConfig = jsonBytes({ name: 'fixture', pages_build_output_dir: 'site/out', vars: { EXISTING: 'retained' },
     kv_namespaces: [{ binding: 'CACHE', id: 'existing-kv' }] })
   await writeFile(path.join(root, 'wrangler.jsonc'), originalConfig)
@@ -268,7 +268,7 @@ if(process.argv[2]==='install') {
   assert.equal(config.vars.MASTER_LEGACY_DESIGN_CUTOVER, cutover ? '1' : '0')
   assert.equal(config.vars.MASTER_CSS_PAGES_PROJECT, metadata.project)
   assert.equal(config.vars.NODE_VERSION, process.versions.node)
-  assert.equal(config.vars.BUN_VERSION, '1.4.4')
+  assert.equal(config.vars.BUN_VERSION, '1.5.0')
   assert.equal(config.vars.EXISTING, 'retained')
   assert.deepEqual(config.kv_namespaces, [{ binding: 'CACHE', id: 'existing-kv' }])
   assert.deepEqual(await outputInventory(path.join(root, 'site/out')), manifest.files, 'Config generation cannot modify the verified public output')

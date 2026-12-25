@@ -7,8 +7,8 @@ import { legacyTypeScriptAlias, legacyTypeScriptPackages, legacyTypeScriptVersio
 
 const require = createRequire(import.meta.url)
 const manifest = JSON.parse(readFileSync('package.json', 'utf8'))
-assert.equal(manifest.packageManager, 'bun@1.4.4')
-assert.equal(execFileSync('bun', ['--version'], { encoding: 'utf8' }).trim(), '1.4.4')
+assert.equal(manifest.packageManager, 'bun@1.5.0')
+assert.equal(execFileSync('bun', ['--version'], { encoding: 'utf8' }).trim(), '1.5.0')
 assert.equal(require('typescript/package.json').version, '7.0.2')
 assert.equal(manifest.devDependencies.typescript, '7.0.2')
 assert.equal(manifest.devDependencies.typescript6, undefined)
@@ -27,4 +27,4 @@ for (const file of sourceFiles) {
 assert.ok(existsSync('bun.lock'))
 assert.equal(existsSync('pnpm-lock.yaml'), false)
 assert.equal(existsSync('pnpm-workspace.yaml'), false)
-console.log('Validated Bun 1.4.4, repository TS7, and isolated third-party TS6 dependencies.')
+console.log('Validated Bun 1.5.0, repository TS7, and isolated third-party TS6 dependencies.')

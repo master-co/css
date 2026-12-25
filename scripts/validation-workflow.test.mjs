@@ -182,10 +182,10 @@ printf '%s' "$CACHES"
 }
 
 test('cache pruning keeps the newest Turbo cache of each scope and every other cache', () => {
-  const caches = [[1, 'Linux-X64-bun-1.4.4-turbo-build-main-300'], [2, 'Linux-X64-bun-1.4.4-3d224cac'],
-    [3, 'Windows-X64-bun-1.4.4-turbo-compat-main-300'], [4, 'Linux-X64-bun-1.4.4-turbo-build-main-200'],
-    [5, 'v0-rust-native-binding-linux-x64-gnu-Linux-x64-41224fa4-ea3c0cbd'], [6, 'Windows-X64-bun-1.4.4-turbo-compat-main-200'],
-    [7, 'Linux-X64-bun-1.4.4-turbo-e2e-main-100'], [8, 'Linux-X64-bun-1.4.4-turbo-build-main-100']]
+  const caches = [[1, 'Linux-X64-bun-1.5.0-turbo-build-main-300'], [2, 'Linux-X64-bun-1.5.0-3d224cac'],
+    [3, 'Windows-X64-bun-1.5.0-turbo-compat-main-300'], [4, 'Linux-X64-bun-1.5.0-turbo-build-main-200'],
+    [5, 'v0-rust-native-binding-linux-x64-gnu-Linux-x64-41224fa4-ea3c0cbd'], [6, 'Windows-X64-bun-1.5.0-turbo-compat-main-200'],
+    [7, 'Linux-X64-bun-1.5.0-turbo-e2e-main-100'], [8, 'Linux-X64-bun-1.5.0-turbo-build-main-100']]
   assert.deepEqual(prune({ caches }).deleted, [4, 6, 8].map(id => `repos/master-co/css/actions/caches/${id}`))
   assert.equal(prune({ caches, deleteFailure: true }).deleted.length, 3, 'one failed deletion does not stop the rest')
 })
@@ -194,6 +194,6 @@ test('cache pruning is skipped for pull requests and never fails validation', ()
   const job = workflow.jobs.turbo_cache_prune
   assert.deepEqual(job.permissions, { 'actions': 'write' })
   assert.equal(job.if, '${{ always() && github.event_name != \'pull_request\' }}')
-  const failed = prune({ caches: [[1, 'Linux-X64-bun-1.4.4-turbo-build-main-2'], [2, 'Linux-X64-bun-1.4.4-turbo-build-main-1']], listFailure: true })
+  const failed = prune({ caches: [[1, 'Linux-X64-bun-1.5.0-turbo-build-main-2'], [2, 'Linux-X64-bun-1.5.0-turbo-build-main-1']], listFailure: true })
   assert.deepEqual(failed.deleted, [])
 })

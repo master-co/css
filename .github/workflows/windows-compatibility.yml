@@ -110,7 +110,7 @@ jobs:
         uses: actions/cache/save@v6
         with:
           path: .turbo/cache
-          key: ${{ runner.os }}-${{ runner.arch }}-bun-1.4.4-turbo-compat-${{ github.ref_name }}-${{ github.run_id }}
+          key: ${{ runner.os }}-${{ runner.arch }}-bun-1.5.0-turbo-compat-${{ github.ref_name }}-${{ github.run_id }}
 
   registration_gap:
     name: Observe native directory registration on Windows
