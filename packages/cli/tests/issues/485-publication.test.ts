@@ -83,7 +83,10 @@ test('485 queued no-op source events stay quiet while physical repairs and real 
     fs.writeFileSync(output, '/* tampered generated entry */')
     child.send({ type: 'duplicate-source-events', count: 1 })
     await wait(() => cssText().includes('display:none') && exports() === 2)
-    fs.writeFileSync(path.join(cwd, 'index.html'), '<div class="(display:block)"></div>')
+    // Replace the source in one step: a write empties the file first, and a watcher that reads it then exports 0B.
+    const edited = path.join(cwd, 'index.edited')
+    fs.writeFileSync(edited, '<div class="(display:block)"></div>')
+    fs.renameSync(edited, path.join(cwd, 'index.html'))
     await wait(() => cssText().includes('display:block') && exports() === 3)
     await new Promise(resolve => setTimeout(resolve, 300))
     expect(exports(), stderr).toBe(3)
