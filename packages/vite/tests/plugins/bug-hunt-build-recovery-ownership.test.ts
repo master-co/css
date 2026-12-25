@@ -1,8 +1,8 @@
-import { mkdirSync, mkdtempSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { build, type ResolvedConfig } from 'vite'
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
 import masterCSS, { type MasterCSSVitePluginContext } from '../../src/core'
 import BuildStylesheetRecoveryPlugin from '../../src/plugins/build-stylesheet-recovery'
 import { withStylesheetDependencies } from '../../src/utils/failed-stylesheet-dependencies'
@@ -57,6 +57,33 @@ test('closing one build owner preserves recovery for another already started own
     await hook('closeWatcher', { environment: second })
     expect(files(f.cacheDir)).toEqual([])
   } finally { await hook('closeWatcher', { environment: first });await hook('closeWatcher', { environment: second });f.close() }
+})
+
+test('a recovery signal the build host missed is repeated until the next build starts', async () => {
+  const f = fixture(), environment = {}, dependency = join(f.root, 'missing.css')
+  const config = { command: 'build', cacheDir: f.cacheDir, build: { watch: {} } } as ResolvedConfig
+  const context: MasterCSSVitePluginContext = { config }, plugin = BuildStylesheetRecoveryPlugin(context)
+  const hook = (name: 'configResolved' | 'buildStart' | 'closeWatcher', ...args: unknown[]) => (plugin[name] as (...args: unknown[]) => unknown).apply({ environment }, args)
+  const signal = () => readFileSync(join(f.cacheDir, files(f.cacheDir)[0]), 'utf8')
+  const next = async (previous: string) => {
+    await vi.waitFor(() => expect(signal()).not.toBe(previous), { timeout: watchDeadline })
+    return signal()
+  }
+  try {
+    await hook('configResolved', config)
+    await hook('buildStart')
+    await expect(withStylesheetDependencies(context, { environment, addWatchFile() {} }, join(f.root, 'style.css'), async onDependency => {
+      onDependency(dependency);throw new Error('missing reference')
+    })).rejects.toThrow('missing reference')
+    const pending = signal()
+    writeFileSync(dependency, '')
+    // Nothing starts a build, as when the host took its file state after the first write.
+    await next(await next(pending))
+    await hook('buildStart')
+    const answered = signal()
+    await new Promise(resolve => setTimeout(resolve, 1500))
+    expect(signal()).toBe(answered)
+  } finally { await hook('closeWatcher');f.close() }
 })
 
 test('independent plugin configurations sharing a cache directory release only their own files', async () => {

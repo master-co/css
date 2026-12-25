@@ -1,7 +1,7 @@
 import type { Plugin } from 'vite'
 import type { MasterCSSVitePluginContext } from '../core'
 import { configureBuildDependencyReconciliation, acknowledgeFailedDependencyChange } from '../utils/failed-dependency-reconciliation'
-import { closeBuildStylesheetRecovery, prepareBuildStylesheetRecovery } from '../utils/build-watch-recovery'
+import { acknowledgeBuildStart, closeBuildStylesheetRecovery, prepareBuildStylesheetRecovery } from '../utils/build-watch-recovery'
 
 /** Recover failed watch builds without changing authored files or dependency data. */
 export default function BuildStylesheetRecoveryPlugin(context: MasterCSSVitePluginContext): Plugin {
@@ -12,6 +12,7 @@ export default function BuildStylesheetRecoveryPlugin(context: MasterCSSVitePlug
     },
     buildStart() {
       if (!context.config?.build?.watch) return
+      acknowledgeBuildStart(context, this.environment ?? context)
       prepareBuildStylesheetRecovery(context, context.config.root, context.config.cacheDir, context.config.build.watch, this.environment ?? context)
       configureBuildDependencyReconciliation(context, context.config.build.watch)
     },

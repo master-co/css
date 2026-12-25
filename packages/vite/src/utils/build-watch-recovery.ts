@@ -5,7 +5,7 @@ import type { MasterCSSVitePluginContext } from '../core'
 import type { DependencyHost } from './failed-stylesheet-dependencies'
 import { clearFailedDependencyReconciliation, trackFailedDependencyReconciliation } from './failed-dependency-reconciliation'
 
-interface RecoveryFile { directory: string, file: string, owners: Set<object> }
+interface RecoveryFile { directory: string, file: string, owners: Set<object>, unanswered: Map<object, ReturnType<typeof setInterval>> }
 type BuildWatch = ResolvedConfig['build']['watch']
 const recoveries = new WeakMap<MasterCSSVitePluginContext, RecoveryFile>()
 // Directories a started owner holds. Material allocated during configuration is
@@ -74,9 +74,40 @@ export function prepareBuildStylesheetRecovery(context: MasterCSSVitePluginConte
   sweepStaleRecoveries(location.base, location.prefix)
   const directory = mkdtempSync(join(location.base, `${location.prefix}${process.pid}-`)), file = join(directory, location.name)
   writeFileSync(file, 'pending')
-  const state: RecoveryFile = { directory, file, owners: new Set() }
+  const state: RecoveryFile = { directory, file, owners: new Set(), unanswered: new Map() }
   recoveries.set(context, state)
   if (environment) retain(state, environment)
+}
+
+/**
+ * The build host takes the state of its watched files when a build ends. A write
+ * just before that belongs to the state it starts from and changes nothing for
+ * it, so one write can go unnoticed. Write again until the next build starts.
+ */
+const SIGNAL_INTERVAL = 1000
+
+function signalBuild(state: RecoveryFile, environment: object, active: () => boolean) {
+  const signal = () => {
+    if (!active() || !state.owners.has(environment)) return answerBuildSignal(state, environment)
+    // A cache directory removed from outside must not end the watch process from a timer.
+    try { writeFileSync(state.file, String(process.hrtime.bigint())) } catch { answerBuildSignal(state, environment) }
+  }
+  answerBuildSignal(state, environment)
+  const timer = setInterval(signal, SIGNAL_INTERVAL)
+  timer.unref()
+  state.unanswered.set(environment, timer)
+  signal()
+}
+
+function answerBuildSignal(state: RecoveryFile, environment: object) {
+  clearInterval(state.unanswered.get(environment))
+  state.unanswered.delete(environment)
+}
+
+/** A build that starts reads every stylesheet again, whatever caused it. */
+export function acknowledgeBuildStart(context: MasterCSSVitePluginContext, environment: object) {
+  const state = recoveries.get(context)
+  if (state) answerBuildSignal(state, environment)
 }
 
 /** An existing owned cache file lets the build host invalidate failed modules. */
@@ -87,7 +118,7 @@ export function trackBuildStylesheetRecovery(context: MasterCSSVitePluginContext
   retain(state, environment)
   host.addWatchFile(state.file)
   trackFailedDependencyReconciliation(context, environment, key, id, versions, async (_environment, _id, _changed, active) => {
-    if (active()) writeFileSync(state.file, String(process.hrtime.bigint()))
+    signalBuild(state, environment, active)
   })
 }
 
@@ -95,6 +126,7 @@ export function closeBuildStylesheetRecovery(context: MasterCSSVitePluginContext
   clearFailedDependencyReconciliation(context, environment)
   const state = recoveries.get(context)
   if (!state) return
+  answerBuildSignal(state, environment)
   state.owners.delete(environment)
   if (!state.owners.size) {
     rmSync(state.directory, { recursive: true, force: true })
