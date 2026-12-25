@@ -3,7 +3,7 @@ import { Plugin } from 'vite'
 
 export async function runTransform(plugin: Plugin, id: string) {
   if (typeof plugin.transform === 'function') {
-    return await plugin.transform.call({} as any, readFileSync(id, 'utf-8'), id)
+    return await plugin.transform.call({} as any, readFileSync(id, 'utf-8'), id, {} as any)
   }
   if (plugin.transform && typeof plugin.transform === 'object' && 'handler' in plugin.transform) {
     return await (plugin.transform.handler as any).call({} as any, readFileSync(id, 'utf-8'), id)

@@ -29,7 +29,7 @@ export default function DevStylesheetPlugin(context: MasterCSSVitePluginContext)
         if (resource) {
           const source = normalizeFilePath(resource.source)
           if (!server.config.server.fs.allow.includes(source)) server.config.server.fs.allow.push(source)
-          if (!isFileLoadingAllowed(server.config, source)) {
+          if (!isFileLoadingAllowed(server.environments.client.config, source)) {
             response.statusCode = 403
             response.end('Development resource access denied')
             return

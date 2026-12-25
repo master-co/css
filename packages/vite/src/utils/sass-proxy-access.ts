@@ -16,7 +16,7 @@ export function installSassProxyAccessCheck(server: ViteDevServer) {
       if (!getSassSourceFile(id)) return next()
       const resolved = await server.environments.client.pluginContainer.resolveId(id)
       const owner = resolved && getSassSourceFile(resolved.id)
-      if (owner && !isFileLoadingAllowed(server.config, normalizePath(owner))) {
+      if (owner && !isFileLoadingAllowed(server.environments.client.config, normalizePath(owner))) {
         response.statusCode = 403
         response.setHeader('Content-Type', 'text/plain; charset=utf-8')
         response.end('403 Restricted')

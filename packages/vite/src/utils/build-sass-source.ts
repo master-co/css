@@ -112,8 +112,11 @@ export function prepareBuildSassSource(context: MasterCSSVitePluginContext, file
     let importDirectory: Promise<string> | undefined
     const importedSources = new Map<string, Promise<string>>()
     const originalFile = (id: string) => projection?.sourceFiles.get(normalizeFilePath(id)) ?? normalizeFilePath(id)
+    const { client } = config.environments
     const preprocessorConfig: ResolvedConfig = {
       ...config,
+      // Vite 8.4 reads this instead of css.devSourcemap, from the client environment preprocessCSS runs in.
+      environments: { ...config.environments, client: { ...client, dev: { ...client?.dev, sourcemap: { js: false, css: true } } } },
       createResolver(options) {
         const resolve = config.createResolver(options)
         const cssImport = options?.extensions?.length === 1 && options.extensions[0] === '.css'

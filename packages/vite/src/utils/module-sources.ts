@@ -9,6 +9,7 @@ type InlinePostCSS = Exclude<CSSOptions['postcss'], string | undefined>
 type HostPlugin = Exclude<Extract<NonNullable<InlinePostCSS['plugins']>[number], { postcssPlugin: string }>, (...args: never[]) => unknown>
 type HostRoot = Extract<Parameters<NonNullable<HostPlugin['prepare']>>[0]['root'], { type: 'root' }>
 type HostNode = HostRoot['nodes'][number]
+type HostInput = NonNullable<HostNode['source']>['input']
 type AdditionalData = NonNullable<NonNullable<CSSOptions['preprocessorOptions']>['scss']>['additionalData']
 const PREFIX = '\0master-css:module-source:'
 
@@ -32,6 +33,7 @@ export function moduleSourceOwner(id: string) {
 export function createModuleSourceProjection(file: string): { plugin: HostPlugin, sources: Map<string, string>, diagnostics: Map<string, ModuleSourceDiagnostic>, sourceFiles: Map<string, string>, copyDuplicate(id: string, source: string): void, additionalData(value: AdditionalData): AdditionalData } {
   file = normalizeFilePath(file)
   const originals = new Map<string, HostRoot>()
+  const inputs = new Set<HostInput>()
   const sources = new Map<string, string>()
   const projectedInputs = new Map<string, string>()
   const inputDiagnostics = new Map<string, ModuleSourceDiagnostic>()
@@ -57,6 +59,7 @@ export function createModuleSourceProjection(file: string): { plugin: HostPlugin
       // postcss-import has run; its nodes still identify the original inputs.
       root.walk(node => {
         const input = node.source?.input
+        if (input) inputs.add(input)
         if (input?.file && !originals.has(sourceFile(input.file))) originals.set(sourceFile(input.file), postcss.parse(input.css, { from: sourceFile(input.file) }))
       })
       root.walkComments(node => {
@@ -68,7 +71,7 @@ export function createModuleSourceProjection(file: string): { plugin: HostPlugin
       const transformed = new Map<string, HostNode>()
       root.walk(node => {
         const input = node.source?.input
-        if (input?.file) transformed.set(`${sourceFile(input.file)}:${key(node)}`, node)
+        if (input?.file && inputs.has(input)) transformed.set(`${sourceFile(input.file)}:${key(node)}`, node)
       })
       for (const [id, original] of originals) {
         for (const node of [...original.nodes]) {
@@ -79,13 +82,17 @@ export function createModuleSourceProjection(file: string): { plugin: HostPlugin
           else node.remove()
         }
         if (id === file) {
-          // Modules prepends linked composes content without source metadata.
+          // Modules prepends linked composes content from inputs of its own. Since
+          // Vite 8.4 they name the linked file, but at positions in its scoped output.
           // Keep the existing host output; do not invent its original location.
           // Native imports must still precede the composed declarations.
           const firstRule = original.nodes.find(node => node.type !== 'comment' && !(node.type === 'atrule' && (node.name === 'import' || node.name === 'charset' || (node.name === 'layer' && !node.nodes))))
-          for (const node of root.nodes.filter(node => !node.source?.input.file)) {
-            if (firstRule) original.insertBefore(firstRule, node.clone())
-            else original.append(node.clone())
+          for (const node of root.nodes.filter(node => !node.source || !inputs.has(node.source.input))) {
+            const composed = node.clone()
+            composed.source = undefined
+            if ('walk' in composed) composed.walk(child => { child.source = undefined })
+            if (firstRule) original.insertBefore(firstRule, composed)
+            else original.append(composed)
           }
         }
         const css = original.toString()
