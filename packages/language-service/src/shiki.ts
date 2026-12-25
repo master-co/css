@@ -507,6 +507,9 @@ function createSemanticScopeStyleResolver(
     const scopeStyleEntries = collectScopeStyleEntries(context.codeToTokens(SEMANTIC_SCOPE_STYLE_PROBE, {
       ...tokenOptions,
       lang: 'css',
+      // Shiki stops a line that takes too long, by default after 500 ms. The probe is short and
+      // fixed, so only a busy machine gets there, and a cut probe gives tokens the wrong colors.
+      tokenizeTimeLimit: 0,
       includeExplanation: 'scopeName'
     }).tokens.flat())
 

@@ -1,4 +1,4 @@
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
 import { createHighlighter } from 'shiki'
 
 import {
@@ -698,6 +698,23 @@ test('matches native CSS string body and quote colors in both Shiki themes', asy
       }
       expect(semanticBody['--shiki-dark']).not.toBe(semanticQuote['--shiki-dark'])
     }
+  } finally {
+    await highlighter.dispose?.()
+  }
+})
+
+test('keeps CSS string colors when tokenizing runs past the time limit of Shiki', async () => {
+  const highlighter = await createHighlighter({ themes: ['dracula'], langs: ['plaintext', 'css'] })
+  const render = () => highlighter.codeToHtml('(content:"hello")', {
+    lang: 'plaintext',
+    theme: 'dracula',
+    transformers: [transformerMasterCSS({ manifest, classList: true }) as any]
+  })
+  try {
+    const expected = render()
+    let now = Date.now()
+    const clock = vi.spyOn(Date, 'now').mockImplementation(() => now += 600)
+    try { expect(render()).toBe(expected) } finally { clock.mockRestore() }
   } finally {
     await highlighter.dispose?.()
   }
