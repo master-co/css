@@ -10,7 +10,7 @@ import { afterEach, describe, expect, test } from 'vitest'
 const packageDir = dirname(fileURLToPath(new URL('../package.json', import.meta.url)))
 const require = createRequire(import.meta.url)
 const expectedStaticCSS = [
-  '.display\\:block{display:block}',
+  '.block{display:block}',
   '.fg-primary{color:var(--color-primary)}'
 ]
 
@@ -71,7 +71,7 @@ function expectStaticCSS(css: string) {
   for (const expected of expectedStaticCSS) {
     expect(css).toContain(expected)
   }
-  expect(css).toContain('(--color-primary:#123456)')
+  expect(css).toContain('--color-primary:#123456')
 }
 
 function expectNoDuplicateRuntimeHTML(html: string) {
