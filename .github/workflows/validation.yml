@@ -177,6 +177,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       site_affected: ${{ steps.consumers.outputs.site_affected }}
+      site_origin: ${{ steps.site_output.outputs.origin }}
       vscode_affected: ${{ steps.consumers.outputs.vscode_affected }}
     env:
       TURBO_SCM_BASE: ${{ needs.preflight.outputs.base_sha }}
@@ -323,7 +324,7 @@ jobs:
           # The site build already runs audit:i18n before rendering pages.
           bun run --filter site build
           bun run --filter site test:css-contract
-          node --test site/scripts/verify-release-site.test.mjs
+          node --test site/scripts/verify-release-site.test.mjs site/scripts/merge-release-site-reports.test.mjs
           node --import tsx --test site/scripts/legacy-docs-redirects.test.ts
           node --import tsx --test site/utils/release-code-export.test.ts site/utils/agent-guide-data.test.ts site/utils/agent-content.test.ts
           for check in test:home test:image-loader test:island-ids test:public-env test:llms test:docs-examples test:mdx-imports test:syntax test:reference test:atomic-classes test:lint-cache; do
@@ -345,25 +346,22 @@ jobs:
           PAGES_SUBDOMAIN: ${{ vars.CLOUDFLARE_PAGES_SUBDOMAIN }}
           PAGES_RELEASE_MODE: ${{ vars.CLOUDFLARE_PAGES_MODE }}
         run: node scripts/pages-site-release.mjs identity
-      - name: Verify built site in Chromium, Firefox and WebKit
+      # The engines take longer than everything above, so site_browser checks this output with a runner for each.
+      - name: Read the origin of the built site
+        id: site_output
         if: ${{ steps.consumers.outputs.site_affected == 'true' }}
-        shell: bash
         run: |
-          set -euo pipefail
-          bun run playwright install --with-deps chromium firefox webkit
-          site_origin=$(node -p "JSON.parse(require('fs').readFileSync('site/.generated/public-env.json', 'utf8')).PUBLIC_URL")
-          node site/scripts/verify-release-site.mjs --out site/out --origin "$site_origin" --report site/test-results/release-site.json
-      - name: Retain site validation evidence
-        if: ${{ !cancelled() && steps.consumers.outputs.site_affected == 'true' }}
+          origin=$(node -p "JSON.parse(require('fs').readFileSync('site/.generated/public-env.json', 'utf8')).PUBLIC_URL")
+          echo "origin=$origin" >> "$GITHUB_OUTPUT"
+      - name: Hand the built site to the browser jobs
+        if: ${{ steps.consumers.outputs.site_affected == 'true' }}
         uses: actions/upload-artifact@v7
         with:
-          name: site-validation-${{ github.sha }}
-          path: |
-            site/out/
-            site/test-results/release-site.json
-            site/test-results/document-examples/
+          name: site-build-${{ github.sha }}
+          path: site/out/
+          include-hidden-files: true
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 1
       - name: Build examples
         shell: bash
         env:
@@ -386,6 +384,83 @@ jobs:
         with:
           path: .turbo/cache
           key: ${{ runner.os }}-${{ runner.arch }}-bun-1.4.4-turbo-build-${{ github.ref_name }}-${{ github.run_id }}
+
+  site_browser:
+    name: site-${{ matrix.browser }}
+    needs: quality_linux
+    if: ${{ needs.quality_linux.outputs.site_affected == 'true' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+        with:
+          turbo-cache: "false"
+      - uses: actions/download-artifact@v7
+        with:
+          name: site-build-${{ github.sha }}
+          path: site/out
+      - name: Verify the built site in ${{ matrix.browser }}
+        env:
+          SITE_ORIGIN: ${{ needs.quality_linux.outputs.site_origin }}
+          BROWSER: ${{ matrix.browser }}
+        run: |
+          set -euo pipefail
+          bun run playwright install --with-deps "$BROWSER"
+          node site/scripts/verify-release-site.mjs --out site/out --origin "$SITE_ORIGIN" --browsers "$BROWSER" --report "site/test-results/release-site-$BROWSER.json"
+      - name: Retain this browser's evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: site-browser-${{ matrix.browser }}-${{ github.sha }}
+          path: |
+            site/test-results/release-site-${{ matrix.browser }}.json
+            site/test-results/document-examples/
+          if-no-files-found: error
+          retention-days: 7
+
+  # Joins the three reports into the proof of a full run, next to the exact output it covers, for deploy-site to reuse.
+  site_evidence:
+    name: site-evidence
+    needs:
+      - quality_linux
+      - site_browser
+    if: ${{ needs.quality_linux.outputs.site_affected == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/download-artifact@v7
+        with:
+          name: site-build-${{ github.sha }}
+          path: site/out
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: site-browser-*-${{ github.sha }}
+          path: site/test-results
+          merge-multiple: true
+      - name: Join the browser reports of this build
+        run: node site/scripts/merge-release-site-reports.mjs site/test-results/release-site.json site/test-results/release-site-{chromium,firefox,webkit}.json
+      - name: Retain site validation evidence
+        uses: actions/upload-artifact@v7
+        with:
+          name: site-validation-${{ github.sha }}
+          path: |
+            site/out/
+            site/test-results/release-site.json
+            site/test-results/document-examples/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
 
   rust_quality:
     name: rust-quality

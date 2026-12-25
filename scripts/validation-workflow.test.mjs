@@ -140,6 +140,23 @@ test('editor delivery is selected without waiting for quality-linux', () => {
   assert.equal(workflow.jobs.quality_linux.steps.some(step => step.id === 'delivery'), false)
 })
 
+test('every browser verifies the one built site, and deploy-site reuses only their joined proof', () => {
+  const { quality_linux: quality, site_browser: browser, site_evidence: evidence } = workflow.jobs
+  const uses = (job, action) => job.steps.filter(step => step.uses?.startsWith(`actions/${action}@`))
+  const identity = quality.steps.findIndex(step => step.run === 'node scripts/pages-site-release.mjs identity')
+  const upload = quality.steps.findIndex(step => step.with?.name === 'site-build-${{ github.sha }}')
+  assert.ok(identity >= 0 && upload > identity, 'the browsers must see the final output, including the public identity')
+  assert.deepEqual(browser.strategy, { 'fail-fast': false, matrix: { browser: ['chromium', 'firefox', 'webkit'] } })
+  for (const job of [browser, evidence]) {
+    assert.equal(job.if, '${{ needs.quality_linux.outputs.site_affected == \'true\' }}')
+    assert.equal(uses(job, 'download-artifact')[0].with.name, quality.steps[upload].with.name)
+  }
+  assert.ok(browser.steps.some(step => step.run?.includes('verify-release-site.mjs') && step.run.includes('--browsers "$BROWSER"')))
+  assert.deepEqual(evidence.needs, ['quality_linux', 'site_browser'])
+  assert.ok(evidence.steps.some(step => step.run?.startsWith('node site/scripts/merge-release-site-reports.mjs site/test-results/release-site.json')))
+  assert.equal(uses(evidence, 'upload-artifact')[0].with.name, 'site-validation-${{ github.sha }}')
+})
+
 function prune({ caches = [], listFailure = false, deleteFailure = false } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'master-cache-prune-'))
   try {
