@@ -28,6 +28,25 @@ test('reuses a renderer without leaking rules between documents', () => {
   expect(second.cssText).not.toContain('.fg-red')
 })
 
+test('renders pages that share stylesheets and classes once, without mixing them up', () => {
+  const page = (style: string, classes: string) =>
+    `<style>${style}</style><main class="${classes}">${Math.random()}</main>`
+  const theme = '@layer theme{:root,:host{--color-red:red}}'
+  const pages = [
+    page(theme, 'fg-red block'),
+    page(theme, 'fg-red block'),
+    page(theme, 'block fg-red'),
+    page(theme, 'fg-red'),
+    page('', 'fg-red block'),
+    ...Array.from({ length: 40 }, (_, index) => page(theme, `p-${index}`)),
+    page(theme, 'fg-red block')
+  ]
+  using renderer = createServerRenderer({ manifest: defaultManifest })
+  for (const html of pages) {
+    expectHTMLParity(renderer.renderHTML(html), renderHTML(html, { manifest: defaultManifest }))
+  }
+})
+
 test('preserves native aliases that share a declaration across cached pages', () => {
   const manifest = {
   "theme": [

@@ -19,6 +19,9 @@ import {
 
 const DEFAULT_MAX_CACHED_CLASSES = 8192
 
+/** Pages of a site share a few stylesheet and class combinations; the least recently used one is dropped. */
+const MAX_CACHED_NATIVE_SNAPSHOTS = 32
+
 export interface MasterCSSServerRendererOptions extends MasterCSSRenderSessionOptions {
   readonly maxCachedClasses?: number
 }
@@ -30,6 +33,7 @@ let bindServerRenderer: (
 export class MasterCSSServerRenderer implements Disposable {
   readonly maxCachedClasses: number
   private readonly cachedClassNames = new Set<string>()
+  private readonly nativeSnapshots = new Map<string, MasterCSSRenderSnapshot>()
   private renderSession: MasterCSSRenderSession
   private disposed = false
 
@@ -51,13 +55,9 @@ export class MasterCSSServerRenderer implements Disposable {
     this.assertActive()
     const document = parseHTML(html)
     const native = collectNativeStylesheets(document, options.stylesheets, options.documentURL)
-    if (native.length) {
-      using session = this.createRenderSession()
-      for (const css of native) session.ensureStylesheetResources(css)
-      session.ensureClassRules(document.classes)
-      return renderHTMLWithSnapshot(html, document, session.snapshot(), options)
-    }
-    const snapshot = this.renderClassNames(document.classes)
+    const snapshot = native.length
+      ? this.renderNativeClassNames(native, document.classes)
+      : this.renderClassNames(document.classes)
     return renderHTMLWithSnapshot(html, document, snapshot, options)
   }
 
@@ -70,11 +70,37 @@ export class MasterCSSServerRenderer implements Disposable {
     if (this.disposed) return
     this.renderSession.dispose()
     this.cachedClassNames.clear()
+    this.nativeSnapshots.clear()
     this.disposed = true
   }
 
   [Symbol.dispose]() {
     this.dispose()
+  }
+
+  /**
+   * Renders the classes of a page that delivers stylesheets of its own. The snapshot depends only on
+   * those stylesheets and the classes, both in order, so pages that share them share it.
+   */
+  private renderNativeClassNames(
+    native: readonly string[],
+    classNames: readonly string[]
+  ): MasterCSSRenderSnapshot {
+    // The count and lengths keep the stylesheets and classes apart; class names hold no spaces.
+    const key = [native.length, ...native.map(css => css.length)].join() + '\n' + native.join('') + classNames.join(' ')
+    let snapshot = this.nativeSnapshots.get(key)
+    if (snapshot) {
+      this.nativeSnapshots.delete(key)
+    } else {
+      using session = this.createRenderSession()
+      for (const css of native) session.ensureStylesheetResources(css)
+      snapshot = session.ensureClassRules(classNames)
+      if (this.nativeSnapshots.size >= MAX_CACHED_NATIVE_SNAPSHOTS) {
+        this.nativeSnapshots.delete(this.nativeSnapshots.keys().next().value!)
+      }
+    }
+    this.nativeSnapshots.set(key, snapshot)
+    return snapshot
   }
 
   private renderClassNames(classNames: readonly string[]): MasterCSSRenderSnapshot {
