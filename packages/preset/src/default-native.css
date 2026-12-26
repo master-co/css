@@ -162,6 +162,16 @@
   }
 }
 
+@layer utilities {
+  [hidden]:where(:not([hidden="until-found" i])):not(#_) {
+    display: revert-layer;
+  }
+
+  [hidden]:where(:not([hidden="until-found" i])):where([class~="hidden"], [class^="hidden"], [class*=" hidden"]):not(#_) {
+    display: none;
+  }
+}
+
 
 @layer base {
   :root {

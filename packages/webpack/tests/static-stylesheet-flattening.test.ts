@@ -59,8 +59,9 @@ test('static production builds flatten nested, layered, conditional and empty im
   expect(css).not.toContain('@import')
   const resource = files.find(file => file.endsWith('.svg'))!
   expect(resource).toMatch(/^css\/master-css-resource-[0-9a-f]{20}\.svg$/)
-  // Host chunk rules, layer statements, qualifier wrappers and generated rules keep their cascade positions.
-  expectOrdered(css, ['.plain', '@layer reset,app;', '@layer base', '@layer reset{', '.nested', '.base', `url(./${posix.basename(resource)})`, '@media print{', '.print', '@supports (display:grid){', '.grid', '.after', '.\\(display\\:block\\)', '.tail'])
+  // Host chunk rules, layer statements, qualifier wrappers and generated rules keep their cascade positions. The
+  // generated rules join the utilities layer that the base styles open.
+  expectOrdered(css, ['.plain', '@layer reset,app;', '@layer base', '@layer utilities{', 'display:revert-layer', '.\\(display\\:block\\)', '@layer reset{', '.nested', '.base', `url(./${posix.basename(resource)})`, '@media print{', '.print', '@supports (display:grid){', '.grid', '.after', '.tail'])
 }, 120000)
 
 test('static production builds publish only nonempty stylesheets that retained boundaries import', async () => {

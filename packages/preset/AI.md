@@ -41,6 +41,7 @@
 
 - Default manifest or native CSS artifact output changes.
 - Layer statement must stay `@layer theme, base, defaults, components, utilities;`.
+- `[hidden]` is held in `base.css` twice: `display: none` in `base`, and `display: revert-layer` in `utilities`, which takes back a display utility and leaves a component's own `[hidden]` rule standing. Do not turn it into `!important`: components keep a hidden part's place, and print shows hidden panels.
 - Token namespace changes must align with the parameter namespaces of loaded utility patterns.
 - Additional recipes must justify multiple declarations or parameters; single-property token mappings use the exact direct-value body shape.
 

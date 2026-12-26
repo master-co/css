@@ -201,3 +201,19 @@
     display: none;
   }
 }
+
+/*
+ * A display utility says how an element is laid out while it shows, so it does not show a hidden one: there the display
+ * of this layer steps back to what the layers before it say, the rule above or a component's own `[hidden]` rule. The
+ * id no element has outweighs the states and conditions of any utility. An important one, `flex!`, still wins.
+ */
+@layer utilities {
+  [hidden]:where(:not([hidden="until-found" i])):not(#_) {
+    display: revert-layer;
+  }
+
+  /* `hidden` is a display utility too: beside the attribute it hides a component that lays itself out. */
+  [hidden]:where(:not([hidden="until-found" i])):where([class~="hidden"], [class^="hidden"], [class*=" hidden"]):not(#_) {
+    display: none;
+  }
+}
