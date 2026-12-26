@@ -402,7 +402,7 @@ for (const prototype of [CSSStyleSheet.prototype, CSSGroupingRule.prototype]) {
 | 由值組合而成，例如 `` `items-${align}` `` | 列出每個有限選項，例如 `items-center[data-align=center]`，並設定 `data-align`；無上限的值改用 CSS 變數傳入 |
 | 屬於互動後才渲染的畫面 | 在伺服器上以 `hidden` 屬性渲染該畫面，再切換這個屬性 |
 
-`hidden` 屬性依靠基礎的 `[hidden]` 規則，因此同一元素上的 `grid` 等 display utility 會覆蓋它。請把 `hidden` 放在沒有這類 utility 的元素上。隱藏的元素不參與 view transition，所以隱藏的畫面可以和可見畫面共用同一個 `view-transition-name`。
+隱藏的畫面可以保留版面配置 utility：元素帶有 `hidden` 屬性時，`grid` 等 display utility 不會讓它顯示。`grid!` 這類重要 utility 則會，元件規則或未分層 CSS 中的 `display` 也會；請為這類規則另外加上 `[hidden]` 規則。隱藏的元素不參與 view transition，所以隱藏的畫面可以和可見畫面共用同一個 `view-transition-name`。
 
 用兩份建置驗證切換結果。移除 hydration 屬性後比較每個頁面的 `style#master-css`：應該只有改寫過的頁面有變動，差異正是原本由執行階段產生的規則。在預先渲染建置上重複記錄，並列出元素上沒有任何對應規則的類別。只為規則移入 HTML 的頁面調高樣式預算。
 

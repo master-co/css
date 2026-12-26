@@ -402,7 +402,7 @@ for (const prototype of [CSSStyleSheet.prototype, CSSGroupingRule.prototype]) {
 | 값으로 조합함. 예: `` `items-${align}` `` | 유한한 선택지를 `items-center[data-align=center]`처럼 각각 나열하고 `data-align`을 설정. 상한이 없는 값은 CSS 변수로 전달 |
 | 상호작용 후에만 렌더링하는 화면에 속함 | 그 화면을 서버에서 `hidden` 속성과 함께 렌더링하고 속성을 전환 |
 
-`hidden` 속성은 기본 `[hidden]` 규칙에 의존하므로 같은 요소의 `grid` 같은 display 유틸리티가 이를 덮어씁니다. `hidden`은 그런 유틸리티가 없는 요소에 두세요. 숨긴 요소는 뷰 전환에 참여하지 않으므로 숨긴 화면은 보이는 화면과 같은 `view-transition-name`을 공유할 수 있습니다.
+숨긴 화면에는 레이아웃 유틸리티를 그대로 둘 수 있습니다. `grid` 같은 display 유틸리티가 있어도 `hidden` 속성이 있는 요소는 표시되지 않습니다. 하지만 `grid!` 같은 중요 유틸리티는 요소를 표시합니다. 컴포넌트 규칙이나 레이어 없는 CSS의 `display`도 요소를 표시하므로, 그런 규칙에는 별도의 `[hidden]` 규칙을 추가하세요. 숨긴 요소는 뷰 전환에 참여하지 않으므로 숨긴 화면은 보이는 화면과 같은 `view-transition-name`을 공유할 수 있습니다.
 
 두 빌드로 전환을 검증하세요. hydration 속성을 제거한 뒤 각 페이지의 `style#master-css`를 비교하세요. 다시 작성한 페이지만 바뀌어야 하며, 그 차이는 이전에 런타임에서 온 규칙입니다. 사전 렌더링 빌드에서도 기록을 반복해 어떤 규칙과도 일치하지 않는 요소의 클래스를 나열하세요. 스타일 예산은 규칙이 HTML로 옮겨 간 페이지에 대해서만 올리세요.
 

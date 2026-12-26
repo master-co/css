@@ -795,24 +795,24 @@
     },
     "guide/optimizing-css-delivery/content.mdx": {
       "tw": {
-        "sourceHash": "d1d4693ba1028ddfa0fbacc012e6b5c1672443a05985c907d18cf455572ba1c4",
-        "translationHash": "5b7920ebbc380556c74e79c292f4bfbf9b740369cf006153b982dce09cb8394f"
+        "sourceHash": "e0793ed70653a44b7930849b6c487f7b48404fa45999eb8c8a4d16330b4e1704",
+        "translationHash": "77adc2462eb034cb632818f475cfeb614203908a1fccd1de189533170ed381fc"
       },
       "ja": {
-        "sourceHash": "d1d4693ba1028ddfa0fbacc012e6b5c1672443a05985c907d18cf455572ba1c4",
-        "translationHash": "fbb80102d3369cd8e4d8f355b34344f96835522871c0226a386fc594383595ce"
+        "sourceHash": "e0793ed70653a44b7930849b6c487f7b48404fa45999eb8c8a4d16330b4e1704",
+        "translationHash": "64723e211ab3a0a9f02474db000e26bb1e9052f3777d02566c2e11f7276fd3da"
       },
       "ko": {
-        "sourceHash": "d1d4693ba1028ddfa0fbacc012e6b5c1672443a05985c907d18cf455572ba1c4",
-        "translationHash": "5e5aea6400323cd9078b939462194647ee9d877e09db1c0a72c5c1c3accb40b4"
+        "sourceHash": "e0793ed70653a44b7930849b6c487f7b48404fa45999eb8c8a4d16330b4e1704",
+        "translationHash": "8f69707c96debc8250beb7371e20169f23334e6698e67d471612045245b3baa8"
       },
       "cn": {
-        "sourceHash": "d1d4693ba1028ddfa0fbacc012e6b5c1672443a05985c907d18cf455572ba1c4",
-        "translationHash": "5ab45383bd0e11ca5ccedb5eafa908b062ff4a7aee0b32f650fdcd09f9093588"
+        "sourceHash": "e0793ed70653a44b7930849b6c487f7b48404fa45999eb8c8a4d16330b4e1704",
+        "translationHash": "e6f835501ae330a14095beb56efc9afb2c4e5ab2544b9d022a38073ee4138bc8"
       },
       "th": {
-        "sourceHash": "d1d4693ba1028ddfa0fbacc012e6b5c1672443a05985c907d18cf455572ba1c4",
-        "translationHash": "56186828a124a0dd59976c3bcd975ed6df49c3c009994f221cff5c7561b57930"
+        "sourceHash": "e0793ed70653a44b7930849b6c487f7b48404fa45999eb8c8a4d16330b4e1704",
+        "translationHash": "bff0ae8327e9a00c1ae5c5fe2b2228d5e1b096646a2dd64a761bc2d4ee52d4fc"
       }
     },
     "guide/rendering-modes/content.mdx": {

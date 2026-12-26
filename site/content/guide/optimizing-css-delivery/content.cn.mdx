@@ -402,7 +402,7 @@ for (const prototype of [CSSStyleSheet.prototype, CSSGroupingRule.prototype]) {
 | 由值拼接而成，例如 `` `items-${align}` `` | 列出每个有限选项，例如 `items-center[data-align=center]`，并设置 `data-align`；无上限的值改用 CSS 变量传入 |
 | 属于交互后才渲染的视图 | 在服务器上以 `hidden` 属性渲染该视图，再切换这个属性 |
 
-`hidden` 属性依赖基础的 `[hidden]` 规则，因此同一元素上的 `grid` 等 display 工具类会覆盖它。请把 `hidden` 放在没有这类工具类的元素上。隐藏的元素不参与视图过渡，所以隐藏的视图可以与可见视图共用同一个 `view-transition-name`。
+隐藏的视图可以保留布局工具类：元素带有 `hidden` 属性时，`grid` 等 display 工具类不会让它显示。`grid!` 这类重要工具类则会，组件规则或未分层 CSS 中的 `display` 也会；请为这类规则另外加上 `[hidden]` 规则。隐藏的元素不参与视图过渡，所以隐藏的视图可以与可见视图共用同一个 `view-transition-name`。
 
 用两份构建验证切换结果。移除水合属性后比较每个页面的 `style#master-css`：应该只有改写过的页面发生变化，差异正是原本由运行时生成的规则。在预渲染构建上重复记录，并列出元素上没有任何对应规则的类名。只为规则移入 HTML 的页面调高样式预算。
 
