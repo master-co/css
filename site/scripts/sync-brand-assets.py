@@ -5,8 +5,6 @@ import hashlib
 import io
 import json
 from pathlib import Path
-import subprocess
-import xml.etree.ElementTree as ET
 import zipfile
 
 
@@ -14,16 +12,10 @@ ROOT = Path(__file__).resolve().parents[2]
 PUBLIC = ROOT / 'site/public'
 DEST = PUBLIC / 'brand/v2'
 KIT = 'master-css-brand-kit-v2.zip'
-SHARED = Path(subprocess.check_output([
-    'node', '--input-type=module', '-e',
-    'import { fileURLToPath } from "node:url"; console.log(fileURLToPath(import.meta.resolve("@master/internal-site/package.json")))'
-], cwd=ROOT, text=True).strip()).parent / 'src/public/brand/v2'
 
 
 def asset(name):
-    """Match the shared public-assets integration's consumer-first resolution."""
-    local = DEST / name
-    return local if local.is_file() else SHARED / name
+    return DEST / name
 
 
 def digest(data):
@@ -41,63 +33,36 @@ def archive(files):
     return stream.getvalue()
 
 
-def aliases():
-    result = {
-        'site/public/images/css-logotype@dark.svg': 'logo/master-css/master-css-horizontal-on-dark.svg',
-        'site/public/images/css-logotype@light.svg': 'logo/master-css/master-css-horizontal-on-light.svg',
-        'site/public/images/css-logotype@light.png': 'logo/png/master-css-horizontal-on-light@2x.png',
-        'site/public/images/logo.svg': 'logo/mark/master-mark-on-dark.svg',
-        'site/public/favicon.svg': 'icon/favicon.svg',
-        'site/public/favicon.ico': 'icon/favicon.ico',
-        'packages/vscode/icon.png': 'icon/png/avatar-460.png',
-        'examples/svelte/static/master-css.logotype@light.svg': 'logo/master-css/master-css-horizontal-on-light.svg',
-    }
-    for mode in ['dark', 'light']:
-        result[f'examples/next.js/public/css-logotype@{mode}.svg'] = f'logo/master-css/master-css-horizontal-on-{mode}.svg'
-    for name, folder in [('blank', 'public'), ('lit', 'src/assets'), ('react', 'src/assets'),
-                         ('nuxt.js', 'public'), ('svelte', 'static'), ('vite', 'public'), ('webpack', 'assets')]:
-        result[f'examples/{name}/{folder}/master.svg'] = 'icon/favicon.svg'
-    return result
-
-
 def sync(source):
-    brand = source / 'brand'
-    revision = subprocess.check_output(['git', '-C', str(source), 'rev-parse', 'HEAD'], text=True).strip()
-    if subprocess.check_output(['git', '-C', str(source), 'status', '--porcelain', '--', 'brand'], text=True):
-        raise SystemExit('Commit the approved brand source before importing it.')
-    paths = sorted({p for pattern in [
-        'logo/mark/*.svg', 'logo/master-css/**/*.svg', 'logo/png/master-css-*.png',
-        'logo/png/master-mark-*.png', 'icon/*.svg', 'icon/*.ico', 'icon/png/*.png',
-        'social/master-css-*.svg', 'social/png/master-css-*.png',
-    ] for p in brand.glob(pattern)})
-    files = {str(p.relative_to(brand)): p.read_bytes() for p in paths}
-    entries = []
-    for name, data in files.items():
-        entry = {'src': f'/brand/v2/{name}', 'source': f'brand/{name}', 'sha256': digest(data)}
-        if name.endswith('.svg'):
-            entry['viewBox'] = ET.fromstring(data).attrib['viewBox']
-        entries.append(entry)
-    manifest = {'sourceRepository': 'https://github.com/master-co/master', 'sourceRevision': revision,
-                'assets': entries, 'aliases': aliases()}
-    files['manifest.json'] = (json.dumps(manifest, indent=2) + '\n').encode()
-    files['README.md'] = (source / 'site/content/brand/master-css/assets.md').read_bytes()
-    for name, data in files.items():
-        target = DEST / name
-        if not target.exists() and (SHARED / name).is_file():
-            if (SHARED / name).read_bytes() != data:
-                raise SystemExit(f'Upgrade @master/internal-site before importing changed shared artwork: {name}')
-            continue
+    # Use the same content-addressed manifest and archive as master.co.
+    directory = source / 'site/public/brand/v2'
+    manifest = json.loads((directory / 'manifest.json').read_text())
+    for name in manifest['aliases']:
+        if not (ROOT / name).resolve().is_relative_to(ROOT) or not name.startswith(('site/', 'examples/', 'packages/')):
+            raise ValueError(f'Invalid alias destination {name}')
+    for entry in manifest['assets']:
+        target = asset(entry['src'].removeprefix('/brand/v2/')).resolve()
+        if not target.is_relative_to(DEST) or entry['source'] != 'brand/' + target.relative_to(DEST).as_posix():
+            raise ValueError(f'Invalid asset path {target}')
+        data = (source / entry['source']).read_bytes()
+        if digest(data) != entry['sha256']:
+            raise SystemExit(f"Rebuild the Master brand kit before importing {entry['source']}")
+    for entry in manifest['assets']:
+        target = asset(entry['src'].removeprefix('/brand/v2/'))
         target.parent.mkdir(parents=True, exist_ok=True)
-        if not target.exists() or target.read_bytes() != data:
-            target.write_bytes(data)
-    (DEST / KIT).write_bytes(archive(files))
-    for name, original in aliases().items():
-        (ROOT / name).write_bytes(files[original])
-    print(f'Imported {len(entries)} assets from {revision}.')
+        target.write_bytes((source / entry['source']).read_bytes())
+    for name in ('manifest.json', 'README.md', KIT):
+        asset(name).write_bytes((directory / name).read_bytes())
+    for name, original in manifest['aliases'].items():
+        (ROOT / name).write_bytes(asset(original).read_bytes())
 
 
 def check(source=None):
     manifest = json.loads((DEST / 'manifest.json').read_text())
+    revision = digest(json.dumps(manifest['assets'], sort_keys=True).encode())
+    assert manifest['sourceRevision'] == 'sha256:' + revision, 'Asset list differs from the approved revision'
+    if source:
+        assert manifest == json.loads((source / 'site/public/brand/v2/manifest.json').read_text())
     for entry in manifest['assets']:
         data = asset(entry['src'].removeprefix('/brand/v2/')).read_bytes()
         assert digest(data) == entry['sha256'], entry['src']

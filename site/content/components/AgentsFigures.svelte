@@ -6,15 +6,12 @@
   import geminiLogo from '~/site/assets/images/home/clients/googlegemini.svg?raw'
   import windsurfLogo from '~/site/assets/images/home/clients/windsurf.svg?raw'
   import zedLogo from '~/site/assets/images/home/clients/zedindustries.svg?raw'
-  // The same mark `brands.mastercss` names; islands draw it from its markup.
-  import masterCSSLogo from '@master/internal-site/assets/brand/v2/logo/mark/master-mark-small-on-dark.svg?raw'
 
   export interface AgentsOrbitCall { key: string, response: boolean }
 
-  /** Give an inline SVG file its attributes, prefixing its ids so the page's other copies never collide. */
-  function sized(svg: string, size: number, prefix = '') {
-    const marked = svg.replace('<svg', `<svg aria-hidden="true" height="${size}" width="${size}"`)
-    return prefix ? marked.replace(/(\sid="|url\(#|href="#)/g, `$1${prefix}`) : marked
+  /** Give an inline SVG file its size and hide it from assistive technology. */
+  function sized(svg: string, size: number) {
+    return svg.replace('<svg', `<svg aria-hidden="true" height="${size}" width="${size}"`)
   }
 
   /** Local stdio clients. The links explain their setup; all brand marks remain native SVG. Codex draws the Tabler mark. */
@@ -29,7 +26,6 @@
     { name: 'Cline', logo: sized(clineLogo, 22) }
   ]
 
-  const coreLogo = sized(masterCSSLogo, 34, 'home-mcp-')
 </script>
 
 <script lang="ts">
@@ -113,7 +109,9 @@
     </ul>
     <!-- The page lamp writes its light onto the core before or after hydration. -->
     <div class="home-lit home-mcp-core home-stone">
-      {@html coreLogo}
+      <svg aria-hidden="true" viewBox="0 0 216.598137 120" width="34" height="34">
+        <image href="/brand/v2/logo/mark/master-mark-small-on-dark.svg" width="216.598137" height="120" />
+      </svg>
       <span aria-hidden="true" class="home-mcp-core-label">MCP</span>
       <span class="sr-only">@master/css-mcp</span>
     </div>

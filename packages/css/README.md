@@ -2,8 +2,11 @@
 <div align="center">
 
 <p align="center">
-  <a href="https://youtu.be/lQLEHN-AiBw">
-    <img alt="Watch the Master CSS 2.0 film on YouTube" src="https://i.ytimg.com/vi/lQLEHN-AiBw/maxresdefault.jpg" width="100%">
+  <a href="https://css.master.co">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/master-co/css/main/assets/brand/master-css-github-dark.png">
+      <img alt="Master CSS" src="https://raw.githubusercontent.com/master-co/css/main/assets/brand/master-css-github-light.png" width="100%">
+    </picture>
   </a>
   <br>
   <sub>▶ <a href="https://youtu.be/lQLEHN-AiBw">Watch the Master CSS 2.0 film</a></sub>

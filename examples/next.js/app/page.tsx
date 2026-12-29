@@ -47,8 +47,8 @@ export default function Home() {
           className={'relative (margin-left:5rem) (margin-right:0.313rem) block@media(prefers-color-scheme:dark)'}
           src="/css-logotype@dark.svg"
           alt="Master CSS Logo"
-          width={380}
-          height={380 * 130.26 / 1197.53}
+          width={180}
+          height={180 * 124.256 / 549.823087}
           priority
           hidden
         />
@@ -56,8 +56,8 @@ export default function Home() {
           className={'relative (margin-left:5rem) (margin-right:0.313rem) block@media(prefers-color-scheme:light)'}
           src="/css-logotype@light.svg"
           alt="Master CSS Logo"
-          width={380}
-          height={380 * 130.26 / 1197.53}
+          width={180}
+          height={180 * 124.256 / 549.823087}
           priority
           hidden
         />

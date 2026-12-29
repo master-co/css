@@ -23,6 +23,7 @@ export default defineConfig({
     port: 3000
   },
   vite: {
+    resolve: { alias: { '../../public/brand/v2/logo/mark/master-mark-small-on-dark.svg': fileURLToPath(new URL('./assets/brand/master-mark-small-on-dark.svg', import.meta.url)) } },
     plugins: [releaseCodeMdx({ siteRoot: fileURLToPath(new URL('.', import.meta.url)), version: publicEnv.PUBLIC_VERSION })],
     server: {
       // A build writes thousands of files into outDir while a dev server may be
