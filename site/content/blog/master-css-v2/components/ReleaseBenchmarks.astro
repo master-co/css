@@ -11,7 +11,7 @@ const names = [benchmark.raw.label, 'Brotli']
 ---
 
 <BenchmarkFigure class="release-benchmark" title={benchmark.title} description={benchmark.description}>
-  <div class="ui-stage release-benchmark-stage" data-padding="sm">
+  <div class="release-benchmark-stage ui-stage" data-padding="sm">
     <Segments label={benchmark.label} {names} client:idle={{ timeout: 500 }}>
       <BenchmarkBars slot={benchmark.raw.label} items={benchmarkItems('rawBytes')} unit="kB" />
       <BenchmarkBars slot="Brotli" items={benchmarkItems('brotliBytes')} unit="kB" />

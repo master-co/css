@@ -3,14 +3,41 @@ title: "搭配 Next.js 使用 Master CSS：何时选择渐进式渲染"
 description: "只要源代码写出了每个类的完整名称，在 Next.js 中就继续使用静态模式。了解渐进式渲染如何读取构建后的 HTML，以及它的适用边界。"
 figures:
   "BlogIllustration:nextjs":
-    title: "Next.js 渐进式模式的适用边界"
-    alt: "Next.js 适配器处理构建时的 HTML；请求时的动态 SSR 依赖浏览器生成规则。"
-    caption: "请分别验证预渲染页面和动态路由。CSS 覆盖了构建时的 HTML，不代表也覆盖了请求时的 SSR。"
+    title: "每个页面的 CSS 从哪里来"
+    alt: "两个页面依次经过 next build、响应和浏览器。对于预渲染页面，适配器在 next build 期间根据 HTML 生成 CSS，响应会带上这些 CSS，浏览器在运行时启动前就能使用。按请求渲染的页面在构建期间没有 HTML，响应中也没有生成的 CSS，要由运行时在浏览器中生成。"
+    caption: "实心圆点表示 Master CSS 在这里生成规则。请分别验证预渲染页面和动态路由，因为前者的结果不能说明后者的情况。"
     description:
-      - title: "构建时的 HTML"
-        text: "Next.js 输出静态或预渲染的 HTML。Master CSS 构建适配器插入生成的 CSS，并提供页面的水合数据。"
-      - title: "请求时的 HTML"
-        text: "动态 SSR 响应在构建适配器运行结束后才产生。此集成不会为它预渲染 CSS；在渐进式模式下，这些规则依赖浏览器运行时生成。"
+      - title: "预渲染页面"
+        text: "Next.js 在 next build 期间输出 HTML。Master CSS 适配器插入生成的 CSS，并提供页面的水合清单。"
+      - title: "按请求渲染的页面"
+        text: "HTML 在适配器运行结束后才产生。渐进式模式依赖浏览器运行时来生成它的规则。"
+    words:
+      build: "next build"
+      response: "响应"
+      browser: "浏览器"
+      prerendered: "预渲染页面"
+      prerenderedBuild: "HTML 及其 CSS"
+      prerenderedResponse: "两者一并发送"
+      prerenderedBrowser: "运行时启动前已有样式"
+      dynamic: "按请求渲染的页面"
+      dynamicBuild: "还没有 HTML"
+      dynamicResponse: "HTML，不含生成的 CSS"
+      dynamicBrowser: "由运行时生成 CSS"
+  "BlogIllustration:badges":
+    title: "第二个徽章只差两条规则"
+    alt: "页面的 HTML 包含蓝色徽章，因此构建时会为它的五个类生成规则。neutral 徽章稍后出现时，px-xs、py-3xs 和 r-sm 已经有规则，运行时只生成另外两个类的规则，即 bg-neutral/.1 和 fg-text-neutral。"
+    caption: "两个徽章来自同一个组件。页面一开始只带有 HTML 中那个徽章的规则。"
+    description:
+      - title: "HTML 中"
+        text: "px-xs、py-3xs、r-sm、bg-blue/.1 和 fg-text-blue 的规则都在 style#master-css 中。"
+      - title: "交互之后"
+        text: "px-xs、py-3xs 和 r-sm 已有规则。运行时添加 bg-neutral/.1 和 fg-text-neutral。"
+    words:
+      first: "HTML 中"
+      later: "交互之后"
+      covered: "已有规则"
+      built: "构建时生成"
+      added: "新增"
 ---
 
 import BlogIllustration from './components/BlogIllustration.astro'
@@ -107,9 +134,11 @@ export function Badge({ tone }: {
 <span class="px-xs py-3xs r-sm bg-neutral/.1 fg-text-neutral">New</span>
 ```
 
-只要其中一个徽章出现在构建时的 HTML 中，适配器就会为它实际的类名列表生成 CSS。前景类分别解析为 `color: var(--color-text-blue)` 和 `color: var(--color-text-neutral)`；背景类使用对应颜色，不透明度为 10%。如果页面只有蓝色徽章，初始生成的 CSS 就不需要包含 neutral 变体的类规则。neutral 徽章之后出现时，运行时可以生成它的规则。
+只要其中一个徽章出现在构建时的 HTML 中，适配器就会为它实际的类名列表生成 CSS。前景类分别解析为 `color: var(--color-text-blue)` 和 `color: var(--color-text-neutral)`；背景类使用对应颜色，不透明度为 10%。如果页面只有蓝色徽章，初始生成的 CSS 就不需要包含 neutral 变体的类规则。如果 neutral 徽章稍后才出现，运行时只会生成缺少的两条规则：
 
-这种选择不再依靠源代码来确定覆盖范围，而是依靠渲染后的 HTML，再加上浏览器运行时。如果一份有限的类名映射表就能提供所需的全部变体，静态模式仍然合适。
+<BlogIllustration id="badges" />
+
+渐进式模式不再依靠源代码来确定覆盖范围，而是依靠渲染后的 HTML，再加上浏览器运行时。如果一份有限的类名映射表就能提供所需的全部变体，静态模式仍然合适。
 
 ---
 
@@ -153,4 +182,14 @@ export function Badge({ tone }: {
 
 <a id="a-better-foundation-for-nextjs"></a>
 
-如果构建时的 HTML 已包含页面会显示的所有类名，请选择 `prerender`：每个页面都自带生成的 CSS，不加载 Master CSS 运行时。如果之后只会出现少数新类名，可以保留 `static` 或 `prerender`，再开启 [`backfill`](/guide/rendering-modes#backfill)：页面一开始只加载一个小型观察程序，遇到没有 CSS 的 Master CSS 类名时才加载引擎。只有确实需要根据最终的构建时 HTML 生成 CSS，同时由运行时支持新类名时，才选择渐进式模式。在整个应用中采用之前，请同时验证一个预渲染页面，以及应用中的动态路由。
+可以从两方面比较这些选择：类名从哪里来，以及浏览器需要加载什么。
+
+| 模式 | 适用场景 | 浏览器中的 Master CSS |
+| --- | --- | --- |
+| `static` | 源代码写出了每个类的完整名称。 | 样式表 |
+| `static` 或 `prerender`，并开启 [`backfill`](/guide/rendering-modes#backfill) | 少数类名在页面加载后才出现。 | 该模式的 CSS 和小型观察程序；遇到没有 CSS 的类名时再加载引擎 |
+| `prerender` | 构建时的 HTML 包含页面会显示的所有类名。 | 页面中的 CSS |
+| `progressive` | 构建时的 HTML 覆盖初始界面，之后还会不断出现新类名。 | 页面中的 CSS、水合清单和运行时；出现新类名时再加载引擎 |
+| `runtime` | 类名只存在于浏览器中。 | 运行时及其引擎 |
+
+在整个应用中采用某种模式之前，请同时验证一个预渲染页面，以及应用中的动态路由。

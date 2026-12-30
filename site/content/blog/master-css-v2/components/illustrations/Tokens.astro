@@ -1,0 +1,108 @@
+---
+import Dimension from '../../../components/drawing/Dimension.astro'
+import Lead from '../../../components/drawing/Lead.astro'
+import { releaseTheme } from '../../examples'
+import { leadStory, publication } from '../../stories'
+
+/** One definition, read by the same card in each color scheme. */
+const schemes = ['light', 'dark'] as const
+---
+
+<div class="tokens">
+  <code class="drawn-string tokens-definition" translate="no"><span>--color-brand: </span>light-dark({releaseTheme.light}, {releaseTheme.dark})</code>
+  <div class="tokens-leads" data-ink="muted"><Lead /><Lead end /></div>
+  {schemes.map(scheme => (
+    <div class="tokens-card" style={`color-scheme: ${scheme}; --brand: ${releaseTheme[scheme]}; --inset: ${releaseTheme.inset}`}>
+      <p class="tokens-label">Issue {publication.issue}</p>
+      <p class="tokens-title">{leadStory.title}</p>
+      <i class="drawn-hatch tokens-inset" />
+    </div>
+  ))}
+  {schemes.map(scheme => <p class="tokens-value"><Dimension value={releaseTheme.inset} style={`width: ${releaseTheme.inset}`} outside /><i style={`background: ${releaseTheme[scheme]}`} /><code class="drawn-name">{releaseTheme[scheme]}</code></p>)}
+</div>
+
+<style>
+  @layer components.site {
+    .tokens {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 1rem;
+      max-width: 38rem;
+      margin-inline: auto;
+    }
+
+    .tokens-definition {
+      grid-column: 1 / -1;
+      justify-self: center;
+      color: var(--ui-text-strong);
+      font-size: min(.9375rem, 100cqi / 26.4);
+
+      & > span {
+        color: var(--ui-text-muted);
+      }
+    }
+
+    .tokens-leads {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template: 100% / 1fr 1fr;
+      width: 50%;
+      height: 3rem;
+      margin: .5rem auto 0;
+    }
+
+    .tokens-card {
+      position: relative;
+      padding: var(--inset);
+      border: 1px solid light-dark(#0000001a, #ffffff1f);
+      border-radius: var(--ui-radius-lg);
+      background: light-dark(#fff, #161617);
+      color: light-dark(#111, #f4f4f5);
+    }
+
+    .tokens-label {
+      color: var(--brand);
+      font-size: .75rem;
+    }
+
+    .tokens-title {
+      padding-block-start: .375rem;
+      font-size: 1.125rem;
+      letter-spacing: -.01em;
+      line-height: 1.35;
+      text-wrap: balance;
+    }
+
+    /* The hatching covers the inset itself, so what it marks is what p-story adds. */
+    .tokens-inset {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--inset) var(--inset), calc(100% - var(--inset)) var(--inset), calc(100% - var(--inset)) calc(100% - var(--inset)), var(--inset) calc(100% - var(--inset)), var(--inset) var(--inset));
+      opacity: .55;
+    }
+
+    .tokens-value {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      padding-block: .375rem .75rem;
+
+      & > :global(.drawn-dimension) {
+        margin-inline-end: auto;
+      }
+
+      & > i {
+        width: .75rem;
+        height: .75rem;
+        border-radius: 50%;
+        box-shadow: inset 0 0 0 1px var(--ui-line-strong);
+      }
+
+      & > .drawn-name {
+        color: var(--ui-text-muted);
+        font-size: .75rem;
+      }
+    }
+  }
+</style>

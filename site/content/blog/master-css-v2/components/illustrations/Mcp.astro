@@ -1,0 +1,130 @@
+---
+import { releaseTheme } from '../../examples'
+
+/** Three calls of the MCP server and its replies for the article's own theme. `examples.test.ts` compares them. */
+interface Props { words: Readonly<Record<string, string>> }
+const { words } = Astro.props
+const calls = [
+  { tool: 'manifest_query', argument: 'brand' },
+  { tool: 'inspect_class', argument: 'p-story' },
+  { tool: 'preview_fixes', argument: 'journal.html' }
+]
+---
+
+<ol class="mcp" role="list">
+  <li class="drawn-note mcp-heads"><span>{words.asks}</span><span /><span>{words.answers}</span></li>
+  {calls.map(({ tool, argument }) => (
+    <li>
+      <p class="mcp-call"><code class="drawn-name">{tool}</code><code class="drawn-name mcp-argument">{argument}</code></p>
+      <svg class="mcp-line" viewBox="0 0 40 16" width="40" height="16" aria-hidden="true"><path d="M0 8h38m-5-5 5 5-5 5" /></svg>
+      <p class="mcp-reply">
+        {tool === 'manifest_query' && <Fragment><code class="drawn-name">--color-brand</code><span class="mcp-values">{[releaseTheme.light, releaseTheme.dark].map(value => <span><i style={`background: ${value}`} /><code class="drawn-name mcp-argument">{value}</code></span>)}</span></Fragment>}
+        {tool === 'inspect_class' && <code class="drawn-name">padding: var(--spacing-story)</code>}
+        {tool === 'preview_fixes' && <code class="drawn-name">p-md <del>p-lg</del></code>}
+      </p>
+    </li>
+  ))}
+</ol>
+
+<style>
+  @layer components.site {
+    .mcp {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1.4fr);
+      column-gap: 1.5rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      & > li {
+        display: grid;
+        grid-column: 1 / -1;
+        grid-template-columns: subgrid;
+        align-items: center;
+        min-height: 4.25rem;
+        margin: 0;
+        border-block-start: 1px solid var(--ui-line-divider);
+      }
+
+      & > .mcp-heads {
+        min-height: 0;
+        padding-block-end: .75rem;
+        border: 0;
+      }
+    }
+
+    .mcp-call,
+    .mcp-reply {
+      display: grid;
+      gap: .125rem;
+    }
+
+    .mcp-argument.drawn-name {
+      color: var(--ui-text-muted);
+      font-size: .75rem;
+    }
+
+    .mcp-line {
+      fill: none;
+      stroke: var(--ui-line-mark);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .mcp-values {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 1rem;
+
+      & > span {
+        display: flex;
+        align-items: center;
+        gap: .375rem;
+      }
+
+      & i {
+        width: .75rem;
+        height: .75rem;
+        border-radius: 50%;
+        box-shadow: inset 0 0 0 1px var(--ui-line-strong);
+      }
+    }
+
+    .mcp-reply del {
+      color: var(--ui-text-disabled);
+    }
+
+    @container (width < 34rem) {
+      .mcp {
+        grid-template-columns: max-content minmax(0, 1fr);
+        column-gap: .75rem;
+
+        & > li {
+          row-gap: .5rem;
+          padding-block: .875rem;
+        }
+
+        & > .mcp-heads {
+          display: none;
+        }
+
+        & > .mcp-heads + li {
+          padding-block-start: 0;
+          border: 0;
+        }
+      }
+
+      .mcp-call {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0 .625rem;
+      }
+
+      .mcp-line {
+        width: 1.5rem;
+      }
+    }
+  }
+</style>

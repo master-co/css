@@ -1,32 +1,37 @@
 ---
 title: "搭配 Vite 使用 Master CSS：選擇 CSS 生成時機"
-description: "互動式 Vite 應用程式通常只需要一份靜態樣式表。看看 Master CSS 在來源、建置後的 HTML 與瀏覽器 DOM 中各能找到哪些 class，以及何時該換用其他模式。"
+description: "互動式 Vite 應用程式通常只需要一份靜態樣式表。看看 Master CSS 在原始碼、建置後的 HTML 與瀏覽器 DOM 中各能找到哪些 class，以及何時該換用其他模式。"
 figures:
-  "BlogIllustration:vite-coverage":
-    title: "同一個應用程式，三種 class 集合"
-    alt: "靜態模式看見來源的兩個變體，prerender 模式在空 HTML 掛載點中看不到任何按鈕 class，runtime 模式則看見已連接的藍色按鈕。"
-    caption: "這是同一個用戶端渲染應用程式可選擇的不同生成輸入。變更 class 可以重用既有靜態 CSS；空 HTML 掛載點無法提供初始按鈕規則。"
-    description:
-      - title: "來源 → 靜態 CSS"
-        text: "按鈕來源包含 bg-blue 與 bg-neutral，靜態模式在選取任何狀態前就會生成兩個規則。"
-      - title: "建置 HTML → 預先渲染 CSS"
-        text: "輸出的 HTML 只有空的應用程式掛載點，沒有任何按鈕 class，因此 prerender 模式不會生成任何按鈕規則。"
-      - title: "已連接 DOM → runtime CSS"
-        text: "瀏覽器首次渲染連接帶有 bg-blue 的按鈕，runtime 模式生成該規則；後續切換至 bg-neutral 時，也會生成其規則。"
+  "BlogData:coverage":
+    title: "同一個按鈕，四種建置方式"
+    alt: "在靜態、漸進式與 runtime 模式下，按鈕在點擊前是藍色，點擊後是中性色。在 prerender 模式下，兩種狀態都沒有規則，因此按鈕一直沒有樣式。靜態與 prerender 模式不會增加指令碼，漸進式模式增加 51.3 kB，runtime 模式增加 51.1 kB。"
+    caption: "以 Master CSS {release} 為上方範例執行正式建置，並在 {browser} 中開啟。大小是頁面在樣式表之外為 Master CSS 下載的內容，以 Brotli 壓縮。這裡建置出的 HTML 沒有按鈕，因此漸進式模式會立刻載入引擎。"
+    words:
+      mode: "模式"
+      reads: "讀取"
+      before: "點擊前"
+      after: "點擊後"
+      scripts: "指令碼"
+      static: "原始碼"
+      prerender: "建置後的 HTML"
+      progressive: "建置後的 HTML，接著是 DOM"
+      runtime: "DOM"
+      styled: "有樣式"
+      unstyled: "沒有規則"
 ---
 
 import ArticleTOC from '@master/internal-site/components/ArticleTOC.astro'
-import BlogIllustration from './components/BlogIllustration.astro'
+import BlogData from './components/BlogData.astro'
 
 互動式 Vite 應用程式不一定需要在瀏覽器生成 CSS。按鈕可以切換兩個規則已存在於靜態樣式表的 classes。真正有用的區別是完整 class 名稱何時可取得，而不是介面是否會變化。
 
-假設一個用戶端渲染應用程式，來源中有兩種按鈕色彩，建置後 HTML 只有空掛載點，而瀏覽器首次渲染顯示一個按鈕。這三種輸入描述同一個應用程式，卻會提供不同的 class 集合給 Master CSS。
+假設一個用戶端渲染應用程式，原始碼中有兩種按鈕色彩，建置後 HTML 只有空掛載點，而瀏覽器首次渲染顯示一個按鈕。這三種輸入描述同一個應用程式，卻會提供不同的 class 集合給 Master CSS。
 
 <ArticleTOC data={toc}/>
 
 ## 一個應用程式，三種輸入 \{#one-app-three-inputs\}
 
-從已載入 CSS 入口的既有 [Vite 設定](/guide/installation/vite)開始。這個小型原生 JavaScript 範例將兩種變體保留在來源中，並用 JavaScript 建立按鈕：
+從已載入 CSS 入口的既有 [Vite 設定](/guide/installation/vite)開始。這個小型原生 JavaScript 範例將兩種變體保留在原始碼中，並用 JavaScript 建立按鈕：
 
 ```html name=index.html
 <div id="app"></div>
@@ -53,17 +58,17 @@ update()
 document.getElementById('app').append(button)
 ```
 
-來源包含 `bg-blue` 與 `bg-neutral`。HTML 檔案兩者皆無，因為 JavaScript 尚未建立按鈕。瀏覽器執行入口模組後，已連接的按鈕帶有 `bg-blue`；點擊後則改為 `bg-neutral`。
+原始碼包含 `bg-blue` 與 `bg-neutral`。HTML 檔案兩者皆無，因為 JavaScript 尚未建立按鈕。瀏覽器執行入口模組後，已連接的按鈕帶有 `bg-blue`；點擊後則改為 `bg-neutral`。
 
-<BlogIllustration id="vite-coverage" />
+<BlogData id="coverage" />
 
-圖解呈現四種渲染模式使用的三種輸入。`static` 讀取原始碼，`prerender` 讀取建置輸出的 HTML，`runtime` 觀察已連接的 DOM，`progressive` 則同時使用 HTML 和 DOM。
+我們以四種渲染模式分別建置這個應用程式，點擊按鈕，並記錄瀏覽器繪製的結果。只有 `prerender` 的按鈕沒有樣式，因為它讀取的 HTML 裡沒有按鈕。`static` 不需要指令碼就能涵蓋兩種狀態，因為兩個 class 名稱都在原始碼中。
 
 ## 會變動的介面，也能用靜態 CSS \{#static-css-can-cover-a-changing-interface\}
 
 使用預設 `masterCSS()` 外掛設定時，掃描器會在 `src/main.js` 找到兩個完整字串。即使按鈕同時只帶有一個 class，生成樣式表仍包含兩個規則。點擊只是切換符合哪個既有規則，不會要求 Master CSS 生成 CSS。
 
-這種方式適合尺寸選擇、狀態標籤與導覽選取等有限狀態。對照表中應保留完整 class 字串，改用 `` `bg-${tone}` `` 組合就會失去來源證據：掃描器不會執行插值來找出可能結果。[掃描類別名稱](/guide/scanning-and-pruning)說明完整 class 工作流程與明確來源例外。
+這種方式適合尺寸選擇、狀態標籤與導覽選取等有限狀態。對照表中應保留完整 class 字串，改用 `` `bg-${tone}` `` 組合，原始碼中就沒有完整名稱可供辨識：掃描器不會執行插值來找出可能結果。[掃描類別名稱](/guide/scanning-and-pruning)說明完整 class 工作流程與明確來源例外。
 
 CSS 是否可用與應用程式的渲染是兩件事。此範例若停用 JavaScript，靜態樣式表仍存在，按鈕卻不會出現，因為它由應用程式碼建立。Master CSS 靜態模式不保證用戶端渲染應用程式能在沒有 JavaScript 時運作。
 
@@ -89,7 +94,7 @@ prerender 模式適合建置確實輸出有內容 HTML 的情況。若該 HTML �
 
 HTML 已涵蓋初始介面，而額外 classes 確實會稍後出現時，這種組合才有價值。初始生成 CSS 會隨文件抵達；頁面 hydration manifest 讓 runtime 在延後載入引擎時仍能追蹤已涵蓋的 classes。manifest 外的 class 會啟動引擎。[渲染模式指南](/guide/rendering-modes)維護完整模式比較、hydration 行為與失敗條件。
 
-這個機制說明 CSS 何時可用，不代表已證明繪製時間改善或總下載量減少；這些結果取決於應用程式，需要實際測量。
+這個機制說明 CSS 何時可用，不代表已證明繪製時間改善或總下載量減少。在上方的測量中，漸進式模式的下載量與 runtime 模式相當，因為空掛載點沒有提供任何可以作為起點的內容。
 
 ## 變更模式前，先驗證輸入 \{#verify-the-input-before-changing-modes\}
 
@@ -97,4 +102,4 @@ HTML 已涵蓋初始介面，而額外 classes 確實會稍後出現時，這種
 
 評估 prerender 或漸進式模式時，請在回應的 `style#master-css` 中尋找應用程式實際使用的 classes 與其規則。檢查回應原始碼，不要只看即時 DOM，因為瀏覽器生成可能掩蓋初始涵蓋不足。只觀察開發行為，不能證明正式環境的傳遞方式。
 
-來源可見的 classes 已能完成任務時，請維持靜態模式。選擇其他輸入，應是因為它包含來源無法提供的資訊，再驗證所選生命週期是否確實供應這些資訊。安裝方式仍集中於 [Vite 指南](/guide/installation/vite)，渲染契約則位於[渲染模式](/guide/rendering-modes)。
+原始碼中可見的 classes 已能完成任務時，請維持靜態模式。選擇其他輸入，應是因為它包含原始碼無法提供的資訊，再驗證所選生命週期是否確實供應這些資訊。安裝方式仍集中於 [Vite 指南](/guide/installation/vite)，渲染契約則位於[渲染模式](/guide/rendering-modes)。

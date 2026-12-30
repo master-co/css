@@ -5,38 +5,45 @@ description: 用可组合的类名、在 CSS 中定义的令牌，以及能读�
 cover:
   alt: 柔和的金色背景上是带光泽的黑曜石质感 2.0 字样
 figures:
-  fieldwork:
-    title: 把构想做成网页
-    alt: Fieldwork 是用 Master CSS 渲染的示例刊物界面，包含一篇带照片的主文、侧栏中的两篇文章和期刊信息。
-    caption: Fieldwork 是为本文制作的示例界面。它结合了 Master CSS 工具类和原生组件样式，用项目令牌设置强调色和文章间距。室内照片为此示例生成。
-    description:
-      - 刊物页眉和白橡木室内照片引出主文《The everyday, considered.》。侧栏还收录了《Room to make something.》等短文。
-      - 主文和侧栏都使用 p-story，标签都使用 fg-brand。两种主题共用同一套标记和样式定义。
   anatomy:
     title: 一个类名写清样式和条件
-    alt: 完整类名 fg-blue-70:hover@sm 分成颜色令牌、悬停选择器和媒体条件，旁边是它生成的 CSS。
-    caption: 类名把值、选择器和条件写在一起。浏览器判断生成的选择器和媒体查询是否匹配。
+    alt: '类名 fg-blue-70:hover@sm 由三部分组成，三层嵌套的方框分别标出每一部分生成的内容。最外层的 @sm 是媒体条件 (width >= 52.125rem)，里面的 :hover 是选择器，最内层的 fg-blue-70 是声明 color: var(--color-blue-70)。'
+    caption: 类名把值、选择器和条件写在一起。外面两层都匹配时，浏览器才会应用最内层的声明。
+    words:
+      condition: 条件
+      state: 状态
+      value: 值
     description:
       - 'fg-blue-70 生成 color: var(--color-blue-70)。:hover 为带这个类名的元素加上悬停条件。'
       - '@sm 使用预设的媒体条件 (width >= 52.125rem)。媒体查询和悬停状态都必须匹配。'
   tokens:
     title: 共用令牌，两种配色方案
-    alt: 同一套主题定义用于浅色和深色的纯文本卡片。两张卡片的强调色不同，测得的内容内边距相同。
-    caption: 两张卡片使用同一套标记。原生 light-dark() 负责选择强调色，测量标尺显示 p-story 为两张卡片提供相同的 1.5rem 内容内边距。
+    alt: '一条定义 light-dark(#665442, #d7c2a6) 同时用于浅色卡片和深色卡片。强调文字在浅色卡片上是棕色，在深色卡片上是沙色。斜线标出两张卡片文字四周相同的 1.5rem 内边距。'
+    caption: 两张卡片使用同一套标记。原生 light-dark() 负责选择强调色，斜线区域是 p-story 的 1.5rem 内边距。
     description:
       - '样式表把 --color-brand 定义为 light-dark(#665442, #d7c2a6)，把 --spacing-story 定义为 1.5rem。'
       - 两张纯文本卡片都使用 fg-brand 和 p-story。浅色卡片使用第一个强调色，深色卡片使用第二个。两张卡片的文字、布局和 1.5rem 内边距都相同。
   layers:
     title: 共用组件，局部调整
-    alt: 两个文章链接共用一条组件规则。第二个链接加上 px-lg 后，两侧的内边距从 1rem 增加到 1.5rem。
-    caption: 在这些层的普通声明中，utilities 优先于 components。蓝色带用于标出内边距。
+    alt: '两个文章链接共用 components 层的规则 padding-inline: 1rem。第二个链接还用了 utilities 层的 px-lg，其中的 padding-inline: 1.5rem 优先生效，所以它两侧用斜线标出的内边距更宽。'
+    caption: 对于普通声明，utilities 层优先于 components 层。斜线只用于标出内边距，不属于链接本身。
     description:
       - .story-link 组件在 components 层定义 1rem 的水平内边距。两个链接共用它的外形和字体样式。
       - 第二个链接添加 utilities 层的 px-lg。左右内边距变为各 1.5rem，链接文字保持不变。
   delivery:
     title: "同一套写法，四种 CSS 交付方式"
-    alt: "四条独立路径对比了从源码生成样式表、将 CSS 放入已渲染的 HTML、在浏览器中生成 CSS，以及先交付初始 CSS 再由浏览器按需生成。"
-    caption: "每条路径都可独立使用。渐进式模式在 hydration 数据有效时可以延迟加载引擎。"
+    alt: "四种模式依次经过构建、页面和浏览器。静态渲染在构建时根据源码生成 CSS，交付一份样式表。预渲染根据 HTML 生成 CSS，并放在页面中交付。渐进式渲染也是如此，但出现新类名时，还会在浏览器中继续生成。运行时渲染的 CSS 全部在浏览器中生成。"
+    caption: "实心圆点表示 Master CSS 在这里生成规则，虚线圆点表示只在需要时才生成。"
+    words:
+      build: 构建
+      page: 页面
+      browser: 浏览器
+      source: 根据源码生成
+      html: 根据 HTML 生成
+      stylesheet: 样式表
+      inline: HTML 中的 CSS
+      dom: 根据 DOM 生成
+      later: 出现新类名时
     description:
       - 静态渲染在构建时扫描源码中的完整类名。浏览器收到 CSS 样式表，无需 Master CSS 运行时。
       - "预渲染模式根据已渲染的 HTML 生成初始 CSS，并随 HTML 一起交付。无需加载 Master CSS 运行时。"
@@ -44,15 +51,21 @@ figures:
       - 渐进式渲染通过已渲染的 HTML 提供初始 CSS。样式表和页面清单有效时，默认运行时会在出现尚未覆盖的类名后加载引擎。
   tools:
     title: 找出冲突并安全修复
-    alt: 编辑器在类名列表 p-md p-lg 中将 p-lg 标为被覆盖。修复预览删除 p-lg 并保留 p-md。编辑器、代码检查和 MCP 共用同一个项目上下文。
+    alt: 在 journal.html 中，代码检查在类名列表 p-md p-lg 的 p-lg 下面画线，并报告它在生成的 CSS 中被 p-md 覆盖。修复预览显示同一行代码，只剩 p-md。
+    words:
+      problem: 1 个警告
+      fix: 修复预览
     caption: 生成的 CSS 中，p-md 的声明优先。安全修复会删除 p-lg 并保留原有效果。
     description:
       - '对于 <article class="p-md p-lg">Field notes</article>，冲突诊断提示删除类名 p-lg，因为它在生成的 CSS 中被 p-md 覆盖。'
       - '安全修复的结果是 <article class="p-md">Field notes</article>。编辑器、代码检查工具和 MCP 都使用项目解析后的定义。应用预览中的修复时，还会核对源文件哈希。'
   mcp:
-    title: 让不同 AI 工具使用项目定义
-    alt: Codex、Claude Code、Cursor 和 Gemini CLI 通过本地 MCP 连接到 Master CSS，检查项目、运行代码检查并预览修复。
-    caption: 通过本地 stdio 连接 AI 客户端。服务器会读取你配置的项目根目录。
+    title: 编程代理提问，你的项目回答
+    alt: '编程代理提了三个问题，项目逐一作答。用 brand 查询清单，返回令牌 --color-brand 及其两个值。查看 p-story，返回 padding: var(--spacing-story)。预览 journal.html 的修复，p-md p-lg 会替换为 p-md。'
+    caption: 这些回答来自你配置的项目根目录，通过本地 stdio 传回。它们是服务器根据上文定义的主题返回的真实回复，每条都缩成了一行。
+    words:
+      asks: 编程代理提问
+      answers: 你的项目回答
     description:
       - Codex、Claude Code、Cursor 和 Gemini CLI 都可以作为 MCP 客户端。配置 Master CSS 服务器时，指定各客户端要检查的项目根目录。
       - Master CSS MCP 可根据加载的项目上下文查询清单、查看生成的 CSS、提供代码检查诊断并预览修复。

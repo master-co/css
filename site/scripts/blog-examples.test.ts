@@ -9,12 +9,13 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { transformWithOxc } from 'vite'
 import { configuredExampleCSS, configuredMarkupClasses } from '@master/internal-site/css/configured-example.ts'
-import { illustrations as backfill } from '../content/blog/master-css-v2-4/illustrations'
+import lintSnapshot from '../../benchmarks/release-2-3/snapshot.json' with { type: 'json' }
 import snapshot from '../../benchmarks/release-2-4/snapshot.json' with { type: 'json' }
-import { illustrations as classNames } from '../content/blog/master-css-v2-3/illustrations'
-import { illustrations as computedNames } from '../content/blog/master-css-v2-2/illustrations'
-import backfillDrawing from '../assets/images/blog/source/v2-4-backfill.ts'
-import { sceneHeight, sceneWidth, type Theme } from '@master/internal-site/demo/illustration-materials.ts'
+import viteSnapshot from '../../benchmarks/vite-modes/snapshot.json' with { type: 'json' }
+import { dataFigures as lintFigures } from '../content/blog/master-css-v2-3/figures'
+import { notice as drawnNotice, rules as drawnRules } from '../content/blog/master-css-v2-4/illustrations'
+import { badgeClasses } from '../content/blog/nextjs-progressive-rendering/illustrations'
+import { dataFigures as viteFigures } from '../content/blog/vite-css-generation/figures'
 
 const repository = new URL('../../', import.meta.url)
 const article = (slug: string) => readFileSync(new URL(`../content/blog/${slug}/content.mdx`, import.meta.url), 'utf8')
@@ -47,12 +48,25 @@ test('the Next.js badge renders both displayed variants with valid foreground an
   const source = article('nextjs-progressive-rendering')
   const { code } = await transformWithOxc(namedFence(source, 'Badge.tsx'), 'Badge.tsx', { jsx: { runtime: 'classic' } })
   const Badge = new Function('React', `${code.replace('export function', 'return function')}`)({ createElement })
-  for (const tone of ['blue', 'neutral']) {
+  for (const tone of ['blue', 'neutral'] as const) {
     const html = renderToStaticMarkup(createElement(Badge, { tone }))
     assert.equal(html, namedFence(source, `${tone}.html`).trim())
+    // The figure lists the same classes.
+    assert.deepEqual(configuredMarkupClasses(html), badgeClasses(tone))
     const css = configuredExampleCSS('', configuredMarkupClasses(html))
     assert.ok(css.includes(`color:var(--color-text-${tone})`), css)
     assert.match(css, /background-color:color-mix\(in [^,]+,var\(--color-(blue|neutral)\) 10%,transparent\)/)
+  }
+})
+
+/** Figures write these colors as values: a token that only an article reads would join the theme of every page. */
+test('the drawn buttons and badges have the colors their classes give them', () => {
+  const values = (css: string) => css.match(/oklch\([^)]+\)/g)?.map(value => value.replaceAll(/\b0(?=\.)/g, '')) ?? []
+  const generated = new Set(values(configuredExampleCSS('', ['bg-blue', 'bg-neutral', 'fg-text-blue', 'fg-text-neutral'])))
+  for (const file of ['vite-css-generation/components/BlogData.astro', 'nextjs-progressive-rendering/components/BlogIllustration.astro']) {
+    const drawn = values(readFileSync(new URL(`../content/blog/${file}`, import.meta.url), 'utf8'))
+    assert.ok(drawn.length, file)
+    assert.deepEqual(drawn.filter(value => !generated.has(value)), [], file)
   }
 })
 
@@ -95,7 +109,7 @@ test('the Vite app gets static rules from its source and prerender rules from em
 
 test('every edition of the 2.4 article states the numbers its snapshot recorded', () => {
   const { payload, stream, rules, webkit } = snapshot
-  const size = (bytes: number) => `${(bytes / 1000).toFixed(1)} KB`
+  const size = (bytes: number) => `${(bytes / 1000).toFixed(1)} kB`
   const time = (value: number) => `${value.toLocaleString('en-US')} ms`
   const { whole, stream: streamed } = stream.chromium
   const delays = ['section-0', 'section-1', 'section-2'].map((part, index) => streamed[part as 'section-0'].median - [300, 700, 1200][index])
@@ -115,22 +129,12 @@ test('every edition of the 2.4 article states the numbers its snapshot recorded'
   }
 })
 
-/** The words of a drawing, and apart from them the CSS it writes out. */
-const drawnText = (html: string) => {
-  const decode = (value: string) => value.replace(/<[^>]+>/g, '').replace(/&(amp|lt|gt|quot|#39);/g, (_, name: string) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" })[name]!)
-  const rule = /<span class="code" data-rule[^>]*>(.*?)<\/span><\/span>/gs
-  return {
-    labels: [...html.replace(rule, '').matchAll(/<span [^>]*data-label[^>]*>(.*?)<\/span>/gs)].map(match => decode(match[1])),
-    css: [...html.matchAll(rule)].map(match => decode(match[1])).join('')
-  }
-}
-
 test('the 2.4 page delivers the notice\'s other classes and an observer for the one the build never saw', () => {
   const source = article('master-css-v2-4')
   const notice = fences(source).find(fence => fence.language === 'html')!.text
   const [classNames] = notice.match(/(?<=class=")[^"]+/)!
-  const known = classNames.split(' ').filter(name => name !== backfill.backfill.labels.missing)
-  assert.equal(known.join(' '), backfill.backfill.labels.known)
+  const known = classNames.split(' ').filter(name => name !== drawnNotice.missing)
+  assert.equal(known.join(' '), drawnNotice.known)
   const { root, remove } = project({
     'package.json': JSON.stringify({ type: 'module', devDependencies: { vite: '*' } }),
     'index.html': `<body class="${known.join(' ')}"><script type="module" src="/main.js"></script>`,
@@ -147,7 +151,7 @@ test('the 2.4 page delivers the notice\'s other classes and an observer for the 
     // The figure writes out one rule of each class, the missing one last.
     const compact = (value: string) => value.replace(/\s+/g, '').replaceAll(';}', '}')
     const compiled = compact(configuredExampleCSS('', configuredMarkupClasses(notice)))
-    const drawn = compact(drawnText(backfillDrawing.render('light').html).css).match(/[^}]+\}/g)!
+    const drawn = compact(drawnRules.delivered + drawnRules.added).match(/[^}]+\}/g)!
     assert.equal(drawn.length, known.length + 1)
     for (const rule of drawn) assert.ok(compiled.includes(rule), rule)
     assert.ok(!compact(css).includes(drawn.at(-1)!))
@@ -170,15 +174,39 @@ test('the 2.3 lint report is what the command prints', () => {
   } finally { remove() }
 })
 
-test('the release figures keep their labels and size in both themes', async () => {
-  for (const [name, figure] of [['v2-4-backfill', backfill.backfill], ['v2-3-class-names', classNames['class-names']], ['v2-2-computed-names', computedNames['computed-names']]] as const) {
-    const scene = (await import(`../assets/images/blog/source/${name}.ts`)).default as { id: string, render(theme: Theme): { html: string } }
-    assert.equal(scene.id, name)
-    for (const theme of ['light', 'dark'] as const) {
-      const labels = drawnText(scene.render(theme).html).labels.filter(label => label !== '}')
-      assert.deepEqual(labels.sort(), Object.values(figure.labels).flat().sort())
-      const png = readFileSync(new URL(`../assets/images/blog/${name}-${theme}.png`, import.meta.url))
-      assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [sceneWidth * 2, sceneHeight * 2])
+test('the 2.2 figures draw what the compiler and the build do', () => {
+  const source = article('master-css-v2-2')
+  const lists = fences(source).find(fence => fence.text.includes('@custom-container'))!.text
+  const css = configuredExampleCSS(lists, [])
+  assert.match(css, /@container card \(width >= 40rem\), style\(--layout: wide\)/)
+  const { root, remove } = project({
+    'index.html': '<div class="card"></div>',
+    'master.css': `@import '@master/css';\n@theme static { --color-light: white; --color-dark: black; }\n@theme { --color-unused: orange; }\n.card { --mode: dark; color: var(ident("--color-" var(--mode))); }`
+  })
+  try {
+    const built = spawnSync(process.execPath, [fileURLToPath(new URL('packages/cli/dist/bin/index.js', repository)), 'generate', 'index.html', '--output', 'out.css'], { cwd: root, encoding: 'utf8', timeout: 60000 })
+    assert.equal(built.status, 0, built.stderr)
+    const output = readFileSync(join(root, 'out.css'), 'utf8')
+    for (const token of ['--color-dark:black', '--color-light:white', 'var(ident("--color-" var(--mode)))']) assert.ok(output.includes(token), token)
+    assert.ok(!output.includes('--color-unused'))
+  } finally { remove() }
+})
+
+test('every edition counts the lint answers and the Vite downloads its snapshots recorded', () => {
+  assert.equal(lintSnapshot.names, lintSnapshot.generated + lintSnapshot.suggested + lintSnapshot.unanswered.length)
+  const { modes } = viteSnapshot
+  assert.deepEqual(Object.entries(modes).filter(([, { select, selected }]) => select && selected).map(([mode]) => mode), ['static', 'progressive', 'runtime'])
+  assert.ok(!modes.prerender.select && !modes.prerender.selected)
+  const size = (bytes: number) => `${(bytes / 1000).toFixed(1)} kB`
+  const statements = [
+    { slug: 'master-css-v2-3', alt: `${lintFigures.answers.title} ${lintFigures.answers.alt}`, facts: [lintSnapshot.names, lintSnapshot.generated, lintSnapshot.suggested, lintSnapshot.unanswered.length].map(String) },
+    { slug: 'vite-css-generation', alt: viteFigures.coverage.alt, facts: [size(modes.progressive.scripts), size(modes.runtime.scripts)] }
+  ]
+  for (const { slug, alt, facts } of statements) {
+    for (const fact of facts) assert.ok(alt.includes(fact), `${slug}: ${fact}`)
+    for (const edition of ['tw', 'ja', 'ko', 'cn']) {
+      const [figures] = readFileSync(new URL(`../content/blog/${slug}/content.${edition}.mdx`, import.meta.url), 'utf8').match(/^---\n[\s\S]*?\n---\n/)!
+      for (const fact of facts) assert.ok(figures.includes(fact), `${slug} ${edition}: ${fact}`)
     }
   }
 })

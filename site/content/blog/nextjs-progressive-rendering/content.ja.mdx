@@ -3,14 +3,41 @@ title: "Next.js で Master CSS：プログレッシブモードを選ぶとき"
 description: "ソースに class 名がすべて書かれているなら、Next.js では静的モードで十分です。プログレッシブモードがビルド後の HTML を読む仕組みと、対象外の範囲を説明します。"
 figures:
   "BlogIllustration:nextjs":
-    title: "Next.js のプログレッシブモードの境界"
-    alt: "Next.js アダプターはビルド時 HTML を処理し、リクエスト時の動的 SSR はブラウザーでのルール生成に依存します。"
-    caption: "事前レンダリングページと動的ルートを別々に検証します。ビルド時の CSS 網羅性は、リクエスト時 SSR の網羅性を示しません。"
+    title: "各ページの CSS が生成される場所"
+    alt: "2種類のページが、next build からレスポンス、ブラウザーへと進みます。事前レンダリングページでは、アダプターが next build 中に HTML から CSS を生成し、レスポンスがその CSS を届けるため、ブラウザーはランタイムの起動前から使えます。リクエストごとにレンダリングするページには、ビルド中の HTML がありません。レスポンスに生成 CSS は含まれず、ランタイムがブラウザーで生成します。"
+    caption: "塗りつぶした丸は、Master CSS がルールを生成する場所を示します。事前レンダリングページを確認しても動的ルートのことはわからないため、両方を別々に検証してください。"
     description:
-      - title: "ビルド時 HTML"
-        text: "Next.js が静的・事前レンダリング済み HTML を出力します。Master CSS のビルドアダプターが生成 CSS を挿入し、ページの hydration データを提供します。"
-      - title: "リクエスト時 HTML"
-        text: "動的 SSR レスポンスはビルドアダプターの終了後に作られます。このインテグレーションはその生成 CSS を事前レンダリングせず、プログレッシブモードではブラウザーのランタイムに依存します。"
+      - title: "事前レンダリングページ"
+        text: "Next.js が next build 中に HTML を出力します。Master CSS のアダプターが生成 CSS を挿入し、ページの hydration マニフェストを提供します。"
+      - title: "リクエストごとにレンダリングするページ"
+        text: "HTML はアダプターの終了後に作られます。プログレッシブモードでは、このページの生成ルールはブラウザーのランタイムに依存します。"
+    words:
+      build: "next build"
+      response: "レスポンス"
+      browser: "ブラウザー"
+      prerendered: "事前レンダリングページ"
+      prerenderedBuild: "HTML とその CSS"
+      prerenderedResponse: "両方を含む"
+      prerenderedBrowser: "ランタイムの起動前からスタイルあり"
+      dynamic: "リクエストごとにレンダリングするページ"
+      dynamicBuild: "HTML はまだない"
+      dynamicResponse: "生成 CSS のない HTML"
+      dynamicBrowser: "ランタイムが CSS を生成"
+  "BlogIllustration:badges":
+    title: "2つ目のバッジに必要なルールはあと2つ"
+    alt: "ページの HTML に青いバッジがあるため、ビルドはその5つの class のルールを生成します。後から neutral のバッジが現れたとき、px-xs、py-3xs、r-sm のルールはすでにあります。残りの2つ、bg-neutral/.1 と fg-text-neutral は、ランタイムが生成します。"
+    caption: "どちらのバッジも同じコンポーネントから作られます。ページには最初、HTML に含まれるバッジのルールがあります。"
+    description:
+      - title: "HTML 内"
+        text: "px-xs、py-3xs、r-sm、bg-blue/.1、fg-text-blue のルールが style#master-css にあります。"
+      - title: "操作後"
+        text: "px-xs、py-3xs、r-sm は対応済みです。ランタイムが bg-neutral/.1 と fg-text-neutral を追加します。"
+    words:
+      first: "HTML 内"
+      later: "操作後"
+      covered: "ルールあり"
+      built: "ビルドで生成"
+      added: "追加"
 ---
 
 import BlogIllustration from './components/BlogIllustration.astro'
@@ -107,9 +134,11 @@ export function Badge({ tone }: {
 <span class="px-xs py-3xs r-sm bg-neutral/.1 fg-text-neutral">New</span>
 ```
 
-ビルド時の HTML にどちらかのバッジがあれば、アダプターは実際の class 一覧に対応する CSS を生成します。前景の class はそれぞれ `color: var(--color-text-blue)` と `color: var(--color-text-neutral)` へ解決され、背景の class は対応する色を不透明度10%で使います。青いバッジだけのページでは、初期生成 CSS に neutral バリアントのルールは不要です。neutral のバッジが後で現れれば、ランタイムがそのルールを生成できます。
+ビルド時の HTML にどちらかのバッジがあれば、アダプターは実際の class 一覧に対応する CSS を生成します。前景の class はそれぞれ `color: var(--color-text-blue)` と `color: var(--color-text-neutral)` へ解決され、背景の class は対応する色を不透明度10%で使います。青いバッジだけのページでは、初期生成 CSS に neutral バリアントのルールは不要です。neutral のバッジが後で現れれば、ランタイムは足りない2つのルールだけを生成します。
 
-この選択は、ソースに基づく網羅性を、描画済み HTML の網羅性とブラウザーのランタイムへ置き換えるものです。有限の class マップですべての必要なバリアントを表せるなら、静的モードが引き続き適しています。
+<BlogIllustration id="badges" />
+
+プログレッシブモードは、ソースに基づく網羅性を、描画済み HTML の網羅性とブラウザーのランタイムへ置き換えるものです。有限の class マップですべての必要なバリアントを表せるなら、静的モードが引き続き適しています。
 
 ---
 
@@ -153,4 +182,14 @@ export function Badge({ tone }: {
 
 <a id="a-better-foundation-for-nextjs"></a>
 
-ページに表示されるすべての class がビルド時の HTML に含まれているなら、`prerender` を選びます。各ページは生成された CSS を持ち、Master CSS ランタイムを読み込みません。後から現れる class が少しだけなら、`static` または `prerender` のまま [`backfill`](/guide/rendering-modes#backfill) を有効にします。ページは最初に小さな監視スクリプトだけを読み込み、CSS のない Master CSS の class が見つかった時点でエンジンを読み込みます。プログレッシブモードは、最終的なビルド時 HTML に基づく CSS と、新しい class へのランタイム対応という具体的な必要がある場合にだけ選びます。アプリ全体へ適用する前に、事前レンダリングページと動的ルートの両方を検証してください。
+class 名の出どころと、ブラウザーが読み込む必要のあるものを基準に、選択肢を比較します。
+
+| モード | 適した場面 | ブラウザーで使う Master CSS |
+| --- | --- | --- |
+| `static` | ソースにすべての class 名が書かれている。 | スタイルシート |
+| [`backfill`](/guide/rendering-modes#backfill) を有効にした `static` または `prerender` | ページの読み込み後に初めて現れる class が少しある。 | そのモードの CSS と小さな監視スクリプト。CSS のない class が現れたらエンジンも読み込む |
+| `prerender` | ページに表示されるすべての class がビルド時の HTML に含まれる。 | ページ内の CSS |
+| `progressive` | ビルド時の HTML に最初の画面の class が含まれ、その後も新しい class が現れ続ける。 | ページ内の CSS、hydration マニフェスト、ランタイム。新しい class が現れたらエンジンも読み込む |
+| `runtime` | class 名がブラウザーにしか存在しない。 | ランタイムとそのエンジン |
+
+モードをアプリ全体へ適用する前に、事前レンダリングページと動的ルートの両方を検証してください。

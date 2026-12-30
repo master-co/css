@@ -1,11 +1,113 @@
 ---
-import light from '../../../../assets/images/blog/v2-3-class-names-light.png'
-import dark from '../../../../assets/images/blog/v2-3-class-names-dark.png'
-import BlogFigure from '../../components/BlogFigure.astro'
+import { documentCopyOf, siteOf } from '@master/internal-site/astro/site-context'
+import { drawnFigureCopy } from '~/site/utils/data-figure'
+import Drawing from '../../components/drawing/Drawing.astro'
+import Stop from '../../components/drawing/Stop.astro'
 import { illustrations } from '../illustrations'
 
 interface Props { id: keyof typeof illustrations }
 const { id } = Astro.props
+const figure = drawnFigureCopy(documentCopyOf(Astro), siteOf(Astro).locale, `BlogIllustration:${id}`, illustrations[id])
+const { words } = figure
+/** Each name looks in two places in turn and stops where it finds its CSS. */
+const names = [
+  { name: 'flex@md', stops: ['end', 'none'] },
+  { name: 'story-card', stops: ['pass', 'end'] },
+  { name: 'md:flex', stops: ['pass', 'pass'], suggestion: 'flex@md' }
+] as const
 ---
 
-<BlogFigure {id} figure={illustrations[id]} images={{ light, dark }} />
+<Drawing figure={figure}>
+  <ol class="lookup" role="list">
+    <li class="drawn-note lookup-heads"><span>{words.name}</span><span>{words.generated}</span><span>{words.defined}</span><span>{words.listed}</span></li>
+    {names.map(({ name, stops, ...rest }) => (
+      <li class="lookup-row">
+        <code class="drawn-name">{name}</code>
+        {stops.map(kind => <Stop kind={kind} />)}
+        {'suggestion' in rest
+          ? <p class="lookup-listed" data-ink="amber"><svg aria-hidden="true"><line x2="100%" y1="50%" y2="50%" /></svg><code class="drawn-name">{rest.suggestion}</code></p>
+          : <span />}
+      </li>
+    ))}
+  </ol>
+</Drawing>
+
+<style>
+  @layer components.site {
+    .lookup {
+      display: grid;
+      grid-template-columns: max-content repeat(2, minmax(0, 1fr)) minmax(0, 1.1fr);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      & > li {
+        display: grid;
+        grid-column: 1 / -1;
+        grid-template-columns: subgrid;
+        align-items: center;
+        margin: 0;
+      }
+    }
+
+    .lookup-heads {
+      padding-block-end: .75rem;
+      text-align: center;
+      text-wrap: balance;
+      word-break: keep-all;
+
+      & > :first-child {
+        text-align: start;
+      }
+
+      & > :last-child {
+        text-align: end;
+      }
+    }
+
+    .lookup-row {
+      min-height: 3.75rem;
+      border-block-start: 1px solid var(--ui-line-divider);
+
+      & > .drawn-name {
+        padding-inline-end: 1rem;
+      }
+
+      /* The track starts at the name, so the first stop has a line on its left like the others. */
+      & > .drawn-stop {
+        overflow: visible;
+      }
+    }
+
+    .lookup-listed {
+      display: flex;
+      align-items: center;
+
+      & > svg {
+        flex: 1;
+        height: 16px;
+        min-width: 0;
+        stroke: var(--ui-line-mark);
+      }
+
+      & > .drawn-name {
+        flex: none;
+        padding: .25rem .5rem;
+        border-radius: var(--ui-radius-sm);
+        background: color-mix(in oklab, var(--drawn-ink) 10%, transparent);
+        color: var(--drawn-ink);
+      }
+    }
+
+    @container (width < 30rem) {
+      .lookup-row > .drawn-name,
+      .lookup-listed > .drawn-name {
+        font-size: .75rem;
+      }
+
+      .lookup-row > .drawn-name {
+        padding-inline-end: .5rem;
+      }
+    }
+  }
+</style>

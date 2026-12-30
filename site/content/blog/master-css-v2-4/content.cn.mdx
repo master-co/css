@@ -3,7 +3,7 @@ title: "Master CSS 2.4：为构建时未出现的类名补上样式"
 description: "使用预先构建 CSS 的页面，现在可以为首次在浏览器中出现的类名生成规则；服务器也能把页面的每个部分连同它的 CSS 一起流式发送。"
 figures:
   "BlogIllustration:backfill":
-    title: "只有缺少规则的类名会加载引擎"
+    title: "只有缺少规则的类名才会加载引擎"
     alt: "发货通知有四个类名。已交付的样式表已有 flex、gap-sm 与 p-md 的规则，因此不需要加载任何内容。bg-yellow/.1 没有规则，所以页面会加载引擎，由引擎把规则添加到第二份样式表，让通知显示黄色背景。"
     caption: "新增的样式表只包含已交付样式表缺少的规则。如果从未遇到缺少规则的类名，页面就不会加载引擎。"
     description:
@@ -11,7 +11,13 @@ figures:
         text: "构建生成的样式表已有它们的规则，不会加载任何内容。"
       - title: "bg-yellow/.1"
         text: "没有任何样式表包含它的规则。页面会加载引擎，并把规则放进另一份样式表。"
-  "ReleaseData:summary":
+    words:
+      engine: "引擎"
+      delivered: "你的样式表"
+      deliveredNote: "构建时生成"
+      added: "新增的样式表"
+      addedNote: "在浏览器中生成"
+  "BlogData:summary":
     title: "Master CSS 2.4 的三项测量结果"
     alt: "遇到缺少规则的类名之前，页面要下载多少；流式页面多久后显示页头；以及新增一条条件规则时，Chromium 要重新计算多少个元素的样式。"
     caption: "下面各节会说明每个数字的测量方法。"
@@ -19,12 +25,12 @@ figures:
       measurement: "测量项目"
       before: "不使用时"
       download: "遇到缺少规则的类名之前，页面加载的 JavaScript"
-      downloadNote: "使用运行时则为 {runtime} KB"
+      downloadNote: "使用运行时则为 {runtime} kB"
       paint: "流式页面多久后显示页头"
       paintNote: "整页发送则为 {whole} ms"
       restyle: "新增条件规则时，Chromium 重新计算样式的元素数"
       restyleNote: "2.4 之前为 {restyledBefore} 个"
-  "ReleaseData:downloads":
+  "BlogData:downloads":
     title: "页面为 Master CSS 下载的内容"
     alt: "启用 backfill 的页面只下载一个很小的观察程序，遇到缺少规则的类名时才下载引擎与项目程序。使用运行时的页面一开始就会全部下载。"
     caption: "使用默认主题的 Vite 生产构建所产生的 JavaScript 与项目程序，经 Brotli 压缩，不含样式表和应用自身的代码。"
@@ -40,7 +46,7 @@ figures:
       missingNote: "观察程序、引擎与项目程序"
       runtime: "runtime"
       runtimeNote: "运行时、引擎与项目程序"
-  "ReleaseData:paints":
+  "BlogData:paints":
     title: "服务器处理期间，读者看到的画面"
     alt: "整页发送时，所有区段完成之前页面都是空白。流式发送时，页头会立即显示，各区段完成后依次出现。"
     caption: "在无头 Chromium 156 中加载 15 次的中位数，服务器在同一台机器上。三个区段分别在 300、700 与 1,200 ms 后完成。"
@@ -53,7 +59,7 @@ figures:
       second: "区段 2"
       third: "区段 3"
       time: "{time} ms"
-  "ReleaseData:restyle":
+  "BlogData:restyle":
     title: "新增一条规则时，Chromium 重新计算样式的元素"
     alt: "条件放在样式规则外面时，Chromium 会重新计算文档中每个元素的样式。条件放在里面时，只会重新计算匹配到的那个元素。"
     caption: "文档有 {elements} 个元素，另外加上一个规则会匹配到的元素。每个点代表 100 个元素，标出的点包含匹配到的元素。"
@@ -62,7 +68,7 @@ figures:
       elements: "重新计算样式的元素数"
       before: "条件在外"
       after: "条件在内"
-  "ReleaseData:updates":
+  "BlogData:updates":
     title: "更新样式的时间与文档元素数"
     alt: "两个版本所需的时间都会随文档变大而增加。条件放在规则外面时，时间约为五倍。"
     caption: "在 Apple M5 Max 的无头 Chromium 156 中，更新样式所用的 CPU 时间；数值为每种大小插入 15 次的中位数。"
@@ -72,11 +78,11 @@ figures:
 ---
 
 import BlogIllustration from './components/BlogIllustration.astro'
-import ReleaseData from './components/ReleaseData.astro'
+import BlogData from './components/BlogData.astro'
 
 Master CSS 2.4 让页面保留预先构建的 CSS，同时仍能为首次在浏览器中出现的类名添加样式。以流式方式输出 HTML 的服务器，也能把页面的每个部分连同该部分需要的 CSS 一起发送。两者都是需要自行开启的选项，因此项目升级后，输出仍与原来相同。
 
-<ReleaseData id="summary" />
+<BlogData id="summary" />
 
 ## 补齐构建时看不到的类名 \{#backfill\}
 
@@ -99,9 +105,9 @@ masterCSS({ mode: 'static', backfill: true })
 
 <BlogIllustration id="backfill" />
 
-在遇到缺少规则的类名之前，页面只会加载压缩后 4.4 KB 的观察程序。第一个这样的类名出现时，才会加载引擎与项目的程序，总下载量达到 45.9 KB：
+在遇到缺少规则的类名之前，页面只会加载压缩后 4.4 kB 的观察程序。第一个这样的类名出现时，才会加载引擎与项目的程序，总下载量达到 45.9 kB：
 
-<ReleaseData id="downloads" />
+<BlogData id="downloads" />
 
 在引擎与项目程序加载完成前，缺少规则的类名没有样式，因此请把必须立即生效的类名保留在会被扫描的源代码或[安全列表](/reference/directives/scanning#safelist)中。
 
@@ -132,7 +138,7 @@ export async function render() {
 
 我们测量了一个 React 页面，其中三个区段处理较慢。整页发送时，页面空白了 1,216 ms。流式发送时，页头在 12 ms 后显示，每个区段也都在完成后 12 ms 内出现：
 
-<ReleaseData id="paints" />
+<BlogData id="paints" />
 
 这项改进取决于浏览器。在 WebKit 中，两种方式都要约 1,210 ms 才会首次绘制这个页面。
 
@@ -152,17 +158,17 @@ export async function render() {
 
 两种写法匹配的元素相同，选择器优先级也相同，但采用新写法时，Chromium 只会重新计算匹配到的元素：
 
-<ReleaseData id="restyle" />
+<BlogData id="restyle" />
 
 文档越大，原来的写法开销越高。有 40,000 个元素时，更新只需 2.5 ms，原来则需要 13.3 ms：
 
-<ReleaseData id="updates" />
+<BlogData id="updates" />
 
 WebKit 两种写法所需的时间相同。`runtime` 与 `progressive` 页面无需修改就会采用新写法，不支持嵌套声明的浏览器则沿用原来的写法。
 
 ## 不使用构建工具的页面只需一个文件 \{#one-file-for-pages-without-a-build\}
 
-从 CDN 加载运行时的页面，会分别请求脚本与程序。`standalone.min.js` 同时包含两者，压缩后为 50.1 KB：
+从 CDN 加载运行时的页面，会分别请求脚本与程序。`standalone.min.js` 同时包含两者，压缩后为 50.1 kB：
 
 ```html
 <link rel="stylesheet" href="https://cdn.master.co/css-preset@2.4.0/src/base.css">
@@ -176,10 +182,10 @@ WebKit 两种写法所需的时间相同。`runtime` 与 `progressive` 页面无
 | 类名出现在 | 使用 | 遇到缺少规则的类名前的下载量（压缩后） |
 | --- | --- | --- |
 | 源代码中 | `static` | 无 |
-| 源代码中，另有少数来自 CMS 或 API | `static` 加 `backfill` | 4.4 KB |
+| 源代码中，另有少数来自 CMS 或 API | `static` 加 `backfill` | 4.4 kB |
 | 服务器渲染的 HTML 中 | `prerender`；某个部分较慢时加上 `stream` | 无 |
-| 该 HTML 中，以及之后页面变化时 | [`progressive`](/guide/rendering-modes#progressive-rendering) | 约 10 KB 和一份水合清单 |
-| 只在浏览器中 | `runtime`；没有构建流程时使用 `standalone.min.js` | 51.1 KB 或 50.1 KB |
+| 该 HTML 中，以及之后页面变化时 | [`progressive`](/guide/rendering-modes#progressive-rendering) | 约 10 kB 和一份水合清单 |
+| 只在浏览器中 | `runtime`；没有构建流程时使用 `standalone.min.js` | 51.1 kB 或 50.1 kB |
 
 ## 升级 \{#upgrade\}
 

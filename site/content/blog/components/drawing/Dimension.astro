@@ -1,0 +1,10 @@
+---
+/**
+ * A dimension of a blueprint: a line as long as what it measures, a tick at each end and its value. The stylesheet
+ * gives it the measured width, so the line is the measurement and never an estimate of it.
+ */
+interface Props { value: string, class?: string, style?: string, /** Puts the value under a line too short to hold it. */ outside?: boolean }
+const { value, class: className, style, outside } = Astro.props
+---
+
+<span class:list={['drawn-dimension', className]} {style} data-outside={outside ? '' : undefined}><code class="drawn-name">{value}</code></span>

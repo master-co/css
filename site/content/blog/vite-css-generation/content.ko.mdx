@@ -2,21 +2,26 @@
 title: "Vite와 Master CSS: CSS 생성 시점 선택하기"
 description: "대화형 Vite 앱도 대부분 정적 스타일시트로 충분합니다. 소스, 빌드된 HTML, DOM에서 찾는 클래스가 어떻게 다른지, 언제 다른 모드가 필요한지 살펴봅니다."
 figures:
-  "BlogIllustration:vite-coverage":
-    title: "하나의 앱, 세 클래스 집합"
-    alt: "정적 모드는 소스에서 두 변형을 모두 찾고, prerender 모드는 빈 HTML 마운트 지점에서 어느 것도 찾지 못하며, runtime 모드는 연결된 파란 버튼을 찾습니다."
-    caption: "같은 클라이언트 렌더링 앱에서 선택할 수 있는 생성 입력입니다. 클래스 변경은 기존 정적 CSS를 재사용할 수 있으며 빈 HTML 마운트 지점은 초기 버튼 규칙을 제공하지 않습니다."
-    description:
-      - title: "소스 → 정적 CSS"
-        text: "버튼 소스에는 bg-blue와 bg-neutral이 모두 있습니다. 정적 모드는 상태 선택 전에 두 규칙을 생성합니다."
-      - title: "빌드 HTML → 사전 렌더링 CSS"
-        text: "출력 HTML에는 빈 앱 마운트 지점만 있습니다. 버튼 클래스가 없으므로 prerender 모드는 두 버튼 규칙 모두 생성하지 않습니다."
-      - title: "연결된 DOM → runtime CSS"
-        text: "브라우저 첫 렌더링은 bg-blue 버튼을 연결합니다. runtime 모드가 해당 규칙을 생성하고 이후 bg-neutral로 전환하면 그 규칙도 생성합니다."
+  "BlogData:coverage":
+    title: "같은 버튼을 네 가지 모드로 빌드한 결과"
+    alt: "static, progressive, runtime 모드에서는 버튼이 클릭 전에 파란색, 클릭 후에 neutral 색입니다. prerender 모드에서는 어느 상태에도 규칙이 없어 버튼에 스타일이 적용되지 않습니다. static과 prerender 모드는 스크립트를 추가하지 않습니다. progressive 모드는 51.3 kB, runtime 모드는 51.1 kB를 추가합니다."
+    caption: "위 예제를 Master CSS {release} 버전으로 프로덕션 빌드하고 {browser}에서 연 결과입니다. 크기는 페이지가 Master CSS를 위해 스타일시트 외에 내려받는 양을 Brotli로 압축한 값입니다. 이 예제에서는 빌드된 HTML에 버튼이 없으므로 progressive 모드가 엔진을 바로 불러옵니다."
+    words:
+      mode: "모드"
+      reads: "읽는 대상"
+      before: "클릭 전"
+      after: "클릭 후"
+      scripts: "스크립트"
+      static: "소스"
+      prerender: "빌드된 HTML"
+      progressive: "빌드된 HTML, 이후 DOM"
+      runtime: "DOM"
+      styled: "스타일 있음"
+      unstyled: "규칙 없음"
 ---
 
 import ArticleTOC from '@master/internal-site/components/ArticleTOC.astro'
-import BlogIllustration from './components/BlogIllustration.astro'
+import BlogData from './components/BlogData.astro'
 
 대화형 Vite 앱이라고 브라우저에서 CSS를 생성해야 하는 것은 아닙니다. 버튼은 정적 스타일시트에 규칙이 이미 있는 두 클래스 사이를 전환할 수 있습니다. 중요한 구분은 인터페이스가 변하는지가 아니라 완전한 클래스 이름을 언제 사용할 수 있는지입니다.
 
@@ -55,9 +60,9 @@ document.getElementById('app').append(button)
 
 소스에는 `bg-blue`와 `bg-neutral`이 있습니다. HTML 파일에는 둘 다 없습니다. JavaScript가 아직 버튼을 만들지 않았기 때문입니다. 브라우저가 진입 모듈을 실행하면 연결된 버튼에 `bg-blue`가 생깁니다. 클릭하면 `bg-neutral`로 바뀝니다.
 
-<BlogIllustration id="vite-coverage" />
+<BlogData id="coverage" />
 
-그림은 네 렌더링 모드에서 사용하는 세 가지 입력을 보여 줍니다. `static`은 소스, `prerender`는 빌드가 출력한 HTML, `runtime`은 연결된 DOM을 사용합니다. `progressive`는 HTML과 DOM을 함께 사용합니다.
+이 앱을 네 가지 렌더링 모드로 모두 빌드하고, 버튼을 클릭하면서 브라우저가 그린 결과를 기록했습니다. 버튼에 스타일이 적용되지 않는 모드는 `prerender`뿐입니다. 이 모드가 읽는 HTML에는 버튼이 없기 때문입니다. `static`은 두 클래스 이름이 모두 소스에 있으므로 스크립트 없이 두 상태를 모두 지원합니다.
 
 ## 변하는 인터페이스도 정적 CSS로 지원하기 \{#static-css-can-cover-a-changing-interface\}
 
@@ -89,7 +94,7 @@ prerender 모드는 빌드가 실제로 내용이 있는 HTML을 출력할 때 �
 
 HTML이 초기 인터페이스를 이미 담고 추가 클래스가 실제로 나중에 나타날 때 이 조합이 유용합니다. 초기 생성 CSS는 문서와 함께 도착하며 페이지 hydration manifest 덕분에 런타임은 엔진을 지연하면서 이미 포함된 클래스를 추적할 수 있습니다. manifest 밖의 클래스가 엔진을 시작합니다. 전체 모드 비교, hydration 동작, 실패 조건은 [렌더링 모드 가이드](/guide/rendering-modes)에서 다룹니다.
 
-이 메커니즘은 CSS를 사용할 수 있는 시점을 설명합니다. 페인트 시간 개선이나 전체 다운로드 감소를 입증하지는 않습니다. 이는 앱에 따라 달라지며 측정이 필요합니다.
+이 메커니즘은 CSS를 사용할 수 있는 시점을 설명합니다. 페인트 시간 개선이나 전체 다운로드 감소를 입증하지는 않습니다. 위 측정에서 점진적 모드가 내려받은 양은 runtime 모드와 비슷했습니다. 빈 마운트 지점에는 시작점으로 삼을 내용이 없었기 때문입니다.
 
 ## 모드를 바꾸기 전에 입력부터 검증하기 \{#verify-the-input-before-changing-modes\}
 

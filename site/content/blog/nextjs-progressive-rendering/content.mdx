@@ -92,9 +92,11 @@ Rendering `<Badge tone="neutral" />` produces:
 <span class="px-xs py-3xs r-sm bg-neutral/.1 fg-text-neutral">New</span>
 ```
 
-If either badge is present in the build-time HTML, the adapter generates CSS for that actual class list. The foreground classes resolve to `color: var(--color-text-blue)` and `color: var(--color-text-neutral)` respectively; the background classes use the corresponding color at 10% opacity. A page containing only the blue badge does not need the neutral variant's class rules in its initial generated CSS. If the neutral badge appears later, the runtime can generate its rules.
+If either badge is present in the build-time HTML, the adapter generates CSS for that actual class list. The foreground classes resolve to `color: var(--color-text-blue)` and `color: var(--color-text-neutral)` respectively; the background classes use the corresponding color at 10% opacity. A page containing only the blue badge does not need the neutral variant's class rules in its initial generated CSS. If the neutral badge appears later, the runtime generates only the two rules that are missing:
 
-This choice trades source-based coverage for coverage of rendered HTML plus a browser runtime. Static mode remains appropriate when a finite class map provides all the variants you need.
+<BlogIllustration id="badges" />
+
+Progressive mode trades source-based coverage for coverage of rendered HTML plus a browser runtime. Static mode remains appropriate when a finite class map provides all the variants you need.
 
 ---
 
@@ -138,4 +140,14 @@ Use the [default Next.js setup](/guide/installation/nextjs) when source scanning
 
 <a id="a-better-foundation-for-nextjs"></a>
 
-Choose `prerender` when the build-time HTML already contains every class a page will show: each page carries its generated CSS and loads no Master CSS runtime. If only a few classes appear later, stay with `static` or `prerender` and turn on [`backfill`](/guide/rendering-modes#backfill): the page starts with a small observer and loads the engine when it meets a Master CSS class that has no CSS. Choose progressive mode only for a concrete need: CSS based on final build-time HTML with runtime support for new classes. Verify both a pre-rendered page and any dynamic routes before applying that choice across an application.
+Compare the choices by where the class names come from and what the browser has to load:
+
+| Mode | Choose it when | Master CSS in the browser |
+| --- | --- | --- |
+| `static` | The source spells out every class name. | A stylesheet |
+| `static` or `prerender` with [`backfill`](/guide/rendering-modes#backfill) | A few classes appear only after the page loads. | The CSS of that mode, a small observer, and the engine once a class has no CSS |
+| `prerender` | The build-time HTML contains every class a page will show. | CSS in the page |
+| `progressive` | The build-time HTML covers the first view, and new classes keep appearing. | CSS in the page, a hydration manifest and the runtime, with its engine once a new class appears |
+| `runtime` | The class names exist only in the browser. | The runtime and its engine |
+
+Verify both a pre-rendered page and any dynamic routes before applying a mode across an application.

@@ -1,0 +1,64 @@
+---
+import Artifact from '../../../components/drawing/Artifact.astro'
+import Code from '../../../components/drawing/Code.astro'
+import Lead from '../../../components/drawing/Lead.astro'
+import { lintAfter, lintBefore, lintFlaw, lintMessage } from '../../examples'
+
+/** The warning on the line it is about, then the same line after the safe fix. */
+interface Props { words: Readonly<Record<string, string>> }
+const { words } = Astro.props
+---
+
+<div class="tools">
+  <Artifact title="journal.html" note={words.problem}>
+    <Code lang="html" code={lintBefore} flaw={lintFlaw} />
+    <p class="tools-message" data-ink="amber"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5 14 13H2Z" /><path d="M8 6.5v3M8 11.2v.1" /></svg><span translate="no">{lintMessage}</span></p>
+  </Artifact>
+  <div class="tools-lead" data-ink="muted"><Lead /></div>
+  <Artifact title="journal.html" note={words.fix}><Code lang="html" code={lintAfter} /></Artifact>
+</div>
+
+<style>
+  @layer components.site {
+    .tools {
+      max-width: 34rem;
+      margin-inline: auto;
+      --drawn-code-size: clamp(.6rem, (100cqi - 1.875rem) / 28.9, .8125rem);
+    }
+
+    .tools-message {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: .5rem;
+      margin-block-start: .75rem !important;
+      padding: .625rem .75rem;
+      border-radius: var(--ui-radius-md);
+      background: color-mix(in oklab, var(--drawn-ink) 9%, transparent);
+      color: var(--ui-text-body);
+      font-size: .75rem;
+
+      & > svg {
+        margin-block-start: .0625rem;
+        fill: none;
+        stroke: var(--drawn-ink);
+        stroke-width: 1.25;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+    }
+
+    .tools-lead {
+      width: 1px;
+      height: 1.75rem;
+      margin-inline: auto;
+
+      & :global(.drawn-lead-turn) {
+        display: none;
+      }
+
+      & :global(.drawn-lead-straight) {
+        display: inline;
+      }
+    }
+  }
+</style>

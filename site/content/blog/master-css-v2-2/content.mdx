@@ -23,6 +23,10 @@ The browser receives an ordinary list:
 }
 ```
 
+One matching query is enough, so a card that is too narrow for the first can still match the second:
+
+<BlogIllustration id="container-lists" />
+
 Class suffixes still accept one simple query, so write lists in a stylesheet. A class query such as `@container(card_width>30em,style(--large:true))` reports `MASTER_QUERY_REQUIRES_CSS`. See [`@custom-container`](/reference/directives/queries#custom-container) for how definitions expand.
 
 ## Computed token names \{#computed-token-names\}

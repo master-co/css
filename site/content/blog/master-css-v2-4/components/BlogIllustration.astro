@@ -1,11 +1,150 @@
 ---
-import light from '../../../../assets/images/blog/v2-4-backfill-light.png'
-import dark from '../../../../assets/images/blog/v2-4-backfill-dark.png'
-import BlogFigure from '../../components/BlogFigure.astro'
-import { illustrations } from '../illustrations'
+import IconCpu from '@master/icons-astro/native/16/soft/cpu'
+import { documentCopyOf, siteOf } from '@master/internal-site/astro/site-context'
+import { drawnFigureCopy } from '~/site/utils/data-figure'
+import Artifact from '../../components/drawing/Artifact.astro'
+import Code from '../../components/drawing/Code.astro'
+import Drawing from '../../components/drawing/Drawing.astro'
+import Lead from '../../components/drawing/Lead.astro'
+import { illustrations, notice, rules } from '../illustrations'
 
 interface Props { id: keyof typeof illustrations }
 const { id } = Astro.props
+const figure = drawnFigureCopy(documentCopyOf(Astro), siteOf(Astro).locale, `BlogIllustration:${id}`, illustrations[id])
+const { words } = figure
+/** Where the middle of a part stands from the middle of the string, in characters: the font gives each one width. */
+const string = `class="${notice.known} ${notice.missing}"`
+const middle = (part: string) => string.indexOf(part) + part.length / 2 - string.length / 2
 ---
 
-<BlogFigure {id} figure={illustrations[id]} images={{ light, dark }} />
+{/* What happens to a class the build never saw: the notice, its class string, and the stylesheet that holds each part. */}
+<Drawing figure={figure}>
+  <div class="backfill" style={`--known: ${middle(notice.known)}; --missing: ${middle(notice.missing)}`}>
+    <div class="backfill-notice sheet sheet-raised"><p class={`${notice.known} ${notice.missing}`} translate="no"><strong class="drawn-title">{notice.title}</strong><span>{notice.text}</span></p></div>
+    <code class="backfill-string drawn-string" translate="no">class="<span class="drawn-part" data-ink="muted">{notice.known}</span> <span class="drawn-part" data-ink="amber">{notice.missing}</span>"</code>
+    <div class="backfill-known backfill-lead" data-ink="muted"><Lead /></div>
+    <div class="backfill-lead backfill-missing" data-ink="amber"><Lead end /></div>
+    <div class="backfill-engine" data-ink="amber"><span class="drawn-station"><IconCpu class="icon" /></span><span class="drawn-title">{words.engine}</span></div>
+    <Artifact class="backfill-delivered" title={words.delivered} note={words.deliveredNote}><Code lang="css" code={rules.delivered} /></Artifact>
+    <Artifact class="backfill-added" title={words.added} note={words.addedNote}><Code lang="css" code={rules.added} /></Artifact>
+  </div>
+</Drawing>
+
+<style>
+  @layer components.site {
+    .backfill {
+      --gap: 1.5rem;
+      --string: .9375rem;
+      --character: calc(var(--string) * .6);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto auto 2.75rem 3.5rem auto;
+      column-gap: var(--gap);
+    }
+
+    .backfill-notice,
+    .backfill-string {
+      grid-column: 1 / -1;
+      justify-self: center;
+    }
+
+    .backfill-notice {
+      overflow: hidden;
+      font-size: .875rem;
+    }
+
+    .backfill-string {
+      margin-block: 1.75rem .5rem;
+      font-size: var(--string);
+    }
+
+    /* A line starts under the middle of its part and ends over the middle of its stylesheet. */
+    .backfill-lead {
+      grid-column: 1 / -1;
+    }
+
+    .backfill-known {
+      grid-row: 3 / 5;
+      margin-inline: calc(25% - var(--gap) / 4) calc(50% - var(--known) * var(--character));
+    }
+
+    .backfill-missing {
+      grid-row: 3 / 5;
+      margin-inline: calc(50% + var(--missing) * var(--character)) calc(25% - var(--gap) / 4);
+    }
+
+    .backfill-engine {
+      position: relative;
+      grid-area: 4 / 2;
+      place-self: center;
+
+      & > .drawn-title {
+        position: absolute;
+        inset-block-start: 50%;
+        inset-inline-start: calc(100% + .625rem);
+        translate: 0 -50%;
+        white-space: nowrap;
+      }
+    }
+
+    .backfill :global(.backfill-delivered) {
+      grid-area: 5 / 1;
+    }
+
+    .backfill :global(.backfill-added) {
+      grid-area: 5 / 2;
+    }
+
+    /* Narrow: the stylesheets stack, and the line of the missing class passes beside the first one. */
+    @container (width < 37rem) {
+      .backfill {
+        --gutter: 1.875rem;
+        --string: min(.875rem, 100cqi / 22.4);
+        grid-template-columns: minmax(0, 1fr) var(--gutter);
+        grid-template-rows: auto auto 2.75rem auto auto auto;
+        column-gap: .75rem;
+      }
+
+      .backfill-notice {
+        font-size: .8125rem;
+      }
+
+      .backfill-known {
+        grid-row: 3;
+        margin-inline: calc(50% + var(--known) * var(--character)) 0;
+
+        & :global(.drawn-lead-turn) {
+          display: none;
+        }
+
+        & :global(.drawn-lead-straight) {
+          display: inline;
+        }
+      }
+
+      .backfill-missing {
+        grid-row: 3 / 6;
+        margin-inline-end: calc(var(--gutter) / 2);
+      }
+
+      .backfill-engine {
+        grid-area: 5 / 2;
+        margin-block: 1.25rem;
+
+        & > .drawn-title {
+          inset-inline: auto calc(100% + .625rem);
+        }
+      }
+
+      /* The longest rule, 36 characters, keeps one line on a phone. */
+      .backfill :global(.backfill-delivered) {
+        --drawn-code-size: clamp(.625rem, (100cqi - 4.5rem) / 21.7, .75rem);
+        grid-area: 4 / 1;
+      }
+
+      .backfill :global(.backfill-added) {
+        grid-area: 6 / 1 / auto / -1;
+      }
+    }
+  }
+</style>

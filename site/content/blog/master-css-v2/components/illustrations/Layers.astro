@@ -1,0 +1,130 @@
+---
+import Dimension from '../../../components/drawing/Dimension.astro'
+
+/** Two links, the layers that give them padding, and what the reader sees. The higher layer is on top and wins. */
+const links = [{ name: 'story-link', inset: '1rem' }, { name: 'story-link px-lg', inset: '1.5rem', override: true }]
+---
+
+<div class="layers">
+  <span class="layers-corner" />
+  {links.map(({ name }) => <code class="drawn-name layers-link">{name}</code>)}
+  <code class="drawn-name layers-name">utilities</code>
+  {links.map(({ override }) => override ? <code class="drawn-name layers-rule" data-ink="blue">padding-inline: 1.5rem</code> : <span class="layers-rule" />)}
+  <code class="drawn-name layers-name">components</code>
+  {links.map(({ override }) => <code class="drawn-name layers-rule" data-lost={override ? '' : undefined}>padding-inline: 1rem</code>)}
+  <span class="layers-corner" />
+  {links.map(({ inset }) => (
+    <span class="layers-result" style={`--inset: ${inset}`}>
+      <span class="layers-anchor"><i class="drawn-hatch" />Read the journal<i class="drawn-hatch" /></span>
+      <Dimension value={inset} outside />
+    </span>
+  ))}
+</div>
+
+<style>
+  @layer components.site {
+    .layers {
+      display: grid;
+      grid-template-columns: max-content repeat(2, minmax(0, 1fr));
+      gap: .5rem 1rem;
+      align-items: center;
+      max-width: 42rem;
+      margin-inline: auto;
+    }
+
+    .layers-link {
+      padding-block-end: .25rem;
+      text-align: center;
+    }
+
+    .layers-name {
+      padding-inline-end: .5rem;
+      color: var(--ui-text-muted);
+      font-size: .75rem;
+    }
+
+    .layers-rule {
+      display: grid;
+      place-items: center;
+      min-height: 2.75rem;
+      padding: .5rem;
+      border-radius: var(--ui-radius-md);
+      background: var(--ui-surface-stage);
+      text-align: center;
+
+      &[data-ink] {
+        background: color-mix(in oklab, var(--drawn-ink) 9%, transparent);
+        color: var(--drawn-ink);
+      }
+
+      &[data-lost] {
+        color: var(--ui-text-disabled);
+        text-decoration: line-through;
+      }
+
+      &:empty {
+        border: 1px dashed var(--ui-line-divider);
+        background: none;
+      }
+    }
+
+    .layers-result {
+      justify-self: center;
+      padding-block: 1.25rem 1rem;
+
+      & > :global(.drawn-dimension) {
+        width: var(--inset);
+        margin-block-start: .375rem;
+      }
+    }
+
+    .layers-anchor {
+      display: block;
+      position: relative;
+      overflow: hidden;
+      padding: .5rem var(--inset);
+      border-radius: .375rem;
+      background: var(--ui-surface-sheet);
+      box-shadow: var(--ui-elevation-rise-1);
+      color: var(--ui-text-body);
+      font-size: .875rem;
+      white-space: nowrap;
+
+      & > .drawn-hatch {
+        position: absolute;
+        inset-block: 0;
+        width: var(--inset);
+        opacity: .7;
+
+        &:first-child {
+          inset-inline-start: 0;
+        }
+
+        &:last-child {
+          inset-inline-end: 0;
+        }
+      }
+    }
+
+    /* The layer's name takes a line of its own above its two rules. */
+    @container (width < 34rem) {
+      .layers {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .375rem .5rem;
+      }
+
+      .layers-corner {
+        display: none;
+      }
+
+      .layers-name {
+        grid-column: 1 / -1;
+        padding-block-start: .5rem;
+      }
+
+      .layers-rule.drawn-name {
+        font-size: .6875rem;
+      }
+    }
+  }
+</style>

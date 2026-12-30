@@ -1,11 +1,275 @@
 ---
-import light from '../../../../assets/images/blog/v2-2-computed-names-light.png'
-import dark from '../../../../assets/images/blog/v2-2-computed-names-dark.png'
-import BlogFigure from '../../components/BlogFigure.astro'
+import { documentCopyOf, siteOf } from '@master/internal-site/astro/site-context'
+import { drawnFigureCopy } from '~/site/utils/data-figure'
+import Artifact from '../../components/drawing/Artifact.astro'
+import Dimension from '../../components/drawing/Dimension.astro'
+import Drawing from '../../components/drawing/Drawing.astro'
+import Lead from '../../components/drawing/Lead.astro'
 import { illustrations } from '../illustrations'
 
 interface Props { id: keyof typeof illustrations }
 const { id } = Astro.props
+const figure = drawnFigureCopy(documentCopyOf(Astro), siteOf(Astro).locale, `BlogIllustration:${id}`, illustrations[id])
+const words: Record<string, string> = figure.words
+/** Widths in rem. The widest container fills the figure, and the others and the threshold are drawn against it. */
+const containers = [
+  { width: 42, query: '(width >= 40rem)' },
+  { width: 28, property: '--layout: wide', query: 'style(--layout: wide)' },
+  { width: 28 }
+]
+const share = (width: number) => `${width / 42 * 100}%`
+const tokens = [
+  { name: '--color-dark', value: 'black', mode: 'dark' },
+  { name: '--color-light', value: 'white', mode: 'light' }
+]
+const expression = 'var(ident("--color-" var(--mode)))'
+const part = 'var(--mode)'
 ---
 
-<BlogFigure {id} figure={illustrations[id]} images={{ light, dark }} />
+<Drawing figure={figure} blueprint={id === 'container-lists'}>
+  {id === 'container-lists' && (
+    <ol class="lists" role="list" style={`--threshold: ${share(40)}`}>
+      <li class="lists-threshold"><code class="drawn-name">40rem</code></li>
+      {containers.map(({ width, property, query }) => (
+        <li class="lists-case" data-ink={query ? 'blue' : undefined}>
+          <Dimension class="lists-width" value={`${width}rem`} style={`width: ${share(width)}`} />
+          <div class="lists-container" style={`width: ${share(width)}`}>
+            {property && <p class="lists-property"><code class="drawn-name">{property}</code></p>}
+            <div class="lists-body" data-match={query ? '' : undefined}><i /><i /></div>
+          </div>
+          <p class="lists-query">{query
+            ? <Fragment><svg width="12" height="12" viewBox="0 0 12 12"><path d="m2 6.5 2.6 2.6L10 3.4" /></svg><code class="drawn-name">{query}</code></Fragment>
+            : <span class="drawn-note">{words.none}</span>}</p>
+        </li>
+      ))}
+    </ol>
+  )}
+  {id === 'computed-names' && (
+    <div class="names" style={`--middle: ${expression.indexOf(part) + part.length / 2 - expression.length / 2}`}>
+      <code class="drawn-string names-string" translate="no">{expression.split(part)[0]}<span class="drawn-part" data-ink="amber">{part}</span>{expression.split(part)[1]}</code>
+      <div class="names-lead" data-ink="amber"><Lead /><code class="drawn-name names-mode">dark</code></div>
+      <Artifact title={words.delivered} note={words.deliveredNote}>
+        <ul class="names-tokens" role="list">
+          {tokens.map(({ name, value, mode }) => (
+            <li data-ink={mode === 'dark' ? 'amber' : undefined} data-read={mode === 'dark' ? '' : undefined}>
+              <i class="names-swatch" style={`background: ${value}`} />
+              <code class="drawn-name">{name}</code>
+              {mode === 'dark' && <span class="drawn-title">{words.reads}</span>}
+              <code class="drawn-name names-value">--mode: {mode}</code>
+            </li>
+          ))}
+        </ul>
+      </Artifact>
+      <p class="names-pruned"><i class="names-swatch" /><code class="drawn-name">--color-unused</code><span class="drawn-note">{words.pruned}</span></p>
+    </div>
+  )}
+</Drawing>
+
+<style>
+  @layer components.site {
+    .lists,
+    .names-tokens {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .lists {
+      position: relative;
+      display: grid;
+      gap: 1.5rem;
+      padding-block-start: 2rem;
+
+      & li {
+        margin: 0;
+      }
+
+      /* The line every container is held against. */
+      &::before {
+        position: absolute;
+        inset: 1.5rem auto 0 var(--threshold);
+        z-index: 1;
+        width: 1px;
+        background: var(--drawn-guide);
+        content: '';
+      }
+
+      & .lists-threshold {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-start: var(--threshold);
+        translate: -50% 0;
+
+        & > .drawn-name {
+          color: var(--ui-tone-blue);
+          font-size: .6875rem;
+          white-space: nowrap;
+        }
+      }
+    }
+
+    .lists-case {
+      position: relative;
+      display: grid;
+      gap: .5rem;
+    }
+
+    .lists-container {
+      padding: .625rem;
+      border-radius: var(--ui-radius-lg);
+      background: var(--ui-surface-sheet);
+      box-shadow: var(--ui-elevation-rise-1);
+    }
+
+    .lists-property {
+      padding: 0 .125rem .5rem;
+
+      & > .drawn-name {
+        color: var(--ui-text-muted);
+        font-size: .75rem;
+      }
+    }
+
+    .lists-body {
+      display: grid;
+      gap: .5rem;
+
+      & > i {
+        height: 1.125rem;
+        border-radius: var(--ui-radius-xs);
+        background: var(--ui-line-divider);
+      }
+
+      &[data-match] {
+        grid-template-columns: 1fr 1fr;
+
+        & > i {
+          height: 2.75rem;
+          background: color-mix(in oklab, var(--drawn-ink) 16%, transparent);
+        }
+      }
+    }
+
+    .lists-query {
+      display: flex;
+      align-items: center;
+      gap: .375rem;
+      padding-inline-start: .125rem;
+
+      & > svg {
+        flex: none;
+        fill: none;
+        stroke: var(--drawn-ink);
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+    }
+
+    .names {
+      --string: min(1rem, 100cqi / 20.8);
+      display: grid;
+      justify-items: center;
+      max-width: 30rem;
+      margin-inline: auto;
+
+      & > :global(.drawn-artifact) {
+        width: 100%;
+      }
+    }
+
+    .names-string {
+      font-size: var(--string);
+    }
+
+    /* From the middle of the computed part to the token its value names. */
+    .names-lead {
+      position: relative;
+      width: calc(var(--middle) * var(--string) * .6);
+      height: 3.75rem;
+      margin-block-start: .5rem;
+      margin-inline-start: calc(var(--middle) * var(--string) * .6);
+    }
+
+    .names-mode {
+      position: absolute;
+      inset-block-start: 1.875rem;
+      inset-inline-start: .75rem;
+      color: var(--drawn-ink);
+    }
+
+    .names-tokens {
+      margin: -.75rem -.875rem -.875rem;
+
+      & > li {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto auto;
+        align-items: center;
+        gap: .625rem;
+        margin: 0;
+        padding: .625rem .875rem;
+
+        & + li {
+          border-block-start: 1px solid var(--ui-line-divider);
+        }
+
+        &:not([data-read]) > .drawn-name {
+          color: var(--ui-text-muted);
+        }
+
+        &[data-read] {
+          background: color-mix(in oklab, var(--drawn-ink) 7%, transparent);
+        }
+      }
+
+      & .names-value {
+        grid-column: 4;
+        color: var(--ui-text-muted);
+        font-size: .75rem;
+      }
+
+      & .drawn-title {
+        font-size: .75rem;
+      }
+    }
+
+    .names-swatch {
+      width: 1rem;
+      height: 1rem;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 1px var(--ui-line-strong);
+    }
+
+    .names-pruned {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: .625rem;
+      width: 100%;
+      margin-block-start: .75rem !important;
+      padding: .625rem .875rem;
+      border: 1px dashed var(--ui-line-strong);
+      border-radius: var(--ui-radius-xl);
+
+      & > .drawn-name {
+        color: var(--ui-text-disabled);
+        text-decoration: line-through;
+      }
+
+      & > .names-swatch {
+        border: 1px dashed var(--ui-line-strong);
+        box-shadow: none;
+      }
+    }
+
+    @container (width < 26rem) {
+      .names-tokens .drawn-title {
+        display: none;
+      }
+
+      .names-pruned > .drawn-note {
+        grid-column: 2;
+      }
+    }
+  }
+</style>

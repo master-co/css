@@ -1,0 +1,19 @@
+---
+import '@master/css-language-service/shiki.css'
+import '@master/internal-site/styles/docs-shell/syntax-theme.css'
+import type { Element, ElementContent } from 'hast'
+import { toHtml } from 'hast-util-to-html'
+import highlightCode from '~/site/adapters/highlight'
+
+/** Exact code inside a drawing, in the inks of the article's own code blocks. */
+interface Props { lang: string, code: string, /** A part to underline as a problem. */ flaw?: string }
+const { lang, code, flaw } = Astro.props
+const root = await highlightCode(code, { lang })
+const find = (nodes: ElementContent[]): Element | undefined => {
+  for (const node of nodes) if (node.type === 'element') return node.tagName === 'code' ? node : find(node.children)
+}
+const html = toHtml(find(root.children as ElementContent[])!.children)
+if (flaw && !html.includes(flaw)) throw new Error(`The highlighted code splits ${flaw}`)
+---
+
+<code class="drawn-code shiki" translate="no"><Fragment set:html={flaw ? html.replace(flaw, `<span class="drawn-flaw">${flaw}</span>`) : html} /></code>

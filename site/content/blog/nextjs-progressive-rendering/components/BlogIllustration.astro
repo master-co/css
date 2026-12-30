@@ -1,11 +1,173 @@
 ---
-import light from '../../../../assets/images/rendering-modes/nextjs-light.png'
-import dark from '../../../../assets/images/rendering-modes/nextjs-dark.png'
-import BlogFigure from '../../components/BlogFigure.astro'
-import { illustrations } from '../illustrations'
+import { documentCopyOf, siteOf } from '@master/internal-site/astro/site-context'
+import { drawnFigureCopy } from '~/site/utils/data-figure'
+import Drawing from '../../components/drawing/Drawing.astro'
+import Stop from '../../components/drawing/Stop.astro'
+import { badgeClasses, illustrations } from '../illustrations'
 
 interface Props { id: keyof typeof illustrations }
 const { id } = Astro.props
+const figure = drawnFigureCopy(documentCopyOf(Astro), siteOf(Astro).locale, `BlogIllustration:${id}`, illustrations[id])
+const words: Record<string, string> = figure.words
+const phases = ['build', 'response', 'browser']
+const pages = [
+  { name: 'prerendered', stops: ['start', 'pass', 'arrive'] },
+  { name: 'dynamic', stops: ['none', 'leave', 'end'] }
+] as const
+const phaseWord = (name: string, phase: string) => words[name + phase[0].toUpperCase() + phase.slice(1)]
+const blue = badgeClasses('blue')
+const neutral = badgeClasses('neutral')
 ---
 
-<BlogFigure {id} figure={illustrations[id]} images={{ light, dark }} />
+<Drawing figure={figure}>
+  {id === 'nextjs' && (
+    <ol class="routes" role="list">
+      <li class="routes-heads">{phases.map(phase => phase === 'build' ? <code class="drawn-name">{words[phase]}</code> : <span class="drawn-note">{words[phase]}</span>)}</li>
+      {pages.map(({ name, stops }) => (
+        <li class="routes-page">
+          <p class="drawn-title">{words[name]}</p>
+          {stops.map((kind, index) => (
+            <div class="routes-step" data-ink={kind === 'start' || kind === 'end' ? 'blue' : undefined}>
+              <Stop kind={kind} />
+              <p class="drawn-note">{phaseWord(name, phases[index])}</p>
+            </div>
+          ))}
+        </li>
+      ))}
+    </ol>
+  )}
+  {id === 'badges' && (
+    <div class="badges">
+      {[{ tone: 'blue', note: words.first, classes: blue }, { tone: 'neutral', note: words.later, classes: neutral }].map(({ tone, note, classes }) => (
+        <div class="badges-page">
+          <p class="badges-head"><span class="badges-badge" data-tone={tone}>New</span><span class="drawn-note">{note}</span></p>
+          <ul role="list">
+            {classes.map((name) => {
+              const state = tone === 'blue' ? 'built' : blue.includes(name) ? 'covered' : 'added'
+              return <li data-state={state} data-ink={state === 'added' ? 'blue' : undefined}><code class="drawn-name">{name}</code><span class="drawn-note">{words[state]}</span></li>
+            })}
+          </ul>
+        </div>
+      ))}
+    </div>
+  )}
+</Drawing>
+
+<style>
+  @layer components.site {
+    .routes,
+    .badges-page > ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .routes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+
+      & > li {
+        display: grid;
+        grid-column: 1 / -1;
+        grid-template-columns: subgrid;
+        margin: 0;
+        text-align: center;
+      }
+    }
+
+    .routes-heads {
+      align-items: baseline;
+      padding-block-end: .75rem;
+
+      & > .drawn-name {
+        color: var(--ui-text-muted);
+        font-size: .75rem;
+      }
+    }
+
+    .routes-page {
+      row-gap: 1rem;
+      padding-block: 1.25rem 1.5rem;
+      border-block-start: 1px solid var(--ui-line-divider);
+
+      & > .drawn-title {
+        grid-column: 1 / -1;
+        text-align: start;
+      }
+
+      &:last-child {
+        padding-block-end: 0;
+      }
+    }
+
+    .routes-step {
+      display: grid;
+      align-content: start;
+      gap: .5rem;
+
+      & > .drawn-note {
+        padding-inline: .5rem;
+        text-wrap: balance;
+      }
+    }
+
+    .badges {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 3rem;
+      max-width: 36rem;
+      margin-inline: auto;
+    }
+
+    .badges-head {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      padding-block-end: 1rem;
+    }
+
+    /* The badge's colors are values, because a token that only an article reads joins the theme of every page. */
+    .badges-badge {
+      padding: var(--spacing-3xs) var(--spacing-xs);
+      border-radius: var(--radius-sm);
+      background: color-mix(in oklab, oklch(79.5% .02 270) 10%, transparent);
+      color: light-dark(oklch(48% .028 273), oklch(79.5% .02 270));
+      font-size: .875rem;
+
+      &[data-tone="blue"] {
+        background: color-mix(in oklab, oklch(51.83% .2687 266.1) 10%, transparent);
+        color: light-dark(oklch(51.83% .2687 266.1), oklch(72.87% .1468 249.3));
+      }
+    }
+
+    .badges-page li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0 .75rem;
+      margin: 0;
+      padding-block: .5rem;
+      border-block-start: 1px solid var(--ui-line-divider);
+
+      &[data-state="covered"] > .drawn-name {
+        color: var(--ui-text-disabled);
+      }
+
+      &[data-state="added"] > * {
+        color: var(--drawn-ink);
+      }
+    }
+
+    @container (width < 28rem) {
+      .badges {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .badges-page li {
+        padding-block: .375rem;
+      }
+    }
+  }
+</style>

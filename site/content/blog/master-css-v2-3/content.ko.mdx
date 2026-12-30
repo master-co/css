@@ -4,7 +4,7 @@ description: "lint, ESLint, MCP 서버가 효과 없는 클래스 이름을 알�
 figures:
   "BlogIllustration:class-names":
     title: "lint가 나열하는 클래스 이름"
-    alt: "마크업에 있는 세 클래스 이름입니다. flex@md는 CSS를 생성하고 story-card는 프로젝트 스타일시트에 정의되어 있으므로 둘 다 나열되지 않습니다. md:flex는 CSS의 출처가 없으므로 lint가 flex@md라는 제안과 함께 나열합니다."
+    alt: "세 클래스 이름의 CSS를 차례로 찾습니다. flex@md는 Master CSS가 규칙을 생성하므로 탐색이 거기서 끝납니다. story-card의 규칙은 생성되지 않지만 프로젝트의 스타일시트가 이 클래스를 정의합니다. md:flex는 어느 쪽에서도 찾을 수 없으므로 lint가 나열하고 flex@md를 제안합니다."
     caption: "Master CSS가 아무것도 생성하지 않고 프로젝트의 스타일시트에도 정의가 없는 이름만 나열됩니다."
     description:
       - title: "flex@md"
@@ -13,8 +13,24 @@ figures:
         text: "Master CSS는 아무것도 생성하지 않지만 프로젝트의 스타일시트가 이 클래스를 정의합니다. lint가 나열할 것이 없습니다."
       - title: "md:flex"
         text: "어느 쪽도 CSS를 제공하지 않습니다. lint가 이 이름을 나열하고 flex@md를 제안합니다."
+    words:
+      name: "클래스 이름"
+      generated: "Master CSS"
+      defined: "프로젝트 스타일시트"
+      listed: "lint"
+  "BlogData:answers":
+    title: "Tailwind CSS 클래스 이름 103개에 대한 lint 결과"
+    alt: "표시 하나가 클래스 이름 하나를 나타냅니다. 37개는 이미 CSS를 생성하고, 63개에는 lint가 쓸 수 있는 표기를 제안하며, 3개는 제안 없이 나열됩니다."
+    caption: "벤치마크 페이지 가운데 세 페이지를 Tailwind CSS로 작성한 버전에서 중복을 뺀 클래스 이름 {names}개를 모아, Master CSS {release} 버전과 그 프리셋으로 lint를 실행한 결과입니다. CSS를 생성하는 이름도 다른 값을 뜻할 수 있으므로, 변환한 뒤에는 페이지를 비교하세요."
+    words:
+      answer: "결과"
+      names: "이름 수"
+      generated: "그대로 CSS를 생성"
+      suggested: "쓸 수 있는 표기와 함께 나열"
+      unanswered: "제안 없이 나열"
 ---
 
+import BlogData from './components/BlogData.astro'
 import BlogIllustration from './components/BlogIllustration.astro'
 
 Master CSS 2.3은 아무 일도 하지 않는 클래스 이름을 찾아냅니다. `md:flex` 같은 이름은 CSS를 생성하지 않지만 빌드가 멈출 이유도 없으므로, 요소는 스타일이 없는 채로 남습니다. 이제 `master-css lint`와 MCP 서버가 이런 이름을 프로젝트에서 쓸 수 있는 표기와 함께 나열하고, ESLint는 브라우저가 규칙을 버리는 클래스를 보고합니다.
@@ -55,7 +71,11 @@ Classes that generate no CSS and that no loaded project stylesheet defines:
 
 목록에 있는 이름이 올바른 경우도 있습니다. 스크립트가 찾는 이름일 수도 있고, 프로젝트 밖의 스타일시트가 스타일을 지정할 수도 있습니다. 그래서 이 목록은 종료 코드를 바꾸지 않습니다. ESLint에서 이런 이름을 거부하려면 [`disallowUnknownClass`](/guide/code-linting#team-policy)를 켜세요.
 
-lint는 프로젝트의 토큰과 유틸리티로 유효한 CSS를 생성하는지 확인한 표기만 제안합니다. 쓸 수 있는 표기가 없으면 가능한 경우 이유를 알려 줍니다. 명령에 대한 설명은 [CLI 참조 문서](/reference/tools/cli#lint)에 있습니다.
+lint는 프로젝트의 토큰과 유틸리티로 유효한 CSS를 생성하는지 확인한 표기만 제안합니다. 그런 표기를 얼마나 자주 찾는지 알아보기 위해, 벤치마크 페이지 가운데 세 페이지의 Tailwind CSS 버전에 lint를 실행했습니다.
+
+<BlogData id="answers" />
+
+제안이 없는 세 이름은 `backdrop-blur-xl`과 임의 값을 쓰는 그리드 템플릿 두 개입니다. 쓸 수 있는 표기가 없으면 가능한 경우 이유를 알려 줍니다. 명령에 대한 설명은 [CLI 참조 문서](/reference/tools/cli#lint)에 있습니다.
 
 ## ESLint는 브라우저가 버리는 규칙을 보고합니다 \{#eslint-reports-rules-that-browsers-drop\}
 

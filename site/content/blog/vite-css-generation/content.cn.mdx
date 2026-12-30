@@ -2,21 +2,26 @@
 title: "搭配 Vite 使用 Master CSS：选择 CSS 生成时机"
 description: "交互式 Vite 应用通常只需要一份静态样式表。看看 Master CSS 在源代码、构建后的 HTML 和 DOM 中各能找到哪些类名，以及何时该换用其他模式。"
 figures:
-  "BlogIllustration:vite-coverage":
-    title: "同一个应用，三组类名"
-    alt: "静态模式能看到源代码中的两种变体；预渲染模式在空的 HTML 挂载点中一个也看不到；运行时模式看到的是已连接的蓝色按钮。"
-    caption: "对于同一个客户端渲染的应用，这三种输入都可以用来生成 CSS。切换类名可以复用已有的静态 CSS；空的 HTML 挂载点无法提供按钮的初始规则。"
-    description:
-      - title: "源代码 → 静态 CSS"
-        text: "按钮的源代码同时包含 bg-blue 和 bg-neutral。无论当前选中哪种状态，静态模式都会事先生成这两条规则。"
-      - title: "构建后的 HTML → 预渲染 CSS"
-        text: "输出的 HTML 只有一个空的应用挂载点，不含这两个按钮类名，因此预渲染模式不会生成其中任何一条规则。"
-      - title: "已连接的 DOM → 运行时 CSS"
-        text: "浏览器首次渲染时，会把带有 bg-blue 的按钮连接到 DOM，运行时模式随即生成这条规则；之后切换到 bg-neutral 时，也会生成对应的规则。"
+  "BlogData:coverage":
+    title: "同一个按钮，四种构建方式"
+    alt: "在静态、渐进式和运行时模式下，按钮点击前是蓝色，点击后是中性色。在预渲染模式下，两种状态都没有规则，按钮始终没有样式。静态和预渲染模式不会增加脚本，渐进式模式增加 51.3 kB，运行时模式增加 51.1 kB。"
+    caption: "用 Master CSS {release} 为上面的示例执行生产构建，然后在 {browser} 中打开。大小指页面除样式表外为 Master CSS 下载的内容，经 Brotli 压缩。在这个示例中，构建出的 HTML 里没有按钮，所以渐进式模式会立即加载引擎。"
+    words:
+      mode: "模式"
+      reads: "读取"
+      before: "点击前"
+      after: "点击后"
+      scripts: "脚本"
+      static: "源代码"
+      prerender: "构建后的 HTML"
+      progressive: "构建后的 HTML，然后是 DOM"
+      runtime: "DOM"
+      styled: "有样式"
+      unstyled: "没有规则"
 ---
 
 import ArticleTOC from '@master/internal-site/components/ArticleTOC.astro'
-import BlogIllustration from './components/BlogIllustration.astro'
+import BlogData from './components/BlogData.astro'
 
 交互式 Vite 应用不一定需要在浏览器中生成 CSS。按钮可以在两个类名之间切换，而它们的规则早已在静态样式表中。真正的区别在于完整的类名何时能够确定，而不是界面会不会变化。
 
@@ -55,9 +60,9 @@ document.getElementById('app').append(button)
 
 源代码包含 `bg-blue` 和 `bg-neutral`，HTML 文件则两个都没有，因为这时 JavaScript 还没有创建按钮。浏览器运行入口模块后，已连接的按钮带有 `bg-blue`；点击后会变为 `bg-neutral`。
 
-<BlogIllustration id="vite-coverage" />
+<BlogData id="coverage" />
 
-图中展示了四种渲染模式使用的三种输入。`static` 读取源代码，`prerender` 读取构建输出的 HTML，`runtime` 观察已连接的 DOM，`progressive` 则结合 HTML 和 DOM 两种输入。
+我们用四种渲染模式分别构建了这个应用，点击按钮，并记录浏览器绘制的结果。只有 `prerender` 模式下的按钮没有样式，因为它读取的 HTML 中没有按钮。`static` 不需要脚本就能覆盖两种状态，因为两个类名都在源代码中。
 
 ## 静态 CSS 也能覆盖动态界面 \{#static-css-can-cover-a-changing-interface\}
 
@@ -89,7 +94,7 @@ Vite 的常规[生产构建](https://vite.dev/guide/build.html)以 `index.html` 
 
 如果 HTML 已经覆盖初始界面，而且之后确实会出现其他类名，这种组合就很有用。初始生成的 CSS 随文档一起到达；页面水合清单让运行时在引擎尚未加载时也能跟踪已覆盖的类名。清单之外的类名会启动引擎。完整的模式比较、水合行为和失败条件，请参阅[渲染模式指南](/guide/rendering-modes)。
 
-这个机制决定了 CSS 何时可用，但不能说明绘制时间有所改善，也不能说明总下载量更小；这些取决于具体应用，需要实际测量。
+这个机制决定了 CSS 何时可用，但不能说明绘制时间有所改善，也不能说明总下载量更小。在上面的测量中，渐进式模式的下载量与运行时模式相当，因为空的挂载点没有为它提供任何起点。
 
 ## 更换模式前，先验证输入 \{#verify-the-input-before-changing-modes\}
 

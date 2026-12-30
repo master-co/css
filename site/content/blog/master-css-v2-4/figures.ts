@@ -1,5 +1,5 @@
 import snapshot from '../../../../benchmarks/release-2-4/snapshot.json' with { type: 'json' }
-import type { DataFigureCopy, DataTable } from '../../../utils/data-figure'
+import type { DrawnFigureCopy, DataTable } from '../../../utils/data-figure'
 
 /** The numbers of this article, from `benchmarks/release-2-4/measure.tsx`. */
 const { payload, stream, rules } = snapshot
@@ -11,7 +11,7 @@ const parts = ['header', 'section-0', 'section-1', 'section-2'] as const
 const largest = rules.sizes.length - 1
 
 export const downloads = Object.entries({ static: payload.static, backfill: payload.backfill, missing: payload.backfillAfterMissingClass, runtime: payload.runtime })
-  .map(([id, value]) => ({ id, value, size: `${kilobytes(value)} KB` }))
+  .map(([id, value]) => ({ id, value, size: `${kilobytes(value)} kB` }))
 /** When each part of the page is on screen, in milliseconds. */
 export const paints = { whole: parts.map(part => sent[part].median), streamed: parts.map(part => streamed[part].median) }
 export const updates = { sizes: rules.sizes, before: rules.topLevel.map(({ median }) => median), after: rules.nested.map(({ median }) => median) }
@@ -24,7 +24,7 @@ export const values: Record<string, string> = {
 }
 export const fill = (words: string) => words.replace(/\{(\w+)\}/g, (_, name) => values[name] ?? (() => { throw new Error(`No measured value: ${name}`) })())
 
-interface DataFigure extends DataFigureCopy { table(words: Readonly<Record<string, string>>): DataTable }
+interface DataFigure extends DrawnFigureCopy { table(words: Readonly<Record<string, string>>): DataTable }
 
 export const dataFigures = {
   summary: {
@@ -33,14 +33,14 @@ export const dataFigures = {
     caption: 'Each section below says how its number was measured.',
     words: {
       measurement: 'Measurement', before: 'Without it',
-      download: 'JavaScript a page loads until a class is missing', downloadNote: '{runtime} KB with the runtime',
+      download: 'JavaScript a page loads until a class is missing', downloadNote: '{runtime} kB with the runtime',
       paint: 'Until a streamed page shows its header', paintNote: '{whole} ms when it is sent whole',
       restyle: 'Element Chromium restyles for a conditional rule', restyleNote: '{restyledBefore} before 2.4'
     },
     table: words => ({
       columns: [words.measurement, '2.4', words.before],
       rows: [
-        [words.download, `${values.backfill} KB`, fill(words.downloadNote)],
+        [words.download, `${values.backfill} kB`, fill(words.downloadNote)],
         [words.paint, `${values.header} ms`, fill(words.paintNote)],
         [words.restyle, values.restyledAfter, fill(words.restyleNote)]
       ]

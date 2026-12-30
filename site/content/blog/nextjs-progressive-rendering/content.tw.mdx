@@ -3,14 +3,41 @@ title: "搭配 Next.js 使用 Master CSS：何時選擇漸進式渲染"
 description: "Next.js 專案只要在原始碼中寫出每個 class 的完整名稱，維持靜態模式即可。了解漸進式渲染如何讀取建置後的 HTML，以及它不涵蓋哪些情況。"
 figures:
   "BlogIllustration:nextjs":
-    title: "Next.js 漸進式模式的適用邊界"
-    alt: "Next.js 轉接器處理建置時 HTML；請求時動態 SSR 依賴瀏覽器生成規則。"
-    caption: "請分別驗證預先渲染頁面與動態路由。建置時 CSS 的涵蓋範圍，不代表請求時 SSR 也受到涵蓋。"
+    title: "每個頁面從哪裡取得 CSS"
+    alt: "兩個頁面從 next build 到回應，再到瀏覽器。對於預先渲染的頁面，轉接器在 next build 期間從 HTML 生成 CSS，回應會帶上這份 CSS，瀏覽器在 runtime 啟動前就能使用。依請求渲染的頁面在建置期間沒有 HTML，回應中也沒有生成的 CSS，而是由 runtime 在瀏覽器中生成。"
+    caption: "實心圓點表示 Master CSS 在這裡生成規則。請分別驗證預先渲染頁面與動態路由，因為前者的結果無法說明後者的情況。"
     description:
-      - title: "建置時 HTML"
-        text: "Next.js 輸出靜態或預先渲染 HTML。Master CSS 建置轉接器插入生成 CSS，並提供頁面 hydration 資料。"
-      - title: "請求時 HTML"
-        text: "動態 SSR 回應在建置轉接器結束後才產生。此整合不會預先渲染其生成 CSS；漸進式模式依賴瀏覽器 runtime 供應這些規則。"
+      - title: "預先渲染的頁面"
+        text: "Next.js 在 next build 期間輸出 HTML。Master CSS 轉接器插入生成的 CSS，並提供頁面 hydration manifest。"
+      - title: "依請求渲染的頁面"
+        text: "HTML 在轉接器結束後才產生。漸進式模式依賴瀏覽器 runtime 來生成它的規則。"
+    words:
+      build: "next build"
+      response: "回應"
+      browser: "瀏覽器"
+      prerendered: "預先渲染的頁面"
+      prerenderedBuild: "HTML 與它的 CSS"
+      prerenderedResponse: "兩者一起送出"
+      prerenderedBrowser: "runtime 啟動前就有樣式"
+      dynamic: "依請求渲染的頁面"
+      dynamicBuild: "還沒有 HTML"
+      dynamicResponse: "HTML，不含生成的 CSS"
+      dynamicBrowser: "由 runtime 生成 CSS"
+  "BlogIllustration:badges":
+    title: "第二個標章只缺兩條規則"
+    alt: "頁面的 HTML 包含藍色標章，因此建置時會為它的五個 class 生成規則。neutral 標章稍後出現時，px-xs、py-3xs 與 r-sm 已經有規則，runtime 只需生成另外兩個 class 的規則：bg-neutral/.1 與 fg-text-neutral。"
+    caption: "兩個標章來自同一個元件。頁面一開始只帶有 HTML 中那個標章的規則。"
+    description:
+      - title: "在 HTML 中"
+        text: "px-xs、py-3xs、r-sm、bg-blue/.1 與 fg-text-blue 的規則都在 style#master-css 裡。"
+      - title: "互動之後"
+        text: "px-xs、py-3xs 與 r-sm 已有規則。runtime 新增 bg-neutral/.1 與 fg-text-neutral。"
+    words:
+      first: "在 HTML 中"
+      later: "互動之後"
+      covered: "已有規則"
+      built: "建置時生成"
+      added: "新增"
 ---
 
 import BlogIllustration from './components/BlogIllustration.astro'
@@ -107,9 +134,11 @@ export function Badge({ tone }: {
 <span class="px-xs py-3xs r-sm bg-neutral/.1 fg-text-neutral">New</span>
 ```
 
-只要任一標章出現在建置時 HTML 中，轉接器就會針對實際的 class 清單生成 CSS。前景 classes 分別解析為 `color: var(--color-text-blue)` 與 `color: var(--color-text-neutral)`；背景 classes 則使用對應色彩的 10% 不透明度。只有藍色標章的頁面，初始生成 CSS 不需要 neutral 變體規則。neutral 標章之後才出現時，runtime 可生成其規則。
+只要任一標章出現在建置時 HTML 中，轉接器就會針對實際的 class 清單生成 CSS。前景 classes 分別解析為 `color: var(--color-text-blue)` 與 `color: var(--color-text-neutral)`；背景 classes 則使用對應色彩的 10% 不透明度。只有藍色標章的頁面，初始生成 CSS 不需要 neutral 變體規則。如果 neutral 標章稍後才出現，runtime 只會生成缺少的兩條規則：
 
-這項選擇以已渲染 HTML 的涵蓋範圍加上瀏覽器 runtime，取代來源導向的涵蓋範圍。有限的 class 對照表已能提供全部所需變體時，靜態模式仍然合適。
+<BlogIllustration id="badges" />
+
+漸進式模式不再依原始碼決定涵蓋範圍，而是依渲染後的 HTML，再加上瀏覽器 runtime。有限的 class 對照表已能提供全部所需變體時，靜態模式仍然合適。
 
 ---
 
@@ -153,4 +182,14 @@ export function Badge({ tone }: {
 
 <a id="a-better-foundation-for-nextjs"></a>
 
-建置時 HTML 已包含頁面會顯示的每個 class 時，請選擇 `prerender`：每個頁面都帶著生成的 CSS，不會載入 Master CSS runtime。如果之後只會出現少數新 class，可以維持 `static` 或 `prerender`，再開啟 [`backfill`](/guide/rendering-modes#backfill)：頁面一開始只載入小型的觀察程式，遇到沒有 CSS 的 Master CSS class 時才載入引擎。有明確需求時才選擇漸進式模式：根據最終建置時 HTML 生成 CSS，並由 runtime 支援新 classes。套用至整個應用程式之前，請同時驗證預先渲染頁面與動態路由。
+選擇時，請比較 class 名稱從哪裡來，以及瀏覽器需要載入什麼：
+
+| 模式 | 適用情況 | 瀏覽器中的 Master CSS |
+| --- | --- | --- |
+| `static` | 原始碼寫出每個 class 的完整名稱。 | 樣式表 |
+| `static` 或 `prerender`，加上 [`backfill`](/guide/rendering-modes#backfill) | 少數 class 在頁面載入後才出現。 | 該模式的 CSS 與小型觀察程式；遇到沒有 CSS 的 class 時再載入引擎 |
+| `prerender` | 建置時 HTML 包含頁面會顯示的每個 class。 | 頁面中的 CSS |
+| `progressive` | 建置時 HTML 涵蓋初始畫面，之後還會不斷出現新的 class。 | 頁面中的 CSS、hydration manifest 與 runtime；出現新的 class 時再載入引擎 |
+| `runtime` | class 名稱只存在於瀏覽器中。 | runtime 與它的引擎 |
+
+將某種模式套用至整個應用程式之前，請同時驗證預先渲染頁面與動態路由。

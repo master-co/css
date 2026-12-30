@@ -8,11 +8,11 @@ Keep the work quiet and editorial: strong type hierarchy, generous insets, thin 
 
 ## Ownership
 
-- `site/content/blog/master-css-v2/stories.ts`: publication copy and photograph metadata shared by the live journal and artwork.
+- `site/content/blog/master-css-v2/stories.ts`: publication copy and photograph metadata shared by the live journal and the drawings.
 - `site/content/blog/master-css-v2/examples.ts`: theme definitions and public examples. `releaseTheme` owns the two accents and story inset.
 - `site/content/blog/master-css-v2/journal.ts`: the independent responsive specimen, asset/setup guidance and portable explanation.
-- `scenes.ts` and `illustration.css`: seven paired static illustrations; six technical figures appear in the article. The Fieldwork scene draws the publication outside the working specimen.
-- `site/content/blog/master-css-v2/illustrations.ts`: titles, captions, alt text and portable text equivalents.
+- `site/content/blog/master-css-v2/components/illustrations/`: the six figures, drawn in the page.
+- `site/content/blog/master-css-v2/illustrations.ts`: titles, captions, alt text, the words inside each drawing and portable text equivalents.
 - `photography/prompts.json`: image-generation provenance. The article shows the WebP files; the JPEG files are their full-quality sources.
 
 The live journal explicitly supplies its font face, font family, size and line height. It must not inherit its intended typography from the documentation preview. Its only styling dependencies are the public preset and its displayed CSS. The 38rem breakpoint responds to the preview viewport; it is not presented as a preset breakpoint.
@@ -21,27 +21,11 @@ The live journal explicitly supplies its font face, font family, size and line h
 
 | Figure | Reader inference |
 | --- | --- |
-| Anatomy | A contiguous class combines a token, selector and media condition; colored leaders identify each part and the corresponding generated CSS. |
-| Tokens | Shared definitions feed two schemes. The same inset is measured from each card's actual content edge; ruler widths come from `--spacing-story`. |
-| MCP | Alternative local MCP clients connect to the same Master CSS tool contract and project definitions. Lines indicate connections, not an execution sequence or one shared process. |
-| Layers | A component supplies the shared link. The utility changes only horizontal padding, with inspection bands distinguishing the measurement from the background. |
-| Delivery | Four alternatives occupy separate horizontal paths. Prerender and Progressive both deliver CSS with the HTML. The dashed Progressive branch loads the engine when an uncovered class appears. |
-| Tools | A real diagnostic identifies the overridden class. A distinct preview shows the safe replacement; this is not an invented editor interaction. |
-
-Use 720 × 480 logical canvases and export at 2×. Labels must fit without overlap. Render with the illustration helper, which resolves annotation anchors and checks font loading and geometry:
-
-```sh
-bun .agents/skills/master-css-doc-illustrations/scripts/render.ts site/assets/images/release-v2/source/tokens.ts site/assets/images/release-v2
-```
-
-Change `tokens.ts` to another scene entry to regenerate that pair. Inspect both themes at article size after rendering. Figures scale within the article without a header enlargement control; text descriptions remain independently available on small screens.
-
-## Review decisions
-
-- Replaced the opening static mockup with the actual responsive journal. Three stories expand; local navigation stays inside the specimen.
-- Open with a short product promise and the working journal; keep the detailed language walkthrough after the specimen.
-- Added explicit type metrics after a standalone comparison found preview-frame inheritance. Public-preset output and live-preview geometry now agree.
-- Allowed the masthead and navigation to wrap after a 200% text-size audit exposed clipping that scroll-width checks missed.
-- Kept source code and generated CSS behind disclosures so the announcement reads as an article while remaining reproducible.
+| Anatomy | The condition and the state are frames around the declaration, so both must match before it applies. |
+| Tokens | One definition feeds two schemes. The hatching covers the inset itself, from `releaseTheme.inset`. |
+| Layers | The utility sits above the component and replaces one declaration of it. |
+| Delivery | Each mode generates its rules at one place, and only progressive may do so again in the browser. |
+| Tools | The diagnostic names the overridden class, and the safe fix removes it. |
+| MCP | Three questions and the server's own replies for the article's theme. `examples.test.ts` compares them. |
 
 The tokens figure deliberately has no photography: only accent color and padding vary or remain invariant.

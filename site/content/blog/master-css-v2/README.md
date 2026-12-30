@@ -7,14 +7,15 @@ comparison remains a v2.0.0 measurement and says so.
 
 The `cover` metadata renders the gold 2.0 artwork below the byline and uses its
 PNG version for Open Graph and Twitter. The covers and the article photographs
-are served from `site/public/images/blog/v2`; the figures and their
-sources stay in `site/assets/images/release-v2`.
+are served from `site/public/images/blog/v2`. The six figures are drawn in the
+page by `components/illustrations`, and `site/assets/images/release-v2` keeps
+the film's poster and the design notes.
 
 `content-export.ts` (`articleContent(siteRoot, locale)`) writes each release
 component as portable text for the Markdown export and search; `blogContent`
 uses it for this article. Localized frontmatter owns captions, accessible
-descriptions and demo instructions. The illustrations and executable examples
-share the English source assets, including the sample journal content.
+descriptions, the words inside the drawings and demo instructions. Code and the
+sample journal content stay in English.
 `examples.test.ts` compiles every displayed example with the workspace toolchain.
 
 ## Evidence
@@ -44,7 +45,7 @@ share the English source assets, including the sample journal content.
   `packages/mcp/src/server.ts` (local stdio and workspace tools).
 - MCP client support is linked to each client's official documentation in the
   article. These links establish transport compatibility, not an end-to-end
-  certification of every client. The illustration and caption preserve that scope.
+  certification of every client.
 - `ReleaseHighlight.astro` uses the real project highlighter's semantic spans.
   Pointer and keyboard focus reveal colors in the web specimen; touch keeps them
   visible. It explicitly distinguishes this interaction from VS Code's cursor.
@@ -55,5 +56,3 @@ share the English source assets, including the sample journal content.
 - The page-size comparison uses each brand's color and logo, with Master gold
   400 and 300 from the Master brand palette. The standard tray owns the heading and
   caption; its inset stage contains the view selector and aligned chart rows.
-- MCP marks and their provenance live in the illustration source's `brands/`
-  folder. Both image themes retain the same client and project relationships.

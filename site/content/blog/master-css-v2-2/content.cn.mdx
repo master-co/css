@@ -2,15 +2,33 @@
 title: "Master CSS 2.2：现代原生 CSS 按原样编译"
 description: "容器查询列表、在浏览器中计算的自定义属性名称、inherit() 和比例算式，现在都会原样通过编译器，它们读取的令牌也会一并交付。"
 figures:
+  "BlogIllustration:container-lists":
+    title: "有一个查询成立就够了"
+    alt: "三张卡片共用规则 @container card (width >= 40rem), style(--layout: wide)。第一张宽 42rem，满足宽度查询，内容分成两列。第二张宽 28rem，但把 --layout 设为 wide，满足样式查询，内容同样分成两列。第三张宽 28rem，没有设置这个属性，两个查询都不成立，内容保持一列。"
+    caption: "容器按比例绘制，并以 40rem 处的线作参照。第二个容器宽度不够，不满足第一个查询，但满足另一个。"
+    description:
+      - title: "42rem"
+        text: "(width >= 40rem) 成立，内容分成两列。"
+      - title: "28rem，设置了 --layout: wide"
+        text: "style(--layout: wide) 成立，内容分成两列。"
+      - title: "28rem"
+        text: "两个查询都不成立，内容保持一列。"
+    words:
+      none: "都不成立"
   "BlogIllustration:computed-names":
     title: "构建时交付所有候选令牌，由浏览器选出其中一个"
-    alt: "构建时，@theme static 中的 --color-light 和 --color-dark 都会交付，@theme 中的 --color-unused 则被裁剪。在浏览器中，--mode 设为 dark 的卡片计算出 --color-dark 这个名称，并读取该令牌。"
-    caption: "在浏览器完成计算之前，名称是未知的，因此构建时无法从候选令牌中选择。请在 @theme static 中声明所有候选令牌。"
+    alt: "卡片的 color 是 var(ident(\"--color-\" var(--mode)))。--mode 设为 dark 时，浏览器计算出名称 --color-dark，并读取这个令牌。构建时交付了 --color-dark 和 --color-light 这两个候选令牌；--color-unused 没有任何地方读取，因此没有交付。"
+    caption: "构建时无法知道最终的名称，因此不能在候选令牌之间做选择。请在 @theme static 中声明所有候选令牌。"
     description:
       - title: "构建"
-        text: "@theme static 会交付 --color-light 和 --color-dark。@theme 中的 --color-unused 没有任何地方读取，因此被裁剪。"
+        text: "@theme static 会交付 --color-dark 和 --color-light。@theme 中的 --color-unused 没有任何地方读取，因此被裁剪。"
       - title: "浏览器"
-        text: "卡片把 --mode 设为 dark，所以 ident(\"--color-\" var(--mode)) 会成为 --color-dark，卡片使用黑色。"
+        text: "--mode 是 dark，所以 ident(\"--color-\" var(--mode)) 会成为 --color-dark，卡片文字为黑色。换成 --mode: light 后，同一条规则会读取 --color-light。"
+    words:
+      delivered: "交付的令牌"
+      deliveredNote: "构建时生成"
+      reads: "这张卡片"
+      pruned: "已裁剪：没有地方读取"
 ---
 
 import BlogIllustration from './components/BlogIllustration.astro'
@@ -37,6 +55,10 @@ Master CSS 2.2 让更多现代 CSS 按你编写的原样通过编译器。容器
   .card-body { display: grid; grid-template-columns: 1fr 1fr; }
 }
 ```
+
+有一个查询成立就够了，所以宽度不满足第一个查询的卡片，仍然可以满足第二个：
+
+<BlogIllustration id="container-lists" />
 
 类后缀仍然只接受单个简单查询，因此查询列表请写在样式表中。像 `@container(card_width>30em,style(--large:true))` 这样的类查询会报告 `MASTER_QUERY_REQUIRES_CSS`。定义如何展开，请参阅 [`@custom-container`](/reference/directives/queries#custom-container)。
 

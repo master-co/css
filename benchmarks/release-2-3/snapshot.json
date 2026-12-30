@@ -1,0 +1,226 @@
+{
+  "release": "2.4.0",
+  "pages": [
+    "minimal",
+    "docs",
+    "dashboard"
+  ],
+  "names": 103,
+  "generated": 37,
+  "suggested": 63,
+  "unanswered": [
+    "backdrop-blur-xl",
+    "grid-cols-[280px_1fr]",
+    "lg:grid-cols-[220px_1fr]"
+  ],
+  "suggestions": {
+    "min-h-screen": [
+      "(min-height:100vh)"
+    ],
+    "text-slate-900": [
+      "fg-slate-90"
+    ],
+    "p-6": [
+      "p-lg",
+      "p(24)"
+    ],
+    "gap-4": [
+      "gap-md",
+      "gap(16)"
+    ],
+    "m-0": [
+      "m(0)"
+    ],
+    "text-blue-600": [
+      "fg-blue-60"
+    ],
+    "font-black": [
+      "font-heavy"
+    ],
+    "leading-none": [
+      "(line-height:1)"
+    ],
+    "leading-relaxed": [
+      "(line-height:1.625)"
+    ],
+    "text-slate-600": [
+      "fg-slate-60"
+    ],
+    "gap-3": [
+      "gap-sm",
+      "gap(12)"
+    ],
+    "h-11": [
+      "h(44)"
+    ],
+    "px-5": [
+      "px(20)"
+    ],
+    "rounded-lg": [
+      "r-lg"
+    ],
+    "bg-blue-600": [
+      "bg-blue-60"
+    ],
+    "text-white": [
+      "fg-white"
+    ],
+    "no-underline": [
+      "(text-decoration-line:none)"
+    ],
+    "border": [
+      "b(1)"
+    ],
+    "border-slate-200": [
+      "b-slate-20"
+    ],
+    "text-slate-800": [
+      "fg-slate-80"
+    ],
+    "grid-cols-3": [
+      "grid-cols(3)"
+    ],
+    "mt-5": [
+      "mt(20)"
+    ],
+    "p-4": [
+      "p-md",
+      "p(16)"
+    ],
+    "rounded-xl": [
+      "r-xl"
+    ],
+    "text-slate-500": [
+      "fg-slate-50"
+    ],
+    "top-0": [
+      "top(0)"
+    ],
+    "z-10": [
+      "(z-index:10)"
+    ],
+    "bg-white/90": [
+      "bg-white/.9"
+    ],
+    "border-b": [
+      "bb(1)"
+    ],
+    "px-6": [
+      "px-lg",
+      "px(24)"
+    ],
+    "py-3": [
+      "py-sm",
+      "py(12)"
+    ],
+    "py-8": [
+      "py-xl",
+      "py(32)"
+    ],
+    "gap-8": [
+      "gap-xl",
+      "gap(32)"
+    ],
+    "lg:block": [
+      "block@lg"
+    ],
+    "top-[72px]": [
+      "top(72)"
+    ],
+    "gap-2": [
+      "gap-xs",
+      "gap(8)"
+    ],
+    "min-w-0": [
+      "min-w(0)"
+    ],
+    "gap-7": [
+      "gap(28)"
+    ],
+    "leading-tight": [
+      "(line-height:1.25)"
+    ],
+    "text-slate-700": [
+      "fg-slate-70"
+    ],
+    "p-5": [
+      "p(20)"
+    ],
+    "bg-slate-950": [
+      "bg-slate-95"
+    ],
+    "border-collapse": [
+      "(border-collapse:collapse)"
+    ],
+    "p-3": [
+      "p-sm",
+      "p(12)"
+    ],
+    "border-blue-200": [
+      "b-blue-20"
+    ],
+    "mb-2": [
+      "mb-xs",
+      "mb(8)"
+    ],
+    "gap-6": [
+      "gap-lg",
+      "gap(24)"
+    ],
+    "mt-1": [
+      "mt-3xs",
+      "mt(4)"
+    ],
+    "h-10": [
+      "h(40)"
+    ],
+    "px-4": [
+      "px-md",
+      "px(16)"
+    ],
+    "bg-slate-900": [
+      "bg-slate-90"
+    ],
+    "border-0": [
+      "b(0)"
+    ],
+    "grid-cols-4": [
+      "grid-cols(4)"
+    ],
+    "mt-2": [
+      "mt-xs",
+      "mt(8)"
+    ],
+    "mt-3": [
+      "mt-sm",
+      "mt(12)"
+    ],
+    "px-2": [
+      "px-xs",
+      "px(8)"
+    ],
+    "py-1": [
+      "py-3xs",
+      "py(4)"
+    ],
+    "rounded-full": [
+      "pill"
+    ],
+    "text-green-700": [
+      "fg-green-70"
+    ],
+    "px-3": [
+      "px-sm",
+      "px(12)"
+    ],
+    "hover:bg-slate-50": [
+      "bg-slate-50:hover"
+    ],
+    "border-t": [
+      "bt(1)"
+    ],
+    "text-blue-700": [
+      "fg-blue-70"
+    ]
+  }
+}

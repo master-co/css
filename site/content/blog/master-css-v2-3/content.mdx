@@ -1,3 +1,4 @@
+import BlogData from './components/BlogData.astro'
 import BlogIllustration from './components/BlogIllustration.astro'
 
 Master CSS 2.3 finds class names that do nothing. A name such as `md:flex` generates no CSS, and a build has no reason to stop for it, so the element just stays unstyled. `master-css lint` and the MCP server now list these names with a spelling that works in your project, and ESLint reports classes whose rule browsers drop.
@@ -38,7 +39,11 @@ An error is a class that Master CSS reads and knows to be broken, and it ends th
 
 A name on that list can still be right. A script may look for it, or a stylesheet outside the project may style it, so the list does not change the exit code. To reject such names in ESLint, turn on [`disallowUnknownClass`](/guide/code-linting#team-policy).
 
-Lint suggests a spelling only after that spelling has generated valid CSS with your project's own tokens and utilities. When none does, the report says why if it can. The [CLI reference](/reference/tools/cli#lint) describes the command.
+Lint suggests a spelling only after that spelling has generated valid CSS with your project's own tokens and utilities. To see how often it finds one, we linted three of our benchmark pages in their Tailwind CSS edition:
+
+<BlogData id="answers" />
+
+The three names without a suggestion are `backdrop-blur-xl` and two grid templates with arbitrary values. When no spelling works, the report says why if it can. The [CLI reference](/reference/tools/cli#lint) describes the command.
 
 ## ESLint reports rules that browsers drop \{#eslint-reports-rules-that-browsers-drop\}
 

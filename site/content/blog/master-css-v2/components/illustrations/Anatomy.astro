@@ -1,0 +1,67 @@
+---
+import { anatomyClass } from '../../examples'
+
+/** What each part of a class becomes: the condition and the state are frames around the declaration. */
+interface Props { words: Readonly<Record<string, string>> }
+const { words } = Astro.props
+const parts = [...anatomyClass.match(/^(.+)(:\w+)(@\w+)$/)!].slice(1)
+const inks = ['blue', 'violet', 'amber']
+---
+
+<div class="anatomy">
+  <code class="anatomy-string drawn-string" translate="no">{parts.map((part, index) => <span class="drawn-part" data-ink={inks[index]}>{part}</span>)}</code>
+  <div class="anatomy-frame" data-ink="amber">
+    <p><span class="drawn-note">{words.condition}</span><code class="drawn-name">@media (width &gt;= 52.125rem)</code></p>
+    <div class="anatomy-frame" data-ink="violet">
+      <p><span class="drawn-note">{words.state}</span><code class="drawn-name">:hover</code></p>
+      <div class="anatomy-frame" data-ink="blue">
+        <p><span class="drawn-note">{words.value}</span><code class="drawn-name">color: var(--color-blue-70)</code></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  @layer components.site {
+    .anatomy {
+      display: grid;
+      justify-items: center;
+      gap: 2.5rem;
+      max-width: 34rem;
+      margin-inline: auto;
+    }
+
+    .anatomy-string {
+      font-size: min(1.25rem, 100cqi / 13);
+    }
+
+    .anatomy-frame {
+      width: 100%;
+      border: 1px solid color-mix(in srgb, var(--drawn-ink) 32%, transparent);
+      border-radius: var(--ui-radius-lg);
+      background: color-mix(in oklab, var(--drawn-ink) 4%, var(--ui-surface-sheet));
+
+      & > p {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0 1rem;
+        padding: .75rem 1rem;
+      }
+
+      & > p > .drawn-note {
+        min-width: 4.5rem;
+      }
+
+      & > p > .drawn-name {
+        color: var(--drawn-ink);
+      }
+
+      & > .anatomy-frame {
+        width: auto;
+        margin: 0 .5rem .5rem;
+        border-radius: var(--ui-radius-md);
+      }
+    }
+  }
+</style>

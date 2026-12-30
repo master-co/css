@@ -1,0 +1,23 @@
+---
+/**
+ * One stop of a track that runs across a row of cells. `start` and `end` are filled: something happens there. `leave`,
+ * `pass` and `arrive` are hollow: the track goes on. `only` is a track of one stop, `maybe` is reached only on a
+ * condition, and `none` never.
+ */
+interface Props { kind: 'start' | 'leave' | 'pass' | 'arrive' | 'end' | 'only' | 'maybe' | 'none' }
+const { kind } = Astro.props
+const starts = kind === 'start' || kind === 'leave'
+const ends = kind === 'arrive' || kind === 'end' || kind === 'maybe'
+const runs = kind !== 'none' && kind !== 'only'
+const hollow = kind === 'leave' || kind === 'pass' || kind === 'arrive'
+---
+
+<svg class="drawn-stop" height="16" data-stop={kind}>
+  {kind !== 'none' && (
+    <Fragment>
+      {runs && !starts && <line x2="50%" y1="8" y2="8" />}
+      {runs && !ends && <line x1="50%" x2="100%" y1="8" y2="8" />}
+      <circle cx="50%" cy="8" r={hollow ? 3 : 4.5} />
+    </Fragment>
+  )}
+</svg>

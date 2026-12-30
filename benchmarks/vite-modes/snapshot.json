@@ -1,0 +1,27 @@
+{
+  "release": "2.4.0",
+  "browser": "Chromium 156.0.8078.4",
+  "unit": "Brotli bytes of scripts and programs, less those of the same app in static",
+  "modes": {
+    "static": {
+      "select": true,
+      "selected": true,
+      "scripts": 0
+    },
+    "prerender": {
+      "select": false,
+      "selected": false,
+      "scripts": 0
+    },
+    "progressive": {
+      "select": true,
+      "selected": true,
+      "scripts": 51262
+    },
+    "runtime": {
+      "select": true,
+      "selected": true,
+      "scripts": 51129
+    }
+  }
+}

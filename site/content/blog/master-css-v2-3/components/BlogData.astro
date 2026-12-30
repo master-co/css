@@ -1,0 +1,116 @@
+---
+import { documentCopyOf, siteOf } from '@master/internal-site/astro/site-context'
+import { drawnFigureCopy } from '~/site/utils/data-figure'
+import DataFigure from '../../components/DataFigure.astro'
+import { answers, dataFigures, fill, type DataFigureId } from '../figures'
+
+/** One mark to a class name, in three groups. The counts come from the recorded snapshot. */
+interface Props { id: DataFigureId }
+const { id } = Astro.props
+const figure = drawnFigureCopy(documentCopyOf(Astro), siteOf(Astro).locale, `BlogData:${id}`, dataFigures[id])
+const words = figure.words as Record<string, string>
+---
+
+<DataFigure title={figure.title} alt={figure.alt} caption={fill(figure.caption)} table={figure.table(words)}>
+  <div class="tally" aria-hidden="true">
+    <div class="tally-marks">
+      {answers.map(({ id, count }) => (
+        <svg data-answer={id} style={`flex-grow: ${count}`}><line x2="100%" y1="50%" y2="50%" pathLength={count * 2 - 1} stroke-dasharray="1 1" /></svg>
+      ))}
+    </div>
+    <ul class="tally-key" role="list">
+      {answers.map(({ id, count }) => <li data-answer={id}><span class="tally-count">{count}</span><span class="tally-label">{words[id]}</span></li>)}
+    </ul>
+  </div>
+</DataFigure>
+
+<style>
+  @layer components.site {
+    .tally {
+      container-type: inline-size;
+    }
+
+    /* Every mark takes the same width, so a group is as wide as its count. */
+    .tally-marks {
+      display: flex;
+      gap: .75rem;
+
+      & > svg {
+        flex: 0 0 0;
+        min-width: 0;
+        height: 3rem;
+      }
+
+      & line {
+        stroke: currentcolor;
+        stroke-width: 3rem;
+      }
+    }
+
+    .tally [data-answer] {
+      --tally-ink: var(--ui-text-disabled);
+    }
+
+    .tally [data-answer="suggested"] {
+      --tally-ink: var(--ui-text-strong);
+    }
+
+    .tally [data-answer="unanswered"] {
+      --tally-ink: var(--color-amber-40);
+    }
+
+    .tally-marks > svg {
+      color: var(--tally-ink);
+    }
+
+    .tally-key {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0 0;
+      padding: 0;
+      list-style: none;
+
+      & > li {
+        display: grid;
+        align-content: start;
+        gap: .125rem;
+        margin: 0;
+        padding-inline-start: .75rem;
+        border-inline-start: 2px solid var(--tally-ink);
+      }
+    }
+
+    .tally-count {
+      color: var(--ui-text-strong);
+      font-size: 1.25rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -.02em;
+      line-height: 1.3;
+    }
+
+    .tally-label {
+      color: var(--ui-text-muted);
+      font-size: .8125rem;
+      line-height: 1.45;
+      text-wrap: balance;
+    }
+
+    @container (width < 30rem) {
+      .tally-key {
+        grid-template-columns: 1fr;
+        gap: .75rem;
+
+        & > li {
+          grid-template-columns: 2rem minmax(0, 1fr);
+          align-items: baseline;
+          gap: .5rem;
+        }
+      }
+
+      .tally-count {
+        font-size: 1rem;
+      }
+    }
+  }
+</style>

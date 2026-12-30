@@ -1,0 +1,260 @@
+/*
+ * Drawings in the page. A scene is a grid of real objects, HTML for what reads and SVG for what connects, on the
+ * figure's sheet. A scene asks its own width, never the window's, so it can rearrange wherever it stands.
+ */
+@layer components.site {
+  .blog-drawing {
+    padding: 2.25rem 1.75rem;
+
+    @media (width < 40rem) {
+      padding: 1.75rem 1rem;
+    }
+  }
+
+  .blog-drawing-scene {
+    container-type: inline-size;
+    color: var(--ui-text-body);
+    font-size: .8125rem;
+    line-height: 1.5;
+
+    & p {
+      margin: 0;
+    }
+  }
+
+  .drawn-title {
+    color: var(--ui-text-strong);
+    font-weight: var(--ui-weight-medium);
+  }
+
+  .drawn-note {
+    color: var(--ui-text-muted);
+    font-size: .75rem;
+  }
+
+  .drawn-code {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--ui-code-text);
+    font: 400 var(--drawn-code-size, .75rem) / 1.65 var(--font-family-mono);
+    letter-spacing: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+    & .code-line {
+      display: block;
+      min-height: 0;
+      padding: 0;
+    }
+  }
+
+  .drawn-flaw {
+    text-decoration: underline wavy var(--ui-tone-amber) 1px;
+    text-underline-offset: 4px;
+  }
+
+  .drawn-artifact-head {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .625rem .875rem;
+    border-block-end: 1px solid var(--ui-line-divider);
+
+    & > .icon {
+      flex: none;
+      color: var(--ui-text-muted);
+    }
+
+    & > .drawn-note {
+      margin-inline-start: auto;
+    }
+  }
+
+  .drawn-artifact-body {
+    padding: .75rem .875rem .875rem;
+  }
+
+  /* One ink to a relationship: a part, its bracket, its line and its station. */
+  [data-ink="muted"] {
+    --drawn-ink: var(--ui-text-muted);
+  }
+
+  [data-ink="amber"] {
+    --drawn-ink: color-mix(in srgb, var(--ui-tone-amber) 75%, var(--ui-text-strong));
+  }
+
+  [data-ink="blue"] {
+    --drawn-ink: var(--ui-tone-blue);
+  }
+
+  [data-ink="violet"] {
+    --drawn-ink: var(--ui-tone-violet);
+  }
+
+  /* An unbroken string with marked parts. The bracket is as wide as its part, and a line leaves from its middle. */
+  .drawn-string {
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--ui-text-disabled);
+    font: 400 1em / 1.6 var(--font-family-mono);
+    letter-spacing: 0;
+    white-space: pre;
+  }
+
+  .drawn-part {
+    position: relative;
+    padding-block: .25em;
+    background: color-mix(in oklab, var(--drawn-ink) 9%, transparent);
+    color: var(--drawn-ink);
+
+    &::after {
+      position: absolute;
+      inset: calc(100% + 3px) 1px auto;
+      height: 5px;
+      border: 1px solid var(--drawn-ink);
+      border-block-start: 0;
+      content: '';
+    }
+  }
+
+  .drawn-lead {
+    display: block;
+    overflow: visible;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: color-mix(in srgb, var(--drawn-ink) 60%, var(--ui-line-mark));
+
+    &[data-end] {
+      scale: -1 1;
+    }
+  }
+
+  .drawn-lead-straight {
+    display: none;
+  }
+
+  /* A step a line passes through. */
+  .drawn-station {
+    display: grid;
+    place-items: center;
+    width: 1.875rem;
+    height: 1.875rem;
+    border-radius: 50%;
+    background: var(--ui-surface-sheet);
+    box-shadow: var(--ui-elevation-rise-1);
+    color: var(--drawn-ink);
+  }
+  /* A track across a row of cells, with a stop in each: filled where something happens, hollow where it goes on. */
+  .drawn-stop {
+    display: block;
+    overflow: visible;
+    width: 100%;
+    fill: var(--ui-surface-sheet);
+    /* Opaque, so that the run of one cell can overlap the next without a seam or a darker dot. */
+    stroke: color-mix(in srgb, var(--ui-text-strong) 24%, var(--ui-surface-sheet));
+    stroke-linecap: square;
+
+    & > circle {
+      stroke: var(--ui-text-disabled);
+    }
+
+    &:is([data-stop="start"], [data-stop="end"], [data-stop="only"]) > circle {
+      fill: var(--drawn-ink, var(--ui-text-strong));
+      stroke: none;
+    }
+
+    &[data-stop="maybe"] {
+      stroke-dasharray: 2 3;
+
+      & > circle {
+        stroke: var(--ui-text-muted);
+        stroke-dasharray: 2 2;
+      }
+    }
+  }
+
+  /* A named value: a class or a token, as it is written. */
+  .drawn-name {
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--ui-text-strong);
+    font: 400 .8125rem / 1.5 var(--font-family-mono);
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+  }
+  /*
+   * Blueprint: a drawing of sizes on a fine grid, with dimension lines, guides and hatching. All of it takes one blue,
+   * so what is measured keeps its own colors.
+   */
+  .blog-drawing[data-blueprint] {
+    --drawn-measure: color-mix(in srgb, var(--ui-tone-blue) 70%, transparent);
+    /* A dashed guide, painted on a box one pixel wide: WebKit draws only the first dash of a border this tall. */
+    --drawn-guide: repeating-linear-gradient(var(--drawn-measure) 0 3px, transparent 3px 6px);
+    position: relative;
+    isolation: isolate;
+
+    &::before {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      background:
+        linear-gradient(var(--ui-tone-blue) 1px, transparent 1px) 50% 50% / 1rem 1rem,
+        linear-gradient(90deg, var(--ui-tone-blue) 1px, transparent 1px) 50% 50% / 1rem 1rem;
+      mask: radial-gradient(closest-side, #000, transparent);
+      opacity: .11;
+      content: '';
+    }
+  }
+
+  .drawn-dimension {
+    display: flex;
+    align-items: center;
+    gap: .375rem;
+    border-inline: 1px solid var(--drawn-measure);
+    height: .75rem;
+
+    &::before,
+    &::after {
+      flex: 1;
+      min-width: 0;
+      border-block-start: 1px solid var(--drawn-measure);
+      content: '';
+    }
+
+    & > .drawn-name {
+      flex: none;
+      color: var(--ui-tone-blue);
+      font-size: .6875rem;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    /* Too short for its value: the line stays whole and the value stands under it. */
+    &[data-outside] {
+      position: relative;
+      gap: 0;
+
+      & > .drawn-name {
+        position: absolute;
+        inset-block-start: 100%;
+        inset-inline-start: 50%;
+        padding-block-start: .125rem;
+        translate: -50% 0;
+      }
+    }
+  }
+
+  /* Space that belongs to padding, hatched as a section is. */
+  .drawn-hatch {
+    background: repeating-linear-gradient(135deg, var(--drawn-measure) 0 1px, transparent 1px 5px);
+  }
+}

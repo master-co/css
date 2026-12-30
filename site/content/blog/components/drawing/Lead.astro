@@ -1,0 +1,19 @@
+---
+/**
+ * A line that leaves one part of a drawing and turns once to reach another. The stylesheet gives it the box between
+ * the two: it enters at the top on one side and leaves at the bottom on the other, `end` when it moves toward the end.
+ * Its corners keep their radius at every size, because only the straight runs are measured in percent.
+ */
+interface Props { class?: string, end?: boolean }
+const { class: className, end } = Astro.props
+---
+
+<svg class:list={['drawn-lead', className]} data-end={end ? '' : undefined}>
+  <g class="drawn-lead-turn">
+    <svg x="100%" overflow="visible"><path d="M0 0v12a8 8 0 0 1-8 8" /></svg>
+    <line x1="16" x2="100%" y1="20" y2="20" transform="translate(-8)" />
+    <path d="M8 20a8 8 0 0 0-8 8" />
+    <line y1="28" y2="100%" />
+  </g>
+  <line class="drawn-lead-straight" y2="100%" />
+</svg>

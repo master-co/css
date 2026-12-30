@@ -2,15 +2,33 @@
 title: "Master CSS 2.2: 최신 네이티브 CSS를 작성한 그대로 컴파일"
 description: "컨테이너 쿼리 목록, 브라우저에서 계산되는 사용자 지정 속성 이름, inherit(), 비율 계산식이 이제 컴파일러를 그대로 통과하며, 이들이 읽는 토큰도 함께 전달됩니다."
 figures:
+  "BlogIllustration:container-lists":
+    title: "쿼리는 하나만 일치하면 됩니다"
+    alt: "세 카드가 @container card (width >= 40rem), style(--layout: wide) 규칙을 함께 사용합니다. 첫 번째 카드는 너비가 42rem이어서 너비 쿼리와 일치하므로 본문이 두 열입니다. 두 번째 카드는 너비가 28rem이지만 --layout을 wide로 설정해 스타일 쿼리와 일치하므로 본문이 똑같이 두 열입니다. 세 번째 카드는 너비가 28rem이고 이 속성이 없습니다. 일치하는 쿼리가 없어 본문은 한 열 그대로입니다."
+    caption: "컨테이너의 너비는 40rem 선을 기준으로 실제 비율에 맞춰 그렸습니다. 두 번째 컨테이너는 첫 번째 쿼리에는 너무 좁지만 다른 쿼리와 일치합니다."
+    description:
+      - title: "42rem"
+        text: "(width >= 40rem)과 일치합니다. 본문은 두 열입니다."
+      - title: "28rem, --layout: wide"
+        text: "style(--layout: wide)와 일치합니다. 본문은 두 열입니다."
+      - title: "28rem"
+        text: "어느 쿼리와도 일치하지 않습니다. 본문은 한 열 그대로입니다."
+    words:
+      none: "일치 없음"
   "BlogIllustration:computed-names":
     title: "빌드는 후보를 모두 전달하고, 브라우저가 하나를 고릅니다"
-    alt: "빌드할 때 @theme static의 --color-light와 --color-dark는 모두 전달되고, @theme의 --color-unused는 가지치기됩니다. 브라우저에서는 --mode를 dark로 설정한 카드가 --color-dark라는 이름을 계산하고 그 토큰을 읽습니다."
-    caption: "브라우저가 계산하기 전에는 이름을 알 수 없으므로 빌드 시점에 후보를 고를 수 없습니다. 후보를 모두 @theme static에 선언하세요."
+    alt: "카드의 색상은 var(ident(\"--color-\" var(--mode)))입니다. --mode를 dark로 설정하면 브라우저가 --color-dark라는 이름을 계산하고 그 토큰을 읽습니다. 빌드는 두 후보 --color-dark와 --color-light를 모두 전달하고, 읽는 곳이 없는 --color-unused는 제외합니다."
+    caption: "빌드는 이름을 알 수 없으므로 후보 가운데 하나를 고를 수 없습니다. 후보를 모두 @theme static에 선언하세요."
     description:
       - title: "빌드"
-        text: "@theme static은 --color-light와 --color-dark를 전달합니다. @theme의 --color-unused는 읽는 곳이 없으므로 가지치기됩니다."
+        text: "@theme static은 --color-dark와 --color-light를 전달합니다. @theme의 --color-unused는 읽는 곳이 없으므로 가지치기됩니다."
       - title: "브라우저"
-        text: "카드가 --mode를 dark로 설정하므로 ident(\"--color-\" var(--mode))는 --color-dark가 되고, 카드는 검은색을 사용합니다."
+        text: "--mode가 dark이므로 ident(\"--color-\" var(--mode))는 --color-dark가 되고, 카드의 글자는 검은색이 됩니다. --mode: light이면 같은 규칙이 --color-light를 읽습니다."
+    words:
+      delivered: "전달된 토큰"
+      deliveredNote: "빌드 결과"
+      reads: "이 카드"
+      pruned: "가지치기: 읽는 곳 없음"
 ---
 
 import BlogIllustration from './components/BlogIllustration.astro'
@@ -37,6 +55,10 @@ Master CSS 2.2에서는 더 많은 최신 CSS가 작성한 그대로 컴파일�
   .card-body { display: grid; grid-template-columns: 1fr 1fr; }
 }
 ```
+
+쿼리는 하나만 일치하면 되므로, 첫 번째 쿼리에는 너무 좁은 카드도 두 번째 쿼리와 일치할 수 있습니다.
+
+<BlogIllustration id="container-lists" />
 
 클래스 접미사는 여전히 단순한 쿼리 하나만 받으므로, 목록은 스타일시트에 작성하세요. `@container(card_width>30em,style(--large:true))` 같은 클래스 쿼리는 `MASTER_QUERY_REQUIRES_CSS`를 보고합니다. 정의가 확장되는 방식은 [`@custom-container`](/reference/directives/queries#custom-container)를 참고하세요.
 

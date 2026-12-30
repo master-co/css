@@ -1,5 +1,5 @@
 import ArticleTOC from '@master/internal-site/components/ArticleTOC.astro'
-import BlogIllustration from './components/BlogIllustration.astro'
+import BlogData from './components/BlogData.astro'
 
 An interactive Vite app does not necessarily need to generate CSS in the browser. A button can switch between two classes whose rules already exist in a static stylesheet. The useful distinction is when the complete class names become available, not whether the interface changes.
 
@@ -38,9 +38,9 @@ document.getElementById('app').append(button)
 
 The source contains `bg-blue` and `bg-neutral`. The HTML file contains neither: JavaScript has not created the button yet. Once the browser runs the entry module, the connected button has `bg-blue`. Clicking changes it to `bg-neutral`.
 
-<BlogIllustration id="vite-coverage" />
+<BlogData id="coverage" />
 
-The figure shows three inputs to four rendering modes. `static` reads the source, `prerender` reads the emitted HTML, and `runtime` observes the connected DOM. `progressive` combines the HTML and DOM inputs.
+We built this app in all four rendering modes, clicked the button and recorded what the browser painted. Only `prerender` leaves it unstyled: the HTML it reads has no button. `static` covers both states without a script, because both class names are in the source.
 
 ## Static CSS can cover a changing interface \{#static-css-can-cover-a-changing-interface\}
 
@@ -72,7 +72,7 @@ Progressive mode combines CSS generated from emitted HTML with browser support f
 
 The combination becomes useful when HTML already covers the initial interface and additional classes genuinely appear later. The initial generated CSS arrives with that document; a page hydration manifest lets the runtime track covered classes while its engine is deferred. A class outside that manifest starts the engine. The [Rendering modes Guide](/guide/rendering-modes) owns the complete mode comparison, hydration behavior and failure conditions.
 
-This mechanism establishes when CSS is available. It does not establish a paint-time improvement or a smaller total download; those depend on the application and require measurement.
+This mechanism establishes when CSS is available. It does not establish a paint-time improvement or a smaller total download. In the measurement above, progressive mode downloaded about as much as runtime mode, because the empty mount point left it nothing to start from.
 
 ## Verify the input before changing modes \{#verify-the-input-before-changing-modes\}
 

@@ -2,15 +2,33 @@
 title: "Master CSS 2.2：モダンな CSS を書いたとおりにコンパイル"
 description: "コンテナークエリーのリスト、計算されるカスタムプロパティ名、inherit()、比率の計算式がそのままコンパイラーを通過し、それらが読むトークンも配信されます。"
 figures:
+  "BlogIllustration:container-lists":
+    title: "一致するクエリーは 1 つで十分"
+    alt: "3 つのカードが、ルール @container card (width >= 40rem), style(--layout: wide) を共有しています。1 つ目は幅が 42rem で、幅のクエリーに一致するため、本文は 2 列です。2 つ目は幅が 28rem ですが、--layout を wide に設定しているためスタイルクエリーに一致し、本文は同じく 2 列です。3 つ目は幅が 28rem で、このプロパティがありません。どのクエリーにも一致せず、本文は 1 列のままです。"
+    caption: "コンテナーの幅は、40rem の線を基準に実際の比率で描いています。2 つ目は、最初のクエリーには幅が足りませんが、もう一方に一致します。"
+    description:
+      - title: "42rem"
+        text: "(width >= 40rem) に一致します。本文は 2 列です。"
+      - title: "28rem、--layout: wide"
+        text: "style(--layout: wide) に一致します。本文は 2 列です。"
+      - title: "28rem"
+        text: "どちらのクエリーにも一致しません。本文は 1 列のままです。"
+    words:
+      none: "一致なし"
   "BlogIllustration:computed-names":
     title: "ビルドは候補をすべて配信し、ブラウザーが 1 つを選ぶ"
-    alt: "ビルド時には、@theme static の --color-light と --color-dark が両方とも配信され、@theme の --color-unused はプルーニングされます。ブラウザーでは、--mode を dark に設定したカードが --color-dark という名前を計算し、そのトークンを読み取ります。"
-    caption: "ブラウザーが計算するまで名前は決まらないため、ビルド時に候補を絞ることはできません。候補はすべて @theme static で宣言します。"
+    alt: "カードの色は var(ident(\"--color-\" var(--mode))) です。--mode を dark に設定すると、ブラウザーは --color-dark という名前を計算し、そのトークンを読み取ります。ビルドは --color-dark と --color-light の両方の候補を配信し、どこからも読まれない --color-unused は配信しません。"
+    caption: "ビルド時には名前がわからないため、候補を絞ることはできません。候補はすべて @theme static で宣言します。"
     description:
       - title: "ビルド"
-        text: "@theme static は --color-light と --color-dark を配信します。@theme の --color-unused はどこからも読まれないため、プルーニングされます。"
+        text: "@theme static は --color-dark と --color-light を配信します。@theme の --color-unused はどこからも読まれないため、プルーニングされます。"
       - title: "ブラウザー"
-        text: "カードは --mode を dark に設定しているので、ident(\"--color-\" var(--mode)) は --color-dark になり、カードには黒が使われます。"
+        text: "--mode は dark なので、ident(\"--color-\" var(--mode)) は --color-dark になり、カードの文字は黒になります。--mode: light なら、同じルールが --color-light を読み取ります。"
+    words:
+      delivered: "配信されるトークン"
+      deliveredNote: "ビルド結果"
+      reads: "このカード"
+      pruned: "プルーニング：参照なし"
 ---
 
 import BlogIllustration from './components/BlogIllustration.astro'
@@ -37,6 +55,10 @@ Master CSS 2.2 では、より多くのモダンな CSS が書いたとおりに
   .card-body { display: grid; grid-template-columns: 1fr 1fr; }
 }
 ```
+
+一致するクエリーは 1 つあれば十分なので、最初のクエリーには幅が足りないカードも、2 つ目に一致することがあります。
+
+<BlogIllustration id="container-lists" />
 
 クラスの接尾辞は引き続き単純なクエリーを 1 つだけ受け付けるため、リストはスタイルシートに書いてください。`@container(card_width>30em,style(--large:true))` のようなクラスのクエリーは `MASTER_QUERY_REQUIRES_CSS` を報告します。定義の展開方法は [`@custom-container`](/reference/directives/queries#custom-container) を参照してください。
 

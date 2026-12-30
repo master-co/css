@@ -4,7 +4,7 @@ description: "lint、ESLint、MCP サーバーが効果のないクラス名を�
 figures:
   "BlogIllustration:class-names":
     title: "lint が一覧に出すクラス名"
-    alt: "マークアップにある 3 つのクラス名です。flex@md は CSS を生成し、story-card はプロジェクトのスタイルシートで定義されているため、どちらも一覧に出ません。md:flex には CSS の出どころがないため、lint が flex@md という提案とともに一覧に出します。"
+    alt: "3 つのクラス名について、CSS の出どころを順に探します。flex@md は Master CSS がルールを生成するため、そこで終わります。story-card のルールは生成されませんが、プロジェクトのスタイルシートがこのクラスを定義しています。md:flex はどちらにも見つからないため、lint が一覧に出し、flex@md を提案します。"
     caption: "一覧に出るのは、Master CSS が何も生成せず、プロジェクトのスタイルシートにも定義がない名前だけです。"
     description:
       - title: "flex@md"
@@ -13,8 +13,24 @@ figures:
         text: "Master CSS は何も生成しませんが、プロジェクトのスタイルシートがこのクラスを定義しています。lint の一覧には出ません。"
       - title: "md:flex"
         text: "どちらからも CSS が得られません。lint はこの名前を一覧に出し、flex@md を提案します。"
+    words:
+      name: "クラス名"
+      generated: "Master CSS"
+      defined: "自分の CSS"
+      listed: "lint"
+  "BlogData:answers":
+    title: "Tailwind CSS の 103 個のクラス名に対する lint の結果"
+    alt: "印 1 つがクラス名 1 つを表します。37 個はそのままで CSS を生成し、63 個には lint が使える書き方を提案し、3 個は提案なしで一覧に出ます。"
+    caption: "ベンチマークページのうち 3 ページを Tailwind CSS で書いた版から、重複を除いた {names} 個のクラス名を取り出し、Master CSS {release} とそのプリセットで lint した結果です。CSS を生成する名前でも、別の値を意味することがあります。変換後はページを見比べてください。"
+    words:
+      answer: "結果"
+      names: "クラス名の数"
+      generated: "そのまま CSS を生成"
+      suggested: "使える書き方とともに一覧に表示"
+      unanswered: "提案なしで一覧に表示"
 ---
 
+import BlogData from './components/BlogData.astro'
 import BlogIllustration from './components/BlogIllustration.astro'
 
 Master CSS 2.3 は、何の効果もないクラス名を見つけます。`md:flex` のような名前は CSS を生成しませんが、ビルドが止まる理由にはならないため、要素にスタイルが付かないまま残ります。`master-css lint` と MCP サーバーは、こうした名前をプロジェクトで使える書き方とともに一覧にします。ESLint は、ブラウザーがルールを破棄するクラスを報告します。
@@ -55,7 +71,11 @@ Classes that generate no CSS and that no loaded project stylesheet defines:
 
 一覧にある名前が正しい場合もあります。スクリプトが探すための名前かもしれませんし、プロジェクトの外のスタイルシートがスタイルを付けるかもしれません。そのため、一覧は終了コードに影響しません。ESLint でこうした名前を拒否するには、[`disallowUnknownClass`](/guide/code-linting#team-policy) を有効にします。
 
-lint が提案するのは、プロジェクトのトークンとユーティリティで有効な CSS を生成できると確認できた書き方だけです。使える書き方がなければ、わかる範囲で理由を示します。コマンドの詳細は [CLI リファレンス](/reference/tools/cli#lint)を参照してください。
+lint が提案するのは、プロジェクトのトークンとユーティリティで有効な CSS を生成できると確認できた書き方だけです。そうした書き方がどのくらい見つかるかを調べるため、ベンチマークページのうち 3 ページの Tailwind CSS 版に lint を実行しました。
+
+<BlogData id="answers" />
+
+提案がなかった 3 つの名前は、`backdrop-blur-xl` と、任意値を使う 2 つのグリッドテンプレートです。使える書き方がなければ、わかる範囲で理由を示します。コマンドの詳細は [CLI リファレンス](/reference/tools/cli#lint)を参照してください。
 
 ## ブラウザーが破棄するルールを ESLint が報告 \{#eslint-reports-rules-that-browsers-drop\}
 

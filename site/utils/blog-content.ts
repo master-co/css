@@ -3,7 +3,7 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { extractReferenceMdx, portableMarkdown } from '../reference/markdown'
 import { readLocalizedDocument } from '@master/internal-site/build/localization.ts'
-import { dataFigureCopy, dataFigureMarkdown, type DataFigureCopy, type DataTable } from './data-figure'
+import { drawnFigureCopy, dataFigureMarkdown, type DrawnFigureCopy, type DataTable } from './data-figure'
 import { figureMarkdown, type FigureCopy } from './figure-copy'
 import { localizedContentFile } from './localized-content'
 
@@ -21,7 +21,7 @@ export async function blogContent(siteRoot: string, slug: string, locale = 'en')
   if (articleContent) return articleContent(siteRoot, locale)
   const { illustrations = {} } = await load(path.join(directory, 'illustrations.ts')) as { illustrations?: Record<string, FigureCopy> }
   const { dataFigures = {}, fill = (words: string) => words } = await load(path.join(directory, 'figures.ts')) as {
-    dataFigures?: Record<string, DataFigureCopy & { table(words: Readonly<Record<string, string>>): DataTable }>, fill?(words: string): string
+    dataFigures?: Record<string, DrawnFigureCopy & { table(words: Readonly<Record<string, string>>): DataTable }>, fill?(words: string): string
   }
   const { frontmatter } = locale === 'en' ? { frontmatter: {} } : await readLocalizedDocument({ sourceFile: path.join(directory, 'content.mdx'), locale })
   const file = await localizedContentFile(siteRoot, `content/blog/${slug}/content.mdx`, locale)
@@ -31,9 +31,9 @@ export async function blogContent(siteRoot: string, slug: string, locale = 'en')
       if (name === 'ArticleTOC') return ''
       // Translated copy of a figure comes from the article's frontmatter, which the shared extractor reads.
       if (name === 'BlogIllustration' && illustrations[String(attributes.id)]) return figureMarkdown(illustrations[String(attributes.id)])
-      const data = name === 'ReleaseData' && dataFigures[String(attributes.id)]
+      const data = name === 'BlogData' && dataFigures[String(attributes.id)]
       if (data) {
-        const figure = dataFigureCopy(frontmatter, locale, `ReleaseData:${attributes.id}`, data)
+        const figure = drawnFigureCopy(frontmatter, locale, `BlogData:${attributes.id}`, data)
         return dataFigureMarkdown({ ...figure, caption: fill(figure.caption) }, data.table(figure.words))
       }
     }

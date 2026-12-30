@@ -1,9 +1,9 @@
 import BlogIllustration from './components/BlogIllustration.astro'
-import ReleaseData from './components/ReleaseData.astro'
+import BlogData from './components/BlogData.astro'
 
 Master CSS 2.4 lets a page keep its prebuilt CSS and still style a class that first appears in the browser. A server that streams its HTML can send each part of a page together with the CSS that part needs. Both are options you turn on, so a project that upgrades keeps the output it has.
 
-<ReleaseData id="summary" />
+<BlogData id="summary" />
 
 ## Backfill the classes a build cannot see \{#backfill\}
 
@@ -26,9 +26,9 @@ The page generates that one rule and leaves the stylesheet you delivered as it i
 
 <BlogIllustration id="backfill" />
 
-Until a class is missing, the page loads only an observer of 4.4 KB, compressed. The engine and the project's program follow when the first one appears, which brings the total to 45.9 KB:
+Until a class is missing, the page loads only an observer of 4.4 kB, compressed. The engine and the project's program follow when the first one appears, which brings the total to 45.9 kB:
 
-<ReleaseData id="downloads" />
+<BlogData id="downloads" />
 
 The missing class has no styles until they arrive, so keep a class that must work at once in scanned source or in a [safelist](/reference/directives/scanning#safelist).
 
@@ -59,7 +59,7 @@ export async function render() {
 
 We measured a React page with three slow sections. Sent whole, it stayed blank for 1,216 ms. Streamed, it showed its header after 12 ms, and each section followed within 12 ms of finishing:
 
-<ReleaseData id="paints" />
+<BlogData id="paints" />
 
 This gain depends on the browser. WebKit first painted this page after about 1,210 ms either way.
 
@@ -79,17 +79,17 @@ When a script inserts a top-level `@media` rule, Chromium recalculates the style
 
 Both forms match the same elements with the same specificity. With the new one, Chromium recalculates only the elements that match:
 
-<ReleaseData id="restyle" />
+<BlogData id="restyle" />
 
 The old form costs more as the document grows. At 40,000 elements, the update took 2.5 ms instead of 13.3 ms:
 
-<ReleaseData id="updates" />
+<BlogData id="updates" />
 
 WebKit takes the same time for both forms. `runtime` and `progressive` pages get the new one without a change, and browsers without nested declarations keep the old one.
 
 ## One file for pages without a build \{#one-file-for-pages-without-a-build\}
 
-A page that loads the runtime from a CDN requests a script and a program. `standalone.min.js` holds both in 50.1 KB, compressed:
+A page that loads the runtime from a CDN requests a script and a program. `standalone.min.js` holds both in 50.1 kB, compressed:
 
 ```html
 <link rel="stylesheet" href="https://cdn.master.co/css-preset@2.4.0/src/base.css">
@@ -103,10 +103,10 @@ For an HTML file that has to work offline, paste the content of `base.css` and `
 | Class names appear | Use | Compressed download before a class is missing |
 | --- | --- | --- |
 | In your source | `static` | None |
-| In your source, and a few in a CMS or an API | `static` with `backfill` | 4.4 KB |
+| In your source, and a few in a CMS or an API | `static` with `backfill` | 4.4 kB |
 | In the HTML your server renders | `prerender`, with `stream` when a part is slow | None |
-| In that HTML, and later as the page changes | [`progressive`](/guide/rendering-modes#progressive-rendering) | About 10 KB and a manifest |
-| Only in the browser | `runtime`, or `standalone.min.js` without a build | 51.1 KB or 50.1 KB |
+| In that HTML, and later as the page changes | [`progressive`](/guide/rendering-modes#progressive-rendering) | About 10 kB and a manifest |
+| Only in the browser | `runtime`, or `standalone.min.js` without a build | 51.1 kB or 50.1 kB |
 
 ## Upgrade \{#upgrade\}
 

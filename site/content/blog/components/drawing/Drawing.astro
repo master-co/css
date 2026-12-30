@@ -1,0 +1,40 @@
+---
+import IconChevronDown from '@master/icons-astro/native/16/soft/chevron-down'
+import '@master/internal-site/styles/system/disclosure.ts'
+import '@master/internal-site/styles/system/tray.ts'
+import '@master/internal-site/styles/documentation-illustration.css'
+import '~/site/styles/blog-drawings.css'
+import { siteOf } from '@master/internal-site/astro/site-context'
+
+/**
+ * A drawing in the page itself: words and code are HTML, so they wrap, translate and stay sharp, and lines and
+ * shapes are SVG. Assistive technology reads its `alt` as one image, then the description under it.
+ */
+interface Props {
+  figure: { title: string, alt: string, caption: string, description?: readonly { title?: string, text: string }[] }
+  /** Sets the scene on the fine grid of a blueprint, for a drawing about sizes, insets or alignment. */
+  blueprint?: boolean
+}
+const { figure, blueprint } = Astro.props
+const { locale, t } = siteOf(Astro)
+/** Chinese and Japanese set a full-width colon, which carries its own space, where the others set a period. */
+const stop = ['tw', 'cn', 'ja'].includes(locale) ? '：' : '. '
+---
+
+<figure class="tray ui-tray" aria-label={figure.title}>
+  <figcaption class="ui-tray-head">
+    <p class="ui-tray-title">{figure.title}</p>
+  </figcaption>
+  <div class="blog-drawing sheet sheet-flat" data-blueprint={blueprint ? '' : undefined} role="img" aria-label={figure.alt}>
+    <div class="blog-drawing-scene"><slot /></div>
+  </div>
+  <p class="ui-tray-caption">{figure.caption}</p>
+  {figure.description && (
+    <details class="accordion-item ui-disclosure" data-variant="text-description">
+      <summary class="accordion-trigger">{t('Text description')}<IconChevronDown class="accordion-chevron icon" /></summary>
+      <div class="ui-disclosure-body ui-tray-caption">
+        <ol>{figure.description.map(item => <li>{item.title && <Fragment><strong>{item.title}</strong>{stop}</Fragment>}{item.text}</li>)}</ol>
+      </div>
+    </details>
+  )}
+</figure>

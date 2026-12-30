@@ -4,7 +4,7 @@ description: "lint、ESLint 與 MCP 伺服器現在會指出沒有作用的 clas
 figures:
   "BlogIllustration:class-names":
     title: "lint 會列出哪些 class 名稱"
-    alt: "標記中的三個 class 名稱。flex@md 會產生 CSS，story-card 定義在專案的樣式表中，因此兩者都不會列出。md:flex 沒有任何 CSS 來源，所以 lint 會列出它，並建議 flex@md。"
+    alt: "三個 class 名稱依序尋找自己的 CSS。Master CSS 會為 flex@md 產生規則，尋找到此為止。Master CSS 沒有為 story-card 產生規則，但專案的樣式表定義了這個 class。md:flex 在兩處都找不到 CSS，所以 lint 會列出它，並建議 flex@md。"
     caption: "只有在 Master CSS 沒有為名稱產生任何 CSS，專案的樣式表也沒有定義它時，才會列出該名稱。"
     description:
       - title: "flex@md"
@@ -13,8 +13,24 @@ figures:
         text: "Master CSS 不會產生任何 CSS，但專案的樣式表定義了這個 class，因此 lint 不會列出。"
       - title: "md:flex"
         text: "Master CSS 與專案的樣式表都沒有為它提供 CSS。lint 會列出這個名稱，並建議 flex@md。"
+    words:
+      name: "Class 名稱"
+      generated: "Master CSS"
+      defined: "你的樣式表"
+      listed: "Lint"
+  "BlogData:answers":
+    title: "lint 對 103 個 Tailwind CSS class 名稱的判斷"
+    alt: "每條直線代表一個 class 名稱。其中 37 個原本就會產生 CSS，lint 為 63 個建議了可用的寫法，另外 3 個列出時沒有附上建議。"
+    caption: "取自我們三個基準測試頁面的 {names} 個不重複 class 名稱。頁面以 Tailwind CSS 撰寫，並以 Master CSS {release} 與它的 preset 執行 lint。會產生 CSS 的名稱，代表的值仍可能不同，因此轉換後請比對頁面。"
+    words:
+      answer: "判斷"
+      names: "名稱數"
+      generated: "原樣就能產生 CSS"
+      suggested: "列出，並附上可用的寫法"
+      unanswered: "列出，但沒有建議"
 ---
 
+import BlogData from './components/BlogData.astro'
 import BlogIllustration from './components/BlogIllustration.astro'
 
 Master CSS 2.3 會找出沒有作用的 class 名稱。`md:flex` 這類名稱不會產生任何 CSS，建置也沒有理由因此停下來，元素就只是一直沒有樣式。現在 `master-css lint` 與 MCP 伺服器會列出這些名稱，並附上在你的專案中可用的寫法；至於產生的規則會被瀏覽器捨棄的 class，則由 ESLint 回報。
@@ -55,7 +71,11 @@ Classes that generate no CSS and that no loaded project stylesheet defines:
 
 清單上的名稱仍可能是正確的。可能有指令碼要尋找它，也可能由專案以外的樣式表設定樣式，因此這份清單不會改變結束狀態。若要在 ESLint 中拒絕這類名稱，請開啟 [`disallowUnknownClass`](/guide/code-linting#team-policy)。
 
-lint 會先用專案自己的 token 與 utility 確認某個寫法能產生有效的 CSS，才提出建議。如果沒有可用的寫法，報告會盡可能說明原因。指令說明請參閱 [CLI 參考](/reference/tools/cli#lint)。
+lint 會先用專案自己的 token 與 utility 確認某個寫法能產生有效的 CSS，才提出建議。為了了解它多常能找到可用的寫法，我們對三個基準測試頁面的 Tailwind CSS 版本執行了 lint：
+
+<BlogData id="answers" />
+
+沒有得到建議的三個名稱是 `backdrop-blur-xl`，以及兩個使用任意值的格線範本。如果沒有可用的寫法，報告會盡可能說明原因。指令說明請參閱 [CLI 參考](/reference/tools/cli#lint)。
 
 ## ESLint 會回報被瀏覽器捨棄的規則 \{#eslint-reports-rules-that-browsers-drop\}
 

@@ -3,14 +3,41 @@ title: "Next.js와 Master CSS: 점진적 렌더링을 선택할 때"
 description: "소스에 클래스 이름이 모두 적혀 있는 Next.js 프로젝트라면 정적 모드로 충분합니다. 점진적 렌더링이 빌드된 HTML을 읽는 방식과 처리하지 못하는 범위를 설명합니다."
 figures:
   "BlogIllustration:nextjs":
-    title: "Next.js 점진적 모드의 경계"
-    alt: "Next.js 어댑터는 빌드 시점 HTML을 처리하며 요청 시점 동적 SSR은 브라우저 규칙 생성에 의존합니다."
-    caption: "사전 렌더링 페이지와 동적 라우트를 따로 검증하세요. 빌드 시점 CSS 지원 범위는 요청 시점 SSR 지원 범위를 입증하지 않습니다."
+    title: "각 페이지의 CSS가 생성되는 곳"
+    alt: "두 페이지가 next build에서 응답을 거쳐 브라우저로 이어집니다. 사전 렌더링 페이지에서는 어댑터가 next build 중 HTML에서 CSS를 생성하고 응답이 이를 전달하므로, 브라우저는 런타임이 시작되기 전에 CSS를 사용할 수 있습니다. 요청마다 렌더링하는 페이지에는 빌드 중에 HTML이 없습니다. 응답에 생성 CSS가 없으며 런타임이 브라우저에서 CSS를 생성합니다."
+    caption: "채워진 원은 Master CSS가 규칙을 생성하는 곳을 나타냅니다. 사전 렌더링 페이지의 결과로는 동적 라우트의 결과를 알 수 없으므로 둘을 따로 검증하세요."
     description:
-      - title: "빌드 시점 HTML"
-        text: "Next.js가 정적 또는 사전 렌더링 HTML을 출력합니다. Master CSS 빌드 어댑터가 생성 CSS를 삽입하고 페이지 hydration 데이터를 제공합니다."
-      - title: "요청 시점 HTML"
-        text: "동적 SSR 응답은 빌드 어댑터가 끝난 뒤 생성됩니다. 이 통합은 해당 생성 CSS를 사전 렌더링하지 않으며 점진적 모드에서는 브라우저 런타임이 해당 규칙을 생성합니다."
+      - title: "사전 렌더링 페이지"
+        text: "Next.js가 next build 중 HTML을 출력합니다. Master CSS 어댑터가 생성 CSS를 삽입하고 페이지 hydration manifest를 제공합니다."
+      - title: "요청마다 렌더링하는 페이지"
+        text: "HTML은 어댑터가 끝난 뒤 생성됩니다. 점진적 모드에서 이 페이지의 생성 규칙은 브라우저 런타임에 의존합니다."
+    words:
+      build: "next build"
+      response: "응답"
+      browser: "브라우저"
+      prerendered: "사전 렌더링 페이지"
+      prerenderedBuild: "HTML과 그 CSS"
+      prerenderedResponse: "둘 다 포함"
+      prerenderedBrowser: "런타임 시작 전에 스타일 적용"
+      dynamic: "요청마다 렌더링하는 페이지"
+      dynamicBuild: "아직 HTML 없음"
+      dynamicResponse: "생성 CSS가 없는 HTML"
+      dynamicBrowser: "런타임이 CSS 생성"
+  "BlogIllustration:badges":
+    title: "두 번째 배지에는 규칙 두 개만 더 필요합니다"
+    alt: "페이지 HTML에 파란 배지가 있으므로 빌드가 배지의 다섯 클래스에 대한 규칙을 생성합니다. 나중에 neutral 배지가 나타날 때 px-xs, py-3xs, r-sm의 규칙은 이미 있습니다. 나머지 두 클래스인 bg-neutral/.1과 fg-text-neutral의 규칙은 런타임이 생성합니다."
+    caption: "두 배지는 같은 컴포넌트에서 나옵니다. 페이지는 HTML에 있는 배지의 규칙을 가지고 시작합니다."
+    description:
+      - title: "HTML에 있음"
+        text: "px-xs, py-3xs, r-sm, bg-blue/.1, fg-text-blue의 규칙이 style#master-css에 있습니다."
+      - title: "상호작용 후"
+        text: "px-xs, py-3xs, r-sm은 이미 규칙이 있습니다. 런타임이 bg-neutral/.1과 fg-text-neutral을 추가합니다."
+    words:
+      first: "HTML에 있음"
+      later: "상호작용 후"
+      covered: "규칙 있음"
+      built: "빌드에서 생성"
+      added: "추가"
 ---
 
 import BlogIllustration from './components/BlogIllustration.astro'
@@ -107,9 +134,11 @@ export function Badge({ tone }: {
 <span class="px-xs py-3xs r-sm bg-neutral/.1 fg-text-neutral">New</span>
 ```
 
-빌드 시점 HTML에 어느 배지든 있다면 어댑터는 실제 클래스 목록의 CSS를 생성합니다. 전경 클래스는 각각 `color: var(--color-text-blue)`와 `color: var(--color-text-neutral)`로 해석되며 배경 클래스는 대응 색상을 불투명도 10%로 사용합니다. 파란 배지만 있는 페이지는 초기 생성 CSS에 neutral 변형 규칙이 필요하지 않습니다. neutral 배지가 나중에 나타나면 런타임이 해당 규칙을 생성할 수 있습니다.
+빌드 시점 HTML에 어느 배지든 있다면 어댑터는 실제 클래스 목록의 CSS를 생성합니다. 전경 클래스는 각각 `color: var(--color-text-blue)`와 `color: var(--color-text-neutral)`로 해석되며 배경 클래스는 대응 색상을 불투명도 10%로 사용합니다. 파란 배지만 있는 페이지는 초기 생성 CSS에 neutral 변형 규칙이 필요하지 않습니다. neutral 배지가 나중에 나타나면 런타임은 빠진 규칙 두 개만 생성합니다.
 
-이 선택은 소스 기반 지원 범위를 렌더링된 HTML 지원 범위와 브라우저 런타임으로 바꿉니다. 유한한 클래스 맵으로 필요한 모든 변형을 제공할 수 있다면 정적 모드가 여전히 적합합니다.
+<BlogIllustration id="badges" />
+
+점진적 모드는 소스 기반 지원 범위를 렌더링된 HTML 지원 범위와 브라우저 런타임으로 바꿉니다. 유한한 클래스 맵으로 필요한 모든 변형을 제공할 수 있다면 정적 모드가 여전히 적합합니다.
 
 ---
 
@@ -153,4 +182,14 @@ export function Badge({ tone }: {
 
 <a id="a-better-foundation-for-nextjs"></a>
 
-페이지에 표시될 모든 클래스가 빌드 시점 HTML에 이미 있다면 `prerender`를 선택하세요. 각 페이지가 생성된 CSS를 함께 전달하고 Master CSS 런타임을 불러오지 않습니다. 나중에 나타나는 클래스가 몇 개뿐이라면 `static`이나 `prerender`를 유지하고 [`backfill`](/guide/rendering-modes#backfill)을 켜세요. 페이지는 작은 관찰 스크립트로 시작하고, CSS가 없는 Master CSS 클래스를 만났을 때 엔진을 불러옵니다. 점진적 모드는 최종 빌드 시점 HTML 기반 CSS와 새 클래스의 런타임 지원이라는 구체적인 필요가 있을 때만 선택하세요. 앱 전체에 적용하기 전에 사전 렌더링 페이지와 동적 라우트를 모두 검증하세요.
+클래스 이름의 출처와 브라우저가 불러와야 하는 것을 기준으로 선택지를 비교하세요.
+
+| 모드 | 선택할 상황 | 브라우저의 Master CSS |
+| --- | --- | --- |
+| `static` | 소스에 모든 클래스 이름이 적혀 있습니다. | 스타일시트 |
+| [`backfill`](/guide/rendering-modes#backfill)을 켠 `static` 또는 `prerender` | 페이지가 로드된 뒤에야 나타나는 클래스가 몇 개 있습니다. | 해당 모드의 CSS와 작은 관찰 스크립트. CSS가 없는 클래스가 나타나면 엔진도 로드 |
+| `prerender` | 페이지에 표시될 모든 클래스가 빌드 시점 HTML에 있습니다. | 페이지 안의 CSS |
+| `progressive` | 빌드 시점 HTML에 첫 화면의 클래스가 있고, 이후에도 새 클래스가 계속 나타납니다. | 페이지 안의 CSS, hydration manifest, 런타임. 새 클래스가 나타나면 엔진도 로드 |
+| `runtime` | 클래스 이름이 브라우저에만 존재합니다. | 런타임과 그 엔진 |
+
+모드를 앱 전체에 적용하기 전에 사전 렌더링 페이지와 동적 라우트를 모두 검증하세요.

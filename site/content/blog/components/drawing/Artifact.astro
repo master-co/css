@@ -1,0 +1,13 @@
+---
+import '@master/ui/components/surface.css'
+import IconFileCode from '@master/icons-astro/native/16/soft/file-code'
+
+/** A file in a drawing: its name, where it stands, and what it holds. */
+interface Props { title: string, note?: string, class?: string }
+const { title, note, class: className } = Astro.props
+---
+
+<div class:list={['drawn-artifact sheet sheet-raised', className]}>
+  <p class="drawn-artifact-head"><IconFileCode class="icon" /><span class="drawn-title">{title}</span>{note && <span class="drawn-note">{note}</span>}</p>
+  <div class="drawn-artifact-body"><slot /></div>
+</div>

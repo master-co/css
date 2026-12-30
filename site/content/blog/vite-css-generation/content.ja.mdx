@@ -2,21 +2,26 @@
 title: "Vite で Master CSS：CSS を生成するタイミングを選ぶ"
 description: "対話型の Vite アプリも、多くは静的スタイルシートで足ります。ソース、ビルド後の HTML、DOM で見つかる class の違いと、別のモードが役立つ場面を説明します。"
 figures:
-  "BlogIllustration:vite-coverage":
-    title: "1つのアプリ、3つの class 集合"
-    alt: "静的モードはソースの両バリアントを見つけ、prerender は空の HTML にどちらも見つけず、runtime は接続された青いボタンを見つけます。"
-    caption: "同じクライアント描画アプリに対して選べる、3種類の生成入力です。class の変更は既存の静的 CSS を再利用でき、空の HTML マウント先は初期ボタンのルールを提供しません。"
-    description:
-      - title: "ソース → 静的 CSS"
-        text: "ボタンのソースには bg-blue と bg-neutral の両方があります。静的モードは状態を選ぶ前に両ルールを生成します。"
-      - title: "ビルド HTML → 事前レンダリング CSS"
-        text: "出力 HTML は空のアプリのマウント先だけを持ちます。ボタンの class がないため、prerender モードはどちらのルールも生成しません。"
-      - title: "接続済み DOM → runtime CSS"
-        text: "ブラウザーの初回描画で bg-blue のボタンが接続され、runtime モードがそのルールを生成します。後から bg-neutral へ切り替えると、そのルールも生成します。"
+  "BlogData:coverage":
+    title: "同じボタンを4つのモードでビルド"
+    alt: "static、progressive、runtime モードでは、ボタンはクリック前に青、クリック後に neutral の色になります。prerender モードではどちらの状態にもルールがなく、ボタンにスタイルが付きません。static と prerender モードはスクリプトを追加しません。progressive モードは 51.3 kB、runtime モードは 51.1 kB を追加します。"
+    caption: "上の例を Master CSS {release} で本番用にビルドし、{browser} で開いた結果です。サイズは、ページがスタイルシート以外に Master CSS のためにダウンロードする量で、Brotli 圧縮後の値です。この例ではビルドされた HTML にボタンがないため、progressive モードはエンジンをすぐに読み込みます。"
+    words:
+      mode: "モード"
+      reads: "読み取る対象"
+      before: "クリック前"
+      after: "クリック後"
+      scripts: "スクリプト"
+      static: "ソース"
+      prerender: "ビルド済み HTML"
+      progressive: "ビルド済み HTML、次に DOM"
+      runtime: "DOM"
+      styled: "スタイルあり"
+      unstyled: "ルールなし"
 ---
 
 import ArticleTOC from '@master/internal-site/components/ArticleTOC.astro'
-import BlogIllustration from './components/BlogIllustration.astro'
+import BlogData from './components/BlogData.astro'
 
 対話型の Vite アプリでも、ブラウザーで CSS を生成する必要があるとは限りません。静的スタイルシートにすでにルールがある2つの class を、ボタンで切り替えられます。重要なのはインターフェースが変わるかどうかではなく、完全な class 名がいつ利用可能になるかです。
 
@@ -55,9 +60,9 @@ document.getElementById('app').append(button)
 
 ソースには `bg-blue` と `bg-neutral` があります。HTML ファイルにはどちらもありません。JavaScript がまだボタンを作っていないためです。ブラウザーがエントリーモジュールを実行すると、接続されたボタンに `bg-blue` が付きます。クリックすると `bg-neutral` に変わります。
 
-<BlogIllustration id="vite-coverage" />
+<BlogData id="coverage" />
 
-図は、4つのレンダリングモードが使う3種類の入力を示しています。`static` はソースを読み、`prerender` は出力された HTML を読み、`runtime` は接続済みの DOM を監視します。`progressive` は HTML と DOM の両方を使います。
+このアプリを4つのレンダリングモードすべてでビルドし、ボタンをクリックして、ブラウザーの描画結果を記録しました。スタイルが付かないのは `prerender` だけです。このモードが読む HTML にはボタンがないためです。`static` は、両方の class 名がソースにあるため、スクリプトなしで両方の状態に対応します。
 
 ## 静的 CSS でも変化するインターフェースに対応できる \{#static-css-can-cover-a-changing-interface\}
 
@@ -89,7 +94,7 @@ prerender モードは、ビルドが内容を持つ HTML を実際に出力す�
 
 この組み合わせは、HTML が初期画面をすでに表し、追加の class が本当に後から現れる場合に役立ちます。初期生成 CSS はドキュメントとともに届き、ページの hydration マニフェストによって、ランタイムはエンジンを遅延しながら対応済みの class を追えます。マニフェスト外の class がエンジンを起動します。モード全体の比較、hydration、失敗条件は[レンダリングモード](/guide/rendering-modes)のガイドにまとめています。
 
-この仕組みが示すのは CSS を使えるタイミングです。描画時間の改善や総ダウンロード量の減少を示すものではありません。それらはアプリに依存し、測定が必要です。
+この仕組みが示すのは CSS を使えるタイミングです。描画時間の改善や総ダウンロード量の減少を示すものではありません。上の測定では、プログレッシブモードのダウンロード量は runtime モードと同程度でした。空のマウント先には、起点となる内容がなかったためです。
 
 ## モードを変える前に入力を検証する \{#verify-the-input-before-changing-modes\}
 

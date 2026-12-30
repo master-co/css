@@ -2,15 +2,33 @@
 title: "Master CSS 2.2：現代原生 CSS 照原樣編譯"
 description: "容器查詢清單、在瀏覽器中計算的自訂屬性名稱、inherit() 與比例算式，現在都會原樣通過編譯器，它們讀取的 token 也會一併交付。"
 figures:
+  "BlogIllustration:container-lists":
+    title: "只要一個查詢成立就夠了"
+    alt: "三張卡片共用規則 @container card (width >= 40rem), style(--layout: wide)。第一張寬 42rem，寬度查詢成立，內容排成兩欄。第二張寬 28rem，並把 --layout 設為 wide，樣式查詢成立，內容同樣排成兩欄。第三張寬 28rem，沒有設定這個屬性，兩個查詢都不成立，內容維持一欄。"
+    caption: "容器依比例繪製，以 40rem 的線為準。第二個容器太窄，第一個查詢不成立，但另一個查詢成立。"
+    description:
+      - title: "42rem"
+        text: "(width >= 40rem) 成立，內容排成兩欄。"
+      - title: "28rem，設定 --layout: wide"
+        text: "style(--layout: wide) 成立，內容排成兩欄。"
+      - title: "28rem"
+        text: "兩個查詢都不成立，內容維持一欄。"
+    words:
+      none: "都不成立"
   "BlogIllustration:computed-names":
     title: "建置時交付所有候選 token，由瀏覽器選出其中一個"
-    alt: "建置時，@theme static 中的 --color-light 與 --color-dark 都會交付，@theme 中的 --color-unused 則被修剪。在瀏覽器中，--mode 設為 dark 的卡片計算出 --color-dark 這個名稱，並讀取該 token。"
-    caption: "瀏覽器計算之前，沒有人知道名稱是什麼，所以建置時無法從候選 token 中選擇。請把每一個都宣告在 @theme static 中。"
+    alt: "卡片的 color 是 var(ident(\"--color-\" var(--mode)))。--mode 設為 dark 時，瀏覽器計算出 --color-dark 這個名稱，並讀取該 token。建置時交付了 --color-dark 與 --color-light 兩個候選 token，--color-unused 則因為沒有任何地方讀取而被略去。"
+    caption: "建置時無法得知名稱，所以無法從候選 token 中選擇。請把每一個都宣告在 @theme static 中。"
     description:
       - title: "建置"
-        text: "@theme static 會交付 --color-light 與 --color-dark。@theme 中的 --color-unused 沒有任何地方讀取，因此被修剪。"
+        text: "@theme static 會交付 --color-dark 與 --color-light。@theme 中的 --color-unused 沒有任何地方讀取，因此被修剪。"
       - title: "瀏覽器"
-        text: "卡片把 --mode 設為 dark，所以 ident(\"--color-\" var(--mode)) 會成為 --color-dark，卡片使用黑色。"
+        text: "--mode 是 dark，所以 ident(\"--color-\" var(--mode)) 會成為 --color-dark，卡片文字是黑色。改為 --mode: light 時，同一條規則會讀取 --color-light。"
+    words:
+      delivered: "已交付的 token"
+      deliveredNote: "建置時產生"
+      reads: "這張卡片"
+      pruned: "已修剪：沒有任何地方讀取"
 ---
 
 import BlogIllustration from './components/BlogIllustration.astro'
@@ -37,6 +55,10 @@ Master CSS 2.2 讓更多現代 CSS 照你撰寫的原樣通過編譯器。容器
   .card-body { display: grid; grid-template-columns: 1fr 1fr; }
 }
 ```
+
+只要一個查詢成立就夠了，因此太窄而不符合第一個查詢的卡片，仍可能符合第二個：
+
+<BlogIllustration id="container-lists" />
 
 class 後綴仍然只接受單一的簡單查詢，因此查詢清單請寫在樣式表中。像 `@container(card_width>30em,style(--large:true))` 這樣的 class 查詢會回報 `MASTER_QUERY_REQUIRES_CSS`。定義如何展開，請參閱 [`@custom-container`](/reference/directives/queries#custom-container)。
 

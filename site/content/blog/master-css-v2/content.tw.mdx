@@ -5,54 +5,67 @@ description: 用可組合的 class、以 CSS 定義的設計 token，以及能�
 cover:
   alt: 柔和的金色背景上，映著帶有光澤的黑曜石質感 2.0 字樣。
 figures:
-  fieldwork:
-    title: 把構想做成網頁
-    alt: Fieldwork 是以 Master CSS 渲染的刊物範例，包含一篇附照片的主文、側欄的兩篇短文與期刊資訊。
-    caption: Fieldwork 是為本文製作的示例介面。它結合 Master CSS utility 與原生元件樣式，並以專案 token 設定重點色和文章間距。室內照片為此範例生成。
-    description:
-      - 刊頭與白橡木室內照片帶出主文〈The everyday, considered.〉。側欄另有〈Room to make something.〉等短文。
-      - 主文和側欄都使用 p-story，標籤使用 fg-brand。明暗兩種主題共用同一份標記和定義。
   anatomy:
     title: 在一個 class 裡寫清楚條件
-    alt: 將完整的 fg-blue-70:hover@sm class 拆成色彩 token、hover 選擇器與媒體條件，並列出生成的 CSS。
-    caption: 這個 class 把值、選擇器和條件寫在一起。瀏覽器會判斷生成的選擇器和媒體查詢是否符合。
+    alt: 'fg-blue-70:hover@sm 這個 class 由三部分組成，三層巢狀外框分別標出各部分生成的內容。最外層的 @sm 是媒體條件 (width >= 52.125rem)，中間的 :hover 是選擇器，最內層的 fg-blue-70 是宣告 color: var(--color-blue-70)。'
+    caption: 這個 class 把值、選擇器和條件寫在一起。外面兩層都符合時，瀏覽器才會套用最內層的宣告。
+    words:
+      condition: 條件
+      state: 狀態
+      value: 值
     description:
       - 'fg-blue-70 選用 color: var(--color-blue-70)。:hover 將滑鼠停留狀態套在帶有這個 class 的元素上。'
       - '@sm 使用預設媒體條件 (width >= 52.125rem)。查詢條件和 hover 狀態必須同時符合。'
   tokens:
     title: 共用 token，切換兩種配色
-    alt: 同一份主題定義套用到兩張只有文字的明暗卡片。文字的重點色隨配色切換，量出的內距維持相同。
-    caption: 兩張卡片共用同一份標記。原生 light-dark() 選出重點色，量尺顯示 p-story 在兩張卡片上都提供 1.5rem 的內容內距。
+    alt: '同一份定義 light-dark(#665442, #d7c2a6) 用在亮色和暗色兩張卡片上。重點文字在亮色卡片上是棕色，在暗色卡片上是沙色。斜線標出兩張卡片文字四周相同的 1.5rem 內距。'
+    caption: 兩張卡片共用同一份標記。原生 light-dark() 選出重點色，斜線部分是 p-story 的 1.5rem 內距。
     description:
-      - 樣式表把 --color-brand 設為 light-dark(#665442, #d7c2a6)，把 --spacing-story 設為 1.5rem。
+      - '樣式表把 --color-brand 設為 light-dark(#665442, #d7c2a6)，把 --spacing-story 設為 1.5rem。'
       - 兩張文字卡片都使用 fg-brand 和 p-story。亮色卡片用第一個重點色，暗色卡片用第二個。文字、版面和 1.5rem 內距都相同。
   layers:
     title: 共用元件，局部調整
-    alt: 兩個文章連結共用元件規則。第二個加上 px-lg，左右內距各從 1rem 增為 1.5rem。
-    caption: 在這些層的普通宣告中，utilities 的優先順序高於 components。藍色區塊標示內距的位置。
+    alt: '兩個文章連結共用 components 層的規則 padding-inline: 1rem。第二個還加上 utilities 層的 px-lg，它的 padding-inline: 1.5rem 優先生效，因此兩側以斜線標出的內距比較寬。'
+    caption: 對普通宣告而言，utilities 層優先於 components 層。斜線用來標示內距，不是連結的一部分。
     description:
       - components 層的 .story-link 元件設有 1rem 的水平內距，兩個連結共用它的形狀與字體樣式。
       - 第二個連結加上 utilities 層的 px-lg，兩側內距各變成 1.5rem。連結文字維持相同。
   delivery:
     title: "同一套寫法，四種 CSS 交付方式"
-    alt: "四條獨立路徑比較從來源生成樣式表、將 CSS 放進已渲染的 HTML、在瀏覽器生成 CSS，以及先交付初始 CSS 再由瀏覽器按需生成。"
-    caption: "每條路徑都可獨立使用。漸進式模式在有有效 hydration 資料時，可延後載入引擎。"
+    alt: "四種模式依序經過建置、頁面和瀏覽器。靜態模式在建置時依原始碼生成 CSS，並交付樣式表。預先渲染模式依 HTML 生成 CSS，放在頁面裡交付。漸進式模式的做法相同，但新的 class 出現時，會再由瀏覽器生成更多 CSS。Runtime 模式則全部在瀏覽器生成。"
+    caption: "實心圓點表示 Master CSS 在這裡生成規則，虛線圓點表示只在需要時才生成。"
+    words:
+      build: 建置
+      page: 頁面
+      browser: 瀏覽器
+      source: 依原始碼生成
+      html: 依 HTML 生成
+      stylesheet: 樣式表
+      inline: HTML 裡的 CSS
+      dom: 依 DOM 生成
+      later: 出現新 class 時
     description:
-      - 靜態模式在建置時掃描來源中的完整 class，瀏覽器收到樣式表，無須載入 Master CSS runtime。
+      - 靜態模式在建置時掃描原始碼中的完整 class，瀏覽器收到樣式表，無須載入 Master CSS runtime。
       - "預先渲染模式根據已渲染的 HTML 生成初始 CSS，並隨該 HTML 交付。無須載入 Master CSS runtime。"
       - Runtime 模式依據已連接 DOM 的 class 在瀏覽器生成 CSS，可以處理稍後才出現的 class，並會載入瀏覽器端 JavaScript。
       - 漸進式模式從渲染後的 HTML 取得初始 CSS。有效的樣式表與頁面 manifest 讓預設 runtime 可以等到出現未涵蓋的 class 再載入引擎。
   tools:
     title: 從找出衝突到安全修正
-    alt: 編輯器在包含 p-md p-lg 的 class 清單中標示 p-lg 被覆寫。修正預覽移除 p-lg 並保留 p-md。編輯器、lint 和 MCP 共用專案定義。
+    alt: 在 journal.html 中，lint 在 class 清單 p-md p-lg 的 p-lg 底下畫線，並回報它在生成的 CSS 中被 p-md 覆寫。修正預覽顯示同一行，只留下 p-md。
+    words:
+      problem: 1 個警告
+      fix: 修正預覽
     caption: 依生成 CSS 的順序，p-md 優先。安全修正會移除 p-lg，並保留原本的樣式結果。
     description:
       - '對於 <article class="p-md p-lg">Field notes</article>，診斷會建議移除 p-lg，因為生成的 CSS 以 p-md 覆寫它。'
       - '安全修正會產生 <article class="p-md">Field notes</article>。編輯器、lint 工具和 MCP 都會查閱專案解析後的定義。套用預覽時也會檢查來源檔案的雜湊值。'
   mcp:
-    title: 讓 AI 工具讀取專案的樣式定義
-    alt: Codex、Claude Code、Cursor 和 Gemini CLI 透過本機 MCP 檢查 Master CSS 專案、執行 lint 並預覽修正。
-    caption: 透過本機 stdio 連接 AI 用戶端。伺服器會讀取你設定的專案根目錄。
+    title: 代理程式提問，由你的專案回答
+    alt: '代理程式提出三個問題，由專案回答。以 brand 查詢 manifest，會得到 token --color-brand 和它的兩個值。檢查 p-story，會得到 padding: var(--spacing-story)。預覽 journal.html 的修正，會看到 p-md p-lg 換成 p-md。'
+    caption: 答案來自你設定的專案根目錄，經由本機 stdio 傳回。這些都是伺服器依上文定義的主題傳回的實際回覆，各縮短成一行。
+    words:
+      asks: 代理程式提問
+      answers: 你的專案回答
     description:
       - Codex、Claude Code、Cursor 和 Gemini CLI 都是可用的 MCP 用戶端。設定 Master CSS 伺服器時，請指定要檢查的專案根目錄。
       - Master CSS MCP 使用載入的專案資料提供 manifest 查詢、生成 CSS 檢查、lint 診斷與修正預覽。

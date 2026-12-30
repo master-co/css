@@ -4,7 +4,7 @@ description: "lint、ESLint 和 MCP 服务器现在会指出不起作用的类�
 figures:
   "BlogIllustration:class-names":
     title: "lint 会列出哪些类名"
-    alt: "标记中的三个类名。flex@md 会生成 CSS，story-card 在项目样式表中有定义，因此两者都不会列出。md:flex 没有任何 CSS 来源，所以 lint 会列出它，并建议 flex@md。"
+    alt: "三个类名依次查找自己的 CSS。Master CSS 会为 flex@md 生成规则，查找到此结束。Master CSS 不会为 story-card 生成规则，但项目的样式表定义了这个类。md:flex 在两处都找不到 CSS，所以 lint 会列出它，并建议 flex@md。"
     caption: "只有当 Master CSS 没有为某个名称生成任何内容，项目的样式表也没有定义它时，才会列出该名称。"
     description:
       - title: "flex@md"
@@ -13,8 +13,24 @@ figures:
         text: "Master CSS 不生成任何内容，但项目的样式表定义了这个类，lint 无需列出。"
       - title: "md:flex"
         text: "Master CSS 和项目的样式表都没有提供 CSS。lint 会列出这个名称，并建议 flex@md。"
+    words:
+      name: "类名"
+      generated: "Master CSS"
+      defined: "你的样式表"
+      listed: "Lint"
+  "BlogData:answers":
+    title: "lint 如何处理 103 个 Tailwind CSS 类名"
+    alt: "每条竖线代表一个类名。其中 37 个本来就能生成 CSS，lint 为 63 个给出了可用的写法，还有 3 个只是列出，没有给出建议。"
+    caption: "我们的三个基准测试页面共有 {names} 个不重复的类名。这些页面用 Tailwind CSS 编写，再用 Master CSS {release} 及其预设运行 lint。名称能生成 CSS，不代表值也相同，因此转换后请对比页面。"
+    words:
+      answer: "结果"
+      names: "类名数"
+      generated: "无需修改就能生成 CSS"
+      suggested: "列出，并给出可用的写法"
+      unanswered: "列出，没有建议"
 ---
 
+import BlogData from './components/BlogData.astro'
 import BlogIllustration from './components/BlogIllustration.astro'
 
 Master CSS 2.3 能找出不起作用的类名。像 `md:flex` 这样的名称不会生成任何 CSS，构建也不会因此中断，元素只是一直没有样式。现在 `master-css lint` 和 MCP 服务器会列出这些名称，并给出在你的项目中可用的写法；ESLint 则会指出哪些类的规则会被浏览器丢弃。
@@ -55,7 +71,11 @@ Classes that generate no CSS and that no loaded project stylesheet defines:
 
 列表中的名称也可能是正确的。它可能供脚本查找，也可能由项目之外的样式表设置样式，因此这份列表不会改变退出码。要在 ESLint 中拒绝这类名称，请启用 [`disallowUnknownClass`](/guide/code-linting#team-policy)。
 
-lint 会先用项目自己的令牌和工具类确认某种写法能生成有效的 CSS，然后才给出建议。如果没有可用的写法，报告会尽量说明原因。命令的说明见 [CLI 参考](/reference/tools/cli#lint)。
+lint 会先用项目自己的令牌和工具类确认某种写法能生成有效的 CSS，然后才给出建议。为了了解它找到可用写法的频率，我们对三个基准测试页面的 Tailwind CSS 版本运行了 lint：
+
+<BlogData id="answers" />
+
+没有得到建议的三个名称是 `backdrop-blur-xl` 和两个使用任意值的网格模板。如果没有可用的写法，报告会尽量说明原因。命令的说明见 [CLI 参考](/reference/tools/cli#lint)。
 
 ## ESLint 会报告被浏览器丢弃的规则 \{#eslint-reports-rules-that-browsers-drop\}
 

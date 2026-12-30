@@ -1,0 +1,92 @@
+---
+import Stop from '../../../components/drawing/Stop.astro'
+
+/** The four modes across the build, the page and the browser. */
+interface Props { words: Readonly<Record<string, string>> }
+const { words } = Astro.props
+const modes = [
+  { mode: 'static', steps: [['start', 'source'], ['arrive', 'stylesheet'], ['none']] },
+  { mode: 'prerender', steps: [['start', 'html'], ['arrive', 'inline'], ['none']] },
+  { mode: 'progressive', steps: [['start', 'html'], ['pass', 'inline'], ['maybe', 'later']] },
+  { mode: 'runtime', steps: [['none'], ['none'], ['only', 'dom']] }
+] as const
+---
+
+<ol class="delivery" role="list">
+  <li class="delivery-heads drawn-note"><span />{['build', 'page', 'browser'].map(phase => <span>{words[phase]}</span>)}</li>
+  {modes.map(({ mode, steps }) => (
+    <li>
+      <code class="drawn-name">{mode}</code>
+      {steps.map(([kind, word]) => (
+        <div class="delivery-step" data-ink={kind === 'start' || kind === 'only' ? 'blue' : undefined}>
+          <Stop kind={kind} />
+          {word && <p class="drawn-note">{words[word]}</p>}
+        </div>
+      ))}
+    </li>
+  ))}
+</ol>
+
+<style>
+  @layer components.site {
+    .delivery {
+      display: grid;
+      grid-template-columns: max-content repeat(3, minmax(0, 1fr));
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      & > li {
+        display: grid;
+        grid-column: 1 / -1;
+        grid-template-columns: subgrid;
+        margin: 0;
+        padding-block: 1.125rem;
+
+        &:last-child {
+          padding-block-end: 0;
+        }
+
+        & + li {
+          border-block-start: 1px solid var(--ui-line-divider);
+        }
+      }
+
+      & > .delivery-heads {
+        padding-block: 0 .75rem;
+        text-align: center;
+      }
+
+      & .drawn-name {
+        line-height: 16px;
+      }
+    }
+
+    .delivery-step {
+      display: grid;
+      align-content: start;
+      gap: .375rem;
+      text-align: center;
+
+      & > .drawn-note {
+        padding-inline: .375rem;
+        text-wrap: balance;
+      }
+    }
+
+    @container (width < 34rem) {
+      .delivery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        & > .delivery-heads > :first-child {
+          display: none;
+        }
+
+        & > li > .drawn-name {
+          grid-column: 1 / -1;
+          padding-block-end: .75rem;
+        }
+      }
+    }
+  }
+</style>

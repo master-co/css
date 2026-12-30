@@ -20,7 +20,9 @@ separated by a space instead of a full stop, and `ๆ` spaced on both sides.
 Preserve code fences, comments, identifiers, commands, classes, technical sample
 content, URLs and stable anchor IDs. Translate article prose, reader-facing
 component titles and captions, alternative text and operational controls. Existing
-English diagrams remain shared by all languages; do not generate locale images.
+English diagram images remain shared by all languages; do not generate locale images.
+Blog figures are drawn in the page: their words come from `figures.<id>.words` in the
+translation's frontmatter, and a missing one fails the build.
 `english-samples.json` identifies sample output, shop content and the mock agent
 conversation that remain English under this policy. It is not a prose fallback.
 
