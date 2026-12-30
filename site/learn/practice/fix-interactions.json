@@ -1,0 +1,176 @@
+[
+  {
+    "id": "anchor-under-header",
+    "kind": "diagnostic",
+    "property": "scroll-padding",
+    "before": "0",
+    "after": "32px",
+    "classes": "scroll-p(32)",
+    "values": [
+      "0",
+      "32px"
+    ],
+    "html": "<section class=\"sample\"><header><a href=\"#target\">B ↓</a></header><div>A</div><div id=\"target\">B</div></section>",
+    "css": "section { height:120px; overflow:auto; } header { position:sticky; top:0; background:#dbeafb; line-height:32px; } a { color:#154379; } div { height:160px; }",
+    "related": [
+      "scroll-margin",
+      "sticky",
+      "scroll-snap-align"
+    ],
+    "source": "https://drafts.csswg.org/css-scroll-snap-1/#scroll-padding",
+    "title": {
+      "en": "A link scrolls the heading under a sticky bar",
+      "tw": "跳到錨點時標題被吸附列遮住",
+      "cn": "跳到锚点时标题被吸顶栏遮住",
+      "ja": "リンク先の見出しが固定バーに隠れる",
+      "ko": "링크로 이동한 제목이 상단 바에 가릴 때",
+      "th": "คลิกลิงก์แล้วหัวข้อถูกแถบติดด้านบนบัง"
+    },
+    "en": [
+      "Reserve the covered area on the scroll container. The browser can then bring a target into the unobscured part of the scrollport.",
+      "Follow the link to B. The sticky bar covers the line. Switch to 32px and follow it again. B now lands below the bar.",
+      "Apply scroll-padding to the element that scrolls. For just one target use scroll-margin on that target and avoid counting the offset twice."
+    ],
+    "tw": [
+      "在捲動容器上預留被遮住的區域，瀏覽器就能把目標帶到可見範圍內。",
+      "點連結前往 B，吸附列會遮住這一行。切到 32px 再點一次，B 就會落在列的下方。",
+      "把 scroll-padding 設在實際捲動的元素上。若只有一個目標需要留白，可在目標用 scroll-margin，避免重複計算。"
+    ],
+    "cn": [
+      "在滚动容器上预留被遮住的区域，让浏览器把目标带到可见范围内。",
+      "点击链接前往 B，吸顶栏会遮住这一行。切到 32px 再点一次，B 就会落在栏的下方。",
+      "把 scroll-padding 设在实际滚动的元素上。若只有一个目标需要留白，可在目标上用 scroll-margin，避免重复计算。"
+    ],
+    "ja": [
+      "スクロールコンテナーにバーの分の余白を確保すると、ブラウザーは隠れない範囲に対象を移動できます。",
+      "リンクで B に移るとバーに隠れます。32px にしてもう一度移ると B がバーの下に現れます。",
+      "scroll-padding は実際にスクロールする要素に指定します。一か所だけなら対象に scroll-margin を指定し、二重に余白を取らないようにします。"
+    ],
+    "ko": [
+      "스크롤 컨테이너에 가려진 크기만큼 공간을 남기면 브라우저가 대상을 보이는 영역으로 옮길 수 있습니다.",
+      "링크로 B에 이동하면 바에 가립니다. 32px로 바꾸고 다시 이동하면 B가 바 아래에 나타납니다.",
+      "실제 스크롤 요소에 scroll-padding을 쓰세요. 대상 하나만 조절할 때는 대상에 scroll-margin을 쓰고 간격을 이중으로 잡지 마세요."
+    ],
+    "th": [
+      "กันพื้นที่ที่ถูกบังไว้บนคอนเทนเนอร์ที่เลื่อน เบราว์เซอร์จะพาเป้าหมายมาไว้ในส่วนที่มองเห็น",
+      "ตามลิงก์ไป B แล้วแถบจะบังบรรทัดนี้ เลือก 32px แล้วตามลิงก์อีกครั้ง B จะอยู่ใต้แถบ",
+      "ใช้ scroll-padding บนองค์ประกอบที่เลื่อนจริง หากมีเป้าหมายเดียวให้ใช้ scroll-margin บนเป้าหมายนั้นและอย่าชดเชยซ้ำ"
+    ]
+  },
+  {
+    "id": "transition-no-start",
+    "kind": "diagnostic",
+    "property": "transition-duration",
+    "before": "0s",
+    "after": ".5s",
+    "classes": "(transition-duration:.5s)",
+    "values": [
+      "0s",
+      ".5s"
+    ],
+    "html": "<button class=\"sample\">A → B</button>",
+    "css": "button { padding:12px; transition-property:padding-inline; } button:is(:hover,:focus) { padding-inline:48px; } @media (prefers-reduced-motion:reduce) { button { transition-property:none; } }",
+    "related": [
+      "transition-property",
+      "transition-duration",
+      "reduced-motion"
+    ],
+    "source": "https://drafts.csswg.org/css-transitions/#transition-duration-property",
+    "title": {
+      "en": "A transition jumps straight to its end",
+      "tw": "過場直接跳到終點",
+      "cn": "过渡直接跳到终点",
+      "ja": "トランジションが終点まで飛ぶ",
+      "ko": "전환이 끝으로 바로 건너뛸 때",
+      "th": "ทรานซิชันกระโดดไปจุดสิ้นสุดทันที"
+    },
+    "en": [
+      "Check the computed duration on the element that changes. Naming a transition property alone leaves the duration at zero.",
+      "Focus the button, then move focus away. Select half a second and repeat with Tab. The horizontal padding now changes gradually when motion is enabled.",
+      "A hover rule can remain active during keyboard testing. Move the pointer away and inspect both the resting and focused values."
+    ],
+    "tw": [
+      "檢查發生變化的元素算出的時長。只指定過場屬性，時間仍是零。",
+      "讓按鈕取得焦點再移開。選半秒後用 Tab 重試。允許動態效果時，水平內距會逐漸改變。",
+      "鍵盤測試時滑鼠可能仍停在按鈕上。移開指標，檢查一般狀態和焦點狀態的值。"
+    ],
+    "cn": [
+      "检查发生变化的元素计算出的时长。只指定过渡属性，时长仍然为零。",
+      "让按钮获得焦点再移开。选择半秒后用 Tab 重试。允许运动效果时，水平内边距会逐渐改变。",
+      "键盘测试时鼠标可能仍停在按钮上。移开指针，对比普通状态和焦点状态的值。"
+    ],
+    "ja": [
+      "変化する要素で再生時間の計算値を確認します。プロパティ名だけを指定しても時間はゼロです。",
+      "ボタンにフォーカスを当てて外します。0.5 秒を選んで Tab で再度試すと、動きを許可した環境では左右の余白が徐々に変わります。",
+      "キーボード操作中もホバーが残る場合があります。ポインターを外し、通常時とフォーカス時の値を比べます。"
+    ],
+    "ko": [
+      "변하는 요소에서 계산된 지속 시간을 확인하세요. 전환할 속성 이름만 쓰면 시간은 여전히 0입니다.",
+      "버튼에 포커스를 주었다가 옮기세요. 0.5초를 선택하고 Tab으로 다시 시도하면 동작을 허용한 환경에서 가로 여백이 서서히 변합니다.",
+      "키보드로 시험해도 마우스가 올라가 있을 수 있습니다. 포인터를 옮기고 기본 상태와 포커스 상태를 비교하세요."
+    ],
+    "th": [
+      "ตรวจระยะเวลาที่คำนวณได้ขององค์ประกอบที่เปลี่ยน ระบุแค่ชื่อพร็อพเพอร์ตีจะยังได้ระยะเวลาศูนย์",
+      "เลื่อนโฟกัสไปที่ปุ่มแล้วออก เลือกครึ่งวินาทีแล้วลองอีกครั้งด้วย Tab หากเปิดการเคลื่อนไหวไว้ ระยะขอบด้านในแนวนอนจะค่อย ๆ เปลี่ยน",
+      "ระหว่างทดสอบด้วยแป้นพิมพ์ เมาส์อาจยังชี้อยู่บนปุ่ม เลื่อนตัวชี้ออกแล้วเทียบค่าก่อนและหลังโฟกัส"
+    ]
+  },
+  {
+    "id": "transition-display-none",
+    "kind": "diagnostic",
+    "property": "transition-behavior",
+    "before": "normal",
+    "after": "allow-discrete",
+    "classes": "(transition-behavior:allow-discrete)",
+    "values": [
+      "normal",
+      "allow-discrete"
+    ],
+    "html": "<label><input type=\"checkbox\"> Hide</label><div class=\"sample\">A</div>",
+    "css": "div { background:#c2e3fa; color:#153857; padding:12px; transition-property:opacity,display; transition-duration:.6s; } label:has(:checked) + div { display:none; opacity:0; } @media (prefers-reduced-motion:reduce) { div { transition-duration:0s; } }",
+    "related": [
+      "transition-no-start",
+      "transition-property",
+      "display"
+    ],
+    "source": "https://drafts.csswg.org/css-transitions-2/#transition-behavior-property",
+    "title": {
+      "en": "An exit fade vanishes immediately",
+      "tw": "淡出動畫一開始就消失",
+      "cn": "淡出动画一开始就消失",
+      "ja": "フェードアウトが始まる前に消える",
+      "ko": "페이드아웃이 시작하자마자 사라질 때",
+      "th": "ภาพหายไปก่อนจะค่อย ๆ จาง"
+    },
+    "en": [
+      "Display switches discretely. Let it participate in the transition so the element can remain rendered until the fade finishes.",
+      "Check Hide. Reset with allow-discrete and check it again. In supporting browsers with motion enabled the blue panel now fades before leaving layout.",
+      "An entry transition is a separate case. For an element arriving without a previous rendered style, supply the starting opacity with @starting-style."
+    ],
+    "tw": [
+      "display 會離散切換。讓它參與過場，元素就能保留到淡出完成。",
+      "勾選 Hide，再選 allow-discrete 重設後勾一次。瀏覽器支援且允許動態效果時，藍色面板會先淡出才離開排版。",
+      "淡入要另外處理。若元素出現前沒有已呈現的樣式，可用 @starting-style 提供起始透明度。"
+    ],
+    "cn": [
+      "display 会离散切换。让它参与过渡，元素就能保留到淡出完成。",
+      "勾选 Hide，再选 allow-discrete 重置后勾一次。浏览器支持且允许运动效果时，蓝色面板会先淡出再离开布局。",
+      "淡入需要单独处理。若元素出现前没有已渲染的样式，可用 @starting-style 提供初始透明度。"
+    ],
+    "ja": [
+      "display は離散的に切り替わります。トランジションの対象にするとフェード完了まで描画を保てます。",
+      "Hide にチェックし、allow-discrete を選んでもう一度チェックします。対応ブラウザーで動きが有効なら青い面が薄くなってから配置から外れます。",
+      "表示時の処理は別です。前の描画状態がない要素には @starting-style で最初の不透明度を指定します。"
+    ],
+    "ko": [
+      "display는 불연속적으로 바뀝니다. 전환에 참여시키면 페이드가 끝날 때까지 요소를 표시할 수 있습니다.",
+      "Hide를 체크하고 allow-discrete로 초기화한 뒤 다시 체크하세요. 지원 브라우저에서 동작이 켜져 있으면 파란 패널이 흐려진 뒤 배치에서 빠집니다.",
+      "등장 전환은 별개입니다. 직전 렌더링 스타일이 없는 요소에는 @starting-style로 시작 불투명도를 지정하세요."
+    ],
+    "th": [
+      "display เปลี่ยนค่าแบบไม่ต่อเนื่อง ให้เข้าร่วมทรานซิชันเพื่อคงองค์ประกอบไว้จนจางเสร็จ",
+      "เลือก Hide แล้วเปลี่ยนเป็น allow-discrete เพื่อตั้งใหม่ จากนั้นเลือก Hide อีกครั้ง เบราว์เซอร์ที่รองรับและเปิดการเคลื่อนไหวจะแสดงแผงสีฟ้าค่อย ๆ จางก่อนออกจากผัง",
+      "ตอนปรากฏต้องจัดการแยก หากไม่มีสไตล์ที่เคยแสดงก่อนหน้าให้ใช้ @starting-style ระบุความทึบเริ่มต้น"
+    ]
+  }
+]

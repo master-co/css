@@ -1,0 +1,43 @@
+---
+title: "Flexbox で折り返すと gap はどうなりますか？"
+description: "折り返す Flex コンテナーの row-gap と column-gap を読み、方向を変えた結果を予測します。"
+---
+import Diagram from '~/site/content/learn-css/components/Diagram.astro'
+import Example from '~/site/content/learn-css/components/Example.astro'
+import Lab from '~/site/content/learn-css/components/Lab.svelte'
+
+横書きの `gap: 24px 8px` は縦に 24px、横に 8px の間隔を空けます。方向によって、同じ行の項目間と行間のどちらに各値を使うかが決まります。
+
+`gap` はフレックス、グリッド、段組みの間隔を決めます。`12px` のように一つなら両方向に適用します。二つなら最初が `row-gap`、次が `column-gap` です。フレックスとグリッドでは初期値 `normal` の間隔はゼロです。
+
+## 行間の距離を測る \{#mechanism\}
+
+横方向では 80px の項目二つと 8px が幅 184px に収まり、三つ目が折り返します。`flex-direction: column` では 52px の項目二つと 24px が高さ 144px に収まり、三つ目が次の列に移ります。
+
+折り返すには主軸の寸法に制限が必要です。縦方向では高さを指定します。測定時は `align-content: flex-start` を使い、交差軸の余りで各行が伸びるのを防ぎます。
+
+<Diagram lesson="gap" title="間隔は同じで順番が変わる" alt="row では B は A の右にあり、column では A の下に移ります。間隔の寸法は変わりません。" caption="最初の値は row-gap、次の値は column-gap です。値が一つなら両方に使われます。" />
+
+## 試してみる \{#try\}
+
+<Lab client:visible lesson="gap" title="間隔は同じで順番が変わる" caption="方向を切り替えて B を探し、縁と縁の間を横と縦に測ります。" />
+
+## ネイティブ CSS \{#css\}
+
+<Example lesson="gap" native />
+
+## Master CSS \{#master-example\}
+
+親に `flex flex-wrap` を付け、行の間隔を `row-gap(24)` で、列の間隔を `col-gap(8)` で指定します。`flex-col` を追加してもう一方の方向を試します。両方とも 12px なら `gap(12)` を使います。
+
+<Example lesson="gap" />
+
+マージンや均等配置で見た目の距離が広がることがあります。間隔の計算値とマージンは別々に確認します。gap はコンテナーの外縁には余白を追加しません。
+
+## 関連する資料 \{#related\}
+
+- [CSS Grid の auto-fit と auto-fill の違いは？](/learn-css/auto-fit)
+- [CSS を学ぶ](/learn-css)
+- [宣言](/reference/rules/declarations)
+- [Master CSS をインストールする](/guide/installation)
+- [CSS 仕様](https://www.w3.org/TR/css-align-3/#gaps)

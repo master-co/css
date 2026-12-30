@@ -1,0 +1,43 @@
+---
+title: "z-index を上げても隠れるのはなぜですか？"
+description: "子要素が隣のパネルに隠れるときは、まず兄弟の重ね合わせコンテキストを比較します。"
+---
+import Diagram from '~/site/content/learn-css/components/Diagram.astro'
+import Example from '~/site/content/learn-css/components/Example.astro'
+import Lab from '~/site/content/learn-css/components/Lab.svelte'
+
+メニューに `z-index: 99` を指定しても別のカードの下に隠れる場合は、親を調べてください。子は自身が属する重ね合わせコンテキスト内でしか上に移れません。グループ全体を手前に出したい場合は、競合するコンテキストより親を上にします。
+
+`z-index` は現在の重ね合わせコンテキスト内の階層を指定します。相対配置のボックスで `auto` なら、ほかに分離する条件がなければ子孫は外側の重なりに参加します。整数の `0` は新しいコンテキストを作り、負の整数ならグループ全体がゼロより下になります。
+
+## 両方の祖先をたどる \{#mechanism\}
+
+開発者ツールで重なったボックスを調べます。最も近い共通の重ね合わせコンテキストまでさかのぼり、そこで競合する二つの枝を特定します。位置指定された祖先に整数の `z-index` がある場合や、変形、不透明度 1 未満の指定がある場合に、別のコンテキストが作られることがあります。
+
+ここでは A と C が位置指定された兄弟です。1 と 2、次に 3 と 2 を比較します。B を 9999 にしても A の外には出られません。不要なコンテキストを取り除く前に、ほかの子への影響も確認してください。
+
+<Diagram lesson="z-index" title="二段階の重なり順" alt="A の中に 99 の B があります。A が 1 のときは 2 の C が B を覆います。A を 3 にすると B が手前に出ます。" caption="ブラウザーは A 内の順序を考慮する前に、A と C を比較します。" />
+
+## 試してみる \{#try\}
+
+<Lab client:visible lesson="z-index" title="二段階の重なり順" caption="A を 1 から 3 に変えます。B は 99 のままです。どちらのパネルの縁が手前に来るかを見てください。" />
+
+## ネイティブ CSS \{#css\}
+
+<Example lesson="z-index" native />
+
+## Master CSS \{#master-example\}
+
+A に `relative (z-index:3)`、C に `relative (z-index:2)` を付けます。B はローカルな順序を保てます。Flex や Grid のアイテムでは static でも z-index を使えます。
+
+<Example lesson="z-index" />
+
+境界でメニューが途切れる場合は切り抜きを調べます。重なり順を上げても overflow の切り抜きは解除できず、ブラウザーの最上位レイヤーも越えられません。
+
+## 関連する資料 \{#related\}
+
+- [角丸を保ちながら影が切れるのを防ぐには？](/learn-css/overflow)
+- [CSS を学ぶ](/learn-css)
+- [宣言](/reference/rules/declarations)
+- [Master CSS をインストールする](/guide/installation)
+- [CSS 仕様](https://www.w3.org/TR/CSS22/zindex.html)

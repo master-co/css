@@ -1,3 +1,4 @@
+import { addLessonSearch } from './utils/learn-search'
 import { pages as basePages } from './scripts/generate-page-categories'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -22,5 +23,5 @@ for (const locale of i18n.locales) {
     entry.description = document.description ?? ''
     entry.nodes = extractSearchNodesFromMarkdown(document.body)
   }
-  await writeIfChanged(new URL(`./public/search/${locale}.json`, import.meta.url), JSON.stringify(pages))
+  await writeIfChanged(new URL(`./public/search/${locale}.json`, import.meta.url), JSON.stringify(addLessonSearch(pages, locale)))
 }

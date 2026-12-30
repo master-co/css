@@ -1,0 +1,43 @@
+---
+title: "如何保留圓角又不裁掉陰影？"
+description: "把繪製陰影的方塊和裁切內容的圖層分開，再檢查每一層可能裁切的祖先。"
+---
+import Diagram from '~/site/content/learn-css/components/Diagram.astro'
+import Example from '~/site/content/learn-css/components/Example.astro'
+import Lab from '~/site/content/learn-css/components/Lab.svelte'
+
+在外層卡片設定圓角與陰影。在內層包裝元素繼承圓角，並加上 `overflow: hidden`。陰影就能延伸到卡片外，圖片則在卡片內裁切。
+
+區塊盒的 `overflow` 決定超出內距盒的內容如何顯示。兩軸都是 `visible` 時，內容可以畫到外面。`hidden` 和 `clip` 都會裁切，只有前者允許用程式捲動。需要時才顯示捲軸可用 `auto`，內容放得下也要求捲軸則用 `scroll`。
+
+## 找出第一個裁切邊界 \{#mechanism\}
+
+暫時逐一切換祖先的 overflow。當消失的邊緣重新出現時，檢查那個方塊。也要檢查 `clip-path` 和繪製限制。調高 z-index 會改變繪製順序，無法擴大裁切範圍。
+
+若祖先是必須捲動的輪播容器，請保留其 overflow。在可捲動範圍內為模糊和偏移預留空間。除了中間的卡片，也要測試第一張和最後一張。
+
+<Diagram lesson="overflow" title="該在哪一層裁切？" alt="左側緊貼卡片的祖先在邊緣裁掉陰影。右側的裁切範圍在陰影內側。" caption="方塊裁切子元素時仍能繪製自己的外陰影。祖先仍可能裁掉這道陰影。" />
+
+## 動手試試 \{#try\}
+
+<Lab client:visible lesson="overflow" title="該在哪一層裁切？" caption="將緊貼卡片的外層切換為 visible。圖片仍有圓角，陰影則延伸到邊緣之外。" />
+
+## 原生 CSS \{#css\}
+
+<Example lesson="overflow" native />
+
+## Master CSS \{#master-example\}
+
+在外層卡片使用 `r(12)` 和陰影，內層使用 `(border-radius:inherit) overflow-hidden`。範例寫出完整的陰影值，方便核對尺寸。
+
+<Example lesson="overflow" />
+
+用 Tab 鍵逐一移動焦點。如果焦點外框或浮動控制項被裁掉，請將它們放到裁切圖層外。
+
+## 延伸閱讀 \{#related\}
+
+- [為什麼提高 z-index 仍被遮住？](/learn-css/z-index)
+- [學習 CSS](/learn-css)
+- [宣告](/reference/rules/declarations)
+- [安裝 Master CSS](/guide/installation)
+- [CSS 規範](https://www.w3.org/TR/css-overflow-3/#overflow-properties)

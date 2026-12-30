@@ -1,0 +1,43 @@
+---
+title: "Flexbox 換行後 gap 如何分配？"
+description: "讀懂可換行 Flex 容器的 row-gap 與 column-gap，預測切換方向後有哪些變化。"
+---
+import Diagram from '~/site/content/learn-css/components/Diagram.astro'
+import Example from '~/site/content/learn-css/components/Example.astro'
+import Lab from '~/site/content/learn-css/components/Lab.svelte'
+
+在水平書寫模式下，`gap: 24px 8px` 會在垂直方向留 24px，水平方向留 8px。排列方向決定哪個值分隔同一行的項目，哪個值分隔各行。
+
+`gap` 設定 Flex、Grid 或多欄容器的間距。單一長度如 `12px` 同時設定兩個方向。給兩個值時，第一個設定 `row-gap`，第二個設定 `column-gap`。在 Flex 和 Grid 中，初始值 `normal` 的間距為零。
+
+## 量出各行之間的距離 \{#mechanism\}
+
+沿橫向排列時，兩個 80px 的項目加上 8px 間距，放得進 184px 的寬度。第三個項目會換行。改為 `flex-direction: column` 時，兩個 52px 的項目加上 24px，放得進 144px 的高度，第三個會移到新欄。
+
+主軸尺寸受限才會換行。縱向排列時請設定高度。量測時使用 `align-content: flex-start`，避免交叉軸剩餘空間拉伸各行。
+
+<Diagram lesson="gap" title="間距相同，順序不同" alt="沿 row 排列時 B 在 A 右邊。改為 column，B 會移到 A 下方。兩個間距保持不變。" caption="第一個值設定 row-gap，第二個值設定 column-gap。只寫一個值時兩者共用。" />
+
+## 動手試試 \{#try\}
+
+<Lab client:visible lesson="gap" title="間距相同，順序不同" caption="切換方向，找出 B 的位置，再量出各邊之間的水平與垂直距離。" />
+
+## 原生 CSS \{#css\}
+
+<Example lesson="gap" native />
+
+## Master CSS \{#master-example\}
+
+在父元素使用 `flex flex-wrap`，用 `row-gap(24)` 設定列與列之間的距離，用 `col-gap(8)` 設定欄與欄之間的距離。加上 `flex-col` 測試另一個方向。若兩個方向都要 12px，使用 `gap(12)`。
+
+<Example lesson="gap" />
+
+外距和分散對齊都可能增加可見間距。請分開檢查間距的計算值和項目的外距。容器外緣不會因 gap 而多出空間。
+
+## 延伸閱讀 \{#related\}
+
+- [CSS Grid 該用 auto-fit 還是 auto-fill？](/learn-css/auto-fit)
+- [學習 CSS](/learn-css)
+- [宣告](/reference/rules/declarations)
+- [安裝 Master CSS](/guide/installation)
+- [CSS 規範](https://www.w3.org/TR/css-align-3/#gaps)

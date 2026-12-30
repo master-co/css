@@ -1,0 +1,14 @@
+---
+import DocumentIllustration from '@master/internal-site/components/DocumentIllustration.astro'
+import type { ImageMetadata } from 'astro'
+import type { Lesson } from '../examples'
+
+interface Props { lesson: Lesson | 'index', title: string, alt: string, caption: string }
+const { lesson, title, alt, caption } = Astro.props
+const files = import.meta.glob<ImageMetadata>('../../../assets/images/learn-css/*.png', { eager: true, import: 'default' })
+const image = (theme: string) => files[`../../../assets/images/learn-css/${lesson}-${theme}.png`]
+---
+
+<DocumentIllustration {title} {alt} {caption} images={{ light: image('light'), dark: image('dark') }}>
+  <p>{alt} {caption}</p>
+</DocumentIllustration>

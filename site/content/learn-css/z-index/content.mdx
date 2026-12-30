@@ -1,0 +1,39 @@
+import Diagram from '~/site/content/learn-css/components/Diagram.astro'
+import Example from '~/site/content/learn-css/components/Example.astro'
+import Lab from '~/site/content/learn-css/components/Lab.svelte'
+
+If a menu stays behind another card at `z-index: 99`, inspect the parents first. A child can only rise within its stacking context. Raise its parent above the competing context when the entire group belongs in front.
+
+`z-index` sets the stack level within the current context. On a relatively positioned box, `auto` leaves descendants in the surrounding context unless another feature isolates them. The integer `0` starts a new context. Negative integers place the group below the zero level.
+
+## Trace the two ancestor chains \{#mechanism\}
+
+Inspect the overlapping boxes in developer tools. Walk up to the nearest shared stacking context. Identify the two branches that compete there. A positioned ancestor with an integer `z-index`, a transform or opacity below 1 can create a separate context.
+
+Here A and C are positioned siblings. Compare 1 with 2, then 3 with 2. Changing B to 9999 cannot move it outside A. Remove a needless context only after checking its other children.
+
+<Diagram lesson="z-index" title="Two levels of stacking" alt="A contains B at 99. C at 2 covers B when A is at 1. Raising A to 3 brings B in front." caption="The browser compares A with C before the local order inside A matters." />
+
+## Try it \{#try\}
+
+<Lab client:visible lesson="z-index" title="Two levels of stacking" caption="Change A from 1 to 3. B stays at 99. Look for the edge that crosses the other panel." />
+
+## Native CSS \{#css\}
+
+<Example lesson="z-index" native />
+
+## Master CSS \{#master-example\}
+
+Use `relative (z-index:3)` on A and `relative (z-index:2)` on C. B can keep its own local order. A static flex or grid item can also use z-index.
+
+<Example lesson="z-index" />
+
+If the menu disappears exactly at an edge, check clipping. Raising a stacking context cannot undo overflow clipping or place it above the browser’s top layer.
+
+## Related reading \{#related\}
+
+- [How do I keep rounded corners without clipping a shadow?](/learn-css/overflow)
+- [Learn CSS](/learn-css)
+- [Declarations](/reference/rules/declarations)
+- [Install Master CSS](/guide/installation)
+- [CSS specification](https://www.w3.org/TR/CSS22/zindex.html)

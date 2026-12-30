@@ -8,8 +8,8 @@ export async function writeArticleMarkdownExports(publicDir: string, pages: Page
   const expected = new Set<string>()
   for (const page of pages) {
     const filename = path.resolve(publicDir, `.${page.url}.md`)
-    if (filename !== path.join(root, 'guide.md') && filename !== path.join(root, 'benchmarks.md')
-      && !filename.startsWith(path.join(root, 'guide') + path.sep)) {
+    if (filename !== path.join(root, 'benchmarks.md') && !['guide', 'learn-css'].some(section =>
+      filename === path.join(root, section + '.md') || filename.startsWith(path.join(root, section) + path.sep))) {
       throw new Error(`Article export outside its owned locale namespace: ${page.url}`)
     }
     expected.add(filename)
@@ -27,7 +27,8 @@ export async function writeArticleMarkdownExports(publicDir: string, pages: Page
     }
   }
   await removeStale(path.join(root, 'guide'))
-  for (const name of ['guide.md', 'benchmarks.md']) {
+  await removeStale(path.join(root, 'learn-css'))
+  for (const name of ['guide.md', 'learn-css.md', 'benchmarks.md']) {
     const filename = path.join(root, name)
     if (!expected.has(filename)) await rm(filename, { force: true })
   }

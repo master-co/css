@@ -1,0 +1,43 @@
+---
+title: "为什么调高 z-index 还是被遮挡？"
+description: "子元素被相邻面板遮住时，先比较同级层叠上下文的顺序，再决定调整哪个元素。"
+---
+import Diagram from '~/site/content/learn-css/components/Diagram.astro'
+import Example from '~/site/content/learn-css/components/Example.astro'
+import Lab from '~/site/content/learn-css/components/Lab.svelte'
+
+菜单已经设了 `z-index: 99` 却还在另一张卡片后面时，先检查父元素。子元素只能在所属的层叠上下文中提升顺序。若整组都应该显示在前面，应把父元素移到与它竞争的上下文上方。
+
+`z-index` 设置当前层叠上下文内的层级。相对定位的盒子使用 `auto` 时，若没有其他隔离条件，后代仍参与外层堆叠。整数 `0` 会建立新的层叠上下文，负整数则让整组排在零层以下。
+
+## 沿两条祖先链向上查找 \{#mechanism\}
+
+用开发者工具查看两个重叠的盒子。向上找到最近的公共层叠上下文，确认是哪两个分支在这里竞争。已定位的祖先设置了整数 `z-index`、应用变换或将不透明度设为小于 1 的值，都可能建立独立的上下文。
+
+这里 A 和 C 是同级的定位元素。先比较 1 和 2，再比较 3 和 2。就算把 B 改成 9999，它也无法跳出 A。移除不必要的上下文之前，请先检查其他子元素是否受影响。
+
+<Diagram lesson="z-index" title="分两层决定遮挡顺序" alt="A 包含值为 99 的 B。A 为 1 时，值为 2 的 C 盖住 B。把 A 调到 3 后，B 出现在前面。" caption="浏览器先比较 A 与 C，之后才考虑 A 内部的顺序。" />
+
+## 动手试一试 \{#try\}
+
+<Lab client:visible lesson="z-index" title="分两层决定遮挡顺序" caption="将 A 从 1 改为 3，保持 B 为 99。观察哪块面板的边缘压在另一块上面。" />
+
+## 原生 CSS \{#css\}
+
+<Example lesson="z-index" native />
+
+## Master CSS \{#master-example\}
+
+给 A 设置 `relative (z-index:3)`，给 C 设置 `relative (z-index:2)`。B 仍可保留局部顺序。即使定位为 static，Flex 项和网格项也能使用 z-index。
+
+<Example lesson="z-index" />
+
+菜单若刚好消失在边缘，请检查裁剪范围。调整层叠顺序无法撤销 overflow 裁剪，也不能让元素盖住浏览器的顶层。
+
+## 延伸阅读 \{#related\}
+
+- [如何保留圆角又不让阴影被裁掉？](/learn-css/overflow)
+- [学习 CSS](/learn-css)
+- [声明](/reference/rules/declarations)
+- [安装 Master CSS](/guide/installation)
+- [CSS 规范](https://www.w3.org/TR/CSS22/zindex.html)

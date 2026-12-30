@@ -1,0 +1,30 @@
+---
+import DocumentShell from '@master/internal-site/sections/document.astro'
+import DocHeader from '@master/internal-site/components/DocHeader.svelte'
+import DocWrapper from '@master/internal-site/components/DocWrapper.astro'
+import DocSidebar from '@master/internal-site/components/DocSidebar.svelte'
+import { resolveNavigation } from '@master/internal-site/factories/create-page'
+import { siteOf } from '@master/internal-site/astro/site-context'
+import { language } from '~/site/learn/language'
+import categories from '~/site/.categories/learn-css.json'
+
+export const bodyClass = 'bg-surface-base'
+const { locale } = siteOf(Astro)
+const t = language(locale)
+const groups = [
+  {
+    name: 'Learn CSS',
+    pages: [['properties', t.property], ['principle', t.principle], ['diagnostic', t.diagnostic], ['recipe', t.recipe]]
+      .map(([anchor, title]) => ({ title, pathname: '/learn-css#' + anchor }))
+  },
+  ...resolveNavigation(locale, categories)
+]
+---
+
+<DocumentShell>
+  <DocHeader client:load contained />
+  <DocWrapper>
+    <DocSidebar client:load includeNestedPages pageCategories={groups} />
+    <slot />
+  </DocWrapper>
+</DocumentShell>

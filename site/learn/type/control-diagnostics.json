@@ -1,0 +1,344 @@
+[
+  {
+    "id": "click-through-overlay",
+    "kind": "diagnostic",
+    "property": "pointer-events",
+    "title": {
+      "en": "A decorative overlay blocks clicks",
+      "tw": "裝飾圖層擋住了點擊",
+      "ja": "装飾用のレイヤーがクリックを遮る",
+      "cn": "装饰层挡住了点击",
+      "ko": "장식 레이어가 클릭을 가로막을 때",
+      "th": "ชั้นตกแต่งบังการคลิก"
+    },
+    "values": [
+      "auto",
+      "none"
+    ],
+    "before": "auto",
+    "after": "none",
+    "classes": "pointer-none",
+    "html": "<section><details><summary>Route</summary>Pier 4</details><div class=\"sample\"></div></section>",
+    "css": "section { position:relative; width:172px; padding:12px; } summary { cursor:pointer; } div { position:absolute; inset:0; border:2px solid #5293c2; background:linear-gradient(110deg,#62a9dc44,transparent); }",
+    "related": [
+      "pointer-events",
+      "z-index",
+      "isolation"
+    ],
+    "en": [
+      "Let clicks pass through a decorative layer with `pointer-events: none`. A transparent area of a box can still intercept the pointer.",
+      "Click Route under the blue overlay, then switch to `none` and try again. The disclosure now opens to show Pier 4.",
+      "Limit this rule to decoration. A control inside the overlay may need `pointer-events: auto` to receive clicks."
+    ],
+    "tw": [
+      "在裝飾圖層設定 `pointer-events: none`，讓點擊穿透。即使是方框中完全透明的區域，也可能攔截點擊。",
+      "點擊藍色圖層下方的 Route，再切換到 `none` 重試。現在可以展開內容，看到 Pier 4。",
+      "這條規則只適合裝飾。圖層內若有控制項，可能需要設為 `pointer-events: auto` 才能接收點擊。"
+    ],
+    "ja": [
+      "装飾用のレイヤーに `pointer-events: none` を指定してクリックを通します。ボックス内の透明な部分でもポインターを遮ることがあります。",
+      "青いレイヤーの下の Route をクリックし、`none` に変えてもう一度試します。今度は展開して Pier 4 が見えます。",
+      "この指定は装飾に限定します。レイヤーの中の操作部品には、クリックを受け取れるよう `pointer-events: auto` が必要な場合があります。"
+    ],
+    "cn": [
+      "给装饰层设置 `pointer-events: none`，让点击穿透。即使是盒子中完全透明的区域，也可能拦截点击。",
+      "点击蓝色图层下方的 Route，再切换到 `none` 重试。现在可以展开内容，看到 Pier 4。",
+      "这条规则只适合装饰。图层内如果有控件，可能需要设为 `pointer-events: auto` 才能接收点击。"
+    ],
+    "ko": [
+      "장식 레이어에 `pointer-events: none`을 적용해 클릭이 통과하도록 하세요. 상자의 투명한 부분도 포인터를 가로챌 수 있습니다.",
+      "파란 레이어 아래 Route를 클릭한 뒤 `none`으로 바꾸고 다시 눌러 보세요. 이제 내용이 펼쳐지며 Pier 4가 보입니다.",
+      "장식에만 이 규칙을 적용하세요. 레이어 안의 컨트롤이 클릭을 받으려면 `pointer-events: auto`가 필요할 수 있습니다."
+    ],
+    "th": [
+      "ตั้ง `pointer-events: none` ให้ชั้นตกแต่งเพื่อให้คลิกทะลุได้ แม้แต่ส่วนโปร่งใสของกล่องก็อาจดักตัวชี้ไว้",
+      "คลิก Route ใต้ชั้นสีฟ้า แล้วเปลี่ยนเป็น `none` และลองอีกครั้ง คราวนี้จะเปิดดู Pier 4 ได้",
+      "ใช้กฎนี้เฉพาะส่วนตกแต่ง ตัวควบคุมในชั้นนั้นอาจต้องใช้ `pointer-events: auto` เพื่อรับการคลิก"
+    ]
+  },
+  {
+    "id": "hidden-still-focusable",
+    "kind": "diagnostic",
+    "property": "visibility",
+    "title": {
+      "en": "Tab stops on an invisible button",
+      "tw": "按 Tab 停在看不見的按鈕上",
+      "ja": "Tab キーで見えないボタンに止まる",
+      "cn": "按 Tab 键停在看不见的按钮上",
+      "ko": "Tab 키를 누르면 보이지 않는 버튼에 멈출 때",
+      "th": "กด Tab แล้วหยุดที่ปุ่มที่มองไม่เห็น"
+    },
+    "values": [
+      "visible",
+      "hidden"
+    ],
+    "before": "visible",
+    "after": "hidden",
+    "classes": "invisible",
+    "html": "<div><button tabindex=\"0\" type=\"button\">A</button><span><button tabindex=\"0\" class=\"sample\" type=\"button\">B</button></span><button tabindex=\"0\" type=\"button\">C</button></div>",
+    "css": "div { display:flex; gap:12px; } button { width:44px; height:36px; } span:focus-within { outline:3px dashed #d87538; } .sample { opacity:0; }",
+    "related": [
+      "opacity",
+      "visibility",
+      "pointer-events"
+    ],
+    "en": [
+      "Use `visibility: hidden` when a hidden button must keep its space and leave the tab order. Zero opacity alone leaves it focusable.",
+      "Focus A and press Tab. A dashed frame reveals focus on transparent B. With `hidden`, focus moves from A directly to C.",
+      "For an entire inactive panel, consider the HTML `inert` attribute. It also prevents interaction with the panel’s descendants."
+    ],
+    "tw": [
+      "按鈕隱藏後需要保留位置，又要從 Tab 順序中移除時，請用 `visibility: hidden`。不透明度為零仍能取得焦點。",
+      "將焦點放在 A，再按 Tab。虛線框表示透明的 B 取得了焦點。改用 `hidden` 後，焦點會從 A 直接跳到 C。",
+      "若整個面板都暫停使用，可考慮 HTML 的 `inert` 屬性，也能阻止面板內子元素的互動。"
+    ],
+    "ja": [
+      "ボタンの場所を残して Tab の移動先から外すには `visibility: hidden` を使います。不透明度をゼロにしただけではフォーカスが当たります。",
+      "A にフォーカスして Tab キーを押すと、透明な B にフォーカスが当たり破線の枠が現れます。`hidden` にすると A から直接 C に移ります。",
+      "パネル全体を操作できない状態にするには HTML の `inert` 属性も検討します。子孫要素の操作も防げます。"
+    ],
+    "cn": [
+      "按钮隐藏后需要保留位置，又要从 Tab 顺序中移除时，请用 `visibility: hidden`。不透明度为零时仍能获得焦点。",
+      "把焦点放在 A 上，再按 Tab。虚线框表示透明的 B 获得了焦点。改用 `hidden` 后，焦点从 A 直接跳到 C。",
+      "如果整个面板都暂停使用，可以考虑 HTML 的 `inert` 属性，它也能阻止与面板内后代元素的交互。"
+    ],
+    "ko": [
+      "숨긴 버튼의 자리는 남기고 탭 순서에서 빼려면 `visibility: hidden`을 사용하세요. 불투명도가 0이어도 포커스를 받을 수 있습니다.",
+      "A에 포커스를 두고 Tab을 누르세요. 점선 테두리가 투명한 B에 포커스가 있음을 보여 줍니다. `hidden`으로 바꾸면 A에서 곧바로 C로 이동합니다.",
+      "패널 전체를 비활성화하려면 HTML `inert` 속성을 고려하세요. 안쪽 요소와의 상호 작용도 막습니다."
+    ],
+    "th": [
+      "ใช้ `visibility: hidden` เมื่อต้องเก็บพื้นที่ของปุ่มที่ซ่อนไว้แต่เอาออกจากลำดับ Tab การตั้งความทึบเป็นศูนย์ยังทำให้รับโฟกัสได้",
+      "โฟกัส A แล้วกด Tab กรอบเส้นประจะแสดงว่า B ที่โปร่งใสได้รับโฟกัส เมื่อใช้ `hidden` โฟกัสจะย้ายจาก A ไป C ทันที",
+      "หากต้องปิดการโต้ตอบทั้งแผง ลองใช้แอตทริบิวต์ `inert` ของ HTML ซึ่งป้องกันการโต้ตอบกับองค์ประกอบภายในด้วย"
+    ]
+  },
+  {
+    "id": "disabled-looking-button",
+    "kind": "diagnostic",
+    "property": "cursor",
+    "title": {
+      "en": "A button looks disabled but still works",
+      "tw": "按鈕看似停用，卻仍能操作",
+      "ja": "無効に見えるボタンが押せてしまう",
+      "cn": "按钮看似禁用却仍能操作",
+      "ko": "비활성처럼 보이는 버튼이 작동할 때",
+      "th": "ปุ่มดูเหมือนปิดใช้งานแต่ยังกดได้"
+    },
+    "values": [
+      "not-allowed",
+      "pointer"
+    ],
+    "before": "not-allowed",
+    "after": "pointer",
+    "classes": "(cursor:pointer)",
+    "html": "<button tabindex=\"0\" class=\"sample\" type=\"button\" popovertarget=\"info\">Info</button> <button type=\"button\" disabled>Off</button><div id=\"info\" popover>Open</div>",
+    "css": "button { background:#e0e5eb; color:#52667c; padding:8px 14px; border:1px solid #95a8b9; } [popover] { padding:10px; border:1px solid #95a8b9; }",
+    "related": [
+      "cursor",
+      "pointer-events",
+      "appearance"
+    ],
+    "en": [
+      "Use the HTML `disabled` attribute to disable a button. A forbidden cursor only changes the pointer’s appearance.",
+      "Try Info with either cursor. Both open a popover. Dismiss it with Escape and try Off, which has the same colors and is genuinely disabled.",
+      "Test with Tab and Enter as well. If a control is available, give it a distinct active appearance."
+    ],
+    "tw": [
+      "停用按鈕請使用 HTML 的 `disabled` 屬性。禁止符號只會改變游標的外觀。",
+      "用兩種游標分別點擊 Info，都能開啟彈出視窗。按 Escape 關閉後，再試試同樣配色但確實停用的 Off。",
+      "也請用 Tab 和 Enter 測試。若控制項可以操作，請讓它的外觀明顯區別於停用狀態。"
+    ],
+    "ja": [
+      "ボタンを無効にするには HTML の `disabled` 属性を使います。禁止マークはポインターの見た目を変えるだけです。",
+      "どちらのカーソルでも Info を押すとポップオーバーが開きます。Escape で閉じ、同じ配色で実際に無効な Off も試しましょう。",
+      "Tab と Enter でも確認します。使える操作部品は無効な状態と見分けられる外観にします。"
+    ],
+    "cn": [
+      "禁用按钮请使用 HTML 的 `disabled` 属性。禁止符号只会改变鼠标指针的外观。",
+      "用两种指针分别点击 Info，都能打开弹出层。按 Escape 关闭后，再试试配色相同但确实禁用的 Off。",
+      "也请用 Tab 和 Enter 测试。如果控件可以操作，请让它的外观明显区别于禁用状态。"
+    ],
+    "ko": [
+      "버튼을 비활성화하려면 HTML `disabled` 속성을 사용하세요. 금지 표시 커서는 포인터의 모양만 바꿉니다.",
+      "어느 커서에서든 Info를 누르면 팝오버가 열립니다. Escape로 닫고 같은 색이지만 실제로 비활성화된 Off도 눌러 보세요.",
+      "Tab과 Enter로도 확인하세요. 사용할 수 있는 컨트롤은 비활성 상태와 구분되도록 꾸미세요."
+    ],
+    "th": [
+      "ใช้แอตทริบิวต์ `disabled` ของ HTML เพื่อปิดใช้งานปุ่ม เคอร์เซอร์รูปห้ามเปลี่ยนแค่หน้าตาตัวชี้",
+      "ลองกด Info ด้วยเคอร์เซอร์ทั้งสองแบบ ทั้งคู่จะเปิดป๊อปโอเวอร์ กด Escape เพื่อปิด แล้วลองกด Off ที่ใช้สีเดียวกันแต่ปิดใช้งานจริง",
+      "ทดสอบด้วย Tab และ Enter ด้วย หากตัวควบคุมใช้งานได้ ควรทำให้หน้าตาต่างจากสถานะปิดใช้งานอย่างชัดเจน"
+    ]
+  },
+  {
+    "id": "lost-focus-ring",
+    "kind": "diagnostic",
+    "property": "outline-color",
+    "title": {
+      "en": "The keyboard focus ring has disappeared",
+      "tw": "鍵盤焦點框消失了",
+      "ja": "キーボード操作のフォーカス枠が消える",
+      "cn": "键盘焦点框消失了",
+      "ko": "키보드 포커스 표시가 사라질 때",
+      "th": "กรอบโฟกัสจากแป้นพิมพ์หายไป"
+    },
+    "values": [
+      "transparent",
+      "#2067bf"
+    ],
+    "before": "transparent",
+    "after": "#2067bf",
+    "classes": "(outline-color:#2067bf)",
+    "html": "<section><button tabindex=\"0\" type=\"button\">A</button><button tabindex=\"0\" class=\"sample\" type=\"button\">B</button></section>",
+    "css": "section { background:#eef5ff; padding:14px; display:flex; gap:14px; } button { width:50px; height:40px; background:white; border:1px solid #8a9eb6; color:#163454; } button:focus-visible { outline-style:solid; outline-width:3px; outline-offset:3px; }",
+    "related": [
+      "outline-style",
+      "outline-offset",
+      "hidden-still-focusable"
+    ],
+    "en": [
+      "Check the outline color on the keyboard focus state. A transparent outline can leave the focused control looking identical to its neighbors.",
+      "Tab from A to B. Switch B’s outline from transparent to blue and repeat. A 3px ring now marks B when it receives keyboard focus.",
+      "If the ring is still missing, inspect the outline style and look for an ancestor clipping the offset outline."
+    ],
+    "tw": [
+      "先檢查鍵盤焦點狀態下的外框顏色。外框透明時，取得焦點的控制項看起來可能和旁邊的一模一樣。",
+      "用 Tab 從 A 移到 B。將 B 的外框從透明改為藍色，再試一次。現在 B 取得鍵盤焦點時，會出現 3px 的外框。",
+      "若仍看不到焦點框，請檢查外框樣式，並確認向外偏移的外框有沒有被祖先元素裁掉。"
+    ],
+    "ja": [
+      "キーボードでフォーカスしたときの輪郭線の色を確認します。透明だとフォーカス中の部品が隣と同じに見えます。",
+      "Tab キーで A から B に移ります。B の輪郭線を透明から青に変えてもう一度試すと、キーボードでフォーカスした B に 3px の枠が現れます。",
+      "まだ見えない場合は輪郭線のスタイルを確認し、外にずらした線を祖先要素が切り取っていないか調べます。"
+    ],
+    "cn": [
+      "先检查键盘焦点状态下的轮廓颜色。轮廓透明时，获得焦点的控件看起来可能和旁边的一模一样。",
+      "用 Tab 从 A 移到 B。把 B 的轮廓从透明改成蓝色，再试一次。现在 B 获得键盘焦点时，会出现 3px 的轮廓线。",
+      "如果仍然看不到焦点框，请检查轮廓样式，并确认向外偏移的轮廓有没有被祖先元素裁掉。"
+    ],
+    "ko": [
+      "키보드 포커스 상태의 외곽선 색을 확인하세요. 외곽선이 투명하면 포커스된 컨트롤이 옆과 똑같아 보일 수 있습니다.",
+      "Tab으로 A에서 B로 이동하세요. B의 외곽선을 투명에서 파란색으로 바꾸고 다시 시도하세요. 이제 B에 키보드 포커스가 오면 3px 외곽선이 나타납니다.",
+      "여전히 보이지 않으면 외곽선 스타일을 확인하고 바깥으로 띄운 선을 상위 요소가 자르는지 살펴보세요."
+    ],
+    "th": [
+      "ตรวจสีเส้นรอบนอกเมื่อรับโฟกัสจากแป้นพิมพ์ หากเส้นโปร่งใส ตัวควบคุมที่รับโฟกัสอาจดูเหมือนตัวข้าง ๆ",
+      "กด Tab จาก A ไป B เปลี่ยนเส้นรอบ B จากโปร่งใสเป็นสีฟ้าแล้วลองซ้ำ เมื่อ B รับโฟกัสจากแป้นพิมพ์จะเห็นกรอบหนา 3px",
+      "หากยังไม่เห็นกรอบ ให้ตรวจรูปแบบเส้นและดูว่าองค์ประกอบชั้นนอกตัดเส้นที่เยื้องออกไปหรือไม่"
+    ]
+  },
+  {
+    "id": "hover-stuck",
+    "kind": "diagnostic",
+    "property": "opacity",
+    "title": {
+      "en": "Hover labels stay open after a tap",
+      "tw": "輕觸後，懸停標籤一直顯示",
+      "ja": "タップ後もホバーのラベルが消えない",
+      "cn": "轻触后悬停标签一直显示",
+      "ko": "탭한 뒤에도 호버 레이블이 남을 때",
+      "th": "แตะแล้วป้ายที่แสดงเมื่อชี้ค้างอยู่"
+    },
+    "values": [
+      "0",
+      "1"
+    ],
+    "before": "0",
+    "after": "1",
+    "classes": "(opacity:1)",
+    "html": "<button tabindex=\"0\" type=\"button\">★ <span class=\"sample\">Save</span></button>",
+    "css": "button { background:#e4efff; color:#174472; border:1px solid #84a4c5; padding:10px; font-size:18px; } button:hover span, button:focus-visible span { opacity:1; } @media (hover:hover) { button:hover { border-color:#174472; } }",
+    "related": [
+      "media-queries",
+      "touch-action",
+      "pointer-events"
+    ],
+    "en": [
+      "Keep essential labels visible. Touch browsers may simulate hover after a tap and retain that state until another tap.",
+      "At zero opacity Save depends on hover or keyboard focus. Tap the star, then tap elsewhere. Choose `1` so the label stays readable regardless of simulated hover.",
+      "Reserve `@media (hover: hover)` for enhancements like this darker border. Test with a keyboard and a touchscreen on the same device."
+    ],
+    "tw": [
+      "重要的標籤請保持可見。觸控瀏覽器可能在輕觸後模擬滑鼠懸停，直到下一次輕觸才解除。",
+      "不透明度為零時，Save 要等游標移入或鍵盤焦點進入才會顯示。輕觸星號，再輕觸其他地方。選擇 `1`，標籤就能一直顯示。",
+      "將 `@media (hover: hover)` 留給加深邊框這類輔助效果。請在同一台裝置上分別用鍵盤和觸控螢幕測試。"
+    ],
+    "ja": [
+      "大切なラベルは常に表示します。タッチ対応のブラウザーでは、タップでホバーを再現し、次のタップまでその状態が続くことがあります。",
+      "不透明度がゼロだと Save はホバーかキーボードのフォーカスで現れます。星をタップし、次に別の場所をタップします。`1` にすると常に読めます。",
+      "`@media (hover: hover)` はこの例の枠線を濃くするような補助効果に使います。同じ端末でキーボードとタッチの両方を試しましょう。"
+    ],
+    "cn": [
+      "重要的标签请保持可见。触屏浏览器可能在轻触后模拟鼠标悬停，直到下一次轻触才解除。",
+      "不透明度为零时，Save 要等鼠标移入或键盘焦点进入才会显示。轻触星号，再轻触其他位置。选择 `1`，标签就能一直显示。",
+      "将 `@media (hover: hover)` 留给加深边框这类辅助效果。请在同一台设备上分别用键盘和触摸屏测试。"
+    ],
+    "ko": [
+      "중요한 레이블은 항상 표시하세요. 터치 브라우저는 탭한 뒤 호버를 흉내 내고 다음 탭까지 그 상태를 유지할 수 있습니다.",
+      "불투명도가 0이면 호버하거나 키보드 포커스를 받아야 Save가 보입니다. 별을 탭한 다음 다른 곳을 탭하세요. `1`로 바꾸면 호버 상태와 관계없이 읽을 수 있습니다.",
+      "`@media (hover: hover)`는 이 예제의 진한 테두리 같은 보조 효과에 사용하세요. 같은 기기에서 키보드와 터치스크린을 모두 테스트하세요."
+    ],
+    "th": [
+      "แสดงป้ายสำคัญไว้เสมอ เบราว์เซอร์บนจอสัมผัสอาจจำลองการชี้หลังแตะและคงสถานะไว้จนกว่าจะแตะอีกครั้ง",
+      "เมื่อความทึบเป็นศูนย์ ต้องชี้หรือโฟกัสด้วยแป้นพิมพ์จึงจะเห็น Save แตะดาวแล้วแตะที่อื่น เลือก `1` เพื่อให้อ่านป้ายได้เสมอไม่ว่าสถานะการชี้เป็นอย่างไร",
+      "ใช้ `@media (hover: hover)` กับลูกเล่นเสริม เช่น ขอบที่เข้มขึ้นในตัวอย่าง ลองใช้ทั้งแป้นพิมพ์และจอสัมผัสบนอุปกรณ์เดียวกัน"
+    ]
+  },
+  {
+    "id": "touch-target-size",
+    "kind": "diagnostic",
+    "property": "padding",
+    "title": {
+      "en": "A small icon is hard to tap",
+      "tw": "小圖示很難點中",
+      "ja": "小さなアイコンをタップしにくい",
+      "cn": "小图标很难点中",
+      "ko": "작은 아이콘을 탭하기 어려울 때",
+      "th": "ไอคอนเล็กแตะโดนยาก"
+    },
+    "values": [
+      "0",
+      "12px"
+    ],
+    "before": "0",
+    "after": "12px",
+    "classes": "p(12)",
+    "html": "<button class=\"sample\" type=\"button\" aria-label=\"Add\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M10 3V17M3 10H17\" stroke=\"currentColor\" stroke-width=\"2\"/></svg></button>",
+    "css": "button { display:inline-grid; background:#d4e8ff; color:#164271; border:0; border-radius:6px; cursor:pointer; } button:active { background:#85bae6; }",
+    "related": [
+      "box-sizing",
+      "padding",
+      "margin"
+    ],
+    "en": [
+      "Add padding inside the button to enlarge the tap target while keeping the icon small. Outer margins only move neighbors away.",
+      "The SVG icon box is 20px wide. Add 12px on each side and press near the edge of the blue square. The full 44px button responds.",
+      "Measure the actual button box. A fixed width combined with `border-box` can leave less room for the icon when padding grows."
+    ],
+    "tw": [
+      "在按鈕內加上內距就能擴大觸控範圍，圖示仍可保持小巧。外距只會把相鄰元素推遠。",
+      "SVG 圖示的方框寬 20px。每側增加 12px 後，試著按住藍色方塊邊緣。整個 44px 的按鈕都會回應。",
+      "請量測實際按鈕尺寸。寬度固定又使用 `border-box` 時，加大內距可能會擠壓圖示空間。"
+    ],
+    "ja": [
+      "ボタンの内側に余白を足すと、小さなアイコンのままタップできる範囲を広げられます。外側の余白は周囲との距離を広げるだけです。",
+      "SVG アイコンの枠は幅 20px です。四方に 12px ずつ加え、青い四角の端を押してみます。44px 四方のボタン全体が反応します。",
+      "ボタンの実寸を測りましょう。固定幅と `border-box` を併用すると、内側の余白を増やした分だけアイコンのスペースが狭くなる場合があります。"
+    ],
+    "cn": [
+      "给按钮添加内边距就能扩大触控范围，图标仍可保持小巧。外边距只会把相邻元素推远。",
+      "SVG 图标的方框宽 20px。每侧增加 12px 后，试着按住蓝色方块边缘。整个 44px 的按钮都会响应。",
+      "请测量按钮的实际尺寸。宽度固定又使用 `border-box` 时，加大内边距可能挤压图标空间。"
+    ],
+    "ko": [
+      "버튼 안쪽에 여백을 추가하면 아이콘 크기를 유지하면서 터치 영역을 넓힐 수 있습니다. 바깥 여백은 이웃 요소와의 거리만 늘립니다.",
+      "SVG 아이콘 상자의 너비는 20px입니다. 사방에 12px씩 추가하고 파란 사각형 가장자리를 눌러 보세요. 44px 버튼 전체가 반응합니다.",
+      "버튼의 실제 크기를 측정하세요. 고정 너비와 `border-box`를 함께 쓰면 안쪽 여백을 늘릴 때 아이콘 공간이 좁아질 수 있습니다."
+    ],
+    "th": [
+      "เพิ่มระยะขอบด้านในปุ่มเพื่อขยายพื้นที่แตะโดยคงไอคอนขนาดเล็กไว้ ระยะขอบด้านนอกเพียงเพิ่มระยะห่างจากองค์ประกอบข้างเคียง",
+      "กรอบไอคอน SVG กว้าง 20px เพิ่มด้านละ 12px แล้วกดใกล้ขอบสี่เหลี่ยมสีฟ้า ปุ่มขนาด 44px จะตอบสนองทั้งพื้นที่",
+      "วัดขนาดปุ่มจริง หากกำหนดความกว้างตายตัวร่วมกับ `border-box` การเพิ่มระยะขอบด้านในอาจทำให้เหลือพื้นที่สำหรับไอคอนน้อยลง"
+    ]
+  }
+]

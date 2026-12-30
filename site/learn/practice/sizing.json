@@ -1,0 +1,176 @@
+[
+  {
+    "id": "min-max-clamp",
+    "kind": "principle",
+    "property": "width",
+    "before": "50%",
+    "after": "clamp(60px,50%,100px)",
+    "classes": "(width:clamp(60px,50%,100px))",
+    "values": [
+      "50%",
+      "clamp(60px,50%,100px)"
+    ],
+    "html": "<section><b class=\"sample\">A</b></section><section><b class=\"sample\">B</b></section><section><b class=\"sample\">C</b></section>",
+    "css": "section { width:80px; margin:8px; outline:1px dashed #788ba7; } section:nth-of-type(2) { width:160px; } section:last-child { width:220px; } b { display:block; background:#cfe7fa; color:#194975; }",
+    "related": [
+      "width",
+      "min-width",
+      "max-width"
+    ],
+    "source": "https://drafts.csswg.org/css-values-4/#comp-func",
+    "title": {
+      "en": "How clamp() chooses between three sizes",
+      "tw": "clamp() 怎麼從三個尺寸選值？",
+      "cn": "clamp() 怎样从三个尺寸中取值？",
+      "ja": "clamp() が三つの寸法から値を選ぶ仕組み",
+      "ko": "clamp()가 세 크기에서 값을 고르는 원리",
+      "th": "วิธีที่ clamp() เลือกจากสามขนาด"
+    },
+    "en": [
+      "Clamp takes a minimum, a preferred calculation and a maximum. Think of max(minimum, min(preferred, maximum)).",
+      "Half of each outline gives 40px, 80px and 110px. Select the second option. A stops at 60px, B stays at 80px and C stops at 100px.",
+      "Swap the bounds. If the minimum exceeds the maximum the minimum wins. Check the smallest parent before treating that floor as safe."
+    ],
+    "tw": [
+      "clamp() 依序接受下限、期望值和上限。先取期望值和上限中較小者，再與下限取較大者。",
+      "三個虛線框的一半是 40px、80px 和 110px。選第二項，A 停在 60px，B 保持 80px，C 停在 100px。",
+      "交換上下限試試。下限比上限大時會採用下限。先檢查最小的父元素能否容納這個寬度。"
+    ],
+    "cn": [
+      "clamp() 依次接受下限、首选值和上限。先取首选值和上限中较小的一个，再与下限取较大的一个。",
+      "三个虚线框的一半是 40px、80px 和 110px。选择第二项，A 变为 60px，B 保持 80px，C 变为 100px。",
+      "试着交换上下限。下限比上限大时会采用下限。先检查最小的父元素能否容纳这个宽度。"
+    ],
+    "ja": [
+      "clamp() は下限、希望値、上限の順で指定します。希望値と上限の小さい方を取り、それと下限の大きい方を採用します。",
+      "各枠の半分は 40px、80px、110px です。二つ目を選ぶと A は 60px、B は 80px のまま、C は 100px になります。",
+      "上下限を入れ替えると下限が上限を超え、下限が優先されます。一番狭い親にその幅が収まるか確認してください。"
+    ],
+    "ko": [
+      "clamp()는 하한, 선호 값, 상한 순서로 받습니다. 선호 값과 상한 중 작은 값을 고른 뒤 하한과 비교해 큰 값을 씁니다.",
+      "점선 상자의 절반은 각각 40px, 80px, 110px입니다. 두 번째를 선택하면 A는 60px, B는 그대로 80px, C는 100px이 됩니다.",
+      "상한과 하한을 바꿔 보세요. 하한이 상한보다 크면 하한이 우선합니다. 가장 좁은 부모에 그 너비가 들어가는지 확인하세요."
+    ],
+    "th": [
+      "clamp() รับค่าต่ำสุด ค่าที่ต้องการ และค่าสูงสุดตามลำดับ เลือกค่าที่น้อยกว่าระหว่างค่าที่ต้องการกับค่าสูงสุด แล้วเลือกค่าที่มากกว่าเมื่อเทียบกับค่าต่ำสุด",
+      "ครึ่งหนึ่งของกรอบทั้งสามคือ 40px, 80px และ 110px เลือกตัวเลือกที่สอง A จะกว้าง 60px ส่วน B คงที่ 80px และ C เหลือ 100px",
+      "ลองสลับขอบเขต ถ้าค่าต่ำสุดมากกว่าค่าสูงสุด ค่าต่ำสุดจะชนะ ตรวจด้วยว่าแม่ที่แคบที่สุดรองรับความกว้างนั้นได้"
+    ]
+  },
+  {
+    "id": "calc-mixed-units",
+    "kind": "principle",
+    "property": "width",
+    "before": "100%",
+    "after": "calc(100% - 48px)",
+    "classes": "(width:calc(100%_-_48px))",
+    "values": [
+      "100%",
+      "calc(100% - 48px)"
+    ],
+    "html": "<section><b class=\"sample\">A</b><i>B</i></section>",
+    "css": "section { display:flex; width:200px; outline:1px dashed #7297c6; } b, i { flex:none; background:#cfe7fa; color:#193451; } i { width:48px; background:#d3c7fb; }",
+    "related": [
+      "width",
+      "percentage-bases",
+      "min-max-clamp"
+    ],
+    "source": "https://drafts.csswg.org/css-values-4/#calc-func",
+    "title": {
+      "en": "Using calc() with percentages and pixels",
+      "tw": "用 calc() 混合百分比與像素",
+      "cn": "用 calc() 混合百分比和像素",
+      "ja": "calc() で割合とピクセルを組み合わせる",
+      "ko": "calc()로 백분율과 픽셀 조합하기",
+      "th": "ผสมเปอร์เซ็นต์กับพิกเซลใน calc()"
+    },
+    "en": [
+      "A percentage can track the container while a pixel term reserves a fixed slot. The subtraction runs after the percentage has a basis.",
+      "A first takes all 200px, leaving B outside. Subtract 48px and A measures 152px. Both boxes fit without shrinking.",
+      "Keep spaces around the subtraction operator. The Master CSS class encodes those spaces with underscores. Recheck the equation if you add a gap."
+    ],
+    "tw": [
+      "百分比跟著容器變化，像素項則保留固定空間。瀏覽器確定百分比的基準後才做減法。",
+      "A 起初占滿 200px，B 落在外面。扣掉 48px 後，A 寬 152px，兩個盒子都不用縮小就能排進去。",
+      "減號兩邊要留空格。Master CSS 類別用底線表達這些空格。若再加間距，別忘了重算。"
+    ],
+    "cn": [
+      "百分比跟随容器变化，像素项预留固定空间。浏览器确定百分比的基准后才做减法。",
+      "A 起初占满 200px，B 被挤到外面。减去 48px 后，A 宽 152px，两个盒子无需收缩就能排下。",
+      "减号两侧要留空格。Master CSS 类用下划线表示这些空格。增加间距时记得重新计算。"
+    ],
+    "ja": [
+      "パーセントでコンテナーに追従しながら、ピクセルで固定の領域を確保できます。割合の基準が決まった後に引き算します。",
+      "最初は A が 200px を使い切り、B がはみ出します。48px を引くと A は 152px となり、どちらも縮まずに収まります。",
+      "減算記号の前後に空白が必要です。Master CSS のクラスでは下線で表します。間隔を足したら計算も見直します。"
+    ],
+    "ko": [
+      "백분율로 컨테이너를 따라가면서 픽셀로 고정 공간을 남길 수 있습니다. 백분율 기준이 정해지면 뺄셈을 합니다.",
+      "처음엔 A가 200px를 다 써서 B가 밖으로 나갑니다. 48px를 빼면 A가 152px가 되어 두 상자가 줄어들지 않고 들어갑니다.",
+      "빼기 기호 양쪽에 공백을 두세요. Master CSS 클래스에서는 밑줄로 공백을 표시합니다. 간격을 추가하면 계산식도 확인하세요."
+    ],
+    "th": [
+      "ใช้เปอร์เซ็นต์ตามขนาดคอนเทนเนอร์และกันที่คงที่ด้วยพิกเซล เมื่อทราบฐานของเปอร์เซ็นต์แล้วจึงลบออก",
+      "ตอนแรก A ใช้พื้นที่ครบ 200px ทำให้ B อยู่นอกกรอบ เมื่อลบ 48px ออก A เหลือ 152px ทั้งคู่จึงอยู่ในกรอบโดยไม่ต้องหด",
+      "เว้นวรรคสองข้างเครื่องหมายลบ คลาสของ Master CSS ใช้ขีดล่างแทนช่องว่างเหล่านี้ ถ้าเพิ่มระยะห่างให้ตรวจสูตรอีกครั้ง"
+    ]
+  },
+  {
+    "id": "box-model",
+    "kind": "principle",
+    "property": "box-sizing",
+    "before": "content-box",
+    "after": "border-box",
+    "classes": "box-border",
+    "values": [
+      "content-box",
+      "border-box"
+    ],
+    "html": "<section class=\"sample\"><div>120</div></section>",
+    "css": "section { width:120px; padding:12px; border:4px solid #4679be; margin:8px; background:#dfebff; } div { background:#aed2fc; color:#132a47; }",
+    "related": [
+      "width",
+      "padding",
+      "border-width"
+    ],
+    "source": "https://drafts.csswg.org/css-sizing-3/#box-sizing",
+    "title": {
+      "en": "Measuring the CSS box model",
+      "tw": "怎麼量 CSS 盒模型？",
+      "cn": "怎样测量 CSS 盒模型？",
+      "ja": "CSS ボックスモデルの測り方",
+      "ko": "CSS 박스 모델 측정하기",
+      "th": "วัดกล่องตามโมเดลของ CSS"
+    },
+    "en": [
+      "A declared width can measure content alone or include the padding and border. The margin remains outside either measurement.",
+      "Start with 120px of content. Two 12px paddings and two 4px borders make a 152px box. Switch to border-box. The content shrinks to 88px.",
+      "A border box cannot squeeze its content below zero. Set width to 20px here and the padding and borders still require 32px."
+    ],
+    "tw": [
+      "指定的寬度可以只量內容，也可以包含內距和框線。兩種量法都把外距留在外面。",
+      "先從 120px 內容開始。兩側各有 12px 內距和 4px 框線，總寬 152px。切成 border-box，內容會縮到 88px。",
+      "內容寬度最低是零。即使把寬度設成 20px，這裡的內距和框線仍需 32px。"
+    ],
+    "cn": [
+      "声明的宽度可以只算内容，也可以包括内边距和边框。两种算法都把外边距留在外面。",
+      "从 120px 内容开始。两侧各加 12px 内边距和 4px 边框，总宽 152px。切换为 border-box 后，内容缩到 88px。",
+      "内容宽度最低是零。即使把宽度设成 20px，这里的内边距和边框仍需要 32px。"
+    ],
+    "ja": [
+      "指定した幅には内容だけを含める場合と、パディングと枠まで含める場合があります。どちらでもマージンは外側です。",
+      "内容が 120px で左右に 12px の余白と 4px の枠があれば全体は 152px です。border-box では内容が 88px に縮みます。",
+      "内容の幅はゼロ未満になりません。幅を 20px に指定しても余白と枠に 32px 必要です。"
+    ],
+    "ko": [
+      "지정한 너비는 콘텐츠만 재거나 안쪽 여백과 테두리까지 포함할 수 있습니다. 바깥 여백은 어느 쪽이든 제외됩니다.",
+      "콘텐츠 120px에 양쪽 여백 12px와 테두리 4px를 각각 더하면 152px입니다. border-box로 바꾸면 콘텐츠가 88px로 줄어듭니다.",
+      "콘텐츠 너비는 음수가 될 수 없습니다. 너비를 20px로 지정해도 여백과 테두리에 32px이 필요합니다."
+    ],
+    "th": [
+      "ความกว้างที่ระบุอาจนับเฉพาะเนื้อหาหรือรวมระยะขอบด้านในและเส้นขอบด้วย ระยะขอบด้านนอกอยู่นอกทั้งสองแบบ",
+      "เริ่มจากเนื้อหา 120px แต่ละด้านมีระยะขอบด้านใน 12px และเส้นขอบ 4px จึงรวมเป็น 152px เมื่อเลือก border-box เนื้อหาจะเหลือ 88px",
+      "ความกว้างเนื้อหาติดลบไม่ได้ แม้ตั้งความกว้างเป็น 20px ระยะขอบด้านในกับเส้นขอบยังต้องใช้ 32px"
+    ]
+  }
+]

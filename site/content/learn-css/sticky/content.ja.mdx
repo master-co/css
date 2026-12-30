@@ -1,0 +1,41 @@
+---
+title: "position sticky が効かないのはなぜですか？"
+description: "実際にスクロールするボックスを特定し、対象の軸に auto 以外のインセットを指定して、移動できる余地を確保します。"
+---
+import Diagram from '~/site/content/learn-css/components/Diagram.astro'
+import Example from '~/site/content/learn-css/components/Example.astro'
+import Lab from '~/site/content/learn-css/components/Lab.svelte'
+
+見出しに `position: sticky` と `top: 0` を指定して、最も近いスクロールコンテナーをスクロールします。見出しは上端に達するまで通常どおり動き、そこに留まります。包含ブロックの内側で移動できる範囲が限界です。
+
+## スクロールコンテナーを探す \{#mechanism\}
+
+祖先ごとに overflow の計算値を確認します。途中に `overflow: hidden` があると、スクロールバーが見えなくてもそこが基準になることがあります。不要な設定は外してください。切り抜くだけなら両軸に `overflow: clip` を使う方法もあります。
+
+コンテナーが実際にスクロールできることを確認します。内側のパネルに高さを指定し、十分な量のコンテンツを入れます。親と同じ高さまで引き伸ばされたグリッドアイテムには移動の余地がありません。そのアイテムで `align-self: start` を試してください。
+
+<Diagram lesson="sticky" title="同じ距離をスクロールした結果" alt="top が auto なら C が B に代わって現れます。ゼロなら B が D の上に残ります。" caption="スクロールポートは同じです。上側のインセットが B のしきい値を決めます。" />
+
+## 試してみる \{#try\}
+
+<Lab client:visible lesson="sticky" title="同じ距離をスクロールした結果" caption="B を通り過ぎてから top をゼロに切り替え、逆にスクロールします。B が止まる位置を比べてください。" />
+
+## ネイティブ CSS \{#css\}
+
+<Example lesson="sticky" native />
+
+## Master CSS \{#master-example\}
+
+パネルに `h(144) overflow-auto`、中の見出しに `sticky top(0)` を付けます。出力された top を調べ、計算値が 0px であることを確認します。
+
+<Example lesson="sticky" />
+
+横にスクロールする場合は水平方向のインセットを指定します。固定ナビゲーションが見出しを隠さないように余白を取ってください。
+
+## 関連する資料 \{#related\}
+
+- [CSS の position はどの値を選ぶべきですか？](/learn-css/position)
+- [CSS を学ぶ](/learn-css)
+- [宣言](/reference/rules/declarations)
+- [Master CSS をインストールする](/guide/installation)
+- [CSS 仕様](https://www.w3.org/TR/css-position-3/#sticky-pos)

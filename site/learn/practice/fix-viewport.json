@@ -1,0 +1,177 @@
+[
+  {
+    "id": "horizontal-scroll-vw",
+    "kind": "diagnostic",
+    "property": "width",
+    "before": "100vw",
+    "after": "100%",
+    "classes": "w-full",
+    "values": [
+      "100vw",
+      "100%"
+    ],
+    "html": "<main><b class=\"sample\">100</b></main>",
+    "css": "main { margin-inline:16px; outline:1px dashed #748399; } b { display:block; padding-block:12px; color:#183654; background:#c7e0fc; }",
+    "related": [
+      "viewport-units",
+      "box-sizing",
+      "overflow-x"
+    ],
+    "source": "https://drafts.csswg.org/css-values-4/#viewport-relative-lengths",
+    "title": {
+      "en": "A full-width banner causes horizontal scrolling",
+      "tw": "滿版橫幅讓頁面左右捲動",
+      "cn": "满宽横幅导致页面横向滚动",
+      "ja": "全幅バナーで横スクロールが起きる",
+      "ko": "전체 너비 배너에 가로 스크롤이 생길 때",
+      "th": "แบนเนอร์เต็มความกว้างทำให้เลื่อนแนวนอน"
+    },
+    "en": [
+      "Check the banner’s starting offset before hiding overflow. A viewport-wide box that starts inside a gutter can end outside the viewport.",
+      "Scroll right to find the end of the blue strip. Choose 100%. Its width now follows the inset parent and both dashed edges line up.",
+      "On desktops a classic scrollbar can also consume space. Compare the root clientWidth with the strip’s right edge in the same document."
+    ],
+    "tw": [
+      "隱藏溢位前先量橫幅的起點。若和檢視區同寬的盒子從內側留白處開始，末端就可能超出檢視區。",
+      "往右捲找到藍條末端。選 100% 後，寬度會跟著內縮的父元素，兩側都對齊虛線。",
+      "桌面的傳統捲軸也會占用空間。在同一份文件比較根元素的 clientWidth 與藍條右邊緣的位置。"
+    ],
+    "cn": [
+      "隐藏溢出前先量横幅起点。和视口同宽的盒子如果从内侧留白处开始，末端就可能超出视口。",
+      "往右滚动找到蓝条末端。选 100% 后，宽度跟随内缩的父元素，两侧都与虚线对齐。",
+      "桌面传统滚动条也会占用空间。在同一文档中比较根元素的 clientWidth 和蓝条右边缘的位置。"
+    ],
+    "ja": [
+      "はみ出しを隠す前にバナーの開始位置を確認します。内側から始まるビューポート幅のボックスは右端が画面を越えます。",
+      "右へスクロールして青い帯の端を探します。100% にすると余白のある親に幅が合い、両端が破線にそろいます。",
+      "デスクトップでは通常のスクロールバーも幅を取ります。同じ文書のルートの clientWidth と帯の右端を比較します。"
+    ],
+    "ko": [
+      "넘침을 숨기기 전에 배너의 시작 위치를 확인하세요. 안쪽에서 시작하는 뷰포트 너비의 상자는 화면 밖으로 나갈 수 있습니다.",
+      "오른쪽으로 스크롤해 파란 띠 끝을 찾으세요. 100%로 바꾸면 안으로 들어간 부모 너비에 맞아 양쪽이 점선에 맞습니다.",
+      "데스크톱의 일반 스크롤바도 공간을 차지합니다. 같은 문서의 루트 clientWidth와 띠의 오른쪽 좌표를 비교하세요."
+    ],
+    "th": [
+      "ก่อนซ่อนส่วนล้นให้ดูจุดเริ่มแบนเนอร์ กล่องกว้างเท่าวิวพอร์ตที่เริ่มหลังระยะขอบอาจยื่นพ้นจอ",
+      "เลื่อนไปขวาจนเจอปลายแถบฟ้า เลือก 100% แล้วความกว้างจะตามแม่ที่เว้นขอบไว้ ทั้งสองด้านจะตรงเส้นประ",
+      "แถบเลื่อนแบบดั้งเดิมบนเดสก์ท็อปกินพื้นที่ด้วย เปรียบเทียบ clientWidth ของรากกับตำแหน่งขอบขวาของแถบในเอกสารเดียวกัน"
+    ]
+  },
+  {
+    "id": "mobile-toolbar-height",
+    "kind": "diagnostic",
+    "property": "min-height",
+    "before": "100vh",
+    "after": "100dvh",
+    "classes": "(min-height:100dvh)",
+    "values": [
+      "100vh",
+      "100dvh"
+    ],
+    "html": "<main class=\"sample\"><b>A</b><b>B</b></main>",
+    "css": "body { margin:0; } main { display:flex; flex-direction:column; justify-content:space-between; background:#cde4f6; color:#163651; }",
+    "related": [
+      "viewport-units",
+      "height",
+      "min-height"
+    ],
+    "source": "https://drafts.csswg.org/css-values-4/#viewport-variants",
+    "responsive": true,
+    "title": {
+      "en": "A phone toolbar covers the bottom action",
+      "tw": "手機工具列遮住底部操作",
+      "cn": "手机工具栏遮住底部操作",
+      "ja": "スマホのツールバーで下の操作が隠れる",
+      "ko": "휴대폰 도구 모음이 하단 버튼을 가릴 때",
+      "th": "แถบเครื่องมือมือถือบังปุ่มล่าง"
+    },
+    "en": [
+      "On mobile, 100vh can use the large viewport even when browser controls take space. Use a dynamic minimum height if the action should follow the visible edge.",
+      "Compare B with both units. An embedded preview often shows no difference. On a phone open the example as a full page and expand or retract the toolbar.",
+      "Dynamic units can resize during scrolling. Use 100svh for a stable small viewport minimum and let longer content grow beyond it."
+    ],
+    "tw": [
+      "瀏覽器控制列占用空間時，100vh 仍可能採用大型檢視區。若按鈕要跟隨可見邊緣，可用動態最小高度。",
+      "比較兩種單位下的 B。嵌入預覽通常看不出差異。把範例在手機上開成完整網頁，再展開或收起工具列。",
+      "動態單位可能隨捲動改變尺寸。想保留穩定的小型檢視區下限，可用 100svh，並讓較長內容繼續延伸。"
+    ],
+    "cn": [
+      "浏览器控制栏占用空间时，100vh 仍可能使用大视口。若按钮要跟随可见边缘，可以使用动态最小高度。",
+      "比较两种单位下的 B。嵌入预览通常看不出差异。把示例在手机上作为完整网页打开，展开或收起工具栏。",
+      "动态单位可能随滚动改变尺寸。若要稳定的小视口下限，可用 100svh，并允许长内容继续延伸。"
+    ],
+    "ja": [
+      "ブラウザーの操作部が出ていても 100vh は大きいビューポートを使う場合があります。見える端に合わせるには動的な最小高さを使います。",
+      "両方の単位で B を比べます。埋め込みでは差が出にくいので、スマホで独立したページとして開き、ツールバーを出し入れします。",
+      "動的単位はスクロール中に変化します。小さい高さで固定した下限には 100svh を使い、長い内容には伸びる余地を残します。"
+    ],
+    "ko": [
+      "브라우저 도구 모음이 보여도 100vh는 큰 뷰포트를 기준으로 삼을 수 있습니다. 보이는 끝에 맞추려면 동적 최소 높이를 쓰세요.",
+      "두 단위에서 B를 비교하세요. 삽입된 미리보기에서는 차이가 없을 수 있습니다. 휴대폰에서 독립 페이지로 열고 도구 모음을 펼쳤다 접으세요.",
+      "동적 단위는 스크롤 중 변할 수 있습니다. 안정적인 작은 뷰포트 하한에는 100svh를 쓰고 긴 내용은 늘어나게 두세요."
+    ],
+    "th": [
+      "แม้แถบเบราว์เซอร์กินพื้นที่ 100vh ก็อาจอิงวิวพอร์ตขนาดใหญ่ ใช้ความสูงขั้นต่ำแบบไดนามิกหากต้องการให้ปุ่มตามขอบที่มองเห็น",
+      "เทียบ B ด้วยทั้งสองหน่วย ตัวอย่างที่ฝังมักไม่ต่างกัน ให้เปิดตัวอย่างเป็นหน้าแยกบนมือถือแล้วขยายและย่อแถบเครื่องมือ",
+      "หน่วยไดนามิกอาจเปลี่ยนขณะเลื่อน ใช้ 100svh เป็นความสูงขั้นต่ำที่คงที่ตามวิวพอร์ตขนาดเล็กและปล่อยให้เนื้อหายาวขยายต่อได้"
+    ]
+  },
+  {
+    "id": "scrollbar-layout-shift",
+    "kind": "diagnostic",
+    "property": "scrollbar-gutter",
+    "before": "auto",
+    "after": "stable",
+    "classes": "(scrollbar-gutter:stable)",
+    "values": [
+      "auto",
+      "stable"
+    ],
+    "html": "<section class=\"sample\"><details><summary>A</summary><div>B</div></details></section>",
+    "css": "section { width:192px; height:88px; overflow:auto; outline:1px dashed #73829a; } summary { text-align:center; background:#cbe6ff; color:#163455; } div { height:180px; }",
+    "related": [
+      "overflow-y",
+      "scrollbar-width",
+      "width"
+    ],
+    "source": "https://drafts.csswg.org/css-overflow-3/#scrollbar-gutter-property",
+    "title": {
+      "en": "A panel shifts when a scrollbar appears",
+      "tw": "捲軸出現時面板內容跳動",
+      "cn": "滚动条出现时面板内容跳动",
+      "ja": "スクロールバーでパネルの内容がずれる",
+      "ko": "스크롤바가 생기면 패널 내용이 움직일 때",
+      "th": "เนื้อหาในแผงขยับเมื่อแถบเลื่อนปรากฏ"
+    },
+    "en": [
+      "A classic scrollbar can narrow the content area. Reserve the gutter before the panel overflows to keep centered labels in place.",
+      "Expand A and watch its center. Choose stable, then expand A again. With classic scrollbars the same space remains reserved even when B is closed.",
+      "Overlay scrollbars sit above content and reserve no space. Enable always-visible scrollbars on a desktop to reproduce the shift."
+    ],
+    "tw": [
+      "傳統捲軸會縮小內容區域。在面板溢位前就預留捲軸空間，置中的標籤就能保持位置。",
+      "展開 A 並觀察中心。選 stable 再展開 A。使用傳統捲軸時，即使收合 B 也會保留同樣的空間。",
+      "覆蓋式捲軸浮在內容上，不占空間。可在桌面系統設為永遠顯示捲軸，重現位移。"
+    ],
+    "cn": [
+      "传统滚动条会缩小内容区域。在面板溢出前就预留滚动条空间，可以保持居中标签的位置。",
+      "展开 A 并观察中心。选 stable 再展开 A。使用传统滚动条时，即使收起 B 也会保留同样的空间。",
+      "覆盖式滚动条浮在内容上，不占空间。可在桌面系统设置始终显示滚动条来重现位移。"
+    ],
+    "ja": [
+      "通常のスクロールバーは内容の幅を狭めます。あふれる前に溝を確保して中央のラベルを固定します。",
+      "A を開き中心を見ます。stable にして再び開きます。通常のスクロールバーなら B を閉じても同じ幅が確保されます。",
+      "重ねて描画するバーは幅を取りません。デスクトップで常にバーを表示する設定にして確認します。"
+    ],
+    "ko": [
+      "일반 스크롤바가 콘텐츠 폭을 줄입니다. 넘치기 전에 스크롤바 자리를 확보하면 중앙 레이블이 움직이지 않습니다.",
+      "A를 펼치며 중심을 보세요. stable을 선택하고 다시 펼치세요. 일반 스크롤바라면 B를 닫아도 같은 공간이 남습니다.",
+      "오버레이 스크롤바는 콘텐츠 위에 떠 있어 공간을 차지하지 않습니다. 데스크톱에서 스크롤바를 항상 표시해 재현하세요."
+    ],
+    "th": [
+      "แถบเลื่อนแบบดั้งเดิมทำให้เนื้อหาแคบลง กันพื้นที่ไว้ก่อนล้นเพื่อให้ป้ายกึ่งกลางอยู่ที่เดิม",
+      "ขยาย A แล้วดูจุดกลาง เลือก stable และขยาย A ใหม่ หากใช้แถบเลื่อนแบบดั้งเดิม พื้นที่ยังคงอยู่แม้พับ B แล้ว",
+      "แถบเลื่อนแบบซ้อนลอยบนเนื้อหาและไม่กันพื้นที่ ตั้งให้เดสก์ท็อปแสดงแถบเลื่อนตลอดเวลาเพื่อลองดูอาการ"
+    ]
+  }
+]

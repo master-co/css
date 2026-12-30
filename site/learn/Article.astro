@@ -1,0 +1,73 @@
+---
+import { resolveMetadata } from '@master/internal-site/factories/create-page'
+import categories from '~/site/.categories/learn-css.json'
+import Layout from '~/site/layouts/Doc.astro'
+import dictionaries from '~/site/dictionaries'
+import Link from '@master/internal-site/components/Link.svelte'
+import CodeTabs from '@master/internal-site/components/CodeTabs.astro'
+import Class2CSS from '~/site/components/Class2CSS.astro'
+import InlineText from '~/site/reference/InlineText.astro'
+import Compare from './Compare.svelte'
+import { byId, describe, local, seeAlso } from './catalog'
+import { translateSite } from '../utils/translations'
+import { language } from './language'
+import { preview, programs } from './experiment'
+
+interface Props { params: { locale: string, topic: string } }
+
+const { locale, topic } = Astro.props.params
+const article = byId.get(topic)!
+const { title, description, observation, troubleshooting, spec, extension, property, url, urlSource, sourcePath, category } = describe(article, locale)
+const t = language(locale)
+const metadata = { title, description, category, pathname: local(locale, url), sourcePath }
+const links = article.related.map(id => {
+  const link = seeAlso(id, locale)
+  const lesson = categories.flatMap(group => group.pages).find(page => page.pathname === link.href)
+  if (!lesson) return link
+  const { title } = resolveMetadata(locale, lesson)
+  return { ...link, title: title.absolute ?? title }
+})
+const example = programs(article)
+const options = [article.before, article.after].some(value => value.length > 12)
+  ? [t.start, t.change] : [article.before, article.after]
+const toc = [
+  ...article.kind === 'property' ? [{ id: 'values', title: t.values }] : [],
+  { id: 'try', title: t.try }, { id: 'master-example', title: t.code },
+  { id: 'check', title: t.check }, { id: 'related', title: t.related }
+].map(item => ({ ...item, level: 2 }))
+---
+
+<Layout {...Astro.props} {metadata} {dictionaries} {toc} pageCategories={[]} categoryLink="/learn-css">
+  {article.kind === 'property' && <>
+    <h2 id="values">{t.values}</h2>
+    <p>{article.values.map((value, index) => <>{index > 0 && ' · '}<code class="code">{value}</code></>)}</p>
+    <dl>
+      {spec.initial !== undefined && <><dt>{t.initial}</dt><dd><code class="code">{spec.initial}</code></dd></>}
+      {spec.inherits !== undefined && <><dt>{t.inherits}</dt><dd>{spec.inherits ? t.yes : t.no}</dd></>}
+    </dl>
+    {extension && <p>{t.special}</p>}
+  </>}
+  <h2 id="try">{t.try}</h2>
+  <p><InlineText text={observation} /></p>
+  <figure data-experiment={article.id}>
+    <Compare client:idle={{ timeout: 500 }} {title} label={t.compare} {options}
+      property={property === 'user-drag' ? '-webkit-user-drag' : property} values={[article.before, article.after]} unsupported={t.unsupported}
+      height={article.height} responsive={article.responsive}
+      documents={[preview(example.original), preview(example.native)]} />
+    <figcaption><code class="code">{article.before}</code> → <code class="code">{article.after}</code></figcaption>
+  </figure>
+  <h2 id="master-example">{t.code}</h2>
+  <p><code class="code">{example.declaration}</code> → <code class="code">{article.classes}</code></p>
+  <p>{t.use}</p>
+  <CodeTabs tabs={[{ name: 'CSS', lang: 'html', code: example.native }, { name: 'Master CSS', lang: 'html', code: example.master }]} />
+  <Class2CSS classes={example.names} />
+  <h2 id="check">{t.check}</h2>
+  <p><InlineText text={troubleshooting} /></p>
+  <h2 id="related">{t.related}</h2>
+  <ul>
+    {links.map(({ title, href }) => <li><Link href={href}>{title}</Link></li>)}
+    <li><Link href="/learn-css">{translateSite(locale, 'Learn CSS')}</Link></li>
+    <li><Link href="/guide/installation">{t.install}</Link></li>
+    <li><a href={urlSource}>{t.source} · {new URL(urlSource).hostname}</a></li>
+  </ul>
+</Layout>

@@ -1,0 +1,41 @@
+---
+title: "CSS Grid에서 auto-fit과 auto-fill은 어떻게 다른가요?"
+description: "같은 너비에서 빈 열을 비교하고 두 반복 방식이 언제 같은 모양이 되는지 확인합니다."
+---
+import Diagram from '~/site/content/learn-css/components/Diagram.astro'
+import Example from '~/site/content/learn-css/components/Example.astro'
+import Lab from '~/site/content/learn-css/components/Lab.svelte'
+
+카드가 적을 때 빈 트랙까지 넓히려면 `auto-fit`을 씁니다. 빈 열의 자리를 남기려면 `auto-fill`을 씁니다. 둘 다 간격까지 고려해 최소 너비의 트랙이 몇 개 들어가는지 계산합니다.
+
+## 열 개수 예측하기 \{#mechanism\}
+
+루트 글꼴 크기가 16px이면 `6rem`은 96px입니다. 304px에는 이런 열 세 개와 8px 간격 두 개가 들어갑니다. 항목이 둘일 때 auto-fill에서는 각각 96px입니다. auto-fit에서는 8px 간격 하나만 남아 각각 148px이 됩니다.
+
+전체 그리드에서 일반 흐름의 항목이 해당 트랙을 차지하거나 가로지르지 않아야 빈 트랙입니다. 마지막 행이 덜 찼더라도 이전 행에서 사용한 열은 비어 있지 않습니다. 세 번째 카드를 추가해 확인하세요.
+
+<Diagram lesson="auto-fit" title="세 열에 항목 두 개" alt="auto-fill에서는 세 번째 트랙이 빕니다. auto-fit에서는 A와 B가 행 전체로 넓어집니다." caption="배치가 끝나면 auto-fit은 비어 있는 반복 트랙과 인접한 간격을 접습니다." />
+
+## 직접 해 보기 \{#try\}
+
+<Lab client:visible lesson="auto-fit" title="세 열에 항목 두 개" caption="루트가 16px이면 그리드 너비를 304px 이상으로 설정합니다. 두 모드를 바꾸고 페이지를 좁혀 봅니다." />
+
+## 네이티브 CSS \{#css\}
+
+<Example lesson="auto-fit" native />
+
+## Master CSS \{#master-example\}
+
+부모에 `grid`와 `gap(8)`을 적용합니다. 네이티브 선언 클래스에서는 중첩된 repeat와 minmax 함수가 유지됩니다. 반복 키워드만 바꿔 보세요.
+
+<Example lesson="auto-fit" />
+
+너비가 6rem보다 작아질 수 있으면 `minmax(min(100%,6rem),1fr)`로 한 열이 줄어들게 합니다. 줄을 바꿀 수 없는 긴 내용은 따로 확인합니다.
+
+## 관련 자료 \{#related\}
+
+- [Flexbox에서 줄이 바뀌면 gap은 어떻게 적용되나요?](/learn-css/gap)
+- [CSS 학습](/learn-css)
+- [선언](/reference/rules/declarations)
+- [Master CSS 설치](/guide/installation)
+- [CSS 명세](https://www.w3.org/TR/css-grid-2/#auto-repeat)

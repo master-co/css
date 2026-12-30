@@ -1,0 +1,177 @@
+[
+  {
+    "id": "important-layer-order",
+    "kind": "diagnostic",
+    "property": "color",
+    "before": "teal",
+    "after": "purple",
+    "classes": "(color:purple)",
+    "values": [
+      "teal",
+      "purple"
+    ],
+    "html": "<section><b class=\"sample\">A</b><b class=\"sample\">B</b></section>",
+    "css": "@layer base, utilities; @layer base { b:first-child { color:crimson !important; } } @layer utilities { b:first-child { color:navy !important; } } section { padding:12px; background:white; font-size:32px; }",
+    "related": [
+      "cascade-layers",
+      "specificity-id",
+      "cascade-order"
+    ],
+    "source": "https://drafts.csswg.org/css-cascade-5/#layer-ordering",
+    "layer": true,
+    "title": {
+      "en": "An earlier layer wins with important",
+      "tw": "加上 important 後反而是前面的層生效",
+      "cn": "加上 important 后反而是前面的层生效",
+      "ja": "important で先のレイヤーが優先される",
+      "ko": "important를 쓰자 앞 레이어가 이길 때",
+      "th": "ทำไมคาสเคดเลเยอร์ก่อนหน้าชนะเมื่อใช้ important"
+    },
+    "en": [
+      "The layer order for important declarations runs in reverse. When both competing declarations are important, the earlier layer can win even with identical selectors.",
+      "A stays crimson because the base rule beats navy in utilities. B follows the normal class color. Remove both important flags and inspect the later layer again.",
+      "Removing only one flag changes the comparison to importance first. Inspect both declarations before rearranging layers shared by the entire site."
+    ],
+    "tw": [
+      "重要宣告的層級順序會反轉。當兩個宣告都標為重要時，即使選擇器相同，較早的層也會勝出。",
+      "A 維持深紅色，因為 base 的規則勝過 utilities 的深藍色。B 跟著一般類別變色。移除兩個重要標記再檢查後面的層。",
+      "只移除其中一個標記會改成先比重要性。調整全站共用的層級前，請檢查雙方宣告。"
+    ],
+    "cn": [
+      "重要声明的层顺序会反转。两个声明都标为重要时，即使选择器相同，较早的层也会胜出。",
+      "A 保持深红色，因为 base 的规则胜过 utilities 的深蓝色。B 跟随普通类变色。移除两个重要标记再检查后面的层。",
+      "只移除一个标记会先比较重要性。调整全站共用的层顺序前，先检查双方声明。"
+    ],
+    "ja": [
+      "重要宣言ではレイヤーの順序が逆になります。両方が重要宣言なら同じセレクターでも先のレイヤーが勝ちます。",
+      "A は base が utilities の紺色に勝つため深紅のままです。B は通常のクラスに従います。両方の重要指定を外して後のレイヤーを調べます。",
+      "片方だけ外すと重要度が先に比較されます。サイト全体のレイヤーを並べ替える前に両方の宣言を確認します。"
+    ],
+    "ko": [
+      "중요 선언에서는 레이어 순서가 뒤집힙니다. 두 선언이 모두 중요하면 선택자가 같아도 앞 레이어가 우선합니다.",
+      "A는 base가 utilities의 남색보다 우선해 진홍색을 유지합니다. B는 일반 클래스 색을 따릅니다. 두 중요 표시를 모두 지우고 뒤 레이어를 확인하세요.",
+      "한쪽만 지우면 중요도가 먼저 비교됩니다. 사이트 전체 레이어를 바꾸기 전에 양쪽 선언을 확인하세요."
+    ],
+    "th": [
+      "ลำดับคาสเคดเลเยอร์ของการประกาศที่สำคัญจะกลับด้าน ถ้าทั้งสองสำคัญเหมือนกัน คาสเคดเลเยอร์ก่อนหน้าจะชนะได้แม้ใช้ซีเล็กเตอร์เดียวกัน",
+      "A ยังแดงเข้มเพราะ base ชนะสีน้ำเงินเข้มใน utilities ส่วน B ตามสีคลาสปกติ ลบเครื่องหมายสำคัญทั้งคู่แล้วตรวจคาสเคดเลเยอร์หลังอีกครั้ง",
+      "หากลบเพียงข้างเดียวจะเทียบความสำคัญก่อน ตรวจการประกาศทั้งสองก่อนสลับคาสเคดเลเยอร์ของทั้งเว็บไซต์"
+    ]
+  },
+  {
+    "id": "container-query-inactive",
+    "kind": "diagnostic",
+    "property": "container-name",
+    "before": "panel",
+    "after": "card",
+    "classes": "(container-name:card)",
+    "values": [
+      "panel",
+      "card"
+    ],
+    "html": "<section class=\"sample\"><b>A</b><b>B</b></section>",
+    "css": "section { container-type:inline-size; width:200px; } b { display:block; margin:4px; padding:6px; color:#193758; background:#cbe3fb; } @container card (width > 160px) { b { display:inline-block; } }",
+    "related": [
+      "container-queries",
+      "container-type",
+      "container-name"
+    ],
+    "source": "https://drafts.csswg.org/css-conditional-5/#container-name",
+    "title": {
+      "en": "A container query stays inactive above its threshold",
+      "tw": "容器已超過門檻，查詢卻沒生效",
+      "cn": "容器超过门槛，查询却没生效",
+      "ja": "幅が足りてもコンテナークエリーが効かない",
+      "ko": "너비가 충분한데 컨테이너 쿼리가 작동하지 않을 때",
+      "th": "คอนเทนเนอร์กว้างเกินเกณฑ์แต่คิวรีไม่ทำงาน"
+    },
+    "en": [
+      "Match the container name as well as the size. A named query skips ancestors with a different name even if they have enough room.",
+      "This container is already 200px wide. Change panel to card without resizing anything. The 160px condition now matches and the labels share a line.",
+      "Check the computed container-type after using the container shorthand. Omitting the type can reset it to normal and disable this width query."
+    ],
+    "tw": [
+      "除了尺寸也要比對容器名稱。具名查詢會略過名稱不符的祖先，即使它們夠寬。",
+      "容器已經有 200px 寬。保持尺寸不變，把 panel 改成 card。160px 的條件現在成立，兩個標籤排在同一行。",
+      "使用 container 簡寫後檢查 container-type 的計算值。省略類型可能把它重設成 normal，讓寬度查詢失效。"
+    ],
+    "cn": [
+      "除了尺寸还要匹配容器名称。命名查询会跳过名称不符的祖先，即使它们足够宽。",
+      "容器已经有 200px 宽。保持尺寸不变，把 panel 改为 card。160px 的条件现在成立，两个标签排到同一行。",
+      "使用 container 简写后检查 container-type 的计算值。省略类型可能将它重置为 normal，让宽度查询失效。"
+    ],
+    "ja": [
+      "サイズと名前の両方を照合します。名前付きクエリーは十分な幅があっても別の名前の祖先を飛ばします。",
+      "幅はすでに 200px です。そのまま panel を card に変えると 160px の条件が成立してラベルが一行に並びます。",
+      "container 一括指定後の container-type の計算値を調べます。種類を省くと normal に戻り幅を照会できなくなる場合があります。"
+    ],
+    "ko": [
+      "크기와 이름을 모두 비교하세요. 이름이 있는 쿼리는 폭이 충분해도 이름이 다른 조상을 건너뜁니다.",
+      "너비는 이미 200px입니다. 크기를 유지하고 panel을 card로 바꾸면 160px 조건이 맞아 두 레이블이 한 줄에 놓입니다.",
+      "container 단축 속성 사용 후 container-type 계산값을 확인하세요. 유형을 생략하면 normal로 돌아가 너비 쿼리가 작동하지 않을 수 있습니다."
+    ],
+    "th": [
+      "ตรวจทั้งขนาดและชื่อคอนเทนเนอร์ คิวรีที่ระบุชื่อจะข้ามบรรพบุรุษที่ชื่อต่างกันแม้มีพื้นที่พอ",
+      "คอนเทนเนอร์กว้าง 200px อยู่แล้ว เปลี่ยน panel เป็น card โดยไม่ปรับขนาด เงื่อนไข 160px จะตรงและป้ายทั้งคู่จะเรียงบรรทัดเดียวกัน",
+      "ตรวจค่าที่คำนวณของ container-type หลังใช้รูปย่อ container หากละชนิดไว้อาจถูกรีเซ็ตเป็น normal ทำให้คิวรีความกว้างไม่ทำงาน"
+    ]
+  },
+  {
+    "id": "print-page-split",
+    "kind": "diagnostic",
+    "property": "break-inside",
+    "before": "auto",
+    "after": "avoid",
+    "classes": "(break-inside:avoid)",
+    "values": [
+      "auto",
+      "avoid"
+    ],
+    "html": "<main><div>A</div><section class=\"sample\"><div>B</div><div>C</div></section></main>",
+    "css": "main { columns:2; column-fill:auto; height:90px; width:216px; column-rule:1px dashed #7794b8; } div { height:40px; } section { background:#d3e6fc; color:#153451; } @media print { main { columns:auto; height:auto; } }",
+    "related": [
+      "break-before",
+      "break-after",
+      "columns"
+    ],
+    "source": "https://drafts.csswg.org/css-break-3/#break-within",
+    "title": {
+      "en": "A short group splits across printed pages",
+      "tw": "列印時短小的群組被拆到兩頁",
+      "cn": "打印时短小的分组被拆到两页",
+      "ja": "印刷時に短いまとまりが二ページに分かれる",
+      "ko": "인쇄할 때 짧은 묶음이 두 페이지로 나뉠 때",
+      "th": "กลุ่มสั้น ๆ ถูกแยกข้ามหน้าตอนพิมพ์"
+    },
+    "en": [
+      "Apply break-inside to the group that must travel together. The browser can move it to the next fragment when it fits there.",
+      "Columns make the split visible on screen. Only B fits below A. Select avoid and B joins C in the next column. Print preview uses page boundaries instead.",
+      "A group taller than a page can still split. Check print margins and forced breaks inside the group before adding more avoidance rules."
+    ],
+    "tw": [
+      "在必須一起移動的群組設定 break-inside。下一個片段能容納時，瀏覽器便可把整組移過去。",
+      "螢幕上用分欄顯示斷點。A 下方只放得下 B。選 avoid，B 就會和 C 一起到下一欄。列印預覽則以頁面為界。",
+      "比整頁還高的群組仍可能被拆開。加入更多避免斷頁的規則前，先檢查列印邊界與內部的強制分頁。"
+    ],
+    "cn": [
+      "给需要一起移动的组设置 break-inside。下一片段能容纳整组时，浏览器可以将它整体移过去。",
+      "屏幕上用分栏显示断点。A 下方只能放下 B。选 avoid 后 B 和 C 一起到下一栏。打印预览则以页面为界。",
+      "高于整页的组仍可能被拆开。添加更多避免分页的规则前，先检查打印边距和内部的强制分页。"
+    ],
+    "ja": [
+      "一緒に移動させたいグループに break-inside を指定します。次の断片に収まればブラウザーは全体を移動できます。",
+      "画面では段組みで確認します。A の下には B だけが入ります。avoid にすると B は C と次の段に移ります。印刷プレビューではページが境界です。",
+      "一ページより高いグループは分割されることがあります。指定を増やす前に余白と内部の強制改ページを調べます。"
+    ],
+    "ko": [
+      "함께 움직일 묶음에 break-inside를 지정하세요. 다음 영역에 맞으면 브라우저가 통째로 옮길 수 있습니다.",
+      "화면에서는 다단으로 분할을 확인합니다. A 아래에는 B만 들어갑니다. avoid를 선택하면 B가 C와 함께 다음 단으로 갑니다. 인쇄 미리보기에서는 페이지가 경계입니다.",
+      "한 페이지보다 큰 묶음은 나뉠 수 있습니다. 규칙을 더하기 전에 인쇄 여백과 내부의 강제 페이지 나누기를 확인하세요."
+    ],
+    "th": [
+      "ตั้ง break-inside บนกลุ่มที่ควรย้ายไปด้วยกัน เบราว์เซอร์จะย้ายทั้งกลุ่มได้เมื่อพื้นที่ถัดไปรองรับ",
+      "ใช้คอลัมน์ให้เห็นการแบ่งบนจอ ใต้ A ใส่ได้แค่ B เลือก avoid แล้ว B จะย้ายไปอยู่กับ C ในคอลัมน์ถัดไป ส่วนตัวอย่างก่อนพิมพ์จะใช้ขอบเขตหน้า",
+      "กลุ่มที่สูงกว่าหน้าอาจยังถูกแบ่ง ตรวจระยะขอบพิมพ์และการบังคับขึ้นหน้าใหม่ภายในกลุ่มก่อนเพิ่มกฎป้องกันการแบ่ง"
+    ]
+  }
+]

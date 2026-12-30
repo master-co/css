@@ -1,0 +1,41 @@
+---
+title: "CSS position 的五種定位方式怎麼選？"
+description: "先判斷元素是否留在正常排版流程，以及偏移量以哪個方塊為準，再選 static、relative、absolute、fixed 或 sticky。"
+---
+import Diagram from '~/site/content/learn-css/components/Diagram.astro'
+import Example from '~/site/content/learn-css/components/Example.astro'
+import Lab from '~/site/content/learn-css/components/Lab.svelte'
+
+要把標章固定在卡片一角，請為卡片設定 `position: relative`，為標章設定 `position: absolute`。試著調整卡片大小，標章與角落的距離應保持不變。
+
+## 哪些元素需要保留空間？ \{#mechanism\}
+
+一般排版使用 `static`，偏移屬性不會生效。使用 `relative` 時，即使方塊因偏移而移動，原本的空間仍會保留。`sticky` 也會保留空間，捲到門檻位置才開始偏移。
+
+浮在內容上方、不必占用排版空間的元素可用 `absolute`。它會找最近一個能建立絕對定位包含塊的祖先。需要跟著檢視區的控制項可用 `fixed`。套用變形的祖先可能成為其包含塊。若控制項跟著頁面捲走，請先檢查祖先。
+
+<Diagram lesson="position" title="B 以哪個方塊為定位基準？" alt="A 為 static 時，B 在外框右上角。將 A 改為 relative，B 就移到 A 的右上角。" caption="兩個偏移量都維持 8px，改變的只有包含塊。" />
+
+## 動手試試 \{#try\}
+
+<Lab client:visible lesson="position" title="B 以哪個方塊為定位基準？" caption="將 A 切換為 relative，觀察外框不動時 B 移到哪裡。" />
+
+## 原生 CSS \{#css\}
+
+<Example lesson="position" native />
+
+## Master CSS \{#master-example\}
+
+在預設集中，五個關鍵字都能直接當作 class。為 A 加上 `relative`，再為 B 加上 `absolute top(8) right(8)`。移除 `relative`，看看改由哪個祖先提供定位基準。
+
+<Example lesson="position" />
+
+換成較長的標題試試。若標章擋住文字，請預留空間，或用 Flexbox 讓兩者都留在排版流程中。
+
+## 延伸閱讀 \{#related\}
+
+- [為什麼 position sticky 沒有吸附？](/learn-css/sticky)
+- [學習 CSS](/learn-css)
+- [宣告](/reference/rules/declarations)
+- [安裝 Master CSS](/guide/installation)
+- [CSS 規範](https://www.w3.org/TR/css-position-3/#position-property)

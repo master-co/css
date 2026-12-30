@@ -26,12 +26,16 @@ export default defineSite({
     validation: { reviews: new URL('./i18n/reviews.json', import.meta.url), resources: new URL('./i18n/resources.ts', import.meta.url) },
   },
   sections: Object.fromEntries([
-    ['home', 'home'], ['guide', 'guide'], ['reference', 'reference'],
+    ['home', 'home'], ['guide', 'guide'], ['learn-css', 'learn-css'], ['reference', 'reference'],
     ['benchmarks', 'page'], ['page', 'page'],
     ['examples', 'examples'],
-  ].map(([name, section]) => [name, section === 'reference' ? new URL(`./sections/${section}.astro`, import.meta.url) : new URL(import.meta.resolve(`@master/internal-site/sections/${section}.astro`))])),
+  ].map(([name, section]) => [name, ['reference', 'learn-css'].includes(section) ? new URL(`./sections/${section}.astro`, import.meta.url) : new URL(import.meta.resolve(`@master/internal-site/sections/${section}.astro`))])),
   navigation: { guide: new URL('./.categories/guide.json', import.meta.url) },
-  documents: { guide: { layout: new URL('./layouts/Doc.astro', import.meta.url), dictionaries: new URL('./dictionaries.ts', import.meta.url), categories: new URL('./.categories/guide.json', import.meta.url) } },
+  documents: Object.fromEntries(['guide', 'learn-css'].map(section => [section, {
+    layout: new URL('./layouts/Doc.astro', import.meta.url),
+    dictionaries: new URL('./dictionaries.ts', import.meta.url),
+    categories: new URL(`./.categories/${section}.json`, import.meta.url)
+  }])),
   styles: {
     site: new URL('./styles/site.ts', import.meta.url),
     interface: new URL('./styles/interface.ts', import.meta.url),

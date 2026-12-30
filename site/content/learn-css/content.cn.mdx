@@ -1,0 +1,73 @@
+---
+title: "学习 CSS"
+description: "先用原生 CSS 解决布局问题，再对照实现同一效果的 Master CSS 标记和编译后的声明。"
+---
+import Directory from '~/site/content/learn-css/components/Directory.astro'
+import Diagram from '~/site/content/learn-css/components/Diagram.astro'
+import PropertyTable from '~/site/content/learn-css/components/PropertyTable.astro'
+
+可以从页面上出现的现象入手，也可以直接查属性。每个示例一次只改变一个条件。先预测哪个元素会移动，再切换设置，最后到自己的页面上试一试。
+
+[CSS 属性](#properties) · [CSS 工作原理](#principle) · [排查问题](#diagnostic) · [实战示例](#recipe)
+
+- **定位** · [CSS position 的五个值该怎么选？](/learn-css/position) · [为什么 position sticky 不生效？](/learn-css/sticky)
+- **层叠与裁剪** · [为什么调高 z-index 还是被遮挡？](/learn-css/z-index) · [如何保留圆角又不让阴影被裁掉？](/learn-css/overflow)
+- **Grid 和 Flexbox** · [CSS Grid 的 auto-fit 和 auto-fill 有什么区别？](/learn-css/auto-fit) · [Flexbox 换行时 gap 如何分配？](/learn-css/gap)
+
+<Diagram lesson="index" title="两种写法都能留出 24px 的间距" alt="A 与 B 相距 24 像素。下方两种写法都建立了 Flex 容器，并设置了相同的间距。" caption="在容器上指定间距。如果给每个子元素都加外边距，最外侧的空白也会改变。" />
+
+## 查找 CSS 属性 \{#properties\}
+
+在浏览器中使用页内查找，或从下方选择分类。每行展示默认预设生成的一条声明。点击声明即可查看属性说明，动手比较不同的值。含 var() 的值需要相应的主题令牌。示例中出现 fade 等动画名称时，还需要定义同名的关键帧规则。
+
+[定位](#positioning) · [布局](#layout) · [尺寸和间距](#size) · [文字排版](#type) · [颜色和背景](#paint) · [边框和效果](#effects) · [动效](#motion) · [交互和无障碍](#interaction)
+
+## 使用预设 \{#preset\}
+
+从左向右读可以找到对应的类，反过来读则能核对输出值及其单位。`(cursor:pointer)` 这类写法需要保留圆括号。在已注册的名称后直接写冒号，接下来就会被解析为选择器。
+
+[安装 Master CSS](/guide/installation) · [声明](/reference/rules/declarations) · [MCP](/reference/tools/mcp)
+
+## 定位 \{#positioning\}
+
+<PropertyTable group="positioning" />
+
+## 布局 \{#layout\}
+
+<PropertyTable group="layout" />
+
+## 尺寸和间距 \{#size\}
+
+<PropertyTable group="size" />
+
+## 文字排版 \{#type\}
+
+<PropertyTable group="type" />
+
+## 颜色和背景 \{#paint\}
+
+<PropertyTable group="paint" />
+
+## 边框和效果 \{#effects\}
+
+<PropertyTable group="effects" />
+
+## 动效 \{#motion\}
+
+<PropertyTable group="motion" />
+
+## 交互和无障碍 \{#interaction\}
+
+<PropertyTable group="interaction" />
+
+## CSS 工作原理 \{#principle\}
+
+<Directory kind="principle" />
+
+## 排查问题 \{#diagnostic\}
+
+<Directory kind="diagnostic" />
+
+## 实战示例 \{#recipe\}
+
+<Directory kind="recipe" />

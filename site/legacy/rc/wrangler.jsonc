@@ -1,0 +1,8 @@
+{
+  "name": "master-css-rc-redirects",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-06-11",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "rc.css.master.co", "custom_domain": true }]
+}

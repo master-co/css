@@ -1,0 +1,389 @@
+[
+  {
+    "id": "shape-outside",
+    "values": [
+      "none",
+      "circle(50%)",
+      "ellipse(45% 50%)"
+    ],
+    "before": "none",
+    "after": "circle(50%)",
+    "classes": "(shape-outside:circle(50%))",
+    "html": "<div><i class=\"sample\"></i>01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19</div>",
+    "css": "div { width:210px; font:15px/20px monospace; } i { float:left; width:96px; height:96px; background:#79badd; border-radius:50%; }",
+    "related": [
+      "float",
+      "clip-path",
+      "shape-margin"
+    ],
+    "en": [
+      "Shape-outside changes how lines wrap around a float. The float still has a rectangular layout box.",
+      "Choose circle(50%). The first and last lines reach into the corners that the rounded blue float leaves empty.",
+      "A border radius alone changes the paint. To curve the text as well, float the element and define its wrapping shape."
+    ],
+    "tw": [
+      "shape-outside 改變文字環繞浮動元素的方式。浮動元素的版面框仍是矩形。",
+      "選擇 circle(50%)。首尾兩行的文字會移入藍色圓形留下的空角。",
+      "單設圓角只會改變外觀。要讓文字沿曲線排列，請浮動元素並指定環繞形狀。"
+    ],
+    "cn": [
+      "shape-outside 改变文字环绕浮动元素的方式。浮动元素的布局框仍是矩形。",
+      "选择 circle(50%)。首尾两行文字会移入蓝色圆形留下的空角。",
+      "只设圆角只会改变外观。要让文字沿曲线排列，请浮动元素并指定环绕形状。"
+    ],
+    "ja": [
+      "shape-outside はフロートを回り込む行の形を変えます。配置上の箱は長方形のままです。",
+      "circle(50%) を選ぶと最初と最後の行が青い円の隅の空きに入り込みます。",
+      "角丸だけでは見た目が変わるだけです。文字も曲線に沿わせるには要素をフロートにして回り込みの形を指定します。"
+    ],
+    "ko": [
+      "shape-outside는 플로트 주위를 줄이 감싸는 방식을 바꿉니다. 배치에 쓰는 상자는 직사각형으로 유지됩니다.",
+      "circle(50%)를 선택하면 첫 줄과 마지막 줄이 파란 원의 빈 모서리로 들어갑니다.",
+      "모서리만 둥글게 하면 겉모습만 바뀝니다. 글자도 곡선을 따르게 하려면 요소를 띄우고 감쌀 모양을 지정하세요."
+    ],
+    "th": [
+      "shape-outside เปลี่ยนแนวที่ข้อความล้อมองค์ประกอบลอย กล่องที่ใช้จัดวางยังเป็นสี่เหลี่ยม",
+      "เลือก circle(50%) บรรทัดแรกและสุดท้ายจะแทรกในมุมว่างรอบวงกลมสีฟ้า",
+      "การทำมุมมนเปลี่ยนแค่ภาพที่เห็น หากต้องการให้ข้อความโค้งตาม ให้ตั้ง float แล้วกำหนดรูปทรงการล้อม"
+    ]
+  },
+  {
+    "id": "shape-margin",
+    "values": [
+      "0",
+      "12px",
+      "5%"
+    ],
+    "before": "0",
+    "after": "12px",
+    "classes": "shape-margin(12)",
+    "html": "<div><i class=\"sample\"></i>A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</div>",
+    "css": "div { width:210px; font:16px/20px monospace; } i { float:left; width:100px; height:100px; background:radial-gradient(circle,#71b9da 31px,transparent 32px); shape-outside:circle(32px); }",
+    "related": [
+      "shape-outside",
+      "margin",
+      "float"
+    ],
+    "en": [
+      "Shape-margin adds breathing room around the contour used for text wrapping. The drawn image keeps its size.",
+      "Increase the margin to 12px. Text now skirts a radius of 44px while the visible circle still measures about 32px in radius.",
+      "The exclusion area stops at the float’s margin box. Enlarge that box if additional space has no effect."
+    ],
+    "tw": [
+      "shape-margin 在文字環繞的輪廓外增加空間，圖片本身大小不變。",
+      "把間距調到 12px。文字沿半徑 44px 的圓排列，畫面上的圓半徑仍約 32px。",
+      "文字避開的範圍受限於浮動元素的外距盒。再加間距也沒效果時，請放大這個盒子。"
+    ],
+    "cn": [
+      "shape-margin 在文字环绕的轮廓外增加空间，图像本身大小不变。",
+      "把间距调到 12px。文字沿半径 44px 的圆排列，画面上的圆半径仍约 32px。",
+      "文字避开的范围受限于浮动元素的外边距盒。再加间距也没效果时，请放大这个盒子。"
+    ],
+    "ja": [
+      "shape-margin は文字が回り込む輪郭の外に余白を加えます。絵の大きさは変わりません。",
+      "12px に増やすと文字は半径 44px の円を避けます。見える円の半径は約 32px のままです。",
+      "回り込みの範囲はフロートのマージンボックスまでです。余白が増えなければ箱を広げます。"
+    ],
+    "ko": [
+      "shape-margin은 글자가 감싸는 윤곽에 여유 공간을 더합니다. 그림의 크기는 유지됩니다.",
+      "12px로 늘리면 글자가 반경 44px의 원을 피합니다. 보이는 원의 반경은 약 32px 그대로입니다.",
+      "글자가 피하는 영역은 플로트의 마진 상자까지입니다. 여백이 늘어나지 않으면 상자를 키우세요."
+    ],
+    "th": [
+      "shape-margin เพิ่มที่ว่างรอบแนวที่ข้อความล้อมโดยภาพมีขนาดเดิม",
+      "เพิ่มเป็น 12px ข้อความจะอ้อมวงรัศมี 44px ขณะที่วงกลมที่เห็นยังมีรัศมีประมาณ 32px",
+      "พื้นที่ที่ข้อความหลบจะสิ้นสุดที่กล่องรวมระยะขอบนอกขององค์ประกอบลอย หากเพิ่มแล้วไม่เห็นผลให้ขยายกล่องนั้น"
+    ]
+  },
+  {
+    "id": "shape-image-threshold",
+    "values": [
+      "0",
+      "0.5",
+      "1"
+    ],
+    "before": "0",
+    "after": "0.5",
+    "classes": "(shape-image-threshold:0.5)",
+    "html": "<div><i class=\"sample\"></i>A B C D E F G H I J K L M N O P Q R S T U V W</div>",
+    "css": "div { width:210px; font:16px/20px monospace; } i { float:left; width:100px; height:80px; --fade:linear-gradient(90deg,#478dbc 50%,rgb(66 144 190 / .2) 50%); background:var(--fade); shape-outside:var(--fade); }",
+    "related": [
+      "shape-outside",
+      "opacity",
+      "float"
+    ],
+    "en": [
+      "Shape-image-threshold selects pixels whose alpha exceeds a cutoff when an image defines a float’s wrapping shape.",
+      "At 0 both bands repel text. Set 0.5 and letters enter the band with 20% opacity. The image itself stays visible.",
+      "Match the gradient in shape-outside to the background. The browser cannot infer a shape from background-image alone."
+    ],
+    "tw": [
+      "shape-image-threshold 依圖片像素的不透明度決定浮動元素的環繞範圍，只有高於門檻的像素會納入。",
+      "設為 0 時，文字避開兩條色帶。改成 0.5，文字可進入不透明度 20% 的區域，圖片仍然可見。",
+      "請讓 shape-outside 與背景使用相同漸層。瀏覽器無法只靠 background-image 推斷環繞形狀。"
+    ],
+    "cn": [
+      "shape-image-threshold 根据图片像素的不透明度决定浮动元素的环绕范围，只有高于阈值的像素会计入。",
+      "设为 0 时，文字避开两条色带。改成 0.5，文字可进入不透明度 20% 的区域，图片依然可见。",
+      "请让 shape-outside 与背景使用相同渐变。浏览器无法仅靠 background-image 推断环绕形状。"
+    ],
+    "ja": [
+      "shape-image-threshold は画像のアルファ値がしきい値を超える部分をフロートの回り込み領域にします。",
+      "0 では文字が両方の帯を避けます。0.5 にすると不透明度 20% の帯に文字が入り、画像は見えたままです。",
+      "shape-outside にも背景と同じグラデーションを指定します。background-image だけでは回り込みの形は決まりません。"
+    ],
+    "ko": [
+      "shape-image-threshold는 이미지의 알파값이 기준을 넘는 픽셀만 플로트의 감싸기 영역에 포함합니다.",
+      "0에서는 글자가 두 띠를 모두 피합니다. 0.5로 바꾸면 불투명도가 20%인 띠에 글자가 들어가며 그림은 그대로 보입니다.",
+      "shape-outside에도 배경과 같은 그라데이션을 쓰세요. background-image만으로는 감싸기 모양이 정해지지 않습니다."
+    ],
+    "th": [
+      "shape-image-threshold เลือกพิกเซลที่มีค่าแอลฟาสูงกว่าเกณฑ์เพื่อกำหนดรูปทรงที่ข้อความล้อม",
+      "ที่ 0 ข้อความจะหลบทั้งสองแถบ เมื่อเลือก 0.5 ตัวอักษรเข้าไปในแถบที่ทึบ 20% โดยภาพยังมองเห็นได้",
+      "ระบุการไล่สีเดียวกับพื้นหลังใน shape-outside เบราว์เซอร์กำหนดรูปทรงจาก background-image อย่างเดียวไม่ได้"
+    ]
+  },
+  {
+    "id": "clip-path",
+    "values": [
+      "none",
+      "circle(40px)",
+      "inset(10%)",
+      "ellipse(45% 30%)"
+    ],
+    "before": "none",
+    "after": "circle(40px)",
+    "classes": "(clip-path:circle(40px))",
+    "html": "<section><div class=\"sample\"></div><span>B</span></section>",
+    "css": "section { display:flex; align-items:center; gap:8px; } div { width:140px; height:88px; background:linear-gradient(120deg,#2f86b9,#936ec7); }",
+    "related": [
+      "mask-image",
+      "shape-outside",
+      "overflow"
+    ],
+    "en": [
+      "Clip-path limits the visible part of an element to a shape. Its original box still participates in layout.",
+      "Choose the circle. The 140px rectangle becomes an 80px disc, but B keeps its place beside the original rectangle.",
+      "Clipping a portrait cannot make surrounding prose follow its curve. Use shape-outside on a float for that effect."
+    ],
+    "tw": [
+      "clip-path 依形狀限制元素可見的範圍，原本的框仍參與排版。",
+      "選擇圓形。140px 寬的矩形變成直徑 80px 的圓，B 仍留在原矩形旁。",
+      "裁切人像無法讓周圍文字沿弧線排列。要有這種效果，請在浮動元素使用 shape-outside。"
+    ],
+    "cn": [
+      "clip-path 按形状限制元素的可见范围，原来的框仍参与布局。",
+      "选择圆形。140px 宽的矩形变成直径 80px 的圆，B 仍留在原矩形旁。",
+      "裁剪人像无法让周围文字沿弧线排列。要有这种效果，请在浮动元素上使用 shape-outside。"
+    ],
+    "ja": [
+      "clip-path は要素の見える範囲を図形で制限します。配置には元の箱が使われます。",
+      "円を選ぶと幅 140px の長方形が直径 80px の円に見えます。B は元の長方形の隣に残ります。",
+      "写真を切り抜くだけでは文章は曲線に沿いません。フロートに shape-outside を指定します。"
+    ],
+    "ko": [
+      "clip-path는 요소가 보이는 부분을 도형으로 제한합니다. 배치에는 원래 상자가 쓰입니다.",
+      "원을 선택하면 너비 140px의 사각형이 지름 80px의 원으로 보입니다. B는 원래 사각형 옆에 남습니다.",
+      "사진을 잘라도 주위 글이 곡선을 따르지는 않습니다. 플로트에 shape-outside를 적용하세요."
+    ],
+    "th": [
+      "clip-path จำกัดส่วนที่เห็นขององค์ประกอบให้อยู่ในรูปทรง กล่องเดิมยังใช้จัดวาง",
+      "เลือกวงกลม สี่เหลี่ยมกว้าง 140px จะกลายเป็นวงกลมเส้นผ่านศูนย์กลาง 80px แต่ B ยังอยู่ข้างสี่เหลี่ยมเดิม",
+      "การตัดภาพบุคคลไม่ทำให้ข้อความโค้งตาม หากต้องการผลนี้ให้ใช้ shape-outside กับองค์ประกอบลอย"
+    ]
+  },
+  {
+    "id": "mask-image",
+    "values": [
+      "none",
+      "linear-gradient(90deg,black,transparent)",
+      "radial-gradient(black,transparent)"
+    ],
+    "before": "none",
+    "after": "linear-gradient(90deg,black,transparent)",
+    "classes": "(mask-image:linear-gradient(90deg,black,transparent))",
+    "html": "<div class=\"sample\">A B C D</div>",
+    "css": "div { width:176px; background:#196398; color:white; text-align:center; font:28px/3 monospace; }",
+    "related": [
+      "mask-size",
+      "opacity",
+      "clip-path"
+    ],
+    "en": [
+      "Mask-image can fade a whole element, including its contents. A CSS gradient normally masks by alpha.",
+      "Apply the gradient. The opaque black end reveals the blue panel. The transparent end fades both the blue and the letters.",
+      "To fade only the background, mask a separate layer. Keep legible text outside the masked element."
+    ],
+    "tw": [
+      "mask-image 能讓整個元素連同內容逐漸淡出。CSS 漸層遮罩通常依透明度運作。",
+      "套用漸層。不透明的黑色端讓藍底顯現，透明端則讓藍底與字母一起淡出。",
+      "若只想淡化背景，請把遮罩套在獨立圖層，讓需要閱讀的文字留在遮罩元素外。"
+    ],
+    "cn": [
+      "mask-image 能让整个元素连同内容逐渐淡出。CSS 渐变蒙版通常按透明度工作。",
+      "应用渐变。不透明的黑色端让蓝底显现，透明端则让蓝底与字母一起淡出。",
+      "如果只想淡化背景，请把蒙版应用到独立图层，将需要阅读的文字留在蒙版元素外。"
+    ],
+    "ja": [
+      "mask-image で内容ごと要素をフェードさせられます。CSS グラデーションのマスクは通常アルファ値を使います。",
+      "グラデーションを適用すると不透明な黒の側で青い面が見え、透明な側で青と文字が一緒に消えていきます。",
+      "背景だけ薄くするなら別の層にマスクをかけ、読ませたい文字をその外に置きます。"
+    ],
+    "ko": [
+      "mask-image는 내용까지 요소 전체를 서서히 사라지게 할 수 있습니다. CSS 그라데이션 마스크는 보통 알파값을 씁니다.",
+      "그라데이션을 적용하세요. 불투명한 검은 쪽은 파란 면을 드러내고 투명한 쪽은 파란색과 글자를 함께 흐리게 합니다.",
+      "배경만 흐리려면 별도 레이어에 마스크를 씌우고 읽어야 할 글자는 밖에 두세요."
+    ],
+    "th": [
+      "mask-image ทำให้องค์ประกอบพร้อมเนื้อหาค่อย ๆ จางลงได้ มาสก์ไล่สี CSS โดยทั่วไปใช้ค่าแอลฟา",
+      "เปิดการไล่สี ฝั่งสีดำทึบจะเผยพื้นสีน้ำเงิน ส่วนฝั่งโปร่งใสทำให้ทั้งพื้นและตัวอักษรจางลง",
+      "ถ้าต้องการให้จางเฉพาะพื้นหลัง ให้ใส่มาสก์บนอีกชั้นและวางข้อความที่ต้องอ่านไว้ข้างนอก"
+    ]
+  },
+  {
+    "id": "mask-size",
+    "values": [
+      "100% 100%",
+      "50% 100%",
+      "contain",
+      "cover"
+    ],
+    "before": "100% 100%",
+    "after": "50% 100%",
+    "classes": "(mask-size:50%_100%)",
+    "html": "<div class=\"sample\"></div>",
+    "css": "div { width:180px; height:88px; background:linear-gradient(90deg,#2783b7,#8461ba); mask-image:linear-gradient(black,black); mask-position:center; mask-repeat:no-repeat; }",
+    "related": [
+      "mask-image",
+      "background-size",
+      "background-repeat"
+    ],
+    "en": [
+      "Mask-size scales the mask within its positioning area. The element’s own dimensions stay fixed.",
+      "Halve the mask width. Only the central 90px of the 180px gradient remains visible. The color at each end now comes from farther inside the gradient.",
+      "Repeated tiles can hide this change. Disable mask repetition when one opening should reveal the image."
+    ],
+    "tw": [
+      "mask-size 在定位區域內縮放遮罩，元素本身尺寸維持不變。",
+      "將遮罩寬度減半。180px 的漸層只剩中央 90px 可見，兩端的顏色都來自漸層較內側。",
+      "重複平鋪可能讓變化看不出來。只要一個開口時，請停用遮罩重複。"
+    ],
+    "cn": [
+      "mask-size 在定位区域内缩放蒙版，元素本身尺寸保持不变。",
+      "将蒙版宽度减半。180px 的渐变只剩中央 90px 可见，两端颜色都来自渐变较内侧。",
+      "重复平铺可能让变化看不出来。只要一个开口时，请关闭蒙版重复。"
+    ],
+    "ja": [
+      "mask-size は配置領域の中でマスクを拡大縮小します。要素の寸法は変わりません。",
+      "幅を半分にすると 180px のグラデーションの中央 90px だけが見えます。両端には元のグラデーションのより内側の色が現れます。",
+      "繰り返しで変化が隠れる場合があります。窓を一つにするにはマスクの反復を無効にします。"
+    ],
+    "ko": [
+      "mask-size는 배치 영역 안에서 마스크 크기를 바꿉니다. 요소 자체의 크기는 고정됩니다.",
+      "마스크 너비를 절반으로 줄이면 180px 그라데이션의 가운데 90px만 보입니다. 양끝에는 원래 그라데이션의 더 안쪽 색이 나타납니다.",
+      "반복되면 변화가 가려질 수 있습니다. 한 곳만 드러내려면 마스크 반복을 끄세요."
+    ],
+    "th": [
+      "mask-size ปรับขนาดมาสก์ภายในพื้นที่จัดตำแหน่ง ขนาดองค์ประกอบยังคงเดิม",
+      "ลดความกว้างมาสก์ลงครึ่งหนึ่ง จะเห็นเฉพาะตรงกลาง 90px จากแถบไล่สี 180px สีที่ปลายทั้งสองจึงมาจากส่วนลึกเข้าไปของแถบเดิม",
+      "การปูมาสก์ซ้ำอาจกลบผลนี้ หากต้องการช่องเปิดเดียวให้ปิดการทำซ้ำ"
+    ]
+  },
+  {
+    "id": "filter",
+    "values": [
+      "none",
+      "grayscale(1)",
+      "blur(3px)",
+      "contrast(1.5)"
+    ],
+    "before": "none",
+    "after": "grayscale(1)",
+    "classes": "(filter:grayscale(1))",
+    "html": "<div class=\"sample\"><span>A</span><b>B</b></div>",
+    "css": "div { display:flex; width:144px; } span, b { flex:1; padding:16px; color:white; background:#186399; } b { background:#9b3d68; }",
+    "related": [
+      "backdrop-filter",
+      "opacity",
+      "mix-blend-mode"
+    ],
+    "en": [
+      "Filter processes a rendered element and its descendants together. Grayscale removes color from that combined image.",
+      "Enable grayscale(1). Both child panels lose their hue, even though their individual background declarations still specify blue and rose.",
+      "A child cannot recover the original colors with filter set to none. Move the effect to the specific panel you want to change."
+    ],
+    "tw": [
+      "filter 會一起處理元素和後代繪製出的影像。grayscale 能移除整幅影像的色彩。",
+      "啟用 grayscale(1)。兩個子面板都失去色相，背景宣告仍分別是藍色和玫紅色。",
+      "把子元素的 filter 設為 none 無法還原色彩。請只在要改變的面板上套用濾鏡。"
+    ],
+    "cn": [
+      "filter 会一起处理元素和后代绘制出的图像。grayscale 能移除整幅图像的色彩。",
+      "启用 grayscale(1)。两个子面板都失去色相，背景声明仍分别是蓝色和玫红色。",
+      "把子元素的 filter 设为 none 无法还原色彩。请只在要改变的面板上应用滤镜。"
+    ],
+    "ja": [
+      "filter は要素とその子孫をまとめて処理します。grayscale は合成された画像から色を取り除きます。",
+      "grayscale(1) を有効にすると、背景に青と赤紫を指定したまま両方のパネルから色味が消えます。",
+      "子に filter の none を指定しても元の色は戻りません。変えたいパネルにだけ効果をかけます。"
+    ],
+    "ko": [
+      "filter는 요소와 하위 요소를 함께 그린 결과에 작용합니다. grayscale은 합쳐진 이미지에서 색을 제거합니다.",
+      "grayscale(1)을 켜면 각 배경에 파란색과 장밋빛이 지정되어 있어도 두 패널 모두 색을 잃습니다.",
+      "자식의 filter를 none으로 바꿔도 원래 색을 되찾을 수 없습니다. 바꿀 패널에만 효과를 적용하세요."
+    ],
+    "th": [
+      "filter ประมวลผลภาพรวมขององค์ประกอบและลูกหลาน grayscale ลบสีของภาพที่รวมแล้ว",
+      "เปิด grayscale(1) แผงลูกทั้งสองจะหมดสี แม้การประกาศพื้นหลังยังระบุสีน้ำเงินและชมพูกุหลาบ",
+      "ตั้ง filter ของลูกเป็น none ก็ไม่คืนสีเดิม ให้ใส่ฟิลเตอร์เฉพาะแผงที่ต้องการเปลี่ยน"
+    ]
+  },
+  {
+    "id": "backdrop-filter",
+    "values": [
+      "none",
+      "blur(5px)",
+      "saturate(1.5)"
+    ],
+    "before": "none",
+    "after": "blur(5px)",
+    "classes": "(backdrop-filter:blur(5px))",
+    "html": "<section><div class=\"sample\">A</div></section>",
+    "css": "section { width:150px; padding:18px; background:repeating-linear-gradient(45deg,#568bc2 0 8px,#bbe2fd 8px 16px); } div { padding:12px; background:rgb(255 255 255 / .45); color:#102d4e; text-align:center; }",
+    "related": [
+      "filter",
+      "background-color",
+      "opacity"
+    ],
+    "en": [
+      "Backdrop-filter processes the scene behind a panel. Leave some transparency so the result can show through.",
+      "Turn on blur(5px). Stripes soften under the panel while A and the uncovered stripes stay sharp.",
+      "If the blur disappears, inspect the panel’s background first. A fully opaque fill conceals the filtered pixels."
+    ],
+    "tw": [
+      "backdrop-filter 處理面板背後的景物。讓面板保有透明度，效果才能透出來。",
+      "啟用 blur(5px)。面板下方的條紋變模糊，A 和外圍的條紋仍清晰。",
+      "若看不見模糊效果，先檢查面板背景。完全不透明的填色會蓋住濾鏡處理後的像素。"
+    ],
+    "cn": [
+      "backdrop-filter 处理面板背后的景物。让面板保留透明度，效果才能透出来。",
+      "启用 blur(5px)。面板下方的条纹变模糊，A 和外围的条纹仍然清晰。",
+      "若看不到模糊效果，先检查面板背景。完全不透明的填色会盖住滤镜处理后的像素。"
+    ],
+    "ja": [
+      "backdrop-filter はパネルの背後の画像を加工します。結果が透けて見えるように半透明にします。",
+      "blur(5px) を有効にするとパネルの下だけ縞がぼやけます。A と外側の縞は鮮明なままです。",
+      "ぼかしが見えなければパネルの背景を確認します。不透明な塗りは加工した画素を覆います。"
+    ],
+    "ko": [
+      "backdrop-filter는 패널 뒤의 장면을 처리합니다. 결과가 비치도록 투명도를 남기세요.",
+      "blur(5px)를 켜면 패널 아래의 줄무늬가 흐려집니다. A와 바깥쪽 줄무늬는 선명하게 유지됩니다.",
+      "흐림이 보이지 않으면 패널 배경부터 확인하세요. 완전히 불투명한 색은 처리된 픽셀을 가립니다."
+    ],
+    "th": [
+      "backdrop-filter ปรับภาพด้านหลังแผง ให้แผงโปร่งแสงบางส่วนเพื่อมองเห็นผล",
+      "เปิด blur(5px) ลายทางใต้แผงจะเบลอ ส่วน A และลายทางด้านนอกยังคมชัด",
+      "หากไม่เห็นความเบลอให้ตรวจพื้นหลังแผงก่อน สีทึบทั้งหมดจะบังพิกเซลที่ผ่านฟิลเตอร์แล้ว"
+    ]
+  }
+]

@@ -12,6 +12,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { defaultLocale, locales } from '../i18n/config.ts'
+import { articleSource, byId } from '../learn/catalog.ts'
 import { directivePages, ruleSources } from '../reference/editorial.ts'
 
 /** `<date> <hash>` by language, by pathname without a language. */
@@ -29,6 +30,10 @@ const directiveContract = 'content/guide/directives/contract.mdx'
 export function pageSources(identity: string, locale: string) {
     const localized = (file: string) => locale === defaultLocale ? file : file.replace(/\.mdx$/, `.${locale}.mdx`)
     const [, section, ...rest] = identity.split('/')
+    if (section === 'learn-css' && rest.length === 1) {
+        const topic = byId.get(rest[0])
+        if (topic) return ['learn/' + topic.file]
+    }
     if (section === 'reference') {
         const id = rest.join('/') || 'overview'
         const rule = ruleSources.find(rule => rule.id === id)
@@ -49,7 +54,8 @@ function ownText(identity: string, file: string, text: string) {
 }
 
 function hashOf(identity: string, locale: string) {
-    const sources = pageSources(identity, locale).map(file => ownText(identity, file, readFileSync(path.join(siteDir, file), 'utf8')))
+    const article = identity.startsWith('/learn-css/') && byId.get(identity.slice('/learn-css/'.length))
+    const sources = article ? [articleSource(article, locale)] : pageSources(identity, locale).map(file => ownText(identity, file, readFileSync(path.join(siteDir, file), 'utf8')))
     if (sources.some(source => !source.trim())) throw new Error(`No text for ${identity} (${locale})`)
     return createHash('sha256').update(JSON.stringify(sources)).digest('hex').slice(0, 12)
 }

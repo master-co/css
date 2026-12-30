@@ -1,0 +1,697 @@
+[
+  {
+    "id": "intrinsic-card-grid",
+    "kind": "recipe",
+    "property": "grid-template-columns",
+    "title": {
+      "en": "Fit cards to the available space",
+      "tw": "依可用空間排列卡片",
+      "cn": "根据可用空间排列卡片",
+      "ja": "空き幅に合わせてカードを並べる",
+      "ko": "공간에 맞춰 카드 배치하기",
+      "th": "จัดการ์ดให้พอดีกับพื้นที่"
+    },
+    "values": [
+      "1fr",
+      "repeat(auto-fit,minmax(min(100%,8rem),1fr))"
+    ],
+    "before": "1fr",
+    "after": "repeat(auto-fit,minmax(min(100%,8rem),1fr))",
+    "classes": "(grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr)))",
+    "html": "<section class=\"sample\"><article>A</article><article>B</article><article>C</article><article>D</article></section>",
+    "css": "section { display:grid; gap:8px; } article { background:#d7ebfc; color:#184260; padding:8px; border-radius:8px; }",
+    "related": [
+      "auto-fit",
+      "grid-template-columns",
+      "min-max-clamp"
+    ],
+    "responsive": true,
+    "height": 224,
+    "en": [
+      "Let the grid fit as many 8rem cards as the container allows. Cap the minimum at 100% so even a narrower container can hold one card.",
+      "Enable the repeating tracks and narrow the preview. With a 16px root font, two columns fit at a grid width of 264px including the gap.",
+      "Measure the grid itself. Page padding reduces its width and can move a card to the next row sooner than expected."
+    ],
+    "tw": [
+      "讓網格盡量排入寬 8rem 的卡片。最小寬度以 100% 為上限，更窄的容器也能放下一張。",
+      "啟用重複軌道並縮窄預覽。根字級為 16px 時，網格寬度達 264px 就能容納兩欄與間距。",
+      "請量測網格本身。頁面內距會縮小網格，讓卡片提早換行。"
+    ],
+    "cn": [
+      "让网格尽量排入宽 8rem 的卡片。最小宽度以 100% 为上限，更窄的容器也能放下一张。",
+      "启用重复轨道并缩窄预览。根字号为 16px 时，网格宽度达到 264px 就能容纳两列与间距。",
+      "请测量网格本身。页面内边距会缩小网格，让卡片提前换行。"
+    ],
+    "ja": [
+      "幅 8rem のカードを入るだけ並べます。最小幅の上限を 100% にすれば狭い容器にも一枚収まります。",
+      "反復トラックに変えてプレビューを狭めます。ルートの文字が 16px ならグリッド幅 264px で隙間を含め二列入ります。",
+      "グリッド自体を測ります。ページの余白で幅が減ると予想より早く折り返します。"
+    ],
+    "ko": [
+      "컨테이너에 8rem 카드를 가능한 만큼 배치합니다. 최소 너비의 상한을 100%로 두면 더 좁아도 한 장이 들어갑니다.",
+      "반복 트랙을 켜고 미리보기를 좁혀 보세요. 루트 글꼴이 16px면 그리드 너비 264px에 간격까지 두 열이 들어갑니다.",
+      "그리드 자체를 재세요. 페이지 안쪽 여백이 너비를 줄여 예상보다 일찍 줄이 바뀔 수 있습니다."
+    ],
+    "th": [
+      "ให้กริดวางการ์ดขนาด 8rem เท่าที่ใส่ได้ จำกัดความกว้างขั้นต่ำไว้ไม่เกิน 100% เพื่อให้กล่องที่แคบกว่ายังใส่ได้หนึ่งใบ",
+      "เปิดแทร็กแบบซ้ำแล้วลดความกว้างตัวอย่าง หากตัวอักษรรากมีขนาด 16px กริดกว้าง 264px จะใส่ได้สองคอลัมน์รวมช่องว่าง",
+      "วัดกริดเอง ระยะขอบในของหน้าอาจลดความกว้างจนการ์ดขึ้นแถวใหม่เร็วกว่าที่คิด"
+    ]
+  },
+  {
+    "id": "full-bleed-band",
+    "kind": "recipe",
+    "property": "grid-column-end",
+    "title": {
+      "en": "Extend one band beyond the reading column",
+      "tw": "讓色帶延伸到閱讀欄外",
+      "cn": "让色带延伸到阅读栏外",
+      "ja": "本文の両脇まで帯を広げる",
+      "ko": "본문 열 밖까지 띠 늘리기",
+      "th": "ขยายแถบสีออกนอกคอลัมน์อ่าน"
+    },
+    "values": [
+      "2",
+      "-1"
+    ],
+    "before": "2",
+    "after": "-1",
+    "classes": "(grid-column-end:-1)",
+    "html": "<main><p>A</p><aside class=\"sample\">B</aside><p>C</p></main>",
+    "css": "main { display:grid; grid-template-columns:1fr min(70%,24rem) 1fr; gap:8px 0; } p { grid-column:2; margin:0; background:#e2ebf5; color:#193c5b; } aside { grid-column-start:1; background:#276792; color:white; text-align:center; padding-block:8px; }",
+    "related": [
+      "grid-column",
+      "grid-template-columns",
+      "horizontal-scroll-vw"
+    ],
+    "responsive": true,
+    "en": [
+      "Give an article a central reading track and two equal gutters. Start the colored band at line 1 and end it at the last explicit grid line.",
+      "Compare 2 and −1. B expands from the first gutter to the full article width while A and C stay centered.",
+      "A negative line counts from the explicit grid. Additional implicit columns fall outside this span."
+    ],
+    "tw": [
+      "文章中央設閱讀欄，兩側留等寬空間。色帶從第一條格線開始，到明確網格的最後一條格線結束。",
+      "比較 2 和 −1。B 從第一道留白擴展到文章全寬，A 和 C 仍在中央。",
+      "負數會從明確網格末端倒數。額外產生的隱含欄不在這個範圍內。"
+    ],
+    "cn": [
+      "文章中央设阅读栏，两侧留等宽空间。色带从第一条网格线开始，到显式网格的最后一条线结束。",
+      "比较 2 和 −1。B 从第一道留白扩展到文章全宽，A 和 C 仍在中央。",
+      "负数从显式网格末端倒数。额外生成的隐式列不在这个范围内。"
+    ],
+    "ja": [
+      "中央の本文列の左右に同じ幅の余白を設けます。色帯はグリッド線 1 から明示グリッドの最終線まで広げます。",
+      "2 と −1 を比べます。B が左の余白から記事全幅に広がり、A と C は中央に残ります。",
+      "負の番号は明示グリッドの末尾から数えます。後からできた暗黙の列は含みません。"
+    ],
+    "ko": [
+      "가운데 본문 트랙 양옆에 같은 너비의 여백을 둡니다. 색 띠를 1번 선에서 시작해 명시적 그리드의 마지막 선까지 펼칩니다.",
+      "2와 −1을 비교하세요. B가 첫 여백에서 글 전체 너비로 늘고 A와 C는 가운데에 남습니다.",
+      "음수는 명시적 그리드 끝에서 셉니다. 추가로 생긴 암시적 열은 범위에 들어가지 않습니다."
+    ],
+    "th": [
+      "วางเนื้อหาไว้คอลัมน์กลางและให้สองข้างกว้างเท่ากัน เริ่มแถบสีที่เส้น 1 แล้วจบที่เส้นสุดท้ายของกริดที่กำหนดไว้",
+      "เปรียบเทียบ 2 กับ −1 แถบ B ขยายจากช่องข้างแรกจนเต็มความกว้างบทความ ส่วน A และ C ยังอยู่กลางหน้า",
+      "เลขติดลบนับจากท้ายกริดที่กำหนดไว้ คอลัมน์ที่สร้างเพิ่มโดยอัตโนมัติจะอยู่นอกช่วงนี้"
+    ],
+    "source": "https://drafts.csswg.org/css-grid-2/#propdef-grid-column-end"
+  },
+  {
+    "id": "center-dialog",
+    "kind": "recipe",
+    "property": "place-items",
+    "title": {
+      "en": "Center a dialog panel inside an overlay",
+      "tw": "在遮罩中置中對話框面板",
+      "cn": "在遮罩中居中对话框面板",
+      "ja": "オーバーレイの中央にダイアログを置く",
+      "ko": "오버레이 중앙에 대화상자 놓기",
+      "th": "จัดแผงกล่องโต้ตอบกลางพื้นซ้อน"
+    },
+    "values": [
+      "start",
+      "center"
+    ],
+    "before": "start",
+    "after": "center",
+    "classes": "(place-items:center)",
+    "html": "<section class=\"sample\"><article>◈ 24</article></section>",
+    "css": "section { display:grid; min-height:140px; background:#e2edf8; } article { box-sizing:border-box; width:min(85%,14rem); padding:18px; background:white; color:#194367; border-radius:12px; }",
+    "related": [
+      "align-items",
+      "justify-items",
+      "position"
+    ],
+    "responsive": true,
+    "en": [
+      "Make the overlay a grid and center its panel on both axes. Limit the panel width to leave a gutter on small screens.",
+      "Select center and resize the preview. The panel stays centered within the shaded area even when its own width stops growing.",
+      "This example handles placement. For a modal, use a native dialog opened with showModal() and provide a way to close it."
+    ],
+    "tw": [
+      "把遮罩設為網格，在兩軸上置中面板。限制面板寬度，讓小螢幕兩側仍有留白。",
+      "選擇 center 並調整預覽寬度。即使面板不再變寬，也會留在底色區中央。",
+      "這裡示範定位。需要強制回應的對話框時，可用 showModal() 開啟原生 dialog，並提供關閉方式。"
+    ],
+    "cn": [
+      "把遮罩设为网格，在两个轴上居中面板。限制面板宽度，让小屏幕两侧仍有留白。",
+      "选择 center 并调整预览宽度。即使面板不再变宽，也会留在背景色区域中央。",
+      "这里演示定位。需要模态对话框时，可用 showModal() 打开原生 dialog，并提供关闭方式。"
+    ],
+    "ja": [
+      "オーバーレイをグリッドにして両軸でパネルを揃えます。狭い画面にも余白が残るよう幅を制限します。",
+      "center を選んでプレビュー幅を変えます。パネルが最大幅に達した後も色の付いた領域の中央に残ります。",
+      "この例は配置用です。モーダルには標準の dialog を showModal() で開き、閉じる手段を用意します。"
+    ],
+    "ko": [
+      "오버레이를 그리드로 만들고 양축에서 패널을 가운데 정렬합니다. 작은 화면에 여백이 남도록 너비를 제한합니다.",
+      "center를 고르고 미리보기 크기를 바꾸세요. 패널 너비가 더 늘지 않아도 색 영역의 중앙을 유지합니다.",
+      "이 예는 배치만 다룹니다. 모달은 기본 dialog를 showModal()로 열고 닫을 방법을 제공하세요."
+    ],
+    "th": [
+      "ใช้กริดกับพื้นซ้อนแล้วจัดแผงตรงกลางทั้งสองแกน จำกัดความกว้างเพื่อเหลือช่องด้านข้างบนจอเล็ก",
+      "เลือก center แล้วปรับความกว้างตัวอย่าง แผงยังอยู่กลางพื้นที่สีแม้จะกว้างเต็มขนาดที่กำหนดแล้ว",
+      "ตัวอย่างนี้แสดงการจัดวาง หากใช้หน้าต่างโมดัลให้เปิด dialog ด้วย showModal() และเตรียมวิธีปิดไว้"
+    ]
+  },
+  {
+    "id": "split-toolbar",
+    "kind": "recipe",
+    "property": "margin-inline-start",
+    "title": {
+      "en": "Split a toolbar into two groups",
+      "tw": "把工具列分成兩組",
+      "cn": "把工具栏分成两组",
+      "ja": "ツールバーを二つの組に分ける",
+      "ko": "도구 모음을 두 그룹으로 나누기",
+      "th": "แยกแถบเครื่องมือเป็นสองกลุ่ม"
+    },
+    "values": [
+      "0",
+      "auto"
+    ],
+    "before": "0",
+    "after": "auto",
+    "classes": "mxs-auto",
+    "html": "<header><kbd>←</kbd><kbd>→</kbd><kbd class=\"sample\">＋</kbd><kbd>⋯</kbd></header>",
+    "css": "header { display:flex; gap:6px; background:#dcebf9; padding:8px; } kbd { background:white; color:#20476b; padding:6px 9px; border-radius:6px; }",
+    "related": [
+      "justify-content",
+      "margin-inline-start",
+      "direction"
+    ],
+    "responsive": true,
+    "en": [
+      "Use one flex row. Give the first item of the trailing group an automatic inline-start margin so it takes up spare space.",
+      "Choose auto. The plus and menu keys move together, keeping the 6px gap inside each group. Narrow the preview to watch the middle space shrink.",
+      "When space runs out the automatic margin falls to zero. Let long toolbars wrap or group lower-priority actions in a menu."
+    ],
+    "tw": [
+      "使用一列 Flex。在後半組的第一項設定會吸收剩餘空間的行內起點自動外距。",
+      "選擇 auto。加號和選單鍵一起移動，組內保留 6px 間距。縮窄預覽，觀察中間空間縮小。",
+      "空間用盡時，自動外距會降到零。較長的工具列可以換行，或把次要操作收入選單。"
+    ],
+    "cn": [
+      "使用一行 Flex。在后半组的第一项设置能吸收剩余空间的行内起点自动外边距。",
+      "选择 auto。加号和菜单键一起移动，组内保留 6px 间距。缩窄预览，观察中间空间缩小。",
+      "空间用尽时，自动外边距会降到零。较长的工具栏可以换行，或把次要操作收入菜单。"
+    ],
+    "ja": [
+      "一行の Flex で後半の先頭にインライン始端の自動マージンを付け、余った幅を吸収させます。",
+      "auto を選ぶとプラスとメニューが一緒に移動し、組の中は 6px 間隔を保ちます。プレビューを狭めると中央の余白が縮みます。",
+      "空きがなくなると自動マージンはゼロです。長い場合は折り返すか優先度の低い操作をメニューにまとめます。"
+    ],
+    "ko": [
+      "Flex 한 줄에서 뒤쪽 그룹의 첫 항목에 인라인 시작 자동 여백을 주어 남는 공간을 채웁니다.",
+      "auto를 선택하면 더하기와 메뉴 키가 함께 움직이며 그룹 안의 6px 간격을 유지합니다. 미리보기를 좁히면 가운데 공간이 줄어듭니다.",
+      "남는 공간이 없으면 자동 여백은 0이 됩니다. 긴 도구 모음은 줄바꿈을 허용하거나 부가 기능을 메뉴에 넣으세요."
+    ],
+    "th": [
+      "ใช้ Flex แถวเดียว ให้รายการแรกของกลุ่มหลังรับพื้นที่ว่างด้วยระยะขอบนอกอัตโนมัติด้านต้นอินไลน์",
+      "เลือก auto ปุ่มบวกและเมนูจะย้ายไปด้วยกันโดยช่องว่างในกลุ่มยังเป็น 6px ลดความกว้างตัวอย่างเพื่อดูช่องกลางหดตัว",
+      "เมื่อพื้นที่หมดระยะอัตโนมัติจะเหลือศูนย์ แถบที่ยาวควรขึ้นบรรทัดใหม่หรือย้ายคำสั่งรองไปไว้ในเมนู"
+    ]
+  },
+  {
+    "id": "responsive-sidebar",
+    "kind": "recipe",
+    "property": "flex-wrap",
+    "title": {
+      "en": "Stack a sidebar when the article needs room",
+      "tw": "閱讀空間不足時堆疊側欄",
+      "cn": "阅读空间不足时堆叠侧栏",
+      "ja": "幅に応じてサイドバーと本文を縦に並べる",
+      "ko": "본문이 좁아지면 사이드바와 쌓기",
+      "th": "ซ้อนแถบข้างเมื่อเนื้อหาต้องการพื้นที่"
+    },
+    "values": [
+      "nowrap",
+      "wrap"
+    ],
+    "before": "nowrap",
+    "after": "wrap",
+    "classes": "flex-wrap",
+    "html": "<section class=\"sample\"><aside>A</aside><article>B</article></section>",
+    "css": "section { display:flex; gap:12px; } aside, article { box-sizing:border-box; padding:14px; color:#20416a; background:#d9eaff; } aside { flex:1 1 8rem; } article { flex:3 1 14rem; background:#e5e8fb; }",
+    "related": [
+      "flex-basis",
+      "flex-grow",
+      "intrinsic-card-grid"
+    ],
+    "responsive": true,
+    "en": [
+      "Give the sidebar and article preferred widths with flex-basis. Allow wrapping so the article can claim its own row when the pair no longer fits.",
+      "Select wrap. At a 16px root font, 128px plus 224px and a 12px gap need 364px. Below that width B drops below A.",
+      "Keep the source order useful when stacked. Reversing the visual order alone leaves the keyboard sequence unchanged."
+    ],
+    "tw": [
+      "用 flex-basis 指定側欄與文章的理想寬度。允許換行，讓兩者放不下時文章能獨占一列。",
+      "選擇 wrap。根字級 16px 時，128px 加 224px 和 12px 間距需要 364px。低於這個寬度，B 會移到 A 下方。",
+      "堆疊後的原始碼順序也要合理。只反轉畫面順序不會改變鍵盤操作次序。"
+    ],
+    "cn": [
+      "用 flex-basis 指定侧栏和文章的理想宽度。允许换行，让两者放不下时文章能独占一行。",
+      "选择 wrap。根字号 16px 时，128px 加 224px 和 12px 间距需要 364px。低于这个宽度，B 会移到 A 下方。",
+      "堆叠后的源码顺序也要合理。只反转视觉顺序不会改变键盘操作次序。"
+    ],
+    "ja": [
+      "サイドバーと本文の基準幅を flex-basis で決め、両方が収まらないときは本文を次の行に送ります。",
+      "wrap を選びます。ルート文字が 16px なら 128px と 224px に隙間 12px を加えた 364px が必要です。それより狭いと B が A の下へ移ります。",
+      "縦に並べても自然なソース順にします。見た目だけ反転してもキーボード操作の順序は変わりません。"
+    ],
+    "ko": [
+      "사이드바와 본문의 기준 너비를 flex-basis로 지정하세요. 둘이 들어가지 않으면 본문이 한 줄을 차지하도록 줄바꿈을 허용합니다.",
+      "wrap을 선택하세요. 루트 글꼴 16px에서 128px와 224px, 간격 12px를 합하면 364px입니다. 더 좁아지면 B가 A 아래로 갑니다.",
+      "쌓였을 때도 소스 순서가 자연스러워야 합니다. 화면 순서만 바꿔도 키보드 순서는 유지됩니다."
+    ],
+    "th": [
+      "ใช้ flex-basis ตั้งความกว้างที่ต้องการของแถบข้างกับบทความ อนุญาตให้ขึ้นแถวใหม่เมื่อวางคู่กันไม่พอ",
+      "เลือก wrap ถ้าตัวอักษรรากมีขนาด 16px ความกว้าง 128px กับ 224px และช่องว่าง 12px รวมเป็น 364px เมื่อแคบกว่านี้ B จะอยู่ใต้ A",
+      "เรียงโค้ดให้เหมาะกับการซ้อนด้วย การสลับเฉพาะภาพไม่เปลี่ยนลำดับแป้นพิมพ์"
+    ]
+  },
+  {
+    "id": "sticky-footer",
+    "kind": "recipe",
+    "property": "grid-template-rows",
+    "title": {
+      "en": "Keep a short page’s footer at the bottom",
+      "tw": "讓短頁面的頁尾貼底",
+      "cn": "让短页面的页脚贴底",
+      "ja": "短いページのフッターを下端に置く",
+      "ko": "짧은 페이지의 바닥글을 아래에 두기",
+      "th": "วางท้ายหน้าที่มีเนื้อหาสั้นไว้ด้านล่าง"
+    },
+    "values": [
+      "auto auto auto",
+      "auto 1fr auto"
+    ],
+    "before": "auto auto auto",
+    "after": "auto 1fr auto",
+    "classes": "(grid-template-rows:auto_1fr_auto)",
+    "html": "<section class=\"sample\"><header>A</header><main>B</main><footer>C</footer></section>",
+    "css": "body { margin:12px; } section { display:grid; align-content:start; min-height:calc(100dvh - 24px); } header, footer { background:#d8e9fb; color:#15395a; padding:6px; } main { padding:6px; }",
+    "related": [
+      "min-height",
+      "grid-template-rows",
+      "position"
+    ],
+    "responsive": true,
+    "en": [
+      "Give a three-row grid a minimum viewport height and let the middle row absorb free space. The footer stays in normal flow.",
+      "Switch to the flexible middle row. C reaches the bottom of the preview while A and B stay at the top. The 24px subtraction accounts for body margins.",
+      "Use a minimum height so longer content can push the footer down. A fixed footer could cover the last lines."
+    ],
+    "tw": [
+      "讓三列網格的最小高度配合檢視區，中間列吸收多餘空間。頁尾仍在正常排版流程中。",
+      "切換為彈性中間列。C 到達預覽底部，A 和 B 留在上方。扣掉的 24px 是 body 上下外距。",
+      "最小高度可讓較長內容把頁尾往下推。固定定位的頁尾可能蓋住最後幾行。"
+    ],
+    "cn": [
+      "让三行网格的最小高度适应视口，中间行吸收多余空间。页脚仍在正常布局流中。",
+      "切换为弹性中间行。C 到达预览底部，A 和 B 留在上方。扣掉的 24px 是 body 上下外边距。",
+      "最小高度可让较长内容把页脚往下推。固定定位的页脚可能盖住最后几行。"
+    ],
+    "ja": [
+      "三行のグリッドに表示領域に合わせた最小の高さを与え、中央の行に余りを配ります。フッターは通常の流れに残ります。",
+      "中央の行を伸縮させると C が下端に移り、A と B は上に残ります。24px 引くのは body の上下のマージン分です。",
+      "最小の高さなら長い本文でフッターが下がります。固定配置では末尾の行が隠れる場合があります。"
+    ],
+    "ko": [
+      "세 행 그리드의 최소 높이를 뷰포트에 맞추고 가운데 행에 남는 공간을 줍니다. 바닥글은 일반 흐름에 남습니다.",
+      "가운데 행을 유연하게 바꾸면 C가 아래에 닿고 A와 B는 위에 남습니다. 24px는 body의 위아래 바깥 여백만큼 뺀 값입니다.",
+      "최소 높이를 쓰면 긴 본문이 바닥글을 아래로 밀 수 있습니다. 고정 배치하면 마지막 줄이 가려질 수 있습니다."
+    ],
+    "th": [
+      "ตั้งความสูงขั้นต่ำของกริดสามแถวตามวิวพอร์ต ให้แถวกลางรับพื้นที่ว่างโดยท้ายหน้ายังอยู่ในผังปกติ",
+      "เปลี่ยนเป็นแถวกลางยืดหยุ่น C จะลงถึงขอบล่าง ส่วน A และ B ยังอยู่ด้านบน ระยะ 24px ที่ลบออกคือขอบนอกบนและล่างของ body",
+      "ความสูงขั้นต่ำช่วยให้เนื้อหายาวดันท้ายหน้าลงได้ หากตรึงตำแหน่งอาจบังบรรทัดสุดท้าย"
+    ]
+  },
+  {
+    "id": "media-object",
+    "kind": "recipe",
+    "property": "align-items",
+    "title": {
+      "en": "Align an avatar with a message",
+      "tw": "讓頭像對齊訊息頂端",
+      "cn": "让头像对齐消息顶部",
+      "ja": "アバターをメッセージの上端に揃える",
+      "ko": "아바타를 메시지 위쪽에 맞추기",
+      "th": "จัดรูปประจำตัวให้ตรงขอบบนของข้อความ"
+    },
+    "values": [
+      "center",
+      "start"
+    ],
+    "before": "center",
+    "after": "start",
+    "classes": "items-start",
+    "html": "<article class=\"sample\"><b>AL</b><p>01<br>02<br>03<br>04</p></article>",
+    "css": "article { display:grid; grid-template-columns:44px minmax(0,1fr); gap:12px; } b { border-radius:50%; background:#c5e4fc; color:#13416a; text-align:center; line-height:44px; } p { margin:0; background:#e3f0fb; color:#19476b; padding:8px; overflow-wrap:anywhere; }",
+    "related": [
+      "align-items",
+      "grid-template-columns",
+      "overflow-wrap"
+    ],
+    "responsive": true,
+    "en": [
+      "Reserve one fixed grid track for the avatar and give the message a flexible track. Align both items at the start of the row.",
+      "Switch from center to start. The avatar moves from halfway down the four-line message to its top edge and keeps its 44px diameter.",
+      "Try a long URL in the message. A zero track minimum lets the column shrink and overflow-wrap breaks the text inside it."
+    ],
+    "tw": [
+      "為頭像保留固定寬度的網格軌道，把彈性軌道留給訊息。將兩者對齊列的起點。",
+      "從 center 切到 start。頭像會從四行訊息的中央移到頂端，直徑維持 44px。",
+      "試著放入長網址。軌道最小值為零可讓欄位縮小，overflow-wrap 則讓文字在欄內換行。"
+    ],
+    "cn": [
+      "为头像保留固定宽度的网格轨道，把弹性轨道留给消息。将两者对齐行的起点。",
+      "从 center 切到 start。头像会从四行消息的中央移到顶部，直径保持 44px。",
+      "试着放入长网址。轨道最小值为零可让列缩小，overflow-wrap 则让文字在列内换行。"
+    ],
+    "ja": [
+      "アバターには固定幅の列、本文には伸縮する列を割り当て、両方を行の始端に揃えます。",
+      "center から start に変えるとアバターが四行の本文の中央から上端へ移り、直径は 44px のままです。",
+      "長い URL を入れて試します。最小幅がゼロなら列が縮み、overflow-wrap で中の文字が折り返せます。"
+    ],
+    "ko": [
+      "아바타에는 고정 너비의 트랙을, 메시지에는 유연한 트랙을 주고 두 항목을 행 시작에 맞춥니다.",
+      "center에서 start로 바꾸면 아바타가 네 줄 메시지의 중간에서 위쪽으로 이동합니다. 지름은 44px로 유지됩니다.",
+      "긴 URL을 넣어 보세요. 트랙의 최솟값이 0이면 열이 줄어들고 overflow-wrap은 안에서 글자를 줄바꿈합니다."
+    ],
+    "th": [
+      "จองคอลัมน์กว้างคงที่ให้รูปและให้ข้อความใช้คอลัมน์ยืดหยุ่น จัดทั้งคู่ไว้ต้นแถว",
+      "เปลี่ยน center เป็น start รูปจะเลื่อนจากกลางข้อความสี่บรรทัดไปอยู่ด้านบน โดยเส้นผ่านศูนย์กลางยังเป็น 44px",
+      "ลองใส่ URL ยาว ค่าต่ำสุดของแทร็กที่เป็นศูนย์ช่วยให้คอลัมน์หด ส่วน overflow-wrap ตัดข้อความภายใน"
+    ]
+  },
+  {
+    "id": "equal-card-actions",
+    "kind": "recipe",
+    "property": "margin-top",
+    "title": {
+      "en": "Line up actions on uneven cards",
+      "tw": "對齊內容長短不同的卡片操作區",
+      "cn": "对齐内容长短不同的卡片操作区",
+      "ja": "内容の長さが違うカードの操作欄を揃える",
+      "ko": "내용 길이가 다른 카드의 작업 영역 맞추기",
+      "th": "จัดแถบคำสั่งบนการ์ดที่มีเนื้อหายาวต่างกัน"
+    },
+    "values": [
+      "0",
+      "auto"
+    ],
+    "before": "0",
+    "after": "auto",
+    "classes": "mt-auto",
+    "html": "<section><article>A<footer class=\"sample\">＋</footer></article><article>B<br>C<br>D<footer class=\"sample\">＋</footer></article></section>",
+    "css": "section { display:grid; grid-template-columns:1fr 1fr; gap:12px; } article { display:flex; flex-direction:column; background:#e0effb; color:#1b4162; padding:10px; } footer { text-align:center; padding:6px; background:#c2e0fc; }",
+    "related": [
+      "flex-direction",
+      "align-items",
+      "subgrid-pricing"
+    ],
+    "en": [
+      "Stretch cards to the same grid row height. Inside each card, use a column flex layout and let the footer’s top margin absorb spare height.",
+      "Select auto. The first plus moves down to match the second. The extra space stays between A and its action.",
+      "If the margin stays at zero, check that the outer grid still stretches the cards. Content-height cards have no spare height."
+    ],
+    "tw": [
+      "將同列卡片拉成等高。卡片內使用直向 Flex 排列，讓頁尾的上外距吸收剩餘高度。",
+      "選擇 auto。第一個加號往下移，與第二個對齊。多餘空間留在 A 與操作區之間。",
+      "若外距一直是零，檢查外層網格是否仍會拉伸卡片。高度只跟著內容的卡片沒有剩餘空間。"
+    ],
+    "cn": [
+      "让同一行的卡片拉伸到等高。卡片内使用纵向 Flex 布局，让底部操作区的上外边距吸收剩余高度。",
+      "选择 auto。第一个加号下移，与第二个对齐。多余空间留在 A 和操作区之间。",
+      "若外边距一直为零，检查外层网格是否仍会拉伸卡片。高度仅由内容决定的卡片没有剩余空间。"
+    ],
+    "ja": [
+      "同じ行のカードを等しい高さに伸ばします。各カードの中は縦向きの Flex にしてフッターの上マージンに余りを配ります。",
+      "auto を選ぶと最初のプラスが下がり、二つ目と揃います。余白は A と操作欄の間に残ります。",
+      "マージンがゼロなら外側のグリッドがカードを伸ばしているか確認します。内容に合う高さだけでは余りが生まれません。"
+    ],
+    "ko": [
+      "같은 그리드 행의 카드를 동일한 높이로 늘립니다. 카드 안은 세로 Flex로 정렬하고 바닥글의 위쪽 바깥 여백에 남는 높이를 줍니다.",
+      "auto를 고르면 첫 더하기 기호가 내려와 두 번째와 정렬됩니다. 여유 공간은 A와 작업 영역 사이에 남습니다.",
+      "여백이 0이면 바깥 그리드가 카드를 늘리는지 확인하세요. 내용만큼만 높은 카드에는 여유 공간이 없습니다."
+    ],
+    "th": [
+      "ยืดการ์ดในแถวกริดให้สูงเท่ากัน ใช้ Flex แนวตั้งภายในการ์ดและให้ระยะขอบนอกด้านบนของส่วนท้ายรับความสูงที่เหลือ",
+      "เลือก auto เครื่องหมายบวกแรกจะเลื่อนลงมาตรงกับอันที่สอง ที่ว่างยังอยู่ระหว่าง A กับแถบคำสั่ง",
+      "ถ้าระยะยังเป็นศูนย์ให้ตรวจว่ากริดด้านนอกยืดการ์ดหรือไม่ การ์ดที่สูงพอดีเนื้อหาจะไม่มีพื้นที่เหลือ"
+    ]
+  },
+  {
+    "id": "holy-grail-layout",
+    "kind": "recipe",
+    "property": "grid-template-columns",
+    "title": {
+      "en": "Build a three-column page with full-width ends",
+      "tw": "建立頁首頁尾滿版的三欄頁面",
+      "cn": "构建页眉页脚通栏的三列页面",
+      "ja": "上下を全幅にした三列ページを作る",
+      "ko": "위아래가 전체 폭인 세 열 페이지 만들기",
+      "th": "สร้างหน้าสามคอลัมน์ที่ส่วนหัวและท้ายเต็มความกว้าง"
+    },
+    "values": [
+      "1fr 1fr 1fr",
+      "3rem minmax(0,1fr) 3rem"
+    ],
+    "before": "1fr 1fr 1fr",
+    "after": "3rem minmax(0,1fr) 3rem",
+    "classes": "(grid-template-columns:3rem_minmax(0,1fr)_3rem)",
+    "html": "<div class=\"sample\"><header>A</header><nav>B</nav><main>C</main><aside>D</aside><footer>E</footer></div>",
+    "css": "div { display:grid; gap:6px; } div > * { padding:6px; text-align:center; background:#dbeafa; color:#183b5d; overflow-wrap:anywhere; } header, footer { grid-column:1 / -1; } main { background:#c0e7ed; }",
+    "related": [
+      "grid-template-columns",
+      "grid-column",
+      "responsive-sidebar"
+    ],
+    "responsive": true,
+    "en": [
+      "Span the header and footer across every column. Fix the two rails and give the main region the remaining width.",
+      "Select the unequal tracks. Resize the preview. Only C absorbs the width change in the middle row, while A and E keep spanning the page.",
+      "When the rails leave too little room to read, switch to a single column and let the regions follow their source order."
+    ],
+    "tw": [
+      "讓頁首和頁尾橫跨所有欄。固定兩側欄寬，將剩餘寬度交給主要內容。",
+      "選擇不等寬軌道並調整預覽大小。中間列只有 C 隨寬度伸縮，A 和 E 仍橫跨整頁。",
+      "若兩側欄讓閱讀空間太窄，請切成單欄，讓各區依原始碼順序排列。"
+    ],
+    "cn": [
+      "让页眉和页脚横跨所有列。固定两侧列宽，把剩余宽度交给主要内容。",
+      "选择不等宽轨道并调整预览大小。中间行只有 C 随宽度伸缩，A 和 E 仍横跨整页。",
+      "若两侧栏让阅读空间太窄，请切成单列，让各区按源码顺序排列。"
+    ],
+    "ja": [
+      "ヘッダーとフッターを全列にまたがらせます。両端の列を固定し、残りを本文に割り当てます。",
+      "不均等な列に切り替えて幅を変えます。中央の行では C だけが伸縮し、A と E は全幅を保ちます。",
+      "両側の列で本文が狭くなりすぎたら一列に切り替え、ソースの順に並べます。"
+    ],
+    "ko": [
+      "머리글과 바닥글이 모든 열을 차지하게 합니다. 양옆 열을 고정하고 본문에 남은 너비를 줍니다.",
+      "너비가 다른 트랙을 선택하고 미리보기 크기를 바꾸세요. 가운데 행은 C만 늘고 줄며 A와 E는 전체 폭을 유지합니다.",
+      "양옆 열 때문에 읽을 공간이 부족하면 한 열로 전환하고 소스 순서대로 배치하세요."
+    ],
+    "th": [
+      "ให้ส่วนหัวและท้ายครอบทุกคอลัมน์ กำหนดความกว้างด้านข้างทั้งสองไว้แล้วให้พื้นที่ที่เหลือแก่เนื้อหาหลัก",
+      "เลือกแทร็กกว้างต่างกันแล้วปรับขนาดตัวอย่าง ในแถวกลางมีเพียง C ที่ยืดหด ส่วน A และ E ยังเต็มหน้า",
+      "เมื่อพื้นที่อ่านแคบเกินไป ให้เปลี่ยนเป็นคอลัมน์เดียวและเรียงส่วนต่าง ๆ ตามลำดับโค้ด"
+    ]
+  },
+  {
+    "id": "masonry-columns",
+    "kind": "recipe",
+    "property": "break-inside",
+    "title": {
+      "en": "Flow uneven cards through columns",
+      "tw": "讓高低不同的卡片分欄排列",
+      "cn": "让高度不同的卡片分栏排列",
+      "ja": "高さの違うカードを段組みで並べる",
+      "ko": "높이가 다른 카드를 다단으로 배치하기",
+      "th": "เรียงการ์ดสูงต่างกันเป็นหลายคอลัมน์"
+    },
+    "values": [
+      "auto",
+      "avoid"
+    ],
+    "before": "auto",
+    "after": "avoid",
+    "classes": "(break-inside:avoid)",
+    "html": "<section><article class=\"sample\">A<br>A</article><article class=\"sample\">B<br>B<br>B<br>B</article><article class=\"sample\">C</article><article class=\"sample\">D</article></section>",
+    "css": "section { columns:2; column-gap:10px; line-height:18px; } article { background:#cde7fa; color:#193b63; padding:4px; margin-bottom:6px; border-radius:5px; }",
+    "related": [
+      "columns",
+      "break-before",
+      "dense-reading-order"
+    ],
+    "en": [
+      "Set two text columns and discourage breaks inside each card. Short and tall items follow column reading order.",
+      "Choose avoid. The four lines of B stay together even if balancing leaves space under A.",
+      "Column flow continues downward before moving across. Use a row-based grid to compare neighbors in a sequence."
+    ],
+    "tw": [
+      "使用雙欄排版，盡量避免卡片在內部分欄。高低不同的項目會依欄位閱讀順序排列。",
+      "選擇 avoid。B 的四行會留在一起，即使平衡欄高會在 A 下方留下空間。",
+      "內容會先往下再換欄。若想依序橫向比較相鄰項目，請改用逐列排列的網格。"
+    ],
+    "cn": [
+      "使用双栏排版，尽量避免从卡片内部分栏。高低不同的项目会按分栏阅读顺序排列。",
+      "选择 avoid。B 的四行会留在一起，即使平衡栏高会在 A 下方留下空间。",
+      "内容先向下再换栏。若想依次横向比较相邻项目，请改用逐行排列的网格。"
+    ],
+    "ja": [
+      "二段組みにしてカードの途中で分割しないよう指定します。高さが違っても段の読み順に並びます。",
+      "avoid を選ぶと段の高さを揃えるために A の下に余白ができても B の四行はまとまります。",
+      "段組みでは下まで進んでから次の段に移ります。横に順に比較するなら行単位のグリッドを使います。"
+    ],
+    "ko": [
+      "두 단을 만들고 카드 내부에서 단이 나뉘는 것을 피합니다. 높이가 다른 항목이 단의 읽기 순서대로 채워집니다.",
+      "avoid를 고르면 단 높이를 맞추느라 A 아래에 여백이 생겨도 B의 네 줄은 함께 남습니다.",
+      "다단은 아래로 읽은 뒤 옆으로 갑니다. 순서대로 옆 항목을 비교하려면 행 단위 그리드를 쓰세요."
+    ],
+    "th": [
+      "ตั้งข้อความสองคอลัมน์แล้วให้หลีกเลี่ยงการตัดกลางการ์ด รายการสูงต่ำจะเรียงตามลำดับอ่านแต่ละคอลัมน์",
+      "เลือก avoid ข้อความสี่บรรทัดของ B จะอยู่ด้วยกัน แม้การปรับสมดุลคอลัมน์จะเหลือที่ว่างใต้ A",
+      "เนื้อหาไหลลงก่อนข้ามคอลัมน์ หากต้องการเทียบรายการข้างกันตามลำดับให้ใช้กริดเรียงเป็นแถว"
+    ]
+  },
+  {
+    "id": "subgrid-pricing",
+    "kind": "recipe",
+    "property": "grid-template-rows",
+    "title": {
+      "en": "Align prices across plan cards",
+      "tw": "跨方案卡片對齊價格",
+      "cn": "跨方案卡片对齐价格",
+      "ja": "プランカード間で価格を揃える",
+      "ko": "요금제 카드 간 가격 맞추기",
+      "th": "จัดราคาในการ์ดแพ็กเกจให้ตรงกัน"
+    },
+    "values": [
+      "auto auto auto",
+      "subgrid"
+    ],
+    "before": "auto auto auto",
+    "after": "subgrid",
+    "classes": "(grid-template-rows:subgrid)",
+    "html": "<section><article class=\"sample\"><b>A</b><strong>$8</strong><span>01<br>02</span></article><article class=\"sample\"><b>B<br>＋</b><strong>$12</strong><span>03</span></article></section>",
+    "css": "section { display:grid; grid-template-columns:1fr 1fr; gap:6px; } article { grid-row:span 3; display:grid; background:#e2f0fa; color:#173456; padding:8px; } strong { color:#174e95; }",
+    "related": [
+      "grid-template-rows",
+      "grid-row",
+      "equal-card-actions"
+    ],
+    "en": [
+      "Make each card span three parent rows. Let its nested grid reuse those rows for the name, price and details.",
+      "Switch to subgrid. A taller name in B pushes both prices down to the same line, while A’s two details share the last row with B’s single detail.",
+      "Count the child tracks before setting the parent span. A subgrid cannot create extra implicit tracks on its shared axis."
+    ],
+    "tw": [
+      "讓每張卡片跨越父網格的三列，再讓內層網格共用這三列，依序放名稱、價格與細節。",
+      "切到 subgrid。B 較高的名稱讓兩個價格一起下移到同一行。A 的兩行細節和 B 的單行細節共用最後一列。",
+      "指定跨度前先數清楚所需軌道。子網格無法在共用軸上新增隱含軌道。"
+    ],
+    "cn": [
+      "让每张卡片跨越父网格的三行，再让内层网格共享这三行，依次放名称、价格和详情。",
+      "切到 subgrid。B 较高的名称让两个价格一起下移到同一行。A 的两行详情和 B 的单行详情共享最后一行。",
+      "指定跨度前先数清楚所需轨道。子网格无法在共享轴上新增隐式轨道。"
+    ],
+    "ja": [
+      "各カードに親の三行を割り当て、内側のグリッドもその行を名前、価格、詳細に使います。",
+      "subgrid にすると B の長い名前で両方の価格が下がり、同じ行に揃います。最後の行には A の二行と B の一行が入ります。",
+      "必要な行数を数えてから範囲を決めます。共有する軸に暗黙のトラックは追加できません。"
+    ],
+    "ko": [
+      "각 카드가 부모 그리드의 세 행을 차지하게 하고 내부 그리드가 이름, 가격, 상세 내용에 그 행을 공유하도록 합니다.",
+      "subgrid를 고르면 B의 긴 이름 때문에 두 가격이 함께 내려와 정렬됩니다. A의 두 줄과 B의 한 줄이 마지막 행을 공유합니다.",
+      "필요한 트랙 수를 먼저 세세요. 하위 그리드는 공유 축에 암시적 트랙을 추가할 수 없습니다."
+    ],
+    "th": [
+      "ให้การ์ดแต่ละใบครอบสามแถวของกริดแม่ แล้วให้กริดภายในใช้แถวเดียวกันวางชื่อ ราคา และรายละเอียด",
+      "เลือก subgrid ชื่อที่สูงกว่าใน B จะดันราคาทั้งสองลงมาที่บรรทัดเดียวกัน รายละเอียดสองบรรทัดของ A กับหนึ่งบรรทัดของ B ใช้แถวสุดท้ายร่วมกัน",
+      "นับจำนวนแทร็กที่ต้องใช้ก่อนกำหนดช่วง กริดย่อยไม่สามารถเพิ่มแทร็กอัตโนมัติในแกนที่ใช้ร่วมกันได้"
+    ]
+  },
+  {
+    "id": "responsive-nav",
+    "kind": "recipe",
+    "property": "flex-wrap",
+    "title": {
+      "en": "Wrap a navigation row without hiding links",
+      "tw": "讓導覽換行並保留所有連結",
+      "cn": "让导航换行并保留所有链接",
+      "ja": "リンクを隠さずナビゲーションを折り返す",
+      "ko": "링크를 숨기지 않고 탐색 메뉴 줄바꿈하기",
+      "th": "ขึ้นแถวใหม่โดยไม่ซ่อนลิงก์นำทาง"
+    },
+    "values": [
+      "nowrap",
+      "wrap"
+    ],
+    "before": "nowrap",
+    "after": "wrap",
+    "classes": "flex-wrap",
+    "html": "<nav class=\"sample\"><a href=\"#n1\" id=\"n1\">01</a><a href=\"#n2\" id=\"n2\">02</a><a href=\"#n3\" id=\"n3\">03</a><a href=\"#n4\" id=\"n4\">04</a></nav>",
+    "css": "nav { display:flex; gap:8px; } a { flex:1 1 6rem; padding-block:10px; background:#e3f0fa; color:#194578; text-align:center; } a:target { font-weight:bold; }",
+    "related": [
+      "gap",
+      "flex-basis",
+      "split-toolbar"
+    ],
+    "responsive": true,
+    "en": [
+      "Let each link request 6rem and grow into leftover space. Wrap the row to preserve comfortable widths when space runs short.",
+      "Narrow the preview, then select wrap. At 240px the four links form two rows. Tab through them in source order.",
+      "Each flex line shares its space independently. A lone last link may stretch across the row. Cap its width if that looks like a separate action."
+    ],
+    "tw": [
+      "每個連結先要求 6rem，再分配剩餘空間。寬度不足就換行，保留好操作的寬度。",
+      "縮窄預覽後選擇 wrap。寬度 240px 時，四個連結會分成兩列。用 Tab 依原始碼順序逐一移動。",
+      "每一列獨立分配空間。若最後只剩一個連結，可能會占滿整列。若看起來像獨立操作，可限制最大寬度。"
+    ],
+    "cn": [
+      "每个链接先要求 6rem，再分配剩余空间。宽度不足就换行，保留方便操作的宽度。",
+      "缩窄预览后选择 wrap。宽度 240px 时，四个链接会分成两行。用 Tab 按源码顺序逐一移动。",
+      "每行独立分配空间。若最后只剩一个链接，可能会占满整行。若看起来像单独的操作，可限制最大宽度。"
+    ],
+    "ja": [
+      "各リンクの基準幅を 6rem にして余りを配ります。幅が足りないときに折り返せば無理に狭めずに済みます。",
+      "プレビューを狭めて wrap を選びます。240px では四つのリンクが二行になります。Tab でソース順に移動します。",
+      "余りは行ごとに配られます。最後の一つが全幅になって別の操作に見える場合は最大幅を制限します。"
+    ],
+    "ko": [
+      "각 링크의 기준 너비를 6rem으로 두고 남는 공간을 나눕니다. 자리가 부족하면 줄을 바꿔 편안한 너비를 유지하세요.",
+      "미리보기를 좁히고 wrap을 고르세요. 240px에서는 링크 네 개가 두 줄이 됩니다. Tab으로 소스 순서를 따라가세요.",
+      "각 줄은 공간을 따로 배분합니다. 마지막 링크 하나가 줄을 채워 다른 동작처럼 보이면 최대 너비를 제한하세요."
+    ],
+    "th": [
+      "ให้แต่ละลิงก์เริ่มที่ 6rem แล้วแบ่งพื้นที่เหลือ เมื่อพื้นที่ไม่พอให้ขึ้นแถวใหม่เพื่อคงความกว้างที่ใช้งานสะดวก",
+      "ลดความกว้างตัวอย่างแล้วเลือก wrap ที่ 240px ลิงก์สี่รายการจะแบ่งเป็นสองแถว ใช้ Tab ตามลำดับโค้ด",
+      "แต่ละแถวแบ่งพื้นที่แยกกัน ลิงก์สุดท้ายที่อยู่ลำพังอาจยืดเต็มแถว หากดูเหมือนคำสั่งแยกให้จำกัดความกว้างสูงสุด"
+    ]
+  }
+]

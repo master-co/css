@@ -1,0 +1,176 @@
+[
+  {
+    "id": "replaced-elements",
+    "kind": "principle",
+    "property": "height",
+    "before": "48px",
+    "after": "auto",
+    "classes": "h-auto",
+    "values": [
+      "48px",
+      "auto"
+    ],
+    "html": "<img alt=\"2:1\" class=\"sample\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80'%3E%3Crect width='160' height='80' fill='%23c2e1fa'/%3E%3Ccircle cx='80' cy='40' r='28' fill='%23326aab'/%3E%3C/svg%3E\">",
+    "css": "img { width:160px; }",
+    "related": [
+      "aspect-ratio",
+      "object-fit",
+      "width"
+    ],
+    "source": "https://drafts.csswg.org/css2/#inline-replaced-height",
+    "title": {
+      "en": "How an image supplies its own size",
+      "tw": "圖片如何提供自己的尺寸？",
+      "cn": "图片如何提供自身尺寸？",
+      "ja": "画像自身の寸法が使われる仕組み",
+      "ko": "이미지 자체 크기가 쓰이는 원리",
+      "th": "ขนาดจากตัวภาพถูกนำมาใช้อย่างไร"
+    },
+    "en": [
+      "A replaced element can obtain dimensions from an external resource. When one CSS dimension stays automatic, the image’s intrinsic ratio can determine it.",
+      "The SVG is twice as wide as it is tall. Keep the width at 160px and release the 48px height. The box becomes 80px high and the circle is round again.",
+      "Use object-fit when a fixed frame is intentional. It controls the content inside the frame while the frame keeps both specified dimensions."
+    ],
+    "tw": [
+      "替換元素可以從載入的資源取得尺寸。當一個方向的尺寸是自動時，圖片的固有比例能決定該方向的大小。",
+      "SVG 的寬是高的兩倍。保留 160px 寬，把 48px 高改成自動。盒子變成 80px 高，圓形也恢復了。",
+      "需要固定外框時可用 object-fit。它控制框內的內容，外框保留指定的寬高。"
+    ],
+    "cn": [
+      "替换元素可以从加载的资源中获取尺寸。一个方向的尺寸为自动时，图片的固有比例能决定该方向的大小。",
+      "SVG 的宽是高的两倍。保持宽 160px，把高从 48px 改为自动。盒子变为 80px 高，圆形也恢复了。",
+      "需要固定外框时可用 object-fit。它控制框内的内容，外框保留指定的宽高。"
+    ],
+    "ja": [
+      "置換要素は読み込む資源から寸法を取得できます。片方の寸法が自動なら、画像の内在比率から求められます。",
+      "SVG の幅は高さの 2 倍です。幅 160px のまま高さ 48px を自動に戻すと、高さは 80px になり円が元に戻ります。",
+      "固定枠が必要なら object-fit で中身の収め方を決めます。枠は指定した縦横の寸法を保ちます。"
+    ],
+    "ko": [
+      "대체 요소는 불러온 리소스에서 크기를 얻을 수 있습니다. 한쪽 크기가 자동이면 이미지의 내재 비율로 결정할 수 있습니다.",
+      "SVG의 너비는 높이의 두 배입니다. 너비 160px을 유지하고 높이 48px을 자동으로 바꾸면 높이가 80px이 되고 원이 다시 둥글어집니다.",
+      "프레임 크기를 고정하려면 object-fit으로 내부 콘텐츠를 맞추세요. 프레임의 지정 너비와 높이는 유지됩니다."
+    ],
+    "th": [
+      "องค์ประกอบแทนที่รับขนาดจากทรัพยากรที่โหลดมาได้ เมื่อขนาดด้านหนึ่งเป็นอัตโนมัติ เบราว์เซอร์อาจคำนวณจากสัดส่วนเดิมของภาพ",
+      "SVG กว้างเป็นสองเท่าของความสูง คงความกว้าง 160px แล้วเปลี่ยนความสูง 48px เป็นอัตโนมัติ กล่องจะสูง 80px และวงกลมจะกลับมากลม",
+      "ถ้าต้องการกรอบคงที่ให้ใช้ object-fit จัดเนื้อหาภายใน กรอบจะคงความกว้างและความสูงที่ระบุไว้"
+    ]
+  },
+  {
+    "id": "inline-formatting",
+    "kind": "principle",
+    "property": "display",
+    "before": "inline",
+    "after": "inline-block",
+    "classes": "inline-block",
+    "values": [
+      "inline",
+      "inline-block"
+    ],
+    "html": "<section>A <span class=\"sample\">B C D E</span> F</section>",
+    "css": "section { width:110px; font:20px/1.6 monospace; } span { padding-inline:6px; background:#d1e9f9; color:#164874; }",
+    "related": [
+      "display",
+      "vertical-align",
+      "box-decoration-break"
+    ],
+    "source": "https://drafts.csswg.org/css2/#inline-formatting",
+    "title": {
+      "en": "Can an inline box split across lines?",
+      "tw": "行內盒能跨行嗎？",
+      "cn": "行内盒能跨行吗？",
+      "ja": "インラインボックスは行をまたげるか",
+      "ko": "인라인 상자가 여러 줄에 걸칠 수 있을까?",
+      "th": "กล่องอินไลน์แบ่งข้ามบรรทัดได้ไหม"
+    },
+    "en": [
+      "An inline box can leave a fragment on each line. An inline-block participates in its parent’s line as one unit.",
+      "Watch the blue highlight after A. With inline it can break at spaces. Switch to inline-block and the whole label moves below A.",
+      "An atomic box may still wrap internally. Narrow the section further and compare the label’s own lines with the lines of its parent."
+    ],
+    "tw": [
+      "行內盒能在每一行留下片段。inline-block 在父元素的行內排版則視為一個單位。",
+      "觀察 A 後的藍色區域。inline 可以在空格換行。改成 inline-block，整個標籤會移到 A 下方。",
+      "整體移動的盒子內部仍可換行。再縮窄容器，比較標籤內的行與父元素的行。"
+    ],
+    "cn": [
+      "行内盒能在每一行留下片段。inline-block 在父元素的行内布局中则被当成一个整体。",
+      "观察 A 后的蓝色区域。inline 可以在空格处换行。改成 inline-block，整个标签会移到 A 下方。",
+      "整体移动的盒子内部仍能换行。继续缩窄容器，比较标签内的行和父元素的行。"
+    ],
+    "ja": [
+      "インラインボックスは複数の行に断片を残せます。inline-block は親の行内でひとまとまりとして扱われます。",
+      "A の後の青い部分を見ます。inline は空白で折り返せます。inline-block にするとラベル全体が A の下に移ります。",
+      "一体で移動するボックスでも内部では折り返せます。さらに幅を狭め、ラベル内の行と親の行を比べます。"
+    ],
+    "ko": [
+      "인라인 상자는 각 줄에 조각을 남길 수 있습니다. inline-block은 부모의 줄 안에서 한 단위로 취급됩니다.",
+      "A 뒤의 파란 영역을 보세요. inline은 공백에서 줄을 바꿀 수 있습니다. inline-block으로 바꾸면 레이블 전체가 A 아래로 갑니다.",
+      "통째로 이동한 상자 안에서는 줄바꿈이 가능합니다. 너비를 더 줄이고 레이블 안의 줄과 부모의 줄을 비교하세요."
+    ],
+    "th": [
+      "กล่องอินไลน์แบ่งเป็นส่วนในแต่ละบรรทัดได้ ส่วน inline-block จะอยู่ในบรรทัดของแม่เป็นหน่วยเดียว",
+      "ดูพื้นสีฟ้าหลัง A เมื่อเป็น inline จะตัดที่ช่องว่างได้ เปลี่ยนเป็น inline-block แล้วป้ายทั้งชิ้นจะลงไปอยู่ใต้ A",
+      "กล่องที่ย้ายทั้งชิ้นยังตัดบรรทัดข้างในได้ ลองลดความกว้างอีกแล้วเปรียบเทียบบรรทัดภายในป้ายกับของแม่"
+    ]
+  },
+  {
+    "id": "baseline-alignment",
+    "kind": "principle",
+    "property": "vertical-align",
+    "before": "baseline",
+    "after": "middle",
+    "classes": "vertical-middle",
+    "values": [
+      "baseline",
+      "middle"
+    ],
+    "html": "<div>Ax<span class=\"sample\">x</span>g</div>",
+    "css": "div { font:48px/1.6 serif; } span { font-size:14px; background:#c4def6; padding-inline:8px; color:#164874; }",
+    "related": [
+      "vertical-align",
+      "line-height",
+      "align-items"
+    ],
+    "source": "https://drafts.csswg.org/css-inline-3/#baseline-intro",
+    "title": {
+      "en": "Where middle sits on a line",
+      "tw": "middle 在一行的什麼位置？",
+      "cn": "middle 位于一行中的什么位置？",
+      "ja": "行内の middle はどこにあるか",
+      "ko": "한 줄에서 middle이 가리키는 위치",
+      "th": "middle อยู่ตรงไหนของบรรทัด"
+    },
+    "en": [
+      "Baseline aligns the writing baselines of these differently sized letters. Middle uses the parent’s baseline plus half its x-height.",
+      "The small x initially rests on the same baseline as A. Choose middle and compare its center with the center of the large lowercase x.",
+      "Using the capital A as a ruler suggests a different center. Use flex alignment to center whole boxes independently of font metrics."
+    ],
+    "tw": [
+      "baseline 讓大小不同的字母共用基線。middle 的參照點是父元素的基線往上半個小寫 x 的高度。",
+      "小 x 起初和 A 對齊基線。改選 middle，比較小 x 盒子的中心與大字級的 x 中心。",
+      "拿大寫 A 當尺會得到不同的中心。要讓整個盒子置中且不受字型度量影響，可用 Flex 排列。"
+    ],
+    "cn": [
+      "baseline 让大小不同的字母共用基线。middle 的参照点是父元素的基线向上半个小写 x 的高度。",
+      "小 x 起初与 A 对齐基线。选择 middle，比较小 x 所在盒子的中心和大号小写 x 的中心。",
+      "拿大写 A 当尺会得到不同的中心。若要让整个盒子居中而不受字体度量影响，可用弹性布局。"
+    ],
+    "ja": [
+      "baseline は大きさの違う文字のベースラインをそろえます。middle は親のベースラインから小文字 x の高さの半分だけ上を基準にします。",
+      "小さい x は最初 A と基線がそろいます。middle にして、小さい文字のボックスの中心と大きい小文字 x の中心を比べます。",
+      "大文字 A を基準にすると中心が違って見えます。フォントの寸法に依存せずボックスを中央に置くには Flexbox を使います。"
+    ],
+    "ko": [
+      "baseline은 크기가 다른 글자의 기준선을 맞춥니다. middle은 부모 기준선에서 소문자 x 높이의 절반만큼 위를 기준으로 삼습니다.",
+      "작은 x는 처음에 A와 기준선이 같습니다. middle을 선택하고 작은 글자 상자 중심을 큰 소문자 x의 중심과 비교하세요.",
+      "대문자 A를 기준으로 재면 중심이 다르게 보입니다. 글꼴 수치와 상관없이 상자 전체를 가운데 두려면 플렉스 정렬을 쓰세요."
+    ],
+    "th": [
+      "baseline จัดเส้นฐานของตัวอักษรต่างขนาดให้ตรงกัน ส่วน middle อ้างอิงจุดเหนือเส้นฐานของแม่ขึ้นไปครึ่งหนึ่งของความสูงตัว x พิมพ์เล็ก",
+      "ตอนแรก x ตัวเล็กอยู่บนเส้นฐานเดียวกับ A เลือก middle แล้วเทียบจุดกึ่งกลางกล่องของตัวเล็กกับกึ่งกลาง x พิมพ์เล็กขนาดใหญ่",
+      "หากวัดด้วย A ตัวพิมพ์ใหญ่จะเห็นจุดกึ่งกลางต่างกัน ถ้าต้องการจัดทั้งกล่องให้อยู่กลางโดยไม่อิงขนาดตัวอักษรให้ใช้การจัดแนวของ Flexbox"
+    ]
+  }
+]

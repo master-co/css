@@ -1,0 +1,41 @@
+---
+title: "CSS Grid 的 auto-fit 和 auto-fill 有什么区别？"
+description: "以相同的网格宽度比较空列轨道，了解两种重复方式何时会产生一样的效果。"
+---
+import Diagram from '~/site/content/learn-css/components/Diagram.astro'
+import Example from '~/site/content/learn-css/components/Example.astro'
+import Lab from '~/site/content/learn-css/components/Lab.svelte'
+
+当卡片较少，想让它们扩展到空闲轨道时，选用 `auto-fit`。需要给空列保留位置时，用 `auto-fill`。两者都会把间距算在内，计算容器能放下多少条最小宽度的轨道。
+
+## 预测能容纳的列数 \{#mechanism\}
+
+根元素字号为 16px 时，`6rem` 等于 96px。宽 304px 的网格可以放下三列和两个 8px 的间距。只有两个网格项时，auto-fill 会给它们各分配 96px。auto-fit 只保留一道 8px 的间距，每项可分到 148px。
+
+只有整个网格中都没有常规流内的项目占用或跨越某条轨道，该轨道才算空。最后一行没排满，并不意味着之前各行用过的列是空列。可以加入第三张卡片验证。
+
+<Diagram lesson="auto-fit" title="三列只放两个网格项" alt="auto-fill 会留空第三列。切换到 auto-fit，A 和 B 将扩展到整行。" caption="放置网格项之后，auto-fit 会折叠空的重复轨道和相邻的间距。" />
+
+## 动手试一试 \{#try\}
+
+<Lab client:visible lesson="auto-fit" title="三列只放两个网格项" caption="根元素字号为 16px 时，先把网格宽度设为至少 304px。切换两种模式，再缩小页面宽度。" />
+
+## 原生 CSS \{#css\}
+
+<Example lesson="auto-fit" native />
+
+## Master CSS \{#master-example\}
+
+给父元素添加 `grid` 和 `gap(8)`。原生声明类会保留嵌套的 repeat 和 minmax 函数。只更换重复方式的关键字即可。
+
+<Example lesson="auto-fit" />
+
+如果网格可能窄于 6rem，可以用 `minmax(min(100%,6rem),1fr)` 允许单列收窄。另行检查无法断行的长内容。
+
+## 延伸阅读 \{#related\}
+
+- [Flexbox 换行时 gap 如何分配？](/learn-css/gap)
+- [学习 CSS](/learn-css)
+- [声明](/reference/rules/declarations)
+- [安装 Master CSS](/guide/installation)
+- [CSS 规范](https://www.w3.org/TR/css-grid-2/#auto-repeat)

@@ -1,0 +1,436 @@
+[
+  {
+    "id": "display",
+    "values": [
+      "block",
+      "flex",
+      "grid",
+      "none"
+    ],
+    "before": "block",
+    "after": "flex",
+    "classes": "flex",
+    "html": "<section class=\"sample\"><b>A</b><i>B</i><b>C</b></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { align-items: center; } b, i { padding: 8px 16px; }",
+    "related": [
+      "flex-direction",
+      "grid",
+      "float"
+    ],
+    "en": [
+      "Display controls a box’s participation in layout and how its children are arranged. Flex starts a flex formatting context.",
+      "Choose flex. The three block children become items in one horizontal line inside the same 200px frame.",
+      "To make the container itself sit beside text, use inline-flex. Its children still use flex layout."
+    ],
+    "tw": [
+      "display 控制方塊如何參與排版及排列子元素。flex 會建立彈性格式化上下文。",
+      "選擇 flex。三個區塊子元素在同一個 200px 外框內變成水平排列的項目。",
+      "若容器本身要排在文字旁，請用 inline-flex。內部仍採 Flex 排版。"
+    ],
+    "ja": [
+      "display は箱がレイアウトに参加する方法と子の配置を決めます。flex はフレックス整形コンテキストを作ります。",
+      "flex にすると三つのブロックの子が幅 200px の枠内で横一列に並びます。",
+      "コンテナー自体を文字の横に置くには inline-flex を使います。内部はフレックスのままです。"
+    ],
+    "cn": [
+      "display 决定盒子如何参与布局以及如何排列子元素。flex 会建立弹性格式化上下文。",
+      "选择 flex，三个块级子元素在同一个 200px 宽的框内变成横向排列的项目。",
+      "若容器本身要与文字同行，使用 inline-flex，内部仍是 Flex 布局。"
+    ],
+    "ko": [
+      "display는 상자가 배치에 참여하는 방식과 자식을 놓는 방법을 정합니다. flex는 플렉스 서식 맥락을 만듭니다.",
+      "flex를 선택하면 블록 자식 세 개가 200px 틀 안에서 가로 한 줄에 놓입니다.",
+      "컨테이너 자체를 글 옆에 놓으려면 inline-flex를 사용합니다. 내부는 계속 플렉스입니다."
+    ],
+    "th": [
+      "display กำหนดวิธีที่กล่องเข้าร่วมเค้าโครงและจัดลูกของกล่อง ค่า flex สร้างบริบทการจัดรูปแบบแบบยืดหยุ่น",
+      "เลือก flex บล็อกลูกสามกล่องจะกลายเป็นรายการเรียงแนวนอนในกรอบเดิมกว้าง 200px",
+      "ใช้ inline-flex เมื่อต้องการวางตัวคอนเทนเนอร์ข้างข้อความ ภายในยังใช้เค้าโครง Flex"
+    ]
+  },
+  {
+    "id": "flex",
+    "values": [
+      "none",
+      "1 1 0px",
+      "auto",
+      "0 1 auto"
+    ],
+    "before": "none",
+    "after": "1 1 0px",
+    "classes": "(flex:1_1_0px)",
+    "html": "<section><b class=\"sample\">A</b><i>B</i></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: flex; align-items: center; } b { width: 60px; } i { width: 40px; }",
+    "related": [
+      "flex-basis",
+      "flex-grow",
+      "flex-shrink"
+    ],
+    "en": [
+      "The flex shorthand combines growth, shrinkage and starting size for an item. An explicit third value makes the basis clear.",
+      "Replace none with 1 1 0px. B keeps its width while A grows from a zero basis into the remaining space.",
+      "The automatic minimum can still protect long labels. Test with real content before relying on a zero basis."
+    ],
+    "tw": [
+      "flex 簡寫合併項目的成長、收縮和起始尺寸。明寫第三個值能確定基準尺寸。",
+      "將 none 改成 1 1 0px。B 維持寬度，A 從零基準擴展到剩餘空間。",
+      "自動最小尺寸仍可能保留長標籤的寬度。使用零基準前請用實際內容測試。"
+    ],
+    "ja": [
+      "flex は項目の伸長、縮小、基準サイズをまとめます。三つ目を明記すると基準が明確です。",
+      "none を 1 1 0px に変えると B の幅はそのままで、A が基準ゼロから残りの幅まで伸びます。",
+      "自動最小サイズで長いラベルが保護される場合があります。実際の内容で試します。"
+    ],
+    "cn": [
+      "flex 简写合并项目的增长、收缩和初始尺寸。明确第三个值就能确定基准尺寸。",
+      "把 none 换成 1 1 0px。B 保持原宽，A 从零基准扩展到剩余空间。",
+      "自动最小尺寸仍可能保留长标签的宽度。采用零基准前要用实际内容测试。"
+    ],
+    "ko": [
+      "flex 단축 속성은 항목의 증가, 축소, 기준 크기를 묶습니다. 세 번째 값으로 기준을 명시할 수 있습니다.",
+      "none을 1 1 0px로 바꾸면 B는 너비를 유지하고 A는 기준 0에서 남은 공간만큼 늘어납니다.",
+      "자동 최소 크기가 긴 레이블의 너비를 지킬 수 있습니다. 실제 내용으로 확인합니다."
+    ],
+    "th": [
+      "flex รวมการขยาย การหด และขนาดตั้งต้นของรายการไว้ด้วยกัน ค่าที่สามระบุขนาดฐานให้ชัดเจน",
+      "เปลี่ยน none เป็น 1 1 0px แล้ว B ยังกว้างเท่าเดิม ส่วน A ขยายจากฐานศูนย์จนเต็มพื้นที่ที่เหลือ",
+      "ขนาดต่ำสุดอัตโนมัติอาจยังรักษาความกว้างของป้ายยาวไว้ ให้ทดสอบด้วยเนื้อหาจริงก่อนใช้ฐานศูนย์"
+    ]
+  },
+  {
+    "id": "flex-basis",
+    "values": [
+      "auto",
+      "108px",
+      "0%",
+      "max-content"
+    ],
+    "before": "auto",
+    "after": "108px",
+    "classes": "basis(108)",
+    "html": "<section><b class=\"sample\">A</b><i>B</i></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: flex; align-items: center; } b { width: 48px; } i { flex-grow: 1; }",
+    "related": [
+      "width",
+      "flex-direction",
+      "flex"
+    ],
+    "en": [
+      "Flex-basis supplies an item’s starting main size before space is distributed. Auto can take that size from width in a row.",
+      "Give A a 108px basis. It replaces the 48px starting width, leaving 60px less for B.",
+      "Switching to a column changes the main dimension. Auto then looks at height in horizontal writing."
+    ],
+    "tw": [
+      "flex-basis 提供分配空間前的主軸起始尺寸。橫列中 auto 可採用 width。",
+      "為 A 設定 108px 基準，取代原本的 48px 起始寬度，B 可用的空間減少 60px。",
+      "改為縱向排列會改變主軸。水平書寫時，auto 此時會參考 height。"
+    ],
+    "ja": [
+      "flex-basis は空間配分前の主軸の基準サイズです。行では auto が width を参照できます。",
+      "A の基準を 108px にすると元の幅 48px に代わり、B の取り分が 60px 減ります。",
+      "列にすると主軸が変わります。横書きでは auto が height を参照します。"
+    ],
+    "cn": [
+      "flex-basis 提供分配空间前的主轴初始尺寸。横向排列时 auto 可取 width。",
+      "给 A 指定 108px 的基准，取代 48px 的起始宽度，留给 B 的空间少了 60px。",
+      "改为纵向排列后主轴改变。横排书写时 auto 此时参考 height。"
+    ],
+    "ko": [
+      "flex-basis는 공간을 배분하기 전 주축의 기준 크기입니다. 행에서는 auto가 width를 참조할 수 있습니다.",
+      "A의 기준을 108px로 바꾸면 원래 너비 48px를 대신해 B의 몫이 60px 줄어듭니다.",
+      "열로 바꾸면 주축도 달라집니다. 가로쓰기에서 auto는 이제 height를 참조합니다."
+    ],
+    "th": [
+      "flex-basis กำหนดขนาดเริ่มต้นตามแกนหลักก่อนแบ่งพื้นที่ เมื่อเรียงเป็นแถว auto อาจใช้ค่า width",
+      "กำหนดฐาน A เป็น 108px แทนความกว้างตั้งต้น 48px พื้นที่ของ B จึงลดลง 60px",
+      "เมื่อเปลี่ยนเป็นคอลัมน์แกนหลักจะเปลี่ยนไป ในโหมดการเขียนแนวนอน auto จะอิง height"
+    ]
+  },
+  {
+    "id": "flex-direction",
+    "values": [
+      "row",
+      "column",
+      "row-reverse",
+      "column-reverse"
+    ],
+    "before": "row",
+    "after": "column",
+    "classes": "flex-col",
+    "html": "<section class=\"sample\"><b>A</b><i>B</i><b>C</b></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: flex; justify-content: space-between; align-items: center; }",
+    "related": [
+      "flex-wrap",
+      "justify-content",
+      "gap"
+    ],
+    "en": [
+      "Flex-direction selects the main axis and its direction. The meaning of main-axis alignment changes with it.",
+      "Choose column. A moves to the top and C to the bottom because space-between now distributes height.",
+      "Row follows the inline direction. In right-to-left text a normal row already starts on the right."
+    ],
+    "tw": [
+      "flex-direction 選擇主軸和方向，主軸對齊的效果也隨之改變。",
+      "選擇 column，A 到頂端，C 到底部，因為 space-between 現在分配高度。",
+      "row 跟隨行內方向。由右至左的文字使用一般 row 就會從右方開始。"
+    ],
+    "ja": [
+      "flex-direction は主軸と向きを決め、主軸の整列にも影響します。",
+      "column では space-between が高さを配分するため A は上端、C は下端へ移ります。",
+      "row はインライン方向に従います。右から左へ読む場合、通常の row でも右から始まります。"
+    ],
+    "cn": [
+      "flex-direction 决定主轴及其方向，主轴对齐的效果也随之改变。",
+      "选择 column，A 移到顶部，C 移到底部，因为 space-between 现在分配高度。",
+      "row 遵循行内方向。文字从右向左时，普通的 row 就从右边开始。"
+    ],
+    "ko": [
+      "flex-direction은 주축과 그 방향을 정합니다. 주축 정렬의 효과도 함께 달라집니다.",
+      "column을 선택하면 space-between이 높이를 배분하므로 A는 위쪽, C는 아래쪽으로 이동합니다.",
+      "row는 인라인 방향을 따릅니다. 오른쪽부터 읽는 글에서는 기본 row가 오른쪽에서 시작합니다."
+    ],
+    "th": [
+      "flex-direction เลือกแกนหลักและทิศทาง ผลการจัดแนวตามแกนหลักจึงเปลี่ยนตาม",
+      "เลือก column แล้ว A ไปด้านบน ส่วน C ไปด้านล่าง เพราะ space-between แบ่งพื้นที่ตามความสูง",
+      "row เรียงตามทิศทางอินไลน์ ในข้อความที่อ่านจากขวาไปซ้าย row ปกติก็เริ่มทางขวาอยู่แล้ว"
+    ]
+  },
+  {
+    "id": "flex-grow",
+    "values": [
+      "1",
+      "2",
+      "0"
+    ],
+    "before": "1",
+    "after": "2",
+    "classes": "grow(2)",
+    "html": "<section><b class=\"sample\">A</b><i>B</i></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: flex; align-items: center; } b, i { padding-inline: 0; flex-basis: 40px; } i { flex-grow: 1; }",
+    "related": [
+      "flex-basis",
+      "flex-shrink"
+    ],
+    "en": [
+      "Flex-grow divides positive free space by relative weights. The weights apply to the surplus only.",
+      "Raise A’s weight to 2. After two 40px bases, A receives 80px of the remaining 120px and B gets 40px.",
+      "The final widths are 120px and 80px. Equal bases do not guarantee a two-to-one result."
+    ],
+    "tw": [
+      "flex-grow 依相對權重分配正的剩餘空間。權重只作用在多出的部分。",
+      "將 A 的權重提高到 2。扣掉兩個 40px 基準後，剩下的 120px 中，A 分到 80px，B 分到 40px。",
+      "最後寬度是 120px 和 80px。相同基準不保證最後為二比一。"
+    ],
+    "ja": [
+      "flex-grow は余った空間だけを重みの比で分けます。",
+      "A の重みを 2 にします。40px の基準二つを引いた残り 120px のうち A に 80px、B に 40px が入ります。",
+      "最終幅は 120px と 80px です。基準が同じでも幅は二対一になりません。"
+    ],
+    "cn": [
+      "flex-grow 按相对权重分配剩余的正空间。权重只影响多余部分。",
+      "把 A 的权重增到 2。扣除两个 40px 的基准后，余下 120px 中 A 分到 80px，B 分到 40px。",
+      "最终宽度为 120px 和 80px。相同基准并不保证结果是二比一。"
+    ],
+    "ko": [
+      "flex-grow는 남는 공간만 상대적 가중치에 따라 배분합니다.",
+      "A의 가중치를 2로 높입니다. 두 기준 크기 40px씩을 빼고 남은 120px 중 A는 80px, B는 40px를 받습니다.",
+      "최종 너비는 120px와 80px입니다. 기준이 같아도 최종 비율은 2대 1이 아닙니다."
+    ],
+    "th": [
+      "flex-grow แบ่งพื้นที่ว่างที่เหลือตามสัดส่วนน้ำหนัก น้ำหนักมีผลเฉพาะส่วนที่เกินมา",
+      "เพิ่มน้ำหนัก A เป็น 2 หลังหักฐานสองรายการละ 40px จากพื้นที่ที่เหลือ 120px ส่วนของ A คือ 80px และ B คือ 40px",
+      "ความกว้างสุดท้ายคือ 120px และ 80px ฐานเท่ากันไม่ได้ทำให้ผลเป็นสองต่อหนึ่งเสมอไป"
+    ]
+  },
+  {
+    "id": "flex-shrink",
+    "values": [
+      "1",
+      "0",
+      "2"
+    ],
+    "before": "1",
+    "after": "0",
+    "classes": "shrink(0)",
+    "html": "<section><b class=\"sample\">A</b><i>B</i></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: flex; align-items: center; } b, i { padding-inline: 0; min-width: 0; } b { flex-basis: 144px; } i { flex-basis: 96px; }",
+    "related": [
+      "flex-basis",
+      "min-width"
+    ],
+    "en": [
+      "Flex-shrink apportions a width deficit using each shrink factor multiplied by its base size.",
+      "Set A to 0. Its 144px is protected, so B absorbs the entire 40px shortage and ends at 56px.",
+      "Equal factors initially cost A more pixels because A starts wider. A minimum width can also limit shrinkage."
+    ],
+    "tw": [
+      "flex-shrink 依各項目的收縮係數乘上基準尺寸來分攤寬度缺口。",
+      "將 A 設為 0，保住它的 144px。B 承擔全部 40px 缺口，剩下 56px。",
+      "起初係數相同，較寬的 A 仍縮得更多。最小寬度也可能限制收縮。"
+    ],
+    "ja": [
+      "flex-shrink は縮小係数と基準サイズの積に応じて不足幅を分担します。",
+      "A を 0 にすると 144px を維持し、B が不足分 40px をすべて負担して 56px になります。",
+      "最初は同じ係数でも幅の広い A が多く縮みます。最小幅も縮小を制限します。"
+    ],
+    "cn": [
+      "flex-shrink 按收缩因子与基准尺寸的乘积分摊宽度缺口。",
+      "将 A 设为 0，保留它的 144px。B 独自承担 40px 缺口，缩到 56px。",
+      "起初因子相同，较宽的 A 仍缩得更多。最小宽度也会限制收缩。"
+    ],
+    "ko": [
+      "flex-shrink는 축소 계수에 기준 크기를 곱해 모자란 너비를 나눕니다.",
+      "A를 0으로 바꾸면 144px를 유지합니다. B가 부족한 40px를 모두 부담해 56px가 됩니다.",
+      "처음에는 계수가 같아도 더 넓은 A가 더 많이 줄어듭니다. 최소 너비도 축소를 제한합니다."
+    ],
+    "th": [
+      "flex-shrink แบ่งส่วนที่ขาดตามผลคูณของตัวคูณการหดกับขนาดฐาน",
+      "ตั้ง A เป็น 0 เพื่อคงความกว้าง 144px ไว้ ส่วน B รับส่วนที่ขาดไปทั้งหมด 40px จึงเหลือ 56px",
+      "ตอนแรกตัวคูณเท่ากันแต่ A หดมากกว่าเพราะกว้างกว่า ความกว้างต่ำสุดก็จำกัดการหดได้"
+    ]
+  },
+  {
+    "id": "flex-wrap",
+    "values": [
+      "nowrap",
+      "wrap",
+      "wrap-reverse"
+    ],
+    "before": "nowrap",
+    "after": "wrap",
+    "classes": "flex-wrap",
+    "html": "<section class=\"sample\"><b>A</b><i>B</i><b>C</b></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: flex; gap: 8px; align-content: start; align-items: start; } b, i { flex: 1 1 72px; padding-inline: 0; }",
+    "related": [
+      "flex-basis",
+      "align-content",
+      "gap"
+    ],
+    "en": [
+      "Flex-wrap allows a new line when the items’ starting sizes and gaps exceed the available length.",
+      "Enable wrap. C moves down and grows across the full second line, while A and B share the first.",
+      "Each flex line distributes its own spare space. Use Grid if columns must line up across rows."
+    ],
+    "tw": [
+      "項目的起始尺寸加上間距超過可用長度時，flex-wrap 可讓項目換行。",
+      "啟用 wrap，C 移到下方並擴展到整個第二行，A 和 B 平分首行。",
+      "每行獨立分配剩餘空間。若各列的欄位必須對齊，請用 Grid。"
+    ],
+    "ja": [
+      "項目の基準サイズと間隔が収まらないとき、flex-wrap で折り返せます。",
+      "wrap にすると C が下に移り二行目いっぱいに伸びます。A と B は一行目を分け合います。",
+      "余白は行ごとに配分されます。行をまたいで列を揃えるならグリッドを使います。"
+    ],
+    "cn": [
+      "项目的初始尺寸加间隙超过可用长度时，flex-wrap 允许换行。",
+      "启用 wrap，C 移到下方并占满第二行，A 和 B 平分首行。",
+      "每行独立分配剩余空间。需要跨行对齐各列时请用网格。"
+    ],
+    "ko": [
+      "항목의 시작 크기와 간격이 가용 길이를 넘으면 flex-wrap으로 줄바꿈을 허용합니다.",
+      "wrap을 켜면 C가 내려가 두 번째 줄을 채우고 A와 B가 첫 줄을 나눕니다.",
+      "각 줄은 남는 공간을 따로 분배합니다. 여러 줄의 열을 맞추려면 그리드를 사용합니다."
+    ],
+    "th": [
+      "flex-wrap อนุญาตให้ขึ้นบรรทัดใหม่เมื่อขนาดเริ่มต้นรวมกับช่องว่างเกินความยาวที่มี",
+      "เปิด wrap แล้ว C จะลงไปขยายเต็มบรรทัดที่สอง ส่วน A และ B แบ่งบรรทัดแรกกัน",
+      "แต่ละบรรทัดแบ่งพื้นที่ว่างแยกกัน หากต้องการให้คอลัมน์ตรงกันข้ามแถวให้ใช้ Grid"
+    ]
+  },
+  {
+    "id": "row-gap",
+    "values": [
+      "0",
+      "20px",
+      "normal"
+    ],
+    "before": "0",
+    "after": "20px",
+    "classes": "row-gap(20)",
+    "html": "<section class=\"sample\"><b>A</b><i>B</i><b>C</b></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: flex; flex-flow: column wrap; align-content: start; column-gap: 8px; } b, i { width: 48px; }",
+    "related": [
+      "column-gap",
+      "flex-direction",
+      "gap"
+    ],
+    "en": [
+      "Row-gap separates neighboring items vertically in a horizontal-writing flex column. It can change how many items fit.",
+      "Choose 20px. Three 32px boxes plus two gaps need 136px, so C starts another column in the 120px frame.",
+      "The horizontal distance between columns still comes from column-gap."
+    ],
+    "tw": [
+      "水平書寫的縱向 Flex 容器中，row-gap 會隔開上下相鄰的項目，影響能放下的數量。",
+      "選擇 20px。三個 32px 方塊加兩個間距需要 136px，外框只有 120px，C 因此另起一欄。",
+      "欄與欄的水平距離仍由 column-gap 決定。"
+    ],
+    "ja": [
+      "横書きで縦に並ぶフレックスでは row-gap が上下の項目を隔て、入る個数を変えます。",
+      "20px にすると 32px の箱三つと隙間二つで 136px 必要になり、高さ 120px の枠では C が次の列へ移ります。",
+      "列の横間隔は引き続き column-gap で決まります。"
+    ],
+    "cn": [
+      "横排书写的纵向 Flex 容器中，row-gap 分隔上下相邻的项目，影响能容纳的数量。",
+      "选择 20px。三个 32px 的盒子加两道间隙需要 136px，框高仅 120px，因此 C 另起一列。",
+      "列间的水平距离仍由 column-gap 决定。"
+    ],
+    "ko": [
+      "가로쓰기의 세로 플렉스에서 row-gap은 위아래 항목을 띄워 들어가는 개수를 바꿉니다.",
+      "20px를 선택합니다. 32px 상자 세 개와 두 틈에 136px가 필요해 높이 120px 틀에서는 C가 다음 열로 넘어갑니다.",
+      "열 사이 가로 간격은 여전히 column-gap이 정합니다."
+    ],
+    "th": [
+      "ในโหมดเขียนแนวนอนที่จัด Flex เป็นคอลัมน์ row-gap แยกรายการบนล่างและมีผลต่อจำนวนที่วางได้",
+      "เลือก 20px กล่องขนาด 32px สามกล่องกับสองช่องว่างต้องใช้ 136px ในกรอบสูง 120px รายการ C จึงขึ้นคอลัมน์ใหม่",
+      "ระยะทางแนวนอนระหว่างคอลัมน์ยังขึ้นกับ column-gap"
+    ]
+  },
+  {
+    "id": "column-gap",
+    "values": [
+      "0",
+      "20px",
+      "normal"
+    ],
+    "before": "0",
+    "after": "20px",
+    "classes": "col-gap(20)",
+    "html": "<section class=\"sample\"><b>A</b><i>B</i></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }",
+    "related": [
+      "grid-template-columns",
+      "row-gap",
+      "gap"
+    ],
+    "en": [
+      "Column-gap reserves a gutter between adjacent grid columns before flexible tracks share space.",
+      "Increase the gap to 20px. Each 100px tile becomes 90px wide because only 180px remains for the two columns.",
+      "Two 50% tracks already use the full width. Adding a gap to those tracks can cause overflow."
+    ],
+    "tw": [
+      "column-gap 會先在相鄰的 Grid 欄之間保留間隔，再讓彈性軌道分配剩餘空間。",
+      "將間隔增至 20px。兩欄只剩 180px 可分，每格從 100px 縮為 90px。",
+      "兩個 50% 的軌道已占滿寬度，再加間隔可能溢位。"
+    ],
+    "ja": [
+      "column-gap は伸縮するトラックへの配分前にグリッドの列間を確保します。",
+      "20px に広げると二列に残るのは 180px なので、各タイルは 100px から 90px に縮みます。",
+      "50% の列二つで幅を使い切るため、間隔を足すとはみ出すことがあります。"
+    ],
+    "cn": [
+      "column-gap 在弹性轨道分配空间之前，先为相邻网格列预留间隙。",
+      "将间隙增加到 20px。两列只剩 180px 可分，每格从 100px 缩到 90px。",
+      "两个 50% 的轨道已经占满宽度，再加间隙可能溢出。"
+    ],
+    "ko": [
+      "column-gap은 유연한 트랙에 공간을 배분하기 전에 그리드 열 사이의 간격을 확보합니다.",
+      "20px로 늘리면 두 열에 180px가 남아 각 타일이 100px에서 90px로 줄어듭니다.",
+      "50% 열 두 개는 너비를 모두 쓰므로 간격을 더하면 넘칠 수 있습니다."
+    ],
+    "th": [
+      "column-gap กันพื้นที่ระหว่างคอลัมน์ของ Grid ก่อนแบ่งพื้นที่ให้แทร็กที่ยืดหยุ่น",
+      "เพิ่มช่องว่างเป็น 20px เหลือพื้นที่ 180px สำหรับสองคอลัมน์ แต่ละช่องจึงแคบลงจาก 100px เป็น 90px",
+      "สองแทร็กขนาด 50% ใช้ความกว้างทั้งหมดแล้ว การเพิ่มช่องว่างอาจทำให้เนื้อหาล้น"
+    ]
+  }
+]

@@ -5,6 +5,8 @@ import { discoverDocumentResources, sharedInterfaceKeys, type TranslationResourc
 import { locales } from './config.ts'
 import { searchCopyByLocale } from './search-copy.ts'
 import sharedTranslations from '@master/internal-site/common/translations.js'
+import { articles, articleSource } from '../learn/catalog.ts'
+import { language, type Language } from '../learn/language.ts'
 import { referenceCopyResources } from '../reference/copy.ts'
 import { componentTexts, translationKeys } from '../scripts/component-text.ts'
 import units from '../units.ts'
@@ -84,6 +86,17 @@ export default async function translationResources(): Promise<TranslationResourc
   return [
     ...await discoverDocumentResources({ contentRoot: path.join(siteRoot, 'content'), locales }),
     ...referenceCopyResources(siteRoot, locales),
+    ...articles.map(article => ({
+      id: 'learn-css/articles/' + article.id,
+      source: articleSource(article, 'en'),
+      translations: Object.fromEntries(locales.filter(locale => locale !== 'en').map(locale =>
+        [locale, article[locale as Language]?.length === 3 ? articleSource(article, locale) : undefined]))
+    })),
+    {
+      id: 'learn-css/labels',
+      source: JSON.stringify(language('en')),
+      translations: Object.fromEntries(locales.filter(locale => locale !== 'en').map(locale => [locale, JSON.stringify(language(locale))]))
+    },
     dictionaryResource('ui/product', keys, dictionaries),
     {
       id: 'ui/search',

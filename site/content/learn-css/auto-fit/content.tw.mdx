@@ -1,0 +1,41 @@
+---
+title: "CSS Grid 該用 auto-fit 還是 auto-fill？"
+description: "在相同寬度下比較空白欄軌，找出兩種重複方式何時看起來一樣。"
+---
+import Diagram from '~/site/content/learn-css/components/Diagram.astro'
+import Example from '~/site/content/learn-css/components/Example.astro'
+import Lab from '~/site/content/learn-css/components/Lab.svelte'
+
+項目少時若希望卡片擴張到未使用的軌道，選 `auto-fit`。想讓空欄保留空間，選 `auto-fill`。兩者都會算出能容納多少條最小寬度的軌道，也會計入間距。
+
+## 先算能放幾欄 \{#mechanism\}
+
+根元素字級為 16px 時，`6rem` 是 96px。304px 的網格可容納三欄和兩道 8px 的間距。只有兩個項目時，auto-fill 讓每項寬 96px。auto-fit 只剩一道 8px 間距，每項寬 148px。
+
+整個網格中都沒有排版流程內的項目占用或跨過某條軌道，該軌道才算空。最後一列沒排滿，不代表前面的欄軌是空的。加入第三張卡片來驗證。
+
+<Diagram lesson="auto-fit" title="三個欄位只放兩個項目" alt="使用 auto-fill 時，第三條軌道空著。改成 auto-fit，A 和 B 就會撐滿整列。" caption="項目放置完畢後，auto-fit 會折疊空的重複軌道及其相鄰間距。" />
+
+## 動手試試 \{#try\}
+
+<Lab client:visible lesson="auto-fit" title="三個欄位只放兩個項目" caption="根元素字級為 16px 時，先讓網格至少寬 304px。切換兩種模式，再縮窄頁面。" />
+
+## 原生 CSS \{#css\}
+
+<Example lesson="auto-fit" native />
+
+## Master CSS \{#master-example\}
+
+在父元素加上 `grid` 和 `gap(8)`。原生宣告 class 會保留巢狀的 repeat 和 minmax 函式。只要改變重複方式的關鍵字。
+
+<Example lesson="auto-fit" />
+
+若網格可能窄於 6rem，可用 `minmax(min(100%,6rem),1fr)` 讓單欄縮小。另行檢查無法斷行的長內容。
+
+## 延伸閱讀 \{#related\}
+
+- [Flexbox 換行後 gap 如何分配？](/learn-css/gap)
+- [學習 CSS](/learn-css)
+- [宣告](/reference/rules/declarations)
+- [安裝 Master CSS](/guide/installation)
+- [CSS 規範](https://www.w3.org/TR/css-grid-2/#auto-repeat)

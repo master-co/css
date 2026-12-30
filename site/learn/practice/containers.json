@@ -1,0 +1,177 @@
+[
+  {
+    "id": "subgrid",
+    "kind": "principle",
+    "property": "grid-template-columns",
+    "before": "1fr 1fr",
+    "after": "subgrid",
+    "classes": "(grid-template-columns:subgrid)",
+    "values": [
+      "1fr 1fr",
+      "subgrid"
+    ],
+    "html": "<article><b>A</b><b>B</b><section class=\"sample\"><i>C</i><i>D</i></section></article>",
+    "css": "article,section { display:grid; gap:8px; } article { grid-template-columns:64px 128px; } section { grid-column:1 / -1; } b,i { background:#cfe4fa; color:#193657; padding-block:6px; }",
+    "related": [
+      "grid-fr",
+      "grid-column",
+      "subgrid-pricing"
+    ],
+    "source": "https://drafts.csswg.org/css-grid-2/#subgrids",
+    "title": {
+      "en": "Sharing tracks with subgrid",
+      "tw": "用 subgrid 共用軌道",
+      "cn": "用 subgrid 共享轨道",
+      "ja": "subgrid でトラックを共有する",
+      "ko": "subgrid로 트랙 공유하기",
+      "th": "ใช้แทร็กร่วมกันด้วย subgrid"
+    },
+    "en": [
+      "A subgrid takes its tracks on the selected axis from the part of its parent grid that it spans.",
+      "C and D start with equal widths. Select subgrid. They line up with the 64px and 128px tracks of A and B, including the gutter.",
+      "Remove the section’s two-column span. The subgrid then has only one parent column to share. Check the span before adjusting the children."
+    ],
+    "tw": [
+      "子網格在指定的軸上使用自己跨越的父網格軌道。",
+      "C 和 D 起初等寬。選 subgrid 後，兩者會對齊 A 和 B 的 64px 與 128px 軌道，間距也對齊。",
+      "移除 section 跨兩欄的設定，子網格就只剩一欄可用。調整子項目前先檢查跨越範圍。"
+    ],
+    "cn": [
+      "子网格在指定轴上使用自己跨越的父网格轨道。",
+      "C 和 D 起初等宽。选择 subgrid 后，两者会与 A 和 B 的 64px 和 128px 轨道对齐，间距也对齐。",
+      "移除 section 跨两列的设置，子网格就只有一列可用。调整子项前先检查跨越范围。"
+    ],
+    "ja": [
+      "サブグリッドは指定した軸で、自分がまたぐ親グリッドのトラックを引き継ぎます。",
+      "C と D は最初同じ幅です。subgrid を選ぶと A と B の 64px と 128px の列にそろい、溝の位置も合います。",
+      "section の 2 列をまたぐ指定を外すと共有できるのは 1 列だけです。子を調整する前に範囲を確認します。"
+    ],
+    "ko": [
+      "서브그리드는 지정한 축에서 자신이 걸쳐 있는 부모 그리드 트랙을 사용합니다.",
+      "처음엔 C와 D의 너비가 같습니다. subgrid를 선택하면 A와 B의 64px, 128px 트랙에 맞춰지고 간격도 정렬됩니다.",
+      "section이 두 열을 차지하는 설정을 지우면 공유할 열이 하나뿐입니다. 자식을 조절하기 전에 범위를 확인하세요."
+    ],
+    "th": [
+      "กริดย่อยรับแทร็กในแกนที่เลือกจากช่วงของกริดแม่ที่ตัวเองครอบอยู่",
+      "ตอนแรก C กับ D กว้างเท่ากัน เลือก subgrid แล้วทั้งคู่จะตรงกับแทร็ก 64px และ 128px ของ A กับ B รวมถึงตำแหน่งช่องว่าง",
+      "เอาการกำหนดให้ section คร่อมสองคอลัมน์ออก จะเหลือให้แชร์เพียงคอลัมน์เดียว ตรวจช่วงที่คร่อมก่อนปรับลูก"
+    ]
+  },
+  {
+    "id": "container-queries",
+    "kind": "principle",
+    "property": "container-type",
+    "before": "normal",
+    "after": "inline-size",
+    "classes": "container-inline",
+    "values": [
+      "normal",
+      "inline-size"
+    ],
+    "html": "<div class=\"sample\"><p>A</p></div><div class=\"sample\"><p>B</p></div>",
+    "css": "div { width:120px; } div + div { width:208px; } p { margin:6px 0; padding:6px; background:#b6d9fa; color:#123459; } @container (width >= 180px) { p { background:#a0e7cd; } }",
+    "related": [
+      "container-name",
+      "media-queries",
+      "container-query-inactive"
+    ],
+    "source": "https://drafts.csswg.org/css-conditional-5/#container-queries",
+    "title": {
+      "en": "One component in two containers",
+      "tw": "同一元件放在兩個容器裡",
+      "cn": "同一组件放进两个容器",
+      "ja": "同じ部品を二つのコンテナーに置く",
+      "ko": "같은 컴포넌트를 두 컨테이너에 배치하기",
+      "th": "ใช้คอมโพเนนต์เดียวในสองคอนเทนเนอร์"
+    },
+    "en": [
+      "A size query compares the size of an eligible ancestor. Copies of a component can take different styles in the same viewport.",
+      "Enable inline-size containment. B’s parent is 208px wide and clears the 180px threshold. A’s parent is only 120px, so A stays blue.",
+      "The rule styles p inside the container. To change the container itself at that threshold, supply a separate outer query container."
+    ],
+    "tw": [
+      "尺寸查詢會比較符合條件的祖先尺寸。同一檢視區裡，同一元件能呈現不同樣式。",
+      "啟用 inline-size。B 的父元素寬 208px，超過 180px 門檻。A 的父元素只有 120px，所以 A 維持藍色。",
+      "規則套用在容器內的 p。若要依門檻改變容器本身，需另設一層外部查詢容器。"
+    ],
+    "cn": [
+      "尺寸查询比较符合条件的祖先尺寸。在同一视口中，同一组件可以呈现不同样式。",
+      "启用 inline-size。B 的父元素宽 208px，超过 180px 门槛。A 的父元素只有 120px，所以 A 仍是蓝色。",
+      "规则作用于容器里的 p。要按门槛改变容器本身，需另设外层查询容器。"
+    ],
+    "ja": [
+      "サイズクエリーは対象となる祖先の寸法を比較します。同じ画面内でも部品ごとに違うスタイルを使えます。",
+      "inline-size にすると B の親は幅 208px で 180px を超えます。A の親は 120px なので A は青いままです。",
+      "規則が対象にするのは中の p です。コンテナー自体を変更するには外側に別のクエリーコンテナーを用意します。"
+    ],
+    "ko": [
+      "크기 쿼리는 조건에 맞는 조상의 크기를 비교합니다. 같은 뷰포트에서도 컴포넌트마다 다른 스타일을 쓸 수 있습니다.",
+      "inline-size를 선택하면 B의 부모 너비는 208px이라 기준 180px을 넘습니다. A의 부모는 120px라서 A는 파란색을 유지합니다.",
+      "규칙은 내부의 p를 꾸밉니다. 컨테이너 자체를 바꾸려면 바깥에 다른 쿼리 컨테이너를 두세요."
+    ],
+    "th": [
+      "คิวรีขนาดเปรียบเทียบขนาดขององค์ประกอบบรรพบุรุษที่เข้าเกณฑ์ คอมโพเนนต์เดียวกันในวิวพอร์ตเดียวจึงมีสไตล์ต่างกันได้",
+      "เปิด inline-size แม่ของ B กว้าง 208px เกินเกณฑ์ 180px ส่วนแม่ของ A กว้างเพียง 120px จึงยังเห็น A เป็นสีฟ้า",
+      "กฎนี้จัดสไตล์ p ข้างใน ถ้าต้องการเปลี่ยนตัวคอนเทนเนอร์เองให้เพิ่มคอนเทนเนอร์สำหรับคิวรีอีกชั้นด้านนอก"
+    ]
+  },
+  {
+    "id": "media-queries",
+    "kind": "principle",
+    "property": "width",
+    "before": "100%",
+    "after": "120px",
+    "classes": "w(120)",
+    "values": [
+      "100%",
+      "120px"
+    ],
+    "html": "<section class=\"sample\"><b>A</b><b>B</b></section>",
+    "css": "section { display:grid; gap:6px; } b { color:#133755; background:#c4defa; } @media (min-width:360px) { section { grid-template-columns:1fr 1fr; } }",
+    "related": [
+      "viewport-units",
+      "container-queries",
+      "width"
+    ],
+    "source": "https://drafts.csswg.org/mediaqueries-5/#width",
+    "responsive": true,
+    "title": {
+      "en": "Which width a media query measures",
+      "tw": "媒體查詢量的是哪個寬度？",
+      "cn": "媒体查询测量哪个宽度？",
+      "ja": "メディアクエリーが測る幅",
+      "ko": "미디어 쿼리가 측정하는 너비",
+      "th": "มีเดียคิวรีวัดความกว้างของอะไร"
+    },
+    "en": [
+      "A width media query tests the document viewport. An element inside can be much narrower without changing that result.",
+      "With the preview wider than 360px select 120px. The pair stays side by side. Shrink the preview below 360px and the labels stack.",
+      "If a sidebar should stack independently of the window, query the sidebar as a container. The preview uses its own embedded viewport."
+    ],
+    "tw": [
+      "寬度媒體查詢測量文件檢視區。內部元素即使窄得多，也不會改變查詢結果。",
+      "讓預覽寬於 360px，再選 120px，兩項仍並排。把預覽縮到 360px 以下，標籤才會上下排列。",
+      "如果側欄應該獨立於檢視區決定是否換行，可改查詢側欄容器。這個預覽有自己的嵌入檢視區。"
+    ],
+    "cn": [
+      "宽度媒体查询检测文档视口。内部元素即使窄得多也不会改变查询结果。",
+      "让预览宽于 360px，再选 120px，两项仍并排。把预览缩到 360px 以下，标签才会上下排列。",
+      "若侧栏要独立于窗口决定布局，可改查侧栏容器。这个预览有自己的嵌入视口。"
+    ],
+    "ja": [
+      "幅のメディアクエリーが調べるのは文書のビューポートです。中の要素を狭めても結果は変わりません。",
+      "プレビューを 360px より広くして 120px を選びます。二つは横並びのままです。プレビューを 360px 未満にすると縦に並びます。",
+      "サイドバー独自の幅で切り替えたいときはコンテナークエリーを使います。このプレビューは独立したビューポートを持ちます。"
+    ],
+    "ko": [
+      "너비 미디어 쿼리는 문서의 뷰포트를 검사합니다. 내부 요소를 훨씬 좁혀도 결과는 같습니다.",
+      "미리보기를 360px보다 넓게 둔 채 120px을 선택하면 두 항목은 옆에 남습니다. 미리보기를 360px 미만으로 줄이면 세로로 쌓입니다.",
+      "창과 별개로 사이드바를 바꾸려면 사이드바를 컨테이너로 쿼리하세요. 미리보기에는 별도 뷰포트가 있습니다."
+    ],
+    "th": [
+      "มีเดียคิวรีความกว้างตรวจวิวพอร์ตของเอกสาร แม้องค์ประกอบข้างในแคบลงมากผลก็ยังเหมือนเดิม",
+      "ขยายตัวอย่างให้กว้างกว่า 360px แล้วเลือก 120px ทั้งคู่ยังเรียงข้างกัน เมื่อย่อตัวอย่างต่ำกว่า 360px ป้ายจึงซ้อนกันแนวตั้ง",
+      "ถ้าแถบด้านข้างต้องปรับตามพื้นที่ตัวเองให้ใช้คิวรีคอนเทนเนอร์ ตัวอย่างนี้มีวิวพอร์ตแยกของตัวเอง"
+    ]
+  }
+]

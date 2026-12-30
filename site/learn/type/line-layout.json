@@ -1,0 +1,475 @@
+[
+  {
+    "id": "line-height",
+    "values": [
+      "1",
+      "1.6",
+      "normal",
+      "24px"
+    ],
+    "before": "1",
+    "after": "1.6",
+    "classes": "(line-height:1.6)",
+    "html": "<div class=\"sample\">Harbor<br><small>Gate 09</small></div>",
+    "css": "div { font-size:24px; } small { display:block; font-size:15px; border-top:1px dotted #8191a3; }",
+    "related": [
+      "font-size",
+      "vertical-align"
+    ],
+    "en": [
+      "A unitless line height multiplies each element’s own font size. This keeps related text sizes in proportion.",
+      "Set 1.6 and inspect the 15px gate label. Its line becomes 24px high while the 24px heading gets 38.4px.",
+      "An inherited length stays fixed. A length chosen for small text can squeeze larger descendants together."
+    ],
+    "tw": [
+      "無單位行高會乘上各元素自己的字級，讓不同大小的文字維持比例。",
+      "切到 1.6。15px 的登船口標籤行高為 24px，24px 標題的行高則為 38.4px。",
+      "繼承的長度值固定不變。為小字設定的長度可能擠壓內層大字。"
+    ],
+    "ja": [
+      "単位のない行高は各要素の文字サイズに掛けるため、文字の大きさに比例します。",
+      "1.6 にすると 15px の案内は行高 24px、24px の見出しは 38.4px になります。",
+      "長さを継承すると値は固定されます。小さな文字用の行高では大きな文字が詰まる場合があります。"
+    ],
+    "cn": [
+      "无单位行高会乘以每个元素自身的字号，让大小不同的文字保持比例。",
+      "切到 1.6。15px 的登船口标签行高为 24px，24px 标题的行高为 38.4px。",
+      "继承的长度值保持不变。给小字设置的长度可能让后代的大字过于拥挤。"
+    ],
+    "ko": [
+      "단위 없는 줄 높이는 각 요소의 글자 크기에 곱해져 크기에 비례합니다.",
+      "1.6으로 바꾸면 15px 탑승구 표시는 줄 높이가 24px, 24px 제목은 38.4px가 됩니다.",
+      "길이를 상속하면 값이 고정됩니다. 작은 글자에 맞춘 길이는 큰 하위 글자의 줄을 좁힐 수 있습니다."
+    ],
+    "th": [
+      "ความสูงบรรทัดแบบไม่มีหน่วยจะคูณกับขนาดตัวอักษรของแต่ละองค์ประกอบเพื่อรักษาสัดส่วน",
+      "ตั้งเป็น 1.6 ป้ายขนาด 15px จะมีบรรทัดสูง 24px ส่วนหัวเรื่องขนาด 24px จะได้ 38.4px",
+      "ความยาวที่สืบทอดจะคงที่ ค่าที่เหมาะกับตัวเล็กอาจเบียดตัวใหญ่ด้านใน"
+    ]
+  },
+  {
+    "id": "letter-spacing",
+    "values": [
+      "normal",
+      "0.16em",
+      "-0.02em"
+    ],
+    "before": "normal",
+    "after": "0.16em",
+    "classes": "(letter-spacing:0.16em)",
+    "html": "<div class=\"sample\">OUTPOST</div>",
+    "css": "div { font-size:24px; font-weight:600; width:fit-content; border-block-end:2px solid #578fbe; }",
+    "related": [
+      "font-kerning",
+      "word-spacing"
+    ],
+    "en": [
+      "Letter spacing adjusts tracking across a run of text. An em value follows the font size of the element where it is set.",
+      "Add 0.16em to the 24px label. The letters spread apart and the fitted rule grows with the word.",
+      "A child inherits the computed length. Reapply the em value on a smaller label to preserve the ratio."
+    ],
+    "tw": [
+      "字距用來調整整串文字的疏密。em 以設定所在元素的字級為準。",
+      "替 24px 標籤加上 0.16em。字母拉開，下方的線也隨文字變長。",
+      "子元素繼承算出的長度。小標籤若要維持比例，請重新指定 em 值。"
+    ],
+    "ja": [
+      "字間をまとめて調整します。em は指定した要素の文字サイズが基準です。",
+      "24px のラベルに 0.16em を加えると字間が広がり、下の線も伸びます。",
+      "子要素には計算済みの長さが継承されます。小さいラベルで比率を保つには em を指定し直します。"
+    ],
+    "cn": [
+      "字间距用于调整整段文字的疏密。em 以设置该值的元素字号为基准。",
+      "给 24px 标签增加 0.16em。字母间距拉开，下方横线也随之变长。",
+      "子元素继承计算后的长度。小标签要保持相同比例，请重新指定 em 值。"
+    ],
+    "ko": [
+      "자간은 문자열 전체의 간격을 조정합니다. em은 설정한 요소의 글자 크기가 기준입니다.",
+      "24px 레이블에 0.16em을 더하면 글자가 벌어지고 아래 선도 길어집니다.",
+      "자식은 계산된 길이를 상속합니다. 작은 레이블에서 비율을 유지하려면 em 값을 다시 지정합니다."
+    ],
+    "th": [
+      "ระยะตัวอักษรปรับความห่างของทั้งข้อความ ค่า em อ้างอิงขนาดตัวอักษรขององค์ประกอบที่กำหนดค่า",
+      "เพิ่ม 0.16em ให้ป้ายขนาด 24px ตัวอักษรจะห่างขึ้นและเส้นด้านล่างยาวขึ้นตามคำ",
+      "องค์ประกอบลูกสืบทอดความยาวที่คำนวณแล้ว ระบุค่า em ซ้ำที่ป้ายเล็กเพื่อรักษาสัดส่วน"
+    ]
+  },
+  {
+    "id": "word-spacing",
+    "values": [
+      "normal",
+      "12px",
+      "0.25em"
+    ],
+    "before": "normal",
+    "after": "12px",
+    "classes": "(word-spacing:12px)",
+    "html": "<p class=\"sample\">East Sea Bay</p>",
+    "css": "p { font-size:21px; }",
+    "related": [
+      "letter-spacing",
+      "white-space"
+    ],
+    "en": [
+      "Word spacing adds distance at separators such as spaces. Use it when letters inside each word already have the right spacing.",
+      "Add 12px between East, Sea and Bay. The two spaces widen while the letters in each name keep their positions relative to one another.",
+      "Scripts without space separators may show little change. Check real translated labels."
+    ],
+    "tw": [
+      "單字間距在空格等分隔處增加距離，適合單字內部字距已合適的情況。",
+      "在 East、Sea、Bay 之間加上 12px。兩處空格變寬，單字內的字距不變。",
+      "沒有空格分詞的文字可能看不出差異，請以實際譯文測試。"
+    ],
+    "ja": [
+      "単語の間隔は空白などの区切りを広げます。単語内の字間を保ちたいときに使います。",
+      "East、Sea、Bay の間に 12px 加えると二つの空白だけが広がります。",
+      "空白で単語を区切らない言語では効果が小さいため、実際の訳文で確認します。"
+    ],
+    "cn": [
+      "单词间距在空格等分隔处增加距离，适合保留单词内部的字间距。",
+      "在 East、Sea 和 Bay 之间增加 12px。两处空格变宽，单词内部的字母间距不变。",
+      "不用空格分词的文字可能变化很小，请用实际译文测试。"
+    ],
+    "ko": [
+      "단어 간격은 공백 같은 구분자의 너비를 늘립니다. 단어 안의 자간을 유지할 때 사용합니다.",
+      "East, Sea, Bay 사이에 12px를 더하면 두 공백만 넓어집니다.",
+      "공백으로 단어를 구분하지 않는 언어에서는 차이가 작을 수 있으므로 실제 번역문으로 확인합니다."
+    ],
+    "th": [
+      "เพิ่มระยะตรงตัวคั่นอย่างช่องว่างเพื่อรักษาระยะตัวอักษรภายในคำ",
+      "เพิ่ม 12px ระหว่าง East, Sea และ Bay ช่องว่างทั้งสองกว้างขึ้นโดยระยะในคำคงเดิม",
+      "ภาษาที่ไม่เว้นวรรคระหว่างคำอาจเห็นผลเพียงเล็กน้อย ควรทดสอบด้วยคำแปลจริง"
+    ]
+  },
+  {
+    "id": "text-indent",
+    "values": [
+      "0",
+      "2em",
+      "10%"
+    ],
+    "before": "0",
+    "after": "2em",
+    "classes": "(text-indent:2em)",
+    "html": "<p class=\"sample\">The last train leaves the station at sunset.</p>",
+    "css": "p { width:18ch; line-height:1.45; margin:0; border-inline-start:1px solid #6597c2; }",
+    "related": [
+      "padding-inline-start",
+      "text-align"
+    ],
+    "en": [
+      "Indent the first formatted line of a paragraph without shifting all its lines away from the margin.",
+      "Switch to 2em. The first word moves away from the guide, and the next line begins back at the guide.",
+      "For a uniform inset on every line, use padding-inline-start. Percentage indents depend on the containing block’s width in horizontal writing."
+    ],
+    "tw": [
+      "段落縮排可讓首行內縮，其餘各行仍靠齊邊界。",
+      "切到 2em，開頭的 The 離參考線更遠，換行後的文字又回到線旁。",
+      "每行都要內縮時可用 padding-inline-start。橫書的百分比縮排以包含區塊的寬度為準。"
+    ],
+    "ja": [
+      "段落の先頭行だけを字下げし、ほかの行は端に揃えられます。",
+      "2em にすると冒頭の The が目印の線から離れ、折り返した文字は線の位置に戻ります。",
+      "全行を下げるには padding-inline-start を使います。横書きでの割合指定は包含ブロックの幅が基準です。"
+    ],
+    "cn": [
+      "段落缩进可让首行向内移动，其余各行仍与边界对齐。",
+      "切换为 2em，开头的 The 远离参考线，换行后的文字回到线旁。",
+      "每行都要内缩时使用 padding-inline-start。横排时百分比缩进以包含块宽度为基准。"
+    ],
+    "ko": [
+      "문단의 첫 줄만 들여쓰고 나머지 줄은 가장자리에 맞출 수 있습니다.",
+      "2em으로 바꾸면 첫 단어 The가 기준선에서 멀어지고 다음 줄은 다시 선에 붙습니다.",
+      "모든 줄을 들여쓰려면 padding-inline-start를 사용합니다. 가로쓰기에서 백분율의 기준은 컨테이닝 블록의 너비입니다."
+    ],
+    "th": [
+      "เยื้องบรรทัดแรกของย่อหน้าโดยให้บรรทัดอื่นยังชิดขอบ",
+      "เปลี่ยนเป็น 2em คำแรก The จะห่างจากเส้นอ้างอิง แต่ข้อความที่ขึ้นบรรทัดใหม่จะกลับมาชิดเส้น",
+      "ใช้ padding-inline-start หากต้องการเยื้องทุกบรรทัด ในแนวนอนค่าเปอร์เซ็นต์อิงความกว้างของบล็อกที่ครอบอยู่"
+    ]
+  },
+  {
+    "id": "text-align",
+    "values": [
+      "start",
+      "center",
+      "end",
+      "justify"
+    ],
+    "before": "start",
+    "after": "center",
+    "classes": "text-center",
+    "html": "<section class=\"sample\">Platform 3<br><span>Northbound</span></section>",
+    "css": "section { border:1px solid #7094be; padding:12px; line-height:1.6; } span { font-size:13px; }",
+    "related": [
+      "justify-content",
+      "text-align-last"
+    ],
+    "en": [
+      "Text alignment positions inline content within each line of a block. Lines of different lengths can share a center.",
+      "Center the platform number and destination. Each line moves according to its own width while the surrounding frame stays still.",
+      "A narrower block will not center itself this way. Use automatic inline margins to center that block."
+    ],
+    "tw": [
+      "文字對齊控制區塊內每行的行內內容，長度不同的行也能共用中心點。",
+      "將月台號碼和目的地置中。兩行會依各自寬度移動，外框不動。",
+      "窄區塊本身不會因此置中。請改用行內方向的自動外距。"
+    ],
+    "ja": [
+      "ブロックの各行でインラインの内容を揃えます。長さが違っても中心を合わせられます。",
+      "ホーム番号と行き先を中央揃えにします。各行が幅に応じて移動し、枠は動きません。",
+      "幅の狭いブロック自体を中央に置くにはインライン方向のマージンを auto にします。"
+    ],
+    "cn": [
+      "文字对齐控制块内各行的行内内容，长短不同的行也能共用一条中线。",
+      "让站台号和目的地居中。两行按各自的宽度移动，外框保持不动。",
+      "要让较窄的块本身居中，请把行内方向的外边距设为 auto。"
+    ],
+    "ko": [
+      "블록의 각 줄에서 인라인 콘텐츠를 정렬합니다. 길이가 달라도 중심을 맞출 수 있습니다.",
+      "승강장 번호와 행선지를 가운데로 맞춥니다. 줄마다 너비에 따라 이동하며 테두리는 고정됩니다.",
+      "좁은 블록 자체를 가운데 놓으려면 인라인 방향 여백을 auto로 설정합니다."
+    ],
+    "th": [
+      "จัดเนื้อหาในแต่ละบรรทัดของบล็อกให้มีจุดกึ่งกลางเดียวกันแม้ความยาวต่างกัน",
+      "จัดหมายเลขชานชาลาและปลายทางกึ่งกลาง แต่ละบรรทัดเลื่อนตามความกว้างของตนโดยกรอบอยู่ที่เดิม",
+      "หากต้องการจัดบล็อกแคบให้อยู่กึ่งกลาง ให้ตั้งระยะขอบนอกในแนวอินไลน์เป็น auto"
+    ]
+  },
+  {
+    "id": "text-align-last",
+    "values": [
+      "auto",
+      "end",
+      "center",
+      "justify"
+    ],
+    "before": "auto",
+    "after": "end",
+    "classes": "(text-align-last:end)",
+    "html": "<p class=\"sample\">A quiet path runs along the river bank.</p>",
+    "css": "p { width:17ch; text-align:justify; line-height:1.6; border-inline:1px dashed #879cbc; }",
+    "related": [
+      "text-align",
+      "direction"
+    ],
+    "en": [
+      "Control the alignment of a paragraph’s final line independently of the justified lines above it.",
+      "Switch from auto to end. The short ending moves to the right edge of this left-to-right paragraph, keeping the earlier lines justified.",
+      "Forced line breaks also end a line for this property. Check addresses with several explicit breaks."
+    ],
+    "tw": [
+      "末行可單獨設定對齊方式，保留前面各行的左右對齊。",
+      "從 auto 切到 end。這段由左至右的文字只有短短的末行會靠右。",
+      "強制換行前的文字也算末行。地址有多處手動換行時，請逐行確認。"
+    ],
+    "ja": [
+      "両端揃えの段落でも最終行だけ別の位置に揃えられます。",
+      "auto から end にすると、左から右に書くこの段落の短い最終行が右端に移ります。上の行は両端揃えのままです。",
+      "強制改行の直前にも適用されます。住所など改行が多い場合は各行を確認します。"
+    ],
+    "cn": [
+      "段落末行可以单独对齐，同时保持前面各行两端对齐。",
+      "从 auto 切到 end。这段文字从左向右排列，只有较短的末行移到右边缘。",
+      "强制换行前的行也算末行。地址含多个手动换行时请逐行确认。"
+    ],
+    "ko": [
+      "양쪽 정렬된 문단의 마지막 줄만 따로 정렬할 수 있습니다.",
+      "auto에서 end로 바꾸면 왼쪽에서 오른쪽으로 쓰는 문단의 짧은 마지막 줄만 오른쪽 끝으로 이동합니다.",
+      "강제 줄바꿈 바로 앞에도 적용됩니다. 줄을 여러 번 나눈 주소를 확인합니다."
+    ],
+    "th": [
+      "กำหนดการจัดวางบรรทัดสุดท้ายแยกจากบรรทัดด้านบนที่จัดเต็มแนวได้",
+      "เปลี่ยน auto เป็น end บรรทัดสุดท้ายที่สั้นของย่อหน้าจากซ้ายไปขวาจะชิดขวา บรรทัดอื่นยังจัดเต็มแนว",
+      "บรรทัดก่อนการบังคับขึ้นบรรทัดใหม่ก็ได้รับผล ตรวจสอบที่อยู่ที่แบ่งหลายบรรทัดด้วย"
+    ]
+  },
+  {
+    "id": "vertical-align",
+    "values": [
+      "baseline",
+      "middle",
+      "top",
+      "sub"
+    ],
+    "before": "baseline",
+    "after": "middle",
+    "classes": "(vertical-align:middle)",
+    "html": "<p>Online <span class=\"sample\"></span></p>",
+    "css": "p { font-size:24px; } span { display:inline-block; width:16px; height:16px; border-radius:50%; background:#158367; }",
+    "related": [
+      "line-height",
+      "align-items"
+    ],
+    "en": [
+      "Vertical alignment places an inline box relative to its line. Middle uses the parent’s baseline plus half its x-height.",
+      "Watch the green dot drop as its center replaces its bottom edge as the point of comparison with the text.",
+      "This technique needs an inline-level box here. A flex item uses align-self for individual cross-axis placement."
+    ],
+    "tw": [
+      "垂直對齊可調整行內盒的位置。middle 的基準是父元素的基線加上小寫 x 高度的一半。",
+      "觀察綠點往下移動，與文字對齊的參照從底邊變成圓心。",
+      "這裡需要行內層級的盒子。Flex 項目要單獨調整交錯軸位置可用 align-self。"
+    ],
+    "ja": [
+      "行内のボックスの位置を調整します。middle の基準は親のベースラインに小文字 x の高さの半分を足した位置です。",
+      "緑の点が下がり、文字と揃える基準が下端から中心に移ります。",
+      "この例ではインラインレベルのボックスが必要です。Flex アイテムの交差軸には align-self を使います。"
+    ],
+    "cn": [
+      "垂直对齐控制行内盒的位置。middle 的基准是父元素的基线加上小写 x 高度的一半。",
+      "观察绿点下移，和文字对齐的参照从底边变成圆心。",
+      "这里需要行内级盒子。要单独调整 Flex 项在交叉轴上的位置，请用 align-self。"
+    ],
+    "ko": [
+      "줄 안에서 인라인 상자의 위치를 조절합니다. middle의 기준은 부모 기준선에서 소문자 x 높이의 절반만큼 위입니다.",
+      "초록색 점이 내려가며 글자와 맞추는 기준이 아래쪽에서 중심으로 바뀝니다.",
+      "여기서는 인라인 수준 상자가 필요합니다. 개별 Flex 항목의 교차축 위치에는 align-self를 사용합니다."
+    ],
+    "th": [
+      "ปรับตำแหน่งกล่องในบรรทัด ค่า middle อ้างอิงเส้นฐานขององค์ประกอบแม่บวกครึ่งหนึ่งของความสูงตัว x เล็ก",
+      "จุดสีเขียวเลื่อนลงเมื่อจุดอ้างอิงเทียบกับข้อความเปลี่ยนจากขอบล่างเป็นจุดศูนย์กลาง",
+      "ตัวอย่างนี้ต้องใช้กล่องระดับอินไลน์ สำหรับตำแหน่งตามแกนขวางของรายการ Flex เดี่ยวให้ใช้ align-self"
+    ]
+  },
+  {
+    "id": "direction",
+    "values": [
+      "ltr",
+      "rtl"
+    ],
+    "before": "ltr",
+    "after": "rtl",
+    "classes": "(direction:rtl)",
+    "html": "<section class=\"sample\"><b>1</b> <b>2</b> <b>3</b></section>",
+    "css": "section { display:flex; gap:6px; padding:8px; border:1px solid #789; } b { padding:8px; background:#dbeafe; color:#163047; }",
+    "related": [
+      "text-align",
+      "writing-mode"
+    ],
+    "en": [
+      "The base text direction determines inline start. In a horizontal flex row, it also determines which side gets the first item.",
+      "Switch to rtl. Tile 1 starts at the right and the row grows leftward without changing the source order.",
+      "For a document’s language direction prefer the HTML dir attribute so the meaning survives without CSS."
+    ],
+    "tw": [
+      "基本文字方向會決定行內起點，也決定水平 Flex 列的第一個項目在哪一側。",
+      "切到 rtl。方塊 1 從右側開始，往左排列，原始碼順序不變。",
+      "文件的書寫方向優先用 HTML 的 dir 屬性標示，停用 CSS 時仍可保留語意。"
+    ],
+    "ja": [
+      "基本の文字方向でインラインの始点が決まります。横並びの Flex では先頭の位置にも影響します。",
+      "rtl にすると 1 が右端に来て左へ並びます。ソース順は変わりません。",
+      "文書の方向には HTML の dir 属性を使うと CSS がなくても意味が保たれます。"
+    ],
+    "cn": [
+      "基本文字方向决定行内起点，也决定水平 Flex 行的首项放在哪一侧。",
+      "切换成 rtl。方块 1 移到右边，其他方块向左排列，源代码顺序不变。",
+      "文档书写方向优先用 HTML 的 dir 属性标记，禁用 CSS 后仍可保留语义。"
+    ],
+    "ko": [
+      "기본 글자 방향은 인라인 시작점을 정합니다. 가로 Flex 행에서는 첫 항목의 위치도 정합니다.",
+      "rtl로 바꾸면 1이 오른쪽에서 시작해 왼쪽으로 나열됩니다. 소스 순서는 그대로입니다.",
+      "문서 방향에는 HTML dir 속성을 사용하면 CSS가 없어도 의미가 유지됩니다."
+    ],
+    "th": [
+      "ทิศทางพื้นฐานของข้อความกำหนดจุดเริ่มต้นแนวอินไลน์และด้านที่วางรายการแรกของแถว Flex แนวนอน",
+      "เปลี่ยนเป็น rtl ช่อง 1 จะเริ่มทางขวาแล้วเรียงไปทางซ้ายโดยลำดับต้นฉบับไม่เปลี่ยน",
+      "ระบุทิศทางเอกสารด้วยแอตทริบิวต์ dir ของ HTML เพื่อรักษาความหมายแม้ไม่มี CSS"
+    ]
+  },
+  {
+    "id": "writing-mode",
+    "values": [
+      "horizontal-tb",
+      "vertical-rl",
+      "vertical-lr"
+    ],
+    "before": "horizontal-tb",
+    "after": "vertical-rl",
+    "classes": "(writing-mode:vertical-rl)",
+    "html": "<div class=\"sample\" lang=\"ja\">東京<br>大阪</div>",
+    "css": "div { font-size:24px; border-inline-start:3px solid #3379be; padding:6px; }",
+    "related": [
+      "text-orientation",
+      "direction"
+    ],
+    "en": [
+      "Writing mode defines how text lines run and which way the next line starts. Logical borders follow the same axes.",
+      "Switch to vertical-rl. Tokyo reads downward on the right, Osaka starts to its left, and the blue border moves to the top.",
+      "Rotating the box would also rotate the characters. Use writing mode for genuine vertical composition."
+    ],
+    "tw": [
+      "書寫模式決定文字行進方向與下一行的位置，邏輯框線也會跟著轉向。",
+      "切到 vertical-rl。東京從右邊往下讀，大阪在左側，藍色框線移到上方。",
+      "旋轉整個盒子也會轉動文字。直排版面請使用書寫模式。"
+    ],
+    "ja": [
+      "書字方向は文字の進む向きと次の行の位置を決めます。論理方向の枠線も連動します。",
+      "vertical-rl では右に東京、左に大阪が縦に並び、青い線は上に移ります。",
+      "ボックスを回転すると文字も回ります。縦組みには書字方向を指定します。"
+    ],
+    "cn": [
+      "书写模式决定文字行进方向和下一行的位置，逻辑边框也随之改变。",
+      "切到 vertical-rl。东京在右侧从上往下读，大阪在左侧，蓝色边框移到上边。",
+      "旋转整个盒子也会旋转文字。真正的竖排请使用书写模式。"
+    ],
+    "ko": [
+      "쓰기 모드는 글자 진행 방향과 다음 줄의 위치를 정합니다. 논리 방향 테두리도 따라갑니다.",
+      "vertical-rl로 바꾸면 오른쪽에 도쿄, 왼쪽에 오사카가 세로로 놓이고 파란 선이 위로 이동합니다.",
+      "상자를 회전하면 글자도 돌아갑니다. 세로 조판에는 쓰기 모드를 사용합니다."
+    ],
+    "th": [
+      "โหมดการเขียนกำหนดทิศทางข้อความและตำแหน่งบรรทัดถัดไป เส้นขอบเชิงตรรกะเปลี่ยนตามแกนด้วย",
+      "เลือก vertical-rl ชื่อโตเกียวอ่านลงทางขวา โอซาก้าอยู่ทางซ้าย ส่วนเส้นสีน้ำเงินย้ายไปด้านบน",
+      "การหมุนกล่องทำให้ตัวอักษรหมุนด้วย ใช้โหมดการเขียนเพื่อจัดข้อความแนวตั้ง"
+    ]
+  },
+  {
+    "id": "text-orientation",
+    "values": [
+      "mixed",
+      "upright",
+      "sideways"
+    ],
+    "before": "mixed",
+    "after": "upright",
+    "classes": "(text-orientation:upright)",
+    "html": "<div class=\"sample\" lang=\"ja\">駅AB</div>",
+    "css": "div { writing-mode:vertical-rl; font-size:26px; border-inline:2px solid #739cce; }",
+    "related": [
+      "writing-mode",
+      "line-height"
+    ],
+    "en": [
+      "In vertical writing, text orientation determines whether individual characters stand upright or turn sideways.",
+      "Switch from mixed to upright. A and B stack separately with their tops facing up, while the Japanese character keeps its orientation.",
+      "This property needs vertical text. If the label remains horizontal, check writing-mode first."
+    ],
+    "tw": [
+      "直排文字可指定個別字元保持直立或轉向側邊。",
+      "從 mixed 切到 upright。A 和 B 各自直立，上下排列，日文字的方向不變。",
+      "此設定需要直排文字。若標籤仍是橫排，請先檢查 writing-mode。"
+    ],
+    "ja": [
+      "縦書きの中で個々の文字を正立させるか横に倒すかを決めます。",
+      "mixed から upright にすると A と B が一文字ずつ正立して並び、「駅」の向きは変わりません。",
+      "縦書きで使う指定です。ラベルが横書きのままなら writing-mode を確認します。"
+    ],
+    "cn": [
+      "竖排时可以控制单个字符直立还是侧转。",
+      "从 mixed 切到 upright。A 和 B 分别直立并上下排列，日文字符的方向不变。",
+      "此属性需要竖排文字。如果标签仍是横排，请先检查 writing-mode。"
+    ],
+    "ko": [
+      "세로쓰기에서 각 문자를 세울지 옆으로 눕힐지 정합니다.",
+      "mixed에서 upright로 바꾸면 A와 B가 각각 똑바로 서서 위아래로 놓입니다. 일본어 문자는 방향을 유지합니다.",
+      "세로쓰기에서 작동합니다. 레이블이 가로라면 writing-mode부터 확인합니다."
+    ],
+    "th": [
+      "เมื่อเขียนแนวตั้ง สามารถกำหนดให้อักขระแต่ละตัวตั้งตรงหรือตะแคงได้",
+      "เปลี่ยน mixed เป็น upright ตัว A และ B จะตั้งตรงเรียงลงมา ส่วนอักษรญี่ปุ่นยังหันทางเดิม",
+      "พร็อพเพอร์ตีนี้ใช้กับข้อความแนวตั้ง หากป้ายยังเป็นแนวนอน ให้ตรวจ writing-mode ก่อน"
+    ]
+  }
+]

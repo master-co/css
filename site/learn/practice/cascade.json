@@ -1,0 +1,178 @@
+[
+  {
+    "id": "cascade-order",
+    "kind": "principle",
+    "property": "color",
+    "before": "indigo",
+    "after": "teal",
+    "classes": "(color:teal)",
+    "values": [
+      "indigo",
+      "teal"
+    ],
+    "html": "<span class=\"sample\">A</span><div class=\"sample\">B</div>",
+    "css": "@layer utilities { div[class] { color:coral; } } div, span { display:inline-block; font:bold 36px system-ui; background:#f4f7fb; padding:12px; }",
+    "related": [
+      "specificity",
+      "cascade-layers",
+      "color"
+    ],
+    "source": "https://drafts.csswg.org/css-cascade-5/#cascade-sort",
+    "layer": true,
+    "title": {
+      "en": "When does the last CSS rule win?",
+      "tw": "CSS 規則在什麼情況下後寫的會贏？",
+      "cn": "CSS 规则什么时候后写的会生效？",
+      "ja": "後から書いた CSS が優先される条件",
+      "ko": "나중에 쓴 CSS 규칙이 우선하는 조건",
+      "th": "กฎ CSS ที่เขียนทีหลังมีผลเมื่อใด"
+    },
+    "en": [
+      "Source order breaks ties after the browser compares origin, importance, layer and selector specificity in this example.",
+      "A changes. Only B keeps the color set by div[class]. The type selector gives this earlier rule more weight in the same layer.",
+      "Remove div from div[class]. With equal specificity the later class wins. Moving class names inside the HTML would leave the stylesheet order intact."
+    ],
+    "tw": [
+      "這裡要先比較來源、重要性、層級和選擇器權重。條件相同時，才由書寫順序決定。",
+      "A 會變色。只有 B 保留 div[class] 指定的顏色。這條規則雖然先寫，卻因為有元素選擇器，在同一層的權重更高。",
+      "從 div[class] 移除 div。權重相同後，較晚出現的類別就會生效。調換 HTML 裡的類別順序不會改變樣式表的順序。"
+    ],
+    "cn": [
+      "在本例中，浏览器先比较来源、重要性、层和选择器优先级。条件相同才看书写顺序。",
+      "A 会变色。只有 B 保留 div[class] 指定的颜色。这条规则虽然先写，却因为有类型选择器，在同一层的优先级更高。",
+      "去掉 div[class] 中的 div。优先级相同后，写在后面的类就会生效。调换 HTML 中的类名顺序不会改变样式表的顺序。"
+    ],
+    "ja": [
+      "この例では出所、重要度、レイヤー、セレクターの詳細度が同じときに記述順で決まります。",
+      "A だけ色が変わります。B は div[class] の色のままです。先に書いた規則でも型セレクターがあるため、同じレイヤー内での詳細度が高くなります。",
+      "div[class] から div を取り除くと詳細度がそろい、後のクラスが勝ちます。HTML のクラス名を並べ替えてもスタイルシート内の順序は変わりません。"
+    ],
+    "ko": [
+      "이 예제에서는 출처, 중요도, 레이어, 선택자 명시도가 같을 때 작성 순서가 결과를 결정합니다.",
+      "A의 색은 바뀌지만 B는 div[class]의 색을 유지합니다. 먼저 쓴 규칙이어도 유형 선택자가 있어 같은 레이어에서 명시도가 더 높습니다.",
+      "div[class]에서 div를 지워 보세요. 명시도가 같아지면 나중에 쓴 클래스가 이깁니다. HTML 클래스의 순서를 바꿔도 스타일시트 순서는 그대로입니다."
+    ],
+    "th": [
+      "ในตัวอย่างนี้เบราว์เซอร์จะดูที่มา ระดับความสำคัญ คาสเคดเลเยอร์ และความเจาะจงของซีเล็กเตอร์ก่อน ถ้าเท่ากันจึงดูลำดับที่เขียน",
+      "A เปลี่ยนสี แต่ B ยังใช้สีจาก div[class] แม้กฎนี้เขียนก่อนแต่ซีเล็กเตอร์ชนิดองค์ประกอบทำให้มีความเจาะจงสูงกว่าในคาสเคดเลเยอร์เดียวกัน",
+      "ลองเอา div ออกจาก div[class] เมื่อความเจาะจงเท่ากันคลาสที่เขียนทีหลังจะชนะ การสลับชื่อคลาสใน HTML ไม่เปลี่ยนลำดับในสไตล์ชีต"
+    ]
+  },
+  {
+    "id": "specificity",
+    "kind": "principle",
+    "property": "border-width",
+    "before": "2px",
+    "after": "8px",
+    "classes": "b(8)",
+    "values": [
+      "2px",
+      "8px"
+    ],
+    "html": "<div class=\"sample\">A</div><div id=\"b\" class=\"sample\">B</div>",
+    "css": "@layer utilities { :where(div) { border-width:5px; } :is(#b,aside) { border-width:5px; } } div { display:inline-block; border-style:solid; border-color:#618cdf; padding:12px; margin:6px; }",
+    "related": [
+      "cascade-order",
+      "border-width",
+      "structural-selectors"
+    ],
+    "source": "https://drafts.csswg.org/selectors-4/#specificity-rules",
+    "layer": true,
+    "title": {
+      "en": "Specificity of :is() and :where()",
+      "tw": ":is() 和 :where() 的權重",
+      "cn": ":is() 和 :where() 的优先级",
+      "ja": ":is() と :where() の詳細度",
+      "ko": ":is()와 :where()의 명시도",
+      "th": "ความเจาะจงของ :is() กับ :where()"
+    },
+    "en": [
+      "The arguments of :where() contribute zero specificity. The most specific argument of :is() determines its weight.",
+      "Change the class width from 2px to 8px. A follows the class. The ID in :is() keeps B at 5px even though the class comes later.",
+      "Try replacing :is with :where. Both borders now follow the class. Count the selector inside the function before adding another ancestor."
+    ],
+    "tw": [
+      ":where() 的參數不增加權重。:is() 則採用參數中最高的權重。",
+      "把類別的框線寬度從 2px 調到 8px。A 會跟著變。:is() 裡的 ID 讓 B 保持 5px，即使類別寫在後面。",
+      "把 :is 換成 :where，兩個框線就都聽從類別設定。想再加一層祖先選擇器前，先算函式內的權重。"
+    ],
+    "cn": [
+      ":where() 的参数不会增加优先级。:is() 取参数中最高的优先级。",
+      "把类的边框宽度从 2px 改到 8px。A 随之变化。:is() 里的 ID 让 B 保持 5px，即便类写在后面。",
+      "把 :is 换成 :where，两条边框就都由类控制。添加祖先选择器前先检查函数内的优先级。"
+    ],
+    "ja": [
+      ":where() の引数は詳細度に加算されません。:is() は引数のうち最も高い詳細度を採用します。",
+      "クラスの枠幅を 2px から 8px に変えると A が追従します。B は :is() に ID があるため後のクラスに勝ち、5px のままです。",
+      ":is を :where に変えると、両方の枠にクラスが効きます。祖先セレクターを足す前に関数内の詳細度を数えましょう。"
+    ],
+    "ko": [
+      ":where()의 인수는 명시도에 더해지지 않습니다. :is()는 인수 중 가장 높은 명시도를 사용합니다.",
+      "클래스의 테두리 두께를 2px에서 8px로 바꾸면 A가 따라갑니다. B는 :is()의 ID가 나중에 오는 클래스보다 우선해 5px로 유지됩니다.",
+      ":is를 :where로 바꾸면 두 테두리가 모두 클래스를 따릅니다. 조상 선택자를 추가하기 전에 함수 안의 명시도를 계산하세요."
+    ],
+    "th": [
+      "อาร์กิวเมนต์ของ :where() ไม่เพิ่มความเจาะจง ส่วน :is() ใช้ความเจาะจงสูงสุดในบรรดาอาร์กิวเมนต์",
+      "เปลี่ยนความหนาเส้นขอบของคลาสจาก 2px เป็น 8px ขอบ A จะเปลี่ยนตาม ส่วน B ยังหนา 5px เพราะ ID ใน :is() มีน้ำหนักมากกว่าคลาสที่ตามมา",
+      "ลองเปลี่ยน :is เป็น :where ขอบทั้งสองจะเปลี่ยนตามคลาส ตรวจความเจาะจงในฟังก์ชันก่อนเพิ่มซีเล็กเตอร์บรรพบุรุษ"
+    ]
+  },
+  {
+    "id": "inheritance",
+    "kind": "principle",
+    "property": "border-color",
+    "before": "transparent",
+    "after": "inherit",
+    "classes": "(border-color:inherit)",
+    "values": [
+      "transparent",
+      "inherit"
+    ],
+    "html": "<article>A <span class=\"sample\">B</span></article>",
+    "css": "article { color:#155d73; background:#f2f9fc; border:4px solid #8453c5; padding:20px; } span { border-width:2px; border-style:dashed; padding:5px; }",
+    "related": [
+      "color",
+      "border-color",
+      "initial-unset-revert"
+    ],
+    "source": "https://drafts.csswg.org/css-cascade-5/#inheriting",
+    "title": {
+      "en": "Inheriting a computed value",
+      "tw": "繼承父元素的計算值",
+      "cn": "继承父元素的计算值",
+      "ja": "親の計算値を継承する",
+      "ko": "부모의 계산값 상속하기",
+      "th": "การรับค่าที่คำนวณแล้วขององค์ประกอบแม่"
+    },
+    "en": [
+      "A child can request a parent’s computed value with inherit even for a property that usually stays local.",
+      "B already shares the teal text color. Choose inherit to copy the purple border color. Its own dashed style and 2px width stay intact.",
+      "Inheriting border would copy the other longhands as well. Name only the part that needs to follow the parent."
+    ],
+    "tw": [
+      "即使某個屬性預設不繼承，子元素仍可用 inherit 取得父元素的計算值。",
+      "B 的文字已經跟著 A 呈現藍綠色。選 inherit 取得紫色框線，B 自己的虛線和 2px 寬度都會保留。",
+      "如果改為繼承 border，其他細項也會一起複製。只指定需要跟隨父元素的屬性。"
+    ],
+    "cn": [
+      "即使某个属性默认不继承，子元素也能用 inherit 取得父元素的计算值。",
+      "B 已经继承了蓝绿色文字。选择 inherit 复制紫色边框颜色，B 自己的虚线和 2px 宽度依然保留。",
+      "继承 border 会把其他子属性也复制过来。只指定需要跟随父元素的属性。"
+    ],
+    "ja": [
+      "通常は継承されないプロパティでも、子に inherit を指定すると親の計算値を受け取れます。",
+      "B の文字色はすでに親と同じ青緑です。inherit に切り替えると紫の枠色も受け取り、破線と幅 2px はそのままです。",
+      "border 全体を継承すると他の個別指定も引き継ぎます。親に合わせたい部分だけを指定します。"
+    ],
+    "ko": [
+      "기본적으로 상속되지 않는 속성도 자식 요소에 inherit을 지정하면 부모의 계산값을 가져옵니다.",
+      "B는 이미 부모의 청록색 글자색을 물려받았습니다. inherit을 선택하면 보라색 테두리 색상을 가져오면서 2px 너비와 파선은 유지됩니다.",
+      "border 전체를 상속하면 다른 세부 속성도 따라옵니다. 부모를 따를 부분만 지정하세요."
+    ],
+    "th": [
+      "องค์ประกอบลูกใช้ inherit เพื่อรับค่าที่คำนวณแล้วจากแม่ได้ แม้ปกติพร็อพเพอร์ตีนั้นจะไม่สืบทอดค่า",
+      "ตัวอักษร B มีสีเขียวอมฟ้าตามแม่อยู่แล้ว เลือก inherit เพื่อรับสีม่วงของเส้นขอบ โดยยังคงเส้นประหนา 2px ของตัวเองไว้",
+      "ถ้าสืบทอด border ทั้งชุดจะได้พร็อพเพอร์ตีย่อยอื่นมาด้วย ระบุเฉพาะส่วนที่ต้องการให้เปลี่ยนตามแม่"
+    ]
+  }
+]

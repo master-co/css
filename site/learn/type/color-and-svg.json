@@ -1,0 +1,379 @@
+[
+  {
+    "id": "color",
+    "values": [
+      "#283e58",
+      "#00645e",
+      "inherit"
+    ],
+    "before": "#283e58",
+    "after": "#00645e",
+    "classes": "(color:#00645e)",
+    "html": "<div class=\"sample\"><span></span> Active</div>",
+    "css": "div { padding:16px; background:#e0f6f2; font-weight:600; } span { display:inline-block; width:10px; height:10px; background:currentColor; border-radius:50%; }",
+    "related": [
+      "background-color",
+      "fill"
+    ],
+    "en": [
+      "Set a foreground color once and reuse it for a small indicator with currentColor. The child reads its inherited text color.",
+      "Switch Active from slate to dark teal. The dot follows the label even though its background declaration never changes.",
+      "An explicit color on the child breaks that connection. Inspect the child’s computed color first."
+    ],
+    "tw": [
+      "設定一次前景色，再用 currentColor 讓指示點沿用繼承的文字顏色。",
+      "把 Active 從灰藍換成深青色。圓點跟著文字變色，背景宣告沒有改動。",
+      "子元素若另設顏色就會切斷連動。請先檢查它的色彩計算值。"
+    ],
+    "ja": [
+      "前景色を一度指定し、子要素が継承した文字色を currentColor で目印にも使えます。",
+      "Active を灰青から深い青緑にすると、背景の宣言を変えずに点も同じ色になります。",
+      "子に色を指定すると連動が切れます。子の計算値を先に確認します。"
+    ],
+    "cn": [
+      "只需设置一次前景色，就能用 currentColor 让指示点复用继承的文字颜色。",
+      "将 Active 从灰蓝改为深青色。圆点随文字变色，背景声明保持不变。",
+      "如果子元素单独指定颜色，联动就会中断。请先检查子元素的颜色计算值。"
+    ],
+    "ko": [
+      "전경색을 한 번 지정하고 자식이 상속한 글자색을 currentColor로 표시 점에 활용합니다.",
+      "Active를 회청색에서 짙은 청록색으로 바꾸면 배경 선언을 유지한 채 점도 바뀝니다.",
+      "자식에 색을 따로 지정하면 연동이 끊깁니다. 자식의 계산된 색부터 확인합니다."
+    ],
+    "th": [
+      "กำหนดสีข้อความครั้งเดียวแล้วใช้ currentColor นำสีที่องค์ประกอบลูกสืบทอดมาใช้กับจุดสถานะ",
+      "เปลี่ยน Active จากเทาอมฟ้าเป็นเขียวอมฟ้าเข้ม จุดจะเปลี่ยนตามโดยการประกาศพื้นหลังคงเดิม",
+      "การกำหนดสีให้ลูกโดยตรงจะตัดการเชื่อมโยงนี้ ตรวจค่าสีที่คำนวณได้ของลูกก่อน"
+    ]
+  },
+  {
+    "id": "fill",
+    "values": [
+      "none",
+      "coral",
+      "currentColor"
+    ],
+    "before": "none",
+    "after": "coral",
+    "classes": "(fill:coral)",
+    "html": "<svg width=\"180\" height=\"100\" viewBox=\"0 0 180 100\"><path class=\"sample\" d=\"M20 80 L90 15 L160 80\" stroke=\"#407baa\" stroke-width=\"5\"/></svg>",
+    "css": "svg { background:#edf6ff; }",
+    "related": [
+      "stroke",
+      "color"
+    ],
+    "en": [
+      "SVG fill paints the interior of a shape. For an open path, the browser treats the endpoints as joined when calculating that interior.",
+      "Fill the two sloping segments with coral. A triangle appears, but its bottom edge has no blue stroke.",
+      "Close the path explicitly with Z if you need the stroke along the missing edge too."
+    ],
+    "tw": [
+      "SVG 填色會繪製圖形內部。計算開放路徑的內部時，瀏覽器會視為首尾相連。",
+      "將兩條斜線內部填成珊瑚色。三角形出現了，底部卻沒有藍色描邊。",
+      "底邊也需要描邊時，請用 Z 明確封閉路徑。"
+    ],
+    "ja": [
+      "SVG は開いたパスでも両端を結んだものとして内側を塗ります。",
+      "二本の斜線の内側をサンゴ色にします。三角形が現れますが底辺には青い線がありません。",
+      "底辺にも線を引くには Z でパスを閉じます。"
+    ],
+    "cn": [
+      "SVG 填充会绘制形状内部。计算开放路径的内部时，浏览器会把首尾视为相连。",
+      "给两条斜线内部填上珊瑚色。三角形出现了，但底边没有蓝色描边。",
+      "底边也要描边时，请用 Z 显式闭合路径。"
+    ],
+    "ko": [
+      "SVG 채우기는 도형 내부를 칠합니다. 열린 경로도 양 끝을 이은 것으로 보고 내부를 계산합니다.",
+      "두 사선 안을 산호색으로 채우면 삼각형이 나타나지만 밑변에는 파란 선이 없습니다.",
+      "밑변에도 선을 그리려면 Z로 경로를 닫습니다."
+    ],
+    "th": [
+      "การเติมสีใน SVG ระบายพื้นที่ภายในรูปทรง เมื่อเส้นทางเปิดอยู่ เบราว์เซอร์จะถือว่าปลายทั้งสองเชื่อมกันเพื่อคำนวณพื้นที่",
+      "เติมสีปะการังระหว่างเส้นเอียงสองเส้น จะเห็นสามเหลี่ยมที่ไม่มีเส้นสีน้ำเงินด้านล่าง",
+      "หากต้องการเส้นขอบด้านล่างด้วย ให้ปิดเส้นทางด้วย Z"
+    ]
+  },
+  {
+    "id": "stroke",
+    "values": [
+      "none",
+      "currentColor",
+      "teal"
+    ],
+    "before": "none",
+    "after": "currentColor",
+    "classes": "(stroke:currentColor)",
+    "html": "<svg width=\"176\" height=\"90\"><polyline class=\"sample\" points=\"10,65 50,35 85,48 160,15\" fill=\"none\" stroke-width=\"5\"/></svg>",
+    "css": "svg { color:#086655; background:#dff3e9; }",
+    "related": [
+      "stroke-width",
+      "fill"
+    ],
+    "en": [
+      "Stroke paints the path itself in SVG. An open path with neither fill nor stroke remains invisible.",
+      "Switch to currentColor. The graph appears in the green inherited from the SVG, with the space below the line left empty.",
+      "For a line chart keep fill at none. A fill could connect the endpoints and shade an unintended area."
+    ],
+    "tw": [
+      "SVG 描邊沿著路徑本身繪製。沒有填色或描邊的折線看不到線條。",
+      "切到 currentColor。圖表沿用 SVG 的綠色，線條下方保持空白。",
+      "折線圖請將 fill 維持為 none，避免端點相連後填滿不需要的區域。"
+    ],
+    "ja": [
+      "SVG の線はパスに沿って描かれます。塗りも線もない折れ線は見えません。",
+      "currentColor にすると SVG から継承した緑のグラフが現れ、線の下は空白のままです。",
+      "折れ線グラフは fill を none にします。塗りがあると両端を結んだ範囲まで色が付きます。"
+    ],
+    "cn": [
+      "SVG 描边沿路径本身绘制。没有填充和描边的折线不会显示。",
+      "切到 currentColor。图表继承 SVG 的绿色，折线下方保持空白。",
+      "折线图请将 fill 保持为 none，避免连接端点后填充多余区域。"
+    ],
+    "ko": [
+      "SVG의 선은 경로 자체를 따라 그려집니다. 채우기와 선이 모두 없으면 꺾은선이 보이지 않습니다.",
+      "currentColor로 바꾸면 SVG에서 상속한 녹색 그래프가 나타나며 선 아래는 비어 있습니다.",
+      "꺾은선 그래프에서는 fill을 none으로 둡니다. 채우면 양 끝이 연결된 영역에 색이 칠해질 수 있습니다."
+    ],
+    "th": [
+      "เส้นขอบ SVG วาดตามเส้นทาง หากไม่มีทั้งสีเติมและเส้นขอบจะไม่เห็นเส้นกราฟ",
+      "เปลี่ยนเป็น currentColor กราฟปรากฏเป็นสีเขียวที่สืบทอดจาก SVG และพื้นที่ใต้เส้นยังว่าง",
+      "กราฟเส้นควรใช้ fill เป็น none เพราะการเติมสีอาจเชื่อมปลายทั้งสองและระบายพื้นที่เกิน"
+    ]
+  },
+  {
+    "id": "stroke-width",
+    "values": [
+      "2",
+      "12",
+      "0"
+    ],
+    "before": "2",
+    "after": "12",
+    "classes": "(stroke-width:12)",
+    "html": "<svg width=\"110\" height=\"110\" viewBox=\"0 0 110 110\"><circle class=\"sample\" cx=\"55\" cy=\"55\" r=\"40\" stroke=\"teal\" fill=\"none\"/></svg>",
+    "css": "svg { background:#e0f1ff; }",
+    "related": [
+      "stroke",
+      "width"
+    ],
+    "en": [
+      "SVG centers the stroke on the path. A unitless width is measured in the current SVG coordinate system.",
+      "Increase the ring from 2 to 12 units. Its radius stays 40, but the outer edge now reaches 46 and the inner edge sits at 34.",
+      "Reserve at least half the stroke width outside the path to avoid clipping."
+    ],
+    "tw": [
+      "SVG 描邊以路徑為中心，無單位寬度使用目前的 SVG 座標系統。",
+      "將圓環從 2 加粗到 12 單位。半徑仍為 40，外緣半徑達到 46，內緣為 34。",
+      "路徑外至少要預留一半的線寬，避免裁切。"
+    ],
+    "ja": [
+      "SVG の線はパスを中心に描きます。単位のない幅は現在の SVG 座標系で測ります。",
+      "線幅を 2 から 12 にすると半径は 40 のまま、外側は 46、内側は 34 になります。",
+      "切れないようにパスの外に線幅の半分以上の余白を取ります。"
+    ],
+    "cn": [
+      "SVG 描边以路径为中心，无单位宽度按当前 SVG 坐标系计算。",
+      "将圆环从 2 加粗到 12 个单位。半径仍为 40，外缘半径变为 46，内缘为 34。",
+      "路径外至少预留一半线宽，避免描边被裁掉。"
+    ],
+    "ko": [
+      "SVG 선은 경로를 중심으로 그립니다. 단위 없는 너비는 현재 SVG 좌표계로 측정합니다.",
+      "선 굵기를 2에서 12로 늘려도 반지름은 40입니다. 바깥쪽은 46, 안쪽은 34가 됩니다.",
+      "잘리지 않도록 경로 밖에 선 굵기의 절반 이상을 남깁니다."
+    ],
+    "th": [
+      "SVG วาดเส้นโดยมีเส้นทางเป็นแนวกลาง ความกว้างที่ไม่ระบุหน่วยอิงระบบพิกัด SVG ปัจจุบัน",
+      "เพิ่มความหนาวงแหวนจาก 2 เป็น 12 หน่วย รัศมียังเป็น 40 แต่ขอบนอกอยู่ที่ 46 และขอบในที่ 34",
+      "เผื่อพื้นที่นอกเส้นทางอย่างน้อยครึ่งหนึ่งของความหนาเพื่อไม่ให้ถูกตัด"
+    ]
+  },
+  {
+    "id": "mix-blend-mode",
+    "values": [
+      "normal",
+      "multiply",
+      "screen",
+      "difference"
+    ],
+    "before": "normal",
+    "after": "multiply",
+    "classes": "(mix-blend-mode:multiply)",
+    "html": "<section><div class=\"sample\"></div></section>",
+    "css": "section { isolation:isolate; padding:16px; background:linear-gradient(90deg,#ffd38a 50%,white 50%); } div { width:90px; height:90px; margin:auto; border-radius:50%; background:#61bfdd; }",
+    "related": [
+      "isolation",
+      "background-blend-mode"
+    ],
+    "en": [
+      "Blend the painted element with the backdrop visible behind it. The same foreground color can produce two different results.",
+      "Apply multiply to the blue circle. Its left half darkens over yellow while its right half stays blue over white.",
+      "Set isolation on the container to keep unrelated content behind the group out of the blend."
+    ],
+    "tw": [
+      "讓元素與背後的畫面混色。同樣的前景色會因背景不同呈現兩種結果。",
+      "替藍色圓形套用 multiply。左半部疊在黃色上變深，右半部在白色上仍是藍色。",
+      "在容器設定 isolation，可避免群組後方的其他內容參與混色。"
+    ],
+    "ja": [
+      "要素と背後の色を混ぜます。同じ前景色でも背景に応じて結果が変わります。",
+      "青い円に multiply を指定します。黄色に重なる左半分は暗くなり、白に重なる右半分は青いままです。",
+      "コンテナーで isolation を指定するとグループ外の背景との混色を防げます。"
+    ],
+    "cn": [
+      "让元素与背后的画面混合。同一种前景色会因背景不同产生两种效果。",
+      "给蓝色圆形设置 multiply。黄色上的左半边变暗，白色上的右半边保持蓝色。",
+      "在容器上设置 isolation，避免组外背景参与混色。"
+    ],
+    "ko": [
+      "요소와 뒤의 배경색을 섞습니다. 같은 전경색도 배경에 따라 두 가지 결과가 나옵니다.",
+      "파란 원에 multiply를 적용하면 노랑 위의 왼쪽은 어두워지고 흰색 위의 오른쪽은 파랑을 유지합니다.",
+      "컨테이너에 isolation을 지정하면 그룹 밖의 배경이 섞이지 않습니다."
+    ],
+    "th": [
+      "ผสมองค์ประกอบกับฉากหลังที่มองเห็น สีด้านหน้าเดียวกันอาจให้ผลสองแบบ",
+      "ใช้ multiply กับวงกลมสีฟ้า ครึ่งซ้ายบนพื้นเหลืองเข้มขึ้น ส่วนครึ่งขวาบนพื้นขาวยังเป็นสีฟ้า",
+      "กำหนด isolation ที่กล่องครอบเพื่อกันฉากหลังนอกกลุ่มออกจากการผสม"
+    ]
+  },
+  {
+    "id": "opacity",
+    "values": [
+      "1",
+      "0.5",
+      "0"
+    ],
+    "before": "1",
+    "after": "0.5",
+    "classes": "(opacity:0.5)",
+    "html": "<section><div class=\"sample\"><b></b><b></b></div></section>",
+    "css": "section { background:white; padding:12px; } div { display:flex; } b { width:80px; height:80px; background:teal; border-radius:50%; } b + b { margin-left:-32px; }",
+    "related": [
+      "mix-blend-mode",
+      "visibility"
+    ],
+    "en": [
+      "Opacity composites an element and its descendants as one group before blending that group with the backdrop.",
+      "Halve the opacity of the two overlapping circles together. The overlap stays the same shade as the outer portions because the group fades once.",
+      "Apply opacity to each circle separately if you want their intersection to darken."
+    ],
+    "tw": [
+      "不透明度會把元素與後代合成一組，再與背景混合。",
+      "將兩個重疊圓形整組調為半透明。整組只淡化一次，重疊處與外側的顏色一樣。",
+      "若要讓交集變深，請分別設定兩個圓形的不透明度。"
+    ],
+    "ja": [
+      "要素と子孫をまとめてから、指定した不透明度で背景に重ねます。",
+      "重なった二つの円をまとめて半透明にします。一度だけ薄くなるため重なりも周囲と同じ色です。",
+      "重なる部分を濃くするには各円に別々に不透明度を指定します。"
+    ],
+    "cn": [
+      "不透明度会把元素及其后代先合成为一组，再与背景混合。",
+      "将两个重叠的圆整体设为半透明。整组只淡化一次，重叠处与外侧颜色相同。",
+      "想让交集更深，请分别设置每个圆的不透明度。"
+    ],
+    "ko": [
+      "불투명도는 요소와 자손을 한 그룹으로 합친 다음 배경에 겹칩니다.",
+      "겹친 두 원을 함께 반투명하게 만듭니다. 한 번만 흐려지므로 겹친 부분도 주변과 같은 색입니다.",
+      "교차 부분을 진하게 하려면 각 원에 불투명도를 따로 지정합니다."
+    ],
+    "th": [
+      "ความทึบจะรวมองค์ประกอบและลูกหลานเป็นกลุ่มเดียวก่อนผสมกับฉากหลัง",
+      "ลดความทึบของวงกลมทั้งคู่ลงครึ่งหนึ่งพร้อมกัน ส่วนที่ซ้อนยังสีเท่าขอบเพราะทั้งกลุ่มจางลงครั้งเดียว",
+      "หากต้องการให้ส่วนซ้อนเข้มขึ้น ให้กำหนดความทึบแยกแต่ละวง"
+    ]
+  },
+  {
+    "id": "accent-color",
+    "values": [
+      "auto",
+      "#9b3652",
+      "teal"
+    ],
+    "before": "auto",
+    "after": "#9b3652",
+    "classes": "(accent-color:#9b3652)",
+    "html": "<fieldset class=\"sample\"><legend>Format</legend><label><input type=\"checkbox\" checked> PDF</label> <label><input type=\"checkbox\"> EPUB</label></fieldset>",
+    "css": "fieldset { border:1px solid #8b9cbd; padding:14px; }",
+    "related": [
+      "appearance",
+      "color-scheme"
+    ],
+    "en": [
+      "Tint native controls while keeping their platform appearance. The browser decides which parts of each control use the accent.",
+      "Switch the group to berry red and select EPUB. Both checked boxes can inherit the accent from the fieldset.",
+      "Unchecked states may stay neutral. Verify contrast in both color schemes instead of relying on an exact shade."
+    ],
+    "tw": [
+      "保留平台原生控制項的外觀並套用強調色。哪些部位使用該色由瀏覽器決定。",
+      "將整組改成莓紅色並勾選 EPUB。兩個已勾選的方塊都能繼承群組的強調色。",
+      "未勾選時可能維持中性色。請在深淺模式下都確認對比。"
+    ],
+    "ja": [
+      "標準のコントロールの外観を保ちながら強調色を付けます。適用箇所はブラウザーが決めます。",
+      "グループを赤系に変えて EPUB を選びます。チェックした両方の欄がグループの色を継承できます。",
+      "未選択では色が付かない場合があります。明暗両方の配色でコントラストを確認します。"
+    ],
+    "cn": [
+      "保留平台原生控件的外观并设置强调色。具体着色部位由浏览器决定。",
+      "把整组改为莓红色，再勾选 EPUB。两个已选框都能继承分组的强调色。",
+      "未勾选时可能保持中性色。请在深浅两种配色下检查对比度。"
+    ],
+    "ko": [
+      "기본 컨트롤의 모양을 유지하며 강조색을 지정합니다. 색이 적용될 부분은 브라우저가 정합니다.",
+      "그룹을 붉은색으로 바꾸고 EPUB를 선택합니다. 선택한 두 상자 모두 그룹의 강조색을 상속할 수 있습니다.",
+      "미선택 상태는 중립색일 수 있습니다. 밝고 어두운 배색 모두에서 대비를 확인합니다."
+    ],
+    "th": [
+      "แต้มสีให้ตัวควบคุมดั้งเดิมโดยคงรูปลักษณ์ของระบบ เบราว์เซอร์เลือกส่วนที่ใช้สีเน้น",
+      "เปลี่ยนกลุ่มเป็นสีแดงเบอร์รีแล้วเลือก EPUB ช่องที่เลือกทั้งสองสามารถสืบทอดสีเน้นจากกลุ่ม",
+      "ช่องที่ไม่ได้เลือกอาจยังเป็นสีกลาง ตรวจความต่างระดับสีทั้งโหมดสว่างและมืด"
+    ]
+  },
+  {
+    "id": "color-scheme",
+    "values": [
+      "light",
+      "dark",
+      "light dark"
+    ],
+    "before": "light",
+    "after": "dark",
+    "classes": "(color-scheme:dark)",
+    "html": "<section class=\"sample\"><label>Time <input type=\"time\" value=\"12:30\"></label></section>",
+    "css": "section { background:Canvas; color:CanvasText; padding:18px; border:1px solid #8196ab; }",
+    "related": [
+      "accent-color",
+      "background-color"
+    ],
+    "en": [
+      "Declare which color scheme a region supports so the browser can adapt native controls and system colors to it.",
+      "Switch the time panel to dark. Compare its Canvas background, CanvasText label and native time field with the light version.",
+      "A hard-coded white panel will stay white. Pair system colors or supply matching custom foreground and background colors."
+    ],
+    "tw": [
+      "宣告區域支援的配色模式，讓瀏覽器調整原生控制項和系統色。",
+      "將時間面板切到深色，比較 Canvas 背景、CanvasText 標籤和原生時間欄位的變化。",
+      "寫死的白色背景仍是白色。請搭配系統色或成對指定前景與背景色。"
+    ],
+    "ja": [
+      "領域が対応する配色を宣言すると、ブラウザーが標準コントロールとシステム色を調整できます。",
+      "時刻パネルを暗くし、Canvas の背景、CanvasText のラベル、時刻欄を明るい場合と比べます。",
+      "白を直接指定した背景は白のままです。システム色か対応する前景色と背景色を組み合わせます。"
+    ],
+    "cn": [
+      "声明区域支持的配色方案，让浏览器调整原生控件和系统颜色。",
+      "将时间面板切到深色，对比 Canvas 背景、CanvasText 标签和原生时间输入框的变化。",
+      "写死的白色背景仍是白色。请搭配系统颜色，或成对指定前景色和背景色。"
+    ],
+    "ko": [
+      "영역에서 지원하는 배색을 선언하면 브라우저가 기본 컨트롤과 시스템 색을 조정합니다.",
+      "시간 패널을 어둡게 바꾸고 Canvas 배경, CanvasText 레이블, 시간 입력란을 밝은 상태와 비교합니다.",
+      "직접 지정한 흰색은 유지됩니다. 시스템 색이나 어울리는 전경색과 배경색을 짝지어 사용합니다."
+    ],
+    "th": [
+      "ประกาศชุดสีที่บริเวณรองรับเพื่อให้เบราว์เซอร์ปรับตัวควบคุมและสีระบบ",
+      "เปลี่ยนแผงเวลาเป็นโหมดมืด เปรียบเทียบพื้นหลัง Canvas ป้าย CanvasText และช่องเวลากับโหมดสว่าง",
+      "พื้นขาวที่กำหนดตายตัวยังเป็นสีขาว ใช้สีระบบเป็นคู่หรือกำหนดสีข้อความและพื้นหลังที่เข้ากัน"
+    ]
+  }
+]

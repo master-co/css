@@ -1,0 +1,579 @@
+[
+  {
+    "id": "border-image",
+    "values": [
+      "none",
+      "linear-gradient(90deg,teal,indigo) 1"
+    ],
+    "before": "none",
+    "after": "linear-gradient(90deg,teal,indigo) 1",
+    "classes": "(border-image:linear-gradient(90deg,teal,indigo)_1)",
+    "html": "<div class=\"sample\">A</div>",
+    "css": "div { width:120px; text-align:center; padding:16px; border-style:solid; border-width:8px; border-color:#8297a8; }",
+    "related": [
+      "border-image-source",
+      "border-image-slice",
+      "border-radius"
+    ],
+    "en": [
+      "Border-image divides a source into corners, edges and a center. A gradient can supply the image without another file.",
+      "Switch on the gradient. A slice of 1 takes a narrow strip from each edge. Those strips stretch across the existing 8px frame.",
+      "Border-radius does not round a border image. For a rounded gradient frame, layer backgrounds clipped to different boxes."
+    ],
+    "tw": [
+      "border-image 將來源切成四角、四邊和中心。使用漸層就不必另備圖檔。",
+      "啟用漸層。切片值 1 從每邊取出窄條，再拉伸到既有的 8px 框線上。",
+      "border-radius 無法讓邊框圖片變圓。要做圓角漸層框，可疊加裁切到不同範圍的背景。"
+    ],
+    "cn": [
+      "border-image 将来源切成四角、四边和中心。使用渐变就不必另备图片文件。",
+      "启用渐变。切片值 1 从每边取出窄条，再拉伸到现有的 8px 边框上。",
+      "border-radius 无法让边框图片变圆。要做圆角渐变框，可叠加裁剪到不同范围的背景。"
+    ],
+    "ja": [
+      "border-image は画像を四隅、四辺、中央に分けます。グラデーションなら画像ファイルは不要です。",
+      "グラデーションに切り替えます。スライス値 1 で各辺から細い帯を切り出し、既存の 8px の枠に引き伸ばします。",
+      "border-radius では枠の画像は丸まりません。角丸のグラデーション枠には切り抜く範囲が異なる背景を重ねます。"
+    ],
+    "ko": [
+      "border-image는 이미지를 네 모서리와 네 변, 중앙으로 나눕니다. 그라데이션을 쓰면 별도 파일이 필요 없습니다.",
+      "그라데이션을 켜세요. 슬라이스 값 1이 각 변에서 좁은 띠를 잘라 기존 8px 테두리에 늘려 그립니다.",
+      "border-radius는 테두리 이미지를 둥글게 만들지 않습니다. 둥근 그라데이션 테두리에는 자르는 영역이 다른 배경을 겹치세요."
+    ],
+    "th": [
+      "border-image แบ่งภาพเป็นสี่มุม สี่ด้าน และตรงกลาง ใช้การไล่สีได้โดยไม่ต้องมีไฟล์ภาพ",
+      "เปิดการไล่สี ค่าแบ่งส่วน 1 ตัดแถบบางจากแต่ละด้านแล้วยืดให้เต็มกรอบเดิมขนาด 8px",
+      "border-radius ไม่ทำให้ภาพขอบมีมุมมน หากต้องการกรอบไล่สีมุมมนให้ซ้อนพื้นหลังที่ตัดขอบคนละตำแหน่ง"
+    ]
+  },
+  {
+    "id": "border-image-source",
+    "values": [
+      "none",
+      "linear-gradient(teal,navy)",
+      "url(frame.png)"
+    ],
+    "before": "none",
+    "after": "linear-gradient(teal,navy)",
+    "classes": "(border-image-source:linear-gradient(teal,navy))",
+    "html": "<div class=\"sample\">B</div>",
+    "css": "div { width:108px; padding:12px; border-style:dashed; border-color:#8094af; border-width:7px; border-image-slice:1; }",
+    "related": [
+      "border-image",
+      "border-color",
+      "border-style"
+    ],
+    "en": [
+      "Border-image-source selects the artwork for a frame. A regular border can serve as a fallback when the image is unavailable.",
+      "Start with none to see the dashed frame. Enable the gradient. Its continuous bands cover the dashes while the box keeps its size.",
+      "To keep a dashed look with a border image, build gaps into the artwork. Border-style cannot cut holes in it."
+    ],
+    "tw": [
+      "border-image-source 指定框線圖案。圖片無法使用時，一般邊框可作為備援方式。",
+      "先選 none 看虛線框，再啟用漸層。連續的色帶取代虛線，框的大小不變。",
+      "若邊框圖片也要呈現虛線，請在圖案中留空隙。border-style 無法在圖片上挖空。"
+    ],
+    "cn": [
+      "border-image-source 指定边框图案。图片不可用时，普通边框可作为备用。",
+      "先选 none 看虚线框，再启用渐变。连续的色带取代虚线，框的大小不变。",
+      "若边框图片也要呈现虚线，请在图案中留出空隙。border-style 无法在图片上挖空。"
+    ],
+    "ja": [
+      "border-image-source で枠に使う画像を選びます。画像を使えないときに備えて通常の枠も指定できます。",
+      "none で破線の枠を確認し、グラデーションに変えます。寸法は同じまま連続した帯が破線に代わります。",
+      "画像でも破線を描くなら画像自体に隙間を作ります。border-style で画像に穴は開けられません。"
+    ],
+    "ko": [
+      "border-image-source는 테두리 그림을 선택합니다. 이미지를 쓸 수 없을 때는 일반 테두리가 대신 표시됩니다.",
+      "none으로 파선을 확인한 뒤 그라데이션을 켜세요. 상자 크기는 그대로이고 이어진 띠가 파선을 대체합니다.",
+      "이미지로도 파선을 표현하려면 그림 안에 틈을 만드세요. border-style로 이미지에 구멍을 낼 수 없습니다."
+    ],
+    "th": [
+      "border-image-source เลือกภาพสำหรับกรอบ หากใช้ภาพไม่ได้ เบราว์เซอร์จะแสดงขอบปกติแทน",
+      "เริ่มที่ none เพื่อดูกรอบเส้นประ แล้วเปิดการไล่สี แถบสีต่อเนื่องจะแทนเส้นประโดยขนาดกล่องคงเดิม",
+      "หากต้องการเส้นประบนภาพขอบ ให้เว้นช่องไว้ในภาพเอง border-style ไม่สามารถเจาะช่องในภาพได้"
+    ]
+  },
+  {
+    "id": "border-image-slice",
+    "values": [
+      "25%",
+      "25% fill",
+      "1",
+      "100%"
+    ],
+    "before": "25%",
+    "after": "25% fill",
+    "classes": "(border-image-slice:25%_fill)",
+    "html": "<div class=\"sample\">C</div>",
+    "css": "div { width:120px; padding:18px; background:white; color:#123456; border-style:solid; border-width:14px; border-image-source:radial-gradient(#bceaff, #4a95cb); }",
+    "related": [
+      "border-image-width",
+      "border-image-source"
+    ],
+    "en": [
+      "Border-image-slice sets inward cuts in the source image. The center normally disappears after slicing.",
+      "Keep each cut at 25% and add fill. The pale center now covers the white area behind C. The frame keeps its width.",
+      "A slice percentage uses the source dimensions. To change how far the frame paints inward, adjust border-image-width."
+    ],
+    "tw": [
+      "border-image-slice 設定從來源圖片各邊向內切的位置。中央部分通常會被捨棄。",
+      "保留 25% 切片並加上 fill。淡色中心會蓋住 C 後方的白底，框寬不變。",
+      "切片百分比依來源圖片的尺寸計算。要改變框線向內繪製的範圍，請調整 border-image-width。"
+    ],
+    "cn": [
+      "border-image-slice 设置从源图片各边向内切的位置。中央部分通常会被舍弃。",
+      "保留 25% 切片并加上 fill。浅色中心会盖住 C 后方的白底，框宽不变。",
+      "切片百分比根据源图片尺寸计算。要改变边框向内绘制的范围，请调整 border-image-width。"
+    ],
+    "ja": [
+      "border-image-slice は元画像を各辺から内側へ切り分ける位置を指定します。通常は中央部分が捨てられます。",
+      "25% のまま fill を加えます。C の背後の白い部分に淡い中央の色が付き、枠の幅は変わりません。",
+      "割合は元画像の寸法が基準です。内側に描く枠の幅は border-image-width で調整します。"
+    ],
+    "ko": [
+      "border-image-slice는 원본 이미지 각 변에서 안쪽으로 자를 위치를 정합니다. 보통 중앙 부분은 버립니다.",
+      "25%를 유지하고 fill을 추가하세요. C 뒤의 흰색 영역이 옅은 중앙색으로 덮이고 테두리 너비는 유지됩니다.",
+      "백분율은 원본 이미지 크기가 기준입니다. 안쪽으로 그려지는 폭은 border-image-width로 조절하세요."
+    ],
+    "th": [
+      "border-image-slice ระบุตำแหน่งตัดจากขอบภาพต้นฉบับเข้าไปด้านใน โดยปกติส่วนกลางจะถูกทิ้ง",
+      "คงระยะตัด 25% แล้วเพิ่ม fill ส่วนกลางสีอ่อนจะคลุมพื้นขาวหลัง C โดยกรอบยังหนาเท่าเดิม",
+      "ค่าร้อยละอิงขนาดภาพต้นฉบับ หากต้องการปรับความหนาที่วาดเข้าด้านในให้ใช้ border-image-width"
+    ]
+  },
+  {
+    "id": "border-image-width",
+    "values": [
+      "1",
+      "2",
+      "12px",
+      "auto"
+    ],
+    "before": "1",
+    "after": "2",
+    "classes": "(border-image-width:2)",
+    "html": "<div class=\"sample\">D</div>",
+    "css": "div { width:112px; padding:18px; border-width:8px; border-style:solid; border-image-source:linear-gradient(125deg,#2888b0,#7849ad); border-image-slice:1; }",
+    "related": [
+      "border-width",
+      "border-image-slice",
+      "padding"
+    ],
+    "en": [
+      "Border-image-width sizes the painted strips. A number multiplies the corresponding border width.",
+      "Choose 2. The image grows inward from 8px to 16px. D stays in place because the border still reserves only 8px.",
+      "A wide image can cover padding. Check the gap to the text and reserve more space when necessary."
+    ],
+    "tw": [
+      "border-image-width 決定邊框圖片的繪製寬度。無單位數字代表對應邊框寬度的倍數。",
+      "選擇 2，圖片會從 8px 向內加寬到 16px。邊框仍只占 8px，所以 D 保持原位。",
+      "寬圖可能蓋住內距。檢查圖片和文字的距離，必要時多留空間。"
+    ],
+    "cn": [
+      "border-image-width 决定边框图片的绘制宽度。无单位数字代表对应边框宽度的倍数。",
+      "选择 2，图片会从 8px 向内加宽到 16px。边框仍只占 8px，所以 D 保持原位。",
+      "宽图可能盖住内边距。检查图片和文字的距离，必要时多留空间。"
+    ],
+    "ja": [
+      "border-image-width は画像を描く帯の太さを指定します。数値は対応する辺の幅に掛ける倍率です。",
+      "2 を選ぶと画像が 8px から 16px へ内側に広がります。枠が取る幅は 8px のままなので D は動きません。",
+      "太い画像は内側の余白を覆います。文字との距離を確かめ、必要なら余白を増やします。"
+    ],
+    "ko": [
+      "border-image-width는 그려지는 띠의 너비를 정합니다. 숫자는 해당 변의 테두리 너비에 곱하는 배수입니다.",
+      "2를 고르면 이미지가 8px에서 16px로 안쪽으로 늘어납니다. 테두리는 여전히 8px만 차지해 D는 그대로입니다.",
+      "두꺼운 이미지는 안쪽 여백을 덮을 수 있습니다. 글자와의 거리를 확인하고 필요하면 여백을 늘리세요."
+    ],
+    "th": [
+      "border-image-width กำหนดความหนาของแถบภาพ ตัวเลขที่ไม่มีหน่วยจะคูณกับความหนาขอบด้านนั้น",
+      "เลือก 2 ภาพจะขยายเข้าด้านในจาก 8px เป็น 16px ตัว D อยู่ที่เดิมเพราะขอบยังจองพื้นที่เพียง 8px",
+      "ภาพที่หนาอาจทับพื้นที่ขอบใน ตรวจระยะห่างจากข้อความและเพิ่มพื้นที่หากจำเป็น"
+    ]
+  },
+  {
+    "id": "border-image-outset",
+    "values": [
+      "0",
+      "12px",
+      "1"
+    ],
+    "before": "0",
+    "after": "12px",
+    "classes": "(border-image-outset:12px)",
+    "html": "<div class=\"sample\">E</div>",
+    "css": "div { margin:20px; width:92px; padding:10px; border-width:6px; border-style:solid; border-image-source:linear-gradient(teal,navy); border-image-slice:1; background:#e1edff; color:#173953; }",
+    "related": [
+      "border-image-width",
+      "overflow",
+      "margin"
+    ],
+    "en": [
+      "Border-image-outset extends the painting area beyond the border box. A length moves each outer edge directly.",
+      "Choose 12px. The 6px frame moves away from the pale panel. Its painted pixels extend into the margin without moving the panel.",
+      "The overhang cannot enlarge a button’s hit area. Use padding on the button when users need a larger target."
+    ],
+    "tw": [
+      "border-image-outset 將繪製範圍延伸到邊框盒外。長度值會直接移動各外緣。",
+      "選擇 12px。6px 的框線會離開淺色面板，畫到外距中，面板不動。",
+      "延伸部分無法擴大按鈕的點擊範圍。需要更大目標時，請增加按鈕內距。"
+    ],
+    "cn": [
+      "border-image-outset 将绘制范围延伸到边框盒外。长度值会直接移动各外缘。",
+      "选择 12px。6px 的边框会离开浅色面板，画到外边距中，面板不动。",
+      "延伸部分无法扩大按钮的点击范围。需要更大目标时，请增加按钮内边距。"
+    ],
+    "ja": [
+      "border-image-outset は枠の画像を描く範囲をボーダーボックスの外に広げます。長さで各辺の移動量を指定できます。",
+      "12px を選ぶと幅 6px の枠が淡色のパネルを離れ、マージンに入ります。パネルは動きません。",
+      "はみ出た部分はボタンのクリック範囲に入りません。押せる範囲を広げるにはパディングを増やします。"
+    ],
+    "ko": [
+      "border-image-outset은 테두리 상자 밖으로 그림 영역을 확장합니다. 길이를 쓰면 각 외곽선이 그만큼 이동합니다.",
+      "12px를 고르면 6px 테두리가 옅은 패널에서 떨어져 바깥 여백에 그려집니다. 패널은 그대로입니다.",
+      "바깥으로 나온 부분은 버튼의 클릭 영역을 넓히지 않습니다. 큰 대상이 필요하면 버튼의 안쪽 여백을 늘리세요."
+    ],
+    "th": [
+      "border-image-outset ขยายพื้นที่วาดออกนอกกล่องขอบ ค่าความยาวจะเลื่อนขอบนอกแต่ละด้านตามระยะนั้น",
+      "เลือก 12px กรอบหนา 6px จะห่างจากแผงสีอ่อนออกไปในระยะขอบนอกโดยแผงไม่ขยับ",
+      "ส่วนที่ยื่นออกมาไม่เพิ่มพื้นที่กดปุ่ม หากต้องการพื้นที่กดใหญ่ขึ้นให้เพิ่ม padding ของปุ่ม"
+    ]
+  },
+  {
+    "id": "border-image-repeat",
+    "values": [
+      "stretch",
+      "round",
+      "repeat",
+      "space"
+    ],
+    "before": "stretch",
+    "after": "round",
+    "classes": "(border-image-repeat:round)",
+    "html": "<div class=\"sample\">F</div>",
+    "css": "div { width:140px; padding:14px; border-style:solid; border-width:10px; border-image-source:linear-gradient(90deg,#357fab 50%,#c6eaff 50%); border-image-slice:30%; }",
+    "related": [
+      "border-image-slice",
+      "background-repeat"
+    ],
+    "en": [
+      "Border-image-repeat controls how an edge slice fits between two corners. Round scales the tile to fit a whole number of copies.",
+      "Watch the top edge. Stretch shows one long color change. Round repeats the two-tone strip between the fixed corner pieces.",
+      "For a pattern that must keep its proportions, try repeat. Partial tiles can then appear at the ends."
+    ],
+    "tw": [
+      "border-image-repeat 控制邊緣切片如何填滿兩角之間的空間。round 會縮放圖塊，放入整數個副本。",
+      "觀察頂邊。stretch 只有一次顏色切換，round 則會在固定的角塊之間重複雙色色帶。",
+      "需要保留圖案比例時，試用 repeat。此時兩端可能只顯示部分圖塊。"
+    ],
+    "cn": [
+      "border-image-repeat 控制边缘切片如何填满两角之间的空间。round 会缩放图块，放入整数个副本。",
+      "观察顶边。stretch 只有一次颜色切换，round 则在固定的角块之间重复双色条带。",
+      "需要保留图案比例时，试用 repeat。此时两端可能只显示部分图块。"
+    ],
+    "ja": [
+      "border-image-repeat は両隅の間に辺の画像を並べる方法を指定します。round は整数個が収まるよう拡大縮小します。",
+      "上辺を見ます。stretch は一度だけ色が変わり、round は両隅の間に二色の帯が繰り返されます。",
+      "比率を保つには repeat を試します。その場合、両端の模様が途中で切れることがあります。"
+    ],
+    "ko": [
+      "border-image-repeat는 두 모서리 사이에 변의 이미지를 채우는 방법을 정합니다. round는 온전한 타일만 들어가도록 크기를 조절합니다.",
+      "윗변을 보세요. stretch는 색이 한 번 바뀌고 round는 고정된 두 모서리 사이에 두 색의 띠가 반복됩니다.",
+      "비율을 유지하려면 repeat를 써 보세요. 양끝에서 타일이 잘릴 수 있습니다."
+    ],
+    "th": [
+      "border-image-repeat กำหนดวิธีเติมภาพขอบระหว่างสองมุม ค่า round ปรับขนาดให้เรียงภาพได้เต็มจำนวนชิ้น",
+      "ดูขอบบน เมื่อใช้ stretch สีจะเปลี่ยนครั้งเดียว ส่วน round จะวางแถบสองสีซ้ำระหว่างมุมที่อยู่กับที่",
+      "หากต้องรักษาสัดส่วนลายให้ลอง repeat ซึ่งอาจทำให้เห็นลายเพียงบางส่วนตรงปลาย"
+    ]
+  },
+  {
+    "id": "outline",
+    "values": [
+      "none",
+      "dashed"
+    ],
+    "before": "none",
+    "after": "dashed",
+    "classes": "(outline:dashed)",
+    "html": "<section><span class=\"sample\">A</span><span>B</span></section>",
+    "css": "section { display:flex; gap:12px; padding:10px; } span { background:#deedfb; color:#194c71; padding:12px 20px; }",
+    "related": [
+      "outline-offset",
+      "outline-style",
+      "border"
+    ],
+    "en": [
+      "Use outline to highlight a box without making room in the layout. The shorthand sets width, style and color.",
+      "Select dashed and watch B. The line around A paints into the gap while B stays fixed.",
+      "The none state here is for comparison on a span. Keep a visible keyboard focus indicator on interactive elements."
+    ],
+    "tw": [
+      "outline 可以標示一個框，版面不必為它留空間。簡寫可設定寬度、樣式與顏色。",
+      "選擇 dashed 並觀察 B。A 的輪廓畫進間隙，B 保持原位。",
+      "此處的 none 只用於比較 span。互動元素要保留清楚的鍵盤焦點提示。"
+    ],
+    "cn": [
+      "outline 可以标记一个框，布局无需为它预留空间。简写可设置宽度、样式和颜色。",
+      "选择 dashed 并观察 B。A 的轮廓画进间隙，B 保持原位。",
+      "这里的 none 只用于比较 span。交互元素要保留清晰的键盘焦点提示。"
+    ],
+    "ja": [
+      "outline はレイアウトに場所を取らずに箱を強調します。幅、スタイル、色をまとめて指定できます。",
+      "dashed を選んで B を見ます。A の輪郭は隙間に描かれ、B は動きません。",
+      "ここでの none は span を比較するための指定です。操作できる要素ではキーボードのフォーカスを明示します。"
+    ],
+    "ko": [
+      "outline은 레이아웃 공간을 차지하지 않고 상자를 강조합니다. 너비와 스타일, 색을 한꺼번에 지정합니다.",
+      "dashed를 선택하고 B를 보세요. A의 윤곽선이 틈에 그려져도 B는 그대로입니다.",
+      "여기서 none은 span의 비교용입니다. 조작 가능한 요소에는 키보드 포커스 표시를 남겨 두세요."
+    ],
+    "th": [
+      "outline เน้นกล่องโดยไม่กินพื้นที่จัดวาง คำสั่งย่อนี้กำหนดความหนา รูปแบบ และสี",
+      "เลือก dashed แล้วดู B เส้นรอบ A วาดเข้าไปในช่องว่างโดย B อยู่ที่เดิม",
+      "ค่า none ในที่นี้ใช้เปรียบเทียบกับ span เท่านั้น องค์ประกอบที่โต้ตอบได้ควรมีตัวบ่งชี้โฟกัสแป้นพิมพ์ที่ชัดเจน"
+    ]
+  },
+  {
+    "id": "outline-color",
+    "values": [
+      "currentColor",
+      "teal",
+      "revert"
+    ],
+    "before": "currentColor",
+    "after": "teal",
+    "classes": "(outline-color:teal)",
+    "html": "<div><span class=\"sample\">↑</span></div>",
+    "css": "div { background:#eff7ff; padding:18px; } span { display:inline-block; color:#623f83; padding:6px 16px; outline-width:4px; outline-style:solid; }",
+    "related": [
+      "color",
+      "outline-style",
+      "background-color"
+    ],
+    "en": [
+      "Outline-color lets a ring follow the text color or use a separate hue. A visible line style is required.",
+      "Select teal. The arrow stays purple while the ring takes the new color against the pale surface.",
+      "Check contrast against the area outside the control. A ring that stands out on the control itself may blend into its surroundings."
+    ],
+    "tw": [
+      "outline-color 讓輪廓跟隨文字顏色或採用獨立色彩，前提是線型可見。",
+      "選擇 teal。箭頭保持紫色，淺色底上的外圈則換成新顏色。",
+      "檢查輪廓和控制項外部背景的對比。在控制項上很醒目的線條，仍可能融入周圍。"
+    ],
+    "cn": [
+      "outline-color 让轮廓跟随文字颜色或采用独立颜色，前提是线型可见。",
+      "选择 teal。箭头保持紫色，浅色背景上的外圈换成新颜色。",
+      "检查轮廓和控件外部背景的对比。在控件上很醒目的线条，仍可能融入周围。"
+    ],
+    "ja": [
+      "outline-color で輪郭を文字色に合わせたり別の色にしたりできます。表示される線種が必要です。",
+      "teal を選ぶと矢印は紫のまま、淡い背景の上で輪郭の色が変わります。",
+      "操作部の外側の背景との対比を確認します。操作部の上で目立つ線でも周囲に溶け込むことがあります。"
+    ],
+    "ko": [
+      "outline-color로 윤곽선을 글자색에 맞추거나 별도 색을 지정합니다. 보이는 선 종류가 필요합니다.",
+      "teal을 고르면 화살표는 보라색으로 남고 옅은 배경 위의 윤곽선만 색이 바뀝니다.",
+      "컨트롤 바깥 배경과의 대비를 확인하세요. 컨트롤 위에서는 뚜렷한 선이 주변과 섞일 수 있습니다."
+    ],
+    "th": [
+      "outline-color ทำให้เส้นรอบใช้สีข้อความหรือใช้สีแยกได้ โดยต้องมีรูปแบบเส้นที่มองเห็น",
+      "เลือก teal ลูกศรยังเป็นสีม่วง แต่เส้นรอบบนพื้นสีอ่อนเปลี่ยนสี",
+      "ตรวจความต่างสีกับพื้นที่ภายนอกตัวควบคุม เส้นที่เด่นบนตัวควบคุมอาจกลืนไปกับบริเวณรอบข้าง"
+    ]
+  },
+  {
+    "id": "outline-offset",
+    "values": [
+      "-4px",
+      "6px",
+      "0"
+    ],
+    "before": "-4px",
+    "after": "6px",
+    "classes": "outline-offset(6)",
+    "html": "<div class=\"sample\">01</div>",
+    "css": "div { margin:18px; width:90px; border-radius:12px; background:#ceebff; color:#123456; padding:16px; outline:3px solid #477cab; }",
+    "related": [
+      "outline-width",
+      "overflow",
+      "border-radius"
+    ],
+    "en": [
+      "Outline-offset sets the distance from the border edge to the outline. A negative distance pulls it inward.",
+      "Compare −4px and 6px. The ring moves from inside the blue tile to outside it, exposing a gap around the tile.",
+      "Outside rings can be clipped by an ancestor with hidden overflow. Allow enough space for the offset plus the line width."
+    ],
+    "tw": [
+      "outline-offset 設定邊框外緣到輪廓的距離。負值會把輪廓往內拉。",
+      "比較 −4px 和 6px。外圈從藍色方塊內部移到外側，露出一圈間隙。",
+      "隱藏溢出的祖先元素可能裁掉外圈。請留出偏移量加上線寬的空間。"
+    ],
+    "cn": [
+      "outline-offset 设置边框外缘到轮廓的距离。负值会把轮廓向内拉。",
+      "比较 −4px 和 6px。外圈从蓝色方块内部移到外侧，露出一圈间隙。",
+      "隐藏溢出的祖先元素可能裁掉外圈。请留出偏移量加上线宽的空间。"
+    ],
+    "ja": [
+      "outline-offset は枠の外縁から輪郭までの距離です。負の値は輪郭を内側に引き込みます。",
+      "−4px と 6px を比べます。輪郭が青いタイルの内側から外へ移り、隙間ができます。",
+      "祖先がはみ出しを隠すと外の輪郭が切れます。距離と線幅を足した分の空間を確保します。"
+    ],
+    "ko": [
+      "outline-offset은 테두리 가장자리와 윤곽선 사이의 거리입니다. 음수면 안쪽으로 당겨집니다.",
+      "−4px와 6px를 비교하세요. 선이 파란 타일 안에서 바깥으로 이동해 틈이 생깁니다.",
+      "넘친 부분을 숨기는 조상 요소가 바깥 선을 자를 수 있습니다. 거리와 선 두께를 더한 만큼 공간을 남기세요."
+    ],
+    "th": [
+      "outline-offset กำหนดระยะจากขอบกล่องถึงเส้นรอบ ค่าติดลบจะดึงเส้นเข้าด้านใน",
+      "เปรียบเทียบ −4px กับ 6px เส้นจะย้ายจากด้านในแผ่นสีฟ้าออกไปข้างนอกจนเห็นช่องว่าง",
+      "องค์ประกอบบรรพบุรุษที่ซ่อนส่วนล้นอาจตัดเส้นภายนอก ให้เผื่อพื้นที่เท่ากับระยะห่างบวกความหนาเส้น"
+    ]
+  },
+  {
+    "id": "outline-style",
+    "values": [
+      "dotted",
+      "solid",
+      "auto",
+      "dashed"
+    ],
+    "before": "dotted",
+    "after": "solid",
+    "classes": "outline-solid",
+    "html": "<kbd class=\"sample\">Tab</kbd>",
+    "css": "kbd { display:inline-block; margin:10px; padding:8px 16px; border:1px solid; outline-offset:4px; outline-width:3px; outline-color:#4c8dc3; }",
+    "related": [
+      "outline",
+      "outline-color",
+      "border-style"
+    ],
+    "en": [
+      "Outline-style controls the pattern of a single line around the element. It can coexist with a different border.",
+      "Change dotted to solid. Only the outer line changes. The thin inner border still traces the key.",
+      "An auto outline can use platform-specific styling. Choose an explicit pattern when the exact appearance matters."
+    ],
+    "tw": [
+      "outline-style 控制環繞元素的輪廓線型，可與另一種邊框並存。",
+      "從 dotted 切到 solid。只有外圈改變，裡面的細邊框仍沿著按鍵。",
+      "auto 可能使用平台特有的樣式。想掌握確切外觀時，請明確指定線型。"
+    ],
+    "cn": [
+      "outline-style 控制环绕元素的轮廓线型，可与另一种边框并存。",
+      "从 dotted 切到 solid。只有外圈改变，里面的细边框仍沿着按键。",
+      "auto 可能使用平台特有的样式。需要确定外观时，请明确指定线型。"
+    ],
+    "ja": [
+      "outline-style は要素を囲む輪郭の線種を決めます。別の枠線と併用できます。",
+      "dotted から solid に変えると外側の線だけが変わり、内側の細い枠はキーに沿って残ります。",
+      "auto では環境独自の装飾が使われる場合があります。外観を揃えるには線種を明示します。"
+    ],
+    "ko": [
+      "outline-style은 요소를 두르는 윤곽선의 종류를 정합니다. 별도의 테두리와 함께 쓸 수 있습니다.",
+      "dotted에서 solid로 바꾸면 바깥 선만 변합니다. 키 안쪽의 얇은 테두리는 남습니다.",
+      "auto는 플랫폼별 모양을 사용할 수 있습니다. 일정한 모양이 중요하면 선 종류를 명시하세요."
+    ],
+    "th": [
+      "outline-style กำหนดลักษณะเส้นรอบองค์ประกอบ ใช้ร่วมกับเส้นขอบอีกแบบได้",
+      "เปลี่ยน dotted เป็น solid เฉพาะเส้นนอกที่เปลี่ยนไป ขอบบางด้านในยังล้อมปุ่มอยู่",
+      "auto อาจใช้รูปแบบเฉพาะของแต่ละระบบ หากต้องการหน้าตาที่แน่นอนให้ระบุรูปแบบเส้น"
+    ]
+  },
+  {
+    "id": "outline-width",
+    "values": [
+      "1px",
+      "5px",
+      "medium",
+      "thick"
+    ],
+    "before": "1px",
+    "after": "5px",
+    "classes": "outline(5)",
+    "html": "<section><span class=\"sample\">A</span><span>B</span></section>",
+    "css": "section { display:flex; gap:8px; padding:12px; } span { background:#cee8fc; color:#164065; padding:12px; } .sample { outline-style:solid; outline-offset:2px; outline-color:#488abf; }",
+    "related": [
+      "outline-offset",
+      "border-width",
+      "outline-style"
+    ],
+    "en": [
+      "Outline-width controls how thick the outline paints beyond its offset. Adjacent items keep their layout positions.",
+      "Switch from 1px to 5px. Together with the 2px offset the line now occupies 7px of the 8px gap beside B.",
+      "A percentage is invalid here. Use a length such as em to scale the line with the font."
+    ],
+    "tw": [
+      "outline-width 決定輪廓從偏移處向外畫多厚。相鄰項目的位置不會改變。",
+      "從 1px 改成 5px，加上 2px 偏移量，現在會占去 B 旁邊 8px 間隙中的 7px。",
+      "這裡不能用百分比。要讓線寬跟著字級縮放，可用 em 等長度單位。"
+    ],
+    "cn": [
+      "outline-width 决定轮廓从偏移处向外画多厚。相邻项目的位置不会改变。",
+      "从 1px 改成 5px，加上 2px 偏移量，现在会占去 B 旁边 8px 间隙中的 7px。",
+      "这里不能用百分比。要让线宽随字号缩放，可用 em 等长度单位。"
+    ],
+    "ja": [
+      "outline-width はオフセット位置から外側に描く輪郭の太さを指定します。隣の配置は変わりません。",
+      "1px を 5px にします。オフセット 2px と合わせると B との隙間 8px のうち 7px を使います。",
+      "割合は指定できません。文字サイズに合わせるには em などの長さを使います。"
+    ],
+    "ko": [
+      "outline-width는 지정한 거리에서 바깥으로 그리는 윤곽선 두께를 정합니다. 이웃 항목은 움직이지 않습니다.",
+      "1px에서 5px로 바꾸세요. 간격 2px를 더하면 B 옆의 8px 공간 중 7px를 차지합니다.",
+      "백분율은 유효하지 않습니다. 글꼴 크기에 맞추려면 em 같은 길이를 쓰세요."
+    ],
+    "th": [
+      "outline-width กำหนดความหนาของเส้นรอบจากตำแหน่งที่เว้นไว้ไปด้านนอก รายการข้างเคียงอยู่ที่เดิม",
+      "เปลี่ยนจาก 1px เป็น 5px เมื่อรวมระยะเว้น 2px จะใช้พื้นที่ 7px จากช่องว่าง 8px ข้าง B",
+      "ใช้ค่าร้อยละไม่ได้ หากต้องการให้เส้นหนาตามขนาดตัวอักษรให้ใช้หน่วยความยาวเช่น em"
+    ]
+  },
+  {
+    "id": "box-shadow",
+    "values": [
+      "none",
+      "8px 6px 0 #5389ba",
+      "inset 0 0 4px teal"
+    ],
+    "before": "none",
+    "after": "8px 6px 0 #5389ba",
+    "classes": "(box-shadow:8px_6px_0_#5389ba)",
+    "html": "<div class=\"sample\">A</div>",
+    "css": "div { margin:12px; width:110px; padding:18px; border-radius:18px; background:#daeffe; color:#12436a; }",
+    "related": [
+      "border-radius",
+      "filter",
+      "overflow"
+    ],
+    "en": [
+      "Box-shadow casts a shadow from the shape of the box. The first two lengths shift it horizontally and vertically.",
+      "Turn on the shadow. It follows the rounded corners 8px to the right and 6px down. A zero blur keeps the edge crisp.",
+      "Transparent pixels inside a logo cannot change the box silhouette. Use a drop-shadow filter to follow those pixels."
+    ],
+    "tw": [
+      "box-shadow 依框的形狀投影。前兩個長度分別設定水平與垂直偏移。",
+      "開啟陰影。它沿著圓角向右移 8px、向下移 6px。模糊半徑為零，邊緣保持清晰。",
+      "標誌內的透明像素無法改變框的輪廓。要依圖案投影，可用 drop-shadow 濾鏡。"
+    ],
+    "cn": [
+      "box-shadow 按框的形状投影。前两个长度分别设置水平和垂直偏移。",
+      "开启阴影。它沿着圆角向右移 8px、向下移 6px。模糊半径为零，边缘保持清晰。",
+      "标志内的透明像素无法改变框的轮廓。要按图案投影，可用 drop-shadow 滤镜。"
+    ],
+    "ja": [
+      "box-shadow は箱の形に沿って影を落とします。最初の二つの長さは横と縦の移動量です。",
+      "影を付けると角丸の形が右に 8px、下に 6px ずれます。ぼかしがゼロなので輪郭は鮮明です。",
+      "ロゴ内部の透明な部分は箱の形に反映されません。絵柄に沿う影には drop-shadow フィルターを使います。"
+    ],
+    "ko": [
+      "box-shadow는 상자 모양을 따라 그림자를 만듭니다. 처음 두 길이는 가로와 세로 이동량입니다.",
+      "그림자를 켜면 둥근 모서리가 오른쪽 8px, 아래쪽 6px로 이동합니다. 흐림이 0이라 경계가 선명합니다.",
+      "로고의 투명한 픽셀은 상자 모양을 바꾸지 않습니다. 그림을 따라 그림자를 만들려면 drop-shadow 필터를 쓰세요."
+    ],
+    "th": [
+      "box-shadow สร้างเงาตามรูปทรงกล่อง สองค่าแรกกำหนดระยะเลื่อนแนวนอนและแนวตั้ง",
+      "เปิดเงาแล้วจะเห็นมุมโค้งเลื่อนไปทางขวา 8px และลง 6px ค่าเบลอเป็นศูนย์จึงมีขอบคม",
+      "พิกเซลโปร่งใสในโลโก้ไม่เปลี่ยนทรงกล่อง หากต้องการเงาตามรูปให้ใช้ฟิลเตอร์ drop-shadow"
+    ]
+  }
+]

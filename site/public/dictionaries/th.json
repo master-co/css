@@ -491,5 +491,9 @@
   "AI coding": "การเขียนโค้ดด้วย AI",
   "Code linting": "การ lint โค้ด",
   "Language service": "Language service",
-  "Evidence": "หลักฐานการวัดผล"
+  "Evidence": "หลักฐานการวัดผล",
+  "Learn CSS": "เรียนรู้ CSS",
+  "Positioning": "การจัดตำแหน่ง",
+  "Stacking and clipping": "การซ้อนและการตัดส่วนเกิน",
+  "Grid and Flexbox": "Grid และ Flexbox"
 }

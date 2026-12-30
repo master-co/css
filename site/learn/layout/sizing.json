@@ -1,0 +1,670 @@
+[
+  {
+    "id": "aspect-ratio",
+    "values": [
+      "1 / 1",
+      "16 / 9",
+      "auto"
+    ],
+    "before": "1 / 1",
+    "after": "16 / 9",
+    "classes": "(aspect-ratio:16_/_9)",
+    "html": "<b class=\"sample\">A</b>",
+    "css": "b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } b { width: 128px; box-sizing: border-box; display: grid; place-items: center; }",
+    "related": [
+      "width",
+      "height",
+      "object-fit"
+    ],
+    "en": [
+      "Aspect-ratio supplies a preferred width-to-height ratio when at least one dimension is automatic.",
+      "Switch the 128px square to 16 / 9. The width stays fixed and the browser calculates a 72px height.",
+      "Setting both dimensions explicitly leaves no automatic side to calculate. Check minimum sizes too if the result is taller than expected."
+    ],
+    "tw": [
+      "至少一個尺寸為自動時，aspect-ratio 可提供偏好的寬高比。",
+      "將 128px 正方形切到 16 / 9。寬度不變，瀏覽器算出 72px 高度。",
+      "明確設定寬高後就沒有自動邊可供推算。若結果偏高，也請檢查最小尺寸。"
+    ],
+    "ja": [
+      "一方の寸法が自動なら aspect-ratio で優先する幅と高さの比を指定できます。",
+      "128px の正方形を 16 / 9 にすると幅を保って高さが 72px になります。",
+      "両辺を固定すると計算する辺がなくなります。想定より高ければ最小サイズも確認します。"
+    ],
+    "cn": [
+      "至少一个尺寸为自动时，aspect-ratio 可给出首选宽高比。",
+      "把 128px 的正方形切换到 16 / 9。宽度不变，浏览器算出 72px 的高度。",
+      "宽高都明确指定后就没有自动边可推算。若结果偏高，也请检查最小尺寸。"
+    ],
+    "ko": [
+      "한쪽 이상이 자동 크기이면 aspect-ratio로 선호하는 너비와 높이 비율을 지정합니다.",
+      "128px 정사각형을 16 / 9로 바꾸면 너비는 유지되고 높이가 72px로 계산됩니다.",
+      "양쪽을 고정하면 계산할 변이 없습니다. 예상보다 높다면 최소 크기도 확인합니다."
+    ],
+    "th": [
+      "เมื่ออย่างน้อยหนึ่งด้านมีขนาดอัตโนมัติ aspect-ratio จะกำหนดอัตราส่วนความกว้างต่อความสูงที่ต้องการ",
+      "เปลี่ยนสี่เหลี่ยมจัตุรัสขนาด 128px เป็น 16 / 9 ความกว้างคงเดิมและเบราว์เซอร์คำนวณความสูงได้ 72px",
+      "หากระบุทั้งสองด้านจะไม่มีด้านอัตโนมัติให้คำนวณ หากสูงเกินคาดให้ตรวจขนาดต่ำสุดด้วย"
+    ]
+  },
+  {
+    "id": "box-sizing",
+    "values": [
+      "content-box",
+      "border-box"
+    ],
+    "before": "content-box",
+    "after": "border-box",
+    "classes": "box-border",
+    "html": "<section><b class=\"sample\">A</b></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { width: 156px; } b { width: 156px; padding: 16px; border: 4px solid #5375ac; }",
+    "related": [
+      "padding",
+      "width",
+      "height"
+    ],
+    "en": [
+      "Box-sizing determines whether a declared width includes padding and borders. This matters when a field must fit a fixed slot.",
+      "Select border-box. The 196px outer box contracts to the 156px guide, leaving 116px for content.",
+      "Margins still sit outside that measurement. Account for them separately when placing boxes side by side."
+    ],
+    "tw": [
+      "box-sizing 決定宣告寬度是否包含內距和邊框，欄位要放進固定空間時很重要。",
+      "選擇 border-box。原本 196px 的外框縮到 156px 虛線內，留下 116px 給內容。",
+      "外距仍在量測範圍之外。並排方塊時請另外計入。"
+    ],
+    "ja": [
+      "box-sizing は指定幅にパディングと境界線を含めるかを決めます。固定幅の枠に収める際に重要です。",
+      "border-box にすると外寸が 196px から枠の 156px に縮み、内容には 116px 残ります。",
+      "マージンはこの寸法の外です。横に並べるときは別に見込みます。"
+    ],
+    "cn": [
+      "box-sizing 决定声明的宽度是否包含内边距和边框。要把字段放进固定空间时尤其重要。",
+      "选择 border-box，外框从 196px 缩至虚线标出的 156px，留给内容 116px。",
+      "外边距仍在测量范围之外。并排放置时要单独计算。"
+    ],
+    "ko": [
+      "box-sizing은 지정한 너비에 안쪽 여백과 테두리를 포함할지 정합니다. 고정된 칸에 맞출 때 중요합니다.",
+      "border-box를 선택하면 바깥 너비가 196px에서 기준선의 156px로 줄어 내용에 116px가 남습니다.",
+      "바깥 여백은 여전히 제외됩니다. 나란히 놓을 때 따로 계산합니다."
+    ],
+    "th": [
+      "box-sizing กำหนดว่าความกว้างที่ระบุรวมระยะขอบในและเส้นขอบหรือไม่ ซึ่งสำคัญเมื่อช่องมีขนาดคงที่",
+      "เลือก border-box ขนาดภายนอกลดจาก 196px เป็น 156px ตามเส้นประ เหลือพื้นที่เนื้อหา 116px",
+      "ระยะขอบนอกยังอยู่นอกขนาดนี้ ให้คิดแยกเมื่อวางหลายกล่องข้างกัน"
+    ]
+  },
+  {
+    "id": "width",
+    "values": [
+      "auto",
+      "fit-content",
+      "100%",
+      "max-content"
+    ],
+    "before": "auto",
+    "after": "fit-content",
+    "classes": "w-fit",
+    "html": "<section><b class=\"sample\">A B C</b></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } b { border-radius: 8px; }",
+    "related": [
+      "inline-size",
+      "box-sizing",
+      "max-width"
+    ],
+    "en": [
+      "A normal block with automatic width usually fills the available line. Fit-content lets a short label hug its contents.",
+      "Select fit-content. The blue background ends just beyond C, keeping the padding but surrendering the rest of the row.",
+      "An unbreakable identifier may exceed the frame even with fit-content. Add wrapping opportunities for long strings."
+    ],
+    "tw": [
+      "一般區塊的自動寬度通常會填滿可用行寬。fit-content 可讓短標籤貼合內容。",
+      "選擇 fit-content。藍底在 C 之後不遠處結束，保留內距並讓出其餘空間。",
+      "不可斷行的識別字仍可能超出外框。長字串需提供可換行的位置。"
+    ],
+    "ja": [
+      "通常のブロックの自動幅は行を埋めます。fit-content は短いラベルを内容の幅に合わせます。",
+      "fit-content にすると青い背景は C の少し先で終わり、パディングだけを残します。",
+      "改行できない識別子は枠を超えることがあります。長い文字列は改行できるようにします。"
+    ],
+    "cn": [
+      "普通块的自动宽度通常填满可用行宽。fit-content 让短标签贴合内容。",
+      "选择 fit-content，蓝底在 C 后不远处结束，保留内边距并让出其余空间。",
+      "无法换行的标识符仍可能超出边框。长字符串应提供换行机会。"
+    ],
+    "ko": [
+      "일반 블록의 자동 너비는 보통 한 줄을 채웁니다. fit-content는 짧은 레이블을 내용에 맞춥니다.",
+      "fit-content를 선택하면 안쪽 여백은 유지하면서 파란 배경이 C 바로 뒤에서 끝납니다.",
+      "줄바꿈할 수 없는 식별자는 여전히 넘칠 수 있습니다. 긴 문자열은 줄바꿈을 허용합니다."
+    ],
+    "th": [
+      "บล็อกทั่วไปที่มีความกว้างอัตโนมัติมักเต็มบรรทัด ส่วน fit-content ช่วยให้ป้ายสั้นพอดีเนื้อหา",
+      "เลือก fit-content พื้นสีน้ำเงินจะจบถัดจาก C เล็กน้อยโดยยังมีระยะขอบในและคืนพื้นที่ที่เหลือ",
+      "ตัวระบุที่ตัดบรรทัดไม่ได้อาจยังล้นกรอบ ควรเพิ่มจุดขึ้นบรรทัดใหม่ให้ข้อความยาว"
+    ]
+  },
+  {
+    "id": "height",
+    "values": [
+      "auto",
+      "100%",
+      "50%",
+      "80px"
+    ],
+    "before": "auto",
+    "after": "100%",
+    "classes": "h-full",
+    "html": "<section><b class=\"sample\">A</b></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } b { width: 84px; box-sizing: border-box; }",
+    "related": [
+      "max-height",
+      "min-height",
+      "block-size"
+    ],
+    "en": [
+      "Percentage height needs a reference size. A parent with a definite height gives an ordinary block a predictable target.",
+      "Choose 100%. A grows from its content height to the full 120px of the frame, including its own padding under border-box.",
+      "Remove the parent’s height and the same percentage can behave like auto. Inspect the containing block first."
+    ],
+    "tw": [
+      "百分比高度需要參考尺寸。父元素高度明確時，一般區塊就有可預期的基準。",
+      "選擇 100%。A 從內容高度長到外框的 120px，border-box 也將自身內距算在內。",
+      "移除父元素高度後，同一百分比可能表現得像 auto。請先檢查包含塊。"
+    ],
+    "ja": [
+      "割合の高さには基準が必要です。親の高さが確定していれば通常のブロックの基準になります。",
+      "100% にすると A は内容の高さから枠の 120px まで伸びます。border-box なので自身のパディングも含みます。",
+      "親の高さを外すと同じ割合が auto のように働く場合があります。まず包含ブロックを確認します。"
+    ],
+    "cn": [
+      "百分比高度需要参照尺寸。父元素高度明确时，普通块就有可预测的基准。",
+      "选择 100%。A 从内容高度增长到框的 120px，border-box 也将自身内边距算在内。",
+      "移除父元素高度后，同一百分比可能表现得像 auto。先检查包含块。"
+    ],
+    "ko": [
+      "백분율 높이에는 기준이 필요합니다. 부모의 확정된 높이가 일반 블록의 기준이 됩니다.",
+      "100%를 선택하면 A는 내용 높이에서 틀의 120px까지 늘어납니다. border-box 덕분에 자체 안쪽 여백도 포함합니다.",
+      "부모 높이를 없애면 같은 백분율이 auto처럼 동작할 수 있습니다. 컨테이닝 블록부터 확인합니다."
+    ],
+    "th": [
+      "ความสูงแบบเปอร์เซ็นต์ต้องมีขนาดอ้างอิง ความสูงที่แน่นอนขององค์ประกอบแม่เป็นฐานให้บล็อกทั่วไป",
+      "เลือก 100% แล้ว A จะขยายจากความสูงเนื้อหาจนเต็มกรอบ 120px โดยรวมระยะขอบในของตัวเองตาม border-box",
+      "เมื่อนำความสูงขององค์ประกอบแม่ออก เปอร์เซ็นต์เดิมอาจทำงานเหมือน auto ให้ตรวจบล็อกอ้างอิงก่อน"
+    ]
+  },
+  {
+    "id": "inline-size",
+    "values": [
+      "auto",
+      "80px",
+      "fit-content"
+    ],
+    "before": "auto",
+    "after": "80px",
+    "classes": "size-x(80)",
+    "html": "<section><b class=\"sample\">A B C D E F</b></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } b { writing-mode: vertical-rl; text-orientation: upright; padding: 4px; }",
+    "related": [
+      "width",
+      "block-size",
+      "writing-mode"
+    ],
+    "en": [
+      "Inline-size controls the length available along a line of text. In vertical writing it corresponds to physical height.",
+      "Choose 80px. The upright letters fill a shorter line and continue in a new column to its left.",
+      "A physical height declaration can compete for the same dimension. Inspect which declaration wins in the cascade."
+    ],
+    "tw": [
+      "inline-size 控制一行文字可用的長度。直排時對應實體高度。",
+      "選擇 80px。直立字母排滿較短的一行後，接著排到左邊的新欄。",
+      "實體高度宣告可能控制同一尺寸。請檢查階層串接後哪項宣告生效。"
+    ],
+    "ja": [
+      "inline-size は一行の文字に使える長さを決めます。縦書きでは物理的な高さです。",
+      "80px を選ぶと正立した文字が短い行を埋め、左の新しい列へ続きます。",
+      "物理的な高さの指定と競合する場合は、カスケードで優先された宣言を確認します。"
+    ],
+    "cn": [
+      "inline-size 控制一行文字可用的长度。竖排时对应物理高度。",
+      "选择 80px，直立的字母排满较短的一行，接着排到左侧的新列。",
+      "物理高度声明也可能控制同一尺寸。请查看层叠后哪条声明生效。"
+    ],
+    "ko": [
+      "inline-size는 한 줄에 쓸 수 있는 길이를 정합니다. 세로쓰기에서는 물리적 높이에 해당합니다.",
+      "80px를 선택하면 똑바로 선 글자들이 짧아진 줄을 채운 뒤 왼쪽 새 열로 이어집니다.",
+      "물리적 높이 선언과 겹칠 수 있습니다. 캐스케이드에서 어떤 선언이 이기는지 확인합니다."
+    ],
+    "th": [
+      "inline-size กำหนดความยาวที่ใช้ได้ในหนึ่งบรรทัด เมื่อเขียนแนวตั้งจะตรงกับความสูงทางกายภาพ",
+      "เลือก 80px ตัวอักษรที่ตั้งตรงจะเต็มบรรทัดสั้นลงแล้วต่อในคอลัมน์ใหม่ทางซ้าย",
+      "การประกาศความสูงทางกายภาพอาจกำหนดมิติเดียวกัน ตรวจสอบว่าการประกาศใดมีผลในคาสเคด"
+    ]
+  },
+  {
+    "id": "block-size",
+    "values": [
+      "auto",
+      "76px",
+      "100%"
+    ],
+    "before": "auto",
+    "after": "76px",
+    "classes": "size-y(76)",
+    "html": "<section><b class=\"sample\">A</b></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { writing-mode: vertical-rl; } b { box-sizing: border-box; }",
+    "related": [
+      "inline-size",
+      "height",
+      "writing-mode"
+    ],
+    "en": [
+      "Block-size measures a box across successive lines of text. In vertical-rl those lines accumulate toward the left.",
+      "Give A a block size of 76px. The blue strip widens leftward while its vertical extent remains unchanged.",
+      "Use width for a dimension that must stay horizontal even when the writing mode changes."
+    ],
+    "tw": [
+      "block-size 衡量方塊沿文字逐行堆疊方向的尺寸。vertical-rl 中各行向左堆疊。",
+      "將 A 的區塊尺寸設為 76px。藍條向左變寬，垂直長度不變。",
+      "若切換書寫模式仍須維持水平方向，請用 width。"
+    ],
+    "ja": [
+      "block-size は文字の行が積み重なる方向の寸法です。vertical-rl では左に向かって積み重なります。",
+      "A を 76px にすると青い帯が左へ広がり、縦の長さは変わりません。",
+      "書字方向が変わっても横幅を指定したい場合は width を使います。"
+    ],
+    "cn": [
+      "block-size 衡量盒子沿文本行堆叠方向的尺寸。vertical-rl 中各行向左堆叠。",
+      "把 A 的块尺寸设为 76px。蓝条向左变宽，垂直长度不变。",
+      "若切换书写模式后仍要控制水平方向，请用 width。"
+    ],
+    "ko": [
+      "block-size는 글줄이 쌓이는 방향의 상자 크기입니다. vertical-rl에서는 왼쪽으로 쌓입니다.",
+      "A의 블록 크기를 76px로 정하면 파란 띠가 왼쪽으로 넓어지고 세로 길이는 유지됩니다.",
+      "쓰기 모드가 바뀌어도 가로 길이를 정하려면 width를 사용합니다."
+    ],
+    "th": [
+      "block-size วัดขนาดกล่องตามทิศที่บรรทัดเรียงต่อกัน ใน vertical-rl บรรทัดจะเรียงไปทางซ้าย",
+      "กำหนดขนาดบล็อกของ A เป็น 76px แถบสีน้ำเงินจะกว้างไปทางซ้ายโดยความยาวแนวตั้งคงเดิม",
+      "ใช้ width หากต้องการควบคุมแนวนอนเสมอแม้เปลี่ยนโหมดการเขียน"
+    ]
+  },
+  {
+    "id": "max-width",
+    "values": [
+      "none",
+      "100%",
+      "160px"
+    ],
+    "before": "none",
+    "after": "100%",
+    "classes": "max-w-full",
+    "html": "<section><b class=\"sample\">A</b></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { width: 140px; } b { width: 200px; box-sizing: border-box; }",
+    "related": [
+      "width",
+      "min-width",
+      "box-sizing"
+    ],
+    "en": [
+      "Max-width caps a preferred width. A percentage cap lets a wide element adapt to a narrower parent.",
+      "Set the limit to 100%. The 200px strip contracts to the parent’s 140px boundary, including padding.",
+      "A larger minimum width overrides this cap. Check min-width if the strip still protrudes."
+    ],
+    "tw": [
+      "max-width 限制偏好寬度的上限。百分比上限讓寬元素配合較窄的父元素。",
+      "將上限設為 100%。200px 長條會縮到父元素的 140px 邊界，內距也算在內。",
+      "較大的最小寬度會優先於上限。若仍突出，請檢查 min-width。"
+    ],
+    "ja": [
+      "max-width は希望する幅に上限を設けます。割合を使うと狭い親に合わせられます。",
+      "上限を 100% にすると幅 200px の帯がパディング込みで親の 140px まで縮みます。",
+      "最小幅が大きければそちらが優先されます。はみ出すなら min-width を確認します。"
+    ],
+    "cn": [
+      "max-width 给首选宽度设上限。百分比上限让较宽的元素适应较窄的父元素。",
+      "把上限设为 100%，200px 的长条缩到父元素的 140px 边界，包含内边距。",
+      "更大的最小宽度会覆盖这个上限。若仍突出，请检查 min-width。"
+    ],
+    "ko": [
+      "max-width는 선호 너비에 상한을 둡니다. 백분율 상한으로 넓은 요소를 좁은 부모에 맞춥니다.",
+      "100%로 제한하면 200px 띠가 안쪽 여백을 포함해 부모의 140px까지 줄어듭니다.",
+      "최소 너비가 더 크면 우선합니다. 여전히 튀어나오면 min-width를 확인합니다."
+    ],
+    "th": [
+      "max-width จำกัดความกว้างที่ต้องการ ขีดจำกัดแบบเปอร์เซ็นต์ช่วยให้องค์ประกอบกว้างปรับตามองค์ประกอบแม่ที่แคบกว่า",
+      "ตั้งขีดจำกัดเป็น 100% แถบกว้าง 200px จะหดเหลือ 140px เท่ากรอบแม่โดยรวมระยะขอบใน",
+      "ความกว้างต่ำสุดที่มากกว่าจะมีผลเหนือขีดจำกัดนี้ หากยังยื่นออกมาให้ตรวจ min-width"
+    ]
+  },
+  {
+    "id": "max-height",
+    "values": [
+      "none",
+      "76px",
+      "100%"
+    ],
+    "before": "none",
+    "after": "76px",
+    "classes": "max-h(76)",
+    "html": "<article class=\"sample\" tabindex=\"0\"><b>A</b><i>B</i><b>C</b><i>D</i></article>",
+    "css": "b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } article { width: 164px; overflow-y: auto; }",
+    "related": [
+      "overflow-y",
+      "height",
+      "min-height"
+    ],
+    "en": [
+      "Use max-height to let a short list fit its contents while limiting the space a longer list takes.",
+      "Set a 76px cap. The 128px list becomes scrollable because overflow-y is already auto. Scroll to read D.",
+      "The cap alone does not hide excess rows. Choose an overflow policy that keeps every entry reachable."
+    ],
+    "tw": [
+      "用 max-height 讓短清單貼合內容，同時限制長清單占用的空間。",
+      "設定 76px 上限。由於 overflow-y 已是 auto，128px 清單變得可以捲動。捲到下方查看 D。",
+      "只有上限不會隱藏多出的列。請選用能存取每筆資料的溢位處理方式。"
+    ],
+    "ja": [
+      "max-height なら短い一覧は内容に合わせ、長い一覧の高さを制限できます。",
+      "上限を 76px にします。overflow-y が auto なので 128px の一覧をスクロールして D を読めます。",
+      "上限だけでは余った行は隠れません。全項目に届くようにはみ出しを処理します。"
+    ],
+    "cn": [
+      "用 max-height 让短列表贴合内容，同时限制长列表占用的空间。",
+      "设定 76px 上限。由于 overflow-y 已是 auto，128px 的列表变得可滚动。向下滚动查看 D。",
+      "只有上限不会隐藏多余行。请采用能访问每一项的溢出处理方式。"
+    ],
+    "ko": [
+      "max-height로 짧은 목록은 내용에 맞추고 긴 목록의 높이는 제한합니다.",
+      "상한을 76px로 지정합니다. overflow-y가 auto이므로 128px 목록을 스크롤해 D를 볼 수 있습니다.",
+      "상한만으로는 넘치는 행이 숨겨지지 않습니다. 모든 항목에 접근할 수 있도록 넘침을 처리합니다."
+    ],
+    "th": [
+      "ใช้ max-height ให้รายการสั้นพอดีเนื้อหาและจำกัดพื้นที่ของรายการยาว",
+      "ตั้งเพดาน 76px รายการสูง 128px จะเลื่อนได้เพราะ overflow-y เป็น auto อยู่แล้ว เลื่อนเพื่อดู D",
+      "ขีดจำกัดเพียงอย่างเดียวไม่ซ่อนแถวส่วนเกิน ให้จัดการส่วนล้นเพื่อให้เข้าถึงได้ทุกรายการ"
+    ]
+  },
+  {
+    "id": "max-inline-size",
+    "values": [
+      "none",
+      "12ch",
+      "100%"
+    ],
+    "before": "none",
+    "after": "12ch",
+    "classes": "(max-inline-size:12ch)",
+    "html": "<article class=\"sample\">0123 4567 8901 2345</article>",
+    "css": "article { width: auto; max-height: 120px; padding: 8px; background: #c8deff; color: #173659; font: 16px/24px monospace; }",
+    "related": [
+      "inline-size",
+      "max-width"
+    ],
+    "en": [
+      "Max-inline-size can limit line length in the direction text runs. A ch unit is tied to the font’s zero glyph.",
+      "Choose 12ch. The groups of digits wrap at spaces and the box grows taller to contain them.",
+      "Proportional fonts give characters different widths. A ch limit is only an estimate of the character count."
+    ],
+    "tw": [
+      "max-inline-size 沿文字方向限制行長。ch 單位以字型的數字零字形為基準。",
+      "選擇 12ch。數字組在空格處換行，方塊隨之增高。",
+      "比例字型的字元寬度各異。以 ch 限制時，字元數只能估算。"
+    ],
+    "ja": [
+      "max-inline-size で文字の進行方向の行長を制限できます。ch はフォントの数字のゼロを基準にします。",
+      "12ch を選ぶと数字の組が空白で折り返し、箱が高くなります。",
+      "プロポーショナルフォントは文字幅が異なるため、ch による文字数は目安です。"
+    ],
+    "cn": [
+      "max-inline-size 沿文字方向限制行长。ch 单位以字体中数字零的字形为基准。",
+      "选择 12ch。各组数字在空格处换行，盒子随之增高。",
+      "比例字体中的字符宽度不同。ch 限制只能粗略估算字符数。"
+    ],
+    "ko": [
+      "max-inline-size는 글이 진행하는 방향의 줄 길이를 제한합니다. ch 단위는 글꼴의 숫자 0이 기준입니다.",
+      "12ch를 선택하면 숫자 묶음이 공백에서 줄바꿈되어 상자가 높아집니다.",
+      "가변폭 글꼴에서는 글자마다 너비가 달라 ch로 글자 수를 추정할 수만 있습니다."
+    ],
+    "th": [
+      "max-inline-size จำกัดความยาวบรรทัดตามทิศทางข้อความ หน่วย ch อิงรูปร่างเลขศูนย์ของแบบอักษร",
+      "เลือก 12ch กลุ่มตัวเลขจะขึ้นบรรทัดใหม่ที่ช่องว่างและกล่องจะสูงขึ้น",
+      "แบบอักษรที่มีความกว้างไม่คงที่ทำให้การจำกัดด้วย ch บอกจำนวนอักขระได้เพียงคร่าว ๆ"
+    ]
+  },
+  {
+    "id": "max-block-size",
+    "values": [
+      "none",
+      "92px",
+      "50%"
+    ],
+    "before": "none",
+    "after": "92px",
+    "classes": "max-size-y(92)",
+    "html": "<section><article class=\"sample\" tabindex=\"0\"><b>A</b><i>B</i><b>C</b><i>D</i><b>E</b></article></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { writing-mode: vertical-rl; } article { overflow: auto; } b, i { block-size: 24px; }",
+    "related": [
+      "block-size",
+      "max-height",
+      "overflow"
+    ],
+    "en": [
+      "Max-block-size limits growth as lines accumulate. In vertical writing a long passage can need a horizontal scroll area.",
+      "Set the limit to 92px. Five vertical strips no longer fit side by side. Scroll inside the narrower box to reveal E.",
+      "A max-height rule would constrain the length of each line here, leaving the total width unbounded."
+    ],
+    "tw": [
+      "max-block-size 限制行數增加時的成長空間。直排長文可能需要水平捲動區。",
+      "將上限設為 92px。五條直排色帶無法全部並排顯示，在變窄的方塊內捲動即可看到 E。",
+      "此處 max-height 會限制每行的長度，總寬度仍不受限。"
+    ],
+    "ja": [
+      "max-block-size は行が増える方向の寸法を制限します。縦書きの長文では横スクロールが必要になります。",
+      "92px に制限すると縦の帯五本が収まらなくなります。狭い箱の中をスクロールして E を確認します。",
+      "ここで max-height を使うと各行の長さだけが制限され、全体の幅は制限されません。"
+    ],
+    "cn": [
+      "max-block-size 限制行数增加时的增长空间。竖排长文可能需要横向滚动区。",
+      "将上限设为 92px，五条竖向色带放不下，在较窄的盒子里滚动查看 E。",
+      "此处 max-height 会限制每行长度，总宽度仍不受限。"
+    ],
+    "ko": [
+      "max-block-size는 글줄이 늘어나는 방향의 크기를 제한합니다. 세로쓰기 긴 글은 가로 스크롤이 필요할 수 있습니다.",
+      "92px로 제한하면 세로 띠 다섯 개가 다 들어가지 않습니다. 좁아진 상자에서 스크롤해 E를 봅니다.",
+      "여기서 max-height는 각 줄의 길이만 제한해 전체 너비를 막지 못합니다."
+    ],
+    "th": [
+      "max-block-size จำกัดการขยายตามจำนวนบรรทัด ข้อความแนวตั้งยาวอาจต้องใช้พื้นที่เลื่อนแนวนอน",
+      "ตั้งขีดจำกัด 92px แถบแนวตั้งห้าแถบจะวางไม่ครบ ลองเลื่อนในกล่องที่แคบลงเพื่อดู E",
+      "ในกรณีนี้ max-height จำกัดความยาวแต่ละบรรทัดแต่ไม่จำกัดความกว้างรวม"
+    ]
+  },
+  {
+    "id": "min-width",
+    "values": [
+      "auto",
+      "0px",
+      "64px"
+    ],
+    "before": "auto",
+    "after": "0px",
+    "classes": "min-w(0)",
+    "html": "<section><article class=\"sample\"><b>1234567890123456</b></article><i>B</i></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: flex; width: 148px; align-items: center; } article { flex: 1; } b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: monospace; } i { flex: none; width: 26px; }",
+    "related": [
+      "flex-shrink",
+      "overflow-wrap"
+    ],
+    "en": [
+      "A flex item’s automatic minimum width can reflect the unbroken content inside a child. This can push a sibling outside the row.",
+      "Set the article’s minimum to zero. It can now shrink, so the nested label truncates and B stays inside.",
+      "Apply the minimum to the flex item itself. Changing only the inner text box leaves the outer constraint intact."
+    ],
+    "tw": [
+      "Flex 項目的自動最小寬度可能取決於子元素內不可斷行的內容，將旁邊項目擠出整列。",
+      "將文章的最小寬度設為零。它可以縮小，內部標籤顯示省略號，B 留在框內。",
+      "請設定 Flex 項目本身的最小寬度。只改內部文字方塊會保留外層限制。"
+    ],
+    "ja": [
+      "フレックス項目の自動最小幅に子の改行できない内容が反映され、隣を押し出す場合があります。",
+      "記事の最小幅をゼロにします。縮小できるようになり、内側の文字が省略され、B が枠に収まります。",
+      "最小幅はフレックス項目自体に指定します。内側だけを変えても外の制約は残ります。"
+    ],
+    "cn": [
+      "Flex 项目的自动最小宽度可能取决于子元素内不可换行的内容，挤出旁边的项目。",
+      "把文章的最小宽度设为零。它就能收缩，内部标签显示省略号，B 留在框内。",
+      "请设置 Flex 项目自身的最小宽度。只改内部文本框会保留外层限制。"
+    ],
+    "ko": [
+      "플렉스 항목의 자동 최소 너비는 자식의 줄바꿈 없는 내용을 반영해 옆 항목을 밀어낼 수 있습니다.",
+      "글 영역의 최솟값을 0으로 바꾸면 줄어들 수 있어 안쪽 레이블에 말줄임표가 생기고 B가 틀 안에 놓입니다.",
+      "최소 너비는 플렉스 항목 자체에 지정합니다. 안쪽 글 상자만 바꿔도 바깥 제약은 남습니다."
+    ],
+    "th": [
+      "ความกว้างต่ำสุดอัตโนมัติของรายการ Flex อาจขึ้นกับเนื้อหาที่ไม่ตัดบรรทัดของลูกจนดันรายการข้างเคียงออกนอกแถว",
+      "ตั้งค่าต่ำสุดของบทความเป็นศูนย์ กล่องจะหดได้ ป้ายด้านในย่อด้วยจุดไข่ปลาและ B อยู่ในกรอบ",
+      "กำหนดค่าต่ำสุดที่รายการ Flex เอง การเปลี่ยนเฉพาะกล่องข้อความด้านในยังทิ้งข้อจำกัดชั้นนอกไว้"
+    ]
+  },
+  {
+    "id": "min-height",
+    "values": [
+      "0",
+      "80px",
+      "100%"
+    ],
+    "before": "0",
+    "after": "80px",
+    "classes": "min-h(80)",
+    "html": "<article class=\"sample\"><b>A</b></article><i>B</i>",
+    "css": "b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } article { background: #8796ad30; } article, i { width: 160px; box-sizing: border-box; }",
+    "related": [
+      "height",
+      "max-height"
+    ],
+    "en": [
+      "Use min-height to reserve space for a status panel that may need to expand later.",
+      "Set an 80px floor. A still uses 32px and the remaining 48px stays inside the panel, pushing B downward.",
+      "Unlike a fixed height, this minimum permits growth when a translated message wraps onto more lines."
+    ],
+    "tw": [
+      "用 min-height 為稍後可能增高的狀態面板預留空間。",
+      "設定 80px 下限。A 仍占 32px，剩下 48px 留在面板內，把 B 往下推。",
+      "訊息翻譯後若需換成更多行，最小高度仍允許面板繼續增高。"
+    ],
+    "ja": [
+      "min-height で後から伸びる可能性のある状態パネルに場所を確保します。",
+      "下限を 80px にしても A は 32px のままです。残り 48px がパネル内に残り、B を押し下げます。",
+      "翻訳した文が何行にも折り返すときも、最小高ならパネルが伸びます。"
+    ],
+    "cn": [
+      "用 min-height 给稍后可能增高的状态面板预留空间。",
+      "设置 80px 下限。A 仍占 32px，余下 48px 留在面板内，把 B 向下推。",
+      "翻译后的消息若需要更多行，最小高度仍允许面板继续增高。"
+    ],
+    "ko": [
+      "min-height로 나중에 커질 수 있는 상태 패널의 공간을 확보합니다.",
+      "하한을 80px로 지정합니다. A는 여전히 32px이고 남은 48px가 패널 안에서 B를 아래로 밀어냅니다.",
+      "번역한 메시지가 여러 줄로 바뀌어도 최소 높이는 패널이 더 커지는 것을 허용합니다."
+    ],
+    "th": [
+      "ใช้ min-height จองพื้นที่ให้แผงสถานะที่อาจขยายภายหลัง",
+      "กำหนดขั้นต่ำ 80px ส่วน A ยังใช้ 32px พื้นที่ที่เหลือ 48px อยู่ในแผงและดัน B ลง",
+      "ความสูงต่ำสุดยังให้แผงขยายได้เมื่อข้อความที่แปลแล้วต้องขึ้นหลายบรรทัด"
+    ]
+  },
+  {
+    "id": "min-inline-size",
+    "values": [
+      "0",
+      "84px",
+      "fit-content"
+    ],
+    "before": "0",
+    "after": "84px",
+    "classes": "min-size-x(84)",
+    "html": "<section><b class=\"sample\">7</b><i>120</i></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: flex; align-items: center; gap: 8px; } b { box-sizing: border-box; }",
+    "related": [
+      "inline-size",
+      "min-width"
+    ],
+    "en": [
+      "Min-inline-size gives a counter enough room for a longer value along the text direction.",
+      "Reserve 84px for the single digit. Its background expands and the following number moves over even though the text has not changed.",
+      "A minimum cannot stop larger values from growing. Plan for wider localized numerals or separators."
+    ],
+    "tw": [
+      "min-inline-size 沿文字方向為計數器預留較長數值所需的空間。",
+      "替單一數字預留 84px。文字沒變，背景卻擴大，後面的數字也移開。",
+      "最小尺寸無法阻止更大的數值繼續擴展。請考慮各語系較寬的數字或分隔符號。"
+    ],
+    "ja": [
+      "min-inline-size はカウンターが長くなったときの場所を文字の進む方向に確保します。",
+      "一桁に 84px を確保すると文字は同じでも背景が広がり、後ろの数字が移動します。",
+      "最小値だけでは大きな値の伸びを止められません。言語ごとの数字や区切り文字の幅も考慮します。"
+    ],
+    "cn": [
+      "min-inline-size 沿文字方向为计数器预留较长数值所需的空间。",
+      "为一位数字预留 84px。文字未变，背景却扩大，后面的数字也移开。",
+      "最小尺寸无法阻止更长数值继续扩展。还要考虑本地化的数字或分隔符宽度。"
+    ],
+    "ko": [
+      "min-inline-size로 글이 진행하는 방향에 긴 숫자를 위한 공간을 확보합니다.",
+      "한 자리에 84px를 확보하면 글은 그대로인데 배경이 늘어나 뒤의 숫자가 옆으로 이동합니다.",
+      "최솟값으로 더 큰 수의 확장을 막을 수 없습니다. 지역별 숫자와 구분 기호의 너비도 고려합니다."
+    ],
+    "th": [
+      "min-inline-size จองพื้นที่ตามทิศข้อความให้ตัวนับแสดงค่าที่ยาวขึ้นได้",
+      "จอง 84px ให้เลขหลักเดียว พื้นหลังจะขยายและเลขถัดไปเลื่อนออกแม้ข้อความไม่เปลี่ยน",
+      "ค่าต่ำสุดไม่ได้จำกัดการขยายเมื่อเลขยาวขึ้น ให้เผื่อความกว้างของตัวเลขหรือตัวคั่นตามภาษา"
+    ]
+  },
+  {
+    "id": "min-block-size",
+    "values": [
+      "0",
+      "64px",
+      "100%"
+    ],
+    "before": "0",
+    "after": "64px",
+    "classes": "min-size-y(64)",
+    "html": "<section><b>A</b><i class=\"sample\">B</i></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { writing-mode: vertical-lr; } i { box-sizing: border-box; }",
+    "related": [
+      "block-size",
+      "min-height"
+    ],
+    "en": [
+      "Min-block-size sets a lower bound in the direction blocks stack. It can reserve a column for a short vertical caption.",
+      "Give B a 64px minimum. Its right edge advances while A keeps its width and both letters keep their height.",
+      "In horizontal writing the same rule reserves height. Check writing-mode before comparing screenshots."
+    ],
+    "tw": [
+      "min-block-size 在區塊堆疊方向設定下限，能為短直排圖說預留一欄。",
+      "將 B 的下限設為 64px。它的右緣向右移，A 的寬度和兩個字母的高度不變。",
+      "水平書寫時同一規則預留高度。比較截圖前請檢查 writing-mode。"
+    ],
+    "ja": [
+      "min-block-size はブロックが積み重なる方向の下限を決め、短い縦書きの説明に一列分を確保できます。",
+      "B の下限を 64px にすると右端が広がります。A の幅と文字の高さはそのままです。",
+      "横書きなら同じ規則で高さを確保します。画面を比べる前に writing-mode を確認します。"
+    ],
+    "cn": [
+      "min-block-size 在块堆叠方向设置下限，可为简短的竖排图注预留一列。",
+      "将 B 的下限设为 64px，右边向外扩展，A 的宽度和两个字母的高度不变。",
+      "横向书写时同一规则预留高度。比较截图前先检查 writing-mode。"
+    ],
+    "ko": [
+      "min-block-size는 블록이 쌓이는 방향에 하한을 두어 짧은 세로 설명을 위한 한 열을 확보합니다.",
+      "B의 하한을 64px로 바꾸면 오른쪽이 넓어집니다. A의 너비와 두 글자의 높이는 그대로입니다.",
+      "가로쓰기에서는 같은 규칙이 높이를 확보합니다. 화면을 비교하기 전에 writing-mode를 확인합니다."
+    ],
+    "th": [
+      "min-block-size ตั้งขีดจำกัดล่างตามทิศที่บล็อกเรียงต่อกัน ใช้จองคอลัมน์ให้คำบรรยายแนวตั้งสั้น ๆ ได้",
+      "กำหนดขั้นต่ำของ B เป็น 64px ขอบขวาจะขยับออก ส่วนความกว้าง A และความสูงตัวอักษรทั้งสองคงเดิม",
+      "ในโหมดเขียนแนวนอนกฎเดียวกันจะจองความสูง ตรวจ writing-mode ก่อนเทียบภาพหน้าจอ"
+    ]
+  }
+]

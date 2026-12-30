@@ -1,0 +1,41 @@
+---
+title: "为什么 position sticky 不生效？"
+description: "找出负责滚动的盒子，沿正确的轴设置非 auto 偏移量，并确保粘性定位元素有空间移动。"
+---
+import Diagram from '~/site/content/learn-css/components/Diagram.astro'
+import Example from '~/site/content/learn-css/components/Example.astro'
+import Lab from '~/site/content/learn-css/components/Lab.svelte'
+
+先给标题设置 `position: sticky` 和 `top: 0`，再滚动离它最近的滚动容器。标题起初随内容移动，到达上边缘后贴在顶部，直到用尽包含块内可移动的空间。
+
+## 找到真正的滚动容器 \{#mechanism\}
+
+逐层检查祖先的 overflow 计算值。中间的元素即使看不到滚动条，也可能因为 `overflow: hidden` 成为粘性定位的参照。用不到时就删除该设置。如果只需要裁剪，可以考虑在两条轴上都使用 `overflow: clip`。
+
+确认容器的内容确实可以滚动。给内层面板设置高度，放入足够的内容。如果网格项被拉伸到与父元素等高，就没空间移动了。可以试着给它设置 `align-self: start`。
+
+<Diagram lesson="sticky" title="滚动相同的距离" alt="当 top 为 auto 时，C 取代 B。改为零后，B 留在 D 上方。" caption="两种情况使用同一滚动视口。顶部偏移量决定 B 从哪里开始吸附。" />
+
+## 动手试一试 \{#try\}
+
+<Lab client:visible lesson="sticky" title="滚动相同的距离" caption="滚动到看不见 B 时，将 top 切换为零，再往回滚动。比较 B 停留的位置。" />
+
+## 原生 CSS \{#css\}
+
+<Example lesson="sticky" native />
+
+## Master CSS \{#master-example\}
+
+在面板上用 `h(144) overflow-auto`，在内部标题上用 `sticky top(0)`。检查生成的 top 声明，确认计算值为 0px。
+
+<Example lesson="sticky" />
+
+横向滚动时要设置水平方向的偏移量。如果存在固定导航栏，记得预留空间，以免标题被挡住。
+
+## 延伸阅读 \{#related\}
+
+- [CSS position 的五个值该怎么选？](/learn-css/position)
+- [学习 CSS](/learn-css)
+- [声明](/reference/rules/declarations)
+- [安装 Master CSS](/guide/installation)
+- [CSS 规范](https://www.w3.org/TR/css-position-3/#sticky-pos)

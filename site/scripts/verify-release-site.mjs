@@ -72,7 +72,20 @@ const check = async (name, operation) => {
 
 for (const file of html) {
   const nodes = []
-  const visit = node => { if (node.tagName) nodes.push({ tag: node.tagName, ...Object.fromEntries(node.attrs.map(({ name, value }) => [name, value])) }); for (const child of node.childNodes ?? []) visit(child) }
+  const ids = []
+  // Retain only the fields used by the cross-page checks. In particular,
+  // thousands of hydrated examples include complete programs in attributes.
+  const visit = node => {
+    if (node.tagName) {
+      const item = { tag: node.tagName }
+      for (const { name, value } of node.attrs) {
+        if (name === 'id' && value) ids.push(value)
+        if (name === 'href' || name === 'src' || (name === 'class' && node.tagName === 'main')) item[name] = value
+      }
+      if (item.href || item.src || item.tag === 'main') nodes.push(item)
+    }
+    for (const child of node.childNodes ?? []) visit(child)
+  }
   const document = parse(readFileSync(file, 'utf8'))
   visit(document)
   const root = document.childNodes.find(node => node.tagName === 'html')
@@ -84,7 +97,7 @@ for (const file of html) {
   const metadata = headNodes.filter(node => node.tagName === 'meta' || node.tagName === 'link').map(node =>
     ({ tag: node.tagName, ...Object.fromEntries(node.attrs.map(({ name, value }) => [name, value])) }))
   const title = headNodes.find(node => node.tagName === 'title')?.childNodes[0]?.value
-  documents.set(file, { nodes, ids: nodes.filter(node => node.id).map(node => node.id), metadata, title, structuredData })
+  documents.set(file, { nodes, ids, metadata, title, structuredData })
 }
 report.pages = html.length
 report.buildDigest = createHash('sha256').update(inventory.sort().map(file => `${path.relative(out, file)}:${createHash('sha256').update(readFileSync(file)).digest('hex')}`).join('\n')).digest('hex')
@@ -118,7 +131,7 @@ for (const [file, { nodes, ids, metadata, title, structuredData }] of documents)
     assert.doesNotMatch(title, /Master CSS.* - Master CSS$/i, 'redundant brand suffix')
     const prefix = route.match(localePrefix)?.[0] ?? ''
     const identity = route.slice(prefix.length) || '/'
-    const hasMarkdown = /^\/(?:guide|reference)(?:\/|$)|^\/benchmarks$/.test(identity)
+    const hasMarkdown = /^\/(?:guide|learn-css|reference)(?:\/|$)|^\/benchmarks$/.test(identity)
     assert.deepEqual(describedBy.map(link => link.href), [origin + prefix + '/llms.txt'], 'local LLM index')
     assert.deepEqual(markdown.map(link => link.href), hasMarkdown ? [origin + route + '.md'] : [], 'matching Markdown alternate')
     const meta = key => {
@@ -140,7 +153,7 @@ for (const [file, { nodes, ids, metadata, title, structuredData }] of documents)
     const graph = JSON.parse(structuredData[0])['@graph']
     const typed = type => graph.filter(node => node['@type'] === type)
     const pageNode = graph.find(node => node.url === canonical[0].href && node['@id'] === canonical[0].href + '#page')
-    assert.equal(pageNode?.['@type'], identity === '/' ? 'WebPage' : /^\/(?:guide|reference)$/.test(identity) ? 'CollectionPage' : 'TechArticle', 'structured data describes this page')
+    assert.equal(pageNode?.['@type'], identity === '/' ? 'WebPage' : /^\/(?:guide|learn-css|reference)$/.test(identity) ? 'CollectionPage' : 'TechArticle', 'structured data describes this page')
     assert.ok((pageNode.headline ?? pageNode.name)?.trim(), 'structured data names the page')
     assert.equal(pageNode.description, meta('description'), 'structured data and the page agree on the description')
     if (pageNode.dateModified) assert.match(pageNode.dateModified, /^\d{4}-\d{2}-\d{2}$/, 'modification date')

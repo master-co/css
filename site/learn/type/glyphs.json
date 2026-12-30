@@ -1,0 +1,380 @@
+[
+  {
+    "id": "-webkit-text-fill-color",
+    "values": [
+      "currentColor",
+      "teal",
+      "transparent"
+    ],
+    "before": "currentColor",
+    "after": "teal",
+    "classes": "(-webkit-text-fill-color:teal)",
+    "html": "<div class=\"sample\">TIDE</div>",
+    "css": "div { color:#8552c0; font:bold 44px sans-serif; border-bottom:3px solid currentColor; width:fit-content; }",
+    "related": [
+      "color",
+      "-webkit-text-stroke"
+    ],
+    "en": [
+      "Use a separate fill when the letters and a border should have different colors while sharing one element.",
+      "Change the fill from currentColor to teal. TIDE turns teal while the rule below still follows the purple color property.",
+      "The fill inherits. Reset a nested link to currentColor if its own color seems to have no effect."
+    ],
+    "tw": [
+      "同一個元素上的文字和框線需要不同顏色時，可單獨指定字形填色。",
+      "把 currentColor 改成 teal。TIDE 變成藍綠色，下方的線仍沿用 color 的紫色。",
+      "填色會繼承。內層連結的文字顏色沒變時，可將填色重設為 currentColor。"
+    ],
+    "ja": [
+      "同じ要素で文字と枠線を別の色にするには、文字の塗り色を指定します。",
+      "currentColor を teal にすると TIDE は青緑になり、下線は color の紫を保ちます。",
+      "塗り色は継承されます。内側のリンクに色が反映されない場合は currentColor に戻します。"
+    ],
+    "cn": [
+      "同一元素的文字和边框需要不同颜色时，可以单独设置字形填充色。",
+      "把 currentColor 改为 teal。TIDE 变成蓝绿色，下方横线仍沿用 color 的紫色。",
+      "填充色会继承。如果内层链接的颜色没有生效，请将填充色重设为 currentColor。"
+    ],
+    "ko": [
+      "한 요소의 글자와 테두리에 다른 색을 쓰려면 글자 채우기 색을 따로 지정합니다.",
+      "currentColor를 teal로 바꾸면 TIDE는 청록색으로 바뀌고 아래 선은 color의 보라색을 유지합니다.",
+      "채우기 색은 상속됩니다. 내부 링크의 색이 보이지 않으면 currentColor로 되돌립니다."
+    ],
+    "th": [
+      "แยกสีเติมตัวอักษรเมื่อต้องการให้ข้อความและเส้นขอบขององค์ประกอบเดียวกันมีสีต่างกัน",
+      "เปลี่ยน currentColor เป็น teal ตัวอักษร TIDE จะเป็นสีเขียวอมฟ้า ส่วนเส้นใต้ยังใช้สีม่วงจาก color",
+      "สีเติมสืบทอดได้ หากสีของลิงก์ด้านในไม่แสดง ให้คืนสีเติมเป็น currentColor"
+    ]
+  },
+  {
+    "id": "-webkit-text-stroke",
+    "values": [
+      "0",
+      "2px navy",
+      "1px currentColor"
+    ],
+    "before": "0",
+    "after": "2px navy",
+    "classes": "(-webkit-text-stroke:2px_navy)",
+    "html": "<strong class=\"sample\">WAVE</strong>",
+    "css": "strong { display:inline-block; font:900 48px sans-serif; color:#7adbf0; background:#eaf6ff; padding:6px; }",
+    "related": [
+      "-webkit-text-fill-color",
+      "-webkit-text-stroke-width"
+    ],
+    "en": [
+      "The stroke shorthand draws an outline around each glyph. Set width and color together for display lettering.",
+      "Switch WAVE to a 2px navy stroke. The blue outline follows the inner opening of A as well as its outside edges.",
+      "A thick stroke can close small openings. Test at the smallest heading size before using it throughout a site."
+    ],
+    "tw": [
+      "描邊簡寫能同時設定寬度與顏色，沿每個字形繪製輪廓，適合標題字。",
+      "替 WAVE 加上 2px 深藍描邊。除了外緣，A 中間的孔洞也有輪廓。",
+      "描邊太粗會填滿小孔洞。套用到全站前，請先測試最小的標題字級。"
+    ],
+    "ja": [
+      "一括指定で文字の輪郭の幅と色を決めます。見出しなどの大きな文字に向きます。",
+      "WAVE に 2px の紺色の線を付けると、外側だけでなく A の内側にも線が付きます。",
+      "太い線は小さな穴を塞ぎます。全体に使う前に最小の見出しサイズで試します。"
+    ],
+    "cn": [
+      "描边简写能同时设置宽度和颜色，沿每个字形画出轮廓，适合大标题。",
+      "给 WAVE 加上 2px 的深蓝色描边。除外缘外，A 中间的孔洞也有轮廓。",
+      "描边过粗可能堵住小孔。整站应用前先用最小的标题字号测试。"
+    ],
+    "ko": [
+      "단축 속성으로 글자의 윤곽선 너비와 색을 함께 지정합니다. 큰 제목에 적합합니다.",
+      "WAVE에 2px 남색 선을 두르면 외곽뿐 아니라 A의 안쪽 구멍에도 선이 생깁니다.",
+      "굵은 선은 작은 구멍을 막을 수 있습니다. 사이트 전체에 적용하기 전에 가장 작은 제목으로 시험합니다."
+    ],
+    "th": [
+      "รูปย่อกำหนดความกว้างและสีเส้นรอบตัวอักษรพร้อมกัน เหมาะกับหัวเรื่องขนาดใหญ่",
+      "เพิ่มเส้นสีน้ำเงินเข้มขนาด 2px ให้ WAVE สังเกตเส้นทั้งขอบนอกและช่องด้านในของ A",
+      "เส้นหนาอาจปิดช่องเล็ก ควรทดสอบกับหัวเรื่องขนาดเล็กที่สุดก่อนใช้ทั่วเว็บไซต์"
+    ]
+  },
+  {
+    "id": "-webkit-text-stroke-color",
+    "values": [
+      "currentColor",
+      "crimson",
+      "transparent"
+    ],
+    "before": "currentColor",
+    "after": "crimson",
+    "classes": "(-webkit-text-stroke-color:crimson)",
+    "html": "<div class=\"sample\">POP</div>",
+    "css": "div { color:#224961; background:#faf4ec; font:bold 54px sans-serif; -webkit-text-stroke-width:2px; padding:6px; }",
+    "related": [
+      "-webkit-text-stroke-width",
+      "color"
+    ],
+    "en": [
+      "Choose a stroke color independently of the text fill. The outline starts with the element’s current text color.",
+      "With a 2px stroke already set, change the color to crimson. Look for red rings around the dark centers of the letters.",
+      "If the outline stays invisible, inspect its width. The initial width is zero."
+    ],
+    "tw": [
+      "文字描邊顏色可以獨立設定，初始使用元素目前的文字色。",
+      "範例已有 2px 描邊。改成 crimson 後，深色字形外會出現紅色輪廓。",
+      "若仍看不到描邊，檢查寬度。初始寬度是零。"
+    ],
+    "ja": [
+      "文字の輪郭色は塗り色と別に指定できます。初期状態では現在の文字色を使います。",
+      "幅は 2px に設定済みです。crimson にすると濃い文字の周りに赤い線が現れます。",
+      "線が見えない場合は幅を調べてください。初期値は 0 です。"
+    ],
+    "cn": [
+      "文字描边颜色可以单独指定，初始值取元素当前的文字颜色。",
+      "示例已经设置了 2px 描边。改成 crimson 后，深色字形周围会出现红色轮廓。",
+      "若仍看不到描边，请检查宽度。初始宽度为零。"
+    ],
+    "ko": [
+      "글자의 윤곽선 색은 채우기 색과 따로 지정할 수 있습니다. 처음에는 현재 글자색을 따릅니다.",
+      "너비가 2px인 상태에서 crimson으로 바꾸면 어두운 글자 주위에 붉은 선이 생깁니다.",
+      "선이 보이지 않으면 너비를 확인합니다. 초깃값은 0입니다."
+    ],
+    "th": [
+      "กำหนดสีเส้นรอบตัวอักษรแยกจากสีเติมได้ ค่าเริ่มต้นอิงสีข้อความปัจจุบัน",
+      "ตัวอย่างกำหนดความกว้างไว้ 2px เมื่อเปลี่ยนเป็น crimson จะเห็นเส้นสีแดงรอบตัวอักษรสีเข้ม",
+      "หากยังมองไม่เห็นเส้น ให้ตรวจความกว้างซึ่งมีค่าเริ่มต้นเป็นศูนย์"
+    ]
+  },
+  {
+    "id": "-webkit-text-stroke-width",
+    "values": [
+      "1px",
+      "4px",
+      "0"
+    ],
+    "before": "1px",
+    "after": "4px",
+    "classes": "(-webkit-text-stroke-width:4px)",
+    "html": "<div class=\"sample\">808</div>",
+    "css": "div { background:#20304a; color:white; font:bold 60px sans-serif; padding:8px; -webkit-text-stroke-color:#79b8ff; }",
+    "related": [
+      "-webkit-text-stroke-color",
+      "font-weight"
+    ],
+    "en": [
+      "Stroke width controls how far the painted outline extends across the edge of a letter. It leaves the layout width alone.",
+      "Increase the outline from 1px to 4px. Check the white area of each digit and the space between adjacent outlines.",
+      "When outlines touch, reduce the width or add letter spacing. Increasing line height only separates rows."
+    ],
+    "tw": [
+      "描邊寬度控制輪廓在字形邊緣占用的範圍，排版寬度不變。",
+      "從 1px 加粗到 4px，觀察數字內部的白色區域與相鄰輪廓間的空隙。",
+      "若輪廓相碰，可減少寬度或加大字距。提高行高只能分開上下行。"
+    ],
+    "ja": [
+      "線幅は字形の縁に描く輪郭の太さを決めます。レイアウト上の幅は変わりません。",
+      "1px から 4px に増やし、数字の白い部分と隣の輪郭との隙間を見ます。",
+      "線が接したら細くするか字間を広げます。行高を増やしても行間しか広がりません。"
+    ],
+    "cn": [
+      "描边宽度决定轮廓在字形边缘所占的范围，排版宽度不变。",
+      "从 1px 加粗到 4px，观察数字内部的白色区域和相邻轮廓间的空隙。",
+      "轮廓相碰时可减小宽度或加大字间距。增加行高只能分开上下行。"
+    ],
+    "ko": [
+      "윤곽선 너비는 글자 가장자리에 그리는 선의 굵기를 정합니다. 배치 너비는 그대로입니다.",
+      "1px에서 4px로 늘려 숫자의 흰 부분과 인접 윤곽선 사이를 살펴봅니다.",
+      "선이 맞닿으면 굵기를 줄이거나 자간을 늘립니다. 줄 높이는 줄 사이만 벌립니다."
+    ],
+    "th": [
+      "ความกว้างเส้นกำหนดพื้นที่ที่เส้นรอบตัวอักษรใช้ตามขอบ โดยความกว้างในการจัดวางคงเดิม",
+      "เพิ่มจาก 1px เป็น 4px ดูพื้นที่สีขาวของตัวเลขและช่องว่างระหว่างเส้นที่อยู่ติดกัน",
+      "หากเส้นแตะกัน ให้ลดความกว้างหรือเพิ่มระยะตัวอักษร การเพิ่มความสูงบรรทัดแยกได้เฉพาะบรรทัด"
+    ]
+  },
+  {
+    "id": "-webkit-font-smoothing",
+    "values": [
+      "auto",
+      "antialiased",
+      "none"
+    ],
+    "before": "auto",
+    "after": "antialiased",
+    "classes": "(-webkit-font-smoothing:antialiased)",
+    "html": "<section>Signal<br><span class=\"sample\">Signal</span></section>",
+    "css": "section { background:#202e42; color:white; padding:12px; font:20px/1.6 system-ui; }",
+    "related": [
+      "font-weight",
+      "text-rendering"
+    ],
+    "en": [
+      "This nonstandard macOS setting requests a particular smoothing method. It can affect how light text looks on a dark surface.",
+      "Switch only the second Signal to antialiased. Compare the edges at normal zoom. Some displays show no difference.",
+      "For a consistent change in stroke weight, choose a font weight the family provides."
+    ],
+    "tw": [
+      "這項非標準設定在 macOS 上指定平滑處理方式，可能影響深色背景上的淺色文字。",
+      "只將第二個 Signal 設成 antialiased，在原始縮放比例下比較邊緣。部分螢幕看不出差異。",
+      "若要穩定調整筆畫粗細，請選用字型家族提供的字重。"
+    ],
+    "ja": [
+      "macOS 向けの非標準の指定で、暗い背景に明るい文字を描く際の滑らかさに影響することがあります。",
+      "二つ目の Signal だけを antialiased にし、等倍で縁を見比べます。差が出ない画面もあります。",
+      "線の太さを確実に変えるにはフォントが備えるウェイトを選びます。"
+    ],
+    "cn": [
+      "这项非标准设置在 macOS 上指定平滑处理方式，可能影响深色背景上的浅色文字。",
+      "只把第二个 Signal 改成 antialiased，在默认缩放比例下比较边缘。部分屏幕看不出差别。",
+      "要稳定调整笔画粗细，请选择字体族提供的字重。"
+    ],
+    "ko": [
+      "이 비표준 설정은 macOS에서 글자 가장자리를 부드럽게 처리하는 방식을 지정합니다. 어두운 배경의 밝은 글자에 영향을 줄 수 있습니다.",
+      "두 번째 Signal만 antialiased로 바꾸고 기본 배율에서 가장자리를 비교합니다. 화면에 따라 차이가 없을 수도 있습니다.",
+      "획을 일정하게 조절하려면 글꼴이 지원하는 굵기를 선택합니다."
+    ],
+    "th": [
+      "การตั้งค่านอกมาตรฐานนี้เลือกวิธีเกลี่ยขอบใน macOS ซึ่งอาจเปลี่ยนลักษณะข้อความสีอ่อนบนพื้นเข้ม",
+      "เปลี่ยนเฉพาะ Signal ตัวล่างเป็น antialiased เทียบขอบที่ระดับซูมปกติ บางจออาจไม่เห็นความต่าง",
+      "หากต้องการเปลี่ยนความหนาอย่างสม่ำเสมอ ให้เลือกน้ำหนักที่แบบอักษรรองรับ"
+    ]
+  },
+  {
+    "id": "text-rendering",
+    "values": [
+      "auto",
+      "optimizeLegibility",
+      "optimizeSpeed",
+      "geometricPrecision"
+    ],
+    "before": "auto",
+    "after": "optimizeLegibility",
+    "classes": "(text-rendering:optimizeLegibility)",
+    "html": "<svg viewBox=\"0 0 200 100\" width=\"200\"><text x=\"8\" y=\"58\" class=\"sample\">AV office</text></svg>",
+    "css": "text { fill:currentColor; font:38px serif; }",
+    "related": [
+      "font-kerning",
+      "font-feature-settings"
+    ],
+    "en": [
+      "Text rendering gives the browser a priority for drawing text in SVG. The result depends on the font and renderer.",
+      "Ask for legibility and examine AV spacing and the ffi sequence. The default may already apply the same adjustments.",
+      "For explicit control of pair spacing use font-kerning. This rendering hint alone cannot guarantee particular glyphs."
+    ],
+    "tw": [
+      "在 SVG 中，這項設定提示瀏覽器繪製文字時優先考量的目標，結果取決於字型與繪製方式。",
+      "選擇易讀性優先，觀察 AV 的字距和 ffi。預設處理可能已套用相同調整。",
+      "若要控制字偶間距，請用 font-kerning。單靠這項提示無法保證特定字形。"
+    ],
+    "ja": [
+      "SVG の文字描画で優先する項目をブラウザーに伝えます。結果はフォントと描画環境によります。",
+      "読みやすさを優先し、AV の間隔と ffi を見ます。既定でも同じ調整が行われる場合があります。",
+      "ペアの間隔には font-kerning を使います。このヒントだけで特定の字形は保証されません。"
+    ],
+    "cn": [
+      "这项设置提示浏览器在绘制 SVG 文字时优先考虑什么，效果取决于字体和渲染器。",
+      "选择优先保证易读性，查看 AV 的间距和 ffi 的字形。默认设置可能已有相同效果。",
+      "要明确控制字偶距，请用 font-kerning。仅靠这项提示无法保证特定字形。"
+    ],
+    "ko": [
+      "SVG 텍스트를 그릴 때 무엇을 우선할지 브라우저에 알립니다. 결과는 글꼴과 렌더러에 따라 달라집니다.",
+      "가독성을 우선하고 AV의 간격과 ffi의 모양을 살펴봅니다. 기본 설정과 같을 수도 있습니다.",
+      "글자 쌍의 간격은 font-kerning으로 조절합니다. 이 힌트만으로 특정 모양을 보장할 수 없습니다."
+    ],
+    "th": [
+      "ระบุสิ่งที่เบราว์เซอร์ควรให้ความสำคัญเมื่อวาดข้อความ SVG ผลขึ้นอยู่กับแบบอักษรและระบบแสดงผล",
+      "เลือกเน้นความชัดเจนแล้วดูระยะ AV และกลุ่ม ffi ค่าเริ่มต้นอาจปรับแบบเดียวกันอยู่แล้ว",
+      "ใช้ font-kerning เพื่อควบคุมระยะคู่ตัวอักษรโดยตรง คำแนะนำนี้ไม่รับประกันรูปอักษรเฉพาะ"
+    ]
+  },
+  {
+    "id": "text-shadow",
+    "values": [
+      "none",
+      "3px 4px 0 coral",
+      "0 2px 6px gray"
+    ],
+    "before": "none",
+    "after": "3px 4px 0 coral",
+    "classes": "(text-shadow:3px_4px_0_coral)",
+    "html": "<div class=\"sample\">Echo</div>",
+    "css": "div { width:fit-content; font:bold 52px serif; padding:8px; border:1px solid #8697b3; }",
+    "related": [
+      "box-shadow",
+      "color"
+    ],
+    "en": [
+      "A text shadow follows the contours of letters, including spaces inside them. The surrounding box keeps its original dimensions.",
+      "Add a crisp coral copy 3px right and 4px down. The frame still has a single border with no shadow.",
+      "Blur increases the painted area without reserving space. Check clipping when the text sits near a container edge."
+    ],
+    "tw": [
+      "文字陰影沿著字形輪廓繪製，也會出現在字母內側。外框尺寸不變。",
+      "加上向右 3px、向下 4px 的清晰珊瑚色陰影。框線仍只有一條，沒有陰影。",
+      "模糊會增加繪製範圍，卻不會預留空間。靠近容器邊界時要檢查裁切。"
+    ],
+    "ja": [
+      "文字の影は内側も含めた字形の輪郭に沿い、外枠の寸法は変わりません。",
+      "右に 3px、下に 4px の鮮明なサンゴ色の影を付けます。枠線には影が付きません。",
+      "ぼかしは描画範囲だけを広げます。端の近くでは影が切れないか確認します。"
+    ],
+    "cn": [
+      "文字阴影沿字形轮廓绘制，包括字母内侧，外框尺寸保持不变。",
+      "添加向右 3px、向下 4px 的清晰珊瑚色阴影。外框依然只有一条边线，没有阴影。",
+      "模糊会扩大绘制范围，却不会预留空间。靠近容器边缘时请检查裁剪。"
+    ],
+    "ko": [
+      "텍스트 그림자는 안쪽을 포함한 글자 윤곽을 따릅니다. 바깥 상자의 크기는 유지됩니다.",
+      "오른쪽 3px, 아래쪽 4px에 선명한 산호색 그림자를 넣습니다. 테두리에는 그림자가 생기지 않습니다.",
+      "흐림 효과는 그리는 범위만 넓힙니다. 가장자리에서 그림자가 잘리지 않는지 확인합니다."
+    ],
+    "th": [
+      "เงาข้อความตามเส้นรอบตัวอักษรรวมถึงขอบด้านใน ขนาดกล่องยังเท่าเดิม",
+      "เพิ่มเงาสีปะการังขอบคมไปทางขวา 3px และลง 4px กรอบยังมีเส้นเดียวที่ไม่มีเงา",
+      "การเบลอขยายพื้นที่วาดโดยไม่จองพื้นที่ ตรวจดูการตัดเงาเมื่อข้อความอยู่ใกล้ขอบ"
+    ]
+  },
+  {
+    "id": "text-transform",
+    "values": [
+      "none",
+      "uppercase",
+      "lowercase",
+      "capitalize"
+    ],
+    "before": "none",
+    "after": "uppercase",
+    "classes": "uppercase",
+    "html": "<div lang=\"tr\" class=\"sample\">izmir</div>",
+    "css": "div { font-size:34px; font-weight:600; }",
+    "related": [
+      "letter-spacing",
+      "font-variant-numeric"
+    ],
+    "en": [
+      "Text transformation changes how letters appear while preserving the source. Some casing rules depend on the language of the text.",
+      "Switch izmir to uppercase. The Turkish language tag makes each lowercase i become a dotted capital İ.",
+      "Avoid replacing language metadata with manual capitalization. An inherited English language setting can give this city the wrong spelling."
+    ],
+    "tw": [
+      "大小寫轉換會改變顯示方式並保留原文，有些規則取決於文字語言。",
+      "把 izmir 切換成大寫。土耳其語標記讓兩個小寫 i 都變成帶點的大寫 İ。",
+      "手動改寫無法取代正確的語言標記。繼承英語設定可能讓城市名稱拼錯。"
+    ],
+    "ja": [
+      "大文字と小文字の変換は元のテキストを保ち、表示だけを変えます。規則は言語によって異なります。",
+      "izmir を大文字にします。トルコ語の指定により二つの i は点付きの İ になります。",
+      "手作業で変換する前に言語を指定します。英語を継承すると都市名のつづりが誤ることがあります。"
+    ],
+    "cn": [
+      "大小写转换只改变显示方式，保留原文。部分转换规则取决于文本语言。",
+      "把 izmir 切换成大写。土耳其语标记让两个小写 i 都变成带点的大写 İ。",
+      "手动转换不能替代正确的语言标记。继承英语设置可能会把这座城市的名字拼错。"
+    ],
+    "ko": [
+      "대소문자 변환은 원문을 보존하고 표시만 바꿉니다. 일부 규칙은 텍스트 언어에 따라 다릅니다.",
+      "izmir를 대문자로 바꿉니다. 튀르키예어 지정으로 두 i가 모두 점이 있는 İ로 바뀝니다.",
+      "수동으로 변환하기 전에 언어를 지정합니다. 영어 설정을 상속하면 도시 이름의 철자가 틀릴 수 있습니다."
+    ],
+    "th": [
+      "การเปลี่ยนตัวพิมพ์มีผลเฉพาะการแสดงผลและคงต้นฉบับไว้ กฎบางข้อขึ้นอยู่กับภาษา",
+      "เปลี่ยน izmir เป็นตัวพิมพ์ใหญ่ เมื่อระบุภาษาตุรกี ตัว i ทั้งสองจะกลายเป็น İ ที่มีจุด",
+      "ควรระบุภาษาให้ถูกต้องแทนการแก้ตัวพิมพ์เอง การสืบทอดภาษาอังกฤษอาจทำให้สะกดชื่อเมืองผิด"
+    ]
+  }
+]

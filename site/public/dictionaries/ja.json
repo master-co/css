@@ -490,5 +490,9 @@
   "then build your next interface.": "次のインターフェースを作りましょう。",
   "A CSS language and framework for building web interfaces with rule-based CSS-in-class.": "ルールに基づく CSS-in-class でウェブインターフェースを構築するための CSS 言語とフレームワークです。",
   "UI": "UI",
-  "Master UI": "Master UI"
+  "Master UI": "Master UI",
+  "Learn CSS": "CSS を学ぶ",
+  "Positioning": "配置",
+  "Stacking and clipping": "重なりと切り抜き",
+  "Grid and Flexbox": "Grid と Flexbox"
 }

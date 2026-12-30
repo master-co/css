@@ -1,0 +1,43 @@
+---
+title: "Flexbox 换行时 gap 如何分配？"
+description: "理解允许换行的弹性容器中的 row-gap 和 column-gap，并预测切换方向后的变化。"
+---
+import Diagram from '~/site/content/learn-css/components/Diagram.astro'
+import Example from '~/site/content/learn-css/components/Example.astro'
+import Lab from '~/site/content/learn-css/components/Lab.svelte'
+
+横排书写时，`gap: 24px 8px` 留出纵向 24px 和横向 8px 的间距。排列方向决定哪个值用于同行项目之间，哪个值用于行与行之间。
+
+`gap` 设置弹性、网格或多栏容器的间距。单个长度如 `12px` 同时设置两个方向。给两个值时，第一个设置 `row-gap`，第二个设置 `column-gap`。在弹性和网格布局中，初始值 `normal` 的间距为零。
+
+## 测量行与行的间距 \{#mechanism\}
+
+横向排列时，两个宽 80px 的项目加上 8px 间距，能放进 184px 的宽度，第三个项目会换行。改成 `flex-direction: column` 时，两个高 52px 的项目加上 24px 间距，能放进 144px 的高度，第三个项目从新列开始。
+
+要触发换行，需要限制主轴尺寸。纵向排列时给容器指定高度。测量时用 `align-content: flex-start`，避免交叉轴的剩余空间把各行拉伸。
+
+<Diagram lesson="gap" title="间距不变，排列顺序改变" alt="方向为 row 时，B 在 A 右侧。改成 column 后，B 移到 A 下方。间距的测量值不变。" caption="第一个值设置 row-gap，第二个设置 column-gap。只给一个值时，同时用于两者。" />
+
+## 动手试一试 \{#try\}
+
+<Lab client:visible lesson="gap" title="间距不变，排列顺序改变" caption="切换排列方向，找到 B，再测量相邻边缘之间的水平和垂直距离。" />
+
+## 原生 CSS \{#css\}
+
+<Example lesson="gap" native />
+
+## Master CSS \{#master-example\}
+
+在父元素上使用 `flex flex-wrap`，用 `row-gap(24)` 设置行间距，用 `col-gap(8)` 设置列间距。加上 `flex-col` 即可测试另一方向。若需要统一为 12px，请用 `gap(12)`。
+
+<Example lesson="gap" />
+
+外边距和分散对齐都可能让实际看到的距离变大。分别检查间距的计算值和项目的外边距。gap 不会在容器边缘添加空白。
+
+## 延伸阅读 \{#related\}
+
+- [CSS Grid 的 auto-fit 和 auto-fill 有什么区别？](/learn-css/auto-fit)
+- [学习 CSS](/learn-css)
+- [声明](/reference/rules/declarations)
+- [安装 Master CSS](/guide/installation)
+- [CSS 规范](https://www.w3.org/TR/css-align-3/#gaps)

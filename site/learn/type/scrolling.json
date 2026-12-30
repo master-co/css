@@ -1,0 +1,471 @@
+[
+  {
+    "id": "overscroll-behavior",
+    "values": [
+      "auto",
+      "contain",
+      "none"
+    ],
+    "before": "auto",
+    "after": "contain",
+    "classes": "(overscroll-behavior:contain)",
+    "html": "<section>Outer<div class=\"sample\" tabindex=\"0\">A<br>B<br>C<br>D<br>E<br>F</div><p>More outside</p></section>",
+    "css": "section { height:126px; overflow:auto; background:#dfeffc; color:#123452; padding:4px; } div { background:white; height:72px; line-height:32px; overflow:auto; } p { height:140px; }",
+    "related": [
+      "overflow",
+      "touch-action"
+    ],
+    "en": [
+      "Prevent a nested panel from passing extra scrolling to its parent once it reaches a boundary.",
+      "Scroll the white panel to F and continue with the wheel. With contain, the blue outer panel should stay still while the inner one has nowhere left to go.",
+      "Local overscroll effects can remain. Choose none if those boundary effects should also be suppressed."
+    ],
+    "tw": [
+      "內層面板捲到底時，可以阻止多餘的捲動傳給父層。",
+      "把白色面板捲到 F，再繼續滾動滑鼠滾輪。選擇 contain 後，內層已到底，藍色外層仍應保持不動。",
+      "局部回彈等效果可能保留。若也要停用邊界效果，請選 none。"
+    ],
+    "ja": [
+      "内側のパネルが端に達したとき、余分なスクロールが親に伝わるのを防ぎます。",
+      "白い部分を F まで動かしてホイールを回し続けます。contain では青い外側のパネルが止まったままです。",
+      "端での跳ね返りなどは残る場合があります。その効果も抑えるには none を使います。"
+    ],
+    "cn": [
+      "内层面板滚到边界后，可以阻止多余的滚动传给父级。",
+      "把白色面板滚到 F，再继续滚动鼠标滚轮。选择 contain 后，内层已到底，蓝色外层仍应保持不动。",
+      "局部回弹等效果可能保留。如果也要禁用边界效果，请选 none。"
+    ],
+    "ko": [
+      "안쪽 패널이 끝에 닿았을 때 남은 스크롤이 부모에게 전달되지 않도록 합니다.",
+      "흰 패널을 F까지 내린 뒤 휠을 계속 돌립니다. contain에서는 안쪽이 끝에 닿아도 파란 외부 패널이 멈춰 있습니다.",
+      "끝에서 튕기는 효과는 남을 수 있습니다. 이 효과도 없애려면 none을 사용합니다."
+    ],
+    "th": [
+      "ป้องกันการส่งต่อการเลื่อนไปยังกล่องแม่เมื่อแผงด้านในถึงขอบ",
+      "เลื่อนแผงสีขาวถึง F แล้วหมุนล้อเมาส์ต่อ เมื่อเลือก contain แผงสีฟ้าด้านนอกควรอยู่กับที่แม้ด้านในเลื่อนต่อไม่ได้",
+      "เอฟเฟกต์เด้งที่ขอบอาจยังอยู่ เลือก none หากต้องการปิดเอฟเฟกต์นั้นด้วย"
+    ]
+  },
+  {
+    "id": "scroll-behavior",
+    "values": [
+      "auto",
+      "smooth"
+    ],
+    "before": "auto",
+    "after": "smooth",
+    "classes": "(scroll-behavior:smooth)",
+    "html": "<a href=\"#end\">End</a> · <a href=\"#start\">Start</a><section class=\"sample\"><div id=\"start\">Start</div><div id=\"end\">End</div></section>",
+    "css": "section { height:80px; overflow:auto; } div { height:260px; background:linear-gradient(#cae7ff,#abebda); color:#124; } @media (prefers-reduced-motion: reduce) { section { scroll-behavior:auto !important; } }",
+    "related": [
+      "scroll-padding",
+      "scroll-margin"
+    ],
+    "en": [
+      "Smooth scrolling affects navigation to a fragment or a scripted destination. The browser chooses the duration and easing.",
+      "Switch to smooth and follow End, then Start. Watch the panel travel between targets. Turning the mouse wheel need not feel different.",
+      "Respect reduced motion by restoring auto. A browser may also ignore the smooth request."
+    ],
+    "tw": [
+      "平滑捲動適用於片段連結或程式指定的目的地，時間與緩動方式由瀏覽器決定。",
+      "切到 smooth，依序點選 End 和 Start。觀察面板在兩個目標間移動。滑鼠滾輪的操作感可能不變。",
+      "偏好減少動態效果時，請恢復 auto。瀏覽器也可能忽略平滑捲動要求。"
+    ],
+    "ja": [
+      "ページ内リンクやスクリプトで指定した位置への移動を滑らかにします。時間や速度変化はブラウザーが決めます。",
+      "smooth にして End、Start の順に開きます。パネルの移動を見ます。ホイール操作は変わらないことがあります。",
+      "動きを抑える設定では auto に戻します。ブラウザーが smooth を無視する場合もあります。"
+    ],
+    "cn": [
+      "平滑滚动适用于片段链接或脚本指定的目标位置，时长和缓动方式由浏览器决定。",
+      "切到 smooth，依次点击 End 和 Start。观察面板在两处之间移动。鼠标滚轮的手感不一定改变。",
+      "用户偏好减少动态效果时恢复 auto。浏览器也可能忽略平滑滚动请求。"
+    ],
+    "ko": [
+      "페이지 내 링크나 스크립트로 지정한 위치로 부드럽게 이동합니다. 시간과 속도 변화는 브라우저가 정합니다.",
+      "smooth에서 End와 Start를 차례로 눌러 패널 이동을 봅니다. 휠 조작은 달라지지 않을 수 있습니다.",
+      "동작 줄이기를 선호하면 auto로 복원합니다. 브라우저가 smooth를 무시할 수도 있습니다."
+    ],
+    "th": [
+      "การเลื่อนแบบนุ่มนวลมีผลเมื่อนำทางด้วยลิงก์ภายในหรือสคริปต์ เบราว์เซอร์กำหนดระยะเวลาและจังหวะ",
+      "เลือก smooth แล้วกด End ตามด้วย Start ดูการเคลื่อนระหว่างเป้าหมาย การหมุนล้อเมาส์อาจไม่เปลี่ยน",
+      "คืนค่า auto เมื่อผู้ใช้ต้องการลดการเคลื่อนไหว เบราว์เซอร์อาจละเว้นคำขอ smooth ได้เช่นกัน"
+    ]
+  },
+  {
+    "id": "scroll-margin",
+    "values": [
+      "0",
+      "24px",
+      "1rem"
+    ],
+    "before": "0",
+    "after": "24px",
+    "classes": "scroll-m(24)",
+    "html": "<a href=\"#note\">Find note</a><section><div>Previous entry</div><div class=\"sample\" id=\"note\">Note 7</div></section>",
+    "css": "section { overflow:auto; height:100px; } div { height:160px; border-top:2px solid #5983bb; } #note { background:#e1f4fc; color:#173652; }",
+    "related": [
+      "scroll-padding",
+      "margin-top"
+    ],
+    "en": [
+      "Expand a target’s scroll area when one destination needs breathing room. Its ordinary position in the document stays the same.",
+      "Choose 24px and follow Find note. The note lands below the top edge with part of the preceding entry still visible.",
+      "Leave enough scrollable distance before the target. A margin cannot scroll past the start of the container."
+    ],
+    "tw": [
+      "單一目的地需要留白時可擴大目標的捲動區域，文件中的原始位置不變。",
+      "選擇 24px 後點選 Find note。筆記停在頂端下方，前一筆仍有部分露出。",
+      "目標前要有足夠的捲動距離。外距無法讓內容捲過容器起點。"
+    ],
+    "ja": [
+      "特定の移動先に余白を取るため対象のスクロール領域を広げます。通常の配置は変わりません。",
+      "24px で Find note を開くと、ノートは上端より下に収まり、前の項目が少し残ります。",
+      "対象の前に十分な距離が必要です。スクロールの始点を越えては移動できません。"
+    ],
+    "cn": [
+      "某个目标需要留白时，可以扩大它的滚动区域。文档中的正常位置不变。",
+      "选择 24px 后点击 Find note。笔记停在顶端下方，上一条内容仍露出一部分。",
+      "目标之前需要足够的滚动距离。外边距无法让内容滚过容器起点。"
+    ],
+    "ko": [
+      "특정 목적지에 여백이 필요하면 대상의 스크롤 영역을 늘립니다. 일반 배치는 유지됩니다.",
+      "24px에서 Find note를 누르면 메모가 위쪽 끝보다 아래에 놓이며 이전 항목 일부가 보입니다.",
+      "대상 앞에 충분한 이동 거리가 있어야 합니다. 컨테이너 시작점 너머로는 이동할 수 없습니다."
+    ],
+    "th": [
+      "ขยายพื้นที่เลื่อนของเป้าหมายหนึ่งเพื่อเว้นที่ว่างโดยตำแหน่งปกติในเอกสารไม่เปลี่ยน",
+      "เลือก 24px แล้วกด Find note บันทึกจะหยุดต่ำกว่าขอบบนโดยยังเห็นส่วนหนึ่งของรายการก่อนหน้า",
+      "ต้องมีระยะให้เลื่อนก่อนถึงเป้าหมาย ขอบนอกไม่สามารถเลื่อนผ่านจุดเริ่มต้นของกล่องได้"
+    ]
+  },
+  {
+    "id": "scroll-padding",
+    "values": [
+      "0",
+      "28px",
+      "10%"
+    ],
+    "before": "0",
+    "after": "28px",
+    "classes": "scroll-p(28)",
+    "html": "<a href=\"#east\">East</a> · <a href=\"#west\">West</a><section class=\"sample\"><header>Routes</header><div>North</div><div id=\"east\">East</div><div id=\"west\">West</div></section>",
+    "css": "section { height:108px; overflow:auto; } header { position:sticky; top:0; line-height:28px; background:#26466f; color:white; } div { height:120px; }",
+    "related": [
+      "scroll-margin",
+      "sticky"
+    ],
+    "en": [
+      "Reserve a viewing inset on the scrolling container when several targets share a sticky header.",
+      "Follow East and West with zero padding, then repeat with 28px. Both names now land below the Routes bar instead of underneath it.",
+      "This setting guides scrolling without adding layout space. Add regular padding if the first content also needs a permanent inset."
+    ],
+    "tw": [
+      "多個目標共用黏著標題時，可在捲動容器預留檢視空間。",
+      "先用零內距點選 East 和 West，再改成 28px 重試。兩個名稱都會停在 Routes 下方，避開遮擋。",
+      "此設定引導捲動，不增加版面空間。開頭內容若也需要固定留白，請另加一般內距。"
+    ],
+    "ja": [
+      "複数の移動先に同じ固定見出しがある場合は、スクロールコンテナーに表示用の余白を設けます。",
+      "0 と 28px で East と West に移動します。28px ならどちらも Routes の下に見えます。",
+      "配置用の余白は増えません。最初から空白が必要なら通常のパディングも加えます。"
+    ],
+    "cn": [
+      "多个目标共用粘性标题时，可以在滚动容器中预留可视空间。",
+      "先用零内边距点击 East 和 West，再改为 28px 重试。两个名称都会停在 Routes 下方，避开遮挡。",
+      "此设置只引导滚动，不增加布局空间。首项也需要固定留白时，请另加普通内边距。"
+    ],
+    "ko": [
+      "여러 대상이 같은 고정 머리글을 쓰면 스크롤 컨테이너에 표시 여백을 둡니다.",
+      "0과 28px에서 East와 West를 차례로 누릅니다. 28px이면 두 이름 모두 Routes 아래에 보입니다.",
+      "배치 공간은 늘지 않습니다. 첫 콘텐츠에도 고정 여백이 필요하면 일반 패딩을 추가합니다."
+    ],
+    "th": [
+      "เว้นพื้นที่แสดงผลในกล่องเลื่อนเมื่อหลายเป้าหมายใช้หัวเรื่องติดขอบร่วมกัน",
+      "กด East และ West ที่ค่า 0 แล้วลองอีกครั้งที่ 28px ทั้งสองชื่อจะหยุดใต้แถบ Routes โดยไม่ถูกบัง",
+      "ค่านี้กำกับการเลื่อนโดยไม่เพิ่มพื้นที่จัดวาง ใช้ระยะด้านในปกติหากต้องการเว้นที่ให้เนื้อหาแรกถาวร"
+    ]
+  },
+  {
+    "id": "scroll-snap-align",
+    "values": [
+      "start",
+      "center",
+      "end",
+      "none"
+    ],
+    "before": "start",
+    "after": "center",
+    "classes": "(scroll-snap-align:center)",
+    "html": "<section tabindex=\"0\"><b>A</b><b class=\"sample\">B</b><b>C</b><b>D</b></section>",
+    "css": "section { display:flex; width:184px; scroll-snap-type:x mandatory; overflow:auto; gap:12px; } b { flex:0 0 104px; line-height:64px; text-align:center; background:#dbeafc; color:#163453; } b:not(.sample) { scroll-snap-align:start; }",
+    "related": [
+      "scroll-snap-type",
+      "scroll-margin"
+    ],
+    "en": [
+      "Each snap target chooses which point meets the corresponding point of the scrollport. Targets in one strip can use different alignments.",
+      "Scroll sideways toward B. Change its alignment to center and scroll again. When B snaps, the neighboring tiles peek out on both sides.",
+      "The first or last tile may lack enough trailing space to reach the center."
+    ],
+    "tw": [
+      "每個吸附目標可各自決定與捲動檢視區對齊的位置，同一列也能使用不同對齊方式。",
+      "水平捲到 B，改成 center 後再捲動。B 吸附置中時，兩側會露出相鄰方塊。",
+      "首尾方塊的外側可能沒有足夠空間移到中央。"
+    ],
+    "ja": [
+      "各対象でスクロール領域に揃える位置を選びます。同じ列で別の位置を指定できます。",
+      "B に向かって横に動かし、center にしてもう一度試します。B が中央に止まると両隣が少し見えます。",
+      "先頭や末尾では中央に移動する余白が足りない場合があります。"
+    ],
+    "cn": [
+      "每个吸附目标可以自行选择与滚动视口对齐的位置，同一排也能使用不同对齐方式。",
+      "横向滚到 B，改成 center 后再滚动。B 吸附到中央时，两边会露出相邻方块。",
+      "首尾方块的外侧可能没有足够空间让它们移到中央。"
+    ],
+    "ko": [
+      "각 스냅 대상은 스크롤 영역과 맞출 위치를 고릅니다. 같은 줄에서도 다르게 지정할 수 있습니다.",
+      "B 쪽으로 가로 스크롤하고 center로 바꿔 다시 시도합니다. B가 가운데 멈추면 양옆 항목이 조금씩 보입니다.",
+      "처음과 마지막 항목은 가운데 올 공간이 부족할 수 있습니다."
+    ],
+    "th": [
+      "เป้าหมายแต่ละจุดเลือกตำแหน่งที่ตรงกับพื้นที่มองเห็นได้เอง แม้อยู่ในแถวเดียวกัน",
+      "เลื่อนแนวนอนไปหา B เปลี่ยนเป็น center แล้วเลื่อนอีกครั้ง เมื่อ B หยุดตรงกลางจะเห็นบางส่วนของทั้งสองข้าง",
+      "รายการแรกและสุดท้ายอาจไม่มีพื้นที่ด้านนอกพอให้เลื่อนเข้ากลาง"
+    ]
+  },
+  {
+    "id": "scroll-snap-stop",
+    "values": [
+      "normal",
+      "always"
+    ],
+    "before": "normal",
+    "after": "always",
+    "classes": "(scroll-snap-stop:always)",
+    "html": "<section tabindex=\"0\"><b>1</b><b class=\"sample\">2</b><b>3</b><b>4</b></section>",
+    "css": "section { overflow:auto; height:76px; scroll-snap-type:y mandatory; } b { display:block; line-height:76px; text-align:center; scroll-snap-align:start; } b:nth-child(even) { background:#d9edf7; color:#135; }",
+    "related": [
+      "scroll-snap-align",
+      "scroll-snap-type"
+    ],
+    "en": [
+      "Require a directional scroll to stop at a particular snap target before continuing to the next one.",
+      "Flick down from 1 with enough momentum to pass 2. With always on the second panel, a qualifying flick must stop there first.",
+      "Dragging the scrollbar directly to a destination can bypass this rule. Test with a touch gesture that has momentum."
+    ],
+    "tw": [
+      "讓有方向的捲動先停在指定吸附點，再前往下一個位置。",
+      "從 1 快速往下捲，力道要足以越過 2。第二格設為 always 後，符合條件的滑動會先停在該格。",
+      "直接拖曳捲軸到目的地可能跳過此規則。請用有慣性的觸控手勢測試。"
+    ],
+    "ja": [
+      "方向を伴うスクロールで特定の吸着位置を通過せず、いったん停止させます。",
+      "1 から 2 を越える勢いで下にスクロールします。2 に always を指定すると対象の操作ではそこで止まります。",
+      "スクロールバーで移動先を直接選ぶと通過できる場合があります。慣性のあるタッチ操作で試します。"
+    ],
+    "cn": [
+      "让有方向的滚动先在指定吸附点停下，再前往下一处。",
+      "从 1 快速向下滚动，力度要足以越过 2。第二格设为 always 后，符合条件的滑动必须先停在这里。",
+      "直接拖动滚动条到目标位置可能绕过此规则。请用有惯性的触摸手势测试。"
+    ],
+    "ko": [
+      "방향이 있는 스크롤을 특정 스냅 지점에서 한 번 멈추게 합니다.",
+      "1에서 2를 지나칠 만큼 빠르게 아래로 스크롤합니다. 두 번째 패널에 always를 지정하면 해당 동작은 먼저 2에서 멈춥니다.",
+      "스크롤바를 직접 끌면 건너뛸 수도 있습니다. 관성이 있는 터치 동작으로 확인합니다."
+    ],
+    "th": [
+      "กำหนดให้การเลื่อนแบบมีทิศทางหยุดที่จุดยึดที่ระบุก่อนไปต่อ",
+      "เลื่อนลงจาก 1 ให้แรงพอที่จะผ่าน 2 เมื่อตั้ง always ที่แผงสอง การเลื่อนที่เข้าเงื่อนไขต้องหยุดตรงนั้นก่อน",
+      "การลากแถบเลื่อนไปยังตำแหน่งโดยตรงอาจข้ามกฎนี้ ทดสอบด้วยการสัมผัสที่มีแรงเฉื่อย"
+    ]
+  },
+  {
+    "id": "scroll-snap-type",
+    "values": [
+      "none",
+      "y mandatory",
+      "y proximity",
+      "x mandatory"
+    ],
+    "before": "none",
+    "after": "y mandatory",
+    "classes": "(scroll-snap-type:y_mandatory)",
+    "html": "<section class=\"sample\" tabindex=\"0\"><div>Oak</div><div>Ash</div><div>Elm</div></section>",
+    "css": "section { height:80px; overflow:auto; } div { scroll-snap-align:start; line-height:80px; padding-left:12px; } div:nth-child(odd) { background:#dcf3ed; color:#163c3d; }",
+    "related": [
+      "scroll-snap-align",
+      "overflow"
+    ],
+    "en": [
+      "A scroll container selects the snapping axis and how strictly to settle at available targets. Children provide the positions.",
+      "Stop halfway between Oak and Ash. With mandatory vertical snapping, the panel settles with a row aligned to the top.",
+      "Choose proximity for widely separated targets when readers need to stop freely between them."
+    ],
+    "tw": [
+      "捲動容器決定吸附軸和吸附強度，子元素提供停靠位置。",
+      "捲到 Oak 和 Ash 中間放手。強制垂直吸附會讓其中一列停在頂端。",
+      "目標相距較遠且讀者需要在中途停留時，請選 proximity。"
+    ],
+    "ja": [
+      "スクロールコンテナーで吸着の軸と強さを決め、子要素で位置を指定します。",
+      "Oak と Ash の途中で手を離します。縦方向の mandatory ではどちらかの行が上端に揃います。",
+      "間隔が広く途中でも止めたい場合は proximity を使います。"
+    ],
+    "cn": [
+      "滚动容器决定吸附轴和吸附强度，子元素提供吸附位置。",
+      "滚到 Oak 与 Ash 中间松手。强制纵向吸附会让其中一行停在顶端。",
+      "目标间隔很大且读者需要在中途停留时，请选 proximity。"
+    ],
+    "ko": [
+      "스크롤 컨테이너는 스냅 축과 강도를 정하고 자식 요소는 위치를 제공합니다.",
+      "Oak와 Ash 사이에서 손을 뗍니다. 세로 mandatory에서는 한 행이 위쪽에 맞춰집니다.",
+      "대상 간격이 넓어 중간에 자유롭게 멈춰야 한다면 proximity를 사용합니다."
+    ],
+    "th": [
+      "กล่องเลื่อนกำหนดแกนและความเข้มงวดในการยึด ส่วนองค์ประกอบลูกกำหนดตำแหน่ง",
+      "หยุดระหว่าง Oak กับ Ash เมื่อบังคับยึดในแนวตั้ง แถวหนึ่งจะเลื่อนไปชิดขอบบน",
+      "ใช้ proximity หากเป้าหมายอยู่ห่างกันและผู้อ่านต้องการหยุดระหว่างทาง"
+    ]
+  },
+  {
+    "id": "scrollbar-color",
+    "values": [
+      "auto",
+      "#174d70 #dbefff"
+    ],
+    "before": "auto",
+    "after": "#174d70 #dbefff",
+    "classes": "(scrollbar-color:#174d70_#dbefff)",
+    "html": "<section class=\"sample\" tabindex=\"0\">Amber<br>Blue<br>Coral<br>Denim<br>Emerald</section>",
+    "css": "section { width:170px; overflow:scroll; height:80px; line-height:32px; border:1px solid #81a2bc; }",
+    "related": [
+      "scrollbar-width",
+      "color-scheme"
+    ],
+    "en": [
+      "A custom scrollbar palette uses two colors in order, first the movable thumb and then the track it travels along.",
+      "Scroll through the color names. Look for a navy thumb against a pale blue track. Overlay scrollbars may appear only while you move.",
+      "Forced color modes can restore system colors. Keep sufficient contrast between the two custom colors."
+    ],
+    "tw": [
+      "自訂捲軸使用兩個顏色，依序是可移動的滑塊與底下的軌道。",
+      "捲動顏色清單，觀察淺藍軌道上的深藍滑塊。覆蓋式捲軸可能只在捲動時出現。",
+      "強制色彩模式可能恢復系統配色。兩個自訂顏色要維持足夠對比。"
+    ],
+    "ja": [
+      "スクロールバーは動くつまみ、次に軌道の順に二色を指定します。",
+      "色名をスクロールして水色の軌道と紺色のつまみを確認します。重ねて表示する方式では操作中しか見えない場合があります。",
+      "強制カラーではシステム色に戻ることがあります。二色に十分なコントラストを取ります。"
+    ],
+    "cn": [
+      "自定义滚动条依次指定两种颜色，先是可移动的滑块，再是下方的轨道。",
+      "滚动颜色列表，观察浅蓝轨道上的深蓝滑块。覆盖式滚动条可能仅在滚动时显示。",
+      "强制颜色模式可能会恢复系统配色。两种自定义颜色之间要有足够的对比度。"
+    ],
+    "ko": [
+      "스크롤바 색은 움직이는 손잡이와 그 아래 트랙 순으로 지정합니다.",
+      "색 이름을 스크롤하며 연한 파란 트랙과 남색 손잡이를 찾습니다. 겹쳐 표시되는 스크롤바는 움직일 때만 보일 수 있습니다.",
+      "강제 색상 모드에서는 시스템 색으로 돌아갈 수 있습니다. 두 색의 대비를 충분히 확보합니다."
+    ],
+    "th": [
+      "ระบุสีแถบเลื่อนสองค่าตามลำดับ สีแรกสำหรับตัวเลื่อนและสีที่สองสำหรับราง",
+      "เลื่อนรายชื่อสีเพื่อดูตัวเลื่อนสีน้ำเงินเข้มบนรางสีฟ้าอ่อน แถบแบบซ้อนอาจเห็นเฉพาะขณะเลื่อน",
+      "โหมดบังคับสีอาจคืนสีระบบ ควรให้สีที่กำหนดทั้งสองมีความต่างเพียงพอ"
+    ]
+  },
+  {
+    "id": "scrollbar-width",
+    "values": [
+      "auto",
+      "thin",
+      "none"
+    ],
+    "before": "auto",
+    "after": "thin",
+    "classes": "(scrollbar-width:thin)",
+    "html": "<section class=\"sample\" tabindex=\"0\">01<br>02<br>03<br>04<br>05<br>06</section>",
+    "css": "section { height:86px; width:160px; overflow-y:scroll; line-height:30px; padding-left:10px; border:1px solid #8091ac; }",
+    "related": [
+      "scrollbar-color",
+      "scrollbar-gutter"
+    ],
+    "en": [
+      "Request a thinner scrollbar for a compact scrolling region. The platform decides the precise thickness and may keep its usual size.",
+      "Compare the right edge while moving through the numbers. The thin setting can free space on systems with traditional scrollbars.",
+      "Avoid hiding the only visible scrolling control. Test whether the thumb remains easy to grab."
+    ],
+    "tw": [
+      "窄小的捲動區域可要求較細的捲軸，實際粗細由平台決定，也可能維持原樣。",
+      "捲動數字時比較右側邊緣。使用傳統捲軸的系統可能因 thin 多出空間。",
+      "避免隱藏唯一可見的捲動控制項，請測試滑塊是否仍容易抓取。"
+    ],
+    "ja": [
+      "狭い領域で細いスクロールバーを要求できます。太さは環境が決めるため変わらないこともあります。",
+      "数字を動かしながら右端を比べます。従来型なら thin で表示領域が広がる場合があります。",
+      "唯一の操作手段を隠さず、つまみをつかみやすいか確認します。"
+    ],
+    "cn": [
+      "紧凑区域可以请求较细的滚动条，实际粗细由平台决定，也可能维持原样。",
+      "滚动数字时对比右侧边缘。使用传统滚动条的系统可能因 thin 腾出空间。",
+      "避免隐藏唯一可见的滚动控件。请测试滑块是否仍容易拖动。"
+    ],
+    "ko": [
+      "좁은 영역에는 가는 스크롤바를 요청할 수 있습니다. 실제 두께는 플랫폼이 정해 바뀌지 않을 수도 있습니다.",
+      "숫자를 스크롤하며 오른쪽을 비교합니다. 일반 스크롤바에서는 thin으로 공간을 더 확보할 수 있습니다.",
+      "유일하게 보이는 조작 수단을 숨기지 말고 손잡이를 잡기 쉬운지 확인합니다."
+    ],
+    "th": [
+      "ขอแถบเลื่อนที่บางลงสำหรับพื้นที่แคบ ระบบกำหนดความหนาจริงและอาจคงขนาดเดิม",
+      "เทียบขอบขวาขณะเลื่อนดูตัวเลข ค่า thin อาจเพิ่มพื้นที่บนระบบที่ใช้แถบเลื่อนแบบดั้งเดิม",
+      "หลีกเลี่ยงการซ่อนตัวควบคุมการเลื่อนเพียงจุดเดียวที่มองเห็น ตรวจว่ายังจับตัวเลื่อนได้ง่าย"
+    ]
+  },
+  {
+    "id": "scrollbar-gutter",
+    "values": [
+      "auto",
+      "stable",
+      "stable both-edges"
+    ],
+    "before": "auto",
+    "after": "stable",
+    "classes": "(scrollbar-gutter:stable)",
+    "html": "<section class=\"sample\"><details><summary>Stops</summary>Port<br>Park<br>River<br>Museum</details></section>",
+    "css": "section { height:82px; overflow:auto; border:1px solid #8099bd; line-height:28px; } details { background:#d9edff; color:#174569; }",
+    "related": [
+      "scrollbar-width",
+      "overflow-y"
+    ],
+    "en": [
+      "Reserve space for a classic scrollbar before content overflows. This can prevent a small layout shift when details expand.",
+      "Open and close Stops in each mode. With stable, the blue area keeps its available width as the vertical scrollbar appears.",
+      "Overlay scrollbars occupy no layout space, so they leave no gutter to reserve."
+    ],
+    "tw": [
+      "內容溢位前先為傳統捲軸預留空間，可減少展開詳細資訊時的版面位移。",
+      "在兩種模式下開合 Stops。使用 stable 時，垂直捲軸出現後藍色區域仍維持原寬。",
+      "覆蓋式捲軸不占版面空間，因此不會預留溝槽。"
+    ],
+    "ja": [
+      "内容があふれる前に従来型スクロールバーの場所を確保して、展開時のずれを防ぎます。",
+      "両方の設定で Stops を開閉します。stable では縦のバーが現れても青い部分の幅が変わりません。",
+      "重ねて表示する方式では配置上の幅がないため余白は確保されません。"
+    ],
+    "cn": [
+      "内容溢出前先为传统滚动条预留空间，可以减少展开详情时的布局偏移。",
+      "在两种模式下展开和收起 Stops。使用 stable 后，纵向滚动条出现时蓝色区域仍保持原宽。",
+      "覆盖式滚动条不占布局空间，因此不会预留槽位。"
+    ],
+    "ko": [
+      "내용이 넘치기 전에 일반 스크롤바 자리를 확보하면 세부 내용을 펼칠 때 배치가 밀리지 않습니다.",
+      "두 설정에서 Stops를 여닫습니다. stable에서는 세로 스크롤바가 나타나도 파란 영역의 너비가 유지됩니다.",
+      "겹쳐 표시되는 스크롤바는 배치 공간을 차지하지 않아 여백이 생기지 않습니다."
+    ],
+    "th": [
+      "จองพื้นที่แถบเลื่อนแบบดั้งเดิมก่อนเนื้อหาล้นเพื่อป้องกันเลย์เอาต์ขยับเมื่อเปิดรายละเอียด",
+      "เปิดและปิด Stops ในทั้งสองโหมด เมื่อใช้ stable พื้นที่สีฟ้าจะกว้างเท่าเดิมขณะแถบเลื่อนแนวตั้งปรากฏ",
+      "แถบเลื่อนแบบซ้อนไม่ใช้พื้นที่จัดวาง จึงไม่มีช่องให้จอง"
+    ]
+  }
+]

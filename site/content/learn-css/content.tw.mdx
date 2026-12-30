@@ -1,0 +1,73 @@
+---
+title: "學習 CSS"
+description: "從版面問題出發，先用原生 CSS 解決，再對照 Master CSS 標記與編譯結果。"
+---
+import Directory from '~/site/content/learn-css/components/Directory.astro'
+import Diagram from '~/site/content/learn-css/components/Diagram.astro'
+import PropertyTable from '~/site/content/learn-css/components/PropertyTable.astro'
+
+從遇到的問題開始，或直接查詢屬性。每個示範只改變一個條件。先猜猜哪個元素會移動，再切換設定，最後在自己的網頁上試一次。
+
+[CSS 屬性](#properties) · [CSS 運作原理](#principle) · [疑難排解](#diagnostic) · [實作範例](#recipe)
+
+- **定位** · [CSS position 的五種定位方式怎麼選？](/learn-css/position) · [為什麼 position sticky 沒有吸附？](/learn-css/sticky)
+- **堆疊與裁切** · [為什麼提高 z-index 仍被遮住？](/learn-css/z-index) · [如何保留圓角又不裁掉陰影？](/learn-css/overflow)
+- **Grid 與 Flexbox** · [CSS Grid 該用 auto-fit 還是 auto-fill？](/learn-css/auto-fit) · [Flexbox 換行後 gap 如何分配？](/learn-css/gap)
+
+<Diagram lesson="index" title="兩種寫法，同樣間隔 24px" alt="A 與 B 之間相隔 24 像素。下方的兩種寫法都將容器設為 Flex，並設定相同的間距。" caption="在容器設定間距。若改在每個子元素加上外距，外側的留白也會改變。" />
+
+## 查詢 CSS 屬性 \{#properties\}
+
+用瀏覽器的頁內搜尋找屬性，或選取下方分類。每列列出預設集產生的一個宣告。點選宣告即可閱讀屬性解說，動手比較不同的值。含有 var() 的值需要對應的主題 token。使用 fade 這類動畫名稱時，還需要同名的關鍵影格規則。
+
+[定位](#positioning) · [版面配置](#layout) · [尺寸與間距](#size) · [文字排版](#type) · [顏色與背景](#paint) · [邊框與效果](#effects) · [動態效果](#motion) · [互動與無障礙](#interaction)
+
+## 使用預設集 \{#preset\}
+
+從左往右讀可找到對應的 class。反過來看則能核對產生的值與單位。像 `(cursor:pointer)` 這樣的 class 要保留括號。若直接在已註冊的名稱後加冒號，後面會被視為選擇器。
+
+[安裝 Master CSS](/guide/installation) · [宣告](/reference/rules/declarations) · [MCP](/reference/tools/mcp)
+
+## 定位 \{#positioning\}
+
+<PropertyTable group="positioning" />
+
+## 版面配置 \{#layout\}
+
+<PropertyTable group="layout" />
+
+## 尺寸與間距 \{#size\}
+
+<PropertyTable group="size" />
+
+## 文字排版 \{#type\}
+
+<PropertyTable group="type" />
+
+## 顏色與背景 \{#paint\}
+
+<PropertyTable group="paint" />
+
+## 邊框與效果 \{#effects\}
+
+<PropertyTable group="effects" />
+
+## 動態效果 \{#motion\}
+
+<PropertyTable group="motion" />
+
+## 互動與無障礙 \{#interaction\}
+
+<PropertyTable group="interaction" />
+
+## CSS 運作原理 \{#principle\}
+
+<Directory kind="principle" />
+
+## 疑難排解 \{#diagnostic\}
+
+<Directory kind="diagnostic" />
+
+## 實作範例 \{#recipe\}
+
+<Directory kind="recipe" />

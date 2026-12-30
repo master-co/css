@@ -1,0 +1,41 @@
+---
+title: "CSS の position はどの値を選ぶべきですか？"
+description: "通常フローに残す要素とオフセットの基準を決めて、static、relative、absolute、fixed、sticky を使い分けます。"
+---
+import Diagram from '~/site/content/learn-css/components/Diagram.astro'
+import Example from '~/site/content/learn-css/components/Example.astro'
+import Lab from '~/site/content/learn-css/components/Lab.svelte'
+
+カードの隅にバッジを置くには、カードに `position: relative`、バッジに `position: absolute` を指定します。カードのサイズを変えても、バッジと隅の距離は変わりません。
+
+## フローに残す要素を選ぶ \{#mechanism\}
+
+通常フローでは `static` を使います。インセットは効きません。`relative` ではインセットで移動しても元の場所が確保されます。`sticky` でも場所が確保され、スクロールがしきい値に達すると位置がずれます。
+
+フロー内に場所を取らずに重ねるには `absolute` を使います。絶対配置の包含ブロックを作る最も近い祖先が基準になります。ビューポートに固定する操作部品には `fixed` を使います。変形を適用した祖先が包含ブロックになる場合があるため、一緒にスクロールしてしまうときは祖先を調べてください。
+
+<Diagram lesson="position" title="B は何を基準に配置されますか？" alt="A が static のとき、B は外枠の右上にあります。A を relative にすると B は A の右上に移ります。" caption="どちらのオフセットも 8px のままです。変わるのは包含ブロックだけです。" />
+
+## 試してみる \{#try\}
+
+<Lab client:visible lesson="position" title="B は何を基準に配置されますか？" caption="A を relative に切り替えます。外枠は動かず、B の位置が変わります。" />
+
+## ネイティブ CSS \{#css\}
+
+<Example lesson="position" native />
+
+## Master CSS \{#master-example\}
+
+プリセットでは五つのキーワードをそのままクラスとして使えます。A に `relative`、B に `absolute top(8) right(8)` を付けます。`relative` を外し、どの祖先が新しい基準になるか確認してください。
+
+<Example lesson="position" />
+
+長いタイトルで試してください。バッジが文字を隠す場合は余白を確保するか、Flexbox で両方をフローに残します。
+
+## 関連する資料 \{#related\}
+
+- [position sticky が効かないのはなぜですか？](/learn-css/sticky)
+- [CSS を学ぶ](/learn-css)
+- [宣言](/reference/rules/declarations)
+- [Master CSS をインストールする](/guide/installation)
+- [CSS 仕様](https://www.w3.org/TR/css-position-3/#position-property)

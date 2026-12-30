@@ -1,0 +1,773 @@
+[
+  {
+    "id": "border-top",
+    "values": [
+      "none",
+      "solid",
+      "2px dotted teal"
+    ],
+    "before": "none",
+    "after": "solid",
+    "classes": "(border-top:solid)",
+    "html": "<section>12 + 8<div class=\"sample\">20</div></section>",
+    "css": "section { width:100px; text-align:right; font:22px/1.7 monospace; } div { padding-top:4px; }",
+    "related": [
+      "border-block",
+      "border-top-style",
+      "padding-top"
+    ],
+    "en": [
+      "Use border-top to draw a rule above a total. The shorthand sets the physical top edge’s width, style and color.",
+      "Choose solid. The line spans the full 100px row even though the two digits occupy much less space.",
+      "If the line hugs just the digits, check for an inline span. Put the rule on the row."
+    ],
+    "tw": [
+      "用 border-top 在合計數字上方畫線。這個簡寫會設定實體上邊框的寬度、樣式和顏色。",
+      "選擇 solid。數字只有兩位，線條仍橫跨整個 100px 寬的區塊。",
+      "若線條只跟著數字走，檢查是否用了行內 span。改把邊框加在整列上。"
+    ],
+    "cn": [
+      "用 border-top 在合计数字上方画线。这个简写会设置物理上边框的宽度、样式和颜色。",
+      "选择 solid。数字只有两位，线条仍横跨整个 100px 宽的区块。",
+      "若线条只跟着数字走，检查是否用了行内 span。改把边框加在整行上。"
+    ],
+    "ja": [
+      "合計の上に線を引くには border-top で物理的な上辺の幅、スタイル、色をまとめて指定します。",
+      "solid を選ぶと数字は二桁でも線は行の幅 100px いっぱいに伸びます。",
+      "数字の幅しか線がない場合はインラインの span を確認し、行全体に枠線を付けます。"
+    ],
+    "ko": [
+      "합계 위에 선을 그리려면 border-top으로 물리적 위쪽 변의 너비, 스타일, 색을 함께 지정합니다.",
+      "solid를 고르면 숫자가 두 자리여도 선은 행 전체 너비인 100px에 걸쳐 그려집니다.",
+      "숫자 너비만큼만 선이 보이면 인라인 span에 적용했는지 확인하고 행에 지정하세요."
+    ],
+    "th": [
+      "ใช้ border-top ขีดเส้นเหนือยอดรวม โดยกำหนดความกว้าง รูปแบบ และสีของขอบบนพร้อมกัน",
+      "เลือก solid เส้นจะยาวเต็มแถว 100px แม้ตัวเลขมีแค่สองหลัก",
+      "ถ้าเส้นยาวเท่าตัวเลข ให้ตรวจว่าใช้ span แบบอินไลน์อยู่หรือไม่ แล้วย้ายขอบไปไว้ที่แถว"
+    ]
+  },
+  {
+    "id": "border-bottom",
+    "values": [
+      "2px solid transparent",
+      "solid",
+      "none"
+    ],
+    "before": "2px solid transparent",
+    "after": "solid",
+    "classes": "(border-bottom:solid)",
+    "html": "<nav><span class=\"sample\">A</span><span>B</span></nav>",
+    "css": "nav { display:flex; } span { padding:10px 24px; background:#e7effa; color:#174b7d; }",
+    "related": [
+      "border-bottom-style",
+      "text-decoration",
+      "padding-bottom"
+    ],
+    "en": [
+      "Border-bottom can mark an active tab across its full padded width. The shorthand also sets any omitted components to their initial values.",
+      "Select solid. The indicator extends past A on both sides. Its width defaults to medium because the new shorthand omits a length.",
+      "To avoid a height change, reserve the same border width in both states and switch only its color."
+    ],
+    "tw": [
+      "border-bottom 能標示作用中的分頁，涵蓋兩側內距。簡寫中省略的部分會回到初始值。",
+      "選擇 solid，底線會超出 A 的左右兩側。新的簡寫沒有長度，框線粗細回到 medium。",
+      "要避免高度改變，兩種狀態都保留相同的框線寬度，只換顏色。"
+    ],
+    "cn": [
+      "border-bottom 可标记活动标签页，覆盖两侧内边距。简写中省略的部分会回到初始值。",
+      "选择 solid，底线会超出 A 的左右两侧。新简写没有长度，边框粗细回到 medium。",
+      "要避免高度变化，两种状态都保留相同的边框宽度，只换颜色。"
+    ],
+    "ja": [
+      "border-bottom で選択中のタブを左右の余白まで示せます。一括指定で省いた項目は初期値に戻ります。",
+      "solid を選ぶと線が A の左右に伸びます。長さを省いたので太さは medium に戻ります。",
+      "高さを変えたくない場合は両方の状態で同じ太さを確保し、色だけ変えます。"
+    ],
+    "ko": [
+      "border-bottom으로 양옆의 여백까지 활성 탭을 표시할 수 있습니다. 단축 속성에서 생략한 항목은 초깃값으로 돌아갑니다.",
+      "solid를 선택하면 선이 A 양쪽으로 뻗습니다. 길이를 생략해 두께가 medium이 됩니다.",
+      "높이가 달라지지 않게 두 상태에 같은 테두리 두께를 확보하고 색만 바꾸세요."
+    ],
+    "th": [
+      "ใช้ border-bottom ระบุแท็บที่เลือกตลอดความกว้างรวมระยะขอบใน ส่วนที่ละไว้ในคำสั่งย่อจะกลับไปใช้ค่าเริ่มต้น",
+      "เลือก solid เส้นจะยื่นออกทั้งสองด้านของ A ความหนากลับเป็น medium เพราะไม่ได้ระบุความยาว",
+      "หากต้องการรักษาความสูง ให้จองขอบหนาเท่ากันทั้งสองสถานะแล้วเปลี่ยนเฉพาะสี"
+    ]
+  },
+  {
+    "id": "border-left",
+    "values": [
+      "none",
+      "double",
+      "4px solid teal"
+    ],
+    "before": "none",
+    "after": "double",
+    "classes": "(border-left:double)",
+    "html": "<div dir=\"rtl\" class=\"sample\">← 24</div>",
+    "css": "div { width:132px; padding:14px; background:#e2edf8; color:#12456a; }",
+    "related": [
+      "border-inline",
+      "border-left-style",
+      "direction"
+    ],
+    "en": [
+      "Border-left fixes a rule to the physical left edge even when the reading direction changes.",
+      "Switch to double. The two strokes remain opposite the right-aligned number in this right-to-left box.",
+      "For a quotation marker that should follow the start of a line, use border-inline-start and test both directions."
+    ],
+    "tw": [
+      "border-left 把框線固定在實體左側，閱讀方向改變也不會換邊。",
+      "切到 double。這個框從右往左書寫，兩條線仍在靠右數字的對側。",
+      "若引文標記要跟隨行首，請用 border-inline-start，並測試兩種方向。"
+    ],
+    "cn": [
+      "border-left 将边框固定在物理左侧，阅读方向改变也不会换边。",
+      "切到 double。这个框从右向左书写，两条线仍在靠右数字的对侧。",
+      "若引文标记要跟随行首，请用 border-inline-start，并测试两个方向。"
+    ],
+    "ja": [
+      "border-left は読み方向が変わっても物理的な左端に線を引きます。",
+      "double に切り替えます。右から左に書く箱でも二重線は右寄せの数字の反対側に残ります。",
+      "引用の印を行頭に置きたい場合は border-inline-start を使い、両方向で確かめます。"
+    ],
+    "ko": [
+      "border-left는 읽는 방향이 바뀌어도 물리적 왼쪽에 선을 그립니다.",
+      "double로 바꿔 보세요. 오른쪽에서 왼쪽으로 읽는 상자에서도 두 선은 오른쪽에 정렬된 숫자 반대편에 남습니다.",
+      "인용 표시가 줄 시작을 따라야 한다면 border-inline-start를 쓰고 양방향에서 확인하세요."
+    ],
+    "th": [
+      "border-left ตรึงเส้นไว้ที่ขอบซ้ายแม้ทิศทางการอ่านเปลี่ยน",
+      "เลือก double ในกล่องที่อ่านจากขวาไปซ้ายนี้ เส้นคู่ยังอยู่ฝั่งตรงข้ามกับตัวเลขที่ชิดขวา",
+      "หากต้องการให้เครื่องหมายอ้างอิงอยู่ต้นบรรทัด ให้ใช้ border-inline-start แล้วทดสอบทั้งสองทิศทาง"
+    ]
+  },
+  {
+    "id": "border-right",
+    "values": [
+      "none",
+      "dashed",
+      "1px solid"
+    ],
+    "before": "none",
+    "after": "dashed",
+    "classes": "(border-right:dashed)",
+    "html": "<div><span class=\"sample\">01</span><span>02</span></div>",
+    "css": "div { display:grid; grid-template-columns:80px 80px; } span { text-align:center; padding:14px 0; background:#e9f1fb; color:#224875; }",
+    "related": [
+      "border-inline",
+      "border-right-style",
+      "gap"
+    ],
+    "en": [
+      "Use border-right for a vertical divider owned by the box on the left. It contributes to that box’s size.",
+      "Enable dashed. The separator sits inside the first 80px grid track. The second track starts at the same coordinate.",
+      "A left border on the neighbor would draw another line. Assign each seam to one cell."
+    ],
+    "tw": [
+      "用 border-right 在左側框內畫垂直分隔線。這條線會占用該框的空間。",
+      "啟用 dashed。分隔線位於第一條 80px 格線軌道內，第二條軌道的起點不變。",
+      "若相鄰格也有左邊框，接縫就會多一條線。每道接縫交由一格繪製即可。"
+    ],
+    "cn": [
+      "用 border-right 在左侧框内画垂直分隔线。这条线占用该框的空间。",
+      "启用 dashed。分隔线位于第一条 80px 网格轨道内，第二条轨道的起点不变。",
+      "若相邻格也有左边框，接缝就会多一条线。每道接缝交由一格绘制即可。"
+    ],
+    "ja": [
+      "左の箱に border-right を指定するとその箱の寸法に含まれる縦の区切り線が引けます。",
+      "dashed を選ぶと最初の幅 80px のグリッドトラック内に線が入り、次のトラックの開始位置は変わりません。",
+      "隣のセルに左枠を付けると線が重なって二本になります。境界ごとに片方だけに指定します。"
+    ],
+    "ko": [
+      "왼쪽 상자에 border-right를 지정하면 상자 크기에 포함되는 세로 구분선이 생깁니다.",
+      "dashed를 켜면 첫 80px 그리드 트랙 안에 선이 생기고 두 번째 트랙의 시작 위치는 그대로입니다.",
+      "옆 셀에 왼쪽 테두리도 있으면 선이 하나 더 그려집니다. 경계마다 한 셀만 선을 그리게 하세요."
+    ],
+    "th": [
+      "ใช้ border-right วาดเส้นแบ่งแนวตั้งบนกล่องด้านซ้าย เส้นนี้กินพื้นที่ในกล่องนั้น",
+      "เลือก dashed เส้นอยู่ในแทร็กกริดแรกที่กว้าง 80px ตำแหน่งเริ่มต้นของแทร็กที่สองยังเท่าเดิม",
+      "ขอบซ้ายของเซลล์ข้างเคียงจะเพิ่มอีกเส้น ให้เซลล์เดียววาดเส้นตรงรอยต่อแต่ละจุด"
+    ]
+  },
+  {
+    "id": "border-block",
+    "values": [
+      "none",
+      "solid",
+      "2px dashed"
+    ],
+    "before": "none",
+    "after": "solid",
+    "classes": "(border-block:solid)",
+    "html": "<div class=\"sample\">一二三</div>",
+    "css": "div { writing-mode:vertical-rl; padding:12px 18px; font-size:20px; }",
+    "related": [
+      "writing-mode",
+      "border-inline",
+      "border-block-style"
+    ],
+    "en": [
+      "Border-block sets borders at the beginning and end of the block axis. In vertical writing these are the left and right edges of the box.",
+      "Enable solid. Two vertical rules flank the characters because columns in vertical-rl progress from right to left.",
+      "Reversing direction alone changes inline progression. To make the rules horizontal here, change writing-mode to horizontal-tb."
+    ],
+    "tw": [
+      "border-block 設定區塊軸兩端的邊框。直排時，這兩邊是框的左側與右側。",
+      "選擇 solid。vertical-rl 的欄位由右往左排列，因此文字兩側會出現直線。",
+      "只反轉 direction 會改變行內方向。此處要讓框線水平，請把 writing-mode 改成 horizontal-tb。"
+    ],
+    "cn": [
+      "border-block 设置块轴两端的边框。竖排时，这两边是框的左侧与右侧。",
+      "选择 solid。vertical-rl 的列从右往左排列，因此文字两侧会出现竖线。",
+      "仅反转 direction 会改变行内方向。这里要让边框水平，请把 writing-mode 改成 horizontal-tb。"
+    ],
+    "ja": [
+      "border-block はブロック軸の始端と終端に枠線を付けます。縦書きでは箱の左右の辺です。",
+      "solid を選びます。vertical-rl では列が右から左に進むため、文字の左右に縦線が現れます。",
+      "direction の反転だけでは行内の向きが変わります。横線にするには writing-mode を horizontal-tb にします。"
+    ],
+    "ko": [
+      "border-block은 블록 축의 시작과 끝에 테두리를 지정합니다. 세로쓰기에서는 상자의 왼쪽과 오른쪽 변입니다.",
+      "solid를 켜면 vertical-rl에서 열이 오른쪽에서 왼쪽으로 진행하므로 글자 양옆에 세로선이 생깁니다.",
+      "direction만 뒤집으면 인라인 방향이 바뀝니다. 가로선이 필요하면 writing-mode를 horizontal-tb로 바꾸세요."
+    ],
+    "th": [
+      "border-block กำหนดขอบต้นและปลายแกนบล็อก เมื่อเขียนแนวตั้งคือขอบซ้ายและขวาของกล่อง",
+      "เลือก solid จะเห็นเส้นตั้งขนาบตัวอักษร เพราะคอลัมน์ใน vertical-rl เรียงจากขวาไปซ้าย",
+      "การกลับ direction เพียงอย่างเดียวเปลี่ยนทิศทางอินไลน์ ถ้าต้องการเส้นนอนให้เปลี่ยน writing-mode เป็น horizontal-tb"
+    ]
+  },
+  {
+    "id": "border-inline",
+    "values": [
+      "none",
+      "dotted",
+      "2px solid"
+    ],
+    "before": "none",
+    "after": "dotted",
+    "classes": "(border-inline:dotted)",
+    "html": "<p>A <span class=\"sample\">B</span> C</p>",
+    "css": "p { font:22px monospace; } span { padding-inline:12px; }",
+    "related": [
+      "border-block",
+      "border-inline-style",
+      "padding-inline"
+    ],
+    "en": [
+      "Border-inline frames both ends of a line of text. One shorthand sets the same width, style and color at each end.",
+      "Choose dotted. The separators surround B and the 12px of inline padding on each side.",
+      "To style just the trailing edge, use border-inline-end. Two values in this shorthand cannot assign different styles to opposite edges."
+    ],
+    "tw": [
+      "border-inline 為文字行的兩端加框。這個簡寫會讓兩端採用相同的寬度、樣式和顏色。",
+      "選擇 dotted。兩條點線夾住 B 與兩側各 12px 的行內內距。",
+      "只想改行尾時，請用 border-inline-end。這個簡寫無法用兩個樣式值分別指定兩端。"
+    ],
+    "cn": [
+      "border-inline 为文本行的两端加框。这个简写让两端采用相同的宽度、样式和颜色。",
+      "选择 dotted。两条点线夹住 B 与两侧各 12px 的行内内边距。",
+      "只想改行尾时，请用 border-inline-end。这个简写无法用两个样式值分别指定两端。"
+    ],
+    "ja": [
+      "border-inline は行の両端に同じ幅、スタイル、色の枠線を付けます。",
+      "dotted を選ぶと B とその両側の 12px ずつの余白が点線で囲まれます。",
+      "行末だけ変えるには border-inline-end を使います。この一括指定に二種類の線種を並べても両端に割り振れません。"
+    ],
+    "ko": [
+      "border-inline은 한 줄의 양끝에 같은 너비, 스타일, 색으로 테두리를 그립니다.",
+      "dotted를 선택하면 B와 양쪽 12px씩의 인라인 여백 바깥에 점선이 생깁니다.",
+      "줄 끝만 바꾸려면 border-inline-end를 쓰세요. 이 단축 속성에 두 스타일을 써서 양끝에 따로 지정할 수는 없습니다."
+    ],
+    "th": [
+      "border-inline กำหนดขอบที่ปลายทั้งสองของบรรทัดให้มีความหนา รูปแบบ และสีเหมือนกัน",
+      "เลือก dotted เส้นจุดจะขนาบ B และระยะขอบในข้างละ 12px",
+      "หากต้องการเปลี่ยนเฉพาะท้ายบรรทัด ให้ใช้ border-inline-end การใส่รูปแบบสองค่าในคำสั่งย่อนี้ไม่แยกรูปแบบให้แต่ละด้าน"
+    ]
+  },
+  {
+    "id": "border-top-style",
+    "values": [
+      "none",
+      "double",
+      "solid",
+      "dashed"
+    ],
+    "before": "none",
+    "after": "double",
+    "classes": "bt-double",
+    "html": "<div class=\"sample\">∑ 48</div>",
+    "css": "div { width:140px; border-top-width:8px; border-top-color:#518dbc; text-align:right; padding-top:8px; }",
+    "related": [
+      "border-top",
+      "border-width",
+      "border-bottom-style"
+    ],
+    "en": [
+      "Border-top-style selects the stroke pattern along the upper edge. Double splits the available thickness between two lines and a gap.",
+      "Turn on double. The lines and space together occupy 8px. With none, the top edge uses zero width.",
+      "A very thin double border may look solid. Increase border-top-width until both strokes are distinct."
+    ],
+    "tw": [
+      "border-top-style 控制上邊框的線型。double 會把厚度分給兩條線和中間的空隙。",
+      "啟用 double。線條與空隙合計占 8px。選擇 none 時，上邊框寬度為零。",
+      "太細的雙線看起來可能像實線。增加 border-top-width，直到能分辨兩條線。"
+    ],
+    "cn": [
+      "border-top-style 控制上边框的线型。double 将厚度分给两条线和中间的空隙。",
+      "启用 double。线条与空隙合计占 8px。选择 none 时，上边框宽度为零。",
+      "太细的双线看起来可能像实线。增大 border-top-width，直到能分辨两条线。"
+    ],
+    "ja": [
+      "border-top-style は上辺の線種を指定します。double は太さを二本の線と隙間に分けます。",
+      "double を選ぶと線と隙間を合わせて 8px になります。none では上辺の幅はゼロです。",
+      "細すぎる二重線は実線に見えることがあります。線を見分けられるまで border-top-width を増やします。"
+    ],
+    "ko": [
+      "border-top-style은 위쪽 테두리의 선 종류를 정합니다. double은 두 선과 그 사이의 틈에 두께를 나눕니다.",
+      "double을 켜면 선과 틈이 합쳐서 8px를 차지합니다. none이면 위쪽 테두리 너비는 0입니다.",
+      "너무 얇은 이중선은 실선처럼 보일 수 있습니다. 두 선이 구별되도록 border-top-width를 늘리세요."
+    ],
+    "th": [
+      "border-top-style กำหนดลักษณะเส้นขอบบน ค่า double แบ่งความหนาระหว่างเส้นสองเส้นกับช่องว่างตรงกลาง",
+      "เมื่อเลือก double เส้นและช่องว่างรวมกันหนา 8px เมื่อใช้ none ความหนาเป็นศูนย์",
+      "เส้นคู่อาจดูเหมือนเส้นทึบเมื่อบางเกินไป เพิ่ม border-top-width จนมองแยกสองเส้นได้"
+    ]
+  },
+  {
+    "id": "border-bottom-style",
+    "values": [
+      "solid",
+      "dotted",
+      "none",
+      "dashed"
+    ],
+    "before": "solid",
+    "after": "dotted",
+    "classes": "bb-dotted",
+    "html": "<p><span class=\"sample\">gyp</span></p>",
+    "css": "span { font:32px serif; padding-bottom:8px; border-bottom-width:3px; border-bottom-color:#508cbf; }",
+    "related": [
+      "border-bottom",
+      "text-decoration-style",
+      "text-underline-offset"
+    ],
+    "en": [
+      "Border-bottom-style changes the line under a box while preserving its chosen color and thickness for visible styles.",
+      "Switch to dotted. The dots stay below the 8px padding and run continuously beneath the descending letters.",
+      "To skip the tails of letters or tune the underline offset from the text baseline, use text decoration instead."
+    ],
+    "tw": [
+      "border-bottom-style 改變框底的線型。在可見線型之間切換時，顏色和粗細會保留。",
+      "切到 dotted。點線仍在 8px 內距下方，連續通過字母下伸部的下方。",
+      "若要避開字尾或依文字基線微調底線位置，改用文字裝飾屬性。"
+    ],
+    "cn": [
+      "border-bottom-style 改变框底的线型。在可见线型之间切换时，颜色和粗细会保留。",
+      "切到 dotted。点线仍在 8px 内边距下方，连续经过字母下伸部分的下方。",
+      "若要避开字母尾部或根据文本基线微调下划线位置，改用文本装饰属性。"
+    ],
+    "ja": [
+      "border-bottom-style は下辺の線種を変えます。見える線種どうしで切り替えると色と太さは保たれます。",
+      "dotted に切り替えます。点線は 8px の余白の下を通り、文字の下に伸びる部分でも途切れません。",
+      "文字の下端を避けたりベースラインからの距離を調整したりするにはテキスト装飾を使います。"
+    ],
+    "ko": [
+      "border-bottom-style은 아래쪽 선의 종류를 바꿉니다. 보이는 선끼리 바꾸면 색과 두께가 유지됩니다.",
+      "dotted로 바꾸면 8px 여백 아래에서 글자 꼬리 밑까지 점선이 이어집니다.",
+      "글자 꼬리를 피하거나 기준선에서 밑줄까지의 거리를 조절하려면 텍스트 장식을 사용하세요."
+    ],
+    "th": [
+      "border-bottom-style เปลี่ยนลักษณะเส้นขอบล่าง การสลับระหว่างเส้นที่มองเห็นจะคงสีและความหนาไว้",
+      "เลือก dotted จุดยังอยู่ใต้ระยะขอบใน 8px และเรียงผ่านใต้ส่วนหางของตัวอักษรอย่างต่อเนื่อง",
+      "ถ้าต้องการเว้นช่วงตรงหางตัวอักษรหรือปรับระยะจากเส้นฐาน ให้ใช้การตกแต่งข้อความ"
+    ]
+  },
+  {
+    "id": "border-left-style",
+    "values": [
+      "dotted",
+      "solid",
+      "double"
+    ],
+    "before": "dotted",
+    "after": "solid",
+    "classes": "bl-solid",
+    "html": "<ol><li>01</li><li class=\"sample\">02</li></ol>",
+    "css": "ol { padding:0; list-style:none; } li { padding:6px 12px; border-left-width:4px; border-left-color:#427faf; } li:first-child { border-left-style:dotted; }",
+    "related": [
+      "border-left",
+      "border-color",
+      "border-inline-start-style"
+    ],
+    "en": [
+      "Border-left-style can change the pattern of a timeline without changing its thickness. Give each entry its own left edge.",
+      "Switch the second entry to solid. Its line meets the dotted line above because both entries share a left coordinate and have no gap.",
+      "Vertical margins between entries interrupt the rail. Move that space into padding."
+    ],
+    "tw": [
+      "border-left-style 能改變時間軸的線型並維持粗細。讓每個項目各自畫左邊框。",
+      "把第二項改成 solid。兩項左緣對齊且沒有間距，所以實線會接上方的點線。",
+      "垂直外距會截斷時間軸。改用內距留白。"
+    ],
+    "cn": [
+      "border-left-style 能改变时间轴的线型并保持粗细。让每个条目各自画左边框。",
+      "把第二项改成 solid。两项左侧对齐且没有间距，所以实线会接上方的点线。",
+      "垂直外边距会截断时间轴。改用内边距留白。"
+    ],
+    "ja": [
+      "border-left-style でタイムラインの太さを保ったまま線種を変えられます。項目ごとに左枠を付けます。",
+      "二つ目を solid にします。左端が揃って隙間がないため、上の点線と実線がつながります。",
+      "上下のマージンで線が途切れる場合はパディングで間隔を取ります。"
+    ],
+    "ko": [
+      "border-left-style로 타임라인의 두께를 유지하며 선 종류를 바꿀 수 있습니다. 항목마다 왼쪽 테두리를 그립니다.",
+      "두 번째 항목을 solid로 바꾸세요. 왼쪽이 정렬되고 틈이 없어 실선이 위쪽 점선과 이어집니다.",
+      "세로 바깥 여백은 선을 끊습니다. 안쪽 여백으로 간격을 확보하세요."
+    ],
+    "th": [
+      "border-left-style เปลี่ยนรูปแบบเส้นเวลาโดยคงความหนาเดิม ให้แต่ละรายการวาดขอบซ้ายของตัวเอง",
+      "เปลี่ยนรายการที่สองเป็น solid เส้นทึบจะต่อกับเส้นจุดด้านบนเพราะขอบซ้ายตรงกันและไม่มีช่องว่าง",
+      "ระยะขอบนอกแนวตั้งจะทำให้เส้นขาดช่วง ให้เว้นพื้นที่ด้วย padding แทน"
+    ]
+  },
+  {
+    "id": "border-right-style",
+    "values": [
+      "none",
+      "dashed",
+      "solid"
+    ],
+    "before": "none",
+    "after": "dashed",
+    "classes": "br-dashed",
+    "html": "<section><b class=\"sample\">A</b><span>B<br>C</span></section>",
+    "css": "section { display:flex; align-items:stretch; } b, span { padding:8px 18px; } b { border-right-width:2px; border-right-color:#4685b4; }",
+    "related": [
+      "border-right",
+      "align-self",
+      "border-inline-end-style"
+    ],
+    "en": [
+      "Border-right-style paints a pattern along the full right edge of its box. A stretched flex item can use it as a divider.",
+      "Select dashed. The edge beside A spans both lines of the neighboring item because A stretches to the row height.",
+      "If a divider ends early, check align-items. Centering the item can shrink its height to the text."
+    ],
+    "tw": [
+      "border-right-style 沿整個右邊框繪製線型。拉伸的 Flex 項目可藉此畫分隔線。",
+      "選擇 dashed。A 拉伸到整列的高度，因此右側虛線跨過隔壁的兩行。",
+      "分隔線過短時，檢查 align-items。置中對齊可能讓項目只剩文字的高度。"
+    ],
+    "cn": [
+      "border-right-style 沿整个右边框绘制线型。拉伸的 Flex 项目可用它画分隔线。",
+      "选择 dashed。A 拉伸到整行的高度，因此右侧虚线跨过相邻项目的两行文字。",
+      "分隔线过短时，检查 align-items。居中对齐可能让项目只剩文字的高度。"
+    ],
+    "ja": [
+      "border-right-style で箱の右辺全体に線を引けます。引き伸ばした Flex アイテムの区切りに使えます。",
+      "dashed を選ぶと A が行の高さまで伸びるため、破線が隣の二行分に及びます。",
+      "線が短ければ align-items を確認します。中央揃えでは項目が文字の高さまで縮むことがあります。"
+    ],
+    "ko": [
+      "border-right-style은 상자의 오른쪽 변 전체에 선을 그립니다. 늘어난 Flex 항목에 구분선으로 쓸 수 있습니다.",
+      "dashed를 선택하면 A가 행 높이만큼 늘어나므로 옆 항목의 두 줄에 걸쳐 파선이 그려집니다.",
+      "선이 짧으면 align-items를 확인하세요. 가운데 정렬하면 항목이 글자 높이로 줄어들 수 있습니다."
+    ],
+    "th": [
+      "border-right-style วาดเส้นตลอดขอบขวาของกล่อง ใช้เป็นเส้นแบ่งบนรายการ Flex ที่ยืดเต็มความสูงได้",
+      "เลือก dashed เส้นประข้าง A จะสูงครอบคลุมข้อความสองบรรทัดข้าง ๆ เพราะ A ยืดเต็มความสูงของแถว",
+      "หากเส้นสั้นเกินไปให้ตรวจ align-items การจัดกึ่งกลางอาจทำให้รายการสูงเท่าข้อความเท่านั้น"
+    ]
+  },
+  {
+    "id": "border-block-style",
+    "values": [
+      "dotted",
+      "solid",
+      "solid dashed"
+    ],
+    "before": "dotted",
+    "after": "solid",
+    "classes": "by-solid",
+    "html": "<aside class=\"sample\">01 / 03</aside>",
+    "css": "aside { border-block-width:2px 6px; border-block-color:#528fc4; width:128px; padding:12px; }",
+    "related": [
+      "border-block",
+      "border-inline-style",
+      "writing-mode"
+    ],
+    "en": [
+      "Border-block-style changes the two block edges together. In horizontal writing they sit above and below the content.",
+      "Choose solid. Both patterns change, yet the lower rule stays three times thicker because border-block-width sets 2px then 6px.",
+      "For two styles, write the block-start value first. The second value targets block-end."
+    ],
+    "tw": [
+      "border-block-style 同時改變區塊軸兩端的線型。橫排時，這兩邊位於內容上方和下方。",
+      "選擇 solid。兩條線都變成實線，下面仍是上面的三倍粗，因為 border-block-width 依序設為 2px 與 6px。",
+      "指定兩種線型時，先寫區塊起點，再寫終點。"
+    ],
+    "cn": [
+      "border-block-style 同时改变块轴两端的线型。横排时，这两边位于内容上方和下方。",
+      "选择 solid。两条线都变成实线，下面仍是上面的三倍粗，因为 border-block-width 依次设为 2px 和 6px。",
+      "指定两种线型时，先写块起点，再写终点。"
+    ],
+    "ja": [
+      "border-block-style はブロック軸の両端の線種を変えます。横書きでは上下に当たります。",
+      "solid を選ぶと両方が実線になります。border-block-width で 2px、6px と指定したため下の線は上の三倍の太さを保ちます。",
+      "線種を二つ指定するときはブロックの始端、終端の順に書きます。"
+    ],
+    "ko": [
+      "border-block-style은 블록 축 양끝의 선 종류를 바꿉니다. 가로쓰기에서는 위아래에 해당합니다.",
+      "solid를 고르면 둘 다 실선이 됩니다. border-block-width에 2px와 6px를 지정해 아래 선은 위 선의 세 배 두께를 유지합니다.",
+      "두 스타일을 쓸 때는 블록 시작과 끝 순으로 지정하세요."
+    ],
+    "th": [
+      "border-block-style เปลี่ยนรูปแบบเส้นที่ปลายทั้งสองของแกนบล็อก ในการเขียนแนวนอนคือด้านบนและล่าง",
+      "เลือก solid ทั้งสองเส้นกลายเป็นเส้นทึบ แต่เส้นล่างยังหนาสามเท่าเพราะ border-block-width กำหนดไว้ที่ 2px และ 6px ตามลำดับ",
+      "เมื่อใช้สองรูปแบบให้ระบุด้านเริ่มของบล็อกก่อนแล้วตามด้วยด้านสิ้นสุด"
+    ]
+  },
+  {
+    "id": "border-inline-style",
+    "values": [
+      "none",
+      "double",
+      "dashed",
+      "solid dotted"
+    ],
+    "before": "none",
+    "after": "double",
+    "classes": "bx-double",
+    "html": "<div class=\"sample\">日本語</div>",
+    "css": "div { writing-mode:vertical-lr; border-inline-width:6px; border-inline-color:#4883b2; font-size:20px; padding:12px; }",
+    "related": [
+      "border-inline",
+      "border-block-style",
+      "writing-mode"
+    ],
+    "en": [
+      "Use border-inline-style to bracket text along its reading axis. A single style adorns both ends.",
+      "Select double. In vertical-lr, the two pairs of lines sit above and below the Japanese text. The letters read downward.",
+      "The lr suffix describes column progression. It does not force inline borders onto the left and right."
+    ],
+    "tw": [
+      "用 border-inline-style 沿閱讀方向標出文字兩端。一個線型就能套用到兩端。",
+      "選擇 double。vertical-lr 讓日文由上往下讀，兩組雙線分別位於文字上方和下方。",
+      "lr 表示欄位的排列方向，行內邊框未必在左右兩側。"
+    ],
+    "cn": [
+      "用 border-inline-style 沿阅读方向标出文字两端。一个线型就能应用到两端。",
+      "选择 double。vertical-lr 让日文从上往下读，两组双线分别位于文字上方和下方。",
+      "lr 表示列的排列方向，行内边框未必在左右两侧。"
+    ],
+    "ja": [
+      "border-inline-style は読む方向に沿って文字の両端を飾ります。線種を一つ指定すれば両端に適用されます。",
+      "double を選びます。vertical-lr では日本語が下へ進み、文字の上下に二重線が入ります。",
+      "lr が表すのは列の進む向きです。インラインの枠線が左右に付くとは限りません。"
+    ],
+    "ko": [
+      "border-inline-style로 읽는 방향을 따라 글의 양끝을 표시합니다. 한 스타일이 양끝에 적용됩니다.",
+      "double을 고르면 vertical-lr에서 아래로 읽는 일본어 위아래에 이중선이 생깁니다.",
+      "lr은 열이 진행하는 방향을 나타냅니다. 인라인 테두리 위치를 좌우로 고정하지는 않습니다."
+    ],
+    "th": [
+      "ใช้ border-inline-style ทำเครื่องหมายสองปลายของข้อความตามแนวการอ่าน ค่าเดียวใช้กับทั้งสองด้าน",
+      "เลือก double ใน vertical-lr ภาษาญี่ปุ่นอ่านลงด้านล่าง จึงมีเส้นคู่ด้านบนและล่าง",
+      "ส่วนต่อท้าย lr บอกทิศทางการเรียงคอลัมน์ ตำแหน่งขอบอินไลน์จึงไม่จำเป็นต้องอยู่ซ้ายและขวา"
+    ]
+  },
+  {
+    "id": "border-inline-start-style",
+    "values": [
+      "none",
+      "solid",
+      "dotted"
+    ],
+    "before": "none",
+    "after": "solid",
+    "classes": "bxs-solid",
+    "html": "<blockquote dir=\"rtl\" class=\"sample\">مرحبا</blockquote>",
+    "css": "blockquote { margin:0; padding-inline-start:14px; border-inline-start-width:5px; border-inline-start-color:#3884bd; font-size:28px; }",
+    "related": [
+      "border-left-style",
+      "direction",
+      "padding-inline-start"
+    ],
+    "en": [
+      "Border-inline-start-style sets the leading edge pattern. A quotation can follow the language of its own text.",
+      "Select solid. The rule appears to the right of the Arabic greeting, separated by 14px of padding.",
+      "Choosing Arabic characters alone need not set the element’s direction. Set dir on the quotation or inherit the correct direction."
+    ],
+    "tw": [
+      "border-inline-start-style 設定行首邊框的線型。引文標記可跟隨引文本身的書寫方向。",
+      "選擇 solid。框線出現在阿拉伯文問候語右側，相隔 14px 的內距。",
+      "只輸入阿拉伯文字未必會改變元素方向。請在引文指定 dir 或繼承正確方向。"
+    ],
+    "cn": [
+      "border-inline-start-style 设置行首边框的线型。引文标记可跟随引文本身的书写方向。",
+      "选择 solid。边框出现在阿拉伯语问候语右侧，相隔 14px 的内边距。",
+      "只输入阿拉伯文字未必会改变元素方向。请在引文上指定 dir 或继承正确方向。"
+    ],
+    "ja": [
+      "border-inline-start-style は行頭の線種を決めます。引用符の代わりに引く線を引用文の向きに合わせられます。",
+      "solid を選ぶとアラビア語の挨拶の右に 14px の余白を挟んで線が入ります。",
+      "アラビア文字を入力するだけでは要素の向きは決まりません。引用に dir を指定するか適切な向きを継承します。"
+    ],
+    "ko": [
+      "border-inline-start-style은 줄 시작의 선 종류를 정합니다. 인용문 자체의 쓰기 방향에 맞춰 표시할 수 있습니다.",
+      "solid를 선택하면 아랍어 인사말 오른쪽에 14px의 여백을 두고 선이 생깁니다.",
+      "아랍어 글자만 넣어도 요소 방향이 바뀌는 것은 아닙니다. 인용문에 dir을 지정하거나 올바른 방향을 상속하세요."
+    ],
+    "th": [
+      "border-inline-start-style กำหนดลักษณะเส้นด้านต้นบรรทัด เส้นกำกับคำอ้างจึงปรับตามทิศทางภาษาของข้อความนั้นได้",
+      "เลือก solid เส้นจะอยู่ขวาของคำทักทายภาษาอาหรับโดยมีระยะขอบใน 14px",
+      "การพิมพ์อักษรอาหรับอย่างเดียวอาจไม่เปลี่ยนทิศทางขององค์ประกอบ ให้ตั้ง dir หรือรับทิศทางที่ถูกต้องจากองค์ประกอบแม่"
+    ]
+  },
+  {
+    "id": "border-inline-end-style",
+    "values": [
+      "solid",
+      "dashed",
+      "none"
+    ],
+    "before": "solid",
+    "after": "dashed",
+    "classes": "bxe-dashed",
+    "html": "<nav dir=\"rtl\"><span class=\"sample\">01</span><span>02</span></nav>",
+    "css": "nav { display:flex; } span { padding:12px; } span:first-child { border-inline-end-width:3px; border-inline-end-color:#5483b0; }",
+    "related": [
+      "border-inline-start-style",
+      "direction",
+      "order"
+    ],
+    "en": [
+      "Border-inline-end-style places a separator after an item in its inline direction. It works well for a row of links.",
+      "Choose dashed. The edge on the left of 01 changes because this row runs right to left.",
+      "Reversing a flex row only changes item placement. The logical edge still follows the item’s writing direction."
+    ],
+    "tw": [
+      "border-inline-end-style 沿行內方向在項目末端畫分隔線，適合一排連結。",
+      "選擇 dashed。這一排由右往左排列，所以改變的是 01 左側的框線。",
+      "反轉 Flex 列只會改變項目位置。邏輯邊框仍跟隨項目的書寫方向。"
+    ],
+    "cn": [
+      "border-inline-end-style 沿行内方向在项目末端画分隔线，适合一排链接。",
+      "选择 dashed。这一排从右往左排列，所以改变的是 01 左侧的边框。",
+      "反转 Flex 行只会改变项目位置。逻辑边框仍跟随项目的书写方向。"
+    ],
+    "ja": [
+      "border-inline-end-style はインライン方向の末尾に区切り線を引きます。並んだリンクを区切るのに便利です。",
+      "dashed を選びます。行が右から左へ進むため 01 の左側の線が変わります。",
+      "Flex の行を反転しても変わるのは配置です。論理的な辺は項目の書字方向に従います。"
+    ],
+    "ko": [
+      "border-inline-end-style은 인라인 방향의 끝에 구분선을 그립니다. 한 줄로 놓은 링크를 구분할 때 유용합니다.",
+      "dashed를 선택하세요. 행이 오른쪽에서 왼쪽으로 진행해 01 왼쪽의 선이 바뀝니다.",
+      "Flex 행을 뒤집어도 항목 배치만 바뀝니다. 논리적 변은 항목의 쓰기 방향을 따릅니다."
+    ],
+    "th": [
+      "border-inline-end-style วางเส้นแบ่งท้ายรายการตามทิศทางอินไลน์ เหมาะกับลิงก์ที่เรียงเป็นแถว",
+      "เลือก dashed เส้นทางซ้ายของ 01 จะเปลี่ยนเพราะแถวนี้เรียงจากขวาไปซ้าย",
+      "การกลับแถว Flex เปลี่ยนแค่การวางรายการ ขอบเชิงตรรกะยังขึ้นกับทิศทางการเขียนของรายการ"
+    ]
+  },
+  {
+    "id": "border-block-start-style",
+    "values": [
+      "solid",
+      "double",
+      "none"
+    ],
+    "before": "solid",
+    "after": "double",
+    "classes": "bys-double",
+    "html": "<article class=\"sample\">第一章</article>",
+    "css": "article { writing-mode:vertical-rl; border-block-start-width:6px; border-block-start-color:#5586b4; padding:10px; font-size:22px; }",
+    "related": [
+      "border-block-end-style",
+      "writing-mode",
+      "border-top-style"
+    ],
+    "en": [
+      "Use border-block-start-style to mark where a new block begins. Its physical side follows the flow of blocks.",
+      "Switch to double. The chapter heading gets a double rule on its right because vertical-rl places subsequent blocks to its left.",
+      "If the line appears above the heading, inspect writing-mode on the heading itself. A child may override its parent."
+    ],
+    "tw": [
+      "用 border-block-start-style 標記新區塊的起點。實際位置取決於區塊的排列方向。",
+      "切到 double。vertical-rl 會把後續區塊排在左邊，所以章名右側出現雙線。",
+      "若線條出現在章名上方，檢查章名本身的 writing-mode。子元素可能覆寫父元素的設定。"
+    ],
+    "cn": [
+      "用 border-block-start-style 标记新块的起点。实际位置取决于块的排列方向。",
+      "切到 double。vertical-rl 会把后续块排在左边，所以章名右侧出现双线。",
+      "若线条出现在章名上方，检查章名本身的 writing-mode。子元素可能覆盖父元素的设置。"
+    ],
+    "ja": [
+      "border-block-start-style は新しいブロックの始端を示します。どの辺になるかはブロックが並ぶ向きで決まります。",
+      "double にします。vertical-rl では次のブロックが左へ続くので章見出しの右に二重線が付きます。",
+      "上に線が出たら見出し自身の writing-mode を確認します。子が親の指定を上書きしていることがあります。"
+    ],
+    "ko": [
+      "border-block-start-style로 새 블록이 시작하는 쪽을 표시합니다. 실제 위치는 블록이 쌓이는 방향에 따라 달라집니다.",
+      "double로 바꾸세요. vertical-rl은 다음 블록을 왼쪽에 배치하므로 장 제목 오른쪽에 이중선이 생깁니다.",
+      "선이 위에 나타나면 제목 자체의 writing-mode를 확인하세요. 자식이 부모의 설정을 덮었을 수 있습니다."
+    ],
+    "th": [
+      "ใช้ border-block-start-style ระบุจุดเริ่มของบล็อกใหม่ ด้านที่ปรากฏขึ้นกับทิศทางการเรียงบล็อก",
+      "เปลี่ยนเป็น double เส้นคู่ปรากฏทางขวาของชื่อบทเพราะ vertical-rl วางบล็อกถัดไปไว้ทางซ้าย",
+      "ถ้าเส้นอยู่เหนือชื่อบท ให้ตรวจ writing-mode ของชื่อบทเอง องค์ประกอบลูกอาจเขียนทับค่าของแม่"
+    ]
+  },
+  {
+    "id": "border-block-end-style",
+    "values": [
+      "dotted",
+      "none",
+      "solid"
+    ],
+    "before": "dotted",
+    "after": "none",
+    "classes": "bye-none",
+    "html": "<section><header class=\"sample\">A</header><div>B</div></section>",
+    "css": "section { width:140px; } header { padding-block-end:8px; border-block-end-width:4px; border-block-end-color:#5586ba; } div { background:#d7edff; color:#123b5d; }",
+    "related": [
+      "border-bottom-style",
+      "padding-block-end",
+      "margin-block-end"
+    ],
+    "en": [
+      "Border-block-end-style sets the stroke at the boundary toward the next block. Removing the stroke can move the next block.",
+      "Choose none. B rises by the 4px that the dotted edge occupied. The header keeps its 8px padding.",
+      "To hide the divider without moving B, keep the visible style and make the border color transparent."
+    ],
+    "tw": [
+      "border-block-end-style 指定朝向下一個區塊的邊線。移除線條可能會移動下一個區塊。",
+      "選擇 none。B 向上移了點線原本占用的 4px，標頭仍保留 8px 內距。",
+      "想隱藏分隔線又不移動 B，請保留線型，將邊框顏色設為透明。"
+    ],
+    "cn": [
+      "border-block-end-style 指定朝向下一个块的边线。移除线条可能会移动下一个块。",
+      "选择 none。B 上移了点线原本占用的 4px，页头仍保留 8px 内边距。",
+      "想隐藏分隔线又不移动 B，请保留线型，将边框颜色设为透明。"
+    ],
+    "ja": [
+      "border-block-end-style は次のブロックに面する辺の線種を指定します。線を消すと次のブロックが移動する場合があります。",
+      "none を選ぶと点線の分だけ B が 4px 上がります。見出しの余白 8px は残ります。",
+      "B を動かさずに線を隠すには線種を保ち、枠線の色を透明にします。"
+    ],
+    "ko": [
+      "border-block-end-style은 다음 블록 쪽의 선 종류를 정합니다. 선을 없애면 다음 블록이 움직일 수 있습니다.",
+      "none을 선택하면 점선이 차지하던 4px만큼 B가 올라갑니다. 머리글의 안쪽 여백 8px는 남습니다.",
+      "B를 그대로 두고 선만 숨기려면 선 종류를 유지하고 테두리 색을 투명하게 바꾸세요."
+    ],
+    "th": [
+      "border-block-end-style กำหนดลักษณะเส้นด้านที่หันไปทางบล็อกถัดไป การลบเส้นอาจทำให้บล็อกถัดไปเคลื่อน",
+      "เลือก none แล้ว B จะขยับขึ้น 4px ตามพื้นที่เดิมของเส้นจุด ส่วนหัวยังมีระยะขอบใน 8px",
+      "หากต้องการซ่อนเส้นโดยไม่ขยับ B ให้คงรูปแบบเส้นไว้แล้วเปลี่ยนสีขอบเป็นโปร่งใส"
+    ]
+  }
+]

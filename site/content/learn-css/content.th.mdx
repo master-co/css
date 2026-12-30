@@ -1,0 +1,73 @@
+---
+title: "เรียนรู้ CSS"
+description: "แก้ปัญหาเค้าโครงด้วย CSS แล้วเปรียบเทียบมาร์กอัปของ Master CSS และการประกาศที่ได้จากการคอมไพล์"
+---
+import Directory from '~/site/content/learn-css/components/Directory.astro'
+import Diagram from '~/site/content/learn-css/components/Diagram.astro'
+import PropertyTable from '~/site/content/learn-css/components/PropertyTable.astro'
+
+เริ่มจากปัญหาที่พบหรือไปที่พร็อพเพอร์ตีโดยตรง ในแต่ละตัวอย่างจะเปลี่ยนเงื่อนไขครั้งละหนึ่งข้อ ลองคาดเดาว่าองค์ประกอบใดจะย้ายตำแหน่ง สลับตัวเลือก แล้วลองเปลี่ยนแบบเดียวกันในหน้าของคุณ
+
+[พร็อพเพอร์ตี CSS](#properties) · [หลักการทำงานของ CSS](#principle) · [การแก้ปัญหา](#diagnostic) · [ตัวอย่างการใช้งาน](#recipe)
+
+- **การจัดตำแหน่ง** · [ควรเลือกค่าใดให้ position ใน CSS](/learn-css/position) · [ทำไม position sticky จึงไม่ทำงาน](/learn-css/sticky)
+- **การซ้อนและการตัดส่วนเกิน** · [ทำไมเพิ่ม z-index แล้วยังถูกบัง](/learn-css/z-index) · [ทำอย่างไรให้มุมโค้งโดยไม่ตัดเงา](/learn-css/overflow)
+- **Grid และ Flexbox** · [CSS Grid ควรใช้ auto-fit หรือ auto-fill](/learn-css/auto-fit) · [gap ทำงานอย่างไรเมื่อ Flexbox ขึ้นบรรทัดใหม่](/learn-css/gap)
+
+<Diagram lesson="index" title="วิธีเว้นระยะ 24px สองแบบ" alt="ระยะระหว่าง A กับ B เท่ากับ 24 พิกเซล ทั้งสองวิธีด้านล่างกำหนดให้คอนเทนเนอร์เป็น Flex และเว้นระยะเท่ากัน" caption="กำหนดระยะห่างที่คอนเทนเนอร์ หากเพิ่มระยะขอบให้ลูกแต่ละตัว พื้นที่ริมขอบด้านนอกจะเปลี่ยนด้วย" />
+
+## ค้นหาพร็อพเพอร์ตี CSS \{#properties\}
+
+ใช้คำสั่งค้นหาในหน้าของเบราว์เซอร์หรือเลือกหมวดหมู่ แต่ละแถวแสดงการประกาศหนึ่งรายการจากพรีเซ็ตเริ่มต้น เลือกการประกาศเพื่ออ่านคำอธิบายพร็อพเพอร์ตีและลองเปรียบเทียบค่าต่าง ๆ ค่าที่มี var() ต้องใช้โทเค็นธีมที่ตรงกัน ตัวอย่างที่ใช้ชื่อแอนิเมชัน เช่น fade ต้องมีกฎคีย์เฟรมชื่อนั้นด้วย
+
+[การจัดตำแหน่ง](#positioning) · [เค้าโครง](#layout) · [ขนาดและระยะห่าง](#size) · [การจัดรูปแบบตัวอักษร](#type) · [สีและพื้นหลัง](#paint) · [เส้นขอบและเอฟเฟกต์](#effects) · [การเคลื่อนไหว](#motion) · [การโต้ตอบและการเข้าถึง](#interaction)
+
+## ใช้พรีเซ็ต \{#preset\}
+
+อ่านจากซ้ายไปขวาเพื่อหาคลาส หรืออ่านย้อนกลับเพื่อตรวจสอบค่าและหน่วยของผลลัพธ์ เก็บวงเล็บไว้เมื่อใช้คลาสอย่าง `(cursor:pointer)` หากใส่เครื่องหมายทวิภาคต่อท้ายชื่อที่ลงทะเบียนไว้โดยตรง ส่วนถัดไปจะเป็นซีเล็กเตอร์ CSS
+
+[ติดตั้ง Master CSS](/guide/installation) · [การประกาศ](/reference/rules/declarations) · [MCP](/reference/tools/mcp)
+
+## การจัดตำแหน่ง \{#positioning\}
+
+<PropertyTable group="positioning" />
+
+## เค้าโครง \{#layout\}
+
+<PropertyTable group="layout" />
+
+## ขนาดและระยะห่าง \{#size\}
+
+<PropertyTable group="size" />
+
+## การจัดรูปแบบตัวอักษร \{#type\}
+
+<PropertyTable group="type" />
+
+## สีและพื้นหลัง \{#paint\}
+
+<PropertyTable group="paint" />
+
+## เส้นขอบและเอฟเฟกต์ \{#effects\}
+
+<PropertyTable group="effects" />
+
+## การเคลื่อนไหว \{#motion\}
+
+<PropertyTable group="motion" />
+
+## การโต้ตอบและการเข้าถึง \{#interaction\}
+
+<PropertyTable group="interaction" />
+
+## หลักการทำงานของ CSS \{#principle\}
+
+<Directory kind="principle" />
+
+## การแก้ปัญหา \{#diagnostic\}
+
+<Directory kind="diagnostic" />
+
+## ตัวอย่างการใช้งาน \{#recipe\}
+
+<Directory kind="recipe" />

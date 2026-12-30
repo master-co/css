@@ -1,0 +1,464 @@
+[
+  {
+    "id": "breadcrumb-trail",
+    "kind": "recipe",
+    "property": "display",
+    "title": {
+      "en": "Add separators to a breadcrumb trail",
+      "tw": "為麵包屑導覽加上分隔符號",
+      "cn": "给面包屑导航添加分隔符",
+      "ja": "パンくずリストに区切りを付ける",
+      "ko": "탐색 경로에 구분자 넣기",
+      "th": "เพิ่มตัวคั่นในเส้นทางนำทาง"
+    },
+    "values": [
+      "none",
+      "inline"
+    ],
+    "before": "none",
+    "after": "inline",
+    "classes": "inline",
+    "html": "<nav aria-label=\"A / B / C\"><ol><li><a href=\"#a\" id=\"a\">A</a></li><li><span class=\"sample\" aria-hidden=\"true\">/</span><a href=\"#b\" id=\"b\">B</a></li><li aria-current=\"page\"><span class=\"sample\" aria-hidden=\"true\">/</span>C</li></ol></nav>",
+    "css": "ol { display:flex; flex-wrap:wrap; gap:8px; padding:0; list-style:none; } span { margin-inline-end:8px; }",
+    "related": [
+      "flex-wrap",
+      "list-style-type",
+      "direction"
+    ],
+    "responsive": true,
+    "en": [
+      "Put each slash inside the following list item. Keep it out of the accessibility tree and mark the current page with aria-current.",
+      "Select inline. Separators appear before B and C. Tab still reaches just the two ancestor links.",
+      "Use a descriptive localized label for the navigation in a real site. Keep the current page readable even when decorative separators are hidden."
+    ],
+    "tw": [
+      "把斜線放在下一個清單項目內，從無障礙樹隱藏斜線，並用 aria-current 標記目前頁面。",
+      "選擇 inline。B 和 C 前方出現分隔符號。Tab 仍只會移到兩個上層連結。",
+      "正式網站要替導覽提供有意義的在地化標籤。隱藏裝飾分隔符號後，仍要能辨認目前頁面。"
+    ],
+    "cn": [
+      "将斜线放在下一个列表项内，从无障碍树隐藏斜线，并用 aria-current 标记当前页面。",
+      "选择 inline。B 和 C 前方出现分隔符。Tab 仍只会移到两个上级链接。",
+      "正式网站应为导航提供有意义的本地化标签。隐藏装饰分隔符后，仍要能辨认当前页面。"
+    ],
+    "ja": [
+      "スラッシュは後続の項目に入れ、アクセシビリティツリーから除きます。現在のページには aria-current を指定します。",
+      "inline を選ぶと B と C の前に区切りが付きます。Tab で移動する先は上位の二つのリンクのままです。",
+      "実際のサイトでは用途が分かる各言語のラベルを付けます。区切りを隠しても現在地が分かるようにします。"
+    ],
+    "ko": [
+      "빗금은 뒤따르는 목록 항목 안에 두고 접근성 트리에서 숨깁니다. 현재 페이지는 aria-current로 표시합니다.",
+      "inline을 선택하면 B와 C 앞에 구분자가 생깁니다. Tab은 여전히 상위 링크 두 개만 방문합니다.",
+      "실제 사이트에서는 언어에 맞는 명확한 탐색 이름을 쓰세요. 장식 구분자가 없어도 현재 페이지가 드러나야 합니다."
+    ],
+    "th": [
+      "วางเครื่องหมายทับในรายการถัดไป ซ่อนเครื่องหมายจากโครงสร้างการช่วยการเข้าถึง และใช้ aria-current ระบุหน้าปัจจุบัน",
+      "เลือก inline ตัวคั่นจะปรากฏหน้า B และ C ส่วน Tab ยังไปถึงเฉพาะสองลิงก์ระดับบน",
+      "เว็บไซต์จริงควรมีชื่อส่วนการนำทางที่สื่อความหมายในแต่ละภาษา แม้ซ่อนตัวคั่นตกแต่งก็ยังควรรู้ว่าหน้าใดเป็นหน้าปัจจุบัน"
+    ]
+  },
+  {
+    "id": "fluid-type-scale",
+    "kind": "recipe",
+    "property": "font-size",
+    "title": {
+      "en": "Scale a heading between two limits",
+      "tw": "讓標題在上下限之間縮放",
+      "cn": "让标题在上下限之间缩放",
+      "ja": "上下限を設けて見出しを伸縮させる",
+      "ko": "제목 크기에 상한과 하한 두기",
+      "th": "ปรับขนาดหัวเรื่องภายในขอบเขต"
+    },
+    "values": [
+      "1.25rem",
+      "clamp(1.25rem, 1rem + 2vw, 2rem)"
+    ],
+    "before": "1.25rem",
+    "after": "clamp(1.25rem, 1rem + 2vw, 2rem)",
+    "classes": "(font-size:clamp(1.25rem,1rem_+_2vw,2rem))",
+    "html": "<h2 class=\"sample\">Aa 01</h2><p>Aa 01</p>",
+    "css": "h2, p { margin:0; } p { font-size:1rem; }",
+    "related": [
+      "font-size",
+      "min-max-clamp",
+      "relative-font-units"
+    ],
+    "responsive": true,
+    "en": [
+      "Combine a root-relative size with a viewport term in clamp(). The minimum protects small screens and the maximum limits growth.",
+      "Choose the fluid size. At a 16px root, widening the preview from 300px to 500px changes the heading from 22px to 26px. The paragraph stays at 16px.",
+      "Test text zoom and narrow screens together. Allow headings to wrap when larger text no longer fits."
+    ],
+    "tw": [
+      "在 clamp() 中結合根字級與檢視區寬度。下限維持小螢幕的字級，上限限制放大幅度。",
+      "選擇流動字級。根字級為 16px 時，把預覽從 300px 拉到 500px，標題會從 22px 變成 26px。段落仍是 16px。",
+      "同時測試文字放大和窄螢幕。字變大放不下時，請讓標題換行。"
+    ],
+    "cn": [
+      "在 clamp() 中结合根字号与视口宽度。下限维持小屏幕的字号，上限限制放大幅度。",
+      "选择流动字号。根字号为 16px 时，把预览从 300px 拉到 500px，标题会从 22px 变成 26px。段落仍是 16px。",
+      "同时测试文字放大和窄屏幕。字变大放不下时，请让标题换行。"
+    ],
+    "ja": [
+      "clamp() でルートの文字サイズと表示幅を組み合わせます。最小値で小さな画面の文字を保ち、最大値で拡大を抑えます。",
+      "可変サイズを選びます。ルートが 16px なら幅を 300px から 500px に広げると見出しが 22px から 26px になります。本文は 16px のままです。",
+      "狭い画面で文字を拡大して試します。収まらないときは折り返せるようにします。"
+    ],
+    "ko": [
+      "clamp()에서 루트 기준 크기와 뷰포트 너비를 결합합니다. 최솟값으로 작은 화면의 크기를 지키고 최댓값으로 확대를 제한합니다.",
+      "유동 크기를 고르세요. 루트가 16px이면 너비를 300px에서 500px로 늘릴 때 제목은 22px에서 26px가 되고 문단은 16px로 유지됩니다.",
+      "좁은 화면에서 텍스트도 확대해 보세요. 커진 제목이 들어가지 않으면 줄바꿈을 허용하세요."
+    ],
+    "th": [
+      "รวมขนาดที่อิงตัวอักษรรากกับความกว้างวิวพอร์ตใน clamp() ค่าต่ำสุดช่วยคงขนาดบนจอเล็กและค่าสูงสุดจำกัดการขยาย",
+      "เลือกขนาดยืดหยุ่น ถ้าตัวอักษรรากเป็น 16px เมื่อขยายตัวอย่างจาก 300px เป็น 500px หัวเรื่องจะโตจาก 22px เป็น 26px ส่วนย่อหน้ายังคง 16px",
+      "ลองขยายข้อความบนจอแคบด้วย ให้หัวเรื่องขึ้นบรรทัดใหม่ได้เมื่อข้อความใหญ่จนวางไม่พอ"
+    ]
+  },
+  {
+    "id": "reading-measure",
+    "kind": "recipe",
+    "property": "max-inline-size",
+    "title": {
+      "en": "Limit line length in a reading column",
+      "tw": "限制閱讀欄的行長",
+      "cn": "限制阅读栏的行长",
+      "ja": "本文の一行の長さを制限する",
+      "ko": "본문 한 줄 길이 제한하기",
+      "th": "จำกัดความยาวบรรทัดในคอลัมน์อ่าน"
+    },
+    "values": [
+      "none",
+      "24ch"
+    ],
+    "before": "none",
+    "after": "24ch",
+    "classes": "(max-inline-size:24ch)",
+    "html": "<p class=\"sample\">01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20</p>",
+    "css": "p { margin:0 auto; font:16px/1.6 monospace; background:#e0edf9; color:#183855; }",
+    "related": [
+      "inline-size",
+      "line-height",
+      "font-family"
+    ],
+    "responsive": true,
+    "en": [
+      "Cap the inline size of a paragraph in ch and let automatic margins center it. The paragraph can still shrink with its container.",
+      "Widen the preview and select 24ch. In this monospaced sample the first line fits eight two-digit groups separated by spaces.",
+      "One ch is based on the advance of the zero glyph. Proportional text and other writing systems need a fresh visual check."
+    ],
+    "tw": [
+      "用 ch 限制段落的行內尺寸，讓自動外距將它置中。段落仍能隨容器縮小。",
+      "拉寬預覽並選 24ch。此等寬字型範例的第一行能放八組由空格分隔的兩位數。",
+      "1ch 以數字零的字距推進量為基準。比例字型和其他文字系統都要重新目視檢查。"
+    ],
+    "cn": [
+      "用 ch 限制段落的行内尺寸，让自动外边距将它居中。段落仍能随容器缩小。",
+      "拉宽预览并选 24ch。此等宽字体示例的第一行能放八组由空格分隔的两位数。",
+      "1ch 以数字零的字形推进量为基准。比例字体和其他文字系统都要重新目视检查。"
+    ],
+    "ja": [
+      "段落のインラインサイズを ch で制限し、自動マージンで中央に揃えます。容器が狭ければ段落も縮みます。",
+      "プレビューを広げて 24ch を選びます。この等幅フォントでは二桁の数が空白区切りで一行に八組入ります。",
+      "1ch は数字のゼロの送り幅が基準です。プロポーショナルフォントや別の文字体系でも見た目を確かめます。"
+    ],
+    "ko": [
+      "ch로 문단의 인라인 크기를 제한하고 자동 여백으로 가운데에 맞춥니다. 컨테이너에 따라 문단이 줄어들 수 있습니다.",
+      "미리보기를 넓히고 24ch를 선택하세요. 이 고정폭 글꼴에서는 첫 줄에 공백으로 나눈 두 자리 수 여덟 개가 들어갑니다.",
+      "1ch는 숫자 0의 글자 진행 폭을 기준으로 합니다. 가변폭 글꼴이나 다른 문자 체계에서는 다시 눈으로 확인하세요."
+    ],
+    "th": [
+      "จำกัดขนาดอินไลน์ของย่อหน้าด้วย ch แล้วใช้ระยะขอบนอกอัตโนมัติจัดกึ่งกลาง ย่อหน้ายังหดตามกล่องได้",
+      "ขยายตัวอย่างแล้วเลือก 24ch แบบอักษรความกว้างคงที่นี้ใส่ตัวเลขสองหลักคั่นด้วยช่องว่างได้แปดชุดในบรรทัดแรก",
+      "1ch อิงระยะเลื่อนของตัวเลขศูนย์ ควรตรวจอีกครั้งเมื่อใช้แบบอักษรความกว้างต่างกันหรือระบบตัวเขียนอื่น"
+    ]
+  },
+  {
+    "id": "hanging-list",
+    "kind": "recipe",
+    "property": "list-style-position",
+    "title": {
+      "en": "Align wrapped list text after the marker",
+      "tw": "讓清單換行後對齊內文",
+      "cn": "让列表换行后对齐正文",
+      "ja": "リストの折り返しを本文に揃える",
+      "ko": "목록 줄바꿈을 본문 시작에 맞추기",
+      "th": "จัดบรรทัดต่อของรายการให้ตรงกับข้อความ"
+    },
+    "values": [
+      "inside",
+      "outside"
+    ],
+    "before": "inside",
+    "after": "outside",
+    "classes": "(list-style-position:outside)",
+    "html": "<ol class=\"sample\" start=\"9\"><li>AA BB CC DD EE</li><li>FF GG HH II JJ</li></ol>",
+    "css": "ol { padding-inline-start:4ch; width:11ch; font:16px/1.5 monospace; margin-block:0; }",
+    "related": [
+      "list-style-type",
+      "padding-inline-start",
+      "text-indent"
+    ],
+    "en": [
+      "Place ordered-list markers outside the content box. Continuation lines then align with the start of the item text.",
+      "Switch to outside and compare items 9 and 10. The second digit occupies the gutter while both text columns stay aligned.",
+      "Leave enough inline-start padding for the largest marker. A clipped parent can hide numbers when the gutter is too small."
+    ],
+    "tw": [
+      "把有序清單的標記放在內容框外，續行就能對齊項目文字的起點。",
+      "切到 outside，比較第 9 和第 10 項。多出的一位數占用側邊留白，兩項文字仍對齊。",
+      "行首內距要放得下最寬的標記。留白太小時，會裁切內容的父元素可能遮住編號。"
+    ],
+    "cn": [
+      "将有序列表的标记放在内容框外，续行就能对齐项目文字的起点。",
+      "切到 outside，比较第 9 和第 10 项。多出的一位数占用侧边留白，两项文字仍对齐。",
+      "行首内边距要容纳最宽的标记。留白太小时，会裁剪内容的父元素可能遮住编号。"
+    ],
+    "ja": [
+      "番号を内容の箱の外に置きます。折り返した行は本文の開始位置に揃います。",
+      "outside に変えて 9 番と 10 番を比べます。増えた一桁が余白に収まり、文字の始まりが揃います。",
+      "最も長い番号に合わせて行頭に余白を取ります。狭いと親要素の切り抜きで番号が消える場合があります。"
+    ],
+    "ko": [
+      "순서 목록의 표식을 콘텐츠 상자 밖에 놓으면 이어지는 줄이 본문 시작에 맞춰집니다.",
+      "outside로 바꿔 9번과 10번을 비교하세요. 늘어난 한 자리는 여백에 들어가고 두 항목의 글은 정렬됩니다.",
+      "가장 넓은 표식이 들어갈 만큼 시작 쪽 안쪽 여백을 두세요. 좁으면 부모의 잘림 영역에 번호가 가려질 수 있습니다."
+    ],
+    "th": [
+      "วางเลขลำดับนอกกล่องเนื้อหา บรรทัดถัดไปจะตรงกับจุดเริ่มข้อความของรายการ",
+      "เปลี่ยนเป็น outside แล้วเทียบข้อ 9 กับ 10 เลขหลักที่เพิ่มใช้พื้นที่ด้านข้าง ข้อความทั้งสองข้อจึงยังตรงกัน",
+      "เผื่อขอบในด้านต้นให้พอกับเลขที่กว้างที่สุด หากช่องแคบไปกล่องแม่ที่ตัดส่วนล้นอาจซ่อนเลขได้"
+    ]
+  },
+  {
+    "id": "numbered-headings",
+    "kind": "recipe",
+    "property": "counter-increment",
+    "title": {
+      "en": "Number headings within an article",
+      "tw": "在文章內為標題編號",
+      "cn": "在文章内为标题编号",
+      "ja": "記事ごとに見出しに番号を振る",
+      "ko": "글 안에서 제목에 번호 붙이기",
+      "th": "ใส่เลขหัวข้อภายในบทความ"
+    },
+    "values": [
+      "none",
+      "part"
+    ],
+    "before": "none",
+    "after": "part",
+    "classes": "(counter-increment:part)",
+    "html": "<article><h2 class=\"sample\">A</h2><h2 class=\"sample\">B</h2><h2 class=\"sample\">C</h2></article>",
+    "css": "article { counter-reset:part; } h2 { font-size:18px; margin:6px 0; } h2::before { content:counter(part, decimal-leading-zero) \" / \"; color:#4982ab; }",
+    "related": [
+      "counter-reset",
+      "counter-set",
+      "content"
+    ],
+    "en": [
+      "Reset a named counter on the article. Increment it on each heading and print its current value in a pseudo-element.",
+      "Select part. Three identical zeros become 01, 02 and 03. A second article with its own reset starts again at 01.",
+      "Generated numbers are decoration here. Include important section identifiers in the actual headings so copying text preserves them."
+    ],
+    "tw": [
+      "在文章上重設具名計數器。每個標題將它加一，再用虛擬元素顯示目前數值。",
+      "選擇 part。三個相同的 00 變成 01、02、03。另一篇有重設計數器的文章會從 01 重新開始。",
+      "這裡的產生編號只作裝飾。重要的章節識別碼請寫進標題文字，複製時才能保留。"
+    ],
+    "cn": [
+      "在文章上重置具名计数器。每个标题将它加一，再用伪元素显示当前数值。",
+      "选择 part。三个相同的 00 变成 01、02、03。另一篇重置了计数器的文章会从 01 重新开始。",
+      "这里生成的编号仅作装饰。重要的章节标识请写进标题文字，复制时才能保留。"
+    ],
+    "ja": [
+      "記事で名前付きカウンターをリセットします。見出しごとに増やし、疑似要素に現在値を表示します。",
+      "part を選ぶと三つの 00 が 01、02、03 に変わります。次の記事でリセットすると再び 01 から始まります。",
+      "生成した番号はここでは装飾です。重要な節番号はコピーにも残るよう見出し本文に含めます。"
+    ],
+    "ko": [
+      "글에서 이름 있는 카운터를 초기화합니다. 각 제목에서 하나씩 올리고 가상 요소에 현재 값을 표시합니다.",
+      "part를 선택하면 세 개의 00이 01, 02, 03으로 바뀝니다. 별도로 초기화한 다음 글은 01부터 다시 시작합니다.",
+      "여기서 생성한 번호는 장식입니다. 중요한 절 번호는 복사할 때도 남도록 제목 텍스트에 넣으세요."
+    ],
+    "th": [
+      "รีเซ็ตตัวนับที่ตั้งชื่อไว้บนบทความ เพิ่มค่าที่แต่ละหัวข้อแล้วแสดงค่าปัจจุบันด้วยองค์ประกอบเทียม",
+      "เลือก part ค่า 00 ทั้งสามจะเปลี่ยนเป็น 01, 02 และ 03 บทความใหม่ที่รีเซ็ตตัวนับจะเริ่มที่ 01 อีกครั้ง",
+      "เลขที่สร้างในนี้เป็นส่วนตกแต่ง ใส่เลขส่วนสำคัญในข้อความหัวข้อจริงเพื่อให้คัดลอกติดไปด้วย"
+    ]
+  },
+  {
+    "id": "balanced-heading",
+    "kind": "recipe",
+    "property": "text-wrap",
+    "title": {
+      "en": "Balance a short heading across lines",
+      "tw": "讓短標題的行長更均衡",
+      "cn": "让短标题的行长更均衡",
+      "ja": "短い見出しの行の長さを揃える",
+      "ko": "짧은 제목의 줄 길이 고르게 맞추기",
+      "th": "ปรับความยาวบรรทัดของหัวเรื่องสั้นให้สมดุล"
+    },
+    "values": [
+      "wrap",
+      "balance"
+    ],
+    "before": "wrap",
+    "after": "balance",
+    "classes": "(text-wrap:balance)",
+    "html": "<h2 class=\"sample\">One small step for a better grid</h2>",
+    "css": "h2 { width:min(25ch,100%); font:700 20px/1.3 monospace; margin:0; }",
+    "related": [
+      "text-wrap-style",
+      "white-space",
+      "reading-measure"
+    ],
+    "responsive": true,
+    "en": [
+      "Let the browser redistribute words when a heading ends with a short line. Keep the heading’s width constrained so wrapping can occur.",
+      "Compare both settings in a wide preview. Balance shifts words from the long first line toward the last without changing the box width.",
+      "Browsers limit how many lines they balance. Use ordinary wrapping for paragraphs and check translations at narrow widths."
+    ],
+    "tw": [
+      "標題最後一行過短時，讓瀏覽器重新分配單字。限制標題寬度，保留換行機會。",
+      "在較寬的預覽中比較兩種設定。balance 會把較長第一行的部分單字移到末行，框寬保持不變。",
+      "瀏覽器會限制可平衡的行數。段落請用一般換行，並在窄寬度檢查各語系。"
+    ],
+    "cn": [
+      "标题最后一行过短时，让浏览器重新分配单词。限制标题宽度，保留换行机会。",
+      "在较宽的预览中比较两种设置。balance 会把较长首行的部分单词移到末行，框宽保持不变。",
+      "浏览器会限制可平衡的行数。段落请用普通换行，并在窄宽度检查各语言。"
+    ],
+    "ja": [
+      "見出しの最終行が短いときはブラウザーに単語を再配分させます。折り返せるよう幅を制限します。",
+      "幅の広いプレビューで比べます。balance では箱の幅を保ったまま長い一行目から最後の行に単語が移ります。",
+      "調整できる行数にはブラウザーごとに上限があります。段落には通常の折り返しを使い、狭い幅で翻訳も確認します。"
+    ],
+    "ko": [
+      "제목의 마지막 줄이 짧으면 브라우저가 단어를 재배치하도록 합니다. 줄바꿈이 가능하게 너비를 제한하세요.",
+      "넓은 미리보기에서 비교하세요. balance는 상자 너비를 유지하면서 긴 첫 줄의 단어를 마지막 줄로 나눕니다.",
+      "브라우저는 균형을 맞출 줄 수를 제한합니다. 문단에는 일반 줄바꿈을 쓰고 좁은 화면에서 번역을 확인하세요."
+    ],
+    "th": [
+      "เมื่อบรรทัดสุดท้ายของหัวเรื่องสั้นเกินไป ให้เบราว์เซอร์กระจายคำใหม่ จำกัดความกว้างเพื่อให้ขึ้นบรรทัดใหม่ได้",
+      "เปรียบเทียบทั้งสองแบบในตัวอย่างกว้าง balance จะย้ายคำจากบรรทัดแรกที่ยาวไปบรรทัดสุดท้ายโดยคงความกว้างกล่อง",
+      "เบราว์เซอร์จำกัดจำนวนบรรทัดที่ปรับสมดุล ใช้การตัดบรรทัดปกติกับย่อหน้าและตรวจคำแปลในจอแคบ"
+    ]
+  },
+  {
+    "id": "code-scroll",
+    "kind": "recipe",
+    "property": "overflow-x",
+    "title": {
+      "en": "Scroll a long line inside a code block",
+      "tw": "讓長程式碼在區塊內捲動",
+      "cn": "让长代码在代码块内滚动",
+      "ja": "長いコードをブロック内でスクロールする",
+      "ko": "긴 코드 한 줄을 블록 안에서 스크롤하기",
+      "th": "เลื่อนโค้ดยาวภายในบล็อก"
+    },
+    "values": [
+      "hidden",
+      "auto"
+    ],
+    "before": "hidden",
+    "after": "auto",
+    "classes": "overflow-x-auto",
+    "html": "<section><pre class=\"sample\" tabindex=\"0\"><code>grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));</code></pre></section>",
+    "css": "section { display:grid; grid-template-columns:minmax(0,1fr); } pre { padding:12px; white-space:pre; background:#e1eef9; color:#173d58; }",
+    "related": [
+      "white-space",
+      "min-width",
+      "flex-overflow"
+    ],
+    "responsive": true,
+    "en": [
+      "Keep code whitespace intact. Give the grid track a zero minimum and make the code block horizontally scrollable.",
+      "Select auto in a narrow preview. Focus the block and press the right arrow to reach the final semicolon while the page stays still.",
+      "Check the focus outline before shipping. A scrollable area needs a discoverable way for keyboard users to enter and leave."
+    ],
+    "tw": [
+      "保留程式碼空白。把網格軌道最小寬度設為零，讓程式碼區塊可以水平捲動。",
+      "在窄預覽選擇 auto。將焦點移到區塊並按右方向鍵，就能看到最後的分號，頁面保持不動。",
+      "發布前檢查焦點輪廓。鍵盤使用者要能辨認捲動區，並順利進入與離開。"
+    ],
+    "cn": [
+      "保留代码空白。把网格轨道最小宽度设为零，让代码块可以水平滚动。",
+      "在窄预览中选择 auto。将焦点移到代码块并按右方向键，就能看到最后的分号，页面保持不动。",
+      "发布前检查焦点轮廓。键盘用户要能识别滚动区，并顺利进入与离开。"
+    ],
+    "ja": [
+      "コードの空白を保ちます。グリッドの最小幅をゼロにしてコードブロックを横にスクロールできるようにします。",
+      "狭い表示で auto を選びます。フォーカスを当てて右矢印を押すとページを動かさずに末尾のセミコロンまで進めます。",
+      "公開前にフォーカスの輪郭を確認します。キーボードで領域を見つけて出入りできるようにします。"
+    ],
+    "ko": [
+      "코드 공백을 유지하세요. 그리드 트랙의 최솟값을 0으로 두고 코드 블록을 가로로 스크롤할 수 있게 합니다.",
+      "좁은 미리보기에서 auto를 선택하세요. 블록에 초점을 맞추고 오른쪽 화살표를 누르면 페이지는 그대로이고 마지막 세미콜론까지 이동합니다.",
+      "배포 전 포커스 윤곽을 확인하세요. 키보드로 스크롤 영역을 찾아 들어가고 나올 수 있어야 합니다."
+    ],
+    "th": [
+      "เก็บช่องว่างในโค้ดไว้ ตั้งค่าต่ำสุดของแทร็กกริดเป็นศูนย์และให้บล็อกโค้ดเลื่อนแนวนอนได้",
+      "เลือก auto ในตัวอย่างแคบ โฟกัสที่บล็อกแล้วกดลูกศรขวาไปจนเห็นอัฒภาคท้ายบรรทัดโดยหน้าไม่ขยับ",
+      "ตรวจเส้นโฟกัสก่อนเผยแพร่ ผู้ใช้แป้นพิมพ์ควรหาพื้นที่เลื่อนได้และเข้าออกได้สะดวก"
+    ]
+  },
+  {
+    "id": "quotation-mark",
+    "kind": "recipe",
+    "property": "content",
+    "title": {
+      "en": "Hang a quotation mark beside a passage",
+      "tw": "讓引號懸掛在引文旁",
+      "cn": "让引号悬挂在引文旁",
+      "ja": "引用符を本文の外に出す",
+      "ko": "인용 부호를 본문 옆에 내어 걸기",
+      "th": "วางเครื่องหมายอ้างอิงนอกแนวข้อความ"
+    },
+    "values": [
+      "none",
+      "open-quote"
+    ],
+    "before": "none",
+    "after": "open-quote",
+    "classes": "(content:open-quote)::before",
+    "html": "<blockquote class=\"sample\">A<br>B<br>C</blockquote>",
+    "css": "blockquote { position:relative; margin:0; padding-inline-start:44px; quotes:\"“\" \"”\"; } blockquote::before { position:absolute; inset-inline-start:0; top:0; color:#568ab9; font:64px/1 serif; } blockquote::after { content:no-close-quote; }",
+    "related": [
+      "content",
+      "padding-inline-start",
+      "position"
+    ],
+    "selector": "::before",
+    "en": [
+      "Reserve a gutter on the quote’s starting side. Position the opening mark in that gutter using a pseudo-element anchored to the quotation.",
+      "Turn on open-quote. The mark appears to the left of A while A, B and C remain aligned. A silent close balances the quote depth.",
+      "Choose quotation symbols for the passage’s language. Keep the actual quoted words in the blockquote element."
+    ],
+    "tw": [
+      "在引文起點預留空間，把起始引號放進以引文定位的虛擬元素中。",
+      "啟用 open-quote，引號出現在 A 左側，A、B、C 仍對齊。結尾用不顯示符號的方式平衡引號層級。",
+      "依引文語言選擇引號樣式。實際引用的文字請保留在 blockquote 元素中。"
+    ],
+    "cn": [
+      "在引文起点预留空间，把起始引号放进以引文定位的伪元素中。",
+      "启用 open-quote，引号出现在 A 左侧，A、B、C 仍对齐。结尾用不显示符号的方式平衡引号层级。",
+      "按引文语言选择引号样式。实际引用的文字请保留在 blockquote 元素中。"
+    ],
+    "ja": [
+      "引用の行頭側に余白を取り、引用を基準に配置した疑似要素で開始記号を置きます。",
+      "open-quote を選ぶと A の左に記号が付き、A、B、C は揃ったままです。末尾では記号を出さずに引用の深さを戻します。",
+      "言語に合う引用符を選びます。引用した言葉自体は blockquote 要素内に残します。"
+    ],
+    "ko": [
+      "인용문 시작 쪽에 여백을 둡니다. 인용문을 기준으로 배치한 가상 요소에 여는 부호를 놓습니다.",
+      "open-quote를 켜면 A 왼쪽에 부호가 나타나고 A, B, C는 정렬을 유지합니다. 끝에서는 기호 없이 인용 깊이를 되돌립니다.",
+      "글의 언어에 맞는 부호를 고르세요. 실제 인용문은 blockquote 요소 안에 두세요."
+    ],
+    "th": [
+      "เผื่อช่องว่างด้านต้นของข้อความอ้างอิง แล้วจัดเครื่องหมายเปิดในช่องนั้นด้วยองค์ประกอบเทียมที่ยึดกับข้อความ",
+      "เปิด open-quote เครื่องหมายจะอยู่ซ้ายของ A โดย A B C ยังตรงกัน คำสั่งปิดแบบไม่แสดงสัญลักษณ์จะคืนระดับอ้างอิง",
+      "เลือกเครื่องหมายให้เหมาะกับภาษาและเก็บข้อความที่อ้างจริงในองค์ประกอบ blockquote"
+    ]
+  }
+]

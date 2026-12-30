@@ -1,0 +1,519 @@
+[
+  {
+    "id": "padding",
+    "values": [
+      "0",
+      "12px 24px",
+      "16px"
+    ],
+    "before": "0",
+    "after": "12px 24px",
+    "classes": "(padding:12px_24px)",
+    "html": "<article class=\"sample\"><b>A</b></article>",
+    "css": "b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } article { display: inline-block; border: 2px solid #697aa6; background: #e7dffc; } b { width: 72px; }",
+    "related": [
+      "margin",
+      "box-sizing"
+    ],
+    "en": [
+      "Padding creates space between a box’s content and border. Two lengths set the vertical and horizontal pairs in that order.",
+      "Choose 12px 24px. A keeps its size while a purple band appears around it, twice as wide at the sides.",
+      "Negative padding is invalid. Reduce padding toward zero or use a margin to adjust external spacing."
+    ],
+    "tw": [
+      "padding 在內容與邊框間留出空間。兩個長度依序設定上下和左右。",
+      "選擇 12px 24px。A 尺寸不變，周圍出現紫色帶，左右寬度是上下的兩倍。",
+      "內距不能為負。可將內距減到零，或用外距調整外部空間。"
+    ],
+    "ja": [
+      "padding は内容と境界線の間に余白を作ります。二値なら上下、左右の順です。",
+      "12px 24px を選ぶと A の寸法を保って周囲に紫の帯が現れ、左右は上下の二倍になります。",
+      "負のパディングは無効です。ゼロまで減らすか、外側はマージンで調整します。"
+    ],
+    "cn": [
+      "padding 在内容与边框之间留出空间。两个长度依次设置上下和左右。",
+      "选择 12px 24px，A 尺寸不变，四周出现紫色带，左右宽度是上下的两倍。",
+      "内边距不能为负。可把内边距减到零，或用外边距调整外部空间。"
+    ],
+    "ko": [
+      "padding은 내용과 테두리 사이에 공간을 만듭니다. 두 길이는 위아래, 좌우 순입니다.",
+      "12px 24px를 선택하면 A 크기는 유지되고 둘레에 보라색 띠가 생깁니다. 좌우가 위아래의 두 배입니다.",
+      "음수 안쪽 여백은 무효입니다. 0까지 줄이거나 외부 간격은 바깥 여백으로 조절합니다."
+    ],
+    "th": [
+      "padding สร้างระยะระหว่างเนื้อหากับเส้นขอบ เมื่อใช้สองค่าให้ระบุบนล่างก่อนแล้วจึงซ้ายขวา",
+      "เลือก 12px 24px แล้ว A ยังมีขนาดเดิม แถบสีม่วงรอบกล่องด้านซ้ายขวากว้างเป็นสองเท่าของด้านบนล่าง",
+      "ระยะขอบในติดลบไม่ได้ ให้ลดลงจนถึงศูนย์หรือใช้ระยะขอบนอกปรับช่องว่างภายนอก"
+    ]
+  },
+  {
+    "id": "padding-block",
+    "values": [
+      "0",
+      "16px",
+      "8px 16px"
+    ],
+    "before": "0",
+    "after": "16px",
+    "classes": "py(16)",
+    "html": "<article class=\"sample\">ABC</article><i>D</i>",
+    "css": "b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } article { font: 16px/24px system-ui; background: #c8deff; color: #173659; text-align: center; } article, i { width: 144px; box-sizing: border-box; }",
+    "related": [
+      "padding-inline",
+      "line-height"
+    ],
+    "en": [
+      "Use padding-block to add breathing room above and below a horizontal heading without changing the line spacing within it.",
+      "Set 16px. The heading becomes 56px tall from one 24px line and two equal insets. D moves down.",
+      "Increasing line-height instead adds space to every line when a heading wraps."
+    ],
+    "tw": [
+      "用 padding-block 在橫排標題上下留白，保留標題內的行距。",
+      "設定 16px。24px 的一行加上兩側等量內距，標題高度成為 56px，D 往下移。",
+      "若改為加大 line-height，標題換行時每一行都會增加空間。"
+    ],
+    "ja": [
+      "padding-block なら横書き見出しの行間を変えずに上下を空けられます。",
+      "16px を指定すると一行 24px と上下の余白で高さ 56px になり、D が下がります。",
+      "line-height を増やすと折り返したときに全行の間隔が広がります。"
+    ],
+    "cn": [
+      "用 padding-block 在横排标题上下留白，保留标题内部的行距。",
+      "设为 16px。24px 的一行加上下等量内边距，标题高 56px，D 随之下移。",
+      "若增大 line-height，标题换行时每一行都会增加空间。"
+    ],
+    "ko": [
+      "padding-block으로 가로쓰기 제목의 줄 간격은 유지하고 위아래를 띄웁니다.",
+      "16px를 지정하면 24px 한 줄과 양쪽 여백이 합쳐져 높이가 56px가 되고 D가 내려갑니다.",
+      "line-height를 늘리면 제목이 줄바꿈될 때 모든 줄의 간격이 커집니다."
+    ],
+    "th": [
+      "ใช้ padding-block เพิ่มที่ว่างบนล่างของหัวเรื่องแนวนอนโดยไม่เปลี่ยนระยะบรรทัดภายใน",
+      "กำหนด 16px บรรทัดสูง 24px รวมระยะขอบในสองด้านจะสูง 56px และดัน D ลง",
+      "ถ้าเพิ่ม line-height เมื่อหัวเรื่องขึ้นบรรทัดใหม่ทุกบรรทัดจะได้พื้นที่เพิ่ม"
+    ]
+  },
+  {
+    "id": "padding-inline",
+    "values": [
+      "0",
+      "24px",
+      "8px 16px"
+    ],
+    "before": "0",
+    "after": "24px",
+    "classes": "px(24)",
+    "html": "<article class=\"sample\"><b>A</b></article>",
+    "css": "b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } article { width: 180px; box-sizing: border-box; background: #e7dffc; }",
+    "related": [
+      "padding-block",
+      "box-sizing"
+    ],
+    "en": [
+      "Use padding-inline to inset both reading edges of a fixed-width card. Border-box keeps its outside width stable.",
+      "Choose 24px. The purple edges consume 48px together, reducing A’s available width from 180px to 132px.",
+      "In vertical writing the same rule affects the top and bottom. Use physical sides for fixed screen coordinates."
+    ],
+    "tw": [
+      "用 padding-inline 為固定寬度卡片的閱讀起點和終點留內距。border-box 可維持外部寬度。",
+      "選擇 24px。紫色兩側共占 48px，A 可用的寬度從 180px 減為 132px。",
+      "直排時同一規則作用於上下方。若須固定螢幕座標，請用實體方向。"
+    ],
+    "ja": [
+      "固定幅のカードの行頭と行末に padding-inline で余白を入れます。border-box なら外幅が一定です。",
+      "24px にすると紫の両端が計 48px を使い、A の幅は 180px から 132px に縮みます。",
+      "縦書きでは上下に効きます。画面上の位置を固定するなら物理的な辺を使います。"
+    ],
+    "cn": [
+      "用 padding-inline 在定宽卡片的行首和行尾留出内边距。border-box 让外部宽度保持不变。",
+      "选择 24px，紫色两侧共占 48px，A 可用的宽度从 180px 降至 132px。",
+      "竖排时同一规则作用在上下两侧。固定屏幕坐标请用物理方向。"
+    ],
+    "ko": [
+      "padding-inline으로 고정 너비 카드의 읽기 방향 양끝에 안쪽 여백을 둡니다. border-box는 바깥 너비를 유지합니다.",
+      "24px를 선택하면 보라색 양끝이 총 48px를 차지해 A의 너비가 180px에서 132px로 줄어듭니다.",
+      "세로쓰기에서는 위아래에 적용됩니다. 화면 좌표를 고정하려면 물리적 방향을 씁니다."
+    ],
+    "th": [
+      "ใช้ padding-inline เว้นพื้นที่ต้นและท้ายแนวอ่านของการ์ดความกว้างคงที่ โดย border-box รักษาความกว้างภายนอก",
+      "เลือก 24px ขอบสีม่วงสองด้านใช้รวม 48px ความกว้างของ A จึงลดจาก 180px เหลือ 132px",
+      "ในโหมดเขียนแนวตั้งกฎนี้มีผลด้านบนล่าง หากต้องการพิกัดหน้าจอคงที่ให้ใช้ด้านทางกายภาพ"
+    ]
+  },
+  {
+    "id": "padding-block-start",
+    "values": [
+      "0",
+      "20px",
+      "10%"
+    ],
+    "before": "0",
+    "after": "20px",
+    "classes": "pys(20)",
+    "html": "<article class=\"sample\"><b>A</b><i>B</i></article>",
+    "css": "b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } article { width: 172px; background: #8796ad44; border-block-start: 3px solid #7484aa; }",
+    "related": [
+      "margin-block-start",
+      "padding-top"
+    ],
+    "en": [
+      "Padding-block-start separates a panel’s first line from its leading border. It can also prevent the first child’s block-start margin from collapsing through a borderless parent.",
+      "Select 20px. A and B move together away from the rule while the rule stays fixed.",
+      "A margin on the panel would move the border too."
+    ],
+    "tw": [
+      "padding-block-start 讓面板首行與起始邊框分開，也可避免首個子元素的起始外距與無邊框父元素折疊。",
+      "選擇 20px。A 和 B 一起離開分隔線，線的位置不變。",
+      "若在面板加外距，邊框也會移動。"
+    ],
+    "ja": [
+      "padding-block-start は先頭行を始端の線から離します。線のない親と最初の子の始端マージンの相殺も防げます。",
+      "20px を選ぶと線を固定したまま A と B が一緒に離れます。",
+      "パネルのマージンを変えると線も動きます。"
+    ],
+    "cn": [
+      "padding-block-start 让面板首行远离起始边框，还能避免首个子元素的起始外边距与无边框父元素折叠。",
+      "选择 20px，A 和 B 一起远离分隔线，线的位置不变。",
+      "若给面板加外边距，边框也会移动。"
+    ],
+    "ko": [
+      "padding-block-start는 패널 첫 줄을 시작 테두리에서 띄웁니다. 테두리 없는 부모와 첫 자식의 시작 여백이 겹치는 것도 막습니다.",
+      "20px를 선택하면 선은 고정되고 A와 B가 함께 멀어집니다.",
+      "패널에 바깥 여백을 주면 테두리도 이동합니다."
+    ],
+    "th": [
+      "padding-block-start แยกบรรทัดแรกจากเส้นขอบเริ่มต้นของแผง และป้องกันระยะขอบต้นบล็อกของลูกตัวแรกยุบรวมกับองค์ประกอบแม่ที่ไม่มีเส้นขอบได้",
+      "เลือก 20px แล้ว A กับ B จะเลื่อนห่างจากเส้นพร้อมกันโดยเส้นอยู่ที่เดิม",
+      "หากเพิ่มระยะขอบนอกของแผง เส้นขอบจะเคลื่อนด้วย"
+    ]
+  },
+  {
+    "id": "padding-block-end",
+    "values": [
+      "0",
+      "28px",
+      "12px"
+    ],
+    "before": "0",
+    "after": "28px",
+    "classes": "pye(28)",
+    "html": "<article class=\"sample\"><b>A</b><i>B</i></article>",
+    "css": "body { text-align: right; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } article { display: inline-block; writing-mode: vertical-rl; height: 108px; background: #8796ad44; border-block-end: 2px solid #7088a8; }",
+    "related": [
+      "padding-bottom",
+      "writing-mode"
+    ],
+    "en": [
+      "Use padding-block-end to leave space between the last column of vertical text and a closing rule.",
+      "Choose 28px. In vertical-rl the closing line moves left with the expanding frame, leaving a shaded band beside B.",
+      "Direction controls the order within each line. Reversing direction alone keeps the band on the same block edge."
+    ],
+    "tw": [
+      "用 padding-block-end 在直排文字最後一欄和結尾線之間留白。",
+      "選擇 28px。在 vertical-rl 中，結尾線隨外框向左擴展，在 B 旁留下底色帶。",
+      "direction 控制每行內部的順序。只反轉 direction，色帶仍在同一個區塊邊緣。"
+    ],
+    "ja": [
+      "padding-block-end で縦書きの最終列と末尾の罫線の間を空けます。",
+      "28px を選ぶと vertical-rl では枠が左に広がり、B と罫線の間に背景色の帯が残ります。",
+      "direction は行内の順序を決めます。これだけ反転しても帯の辺は変わりません。"
+    ],
+    "cn": [
+      "用 padding-block-end 在竖排文字最后一列和收尾线之间留白。",
+      "选择 28px。在 vertical-rl 中，收尾线随框向左扩展，B 旁边出现带底色的区域。",
+      "direction 控制每行内部的顺序。只反转 direction，色带仍在同一块边缘。"
+    ],
+    "ko": [
+      "padding-block-end로 세로쓰기 마지막 열과 끝선 사이를 띄웁니다.",
+      "28px를 선택합니다. vertical-rl에서 틀이 왼쪽으로 늘며 끝선이 이동해 B 옆에 배경색 띠가 남습니다.",
+      "direction은 줄 안의 순서를 정합니다. 이것만 반전해도 띠는 같은 블록 가장자리에 남습니다."
+    ],
+    "th": [
+      "ใช้ padding-block-end เว้นที่ระหว่างคอลัมน์สุดท้ายของข้อความแนวตั้งกับเส้นปิดท้าย",
+      "เลือก 28px ใน vertical-rl เส้นท้ายจะเลื่อนไปซ้ายตามกรอบที่ขยาย เกิดแถบพื้นหลังข้าง B",
+      "direction ควบคุมลำดับภายในบรรทัด หากกลับเฉพาะ direction แถบยังอยู่ขอบบล็อกเดิม"
+    ]
+  },
+  {
+    "id": "padding-inline-start",
+    "values": [
+      "0",
+      "36px",
+      "1em"
+    ],
+    "before": "0",
+    "after": "36px",
+    "classes": "pxs(36)",
+    "html": "<article class=\"sample\">123</article>",
+    "css": "article { position: relative; direction: rtl; width: 180px; box-sizing: border-box; background: #c8deff; color: #173659; font: 600 16px/48px system-ui; } article::before { content: ''; position: absolute; inset-inline-start: 8px; top: 14px; width: 20px; height: 20px; background: #637dae; border-radius: 50%; }",
+    "related": [
+      "direction",
+      "padding-left"
+    ],
+    "en": [
+      "Reserve room for an absolutely positioned leading symbol with padding-inline-start. The side follows reading direction.",
+      "Choose 36px. The number moves left in this right-to-left field, clearing the dot on the right.",
+      "Position the symbol with inset-inline-start as well. Mixing logical padding with a fixed left offset can separate them after translation."
+    ],
+    "tw": [
+      "用 padding-inline-start 替絕對定位的前導符號預留空間，位置隨閱讀方向改變。",
+      "選擇 36px。此欄位由右往左排列，數字左移，避開右側圓點。",
+      "符號也請用 inset-inline-start 定位。邏輯內距搭配固定左偏移量，翻譯後可能分居兩側。"
+    ],
+    "ja": [
+      "padding-inline-start で絶対配置の先頭記号の場所を読み方向に合わせて確保します。",
+      "36px にすると右から左の欄で数字が左へ移動し、右の丸と重ならなくなります。",
+      "記号にも inset-inline-start を使います。左固定の位置と論理的な余白を混ぜると翻訳時に離れることがあります。"
+    ],
+    "cn": [
+      "用 padding-inline-start 给绝对定位的前置符号预留空间，位置跟随阅读方向。",
+      "选择 36px。这个字段从右向左排列，数字左移，避开右侧圆点。",
+      "符号也请用 inset-inline-start 定位。逻辑内边距与固定左偏移混用，翻译后可能分居两侧。"
+    ],
+    "ko": [
+      "padding-inline-start로 읽기 방향에 따라 절대 배치한 앞 기호의 공간을 확보합니다.",
+      "36px를 선택하면 오른쪽부터 읽는 칸에서 숫자가 왼쪽으로 움직여 오른쪽 점을 피합니다.",
+      "기호도 inset-inline-start로 배치합니다. 논리 여백과 고정 왼쪽 위치를 섞으면 번역 후 서로 떨어질 수 있습니다."
+    ],
+    "th": [
+      "ใช้ padding-inline-start จองที่ให้สัญลักษณ์นำที่วางแบบสัมบูรณ์ โดยด้านจะเปลี่ยนตามทิศการอ่าน",
+      "เลือก 36px ในช่องที่อ่านจากขวาไปซ้ายนี้ ตัวเลขจะเลื่อนซ้ายพ้นจุดทางขวา",
+      "วางสัญลักษณ์ด้วย inset-inline-start เช่นกัน การใช้ระยะเชิงตรรกะร่วมกับตำแหน่งซ้ายคงที่อาจทำให้แยกกันหลังแปล"
+    ]
+  },
+  {
+    "id": "padding-inline-end",
+    "values": [
+      "0",
+      "32px",
+      "1em"
+    ],
+    "before": "0",
+    "after": "32px",
+    "classes": "pxe(32)",
+    "html": "<article class=\"sample\">2026-12-30-123456</article>",
+    "css": "article { width: 160px; box-sizing: border-box; background: #c8deff; color: #173659; font: 16px/44px monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }",
+    "related": [
+      "text-overflow",
+      "padding-inline-start"
+    ],
+    "en": [
+      "Padding-inline-end can reserve a clear area after a single line of clipped text inside a fixed border box.",
+      "Switch to 32px. The right edge stays put, but the ellipsis appears earlier because the text has less room.",
+      "Padding alone cannot produce the ellipsis. Keep the overflow, white-space and text-overflow settings together."
+    ],
+    "tw": [
+      "padding-inline-end 可在固定邊框盒內，替遭裁切的單行文字末端保留空間。",
+      "切到 32px。右緣不動，但文字可用空間變少，省略號提早出現。",
+      "只有內距不會產生省略號。請同時保留 overflow、white-space 和 text-overflow 設定。"
+    ],
+    "ja": [
+      "padding-inline-end は外寸が固定された箱で、切り取った一行の末尾に空きを確保します。",
+      "32px にすると右端は動かず、文字の幅が減るため省略記号が手前に出ます。",
+      "余白だけでは省略記号は出ません。overflow、white-space、text-overflow の指定を残します。"
+    ],
+    "cn": [
+      "padding-inline-end 可在固定边框盒里，给裁剪后的单行文本末尾预留空间。",
+      "切换到 32px。右边不动，但文字可用空间减少，省略号提前出现。",
+      "内边距本身不会生成省略号。请同时保留 overflow、white-space 和 text-overflow 设置。"
+    ],
+    "ko": [
+      "padding-inline-end는 바깥 크기가 고정된 상자에서 잘린 한 줄의 끝에 공간을 확보합니다.",
+      "32px로 바꾸면 오른쪽 끝은 그대로이고 글자 공간이 줄어 말줄임표가 일찍 나타납니다.",
+      "여백만으로 말줄임표가 생기지 않습니다. overflow, white-space, text-overflow 설정을 함께 유지합니다."
+    ],
+    "th": [
+      "padding-inline-end จองพื้นที่ท้ายข้อความบรรทัดเดียวที่ถูกตัดในกล่องขนาดภายนอกคงที่ได้",
+      "เปลี่ยนเป็น 32px ขอบขวาไม่ขยับ แต่จุดไข่ปลาปรากฏเร็วขึ้นเพราะพื้นที่ข้อความลดลง",
+      "ระยะขอบในเพียงอย่างเดียวไม่สร้างจุดไข่ปลา ให้คงการตั้งค่า overflow, white-space และ text-overflow ไว้ด้วยกัน"
+    ]
+  },
+  {
+    "id": "padding-top",
+    "values": [
+      "0",
+      "12.5%",
+      "16px"
+    ],
+    "before": "0",
+    "after": "12.5%",
+    "classes": "(padding-top:12.5%)",
+    "html": "<section><article class=\"sample\"><b>A</b></article></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { width: 192px; } article { background: #e7dffc; }",
+    "related": [
+      "padding-bottom",
+      "aspect-ratio"
+    ],
+    "en": [
+      "Percentage padding-top can grow with a panel’s width. In horizontal writing the containing block’s inline size supplies the percentage base.",
+      "Choose 12.5%. The purple strip above A measures 24px, one eighth of the 192px parent width.",
+      "For a proportional image placeholder, aspect-ratio usually expresses the intended shape more directly."
+    ],
+    "tw": [
+      "百分比 padding-top 可隨面板寬度增加。水平書寫時，百分比基準是包含塊的行內尺寸。",
+      "選擇 12.5%。A 上方的紫色帶高 24px，正好是父元素寬度 192px 的八分之一。",
+      "若要為等比例圖片預留位置，aspect-ratio 通常更能直接表達形狀。"
+    ],
+    "ja": [
+      "割合の padding-top はパネルの幅に応じて増えます。横書きでは包含ブロックのインラインサイズが基準です。",
+      "12.5% にすると A の上の紫の帯は親の幅 192px の八分の一、24px になります。",
+      "画像の場所を比率で確保するには aspect-ratio の方が形を直接表せます。"
+    ],
+    "cn": [
+      "百分比 padding-top 可以随面板宽度增加。横向书写时，百分比以包含块的行内尺寸为基准。",
+      "选择 12.5%。A 上方的紫色带高 24px，正好是父元素宽度 192px 的八分之一。",
+      "若要按比例给图片占位，aspect-ratio 通常能更直接地表达形状。"
+    ],
+    "ko": [
+      "백분율 padding-top은 패널 너비에 따라 커질 수 있습니다. 가로쓰기에서는 컨테이닝 블록의 인라인 크기가 기준입니다.",
+      "12.5%를 선택하면 A 위의 보라색 띠는 부모 너비 192px의 8분의 1인 24px입니다.",
+      "이미지 공간을 비율에 맞게 확보할 때는 aspect-ratio가 형태를 더 직접적으로 표현합니다."
+    ],
+    "th": [
+      "padding-top แบบเปอร์เซ็นต์เพิ่มตามความกว้างแผงได้ ในโหมดเขียนแนวนอนจะอิงขนาดอินไลน์ของบล็อกอ้างอิง",
+      "เลือก 12.5% แถบม่วงเหนือ A สูง 24px เท่ากับหนึ่งในแปดของความกว้างองค์ประกอบแม่ 192px",
+      "หากจองที่ให้ภาพตามสัดส่วน การใช้ aspect-ratio มักสื่อรูปทรงได้ตรงกว่า"
+    ]
+  },
+  {
+    "id": "padding-bottom",
+    "values": [
+      "0",
+      "24px",
+      "1em"
+    ],
+    "before": "0",
+    "after": "24px",
+    "classes": "pb(24)",
+    "html": "<article class=\"sample\" tabindex=\"0\"><b>A</b><i>B</i><b>C</b></article>",
+    "css": "b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } article { height: 72px; box-sizing: border-box; overflow-y: auto; background: #e7dffc; width: 172px; }",
+    "related": [
+      "margin-bottom",
+      "overflow-y"
+    ],
+    "en": [
+      "Padding-bottom on a scrolling panel can leave space after its final item without moving the whole panel.",
+      "Select 24px and scroll to the end again. A purple strip appears below C while the visible panel remains 72px tall.",
+      "A bottom margin on the panel separates it from the next element outside. It adds no trailing scroll room inside."
+    ],
+    "tw": [
+      "在捲動面板設定 padding-bottom，可以在最後一個項目後方留空，不必移動整個面板。",
+      "選擇 24px，再捲到底。C 下方出現紫色帶，可見面板高度維持 72px。",
+      "面板的下外距會隔開外部的下一個元素，不會增加內部可捲動的尾端空間。"
+    ],
+    "ja": [
+      "スクロールパネルの padding-bottom はパネル全体を動かさずに最後の項目の下を空けます。",
+      "24px にしてもう一度末尾までスクロールします。高さ 72px を保ったまま C の下に紫の帯が現れます。",
+      "パネルの下マージンは外の次の要素を離すため、内部のスクロール余白は増えません。"
+    ],
+    "cn": [
+      "在滚动面板设置 padding-bottom，能在最后一项后面留白，无须移动整个面板。",
+      "选择 24px，再滚到底。C 下方出现紫色带，面板可见高度仍为 72px。",
+      "面板的下外边距只会隔开外部的下一元素，不会增加内部可滚动的尾部空间。"
+    ],
+    "ko": [
+      "스크롤 패널의 padding-bottom으로 패널을 움직이지 않고 마지막 항목 아래에 공간을 둡니다.",
+      "24px를 선택하고 다시 끝까지 스크롤합니다. 보이는 패널 높이는 72px이고 C 아래에 보라색 띠가 나타납니다.",
+      "패널의 아래 바깥 여백은 외부의 다음 요소를 띄울 뿐 내부 스크롤 공간은 늘리지 않습니다."
+    ],
+    "th": [
+      "padding-bottom ของแผงเลื่อนเว้นที่หลังรายการสุดท้ายโดยไม่ย้ายทั้งแผง",
+      "เลือก 24px แล้วเลื่อนให้สุดอีกครั้ง แถบม่วงจะปรากฏใต้ C โดยแผงที่มองเห็นยังสูง 72px",
+      "ระยะขอบล่างภายนอกแผงจะแยกแผงจากองค์ประกอบถัดไป ไม่ได้เพิ่มพื้นที่เลื่อนท้ายรายการภายใน"
+    ]
+  },
+  {
+    "id": "padding-left",
+    "values": [
+      "0",
+      "28px",
+      "1em"
+    ],
+    "before": "0",
+    "after": "28px",
+    "classes": "pl(28)",
+    "html": "<article class=\"sample\">ABC<br>DEF<br>GHI</article>",
+    "css": "article { border-left: 4px solid #7484aa; width: 148px; background: #c8deff; color: #173659; line-height: 28px; }",
+    "related": [
+      "text-indent",
+      "padding-inline-start"
+    ],
+    "en": [
+      "Use padding-left to keep every line of a note away from a physical rule drawn on its left edge.",
+      "Set 28px. The starts of all three lines move together while the rule stays in place. The content width remains 148px.",
+      "For a first-line indent alone use text-indent, which leaves subsequent lines at the original edge."
+    ],
+    "tw": [
+      "用 padding-left 讓註記的每一行都與左側實體邊線保持距離。",
+      "設定 28px。三行開頭一起移動，邊線留在原處，內容寬度維持 148px。",
+      "若只要首行縮排，請用 text-indent，後續各行會從原本的位置開始。"
+    ],
+    "ja": [
+      "左端の罫線から注記の全行を離すには padding-left を使います。",
+      "28px にすると線はそのままで三行の先頭が一緒に移り、内容の幅は 148px を保ちます。",
+      "一行目だけを字下げするなら text-indent を使います。続く行の始点は変わりません。"
+    ],
+    "cn": [
+      "用 padding-left 让注释的每一行都与物理左侧的边线保持距离。",
+      "设为 28px。三行开头一起移动，边线留在原处，内容宽度仍为 148px。",
+      "若只想首行缩进，请用 text-indent，后续各行会从原位置开始。"
+    ],
+    "ko": [
+      "padding-left로 메모의 모든 줄을 물리적 왼쪽 선에서 띄웁니다.",
+      "28px로 바꾸면 선은 고정되고 세 줄의 시작점이 함께 이동합니다. 내용 너비는 148px 그대로입니다.",
+      "첫 줄만 들여쓰려면 text-indent를 사용합니다. 다음 줄은 원래 가장자리에서 시작합니다."
+    ],
+    "th": [
+      "ใช้ padding-left เว้นทุกบรรทัดของหมายเหตุออกจากเส้นขอบด้านซ้ายทางกายภาพ",
+      "กำหนด 28px ต้นทั้งสามบรรทัดจะเลื่อนพร้อมกันโดยเส้นอยู่ที่เดิมและเนื้อหายังกว้าง 148px",
+      "หากต้องการเยื้องเฉพาะบรรทัดแรกให้ใช้ text-indent บรรทัดถัดไปจะเริ่มที่ขอบเดิม"
+    ]
+  },
+  {
+    "id": "padding-right",
+    "values": [
+      "0",
+      "24px",
+      "10%"
+    ],
+    "before": "0",
+    "after": "24px",
+    "classes": "pr(24)",
+    "html": "<article class=\"sample\">1 234</article><article>5 678</article>",
+    "css": "article { width: 180px; box-sizing: border-box; text-align: right; background: #c8deff; color: #173659; font: 16px/40px monospace; border-right: 3px solid #7484aa; margin-bottom: 4px; }",
+    "related": [
+      "padding-inline-end",
+      "box-sizing"
+    ],
+    "en": [
+      "Padding-right reserves space inside the physical right edge of a number field. Right-aligned content stops before that space.",
+      "Add 24px to the upper field. Its digits shift left while both right borders still line up.",
+      "If all numbers must share a decimal alignment, apply the same inset to every row and use consistent digit widths."
+    ],
+    "tw": [
+      "padding-right 在數值欄位的實體右緣內側留白。靠右對齊的內容會停在這段空間之前。",
+      "替上方欄位加 24px。數字往左移，兩個右邊框仍對齊。",
+      "若小數點須對齊，各列應使用一致的內距和等寬數字。"
+    ],
+    "ja": [
+      "padding-right は数値欄の右端の内側を空けます。右揃えの内容はその手前で止まります。",
+      "上の欄に 24px を加えると数字は左に動き、右の境界線は揃ったままです。",
+      "小数点を揃えるときは全行の余白と数字の幅を統一します。"
+    ],
+    "cn": [
+      "padding-right 在数值字段的物理右边内侧留白。右对齐的内容会在留白前结束。",
+      "给上方字段加 24px。数字向左移动，两个右边框仍对齐。",
+      "若要对齐小数点，请给每行使用相同的内边距和等宽数字。"
+    ],
+    "ko": [
+      "padding-right는 숫자 칸의 물리적 오른쪽 안에 공간을 둡니다. 오른쪽 정렬한 내용은 그 앞에서 끝납니다.",
+      "위쪽 칸에 24px를 추가하면 숫자가 왼쪽으로 이동하고 두 오른쪽 테두리는 계속 맞습니다.",
+      "소수점을 맞추려면 각 행에 같은 안쪽 여백과 너비가 일정한 숫자를 사용합니다."
+    ],
+    "th": [
+      "padding-right จองพื้นที่ด้านในขอบขวาทางกายภาพของช่องตัวเลข เนื้อหาที่ชิดขวาจะสิ้นสุดก่อนพื้นที่นั้น",
+      "เพิ่ม 24px ให้ช่องบน ตัวเลขจะเลื่อนซ้ายขณะที่เส้นขอบขวาทั้งสองยังตรงกัน",
+      "หากต้องการให้จุดทศนิยมตรงกัน ให้ใช้ระยะขอบในเท่ากันทุกรายการและตัวเลขที่มีความกว้างคงที่"
+    ]
+  }
+]

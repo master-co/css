@@ -1,0 +1,177 @@
+[
+  {
+    "id": "initial-unset-revert",
+    "kind": "principle",
+    "property": "display",
+    "before": "unset",
+    "after": "revert",
+    "classes": "(display:revert)",
+    "values": [
+      "unset",
+      "revert"
+    ],
+    "html": "A <div class=\"sample\">B</div> C",
+    "css": "div { padding:4px; background:#d2ebff; color:#185082; } body { line-height:2; }",
+    "related": [
+      "inheritance",
+      "display",
+      "cascade-layers"
+    ],
+    "source": "https://drafts.csswg.org/css-cascade-5/#defaulting-keywords",
+    "title": {
+      "en": "Choosing initial, unset or revert",
+      "tw": "如何選擇 initial、unset 和 revert",
+      "cn": "如何选择 initial、unset 和 revert",
+      "ja": "initial、unset、revert の使い分け",
+      "ko": "initial, unset, revert 선택하기",
+      "th": "เลือกใช้ initial, unset หรือ revert"
+    },
+    "en": [
+      "For a non-inherited property like display, unset selects the initial value. Revert lets a lower origin, such as the browser stylesheet, supply the value.",
+      "B starts inline between A and C. Switch to revert. The browser’s rule for div puts B on a new line and pushes C below it.",
+      "Replace div with span and compare again. Revert depends on the element. Initial always selects the property’s defined starting value."
+    ],
+    "tw": [
+      "display 預設不繼承，所以 unset 會採用初始值。revert 則讓較低優先的來源決定，例如瀏覽器的樣式表。",
+      "B 原本和 A、C 排在同一行。切換成 revert，瀏覽器對 div 的規則使 B 獨占一行，C 也會往下移。",
+      "把 div 換成 span 再比較。revert 的結果會隨元素改變。initial 一律取該屬性定義的初始值。"
+    ],
+    "cn": [
+      "display 默认不继承，因此 unset 采用初始值。revert 会让优先级较低的来源决定，例如浏览器样式表。",
+      "B 起初和 A、C 在同一行。切换到 revert，浏览器给 div 的规则让 B 独占一行，把 C 推到下一行。",
+      "把 div 换成 span 再比较。revert 的结果与元素有关。initial 始终采用属性定义的初始值。"
+    ],
+    "ja": [
+      "display のように継承しないプロパティに unset を指定すると初期値になります。revert はブラウザーのスタイルシートなど、優先順位の低い出所に戻します。",
+      "最初は A と C の間に B が並びます。revert にするとブラウザーの div 用の規則が働き、B が独立した行に移って C が下がります。",
+      "div を span に替えて比べてください。revert の結果は要素によって変わります。initial は常にプロパティの初期値を選びます。"
+    ],
+    "ko": [
+      "display처럼 상속되지 않는 속성에 unset을 쓰면 초깃값이 적용됩니다. revert는 브라우저 스타일시트처럼 우선순위가 낮은 출처로 되돌립니다.",
+      "처음에는 B가 A와 C 사이에 놓입니다. revert를 선택하면 브라우저의 div 규칙이 적용되어 B가 한 줄을 차지하고 C는 아래로 밀립니다.",
+      "div를 span으로 바꿔 보세요. revert의 결과는 요소에 따라 달라집니다. initial은 항상 속성에 정의된 초깃값을 선택합니다."
+    ],
+    "th": [
+      "เมื่อพร็อพเพอร์ตีไม่สืบทอดค่า เช่น display การใช้ unset จะได้ค่าเริ่มต้น ส่วน revert จะกลับไปใช้ค่าจากแหล่งที่มีลำดับต่ำกว่า เช่น สไตล์ชีตของเบราว์เซอร์",
+      "ตอนแรก B อยู่ระหว่าง A กับ C ในบรรทัดเดียวกัน ลองเลือก revert กฎของเบราว์เซอร์สำหรับ div ทำให้ B ขึ้นบรรทัดใหม่และดัน C ลงไปอีกบรรทัด",
+      "เปลี่ยน div เป็น span แล้วเปรียบเทียบอีกครั้ง ผลของ revert ขึ้นกับองค์ประกอบ ส่วน initial ใช้ค่าเริ่มต้นตามนิยามของพร็อพเพอร์ตีเสมอ"
+    ]
+  },
+  {
+    "id": "cascade-layers",
+    "kind": "principle",
+    "property": "background-color",
+    "before": "gold",
+    "after": "revert-layer",
+    "classes": "(background-color:revert-layer)",
+    "values": [
+      "gold",
+      "revert-layer"
+    ],
+    "html": "<div id=\"note\" class=\"sample\">12:30</div>",
+    "css": "@layer base, utilities; @layer base { #note { background-color:skyblue; } } div { padding:16px; color:#162235; }",
+    "related": [
+      "cascade-order",
+      "initial-unset-revert",
+      "background-color"
+    ],
+    "source": "https://drafts.csswg.org/css-cascade-5/#layer-ordering",
+    "layer": true,
+    "title": {
+      "en": "Reading CSS layer order",
+      "tw": "如何判讀 CSS 串接層的順序？",
+      "cn": "判断 CSS 层叠层的顺序",
+      "ja": "カスケードレイヤーの順序を読む",
+      "ko": "캐스케이드 레이어 순서 읽기",
+      "th": "อ่านลำดับคาสเคดเลเยอร์ของ CSS"
+    },
+    "en": [
+      "For normal author declarations the later layer wins before the browser compares selectors. A layer order statement fixes that order up front.",
+      "Gold from utilities beats the ID in base. Select revert-layer to discard the utilities choice for this property and reveal skyblue.",
+      "Move the ID rule outside both layers. An unlayered normal declaration takes precedence over both. Inspect the enclosing layer when specificity alone fails to explain the result."
+    ],
+    "tw": [
+      "比較一般作者宣告時，瀏覽器會先採用較後面的層，再比較選擇器。可在開頭宣告各層的順序。",
+      "utilities 的 gold 蓋過 base 裡的 ID 規則。選擇 revert-layer，這個屬性會略過 utilities 的設定，露出 skyblue。",
+      "把 ID 規則移到兩層之外。未分層的一般宣告優先於這兩層。只看權重無法解釋結果時，檢查規則所在的層。"
+    ],
+    "cn": [
+      "比较普通作者声明时，浏览器先考虑层的顺序，再比较选择器。可以在开头声明各层的次序。",
+      "utilities 中的 gold 胜过 base 里的 ID 规则。选择 revert-layer，跳过 utilities 对该属性的设置，就能看到 skyblue。",
+      "把 ID 规则移到两层之外。未分层的普通声明优先于这两层。单看选择器无法解释结果时，检查规则所在的层。"
+    ],
+    "ja": [
+      "作成者の通常宣言では、セレクターの比較より先に後のレイヤーが優先されます。冒頭でレイヤーの順序を指定できます。",
+      "utilities の gold が base の ID 規則より優先されます。revert-layer にするとこのプロパティだけ utilities の指定が外れ、skyblue が現れます。",
+      "ID 規則を両レイヤーの外へ移すと、その通常宣言が両方に勝ちます。詳細度で説明できない場合はレイヤーを調べます。"
+    ],
+    "ko": [
+      "작성자의 일반 선언에서는 선택자를 비교하기 전에 뒤쪽 레이어가 우선합니다. 처음에 레이어 순서를 선언해 둘 수 있습니다.",
+      "utilities의 gold가 base의 ID 규칙보다 우선합니다. revert-layer를 선택하면 이 속성에 한해 utilities의 지정이 빠지고 skyblue가 드러납니다.",
+      "ID 규칙을 두 레이어 밖으로 옮기면 레이어 없는 일반 선언이 두 레이어보다 우선합니다. 명시도만으로 설명되지 않으면 레이어를 확인하세요."
+    ],
+    "th": [
+      "สำหรับการประกาศปกติของผู้เขียน คาสเคดเลเยอร์ที่อยู่หลังมีลำดับสูงกว่าก่อนจะเปรียบเทียบซีเล็กเตอร์ กำหนดลำดับนี้ได้ตั้งแต่ต้นไฟล์",
+      "สี gold ใน utilities ชนะกฎ ID ใน base เลือก revert-layer เพื่อข้ามค่าของพร็อพเพอร์ตีนี้ใน utilities แล้วจะเห็นสี skyblue",
+      "ย้ายกฎ ID ออกนอกทั้งสองคาสเคดเลเยอร์ การประกาศปกติที่ไม่อยู่ในคาสเคดเลเยอร์จะชนะทั้งคู่ ถ้าความเจาะจงอธิบายผลไม่ได้ให้ตรวจคาสเคดเลเยอร์ของกฎ"
+    ]
+  },
+  {
+    "id": "custom-property-fallback",
+    "kind": "principle",
+    "property": "color",
+    "before": "navy",
+    "after": "var(--ink,teal)",
+    "classes": "(color:var(--ink,teal))",
+    "values": [
+      "navy",
+      "var(--ink,teal)"
+    ],
+    "html": "<section><b class=\"sample\">A</b></section><section><b class=\"sample\">B</b></section>",
+    "css": "section { background:#eef6fd; padding:8px; font-size:28px; } section:first-child { --ink:purple; }",
+    "related": [
+      "variable-invalid-value",
+      "inheritance",
+      "color"
+    ],
+    "source": "https://drafts.csswg.org/css-variables-1/#using-variables",
+    "title": {
+      "en": "When does var() use its fallback?",
+      "tw": "var() 何時會使用備用值？",
+      "cn": "var() 何时使用回退值？",
+      "ja": "var() が代替値を使う条件",
+      "ko": "var()가 대체 값을 쓰는 조건",
+      "th": "var() จะใช้ค่าสำรองเมื่อใด"
+    },
+    "en": [
+      "A fallback supplies a value when the referenced custom property is missing or guaranteed invalid. The lookup happens on the element using var().",
+      "Select the second value. A inherits --ink from its section and turns purple. B lives in a different section and uses teal.",
+      "Defining --ink as 12px still gives var() a value. The color declaration becomes invalid after substitution. A fallback cannot validate the resulting color."
+    ],
+    "tw": [
+      "當自訂屬性不存在或處於保證無效的狀態時，var() 才會用備用值。瀏覽器在使用 var() 的元素上查找。",
+      "選第二個值。A 從自己的 section 繼承 --ink，變成紫色。B 在另一個 section 裡，會採用 teal。",
+      "若把 --ink 設為 12px，var() 仍然找得到值。代入後 color 宣告才失效，備用值無法驗證顏色。"
+    ],
+    "cn": [
+      "自定义属性不存在或处于保证无效的状态时，var() 才会使用回退值。浏览器在使用 var() 的元素上查找。",
+      "选择第二个值。A 从自己的 section 继承 --ink，变为紫色。B 在另一个 section 里，使用 teal。",
+      "如果把 --ink 设为 12px，var() 仍会找到值。替换后 color 声明才失效，回退值无法验证颜色。"
+    ],
+    "ja": [
+      "参照先のカスタムプロパティが未定義か、無効であることが保証された値のときに代替値が使われます。検索は var() を使う要素で行われます。",
+      "二つ目の値を選ぶと A は親の section から --ink を継承して紫になります。別の section にある B は teal を使います。",
+      "--ink を 12px にしても値は存在します。置換後に color 宣言が無効になるため、代替値では色の妥当性を検査できません。"
+    ],
+    "ko": [
+      "참조한 사용자 지정 속성이 없거나 무효가 보장된 값이면 대체 값을 씁니다. var()를 쓰는 요소에서 값을 찾습니다.",
+      "두 번째 값을 선택하세요. A는 부모 section에서 --ink를 상속해 보라색이 됩니다. 다른 section에 있는 B는 teal을 씁니다.",
+      "--ink를 12px로 정의해도 var()는 값을 찾습니다. 치환 후에야 color 선언이 무효가 됩니다. 대체 값은 색상의 유효성을 검사하지 않습니다."
+    ],
+    "th": [
+      "เมื่อไม่มีคัสตอมพร็อพเพอร์ตีที่อ้างถึงหรือค่านั้นถูกกำหนดให้ไม่ถูกต้องแน่นอน var() จะใช้ค่าสำรอง เบราว์เซอร์ค้นหาค่าที่องค์ประกอบซึ่งใช้ var()",
+      "เลือกค่าที่สอง A สืบทอด --ink จาก section ของตัวเองจึงเป็นสีม่วง ส่วน B อยู่ในอีก section จึงใช้สี teal",
+      "แม้กำหนด --ink เป็น 12px แต่ var() ยังหาค่าเจอ การประกาศ color จะผิดไวยากรณ์หลังแทนค่าแล้ว ค่าสำรองจึงตรวจสอบความถูกต้องของสีไม่ได้"
+    ]
+  }
+]

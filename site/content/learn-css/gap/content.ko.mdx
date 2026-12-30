@@ -1,0 +1,43 @@
+---
+title: "Flexbox에서 줄이 바뀌면 gap은 어떻게 적용되나요?"
+description: "줄바꿈이 있는 Flex 컨테이너에서 row-gap과 column-gap을 읽고 방향을 바꾼 결과를 예측합니다."
+---
+import Diagram from '~/site/content/learn-css/components/Diagram.astro'
+import Example from '~/site/content/learn-css/components/Example.astro'
+import Lab from '~/site/content/learn-css/components/Lab.svelte'
+
+가로 쓰기 모드에서 `gap: 24px 8px`은 세로 간격을 24px, 가로 간격을 8px로 설정합니다. 방향에 따라 어떤 값이 한 줄 안의 항목 사이에 적용되고 어떤 값이 줄 사이에 적용되는지가 달라집니다.
+
+`gap`은 플렉스, 그리드, 다단 컨테이너의 간격을 설정합니다. `12px`처럼 하나면 두 방향에 모두 적용합니다. 두 값이면 첫 번째는 `row-gap`, 두 번째는 `column-gap`입니다. 플렉스와 그리드에서 초깃값 `normal`의 간격은 0입니다.
+
+## 줄 사이의 거리 측정하기 \{#mechanism\}
+
+가로로 배치하면 80px 항목 두 개와 8px 간격이 너비 184px에 들어갑니다. 세 번째 항목은 다음 줄로 넘어갑니다. `flex-direction: column`에서는 52px 항목 두 개와 24px 간격이 높이 144px에 들어가고 세 번째 항목은 새 열로 이동합니다.
+
+줄을 바꾸려면 주축 크기를 제한해야 합니다. 세로 배치에는 높이를 지정합니다. 측정할 때는 `align-content: flex-start`를 적용해 교차축의 여유 공간 때문에 줄이 늘어나지 않도록 합니다.
+
+<Diagram lesson="gap" title="같은 간격과 달라진 순서" alt="row에서는 B가 A 오른쪽에 놓입니다. column으로 바꾸면 B가 A 아래로 이동합니다. 측정한 간격은 같습니다." caption="첫 값은 row-gap, 두 번째 값은 column-gap입니다. 값을 하나만 쓰면 양쪽에 적용됩니다." />
+
+## 직접 해 보기 \{#try\}
+
+<Lab client:visible lesson="gap" title="같은 간격과 달라진 순서" caption="방향을 바꾼 뒤 B를 찾아 가장자리 사이의 가로 거리와 세로 거리를 측정합니다." />
+
+## 네이티브 CSS \{#css\}
+
+<Example lesson="gap" native />
+
+## Master CSS \{#master-example\}
+
+부모에 `flex flex-wrap`을 적용하고 `row-gap(24)`으로 행 간격을, `col-gap(8)`로 열 간격을 설정합니다. `flex-col`을 추가해 다른 방향도 시험합니다. 간격을 모두 12px로 하려면 `gap(12)`을 씁니다.
+
+<Example lesson="gap" />
+
+바깥 여백과 분산 정렬로 보이는 거리가 커질 수 있습니다. 계산된 간격과 항목의 여백을 따로 확인합니다. gap은 컨테이너 가장자리에 공간을 추가하지 않습니다.
+
+## 관련 자료 \{#related\}
+
+- [CSS Grid에서 auto-fit과 auto-fill은 어떻게 다른가요?](/learn-css/auto-fit)
+- [CSS 학습](/learn-css)
+- [선언](/reference/rules/declarations)
+- [Master CSS 설치](/guide/installation)
+- [CSS 명세](https://www.w3.org/TR/css-align-3/#gaps)

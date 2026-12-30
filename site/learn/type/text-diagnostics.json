@@ -1,0 +1,568 @@
+[
+  {
+    "id": "scroll-snap-skips",
+    "kind": "diagnostic",
+    "property": "scroll-snap-align",
+    "title": {
+      "en": "Why scrolling skips a snap point",
+      "tw": "為什麼捲動時會跳過一個停靠點？",
+      "ja": "スクロールが途中の項目を飛ばすのはなぜ？",
+      "cn": "为什么滚动时会跳过一个吸附点？",
+      "ko": "스크롤이 중간 항목을 건너뛰는 이유",
+      "th": "ทำไมเวลาเลื่อนจึงข้ามจุดสแนป"
+    },
+    "values": [
+      "none",
+      "start"
+    ],
+    "before": "none",
+    "after": "start",
+    "classes": "(scroll-snap-align:start)",
+    "html": "<section tabindex=\"0\"><div>08:00</div><div class=\"sample\">09:00</div><div>10:00</div></section>",
+    "css": "section { width:180px; height:70px; overflow-y:auto; scroll-snap-type:y mandatory; } div { line-height:70px; text-align:center; background:#dfecff; color:#163454; } div:nth-child(odd) { scroll-snap-align:start; background:#c2e8dd; }",
+    "related": [
+      "scroll-snap-type",
+      "scroll-snap-stop"
+    ],
+    "en": [
+      "Check the skipped item itself. A mandatory snap container still needs an alignment on each intended stop.",
+      "Scroll slowly toward 09:00 and release. With `none` the list settles on a neighboring hour. Choose `start` to make 09:00 a valid stop.",
+      "If only fast swipes skip a valid point, try `scroll-snap-stop: always` on that item."
+    ],
+    "tw": [
+      "先檢查被跳過的項目。即使容器強制停靠，每個預定停靠的項目仍需設定對齊方式。",
+      "慢慢捲到 09:00 再放開。設為 `none` 時，清單會停在相鄰的整點。改成 `start`，就能停在 09:00。",
+      "如果只有快速滑動才會跳過有效的停靠點，試著在該項目設定 `scroll-snap-stop: always`。"
+    ],
+    "ja": [
+      "飛ばされる項目の設定を確認します。コンテナーでスナップを必須にしても、止めたい項目ごとに位置合わせが必要です。",
+      "09:00 までゆっくりスクロールして手を離します。`none` では前後の時刻に移動しますが、`start` にすると 09:00 でも止まります。",
+      "速くスワイプしたときだけ飛ばされるなら、その項目に `scroll-snap-stop: always` を試してください。"
+    ],
+    "cn": [
+      "先检查被跳过的项目。即使容器强制吸附，每个预定的停靠项仍需设置对齐方式。",
+      "慢慢滚到 09:00 再松手。设为 `none` 时，列表会停在相邻的整点。改为 `start` 后，就能停在 09:00。",
+      "如果只有快速滑动才会跳过有效的吸附点，可以在该项上试用 `scroll-snap-stop: always`。"
+    ],
+    "ko": [
+      "건너뛰는 항목부터 확인하세요. 컨테이너에서 스냅을 강제해도 멈출 항목마다 정렬 위치를 지정해야 합니다.",
+      "09:00까지 천천히 스크롤한 뒤 손을 떼세요. `none`에서는 앞뒤 시간에 멈춥니다. `start`로 바꾸면 09:00에도 멈출 수 있습니다.",
+      "빠르게 쓸어 넘길 때만 건너뛴다면 해당 항목에 `scroll-snap-stop: always`를 적용해 보세요."
+    ],
+    "th": [
+      "ตรวจสอบรายการที่ถูกข้าม แม้คอนเทนเนอร์จะบังคับให้สแนป ก็ต้องกำหนดแนวจัดวางให้แต่ละรายการที่ต้องการให้หยุด",
+      "ค่อย ๆ เลื่อนไปที่ 09:00 แล้วปล่อย เมื่อใช้ `none` รายการจะหยุดที่ชั่วโมงข้างเคียง เปลี่ยนเป็น `start` เพื่อให้หยุดที่ 09:00 ได้",
+      "หากข้ามจุดที่กำหนดไว้เฉพาะตอนปัดเร็ว ๆ ลองตั้ง `scroll-snap-stop: always` ให้รายการนั้น"
+    ]
+  },
+  {
+    "id": "unbreakable-url",
+    "kind": "diagnostic",
+    "property": "overflow-wrap",
+    "title": {
+      "en": "A long URL stretches a grid column",
+      "tw": "長網址撐寬了網格欄位",
+      "ja": "長い URL でグリッドの列が広がる",
+      "cn": "长网址撑宽了网格列",
+      "ko": "긴 URL 때문에 그리드 열이 늘어날 때",
+      "th": "URL ยาวดันคอลัมน์กริดให้กว้างเกิน"
+    },
+    "values": [
+      "break-word",
+      "anywhere"
+    ],
+    "before": "break-word",
+    "after": "anywhere",
+    "classes": "wrap-anywhere",
+    "html": "<div><b>URL</b><code class=\"sample\">site.test/p/zkfviqhtasudxpnef</code></div>",
+    "css": "div { display:grid; width:200px; grid-template-columns:auto 1fr; gap:8px; overflow:auto; outline:1px dashed #789; } code { font:16px/1.5 monospace; background:#d9edfa; color:#14345b; }",
+    "related": [
+      "intrinsic-sizes",
+      "word-break",
+      "grid-track-overflow"
+    ],
+    "en": [
+      "Use `overflow-wrap: anywhere` on a long URL when a grid track takes its minimum width from the text.",
+      "The address ends with an unbroken key. With `break-word` that key sets a wide minimum. With `anywhere` the grid counts extra break opportunities and the key fits on multiple lines.",
+      "Check inherited `white-space` too. A `nowrap` rule prevents these breaks."
+    ],
+    "tw": [
+      "網格欄位的最小寬度由文字決定時，可在長網址上設定 `overflow-wrap: anywhere`。",
+      "網址末尾是一串連續字元。使用 `break-word` 時，最小寬度得容納整串字元。換成 `anywhere`，網格計算寬度時會考慮額外的斷行位置，讓字串分行顯示。",
+      "也要檢查繼承的 `white-space`。若設為 `nowrap`，這些位置都無法斷行。"
+    ],
+    "ja": [
+      "グリッドの列の最小幅がテキストで決まる場合は、長い URL に `overflow-wrap: anywhere` を指定します。",
+      "URL 末尾のキーには区切りがありません。`break-word` ではキー全体の幅が必要です。`anywhere` なら途中での折り返しも最小幅の計算に含まれ、キーが複数行に収まります。",
+      "継承した `white-space` も確認しましょう。`nowrap` では折り返せません。"
+    ],
+    "cn": [
+      "网格列的最小宽度由文本决定时，可以给长网址设置 `overflow-wrap: anywhere`。",
+      "网址末尾是一串连续字符。使用 `break-word` 时，最小宽度得容纳整串字符。改为 `anywhere` 后，网格计算宽度时会考虑额外的换行位置，字符串就能分行显示。",
+      "也要检查继承的 `white-space`。如果设为 `nowrap`，这些位置都无法换行。"
+    ],
+    "ko": [
+      "텍스트가 그리드 열의 최소 너비를 결정한다면 긴 URL에 `overflow-wrap: anywhere`를 적용하세요.",
+      "주소 끝의 키에는 구분자가 없습니다. `break-word`에서는 키 전체 너비가 필요합니다. `anywhere`로 바꾸면 중간에 줄을 바꿀 수 있는 위치도 최소 너비 계산에 반영되어 키가 여러 줄에 들어갑니다.",
+      "상속된 `white-space`도 확인하세요. `nowrap`이면 줄을 바꿀 수 없습니다."
+    ],
+    "th": [
+      "หากข้อความเป็นตัวกำหนดความกว้างขั้นต่ำของคอลัมน์กริด ให้ใช้ `overflow-wrap: anywhere` กับ URL ยาว",
+      "ท้ายที่อยู่มีคีย์ที่ไม่มีตัวคั่น เมื่อใช้ `break-word` ความกว้างขั้นต่ำต้องพอดีกับคีย์ทั้งชุด ส่วน `anywhere` จะนับจุดตัดบรรทัดเพิ่มเติมตอนคำนวณความกว้าง จึงแบ่งคีย์ได้หลายบรรทัด",
+      "ตรวจค่า `white-space` ที่สืบทอดมาด้วย หากเป็น `nowrap` จะตัดบรรทัดไม่ได้"
+    ]
+  },
+  {
+    "id": "ellipsis-missing",
+    "kind": "diagnostic",
+    "property": "min-width",
+    "title": {
+      "en": "Why a flex row loses the ellipsis",
+      "tw": "Flex 列中的省略號為什麼不見了？",
+      "ja": "Flex の行で省略記号が出ない原因",
+      "cn": "为什么弹性布局中不显示省略号？",
+      "ko": "플렉스 행에서 말줄임표가 안 보일 때",
+      "th": "ทำไมจุดไข่ปลาจึงไม่แสดงในแถวเฟล็กซ์"
+    },
+    "values": [
+      "auto",
+      "0"
+    ],
+    "before": "auto",
+    "after": "0",
+    "classes": "min-w(0)",
+    "html": "<div><section class=\"sample\"><span>September field observations</span></section><b>PDF</b></div>",
+    "css": "div { display:flex; width:192px; gap:8px; overflow:auto; border:1px dashed #789; } span { display:block; white-space:nowrap; text-overflow:ellipsis; overflow:hidden; } b { background:#d9edfa; color:#14345b; }",
+    "related": [
+      "text-overflow",
+      "flex-overflow",
+      "white-space"
+    ],
+    "en": [
+      "Let the flex item shrink with `min-width: 0`. A nested label only shows its ellipsis when its own box runs out of space.",
+      "The label already clips overflow. Change the minimum width of its wrapper. The PDF badge comes into view and the label gains an ellipsis.",
+      "Inspect each flex ancestor. A second automatic minimum farther up can keep the entire row too wide."
+    ],
+    "tw": [
+      "在 Flex 項目設定 `min-width: 0`，讓它能縮小。裡面的標籤要等到自己的空間不足才會顯示省略號。",
+      "標籤已經會裁切溢出的文字。改變外層項目的最小寬度，PDF 標記就會出現，標籤尾端也會加上省略號。",
+      "逐層檢查外面的 Flex 項目。更外層的自動最小寬度仍可能把整列撐開。"
+    ],
+    "ja": [
+      "フレックスアイテムに `min-width: 0` を指定して縮められるようにします。中のラベルは自身の幅に文字が収まらないときに省略記号を表示します。",
+      "ラベルにはすでにクリップの設定があります。外側の要素の最小幅を変えると PDF バッジが見え、ラベルの末尾に省略記号が出ます。",
+      "祖先のフレックスアイテムも順に確認しましょう。さらに外側の自動最小幅が行全体を広げている場合があります。"
+    ],
+    "cn": [
+      "给弹性项设置 `min-width: 0`，允许它收缩。内部标签只有在自身空间不足时才会显示省略号。",
+      "标签已经会裁剪溢出的文字。改变外层弹性项的最小宽度，PDF 标记就会出现，标签末尾也会加上省略号。",
+      "逐层检查外面的弹性项。更外层的自动最小宽度仍可能把整行撑开。"
+    ],
+    "ko": [
+      "플렉스 항목에 `min-width: 0`을 설정해 줄어들 수 있게 하세요. 안쪽 레이블은 자체 공간이 부족해야 말줄임표를 표시합니다.",
+      "레이블은 이미 넘치는 내용을 자르도록 설정되어 있습니다. 바깥 요소의 최소 너비를 바꾸면 PDF 배지가 보이고 레이블 끝에 말줄임표가 생깁니다.",
+      "상위 플렉스 항목을 차례로 확인하세요. 더 바깥쪽 항목의 자동 최소 너비 때문에 행 전체가 넓어질 수도 있습니다."
+    ],
+    "th": [
+      "ตั้ง `min-width: 0` เพื่อให้รายการเฟล็กซ์หดได้ ป้ายข้อความด้านในจะแสดงจุดไข่ปลาก็ต่อเมื่อพื้นที่ของตัวเองไม่พอ",
+      "ป้ายตั้งให้ตัดข้อความที่ล้นไว้แล้ว ลองเปลี่ยนความกว้างขั้นต่ำของกรอบที่หุ้มป้าย จะเห็นป้าย PDF และจุดไข่ปลาท้ายข้อความ",
+      "ตรวจรายการเฟล็กซ์ที่ครอบอยู่ทีละชั้น ค่าความกว้างขั้นต่ำอัตโนมัติของชั้นนอกอาจทำให้ทั้งแถวกว้างเกินไป"
+    ]
+  },
+  {
+    "id": "multiline-cutoff",
+    "kind": "diagnostic",
+    "property": "height",
+    "title": {
+      "en": "Last line missing from a text card",
+      "tw": "卡片文字少了最後一行",
+      "ja": "カードの最後の行が見切れる",
+      "cn": "卡片文字少了最后一行",
+      "ko": "카드의 마지막 줄이 잘릴 때",
+      "th": "ข้อความบรรทัดสุดท้ายของการ์ดหายไป"
+    },
+    "values": [
+      "2.8em",
+      "auto"
+    ],
+    "before": "2.8em",
+    "after": "auto",
+    "classes": "h-auto",
+    "html": "<article class=\"sample\">North Pier<br>Gate B<br>Board by 16:40</article>",
+    "css": "article { width:170px; overflow:hidden; line-height:1.4; padding-inline:8px; background:#dce8fc; color:#173454; }",
+    "related": [
+      "line-height",
+      "overflow",
+      "text-overflow"
+    ],
+    "en": [
+      "Remove the fixed height when a card must show the entire message. Hidden overflow can silently clip complete lines.",
+      "A height of `2.8em` fits two lines at a line height of `1.4`. Switch to `auto` to reveal the boarding deadline.",
+      "If cards should match when short, set a minimum height. Test longer translations at increased text size before limiting the content."
+    ],
+    "tw": [
+      "卡片必須顯示完整訊息時，請移除固定高度。隱藏溢出內容可能整行裁掉文字，畫面上卻沒有提示。",
+      "行高為 `1.4` 時，`2.8em` 的高度正好容納兩行。切換成 `auto` 就能看到登船截止時間。",
+      "若希望短卡片等高，可設定最小高度。限制內容前，先放大文字測試較長的譯文。"
+    ],
+    "ja": [
+      "メッセージをすべて表示するには、カードの高さを固定しないようにします。はみ出しを隠すと行ごと消えても気づきにくくなります。",
+      "行の高さが `1.4` なら `2.8em` にはちょうど 2 行入ります。`auto` に切り替えると乗船の締め切り時刻が現れます。",
+      "短いカードの高さをそろえるには最小の高さを指定します。表示量を制限する前に、長い訳文を大きな文字で試しましょう。"
+    ],
+    "cn": [
+      "卡片必须显示完整消息时，请移除固定高度。隐藏溢出内容可能裁掉整行文字，画面上却没有提示。",
+      "行高为 `1.4` 时，`2.8em` 的高度正好容纳两行。切换成 `auto` 就能看到登船截止时间。",
+      "若希望短卡片等高，可以设置最小高度。限制内容前，先放大文字测试较长的译文。"
+    ],
+    "ko": [
+      "메시지 전체를 보여 줘야 한다면 카드의 고정 높이를 제거하세요. 넘치는 부분을 숨기면 아무 표시 없이 한 줄이 통째로 사라질 수 있습니다.",
+      "줄 높이가 `1.4`면 `2.8em`에 두 줄이 딱 맞습니다. `auto`로 바꾸면 승선 마감 시간이 나타납니다.",
+      "짧은 카드의 높이를 맞추려면 최소 높이를 설정하세요. 내용 길이를 제한하기 전에 글자를 키워 긴 번역문을 확인하세요."
+    ],
+    "th": [
+      "หากต้องแสดงข้อความครบ ให้ยกเลิกความสูงคงที่ของการ์ด การซ่อนส่วนที่ล้นอาจตัดข้อความไปทั้งบรรทัดโดยไม่มีสัญญาณเตือน",
+      "เมื่อความสูงบรรทัดเป็น `1.4` พื้นที่สูง `2.8em` จะพอดีสองบรรทัด เปลี่ยนเป็น `auto` เพื่อดูเวลาสุดท้ายที่ขึ้นเรือได้",
+      "หากต้องการให้การ์ดข้อความสั้นสูงเท่ากัน ให้กำหนดความสูงขั้นต่ำ ลองขยายตัวอักษรของคำแปลที่ยาวก่อนจำกัดเนื้อหา"
+    ]
+  },
+  {
+    "id": "font-fallback-shift",
+    "kind": "diagnostic",
+    "property": "font-family",
+    "title": {
+      "en": "Text reflows when the web font loads",
+      "tw": "網頁字型載入後文字重新換行",
+      "ja": "ウェブフォントの読み込みで改行位置が変わる",
+      "cn": "网页字体加载后文字重新换行",
+      "ko": "웹 폰트가 로드되면 줄바꿈이 달라질 때",
+      "th": "ข้อความตัดบรรทัดใหม่เมื่อโหลดเว็บฟอนต์"
+    },
+    "values": [
+      "monospace",
+      "sans-serif"
+    ],
+    "before": "monospace",
+    "after": "sans-serif",
+    "classes": "(font-family:sans-serif)",
+    "html": "<section><div class=\"sample\">Little lilac lilies</div><hr></section>",
+    "css": "section { width:156px; } div { font-size:18px; line-height:1.4; } hr { border:0; height:4px; background:#4888b8; }",
+    "related": [
+      "line-height",
+      "font-family",
+      "font-size"
+    ],
+    "en": [
+      "Choose a fallback with similar character widths to the web font. Even with fixed line spacing, a change in width can add a line.",
+      "Switch between local font families to simulate a font swap. Compare where the blue line sits below the narrow letters. Results depend on installed fonts.",
+      "Throttle the network and inspect rendered fonts before and after loading. Use `size-adjust` on a fallback face to tune its scale."
+    ],
+    "tw": [
+      "選用字元寬度接近網頁字型的備援字型。即使行距固定，字寬改變也可能多出一行。",
+      "切換本機字型來模擬替換過程。觀察這串窄字母下方的藍線位置，結果會隨已安裝的字型而異。",
+      "限制網路速度，比較載入前後實際渲染的字型。可在備援字型的定義中使用 `size-adjust` 微調比例。"
+    ],
+    "ja": [
+      "ウェブフォントと文字幅が近い代替フォントを選びます。行の高さを固定しても、文字幅が変わると行が増えることがあります。",
+      "端末のフォントを切り替えて置き換えを再現します。幅の狭い文字の下にある青い線の位置を比べましょう。結果は端末のフォントによって異なります。",
+      "通信速度を制限し、読み込みの前後で描画に使われるフォントを確認します。代替フォントの定義に `size-adjust` を指定すると倍率を調整できます。"
+    ],
+    "cn": [
+      "选择字符宽度接近网页字体的备用字体。即使行高固定，字宽改变也可能多出一行。",
+      "切换本地字体来模拟替换过程。观察这串窄字母下方的蓝线位置，结果会随已安装的字体而异。",
+      "限制网速，比较加载前后实际渲染的字体。可以在备用字体的定义中使用 `size-adjust` 微调比例。"
+    ],
+    "ko": [
+      "웹 폰트와 글자 너비가 비슷한 대체 글꼴을 고르세요. 줄 높이가 고정되어 있어도 글자 너비가 달라지면 한 줄이 더 생길 수 있습니다.",
+      "기기에 있는 글꼴을 바꿔 폰트 교체를 재현하세요. 폭이 좁은 글자 아래 파란 선의 위치를 비교해 보세요. 설치된 글꼴에 따라 결과가 다릅니다.",
+      "네트워크 속도를 제한하고 로드 전후에 실제로 렌더링된 글꼴을 확인하세요. 대체 글꼴 정의에서 `size-adjust`로 배율을 조정할 수 있습니다."
+    ],
+    "th": [
+      "เลือกฟอนต์สำรองที่มีความกว้างตัวอักษรใกล้กับเว็บฟอนต์ แม้ความสูงบรรทัดจะคงที่ แต่ความกว้างที่เปลี่ยนไปอาจทำให้เพิ่มอีกบรรทัด",
+      "สลับตระกูลฟอนต์ในเครื่องเพื่อจำลองการเปลี่ยนฟอนต์ เปรียบเทียบตำแหน่งเส้นสีฟ้าใต้กลุ่มตัวอักษรแคบ ผลขึ้นอยู่กับฟอนต์ที่ติดตั้ง",
+      "จำกัดความเร็วเครือข่ายแล้วดูฟอนต์ที่แสดงจริงก่อนและหลังโหลด ใช้ `size-adjust` ในการประกาศฟอนต์สำรองเพื่อปรับสัดส่วน"
+    ]
+  },
+  {
+    "id": "line-height-inheritance",
+    "kind": "diagnostic",
+    "property": "line-height",
+    "title": {
+      "en": "Why a large heading inherits tight lines",
+      "tw": "大標題繼承行高後為什麼擠在一起？",
+      "ja": "見出しが行の高さを継承すると行間が詰まる理由",
+      "cn": "大标题继承行高后为什么挤在一起？",
+      "ko": "큰 제목이 줄 높이를 상속받으면 줄이 붙는 이유",
+      "th": "ทำไมหัวข้อใหญ่จึงมีบรรทัดชิดกันเมื่อสืบทอดความสูงบรรทัด"
+    },
+    "values": [
+      "150%",
+      "1.5"
+    ],
+    "before": "150%",
+    "after": "1.5",
+    "classes": "(line-height:1.5)",
+    "html": "<section class=\"sample\">04 / 12<div>Spring<br>opening</div></section>",
+    "css": "section { font-size:14px; } div { font-size:32px; font-weight:700; }",
+    "related": [
+      "inheritance",
+      "font-size",
+      "line-height"
+    ],
+    "en": [
+      "Use a unitless line height on a parent with mixed text sizes. A percentage becomes a length before the children inherit it.",
+      "At `150%` the 14px parent passes 21px to the 32px heading. With `1.5` the heading gets 48px while the date stays at 21px.",
+      "Check the computed value on both elements. A later `font` shorthand can reset line height to `normal`."
+    ],
+    "tw": [
+      "父元素內含不同字級時，行高建議用不帶單位的數值。百分比會先換算成長度才由子元素繼承。",
+      "設為 `150%` 時，14px 的父元素把 21px 的行高傳給 32px 的標題。改用 `1.5`，標題行高變成 48px，日期仍是 21px。",
+      "檢查兩個元素的計算值。後面的 `font` 簡寫可能會將行高重設為 `normal`。"
+    ],
+    "ja": [
+      "文字サイズが混在する親要素には単位のない行の高さを指定します。割合で指定すると、長さに換算されてから子に継承されます。",
+      "`150%` では親の文字サイズ 14px から求めた 21px が、文字サイズ 32px の見出しにも渡ります。`1.5` にすると見出しは 48px、日付は 21px のままです。",
+      "両方の要素の計算値を確認しましょう。後から指定した `font` 一括指定で行の高さが `normal` に戻ることがあります。"
+    ],
+    "cn": [
+      "父元素内有不同字号时，行高建议用不带单位的数值。百分比会先换算为长度再由子元素继承。",
+      "设为 `150%` 时，14px 的父元素把 21px 的行高传给 32px 的标题。改用 `1.5` 后标题行高变为 48px，日期仍是 21px。",
+      "检查两个元素的计算值。后面的 `font` 简写可能会把行高重置为 `normal`。"
+    ],
+    "ko": [
+      "글자 크기가 섞인 부모 요소에는 단위 없는 줄 높이를 지정하세요. 백분율은 길이로 계산된 뒤 자식에게 상속됩니다.",
+      "`150%`에서는 14px 부모가 32px 제목에 줄 높이 21px을 전달합니다. `1.5`로 바꾸면 제목은 48px이 되고 날짜는 21px을 유지합니다.",
+      "두 요소의 계산값을 확인하세요. 뒤에 나오는 `font` 단축 속성이 줄 높이를 `normal`로 초기화할 수 있습니다."
+    ],
+    "th": [
+      "ใช้ความสูงบรรทัดแบบไม่มีหน่วยกับองค์ประกอบแม่ที่มีข้อความหลายขนาด ค่าเปอร์เซ็นต์จะแปลงเป็นความยาวก่อนส่งต่อให้ลูก",
+      "เมื่อใช้ `150%` แม่ที่มีตัวอักษร 14px จะส่งความสูง 21px ให้หัวข้อขนาด 32px เปลี่ยนเป็น `1.5` แล้วหัวข้อจะได้ 48px ส่วนวันที่ยังอยู่ที่ 21px",
+      "ตรวจค่าที่คำนวณได้ของทั้งสององค์ประกอบ การใช้ `font` แบบย่อในภายหลังอาจทำให้ความสูงบรรทัดกลับเป็น `normal`"
+    ]
+  },
+  {
+    "id": "spaces-disappear",
+    "kind": "diagnostic",
+    "property": "white-space",
+    "title": {
+      "en": "Indentation disappears in a code sample",
+      "tw": "程式碼範例的縮排消失了",
+      "ja": "コード例のインデントが消える",
+      "cn": "代码示例中的缩进消失了",
+      "ko": "코드 예제에서 들여쓰기가 사라질 때",
+      "th": "โค้ดตัวอย่างไม่แสดงการเยื้อง"
+    },
+    "values": [
+      "normal",
+      "pre"
+    ],
+    "before": "normal",
+    "after": "pre",
+    "classes": "whitespace-pre",
+    "html": "<code class=\"sample\">if (ok) {&#10;    save()&#10;}</code>",
+    "css": "code { display:block; width:180px; overflow:auto; padding:8px; background:#deecfa; color:#173454; font:16px/1.5 monospace; }",
+    "related": [
+      "white-space",
+      "word-spacing"
+    ],
+    "en": [
+      "Use `white-space: pre` for code whose original lines must stay intact. The HTML code element alone still collapses ordinary spaces.",
+      "Change the whitespace rule. The braces separate onto different lines and four spaces appear before `save()`.",
+      "Inspect the text node if indentation is still missing. CSS cannot restore whitespace removed by a formatter or template."
+    ],
+    "tw": [
+      "程式碼需要保留原始分行時，請使用 `white-space: pre`。單用 HTML 的 code 元素，連續空格仍會合併。",
+      "切換空白處理方式。左右大括號會分到不同行，`save()` 前面也會出現四個空格。",
+      "若還是沒有縮排，請檢查文字節點。CSS 無法還原格式化工具或範本移除的空白。"
+    ],
+    "ja": [
+      "コードの改行をそのまま残すには `white-space: pre` を使います。HTML の code 要素だけでは連続する空白がまとめられます。",
+      "空白の扱いを変えると、開き波括弧と閉じ波括弧が別の行に分かれ、`save()` の前に空白が 4 つ現れます。",
+      "まだ字下げされない場合はテキストノードを確認します。整形ツールやテンプレートが削った空白は CSS で復元できません。"
+    ],
+    "cn": [
+      "代码需要保留原始分行时，请使用 `white-space: pre`。单用 HTML 的 code 元素，连续空格仍会合并。",
+      "切换空白处理方式。左右大括号会分到不同行，`save()` 前面也会出现四个空格。",
+      "若仍然没有缩进，请检查文本节点。CSS 无法还原格式化工具或模板移除的空白。"
+    ],
+    "ko": [
+      "코드의 원래 줄바꿈을 유지하려면 `white-space: pre`를 사용하세요. HTML code 요소만 사용하면 연속된 공백이 하나로 합쳐집니다.",
+      "공백 처리 방식을 바꾸면 여는 중괄호와 닫는 중괄호가 서로 다른 줄로 나뉘고 `save()` 앞에 공백 네 개가 나타납니다.",
+      "여전히 들여쓰기가 없다면 텍스트 노드를 확인하세요. 포매터나 템플릿이 지운 공백은 CSS로 복구할 수 없습니다."
+    ],
+    "th": [
+      "ใช้ `white-space: pre` เพื่อเก็บการขึ้นบรรทัดตามโค้ดต้นฉบับ การใช้แค่แท็ก code ใน HTML ยังทำให้ช่องว่างติดกันถูกรวมเป็นช่องเดียว",
+      "เปลี่ยนวิธีจัดการช่องว่าง วงเล็บปีกกาเปิดและปิดจะแยกบรรทัด และจะเห็นช่องว่างสี่ช่องหน้า `save()`",
+      "หากยังไม่มีการเยื้อง ให้ตรวจโหนดข้อความ CSS ไม่สามารถคืนช่องว่างที่ตัวจัดรูปแบบหรือเทมเพลตลบออกไปแล้ว"
+    ]
+  },
+  {
+    "id": "rtl-punctuation",
+    "kind": "diagnostic",
+    "property": "direction",
+    "title": {
+      "en": "Punctuation appears on the wrong side of Arabic text",
+      "tw": "阿拉伯文的標點跑到另一端",
+      "ja": "アラビア語の句読点が逆側に出る",
+      "cn": "阿拉伯文的标点跑到另一端",
+      "ko": "아랍어 문장의 문장 부호가 반대쪽에 표시될 때",
+      "th": "เครื่องหมายวรรคตอนภาษาอาหรับอยู่ผิดด้าน"
+    },
+    "values": [
+      "ltr",
+      "rtl"
+    ],
+    "before": "ltr",
+    "after": "rtl",
+    "classes": "(direction:rtl)",
+    "html": "<div class=\"sample\" lang=\"ar\">مرحبًا بالعالم!</div>",
+    "css": "div { width:200px; text-align:center; font-size:24px; border:1px dashed #789; }",
+    "related": [
+      "bidi-isolation",
+      "text-align"
+    ],
+    "en": [
+      "Set the paragraph’s base direction to match its language. A trailing exclamation mark takes its position from the surrounding directional context.",
+      "Switch to `rtl`. The mark moves to the left end of the greeting even though the line stays centered.",
+      "Use the HTML `dir` attribute for real content. For text supplied by users, `dir=\"auto\"` can infer direction from the first strongly directional character."
+    ],
+    "tw": [
+      "請依語言設定段落的基礎書寫方向。句尾驚嘆號的位置會受到周圍文字方向的影響。",
+      "切換到 `rtl`。整行仍然置中，驚嘆號卻會移到問候語的左端。",
+      "正式內容請使用 HTML 的 `dir` 屬性。使用者輸入的文字可用 `dir=\"auto\"`，依第一個有明確方向的字元判定方向。"
+    ],
+    "ja": [
+      "段落の基本方向を言語に合わせます。文末の感嘆符の位置は周囲の文字の方向に左右されます。",
+      "`rtl` に切り替えます。行は中央にそろったまま、感嘆符があいさつの左端に移ります。",
+      "実際のコンテンツには HTML の `dir` 属性を使います。ユーザーが入力した文には `dir=\"auto\"` を使うと、最初に現れる強い方向性を持つ文字から方向を判定できます。"
+    ],
+    "cn": [
+      "请根据语言设置段落的基础书写方向。句尾感叹号的位置会受到周围文字方向的影响。",
+      "切换到 `rtl`。整行仍然居中，感叹号却会移到问候语的左端。",
+      "实际内容请使用 HTML 的 `dir` 属性。用户输入的文本可用 `dir=\"auto\"`，根据首个具有明确方向的字符判断方向。"
+    ],
+    "ko": [
+      "언어에 맞게 단락의 기본 방향을 설정하세요. 문장 끝 느낌표의 위치는 주변 글자의 방향에 영향을 받습니다.",
+      "`rtl`로 바꾸세요. 줄은 가운데 정렬된 채 느낌표가 인사말 왼쪽 끝으로 이동합니다.",
+      "실제 콘텐츠에는 HTML `dir` 속성을 사용하세요. 사용자가 입력한 문장은 `dir=\"auto\"`로 방향성이 뚜렷한 첫 글자에서 방향을 판단할 수 있습니다."
+    ],
+    "th": [
+      "กำหนดทิศทางหลักของย่อหน้าให้ตรงกับภาษา ตำแหน่งของเครื่องหมายอัศเจรีย์ท้ายประโยคขึ้นอยู่กับทิศทางของข้อความโดยรอบ",
+      "เปลี่ยนเป็น `rtl` เครื่องหมายจะย้ายไปด้านซ้ายสุดของคำทักทาย แม้ทั้งบรรทัดยังจัดกึ่งกลาง",
+      "เนื้อหาจริงควรใช้แอตทริบิวต์ `dir` ของ HTML สำหรับข้อความจากผู้ใช้ `dir=\"auto\"` จะดูทิศทางจากอักขระตัวแรกที่มีทิศทางชัดเจน"
+    ]
+  },
+  {
+    "id": "underline-collision",
+    "kind": "diagnostic",
+    "property": "text-decoration-skip-ink",
+    "title": {
+      "en": "Underlines cross the tails of letters",
+      "tw": "底線穿過字母下緣",
+      "ja": "下線が文字の下部と重なる",
+      "cn": "下划线穿过字母下缘",
+      "ko": "밑줄이 글자 아래쪽과 겹칠 때",
+      "th": "เส้นใต้ทับส่วนหางของตัวอักษร"
+    },
+    "values": [
+      "none",
+      "auto"
+    ],
+    "before": "none",
+    "after": "auto",
+    "classes": "(text-decoration-skip-ink:auto)",
+    "html": "<span class=\"sample\">gyp jq</span>",
+    "css": "span { font:40px/1.6 serif; text-decoration:underline 3px #d75c31; text-underline-offset:2px; }",
+    "related": [
+      "text-underline-offset",
+      "text-decoration-thickness"
+    ],
+    "en": [
+      "Allow the browser to interrupt an underline where it meets a glyph. This keeps the tails of letters legible.",
+      "Watch the orange stroke below g and y. With `auto`, small gaps can open on either side of each descending stroke.",
+      "If the design needs one continuous line, increase the underline offset instead. Check the result with the actual typeface."
+    ],
+    "tw": [
+      "允許瀏覽器在底線碰到字形時留出空隙，讓字母往下延伸的筆畫清晰可辨。",
+      "觀察 g 和 y 下方的橘線。設為 `auto` 時，往下延伸的筆畫兩側可能會出現小空隙。",
+      "若設計需要連續的底線，可以加大底線偏移量，再用實際字型確認效果。"
+    ],
+    "ja": [
+      "文字と重なる部分で下線を途切れさせると、下に伸びる筆画を読み取りやすくできます。",
+      "g と y の下のオレンジ色の線を見てください。`auto` にすると、下に伸びる筆画の両側に小さな隙間ができることがあります。",
+      "下線をつなげたままにするなら、文字と下線の距離を広げます。実際に使う書体で確認しましょう。"
+    ],
+    "cn": [
+      "允许浏览器在下划线碰到字形时留出空隙，让字母向下延伸的笔画清晰可辨。",
+      "观察 g 和 y 下方的橙色线条。设为 `auto` 时，向下延伸的笔画两侧可能出现小空隙。",
+      "如果设计需要连续的下划线，可以增大下划线偏移量，再用实际字体确认效果。"
+    ],
+    "ko": [
+      "밑줄이 글자와 만나는 곳에서 브라우저가 선을 끊도록 허용하면 아래로 뻗은 획을 읽기 쉽습니다.",
+      "g와 y 아래의 주황색 선을 보세요. `auto`로 바꾸면 아래로 뻗은 획 양옆에 작은 틈이 생길 수 있습니다.",
+      "밑줄이 계속 이어져야 한다면 밑줄 간격을 더 벌리세요. 실제 사용할 글꼴로 확인하세요."
+    ],
+    "th": [
+      "ให้เบราว์เซอร์เว้นช่วงเส้นใต้ตรงที่ชนตัวอักษรเพื่อให้เห็นส่วนหางชัดขึ้น",
+      "สังเกตเส้นสีส้มใต้ g และ y เมื่อใช้ `auto` อาจมีช่องว่างเล็ก ๆ ทั้งสองด้านของเส้นตัวอักษรที่ยื่นลงมา",
+      "หากต้องการเส้นต่อเนื่อง ให้เพิ่มระยะห่างของเส้นใต้ แล้วตรวจด้วยแบบอักษรที่ใช้จริง"
+    ]
+  },
+  {
+    "id": "font-weight-unchanged",
+    "kind": "diagnostic",
+    "property": "font-weight",
+    "title": {
+      "en": "A bold heading still has a light label",
+      "tw": "標題加粗了，裡面的標籤卻沒變",
+      "ja": "太字の見出しの中でラベルだけ細い",
+      "cn": "标题加粗了，里面的标签却没变",
+      "ko": "제목을 굵게 해도 안쪽 레이블이 가늘 때",
+      "th": "หัวข้อเป็นตัวหนาแต่ป้ายข้างในยังบาง"
+    },
+    "values": [
+      "400",
+      "inherit"
+    ],
+    "before": "400",
+    "after": "inherit",
+    "classes": "(font-weight:inherit)",
+    "html": "<div>Zone <span class=\"sample\">A3</span></div>",
+    "css": "div { font-size:32px; font-weight:700; } span { color:#3985cb; }",
+    "related": [
+      "font-weight",
+      "inheritance",
+      "font-variation-settings"
+    ],
+    "en": [
+      "Inspect the label’s own weight. An explicit weight on a child takes precedence over the value it would otherwise inherit.",
+      "Zone already uses 700. Change A3 from `400` to `inherit` and compare stroke thickness. Both now request the same weight.",
+      "If both compute to 700 but still look different, compare their rendered fonts. A missing glyph can come from a fallback family."
+    ],
+    "tw": [
+      "先檢查標籤自己的字重。子元素一旦指定字重，就會優先採用該值。",
+      "Zone 的字重已是 700。把 A3 從 `400` 改成 `inherit`，比較筆畫粗細。兩者現在都要求相同的字重。",
+      "若計算值都是 700，粗細卻仍有差別，請比較實際渲染的字型。缺少的字形可能來自備援字型。"
+    ],
+    "ja": [
+      "ラベル自身の太さを確認します。子要素で太さを明示すると、継承されるはずの値より優先されます。",
+      "Zone の太さは 700 です。A3 を `400` から `inherit` に変えて線の太さを比べましょう。どちらも同じ太さを要求します。",
+      "計算値が両方とも 700 なのに違って見える場合は、描画に使われたフォントを比べます。足りない字形は代替フォントから補われることがあります。"
+    ],
+    "cn": [
+      "先检查标签自身的字重。子元素一旦指定字重，就会优先采用该值。",
+      "Zone 的字重已是 700。把 A3 从 `400` 改为 `inherit`，比较笔画粗细。两者现在都请求相同的字重。",
+      "如果计算值都是 700，粗细却仍有差别，请比较实际渲染的字体。缺少的字形可能来自备用字体。"
+    ],
+    "ko": [
+      "레이블 자체의 굵기부터 확인하세요. 자식에 굵기를 직접 지정하면 상속받을 값보다 우선합니다.",
+      "Zone의 굵기는 이미 700입니다. A3를 `400`에서 `inherit`로 바꾸고 획 굵기를 비교하세요. 이제 둘 다 같은 굵기를 요청합니다.",
+      "계산값이 모두 700인데도 다르게 보이면 실제로 렌더링된 글꼴을 비교하세요. 빠진 글자는 대체 글꼴에서 가져올 수 있습니다."
+    ],
+    "th": [
+      "ตรวจน้ำหนักตัวอักษรของป้ายเองก่อน ค่าที่กำหนดให้ลูกโดยตรงจะมีผลก่อนค่าที่สืบทอดมา",
+      "Zone ใช้น้ำหนัก 700 อยู่แล้ว ลองเปลี่ยน A3 จาก `400` เป็น `inherit` แล้วเทียบความหนาของเส้น ทั้งคู่จะขอน้ำหนักเดียวกัน",
+      "หากทั้งคู่มีค่าที่คำนวณได้เป็น 700 แต่ยังดูต่างกัน ให้เทียบฟอนต์ที่แสดงจริง ตัวอักษรที่ขาดอาจมาจากฟอนต์สำรอง"
+    ]
+  }
+]

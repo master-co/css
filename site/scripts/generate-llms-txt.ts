@@ -11,6 +11,9 @@ import { generateReference, referencePath, localizeReferenceMarkdown } from '../
 import { guideOverviewMarkdown } from '../utils/guide-overview'
 import { localizedGuideCategories, publishedLocalizedDocument } from '../utils/localized-content'
 import { writeArticleMarkdownExports } from './article-exports'
+import { articles, describe, local } from '../learn/catalog'
+import { articleMarkdown } from '../learn/markdown'
+import { expandLesson } from '../utils/learn-content'
 import { translateSite } from '../utils/translations'
 import sharedTranslations from '@master/internal-site/common/translations.js'
 import { productDescription } from '../utils/product-description'
@@ -171,6 +174,7 @@ export function renderLlmsFull(pages: { url: string; body: string }[], siteUrl =
 }
 
 function sectionTitle(section: string): string {
+  if (section === 'learn-css') return 'Learn CSS'
   return section
     .split('-')
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
@@ -242,7 +246,8 @@ export async function loadPages(localeRoot: string, locale = DEFAULT_LOCALE, { s
       url: pageUrl(rel, locale),
       title: metadataTitle(metadata.title) || deriveTitle(rawBody, lastSegment),
       description: metadata.description,
-      body: normalizeRoutePath(rel) === 'guide'
+      body: segments[0] === 'learn-css' ? cleanMdx(expandLesson(rawBody, locale))
+        : normalizeRoutePath(rel) === 'guide'
         ? guideOverviewMarkdown(await localizedGuideCategories(path.resolve(localeRoot, '..'), JSON.parse(await readFile(path.join(localeRoot, '../.categories/guide.json'), 'utf8')), locale, { skipMissing }), text => translateSite(locale, text))
         : normalizeRoutePath(rel) === 'guide/syntax-tutorial'
         ? (await syntaxTutorialContent(path.resolve(localeRoot, '..'), locale)).markdown
@@ -259,6 +264,15 @@ export async function loadPages(localeRoot: string, locale = DEFAULT_LOCALE, { s
     })
   }
   for (const page of pages) page.body = localizedMarkdownLinks(page.body, locale)
+  if (path.resolve(localeRoot) === fileURLToPath(new URL('../content', import.meta.url))) {
+    for (const article of articles) {
+      const { url, title, description } = describe(article, locale)
+      pages.push({
+        file: path.resolve(localeRoot, '../learn', article.file), section: 'learn-css',
+        title, description, url: local(locale, url), body: articleMarkdown(article, locale)
+      })
+    }
+  }
   return pages
 }
 

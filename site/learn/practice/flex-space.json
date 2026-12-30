@@ -1,0 +1,176 @@
+[
+  {
+    "id": "flex-free-space",
+    "kind": "principle",
+    "property": "flex-grow",
+    "before": "1",
+    "after": "3",
+    "classes": "grow(3)",
+    "values": [
+      "1",
+      "3"
+    ],
+    "html": "<section><b>A</b><b class=\"sample\">B</b></section>",
+    "css": "section { display:flex; width:200px; } b { flex-basis:40px; background:#cbdffa; color:#133352; } b:first-child { flex-grow:1; } b:last-child { background:#dcd2fd; }",
+    "related": [
+      "flex-basis",
+      "flex-negative-space",
+      "flex-grow-unequal"
+    ],
+    "source": "https://drafts.csswg.org/css-flexbox/#resolve-flexible-lengths",
+    "title": {
+      "en": "Dividing positive free space in Flexbox",
+      "tw": "Flexbox 如何分配剩餘空間？",
+      "cn": "Flexbox 怎样分配剩余空间？",
+      "ja": "Flexbox で余った幅を分ける",
+      "ko": "플렉스에서 남는 공간 나누기",
+      "th": "แบ่งพื้นที่เหลือใน Flexbox"
+    },
+    "en": [
+      "Grow factors share the free space left after the bases. Here both bases are 40px, leaving 120px to divide.",
+      "With equal factors each box gets 60px extra. Set B to 3. The 120px splits into 30px and 90px, producing widths of 70px and 130px.",
+      "The ratio applies to the extra space. For a ratio of final widths, test equal zero bases and check minimum sizes too."
+    ],
+    "tw": [
+      "成長係數分配扣除基準尺寸後的空間。兩項各以 40px 起算，剩下 120px。",
+      "係數相等時各多 60px。把 B 設成 3，120px 會分成 30px 和 90px，最後寬度是 70px 和 130px。",
+      "比例用在額外空間。若要讓最終寬度符合比例，可把基準都設成零，再檢查最小尺寸。"
+    ],
+    "cn": [
+      "增长系数分配扣除基准尺寸后的空间。两项都从 40px 起算，剩下 120px。",
+      "系数相等时各多 60px。将 B 调到 3，120px 会分成 30px 和 90px，最终宽度是 70px 和 130px。",
+      "比例用于额外空间。若要让最终宽度符合比例，可把基准都设为零，再检查最小尺寸。"
+    ],
+    "ja": [
+      "伸長係数は基準サイズを引いた残りを分けます。ここでは二つとも 40px が基準で、残りは 120px です。",
+      "係数が同じなら 60px ずつ増えます。B を 3 にすると 120px が 30px と 90px に分かれ、幅は 70px と 130px になります。",
+      "比率が効くのは増分です。最終幅を比率で決めたい場合は基準を両方ゼロにして最小幅も確認します。"
+    ],
+    "ko": [
+      "증가 비율은 기본 크기를 뺀 공간에 적용됩니다. 두 항목이 각각 40px에서 시작해 120px이 남습니다.",
+      "비율이 같으면 60px씩 늘어납니다. B를 3으로 설정하면 120px이 30px과 90px로 나뉘어 너비가 70px과 130px이 됩니다.",
+      "비율은 늘어나는 공간에 적용됩니다. 최종 너비를 비율에 맞추려면 두 기본 크기를 0으로 두고 최소 크기도 확인하세요."
+    ],
+    "th": [
+      "ตัวคูณการขยายใช้แบ่งพื้นที่หลังหักขนาดฐาน ทั้งสองรายการเริ่มจาก 40px จึงเหลือให้แบ่ง 120px",
+      "เมื่อเท่ากันแต่ละกล่องได้เพิ่ม 60px ตั้ง B เป็น 3 แล้ว 120px จะแบ่งเป็น 30px กับ 90px ได้ความกว้างสุดท้าย 70px กับ 130px",
+      "สัดส่วนนี้ใช้กับพื้นที่ที่เพิ่ม หากต้องการให้ความกว้างสุดท้ายเป็นไปตามสัดส่วน ให้ลองตั้งฐานทั้งคู่เป็นศูนย์และตรวจขนาดขั้นต่ำ"
+    ]
+  },
+  {
+    "id": "flex-negative-space",
+    "kind": "principle",
+    "property": "flex-shrink",
+    "before": "1",
+    "after": "0",
+    "classes": "shrink(0)",
+    "values": [
+      "1",
+      "0"
+    ],
+    "html": "<section><b>A</b><i class=\"sample\">B</i></section>",
+    "css": "section { display:flex; width:180px; } b,i { min-width:0; color:#153e64; background:#cce5fb; } b { flex-basis:160px; } i { flex-basis:80px; background:#cbecdf; }",
+    "related": [
+      "flex-shrink",
+      "flex-free-space",
+      "min-width"
+    ],
+    "source": "https://drafts.csswg.org/css-flexbox/#scaled-flex-shrink-factor",
+    "title": {
+      "en": "Why equal shrink factors lose different amounts",
+      "tw": "收縮係數相同，為什麼縮小的幅度不同？",
+      "cn": "收缩系数相同，为什么缩小幅度不同？",
+      "ja": "縮小係数が同じでも縮む量が違う理由",
+      "ko": "축소 비율이 같은데 줄어드는 양이 다른 이유",
+      "th": "ทำไมตัวคูณการหดเท่ากันแต่หดไม่เท่ากัน"
+    },
+    "en": [
+      "Flexbox weights a shrink factor by the item’s inner flex base size. The larger of two unequal bases can absorb more of a deficit.",
+      "The bases total 240px inside 180px. A loses 40px and B loses 20px. Protect B with zero and A takes the entire 60px reduction.",
+      "An item reaching its minimum freezes. Test a long label with the default minimum before assuming the same arithmetic will hold."
+    ],
+    "tw": [
+      "Flexbox 會依項目的內部彈性基準尺寸加權收縮係數。基準較大的項目可能承擔更多不足的空間。",
+      "基準合計 240px，容器只有 180px。A 縮掉 40px，B 縮掉 20px。把 B 設為零後，60px 全由 A 承擔。",
+      "項目碰到最小尺寸就會停止縮小。先用預設最小尺寸和長標籤測試，再套用相同算法。"
+    ],
+    "cn": [
+      "Flexbox 按项目的内部弹性基准尺寸给收缩系数加权。基准更大的项目可能分摊更多空间缺口。",
+      "基准合计 240px，容器只有 180px。A 缩小 40px，B 缩小 20px。把 B 设为零后，60px 全由 A 承担。",
+      "项目达到最小尺寸时会停止收缩。先用默认最小尺寸和长标签测试，再套用同样的算法。"
+    ],
+    "ja": [
+      "Flexbox は各項目の内側のフレックス基準サイズで縮小係数を重み付けします。基準が大きい項目ほど多く縮む場合があります。",
+      "基準の合計は 240px で、枠は 180px です。A が 40px、B が 20px 縮みます。B をゼロにすると A だけが 60px 縮みます。",
+      "最小サイズに達した項目は固定されます。既定の最小サイズで長いラベルを試し、計算どおりか確認します。"
+    ],
+    "ko": [
+      "플렉스는 안쪽 기본 크기로 축소 비율에 가중치를 줍니다. 기본 크기가 큰 항목이 부족한 공간을 더 많이 부담할 수 있습니다.",
+      "기본 크기의 합은 240px이고 컨테이너는 180px입니다. A가 40px, B가 20px 줄어듭니다. B를 0으로 두면 A만 60px 줄어듭니다.",
+      "최소 크기에 도달한 항목은 고정됩니다. 긴 레이블에 기본 최소 크기를 적용해 계산이 맞는지 확인하세요."
+    ],
+    "th": [
+      "Flexbox ถ่วงน้ำหนักตัวคูณการหดด้วยขนาดฐานด้านในของรายการ รายการที่มีฐานใหญ่จึงอาจรับส่วนที่ขาดมากกว่า",
+      "ฐานรวม 240px ในกรอบ 180px ทำให้ A หด 40px และ B หด 20px เมื่อตั้ง B เป็นศูนย์ A จะรับส่วนที่ลดทั้งหมด 60px",
+      "รายการที่ถึงขนาดขั้นต่ำจะหยุดหด ลองใช้ป้ายยาวกับขนาดขั้นต่ำเริ่มต้นก่อนใช้สูตรเดิม"
+    ]
+  },
+  {
+    "id": "flex-cross-axis",
+    "kind": "principle",
+    "property": "flex-direction",
+    "before": "row",
+    "after": "column",
+    "classes": "flex-col",
+    "values": [
+      "row",
+      "column"
+    ],
+    "html": "<section class=\"sample\"><b>A</b><b>B</b></section>",
+    "css": "section { display:flex; align-items:flex-end; gap:6px; width:180px; height:112px; outline:1px dashed #698cb6; } b { padding:6px; color:#1c3653; background:#d3e9fc; }",
+    "related": [
+      "align-items",
+      "justify-content",
+      "writing-axes"
+    ],
+    "source": "https://drafts.csswg.org/css-flexbox/#box-model",
+    "title": {
+      "en": "Tracking the cross axis in Flexbox",
+      "tw": "追蹤 Flexbox 的交錯軸",
+      "cn": "跟踪 Flexbox 的交叉轴",
+      "ja": "Flexbox の交差軸を追う",
+      "ko": "플렉스 교차축 따라가기",
+      "th": "ติดตามแกนขวางของ Flexbox"
+    },
+    "en": [
+      "The cross axis runs perpendicular to the main axis. Changing flex-direction also changes where align-items places the boxes.",
+      "In a horizontal left-to-right row, A and B rest at the bottom. Choose column. Both move to the right because that is now cross-end.",
+      "Changing justify-content would move the pair along the main axis. Check the direction and writing mode before choosing a control."
+    ],
+    "tw": [
+      "交錯軸垂直於主軸。調整 flex-direction 也會改變 align-items 放置盒子的方向。",
+      "橫排從左到右時，A 和 B 靠底。切到 column，兩者都會靠右，因為右側變成交錯軸的終點。",
+      "調整 justify-content 會讓兩項沿主軸移動。選屬性前先看排列方向和書寫模式。"
+    ],
+    "cn": [
+      "交叉轴垂直于主轴。调整 flex-direction 也会改变 align-items 放置盒子的方向。",
+      "横排从左到右时，A 和 B 靠底。切到 column，两者都会靠右，因为右侧变成交叉轴的终点。",
+      "调整 justify-content 会让两项沿主轴移动。选择属性前先看排列方向和书写模式。"
+    ],
+    "ja": [
+      "交差軸は主軸と直交します。flex-direction を変えると align-items がボックスを配置する方向も変わります。",
+      "左から右の横書きで row の場合、A と B は下端に並びます。column にすると交差軸の終端が右になるので両方とも右に寄ります。",
+      "justify-content は二つを主軸に沿って動かします。指定を選ぶ前に方向と書字モードを確認します。"
+    ],
+    "ko": [
+      "교차축은 주축에 수직입니다. flex-direction을 바꾸면 align-items가 상자를 배치하는 방향도 달라집니다.",
+      "왼쪽에서 오른쪽으로 가로 배치하면 A와 B가 아래에 붙습니다. column을 선택하면 오른쪽이 교차축 끝이 되어 둘 다 오른쪽에 붙습니다.",
+      "justify-content를 바꾸면 두 항목이 주축을 따라 이동합니다. 속성을 고르기 전에 방향과 쓰기 모드를 확인하세요."
+    ],
+    "th": [
+      "แกนขวางตั้งฉากกับแกนหลัก เมื่อเปลี่ยน flex-direction ทิศที่ align-items ใช้จัดกล่องก็เปลี่ยนด้วย",
+      "ในแถวแนวนอนซ้ายไปขวา A กับ B อยู่ด้านล่าง เมื่อเลือก column ทั้งคู่จะชิดขวาเพราะปลายแกนขวางกลายเป็นด้านขวา",
+      "การปรับ justify-content จะย้ายทั้งคู่ตามแกนหลัก ตรวจทิศทางและโหมดการเขียนก่อนเลือกพร็อพเพอร์ตี"
+    ]
+  }
+]

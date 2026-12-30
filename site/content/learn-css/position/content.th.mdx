@@ -1,0 +1,41 @@
+---
+title: "ควรเลือกค่าใดให้ position ใน CSS"
+description: "พิจารณาว่าองค์ประกอบใดยังอยู่ในลำดับการจัดวางปกติและกล่องใดเป็นจุดอ้างอิงของระยะเยื้อง แล้วเลือก static, relative, absolute, fixed หรือ sticky"
+---
+import Diagram from '~/site/content/learn-css/components/Diagram.astro'
+import Example from '~/site/content/learn-css/components/Example.astro'
+import Lab from '~/site/content/learn-css/components/Lab.svelte'
+
+หากต้องการตรึงป้ายไว้ที่มุมการ์ด ให้กำหนด `position: relative` ที่การ์ดและ `position: absolute` ที่ป้าย ลองปรับขนาดการ์ด ระยะระหว่างป้ายกับมุมควรคงเดิม
+
+## เลือกองค์ประกอบที่จะอยู่ในลำดับปกติ \{#mechanism\}
+
+ใช้ `static` สำหรับการจัดวางปกติ ระยะเยื้องจากขอบจะไม่มีผล เมื่อใช้ `relative` แม้กล่องจะย้ายตามระยะเยื้องก็ยังคงพื้นที่เดิมไว้ ส่วน `sticky` จะรักษาพื้นที่ไว้เช่นกันและปรับตำแหน่งเมื่อเลื่อนถึงจุดที่กำหนด
+
+ใช้ `absolute` หากต้องการวางซ้อนโดยไม่จองพื้นที่ในลำดับปกติ จุดอ้างอิงคือองค์ประกอบบรรพบุรุษที่ใกล้ที่สุดซึ่งสร้างบล็อกอ้างอิงสำหรับการจัดตำแหน่งแบบสัมบูรณ์ ใช้ `fixed` สำหรับส่วนควบคุมที่ยึดกับวิวพอร์ต หากเลื่อนแล้วส่วนควบคุมหายไป ให้ตรวจสอบบรรพบุรุษที่มีการแปลงรูป เพราะอาจกลายเป็นบล็อกอ้างอิงได้
+
+<Diagram lesson="position" title="B อ้างอิงตำแหน่งจากกล่องใด" alt="เมื่อ A เป็น static จะเห็น B ที่มุมขวาบนของกรอบนอก เมื่อเปลี่ยน A เป็น relative ตำแหน่งของ B จะย้ายมาอยู่ที่มุมขวาบนของ A" caption="ระยะเยื้องทั้งสองด้านยังคงเป็น 8px มีเพียงบล็อกอ้างอิงที่เปลี่ยนไป" />
+
+## ทดลองใช้งาน \{#try\}
+
+<Lab client:visible lesson="position" title="B อ้างอิงตำแหน่งจากกล่องใด" caption="เปลี่ยน A เป็น relative สังเกตว่า B ย้ายตำแหน่งขณะที่กรอบนอกอยู่ที่เดิม" />
+
+## CSS มาตรฐาน \{#css\}
+
+<Example lesson="position" native />
+
+## Master CSS \{#master-example\}
+
+ในพรีเซ็ตใช้คำหลักทั้งห้าเป็นคลาสได้โดยตรง ใส่ `relative` ที่ A และ `absolute top(8) right(8)` ที่ B ลองนำ `relative` ออกแล้วดูว่าบรรพบุรุษใดเป็นจุดอ้างอิงแทน
+
+<Example lesson="position" />
+
+ลองใช้ชื่อเรื่องยาว หากป้ายบังข้อความ ให้เผื่อพื้นที่สำหรับป้ายหรือใช้ Flexbox เพื่อให้ทั้งสองรายการอยู่ในลำดับปกติ
+
+## อ่านเพิ่มเติม \{#related\}
+
+- [ทำไม position sticky จึงไม่ทำงาน](/learn-css/sticky)
+- [เรียนรู้ CSS](/learn-css)
+- [การประกาศ](/reference/rules/declarations)
+- [ติดตั้ง Master CSS](/guide/installation)
+- [ข้อกำหนด CSS](https://www.w3.org/TR/css-position-3/#position-property)

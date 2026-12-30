@@ -1,0 +1,39 @@
+import Diagram from '~/site/content/learn-css/components/Diagram.astro'
+import Example from '~/site/content/learn-css/components/Example.astro'
+import Lab from '~/site/content/learn-css/components/Lab.svelte'
+
+In horizontal writing, `gap: 24px 8px` leaves 24px vertically and 8px horizontally. The direction decides which gap separates neighbors on a line and which separates lines.
+
+`gap` sets the gutters in a flex, grid or multi-column container. One length such as `12px` sets both gaps. With two values the first sets `row-gap` and the second sets `column-gap`. The initial `normal` gap is zero in flex and grid layouts.
+
+## Measure the space between lines \{#mechanism\}
+
+In a row, two 80px items plus 8px fit in 184px. A third item wraps. With `flex-direction: column`, two 52px items plus 24px fit in 144px, and the third starts a new column.
+
+Wrapping needs a limit on the main axis. Give a column layout a height. Use `align-content: flex-start` while measuring so extra cross-axis space does not stretch the lines.
+
+<Diagram lesson="gap" title="Same gaps, different order" alt="In row direction B sits to the right of A. In column direction B moves below A. The measurements stay the same." caption="The first value sets row-gap. The second sets column-gap. One value sets both." />
+
+## Try it \{#try\}
+
+<Lab client:visible lesson="gap" title="Same gaps, different order" caption="Switch the direction. Find B, then measure the horizontal and vertical distances between the edges." />
+
+## Native CSS \{#css\}
+
+<Example lesson="gap" native />
+
+## Master CSS \{#master-example\}
+
+Use `flex flex-wrap` on the parent. Set the row gap with `row-gap(24)` and the column gap with `col-gap(8)`. Add `flex-col` to test the other direction. For a uniform 12px gap, use `gap(12)`.
+
+<Example lesson="gap" />
+
+Margins and distributed alignment can increase the visible distance. Check computed gaps and item margins separately. Gap adds no space at the container edges.
+
+## Related reading \{#related\}
+
+- [CSS Grid auto-fit or auto-fill?](/learn-css/auto-fit)
+- [Learn CSS](/learn-css)
+- [Declarations](/reference/rules/declarations)
+- [Install Master CSS](/guide/installation)
+- [CSS specification](https://www.w3.org/TR/css-align-3/#gaps)

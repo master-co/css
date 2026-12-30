@@ -1,0 +1,37 @@
+import Diagram from '~/site/content/learn-css/components/Diagram.astro'
+import Example from '~/site/content/learn-css/components/Example.astro'
+import Lab from '~/site/content/learn-css/components/Lab.svelte'
+
+To pin a badge to a card, give the card `position: relative` and the badge `position: absolute`. Resize the card. The badge should keep the same distance from its corner.
+
+## Choose what stays in the flow \{#mechanism\}
+
+Use `static` for normal flow. Insets have no effect. With `relative`, the original space remains even when an inset moves the box. With `sticky`, the box keeps its space and shifts once it reaches a scroll threshold.
+
+Use `absolute` for an overlay that needs no space of its own in the flow. It uses its nearest ancestor that establishes an absolute containing block. Use `fixed` for a viewport control. A transformed ancestor can become its containing block, so check the ancestors if it scrolls away.
+
+<Diagram lesson="position" title="Which box anchors B?" alt="With A static, B sits in the top right of the outer frame. With A relative, B moves inside A." caption="The offsets stay at 8px. Only the containing block changes." />
+
+## Try it \{#try\}
+
+<Lab client:visible lesson="position" title="Which box anchors B?" caption="Switch A to relative. Watch B move while the outer frame stays put." />
+
+## Native CSS \{#css\}
+
+<Example lesson="position" native />
+
+## Master CSS \{#master-example\}
+
+With the preset, each of the five keywords is also a class. Put `relative` on A, then `absolute top(8) right(8)` on B. Remove `relative` and check which ancestor takes over.
+
+<Example lesson="position" />
+
+Try a long title. Reserve room for the badge if it covers text, or keep both items in the flow with Flexbox.
+
+## Related reading \{#related\}
+
+- [Why is position sticky not working?](/learn-css/sticky)
+- [Learn CSS](/learn-css)
+- [Declarations](/reference/rules/declarations)
+- [Install Master CSS](/guide/installation)
+- [CSS specification](https://www.w3.org/TR/css-position-3/#position-property)

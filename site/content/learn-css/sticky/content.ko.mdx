@@ -1,0 +1,41 @@
+---
+title: "position sticky가 작동하지 않는 이유는 무엇인가요?"
+description: "실제로 스크롤되는 상자를 찾고 해당 축에 auto가 아닌 인셋을 지정한 뒤 요소가 움직일 공간을 확보합니다."
+---
+import Diagram from '~/site/content/learn-css/components/Diagram.astro'
+import Example from '~/site/content/learn-css/components/Example.astro'
+import Lab from '~/site/content/learn-css/components/Lab.svelte'
+
+제목에 `position: sticky`와 `top: 0`을 적용하고 가장 가까운 스크롤 컨테이너를 스크롤합니다. 제목은 위쪽 가장자리에 닿을 때까지 내용과 함께 움직이고 그 뒤로는 컨테이닝 블록 안에 여유가 있는 동안 위에 붙어 있습니다.
+
+## 스크롤 컨테이너 찾기 \{#mechanism\}
+
+각 조상의 overflow 계산값을 확인합니다. 중간에 `overflow: hidden`이 있으면 스크롤 막대가 보이지 않아도 그 요소가 기준이 될 수 있습니다. 불필요하다면 제거합니다. 잘라 내기만 하려면 두 축에 `overflow: clip`을 쓰는 방법을 고려하세요.
+
+컨테이너가 실제로 스크롤되는지 확인합니다. 내부 패널에 높이를 지정하고 충분한 내용을 넣습니다. 부모 높이만큼 늘어난 그리드 항목은 움직일 공간이 없습니다. 해당 항목에 `align-self: start`를 적용해 보세요.
+
+<Diagram lesson="sticky" title="같은 거리만큼 스크롤한 결과" alt="top이 auto이면 C가 B를 대체합니다. 0이면 B가 D 위에 남습니다." caption="두 상태의 스크롤포트는 같습니다. 위쪽 인셋이 B가 붙는 기준을 정합니다." />
+
+## 직접 해 보기 \{#try\}
+
+<Lab client:visible lesson="sticky" title="같은 거리만큼 스크롤한 결과" caption="B를 지나친 뒤 top을 0으로 바꾸고 반대 방향으로 스크롤합니다. B가 멈추는 위치를 비교합니다." />
+
+## 네이티브 CSS \{#css\}
+
+<Example lesson="sticky" native />
+
+## Master CSS \{#master-example\}
+
+패널에 `h(144) overflow-auto`를, 안쪽 제목에 `sticky top(0)`을 지정합니다. 생성된 top을 검사하고 계산값이 0px인지 확인합니다.
+
+<Example lesson="sticky" />
+
+가로로 스크롤할 때는 가로 인셋을 지정합니다. 고정 내비게이션이 제목을 가리지 않도록 여유 공간을 둡니다.
+
+## 관련 자료 \{#related\}
+
+- [CSS position 값은 어떻게 선택하나요?](/learn-css/position)
+- [CSS 학습](/learn-css)
+- [선언](/reference/rules/declarations)
+- [Master CSS 설치](/guide/installation)
+- [CSS 명세](https://www.w3.org/TR/css-position-3/#sticky-pos)

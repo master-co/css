@@ -1,0 +1,37 @@
+import Diagram from '~/site/content/learn-css/components/Diagram.astro'
+import Example from '~/site/content/learn-css/components/Example.astro'
+import Lab from '~/site/content/learn-css/components/Lab.svelte'
+
+Start with `position: sticky` and `top: 0` on the heading. Scroll its nearest scroll container. The heading moves normally until it reaches the top edge and stops when its containing block runs out of room.
+
+## Find the scroll container \{#mechanism\}
+
+Inspect the computed overflow on each ancestor. An intervening `overflow: hidden` can capture sticky positioning even without a visible scrollbar. Remove that overflow if unnecessary. For clipping alone, consider `overflow: clip` on both axes.
+
+Check that the container actually scrolls. Give a nested panel a height and enough content. A grid item stretched as tall as its parent has no travel. Try `align-self: start` on that item.
+
+<Diagram lesson="sticky" title="The same scroll distance" alt="With top set to auto, C replaces B. With top set to zero, B remains above D." caption="Both states use the same scrollport. The top inset gives B a threshold." />
+
+## Try it \{#try\}
+
+<Lab client:visible lesson="sticky" title="The same scroll distance" caption="Scroll past B, switch to top zero and scroll back. Compare where B stops." />
+
+## Native CSS \{#css\}
+
+<Example lesson="sticky" native />
+
+## Master CSS \{#master-example\}
+
+On a panel use `h(144) overflow-auto`. Put `sticky top(0)` on the heading inside it. Inspect the generated top value and verify that its computed value is 0px.
+
+<Example lesson="sticky" />
+
+For a horizontal scroller, set a horizontal inset instead. Leave room for any fixed navigation so it does not cover the heading.
+
+## Related reading \{#related\}
+
+- [CSS position — which value should I use?](/learn-css/position)
+- [Learn CSS](/learn-css)
+- [Declarations](/reference/rules/declarations)
+- [Install Master CSS](/guide/installation)
+- [CSS specification](https://www.w3.org/TR/css-position-3/#sticky-pos)

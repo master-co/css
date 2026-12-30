@@ -1,0 +1,568 @@
+[
+  {
+    "id": "margin-auto-no-center",
+    "kind": "diagnostic",
+    "property": "width",
+    "title": {
+      "en": "Why won’t auto margins center my label?",
+      "tw": "為什麼自動外距沒讓標籤置中？",
+      "ja": "自動マージンでラベルが中央に来ない原因",
+      "cn": "为什么自动外边距不能让标签居中？",
+      "ko": "자동 여백으로 레이블이 가운데 오지 않는 이유",
+      "th": "ทำไมระยะขอบอัตโนมัติไม่ทำให้ป้ายอยู่กึ่งกลาง"
+    },
+    "values": [
+      "auto",
+      "fit-content"
+    ],
+    "before": "auto",
+    "after": "fit-content",
+    "classes": "w-fit",
+    "html": "<section><article class=\"sample\">2026</article></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } article { margin-inline: auto; background: #c8deff; color: #173659; font: 600 16px/40px system-ui; padding-inline: 12px; }",
+    "related": [
+      "margin-inline",
+      "intrinsic-sizes"
+    ],
+    "en": [
+      "Check the width of the painted box first. A block filling its line leaves nothing for automatic margins to divide.",
+      "Switch the year badge to fit-content. Its blue background shrinks to the year plus padding and the margins split the remaining width.",
+      "If the blue box already sits in the middle, use text-align to center the digits inside it."
+    ],
+    "tw": [
+      "先檢查有底色的方塊寬度。區塊占滿整行後，自動外距就沒有空間可分。",
+      "將年份標籤改成 fit-content。藍底縮到年份加內距的寬度，兩側外距平分剩餘空間。",
+      "若藍色方塊已在中央，要讓內部數字置中請用 text-align。"
+    ],
+    "ja": [
+      "最初に背景の付いた箱の幅を確認します。一行を埋めると自動マージンに配る余白がありません。",
+      "年の表示を fit-content にすると青い背景が数字とパディングの幅に縮み、両端が残りを分けます。",
+      "青い箱がすでに中央なら、中の数字は text-align で揃えます。"
+    ],
+    "cn": [
+      "先检查带底色的盒子宽度。块占满整行后，自动外边距没有空间可分。",
+      "把年份标签改为 fit-content。蓝底缩到年份加内边距的宽度，两侧外边距平分余下空间。",
+      "如果蓝色盒子已经居中，要让里面的数字居中请用 text-align。"
+    ],
+    "ko": [
+      "배경이 있는 상자의 너비부터 봅니다. 블록이 한 줄을 채우면 자동 여백이 나눌 공간이 없습니다.",
+      "연도 표시를 fit-content로 바꾸면 파란 배경이 숫자와 안쪽 여백만큼 줄고 양쪽 여백이 나머지를 나눕니다.",
+      "파란 상자가 이미 가운데라면 안쪽 숫자는 text-align으로 맞춥니다."
+    ],
+    "th": [
+      "ตรวจความกว้างของกล่องที่มีพื้นหลังก่อน หากบล็อกเต็มบรรทัดจะไม่เหลือพื้นที่ให้ระยะขอบอัตโนมัติแบ่งกัน",
+      "เปลี่ยนป้ายปีเป็น fit-content พื้นสีน้ำเงินจะหดพอดีปีและระยะขอบใน ส่วนระยะขอบทั้งสองแบ่งพื้นที่ที่เหลือ",
+      "หากกล่องสีน้ำเงินอยู่กลางแล้ว ใช้ text-align จัดตัวเลขภายในให้อยู่กลาง"
+    ]
+  },
+  {
+    "id": "percent-height-zero",
+    "kind": "diagnostic",
+    "property": "height",
+    "title": {
+      "en": "Why does a percentage height collapse to zero?",
+      "tw": "為什麼百分比高度會縮成零？",
+      "ja": "割合で指定した高さがゼロになる原因",
+      "cn": "为什么百分比高度会变成零？",
+      "ko": "백분율 높이가 0이 되는 이유",
+      "th": "ทำไมความสูงแบบเปอร์เซ็นต์จึงเหลือศูนย์"
+    },
+    "values": [
+      "auto",
+      "96px"
+    ],
+    "before": "auto",
+    "after": "96px",
+    "classes": "h(96)",
+    "html": "<article class=\"sample\"><div></div></article><i>B</i>",
+    "css": "b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } article { width: 180px; outline: 1px dashed #7788a2; } div { height: 75%; background: #8ab3ee; } i { width: 168px; }",
+    "related": [
+      "percentage-bases",
+      "height"
+    ],
+    "en": [
+      "Give the parent a definite height before sizing an empty child by percentage. A content-sized parent can otherwise depend on the same child for its height.",
+      "Set the parent to 96px. The empty bar becomes 72px tall and the marker B moves below the parent.",
+      "Trace every intermediate wrapper. A single auto height can break the percentage chain."
+    ],
+    "tw": [
+      "用百分比設定空子元素高度前，先給父元素明確高度。否則父元素可能也在等同一子元素決定高度。",
+      "將父元素設為 96px。空色條變成 72px 高，標記 B 移到父元素下方。",
+      "逐一檢查中間的包裝層。只要一層高度是 auto，就可能中斷百分比計算。"
+    ],
+    "ja": [
+      "空の子に割合で高さを付ける前に親の高さを確定します。内容に合わせる親は同じ子の高さに依存し得ます。",
+      "親を 96px にすると空の帯が 72px になり、印の B は親の下に移ります。",
+      "途中の要素を順番に確認します。一つでも高さが auto なら割合の基準が途切れる場合があります。"
+    ],
+    "cn": [
+      "用百分比设置空子元素高度前，先给父元素确定的高度。否则父元素可能也依赖同一个子元素来确定高度。",
+      "将父元素设为 96px。空色条变为 72px 高，标记 B 移到父元素下方。",
+      "逐层检查中间的包装元素。只要有一层高度为 auto，就可能中断百分比计算。"
+    ],
+    "ko": [
+      "빈 자식에 백분율 높이를 주기 전에 부모 높이를 확정합니다. 내용에 맞춘 부모도 같은 자식의 높이에 의존할 수 있습니다.",
+      "부모를 96px로 지정하면 빈 띠가 72px 높이가 되고 B가 부모 아래로 이동합니다.",
+      "중간 요소를 하나씩 확인합니다. 한 곳이라도 높이가 auto이면 백분율 기준이 끊길 수 있습니다."
+    ],
+    "th": [
+      "กำหนดความสูงที่แน่นอนให้แม่ก่อนตั้งความสูงลูกที่ว่างเป็นเปอร์เซ็นต์ มิฉะนั้นแม่อาจอิงความสูงจากลูกตัวเดียวกัน",
+      "ตั้งความสูงแม่เป็น 96px แถบว่างจะสูง 72px และเครื่องหมาย B จะเลื่อนลงไปใต้แม่",
+      "ตรวจกล่องครอบทุกชั้น ความสูง auto เพียงชั้นเดียวอาจตัดการอ้างอิงเปอร์เซ็นต์"
+    ]
+  },
+  {
+    "id": "width-breaks-padding",
+    "kind": "diagnostic",
+    "property": "width",
+    "title": {
+      "en": "Why does 100% width overflow with padding?",
+      "tw": "為什麼加上內距後寬度 100% 會溢位？",
+      "ja": "幅 100% に余白を足すとはみ出す理由",
+      "cn": "为什么加上内边距后宽度 100% 会溢出？",
+      "ko": "너비 100%에 안쪽 여백을 주면 넘치는 이유",
+      "th": "ทำไมความกว้าง 100% จึงล้นเมื่อเพิ่มระยะขอบใน"
+    },
+    "values": [
+      "100%",
+      "auto"
+    ],
+    "before": "100%",
+    "after": "auto",
+    "classes": "w-auto",
+    "html": "<section><article class=\"sample\">100%</article></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } section { width: 160px; } article { background: #c8deff; color: #173659; border: 2px solid #7386a3; padding: 16px 20px; }",
+    "related": [
+      "box-sizing",
+      "padding-inline",
+      "box-model"
+    ],
+    "en": [
+      "For a normal block that should fill its parent, try automatic width. With content-box, 100% already spends the full width before padding and borders.",
+      "Switch to auto. The browser subtracts 44px of horizontal extras from the 160px slot, leaving a 116px content area.",
+      "If a percentage is essential, keep it and use border-box to include those extras."
+    ],
+    "tw": [
+      "一般區塊若要填滿父元素，可試用自動寬度。在 content-box 中，100% 還沒計入內距和邊框就已用完寬度。",
+      "切到 auto。從 160px 扣掉左右合計 44px，剩下 116px 內容區。",
+      "若必須使用百分比，請保留百分比並改用 border-box 將額外尺寸算在內。"
+    ],
+    "ja": [
+      "通常のブロックを親に合わせるなら自動幅を試します。content-box の 100% はパディングや境界線を足す前に全幅を使います。",
+      "auto にすると幅 160px から左右の計 44px が引かれ、内容に 116px 残ります。",
+      "割合が必要ならそのまま border-box で余白も幅に含めます。"
+    ],
+    "cn": [
+      "普通块要占满父元素时可以试用自动宽度。content-box 下的 100% 在计算内边距和边框前就用完了宽度。",
+      "切换到 auto。浏览器从 160px 减去左右共 44px，留给内容 116px。",
+      "若必须使用百分比，保留它并用 border-box 将额外尺寸包含在内。"
+    ],
+    "ko": [
+      "일반 블록이 부모를 채워야 한다면 자동 너비를 시도합니다. content-box의 100%는 안쪽 여백과 테두리를 더하기 전에 전체 너비를 씁니다.",
+      "auto로 바꾸면 160px에서 양쪽 합계 44px를 빼고 내용에 116px가 남습니다.",
+      "백분율이 꼭 필요하면 그대로 두고 border-box로 추가 크기를 포함합니다."
+    ],
+    "th": [
+      "ลองใช้ความกว้างอัตโนมัติกับบล็อกทั่วไปที่ต้องเต็มกรอบแม่ ใน content-box ค่า 100% ใช้ความกว้างทั้งหมดก่อนบวกระยะขอบในและเส้นขอบ",
+      "เปลี่ยนเป็น auto เบราว์เซอร์จะหักส่วนเพิ่มสองด้านรวม 44px จาก 160px เหลือเนื้อหา 116px",
+      "หากต้องใช้เปอร์เซ็นต์ให้คงไว้แล้วใช้ border-box เพื่อรวมส่วนเพิ่มเหล่านั้น"
+    ]
+  },
+  {
+    "id": "flex-overflow",
+    "kind": "diagnostic",
+    "property": "flex-shrink",
+    "title": {
+      "en": "Why does a flex toolbar spill past the edge?",
+      "tw": "為什麼 Flex 工具列會超出邊緣？",
+      "ja": "フレックスのツールバーがはみ出す原因",
+      "cn": "为什么 Flex 工具栏会超出边缘？",
+      "ko": "플렉스 도구 모음이 가장자리를 벗어나는 이유",
+      "th": "ทำไมแถบเครื่องมือ Flex จึงล้นขอบ"
+    },
+    "values": [
+      "0",
+      "1"
+    ],
+    "before": "0",
+    "after": "1",
+    "classes": "shrink(1)",
+    "html": "<section><b class=\"sample\">A</b><i>48</i></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { width: 152px; display: flex; align-items: center; gap: 8px; } b { flex-basis: 132px; } i { flex: none; width: 36px; }",
+    "related": [
+      "flex-negative-space",
+      "min-width"
+    ],
+    "en": [
+      "Check whether every item refuses to shrink. Keep the action fixed and let the title surrender width first.",
+      "Change A’s shrink factor to 1. Its box contracts from 144px to 96px, fitting the 8px gap and the 48px action inside 152px.",
+      "If a longer title still overflows, inspect its automatic minimum and decide where the text may wrap."
+    ],
+    "tw": [
+      "檢查是否每個項目都拒絕收縮。固定操作項目，讓標題先讓出寬度。",
+      "將 A 的收縮係數改為 1。方塊從 144px 縮到 96px，加上 8px 間距與 48px 操作項目，剛好放進 152px。",
+      "若較長標題仍溢位，請檢查自動最小尺寸，並決定文字可在哪裡換行。"
+    ],
+    "ja": [
+      "全項目で縮小を禁止していないか確認します。操作の幅を固定し、見出しから幅を譲ります。",
+      "A の縮小係数を 1 にすると 144px から 96px に縮み、間隔 8px と操作の 48px を合わせて 152px に収まります。",
+      "長い見出しがまだはみ出す場合は自動最小サイズと改行位置を確認します。"
+    ],
+    "cn": [
+      "检查是否所有项目都禁止收缩。固定操作项，让标题先让出宽度。",
+      "把 A 的收缩因子改为 1。盒子从 144px 缩到 96px，加上 8px 间隙与 48px 的操作项，正好放进 152px。",
+      "如果更长的标题仍溢出，请检查自动最小尺寸，并决定文本可以在哪里换行。"
+    ],
+    "ko": [
+      "모든 항목이 축소를 막고 있는지 확인합니다. 동작 항목은 고정하고 제목이 먼저 너비를 양보하도록 합니다.",
+      "A의 축소 계수를 1로 바꾸면 144px에서 96px로 줄어 8px 간격과 48px 항목까지 152px에 들어갑니다.",
+      "긴 제목이 여전히 넘치면 자동 최소 크기와 줄바꿈 위치를 확인합니다."
+    ],
+    "th": [
+      "ตรวจว่าทุกรายการห้ามหดหรือไม่ คงขนาดคำสั่งไว้แล้วให้ชื่อเรื่องลดความกว้างก่อน",
+      "เปลี่ยนตัวคูณการหดของ A เป็น 1 กล่องจะหดจาก 144px เหลือ 96px รวมช่องว่าง 8px และคำสั่ง 48px แล้วพอดี 152px",
+      "หากชื่อเรื่องที่ยาวขึ้นยังล้น ให้ตรวจขนาดต่ำสุดอัตโนมัติและกำหนดจุดขึ้นบรรทัดใหม่"
+    ]
+  },
+  {
+    "id": "flex-scroll-child",
+    "kind": "diagnostic",
+    "property": "min-height",
+    "title": {
+      "en": "Why won’t a nested flex list scroll?",
+      "tw": "為什麼巢狀 Flex 清單無法捲動？",
+      "ja": "入れ子のフレックス一覧がスクロールしない理由",
+      "cn": "为什么嵌套的 Flex 列表无法滚动？",
+      "ko": "중첩된 플렉스 목록이 스크롤되지 않는 이유",
+      "th": "ทำไมรายการ Flex ที่ซ้อนกันจึงเลื่อนไม่ได้"
+    },
+    "values": [
+      "auto",
+      "0px"
+    ],
+    "before": "auto",
+    "after": "0px",
+    "classes": "min-h(0)",
+    "html": "<section><b>A</b><article class=\"sample\"><div tabindex=\"0\"><i>B</i><b>C</b><i>D</i></div></article></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: flex; flex-direction: column; height: 96px; } section > b { flex: none; } article { flex: 1; } div { height: 100%; overflow-y: auto; }",
+    "related": [
+      "overflow-y",
+      "flex-direction",
+      "min-block-size"
+    ],
+    "en": [
+      "Let the flex item wrapping the scroller shrink below its content height. Overflow on the inner list alone cannot shrink the outer wrapper.",
+      "Set the article’s minimum height to zero. The list now gets 64px below A. Scroll inside it to reach D.",
+      "Check every flex ancestor up to the height limit. Another automatic minimum can keep the page scrolling."
+    ],
+    "tw": [
+      "讓包住捲動區的 Flex 項目能縮到小於內容高度。只在內層清單設定溢位無法縮小外層。",
+      "將文章的最小高度設為零。清單在 A 下方取得 64px，在裡面捲動即可看到 D。",
+      "沿著 Flex 祖先往上查到限制高度的元素。另一個自動最小尺寸可能仍讓整頁捲動。"
+    ],
+    "ja": [
+      "スクロール領域を包むフレックス項目を内容より低くできるようにします。内側の overflow だけでは外側を縮められません。",
+      "記事の最小高をゼロにすると A の下に 64px が残ります。一覧内をスクロールして D を確認します。",
+      "高さを制限する祖先までたどります。他の自動最小サイズでページ全体が動くこともあります。"
+    ],
+    "cn": [
+      "让包裹滚动区的 Flex 项目能够缩到小于内容高度。只设置内层列表的溢出无法缩小外层。",
+      "把文章最小高度设为零。列表在 A 下方得到 64px，在里面滚动即可看到 D。",
+      "逐层检查到限制高度的 Flex 祖先。另一个自动最小尺寸可能仍让整页滚动。"
+    ],
+    "ko": [
+      "스크롤 영역을 감싼 플렉스 항목이 내용 높이보다 작아질 수 있게 합니다. 안쪽 목록의 overflow만으로는 바깥을 줄일 수 없습니다.",
+      "글 영역의 최소 높이를 0으로 바꾸면 A 아래 목록에 64px가 남습니다. 안에서 스크롤해 D를 확인합니다.",
+      "높이 제한까지 플렉스 조상을 모두 확인합니다. 다른 자동 최솟값으로 페이지가 스크롤될 수 있습니다."
+    ],
+    "th": [
+      "ให้รายการ Flex ที่ครอบพื้นที่เลื่อนหดต่ำกว่าความสูงเนื้อหาได้ การตั้ง overflow เฉพาะรายการด้านในไม่ทำให้กล่องนอกหด",
+      "ตั้งความสูงต่ำสุดของบทความเป็นศูนย์ รายการจะมีพื้นที่ 64px ใต้ A ลองเลื่อนภายในเพื่อดู D",
+      "ตรวจบรรพบุรุษ Flex ทุกชั้นจนถึงจุดจำกัดความสูง ค่าต่ำสุดอัตโนมัติอีกชั้นอาจยังทำให้ทั้งหน้าเลื่อน"
+    ]
+  },
+  {
+    "id": "flex-wrap-early",
+    "kind": "diagnostic",
+    "property": "flex-basis",
+    "title": {
+      "en": "Why do two half-width cards wrap too soon?",
+      "tw": "為什麼兩張半寬卡片提早換行？",
+      "ja": "半幅のカード二枚が早く折り返す原因",
+      "cn": "为什么两张半宽卡片提前换行？",
+      "ko": "절반 너비 카드 두 개가 일찍 줄바꿈되는 이유",
+      "th": "ทำไมการ์ดกว้างครึ่งหนึ่งสองใบจึงขึ้นบรรทัดใหม่เร็วเกินไป"
+    },
+    "values": [
+      "50%",
+      "calc(50% - 6px)"
+    ],
+    "before": "50%",
+    "after": "calc(50% - 6px)",
+    "classes": "(flex-basis:calc(50%_-_6px))",
+    "html": "<section><b>A</b><i class=\"sample\">B</i></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: flex; flex-wrap: wrap; gap: 12px; align-content: start; } b, i { box-sizing: border-box; } b { flex-basis: calc(50% - 6px); }",
+    "related": [
+      "flex-wrap",
+      "gap",
+      "flex-basis"
+    ],
+    "en": [
+      "Subtract the gutter before sharing a flex line. The browser decides line breaks using hypothetical item sizes before shrinking items.",
+      "A already allows for half the 12px gap. Make B do the same. Two 94px cards now fit in 200px.",
+      "Changing the shrink factor cannot undo a line break that already happened."
+    ],
+    "tw": [
+      "平分 Flex 行寬前要先扣掉間距。瀏覽器在收縮項目前就會依假設尺寸決定換行。",
+      "A 已扣除 12px 間距的一半。讓 B 同樣扣除，兩張 94px 的卡片就能放進 200px。",
+      "調整收縮係數無法撤銷已經決定的換行。"
+    ],
+    "ja": [
+      "フレックス行を分ける前に間隔を引きます。縮小処理より先に仮のサイズで改行が決まります。",
+      "A は 12px の間隔の半分を引いています。B も同じにすると 94px のカード二枚が 200px に収まります。",
+      "縮小係数を変えても決定済みの改行は戻せません。"
+    ],
+    "cn": [
+      "平分 Flex 行宽前先减去间隙。浏览器在项目收缩前就按假设尺寸决定换行。",
+      "A 已扣除 12px 间隙的一半。让 B 也这样做，两张 94px 的卡片就能放进 200px。",
+      "调整收缩因子无法撤销已经决定的换行。"
+    ],
+    "ko": [
+      "플렉스 줄을 나누기 전에 간격을 뺍니다. 항목이 줄기 전에 가상의 크기로 줄바꿈이 결정됩니다.",
+      "A는 이미 12px 간격의 절반을 뺐습니다. B도 똑같이 하면 94px 카드 두 개가 200px에 들어갑니다.",
+      "축소 계수를 바꿔도 앞서 결정한 줄바꿈을 되돌릴 수 없습니다."
+    ],
+    "th": [
+      "หักช่องว่างก่อนแบ่งบรรทัด Flex เบราว์เซอร์ใช้ขนาดสมมุติตัดสินการขึ้นบรรทัดใหม่ก่อนหดรายการ",
+      "A หักครึ่งหนึ่งของช่องว่าง 12px แล้ว ทำแบบเดียวกับ B การ์ดสองใบกว้างใบละ 94px จึงวางใน 200px ได้",
+      "การเปลี่ยนตัวคูณการหดไม่ย้อนการขึ้นบรรทัดใหม่ที่ตัดสินไปแล้ว"
+    ]
+  },
+  {
+    "id": "flex-grow-unequal",
+    "kind": "diagnostic",
+    "property": "flex-basis",
+    "title": {
+      "en": "Why are equal flex-grow values giving unequal widths?",
+      "tw": "為什麼 flex-grow 相同，寬度卻不同？",
+      "ja": "flex-grow が同じでも幅が違う理由",
+      "cn": "为什么 flex-grow 相同，宽度却不同？",
+      "ko": "flex-grow가 같은데 너비가 다른 이유",
+      "th": "ทำไม flex-grow เท่ากันแต่ความกว้างต่างกัน"
+    },
+    "values": [
+      "auto",
+      "0px"
+    ],
+    "before": "auto",
+    "after": "0px",
+    "classes": "basis(0)",
+    "html": "<section><b class=\"sample\">A</b><i>B</i></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: flex; align-items: center; } b, i { flex-grow: 1; min-width: 0; } b { width: 80px; } i { flex-basis: 0; }",
+    "related": [
+      "flex-grow",
+      "flex-free-space"
+    ],
+    "en": [
+      "Compare the bases before comparing growth. Equal factors add the same share of free space to different starting sizes.",
+      "A starts from its 80px width and B starts from zero. Reset A’s basis to zero and the two outer widths converge at 100px.",
+      "Unequal padding and active minimums can still prevent equality. Inspect the border boxes after flex sizing."
+    ],
+    "tw": [
+      "比較成長前先看基準。相同係數會在不同的起始尺寸上加上等量的剩餘空間。",
+      "A 從 80px 寬度開始，B 從零開始。將 A 的基準歸零後，兩者外寬都變成 100px。",
+      "內距不等或最小尺寸限制仍可能造成差異。請檢查 Flex 計算後的邊框盒。"
+    ],
+    "ja": [
+      "伸長率の前に基準を比べます。同じ係数なら異なる初期寸法に同じ量の余白を足します。",
+      "A は幅 80px、B はゼロから始まります。A の基準をゼロにすると外幅はどちらも 100px になります。",
+      "余白や最小値の違いで揃わない場合もあります。計算後の境界ボックスを確認します。"
+    ],
+    "cn": [
+      "比较增长之前先看基准。相同因子会在不同的初始尺寸上增加等量的剩余空间。",
+      "A 从 80px 宽度开始，B 从零开始。将 A 的基准归零后，两者外宽都变为 100px。",
+      "内边距不同或最小尺寸限制仍可能造成差异。检查 Flex 计算后的边框盒。"
+    ],
+    "ko": [
+      "늘어나는 양보다 먼저 기준을 비교합니다. 계수가 같으면 다른 시작 크기에 같은 여유 공간을 더합니다.",
+      "A는 너비 80px에서 시작하고 B는 0에서 시작합니다. A의 기준도 0으로 바꾸면 바깥 너비가 모두 100px가 됩니다.",
+      "안쪽 여백이나 최소 크기가 다르면 여전히 어긋날 수 있습니다. 계산이 끝난 테두리 상자를 봅니다."
+    ],
+    "th": [
+      "เทียบขนาดฐานก่อนเทียบการขยาย ตัวคูณเท่ากันจะบวกพื้นที่ว่างเท่ากันบนขนาดเริ่มต้นที่ต่างกัน",
+      "A เริ่มจากความกว้าง 80px ส่วน B เริ่มจากศูนย์ เปลี่ยนฐานของ A เป็นศูนย์แล้วทั้งสองจะกว้างภายนอก 100px",
+      "ระยะขอบในที่ต่างกันและขนาดต่ำสุดอาจยังทำให้ไม่เท่ากัน ให้ตรวจกล่องขอบหลังคำนวณ Flex"
+    ]
+  },
+  {
+    "id": "grid-track-overflow",
+    "kind": "diagnostic",
+    "property": "grid-template-columns",
+    "title": {
+      "en": "Why is a 1fr column wider than the space left?",
+      "tw": "為什麼 1fr 欄比剩餘空間還寬？",
+      "ja": "1fr の列が残りの幅を超える理由",
+      "cn": "为什么 1fr 列比剩余空间还宽？",
+      "ko": "1fr 열이 남은 공간보다 넓은 이유",
+      "th": "ทำไมคอลัมน์ 1fr จึงกว้างกว่าพื้นที่ที่เหลือ"
+    },
+    "values": [
+      "1fr 44px",
+      "minmax(0, 1fr) 44px"
+    ],
+    "before": "1fr 44px",
+    "after": "minmax(0, 1fr) 44px",
+    "classes": "(grid-template-columns:minmax(0,_1fr)_44px)",
+    "html": "<section class=\"sample\"><article><div>123456789012345678</div></article><i>B</i></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: grid; gap: 8px; align-items: center; width: 144px; } article { min-width: auto; } div { width: 152px; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 16px/32px monospace; background: #c8deff; color: #173659; }",
+    "related": [
+      "grid-fr",
+      "min-width",
+      "overflow-wrap"
+    ],
+    "en": [
+      "A bare flexible track can inherit a large minimum contribution from its contents. Use a zero track minimum when the inner label can truncate.",
+      "Replace 1fr with minmax(0, 1fr). The first column now gets 92px and the fixed 44px badge fits beside it.",
+      "The track can shrink even if content still overflows. Check the label’s own clipping or wrapping rule."
+    ],
+    "tw": [
+      "只寫彈性軌道時，內容可能造成很大的最小尺寸。若內部標籤可截斷，可將軌道下限設為零。",
+      "將 1fr 換成 minmax(0, 1fr)。第一欄分得 92px，旁邊就放得下固定 44px 的徽章。",
+      "軌道縮小後，內容仍可能溢位。請檢查標籤本身的裁切或換行規則。"
+    ],
+    "ja": [
+      "比率だけの列には内容由来の大きな最小幅が働く場合があります。ラベルを省略できるなら列の最小値をゼロにします。",
+      "1fr を minmax(0, 1fr) に変えると最初の列が 92px になり、固定幅 44px のバッジも収まります。",
+      "列が縮んでも内容ははみ出せます。ラベルの切り抜きや折り返しも確認します。"
+    ],
+    "cn": [
+      "只写弹性轨道时，内容可能带来很大的最小尺寸。如果内部标签可截断，可将轨道下限设为零。",
+      "把 1fr 换成 minmax(0, 1fr)。第一列分得 92px，旁边就能放下固定 44px 的徽标。",
+      "轨道缩小后内容仍可能溢出。检查标签自身的裁剪或换行规则。"
+    ],
+    "ko": [
+      "비율만 지정한 열의 최소 너비는 내용 때문에 커질 수 있습니다. 안쪽 레이블을 잘라도 된다면 트랙 최솟값을 0으로 둡니다.",
+      "1fr을 minmax(0, 1fr)로 바꾸면 첫 열은 92px가 되고 고정 너비 44px 배지도 옆에 들어갑니다.",
+      "트랙이 줄어도 내용은 넘칠 수 있습니다. 레이블의 잘림이나 줄바꿈 규칙을 확인합니다."
+    ],
+    "th": [
+      "แทร็กที่ระบุเพียงสัดส่วนอาจมีขนาดต่ำสุดมากตามเนื้อหา หากตัดป้ายภายในได้ให้กำหนดค่าต่ำสุดของแทร็กเป็นศูนย์",
+      "แทน 1fr ด้วย minmax(0, 1fr) คอลัมน์แรกจะกว้าง 92px และป้ายคงที่ 44px จึงพอดีข้างกัน",
+      "แม้แทร็กหดเนื้อหาก็อาจล้น ตรวจการตัดหรือขึ้นบรรทัดใหม่ของป้ายด้วย"
+    ]
+  },
+  {
+    "id": "grid-column-overlap",
+    "kind": "diagnostic",
+    "property": "grid-column",
+    "title": {
+      "en": "Why is one grid tile covering another?",
+      "tw": "為什麼 Grid 方塊互相遮住？",
+      "ja": "グリッドのタイルが重なる原因",
+      "cn": "为什么网格项会互相遮挡？",
+      "ko": "그리드 타일이 서로 가리는 이유",
+      "th": "ทำไมช่อง Grid หนึ่งจึงบังอีกช่อง"
+    },
+    "values": [
+      "1 / 3",
+      "2 / 3"
+    ],
+    "before": "1 / 3",
+    "after": "2 / 3",
+    "classes": "(grid-column:2_/_3)",
+    "html": "<section><b>A</b><i class=\"sample\">B</i></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 64px; gap: 8px; } b, i { grid-row: 1; } b { grid-column: 1 / 2; }",
+    "related": [
+      "grid-area",
+      "grid-line-names",
+      "z-index"
+    ],
+    "en": [
+      "Check both line ranges in the grid inspector. Two explicitly placed items can occupy the same cell even when other cells are available.",
+      "B initially spans lines 1 through 3 and covers A. Move its start to line 2 so the two tiles occupy separate columns.",
+      "Changing z-index only changes which tile is on top. It does not recover the hidden space."
+    ],
+    "tw": [
+      "請在網格檢查工具確認兩者的線號範圍。即使還有空格，明確定位的項目仍可占用同一格。",
+      "B 原先從第 1 線跨到第 3 線，蓋住 A。把起點改為第 2 線，兩者便分居不同欄。",
+      "改 z-index 只會改變誰在上方，無法找回被遮住的空間。"
+    ],
+    "ja": [
+      "グリッドの検証ツールで両方の線の範囲を調べます。明示配置では空きがあっても同じセルに置けます。",
+      "B は線 1 から 3 まで占め、A を覆います。始端を線 2 にすれば別々の列に収まります。",
+      "z-index で変わるのは上下関係だけです。隠れた場所は戻りません。"
+    ],
+    "cn": [
+      "在网格检查器里查看双方的线号范围。即使还有空格，显式定位的项目也能占用同一个单元格。",
+      "B 原先从第 1 条线跨到第 3 条线，覆盖 A。把起点改成第 2 条线，两者便分处不同列。",
+      "修改 z-index 只能改变谁在上层，无法恢复被遮住的空间。"
+    ],
+    "ko": [
+      "그리드 검사기에서 두 항목의 선 범위를 확인합니다. 명시적으로 배치하면 빈칸이 있어도 같은 셀을 차지할 수 있습니다.",
+      "B는 1번 선부터 3번 선까지 걸쳐 A를 덮습니다. 시작을 2번 선으로 바꾸면 서로 다른 열에 들어갑니다.",
+      "z-index는 위에 오는 타일만 바꾸므로 가려진 공간은 돌아오지 않습니다."
+    ],
+    "th": [
+      "ตรวจช่วงเส้นทั้งสองรายการในเครื่องมือตรวจ Grid รายการที่ระบุตำแหน่งชัดเจนอาจอยู่เซลล์เดียวกันได้แม้มีเซลล์ว่าง",
+      "ตอนแรก B กินพื้นที่จากเส้น 1 ถึง 3 จึงบัง A เปลี่ยนจุดเริ่มเป็นเส้น 2 แล้วทั้งสองจะแยกคอลัมน์กัน",
+      "การเปลี่ยน z-index เพียงสลับว่าใครอยู่บน ไม่ได้คืนพื้นที่ที่ถูกบัง"
+    ]
+  },
+  {
+    "id": "dense-reading-order",
+    "kind": "diagnostic",
+    "property": "grid-auto-flow",
+    "title": {
+      "en": "Why does Tab jump across my grid?",
+      "tw": "為什麼按 Tab 時焦點在網格中跳來跳去？",
+      "ja": "Tab でグリッドの焦点が飛ぶ理由",
+      "cn": "为什么按 Tab 时焦点在网格中跳来跳去？",
+      "ko": "Tab 키로 그리드를 이동할 때 초점이 뛰는 이유",
+      "th": "ทำไมกด Tab แล้วโฟกัสกระโดดใน Grid"
+    },
+    "values": [
+      "row dense",
+      "row"
+    ],
+    "before": "row dense",
+    "after": "row",
+    "classes": "(grid-auto-flow:row)",
+    "html": "<section class=\"sample\"><a tabindex=\"0\" href=\"#one\" id=\"one\">1</a><a tabindex=\"0\" href=\"#two\" id=\"two\">2</a><a tabindex=\"0\" href=\"#three\" id=\"three\">3</a></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } section { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 44px; gap: 8px; } a { background: #c8deff; color: #173659; text-align: center; line-height: 44px; } a:nth-child(-n+2) { grid-column: span 2; } a:focus { outline: 2px solid #8769bc; }",
+    "related": [
+      "grid-auto-flow",
+      "order",
+      "grid-auto-placement"
+    ],
+    "en": [
+      "Remove dense packing from numbered steps when visual order must match the keyboard sequence. Backfilling holes can move a later step ahead visually.",
+      "Focus link 1 and press Tab twice. Focus visits 2 before 3. Switch to row and repeat to compare the path.",
+      "Keep the markup in reading order. Positive tabindex values introduce another order to maintain."
+    ],
+    "tw": [
+      "有編號的步驟若須與鍵盤順序一致，請移除密集排列。回填空格可能讓後面的步驟提早出現。",
+      "將焦點移到連結 1，按兩次 Tab。焦點先到 2，再到 3。切換為 row 後重試，比較路徑。",
+      "請依閱讀順序撰寫標記。正的 tabindex 會多出另一套要維護的順序。"
+    ],
+    "ja": [
+      "番号順とキーボード順を合わせるには密な配置を外します。空きを埋めると後の手順が先に見えることがあります。",
+      "リンク 1 にフォーカスして Tab を二回押すと 2、3 と進みます。row にして同じ操作で経路を比べます。",
+      "マークアップは読む順にします。正の tabindex は管理する順序を増やします。"
+    ],
+    "cn": [
+      "带编号的步骤若要与键盘顺序一致，请移除密集排列。回填空位可能让后续步骤提前出现。",
+      "聚焦链接 1 后按两次 Tab，焦点先到 2，再到 3。切到 row 后重试，比较路径。",
+      "标记按阅读顺序编写。正的 tabindex 会额外引入一套需要维护的顺序。"
+    ],
+    "ko": [
+      "번호 순서와 키보드 순서를 맞추려면 조밀한 배치를 해제합니다. 빈칸을 채우면 뒤의 단계가 앞에 보일 수 있습니다.",
+      "링크 1에 초점을 두고 Tab을 두 번 누르면 2, 3 순으로 이동합니다. row로 바꾸고 경로를 비교합니다.",
+      "마크업은 읽기 순서로 작성합니다. 양수 tabindex는 관리할 순서를 하나 더 만듭니다."
+    ],
+    "th": [
+      "หากลำดับขั้นตอนต้องตรงกับแป้นพิมพ์ ให้เอาการจัดแบบหนาแน่นออก การย้อนเติมช่องว่างอาจทำให้เห็นขั้นตอนหลังขึ้นก่อน",
+      "โฟกัสลิงก์ 1 แล้วกด Tab สองครั้ง โฟกัสจะไป 2 ก่อน 3 เปลี่ยนเป็น row แล้วลองเทียบเส้นทางอีกครั้ง",
+      "เขียนมาร์กอัปตามลำดับการอ่าน ค่า tabindex บวกเพิ่มลำดับที่ต้องดูแลอีกชุด"
+    ]
+  }
+]

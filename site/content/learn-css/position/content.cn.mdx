@@ -1,0 +1,41 @@
+---
+title: "CSS position 的五个值该怎么选？"
+description: "根据元素是否留在常规流中以及偏移量的参照对象，选择 static、relative、absolute、fixed 或 sticky。"
+---
+import Diagram from '~/site/content/learn-css/components/Diagram.astro'
+import Example from '~/site/content/learn-css/components/Example.astro'
+import Lab from '~/site/content/learn-css/components/Lab.svelte'
+
+要让徽标紧贴卡片一角，可以给卡片设置 `position: relative`，给徽标设置 `position: absolute`。调整卡片尺寸，徽标与角落的距离应当保持不变。
+
+## 判断谁需要保留原来的空间 \{#mechanism\}
+
+普通布局使用 `static`，此时设置偏移量不起作用。`relative` 允许盒子偏移，同时保留原来的空间。`sticky` 也保留空间，滚动到指定阈值时才调整位置。
+
+需要叠在内容上且不占据常规流空间的元素可用 `absolute`。它会寻找最近的、能建立绝对定位包含块的祖先。希望控件固定在视口内时可用 `fixed`。应用了变换的祖先也能成为它的包含块。如果控件随页面滚走，请检查这些祖先。
+
+<Diagram lesson="position" title="B 相对哪个盒子定位？" alt="当 A 为 static 时，B 在外框的右上角。把 A 改成 relative 后，B 移到了 A 的右上角。" caption="两处偏移量仍是 8px，只有包含块发生了变化。" />
+
+## 动手试一试 \{#try\}
+
+<Lab client:visible lesson="position" title="B 相对哪个盒子定位？" caption="把 A 改为 relative。注意外框没动，B 却移动了。" />
+
+## 原生 CSS \{#css\}
+
+<Example lesson="position" native />
+
+## Master CSS \{#master-example\}
+
+默认预设支持把这五个关键字直接用作类名。给 A 添加 `relative`，给 B 添加 `absolute top(8) right(8)`。删除 `relative`，观察哪个祖先接替 A 成为参照。
+
+<Example lesson="position" />
+
+换上一个长标题。如果徽标挡住文字，请为它预留空间，或用 Flexbox 让两者都留在常规流中。
+
+## 延伸阅读 \{#related\}
+
+- [为什么 position sticky 不生效？](/learn-css/sticky)
+- [学习 CSS](/learn-css)
+- [声明](/reference/rules/declarations)
+- [安装 Master CSS](/guide/installation)
+- [CSS 规范](https://www.w3.org/TR/css-position-3/#position-property)

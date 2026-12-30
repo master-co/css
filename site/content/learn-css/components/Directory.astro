@@ -1,0 +1,12 @@
+---
+import Link from '@master/internal-site/components/Link.svelte'
+import { siteOf } from '@master/internal-site/astro/site-context'
+import { articles, describe } from '~/site/learn/catalog'
+
+interface Props { kind: 'principle' | 'diagnostic' | 'recipe' }
+const { locale } = siteOf(Astro)
+const items = articles.filter(article => article.kind === Astro.props.kind).map(article => describe(article, locale))
+---
+<ul>
+  {items.map(({ url, title }) => <li><Link href={url}>{title}</Link></li>)}
+</ul>

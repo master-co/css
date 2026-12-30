@@ -17,20 +17,25 @@ test('v1 concept pages move to their v2 successor in the same language', () => {
     assert.ok(rules.includes('/docs/setup/react /guide/installation/vite 301'))
     assert.ok(rules.includes('/tw/docs/setup/laravel /tw/guide/installation/server-rendered 301'))
     assert.ok(rules.includes('/tw/docs/reusing-design.html /tw/guide/reusing-styles 301'))
+    assert.ok(rules.includes('/docs/position /learn-css/position 301'))
+    assert.ok(rules.includes('/tw/docs/gap.html /tw/learn-css/gap 301'))
+    assert.ok(rules.includes('/en/docs/z-index/ /learn-css/z-index 301'))
     assert.equal(new Set(rules.map(rule => rule.split(' ')[0])).size, rules.length)
 })
 
-test('v1 property pages whose family has a v2 Reference page move to it, not to the archive', () => {
+test('v1 properties link directly to the equivalent article in each language', () => {
     const rules = legacyDocsRedirects()
-    assert.ok(rules.includes('/docs/font-weight /reference/tokens/font 301'))
-    assert.ok(rules.includes('/tw/docs/grid-template-columns /tw/reference/grid-tracks 301'))
-    assert.ok(rules.includes('/en/docs/letter-spacing.html /reference/tokens/tracking 301'))
+    assert.ok(rules.includes('/docs/font-weight /learn-css/font-weight 301'))
+    assert.ok(rules.includes('/tw/docs/grid-template-columns /tw/learn-css/grid-template-columns 301'))
+    assert.ok(rules.includes('/en/docs/letter-spacing.html /learn-css/letter-spacing 301'))
+    assert.ok(rules.includes('/tw/docs/cursor /tw/learn-css/cursor 301'))
+    assert.ok(rules.includes('/docs/text-stroke /learn-css/-webkit-text-stroke 301'))
     assert.ok(!rules.some(rule => /\/docs\/(?:font-weight|grid-template-columns|letter-spacing) https:\/\/v1\./.test(rule)))
 })
 
 test('archived subjects retain their original version and language', () => {
     const rules = legacyDocsRedirects()
-    for (const slug of ['setup/ionic', 'text-decoration', 'user-drag', 'cursor', 'dynamic-assignment']) {
+    for (const slug of ['setup/ionic', 'functions', 'dynamic-assignment']) {
         assert.ok(rules.includes(`/docs/${slug} https://v1.css.master.co/docs/${slug} 301`))
         assert.ok(rules.includes(`/tw/docs/${slug} https://v1.css.master.co/tw/docs/${slug} 301`))
     }

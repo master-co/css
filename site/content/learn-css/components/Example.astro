@@ -1,0 +1,16 @@
+---
+import CodeTabs from '@master/internal-site/components/CodeTabs.astro'
+import Class2CSS from '~/site/components/Class2CSS.astro'
+import { examples, classesOf, type Lesson } from '../examples'
+
+interface Props { lesson: Lesson, native?: boolean }
+const { lesson, native } = Astro.props
+const example = examples[lesson]
+---
+
+{native
+  ? <CodeTabs tabs={[
+      { name: 'CSS', lang: 'html', code: example.native },
+      { name: 'Master CSS', lang: 'html', code: example.markup }
+    ]} />
+  : <Class2CSS classes={classesOf(lesson)} />}

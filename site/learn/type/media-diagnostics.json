@@ -1,0 +1,458 @@
+[
+  {
+    "id": "image-distortion",
+    "kind": "diagnostic",
+    "property": "object-fit",
+    "title": {
+      "en": "Square thumbnails stretch portrait photos",
+      "tw": "正方形縮圖把直式照片拉寬了",
+      "ja": "正方形のサムネイルで縦長写真が横に伸びる",
+      "cn": "正方形缩略图把竖版照片拉宽了",
+      "ko": "정사각형 썸네일에서 세로 사진이 늘어날 때",
+      "th": "รูปแนวตั้งถูกยืดในภาพย่อสี่เหลี่ยมจัตุรัส"
+    },
+    "values": [
+      "fill",
+      "contain"
+    ],
+    "before": "fill",
+    "after": "contain",
+    "classes": "object-contain",
+    "html": "<img class=\"sample\" alt=\"\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='120'%3E%3Crect width='72' height='120' fill='%23c1e1f9'/%3E%3Ccircle cx='36' cy='42' r='22' fill='%23366794'/%3E%3Ccircle cx='36' cy='118' r='46' fill='%23366794'/%3E%3C/svg%3E\">",
+    "css": "img { width:116px; height:116px; display:block; background:#eadcca; }",
+    "related": [
+      "aspect-ratio",
+      "object-position",
+      "replaced-elements"
+    ],
+    "en": [
+      "Fit the portrait inside its square frame with `object-fit: contain` to preserve the full image and its proportions.",
+      "The source is 72 by 120. With `fill` the head becomes an oval. Choose `contain` and the head becomes round as the frame shows through on both sides.",
+      "If empty strips are unacceptable, try `cover` and adjust `object-position` to keep the face in view."
+    ],
+    "tw": [
+      "使用 `object-fit: contain`，讓直式照片在正方形框內完整顯示並保留原本比例。",
+      "原圖寬 72、高 120。使用 `fill` 時，頭部變成橢圓形。換成 `contain`，頭部恢復圓形，兩側露出底色。",
+      "如果不想兩側留白，可試用 `cover`，再調整 `object-position` 讓臉部保持在畫面內。"
+    ],
+    "ja": [
+      "縦長の写真に `object-fit: contain` を指定すると、縦横比を保ったまま正方形の枠に全体が収まります。",
+      "元の画像は幅 72、高さ 120 です。`fill` では頭が楕円になります。`contain` に変えると頭が円に戻り、左右に枠の背景色が見えます。",
+      "余白をなくすなら `cover` を試し、顔が見切れないように `object-position` を調整します。"
+    ],
+    "cn": [
+      "使用 `object-fit: contain`，让竖版照片在正方形框内完整显示并保留原有比例。",
+      "原图宽 72、高 120。使用 `fill` 时，头部变成椭圆形。改为 `contain` 后，头部恢复圆形，两侧露出底色。",
+      "如果不想两侧留白，可以试用 `cover`，再调整 `object-position` 让脸部保持在画面内。"
+    ],
+    "ko": [
+      "세로 사진에 `object-fit: contain`을 적용하면 원래 비율을 유지하면서 정사각형 안에 전체 사진이 들어갑니다.",
+      "원본은 너비 72, 높이 120입니다. `fill`에서는 머리가 타원형이 됩니다. `contain`으로 바꾸면 머리가 원형으로 돌아오고 양옆에 배경색이 보입니다.",
+      "여백을 없애려면 `cover`를 사용하고 얼굴이 잘리지 않도록 `object-position`을 조절하세요."
+    ],
+    "th": [
+      "ใช้ `object-fit: contain` เพื่อวางรูปแนวตั้งให้เห็นทั้งภาพในกรอบสี่เหลี่ยมจัตุรัสโดยคงสัดส่วนเดิม",
+      "ต้นฉบับกว้าง 72 สูง 120 เมื่อใช้ `fill` ศีรษะจะเป็นวงรี เปลี่ยนเป็น `contain` แล้วศีรษะจะกลับมากลมและเห็นสีพื้นทั้งสองข้าง",
+      "หากไม่ต้องการแถบว่าง ให้ลอง `cover` แล้วปรับ `object-position` ให้ใบหน้ายังอยู่ในกรอบ"
+    ]
+  },
+  {
+    "id": "background-size-crop",
+    "kind": "diagnostic",
+    "property": "background-size",
+    "title": {
+      "en": "The top of a background image is missing",
+      "tw": "背景圖片的上緣被裁掉了",
+      "ja": "背景画像の上部が切れる",
+      "cn": "背景图片的顶部被裁掉了",
+      "ko": "배경 이미지 위쪽이 잘릴 때",
+      "th": "ส่วนบนของภาพพื้นหลังถูกตัด"
+    },
+    "values": [
+      "cover",
+      "contain"
+    ],
+    "before": "cover",
+    "after": "contain",
+    "classes": "(background-size:contain)",
+    "html": "<div class=\"sample\"></div>",
+    "css": "div { width:180px; height:90px; background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='%23679bc5'/%3E%3Ccircle cx='68' cy='13' r='9' fill='%23ffe09e'/%3E%3Cpath d='M0 70L42 34L100 82V100H0Z' fill='%23275578'/%3E%3C/svg%3E\"); background-color:#c7deef; background-repeat:no-repeat; background-position:center; }",
+    "related": [
+      "background-position",
+      "background-repeat",
+      "object-fit"
+    ],
+    "en": [
+      "Use `background-size: contain` when the entire illustration matters. Centering a `cover` image can crop both its top and bottom.",
+      "Watch the sun above the mountain. Covering a 180px by 90px banner scales the square to 180px on each side, hiding 45px at each end. Containing it restores the sun.",
+      "To keep full coverage, move the background toward the top and check what disappears below."
+    ],
+    "tw": [
+      "若整幅插圖都很重要，請用 `background-size: contain`。置中顯示的 `cover` 背景可能同時裁掉上下兩端。",
+      "觀察山上的太陽。要鋪滿寬 180px、高 90px 的橫幅，正方形圖片得放大到邊長 180px，上下各裁掉 45px。改用 `contain` 就能看見太陽。",
+      "若仍要鋪滿，可將背景對齊上緣，再確認下方會少掉哪些內容。"
+    ],
+    "ja": [
+      "イラスト全体が必要なら `background-size: contain` を使います。`cover` で中央に置くと上下が切れる場合があります。",
+      "山の上の太陽に注目します。幅 180px、高さ 90px のバナーを覆うと、正方形の一辺は 180px になり、上下が 45px ずつ隠れます。`contain` で太陽が戻ります。",
+      "全面を覆いたい場合は背景を上に寄せ、下側で何が切れるか確認します。"
+    ],
+    "cn": [
+      "若整幅插图都很重要，请用 `background-size: contain`。居中显示的 `cover` 背景可能同时裁掉上下两端。",
+      "观察山上的太阳。要铺满宽 180px、高 90px 的横幅，正方形图片得放大到边长 180px，上下各裁掉 45px。改用 `contain` 就能看见太阳。",
+      "如果仍要铺满，可以把背景对齐顶部，再确认下方会少掉哪些内容。"
+    ],
+    "ko": [
+      "그림 전체가 필요하면 `background-size: contain`을 사용하세요. `cover` 배경을 가운데 맞추면 위아래가 모두 잘릴 수 있습니다.",
+      "산 위의 해를 보세요. 가로 180px, 세로 90px인 배너를 덮으려면 정사각형 한 변이 180px이 되어 위아래가 45px씩 가려집니다. `contain`으로 바꾸면 해가 보입니다.",
+      "빈틈없이 채워야 한다면 배경을 위에 맞추고 아래에서 무엇이 잘리는지 확인하세요."
+    ],
+    "th": [
+      "ใช้ `background-size: contain` เมื่อต้องเห็นภาพประกอบทั้งหมด การวางพื้นหลังแบบ `cover` ไว้ตรงกลางอาจตัดทั้งด้านบนและด้านล่าง",
+      "ดูดวงอาทิตย์เหนือภูเขา เมื่อคลุมแบนเนอร์กว้าง 180px สูง 90px ภาพจัตุรัสจะมีด้านยาว 180px จึงถูกซ่อนบนล่างด้านละ 45px ใช้ `contain` แล้วดวงอาทิตย์จะกลับมา",
+      "หากต้องการให้เต็มพื้นที่ ให้จัดพื้นหลังชิดด้านบนแล้วตรวจว่าด้านล่างหายไปส่วนใดบ้าง"
+    ]
+  },
+  {
+    "id": "transparent-gradient-fringe",
+    "kind": "diagnostic",
+    "property": "background-color",
+    "title": {
+      "en": "A gradient fades into a white seam",
+      "tw": "漸層末端出現一道白邊",
+      "ja": "グラデーションの端に白い境目が出る",
+      "cn": "渐变末端出现一道白边",
+      "ko": "그라데이션 끝에 흰 경계가 보일 때",
+      "th": "ปลายสีไล่ระดับมีขอบขาว"
+    },
+    "values": [
+      "white",
+      "transparent"
+    ],
+    "before": "white",
+    "after": "transparent",
+    "classes": "(background-color:transparent)",
+    "html": "<section><div class=\"sample\"></div></section>",
+    "css": "section { width:200px; height:80px; background:#173454; } div { width:150px; height:100%; background-image:linear-gradient(90deg,#1bbcaf,transparent); }",
+    "related": [
+      "alpha-compositing",
+      "background-image",
+      "background"
+    ],
+    "en": [
+      "Check the color underneath a transparent gradient stop. An opaque background on the same element can hide the surrounding surface.",
+      "The teal gradient ends 50px before the dark panel’s edge. Clear the white background color and the fade meets the panel seamlessly.",
+      "If the seam remains, disable each lower background image in turn. Every visible layer contributes to the final color."
+    ],
+    "tw": [
+      "先檢查漸層透明端點下方的顏色。同一個元素的不透明底色可能蓋住外層背景。",
+      "藍綠色漸層在深色面板邊緣前 50px 結束。移除白色底色後，漸層就會自然融入面板。",
+      "若接縫仍在，從下層背景圖片逐一停用檢查。每一層看得見的背景都會影響最終顏色。"
+    ],
+    "ja": [
+      "グラデーションの透明な端の下にある色を調べます。同じ要素の不透明な背景色が外側の背景を隠していることがあります。",
+      "青緑のグラデーションは暗いパネルの端から 50px 手前で終わります。白い背景色を透明にすると、パネルとの境目が消えます。",
+      "まだ境目が残る場合は、下にある背景画像を一枚ずつ無効にします。見えているすべての層が最終的な色に影響します。"
+    ],
+    "cn": [
+      "先检查渐变透明端点下方的颜色。同一个元素的不透明底色可能盖住外层背景。",
+      "蓝绿色渐变在深色面板边缘前 50px 结束。移除白色底色后，渐变就会自然融入面板。",
+      "若接缝仍在，逐一禁用下层背景图片进行检查。每个可见的图层都会影响最终颜色。"
+    ],
+    "ko": [
+      "그라데이션의 투명한 끝점 아래에 있는 색을 확인하세요. 같은 요소의 불투명한 배경색이 바깥 배경을 가릴 수 있습니다.",
+      "청록색 그라데이션은 어두운 패널 가장자리 50px 전에 끝납니다. 흰 배경색을 투명하게 바꾸면 경계 없이 패널과 이어집니다.",
+      "경계가 남아 있다면 아래쪽 배경 이미지를 하나씩 끄세요. 보이는 모든 레이어가 최종 색에 영향을 줍니다."
+    ],
+    "th": [
+      "ตรวจสีใต้จุดโปร่งใสของการไล่ระดับ พื้นหลังทึบสีขององค์ประกอบเดียวกันอาจบังพื้นผิวรอบข้าง",
+      "สีเขียวอมฟ้าไล่จางจนจบก่อนถึงขอบแผงสีเข้ม 50px เปลี่ยนสีพื้นขาวเป็นโปร่งใสแล้วขอบจะกลืนกับแผง",
+      "หากยังเห็นรอยต่อ ให้ปิดภาพพื้นหลังชั้นล่างทีละภาพ ทุกชั้นที่มองเห็นล้วนส่งผลต่อสีสุดท้าย"
+    ]
+  },
+  {
+    "id": "border-not-showing",
+    "kind": "diagnostic",
+    "property": "border-style",
+    "title": {
+      "en": "Border color and width are set but no line appears",
+      "tw": "設了邊框顏色和寬度，卻看不到線",
+      "ja": "枠線の色と幅を指定しても表示されない",
+      "cn": "设置了边框颜色和宽度却看不到线",
+      "ko": "테두리 색과 너비를 지정해도 선이 안 보일 때",
+      "th": "กำหนดสีและความกว้างแล้วแต่ยังไม่เห็นเส้นขอบ"
+    },
+    "values": [
+      "none",
+      "solid"
+    ],
+    "before": "none",
+    "after": "solid",
+    "classes": "b-solid",
+    "html": "<div class=\"sample\">B12</div>",
+    "css": "div { width:110px; padding:12px; text-align:center; border-color:#4378aa; border-width:4px; background:#e3f0fa; color:#173454; }",
+    "related": [
+      "border-width",
+      "border-color",
+      "border"
+    ],
+    "en": [
+      "Set a border style as well as a width and color. With `none` the border width computes to zero.",
+      "The ticket already specifies a 4px blue border width and color. Choose `solid` to reveal the line and watch the outer box grow.",
+      "If the line disappears again, inspect later `border` shorthands. Omitting the style resets it to `none`."
+    ],
+    "tw": [
+      "邊框除了寬度和顏色，也要設定樣式。樣式為 `none` 時，邊框寬度的計算值是零。",
+      "票券已指定 4px 的寬度和藍色邊框。選擇 `solid`，就會看到線條出現，票券的外框也變大了。",
+      "若線條又消失，請檢查後面的 `border` 簡寫。省略樣式會將其重設為 `none`。"
+    ],
+    "ja": [
+      "枠線は幅と色に加えてスタイルも指定します。`none` の場合、枠線の幅の計算値はゼロです。",
+      "チケットには幅 4px と青色が指定済みです。`solid` を選ぶと線が現れ、外寸が大きくなります。",
+      "また線が消える場合は、後から指定した `border` を確認します。一括指定でスタイルを省くと `none` に戻ります。"
+    ],
+    "cn": [
+      "边框除了宽度和颜色，还要设置样式。样式为 `none` 时，边框宽度的计算值为零。",
+      "票券已经指定了 4px 的宽度和蓝色边框。选择 `solid` 就会看到线条出现，票券的外框也变大了。",
+      "如果线条又消失，请检查后面的 `border` 简写。省略样式会将其重置为 `none`。"
+    ],
+    "ko": [
+      "테두리는 너비와 색에 더해 스타일도 지정하세요. `none`이면 테두리 너비의 계산값이 0입니다.",
+      "표에는 이미 너비 4px과 파란색이 지정되어 있습니다. `solid`를 선택하면 선이 나타나고 바깥 크기가 커집니다.",
+      "선이 또 사라진다면 뒤에 나온 `border` 단축 속성을 확인하세요. 스타일을 생략하면 `none`으로 초기화됩니다."
+    ],
+    "th": [
+      "กำหนดรูปแบบเส้นขอบพร้อมกับสีและความกว้าง หากเป็น `none` ความกว้างของขอบจะคำนวณได้ศูนย์",
+      "ตั๋วกำหนดความกว้าง 4px และสีฟ้าไว้แล้ว เลือก `solid` เพื่อให้เห็นเส้นและสังเกตว่ากรอบด้านนอกใหญ่ขึ้น",
+      "หากเส้นหายอีก ให้ตรวจการใช้ `border` แบบย่อที่ตามมา การละรูปแบบเส้นไว้จะคืนค่าเป็น `none`"
+    ]
+  },
+  {
+    "id": "rounded-image-leak",
+    "kind": "diagnostic",
+    "property": "border-radius",
+    "title": {
+      "en": "An image covers the card’s rounded corners",
+      "tw": "圖片蓋住卡片的圓角",
+      "ja": "画像がカードの角丸からはみ出す",
+      "cn": "图片盖住了卡片的圆角",
+      "ko": "이미지가 카드의 둥근 모서리를 가릴 때",
+      "th": "รูปภาพบังมุมโค้งของการ์ด"
+    },
+    "values": [
+      "0",
+      "inherit"
+    ],
+    "before": "0",
+    "after": "inherit",
+    "classes": "(border-radius:inherit)",
+    "html": "<div><svg class=\"sample\" viewBox=\"0 0 180 92\"><rect width=\"180\" height=\"92\" fill=\"#b7dfef\"/><circle cx=\"42\" cy=\"38\" r=\"18\" fill=\"#f8bd78\"/><path d=\"M0 90L110 16L180 78V92H0Z\" fill=\"#396790\"/></svg></div>",
+    "css": "div { width:180px; border-radius:28px; box-shadow:0 0 0 3px #648bb1; } svg { display:block; width:100%; }",
+    "related": [
+      "border-radius",
+      "overflow",
+      "clip-path"
+    ],
+    "en": [
+      "Give a flush image the same corner radius as its card. Rounding the parent’s background alone lets descendants paint across the corners.",
+      "The blue ring follows the card’s 28px curve. Apply `inherit` to the SVG so its square corners stop covering the ring.",
+      "Padding changes the inner curve. For inset artwork, use a smaller radius that accounts for the gap."
+    ],
+    "tw": [
+      "圖片和卡片邊緣齊平時，讓兩者共用圓角半徑。只把父元素的背景變圓，子元素仍可能畫到圓角外。",
+      "藍色外框沿著卡片 28px 的圓角延伸。對 SVG 套用 `inherit`，四個直角就不會蓋住外框。",
+      "內距會改變內側弧度。圖片向內縮時，請依間距減小半徑。"
+    ],
+    "ja": [
+      "画像がカードの端にぴったり重なるなら、同じ角丸の半径を指定します。親の背景を丸めただけでは子要素が角にはみ出せます。",
+      "青い縁はカードの半径 28px の曲線に沿っています。SVG に `inherit` を指定すると、四隅が縁を覆わなくなります。",
+      "内側に余白を取ると曲線も変わります。画像を内側に置く場合は余白に応じて半径を小さくします。"
+    ],
+    "cn": [
+      "图片和卡片边缘齐平时，让两者共用圆角半径。只把父元素的背景变圆，子元素仍可能绘制到圆角外。",
+      "蓝色外框沿着卡片 28px 的圆角延伸。给 SVG 应用 `inherit`，四个直角就不会盖住外框。",
+      "内边距会改变内侧弧度。图片向内缩时，请根据间距减小半径。"
+    ],
+    "ko": [
+      "이미지가 카드 가장자리와 맞닿으면 같은 모서리 반경을 지정하세요. 부모 배경만 둥글게 하면 자식이 모서리 밖까지 그려질 수 있습니다.",
+      "파란 테두리는 카드의 28px 곡선을 따릅니다. SVG에 `inherit`를 적용하면 네 귀퉁이가 테두리를 가리지 않습니다.",
+      "안쪽 여백에 따라 안쪽 곡선이 달라집니다. 이미지가 안으로 들어가면 간격에 맞게 반경을 줄이세요."
+    ],
+    "th": [
+      "หากภาพชิดขอบการ์ด ให้ใช้รัศมีมุมเท่ากัน การทำพื้นหลังของแม่ให้โค้งยังเปิดให้ลูกวาดทับมุมได้",
+      "เส้นสีน้ำเงินโค้งตามมุมการ์ดรัศมี 28px ใช้ `inherit` กับ SVG แล้วมุมเหลี่ยมทั้งสี่จะไม่บังเส้น",
+      "ระยะขอบด้านในทำให้แนวโค้งเปลี่ยนไป หากวางภาพลึกเข้ามา ให้ลดรัศมีตามระยะห่าง"
+    ]
+  },
+  {
+    "id": "box-shadow-scroll-cut",
+    "kind": "diagnostic",
+    "property": "padding",
+    "title": {
+      "en": "Card shadows are cut off inside a scroller",
+      "tw": "捲動區裡的卡片陰影被切掉了",
+      "ja": "スクロール領域でカードの影が切れる",
+      "cn": "滚动区域里的卡片阴影被截断",
+      "ko": "스크롤 영역에서 카드 그림자가 잘릴 때",
+      "th": "เงาการ์ดถูกตัดในพื้นที่เลื่อน"
+    },
+    "values": [
+      "0",
+      "12px"
+    ],
+    "before": "0",
+    "after": "12px",
+    "classes": "p(12)",
+    "html": "<section tabindex=\"0\"><div class=\"sample\"><b>A</b><b>B</b><b>C</b></div></section>",
+    "css": "section { width:196px; overflow:auto; background:#e6eff9; } div { display:flex; width:max-content; gap:20px; } b { width:80px; line-height:60px; text-align:center; color:#163454; background:white; box-shadow:0 3px 6px #17345477; }",
+    "related": [
+      "box-shadow",
+      "overflow",
+      "padding"
+    ],
+    "en": [
+      "Reserve space inside the scrolling region for shadows. A box shadow paints outside the card without enlarging the scrollable area.",
+      "Scroll from A to C. Add 12px of padding to the inner strip and check the shadow above, below and at both ends.",
+      "Changing only vertical overflow to `visible` can still clip when the horizontal axis scrolls. Inspect both computed overflow values."
+    ],
+    "tw": [
+      "在捲動區裡為陰影預留空間。陰影畫在卡片外面，卻不會擴大可捲動的範圍。",
+      "從 A 捲到 C。在內層容器加上 12px 內距，再查看上下方和左右兩端的陰影。",
+      "水平方向可捲動時，只把垂直溢出設為 `visible` 仍可能裁掉陰影。請檢查兩軸的溢出計算值。"
+    ],
+    "ja": [
+      "スクロール領域の内側に影の分の余白を取ります。カードの外に描かれた影は、スクロールできる範囲を広げません。",
+      "A から C までスクロールします。内側の列に 12px の余白を加えて、上下と左右の両端の影を確認しましょう。",
+      "横にスクロールできる場合、縦方向だけ `visible` にしても切れることがあります。両軸のオーバーフローの計算値を確認します。"
+    ],
+    "cn": [
+      "在滚动区域内为阴影预留空间。阴影绘制在卡片外面，却不会扩大可滚动的范围。",
+      "从 A 滚到 C。给内层容器加上 12px 内边距，再查看上下方和左右两端的阴影。",
+      "水平方向可滚动时，只把垂直溢出设为 `visible` 仍可能裁掉阴影。请检查两轴的溢出计算值。"
+    ],
+    "ko": [
+      "스크롤 영역 안에 그림자 공간을 확보하세요. 카드 바깥에 그려지는 그림자는 스크롤 가능한 범위를 늘리지 않습니다.",
+      "A에서 C까지 스크롤하세요. 안쪽 줄에 여백 12px을 추가하고 위아래와 양쪽 끝의 그림자를 확인하세요.",
+      "가로로 스크롤할 때 세로 방향만 `visible`로 바꿔도 그림자가 잘릴 수 있습니다. 두 축의 오버플로 계산값을 확인하세요."
+    ],
+    "th": [
+      "เผื่อพื้นที่ให้เงาภายในบริเวณเลื่อน เงาที่วาดนอกการ์ดไม่ได้เพิ่มขอบเขตที่เลื่อนได้",
+      "เลื่อนจาก A ไป C เพิ่มระยะขอบด้านใน 12px ให้แถบด้านใน แล้วตรวจเงาด้านบน ด้านล่าง และปลายทั้งสองด้าน",
+      "เมื่อเลื่อนแนวนอนได้ การตั้งแค่แนวตั้งเป็น `visible` ยังอาจตัดเงา ให้ตรวจค่าการล้นที่คำนวณได้ของทั้งสองแกน"
+    ]
+  },
+  {
+    "id": "opacity-fades-children",
+    "kind": "diagnostic",
+    "property": "opacity",
+    "title": {
+      "en": "Making a panel transparent also fades its text",
+      "tw": "面板調成半透明，文字也跟著變淡",
+      "ja": "パネルを半透明にすると文字まで薄くなる",
+      "cn": "面板调成半透明，文字也跟着变淡",
+      "ko": "패널을 반투명하게 하면 글자도 흐려질 때",
+      "th": "ทำแผงให้โปร่งแสงแล้วข้อความจางตาม"
+    },
+    "values": [
+      "0.4",
+      "1"
+    ],
+    "before": "0.4",
+    "after": "1",
+    "classes": "(opacity:1)",
+    "html": "<section><div class=\"sample\"><b>12:45</b></div></section>",
+    "css": "section { width:190px; background:repeating-linear-gradient(120deg,#24496c 0 22px,#5686a8 22px 44px); padding:10px; } div { padding:12px; text-align:center; background:rgb(255 255 255 / 75%); } b { color:#132844; font-size:26px; opacity:1; }",
+    "related": [
+      "background-color",
+      "opacity",
+      "alpha-compositing"
+    ],
+    "en": [
+      "Keep the panel at full opacity and put the transparency in its background color. The panel’s opacity applies to the entire group.",
+      "The time already has an opacity of 1. Restore the panel from `0.4` to `1`. The digits darken while the stripes remain visible through the white background.",
+      "Check contrast against both stripe colors. A translucent surface can make the same text easier to read in one spot than another."
+    ],
+    "tw": [
+      "面板本身保持不透明，只調整背景色的透明度。面板的 `opacity` 會影響整組內容。",
+      "時間文字的 `opacity` 已是 1。將面板從 `0.4` 調回 `1`，數字變深，白色背景下仍看得到條紋。",
+      "分別檢查文字與兩種條紋的對比。半透明底色會讓同一段文字在不同位置的可讀性有所差異。"
+    ],
+    "ja": [
+      "パネルは不透明のまま、背景色に透明度を指定します。パネルの `opacity` は内容全体にかかります。",
+      "時刻の `opacity` はすでに 1 です。パネルを `0.4` から `1` に戻すと数字は濃くなり、白い背景の下の縞は透けたままです。",
+      "縞の両方の色に対してコントラストを確認します。半透明の面では同じ文字でも位置によって読みやすさが変わります。"
+    ],
+    "cn": [
+      "面板本身保持不透明，只调整背景色的透明度。面板的 `opacity` 会影响整组内容。",
+      "时间文字的 `opacity` 已经是 1。把面板从 `0.4` 调回 `1`，数字变深，白色背景下仍能看到条纹。",
+      "分别检查文字与两种条纹的对比度。半透明底色会让同一段文字在不同位置的可读性有所差异。"
+    ],
+    "ko": [
+      "패널은 불투명하게 유지하고 배경색에 투명도를 지정하세요. 패널의 `opacity`는 전체 그룹에 적용됩니다.",
+      "시각을 나타내는 숫자의 `opacity`는 이미 1입니다. 패널을 `0.4`에서 `1`로 되돌리면 숫자가 진해지고 흰 배경 아래 줄무늬는 여전히 비칩니다.",
+      "두 줄무늬 색 위에서 각각 대비를 확인하세요. 반투명한 표면에서는 같은 글자도 위치에 따라 읽기 쉬운 정도가 다릅니다."
+    ],
+    "th": [
+      "ให้แผงทึบตามเดิมแล้วกำหนดความโปร่งใสในสีพื้นหลัง ค่า `opacity` ของแผงจะมีผลกับเนื้อหาทั้งกลุ่ม",
+      "ตัวเลขเวลามี `opacity` เป็น 1 อยู่แล้ว เปลี่ยนแผงจาก `0.4` กลับเป็น `1` ตัวเลขจะเข้มขึ้นแต่ยังเห็นลายทางผ่านพื้นขาว",
+      "ตรวจความต่างระดับสีของข้อความกับลายทางทั้งสองสี พื้นผิวโปร่งแสงอาจทำให้ข้อความเดียวกันอ่านง่ายต่างกันตามตำแหน่ง"
+    ]
+  },
+  {
+    "id": "svg-icon-color",
+    "kind": "diagnostic",
+    "property": "fill",
+    "title": {
+      "en": "An SVG icon ignores the label color",
+      "tw": "SVG 圖示沒有跟著標籤變色",
+      "ja": "SVG アイコンがラベルと同じ色にならない",
+      "cn": "SVG 图标没有跟着标签变色",
+      "ko": "SVG 아이콘이 레이블 색을 따르지 않을 때",
+      "th": "ไอคอน SVG ไม่เปลี่ยนสีตามป้าย"
+    },
+    "values": [
+      "gray",
+      "currentColor"
+    ],
+    "before": "gray",
+    "after": "currentColor",
+    "classes": "(fill:currentColor)",
+    "html": "<div><svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path class=\"sample\" d=\"M5 3H19V22L12 17L5 22Z\"/></svg>Saved</div>",
+    "css": "div { display:inline-flex; align-items:center; gap:8px; padding:10px; background:#def4ee; color:#13675d; font-weight:700; } div:hover { color:#703898; }",
+    "related": [
+      "currentcolor",
+      "fill",
+      "stroke"
+    ],
+    "en": [
+      "Set the inline SVG path’s fill to `currentColor` to use the text color it inherits. A fixed fill keeps its own color.",
+      "Switch the gray bookmark to `currentColor`, then hover over Saved. The text and bookmark now turn purple together.",
+      "For a line icon inspect `stroke`. CSS on the surrounding text cannot reach paths inside a separate image file."
+    ],
+    "tw": [
+      "將行內 SVG 路徑的填色設為 `currentColor`，就能沿用繼承的文字顏色。寫死的填色會保留自己的顏色。",
+      "把灰色書籤換成 `currentColor`，再將游標移到 Saved 上。文字和書籤現在會一起變紫色。",
+      "線條圖示要檢查 `stroke`。外層文字的 CSS 無法直接套用到獨立圖片檔裡的路徑。"
+    ],
+    "ja": [
+      "インライン SVG のパスの塗りを `currentColor` にすると、継承した文字色を使えます。塗りを固定するとその色のままです。",
+      "灰色のブックマークを `currentColor` に変え、Saved にポインターを重ねます。文字とブックマークが一緒に紫色に変わります。",
+      "線で描いたアイコンなら `stroke` を確認します。別の画像ファイル内のパスには、周囲の文字に指定した CSS は届きません。"
+    ],
+    "cn": [
+      "把内联 SVG 路径的填充色设为 `currentColor`，就能沿用继承的文字颜色。固定的填充色会保留自己的颜色。",
+      "把灰色书签换成 `currentColor`，再把鼠标移到 Saved 上。文字和书签现在会一起变紫色。",
+      "线条图标要检查 `stroke`。外层文字的 CSS 无法直接应用到独立图片文件里的路径。"
+    ],
+    "ko": [
+      "인라인 SVG 경로의 채우기 색을 `currentColor`로 설정하면 상속된 글자색을 사용합니다. 고정된 채우기 색은 그대로 유지됩니다.",
+      "회색 책갈피를 `currentColor`로 바꾼 다음 Saved에 포인터를 올리세요. 글자와 책갈피가 함께 보라색으로 바뀝니다.",
+      "선으로 그린 아이콘이라면 `stroke`를 확인하세요. 주변 글자의 CSS는 별도 이미지 파일 안의 경로에 닿지 않습니다."
+    ],
+    "th": [
+      "ตั้งสีเติมของพาธใน SVG ที่ฝังในหน้าเป็น `currentColor` เพื่อใช้สีข้อความที่สืบทอดมา สีเติมที่ระบุคงที่จะยังใช้สีเดิม",
+      "เปลี่ยนที่คั่นหน้าสีเทาเป็น `currentColor` แล้วชี้ที่ Saved ข้อความและที่คั่นหน้าจะเปลี่ยนเป็นสีม่วงพร้อมกัน",
+      "หากเป็นไอคอนลายเส้นให้ตรวจ `stroke` CSS ของข้อความรอบข้างไม่สามารถเข้าถึงพาธในไฟล์ภาพแยกได้"
+    ]
+  }
+]

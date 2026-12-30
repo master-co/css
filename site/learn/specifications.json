@@ -1,0 +1,1250 @@
+{
+  "-webkit-font-smoothing": {
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-smooth"
+  },
+  "-webkit-text-fill-color": {
+    "url": "https://compat.spec.whatwg.org/#propdef--webkit-text-fill-color",
+    "initial": "currentcolor",
+    "inherits": true
+  },
+  "-webkit-text-stroke": {
+    "url": "https://compat.spec.whatwg.org/#propdef--webkit-text-stroke",
+    "inherits": true
+  },
+  "-webkit-text-stroke-color": {
+    "url": "https://compat.spec.whatwg.org/#propdef--webkit-text-stroke-color",
+    "initial": "currentcolor",
+    "inherits": true
+  },
+  "-webkit-text-stroke-width": {
+    "url": "https://compat.spec.whatwg.org/#propdef--webkit-text-stroke-width",
+    "initial": "0",
+    "inherits": true
+  },
+  "accent-color": {
+    "url": "https://drafts.csswg.org/css-ui-4/#propdef-accent-color",
+    "initial": "auto",
+    "inherits": true
+  },
+  "align-content": {
+    "url": "https://drafts.csswg.org/css-align/#propdef-align-content",
+    "initial": "normal",
+    "inherits": false
+  },
+  "align-items": {
+    "url": "https://drafts.csswg.org/css-align/#propdef-align-items",
+    "initial": "normal",
+    "inherits": false
+  },
+  "align-self": {
+    "url": "https://drafts.csswg.org/css-align/#propdef-align-self",
+    "initial": "auto",
+    "inherits": false
+  },
+  "animation": {
+    "url": "https://drafts.csswg.org/css-animations/#propdef-animation",
+    "inherits": false
+  },
+  "animation-delay": {
+    "url": "https://drafts.csswg.org/css-animations-2/#propdef-animation-delay",
+    "initial": "0s",
+    "inherits": false
+  },
+  "animation-direction": {
+    "url": "https://drafts.csswg.org/css-animations/#propdef-animation-direction",
+    "initial": "normal",
+    "inherits": false
+  },
+  "animation-duration": {
+    "url": "https://drafts.csswg.org/css-animations-2/#propdef-animation-duration",
+    "initial": "0s",
+    "inherits": false
+  },
+  "animation-fill-mode": {
+    "url": "https://drafts.csswg.org/css-animations/#propdef-animation-fill-mode",
+    "initial": "none",
+    "inherits": false
+  },
+  "animation-iteration-count": {
+    "url": "https://drafts.csswg.org/css-animations/#propdef-animation-iteration-count",
+    "initial": "1",
+    "inherits": false
+  },
+  "animation-name": {
+    "url": "https://drafts.csswg.org/css-animations/#propdef-animation-name",
+    "initial": "none",
+    "inherits": false
+  },
+  "animation-play-state": {
+    "url": "https://drafts.csswg.org/css-animations/#propdef-animation-play-state",
+    "initial": "running",
+    "inherits": false
+  },
+  "animation-timeline": {
+    "url": "https://drafts.csswg.org/css-animations-2/#propdef-animation-timeline",
+    "initial": "auto",
+    "inherits": false
+  },
+  "animation-timing-function": {
+    "url": "https://drafts.csswg.org/css-animations-2/#propdef-animation-timing-function",
+    "initial": "ease",
+    "inherits": false
+  },
+  "appearance": {
+    "url": "https://drafts.csswg.org/css-ui-4/#propdef-appearance",
+    "initial": "none",
+    "inherits": false
+  },
+  "aspect-ratio": {
+    "url": "https://drafts.csswg.org/css-sizing-4/#propdef-aspect-ratio",
+    "initial": "auto",
+    "inherits": false
+  },
+  "backdrop-filter": {
+    "url": "https://drafts.csswg.org/filter-effects-2/#propdef-backdrop-filter",
+    "initial": "none",
+    "inherits": false
+  },
+  "background": {
+    "url": "https://drafts.csswg.org/css-backgrounds-4/#propdef-background",
+    "inherits": false
+  },
+  "background-attachment": {
+    "url": "https://drafts.csswg.org/css-backgrounds-4/#propdef-background-attachment",
+    "initial": "scroll",
+    "inherits": false
+  },
+  "background-blend-mode": {
+    "url": "https://drafts.csswg.org/compositing-1/#propdef-background-blend-mode",
+    "initial": "normal",
+    "inherits": false
+  },
+  "background-clip": {
+    "url": "https://drafts.csswg.org/css-backgrounds-4/#propdef-background-clip",
+    "initial": "border-box",
+    "inherits": false
+  },
+  "background-color": {
+    "url": "https://drafts.csswg.org/css-backgrounds-4/#propdef-background-color",
+    "initial": "transparent",
+    "inherits": false
+  },
+  "background-image": {
+    "url": "https://drafts.csswg.org/css-backgrounds-4/#propdef-background-image",
+    "initial": "none",
+    "inherits": false
+  },
+  "background-origin": {
+    "url": "https://drafts.csswg.org/css-backgrounds-4/#propdef-background-origin",
+    "initial": "padding-box",
+    "inherits": false
+  },
+  "background-position": {
+    "url": "https://drafts.csswg.org/css-backgrounds-4/#propdef-background-position",
+    "initial": "0% 0%",
+    "inherits": false
+  },
+  "background-repeat": {
+    "url": "https://drafts.csswg.org/css-backgrounds-4/#propdef-background-repeat",
+    "initial": "repeat",
+    "inherits": false
+  },
+  "background-size": {
+    "url": "https://drafts.csswg.org/css-backgrounds-4/#propdef-background-size",
+    "initial": "auto auto",
+    "inherits": false
+  },
+  "block-size": {
+    "url": "https://drafts.csswg.org/css-logical-1/#propdef-block-size",
+    "initial": "auto",
+    "inherits": false
+  },
+  "border": {
+    "url": "https://drafts.csswg.org/css-backgrounds/#propdef-border",
+    "inherits": false
+  },
+  "border-block": {
+    "url": "https://drafts.csswg.org/css-borders-4/#propdef-border-block",
+    "inherits": false
+  },
+  "border-block-end-style": {
+    "url": "https://drafts.csswg.org/css-borders-4/#propdef-border-block-end-style",
+    "initial": "none",
+    "inherits": false
+  },
+  "border-block-start-style": {
+    "url": "https://drafts.csswg.org/css-borders-4/#propdef-border-block-start-style",
+    "initial": "none",
+    "inherits": false
+  },
+  "border-block-style": {
+    "url": "https://drafts.csswg.org/css-borders-4/#propdef-border-block-style",
+    "inherits": false
+  },
+  "border-bottom": {
+    "url": "https://drafts.csswg.org/css-backgrounds/#propdef-border-bottom",
+    "inherits": false
+  },
+  "border-bottom-style": {
+    "url": "https://drafts.csswg.org/css-backgrounds/#propdef-border-bottom-style",
+    "initial": "none",
+    "inherits": false
+  },
+  "border-collapse": {
+    "url": "https://drafts.csswg.org/css-tables-3/#propdef-border-collapse",
+    "initial": "separate",
+    "inherits": true
+  },
+  "border-color": {
+    "url": "https://drafts.csswg.org/css-backgrounds/#propdef-border-color",
+    "inherits": false
+  },
+  "border-image": {
+    "url": "https://drafts.csswg.org/css-backgrounds/#propdef-border-image",
+    "inherits": false
+  },
+  "border-image-outset": {
+    "url": "https://drafts.csswg.org/css-backgrounds/#propdef-border-image-outset",
+    "initial": "0",
+    "inherits": false
+  },
+  "border-image-repeat": {
+    "url": "https://drafts.csswg.org/css-backgrounds/#propdef-border-image-repeat",
+    "initial": "stretch",
+    "inherits": false
+  },
+  "border-image-slice": {
+    "url": "https://drafts.csswg.org/css-backgrounds/#propdef-border-image-slice",
+    "initial": "100%",
+    "inherits": false
+  },
+  "border-image-source": {
+    "url": "https://drafts.csswg.org/css-backgrounds/#propdef-border-image-source",
+    "initial": "none",
+    "inherits": false
+  },
+  "border-image-width": {
+    "url": "https://drafts.csswg.org/css-backgrounds/#propdef-border-image-width",
+    "initial": "1",
+    "inherits": false
+  },
+  "border-inline": {
+    "url": "https://drafts.csswg.org/css-borders-4/#propdef-border-inline",
+    "inherits": false
+  },
+  "border-inline-end-style": {
+    "url": "https://drafts.csswg.org/css-borders-4/#propdef-border-inline-end-style",
+    "initial": "none",
+    "inherits": false
+  },
+  "border-inline-start-style": {
+    "url": "https://drafts.csswg.org/css-borders-4/#propdef-border-inline-start-style",
+    "initial": "none",
+    "inherits": false
+  },
+  "border-inline-style": {
+    "url": "https://drafts.csswg.org/css-borders-4/#propdef-border-inline-style",
+    "inherits": false
+  },
+  "border-left": {
+    "url": "https://drafts.csswg.org/css-backgrounds/#propdef-border-left",
+    "inherits": false
+  },
+  "border-left-style": {
+    "url": "https://drafts.csswg.org/css-backgrounds/#propdef-border-left-style",
+    "initial": "none",
+    "inherits": false
+  },
+  "border-radius": {
+    "url": "https://drafts.csswg.org/css-backgrounds/#propdef-border-radius",
+    "inherits": false
+  },
+  "border-right": {
+    "url": "https://drafts.csswg.org/css-backgrounds/#propdef-border-right",
+    "inherits": false
+  },
+  "border-right-style": {
+    "url": "https://drafts.csswg.org/css-backgrounds/#propdef-border-right-style",
+    "initial": "none",
+    "inherits": false
+  },
+  "border-spacing": {
+    "url": "https://drafts.csswg.org/css-tables-3/#propdef-border-spacing",
+    "initial": "0",
+    "inherits": true
+  },
+  "border-start-start-radius": {
+    "url": "https://drafts.csswg.org/css-borders-4/#propdef-border-start-start-radius",
+    "initial": "0",
+    "inherits": false
+  },
+  "border-style": {
+    "url": "https://drafts.csswg.org/css-backgrounds/#propdef-border-style",
+    "inherits": false
+  },
+  "border-top": {
+    "url": "https://drafts.csswg.org/css-backgrounds/#propdef-border-top",
+    "inherits": false
+  },
+  "border-top-style": {
+    "url": "https://drafts.csswg.org/css-backgrounds/#propdef-border-top-style",
+    "initial": "none",
+    "inherits": false
+  },
+  "border-width": {
+    "url": "https://drafts.csswg.org/css-backgrounds/#propdef-border-width",
+    "inherits": false
+  },
+  "bottom": {
+    "url": "https://drafts.csswg.org/css-position-3/#propdef-bottom",
+    "initial": "auto",
+    "inherits": false
+  },
+  "box-decoration-break": {
+    "url": "https://drafts.csswg.org/css-break-4/#propdef-box-decoration-break",
+    "initial": "slice",
+    "inherits": false
+  },
+  "box-shadow": {
+    "url": "https://drafts.csswg.org/css-backgrounds/#propdef-box-shadow",
+    "initial": "none",
+    "inherits": false
+  },
+  "box-sizing": {
+    "url": "https://drafts.csswg.org/css-sizing-3/#propdef-box-sizing",
+    "initial": "content-box",
+    "inherits": false
+  },
+  "break-after": {
+    "url": "https://drafts.csswg.org/css-break-4/#propdef-break-after",
+    "initial": "auto",
+    "inherits": false
+  },
+  "break-before": {
+    "url": "https://drafts.csswg.org/css-break-4/#propdef-break-before",
+    "initial": "auto",
+    "inherits": false
+  },
+  "break-inside": {
+    "url": "https://drafts.csswg.org/css-break-4/#propdef-break-inside",
+    "initial": "auto",
+    "inherits": false
+  },
+  "caret-color": {
+    "url": "https://drafts.csswg.org/css-ui-3/#propdef-caret-color",
+    "initial": "auto",
+    "inherits": true
+  },
+  "clear": {
+    "url": "https://www.w3.org/TR/CSS22/visuren.html#propdef-clear",
+    "initial": "none",
+    "inherits": false
+  },
+  "clip-path": {
+    "url": "https://drafts.csswg.org/css-masking-1/#propdef-clip-path",
+    "initial": "none",
+    "inherits": false
+  },
+  "color": {
+    "url": "https://drafts.csswg.org/css-color-4/#propdef-color",
+    "initial": "canvastext",
+    "inherits": true
+  },
+  "color-scheme": {
+    "url": "https://drafts.csswg.org/css-color-adjust-1/#propdef-color-scheme",
+    "initial": "normal",
+    "inherits": true
+  },
+  "column-gap": {
+    "url": "https://drafts.csswg.org/css-align/#propdef-column-gap",
+    "initial": "normal",
+    "inherits": false
+  },
+  "column-span": {
+    "url": "https://drafts.csswg.org/css-multicol-2/#propdef-column-span",
+    "initial": "none",
+    "inherits": false
+  },
+  "columns": {
+    "url": "https://drafts.csswg.org/css-multicol-2/#propdef-columns",
+    "inherits": false
+  },
+  "contain": {
+    "url": "https://drafts.csswg.org/css-contain-1/#propdef-contain",
+    "initial": "none",
+    "inherits": false
+  },
+  "container": {
+    "url": "https://drafts.csswg.org/css-conditional-5/#propdef-container",
+    "inherits": false
+  },
+  "container-name": {
+    "url": "https://drafts.csswg.org/css-conditional-5/#propdef-container-name",
+    "initial": "none",
+    "inherits": false
+  },
+  "container-type": {
+    "url": "https://drafts.csswg.org/css-conditional-5/#propdef-container-type",
+    "initial": "normal",
+    "inherits": false
+  },
+  "content": {
+    "url": "https://drafts.csswg.org/css-content-3/#propdef-content",
+    "initial": "normal",
+    "inherits": false
+  },
+  "content-visibility": {
+    "url": "https://drafts.csswg.org/css-contain-2/#propdef-content-visibility",
+    "initial": "visible",
+    "inherits": false
+  },
+  "counter-increment": {
+    "url": "https://drafts.csswg.org/css-lists-3/#propdef-counter-increment",
+    "initial": "none",
+    "inherits": false
+  },
+  "counter-reset": {
+    "url": "https://drafts.csswg.org/css-lists-3/#propdef-counter-reset",
+    "initial": "none",
+    "inherits": false
+  },
+  "counter-set": {
+    "url": "https://drafts.csswg.org/css-lists-3/#propdef-counter-set",
+    "initial": "none",
+    "inherits": false
+  },
+  "cursor": {
+    "url": "https://drafts.csswg.org/css-ui-3/#propdef-cursor",
+    "initial": "auto",
+    "inherits": true
+  },
+  "direction": {
+    "url": "https://drafts.csswg.org/css-writing-modes-3/#propdef-direction",
+    "initial": "ltr",
+    "inherits": true
+  },
+  "display": {
+    "url": "https://drafts.csswg.org/css-display-4/#propdef-display",
+    "initial": "inline",
+    "inherits": false
+  },
+  "field-sizing": {
+    "url": "https://drafts.csswg.org/css-forms-1/#propdef-field-sizing",
+    "initial": "fixed",
+    "inherits": false
+  },
+  "fill": {
+    "url": "https://www.w3.org/TR/SVG2/painting.html#FillProperty",
+    "initial": "black",
+    "inherits": true
+  },
+  "filter": {
+    "url": "https://drafts.csswg.org/filter-effects-1/#propdef-filter",
+    "initial": "none",
+    "inherits": false
+  },
+  "flex": {
+    "url": "https://drafts.csswg.org/css-flexbox/#propdef-flex",
+    "inherits": false
+  },
+  "flex-basis": {
+    "url": "https://drafts.csswg.org/css-flexbox/#propdef-flex-basis",
+    "initial": "auto",
+    "inherits": false
+  },
+  "flex-direction": {
+    "url": "https://drafts.csswg.org/css-flexbox/#propdef-flex-direction",
+    "initial": "row",
+    "inherits": false
+  },
+  "flex-grow": {
+    "url": "https://drafts.csswg.org/css-flexbox/#propdef-flex-grow",
+    "initial": "0",
+    "inherits": false
+  },
+  "flex-shrink": {
+    "url": "https://drafts.csswg.org/css-flexbox/#propdef-flex-shrink",
+    "initial": "1",
+    "inherits": false
+  },
+  "flex-wrap": {
+    "url": "https://drafts.csswg.org/css-flexbox/#propdef-flex-wrap",
+    "initial": "nowrap",
+    "inherits": false
+  },
+  "float": {
+    "url": "https://www.w3.org/TR/CSS22/visuren.html#propdef-float",
+    "initial": "none",
+    "inherits": false
+  },
+  "font": {
+    "url": "https://drafts.csswg.org/css-fonts-4/#propdef-font",
+    "inherits": true
+  },
+  "font-family": {
+    "url": "https://drafts.csswg.org/css-fonts-4/#propdef-font-family",
+    "inherits": true
+  },
+  "font-feature-settings": {
+    "url": "https://drafts.csswg.org/css-fonts-4/#propdef-font-feature-settings",
+    "initial": "normal",
+    "inherits": true
+  },
+  "font-kerning": {
+    "url": "https://drafts.csswg.org/css-fonts-4/#propdef-font-kerning",
+    "initial": "auto",
+    "inherits": true
+  },
+  "font-optical-sizing": {
+    "url": "https://drafts.csswg.org/css-fonts-4/#propdef-font-optical-sizing",
+    "initial": "auto",
+    "inherits": true
+  },
+  "font-size": {
+    "url": "https://drafts.csswg.org/css-fonts-4/#propdef-font-size",
+    "initial": "medium",
+    "inherits": true
+  },
+  "font-stretch": {
+    "url": "https://drafts.csswg.org/css-fonts-4/#propdef-font-stretch",
+    "initial": "normal",
+    "inherits": true
+  },
+  "font-style": {
+    "url": "https://drafts.csswg.org/css-fonts-4/#propdef-font-style",
+    "initial": "normal",
+    "inherits": true
+  },
+  "font-variant-numeric": {
+    "url": "https://drafts.csswg.org/css-fonts-4/#propdef-font-variant-numeric",
+    "initial": "normal",
+    "inherits": true
+  },
+  "font-variation-settings": {
+    "url": "https://drafts.csswg.org/css-fonts-4/#propdef-font-variation-settings",
+    "initial": "normal",
+    "inherits": true
+  },
+  "font-weight": {
+    "url": "https://drafts.csswg.org/css-fonts-4/#propdef-font-weight",
+    "initial": "normal",
+    "inherits": true
+  },
+  "gap": {
+    "url": "https://drafts.csswg.org/css-align/#propdef-gap",
+    "inherits": false
+  },
+  "grid": {
+    "url": "https://drafts.csswg.org/css-grid-1/#propdef-grid",
+    "inherits": false
+  },
+  "grid-area": {
+    "url": "https://drafts.csswg.org/css-grid-1/#propdef-grid-area",
+    "inherits": false
+  },
+  "grid-auto-columns": {
+    "url": "https://drafts.csswg.org/css-grid-1/#propdef-grid-auto-columns",
+    "initial": "auto",
+    "inherits": false
+  },
+  "grid-auto-flow": {
+    "url": "https://drafts.csswg.org/css-grid-1/#propdef-grid-auto-flow",
+    "initial": "row",
+    "inherits": false
+  },
+  "grid-auto-rows": {
+    "url": "https://drafts.csswg.org/css-grid-1/#propdef-grid-auto-rows",
+    "initial": "auto",
+    "inherits": false
+  },
+  "grid-column": {
+    "url": "https://drafts.csswg.org/css-grid-1/#propdef-grid-column",
+    "inherits": false
+  },
+  "grid-row": {
+    "url": "https://drafts.csswg.org/css-grid-1/#propdef-grid-row",
+    "inherits": false
+  },
+  "grid-template": {
+    "url": "https://drafts.csswg.org/css-grid-1/#propdef-grid-template",
+    "inherits": false
+  },
+  "grid-template-areas": {
+    "url": "https://drafts.csswg.org/css-grid-1/#propdef-grid-template-areas",
+    "initial": "none",
+    "inherits": false
+  },
+  "grid-template-columns": {
+    "url": "https://drafts.csswg.org/css-grid-1/#propdef-grid-template-columns",
+    "initial": "none",
+    "inherits": false
+  },
+  "grid-template-rows": {
+    "url": "https://drafts.csswg.org/css-grid-1/#propdef-grid-template-rows",
+    "initial": "none",
+    "inherits": false
+  },
+  "height": {
+    "url": "https://drafts.csswg.org/css-sizing-3/#propdef-height",
+    "initial": "auto",
+    "inherits": false
+  },
+  "hyphens": {
+    "url": "https://drafts.csswg.org/css-text-3/#propdef-hyphens",
+    "initial": "manual",
+    "inherits": true
+  },
+  "inline-size": {
+    "url": "https://drafts.csswg.org/css-logical-1/#propdef-inline-size",
+    "initial": "auto",
+    "inherits": false
+  },
+  "inset": {
+    "url": "https://drafts.csswg.org/css-logical-1/#propdef-inset",
+    "inherits": false
+  },
+  "inset-block": {
+    "url": "https://drafts.csswg.org/css-logical-1/#propdef-inset-block",
+    "inherits": false
+  },
+  "inset-block-end": {
+    "url": "https://drafts.csswg.org/css-logical-1/#propdef-inset-block-end",
+    "initial": "auto",
+    "inherits": false
+  },
+  "inset-block-start": {
+    "url": "https://drafts.csswg.org/css-logical-1/#propdef-inset-block-start",
+    "initial": "auto",
+    "inherits": false
+  },
+  "inset-inline": {
+    "url": "https://drafts.csswg.org/css-logical-1/#propdef-inset-inline",
+    "inherits": false
+  },
+  "inset-inline-end": {
+    "url": "https://drafts.csswg.org/css-logical-1/#propdef-inset-inline-end",
+    "initial": "auto",
+    "inherits": false
+  },
+  "inset-inline-start": {
+    "url": "https://drafts.csswg.org/css-logical-1/#propdef-inset-inline-start",
+    "initial": "auto",
+    "inherits": false
+  },
+  "isolation": {
+    "url": "https://drafts.csswg.org/compositing-1/#propdef-isolation",
+    "initial": "auto",
+    "inherits": false
+  },
+  "justify-content": {
+    "url": "https://drafts.csswg.org/css-align/#propdef-justify-content",
+    "initial": "normal",
+    "inherits": false
+  },
+  "justify-items": {
+    "url": "https://drafts.csswg.org/css-align/#propdef-justify-items",
+    "initial": "legacy",
+    "inherits": false
+  },
+  "justify-self": {
+    "url": "https://drafts.csswg.org/css-align/#propdef-justify-self",
+    "initial": "auto",
+    "inherits": false
+  },
+  "left": {
+    "url": "https://drafts.csswg.org/css-position-3/#propdef-left",
+    "initial": "auto",
+    "inherits": false
+  },
+  "letter-spacing": {
+    "url": "https://drafts.csswg.org/css-text-3/#propdef-letter-spacing",
+    "initial": "normal",
+    "inherits": true
+  },
+  "line-height": {
+    "url": "https://drafts.csswg.org/css-inline-3/#propdef-line-height",
+    "initial": "normal",
+    "inherits": true
+  },
+  "list-style": {
+    "url": "https://drafts.csswg.org/css-lists-3/#propdef-list-style",
+    "inherits": true
+  },
+  "list-style-image": {
+    "url": "https://drafts.csswg.org/css-lists-3/#propdef-list-style-image",
+    "initial": "none",
+    "inherits": true
+  },
+  "list-style-position": {
+    "url": "https://drafts.csswg.org/css-lists-3/#propdef-list-style-position",
+    "initial": "outside",
+    "inherits": true
+  },
+  "list-style-type": {
+    "url": "https://drafts.csswg.org/css-lists-3/#propdef-list-style-type",
+    "initial": "disc",
+    "inherits": true
+  },
+  "margin": {
+    "url": "https://drafts.csswg.org/css-box-3/#propdef-margin",
+    "inherits": false
+  },
+  "margin-block": {
+    "url": "https://drafts.csswg.org/css-logical-1/#propdef-margin-block",
+    "inherits": false
+  },
+  "margin-block-end": {
+    "url": "https://drafts.csswg.org/css-logical-1/#propdef-margin-block-end",
+    "initial": "0",
+    "inherits": false
+  },
+  "margin-block-start": {
+    "url": "https://drafts.csswg.org/css-logical-1/#propdef-margin-block-start",
+    "initial": "0",
+    "inherits": false
+  },
+  "margin-bottom": {
+    "url": "https://drafts.csswg.org/css-box-3/#propdef-margin-bottom",
+    "initial": "0",
+    "inherits": false
+  },
+  "margin-inline": {
+    "url": "https://drafts.csswg.org/css-logical-1/#propdef-margin-inline",
+    "inherits": false
+  },
+  "margin-inline-end": {
+    "url": "https://drafts.csswg.org/css-logical-1/#propdef-margin-inline-end",
+    "initial": "0",
+    "inherits": false
+  },
+  "margin-inline-start": {
+    "url": "https://drafts.csswg.org/css-logical-1/#propdef-margin-inline-start",
+    "initial": "0",
+    "inherits": false
+  },
+  "margin-left": {
+    "url": "https://drafts.csswg.org/css-box-3/#propdef-margin-left",
+    "initial": "0",
+    "inherits": false
+  },
+  "margin-right": {
+    "url": "https://drafts.csswg.org/css-box-3/#propdef-margin-right",
+    "initial": "0",
+    "inherits": false
+  },
+  "margin-top": {
+    "url": "https://drafts.csswg.org/css-box-3/#propdef-margin-top",
+    "initial": "0",
+    "inherits": false
+  },
+  "mask-image": {
+    "url": "https://drafts.csswg.org/css-masking-1/#propdef-mask-image",
+    "initial": "none",
+    "inherits": false
+  },
+  "mask-size": {
+    "url": "https://drafts.csswg.org/css-masking-1/#propdef-mask-size",
+    "initial": "auto",
+    "inherits": false
+  },
+  "max-block-size": {
+    "url": "https://drafts.csswg.org/css-logical-1/#propdef-max-block-size",
+    "initial": "none",
+    "inherits": false
+  },
+  "max-height": {
+    "url": "https://drafts.csswg.org/css-sizing-3/#propdef-max-height",
+    "initial": "none",
+    "inherits": false
+  },
+  "max-inline-size": {
+    "url": "https://drafts.csswg.org/css-logical-1/#propdef-max-inline-size",
+    "initial": "none",
+    "inherits": false
+  },
+  "max-width": {
+    "url": "https://drafts.csswg.org/css-sizing-3/#propdef-max-width",
+    "initial": "none",
+    "inherits": false
+  },
+  "min-block-size": {
+    "url": "https://drafts.csswg.org/css-logical-1/#propdef-min-block-size",
+    "initial": "0",
+    "inherits": false
+  },
+  "min-height": {
+    "url": "https://drafts.csswg.org/css-sizing-3/#propdef-min-height",
+    "initial": "auto",
+    "inherits": false
+  },
+  "min-inline-size": {
+    "url": "https://drafts.csswg.org/css-logical-1/#propdef-min-inline-size",
+    "initial": "0",
+    "inherits": false
+  },
+  "min-width": {
+    "url": "https://drafts.csswg.org/css-sizing-3/#propdef-min-width",
+    "initial": "auto",
+    "inherits": false
+  },
+  "mix-blend-mode": {
+    "url": "https://drafts.csswg.org/compositing-1/#propdef-mix-blend-mode",
+    "initial": "normal",
+    "inherits": false
+  },
+  "object-fit": {
+    "url": "https://drafts.csswg.org/css-images-3/#propdef-object-fit",
+    "initial": "fill",
+    "inherits": false
+  },
+  "object-position": {
+    "url": "https://drafts.csswg.org/css-images-3/#propdef-object-position",
+    "initial": "50% 50%",
+    "inherits": false
+  },
+  "opacity": {
+    "url": "https://drafts.csswg.org/css-color-4/#propdef-opacity",
+    "initial": "1",
+    "inherits": false
+  },
+  "order": {
+    "url": "https://drafts.csswg.org/css-display-4/#propdef-order",
+    "initial": "0",
+    "inherits": false
+  },
+  "outline": {
+    "url": "https://drafts.csswg.org/css-ui-3/#propdef-outline",
+    "inherits": false
+  },
+  "outline-color": {
+    "url": "https://drafts.csswg.org/css-ui-3/#propdef-outline-color",
+    "initial": "auto",
+    "inherits": false
+  },
+  "outline-offset": {
+    "url": "https://drafts.csswg.org/css-ui-3/#propdef-outline-offset",
+    "initial": "0",
+    "inherits": false
+  },
+  "outline-style": {
+    "url": "https://drafts.csswg.org/css-ui-3/#propdef-outline-style",
+    "initial": "none",
+    "inherits": false
+  },
+  "outline-width": {
+    "url": "https://drafts.csswg.org/css-ui-3/#propdef-outline-width",
+    "initial": "medium",
+    "inherits": false
+  },
+  "overflow": {
+    "url": "https://drafts.csswg.org/css-overflow-3/#propdef-overflow",
+    "initial": "visible",
+    "inherits": false
+  },
+  "overflow-wrap": {
+    "url": "https://drafts.csswg.org/css-text-3/#propdef-overflow-wrap",
+    "initial": "normal",
+    "inherits": true
+  },
+  "overflow-x": {
+    "url": "https://drafts.csswg.org/css-overflow-3/#propdef-overflow-x",
+    "initial": "visible",
+    "inherits": false
+  },
+  "overflow-y": {
+    "url": "https://drafts.csswg.org/css-overflow-3/#propdef-overflow-y",
+    "initial": "visible",
+    "inherits": false
+  },
+  "overscroll-behavior": {
+    "url": "https://drafts.csswg.org/css-overscroll-1/#propdef-overscroll-behavior",
+    "initial": "auto",
+    "inherits": false
+  },
+  "padding": {
+    "url": "https://drafts.csswg.org/css-box-3/#propdef-padding",
+    "inherits": false
+  },
+  "padding-block": {
+    "url": "https://drafts.csswg.org/css-logical-1/#propdef-padding-block",
+    "inherits": false
+  },
+  "padding-block-end": {
+    "url": "https://drafts.csswg.org/css-logical-1/#propdef-padding-block-end",
+    "initial": "0",
+    "inherits": false
+  },
+  "padding-block-start": {
+    "url": "https://drafts.csswg.org/css-logical-1/#propdef-padding-block-start",
+    "initial": "0",
+    "inherits": false
+  },
+  "padding-bottom": {
+    "url": "https://drafts.csswg.org/css-box-3/#propdef-padding-bottom",
+    "initial": "0",
+    "inherits": false
+  },
+  "padding-inline": {
+    "url": "https://drafts.csswg.org/css-logical-1/#propdef-padding-inline",
+    "inherits": false
+  },
+  "padding-inline-end": {
+    "url": "https://drafts.csswg.org/css-logical-1/#propdef-padding-inline-end",
+    "initial": "0",
+    "inherits": false
+  },
+  "padding-inline-start": {
+    "url": "https://drafts.csswg.org/css-logical-1/#propdef-padding-inline-start",
+    "initial": "0",
+    "inherits": false
+  },
+  "padding-left": {
+    "url": "https://drafts.csswg.org/css-box-3/#propdef-padding-left",
+    "initial": "0",
+    "inherits": false
+  },
+  "padding-right": {
+    "url": "https://drafts.csswg.org/css-box-3/#propdef-padding-right",
+    "initial": "0",
+    "inherits": false
+  },
+  "padding-top": {
+    "url": "https://drafts.csswg.org/css-box-3/#propdef-padding-top",
+    "initial": "0",
+    "inherits": false
+  },
+  "perspective": {
+    "url": "https://drafts.csswg.org/css-transforms-2/#propdef-perspective",
+    "initial": "none",
+    "inherits": false
+  },
+  "perspective-origin": {
+    "url": "https://drafts.csswg.org/css-transforms-2/#propdef-perspective-origin",
+    "initial": "50% 50%",
+    "inherits": false
+  },
+  "place-content": {
+    "url": "https://drafts.csswg.org/css-align/#propdef-place-content",
+    "inherits": false
+  },
+  "place-items": {
+    "url": "https://drafts.csswg.org/css-align/#propdef-place-items",
+    "inherits": false
+  },
+  "place-self": {
+    "url": "https://drafts.csswg.org/css-align/#propdef-place-self",
+    "inherits": false
+  },
+  "pointer-events": {
+    "url": "https://drafts.csswg.org/css-ui-4/#propdef-pointer-events",
+    "initial": "auto",
+    "inherits": true
+  },
+  "position": {
+    "url": "https://drafts.csswg.org/css-position-3/#propdef-position",
+    "initial": "static",
+    "inherits": false
+  },
+  "resize": {
+    "url": "https://drafts.csswg.org/css-ui-3/#propdef-resize",
+    "initial": "none",
+    "inherits": false
+  },
+  "right": {
+    "url": "https://drafts.csswg.org/css-position-3/#propdef-right",
+    "initial": "auto",
+    "inherits": false
+  },
+  "rotate": {
+    "url": "https://drafts.csswg.org/css-transforms-2/#propdef-rotate",
+    "initial": "none",
+    "inherits": false
+  },
+  "row-gap": {
+    "url": "https://drafts.csswg.org/css-align/#propdef-row-gap",
+    "initial": "normal",
+    "inherits": false
+  },
+  "scale": {
+    "url": "https://drafts.csswg.org/css-transforms-2/#propdef-scale",
+    "initial": "none",
+    "inherits": false
+  },
+  "scroll-behavior": {
+    "url": "https://drafts.csswg.org/css-overflow-3/#propdef-scroll-behavior",
+    "initial": "auto",
+    "inherits": false
+  },
+  "scroll-margin": {
+    "url": "https://drafts.csswg.org/css-scroll-snap-1/#propdef-scroll-margin",
+    "inherits": false
+  },
+  "scroll-padding": {
+    "url": "https://drafts.csswg.org/css-scroll-snap-1/#propdef-scroll-padding",
+    "inherits": false
+  },
+  "scroll-snap-align": {
+    "url": "https://drafts.csswg.org/css-scroll-snap-1/#propdef-scroll-snap-align",
+    "initial": "none",
+    "inherits": false
+  },
+  "scroll-snap-stop": {
+    "url": "https://drafts.csswg.org/css-scroll-snap-1/#propdef-scroll-snap-stop",
+    "initial": "normal",
+    "inherits": false
+  },
+  "scroll-snap-type": {
+    "url": "https://drafts.csswg.org/css-scroll-snap-1/#propdef-scroll-snap-type",
+    "initial": "none",
+    "inherits": false
+  },
+  "scrollbar-color": {
+    "url": "https://drafts.csswg.org/css-scrollbars/#propdef-scrollbar-color",
+    "initial": "auto",
+    "inherits": true
+  },
+  "scrollbar-gutter": {
+    "url": "https://drafts.csswg.org/css-overflow-3/#propdef-scrollbar-gutter",
+    "initial": "auto",
+    "inherits": false
+  },
+  "scrollbar-width": {
+    "url": "https://drafts.csswg.org/css-scrollbars/#propdef-scrollbar-width",
+    "initial": "auto",
+    "inherits": false
+  },
+  "shape-image-threshold": {
+    "url": "https://drafts.csswg.org/css-shapes/#propdef-shape-image-threshold",
+    "initial": "0.0",
+    "inherits": false
+  },
+  "shape-margin": {
+    "url": "https://drafts.csswg.org/css-shapes/#propdef-shape-margin",
+    "initial": "0",
+    "inherits": false
+  },
+  "shape-outside": {
+    "url": "https://drafts.csswg.org/css-shapes/#propdef-shape-outside",
+    "initial": "none",
+    "inherits": false
+  },
+  "stroke": {
+    "url": "https://www.w3.org/TR/SVG2/painting.html#StrokeProperty",
+    "inherits": true
+  },
+  "stroke-width": {
+    "url": "https://www.w3.org/TR/SVG2/painting.html#StrokeWidthProperty",
+    "initial": "1px",
+    "inherits": true
+  },
+  "table-layout": {
+    "url": "https://drafts.csswg.org/css-tables-3/#propdef-table-layout",
+    "initial": "auto",
+    "inherits": false
+  },
+  "text-align": {
+    "url": "https://drafts.csswg.org/css-text-3/#propdef-text-align",
+    "inherits": true
+  },
+  "text-align-last": {
+    "url": "https://drafts.csswg.org/css-text-3/#propdef-text-align-last",
+    "initial": "auto",
+    "inherits": true
+  },
+  "text-decoration": {
+    "url": "https://drafts.csswg.org/css-text-decor-3/#propdef-text-decoration",
+    "inherits": false
+  },
+  "text-decoration-color": {
+    "url": "https://drafts.csswg.org/css-text-decor-3/#propdef-text-decoration-color",
+    "initial": "currentcolor",
+    "inherits": false
+  },
+  "text-decoration-line": {
+    "url": "https://drafts.csswg.org/css-text-decor-3/#propdef-text-decoration-line",
+    "initial": "none",
+    "inherits": false
+  },
+  "text-decoration-skip-ink": {
+    "url": "https://drafts.csswg.org/css-text-decor-4/#propdef-text-decoration-skip-ink",
+    "initial": "auto",
+    "inherits": true
+  },
+  "text-decoration-style": {
+    "url": "https://drafts.csswg.org/css-text-decor-3/#propdef-text-decoration-style",
+    "initial": "solid",
+    "inherits": false
+  },
+  "text-decoration-thickness": {
+    "url": "https://drafts.csswg.org/css-text-decor-4/#propdef-text-decoration-thickness",
+    "initial": "auto",
+    "inherits": false
+  },
+  "text-indent": {
+    "url": "https://drafts.csswg.org/css-text-3/#propdef-text-indent",
+    "initial": "0",
+    "inherits": true
+  },
+  "text-orientation": {
+    "url": "https://drafts.csswg.org/css-writing-modes-3/#propdef-text-orientation",
+    "initial": "mixed",
+    "inherits": true
+  },
+  "text-overflow": {
+    "url": "https://drafts.csswg.org/css-overflow-3/#propdef-text-overflow",
+    "initial": "clip",
+    "inherits": false
+  },
+  "text-rendering": {
+    "url": "https://www.w3.org/TR/SVG2/painting.html#TextRenderingProperty",
+    "initial": "auto",
+    "inherits": true
+  },
+  "text-shadow": {
+    "url": "https://drafts.csswg.org/css-text-decor-3/#propdef-text-shadow",
+    "initial": "none",
+    "inherits": true
+  },
+  "text-transform": {
+    "url": "https://drafts.csswg.org/css-text-3/#propdef-text-transform",
+    "initial": "none",
+    "inherits": true
+  },
+  "text-underline-offset": {
+    "url": "https://drafts.csswg.org/css-text-decor-4/#propdef-text-underline-offset",
+    "initial": "auto",
+    "inherits": true
+  },
+  "text-underline-position": {
+    "url": "https://drafts.csswg.org/css-text-decor-3/#propdef-text-underline-position",
+    "initial": "auto",
+    "inherits": true
+  },
+  "text-wrap": {
+    "url": "https://drafts.csswg.org/css-text-4/#propdef-text-wrap",
+    "initial": "wrap",
+    "inherits": true
+  },
+  "text-wrap-mode": {
+    "url": "https://drafts.csswg.org/css-text-4/#propdef-text-wrap-mode",
+    "initial": "wrap",
+    "inherits": true
+  },
+  "text-wrap-style": {
+    "url": "https://drafts.csswg.org/css-text-4/#propdef-text-wrap-style",
+    "initial": "auto",
+    "inherits": true
+  },
+  "top": {
+    "url": "https://drafts.csswg.org/css-position-3/#propdef-top",
+    "initial": "auto",
+    "inherits": false
+  },
+  "touch-action": {
+    "url": "https://www.w3.org/TR/pointerevents3/#the-touch-action-css-property",
+    "initial": "auto",
+    "inherits": false
+  },
+  "transform": {
+    "url": "https://drafts.csswg.org/css-transforms/#propdef-transform",
+    "initial": "none",
+    "inherits": false
+  },
+  "transform-box": {
+    "url": "https://drafts.csswg.org/css-transforms/#propdef-transform-box",
+    "initial": "view-box",
+    "inherits": false
+  },
+  "transform-origin": {
+    "url": "https://drafts.csswg.org/css-transforms/#propdef-transform-origin",
+    "initial": "50% 50% 0",
+    "inherits": false
+  },
+  "transform-style": {
+    "url": "https://drafts.csswg.org/css-transforms-2/#propdef-transform-style",
+    "initial": "flat",
+    "inherits": false
+  },
+  "transition": {
+    "url": "https://drafts.csswg.org/css-transitions/#propdef-transition",
+    "inherits": false
+  },
+  "transition-delay": {
+    "url": "https://drafts.csswg.org/css-transitions/#propdef-transition-delay",
+    "initial": "0s",
+    "inherits": false
+  },
+  "transition-duration": {
+    "url": "https://drafts.csswg.org/css-transitions/#propdef-transition-duration",
+    "initial": "0s",
+    "inherits": false
+  },
+  "transition-property": {
+    "url": "https://drafts.csswg.org/css-transitions/#propdef-transition-property",
+    "initial": "all",
+    "inherits": false
+  },
+  "transition-timing-function": {
+    "url": "https://drafts.csswg.org/css-transitions/#propdef-transition-timing-function",
+    "initial": "ease",
+    "inherits": false
+  },
+  "translate": {
+    "url": "https://drafts.csswg.org/css-transforms-2/#propdef-translate",
+    "initial": "none",
+    "inherits": false
+  },
+  "user-drag": {
+    "url": "https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariCSSRef/Articles/StandardCSSProperties.html"
+  },
+  "user-select": {
+    "url": "https://drafts.csswg.org/css-ui-4/#propdef-user-select",
+    "initial": "auto",
+    "inherits": false
+  },
+  "vertical-align": {
+    "url": "https://drafts.csswg.org/css-inline-3/#propdef-vertical-align",
+    "initial": "baseline",
+    "inherits": false
+  },
+  "visibility": {
+    "url": "https://drafts.csswg.org/css-display-4/#propdef-visibility",
+    "initial": "visible",
+    "inherits": true
+  },
+  "white-space": {
+    "url": "https://drafts.csswg.org/css-text-3/#propdef-white-space",
+    "initial": "normal",
+    "inherits": true
+  },
+  "width": {
+    "url": "https://drafts.csswg.org/css-sizing-3/#propdef-width",
+    "initial": "auto",
+    "inherits": false
+  },
+  "will-change": {
+    "url": "https://drafts.csswg.org/css-will-change/#propdef-will-change",
+    "initial": "auto",
+    "inherits": false
+  },
+  "word-break": {
+    "url": "https://drafts.csswg.org/css-text-3/#propdef-word-break",
+    "initial": "normal",
+    "inherits": true
+  },
+  "word-spacing": {
+    "url": "https://drafts.csswg.org/css-text-3/#propdef-word-spacing",
+    "initial": "normal",
+    "inherits": true
+  },
+  "writing-mode": {
+    "url": "https://drafts.csswg.org/css-writing-modes-3/#propdef-writing-mode",
+    "initial": "horizontal-tb",
+    "inherits": true
+  },
+  "z-index": {
+    "url": "https://drafts.csswg.org/css2/#propdef-z-index",
+    "initial": "auto",
+    "inherits": false
+  }
+}

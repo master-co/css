@@ -1,0 +1,69 @@
+import Directory from '~/site/content/learn-css/components/Directory.astro'
+import Diagram from '~/site/content/learn-css/components/Diagram.astro'
+import PropertyTable from '~/site/content/learn-css/components/PropertyTable.astro'
+
+Start with a symptom or jump to a property. Each lab changes one condition at a time. Predict what will move, switch the control, then try the same change in your own page.
+
+[CSS properties](#properties) · [How CSS works](#principle) · [Troubleshooting](#diagnostic) · [Practical examples](#recipe)
+
+- **Positioning** · [CSS position — which value should I use?](/learn-css/position) · [Why is position sticky not working?](/learn-css/sticky)
+- **Stacking and clipping** · [Why is z-index not working?](/learn-css/z-index) · [How do I keep rounded corners without clipping a shadow?](/learn-css/overflow)
+- **Grid and Flexbox** · [CSS Grid auto-fit or auto-fill?](/learn-css/auto-fit) · [How does gap work when Flexbox wraps?](/learn-css/gap)
+
+<Diagram lesson="index" title="Two ways to make a 24px gap" alt="A and B have 24 pixels between them. Both branches below set a flex container and the same gap." caption="Put the gap on the container. Adding margins to each child would also change the outside edges." />
+
+## Look up a CSS property \{#properties\}
+
+Use the page search for a property or choose a group. Each row shows one declaration from the default preset. Select a declaration to explore the property and try its values. A value containing var() needs its theme token. Examples with a name such as fade need a matching keyframe rule.
+
+[Positioning](#positioning) · [Layout](#layout) · [Sizing and spacing](#size) · [Typography](#type) · [Color and backgrounds](#paint) · [Borders and effects](#effects) · [Motion](#motion) · [Interaction and accessibility](#interaction)
+
+## Use the preset \{#preset\}
+
+Read a row from left to right to find a class. In reverse, check the generated value and its unit. In a class such as `(cursor:pointer)`, keep the parentheses. A bare colon after a registered name introduces a selector.
+
+[Install Master CSS](/guide/installation) · [Declarations](/reference/rules/declarations) · [MCP](/reference/tools/mcp)
+
+## Positioning \{#positioning\}
+
+<PropertyTable group="positioning" />
+
+## Layout \{#layout\}
+
+<PropertyTable group="layout" />
+
+## Sizing and spacing \{#size\}
+
+<PropertyTable group="size" />
+
+## Typography \{#type\}
+
+<PropertyTable group="type" />
+
+## Color and backgrounds \{#paint\}
+
+<PropertyTable group="paint" />
+
+## Borders and effects \{#effects\}
+
+<PropertyTable group="effects" />
+
+## Motion \{#motion\}
+
+<PropertyTable group="motion" />
+
+## Interaction and accessibility \{#interaction\}
+
+<PropertyTable group="interaction" />
+
+## How CSS works \{#principle\}
+
+<Directory kind="principle" />
+
+## Troubleshooting \{#diagnostic\}
+
+<Directory kind="diagnostic" />
+
+## Practical examples \{#recipe\}
+
+<Directory kind="recipe" />

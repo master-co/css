@@ -1,0 +1,43 @@
+---
+title: "角丸を保ちながら影が切れるのを防ぐには？"
+description: "影を描画するボックスと内容を切り抜く層を分け、切り抜きを行う祖先を順に確認します。"
+---
+import Diagram from '~/site/content/learn-css/components/Diagram.astro'
+import Example from '~/site/content/learn-css/components/Example.astro'
+import Lab from '~/site/content/learn-css/components/Lab.svelte'
+
+外側のカードに角丸と影を指定します。内側のラッパーに角丸を継承させて `overflow: hidden` を指定します。影はカードの外まで広がり、画像は内側で切り抜かれます。
+
+ブロックボックスの `overflow` はパディングボックスを越えた部分の扱いを決めます。両軸とも `visible` なら外側まで描画します。`hidden` と `clip` はどちらも切り取りますが、スクリプトでスクロールできるのは前者です。必要な場合だけバーを出すには `auto`、収まる場合にも要求するには `scroll` を使います。
+
+## 最初に切れる境界を探す \{#mechanism\}
+
+各祖先の overflow を一時的に切り替えます。欠けていた縁が戻ったら、そのボックスと `clip-path`、描画の封じ込めを調べます。z-index を上げると描画順は変わりますが、切り抜き範囲は広がりません。
+
+スクロールが必要なカルーセルなら祖先の overflow は残します。スクロール領域の内側にぼかしとオフセットのための余白を取ります。中央だけでなく最初と最後のカードも試してください。
+
+<Diagram lesson="overflow" title="切り抜く位置" alt="左ではカードに密着した祖先が縁で影を切り取ります。右では影の内側で切り抜きます。" caption="ボックスは子を切り抜く場合でも自身の外側の影を描画できます。その影が祖先に切り取られることはあります。" />
+
+## 試してみる \{#try\}
+
+<Lab client:visible lesson="overflow" title="切り抜く位置" caption="外側のラッパーを visible にすると、画像の角は丸いままで影が縁の外まで広がります。" />
+
+## ネイティブ CSS \{#css\}
+
+<Example lesson="overflow" native />
+
+## Master CSS \{#master-example\}
+
+カードに `r(12)` と影、内側に `(border-radius:inherit) overflow-hidden` を指定します。寸法を正確に比べられるように、例では影の値をすべて書いています。
+
+<Example lesson="overflow" />
+
+Tab キーでカード内を移動します。フォーカスの輪郭や浮動する操作部品が切れる場合は、切り抜く層の外に出してください。
+
+## 関連する資料 \{#related\}
+
+- [z-index を上げても隠れるのはなぜですか？](/learn-css/z-index)
+- [CSS を学ぶ](/learn-css)
+- [宣言](/reference/rules/declarations)
+- [Master CSS をインストールする](/guide/installation)
+- [CSS 仕様](https://www.w3.org/TR/css-overflow-3/#overflow-properties)

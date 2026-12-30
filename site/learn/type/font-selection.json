@@ -1,0 +1,525 @@
+[
+  {
+    "id": "font-size",
+    "values": [
+      "100%",
+      "150%",
+      "1.25rem",
+      "20px"
+    ],
+    "before": "100%",
+    "after": "150%",
+    "classes": "(font-size:150%)",
+    "html": "<section>Base 16px<div class=\"sample\">North Pier</div></section>",
+    "css": "section { font-size:16px; padding:12px; } div { margin-top:8px; border-left:3px solid #548be0; padding-left:8px; }",
+    "related": [
+      "line-height",
+      "font-weight"
+    ],
+    "en": [
+      "A percentage font size uses the parent’s computed size. Use it when a label should grow in proportion to its surroundings.",
+      "Switch the label to 150%. Its parent stays at 16px, so North Pier renders at 24px.",
+      "Nest two such labels and the inner one reaches 36px. Use rem for a scale tied to the root instead."
+    ],
+    "tw": [
+      "百分比字級以父元素算出的字級為基準，適合讓標籤隨周圍文字等比例縮放。",
+      "把標籤調到 150%。父元素維持 16px，North Pier 就會以 24px 顯示。",
+      "若兩層標籤都這樣設定，內層會達到 36px。想以根元素為準，可改用 rem。"
+    ],
+    "ja": [
+      "文字サイズをパーセントで指定すると、親要素の計算値が基準になります。周囲の文字に合わせてラベルを拡大できます。",
+      "150% に切り替えます。親は 16px のままなので、North Pier は 24px になります。",
+      "同じ指定を二重にすると内側は 36px になります。ルート要素を基準にするには rem を使います。"
+    ],
+    "cn": [
+      "字号用百分比表示时，以父元素的计算字号为基准，适合让标签随周围文字按比例缩放。",
+      "把标签调到 150%。父元素仍是 16px，North Pier 就会以 24px 显示。",
+      "两层标签都这样设置，里层会达到 36px。若想按根元素的字号缩放，可改用 rem。"
+    ],
+    "ko": [
+      "글자 크기를 백분율로 지정하면 부모 요소의 계산된 크기를 기준으로 레이블이 주변 글자에 비례해 커집니다.",
+      "150%로 바꿉니다. 부모는 16px로 유지되므로 North Pier는 24px가 됩니다.",
+      "같은 설정을 두 번 중첩하면 안쪽은 36px가 됩니다. 루트 요소를 기준으로 삼으려면 rem을 사용합니다."
+    ],
+    "th": [
+      "ขนาดตัวอักษรแบบเปอร์เซ็นต์อ้างอิงขนาดที่คำนวณได้ขององค์ประกอบแม่ เหมาะกับป้ายที่ต้องขยายตามข้อความรอบข้าง",
+      "ปรับป้ายเป็น 150% เมื่อองค์ประกอบแม่ยังมีขนาด 16px ข้อความ North Pier จะมีขนาด 24px",
+      "หากซ้อนป้ายแบบนี้สองชั้น ขนาดด้านในจะเป็น 36px ใช้ rem เมื่อต้องการอ้างอิงองค์ประกอบราก"
+    ]
+  },
+  {
+    "id": "font-style",
+    "values": [
+      "normal",
+      "italic",
+      "oblique"
+    ],
+    "before": "normal",
+    "after": "italic",
+    "classes": "italic",
+    "html": "<p>Now playing<br><span class=\"sample\">Blue Hour</span></p>",
+    "css": "p { font-family:Georgia,serif; font-size:22px; } span { color:#397bcd; }",
+    "related": [
+      "font-family",
+      "font-weight"
+    ],
+    "en": [
+      "Italic selects a slanted face from the current family. Its letterforms can differ from a tilted copy of the upright design.",
+      "Switch the album title to italic. Compare the curved strokes in Blue Hour with the upright line above.",
+      "If only a regular face loads, the browser may simulate the slant. Check the rendered font before judging the design."
+    ],
+    "tw": [
+      "斜體會從目前的字型家族中選用斜體字面，字形可能與直接傾斜的正體不同。",
+      "把專輯名稱切成斜體，比較 Blue Hour 的曲線和上方的正體字。",
+      "若只載入正體，瀏覽器可能會模擬傾斜效果。評估設計前，先確認實際使用的字型。"
+    ],
+    "ja": [
+      "italic は現在のフォントファミリーから斜体を選びます。正体を傾けた場合と字形が異なることがあります。",
+      "アルバム名を斜体に切り替え、Blue Hour の曲線を上の行の正体と比べます。",
+      "正体しか読み込めないと、ブラウザーが傾きを合成することがあります。デザインを判断する前に実際のフォントを確認してください。"
+    ],
+    "cn": [
+      "italic 会在当前字体族里选用斜体，字形可能和直接倾斜正体得到的效果不同。",
+      "将专辑名切换成斜体，对比 Blue Hour 的曲线和上一行的正体字。",
+      "如果只加载了常规字形，浏览器可能会模拟倾斜。评估效果前先确认实际渲染所用的字体。"
+    ],
+    "ko": [
+      "italic은 현재 글꼴 패밀리에서 기울임꼴을 선택합니다. 정자체를 기울인 것과 글자 모양이 다를 수 있습니다.",
+      "앨범 제목을 기울임꼴로 바꾸고 Blue Hour의 곡선을 윗줄 정자체와 비교합니다.",
+      "정자체만 불러오면 브라우저가 기울기를 합성할 수 있습니다. 디자인을 평가하기 전에 실제 렌더링에 쓰인 글꼴을 확인합니다."
+    ],
+    "th": [
+      "ค่า italic เลือกแบบตัวเอียงจากตระกูลแบบอักษรปัจจุบัน รูปอักษรอาจต่างจากการเอียงตัวตรง",
+      "เปลี่ยนชื่ออัลบั้มเป็นตัวเอียง แล้วเทียบส่วนโค้งของ Blue Hour กับตัวตรงในบรรทัดบน",
+      "หากโหลดเฉพาะแบบตัวตรง เบราว์เซอร์อาจจำลองความเอียง ตรวจสอบแบบอักษรที่แสดงจริงก่อนประเมินงานออกแบบ"
+    ]
+  },
+  {
+    "id": "font-weight",
+    "values": [
+      "400",
+      "700",
+      "500",
+      "bolder"
+    ],
+    "before": "400",
+    "after": "700",
+    "classes": "(font-weight:700)",
+    "html": "<div>Subtotal 42</div><div class=\"sample\">Total 42</div>",
+    "css": "div { font-size:22px; line-height:1.6; padding-inline:6px; } div + div { border-top:1px solid #8194b9; }",
+    "related": [
+      "font-style",
+      "font-variation-settings"
+    ],
+    "en": [
+      "Use numeric weights to distinguish a total from the other entries without increasing its font size. The family determines which weights are available.",
+      "Switch Total from 400 to 700. The strokes thicken while the two lines retain their height.",
+      "Intermediate requests such as 500 may match an existing face. Load the needed weight if adjacent steps look identical."
+    ],
+    "tw": [
+      "用字重數值凸顯總計，不必放大字級。可用的字重取決於字型家族。",
+      "把 Total 從 400 調到 700。筆畫變粗，兩行的行高維持不變。",
+      "指定 500 這類中間值時，可能仍會選到原有字面。相鄰字重看起來相同時，請載入所需的字重。"
+    ],
+    "ja": [
+      "数値で太さを指定すると、文字サイズを変えずに合計を強調できます。使える太さはフォントファミリーによって異なります。",
+      "Total を 400 から 700 にすると線が太くなり、両方の行の高さは変わりません。",
+      "500 などの中間値でも同じ書体が選ばれる場合があります。差が見えないときは必要なウェイトを読み込みます。"
+    ],
+    "cn": [
+      "用数值字重突出总计，无需放大字号。可选的粗细取决于字体族。",
+      "把 Total 从 400 调到 700。笔画加粗，两行的高度保持不变。",
+      "指定 500 等中间值时，浏览器可能仍选用原来的字形。相邻字重效果相同时，请加载需要的字重。"
+    ],
+    "ko": [
+      "굵기를 숫자로 지정하면 글자 크기를 키우지 않고도 합계를 강조할 수 있습니다. 사용할 수 있는 굵기는 글꼴 패밀리에 따라 다릅니다.",
+      "Total을 400에서 700으로 바꿉니다. 획은 굵어지고 두 줄의 높이는 유지됩니다.",
+      "500 같은 중간값도 같은 글꼴에 대응할 수 있습니다. 인접한 단계가 똑같이 보이면 필요한 굵기를 불러옵니다."
+    ],
+    "th": [
+      "ใช้น้ำหนักตัวอักษรแบบตัวเลขเพื่อเน้นยอดรวมโดยคงขนาดเดิม น้ำหนักที่เลือกได้ขึ้นอยู่กับตระกูลแบบอักษร",
+      "เปลี่ยน Total จาก 400 เป็น 700 เส้นตัวอักษรจะหนาขึ้นโดยทั้งสองบรรทัดยังสูงเท่าเดิม",
+      "ค่าระหว่างกลางอย่าง 500 อาจใช้แบบอักษรเดิม หากสองระดับที่ติดกันดูเหมือนกัน ให้โหลดน้ำหนักที่ต้องการ"
+    ]
+  },
+  {
+    "id": "font",
+    "values": [
+      "16px serif",
+      "italic 700 20px/1.5 serif",
+      "caption"
+    ],
+    "before": "16px serif",
+    "after": "italic 700 20px/1.5 serif",
+    "classes": "(font:italic_700_20px/1.5_serif)",
+    "html": "<p>Issue 12<br><span class=\"sample\">Field Notes</span></p>",
+    "css": "p { font-family:serif; } span { display:block; border-left:2px solid #648fd4; padding-left:8px; }",
+    "related": [
+      "font-size",
+      "line-height",
+      "font-family"
+    ],
+    "en": [
+      "Use the font shorthand to set a complete type treatment. In the explicit form, size comes before the required family.",
+      "Switch Field Notes to bold italic at 20px. The slash introduces a line height of 1.5, giving this block a 30px line.",
+      "Omitted style or weight settings reset. Put exceptions after the shorthand."
+    ],
+    "tw": [
+      "用 font 簡寫一次設定整組字型樣式。逐項指定時，字級在前，必填的字型家族在後。",
+      "將 Field Notes 切換成 20px 粗斜體。斜線後的 1.5 讓這一行高 30px。",
+      "省略的字型樣式或字重會重設。例外設定要寫在簡寫之後。"
+    ],
+    "ja": [
+      "font の一括指定では、サイズの後に必須のフォントファミリーを書きます。",
+      "Field Notes を 20px の太字斜体にします。スラッシュの後の 1.5 が行高を 30px にします。",
+      "省略したスタイルや太さは初期値に戻ります。個別の指定は一括指定の後に置きます。"
+    ],
+    "cn": [
+      "用 font 简写一次设定整套字体样式。逐项指定时，先写字号，再写必填的字体族。",
+      "将 Field Notes 切换为 20px 粗斜体。斜杠后的 1.5 让这一行高 30px。",
+      "省略的样式或字重会重置。例外设置应写在简写之后。"
+    ],
+    "ko": [
+      "font 단축 속성으로 글꼴을 한 번에 지정할 때 크기 다음에 필수 항목인 글꼴 패밀리를 씁니다.",
+      "Field Notes를 20px 굵은 기울임꼴로 바꿉니다. 슬래시 뒤의 1.5로 줄 높이가 30px가 됩니다.",
+      "생략한 스타일이나 굵기는 초기화됩니다. 예외는 단축 속성 뒤에 지정합니다."
+    ],
+    "th": [
+      "ใช้ font กำหนดรูปแบบตัวอักษรพร้อมกัน เมื่อระบุค่าเองต้องใส่ตระกูลแบบอักษรหลังขนาด",
+      "เปลี่ยน Field Notes เป็นตัวหนาเอียงขนาด 20px ค่า 1.5 หลังเครื่องหมายทับทำให้บรรทัดสูง 30px",
+      "รูปแบบหรือน้ำหนักที่ละไว้จะกลับเป็นค่าเริ่มต้น ระบุข้อยกเว้นหลังรูปย่อ"
+    ]
+  },
+  {
+    "id": "font-family",
+    "values": [
+      "serif",
+      "monospace",
+      "system-ui",
+      "sans-serif"
+    ],
+    "before": "serif",
+    "after": "monospace",
+    "classes": "(font-family:monospace)",
+    "html": "<div class=\"sample\">iiii 1111<br>WWWW 8888</div>",
+    "css": "div { font-size:22px; line-height:1.5; }",
+    "related": [
+      "font",
+      "font-variant-numeric"
+    ],
+    "en": [
+      "Choose a monospace family to align columns of plain text. A generic family lets the browser pick a local font.",
+      "Compare the ends of the two lines. With equal character advances, four narrow letters take as much space as four wide ones.",
+      "Missing glyphs may come from another font. Test the actual scripts your table contains."
+    ],
+    "tw": [
+      "用等寬字型對齊純文字欄位。通用字型家族讓瀏覽器選用本機字型。",
+      "比較兩行末端。切到等寬後，四個窄字母與四個寬字母占用相同寬度。",
+      "缺字時可能改用其他字型。請以表格實際包含的文字測試。"
+    ],
+    "ja": [
+      "等幅フォントでプレーンテキストの列を揃えます。総称ファミリーならブラウザーが端末のフォントを選びます。",
+      "二行の末尾を比べます。等幅では細い文字も太い文字も四文字分の幅が同じです。",
+      "足りない字形には別のフォントが使われる場合があります。表に載せる文字で確認します。"
+    ],
+    "cn": [
+      "纯文本分栏时可选用等宽字体。指定通用字体族后，浏览器会选择本地字体。",
+      "观察两行的末尾。切到等宽后，四个窄字母和四个宽字母占用的空间相同。",
+      "缺少的字形可能来自其他字体。请用表格中的实际文字测试。"
+    ],
+    "ko": [
+      "고정폭 글꼴로 일반 텍스트의 열을 맞춥니다. 일반 글꼴 패밀리를 지정하면 브라우저가 기기에서 글꼴을 선택합니다.",
+      "두 줄의 끝을 비교합니다. 고정폭에서는 좁은 글자 네 개와 넓은 글자 네 개가 같은 너비를 차지합니다.",
+      "누락된 글자는 다른 글꼴로 표시될 수 있습니다. 표에 실제로 쓸 문자로 확인합니다."
+    ],
+    "th": [
+      "ใช้แบบอักษรความกว้างคงที่เพื่อจัดคอลัมน์ข้อความธรรมดา ชื่อตระกูลทั่วไปให้เบราว์เซอร์เลือกแบบอักษรในเครื่อง",
+      "เทียบปลายทั้งสองบรรทัด เมื่อความกว้างคงที่ ตัวแคบสี่ตัวใช้พื้นที่เท่ากับตัวกว้างสี่ตัว",
+      "อักขระที่ขาดอาจใช้แบบอักษรอื่น ทดสอบด้วยอักษรที่ใช้จริงในตาราง"
+    ]
+  },
+  {
+    "id": "font-kerning",
+    "values": [
+      "none",
+      "normal",
+      "auto"
+    ],
+    "before": "none",
+    "after": "normal",
+    "classes": "(font-kerning:normal)",
+    "html": "<div class=\"sample\">AVATAR<br>To Wa Yo</div>",
+    "css": "div { font-size:36px; font-family:serif; }",
+    "related": [
+      "letter-spacing",
+      "text-rendering"
+    ],
+    "en": [
+      "Kerning adjusts the space between particular pairs of letters using information in the font. It helps diagonal shapes sit together.",
+      "Enable normal kerning and watch AV and To. Compare their gaps with the other pairs at the same size.",
+      "Some fonts lack pair data. Check the active face before compensating with letter-spacing, which affects the whole run."
+    ],
+    "tw": [
+      "字偶間距會依字型內的資料調整特定字母組合，讓斜筆畫彼此靠攏。",
+      "切換到 normal，觀察 AV 和 To，並與同字級的其他組合比較空隙。",
+      "有些字型缺少字偶資料。先確認實際字型，因為 letter-spacing 會影響整段文字。"
+    ],
+    "ja": [
+      "カーニングはフォントの情報を使って特定の文字の組み合わせの間隔を調整し、斜めの線を近づけます。",
+      "normal にして AV と To の隙間を同じサイズのほかの組み合わせと比べます。",
+      "ペアの情報がないフォントもあります。letter-spacing は全体に効くため、まず使用中のフォントを確認します。"
+    ],
+    "cn": [
+      "字偶距调整会根据字体数据改变特定字母组合的间距，让倾斜的笔画靠得更近。",
+      "切换到 normal，比较 AV、To 和同字号其他组合的间隙。",
+      "部分字体缺少字偶数据。先检查实际字体，直接改 letter-spacing 会影响整段文字。"
+    ],
+    "ko": [
+      "커닝은 글꼴의 정보로 특정 글자 쌍의 간격을 조절해 대각선 획이 가까이 놓이게 합니다.",
+      "normal로 바꾸고 AV와 To의 간격을 같은 크기의 다른 조합과 비교합니다.",
+      "쌍 정보가 없는 글꼴도 있습니다. letter-spacing은 전체에 적용되므로 사용 중인 글꼴부터 확인합니다."
+    ],
+    "th": [
+      "การปรับระยะคู่ตัวอักษรใช้ข้อมูลในแบบอักษรเพื่อให้เส้นเอียงของบางคู่ชิดกัน",
+      "เปลี่ยนเป็น normal เทียบช่องว่างของ AV และ To กับคู่อื่นที่ขนาดเดียวกัน",
+      "บางแบบอักษรไม่มีข้อมูลคู่ ตรวจสอบแบบอักษรที่ใช้ก่อนปรับ letter-spacing ซึ่งมีผลกับข้อความทั้งหมด"
+    ]
+  },
+  {
+    "id": "font-variant-numeric",
+    "values": [
+      "proportional-nums",
+      "tabular-nums",
+      "oldstyle-nums",
+      "lining-nums"
+    ],
+    "before": "proportional-nums",
+    "after": "tabular-nums",
+    "classes": "(font-variant-numeric:tabular-nums)",
+    "html": "<div class=\"sample\">111.11<br>888.88</div>",
+    "css": "div { font-family:system-ui; font-size:28px; }",
+    "related": [
+      "font-feature-settings",
+      "font-family"
+    ],
+    "en": [
+      "Tabular figures give digits equal widths in fonts that offer this feature. They keep a changing price from shifting sideways.",
+      "Switch from proportional to tabular figures. Compare the shapes of the digits and check whether the two decimal points line up.",
+      "Equal widths do not align numbers with different digit counts. Right-align prices with matching decimal precision."
+    ],
+    "tw": [
+      "字型支援等寬數字時，每個數字寬度相同，價格更新也較不會左右跳動。",
+      "從比例數字切到等寬數字，觀察字形是否保留、兩個小數點是否對齊。",
+      "整數位數不同仍會錯開。讓價格靠右對齊並統一小數位數。"
+    ],
+    "ja": [
+      "等幅数字に対応するフォントでは数字の幅を揃えられ、価格の更新時に横ずれを抑えられます。",
+      "プロポーショナル数字から等幅数字に替え、数字の形と小数点の位置を確認します。",
+      "桁数が違う場合は小数点以下の桁数を揃え、価格を右寄せにします。"
+    ],
+    "cn": [
+      "字体支持等宽数字时，各数字宽度一致，可以减少价格更新时的左右跳动。",
+      "从比例数字切换到等宽数字，观察数字形状和两个小数点的对齐情况。",
+      "整数位数不同时仍可能错位。统一小数位数，并将价格右对齐。"
+    ],
+    "ko": [
+      "표 형식 숫자를 지원하는 글꼴에서는 숫자 폭을 맞춰 가격이 바뀔 때 좌우 흔들림을 줄입니다.",
+      "비례폭에서 고정폭 숫자로 바꾸고 숫자의 모양과 두 소수점의 위치를 확인합니다.",
+      "자릿수가 다르면 폭만 맞춰도 어긋납니다. 소수 자릿수를 통일하고 가격을 오른쪽에 맞춥니다."
+    ],
+    "th": [
+      "แบบอักษรที่รองรับตัวเลขแบบตารางจะให้ตัวเลขทุกตัวกว้างเท่ากัน ช่วยลดการขยับเมื่อราคาเปลี่ยน",
+      "เปลี่ยนจากความกว้างตามสัดส่วนเป็นแบบตาราง สังเกตรูปตัวเลขและตำแหน่งจุดทศนิยมทั้งสอง",
+      "จำนวนหลักที่ต่างกันยังทำให้จุดไม่ตรงกัน จัดราคาชิดขวาและใช้จำนวนตำแหน่งทศนิยมเท่ากัน"
+    ]
+  },
+  {
+    "id": "font-feature-settings",
+    "values": [
+      "normal",
+      "'liga' 0",
+      "'liga' 1",
+      "'tnum' 1"
+    ],
+    "before": "normal",
+    "after": "'liga' 0",
+    "classes": "(font-feature-settings:'liga'_0)",
+    "html": "<div class=\"sample\">office<br>affinity</div>",
+    "css": "div { font-size:38px; font-family:'Hoefler Text',serif; }",
+    "related": [
+      "font-variant-numeric",
+      "font-kerning"
+    ],
+    "en": [
+      "OpenType feature tags control how a font draws glyphs. Each four-character tag addresses a feature, and a zero disables it.",
+      "Turn off liga and look at ffi in office. A font with standard ligatures may separate the letters without changing the underlying text.",
+      "An unknown tag has no visible effect. Prefer font-variant settings when a dedicated option exists."
+    ],
+    "tw": [
+      "OpenType 的四字元標籤可控制字型繪製字形的方式，值為零會關閉該功能。",
+      "關閉 liga，觀察 office 中的 ffi。支援標準連字的字型可能會將字母分開，文字內容不變。",
+      "不認得的標籤不會產生效果。若有對應選項，優先使用 font-variant。"
+    ],
+    "ja": [
+      "OpenType の各機能は四文字のタグで指定し、値を 0 にすると無効になります。",
+      "liga を切って office の ffi を見ます。標準合字のあるフォントでは元のテキストを変えずに文字が分かれることがあります。",
+      "未対応のタグは表示に影響しません。専用の指定があれば font-variant を優先します。"
+    ],
+    "cn": [
+      "OpenType 用四字符标签控制字形的绘制方式，设为零可关闭相应功能。",
+      "关闭 liga，查看 office 中的 ffi。支持标准连字的字体可能会把字母分开，原文保持不变。",
+      "不支持的标签没有可见效果。有专用选项时优先使用 font-variant。"
+    ],
+    "ko": [
+      "OpenType 기능은 네 글자 태그로 글자 모양을 제어합니다. 값을 0으로 설정하면 기능이 꺼집니다.",
+      "liga를 끄고 office의 ffi를 봅니다. 표준 합자를 지원하는 글꼴에서는 원문을 유지한 채 글자가 분리될 수 있습니다.",
+      "지원하지 않는 태그는 표시를 바꾸지 않습니다. 전용 옵션이 있으면 font-variant를 우선 사용합니다."
+    ],
+    "th": [
+      "แท็ก OpenType แต่ละตัวมีสี่อักขระและควบคุมการแสดงรูปอักษร ตั้งค่าเป็น 0 เพื่อปิดคุณสมบัตินั้น",
+      "ปิด liga แล้วดู ffi ใน office แบบอักษรที่รองรับอักษรควบมาตรฐานอาจแยกตัวอักษรโดยข้อความเดิมไม่เปลี่ยน",
+      "แท็กที่ไม่รองรับจะไม่มีผลที่มองเห็นได้ เลือกใช้ font-variant หากมีตัวเลือกเฉพาะ"
+    ]
+  },
+  {
+    "id": "font-optical-sizing",
+    "values": [
+      "none",
+      "auto"
+    ],
+    "before": "none",
+    "after": "auto",
+    "classes": "(font-optical-sizing:auto)",
+    "html": "<div class=\"sample\">Edition <small>Edition</small></div>",
+    "css": "div { font-size:40px; } small { display:block; font-size:12px; }",
+    "related": [
+      "font-size",
+      "font-variation-settings"
+    ],
+    "en": [
+      "Optical sizing lets a variable font adapt details to the text size. The font needs an opsz axis for this adjustment.",
+      "Set auto and inspect Edition at 12px and 40px. Look for changes in stroke contrast or spacing at each size.",
+      "If nothing changes, inspect the rendered font’s axes. A static fallback can keep both outlines unchanged."
+    ],
+    "tw": [
+      "光學尺寸讓可變字型依字級調整細節，需要字型提供 opsz 軸。",
+      "設為 auto，分別觀察 12px 和 40px 的 Edition，留意筆畫粗細對比和間距。",
+      "若看不出差異，檢查實際字型的變化軸。靜態備援字型可能讓兩者的輪廓都不變。"
+    ],
+    "ja": [
+      "光学サイズは文字サイズに合わせて可変フォントの細部を調整します。opsz 軸が必要です。",
+      "auto にして 12px と 40px の Edition で線の太さの差や字間の変化を見ます。",
+      "変化がなければ使用中のフォントの軸を調べます。代替の静的フォントでは輪郭が変わらないことがあります。"
+    ],
+    "cn": [
+      "光学尺寸允许可变字体随字号调整细节，前提是字体包含 opsz 轴。",
+      "切换到 auto，分别查看 12px 和 40px 的 Edition，留意笔画粗细对比和间距的变化。",
+      "若没有差异，请检查实际字体的变化轴。回退到静态字体后，两种字号的轮廓都可能保持原样。"
+    ],
+    "ko": [
+      "광학 크기 조정은 글자 크기에 따라 가변 글꼴의 세부 모양을 조절하며 opsz 축이 필요합니다.",
+      "auto로 바꾸고 12px와 40px의 Edition에서 획 굵기 대비와 자간 변화를 살펴봅니다.",
+      "차이가 없으면 실제 글꼴의 축을 확인합니다. 대체 정적 글꼴은 두 크기 모두 윤곽이 그대로일 수 있습니다."
+    ],
+    "th": [
+      "การปรับขนาดเชิงสายตาช่วยให้แบบอักษรแปรผันปรับรายละเอียดตามขนาดตัวอักษร โดยต้องมีแกน opsz",
+      "ตั้งค่า auto แล้วดู Edition ทั้งขนาด 12px และ 40px สังเกตความต่างของเส้นหนาบางและระยะตัวอักษร",
+      "หากไม่เปลี่ยน ให้ตรวจแกนของแบบอักษรที่ใช้จริง แบบอักษรสำรองชนิดคงที่อาจให้เส้นรอบรูปเดิมทั้งสองขนาด"
+    ]
+  },
+  {
+    "id": "font-stretch",
+    "values": [
+      "normal",
+      "condensed",
+      "expanded",
+      "75%"
+    ],
+    "before": "normal",
+    "after": "condensed",
+    "classes": "(font-stretch:condensed)",
+    "html": "<div class=\"sample\">EXPRESS</div>",
+    "css": "div { font-family:system-ui; font-size:32px; width:fit-content; border-bottom:2px solid #5895bf; }",
+    "related": [
+      "font-family",
+      "font-variation-settings"
+    ],
+    "en": [
+      "Font stretch selects a width offered by the family. The condensed keyword requests 75% on the font width scale.",
+      "Watch the rule under EXPRESS. It follows the text width and can shorten when a narrower face is available.",
+      "The percentage is a selection request. A family with only one width may leave the word unchanged."
+    ],
+    "tw": [
+      "字寬設定會選用字型家族提供的寬度，condensed 對應字寬刻度的 75%。",
+      "觀察 EXPRESS 下方的線。它會跟著文字寬度變化，有窄體可用時可能縮短。",
+      "百分比用來選擇字面。若家族只有一種寬度，文字可能完全不變。"
+    ],
+    "ja": [
+      "フォントファミリーが持つ幅から選びます。condensed は幅の尺度で 75% に相当します。",
+      "EXPRESS の下の線は文字幅に連動します。幅の狭い書体があれば線も短くなります。",
+      "パーセントは書体選択の目安です。幅が一種類しかないと表示は変わらないことがあります。"
+    ],
+    "cn": [
+      "字宽设置用于选择字体族提供的宽度，condensed 对应字宽刻度上的 75%。",
+      "观察 EXPRESS 下面的横线。它随文字宽度变化，有窄体可用时可能缩短。",
+      "百分比用于选择字形宽度。字体族只有一种宽度时，单词可能保持原样。"
+    ],
+    "ko": [
+      "글꼴 패밀리가 제공하는 너비를 선택합니다. condensed는 글꼴 너비 척도에서 75%를 요청합니다.",
+      "EXPRESS 아래의 선은 글자 너비를 따릅니다. 좁은 글꼴이 있으면 선도 짧아질 수 있습니다.",
+      "백분율은 글꼴을 고르는 기준입니다. 너비가 한 종류뿐이면 단어가 그대로 보일 수 있습니다."
+    ],
+    "th": [
+      "เลือกความกว้างที่ตระกูลแบบอักษรมีให้ คำว่า condensed หมายถึงระดับ 75% บนมาตรวัดความกว้าง",
+      "เส้นใต้ EXPRESS ยาวตามข้อความ หากมีแบบอักษรหน้าแคบ เส้นอาจสั้นลง",
+      "เปอร์เซ็นต์ใช้เพื่อเลือกแบบอักษร หากมีความกว้างเดียว คำอาจยังแสดงเท่าเดิม"
+    ]
+  },
+  {
+    "id": "font-variation-settings",
+    "values": [
+      "normal",
+      "'wght' 720",
+      "'wdth' 90"
+    ],
+    "before": "normal",
+    "after": "'wght' 720",
+    "classes": "(font-variation-settings:'wght'_720)",
+    "html": "<div>Base</div><div class=\"sample\">Axis 720</div>",
+    "css": "div { font-family:system-ui; font-size:30px; }",
+    "related": [
+      "font-weight",
+      "font-optical-sizing"
+    ],
+    "en": [
+      "Variable fonts expose axes with case-sensitive tags. Use a tag and number to request a specific position along an axis.",
+      "Set wght to 720 for the second line. Compare its strokes with Base and check whether the active font supports that range.",
+      "An explicit wght setting can override font-weight. Remove it when ordinary weight utilities should take control."
+    ],
+    "tw": [
+      "可變字型的軸標籤區分大小寫。搭配數值即可指定軸上的位置。",
+      "將第二行的 wght 設為 720，與 Base 比較筆畫，再確認目前字型是否支援這段範圍。",
+      "明確指定 wght 可能覆寫 font-weight。若要由字重工具類別控制，請移除這項設定。"
+    ],
+    "ja": [
+      "可変フォントの軸タグは大文字と小文字を区別します。数値と組み合わせて軸上の位置を指定します。",
+      "二行目の wght を 720 にし、Base と線を比べます。フォントの対応範囲も確認します。",
+      "明示した wght は font-weight より優先される場合があります。太さのユーティリティを使うときは外してください。"
+    ],
+    "cn": [
+      "可变字体的轴标签区分大小写，配合数值可以指定轴上的位置。",
+      "将第二行的 wght 设为 720，对照 Base 的笔画，检查实际字体是否支持这个范围。",
+      "显式指定 wght 可能覆盖 font-weight。要让字重工具类生效，请移除这项设置。"
+    ],
+    "ko": [
+      "가변 글꼴의 축 태그는 대소문자를 구분합니다. 태그와 숫자로 축의 특정 위치를 지정합니다.",
+      "둘째 줄의 wght를 720으로 지정해 Base와 획을 비교하고 글꼴의 지원 범위를 확인합니다.",
+      "직접 지정한 wght가 font-weight보다 우선할 수 있습니다. 굵기 유틸리티를 적용하려면 이 설정을 제거합니다."
+    ],
+    "th": [
+      "แท็กแกนของแบบอักษรแปรผันแยกตัวพิมพ์ใหญ่และเล็ก ใช้แท็กคู่กับตัวเลขเพื่อระบุตำแหน่งบนแกน",
+      "ตั้ง wght ของบรรทัดที่สองเป็น 720 เทียบเส้นกับ Base และตรวจสอบว่าแบบอักษรที่ใช้รองรับช่วงนี้หรือไม่",
+      "การกำหนด wght โดยตรงอาจมีผลเหนือ font-weight ลบค่านี้เพื่อให้คลาสกำหนดน้ำหนักทำงาน"
+    ]
+  }
+]

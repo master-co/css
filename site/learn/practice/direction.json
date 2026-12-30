@@ -1,0 +1,176 @@
+[
+  {
+    "id": "writing-axes",
+    "kind": "principle",
+    "property": "writing-mode",
+    "before": "horizontal-tb",
+    "after": "vertical-rl",
+    "classes": "(writing-mode:vertical-rl)",
+    "values": [
+      "horizontal-tb",
+      "vertical-rl"
+    ],
+    "html": "<section class=\"sample\"><div>ABC</div><div>DEF</div></section>",
+    "css": "section { inline-size:112px; block-size:76px; border-inline-start:5px solid #4f88df; background:#daeaff; color:#143154; } div { padding-inline-start:8px; }",
+    "related": [
+      "inline-size",
+      "block-size",
+      "direction"
+    ],
+    "source": "https://drafts.csswg.org/css-writing-modes-4/#abstract-box",
+    "title": {
+      "en": "Following the inline and block axes",
+      "tw": "跟著行內軸與區塊軸閱讀",
+      "cn": "沿着行内轴和块轴阅读",
+      "ja": "インライン軸とブロック軸を追う",
+      "ko": "인라인 축과 블록 축 따라가기",
+      "th": "ตามแกนอินไลน์และแกนบล็อก"
+    },
+    "en": [
+      "The inline axis follows text within a line. The block axis follows successive lines. Logical dimensions rotate with these axes.",
+      "Switch to vertical writing. The 112px inline size becomes the height. The blue start edge moves to the top and DEF appears left of ABC.",
+      "Changing direction alone reverses inline progression in this example. It will not rotate horizontal lines into vertical columns."
+    ],
+    "tw": [
+      "行內軸沿著一行裡的文字延伸，區塊軸則沿著換行的方向。邏輯尺寸會隨這兩條軸轉動。",
+      "切換成直排，112px 的行內尺寸變成高度。藍色起始邊移到上方，DEF 出現在 ABC 左邊。",
+      "單改 direction 只會在此例反轉行內前進方向。橫排的行仍然是橫排。"
+    ],
+    "cn": [
+      "行内轴沿着一行里的文字延伸，块轴沿着换行方向。逻辑尺寸会随这两条轴转动。",
+      "切换为竖排，112px 的行内尺寸变为高度。蓝色起始边移到上方，DEF 出现在 ABC 左侧。",
+      "单改 direction 在此例中只会反转行内前进方向，横排仍然是横排。"
+    ],
+    "ja": [
+      "インライン軸は行内の文字の流れ、ブロック軸は次の行へ進む方向に沿います。論理寸法も軸とともに回転します。",
+      "縦書きにすると 112px のインラインサイズが高さになります。青い始端は上に移り、DEF は ABC の左に現れます。",
+      "この例で direction だけを変えると行内の進行方向が反転します。横書きの行は横のままです。"
+    ],
+    "ko": [
+      "인라인 축은 한 줄의 글자를 따라가고 블록 축은 다음 줄로 진행합니다. 논리 크기도 두 축과 함께 회전합니다.",
+      "세로쓰기로 바꾸면 인라인 크기 112px이 높이가 됩니다. 파란 시작선은 위로 가고 DEF는 ABC 왼쪽에 나타납니다.",
+      "이 예제에서 direction만 바꾸면 인라인 진행 방향만 뒤집힙니다. 가로줄이 세로줄로 바뀌지는 않습니다."
+    ],
+    "th": [
+      "แกนอินไลน์ตามทิศตัวอักษรในบรรทัด ส่วนแกนบล็อกตามทิศการขึ้นบรรทัดใหม่ ขนาดเชิงตรรกะจะหมุนตามแกนเหล่านี้",
+      "เปลี่ยนเป็นแนวตั้ง ขนาดอินไลน์ 112px จะกลายเป็นความสูง ขอบเริ่มสีน้ำเงินย้ายไปด้านบน และ DEF อยู่ทางซ้ายของ ABC",
+      "ในตัวอย่างนี้การเปลี่ยน direction อย่างเดียวจะกลับทิศในบรรทัด บรรทัดแนวนอนจะยังอยู่ในแนวนอน"
+    ]
+  },
+  {
+    "id": "bidi-isolation",
+    "kind": "principle",
+    "property": "unicode-bidi",
+    "before": "normal",
+    "after": "isolate",
+    "classes": "(unicode-bidi:isolate)",
+    "values": [
+      "normal",
+      "isolate"
+    ],
+    "html": "<p dir=\"ltr\">Order <span class=\"sample\" lang=\"he\">שלום</span> - 42</p>",
+    "css": "span { direction:rtl; background:#d3e3fa; color:#21344b; } p { font-size:22px; }",
+    "related": [
+      "direction",
+      "writing-axes",
+      "rtl-punctuation"
+    ],
+    "source": "https://drafts.csswg.org/css-writing-modes-4/#unicode-bidi",
+    "title": {
+      "en": "Keeping mixed-direction labels separate",
+      "tw": "隔開混合書寫方向的標籤",
+      "cn": "隔离混合书写方向的标签",
+      "ja": "書字方向が混在するラベルを分離する",
+      "ko": "쓰기 방향이 섞인 레이블 분리하기",
+      "th": "แยกป้ายที่มีทิศการเขียนต่างกัน"
+    },
+    "en": [
+      "An isolated run resolves its bidirectional text separately. Surrounding punctuation and numbers no longer take direction cues from the name inside.",
+      "Watch 42 and the dash beside the highlighted Hebrew name. Switch to isolate to keep the order number in the outer left-to-right sentence.",
+      "For a user name whose direction is unknown use the HTML bdi element. Setting the whole paragraph to rtl also changes the surrounding order."
+    ],
+    "tw": [
+      "隔離的文字片段會自行解析雙向文字。外側的標點和數字就不再受裡面名字的方向影響。",
+      "觀察標示的希伯來文名字旁的 42 和短橫線。切到 isolate，讓訂單編號留在外層由左往右的句子中。",
+      "使用者名稱的方向不明時可用 HTML 的 bdi 元素。把整段設成 rtl 會連外面的順序也改掉。"
+    ],
+    "cn": [
+      "隔离的文本片段会独立解析双向文字。外侧的标点和数字就不再受里面名字的方向影响。",
+      "观察突出显示的希伯来文名字旁的 42 和短横线。切到 isolate，让订单编号留在外层从左到右的句子中。",
+      "用户名方向未知时可用 HTML 的 bdi 元素。把整段设为 rtl 会连外部顺序一起改变。"
+    ],
+    "ja": [
+      "隔離された範囲では文字の双方向処理が独立します。外側の記号や数字が内側の名前の方向に引かれなくなります。",
+      "背景色の付いたヘブライ語の名前の隣で、42 とハイフンを見ます。isolate にすると注文番号は外側の左から右の文に残ります。",
+      "方向が未知のユーザー名には HTML の bdi 要素を使えます。段落全体を rtl にすると周囲の順序も変わります。"
+    ],
+    "ko": [
+      "격리한 구간은 양방향 문자를 독립적으로 처리합니다. 밖의 기호와 숫자가 안쪽 이름의 방향에 영향을 받지 않습니다.",
+      "강조된 히브리어 이름 옆의 42와 하이픈을 보세요. isolate를 선택하면 주문 번호가 왼쪽에서 오른쪽으로 읽는 바깥 문장에 남습니다.",
+      "방향을 모르는 사용자 이름에는 HTML bdi 요소를 쓰세요. 단락 전체를 rtl로 설정하면 주변 순서까지 달라집니다."
+    ],
+    "th": [
+      "ข้อความที่แยกไว้จะคำนวณทิศทางของตัวเอง เครื่องหมายและตัวเลขข้างนอกจึงไม่รับทิศจากชื่อข้างใน",
+      "สังเกต 42 และขีดข้างชื่อภาษาฮีบรูที่มีพื้นสี เลือก isolate เพื่อเก็บเลขคำสั่งซื้อไว้ในประโยคด้านนอกที่อ่านจากซ้ายไปขวา",
+      "หากไม่ทราบทิศของชื่อผู้ใช้ให้ใช้ bdi ใน HTML การตั้งทั้งย่อหน้าเป็น rtl จะเปลี่ยนลำดับข้อความรอบข้างด้วย"
+    ]
+  },
+  {
+    "id": "line-breaking",
+    "kind": "principle",
+    "property": "white-space",
+    "before": "normal",
+    "after": "pre-line",
+    "classes": "(white-space:pre-line)",
+    "values": [
+      "normal",
+      "pre-line"
+    ],
+    "html": "<div class=\"sample\">A   B&#10;C   D</div>",
+    "css": "div { font:20px/1.6 monospace; border-inline-start:4px solid #6089c0; padding-inline:8px; }",
+    "related": [
+      "white-space",
+      "word-break",
+      "overflow-wrap"
+    ],
+    "source": "https://drafts.csswg.org/css-text-3/#white-space-processing",
+    "title": {
+      "en": "Spaces, line breaks and wrapping",
+      "tw": "空格、斷行與自動換行",
+      "cn": "空格、换行符与自动换行",
+      "ja": "空白、改行と折り返し",
+      "ko": "공백과 개행, 자동 줄바꿈",
+      "th": "ช่องว่าง อักขระขึ้นบรรทัดใหม่ และการตัดบรรทัด"
+    },
+    "en": [
+      "White-space processing determines which breaks survive before the browser wraps the text to fit the line.",
+      "The source contains three spaces in each pair and a line feed between pairs. Select pre-line. C begins a new line while A and B remain one space apart.",
+      "Pre-line still collapses repeated spaces. For code indentation try pre-wrap and check whether long lines can wrap inside the panel."
+    ],
+    "tw": [
+      "瀏覽器依空白字元的處理規則決定保留哪些斷行，再依行寬換行。",
+      "原始碼每對字母之間有三個空格，兩對中間有換行字元。切到 pre-line，C 另起一行，A 和 B 仍只隔一格。",
+      "pre-line 仍會合併連續空格。要保留程式碼縮排，可試 pre-wrap 並檢查長行能否在面板內換行。"
+    ],
+    "cn": [
+      "浏览器根据空白字符的处理规则决定保留哪些换行符，再按行宽折行。",
+      "源码中每对字母之间有三个空格，两对之间有一个换行符。切换到 pre-line，C 另起一行，A 和 B 仍只隔一格。",
+      "pre-line 仍会合并连续空格。保留代码缩进时可试试 pre-wrap，并检查长行能否在面板内折行。"
+    ],
+    "ja": [
+      "ブラウザーは空白処理でどの改行を残すかを決めてから、行幅に合わせて折り返します。",
+      "各組の文字の間には空白が三つ、組の間には改行があります。pre-line にすると C は次の行に移り、A と B の間は一つの空白のままです。",
+      "pre-line は連続する空白をまとめます。コードの字下げには pre-wrap を試し、長い行の折り返しを確認します。"
+    ],
+    "ko": [
+      "브라우저는 공백 처리 규칙에 따라 보존할 개행을 정한 뒤 줄 너비에 맞춰 텍스트를 접습니다.",
+      "소스에는 각 글자 쌍에 공백 세 개, 두 쌍 사이에 개행이 있습니다. pre-line으로 바꾸면 C는 새 줄로 가고 A와 B 사이는 한 칸입니다.",
+      "pre-line은 연속 공백을 합칩니다. 코드 들여쓰기를 유지하려면 pre-wrap을 적용하고 긴 줄이 패널 안에서 접히는지 확인하세요."
+    ],
+    "th": [
+      "เบราว์เซอร์ใช้กฎจัดการช่องว่างตัดสินว่าจะเก็บการขึ้นบรรทัดใหม่ใดไว้ก่อนตัดข้อความตามความกว้าง",
+      "ในซอร์สแต่ละคู่มีช่องว่างสามช่องและระหว่างคู่มีอักขระขึ้นบรรทัดใหม่ เมื่อใช้ pre-line ตัว C จะขึ้นบรรทัดใหม่ แต่ A และ B ยังห่างหนึ่งช่อง",
+      "pre-line ยังรวมช่องว่างที่ติดกัน หากต้องการรักษาการเยื้องโค้ดให้ลอง pre-wrap แล้วตรวจว่าบรรทัดยาวตัดภายในแผงได้หรือไม่"
+    ]
+  }
+]

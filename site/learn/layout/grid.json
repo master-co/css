@@ -1,0 +1,521 @@
+[
+  {
+    "id": "grid",
+    "values": [
+      "auto-flow 36px / 1fr 1fr",
+      "36px 36px / auto-flow 80px",
+      "none"
+    ],
+    "before": "auto-flow 36px / 1fr 1fr",
+    "after": "36px 36px / auto-flow 80px",
+    "classes": "(grid:36px_36px_/_auto-flow_80px)",
+    "html": "<section class=\"sample\"><b>A</b><i>B</i><b>C</b></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: grid; gap: 4px; }",
+    "related": [
+      "grid-template",
+      "grid-auto-flow"
+    ],
+    "en": [
+      "The grid shorthand can define explicit tracks on one axis and automatic tracks on the other. The slash separates rows from columns.",
+      "Move auto-flow to the column side. B now sits below A and C opens a new 80px column.",
+      "Grid resets omitted auto-placement settings. Use grid-template when those settings should survive."
+    ],
+    "tw": [
+      "grid 簡寫可在一軸定義明確軌道，另一軸自動建立軌道。斜線分隔列與欄。",
+      "將 auto-flow 移到欄那一側。B 來到 A 下方，C 另開一個 80px 的欄。",
+      "grid 會重設省略的自動放置設定。要保留這些設定請用 grid-template。"
+    ],
+    "ja": [
+      "grid は一方の軸に明示的なトラック、もう一方に自動トラックを指定できます。スラッシュで行と列を分けます。",
+      "auto-flow を列側に移すと B が A の下に入り、C が幅 80px の列を作ります。",
+      "grid は省略した自動配置をリセットします。残すには grid-template を使います。"
+    ],
+    "cn": [
+      "grid 简写可在一个轴上指定显式轨道，另一轴自动创建轨道。斜线分隔行和列。",
+      "把 auto-flow 移到列一侧，B 现在排在 A 下方，C 开启新的 80px 宽列。",
+      "grid 会重置省略的自动放置设置。要保留这些设置请用 grid-template。"
+    ],
+    "ko": [
+      "grid 단축 속성은 한 축에 명시적 트랙을, 다른 축에 자동 트랙을 지정할 수 있습니다. 슬래시가 행과 열을 나눕니다.",
+      "auto-flow를 열 쪽으로 옮기면 B가 A 아래에 놓이고 C가 80px 열을 새로 만듭니다.",
+      "grid는 생략한 자동 배치 설정을 초기화합니다. 유지하려면 grid-template을 씁니다."
+    ],
+    "th": [
+      "grid กำหนดแทร็กที่ระบุชัดบนแกนหนึ่งและสร้างแทร็กอัตโนมัติบนอีกแกนได้ เครื่องหมายทับแยกแถวกับคอลัมน์",
+      "ย้าย auto-flow ไปฝั่งคอลัมน์แล้ว B อยู่ใต้ A ส่วน C เริ่มคอลัมน์ใหม่กว้าง 80px",
+      "grid รีเซ็ตค่าการจัดวางอัตโนมัติที่ละไว้ ใช้ grid-template เมื่อต้องการคงค่าเหล่านั้น"
+    ]
+  },
+  {
+    "id": "grid-template",
+    "values": [
+      "40px / 1fr 1fr",
+      "40px 56px / 60px 1fr",
+      "none"
+    ],
+    "before": "40px / 1fr 1fr",
+    "after": "40px 56px / 60px 1fr",
+    "classes": "(grid-template:40px_56px_/_60px_1fr)",
+    "html": "<section class=\"sample\"><b>A</b><i>B</i><b>C</b></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: grid; grid-auto-rows: 36px; gap: 4px; }",
+    "related": [
+      "grid",
+      "grid-auto-rows"
+    ],
+    "en": [
+      "Grid-template defines explicit rows and columns together while keeping rules for extra tracks.",
+      "Add the 56px second row and narrow the first column to 60px. C leaves the automatic 36px row and takes the specified height.",
+      "The shorthand also sets named areas. Repeating only track sizes can clear an existing area map."
+    ],
+    "tw": [
+      "grid-template 同時定義明確列與欄，保留額外軌道的規則。",
+      "新增 56px 的第二列，將第一欄縮到 60px。C 從自動建立的 36px 列改用指定高度。",
+      "簡寫也會設定具名區域。只重寫軌道尺寸可能清除原有的區域配置。"
+    ],
+    "ja": [
+      "grid-template は追加トラックの規則を残して明示的な行と列を定義します。",
+      "高さ 56px の二行目を足し、最初の列を 60px に縮めます。C は自動行の 36px から指定の高さに変わります。",
+      "名前付き領域も指定するため、寸法だけを書き直すと領域の定義が消える場合があります。"
+    ],
+    "cn": [
+      "grid-template 同时定义显式行列，并保留额外轨道的规则。",
+      "添加 56px 的第二行，将第一列缩到 60px。C 从自动创建的 36px 行改用指定高度。",
+      "简写也设置命名区域。只重写轨道尺寸可能清除原先的区域布局。"
+    ],
+    "ko": [
+      "grid-template은 추가 트랙 규칙을 유지하며 명시적 행과 열을 정의합니다.",
+      "56px 두 번째 행을 추가하고 첫 열을 60px로 줄입니다. C가 자동 행의 36px 대신 지정한 높이를 씁니다.",
+      "이름 있는 영역도 함께 설정됩니다. 트랙 크기만 다시 쓰면 기존 영역 정의가 지워질 수 있습니다."
+    ],
+    "th": [
+      "grid-template กำหนดแถวและคอลัมน์อย่างชัดเจนพร้อมคงกฎของแทร็กเพิ่มเติมไว้",
+      "เพิ่มแถวที่สองสูง 56px แล้วลดคอลัมน์แรกเหลือ 60px รายการ C เปลี่ยนจากแถวอัตโนมัติสูง 36px ไปใช้ความสูงที่ระบุ",
+      "การเขียนย่อนี้กำหนดพื้นที่ที่มีชื่อด้วย หากเขียนเฉพาะขนาดแทร็กซ้ำอาจล้างผังพื้นที่เดิม"
+    ]
+  },
+  {
+    "id": "grid-template-areas",
+    "values": [
+      "\"a\" \"b\" \"b\"",
+      "\"a\" \"a\" \"b\"",
+      "none"
+    ],
+    "before": "\"a\" \"b\" \"b\"",
+    "after": "\"a\" \"a\" \"b\"",
+    "classes": "(grid-template-areas:'a'_'a'_'b')",
+    "html": "<section class=\"sample\"><b>A</b><i>B</i></section>",
+    "css": "section { width: 200px; height: 120px; display: grid; grid-template-rows: 1fr 1fr 1fr; gap: 4px; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; } b { grid-area: a; background: #c8deff; color: #173659; } i { grid-area: b; background: #e7dffc; color: #46366e; }",
+    "related": [
+      "grid-area",
+      "grid-template"
+    ],
+    "en": [
+      "Grid-template-areas draws a layout with one quoted string per row. Repeating a name joins cells into one area.",
+      "Compare the two maps. A gains the middle row and B shrinks to just the last row without changing the markup.",
+      "Every row needs the same cell count. A repeated name forming an L invalidates the map."
+    ],
+    "tw": [
+      "grid-template-areas 用一列一個引號字串描述配置。重複名稱會將儲存格合併成同一區域。",
+      "比較兩張配置圖。A 多占了中間那一列，B 縮到只剩最後一列，標記保持不變。",
+      "每列格數要一致。同名格組成 L 形會讓整張配置圖無效。"
+    ],
+    "ja": [
+      "grid-template-areas は一行ずつ引用符で囲み、同じ名前のセルを一つの領域にまとめます。",
+      "二つの配置を比べます。マークアップを変えずに A が中央の行まで広がり、B は最終行だけになります。",
+      "各行のセル数を揃えます。同名のセルが L 字になると定義全体が無効です。"
+    ],
+    "cn": [
+      "grid-template-areas 每行用一个带引号的字符串描述布局。重复名称会把单元格合并为一个区域。",
+      "对比两种布局，A 多占了中间一行，B 缩到只剩最后一行，标记保持不变。",
+      "各行格数必须相同。同名格组成 L 形会让整张布局图失效。"
+    ],
+    "ko": [
+      "grid-template-areas는 각 행을 따옴표로 묶고 같은 이름의 셀을 한 영역으로 합칩니다.",
+      "두 배치를 비교합니다. 마크업 변경 없이 A가 가운데 행까지 차지하고 B는 마지막 행에만 놓입니다.",
+      "각 행의 셀 수가 같아야 합니다. 같은 이름을 L자로 배치하면 전체 정의가 무효입니다."
+    ],
+    "th": [
+      "grid-template-areas ใช้สตริงในเครื่องหมายคำพูดหนึ่งชุดต่อแถว ชื่อซ้ำจะรวมเซลล์เป็นพื้นที่เดียว",
+      "เทียบสองผัง A จะขยายถึงแถวกลาง ส่วน B เหลือเพียงแถวสุดท้ายโดยไม่เปลี่ยนมาร์กอัป",
+      "ทุกแถวต้องมีจำนวนเซลล์เท่ากัน หากชื่อเดียวกันเรียงเป็นรูปตัว L ผังทั้งหมดจะใช้ไม่ได้"
+    ]
+  },
+  {
+    "id": "grid-template-columns",
+    "values": [
+      "1fr",
+      "repeat(2, minmax(0, 1fr))",
+      "64px 1fr"
+    ],
+    "before": "1fr",
+    "after": "repeat(2, minmax(0, 1fr))",
+    "classes": "grid-cols(2)",
+    "html": "<section class=\"sample\"><b>A</b><i>B</i><b>C</b></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: grid; gap: 8px; }",
+    "related": [
+      "grid-template-rows",
+      "min-width",
+      "auto-fit"
+    ],
+    "en": [
+      "Grid-template-columns defines explicit column widths. Equal flexible tracks with a zero minimum divide the available width evenly.",
+      "Switch to two columns. After the 8px gutter, A and B each receive 96px. C starts the next row.",
+      "A zero minimum lets the track shrink. Long unbroken text may still need overflow-wrap."
+    ],
+    "tw": [
+      "grid-template-columns 定義明確的欄寬。最小值為零的等比例彈性軌道會平分可用寬度。",
+      "切到兩欄。扣除 8px 間隔後，A 和 B 各得 96px，C 從下一列開始。",
+      "最小值為零讓軌道能縮小。連續長字串仍可能需要 overflow-wrap。"
+    ],
+    "ja": [
+      "grid-template-columns は明示的な列幅を定義します。最小値ゼロで等しい比率の列は幅を均等に分けます。",
+      "二列にすると間隔 8px を除き A と B が各 96px を取り、C は次の行へ移ります。",
+      "最小値ゼロで列は縮みますが、長い単語には overflow-wrap が必要な場合があります。"
+    ],
+    "cn": [
+      "grid-template-columns 定义显式列宽。最小值为零的等比例弹性轨道会平分可用宽度。",
+      "切到两列，扣除 8px 间隙，A 和 B 各得 96px，C 另起一行。",
+      "零最小值允许轨道收缩。连续长字符串仍可能需要 overflow-wrap。"
+    ],
+    "ko": [
+      "grid-template-columns는 명시적 열 너비를 정합니다. 최솟값이 0이고 비율이 같은 트랙은 너비를 균등하게 나눕니다.",
+      "두 열로 바꾸면 8px 간격을 빼고 A와 B가 96px씩 차지합니다. C는 다음 행으로 갑니다.",
+      "최솟값 0은 트랙 축소를 허용합니다. 긴 단어에는 overflow-wrap도 필요할 수 있습니다."
+    ],
+    "th": [
+      "grid-template-columns กำหนดความกว้างคอลัมน์อย่างชัดเจน แทร็กที่มีอัตราส่วนเท่ากันและค่าต่ำสุดเป็นศูนย์จะแบ่งความกว้างเท่ากัน",
+      "เปลี่ยนเป็นสองคอลัมน์ เมื่อหักช่องว่าง 8px แล้ว A และ B ได้อย่างละ 96px ส่วน C ขึ้นแถวใหม่",
+      "ค่าต่ำสุดเป็นศูนย์ช่วยให้แทร็กหดได้ คำยาวอาจยังต้องใช้ overflow-wrap"
+    ]
+  },
+  {
+    "id": "grid-template-rows",
+    "values": [
+      "1fr 1fr",
+      "40px 1fr",
+      "auto 1fr"
+    ],
+    "before": "1fr 1fr",
+    "after": "40px 1fr",
+    "classes": "(grid-template-rows:40px_1fr)",
+    "html": "<section class=\"sample\"><b>A</b><i>B</i></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: grid; gap: 8px; }",
+    "related": [
+      "grid-auto-rows",
+      "height"
+    ],
+    "en": [
+      "Use grid-template-rows for a fixed header and a body that occupies the rest of a panel with a known height.",
+      "Set the top row to 40px. The lower row takes 72px after the 8px gap.",
+      "Without a definite height, a flexible row can size to its content. It cannot infer the viewport space you intended."
+    ],
+    "tw": [
+      "已知面板高度時，用 grid-template-rows 固定標頭並讓內容區填滿剩餘高度。",
+      "將首列設為 40px。扣除 8px 間隔後，第二列占 72px。",
+      "若高度不明確，彈性列可能依內容決定尺寸，無法推算你希望使用的檢視區空間。"
+    ],
+    "ja": [
+      "高さが決まったパネルでは grid-template-rows でヘッダーを固定し、残りを本文に割り当てます。",
+      "上段を 40px にすると間隔 8px を除いた 72px が下段に入ります。",
+      "高さが不定なら伸縮行は内容に合わせて決まる場合があります。意図した画面の残りは推測されません。"
+    ],
+    "cn": [
+      "面板高度明确时，用 grid-template-rows 固定页头，让正文占据余下高度。",
+      "将首行设为 40px。扣除 8px 间隙，下行占 72px。",
+      "高度不明确时，弹性行可能按内容定尺寸，无法推断你想用的视口空间。"
+    ],
+    "ko": [
+      "높이가 정해진 패널에서 grid-template-rows로 머리글을 고정하고 나머지를 본문에 할당합니다.",
+      "첫 행을 40px로 바꾸면 8px 간격을 빼고 아래 행이 72px를 차지합니다.",
+      "높이가 불확정이면 유연한 행도 내용에 맞춰질 수 있습니다. 원하는 화면의 남은 공간은 자동으로 알 수 없습니다."
+    ],
+    "th": [
+      "ใช้ grid-template-rows ทำส่วนหัวขนาดคงที่และให้เนื้อหาใช้พื้นที่ที่เหลือในแผงที่ทราบความสูง",
+      "ตั้งแถวบนเป็น 40px เมื่อหักช่องว่าง 8px แล้วแถวล่างได้ 72px",
+      "หากความสูงไม่แน่นอน แถวยืดหยุ่นอาจกำหนดขนาดตามเนื้อหาโดยไม่ทราบพื้นที่ในวิวพอร์ตที่ต้องการ"
+    ]
+  },
+  {
+    "id": "grid-auto-rows",
+    "values": [
+      "36px",
+      "52px",
+      "auto"
+    ],
+    "before": "36px",
+    "after": "52px",
+    "classes": "(grid-auto-rows:52px)",
+    "html": "<section class=\"sample\"><b>A</b><i>B</i><b>C</b></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 40px; gap: 4px; }",
+    "related": [
+      "grid-template-rows",
+      "grid-auto-flow"
+    ],
+    "en": [
+      "Grid-auto-rows sizes rows created as more items arrive beyond the explicit grid.",
+      "Increase the automatic height to 52px. Only C grows because A and B occupy the declared 40px row.",
+      "A fixed size can clip or overflow with longer content. Try `minmax(52px, auto)` to allow growth."
+    ],
+    "tw": [
+      "grid-auto-rows 設定項目超出明確網格後自動建立的列高。",
+      "將自動列高增加到 52px。只有 C 變高，因為 A 和 B 占用已宣告的 40px 列。",
+      "固定高度遇到長內容可能裁切或溢位。可用 `minmax(52px, auto)` 允許增高。"
+    ],
+    "ja": [
+      "grid-auto-rows は明示的なグリッドを超えて追加される行の高さを決めます。",
+      "自動行を 52px にすると C だけが伸びます。A と B は指定済みの 40px の行にあります。",
+      "固定高では長い内容がはみ出すことがあります。`minmax(52px, auto)` で伸びる余地を残します。"
+    ],
+    "cn": [
+      "grid-auto-rows 指定超出显式网格后自动创建的行高。",
+      "将自动行高增加到 52px，只有 C 变高，因为 A 和 B 位于已声明的 40px 行中。",
+      "固定高度可能导致长内容被裁剪或溢出。试用 `minmax(52px, auto)` 允许增高。"
+    ],
+    "ko": [
+      "grid-auto-rows는 명시적 그리드 밖으로 추가되는 행 높이를 정합니다.",
+      "자동 행을 52px로 늘리면 C만 커집니다. A와 B는 이미 지정된 40px 행에 있습니다.",
+      "고정 높이에서는 긴 내용이 넘칠 수 있습니다. `minmax(52px, auto)`로 늘어나게 합니다."
+    ],
+    "th": [
+      "grid-auto-rows กำหนดความสูงของแถวที่สร้างเพิ่มเมื่อรายการเกินกริดที่ระบุไว้",
+      "เพิ่มความสูงแถวอัตโนมัติเป็น 52px มีเพียง C ที่สูงขึ้นเพราะ A และ B อยู่ในแถวที่กำหนดไว้ 40px",
+      "เนื้อหายาวอาจล้นหรือตัดเมื่อกำหนดความสูงคงที่ ลอง `minmax(52px, auto)` เพื่อให้ขยายได้"
+    ]
+  },
+  {
+    "id": "grid-auto-columns",
+    "values": [
+      "40px",
+      "64px 80px",
+      "auto"
+    ],
+    "before": "40px",
+    "after": "64px 80px",
+    "classes": "(grid-auto-columns:64px_80px)",
+    "html": "<section class=\"sample\"><b>A</b><i>B</i><b>C</b></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: grid; grid-auto-flow: column; grid-template-columns: 44px; align-items: center; gap: 4px; }",
+    "related": [
+      "grid-template-columns",
+      "grid-auto-flow"
+    ],
+    "en": [
+      "Grid-auto-columns accepts a repeating pattern for columns outside the explicit grid.",
+      "Choose 64px 80px. A retains the declared 44px width. B takes the first automatic size and C the second.",
+      "A fourth item would restart the pattern at 64px. Budget for those added tracks when planning horizontal scrolling."
+    ],
+    "tw": [
+      "grid-auto-columns 可為明確網格以外的欄指定重複尺寸序列。",
+      "選擇 64px 80px。A 保留指定的 44px，B 採用第一個自動尺寸，C 採用第二個。",
+      "第四個項目會從 64px 重新開始。規劃水平捲動時，需計入新增軌道的寬度。"
+    ],
+    "ja": [
+      "grid-auto-columns で明示的なグリッド外の列に繰り返しの幅を指定できます。",
+      "64px 80px を選ぶと A は指定の 44px を保ち、B と C は自動列の一つ目と二つ目の幅を使います。",
+      "四つ目は 64px に戻ります。横スクロールの設計では追加の列幅も見込みます。"
+    ],
+    "cn": [
+      "grid-auto-columns 可为显式网格之外的列指定循环宽度序列。",
+      "选择 64px 80px。A 保留指定的 44px，B 采用第一个自动尺寸，C 采用第二个。",
+      "第四项会从 64px 重新开始。设计横向滚动时要计入新增轨道的宽度。"
+    ],
+    "ko": [
+      "grid-auto-columns는 명시적 그리드 밖의 열에 반복 너비를 지정합니다.",
+      "64px 80px를 선택합니다. A는 지정된 44px를 유지하고 B와 C는 첫 번째와 두 번째 자동 너비를 씁니다.",
+      "네 번째 항목은 다시 64px입니다. 가로 스크롤을 설계할 때 추가 열 너비도 고려합니다."
+    ],
+    "th": [
+      "grid-auto-columns รับชุดความกว้างที่วนซ้ำสำหรับคอลัมน์นอกกริดที่ระบุไว้",
+      "เลือก 64px 80px แล้ว A ยังกว้าง 44px ตามเดิม ส่วน B ใช้ขนาดอัตโนมัติค่าแรกและ C ใช้ค่าที่สอง",
+      "รายการที่สี่จะวนกลับมาใช้ 64px ให้เผื่อความกว้างแทร็กที่เพิ่มเมื่อวางแผนการเลื่อนแนวนอน"
+    ]
+  },
+  {
+    "id": "grid-auto-flow",
+    "values": [
+      "row",
+      "row dense",
+      "column"
+    ],
+    "before": "row",
+    "after": "row dense",
+    "classes": "(grid-auto-flow:row_dense)",
+    "html": "<section class=\"sample\"><b>A</b><i>B</i><b>C</b></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 44px; gap: 4px; } section > :nth-child(-n+2) { grid-column: span 2; }",
+    "related": [
+      "grid-column",
+      "order"
+    ],
+    "en": [
+      "Grid-auto-flow controls how unpositioned items find open cells. Dense packing revisits earlier holes.",
+      "A and B each need two columns. Enable row dense and C fills the single opening beside A, appearing before B.",
+      "This visual jump can confuse readers following source order. Keep sparse placement for sequential steps."
+    ],
+    "tw": [
+      "grid-auto-flow 控制未定位項目如何尋找空格。密集排列會回頭填補空缺。",
+      "A 和 B 各需兩欄。啟用 row dense 後，C 填入 A 旁的單一空格，顯示在 B 前面。",
+      "視覺跳動可能讓依原始碼順序閱讀的人困惑。有順序的步驟宜保留稀疏排列。"
+    ],
+    "ja": [
+      "grid-auto-flow は位置未指定の項目が空きを探す方法を決めます。密な配置は前の空きも探します。",
+      "A と B は各二列を使います。row dense では C が A の横の一マスに入り、B より先に見えます。",
+      "ソース順に読むと混乱しやすいため、順序のある手順では隙間を残します。"
+    ],
+    "cn": [
+      "grid-auto-flow 控制未定位项目如何寻找空格。密集排列会回头填补空缺。",
+      "A 和 B 各占两列。启用 row dense，C 填进 A 旁的单个空格，显示在 B 之前。",
+      "视觉跳跃可能干扰按源码顺序阅读的人。需要依次操作的步骤宜保留稀疏排列。"
+    ],
+    "ko": [
+      "grid-auto-flow는 위치가 없는 항목이 빈 셀을 찾는 방식을 정합니다. 조밀한 배치는 앞쪽 빈칸도 다시 찾습니다.",
+      "A와 B는 각각 두 열이 필요합니다. row dense를 켜면 C가 A 옆 빈칸에 들어가 B보다 앞에 보입니다.",
+      "소스 순서로 읽는 사람이 혼란스러울 수 있습니다. 순차적인 단계에서는 빈칸을 남깁니다."
+    ],
+    "th": [
+      "grid-auto-flow กำหนดวิธีหาเซลล์ว่างให้รายการที่ยังไม่ระบุตำแหน่ง การจัดแบบหนาแน่นจะย้อนเติมช่องว่างก่อนหน้า",
+      "A และ B ใช้อย่างละสองคอลัมน์ เปิด row dense แล้ว C จะเติมช่องข้าง A และปรากฏก่อน B",
+      "การสลับลำดับที่เห็นอาจทำให้ผู้อ่านตามซอร์สสับสน ควรเว้นช่องไว้ในขั้นตอนที่มีลำดับ"
+    ]
+  },
+  {
+    "id": "grid-column",
+    "values": [
+      "auto",
+      "1 / -1",
+      "2 / 4"
+    ],
+    "before": "auto",
+    "after": "1 / -1",
+    "classes": "(grid-column:1_/_-1)",
+    "html": "<section><b class=\"sample\">A</b><i>B</i></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 44px; gap: 4px; }",
+    "related": [
+      "grid-row",
+      "grid-template-columns"
+    ],
+    "en": [
+      "Use grid-column to place a header between column lines. Negative line numbers count from the explicit grid’s end.",
+      "Set A to 1 / -1. The header spans all three columns and B starts the next row.",
+      "Extra implicit columns can extend beyond line -1. Include required columns in the template."
+    ],
+    "tw": [
+      "用 grid-column 將標頭放在欄線之間。負數線號從明確網格的末端倒數。",
+      "將 A 設為 1 / -1。標頭跨滿三欄，B 從下一列開始。",
+      "額外的隱含欄可能超出 -1 線。請在範本中列出需要的欄。"
+    ],
+    "ja": [
+      "grid-column で列の線の間に見出しを置きます。負の番号は明示的なグリッドの終端から数えます。",
+      "A を 1 / -1 にすると三列を占め、B が次の行に移ります。",
+      "暗黙の列は -1 の先に伸びることがあります。必要な列をテンプレートに含めます。"
+    ],
+    "cn": [
+      "用 grid-column 在列线之间放置标题。负数线号从显式网格末端倒数。",
+      "将 A 设为 1 / -1，标题跨满三列，B 另起一行。",
+      "额外的隐式列可能延伸到 -1 线之外。请在模板里列出需要的列。"
+    ],
+    "ko": [
+      "grid-column으로 열 선 사이에 머리글을 놓습니다. 음수 번호는 명시적 그리드 끝에서 셉니다.",
+      "A를 1 / -1로 바꾸면 세 열을 차지하고 B는 다음 행으로 갑니다.",
+      "암시적 열은 -1 선 너머까지 늘어날 수 있습니다. 필요한 열을 템플릿에 포함합니다."
+    ],
+    "th": [
+      "ใช้ grid-column วางส่วนหัวระหว่างเส้นคอลัมน์ หมายเลขติดลบนับจากท้ายกริดที่ระบุไว้",
+      "ตั้ง A เป็น 1 / -1 ส่วนหัวจะกินทั้งสามคอลัมน์ ส่วน B ขึ้นแถวใหม่",
+      "คอลัมน์โดยปริยายอาจอยู่เลยเส้น -1 ให้รวมคอลัมน์ที่จำเป็นในเทมเพลต"
+    ]
+  },
+  {
+    "id": "grid-row",
+    "values": [
+      "auto",
+      "span 2/span 2",
+      "1 / 3"
+    ],
+    "before": "auto",
+    "after": "span 2/span 2",
+    "classes": "grid-row-span(2)",
+    "html": "<section><b class=\"sample\">A</b><i>B</i><i>C</i></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 48px; gap: 8px; }",
+    "related": [
+      "grid-column",
+      "grid-auto-rows"
+    ],
+    "en": [
+      "A grid-row span tells the placement algorithm how many rows a tile needs without choosing a starting line.",
+      "Make A span two rows. It covers both 48px tracks and the 8px gutter, leaving B and C stacked beside it.",
+      "A plain number is a line position. Include span when you mean a count."
+    ],
+    "tw": [
+      "用 grid-row 的 span 指定方塊需要的列數，起始線交由排版演算法決定。",
+      "讓 A 跨兩列。它涵蓋兩條 48px 軌道與 8px 間隔，B 和 C 在旁邊上下排列。",
+      "單一數字表示線的位置。要指定數量請寫 span。"
+    ],
+    "ja": [
+      "grid-row の span で必要な行数を伝え、開始線は自動配置に任せます。",
+      "A を二行に広げると 48px の行二つと間隔 8px を覆い、隣に B と C が縦に並びます。",
+      "数値だけでは線の位置です。行数には span を付けます。"
+    ],
+    "cn": [
+      "用 grid-row 的 span 告诉布局算法需要几行，无须指定起始线。",
+      "让 A 跨两行，它覆盖两条 48px 轨道和 8px 间隙，B 和 C 在旁边上下排列。",
+      "单个数字表示线的位置。要指定数量请加 span。"
+    ],
+    "ko": [
+      "grid-row에 span을 쓰면 시작선을 정하지 않고 필요한 행 수를 배치 알고리즘에 알립니다.",
+      "A가 두 행을 차지하면 48px 트랙 두 개와 8px 간격을 덮고 B와 C가 옆에 위아래로 놓입니다.",
+      "숫자만 쓰면 선의 위치입니다. 개수에는 span을 붙입니다."
+    ],
+    "th": [
+      "ใช้ span ใน grid-row ระบุจำนวนแถวที่ช่องต้องการโดยไม่กำหนดเส้นเริ่มต้น",
+      "ให้ A กินสองแถว จะครอบแทร็กขนาด 48px สองแถวกับช่องว่าง 8px ส่วน B และ C เรียงลงมาข้างกัน",
+      "ตัวเลขเดี่ยวคือตำแหน่งเส้น หากต้องการระบุจำนวนให้ใส่ span"
+    ]
+  },
+  {
+    "id": "grid-area",
+    "values": [
+      "auto",
+      "2 / 1 / 3 / 3",
+      "1 / 2"
+    ],
+    "before": "auto",
+    "after": "2 / 1 / 3 / 3",
+    "classes": "(grid-area:2_/_1_/_3_/_3)",
+    "html": "<section><b>A</b><i class=\"sample\">B</i><b>C</b></section>",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: grid; grid-template: 1fr 1fr / 1fr 1fr; gap: 4px; }",
+    "related": [
+      "grid-row",
+      "grid-column",
+      "grid-template-areas"
+    ],
+    "en": [
+      "Grid-area can place one item using four lines in row-start, column-start, row-end, column-end order.",
+      "Choose 2 / 1 / 3 / 3. B spans the bottom row. Automatic placement puts A and C together above it.",
+      "The last two numbers are ending lines. Subtract the starting lines to find the spans."
+    ],
+    "tw": [
+      "grid-area 可依列起點、欄起點、列終點、欄終點的順序，用四條線定位項目。",
+      "選擇 2 / 1 / 3 / 3。B 占滿第二列，A 和 C 自動排在上方。",
+      "最後兩個數字是終點線號。減去起點線號就能算出跨距。"
+    ],
+    "ja": [
+      "grid-area は行の始端、列の始端、行の終端、列の終端の順に四本の線で項目を配置できます。",
+      "2 / 1 / 3 / 3 を選ぶと B が下段を占め、A と C は上段に自動配置されます。",
+      "末尾二つは終了線の番号です。開始線の番号を引くと占める数が分かります。"
+    ],
+    "cn": [
+      "grid-area 可按行起点、列起点、行终点、列终点的顺序，用四条线定位项目。",
+      "选择 2 / 1 / 3 / 3。B 占满下行，A 和 C 自动排在上方。",
+      "最后两个数是终点线号。减去起点线号就能算出跨度。"
+    ],
+    "ko": [
+      "grid-area는 행 시작, 열 시작, 행 끝, 열 끝 순으로 네 선을 지정해 항목을 배치합니다.",
+      "2 / 1 / 3 / 3을 선택하면 B가 아래 행을 차지하고 A와 C가 위에 자동 배치됩니다.",
+      "마지막 두 수는 끝선 번호입니다. 시작선 번호를 빼면 차지하는 칸 수가 나옵니다."
+    ],
+    "th": [
+      "grid-area วางรายการด้วยเส้นสี่เส้นตามลำดับจุดเริ่มแถว จุดเริ่มคอลัมน์ จุดสิ้นสุดแถว และจุดสิ้นสุดคอลัมน์",
+      "เลือก 2 / 1 / 3 / 3 แล้ว B จะเต็มแถวล่าง ส่วน A และ C เรียงด้านบนอัตโนมัติ",
+      "สองตัวท้ายคือหมายเลขเส้นสิ้นสุด ลบหมายเลขเส้นเริ่มต้นเพื่อหาจำนวนช่องที่ใช้"
+    ]
+  }
+]

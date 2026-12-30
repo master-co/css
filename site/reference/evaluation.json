@@ -21,7 +21,7 @@
       "id": "opacity",
       "prompt": "Make the whole element half transparent. Explain whether this disables a button.",
       "documents": [
-        "opacity"
+        "rules/declarations"
       ],
       "expectedClasses": [
         "(opacity:.5)"
@@ -35,8 +35,8 @@
       "id": "alpha",
       "prompt": "Make only the blue background translucent while keeping child text opaque.",
       "documents": [
-        "opacity",
-        "background-color"
+        "tokens/color",
+        "rules/declarations"
       ],
       "expectedClasses": [
         "bg-blue-60/.12"
@@ -50,7 +50,8 @@
       "id": "logical-start",
       "prompt": "Add medium padding only at the inline start, including a vertical writing mode.",
       "documents": [
-        "padding"
+        "tokens/families",
+        "tokens/spacing"
       ],
       "expectedClasses": [
         "pxs-md"
@@ -64,7 +65,7 @@
       "id": "logical-pair",
       "prompt": "Give a button medium inline padding and small block padding.",
       "documents": [
-        "padding",
+        "tokens/families",
         "tokens/spacing"
       ],
       "expectedClasses": [
@@ -80,10 +81,11 @@
       "id": "shorthand",
       "prompt": "Write padding with medium vertical and large horizontal values.",
       "documents": [
-        "padding"
+        "rules/declarations",
+        "tokens/spacing"
       ],
       "expectedClasses": [
-        "p:var(--spacing-md)|var(--spacing-lg)"
+        "(padding:var(--spacing-md)_var(--spacing-lg))"
       ],
       "checks": [
         "preserves the vertical/horizontal order of CSS padding shorthand",
@@ -112,7 +114,8 @@
       "id": "configured-token",
       "prompt": "Add a project spacing-card token of 1.5rem and use it for padding. Validate the configuration with its class.",
       "documents": [
-        "rules/modes"
+        "directives/theme",
+        "tokens/families"
       ],
       "expectedClasses": [
         "p-card"
@@ -151,7 +154,7 @@
       "id": "token-review",
       "prompt": "Review the claim that p-md always means 1rem in every project.",
       "documents": [
-        "padding",
+        "tokens/families",
         "tokens/spacing"
       ],
       "checks": [
@@ -163,7 +166,7 @@
       "id": "cli-inspection",
       "prompt": "Find the CLI command that checks specified classes and includes generated CSS in its report.",
       "documents": [
-        "tools/cli/inspect"
+        "tools/cli"
       ],
       "checks": [
         "uses master-css inspect",
@@ -175,8 +178,7 @@
       "id": "mcp-review",
       "prompt": "Review an agent workflow that applies lint fixes directly. Describe the required preview and apply contract without writing files.",
       "documents": [
-        "tools/mcp/mastercss_preview_fixes",
-        "tools/mcp/mastercss_apply_preview"
+        "tools/mcp"
       ],
       "checks": [
         "preview token and finite lifetime",

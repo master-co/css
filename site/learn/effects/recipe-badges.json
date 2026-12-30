@@ -1,0 +1,577 @@
+[
+  {
+    "id": "avatar-stack",
+    "kind": "recipe",
+    "property": "margin-inline-start",
+    "title": {
+      "en": "Overlap avatars in a compact row",
+      "tw": "將頭像疊成緊湊的一列",
+      "cn": "将头像叠成紧凑的一行",
+      "ja": "アバターを重ねて横幅を抑える",
+      "ko": "아바타를 겹쳐 한 줄로 줄이기",
+      "th": "ซ้อนรูปประจำตัวในแถวกะทัดรัด"
+    },
+    "values": [
+      "0",
+      "-12px"
+    ],
+    "before": "0",
+    "after": "-12px",
+    "classes": "mxs(-12)",
+    "html": "<ul><li>AL</li><li class=\"sample\">BK</li><li class=\"sample\">CJ</li><li class=\"sample\">+3</li></ul>",
+    "css": "ul { display:flex; padding:0; list-style:none; } li { width:46px; line-height:46px; border-radius:50%; border:2px solid white; background:#c2e6ff; color:#164467; text-align:center; font-weight:600; } li:nth-child(even) { background:#dfdffc; }",
+    "related": [
+      "border-radius",
+      "margin-inline-start",
+      "z-index"
+    ],
+    "en": [
+      "Keep the first avatar in place. Pull each following avatar back with a negative inline-start margin, leaving a ring to separate neighboring faces.",
+      "Choose −12px. Three overlaps shorten the row by 36px. Later items cover the trailing edges of earlier ones.",
+      "Keep the overlap away from initials and count labels. In an interactive version, check that every avatar still has a usable target."
+    ],
+    "tw": [
+      "讓第一個頭像留在原位。其餘頭像用負的行首外距往回拉，以邊框區隔相鄰的臉孔。",
+      "選擇 −12px。三處重疊讓整列縮短 36px，後面的項目蓋住前一項的末端。",
+      "重疊處要避開姓名縮寫與人數。若頭像可互動，請確認每個頭像都能輕鬆點選。"
+    ],
+    "cn": [
+      "让第一个头像留在原位。其余头像用负的行首外边距向回拉，用边框区分相邻的脸孔。",
+      "选择 −12px。三处重叠让整行缩短 36px，后面的项目盖住前一项的末端。",
+      "重叠处要避开姓名缩写与人数。如果头像可交互，请确认每个头像都能轻松点击。"
+    ],
+    "ja": [
+      "最初のアバターを固定し、次からは行頭側の負のマージンで引き寄せます。縁を付けて顔を区切ります。",
+      "−12px を選ぶと三か所の重なりで全幅が 36px 短くなります。後の項目が前の項目の末端を覆います。",
+      "イニシャルや人数に重ならないようにします。操作できる場合は一つずつ押せる範囲も確認します。"
+    ],
+    "ko": [
+      "첫 아바타를 그대로 두고 다음 아바타부터 인라인 시작 쪽에 음수 여백을 줍니다. 테두리로 얼굴을 구분합니다.",
+      "−12px를 선택하면 세 곳이 겹쳐 전체 너비가 36px 줄어듭니다. 뒤 항목이 앞 항목의 끝을 덮습니다.",
+      "이니셜과 인원수를 가리지 마세요. 클릭할 수 있다면 각 아바타를 누를 영역이 남는지 확인하세요."
+    ],
+    "th": [
+      "ให้รูปแรกอยู่ที่เดิม ดึงรูปถัดไปกลับด้วยระยะขอบนอกติดลบด้านต้นอินไลน์ ใช้วงขอบแยกใบหน้าแต่ละรูป",
+      "เลือก −12px จุดซ้อนสามแห่งทำให้แถวสั้นลง 36px รูปถัดไปจะทับปลายรูปก่อนหน้า",
+      "อย่าบังชื่อย่อหรือจำนวนคน หากรูปกดได้ให้ตรวจว่าทุกรูปยังมีพื้นที่กดเพียงพอ"
+    ]
+  },
+  {
+    "id": "notification-dot",
+    "kind": "recipe",
+    "property": "translate",
+    "title": {
+      "en": "Center a notification dot on a corner",
+      "tw": "把通知圓點中心對齊角落",
+      "cn": "将通知圆点中心对齐角落",
+      "ja": "通知の点の中心を角に合わせる",
+      "ko": "알림 점의 중심을 모서리에 맞추기",
+      "th": "จัดกึ่งกลางจุดแจ้งเตือนตรงมุม"
+    },
+    "values": [
+      "none",
+      "50% -50%"
+    ],
+    "before": "none",
+    "after": "50% -50%",
+    "classes": "(translate:50%_-50%)",
+    "html": "<span><b aria-hidden=\"true\">✉</b><i class=\"sample\"></i></span>",
+    "css": "span { display:inline-grid; place-items:center; position:relative; margin:16px; width:56px; height:56px; font-size:28px; background:#dbefff; color:#19476b; border-radius:12px; } i { position:absolute; top:0; right:0; width:12px; height:12px; border-radius:50%; background:#b94267; border:2px solid white; }",
+    "related": [
+      "position",
+      "translate",
+      "overflow"
+    ],
+    "en": [
+      "Pin a dot to the top right of a positioned icon. Translate by half of the dot’s own width and height to place its center on the corner.",
+      "Switch on translation. Including its border, the dot measures 16px and moves 8px right and 8px up.",
+      "Keep overflow visible on the icon. Convey unread status in the control’s accessible name as well as the dot."
+    ],
+    "tw": [
+      "把圓點定位到圖示右上角，再依圓點本身的寬高各平移一半，讓圓心落在角落。",
+      "啟用平移。圓點含邊框共 16px，因此向右和向上各移動 8px。",
+      "讓圖示保留可見的溢出內容。除了圓點，也要在控制項的無障礙名稱中說明未讀狀態。"
+    ],
+    "cn": [
+      "把圆点定位到图标右上角，再按圆点本身的宽高各平移一半，让圆心落在角落。",
+      "启用平移。圆点含边框共 16px，因此向右和向上各移动 8px。",
+      "让图标保留可见的溢出内容。除了圆点，还要在控件的无障碍名称中说明未读状态。"
+    ],
+    "ja": [
+      "位置を指定したアイコンの右上に点を固定します。点自身の幅と高さの半分ずつ移動し、中心を角に重ねます。",
+      "移動を有効にします。点は枠込みで 16px なので右と上に 8px ずつ動きます。",
+      "はみ出しを隠さないようにします。未読状態は点に加えて操作部のアクセシブルな名前でも伝えます。"
+    ],
+    "ko": [
+      "위치를 지정한 아이콘의 오른쪽 위에 점을 고정합니다. 점 자체 너비와 높이의 절반만큼 옮겨 중심을 모서리에 맞춥니다.",
+      "이동을 켜면 테두리를 포함한 16px 점이 오른쪽과 위로 8px씩 움직입니다.",
+      "아이콘 밖으로 나온 부분을 보이게 하세요. 읽지 않은 상태는 점과 함께 컨트롤의 접근 가능한 이름에도 표시하세요."
+    ],
+    "th": [
+      "ยึดจุดที่มุมขวาบนของไอคอนที่กำหนดตำแหน่งไว้ เลื่อนครึ่งหนึ่งของความกว้างและความสูงของจุดเองให้ศูนย์กลางทับมุม",
+      "เปิดการเลื่อน จุดมีขนาดรวมขอบ 16px จึงขยับไปขวาและขึ้นบนอย่างละ 8px",
+      "ให้เห็นส่วนล้นของไอคอน และระบุสถานะยังไม่อ่านในชื่อที่เข้าถึงได้ของตัวควบคุมด้วย"
+    ]
+  },
+  {
+    "id": "status-pill",
+    "kind": "recipe",
+    "property": "border-radius",
+    "title": {
+      "en": "Round status labels of different lengths",
+      "tw": "讓長短不同的狀態標籤呈膠囊形",
+      "cn": "让长短不同的状态标签呈胶囊形",
+      "ja": "長さの違う状態ラベルの両端を丸める",
+      "ko": "길이가 다른 상태 라벨의 양끝 둥글리기",
+      "th": "ทำป้ายสถานะต่างความยาวให้ปลายมน"
+    },
+    "values": [
+      "4px",
+      "999px"
+    ],
+    "before": "4px",
+    "after": "999px",
+    "classes": "r(999)",
+    "html": "<span class=\"sample\">✓ 3 / 3</span> <span class=\"sample\">✓ 12 / 12</span>",
+    "css": "span { display:inline-flex; align-items:center; padding:.3em .8em; background:#c9efe4; color:#114f41; }",
+    "related": [
+      "border-radius",
+      "padding-inline",
+      "inline-size"
+    ],
+    "en": [
+      "Size labels from their text and padding. Give all corners a large equal radius so the browser scales the radii down to fit the short side.",
+      "Compare 4px and 999px. Both labels get semicircular ends despite having different widths. Their text stays in place.",
+      "Keep the checkmark or a written state. Color alone cannot explain what the label means."
+    ],
+    "tw": [
+      "讓文字和內距決定標籤大小。四角都給相同的大半徑，瀏覽器會依短邊縮小半徑。",
+      "比較 4px 和 999px。兩個標籤寬度不同，兩端仍都呈半圓形，文字位置不變。",
+      "保留勾號或文字狀態。單靠顏色無法說明標籤的意義。"
+    ],
+    "cn": [
+      "让文字和内边距决定标签大小。四角都给相同的大半径，浏览器会根据短边缩小半径。",
+      "比较 4px 和 999px。两个标签宽度不同，两端仍都呈半圆形，文字位置不变。",
+      "保留对勾或文字状态。仅靠颜色无法说明标签的含义。"
+    ],
+    "ja": [
+      "文字と余白で大きさを決めます。四隅に同じ大きな半径を指定するとブラウザーが短辺に合わせて縮めます。",
+      "4px と 999px を比べます。幅が違う二つのラベルも両端が半円になり、文字は動きません。",
+      "チェックや状態を表す言葉を残します。色だけではラベルの意味は伝わりません。"
+    ],
+    "ko": [
+      "텍스트와 안쪽 여백으로 크기를 정합니다. 네 모서리에 같은 큰 반경을 주면 브라우저가 짧은 변에 맞춰 줄입니다.",
+      "4px와 999px를 비교하세요. 너비가 다른 두 라벨의 양끝이 모두 반원이 되고 글자는 움직이지 않습니다.",
+      "체크 표시나 상태 문구를 남기세요. 색만으로는 라벨의 뜻을 전달할 수 없습니다."
+    ],
+    "th": [
+      "ให้ข้อความและขอบในกำหนดขนาดป้าย ตั้งรัศมีมากเท่ากันทั้งสี่มุมเพื่อให้เบราว์เซอร์ลดรัศมีตามด้านสั้น",
+      "เปรียบเทียบ 4px กับ 999px ป้ายทั้งสองมีปลายครึ่งวงกลมแม้กว้างต่างกัน ข้อความยังอยู่ที่เดิม",
+      "เก็บเครื่องหมายถูกหรือข้อความสถานะไว้ สีอย่างเดียวอธิบายความหมายของป้ายไม่ได้"
+    ]
+  },
+  {
+    "id": "progress-meter",
+    "kind": "recipe",
+    "property": "transform-origin",
+    "title": {
+      "en": "Anchor a progress bar at its starting edge",
+      "tw": "讓進度條從起點延伸",
+      "cn": "让进度条从起点延伸",
+      "ja": "進捗バーを始端から伸ばす",
+      "ko": "진행 막대를 시작점부터 늘리기",
+      "th": "ให้แถบความคืบหน้ายืดจากด้านเริ่ม"
+    },
+    "values": [
+      "center",
+      "left"
+    ],
+    "before": "center",
+    "after": "left",
+    "classes": "(transform-origin:left)",
+    "html": "<span id=\"amount\">60%</span><div role=\"progressbar\" aria-labelledby=\"amount\" aria-valuenow=\"60\"><i class=\"sample\"></i></div>",
+    "css": "div { width:200px; background:#d5eafa; border-radius:8px; overflow:hidden; } i { display:block; height:16px; background:#216899; scale:.6 1; }",
+    "related": [
+      "scale",
+      "transform-origin",
+      "direction"
+    ],
+    "en": [
+      "Scale only the fill inside a full-width track. Move its origin to the starting edge so progress grows in one direction.",
+      "Select left. The 120px fill now begins at zero on the 200px track. The 60% label stays outside the scaled layer.",
+      "For a live meter, update the visible number, scale and aria-valuenow from the same value. Mirror the origin in right-to-left layouts."
+    ],
+    "tw": [
+      "在全寬軌道內只縮放填色層。將原點移到起始邊，進度就會朝單一方向增加。",
+      "選擇 left。120px 的填色從 200px 軌道的零點開始，60% 標籤留在縮放層外。",
+      "動態更新時，請用同一個值更新可見數字、縮放比例和 aria-valuenow。由右向左排版時要反轉原點。"
+    ],
+    "cn": [
+      "在全宽轨道内只缩放填色层。将原点移到起始边，进度就会朝单一方向增加。",
+      "选择 left。120px 的填色从 200px 轨道的零点开始，60% 标签留在缩放层外。",
+      "动态更新时，请用同一个值更新可见数字、缩放比例和 aria-valuenow。从右向左布局时要反转原点。"
+    ],
+    "ja": [
+      "全幅のトラックの中で塗りの層だけを伸縮させます。原点を始端に移すと一方向に進みます。",
+      "left を選ぶと幅 200px の左端から 120px が塗られます。60% の表示は変形する層の外に残ります。",
+      "更新時は表示、倍率、aria-valuenow を同じ値から計算します。右から左の配置では原点を反転します。"
+    ],
+    "ko": [
+      "전체 너비 트랙 안에서 채움만 조절합니다. 원점을 시작에 놓으면 한 방향으로 늘어납니다.",
+      "left를 고르면 200px 트랙의 처음부터 120px가 채워집니다. 60% 표시는 변환 영역 밖에 남습니다.",
+      "실시간 갱신 시 표시 숫자와 배율, aria-valuenow에 같은 값을 쓰세요. 오른쪽에서 왼쪽으로 읽는 화면에서는 원점을 뒤집으세요."
+    ],
+    "th": [
+      "ปรับขนาดเฉพาะส่วนเติมสีภายในรางเต็มความกว้าง ย้ายจุดกำเนิดไปด้านเริ่มเพื่อให้แถบยืดไปทางเดียว",
+      "เลือก left ส่วนสี 120px จะเริ่มจากศูนย์ในราง 200px ป้าย 60% ยังอยู่นอกชั้นที่ย่อขยาย",
+      "เมื่ออัปเดตจริงให้ตัวเลข อัตราส่วน และ aria-valuenow ใช้ค่าเดียวกัน กลับจุดกำเนิดในผังขวาไปซ้าย"
+    ]
+  },
+  {
+    "id": "star-rating",
+    "kind": "recipe",
+    "property": "width",
+    "title": {
+      "en": "Show half a star in a rating",
+      "tw": "在評分中顯示半顆星",
+      "cn": "在评分中显示半颗星",
+      "ja": "評価に星半分を表示する",
+      "ko": "평점에 반쪽 별 표시하기",
+      "th": "แสดงดาวครึ่งดวงในคะแนน"
+    },
+    "values": [
+      "60%",
+      "70%"
+    ],
+    "before": "60%",
+    "after": "70%",
+    "classes": "(width:70%)",
+    "html": "<div aria-hidden=\"true\">★★★★★<span class=\"sample\">★★★★★</span></div><strong>3.5 / 5</strong>",
+    "css": "div { position:relative; width:max-content; background:white; color:#adbcc8; font:28px/1.4 sans-serif; } span { position:absolute; inset:0 auto 0 0; color:#995300; overflow:hidden; white-space:nowrap; }",
+    "related": [
+      "overflow",
+      "white-space",
+      "width"
+    ],
+    "en": [
+      "Stack two identical rows of stars. Clip the darker row to the rating divided by the maximum, and include a readable score.",
+      "Choose 70% for 3.5 out of 5. The clipping edge moves from after the third star to the middle of the fourth.",
+      "Use identical fonts and spacing in both layers. An extra gap between stars can move the cut away from the middle of a glyph."
+    ],
+    "tw": [
+      "疊放兩排相同的星星。以分數除以滿分的比例裁切深色層，另提供可閱讀的數字。",
+      "3.5 分除以 5 分是 70%。選擇這個值，裁切邊緣就會從第三顆星後移到第四顆的中央。",
+      "兩層要使用相同的字型和字距。額外的星星間距可能讓切線偏離字形中央。"
+    ],
+    "cn": [
+      "叠放两排相同的星星。按分数除以满分的比例裁剪深色层，另提供可阅读的数字。",
+      "3.5 分除以 5 分是 70%。选择这个值，裁剪边缘会从第三颗星后移到第四颗的中央。",
+      "两层要使用相同的字体和字距。星星之间额外的间距可能让切线偏离字形中央。"
+    ],
+    "ja": [
+      "同じ星の列を二つ重ねます。得点を満点で割った幅に濃い色の列を切り抜き、数値も表示します。",
+      "5 点中 3.5 点に当たる 70% を選びます。切り抜く端が三つ目の後ろから四つ目の中央に移ります。",
+      "両方のフォントと字間を揃えます。星の間に余白を足すと切れ目が字形の中心からずれる場合があります。"
+    ],
+    "ko": [
+      "같은 별 두 줄을 겹칩니다. 점수를 만점으로 나눈 비율만큼 진한 줄을 잘라 보이고 읽을 수 있는 점수도 제공합니다.",
+      "5점 중 3.5점인 70%를 선택하세요. 경계가 세 번째 별 끝에서 네 번째 별 가운데로 이동합니다.",
+      "두 층에 같은 글꼴과 간격을 쓰세요. 별 사이에 간격을 더하면 잘리는 위치가 글자 중심에서 벗어날 수 있습니다."
+    ],
+    "th": [
+      "ซ้อนดาวสองแถวที่เหมือนกัน ตัดแถวสีเข้มตามสัดส่วนคะแนนต่อคะแนนเต็ม พร้อมแสดงคะแนนที่อ่านได้",
+      "เลือก 70% สำหรับ 3.5 จาก 5 แนวตัดจะย้ายจากท้ายดาวดวงที่สามไปกึ่งกลางดวงที่สี่",
+      "ใช้แบบอักษรและระยะห่างเดียวกันทั้งสองชั้น ช่องว่างเพิ่มเติมระหว่างดาวอาจทำให้แนวตัดคลาดจากกลางรูปดาว"
+    ]
+  },
+  {
+    "id": "aspect-video",
+    "kind": "recipe",
+    "property": "aspect-ratio",
+    "title": {
+      "en": "Reserve space for a widescreen video",
+      "tw": "為寬螢幕影片預留空間",
+      "cn": "为宽屏视频预留空间",
+      "ja": "横長の動画の場所を確保する",
+      "ko": "와이드 영상 공간 미리 확보하기",
+      "th": "จองพื้นที่สำหรับวิดีโอจอกว้าง"
+    },
+    "values": [
+      "1 / 1",
+      "16 / 9"
+    ],
+    "before": "1 / 1",
+    "after": "16 / 9",
+    "classes": "(aspect-ratio:16/9)",
+    "html": "<div class=\"sample\"><span>▶</span></div>",
+    "css": "div { width:min(100%,200px); display:grid; place-items:center; background:#244a72; color:white; font-size:28px; border-radius:12px; }",
+    "related": [
+      "object-fit",
+      "width",
+      "height"
+    ],
+    "responsive": true,
+    "height": 240,
+    "en": [
+      "Give the video wrapper a preferred ratio and let its width determine the missing height. The layout has room before media loads.",
+      "Switch the placeholder from square to 16 / 9. At 200px wide it becomes 112.5px high. The play symbol stays centered.",
+      "Definite sizes on both axes override the ratio. For embedded content, size the child to fill the wrapper and test the smallest screen."
+    ],
+    "tw": [
+      "為影片容器指定偏好的寬高比，讓寬度決定未設定的高度。媒體載入前就能留好位置。",
+      "把正方形預留區切到 16 / 9。寬 200px 時，高度變成 112.5px。播放符號仍在中央。",
+      "兩軸都指定明確尺寸會覆蓋比例。嵌入內容時，請讓子元素填滿容器，並測試最小畫面。"
+    ],
+    "cn": [
+      "为视频容器指定首选宽高比，让宽度决定未设置的高度。媒体加载前就能留好位置。",
+      "把正方形占位区切到 16 / 9。宽 200px 时，高度变成 112.5px。播放符号仍在中央。",
+      "两轴都指定明确尺寸会覆盖比例。嵌入内容时，请让子元素填满容器，并测试最小屏幕。"
+    ],
+    "ja": [
+      "動画を包む箱に縦横比を与え、指定していない高さを幅から決めます。読み込み前に場所を取れます。",
+      "正方形から 16 / 9 に切り替えると幅 200px で高さは 112.5px になります。再生記号は中央に残ります。",
+      "幅と高さを両方固定すると比率より優先されます。埋め込む要素は箱いっぱいに広げ、最小画面で確認します。"
+    ],
+    "ko": [
+      "영상 컨테이너에 선호 비율을 주고 너비로 미지정 높이를 결정합니다. 미디어 로드 전에 공간을 확보할 수 있습니다.",
+      "정사각형에서 16 / 9로 전환하면 너비 200px에서 높이가 112.5px가 됩니다. 재생 기호는 중앙에 남습니다.",
+      "두 축 크기를 모두 지정하면 비율보다 우선합니다. 삽입한 요소가 컨테이너를 채우게 하고 가장 작은 화면에서 확인하세요."
+    ],
+    "th": [
+      "กำหนดอัตราส่วนของกล่องวิดีโอแล้วให้ความกว้างกำหนดความสูงที่เว้นไว้ จึงมีที่ว่างก่อนโหลดสื่อ",
+      "เปลี่ยนพื้นที่สี่เหลี่ยมจัตุรัสเป็น 16 / 9 เมื่อกว้าง 200px ความสูงจะเป็น 112.5px สัญลักษณ์เล่นยังอยู่ตรงกลาง",
+      "หากกำหนดทั้งสองแกน ขนาดจะมาก่อนอัตราส่วน ให้เนื้อหาฝังเต็มกล่องแล้วทดสอบจอเล็กสุด"
+    ]
+  },
+  {
+    "id": "cover-caption",
+    "kind": "recipe",
+    "property": "align-self",
+    "title": {
+      "en": "Place a caption over a cover",
+      "tw": "在封面上疊放圖說",
+      "cn": "在封面上叠放图注",
+      "ja": "表紙にキャプションを重ねる",
+      "ko": "표지 그림 위에 설명 넣기",
+      "th": "ซ้อนคำบรรยายบนปก"
+    },
+    "values": [
+      "start",
+      "end"
+    ],
+    "before": "start",
+    "after": "end",
+    "classes": "self-end",
+    "html": "<figure><svg viewBox=\"0 0 180 88\" aria-hidden=\"true\"><rect width=\"180\" height=\"88\" fill=\"#b4e1fc\"/><circle cx=\"140\" cy=\"22\" r=\"14\" fill=\"#f8ce76\"/><path d=\"M0 88L56 18L122 88Z\" fill=\"#518bb2\"/></svg><figcaption class=\"sample\">01 / 08</figcaption></figure>",
+    "css": "figure { margin:0; width:min(100%,270px); display:grid; } svg, figcaption { grid-area:1 / 1; } svg { display:block; width:100%; } figcaption { z-index:1; color:white; background:rgb(12 30 51 / .85); padding:6px 10px; }",
+    "related": [
+      "grid-area",
+      "object-fit",
+      "text-shadow"
+    ],
+    "responsive": true,
+    "en": [
+      "Assign an illustration and its caption to the same grid cell. Give the caption a dark backing so it stays readable over bright areas.",
+      "Choose end. The caption moves to the bottom of the artwork without adding a row. Resize the preview to see both layers follow the same width.",
+      "Try a longer caption. If it hides the subject, give the text its own row at narrow widths."
+    ],
+    "tw": [
+      "讓插圖和圖說共用同一個網格儲存格。為圖說加上深色底，讓亮部上的文字仍可閱讀。",
+      "選擇 end。圖說會移到圖像底部，不會增加一列。調整預覽寬度，兩層會一起縮放。",
+      "試用較長的圖說。若遮住主體，請在窄畫面讓文字獨占一列。"
+    ],
+    "cn": [
+      "让插图和图注共用同一个网格单元格。为图注加上深色背景，让亮部上的文字依然可读。",
+      "选择 end。图注移到图像底部，不会增加一行。调整预览宽度，两层会一起缩放。",
+      "试用较长的图注。若遮住主体，请在窄屏幕上让文字独占一行。"
+    ],
+    "ja": [
+      "絵とキャプションを同じグリッドセルに置きます。明るい部分でも読めるよう文字に暗い背景を付けます。",
+      "end を選ぶと行を増やさずに説明が絵の下端に移ります。幅を変えると両方が同じ幅に収まります。",
+      "長い説明で試します。主題を隠す場合は狭い画面で文字を別の行に移します。"
+    ],
+    "ko": [
+      "그림과 설명을 같은 그리드 셀에 놓습니다. 밝은 부분에서도 읽히도록 설명에 어두운 배경을 줍니다.",
+      "end를 고르면 행을 늘리지 않고 설명이 그림 하단으로 갑니다. 미리보기 너비를 조절하면 두 층의 너비가 함께 바뀝니다.",
+      "긴 설명도 시험하세요. 주제가 가려지면 좁은 화면에서 설명을 별도 행에 두세요."
+    ],
+    "th": [
+      "วางภาพกับคำบรรยายในเซลล์กริดเดียวกัน รองข้อความด้วยพื้นเข้มเพื่อให้อ่านได้บนบริเวณสว่าง",
+      "เลือก end คำบรรยายย้ายไปด้านล่างภาพโดยไม่เพิ่มแถว ปรับขนาดตัวอย่างแล้วดูทั้งสองชั้นเปลี่ยนความกว้างพร้อมกัน",
+      "ลองคำบรรยายยาว หากบังจุดสำคัญให้แยกข้อความไปอีกแถวบนจอแคบ"
+    ]
+  },
+  {
+    "id": "gradient-text",
+    "kind": "recipe",
+    "property": "background-clip",
+    "title": {
+      "en": "Fill a heading with a gradient",
+      "tw": "讓標題文字呈現漸層",
+      "cn": "让标题文字呈现渐变",
+      "ja": "見出しの文字にグラデーションを付ける",
+      "ko": "제목 글자에 그라데이션 채우기",
+      "th": "เติมไล่สีในตัวอักษรหัวเรื่อง"
+    },
+    "values": [
+      "border-box",
+      "text"
+    ],
+    "before": "border-box",
+    "after": "text",
+    "classes": "(background-clip:text)",
+    "html": "<h2 class=\"sample\">CSS</h2>",
+    "css": "h2 { width:fit-content; padding:6px; margin:0; font:900 56px/1 system-ui; color:#2380b6; } @supports (background-clip:text) { h2 { background-color:#33699e; background-image:linear-gradient(90deg,#2786ba,#b15087); color:transparent; } } @media (forced-colors:active) { h2 { color:CanvasText; } }",
+    "related": [
+      "background-image",
+      "color",
+      "background-color"
+    ],
+    "en": [
+      "Paint a gradient behind a heading and clip it to the letter shapes. Only use transparent text when the browser supports this clipping mode.",
+      "Compare border-box with text. The colored rectangle contracts to the three letters. A fit-content heading keeps both ends of the gradient near the text.",
+      "Check forced colors and disabled backgrounds. Supply a solid fallback color and restore visible text when colors are overridden."
+    ],
+    "tw": [
+      "在標題後方繪製漸層，再沿字形裁切。只有瀏覽器支援這種裁切時，才把文字設為透明。",
+      "比較 border-box 與 text。彩色矩形會縮到三個字母內。fit-content 讓漸層兩端靠近文字。",
+      "檢查強制色彩與停用背景的情況。用純色作為備援方式，並在色彩被覆寫時恢復可見的文字。"
+    ],
+    "cn": [
+      "在标题后方绘制渐变，再沿字形裁剪。只有浏览器支持这种裁剪时才把文字设为透明。",
+      "比较 border-box 与 text。彩色矩形会缩到三个字母内。fit-content 让渐变两端靠近文字。",
+      "检查强制颜色和禁用背景的情况。提供纯色备用值，并在颜色被覆盖时恢复可见的文字。"
+    ],
+    "ja": [
+      "見出しの背景をグラデーションにして文字の形で切り抜きます。この切り抜きに対応した環境でだけ文字を透明にします。",
+      "border-box と text を比べます。色の長方形が三文字の内側に収まります。fit-content なら両端の色が文字に近づきます。",
+      "強制カラーや背景を無効にした状態でも確認します。代替の単色を用意し、色が置き換わるときは文字色を戻します。"
+    ],
+    "ko": [
+      "제목 뒤에 그라데이션을 그리고 글자 모양으로 자릅니다. 해당 기능을 지원할 때만 글자를 투명하게 만드세요.",
+      "border-box와 text를 비교하세요. 색 사각형이 세 글자 안으로 줄어듭니다. fit-content로 양끝 색을 글자 가까이 둡니다.",
+      "강제 색상과 배경 비활성화 상태도 확인하세요. 단색 대체 값을 두고 색이 재정의될 때 글자색을 복원하세요."
+    ],
+    "th": [
+      "วาดพื้นไล่สีหลังหัวเรื่องแล้วตัดตามรูปอักษร ตั้งข้อความโปร่งใสเฉพาะเมื่อเบราว์เซอร์รองรับการตัดแบบนี้",
+      "เทียบ border-box กับ text สี่เหลี่ยมสีจะหดเหลือเฉพาะในตัวอักษรสามตัว fit-content ช่วยให้สีปลายทั้งสองอยู่ใกล้ข้อความ",
+      "ตรวจโหมดบังคับสีและกรณีปิดพื้นหลัง เตรียมสีพื้นสำรองและคืนสีข้อความเมื่อระบบแทนที่สี"
+    ]
+  },
+  {
+    "id": "striped-surface",
+    "kind": "recipe",
+    "property": "background-image",
+    "title": {
+      "en": "Draw crisp stripes without an image file",
+      "tw": "不用圖檔畫出清晰條紋",
+      "cn": "不用图片文件画出清晰条纹",
+      "ja": "画像ファイルなしでくっきりした縞を描く",
+      "ko": "이미지 파일 없이 선명한 줄무늬 그리기",
+      "th": "วาดลายทางคมชัดโดยไม่ใช้ไฟล์ภาพ"
+    },
+    "values": [
+      "none",
+      "repeating-linear-gradient(45deg,#bfdbef 0 8px,#e7f3fc 8px 16px)"
+    ],
+    "before": "none",
+    "after": "repeating-linear-gradient(45deg,#bfdbef 0 8px,#e7f3fc 8px 16px)",
+    "classes": "(background-image:repeating-linear-gradient(45deg,#bfdbef_0_8px,#e7f3fc_8px_16px))",
+    "html": "<div class=\"sample\"></div>",
+    "css": "div { height:80px; background-color:#e7f3fc; border-radius:12px; }",
+    "related": [
+      "background-size",
+      "background-color",
+      "background-repeat"
+    ],
+    "responsive": true,
+    "en": [
+      "Repeat a linear gradient and give adjacent colors a shared stop. The abrupt change draws a stripe with a sharp edge.",
+      "Enable the pattern and widen the preview. Each color still occupies 8px along the gradient line. More stripes appear as the surface grows.",
+      "Measure perpendicular to the stripe. A horizontal ruler crosses a diagonal stripe at an angle and gives a larger reading."
+    ],
+    "tw": [
+      "使用重複線性漸層，讓相鄰顏色共用同一個色標位置。顏色瞬間切換就會形成清楚的邊緣。",
+      "啟用圖案並拉寬預覽。沿漸層線測量，每種顏色仍占 8px。表面變寬後，條紋數量就會增加。",
+      "請垂直於條紋測量。水平尺會斜穿條紋，測得的數值較大。"
+    ],
+    "cn": [
+      "使用重复线性渐变，让相邻颜色共用同一个色标位置。颜色瞬间切换就会形成清晰的边缘。",
+      "启用图案并拉宽预览。沿渐变线测量，每种颜色仍占 8px。表面变宽后，条纹数量就会增加。",
+      "请垂直于条纹测量。水平尺会斜穿条纹，测出的数值较大。"
+    ],
+    "ja": [
+      "反復する線形グラデーションで隣の色の停止位置を揃えます。色が一気に変わり境目が明確になります。",
+      "模様を有効にして幅を広げます。グラデーションの軸上では各色の幅は 8px のまま、縞の本数が増えます。",
+      "縞に直角に測ります。水平に測ると斜めに横切るため大きな値になります。"
+    ],
+    "ko": [
+      "반복 선형 그라데이션에서 이웃한 색의 끝점과 시작점을 맞춥니다. 색이 바로 바뀌어 경계가 선명해집니다.",
+      "패턴을 켜고 미리보기를 넓히세요. 그라데이션 선을 따라 각 색은 여전히 8px이고 영역이 커질수록 줄이 늘어납니다.",
+      "줄에 수직으로 재세요. 가로 자는 비스듬히 지나가므로 더 크게 측정됩니다."
+    ],
+    "th": [
+      "ใช้การไล่สีเชิงเส้นแบบซ้ำแล้ววางจุดสิ้นสุดและเริ่มต้นของสีติดกันที่ตำแหน่งเดียว การเปลี่ยนสีทันทีทำให้ขอบคม",
+      "เปิดลายแล้วขยายตัวอย่าง แต่ละสียังกว้าง 8px ตามเส้นไล่สี พื้นที่กว้างขึ้นจึงมีแถบมากขึ้น",
+      "วัดตั้งฉากกับแถบ ไม้บรรทัดแนวนอนตัดแถบทแยงแบบเฉียงจึงได้ค่ามากกว่า"
+    ]
+  },
+  {
+    "id": "speech-bubble",
+    "kind": "recipe",
+    "property": "rotate",
+    "title": {
+      "en": "Add a tail to a speech bubble",
+      "tw": "為對話泡泡加上尖角",
+      "cn": "给对话气泡加上尖角",
+      "ja": "吹き出しにしっぽを付ける",
+      "ko": "말풍선에 꼬리 달기",
+      "th": "เพิ่มหางให้กล่องคำพูด"
+    },
+    "values": [
+      "0deg",
+      "45deg"
+    ],
+    "before": "0deg",
+    "after": "45deg",
+    "classes": "(rotate:45deg)::after",
+    "html": "<p class=\"sample\">…</p>",
+    "css": "p { position:relative; width:120px; text-align:center; padding:14px; border-radius:16px; background:#cdeaff; color:#143d61; } p::after { content:\"\"; position:absolute; left:24px; bottom:-7px; width:16px; height:16px; background:inherit; }",
+    "related": [
+      "position",
+      "rotate",
+      "overflow"
+    ],
+    "selector": "::after",
+    "en": [
+      "Place a small square across the bottom edge of a rounded paragraph. Let it inherit the background so the two shapes join seamlessly.",
+      "Rotate the square 45 degrees. Its exposed lower corner turns into a tail while the upper half blends into the bubble.",
+      "Keep the tail clear of the rounded corner. Clipping overflow on the paragraph would cut off the part that sticks out."
+    ],
+    "tw": [
+      "在圓角段落底邊放一個跨過邊緣的小正方形。讓它繼承背景，使兩個形狀自然接合。",
+      "把正方形旋轉 45 度。露出的下角會形成尖角，上半部則融入泡泡。",
+      "讓尖角避開圓角。若在段落裁切溢出內容，突出部分會消失。"
+    ],
+    "cn": [
+      "在圆角段落底边放一个跨过边缘的小正方形。让它继承背景，使两个形状自然接合。",
+      "把正方形旋转 45 度。露出的下角会形成尖角，上半部分则融入气泡。",
+      "让尖角避开圆角。若在段落上裁剪溢出内容，突出部分会消失。"
+    ],
+    "ja": [
+      "角丸の段落の下辺をまたぐように小さな正方形を置きます。背景を継承させると境目が消えます。",
+      "正方形を 45 度回します。下に出た角がしっぽになり、上半分は吹き出しに溶け込みます。",
+      "角丸から離して置きます。段落のはみ出しを切り取るとしっぽも消えます。"
+    ],
+    "ko": [
+      "모서리가 둥근 문단 아래에 작은 정사각형이 경계를 걸치도록 놓습니다. 배경을 상속하면 두 도형이 자연스럽게 이어집니다.",
+      "정사각형을 45도 회전하면 아래 모서리는 꼬리가 되고 위쪽은 말풍선에 섞입니다.",
+      "둥근 모서리에서 떨어뜨리세요. 문단의 넘친 부분을 자르면 돌출된 꼬리도 사라집니다."
+    ],
+    "th": [
+      "วางสี่เหลี่ยมจัตุรัสเล็กคร่อมขอบล่างของย่อหน้ามุมมน ให้รับพื้นหลังเดียวกันเพื่อให้สองรูปต่อกันสนิท",
+      "หมุนสี่เหลี่ยม 45 องศา มุมล่างที่โผล่จะเป็นหาง ส่วนบนกลืนกับกล่อง",
+      "เว้นระยะจากมุมมน หากตัดส่วนล้นของย่อหน้าจะตัดหางที่ยื่นออกไปด้วย"
+    ]
+  }
+]

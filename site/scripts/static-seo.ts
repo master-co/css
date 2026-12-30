@@ -96,7 +96,7 @@ export async function finalizeSeo(outDir: string, origin: string, files: string[
         groups.get(identity)!.set(locale, href)
         if (!inventory.has(path.join(outDir, prefix, 'llms.txt'))) throw new Error(`${file}: missing ${prefix}/llms.txt`)
 
-        const markdown = /^\/(?:guide|reference)(?:\/|$)|^\/benchmarks$/.test(identity)
+        const markdown = /^\/(?:guide|learn-css|reference)(?:\/|$)|^\/benchmarks$/.test(identity)
         let title = 'Master CSS'
         if (markdown) {
             const filename = path.join(outDir, pathname + '.md')
@@ -111,7 +111,7 @@ export async function finalizeSeo(outDir: string, origin: string, files: string[
         const size = image && await sizeOf(image)
         const graph = Object.entries({
             'og:url': href,
-            'og:type': identity.startsWith('/guide/') ? 'article' : 'website',
+            'og:type': /^\/(?:guide|learn-css)\//.test(identity) ? 'article' : 'website',
             'og:locale': graphLocales[locale],
             ...size && { 'og:image:width': String(size.width), 'og:image:height': String(size.height) }
         }).filter(([key]) => !tags.some(tag => tag.property === key))
@@ -124,7 +124,7 @@ export async function finalizeSeo(outDir: string, origin: string, files: string[
         published.set(pathname, { file, href, prefix, identity, title, markdown, graph, facts: {
             origin, url: href, title, locale, version, modified: date, image: image?.href,
             description: search?.description ?? content('description') ?? '',
-            kind: identity === '/' ? 'home' : /^\/(?:guide|reference)$/.test(identity) ? 'overview' : 'article'
+            kind: identity === '/' ? 'home' : /^\/(?:guide|learn-css|reference)$/.test(identity) ? 'overview' : 'article'
         } })
     }
 
@@ -150,7 +150,7 @@ export async function finalizeSeo(outDir: string, origin: string, files: string[
 export function markdownCanonicalHeaders(origin: string) {
     return locales.flatMap(locale => {
         const prefix = locale === defaultLocale ? '' : '/' + locale
-        return ['/guide', '/guide/*', '/reference', '/reference/*', '/benchmarks'].flatMap(route => [
+        return ['/guide', '/guide/*', '/learn-css', '/learn-css/*', '/reference', '/reference/*', '/benchmarks'].flatMap(route => [
             `${prefix}${route}.md`,
             `  Link: <${origin}${prefix}${route.replace('*', ':splat')}>; rel="canonical"`
         ])

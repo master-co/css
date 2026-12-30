@@ -1,0 +1,41 @@
+---
+title: "為什麼 position sticky 沒有吸附？"
+description: "找出真正捲動的容器，在正確的軸設定非 auto 的偏移量，並留出能讓元素移動的空間。"
+---
+import Diagram from '~/site/content/learn-css/components/Diagram.astro'
+import Example from '~/site/content/learn-css/components/Example.astro'
+import Lab from '~/site/content/learn-css/components/Lab.svelte'
+
+先在標題設定 `position: sticky` 和 `top: 0`，再捲動最近的捲動容器。標題會跟著內容移動，碰到頂端才吸附，直到包含塊內沒有空間可供移動。
+
+## 找出捲動容器 \{#mechanism\}
+
+逐層檢查祖先的 overflow 計算值。即使沒有可見的捲軸，中間設了 `overflow: hidden` 的元素也可能成為吸附基準。不需要時就移除該設定。若只想裁切，可考慮在兩軸使用 `overflow: clip`。
+
+確認容器確實可以捲動。為內層面板設定高度並放入足夠的內容。若 Grid 項目被拉伸到和父元素一樣高，就沒有移動空間。試著在該項目設定 `align-self: start`。
+
+<Diagram lesson="sticky" title="捲動相同的距離" alt="top 為 auto 時，C 取代 B。top 為零時，B 留在 D 上方。" caption="兩種狀態的捲動可視區相同。頂端偏移量決定 B 開始吸附的位置。" />
+
+## 動手試試 \{#try\}
+
+<Lab client:visible lesson="sticky" title="捲動相同的距離" caption="捲過 B 後將 top 切換為零，再往回捲，比較 B 停在哪裡。" />
+
+## 原生 CSS \{#css\}
+
+<Example lesson="sticky" native />
+
+## Master CSS \{#master-example\}
+
+在面板使用 `h(144) overflow-auto`，在裡面的標題加上 `sticky top(0)`。檢查產生的 top 值，確認計算值為 0px。
+
+<Example lesson="sticky" />
+
+水平捲動時改設水平方向的偏移量。若有固定導覽列，也要預留空間，避免標題被遮住。
+
+## 延伸閱讀 \{#related\}
+
+- [CSS position 的五種定位方式怎麼選？](/learn-css/position)
+- [學習 CSS](/learn-css)
+- [宣告](/reference/rules/declarations)
+- [安裝 Master CSS](/guide/installation)
+- [CSS 規範](https://www.w3.org/TR/css-position-3/#sticky-pos)

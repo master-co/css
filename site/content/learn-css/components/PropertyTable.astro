@@ -1,0 +1,28 @@
+---
+import '@master/internal-site/styles/system/table.ts'
+import Link from '@master/internal-site/components/Link.svelte'
+import DocumentTableFrame from '@master/internal-site/components/DocumentTableFrame.astro'
+import { propertyGroups } from '~/site/utils/learn-properties'
+
+interface Props { group: string }
+const { group } = Astro.props
+const data = propertyGroups.find(item => item.group === group)
+if (!data) throw new Error('Unknown property group ' + group)
+---
+
+<DocumentTableFrame label="CSS / Master CSS">
+  <table class="table">
+    <thead><tr class="table-row">
+      <th class="table-heading" scope="col">CSS</th>
+      <th class="table-heading" scope="col">Master CSS</th>
+    </tr></thead>
+    <tbody>
+      {data.rows.map(({ property, declaration, className }) => (
+        <tr id={'css-' + property} class="table-row">
+          <th scope="row" class="table-cell table-primary"><Link href={'/learn-css/' + property}><code>{declaration}</code></Link></th>
+          <td class="table-cell"><code>{className}</code></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</DocumentTableFrame>

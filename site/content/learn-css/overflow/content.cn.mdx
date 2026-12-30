@@ -1,0 +1,43 @@
+---
+title: "如何保留圆角又不让阴影被裁掉？"
+description: "分开负责绘制阴影和裁剪内容的盒子，并检查所有可能裁剪内容的祖先。"
+---
+import Diagram from '~/site/content/learn-css/components/Diagram.astro'
+import Example from '~/site/content/learn-css/components/Example.astro'
+import Lab from '~/site/content/learn-css/components/Lab.svelte'
+
+给外层卡片设置圆角和阴影。让内层容器继承圆角，再设置 `overflow: hidden`。阴影可以延伸到卡片外，图片则在内部裁剪。
+
+块盒的 `overflow` 决定超出内边距盒的内容如何显示。两轴都为 `visible` 时，内容可以绘制到外面。`hidden` 和 `clip` 都会裁剪，只有前者允许用脚本滚动。需要时才显示滚动条可用 `auto`，内容放得下也要求滚动条则用 `scroll`。
+
+## 定位第一处裁剪边界 \{#mechanism\}
+
+逐个临时切换祖先的 overflow。缺失的边缘重新出现时，就检查对应的盒子。也要检查 `clip-path` 和绘制局限。提高 z-index 可以改变绘制顺序，却无法扩大裁剪范围。
+
+如果祖先是需要滚动的轮播容器，就保留其 overflow，在滚动区域内部为模糊和偏移留出空间。除中间的卡片外，还要检查第一张和最后一张。
+
+<Diagram lesson="overflow" title="在哪一层裁剪？" alt="左图中紧贴卡片的祖先在边缘截断了阴影。右图中的裁剪发生在阴影内侧。" caption="盒子在裁剪子元素的同时仍能绘制自己的外阴影。不过，祖先依然可能裁掉这层阴影。" />
+
+## 动手试一试 \{#try\}
+
+<Lab client:visible lesson="overflow" title="在哪一层裁剪？" caption="将紧贴卡片的外层容器切换到 visible。图片仍带圆角，阴影则延伸到边缘之外。" />
+
+## 原生 CSS \{#css\}
+
+<Example lesson="overflow" native />
+
+## Master CSS \{#master-example\}
+
+外层卡片使用 `r(12)` 和阴影，内层使用 `(border-radius:inherit) overflow-hidden`。示例给出了完整的阴影值，方便精确比较尺寸。
+
+<Example lesson="overflow" />
+
+按 Tab 键依次访问卡片内的控件。若焦点轮廓或浮动控件被截断，请将它们移到裁剪层外。
+
+## 延伸阅读 \{#related\}
+
+- [为什么调高 z-index 还是被遮挡？](/learn-css/z-index)
+- [学习 CSS](/learn-css)
+- [声明](/reference/rules/declarations)
+- [安装 Master CSS](/guide/installation)
+- [CSS 规范](https://www.w3.org/TR/css-overflow-3/#overflow-properties)

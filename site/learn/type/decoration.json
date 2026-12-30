@@ -1,0 +1,382 @@
+[
+  {
+    "id": "text-decoration",
+    "values": [
+      "none",
+      "underline wavy crimson",
+      "line-through"
+    ],
+    "before": "none",
+    "after": "underline wavy crimson",
+    "classes": "(text-decoration:underline_wavy_crimson)",
+    "html": "<p>Please <span class=\"sample\">chek</span> this.</p>",
+    "css": "p { font-size:22px; line-height:1.7; }",
+    "related": [
+      "text-decoration-line",
+      "text-decoration-style"
+    ],
+    "en": [
+      "Use the shorthand to choose which line to draw, how it looks and what color it uses in one declaration.",
+      "Underline the misspelling with a crimson wave. Only the marked word gets the decoration, and its letters retain their original color.",
+      "A later shorthand can reset a custom thickness. Specify the thickness afterward when it must survive."
+    ],
+    "tw": [
+      "用簡寫在一條宣告中指定裝飾線的位置、樣式和顏色。",
+      "替拼錯的字加上深紅色波浪底線。只有標記的單字有裝飾，文字顏色不變。",
+      "後面的簡寫可能重設自訂粗細。需要保留時，請在簡寫後指定粗細。"
+    ],
+    "ja": [
+      "一括指定で装飾線の位置、形、色をまとめて決めます。",
+      "つづりを誤った単語に深紅の波線を引きます。選んだ単語だけが装飾され、文字の色は変わりません。",
+      "後の一括指定で太さがリセットされる場合があります。太さはその後に指定します。"
+    ],
+    "cn": [
+      "用简写在一条声明里设置装饰线的位置、样式和颜色。",
+      "给拼错的单词添加深红色波浪下划线。只有标记的单词带装饰，文字颜色保持不变。",
+      "后续简写可能重置自定义粗细。要保留线宽，请在简写之后设置。"
+    ],
+    "ko": [
+      "단축 속성 하나로 장식선의 위치와 모양, 색을 정합니다.",
+      "철자가 틀린 단어에 진홍색 물결 밑줄을 긋습니다. 표시한 단어만 꾸며지고 글자색은 유지됩니다.",
+      "나중에 쓴 단축 속성이 선 굵기를 초기화할 수 있습니다. 굵기는 그 뒤에 지정합니다."
+    ],
+    "th": [
+      "ใช้รูปย่อกำหนดตำแหน่ง รูปแบบ และสีเส้นตกแต่งในการประกาศเดียว",
+      "เพิ่มเส้นหยักสีแดงเข้มใต้คำที่สะกดผิด เฉพาะคำที่เลือกมีเส้นตกแต่งและตัวอักษรยังสีเดิม",
+      "รูปย่อที่ตามมาอาจล้างค่าความหนา กำหนดความหนาหลังรูปย่อหากต้องการคงไว้"
+    ]
+  },
+  {
+    "id": "text-decoration-line",
+    "values": [
+      "none",
+      "line-through",
+      "underline",
+      "overline"
+    ],
+    "before": "none",
+    "after": "line-through",
+    "classes": "line-through",
+    "html": "<p><span class=\"sample\">48</span> <strong>36</strong></p>",
+    "css": "p { font-size:32px; } span { margin-inline-end:12px; }",
+    "related": [
+      "text-decoration-color",
+      "text-decoration-thickness"
+    ],
+    "en": [
+      "Choose a decoration line to mark a previous price while leaving the replacement untouched.",
+      "Apply line-through to 48. A line crosses those digits, while the new price 36 sits outside the decorated span.",
+      "A child cannot erase a line drawn by its parent with none. Keep only the old amount inside the decorated element."
+    ],
+    "tw": [
+      "選擇刪除線標記舊價格，讓新價格維持原樣。",
+      "替 48 套用 line-through。線條穿過這兩個數字，新價格 36 在裝飾範圍外。",
+      "子元素使用 none 無法消除父元素繪製的線條。請只把舊金額放在加線的元素內。"
+    ],
+    "ja": [
+      "取り消し線で旧価格だけを示し、新価格はそのままにできます。",
+      "48 に line-through を指定します。二桁の数字に線が付き、外側の新価格 36 には付きません。",
+      "子の none では親が引いた線を消せません。対象の要素には旧価格だけを入れます。"
+    ],
+    "cn": [
+      "用删除线标记原价，同时保留新价格的显示效果。",
+      "给 48 设置 line-through。线条穿过这两个数字，新价格 36 在装饰范围之外。",
+      "子元素设置 none 无法消除父元素画的线。请只把原价放进带装饰的元素。"
+    ],
+    "ko": [
+      "취소선으로 이전 가격만 표시하고 새 가격은 그대로 둡니다.",
+      "48에 line-through를 적용하면 두 숫자에 선이 그어지고 바깥의 새 가격 36에는 선이 없습니다.",
+      "자식의 none은 부모가 그린 선을 지울 수 없습니다. 장식할 요소에는 이전 가격만 넣습니다."
+    ],
+    "th": [
+      "ใช้เส้นขีดฆ่าราคาเดิมโดยคงราคาใหม่ไว้ตามปกติ",
+      "กำหนด line-through ให้ 48 เส้นจะพาดตัวเลขสองตัวนี้ ส่วนราคาใหม่ 36 อยู่ข้างนอกจึงไม่มีเส้น",
+      "ค่า none ที่องค์ประกอบลูกลบเส้นจากแม่ไม่ได้ ใส่เฉพาะราคาเดิมในองค์ประกอบที่ขีดเส้น"
+    ]
+  },
+  {
+    "id": "text-decoration-color",
+    "values": [
+      "currentColor",
+      "coral",
+      "teal"
+    ],
+    "before": "currentColor",
+    "after": "coral",
+    "classes": "(text-decoration-color:coral)",
+    "html": "<span class=\"sample\">Chapter four</span>",
+    "css": "span { font-size:24px; text-decoration-line:underline; text-decoration-thickness:3px; }",
+    "related": [
+      "color",
+      "text-decoration-line"
+    ],
+    "en": [
+      "Color an existing underline independently from the letters. The initial currentColor keeps both in sync until you choose a separate color.",
+      "Change the line to coral. The heading retains its text color even as the underline changes.",
+      "Color alone does not create a decoration. Check text-decoration-line if the line never appears."
+    ],
+    "tw": [
+      "可單獨替現有底線著色。初始的 currentColor 會讓底線與文字同色。",
+      "將底線改為珊瑚色。標題的文字顏色維持不變。",
+      "只設顏色不會產生裝飾線。若沒看到線，請檢查 text-decoration-line。"
+    ],
+    "ja": [
+      "既存の下線に文字とは別の色を付けられます。初期値の currentColor では文字と同じ色です。",
+      "下線をサンゴ色にします。見出しの文字色は変わりません。",
+      "色だけでは線は引かれません。線が見えない場合は text-decoration-line を確認します。"
+    ],
+    "cn": [
+      "可以单独给现有下划线着色。初始值 currentColor 让线条和文字同色。",
+      "将下划线改为珊瑚色。标题的文字颜色保持不变。",
+      "只设置颜色不会生成装饰线。若看不到线，请检查 text-decoration-line。"
+    ],
+    "ko": [
+      "기존 밑줄의 색을 글자와 따로 지정할 수 있습니다. 초깃값 currentColor는 글자색을 따릅니다.",
+      "밑줄을 산호색으로 바꿔도 제목의 글자색은 유지됩니다.",
+      "색만 지정하면 선이 생기지 않습니다. 선이 없으면 text-decoration-line을 확인합니다."
+    ],
+    "th": [
+      "เปลี่ยนสีเส้นใต้ที่มีอยู่แยกจากตัวอักษร ค่าเริ่มต้น currentColor ทำให้ทั้งสองสีตรงกัน",
+      "เปลี่ยนเส้นใต้เป็นสีปะการัง สีข้อความหัวเรื่องยังคงเดิม",
+      "การกำหนดสีอย่างเดียวไม่สร้างเส้น หากเส้นไม่ปรากฏให้ตรวจ text-decoration-line"
+    ]
+  },
+  {
+    "id": "text-decoration-style",
+    "values": [
+      "solid",
+      "double",
+      "dotted",
+      "dashed",
+      "wavy"
+    ],
+    "before": "solid",
+    "after": "double",
+    "classes": "(text-decoration-style:double)",
+    "html": "<div class=\"sample\">Net total</div>",
+    "css": "div { font-size:26px; text-decoration-line:underline; text-underline-offset:5px; }",
+    "related": [
+      "text-decoration-thickness",
+      "text-underline-offset"
+    ],
+    "en": [
+      "The decoration style changes the pattern of a line already attached to text. A double rule can distinguish a final sum.",
+      "Switch solid to double under Net total. The same phrase now carries two parallel strokes without an extra border.",
+      "Check nearby lines when the text wraps. A double underline needs more vertical room than a single stroke."
+    ],
+    "tw": [
+      "裝飾線樣式可改變既有線條的圖樣。雙線適合區分最終總額。",
+      "將 Net total 的 solid 改成 double。相同文字下方會出現兩條平行線，不必另加框線。",
+      "文字換行時請檢查相鄰行。雙底線需要比單線更多的垂直空間。"
+    ],
+    "ja": [
+      "文字に付いた線の形を変えます。最終合計を二重線で区別できます。",
+      "Net total の solid を double にすると枠線を足さずに二本の平行線が付きます。",
+      "折り返したときは次の行も確認します。二重線には一本の線より広い縦の空間が必要です。"
+    ],
+    "cn": [
+      "装饰线样式可改变已有线条的图案。双线能突出最终合计。",
+      "将 Net total 的 solid 改为 double。不用额外添加边框，文字下方就有两条平行线。",
+      "文字换行时请检查相邻行。双下划线比单线需要更多纵向空间。"
+    ],
+    "ko": [
+      "기존 장식선의 모양을 바꿉니다. 최종 합계는 이중선으로 구분할 수 있습니다.",
+      "Net total의 solid를 double로 바꾸면 테두리를 추가하지 않아도 두 평행선이 생깁니다.",
+      "줄바꿈 시 다음 줄을 확인합니다. 이중 밑줄은 한 줄보다 세로 공간이 더 필요합니다."
+    ],
+    "th": [
+      "เปลี่ยนรูปแบบของเส้นที่ตกแต่งข้อความอยู่แล้ว ใช้เส้นคู่เพื่อแยกยอดรวมสุดท้าย",
+      "เปลี่ยน solid เป็น double ใต้ Net total จะได้เส้นขนานสองเส้นโดยไม่เพิ่มขอบ",
+      "ตรวจบรรทัดข้างเคียงเมื่อข้อความตัดบรรทัด เส้นใต้คู่ใช้พื้นที่แนวตั้งมากกว่าเส้นเดี่ยว"
+    ]
+  },
+  {
+    "id": "text-decoration-thickness",
+    "values": [
+      "auto",
+      "0.15em",
+      "from-font",
+      "2px"
+    ],
+    "before": "auto",
+    "after": "0.15em",
+    "classes": "(text-decoration-thickness:0.15em)",
+    "html": "<div class=\"sample\">Index</div><small class=\"sample\">Appendix</small>",
+    "css": "div, small { text-decoration-line:underline; text-underline-offset:5px; line-height:1.8; } div { font-size:32px; } small { font-size:16px; }",
+    "related": [
+      "text-underline-offset",
+      "font-size"
+    ],
+    "en": [
+      "An em thickness scales a decoration with the type it belongs to. Use the same proportion across heading levels.",
+      "Choose 0.15em. The 32px label requests a 4.8px stroke and the 16px label requests 2.4px. Painting may round these widths.",
+      "For a constant stroke across both labels, choose a pixel length."
+    ],
+    "tw": [
+      "以 em 指定裝飾線粗細，讓不同層級標題的線寬隨字級等比例變化。",
+      "選擇 0.15em。32px 的標籤對應 4.8px，16px 的標籤對應 2.4px。繪製時可能會取整。",
+      "兩個標籤若需要固定線寬，請用像素長度。"
+    ],
+    "ja": [
+      "em で線の太さを指定すると、見出しのサイズに合わせて同じ比率で変化します。",
+      "0.15em では 32px の文字に 4.8px、16px の文字に 2.4px を指定します。描画時に丸められることがあります。",
+      "同じ太さを保つにはピクセルで指定します。"
+    ],
+    "cn": [
+      "用 em 指定装饰线粗细，让不同级别标题的线宽随字号等比例变化。",
+      "选择 0.15em。32px 标签对应 4.8px，16px 标签对应 2.4px。绘制时可能取整。",
+      "如果两处线宽需要一致，请用像素长度。"
+    ],
+    "ko": [
+      "장식선 굵기를 em으로 지정하면 각 제목의 글자 크기에 비례합니다.",
+      "0.15em에서 32px 글자는 4.8px, 16px 글자는 2.4px를 요청합니다. 그릴 때 반올림될 수 있습니다.",
+      "같은 굵기를 유지하려면 픽셀 단위를 사용합니다."
+    ],
+    "th": [
+      "ความหนาแบบ em ทำให้เส้นตกแต่งปรับตามสัดส่วนขนาดหัวเรื่องแต่ละระดับ",
+      "เลือก 0.15em ป้ายขนาด 32px จะขอเส้นหนา 4.8px ส่วนป้าย 16px จะขอ 2.4px ระบบอาจปัดเศษตอนวาด",
+      "ใช้หน่วยพิกเซลหากต้องการเส้นหนาเท่ากันทั้งสองป้าย"
+    ]
+  },
+  {
+    "id": "text-underline-offset",
+    "values": [
+      "auto",
+      "0.3em",
+      "4px"
+    ],
+    "before": "auto",
+    "after": "0.3em",
+    "classes": "(text-underline-offset:0.3em)",
+    "html": "<span class=\"sample\">Typography</span>",
+    "css": "span { text-decoration-line:underline overline; font-size:28px; line-height:2; }",
+    "related": [
+      "text-underline-position",
+      "text-decoration-thickness"
+    ],
+    "en": [
+      "Adjust the distance of an underline from its normal reference position without moving the text.",
+      "Choose 0.3em and follow the line below Typography. It moves down while the line above the word stays in place.",
+      "A larger offset does not increase line height. Check for collisions with the following line in a paragraph."
+    ],
+    "tw": [
+      "底線可從基準位置偏移，文字本身不動。",
+      "切到 0.3em，觀察 Typography 下方的線往下移，上方的線仍在原處。",
+      "加大偏移量不會增加行高。段落中請檢查底線是否碰到下一行。"
+    ],
+    "ja": [
+      "文字を動かさずに下線の基準位置からの距離を調整します。",
+      "0.3em にすると Typography の下の線だけが下がり、上の線は動きません。",
+      "距離を増やしても行高は増えません。段落では次の行と重ならないか確認します。"
+    ],
+    "cn": [
+      "调整下划线相对基准位置的偏移量，文字本身不会移动。",
+      "选择 0.3em，观察 Typography 下方的线向下移动，上面的线保持原位。",
+      "加大偏移量不会增加行高。请检查下划线是否和下一行文字相碰。"
+    ],
+    "ko": [
+      "글자를 움직이지 않고 밑줄과 기준 위치 사이의 거리를 조절합니다.",
+      "0.3em을 선택하면 Typography 아래 선만 내려가고 위쪽 선은 유지됩니다.",
+      "거리를 늘려도 줄 높이는 늘지 않습니다. 다음 줄과 겹치지 않는지 확인합니다."
+    ],
+    "th": [
+      "ปรับระยะเส้นใต้จากตำแหน่งอ้างอิงโดยไม่ขยับข้อความ",
+      "เลือก 0.3em เส้นใต้ Typography จะเลื่อนลง ส่วนเส้นเหนือคำอยู่ที่เดิม",
+      "การเพิ่มระยะไม่เพิ่มความสูงบรรทัด ตรวจว่าเส้นไม่ชนข้อความบรรทัดถัดไป"
+    ]
+  },
+  {
+    "id": "text-decoration-skip-ink",
+    "values": [
+      "auto",
+      "none",
+      "all"
+    ],
+    "before": "auto",
+    "after": "none",
+    "classes": "(text-decoration-skip-ink:none)",
+    "html": "<span class=\"sample\">gypsy</span>",
+    "css": "span { text-decoration-line:underline; text-decoration-color:#d55b38; text-decoration-thickness:2px; font-size:48px; }",
+    "related": [
+      "text-underline-offset",
+      "text-underline-position"
+    ],
+    "en": [
+      "Ink skipping lets the browser interrupt an underline where it crosses a letter. Descending strokes make those gaps easier to spot.",
+      "Look below g, y and p. With none, the colored line runs continuously even where the letters extend below the baseline.",
+      "To preserve a continuous rule without crossing letters, move the underline lower."
+    ],
+    "tw": [
+      "瀏覽器能在底線與文字相交時留下缺口，往下延伸的筆畫最容易看出差異。",
+      "觀察 g、y 和 p 下方。設為 none 後，彩色線條會連續穿過基線下方的筆畫。",
+      "若要維持連續線條又避開文字，可以把底線往下移。"
+    ],
+    "ja": [
+      "文字と下線が交差する部分で線を途切れさせます。下に伸びる文字で確認しやすくなります。",
+      "g、y、p の下を見ます。none ではベースラインを越えた部分にも色付きの線が続きます。",
+      "線を途切れさせずに文字を避けるには、下線を下げます。"
+    ],
+    "cn": [
+      "浏览器可以在下划线与文字相交处留出空隙，向下延伸的笔画最容易看出差异。",
+      "观察 g、y 和 p 下方。设为 none 后，彩色线会连续穿过基线下方的笔画。",
+      "想保留连续线条又避开文字，可以下移下划线。"
+    ],
+    "ko": [
+      "글자와 밑줄이 교차하는 곳에서 선을 끊을 수 있습니다. 아래로 뻗는 획에서 차이가 뚜렷합니다.",
+      "g, y, p 아래를 봅니다. none에서는 기준선 아래 획에도 색 선이 이어집니다.",
+      "선을 끊지 않고 글자를 피하려면 밑줄을 아래로 옮깁니다."
+    ],
+    "th": [
+      "เบราว์เซอร์อาจเว้นช่วงเส้นใต้ตรงที่ตัดกับตัวอักษร เห็นชัดที่ส่วนห้อยลงมา",
+      "ดูใต้ g, y และ p เมื่อใช้ none เส้นสีจะต่อเนื่องแม้ผ่านส่วนที่อยู่ใต้เส้นฐาน",
+      "หากต้องการเส้นต่อเนื่องโดยไม่ตัดตัวอักษร ให้เลื่อนเส้นใต้ลง"
+    ]
+  },
+  {
+    "id": "text-underline-position",
+    "values": [
+      "auto",
+      "under",
+      "from-font"
+    ],
+    "before": "auto",
+    "after": "under",
+    "classes": "(text-underline-position:under)",
+    "html": "<div class=\"sample\">Type gyp</div>",
+    "css": "div { text-decoration-line:underline; text-decoration-skip-ink:none; font:40px/2 serif; }",
+    "related": [
+      "text-underline-offset",
+      "writing-mode"
+    ],
+    "en": [
+      "An underline can follow the alphabetic baseline or sit beneath the text’s lower extent. Use under to clear descending letters.",
+      "Watch the rule beneath gyp. Switching to under places it below the descending strokes, even with ink skipping disabled.",
+      "The browser may already choose a low position in auto. Use an offset for finer adjustment."
+    ],
+    "tw": [
+      "底線可依字母基線定位，也能用 under 放在文字下緣以避開下伸筆畫。",
+      "觀察 gyp 下方。即使關閉底線避讓，切到 under 後，線也會移到下伸筆畫下方。",
+      "auto 可能已選用較低的位置。細部調整可用底線偏移量。"
+    ],
+    "ja": [
+      "下線は欧文のベースライン付近にも、under で文字の下端より下にも置けます。",
+      "gyp の下を見ます。線を途切れさせない設定でも under なら下に伸びる部分の下に線を引けます。",
+      "auto でも低い位置が選ばれる場合があります。微調整にはオフセットを使います。"
+    ],
+    "cn": [
+      "下划线可以沿字母基线定位，也可以用 under 放到文字底部，避开下伸笔画。",
+      "观察 gyp 下方。即使关闭下划线避让，切到 under 后线条也会落在下伸笔画下面。",
+      "auto 可能已经采用较低的位置。需要微调时请用下划线偏移量。"
+    ],
+    "ko": [
+      "밑줄을 알파벳 기준선 근처에 놓거나 under로 글자 아래쪽에 놓아 내려오는 획을 피합니다.",
+      "gyp 아래를 봅니다. 선 건너뛰기를 꺼도 under에서는 내려온 획 밑에 선이 놓입니다.",
+      "auto가 이미 낮은 위치를 선택할 수 있습니다. 미세 조정에는 오프셋을 사용합니다."
+    ],
+    "th": [
+      "เส้นใต้อาจอยู่ใกล้เส้นฐานอักษรละตินหรือใช้ under เพื่อวางต่ำกว่าส่วนห้อยของตัวอักษร",
+      "ดูเส้นใต้ gyp เมื่อใช้ under เส้นจะอยู่ใต้ส่วนห้อยแม้ปิดการเว้นช่วงเส้นแล้ว",
+      "ค่า auto อาจเลือกตำแหน่งต่ำอยู่แล้ว ใช้ระยะชดเชยเพื่อปรับละเอียด"
+    ]
+  }
+]

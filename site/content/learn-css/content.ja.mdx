@@ -1,0 +1,73 @@
+---
+title: "CSS を学ぶ"
+description: "レイアウトの問題を CSS で解決し、同じ結果になる Master CSS のマークアップとコンパイル後の宣言を比較します。"
+---
+import Directory from '~/site/content/learn-css/components/Directory.astro'
+import Diagram from '~/site/content/learn-css/components/Diagram.astro'
+import PropertyTable from '~/site/content/learn-css/components/PropertyTable.astro'
+
+困っていることから選ぶか、プロパティを直接調べてください。各デモでは条件を一つだけ変えます。何が動くかを予想してから設定を切り替え、自分のページでも試してみましょう。
+
+[CSS プロパティ](#properties) · [CSS の仕組み](#principle) · [トラブルシューティング](#diagnostic) · [実装例](#recipe)
+
+- **配置** · [CSS の position はどの値を選ぶべきですか？](/learn-css/position) · [position sticky が効かないのはなぜですか？](/learn-css/sticky)
+- **重なりと切り抜き** · [z-index を上げても隠れるのはなぜですか？](/learn-css/z-index) · [角丸を保ちながら影が切れるのを防ぐには？](/learn-css/overflow)
+- **Grid と Flexbox** · [CSS Grid の auto-fit と auto-fill の違いは？](/learn-css/auto-fit) · [Flexbox で折り返すと gap はどうなりますか？](/learn-css/gap)
+
+<Diagram lesson="index" title="24px の間隔を作る二つの方法" alt="A と B の間隔は 24 ピクセルです。図の下にある二つの書き方は、どちらもコンテナーを Flex にして同じ間隔を指定します。" caption="間隔はコンテナーに指定します。子要素ごとにマージンを付けると、外側の余白も変わります。" />
+
+## CSS プロパティを調べる \{#properties\}
+
+ブラウザーのページ内検索を使うか、分類を選んでください。各行には既定のプリセットが生成する宣言を一つ示しています。宣言を選ぶと、プロパティの解説を読み、値を切り替えて試せます。var() を含む値には対応するテーマトークンが必要です。fade などのアニメーション名を使う場合は同名のキーフレーム規則を用意します。
+
+[配置](#positioning) · [レイアウト](#layout) · [サイズと間隔](#size) · [タイポグラフィ](#type) · [色と背景](#paint) · [境界線と効果](#effects) · [動き](#motion) · [操作とアクセシビリティ](#interaction)
+
+## プリセットを使う \{#preset\}
+
+左から右に読むとクラスが見つかります。逆に読むと出力値と単位を確認できます。`(cursor:pointer)` のようなクラスでは丸括弧を残してください。登録済みの名前の直後にコロンを置くと、そこからセレクターが始まります。
+
+[Master CSS をインストールする](/guide/installation) · [宣言](/reference/rules/declarations) · [MCP](/reference/tools/mcp)
+
+## 配置 \{#positioning\}
+
+<PropertyTable group="positioning" />
+
+## レイアウト \{#layout\}
+
+<PropertyTable group="layout" />
+
+## サイズと間隔 \{#size\}
+
+<PropertyTable group="size" />
+
+## タイポグラフィ \{#type\}
+
+<PropertyTable group="type" />
+
+## 色と背景 \{#paint\}
+
+<PropertyTable group="paint" />
+
+## 境界線と効果 \{#effects\}
+
+<PropertyTable group="effects" />
+
+## 動き \{#motion\}
+
+<PropertyTable group="motion" />
+
+## 操作とアクセシビリティ \{#interaction\}
+
+<PropertyTable group="interaction" />
+
+## CSS の仕組み \{#principle\}
+
+<Directory kind="principle" />
+
+## トラブルシューティング \{#diagnostic\}
+
+<Directory kind="diagnostic" />
+
+## 実装例 \{#recipe\}
+
+<Directory kind="recipe" />

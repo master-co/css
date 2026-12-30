@@ -1,0 +1,243 @@
+[
+  {
+    "id": "transition",
+    "values": [
+      "translate 600ms ease",
+      "none"
+    ],
+    "before": "translate 600ms ease",
+    "after": "none",
+    "classes": "(transition:none)",
+    "html": "<label><input type=\"checkbox\"> A</label><div class=\"sample\"></div>",
+    "css": "div { margin-top:12px; background:#2b72a4; width:36px; height:36px; border-radius:10px; translate:0; } label:has(:checked) + div { translate:120px; } @media (prefers-reduced-motion:reduce) { div { transition-duration:0s !important; } }",
+    "related": [
+      "transition-property",
+      "transition-duration",
+      "animation"
+    ],
+    "en": [
+      "Transition combines the property, duration, easing and delay used when a computed value changes. None disables the interpolation.",
+      "Toggle A in both examples. The square travels 120px over 600ms or jumps immediately. With reduced motion both changes are immediate.",
+      "Put the transition on the resting rule so it also governs the return trip when the checkbox clears."
+    ],
+    "tw": [
+      "transition 簡寫把計算值改變時使用的屬性、時長、緩動與延遲放在一起。none 會停用插值。",
+      "在兩種設定下勾選 A。方塊會花 600ms 移動 120px，或立刻跳到終點。減少動態效果時兩者都立即移動。",
+      "請把轉場寫在基本規則上，取消勾選時的回程才會套用相同設定。"
+    ],
+    "cn": [
+      "transition 简写将计算值改变时使用的属性、时长、缓动和延迟放在一起。none 会禁用插值。",
+      "在两种设置下勾选 A。方块会花 600ms 移动 120px，或立刻跳到终点。减少动态效果时两者都立即移动。",
+      "请把过渡写在基础规则上，取消勾选时的回程才会应用相同设置。"
+    ],
+    "ja": [
+      "transition は計算値が変わる際の対象、時間、イージング、遅延をまとめます。none で補間を無効にできます。",
+      "両方で A を切り替えます。四角は 600ms かけて 120px 進むか、一瞬で移ります。動きを抑える設定では両方とも即座に移ります。",
+      "チェックを外すときも同じ動きにするには通常のルールに transition を書きます。"
+    ],
+    "ko": [
+      "transition은 계산값이 바뀔 때 사용할 속성, 시간, 완화 함수와 지연을 함께 지정합니다. none은 보간을 끕니다.",
+      "양쪽에서 A를 전환하세요. 사각형이 600ms 동안 120px 움직이거나 즉시 이동합니다. 동작 줄이기 설정에서는 둘 다 즉시 바뀝니다.",
+      "체크를 풀 때도 적용하려면 기본 규칙에 전환을 지정하세요."
+    ],
+    "th": [
+      "transition รวมพร็อพเพอร์ตี ระยะเวลา การผ่อนความเร็ว และการหน่วงเมื่อค่าที่คำนวณเปลี่ยนไป none ปิดการคำนวณค่าระหว่างทาง",
+      "สลับ A ในทั้งสองแบบ สี่เหลี่ยมจะเลื่อน 120px ใน 600ms หรือย้ายทันที หากลดการเคลื่อนไหวทั้งคู่จะย้ายทันที",
+      "กำหนด transition ในกฎพื้นฐานเพื่อให้ใช้ตอนเอาเครื่องหมายออกด้วย"
+    ]
+  },
+  {
+    "id": "transition-property",
+    "values": [
+      "opacity",
+      "translate",
+      "all",
+      "none"
+    ],
+    "before": "opacity",
+    "after": "translate",
+    "classes": "(transition-property:translate)",
+    "html": "<label><input type=\"checkbox\"> B</label><div class=\"sample\">B</div>",
+    "css": "div { width:48px; margin-top:12px; line-height:48px; text-align:center; background:#235e89; color:white; translate:0; transition-duration:900ms; } label:has(:checked) + div { opacity:.45; translate:110px; } @media (prefers-reduced-motion:reduce) { div { transition-duration:0s; } }",
+    "related": [
+      "opacity",
+      "translate",
+      "transition-duration"
+    ],
+    "en": [
+      "Transition-property selects which changes interpolate. Other values still reach their new state immediately.",
+      "Check B with opacity selected. The tile jumps and fades. With translate selected it dims immediately and slides. Reduced motion skips the intermediate frames.",
+      "Using all can animate unintended size changes when styles evolve. List only the properties that should move gradually."
+    ],
+    "tw": [
+      "transition-property 選出要插值的屬性。其他值會立即切換到新狀態。",
+      "選 opacity 並勾選 B，方塊會跳動後淡化。選 translate 則會立即變淡再滑動。減少動態效果時會跳過中間影格。",
+      "使用 all 可能讓日後新增的尺寸變化也產生動畫。請只列出要漸變的屬性。"
+    ],
+    "cn": [
+      "transition-property 选出要插值的属性。其他值会立即切换到新状态。",
+      "选 opacity 并勾选 B，方块会跳动后淡化。选 translate 则会立即变淡再滑动。减少动态效果时会跳过中间帧。",
+      "使用 all 可能让日后新增的尺寸变化也产生动画。请只列出要渐变的属性。"
+    ],
+    "ja": [
+      "transition-property は補間する変化を選びます。ほかの値はすぐに新しい状態になります。",
+      "opacity で B を選ぶと移動後に薄くなります。translate ならすぐ薄くなってから滑ります。動きを抑える設定では途中のフレームを飛ばします。",
+      "all では後から加えた寸法の変化も動く場合があります。徐々に変えたいものだけ列挙します。"
+    ],
+    "ko": [
+      "transition-property는 보간할 속성을 고릅니다. 나머지는 새 상태로 즉시 바뀝니다.",
+      "opacity에서 B를 체크하면 타일이 바로 이동하고 서서히 흐려집니다. translate에서는 즉시 흐려지고 미끄러집니다. 동작 줄이기 설정에서는 중간 프레임을 건너뜁니다.",
+      "all은 나중에 추가한 크기 변화도 움직이게 합니다. 서서히 바꿀 속성만 나열하세요."
+    ],
+    "th": [
+      "transition-property เลือกค่าที่จะค่อย ๆ เปลี่ยน ค่าอื่นจะเข้าสู่สถานะใหม่ทันที",
+      "เลือก opacity แล้วติ๊ก B แผ่นจะย้ายทันทีแล้วจางลง หากเลือก translate แผ่นจะจางทันทีแล้วเลื่อน การลดการเคลื่อนไหวจะข้ามเฟรมระหว่างทาง",
+      "all อาจทำให้ขนาดที่เปลี่ยนในภายหลังเคลื่อนไหวด้วย ให้ระบุเฉพาะพร็อพเพอร์ตีที่ต้องการ"
+    ]
+  },
+  {
+    "id": "transition-duration",
+    "values": [
+      "120ms",
+      "1s",
+      "0s"
+    ],
+    "before": "120ms",
+    "after": "1s",
+    "classes": "(transition-duration:1s)",
+    "html": "<label><input type=\"checkbox\"> C</label><i class=\"sample\"></i>",
+    "css": "i { display:block; width:152px; height:18px; margin-top:12px; background:#2770a6; transform-origin:left; scale:.2 1; transition-property:scale; transition-timing-function:linear; } label:has(:checked) + i { scale:1; } @media (prefers-reduced-motion:reduce) { i { transition-property:none; } }",
+    "related": [
+      "transition-delay",
+      "transition-timing-function",
+      "animation-duration"
+    ],
+    "en": [
+      "Transition-duration specifies how long a change takes once it begins. Zero skips the intermediate values.",
+      "Toggle C at each duration. The bar reaches the same width in 120ms or one second. Reduced motion makes the change immediate.",
+      "Wait for the bar to stop before timing a return trip. Reversing an unfinished transition can shorten the return."
+    ],
+    "tw": [
+      "transition-duration 設定變化開始後要花多久完成。零會跳過中間值。",
+      "在各種時長下切換 C。長條會用 120ms 或一秒到達相同寬度。減少動態效果時立即變化。",
+      "要計算回程時間，請先等長條停下。中途反轉可能縮短回程。"
+    ],
+    "cn": [
+      "transition-duration 设置变化开始后要花多久完成。零会跳过中间值。",
+      "在各个时长下切换 C。长条会用 120ms 或一秒达到相同宽度。减少动态效果时立即变化。",
+      "要计算回程时间，请先等长条停下。中途反转可能缩短回程。"
+    ],
+    "ja": [
+      "transition-duration は変化が始まってから終わるまでの時間です。ゼロなら途中の値は現れません。",
+      "それぞれの時間で C を切り替えます。同じ幅に 120ms または 1 秒で到達します。動きを抑える設定では瞬時に変わります。",
+      "戻り時間を測る前にバーが止まるのを待ちます。途中で反転させると戻りが短くなることがあります。"
+    ],
+    "ko": [
+      "transition-duration은 변화가 시작해서 끝날 때까지의 시간입니다. 0이면 중간값을 건너뜁니다.",
+      "각 시간에서 C를 전환하세요. 막대가 120ms 또는 1초 만에 같은 너비에 도달합니다. 동작 줄이기 설정에서는 즉시 바뀝니다.",
+      "복귀 시간을 재려면 막대가 멈출 때까지 기다리세요. 도중에 반대로 전환하면 복귀가 짧아질 수 있습니다."
+    ],
+    "th": [
+      "transition-duration กำหนดเวลาจากเริ่มเปลี่ยนจนเสร็จ ค่าเป็นศูนย์จะข้ามค่าระหว่างทาง",
+      "สลับ C ที่แต่ละระยะเวลา แถบจะกว้างเท่ากันใน 120ms หรือหนึ่งวินาที หากลดการเคลื่อนไหวจะเปลี่ยนทันที",
+      "รอแถบหยุดก่อนจับเวลาขากลับ การย้อนระหว่างทางอาจทำให้ขากลับสั้นลง"
+    ]
+  },
+  {
+    "id": "transition-delay",
+    "values": [
+      "500ms",
+      "-500ms",
+      "0s"
+    ],
+    "before": "500ms",
+    "after": "-500ms",
+    "classes": "(transition-delay:-500ms)",
+    "html": "<label><input type=\"checkbox\"> D</label><div class=\"sample\">D</div>",
+    "css": "div { width:36px; text-align:center; line-height:36px; background:#bde4fb; color:#173554; translate:0; transition-property:translate; transition-duration:1s; transition-timing-function:linear; } label:has(:checked) + div { translate:120px; } @media (prefers-reduced-motion:reduce) { div { transition-property:none; } }",
+    "related": [
+      "transition-duration",
+      "animation-delay",
+      "transition-property"
+    ],
+    "en": [
+      "Transition-delay can postpone a change or start it partway through. Both signs use the original transition duration.",
+      "Check D. A positive half second adds a wait. A negative half second starts this one-second slide 60px along its path. Reduced motion skips both.",
+      "If the negative offset consumes the full duration, there is no remaining motion to observe."
+    ],
+    "tw": [
+      "transition-delay 能延後變化或讓它從中途開始。正負延遲都以原本的轉場時長為基礎。",
+      "勾選 D。正半秒會增加等待時間。負半秒會讓這段一秒的滑動從 60px 處開始。減少動態效果時兩者都會跳過。",
+      "若負偏移量用完整段時長，畫面就不會再有移動。"
+    ],
+    "cn": [
+      "transition-delay 能推迟变化或让它从中途开始。正负延迟都以原来的过渡时长为基础。",
+      "勾选 D。正半秒会增加等待时间。负半秒会让这段一秒的滑动从 60px 处开始。减少动态效果时两者都跳过。",
+      "若负偏移量用完整段时长，画面就不会再有移动。"
+    ],
+    "ja": [
+      "transition-delay は変化を遅らせたり途中から始めたりします。どちらも元の所要時間が基準です。",
+      "D を選びます。正の 0.5 秒では待ち時間が入り、負の 0.5 秒では 1 秒の移動が 60px 進んだ位置から始まります。動きを抑える設定では両方を省きます。",
+      "負の値で全時間を使い切ると動きは残りません。"
+    ],
+    "ko": [
+      "transition-delay는 변화를 늦추거나 중간에서 시작합니다. 양수와 음수 모두 원래 전환 시간을 기준으로 합니다.",
+      "D를 체크하세요. 양수 0.5초는 대기를 더하고 음수 0.5초는 1초 이동을 60px 지점에서 시작합니다. 동작 줄이기 설정에서는 둘 다 건너뜁니다.",
+      "음수 지연이 전체 시간을 소진하면 관찰할 움직임이 남지 않습니다."
+    ],
+    "th": [
+      "transition-delay เลื่อนเวลาเริ่มหรือเริ่มกลางทางได้ ทั้งค่าบวกและลบอิงระยะเวลาเดิม",
+      "ติ๊ก D ค่าบวกครึ่งวินาทีเพิ่มเวลารอ ค่าลบครึ่งวินาทีทำให้การเลื่อนหนึ่งวินาทีเริ่มที่ 60px การลดการเคลื่อนไหวจะข้ามทั้งสองแบบ",
+      "ถ้าค่าลบกินเวลาทั้งหมดจะไม่มีการเคลื่อนไหวให้เห็น"
+    ]
+  },
+  {
+    "id": "transition-timing-function",
+    "values": [
+      "ease-in",
+      "ease-out",
+      "linear",
+      "ease-in-out"
+    ],
+    "before": "ease-in",
+    "after": "ease-out",
+    "classes": "(transition-timing-function:ease-out)",
+    "html": "<label><input type=\"checkbox\"> E</label><b class=\"sample\">E</b><i>F</i>",
+    "css": "b, i { display:block; width:28px; text-align:center; color:white; background:#246b9b; translate:0; transition-property:translate; transition-duration:1.2s; } i { background:#805598; transition-timing-function:linear; } label:has(:checked) ~ :is(b,i) { translate:140px; } @media (prefers-reduced-motion:reduce) { b,i { transition-duration:0s; } }",
+    "related": [
+      "transition-duration",
+      "animation-timing-function",
+      "translate"
+    ],
+    "en": [
+      "Transition-timing-function controls how quickly a value progresses within a fixed duration. Compare it with a linear reference.",
+      "Toggle E. Ease-in trails F at first. Ease-out pulls ahead. Both finish after 1.2 seconds unless reduced motion skips playback.",
+      "Wait for both markers to settle between trials. Changing duration as well would make their separation harder to interpret."
+    ],
+    "tw": [
+      "transition-timing-function 控制固定時長內數值變化的速度。可和等速移動的參照物比較。",
+      "切換 E。ease-in 起初落後 F，ease-out 則會超前。兩者都在 1.2 秒後完成，除非啟用減少動態效果而跳過播放。",
+      "每次試驗後等兩個標記停穩。若同時改動時長，就很難解讀間距變化。"
+    ],
+    "cn": [
+      "transition-timing-function 控制固定时长内数值变化的速度。可以和匀速移动的参照物比较。",
+      "切换 E。ease-in 起初落后 F，ease-out 则会超前。两者都在 1.2 秒后完成，除非开启减少动态效果而跳过播放。",
+      "每次试验后等两个标记停稳。若同时改动时长，就很难解读间距变化。"
+    ],
+    "ja": [
+      "transition-timing-function は一定時間の中で値が進む速さを決めます。等速の目印と比べられます。",
+      "E を切り替えます。ease-in は最初 F より遅れ、ease-out は先行します。動きを抑える設定で省略しなければ両方とも 1.2 秒で終わります。",
+      "毎回両方が止まるまで待ちます。所要時間も変えると差の原因が分かりにくくなります。"
+    ],
+    "ko": [
+      "transition-timing-function은 정해진 시간 안에서 값이 진행하는 속도를 정합니다. 등속 이동과 비교하세요.",
+      "E를 전환하세요. 처음에 ease-in은 F보다 뒤처지고 ease-out은 앞섭니다. 동작 줄이기로 건너뛰지 않으면 둘 다 1.2초 뒤에 끝납니다.",
+      "실험 사이에 두 표식이 모두 멈출 때까지 기다리세요. 시간까지 바꾸면 간격을 해석하기 어렵습니다."
+    ],
+    "th": [
+      "transition-timing-function ควบคุมอัตราการเปลี่ยนค่าภายในเวลาคงที่ ลองเทียบกับตัวชี้ที่เคลื่อนด้วยความเร็วคงที่",
+      "สลับ E ช่วงแรก ease-in จะตามหลัง F ส่วน ease-out จะนำหน้า ทั้งคู่จบใน 1.2 วินาทีเว้นแต่เปิดลดการเคลื่อนไหว",
+      "รอให้ทั้งสองหยุดก่อนลองรอบถัดไป หากเปลี่ยนระยะเวลาด้วยจะแยกสาเหตุของระยะห่างได้ยาก"
+    ]
+  }
+]

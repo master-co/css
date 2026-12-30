@@ -1,0 +1,39 @@
+import Diagram from '~/site/content/learn-css/components/Diagram.astro'
+import Example from '~/site/content/learn-css/components/Example.astro'
+import Lab from '~/site/content/learn-css/components/Lab.svelte'
+
+Give the outer card a radius and a shadow. Put `overflow: hidden` on an inner wrapper that inherits the radius. Let the shadow extend outside the card and crop the image inside it.
+
+On a block box, `overflow` controls what happens beyond its padding box. With both axes set to `visible`, the content can paint outside. Both `hidden` and `clip` crop it. Only `hidden` allows programmatic scrolling of the two. Choose `auto` for scrollbars as needed or `scroll` to request them even when content fits.
+
+## Find the first clipping edge \{#mechanism\}
+
+Temporarily toggle overflow on each ancestor. When the missing edge returns, inspect that box. Check `clip-path` and paint containment too. Increasing z-index changes paint order and cannot extend the clip.
+
+If the ancestor is a carousel that must scroll, keep its overflow. Add space inside the scrolling area for the blur and offset. Test the first and last cards as well as the middle ones.
+
+<Diagram lesson="overflow" title="Where the clip belongs" alt="A tight ancestor cuts the left shadow at the card edge. On the right the clip lies inside the shadow." caption="A box can paint its own outer shadow even when it clips its children. An ancestor can still cut that shadow off." />
+
+## Try it \{#try\}
+
+<Lab client:visible lesson="overflow" title="Where the clip belongs" caption="Switch the tight outer wrapper to visible. The image stays rounded while the shadow extends past its edge." />
+
+## Native CSS \{#css\}
+
+<Example lesson="overflow" native />
+
+## Master CSS \{#master-example\}
+
+Use `r(12)` and a shadow on the outer card. Use `(border-radius:inherit) overflow-hidden` inside. The example spells out the shadow so you can compare its exact dimensions.
+
+<Example lesson="overflow" />
+
+Tab through the card. Keep focus outlines and floating controls outside the clipped layer if the crop hides them.
+
+## Related reading \{#related\}
+
+- [Why is z-index not working?](/learn-css/z-index)
+- [Learn CSS](/learn-css)
+- [Declarations](/reference/rules/declarations)
+- [Install Master CSS](/guide/installation)
+- [CSS specification](https://www.w3.org/TR/css-overflow-3/#overflow-properties)

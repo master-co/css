@@ -1,0 +1,486 @@
+[
+  {
+    "id": "transform",
+    "values": [
+      "translateX(56px) rotate(45deg)",
+      "rotate(45deg) translateX(56px)",
+      "none"
+    ],
+    "before": "translateX(56px) rotate(45deg)",
+    "after": "rotate(45deg) translateX(56px)",
+    "classes": "(transform:rotate(45deg)_translateX(56px))",
+    "html": "<div><b class=\"sample\">A</b></div>",
+    "css": "div { margin:16px; width:36px; outline:1px dashed #7599b6; } b { display:block; text-align:center; line-height:36px; background:#bce1ff; color:#173e68; }",
+    "related": [
+      "transform-origin",
+      "rotate",
+      "translate"
+    ],
+    "en": [
+      "Transform combines functions in order. Rotating the coordinate system changes the direction of a following translation.",
+      "Swap the functions. A moves from the right of the dashed square to its lower right. The 56px translation now follows a tilted x-axis.",
+      "Transforms preserve the original layout slot. Reserve space separately if the moved box overlaps its neighbors."
+    ],
+    "tw": [
+      "transform 依序組合函式。先旋轉座標系統會改變後續平移的方向。",
+      "對調兩個函式。A 從虛線框右側移到右下方，因為 56px 的平移現在沿著傾斜的 x 軸進行。",
+      "變形會保留原本的排版位置。若移動後蓋到鄰近元素，請另留空間。"
+    ],
+    "cn": [
+      "transform 按顺序组合函数。先旋转坐标系会改变后续平移的方向。",
+      "对调两个函数。A 从虚线框右侧移到右下方，因为 56px 的平移现在沿着倾斜的 x 轴进行。",
+      "变换会保留原来的布局位置。若移动后盖住相邻元素，请另留空间。"
+    ],
+    "ja": [
+      "transform は関数を順に組み合わせます。座標系を先に回転すると続く移動の向きが変わります。",
+      "関数の順番を入れ替えます。56px の移動が傾いた x 軸に沿うため、A は破線の右から右下へ移ります。",
+      "変形前の配置領域は残ります。隣と重なる場合は別途空間を確保します。"
+    ],
+    "ko": [
+      "transform은 함수를 순서대로 합칩니다. 좌표계를 먼저 회전하면 다음 이동 방향이 바뀝니다.",
+      "함수 순서를 바꾸세요. 기울어진 x축을 따라 56px 이동하므로 A가 점선 오른쪽에서 오른쪽 아래로 갑니다.",
+      "변환 전 공간은 그대로 남습니다. 이동한 상자가 이웃과 겹치면 공간을 따로 확보하세요."
+    ],
+    "th": [
+      "transform รวมฟังก์ชันตามลำดับ การหมุนระบบพิกัดก่อนจะเปลี่ยนทิศทางการเลื่อนที่ตามมา",
+      "สลับฟังก์ชัน A จะย้ายจากขวาของกรอบเส้นประไปทางขวาล่าง เพราะระยะ 56px วัดตามแกน x ที่เอียงแล้ว",
+      "ตำแหน่งเดิมในผังยังถูกจองไว้ หากกล่องทับกล่องข้างเคียงให้เว้นพื้นที่เพิ่ม"
+    ]
+  },
+  {
+    "id": "transform-origin",
+    "values": [
+      "center",
+      "left center",
+      "top left",
+      "50% 100%"
+    ],
+    "before": "center",
+    "after": "left center",
+    "classes": "(transform-origin:left_center)",
+    "html": "<div><b class=\"sample\">→</b></div>",
+    "css": "div { width:128px; margin:40px 12px; outline:1px dashed #719bc0; } b { display:block; transform:rotate(20deg); background:#c5e6ff; color:#173857; text-align:right; font:24px/32px sans-serif; }",
+    "related": [
+      "transform",
+      "rotate",
+      "perspective-origin"
+    ],
+    "en": [
+      "Transform-origin chooses the pivot for rotation and scaling. Moving it changes which point stays fixed.",
+      "Switch from center to left center. The arrow keeps its 20° tilt, but the midpoint of its left edge now touches the original edge.",
+      "A pure translation looks identical at either origin. Use rotation to locate a suspected pivot."
+    ],
+    "tw": [
+      "transform-origin 選擇旋轉和縮放的支點。移動支點可以改變哪一點保持不動。",
+      "從 center 切到 left center。箭頭仍傾斜 20°，但左邊緣的中點現在貼著原本的左邊緣。",
+      "單純平移時，兩種原點看起來相同。想確認支點位置，可用旋轉測試。"
+    ],
+    "cn": [
+      "transform-origin 选择旋转和缩放的支点。移动支点可以改变哪个点保持不动。",
+      "从 center 切到 left center。箭头仍倾斜 20°，但左边缘的中点现在贴着原来的左边缘。",
+      "单纯平移时，两种原点看起来相同。想确认支点位置，可用旋转测试。"
+    ],
+    "ja": [
+      "transform-origin は回転や拡大縮小の支点を決めます。移すと固定される点が変わります。",
+      "center を left center に変えます。矢印の傾きは 20° のまま、左辺の中点が元の左辺に接します。",
+      "平行移動だけではどちらの原点でも同じ見た目です。支点を調べるには回転させます。"
+    ],
+    "ko": [
+      "transform-origin은 회전과 크기 조절의 중심점을 정합니다. 중심을 옮기면 고정되는 점이 바뀝니다.",
+      "center에서 left center로 바꾸세요. 화살표는 20°를 유지하지만 왼쪽 변의 중점이 원래 변에 닿습니다.",
+      "평행 이동만 하면 어느 원점이든 똑같아 보입니다. 회전시켜 중심점을 확인하세요."
+    ],
+    "th": [
+      "transform-origin กำหนดจุดหมุนและจุดอ้างอิงในการย่อขยาย การย้ายจุดนี้เปลี่ยนตำแหน่งที่อยู่นิ่ง",
+      "เปลี่ยน center เป็น left center ลูกศรยังเอียง 20° แต่จุดกึ่งกลางด้านซ้ายจะสัมผัสขอบเดิม",
+      "การเลื่อนอย่างเดียวให้ภาพเหมือนกันทั้งสองจุด ลองหมุนเพื่อตรวจตำแหน่งจุดหมุน"
+    ]
+  },
+  {
+    "id": "transform-box",
+    "values": [
+      "view-box",
+      "fill-box",
+      "border-box"
+    ],
+    "before": "view-box",
+    "after": "fill-box",
+    "classes": "(transform-box:fill-box)",
+    "html": "<svg width=\"180\" height=\"100\" viewBox=\"0 0 180 100\"><rect x=\"16\" y=\"30\" width=\"40\" height=\"40\" fill=\"#ddedf7\"/><rect class=\"sample\" x=\"16\" y=\"30\" width=\"40\" height=\"40\" fill=\"#327dab\"/></svg>",
+    "css": ".sample { transform-origin:center; transform:rotate(180deg); }",
+    "related": [
+      "transform-origin",
+      "transform",
+      "fill"
+    ],
+    "en": [
+      "Transform-box selects the reference rectangle for a transform. In SVG the viewport and the painted shape may have different centers.",
+      "At view-box, a half turn moves the blue square across the canvas. Fill-box centers the rotation on the square itself, covering the pale copy.",
+      "Setting the origin to center is only half the setup. Check which box supplies that center."
+    ],
+    "tw": [
+      "transform-box 選擇變形的參照矩形。SVG 的檢視區和圖形可能有不同中心。",
+      "選擇 view-box，旋轉半圈會讓藍色方塊移到畫布另一側。fill-box 則以方塊自身為中心旋轉，蓋住淺色副本。",
+      "把原點設為 center 只完成一半。還要檢查中心是以哪個框計算。"
+    ],
+    "cn": [
+      "transform-box 选择变换的参考矩形。SVG 视口和图形可能有不同的中心。",
+      "选择 view-box，旋转半圈会让蓝色方块移到画布另一侧。fill-box 则以方块自身为中心旋转，盖住浅色副本。",
+      "把原点设为 center 只完成一半。还要检查中心是以哪个框计算。"
+    ],
+    "ja": [
+      "transform-box は変形の基準となる矩形を選びます。SVG の表示領域と図形の中心は異なることがあります。",
+      "view-box では半回転で青い正方形が反対側に移ります。fill-box では図形自身の中心で回り、淡い複製に重なります。",
+      "原点を center にしたら、どの箱の中心かも確認します。"
+    ],
+    "ko": [
+      "transform-box는 변환의 기준 사각형을 고릅니다. SVG의 뷰포트와 도형의 중심은 다를 수 있습니다.",
+      "view-box에서는 반 바퀴 돌면 파란 사각형이 반대편으로 갑니다. fill-box에서는 사각형 자체의 중심으로 회전해 옅은 복사본을 덮습니다.",
+      "원점을 center로 설정한 뒤 어느 상자의 중심인지도 확인하세요."
+    ],
+    "th": [
+      "transform-box เลือกสี่เหลี่ยมอ้างอิงสำหรับการแปลง ใน SVG จุดกลางของพื้นที่แสดงผลกับรูปทรงอาจต่างกัน",
+      "ที่ view-box การหมุนครึ่งรอบย้ายสี่เหลี่ยมสีน้ำเงินไปอีกฝั่ง เมื่อใช้ fill-box จะหมุนรอบตัวเองและทับสำเนาสีอ่อน",
+      "หลังตั้งจุดกำเนิดเป็น center ให้ตรวจด้วยว่าเป็นศูนย์กลางของกล่องใด"
+    ]
+  },
+  {
+    "id": "transform-style",
+    "values": [
+      "flat",
+      "preserve-3d"
+    ],
+    "before": "flat",
+    "after": "preserve-3d",
+    "classes": "(transform-style:preserve-3d)",
+    "html": "<section><div class=\"sample\"><b>A</b></div></section>",
+    "css": "section { margin:20px; perspective:400px; width:120px; } div { background:#d6e9fc; transform:rotateY(50deg); padding:12px; } b { display:block; background:#316f9c; color:white; text-align:center; line-height:52px; transform:translateZ(40px); }",
+    "related": [
+      "perspective",
+      "transform",
+      "opacity"
+    ],
+    "en": [
+      "Transform-style determines whether children retain depth in a shared 3D scene. Set it on the intermediate container.",
+      "Enable preserve-3d. A projects to the right of the tilted panel because its 40px displacement toward the viewer survives the parent rotation.",
+      "Some grouping effects force flattening. Inspect intermediate containers for opacity below 1 and overflow set to hidden."
+    ],
+    "tw": [
+      "transform-style 決定子元素能否在共用的 3D 場景中保留深度。請設在中間容器上。",
+      "啟用 preserve-3d。A 朝觀察者移動的 40px 深度在父層旋轉時得以保留，因此 A 向傾斜面板的右方突出。",
+      "部分群組效果會強制平面化。檢查中間容器是否有低於 1 的 opacity 或設為 hidden 的 overflow。"
+    ],
+    "cn": [
+      "transform-style 决定子元素能否在共享的 3D 场景中保留深度。请设在中间容器上。",
+      "启用 preserve-3d。A 朝观察者移动的 40px 深度在父层旋转时得以保留，因此 A 向倾斜面板的右方突出。",
+      "部分分组效果会强制扁平化。检查中间容器是否有低于 1 的 opacity 或设为 hidden 的 overflow。"
+    ],
+    "ja": [
+      "transform-style は子要素が共通の 3D 空間で奥行きを保つか決めます。中間のコンテナーに指定します。",
+      "preserve-3d を有効にします。手前への 40px の移動が親の回転でも保たれ、A が傾いた板の右に張り出します。",
+      "平面化を強制する効果があります。途中の要素で opacity が 1 未満か、overflow が hidden かを調べます。"
+    ],
+    "ko": [
+      "transform-style은 자식이 공통 3D 공간에서 깊이를 유지할지 정합니다. 중간 컨테이너에 지정하세요.",
+      "preserve-3d를 켜면 앞쪽 40px 이동이 부모의 회전에도 유지되어 A가 기울어진 판 오른쪽으로 튀어나옵니다.",
+      "일부 효과는 평면화를 강제합니다. 중간 요소의 opacity가 1 미만이거나 overflow가 hidden인지 확인하세요."
+    ],
+    "th": [
+      "transform-style กำหนดว่าลูกจะคงความลึกในพื้นที่ 3D ร่วมกันหรือไม่ ให้ตั้งบนกล่องชั้นกลาง",
+      "เปิด preserve-3d ระยะยื่นเข้าหาผู้ดู 40px ยังคงอยู่เมื่อกล่องแม่หมุน A จึงยื่นไปทางขวาของแผ่นเอียง",
+      "บางเอฟเฟกต์บังคับให้ภาพแบน ตรวจว่าองค์ประกอบระหว่างทางมี opacity ต่ำกว่า 1 หรือ overflow เป็น hidden หรือไม่"
+    ]
+  },
+  {
+    "id": "perspective",
+    "values": [
+      "none",
+      "180px",
+      "800px"
+    ],
+    "before": "none",
+    "after": "180px",
+    "classes": "(perspective:180px)",
+    "html": "<div class=\"sample\"><b>A</b></div>",
+    "css": "div { margin:20px; width:124px; } b { display:block; text-align:center; line-height:72px; background:#c2e3fb; color:#163b5a; transform:rotateY(48deg); }",
+    "related": [
+      "perspective-origin",
+      "transform-style",
+      "transform"
+    ],
+    "en": [
+      "Perspective sets a viewing distance for transformed children. A shorter distance makes differences in depth more pronounced.",
+      "Apply 180px to the parent. The near edge of the rotated card becomes taller than the far edge, revealing a trapezoid.",
+      "A flat child with no depth difference may look unchanged. Rotate around the x or y axis to reveal the perspective."
+    ],
+    "tw": [
+      "perspective 設定觀看變形子元素的距離。距離越短，深度差異越明顯。",
+      "在父元素套用 180px。旋轉卡片的近側邊緣比遠側高，呈現梯形。",
+      "沒有深度差異的平面子元素看起來可能不變。繞 x 或 y 軸旋轉就能看出透視。"
+    ],
+    "cn": [
+      "perspective 设置观看变换后子元素的距离。距离越短，深度差异越明显。",
+      "在父元素上应用 180px。旋转卡片的近侧边缘比远侧高，呈现梯形。",
+      "没有深度差异的平面子元素看起来可能不变。绕 x 或 y 轴旋转就能看出透视。"
+    ],
+    "ja": [
+      "perspective は変形された子要素を見る距離を指定します。短いほど奥行きの差が強調されます。",
+      "親に 180px を適用します。回転したカードの手前の辺が奥の辺より長くなり、台形に見えます。",
+      "奥行きに差がない平面では変化が見えないことがあります。x 軸か y 軸を中心に回転させます。"
+    ],
+    "ko": [
+      "perspective는 변환된 자식을 바라보는 거리를 정합니다. 거리가 짧을수록 깊이 차이가 두드러집니다.",
+      "부모에 180px를 적용하세요. 회전한 카드의 가까운 변이 먼 변보다 길어져 사다리꼴로 보입니다.",
+      "깊이 차이가 없는 평면은 그대로 보일 수 있습니다. x축이나 y축을 중심으로 회전해 원근감을 확인하세요."
+    ],
+    "th": [
+      "perspective กำหนดระยะมององค์ประกอบลูกที่แปลงรูป ยิ่งระยะสั้น ความต่างของความลึกยิ่งชัด",
+      "ตั้ง 180px บนกล่องแม่ ขอบใกล้ของการ์ดที่หมุนจะสูงกว่าขอบไกลจึงเห็นเป็นรูปสี่เหลี่ยมคางหมู",
+      "แผ่นเรียบที่ไม่มีความต่างด้านความลึกอาจดูเหมือนเดิม ลองหมุนรอบแกน x หรือ y เพื่อดูมิติ"
+    ]
+  },
+  {
+    "id": "perspective-origin",
+    "values": [
+      "left center",
+      "right center",
+      "center"
+    ],
+    "before": "left center",
+    "after": "right center",
+    "classes": "(perspective-origin:right_center)",
+    "html": "<div class=\"sample\"><span>A</span></div>",
+    "css": "div { width:132px; margin:24px 32px; perspective:300px; position:relative; } div::after { content:''; position:absolute; inset:-16px 0; border-inline:1px dashed #547995; } span { display:block; line-height:64px; background:#cde9fc; color:#193654; text-align:center; transform:translateZ(48px); }",
+    "related": [
+      "perspective",
+      "transform-origin",
+      "translate"
+    ],
+    "en": [
+      "Perspective-origin places the viewer relative to the parent. Objects closer to the viewer expand away from this point.",
+      "Move the viewpoint from left to right. The enlarged panel now aligns with the dashed right edge and extends to the left.",
+      "The property needs perspective on the same container. To move a rotation pivot instead, change transform-origin on the rotating element."
+    ],
+    "tw": [
+      "perspective-origin 決定觀察者相對於父元素的位置。靠近觀察者的物件會從這個點向外放大。",
+      "把視點由左移到右。放大的面板現在對齊右側虛線，並向左延伸。",
+      "請在同一個容器設定 perspective。若要移動旋轉支點，請在旋轉元素上調整 transform-origin。"
+    ],
+    "cn": [
+      "perspective-origin 决定观察者相对于父元素的位置。靠近观察者的物体会从这个点向外放大。",
+      "把视点由左移到右。放大的面板现在对齐右侧虚线，并向左延伸。",
+      "请在同一容器上设置 perspective。若要移动旋转支点，请在旋转元素上调整 transform-origin。"
+    ],
+    "ja": [
+      "perspective-origin は親に対する視点の位置を決めます。手前の物体はそこから外へ広がります。",
+      "視点を左から右へ移します。拡大した板は右の破線に揃い、左に張り出します。",
+      "同じコンテナーに perspective が必要です。回転の支点を動かすには回転する要素の transform-origin を変えます。"
+    ],
+    "ko": [
+      "perspective-origin은 부모를 기준으로 시점의 위치를 정합니다. 앞쪽 물체는 이 점에서 바깥으로 커집니다.",
+      "시점을 왼쪽에서 오른쪽으로 옮기세요. 확대된 패널이 오른쪽 점선에 맞춰지고 왼쪽으로 뻗습니다.",
+      "같은 컨테이너에 perspective가 필요합니다. 회전 중심을 옮기려면 회전 요소의 transform-origin을 바꾸세요."
+    ],
+    "th": [
+      "perspective-origin ระบุตำแหน่งผู้มองเทียบกับกล่องแม่ วัตถุที่ใกล้จะขยายออกจากจุดนี้",
+      "ย้ายจุดมองจากซ้ายไปขวา แผ่นที่ขยายจะชิดเส้นประทางขวาและยื่นไปทางซ้าย",
+      "ต้องมี perspective บนกล่องเดียวกัน หากต้องการย้ายจุดหมุน ให้เปลี่ยน transform-origin บนองค์ประกอบที่หมุน"
+    ]
+  },
+  {
+    "id": "rotate",
+    "values": [
+      "0deg",
+      "90deg",
+      ".5turn",
+      "y 45deg"
+    ],
+    "before": "0deg",
+    "after": "90deg",
+    "classes": "(rotate:90deg)",
+    "html": "<span class=\"sample\">→</span>",
+    "css": "span { display:inline-block; margin:12px; font-size:40px; line-height:1; transform:scale(1.2); }",
+    "related": [
+      "transform-origin",
+      "translate",
+      "scale"
+    ],
+    "en": [
+      "Rotate turns an element independently of its transform list. A single angle rotates in the plane of the screen.",
+      "Choose 90deg. In this left-to-right example the arrow points down. Its existing 1.2 scale still applies.",
+      "Ordinary inline text cannot be transformed this way. Make the arrow an inline-block so it has a transformable box."
+    ],
+    "tw": [
+      "rotate 可獨立於 transform 清單旋轉元素。單一角度會在螢幕平面上旋轉。",
+      "選擇 90deg。在這個由左向右的範例中，箭頭會朝下，原有的 1.2 倍縮放仍生效。",
+      "一般行內文字無法直接這樣變形。把箭頭設為 inline-block，讓它有可變形的框。"
+    ],
+    "cn": [
+      "rotate 可独立于 transform 列表旋转元素。单个角度会在屏幕平面上旋转。",
+      "选择 90deg。在这个从左向右的示例中，箭头会朝下，原有的 1.2 倍缩放仍生效。",
+      "普通行内文字无法直接这样变换。将箭头设为 inline-block，使它拥有可变换的框。"
+    ],
+    "ja": [
+      "rotate は transform のリストとは独立して要素を回転させます。角度一つで画面の平面内を回転します。",
+      "90deg を選ぶと左から右へ書くこの例では矢印が下を向きます。元の 1.2 倍の拡大も残ります。",
+      "通常のインライン文字は変形できません。矢印を inline-block にして変形できる箱を作ります。"
+    ],
+    "ko": [
+      "rotate는 transform 목록과 별도로 요소를 회전합니다. 각도 하나를 주면 화면 평면에서 돌아갑니다.",
+      "90deg를 고르면 왼쪽에서 오른쪽으로 쓰는 이 예에서 화살표가 아래를 향합니다. 기존 1.2배 확대도 유지됩니다.",
+      "일반 인라인 텍스트는 이렇게 변환할 수 없습니다. 화살표에 inline-block을 지정해 변환 가능한 상자를 만드세요."
+    ],
+    "th": [
+      "rotate หมุนองค์ประกอบแยกจากรายการ transform มุมเดียวจะหมุนในระนาบหน้าจอ",
+      "เลือก 90deg ในตัวอย่างที่เขียนจากซ้ายไปขวานี้ลูกศรจะชี้ลง การขยายเดิม 1.2 เท่ายังทำงาน",
+      "ข้อความอินไลน์ปกติแปลงแบบนี้ไม่ได้ ให้กำหนดลูกศรเป็น inline-block เพื่อให้มีกล่องที่แปลงได้"
+    ]
+  },
+  {
+    "id": "scale",
+    "values": [
+      "1",
+      "1.5 1",
+      "0.5",
+      "none"
+    ],
+    "before": "1",
+    "after": "1.5 1",
+    "classes": "(scale:1.5_1)",
+    "html": "<section><div class=\"sample\">A</div></section>",
+    "css": "section { width:96px; margin:12px; outline:2px dashed #678cad; } div { text-align:center; line-height:56px; color:#183554; background:rgb(110 180 230 / .5); transform-origin:left; }",
+    "related": [
+      "transform-origin",
+      "width",
+      "transform"
+    ],
+    "en": [
+      "Scale resizes the rendered box around its origin. With two factors the first controls width and the second height.",
+      "Choose 1.5 1. The box grows rightward from 96px to 144px while its height stays at 56px. The letter widens too.",
+      "To keep letter shapes intact when expanding a panel, change its width or scale a separate background layer."
+    ],
+    "tw": [
+      "scale 以原點為基準縮放繪製出的框。兩個倍率依序控制寬度和高度。",
+      "選擇 1.5 1。框向右從 96px 伸展到 144px，高度仍是 56px。字母也會變寬。",
+      "面板放大時若要保持字形，請改變寬度或單獨縮放背景圖層。"
+    ],
+    "cn": [
+      "scale 以原点为基准缩放绘制出的框。两个倍率依次控制宽度和高度。",
+      "选择 1.5 1。框向右从 96px 伸展到 144px，高度仍是 56px。字母也会变宽。",
+      "面板放大时若要保持字形，请改变宽度或单独缩放背景图层。"
+    ],
+    "ja": [
+      "scale は原点を基準に描画された箱を拡大縮小します。倍率を二つ書くと幅、高さの順です。",
+      "1.5 1 を選ぶと幅は右へ 96px から 144px に伸び、高さは 56px のままです。文字も横に伸びます。",
+      "文字の形を保つにはパネルの幅を変えるか背景の層だけを拡大します。"
+    ],
+    "ko": [
+      "scale은 원점을 기준으로 그려진 상자를 확대하거나 축소합니다. 두 배율은 각각 너비와 높이를 조절합니다.",
+      "1.5 1을 선택하면 오른쪽으로 96px에서 144px까지 늘고 높이는 56px로 유지됩니다. 글자도 넓어집니다.",
+      "글자 모양을 유지하면서 패널을 늘리려면 너비를 바꾸거나 배경 레이어만 확대하세요."
+    ],
+    "th": [
+      "scale ย่อขยายกล่องที่วาดรอบจุดกำเนิด ตัวคูณสองค่าควบคุมความกว้างและความสูงตามลำดับ",
+      "เลือก 1.5 1 กล่องขยายไปทางขวาจาก 96px เป็น 144px โดยยังสูง 56px ตัวอักษรก็กว้างขึ้น",
+      "หากต้องการคงรูปตัวอักษรขณะขยายแผง ให้เปลี่ยนความกว้างหรือขยายเฉพาะชั้นพื้นหลัง"
+    ]
+  },
+  {
+    "id": "translate",
+    "values": [
+      "0",
+      "50%",
+      "12px 4px",
+      "none"
+    ],
+    "before": "0",
+    "after": "50%",
+    "classes": "(translate:50%)",
+    "html": "<section><div class=\"sample\">A</div></section>",
+    "css": "section { width:180px; background:#e0eefa; } div { width:80px; line-height:48px; text-align:center; background:#246e9d; color:white; }",
+    "related": [
+      "transform-box",
+      "position",
+      "left"
+    ],
+    "en": [
+      "Translate offsets a box without rearranging its neighbors. A horizontal percentage uses the width of its own reference box.",
+      "Select 50%. A shifts by 40px, half its 80px width. The 180px track does not determine the distance.",
+      "For absolute centering, position the element at 50% of its container first, then translate it back by half its own width."
+    ],
+    "tw": [
+      "translate 能平移框而不重排鄰近元素。水平百分比依自身參照框的寬度計算。",
+      "選擇 50%。A 移動了 40px，正好是自身寬度 80px 的一半。180px 的軌道不影響這段距離。",
+      "使用絕對定位來置中時，先定位到容器的 50%，再往回平移自身寬度的一半。"
+    ],
+    "cn": [
+      "translate 能平移框而不重排相邻元素。水平百分比按自身参考框的宽度计算。",
+      "选择 50%。A 移动了 40px，正好是自身宽度 80px 的一半。180px 的轨道不影响这段距离。",
+      "使用绝对定位来居中时，先定位到容器的 50%，再往回平移自身宽度的一半。"
+    ],
+    "ja": [
+      "translate は隣の配置を変えずに箱を移動します。横方向の割合は自身の基準ボックスの幅を使います。",
+      "50% を選ぶと A 自身の幅 80px の半分、40px だけ移動します。幅 180px のレールは距離に影響しません。",
+      "絶対配置で中央に置くには容器の 50% の位置から自身の幅の半分だけ戻します。"
+    ],
+    "ko": [
+      "translate는 이웃을 재배치하지 않고 상자를 이동합니다. 가로 백분율은 자체 기준 상자의 너비로 계산합니다.",
+      "50%를 선택하면 A의 너비 80px의 절반인 40px 이동합니다. 180px 트랙은 거리에 영향을 주지 않습니다.",
+      "절대 위치로 가운데에 놓으려면 컨테이너의 50% 위치에서 자체 너비의 절반만큼 되돌리세요."
+    ],
+    "th": [
+      "translate เลื่อนกล่องโดยไม่จัดวางเพื่อนบ้านใหม่ ค่าร้อยละแนวนอนอิงความกว้างของกล่องอ้างอิงของตัวเอง",
+      "เลือก 50% แล้ว A เลื่อน 40px ซึ่งเป็นครึ่งหนึ่งของความกว้าง 80px ความกว้างราง 180px ไม่มีผลต่อระยะนี้",
+      "หากจัดกึ่งกลางด้วยตำแหน่งสัมบูรณ์ ให้วางที่ 50% ของกล่องบรรจุก่อนแล้วเลื่อนกลับครึ่งหนึ่งของความกว้างตัวเอง"
+    ]
+  },
+  {
+    "id": "will-change",
+    "values": [
+      "auto",
+      "transform",
+      "opacity",
+      "scroll-position"
+    ],
+    "before": "auto",
+    "after": "transform",
+    "classes": "(will-change:transform)",
+    "html": "<div class=\"sample\"><b>A</b></div><section>B</section>",
+    "css": "div { position:relative; height:24px; } b, section { padding:14px; color:white; } b { position:absolute; z-index:5; background:#30739d; } section { position:relative; z-index:1; width:100px; background:#7b559c; }",
+    "related": [
+      "z-index",
+      "isolation",
+      "transform"
+    ],
+    "en": [
+      "Will-change hints at an upcoming change. Naming transform creates a stacking context even before any movement starts.",
+      "Enable transform as the hint. A now paints under B where they overlap. A’s z-index of 5 is confined to its parent’s new context.",
+      "Extra layers can cost memory. Profile first and remove the hint once the expected change ends."
+    ],
+    "tw": [
+      "will-change 提示即將發生的變化。指定 transform 會在移動前就建立堆疊上下文。",
+      "把 transform 設為提示。重疊處的 A 現在畫在 B 下方，因為 A 的 z-index 5 受限於父元素新建的堆疊上下文。",
+      "額外圖層可能占用記憶體。請先量測效能，並在預期變化結束後移除提示。"
+    ],
+    "cn": [
+      "will-change 提示即将发生的变化。指定 transform 会在移动前就创建层叠上下文。",
+      "把 transform 设为提示。重叠处的 A 现在画在 B 下方，因为 A 的 z-index 5 受限于父元素新建的层叠上下文。",
+      "额外图层可能占用内存。请先测量性能，并在预期变化结束后移除提示。"
+    ],
+    "ja": [
+      "will-change は今後の変化を伝えます。transform を指定すると動き出す前から重ね合わせコンテキストが作られます。",
+      "transform を指定します。A の z-index 5 は親の新しいコンテキストに限られるため、重なる部分では B が手前になります。",
+      "追加のレイヤーはメモリーを使う場合があります。先に計測し、変化が終わったらヒントを外します。"
+    ],
+    "ko": [
+      "will-change는 곧 일어날 변화를 알립니다. transform을 지정하면 움직이기 전부터 쌓임 맥락이 생깁니다.",
+      "transform을 힌트로 주면 겹친 부분에서 A가 B 아래에 그려집니다. A의 z-index 5가 부모의 새 맥락에 갇히기 때문입니다.",
+      "추가 레이어는 메모리를 쓸 수 있습니다. 먼저 성능을 측정하고 변화가 끝나면 힌트를 제거하세요."
+    ],
+    "th": [
+      "will-change บอกใบ้การเปลี่ยนแปลงที่จะเกิดขึ้น ระบุ transform แล้วจะสร้างบริบทการซ้อนก่อนเริ่มเคลื่อน",
+      "เลือก transform เป็นคำใบ้ A จะอยู่ใต้ B ตรงส่วนทับกัน เพราะ z-index 5 ของ A ถูกจำกัดไว้ในบริบทใหม่ของแม่",
+      "ชั้นที่เพิ่มอาจใช้หน่วยความจำ ควรวัดประสิทธิภาพก่อนและเอาคำใบ้ออกหลังการเปลี่ยนแปลงสิ้นสุด"
+    ]
+  }
+]

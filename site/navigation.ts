@@ -1,6 +1,7 @@
 import type { AppNavItem } from '~/site/app-config'
 import IconBrandGithub from '@master/icons-svelte/native/20/soft/brand-github-outline'
 import IconBrandX from '@master/icons-svelte/native/20/soft/brand-x'
+import IconBookOpen from '@master/icons-svelte/native/20/soft/book-open'
 import IconBug from '@master/icons-svelte/native/20/soft/bug'
 import IconComponent from '@master/icons-svelte/native/20/soft/component'
 import IconCompass from '@master/icons-svelte/native/20/soft/compass'
@@ -19,6 +20,7 @@ const discussionsURL = `${repositoryURL}/discussions`
 
 export const primaryNavs = [
   { name: 'Guide', href: '/guide', Icon: IconCompass },
+  { name: 'Learn CSS', href: '/learn-css', Icon: IconBookOpen },
   { name: 'Reference', fullName: 'Reference', href: '/reference', Icon: IconFileText },
   { name: 'UI', href: 'https://ui.master.co', Icon: IconComponent },
   { name: 'Blog', href: 'https://master.co/blog', Icon: IconWriting },
@@ -38,6 +40,7 @@ export const footerNavGroups = [
       { name: 'Guide', href: '/guide' },
       { name: 'Getting Started', href: '/guide/introduction' },
       { name: 'Installation', href: '/guide/installation' },
+      { name: 'Learn CSS', href: '/learn-css' },
       { name: 'Reference', href: '/reference' },
     ]
   },

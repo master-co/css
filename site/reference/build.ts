@@ -1,3 +1,4 @@
+import { articles } from '../learn/catalog'
 import { readFile, readdir, mkdir, rm, access } from 'node:fs/promises'
 import path from 'node:path'
 import { createHash } from 'node:crypto'
@@ -26,6 +27,8 @@ import { createReferenceRenderDocument, referenceRenderVersion, type ReferenceRe
 
 export const digest = (value: string) => createHash('sha256').update(value).digest('hex')
 export { documentHeadings } from './headings'
+import { addLessonSearch } from '../utils/learn-search'
+import { learnLinks } from './learn-links'
 import { documentHeadings } from './headings'
 
 /** Identity URLs stay unprefixed in the catalog; every delivered URL uses this helper. */
@@ -35,9 +38,9 @@ export function referencePath(url: string, locale = 'en') {
 
 export function localizeReferenceMarkdown(markdown: string, locale = 'en') {
   if (locale === 'en') return markdown
-  return transformMarkdownLinks(markdown, url => /^\/(?:reference|guide|benchmarks)(?:\/[^?#]*)?\.md(?=[?#]|$)/.test(url)
+  return transformMarkdownLinks(markdown, url => /^\/(?:reference|guide|learn-css|benchmarks)(?:\/[^?#]*)?\.md(?=[?#]|$)/.test(url)
     ? referencePath(url, locale)
-    : localizePathname(url, { defaultLocale: 'en', locale, locales, localizablePathnameRoots: localizableOrigins['https://css.master.co'], localizableOrigins, localesOfOrigin }))
+    : localizePathname(url, { defaultLocale: 'en', locale, locales, localizablePathnameRoots: [...localizableOrigins['https://css.master.co'], 'learn-css'], localizableOrigins, localesOfOrigin }))
 }
 
 /** Contracts are required catalog inputs, even when an ordinary article would be omitted as a draft. */
@@ -118,8 +121,9 @@ export async function buildReferenceCatalog(siteRoot: string, locale = 'en'): Pr
 export function renderDocumentMarkdown(doc: ReferenceDocument, catalog: ReferenceCatalog, locale = doc.locale ?? catalog.locale ?? 'en') {
   if (locale !== (doc.locale ?? catalog.locale ?? 'en')) throw new Error(`Reference document locale does not match export: ${doc.id} (${locale})`)
   const markdown = localizeReferenceMarkdown(portableMarkdown(doc.markdown), locale)
+  const lessons = learnLinks(doc.id, locale).map(({ title, href }) => '- [' + title + '](' + referencePath(href, locale) + ')')
   const extra = doc.extractionNotes.length ? `\n\n## ${text('exports', 'additional', locale)}\n\n${text('exports', 'additional-body', locale).replace('%%components%%', doc.extractionNotes.join('; '))}` : ''
-  return `# ${doc.title}\n\n${doc.description}\n\n- ID: ${doc.id}\n- Type: ${doc.kind}\n- Canonical: ${referencePath(doc.url, locale)}\n- Version: ${catalog.version}\n- Source revision: ${catalog.revision} (${catalog.sourceState})\n- Source: ${doc.source}\n- Content digest: ${digest(doc.markdown)}\n- Semantic digest: ${catalog.semanticDigest}\n- Language: ${doc.language}\n\n${doc.kind === 'utility' ? `> ${text('exports', 'syntax-note', locale)}\n\n` : ''}${markdown}\n\n## ${text('exports', 'related', locale)}\n\n${doc.related.map(id => `- [${id}](${referencePath(`/reference/${id}.md`, locale)})`).join('\n')}${extra}\n`
+  return `# ${doc.title}\n\n${doc.description}\n\n- ID: ${doc.id}\n- Type: ${doc.kind}\n- Canonical: ${referencePath(doc.url, locale)}\n- Version: ${catalog.version}\n- Source revision: ${catalog.revision} (${catalog.sourceState})\n- Source: ${doc.source}\n- Content digest: ${digest(doc.markdown)}\n- Semantic digest: ${catalog.semanticDigest}\n- Language: ${doc.language}\n\n${doc.kind === 'utility' ? `> ${text('exports', 'syntax-note', locale)}\n\n` : ''}${markdown}\n\n## ${text('exports', 'related', locale)}\n\n${doc.related.map(id => `- [${id}](${referencePath(`/reference/${id}.md`, locale)})`).join('\n')}${lessons.length ? '\n' + lessons.join('\n') : ''}${extra}\n`
 }
 
 /** Development prepares complete local editions; production completeness is enforced before preparation. */
@@ -178,7 +182,7 @@ export async function generateReference(siteRoot: string, searchPages?: Record<s
     else {
       const file = path.join(siteRoot, `public/search/${locale}.json`)
       await mkdir(path.dirname(file), { recursive: true })
-      await writeIfChanged(file, JSON.stringify(merged))
+      await writeIfChanged(file, JSON.stringify(addLessonSearch(merged, locale)))
     }
     const referenceDir = path.join(siteRoot, 'public', ...prefix, 'reference')
     await mkdir(referenceDir, { recursive: true })
@@ -210,6 +214,11 @@ export async function generateReference(siteRoot: string, searchPages?: Record<s
   const currentRoutes = new Set(catalog.documents.map(doc => doc.url))
   const pages = (pageEntries ?? JSON.parse(await readFile(pagesFile, 'utf8').catch(() => '[]'))).filter((page: { pathname: string }) => !page.pathname.startsWith('/reference/') || currentRoutes.has(page.pathname))
   for (const doc of catalog.documents) if (!pages.some((page: { pathname: string }) => page.pathname === doc.url)) pages.push({ pathname: doc.url })
+  const paths = new Set(pages.map((entry: { pathname: string }) => entry.pathname))
+  for (const article of articles) {
+    const pathname = '/learn-css/' + article.id
+    if (!paths.has(pathname)) pages.push({ pathname })
+  }
   await writeIfChanged(pagesFile, JSON.stringify(pages))
   return catalog
 }

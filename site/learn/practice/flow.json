@@ -1,0 +1,176 @@
+[
+  {
+    "id": "margin-collapse",
+    "kind": "principle",
+    "property": "display",
+    "before": "block",
+    "after": "grid",
+    "classes": "grid",
+    "values": [
+      "block",
+      "grid"
+    ],
+    "html": "<section class=\"sample\"><b>A</b><i>B</i></section>",
+    "css": "b,i { display:block; background:#c8e2fd; color:#173552; } b { margin-bottom:24px; } i { margin-top:16px; }",
+    "related": [
+      "margin-bottom",
+      "margin-top",
+      "formatting-context"
+    ],
+    "source": "https://drafts.csswg.org/css2/#collapsing-margins",
+    "title": {
+      "en": "When adjacent margins collapse",
+      "tw": "相鄰外距何時合併？",
+      "cn": "相邻外边距何时合并？",
+      "ja": "隣接するマージンが相殺される条件",
+      "ko": "인접한 마진이 상쇄되는 조건",
+      "th": "เมื่อใดมาร์จินที่ติดกันจึงยุบรวมกัน"
+    },
+    "en": [
+      "Adjoining positive vertical margins in normal block flow can share space. The larger margin determines the separation.",
+      "Measure the gap between A and B. The 24px and 16px margins give 24px in block flow. Grid items keep both margins, giving 40px.",
+      "A new formatting context around both blocks does not automatically separate their adjoining margins. Check the layout used for the children."
+    ],
+    "tw": [
+      "一般區塊排版中，相鄰的正值垂直外距可以共用空間，間隔取較大者。",
+      "量一下 A 和 B。24px 和 16px 的外距在區塊排版留下 24px，改成 Grid 後兩者都保留，合計 40px。",
+      "只在兩個區塊外建立新的格式化上下文，未必能分開它們的相鄰外距。要看子元素的排列方式。"
+    ],
+    "cn": [
+      "普通块布局中，相邻的正垂直外边距可以共用空间，间隔取较大值。",
+      "测量 A 和 B。24px 和 16px 在块布局中留下 24px，换成网格后两者都保留，合计 40px。",
+      "只在两个块外建立新的格式化上下文未必能阻止它们的外边距合并。要看子元素的布局方式。"
+    ],
+    "ja": [
+      "通常のブロック配置では上下の正のマージンが重なり、大きい方の値が間隔になります。",
+      "A と B の間を測ります。24px と 16px のマージンはブロック配置では 24px、グリッドでは両方が残り 40px です。",
+      "親に新しい整形コンテキストを作るだけでは、兄弟間の相殺が続く場合があります。子の配置方法を確認します。"
+    ],
+    "ko": [
+      "일반 블록 흐름에서는 인접한 양수 세로 마진이 겹쳐 큰 값이 간격을 정할 수 있습니다.",
+      "A와 B 사이를 재세요. 블록에서는 24px과 16px이 겹쳐 24px이 됩니다. 그리드에서는 둘 다 남아 40px이 됩니다.",
+      "두 블록을 감싸는 서식 맥락을 새로 만들어도 형제 마진은 겹칠 수 있습니다. 자식 배치 방식을 확인하세요."
+    ],
+    "th": [
+      "ในผังบล็อกปกติ มาร์จินแนวตั้งค่าบวกที่ติดกันอาจใช้พื้นที่ร่วมกันโดยค่ามากกว่ากำหนดระยะ",
+      "วัดระหว่าง A กับ B มาร์จิน 24px และ 16px เหลือระยะ 24px ในผังบล็อก พอใช้กริดทั้งสองค่ายังคงอยู่จึงได้ 40px",
+      "การสร้างบริบทจัดรูปแบบใหม่ครอบทั้งคู่ยังอาจทำให้มาร์จินของพี่น้องยุบรวมกันได้ ตรวจวิธีจัดวางลูกด้วย"
+    ]
+  },
+  {
+    "id": "formatting-context",
+    "kind": "principle",
+    "property": "display",
+    "before": "block",
+    "after": "flow-root",
+    "classes": "flow-root",
+    "values": [
+      "block",
+      "flow-root"
+    ],
+    "html": "<aside>A</aside><section class=\"sample\">B<br>C<br>D</section>",
+    "css": "aside { float:left; width:72px; height:42px; background:#c7dafa; color:#24375a; } section { background:#89b2b42e; outline:1px dashed #739399; }",
+    "related": [
+      "float",
+      "clear",
+      "margin-collapse"
+    ],
+    "source": "https://drafts.csswg.org/css-display-3/#valdef-display-flow-root",
+    "title": {
+      "en": "What a block formatting context isolates",
+      "tw": "區塊格式化上下文隔開了什麼？",
+      "cn": "块格式化上下文隔离了什么？",
+      "ja": "ブロック整形コンテキストが分離する範囲",
+      "ko": "블록 서식 맥락이 분리하는 범위",
+      "th": "ขอบเขตที่บริบทจัดรูปแบบบล็อกแยกออกมา"
+    },
+    "en": [
+      "A block that establishes a new block formatting context avoids an adjacent float. Its internal lines can use the same available width.",
+      "Watch D below the float. In block flow it returns to the left edge. Switch to flow-root and the whole outlined box moves beside A.",
+      "Overflow clipping also changes what remains visible. Choose flow-root when the goal is layout isolation and shadows must remain visible."
+    ],
+    "tw": [
+      "建立獨立區塊格式化上下文的區塊會避開旁邊的浮動元素，內部各行可用相同寬度。",
+      "觀察浮動元素下方的 D。一般區塊排版會回到左側，切換 flow-root 後，整個虛線框都移到 A 旁邊。",
+      "裁切溢位也會改變可見範圍。如果只需隔開排版並保留陰影，可用 flow-root。"
+    ],
+    "cn": [
+      "建立独立块格式化上下文的块会避开相邻的浮动元素，内部各行可使用相同宽度。",
+      "观察浮动元素下方的 D。普通块布局中它回到左边。切换 flow-root 后，整个虚线框移到 A 旁边。",
+      "裁剪溢出也会改变可见范围。只需要隔离布局并保留阴影时可以用 flow-root。"
+    ],
+    "ja": [
+      "新しいブロック整形コンテキストを作るブロックは隣の浮動要素を避けます。内側の各行で同じ幅を使えます。",
+      "浮動要素より下にある D は通常のブロックでは左端に戻ります。flow-root にすると枠全体が A の横に移ります。",
+      "オーバーフローを切ると見える範囲も変わります。配置を分けつつ影を残すには flow-root を使います。"
+    ],
+    "ko": [
+      "새 블록 서식 맥락을 만드는 블록은 인접한 플로트를 피해 배치됩니다. 내부의 줄은 같은 너비를 쓸 수 있습니다.",
+      "플로트 아래의 D를 보세요. 일반 블록에서는 왼쪽 끝으로 돌아갑니다. flow-root로 바꾸면 점선 상자 전체가 A 옆으로 이동합니다.",
+      "넘침을 잘라 내면 보이는 영역도 바뀝니다. 그림자를 유지하고 배치만 분리하려면 flow-root를 쓰세요."
+    ],
+    "th": [
+      "บล็อกที่สร้างบริบทจัดรูปแบบบล็อกใหม่จะหลบองค์ประกอบลอยที่อยู่ข้างกัน บรรทัดภายในจึงใช้ความกว้างเท่ากันได้",
+      "ดู D ใต้กล่องลอย ในผังบล็อกปกติ D จะกลับไปชิดซ้าย เมื่อใช้ flow-root ทั้งกรอบเส้นประจะย้ายมาอยู่ข้าง A",
+      "การตัดเนื้อหาที่ล้นเปลี่ยนพื้นที่ที่มองเห็นด้วย หากต้องการแยกผังและเก็บเงาไว้ให้ใช้ flow-root"
+    ]
+  },
+  {
+    "id": "intrinsic-sizes",
+    "kind": "principle",
+    "property": "width",
+    "before": "min-content",
+    "after": "max-content",
+    "classes": "w-max",
+    "values": [
+      "min-content",
+      "max-content"
+    ],
+    "html": "<div class=\"sample\">Apricot tea cup</div>",
+    "css": "div { outline:2px solid #538bc3; font:20px/1.5 monospace; }",
+    "related": [
+      "width",
+      "overflow-wrap",
+      "grid-fr"
+    ],
+    "source": "https://drafts.csswg.org/css-sizing-3/#intrinsic-sizes",
+    "title": {
+      "en": "Measuring intrinsic widths",
+      "tw": "如何量出內容的固有寬度？",
+      "cn": "怎样测量内容的固有宽度？",
+      "ja": "内容の内在幅を測る",
+      "ko": "콘텐츠의 내재 너비 측정하기",
+      "th": "วัดความกว้างตามเนื้อหา"
+    },
+    "en": [
+      "Min-content uses available soft wrap opportunities to find a narrow intrinsic width. Max-content measures without taking those optional breaks.",
+      "Apricot is the longest unbroken word. Switch to max-content to fit all three words and both spaces on one line.",
+      "Add a forced line break. Even max-content respects that break, so its width follows the longer of the two lines."
+    ],
+    "tw": [
+      "min-content 利用允許換行的位置求出較窄的固有寬度。max-content 量測時略過這些可選的斷行。",
+      "Apricot 是最長的完整單字。改成 max-content，三個單字和兩個空格會一起排在同一行。",
+      "加上強制斷行試試。max-content 仍會遵守這個斷點，寬度由較長的那行決定。"
+    ],
+    "cn": [
+      "min-content 利用允许换行的位置求出较窄的固有宽度。max-content 测量时忽略这些可选的断行。",
+      "Apricot 是最长的完整单词。切换到 max-content 后，三个单词和两个空格排在同一行。",
+      "试着加一个强制换行。max-content 依然遵守这个断点，宽度取两行中较长的一行。"
+    ],
+    "ja": [
+      "min-content は折り返せる位置を使って狭い幅を求めます。max-content は任意の折り返しを行わずに測ります。",
+      "最も長い単語は Apricot です。max-content にすると三つの単語と二つの空白が一行に収まります。",
+      "強制改行を加えると max-content でもその位置で改行し、長い方の行で幅が決まります。"
+    ],
+    "ko": [
+      "min-content는 줄바꿈이 가능한 지점을 이용해 좁은 너비를 구합니다. max-content는 선택적 줄바꿈 없이 측정합니다.",
+      "가장 긴 단어는 Apricot입니다. max-content를 선택하면 단어 세 개와 공백 두 개가 한 줄에 들어갑니다.",
+      "강제 줄바꿈을 추가하면 max-content도 거기서 줄을 나눕니다. 더 긴 줄이 너비를 정합니다."
+    ],
+    "th": [
+      "min-content ใช้จุดที่อนุญาตให้ตัดบรรทัดเพื่อหาความกว้างแคบ ส่วน max-content วัดโดยไม่ตัดบรรทัดตามจุดเหล่านั้น",
+      "Apricot เป็นคำที่ยาวที่สุด ลองใช้ max-content แล้วทั้งสามคำกับช่องว่างสองช่องจะอยู่บรรทัดเดียวกัน",
+      "เพิ่มจุดบังคับขึ้นบรรทัดใหม่ แม้แต่ max-content ก็ยังขึ้นบรรทัดใหม่ตรงนั้นและใช้ความกว้างของบรรทัดที่ยาวกว่า"
+    ]
+  }
+]

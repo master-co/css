@@ -923,5 +923,9 @@
   "Interface styling": "介面樣式",
   "then build your next interface.": "接著打造你的下一個介面。",
   "A CSS language and framework for building web interfaces with rule-based CSS-in-class.": "以規則式 CSS-in-class 建構網頁介面的 CSS 語言與框架。",
-  "Master UI": "Master UI"
+  "Master UI": "Master UI",
+  "Learn CSS": "學習 CSS",
+  "Positioning": "定位",
+  "Stacking and clipping": "堆疊與裁切",
+  "Grid and Flexbox": "Grid 與 Flexbox"
 }

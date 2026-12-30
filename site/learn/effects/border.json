@@ -1,0 +1,437 @@
+[
+  {
+    "id": "border",
+    "values": [
+      "none",
+      "solid",
+      "1px dashed teal"
+    ],
+    "before": "none",
+    "after": "solid",
+    "classes": "(border:solid)",
+    "html": "<article class=\"sample\">12 / 24</article>",
+    "css": "article { width:120px; padding:12px; background:#e1f1f8; color:#12436a; }",
+    "related": [
+      "border-style",
+      "border-width",
+      "border-image"
+    ],
+    "en": [
+      "The border shorthand sets width, style and color on all four sides at once.",
+      "Select solid. The frame takes its color from the text. The 120px content keeps its width, so the card grows outward.",
+      "A later border shorthand also resets border-image. Declare the image after setting the frame."
+    ],
+    "tw": [
+      "border 簡寫可同時設定四邊的寬度、樣式與顏色。",
+      "選擇 solid，外框會沿用文字顏色。內容仍寬 120px，因此卡片向外擴張。",
+      "後寫的 border 也會重設 border-image。先設外框，再指定圖片。"
+    ],
+    "cn": [
+      "border 简写可以同时设置四边的宽度、样式和颜色。",
+      "选择 solid，边框会沿用文字颜色。内容仍宽 120px，因此卡片向外扩展。",
+      "后写的 border 也会重置 border-image。先设置边框，再指定图片。"
+    ],
+    "ja": [
+      "border は四辺の幅、スタイル、色をまとめて指定する一括指定プロパティです。",
+      "solid を選ぶと文字と同じ色の枠が付きます。内容の幅は 120px のままなので、カードが外側に広がります。",
+      "後から border を指定すると border-image もリセットされます。枠を決めてから画像を指定します。"
+    ],
+    "ko": [
+      "border 단축 속성은 네 변의 너비와 스타일, 색을 한꺼번에 정합니다.",
+      "solid를 선택하면 글자색으로 테두리가 생깁니다. 콘텐츠 너비가 120px로 유지되므로 카드가 바깥으로 커집니다.",
+      "나중에 border를 쓰면 border-image도 초기화됩니다. 테두리를 먼저 정하고 이미지를 지정하세요."
+    ],
+    "th": [
+      "border เป็นคำสั่งย่อที่กำหนดความกว้าง รูปแบบ และสีของขอบทั้งสี่ด้านพร้อมกัน",
+      "เลือก solid ขอบจะใช้สีเดียวกับข้อความ เนื้อหายังกว้าง 120px การ์ดจึงขยายออกด้านนอก",
+      "การเขียน border ทีหลังจะรีเซ็ต border-image ด้วย ให้ระบุภาพหลังจากตั้งค่าขอบแล้ว"
+    ]
+  },
+  {
+    "id": "border-width",
+    "values": [
+      "2px",
+      "6px",
+      "thin",
+      "medium",
+      "thick"
+    ],
+    "before": "2px",
+    "after": "6px",
+    "classes": "b(6)",
+    "html": "<div class=\"sample\">160px</div>",
+    "css": "div { box-sizing:border-box; width:160px; border-style:solid; border-color:#4685bc; padding:12px; text-align:center; }",
+    "related": [
+      "box-sizing",
+      "border-style",
+      "outline-width"
+    ],
+    "en": [
+      "Use border-width to control the thickness of a visible border. A single length applies to every side.",
+      "Increase the border from 2px to 6px. The box stays 160px wide because border-box includes both edges. The content loses 8px of width.",
+      "If the computed width is zero, check whether the style is none or hidden."
+    ],
+    "tw": [
+      "border-width 控制可見邊框的粗細。只給一個長度時，四邊都採用該值。",
+      "從 2px 增至 6px。border-box 把左右邊框算入 160px 的總寬，內容可用寬度因此少了 8px。",
+      "若計算出的寬度為零，檢查樣式是否為 none 或 hidden。"
+    ],
+    "cn": [
+      "border-width 控制可见边框的粗细。只给一个长度时，四边都采用该值。",
+      "从 2px 增至 6px。border-box 将左右边框计入 160px 的总宽度，内容可用宽度因此减少 8px。",
+      "若计算出的宽度为零，检查样式是否为 none 或 hidden。"
+    ],
+    "ja": [
+      "border-width で見える枠線の太さを決めます。長さを一つ指定すると四辺に適用されます。",
+      "2px から 6px に変えます。border-box では左右の枠も幅 160px に含むため、内容の幅が 8px 狭くなります。",
+      "計算値がゼロならスタイルが none か hidden になっていないか確認します。"
+    ],
+    "ko": [
+      "border-width는 보이는 테두리의 두께를 정합니다. 길이가 하나면 네 변에 모두 적용됩니다.",
+      "2px에서 6px로 늘려 보세요. border-box는 양쪽 테두리를 160px 너비에 포함하므로 콘텐츠 너비가 8px 줄어듭니다.",
+      "계산된 너비가 0이면 스타일이 none이나 hidden인지 확인하세요."
+    ],
+    "th": [
+      "border-width กำหนดความหนาของขอบที่มองเห็น หากระบุความยาวค่าเดียวจะใช้กับทั้งสี่ด้าน",
+      "เพิ่มจาก 2px เป็น 6px เมื่อใช้ border-box ขอบซ้ายและขวารวมอยู่ในความกว้าง 160px พื้นที่เนื้อหาจึงแคบลง 8px",
+      "ถ้าความกว้างที่คำนวณได้เป็นศูนย์ ให้ตรวจว่ารูปแบบเป็น none หรือ hidden หรือไม่"
+    ]
+  },
+  {
+    "id": "border-style",
+    "values": [
+      "solid",
+      "dashed",
+      "none",
+      "dotted",
+      "double"
+    ],
+    "before": "solid",
+    "after": "dashed",
+    "classes": "b-dashed",
+    "html": "<div class=\"sample\">＋</div>",
+    "css": "div { width:112px; text-align:center; font-size:28px; padding:16px; border-width:3px; border-color:#4484bb; border-radius:12px; }",
+    "related": [
+      "border-width",
+      "border-color",
+      "outline-style"
+    ],
+    "en": [
+      "Change border-style to distinguish a drop area from a filled item without resizing its frame.",
+      "Switch to dashed. The 3px stroke breaks into segments around the rounded corners. The plus sign stays centered.",
+      "Browsers choose dash lengths and gaps. Use an SVG stroke with stroke-dasharray when exact spacing matters."
+    ],
+    "tw": [
+      "用 border-style 區分放置區與已有內容的項目，保持框線尺寸不變。",
+      "切到 dashed，3px 框線沿著圓角分成多段。加號仍在中央。",
+      "虛線長度和間隔由瀏覽器決定。需要精確間距時，可用 SVG 的 stroke-dasharray。"
+    ],
+    "cn": [
+      "用 border-style 区分放置区与已有内容的项目，保持边框尺寸不变。",
+      "切到 dashed，3px 边框沿着圆角分成多段。加号仍在中央。",
+      "虚线长度和间隔由浏览器决定。需要精确间距时，可用 SVG 的 stroke-dasharray。"
+    ],
+    "ja": [
+      "border-style を変えると、枠の寸法を保ったままドロップ先と配置済みの項目を区別できます。",
+      "dashed に切り替えると角丸に沿った 3px の線が破線に変わります。プラス記号は中央に残ります。",
+      "破線の長さと間隔はブラウザーが決めます。精密に調整するには SVG の stroke-dasharray を使います。"
+    ],
+    "ko": [
+      "border-style을 바꾸면 크기를 유지하면서 드롭 영역과 이미 채워진 항목을 구별할 수 있습니다.",
+      "dashed를 선택하면 둥근 모서리를 따라 3px 선이 끊어집니다. 더하기 기호는 중앙에 남습니다.",
+      "선분 길이와 간격은 브라우저가 정합니다. 정확한 간격이 필요하면 SVG의 stroke-dasharray를 사용하세요."
+    ],
+    "th": [
+      "เปลี่ยน border-style เพื่อแยกพื้นที่วางไฟล์ออกจากช่องที่มีข้อมูลแล้วโดยคงขนาดกรอบเดิม",
+      "เลือก dashed เส้นหนา 3px จะกลายเป็นเส้นประตามมุมโค้ง เครื่องหมายบวกยังอยู่ตรงกลาง",
+      "เบราว์เซอร์กำหนดความยาวและช่องว่างของเส้นประ หากต้องการระยะที่แม่นยำให้ใช้ stroke-dasharray ของ SVG"
+    ]
+  },
+  {
+    "id": "border-color",
+    "values": [
+      "currentColor",
+      "teal",
+      "transparent"
+    ],
+    "before": "currentColor",
+    "after": "teal",
+    "classes": "(border-color:teal)",
+    "html": "<strong class=\"sample\">AB</strong>",
+    "css": "strong { display:inline-block; padding:12px; background:#ebf5fb; color:#763d83; border-width:4px; border-style:solid; }",
+    "related": [
+      "color",
+      "border-style",
+      "background-clip"
+    ],
+    "en": [
+      "A border follows the element’s text color when border-color is currentColor. Give the frame its own color to decouple the two.",
+      "Choose teal. The letters remain purple while all four edges change together.",
+      "A transparent border can still show the background underneath. Use background-clip with padding-box to leave the border area clear."
+    ],
+    "tw": [
+      "border-color 為 currentColor 時，邊框會跟隨文字顏色。指定其他色彩就能分開控制。",
+      "選擇 teal。字母維持紫色，四邊一起變色。",
+      "透明邊框仍會透出底下的背景。將 background-clip 設為 padding-box 可讓邊框區留空。"
+    ],
+    "cn": [
+      "border-color 为 currentColor 时，边框跟随文字颜色。指定其他颜色就能分开控制。",
+      "选择 teal。字母保持紫色，四边一起变色。",
+      "透明边框仍会透出下方的背景。将 background-clip 设为 padding-box 可让边框区域留空。"
+    ],
+    "ja": [
+      "border-color が currentColor なら枠は文字と同じ色です。別の色を指定すれば独立して変えられます。",
+      "teal を選ぶと文字は紫のまま四辺の色が変わります。",
+      "透明な枠からは下の背景が見えます。枠の領域を空けるには background-clip に padding-box を指定します。"
+    ],
+    "ko": [
+      "border-color가 currentColor면 테두리가 글자색을 따릅니다. 다른 색을 지정하면 둘을 따로 조절할 수 있습니다.",
+      "teal을 고르면 글자는 보라색을 유지하고 네 변의 색만 바뀝니다.",
+      "투명한 테두리 아래로 배경이 비칠 수 있습니다. 테두리 영역을 비우려면 background-clip에 padding-box를 지정하세요."
+    ],
+    "th": [
+      "เมื่อ border-color เป็น currentColor ขอบจะใช้สีข้อความ ระบุสีอื่นเพื่อควบคุมแยกกัน",
+      "เลือก teal ขอบทั้งสี่ด้านเปลี่ยนสี แต่ตัวอักษรยังเป็นสีม่วง",
+      "ขอบโปร่งใสอาจเผยให้เห็นพื้นหลังด้านล่าง ตั้ง background-clip เป็น padding-box เพื่อเว้นพื้นที่ขอบไว้"
+    ]
+  },
+  {
+    "id": "border-radius",
+    "values": [
+      "50%",
+      "24px",
+      "0",
+      "50% / 25%"
+    ],
+    "before": "50%",
+    "after": "24px",
+    "classes": "r(24)",
+    "html": "<div class=\"sample\">160 × 80</div>",
+    "css": "div { width:160px; height:80px; background:#d2e8fa; color:#163454; text-align:center; line-height:80px; }",
+    "related": [
+      "overflow",
+      "clip-path",
+      "border-start-start-radius"
+    ],
+    "en": [
+      "Border-radius rounds each corner. Percentage radii use the box width horizontally and its height vertically.",
+      "At 50%, the 160 × 80 box becomes an ellipse. Switch to 24px for equal horizontal and vertical radii and straight sections between corners.",
+      "A child image may still cover the curve. Clip overflowing content or give the image matching corners."
+    ],
+    "tw": [
+      "border-radius 可讓各角變圓。百分比半徑在水平方向依框寬計算，在垂直方向依框高計算。",
+      "50% 讓 160 × 80 的框變成橢圓。改成 24px 後，水平和垂直半徑相等，圓角間留有直線。",
+      "子圖片仍可能蓋住圓角。裁切溢出內容或讓圖片也有相符的圓角。"
+    ],
+    "cn": [
+      "border-radius 可以让各角变圆。百分比半径在水平方向按框宽计算，在垂直方向按框高计算。",
+      "50% 让 160 × 80 的框变成椭圆。改成 24px 后，水平和垂直半径相等，圆角间留有直线。",
+      "子图片仍可能盖住圆角。裁剪溢出内容或给图片设置相应的圆角。"
+    ],
+    "ja": [
+      "border-radius は角を丸めます。割合で指定すると横の半径は幅、縦の半径は高さが基準です。",
+      "50% では 160 × 80 の箱が楕円になります。24px に変えると縦横の半径が等しくなり、角の間に直線が残ります。",
+      "子の画像が角を覆う場合は、はみ出しを切り取るか画像の角も合わせて丸めます。"
+    ],
+    "ko": [
+      "border-radius는 모서리를 둥글게 합니다. 백분율은 가로 반경에 너비를, 세로 반경에 높이를 기준으로 삼습니다.",
+      "50%에서는 160 × 80 상자가 타원이 됩니다. 24px로 바꾸면 두 반경이 같아지고 모서리 사이에 직선이 남습니다.",
+      "자식 이미지가 곡선을 덮는다면 넘친 부분을 자르거나 이미지 모서리도 맞춰 둥글게 하세요."
+    ],
+    "th": [
+      "border-radius ทำให้มุมมน ค่าร้อยละอิงความกว้างของกล่องสำหรับรัศมีแนวนอนและความสูงสำหรับรัศมีแนวตั้ง",
+      "ที่ 50% กล่อง 160 × 80 เป็นวงรี เปลี่ยนเป็น 24px แล้วรัศมีทั้งสองแนวจะเท่ากันและมีส่วนตรงระหว่างมุม",
+      "รูปภาพภายในอาจทับมุมโค้ง ให้ตัดส่วนที่ล้นหรือปรับมุมภาพให้เข้ากับกรอบ"
+    ]
+  },
+  {
+    "id": "border-start-start-radius",
+    "values": [
+      "0",
+      "32px",
+      "50%"
+    ],
+    "before": "0",
+    "after": "32px",
+    "classes": "(border-start-start-radius:32px)",
+    "html": "<div dir=\"rtl\" class=\"sample\">← ABC</div>",
+    "css": "div { width:124px; padding:24px; background:#cce7f7; color:#143953; }",
+    "related": [
+      "border-radius",
+      "writing-mode",
+      "direction"
+    ],
+    "en": [
+      "Border-start-start-radius rounds the corner where the block and inline axes begin. Text direction can move that corner.",
+      "In this horizontal right-to-left box, choose 32px. The top right curves because lines start on the right.",
+      "When testing vertical text, inspect both writing-mode and direction. A hard-coded top-left radius cannot follow both axes."
+    ],
+    "tw": [
+      "border-start-start-radius 會把區塊軸與行內軸起點相交的角變圓。文字方向會影響位置。",
+      "這個橫排框由右往左書寫。選擇 32px，行首在右側，所以右上角會變圓。",
+      "測試直排時要同時檢查 writing-mode 與 direction。固定指定左上角無法跟隨兩軸。"
+    ],
+    "cn": [
+      "border-start-start-radius 会把块轴与行内轴起点相交的角变圆。文字方向会影响位置。",
+      "这个横排框从右向左书写。选择 32px，行首在右侧，因此右上角会变圆。",
+      "测试竖排时需同时检查 writing-mode 和 direction。固定指定左上角无法跟随两轴。"
+    ],
+    "ja": [
+      "border-start-start-radius はブロック軸とインライン軸の始点が交わる角を丸めます。位置は文字方向によって変わります。",
+      "右から左に進む横書きの箱で 32px を選びます。行頭が右なので右上が丸くなります。",
+      "縦書きでは writing-mode と direction の両方を確認します。左上に固定すると軸の変化に対応できません。"
+    ],
+    "ko": [
+      "border-start-start-radius는 블록 축과 인라인 축이 시작하는 모서리를 둥글게 합니다. 글 방향에 따라 위치가 바뀝니다.",
+      "오른쪽에서 왼쪽으로 가로쓰기를 하는 상자에서 32px를 고르세요. 줄이 오른쪽에서 시작하므로 오른쪽 위가 둥글어집니다.",
+      "세로쓰기에서는 writing-mode와 direction을 모두 확인하세요. 왼쪽 위로 고정하면 두 축의 변화를 따를 수 없습니다."
+    ],
+    "th": [
+      "border-start-start-radius ทำให้มุมที่จุดเริ่มของแกนบล็อกกับแกนอินไลน์บรรจบกันโค้งมน ตำแหน่งขึ้นกับทิศทางข้อความ",
+      "กล่องนี้เขียนแนวนอนจากขวาไปซ้าย เลือก 32px มุมขวาบนจะมนเพราะบรรทัดเริ่มทางขวา",
+      "เมื่อทดสอบแนวตั้งให้ตรวจทั้ง writing-mode และ direction การกำหนดมุมซ้ายบนตายตัวจะไม่ปรับตามแกน"
+    ]
+  },
+  {
+    "id": "border-collapse",
+    "values": [
+      "separate",
+      "collapse"
+    ],
+    "before": "separate",
+    "after": "collapse",
+    "classes": "(border-collapse:collapse)",
+    "html": "<table class=\"sample\"><tr><td>A</td><td>B</td></tr></table>",
+    "css": "table { border-spacing:0; } td { border:3px solid #5591bc; padding:16px; } td + td { border-left:5px solid #9c51a3; }",
+    "related": [
+      "border-spacing",
+      "border-style",
+      "table-layout"
+    ],
+    "en": [
+      "Border-collapse decides whether adjacent table cells paint independent edges or share one border.",
+      "With separate, the blue 3px and purple 5px edges touch. Select collapse. The wider purple edge wins and occupies the seam alone.",
+      "Setting border-spacing to zero only closes the gap. Both borders still paint in separate mode."
+    ],
+    "tw": [
+      "border-collapse 決定相鄰儲存格要各畫一條邊框，還是共用一條。",
+      "使用 separate 時，藍色 3px 和紫色 5px 邊框相接。切到 collapse，較寬的紫邊勝出，獨占接縫。",
+      "把 border-spacing 設為零只能消除間距。separate 模式仍會畫出兩條邊框。"
+    ],
+    "cn": [
+      "border-collapse 决定相邻单元格各画一条边框还是共用一条。",
+      "使用 separate 时，蓝色 3px 和紫色 5px 边框相接。切到 collapse，较宽的紫边胜出，独占接缝。",
+      "把 border-spacing 设为零只能消除间距。separate 模式仍会画出两条边框。"
+    ],
+    "ja": [
+      "border-collapse は隣接するセルの枠を別々に描くか共有するかを決めます。",
+      "separate では青の 3px と紫の 5px が接します。collapse にすると太い紫の線だけが境目に残ります。",
+      "border-spacing をゼロにしても隙間がなくなるだけです。separate では両方の線が描かれます。"
+    ],
+    "ko": [
+      "border-collapse는 이웃한 표 셀이 테두리를 각각 그릴지 공유할지 정합니다.",
+      "separate에서는 파란색 3px 선과 보라색 5px 선이 맞닿습니다. collapse로 바꾸면 더 굵은 보라색 선만 경계에 남습니다.",
+      "border-spacing을 0으로 설정하면 간격만 사라집니다. separate에서는 두 선 모두 그려집니다."
+    ],
+    "th": [
+      "border-collapse กำหนดว่าเซลล์ติดกันในตารางจะวาดขอบแยกกันหรือใช้ขอบร่วมกัน",
+      "เมื่อใช้ separate เส้นสีน้ำเงิน 3px ชิดกับเส้นสีม่วง 5px เลือก collapse แล้วจะเหลือเพียงเส้นสีม่วงที่หนากว่าตรงรอยต่อ",
+      "การตั้ง border-spacing เป็นศูนย์เพียงปิดช่องว่าง ในโหมด separate ยังเห็นขอบทั้งสองเส้น"
+    ]
+  },
+  {
+    "id": "border-spacing",
+    "values": [
+      "0",
+      "10px",
+      "4px 8px"
+    ],
+    "before": "0",
+    "after": "10px",
+    "classes": "border-spacing(10)",
+    "html": "<table class=\"sample\"><tr><td>A</td><td>B</td></tr><tr><td>C</td><td>D</td></tr></table>",
+    "css": "table { border-collapse:separate; background:#abc8da; } td { background:#ecf7ff; color:#143953; padding:8px 16px; }",
+    "related": [
+      "border-collapse",
+      "padding",
+      "gap"
+    ],
+    "en": [
+      "Use border-spacing on a table with separate borders to space its cells. Two lengths specify horizontal then vertical distance.",
+      "Choose 10px. The blue table background shows between cells and around the outside row and column edges.",
+      "Cell padding moves letters inside each cell. It cannot reproduce the blue channels between cells."
+    ],
+    "tw": [
+      "在邊框分離的表格上用 border-spacing 設定儲存格間距。兩個長度依序代表水平與垂直距離。",
+      "選擇 10px。儲存格之間和整排、整欄的外緣都會露出表格的藍色背景。",
+      "儲存格的 padding 會移動格內文字，無法產生格與格之間的藍色間隙。"
+    ],
+    "cn": [
+      "在边框分离的表格上用 border-spacing 设置单元格间距。两个长度依次代表水平与垂直距离。",
+      "选择 10px。单元格之间以及行列的外缘都会露出表格的蓝色背景。",
+      "单元格的 padding 会移动格内文字，无法产生格与格之间的蓝色间隙。"
+    ],
+    "ja": [
+      "枠を分離した表で border-spacing を使うとセルの間隔を指定できます。長さを二つ書くと横、縦の順です。",
+      "10px を選ぶとセル同士の間と行や列の外側に表の青い背景が見えます。",
+      "セルの padding は中の文字の位置を変えます。セル間の青い隙間は作れません。"
+    ],
+    "ko": [
+      "테두리를 분리한 표에서 border-spacing으로 셀 간격을 지정합니다. 길이를 두 개 쓰면 가로, 세로 순입니다.",
+      "10px를 고르면 셀 사이와 행과 열의 바깥쪽에 표의 파란 배경이 드러납니다.",
+      "셀의 padding은 셀 안에서 글자를 옮기므로 셀 사이의 파란 틈을 만들 수 없습니다."
+    ],
+    "th": [
+      "ใช้ border-spacing กับตารางที่แยกขอบเพื่อกำหนดระยะระหว่างเซลล์ หากใส่สองค่าจะเรียงตามแนวนอนแล้วแนวตั้ง",
+      "เลือก 10px พื้นหลังสีน้ำเงินของตารางจะปรากฏระหว่างเซลล์และรอบขอบนอกของแถวและคอลัมน์",
+      "padding ของเซลล์ขยับข้อความภายใน จึงไม่เกิดช่องสีน้ำเงินระหว่างเซลล์"
+    ]
+  },
+  {
+    "id": "box-decoration-break",
+    "values": [
+      "slice",
+      "clone"
+    ],
+    "before": "slice",
+    "after": "clone",
+    "classes": "(box-decoration-break:clone)",
+    "html": "<p><span class=\"sample\">01 02 03 04 05 06</span></p>",
+    "css": "p { width:9ch; font:20px/2 monospace; } span { padding:3px 8px; background:#cdebf8; color:#123456; border-radius:12px; }",
+    "related": [
+      "border-radius",
+      "padding",
+      "box-shadow"
+    ],
+    "en": [
+      "Box-decoration-break controls how decorations continue when an inline box wraps onto another line.",
+      "Compare the ends of each highlighted line. Clone gives every fragment its own padding and rounded corners. Slice cuts through a single decorated strip.",
+      "Extra padding can change the line breaks. Leave room for both ends of every cloned fragment."
+    ],
+    "tw": [
+      "box-decoration-break 控制行內框換行時如何延續裝飾。",
+      "比較各行色塊兩端。clone 為每個片段加上獨立的內距和圓角，slice 則像把一整條色帶切開。",
+      "多出的內距可能改變換行位置。使用 clone 時，要替每個片段兩端留空間。"
+    ],
+    "cn": [
+      "box-decoration-break 控制行内框换行时如何延续装饰。",
+      "比较各行色块两端。clone 为每个片段添加独立的内边距和圆角，slice 则像把一整条色带切开。",
+      "额外的内边距可能改变换行位置。使用 clone 时，要为每个片段两端留出空间。"
+    ],
+    "ja": [
+      "box-decoration-break はインラインボックスが折り返すときの装飾の扱いを決めます。",
+      "各行のハイライトの両端を比べます。clone では断片ごとに余白と角丸が付き、slice では一本の帯を切った形になります。",
+      "余白の追加で折り返す位置が変わります。clone では各断片の両端に余裕を持たせます。"
+    ],
+    "ko": [
+      "box-decoration-break는 인라인 상자가 줄을 바꿀 때 장식을 처리하는 방식을 정합니다.",
+      "강조된 각 줄의 양끝을 비교하세요. clone은 조각마다 안쪽 여백과 둥근 모서리를 만들고 slice는 하나의 띠를 잘라 냅니다.",
+      "추가 여백으로 줄바꿈 위치가 달라질 수 있습니다. clone을 쓰면 조각마다 양끝에 공간을 확보하세요."
+    ],
+    "th": [
+      "box-decoration-break กำหนดวิธีแบ่งส่วนตกแต่งเมื่อกล่องอินไลน์ขึ้นบรรทัดใหม่",
+      "สังเกตปลายแถบสีแต่ละบรรทัด clone ให้ระยะขอบในและมุมมนกับแต่ละส่วน ส่วน slice เหมือนตัดแถบยาวเส้นเดียว",
+      "ระยะขอบในที่เพิ่มขึ้นอาจเปลี่ยนจุดตัดบรรทัด เมื่อใช้ clone ให้เผื่อพื้นที่ที่ปลายทั้งสองของแต่ละส่วน"
+    ]
+  }
+]

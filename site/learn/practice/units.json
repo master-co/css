@@ -1,0 +1,177 @@
+[
+  {
+    "id": "relative-font-units",
+    "kind": "principle",
+    "property": "font-size",
+    "before": "1.5em",
+    "after": "1.5rem",
+    "classes": "(font-size:1.5rem)",
+    "values": [
+      "1.5em",
+      "1.5rem"
+    ],
+    "html": "<article>A<span class=\"sample\">B</span></article>",
+    "css": "html { font-size:16px; } article { font-size:24px; } span { display:block; color:#376fc2; }",
+    "related": [
+      "font-size",
+      "inheritance",
+      "percentage-bases"
+    ],
+    "source": "https://drafts.csswg.org/css-values-4/#font-relative-lengths",
+    "title": {
+      "en": "How em and rem choose a font size",
+      "tw": "em 和 rem 怎麼決定字級？",
+      "cn": "em 和 rem 怎样决定字号？",
+      "ja": "em と rem で文字サイズを決める",
+      "ko": "em과 rem이 글자 크기를 정하는 기준",
+      "th": "em กับ rem ใช้อะไรเป็นฐานของขนาดตัวอักษร"
+    },
+    "en": [
+      "On font-size, em uses the parent’s computed font size and rem uses the root size. Nesting changes the result for one of them.",
+      "A is 24px. B starts at 36px because 1.5 multiplies 24. Switch to rem and B matches A because 1.5 multiplies the root’s 16px.",
+      "Keep the distinction between font-size and padding. Padding in em uses the element’s own computed font size, so changing B can change its padding too."
+    ],
+    "tw": [
+      "設定 font-size 時，em 以父元素的計算字級為準，rem 以根元素的字級為準。巢狀結構會影響前者。",
+      "A 是 24px，B 起初是它的 1.5 倍，也就是 36px。改成 rem 後，根元素的 16px 乘以 1.5，B 就和 A 一樣大。",
+      "設定內距時，em 採用元素自己的計算字級。調整 B 的字級也可能改變它的內距。"
+    ],
+    "cn": [
+      "设置 font-size 时，em 取父元素的计算字号，rem 取根元素的字号。嵌套会影响前者。",
+      "A 是 24px，B 起初是它的 1.5 倍，即 36px。切换到 rem 后，根元素的 16px 乘以 1.5，B 就与 A 一样大。",
+      "设置内边距时，em 采用元素自身的计算字号。调整 B 的字号也可能改变它的内边距。"
+    ],
+    "ja": [
+      "font-size の em は親の計算済み文字サイズ、rem はルートの文字サイズが基準です。入れ子の影響を受けるのは前者です。",
+      "A は 24px です。B はその 1.5 倍で 36px から始まります。rem にするとルートの 16px を 1.5 倍するので A と同じになります。",
+      "余白の em は要素自身の計算済み文字サイズを使います。B の文字サイズを変えると内側の余白も変わり得ます。"
+    ],
+    "ko": [
+      "font-size에서 em은 부모의 계산된 글자 크기를, rem은 루트의 글자 크기를 기준으로 삼습니다. 중첩의 영향은 em이 받습니다.",
+      "A는 24px이고 B는 그 1.5배인 36px입니다. rem으로 바꾸면 루트의 16px에 1.5를 곱해 B가 A와 같아집니다.",
+      "안쪽 여백에 쓴 em은 요소 자체의 계산된 글자 크기를 따릅니다. B의 글자 크기를 바꾸면 여백도 달라질 수 있습니다."
+    ],
+    "th": [
+      "ใน font-size หน่วย em อิงขนาดตัวอักษรที่คำนวณแล้วของแม่ ส่วน rem อิงขนาดที่ราก การซ้อนองค์ประกอบจึงมีผลกับ em",
+      "A มีขนาด 24px ส่วน B เริ่มที่ 36px เพราะคูณ 24 ด้วย 1.5 เมื่อเปลี่ยนเป็น rem จะคูณ 16px ของรากด้วย 1.5 ทำให้ B เท่ากับ A",
+      "เมื่อใช้ em กับระยะขอบด้านในจะอิงขนาดตัวอักษรของตัวเอง การเปลี่ยนขนาดตัวอักษรของ B จึงอาจเปลี่ยนระยะขอบด้วย"
+    ]
+  },
+  {
+    "id": "percentage-bases",
+    "kind": "principle",
+    "property": "padding-top",
+    "before": "0",
+    "after": "10%",
+    "classes": "(padding-top:10%)",
+    "values": [
+      "0",
+      "10%"
+    ],
+    "html": "<article><div class=\"sample\">A</div></article><aside><div class=\"sample\">B</div></aside>",
+    "css": "article { width:200px; } aside { width:120px; } div { background:#c9e2fa; color:#13324a; margin-bottom:6px; }",
+    "related": [
+      "padding-top",
+      "writing-axes",
+      "width"
+    ],
+    "source": "https://drafts.csswg.org/css-box-3/#paddings",
+    "title": {
+      "en": "Finding the basis of a percentage",
+      "tw": "百分比是以什麼為基準？",
+      "cn": "百分比以什么为基准？",
+      "ja": "パーセントの基準を見つける",
+      "ko": "백분율의 기준 찾기",
+      "th": "หาเกณฑ์คำนวณเปอร์เซ็นต์"
+    },
+    "en": [
+      "The property determines what 100% means. In horizontal writing, percentage padding on the top uses the containing block’s width.",
+      "Switch both boxes to 10%. A gains 20px above the letter. B gains only 12px because its containing block is 120px wide.",
+      "Changing the parent’s height will leave these gaps alone. For an inset relative to height on a positioned box, examine top instead."
+    ],
+    "tw": [
+      "100% 代表什麼取決於屬性。水平書寫時，上方內距的百分比以包含塊的寬度為準。",
+      "切到 10%。A 的字母上方多出 20px，B 的包含塊只有 120px 寬，所以只多出 12px。",
+      "調整父元素高度不會改變這兩段距離。若要讓定位元素的位移跟著高度變化，可查看 top。"
+    ],
+    "cn": [
+      "100% 的含义由属性决定。横向书写时，顶部内边距的百分比以包含块的宽度为准。",
+      "切换到 10%。A 的字母上方增加 20px，B 的包含块只有 120px 宽，所以只增加 12px。",
+      "调整父元素的高度不会改变这两段距离。若要让定位元素的偏移随高度变化，可查看 top。"
+    ],
+    "ja": [
+      "100% の意味はプロパティごとに決まります。横書きでは上のパディングの割合も包含ブロックの幅が基準です。",
+      "10% にすると A の文字の上に 20px の余白ができます。B は包含ブロックの幅が 120px なので 12px です。",
+      "親の高さを変えても余白は変わりません。配置したボックスを高さに応じてずらす場合は top を確認してください。"
+    ],
+    "ko": [
+      "100%의 기준은 속성마다 다릅니다. 가로 쓰기에서는 위쪽 안쪽 여백도 컨테이닝 블록의 너비를 기준으로 계산합니다.",
+      "두 상자를 10%로 바꾸세요. A 위에 20px이 생깁니다. B는 컨테이닝 블록 너비가 120px라서 12px만 생깁니다.",
+      "부모 높이를 바꿔도 이 간격은 그대로입니다. 위치가 지정된 상자를 높이에 비례해 옮기려면 top을 확인하세요."
+    ],
+    "th": [
+      "แต่ละพร็อพเพอร์ตีกำหนดว่า 100% อ้างอิงอะไร ในการเขียนแนวนอน ระยะขอบด้านในบนอิงความกว้างของบล็อกที่ครอบอยู่",
+      "เปลี่ยนเป็น 10% ทั้งสองกล่อง เหนือ A จะเพิ่ม 20px แต่เหนือ B เพิ่มเพียง 12px เพราะบล็อกที่ครอบ B กว้าง 120px",
+      "การเปลี่ยนความสูงของแม่จะไม่เปลี่ยนระยะนี้ หากต้องการเลื่อนกล่องที่กำหนดตำแหน่งตามสัดส่วนความสูงให้ดู top"
+    ]
+  },
+  {
+    "id": "viewport-units",
+    "kind": "principle",
+    "property": "width",
+    "before": "50%",
+    "after": "50vw",
+    "classes": "(width:50vw)",
+    "values": [
+      "50%",
+      "50vw"
+    ],
+    "html": "<section><div class=\"sample\">50</div></section>",
+    "css": "section { width:160px; border:1px dashed #6286bf; } div { background:#b7deff; color:#13324a; padding-block:8px; }",
+    "related": [
+      "width",
+      "percentage-bases",
+      "container-queries"
+    ],
+    "source": "https://drafts.csswg.org/css-values-4/#viewport-relative-lengths",
+    "responsive": true,
+    "title": {
+      "en": "Viewport width versus parent width",
+      "tw": "檢視區寬度與父元素寬度",
+      "cn": "视口宽度与父元素宽度",
+      "ja": "ビューポート幅と親の幅",
+      "ko": "뷰포트 너비와 부모 너비",
+      "th": "ความกว้างของวิวพอร์ตกับความกว้างของแม่"
+    },
+    "en": [
+      "One vw is one percent of the large viewport width. An embedded document has its own viewport even inside a wider page.",
+      "At 50% the blue strip stays 80px wide. Choose 50vw and resize the preview. The strip crosses the dashed edge when the viewport exceeds 320px.",
+      "Check which window you measured. Resizing a panel inside a fixed viewport will not recalculate vw. Use container units for panel-relative sizes."
+    ],
+    "tw": [
+      "1vw 是大型檢視區寬度的百分之一。即使外層網頁更寬，嵌入的文件也有自己的檢視區。",
+      "選 50% 時藍條固定為 80px。改用 50vw，再調整預覽寬度。檢視區超過 320px 時，藍條會越過虛線。",
+      "先確認量的是哪個檢視區。在固定檢視區內縮放面板不會改變 vw。需要跟著面板變化時可用容器單位。"
+    ],
+    "cn": [
+      "1vw 是大视口宽度的百分之一。即使外层网页更宽，嵌入的文档也有自己的视口。",
+      "选 50% 时蓝条固定为 80px。改用 50vw 再调整预览宽度。视口超过 320px 时，蓝条会越过虚线。",
+      "确认测量的是哪个视口。调整固定视口内的面板不会改变 vw。需要随面板改变时可使用容器单位。"
+    ],
+    "ja": [
+      "1vw は大きいビューポート幅の 1% です。外側のページが広くても埋め込み文書は独自のビューポートを持ちます。",
+      "50% では青い帯の幅は 80px で一定です。50vw にしてプレビュー幅を変えると、320px を超えたところで帯が破線を越えます。",
+      "測定するウィンドウを確認しましょう。ビューポートを固定したままパネル幅を変えても vw は変わりません。固定ビューポート内のパネル幅に合わせるにはコンテナー単位を使います。"
+    ],
+    "ko": [
+      "1vw는 큰 뷰포트 너비의 1%입니다. 바깥 페이지가 넓어도 삽입된 문서는 자체 뷰포트를 가집니다.",
+      "50%에서는 파란 막대가 80px로 유지됩니다. 50vw를 선택하고 미리보기 크기를 바꾸세요. 뷰포트가 320px를 넘으면 막대가 점선을 넘어갑니다.",
+      "어떤 창을 측정했는지 확인하세요. 뷰포트 안에서 패널만 조절해도 vw는 그대로입니다. 패널에 맞추려면 컨테이너 단위를 쓰세요."
+    ],
+    "th": [
+      "1vw เท่ากับหนึ่งเปอร์เซ็นต์ของความกว้างวิวพอร์ตขนาดใหญ่ เอกสารที่ฝังอยู่มีวิวพอร์ตของตัวเองแม้หน้าด้านนอกจะกว้างกว่า",
+      "ที่ 50% แถบสีน้ำเงินกว้าง 80px เสมอ เลือก 50vw แล้วปรับขนาดตัวอย่าง เมื่อวิวพอร์ตกว้างเกิน 320px แถบจะเลยเส้นประ",
+      "ตรวจว่ากำลังวัดหน้าต่างใด การเปลี่ยนขนาดแผงในวิวพอร์ตที่คงที่จะไม่เปลี่ยน vw หากต้องการอิงแผงให้ใช้หน่วยของคอนเทนเนอร์"
+    ]
+  }
+]

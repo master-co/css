@@ -1,0 +1,37 @@
+import Diagram from '~/site/content/learn-css/components/Diagram.astro'
+import Example from '~/site/content/learn-css/components/Example.astro'
+import Lab from '~/site/content/learn-css/components/Lab.svelte'
+
+Use `auto-fit` when a few cards should expand into unused tracks. Use `auto-fill` when an empty column should still reserve space. Both calculate how many minimum-width tracks fit, including the gaps.
+
+## Predict the column count \{#mechanism\}
+
+At a 16px root size, `6rem` is 96px. A 304px grid fits three such tracks and two 8px gaps. With only two items, auto-fill gives each 96px. With auto-fit the remaining gap is 8px, leaving 148px per item.
+
+A track is empty only if no in-flow item occupies or spans it anywhere in the grid. An incomplete last row alone does not make earlier columns empty. Add a third card to test that boundary.
+
+<Diagram lesson="auto-fit" title="Two items in three possible tracks" alt="With auto-fill, the third track is empty. With auto-fit, A and B expand across the row." caption="After placement, auto-fit collapses empty repeated tracks and the gutters next to them." />
+
+## Try it \{#try\}
+
+<Lab client:visible lesson="auto-fit" title="Two items in three possible tracks" caption="Give the grid at least 304px at a 16px root. Switch between the two modes, then narrow the page." />
+
+## Native CSS \{#css\}
+
+<Example lesson="auto-fit" native />
+
+## Master CSS \{#master-example\}
+
+Put `grid` and `gap(8)` on the parent. The native declaration class preserves the nested repeat and minmax functions. Change only the repeat keyword.
+
+<Example lesson="auto-fit" />
+
+If the grid can be narrower than 6rem, use `minmax(min(100%,6rem),1fr)` to let a single track shrink. Check long unbroken content separately.
+
+## Related reading \{#related\}
+
+- [How does gap work when Flexbox wraps?](/learn-css/gap)
+- [Learn CSS](/learn-css)
+- [Declarations](/reference/rules/declarations)
+- [Install Master CSS](/guide/installation)
+- [CSS specification](https://www.w3.org/TR/css-grid-2/#auto-repeat)

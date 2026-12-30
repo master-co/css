@@ -1,0 +1,176 @@
+[
+  {
+    "id": "feature-queries",
+    "kind": "principle",
+    "property": "display",
+    "before": "block",
+    "after": "grid",
+    "classes": "grid",
+    "values": [
+      "block",
+      "grid"
+    ],
+    "html": "<section class=\"sample\"><b>A</b><b>B</b></section>",
+    "css": "b { display:block; padding:8px; background:#bedef9; color:#163859; } @supports (display:grid) { section { grid-template-columns:60px 120px; gap:6px; } }",
+    "related": [
+      "grid-template-columns",
+      "display",
+      "container-queries"
+    ],
+    "source": "https://drafts.csswg.org/css-conditional-3/#at-supports",
+    "title": {
+      "en": "Testing a declaration with @supports",
+      "tw": "用 @supports 測試宣告",
+      "cn": "用 @supports 测试声明",
+      "ja": "@supports で宣言を調べる",
+      "ko": "@supports로 선언 검사하기",
+      "th": "ทดสอบการประกาศด้วย @supports"
+    },
+    "en": [
+      "A feature query checks whether the browser accepts a declaration. It can guard a group of related enhancements while leaving a usable default.",
+      "The columns are declared inside the query. Switch to grid to use those tracks. A browser without Grid still shows two blocks in order.",
+      "Acceptance cannot prove that a particular layout looks right. Turn off the guarded rule and verify that both labels are still readable."
+    ],
+    "tw": [
+      "功能查詢能檢查瀏覽器是否接受某個宣告。可以用它包住一組增強樣式，並保留可用的預設版面。",
+      "欄位在查詢內宣告。切到 grid 即可使用這些軌道。沒有 Grid 的瀏覽器仍可依序顯示兩個區塊。",
+      "接受宣告不保證排版正確。停用查詢內的規則，確認兩個標籤仍看得清楚。"
+    ],
+    "cn": [
+      "特性查询检查浏览器是否接受某个声明。它可以包住一组增强样式，同时保留可用的默认布局。",
+      "列在查询中声明。切到 grid 即可使用这些轨道。不支持网格的浏览器仍能依次显示两个块。",
+      "接受声明不保证布局正确。关闭查询里的规则，确认两个标签仍然可读。"
+    ],
+    "ja": [
+      "機能クエリーはブラウザーが宣言を受け付けるかを調べます。基本の配置を残したまま拡張用の規則をまとめて囲めます。",
+      "列はクエリーの内側で定義しています。grid にすると列が使われます。非対応でも二つのブロックが順番に読めます。",
+      "受け付けても意図した見た目になるとは限りません。囲んだ規則を無効にして両方のラベルが読めるか確認します。"
+    ],
+    "ko": [
+      "기능 쿼리는 브라우저가 선언을 받아들이는지 확인합니다. 사용 가능한 기본 배치를 두고 개선 규칙을 묶을 수 있습니다.",
+      "쿼리 안에서 열을 정의했습니다. grid를 선택하면 두 열을 사용합니다. 그리드를 지원하지 않아도 두 블록이 순서대로 표시됩니다.",
+      "선언을 받아들여도 배치가 정확하다는 보장은 없습니다. 쿼리 안의 규칙을 끄고 두 레이블이 모두 읽히는지 확인하세요."
+    ],
+    "th": [
+      "คิวรีคุณสมบัติตรวจว่าเบราว์เซอร์ยอมรับการประกาศหรือไม่ ใช้ครอบกฎเสริมหลายข้อโดยเก็บผังพื้นฐานที่ใช้งานได้ไว้",
+      "คอลัมน์กำหนดในคิวรี เลือก grid เพื่อใช้แทร็กเหล่านี้ เบราว์เซอร์ที่ไม่รองรับกริดยังแสดงสองบล็อกตามลำดับ",
+      "การยอมรับการประกาศไม่ได้รับประกันว่าผังจะถูกต้อง ลองปิดกฎในคิวรีและตรวจว่ายังอ่านป้ายได้ทั้งสองอัน"
+    ]
+  },
+  {
+    "id": "structural-selectors",
+    "kind": "principle",
+    "property": "display",
+    "before": "inline-block",
+    "after": "none",
+    "classes": "hidden",
+    "values": [
+      "inline-block",
+      "none"
+    ],
+    "html": "<section><b>A</b><b class=\"sample\">B</b><b>C</b><b>D</b></section>",
+    "css": "b { padding:12px; } b:not(.sample) { display:inline-block; } b:nth-child(even) { background:#bfe2fa; color:#183757; }",
+    "related": [
+      "display",
+      "relational-selectors",
+      "visibility"
+    ],
+    "source": "https://drafts.csswg.org/selectors-4/#nth-child-pseudo",
+    "title": {
+      "en": "Which children does :nth-child() count?",
+      "tw": ":nth-child() 會數哪些子元素？",
+      "cn": ":nth-child() 会计算哪些子元素？",
+      "ja": ":nth-child() は何を数えるか",
+      "ko": ":nth-child()는 어떤 자식을 셀까?",
+      "th": ":nth-child() นับลูกตัวใดบ้าง"
+    },
+    "en": [
+      "Structural selectors count element siblings in the document tree. Removing a box from layout leaves its position in that tree intact.",
+      "B and D have even positions. Hide B. D now looks third but keeps the blue background because it is still the fourth child.",
+      "To number a subset use an explicit marker and :nth-child(even of .item). Keep that marker in sync with the set you want to count."
+    ],
+    "tw": [
+      "結構選擇器依文件樹中的兄弟元素計數。讓盒子離開排版不會移除它在樹中的位置。",
+      "B 和 D 原本在偶數位置。隱藏 B，D 看似排第三，卻仍是第四個子元素，所以保留藍色背景。",
+      "若只想計算一部分項目，可用明確標記搭配 :nth-child(even of .item)，並讓標記隨計數範圍更新。"
+    ],
+    "cn": [
+      "结构选择器按文档树里的兄弟元素计数。让盒子离开布局不会移除它在树中的位置。",
+      "B 和 D 原本在偶数位置。隐藏 B 后，D 看似排第三，却仍是第四个子元素，所以保留蓝色背景。",
+      "只计算部分项目时，可用明确标记搭配 :nth-child(even of .item)，并让标记随计数范围更新。"
+    ],
+    "ja": [
+      "構造セレクターは文書ツリー上の兄弟要素を数えます。配置からボックスを外してもツリー上の位置は変わりません。",
+      "B と D は偶数番目です。B を隠すと D は三番目に見えますが、四番目の子なので青い背景が残ります。",
+      "一部だけ数えるには印を付け、:nth-child(even of .item) を使います。対象の変化に合わせて印も更新します。"
+    ],
+    "ko": [
+      "구조 선택자는 문서 트리의 형제 요소를 셉니다. 상자를 배치에서 빼도 트리상의 자리는 남습니다.",
+      "B와 D는 짝수 번째입니다. B를 숨기면 D가 세 번째로 보이지만 여전히 네 번째 자식이라 파란 배경이 남습니다.",
+      "일부만 세려면 표식을 붙이고 :nth-child(even of .item)을 쓰세요. 세려는 집합과 표식을 함께 갱신하세요."
+    ],
+    "th": [
+      "ซีเล็กเตอร์ตามโครงสร้างนับองค์ประกอบพี่น้องในต้นไม้เอกสาร การเอากล่องออกจากผังยังคงตำแหน่งในต้นไม้ไว้",
+      "B กับ D อยู่ลำดับคู่ ซ่อน B แล้ว D ดูเป็นลำดับสามแต่ยังเป็นลูกตัวที่สี่จึงมีพื้นสีฟ้าอยู่",
+      "หากต้องการนับบางรายการให้ใส่เครื่องหมายแล้วใช้ :nth-child(even of .item) ปรับเครื่องหมายตามกลุ่มที่ต้องการนับ"
+    ]
+  },
+  {
+    "id": "relational-selectors",
+    "kind": "principle",
+    "property": "outline-width",
+    "before": "1px",
+    "after": "4px",
+    "classes": "outline(4)",
+    "values": [
+      "1px",
+      "4px"
+    ],
+    "html": "<label class=\"sample\"><input type=\"checkbox\"> A</label><label class=\"sample\"><input type=\"checkbox\" checked> B</label>",
+    "css": "label { display:inline-block; padding:10px; margin:8px; outline-style:solid; outline-color:#8693a4; } label:has(> :checked) { outline-color:#34866d; }",
+    "related": [
+      "specificity",
+      "structural-selectors",
+      "outline"
+    ],
+    "source": "https://drafts.csswg.org/selectors-4/#relational",
+    "title": {
+      "en": "Selecting a parent with :has()",
+      "tw": "用 :has() 選取父元素",
+      "cn": "用 :has() 选中父元素",
+      "ja": ":has() で親を選ぶ",
+      "ko": ":has()로 부모 선택하기",
+      "th": "เลือกองค์ประกอบแม่ด้วย :has()"
+    },
+    "en": [
+      "A relative selector in :has() lets a parent match when a child meets a condition. Here the direct child must be checked.",
+      "Thicken the outlines. Toggle A and B separately. Each label follows its own input, even though the checkboxes share no script.",
+      "Wrap the checkbox in a span and the direct-child condition fails. Remove the child combinator only if deeper descendants should count."
+    ],
+    "tw": [
+      ":has() 中的相對選擇器讓父元素在子元素符合條件時匹配。這裡要求直接子元素已勾選。",
+      "把外框加粗，再分別勾選 A 和 B。各標籤都會跟著自己的輸入框變色，不需要程式控制。",
+      "把勾選框包進 span，直接子元素的條件就不成立。確定要涵蓋更深層的後代時才移除子組合器。"
+    ],
+    "cn": [
+      ":has() 里的相对选择器让父元素在子元素满足条件时匹配。这里要求直接子元素已勾选。",
+      "加粗轮廓，再分别切换 A 和 B。各标签会随自己的复选框变色，无需脚本。",
+      "把复选框包进 span，直接子元素的条件就会失效。确定需要匹配更深的后代时才移除子组合器。"
+    ],
+    "ja": [
+      ":has() の相対セレクターを使うと、子が条件を満たす場合に親を選べます。ここでは直下の子にチェックが必要です。",
+      "輪郭を太くし A と B を別々に切り替えます。スクリプトがなくても各ラベルは自分の入力欄に応じて色を変えます。",
+      "入力欄を span で囲むと直下の条件から外れます。深い子孫も対象にするときだけ子結合子を外します。"
+    ],
+    "ko": [
+      ":has() 안의 상대 선택자는 자식이 조건을 만족할 때 부모를 선택합니다. 여기서는 바로 아래 자식이 체크되어야 합니다.",
+      "윤곽선을 두껍게 하고 A와 B를 따로 전환하세요. 스크립트 없이 각 레이블이 자기 체크박스에 맞춰 색을 바꿉니다.",
+      "체크박스를 span으로 감싸면 직계 자식 조건이 깨집니다. 더 깊은 자손도 포함할 때만 자식 결합자를 빼세요."
+    ],
+    "th": [
+      "ซีเล็กเตอร์สัมพัทธ์ใน :has() ทำให้เลือกแม่ได้เมื่อลูกตรงเงื่อนไข ในตัวอย่างนี้ลูกโดยตรงต้องถูกเลือก",
+      "เพิ่มความหนาเส้นรอบแล้วสลับ A กับ B แยกกัน แต่ละป้ายเปลี่ยนสีตามช่องของตัวเองโดยไม่ใช้สคริปต์",
+      "ถ้าครอบช่องด้วย span จะไม่ตรงเงื่อนไขลูกโดยตรง เอาเครื่องหมายลูกโดยตรงออกเมื่อต้องการนับลูกหลานที่ลึกลงไปด้วย"
+    ]
+  }
+]

@@ -1,0 +1,41 @@
+---
+title: "CSS Grid の auto-fit と auto-fill の違いは？"
+description: "グリッドの幅を固定して空の列を比較し、二つの繰り返し方法で見た目が同じになる条件を調べます。"
+---
+import Diagram from '~/site/content/learn-css/components/Diagram.astro'
+import Example from '~/site/content/learn-css/components/Example.astro'
+import Lab from '~/site/content/learn-css/components/Lab.svelte'
+
+少数のカードを空きトラックまで広げたいときは `auto-fit`、空の列の場所を残したいときは `auto-fill` を使います。どちらも間隔を含めて最小幅のトラックがいくつ入るかを計算します。
+
+## 列数を予測する \{#mechanism\}
+
+ルートのフォントサイズが 16px なら `6rem` は 96px です。幅 304px には三列と 8px の間隔が二つ入ります。アイテムが二つなら auto-fill では各 96px です。auto-fit では間隔が一つ残り、各 148px になります。
+
+グリッドのどの行にも、通常フローでそのトラックを占める、またはまたぐアイテムがない場合だけ空になります。最終行に空きがあっても、前の行で使った列は空になりません。カードをもう一枚追加して確認してください。
+
+<Diagram lesson="auto-fit" title="三列に二つのアイテム" alt="auto-fill では三列目が空きます。auto-fit では A と B が行いっぱいに広がります。" caption="配置後、auto-fit は空の繰り返しトラックと隣接する溝を折りたたみます。" />
+
+## 試してみる \{#try\}
+
+<Lab client:visible lesson="auto-fit" title="三列に二つのアイテム" caption="ルートが 16px なら幅を 304px 以上にします。二つのモードを切り替え、ページの幅を狭めます。" />
+
+## ネイティブ CSS \{#css\}
+
+<Example lesson="auto-fit" native />
+
+## Master CSS \{#master-example\}
+
+親に `grid` と `gap(8)` を付けます。ネイティブ宣言のクラスは repeat と minmax の入れ子を保ちます。繰り返しのキーワードだけ変えてください。
+
+<Example lesson="auto-fit" />
+
+幅が 6rem 未満になり得る場合は `minmax(min(100%,6rem),1fr)` で一列を縮められます。折り返せない長い内容は別途確認します。
+
+## 関連する資料 \{#related\}
+
+- [Flexbox で折り返すと gap はどうなりますか？](/learn-css/gap)
+- [CSS を学ぶ](/learn-css)
+- [宣言](/reference/rules/declarations)
+- [Master CSS をインストールする](/guide/installation)
+- [CSS 仕様](https://www.w3.org/TR/css-grid-2/#auto-repeat)
