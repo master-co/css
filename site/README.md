@@ -24,6 +24,6 @@ pnpm deploy
 
 ## Search engines
 
-Only the property pages that css.master.co still redirects here are indexable: `/docs/<slug>` for each slug in `archivedDocs` of `data/v2-docs.ts`, which mirrors `site/scripts/legacy-docs-redirects.ts` on the main branch. Their `/tw` copies share the English body and point their canonical at the English page; every other page is `noindex`. `export.mjs` fails if a page has neither a canonical nor `noindex`, and writes `sitemap.xml` from the self-canonical pages.
+Only the archived language topics without a current equivalent are indexable. See `/docs/<slug>` for each slug in `archivedDocs` of `data/v2-docs.ts`, which tracks the language topics in `site/scripts/legacy-docs-redirects.ts` on the main branch. The retired setup guides stay accessible but are omitted from search. Current property links point to individual Learn CSS articles. Their `/tw` copies share the English body and point their canonical at the English page; every other page is `noindex`. `export.mjs` fails if a page has neither a canonical nor `noindex`, and writes `sitemap.xml` from the self-canonical pages.
 
 Each docs page opens with a notice linking to its closest v2 page, also taken from `data/v2-docs.ts`.
