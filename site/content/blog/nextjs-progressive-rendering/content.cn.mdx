@@ -1,0 +1,156 @@
+---
+title: "搭配 Next.js 使用 Master CSS：何时选择渐进式渲染"
+description: "只要源代码写出了每个类的完整名称，在 Next.js 中就继续使用静态模式。了解渐进式渲染如何读取构建后的 HTML，以及它的适用边界。"
+figures:
+  "BlogIllustration:nextjs":
+    title: "Next.js 渐进式模式的适用边界"
+    alt: "Next.js 适配器处理构建时的 HTML；请求时的动态 SSR 依赖浏览器生成规则。"
+    caption: "请分别验证预渲染页面和动态路由。CSS 覆盖了构建时的 HTML，不代表也覆盖了请求时的 SSR。"
+    description:
+      - title: "构建时的 HTML"
+        text: "Next.js 输出静态或预渲染的 HTML。Master CSS 构建适配器插入生成的 CSS，并提供页面的水合数据。"
+      - title: "请求时的 HTML"
+        text: "动态 SSR 响应在构建适配器运行结束后才产生。此集成不会为它预渲染 CSS；在渐进式模式下，这些规则依赖浏览器运行时生成。"
+---
+
+import BlogIllustration from './components/BlogIllustration.astro'
+import ArticleTOC from '@master/internal-site/components/ArticleTOC.astro'
+
+只要源代码写出了每个类的完整名称，在 Next.js 中就继续使用默认的 `static` 模式。如果组件会拼接出源代码扫描器读不到的类名，而且页面加载后还可能出现更多类名，再选择渐进式渲染。它根据 `next build` 产生的 HTML 为每个页面生成 CSS，再由 Master CSS 运行时在浏览器中处理新出现的类名。
+
+默认的 `static` 模式扫描源代码中的完整类名，并交付生成的样式表。`prerender` 交付根据构建时 HTML 生成的 CSS，无需 Master CSS 运行时；`runtime` 在浏览器中生成规则；`progressive` 则先覆盖构建时 HTML 中的类名，再由浏览器处理之后出现的类名。
+
+**适用边界是构建时的 HTML。** 适配器处理 `next build` 输出的静态页面和预渲染页面，不处理请求时产生的动态 SSR 响应；在渐进式模式下，这些响应依赖浏览器运行时生成规则。
+
+<ArticleTOC data={toc}/>
+
+---
+
+<a id="why-this-release-matters"></a>
+
+## 最终 HTML 为什么有用 \{#why-final-html-is-useful\}
+
+Next.js 的 [Adapter API](https://nextjs.org/docs/app/api-reference/config/next-config-js/adapterPath) 会提供构建完成后的输出。`@master/css-next` 通过其中的 `onBuildComplete` 钩子找到静态和预渲染的 HTML，再把每份文档交给 Master CSS 服务器渲染器。
+
+此时，页面已经把布局、组件和内容组合成标记。Master CSS 可以直接读取文档中的 class 字符串，不必推断应用是如何拼接出来的。只要 Next.js 在构建期间输出相应的 HTML，这种方式就适用于自动生成的标记和组件变体。
+
+---
+
+## Next.js 中的渐进式渲染 \{#progressive-rendering-in-nextjs\}
+
+整个交接过程分为三步：
+
+1. Next.js 在 `next build` 期间生成静态和预渲染的 HTML。
+2. Master CSS 读取每份文档，把生成的规则插入 `style#master-css`。
+3. 浏览器运行时跟踪页面清单已经覆盖的类名。出现未覆盖的类名时会启动引擎，引擎先验证并接管匹配的规则，再生成新规则。
+
+<a id="hydration-manifest-hydration"></a>
+
+<BlogIllustration id="nextjs" />
+
+### CSS 与运行时的交接 \{#css-and-the-runtime-handoff\}
+
+含有生成规则的文档会附带一份外部的页面水合清单。style 元素通过 `data-master-css-hydration-manifest` 指向这份清单，因此引擎尚未加载时，运行时也能跟踪已覆盖的类名。需要为页面清单之外的类名生成规则时，运行时才会加载引擎；引擎启动后，会验证并接管匹配的 CSSOM 规则。
+
+行内 CSS 在交接之前就能生效。清单用于后续的规则管理，浏览器应用文档中已有的 CSS 并不需要它。完整的交付和水合行为请参阅[渲染模式](/guide/rendering-modes)。
+
+---
+
+<a id="adapter-integration"></a>
+
+## 验证生产环境中的交接 \{#verify-a-production-handoff\}
+
+请按照 [Next.js 安装指南](/guide/installation/nextjs#rendering-modes)选择渐进式模式并加载 CSS 入口。下面的示例假设你已完成这些设置。该指南还介绍了其他选项，以及如何组合适配器。
+
+选一个由 Next.js 在构建时预渲染的页面，把下一节的 `<Badge tone="blue" />` 放进去，然后运行：
+
+```bash
+npm run build
+npm run start
+```
+
+查看页面的响应源代码。其中的 `style#master-css` 应包含蓝色徽章的生成规则，以及 `data-master-css-hydration-manifest` 引用。请确认引用的资源可以加载。不要只看实时 DOM，而要检查响应源代码，否则运行时生成的规则可能会掩盖构建时缺失的 CSS。
+
+接着，通过客户端交互加入 `<Badge tone="neutral" />`。如果它的类名不在页面清单中，浏览器会生成缺少的规则。这一步检验的是后续接管，初始响应检验的则是构建时的覆盖范围。运行时何时就绪、出错时如何恢复，请参阅[渲染模式](/guide/rendering-modes#progressive-rendering)。
+
+---
+
+<a id="different-from-tailwind-css"></a>
+
+## 源代码扫描与渲染后的类名 \{#source-scanning-and-rendered-classes\}
+
+Master CSS 的源代码扫描需要完整的 class 字符串，不会对组件中的插值求值。如果变体事先已知，适合用一份显式的映射表列出所有完整类名。
+
+渐进式渲染则可以使用预渲染文档中实际出现的类名。以这个组件为例：
+
+```tsx name=Badge.tsx
+export function Badge({ tone }: {
+  tone: 'blue' | 'neutral'
+}) {
+  return (
+    <span className={`px-xs py-3xs r-sm bg-${tone}/.1 fg-text-${tone}`}>
+      New
+    </span>
+  )
+}
+```
+
+渲染 `<Badge tone="blue" />` 会生成：
+
+```html name=blue.html
+<span class="px-xs py-3xs r-sm bg-blue/.1 fg-text-blue">New</span>
+```
+
+渲染 `<Badge tone="neutral" />` 会生成：
+
+```html name=neutral.html
+<span class="px-xs py-3xs r-sm bg-neutral/.1 fg-text-neutral">New</span>
+```
+
+只要其中一个徽章出现在构建时的 HTML 中，适配器就会为它实际的类名列表生成 CSS。前景类分别解析为 `color: var(--color-text-blue)` 和 `color: var(--color-text-neutral)`；背景类使用对应颜色，不透明度为 10%。如果页面只有蓝色徽章，初始生成的 CSS 就不需要包含 neutral 变体的类规则。neutral 徽章之后出现时，运行时可以生成它的规则。
+
+这种选择不再依靠源代码来确定覆盖范围，而是依靠渲染后的 HTML，再加上浏览器运行时。如果一份有限的类名映射表就能提供所需的全部变体，静态模式仍然合适。
+
+---
+
+<a id="what-improves"></a>
+
+## 页面会有哪些变化 \{#what-changes-for-the-page\}
+
+<a id="faster-first-paint"></a>
+
+### CSS 何时可用 \{#css-availability\}
+
+预渲染文档的响应中带有生成的 CSS。这些规则不必等待 Master CSS 运行时启动，就能为页面应用样式。也就是说，这些样式不再以运行时生成为前提；但这并不代表首次绘制有经过测量的改善。图片、字体、其他样式表和脚本仍会影响渲染。
+
+### 路由级 CSS 输出 \{#route-level-css-output\}
+
+每份文档只会收到自身 HTML 所需的生成类规则。共用的原生样式仍按应用的样式表设置加载。预渲染并不意味着页面上的每个样式都来自生成的工具类，也不意味着应用的所有 CSS 都是某个路由独有的。
+
+### 仍可使用运行时的灵活性 \{#runtime-flexibility-stays-available\}
+
+仅在客户端渲染的组件和后续的类名变化仍受支持。渐进式模式需要额外交付运行时和水合清单，因此选择模式时，请把这项成本与 `prerender` 和更简单的静态样式表作比较；`prerender` 交付同样的构建时 CSS，但不需要运行时。
+
+<a id="same-authoring-model"></a>
+
+编写语法保持不变。模式改变的只是何时读取类名，以及生成的规则如何到达页面。
+
+---
+
+## 当前适用边界 \{#current-boundary\}
+
+如果一个路由只在请求时以 SSR 响应的形式存在，构建时适配器就没有完成的 HTML 可以处理，渐进式模式也不会为该响应提供预渲染的 CSS。请选一个有代表性的动态路由，与预渲染页面分开测试；如果要求 JavaScript 启动前就有样式，这一点尤其重要。
+
+如果部署集成也会处理构建输出，请按照[适配器组合设置](/guide/installation/nextjs#adapter-composition)操作，并检查部署后的响应。本地构建正确，并不能证明后续的适配器保留了生成的 CSS 和清单 URL。
+
+---
+
+<a id="static-rendering"></a>
+
+## 何时继续使用静态渲染 \{#when-to-keep-static-rendering\}
+
+如果源代码扫描能找到完整的 class 字符串，请使用 [Next.js 默认设置](/guide/installation/nextjs)。静态模式会生成样式表，不需要 Master CSS 浏览器运行时。请单独验证所选的打包工具；[安装指南](/guide/installation/nextjs#verify-the-loaded-configuration)说明了生成资源目前的限制，以及使用 Webpack 构建的方法。交互组件仍可在样式表已包含的类名之间切换。
+
+<a id="a-better-foundation-for-nextjs"></a>
+
+如果构建时的 HTML 已包含页面会显示的所有类名，请选择 `prerender`：每个页面都自带生成的 CSS，不加载 Master CSS 运行时。只有确实需要根据最终的构建时 HTML 生成 CSS，同时由运行时支持新类名时，才选择渐进式模式。在整个应用中采用之前，请同时验证一个预渲染页面，以及应用中的动态路由。

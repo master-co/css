@@ -1,0 +1,50 @@
+---
+import type { Root, Element } from 'hast'
+import { toHtml } from 'hast-util-to-html'
+import highlight from '@master/internal-site/utils/highlight-code'
+import CodeView from '@master/internal-site/components/CodeView.astro'
+import { documentCopyOf, siteOf } from '@master/internal-site/astro/site-context'
+import { highlightingSource } from '../highlighting'
+import { releaseCopy } from '../copy'
+
+const { highlight: copy } = releaseCopy(documentCopyOf(Astro), siteOf(Astro).locale)
+const tree = await highlight(highlightingSource, { lang: 'html' })
+function makeClassListsFocusable(node: Root | Element) {
+  for (const child of node.children) {
+    if (child.type !== 'element') continue
+    const classes = String(child.properties.className ?? child.properties.class ?? '').split(/[ ,]+/)
+    if (classes.includes('mcss-host-active-on-hover')) {
+      child.properties.tabIndex = 0
+      child.properties.role = 'group'
+      child.properties.ariaLabel = copy.label
+    }
+    makeClassListsFocusable(child)
+  }
+}
+makeClassListsFocusable(tree)
+---
+
+<figure class="release-highlight tray ui-tray" aria-label={copy.title}>
+  <figcaption class="ui-tray-head"><p class="ui-tray-title">{copy.title}</p></figcaption>
+  <CodeView lang="html" copyable={false}><Fragment set:html={toHtml(tree)} /></CodeView>
+  <p class="ui-tray-caption">{copy.caption}</p>
+  <details class="ui-disclosure" data-variant="text-description">
+    <summary>{copy.summary}</summary>
+    <p class="ui-disclosure-body ui-tray-caption">{copy.description}</p>
+  </details>
+</figure>
+
+<style>
+  .release-highlight :global(.mcss-host-active-on-hover) {
+    border-radius: var(--ui-radius-xs);
+  }
+  .release-highlight :global(.mcss-host-active-on-hover:focus-visible) {
+    outline: 1px solid var(--ui-focus);
+    outline-offset: 3px;
+  }
+  @media (hover: hover) {
+    .release-highlight :global(.mcss-host-active-on-hover:not(:hover, :focus) *) {
+      color: inherit !important;
+    }
+  }
+</style>

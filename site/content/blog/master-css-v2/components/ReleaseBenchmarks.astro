@@ -1,0 +1,40 @@
+---
+import BenchmarkFigure from '@master/internal-site/benchmarks/BenchmarkFigure.astro'
+import BenchmarkBars from '@master/internal-site/benchmarks/BenchmarkBars.astro'
+import Segments from '@master/internal-site/components/Segments.svelte'
+import Link from '@master/internal-site/components/Link.svelte'
+import { documentCopyOf, siteOf } from '@master/internal-site/astro/site-context'
+import { benchmarkItems } from '../benchmarks'
+import { releaseCopy } from '../copy'
+const { benchmark } = releaseCopy(documentCopyOf(Astro), siteOf(Astro).locale)
+const names = [benchmark.raw.label, 'Brotli']
+---
+
+<BenchmarkFigure class="release-benchmark" title={benchmark.title} description={benchmark.description}>
+  <div class="ui-stage release-benchmark-stage" data-padding="sm">
+    <Segments label={benchmark.label} {names} client:idle={{ timeout: 500 }}>
+      <BenchmarkBars slot={benchmark.raw.label} items={benchmarkItems('rawBytes')} unit="kB" />
+      <BenchmarkBars slot="Brotli" items={benchmarkItems('brotliBytes')} unit="kB" />
+    </Segments>
+  </div>
+  <figcaption class="ui-tray-caption">
+    {benchmark.caption} {benchmark.sources.map(({ label, href }, index) => <>{index > 0 && ' · '}<Link {href}>{label}</Link></>)}
+  </figcaption>
+</BenchmarkFigure>
+
+<style is:global>
+  .release-benchmark-stage { display: block; }
+  .release-benchmark-stage .segment-views { width: 100%; }
+  .release-benchmark .segment-views > .ui-segmented { margin-bottom: 24px; }
+  .release-benchmark .ui-chart { padding: 0; gap: 20px; background: none; border-radius: 0; box-shadow: none; }
+  .release-benchmark .ui-chart-row { grid-template-columns: 9rem minmax(0, 1fr) 4.5rem; gap: 10px 16px; }
+  .release-benchmark .ui-chart-row > span:first-child { flex-wrap: nowrap; gap: 10px; }
+  .release-benchmark .ui-chart-row img { flex: none; width: 20px; height: 20px; object-fit: contain; border: 0; outline: 0; border-radius: 0; background: none; box-shadow: none; }
+  .release-benchmark .ui-bar { height: 8px; box-shadow: none; background: var(--ui-line-hair); }
+  .release-benchmark .release-next-logo { filter: var(--release-logo-filter, none); }
+  :root.dark .release-benchmark { --release-logo-filter: invert(1); }
+  @media (width < 35rem) {
+    .release-benchmark .ui-chart-row { grid-template-columns: minmax(0, 1fr) auto; }
+    .release-benchmark .ui-chart { gap: 18px; }
+  }
+</style>

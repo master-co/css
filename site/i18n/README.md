@@ -3,7 +3,9 @@
 English is the source language. Articles and contracts keep complete sibling
 MDX files for `tw`, `ja`, `ko`, `cn` and `th`; their localized title and description
 belong in frontmatter. Do not send source to an external translation API or
-replace local documents with translated string segments.
+replace local documents with translated string segments. Blog articles have no Thai
+edition: `sectionLocales` in `sections.ts` lists the languages of a section that does
+not cover them all.
 
 Use `@master/internal-site/common/terminology.json` as the single shared
 vocabulary for both sites. Translate complete

@@ -1,0 +1,99 @@
+---
+title: "Master CSS 2.2：現代原生 CSS 照原樣編譯"
+description: "容器查詢清單、在瀏覽器中計算的自訂屬性名稱、inherit() 與比例算式，現在都會原樣通過編譯器，它們讀取的 token 也會一併交付。"
+figures:
+  "BlogIllustration:computed-names":
+    title: "建置時交付所有候選 token，由瀏覽器選出其中一個"
+    alt: "建置時，@theme static 中的 --color-light 與 --color-dark 都會交付，@theme 中的 --color-unused 則被修剪。在瀏覽器中，--mode 設為 dark 的卡片計算出 --color-dark 這個名稱，並讀取該 token。"
+    caption: "瀏覽器計算之前，沒有人知道名稱是什麼，所以建置時無法從候選 token 中選擇。請把每一個都宣告在 @theme static 中。"
+    description:
+      - title: "建置"
+        text: "@theme static 會交付 --color-light 與 --color-dark。@theme 中的 --color-unused 沒有任何地方讀取，因此被修剪。"
+      - title: "瀏覽器"
+        text: "卡片把 --mode 設為 dark，所以 ident(\"--color-\" var(--mode)) 會成為 --color-dark，卡片使用黑色。"
+---
+
+import BlogIllustration from './components/BlogIllustration.astro'
+
+Master CSS 2.2 讓更多現代 CSS 照你撰寫的原樣通過編譯器。容器查詢清單、在瀏覽器中計算的自訂屬性名稱，以及 `inherit()`，過去可能被拒絕、被改寫，或拿不到它們讀取的 token。現在編譯器會完整保留這些寫法，同時仍然只交付頁面實際用到的 token。永遠無法產生 class 的 `@utility` 定義，也會改以明確的錯誤讓建置失敗，不再無聲無息地失效。
+
+## 容器查詢清單 \{#container-query-lists\}
+
+原生 `@container` 規則可以列出多個查詢。只要其中一個查詢成立，規則就會套用，而且每個查詢各自選擇自己的容器。Master CSS 2.2 會編譯這種清單，並逐項展開自訂容器：
+
+```css
+@custom-container --roomy (width >= 40rem);
+@custom-container --wide style(--layout: wide);
+
+@container card (--roomy), (--wide) {
+  .card-body { display: grid; grid-template-columns: 1fr 1fr; }
+}
+```
+
+瀏覽器收到的是一般的查詢清單：
+
+```css
+@container card (width >= 40rem), style(--layout: wide) {
+  .card-body { display: grid; grid-template-columns: 1fr 1fr; }
+}
+```
+
+class 後綴仍然只接受單一的簡單查詢，因此查詢清單請寫在樣式表中。像 `@container(card_width>30em,style(--large:true))` 這樣的 class 查詢會回報 `MASTER_QUERY_REQUIRES_CSS`。定義如何展開，請參閱 [`@custom-container`](/reference/directives/queries#custom-container)。
+
+## 計算出的 token 名稱 \{#computed-token-names\}
+
+`var()` 可以讀取由瀏覽器用 `ident()`、`var()` 或 `attr()` 計算名稱的自訂屬性。編譯器會原樣保留這些值，並保留用來計算名稱的變數，例如 `--mode`。由於編譯器無法得知瀏覽器最後會選中哪個 token，請在 `@theme static` 中宣告所有候選 token：
+
+```css
+@theme static { --color-light: white; --color-dark: black; }
+@theme { --color-unused: orange; }
+
+.card { --mode: dark; color: var(ident("--color-" var(--mode))); }
+```
+
+<BlogIllustration id="computed-names" />
+
+兩個候選 token 都會交付，`--color-unused` 仍會被修剪；在元素上設定 `--mode: light`，不必重新編譯就能切換顏色。
+
+瀏覽器支援仍在起步階段。在我們的測試中，目前只有 WebKit 會計算這類名稱。其他瀏覽器在解析樣式表時會忽略這條宣告，所以若結果很重要，請在前面先宣告一個一般的值：
+
+```css
+.card { --mode: dark; color: black; color: var(ident("--color-" var(--mode))); }
+```
+
+完整規範請參閱[計算出的 token 名稱](/reference/directives/theme#computed-token-names)。
+
+## 透過 `inherit()` 讀取的 token \{#tokens-read-through-inherit\}
+
+`inherit()` 會從父元素讀取自訂屬性。過去只在 `inherit()` 中被參照的 token 會被修剪，因此永遠套用備援值。Master CSS 2.2 會把這些參照算作相依：
+
+```css
+@theme { --spacing-base: 16px; }
+@theme inline { --spacing-card: calc(inherit(--spacing-base, 0px) + 4px); }
+```
+
+`p-card` 會輸出 `padding: calc(inherit(--spacing-base, 0px) + 4px)`，並交付 `--spacing-base`。使用 `inline` 時，在支援 `inherit()` 的瀏覽器中，每個使用這個 class 的元素都會從自己的父元素讀取值。請參閱 [`@theme inline`](/reference/directives/theme#theme-inline)。
+
+## 查詢保留比例算式 \{#ratio-math-stays-in-queries\}
+
+編譯器過去會把 `@media (aspect-ratio > calc(-1))` 輸出成 `@media (aspect-ratio > -1)`。負數不是有效的比例，但這個算式是有效的，因此瀏覽器不一定會以相同方式判斷這兩個查詢。現在查詢會保留你撰寫的比例算式。像 `calc(1)` 這種正值算式仍會摺疊成 `1`，因為摺疊不會改變任何結果。
+
+## utility 定義會回報無法解析的名稱 \{#recipes-report-names-that-cannot-resolve\}
+
+在 `@utility` 中，`ident()` 會在建置時，依照定義展開處綁定的參數靜態摺疊。如果 `ident()` 讀取的是其他東西，例如原生的 `--mode` 變數，這個定義就永遠無法產生 class。2.2 版會把它回報為編譯錯誤：
+
+```css
+/* error: ident() in tone requires static strings, identifiers, integers or parameters */
+@utility tone { color: var(ident("--color-" var(--mode))); }
+
+/* tone(dark) generates color: var(--color-dark) */
+@utility tone(--mode) { color: var(ident("--color-" var(--mode))); }
+```
+
+請把名稱當作參數傳入，或像前面那樣在原生規則中計算。定義了這種 utility 的專案，現在會建置失敗。不過這個定義原本就不會產生任何 CSS，所以改寫或移除它都不會改變輸出。
+
+## 升級 \{#upgrade\}
+
+請一起更新所有 `@master/css` 套件。[最新版本](/blog/master-css-v2-3)已包含本文介紹的所有內容。class 語法、設定、manifest 格式與 layer 順序都沒有改變。
+
+Master CSS 使用 Lightning CSS 最佳化原生 CSS，而 Lightning CSS 目前還無法解析容器查詢清單與計算出的名稱。編譯器會保護這些值，同時照常最佳化樣式表的其餘部分。這兩項限制都已在上游追蹤：[parcel-bundler/lightningcss#1210](https://github.com/parcel-bundler/lightningcss/issues/1210) 與 [parcel-bundler/lightningcss#1442](https://github.com/parcel-bundler/lightningcss/issues/1442)。

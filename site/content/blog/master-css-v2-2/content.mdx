@@ -1,0 +1,84 @@
+import BlogIllustration from './components/BlogIllustration.astro'
+
+Master CSS 2.2 lets more modern CSS pass through the compiler exactly as you wrote it. Container query lists, custom property names computed in the browser and `inherit()` used to be rejected, rewritten, or left without the tokens they read. The compiler now keeps them intact and still delivers only the tokens your pages use. A recipe that could never generate a class now fails the build with a clear error instead of failing silently.
+
+## Container query lists \{#container-query-lists\}
+
+A native `@container` rule can list several queries. It matches when any of them matches, and each query selects its own container. Master CSS 2.2 compiles these lists and expands custom containers one item at a time:
+
+```css
+@custom-container --roomy (width >= 40rem);
+@custom-container --wide style(--layout: wide);
+
+@container card (--roomy), (--wide) {
+  .card-body { display: grid; grid-template-columns: 1fr 1fr; }
+}
+```
+
+The browser receives an ordinary list:
+
+```css
+@container card (width >= 40rem), style(--layout: wide) {
+  .card-body { display: grid; grid-template-columns: 1fr 1fr; }
+}
+```
+
+Class suffixes still accept one simple query, so write lists in a stylesheet. A class query such as `@container(card_width>30em,style(--large:true))` reports `MASTER_QUERY_REQUIRES_CSS`. See [`@custom-container`](/reference/directives/queries#custom-container) for how definitions expand.
+
+## Computed token names \{#computed-token-names\}
+
+`var()` can read a custom property whose name the browser computes with `ident()`, `var()` or `attr()`. The compiler keeps these values as written and retains the variables that compute the name, such as `--mode`. It cannot know which token the browser will choose, so declare every candidate in `@theme static`:
+
+```css
+@theme static { --color-light: white; --color-dark: black; }
+@theme { --color-unused: orange; }
+
+.card { --mode: dark; color: var(ident("--color-" var(--mode))); }
+```
+
+<BlogIllustration id="computed-names" />
+
+Both candidates are delivered while `--color-unused` is still pruned, and setting `--mode: light` on an element switches its color without recompiling.
+
+Browser support is still early. In our tests, WebKit is the only engine that evaluates computed names. Other browsers ignore the declaration when they parse the stylesheet, so declare a plain value before it where the result matters:
+
+```css
+.card { --mode: dark; color: black; color: var(ident("--color-" var(--mode))); }
+```
+
+See [Computed token names](/reference/directives/theme#computed-token-names) for the full contract.
+
+## Tokens read through `inherit()` \{#tokens-read-through-inherit\}
+
+`inherit()` reads a custom property from the parent element. A token referenced only inside `inherit()` used to be pruned, so its fallback always applied. Master CSS 2.2 counts these references as dependencies:
+
+```css
+@theme { --spacing-base: 16px; }
+@theme inline { --spacing-card: calc(inherit(--spacing-base, 0px) + 4px); }
+```
+
+`p-card` emits `padding: calc(inherit(--spacing-base, 0px) + 4px)` and delivers `--spacing-base`. With `inline`, each element using the class reads the value from its own parent in browsers that support `inherit()`. See [`@theme inline`](/reference/directives/theme#theme-inline).
+
+## Ratio math stays in queries \{#ratio-math-stays-in-queries\}
+
+The compiler used to print `@media (aspect-ratio > calc(-1))` as `@media (aspect-ratio > -1)`. A negative number is not a valid ratio, while the calculation is, so browsers did not always evaluate the two queries the same way. Queries now keep the ratio math you wrote. Positive math such as `calc(1)` still folds to `1`, because folding it changes nothing.
+
+## Recipes report names that cannot resolve \{#recipes-report-names-that-cannot-resolve\}
+
+Inside `@utility`, `ident()` folds at build time from the parameters bound where the recipe expands. A recipe whose `ident()` reads anything else, such as a native `--mode` variable, could never generate a class. Version 2.2 reports it as a compilation error:
+
+```css
+/* error: ident() in tone requires static strings, identifiers, integers or parameters */
+@utility tone { color: var(ident("--color-" var(--mode))); }
+
+/* tone(dark) generates color: var(--color-dark) */
+@utility tone(--mode) { color: var(ident("--color-" var(--mode))); }
+```
+
+Pass the name as a parameter, or compute it in a native rule as shown above. A project that defines such a recipe now fails to build. The recipe never generated CSS, so rewriting or removing it changes no output.
+
+## Upgrade \{#upgrade\}
+
+Update all `@master/css` packages together. The [latest release](/blog/master-css-v2-3) includes everything described here. Class syntax, configuration, the manifest format and the layer order are unchanged.
+
+Master CSS optimizes native CSS with Lightning CSS, which cannot yet parse container query lists or computed names. The compiler protects these values while it optimizes the rest of the stylesheet. Both limits are tracked upstream in [parcel-bundler/lightningcss#1210](https://github.com/parcel-bundler/lightningcss/issues/1210) and [parcel-bundler/lightningcss#1442](https://github.com/parcel-bundler/lightningcss/issues/1442).

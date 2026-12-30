@@ -927,5 +927,9 @@
   "Learn CSS": "學習 CSS",
   "Positioning": "定位",
   "Stacking and clipping": "堆疊與裁切",
-  "Grid and Flexbox": "Grid 與 Flexbox"
+  "Grid and Flexbox": "Grid 與 Flexbox",
+  "Release": "版本發布",
+  "What each release adds, and how Master CSS works.": "每個版本的新內容，以及 Master CSS 的運作方式。",
+  "Blog: releases and engineering notes - Master CSS": "部落格：版本發布與技術文章 - Master CSS",
+  "What each Master CSS release adds, with code to try, and articles on when CSS is generated and how it reaches the page in Vite and Next.js.": "介紹每個 Master CSS 版本的新內容與可以直接試用的程式碼，並說明在 Vite 與 Next.js 中，CSS 何時產生、如何送達頁面。"
 }

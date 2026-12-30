@@ -17,7 +17,7 @@ for (const width of [390, 1440]) for (const scheme of ['light', 'dark']) {
     page.on('pageerror', error => errors.push(error.message))
     try {
       await page.addInitScript(theme => localStorage.setItem('theme-preference', theme), scheme)
-      assert.equal((await page.goto(`${base}/blog/v2`, { waitUntil: 'networkidle' })).status(), 200)
+      assert.equal((await page.goto(`${base}/blog/master-css-v2`, { waitUntil: 'networkidle' })).status(), 200)
       const demo = page.locator('[data-release-journal]')
       const iframe = demo.locator('iframe')
       const frame = await (await iframe.elementHandle()).contentFrame()
@@ -59,7 +59,7 @@ for (const width of [390, 1440]) for (const scheme of ['light', 'dark']) {
       assert.notEqual(await color(), originalColor)
       await frame.getByRole('link', { name: 'About', exact: true }).click()
       assert.equal(await frame.evaluate(() => location.hash), '#fieldwork-about')
-      assert.equal(new URL(page.url()).pathname, '/blog/v2')
+      assert.equal(new URL(page.url()).pathname, '/blog/master-css-v2')
 
       await demo.getByText('View the HTML and CSS', { exact: true }).click()
       for (const asset of await demo.locator('a[download]').all()) {
@@ -72,30 +72,16 @@ for (const width of [390, 1440]) for (const scheme of ['light', 'dark']) {
       await demo.getByText('Generated CSS', { exact: true }).click()
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false)
 
-      const figures = page.locator('figure[data-illustration-expandable]')
-      assert.equal(await figures.count(), 5)
+      const figures = page.locator('figure:has(> .document-illustration)')
+      assert.equal(await figures.count(), 6)
       for (const figure of await figures.all()) {
-        const link = figure.locator('.document-illustration-expand:visible')
-        assert.equal(await link.count(), 1)
-        assert.equal(await link.getAttribute('data-scheme'), scheme)
-        const image = await context.request.get(new URL(await link.getAttribute('href'), base).href)
-        assert.equal(image.status(), 200)
-        assert.equal(image.headers()['content-type'], 'image/png')
-        const bytes = await image.body()
-        assert.equal(bytes.readUInt32BE(16), 1440)
-        assert.equal(bytes.readUInt32BE(20), 960)
+        await figure.scrollIntoViewIfNeeded()
+        const image = figure.locator('img[data-scheme]:visible')
+        assert.equal(await image.count(), 1)
+        assert.equal(await image.getAttribute('data-scheme'), scheme)
+        assert.ok(await image.evaluate(async element => { await element.decode(); return element.naturalWidth >= element.clientWidth }), 'the drawing is not enlarged past its pixels')
+        assert.ok(await figure.getByRole('img').first().getAttribute('aria-label'))
       }
-      const link = figures.first().locator('.document-illustration-expand:visible')
-      await page.keyboard.press('Tab')
-      await link.focus()
-      assert.notEqual(await link.evaluate(element => getComputedStyle(element).outlineStyle), 'none')
-      const opened = page.waitForEvent('popup')
-      await link.press('Enter')
-      const popup = await opened
-      await popup.waitForLoadState('load')
-      assert.equal(await popup.locator('img').evaluate(image => image.naturalWidth), 1440)
-      await popup.close()
-      assert.equal(new URL(page.url()).pathname, '/blog/v2')
       if (width === 390) {
         // Measure text itself: overflow:hidden can conceal clipping from scrollWidth checks.
         const clipped = await frame.evaluate(() => {

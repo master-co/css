@@ -1,6 +1,15 @@
 ---
+import '~/site/styles/blog-line-breaks.css'
 import Layout from '@master/internal-site/layouts/BlogArticle.astro'
+import { siteOf } from '@master/internal-site/astro/site-context'
+import localizedPosts from '~/site/.categories/blog-localized.json'
 import { footerProps } from '~/site/navigation'
+import type { BlogPost } from '~/site/scripts/blog-posts'
 type Props = import('astro/types').ComponentProps<typeof Layout>
+
+/** A post on the shared article page, with the posts of its own language, by category, as the ones to read next. */
+const { locale } = siteOf(Astro)
+const posts = (localizedPosts as Record<string, BlogPost[]>)[locale]
+const pageCategories = Object.entries(Object.groupBy(posts, post => post.category!)).map(([name, pages]) => ({ name, pages: pages! }))
 ---
-<Layout {...Astro.props} {footerProps}><slot /></Layout>
+<Layout {...Astro.props} {footerProps} {pageCategories}><slot /></Layout>

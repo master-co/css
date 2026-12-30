@@ -1,0 +1,99 @@
+---
+title: "Master CSS 2.2：モダンな CSS を書いたとおりにコンパイル"
+description: "コンテナークエリーのリスト、計算されるカスタムプロパティ名、inherit()、比率の計算式がそのままコンパイラーを通過し、それらが読むトークンも配信されます。"
+figures:
+  "BlogIllustration:computed-names":
+    title: "ビルドは候補をすべて配信し、ブラウザーが 1 つを選ぶ"
+    alt: "ビルド時には、@theme static の --color-light と --color-dark が両方とも配信され、@theme の --color-unused はプルーニングされます。ブラウザーでは、--mode を dark に設定したカードが --color-dark という名前を計算し、そのトークンを読み取ります。"
+    caption: "ブラウザーが計算するまで名前は決まらないため、ビルド時に候補を絞ることはできません。候補はすべて @theme static で宣言します。"
+    description:
+      - title: "ビルド"
+        text: "@theme static は --color-light と --color-dark を配信します。@theme の --color-unused はどこからも読まれないため、プルーニングされます。"
+      - title: "ブラウザー"
+        text: "カードは --mode を dark に設定しているので、ident(\"--color-\" var(--mode)) は --color-dark になり、カードには黒が使われます。"
+---
+
+import BlogIllustration from './components/BlogIllustration.astro'
+
+Master CSS 2.2 では、より多くのモダンな CSS が書いたとおりにコンパイラーを通過します。コンテナークエリーのリスト、ブラウザーで計算されるカスタムプロパティ名、`inherit()` は、これまで拒否されたり、書き換えられたり、読み取るトークンが届かなかったりしました。コンパイラーはこれらをそのまま保持し、ページで実際に使うトークンだけを配信します。決してクラスを生成できないレシピは、何も知らせずに無効になるのではなく、明確なエラーでビルドを失敗させるようになりました。
+
+## コンテナークエリーのリスト \{#container-query-lists\}
+
+ネイティブの `@container` ルールには、複数のクエリーを並べられます。いずれかのクエリーが一致すればルールが適用され、各クエリーはそれぞれ自分のコンテナーを選びます。Master CSS 2.2 はこのリストをコンパイルし、カスタムコンテナーを 1 項目ずつ展開します。
+
+```css
+@custom-container --roomy (width >= 40rem);
+@custom-container --wide style(--layout: wide);
+
+@container card (--roomy), (--wide) {
+  .card-body { display: grid; grid-template-columns: 1fr 1fr; }
+}
+```
+
+ブラウザーが受け取るのは通常のリストです。
+
+```css
+@container card (width >= 40rem), style(--layout: wide) {
+  .card-body { display: grid; grid-template-columns: 1fr 1fr; }
+}
+```
+
+クラスの接尾辞は引き続き単純なクエリーを 1 つだけ受け付けるため、リストはスタイルシートに書いてください。`@container(card_width>30em,style(--large:true))` のようなクラスのクエリーは `MASTER_QUERY_REQUIRES_CSS` を報告します。定義の展開方法は [`@custom-container`](/reference/directives/queries#custom-container) を参照してください。
+
+## 計算されるトークン名 \{#computed-token-names\}
+
+`var()` は、ブラウザーが `ident()`、`var()`、`attr()` で名前を計算するカスタムプロパティを読み取れます。コンパイラーはこれらの値を書いたとおりに保持し、`--mode` のように名前を計算する変数も保持します。ブラウザーがどのトークンを選ぶかはコンパイラーにはわからないため、候補をすべて `@theme static` で宣言します。
+
+```css
+@theme static { --color-light: white; --color-dark: black; }
+@theme { --color-unused: orange; }
+
+.card { --mode: dark; color: var(ident("--color-" var(--mode))); }
+```
+
+<BlogIllustration id="computed-names" />
+
+両方の候補が配信され、`--color-unused` は引き続きプルーニングされます。要素に `--mode: light` を設定すれば、再コンパイルせずに色を切り替えられます。
+
+ブラウザーの対応はまだ始まったばかりです。私たちのテストでは、計算された名前を評価するエンジンは現在 WebKit だけです。ほかのブラウザーはスタイルシートの解析時にこの宣言を無視するため、結果が重要な場合は、その前に通常の値を宣言してください。
+
+```css
+.card { --mode: dark; color: black; color: var(ident("--color-" var(--mode))); }
+```
+
+仕様の全体は[計算されるトークン名](/reference/directives/theme#computed-token-names)を参照してください。
+
+## `inherit()` で読み取るトークン \{#tokens-read-through-inherit\}
+
+`inherit()` は親要素からカスタムプロパティを読み取ります。これまで `inherit()` の中でしか参照されないトークンはプルーニングされ、常に代替値が適用されていました。Master CSS 2.2 では、これらの参照を依存関係として扱います。
+
+```css
+@theme { --spacing-base: 16px; }
+@theme inline { --spacing-card: calc(inherit(--spacing-base, 0px) + 4px); }
+```
+
+`p-card` は `padding: calc(inherit(--spacing-base, 0px) + 4px)` を出力し、`--spacing-base` を配信します。`inline` を使うと、`inherit()` に対応するブラウザーでは、このクラスを使う各要素がそれぞれの親要素から値を読み取ります。[`@theme inline`](/reference/directives/theme#theme-inline) を参照してください。
+
+## クエリーに比率の計算式を残す \{#ratio-math-stays-in-queries\}
+
+これまでコンパイラーは `@media (aspect-ratio > calc(-1))` を `@media (aspect-ratio > -1)` として出力していました。負の数は有効な比率ではありませんが、この計算式は有効です。そのため、ブラウザーが 2 つのクエリーを同じように評価するとは限りませんでした。現在は、書いた比率の計算式をクエリーに残します。`calc(1)` のような正の計算式は、畳み込んでも結果が変わらないため、引き続き `1` に畳み込みます。
+
+## レシピが解決できない名前を報告 \{#recipes-report-names-that-cannot-resolve\}
+
+`@utility` の中では、`ident()` はレシピが展開される場所で束縛されたパラメーターから、ビルド時に畳み込まれます。ネイティブの `--mode` 変数など、それ以外のものを読む `ident()` を含むレシピは、決してクラスを生成できません。バージョン 2.2 では、これをコンパイルエラーとして報告します。
+
+```css
+/* error: ident() in tone requires static strings, identifiers, integers or parameters */
+@utility tone { color: var(ident("--color-" var(--mode))); }
+
+/* tone(dark) generates color: var(--color-dark) */
+@utility tone(--mode) { color: var(ident("--color-" var(--mode))); }
+```
+
+名前はパラメーターとして渡すか、前述のようにネイティブのルールで計算してください。このようなレシピを定義しているプロジェクトは、ビルドが失敗するようになります。ただし、このレシピはもともと CSS を生成していなかったため、書き換えても削除しても出力は変わりません。
+
+## アップグレード \{#upgrade\}
+
+すべての `@master/css` パッケージをまとめて更新してください。[最新のリリース](/blog/master-css-v2-3)には、この記事の内容がすべて含まれています。クラスの構文、設定、manifest の形式、レイヤーの順序は変わりません。
+
+Master CSS はネイティブ CSS の最適化に Lightning CSS を使っていますが、Lightning CSS はまだコンテナークエリーのリストと計算される名前を解析できません。コンパイラーはこれらの値を保護しながら、スタイルシートの残りの部分を最適化します。どちらの制限も上流の [parcel-bundler/lightningcss#1210](https://github.com/parcel-bundler/lightningcss/issues/1210) と [parcel-bundler/lightningcss#1442](https://github.com/parcel-bundler/lightningcss/issues/1442) で追跡されています。

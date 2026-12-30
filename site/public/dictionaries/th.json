@@ -495,5 +495,11 @@
   "Learn CSS": "เรียนรู้ CSS",
   "Positioning": "การจัดตำแหน่ง",
   "Stacking and clipping": "การซ้อนและการตัดส่วนเกิน",
-  "Grid and Flexbox": "Grid และ Flexbox"
+  "Grid and Flexbox": "Grid และ Flexbox",
+  "Blog": "บล็อก",
+  "Release": "การเผยแพร่เวอร์ชัน",
+  "New feature": "ฟีเจอร์ใหม่",
+  "What each release adds, and how Master CSS works.": "สิ่งที่แต่ละเวอร์ชันเพิ่มเข้ามา และวิธีการทำงานของ Master CSS",
+  "Blog: releases and engineering notes - Master CSS": "บล็อก: ข่าวการเผยแพร่เวอร์ชันและบทความเชิงเทคนิค - Master CSS",
+  "What each Master CSS release adds, with code to try, and articles on when CSS is generated and how it reaches the page in Vite and Next.js.": "แนะนำสิ่งที่ Master CSS แต่ละเวอร์ชันเพิ่มเข้ามา พร้อมโค้ดให้ลองใช้ และอธิบายว่า CSS ถูกสร้างเมื่อใดและส่งไปยังหน้าเว็บอย่างไรใน Vite และ Next.js"
 }

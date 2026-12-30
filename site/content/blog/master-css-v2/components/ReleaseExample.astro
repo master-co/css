@@ -1,0 +1,23 @@
+---
+import ConfiguredExample from '@master/internal-site/css/ConfiguredExample.astro'
+import DemoConfiguredExample from '@master/internal-site/demo/DemoConfiguredExample.astro'
+import { documentCopyOf, siteOf } from '@master/internal-site/astro/site-context'
+import { componentMarkup, componentSource, themeMarkup, themeSource, conditionsSource, conditionsMarkup, reuseSource, reuseMarkup } from '../examples'
+import { releaseCopy } from '../copy'
+
+interface Props {
+  name: 'theme' | 'component' | 'conditions' | 'reuse'
+}
+
+const { name } = Astro.props
+const { theme } = releaseCopy(documentCopyOf(Astro), siteOf(Astro).locale)
+const examples = {
+  component: { source: componentSource, html: componentMarkup },
+  conditions: { source: conditionsSource, html: conditionsMarkup },
+  reuse: { source: reuseSource, html: reuseMarkup }
+}
+---
+
+{name === 'theme'
+  ? <DemoConfiguredExample name="fieldwork-theme" title={theme.title} source={themeSource} html={themeMarkup} theme caption={theme.caption} />
+  : <ConfiguredExample {...examples[name]} />}

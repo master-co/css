@@ -6,7 +6,6 @@ import { chromium, webkit } from '@playwright/test'
 
 const browserName = process.env.MASTER_SITE_BROWSER ?? 'chromium'
 const base = process.env.MASTER_SITE_URL ?? 'http://127.0.0.1:3217'
-const organization = process.env.MASTER_ORGANIZATION_URL
 const output = new URL(`../test-results/interior-redesign/navigation-${browserName}/`, import.meta.url)
 let browser
 before(async () => { await mkdir(output, { recursive: true }); browser = await ({ chromium, webkit })[browserName].launch() })
@@ -15,24 +14,9 @@ after(async () => { await browser?.close() })
 async function open(route, { width = 390, scheme = 'light', js = true, touch = false, motion = 'reduce' } = {}) {
   const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: scheme, reducedMotion: motion, javaScriptEnabled: js, hasTouch: touch })
   const page = await context.newPage()
-  // Preserve the product's actual HTTPS redirect; optionally serve its destination from the Master candidate.
-  if (organization) await page.route('https://master.co/**', async route => {
-    const target = new URL(route.request().url())
-    const response = await route.fetch({ url: new URL(target.pathname + target.search, organization).href })
-    await route.fulfill({ response })
-  })
   const errors = []
   page.on('pageerror', error => errors.push(error.message))
-  let destination = base + route
-  if (/^\/(?:tw\/)?blog(?:\/|$)/.test(route)) {
-    const redirect = await context.request.get(base + route, { maxRedirects: 0 })
-    assert.equal(redirect.status(), 301, 'CSS delegates Blog ownership with a permanent redirect')
-    assert.equal(redirect.headers().location, `https://master.co${route}`)
-    // Playwright routes only the first URL in an HTTP redirect chain. Start a separate
-    // candidate navigation after checking the real 301; public validation follows it normally.
-    if (organization) destination = redirect.headers().location
-  }
-  const response = await page.goto(destination, { waitUntil: 'networkidle', timeout: 60000 })
+  const response = await page.goto(base + route, { waitUntil: 'networkidle', timeout: 60000 })
   if (route.endsWith('/404')) assert.ok([200, 404].includes(response.status()), 'a named 404 template is a normal HTML resource in static preview')
   else assert.equal(response.status(), 200)
   await page.evaluate(() => document.fonts.ready)
@@ -73,7 +57,7 @@ for (const width of [320, 390, 768]) for (const section of ['guide', 'reference'
       await menu.waitFor()
       // The preserved mobile shell contains site navigation, community and preferences.
       const nav = menu.locator('.ui-mobile-menu-nav')
-      for (const [name, href] of [['Guide', '/guide'], ['Reference', '/reference'], ['UI', 'https://ui.master.co'], ['Blog', 'https://master.co/blog']]) {
+      for (const [name, href] of [['Guide', '/guide'], ['Reference', '/reference'], ['UI', 'https://ui.master.co'], ['Blog', '/blog']]) {
         assert.equal(await nav.getByRole('link', { name, exact: true }).getAttribute('href'), href)
       }
       assert.equal(await menu.locator('.ui-sidebar').count(), 0)
@@ -122,7 +106,7 @@ test(`${browserName}: language changes retain a document query and semantic anch
     assert.equal(await page.getByRole('dialog').count(), 0)
     assert.equal(await page.getByRole('link', { name: 'Master CSS 首頁', exact: true }).count(), 1)
     await page.getByRole('button', { name: '選單', exact: true }).click()
-    for (const href of ['/tw/guide', '/tw/reference', 'https://master.co/tw/blog']) {
+    for (const href of ['/tw/guide', '/tw/reference', '/tw/blog']) {
       assert.equal(await page.locator('.ui-mobile-menu-nav').locator(`a[href="${href}"]`).count(), 1)
     }
     await page.keyboard.press('Escape')
@@ -215,7 +199,7 @@ for (const route of ['/blog', '/tw/blog', '/404', '/tw/404']) test(`${browserNam
       assert.equal(await page.locator('.ui-not-found .ui-search-trigger').evaluate(element => element === document.activeElement), true)
     } else {
       const links = await page.locator('.blog-entry-link').evaluateAll(elements => elements.map(element => new URL(element.href).pathname.replace(/^\/tw\//, '/')).sort())
-      assert.deepEqual(links, ['/blog/bootstrapping-master-css-with-vite', '/blog/master-css-next', '/blog/master-css-v2'])
+      assert.deepEqual(links, ['/blog/master-css-v2', '/blog/master-css-v2-2', '/blog/master-css-v2-3', '/blog/nextjs-progressive-rendering', '/blog/vite-css-generation'])
     }
     await page.screenshot({ path: new URL(`${route.replaceAll('/', '-')}-320-enlarged.png`, output).pathname, fullPage: true })
     assert.deepEqual(errors, [])
@@ -223,7 +207,7 @@ for (const route of ['/blog', '/tw/blog', '/404', '/tw/404']) test(`${browserNam
 })
 
 test(`${browserName}: enlarged Blog article titles and author links remain fully readable at 320px`, { timeout: 90000 }, async () => {
-  for (const locale of ['', '/tw']) for (const slug of ['master-css-next', 'bootstrapping-master-css-with-vite']) {
+  for (const locale of ['', '/tw']) for (const slug of ['nextjs-progressive-rendering', 'vite-css-generation']) {
     const { context, page, errors } = await open(`${locale}/blog/${slug}`, { width: 320, scheme: 'dark' })
     try {
       const title = await page.locator('h1').innerText()
@@ -235,7 +219,7 @@ test(`${browserName}: enlarged Blog article titles and author links remain fully
       const box = await author.boundingBox()
       assert.ok(box.x >= 0 && box.x + box.width <= 321, 'the author link fits the page')
       assert.ok(box.height >= 44, 'the complete author link offers a standalone touch target')
-      if (slug === 'master-css-next') {
+      if (slug === 'nextjs-progressive-rendering') {
         // A contributor without a profile URL is readable attribution, not an invented link.
         const second = await page.locator('.blog-article-author').filter({ hasText: /^BenSeage$/ }).boundingBox()
         assert.ok(second.x >= 0 && second.x + second.width <= 321, 'the second author wraps into available space')
@@ -283,7 +267,7 @@ test(`${browserName}: pages without a document sidebar keep a visible desktop se
 
 test(`${browserName}: tucked-away navigation reveals keyboard focus without changing the reading position`, { timeout: 90000 }, async () => {
   for (const motion of ['reduce', 'no-preference']) {
-    const { context, page, errors } = await open('/blog/master-css-next', { width: 1440, motion })
+    const { context, page, errors } = await open('/blog/nextjs-progressive-rendering', { width: 1440, motion })
     try {
       const header = page.locator('header.ui-header')
       await page.evaluate(() => scrollTo(0, 1600))

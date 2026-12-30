@@ -1,4 +1,5 @@
 import { locales, sentenceBreak } from '../i18n/config.ts'
+import { localesOf } from '../i18n/sections.ts'
 import { readLocalizedDocument } from '@master/internal-site/build/localization.ts'
 import { benchmarkContent } from '../utils/benchmark-content'
 import { introductionContent } from '../utils/introduction-content'
@@ -26,6 +27,8 @@ import { migrationGuideContent, migrationGuideSlugs } from '../utils/migration-c
 import { deliveryGuideContent, deliveryGuideSlugs } from '../utils/delivery-content'
 import { agentGuideContent, agentGuideSlugs } from '../utils/agent-content'
 import { toolingGuideContent, toolingGuideSlugs } from '../utils/tooling-content'
+import { blogContent } from '../utils/blog-content'
+import { blogFeed } from './blog-feed'
 
 const DEFAULT_LOCALE = 'en'
 const PROJECT_NAME = 'Master CSS'
@@ -43,6 +46,10 @@ export type Page = {
   description?: string
   /** LLM-oriented Markdown body. */
   body: string
+  /** Search copy, where it differs from the body. */
+  search?: string
+  /** Publication facts of a post. */
+  post?: { date: string, category: string, authors: string[] }
 }
 
 type PageMetadata = {
@@ -122,7 +129,7 @@ function cleanMdxProse(body: string): string {
     .replace(/[ \t]+\n/g, '\n')
 }
 
-type IndexPage = Pick<Page, 'section' | 'url' | 'title' | 'description'>
+type IndexPage = Pick<Page, 'section' | 'url' | 'title' | 'description' | 'post'>
 
 export function renderLlmsIndex(pages: IndexPage[], siteUrl = defaultStableUrl, t: (text: string) => string = text => text, locale = DEFAULT_LOCALE): string {
   const prefix = locale === DEFAULT_LOCALE ? '' : `/${locale}`
@@ -141,6 +148,8 @@ export function renderLlmsIndex(pages: IndexPage[], siteUrl = defaultStableUrl, 
   const groups = [...new Set(remaining.map(page => page.section))].sort()
   for (const section of [...groups.filter(name => name !== 'benchmarks'), 'benchmarks']) {
     const items = remaining.filter(page => page.section === section)
+    // Posts are read by date; every other section by name.
+    if (section === 'blog') items.sort(byNewest)
     if (items.length) sections.set(section.split(' / ').map(part => t(sectionTitle(part))).join(' / '), items)
   }
 
@@ -163,6 +172,9 @@ export function renderLlmsIndex(pages: IndexPage[], siteUrl = defaultStableUrl, 
   }
   return lines.join('\n').trimEnd() + '\n'
 }
+
+/** Newest post first. */
+const byNewest = (a: IndexPage, b: IndexPage) => Date.parse(b.post!.date) - Date.parse(a.post!.date)
 
 export function renderLlmsFull(pages: { url: string; body: string }[], siteUrl = defaultStableUrl, t: (text: string) => string = text => text): string {
   const sorted = [...pages].sort((a, b) => a.url.localeCompare(b.url))
@@ -212,6 +224,7 @@ export async function loadPages(localeRoot: string, locale = DEFAULT_LOCALE, { s
     const rel = path.relative(localeRoot, file).split(path.sep).join('/')
     const baseMetadata = await loadMetadata(file)
     if ((baseMetadata as any).draft || (baseMetadata as any).disabled) continue
+    if (!localesOf('/' + normalizeRoutePath(rel)).includes(locale)) continue
     let document: Awaited<ReturnType<typeof readLocalizedDocument>>
     try {
       const published = await publishedLocalizedDocument(file, locale, baseMetadata)
@@ -240,13 +253,16 @@ export async function loadPages(localeRoot: string, locale = DEFAULT_LOCALE, { s
     const migrationSlug = segments.length === 2 ? '' : lastSegment
     const migration = segments[0] === 'guide' && segments[1] === 'migration' && segments.length <= 3
       && migrationGuideSlugs.includes(migrationSlug as typeof migrationGuideSlugs[number])
+    const post = segments[0] === 'blog' ? await blogContent(path.resolve(localeRoot, '..'), lastSegment, locale) : undefined
     pages.push({
       file: localizedFile,
       section: topSection(rel),
       url: pageUrl(rel, locale),
       title: metadataTitle(metadata.title) || deriveTitle(rawBody, lastSegment),
       description: metadata.description,
-      body: segments[0] === 'learn-css' ? cleanMdx(expandLesson(rawBody, locale))
+      ...post && { search: post.searchMarkdown, post: { date: metadata.date, category: metadata.category, authors: (metadata.authors ?? []).map(({ name }: { name: string }) => name) } },
+      body: post ? post.markdown
+        : segments[0] === 'learn-css' ? cleanMdx(expandLesson(rawBody, locale))
         : normalizeRoutePath(rel) === 'guide'
         ? guideOverviewMarkdown(await localizedGuideCategories(path.resolve(localeRoot, '..'), JSON.parse(await readFile(path.join(localeRoot, '../.categories/guide.json'), 'utf8')), locale, { skipMissing }), text => translateSite(locale, text))
         : normalizeRoutePath(rel) === 'guide/syntax-tutorial'
@@ -290,7 +306,8 @@ export async function generate(siteRoot: string): Promise<{ index: string; full:
     const prefix = locale === DEFAULT_LOCALE ? '' : `/${locale}`
     const pages = (await loadPages(path.join(siteRoot, 'content'), locale)).filter(page => page.section !== 'reference'
       && published.has(prefix ? page.url.slice(prefix.length) || '/' : page.url))
-    await writeArticleMarkdownExports(publicDir, pages, locale)
+    await writeArticleMarkdownExports(publicDir, pages, locale, siteUrl)
+    if (localesOf('/blog').includes(locale)) await writeFile(path.join(publicDir, prefix, 'blog/rss.xml'), blogFeed(pages.filter(page => page.post).sort(byNewest), { siteUrl, locale, t }), 'utf8')
     const entries: IndexPage[] = [
       ...pages,
       { section: 'reference', url: `${prefix}/reference`, title: t('Reference'), description: t('The language and tool reference for writing, understanding and reviewing Master CSS.') },

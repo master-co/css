@@ -1,0 +1,238 @@
+import ReleaseIllustration from './components/ReleaseIllustration.astro'
+import ReleaseExample from './components/ReleaseExample.astro'
+import ReleaseJournal from './components/ReleaseJournal.astro'
+import ReleaseBenchmarks from './components/ReleaseBenchmarks.astro'
+import ReleaseHighlight from './components/ReleaseHighlight.astro'
+import ReleasePalette from './components/ReleasePalette.astro'
+import ArticleTOC from '@master/internal-site/components/ArticleTOC.astro'
+import ReleaseFilm from './components/ReleaseFilm.svelte'
+
+Master CSS 2.0 connects expressive classes, project tokens and reusable styles with tools that understand the same definitions. Write a responsive state in one class, shape a theme in your stylesheet, and inspect the CSS as you work.
+
+<ReleaseFilm client:idle={{ timeout: 500 }} label="Watch the film" />
+
+<ArticleTOC data={toc} />
+
+Meet Fieldwork: a small journal built with that approach.
+
+<ReleaseJournal />
+
+Narrow the preview and the sidebar joins the reading flow. Open a story and the page makes room for it. Switch themes and the accent changes, while shared spacing keeps the layout’s rhythm. The HTML and CSS are available inside the preview.
+
+## Express more in a class \{#from-an-idea-to-an-interface\}
+
+Master CSS puts styling decisions beside the element. Use `flex` and `grid` for layout, `gap-md` and `p-lg` for project tokens, and attach selectors and conditions to the class they qualify.
+
+```html
+<a class="inline-flex px-md py-xs r-md fg-blue-60 fg-blue-70:hover@sm"
+   href="/journal">
+  Read the journal
+</a>
+```
+
+Read `fg-blue-70:hover@sm` from left to right: use the `blue-70` color token **on hover, at the `sm` breakpoint and above**. The preset sets that threshold at `52.125rem`. Master generates the rule; the browser evaluates its selector and media query.
+
+<ReleaseIllustration name="anatomy" />
+
+Choose the form that expresses the decision:
+
+| Class | Meaning |
+| --- | --- |
+| `p-lg` | Padding from the `--spacing-lg` token. |
+| `m(0)` | Zero margin. |
+| `p(16)` | 16px padding. |
+| `grow(1)` | A unitless flex growth factor of 1. |
+| `grid-cols(3)` | Three equal grid columns. |
+| `(aspect-ratio:4/3)` | A native CSS property and value. |
+
+A numeric function follows its property: `p(16)` is a length; `grow(1)` is unitless. Native declarations also accept CSS functions and custom properties. With `(width:var(--progress))`, JavaScript can update the value while the class stays fixed.
+
+<details>
+<summary>More ways to compose a class</summary>
+
+| Class | Meaning |
+| --- | --- |
+| `fg-blue-60/.5` · `-mt-sm` | 50% color opacity, or a negative spacing token. |
+| `fg-blue-60:hover>a` · `fg-blue-60_a` | Direct child links when their parent is hovered, or descendant links. |
+| `grid@supports(display:grid)` | A native feature query around the rule. |
+| `(opacity:0)@starting-style` | Starting opacity for a CSS transition. |
+| `p-md!` | An important padding declaration. |
+
+</details>
+
+Selectors such as `:focus-visible`, `:has()` and `::before` compose with `@media(...)`, `@supports(...)` and `@container(...)`. Multiple conditions nest, so each must match. The result remains ordinary CSS you can inspect.
+
+The [Syntax tutorial](/guide/syntax-tutorial) is a hands-on place to begin.
+
+## A design system of your own \{#a-visual-language-of-your-own\}
+
+Start with the preset’s colors, spacing, typography, radii, shadows and motion tokens. As your interface develops its own character, give those decisions names with `@theme`.
+
+### A wide-gamut color palette \{#a-modern-p3-color-palette\}
+
+Seventeen hue families, eleven shades each. The preset uses OKLCH, with colors that extend beyond sRGB into the Display P3 gamut. Each column runs from light to dark; the visible range depends on your display.
+
+<ReleasePalette />
+
+Use a shade directly with `fg-blue-50` or `bg-green-90`, or define a semantic name. Fieldwork shares an accent and a story inset. Add these definitions after `@import '@master/css'` in the app stylesheet:
+
+<ReleaseExample name="theme" />
+
+`fg-brand` reads `--color-brand`; `p-story` reads `--spacing-story`. Change one token to update every element that uses it. Below, the accent changes between schemes while both cards keep the same `1.5rem` inset.
+
+<ReleaseIllustration name="tokens" />
+
+Native `light-dark()` selects the accent for the active `color-scheme`. The preset’s semantic surface and text colors follow that scheme too. **Name tokens for decisions that should change together**, rather than values that happen to match today.
+
+### Name your responsive conditions \{#name-the-conditions-your-layout-depends-on\}
+
+Name a viewport condition with `@custom-media`, or a container condition with `@custom-container`:
+
+<ReleaseExample name="conditions" />
+
+`p-lg@reading` follows the viewport; `grid-cols(2)@container(story_--story-wide)` follows the parent’s named `story` container. One responds to the page’s width, the other to the component’s available space. In a class, `_` writes the space inside a value or query, so `@container(story_--story-wide)` measures the `story` container against `--story-wide`; write `\_` for a literal underscore. In your app stylesheet, write the same conditions as `@media (--reading)` and `@container story (--story-wide)`. Master CSS expands both forms to ordinary CSS queries.
+
+[Theme tokens](/guide/theme) and [Color](/guide/colors) show how to shape the foundation around your own work.
+
+## Native CSS, reusable patterns \{#css-at-the-heart-of-the-work\}
+
+A story link, navigation item or dialog can have its own CSS. The preset establishes five cascade layers: `theme`, `base`, `defaults`, `components` and `utilities`. Put the shared pattern in `components`; use a utility for a local adjustment.
+
+<ReleaseExample name="component" />
+
+Both links share `.story-link`. The second adds `px-lg`, increasing its horizontal padding from `1rem` to `1.5rem`. For normal declarations, the later `utilities` layer takes precedence over `components`.
+
+<ReleaseIllustration name="layers" />
+
+### Choose what to reuse \{#reuse-declarations-and-the-conditions-around-them\}
+
+Different kinds of reuse deserve different tools:
+
+| Share… | With |
+| --- | --- |
+| Design values | Tokens in `@theme`. |
+| Component styles | A native class in `@layer components`. |
+| On-demand classes | An `@utility` definition. |
+| Declarations and conditions | `@mixin` definitions expanded by `@apply`. |
+
+A mixin does not create a class. Here, `--action-row` supplies the same declarations to a native component and an on-demand utility:
+
+<ReleaseExample name="reuse" />
+
+`--hocus` shares the selector for hover and keyboard focus. Its `@contents` slot receives the underline from `underline@apply(--hocus)`. **`@apply` takes a mixin call, not a list of utility classes.** Master compiles its supported static mixin syntax; native browser support for CSS mixins is not required.
+
+Custom utilities can also accept static parameters or connect a token namespace to a class family. Your project’s vocabulary becomes available to the compiler and tooling alongside the preset.
+
+See [Reusing styles](/guide/reusing-styles) for these patterns and [Cascade layers](/guide/cascade-layers) for ordering, including important declarations and unlayered styles.
+
+## Choose how to deliver CSS \{#choose-how-your-css-reaches-the-page\}
+
+Choose a rendering mode by **when your application knows its class names**.
+
+**Static is the default.** Scan complete class names at build time and deliver a stylesheet. The browser needs no Master CSS runtime.
+
+**`prerender` ships generated CSS with the HTML.** Use it when your integration can read the finished HTML and that HTML contains every class the page will need. The browser needs no Master CSS runtime.
+
+**Runtime generates CSS in the browser.** Use it when editors, playgrounds or deployed content can introduce class names that were unknown at build time. Both runtime and progressive modes include browser JavaScript.
+
+**Progressive starts with rendered HTML.** Deliver its initial CSS, then generate rules in the browser for uncovered classes that appear later. With valid pre-rendered CSS and a hydration manifest, the default runtime can defer its engine until that happens.
+
+<ReleaseIllustration name="delivery" />
+
+Fieldwork can use static rendering and still expand stories, respond to media queries and switch themes. Interactivity alone does not require runtime CSS generation.
+
+<details>
+<summary>Rendering boundaries to keep in view</summary>
+
+The CLI and Vite production build fold eligible local imports into their generated CSS output. Deploy the [complete asset set](/reference/directives/imports#publish-stylesheet-assets) so any retained stylesheets, fonts and images are available too.
+
+The Next.js progressive adapter processes HTML produced at build time. Dynamic request-time SSR responses rely on the browser runtime in this mode.
+
+Source scanning does not evaluate arbitrary string interpolation. See [Rendering modes](/guide/rendering-modes) for adapter boundaries and response checks.
+
+</details>
+
+Rust owns the core semantics. A JavaScript engine executes compiled programs in the browser and is checked against Rust for matching output.
+
+<details>
+<summary>Control scanning, shared definitions and pruning</summary>
+
+| Directive | Purpose |
+| --- | --- |
+| `@source` / `@source not` | Add or exclude source files to scan. |
+| `@safelist` / `@blocklist` | Retain or exclude class candidates. |
+| `@reference` | Share definitions without importing the referenced file’s native CSS. |
+| `@prune native` | Opt a file’s native styles and managed keyframes into removal when the build supplies class usage. |
+
+Native styles are preserved by default. [Scanning class names](/guide/scanning-and-pruning) explains how to make those boundaries explicit.
+
+</details>
+
+### Measure the CSS you ship \{#measure-what-the-page-delivers\}
+
+The Master CSS guide in the v2.0.0 production build contains **24.5 kB with Brotli · 110.4 kB raw** across its inline styles and linked stylesheets. The linked files, which include styles for the site’s own components, account for most of that CSS. The page’s generated `style#master-css` block accounts for 833 bytes before compression.
+
+<ReleaseBenchmarks />
+
+Each page has its own design, content and build pipeline. The chart counts inline styles and the stylesheets linked by the initial HTML; it does not measure network transfer or framework performance. For a controlled comparison, see [the same UI built with Master CSS and Tailwind CSS](/benchmarks#static-css-output).
+
+## Tools that know your project \{#your-project-understood-by-your-tools\}
+
+The language service reads your project’s definitions. Complete a token name, inspect generated CSS on hover, and work with colors in the editor. Custom utilities and tokens belong to that context too.
+
+### See a class at a glance \{#highlight-the-class-you-are-editing\}
+
+In the VS Code extension’s default `active` mode, semantic highlighting follows the class context at the cursor. Values, selectors, queries, units and important markers become distinguishable while surrounding markup stays quiet.
+
+<ReleaseHighlight />
+
+<details>
+<summary>Choose the editor’s highlighting mode</summary>
+
+Set `masterCSS.embeddedSyntaxHighlighting` to `active` for the cursor’s class context, `always` for every discovered embedded utility, or `off` to disable embedded utility highlighting. CSS directive syntax stays highlighted. The active VS Code theme must enable semantic highlighting.
+
+</details>
+
+### Catch mistakes with code linting \{#turn-diagnostics-into-a-useful-fix\}
+
+The ESLint integration checks classes against your project. Its recommended config enables these four rules. Rule names use the `@master/css/` prefix.
+
+| Rule | Purpose |
+| --- | --- |
+| `sort-classes` | Keep class order consistent and remove duplicates. |
+| `no-invalid-classes` | Catch malformed syntax and invalid generated CSS. |
+| `no-conflicting-classes` | Report declaration overlaps in the same variant scope. |
+| `prefer-canonical-classes` | Prefer equivalent forms that preserve meaning and ordering. |
+
+Two additional rules are **opt-in**:
+
+| Rule | Team policy |
+| --- | --- |
+| `no-unapproved-raw-values` | Require tokens or explicit exceptions for raw values in token-backed classes. |
+| `prefer-component-classes` | Suggest a component for large groups of combinator classes. |
+
+Autofix handles ordering, canonical replacements and fully overridden classes. ESLint ignores unknown class names by default; [`master-css lint` lists them with working spellings](/blog/master-css-v2-3#names-that-generate-no-css). Raw-value and component policies need an author’s decision.
+
+<ReleaseIllustration name="tools" />
+
+For `p-md p-lg`, the tooling reports `p-lg` as overridden and keeps `p-md`. **HTML class order does not decide CSS precedence.** Partial overlaps still need review, and a clean lint result does not prove browser support or visual correctness. See [Code linting](/guide/code-linting) for setup and rule options.
+
+### Give AI your project context \{#give-ai-tools-the-same-project-context\}
+
+The local Master CSS MCP server gives coding agents the same project context: query tokens and utilities, inspect generated CSS, run lint checks and preview fixes. Applying a preview checks that the affected files still match the source it was prepared against.
+
+<ReleaseIllustration name="mcp" />
+
+Connect a client with local stdio MCP support, such as [Codex](https://developers.openai.com/codex/mcp/), [Claude Code](https://code.claude.com/docs/en/mcp), [Cursor](https://cursor.com/docs/mcp) or [Gemini CLI](https://geminicli.com/docs/tools/mcp-server/). Configure the project root and confirm the loaded workspace; the client controls tool permissions.
+
+See [Language service](/guide/language-service) and [AI coding workflow](/guide/ai-coding#connect-the-mcp-server) to bring that context into your editor and agent.
+
+## Make something that feels like yours \{#make-something-that-feels-like-yours\}
+
+Start with one component. Add a state, name a shared value, and inspect the result. Let the next real need tell you what to make reusable.
+
+Thank you to everyone who tested Master CSS, reported a problem or shared what you built. You helped shape 2.0.
+
+[Install Master CSS](/guide/installation), then build your first interface with the [Syntax tutorial](/guide/syntax-tutorial).
+
+If Master CSS helps your work, [star it on GitHub](https://github.com/master-co/css) so more developers can find it.

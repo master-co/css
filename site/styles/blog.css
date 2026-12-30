@@ -1,0 +1,68 @@
+@layer components.site {
+  .blog-masthead-lead {
+    margin: 1.5rem 0 0;
+    max-width: 32rem;
+    color: var(--blog-text-quiet);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  /* What a post shows of itself, on the measure of its title and excerpt: its own lines of code, or its cover. */
+  .blog-entry-specimen,
+  .blog-entry-cover {
+    display: block;
+    width: 100%;
+    margin-top: 1.5rem;
+    border-radius: 0.75rem;
+  }
+
+  .blog-entry-cover {
+    height: auto;
+    outline: 1px solid light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.1));
+    outline-offset: -1px;
+  }
+
+  .blog-entry-specimen {
+    overflow: hidden;
+    background-color: var(--blog-sheet);
+    box-shadow: var(--blog-shadow-rest);
+
+    & pre {
+      margin: 0;
+      padding: 1rem 0;
+      background: none;
+      font: 400 0.8125rem/1.5rem var(--font-family-mono);
+      white-space: pre;
+
+      /* A line longer than a phone's column runs out under a fade instead of wrapping. */
+      @media (width < 48rem) {
+        mask-image: linear-gradient(to right, black calc(100% - 2.5rem), transparent);
+      }
+    }
+
+    & .line {
+      display: block;
+      min-height: 1.5rem;
+      padding-inline: 1.25rem;
+    }
+
+    & [data-mark="removed"] {
+      background-color: color-mix(in oklab, var(--ui-tone-red) 9%, transparent);
+    }
+
+    & [data-mark="added"] {
+      background-color: color-mix(in oklab, var(--ui-tone-green) 10%, transparent);
+    }
+  }
+
+  /* The frame a pointer or focus draws reaches past the picture, which stands where the excerpt's last line did. */
+  .blog-entry > .blog-entry-link:has(> :is(.blog-entry-specimen, .blog-entry-cover)) {
+    /* A picture takes the whole measure, and a long line of code must not widen it. */
+    width: 100%;
+
+    &::before {
+      inset-block-end: calc(var(--blog-marks-inset) * -1);
+    }
+  }
+}

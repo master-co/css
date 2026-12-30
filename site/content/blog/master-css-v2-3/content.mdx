@@ -1,0 +1,70 @@
+import BlogIllustration from './components/BlogIllustration.astro'
+
+Master CSS 2.3 finds class names that do nothing. A name such as `md:flex` generates no CSS, and a build has no reason to stop for it, so the element just stays unstyled. `master-css lint` and the MCP server now list these names with a spelling that works in your project, and ESLint reports classes whose rule browsers drop.
+
+## Names that generate no CSS \{#names-that-generate-no-css\}
+
+This markup mixes names from another framework with two mistakes in Master CSS syntax:
+
+```html name=index.html
+<section class="gap-md md:flex p-4">
+  <article class="bg-surface-raised rounded-lg w(50%)">
+    <a class="flex:col fg-blue-60:hover" href="/docs">Read the docs</a>
+  </article>
+</section>
+```
+
+Lint it from the project root:
+
+```bash
+npx master-css lint index.html --format stylish
+```
+
+The report names every one of them, here with shortened paths:
+
+```txt
+index.html
+  2:48  error  Argument --value must be a number without a unit; found 50% Use "(width:50%)".  @master/css/no-invalid-classes
+  3:15  error  Class "flex:col" selects unknown pseudo :col; browsers drop the whole rule. Use "flex-col".  @master/css/no-invalid-classes
+Classes that generate no CSS and that no loaded project stylesheet defines:
+  md:flex  Use "flex@md".  index.html:1:24
+  p-4  Use "p-md" or "p(16)".  index.html:1:32
+  rounded-lg  Use "r-lg".  index.html:2:37
+```
+
+An error is a class that Master CSS reads and knows to be broken, and it ends the command with exit code 1. The list below the errors holds names that have no source of CSS at all:
+
+<BlogIllustration id="class-names" />
+
+A name on that list can still be right. A script may look for it, or a stylesheet outside the project may style it, so the list does not change the exit code. To reject such names in ESLint, turn on [`disallowUnknownClass`](/guide/code-linting#team-policy).
+
+Lint suggests a spelling only after that spelling has generated valid CSS with your project's own tokens and utilities. When none does, the report says why if it can. The [CLI reference](/reference/tools/cli#lint) describes the command.
+
+## ESLint reports rules that browsers drop \{#eslint-reports-rules-that-browsers-drop\}
+
+`flex:col` used to pass the recommended config. Master CSS generated a rule for it, and the browser discarded that rule because `:col` is not a pseudo-class. `no-invalid-classes` now treats unknown pseudo-classes, pseudo-elements and properties as errors by default, and its message names the spelling that works.
+
+An upgrade can therefore show new errors on classes that never had an effect. See [the rule](/guide/code-linting#no-invalid-classes) for what it checks and what it leaves alone.
+
+## Coding agents get the same corrections \{#coding-agents-get-the-same-corrections\}
+
+Coding agents often write class names that belong to another framework. The MCP lint tools now return `unrecognizedClasses` with the same suggestions, so an agent can turn `md:flex` into `flex@md` before you review its change. The guidance that `npm create @master/css` adds to `AGENTS.md` also teaches how a class name is built.
+
+A design system that publishes component contracts is easier to work with too. An agent can search contracts by purpose, keyword or class, read several in one call, and check the whole project against them. In a large project, reports put errors first and count what they leave out. [AI coding](/guide/ai-coding) covers the setup, and the [MCP reference](/reference/tools/mcp) lists the tools.
+
+## Fixes that change your output \{#fixes-that-change-your-output\}
+
+- **Framework builds.** Astro server output, Nuxt server components, Sass from packages in Next.js with Turbopack, Sass in webpack, and inlined CSS in Vite SSR now receive all their utility rules.
+- **Rule order.** A rule with an extra condition comes after a rule without it, so `hidden@sm@dark` overrides `flex@sm`.
+- **CSS values.** Validation accepts `calc()` in grid tracks, relative colors and `calc-size()`, and rejects misspelled filter functions.
+- **Imports.** Flattened stylesheets keep their cascade order. A missing import reports its file and position instead of disappearing.
+- **Find in page.** The browser can reveal content marked `hidden="until-found"`, which the base styles used to keep hidden.
+
+## Upgrade \{#upgrade\}
+
+Update all `@master/css` packages together, to the latest 2.3 release. Class syntax is unchanged. Two of the patches are worth knowing about:
+
+- **2.3.1** renders pages that share stylesheets and classes once. The Master Icons site now builds in 83 seconds instead of 130, with identical output. It also keeps Sass source maps and composed CSS Modules working on Vite 8.4.
+- **2.3.2** keeps an element with the `hidden` attribute hidden when it also has a display utility such as `grid`. If you relied on the utility to show it, write `grid!`.
+
+If you parse MCP results yourself, follow the new shapes: lint payloads are version 6, manifest queries version 7 and contract reports version 2.

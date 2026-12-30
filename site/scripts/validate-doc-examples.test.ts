@@ -783,7 +783,9 @@ function isExpectedDiagnostic(candidate: string, file: string): boolean {
     [/guide\/code-linting\//, new Set(['(font-size:16)', 'btn'])],
     [/guide\/introduction\//, new Set(['font', 'font:'])],
     [/guide\/conditional-queries\//, new Set(['hidden@sm<=h', 'hidden@sm<=h<=lg'])],
-    [/guide\/(?:class-extraction|scanning-and-pruning)\//, new Set(['card'])]
+    [/guide\/(?:class-extraction|scanning-and-pruning)\//, new Set(['card'])],
+    // The article's lint report names these classes, which blog-examples.test.ts compares with the command's output.
+    [/blog\/master-css-v2-3\//, new Set(['md:flex', 'p-4', 'rounded-lg', 'w(50%)'])]
   ]
   return diagnosticsByPath.some(([pattern, classes]) => pattern.test(relativePath) && classes.has(candidate))
 }

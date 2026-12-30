@@ -1,0 +1,14 @@
+---
+import '@master/css-language-service/shiki.css'
+import '@master/internal-site/styles/docs-shell/syntax-theme.css'
+import { toHtml } from 'hast-util-to-html'
+import highlightCode from '~/site/adapters/highlight'
+
+/** Highlighted lines inside a post's link: a picture of the code, so it takes no focus and offers no copy button. */
+interface Props { lang: string, code: string }
+const { lang, code } = Astro.props
+const root = await highlightCode(code, { lang })
+for (const node of root.children) if (node.type === 'element') delete node.properties.tabindex
+---
+
+<span class="blog-entry-specimen" aria-hidden="true"><Fragment set:html={toHtml(root)} /></span>

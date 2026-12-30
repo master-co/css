@@ -6,4 +6,6 @@
 
 `page-dates.json` records the day each page's text last changed; `lastmod` and `dateModified` read it. After editing an article or its translation, run `bun run --filter site update:dates` and commit the result. `audit:i18n`, and so the build, fails on a stale date. Pages rebuilds must match CI byte for byte, so never derive a date from the build time or Git history.
 
+A Blog article keeps its search title and description in its own metadata and each translation's frontmatter, not in `i18n/search`; `scripts/result-width.ts` holds the room both have. Its page states the publication date and authors that structured data reads, and `scripts/blog-feed.ts` writes `/blog/rss.xml` for each blog language.
+
 `utils/product-description.ts` is the one definition of the product for the homepage description, `llms.txt` and structured data. Keep it a plain statement of what Master CSS is, in line with the README.

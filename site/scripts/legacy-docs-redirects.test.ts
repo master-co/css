@@ -4,7 +4,7 @@ import path from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { legacyDocsDestinations, legacyDocsRedirects } from './legacy-docs-redirects'
-import { organizationRedirects } from './organization-redirects'
+import { isWildcard, redirectLimits, siteRedirects } from './site-redirects'
 
 const out = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../out')
 
@@ -42,9 +42,15 @@ test('archived subjects retain their original version and language', () => {
     assert.ok(!rules.some(rule => rule.includes('*') || rule.startsWith('/docs/unknown-property')))
 })
 
-test('all static redirects fit the 2,000 that Cloudflare Pages applies', () => {
-    const rules = [...organizationRedirects(), ...legacyDocsRedirects()]
-    assert.ok(rules.filter(rule => !/[*:]/.test(rule.split(' ')[0])).length < 2000)
+test('Cloudflare Pages applies every redirect: wildcards come last and both kinds fit its limits', () => {
+    for (const cutover of [false, true]) {
+        const rules = siteRedirects(cutover)
+        const exact = rules.filter(rule => !isWildcard(rule)).length
+        assert.equal(rules.findIndex(isWildcard), exact, 'an exact rule after a wildcard would count as dynamic')
+        assert.ok(exact <= redirectLimits.exact, `${exact} exact rules`)
+        assert.ok(rules.length - exact <= redirectLimits.dynamic, `${rules.length - exact} wildcards`)
+        assert.equal(new Set(rules.map(rule => rule.split(' ')[0])).size, rules.length, 'one rule for each source')
+    }
 })
 
 test('every destination is a built v2 page in each redirected language', { skip: !existsSync(out) && 'site/out is not built' }, () => {

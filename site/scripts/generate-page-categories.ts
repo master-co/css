@@ -4,6 +4,7 @@ import { DefinedMetadata } from '@master/internal-site/types/Metadata'
 import { existsSync, mkdirSync } from 'fs'
 import { writeIfChangedSync } from './write-if-changed'
 import { publishedLocalizedDocument } from '../utils/localized-content'
+import { localizedBlogPosts } from './blog-posts'
 
 const { default: units } = await import(resolve('./units'))
 const metadataPaths = FastGlob.sync('./content/**/*metadata.ts')
@@ -71,6 +72,8 @@ for (const name in units) {
   console.log(`產生 ${categoryFilename} (${categories.length} categories)`)
   resolvedCount = resolvedCount + categories.length
 }
+
+writeIfChangedSync(resolve('.categories/blog-localized.json'), JSON.stringify(await localizedBlogPosts(resolve('.'), pages), null, 2) + '\n')
 
 console.log('')
 

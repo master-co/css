@@ -1,0 +1,87 @@
+---
+title: "Master CSS 2.3: CSS를 생성하지 않는 클래스 이름 찾아내기"
+description: "lint, ESLint, MCP 서버가 효과 없는 클래스 이름을 알려 주고, md:flex 대신 flex@md처럼 쓸 수 있는 표기를 제안합니다. 프레임워크 빌드에서 빠지던 규칙도 채웠습니다."
+figures:
+  "BlogIllustration:class-names":
+    title: "lint가 나열하는 클래스 이름"
+    alt: "마크업에 있는 세 클래스 이름입니다. flex@md는 CSS를 생성하고 story-card는 프로젝트 스타일시트에 정의되어 있으므로 둘 다 나열되지 않습니다. md:flex는 CSS의 출처가 없으므로 lint가 flex@md라는 제안과 함께 나열합니다."
+    caption: "Master CSS가 아무것도 생성하지 않고 프로젝트의 스타일시트에도 정의가 없는 이름만 나열됩니다."
+    description:
+      - title: "flex@md"
+        text: "Master CSS가 규칙을 생성합니다. lint가 나열할 것이 없습니다."
+      - title: "story-card"
+        text: "Master CSS는 아무것도 생성하지 않지만 프로젝트의 스타일시트가 이 클래스를 정의합니다. lint가 나열할 것이 없습니다."
+      - title: "md:flex"
+        text: "어느 쪽도 CSS를 제공하지 않습니다. lint가 이 이름을 나열하고 flex@md를 제안합니다."
+---
+
+import BlogIllustration from './components/BlogIllustration.astro'
+
+Master CSS 2.3은 아무 일도 하지 않는 클래스 이름을 찾아냅니다. `md:flex` 같은 이름은 CSS를 생성하지 않지만 빌드가 멈출 이유도 없으므로, 요소는 스타일이 없는 채로 남습니다. 이제 `master-css lint`와 MCP 서버가 이런 이름을 프로젝트에서 쓸 수 있는 표기와 함께 나열하고, ESLint는 브라우저가 규칙을 버리는 클래스를 보고합니다.
+
+## CSS를 생성하지 않는 이름 \{#names-that-generate-no-css\}
+
+다음 마크업에는 다른 프레임워크의 이름과 Master CSS 문법 오류 두 개가 섞여 있습니다.
+
+```html name=index.html
+<section class="gap-md md:flex p-4">
+  <article class="bg-surface-raised rounded-lg w(50%)">
+    <a class="flex:col fg-blue-60:hover" href="/docs">Read the docs</a>
+  </article>
+</section>
+```
+
+프로젝트 루트에서 lint를 실행합니다.
+
+```bash
+npx master-css lint index.html --format stylish
+```
+
+보고서는 문제가 있는 이름을 모두 알려 줍니다. 여기서는 경로를 줄여 표시했습니다.
+
+```txt
+index.html
+  2:48  error  Argument --value must be a number without a unit; found 50% Use "(width:50%)".  @master/css/no-invalid-classes
+  3:15  error  Class "flex:col" selects unknown pseudo :col; browsers drop the whole rule. Use "flex-col".  @master/css/no-invalid-classes
+Classes that generate no CSS and that no loaded project stylesheet defines:
+  md:flex  Use "flex@md".  index.html:1:24
+  p-4  Use "p-md" or "p(16)".  index.html:1:32
+  rounded-lg  Use "r-lg".  index.html:2:37
+```
+
+오류는 Master CSS가 해석한 결과 잘못된 것으로 확인된 클래스입니다. 오류가 있으면 명령이 종료 코드 1로 끝납니다. 오류 아래의 목록에는 CSS의 출처가 전혀 없는 이름이 들어 있습니다.
+
+<BlogIllustration id="class-names" />
+
+목록에 있는 이름이 올바른 경우도 있습니다. 스크립트가 찾는 이름일 수도 있고, 프로젝트 밖의 스타일시트가 스타일을 지정할 수도 있습니다. 그래서 이 목록은 종료 코드를 바꾸지 않습니다. ESLint에서 이런 이름을 거부하려면 [`disallowUnknownClass`](/guide/code-linting#team-policy)를 켜세요.
+
+lint는 프로젝트의 토큰과 유틸리티로 유효한 CSS를 생성하는지 확인한 표기만 제안합니다. 쓸 수 있는 표기가 없으면 가능한 경우 이유를 알려 줍니다. 명령에 대한 설명은 [CLI 참조 문서](/reference/tools/cli#lint)에 있습니다.
+
+## ESLint는 브라우저가 버리는 규칙을 보고합니다 \{#eslint-reports-rules-that-browsers-drop\}
+
+`flex:col`은 그동안 권장 설정의 검사를 통과했습니다. Master CSS는 규칙을 생성했지만, `:col`은 의사 클래스가 아니므로 브라우저가 그 규칙을 버렸습니다. 이제 `no-invalid-classes`는 알 수 없는 의사 클래스, 의사 요소, 속성을 기본적으로 오류로 처리하고, 쓸 수 있는 표기를 메시지에 표시합니다.
+
+따라서 업그레이드하면 원래 효과가 없던 클래스에서 새 오류가 나타날 수 있습니다. 무엇을 검사하고 무엇을 넘어가는지는 [규칙 설명](/guide/code-linting#no-invalid-classes)을 참고하세요.
+
+## 코딩 에이전트도 같은 수정 제안을 받습니다 \{#coding-agents-get-the-same-corrections\}
+
+코딩 에이전트는 다른 프레임워크의 클래스 이름을 쓰는 일이 많습니다. 이제 MCP lint 도구가 `unrecognizedClasses`를 같은 제안과 함께 반환하므로, 사용자가 변경 사항을 검토하기 전에 에이전트가 `md:flex`를 `flex@md`로 고칠 수 있습니다. `npm create @master/css`가 `AGENTS.md`에 추가하는 지침도 클래스 이름을 구성하는 방법을 설명합니다.
+
+컴포넌트 계약을 제공하는 디자인 시스템도 다루기 쉬워졌습니다. 에이전트는 용도, 키워드, 클래스로 계약을 검색하고, 한 번에 여러 계약을 읽고, 프로젝트 전체를 계약에 따라 검사할 수 있습니다. 큰 프로젝트의 보고서는 오류를 먼저 보여 주고 생략한 항목 수를 알려 줍니다. 설정 방법은 [AI 코딩](/guide/ai-coding), 도구 목록은 [MCP 참조 문서](/reference/tools/mcp)에 있습니다.
+
+## 출력이 달라지는 수정 \{#fixes-that-change-your-output\}
+
+- **프레임워크 빌드.** Astro 서버 출력, Nuxt 서버 컴포넌트, Turbopack을 사용하는 Next.js의 패키지 Sass, webpack의 Sass, Vite SSR의 인라인 CSS에 이제 유틸리티 규칙이 모두 포함됩니다.
+- **규칙 순서.** 조건이 하나 더 있는 규칙은 그 조건이 없는 규칙 뒤에 옵니다. 그래서 `hidden@sm@dark`가 `flex@sm`을 덮어씁니다.
+- **CSS 값.** 그리드 트랙의 `calc()`, 상대 색상, `calc-size()`를 유효한 값으로 받아들이고, 철자가 틀린 필터 함수는 거부합니다.
+- **가져오기.** 하나로 합친 스타일시트가 캐스케이드 순서를 유지합니다. 가져올 파일이 없으면 조용히 사라지는 대신 파일과 위치를 보고합니다.
+- **페이지 내 찾기.** `hidden="until-found"`로 표시한 콘텐츠를 브라우저가 드러낼 수 있습니다. 전에는 기본 스타일이 계속 숨겨 두었습니다.
+
+## 업그레이드 \{#upgrade\}
+
+모든 `@master/css` 패키지를 최신 2.3 릴리스로 함께 업데이트하세요. 클래스 문법은 바뀌지 않았습니다. 패치 가운데 다음 두 가지는 알아 두세요.
+
+- **2.3.1**은 같은 스타일시트와 클래스를 쓰는 페이지들을 한 번만 렌더링합니다. Master Icons 사이트의 빌드 시간은 130초에서 83초로 줄었고 출력은 완전히 같습니다. Vite 8.4에서 Sass 소스 맵과 `composes`를 쓰는 CSS Modules도 정상적으로 동작합니다.
+- **2.3.2**에서는 `hidden` 속성이 있는 요소가 `grid` 같은 display 유틸리티를 함께 써도 계속 숨겨집니다. 유틸리티로 요소를 표시하고 있었다면 `grid!`로 쓰세요.
+
+MCP 결과를 직접 파싱한다면 새 형식에 맞추세요. lint 페이로드는 버전 6, manifest 쿼리는 버전 7, 계약 보고서는 버전 2입니다.

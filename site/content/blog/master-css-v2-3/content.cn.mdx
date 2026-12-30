@@ -1,0 +1,87 @@
+---
+title: "Master CSS 2.3：找出不会生成 CSS 的类名"
+description: "lint、ESLint 和 MCP 服务器现在会指出不起作用的类名，并建议可用的写法，例如用 flex@md 代替 md:flex。各框架的构建输出也更完整。"
+figures:
+  "BlogIllustration:class-names":
+    title: "lint 会列出哪些类名"
+    alt: "标记中的三个类名。flex@md 会生成 CSS，story-card 在项目样式表中有定义，因此两者都不会列出。md:flex 没有任何 CSS 来源，所以 lint 会列出它，并建议 flex@md。"
+    caption: "只有当 Master CSS 没有为某个名称生成任何内容，项目的样式表也没有定义它时，才会列出该名称。"
+    description:
+      - title: "flex@md"
+        text: "Master CSS 会生成它的规则，lint 无需列出。"
+      - title: "story-card"
+        text: "Master CSS 不生成任何内容，但项目的样式表定义了这个类，lint 无需列出。"
+      - title: "md:flex"
+        text: "Master CSS 和项目的样式表都没有提供 CSS。lint 会列出这个名称，并建议 flex@md。"
+---
+
+import BlogIllustration from './components/BlogIllustration.astro'
+
+Master CSS 2.3 能找出不起作用的类名。像 `md:flex` 这样的名称不会生成任何 CSS，构建也不会因此中断，元素只是一直没有样式。现在 `master-css lint` 和 MCP 服务器会列出这些名称，并给出在你的项目中可用的写法；ESLint 则会指出哪些类的规则会被浏览器丢弃。
+
+## 不会生成 CSS 的类名 \{#names-that-generate-no-css\}
+
+下面的标记混入了其他框架的类名，还有两处 Master CSS 语法错误：
+
+```html name=index.html
+<section class="gap-md md:flex p-4">
+  <article class="bg-surface-raised rounded-lg w(50%)">
+    <a class="flex:col fg-blue-60:hover" href="/docs">Read the docs</a>
+  </article>
+</section>
+```
+
+在项目根目录运行 lint：
+
+```bash
+npx master-css lint index.html --format stylish
+```
+
+报告会指出每一个有问题的名称，这里缩短了路径：
+
+```txt
+index.html
+  2:48  error  Argument --value must be a number without a unit; found 50% Use "(width:50%)".  @master/css/no-invalid-classes
+  3:15  error  Class "flex:col" selects unknown pseudo :col; browsers drop the whole rule. Use "flex-col".  @master/css/no-invalid-classes
+Classes that generate no CSS and that no loaded project stylesheet defines:
+  md:flex  Use "flex@md".  index.html:1:24
+  p-4  Use "p-md" or "p(16)".  index.html:1:32
+  rounded-lg  Use "r-lg".  index.html:2:37
+```
+
+错误表示 Master CSS 能够识别、并且确定无效的类，命令会以退出码 1 结束。错误下方的列表则是完全没有 CSS 来源的名称：
+
+<BlogIllustration id="class-names" />
+
+列表中的名称也可能是正确的。它可能供脚本查找，也可能由项目之外的样式表设置样式，因此这份列表不会改变退出码。要在 ESLint 中拒绝这类名称，请启用 [`disallowUnknownClass`](/guide/code-linting#team-policy)。
+
+lint 会先用项目自己的令牌和工具类确认某种写法能生成有效的 CSS，然后才给出建议。如果没有可用的写法，报告会尽量说明原因。命令的说明见 [CLI 参考](/reference/tools/cli#lint)。
+
+## ESLint 会报告被浏览器丢弃的规则 \{#eslint-reports-rules-that-browsers-drop\}
+
+`flex:col` 以前能通过推荐配置的检查。Master CSS 会为它生成规则，但 `:col` 不是伪类，浏览器会丢弃这条规则。现在 `no-invalid-classes` 默认将未知的伪类、伪元素和属性视为错误，并在消息中写明可用的写法。
+
+因此升级后可能出现新的错误，而这些类原本就没有效果。这条规则检查哪些内容、忽略哪些情况，请参阅[规则说明](/guide/code-linting#no-invalid-classes)。
+
+## 编程代理也收到同样的修正建议 \{#coding-agents-get-the-same-corrections\}
+
+编程代理经常写出属于其他框架的类名。MCP 的 lint 工具现在会返回 `unrecognizedClasses` 和同样的建议，代理可以在你审查改动之前就把 `md:flex` 改成 `flex@md`。`npm create @master/css` 写入 `AGENTS.md` 的指引也会讲解类名的构成方式。
+
+发布了组件契约的设计系统也更容易使用。代理可以按用途、关键词或类名搜索契约，一次读取多份，并按契约检查整个项目。在大型项目中，报告会先列出错误，并统计省略了多少项。配置方法见 [AI 编程](/guide/ai-coding)，工具列表见 [MCP 参考](/reference/tools/mcp)。
+
+## 会改变输出的修复 \{#fixes-that-change-your-output\}
+
+- **框架构建。** Astro 服务器输出、Nuxt 服务器组件、使用 Turbopack 的 Next.js 中来自软件包的 Sass、webpack 中的 Sass，以及 Vite SSR 的内联 CSS，现在都能得到完整的工具类规则。
+- **规则顺序。** 多一个条件的规则排在没有该条件的规则之后，因此 `hidden@sm@dark` 会覆盖 `flex@sm`。
+- **CSS 值。** 验证现在接受网格轨道中的 `calc()`、相对颜色和 `calc-size()`，并拒绝拼写错误的滤镜函数。
+- **导入。** 合并导入后的样式表会保持原有的层叠顺序。如果导入的文件不存在，会报告这条导入所在的文件和位置，不再悄悄忽略它。
+- **页内查找。** 浏览器可以显示标记为 `hidden="until-found"` 的内容；以前基础样式会让它一直隐藏。
+
+## 升级 \{#upgrade\}
+
+请把所有 `@master/css` 软件包一起更新到最新的 2.3 版本。类语法没有变化。其中两个补丁版本值得留意：
+
+- **2.3.1** 对样式表和类相同的页面只渲染一次。Master Icons 网站的构建时间从 130 秒缩短到 83 秒，输出完全相同。这个版本还让 Sass source map 和使用 `composes` 的 CSS Modules 能在 Vite 8.4 上正常工作。
+- **2.3.2** 让带有 `hidden` 属性的元素在同时使用 `grid` 等 display 工具类时仍保持隐藏。如果你原本依靠工具类让它显示，请改写为 `grid!`。
+
+如果你自行解析 MCP 的结果，请适配新的格式：lint 载荷为版本 6，manifest 查询为版本 7，契约报告为版本 2。

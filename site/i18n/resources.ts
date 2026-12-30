@@ -3,6 +3,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { discoverDocumentResources, sharedInterfaceKeys, type TranslationResource } from '@master/internal-site/build/localization.ts'
 import { locales } from './config.ts'
+import { sectionLocales } from './sections.ts'
 import { searchCopyByLocale } from './search-copy.ts'
 import sharedTranslations from '@master/internal-site/common/translations.js'
 import { articles, articleSource } from '../learn/catalog.ts'
@@ -31,6 +32,8 @@ export async function productUIKeys() {
   keys.add(productDescription)
   for (const key of ['Utility', 'Rule', 'Tokens', 'Directive', 'Tool', 'Package']) keys.add(key)
   const catalogSources = ['navigation.ts', 'utils/guide-overview.ts', 'utils/installation-guides.ts', 'utils/migration-guides.ts'].map(file => path.join(siteRoot, file))
+  // Pages without an article of their own title themselves in the dictionaries.
+  const indexSources = ['content/page.astro', 'content/blog/metadata.ts'].map(file => path.join(siteRoot, file))
   const files = [...await sourceFiles(path.join(siteRoot, 'content')), ...await sourceFiles(path.join(siteRoot, 'components')), path.join(siteRoot, 'app-config.ts'), path.join(siteRoot, 'scripts/generate-llms-txt.ts'), ...catalogSources]
   for (const filename of files) {
     if (filename.includes('/content/reference/') || filename.includes('/content/examples/')) continue
@@ -52,7 +55,7 @@ export async function productUIKeys() {
         if (['name', 'title', 'description'].includes(item.kind) && item.text.trim()) keys.add(item.text)
       }
     }
-    if (filename === path.join(siteRoot, 'content/page.astro')) {
+    if (indexSources.includes(filename)) {
       for (const item of componentTexts(filename, { properties: new Set(['absolute', 'description']), attributes: new Set() })) {
         if (item.kind === 'absolute' || item.kind === 'description') keys.add(item.text)
       }
@@ -83,8 +86,9 @@ export async function missingUIKeys() {
 export default async function translationResources(): Promise<TranslationResource[]> {
   const keys = await productUIKeys()
   const dictionaries = Object.fromEntries(await Promise.all(locales.map(async locale => [locale, { ...sharedTranslations[locale], ...JSON.parse(await readFile(path.join(siteRoot, 'public/dictionaries', `${locale}.json`), 'utf8')) }])))
+  const documents = await discoverDocumentResources({ contentRoot: path.join(siteRoot, 'content'), locales })
   return [
-    ...await discoverDocumentResources({ contentRoot: path.join(siteRoot, 'content'), locales }),
+    ...documents.map(document => document.id.startsWith('blog/') ? { ...document, locales: sectionLocales.blog } : document),
     ...referenceCopyResources(siteRoot, locales),
     ...articles.map(article => ({
       id: 'learn-css/articles/' + article.id,

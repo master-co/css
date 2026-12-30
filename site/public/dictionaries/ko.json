@@ -494,5 +494,11 @@
   "Learn CSS": "CSS 학습",
   "Positioning": "위치 지정",
   "Stacking and clipping": "쌓임과 잘림",
-  "Grid and Flexbox": "Grid와 Flexbox"
+  "Grid and Flexbox": "Grid와 Flexbox",
+  "Blog": "블로그",
+  "Release": "릴리스",
+  "New feature": "새 기능",
+  "What each release adds, and how Master CSS works.": "각 릴리스에서 추가된 내용과 Master CSS의 작동 방식을 소개합니다.",
+  "Blog: releases and engineering notes - Master CSS": "블로그: 릴리스 소식과 기술 글 - Master CSS",
+  "What each Master CSS release adds, with code to try, and articles on when CSS is generated and how it reaches the page in Vite and Next.js.": "Master CSS 각 릴리스에서 추가된 내용을 직접 써 볼 수 있는 코드와 함께 소개하고, Vite와 Next.js에서 CSS가 언제 생성되어 페이지에 어떻게 전달되는지 설명합니다."
 }

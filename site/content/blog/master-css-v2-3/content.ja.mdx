@@ -1,0 +1,87 @@
+---
+title: "Master CSS 2.3：CSS を生成しないクラス名を見つける"
+description: "lint、ESLint、MCP サーバーが効果のないクラス名を指摘し、md:flex なら flex@md のように使える書き方を提案します。フレームワークのビルドでの CSS 欠落も減りました。"
+figures:
+  "BlogIllustration:class-names":
+    title: "lint が一覧に出すクラス名"
+    alt: "マークアップにある 3 つのクラス名です。flex@md は CSS を生成し、story-card はプロジェクトのスタイルシートで定義されているため、どちらも一覧に出ません。md:flex には CSS の出どころがないため、lint が flex@md という提案とともに一覧に出します。"
+    caption: "一覧に出るのは、Master CSS が何も生成せず、プロジェクトのスタイルシートにも定義がない名前だけです。"
+    description:
+      - title: "flex@md"
+        text: "Master CSS がルールを生成します。lint の一覧には出ません。"
+      - title: "story-card"
+        text: "Master CSS は何も生成しませんが、プロジェクトのスタイルシートがこのクラスを定義しています。lint の一覧には出ません。"
+      - title: "md:flex"
+        text: "どちらからも CSS が得られません。lint はこの名前を一覧に出し、flex@md を提案します。"
+---
+
+import BlogIllustration from './components/BlogIllustration.astro'
+
+Master CSS 2.3 は、何の効果もないクラス名を見つけます。`md:flex` のような名前は CSS を生成しませんが、ビルドが止まる理由にはならないため、要素にスタイルが付かないまま残ります。`master-css lint` と MCP サーバーは、こうした名前をプロジェクトで使える書き方とともに一覧にします。ESLint は、ブラウザーがルールを破棄するクラスを報告します。
+
+## CSS を生成しない名前 \{#names-that-generate-no-css\}
+
+次のマークアップには、別のフレームワークの名前と、Master CSS の構文の誤りが 2 つ混ざっています。
+
+```html name=index.html
+<section class="gap-md md:flex p-4">
+  <article class="bg-surface-raised rounded-lg w(50%)">
+    <a class="flex:col fg-blue-60:hover" href="/docs">Read the docs</a>
+  </article>
+</section>
+```
+
+プロジェクトのルートで lint を実行します。
+
+```bash
+npx master-css lint index.html --format stylish
+```
+
+レポートには、問題のある名前がすべて示されます。ここではパスを短くしています。
+
+```txt
+index.html
+  2:48  error  Argument --value must be a number without a unit; found 50% Use "(width:50%)".  @master/css/no-invalid-classes
+  3:15  error  Class "flex:col" selects unknown pseudo :col; browsers drop the whole rule. Use "flex-col".  @master/css/no-invalid-classes
+Classes that generate no CSS and that no loaded project stylesheet defines:
+  md:flex  Use "flex@md".  index.html:1:24
+  p-4  Use "p-md" or "p(16)".  index.html:1:32
+  rounded-lg  Use "r-lg".  index.html:2:37
+```
+
+エラーは、Master CSS が読み取れたうえで無効だとわかっているクラスです。エラーがあると、コマンドは終了コード 1 で終わります。エラーの下の一覧に並ぶのは、CSS の出どころがまったくない名前です。
+
+<BlogIllustration id="class-names" />
+
+一覧にある名前が正しい場合もあります。スクリプトが探すための名前かもしれませんし、プロジェクトの外のスタイルシートがスタイルを付けるかもしれません。そのため、一覧は終了コードに影響しません。ESLint でこうした名前を拒否するには、[`disallowUnknownClass`](/guide/code-linting#team-policy) を有効にします。
+
+lint が提案するのは、プロジェクトのトークンとユーティリティで有効な CSS を生成できると確認できた書き方だけです。使える書き方がなければ、わかる範囲で理由を示します。コマンドの詳細は [CLI リファレンス](/reference/tools/cli#lint)を参照してください。
+
+## ブラウザーが破棄するルールを ESLint が報告 \{#eslint-reports-rules-that-browsers-drop\}
+
+`flex:col` は、これまで推奨設定のチェックを通過していました。Master CSS はルールを生成しますが、`:col` は疑似クラスではないため、ブラウザーがそのルールを破棄します。`no-invalid-classes` は、未知の疑似クラス、疑似要素、プロパティを既定でエラーとして扱い、使える書き方をメッセージに示すようになりました。
+
+そのため、アップグレードすると、もともと効果のなかったクラスに新しいエラーが出ることがあります。何を調べ、何を対象外にするかは、[ルールの説明](/guide/code-linting#no-invalid-classes)を参照してください。
+
+## エージェントにも同じ修正案 \{#coding-agents-get-the-same-corrections\}
+
+コーディングエージェントは、別のフレームワークのクラス名を書くことがよくあります。MCP の lint ツールも、同じ提案を付けた `unrecognizedClasses` を返すようになりました。そのため、変更をレビューする前に、エージェントが `md:flex` を `flex@md` に直せます。`npm create @master/css` が `AGENTS.md` に追加するガイダンスも、クラス名の組み立て方を説明します。
+
+コンポーネントのコントラクトを公開しているデザインシステムも、扱いやすくなりました。エージェントは用途、キーワード、クラスでコントラクトを検索し、複数のコントラクトを一度に読み、プロジェクト全体をコントラクトに照らして検査できます。大きなプロジェクトのレポートでは、エラーが先に並び、省略した件数も示されます。設定方法は [AI コーディング](/guide/ai-coding)、ツールの一覧は [MCP リファレンス](/reference/tools/mcp)にあります。
+
+## 出力が変わる修正 \{#fixes-that-change-your-output\}
+
+- **フレームワークのビルド。** Astro のサーバー出力、Nuxt のサーバーコンポーネント、Turbopack を使う Next.js でのパッケージ由来の Sass、webpack の Sass、Vite SSR のインライン CSS に、ユーティリティのルールがすべて含まれるようになりました。
+- **ルールの順序。** 条件が 1 つ多いルールは、その条件がないルールの後に置かれます。そのため、`hidden@sm@dark` は `flex@sm` を上書きします。
+- **CSS の値。** 検証では、グリッドトラックの `calc()`、相対カラー、`calc-size()` を有効と判定し、綴りを誤ったフィルター関数を拒否します。
+- **インポート。** 1 つにまとめたスタイルシートでも、カスケードの順序が保たれます。インポート先が見つからない場合は、黙って消えるのではなく、ファイルと位置が報告されます。
+- **ページ内検索。** `hidden="until-found"` を付けたコンテンツを、ブラウザーが表示できるようになりました。これまではベーススタイルが隠したままにしていました。
+
+## アップグレード \{#upgrade\}
+
+すべての `@master/css` パッケージを、最新の 2.3 リリースへまとめて更新してください。クラスの構文は変わりません。パッチのうち、次の 2 つは内容を確認しておいてください。
+
+- **2.3.1** では、同じスタイルシートとクラスを使うページを、まとめて一度だけレンダリングします。Master Icons サイトのビルドは 130 秒から 83 秒になり、出力はまったく同じです。Vite 8.4 でも、Sass のソースマップと、`composes` を使う CSS Modules が引き続き動作します。
+- **2.3.2** では、`hidden` 属性のある要素が、`grid` などの display ユーティリティを併用しても隠れたままになります。ユーティリティで表示させていた場合は、`grid!` と書いてください。
+
+MCP の結果を独自に解析している場合は、新しい形式に合わせてください。lint のペイロードはバージョン 6、manifest クエリーはバージョン 7、コントラクトレポートはバージョン 2 です。

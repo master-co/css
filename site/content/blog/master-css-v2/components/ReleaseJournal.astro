@@ -1,0 +1,29 @@
+---
+import Demo from '@master/internal-site/demo/Demo.svelte'
+import DemoGeneratedCSS from '@master/internal-site/demo/DemoGeneratedCSS.svelte'
+import DemoViewport from '@master/internal-site/demo/DemoViewport.svelte'
+import Code from '@master/internal-site/components/Code.astro'
+import CodeTabs from '@master/internal-site/components/CodeTabs.astro'
+import { demoDocument } from '@master/internal-site/demo/reference/document'
+import { configuredExampleCSS, configuredMarkupClasses } from '@master/internal-site/css/configured-example'
+import { documentCopyOf, siteOf } from '@master/internal-site/astro/site-context'
+import { journalMarkup, journalSource } from '../journal'
+import { releaseCopy } from '../copy'
+
+/** The same authored HTML and CSS are rendered here and exported to Markdown. */
+const { journal } = releaseCopy(documentCopyOf(Astro), siteOf(Astro).locale)
+const section = { page: 'release', id: 'fieldwork-journal', title: journal.label, html: [journalMarkup], css: journalSource, classes: [], classLists: [], highlighted: [] }
+const document = demoDocument(section, { html: journalMarkup, caption: journal.caption, bodyClass: 'p-md' })
+const generated = configuredExampleCSS(journalSource, configuredMarkupClasses(journalMarkup))
+---
+
+<Demo title={journal.title} caption={journal.caption} frame="none" data-release-journal>
+  <details class="ui-disclosure" slot="source">
+    <summary>{journal.sourceLabel}</summary>
+    <p class="ui-tray-caption">{journal.note}</p>
+    <p class="ui-tray-caption">{journal.summary} · {journal.assets.map((asset, index) => <span>{index > 0 && ' · '}<a href={asset.href} download>{asset.label}</a></span>)}</p>
+    <CodeTabs tabs={[{ name: 'CSS', lang: 'css', code: journalSource }, { name: 'HTML', lang: 'html', code: journalMarkup }]} />
+    <DemoGeneratedCSS><Code lang="css" beautify code={generated} /></DemoGeneratedCSS>
+  </details>
+  <DemoViewport client:idle={{ timeout: 500 }} title={section.title} document={document} responsive chrome={false} theme sizing="content" maxWidth={960} />
+</Demo>

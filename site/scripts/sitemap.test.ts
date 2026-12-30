@@ -7,6 +7,7 @@ import { locales } from '../i18n/config'
 import { searchCopyByLocale } from '../i18n/search-copy'
 import { currentPageDates } from './page-dates'
 import { finalizeSeo } from './static-seo'
+import { resultWidth, widthOf } from './result-width'
 import { renderSitemap } from './sitemap'
 
 const graphOf = (html: string) => JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)![1])['@graph'] as Record<string, any>[]
@@ -126,10 +127,45 @@ test('search copy, dates and structured data reach the page without changing its
     }
 })
 
+test('a post states its own date and authors, and the blog lists its posts newest first', async () => {
+    const dir = await mkdtemp(path.join(tmpdir(), 'master-seo-'))
+    const origin = 'https://example.test'
+    const page = (route: string, title: string, body: string) => `<html><head><title>${title} - Master CSS</title><meta name="description" content="Short."><meta property="og:title" content="${title}"><meta property="og:image" content="${origin}/card.png"><link rel="canonical" href="${origin}${route}"></head><body>${body}</body></html>`
+    const post = (route: string, title: string, date: string) => page(route, title, `<header class="blog-article-masthead"><time datetime="${date}">Day</time><h1>${title}</h1><a class="blog-article-author" href="https://github.com/ada"><span>Ada</span></a><span class="blog-article-author"><span>Lin</span></span></header>`)
+    const png = Buffer.alloc(32)
+    png.write('\x89PNG', 0, 'latin1')
+    png.writeUInt32BE(1200, 16)
+    png.writeUInt32BE(630, 20)
+    const contents: Record<string, string | Buffer> = {
+        'index.html': page('/', 'Home', '<h1>Home</h1>'), 'blog.html': page('/blog', 'Blog: notes', '<h1>Blog</h1>'),
+        'blog/first.html': post('/blog/first', 'First', '2026-01-02'), 'blog/second.html': post('/blog/second', 'Second', '2026-03-04T08:00:00.000Z'),
+        'blog/first.md': '# First\n', 'blog/second.md': '# Second\n', 'llms.txt': '# Master CSS', 'card.png': png
+    }
+    const read = (name: string) => readFile(path.join(dir, name), 'utf8')
+    try {
+        const files = Object.keys(contents).map(name => path.join(dir, name))
+        for (const file of files) {
+            await mkdir(path.dirname(file), { recursive: true })
+            await writeFile(file, contents[path.relative(dir, file)])
+        }
+        await finalizeSeo(dir, origin, files, { dates: { '/blog/second': { en: '2026-02-01 abc' } } })
+        const second = await read('blog/second.html')
+        const [posting] = graphOf(second)
+        assert.deepEqual([posting['@type'], posting.datePublished, posting.dateModified], ['BlogPosting', '2026-03-04', '2026-03-04'])
+        assert.deepEqual(posting.author, [{ '@type': 'Person', name: 'Ada', url: 'https://github.com/ada' }, { '@type': 'Person', name: 'Lin' }])
+        assert.ok(second.includes('<meta property="og:type" content="article">') && second.includes('<meta property="article:published_time" content="2026-03-04">'))
+        assert.match(second, /<link rel="alternate" type="text\/markdown"[^>]*href="[^"]*\/blog\/second\.md"/)
+        const [blog] = graphOf(await read('blog.html'))
+        assert.equal(blog['@type'], 'Blog')
+        assert.deepEqual(blog.blogPost.map((item: { headline: string }) => item.headline), ['Second', 'First'])
+        await writeFile(path.join(dir, 'blog/first.html'), page('/blog/first', 'First', '<h1>First</h1>'))
+        await assert.rejects(finalizeSeo(dir, origin, files), /a post states its date and authors/)
+    } finally {
+        await rm(dir, { recursive: true, force: true })
+    }
+})
+
 test('search copy covers the same pages in every language, distinctly and within a result line', () => {
-    const wide = /[\u1100-\u11ff\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\uff00-\uff60]/
-    // Combining marks take no room of their own; a full-width character takes that of two Latin ones.
-    const width = (text: string) => [...text.replace(/\p{Mn}/gu, '')].reduce((sum, character) => sum + (wide.test(character) ? 2 : 1), 0)
     const shape = (locale: string) => Object.entries(searchCopyByLocale[locale]).map(([identity, entry]) => [identity, Object.keys(entry)])
     for (const locale of locales) {
         assert.deepEqual(shape(locale), shape('en'), locale)
@@ -139,8 +175,8 @@ test('search copy covers the same pages in every language, distinctly and within
             assert.equal(new Set(values).size, values.length, `${locale}: every ${field} is distinct`)
         }
         for (const [identity, { title = '', description = '' }] of entries) {
-            assert.ok(width(title) <= 60, `${locale} ${identity}: title is ${width(title)} wide`)
-            assert.ok(width(description) <= 160, `${locale} ${identity}: description is ${width(description)} wide`)
+            assert.ok(widthOf(title) <= resultWidth.title, `${locale} ${identity}: title is ${widthOf(title)} wide`)
+            assert.ok(widthOf(description) <= resultWidth.description, `${locale} ${identity}: description is ${widthOf(description)} wide`)
         }
     }
 })

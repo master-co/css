@@ -11,7 +11,8 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { defaultLocale, locales } from '../i18n/config.ts'
+import { defaultLocale } from '../i18n/config.ts'
+import { localesOf } from '../i18n/sections.ts'
 import { articleSource, byId } from '../learn/catalog.ts'
 import { directivePages, ruleSources } from '../reference/editorial.ts'
 
@@ -69,7 +70,7 @@ function identities(): string[] {
 /** The recorded dates, with `today` for every page whose text is not the recorded one, and which those are. */
 export function currentPageDates(today: string, recorded = readPageDates()) {
     const stale: string[] = []
-    const dates = Object.fromEntries(identities().map(identity => [identity, Object.fromEntries(locales.map(locale => {
+    const dates = Object.fromEntries(identities().map(identity => [identity, Object.fromEntries(localesOf(identity).map(locale => {
         const hash = hashOf(identity, locale)
         const entry = recorded[identity]?.[locale]
         if (entry?.split(' ')[1] === hash) return [locale, entry]

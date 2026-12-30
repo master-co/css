@@ -1,0 +1,13 @@
+/* Where a line of the blog may end in Korean and Japanese, on its index and on a post. */
+@layer components.site {
+  /* Korean breaks at its spaces, as it is read; a word longer than its line still breaks. */
+  :is(.blog-index, .blog-article-page):lang(ko) {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  /* A Japanese title has no spaces to break at: a browser that can finds its phrases, so a line never ends inside a word. */
+  :is(.blog-masthead-lead, .blog-entry-title, .blog-article-title, .blog-article-next-title, .blog-article-prose :is(h2, h3)):lang(ja) {
+    word-break: auto-phrase;
+  }
+}

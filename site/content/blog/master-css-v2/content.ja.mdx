@@ -1,0 +1,340 @@
+---
+title: "Master CSS 2.0：自分のデザインを CSS で表現する"
+categoryLabel: リリース
+description: "表現力のあるクラス、CSS で定義するトークン、デザインシステムを理解するツールで、インターフェースを作れます。"
+cover:
+  alt: "淡い金色の背景に、黒曜石のような光沢を持つ「2.0」の文字"
+figures:
+  fieldwork:
+    title: "アイデアをウェブで形にする"
+    alt: "Master CSS で描画した記事サイトの見本、Fieldwork。写真を添えた特集記事、サイドバーの2本の記事、号数などの情報が並ぶ。"
+    caption: "Fieldwork はこの記事のために作ったインターフェースの見本です。Master CSS のユーティリティとネイティブのコンポーネントスタイルを組み合わせ、アクセント色と記事の余白にプロジェクトのトークンを使っています。室内写真はこの例のために生成したものです。"
+    description:
+      - "ジャーナルのヘッダーとホワイトオークを使った室内の写真に続き、特集記事「The everyday, considered.」を表示します。サイドバーには「Room to make something.」などの記事が並びます。"
+      - "特集記事とサイドバーは p-story を、各ラベルは fg-brand を使います。同じマークアップと共通の定義で、2つのテーマを表示できます。"
+  anatomy:
+    title: "1つのクラスで条件を指定する"
+    alt: "クラス fg-blue-70:hover@sm を色トークン、ホバーのセレクター、メディア条件に分けて示し、生成 CSS を続けて表示する。"
+    caption: "値、セレクター、条件を1つのクラスにまとめられます。ブラウザーは、生成されたセレクターとメディアクエリーを評価します。"
+    description:
+      - "fg-blue-70 は color: var(--color-blue-70) を指定します。:hover はクラスが付いた要素のホバー状態を指定します。"
+      - "@sm はプリセットのメディア条件 (width >= 52.125rem) を使います。クエリーとホバー状態の両方が一致すると適用されます。"
+  tokens:
+    title: "共通のトークンで2つのカラースキーム"
+    alt: "1つのテーマ定義から、同じテキストを表示するライトとダークのパネルを作る。アクセント色は変わり、計測した内側の余白は同じ。"
+    caption: "どちらのカードも同じマークアップです。CSS 標準の light-dark() がアクセント色を選び、計測ガイドは p-story による 1.5rem の内側の余白を示しています。"
+    description:
+      - "スタイルシートでは --color-brand を light-dark(#665442, #d7c2a6)、--spacing-story を 1.5rem と定義します。"
+      - "2つのテキストパネルは fg-brand と p-story を使います。ライトのパネルは最初のアクセント色を、ダークのパネルは2番目の色を使います。テキスト、レイアウト、1.5rem のパディングは共通です。"
+  layers:
+    title: "コンポーネントを共有し、片方だけを調整する"
+    alt: "同じ外観の記事リンク2つがコンポーネントルールを共有する。2つ目は px-lg を追加し、片側のパディングが 1rem から 1.5rem に広がる。"
+    caption: "これらのレイヤーの通常の宣言では、utilities が components より優先されます。青い帯はパディングを確認するための計測ガイドです。"
+    description:
+      - "components レイヤーの .story-link が、左右それぞれ 1rem のパディングを定義します。リンクの形状とタイポグラフィも共通です。"
+      - "2つ目のリンクは utilities レイヤーの px-lg を追加します。リンクの文言はそのままで、左右のパディングがそれぞれ 1.5rem になります。"
+  delivery:
+    title: "同じ書き方で、4つの配信方法"
+    alt: "ソースからスタイルシートを生成する方法、レンダリング済みの HTML に CSS を含める方法、ブラウザーで CSS を生成する方法、初期 CSS の配信とブラウザーでのオンデマンド生成を組み合わせる方法を比較します。"
+    caption: "各経路は独立した選択肢です。プログレッシブモードでは、ハイドレーションデータが有効ならエンジンの読み込みを遅らせられます。"
+    description:
+      - "静的レンダリングでは、ビルド時にソースの完全なクラス名をスキャンします。ブラウザーは CSS スタイルシートを受け取り、Master CSS ランタイムは不要です。"
+      - "事前レンダリングモードでは、レンダリング済みの HTML から初期 CSS を生成して一緒に配信します。Master CSS ランタイムは不要です。"
+      - "ランタイムレンダリングでは、DOM に接続された要素のクラスから、ブラウザーで CSS を生成します。後から追加されたクラス名に対応し、ブラウザーで JavaScript を使います。"
+      - "プログレッシブレンダリングでは、レンダリング済み HTML から初期 CSS を用意します。有効なスタイルシートとページマニフェストがあれば、既定のランタイムは未対応のクラスが現れた時点でエンジンを読み込みます。"
+  tools:
+    title: "競合を見つけて安全に修正する"
+    alt: "エディターのクラス一覧 p-md p-lg で、p-lg が上書きされると表示される。修正プレビューでは p-lg を取り除き、p-md を残す。エディター、lint、MCP は同じプロジェクトの定義を参照する。"
+    caption: "生成 CSS では p-md が優先されます。p-lg を取り除けば、適用結果を保ったまま安全に修正できます。"
+    description:
+      - '<article class="p-md p-lg">Field notes</article> では、生成 CSS で p-md が p-lg を上書きするため、競合診断は p-lg の削除を勧めます。'
+      - '修正結果は <article class="p-md">Field notes</article> です。エディター、lint ツール、MCP はプロジェクトで解決された定義を参照します。プレビューを適用する際は、ソースファイルのハッシュも確認します。'
+  mcp:
+    title: "プロジェクトの定義を AI ツールで活用する"
+    alt: "Codex、Claude Code、Cursor、Gemini CLI がローカルの MCP に接続し、Master CSS プロジェクトの調査、lint、修正プレビューを利用する。"
+    caption: "AI クライアントはローカルの stdio で接続します。サーバーは指定したプロジェクトルートを読み込みます。"
+    description:
+      - "Codex、Claude Code、Cursor、Gemini CLI は、いずれも MCP クライアントとして使えます。それぞれのクライアントで調べるプロジェクトのルートを、Master CSS MCP サーバーに指定します。"
+      - "Master CSS MCP では、読み込んだプロジェクトのマニフェストの検索、生成 CSS の調査、lint 診断、修正プレビューが可能です。"
+      - "テーマトークン、ユーティリティ、ネイティブ CSS はプロジェクトに置いたまま使えます。修正プレビューの適用時にはソースのハッシュを確認します。ツールの権限はクライアントが管理します。"
+demos:
+  release:
+    journal:
+      title: "アイデアをウェブで形にする"
+      description: "Fieldwork は、ホワイトオークを使った室内の特集と、身の回りのものや丁寧な暮らしを扱う2本の記事を載せたジャーナルです。特集記事とサイドバーは p-story と fg-brand を共有します。ビューポートの幅が 38rem 以上なら横に並び、それより狭ければ1列になります。3本の記事はすべて標準の開閉要素で展開でき、ナビゲーションはこの例の中で完結します。"
+      caption: "ジャーナルの幅を変えたり、テーマを切り替えたり、記事を開いたりしてみてください。Master CSS とネイティブ CSS で作成しました。写真はこの例のために生成したものです。"
+      note: "アプリのスタイルシートで @import '@master/css' の後に CSS を追加します。アセットはソースに示すパスに置くか、HTML と @font-face の URL を手元のアセットに合わせて変更してください。"
+      sourceLabel: "HTML と CSS を見る"
+      label: "Fieldwork のジャーナルプレビュー"
+      summary: "ダウンロード"
+      assets:
+        - label: "ホワイトオークを使った室内の写真"
+        - label: "陶器の写真"
+        - label: "Geist 可変フォント"
+    highlight:
+      title: "クラスの構成を読み解く"
+      caption: "クラス属性の値にマウスを重ねるか、Tab キーでフォーカスすると構文の色分けが表示されます。タッチ端末では最初から色分けされています。このウェブデモは Master CSS のセマンティック解析を使い、VS Code ではエディターのカーソル位置に連動します。"
+      description: "1つ目のクラス一覧には、数値を取る関数 m(0) とトークンユーティリティ text-lg があります。2つ目は fg-blue-70、セレクター :hover、メディア条件 @sm を組み合わせています。生成 CSS を変えずに、各部分を色で見分けられます。"
+      label: "クラス属性の値。フォーカスすると構文の色分けを表示します。"
+      summary: "色分けが示すもの"
+    palette:
+      title: "プリセットのカラーパレット"
+      description: "赤からクリムゾンまでの17色相が横に並び、各列には明るい色から暗い色まで11段階の色があります。OKLCH 値は対応ディスプレイで広色域の色を表現できます。表示できる色の範囲は画面によって異なります。"
+      label: "トークン"
+      note: "OKLCH 値"
+    benchmark:
+      title: "ドキュメントページが配信する CSS"
+      caption: "公開ページの記録は {date}（UTC）時点です。Master CSS は v2.0.0 の本番ビルドを測定しました。合計にはインラインスタイルとリンクされたスタイルシートが含まれます。Brotli では、それぞれを個別に圧縮してから合計しています。表示を切り替えると目盛りも変わります。1 kB = 1,000 バイト。"
+      description: "ドキュメント {count} ページの CSS（kB）"
+      label: "ドキュメントの CSS サイズ"
+      raw:
+        label: "圧縮前"
+      page:
+        label: "ドキュメントページ"
+      sources:
+        - label: "ページの測定記録"
+        - label: "Master CSS v2.0.0 のビルドマニフェスト"
+        - label: "測定方法とページごとの内訳"
+    theme:
+      title: "自分の配色で記事を表示する"
+      caption: "カラースキームを切り替えると、アクセント色と面の色が一緒に変わり、記事の余白は同じです。記事を開いて続きを読むことができます。"
+---
+
+import ReleaseIllustration from './components/ReleaseIllustration.astro'
+import ReleaseExample from './components/ReleaseExample.astro'
+import ReleaseJournal from './components/ReleaseJournal.astro'
+import ReleaseBenchmarks from './components/ReleaseBenchmarks.astro'
+import ReleaseHighlight from './components/ReleaseHighlight.astro'
+import ReleasePalette from './components/ReleasePalette.astro'
+import ArticleTOC from '@master/internal-site/components/ArticleTOC.astro'
+import ReleaseFilm from './components/ReleaseFilm.svelte'
+
+Master CSS 2.0 では、表現力のあるクラス、プロジェクトのトークン、再利用できるスタイルを、同じ定義を読み取るツールと一緒に使えます。レスポンシブな状態を1つのクラスで指定し、スタイルシートでテーマを定義しながら、生成される CSS を確かめられます。
+
+<ReleaseFilm client:idle={{ timeout: 500 }} label="動画を見る" />
+
+<ArticleTOC data={toc} />
+
+この方法で作った小さなジャーナル、Fieldwork を見てみましょう。
+
+<ReleaseJournal />
+
+プレビューの幅を狭めると、サイドバーが本文と同じ列に並びます。記事を開けば、内容に合わせてレイアウトが広がります。テーマを切り替えるとアクセント色が変わり、共通の余白がレイアウトのリズムを保ちます。HTML と CSS はプレビュー内で確認できます。
+
+## 1つのクラスで、値と条件を表す \{#from-an-idea-to-an-interface\}
+
+Master CSS では、スタイルの指定を対象の要素に直接書けます。レイアウトには `flex` や `grid`、プロジェクトのトークンを使うには `gap-md` や `p-lg` を書きます。セレクターや条件は、対象のクラスに付け足します。
+
+```html
+<a class="inline-flex px-md py-xs r-md fg-blue-60 fg-blue-70:hover@sm"
+   href="/journal">
+  Read the journal
+</a>
+```
+
+`fg-blue-70:hover@sm` を左から読むと、**幅が `sm` 以上で、ホバーしているとき**に `blue-70` の色トークンを使う、という意味です。プリセットでのしきい値は `52.125rem` です。Master CSS がルールを生成し、ブラウザーがセレクターとメディアクエリーを評価します。
+
+<ReleaseIllustration name="anatomy" />
+
+指定したい内容に合わせて書き方を選べます。
+
+| クラス | 意味 |
+| --- | --- |
+| `p-lg` | `--spacing-lg` トークンを使うパディング。 |
+| `m(0)` | マージンを 0 にする。 |
+| `p(16)` | 16px のパディング。 |
+| `grow(1)` | フレックス項目の伸長係数を単位なしの 1 にする。 |
+| `grid-cols(3)` | 等幅の3列グリッド。 |
+| `(aspect-ratio:4/3)` | ネイティブ CSS のプロパティと値。 |
+
+数値を取る関数では、プロパティによって値の解釈が変わります。`p(16)` は長さを、`grow(1)` は単位なしの数値を表します。ネイティブ CSS の宣言には、CSS 関数やカスタムプロパティも使えます。`(width:var(--progress))` なら、クラスを変えずに JavaScript から値を更新できます。
+
+<details>
+<summary>クラスの組み合わせ方をさらに見る</summary>
+
+| クラス | 意味 |
+| --- | --- |
+| `fg-blue-60/.5` · `-mt-sm` | 不透明度 50% の色、または間隔トークンの負の値。 |
+| `fg-blue-60:hover>a` · `fg-blue-60_a` | 親がホバーされたときの直下のリンク、または子孫のリンク。 |
+| `grid@supports(display:grid)` | ネイティブの機能クエリーでルールを囲む。 |
+| `(opacity:0)@starting-style` | CSS トランジション開始時の不透明度。 |
+| `p-md!` | 重要指定を付けたパディングの宣言。 |
+
+</details>
+
+`:focus-visible`、`:has()`、`::before` などのセレクターは、`@media(...)`、`@supports(...)`、`@container(...)` と組み合わせられます。条件を複数指定すると入れ子になり、すべてが一致したときに適用されます。生成結果は通常の CSS として確認できます。
+
+実際に書いてみるなら、[構文チュートリアル](/guide/syntax-tutorial)から始められます。
+
+## プロジェクト独自のデザインシステム \{#a-visual-language-of-your-own\}
+
+まずはプリセットの色、間隔、タイポグラフィ、角丸、影、モーションのトークンを使います。インターフェースに独自のスタイルが見えてきたら、`@theme` でその選択に名前を付けます。
+
+### 広色域のカラーパレット \{#a-modern-p3-color-palette\}
+
+17色相にそれぞれ11段階の色があります。プリセットは OKLCH を使い、sRGB を超えて Display P3 の色域に入る色も含みます。各列は明るい色から暗い色へ並び、表示できる色の範囲はディスプレイによって異なります。
+
+<ReleasePalette />
+
+`fg-blue-50` や `bg-green-90` で色階を直接指定することも、役割を表す名前を定義することもできます。Fieldwork では、アクセント色と記事の内側の余白を共通化しています。アプリのスタイルシートで、`@import '@master/css'` の後に次の定義を追加します。
+
+<ReleaseExample name="theme" />
+
+`fg-brand` は `--color-brand`、`p-story` は `--spacing-story` を参照します。トークンを変えると、それを使うすべての要素に変更が反映されます。下の例では、配色に応じてアクセント色が変わり、どちらのカードも同じ `1.5rem` の内側の余白を使います。
+
+<ReleaseIllustration name="tokens" />
+
+CSS 標準の `light-dark()` が、適用中の `color-scheme` に応じてアクセント色を選びます。プリセットで面や文字の役割を表す色も、同じ配色に従います。たまたま値が同じというだけでまとめず、**一緒に変えるべきスタイルに名前を付けましょう。**
+
+### レスポンシブ条件に名前を付ける \{#name-the-conditions-your-layout-depends-on\}
+
+ビューポートの条件には `@custom-media`、コンテナーの条件には `@custom-container` で名前を付けられます。
+
+<ReleaseExample name="conditions" />
+
+`p-lg@reading` はビューポートの幅に、`grid-cols(2)@container(story_--story-wide)` は親の名前付きコンテナー `story` の幅に応じます。一方はページ全体の表示幅に、もう一方はコンポーネントが使える空間に合わせて変化します。クラスでは `_` が値やクエリー内のスペースを表すため、`@container(story_--story-wide)` は `story` コンテナーを `--story-wide` で判定します。アンダースコアそのものは `\_` と書きます。アプリのスタイルシートでも、同じ条件を `@media (--reading)` と `@container story (--story-wide)` で指定できます。Master CSS はどちらの書き方も通常の CSS クエリーに展開します。
+
+プロジェクトに合わせてスタイルの土台を整える方法は、[テーマトークン](/guide/theme)と[色](/guide/colors)を参照してください。
+
+## ネイティブ CSS でスタイルを再利用する \{#css-at-the-heart-of-the-work\}
+
+記事へのリンク、ナビゲーション項目、ダイアログには、それぞれ独自の CSS を定義できます。プリセットには `theme`、`base`、`defaults`、`components`、`utilities` の5つのカスケードレイヤーがあります。共通のスタイルは `components` に置き、個別の調整にはユーティリティを使います。
+
+<ReleaseExample name="component" />
+
+どちらのリンクも `.story-link` を使います。2つ目に `px-lg` を追加すると、左右のパディングが `1rem` から `1.5rem` に広がります。通常の宣言では、後にある `utilities` レイヤーが `components` より優先されます。
+
+<ReleaseIllustration name="layers" />
+
+### 何を再利用するかで書き方を選ぶ \{#reuse-declarations-and-the-conditions-around-them\}
+
+共有したい内容によって、適した書き方が異なります。
+
+| 共有するもの | 書き方 |
+| --- | --- |
+| デザインで使う値 | `@theme` のトークン。 |
+| コンポーネントのスタイル | `@layer components` に置くネイティブのクラス。 |
+| 必要に応じて生成するクラス | `@utility` の定義。 |
+| 宣言や条件 | `@apply` で展開する `@mixin` の定義。 |
+
+ミックスイン自体はクラスを作りません。この例では、`--action-row` が、ネイティブのコンポーネントと必要に応じて生成されるユーティリティに、同じ宣言を提供します。
+
+<ReleaseExample name="reuse" />
+
+`--hocus` はホバーとキーボードフォーカスのセレクターを共通化します。`underline@apply(--hocus)` が渡す下線の宣言は、ミックスインの `@contents` スロットに入ります。**`@apply` に渡すのはミックスインの呼び出しです。ユーティリティクラスの一覧は渡せません。** Master CSS が対応する静的ミックスイン構文をコンパイルするので、ブラウザーのネイティブ CSS ミックスイン対応は不要です。
+
+カスタムユーティリティでは、静的なパラメーターを受け取ったり、トークンの名前空間をクラスの系統に結び付けたりすることもできます。コンパイラーとツールは、プリセットと同じようにプロジェクト独自の定義を認識します。
+
+これらの使い分けは[スタイルの再利用](/guide/reusing-styles)、重要宣言やレイヤーに属さないスタイルの優先順位は[カスケードレイヤー](/guide/cascade-layers)を参照してください。
+
+## CSS の配信方法を選ぶ \{#choose-how-your-css-reaches-the-page\}
+
+**アプリがクラス名をいつ把握できるか**で、レンダリングモードを選びます。
+
+**既定は静的レンダリングです。** ビルド時に完全なクラス名をスキャンし、スタイルシートを配信します。ブラウザーに Master CSS ランタイムは不要です。
+
+**事前レンダリングモード（`prerender`）は、生成した CSS を HTML とともに配信します。** インテグレーションがレンダリング済みの HTML を読み取れ、その HTML にページで使うクラスがすべて含まれている場合に使います。ブラウザーに Master CSS ランタイムは不要です。
+
+**ランタイムレンダリングは、ブラウザーで CSS を生成します。** エディター、プレイグラウンド、公開後に配信されるコンテンツなどで、ビルド時には未知のクラス名が現れる場合に使います。ランタイムモードとプログレッシブモードは、どちらもブラウザーで JavaScript を使います。
+
+**プログレッシブレンダリングは、レンダリング済みの HTML から始まります。** 初期 CSS を配信し、その後に現れた未対応のクラスのルールをブラウザーで生成します。有効な事前レンダリング済み CSS とハイドレーションマニフェストがあれば、既定のランタイムはその時点までエンジンの読み込みを遅らせられます。
+
+<ReleaseIllustration name="delivery" />
+
+Fieldwork は静的レンダリングでも記事を展開でき、メディアクエリーに応じた表示やテーマ切り替えにも対応できます。操作に応じて表示が変わっても、CSS をランタイムで生成する必要はありません。
+
+<details>
+<summary>レンダリングと配信で確認すること</summary>
+
+CLI と Vite の本番ビルドは、条件を満たすローカルインポートを生成 CSS にまとめます。別ファイルとして残るスタイルシート、フォント、画像も利用できるように、[必要なアセット一式](/reference/directives/imports#publish-stylesheet-assets)をデプロイしてください。
+
+Next.js のプログレッシブアダプターは、ビルド時に生成された HTML を処理します。このモードで、リクエスト時の動的 SSR レスポンスに対する CSS の生成は、ブラウザーのランタイムに任されます。
+
+ソーススキャンは任意の文字列補間を評価しません。アダプターが処理する範囲や、レスポンスの確認方法は[レンダリングモード](/guide/rendering-modes)を参照してください。
+
+</details>
+
+コアの動作は Rust が担います。ブラウザーでは JavaScript エンジンがコンパイル済みのプログラムを実行し、その出力が Rust 版と一致することを検証しています。
+
+<details>
+<summary>スキャン、定義の共有、未使用スタイルの削除を制御する</summary>
+
+| ディレクティブ | 用途 |
+| --- | --- |
+| `@source` / `@source not` | スキャンするソースファイルを追加または除外する。 |
+| `@safelist` / `@blocklist` | クラスの候補を保持または除外する。 |
+| `@reference` | 参照先のネイティブ CSS をインポートせず、定義を共有する。 |
+| `@prune native` | ビルドがクラスの使用状況を把握できる場合に、そのファイルのネイティブスタイルと管理対象のキーフレームを削除の対象にする。 |
+
+既定ではネイティブスタイルを保持します。各設定の適用範囲を明示する方法は、[クラス名のスキャン](/guide/scanning-and-pruning)を参照してください。
+
+</details>
+
+### 配信する CSS のサイズを測る \{#measure-what-the-page-delivers\}
+
+v2.0.0 の本番ビルドでは、Master CSS ガイドのインラインスタイルとリンクされたスタイルシートを合わせると、**Brotli 圧縮で 24.5 kB、圧縮前は 110.4 kB** です。その大半は、サイト固有のコンポーネントのスタイルも含む外部スタイルシートが占めます。このページの生成 CSS を含む `style#master-css` ブロックは、圧縮前で 833 バイトです。
+
+<ReleaseBenchmarks />
+
+ページごとにデザイン、コンテンツ、ビルド工程が異なります。グラフの集計対象は、初期 HTML に含まれるインラインスタイルと、そこからリンクされるスタイルシートです。ネットワークの転送量やフレームワークの性能は測定していません。条件を揃えた比較は、[同じ UI を Master CSS と Tailwind CSS で作るベンチマーク](/benchmarks#static-css-output)を参照してください。
+
+## プロジェクトの定義を理解するツール \{#your-project-understood-by-your-tools\}
+
+言語サービスはプロジェクトの定義を読み取ります。エディターでトークン名を補完し、ホバーで生成 CSS を確認し、色を編集できます。プロジェクト独自のユーティリティやトークンも同じように扱えます。
+
+### クラスの構造を一目で読む \{#highlight-the-class-you-are-editing\}
+
+VS Code 拡張機能の既定の `active` モードでは、カーソル位置のクラスにセマンティックハイライトが付きます。周囲のマークアップを強調せず、値、セレクター、クエリー、単位、重要指定のマーカーを見分けられます。
+
+<ReleaseHighlight />
+
+<details>
+<summary>エディターのハイライトモードを選ぶ</summary>
+
+`masterCSS.embeddedSyntaxHighlighting` に `active` を設定するとカーソル位置のクラスを、`always` では検出されたすべての埋め込みユーティリティをハイライトします。`off` では埋め込みユーティリティのハイライトが無効になります。CSS ディレクティブの構文は引き続きハイライトされます。使用中の VS Code テーマでセマンティックハイライトが有効になっている必要があります。
+
+</details>
+
+### lint で記述の誤りを見つける \{#turn-diagnostics-into-a-useful-fix\}
+
+ESLint 連携では、プロジェクトの定義に照らしてクラスを検証できます。推奨設定では、次の4つのルールが有効になります。ルール名には `@master/css/` が付きます。
+
+| ルール | 用途 |
+| --- | --- |
+| `sort-classes` | クラスの順序を揃え、重複を取り除く。 |
+| `no-invalid-classes` | 不正な構文や、無効な CSS を生成するクラスを検出する。 |
+| `no-conflicting-classes` | 同じバリアントのスコープで重複する宣言を報告する。 |
+| `prefer-canonical-classes` | 意味と順序を保てる場合に、標準的な書き方を勧める。 |
+
+必要に応じて、次の2つのルールも**明示的に有効にできます**。
+
+| ルール | チームの方針 |
+| --- | --- |
+| `no-unapproved-raw-values` | トークンに対応するクラスに対して、トークンを使うか、直接指定した値を例外として明示するよう求める。 |
+| `prefer-component-classes` | 結合子を使うクラスが多い場合に、コンポーネントへの切り出しを提案する。 |
+
+自動修正は、並べ替え、標準的な書き方への置き換え、完全に上書きされるクラスの除去に対応します。認識できないクラス名を ESLint は既定で無視しますが、[`master-css lint` は使える書き方とともに一覧にします](/blog/master-css-v2-3#names-that-generate-no-css)。直接指定する値やコンポーネントに関する方針は、書き手が判断します。
+
+<ReleaseIllustration name="tools" />
+
+`p-md p-lg` では、ツールは `p-lg` が上書きされると報告し、`p-md` を残します。**CSS の優先順位は、HTML に書いたクラスの順序では決まりません。** 宣言が部分的に重複する場合は確認が必要です。lint を通過しても、ブラウザーでの対応や意図した見た目までは保証されません。設定手順とルールの選択肢は、[コードの lint](/guide/code-linting)を参照してください。
+
+### AI とプロジェクトの定義を共有する \{#give-ai-tools-the-same-project-context\}
+
+ローカルの Master CSS MCP サーバーを使うと、コーディングエージェントも同じプロジェクトの定義を参照できます。トークンやユーティリティの検索、生成 CSS の確認、lint の実行、修正のプレビューが可能です。プレビューを適用する際は、対象ファイルがプレビュー作成時から変わっていないかを確認します。
+
+<ReleaseIllustration name="mcp" />
+
+[Codex](https://developers.openai.com/codex/mcp/)、[Claude Code](https://code.claude.com/docs/en/mcp)、[Cursor](https://cursor.com/docs/mcp)、[Gemini CLI](https://geminicli.com/docs/tools/mcp-server/)など、ローカルの stdio MCP に対応するクライアントで接続します。プロジェクトルートを指定し、意図したワークスペースが読み込まれていることを確認してください。ツールの権限はクライアントが管理します。
+
+エディターやエージェントでプロジェクトの定義を活用する方法は、[言語サービス](/guide/language-service)と[AI コーディングの手順](/guide/ai-coding#connect-the-mcp-server)を参照してください。
+
+## 自分らしいインターフェースを作る \{#make-something-that-feels-like-yours\}
+
+まずは1つのコンポーネントから。状態を追加し、共有する値に名前を付け、結果を確かめます。何を再利用するかは、次に必要になったときに考えてみてください。
+
+Master CSS を試し、問題を報告し、作ったものを共有してくださった皆さん、ありがとうございます。皆さんの協力が 2.0 を形作りました。
+
+[Master CSS をインストール](/guide/installation)して、[構文チュートリアル](/guide/syntax-tutorial)で最初のインターフェースを作ってみましょう。
+
+Master CSS がお役に立っているなら、[GitHub でスターを付けて](https://github.com/master-co/css)、ほかの開発者が見つけやすくなるようご協力ください。

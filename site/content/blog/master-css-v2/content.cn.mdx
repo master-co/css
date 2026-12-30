@@ -1,0 +1,340 @@
+---
+title: "Master CSS 2.0：用 CSS 写出自己的设计语言"
+categoryLabel: 版本发布
+description: 用可组合的类名、在 CSS 中定义的令牌，以及能读取设计系统的工具来构建界面。
+cover:
+  alt: 柔和的金色背景上是带光泽的黑曜石质感 2.0 字样
+figures:
+  fieldwork:
+    title: 把构想做成网页
+    alt: Fieldwork 是用 Master CSS 渲染的示例刊物界面，包含一篇带照片的主文、侧栏中的两篇文章和期刊信息。
+    caption: Fieldwork 是为本文制作的示例界面。它结合了 Master CSS 工具类和原生组件样式，用项目令牌设置强调色和文章间距。室内照片为此示例生成。
+    description:
+      - 刊物页眉和白橡木室内照片引出主文《The everyday, considered.》。侧栏还收录了《Room to make something.》等短文。
+      - 主文和侧栏都使用 p-story，标签都使用 fg-brand。两种主题共用同一套标记和样式定义。
+  anatomy:
+    title: 一个类名写清样式和条件
+    alt: 完整类名 fg-blue-70:hover@sm 分成颜色令牌、悬停选择器和媒体条件，旁边是它生成的 CSS。
+    caption: 类名把值、选择器和条件写在一起。浏览器判断生成的选择器和媒体查询是否匹配。
+    description:
+      - 'fg-blue-70 生成 color: var(--color-blue-70)。:hover 为带这个类名的元素加上悬停条件。'
+      - '@sm 使用预设的媒体条件 (width >= 52.125rem)。媒体查询和悬停状态都必须匹配。'
+  tokens:
+    title: 共用令牌，两种配色方案
+    alt: 同一套主题定义用于浅色和深色的纯文本卡片。两张卡片的强调色不同，测得的内容内边距相同。
+    caption: 两张卡片使用同一套标记。原生 light-dark() 负责选择强调色，测量标尺显示 p-story 为两张卡片提供相同的 1.5rem 内容内边距。
+    description:
+      - '样式表把 --color-brand 定义为 light-dark(#665442, #d7c2a6)，把 --spacing-story 定义为 1.5rem。'
+      - 两张纯文本卡片都使用 fg-brand 和 p-story。浅色卡片使用第一个强调色，深色卡片使用第二个。两张卡片的文字、布局和 1.5rem 内边距都相同。
+  layers:
+    title: 共用组件，局部调整
+    alt: 两个文章链接共用一条组件规则。第二个链接加上 px-lg 后，两侧的内边距从 1rem 增加到 1.5rem。
+    caption: 在这些层的普通声明中，utilities 优先于 components。蓝色带用于标出内边距。
+    description:
+      - .story-link 组件在 components 层定义 1rem 的水平内边距。两个链接共用它的外形和字体样式。
+      - 第二个链接添加 utilities 层的 px-lg。左右内边距变为各 1.5rem，链接文字保持不变。
+  delivery:
+    title: "同一套写法，四种 CSS 交付方式"
+    alt: "四条独立路径对比了从源码生成样式表、将 CSS 放入已渲染的 HTML、在浏览器中生成 CSS，以及先交付初始 CSS 再由浏览器按需生成。"
+    caption: "每条路径都可独立使用。渐进式模式在 hydration 数据有效时可以延迟加载引擎。"
+    description:
+      - 静态渲染在构建时扫描源码中的完整类名。浏览器收到 CSS 样式表，无需 Master CSS 运行时。
+      - "预渲染模式根据已渲染的 HTML 生成初始 CSS，并随 HTML 一起交付。无需加载 Master CSS 运行时。"
+      - 运行时渲染根据已连接到 DOM 的类名在浏览器中生成 CSS。这种方式支持后来引入的类名，需要浏览器执行 JavaScript。
+      - 渐进式渲染通过已渲染的 HTML 提供初始 CSS。样式表和页面清单有效时，默认运行时会在出现尚未覆盖的类名后加载引擎。
+  tools:
+    title: 找出冲突并安全修复
+    alt: 编辑器在类名列表 p-md p-lg 中将 p-lg 标为被覆盖。修复预览删除 p-lg 并保留 p-md。编辑器、代码检查和 MCP 共用同一个项目上下文。
+    caption: 生成的 CSS 中，p-md 的声明优先。安全修复会删除 p-lg 并保留原有效果。
+    description:
+      - '对于 <article class="p-md p-lg">Field notes</article>，冲突诊断提示删除类名 p-lg，因为它在生成的 CSS 中被 p-md 覆盖。'
+      - '安全修复的结果是 <article class="p-md">Field notes</article>。编辑器、代码检查工具和 MCP 都使用项目解析后的定义。应用预览中的修复时，还会核对源文件哈希。'
+  mcp:
+    title: 让不同 AI 工具使用项目定义
+    alt: Codex、Claude Code、Cursor 和 Gemini CLI 通过本地 MCP 连接到 Master CSS，检查项目、运行代码检查并预览修复。
+    caption: 通过本地 stdio 连接 AI 客户端。服务器会读取你配置的项目根目录。
+    description:
+      - Codex、Claude Code、Cursor 和 Gemini CLI 都可以作为 MCP 客户端。配置 Master CSS 服务器时，指定各客户端要检查的项目根目录。
+      - Master CSS MCP 可根据加载的项目上下文查询清单、查看生成的 CSS、提供代码检查诊断并预览修复。
+      - 主题令牌、工具类和原生 CSS 都保存在项目中。应用预览中的修复时会核对源文件哈希，工具权限由客户端管理。
+demos:
+  release:
+    journal:
+      title: 把构想做成网页
+      description: Fieldwork 以白橡木室内空间为主题，搭配两篇关于器物与日常生活的随笔。主文与侧栏共用 p-story 和 fg-brand。视口宽度达到 38rem 时，两者并排显示。视口更窄时，内容排成一列。三篇文章都可通过原生折叠控件展开，导航链接指向示例内部。
+      caption: 调整刊物宽度、切换主题，或打开一篇文章。示例由 Master CSS 和原生 CSS 构建，照片为此示例生成。
+      note: 在应用样式表的 @import '@master/css' 后加入这些 CSS。将资源放在源码所示的路径下，或更新 HTML 和 @font-face 中的 URL，改用自己的资源。
+      sourceLabel: 查看 HTML 和 CSS
+      label: Fieldwork 刊物交互示例
+      summary: 下载
+      assets:
+        - label: 白橡木室内照片
+        - label: 陶器照片
+        - label: Geist 可变字体
+    highlight:
+      title: 看清类名的各个部分
+      caption: 将指针移到类名值上，或按 Tab 聚焦，即可查看语法配色。触屏设备直接显示配色。网页示例使用 Master CSS 语义分析，VS Code 中的高亮跟随编辑器光标。
+      description: 第一组类名包含数值函数 m(0) 和基于令牌的工具类 text-lg。第二组组合了 fg-blue-70、:hover 选择器和 @sm 媒体条件。高亮用颜色区分这些部分，生成的 CSS 保持不变。
+      label: 聚焦类名值以查看语法配色
+      summary: 颜色分别标出了什么
+    palette:
+      title: 预设调色板
+      description: 17 个色系从红色到深红色横向排列，每列 11 个色阶由浅到深排列。OKLCH 数值在兼容的显示器上保留宽色域，实际可见范围取决于屏幕。
+      label: 令牌
+      note: OKLCH 值
+    benchmark:
+      title: 文档页面交付的 CSS
+      caption: 已上线的页面记录于 {date}（UTC）。Master CSS 数据来自 v2.0.0 的生产构建。统计包含行内样式和链接的样式表。Brotli 数据按各份样式分别压缩后加总。两个视图各用自己的比例尺。1 kB = 1,000 字节。
+      description: '{count} 个文档页面 · CSS 大小以 kB 为单位'
+      label: 文档 CSS 大小
+      raw:
+        label: 未压缩
+      page:
+        label: 文档页面
+      sources:
+        - label: 页面快照
+        - label: Master CSS v2.0.0 构建清单
+        - label: 测量方法与各页面数据
+    theme:
+      title: 为一篇随笔换上自己的配色
+      caption: 切换配色方案，强调色和表面颜色会一起变化，文章间距保持不变。打开随笔即可继续阅读。
+---
+
+import ReleaseIllustration from './components/ReleaseIllustration.astro'
+import ReleaseExample from './components/ReleaseExample.astro'
+import ReleaseJournal from './components/ReleaseJournal.astro'
+import ReleaseBenchmarks from './components/ReleaseBenchmarks.astro'
+import ReleaseHighlight from './components/ReleaseHighlight.astro'
+import ReleasePalette from './components/ReleasePalette.astro'
+import ArticleTOC from '@master/internal-site/components/ArticleTOC.astro'
+import ReleaseFilm from './components/ReleaseFilm.svelte'
+
+Master CSS 2.0 将可组合的类名、项目令牌和可复用样式连在一起，编译器和开发工具都能读取这些定义。用一个类名写出响应式状态，在样式表里定义主题，编写时随时查看生成的 CSS。
+
+<ReleaseFilm client:idle={{ timeout: 500 }} label="观看视频" />
+
+<ArticleTOC data={toc} />
+
+下面是用这种方式制作的小刊物 Fieldwork。
+
+<ReleaseJournal />
+
+缩窄预览，侧栏就会并入正文的阅读顺序。打开一篇文章，布局会为它腾出空间。切换主题时，强调色会变，共用间距让布局保持一致。你可以在预览中查看 HTML 和 CSS。
+
+## 用一个类名表达更多 \{#from-an-idea-to-an-interface\}
+
+Master CSS 让样式决策写在元素旁边。用 `flex` 和 `grid` 布局，用 `gap-md` 和 `p-lg` 引用项目令牌，把选择器和条件接在它们所修饰的类名后面。
+
+```html
+<a class="inline-flex px-md py-xs r-md fg-blue-60 fg-blue-70:hover@sm"
+   href="/journal">
+  Read the journal
+</a>
+```
+
+从左到右读 `fg-blue-70:hover@sm`，就是在**达到 `sm` 断点且鼠标悬停时**使用 `blue-70` 颜色令牌。预设中的断点阈值为 `52.125rem`。Master CSS 负责生成规则，浏览器负责判断选择器和媒体查询是否匹配。
+
+<ReleaseIllustration name="anatomy" />
+
+根据需要选择写法。
+
+| 类名 | 含义 |
+| --- | --- |
+| `p-lg` | 使用 `--spacing-lg` 令牌设置内边距。 |
+| `m(0)` | 外边距为零。 |
+| `p(16)` | 内边距为 16px。 |
+| `grow(1)` | Flex 增长因子为 1，无单位。 |
+| `grid-cols(3)` | 三列等宽网格。 |
+| `(aspect-ratio:4/3)` | 直接使用原生 CSS 属性和值。 |
+
+数值函数的参数取决于对应的属性。`p(16)` 表示长度，`grow(1)` 的参数没有单位。原生声明也接受 CSS 函数和自定义属性。用 `(width:var(--progress))` 时，JavaScript 可以更新属性值，类名保持不变。
+
+<details>
+<summary>更多类名组合方式</summary>
+
+| 类名 | 含义 |
+| --- | --- |
+| `fg-blue-60/.5` · `-mt-sm` | 颜色不透明度为 50%，或使用间距令牌的负值。 |
+| `fg-blue-60:hover>a` · `fg-blue-60_a` | 选中悬停元素的直接子链接，或选中其后代链接。 |
+| `grid@supports(display:grid)` | 用原生特性查询包裹规则。 |
+| `(opacity:0)@starting-style` | CSS 过渡的初始不透明度。 |
+| `p-md!` | 带重要性标记的内边距声明。 |
+
+</details>
+
+`:focus-visible`、`:has()` 和 `::before` 等选择器可以与 `@media(...)`、`@supports(...)` 和 `@container(...)` 组合。多个条件会嵌套，每个条件都要满足。生成结果是可以直接查看的普通 CSS。
+
+想动手试试，可以从[语法教程](/guide/syntax-tutorial)开始。
+
+## 建立自己的设计系统 \{#a-visual-language-of-your-own\}
+
+先用预设的颜色、间距、字体排版、圆角、阴影和动效令牌。界面的风格逐渐成形后，用 `@theme` 给这些设计选择命名。
+
+### 宽色域调色板 \{#a-modern-p3-color-palette\}
+
+调色板有 17 个色系，每个色系有 11 个色阶。预设使用 OKLCH 表示颜色，其中一些颜色超出 sRGB，进入 Display P3 色域。每列由浅到深排列，实际能看到的颜色范围取决于你的显示器。
+
+<ReleasePalette />
+
+你可以直接用 `fg-blue-50` 或 `bg-green-90` 这样的色阶，也可以为用途定义语义化名称。Fieldwork 共用一套强调色和文章内边距。在应用样式表的 `@import '@master/css'` 后加入下面的定义。
+
+<ReleaseExample name="theme" />
+
+`fg-brand` 读取 `--color-brand`，`p-story` 读取 `--spacing-story`。修改一个令牌，所有使用它的元素都会更新。下面两张卡片在不同配色方案下使用不同的强调色，内边距都保持 `1.5rem`。
+
+<ReleaseIllustration name="tokens" />
+
+原生 `light-dark()` 根据当前的 `color-scheme` 选择强调色。预设中的语义化表面颜色和文字颜色也会跟随配色方案。**给应当一起变化的设计选择命名。** 数值眼下相同，未必就应该共用一个令牌。
+
+### 为响应式条件命名 \{#name-the-conditions-your-layout-depends-on\}
+
+用 `@custom-media` 为视口条件命名，用 `@custom-container` 为容器条件命名。
+
+<ReleaseExample name="conditions" />
+
+`p-lg@reading` 随视口变化，`grid-cols(2)@container(story_--story-wide)` 则取决于父级中名为 `story` 的容器。前者响应页面宽度，后者响应组件可用空间。在类名中，`_` 表示值或查询中的空格，因此 `@container(story_--story-wide)` 会以 `--story-wide` 判断 `story` 容器；字面下划线写作 `\_`。在应用样式表中，可以将相同的条件写成 `@media (--reading)` 和 `@container story (--story-wide)`。Master CSS 会把两种写法都展开成普通 CSS 查询。
+
+[主题令牌](/guide/theme)和[颜色](/guide/colors)介绍了如何按项目需求调整这套基础。
+
+## 用原生 CSS 复用样式 \{#css-at-the-heart-of-the-work\}
+
+文章链接、导航项或对话框都可以有自己的 CSS。预设定义了五个层叠层，依次是 `theme`、`base`、`defaults`、`components` 和 `utilities`。把共用样式放进 `components`，再用工具类做局部调整。
+
+<ReleaseExample name="component" />
+
+两个链接都使用 `.story-link`。第二个链接加了 `px-lg`，水平内边距从 `1rem` 增加到 `1.5rem`。对于普通声明，排在后面的 `utilities` 层优先于 `components`。
+
+<ReleaseIllustration name="layers" />
+
+### 按需选择复用方式 \{#reuse-declarations-and-the-conditions-around-them\}
+
+根据要共用的内容选择工具。
+
+| 共用内容 | 写法 |
+| --- | --- |
+| 设计值 | `@theme` 中的令牌。 |
+| 组件样式 | `@layer components` 中的原生类。 |
+| 按需生成的类名 | `@utility` 定义。 |
+| 声明和条件 | 用 `@apply` 展开 `@mixin` 定义。 |
+
+混入本身不会创建类名。这里的 `--action-row` 为原生组件和按需生成的工具类提供相同的声明。
+
+<ReleaseExample name="reuse" />
+
+`--hocus` 共用悬停和键盘焦点的选择器。`underline@apply(--hocus)` 生成的下划线声明会填入它的 `@contents` 插槽。**`@apply` 接受混入调用，不接受工具类列表。** Master CSS 会在编译时处理它支持的静态混入语法，浏览器无需原生支持 CSS 混入。
+
+自定义工具类还可以接受静态参数，或将令牌命名空间关联到一组类名。编译器和开发工具会同时识别这些项目定义和预设定义。
+
+[复用样式](/guide/reusing-styles)介绍这些写法，[层叠层](/guide/cascade-layers)解释优先顺序，包括重要声明和未分层样式的行为。
+
+## 选择 CSS 的交付方式 \{#choose-how-your-css-reaches-the-page\}
+
+根据**应用何时能确定类名**来选择渲染模式。
+
+**静态渲染是默认模式。** 构建时扫描完整类名，生成并交付样式表。浏览器无需 Master CSS 运行时。
+
+**预渲染模式（`prerender`）将生成的 CSS 随 HTML 一起交付。** 如果集成能读取渲染完成的 HTML，且其中包含页面需要的所有类名，就可以使用这种模式。浏览器无需 Master CSS 运行时。
+
+**运行时渲染在浏览器中生成 CSS。** 如果编辑器、演练场或部署后提供的内容会引入构建时未知的类名，就可以使用这种模式。运行时渲染和渐进式渲染都会向浏览器交付 JavaScript。
+
+**渐进式渲染从已渲染的 HTML 开始。** 先交付初始 CSS，之后出现尚未覆盖的类名时，再在浏览器中生成规则。预渲染 CSS 和页面 hydration 清单都有效时，默认运行时可以推迟到这时才加载引擎。
+
+<ReleaseIllustration name="delivery" />
+
+Fieldwork 可以使用静态渲染，同时展开文章、响应媒体查询和切换主题。这些交互本身无需在运行时生成 CSS。
+
+<details>
+<summary>渲染模式的适用边界</summary>
+
+CLI 和 Vite 的生产构建会将符合条件的本地导入合并到生成的 CSS 中。请部署[完整的资源集](/reference/directives/imports#publish-stylesheet-assets)，确保保留的样式表、字体和图片也能加载。
+
+Next.js 渐进式适配器处理构建时生成的 HTML。在这种模式下，请求时动态生成的 SSR 响应依赖浏览器运行时来生成 CSS。
+
+源码扫描不会求值任意字符串插值。有关适配器边界和响应的检查方法，请参阅[渲染模式](/guide/rendering-modes)。
+
+</details>
+
+核心语义由 Rust 实现。浏览器中的 JavaScript 引擎执行编译后的程序，并与 Rust 对比，验证输出一致。
+
+<details>
+<summary>控制扫描、共享定义和裁剪</summary>
+
+| 指令 | 用途 |
+| --- | --- |
+| `@source` / `@source not` | 添加或排除要扫描的源文件。 |
+| `@safelist` / `@blocklist` | 保留或排除候选类名。 |
+| `@reference` | 共享定义，无需导入引用文件中的原生 CSS。 |
+| `@prune native` | 让文件中的原生样式和受管理的关键帧可以在构建提供类名使用信息时被裁剪。 |
+
+原生样式默认保留。[扫描类名](/guide/scanning-and-pruning)介绍如何明确设置这些边界。
+
+</details>
+
+### 测量实际交付的 CSS \{#measure-what-the-page-delivers\}
+
+在 v2.0.0 的生产构建中，Master CSS 指南的行内样式和链接样式表合计 **24.5 kB（Brotli 压缩）· 110.4 kB（未压缩）**。其中大部分来自链接的文件，包括站点自身的组件样式。该页面生成的 `style#master-css` 样式块在压缩前占 833 字节。
+
+<ReleaseBenchmarks />
+
+每个页面的设计、内容和构建流程都不同。图表统计初始 HTML 中的行内样式和链接的样式表，测量范围仅限这些 CSS 内容的大小。要比较同等条件下的输出，请参阅[用 Master CSS 和 Tailwind CSS 构建相同界面](/benchmarks#static-css-output)。
+
+## 让开发工具读取项目定义 \{#your-project-understood-by-your-tools\}
+
+语言服务会读取你的项目定义。你可以在编辑器中补全令牌名称，悬停查看生成的 CSS，以及处理颜色。自定义工具类和令牌也可以用于这些操作。
+
+### 一眼看清类名结构 \{#highlight-the-class-you-are-editing\}
+
+VS Code 扩展默认使用 `active` 模式，语义高亮会跟随光标所在的类名。值、选择器、查询、单位和重要性标记各有区分，周围的标记保持原有样式。
+
+<ReleaseHighlight />
+
+<details>
+<summary>选择编辑器高亮模式</summary>
+
+将 `masterCSS.embeddedSyntaxHighlighting` 设为 `active`，可高亮光标所在的类名。设为 `always`，可高亮检测到的所有内嵌工具类。设为 `off`，则关闭内嵌工具类的高亮。CSS 指令语法仍然会高亮。当前的 VS Code 主题必须启用语义高亮。
+
+</details>
+
+### 用代码检查发现问题 \{#turn-diagnostics-into-a-useful-fix\}
+
+ESLint 集成会根据项目定义检查类名。推荐配置启用以下四条规则，规则名统一以 `@master/css/` 开头。
+
+| 规则 | 用途 |
+| --- | --- |
+| `sort-classes` | 统一类名顺序并删除重复项。 |
+| `no-invalid-classes` | 找出语法错误和生成的无效 CSS。 |
+| `no-conflicting-classes` | 报告同一变体作用域内重叠的声明。 |
+| `prefer-canonical-classes` | 优先使用含义和顺序等效的规范写法。 |
+
+另有两条规则需要**显式启用**。
+
+| 规则 | 团队约定 |
+| --- | --- |
+| `no-unapproved-raw-values` | 对由令牌驱动的类名，要求使用令牌或明确允许的原始值。 |
+| `prefer-component-classes` | 一组类名带组合选择器且数量较多时，建议提取为组件。 |
+
+自动修复可处理排序、规范写法替换和被完全覆盖的类名。ESLint 默认忽略未知类名；[`master-css lint` 会列出这些类名和可用的写法](/blog/master-css-v2-3#names-that-generate-no-css)。原始值和组件相关的规则需要由作者判断如何处理。
+
+<ReleaseIllustration name="tools" />
+
+对 `p-md p-lg`，工具会报告 `p-lg` 被覆盖并保留 `p-md`。**HTML 中类名的顺序不决定 CSS 优先级。** 声明只部分重叠时，仍需要人工审查。代码检查通过后，仍需验证浏览器支持和显示效果。配置方式和规则选项请参阅[代码检查](/guide/code-linting)。
+
+### 把项目上下文提供给 AI \{#give-ai-tools-the-same-project-context\}
+
+本地 Master CSS MCP 服务器让编程代理也能读取这些项目定义。它可以查询令牌和工具类、查看生成的 CSS、运行代码检查并预览修复。应用预览中的修复时，服务器会核对相关文件是否仍与生成预览时的源文件一致。
+
+<ReleaseIllustration name="mcp" />
+
+连接支持本地 stdio MCP 的客户端，例如 [Codex](https://developers.openai.com/codex/mcp/)、[Claude Code](https://code.claude.com/docs/en/mcp)、[Cursor](https://cursor.com/docs/mcp) 或 [Gemini CLI](https://geminicli.com/docs/tools/mcp-server/)。配置项目根目录并确认加载的工作区，工具权限由客户端管理。
+
+参阅[语言服务](/guide/language-service)和 [AI 编程工作流](/guide/ai-coding#connect-the-mcp-server)，让编辑器和编程代理都能使用项目定义。
+
+## 做出自己的风格 \{#make-something-that-feels-like-yours\}
+
+从一个组件开始。给它加一个状态，为一个共用值命名，再看看生成的结果。等遇到下一个实际需求，再决定哪些样式值得复用。
+
+感谢每一位测试 Master CSS、报告问题或分享作品的人。2.0 的成形离不开你们的参与。
+
+[安装 Master CSS](/guide/installation)，跟着[语法教程](/guide/syntax-tutorial)做出第一个界面。
+
+如果 Master CSS 对你有帮助，欢迎[在 GitHub 上给它一颗星](https://github.com/master-co/css)，让更多开发者发现它。

@@ -1,0 +1,100 @@
+---
+title: "搭配 Vite 使用 Master CSS：选择 CSS 生成时机"
+description: "交互式 Vite 应用通常只需要一份静态样式表。看看 Master CSS 在源代码、构建后的 HTML 和 DOM 中各能找到哪些类名，以及何时该换用其他模式。"
+figures:
+  "BlogIllustration:vite-coverage":
+    title: "同一个应用，三组类名"
+    alt: "静态模式能看到源代码中的两种变体；预渲染模式在空的 HTML 挂载点中一个也看不到；运行时模式看到的是已连接的蓝色按钮。"
+    caption: "对于同一个客户端渲染的应用，这三种输入都可以用来生成 CSS。切换类名可以复用已有的静态 CSS；空的 HTML 挂载点无法提供按钮的初始规则。"
+    description:
+      - title: "源代码 → 静态 CSS"
+        text: "按钮的源代码同时包含 bg-blue 和 bg-neutral。无论当前选中哪种状态，静态模式都会事先生成这两条规则。"
+      - title: "构建后的 HTML → 预渲染 CSS"
+        text: "输出的 HTML 只有一个空的应用挂载点，不含这两个按钮类名，因此预渲染模式不会生成其中任何一条规则。"
+      - title: "已连接的 DOM → 运行时 CSS"
+        text: "浏览器首次渲染时，会把带有 bg-blue 的按钮连接到 DOM，运行时模式随即生成这条规则；之后切换到 bg-neutral 时，也会生成对应的规则。"
+---
+
+import ArticleTOC from '@master/internal-site/components/ArticleTOC.astro'
+import BlogIllustration from './components/BlogIllustration.astro'
+
+交互式 Vite 应用不一定需要在浏览器中生成 CSS。按钮可以在两个类名之间切换，而它们的规则早已在静态样式表中。真正的区别在于完整的类名何时能够确定，而不是界面会不会变化。
+
+假设有一个客户端渲染的应用：源代码中有两种按钮颜色，构建后的 HTML 只有一个空的挂载点，浏览器首次渲染时显示一个按钮。这三种输入描述的是同一个应用，但它们提供给 Master CSS 的类名各不相同。
+
+<ArticleTOC data={toc}/>
+
+## 同一个应用，三种输入 \{#one-app-three-inputs\}
+
+从现有的 [Vite 项目设置](/guide/installation/vite)开始，并确保已加载其 CSS 入口。这个小型原生 JavaScript 示例在源代码中保留了两种变体，并用 JavaScript 创建按钮：
+
+```html name=index.html
+<div id="app"></div>
+<script type="module" src="/src/main.js"></script>
+```
+
+```js name=src/main.js
+import './style.css'
+
+const tones = { blue: 'bg-blue', neutral: 'bg-neutral' }
+const button = document.createElement('button')
+let active = false
+
+function update() {
+  button.className = active ? tones.neutral : tones.blue
+  button.textContent = active ? 'Selected' : 'Select'
+}
+
+button.addEventListener('click', () => {
+  active = !active
+  update()
+})
+update()
+document.getElementById('app').append(button)
+```
+
+源代码包含 `bg-blue` 和 `bg-neutral`，HTML 文件则两个都没有，因为这时 JavaScript 还没有创建按钮。浏览器运行入口模块后，已连接的按钮带有 `bg-blue`；点击后会变为 `bg-neutral`。
+
+<BlogIllustration id="vite-coverage" />
+
+图中展示了四种渲染模式使用的三种输入。`static` 读取源代码，`prerender` 读取构建输出的 HTML，`runtime` 观察已连接的 DOM，`progressive` 则结合 HTML 和 DOM 两种输入。
+
+## 静态 CSS 也能覆盖动态界面 \{#static-css-can-cover-a-changing-interface\}
+
+使用默认的 `masterCSS()` 插件配置时，扫描器会在 `src/main.js` 中找到这两个完整的字符串。虽然按钮同一时间只带有其中一个类名，生成的样式表却包含两条规则。点击只是切换匹配哪一条已有的规则，不会要求 Master CSS 生成 CSS。
+
+这种方式适合尺寸选项、状态标签、导航选中状态等有限的状态。请在映射表中保留完整的 class 字符串。如果改用 `` `bg-${tone}` `` 拼接，源代码中就找不到这些类名了：扫描器不会执行插值来推算可能的结果。完整类名的写法，以及如何显式添加例外的源文件，请参阅[扫描类名](/guide/scanning-and-pruning)。
+
+CSS 是否可用与应用是否渲染是两回事。如果在这个示例中禁用 JavaScript，静态样式表仍然存在，按钮却不会出现，因为它是由应用代码创建的。Master CSS 的静态模式并不保证客户端渲染的应用在没有 JavaScript 时也能工作。
+
+## 空的挂载点不是渲染好的页面 \{#an-empty-mount-point-is-not-a-rendered-page\}
+
+Vite 的常规[生产构建](https://vite.dev/guide/build.html)以 `index.html` 为默认入口。Master CSS 的预渲染模式处理构建输出的 HTML，不会运行应用入口来把挂载点变成按钮。
+
+使用 `masterCSS({ mode: 'prerender' })` 时，这个示例的 HTML 中没有任何按钮类名，因此两种按钮颜色都没有生成的规则。浏览器之后可以创建按钮，但预渲染模式不提供 Master CSS 运行时，无法生成缺少的规则。
+
+当构建输出的 HTML 确实包含内容时，预渲染模式才有用。如果 HTML 中已经有 `<button class="bg-blue">Select</button>`，Master CSS 就能据此生成蓝色的类规则。如果 neutral 变体只在点击后才出现，它仍然需要其他 CSS 来源。由框架负责生成 HTML 时，请使用[对应框架的集成](/guide/installation#integrations)。
+
+## 按已连接的类名在浏览器生成规则 \{#browser-generation-follows-connected-classes\}
+
+使用 `masterCSS({ mode: 'runtime' })` 时，运行时会观察已连接的按钮并生成蓝色规则。点击引入 neutral 类名时，也会生成相应的规则。最后一个使用某条规则的元素不再使用它之后，这条规则仍可能留在缓存中；跟踪已连接的使用情况，并不保证立即移除 CSS。
+
+这种方式可以处理首次在浏览器中出现的完整类名，例如可视化编辑器中的输入。但这样一来，生成的样式也要依赖运行时启动。对于上面有限的映射表，静态模式已经覆盖两种状态，不需要这项依赖。
+
+<a id="one-plugin-four-rendering-modes"></a>
+
+## 渐进式渲染适用的场景 \{#where-progressive-rendering-helps\}
+
+渐进式模式把根据输出的 HTML 生成的 CSS，与浏览器对后续类名的支持结合起来。它与预渲染模式有相同的 HTML 边界：空的挂载点无法提供按钮的初始规则。这种情况下，应用代码创建按钮之后，仍要由浏览器生成这些规则。
+
+如果 HTML 已经覆盖初始界面，而且之后确实会出现其他类名，这种组合就很有用。初始生成的 CSS 随文档一起到达；页面水合清单让运行时在引擎尚未加载时也能跟踪已覆盖的类名。清单之外的类名会启动引擎。完整的模式比较、水合行为和失败条件，请参阅[渲染模式指南](/guide/rendering-modes)。
+
+这个机制决定了 CSS 何时可用，但不能说明绘制时间有所改善，也不能说明总下载量更小；这些取决于具体应用，需要实际测量。
+
+## 更换模式前，先验证输入 \{#verify-the-input-before-changing-modes\}
+
+为这个示例执行生产构建，然后比较输出的 HTML 与实时 DOM。HTML 中应仍是空的挂载点；JavaScript 运行后，DOM 中应出现按钮。在静态模式下，请检查页面链接的生成样式表是否同时包含 `.bg-blue` 和 `.bg-neutral`，再点击按钮，确认两种状态都有样式。
+
+评估预渲染或渐进式模式时，请查看响应中的 `style#master-css`，确认其中有应用实际使用的类名及其规则。请检查响应源代码，不要只看实时 DOM，因为浏览器生成的规则可能会掩盖初始覆盖的缺失。仅凭开发环境中的表现，不能证明生产环境的交付正确。
+
+如果源代码中能找到的类名已经够用，就继续使用静态模式。改用其他输入，应当是因为它包含源代码无法提供的信息；然后还要验证所选的生命周期确实提供了这些信息。安装方法见 [Vite 指南](/guide/installation/vite)，各渲染模式的契约见[渲染模式](/guide/rendering-modes)。

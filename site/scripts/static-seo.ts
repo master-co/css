@@ -2,6 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { parseFragment } from 'parse5'
 import { defaultLocale, locales } from '../i18n/config.ts'
+import { localesOf } from '../i18n/sections.ts'
 import type { SearchCopy } from '../i18n/search-copy.ts'
 import { dateOf, type PageDates } from './page-dates'
 import { renderSitemap } from './sitemap'
@@ -38,6 +39,22 @@ function trailOf(page: PublishedPage, published: ReadonlyMap<string, PublishedPa
         const ancestor = published.get(route)
         return ancestor ? [{ name: ancestor.title, item: ancestor.href }] : []
     })
+}
+
+const textOf = (html: string) => {
+    const read = (node: any): string => node.value ?? (node.childNodes ?? []).map(read).join('')
+    return read(parseFragment(html)).replace(/\s+/g, ' ').trim()
+}
+
+/** The day and the people a post's own header states. */
+export function bylineOf(html: string) {
+    const header = /<header class="blog-article-masthead\b[\s\S]*?<\/header>/.exec(html)?.[0]
+    if (!header) return
+    const authors = [...header.matchAll(/<(?:a|span)\b([^>]*class="blog-article-author"[^>]*)>[\s\S]*?<span>([^<]*)<\/span>/g)].map(([, attributes, name]) => {
+        const url = /\bhref="([^"]+)"/.exec(attributes)?.[1]
+        return { name: textOf(name), ...url && { url } }
+    })
+    return { authors, published: /<time datetime="(\d{4}-\d{2}-\d{2})/.exec(header)?.[1] }
 }
 
 /** The document title and description only: the heading, navigation and social card keep the page's own words. */
@@ -96,7 +113,8 @@ export async function finalizeSeo(outDir: string, origin: string, files: string[
         groups.get(identity)!.set(locale, href)
         if (!inventory.has(path.join(outDir, prefix, 'llms.txt'))) throw new Error(`${file}: missing ${prefix}/llms.txt`)
 
-        const markdown = /^\/(?:guide|learn-css|reference)(?:\/|$)|^\/benchmarks$/.test(identity)
+        const post = /^\/blog\/./.test(identity)
+        const markdown = post || /^\/(?:guide|learn-css|reference)(?:\/|$)|^\/benchmarks$/.test(identity)
         let title = 'Master CSS'
         if (markdown) {
             const filename = path.join(outDir, pathname + '.md')
@@ -104,15 +122,21 @@ export async function finalizeSeo(outDir: string, origin: string, files: string[
             const firstHeading = /^# ([^\r\n]+)/.exec(await readFile(filename, 'utf8'))?.[1].trim()
             if (!firstHeading) throw new Error(`${filename}: missing Markdown title`)
             title = firstHeading
+        } else if (identity === '/blog') {
+            title = textOf(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(html)?.[1] ?? '')
+            if (!title) throw new Error(`${file}: missing blog heading`)
         }
+        const byline = post ? bylineOf(html) : undefined
+        if (post && !(byline?.published && byline.authors.length)) throw new Error(`${file}: a post states its date and authors`)
         const content = (name: string) => tags.find(tag => tag.name === name || tag.property === name)?.content
         const source = content('og:image')
         const image = source ? new URL(source, origin) : undefined
         const size = image && await sizeOf(image)
         const graph = Object.entries({
             'og:url': href,
-            'og:type': /^\/(?:guide|learn-css)\//.test(identity) ? 'article' : 'website',
+            'og:type': /^\/(?:guide|learn-css)\//.test(identity) || post ? 'article' : 'website',
             'og:locale': graphLocales[locale],
+            ...byline?.published && { 'article:published_time': byline.published },
             ...size && { 'og:image:width': String(size.width), 'og:image:height': String(size.height) }
         }).filter(([key]) => !tags.some(tag => tag.property === key))
             .map(([key, value]) => `<meta property="${key}" content="${attribute(value)}">`).join('')
@@ -122,14 +146,17 @@ export async function finalizeSeo(outDir: string, origin: string, files: string[
         const date = dateOf(dates, identity, locale)
         if (date) modified.set(href, date)
         published.set(pathname, { file, href, prefix, identity, title, markdown, graph, facts: {
-            origin, url: href, title, locale, version, modified: date, image: image?.href,
+            origin, url: href, title, locale, version, modified: date, image: image?.href, ...byline,
             description: search?.description ?? content('description') ?? '',
-            kind: identity === '/' ? 'home' : /^\/(?:guide|learn-css|reference)$/.test(identity) ? 'overview' : 'article'
+            kind: identity === '/' ? 'home' : post ? 'post' : identity === '/blog' ? 'blog' : /^\/(?:guide|learn-css|reference)$/.test(identity) ? 'overview' : 'article'
         } })
     }
 
     for (const page of published.values()) {
-        const data = JSON.stringify(structuredData({ ...page.facts, trail: trailOf(page, published) })).replaceAll('<', '\\u003c')
+        const posts = page.facts.kind === 'blog' ? [...published.values()].filter(({ prefix, facts }) => prefix === page.prefix && facts.kind === 'post')
+            .map(({ facts }) => ({ headline: facts.title, url: facts.url, datePublished: facts.published }))
+            .sort((a, b) => b.datePublished!.localeCompare(a.datePublished!)) : undefined
+        const data = JSON.stringify(structuredData({ ...page.facts, posts, trail: trailOf(page, published) })).replaceAll('<', '\\u003c')
         const links = [
             // Lets a result show the page's image at full size.
             '<meta name="robots" content="max-image-preview:large">',
@@ -150,7 +177,7 @@ export async function finalizeSeo(outDir: string, origin: string, files: string[
 export function markdownCanonicalHeaders(origin: string) {
     return locales.flatMap(locale => {
         const prefix = locale === defaultLocale ? '' : '/' + locale
-        return ['/guide', '/guide/*', '/learn-css', '/learn-css/*', '/reference', '/reference/*', '/benchmarks'].flatMap(route => [
+        return ['/guide', '/guide/*', '/learn-css', '/learn-css/*', '/reference', '/reference/*', '/benchmarks', ...localesOf('/blog').includes(locale) ? ['/blog/*'] : []].flatMap(route => [
             `${prefix}${route}.md`,
             `  Link: <${origin}${prefix}${route.replace('*', ':splat')}>; rel="canonical"`
         ])

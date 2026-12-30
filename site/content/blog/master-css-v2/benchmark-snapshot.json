@@ -1,0 +1,50 @@
+{
+  "generatedAt": "2026-11-04T17:34:57.677Z",
+  "source": "https://github.com/master-co/css/blob/4ef3419425159c01dfadc2026a7e0b43848e4312/benchmarks/docs-page-css-size/snapshot.json",
+  "sha256": "4345b1292fa7a759cfdb710f593efe8efe768111fda8b570d0958c304d7340e9",
+  "releaseBuildSource": "https://github.com/master-co/css/releases/download/v2.0.0/site-main-6bf9adc4432b67e62613caea59d3b554711b4d54.manifest.json",
+  "pages": [
+    {
+      "name": "Tailwind CSS",
+      "url": "https://tailwindcss.com/docs/installation/using-vite",
+      "rawBytes": 657703,
+      "brotliBytes": 58360
+    },
+    {
+      "name": "Next.js",
+      "url": "https://nextjs.org/docs",
+      "rawBytes": 479904,
+      "brotliBytes": 61449
+    },
+    {
+      "name": "Bootstrap",
+      "url": "https://getbootstrap.com/docs/5.3/getting-started/introduction/",
+      "rawBytes": 293950,
+      "brotliBytes": 32607
+    },
+    {
+      "name": "Material UI",
+      "url": "https://mui.com/material-ui/getting-started/",
+      "rawBytes": 277436,
+      "brotliBytes": 27052
+    },
+    {
+      "name": "Vue.js",
+      "url": "https://vuejs.org/guide/introduction",
+      "rawBytes": 186308,
+      "brotliBytes": 33436
+    },
+    {
+      "name": "Angular",
+      "url": "https://angular.dev/overview",
+      "rawBytes": 151849,
+      "brotliBytes": 23346
+    },
+    {
+      "name": "Master CSS",
+      "url": "https://css.master.co/guide",
+      "rawBytes": 110404,
+      "brotliBytes": 24506
+    }
+  ]
+}

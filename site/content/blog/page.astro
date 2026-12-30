@@ -1,0 +1,64 @@
+---
+import '@master/internal-site/styles/blog-materials.css'
+import '@master/internal-site/styles/blog.css'
+import '~/site/styles/blog.css'
+import '~/site/styles/blog-line-breaks.css'
+import Footer from '@master/internal-site/components/Footer.svelte'
+import Link from '@master/internal-site/components/Link.svelte'
+import TitleLines from '@master/internal-site/blog/article/title-lines.astro'
+import { createPageMetadata } from '@master/internal-site/factories/create-page'
+import { siteOf } from '@master/internal-site/astro/site-context'
+import { formatDate } from '@master/internal-site/common/locales.js'
+import dictionaries from '~/site/dictionaries'
+import { footerProps } from '~/site/navigation'
+import localizedPosts from '~/site/.categories/blog-localized.json'
+import type { BlogPost } from '~/site/scripts/blog-posts'
+import Specimen from './components/Specimen.astro'
+import { specimens } from './specimens'
+import metadata from './metadata'
+
+/** The blog's index: every post, newest first, on the shared site's timeline. */
+export const documentStyles = false
+export const generateMetadata = createPageMetadata(metadata, dictionaries)
+
+const { locale, t } = siteOf(Astro)
+const posts = (localizedPosts as Record<string, BlogPost[]>)[locale]
+// The timeline names each year once, beside its posts; a post shows its day, and its full date is still read.
+const years = Object.entries(Object.groupBy(posts, post => post.date.slice(0, 4))).sort(([a], [b]) => b.localeCompare(a))
+const day = (value: string) => formatDate(value, locale, { year: undefined })
+const slug = (post: BlogPost) => post.pathname.split('/').at(-1)!
+---
+
+<main class="blog-index blog-materials">
+  <header class="blog-masthead blog-rails">
+    <h1 class="blog-hatch-text blog-masthead-title">{t('Blog')}</h1>
+    <p class="blog-masthead-lead">{t('What each release adds, and how Master CSS works.')}</p>
+  </header>
+  {years.map(([year, entries]) => (
+    // A year is a heading, not a landmark: a long archive would otherwise list one region per year.
+    <section class="blog-rails blog-rails-rule blog-year">
+      <h2 class="blog-year-label">{year}</h2>
+      {/* Preserve WebKit list semantics when list-style is none. */}
+      <ol class="blog-year-posts" role="list">
+        {entries!.map(post => (
+          <li class="blog-entry">
+            {post === posts[0] && <span class="blog-entry-signal blog-signal" aria-hidden="true" />}
+            <Link href={post.pathname} class="blog-entry-link blog-marks" aria-labelledby={`post-${slug(post)}`} aria-describedby={`post-${slug(post)}-date post-${slug(post)}-category post-${slug(post)}-description`}>
+              <span class="blog-entry-meta">
+                <time id={`post-${slug(post)}-date`} datetime={post.date}><span aria-hidden="true">{day(post.date)}</span><span class="sr-only">{formatDate(post.date, locale)}</span></time>
+                <span id={`post-${slug(post)}-category`}>{t(post.category!)}</span>
+              </span>
+              <h3 id={`post-${slug(post)}`} class="blog-entry-title"><TitleLines title={post.title} class="blog-title-half" /></h3>
+              <p id={`post-${slug(post)}-description`} class="blog-entry-description">{post.description}</p>
+              {post.cover
+                ? <img class="blog-entry-cover" src={post.cover.src} alt="" width={post.cover.width} height={post.cover.height} loading="lazy" decoding="async" />
+                : specimens[slug(post)] && <Specimen {...specimens[slug(post)]} />}
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+  <div class="blog-rails-rule blog-timeline-end" aria-hidden="true" />
+</main>
+<Footer client:load {...footerProps} class="app-wrapper" />

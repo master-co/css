@@ -3,8 +3,8 @@ import { readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { readPublicEnv } from '../utils/public-env.js'
-import { organizationRedirects, legacyDesignAssets } from './organization-redirects'
-import { legacyDocsRedirects } from './legacy-docs-redirects'
+import { legacyDesignAssets } from './organization-redirects'
+import { siteRedirects } from './site-redirects'
 import { finalizeSeo, markdownCanonicalHeaders } from './static-seo'
 import { readPageDates } from './page-dates'
 import { stabilizeIslandIds } from './stable-island-ids'
@@ -63,15 +63,7 @@ async function writeHeaders() {
 }
 
 async function writeRedirects() {
-    await writeFile(path.join(outDir, '_redirects'), [
-        ...organizationRedirects(),
-        ...legacyDocsRedirects(),
-        '/en/* /:splat 301',
-        '/en / 301',
-        // Pages cannot proxy another origin; redirect so CDN files are never served from this origin.
-        '/cdn/* https://cdn.jsdelivr.net/npm/@master/:splat 302',
-        ''
-    ].join('\n'), 'utf8')
+    await writeFile(path.join(outDir, '_redirects'), siteRedirects().join('\n') + '\n', 'utf8')
     const legacy = legacyDesignAssets()
     if (legacy) {
         await writeFile(path.join(outDir, '_worker.js'), legacy.worker, 'utf8')

@@ -1,0 +1,99 @@
+---
+title: "Master CSS 2.2：现代原生 CSS 按原样编译"
+description: "容器查询列表、在浏览器中计算的自定义属性名称、inherit() 和比例算式，现在都会原样通过编译器，它们读取的令牌也会一并交付。"
+figures:
+  "BlogIllustration:computed-names":
+    title: "构建时交付所有候选令牌，由浏览器选出其中一个"
+    alt: "构建时，@theme static 中的 --color-light 和 --color-dark 都会交付，@theme 中的 --color-unused 则被裁剪。在浏览器中，--mode 设为 dark 的卡片计算出 --color-dark 这个名称，并读取该令牌。"
+    caption: "在浏览器完成计算之前，名称是未知的，因此构建时无法从候选令牌中选择。请在 @theme static 中声明所有候选令牌。"
+    description:
+      - title: "构建"
+        text: "@theme static 会交付 --color-light 和 --color-dark。@theme 中的 --color-unused 没有任何地方读取，因此被裁剪。"
+      - title: "浏览器"
+        text: "卡片把 --mode 设为 dark，所以 ident(\"--color-\" var(--mode)) 会成为 --color-dark，卡片使用黑色。"
+---
+
+import BlogIllustration from './components/BlogIllustration.astro'
+
+Master CSS 2.2 让更多现代 CSS 按你编写的原样通过编译器。容器查询列表、在浏览器中计算的自定义属性名称以及 `inherit()`，过去可能被拒绝、被改写，或拿不到它们读取的令牌。现在编译器会完整保留这些写法，同时仍然只交付页面实际用到的令牌。如果某个配方永远无法生成类，现在构建会失败并给出明确的错误，不再悄无声息地失效。
+
+## 容器查询列表 \{#container-query-lists\}
+
+原生 `@container` 规则可以列出多个查询。只要其中任一查询成立，规则就会生效，并且每个查询各自选择自己的容器。Master CSS 2.2 会编译这类列表，并逐项展开自定义容器：
+
+```css
+@custom-container --roomy (width >= 40rem);
+@custom-container --wide style(--layout: wide);
+
+@container card (--roomy), (--wide) {
+  .card-body { display: grid; grid-template-columns: 1fr 1fr; }
+}
+```
+
+浏览器收到的是普通的查询列表：
+
+```css
+@container card (width >= 40rem), style(--layout: wide) {
+  .card-body { display: grid; grid-template-columns: 1fr 1fr; }
+}
+```
+
+类后缀仍然只接受单个简单查询，因此查询列表请写在样式表中。像 `@container(card_width>30em,style(--large:true))` 这样的类查询会报告 `MASTER_QUERY_REQUIRES_CSS`。定义如何展开，请参阅 [`@custom-container`](/reference/directives/queries#custom-container)。
+
+## 计算得出的令牌名称 \{#computed-token-names\}
+
+`var()` 可以读取由浏览器通过 `ident()`、`var()` 或 `attr()` 计算名称的自定义属性。编译器会原样保留这些值，并保留用于计算名称的变量，例如 `--mode`。由于编译器无法知道浏览器最终会选中哪个令牌，请在 `@theme static` 中声明所有候选令牌：
+
+```css
+@theme static { --color-light: white; --color-dark: black; }
+@theme { --color-unused: orange; }
+
+.card { --mode: dark; color: var(ident("--color-" var(--mode))); }
+```
+
+<BlogIllustration id="computed-names" />
+
+两个候选令牌都会交付，`--color-unused` 仍被裁剪；在元素上设置 `--mode: light` 即可切换颜色，无需重新编译。
+
+浏览器支持仍处于起步阶段。在我们的测试中，目前只有 WebKit 会计算这类名称。其他浏览器在解析样式表时会忽略这条声明，所以如果结果很重要，请在它前面先声明一个普通值：
+
+```css
+.card { --mode: dark; color: black; color: var(ident("--color-" var(--mode))); }
+```
+
+完整规范请参阅[计算得出的令牌名称](/reference/directives/theme#computed-token-names)。
+
+## 通过 `inherit()` 读取的令牌 \{#tokens-read-through-inherit\}
+
+`inherit()` 会从父元素读取自定义属性。过去只在 `inherit()` 中被引用的令牌会被裁剪，因此始终使用回退值。Master CSS 2.2 会把这些引用计为依赖：
+
+```css
+@theme { --spacing-base: 16px; }
+@theme inline { --spacing-card: calc(inherit(--spacing-base, 0px) + 4px); }
+```
+
+`p-card` 会输出 `padding: calc(inherit(--spacing-base, 0px) + 4px)`，并交付 `--spacing-base`。使用 `inline` 时，在支持 `inherit()` 的浏览器中，每个使用该类的元素都会从自己的父元素读取值。请参阅 [`@theme inline`](/reference/directives/theme#theme-inline)。
+
+## 查询保留比例算式 \{#ratio-math-stays-in-queries\}
+
+编译器过去会把 `@media (aspect-ratio > calc(-1))` 输出为 `@media (aspect-ratio > -1)`。负数不是有效的比例，而这个算式是有效的，因此浏览器不一定会以相同方式判断这两个查询。现在查询会保留你编写的比例算式。像 `calc(1)` 这样的正值算式仍会折叠为 `1`，因为折叠不会改变任何结果。
+
+## 配方会报告无法解析的名称 \{#recipes-report-names-that-cannot-resolve\}
+
+在 `@utility` 中，`ident()` 会在构建时根据配方展开处绑定的参数静态折叠。如果配方中的 `ident()` 读取的是其他内容，例如原生的 `--mode` 变量，它就永远无法生成类。2.2 版本会将其报告为编译错误：
+
+```css
+/* error: ident() in tone requires static strings, identifiers, integers or parameters */
+@utility tone { color: var(ident("--color-" var(--mode))); }
+
+/* tone(dark) generates color: var(--color-dark) */
+@utility tone(--mode) { color: var(ident("--color-" var(--mode))); }
+```
+
+请把名称作为参数传入，或像前面那样在原生规则中计算。定义了这类配方的项目现在会构建失败。不过这个配方原本就不会生成任何 CSS，所以改写或删除它都不会改变输出。
+
+## 升级 \{#upgrade\}
+
+请一起更新所有 `@master/css` 软件包。[最新版本](/blog/master-css-v2-3)已包含本文介绍的所有内容。类语法、配置、manifest 格式和层顺序都没有变化。
+
+Master CSS 使用 Lightning CSS 优化原生 CSS，而 Lightning CSS 目前还无法解析容器查询列表和计算得出的名称。编译器会保护这些值，同时照常优化样式表的其余部分。这两项限制都已在上游跟踪：[parcel-bundler/lightningcss#1210](https://github.com/parcel-bundler/lightningcss/issues/1210) 和 [parcel-bundler/lightningcss#1442](https://github.com/parcel-bundler/lightningcss/issues/1442)。

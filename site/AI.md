@@ -10,13 +10,13 @@ The `site` workspace owns the public Master CSS documentation site, examples ren
 
 - Master owns reusable site navigation, layouts, contexts, MDX rendering, page factories, fonts, artwork and document/demo presentation in `@master/internal-site`. Master UI owns reusable controls, UI tokens and component contracts; the site package consumes them. Master Design owns the visual and interaction guidelines behind those components.
 - Consume an exact published package version. Edit the source in the Master repository and validate a packed consumer before upgrading; do not copy shared implementation back into this repository or use a cross-repository source submodule.
-- Product guides, generated reference, semantic examples, real benchmark inputs, preparation adapters and homepage composition remain here. Master owns organization Blog articles and `/brand`. Retired `/design-system` routes use the shared legacy route manifest; enable their production cutover only after verifying the destination pages.
-- Reusable `ui-*` controls and `--ui-*` token contracts belong to Master UI; document/demo presentation belongs to `@master/internal-site`. Import styles at their owning boundary. Do not copy either implementation into this product or introduce a second control/token vocabulary.
+- Product guides, Blog articles, generated reference, semantic examples, real benchmark inputs, preparation adapters and homepage composition remain here. Master owns `/brand`. Retired `/design-system` routes use the shared legacy route manifest; enable their production cutover only after verifying the destination pages.
+- Reusable `ui-*` controls and `--ui-*` token contracts belong to Master UI; document/demo presentation belongs to `@master/internal-site`. Import styles at their owning boundary. Do not copy either into this product or introduce a second control/token vocabulary.
 - Shared skills are distributed by `@master/internal-skills`. Run `skills:sync` explicitly and commit the managed files and hash lock. Keep Master CSS-specific extensions in their own skill directories.
 
 ## Owns
 
-- Public guide/reference content and product-specific examples under `site/content`.
+- Public guide/reference/blog content and product-specific examples under `site/content`.
 - Product data, navigation, dictionaries, preparation and export adapters.
 - Homepage composition and Master CSS semantic/benchmark demonstrations.
 - Consumer configuration in `site.config.ts` and Cloudflare/Astro build settings.
@@ -58,7 +58,7 @@ The site is an Astro static build (`astro.config.ts`, output `site/out`). Astro 
 - Guide pages: `site/content/guide/<slug>/{metadata.ts,page.astro,content.mdx}` plus optional `components/`.
 - Example iframe pages: `site/content/examples/<slug>/`.
 - Demo images: `site/assets/images/<guide-or-feature>/`.
-- Master owns the organization brand handbook and the Master CSS identity page at `https://master.co/brand/master-css`. Visual and interaction guidelines belong to Master Design; reusable controls belong to Master UI. Product token values and CSS semantics remain in Reference.
+- Master owns the brand handbook and the Master CSS identity page at `https://master.co/brand/master-css`. Visual and interaction guidelines belong to Master Design; reusable controls belong to Master UI. Product token values and CSS semantics remain in Reference.
 - Category data is generated; run `bun run --filter site prepare-app` when adding or renaming pages.
 
 ## Risk Areas
@@ -124,7 +124,7 @@ An illustration must pass both explanatory and visual review: matching design to
 
 ### Current documentation and migration ownership
 
-Public Guide, Reference, Blog, examples and package READMEs describe current behavior only. Describe supported syntax directly; never mention retired syntax, retired API names or version history. Migration Guide covers converting external styling systems. General article bodies do not link to Migration Guide; navigation, catalogs and search may expose it.
+Public Guide, Reference, Blog, examples and package READMEs describe current behavior only; Blog release articles are the exception. Describe supported syntax directly; never mention retired syntax, retired API names or version history. Migration Guide covers converting external styling systems. General article bodies do not link to Migration Guide; navigation, catalogs and search may expose it.
 
 MCP Guide and README may list `migrate-to-mastercss` and its purpose of converting external styling systems to current Master CSS. Keep its instructions, examples and comparisons in Migration Guide. Ordinary CSS diffs, fix previews and class-to-generated-CSS teaching remain valid. Preserve native CSS concepts and current failure conditions; do not ban words such as “before”, “after” or “removed” indiscriminately.
 

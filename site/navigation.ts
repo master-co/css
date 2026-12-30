@@ -23,7 +23,7 @@ export const primaryNavs = [
   { name: 'Learn CSS', href: '/learn-css', Icon: IconBookOpen },
   { name: 'Reference', fullName: 'Reference', href: '/reference', Icon: IconFileText },
   { name: 'UI', href: 'https://ui.master.co', Icon: IconComponent },
-  { name: 'Blog', href: 'https://master.co/blog', Icon: IconWriting },
+  { name: 'Blog', href: '/blog', Icon: IconWriting },
 ] satisfies AppNavItem[]
 
 export const communityNavs = [
@@ -48,7 +48,7 @@ export const footerNavGroups = [
     name: 'Resources',
     links: [
       { name: 'Master UI', href: 'https://ui.master.co' },
-      { name: 'Blog', href: 'https://master.co/blog' },
+      { name: 'Blog', href: '/blog' },
       { name: 'Brand', href: 'https://master.co/brand/master-css' },
     ]
   },
