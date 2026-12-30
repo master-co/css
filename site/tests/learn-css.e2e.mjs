@@ -486,6 +486,31 @@ test('a rotation changes the axis without losing the translation', async () => {
   }
 })
 
+test('the select button names the current choice even without selectedcontent text', async () => {
+  const page = await browser.newPage({ viewport: { width: 320, height: 780 }, reducedMotion: 'reduce' })
+  try {
+    for (const [locale, slug] of [['tw', 'animation'], ['ko', 'grid-template-columns'], ['tw', 'flex-shrink']]) {
+      await page.goto(origin + '/' + locale + '/learn-css/' + slug, { waitUntil: 'domcontentloaded' })
+      await page.evaluate(() => document.documentElement.style.setProperty('font-size', '200%', 'important'))
+      const select = page.locator('[data-experiment="' + slug + '"] select:enabled')
+      await select.waitFor()
+      await expect(select).toHaveAccessibleName(/\S/)
+      const button = select.locator(':scope > button')
+      // Older parsers can discard the entire button inside a native select.
+      const hasButton = await button.count() > 0
+      if (await page.evaluate(() => CSS.supports('appearance: base-select'))) assert.ok(hasButton, slug)
+      for (const index of [0, 1, 0]) {
+        if (index !== await select.evaluate(el => el.selectedIndex)) await select.selectOption({ index })
+        const choice = await select.locator('option:checked').textContent()
+        assert.ok(choice?.trim(), slug)
+        if (hasButton) await expect(button).toHaveAttribute('aria-label', choice)
+      }
+    }
+  } finally {
+    await page.close()
+  }
+})
+
 test('long choices wrap in the open list without shifting the preview at 200% text size', async () => {
   const page = await browser.newPage({ viewport: { width: 320, height: 780 }, reducedMotion: 'reduce' })
   try {
