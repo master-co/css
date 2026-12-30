@@ -62,6 +62,13 @@ test('inserts at the end of a head whose closing tag is omitted', () => {
   expect(render('<html class="block">')).toBe(`<html class="block"><head>${style}</head>`)
 })
 
+test('inserts nothing inside a closing tag that holds more than its name', () => {
+  expect(render('<html><head><title>x</title ></head\n><body class="block"></body></html>'))
+    .toBe(`<html><head><title>x</title >${style}</head\n><body class="block"></body></html>`)
+  expect(render('<html><head><script></script ><style id="master-css">.old{}</style\n></head><body class="block"></body></html>'))
+    .toBe(`<html><head><script></script >${style.replace('</style>', '</style\n>')}</head><body class="block"></body></html>`)
+})
+
 test('fills placeholders in place and is idempotent', () => {
   const placeholder = '<STYLE nonce=abc id=master-css>.old{}</STYLE >'
   const page = `<html><head>${placeholder}<title>x</title></head><body class=block></body></html>`

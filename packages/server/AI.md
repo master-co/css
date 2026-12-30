@@ -35,7 +35,7 @@ session, and live CSS state are internal.
 - `src/render-html.ts`
 - `src/html-render-session.ts`
 - `src/create-server-renderer.ts`
-- `src/parse-html.ts`, `src/source-handler.ts`, `src/source-edits.ts` (internal)
+- `src/parse-html.ts`, `src/html-parser.ts`, `src/source-handler.ts`, `src/source-edits.ts` (internal)
 
 ## Risk Areas
 
@@ -51,6 +51,7 @@ session, and live CSS state are internal.
 - Keep CSS generation semantics in the engine.
 - Preserve sorted CSS output.
 - Update existing `style#master-css` instead of injecting duplicates.
+- Take positions from `src/html-parser.ts`: htmlparser2 ends a closing tag at its name, so the token after `</title >` would start inside the tag.
 - Edit the page source by offsets and never reserialize it: htmlparser2 follows neither the CDATA, script-escaping nor optional-tag rules of browsers, so a serialized page can differ from the authored DOM.
 - Insert into the document's own `<head>`, or after the doctype when a page has neither `<html>` nor `<head>`.
 - Replace the parser only for a demonstrated need.

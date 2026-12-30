@@ -25,7 +25,10 @@ export default class SourceHandler extends DomHandler {
   private position!: ParserPosition
   private unfinishedTagStart: number | undefined
 
-  constructor(private readonly onElement: (element: Element, source: SourceElement | undefined) => void) {
+  constructor(
+    private readonly indexOfTagEnd: (index: number) => number,
+    private readonly onElement: (element: Element, source: SourceElement | undefined) => void
+  ) {
     super(undefined, { withStartIndices: true, withEndIndices: true })
   }
 
@@ -62,7 +65,7 @@ export default class SourceHandler extends DomHandler {
     if (source) {
       source.closed = !implied
       source.contentEnd = this.unfinishedTagStart ?? this.position.startIndex!
-      source.end = implied ? source.contentEnd : this.position.endIndex! + 1
+      source.end = implied ? source.contentEnd : this.indexOfTagEnd(this.position.endIndex!) + 1
     }
     super.onclosetag()
     this.onElement(element, source)

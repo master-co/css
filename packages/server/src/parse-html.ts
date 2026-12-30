@@ -1,8 +1,8 @@
-import { Parser } from 'htmlparser2'
 import type { ChildNode, Element } from 'domhandler'
 import { MASTER_CSS_HYDRATION_MANIFEST_SCRIPT_ID } from '@master/css-schema/hydration-manifest'
 import { MASTER_CSS_RUNTIME_STYLE_ID } from '@master/css-schema/runtime-style'
 import decodeHTML from './decode-html'
+import HTMLParser from './html-parser'
 import { appliesToAllMedia, appliesToDocument, hasAncestor } from './native-stylesheets'
 import SourceHandler, { type SourceElement } from './source-handler'
 
@@ -34,7 +34,12 @@ export default function parseHTML(html: string): ParsedHTML {
   const hydrationScripts: SourceElement[] = []
   const nativeStyleElements: Element[] = []
 
-  const handler = new SourceHandler((element, source) => {
+  const indexOfTagEnd = (index: number) => {
+    const end = html.indexOf('>', index)
+    return end < 0 ? html.length - 1 : end
+  }
+
+  const handler = new SourceHandler(indexOfTagEnd, (element, source) => {
     if (source && element.type === 'tag') {
       documentElements.push(source)
     } else if (source && element.type === 'script') {
@@ -61,9 +66,7 @@ export default function parseHTML(html: string): ParsedHTML {
     }
   })
 
-  new Parser(handler, {
-    decodeEntities: false
-  }).end(html)
+  new HTMLParser(handler, { decodeEntities: false, indexOfTagEnd }).end(html)
 
   // Elements close from the inside out; the document's own ones open first.
   documentElements.sort((a, b) => a.start - b.start)
