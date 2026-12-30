@@ -500,5 +500,6 @@
   "New feature": "新機能",
   "What each release adds, and how Master CSS works.": "各リリースの新機能と、Master CSS の仕組みを紹介します。",
   "Blog: releases and engineering notes - Master CSS": "ブログ：リリース情報と技術記事 - Master CSS",
-  "What each Master CSS release adds, with code to try, and articles on when CSS is generated and how it reaches the page in Vite and Next.js.": "Master CSS の各リリースの新機能をコード例とともに紹介し、Vite と Next.js で CSS がいつ生成され、どのようにページへ届くかを解説します。"
+  "What each Master CSS release adds, with code to try, and articles on when CSS is generated and how it reaches the page in Vite and Next.js.": "Master CSS の各リリースの新機能をコード例とともに紹介し、Vite と Next.js で CSS がいつ生成され、どのようにページへ届くかを解説します。",
+  "Data table": "データ表"
 }

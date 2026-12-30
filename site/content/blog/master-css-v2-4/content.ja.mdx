@@ -4,18 +4,79 @@ description: "ビルド済みの CSS を使うページで、ブラウザーに�
 figures:
   "BlogIllustration:backfill":
     title: "エンジンを読み込むのは、ルールのないクラスだけ"
-    alt: "お知らせには 4 つのクラスがあります。配信済みのスタイルシートには flex、gap-sm、p-md のルールがあるため、何も読み込みません。bg-yellow/.1 にはルールがないため、ページがエンジンを読み込み、エンジンが 2 つ目のスタイルシートにルールを追加します。"
+    alt: "配送のお知らせには 4 つのクラスがあります。配信済みのスタイルシートには flex、gap-sm、p-md のルールがあるため、何も読み込みません。bg-yellow/.1 にはルールがないため、ページがエンジンを読み込みます。エンジンが 2 つ目のスタイルシートにルールを追加し、お知らせの背景が黄色になります。"
     caption: "追加されるスタイルシートには、配信済みのものに足りないルールだけが入ります。ルールのないクラスが現れなければ、エンジンは読み込まれません。"
     description:
       - title: "flex、gap-sm、p-md"
         text: "ビルドしたスタイルシートにルールがあります。何も読み込みません。"
       - title: "bg-yellow/.1"
         text: "どのスタイルシートにもルールがありません。ページがエンジンを読み込み、ルールは別のスタイルシートに入ります。"
+  "ReleaseData:summary":
+    title: "3 つの測定値で見る Master CSS 2.4"
+    alt: "ルールのないクラスが現れるまでのダウンロード量、ストリーミングしたページがヘッダーを表示するまでの時間、条件付きルールを 1 つ追加したときに Chromium がスタイルを再計算する要素数です。"
+    caption: "それぞれの測定方法は、以下の各セクションで説明します。"
+    words:
+      measurement: "測定項目"
+      before: "使わない場合"
+      download: "ルールのないクラスが現れるまでに読み込む JavaScript"
+      downloadNote: "ランタイムでは {runtime} KB"
+      paint: "ストリーミングしたページがヘッダーを表示するまで"
+      paintNote: "まとめて送ると {whole} ms"
+      restyle: "条件付きルールの追加で Chromium がスタイルを再計算する要素数"
+      restyleNote: "2.4 より前は {restyledBefore} 個"
+  "ReleaseData:downloads":
+    title: "Master CSS のためにページがダウンロードする量"
+    alt: "backfill を有効にしたページが最初にダウンロードするのは、小さな監視スクリプトだけです。エンジンとプログラムは、ルールのないクラスが現れて初めてダウンロードします。ランタイムを使うページは、最初にすべてをダウンロードします。"
+    caption: "既定のテーマを使った Vite の本番ビルドの JavaScript とプログラムを、Brotli で圧縮したサイズです。スタイルシートとアプリ自体のコードは含みません。"
+    words:
+      mode: "ページ"
+      contents: "内容"
+      size: "ダウンロード量"
+      static: "static"
+      staticNote: "スタイルシートのみ"
+      backfill: "static と backfill"
+      backfillNote: "監視スクリプト"
+      missing: "ルールのないクラスが現れた後"
+      missingNote: "監視スクリプト、エンジン、プログラム"
+      runtime: "runtime"
+      runtimeNote: "ランタイム、エンジン、プログラム"
+  "ReleaseData:paints":
+    title: "サーバーの処理中に読者が見る画面"
+    alt: "まとめて送ると、すべてのセクションがそろうまでページは空白のままです。ストリーミングすると、ヘッダーがすぐに表示され、各セクションも完成したものから順に表示されます。"
+    caption: "ヘッドレス Chromium 156 で 15 回読み込んだ中央値です。サーバーは同じマシンで動かしました。3 つのセクションは、それぞれ 300、700、1,200 ms 後に完成します。"
+    words:
+      whole: "まとめて送信"
+      streamed: "ストリーミング"
+      part: "ページの部分"
+      header: "ヘッダー"
+      first: "セクション 1"
+      second: "セクション 2"
+      third: "セクション 3"
+      time: "{time} ms"
+  "ReleaseData:restyle":
+    title: "ルールを 1 つ追加したときに Chromium がスタイルを再計算する要素"
+    alt: "条件がスタイルルールの外にあると、Chromium は文書のすべての要素のスタイルを再計算します。条件が中にあると、一致する要素だけを再計算します。"
+    caption: "{elements} 個の要素に、ルールに一致する要素を 1 つ加えた文書です。1 つの点は 100 個の要素を表し、印のある点に一致する要素が含まれます。"
+    words:
+      release: "バージョン"
+      elements: "再計算する要素数"
+      before: "条件が外側"
+      after: "条件が内側"
+  "ReleaseData:updates":
+    title: "文書の要素数とスタイルの更新時間"
+    alt: "どちらのバージョンでも、文書が大きくなるほど時間は延びます。条件がルールの外にあると、約 5 倍の時間がかかります。"
+    caption: "Apple M5 Max のヘッドレス Chromium 156 で、スタイルの更新にかかった CPU 時間です。各サイズで 15 回挿入した中央値を示します。"
+    words:
+      size: "文書の要素数"
+      time: "{time} ms"
 ---
 
 import BlogIllustration from './components/BlogIllustration.astro'
+import ReleaseData from './components/ReleaseData.astro'
 
 Master CSS 2.4 では、ビルド済みの CSS を保ったまま、ブラウザーに初めて現れたクラスにもスタイルを付けられます。HTML をストリーミングするサーバーは、ページの各部分を、その部分に必要な CSS と一緒に送れます。どちらも有効にして初めて働くオプションなので、アップグレードしただけなら出力は変わりません。
+
+<ReleaseData id="summary" />
 
 ## ビルドから見えないクラスを補う \{#backfill\}
 
@@ -29,7 +90,8 @@ masterCSS({ mode: 'static', backfill: true })
 
 ```html
 <aside class="flex gap-sm p-md bg-yellow/.1">
-  Orders placed today ship on Monday.
+  <strong>Shipping</strong>
+  <p>Orders placed today ship on Monday.</p>
 </aside>
 ```
 
@@ -37,7 +99,11 @@ masterCSS({ mode: 'static', backfill: true })
 
 <BlogIllustration id="backfill" />
 
-ルールのないクラスが現れるまで、ページが読み込むのは圧縮後で約 4 KB の監視スクリプトだけです。エンジンとプロジェクトのプログラムは、最初の 1 つが現れたときに読み込みます。届くまでそのクラスにはスタイルが付かないため、すぐに効く必要があるクラスは、スキャン対象のソースか[セーフリスト](/reference/directives/scanning#safelist)に入れておいてください。
+ルールのないクラスが現れるまで、ページが読み込むのは圧縮後 4.4 KB の監視スクリプトだけです。エンジンとプロジェクトのプログラムは、最初の 1 つが現れたときに読み込み、合計は 45.9 KB になります。
+
+<ReleaseData id="downloads" />
+
+エンジンとプログラムが届くまで、そのクラスにはスタイルが付かないため、すぐに効く必要があるクラスは、スキャン対象のソースか[セーフリスト](/reference/directives/scanning#safelist)に入れておいてください。
 
 `backfill` は、Vite、Webpack、Next.js、Astro、Nuxt の各インテグレーションで、`static` と `prerender` に使えます。SvelteKit ではインポートがもう 1 つ必要です。設定方法とプログレッシブレンダリングとの違いは、[足りないクラスを補う](/guide/rendering-modes#backfill)で説明しています。
 
@@ -64,13 +130,17 @@ export async function render() {
 }
 ```
 
-3 つのセクションが 60、150、300 ミリ秒後に完成する React ページを、サーバーとブラウザーを同じマシンで動かして測定しました。ヘッドレス Chromium でヘッダーが描画されるまでの時間は、316 ミリ秒から 12 ミリ秒になりました（21 回読み込んだ中央値）。WebKit では、どちらもほぼ同じ時間でした。
+時間のかかるセクションが 3 つある React ページを測定しました。まとめて送ると、1,216 ms のあいだ空白のままでした。ストリーミングすると、ヘッダーは 12 ms 後に表示され、各セクションも完成から 12 ms 以内に表示されました。
+
+<ReleaseData id="paints" />
+
+この効果はブラウザーによって異なります。WebKit では、どちらの方法でも、このページが最初に描画されるまで約 1,210 ms かかりました。
 
 Cloudflare Workers など、ネイティブアドオンを読み込めないホストでは、この関数を `@master/css-server/edge` からインポートし、コンパイル済みのプログラムを渡します。ストリーミングしたページには hydration マニフェストがないため、`progressive` には対応しません。後から現れるクラスには `backfill` を使ってください。完全な例は[ページをストリーミングする](/guide/rendering-modes#streaming)にあります。
 
 ## Chromium で条件付きルールの負担が小さくなる \{#conditional-rules-cost-less-in-chromium\}
 
-スクリプトがトップレベルの `@media` ルールを挿入すると、Chromium は文書全体のスタイルを再計算します。ランタイムは条件をスタイルルールの中に置くようになり、Chromium が再計算するのはセレクターに一致する要素だけになりました。
+スクリプトがトップレベルの `@media` ルールを挿入すると、Chromium は文書全体のスタイルを再計算します。ランタイムは、条件をスタイルルールの中に置くようになりました。
 
 ```css
 /* 2.3 */
@@ -80,11 +150,19 @@ Cloudflare Workers など、ネイティブアドオンを読み込めないホ�
 .flex\@md { @media (width >= 64rem) { display: flex; } }
 ```
 
-どちらの書き方も、一致する要素と詳細度は同じです。40,000 個の要素がある文書で、条件付きルールを 1 つ挿入してスタイルを更新する時間は、30 ミリ秒から 3 ミリ秒になりました。1 台のマシンのヘッドレス Chromium で 25 回実行した中央値です。WebKit では、どちらも同じ時間でした。`runtime` と `progressive` のページは変更なしでこの恩恵を受けられます。入れ子の宣言に対応していないブラウザーでは、従来の書き方を使います。
+どちらの書き方も、一致する要素と詳細度は同じです。ただし、新しい書き方で Chromium が再計算するのは、一致する要素だけです。
+
+<ReleaseData id="restyle" />
+
+従来の書き方では、文書が大きいほど負担が増えます。要素が 40,000 個の場合、更新にかかる時間は 13.3 ms から 2.5 ms になりました。
+
+<ReleaseData id="updates" />
+
+WebKit では、どちらの書き方も同じ時間でした。`runtime` と `progressive` のページは、変更なしで新しい書き方になります。入れ子の宣言に対応していないブラウザーでは、従来の書き方を使います。
 
 ## ビルドのないページは 1 つのファイルで \{#one-file-for-pages-without-a-build\}
 
-CDN からランタイムを読み込むページは、スクリプトとプログラムを別々にリクエストします。`standalone.min.js` にはその両方が入っていて、圧縮後で約 50 KB です。
+CDN からランタイムを読み込むページは、スクリプトとプログラムを別々にリクエストします。`standalone.min.js` にはその両方が入っていて、圧縮後のサイズは 50.1 KB です。
 
 ```html
 <link rel="stylesheet" href="https://cdn.master.co/css-preset@2.4.0/src/base.css">
@@ -92,6 +170,16 @@ CDN からランタイムを読み込むページは、スクリプトとプロ�
 ```
 
 オフラインで動かす必要がある HTML ファイルには、`base.css` と `standalone.min.js` の内容を両方とも貼り付けてください。ビルドのあるプロジェクトは自分のテーマからプログラムをコンパイルするため、`standalone.min.js` は必要ありません。
+
+## クラス名の出どころから選ぶ \{#choose\}
+
+| クラス名が現れる場所 | 使うもの | ルールのないクラスが現れる前のダウンロード量（圧縮後） |
+| --- | --- | --- |
+| ソース | `static` | なし |
+| ソースと、一部は CMS や API | `static` と `backfill` | 4.4 KB |
+| サーバーがレンダリングする HTML | `prerender`。遅い部分があるときは `stream` も設定 | なし |
+| その HTML と、後からページが変わるとき | [`progressive`](/guide/rendering-modes#progressive-rendering) | 約 10 KB とマニフェスト |
+| ブラウザーのみ | `runtime`。ビルドがなければ `standalone.min.js` | 51.1 KB または 50.1 KB |
 
 ## アップグレード \{#upgrade\}
 

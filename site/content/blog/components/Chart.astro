@@ -1,0 +1,16 @@
+---
+import '@master/ui/components/chart.css'
+import type { ChartConfig } from '@master/ui/behaviors/chart-core.js'
+import { chartMarkup } from './chart'
+
+/** A Master UI chart in the page's HTML. The script only adds its readout and keys. */
+interface Props { config: ChartConfig, class?: string, style?: string }
+const { config, class: className, style } = Astro.props
+---
+
+<div class:list={['chart', className]} {style} data-blog-chart set:html={chartMarkup({ toggle: false, ...config })} />
+
+<script>
+  import { chartCore } from '@master/ui/behaviors/chart-core.js'
+  for (const chart of document.querySelectorAll<HTMLElement>('[data-blog-chart]')) chartCore(chart)
+</script>

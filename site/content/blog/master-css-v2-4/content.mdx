@@ -1,6 +1,9 @@
 import BlogIllustration from './components/BlogIllustration.astro'
+import ReleaseData from './components/ReleaseData.astro'
 
 Master CSS 2.4 lets a page keep its prebuilt CSS and still style a class that first appears in the browser. A server that streams its HTML can send each part of a page together with the CSS that part needs. Both are options you turn on, so a project that upgrades keeps the output it has.
+
+<ReleaseData id="summary" />
 
 ## Backfill the classes a build cannot see \{#backfill\}
 
@@ -14,7 +17,8 @@ Suppose a CMS returns this notice after the page has loaded, and `bg-yellow/.1` 
 
 ```html
 <aside class="flex gap-sm p-md bg-yellow/.1">
-  Orders placed today ship on Monday.
+  <strong>Shipping</strong>
+  <p>Orders placed today ship on Monday.</p>
 </aside>
 ```
 
@@ -22,7 +26,11 @@ The page generates that one rule and leaves the stylesheet you delivered as it i
 
 <BlogIllustration id="backfill" />
 
-Until a class is missing, the page loads only an observer of about 4 KB, compressed. The engine and the project's program follow only when the first one appears. The missing class has no styles until they arrive, so keep a class that must work at once in scanned source or in a [safelist](/reference/directives/scanning#safelist).
+Until a class is missing, the page loads only an observer of 4.4 KB, compressed. The engine and the project's program follow when the first one appears, which brings the total to 45.9 KB:
+
+<ReleaseData id="downloads" />
+
+The missing class has no styles until they arrive, so keep a class that must work at once in scanned source or in a [safelist](/reference/directives/scanning#safelist).
 
 `backfill` works with `static` and `prerender` in the Vite, Webpack, Next.js, Astro and Nuxt integrations. SvelteKit needs one more import. [Backfill](/guide/rendering-modes#backfill) describes the setup and compares it with progressive rendering.
 
@@ -49,13 +57,17 @@ export async function render() {
 }
 ```
 
-We measured a React page whose three sections finish after 60, 150 and 300 ms, with the server and the browser on one machine. In headless Chromium, the header painted after 12 ms instead of 316 ms, the median of 21 loads. WebKit painted at about the same time for both.
+We measured a React page with three slow sections. Sent whole, it stayed blank for 1,216 ms. Streamed, it showed its header after 12 ms, and each section followed within 12 ms of finishing:
+
+<ReleaseData id="paints" />
+
+This gain depends on the browser. WebKit first painted this page after about 1,210 ms either way.
 
 On Cloudflare Workers and other hosts that cannot load native addons, import the function from `@master/css-server/edge` and pass it the compiled program. A streamed page carries no hydration manifest, so it does not support `progressive`. Use `backfill` for the classes that appear later. [Stream the page](/guide/rendering-modes#streaming) has the complete examples.
 
 ## Conditional rules cost less in Chromium \{#conditional-rules-cost-less-in-chromium\}
 
-When a script inserts a top-level `@media` rule, Chromium recalculates the styles of the whole document. The runtime now puts the condition inside the style rule, and Chromium recalculates only the elements that the selector matches:
+When a script inserts a top-level `@media` rule, Chromium recalculates the styles of the whole document. The runtime now puts the condition inside the style rule:
 
 ```css
 /* 2.3 */
@@ -65,11 +77,19 @@ When a script inserts a top-level `@media` rule, Chromium recalculates the style
 .flex\@md { @media (width >= 64rem) { display: flex; } }
 ```
 
-Both forms match the same elements with the same specificity. In a document of 40,000 elements, inserting one conditional rule and updating styles took 3 ms instead of 30 ms, the median of 25 runs in headless Chromium on one machine. WebKit took the same time for both. `runtime` and `progressive` pages get this without a change, and browsers without nested declarations keep the old form.
+Both forms match the same elements with the same specificity. With the new one, Chromium recalculates only the elements that match:
+
+<ReleaseData id="restyle" />
+
+The old form costs more as the document grows. At 40,000 elements, the update took 2.5 ms instead of 13.3 ms:
+
+<ReleaseData id="updates" />
+
+WebKit takes the same time for both forms. `runtime` and `progressive` pages get the new one without a change, and browsers without nested declarations keep the old one.
 
 ## One file for pages without a build \{#one-file-for-pages-without-a-build\}
 
-A page that loads the runtime from a CDN requests a script and a program. `standalone.min.js` holds both, about 50 KB compressed:
+A page that loads the runtime from a CDN requests a script and a program. `standalone.min.js` holds both in 50.1 KB, compressed:
 
 ```html
 <link rel="stylesheet" href="https://cdn.master.co/css-preset@2.4.0/src/base.css">
@@ -77,6 +97,16 @@ A page that loads the runtime from a CDN requests a script and a program. `stand
 ```
 
 For an HTML file that has to work offline, paste the content of `base.css` and `standalone.min.js` into it. Projects with a build do not need `standalone.min.js`: they compile a program from their own theme.
+
+## Choose by where your class names come from \{#choose\}
+
+| Class names appear | Use | Compressed download before a class is missing |
+| --- | --- | --- |
+| In your source | `static` | None |
+| In your source, and a few in a CMS or an API | `static` with `backfill` | 4.4 KB |
+| In the HTML your server renders | `prerender`, with `stream` when a part is slow | None |
+| In that HTML, and later as the page changes | [`progressive`](/guide/rendering-modes#progressive-rendering) | About 10 KB and a manifest |
+| Only in the browser | `runtime`, or `standalone.min.js` without a build | 51.1 KB or 50.1 KB |
 
 ## Upgrade \{#upgrade\}
 

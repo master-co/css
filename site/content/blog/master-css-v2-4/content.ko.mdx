@@ -4,18 +4,79 @@ description: "이제 미리 빌드한 CSS를 쓰는 페이지가 브라우저에
 figures:
   "BlogIllustration:backfill":
     title: "규칙이 없는 클래스만 엔진을 불러옵니다"
-    alt: "알림에는 클래스가 네 개 있습니다. 전달된 스타일시트에는 flex, gap-sm, p-md의 규칙이 있으므로 아무것도 불러오지 않습니다. bg-yellow/.1에는 규칙이 없으므로 페이지가 엔진을 불러오고, 엔진이 두 번째 스타일시트에 규칙을 추가합니다."
+    alt: "배송 알림에는 클래스가 네 개 있습니다. 전달된 스타일시트에는 flex, gap-sm, p-md의 규칙이 이미 있으므로 아무것도 불러오지 않습니다. bg-yellow/.1에는 규칙이 없으므로 페이지가 엔진을 불러옵니다. 엔진이 두 번째 스타일시트에 규칙을 추가하면 알림의 배경이 노란색으로 표시됩니다."
     caption: "추가된 스타일시트에는 전달된 스타일시트에 없는 규칙만 들어갑니다. 규칙이 없는 클래스가 나타나지 않으면 엔진을 불러오지 않습니다."
     description:
       - title: "flex, gap-sm, p-md"
         text: "빌드한 스타일시트에 규칙이 있습니다. 아무것도 불러오지 않습니다."
       - title: "bg-yellow/.1"
         text: "어느 스타일시트에도 규칙이 없습니다. 페이지가 엔진을 불러오고, 규칙은 별도의 스타일시트에 들어갑니다."
+  "ReleaseData:summary":
+    title: "세 가지 측정값으로 보는 Master CSS 2.4"
+    alt: "규칙이 없는 클래스가 나타나기 전까지 페이지가 내려받는 양, 스트리밍한 페이지가 헤더를 표시하기까지 걸리는 시간, 조건부 규칙을 하나 추가할 때 Chromium이 스타일을 다시 계산하는 요소 수입니다."
+    caption: "각 수치의 측정 방법은 아래 섹션에서 설명합니다."
+    words:
+      measurement: "측정 항목"
+      before: "사용하지 않을 때"
+      download: "규칙이 없는 클래스가 나타나기 전까지 불러오는 JavaScript"
+      downloadNote: "런타임을 쓰면 {runtime} KB"
+      paint: "스트리밍한 페이지가 헤더를 표시하기까지 걸리는 시간"
+      paintNote: "페이지를 한꺼번에 보내면 {whole} ms"
+      restyle: "조건부 규칙을 추가할 때 Chromium이 스타일을 다시 계산하는 요소 수"
+      restyleNote: "2.4 이전에는 {restyledBefore}개"
+  "ReleaseData:downloads":
+    title: "페이지가 Master CSS를 위해 내려받는 양"
+    alt: "backfill을 켠 페이지는 작은 관찰 스크립트만 내려받고, 규칙이 없는 클래스가 나타날 때 비로소 엔진과 프로그램을 내려받습니다. 런타임을 쓰는 페이지는 처음부터 모두 내려받습니다."
+    caption: "기본 테마를 사용한 Vite 프로덕션 빌드의 JavaScript와 프로그램을 Brotli로 압축한 크기입니다. 스타일시트와 앱 자체의 코드는 포함하지 않습니다."
+    words:
+      mode: "페이지"
+      contents: "내용"
+      size: "다운로드 크기"
+      static: "static"
+      staticNote: "스타일시트만"
+      backfill: "static과 backfill"
+      backfillNote: "관찰 스크립트"
+      missing: "규칙이 없는 클래스가 나타난 뒤"
+      missingNote: "관찰 스크립트, 엔진, 프로그램"
+      runtime: "runtime"
+      runtimeNote: "런타임, 엔진, 프로그램"
+  "ReleaseData:paints":
+    title: "서버가 처리하는 동안 독자가 보는 화면"
+    alt: "한꺼번에 보내면 모든 섹션이 준비될 때까지 페이지가 비어 있습니다. 스트리밍하면 헤더가 바로 표시되고, 각 섹션은 완성되는 대로 나타납니다."
+    caption: "헤드리스 Chromium 156에서 15회 불러온 중앙값이며, 서버는 같은 기기에서 실행했습니다. 세 섹션은 각각 300, 700, 1,200 ms 뒤에 완성됩니다."
+    words:
+      whole: "한꺼번에 전송"
+      streamed: "스트리밍"
+      part: "페이지의 각 부분"
+      header: "헤더"
+      first: "섹션 1"
+      second: "섹션 2"
+      third: "섹션 3"
+      time: "{time} ms"
+  "ReleaseData:restyle":
+    title: "규칙 하나를 추가할 때 Chromium이 스타일을 다시 계산하는 요소"
+    alt: "조건이 스타일 규칙 밖에 있으면 Chromium은 문서에 있는 모든 요소의 스타일을 다시 계산합니다. 조건이 안에 있으면 일치하는 요소만 다시 계산합니다."
+    caption: "요소 {elements}개에 규칙과 일치하는 요소 하나를 더한 문서입니다. 점 하나는 요소 100개를 나타내며, 표시된 점에 일치하는 요소가 들어 있습니다."
+    words:
+      release: "버전"
+      elements: "다시 계산하는 요소 수"
+      before: "규칙 밖 조건"
+      after: "규칙 안 조건"
+  "ReleaseData:updates":
+    title: "문서의 요소 수에 따른 스타일 갱신 시간"
+    alt: "두 버전 모두 문서가 커질수록 시간이 늘어납니다. 조건이 규칙 밖에 있으면 약 다섯 배의 시간이 걸립니다."
+    caption: "Apple M5 Max의 헤드리스 Chromium 156에서 스타일을 갱신하는 데 걸린 CPU 시간이며, 크기마다 15회 삽입한 중앙값입니다."
+    words:
+      size: "문서의 요소 수"
+      time: "{time} ms"
 ---
 
 import BlogIllustration from './components/BlogIllustration.astro'
+import ReleaseData from './components/ReleaseData.astro'
 
 Master CSS 2.4에서는 미리 빌드한 CSS를 유지하면서도 브라우저에 처음 나타난 클래스에 스타일을 적용할 수 있습니다. HTML을 스트리밍하는 서버는 페이지의 각 부분을 그 부분에 필요한 CSS와 함께 보낼 수 있습니다. 둘 다 직접 켜는 옵션이므로, 업그레이드만으로는 출력이 바뀌지 않습니다.
+
+<ReleaseData id="summary" />
 
 ## 빌드가 볼 수 없는 클래스 채우기 \{#backfill\}
 
@@ -29,7 +90,8 @@ masterCSS({ mode: 'static', backfill: true })
 
 ```html
 <aside class="flex gap-sm p-md bg-yellow/.1">
-  Orders placed today ship on Monday.
+  <strong>Shipping</strong>
+  <p>Orders placed today ship on Monday.</p>
 </aside>
 ```
 
@@ -37,7 +99,11 @@ masterCSS({ mode: 'static', backfill: true })
 
 <BlogIllustration id="backfill" />
 
-규칙이 없는 클래스가 나타나기 전까지 페이지는 압축 기준 약 4 KB인 관찰 스크립트만 불러옵니다. 엔진과 프로젝트의 프로그램은 그런 클래스가 처음 나타날 때 불러옵니다. 도착하기 전까지는 해당 클래스에 스타일이 없으므로, 즉시 적용되어야 하는 클래스는 스캔 대상 소스나 [안전 목록](/reference/directives/scanning#safelist)에 두세요.
+규칙이 없는 클래스가 나타나기 전까지 페이지는 압축 기준 4.4 KB인 관찰 스크립트만 불러옵니다. 엔진과 프로젝트의 프로그램은 그런 클래스가 처음 나타날 때 불러오며, 이때 합계는 45.9 KB가 됩니다.
+
+<ReleaseData id="downloads" />
+
+엔진과 프로그램이 도착하기 전까지는 해당 클래스에 스타일이 없으므로, 즉시 적용되어야 하는 클래스는 스캔 대상 소스나 [안전 목록](/reference/directives/scanning#safelist)에 두세요.
 
 `backfill`은 Vite, Webpack, Next.js, Astro, Nuxt 통합에서 `static`과 `prerender`에 사용할 수 있습니다. SvelteKit에서는 가져오기를 하나 추가해야 합니다. 설정 방법과 점진적 렌더링과의 비교는 [빠진 클래스 채우기](/guide/rendering-modes#backfill)를 참고하세요.
 
@@ -64,13 +130,17 @@ export async function render() {
 }
 ```
 
-세 섹션이 각각 60, 150, 300밀리초 뒤에 완성되는 React 페이지를, 서버와 브라우저를 같은 기기에서 실행해 측정했습니다. 헤드리스 Chromium에서 헤더가 그려지기까지 걸린 시간은 316밀리초에서 12밀리초로 줄었습니다(21회 불러온 중앙값). WebKit에서는 두 경우가 거의 같았습니다.
+느린 섹션이 세 개 있는 React 페이지를 측정했습니다. 한꺼번에 보냈을 때는 페이지가 1,216 ms 동안 비어 있었습니다. 스트리밍했을 때는 헤더가 12 ms 뒤에 표시되었고, 각 섹션도 완성된 뒤 12 ms 안에 나타났습니다.
+
+<ReleaseData id="paints" />
+
+이 효과는 브라우저에 따라 다릅니다. WebKit에서는 두 방식 모두 이 페이지를 처음 그리기까지 약 1,210 ms가 걸렸습니다.
 
 Cloudflare Workers처럼 네이티브 애드온을 불러올 수 없는 호스트에서는 `@master/css-server/edge`에서 이 함수를 가져와 컴파일한 프로그램을 전달하세요. 스트리밍한 페이지에는 hydration 매니페스트가 없으므로 `progressive`를 지원하지 않습니다. 나중에 나타나는 클래스에는 `backfill`을 사용하세요. 전체 예제는 [페이지 스트리밍하기](/guide/rendering-modes#streaming)에 있습니다.
 
 ## Chromium에서 조건부 규칙의 비용 감소 \{#conditional-rules-cost-less-in-chromium\}
 
-스크립트가 최상위 `@media` 규칙을 삽입하면 Chromium은 문서 전체의 스타일을 다시 계산합니다. 이제 런타임은 조건을 스타일 규칙 안에 넣으므로, Chromium은 선택자와 일치하는 요소만 다시 계산합니다.
+스크립트가 최상위 `@media` 규칙을 삽입하면 Chromium은 문서 전체의 스타일을 다시 계산합니다. 이제 런타임은 조건을 스타일 규칙 안에 넣습니다.
 
 ```css
 /* 2.3 */
@@ -80,11 +150,19 @@ Cloudflare Workers처럼 네이티브 애드온을 불러올 수 없는 호스�
 .flex\@md { @media (width >= 64rem) { display: flex; } }
 ```
 
-두 형식은 일치하는 요소와 명시도가 같습니다. 요소가 40,000개인 문서에서 조건부 규칙 하나를 삽입하고 스타일을 갱신하는 시간은 30밀리초에서 3밀리초로 줄었습니다. 기기 한 대의 헤드리스 Chromium에서 25회 실행한 중앙값입니다. WebKit에서는 두 형식의 시간이 같았습니다. `runtime`과 `progressive` 페이지에는 별도 수정 없이 적용되며, 중첩 선언을 지원하지 않는 브라우저는 기존 형식을 유지합니다.
+두 형식은 일치하는 요소와 명시도가 같지만, 새 형식에서 Chromium은 일치하는 요소만 다시 계산합니다.
+
+<ReleaseData id="restyle" />
+
+기존 형식은 문서가 커질수록 비용이 늘어납니다. 요소가 40,000개일 때 갱신 시간은 13.3 ms에서 2.5 ms로 줄었습니다.
+
+<ReleaseData id="updates" />
+
+WebKit에서는 두 형식의 시간이 같았습니다. `runtime`과 `progressive` 페이지에는 별도 수정 없이 새 형식이 적용되며, 중첩 선언을 지원하지 않는 브라우저는 기존 형식을 유지합니다.
 
 ## 빌드가 없는 페이지를 위한 단일 파일 \{#one-file-for-pages-without-a-build\}
 
-CDN에서 런타임을 불러오는 페이지는 스크립트와 프로그램을 따로 요청합니다. `standalone.min.js`에는 둘이 모두 들어 있으며, 압축 기준 약 50 KB입니다.
+CDN에서 런타임을 불러오는 페이지는 스크립트와 프로그램을 따로 요청합니다. `standalone.min.js`에는 둘이 모두 들어 있으며, 압축 기준 크기는 50.1 KB입니다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.master.co/css-preset@2.4.0/src/base.css">
@@ -92,6 +170,16 @@ CDN에서 런타임을 불러오는 페이지는 스크립트와 프로그램을
 ```
 
 오프라인에서 동작해야 하는 HTML 파일에는 `base.css`와 `standalone.min.js`의 내용을 모두 붙여 넣으세요. 빌드가 있는 프로젝트는 자체 테마로 프로그램을 컴파일하므로 `standalone.min.js`가 필요하지 않습니다.
+
+## 클래스 이름의 출처에 따라 선택하기 \{#choose\}
+
+| 클래스 이름이 나타나는 곳 | 사용할 항목 | 규칙이 없는 클래스가 나타나기 전의 다운로드 크기(압축 기준) |
+| --- | --- | --- |
+| 소스 | `static` | 없음 |
+| 소스, 그리고 일부는 CMS나 API | `static`과 `backfill` | 4.4 KB |
+| 서버가 렌더링하는 HTML | `prerender`, 느린 부분이 있으면 `stream` 추가 | 없음 |
+| 그 HTML, 그리고 이후 페이지가 바뀔 때 | [`progressive`](/guide/rendering-modes#progressive-rendering) | 약 10 KB와 매니페스트 |
+| 브라우저에서만 | `runtime`, 빌드가 없으면 `standalone.min.js` | 51.1 KB 또는 50.1 KB |
 
 ## 업그레이드 \{#upgrade\}
 

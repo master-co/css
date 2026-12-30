@@ -1,3428 +1,3428 @@
 {
   "version": 1,
-  "reference": "style-delivery-qa-2026-11-03.md; homepage ceilings tightened by home-refactor-qa-2026-11-03.md; table-wrapper deltas measured in Master site/tests/document-table-qa-2026-11-03.md; homepage version visibility reviewed in header-version-qa-2026-11-04.md; canonical multilingual split-bundle measurements in local-i18n-style-qa-2026-11-05.md; public0.2.1 tree icon media exclusion measured in tree-icon-height-qa-2026-11-05.md; homepage segmented-control selectors in segmented-control-order-qa-2026-11-05.md; @master/internal-site 0.2.3 adds 392–398 gzip bytes, 350–357 Brotli bytes, and 150 inline CSS bytes on document routes without new stylesheet requests; shadcn/ui migration guide routes in migration-shadcn-ui-qa-2026-11-08.md; canonical Master UI ownership and final surface import graph reviewed in ownership-migration-qa-2026-11-12.md (only exceeded compression ceilings updated to measured bytes); full canonical UI material and singleton module entries reviewed in ownership-migration-qa-2026-11-12.md (only exceeded file/gzip/Brotli ceilings set to exact audited values; depth, inline and family guards retained); explicit document grouping, contained output, identifier-table geometry and copy overlay contour reviewed in document-composition-qa-2026-11-12.md (exact exceeded gzip/Brotli fields only); Master UI 0.0.5 texture and internal site 0.2.12: documentation stages draw with the shared texture stylesheet, raising routes with stages by up to 237 gzip and 237 Brotli bytes and others by 4 bytes for the texture ink token (exact measured ceilings, 2026-11-12); shared site 0.2.16 on Master CSS 2.1.7: Master UI stylesheets load as modules and are delivered once instead of once per importing stylesheet, the declared global style entry emits the project theme variables and keyframes of every local stylesheet once, and the document head declares the layer order inline (52 inline bytes), lowering the 81 budgeted routes from 3429792 to 2736170 gzip bytes in total; /examples/responsive-button alone grows, by 473 gzip and 383 Brotli bytes, because the shared entry now carries globals its bare page does not use (exact measured ceilings, 2026-11-17); Master UI 0.0.11 (from 0.0.5) and shared site 0.2.18: components are in the components.ui sublayer, the shared site's and this site's rules in components.site, and the document head declares that order (39 inline bytes); the six UI releases' own growth raises the 81 budgeted routes from 2736170 to 2934724 gzip bytes in total (exact measured ceilings, 2026-11-17); shared site 0.3.1 (from 0.3.0): Master Icons in the shell, 8px external link marks, the search dialog composed from the Master UI command palette and the removal of unused shell rules and of the Reference API index lower the 81 budgeted routes from 2934724 to 2879736 gzip bytes in total; /404 gains 8 gzip and 7 Brotli bytes and /examples/responsive-button 13 and 9, with stable file count, import depth and inline CSS (exact measured ceilings in css-contract-qa-2026-11-21-shared-site-0.3.1.md); shared site 0.3.2 on Master UI 2.1.0 (from 0.3.1 on 0.0.11): accordion chevrons and pager arrows drawn as Master Icons in the markup lower the 81 budgeted routes from 2879736 to 2863371 gzip bytes in total; / and /404 gain 148 gzip and 104 Brotli bytes from the redrawn control glyphs and /examples/article-transitions 3 and 2, with stable file count, import depth and inline CSS (exact measured ceilings in css-contract-qa-2026-11-22-shared-site-0.3.2.md); compact highlighted code in shared site 0.3.3 adds eight syntax color rules to every route: exactly +65 gzip and +59 Brotli bytes on all 81 (css-contract-qa-2026-11-24-shared-site-0.3.3.md); Master UI 2.2.1 (from 2.1.0), Master Icons 1.0.5 and internal-site 0.3.6: the UI releases' new blocks, sections and native-state rules and the shared New badge rules raise 79 routes over their ceilings by 23 to 1210 gzip and 25 to 1030 Brotli bytes with unchanged files, import depth and inline CSS (exact measured ceilings, 2026-11-25); Master UI 2.3.0 (from 2.2.1) and internal-site 0.3.7 (2026-11-28): UI 2.3.0 components read the theme's new font-size roles and add btn-xs, baseline-aligned badges, fields and table rows, selected table rows, the raised select lift, tabs indicators drawn as backgrounds and other fixes, raising all 81 routes over their ceilings by 52 to 684 gzip and 48 to 610 Brotli bytes; internal-site 0.3.7 balanced text adds at most 4 gzip and 14 Brotli bytes per route, within the previous ceilings; files, import depth and inline CSS unchanged (exact measured ceilings); Master UI 2.4.0 (2026-12-11): its segmented fades, table and data-list rules, quiet buttons on ink, input-group hosts and badge addons raise all 81 routes over their ceilings by 74 to 1699 gzip and 70 to 1543 Brotli bytes; internal-site 0.3.10's narrowing tray heads add at most 4 gzip and 6 Brotli bytes of that; files, import depth and inline CSS unchanged (exact measured ceilings); removing the homepage hero's announcement badge leaves its stylesheets unchanged, and the title's mt(0), which replaces the top margin the shared hero keeps for an announcement, adds one 34-byte inline rule, raising / and its five locales by 7 gzip and 7 Brotli bytes (exact measured ceilings, css-contract-qa-2026-12-15-hero-badge.md); the theme.tokens sublayer adds 7 bytes to each generated token block, raising all 81 routes by 18 to 28 gzip, up to 37 Brotli and 7 to 14 inline bytes; files and import depth unchanged (exact measured ceilings, css-contract-qa-2026-12-19-theme-tokens.md); the until-found exception of the [hidden] base rule raises every route by 25 gzip and 22 to 27 Brotli bytes, and / also delivers the --shadow-sm token that only its preview shadow root defined, 107 gzip, 104 Brotli and 321 inline bytes in all; files and import depth unchanged (exact measured ceilings, css-contract-qa-2026-12-23-hidden-and-shadow-tokens.md); the rules that keep a display utility from showing an element with the hidden attribute add 205 bytes to every route, raising all 81 budgeted ones by 45 gzip and 13 Brotli bytes; files, import depth and inline CSS unchanged (exact measured ceilings, css-contract-qa-2026-12-26-hidden-over-utilities.md); Learn CSS shares code controls independently of browser frames (css-contract-qa-2026-12-30-learn-css.md); the blog on this site (2026-12-30): its pages share the footer, pager and contents styles with the documentation, so the bundler delivers those unchanged rules in files of their own, raising 475 routes by 795 gzip and 563 Brotli bytes and three files, /benchmarks by 938, 642 and four, and / by 53, 30 and one; import depth and inline CSS unchanged, six blog routes added (exact measured ceilings, css-contract-qa-2026-12-30-blog.md); Learn CSS navigation, lessons, diagrams and Reference styles measured in css-contract-qa-2026-12-30-learn-depth.md",
+  "reference": "style-delivery-qa-2026-11-03.md; homepage ceilings tightened by home-refactor-qa-2026-11-03.md; table-wrapper deltas measured in Master site/tests/document-table-qa-2026-11-03.md; homepage version visibility reviewed in header-version-qa-2026-11-04.md; canonical multilingual split-bundle measurements in local-i18n-style-qa-2026-11-05.md; public0.2.1 tree icon media exclusion measured in tree-icon-height-qa-2026-11-05.md; homepage segmented-control selectors in segmented-control-order-qa-2026-11-05.md; @master/internal-site 0.2.3 adds 392–398 gzip bytes, 350–357 Brotli bytes, and 150 inline CSS bytes on document routes without new stylesheet requests; shadcn/ui migration guide routes in migration-shadcn-ui-qa-2026-11-08.md; canonical Master UI ownership and final surface import graph reviewed in ownership-migration-qa-2026-11-12.md (only exceeded compression ceilings updated to measured bytes); full canonical UI material and singleton module entries reviewed in ownership-migration-qa-2026-11-12.md (only exceeded file/gzip/Brotli ceilings set to exact audited values; depth, inline and family guards retained); explicit document grouping, contained output, identifier-table geometry and copy overlay contour reviewed in document-composition-qa-2026-11-12.md (exact exceeded gzip/Brotli fields only); Master UI 0.0.5 texture and internal site 0.2.12: documentation stages draw with the shared texture stylesheet, raising routes with stages by up to 237 gzip and 237 Brotli bytes and others by 4 bytes for the texture ink token (exact measured ceilings, 2026-11-12); shared site 0.2.16 on Master CSS 2.1.7: Master UI stylesheets load as modules and are delivered once instead of once per importing stylesheet, the declared global style entry emits the project theme variables and keyframes of every local stylesheet once, and the document head declares the layer order inline (52 inline bytes), lowering the 81 budgeted routes from 3429792 to 2736170 gzip bytes in total; /examples/responsive-button alone grows, by 473 gzip and 383 Brotli bytes, because the shared entry now carries globals its bare page does not use (exact measured ceilings, 2026-11-17); Master UI 0.0.11 (from 0.0.5) and shared site 0.2.18: components are in the components.ui sublayer, the shared site's and this site's rules in components.site, and the document head declares that order (39 inline bytes); the six UI releases' own growth raises the 81 budgeted routes from 2736170 to 2934724 gzip bytes in total (exact measured ceilings, 2026-11-17); shared site 0.3.1 (from 0.3.0): Master Icons in the shell, 8px external link marks, the search dialog composed from the Master UI command palette and the removal of unused shell rules and of the Reference API index lower the 81 budgeted routes from 2934724 to 2879736 gzip bytes in total; /404 gains 8 gzip and 7 Brotli bytes and /examples/responsive-button 13 and 9, with stable file count, import depth and inline CSS (exact measured ceilings in css-contract-qa-2026-11-21-shared-site-0.3.1.md); shared site 0.3.2 on Master UI 2.1.0 (from 0.3.1 on 0.0.11): accordion chevrons and pager arrows drawn as Master Icons in the markup lower the 81 budgeted routes from 2879736 to 2863371 gzip bytes in total; / and /404 gain 148 gzip and 104 Brotli bytes from the redrawn control glyphs and /examples/article-transitions 3 and 2, with stable file count, import depth and inline CSS (exact measured ceilings in css-contract-qa-2026-11-22-shared-site-0.3.2.md); compact highlighted code in shared site 0.3.3 adds eight syntax color rules to every route: exactly +65 gzip and +59 Brotli bytes on all 81 (css-contract-qa-2026-11-24-shared-site-0.3.3.md); Master UI 2.2.1 (from 2.1.0), Master Icons 1.0.5 and internal-site 0.3.6: the UI releases' new blocks, sections and native-state rules and the shared New badge rules raise 79 routes over their ceilings by 23 to 1210 gzip and 25 to 1030 Brotli bytes with unchanged files, import depth and inline CSS (exact measured ceilings, 2026-11-25); Master UI 2.3.0 (from 2.2.1) and internal-site 0.3.7 (2026-11-28): UI 2.3.0 components read the theme's new font-size roles and add btn-xs, baseline-aligned badges, fields and table rows, selected table rows, the raised select lift, tabs indicators drawn as backgrounds and other fixes, raising all 81 routes over their ceilings by 52 to 684 gzip and 48 to 610 Brotli bytes; internal-site 0.3.7 balanced text adds at most 4 gzip and 14 Brotli bytes per route, within the previous ceilings; files, import depth and inline CSS unchanged (exact measured ceilings); Master UI 2.4.0 (2026-12-11): its segmented fades, table and data-list rules, quiet buttons on ink, input-group hosts and badge addons raise all 81 routes over their ceilings by 74 to 1699 gzip and 70 to 1543 Brotli bytes; internal-site 0.3.10's narrowing tray heads add at most 4 gzip and 6 Brotli bytes of that; files, import depth and inline CSS unchanged (exact measured ceilings); removing the homepage hero's announcement badge leaves its stylesheets unchanged, and the title's mt(0), which replaces the top margin the shared hero keeps for an announcement, adds one 34-byte inline rule, raising / and its five locales by 7 gzip and 7 Brotli bytes (exact measured ceilings, css-contract-qa-2026-12-15-hero-badge.md); the theme.tokens sublayer adds 7 bytes to each generated token block, raising all 81 routes by 18 to 28 gzip, up to 37 Brotli and 7 to 14 inline bytes; files and import depth unchanged (exact measured ceilings, css-contract-qa-2026-12-19-theme-tokens.md); the until-found exception of the [hidden] base rule raises every route by 25 gzip and 22 to 27 Brotli bytes, and / also delivers the --shadow-sm token that only its preview shadow root defined, 107 gzip, 104 Brotli and 321 inline bytes in all; files and import depth unchanged (exact measured ceilings, css-contract-qa-2026-12-23-hidden-and-shadow-tokens.md); the rules that keep a display utility from showing an element with the hidden attribute add 205 bytes to every route, raising all 81 budgeted ones by 45 gzip and 13 Brotli bytes; files, import depth and inline CSS unchanged (exact measured ceilings, css-contract-qa-2026-12-26-hidden-over-utilities.md); Learn CSS shares code controls independently of browser frames (css-contract-qa-2026-12-30-learn-css.md); the blog on this site (2026-12-30): its pages share the footer, pager and contents styles with the documentation, so the bundler delivers those unchanged rules in files of their own, raising 475 routes by 795 gzip and 563 Brotli bytes and three files, /benchmarks by 938, 642 and four, and / by 53, 30 and one; import depth and inline CSS unchanged, six blog routes added (exact measured ceilings, css-contract-qa-2026-12-30-blog.md); Learn CSS navigation, lessons, diagrams and Reference styles measured in css-contract-qa-2026-12-30-learn-depth.md; the data figures of the 2.4 article use the library's chart, whose one new theme color adds 72 bytes, 14 gzip and 27 Brotli, to every route that loads the theme; the article adds 12,457 gzip and 10,912 Brotli bytes, three files and 81 inline bytes, and the benchmark rows it shares with /benchmarks and the 2.0 article become a file of their own (exact measured ceilings, css-contract-qa-2026-12-30-blog-figures.md)",
   "routes": {
     "/": {
       "files": 13,
       "depth": 1,
-      "gzip": 65373,
-      "brotli": 54338,
+      "gzip": 65387,
+      "brotli": 54365,
       "inlineBytes": 11697
     },
     "/404": {
       "files": 9,
       "depth": 1,
-      "gzip": 23161,
-      "brotli": 19939,
+      "gzip": 23175,
+      "brotli": 19966,
       "inlineBytes": 1802
     },
     "/benchmarks": {
-      "files": 26,
+      "files": 27,
       "depth": 1,
-      "gzip": 44664,
-      "brotli": 38333,
+      "gzip": 44823,
+      "brotli": 38441,
       "inlineBytes": 2792
     },
     "/examples/article-transitions": {
       "files": 5,
       "depth": 1,
-      "gzip": 12504,
-      "brotli": 10714,
+      "gzip": 12518,
+      "brotli": 10741,
       "inlineBytes": 4014
     },
     "/examples/layout-system": {
       "files": 3,
       "depth": 1,
-      "gzip": 9948,
-      "brotli": 8551,
+      "gzip": 9962,
+      "brotli": 8578,
       "inlineBytes": 5455
     },
     "/examples/responsive-button": {
       "files": 2,
       "depth": 1,
-      "gzip": 6542,
-      "brotli": 5549,
+      "gzip": 6556,
+      "brotli": 5576,
       "inlineBytes": 1529
     },
     "/examples/view-transitions": {
       "files": 5,
       "depth": 1,
-      "gzip": 11031,
-      "brotli": 9420,
+      "gzip": 11045,
+      "brotli": 9447,
       "inlineBytes": 2450
     },
     "/guide": {
       "files": 21,
       "depth": 1,
-      "gzip": 36569,
-      "brotli": 31305,
+      "gzip": 36583,
+      "brotli": 31332,
       "inlineBytes": 1802
     },
     "/guide/ai-coding": {
       "files": 33,
       "depth": 1,
-      "gzip": 50208,
-      "brotli": 42958,
+      "gzip": 50222,
+      "brotli": 42985,
       "inlineBytes": 1883
     },
     "/guide/authoring-packages": {
       "files": 30,
       "depth": 1,
-      "gzip": 44110,
-      "brotli": 37687,
+      "gzip": 44124,
+      "brotli": 37714,
       "inlineBytes": 1802
     },
     "/guide/cascade-layers": {
       "files": 30,
       "depth": 1,
-      "gzip": 45712,
-      "brotli": 39076,
+      "gzip": 45726,
+      "brotli": 39103,
       "inlineBytes": 1802
     },
     "/guide/code-linting": {
       "files": 25,
       "depth": 1,
-      "gzip": 37877,
-      "brotli": 32398,
+      "gzip": 37891,
+      "brotli": 32425,
       "inlineBytes": 1802
     },
     "/guide/colors": {
       "files": 32,
       "depth": 1,
-      "gzip": 50159,
-      "brotli": 42923,
+      "gzip": 50173,
+      "brotli": 42950,
       "inlineBytes": 1883
     },
     "/guide/compatibility": {
       "files": 30,
       "depth": 1,
-      "gzip": 45781,
-      "brotli": 39166,
+      "gzip": 45795,
+      "brotli": 39193,
       "inlineBytes": 1939
     },
     "/guide/global-styles": {
       "files": 31,
       "depth": 1,
-      "gzip": 49856,
-      "brotli": 42684,
+      "gzip": 49870,
+      "brotli": 42711,
       "inlineBytes": 1883
     },
     "/guide/installation": {
       "files": 35,
       "depth": 1,
-      "gzip": 47817,
-      "brotli": 40748,
+      "gzip": 47831,
+      "brotli": 40775,
       "inlineBytes": 2245
     },
     "/guide/installation/angular": {
       "files": 32,
       "depth": 1,
-      "gzip": 50432,
-      "brotli": 43168,
+      "gzip": 50446,
+      "brotli": 43195,
       "inlineBytes": 1883
     },
     "/guide/installation/astro": {
       "files": 31,
       "depth": 1,
-      "gzip": 48387,
-      "brotli": 41421,
+      "gzip": 48401,
+      "brotli": 41448,
       "inlineBytes": 1883
     },
     "/guide/installation/lit": {
       "files": 31,
       "depth": 1,
-      "gzip": 46288,
-      "brotli": 39560,
+      "gzip": 46302,
+      "brotli": 39587,
       "inlineBytes": 1802
     },
     "/guide/installation/nextjs": {
       "files": 31,
       "depth": 1,
-      "gzip": 48387,
-      "brotli": 41421,
+      "gzip": 48401,
+      "brotli": 41448,
       "inlineBytes": 1883
     },
     "/guide/installation/nuxtjs": {
       "files": 31,
       "depth": 1,
-      "gzip": 48387,
-      "brotli": 41421,
+      "gzip": 48401,
+      "brotli": 41448,
       "inlineBytes": 1883
     },
     "/guide/installation/server-rendered": {
       "files": 32,
       "depth": 1,
-      "gzip": 48568,
-      "brotli": 41560,
+      "gzip": 48582,
+      "brotli": 41587,
       "inlineBytes": 1883
     },
     "/guide/installation/storybook": {
       "files": 29,
       "depth": 1,
-      "gzip": 43434,
-      "brotli": 37138,
+      "gzip": 43448,
+      "brotli": 37165,
       "inlineBytes": 1802
     },
     "/guide/installation/svelte": {
       "files": 31,
       "depth": 1,
-      "gzip": 48387,
-      "brotli": 41421,
+      "gzip": 48401,
+      "brotli": 41448,
       "inlineBytes": 1883
     },
     "/guide/installation/vite": {
       "files": 32,
       "depth": 1,
-      "gzip": 48568,
-      "brotli": 41560,
+      "gzip": 48582,
+      "brotli": 41587,
       "inlineBytes": 1883
     },
     "/guide/installation/webpack": {
       "files": 32,
       "depth": 1,
-      "gzip": 48568,
-      "brotli": 41560,
+      "gzip": 48582,
+      "brotli": 41587,
       "inlineBytes": 1883
     },
     "/guide/introduction": {
       "files": 31,
       "depth": 1,
-      "gzip": 46862,
-      "brotli": 40030,
+      "gzip": 46876,
+      "brotli": 40057,
       "inlineBytes": 1802
     },
     "/guide/language-service": {
       "files": 28,
       "depth": 1,
-      "gzip": 42721,
-      "brotli": 36565,
+      "gzip": 42735,
+      "brotli": 36592,
       "inlineBytes": 1883
     },
     "/guide/layout-system": {
       "files": 31,
       "depth": 1,
-      "gzip": 47998,
-      "brotli": 41086,
+      "gzip": 48012,
+      "brotli": 41113,
       "inlineBytes": 1883
     },
     "/guide/migration": {
       "files": 29,
       "depth": 1,
-      "gzip": 42849,
-      "brotli": 36645,
+      "gzip": 42863,
+      "brotli": 36672,
       "inlineBytes": 1983
     },
     "/guide/migration/bootstrap": {
       "files": 25,
       "depth": 1,
-      "gzip": 37920,
-      "brotli": 32434,
+      "gzip": 37934,
+      "brotli": 32461,
       "inlineBytes": 1917
     },
     "/guide/migration/css": {
       "files": 30,
       "depth": 1,
-      "gzip": 45755,
-      "brotli": 39112,
+      "gzip": 45769,
+      "brotli": 39139,
       "inlineBytes": 1917
     },
     "/guide/migration/css-in-js": {
       "files": 26,
       "depth": 1,
-      "gzip": 42059,
-      "brotli": 36040,
+      "gzip": 42073,
+      "brotli": 36067,
       "inlineBytes": 1998
     },
     "/guide/migration/material-ui": {
       "files": 27,
       "depth": 1,
-      "gzip": 42240,
-      "brotli": 36179,
+      "gzip": 42254,
+      "brotli": 36206,
       "inlineBytes": 1998
     },
     "/guide/migration/sass": {
       "files": 27,
       "depth": 1,
-      "gzip": 42240,
-      "brotli": 36179,
+      "gzip": 42254,
+      "brotli": 36206,
       "inlineBytes": 1998
     },
     "/guide/migration/shadcn-ui": {
       "files": 27,
       "depth": 1,
-      "gzip": 42202,
-      "brotli": 36145,
+      "gzip": 42216,
+      "brotli": 36172,
       "inlineBytes": 1883
     },
     "/guide/migration/tailwindcss": {
       "files": 27,
       "depth": 1,
-      "gzip": 42240,
-      "brotli": 36179,
+      "gzip": 42254,
+      "brotli": 36206,
       "inlineBytes": 1998
     },
     "/guide/monorepo": {
       "files": 26,
       "depth": 1,
-      "gzip": 38320,
-      "brotli": 32756,
+      "gzip": 38334,
+      "brotli": 32783,
       "inlineBytes": 1802
     },
     "/guide/optimizing-css-delivery": {
       "files": 28,
       "depth": 1,
-      "gzip": 42645,
-      "brotli": 36503,
+      "gzip": 42659,
+      "brotli": 36530,
       "inlineBytes": 1883
     },
     "/guide/rendering-modes": {
       "files": 28,
       "depth": 1,
-      "gzip": 43011,
-      "brotli": 36820,
+      "gzip": 43025,
+      "brotli": 36847,
       "inlineBytes": 1883
     },
     "/guide/responsive-design": {
       "files": 33,
       "depth": 1,
-      "gzip": 52365,
-      "brotli": 44852,
+      "gzip": 52379,
+      "brotli": 44879,
       "inlineBytes": 3235
     },
     "/guide/reusing-styles": {
       "files": 32,
       "depth": 1,
-      "gzip": 50037,
-      "brotli": 42823,
+      "gzip": 50051,
+      "brotli": 42850,
       "inlineBytes": 1883
     },
     "/guide/route-level-styles": {
       "files": 31,
       "depth": 1,
-      "gzip": 46155,
-      "brotli": 39434,
+      "gzip": 46169,
+      "brotli": 39461,
       "inlineBytes": 1802
     },
     "/guide/scanning-and-pruning": {
       "files": 25,
       "depth": 1,
-      "gzip": 37877,
-      "brotli": 32398,
+      "gzip": 37891,
+      "brotli": 32425,
       "inlineBytes": 1802
     },
     "/guide/syntax-tutorial": {
       "files": 32,
       "depth": 1,
-      "gzip": 50037,
-      "brotli": 42823,
+      "gzip": 50051,
+      "brotli": 42850,
       "inlineBytes": 1883
     },
     "/guide/theme": {
       "files": 31,
       "depth": 1,
-      "gzip": 49856,
-      "brotli": 42684,
+      "gzip": 49870,
+      "brotli": 42711,
       "inlineBytes": 1883
     },
     "/guide/typography": {
       "files": 29,
       "depth": 1,
-      "gzip": 43667,
-      "brotli": 37329,
+      "gzip": 43681,
+      "brotli": 37356,
       "inlineBytes": 1802
     },
     "/guide/view-transitions": {
       "files": 32,
       "depth": 1,
-      "gzip": 48179,
-      "brotli": 41225,
+      "gzip": 48193,
+      "brotli": 41252,
       "inlineBytes": 1883
     },
     "/learn-css": {
       "files": 29,
       "depth": 1,
-      "gzip": 45586,
-      "brotli": 39104,
+      "gzip": 45600,
+      "brotli": 39131,
       "inlineBytes": 1922
     },
     "/learn-css/-webkit-font-smoothing": {
       "files": 35,
       "depth": 1,
-      "gzip": 48455,
-      "brotli": 41419,
+      "gzip": 48469,
+      "brotli": 41446,
       "inlineBytes": 2030
     },
     "/learn-css/-webkit-text-fill-color": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/-webkit-text-stroke": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/-webkit-text-stroke-color": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/-webkit-text-stroke-width": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/absolute-lost-center": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/accent-color": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/align-content": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/align-items": {
       "files": 37,
       "depth": 1,
-      "gzip": 51656,
-      "brotli": 44198,
+      "gzip": 51670,
+      "brotli": 44225,
       "inlineBytes": 2188
     },
     "/learn-css/align-self": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/alpha-compositing": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/anchor-under-header": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/animation": {
       "files": 37,
       "depth": 1,
-      "gzip": 51656,
-      "brotli": 44198,
+      "gzip": 51670,
+      "brotli": 44225,
       "inlineBytes": 2188
     },
     "/learn-css/animation-delay": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/animation-direction": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/animation-duration": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/animation-fill-mode": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/animation-iteration-count": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/animation-name": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/animation-play-state": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/animation-restarts": {
       "files": 35,
       "depth": 1,
-      "gzip": 48363,
-      "brotli": 41324,
+      "gzip": 48377,
+      "brotli": 41351,
       "inlineBytes": 1802
     },
     "/learn-css/animation-timeline": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/animation-timing-function": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/appearance": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/aspect-ratio": {
       "files": 37,
       "depth": 1,
-      "gzip": 51656,
-      "brotli": 44198,
+      "gzip": 51670,
+      "brotli": 44225,
       "inlineBytes": 2188
     },
     "/learn-css/aspect-video": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/auto-fit": {
       "files": 33,
       "depth": 1,
-      "gzip": 48232,
-      "brotli": 41288,
+      "gzip": 48246,
+      "brotli": 41315,
       "inlineBytes": 2831
     },
     "/learn-css/avatar-stack": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/backdrop-filter": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/background": {
       "files": 37,
       "depth": 1,
-      "gzip": 51656,
-      "brotli": 44198,
+      "gzip": 51670,
+      "brotli": 44225,
       "inlineBytes": 2188
     },
     "/learn-css/background-attachment": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/background-blend-mode": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/background-clip": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/background-color": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/background-image": {
       "files": 37,
       "depth": 1,
-      "gzip": 51656,
-      "brotli": 44198,
+      "gzip": 51670,
+      "brotli": 44225,
       "inlineBytes": 2188
     },
     "/learn-css/background-origin": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/background-position": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/background-repeat": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/background-size": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/background-size-crop": {
       "files": 35,
       "depth": 1,
-      "gzip": 48476,
-      "brotli": 41438,
+      "gzip": 48490,
+      "brotli": 41465,
       "inlineBytes": 2066
     },
     "/learn-css/balanced-heading": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/baseline-alignment": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/baseline-image-gap": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/bidi-isolation": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/block-size": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/border": {
       "files": 37,
       "depth": 1,
-      "gzip": 51656,
-      "brotli": 44198,
+      "gzip": 51670,
+      "brotli": 44225,
       "inlineBytes": 2188
     },
     "/learn-css/border-block": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/border-block-end-style": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/border-block-start-style": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/border-block-style": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/border-bottom": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/border-bottom-style": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/border-collapse": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/border-color": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/border-image": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/border-image-outset": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/border-image-repeat": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/border-image-slice": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/border-image-source": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/border-image-width": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/border-inline": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/border-inline-end-style": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/border-inline-start-style": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/border-inline-style": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/border-left": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/border-left-style": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/border-not-showing": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/border-radius": {
       "files": 37,
       "depth": 1,
-      "gzip": 51656,
-      "brotli": 44198,
+      "gzip": 51670,
+      "brotli": 44225,
       "inlineBytes": 2188
     },
     "/learn-css/border-right": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/border-right-style": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/border-spacing": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/border-start-start-radius": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/border-style": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/border-top": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/border-top-style": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/border-width": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/bottom": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/box-decoration-break": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/box-model": {
       "files": 37,
       "depth": 1,
-      "gzip": 51564,
-      "brotli": 44117,
+      "gzip": 51578,
+      "brotli": 44144,
       "inlineBytes": 1927
     },
     "/learn-css/box-shadow": {
       "files": 37,
       "depth": 1,
-      "gzip": 51656,
-      "brotli": 44198,
+      "gzip": 51670,
+      "brotli": 44225,
       "inlineBytes": 2188
     },
     "/learn-css/box-shadow-scroll-cut": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/box-sizing": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/breadcrumb-trail": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/break-after": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/break-before": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/break-inside": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/calc-mixed-units": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/caret-color": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/cascade-layers": {
       "files": 35,
       "depth": 1,
-      "gzip": 48476,
-      "brotli": 41438,
+      "gzip": 48490,
+      "brotli": 41465,
       "inlineBytes": 2066
     },
     "/learn-css/cascade-order": {
       "files": 37,
       "depth": 1,
-      "gzip": 51564,
-      "brotli": 44117,
+      "gzip": 51578,
+      "brotli": 44144,
       "inlineBytes": 1927
     },
     "/learn-css/center-dialog": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/checklist-state": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/clear": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/click-through-overlay": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/clip-path": {
       "files": 37,
       "depth": 1,
-      "gzip": 51656,
-      "brotli": 44198,
+      "gzip": 51670,
+      "brotli": 44225,
       "inlineBytes": 2188
     },
     "/learn-css/clip-sticky-scroll": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/code-scroll": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/color": {
       "files": 37,
       "depth": 1,
-      "gzip": 51656,
-      "brotli": 44198,
+      "gzip": 51670,
+      "brotli": 44225,
       "inlineBytes": 2188
     },
     "/learn-css/color-interpolation": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/color-scheme": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/column-gap": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/column-span": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/columns": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/contain": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/container": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/container-name": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/container-queries": {
       "files": 37,
       "depth": 1,
-      "gzip": 51564,
-      "brotli": 44117,
+      "gzip": 51578,
+      "brotli": 44144,
       "inlineBytes": 1927
     },
     "/learn-css/container-query-inactive": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/container-type": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/content": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/content-visibility": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/counter-increment": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/counter-reset": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/counter-set": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/cover-caption": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/currentcolor": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/cursor": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/custom-property-fallback": {
       "files": 37,
       "depth": 1,
-      "gzip": 51564,
-      "brotli": 44117,
+      "gzip": 51578,
+      "brotli": 44144,
       "inlineBytes": 1927
     },
     "/learn-css/dense-reading-order": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/direction": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/disabled-looking-button": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/disclosure-marker": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/display": {
       "files": 37,
       "depth": 1,
-      "gzip": 51656,
-      "brotli": 44198,
+      "gzip": 51670,
+      "brotli": 44225,
       "inlineBytes": 2188
     },
     "/learn-css/dropdown-clipped": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/ellipsis-missing": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/empty-block-gap": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/equal-card-actions": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/feature-queries": {
       "files": 35,
       "depth": 1,
-      "gzip": 48476,
-      "brotli": 41438,
+      "gzip": 48490,
+      "brotli": 41465,
       "inlineBytes": 2066
     },
     "/learn-css/field-sizing": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/fill": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/filter": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/fixed-inside-transform": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/flex": {
       "files": 37,
       "depth": 1,
-      "gzip": 51656,
-      "brotli": 44198,
+      "gzip": 51670,
+      "brotli": 44225,
       "inlineBytes": 2188
     },
     "/learn-css/flex-basis": {
       "files": 37,
       "depth": 1,
-      "gzip": 51656,
-      "brotli": 44198,
+      "gzip": 51670,
+      "brotli": 44225,
       "inlineBytes": 2188
     },
     "/learn-css/flex-cross-axis": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/flex-direction": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/flex-free-space": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/flex-grow": {
       "files": 37,
       "depth": 1,
-      "gzip": 51656,
-      "brotli": 44198,
+      "gzip": 51670,
+      "brotli": 44225,
       "inlineBytes": 2188
     },
     "/learn-css/flex-grow-unequal": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/flex-negative-space": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/flex-overflow": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/flex-scroll-child": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/flex-shrink": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/flex-wrap": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/flex-wrap-early": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/float": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/float-parent-collapse": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/fluid-type-scale": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/focus-within-field": {
       "files": 35,
       "depth": 1,
-      "gzip": 48476,
-      "brotli": 41438,
+      "gzip": 48490,
+      "brotli": 41465,
       "inlineBytes": 2066
     },
     "/learn-css/font": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/font-fallback-shift": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/font-family": {
       "files": 37,
       "depth": 1,
-      "gzip": 51625,
-      "brotli": 44167,
+      "gzip": 51639,
+      "brotli": 44194,
       "inlineBytes": 2096
     },
     "/learn-css/font-feature-settings": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/font-kerning": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/font-optical-sizing": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/font-size": {
       "files": 37,
       "depth": 1,
-      "gzip": 51656,
-      "brotli": 44198,
+      "gzip": 51670,
+      "brotli": 44225,
       "inlineBytes": 2188
     },
     "/learn-css/font-stretch": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/font-style": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/font-variant-numeric": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/font-variation-settings": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/font-weight": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/font-weight-unchanged": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/formatting-context": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/full-bleed-band": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/gap": {
       "files": 33,
       "depth": 1,
-      "gzip": 48244,
-      "brotli": 41304,
+      "gzip": 48258,
+      "brotli": 41331,
       "inlineBytes": 2771
     },
     "/learn-css/gradient-text": {
       "files": 35,
       "depth": 1,
-      "gzip": 48476,
-      "brotli": 41438,
+      "gzip": 48490,
+      "brotli": 41465,
       "inlineBytes": 2066
     },
     "/learn-css/grid": {
       "files": 37,
       "depth": 1,
-      "gzip": 51656,
-      "brotli": 44198,
+      "gzip": 51670,
+      "brotli": 44225,
       "inlineBytes": 2188
     },
     "/learn-css/grid-area": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/grid-auto-columns": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/grid-auto-flow": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/grid-auto-placement": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/grid-auto-rows": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/grid-column": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/grid-column-overlap": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/grid-fr": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/grid-gaps-too-wide": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/grid-line-names": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/grid-row": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/grid-stretched-images": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/grid-template": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/grid-template-areas": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/grid-template-columns": {
       "files": 37,
       "depth": 1,
-      "gzip": 51656,
-      "brotli": 44198,
+      "gzip": 51670,
+      "brotli": 44225,
       "inlineBytes": 2188
     },
     "/learn-css/grid-template-rows": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/grid-track-overflow": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/hanging-list": {
       "files": 35,
       "depth": 1,
-      "gzip": 48476,
-      "brotli": 41438,
+      "gzip": 48490,
+      "brotli": 41465,
       "inlineBytes": 2066
     },
     "/learn-css/height": {
       "files": 37,
       "depth": 1,
-      "gzip": 51656,
-      "brotli": 44198,
+      "gzip": 51670,
+      "brotli": 44225,
       "inlineBytes": 2188
     },
     "/learn-css/hidden-still-focusable": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/holy-grail-layout": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/horizontal-gallery": {
       "files": 35,
       "depth": 1,
-      "gzip": 48476,
-      "brotli": 41438,
+      "gzip": 48490,
+      "brotli": 41465,
       "inlineBytes": 2066
     },
     "/learn-css/horizontal-scroll-vw": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/hover-stuck": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/hyphens": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/image-distortion": {
       "files": 35,
       "depth": 1,
-      "gzip": 48476,
-      "brotli": 41438,
+      "gzip": 48490,
+      "brotli": 41465,
       "inlineBytes": 2066
     },
     "/learn-css/important-layer-order": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/inheritance": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/initial-unset-revert": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/inline-formatting": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/inline-size": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/inline-width-ignored": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/inset": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/inset-block": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/inset-block-end": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/inset-block-start": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/inset-inline": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/inset-inline-end": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/inset-inline-start": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/intrinsic-card-grid": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/intrinsic-sizes": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/isolation": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/justify-content": {
       "files": 37,
       "depth": 1,
-      "gzip": 51656,
-      "brotli": 44198,
+      "gzip": 51670,
+      "brotli": 44225,
       "inlineBytes": 2188
     },
     "/learn-css/justify-items": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/justify-self": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/left": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/letter-spacing": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/line-breaking": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/line-height": {
       "files": 37,
       "depth": 1,
-      "gzip": 51656,
-      "brotli": 44198,
+      "gzip": 51670,
+      "brotli": 44225,
       "inlineBytes": 2188
     },
     "/learn-css/line-height-inheritance": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/list-style": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/list-style-image": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/list-style-position": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/list-style-type": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/loading-dots": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/lost-focus-ring": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/margin": {
       "files": 37,
       "depth": 1,
-      "gzip": 51656,
-      "brotli": 44198,
+      "gzip": 51670,
+      "brotli": 44225,
       "inlineBytes": 2188
     },
     "/learn-css/margin-auto-no-center": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/margin-block": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/margin-block-end": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/margin-block-start": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/margin-bottom": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/margin-collapse": {
       "files": 35,
       "depth": 1,
-      "gzip": 48476,
-      "brotli": 41438,
+      "gzip": 48490,
+      "brotli": 41465,
       "inlineBytes": 2066
     },
     "/learn-css/margin-inline": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/margin-inline-end": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/margin-inline-start": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/margin-left": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/margin-right": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/margin-top": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/mask-image": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/mask-size": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/masonry-columns": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/max-block-size": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/max-height": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/max-inline-size": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/max-width": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/media-object": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/media-queries": {
       "files": 37,
       "depth": 1,
-      "gzip": 51623,
-      "brotli": 44170,
+      "gzip": 51637,
+      "brotli": 44197,
       "inlineBytes": 2066
     },
     "/learn-css/min-block-size": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/min-height": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/min-inline-size": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/min-max-clamp": {
       "files": 35,
       "depth": 1,
-      "gzip": 48476,
-      "brotli": 41438,
+      "gzip": 48490,
+      "brotli": 41465,
       "inlineBytes": 2066
     },
     "/learn-css/min-width": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/mix-blend-mode": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/mobile-toolbar-height": {
       "files": 35,
       "depth": 1,
-      "gzip": 48646,
-      "brotli": 41577,
+      "gzip": 48660,
+      "brotli": 41604,
       "inlineBytes": 2488
     },
     "/learn-css/motion-curves": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/multiline-cutoff": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/notification-dot": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/numbered-headings": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/object-fit": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/object-position": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/opacity": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/opacity-fades-children": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/order": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/outline": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/outline-color": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/outline-offset": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/outline-style": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/outline-width": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/overflow": {
       "files": 33,
       "depth": 1,
-      "gzip": 48106,
-      "brotli": 41175,
+      "gzip": 48120,
+      "brotli": 41202,
       "inlineBytes": 2356
     },
     "/learn-css/overflow-wrap": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/overflow-x": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/overflow-y": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/overscroll-behavior": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/padding": {
       "files": 37,
       "depth": 1,
-      "gzip": 51656,
-      "brotli": 44198,
+      "gzip": 51670,
+      "brotli": 44225,
       "inlineBytes": 2188
     },
     "/learn-css/padding-block": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/padding-block-end": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/padding-block-start": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/padding-bottom": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/padding-inline": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/padding-inline-end": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/padding-inline-start": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/padding-left": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/padding-right": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/padding-top": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/percent-height-zero": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/percentage-bases": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/perspective": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/perspective-origin": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/pinned-table-column": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/place-content": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/place-items": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/place-self": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/pointer-events": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/position": {
       "files": 33,
       "depth": 1,
-      "gzip": 48233,
-      "brotli": 41294,
+      "gzip": 48247,
+      "brotli": 41321,
       "inlineBytes": 2747
     },
     "/learn-css/print-link-urls": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/print-page-split": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/progress-meter": {
       "files": 35,
       "depth": 1,
-      "gzip": 48476,
-      "brotli": 41438,
+      "gzip": 48490,
+      "brotli": 41465,
       "inlineBytes": 2066
     },
     "/learn-css/pseudo-elements": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/quotation-mark": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/reading-measure": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/reduced-motion": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/relational-selectors": {
       "files": 35,
       "depth": 1,
-      "gzip": 48476,
-      "brotli": 41438,
+      "gzip": 48490,
+      "brotli": 41465,
       "inlineBytes": 2066
     },
     "/learn-css/relative-font-units": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/replaced-elements": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/resize": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/responsive-nav": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/responsive-sidebar": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/right": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/rotate": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/rounded-image-leak": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/row-gap": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/rtl-punctuation": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/scale": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/scroll-behavior": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/scroll-margin": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/scroll-padding": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/scroll-snap-align": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/scroll-snap-skips": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/scroll-snap-stop": {
       "files": 35,
       "depth": 1,
-      "gzip": 48541,
-      "brotli": 41495,
+      "gzip": 48555,
+      "brotli": 41522,
       "inlineBytes": 2288
     },
     "/learn-css/scroll-snap-type": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/scrollbar-color": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/scrollbar-gutter": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/scrollbar-layout-shift": {
       "files": 35,
       "depth": 1,
-      "gzip": 48476,
-      "brotli": 41438,
+      "gzip": 48490,
+      "brotli": 41465,
       "inlineBytes": 2066
     },
     "/learn-css/scrollbar-width": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/selector-not-matching": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/shape-image-threshold": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/shape-margin": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/shape-outside": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/skip-link": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/spaces-disappear": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/specificity": {
       "files": 37,
       "depth": 1,
-      "gzip": 51564,
-      "brotli": 44117,
+      "gzip": 51578,
+      "brotli": 44144,
       "inlineBytes": 1927
     },
     "/learn-css/specificity-id": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/speech-bubble": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/split-toolbar": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/star-rating": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/status-pill": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/sticky": {
       "files": 33,
       "depth": 1,
-      "gzip": 48183,
-      "brotli": 41247,
+      "gzip": 48197,
+      "brotli": 41274,
       "inlineBytes": 2573
     },
     "/learn-css/sticky-footer": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/striped-surface": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/striped-table": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/stroke": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/stroke-width": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/structural-selectors": {
       "files": 35,
       "depth": 1,
-      "gzip": 48476,
-      "brotli": 41438,
+      "gzip": 48490,
+      "brotli": 41465,
       "inlineBytes": 2066
     },
     "/learn-css/subgrid": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/subgrid-pricing": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/svg-icon-color": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/table-layout": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/text-align": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/text-align-last": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/text-decoration": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/text-decoration-color": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/text-decoration-line": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/text-decoration-skip-ink": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/text-decoration-style": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/text-decoration-thickness": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/text-indent": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/text-orientation": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/text-overflow": {
       "files": 37,
       "depth": 1,
-      "gzip": 51656,
-      "brotli": 44198,
+      "gzip": 51670,
+      "brotli": 44225,
       "inlineBytes": 2188
     },
     "/learn-css/text-rendering": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/text-shadow": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/text-transform": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/text-underline-offset": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/text-underline-position": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/text-wrap": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/text-wrap-mode": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/text-wrap-style": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/top": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/touch-action": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/touch-target-size": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/transform": {
       "files": 37,
       "depth": 1,
-      "gzip": 51656,
-      "brotli": 44198,
+      "gzip": 51670,
+      "brotli": 44225,
       "inlineBytes": 2188
     },
     "/learn-css/transform-box": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/transform-order": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/transform-origin": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/transform-overwritten": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/transform-style": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/transition": {
       "files": 37,
       "depth": 1,
-      "gzip": 51656,
-      "brotli": 44198,
+      "gzip": 51670,
+      "brotli": 44225,
       "inlineBytes": 2188
     },
     "/learn-css/transition-delay": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/transition-display-none": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/transition-duration": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/transition-no-start": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/transition-property": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/transition-timing-function": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/translate": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/transparent-gradient-fringe": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/unbreakable-url": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/underline-collision": {
       "files": 35,
       "depth": 1,
-      "gzip": 48476,
-      "brotli": 41438,
+      "gzip": 48490,
+      "brotli": 41465,
       "inlineBytes": 2066
     },
     "/learn-css/user-drag": {
       "files": 35,
       "depth": 1,
-      "gzip": 48455,
-      "brotli": 41419,
+      "gzip": 48469,
+      "brotli": 41446,
       "inlineBytes": 2030
     },
     "/learn-css/user-select": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/variable-invalid-value": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/vertical-align": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/viewport-units": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/visibility": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/visually-hidden": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/white-space": {
       "files": 37,
       "depth": 1,
-      "gzip": 51656,
-      "brotli": 44198,
+      "gzip": 51670,
+      "brotli": 44225,
       "inlineBytes": 2188
     },
     "/learn-css/width": {
       "files": 37,
       "depth": 1,
-      "gzip": 51656,
-      "brotli": 44198,
+      "gzip": 51670,
+      "brotli": 44225,
       "inlineBytes": 2188
     },
     "/learn-css/width-breaks-padding": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/will-change": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/word-break": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/word-spacing": {
       "files": 35,
       "depth": 1,
-      "gzip": 48478,
-      "brotli": 41435,
+      "gzip": 48492,
+      "brotli": 41462,
       "inlineBytes": 2096
     },
     "/learn-css/writing-axes": {
       "files": 35,
       "depth": 1,
-      "gzip": 48417,
-      "brotli": 41385,
+      "gzip": 48431,
+      "brotli": 41412,
       "inlineBytes": 1927
     },
     "/learn-css/writing-mode": {
       "files": 35,
       "depth": 1,
-      "gzip": 48509,
-      "brotli": 41466,
+      "gzip": 48523,
+      "brotli": 41493,
       "inlineBytes": 2188
     },
     "/learn-css/z-index": {
       "files": 33,
       "depth": 1,
-      "gzip": 48279,
-      "brotli": 41338,
+      "gzip": 48293,
+      "brotli": 41365,
       "inlineBytes": 3002
     },
     "/reference": {
       "files": 22,
       "depth": 1,
-      "gzip": 37054,
-      "brotli": 31698,
+      "gzip": 37068,
+      "brotli": 31725,
       "inlineBytes": 1802
     },
     "/reference/direct-values": {
       "files": 32,
       "depth": 1,
-      "gzip": 45731,
-      "brotli": 39130,
+      "gzip": 45745,
+      "brotli": 39157,
       "inlineBytes": 2631
     },
     "/reference/directives/definitions": {
       "files": 32,
       "depth": 1,
-      "gzip": 45464,
-      "brotli": 38885,
+      "gzip": 45478,
+      "brotli": 38912,
       "inlineBytes": 1802
     },
     "/reference/directives/imports": {
       "files": 32,
       "depth": 1,
-      "gzip": 45492,
-      "brotli": 38907,
+      "gzip": 45506,
+      "brotli": 38934,
       "inlineBytes": 1883
     },
     "/reference/directives/pruning": {
       "files": 32,
       "depth": 1,
-      "gzip": 45464,
-      "brotli": 38885,
+      "gzip": 45478,
+      "brotli": 38912,
       "inlineBytes": 1802
     },
     "/reference/directives/queries": {
       "files": 32,
       "depth": 1,
-      "gzip": 45464,
-      "brotli": 38885,
+      "gzip": 45478,
+      "brotli": 38912,
       "inlineBytes": 1802
     },
     "/reference/directives/scanning": {
       "files": 32,
       "depth": 1,
-      "gzip": 45464,
-      "brotli": 38885,
+      "gzip": 45478,
+      "brotli": 38912,
       "inlineBytes": 1802
     },
     "/reference/directives/theme": {
       "files": 32,
       "depth": 1,
-      "gzip": 45492,
-      "brotli": 38907,
+      "gzip": 45506,
+      "brotli": 38934,
       "inlineBytes": 1883
     },
     "/reference/grid-tracks": {
       "files": 32,
       "depth": 1,
-      "gzip": 45794,
-      "brotli": 39186,
+      "gzip": 45808,
+      "brotli": 39213,
       "inlineBytes": 2712
     },
     "/reference/packages": {
       "files": 32,
       "depth": 1,
-      "gzip": 45492,
-      "brotli": 38907,
+      "gzip": 45506,
+      "brotli": 38934,
       "inlineBytes": 1883
     },
     "/reference/rules/conditions": {
       "files": 32,
       "depth": 1,
-      "gzip": 45492,
-      "brotli": 38907,
+      "gzip": 45506,
+      "brotli": 38934,
       "inlineBytes": 1883
     },
     "/reference/rules/declarations": {
       "files": 32,
       "depth": 1,
-      "gzip": 45492,
-      "brotli": 38907,
+      "gzip": 45506,
+      "brotli": 38934,
       "inlineBytes": 1883
     },
     "/reference/rules/extraction": {
       "files": 32,
       "depth": 1,
-      "gzip": 45492,
-      "brotli": 38907,
+      "gzip": 45506,
+      "brotli": 38934,
       "inlineBytes": 1883
     },
     "/reference/rules/layers": {
       "files": 32,
       "depth": 1,
-      "gzip": 45492,
-      "brotli": 38907,
+      "gzip": 45506,
+      "brotli": 38934,
       "inlineBytes": 1883
     },
     "/reference/rules/modes": {
       "files": 32,
       "depth": 1,
-      "gzip": 45492,
-      "brotli": 38907,
+      "gzip": 45506,
+      "brotli": 38934,
       "inlineBytes": 1883
     },
     "/reference/rules/named-conditions": {
       "files": 32,
       "depth": 1,
-      "gzip": 45761,
-      "brotli": 39152,
+      "gzip": 45775,
+      "brotli": 39179,
       "inlineBytes": 2596
     },
     "/reference/rules/selectors": {
       "files": 32,
       "depth": 1,
-      "gzip": 45492,
-      "brotli": 38907,
+      "gzip": 45506,
+      "brotli": 38934,
       "inlineBytes": 1883
     },
     "/reference/sr-only": {
       "files": 32,
       "depth": 1,
-      "gzip": 45752,
-      "brotli": 39141,
+      "gzip": 45766,
+      "brotli": 39168,
       "inlineBytes": 2669
     },
     "/reference/tokens/color": {
       "files": 36,
       "depth": 1,
-      "gzip": 52943,
-      "brotli": 45296,
+      "gzip": 52957,
+      "brotli": 45323,
       "inlineBytes": 3132
     },
     "/reference/tokens/color-roles": {
       "files": 36,
       "depth": 1,
-      "gzip": 52885,
-      "brotli": 45241,
+      "gzip": 52899,
+      "brotli": 45268,
       "inlineBytes": 3322
     },
     "/reference/tokens/container": {
       "files": 36,
       "depth": 1,
-      "gzip": 52945,
-      "brotli": 45290,
+      "gzip": 52959,
+      "brotli": 45317,
       "inlineBytes": 3250
     },
     "/reference/tokens/families": {
       "files": 36,
       "depth": 1,
-      "gzip": 52542,
-      "brotli": 44927,
+      "gzip": 52556,
+      "brotli": 44954,
       "inlineBytes": 1883
     },
     "/reference/tokens/font": {
       "files": 36,
       "depth": 1,
-      "gzip": 52689,
-      "brotli": 45067,
+      "gzip": 52703,
+      "brotli": 45094,
       "inlineBytes": 2351
     },
     "/reference/tokens/leading": {
       "files": 36,
       "depth": 1,
-      "gzip": 52643,
-      "brotli": 45026,
+      "gzip": 52657,
+      "brotli": 45053,
       "inlineBytes": 2134
     },
     "/reference/tokens/motion": {
       "files": 36,
       "depth": 1,
-      "gzip": 52888,
-      "brotli": 45236,
+      "gzip": 52902,
+      "brotli": 45263,
       "inlineBytes": 2995
     },
     "/reference/tokens/radius": {
       "files": 36,
       "depth": 1,
-      "gzip": 53062,
-      "brotli": 45405,
+      "gzip": 53076,
+      "brotli": 45432,
       "inlineBytes": 3640
     },
     "/reference/tokens/shadow": {
       "files": 36,
       "depth": 1,
-      "gzip": 53066,
-      "brotli": 45427,
+      "gzip": 53080,
+      "brotli": 45454,
       "inlineBytes": 3818
     },
     "/reference/tokens/spacing": {
       "files": 36,
       "depth": 1,
-      "gzip": 52875,
-      "brotli": 45234,
+      "gzip": 52889,
+      "brotli": 45261,
       "inlineBytes": 3039
     },
     "/reference/tokens/text": {
       "files": 36,
       "depth": 1,
-      "gzip": 52656,
-      "brotli": 45036,
+      "gzip": 52670,
+      "brotli": 45063,
       "inlineBytes": 2222
     },
     "/reference/tokens/tracking": {
       "files": 36,
       "depth": 1,
-      "gzip": 52682,
-      "brotli": 45056,
+      "gzip": 52696,
+      "brotli": 45083,
       "inlineBytes": 2251
     },
     "/reference/tools/cli": {
       "files": 32,
       "depth": 1,
-      "gzip": 45492,
-      "brotli": 38907,
+      "gzip": 45506,
+      "brotli": 38934,
       "inlineBytes": 1883
     },
     "/reference/tools/mcp": {
       "files": 32,
       "depth": 1,
-      "gzip": 45492,
-      "brotli": 38907,
+      "gzip": 45506,
+      "brotli": 38934,
       "inlineBytes": 1883
     },
     "/reference/truncation": {
       "files": 32,
       "depth": 1,
-      "gzip": 45930,
-      "brotli": 39319,
+      "gzip": 45944,
+      "brotli": 39346,
       "inlineBytes": 3207
     },
     "/blog": {
       "files": 12,
       "depth": 1,
-      "gzip": 28150,
-      "brotli": 24275,
+      "gzip": 28188,
+      "brotli": 24327,
       "inlineBytes": 1742
     },
     "/blog/master-css-v2-2": {
       "files": 21,
       "depth": 1,
-      "gzip": 38126,
-      "brotli": 32825,
+      "gzip": 38140,
+      "brotli": 32852,
       "inlineBytes": 1742
     },
     "/blog/master-css-v2-3": {
       "files": 21,
       "depth": 1,
-      "gzip": 38126,
-      "brotli": 32825,
+      "gzip": 38140,
+      "brotli": 32852,
       "inlineBytes": 1742
     },
     "/blog/master-css-v2-4": {
-      "files": 21,
+      "files": 24,
       "depth": 1,
-      "gzip": 38126,
-      "brotli": 32825,
-      "inlineBytes": 1742
+      "gzip": 50583,
+      "brotli": 43737,
+      "inlineBytes": 1823
     },
     "/blog/master-css-v2": {
-      "files": 29,
+      "files": 30,
       "depth": 1,
-      "gzip": 52534,
-      "brotli": 45182,
+      "gzip": 52693,
+      "brotli": 45290,
       "inlineBytes": 1823
     },
     "/blog/nextjs-progressive-rendering": {
       "files": 21,
       "depth": 1,
-      "gzip": 38126,
-      "brotli": 32825,
+      "gzip": 38140,
+      "brotli": 32852,
       "inlineBytes": 1742
     },
     "/blog/vite-css-generation": {
       "files": 21,
       "depth": 1,
-      "gzip": 38126,
-      "brotli": 32825,
+      "gzip": 38140,
+      "brotli": 32852,
       "inlineBytes": 1742
     }
   }

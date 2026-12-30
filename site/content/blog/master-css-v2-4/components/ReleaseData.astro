@@ -1,0 +1,111 @@
+---
+import '@master/ui/components/stat.css'
+import BenchmarkBarRows from '@master/internal-site/benchmarks/BenchmarkBarRows.astro'
+import { documentCopyOf, siteOf } from '@master/internal-site/astro/site-context'
+import { dataFigureCopy } from '~/site/utils/data-figure'
+import Chart from '../../components/Chart.astro'
+import DataFigure from '../../components/DataFigure.astro'
+import { dataFigures, downloads, fill, paints, updates, values, type DataFigureId } from '../figures'
+
+/** The measurements of this release. The numbers come from the recorded snapshot, the words from the reader's edition. */
+interface Props { id: DataFigureId }
+const { id } = Astro.props
+const figure = dataFigureCopy(documentCopyOf(Astro), siteOf(Astro).locale, `ReleaseData:${id}`, dataFigures[id])
+const words = figure.words as Record<string, string>
+const frame = { title: figure.title, alt: figure.alt, caption: fill(figure.caption), table: figure.table(words) }
+const milliseconds = (time: number) => words.time.replace('{time}', time.toLocaleString('en-US'))
+const stats = id === 'summary' ? [
+  { label: words.download, value: values.backfill, unit: 'KB', note: fill(words.downloadNote) },
+  { label: words.paint, value: values.header, unit: 'ms', note: fill(words.paintNote) },
+  { label: words.restyle, value: values.restyledAfter, note: fill(words.restyleNote) }
+] : []
+/** The filmstrip's moments: the instant each part of the streamed page paints. The last frame waits for both pages. */
+const moments = paints.streamed.map((time, index) => index === paints.streamed.length - 1 ? Math.max(time, ...paints.whole) : time)
+/** Both figures of the conditional rule name the two forms alike. */
+const { before, after } = dataFigureCopy(documentCopyOf(Astro), siteOf(Astro).locale, 'ReleaseData:restyle', dataFigures.restyle).words
+const columns = 25
+const rows = 16
+---
+
+{id === 'summary' && (
+  <section class="blog-stats" aria-label={figure.title}>
+    {stats.map(({ label, value, unit, note }) => (
+      <div class="stat">
+        <p class="stat-label">{label}</p>
+        <div class="stat-row"><p class="stat-value">{value}{unit && <span class="stat-unit">{unit}</span>}</p></div>
+        <p class="stat-description">{note}</p>
+      </div>
+    ))}
+  </section>
+)}
+
+{id === 'downloads' && (
+  <DataFigure {...frame}>
+    <div class="blog-bars ui-chart">
+      <BenchmarkBarRows items={downloads.map(({ id, value, size }) => ({
+        id, value, valueLabel: size, label: words[id], detail: words[`${id}Note`], color: id === 'backfill' ? undefined : 'neutral'
+      }))} />
+    </div>
+  </DataFigure>
+)}
+
+{id === 'paints' && (
+  <DataFigure {...frame}>
+    <div class="filmstrip" aria-hidden="true">
+      <ol class="filmstrip-frames filmstrip-times" role="list">{moments.map(moment => <li>{milliseconds(moment)}</li>)}</ol>
+      {([['whole', paints.whole], ['streamed', paints.streamed]] as const).map(([name, times]) => (
+        <Fragment>
+          <p class="filmstrip-name">{words[name]}</p>
+          <ol class="filmstrip-frames" role="list">
+            {moments.map((moment, frame) => (
+              <li class="filmstrip-frame">
+                <svg viewBox="0 0 120 132">
+                  {times.map((time, part) => time <= moment && <use href={`#filmstrip-${part}`} data-state={time > (moments[frame - 1] ?? 0) ? 'new' : 'shown'} />)}
+                </svg>
+              </li>
+            ))}
+          </ol>
+        </Fragment>
+      ))}
+      <svg width="0" height="0" class="filmstrip-parts">
+        <defs>
+          <g id="filmstrip-0"><circle stroke="none" cx="13" cy="13" r="3.5" /><path stroke="none" d="M21 11.5h20v3H21zM74 11.5h9v3h-9zM87 11.5h9v3h-9zM100 11.5h11v3h-11z" /></g>
+          <g id="filmstrip-1"><path stroke="none" d="M9 27h26v3H9zM14 41h11v4H14zM14 48h17v2H14zM49 41h14v4H49zM49 48h17v2H49zM84 41h9v4h-9zM84 48h17v2H84z" /><path class="filmstrip-frame-line" fill="none" stroke-width=".5" d="M9.25 35.25h31.5v19.5H9.25zM44.25 35.25h31.5v19.5h-31.5zM79.25 35.25h31.5v19.5h-31.5z" /></g>
+          <g id="filmstrip-2"><path stroke="none" d="M9 64h20v3H9zM9 74.5h30v2H9zM62 74.5h16v2H62zM99 74.5h12v2H99zM9 82.5h24v2H9zM62 82.5h20v2H62zM101 82.5h10v2h-10zM9 90.5h34v2H9zM62 90.5h14v2H62zM98 90.5h13v2H98z" /><path class="filmstrip-frame-line" fill="none" stroke-width=".5" d="M9 79.5h102M9 87.5h102" /></g>
+          <g id="filmstrip-3"><path stroke="none" d="M9 101h24v3H9zM24 113h16v2H24zM24 117.5h24v2H24zM76 113h20v2H76zM76 117.5h26v2H76z" /><circle stroke="none" cx="17.5" cy="116.25" r="3" /><circle stroke="none" cx="69.5" cy="116.25" r="3" /><path class="filmstrip-frame-line" fill="none" stroke-width=".5" d="M9.25 108.25h49.25v16H9.25zM61.5 108.25h49.25v16H61.5z" /></g>
+        </defs>
+      </svg>
+    </div>
+  </DataFigure>
+)}
+
+{id === 'restyle' && (
+  <DataFigure {...frame}>
+    <div class="restyle" aria-hidden="true">
+      {([['2.3', before, values.restyledBefore], ['2.4', after, values.restyledAfter]] as const).map(([release, note, count], index) => (
+        <div class="restyle-panel">
+          <div class="stat">
+            <p class="stat-label">{release} · {note}</p>
+            <div class="stat-row"><p class="stat-value">{count}</p></div>
+          </div>
+          <svg class="restyle-field" viewBox={`0 0 ${columns * 12} ${rows * 12}`} data-all={index === 0 ? '' : undefined}>
+            {/* Each row is a line of round dots. A repeating pattern drifts in WebKit, which rounds its tile to whole pixels. */}
+            <path class="restyle-dots" d={Array.from({ length: rows }, (_, row) => `M6 ${row * 12 + 6}h${(columns - 1) * 12 + 1}`).join('')} />
+            {index === 1 && <Fragment><circle class="restyle-match" cx={17 * 12 + 6} cy={9 * 12 + 6} r="2.5" /><circle class="restyle-ring" cx={17 * 12 + 6} cy={9 * 12 + 6} r="7.5" /></Fragment>}
+          </svg>
+        </div>
+      ))}
+    </div>
+  </DataFigure>
+)}
+
+{id === 'updates' && (
+  <DataFigure {...frame}>
+    <Chart style="--chart-height: 14rem" config={{
+      type: 'line', curve: 'linear', dots: true, ticks: 3, tickFormat: value => milliseconds(value),
+      label: `${figure.title}, ms`, labels: updates.sizes.map(size => size.toLocaleString('en-US')),
+      format: value => milliseconds(Number(value.toFixed(1))),
+      series: [{ name: `2.4 · ${after}`, values: updates.after }, { name: `2.3 · ${before}`, values: updates.before, quiet: true }]
+    }} />
+  </DataFigure>
+)}

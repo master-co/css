@@ -1,0 +1,194 @@
+/* Figures drawn from measured data. They stand on the tray and sheet of the drawn illustrations. */
+@layer components.site {
+  /* A Japanese label breaks between phrases, not inside a word, in a browser that finds them. */
+  .blog-stats:lang(ja) {
+    word-break: auto-phrase;
+  }
+
+  /* Three findings between two hairlines, on the figures' measure. */
+  .blog-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-block: 1px solid var(--ui-line-divider);
+
+    & > .stat {
+      --stat-size: 2.25rem;
+      grid-template-rows: 1fr auto auto;
+      padding: 1.5rem;
+      border-inline-start: 1px solid var(--ui-line-divider);
+
+      &:first-child {
+        border-inline-start: 0;
+      }
+    }
+
+    @media (width < 40rem) {
+      grid-template-columns: minmax(0, 1fr);
+
+      & > .stat {
+        padding: 1.25rem 0;
+        border-inline-start: 0;
+        border-block-start: 1px solid var(--ui-line-divider);
+
+        &:first-child {
+          border-block-start: 0;
+        }
+      }
+    }
+  }
+
+  .blog-data-plot {
+    padding: 2rem 1.75rem;
+
+    @media (width < 40rem) {
+      padding: 1.5rem 1rem;
+    }
+  }
+
+  .blog-data-table {
+    font-size: .8125rem;
+
+    & :is(td, thead th + th) {
+      text-align: end;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  /* Bars of one ink: the row the text is about is strong, the ones it is held against are muted. */
+  .blog-bars {
+    padding: 0;
+    gap: 1.25rem;
+
+    & > .ui-chart-row {
+      grid-template-columns: minmax(6.5rem, 11.5rem) minmax(0, 1fr) 4rem;
+
+      @media (width < 35rem) {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+    }
+  }
+
+  /* The page at four moments: a column to a moment, a row to a way of sending it. */
+  .filmstrip {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem 1.5rem;
+    container-type: inline-size;
+
+    @media (width < 40rem) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: .75rem;
+    }
+  }
+
+  .filmstrip-name {
+    margin: 0;
+    color: var(--ui-text-strong);
+    font-size: .8125rem;
+    line-height: 1.4;
+  }
+
+  .filmstrip-frames {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @media (width < 40rem) {
+      gap: .375rem;
+    }
+  }
+
+  .filmstrip-frame {
+    margin: 0;
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-surface-sheet);
+    box-shadow: var(--ui-elevation-rise-1);
+
+    & > svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* What has just painted is ink, and what was there before steps back. */
+    & use {
+      fill: var(--ui-line-strong);
+      stroke: var(--ui-line-divider);
+
+      &[data-state="new"] {
+        fill: var(--ui-text-strong);
+        stroke: var(--ui-text-disabled);
+      }
+    }
+  }
+
+  .filmstrip-parts {
+    position: absolute;
+  }
+
+  .filmstrip-times {
+    grid-column: 2;
+    color: var(--ui-text-muted);
+    font-size: .75rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+
+    & > li {
+      margin: 0;
+    }
+
+    @media (width < 40rem) {
+      grid-column: 1;
+      font-size: .6875rem;
+    }
+  }
+
+  /* One dot for a hundred elements, inked where Chromium restyles them. */
+  .restyle {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem;
+
+    @media (width < 40rem) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+    }
+  }
+
+  .restyle-panel {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .restyle-field {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    & .restyle-dots {
+      fill: none;
+      stroke: var(--ui-line-strong);
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-dasharray: 0 12;
+    }
+
+    &[data-all] .restyle-dots {
+      stroke: var(--ui-text-strong);
+    }
+
+    & .restyle-match {
+      fill: var(--ui-text-strong);
+    }
+
+    & .restyle-ring {
+      fill: none;
+      stroke: var(--ui-text-disabled);
+      stroke-width: .75;
+    }
+  }
+}

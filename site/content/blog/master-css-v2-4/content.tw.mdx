@@ -4,18 +4,79 @@ description: "使用預先建置 CSS 的頁面，現在可以為首次在瀏覽�
 figures:
   "BlogIllustration:backfill":
     title: "只有缺少規則的類別會載入引擎"
-    alt: "提示訊息有四個類別。已傳遞的樣式表有 flex、gap-sm 與 p-md 的規則，因此不需要載入任何東西。bg-yellow/.1 沒有規則，所以頁面會載入引擎，由引擎把規則加到第二份樣式表。"
+    alt: "出貨通知有四個類別。已傳遞的樣式表已經有 flex、gap-sm 與 p-md 的規則，因此不需要載入任何東西。bg-yellow/.1 沒有規則，所以頁面會載入引擎，由引擎把規則加到第二份樣式表，讓通知顯示黃色背景。"
     caption: "新增的樣式表只包含已傳遞樣式表缺少的規則。從未遇到缺少規則的類別時，頁面就不會載入引擎。"
     description:
       - title: "flex、gap-sm、p-md"
         text: "建置產生的樣式表已有它們的規則，不會載入任何東西。"
       - title: "bg-yellow/.1"
         text: "沒有任何樣式表包含它的規則。頁面會載入引擎，並把規則放進另一份樣式表。"
+  "ReleaseData:summary":
+    title: "Master CSS 2.4 的三項測量結果"
+    alt: "遇到缺少規則的類別之前，頁面要下載多少；串流頁面多久後顯示頁首；以及新增一條條件規則時，Chromium 要重新計算多少個元素的樣式。"
+    caption: "下方各節會說明每個數字的測量方式。"
+    words:
+      measurement: "測量項目"
+      before: "未使用時"
+      download: "遇到缺少規則的類別之前，頁面載入的 JavaScript"
+      downloadNote: "使用執行階段時為 {runtime} KB"
+      paint: "串流頁面多久後顯示頁首"
+      paintNote: "整頁送出時為 {whole} ms"
+      restyle: "新增條件規則時，Chromium 重新計算樣式的元素數"
+      restyleNote: "2.4 之前為 {restyledBefore} 個"
+  "ReleaseData:downloads":
+    title: "頁面為 Master CSS 下載的內容"
+    alt: "開啟 backfill 的頁面只下載小小的觀察程式，遇到缺少規則的類別時才下載引擎與專案程式。使用執行階段的頁面一開始就會全部下載。"
+    caption: "採用預設主題的 Vite 正式環境建置所產生的 JavaScript 與專案程式，以 Brotli 壓縮，不含樣式表與應用程式本身的程式碼。"
+    words:
+      mode: "頁面"
+      contents: "內容"
+      size: "下載量"
+      static: "static"
+      staticNote: "只有樣式表"
+      backfill: "static 加上 backfill"
+      backfillNote: "觀察程式"
+      missing: "遇到缺少規則的類別後"
+      missingNote: "觀察程式、引擎與專案程式"
+      runtime: "runtime"
+      runtimeNote: "執行階段、引擎與專案程式"
+  "ReleaseData:paints":
+    title: "伺服器處理期間，讀者看到的畫面"
+    alt: "整頁送出時，所有區段完成前頁面都是空白。串流輸出時，頁首會立即顯示，各區段完成後依序出現。"
+    caption: "在無頭 Chromium 156 中載入 15 次的中位數，伺服器在同一部機器上。三個區段分別在 300、700 與 1,200 ms 後完成。"
+    words:
+      whole: "整頁送出"
+      streamed: "串流輸出"
+      part: "頁面各部分"
+      header: "頁首"
+      first: "區段 1"
+      second: "區段 2"
+      third: "區段 3"
+      time: "{time} ms"
+  "ReleaseData:restyle":
+    title: "新增一條規則時，Chromium 重新計算樣式的元素"
+    alt: "條件放在樣式規則外面時，Chromium 會重新計算文件中每個元素的樣式。條件放在裡面時，只會重新計算比對到的那個元素。"
+    caption: "文件有 {elements} 個元素，另外加上一個規則會比對到的元素。每個點代表 100 個元素，標示的點包含比對到的元素。"
+    words:
+      release: "版本"
+      elements: "重新計算樣式的元素數"
+      before: "條件在外"
+      after: "條件在內"
+  "ReleaseData:updates":
+    title: "更新樣式的時間與文件元素數"
+    alt: "兩個版本所需的時間都會隨文件增長。條件放在規則外面時，時間約為五倍。"
+    caption: "在 Apple M5 Max 的無頭 Chromium 156 中，更新樣式所用的 CPU 時間；數值為每種大小插入 15 次的中位數。"
+    words:
+      size: "文件中的元素數"
+      time: "{time} ms"
 ---
 
 import BlogIllustration from './components/BlogIllustration.astro'
+import ReleaseData from './components/ReleaseData.astro'
 
 Master CSS 2.4 讓頁面保留預先建置的 CSS，同時仍能為首次在瀏覽器中出現的類別加上樣式。以串流方式輸出 HTML 的伺服器，也能把頁面的每個部分連同該部分需要的 CSS 一起送出。兩者都是需要自行開啟的選項，因此專案升級後，輸出仍與原本相同。
+
+<ReleaseData id="summary" />
 
 ## 補齊建置時看不到的類別 \{#backfill\}
 
@@ -25,11 +86,12 @@ Master CSS 2.4 讓頁面保留預先建置的 CSS，同時仍能為首次在瀏�
 masterCSS({ mode: 'static', backfill: true })
 ```
 
-假設頁面載入後，CMS 回傳了這則提示訊息，而原始碼中從未出現 `bg-yellow/.1`：
+假設頁面載入後，CMS 回傳了這則通知，而原始碼中從未出現 `bg-yellow/.1`：
 
 ```html
 <aside class="flex gap-sm p-md bg-yellow/.1">
-  Orders placed today ship on Monday.
+  <strong>Shipping</strong>
+  <p>Orders placed today ship on Monday.</p>
 </aside>
 ```
 
@@ -37,7 +99,11 @@ masterCSS({ mode: 'static', backfill: true })
 
 <BlogIllustration id="backfill" />
 
-在遇到缺少規則的類別之前，頁面只會載入一個壓縮後約 4 KB 的觀察程式。第一個這樣的類別出現時，才會載入引擎與專案的程式。在載入完成前，這個類別沒有樣式，因此請把必須立即生效的類別保留在會掃描的原始碼或[安全清單](/reference/directives/scanning#safelist)中。
+在遇到缺少規則的類別之前，頁面只會載入壓縮後 4.4 KB 的觀察程式。第一個這樣的類別出現時，才會載入引擎與專案的程式，總下載量來到 45.9 KB：
+
+<ReleaseData id="downloads" />
+
+在引擎與專案程式載入完成前，缺少規則的類別沒有樣式，因此請把必須立即生效的類別保留在會掃描的原始碼或[安全清單](/reference/directives/scanning#safelist)中。
 
 `backfill` 可在 Vite、Webpack、Next.js、Astro 與 Nuxt 整合中搭配 `static` 與 `prerender` 使用。SvelteKit 需要多加一個匯入。[補齊缺少的類別](/guide/rendering-modes#backfill)說明設定方式，並與漸進式渲染比較。
 
@@ -64,13 +130,17 @@ export async function render() {
 }
 ```
 
-我們測量了一個 React 頁面，它的三個區段分別在 60、150 與 300 毫秒後完成，伺服器與瀏覽器在同一部機器上。在無頭 Chromium 中，頁首在 12 毫秒後繪製，原本則需要 316 毫秒，數值為載入 21 次的中位數。WebKit 在兩種情況下的繪製時間大致相同。
+我們測量了一個 React 頁面，其中三個區段處理較慢。整頁送出時，頁面空白了 1,216 ms。串流輸出時，頁首在 12 ms 後顯示，每個區段也都在完成後 12 ms 內出現：
+
+<ReleaseData id="paints" />
+
+這項改善取決於瀏覽器。在 WebKit 中，兩種方式都要約 1,210 ms 才會首次繪製這個頁面。
 
 在 Cloudflare Workers 及其他無法載入原生附加元件的主機上，請從 `@master/css-server/edge` 匯入這個函式，並傳入編譯好的程式。串流頁面沒有 hydration manifest，因此不支援 `progressive`；之後才出現的類別請使用 `backfill`。完整範例請參閱[串流輸出頁面](/guide/rendering-modes#streaming)。
 
 ## 條件規則在 Chromium 中的成本更低 \{#conditional-rules-cost-less-in-chromium\}
 
-指令碼插入頂層 `@media` 規則時，Chromium 會重新計算整份文件的樣式。執行階段現在把條件放進樣式規則裡，Chromium 就只會重新計算選擇器比對到的元素：
+指令碼插入頂層 `@media` 規則時，Chromium 會重新計算整份文件的樣式。執行階段現在改把條件放進樣式規則裡：
 
 ```css
 /* 2.3 */
@@ -80,11 +150,19 @@ export async function render() {
 .flex\@md { @media (width >= 64rem) { display: flex; } }
 ```
 
-兩種寫法會比對到相同的元素，選擇器權重也相同。在一份有 40,000 個元素的文件中，插入一條條件規則並更新樣式只需 3 毫秒，原本則需要 30 毫秒；數值為同一部機器上以無頭 Chromium 執行 25 次的中位數。WebKit 兩種寫法所需的時間相同。`runtime` 與 `progressive` 頁面不必修改就能受益，不支援巢狀宣告的瀏覽器則沿用原本的寫法。
+兩種寫法會比對到相同的元素，選擇器權重也相同，但採用新寫法時，Chromium 只會重新計算比對到的元素：
+
+<ReleaseData id="restyle" />
+
+文件越大，原本的寫法成本越高。有 40,000 個元素時，更新只需 2.5 ms，原本則需要 13.3 ms：
+
+<ReleaseData id="updates" />
+
+WebKit 兩種寫法所需的時間相同。`runtime` 與 `progressive` 頁面不必修改就會採用新寫法，不支援巢狀宣告的瀏覽器則沿用原本的寫法。
 
 ## 不使用建置工具的頁面只需一個檔案 \{#one-file-for-pages-without-a-build\}
 
-從 CDN 載入執行階段的頁面，會分別請求指令碼與程式。`standalone.min.js` 同時包含兩者，壓縮後約 50 KB：
+從 CDN 載入執行階段的頁面，會分別請求指令碼與程式。`standalone.min.js` 同時包含兩者，壓縮後為 50.1 KB：
 
 ```html
 <link rel="stylesheet" href="https://cdn.master.co/css-preset@2.4.0/src/base.css">
@@ -92,6 +170,16 @@ export async function render() {
 ```
 
 若 HTML 檔案必須離線使用，請把 `base.css` 與 `standalone.min.js` 的內容都貼進去。有建置流程的專案不需要 `standalone.min.js`，因為專案會依自己的主題編譯程式。
+
+## 依類別名稱的來源選擇 \{#choose\}
+
+| 類別名稱出現在 | 使用 | 遇到缺少規則的類別前的下載量（壓縮後） |
+| --- | --- | --- |
+| 原始碼中 | `static` | 無 |
+| 原始碼中，另有少數來自 CMS 或 API | `static` 加上 `backfill` | 4.4 KB |
+| 伺服器渲染的 HTML 中 | `prerender`；某個部分較慢時加上 `stream` | 無 |
+| 該 HTML 中，以及之後頁面變更時 | [`progressive`](/guide/rendering-modes#progressive-rendering) | 約 10 KB 與一份 manifest |
+| 只在瀏覽器中 | `runtime`；沒有建置流程時使用 `standalone.min.js` | 51.1 KB 或 50.1 KB |
 
 ## 升級 \{#upgrade\}
 

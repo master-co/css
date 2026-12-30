@@ -1,0 +1,37 @@
+---
+import IconChevronDown from '@master/icons-astro/native/16/soft/chevron-down'
+import '@master/internal-site/styles/system/disclosure.ts'
+import '@master/internal-site/styles/system/table.ts'
+import '@master/internal-site/styles/system/tray.ts'
+import '@master/internal-site/styles/documentation-illustration.css'
+import '~/site/styles/blog-figures.css'
+import { siteOf } from '@master/internal-site/astro/site-context'
+import type { DataTable } from '~/site/utils/data-figure'
+
+/** Measured data on the tray a post's drawings use: the plot, its conditions, and its numbers as a table. */
+interface Props { title: string, alt: string, caption: string, table: DataTable }
+const { title, alt, caption, table } = Astro.props
+const { t } = siteOf(Astro)
+---
+
+<figure class="blog-data tray ui-tray" aria-label={title}>
+  <figcaption class="ui-tray-head">
+    <p class="ui-tray-title">{title}</p>
+  </figcaption>
+  <div class="blog-data-plot sheet sheet-flat">
+    <p class="sr-only">{alt}</p>
+    <slot />
+  </div>
+  <p class="ui-tray-caption">{caption}</p>
+  <details class="accordion-item ui-disclosure" data-variant="text-description">
+    <summary class="accordion-trigger">{t('Data table')}<IconChevronDown class="accordion-chevron icon" /></summary>
+    <div class="ui-disclosure-body">
+      <table class="table blog-data-table">
+        <thead><tr class="table-row">{table.columns.map(column => <th class="table-heading" scope="col">{column}</th>)}</tr></thead>
+        <tbody>{table.rows.map(([name, ...cells]) => (
+          <tr class="table-row"><th class="table-heading" scope="row">{name}</th>{cells.map(cell => <td class="table-cell">{cell}</td>)}</tr>
+        ))}</tbody>
+      </table>
+    </div>
+  </details>
+</figure>

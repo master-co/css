@@ -500,5 +500,6 @@
   "New feature": "新功能",
   "What each release adds, and how Master CSS works.": "每个版本的新内容，以及 Master CSS 的工作原理。",
   "Blog: releases and engineering notes - Master CSS": "博客：版本发布与技术文章 - Master CSS",
-  "What each Master CSS release adds, with code to try, and articles on when CSS is generated and how it reaches the page in Vite and Next.js.": "介绍每个 Master CSS 版本的新内容和可以直接试用的代码，并说明在 Vite 与 Next.js 中，CSS 何时生成、如何到达页面。"
+  "What each Master CSS release adds, with code to try, and articles on when CSS is generated and how it reaches the page in Vite and Next.js.": "介绍每个 Master CSS 版本的新内容和可以直接试用的代码，并说明在 Vite 与 Next.js 中，CSS 何时生成、如何到达页面。",
+  "Data table": "数据表"
 }
