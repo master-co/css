@@ -73,7 +73,7 @@ Vite의 일반 [프로덕션 빌드](https://vite.dev/guide/build.html)는 `inde
 
 `masterCSS({ mode: 'prerender' })`에서 이 예제의 HTML에는 버튼 클래스가 없으므로 어느 색상에도 생성 규칙이 없습니다. 브라우저가 나중에 버튼을 만들 수는 있지만 prerender 모드는 누락 규칙을 생성할 Master CSS 런타임을 제공하지 않습니다.
 
-prerender 모드는 빌드가 실제로 내용이 있는 HTML을 출력할 때 유용합니다. HTML에 이미 `<button class="bg-blue">Select</button>`이 있다면 Master CSS는 파란 클래스 규칙을 생성할 수 있습니다. neutral 변형이 클릭 후에만 나타나면 다른 CSS 소스가 여전히 필요합니다. 프레임워크가 HTML 생성을 담당하면 [프레임워크 통합](/guide/installation#integrations)을 사용하세요.
+prerender 모드는 빌드가 실제로 내용이 있는 HTML을 출력할 때 유용합니다. HTML에 이미 `<button class="bg-blue">Select</button>`이 있다면 Master CSS는 파란 클래스 규칙을 생성할 수 있습니다. neutral 변형이 클릭 후에만 나타나면 다른 CSS 소스가 여전히 필요합니다. [`backfill`](/guide/rendering-modes#backfill)이 그 소스가 될 수 있습니다. 브라우저에서 처음 나타나는 클래스의 CSS를 생성합니다. 프레임워크가 HTML 생성을 담당하면 [프레임워크 통합](/guide/installation#integrations)을 사용하세요.
 
 ## 브라우저 생성은 DOM에 연결된 클래스를 따릅니다 \{#browser-generation-follows-connected-classes\}
 

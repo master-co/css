@@ -153,4 +153,4 @@ export function Badge({ tone }: {
 
 <a id="a-better-foundation-for-nextjs"></a>
 
-페이지에 표시될 모든 클래스가 빌드 시점 HTML에 이미 있다면 `prerender`를 선택하세요. 각 페이지가 생성된 CSS를 함께 전달하고 Master CSS 런타임을 불러오지 않습니다. 점진적 모드는 최종 빌드 시점 HTML 기반 CSS와 새 클래스의 런타임 지원이라는 구체적인 필요가 있을 때만 선택하세요. 앱 전체에 적용하기 전에 사전 렌더링 페이지와 동적 라우트를 모두 검증하세요.
+페이지에 표시될 모든 클래스가 빌드 시점 HTML에 이미 있다면 `prerender`를 선택하세요. 각 페이지가 생성된 CSS를 함께 전달하고 Master CSS 런타임을 불러오지 않습니다. 나중에 나타나는 클래스가 몇 개뿐이라면 `static`이나 `prerender`를 유지하고 [`backfill`](/guide/rendering-modes#backfill)을 켜세요. 페이지는 작은 관찰 스크립트로 시작하고, CSS가 없는 Master CSS 클래스를 만났을 때 엔진을 불러옵니다. 점진적 모드는 최종 빌드 시점 HTML 기반 CSS와 새 클래스의 런타임 지원이라는 구체적인 필요가 있을 때만 선택하세요. 앱 전체에 적용하기 전에 사전 렌더링 페이지와 동적 라우트를 모두 검증하세요.

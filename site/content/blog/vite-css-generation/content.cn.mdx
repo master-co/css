@@ -73,7 +73,7 @@ Vite 的常规[生产构建](https://vite.dev/guide/build.html)以 `index.html` 
 
 使用 `masterCSS({ mode: 'prerender' })` 时，这个示例的 HTML 中没有任何按钮类名，因此两种按钮颜色都没有生成的规则。浏览器之后可以创建按钮，但预渲染模式不提供 Master CSS 运行时，无法生成缺少的规则。
 
-当构建输出的 HTML 确实包含内容时，预渲染模式才有用。如果 HTML 中已经有 `<button class="bg-blue">Select</button>`，Master CSS 就能据此生成蓝色的类规则。如果 neutral 变体只在点击后才出现，它仍然需要其他 CSS 来源。由框架负责生成 HTML 时，请使用[对应框架的集成](/guide/installation#integrations)。
+当构建输出的 HTML 确实包含内容时，预渲染模式才有用。如果 HTML 中已经有 `<button class="bg-blue">Select</button>`，Master CSS 就能据此生成蓝色的类规则。如果 neutral 变体只在点击后才出现，它仍然需要其他 CSS 来源。[`backfill`](/guide/rendering-modes#backfill) 可以充当这个来源：它会为到浏览器中才首次出现的类名生成 CSS。由框架负责生成 HTML 时，请使用[对应框架的集成](/guide/installation#integrations)。
 
 ## 按已连接的类名在浏览器生成规则 \{#browser-generation-follows-connected-classes\}
 

@@ -153,4 +153,4 @@ export function Badge({ tone }: {
 
 <a id="a-better-foundation-for-nextjs"></a>
 
-建置時 HTML 已包含頁面會顯示的每個 class 時，請選擇 `prerender`：每個頁面都帶著生成的 CSS，不會載入 Master CSS runtime。有明確需求時才選擇漸進式模式：根據最終建置時 HTML 生成 CSS，並由 runtime 支援新 classes。套用至整個應用程式之前，請同時驗證預先渲染頁面與動態路由。
+建置時 HTML 已包含頁面會顯示的每個 class 時，請選擇 `prerender`：每個頁面都帶著生成的 CSS，不會載入 Master CSS runtime。如果之後只會出現少數新 class，可以維持 `static` 或 `prerender`，再開啟 [`backfill`](/guide/rendering-modes#backfill)：頁面一開始只載入小型的觀察程式，遇到沒有 CSS 的 Master CSS class 時才載入引擎。有明確需求時才選擇漸進式模式：根據最終建置時 HTML 生成 CSS，並由 runtime 支援新 classes。套用至整個應用程式之前，請同時驗證預先渲染頁面與動態路由。

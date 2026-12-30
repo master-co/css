@@ -153,4 +153,4 @@ export function Badge({ tone }: {
 
 <a id="a-better-foundation-for-nextjs"></a>
 
-ページに表示されるすべての class がビルド時の HTML に含まれているなら、`prerender` を選びます。各ページは生成された CSS を持ち、Master CSS ランタイムを読み込みません。プログレッシブモードは、最終的なビルド時 HTML に基づく CSS と、新しい class へのランタイム対応という具体的な必要がある場合にだけ選びます。アプリ全体へ適用する前に、事前レンダリングページと動的ルートの両方を検証してください。
+ページに表示されるすべての class がビルド時の HTML に含まれているなら、`prerender` を選びます。各ページは生成された CSS を持ち、Master CSS ランタイムを読み込みません。後から現れる class が少しだけなら、`static` または `prerender` のまま [`backfill`](/guide/rendering-modes#backfill) を有効にします。ページは最初に小さな監視スクリプトだけを読み込み、CSS のない Master CSS の class が見つかった時点でエンジンを読み込みます。プログレッシブモードは、最終的なビルド時 HTML に基づく CSS と、新しい class へのランタイム対応という具体的な必要がある場合にだけ選びます。アプリ全体へ適用する前に、事前レンダリングページと動的ルートの両方を検証してください。

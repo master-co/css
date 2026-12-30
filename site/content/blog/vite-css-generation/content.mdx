@@ -56,7 +56,7 @@ Vite's ordinary [production build](https://vite.dev/guide/build.html) takes `ind
 
 With `masterCSS({ mode: 'prerender' })`, this example supplies no button classes in that HTML, so there are no generated rules for either button color. The browser can create the button later, but prerender mode supplies no Master CSS runtime to generate its missing rules.
 
-Prerender mode is useful when the build actually emits populated HTML. If that HTML already contained `<button class="bg-blue">Select</button>`, Master CSS could generate the blue class rule from it. The neutral variant would still need another CSS source if it appeared only after a click. Use the [framework's integration](/guide/installation#integrations) when the framework owns HTML generation.
+Prerender mode is useful when the build actually emits populated HTML. If that HTML already contained `<button class="bg-blue">Select</button>`, Master CSS could generate the blue class rule from it. The neutral variant would still need another CSS source if it appeared only after a click. [`backfill`](/guide/rendering-modes#backfill) can be that source: it generates the CSS of classes that first appear in the browser. Use the [framework's integration](/guide/installation#integrations) when the framework owns HTML generation.
 
 ## Browser generation follows connected classes \{#browser-generation-follows-connected-classes\}
 

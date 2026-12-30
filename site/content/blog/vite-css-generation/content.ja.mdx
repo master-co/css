@@ -73,7 +73,7 @@ Vite の通常の[本番ビルド](https://vite.dev/guide/build.html)は `index.
 
 `masterCSS({ mode: 'prerender' })` では、この例の HTML にボタンの class がないため、どちらの色の生成ルールもありません。後からブラウザーがボタンを作れますが、prerender モードは不足ルールを生成する Master CSS ランタイムを配信しません。
 
-prerender モードは、ビルドが内容を持つ HTML を実際に出力する場合に役立ちます。HTML にすでに `<button class="bg-blue">Select</button>` があれば、Master CSS は青い class のルールを生成できます。neutral バリアントがクリック後にしか現れなければ、別の CSS ソースが必要です。HTML の生成をフレームワークが担う場合は、[フレームワークのインテグレーション](/guide/installation#integrations)を使います。
+prerender モードは、ビルドが内容を持つ HTML を実際に出力する場合に役立ちます。HTML にすでに `<button class="bg-blue">Select</button>` があれば、Master CSS は青い class のルールを生成できます。neutral バリアントがクリック後にしか現れなければ、別の CSS ソースが必要です。[`backfill`](/guide/rendering-modes#backfill) を使えば、ブラウザーで初めて現れる class の CSS を生成して補えます。HTML の生成をフレームワークが担う場合は、[フレームワークのインテグレーション](/guide/installation#integrations)を使います。
 
 ## ブラウザーでの生成は接続済み class を追う \{#browser-generation-follows-connected-classes\}
 

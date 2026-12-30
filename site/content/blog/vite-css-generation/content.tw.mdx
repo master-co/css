@@ -73,7 +73,7 @@ Vite 一般的[正式建置](https://vite.dev/guide/build.html)以 `index.html` 
 
 使用 `masterCSS({ mode: 'prerender' })` 時，此範例的 HTML 沒有按鈕 classes，因此兩種按鈕色彩都不會有生成規則。瀏覽器之後可以建立按鈕，但 prerender 模式不提供 Master CSS runtime 來生成缺少的規則。
 
-prerender 模式適合建置確實輸出有內容 HTML 的情況。若該 HTML 已包含 `<button class="bg-blue">Select</button>`，Master CSS 就能依此生成藍色 class 規則。neutral 變體若只在點擊後出現，仍需要其他 CSS 來源。HTML 由框架生成時，請使用[框架整合](/guide/installation#integrations)。
+prerender 模式適合建置確實輸出有內容 HTML 的情況。若該 HTML 已包含 `<button class="bg-blue">Select</button>`，Master CSS 就能依此生成藍色 class 規則。neutral 變體若只在點擊後出現，仍需要其他 CSS 來源。[`backfill`](/guide/rendering-modes#backfill) 就能補上這個來源：它會為到瀏覽器才首次出現的 class 生成 CSS。HTML 由框架生成時，請使用[框架整合](/guide/installation#integrations)。
 
 ## 瀏覽器生成追蹤已連接的 classes \{#browser-generation-follows-connected-classes\}
 

@@ -153,4 +153,4 @@ export function Badge({ tone }: {
 
 <a id="a-better-foundation-for-nextjs"></a>
 
-如果构建时的 HTML 已包含页面会显示的所有类名，请选择 `prerender`：每个页面都自带生成的 CSS，不加载 Master CSS 运行时。只有确实需要根据最终的构建时 HTML 生成 CSS，同时由运行时支持新类名时，才选择渐进式模式。在整个应用中采用之前，请同时验证一个预渲染页面，以及应用中的动态路由。
+如果构建时的 HTML 已包含页面会显示的所有类名，请选择 `prerender`：每个页面都自带生成的 CSS，不加载 Master CSS 运行时。如果之后只会出现少数新类名，可以保留 `static` 或 `prerender`，再开启 [`backfill`](/guide/rendering-modes#backfill)：页面一开始只加载一个小型观察程序，遇到没有 CSS 的 Master CSS 类名时才加载引擎。只有确实需要根据最终的构建时 HTML 生成 CSS，同时由运行时支持新类名时，才选择渐进式模式。在整个应用中采用之前，请同时验证一个预渲染页面，以及应用中的动态路由。

@@ -138,4 +138,4 @@ Use the [default Next.js setup](/guide/installation/nextjs) when source scanning
 
 <a id="a-better-foundation-for-nextjs"></a>
 
-Choose `prerender` when the build-time HTML already contains every class a page will show: each page carries its generated CSS and loads no Master CSS runtime. Choose progressive mode only for a concrete need: CSS based on final build-time HTML with runtime support for new classes. Verify both a pre-rendered page and any dynamic routes before applying that choice across an application.
+Choose `prerender` when the build-time HTML already contains every class a page will show: each page carries its generated CSS and loads no Master CSS runtime. If only a few classes appear later, stay with `static` or `prerender` and turn on [`backfill`](/guide/rendering-modes#backfill): the page starts with a small observer and loads the engine when it meets a Master CSS class that has no CSS. Choose progressive mode only for a concrete need: CSS based on final build-time HTML with runtime support for new classes. Verify both a pre-rendered page and any dynamic routes before applying that choice across an application.
