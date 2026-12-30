@@ -1,6 +1,6 @@
 import { nativeDeclarationOptions } from '../../scripts/typescript-declarations.mjs'
 import { readFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { defineConfig } from 'tsdown'
 
 // Browsers execute programs with the JavaScript engine the binding's browser entry
@@ -24,18 +24,31 @@ const browserBindingLoader = {
 }
 
 // The global bundle inlines the lazy engine import as a namespace; re-export only
-// createEngine so the render APIs of @master/css stay tree-shaken.
+// createEngine so the render APIs of @master/css stay tree-shaken. Its runtime inserts
+// single rules, so the bundle also leaves out the engine's CSS deltas.
 const globalEngineModule = '\0master-css-global-engine'
+const globalDeltaModule = '\0master-css-global-delta'
+const runtimeCore = fileURLToPath(new URL('src/core.ts', import.meta.url))
+const engineDelta = fileURLToPath(new URL('../engine-js/src/delta.ts', import.meta.url))
 const globalEngineLoader = {
   name: 'global-engine-loader',
   resolveId: {
     order: 'pre' as const,
     handler(source: string, importer?: string) {
       if (source === '@master/css' && importer !== globalEngineModule) return globalEngineModule
+      if (source === './delta' && importer && fileURLToPath(new URL('delta.ts', pathToFileURL(importer))) === engineDelta) return globalDeltaModule
     }
+  },
+  // The bundle has the engine anyway; a static import spares its modules the wrappers that defer them.
+  transform(code: string, id: string) {
+    if (id !== runtimeCore) return
+    const lazyImport = `await import('@master/css')`
+    if (!code.includes(lazyImport)) throw new Error(`${id} no longer imports the engine with ${lazyImport}.`)
+    return `import * as masterCSSEngine from '@master/css'\n${code.replace(lazyImport, 'masterCSSEngine')}`
   },
   load(id: string) {
     if (id === globalEngineModule) return `export { createEngine } from '@master/css'`
+    if (id === globalDeltaModule) return `export class CSSDelta { variables = new Set(); take() { throw new Error('The Master CSS CDN runtime has no CSS deltas.') } }`
   }
 }
 
