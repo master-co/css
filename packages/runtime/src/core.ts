@@ -23,9 +23,8 @@ import {
 } from './debuggers'
 import HydratedGeneratedRule from './generated-rule'
 import RuntimeLayer from './layer'
-import { THEME_TOKENS_LAYER } from './theme-layer'
 import registerGlobal from './register-global'
-import RuntimeHost, { LAYER_ORDER, getGeneratedRuleNodeTexts, isLayerBlockRule } from './host'
+import RuntimeHost, { LAYER_ORDER, getGeneratedRuleNodeTexts, insertGeneratedRule, isLayerBlockRule } from './host'
 import { applyDeferredMutationDelta, applyRuntimeMutationDelta } from './mutation'
 import {
   findRuntimeStyleElement,
@@ -470,19 +469,25 @@ export class MasterCSSRuntime extends RuntimeHost implements Disposable {
     try {
       const expectedRules = expectedStyle.sheet?.cssRules
       if (!expectedRules) return false
-      const checkedLayers = new Set<string>()
-      for (const layer of expectedRules) {
-        if (!isLayerBlockRule(layer) || layer.name === THEME_TOKENS_LAYER || checkedLayers.has(layer.name)
-          || !snapshot.rules.some(rule => rule.layer === layer.name)) continue
-        checkedLayers.add(layer.name)
-        const nodeCount = snapshot.rules
-          .filter(rule => rule.layer === layer.name)
-          .reduce((count, rule) => count + (rule.nodes?.length || 1), 0)
-        if (layer.cssRules.length !== nodeCount) return false
-      }
       const actualRules = [...sheet.cssRules]
-      return actualRules.length === expectedRules.length
-        && actualRules.every((rule, index) => rule.cssText === expectedRules[index].cssText)
+      const layers = new Set<string>()
+      return actualRules.length === expectedRules.length && actualRules.every((actual, index) => {
+        const expected = expectedRules[index]
+        // Later layers of a name hold keyframes that were declared in one.
+        const texts = isLayerBlockRule(expected) && !layers.has(expected.name) && layers.add(expected.name)
+          ? snapshot.rules.filter(rule => rule.layer === expected.name).flatMap(getGeneratedRuleNodeTexts)
+          : []
+        const { cssRules } = expected as CSSLayerBlockRule
+        if (texts.length && cssRules.length !== texts.length) return false
+        if (actual.cssText === expected.cssText) return true
+        // A runtime that had this stylesheet before wrote the rules it inserted its own way.
+        for (const [position, text] of texts.entries()) {
+          if ((actual as CSSLayerBlockRule).cssRules?.[position]?.cssText === cssRules[position].cssText) continue
+          ;(expected as CSSLayerBlockRule).deleteRule(position)
+          insertGeneratedRule(expected as CSSLayerBlockRule, text, position)
+        }
+        return actual.cssText === expected.cssText
+      })
     } finally {
       expectedStyle.remove()
     }

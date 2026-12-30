@@ -10,6 +10,8 @@ Browser engines omit manifest compilation, render sessions and inspection (they 
 
 The engine is imported dynamically. On a progressive page whose `style#master-css` has a valid, non-empty hydration manifest, `start()` defers it: no engine module or project manifest is loaded, the pre-rendered CSSOM stays untouched, and the runtime only tracks class usage against the hydration manifest's `classNames`: rendered rule-producing classes in rule order, rendered classes without rules, rule-free classes referenced by the page's generated rule selectors, then rule-free classes that project manifest selectors reference, so page scripts can toggle state classes such as `active` and mode classes such as `dark`. Startup replays them in that order; hydration then trusts the client engine's own snapshot IR and verifies it against `resourceOrder`, per-layer node counts and the CSSOM text. Deferred `snapshot().classRules` has usage counts and no rules. The first uncovered connected class, `ready()`, a rule API call, `refresh()` or `enginePrefetch: 'idle'` starts the engine. A deferred `refresh()` replaces the manifest source without calling the loader; during loading, `refresh()` and emitted-global registrations queue in order. Startup runs the existing hydration checks, ensures uncovered connected classes, and queues removal of hydrated classes that are no longer connected, in eager startup as well. A failed engine keeps rule APIs throwing `RUNTIME_ENGINE_NOT_READY`; `refresh()` or a new `start()` retries. `disconnect()` lets startup continue; `dispose()` cancels it, rejects `ready()` with `RUNTIME_DISPOSED` and makes `observe()` throw it. Both leave a progressive stylesheet as it is, including its keyframes, but mark one an engine has worked on: its rules may have been released, so the next `start()` is eager and hydration decides. Pages without that hydration data, and `engine: 'eager'`, start the engine during `start()`.
 
+`host.ts` inserts conditional rules nested, `.x{@media …{…}}` instead of `@media …{.x{…}}` (`nested-rule.ts`): Chromium invalidates only the elements the selector matches for a nested one, and the whole document for a top-level one. Only a rule of one style rule with plain declarations is nested, in browsers with `CSSNestedDeclarations`; every other text, and one the browser rejects nested, goes in as generated. Generated text, snapshots and hydrated CSS stay unnested, so a hydration check that fails compares again with the rules nested, as an earlier runtime on the same stylesheet may have written them.
+
 Runtime does not expose a global event bus or tooling observer API. Third-party class observation should use DOM `MutationObserver` or explicit public runtime state. Development debug helpers are internal and must remain development-only: `dist/index.js` keeps `process.env.NODE_ENV` for the application's bundler, which `e2e/development-diagnostics.test.ts` checks, and the global bundle drops them.
 
 ## Owns
@@ -58,6 +60,7 @@ Mutable registries, DOM nodes, layers, and binding sessions are internal.
 - `src/utility-layer.ts`
 - `src/css-runtime.ts`
 - `src/global.min.ts`
+- `src/nested-rule.ts`
 - `src/register-global.ts`
 
 ## Risk Areas

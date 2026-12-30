@@ -16,6 +16,7 @@ import RuntimeLayer, { getRuleNodeCount, type RuntimeLayerRule, type RuntimeReso
 import RuntimeThemeLayer, { THEME_TOKENS_LAYER } from './theme-layer'
 import RuntimeUtilityLayer from './utility-layer'
 import { isDocumentRoot } from './hydration'
+import { nestConditions } from './nested-rule'
 
 export const LAYER_ORDER = ['theme', 'base', 'defaults', 'components', 'utilities'] as const
 
@@ -23,9 +24,20 @@ export function isLayerBlockRule(rule: CSSRule): rule is CSSLayerBlockRule {
   return rule.constructor.name === 'CSSLayerBlockRule'
 }
 
-export function getGeneratedRuleNodeTexts(rule: RuntimeLayerRule) {
-  const nodes = 'nodes' in rule ? rule.nodes : undefined
-  return nodes?.length ? nodes.map(({ text }) => text) : [rule.text]
+export function insertGeneratedRule(layer: CSSLayerBlockRule, text: string, index: number) {
+  const nested = nestConditions(text)
+  if (nested) {
+    try {
+      return layer.insertRule(nested, index)
+    } catch {
+      // The rule as generated reports what the browser rejects.
+    }
+  }
+  return layer.insertRule(text, index)
+}
+
+export function getGeneratedRuleNodeTexts(rule: { text: string, nodes?: readonly { text: string }[] }) {
+  return rule.nodes?.length ? rule.nodes.map(({ text }) => text) : [rule.text]
 }
 
 function cloneEmittedGlobals(emittedGlobals?: MasterCSSEmittedGlobals): Required<MasterCSSEmittedGlobals> {
@@ -216,7 +228,7 @@ export default class RuntimeHost {
     const nodes = 'nodes' in rule ? rule.nodes : undefined
     for (const [nodeIndex, text] of getGeneratedRuleNodeTexts(rule).entries()) {
       try {
-        const insertedIndex = nativeLayer.insertRule(text, nativeIndex + rule.nativeNodeCount)
+        const insertedIndex = insertGeneratedRule(nativeLayer, text, nativeIndex + rule.nativeNodeCount)
         rule.nativeNodeCount++
         const native = nativeLayer.cssRules.item(insertedIndex) || undefined
         if (nodes?.[nodeIndex]) nodes[nodeIndex].native = native

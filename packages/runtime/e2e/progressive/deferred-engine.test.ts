@@ -430,3 +430,26 @@ test('observing again after disconnect() hydrates the pre-rendered keyframes aga
     return runtime.snapshot().hydration
   })).toEqual({ state: 'progressive', manifestLoaded: true })
 })
+
+test('observing again recognizes a conditional rule that left and returned', async ({ page }) => {
+  const warnings: string[] = []
+  page.on('console', (message) => { if (message.type() === 'warning') warnings.push(message.text()) })
+  const { loaderURL } = await openPrerenderedPage(page, '<p id="a" class="(left:1px)@xs"></p><p class="(top:1px)"></p>', ['(left:1px)@xs', '(top:1px)'])
+  await startDeferredRuntime(page, loaderURL, { engine: 'eager' })
+  await page.evaluate(() => {
+    const target = document.getElementById('a')!
+    target.className = ''
+  })
+  await waitForFrames(page)
+  await page.evaluate(() => {
+    globalThis.__MASTER_CSS_RUNTIME_TEST__.flushRetainedClassRules()
+    document.getElementById('a')!.className = '(left:1px)@xs'
+  })
+  await waitForFrames(page)
+  expect(await page.evaluate(() => {
+    const runtime = globalThis.__MASTER_CSS_RUNTIME_TEST__
+    runtime.disconnect().observe()
+    return runtime.snapshot().hydration
+  })).toEqual({ state: 'progressive', manifestLoaded: true })
+  expect(warnings).toEqual([])
+})
