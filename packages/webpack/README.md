@@ -71,6 +71,9 @@ The plugin accepts these four `mode` values:
 | `prerender` | Produces the same build output as `static`; a separate server renderer is needed to generate CSS from the rendered HTML. |
 | `progressive` | Starts the browser runtime; a separate server renderer can add initial CSS and the page hydration manifest. |
 
+With `static` or `prerender`, `backfill: true` also [generates the CSS of classes that first
+appear in the browser](https://css.master.co/guide/rendering-modes#backfill). A page loads the engine only when such a class appears.
+
 The browser runtime executes the project's runtime program, the
 manifest compiled at build time: development inlines it, and production builds emit
 it as a hashed `master-css-program.<hash>.bin` asset that runtime-mode HTML

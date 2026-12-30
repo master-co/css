@@ -63,7 +63,7 @@ export function createMasterCSSVitePlugin(
 }
 
 function createPlugins(options: ResolvedMasterCSSVitePluginOptions, emittedGlobalsAPI: EmittedGlobalsPluginAPI, usageGraphAPI: UsageGraphPluginAPI): Plugin[] {
-  const runtimeBootstrap = RuntimeBootstrapPlugin(options.mode === 'progressive')
+  const runtimeBootstrap = RuntimeBootstrapPlugin(options)
   const context = {
     pruneNativeCSS: options.pruneNativeCSS,
     globalStyleEntry: options.globalStyleEntry,
@@ -111,6 +111,7 @@ function createPlugins(options: ResolvedMasterCSSVitePluginOptions, emittedGloba
       plugins.push(PrerenderPlugin(options, context))
       break
   }
+  if (options.backfill) plugins.push(...InjectRuntimePlugins(options))
 
   return plugins
 }

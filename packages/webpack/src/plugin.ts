@@ -13,11 +13,13 @@ import {
   toBrowserProgramFacadeModule,
   toInlineProgramModule
 } from '@master/css-internal/program-module'
+import { toClassHeadsModule } from '@master/css-internal/class-heads'
 import { compileRuntimeProgram } from '@master/css/node'
 import {
   toHashedManifestAssetFileName,
   toHashedProgramAssetFileName,
   toVirtualCSSModulePath,
+  toVirtualClassHeadsModulePath,
   toVirtualDefaultManifestModulePath,
   toVirtualDefaultProgramModulePath,
   toVirtualEmittedGlobalsModulePath
@@ -94,10 +96,12 @@ export interface MasterCSSWebpackContext {
   virtualCSSImportModuleId: string
   virtualManifestModuleId: string
   virtualProgramModuleId: string
+  virtualClassHeadsModuleId: string
   virtualEmittedGlobalsModuleId: string
   runtimeEntryName: string
   slotCSSRule: string
   mode: ResolvedMasterCSSWebpackPluginOptions['mode']
+  backfill: boolean
   virtualModule?: Pick<VirtualModulesPlugin, 'writeModule'>
   shouldInjectRuntime(): boolean
   shouldPreloadRuntime(): boolean
@@ -120,6 +124,7 @@ export interface MasterCSSWebpackContext {
   getProgramAsset(assetFileName: string): Uint8Array | undefined
   createDefaultManifestModule(): Promise<string>
   createDefaultProgramModule(): Promise<string>
+  createClassHeadsModule(): Promise<string>
   /** Inlines the program in development; otherwise records its asset and returns a fetching facade. */
   createProgramModule(manifest: MasterCSSManifest): Promise<string>
   createEmittedGlobalsModule(): Promise<string>
@@ -151,6 +156,7 @@ export class MasterCSSWebpackPlugin {
   /** Only builds that import `virtual:master-css-program` compile the default program. */
   private defaultManifestRequested = false
   private defaultProgramRequested = false
+  private classHeadsRequested = false
   defaultManifestDependencies: string[] = []
   emittedGlobals: MasterCSSEmittedGlobals = {}
   resetReplayChain: Promise<unknown> = Promise.resolve()
@@ -298,6 +304,11 @@ export class MasterCSSWebpackPlugin {
   private async createDefaultProgramModule() {
     this.defaultProgramRequested = true
     return this.createProgramModule(await this.loadDefaultManifest())
+  }
+
+  private async createClassHeadsModule() {
+    this.classHeadsRequested = true
+    return toClassHeadsModule(await this.loadDefaultManifest())
   }
 
   private getDefaultManifestDependencyPaths() {
@@ -467,10 +478,12 @@ export class MasterCSSWebpackPlugin {
       virtualCSSImportModuleId: toVirtualCSSModulePath(compilerContext),
       virtualManifestModuleId: toVirtualDefaultManifestModulePath(compilerContext),
       virtualProgramModuleId: toVirtualDefaultProgramModulePath(compilerContext),
+      virtualClassHeadsModuleId: toVirtualClassHeadsModulePath(compilerContext),
       virtualEmittedGlobalsModuleId: toVirtualEmittedGlobalsModulePath(compilerContext),
       runtimeEntryName: RUNTIME_ENTRY_NAME,
       slotCSSRule: this.scanner.slotCSSRule,
       mode: this.pluginOptions.mode,
+      backfill: this.pluginOptions.backfill,
       shouldInjectRuntime: () => shouldInjectRuntime(this.pluginOptions),
       shouldPreloadRuntime: () => shouldPreloadRuntime(this.pluginOptions),
       on: (...args) => this.on(...args),
@@ -520,6 +533,7 @@ export class MasterCSSWebpackPlugin {
       getProgramAsset: assetFileName => this.programAssets.get(assetFileName),
       createDefaultManifestModule: () => this.createDefaultManifestModule(),
       createDefaultProgramModule: () => this.createDefaultProgramModule(),
+      createClassHeadsModule: () => this.createClassHeadsModule(),
       createProgramModule: manifest => this.createProgramModule(manifest),
       createEmittedGlobalsModule: () => this.createEmittedGlobalsModule(),
       createGeneratedCSSResult: () => this.createExtractedCSSResult(),
@@ -549,6 +563,7 @@ export class MasterCSSWebpackPlugin {
         if (!context.virtualModule || !context.virtualManifestModuleId) return
         const manifest = await this.loadDefaultManifest()
         if (this.defaultManifestRequested) context.writeVirtualModule(context.virtualManifestModuleId, this.toManifestModule(manifest))
+        if (this.classHeadsRequested) context.writeVirtualModule(context.virtualClassHeadsModuleId, toClassHeadsModule(manifest))
         if (!this.defaultProgramRequested) return
         // The program is compiled from the same manifest, so HMR refreshes the runtime with it.
         context.writeVirtualModule(context.virtualProgramModuleId, await this.createProgramModule(manifest))
@@ -602,7 +617,7 @@ export class MasterCSSWebpackPlugin {
       UsageGraphPlugin(context),
       GeneratedCSSAssetsPlugin(context),
       RuntimeMetadataPlugin(context),
-      ...context.shouldInjectRuntime()
+      ...context.shouldInjectRuntime() || context.backfill
         ? [
           RuntimeEntryPlugin(context),
           RuntimeHTMLAssetsPlugin(context)

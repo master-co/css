@@ -9,7 +9,7 @@ published consumers. It is not a general-purpose shared utility package.
 ## Owns
 
 - Virtual module ids and `?master-css-manifest` / `?master-css-program` request helpers.
-- Generated manifest, runtime program, emittedGlobals, and runtime-bootstrap module source helpers.
+- Generated manifest, runtime program, class heads, emittedGlobals, and runtime-bootstrap module source helpers, with the validation of the `mode`, `runtime` and `backfill` options.
 - Merging emittedGlobals of separate stylesheet hosts.
 - Shared default project-manifest loading and the narrow manifest virtual-module plugin,
   which also serves `virtual:master-css-program` when its host passes a program compiler.
@@ -29,7 +29,7 @@ published consumers. It is not a general-purpose shared utility package.
 ## Internal Surface
 
 - Browser-safe: `.`, `./module`, `./manifest-module`, `./manifest-facade`,
-  `./program-module`, `./style-module`, `./emitted-globals-module`, `./runtime-bootstrap`,
+  `./program-module`, `./class-heads`, `./style-module`, `./emitted-globals-module`, `./runtime-bootstrap`,
   `./project`.
 - Node-only: `./node`, `./manifest-loader`, `./manifest-virtual-module`,
   `./workspace`, `./workspace-directories`.
@@ -45,6 +45,7 @@ declarations.
 - `src/manifest-module.ts`
 - `src/manifest-facade.ts`
 - `src/program-module.ts`
+- `src/class-heads.ts`
 - `src/style-module.ts`
 - `src/emitted-globals-module.ts`
 - `src/runtime-bootstrap.ts`

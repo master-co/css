@@ -17,6 +17,11 @@ import {
   toInlineProgramModule,
   toProgramPreloadLinkAttrs
 } from '@master/css-internal/program-module'
+import {
+  RESOLVED_VIRTUAL_CLASS_HEADS_ID,
+  VIRTUAL_CLASS_HEADS_ID,
+  toClassHeadsModule
+} from '@master/css-internal/class-heads'
 import { compileRuntimeProgram } from '@master/css/node'
 import {
   normalizeEmittedGlobals,
@@ -117,12 +122,12 @@ function invalidateModule(module: ModuleNode | undefined, server: { moduleGraph:
   return [module]
 }
 
-/** Client runtime inputs: the program, inline in development and a public asset in builds, and emitted globals. */
+/** Client runtime inputs: the program, inline in development and a public asset in builds, class heads and emitted globals. */
 function RuntimeVirtualModulesPlugin(publicProgramHref: string, projectDir: string): Plugin {
   const resolvedEmittedGlobalsId = `\0${VIRTUAL_EMITTED_GLOBALS_ID}`
   let command: string | undefined
   let cssManifestDependencies: string[] = []
-  const loadInlineProgram = async (pluginContext?: { addWatchFile?: (id: string) => void }) => {
+  const loadManifest = async (pluginContext?: { addWatchFile?: (id: string) => void }) => {
     const dependencies = new Set<string>()
     const result = await loadMasterCSSVirtualManifest({
       host: manifestHost,
@@ -134,7 +139,7 @@ function RuntimeVirtualModulesPlugin(publicProgramHref: string, projectDir: stri
       }
     })
     cssManifestDependencies = [...result.dependencies]
-    return toInlineProgramModule(await compileRuntimeProgram(result.manifest))
+    return result.manifest
   }
   const loadEmittedGlobals = async (pluginContext?: { addWatchFile?: (id: string) => void }) => {
     const dependencies = new Set<string>()
@@ -166,12 +171,14 @@ function RuntimeVirtualModulesPlugin(publicProgramHref: string, projectDir: stri
     },
     resolveId(id) {
       if (id === VIRTUAL_PROGRAM_ID) return RESOLVED_VIRTUAL_PROGRAM_ID
+      if (id === VIRTUAL_CLASS_HEADS_ID) return RESOLVED_VIRTUAL_CLASS_HEADS_ID
       if (id === VIRTUAL_EMITTED_GLOBALS_ID) return resolvedEmittedGlobalsId
     },
     async load(id) {
       if (id === resolvedEmittedGlobalsId) return loadEmittedGlobals(this)
+      if (id === RESOLVED_VIRTUAL_CLASS_HEADS_ID) return toClassHeadsModule(await loadManifest(this))
       if (id === RESOLVED_VIRTUAL_PROGRAM_ID) {
-        if (command === 'serve') return loadInlineProgram(this)
+        if (command === 'serve') return toInlineProgramModule(await compileRuntimeProgram(await loadManifest(this)))
         return toBrowserProgramFacadeModule(JSON.stringify(publicProgramHref))
       }
     },
@@ -183,6 +190,10 @@ function RuntimeVirtualModulesPlugin(publicProgramHref: string, projectDir: stri
         ...modules,
         ...invalidateModule(
           server.moduleGraph.getModuleById(RESOLVED_VIRTUAL_PROGRAM_ID),
+          server
+        ),
+        ...invalidateModule(
+          server.moduleGraph.getModuleById(RESOLVED_VIRTUAL_CLASS_HEADS_ID),
           server
         ),
         ...invalidateModule(
@@ -233,7 +244,7 @@ export const masterCSSNuxtModule: NuxtModule<MasterCSSNuxtModuleOptions> = defin
     // Development rewrites one stable file, which a restarted Nitro worker reads again.
     const manifestAssetPath = resolvePath(serverInputDir, dev ? 'master-css-manifest.dev.json' : toHashedManifestAssetFileName(manifestJSON))
     const devEmittedGlobalsPath = resolvePath(serverInputDir, 'master-css-emitted-globals.dev.json')
-    const hasClientRuntime = (options.mode === 'runtime' || options.mode === 'progressive') && options.injectRuntime
+    const hasClientRuntime = options.injectRuntime || options.backfill
     // Development inlines the program into its client module.
     const program = hasClientRuntime && !dev ? await compileRuntimeProgram(JSON.parse(manifestJSON)) : undefined
     const programFileName = program ? toHashedProgramAssetFileName(program) : ''
@@ -302,33 +313,20 @@ export const masterCSSNuxtModule: NuxtModule<MasterCSSNuxtModuleOptions> = defin
           mode: options.mode,
           scanner: options.scanner,
           pruneNativeCSS: options.pruneNativeCSS,
-          runtime: options.runtime
+          runtime: options.runtime,
+          backfill: options.backfill
         }).filter(plugin => !['master-css:prerender', 'master-css:inject-runtime', 'master-css:inject-runtime:serve', 'master-css:runtime-preload', 'master-css:program-preload'].includes(plugin.name))
         viteConfig.plugins.push([...masterCSSPlugins, ServerComponentUsagePlugin(nuxt, masterCSSPlugins)] as unknown as Plugin)
       })
     }
-    switch (options.mode) {
-      case 'progressive':
-      case 'runtime':
-        addCSSVitePlugin()
-        if (options.injectRuntime) {
-          addPlugin({
-            mode: 'client',
-            src: resolve(options.mode === 'progressive' ? './runtime/css-runtime-progressive' : './runtime/css-runtime')
-          }, {
-            append: true
-          })
-        }
-        break
-      case 'prerender':
-        addCSSVitePlugin()
-        break
-      case 'static':
-        // Fix: [plugin ssr-styles] Cannot inline generated static CSS during SSR.
-        if (nuxt.options.features?.inlineStyles)
-          nuxt.options.features.inlineStyles = false
-        addCSSVitePlugin()
-        break
+    // Fix: [plugin ssr-styles] Cannot inline generated static CSS during SSR.
+    if (options.mode === 'static' && nuxt.options.features?.inlineStyles) nuxt.options.features.inlineStyles = false
+    addCSSVitePlugin()
+    if (hasClientRuntime) {
+      const plugin = options.backfill
+        ? './runtime/css-backfill'
+        : options.mode === 'progressive' ? './runtime/css-runtime-progressive' : './runtime/css-runtime'
+      addPlugin({ mode: 'client', src: resolve(plugin) }, { append: true })
     }
 
     switch (options.mode) {

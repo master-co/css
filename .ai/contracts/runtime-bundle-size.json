@@ -19,10 +19,24 @@
         "ratio": 0.05
       }
     },
+    "packages/runtime/dist/standalone.min.js": {
+      "raw": 294475,
+      "gzip": 60888,
+      "brotli": 51278,
+      "allowance": {
+        "minimumBytes": 3072,
+        "ratio": 0.05
+      }
+    },
     "packages/runtime/dist/index.js (progressive critical path)": {
       "raw": 39325,
       "gzip": 10845,
       "brotli": 9793
+    },
+    "packages/runtime/dist/backfill.js": {
+      "raw": 5904,
+      "gzip": 2467,
+      "brotli": 2224
     }
   }
 }

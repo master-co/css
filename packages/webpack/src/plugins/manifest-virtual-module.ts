@@ -1,5 +1,6 @@
 import { VIRTUAL_MANIFEST_ID } from '@master/css-internal/manifest-module'
 import { VIRTUAL_EMITTED_GLOBALS_ID } from '@master/css-internal/emitted-globals-module'
+import { VIRTUAL_CLASS_HEADS_ID } from '@master/css-internal/class-heads'
 import { VIRTUAL_PROGRAM_ID } from '@master/css-internal/program-module'
 import type { Compiler } from 'webpack'
 import type { MasterCSSWebpackContext, WebpackSubPlugin } from '../plugin'
@@ -21,13 +22,15 @@ export default function ManifestVirtualModulePlugin(context: MasterCSSWebpackCon
             return
           }
 
-          // Browsers import the program and server code the manifest; both
+          // Browsers import the program and class heads, server code the manifest; all
           // compile the same project manifest and share its dependencies.
           const virtualModule = resolveData.request === VIRTUAL_MANIFEST_ID
             ? { id: context.virtualManifestModuleId, create: () => context.createDefaultManifestModule() }
             : resolveData.request === VIRTUAL_PROGRAM_ID
               ? { id: context.virtualProgramModuleId, create: () => context.createDefaultProgramModule() }
-              : undefined
+              : resolveData.request === VIRTUAL_CLASS_HEADS_ID
+                ? { id: context.virtualClassHeadsModuleId, create: () => context.createClassHeadsModule() }
+                : undefined
           if (virtualModule) {
             const addDependencies = () => {
               for (const dependency of context.getDefaultManifestDependencyPaths()) {

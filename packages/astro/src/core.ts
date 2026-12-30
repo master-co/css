@@ -128,7 +128,8 @@ function getViteOptions(options: ResolvedMasterCSSAstroIntegrationOptions): Mast
     scanner: options.scanner,
     pruneNativeCSS: options.pruneNativeCSS,
     globalStyleEntry: options.globalStyleEntry,
-    runtime: options.runtime
+    runtime: options.runtime,
+    backfill: options.backfill
   }
 }
 
@@ -151,14 +152,7 @@ export function createMasterCSSAstroIntegration(
     name: '@master/css-astro',
     hooks: {
       'astro:config:setup': async ({ addMiddleware, injectScript, updateConfig }) => {
-        switch (options.mode) {
-          case 'progressive':
-          case 'runtime':
-            if (options.injectRuntime) {
-              injectScript('page', ASTRO_RUNTIME_INJECTION)
-            }
-            break
-        }
+        if (options.injectRuntime || options.backfill) injectScript('page', ASTRO_RUNTIME_INJECTION)
         switch (options.mode) {
           case 'prerender':
           case 'progressive':

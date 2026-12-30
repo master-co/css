@@ -1,4 +1,4 @@
-import { resolveIntegrationMode, resolveIntegrationRuntime } from '@master/css-internal/runtime-bootstrap'
+import { resolveIntegrationBackfill, resolveIntegrationMode, resolveIntegrationRuntime } from '@master/css-internal/runtime-bootstrap'
 import type { MasterCSSIntegrationRuntimeOptions, MasterCSSRenderingMode } from '@master/css-schema/integration'
 import type { MasterCSSVitePluginOptions } from '@master/css-vite'
 
@@ -9,6 +9,7 @@ extends Omit<MasterCSSAstroIntegrationOptions, 'runtime'> {
   enabled: boolean
   mode: MasterCSSRenderingMode
   injectRuntime: boolean
+  backfill: boolean
   runtime: MasterCSSIntegrationRuntimeOptions
 }
 
@@ -22,6 +23,7 @@ export function resolveMasterCSSAstroIntegrationOptions(
     enabled: options.enabled ?? true,
     mode,
     runtime,
-    injectRuntime: runtime.enabled
+    injectRuntime: runtime.enabled,
+    backfill: resolveIntegrationBackfill(mode, options.backfill)
   }
 }

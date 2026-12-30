@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os'
 import { extname, join, normalize, relative } from 'node:path'
 import { chromium, type Browser } from '@playwright/test'
 import { describe, expect, it } from 'vitest'
+import MiniCssExtractPlugin from 'mini-css-extract-plugin'
 import webpack from 'webpack'
 import MasterCSSWebpackPlugin from '../dist/index.js'
 
@@ -278,3 +279,60 @@ it('inserts on-demand keyframes into the runtime stylesheet on first use', async
     rmSync(root, { recursive: true, force: true })
   }
 }, 180000)
+
+describe('Webpack static mode with backfill', () => {
+  it('generates classes the stylesheet lacks and loads the runtime program only then', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'master-css-webpack-backfill-'))
+    const dist = join(root, 'dist')
+    let browser: Browser | undefined
+    let server: Server | undefined
+    try {
+      writeFileSync(join(root, 'app.css'), '@import "@master/css";\n@theme { --color-probe: #123456; }\n')
+      // Nothing but a script puts the second class name together.
+      writeFileSync(join(root, 'entry.js'), [
+        'import "./app.css"',
+        'const element = document.getElementById("probe")',
+        'element.classList.add("(top:3px)")',
+        'globalThis.paint = name => element.classList.add(["bg", name].join("-"))',
+        ''
+      ].join('\n'))
+      await runWebpack({
+        mode: 'production',
+        context: root,
+        entry: './entry.js',
+        output: { path: dist, filename: '[name].js', chunkFilename: '[name].[contenthash:8].js', publicPath: './' },
+        module: { rules: [{ test: /\.css$/, use: [MiniCssExtractPlugin.loader, { loader: require.resolve('css-loader'), options: { url: false } }] }] },
+        plugins: [
+          new MiniCssExtractPlugin({ filename: 'app.css' }),
+          new MasterCSSWebpackPlugin({ backfill: true }, root),
+          new EmitFixtureAssetsPlugin('<!doctype html><html><head><link rel="stylesheet" href="./app.css"></head><body><main id="probe" class="swiper-slide">Probe</main><script src="./main.js"></script></body></html>', '')
+        ]
+      })
+      const css = readFileSync(join(dist, 'app.css'), 'utf8')
+      expect(css).toContain('top:3px')
+      // The names of utilities that the runtime entry holds are no usage.
+      expect(css).not.toMatch(/\.(?:flex|hidden|truncate)\b/)
+
+      const served = await serveDirectory(dist)
+      server = served.server
+      browser = await chromium.launch()
+      const page = await browser.newPage()
+      const requests: string[] = []
+      const errors: string[] = []
+      page.on('request', request => requests.push(new URL(request.url()).pathname))
+      page.on('pageerror', error => errors.push(error.message))
+      await page.goto(served.url, { waitUntil: 'networkidle' })
+      expect(await page.locator('script[src="./master-css-runtime.js"]').count()).toBe(1)
+      expect(await page.locator('#probe').evaluate(element => getComputedStyle(element).top)).toBe('3px')
+      expect(requests.filter(pathname => pathname.includes('master-css-program'))).toEqual([])
+      await page.evaluate(() => (globalThis as any).paint('probe'))
+      await page.waitForFunction(() => getComputedStyle(document.getElementById('probe')!).backgroundColor === 'rgb(18, 52, 86)')
+      expect(requests.filter(pathname => pathname.includes('master-css-program'))).toHaveLength(1)
+      expect(errors).toEqual([])
+    } finally {
+      await browser?.close()
+      await new Promise<void>((resolve) => server?.close(() => resolve()) ?? resolve())
+      rmSync(root, { recursive: true, force: true })
+    }
+  }, 180000)
+})

@@ -17,6 +17,7 @@ export const VIRTUAL_MODULE_DIR = 'node_modules/.master-css'
 const VIRTUAL_MODULE_DIR_SEGMENTS = ['node_modules', '.master-css'] as const
 const VIRTUAL_MODULE_PACKAGE_JSON_SOURCE = '{\n    "type": "module"\n}\n'
 const VIRTUAL_PROGRAM_FILE = 'master-css-program.js'
+const VIRTUAL_CLASS_HEADS_FILE = 'master-css-class-heads.js'
 
 export function toHashedManifestAssetFileName(json: string, basename = 'master-css-manifest') {
   const hash = createHash('sha256').update(json).digest('hex').slice(0, 8)
@@ -55,6 +56,10 @@ export function toVirtualDefaultManifestModulePath(context: string) {
 
 export function toVirtualDefaultProgramModulePath(context: string) {
   return join(context, ...VIRTUAL_MODULE_DIR_SEGMENTS, VIRTUAL_PROGRAM_FILE)
+}
+
+export function toVirtualClassHeadsModulePath(context: string) {
+  return join(context, ...VIRTUAL_MODULE_DIR_SEGMENTS, VIRTUAL_CLASS_HEADS_FILE)
 }
 
 export function toVirtualModulePackageJSONPath(context: string) {
@@ -101,6 +106,13 @@ export function createVirtualDefaultManifestModulePathPattern() {
 
 export function createVirtualDefaultProgramModulePathPattern() {
   const source = [...VIRTUAL_MODULE_DIR_SEGMENTS, VIRTUAL_PROGRAM_FILE]
+    .map(escapeRegExp)
+    .join(String.raw`[/\\]`)
+  return new RegExp(String.raw`(?:^|[/\\])${source}$`)
+}
+
+export function createVirtualClassHeadsModulePathPattern() {
+  const source = [...VIRTUAL_MODULE_DIR_SEGMENTS, VIRTUAL_CLASS_HEADS_FILE]
     .map(escapeRegExp)
     .join(String.raw`[/\\]`)
   return new RegExp(String.raw`(?:^|[/\\])${source}$`)

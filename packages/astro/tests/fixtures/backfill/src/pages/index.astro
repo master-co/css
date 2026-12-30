@@ -1,0 +1,16 @@
+---
+import '../styles/global.css'
+---
+<!doctype html>
+<html lang="en">
+  <head><title>Backfill</title></head>
+  <body>
+    <main id="probe" class="(top:3px) swiper-slide">Probe</main>
+    <script>
+      // Nothing but this script puts the class name together.
+      Object.assign(globalThis, {
+        paint: (name: string) => document.getElementById('probe')!.classList.add(['bg', name].join('-'))
+      })
+    </script>
+  </body>
+</html>

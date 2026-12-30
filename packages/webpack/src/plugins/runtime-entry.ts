@@ -2,9 +2,10 @@ import { fileURLToPath } from 'node:url'
 import type { Compiler } from 'webpack'
 import type { MasterCSSWebpackContext, WebpackSubPlugin } from '../plugin'
 
-/** Progressive pages may never start the engine, so their entry loads the program lazily. */
-function resolveRuntimePath(mode: MasterCSSWebpackContext['mode']) {
-  return fileURLToPath(new URL(mode === 'progressive' ? '../progressive-runtime.js' : '../runtime.js', import.meta.url))
+/** Progressive and backfilled pages may never start the engine, so their entries load the program lazily. */
+function resolveRuntimePath({ mode, backfill }: MasterCSSWebpackContext) {
+  const file = backfill ? '../backfill-runtime.js' : mode === 'progressive' ? '../progressive-runtime.js' : '../runtime.js'
+  return fileURLToPath(new URL(file, import.meta.url))
 }
 
 export default function RuntimeEntryPlugin(context: MasterCSSWebpackContext): WebpackSubPlugin {
@@ -22,7 +23,7 @@ export default function RuntimeEntryPlugin(context: MasterCSSWebpackContext): We
       // this additional entry. Keep chunk-specific templates when provided.
       const needsRuntimeFilename = typeof filename === 'function'
         || (typeof filename === 'string' && !/\[(?:name|id|chunkhash|contenthash)(?::\d+)?\]/.test(filename))
-      new EntryPlugin(compiler.context || context.compilerContext, resolveRuntimePath(context.mode), {
+      new EntryPlugin(compiler.context || context.compilerContext, resolveRuntimePath(context), {
         name: context.runtimeEntryName,
         ...(needsRuntimeFilename ? {
           filename: `_master-css/${context.runtimeEntryName}.[contenthash:8].${compiler.options.output.module ? 'mjs' : 'js'}`

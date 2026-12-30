@@ -54,6 +54,7 @@
 - Over-broad Turbopack JS loader rules breaking Next client component classification for linked workspace packages.
 - Runtime injection must preserve user `instrumentation-client` via the secondary alias before overriding Next's `private-next-instrumentation-client`.
 - Runtime, preload, mode default, and cascade-layer changes must be audited against Vite, Webpack, Nuxt, and Astro so integration behavior does not drift.
+- `backfill` uses the same client instrumentation hook in `static` and `prerender` mode, with an output of its own that starts only the class observer.
 - Progressive instrumentation-client output passes the runtime program as a dynamic import loader and adds no engine or program preloads, so a fully pre-rendered page does not request the runtime engine.
 
 ## Static Publication Invariants

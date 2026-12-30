@@ -45,6 +45,11 @@
       "import": "./dist/index.js",
       "default": "./dist/index.js"
     },
+    "./backfill": {
+      "types": "./dist/backfill.d.ts",
+      "import": "./dist/backfill.js",
+      "default": "./dist/backfill.js"
+    },
     "./default-program": {
       "types": "./dist/default-program.d.ts",
       "default": "./dist/default-program.js"

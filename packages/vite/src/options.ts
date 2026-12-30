@@ -1,4 +1,4 @@
-import { resolveIntegrationMode, resolveIntegrationRuntime } from '@master/css-internal/runtime-bootstrap'
+import { resolveIntegrationBackfill, resolveIntegrationMode, resolveIntegrationRuntime } from '@master/css-internal/runtime-bootstrap'
 import type {
   MasterCSSIntegrationRuntimeOptions,
   MasterCSSRenderingMode,
@@ -20,6 +20,11 @@ export interface MasterCSSVitePluginOptions {
   globalStyleEntry?: boolean
   scanner?: MasterCSSScannerConfiguration
   runtime?: boolean | MasterCSSIntegrationRuntimeOptions
+  /**
+   * In `static` and `prerender` mode, generates the CSS of classes the delivered stylesheets lack, such as
+   * names a script builds. Pages load the engine when the first one appears, and a small observer before.
+   */
+  backfill?: boolean
 }
 
 export interface ResolvedMasterCSSVitePluginOptions {
@@ -29,6 +34,7 @@ export interface ResolvedMasterCSSVitePluginOptions {
   globalStyleEntry?: boolean
   scanner?: MasterCSSScannerConfiguration
   injectRuntime?: boolean
+  backfill?: boolean
   avoidFOUC?: boolean
 }
 
@@ -40,6 +46,7 @@ Readonly<ResolvedMasterCSSVitePluginOptions> = Object.freeze({
   globalStyleEntry: false,
   scanner: Object.freeze({}),
   injectRuntime: false,
+  backfill: false,
   avoidFOUC: true
 })
 
@@ -55,6 +62,7 @@ export function resolveMasterCSSVitePluginOptions(
     globalStyleEntry: options.globalStyleEntry ?? false,
     scanner: options.scanner ?? {},
     injectRuntime: runtime.enabled,
+    backfill: resolveIntegrationBackfill(mode, options.backfill),
     avoidFOUC: runtime.avoidFOUC ?? true
   }
 }

@@ -112,7 +112,7 @@ For `runtime` or `progressive` mode, load the Vite-provided runtime bootstrap in
 import 'virtual:master-css-runtime'
 ```
 
-This module starts the runtime with the compiled runtime program and emitted globals and handles Vite HMR. `static` and `prerender` modes do not use this client import.
+This module starts the runtime with the compiled runtime program and emitted globals and handles Vite HMR. `static` and `prerender` modes use this client import only with `backfill: true`, which [generates the CSS of classes that first appear in the browser](https://css.master.co/guide/rendering-modes#backfill).
 
 ### Server hook
 

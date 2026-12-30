@@ -30,6 +30,12 @@ declare module 'virtual:master-css-program' {
   export default program
 }
 
+declare module 'virtual:master-css-class-heads' {
+  /** The names of the project's utilities and the words of its tokens, as `classHeads` of `startBackfill()` takes them. */
+  const classHeads: string
+  export default classHeads
+}
+
 declare module 'virtual:master-css-emitted-globals' {
   import type { MasterCSSEmittedGlobals } from '@master/css-schema/emitted-globals'
 

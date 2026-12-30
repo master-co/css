@@ -1,6 +1,7 @@
 import { EMPTY_MANIFEST_JSON } from '@master/css-internal/manifest-module'
 import { toInlineManifestModule } from '@master/css-internal/manifest-facade'
 import { EMPTY_EMITTED_GLOBALS_MODULE } from '@master/css-internal/emitted-globals-module'
+import { toClassHeadsModule } from '@master/css-internal/class-heads'
 import { toInlineProgramModule } from '@master/css-internal/program-module'
 import type { Compiler } from 'webpack'
 import VirtualModulesPlugin from 'webpack-virtual-modules'
@@ -79,6 +80,7 @@ export default function VirtualModuleRegistryPlugin(context: MasterCSSWebpackCon
         [context.virtualManifestModuleId]: toInlineManifestModule(EMPTY_MANIFEST_JSON),
         // A placeholder: resolving `virtual:master-css-program` writes the compiled program.
         [context.virtualProgramModuleId]: toInlineProgramModule(new Uint8Array()),
+        [context.virtualClassHeadsModuleId]: toClassHeadsModule({}),
         [context.virtualEmittedGlobalsModuleId]: EMPTY_EMITTED_GLOBALS_MODULE
       }
       if (Native) {

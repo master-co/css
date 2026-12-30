@@ -1,0 +1,3 @@
+@import '@master/css';
+@source './app.vue';
+@theme { --color-probe: #123456; }

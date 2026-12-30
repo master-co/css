@@ -101,5 +101,6 @@ Default options:
 | `mode` | `'static'` | Selects `static`, `prerender`, `runtime`, or `progressive` rendering. |
 | `scanner` | `{}` | Scanner configuration passed through to the shared Vite pipeline. |
 | `runtime` | `{ enabled: false }` | Enabled by runtime/progressive modes. Explicit enabled values must agree with the mode. `avoidFOUC` has no effect in Nuxt, whose HTML is rendered by Nitro. |
+| `backfill` | `false` | With `static` or `prerender`, [generates the CSS of classes that first appear in the browser](https://css.master.co/guide/rendering-modes#backfill). A page loads the engine only when such a class appears. |
 
 See the [Nuxt installation guide](https://css.master.co/guide/installation/nuxtjs) for a full project setup.

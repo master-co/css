@@ -9,20 +9,25 @@ const artifactPaths = [
   // The CDN bundle, which inlines the JavaScript engine.
   'packages/runtime/dist/global.min.js',
   // The default preset's runtime program, which the CDN bundle fetches.
-  'packages/runtime/dist/default-program.bin'
+  'packages/runtime/dist/default-program.bin',
+  // Both in one script, which a page can inline.
+  'packages/runtime/dist/standalone.min.js'
 ]
 // Preset data grows with every utility the preset adds, so it gets more room than engine code.
 const artifactAllowances = {
-  'packages/runtime/dist/default-program.bin': { minimumBytes: 2048, ratio: 0.05 }
+  'packages/runtime/dist/default-program.bin': { minimumBytes: 2048, ratio: 0.05 },
+  'packages/runtime/dist/standalone.min.js': { minimumBytes: 3072, ratio: 0.05 }
 }
 const runtimeEntryPath = 'packages/runtime/dist/index.js'
 // What an app bundler ships before a progressive page needs the engine.
 const progressiveCriticalPath = `${runtimeEntryPath} (progressive critical path)`
+// What `backfill: true` adds to a page whose stylesheets have every class.
+const backfillEntryPath = 'packages/runtime/dist/backfill.js'
 
-/** Bundles the runtime ESM entry the way an app does, leaving out the lazily imported engine. */
-async function bundleProgressiveCriticalPath() {
+/** Bundles a runtime ESM entry the way an app does, leaving out the lazily imported engine. */
+async function bundleCriticalPath(input) {
   const bundle = await Rolldown.rolldown({
-    input: runtimeEntryPath,
+    input,
     platform: 'browser',
     external: ['@master/css'],
     transform: { define: { 'process.env.NODE_ENV': '"production"' } },
@@ -31,8 +36,8 @@ async function bundleProgressiveCriticalPath() {
   try {
     const { output } = await bundle.generate({ format: 'esm', minify: true })
     const chunks = output.filter(chunk => chunk.type === 'chunk')
-    assert.equal(chunks.length, 1, 'The progressive runtime entry must not split before the engine import.')
-    assert.match(chunks[0].code, /import\(`@master\/css`\)/, 'The runtime must import @master/css lazily.')
+    assert.equal(chunks.length, 1, `${input} must not split before the engine import.`)
+    assert.match(chunks[0].code, /import\(`@master\/css`\)/, `${input} must import @master/css lazily.`)
     return Buffer.from(chunks[0].code)
   } finally {
     await bundle.close()
@@ -49,7 +54,7 @@ function measure(source) {
 
 async function createBaseline() {
   const artifacts = {}
-  for (const file of [...artifactPaths, runtimeEntryPath]) {
+  for (const file of [...artifactPaths, runtimeEntryPath, backfillEntryPath]) {
     assert.equal(
       existsSync(file),
       true,
@@ -60,7 +65,8 @@ async function createBaseline() {
     artifacts[file] = measure(readFileSync(file))
     if (artifactAllowances[file]) artifacts[file].allowance = artifactAllowances[file]
   }
-  artifacts[progressiveCriticalPath] = measure(await bundleProgressiveCriticalPath())
+  artifacts[progressiveCriticalPath] = measure(await bundleCriticalPath(runtimeEntryPath))
+  artifacts[backfillEntryPath] = measure(await bundleCriticalPath(backfillEntryPath))
   return {
     version: 1,
     allowance: {

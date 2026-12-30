@@ -38,7 +38,7 @@ browsers accept only programs.
 - `compileRuntimeProgram()` (native, else Wasm) and `compileRuntimeProgramSync()`
   (native) from `./node`, which compile the programs browsers execute.
 - Manifest v6, generated rule, engine state, and emitted-global types.
-- Virtual manifest, emitted-global, and generated CSS declarations from `./client`.
+- Virtual manifest, program, class-heads, emitted-global, and generated CSS declarations from `./client`.
 - Stable CSS subpaths listed above.
 
 Do not add Config APIs, semantic TypeScript helpers, engine deep imports, or

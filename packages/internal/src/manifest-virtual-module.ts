@@ -20,6 +20,7 @@ import {
   toBrowserProgramFacadeModule,
   toInlineProgramModule
 } from './program-module'
+import { RESOLVED_VIRTUAL_CLASS_HEADS_ID, VIRTUAL_CLASS_HEADS_ID, toClassHeadsModule } from './class-heads'
 
 interface MasterCSSManifestVirtualModuleConfig {
   readonly root?: string
@@ -202,12 +203,14 @@ export function createMasterCSSManifestVirtualModulePlugin(
     resolveId(id: string) {
       if (id === VIRTUAL_MANIFEST_ID) return RESOLVED_VIRTUAL_MANIFEST_ID
       if (id === VIRTUAL_PROGRAM_ID && compileProgram) return RESOLVED_VIRTUAL_PROGRAM_ID
+      if (id === VIRTUAL_CLASS_HEADS_ID) return RESOLVED_VIRTUAL_CLASS_HEADS_ID
     },
     async load(this: MasterCSSVirtualModulePluginContext, id: string) {
       if (id === RESOLVED_VIRTUAL_MANIFEST_ID) {
         const result = await loadDefaultManifest(this)
         return createManifestModule(context, this, result.manifest, serverManifestReferences)
       }
+      if (id === RESOLVED_VIRTUAL_CLASS_HEADS_ID) return toClassHeadsModule((await loadDefaultManifest(this)).manifest)
       if (id === RESOLVED_VIRTUAL_PROGRAM_ID && compileProgram) {
         const result = await loadDefaultManifest(this)
         const module = await createMasterCSSProgramModule(context, this, result.manifest, compileProgram)
@@ -234,7 +237,8 @@ export function createMasterCSSManifestVirtualModulePlugin(
       return [...new Set([
         ...modules,
         ...invalidateManifestModule(server.moduleGraph.getModuleById(RESOLVED_VIRTUAL_MANIFEST_ID), server),
-        ...invalidateManifestModule(server.moduleGraph.getModuleById(RESOLVED_VIRTUAL_PROGRAM_ID), server)
+        ...invalidateManifestModule(server.moduleGraph.getModuleById(RESOLVED_VIRTUAL_PROGRAM_ID), server),
+        ...invalidateManifestModule(server.moduleGraph.getModuleById(RESOLVED_VIRTUAL_CLASS_HEADS_ID), server)
       ])]
     }
   }

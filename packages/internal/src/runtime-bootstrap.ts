@@ -85,6 +85,48 @@ export function createMasterCSSRuntimeBootstrapSource({ progressive }: MasterCSS
   ].join('\n')
 }
 
+/** Starts what `backfill: true` adds to pages of `static` and `prerender` mode. */
+export function createMasterCSSBackfillBootstrapSource() {
+  return [
+    `import { startBackfill } from '@master/css-runtime/backfill'`,
+    `import masterCSSClassHeads from 'virtual:master-css-class-heads'`,
+    ``,
+    `let backfill`,
+    `let program = () => import('virtual:master-css-program').then(module => module.default)`,
+    `let classHeads = masterCSSClassHeads`,
+    ``,
+    `function start() {`,
+    `  if (typeof document === 'undefined') return`,
+    `  backfill?.dispose()`,
+    `  backfill = startBackfill({ program, classHeads, onDiagnostic: diagnostic => console.error(diagnostic) })`,
+    `}`,
+    ``,
+    `start()`,
+    ``,
+    `if (import.meta.hot) {`,
+    `  import.meta.hot.accept(() => {})`,
+    `  import.meta.hot.accept([`,
+    `    'virtual:master-css-program',`,
+    `    'virtual:master-css-class-heads'`,
+    `  ], ([programModule, classHeadsModule]) => {`,
+    `    program = programModule?.default ?? program`,
+    `    classHeads = classHeadsModule?.default ?? classHeads`,
+    `    start()`,
+    `  })`,
+    `  import.meta.hot.dispose(() => backfill?.dispose())`,
+    `}`,
+    ``
+  ].join('\n')
+}
+
+/** Resolves the `backfill` option, which only modes without a runtime take. */
+export function resolveIntegrationBackfill(mode: MasterCSSRenderingMode, backfill: boolean | undefined) {
+  if (backfill && mode !== 'static' && mode !== 'prerender') {
+    throw new TypeError(`Master CSS mode "${mode}" already generates missing classes in the browser. Use \`backfill\` with "static" or "prerender".`)
+  }
+  return backfill ?? false
+}
+
 /** Resolve the public delivery contract before any adapter injects code. */
 let warnedDeprecatedPreRender = false
 

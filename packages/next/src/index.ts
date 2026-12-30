@@ -13,15 +13,18 @@ import {
   VIRTUAL_PROGRAM_ID
 } from '@master/css-internal/program-module'
 import { VIRTUAL_CSS_ID } from '@master/css-internal/style-module'
+import { VIRTUAL_CLASS_HEADS_ID, toClassHeadsModule } from '@master/css-internal/class-heads'
 import { VIRTUAL_EMITTED_GLOBALS_ID } from '@master/css-internal/emitted-globals-module'
 import {
   createVirtualDefaultManifestModulePathPattern,
   createVirtualDefaultProgramModulePathPattern,
+  createVirtualClassHeadsModulePathPattern,
   createVirtualEmittedGlobalsModulePathPattern,
   ensureVirtualManifestModulePath,
   ensureVirtualEmittedGlobalsModulePath,
   ensureVirtualModuleFile,
   ensureVirtualModulePackageJSONPath,
+  toVirtualClassHeadsModulePath,
   toVirtualDefaultProgramModulePath
 } from '@master/css-internal/node'
 import {
@@ -29,7 +32,7 @@ import {
   resolveStaticOutputPath,
   resolveStaticStatePath,
 } from './static'
-import { registerOptions, resolveOptions, type MasterCSSNextOptions } from './options'
+import { registerOptions, resolveOptions, type MasterCSSNextOptions, type ResolvedMasterCSSNextOptions } from './options'
 import { composeWebpackStylesheets } from './webpack-stylesheets'
 import { createWebpackVirtualModulesPlugin } from './webpack-virtual-modules'
 import { staticWatchIgnores } from './static-watch'
@@ -46,6 +49,7 @@ const MASTER_CSS_MODULE_RESOURCE_QUERY = new RegExp(`${MASTER_CSS_MANIFEST_RESOU
 const MASTER_CSS_MODULE_IMPORT_CONTENT_PATTERN = new RegExp(`\\${MASTER_CSS_MANIFEST_QUERY}|\\${MASTER_CSS_PROGRAM_QUERY}`)
 const MASTER_CSS_VIRTUAL_MANIFEST_PATH_PATTERN = createVirtualDefaultManifestModulePathPattern()
 const MASTER_CSS_VIRTUAL_PROGRAM_PATH_PATTERN = createVirtualDefaultProgramModulePathPattern()
+const MASTER_CSS_VIRTUAL_CLASS_HEADS_PATH_PATTERN = createVirtualClassHeadsModulePathPattern()
 const MASTER_CSS_VIRTUAL_EMITTED_GLOBALS_PATH_PATTERN = createVirtualEmittedGlobalsModulePathPattern()
 const MASTER_CSS_STATIC_OUTPUT_PATTERN = /[/\\]\.master[/\\]next\.css$/
 const MASTER_CSS_STATIC_STYLESHEET_PATTERN = /[/\\]\.master[/\\]next-style-[^/\\]+\.css$/
@@ -163,10 +167,40 @@ function createInstrumentationClientSource(progressive: boolean) {
   ].join('\n')
 }
 
-function ensureInstrumentationClientPath(projectDir = process.cwd(), progressive = false) {
+function createBackfillInstrumentationClientSource() {
+  return [
+    `export * from 'private-next-master-css-user-instrumentation-client'`,
+    `import { startBackfill } from '@master/css-runtime/backfill'`,
+    `import classHeads from 'virtual:master-css-class-heads'`,
+    ``,
+    `const state = (globalThis.__MASTER_CSS_NEXT_RUNTIME__ ??= {})`,
+    ``,
+    `function start() {`,
+    `    if (typeof document === 'undefined') return`,
+    `    state.runtime?.dispose()`,
+    `    state.runtime = startBackfill({`,
+    `        program: () => import('virtual:master-css-program').then(module => module.default),`,
+    `        classHeads,`,
+    `        onDiagnostic: diagnostic => console.error(diagnostic)`,
+    `    })`,
+    `}`,
+    ``,
+    `start()`,
+    ``,
+    `const hot = import.meta.turbopackHot || import.meta.webpackHot`,
+    `if (hot) {`,
+    `    hot.accept(() => {})`,
+    `    hot.accept(['virtual:master-css-program', 'virtual:master-css-class-heads'], start)`,
+    `    hot.dispose(() => state.runtime?.dispose())`,
+    `}`,
+    ``
+  ].join('\n')
+}
+
+function ensureInstrumentationClientPath(projectDir: string, { mode, backfill }: ResolvedMasterCSSNextOptions) {
   return ensureVirtualModuleFile(
     join(projectDir, 'node_modules', '.master-css', INSTRUMENTATION_CLIENT_FILE),
-    createInstrumentationClientSource(progressive)
+    backfill ? createBackfillInstrumentationClientSource() : createInstrumentationClientSource(mode === 'progressive')
   )
 }
 
@@ -245,6 +279,7 @@ interface VirtualModulePaths {
   css: string
   manifest: string
   program: string
+  classHeads: string
   emittedGlobals: string
 }
 
@@ -258,6 +293,10 @@ function ensureVirtualProgramPath(projectDir = process.cwd()) {
     toVirtualDefaultProgramModulePath(projectDir),
     `throw new Error('[@master/css-next] ${VIRTUAL_PROGRAM_ID} requires the Master CSS program loader.')\n`
   )
+}
+
+function ensureVirtualClassHeadsPath(projectDir: string) {
+  return ensureVirtualModuleFile(toVirtualClassHeadsModulePath(projectDir), toClassHeadsModule({}))
 }
 
 function ensureVirtualEmittedGlobalsPath(projectDir = process.cwd()) {
@@ -278,6 +317,7 @@ function toVirtualModuleAliases(paths: VirtualModulePaths) {
     [VIRTUAL_CSS_ID]: paths.css,
     [VIRTUAL_MANIFEST_ID]: paths.manifest,
     [VIRTUAL_PROGRAM_ID]: paths.program,
+    [VIRTUAL_CLASS_HEADS_ID]: paths.classHeads,
     [VIRTUAL_EMITTED_GLOBALS_ID]: paths.emittedGlobals
   }
 }
@@ -324,6 +364,18 @@ function applyMasterCSSWebpackConfig(
         options: {
           virtual: true,
           program: true
+        }
+      }
+    ]
+  })
+  config.module.rules.push({
+    test: MASTER_CSS_VIRTUAL_CLASS_HEADS_PATH_PATTERN,
+    use: [
+      {
+        loader: cssManifestLoaderPath,
+        options: {
+          virtual: true,
+          classHeads: true
         }
       }
     ]
@@ -433,6 +485,21 @@ function applyMasterCSSTurbopackConfig(
     ],
     type: 'ecmascript' as const
   }
+  const masterCSSClassHeadsRule = {
+    condition: {
+      path: MASTER_CSS_VIRTUAL_CLASS_HEADS_PATH_PATTERN
+    },
+    loaders: [
+      {
+        loader: cssManifestLoaderPath,
+        options: {
+          virtual: true,
+          classHeads: true
+        }
+      }
+    ],
+    type: 'ecmascript' as const
+  }
   const masterCSSEmittedGlobalsRule = {
     condition: {
       path: MASTER_CSS_VIRTUAL_EMITTED_GLOBALS_PATH_PATTERN
@@ -537,6 +604,7 @@ function applyMasterCSSTurbopackConfig(
       '*': [
         masterCSSVirtualManifestRule,
         masterCSSVirtualProgramRule,
+        masterCSSClassHeadsRule,
         masterCSSEmittedGlobalsRule,
         masterCSSManifestRule,
         masterCSSProgramRule,
@@ -580,9 +648,10 @@ function applyMasterCSSStaticTurbopackConfig(
   staticCSSLoaderPath: string,
   virtualPaths: VirtualModulePaths,
   projectDir: string,
-  statePath: string
+  statePath: string,
+  runtimeInstrumentationPath: string | undefined
 ) {
-  const turbopackConfig = applyMasterCSSTurbopackConfig(nextConfig, cssManifestLoaderPath, cssManifestImportLoaderPath, stylesheetLoaderPath, virtualPaths, projectDir, undefined, false)
+  const turbopackConfig = applyMasterCSSTurbopackConfig(nextConfig, cssManifestLoaderPath, cssManifestImportLoaderPath, stylesheetLoaderPath, virtualPaths, projectDir, runtimeInstrumentationPath, false)
   const rules = turbopackConfig.rules || {}
   const starRules = toRuleArray(rules['*'])
   const cssImportRule = {
@@ -695,16 +764,18 @@ export function withMasterCSS<T extends NextConfig>(nextConfig: T = {} as T, opt
   const stylesheetLoaderPath = resolveStylesheetLoaderPath()
   const virtualManifestPath = ensureVirtualManifestPath(projectDir)
   const virtualProgramPath = ensureVirtualProgramPath(projectDir)
+  const virtualClassHeadsPath = ensureVirtualClassHeadsPath(projectDir)
   const virtualEmittedGlobalsPath = ensureVirtualEmittedGlobalsPath(projectDir)
   const toVirtualPaths = (css: string, toPath: (file: string) => string = file => file): VirtualModulePaths => ({
     css,
     manifest: toPath(virtualManifestPath),
     program: toPath(virtualProgramPath),
+    classHeads: toPath(virtualClassHeadsPath),
     emittedGlobals: toPath(virtualEmittedGlobalsPath)
   })
   const toProjectPath = (file: string) => toTurbopackProjectPath(file, projectDir)
-  const runtimeInstrumentationPath = resolvedOptions.injectRuntime && (resolvedOptions.mode === 'runtime' || resolvedOptions.mode === 'progressive')
-    ? ensureInstrumentationClientPath(projectDir, resolvedOptions.mode === 'progressive')
+  const runtimeInstrumentationPath = resolvedOptions.injectRuntime || resolvedOptions.backfill
+    ? ensureInstrumentationClientPath(projectDir, resolvedOptions)
     : undefined
   registerOptions(options)
 
@@ -721,7 +792,7 @@ export function withMasterCSS<T extends NextConfig>(nextConfig: T = {} as T, opt
       const configured = createNextConfigWithCSSManifestLoader(
         nextConfig, cssManifestLoaderPath, cssManifestImportLoaderPath, stylesheetLoaderPath,
         toVirtualPaths(outputPath), turbopackVirtualPaths, setup.projectDir,
-        undefined, statePath
+        runtimeInstrumentationPath, statePath
       )
       return {
         ...configured,
@@ -733,7 +804,8 @@ export function withMasterCSS<T extends NextConfig>(nextConfig: T = {} as T, opt
           resolveStaticCSSLoaderPath(),
           turbopackVirtualPaths,
           setup.projectDir,
-          statePath
+          statePath,
+          runtimeInstrumentationPath
         )
       } as T
     })

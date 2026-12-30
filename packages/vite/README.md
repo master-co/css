@@ -352,6 +352,7 @@ Pass the `options` object to `masterCSS(options)`.
 | `mode` | `'runtime' \| 'static' \| 'progressive' \| 'prerender'` | `'static'` | Integration rendering mode. |
 | `scanner` | `MasterCSSScannerConfiguration` | `{}` | Class usage scanning configuration. |
 | `runtime` | `boolean \| { enabled?: boolean; avoidFOUC?: boolean }` | Mode-dependent | Enabled for runtime and progressive modes; disabled for static and `prerender` modes. In `runtime` mode, `avoidFOUC` (default `true`) adds `hidden` to the `<html>` of HTML entries until the runtime has generated the first rules. |
+| `backfill` | `boolean` | `false` | With `static` or `prerender`, [generates the CSS of classes that first appear in the browser](https://css.master.co/guide/rendering-modes#backfill). A page loads the engine only when such a class appears. |
 | `pruneNativeCSS` | `boolean` | `false` | Opt into pruning native CSS in project-owned sources. |
 | `globalStyleEntry` | `boolean` | `false` | Declare that every page loading a local stylesheet also loads a style entry. The entries then emit the project theme variables and keyframes of all local stylesheets once, in development and in builds. When unset, a build still shares them wherever its module graph proves the entry is there, and development keeps them in each stylesheet. |
 

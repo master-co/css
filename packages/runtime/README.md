@@ -57,7 +57,7 @@
 npm install @master/css-runtime
 ```
 
-The [rendering modes](https://css.master.co/guide/rendering-modes) that use this package are `runtime` and `progressive`. The `static` and `prerender` modes deliver generated CSS without a Master CSS browser runtime.
+The [rendering modes](https://css.master.co/guide/rendering-modes) that use this package are `runtime` and `progressive`. The `static` and `prerender` modes deliver generated CSS without a Master CSS browser runtime; [`startBackfill()`](#startbackfill) adds the classes their CSS lacks.
 
 Initialize the runtime with the project's runtime program and emitted global CSS state provided by an official integration:
 
@@ -189,6 +189,31 @@ Pre-rendered CSS stays in the document after `disconnect()` and `dispose()`. Onc
 Concurrent `start()` calls for the same root share one startup. The first call's program, binding, engine options, timeout, and diagnostic callback remain authoritative; pending `emittedGlobals` counts are added together, and the last explicitly provided hydration manifest is used. Every caller resolves to the same fully coordinated runtime.
 
 `globalThis.MasterCSSRuntime` keeps the constructor name and `globalThis.masterCSSRuntime` exposes the readonly facade, including `ready()`.
+
+### `startBackfill()`
+
+Generates the CSS of classes the page's stylesheets lack, on pages whose CSS a build or server delivers. A page starts with an observer of about 4 KB with Brotli and loads the engine and the program when the first missing utility class appears.
+
+```ts
+import { startBackfill } from '@master/css-runtime/backfill'
+import classHeads from 'virtual:master-css-class-heads'
+
+const backfill = startBackfill({
+  program: () => import('virtual:master-css-program').then(module => module.default),
+  classHeads
+})
+```
+
+Integrations start it with [`backfill: true`](https://css.master.co/guide/rendering-modes#backfill). It reads the classes that the delivered Master CSS layers style, leaves those stylesheets alone, and adds its rules to a constructed stylesheet, which needs no `style-src` permission.
+
+| Option | Description |
+| --- | --- |
+| `program` | The runtime program, or a function that loads it when the engine starts. Required. |
+| `classHeads` | The names of the project's utilities and tokens, which tell their classes from others. Without them, any class the stylesheets lack loads the engine. |
+| `root` | The `Document` or `ShadowRoot` to observe; defaults to `document`. |
+| `onDiagnostic` | Receives a failure to load the engine; the next missing class tries again. |
+
+`dispose()` stops it and removes the CSS it added. A stylesheet from another origin cannot be read without CORS; its classes count as missing.
 
 ## Related docs
 

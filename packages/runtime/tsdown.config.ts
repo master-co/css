@@ -139,6 +139,18 @@ export default defineConfig([
     }
   },
   {
+    entry: {
+      backfill: 'src/backfill.ts'
+    },
+    platform: 'browser',
+    tsconfig: './tsconfig.prod.json',
+    dts: false,
+    outputOptions: {
+      entryFileNames: '[name].js',
+      codeSplitting: false
+    }
+  },
+  {
     ...globalBundle,
     entry: { 'global.min': 'src/global.min.ts' },
     plugins: [globalEngineLoader, browserBindingLoader]

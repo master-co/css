@@ -28,6 +28,11 @@ export interface MasterCSSIntegrationOptions {
   mode?: MasterCSSRenderingModeOption
   pruneNativeCSS?: boolean
   runtime?: boolean | MasterCSSIntegrationRuntimeOptions
+  /**
+   * In `static` and `prerender` mode, generates the CSS of classes the delivered stylesheets lack, such as
+   * names a script builds. Pages load the engine when the first one appears, and a small observer before.
+   */
+  backfill?: boolean
 }
 
 export function isMasterCSSRenderingMode(value: unknown): value is MasterCSSRenderingMode {

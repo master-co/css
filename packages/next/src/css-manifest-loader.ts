@@ -20,6 +20,7 @@ import { collectStylesheetDependenciesSync } from '@master/css-compiler/node'
 import { serializeMasterCSSManifest, type MasterCSSManifest } from '@master/css-schema/manifest'
 import { collectStylesheetEmittedGlobals } from '@master/css-compiler/stylesheet'
 import { toEmittedGlobalsModule } from '@master/css-internal/emitted-globals-module'
+import { toClassHeadsModule } from '@master/css-internal/class-heads'
 import { toRuntimeProgramModule } from './runtime-program'
 
 interface LoaderContext {
@@ -37,6 +38,8 @@ interface MasterCSSManifestLoaderOptions {
   emittedGlobals?: boolean
   /** Deliver the manifest compiled into the runtime program browsers execute. */
   program?: boolean
+  /** Deliver the names its utilities begin with. */
+  classHeads?: boolean
 }
 
 const manifestHost = {
@@ -62,6 +65,7 @@ function toManifestJSON(context: LoaderContext, manifest: MasterCSSManifest) {
 }
 
 async function toLoaderResult(context: LoaderContext, manifest: MasterCSSManifest, options: MasterCSSManifestLoaderOptions) {
+  if (options.classHeads) return toClassHeadsModule(manifest)
   if (options.program) return toRuntimeProgramModule(manifest, isProductionBuild(context))
   const json = toManifestJSON(context, manifest)
   return options.module ? toInlineManifestModule(json) : json

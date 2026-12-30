@@ -1,4 +1,4 @@
-import { resolveIntegrationMode, resolveIntegrationRuntime } from '@master/css-internal/runtime-bootstrap'
+import { resolveIntegrationBackfill, resolveIntegrationMode, resolveIntegrationRuntime } from '@master/css-internal/runtime-bootstrap'
 import type { MasterCSSIntegrationRuntimeOptions, MasterCSSRenderingMode } from '@master/css-schema/integration'
 import type { MasterCSSVitePluginOptions } from '@master/css-vite'
 
@@ -10,6 +10,7 @@ extends Omit<MasterCSSNuxtModuleOptions, 'runtime'> {
   mode: MasterCSSRenderingMode
   runtime: MasterCSSIntegrationRuntimeOptions
   injectRuntime: boolean
+  backfill: boolean
 }
 
 export function resolveMasterCSSNuxtModuleOptions(
@@ -22,6 +23,7 @@ export function resolveMasterCSSNuxtModuleOptions(
     enabled: options.enabled ?? true,
     mode,
     runtime,
-    injectRuntime: runtime.enabled
+    injectRuntime: runtime.enabled,
+    backfill: resolveIntegrationBackfill(mode, options.backfill)
   }
 }

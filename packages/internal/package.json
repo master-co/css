@@ -68,6 +68,11 @@
       "import": "./dist/program-module.js",
       "default": "./dist/program-module.js"
     },
+    "./class-heads": {
+      "types": "./dist/class-heads.d.ts",
+      "import": "./dist/class-heads.js",
+      "default": "./dist/class-heads.js"
+    },
     "./style-module": {
       "types": "./dist/style-module.d.ts",
       "import": "./dist/style-module.js",
