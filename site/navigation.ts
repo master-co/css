@@ -20,7 +20,7 @@ const discussionsURL = `${repositoryURL}/discussions`
 
 export const primaryNavs = [
   { name: 'Guide', href: '/guide', Icon: IconCompass },
-  { name: 'Learn CSS', href: '/learn-css', Icon: IconBookOpen },
+  { name: 'Learn CSS', href: '/learn-css', Icon: IconBookOpen, date: '2026-12-30' },
   { name: 'Reference', fullName: 'Reference', href: '/reference', Icon: IconFileText },
   { name: 'UI', href: 'https://ui.master.co', Icon: IconComponent },
   { name: 'Blog', href: '/blog', Icon: IconWriting },

@@ -31,7 +31,7 @@ export default defineSite({
     ['benchmarks', 'page'], ['page', 'page'], ['blog', 'blog'],
     ['examples', 'examples'],
   ].map(([name, section]) => [name, ['reference', 'learn-css'].includes(section) ? new URL(`./sections/${section}.astro`, import.meta.url) : new URL(import.meta.resolve(`@master/internal-site/sections/${section}.astro`))])),
-  navigation: { guide: new URL('./.categories/guide.json', import.meta.url) },
+  navigation: { guide: new URL('./.categories/guide.json', import.meta.url), blog: new URL('./.categories/blog.json', import.meta.url) },
   documents: {
     ...Object.fromEntries(['guide', 'learn-css'].map(section => [section, {
       layout: new URL('./layouts/Doc.astro', import.meta.url),

@@ -8,6 +8,15 @@
     text-wrap: pretty;
   }
 
+  /* The New badge follows the date without the point that parts the words before it. */
+  .blog-entry-meta {
+    align-items: center;
+
+    & > .ui-new::before {
+      content: none;
+    }
+  }
+
   /* What a post shows of itself, on the measure of its title and excerpt: its own lines of code, or its cover. */
   .blog-entry-specimen,
   .blog-entry-cover {

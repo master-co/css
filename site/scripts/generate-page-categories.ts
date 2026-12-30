@@ -73,7 +73,10 @@ for (const name in units) {
   resolvedCount = resolvedCount + categories.length
 }
 
-writeIfChangedSync(resolve('.categories/blog-localized.json'), JSON.stringify(await localizedBlogPosts(resolve('.'), pages), null, 2) + '\n')
+const localizedPosts = await localizedBlogPosts(resolve('.'), pages)
+writeIfChangedSync(resolve('.categories/blog-localized.json'), JSON.stringify(localizedPosts, null, 2) + '\n')
+// A post is new from its date. The header reads this list for the dot on Blog.
+writeIfChangedSync(resolve('.categories/blog.json'), JSON.stringify([{ name: 'Blog', pages: localizedPosts.en.map(({ pathname, date }) => ({ pathname, added: date.slice(0, 10) })) }], null, 2) + '\n')
 
 console.log('')
 

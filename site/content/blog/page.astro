@@ -4,6 +4,7 @@ import '@master/internal-site/styles/blog.css'
 import '~/site/styles/blog.css'
 import '~/site/styles/blog-line-breaks.css'
 import Footer from '@master/internal-site/components/Footer.svelte'
+import NewBadge from '@master/internal-site/components/NewBadge.svelte'
 import Link from '@master/internal-site/components/Link.svelte'
 import TitleLines from '@master/internal-site/blog/article/title-lines.astro'
 import { createPageMetadata } from '@master/internal-site/factories/create-page'
@@ -47,6 +48,8 @@ const slug = (post: BlogPost) => post.pathname.split('/').at(-1)!
               <span class="blog-entry-meta">
                 <time id={`post-${slug(post)}-date`} datetime={post.date}><span aria-hidden="true">{day(post.date)}</span><span class="sr-only">{formatDate(post.date, locale)}</span></time>
                 <span id={`post-${slug(post)}-category`}>{t(post.category!)}</span>
+                {/* Only the latest post is new, and only for the site's usual days. */}
+                {post === posts[0] && <NewBadge added={post.date.slice(0, 10)} />}
               </span>
               <h3 id={`post-${slug(post)}`} class="blog-entry-title"><TitleLines title={post.title} class="blog-title-half" /></h3>
               <p id={`post-${slug(post)}-description`} class="blog-entry-description">{post.description}</p>
