@@ -28,7 +28,7 @@
 <select aria-label={label} class={['select select-raised', compact && 'select-sm']} data-variant="raised" data-size={compact ? 'sm' : undefined} tabindex="0"
   data-compact={compact || undefined} style:width={'calc(' + choiceWidth + 'ch + 3rem)'}
   disabled={!ready} bind:value={() => selected, onchange}>
-  <button type="button" class="block truncate min-w(0)">
+  <button type="button" aria-label={options[selected] ?? current ?? label} class="block truncate min-w(0)">
     <selectedcontent class="block truncate"></selectedcontent>
   </button>
   {#if selected === -1 && current}
