@@ -126,7 +126,7 @@ import Class2CSS from '~/site/components/Class2CSS.astro'
 | [运行时](#runtime-rendering) (`runtime`) | 已连接的 DOM 元素 | 运行时启动后生成规则 | 运行时与引擎 |
 | [渐进式](#progressive-rendering) (`progressive`) | 渲染完成的 HTML，接着是后续 DOM 变化 | 随该页面交付的规则 | 运行时跟踪使用情况；引擎可等到出现未覆盖类名时再启动 |
 
-交互式应用也可以使用静态 CSS。切换已知类名、修改 CSS 变量及使用原生选择器，都不需要运行时引擎。完整类名在构建后才首次出现时，才需要考虑运行时生成。
+交互式应用也可以使用静态 CSS。切换已知类名、修改 CSS 变量及使用原生选择器，都不需要运行时引擎。完整类名在构建后才首次出现时，才需要考虑运行时生成。如果只有少数页面需要，可以保留静态或预渲染的 CSS，再开启 [`backfill`](#backfill)。
 
 预渲染需要真实的页面标记。客户端渲染应用中的空根元素无法提供应用类名供服务器渲染器处理。还应检查集成的适用边界：[Next.js 渐进式适配器](/guide/installation/nextjs#rendering-modes)处理构建时 HTML，因此请求时的动态 SSR 响应依赖浏览器运行时生成规则。
 
@@ -203,9 +203,64 @@ renderer.dispose()
 
 </DocumentExample>
 
-此输出不需要 Master CSS 运行时或水合清单。只在稍后出现的类名，需要另外提供 CSS，或选择支持运行时的模式。[为类名都在 HTML 中的页面预渲染](/guide/optimizing-css-delivery#prerender)说明如何找出这类类名，并让它们保留在服务器 HTML 中。
+此输出不需要 Master CSS 运行时或水合清单。只在稍后出现的类名，需要另外提供 CSS、使用 [`backfill`](#backfill)，或选择支持运行时的模式。[为类名都在 HTML 中的页面预渲染](/guide/optimizing-css-delivery#prerender)说明如何找出这类类名，并让它们保留在服务器 HTML 中。
 
 在有限的静态构建中，渲染器可以复用缓存规则，同时生成各页面专属 CSS。清单变化时重新创建渲染器，构建结束后则释放。长期运行的服务器应设置有上限的 `maxCachedClasses`，不要沿用构建示例的 `Infinity`；请参阅[服务器 API](/reference/packages#css-server)。
+
+### 流式输出页面 \{#streaming\}
+`renderHTML()` 要等整个页面完成后才开始。以流式方式输出 HTML 的服务器，可以在每个部分渲染完成后立即发送：`createHTMLTransformStream()` 在页面输出途中读取内容，并把各部分需要的规则放在该部分之前。
+
+在 Astro 中，为按需渲染的页面设置 `stream`。提前构建的页面仍保留一份样式表：
+
+```js name=astro.config.mjs
+masterCSS({ mode: 'prerender', stream: true })
+```
+
+在自己的服务器上，让响应经过这个转换流。以下示例流式输出 React 应用：
+
+```tsx name=server.tsx
+import { createServerRenderer } from '@master/css-server'
+import { renderToReadableStream } from 'react-dom/server'
+import manifest from 'virtual:master-css-manifest'
+import App from './App'
+
+const renderer = createServerRenderer({ manifest })
+
+export async function render() {
+  const page = await renderToReadableStream(<App />, { bootstrapModules: ['/client.js'] })
+  return new Response(page.pipeThrough(renderer.createHTMLTransformStream()), {
+    headers: { 'content-type': 'text/html' }
+  })
+}
+```
+
+第一个 style 元素位于 `<head>` 的末尾。之后每个 style 元素后面都有一小段脚本，将它移到 `<head>`，因此 React 水合时看到的仍是自己渲染的标记。使用 Content Security Policy 时，请传入该响应的 nonce：`createHTMLTransformStream({ nonce })`。
+
+在不支持 Node.js 原生插件的宿主上，例如 Cloudflare Workers，不使用渲染器：从 `@master/css-server/edge` 导入 `createHTMLTransformStream`，并为每个响应调用 `createHTMLTransformStream({ program })`，其中 `program` 来自 `virtual:master-css-program`。
+
+流式页面没有水合清单，因此请搭配 `prerender`，不要搭配 `progressive`。如果之后还会出现新类名，请加上 `backfill`。
+
+---
+
+## 补齐缺少的类名 \{#backfill\}
+静态与预渲染的页面，事先就知道几乎所有类名。`backfill` 负责为少数到浏览器中才首次出现的类名生成 CSS，例如来自 API 响应或 CMS 的类名：
+
+```ts name=vite.config.ts
+masterCSS({ mode: 'static', backfill: true })
+```
+
+页面一开始只有约 4 KB（压缩后）的观察程序。它读取样式表已经覆盖哪些类名，并留意其他类名。遇到缺少规则、看起来又是 Master CSS 的类名时，才会加载引擎与项目程序，再把规则加入自己的样式表。已交付的 CSS 保持不变，因此不需要发布水合清单。
+
+| | Backfill | 渐进式 |
+| --- | --- | --- |
+| 最初的 CSS | 构建生成的样式表；使用 `prerender` 时为页面专属 CSS | 页面专属 CSS |
+| 出现缺少的类名之前加载的 JavaScript | 约 4 KB | 约 10 KB，加上页面水合清单 |
+| 页面不再使用的类名规则 | 保留；新增的 CSS 超过 64 KB 时，会根据页面上的类名重新生成 | 在空闲时移除 |
+| 运行时 API | 无 | [`MasterCSSRuntime`](/reference/packages#css-runtime) |
+
+缺少的类名在引擎加载前没有样式。必须立即生效的类名，请保留在会扫描的源代码或[安全列表](/reference/directives/scanning#safelist)中。
+
+此选项适用于 Vite、Webpack、Next.js、Astro 与 Nuxt 集成的 `static` 与 `prerender` 模式。在 SvelteKit 中，还要在 `src/hooks.client.ts` 导入 `virtual:master-css-runtime`。如果样式表来自其他源（origin），请在其响应中附上 CORS 标头，并在 link 上添加 `crossorigin`；否则观察程序无法读取，会把其中的类名视为缺少。
 
 ---
 
@@ -340,7 +395,7 @@ renderer.dispose()
 | [Nuxt](/guide/installation/nuxtjs) | 通过 Vite 在构建时提取 | 主体为字符串的 Nitro HTML 响应；不转换流式主体 | Nuxt 客户端插件 | Nitro HTML 渲染加客户端运行时 |
 | [SvelteKit](/guide/installation/svelte) | 通过 Vite 在构建时提取 | 需要 Master CSS 服务器 handle；在 SSR 与预渲染期间处理页面块 | 需要文档所述的客户端钩子 | 同时需要服务器 handle 与客户端钩子 |
 
-框架采用 Vite 或 Webpack，并不代表该打包器能为它添加服务器行为。Webpack 的 HTML 注入也不会重写由开发服务器静态目录直接提供的文件。Astro 中间件在返回前读取完整 HTML 响应，SvelteKit 则使用页面块钩子。选择交付方式时，请遵循框架指南。PHP、Rails、CMS 与 .NET 宿主通过 Vite 构建资源，再从模板加载；请参阅[服务器渲染应用](/guide/installation/server-rendered)。
+框架采用 Vite 或 Webpack，并不代表该打包器能为它添加服务器行为。Webpack 的 HTML 注入也不会重写由开发服务器静态目录直接提供的文件。除非开启 [`stream`](#streaming)，否则 Astro 中间件在返回前会读取完整 HTML 响应；SvelteKit 则使用页面块钩子。选择交付方式时，请遵循框架指南。PHP、Rails、CMS 与 .NET 宿主通过 Vite 构建资源，再从模板加载；请参阅[服务器渲染应用](/guide/installation/server-rendered)。
 
 
 ## 原生裁剪是另一项选择 \{#native-pruning-is-a-separate-choice\}
@@ -356,6 +411,7 @@ renderer.dispose()
 | --- | --- |
 | 静态 | 生成 HTML 加载了样式表，且具有代表性的完整源类名在其中有规则。禁用 JavaScript 后，这些样式仍保留。 |
 | 预渲染 | 响应源代码包含带有页面规则的 `style#master-css`。请在运行 JavaScript 前验证，仅检查实时 DOM 无法证明已发生预渲染。 |
+| Backfill | 加载页面，在网络面板中确认没有引擎或程序的请求。然后添加任何样式表都未覆盖的类名，例如 `(rotate:7deg)`，再检查计算样式。 |
 | 运行时 | 插入初始 DOM 中没有的类名，在运行时观察到后检查计算样式与生成的 CSS 规则。 |
 | 渐进式 | 先验证预渲染 CSS，再添加页面清单中没有的类名并检查其规则是否生成。适配器若只处理构建时 HTML，请另外测试动态 SSR 路由。 |
 
@@ -401,6 +457,6 @@ cssRuntime.ensureClassRules(['grid', 'gap-md'])
 请一同测量运行时 JavaScript、程序交付、初始化、DOM 观察与 CSSOM 处理。仅看压缩后 JavaScript 大小无法说明交互成本。测量结果与条件请参阅[基准测试](/benchmarks)。
 
 ### 用户生成的标记 \{#user-generated-markup\}
-运行时观察或服务器渲染的每个类名都会成为 CSS，因此 `class` 属性与 `style` 属性一样强大，包括原生声明、`url()` 以及 `:has()` 等选择器。页面渲染他人编写的标记，例如评论、CMS 富文本或聊天消息时，HTML 清理器应像处理 `style` 一样处理 `class`：移除，或只允许自行选择的类名。仅转义属性值并不足够，因为类名本身就是输入。
+运行时或 `backfill` 观察到的，以及服务器渲染的每个类名都会成为 CSS，因此 `class` 属性与 `style` 属性一样强大，包括原生声明、`url()` 以及 `:has()` 等选择器。页面渲染他人编写的标记，例如评论、CMS 富文本或聊天消息时，HTML 清理器应像处理 `style` 一样处理 `class`：移除，或只允许自行选择的类名。仅转义属性值并不足够，因为类名本身就是输入。
 
 运行时状态、交付产物、自定义启动入口与引擎宿主，请参阅 [runtime](/reference/packages#css-runtime)、[server](/reference/packages#css-server) 与 [engine](/reference/packages#css) 软件包。

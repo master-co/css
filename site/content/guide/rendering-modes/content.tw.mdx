@@ -126,7 +126,7 @@ import Class2CSS from '~/site/components/Class2CSS.astro'
 | [執行階段](#runtime-rendering) (`runtime`) | 已連接的 DOM 元素 | 執行階段啟動後生成規則 | 執行階段與引擎 |
 | [漸進式](#progressive-rendering) (`progressive`) | 渲染完成的 HTML，接著是後續 DOM 變更 | 隨該頁面傳遞的規則 | 執行階段追蹤使用情況；引擎可延後到出現未涵蓋類別時才啟動 |
 
-互動式應用程式也能使用靜態 CSS。切換已知類別、修改 CSS 變數及使用原生選擇器，都不需要執行階段引擎。完整類別名稱在建置後才首次出現時，才需要考慮執行階段生成。
+互動式應用程式也能使用靜態 CSS。切換已知類別、修改 CSS 變數及使用原生選擇器，都不需要執行階段引擎。完整類別名稱在建置後才首次出現時，才需要考慮執行階段生成。如果只有少數頁面需要，可以維持靜態或預先渲染的 CSS，再開啟 [`backfill`](#backfill)。
 
 預先渲染需要真實的頁面標記。用戶端渲染應用中的空根元素，無法提供應用程式類別供伺服器渲染器處理。也請檢查整合的適用邊界：[Next.js 漸進式轉接器](/guide/installation/nextjs#rendering-modes)處理建置時 HTML，因此請求時的動態 SSR 回應依賴瀏覽器執行階段生成規則。
 
@@ -203,9 +203,64 @@ renderer.dispose()
 
 </DocumentExample>
 
-此輸出不需要 Master CSS 執行階段或 hydration manifest。只在稍後出現的類別，需要另外提供 CSS，或選擇支援執行階段的模式。[為類別都在 HTML 中的頁面預先渲染](/guide/optimizing-css-delivery#prerender)說明如何找出這類類別，並讓它們留在伺服器 HTML 中。
+此輸出不需要 Master CSS 執行階段或 hydration manifest。只在稍後出現的類別，需要另外提供 CSS、使用 [`backfill`](#backfill)，或選擇支援執行階段的模式。[為類別都在 HTML 中的頁面預先渲染](/guide/optimizing-css-delivery#prerender)說明如何找出這類類別，並讓它們留在伺服器 HTML 中。
 
 在有限次數的靜態建置中，渲染器可重用快取規則，同時產生每頁專屬 CSS。manifest 改變時重新建立渲染器，建置結束後則釋放。長期運作的伺服器應設定有上限的 `maxCachedClasses`，不要沿用建置範例的 `Infinity`；請參閱[伺服器 API](/reference/packages#css-server)。
+
+### 串流輸出頁面 \{#streaming\}
+`renderHTML()` 要等整個頁面完成才開始。以串流方式輸出 HTML 的伺服器，可以在每個部分渲染好時就立刻送出：`createHTMLTransformStream()` 在頁面輸出途中讀取內容，並把各部分需要的規則放在該部分前面。
+
+在 Astro 中，為隨需渲染的頁面設定 `stream`。事先建置的頁面仍維持一份樣式表：
+
+```js name=astro.config.mjs
+masterCSS({ mode: 'prerender', stream: true })
+```
+
+在自己的伺服器上，讓回應通過這個轉換串流。以下範例串流輸出 React 應用程式：
+
+```tsx name=server.tsx
+import { createServerRenderer } from '@master/css-server'
+import { renderToReadableStream } from 'react-dom/server'
+import manifest from 'virtual:master-css-manifest'
+import App from './App'
+
+const renderer = createServerRenderer({ manifest })
+
+export async function render() {
+  const page = await renderToReadableStream(<App />, { bootstrapModules: ['/client.js'] })
+  return new Response(page.pipeThrough(renderer.createHTMLTransformStream()), {
+    headers: { 'content-type': 'text/html' }
+  })
+}
+```
+
+第一個 style 元素位於 `<head>` 的結尾。之後每個 style 元素後面都有一小段指令碼，將它移到 `<head>`，因此 React hydration 時看到的仍是自己渲染的標記。使用 Content Security Policy 時，請傳入該回應的 nonce：`createHTMLTransformStream({ nonce })`。
+
+在不支援 Node.js 原生附加元件的主機上，例如 Cloudflare Workers，不使用渲染器：從 `@master/css-server/edge` 匯入 `createHTMLTransformStream`，並為每個回應呼叫 `createHTMLTransformStream({ program })`，其中 `program` 來自 `virtual:master-css-program`。
+
+串流頁面沒有 hydration manifest，因此請搭配 `prerender`，不要搭配 `progressive`。若之後還會出現新類別，請加上 `backfill`。
+
+---
+
+## 補齊缺少的類別 \{#backfill\}
+靜態與預先渲染的頁面，事先就知道幾乎所有類別。`backfill` 負責為少數到瀏覽器才首次出現的類別生成 CSS，例如來自 API 回應或 CMS 的類別：
+
+```ts name=vite.config.ts
+masterCSS({ mode: 'static', backfill: true })
+```
+
+頁面一開始只有約 4 KB（壓縮後）的觀察程式。它讀取樣式表已涵蓋哪些類別，並留意其他類別。遇到缺少規則、看起來又是 Master CSS 的類別時，才會載入引擎與專案程式，再把規則加入自己的樣式表。已傳遞的 CSS 維持不變，因此不需要發布 hydration manifest。
+
+| | Backfill | 漸進式 |
+| --- | --- | --- |
+| 最初的 CSS | 建置產生的樣式表；使用 `prerender` 時為頁面專屬 CSS | 頁面專屬 CSS |
+| 出現缺少的類別之前載入的 JavaScript | 約 4 KB | 約 10 KB，加上頁面 hydration manifest |
+| 頁面不再使用的類別規則 | 保留；新增的 CSS 超過 64 KB 時，會依頁面上的類別重新生成 | 在閒置時移除 |
+| 執行階段 API | 無 | [`MasterCSSRuntime`](/reference/packages#css-runtime) |
+
+缺少的類別在引擎載入前沒有樣式。必須立即生效的類別，請保留在會掃描的原始碼或[安全清單](/reference/directives/scanning#safelist)中。
+
+此選項適用於 Vite、Webpack、Next.js、Astro 與 Nuxt 整合的 `static` 與 `prerender` 模式。在 SvelteKit 中，還要在 `src/hooks.client.ts` 匯入 `virtual:master-css-runtime`。若樣式表來自其他來源（origin），請在其回應附上 CORS 標頭，並在 link 加上 `crossorigin`；否則觀察程式無法讀取，會把其中的類別視為缺少。
 
 ---
 
@@ -340,7 +395,7 @@ manifest 帶有資源順序，以及頁面樣式表已輸出的全域資源，�
 | [Nuxt](/guide/installation/nuxtjs) | 透過 Vite 在建置階段擷取 | 內容主體為字串的 Nitro HTML 回應；不轉換串流主體 | Nuxt 用戶端外掛 | Nitro HTML 渲染加上用戶端執行階段 |
 | [SvelteKit](/guide/installation/svelte) | 透過 Vite 在建置階段擷取 | 需要 Master CSS 伺服器 handle；在 SSR 與預先渲染期間處理頁面區塊 | 需要文件所述的用戶端掛鉤 | 同時需要伺服器 handle 與用戶端掛鉤 |
 
-框架採用 Vite 或 Webpack，不代表該 bundler 能為它加入伺服器行為。Webpack 的 HTML 注入也不會重寫由開發伺服器靜態目錄直接提供的檔案。Astro 中介軟體在回傳前讀取完整 HTML 回應，SvelteKit 則使用頁面區塊掛鉤。選擇傳遞方式時，請依框架指南操作。PHP、Rails、CMS 與 .NET 主機會透過 Vite 建置資產，再從樣板載入；請參閱[伺服器渲染應用程式](/guide/installation/server-rendered)。
+框架採用 Vite 或 Webpack，不代表該 bundler 能為它加入伺服器行為。Webpack 的 HTML 注入也不會重寫由開發伺服器靜態目錄直接提供的檔案。除非開啟 [`stream`](#streaming)，否則 Astro 中介軟體在回傳前會讀取完整 HTML 回應；SvelteKit 則使用頁面區塊掛鉤。選擇傳遞方式時，請依框架指南操作。PHP、Rails、CMS 與 .NET 主機會透過 Vite 建置資產，再從樣板載入；請參閱[伺服器渲染應用程式](/guide/installation/server-rendered)。
 
 
 ## 原生修剪是另一項選擇 \{#native-pruning-is-a-separate-choice\}
@@ -356,6 +411,7 @@ manifest 帶有資源順序，以及頁面樣式表已輸出的全域資源，�
 | --- | --- |
 | 靜態 | 生成 HTML 有載入樣式表，且具代表性的完整來源類別在其中有規則。停用 JavaScript 後，這些樣式仍保留。 |
 | 預先渲染 | 回應原始碼包含帶有頁面規則的 `style#master-css`。請在執行 JavaScript 前驗證，僅檢查即時 DOM 無法證明預先渲染已發生。 |
+| Backfill | 載入頁面，在網路面板確認沒有引擎或程式的請求。接著加入任何樣式表都未涵蓋的類別，例如 `(rotate:7deg)`，再檢查計算樣式。 |
 | 執行階段 | 插入初始 DOM 沒有的類別，在執行階段觀察到後檢查計算樣式與生成的 CSS 規則。 |
 | 漸進式 | 先驗證預先渲染 CSS，再加入頁面 manifest 沒有的類別並檢查其規則是否生成。轉接器若只處理建置時 HTML，請另外測試動態 SSR 路由。 |
 
@@ -401,6 +457,6 @@ cssRuntime.ensureClassRules(['grid', 'gap-md'])
 請一起測量執行階段 JavaScript、程式傳遞、初始化、DOM 觀察與 CSSOM 處理。單看壓縮後 JavaScript 大小，無法說明互動成本。測量結果與條件請參閱[基準測試](/benchmarks)。
 
 ### 使用者產生的標記 \{#user-generated-markup\}
-執行階段觀察或伺服器渲染的每個類別都會成為 CSS，因此 `class` 屬性與 `style` 屬性一樣強大，包含原生宣告、`url()` 及 `:has()` 等選擇器。頁面渲染他人撰寫的標記，例如留言、CMS 豐富文字或聊天訊息時，HTML 淨化器應以處理 `style` 的方式處理 `class`：移除，或只允許自行挑選的類別。只跳脫屬性值並不足夠，因為類別名稱本身就是輸入。
+執行階段或 `backfill` 觀察到的，以及伺服器渲染的每個類別都會成為 CSS，因此 `class` 屬性與 `style` 屬性一樣強大，包含原生宣告、`url()` 及 `:has()` 等選擇器。頁面渲染他人撰寫的標記，例如留言、CMS 豐富文字或聊天訊息時，HTML 淨化器應以處理 `style` 的方式處理 `class`：移除，或只允許自行挑選的類別。只跳脫屬性值並不足夠，因為類別名稱本身就是輸入。
 
 執行階段狀態、傳遞產物、自訂啟動進入點與引擎主機，請參閱 [執行階段](/reference/packages#css-runtime)、[server](/reference/packages#css-server) 與 [engine](/reference/packages#css) 套件。

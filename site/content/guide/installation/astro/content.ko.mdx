@@ -125,6 +125,8 @@ npm run preview
 | 런타임 | `--mode runtime` | Astro 미들웨어 사전 렌더링 없이 브라우저 런타임 사용 |
 | 점진적 | `--mode progressive` | 미들웨어가 렌더링한 CSS와 런타임으로의 인계 |
 
+이러한 모드에는 두 가지 옵션을 더할 수 있습니다. 사전 렌더링 모드에서 `stream: true`는 [요청 시 렌더링하는 페이지를 렌더링되는 대로 전송](/guide/rendering-modes#streaming)합니다. 정적 모드와 사전 렌더링 모드에서 `backfill: true`는 [브라우저에서 처음 나타나는 클래스를 생성](/guide/rendering-modes#backfill)합니다.
+
 <DocumentDisclosure title="브라우저에서 새 클래스 생성하기">
 
 ```bash

@@ -175,6 +175,19 @@ import dark from '~/site/assets/images/integrations/installation/cover-dark.webp
 
 </DocumentDisclosure>
 
+<DocumentDisclosure title="ใช้ไฟล์เดียว">
+
+`dist/standalone.min.js` มีทั้งรันไทม์และโปรแกรมเริ่มต้น จึงโหลดทั้งสองอย่างได้ด้วยคำขอเดียว ในเทมเพลต ให้ใช้ไฟล์นี้แทนสคริปต์เดิม และลบลิงก์ preload ของสคริปต์และโปรแกรมออก:
+
+```html
+<link rel="stylesheet" href="https://cdn.master.co/css-preset@VERSION/src/base.css">
+<script src="https://cdn.jsdelivr.net/npm/@master/css-runtime@VERSION/dist/standalone.min.js"></script>
+```
+
+สำหรับหน้าที่ต้องทำงานแบบออฟไลน์ ให้วางเนื้อหาของไฟล์นี้ลงในสคริปต์อินไลน์ และวางเนื้อหาของ `base.css` ลงในเอลิเมนต์ `<style>`
+
+</DocumentDisclosure>
+
 จะใส่ `hidden` หรือไม่ก็ได้ แอตทริบิวต์นี้ป้องกันการวาดหน้าครั้งแรกที่ยังไม่มีสไตล์ ข้อผิดพลาดในการโหลดโปรแกรมที่จัดการไว้และการหมดเวลาเริ่มทำงาน 3 วินาทีของรันไทม์จะเผยเนื้อหาออกมา หากปิด JavaScript ไว้หรือดาวน์โหลดตัวสคริปต์ไม่ได้ สคริปต์จะลบแอตทริบิวต์นี้ไม่ได้ หากเนื้อหาต้องอ่านได้ในกรณีเหล่านั้น ให้ละ `hidden` ออก หรือส่ง CSS แบบสแตติก
 
 สำหรับ Content Security Policy ให้อนุญาต CDN และปลายทางรีไดเรกต์ที่ jsDelivr สำหรับสคริปต์ การโหลดสไตล์ชีต และการดึงโปรแกรม (`connect-src`) และอนุญาตสไตล์ชีตที่รันไทม์สร้างขึ้นด้วย รันไทม์ไม่ได้ดึง Wasm ใด ๆ ดูพฤติกรรมการโหลดและไฮเดรชันได้ที่ [การเรนเดอร์แบบรันไทม์](/guide/rendering-modes#runtime-rendering)

@@ -175,6 +175,19 @@ CDN 설치는 빌드 도구 없이 브라우저에서 Master CSS를 실행합니
 
 </DocumentDisclosure>
 
+<DocumentDisclosure title="파일 하나만 사용하기">
+
+`dist/standalone.min.js`에는 런타임과 기본 프로그램이 함께 들어 있어 요청 하나로 둘 다 불러옵니다. 템플릿의 스크립트를 이 파일로 바꾸고 스크립트와 프로그램의 프리로드 링크를 제거하세요:
+
+```html
+<link rel="stylesheet" href="https://cdn.master.co/css-preset@VERSION/src/base.css">
+<script src="https://cdn.jsdelivr.net/npm/@master/css-runtime@VERSION/dist/standalone.min.js"></script>
+```
+
+오프라인에서 동작해야 하는 페이지라면 이 파일의 내용을 인라인 스크립트에, `base.css`의 내용을 `<style>` 요소에 붙여 넣으세요.
+
+</DocumentDisclosure>
+
 `hidden`은 선택 사항으로, 스타일이 없는 첫 화면 그리기를 방지합니다. 처리된 프로그램 로딩 오류나 런타임의 3초 시작 시간 초과가 발생하면 내용을 표시합니다. JavaScript를 끄거나 스크립트 자체를 다운로드하지 못하면 이 속성을 제거할 수 없습니다. 이런 경우에도 내용을 읽을 수 있어야 한다면 `hidden`을 생략하거나 정적 CSS를 제공하세요.
 
 콘텐츠 보안 정책에서는 스크립트, 스타일시트 로딩, 프로그램 가져오기(`connect-src`)에 CDN과 jsDelivr 리디렉션 대상을 허용하고 런타임이 생성하는 스타일시트도 허용하세요. Wasm은 가져오지 않습니다. 로딩과 하이드레이션 동작은 [런타임 렌더링](/guide/rendering-modes#runtime-rendering)을 참고하세요.

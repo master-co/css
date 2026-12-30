@@ -125,6 +125,8 @@ npm run preview
 | ランタイム | `--mode runtime` | Astro ミドルウェアで事前レンダリングしないブラウザーランタイム |
 | プログレッシブ | `--mode progressive` | ミドルウェアでレンダリングした CSS をランタイムへ引き継ぐ |
 
+これらのモードには、二つのオプションを追加できます。事前レンダリングモードでは、`stream: true` が[オンデマンドのページをレンダリングしながら送信](/guide/rendering-modes#streaming)します。静的モードと事前レンダリングモードでは、`backfill: true` が[ブラウザーで初めて現れるクラスを生成](/guide/rendering-modes#backfill)します。
+
 <DocumentDisclosure title="ブラウザーで新しいクラスを生成する">
 
 ```bash

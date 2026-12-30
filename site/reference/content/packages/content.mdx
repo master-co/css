@@ -248,6 +248,14 @@ Runtime startup, observation, snapshots and custom-element integration.
 
 The default preset compiled into a runtime program, for apps without a Master CSS build integration.
 
+## editorial--master-css-runtime-entries--backfill \{#copy-editorial--master-css-runtime-entries--backfill\}
+
+Generates the CSS of classes the page's stylesheets lack, and loads the engine only when the first one appears.
+
+## editorial--master-css-runtime-entries--standalone \{#copy-editorial--master-css-runtime-entries--standalone\}
+
+A script for plain HTML pages that contains the runtime and the default program.
+
 ## editorial--master-css-schema-introduction \{#copy-editorial--master-css-schema-introduction\}
 
 Shared types and codecs describe manifests, diagnostics, hydration and integration options. These contracts let hosts exchange structured Master CSS data.
@@ -303,6 +311,10 @@ Render generated CSS into HTML and produce hydration data for the browser. Use a
 ## editorial--master-css-server-entries- \{#copy-editorial--master-css-server-entries-\}
 
 HTML rendering, streaming sessions and hydration options.
+
+## editorial--master-css-server-entries--edge \{#copy-editorial--master-css-server-entries--edge\}
+
+Streams pages with their CSS on hosts without native Node.js addons, from a runtime program.
 
 ## editorial--master-css-svelte-introduction \{#copy-editorial--master-css-svelte-introduction\}
 

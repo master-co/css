@@ -175,6 +175,19 @@ CDN インストールは、ビルドツールなしでブラウザー内で Mas
 
 </DocumentDisclosure>
 
+<DocumentDisclosure title="一つのファイルを使う">
+
+`dist/standalone.min.js` にはランタイムと既定のプログラムが含まれるため、一つのリクエストで両方を読み込めます。テンプレートのスクリプトをこのファイルに置き換え、スクリプトとプログラムのプリロードリンクを削除します：
+
+```html
+<link rel="stylesheet" href="https://cdn.master.co/css-preset@VERSION/src/base.css">
+<script src="https://cdn.jsdelivr.net/npm/@master/css-runtime@VERSION/dist/standalone.min.js"></script>
+```
+
+オフラインで動作するページでは、このファイルの内容をインラインスクリプトに、`base.css` の内容を `<style>` 要素に貼り付けます。
+
+</DocumentDisclosure>
+
 `hidden` は任意で、スタイルのない初回描画を防ぎます。処理済みのプログラム読み込みエラーや、ランタイムの三秒の起動タイムアウトでは内容を表示します。ただし JavaScript が無効、またはスクリプト自体をダウンロードできない場合、属性を削除できません。その場合にも読める必要があるなら、`hidden` を省くか静的 CSS を配信してください。
 
 Content Security Policy では、スクリプト、スタイルシートの読み込み、プログラムの取得（`connect-src`）について CDN とリダイレクト先の jsDelivr を許可し、ランタイムが生成するスタイルシートも許可します。Wasm は取得しません。読み込みとハイドレーションの動作は[ランタイムレンダリング](/guide/rendering-modes#runtime-rendering)を参照してください。

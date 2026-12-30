@@ -126,7 +126,7 @@ import Class2CSS from '~/site/components/Class2CSS.astro'
 | [ランタイム](#runtime-rendering) (`runtime`) | 接続された DOM 要素 | ランタイム起動後に生成するルール | ランタイムとエンジン |
 | [プログレッシブ](#progressive-rendering) (`progressive`) | レンダリング済み HTML と、その後の DOM 変更 | ページとともに配信するルール | ランタイムが使用状況を追跡し、未対応クラスが現れるまでエンジンを遅延できる |
 
-対話型アプリでも静的 CSS を使えます。既知のクラスの切り替え、CSS 変数の変更、ネイティブセレクターの利用にランタイムエンジンは不要です。完全なクラス名がビルド後に初めて得られるとき、ランタイム生成が必要になります。
+対話型アプリでも静的 CSS を使えます。既知のクラスの切り替え、CSS 変数の変更、ネイティブセレクターの利用にランタイムエンジンは不要です。完全なクラス名がビルド後に初めて得られるとき、ランタイム生成が必要になります。それが一部のページだけなら、静的または事前レンダリングの CSS を保ったまま [`backfill`](#backfill) を有効にします。
 
 事前レンダリングには実際のページマークアップが必要です。クライアント描画アプリの空のルート要素からは、サーバーレンダラーが処理するアプリのクラスを得られません。インテグレーションの境界も確認します。[Next.js のプログレッシブアダプター](/guide/installation/nextjs#rendering-modes)はビルド時 HTML を処理するため、リクエスト時の動的 SSR レスポンスのルール生成はブラウザーのランタイムに依存します。
 
@@ -203,9 +203,64 @@ renderer.dispose()
 
 </DocumentExample>
 
-この出力に Master CSS runtime や hydration マニフェストは不要です。後からしか現れないクラスには別途 CSS を用意するか、ランタイム対応のモードが必要です。そうしたクラスを見つけてサーバーの HTML に含める方法は、[クラスが HTML に含まれるページを事前レンダリングする](/guide/optimizing-css-delivery#prerender)を参照してください。
+この出力に Master CSS runtime や hydration マニフェストは不要です。後からしか現れないクラスには別途用意した CSS、[`backfill`](#backfill)、またはランタイム対応のモードが必要です。そうしたクラスを見つけてサーバーの HTML に含める方法は、[クラスが HTML に含まれるページを事前レンダリングする](/guide/optimizing-css-delivery#prerender)を参照してください。
 
 有限の静的ビルドでは、レンダラーはルールのキャッシュを再利用しながら、ページごとの CSS を出力できます。マニフェストが変わったら作り直し、ビルド終了時に破棄します。長時間動作するサーバーでは、例の `Infinity` ではなく、上限付きの `maxCachedClasses` を選んでください。[サーバー API](/reference/packages#css-server)を参照してください。
+
+### ページをストリーミングする \{#streaming\}
+`renderHTML()` はページ全体が完成してから処理を始めます。HTML をストリーミングするサーバーでは、描画できた部分から順に送れます。`createHTMLTransformStream()` は送信中のページを読み、各部分に必要なルールをその部分の前に置きます。
+
+Astro では、オンデマンドでレンダリングするページのために `stream` を設定します。事前にビルドしたページのスタイルシートは一つのままです。
+
+```js name=astro.config.mjs
+masterCSS({ mode: 'prerender', stream: true })
+```
+
+独自のサーバーでは、レスポンスをこの変換ストリームに通します。次の例は React アプリをストリーミングします。
+
+```tsx name=server.tsx
+import { createServerRenderer } from '@master/css-server'
+import { renderToReadableStream } from 'react-dom/server'
+import manifest from 'virtual:master-css-manifest'
+import App from './App'
+
+const renderer = createServerRenderer({ manifest })
+
+export async function render() {
+  const page = await renderToReadableStream(<App />, { bootstrapModules: ['/client.js'] })
+  return new Response(page.pipeThrough(renderer.createHTMLTransformStream()), {
+    headers: { 'content-type': 'text/html' }
+  })
+}
+```
+
+最初の style 要素は `<head>` の末尾に入ります。それ以降の style 要素の直後には、要素を `<head>` へ移す小さなスクリプトが続くため、React は自身が描画したマークアップをハイドレートできます。Content Security Policy を使う場合は、レスポンスの nonce を `createHTMLTransformStream({ nonce })` のように渡します。
+
+Cloudflare Workers など、Node.js のネイティブアドオンを使えないホストでは、レンダラーを使いません。`@master/css-server/edge` から `createHTMLTransformStream` をインポートし、レスポンスごとに `createHTMLTransformStream({ program })` を呼び出します。`program` は `virtual:master-css-program` から取得します。
+
+ストリーミングしたページには hydration マニフェストがないため、`progressive` ではなく `prerender` と組み合わせます。後から現れるクラスがある場合は `backfill` を加えます。
+
+---
+
+## 足りないクラスを補う \{#backfill\}
+静的なページと事前レンダリングしたページでは、ほぼすべてのクラスが事前にわかっています。`backfill` は、API レスポンスや CMS のクラスなど、ブラウザーで初めて現れる少数のクラスの CSS を生成します。
+
+```ts name=vite.config.ts
+masterCSS({ mode: 'static', backfill: true })
+```
+
+ページが最初に読み込むのは、圧縮後で約 4 KB の監視スクリプトです。スタイルシートがすでに対応しているクラスを読み取り、それ以外のクラスを監視します。ルールがなく、Master CSS のクラスと考えられるものを見つけると、エンジンとプロジェクトのプログラムを読み込み、専用のスタイルシートにルールを追加します。配信済みの CSS は変わらないため、hydration マニフェストの公開は不要です。
+
+| | Backfill | プログレッシブ |
+| --- | --- | --- |
+| 最初の CSS | ビルドのスタイルシート。`prerender` ではページごとの CSS | ページごとの CSS |
+| 足りないクラスが現れるまでの JavaScript | 約 4 KB | 約 10 KB とページの hydration マニフェスト |
+| ページで使わなくなったクラスのルール | 残る。追加した CSS が 64 KB を超えると、ページ上のクラスから生成し直す | アイドル時に削除 |
+| ランタイム API | なし | [`MasterCSSRuntime`](/reference/packages#css-runtime) |
+
+足りないクラスには、エンジンが届くまでスタイルがありません。すぐに効く必要があるクラスは、スキャン対象のソースまたは[セーフリスト](/reference/directives/scanning#safelist)に置いてください。
+
+このオプションは Vite、Webpack、Next.js、Astro、Nuxt の各インテグレーションの `static` モードと `prerender` モードで使えます。SvelteKit では、`src/hooks.client.ts` で `virtual:master-css-runtime` もインポートします。スタイルシートを別のオリジンから配信する場合は、CORS ヘッダーを付け、link に `crossorigin` を追加してください。そうしないと監視スクリプトが内容を読めず、そのクラスを足りないものとして扱います。
 
 ---
 
@@ -340,7 +395,7 @@ renderer.dispose()
 | [Nuxt](/guide/installation/nuxtjs) | Vite によるビルド時の抽出 | 本体が文字列の Nitro HTML レスポンス。ストリーミング本体は変換しない | Nuxt クライアントプラグイン | Nitro の HTML 処理とクライアントランタイム |
 | [SvelteKit](/guide/installation/svelte) | Vite によるビルド時の抽出 | Master CSS のサーバー handle が必要。SSR と事前レンダリング中のページチャンクを処理 | 文書化されたクライアントフックが必要 | サーバー handle とクライアントフックの両方が必要 |
 
-フレームワークが Vite や Webpack を使うだけで、そのバンドラーがサーバーの動作を追加できるわけではありません。Webpack の HTML 挿入も、開発サーバーの静的ディレクトリから直接配信するファイルは書き換えません。Astro ミドルウェアは返す前に HTML レスポンス全体を読み、SvelteKit はページチャンクのフックを使います。配信経路はフレームワークのガイドに従って選びます。PHP、Rails、CMS、.NET のホストは Vite でアセットをビルドし、テンプレートから読み込みます。[サーバーレンダリングのアプリ](/guide/installation/server-rendered)を参照してください。
+フレームワークが Vite や Webpack を使うだけで、そのバンドラーがサーバーの動作を追加できるわけではありません。Webpack の HTML 挿入も、開発サーバーの静的ディレクトリから直接配信するファイルは書き換えません。Astro ミドルウェアは、[`stream`](#streaming) が有効な場合を除いて、返す前に HTML レスポンス全体を読み、SvelteKit はページチャンクのフックを使います。配信経路はフレームワークのガイドに従って選びます。PHP、Rails、CMS、.NET のホストは Vite でアセットをビルドし、テンプレートから読み込みます。[サーバーレンダリングのアプリ](/guide/installation/server-rendered)を参照してください。
 
 
 ## ネイティブ CSS の削除は別に選ぶ \{#native-pruning-is-a-separate-choice\}
@@ -356,6 +411,7 @@ renderer.dispose()
 | --- | --- |
 | 静的 | 生成 HTML がスタイルシートを読み込み、代表的な完全なソースクラスのルールを含む。JavaScript を無効にしてもそのスタイルが残る。 |
 | 事前 | レスポンスソースの `style#master-css` にページのルールがある。JavaScript 実行前に確認し、実行中の DOM だけで事前レンダリングを証明しない。 |
+| Backfill | ページを読み込み、ネットワークパネルにエンジンやプログラムのリクエストがないことを確認する。次に、`(rotate:7deg)` など、どのスタイルシートも対応していないクラスを追加し、算出スタイルを確認する。 |
 | ランタイム | 初期 DOM にないクラスを追加し、ランタイムが観測した後に算出スタイルと生成 CSS ルールを確認する。 |
 | プログレッシブ | 事前レンダリング CSS を確認後、ページマニフェストにないクラスを加え、ルールが生成されるか調べる。ビルド時 HTML だけを処理するアダプターでは動的 SSR ルートも個別に検証する。 |
 
@@ -401,6 +457,6 @@ cssRuntime.ensureClassRules(['grid', 'gap-md'])
 ランタイム JavaScript、プログラムの配信、初期化、DOM 監視、CSSOM の処理を合わせて測定します。圧縮した JavaScript のサイズだけでは操作コストは分かりません。測定と条件は[ベンチマーク](/benchmarks)を参照してください。
 
 ### ユーザーが作成するマークアップ \{#user-generated-markup\}
-ランタイムが観測するクラスやサーバーが処理するクラスは CSS になるため、`class` 属性は `style` 属性と同じ力を持ちます。ネイティブ宣言、`url()`、`:has()` などのセレクターも含みます。コメント、CMS のリッチテキスト、チャットなど他者が記述したマークアップを描画する場合は、HTML サニタイザーで `style` と同様に `class` を扱ってください。削除するか、選んだクラスだけを許可します。属性値をエスケープするだけでは不十分です。クラス名自体が入力だからです。
+ランタイムや `backfill` が観測するクラスと、サーバーが処理するクラスはすべて CSS になるため、`class` 属性は `style` 属性と同じ力を持ちます。ネイティブ宣言、`url()`、`:has()` などのセレクターも含みます。コメント、CMS のリッチテキスト、チャットなど他者が記述したマークアップを描画する場合は、HTML サニタイザーで `style` と同様に `class` を扱ってください。削除するか、選んだクラスだけを許可します。属性値をエスケープするだけでは不十分です。クラス名自体が入力だからです。
 
 ランタイムの状態、配信アーティファクト、独自の起動エントリー、エンジンホストは、[runtime](/reference/packages#css-runtime)、[server](/reference/packages#css-server)、[engine](/reference/packages#css) の各パッケージを参照してください。

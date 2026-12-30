@@ -125,6 +125,8 @@ npm run preview
 | 執行階段 | `--mode runtime` | 瀏覽器執行階段，不經 Astro 中介軟體預先渲染 |
 | 漸進式 | `--mode progressive` | 中介軟體渲染 CSS，再交由執行階段接手 |
 
+另有兩個選項可搭配這些模式。在預先渲染模式中，`stream: true` 會[在隨需頁面渲染的同時送出內容](/guide/rendering-modes#streaming)。在靜態與預先渲染模式中，`backfill: true` 會[為瀏覽器中首次出現的類別生成 CSS](/guide/rendering-modes#backfill)。
+
 <DocumentDisclosure title="在瀏覽器產生新類別">
 
 ```bash

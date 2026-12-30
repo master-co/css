@@ -175,6 +175,19 @@ CDN 安裝會直接在瀏覽器執行 Master CSS，不需要建置工具。它�
 
 </DocumentDisclosure>
 
+<DocumentDisclosure title="使用單一檔案">
+
+`dist/standalone.min.js` 包含執行階段與預設程式，兩者只需一個請求即可載入。在範本中用它取代指令碼，並移除指令碼與程式的預先載入連結：
+
+```html
+<link rel="stylesheet" href="https://cdn.master.co/css-preset@VERSION/src/base.css">
+<script src="https://cdn.jsdelivr.net/npm/@master/css-runtime@VERSION/dist/standalone.min.js"></script>
+```
+
+若頁面需要離線運作，請將此檔案的內容貼入行內指令碼，並將 `base.css` 的內容貼入 `<style>` 元素。
+
+</DocumentDisclosure>
+
 `hidden` 為可選屬性，可避免首次繪製時出現無樣式內容；已處理的程式載入錯誤，以及執行階段三秒啟動逾時，都會顯示內容。若停用 JavaScript 或指令碼本身無法下載，就無法移除該屬性。若這些情況下內容仍必須可讀，請省略 `hidden`，或提供靜態 CSS。
 
 若有內容安全政策，請允許 CDN 與其 jsDelivr 重新導向目標載入指令碼、樣式表及擷取程式（`connect-src`），並允許執行階段產生的樣式表。不會擷取 Wasm。載入與 hydration 行為請參閱[執行階段渲染](/guide/rendering-modes#runtime-rendering)。

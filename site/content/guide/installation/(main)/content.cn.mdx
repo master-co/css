@@ -175,6 +175,19 @@ CDN 安装会直接在浏览器中运行 Master CSS，无需构建工具。它�
 
 </DocumentDisclosure>
 
+<DocumentDisclosure title="使用单个文件">
+
+`dist/standalone.min.js` 包含运行时与默认程序，两者只需一个请求即可加载。在模板中用它代替脚本，并移除脚本与程序的预加载链接：
+
+```html
+<link rel="stylesheet" href="https://cdn.master.co/css-preset@VERSION/src/base.css">
+<script src="https://cdn.jsdelivr.net/npm/@master/css-runtime@VERSION/dist/standalone.min.js"></script>
+```
+
+如果页面需要离线工作，请将此文件的内容粘贴到内联脚本中，并将 `base.css` 的内容粘贴到 `<style>` 元素中。
+
+</DocumentDisclosure>
+
 `hidden` 是可选属性，可防止首次绘制时出现无样式内容；已处理的程序加载错误和运行时三秒启动超时都会显示内容。如果禁用 JavaScript 或脚本本身无法下载，就无法移除此属性。如果这些情况下内容仍必须可读，请省略 `hidden` 或提供静态 CSS。
 
 如果有内容安全策略，请允许 CDN 及其 jsDelivr 重定向目标加载脚本、样式表和获取程序（`connect-src`），并允许运行时生成的样式表。不会获取 Wasm。加载和水合行为请参阅[运行时渲染](/guide/rendering-modes#runtime-rendering)。

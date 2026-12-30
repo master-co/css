@@ -24,7 +24,7 @@ Complete your framework's [installation guide](/guide/installation) first. Offic
 | [Runtime](#runtime-rendering) (`runtime`) | Connected DOM elements | Rules generated after runtime startup | Runtime and engine |
 | [Progressive](#progressive-rendering) (`progressive`) | Rendered HTML, then later DOM changes | Rules delivered with that page | Runtime tracks usage; the engine can wait until a class is missing |
 
-An interactive application can use static CSS. Switching among known classes, changing CSS variables, and using native selectors do not require a runtime engine. Runtime generation matters when a complete class name first becomes available after the build.
+An interactive application can use static CSS. Switching among known classes, changing CSS variables, and using native selectors do not require a runtime engine. Runtime generation matters when a complete class name first becomes available after the build. If only a few pages need that, keep static or prerendered CSS and turn on [backfill](#backfill).
 
 Pre-rendering requires actual page markup. An empty root element in a client-rendered app gives the server renderer no application classes to process. Also check the integration's boundary: the [Next.js progressive adapter](/guide/installation/nextjs#rendering-modes) processes build-time HTML, so request-time dynamic SSR responses rely on the browser runtime for generated rules.
 
@@ -101,9 +101,64 @@ renderer.dispose()
 
 </DocumentExample>
 
-No Master CSS runtime or hydration manifest is needed for this output. A class that only appears later needs CSS supplied separately, or a mode with runtime support. [Prerender pages whose classes are in their HTML](/guide/optimizing-css-delivery#prerender) shows how to find such classes and keep them in the server HTML.
+No Master CSS runtime or hydration manifest is needed for this output. A class that only appears later needs CSS supplied separately, [backfill](#backfill), or a mode with runtime support. [Prerender pages whose classes are in their HTML](/guide/optimizing-css-delivery#prerender) shows how to find such classes and keep them in the server HTML.
 
 The renderer can reuse cached rules across a finite static build while producing page-specific CSS. Recreate it when the manifest changes and dispose it when the build ends. For a long-lived server, choose a bounded `maxCachedClasses` instead of the build example's `Infinity`; see the [server API](/reference/packages#css-server).
+
+### Stream the page \{#streaming\}
+`renderHTML()` starts when the whole page is ready. A server that streams its HTML can send each part as soon as it is rendered: `createHTMLTransformStream()` reads the page on its way out and puts the rules a part needs in front of that part.
+
+In Astro, set `stream` for pages rendered on demand. Pages built ahead of time keep one stylesheet:
+
+```js name=astro.config.mjs
+masterCSS({ mode: 'prerender', stream: true })
+```
+
+On your own server, pipe the response through the transform. This example streams a React app:
+
+```tsx name=server.tsx
+import { createServerRenderer } from '@master/css-server'
+import { renderToReadableStream } from 'react-dom/server'
+import manifest from 'virtual:master-css-manifest'
+import App from './App'
+
+const renderer = createServerRenderer({ manifest })
+
+export async function render() {
+  const page = await renderToReadableStream(<App />, { bootstrapModules: ['/client.js'] })
+  return new Response(page.pipeThrough(renderer.createHTMLTransformStream()), {
+    headers: { 'content-type': 'text/html' }
+  })
+}
+```
+
+The first style element goes at the end of the `<head>`. Each later one is followed by a small script that moves it there, so React hydrates the markup it rendered. With a Content Security Policy, pass the response's nonce: `createHTMLTransformStream({ nonce })`.
+
+On hosts without native Node.js addons, such as Cloudflare Workers, skip the renderer: import `createHTMLTransformStream` from `@master/css-server/edge` and call `createHTMLTransformStream({ program })` for each response, with `program` from `virtual:master-css-program`.
+
+A streamed page has no hydration manifest, so use this with `prerender`, not `progressive`. For classes that appear later, add backfill.
+
+---
+
+## Backfill \{#backfill\}
+Static and prerendered pages know nearly all their classes in advance. `backfill` generates the CSS of the few that first appear in the browser, such as a class from an API response or a CMS:
+
+```ts name=vite.config.ts
+masterCSS({ mode: 'static', backfill: true })
+```
+
+The page starts with an observer of about 4 KB, compressed. It reads which classes your stylesheets already style and watches for others. When it meets a missing one that looks like a Master CSS class, it loads the engine and the project program, then adds the rule to a stylesheet of its own. The CSS you delivered stays as it is, so there is no hydration manifest to publish.
+
+| | Backfill | Progressive |
+| --- | --- | --- |
+| First CSS | The stylesheet of the build, or the page's own CSS with `prerender` | The page's own CSS |
+| JavaScript before a class is missing | About 4 KB | About 10 KB and the page hydration manifest |
+| Rules of classes the page stops using | Stay; past 64 KB, the added CSS is generated again from the classes on the page | Removed during idle time |
+| Runtime API | None | [`MasterCSSRuntime`](/reference/packages#css-runtime) |
+
+A missing class has no styles until the engine arrives. Keep classes that must work at once in scanned source or in a [safelist](/reference/directives/scanning#safelist).
+
+The option works in `static` and `prerender` mode with the Vite, Webpack, Next.js, Astro and Nuxt integrations. In SvelteKit, also import `virtual:master-css-runtime` in `src/hooks.client.ts`. If a stylesheet comes from another origin, serve it with CORS headers and add `crossorigin` to its link; otherwise the observer cannot read it and treats its classes as missing.
 
 ---
 
@@ -238,7 +293,7 @@ Static rendering is the default for these official adapters. `prerender` generat
 | [Nuxt](/guide/installation/nuxtjs) | Build-time extraction through Vite | Nitro HTML responses with string bodies; streaming bodies are not transformed | Nuxt client plugin | Nitro HTML rendering plus client runtime |
 | [SvelteKit](/guide/installation/svelte) | Build-time extraction through Vite | Requires the Master CSS server handle; it processes page chunks during SSR and prerendering | Requires the documented client hook | Requires both the server handle and client hook |
 
-Vite and Webpack cannot add server behavior to a framework merely because it uses that bundler. Webpack's HTML injection also does not rewrite files served directly from a development server's static directory. Astro middleware reads the complete HTML response before returning it; SvelteKit uses its page-chunk hook. Follow the framework guide when choosing the delivery path. PHP, Rails, CMS and .NET hosts build the asset with Vite and load it from their templates; see [Server-rendered apps](/guide/installation/server-rendered).
+Vite and Webpack cannot add server behavior to a framework merely because it uses that bundler. Webpack's HTML injection also does not rewrite files served directly from a development server's static directory. Astro middleware reads the complete HTML response before returning it, unless [`stream`](#streaming) is on; SvelteKit uses its page-chunk hook. Follow the framework guide when choosing the delivery path. PHP, Rails, CMS and .NET hosts build the asset with Vite and load it from their templates; see [Server-rendered apps](/guide/installation/server-rendered).
 
 
 ## Native pruning is a separate choice \{#native-pruning-is-a-separate-choice\}
@@ -254,6 +309,7 @@ Test a production build as well as development: an integration may use runtime g
 | --- | --- |
 | Static | The generated HTML loads the stylesheet, and representative complete source classes have rules in it. Those styles remain with JavaScript disabled. |
 | Prerender | The response source contains `style#master-css` with the page's rules. Verify before running JavaScript; the live DOM alone cannot prove pre-rendering occurred. |
+| Backfill | Load a page and check that the network panel shows no engine or program request. Then add a class that no stylesheet covers, such as `(rotate:7deg)`, and check its computed style. |
 | Runtime | Insert a class absent from the initial DOM and check its computed style and generated CSS rule after the runtime observes it. |
 | Progressive | Verify pre-rendered CSS first, then introduce a class absent from the page manifest and check that its rule is generated. Test dynamic SSR routes separately if the adapter only processes build-time HTML. |
 
@@ -299,6 +355,6 @@ cssRuntime.ensureClassRules(['grid', 'gap-md'])
 Measure runtime JavaScript, program delivery, initialization, DOM observation, and CSSOM work together. Compressed JavaScript size alone does not describe interaction cost. See [Benchmarks](/benchmarks) for measurements and their conditions.
 
 ### User-generated markup \{#user-generated-markup\}
-Every class the runtime observes or the server renders becomes CSS, so a `class` attribute is as powerful as a `style` attribute: native declarations, `url()` and selectors such as `:has()` included. When pages render markup other people write, such as comments, CMS rich text or chat messages, treat `class` in your HTML sanitizer the way you treat `style`: remove it, or allow only classes you choose. Escaping the attribute value is not enough, because the class name itself is the input.
+Every class the runtime or backfill observes and every class the server renders becomes CSS, so a `class` attribute is as powerful as a `style` attribute: native declarations, `url()` and selectors such as `:has()` included. When pages render markup other people write, such as comments, CMS rich text or chat messages, treat `class` in your HTML sanitizer the way you treat `style`: remove it, or allow only classes you choose. Escaping the attribute value is not enough, because the class name itself is the input.
 
 For runtime state, delivery artifacts, custom startup entries and engine hosts, see the [runtime](/reference/packages#css-runtime), [server](/reference/packages#css-server) and [engine](/reference/packages#css) packages.

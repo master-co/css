@@ -105,7 +105,9 @@ export const packageEditorial: Record<string, PackageEditorial> = {
     usage: text('packages', "editorial--master-css-runtime-usage"),
     entries: {
       '.': text("packages", "editorial--master-css-runtime-entries-"),
-      './default-program': text("packages", "editorial--master-css-runtime-entries--default-program")
+      './default-program': text("packages", "editorial--master-css-runtime-entries--default-program"),
+      './backfill': text("packages", "editorial--master-css-runtime-entries--backfill"),
+      './standalone': text("packages", "editorial--master-css-runtime-entries--standalone")
     }
   },
   '@master/css-schema': {
@@ -128,7 +130,7 @@ export const packageEditorial: Record<string, PackageEditorial> = {
   '@master/css-server': {
     introduction: text("packages", "editorial--master-css-server-introduction"),
     usage: text('packages', "editorial--master-css-server-usage"),
-    entries: { '.': text("packages", "editorial--master-css-server-entries-") }
+    entries: { '.': text("packages", "editorial--master-css-server-entries-"), './edge': text("packages", "editorial--master-css-server-entries--edge") }
   },
   '@master/css-svelte': {
     introduction: text("packages", "editorial--master-css-svelte-introduction"),

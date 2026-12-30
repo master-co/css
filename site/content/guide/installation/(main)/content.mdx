@@ -136,6 +136,19 @@ Replace both stylesheet URLs with `./base.css`, both script URLs with `./global.
 
 </DocumentDisclosure>
 
+<DocumentDisclosure title="Use a single file">
+
+`dist/standalone.min.js` contains the runtime and the default program, so both load with one request. In the template, use it in place of the script, and remove the script and program preload links:
+
+```html
+<link rel="stylesheet" href="https://cdn.master.co/css-preset@VERSION/src/base.css">
+<script src="https://cdn.jsdelivr.net/npm/@master/css-runtime@VERSION/dist/standalone.min.js"></script>
+```
+
+For a page that works offline, paste the content of this file into an inline script and the content of `base.css` into a `<style>` element.
+
+</DocumentDisclosure>
+
 `hidden` is optional. It prevents an unstyled first paint; handled program-loading errors and the runtime's three-second startup timeout reveal the content. If JavaScript is disabled or the script itself cannot download, it cannot remove the attribute. Omit `hidden` when content must stay readable in those cases, or deliver static CSS.
 
 For a Content Security Policy, allow the CDN and its jsDelivr redirect target for scripts, stylesheet loading and program fetching (`connect-src`), and allow the runtime's generated stylesheet. No Wasm is fetched. See [Runtime rendering](/guide/rendering-modes#runtime-rendering) for loading and hydration behavior.

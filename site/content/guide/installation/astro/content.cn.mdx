@@ -125,6 +125,8 @@ npm run preview
 | 运行时 | `--mode runtime` | 浏览器运行时，不经 Astro 中间件预渲染 |
 | 渐进式 | `--mode progressive` | 中间件渲染 CSS，再交由运行时接管 |
 
+另有两个选项可以搭配这些模式。在预渲染模式中，`stream: true` 会[在按需页面渲染的同时发送内容](/guide/rendering-modes#streaming)。在静态与预渲染模式中，`backfill: true` 会[为浏览器中首次出现的类名生成 CSS](/guide/rendering-modes#backfill)。
+
 <DocumentDisclosure title="在浏览器中生成新类名">
 
 ```bash
