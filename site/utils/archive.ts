@@ -10,7 +10,7 @@ export function docsSlug(pathname: string) {
 
 /**
  * Where search engines should send readers of a page.
- * Only the archived property pages are indexed. Their `/tw` copies render the same English body,
+ * Only the two archived language topics are indexed. Their `/tw` copies render the same English body,
  * so they point at the English page instead of competing with it. Every other page is noindex:
  * css.master.co covers it in v2.
  */
