@@ -111,4 +111,46 @@ const firstChunk = session.write('<html><head>')
 const final = session.end('</head><body class="block"></body></html>')
 ```
 
+### `createHTMLTransformStream()`
+
+Sends a page on while it is being rendered, with the CSS of each part in front of it. Use it with
+renderers that stream, such as React's `renderToReadableStream()`:
+
+```tsx
+import { createHTMLTransformStream } from '@master/css-server'
+import { renderToReadableStream } from 'react-dom/server'
+
+const stream = await renderToReadableStream(<App />, { bootstrapModules: ['/client.js'] })
+
+return new Response(stream.pipeThrough(createHTMLTransformStream({ manifest })), {
+  headers: { 'content-type': 'text/html' }
+})
+```
+
+It reads and writes `Uint8Array` chunks. The first style element ends the `<head>`; a one-line script
+moves each later one there before React hydrates. Under a Content Security Policy, pass the response's
+`nonce` for both. A server with many pages calls `renderer.createHTMLTransformStream({ nonce })` on one
+`createServerRenderer()`.
+
+Streamed pages carry no hydration manifest. Combine them with `static` CSS or
+[`backfill`](https://css.master.co/guide/rendering-modes#backfill) for classes that appear later;
+`progressive` pages need `renderHTML()` or `createHTMLRenderSession()`.
+
+### `@master/css-server/edge`
+
+The same stream for Cloudflare Workers, Deno Deploy and other hosts without native addons. It runs the
+JavaScript engine on a compiled runtime program:
+
+```ts
+import { createHTMLTransformStream } from '@master/css-server/edge'
+import program from 'virtual:master-css-program'
+
+const response = await fetch(request)
+return new Response(response.body.pipeThrough(createHTMLTransformStream({ program })), response)
+```
+
+Without a build integration, compile the program in a Node.js build step with
+`compileRuntimeProgram(manifest)` from `@master/css/node`. Pass `emittedGlobals` when a stylesheet of
+the page already delivers theme variables or keyframes.
+
 Use official framework integrations when possible; they compose this package with manifest loading, source scanning, and runtime hydration.

@@ -6,5 +6,6 @@ import manifest from 'virtual:master-css-manifest'
 import emittedGlobals from 'virtual:master-css-emitted-globals'
 
 declare const __MASTER_CSS_ASTRO_PROGRESSIVE__: boolean
+declare const __MASTER_CSS_ASTRO_STREAM__: boolean
 
-export const onRequest = createMasterCSSMiddleware(manifest, emittedGlobals, __MASTER_CSS_ASTRO_PROGRESSIVE__)
+export const onRequest = createMasterCSSMiddleware(manifest, emittedGlobals, __MASTER_CSS_ASTRO_PROGRESSIVE__, __MASTER_CSS_ASTRO_STREAM__)

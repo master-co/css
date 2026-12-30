@@ -818,7 +818,9 @@
       "directory": "runtime",
       "exports": [
         ".",
-        "./default-program"
+        "./backfill",
+        "./default-program",
+        "./standalone"
       ],
       "bins": [],
       "entrypoints": {
@@ -837,11 +839,19 @@
           "WithMasterCSSRuntimeOptions",
           "withMasterCSSRuntime"
         ],
+        "./backfill": [
+          "MasterCSSBackfill",
+          "MasterCSSBackfillOptions",
+          "MasterCSSRuntimeProgram",
+          "MasterCSSRuntimeProgramLoader",
+          "startBackfill"
+        ],
         "./default-program": [
           "defaultProgram"
-        ]
+        ],
+        "./standalone": []
       },
-      "surface": "eb39a2d98bc5392b"
+      "surface": "cecdbd782f63b3e8"
     },
     "@master/css-schema": {
       "directory": "schema",
@@ -1000,7 +1010,8 @@
     "@master/css-server": {
       "directory": "server",
       "exports": [
-        "."
+        ".",
+        "./edge"
       ],
       "bins": [],
       "entrypoints": {
@@ -1013,17 +1024,25 @@
           "MasterCSSHTMLRenderResult",
           "MasterCSSHTMLRenderSession",
           "MasterCSSHTMLStreamEndResult",
+          "MasterCSSHTMLStreamOptions",
+          "MasterCSSHTMLTransformStreamOptions",
           "MasterCSSHydrationManifestRenderMode",
           "MasterCSSServerRenderer",
           "MasterCSSServerRendererOptions",
           "MasterCSSServerStylesheet",
           "createHTMLRenderSession",
+          "createHTMLTransformStream",
           "createServerRenderer",
           "externalizeHydrationManifest",
           "renderHTML"
+        ],
+        "./edge": [
+          "MasterCSSEdgeHTMLStreamOptions",
+          "MasterCSSHTMLTransformStreamOptions",
+          "createHTMLTransformStream"
         ]
       },
-      "surface": "a6da383f2fdd9aec"
+      "surface": "3ddd82afb3354e59"
     },
     "@master/css-svelte": {
       "directory": "svelte",

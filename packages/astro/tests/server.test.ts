@@ -88,3 +88,44 @@ describe('Astro server middleware', () => {
     expect(await renderResponse(response, defaultManifest)).toBe(response)
   })
 })
+
+describe('Astro server middleware with `stream`', () => {
+  const render = async (context: object, chunks: ReadableStream<Uint8Array>) => {
+    const middleware = createMasterCSSMiddleware(defaultManifest, {}, false, true)
+    return await middleware(context as never, vi.fn(async () => new Response(chunks, {
+      headers: { 'content-length': '999', 'content-type': 'text/html' }
+    })) as never) as Response
+  }
+
+  it('sends each part of an on-demand page with its CSS before the next one exists', async () => {
+    let controller!: ReadableStreamDefaultController<Uint8Array>
+    const response = await render({ isPrerendered: false }, new ReadableStream({ start: (value) => { controller = value } }))
+    const reader = response.body!.pipeThrough(new TextDecoderStream() as never).getReader() as ReadableStreamDefaultReader<string>
+    const encoder = new TextEncoder()
+    controller.enqueue(encoder.encode('<html><head></head><body><p class="(top:3px)">a</p>'))
+    const first = (await reader.read()).value!
+    expect(first).toContain('{top:3px}')
+    expect(first).toContain('>a</p>')
+    controller.enqueue(encoder.encode('<p class="(left:4px)">b</p></body></html>'))
+    controller.close()
+    let rest = ''
+    for (let part = await reader.read(); !part.done; part = await reader.read()) rest += part.value
+    expect(rest).toContain('{left:4px}')
+    expect(response.headers.get('content-length')).toBeNull()
+  })
+
+  it('gives its elements the nonce of the page\'s policy', async () => {
+    const middleware = createMasterCSSMiddleware(defaultManifest, {}, false, true)
+    const response = await middleware({ isPrerendered: false } as never, vi.fn(async () => new Response('<head></head><p class="block">a</p>', {
+      headers: { 'content-type': 'text/html', 'content-security-policy': 'script-src \'self\' \'nonce-a+b/c=\'; style-src \'nonce-a+b/c=\'' }
+    })) as never) as Response
+    expect(await response.text()).toContain('<style nonce="a+b/c=" data-master-css>')
+  })
+
+  it('keeps one stylesheet in pages rendered at build time', async () => {
+    const page = '<html><head></head><body><p class="(top:3px)">a</p></body></html>'
+    const html = await (await render({ isPrerendered: true }, new Response(page).body!)).text()
+    expect(html.match(/<style\b/g)).toHaveLength(1)
+    expect(html).toContain('<style id="master-css">')
+  })
+})

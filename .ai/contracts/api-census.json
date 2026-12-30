@@ -11,16 +11,16 @@
     "packages/mcp/src/**/*.ts"
   ],
   "summary": {
-    "records": 981,
+    "records": 995,
     "byKind": {
       "bin": 3,
       "cli-command": 4,
-      "export": 792,
+      "export": 803,
       "mcp-prompt": 3,
       "mcp-resource": 3,
       "mcp-tool": 20,
       "package": 34,
-      "subpath": 96,
+      "subpath": 99,
       "wire-contract": 26
     }
   },
@@ -9355,6 +9355,111 @@
       "lifecycle": "runtime-session",
       "visibility": "public",
       "disposition": "retain",
+      "id": "export:@master/css-runtime:./backfill#MasterCSSBackfill",
+      "package": "@master/css-runtime",
+      "subpath": "./backfill",
+      "name": "MasterCSSBackfill"
+    },
+    {
+      "kind": "export",
+      "owner": "@master/css-runtime",
+      "responsibility": "browser DOM and CSSOM runtime",
+      "consumers": [
+        "@master/css-next",
+        "@master/css-nuxt",
+        "@master/css-vite",
+        "@master/css-webpack",
+        "master-css-angular-example",
+        "master-css-lit-example"
+      ],
+      "platform": "browser",
+      "lifecycle": "runtime-session",
+      "visibility": "public",
+      "disposition": "retain",
+      "id": "export:@master/css-runtime:./backfill#MasterCSSBackfillOptions",
+      "package": "@master/css-runtime",
+      "subpath": "./backfill",
+      "name": "MasterCSSBackfillOptions"
+    },
+    {
+      "kind": "export",
+      "owner": "@master/css-runtime",
+      "responsibility": "browser DOM and CSSOM runtime",
+      "consumers": [
+        "@master/css-next",
+        "@master/css-nuxt",
+        "@master/css-vite",
+        "@master/css-webpack",
+        "master-css-angular-example",
+        "master-css-lit-example"
+      ],
+      "platform": "browser",
+      "lifecycle": "runtime-session",
+      "visibility": "public",
+      "disposition": "retain",
+      "id": "export:@master/css-runtime:./backfill#MasterCSSRuntimeProgram",
+      "package": "@master/css-runtime",
+      "subpath": "./backfill",
+      "name": "MasterCSSRuntimeProgram"
+    },
+    {
+      "kind": "export",
+      "owner": "@master/css-runtime",
+      "responsibility": "browser DOM and CSSOM runtime",
+      "consumers": [
+        "@master/css-next",
+        "@master/css-nuxt",
+        "@master/css-vite",
+        "@master/css-webpack",
+        "master-css-angular-example",
+        "master-css-lit-example"
+      ],
+      "platform": "browser",
+      "lifecycle": "runtime-session",
+      "visibility": "public",
+      "disposition": "retain",
+      "id": "export:@master/css-runtime:./backfill#MasterCSSRuntimeProgramLoader",
+      "package": "@master/css-runtime",
+      "subpath": "./backfill",
+      "name": "MasterCSSRuntimeProgramLoader"
+    },
+    {
+      "kind": "export",
+      "owner": "@master/css-runtime",
+      "responsibility": "browser DOM and CSSOM runtime",
+      "consumers": [
+        "@master/css-next",
+        "@master/css-nuxt",
+        "@master/css-vite",
+        "@master/css-webpack",
+        "master-css-angular-example",
+        "master-css-lit-example"
+      ],
+      "platform": "browser",
+      "lifecycle": "runtime-session",
+      "visibility": "public",
+      "disposition": "retain",
+      "id": "export:@master/css-runtime:./backfill#startBackfill",
+      "package": "@master/css-runtime",
+      "subpath": "./backfill",
+      "name": "startBackfill"
+    },
+    {
+      "kind": "export",
+      "owner": "@master/css-runtime",
+      "responsibility": "browser DOM and CSSOM runtime",
+      "consumers": [
+        "@master/css-next",
+        "@master/css-nuxt",
+        "@master/css-vite",
+        "@master/css-webpack",
+        "master-css-angular-example",
+        "master-css-lit-example"
+      ],
+      "platform": "browser",
+      "lifecycle": "runtime-session",
+      "visibility": "public",
+      "disposition": "retain",
       "id": "export:@master/css-runtime:./default-program#defaultProgram",
       "package": "@master/css-runtime",
       "subpath": "./default-program",
@@ -14129,10 +14234,94 @@
       "lifecycle": "renderer-session",
       "visibility": "public",
       "disposition": "retain",
+      "id": "export:@master/css-server:./edge#createHTMLTransformStream",
+      "package": "@master/css-server",
+      "subpath": "./edge",
+      "name": "createHTMLTransformStream"
+    },
+    {
+      "kind": "export",
+      "owner": "@master/css-server",
+      "responsibility": "HTML rendering and hydration injection",
+      "consumers": [
+        "@master/css-astro",
+        "@master/css-next",
+        "@master/css-nuxt",
+        "@master/css-svelte",
+        "@master/css-vite",
+        "master-css-angular-example"
+      ],
+      "platform": "node",
+      "lifecycle": "renderer-session",
+      "visibility": "public",
+      "disposition": "retain",
+      "id": "export:@master/css-server:./edge#MasterCSSEdgeHTMLStreamOptions",
+      "package": "@master/css-server",
+      "subpath": "./edge",
+      "name": "MasterCSSEdgeHTMLStreamOptions"
+    },
+    {
+      "kind": "export",
+      "owner": "@master/css-server",
+      "responsibility": "HTML rendering and hydration injection",
+      "consumers": [
+        "@master/css-astro",
+        "@master/css-next",
+        "@master/css-nuxt",
+        "@master/css-svelte",
+        "@master/css-vite",
+        "master-css-angular-example"
+      ],
+      "platform": "node",
+      "lifecycle": "renderer-session",
+      "visibility": "public",
+      "disposition": "retain",
+      "id": "export:@master/css-server:./edge#MasterCSSHTMLTransformStreamOptions",
+      "package": "@master/css-server",
+      "subpath": "./edge",
+      "name": "MasterCSSHTMLTransformStreamOptions"
+    },
+    {
+      "kind": "export",
+      "owner": "@master/css-server",
+      "responsibility": "HTML rendering and hydration injection",
+      "consumers": [
+        "@master/css-astro",
+        "@master/css-next",
+        "@master/css-nuxt",
+        "@master/css-svelte",
+        "@master/css-vite",
+        "master-css-angular-example"
+      ],
+      "platform": "node",
+      "lifecycle": "renderer-session",
+      "visibility": "public",
+      "disposition": "retain",
       "id": "export:@master/css-server:.#createHTMLRenderSession",
       "package": "@master/css-server",
       "subpath": ".",
       "name": "createHTMLRenderSession"
+    },
+    {
+      "kind": "export",
+      "owner": "@master/css-server",
+      "responsibility": "HTML rendering and hydration injection",
+      "consumers": [
+        "@master/css-astro",
+        "@master/css-next",
+        "@master/css-nuxt",
+        "@master/css-svelte",
+        "@master/css-vite",
+        "master-css-angular-example"
+      ],
+      "platform": "node",
+      "lifecycle": "renderer-session",
+      "visibility": "public",
+      "disposition": "retain",
+      "id": "export:@master/css-server:.#createHTMLTransformStream",
+      "package": "@master/css-server",
+      "subpath": ".",
+      "name": "createHTMLTransformStream"
     },
     {
       "kind": "export",
@@ -14343,6 +14532,48 @@
       "package": "@master/css-server",
       "subpath": ".",
       "name": "MasterCSSHTMLStreamEndResult"
+    },
+    {
+      "kind": "export",
+      "owner": "@master/css-server",
+      "responsibility": "HTML rendering and hydration injection",
+      "consumers": [
+        "@master/css-astro",
+        "@master/css-next",
+        "@master/css-nuxt",
+        "@master/css-svelte",
+        "@master/css-vite",
+        "master-css-angular-example"
+      ],
+      "platform": "node",
+      "lifecycle": "renderer-session",
+      "visibility": "public",
+      "disposition": "retain",
+      "id": "export:@master/css-server:.#MasterCSSHTMLStreamOptions",
+      "package": "@master/css-server",
+      "subpath": ".",
+      "name": "MasterCSSHTMLStreamOptions"
+    },
+    {
+      "kind": "export",
+      "owner": "@master/css-server",
+      "responsibility": "HTML rendering and hydration injection",
+      "consumers": [
+        "@master/css-astro",
+        "@master/css-next",
+        "@master/css-nuxt",
+        "@master/css-svelte",
+        "@master/css-vite",
+        "master-css-angular-example"
+      ],
+      "platform": "node",
+      "lifecycle": "renderer-session",
+      "visibility": "public",
+      "disposition": "retain",
+      "id": "export:@master/css-server:.#MasterCSSHTMLTransformStreamOptions",
+      "package": "@master/css-server",
+      "subpath": ".",
+      "name": "MasterCSSHTMLTransformStreamOptions"
     },
     {
       "kind": "export",
@@ -23715,6 +23946,35 @@
       "lifecycle": "runtime-session",
       "visibility": "public",
       "disposition": "retain",
+      "id": "subpath:@master/css-runtime:./backfill",
+      "package": "@master/css-runtime",
+      "subpath": "./backfill",
+      "conditions": [
+        "default",
+        "import",
+        "types"
+      ],
+      "targets": [
+        "./dist/backfill.d.ts",
+        "./dist/backfill.js"
+      ]
+    },
+    {
+      "kind": "subpath",
+      "owner": "@master/css-runtime",
+      "responsibility": "browser DOM and CSSOM runtime",
+      "consumers": [
+        "@master/css-next",
+        "@master/css-nuxt",
+        "@master/css-vite",
+        "@master/css-webpack",
+        "master-css-angular-example",
+        "master-css-lit-example"
+      ],
+      "platform": "browser",
+      "lifecycle": "runtime-session",
+      "visibility": "public",
+      "disposition": "retain",
       "id": "subpath:@master/css-runtime:./default-program",
       "package": "@master/css-runtime",
       "subpath": "./default-program",
@@ -23725,6 +23985,34 @@
       "targets": [
         "./dist/default-program.d.ts",
         "./dist/default-program.js"
+      ]
+    },
+    {
+      "kind": "subpath",
+      "owner": "@master/css-runtime",
+      "responsibility": "browser DOM and CSSOM runtime",
+      "consumers": [
+        "@master/css-next",
+        "@master/css-nuxt",
+        "@master/css-vite",
+        "@master/css-webpack",
+        "master-css-angular-example",
+        "master-css-lit-example"
+      ],
+      "platform": "browser",
+      "lifecycle": "runtime-session",
+      "visibility": "public",
+      "disposition": "retain",
+      "id": "subpath:@master/css-runtime:./standalone",
+      "package": "@master/css-runtime",
+      "subpath": "./standalone",
+      "conditions": [
+        "default",
+        "types"
+      ],
+      "targets": [
+        "./dist/standalone.min.d.ts",
+        "./dist/standalone.min.js"
       ]
     },
     {
@@ -24282,6 +24570,35 @@
       "targets": [
         "./dist/index.d.ts",
         "./dist/index.js"
+      ]
+    },
+    {
+      "kind": "subpath",
+      "owner": "@master/css-server",
+      "responsibility": "HTML rendering and hydration injection",
+      "consumers": [
+        "@master/css-astro",
+        "@master/css-next",
+        "@master/css-nuxt",
+        "@master/css-svelte",
+        "@master/css-vite",
+        "master-css-angular-example"
+      ],
+      "platform": "node",
+      "lifecycle": "renderer-session",
+      "visibility": "public",
+      "disposition": "retain",
+      "id": "subpath:@master/css-server:./edge",
+      "package": "@master/css-server",
+      "subpath": "./edge",
+      "conditions": [
+        "default",
+        "import",
+        "types"
+      ],
+      "targets": [
+        "./dist/edge.d.ts",
+        "./dist/edge.js"
       ]
     },
     {
@@ -25376,7 +25693,7 @@
       "id": "wire-contract:packages/binding/src/protocol.ts#MASTER_CSS_BINDING_ABI_VERSION",
       "name": "MASTER_CSS_BINDING_ABI_VERSION",
       "source": "packages/binding/src/protocol.ts",
-      "value": 35
+      "value": 36
     },
     {
       "kind": "wire-contract",

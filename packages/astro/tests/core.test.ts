@@ -111,9 +111,13 @@ describe('@master/css-astro integration', () => {
     await expect(setup({ mode: 'prerender', runtime: true })).rejects.toThrow('requires runtime.enabled=false')
   })
 
-  it('adds `backfill` only to the modes that take it', async () => {
+  it('adds `backfill` and `stream` only to the modes that take them', async () => {
     expect((await setup({ backfill: true })).injectScript).toHaveBeenCalledWith('page', ASTRO_RUNTIME_INJECTION)
+    const streamed = await setup({ mode: 'prerender', stream: true })
+    expect(streamed.addMiddleware).toHaveBeenCalled()
+    expect(streamed.injectScript).not.toHaveBeenCalled()
     await expect(setup({ mode: 'progressive', backfill: true })).rejects.toThrow('Use `backfill` with "static" or "prerender"')
+    await expect(setup({ mode: 'static', stream: true })).rejects.toThrow('Use `stream` with "prerender"')
   })
 
   it('does not inject client runtime or middleware by default', async () => {

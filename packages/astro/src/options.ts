@@ -2,7 +2,13 @@ import { resolveIntegrationBackfill, resolveIntegrationMode, resolveIntegrationR
 import type { MasterCSSIntegrationRuntimeOptions, MasterCSSRenderingMode } from '@master/css-schema/integration'
 import type { MasterCSSVitePluginOptions } from '@master/css-vite'
 
-export type MasterCSSAstroIntegrationOptions = MasterCSSVitePluginOptions
+export interface MasterCSSAstroIntegrationOptions extends MasterCSSVitePluginOptions {
+  /**
+   * In `prerender` mode, sends pages rendered on demand as Astro produces them, with the CSS of each
+   * part in front of it, instead of holding a page back until it is complete.
+   */
+  stream?: boolean
+}
 
 export interface ResolvedMasterCSSAstroIntegrationOptions
 extends Omit<MasterCSSAstroIntegrationOptions, 'runtime'> {
@@ -10,6 +16,7 @@ extends Omit<MasterCSSAstroIntegrationOptions, 'runtime'> {
   mode: MasterCSSRenderingMode
   injectRuntime: boolean
   backfill: boolean
+  stream: boolean
   runtime: MasterCSSIntegrationRuntimeOptions
 }
 
@@ -18,12 +25,16 @@ export function resolveMasterCSSAstroIntegrationOptions(
 ): ResolvedMasterCSSAstroIntegrationOptions {
   const mode = resolveIntegrationMode(options.mode)
   const runtime = resolveIntegrationRuntime(mode, options.runtime)
+  if (options.stream && mode !== 'prerender') {
+    throw new TypeError(`Master CSS mode "${mode}" cannot stream pages. Use \`stream\` with "prerender".`)
+  }
   return {
     ...options,
     enabled: options.enabled ?? true,
     mode,
     runtime,
     injectRuntime: runtime.enabled,
-    backfill: resolveIntegrationBackfill(mode, options.backfill)
+    backfill: resolveIntegrationBackfill(mode, options.backfill),
+    stream: options.stream ?? false
   }
 }

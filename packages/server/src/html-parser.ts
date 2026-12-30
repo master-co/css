@@ -3,6 +3,8 @@ import { Parser, type Handler, type ParserOptions } from 'htmlparser2'
 export interface HTMLParserOptions extends ParserOptions {
   /** Finds the `>` at or after an index of the page, or `-1` while it is not there. */
   readonly indexOfTagEnd: (index: number) => number
+  /** Receives the name of each closing tag, also of one that closes nothing. */
+  readonly onclosingtagname?: (start: number, end: number) => void
   /** Receives where each closing tag ends. */
   readonly onclosingtagend?: (end: number) => void
 }
@@ -20,6 +22,7 @@ export default class HTMLParser extends Parser {
 
   override onclosetag(start: number, endIndex: number) {
     super.onclosetag(start, endIndex)
+    this.positions.onclosingtagname?.(start, endIndex)
     this.closingNameEnd = endIndex
     this.finishClosingTag()
   }

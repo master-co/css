@@ -9,6 +9,7 @@ import { MasterCSSError } from '@master/css-schema'
 import {
   bindHTMLRenderSessionInternal
 } from './html-render-session'
+import HTMLStream, { createHTMLStreamTransformer, type MasterCSSHTMLTransformStreamOptions } from './html-stream'
 import parseHTML from './parse-html'
 import { collectNativeStylesheets } from './native-stylesheets'
 import {
@@ -64,6 +65,15 @@ export class MasterCSSServerRenderer implements Disposable {
   createHTMLRenderSession(options: MasterCSSHTMLDocumentOptions = {}) {
     this.assertActive()
     return bindHTMLRenderSessionInternal(this, options)
+  }
+
+  /**
+   * Creates a stream that adds the CSS a page needs to its HTML as it arrives, instead
+   * of holding the page back. Streamed pages have no hydration manifest.
+   */
+  createHTMLTransformStream(options: MasterCSSHTMLTransformStreamOptions = {}) {
+    this.assertActive()
+    return createHTMLStreamTransformer(() => new HTMLStream(this.createRenderSession(), options))
   }
 
   dispose() {

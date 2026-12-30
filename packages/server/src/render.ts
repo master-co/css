@@ -9,6 +9,7 @@ import {
 import { MASTER_CSS_RUNTIME_STYLE_ID } from '@master/css-schema/runtime-style'
 import type { ParsedHTML } from './parse-html'
 import type { MasterCSSServerStylesheet } from './native-stylesheets'
+import { styleText } from './style-text'
 import {
   applySourceEdits,
   escapeAttributeValue,
@@ -103,15 +104,6 @@ function result(
     invalidClassNames: Object.freeze([...(snapshot?.invalidClassNames ?? [])]),
     ...(hydrationManifest ? { hydrationManifest } : {}),
     diagnostics: Object.freeze([])
-  })
-}
-
-function styleText(css: string) {
-  // HTML closes raw-text elements even inside CSS strings. Reuse an existing
-  // odd escaping backslash so the replacement preserves the CSS string value.
-  return css.replace(/(\\*)<\/style/gi, (match, escapes: string) => {
-    return escapes.slice(0, escapes.length - escapes.length % 2)
-      + '\\3c ' + match.slice(escapes.length + 1)
   })
 }
 

@@ -31,16 +31,23 @@ export async function renderResponse(response: Response, manifest: MasterCSSMani
   return createResponse(response, rendered.html)
 }
 
+/** The nonce a page's Content Security Policy allows, which the project's own middleware sets. */
+const nonceOf = (response: Response) => /'nonce-([^']+)'/i.exec(response.headers.get('content-security-policy') ?? '')?.[1]
+
 export function createMasterCSSMiddleware(
   manifest: MasterCSSManifest,
   emittedGlobals: MasterCSSEmittedGlobals = {},
-  hydrate = true
+  hydrate = true,
+  stream = false
 ): MiddlewareHandler {
   const renderer = createServerRenderer({ manifest, emittedGlobals })
   return async (context, next) => {
     const response = await next()
     if (BODYLESS_STATUSES.has(response.status) || !isHTMLResponse(response)) {
       return response
+    }
+    if (stream && !context.isPrerendered && response.body) {
+      return createResponse(response, response.body.pipeThrough(renderer.createHTMLTransformStream({ nonce: nonceOf(response) })))
     }
     // Linked final stylesheets let the hydration manifest account for their rules.
     const prerender = context.isPrerendered ? prerenderStylesheets() : undefined

@@ -104,5 +104,6 @@ Default options:
 | `scanner` | `{}` | Scanner configuration passed through to the shared Vite pipeline. |
 | `runtime` | `{ enabled: false }` | Enabled by runtime/progressive modes. In `runtime` mode, `avoidFOUC` (default `true`) adds `hidden` to the `<html>` of `src/layouts/Layout.astro` until the runtime has generated the first rules; other layouts are left unchanged. Explicit enabled values must agree with the mode. |
 | `backfill` | `false` | With `static` or `prerender`, [generates the CSS of classes that first appear in the browser](https://css.master.co/guide/rendering-modes#backfill). A page loads the engine only when such a class appears. |
+| `stream` | `false` | With `prerender`, sends on-demand pages while they render, with the CSS of each part in front of it and the nonce of the response's `Content-Security-Policy` header, if it has one. Pages built ahead of time keep one stylesheet. |
 
 See the [Astro installation guide](https://css.master.co/guide/installation/astro) for a full project setup.

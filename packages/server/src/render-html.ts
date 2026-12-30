@@ -3,6 +3,8 @@ import {
   bindHTMLRenderSessionInternal,
   type MasterCSSHTMLRenderSession
 } from './html-render-session'
+import { createRenderSessionSync, type MasterCSSRenderSessionOptions } from '@master/css/node'
+import HTMLStream, { createHTMLStreamTransformer, type MasterCSSHTMLTransformStreamOptions } from './html-stream'
 import type { MasterCSSHTMLDocumentOptions, MasterCSSHTMLRenderResult } from './render'
 
 export interface MasterCSSHTMLRenderOptions
@@ -41,4 +43,13 @@ export function createHTMLRenderSession(
   } = options
   const renderer = createServerRenderer({ manifest, emittedGlobals, maxCachedClasses })
   return bindHTMLRenderSessionInternal(renderer, { hydrationManifest, stylesheets, documentURL }, true)
+}
+
+export interface MasterCSSHTMLStreamOptions
+  extends MasterCSSRenderSessionOptions, MasterCSSHTMLTransformStreamOptions { }
+
+/** Creates a stream that adds the CSS a page needs to its HTML as it arrives. */
+export function createHTMLTransformStream(options: MasterCSSHTMLStreamOptions) {
+  const { manifest, emittedGlobals, nonce } = options
+  return createHTMLStreamTransformer(() => new HTMLStream(createRenderSessionSync({ manifest, emittedGlobals }), { nonce }))
 }

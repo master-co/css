@@ -170,7 +170,10 @@ export function createMasterCSSAstroIntegration(
             inlineStylesheets: 'never'
           },
           vite: {
-            define: { __MASTER_CSS_ASTRO_PROGRESSIVE__: JSON.stringify(options.mode === 'progressive') },
+            define: {
+              __MASTER_CSS_ASTRO_PROGRESSIVE__: JSON.stringify(options.mode === 'progressive'),
+              __MASTER_CSS_ASTRO_STREAM__: JSON.stringify(options.stream)
+            },
             // Vite owns one manifest/emitted-globals pipeline.
             plugins: createAstroVitePlugins(getViteOptions(options)) as never,
             ssr: {
