@@ -131,7 +131,8 @@ for (const [file, { nodes, ids, metadata, title, structuredData }] of documents)
     assert.doesNotMatch(title, /Master CSS.* - Master CSS$/i, 'redundant brand suffix')
     const prefix = route.match(localePrefix)?.[0] ?? ''
     const identity = route.slice(prefix.length) || '/'
-    const hasMarkdown = /^\/(?:guide|learn-css|reference)(?:\/|$)|^\/benchmarks$/.test(identity)
+    const post = /^\/blog\/./.test(identity)
+    const hasMarkdown = post || /^\/(?:guide|learn-css|reference)(?:\/|$)|^\/benchmarks$/.test(identity)
     assert.deepEqual(describedBy.map(link => link.href), [origin + prefix + '/llms.txt'], 'local LLM index')
     assert.deepEqual(markdown.map(link => link.href), hasMarkdown ? [origin + route + '.md'] : [], 'matching Markdown alternate')
     const meta = key => {
@@ -153,7 +154,11 @@ for (const [file, { nodes, ids, metadata, title, structuredData }] of documents)
     const graph = JSON.parse(structuredData[0])['@graph']
     const typed = type => graph.filter(node => node['@type'] === type)
     const pageNode = graph.find(node => node.url === canonical[0].href && node['@id'] === canonical[0].href + '#page')
-    assert.equal(pageNode?.['@type'], identity === '/' ? 'WebPage' : /^\/(?:guide|learn-css|reference)$/.test(identity) ? 'CollectionPage' : 'TechArticle', 'structured data describes this page')
+    assert.equal(pageNode?.['@type'], identity === '/' ? 'WebPage' : post ? 'BlogPosting' : identity === '/blog' ? 'Blog' : /^\/(?:guide|learn-css|reference)$/.test(identity) ? 'CollectionPage' : 'TechArticle', 'structured data describes this page')
+    if (post) {
+      assert.match(pageNode.datePublished ?? '', /^\d{4}-\d{2}-\d{2}$/, 'publication date')
+      assert.ok(pageNode.author?.length && pageNode.author.every(author => author.name?.trim()), 'a post names its authors')
+    }
     assert.ok((pageNode.headline ?? pageNode.name)?.trim(), 'structured data names the page')
     assert.equal(pageNode.description, meta('description'), 'structured data and the page agree on the description')
     if (pageNode.dateModified) assert.match(pageNode.dateModified, /^\d{4}-\d{2}-\d{2}$/, 'modification date')
