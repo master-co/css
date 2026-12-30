@@ -4,7 +4,7 @@ const title = 'Master CSS 2.0: Your design language, written in CSS'
 const description = 'Build interfaces with expressive classes, CSS-defined tokens, and tools that understand your design system.'
 
 export default define({
-  title,
+  title: { absolute: title },
   description,
   category: 'Release',
   authors: [{ name: 'Aron' }, { name: 'BenSeage' }, { name: 'Miles' }, { name: 'Lola' }, { name: 'Joy' }],

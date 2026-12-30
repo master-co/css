@@ -39,6 +39,13 @@ test('titles and descriptions fit a search result in every language', async () =
   }
 })
 
+test('a title that names Master CSS is absolute, so that the document title does not name it twice', async () => {
+  for (const { url, title } of await posts('en')) {
+    const metadata = (await import(`../content/blog/${path.posix.basename(url)}/metadata.ts`)).default
+    assert.equal(typeof metadata.title === 'object' && 'absolute' in metadata.title, title.includes('Master CSS'), url)
+  }
+})
+
 test('the index draws something for every post', async () => {
   for (const { url } of await posts('en')) {
     const slug = path.posix.basename(url)

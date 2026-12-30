@@ -17,7 +17,8 @@ export async function localizedBlogPosts(siteRoot: string, pages: DefinedMetadat
       throw error
     })
     if (!document) return []
-    const { title, description, date, category, authors, cover, pathname, sourcePath } = document.metadata as BlogPost
+    const { description, date, category, authors, cover, pathname, sourcePath } = document.metadata as BlogPost
+    const title = typeof document.metadata.title === 'string' ? document.metadata.title : document.metadata.title.absolute
     return [{ title, description, date, category, authors, cover, pathname, sourcePath }]
   }))).flat()])))
 }
