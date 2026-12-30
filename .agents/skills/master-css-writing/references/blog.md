@@ -1,6 +1,6 @@
 # Blog: an argument supported by evidence
 
-Help developers understand a problem, method, or feature that deserves attention. Check the [current content policy](../../../../site/AI.md#current-documentation-and-migration-ownership): public articles describe current behavior without introducing retired syntax or version history. Feature introductions can explain present capabilities without inventing a development story.
+Help developers understand a problem, method, or feature that deserves attention. Check the [current content policy](../../../../site/AI.md#current-documentation-and-migration-ownership): public articles describe current behavior without introducing retired syntax or version history; only a release article says what changed. Feature introductions can explain present capabilities without inventing a development story.
 
 ## Choose a subject and angle
 
@@ -10,6 +10,7 @@ State the audience, problem, and argument in one sentence. If the result is mere
 | --- | --- | --- |
 | Technical explanation | Concrete observation, mechanism, example, boundaries and costs | Implementation, specifications, reproducible output |
 | Feature introduction | Reader problem, capability and value, representative use, applicability, next step | Current public API and executable examples; verify release claims separately |
+| Release article | The most useful change first, a real example of it, other changes a reader will notice, upgrade steps | Release notes and commits, source and tests, output of the released version |
 | Implementation case | Context and constraints, choice, implementation, result, transferable lesson | Real case material, code, or measurements; identify illustrative scenarios |
 
 Research existing Guide and Reference content so Blog adds explanation, analysis, or a case study. Retain the short examples needed for the argument and link full setup or lookup to its owner instead of maintaining three copies of the same lesson.
@@ -37,7 +38,7 @@ When evidence is missing, describe verifiable capabilities and limitations. Do n
 
 ## Project case: when CSS is generated
 
-The current [Vite article](https://master.co/blog/bootstrapping-master-css-with-vite) and [Next.js article](https://master.co/blog/master-css-next) locate same-type metadata, article layout, TOC, and technical topics. Existing slogans, time-sensitive wording, and claims still need verification.
+The current [Vite article](https://css.master.co/blog/vite-css-generation) and [Next.js article](https://css.master.co/blog/nextjs-progressive-rendering) locate same-type metadata, article layout, TOC, and technical topics. Existing slogans, time-sensitive wording, and claims still need verification.
 
 For first-page CSS, check current server and integration behavior before choosing the argument. Without benchmarks, an article can explain when rules become available but cannot claim a measured improvement in paint timing.
 
@@ -59,6 +60,13 @@ This states the mechanism and measurement boundary. Do not use the revision if i
 - Align titles and summaries with the actual argument. Use known author, date, and publication information. Preserve an existing date rather than implying republication after polishing; identify missing information in the delivery note.
 - Code, screenshots, charts, and portable text support the same argument. Retain necessary settings and results. Add visuals when they improve understanding.
 - Let the argument determine length. Do not impose word counts, three-part structures, fixed calls to action, or keyword density.
+
+## Site integration
+
+- `/blog` lists every article under `site/content/blog`, newest first, with RSS at `/blog/rss.xml`. `site/i18n/sections.ts` lists the blog's languages; there is no Thai edition, and a Thai blog address redirects to the English page.
+- Each article needs a cover in its metadata or a few lines of code in `site/content/blog/specimens.ts` for its entry on the index. Keep its figures in its own `illustrations.ts`, so that a new figure does not make the translations of other articles stale.
+- `site/utils/moved-posts.ts` lists the articles first published at master.co. Their RSS identity stays the old address, so subscribers do not see them twice. Never publish an article at a former slug from that list: a browser may still hold the permanent redirect from that address to master.co.
+- Date a release article with the day the release was published. It may say what used to happen and how to upgrade; verify each claim against the release notes and source.
 
 ## Common failures
 
