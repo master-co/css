@@ -1,5 +1,7 @@
 # Production and validation
 
+This page covers Guide and Reference figures, which are rendered to bitmaps. Blog figures are [drawn in the page](page-drawings.md).
+
 Follow [site/AI.md](../../../../site/AI.md) for authoritative asset, component, and content-export conventions. This workflow uses existing dependencies; it does not require installing an external diagram skill.
 
 ## Author and render

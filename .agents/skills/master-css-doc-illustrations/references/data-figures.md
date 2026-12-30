@@ -6,7 +6,7 @@ A data figure shows measured values. It is HTML and SVG in the page, never a bit
 
 | The passage says | Use |
 | --- | --- |
-| How a mechanism works, or what belongs where | A drawing, as in [composition](composition.md) |
+| How a mechanism works, or what belongs where | A [drawing in the page](page-drawings.md) |
 | One number that matters | A stat: label, value, and what it is without the feature |
 | Sizes or amounts of a few named cases | Bars from zero, one row a case, the value at the end of its row |
 | What the reader sees over time | A filmstrip: the real page at real moments, the same moments in both rows |
@@ -14,8 +14,9 @@ A data figure shows measured values. It is HTML and SVG in the page, never a bit
 | How a value changes with a size or a date | A line chart with an axis whose steps are equal |
 | Which option fits which case | A table in the article, not a figure |
 | Motion or an interaction that a still cannot show | A video or a working demo |
+| Which cases have a result, and which do not | A matrix of the real result in each cell |
 
-The [Master CSS 2.4 article](../../../../site/content/blog/master-css-v2-4/content.mdx) uses each of the first six. Copy its method, not its set of figures: a figure stays only when removing it would lose a point the text depends on.
+The [Master CSS 2.4 article](../../../../site/content/blog/master-css-v2-4/content.mdx) uses each of the first six, and the [Vite article](../../../../site/content/blog/vite-css-generation/content.mdx) the matrix. Copy its method, not its set of figures: a figure stays only when removing it would lose a point the text depends on.
 
 ## Take the numbers from a recorded measurement
 
@@ -39,7 +40,7 @@ The [Master CSS 2.4 article](../../../../site/content/blog/master-css-v2-4/conte
 
 ## Say it in words
 
-Every data figure has a title that names what is measured, a hidden `alt` that states what the figure shows, a caption with the conditions, and a **Data table** disclosure with the same numbers. Author all of its words in `words`, so that a translation supplies them in the frontmatter as `ReleaseData:<id>`. `dataFigureCopy()` rejects a translation that lacks one.
+Every data figure has a title that names what is measured, a hidden `alt` that states what the figure shows, a caption with the conditions, and a **Data table** disclosure with the same numbers. Author all of its words in `words`, so that a translation supplies them in the frontmatter as `BlogData:<id>`. `drawnFigureCopy()` rejects a translation that lacks one.
 
 `dataFigureMarkdown()` writes the same title, statement, table and caption to the article's Markdown and to `llms.txt`. A new component needs an adapter in `site/utils/blog-content.ts`; the export fails without one.
 
