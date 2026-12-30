@@ -1,0 +1,359 @@
+[
+  {
+    "id": "dotted-divider",
+    "en": [
+      "Why does the dotted divider move?",
+      "Harbor uses a 24-pixel font. Gate 09 sits in a separate block with a 15-pixel font and a one-pixel dotted border above it. Start at `line-height: 1`. Each plain line gets a height equal to its own font size. Add the two lines and the border and you get a total of 40 pixels.",
+      "Apply `(line-height:1.6)` to the outer block. Harbor now has 38.4 pixels, so the divider moves down about 14.4 pixels. The smaller block inherits the number 1.6 and uses its own 15 pixels as the multiplier’s base. Its line grows from 15 to 24 pixels.",
+      "Inspect the whole sample. Its height should be close to 63.4 pixels, including the border. Neither font grew. The additional room belongs to the lines on either side of the divider."
+    ],
+    "tw": [
+      "點狀分隔線為什麼往下移？",
+      "Harbor 的字級是 24 像素。Gate 09 位於獨立的區塊，字級為 15 像素，上方有一條一像素的點狀邊框。從 `line-height: 1` 開始，每行純文字的行高都等於自己的字級。兩行加上邊框，總高是 40 像素。",
+      "把 `(line-height:1.6)` 套用到外層區塊。Harbor 現在占 38.4 像素，分隔線因此下移約 14.4 像素。較小的區塊繼承數字 1.6，以自己的 15 像素為基準相乘。這一行從 15 像素增高到 24 像素。",
+      "檢查整個範例，包含邊框的總高應接近 63.4 像素。兩處的字級都沒變大，新增的空間分別來自分隔線上下兩行。"
+    ],
+    "cn": [
+      "点状分隔线为什么向下移？",
+      "Harbor 的字号是 24 像素。Gate 09 位于独立的块中，字号为 15 像素，上方有一条一像素的点状边框。从 `line-height: 1` 开始，每行纯文字的行高都等于自己的字号。两行加上边框，总高度是 40 像素。",
+      "把 `(line-height:1.6)` 应用到外层块。Harbor 现在占 38.4 像素，分隔线因此下移约 14.4 像素。较小的块继承数字 1.6，以自己的 15 像素为基准相乘。这一行从 15 像素增高到 24 像素。",
+      "检查整个示例，包含边框的总高度应接近 63.4 像素。两处字号都没变大，新增的空间分别来自分隔线上下两行。"
+    ],
+    "ja": [
+      "点線が下に動く理由",
+      "Harbor は 24 ピクセルの文字です。Gate 09 は別のブロックにあり、文字が 15 ピクセルで上に 1 ピクセルの点線の境界があります。`line-height: 1` では普通の文字だけの各行の高さがそれぞれのフォントサイズと同じです。2 行に境界線を足すと合計 40 ピクセルです。",
+      "外側のブロックに `(line-height:1.6)` を指定します。Harbor は 38.4 ピクセルになり、点線は約 14.4 ピクセル下がります。小さなブロックは数値 1.6 を継承し、自分の 15 ピクセルに掛けます。こちらの行は 15 ピクセルから 24 ピクセルに伸びます。",
+      "例全体を調べます。境界線も含めた高さは約 63.4 ピクセルのはずです。フォントサイズはどちらも変わっていません。増えた空間は点線の上下の行にそれぞれ含まれます。"
+    ],
+    "ko": [
+      "점선이 내려가는 이유",
+      "Harbor는 24픽셀 글자입니다. Gate 09는 별도 블록에 있는 15픽셀 글자이고 위쪽에 1픽셀 점선 테두리가 있습니다. `line-height: 1`에서 시작하면 일반 텍스트 각 줄의 높이가 자기 글자 크기와 같습니다. 두 줄과 테두리를 더하면 총 40픽셀입니다.",
+      "바깥 블록에 `(line-height:1.6)`을 적용합니다. Harbor가 38.4픽셀을 차지하므로 점선이 약 14.4픽셀 내려갑니다. 작은 블록은 숫자 1.6을 상속받아 자기 글자 크기인 15픽셀에 곱합니다. 이 줄은 15픽셀에서 24픽셀로 커집니다.",
+      "예제 전체를 검사합니다. 테두리까지 포함한 높이는 약 63.4픽셀입니다. 두 글꼴의 크기는 그대로입니다. 추가 공간은 점선 위아래의 각 줄에 속합니다."
+    ],
+    "th": [
+      "ทำไมเส้นแบ่งแบบจุดจึงเลื่อนลง",
+      "Harbor ใช้ฟอนต์ 24 พิกเซล ส่วน Gate 09 อยู่ในบล็อกแยก ใช้ฟอนต์ 15 พิกเซลและมีเส้นขอบจุดหนาหนึ่งพิกเซลด้านบน เริ่มที่ `line-height: 1` แต่ละบรรทัดข้อความธรรมดาจะสูงเท่าขนาดฟอนต์ของตัวเอง รวมสองบรรทัดกับเส้นขอบได้ 40 พิกเซล",
+      "ใช้ `(line-height:1.6)` กับบล็อกด้านนอก ตอนนี้ Harbor สูง 38.4 พิกเซล เส้นแบ่งจึงเลื่อนลงราว 14.4 พิกเซล บล็อกเล็กสืบทอดตัวเลข 1.6 แล้วคูณกับขนาด 15 พิกเซลของตัวเอง บรรทัดนี้จึงสูงขึ้นจาก 15 เป็น 24 พิกเซล",
+      "ตรวจทั้งตัวอย่าง ความสูงรวมเส้นขอบควรใกล้ 63.4 พิกเซล ขนาดฟอนต์ทั้งสองไม่ได้เพิ่ม พื้นที่ที่เพิ่มเป็นของแต่ละบรรทัดเหนือและใต้เส้นแบ่ง"
+    ]
+  },
+  {
+    "id": "inherited-value",
+    "keys": [
+      "normal",
+      "1",
+      "1.6",
+      "24px",
+      "160%",
+      "1.6em"
+    ],
+    "en": [
+      "What does a child inherit?",
+      "Let the browser choose from the font metrics. A child with a different font can get different spacing. There is no single numeric equivalent that works across every font and browser.",
+      "Pass down a multiplier of one. A compact heading may need only that much space. Check the accents and descending strokes in a two-line heading before using it across a site.",
+      "Pass down a multiplier of 1.6. Each child uses its own computed font size. This keeps a smaller caption and larger reading text on the same proportional scale.",
+      "Pass down a fixed line height. A 12-pixel note and a 20-pixel heading both request 24 pixels if neither overrides this value. Enlarge the heading and its lines can become crowded.",
+      "Calculate a length from the font size of the element receiving this declaration. A 20-pixel parent passes 32 pixels to its children, including any with smaller type.",
+      "Calculate the same 32-pixel length on that parent. Even though the unit refers to a font, an inheriting child receives the resolved length. Set it directly on the child to use the child’s size."
+    ],
+    "tw": [
+      "子元素繼承的值是什麼？",
+      "讓瀏覽器依字型度量決定。若子元素的字型不同，行距也可能不同。沒有一個數值能在所有字型與瀏覽器中完全等效。",
+      "子元素會繼承一倍的行高比例。緊湊的標題或許只需要這麼多空間。全站採用前，請先用兩行的標題檢查重音符號與向下延伸的筆畫。",
+      "往下傳遞倍數 1.6。每個子元素都用自己的計算字級相乘，讓小字圖說和大字內文保持相同比例。",
+      "往下傳遞固定行高。若未另行設定，字級 12 像素的註記與 20 像素的標題都會要求 24 像素行高。再放大標題，各行就可能擠在一起。",
+      "依套用此宣告的元素字級算出長度。父元素字級為 20 像素時，會將 32 像素傳給子元素，字級較小的也一樣。",
+      "在同一父元素上也會算出 32 像素。即使單位與字型有關，子元素繼承的仍是換算後的長度。若要改用子元素字級計算，請直接設在子元素上。"
+    ],
+    "cn": [
+      "子元素继承的值是什么？",
+      "让浏览器根据字体度量决定。如果子元素的字体不同，行距也可能不同。没有一个数值能在所有字体和浏览器中完全等效。",
+      "子元素会继承一倍的行高比例。紧凑的标题或许只需要这么多空间。全站使用前，请先用两行的标题检查重音符号和向下延伸的笔画。",
+      "向下传递倍数 1.6。每个子元素都用自己的计算字号相乘，让小字图注和大字正文保持相同比例。",
+      "向下传递固定行高。如果没有另外设置，字号 12 像素的注释和 20 像素的标题都会请求 24 像素行高。再放大标题，各行就可能挤在一起。",
+      "根据应用这条声明的元素字号算出长度。父元素字号为 20 像素时，会把 32 像素传给子元素，字号较小的也一样。",
+      "在同一父元素上也会算出 32 像素。即使单位与字体有关，子元素继承的仍是换算后的长度。如果要改用子元素的字号计算，请直接设置在子元素上。"
+    ],
+    "ja": [
+      "子要素が継承する値",
+      "フォントのメトリクスからブラウザーが決めます。子のフォントが異なると行間も変わることがあります。すべてのブラウザーとフォントで等価になる数値はありません。",
+      "倍率 1 を引き継ぎます。詰めた見出しならこの高さで足りる場合があります。サイト全体に使う前に、2 行の見出しでアクセント記号や下に伸びる部分を確認します。",
+      "倍率 1.6 を引き継ぎます。子はそれぞれ自分のフォントサイズの計算値に掛けます。小さなキャプションでも大きな本文でも同じ比率になります。",
+      "固定した行の高さを渡します。指定がほかになければ 12 ピクセルの注記も 20 ピクセルの見出しも 24 ピクセルを要求します。見出しを大きくすると行が詰まる場合があります。",
+      "この宣言を受けた要素の文字サイズから長さを計算します。親が 20 ピクセルなら、文字が小さい子にも 32 ピクセルを渡します。",
+      "同じ親で 32 ピクセルの長さになります。文字を基準にする単位でも子が継承するのは計算後の長さです。子のサイズを基準にするには子に直接指定します。"
+    ],
+    "ko": [
+      "자식이 상속받는 값",
+      "글꼴 메트릭에 따라 브라우저가 결정하게 합니다. 자식의 글꼴이 다르면 줄 간격도 달라질 수 있습니다. 모든 글꼴과 브라우저에서 항상 같은 결과를 내는 숫자는 없습니다.",
+      "배수 1을 전달합니다. 촘촘한 제목에는 이 정도가 충분할 수 있습니다. 사이트 전체에 쓰기 전에 두 줄짜리 제목에서 악센트와 아래로 뻗은 획을 확인하세요.",
+      "배수 1.6을 전달합니다. 자식마다 계산된 자기 글자 크기에 곱합니다. 작은 설명과 큰 본문에서 같은 비율을 유지할 수 있습니다.",
+      "고정된 줄 높이를 전달합니다. 다른 지정이 없다면 12픽셀 메모와 20픽셀 제목 모두 24픽셀을 요청합니다. 제목을 더 키우면 줄이 답답해질 수 있습니다.",
+      "이 선언을 받은 요소의 글자 크기에서 길이를 계산합니다. 부모가 20픽셀이면 글자가 작은 자식에게도 32픽셀을 전달합니다.",
+      "같은 부모에서 32픽셀로 계산됩니다. 글꼴을 기준으로 하는 단위여도 자식은 계산된 길이를 상속받습니다. 자식 크기를 쓰려면 자식에 직접 지정합니다."
+    ],
+    "th": [
+      "ลูกสืบทอดค่าใด",
+      "ให้เบราว์เซอร์เลือกตามค่าวัดของฟอนต์ ลูกที่ใช้ฟอนต์อื่นอาจมีระยะบรรทัดต่างกัน ไม่มีตัวเลขเดียวที่ให้ผลเท่ากันทุกฟอนต์และเบราว์เซอร์",
+      "ส่งต่อตัวคูณหนึ่ง หัวข้อแบบกระชับอาจต้องการพื้นที่เท่านี้ ก่อนใช้ทั้งไซต์ให้ตรวจเครื่องหมายกำกับเสียงและส่วนหางตัวอักษรในหัวข้อสองบรรทัด",
+      "ส่งต่อตัวคูณ 1.6 ลูกแต่ละตัวใช้ขนาดฟอนต์ที่คำนวณแล้วของตัวเอง คำบรรยายขนาดเล็กกับข้อความอ่านขนาดใหญ่จึงใช้สัดส่วนเดียวกัน",
+      "ส่งต่อความสูงบรรทัดคงที่ หมายเหตุ 12 พิกเซลกับหัวข้อ 20 พิกเซลต่างขอความสูง 24 พิกเซลหากไม่มีการกำหนดทับ เมื่อขยายหัวข้อ บรรทัดอาจเบียดกัน",
+      "คำนวณความยาวจากขนาดฟอนต์ขององค์ประกอบที่ได้รับการประกาศนี้ แม่ขนาด 20 พิกเซลส่งต่อ 32 พิกเซลให้ลูก รวมถึงลูกที่ใช้ตัวอักษรเล็กกว่า",
+      "คำนวณได้ 32 พิกเซลเช่นกันที่แม่ตัวเดิม แม้หน่วยอิงฟอนต์ ลูกที่สืบทอดจะได้รับความยาวที่คำนวณแล้ว ให้กำหนดที่ลูกโดยตรงหากต้องการอิงขนาดของลูก"
+    ],
+    "source": "https://www.w3.org/TR/css-inline-3/#line-height-property"
+  },
+  {
+    "id": "line-and-ink",
+    "en": [
+      "How much of a line is visible ink?",
+      "With a 16-pixel font and `line-height: 1.5`, a plain line has 24 pixels available. It is tempting to subtract 16 and expect exactly eight blank pixels between the visible letters of consecutive lines. The browser lays out text using the font’s ascent and descent around a baseline. The painted shapes can be shorter or taller than those metrics.",
+      "Compare a line of lowercase letters without ascenders to a line of accented capitals. Both can take up the same layout height. One leaves much more background visible. Try the example with a smaller line height. The marks reaching above or below the usual letter shapes may approach the adjacent line first.",
+      "When a localized label looks cramped, test a sample from the actual language. A generous-looking gap between two rows of digits says little about stacked marks in another script."
+    ],
+    "tw": [
+      "行高 24 像素，為何看不到固定間隙？",
+      "字級 16 像素、`line-height: 1.5` 時，一行純文字有 24 像素空間。很容易直接減掉 16，預期上下兩行可見的字母之間剛好留八個空白像素。瀏覽器排版會使用字型在基線上下的上升與下降度量。實際畫出的形狀可能比這些度量高或矮。",
+      "比較一行沒有上伸筆畫的小寫字母和一行帶重音符號的大寫字母。兩者可以占相同的排版高度，其中一行卻露出更多背景。試著縮小範例的行高。伸到一般字母輪廓上方或下方的符號，可能最先靠近相鄰行。",
+      "若翻譯後的標籤看起來擁擠，請用真實語言的樣本測試。兩排數字之間的間隔看似充裕，並不代表另一種文字中堆疊的符號也有足夠空間。"
+    ],
+    "cn": [
+      "行高 24 像素，为什么看不到固定间隙？",
+      "字号 16 像素、`line-height: 1.5` 时，一行纯文字有 24 像素空间。很容易直接减掉 16，以为上下两行可见的字母之间刚好留八个空白像素。浏览器排版会使用字体在基线上下的上升和下降度量。实际画出的形状可能比这些度量高或矮。",
+      "比较一行没有上伸笔画的小写字母和一行带重音符号的大写字母。两者可以占相同的排版高度，其中一行却露出更多背景。试着缩小示例的行高。伸到普通字母轮廓上方或下方的符号，可能最先靠近相邻行。",
+      "如果翻译后的标签看起来拥挤，请用实际语言的样本测试。两排数字之间的间隔看似充裕，并不代表另一种文字中叠加的符号也有足够空间。"
+    ],
+    "ja": [
+      "行の高さと見える隙間",
+      "文字が 16 ピクセルで `line-height: 1.5` のとき、普通の文字の行には 24 ピクセルの場所があります。16 を引いて、隣接する行の文字の間にちょうど 8 ピクセルの空白があると思うかもしれません。ブラウザーはベースラインの上下にあるフォントのアセントとディセントを使って配置します。実際の文字の形はその値より高いことも低いこともあります。",
+      "上に突き出す部分のない小文字の行と、アクセント記号付きの大文字の行を比べます。レイアウト上の高さは同じでも、片方は背景がより広く見えます。例の行の高さを小さくすると、通常の輪郭から上下に伸びる部分が先に隣の行に近づきます。",
+      "翻訳したラベルが窮屈なら、実際の言語で試してください。2 行の数字に十分な隙間があっても、別の文字体系で記号が重なる部分に必要な高さは分かりません。"
+    ],
+    "ko": [
+      "24픽셀 줄에서도 눈에 보이는 간격이 다른 이유",
+      "16픽셀 글꼴에 `line-height: 1.5`를 주면 일반 텍스트 한 줄에 24픽셀이 있습니다. 여기서 16을 빼고 두 줄의 글자 사이가 정확히 8픽셀만큼 빌 거라고 생각하기 쉽습니다. 브라우저는 기준선 위아래의 글꼴 상승부와 하강부 치수로 글자를 배치합니다. 실제 그려진 모양은 그 치수보다 높거나 낮을 수 있습니다.",
+      "위로 뻗은 부분이 없는 소문자 줄과 악센트가 붙은 대문자 줄을 비교합니다. 레이아웃상 같은 높이를 차지해도 한쪽에 배경이 훨씬 많이 보일 수 있습니다. 예제에서 줄 높이를 줄여 보세요. 보통 윤곽 위아래로 뻗은 기호가 먼저 이웃 줄에 가까워질 수 있습니다.",
+      "번역된 레이블이 답답해 보이면 실제 언어로 시험합니다. 숫자 두 줄 사이에 여유가 많아 보여도 다른 문자 체계의 겹친 기호에 필요한 공간은 알 수 없습니다."
+    ],
+    "th": [
+      "ความสูงบรรทัดกับช่องว่างที่เห็น",
+      "เมื่อฟอนต์ขนาด 16 พิกเซลและ `line-height: 1.5` บรรทัดข้อความธรรมดาจะมีพื้นที่ 24 พิกเซล หลายคนอาจลบ 16 แล้วคาดว่าจะเหลือที่ว่างระหว่างตัวอักษรของสองบรรทัดพอดีแปดพิกเซล เบราว์เซอร์จัดข้อความด้วยค่าวัดส่วนสูงและส่วนต่ำของฟอนต์รอบเส้นฐาน รูปร่างที่วาดอาจสูงหรือต่ำกว่าค่าวัดเหล่านั้น",
+      "เทียบบรรทัดตัวพิมพ์เล็กที่ไม่มีส่วนยื่นขึ้นกับบรรทัดตัวพิมพ์ใหญ่ที่มีเครื่องหมายกำกับเสียง ทั้งสองอาจใช้ความสูงในการจัดวางเท่ากัน แต่บรรทัดหนึ่งเห็นพื้นหลังมากกว่า ลองลดความสูงบรรทัด ส่วนที่ยื่นเหนือหรือใต้รูปอักษรทั่วไปอาจเข้าใกล้บรรทัดข้างเคียงก่อน",
+      "หากป้ายที่แปลแล้วดูแน่น ให้ใช้ตัวอย่างภาษาจริงทดสอบ ช่องว่างที่ดูกว้างพอระหว่างตัวเลขสองแถวอาจไม่พอสำหรับสระและวรรณยุกต์ซ้อนกันในอีกภาษา"
+    ],
+    "css": ".marks {\n  font: 16px/1.5 sans-serif;\n}",
+    "html": "<p class=\"marks\">m o x a<br>É Â Ö À<br>g p y q</p>",
+    "source": "https://www.w3.org/TR/css-inline-3/#layout-bounds"
+  },
+  {
+    "id": "block-or-inline",
+    "en": [
+      "Why a small label cannot shrink a large line",
+      "Gate 09 has a 24-pixel line of its own in the experiment because its element creates a block. A small inline label placed inside the Harbor line participates in that same line instead. The parent already contributes space based on its own font and line height. Making an inline child shorter cannot remove that contribution.",
+      "Try changing the small element in this receipt to `display: block`. Its text now starts a separate line sized with its own 12-pixel font and multiplier of 1.5. It adds 18 pixels below the main amount. Change it back to an inline element and inspect the entire receipt height. The rectangle drawn around the selected letters in developer tools shows only part of the picture."
+    ],
+    "tw": [
+      "為什麼縮小標籤後，整行高度不變？",
+      "實驗中的 Gate 09 會獨占一行 24 像素的空間，是因為它的元素產生區塊盒。若把小標籤當成行內元素放進 Harbor 所在的行，它就參與同一行的排版。父層已經依自己的字型和行高提供空間，縮小行內子元素也無法移除這部分。",
+      "把收據範例中的 small 元素改成 `display: block`。它的文字會獨立成行，用自己的 12 像素字級乘以 1.5，在主要金額下方增加 18 像素。改回行內元素，再看整張收據的高度。開發者工具標出選取字母的矩形只反映部分資訊。"
+    ],
+    "cn": [
+      "小标签为什么不能缩小整行？",
+      "实验中的 Gate 09 会独占一行 24 像素的空间，是因为它的元素生成了块盒。如果把小标签作为行内元素放进 Harbor 所在的行，它就参与同一行的排版。父级已经根据自己的字体和行高提供空间，缩小行内子元素也无法移除这部分。",
+      "把收据示例中的 small 元素改成 `display: block`。它的文字会独立成行，用自己的 12 像素字号乘以 1.5，在主要金额下方增加 18 像素。改回行内元素，再看整张收据的高度。开发者工具标出选中字母的矩形只反映部分信息。"
+    ],
+    "ja": [
+      "小さいラベルでも行が縮まない理由",
+      "実験の Gate 09 は要素がブロックを作るため、専用の 24 ピクセルの行を持ちます。小さいインラインのラベルを Harbor の行に入れると、同じ行の組み立てに参加します。親が自分のフォントと行の高さに応じた場所をすでに確保しているため、インラインの子を小さくしてもこの部分は消えません。",
+      "レシートの例で small 要素を `display: block` にします。文字は別の行になり、自分のサイズ 12 ピクセルに 1.5 を掛け、金額の下に 18 ピクセルを追加します。インラインに戻し、レシート全体の高さを見てください。開発者ツールで選択した文字を囲む矩形だけでは全体は分かりません。"
+    ],
+    "ko": [
+      "작은 레이블이 큰 줄을 줄이지 못하는 이유",
+      "실험에서 Gate 09가 24픽셀짜리 별도 줄을 갖는 것은 요소가 블록을 만들기 때문입니다. 작은 인라인 레이블을 Harbor 줄에 넣으면 같은 줄의 배치에 참여합니다. 부모가 이미 자기 글꼴과 줄 높이로 공간을 확보하므로 인라인 자식을 작게 만들어도 그 부분이 사라지지 않습니다.",
+      "영수증 예제에서 small 요소를 `display: block`으로 바꿔 보세요. 텍스트가 별도 줄을 시작하고 자신의 글자 크기 12픽셀에 1.5를 곱해 금액 아래에 18픽셀을 더합니다. 인라인으로 되돌리고 영수증 전체 높이를 보세요. 개발자 도구에서 선택한 글자를 둘러싼 사각형만으로 전체를 알 수는 없습니다."
+    ],
+    "th": [
+      "ทำไมป้ายเล็กจึงลดความสูงทั้งบรรทัดไม่ได้",
+      "ในตัวอย่าง Gate 09 มีบรรทัดของตัวเองสูง 24 พิกเซลเพราะองค์ประกอบสร้างบล็อก หากวางป้ายเล็กแบบอินไลน์ไว้ในบรรทัดของ Harbor ก็จะร่วมจัดวางในบรรทัดเดียวกัน องค์ประกอบแม่มีส่วนกำหนดพื้นที่จากฟอนต์และความสูงบรรทัดของตัวเองอยู่แล้ว การลดขนาดลูกแบบอินไลน์เอาพื้นที่ส่วนนั้นออกไม่ได้",
+      "ลองเปลี่ยนองค์ประกอบ small ในใบเสร็จเป็น `display: block` ข้อความจะเริ่มบรรทัดแยกโดยใช้ฟอนต์ 12 พิกเซลของตัวเองคูณ 1.5 จึงเพิ่มความสูง 18 พิกเซลใต้ยอดเงินหลัก เปลี่ยนกลับเป็นอินไลน์แล้วดูความสูงทั้งใบเสร็จ กรอบที่เครื่องมือสำหรับนักพัฒนาวาดรอบตัวอักษรที่เลือกให้ข้อมูลเพียงบางส่วน"
+    ],
+    "css": ".total {\n  font-size: 24px;\n  line-height: 1.5;\n}\n\n.total small {\n  font-size: 12px;\n}",
+    "html": "<div class=\"total\">€42 <small>tax included</small></div>",
+    "source": "https://www.w3.org/TR/css-inline-3/#line-box"
+  },
+  {
+    "id": "unexpected-height",
+    "en": [
+      "Find the item that makes one line taller",
+      "One line in a paragraph can be taller than its neighbors even when the paragraph requests a constant line height. A large inline image, a counter in a raised position or an inline block can extend past the normal limits of the line. The browser needs room for the aligned boxes on that line.",
+      "In the activity message, the text requests 24 pixels and the circular marker is 32 pixels tall. Inspect the height of each row. Temporarily hide the marker, then reduce its size to match the text and show it again. If the extra height follows the marker, adjust its size or alignment. Lowering the line height for the whole paragraph would crowd the rows that were already correct."
+    ],
+    "tw": [
+      "找出讓某一行特別高的項目",
+      "即使段落要求固定行高，其中一行仍可能比相鄰行高。較大的行內圖片、位置上移的計數器或行內區塊，都可能超出行的一般範圍。瀏覽器得留出空間，容納這行中對齊後的各個盒子。",
+      "活動訊息中的文字要求 24 像素，圓形標記則高 32 像素。檢查每一行的高度。暫時隱藏標記，再把它縮到配合文字的大小，重新顯示。若額外高度跟著標記變化，請調整它的尺寸或對齊方式。直接降低整段行高，會讓原本正常的行也變擁擠。"
+    ],
+    "cn": [
+      "找出让某一行特别高的项目",
+      "即使段落请求固定行高，其中一行仍可能比相邻行高。较大的行内图片、位置上移的计数器或行内块，都可能超出行的一般范围。浏览器需要留出空间，容纳这行中对齐后的各个盒子。",
+      "活动消息中的文字请求 24 像素，圆形标记则高 32 像素。检查每一行的高度。暂时隐藏标记，再把它缩到配合文字的大小，重新显示。如果额外高度跟着标记变化，请调整它的尺寸或对齐方式。直接降低整段行高，会让原本正常的行也变拥挤。"
+    ],
+    "ja": [
+      "1 行だけ高くする要素を探す",
+      "段落の行の高さを一定に指定していても、1 行だけ隣より高くなることがあります。大きなインライン画像、上にずらしたカウンター、インラインブロックなどは行の通常の範囲を越えられます。ブラウザーは位置を揃えたあとの各ボックスを行に収める必要があります。",
+      "この活動記録の文字は 24 ピクセルの高さを求めますが、丸い印は高さ 32 ピクセルです。各行の高さを調べます。印を一時的に隠し、文字に合わせて小さくしてから再表示します。余分な高さが印に追従するならサイズや位置を調整します。段落全体の行の高さを減らすと、問題のなかった行まで窮屈になります。"
+    ],
+    "ko": [
+      "한 줄만 높게 만드는 항목 찾기",
+      "문단에서 일정한 줄 높이를 요청해도 한 줄만 이웃 줄보다 높을 수 있습니다. 큰 인라인 이미지, 위로 올린 카운터나 인라인 블록은 보통 줄의 영역을 넘어갑니다. 브라우저는 해당 줄에서 정렬된 상자들을 담을 공간이 필요합니다.",
+      "활동 메시지의 글은 24픽셀을 요청하고 원형 표시는 높이가 32픽셀입니다. 각 줄의 높이를 검사하세요. 표시를 잠시 숨겼다가 글자에 맞게 줄여 다시 보이게 합니다. 추가 높이가 표시와 함께 바뀐다면 크기나 정렬을 조정하세요. 문단 전체 줄 높이를 낮추면 원래 잘 보이던 줄까지 답답해집니다."
+    ],
+    "th": [
+      "หาสิ่งที่ทำให้บรรทัดเดียวสูงขึ้น",
+      "บรรทัดหนึ่งอาจสูงกว่าบรรทัดข้างเคียงแม้ย่อหน้ากำหนดความสูงบรรทัดคงที่ ภาพอินไลน์ขนาดใหญ่ ตัวนับที่ยกสูงขึ้น หรือบล็อกอินไลน์อาจยื่นเกินขอบเขตปกติของบรรทัด เบราว์เซอร์ต้องมีที่สำหรับกล่องต่าง ๆ หลังจัดแนวแล้ว",
+      "ข้อความในบันทึกกิจกรรมขอความสูง 24 พิกเซล แต่เครื่องหมายวงกลมสูง 32 พิกเซล ตรวจความสูงแต่ละบรรทัด ลองซ่อนเครื่องหมายชั่วคราวแล้วย่อให้เข้ากับข้อความก่อนแสดงอีกครั้ง หากความสูงส่วนเกินเปลี่ยนตามเครื่องหมาย ให้ปรับขนาดหรือการจัดแนวของเครื่องหมาย การลดความสูงบรรทัดทั้งย่อหน้าจะทำให้บรรทัดที่เดิมพอดีอยู่แล้วแน่นเกินไป"
+    ],
+    "css": ".activity {\n  font: 16px/1.5 sans-serif;\n}\n\n.status {\n  display: inline-block;\n  width: 32px;\n  height: 32px;\n  vertical-align: middle;\n  border-radius: 50%;\n  background: currentColor;\n}",
+    "html": "<p class=\"activity\">\n  Files ready<br>\n  <span aria-hidden=\"true\" class=\"status\"></span> Sent<br>\n  Waiting for reply\n</p>"
+  },
+  {
+    "id": "between-paragraphs",
+    "en": [
+      "Change the space between paragraphs",
+      "A reader wants clearer separation between two steps in a set of instructions. Increasing line height opens up every line in both steps. On a narrow screen each step can wrap several times, so the extra room soon adds up. For a step that occupies four simple lines, an increase from 24 to 28 pixels per line adds 16 pixels before the next step.",
+      "Keep the lines within each paragraph comfortable and set the distance between the steps separately. Here a grid gap adds space exactly once between two paragraphs. The default paragraph margins are removed so they do not add more space on either side of the gap."
+    ],
+    "tw": [
+      "調整段落之間的距離",
+      "讀者想更清楚地分辨操作說明中的兩個步驟。提高行高會拉開兩個步驟中的每一行。螢幕較窄時，每個步驟可能折成好幾行，增加的空間很快就會累積。若一個步驟有四行純文字，每行從 24 像素提高到 28 像素，下一步之前就多了 16 像素。",
+      "請替每段內文保留舒服的行距，另外設定步驟之間的距離。這裡用網格間隔，在兩個段落之間只加一次空間。段落預設外距已移除，避免在間隔前後再加上額外空間。"
+    ],
+    "cn": [
+      "调整段落之间的距离",
+      "读者想更清楚地区分操作说明中的两个步骤。增大行高会拉开两个步骤中的每一行。屏幕较窄时，每个步骤可能分成好几行，增加的空间很快就会累积。如果一个步骤有四行纯文字，每行从 24 像素增至 28 像素，下一步之前就多了 16 像素。",
+      "请给每段正文保留舒适的行距，另外设置步骤之间的距离。这里用网格间距，在两个段落之间只加一次空间。段落默认外边距已移除，避免在间距前后再添加额外空间。"
+    ],
+    "ja": [
+      "段落の間隔を調整する",
+      "手順説明で二つのステップの区切りをはっきりさせたいとします。行の高さを大きくすると両方のステップの全行が広がります。狭い画面では各ステップが何度も折り返し、その分の空きが積み重なります。普通の文字で 4 行あるステップなら、1 行を 24 ピクセルから 28 ピクセルにすると次のステップまでに 16 ピクセル増えます。",
+      "各段落の中は読みやすい行間を保ち、ステップの間隔を別に指定します。この例ではグリッドの間隔で二つの段落の間に一度だけ空きを追加します。間隔の前後に余白が加わらないよう段落の既定のマージンを外しています。"
+    ],
+    "ko": [
+      "문단 사이 간격 바꾸기",
+      "설명서의 두 단계를 더 명확히 구분하려고 합니다. 줄 높이를 키우면 두 단계의 모든 줄이 벌어집니다. 좁은 화면에서는 각 단계가 여러 줄에 걸치므로 추가 공간이 금세 쌓입니다. 일반 텍스트 네 줄인 단계에서 줄마다 24픽셀을 28픽셀로 늘리면 다음 단계 앞에 16픽셀이 더 생깁니다.",
+      "문단 안의 줄 간격은 읽기 좋게 두고 단계 사이의 간격을 따로 정합니다. 이 예제에서는 그리드 간격으로 두 문단 사이에 한 번만 공간을 더합니다. 간격 앞뒤로 공간이 더 생기지 않게 문단의 기본 바깥 여백은 없앴습니다."
+    ],
+    "th": [
+      "ปรับระยะระหว่างย่อหน้า",
+      "ผู้อ่านต้องการแยกสองขั้นตอนในคำแนะนำให้ชัดขึ้น การเพิ่มความสูงบรรทัดจะขยายทุกบรรทัดในทั้งสองขั้น บนหน้าจอแคบแต่ละขั้นอาจตัดหลายบรรทัด พื้นที่ที่เพิ่มจึงสะสมเร็ว ถ้าขั้นตอนหนึ่งมีข้อความธรรมดาสี่บรรทัด การเพิ่มจาก 24 เป็น 28 พิกเซลต่อบรรทัดจะเพิ่มพื้นที่ 16 พิกเซลก่อนขั้นถัดไป",
+      "รักษาระยะบรรทัดภายในย่อหน้าให้อ่านสบายแล้วตั้งระยะระหว่างขั้นแยกกัน ตัวอย่างนี้ใช้ช่องว่างกริดเพิ่มพื้นที่ระหว่างสองย่อหน้าเพียงครั้งเดียว ลบระยะขอบนอกเริ่มต้นของย่อหน้าเพื่อไม่ให้มีพื้นที่เพิ่มทั้งสองด้านของช่องว่าง"
+    ],
+    "css": ".instructions {\n  display: grid;\n  gap: 1.25rem;\n  max-inline-size: 26ch;\n  line-height: 1.5;\n}\n\n.instructions p {\n  margin: 0;\n}",
+    "html": "<div class=\"instructions\">\n  <p>Open the map and mark your meeting point.</p>\n  <p>Send the pin to everyone in your group.</p>\n</div>"
+  },
+  {
+    "id": "button-labels",
+    "en": [
+      "Center a button that might wrap",
+      "A common shortcut sets a button’s line height equal to its height. A single short word may look centered. As soon as a translated label needs two lines, each line asks for the full height of the button. The second line may stick out or vanish behind a clipping rule.",
+      "Give the control a minimum height, provide padding for its edges and center its contents using layout. Give the label an ordinary line height based on its own font. A longer label can then make the button taller. In this example, compare “Save” with “Save a copy for everyone” at the same width. Both should keep space above and below the text, even when the second label wraps."
+    ],
+    "tw": [
+      "可能折行的按鈕如何置中？",
+      "常見的捷徑是把按鈕行高設成和高度相同。一個短字看起來可能剛好置中。翻譯後的標籤一旦需要兩行，每行都會要求整顆按鈕的高度，第二行可能突出框外，或被裁切規則擋住。",
+      "請給控制項最小高度，在邊緣預留內距，利用版面配置將內容置中。標籤使用依自身字級計算的一般行高。標籤較長時，按鈕就能跟著增高。範例中，請在相同寬度比較「Save」和「Save a copy for everyone」。即使第二個標籤折行，兩顆按鈕的文字上下都應該保有空間。"
+    ],
+    "cn": [
+      "可能换行的按钮如何居中？",
+      "常见的捷径是把按钮行高设成和高度相同。一个短词看起来可能刚好居中。翻译后的标签一旦需要两行，每行都会请求整个按钮的高度，第二行可能突出框外，或被裁剪规则挡住。",
+      "请给控件设置最小高度，在边缘预留内边距，通过布局让内容居中。标签使用根据自身字号计算的普通行高。标签较长时，按钮就能跟着增高。示例中，请在相同宽度比较“Save”和“Save a copy for everyone”。即使第二个标签换行，两个按钮的文字上下都应该留有空间。"
+    ],
+    "ja": [
+      "折り返すボタンの中央揃え",
+      "ボタンの行の高さをボタン自体の高さと同じにする簡単な方法があります。短い単語一つなら中央に見えることもあります。翻訳したラベルが 2 行になると、各行がボタン全体の高さを要求します。2 行目は枠を越えたり、切り取りで隠れたりします。",
+      "操作部品に最小の高さを指定し、周囲にパディングを取り、レイアウトで中央に配置します。ラベルには自身の文字サイズに応じた通常の行の高さを使います。これで長いラベルに合わせてボタンが伸びられます。例の「Save」と「Save a copy for everyone」を同じ幅で比べてください。後者が折り返しても、どちらも文字の上下に空きが残るはずです。"
+    ],
+    "ko": [
+      "여러 줄이 될 버튼 가운데 정렬하기",
+      "흔히 버튼의 줄 높이를 버튼 높이와 같게 지정합니다. 짧은 단어 하나라면 가운데에 놓인 것처럼 보입니다. 번역된 레이블에 두 줄이 필요해지면 각 줄이 버튼 전체 높이를 요청합니다. 두 번째 줄은 튀어나오거나 잘림 규칙에 가려질 수 있습니다.",
+      "조작 요소에 최소 높이를 주고 가장자리에 안쪽 여백을 둔 뒤 레이아웃으로 내용을 가운데에 배치하세요. 레이블에는 자체 글자 크기를 기준으로 한 보통 줄 높이를 줍니다. 긴 레이블에 맞춰 버튼이 높아질 수 있습니다. 예제에서 “Save”와 “Save a copy for everyone”을 같은 너비로 비교합니다. 두 번째 레이블의 줄이 바뀌어도 둘 다 글자 위아래에 공간이 남아야 합니다."
+    ],
+    "th": [
+      "จัดกึ่งกลางปุ่มที่อาจมีหลายบรรทัด",
+      "วิธีลัดที่พบบ่อยคือกำหนดความสูงบรรทัดของปุ่มให้เท่าความสูงปุ่ม คำสั้นคำเดียวอาจดูอยู่ตรงกลาง แต่เมื่อป้ายที่แปลแล้วต้องใช้สองบรรทัด แต่ละบรรทัดจะขอพื้นที่สูงเท่าปุ่มทั้งปุ่ม บรรทัดที่สองอาจยื่นออกมาหรือหายไปเพราะถูกตัด",
+      "ให้ตัวควบคุมมีความสูงขั้นต่ำ เผื่อระยะขอบในและใช้การจัดวางเพื่อจัดเนื้อหากึ่งกลาง กำหนดความสูงบรรทัดทั่วไปที่อิงขนาดฟอนต์ของป้ายเอง ป้ายที่ยาวขึ้นจึงเพิ่มความสูงของปุ่มได้ ลองเทียบ “Save” กับ “Save a copy for everyone” ที่ความกว้างเท่ากัน ทั้งสองปุ่มควรเหลือพื้นที่เหนือและใต้ข้อความแม้ป้ายที่สองจะตัดบรรทัด"
+    ],
+    "css": ".save {\n  display: grid;\n  place-items: center;\n  inline-size: 10rem;\n  min-block-size: 3rem;\n  padding: 0.5rem 1rem;\n  font: 1rem/1.4 system-ui;\n}",
+    "html": "<button class=\"save\" type=\"button\">Save</button>\n<button class=\"save\" type=\"button\">Save a copy for everyone</button>"
+  },
+  {
+    "id": "spacing-overrides",
+    "en": [
+      "Try the reader’s spacing settings",
+      "Check whether a person can increase spacing without losing the end of a sentence, an action or an error message. For a test based on WCAG 2.2 text spacing, use a line height of at least 1.5 times the font size. At the same time allow two font sizes of space after paragraphs, `0.12em` of letter spacing and `0.16em` of word spacing. Apply the measures relevant to the language and writing system.",
+      "These values describe a test of reader overrides. They leave authors free to choose the original spacing. Try them together on a narrow card, a dialog and a navigation bar. If a control is pushed off screen, check for a fixed height or a parent that clips overflow before reducing the spacing."
+    ],
+    "tw": [
+      "試用讀者自訂的文字間距",
+      "檢查讀者加大間距後，句尾、操作按鈕和錯誤訊息是否仍然可見。依 WCAG 2.2 的文字間距準則測試時，將行高調到字級的至少 1.5 倍，同時讓段後間距為字級的兩倍，字距為 `0.12em`，詞距為 `0.16em`。請採用適合該語言與書寫系統的項目。",
+      "這些數值用來測試讀者覆寫設定的情況，作者仍可自行選擇原始間距。請在窄卡片、對話框和導覽列上同時套用這些值。若控制項被擠出畫面，請先檢查固定高度或父層的溢位裁切，再考慮調整間距。"
+    ],
+    "cn": [
+      "试用读者自定义的文字间距",
+      "检查读者增大间距后，句尾、操作按钮和错误消息是否仍然可见。按 WCAG 2.2 的文本间距准则测试时，将行高调到字号的至少 1.5 倍，同时让段后间距为字号的两倍，字距为 `0.12em`，词距为 `0.16em`。请采用适合该语言和书写系统的项目。",
+      "这些数值用于测试读者覆盖设置的情况，作者仍可自行选择初始间距。请在窄卡片、对话框和导航栏上同时应用这些值。若控件被挤出屏幕，请先检查固定高度或父级的溢出裁剪，再考虑调整间距。"
+    ],
+    "ja": [
+      "読者が間隔を変更した場合を試す",
+      "読者が間隔を広げても、文末、操作部品、エラーメッセージが隠れないか確認します。WCAG 2.2 のテキスト間隔に基づく検証では、行の高さを文字サイズの 1.5 倍以上にします。同時に段落後の空きを文字サイズの 2 倍、字間を `0.12em`、単語間隔を `0.16em` にします。言語や文字体系に該当する項目を使います。",
+      "これは読者が設定を上書きしたときの検証値です。最初の間隔は作成者が選べます。狭いカード、ダイアログ、ナビゲーションバーにまとめて適用してみてください。操作部品が画面から押し出される場合は、間隔を狭める前に高さの固定や親による切り取りを調べます。"
+    ],
+    "ko": [
+      "독자가 바꾼 간격 시험하기",
+      "독자가 간격을 늘려도 문장 끝, 조작 요소, 오류 메시지가 보이는지 확인합니다. WCAG 2.2 텍스트 간격 기준으로 시험할 때는 줄 높이를 글자 크기의 1.5배 이상으로 설정합니다. 동시에 문단 뒤 간격을 글자 크기의 2배, 자간을 `0.12em`, 단어 간격을 `0.16em`으로 설정합니다. 언어와 문자 체계에 해당하는 항목을 적용하세요.",
+      "이 값들은 독자가 설정을 덮어쓴 경우를 시험하기 위한 기준입니다. 처음 간격은 작성자가 선택할 수 있습니다. 좁은 카드, 대화 상자, 탐색 모음에 함께 적용해 보세요. 조작 요소가 화면 밖으로 밀린다면 간격을 줄이기 전에 고정 높이나 부모가 넘친 내용을 자르는지 확인합니다."
+    ],
+    "th": [
+      "ทดสอบระยะที่ผู้อ่านกำหนดเอง",
+      "ตรวจว่าเมื่อผู้ใช้เพิ่มระยะห่างแล้วยังเห็นท้ายประโยค ปุ่มสั่งงาน และข้อความแจ้งข้อผิดพลาดหรือไม่ สำหรับการทดสอบตามเกณฑ์ระยะข้อความ WCAG 2.2 ให้ใช้ความสูงบรรทัดอย่างน้อย 1.5 เท่าของขนาดฟอนต์ พร้อมกำหนดพื้นที่หลังย่อหน้าเป็นสองเท่าของขนาดฟอนต์ ระยะตัวอักษร `0.12em` และระยะคำ `0.16em` เลือกใช้มาตรการที่เหมาะกับภาษาและระบบการเขียนนั้น",
+      "ค่าเหล่านี้ใช้ทดสอบการกำหนดทับจากผู้อ่าน ผู้เขียนยังเลือกค่าเริ่มต้นได้ ลองปรับพร้อมกันบนการ์ดแคบ กล่องโต้ตอบ และแถบนำทาง หากตัวควบคุมถูกดันพ้นจอ ให้ตรวจความสูงคงที่หรือองค์ประกอบแม่ที่ตัดส่วนเกินก่อนลดระยะ"
+    ],
+    "source": "https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html"
+  },
+  {
+    "id": "trace-the-rule",
+    "en": [
+      "Trace a surprising pixel value",
+      "A developer tool may report `24px` for a paragraph that has a unitless value of `1.5`. That readout tells you the resolved spacing at the current font size. It cannot tell you what number a child receives. Find the winning declaration in the styles panel. Then change the child’s font size alone and watch whether the reported line height follows it.",
+      "If the child seems to ignore the parent, search for a local `font` shorthand. A rule setting a family and size without a slash also resets the line height to `normal`. Move the intended line-height declaration after the shorthand in the same rule, or specify the ratio immediately after the size in the shorthand."
+    ],
+    "tw": [
+      "追查意外的像素值",
+      "段落使用無單位的 `1.5`，開發者工具卻可能顯示 `24px`。這個讀數代表目前字級下換算出的行高，看不出子元素會收到什麼數字。請在樣式面板找出實際生效的宣告，再單獨改變子元素字級，觀察顯示的行高是否跟著變動。",
+      "若子元素似乎忽略父層設定，請找找它本身是否有 `font` 簡寫。只寫字型家族和字級，沒有斜線時，也會把行高重設成 `normal`。請在同一條規則中把預期的行高宣告移到簡寫後，或在簡寫中的字級後方直接加上斜線與比例。"
+    ],
+    "cn": [
+      "排查意外的像素值",
+      "段落使用无单位的 `1.5`，开发者工具却可能显示 `24px`。这个读数代表当前字号下换算出的行高，看不出子元素会收到什么数字。请在样式面板找到实际生效的声明，再单独改变子元素字号，观察显示的行高是否跟着变化。",
+      "如果子元素似乎忽略父级设置，请找找它本身是否有 `font` 简写。只写字体族和字号，没有斜线时，也会把行高重置为 `normal`。在同一条规则中把预期的行高声明移到简写后，或在简写中的字号后面直接加上斜线与比例。"
+    ],
+    "ja": [
+      "予想外のピクセル値を調べる",
+      "段落に単位のない `1.5` を指定しても開発者ツールでは `24px` と表示されることがあります。現在のフォントサイズから求めた行の高さです。この数値だけでは子が受け取る値は分かりません。スタイルパネルで適用された宣言を探し、子の文字サイズだけを変えて表示される行の高さが追従するかを見ます。",
+      "子に親の設定が効かないようなら、子自体の `font` 一括指定を探します。ファミリーとサイズをスラッシュなしで指定すると行の高さも `normal` に戻ります。同じ規則の一括指定よりあとに行の高さの宣言を移すか、一括指定のサイズの直後にスラッシュと倍率を書きます。"
+    ],
+    "ko": [
+      "예상과 다른 픽셀 값 추적하기",
+      "문단에 단위 없는 `1.5`를 지정해도 개발자 도구에서는 `24px`로 보일 수 있습니다. 이 값은 현재 글자 크기에서 계산한 줄 높이입니다. 이 값만으로 자식이 받을 숫자는 알 수 없습니다. 스타일 패널에서 적용된 선언을 찾고 자식의 글자 크기만 바꿔 표시되는 줄 높이가 따라가는지 살펴보세요.",
+      "자식이 부모 설정을 무시하는 것 같다면 자식의 `font` 단축 속성을 찾습니다. 패밀리와 크기를 슬래시 없이 지정하면 줄 높이도 `normal`로 초기화됩니다. 같은 규칙에서 원하는 줄 높이 선언을 단축 속성 다음으로 옮기거나 단축 속성의 크기 바로 뒤에 슬래시와 비율을 지정하세요."
+    ],
+    "th": [
+      "ตามหาที่มาของค่าพิกเซลที่ไม่คาดคิด",
+      "เครื่องมือสำหรับนักพัฒนาอาจแสดง `24px` ในย่อหน้าที่ใช้ค่าไม่มีหน่วย `1.5` ค่าที่เห็นคือความสูงบรรทัดเมื่ออิงขนาดฟอนต์ปัจจุบัน ค่านี้บอกไม่ได้ว่าลูกจะได้รับตัวเลขใด ให้หาการประกาศที่มีผลจริงในแผงสไตล์ จากนั้นเปลี่ยนเฉพาะขนาดฟอนต์ของลูกแล้วดูว่าความสูงบรรทัดที่แสดงเปลี่ยนตามหรือไม่",
+      "หากลูกดูเหมือนไม่สนใจค่าของแม่ ให้หารูปย่อ `font` ที่กำหนดบนลูกเอง การตั้งตระกูลและขนาดโดยไม่มีเครื่องหมายทับจะคืนความสูงบรรทัดเป็น `normal` ด้วย ย้ายการประกาศความสูงบรรทัดที่ต้องการไปหลังรูปย่อในกฎเดียวกัน หรือระบุเครื่องหมายทับและอัตราส่วนต่อจากขนาดในรูปย่อ"
+    ],
+    "css": ".departure-time {\n  font: 1.25rem/1.4 system-ui;\n}",
+    "html": "<p class=\"departure-time\">Next boat<br>17:40</p>"
+  }
+]

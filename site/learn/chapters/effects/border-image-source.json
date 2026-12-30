@@ -1,0 +1,115 @@
+[
+  {
+    "id": "choose-artwork",
+    "keys": [
+      "none",
+      "linear-gradient(teal,navy)",
+      "url(frame.png)"
+    ],
+    "en": [
+      "Choose the source for a frame",
+      "Use the border drawn by `border-style` and `border-color`. This is the initial source and a useful way to test the fallback independently.",
+      "Generate a vertical gradient that adapts to the dimensions of the image area. In the example, the top strip is teal, the bottom strip navy and the two sides connect them.",
+      "Use an existing asset when each corner needs its own ornament. Inspect the original file before choosing the cuts. A 12-pixel motif in a PNG needs a slice of at least `12` to stay in the corner."
+    ],
+    "tw": [
+      "選用框線圖案",
+      "使用 `border-style` 和 `border-color` 畫出的一般框線。來源的初始值就是此值，可以單獨測試備援方式。",
+      "產生一道隨影像區域尺寸變化的垂直漸層。範例的上邊是藍綠色，下邊是深藍色，左右兩邊銜接這兩種顏色。",
+      "各個角落需要獨特裝飾時，使用現成圖檔。決定切線前先檢查原檔。PNG 的角落圖案若占 12 像素，切片值至少要設 `12`，才能把圖案留在角落。"
+    ],
+    "cn": [
+      "选择边框图案",
+      "使用 `border-style` 和 `border-color` 绘制的普通边框。这是来源的初始值，可以用来单独测试回退方案。",
+      "生成一道随图像区域尺寸变化的垂直渐变。示例的上边是蓝绿色，下边是深蓝色，左右两边衔接这两种颜色。",
+      "各个角落需要独特装饰时，使用现成的图片文件。决定切线前先检查原图。PNG 的角落图案如果占 12 像素，切片值至少要设为 `12` 才能把图案留在角落。"
+    ],
+    "ja": [
+      "枠に使う画像を選ぶ",
+      "`border-style` と `border-color` で描く通常の境界線を使います。画像の初期値で、代替表示だけを確認したいときにも便利です。",
+      "画像領域の寸法に合わせて縦のグラデーションを生成します。例では上辺が青緑、下辺が紺で、両側の帯が 2 色をつないでいます。",
+      "四隅に別々の飾りが必要なら、用意した画像を使います。切り分ける位置を決める前に元画像を確認します。PNG の隅にある 12 ピクセルの模様を角の中に収めるには、スライス値に少なくとも `12` が必要です。"
+    ],
+    "ko": [
+      "테두리에 쓸 이미지 선택하기",
+      "`border-style`과 `border-color`로 그리는 일반 테두리를 사용합니다. 이미지 소스의 초깃값으로, 대체 표시만 따로 확인할 때도 유용합니다.",
+      "이미지 영역의 크기에 맞게 세로 그라데이션을 생성합니다. 예제에서는 위쪽은 청록색이고 아래쪽은 남색이며 양옆이 두 색을 연결합니다.",
+      "네 모서리에 서로 다른 장식이 필요하다면 준비해 둔 파일을 사용하세요. 자를 위치를 정하기 전에 원본을 살펴봅니다. PNG에서 모서리 무늬가 12픽셀을 차지한다면 슬라이스 값이 최소 `12`여야 무늬 전체가 모서리에 남습니다."
+    ],
+    "th": [
+      "เลือกภาพสำหรับกรอบ",
+      "ใช้เส้นขอบปกติที่วาดด้วย `border-style` และ `border-color` ค่านี้เป็นค่าเริ่มต้นของแหล่งภาพ ใช้แยกทดสอบรูปแบบสำรองได้",
+      "สร้างการไล่สีแนวตั้งตามขนาดของพื้นที่ภาพ ในตัวอย่าง แถบบนเป็นสีเขียวอมฟ้า แถบล่างเป็นสีน้ำเงินเข้ม และแถบข้างทั้งสองเชื่อมสองสีนี้เข้าด้วยกัน",
+      "ใช้ไฟล์ที่เตรียมไว้เมื่อต้องการลวดลายต่างกันในแต่ละมุม ตรวจภาพต้นฉบับก่อนเลือกแนวตัด ถ้าลายที่มุมไฟล์ PNG กินพื้นที่ 12 พิกเซล ต้องใช้ค่าแบ่งส่วนอย่างน้อย `12` จึงจะเก็บลายไว้ในมุมได้ครบ"
+    ]
+  },
+  {
+    "id": "transparent-strips",
+    "en": [
+      "Test a transparent stripe",
+      "Give a card a red dashed border and a gradient that is transparent through its middle third. Look at the vertical edges. You can see the pale background through the transparent section. The red dashes disappear along the entire edge, even where the image itself is clear.",
+      "Turn off just `border-image-source`. The dashes return and the card stays the same size. Changing only the source is also what the example’s Master CSS class does. You can keep the border width and slicing rules on a shared card style."
+    ],
+    "tw": [
+      "測試透明條紋",
+      "先為卡片畫紅色虛線框，再套用一道中間三分之一透明的漸層。觀察左右兩邊，透明處會透出淡色背景。整條邊的紅色虛線都會消失，即使影像透明的部分也一樣。",
+      "只停用 `border-image-source`，虛線就會出現，卡片大小維持不變。範例中的 Master CSS 類別也只更換圖案來源，可以把框線寬度和切片規則留在共用的卡片樣式中。"
+    ],
+    "cn": [
+      "测试透明条纹",
+      "先为卡片绘制红色虚线边框，再套用中间三分之一透明的渐变。观察左右两边，透明的部分会透出浅色背景。整条边的红色虚线都消失了，包括图像透明的部分。",
+      "只停用 `border-image-source`，虚线就会出现，卡片大小保持不变。示例中的 Master CSS 类也只更换图案来源，边框宽度和切片规则可以留在公用的卡片样式中。"
+    ],
+    "ja": [
+      "透明な帯で描画を確かめる",
+      "赤い破線でカードを囲み、中央の 3 分の 1 が透明なグラデーションを指定します。左右の辺を見ると、透明な部分から薄い背景色が見えます。赤い破線は画像が透明な箇所も含めて辺全体から消えます。",
+      "`border-image-source` だけを無効にすると、カードの大きさはそのままで破線が戻ります。例の Master CSS クラスも画像の指定だけを変更します。線の太さや切り分け方はカードの共通スタイルに残せます。"
+    ],
+    "ko": [
+      "투명한 띠로 확인하기",
+      "카드에 빨간 파선 테두리를 두르고 가운데 3분의 1이 투명한 그라데이션을 적용하세요. 양쪽 세로선을 보면 투명한 부분으로 밝은 배경색이 비칩니다. 이미지가 투명한 곳까지 가장자리 전체에서 빨간 파선이 사라집니다.",
+      "`border-image-source`만 비활성화하면 카드 크기가 그대로인 채 파선이 돌아옵니다. 예제의 Master CSS 클래스도 이미지 소스만 바꿉니다. 테두리 너비와 이미지 분할 규칙은 공통 카드 스타일에 남겨 둘 수 있습니다."
+    ],
+    "th": [
+      "ทดสอบด้วยแถบโปร่งใส",
+      "ใส่ขอบเส้นประสีแดงให้การ์ดแล้วใช้การไล่สีที่มีช่วงกลางโปร่งใสหนึ่งในสาม สังเกตขอบแนวตั้งทั้งสองด้าน จะเห็นพื้นหลังสีอ่อนผ่านส่วนโปร่งใส เส้นประสีแดงหายไปตลอดทั้งขอบแม้ในส่วนที่ภาพโปร่งใส",
+      "ปิดเฉพาะ `border-image-source` เส้นประจะกลับมาโดยขนาดการ์ดยังเท่าเดิม คลาส Master CSS ในตัวอย่างเปลี่ยนเฉพาะแหล่งภาพเช่นกัน จึงเก็บความกว้างขอบและกฎแบ่งส่วนภาพไว้ในสไตล์การ์ดที่ใช้ร่วมกันได้"
+    ],
+    "css": ".card {\n  border: 7px dashed #b02639;\n  padding: 2rem;\n  background: #dff4fc;\n  border-image-slice: 1;\n  border-image-source: linear-gradient(\n    teal 33.333%, transparent 33.333% 66.667%, navy 66.667%\n  );\n}",
+    "html": "<div class=\"card\">B</div>"
+  },
+  {
+    "id": "file-or-slice",
+    "en": [
+      "Distinguish a file error from a bad cut",
+      "When the fallback border appears, check the resolved URL and the image preview in the network panel. A relative path in an external stylesheet is resolved from the stylesheet URL. Moving the stylesheet can break a path even if the HTML stays put.",
+      "If you see only artwork in the corners, the file is already painting. Inspect `border-image-slice` next. Its initial value is `100%`, which leaves no middle strips. For a quick test, set `25%` and look for the missing sides."
+    ],
+    "tw": [
+      "區分路徑錯誤與切片問題",
+      "如果只看到一般框線，請在網路面板檢查解析後的網址和影像預覽。外部樣式表中的相對路徑以該樣式表的網址為基準。即使 HTML 位置沒變，搬移樣式表仍可能讓路徑失效。",
+      "如果只在四角看得到圖案，代表圖檔已經畫出來了。接著檢查 `border-image-slice`，它的初始值 `100%` 讓四邊中間沒有剩餘長條。試著改成 `25%`，觀察消失的邊是否出現。"
+    ],
+    "cn": [
+      "区分路径错误和切片问题",
+      "如果只看到普通边框，请在网络面板检查解析后的网址和图像预览。外部样式表中的相对路径以该样式表的网址为基准。即使 HTML 位置没变，移动样式表仍可能让路径失效。",
+      "如果只有四角能看到图案，说明图片已经画出来了。接着检查 `border-image-slice`，它的初始值 `100%` 使四条边的中间没有留下条带。试着改成 `25%`，观察消失的边是否出现。"
+    ],
+    "ja": [
+      "ファイルと切り分けの問題を見分ける",
+      "通常の線に戻っている場合は、ネットワークパネルで解決後の URL と画像のプレビューを確認します。外部スタイルシートの相対パスはスタイルシートの URL が基準です。HTML は同じ場所でも、スタイルシートを移動すると画像を取得できなくなることがあります。",
+      "四隅だけでも模様が見えていれば画像は描画されています。次に `border-image-slice` を確認します。初期値の `100%` では各辺の中央に帯が残りません。試しに `25%` にして辺が現れるか確かめます。"
+    ],
+    "ko": [
+      "파일 오류와 분할 오류 구분하기",
+      "일반 테두리가 보이면 네트워크 패널에서 최종 URL과 이미지 미리보기를 확인하세요. 외부 스타일시트의 상대 경로는 스타일시트 URL을 기준으로 합니다. HTML 위치가 그대로여도 스타일시트를 옮기면 경로가 잘못될 수 있습니다.",
+      "네 모서리에만 무늬가 보인다면 이미지는 이미 그려지고 있습니다. 다음으로 `border-image-slice`를 확인하세요. 초깃값 `100%`는 각 변의 가운데에 띠를 남기지 않습니다. `25%`로 바꿔 사라진 변이 나타나는지 확인해 보세요."
+    ],
+    "th": [
+      "แยกปัญหาไฟล์ออกจากปัญหาแนวตัด",
+      "หากเห็นเส้นขอบสำรอง ให้ตรวจ URL ที่เบราว์เซอร์ใช้จริงและตัวอย่างภาพในแผงเครือข่าย พาธสัมพัทธ์ในสไตล์ชีตภายนอกอ้างอิงจาก URL ของสไตล์ชีต การย้ายสไตล์ชีตจึงอาจทำให้พาธผิดแม้ไฟล์ HTML อยู่ที่เดิม",
+      "ถ้าเห็นลายภาพเฉพาะมุม แสดงว่าเบราว์เซอร์วาดภาพแล้ว ให้ตรวจ `border-image-slice` ต่อ ค่าเริ่มต้น `100%` ไม่เหลือแถบกลางแต่ละด้าน ลองเปลี่ยนเป็น `25%` แล้วดูว่าด้านที่หายไปกลับมาหรือไม่"
+    ],
+    "source": "https://drafts.csswg.org/css-values-4/#relative-urls"
+  }
+]

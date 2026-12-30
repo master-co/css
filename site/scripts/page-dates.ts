@@ -13,7 +13,8 @@ import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { defaultLocale } from '../i18n/config.ts'
 import { localesOf } from '../i18n/sections.ts'
-import { articleSource, byId } from '../learn/catalog.ts'
+import { byId } from '../learn/catalog.ts'
+import { articleSource, chapterFile } from '../learn/chapters.ts'
 import { directivePages, ruleSources } from '../reference/editorial.ts'
 
 /** `<date> <hash>` by language, by pathname without a language. */
@@ -33,7 +34,7 @@ export function pageSources(identity: string, locale: string) {
     const [, section, ...rest] = identity.split('/')
     if (section === 'learn-css' && rest.length === 1) {
         const topic = byId.get(rest[0])
-        if (topic) return ['learn/' + topic.file]
+        if (topic) return ['learn/' + topic.file, 'learn/' + chapterFile(topic)]
     }
     if (section === 'reference') {
         const id = rest.join('/') || 'overview'

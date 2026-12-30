@@ -3,11 +3,32 @@ import '@master/internal-site/styles/system/table.ts'
 import Link from '@master/internal-site/components/Link.svelte'
 import DocumentTableFrame from '@master/internal-site/components/DocumentTableFrame.astro'
 import { propertyGroups } from '~/site/utils/learn-properties'
+import { chapterClasses, propertyAliases, utilityNames } from '~/site/utils/learn-identifiers'
+import { byId, describe } from '~/site/learn/catalog'
+import { propertyTerm } from '~/site/learn/terms'
+import { searchPhrases } from '~/site/learn/queries'
+import { resolveMetadata } from '@master/internal-site/factories/create-page'
+import { siteOf } from '@master/internal-site/astro/site-context'
+import categories from '~/site/.categories/learn-css.json'
 
 interface Props { group: string }
 const { group } = Astro.props
+const { locale } = siteOf(Astro)
 const data = propertyGroups.find(item => item.group === group)
 if (!data) throw new Error('Unknown property group ' + group)
+function details(property: string) {
+  const topic = byId.get(property)
+  const aliases = [...searchPhrases(property, locale), ...propertyAliases(property, locale)]
+  if (topic) {
+    const { title } = describe(topic, locale)
+    return { title, aliases: [...aliases, topic.classes, ...topic.values, ...chapterClasses(topic)] }
+  }
+  const page = categories.flatMap(category => category.pages).find(page => page.pathname === '/learn-css/' + property)
+  if (!page) throw new Error('Missing CSS lesson for ' + property)
+  const { title } = resolveMetadata(locale, page)
+  return { title: title.absolute ?? title, aliases }
+}
+const rows = data.rows.map(row => ({ ...row, ...details(row.property) }))
 ---
 
 <DocumentTableFrame label="CSS / Master CSS">
@@ -17,8 +38,10 @@ if (!data) throw new Error('Unknown property group ' + group)
       <th class="table-heading" scope="col">Master CSS</th>
     </tr></thead>
     <tbody>
-      {data.rows.map(({ property, declaration, className }) => (
-        <tr id={'css-' + property} class="table-row">
+      {rows.map(({ property, declaration, className, title, aliases }) => (
+        <tr id={'css-' + property} class="table-row" data-lesson={property} data-title={title}
+          data-term={locale === 'en' ? undefined : propertyTerm(property, locale)}
+          data-utilities={utilityNames(property).join('\n') || undefined} data-aliases={aliases.join('\n')}>
           <th scope="row" class="table-cell table-primary"><Link href={'/learn-css/' + property}><code>{declaration}</code></Link></th>
           <td class="table-cell"><code>{className}</code></td>
         </tr>
@@ -26,3 +49,15 @@ if (!data) throw new Error('Unknown property group ' + group)
     </tbody>
   </table>
 </DocumentTableFrame>
+
+<style>
+  @layer components.site {
+    /* Article breadcrumbs and search results both link to the row. */
+    tr[id] { scroll-margin-block-start: calc(var(--docs-header) + 1.25rem); }
+    tr:target { background: var(--color-surface-chip); }
+    tr:target > th { box-shadow: inset 3px 0 var(--color-text-strong); }
+    @media (forced-colors: active) {
+      tr:target { outline: 2px solid Highlight; outline-offset: -2px; }
+    }
+  }
+</style>

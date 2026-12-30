@@ -8,10 +8,11 @@
     "classes": "(writing-mode:vertical-rl)",
     "values": [
       "horizontal-tb",
-      "vertical-rl"
+      "vertical-rl",
+      "vertical-lr"
     ],
     "html": "<section class=\"sample\"><div>ABC</div><div>DEF</div></section>",
-    "css": "section { inline-size:112px; block-size:76px; border-inline-start:5px solid #4f88df; background:#daeaff; color:#143154; } div { padding-inline-start:8px; }",
+    "css": "section { box-sizing:content-box; inline-size:112px; block-size:76px; border-inline-start:5px solid #4f88df; background:#daeaff; color:#143154; } div { padding-inline-start:8px; }",
     "related": [
       "inline-size",
       "block-size",
@@ -28,32 +29,32 @@
     },
     "en": [
       "The inline axis follows text within a line. The block axis follows successive lines. Logical dimensions rotate with these axes.",
-      "Switch to vertical writing. The 112px inline size becomes the height. The blue start edge moves to the top and DEF appears left of ABC.",
+      "Select vertical-rl. The blue line moves to the top and DEF appears to the left of ABC. Switch to vertical-lr. Which edge stays blue when the columns change places?",
       "Changing direction alone reverses inline progression in this example. It will not rotate horizontal lines into vertical columns."
     ],
     "tw": [
       "行內軸沿著一行裡的文字延伸，區塊軸則沿著換行的方向。邏輯尺寸會隨這兩條軸轉動。",
-      "切換成直排，112px 的行內尺寸變成高度。藍色起始邊移到上方，DEF 出現在 ABC 左邊。",
+      "選 vertical-rl，藍線會移到上方，DEF 出現在 ABC 左邊。改成 vertical-lr，兩欄交換位置時，藍線還是在哪一邊？",
       "單改 direction 只會在此例反轉行內前進方向。橫排的行仍然是橫排。"
     ],
     "cn": [
       "行内轴沿着一行里的文字延伸，块轴沿着换行方向。逻辑尺寸会随这两条轴转动。",
-      "切换为竖排，112px 的行内尺寸变为高度。蓝色起始边移到上方，DEF 出现在 ABC 左侧。",
+      "选择 vertical-rl，蓝线会移到上方，DEF 出现在 ABC 左侧。改用 vertical-lr，两列交换位置时，蓝线仍然在哪一边？",
       "单改 direction 在此例中只会反转行内前进方向，横排仍然是横排。"
     ],
     "ja": [
       "インライン軸は行内の文字の流れ、ブロック軸は次の行へ進む方向に沿います。論理寸法も軸とともに回転します。",
-      "縦書きにすると 112px のインラインサイズが高さになります。青い始端は上に移り、DEF は ABC の左に現れます。",
+      "vertical-rl では青い線が上端に移り、ABC の左に DEF が来ます。vertical-lr で列が入れ替わるとき、青い線はどの辺に残るでしょうか。",
       "この例で direction だけを変えると行内の進行方向が反転します。横書きの行は横のままです。"
     ],
     "ko": [
       "인라인 축은 한 줄의 글자를 따라가고 블록 축은 다음 줄로 진행합니다. 논리 크기도 두 축과 함께 회전합니다.",
-      "세로쓰기로 바꾸면 인라인 크기 112px이 높이가 됩니다. 파란 시작선은 위로 가고 DEF는 ABC 왼쪽에 나타납니다.",
+      "vertical-rl을 선택하면 파란 선이 위로 이동하고 DEF가 ABC 왼쪽에 나타납니다. vertical-lr로 바꿔 두 열의 위치가 바뀔 때 파란 선이 어느 쪽에 남는지 살펴보세요.",
       "이 예제에서 direction만 바꾸면 인라인 진행 방향만 뒤집힙니다. 가로줄이 세로줄로 바뀌지는 않습니다."
     ],
     "th": [
       "แกนอินไลน์ตามทิศตัวอักษรในบรรทัด ส่วนแกนบล็อกตามทิศการขึ้นบรรทัดใหม่ ขนาดเชิงตรรกะจะหมุนตามแกนเหล่านี้",
-      "เปลี่ยนเป็นแนวตั้ง ขนาดอินไลน์ 112px จะกลายเป็นความสูง ขอบเริ่มสีน้ำเงินย้ายไปด้านบน และ DEF อยู่ทางซ้ายของ ABC",
+      "เลือก vertical-rl เส้นสีน้ำเงินจะย้ายขึ้นด้านบนและ DEF จะอยู่ทางซ้ายของ ABC ลองเปลี่ยนเป็น vertical-lr เมื่อสองคอลัมน์สลับที่กัน เส้นสีน้ำเงินยังอยู่ด้านไหน",
       "ในตัวอย่างนี้การเปลี่ยน direction อย่างเดียวจะกลับทิศในบรรทัด บรรทัดแนวนอนจะยังอยู่ในแนวนอน"
     ]
   },
@@ -106,7 +107,7 @@
     ],
     "ko": [
       "격리한 구간은 양방향 문자를 독립적으로 처리합니다. 밖의 기호와 숫자가 안쪽 이름의 방향에 영향을 받지 않습니다.",
-      "강조된 히브리어 이름 옆의 42와 하이픈을 보세요. isolate를 선택하면 주문 번호가 왼쪽에서 오른쪽으로 읽는 바깥 문장에 남습니다.",
+      "강조된 히브리어 이름 옆의 42와 붙임표를 보세요. isolate를 선택하면 주문 번호가 왼쪽에서 오른쪽으로 읽는 바깥 문장에 남습니다.",
       "방향을 모르는 사용자 이름에는 HTML bdi 요소를 쓰세요. 단락 전체를 rtl로 설정하면 주변 순서까지 달라집니다."
     ],
     "th": [
@@ -121,13 +122,14 @@
     "property": "white-space",
     "before": "normal",
     "after": "pre-line",
-    "classes": "(white-space:pre-line)",
+    "classes": "whitespace-pre-line",
     "values": [
       "normal",
-      "pre-line"
+      "pre-line",
+      "pre-wrap"
     ],
     "html": "<div class=\"sample\">A   B&#10;C   D</div>",
-    "css": "div { font:20px/1.6 monospace; border-inline-start:4px solid #6089c0; padding-inline:8px; }",
+    "css": "div { box-sizing:content-box; width:7ch; font:20px/1.6 monospace; border-inline-start:4px solid #6089c0; padding-inline:8px; }",
     "related": [
       "white-space",
       "word-break",
@@ -144,32 +146,32 @@
     },
     "en": [
       "White-space processing determines which breaks survive before the browser wraps the text to fit the line.",
-      "The source contains three spaces in each pair and a line feed between pairs. Select pre-line. C begins a new line while A and B remain one space apart.",
+      "Each pair of letters contains three spaces. Select pre-line to move C to the next line. Switch to pre-wrap and watch B and D move two spaces to the right.",
       "Pre-line still collapses repeated spaces. For code indentation try pre-wrap and check whether long lines can wrap inside the panel."
     ],
     "tw": [
       "瀏覽器依空白字元的處理規則決定保留哪些斷行，再依行寬換行。",
-      "原始碼每對字母之間有三個空格，兩對中間有換行字元。切到 pre-line，C 另起一行，A 和 B 仍只隔一格。",
+      "每對字母中間都有三個空格。切到 pre-line，C 會另起一行。再選 pre-wrap，B 和 D 都會向右移兩格。",
       "pre-line 仍會合併連續空格。要保留程式碼縮排，可試 pre-wrap 並檢查長行能否在面板內換行。"
     ],
     "cn": [
       "浏览器根据空白字符的处理规则决定保留哪些换行符，再按行宽折行。",
-      "源码中每对字母之间有三个空格，两对之间有一个换行符。切换到 pre-line，C 另起一行，A 和 B 仍只隔一格。",
+      "每对字母之间都有三个空格。选中 pre-line，C 会另起一行。再切换到 pre-wrap，B 和 D 都会向右移动两格。",
       "pre-line 仍会合并连续空格。保留代码缩进时可试试 pre-wrap，并检查长行能否在面板内折行。"
     ],
     "ja": [
       "ブラウザーは空白処理でどの改行を残すかを決めてから、行幅に合わせて折り返します。",
-      "各組の文字の間には空白が三つ、組の間には改行があります。pre-line にすると C は次の行に移り、A と B の間は一つの空白のままです。",
+      "各組の文字の間には空白が 3 個あります。pre-line で C が次の行に移ります。さらに pre-wrap を選ぶと、B と D が右に 2 文字分ずれます。",
       "pre-line は連続する空白をまとめます。コードの字下げには pre-wrap を試し、長い行の折り返しを確認します。"
     ],
     "ko": [
       "브라우저는 공백 처리 규칙에 따라 보존할 개행을 정한 뒤 줄 너비에 맞춰 텍스트를 접습니다.",
-      "소스에는 각 글자 쌍에 공백 세 개, 두 쌍 사이에 개행이 있습니다. pre-line으로 바꾸면 C는 새 줄로 가고 A와 B 사이는 한 칸입니다.",
+      "각 글자 쌍 사이에는 공백이 세 칸 있습니다. pre-line을 선택하면 C가 다음 줄로 내려갑니다. pre-wrap으로 바꾸면 B와 D가 오른쪽으로 두 칸 움직입니다.",
       "pre-line은 연속 공백을 합칩니다. 코드 들여쓰기를 유지하려면 pre-wrap을 적용하고 긴 줄이 패널 안에서 접히는지 확인하세요."
     ],
     "th": [
       "เบราว์เซอร์ใช้กฎจัดการช่องว่างตัดสินว่าจะเก็บการขึ้นบรรทัดใหม่ใดไว้ก่อนตัดข้อความตามความกว้าง",
-      "ในซอร์สแต่ละคู่มีช่องว่างสามช่องและระหว่างคู่มีอักขระขึ้นบรรทัดใหม่ เมื่อใช้ pre-line ตัว C จะขึ้นบรรทัดใหม่ แต่ A และ B ยังห่างหนึ่งช่อง",
+      "ตัวอักษรแต่ละคู่มีช่องว่างคั่นสามตัว เลือก pre-line แล้ว C จะขึ้นบรรทัดใหม่ เมื่อเปลี่ยนเป็น pre-wrap ทั้ง B และ D จะขยับไปทางขวาอีกสองช่อง",
       "pre-line ยังรวมช่องว่างที่ติดกัน หากต้องการรักษาการเยื้องโค้ดให้ลอง pre-wrap แล้วตรวจว่าบรรทัดยาวตัดภายในแผงได้หรือไม่"
     ]
   }

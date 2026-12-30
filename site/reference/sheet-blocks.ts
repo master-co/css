@@ -1,11 +1,4 @@
-import '~/site/styles/reference-sheet.css'
-
-/**
- * Shared pieces of the structured sheet views. Each view imports this module, so the sheet
- * stylesheets load with any of them; the blocks themselves are the `Sheet*.astro` components.
- */
-
-/** Class pattern → native declarations, the first fact a reader looks for. */
+// InlineText also renders in Learn CSS. ReferencePage owns the sheet styles.
 /** One width for every first column on a page, from its longest class: columns align down the page. */
 export function keyWidth(names: string[]) {
   const longest = Math.max(...names.map(name => name.length))

@@ -20,7 +20,13 @@ import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
 ## 动手试一试 \{#try\}
 
-<Lab client:visible lesson="z-index" title="分两层决定遮挡顺序" caption="将 A 从 1 改为 3，保持 B 为 99。观察哪块面板的边缘压在另一块上面。" />
+<Lab client:visible lesson="z-index" title="分两层决定遮挡顺序" caption="先把 A 设为 1，将 B 从 99 提高到 9999。再把 A 提高到 3，观察 B 和 C 的重叠处。" />
+
+## 观察重叠处，判断层叠顺序 \{#test-overlap\}
+
+每个字母旁的数字代表它的层叠级别。只看蓝色 B 和紫色 C 重叠的那一小块。把 A 设为 1，将 B 从 99 切换到 9999。标签变了，C 仍然盖住 B 的右下方。这两个数值都只在 A 内部参与比较，而 A 和 C 在共同层级上比较时，A 排在下方。
+
+接着把 A 改成 3。同一块区域变成蓝色。把 B 调回 99，那里仍是蓝色。这样就能找出决定结果的是哪一次比较。代码示例采用最后这组设置，运行时可以直接看到前面的边缘。
 
 ## 原生 CSS \{#css\}
 
@@ -32,11 +38,117 @@ import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
 <Example lesson="z-index" />
 
-菜单若刚好消失在边缘，请检查裁剪范围。调整层叠顺序无法撤销 overflow 裁剪，也不能让元素盖住浏览器的顶层。
+[菜单若刚好消失在边缘](/learn-css/dropdown-clipped)，请检查裁剪范围。调整层叠顺序无法撤销 overflow 裁剪，也不能让元素盖住浏览器的顶层。
+
+## 用 auto 和零找出层叠上下文 \{#auto-or-zero\}
+
+沿用原生示例，让 A 保持相对定位，把它的 `z-index` 设为 `auto`。C 保持 2。现在 B 的 99 可以参与外层的比较，因此会显示在 C 前面。A 仍然是 B 绝对定位的偏移基准。角标放在哪里，以及是否把绘制顺序分成一组，是两个可以分开做的决定。
+
+把 `auto` 换成 `0`。A 现在会建立自己的层叠上下文。浏览器比较 A 的 0 和 C 的 2，B 又回到下方。如果两个值切换起来没有区别，先检查 A 是否还有其他属性已经建立了上下文，再决定是否要调大数字。
+
+[技术资料 · www.w3.org](https://www.w3.org/TR/css-position-3/#stacking)
+
+## 找出视觉效果建立的层叠上下文 \{#context-triggers\}
+
+示例中的 A 保持 `z-index: auto`，试着加上 `transform: translateY(0)`。A 没有明显移动，B 却可能落到 C 后面。移除变换，再试 `opacity: 0.99`。这个几乎看不出来的变化也会让卡片和内容形成一组。如果动画结束后还保留控制动效的类，就可能解释为什么菜单只在交互后出现问题。
+
+在出问题的那一刻查看计算样式，也检查 `isolation` 和 `position`。隔离组会主动建立上下文。固定定位和粘性定位的盒子即使层级为 `auto` 也会建立上下文。一次停用一个可能的原因，记下哪次修改能让 B 在原地露出来。
+
+## 让网格项目叠放，无需改变定位方式 \{#grid-siblings\}
+
+把两个直接子元素放进同一个网格单元格。沿用默认顺序，两者层级都是 `auto` 时，示例中后面的项目会盖住前面的。给第一个项目设置 `z-index: 1`。即使定位方式仍是 static，它也会来到前面。弹性项目或网格项目的层级只要不是 auto，就会建立层叠上下文。
+
+把同一条声明用在普通静态块上，让它既不是网格项目也不是弹性项目。单靠这个整数无法把它提到前面。
+
+如果[两个网格项意外重叠](/learn-css/grid-column-overlap)，先检查它们在行、列两个方向上各自跨了哪些网格线。需要重叠显示时，请为相互竞争的网格项目指定不同层级。相同整数搭配 `order` 的变化，在不同引擎上曾出现不一致的结果，而且重新排序也可能影响项目布局。
+
+```html
+<div class="layers"><b>A</b><i>B</i></div>
+```
+
+```css
+.layers {
+  display: grid;
+  width: 140px;
+}
+
+.layers > * {
+  grid-area: 1 / 1;
+  height: 72px;
+  background: silver;
+  color: #222;
+}
+
+.layers > b {
+  z-index: 1;
+  background: teal;
+  color: white;
+}
+```
+
+[技术资料 · www.w3.org](https://www.w3.org/TR/css-grid-2/#z-order)
+
+## 让负层级的装饰留在卡片背景上方 \{#negative-level\}
+
+绝对定位的伪元素设为 `z-index: -1` 后，父元素一加上不透明背景，装饰就可能消失。如果父元素没有自己的层叠上下文，装饰可能会在祖先的上下文中以负层级先绘制出来，随后被父元素背景覆盖。把数字改得更小也无法让装饰重新出现。
+
+在示例中切换卡片的 `isolation: isolate`。隔离后，卡片先绘制自己的背景。负层级的子元素就能留在背景上方、文字下方。卡片的其他后代也会归到这一组。采用这个局部修复前，先确认卡片中的浮层是否受到影响。
+
+```html
+<article class="card">A</article>
+```
+
+```css
+.card {
+  position: relative;
+  isolation: isolate;
+  background: white;
+  color: #222;
+  width: 144px;
+  height: 84px;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  background: #bde4ef;
+  z-index: -1;
+}
+```
+
+## 识别边缘被裁剪的迹象 \{#cut-off\}
+
+把 A 调回 3，让 B 盖住 C。接着在原生示例里给 A 设置 `overflow: hidden`。现在 B 的下部会沿着 A 的底边整齐消失。B 从上方 48px 开始，高 80px，而 A 只有 84px 高，所以 B 最后的 44px 都在裁剪边界之外。无论怎样调整 A 内部的层叠级别，都无法显示那一段。
+
+先把 overflow 切回 `visible`，暂时不动层级。如果消失的部分回来了，可以把卡片拆成负责裁剪媒体的容器和不裁剪的同级操作区。沿着祖先一路向上检查，菜单只搬出一层，仍有可能遇到另一道裁剪边界。
+
+## 画面最上层和点击目标可能不同 \{#hit-testing\}
+
+透明的覆盖层仍可能拦截点击，看得见的覆盖层也可能让点击穿过去。在测试页让 B 明显盖住 C，再给 A 设置 `pointer-events: none`。如果 B 没有单独覆盖这个值，那块重叠区域即使仍显示 B，点击也可能落在 C 上。
+
+排查实际菜单时，可以用元素选择工具，也可以在开发者工具中用视口坐标调用 `document.elementFromPoint(x, y)`。将命中的元素与预期看到的元素进行比较。这项检查告诉你指针会指向谁。键盘导航要单独测试，被指针跳过的控件仍可能在 Tab 顺序内。
+
+## 识别浏览器的顶层 \{#dialog-plane\}
+
+用 `showModal()` 打开原生对话框。浏览器会把它放进顶层，让同一文档的其余内容暂时无法交互。普通页面工具栏即使设置 `z-index: 9999`，也无法跳到它前面。改用 `show()` 打开同一个对话框，它会以非模态方式显示，仍可参与文档的一般层叠顺序。
+
+只有用户必须完成或关闭这段操作才能返回页面时，才使用模态对话框。提供明确的关闭方式，并测试打开和返回时的焦点。小型非模态菜单可以考虑 Popover API。先选择符合控件需求的交互方式，再决定如何处理显示层级。
+
+[技术资料 · www.w3.org](https://www.w3.org/TR/css-position-4/#top-layer)
+
+## 只修复打开的菜单 \{#menu-scope\}
+
+在商品卡片网格里，如果菜单需要盖过旁边的缩略图，可以提高当前操作的卡片层级。只在菜单打开时应用较高的值。关闭后，再打开相邻卡片的菜单，确认它能显示在第一张卡片上方。除了指针操作，也要试试键盘激活。如果只靠触发按钮的悬停状态，指针一移开就失效了。
+
+如果菜单必须跨越多层裁剪或层叠边界，可以重新考虑它的渲染位置。移到共用的浮层容器，会改变定位、样式继承和焦点导航所经过的祖先。移动后要重新检查滚动、文字方向、主题变量以及焦点如何返回触发按钮。
 
 ## 延伸阅读 \{#related\}
 
-- [如何保留圆角又不让阴影被裁掉？](/learn-css/overflow)
+- [CSS 定位](/learn-css/position)
+- [CSS isolation 属性](/learn-css/isolation)
+- [CSS pointer-events 属性](/learn-css/pointer-events)
+- [CSS overflow 如何控制裁剪与滚动？](/learn-css/overflow)
 - [学习 CSS](/learn-css)
 - [声明](/reference/rules/declarations)
 - [安装 Master CSS](/guide/installation)

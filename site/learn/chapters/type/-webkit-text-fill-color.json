@@ -1,0 +1,119 @@
+[
+  {
+    "id": "two-paints",
+    "keys": [
+      "currentColor",
+      "teal",
+      "transparent"
+    ],
+    "en": [
+      "Follow the letters and the border",
+      "Fill the letters using the element's `color`. Here the 3px bottom border also uses that color, so both parts are purple.",
+      "Give the letter shapes their own paint. Inspect the element to see that `color` is still purple. Changing the fill leaves the border alone.",
+      "Clear the interior of the letters. The border remains and the text still takes up space. Without another paint layer, such as a background clipped to the text, the word disappears."
+    ],
+    "tw": [
+      "對照字母與邊框",
+      "用元素的 `color` 填滿字母。這裡 3px 的下邊框也使用該顏色，所以兩者都是紫色。",
+      "為字形指定獨立的填色。檢查元素會發現 `color` 仍是紫色。改變填色不影響邊框。",
+      "清除字母內部的填色。邊框仍在，文字也仍占空間。若沒有裁切到文字的背景等其他繪製圖層，單字就會消失。"
+    ],
+    "cn": [
+      "对比字母和边框",
+      "用元素的 `color` 填充字母。这里 3px 的下边框也使用该颜色，所以两者都是紫色。",
+      "给字形指定独立的填充色。检查元素会发现 `color` 仍是紫色。改变填充色不影响边框。",
+      "清除字母内部的填充色。边框仍在，文字也仍然占空间。如果没有裁剪到文字的背景等其他绘制图层，单词就会消失。"
+    ],
+    "ja": [
+      "文字と境界線を比べる",
+      "文字を要素の `color` で塗ります。ここでは 3px の下側の境界線も同じ色を使うので両方とも紫です。",
+      "字形に独自の塗りを指定します。要素を調べると `color` は紫のままです。塗りを変えても境界線は変わりません。",
+      "文字の内側を透明にします。境界線は残り、文字も場所を取ります。文字の形に切り抜いた背景など別の描画層がないと単語は見えなくなります。"
+    ],
+    "ko": [
+      "글자와 테두리 비교하기",
+      "요소의 `color`로 글자를 채웁니다. 여기서는 3px 아래 테두리도 같은 색을 써서 둘 다 보라색입니다.",
+      "글리프에 독립적인 채우기 색을 지정합니다. 요소를 확인하면 `color`는 여전히 보라색입니다. 채우기를 바꿔도 테두리는 그대로입니다.",
+      "글자 안쪽을 투명하게 합니다. 테두리는 남고 텍스트도 계속 공간을 차지합니다. 글자 모양으로 자른 배경 같은 다른 페인트 레이어가 없으면 단어가 보이지 않습니다."
+    ],
+    "th": [
+      "เทียบตัวอักษรกับเส้นขอบ",
+      "เติมสีตัวอักษรด้วย `color` ขององค์ประกอบ เส้นขอบล่างหนา 3px ก็ใช้สีนี้ ทั้งคู่จึงเป็นสีม่วง",
+      "กำหนดสีเติมแยกให้รูปอักษร ตรวจองค์ประกอบแล้วจะเห็นว่า `color` ยังเป็นสีม่วง การเปลี่ยนสีเติมไม่กระทบขอบ",
+      "ทำให้ด้านในตัวอักษรโปร่งใส เส้นขอบยังอยู่และข้อความยังกินพื้นที่ หากไม่มีชั้นสีอื่น เช่น พื้นหลังที่ตัดตามรูปอักษร คำนั้นจะหายไป"
+    ],
+    "source": "https://compat.spec.whatwg.org/#the-webkit-text-fill-color"
+  },
+  {
+    "id": "link-reset",
+    "en": [
+      "Why a link ignores its own color",
+      "The word “times” starts in the link’s own color, `#893251`. Disable just the `-webkit-text-fill-color` declaration on `.tide a`. The letters now inherit the heading’s teal fill even though the link’s `color` stays the same. Look at the letters to check the result. The underline can follow either color depending on the browser.",
+      "Restore `currentColor` on the link to follow its own foreground. The Master CSS class `(-webkit-text-fill-color:currentColor)` does the same. Test the result in forced colors and print preview before making a transparent fill part of the design."
+    ],
+    "tw": [
+      "連結為什麼不跟隨自己的顏色？",
+      "「times」起初使用連結本身的顏色 `#893251`。只停用 `.tide a` 的 `-webkit-text-fill-color` 宣告。連結的 `color` 沒變，字母卻繼承了標題的藍綠色填色。請觀察字母來判斷結果，底線跟隨哪一種顏色會因瀏覽器而異。",
+      "在連結上恢復 `currentColor`，讓字母跟隨自己的前景色。Master CSS 類別 `(-webkit-text-fill-color:currentColor)` 效果相同。若設計要用透明填色，請先在強制色彩與預覽列印時測試結果。"
+    ],
+    "cn": [
+      "链接为什么不跟随自己的颜色？",
+      "“times”最初使用链接自身的颜色 `#893251`。只禁用 `.tide a` 的 `-webkit-text-fill-color` 声明。链接的 `color` 没变，字母却继承了标题的蓝绿色填充色。请观察字母来判断结果，下划线跟随哪种颜色因浏览器而异。",
+      "在链接上恢复 `currentColor`，让字母跟随自己的前景色。Master CSS 类 `(-webkit-text-fill-color:currentColor)` 效果相同。如果设计要用透明填充色，请先在强制颜色和打印预览中测试结果。"
+    ],
+    "ja": [
+      "リンクで指定した色が見えない理由",
+      "「times」は最初、リンク自身の色 `#893251` で表示されます。`.tide a` の `-webkit-text-fill-color` 宣言だけを無効にします。リンクの `color` は変わらず、文字は見出しの青緑の塗りを継承します。下線がどちらの色になるかはブラウザーによって異なるため、文字を見て確認します。",
+      "リンクで `currentColor` に戻すと自身の前景色に従います。Master CSS の `(-webkit-text-fill-color:currentColor)` も同じ効果です。透明な塗りを使う前に強制カラーと印刷プレビューでも確認します。"
+    ],
+    "ko": [
+      "링크 자체의 색이 무시되는 이유",
+      "처음에는 “times”가 링크 자체의 색인 `#893251`로 보입니다. `.tide a`의 `-webkit-text-fill-color` 선언만 끄세요. 링크의 `color`는 그대로지만 글자는 제목의 청록색 채우기를 상속합니다. 밑줄이 어느 색을 따르는지는 브라우저에 따라 다르므로 글자를 보고 확인하세요.",
+      "링크에서 `currentColor`로 복원하면 자체 전경색을 따릅니다. Master CSS의 `(-webkit-text-fill-color:currentColor)` 클래스도 같은 효과입니다. 투명한 채우기를 디자인에 쓰기 전에 강제 색상과 인쇄 미리 보기에서 확인합니다."
+    ],
+    "th": [
+      "ทำไมลิงก์ไม่แสดงสีของตัวเอง",
+      "ตอนแรกคำว่า “times” ใช้สีของลิงก์เองคือ `#893251` ลองปิดเฉพาะการประกาศ `-webkit-text-fill-color` ใน `.tide a` ค่า `color` ของลิงก์ยังเหมือนเดิม แต่ตัวอักษรสืบทอดสีเติมเขียวอมฟ้าจากหัวข้อ ให้สังเกตตัวอักษรเพื่อดูผล เพราะเส้นใต้อาจใช้สีใดสีหนึ่งขึ้นอยู่กับเบราว์เซอร์",
+      "คืนค่า `currentColor` ที่ลิงก์เพื่อให้ใช้สีพื้นหน้าของตัวเอง คลาส `(-webkit-text-fill-color:currentColor)` ของ Master CSS ให้ผลเดียวกัน ก่อนใช้สีเติมโปร่งใสในงานจริงให้ตรวจในโหมดบังคับสีและตัวอย่างก่อนพิมพ์"
+    ],
+    "css": ".tide {\n  color: #60408c;\n  background: white;\n  -webkit-text-fill-color: teal;\n}\n\n.tide a {\n  color: #893251;\n  -webkit-text-fill-color: currentColor;\n  text-decoration: underline;\n}",
+    "html": "<h3 class=\"tide\">Tide <a href=\"#times\" tabindex=\"0\">times</a></h3>\n<p id=\"times\">High tide at 08:30</p>",
+    "classes": "(-webkit-text-fill-color:currentColor)"
+  },
+  {
+    "id": "placeholder-fill",
+    "en": [
+      "Distinguish a hint from an entered city",
+      "Type Oslo, then clear the field. The entered value is teal. The hint uses its own purple `color` because `::placeholder` resets the fill to `currentColor`. Remove just that reset. In our Chromium and WebKit tests the hint inherited the same teal as the entered value, even though its computed `color` remained purple.",
+      "The hint also has its own `opacity`. Setting it to 1 lets you compare the two solid colors on white. Keep City visible as a separate label so the field still has a name after the hint disappears."
+    ],
+    "tw": [
+      "分辨提示文字與輸入的城市",
+      "輸入 Oslo，再清空欄位。輸入的值是藍綠色。`::placeholder` 把填色重設為 `currentColor`，因此提示文字會顯示 `color` 指定的紫色。只移除這項重設。在我們的 Chromium 和 WebKit 測試中，提示文字會繼承與輸入值相同的藍綠色，雖然 `color` 的計算值仍是紫色。",
+      "提示文字還有自己的 `opacity`。設為 1 就能在白底上對照兩個不透明的顏色。請保留 City 作為獨立可見的標籤，讓提示消失後欄位仍有名稱。"
+    ],
+    "cn": [
+      "区分提示文字与输入的城市",
+      "输入 Oslo，再清空字段。输入的值是蓝绿色。`::placeholder` 将填充色重置为 `currentColor`，因此提示文字会显示 `color` 指定的紫色。只移除这项重置。在我们的 Chromium 和 WebKit 测试中，提示文字会继承与输入值相同的蓝绿色，尽管 `color` 的计算值仍是紫色。",
+      "提示文字还有自己的 `opacity`。设为 1 就能在白底上对比两个不透明的颜色。请保留 City 作为单独显示的标签，让提示消失后字段仍有名称。"
+    ],
+    "ja": [
+      "入力例と入力した都市名を区別する",
+      "Oslo と入力し、欄を空にします。入力値は青緑です。`::placeholder` で塗りを `currentColor` に戻すと、入力例は自身の `color` に指定した紫色になります。このリセットだけを外します。Chromium と WebKit で試すと `color` の計算値は紫のままでも、入力例は入力値と同じ青緑を継承しました。",
+      "入力例には独自の `opacity` もあります。1 にすると白地で不透明な二色を比較できます。入力例が消えても欄の名前が分かるように、City はラベルとして別に表示します。"
+    ],
+    "ko": [
+      "입력 예시와 입력한 도시 이름 구분하기",
+      "Oslo를 입력한 뒤 칸을 비워 보세요. 입력한 값은 청록색입니다. `::placeholder`에서 채우기 색을 `currentColor`로 되돌리면 예시에는 자체 `color`에 지정한 보라색이 쓰입니다. 이 초기화만 지워 보세요. Chromium과 WebKit에서 시험했을 때 `color` 계산값은 보라색인데도 예시에 입력값과 같은 청록색이 상속됐습니다.",
+      "예시에는 별도의 `opacity`도 있습니다. 1로 설정하면 흰 배경에서 두 불투명한 색을 비교할 수 있습니다. 예시가 사라져도 입력란 이름이 보이도록 City를 별도 레이블로 남겨 두세요."
+    ],
+    "th": [
+      "แยกข้อความแนะนำจากชื่อเมืองที่ป้อน",
+      "พิมพ์ Oslo แล้วล้างช่อง ค่าที่ป้อนเป็นสีเขียวอมฟ้า ข้อความแนะนำใช้สีม่วงตาม `color` ของตัวเองเพราะ `::placeholder` รีเซ็ตสีเติมเป็น `currentColor` ลองลบเฉพาะการรีเซ็ตนี้ เมื่อทดสอบใน Chromium และ WebKit ข้อความแนะนำสืบทอดสีเขียวอมฟ้าเดียวกับค่าที่ป้อนแม้ `color` ยังคำนวณได้สีม่วง",
+      "ข้อความแนะนำมี `opacity` ของตัวเองด้วย ตั้งเป็น 1 เพื่อเทียบสีทึบทั้งสองบนพื้นขาว คงป้าย City แยกไว้ให้เห็นเพื่อให้ยังทราบชื่อช่องเมื่อข้อความแนะนำหายไป"
+    ],
+    "css": ".city {\n  font: 32px Arial, sans-serif;\n  width: 180px;\n  background: white;\n  color: #133351;\n  -webkit-text-fill-color: teal;\n  border: 2px solid currentColor;\n}\n\n.city::placeholder {\n  color: #634b69;\n  opacity: 1;\n  -webkit-text-fill-color: currentColor;\n}",
+    "html": "<label>City <input class=\"city\" placeholder=\"e.g. Seoul\"></label>",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::placeholder"
+  }
+]

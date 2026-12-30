@@ -1,0 +1,106 @@
+[
+  {
+    "id": "keep-the-pair",
+    "en": [
+      "Which box contains the break?",
+      "The first column has `90px − 40px = 50px` left. One more row fits. The boundary between B and C is inside the `section` but outside both rows. Putting `(break-inside:avoid)` on each row would still leave that boundary open.",
+      "On the group, `avoid-column` asks to keep the pair in one column. `avoid-page` still allows this column break on the same page. Choose `avoid` when both boundaries matter."
+    ],
+    "tw": [
+      "分隔點在哪個盒子裡？",
+      "第一欄還有 `90px − 40px = 50px`，能再放一列。B 與 C 的分隔點在 `section` 內，卻在兩列各自的盒子外。兩列分別加上 `(break-inside:avoid)` 仍允許在此分開。",
+      "在群組設定 `avoid-column`，瀏覽器會盡量讓兩列同欄。`avoid-page` 仍允許在同一頁內換欄。如果跨頁和跨欄都要避免，就用 `avoid`。"
+    ],
+    "cn": [
+      "断点在哪个盒子里？",
+      "第一栏还剩 `90px − 40px = 50px`，能再放一行。B 和 C 的分界在 `section` 里面，却在两行各自的盒子外面。分别给这两行加 `(break-inside:avoid)` 仍然允许在这里断开。",
+      "在整个组上设置 `avoid-column`，浏览器会尽量让两行留在同一栏。`avoid-page` 仍允许在同一页内换栏。如果既要避免跨页又要避免跨栏，就用 `avoid`。"
+    ],
+    "ja": [
+      "区切りはどのボックスの内側か",
+      "最初の段には `90px − 40px = 50px` 残り、もう 1 行入ります。B と C の境界は `section` の内側で、各行のボックスの外側です。各行に `(break-inside:avoid)` を付けても、この位置での分割は可能です。",
+      "グループに `avoid-column` を指定すると、2 行ができるだけ同じ段に収まります。`avoid-page` では同じページ内での段送りが許されます。改ページと段送りの両方を避けるなら `avoid` を指定します。"
+    ],
+    "ko": [
+      "경계가 어느 상자 안에 있을까?",
+      "첫 단에 `90px − 40px = 50px`이 남아 한 행을 더 넣을 수 있습니다. B와 C의 경계는 `section` 안에 있지만 각 행의 상자 밖에 있습니다. 행마다 `(break-inside:avoid)`를 붙여도 그 경계에서 나뉠 수 있습니다.",
+      "그룹에 `avoid-column`을 지정하면 두 행을 가급적 같은 단에 둡니다. `avoid-page`는 같은 페이지 안에서 단을 나눌 수 있습니다. 단과 페이지가 바뀌는 경우를 모두 피하려면 `avoid`를 쓰세요."
+    ],
+    "th": [
+      "รอยต่ออยู่ในกล่องไหน",
+      "คอลัมน์แรกเหลือที่ `90px − 40px = 50px` จึงใส่ได้อีกแถว รอยต่อระหว่าง B กับ C อยู่ใน `section` แต่อยู่นอกกล่องของทั้งสองแถว แม้จะใส่ `(break-inside:avoid)` ให้แต่ละแถว เบราว์เซอร์ก็ยังแบ่งตรงรอยต่อนี้ได้",
+      "เมื่อใส่ `avoid-column` ให้ทั้งกลุ่ม เบราว์เซอร์จะพยายามจัดสองแถวให้อยู่คอลัมน์เดียวกัน ส่วน `avoid-page` ยังอนุญาตให้เปลี่ยนคอลัมน์ในหน้าเดียวกัน หากต้องการเลี่ยงทั้งการขึ้นหน้าใหม่และการขึ้นคอลัมน์ใหม่ให้ใช้ `avoid`"
+    ],
+    "source": "https://www.w3.org/TR/css-break-3/#break-within"
+  },
+  {
+    "id": "paper-test",
+    "en": [
+      "Reproduce a page break in a PDF",
+      "Paste this example into a blank document. Use the CSS paper size, print at 100% and turn off browser headers and footers. In Chromium the two `10mm` margins leave `80mm` vertically. A uses `40mm`. B and C need `60mm` together and fit on a fresh page.",
+      "Open the PDF at the page boundary. With `avoid-page` on the section, page one ends after A and page two starts with B followed by C. Remove only the section rule. B now fits on page one and C moves alone."
+    ],
+    "tw": [
+      "用 PDF 重現分頁",
+      "把以下範例貼進空白文件。紙張大小依照 CSS 設定，列印比例設為 100%，關閉瀏覽器的頁首和頁尾。在 Chromium 中，上下各留 `10mm` 後，可用高度為 `80mm`。A 用了 `40mm`，B 和 C 合計需要 `60mm`，新的一頁才夠放。",
+      "打開 PDF 查看兩頁交界。當區段有 `avoid-page`，第一頁只印到 A，第二頁依序印出 B、C。單獨移除區段規則，B 就放得進第一頁，只有 C 移到第二頁。"
+    ],
+    "cn": [
+      "用 PDF 重现分页",
+      "把下面的示例粘贴到空白文档中。使用 CSS 设置的纸张大小，打印比例设为 100%，关闭浏览器的页眉和页脚。在 Chromium 中，上下各留 `10mm` 后，可用高度为 `80mm`。A 占了 `40mm`，B 和 C 共需 `60mm`，新的一页才放得下。",
+      "打开 PDF 查看两页交界处。给这一组设置 `avoid-page` 时，第一页只打印到 A，第二页依次打印 B 和 C。只去掉组上的规则，B 就能排进第一页，只有 C 移到第二页。"
+    ],
+    "ja": [
+      "PDF で改ページを再現する",
+      "次の例を空の文書に貼り付けます。CSS で指定した用紙サイズで倍率を 100% にし、ブラウザーのヘッダーとフッターをオフにします。Chromium では上下の余白を `10mm` ずつ引くと高さは `80mm` です。A が `40mm` 使うので、計 `60mm` の B と C を一緒に入れるには新しいページが必要です。",
+      "PDF のページの境目を確認します。セクションに `avoid-page` を指定すると 1 ページ目は A で終わり、2 ページ目に B と C が並びます。セクションのルールだけを外すと、B が 1 ページ目に入り、C だけが次に送られます。"
+    ],
+    "ko": [
+      "PDF로 페이지 나누기 재현하기",
+      "빈 문서에 다음 예제를 붙여 넣으세요. CSS에서 지정한 용지 크기를 쓰고 배율을 100%로 설정한 뒤 브라우저 머리글과 바닥글을 끕니다. Chromium에서는 위아래에 `10mm`씩 여백을 두면 `80mm`가 남습니다. A가 `40mm`를 차지하므로 총 `60mm`인 B와 C를 함께 놓으려면 새 페이지가 필요합니다.",
+      "PDF에서 페이지가 바뀌는 지점을 보세요. 구역에 `avoid-page`를 지정하면 첫 페이지는 A로 끝나고 두 번째 페이지에 B와 C가 차례로 나옵니다. 구역 규칙만 빼면 B가 첫 페이지에 들어가고 C만 다음 페이지로 넘어갑니다."
+    ],
+    "th": [
+      "ทดลองแบ่งหน้าใน PDF",
+      "วางตัวอย่างนี้ในเอกสารเปล่า ใช้ขนาดกระดาษตาม CSS พิมพ์ที่ 100% และปิดหัวกระดาษกับท้ายกระดาษของเบราว์เซอร์ ใน Chromium เมื่อเว้นขอบบนและล่างด้านละ `10mm` จะเหลือความสูง `80mm` แถว A ใช้ไป `40mm` ส่วน B กับ C ต้องการพื้นที่รวม `60mm` จึงต้องย้ายไปหน้าใหม่หากจะให้อยู่ด้วยกัน",
+      "เปิด PDF ดูรอยต่อระหว่างหน้า เมื่อกำหนด `avoid-page` ให้กลุ่ม หน้าแรกจะจบที่ A ส่วนหน้าสองเริ่มด้วย B ตามด้วย C ลองลบเฉพาะกฎของกลุ่ม แถว B จะอยู่ในหน้าแรกได้และมีเพียง C ที่ขึ้นหน้าใหม่"
+    ],
+    "css": "@page {\n  size: 80mm 100mm;\n  margin: 10mm;\n}\n\nbody {\n  margin: 0;\n  font: 20px system-ui;\n}\n\ndiv {\n  height: 30mm;\n  break-inside: avoid;\n}\n\nmain > div {\n  height: 40mm;\n}\n\nsection {\n  background: #d3e6fc;\n  color: #153451;\n  break-inside: avoid-page;\n}",
+    "html": "<main>\n  <div>A</div>\n  <section>\n    <div>B</div>\n    <div>C</div>\n  </section>\n</main>",
+    "source": "https://www.w3.org/TR/css-page-3/#page-size-prop"
+  },
+  {
+    "id": "limits-of-avoid",
+    "en": [
+      "When the pair still splits",
+      "Add `break-before: page` to C. This forced break wins even with space for the pair on another page. Remove it and try `45mm` per row. The group now needs `90mm` in an `80mm` area. The browser may relax avoidance to let the document continue.",
+      "For an invoice, keep the total and the payment reference together. Let the line items span pages. Print a second copy with long product names and check whether the last amount or a footnote is missing."
+    ],
+    "tw": [
+      "仍然分開時怎麼查",
+      "在 C 加上 `break-before: page`。即使下一頁放得下整組，強制分頁仍優先。移除它，改成每列 `45mm`。現在整組高 `90mm`，可用高度只有 `80mm`。為了繼續排版，瀏覽器可以放寬避免分頁的限制。",
+      "列印請款單時，把總額與付款編號放在同一組，允許明細跨頁。再用較長的品名試印一次，檢查最後一筆金額與註腳是否完整。"
+    ],
+    "cn": [
+      "两行依然分开时怎么查",
+      "给 C 加上 `break-before: page`。即使下一页放得下整组，强制分页仍然优先。去掉它，改成每行 `45mm`。现在整组高 `90mm`，可用高度只有 `80mm`。为了继续排版，浏览器可以放宽避免分页的限制。",
+      "打印账单时，把总额和付款编号放在同一组，允许明细跨页。再用较长的商品名试印一次，检查最后一笔金额和脚注是否完整。"
+    ],
+    "ja": [
+      "それでも分割されるとき",
+      "C に `break-before: page` を加えます。次のページに両方入る場合も、強制改ページが優先されます。これを外し、各行を `45mm` に変えます。高さ `80mm` の領域に `90mm` のグループを置くことになり、ブラウザーは組版を続けるため分割の制限を緩めることができます。",
+      "請求書では合計金額と振込用の識別番号をまとめ、明細は複数ページにまたがってもよいようにします。長い商品名でも試し刷りし、最後の金額や脚注が欠けていないか確かめてください。"
+    ],
+    "ko": [
+      "그래도 나뉠 때 확인할 사항",
+      "C에 `break-before: page`를 추가하세요. 다음 페이지에 둘 다 들어가더라도 강제 페이지 나누기가 우선합니다. 이를 지우고 행 높이를 각각 `45mm`로 바꿔 보세요. 높이 `80mm` 안에 `90mm`짜리 그룹을 넣어야 하므로 브라우저가 배치를 이어 가기 위해 분할 제한을 완화할 수 있습니다.",
+      "청구서에서는 합계와 결제 참조 번호를 한데 묶고 세부 항목은 여러 페이지에 걸칠 수 있게 하세요. 상품명을 길게 써서 다시 인쇄한 뒤 마지막 금액이나 각주가 잘리지 않았는지 확인하세요."
+    ],
+    "th": [
+      "หากสองแถวยังแยกกันอยู่",
+      "ลองเพิ่ม `break-before: page` ให้ C การบังคับขึ้นหน้าใหม่มีผลก่อนแม้หน้าถัดไปจะมีที่พอสำหรับทั้งคู่ จากนั้นลบกฎนี้แล้วเปลี่ยนความสูงของแต่ละแถวเป็น `45mm` กลุ่มจะสูง `90mm` แต่มีพื้นที่เพียง `80mm` เบราว์เซอร์จึงอาจผ่อนเงื่อนไขเพื่อจัดเนื้อหาต่อได้",
+      "สำหรับใบแจ้งหนี้ ให้จัดยอดรวมกับเลขอ้างอิงการชำระเงินไว้ด้วยกันและปล่อยให้รายการสินค้าข้ามหน้าได้ ลองพิมพ์อีกครั้งโดยใช้ชื่อสินค้ายาว ๆ แล้วตรวจว่ายอดเงินรายการสุดท้ายกับเชิงอรรถยังอยู่ครบ"
+    ],
+    "source": "https://www.w3.org/TR/css-break-3/#unforced-breaks"
+  }
+]

@@ -1,0 +1,381 @@
+[
+  {
+    "id": "read-the-curve",
+    "keys": [
+      "0",
+      "24px",
+      "50%",
+      "50% / 25%"
+    ],
+    "en": [
+      "Read the 160 × 80 shape",
+      "All four corners are square. This is the initial value and a useful starting point for comparing the outline of the box with its actual layout bounds.",
+      "Each corner is a quarter circle extending 24px along each edge. The straight section across the top measures `160 - 2 × 24`, or 112px. Each vertical side has 32px of straight line.",
+      "Each corner extends 80px horizontally and 40px vertically. Opposing curves meet halfway along every edge. The four quarters form an ellipse. On a square the two radii would match, giving a circle.",
+      "The slash separates the horizontal and vertical radii. Each corner still reaches 80px across but only 20px down or up. The top and bottom curves meet, while each side has a straight 40px segment."
+    ],
+    "tw": [
+      "看懂 160 × 80 的外形",
+      "四個角都是直角。這是初始值，適合先用來對照盒子的外形和實際排版範圍。",
+      "每個角都是四分之一圓，沿著相鄰兩邊各延伸 24px。上邊的直線長度為 `160 - 2 × 24`，也就是 112px。左右各剩 32px 的直線。",
+      "每個角水平延伸 80px，垂直延伸 40px。兩側的曲線在每條邊的中點相遇，四個角合成橢圓。若盒子是正方形，兩個半徑相同，就會形成圓。",
+      "斜線分開水平和垂直半徑。每個角橫向仍延伸 80px，往下或往上只延伸 20px。頂邊和底邊各自的兩段曲線相接，左右兩邊則各有 40px 直線。"
+    ],
+    "cn": [
+      "看懂 160 × 80 的外形",
+      "四个角都是直角。这是初始值，适合用来对照盒子的外形和实际布局范围。",
+      "每个角都是四分之一圆，沿着相邻两边各延伸 24px。上边的直线长度为 `160 - 2 × 24`，也就是 112px。左右各剩 32px 直线。",
+      "每个角水平延伸 80px，垂直延伸 40px。两侧的曲线在每条边的中点相遇，四个角合成椭圆。如果盒子是正方形，两个半径相等，就会形成圆。",
+      "斜杠分开水平和垂直半径。每个角横向仍延伸 80px，向下或向上只延伸 20px。顶边和底边各自的两段曲线相接，左右两边则各有 40px 直线。"
+    ],
+    "ja": [
+      "160 × 80 の形を読み取る",
+      "四隅が直角になります。初期値で、ボックスの輪郭と実際にレイアウトで占める範囲を比べる出発点になります。",
+      "各角は 4 分の 1 円で、両方の辺に沿って 24px ずつ伸びます。上辺に残る直線は `160 - 2 × 24` で 112px、左右の辺はそれぞれ 32px です。",
+      "各角は横に 80px、縦に 40px 伸びます。両側からの曲線が各辺の中央で出会い、4 つの角で楕円になります。正方形なら 2 つの半径が同じになり、円になります。",
+      "スラッシュで横と縦の半径を分けます。横に 80px 伸びるのは同じですが、上下には 20px だけ伸びます。上辺と下辺ではそれぞれ両端の曲線がつながり、左右には 40px ずつ直線が残ります。"
+    ],
+    "ko": [
+      "160 × 80 도형 읽기",
+      "네 모서리가 직각이 됩니다. 초깃값으로, 상자의 윤곽과 레이아웃에서 실제로 차지하는 범위를 비교할 때 출발점으로 쓰기 좋습니다.",
+      "각 모서리는 두 변을 따라 24px씩 뻗는 4분원입니다. 위쪽에 남는 직선은 `160 - 2 × 24`, 즉 112px입니다. 양옆에는 직선이 32px씩 남습니다.",
+      "각 모서리는 가로로 80px, 세로로 40px 뻗습니다. 양쪽 곡선이 각 변 중앙에서 만나 네 조각이 타원을 이룹니다. 정사각형에서는 두 반지름이 같으므로 원이 됩니다.",
+      "빗금으로 가로와 세로 반지름을 나눕니다. 가로로는 여전히 80px이지만 위아래로는 20px만 뻗습니다. 위쪽과 아래쪽은 각각 두 곡선이 만나고 양옆에는 직선이 40px씩 남습니다."
+    ],
+    "th": [
+      "อ่านรูปทรงขนาด 160 × 80",
+      "ทั้งสี่มุมเป็นมุมฉาก ค่านี้เป็นค่าเริ่มต้นและใช้เป็นจุดตั้งต้นเพื่อเทียบเส้นรอบรูปกับขอบเขตกล่องที่ใช้จัดวางจริง",
+      "แต่ละมุมเป็นส่วนโค้งหนึ่งในสี่ของวงกลม ยาวตามขอบทั้งสองด้านด้านละ 24px ขอบบนเหลือเส้นตรง `160 - 2 × 24` หรือ 112px ส่วนด้านซ้ายและขวาเหลือเส้นตรงด้านละ 32px",
+      "แต่ละมุมกินพื้นที่แนวนอน 80px และแนวตั้ง 40px ส่วนโค้งจากสองฝั่งพบกันที่กึ่งกลางของทุกด้าน รวมเป็นวงรี หากกล่องเป็นสี่เหลี่ยมจัตุรัส รัศมีทั้งสองจะเท่ากันและได้วงกลม",
+      "เครื่องหมายทับแยกรัศมีแนวนอนกับแนวตั้ง แต่ละมุมยังกินพื้นที่แนวนอน 80px แต่ขึ้นหรือลงเพียง 20px ส่วนโค้งบนขอบบนและขอบล่างแต่ละคู่จะมาบรรจบกัน ส่วนขอบด้านข้างเหลือเส้นตรงด้านละ 40px"
+    ]
+  },
+  {
+    "id": "map-the-corners",
+    "en": [
+      "Assign corners clockwise",
+      "Read four values from the top left, then top right, bottom right and bottom left. Two values assign opposite pairs. With `24px 8px`, the top left and bottom right get 24px. The other diagonal gets 8px. Three values leave the bottom left matching the top right.",
+      "For an arch with square feet, write `24px 24px 0 0`. The two-value shortcut `24px 0` would round opposite corners. These positions are physical. When a callout needs its leading corner to change sides in a right-to-left layout, set `border-start-start-radius` for that corner.",
+      "A single-corner property has a different two-value syntax. In `border-top-left-radius: 24px 8px`, both lengths apply to that one corner. The first is horizontal, the second vertical. If either is zero the corner is square."
+    ],
+    "tw": [
+      "順時針指定四個角",
+      "四個值從左上開始，依序是右上、右下和左下。兩個值則各管一對對角。`24px 8px` 讓左上和右下取 24px，另一對對角取 8px。三個值會讓左下沿用右上的設定。",
+      "拱頂的底部要保留直角，請寫 `24px 24px 0 0`。縮成兩個值 `24px 0` 反而會讓一對對角變圓。這些位置是實體方位。若提示框的起始角需要在由右向左的版面中換邊，請針對這個角設定 `border-start-start-radius`。",
+      "單一角落屬性的雙值寫法不同。`border-top-left-radius: 24px 8px` 中兩個長度都用在左上角，第一個是水平半徑，第二個是垂直半徑。其中一個為零就會變成直角。"
+    ],
+    "cn": [
+      "顺时针指定四个角",
+      "四个值从左上开始，依次为右上、右下和左下。两个值各管一对对角。`24px 8px` 让左上和右下取 24px，另一对对角取 8px。三个值会让左下沿用右上的设置。",
+      "拱形顶部的底边要保留直角，请写 `24px 24px 0 0`。缩成两个值 `24px 0` 反而会让一对对角变圆。这些位置是物理方位。如果提示框的起始角需要在从右向左的布局中换边，请针对这个角设置 `border-start-start-radius`。",
+      "单个角的属性有不同的双值写法。`border-top-left-radius: 24px 8px` 中两个长度都用在左上角，第一个是水平半径，第二个是垂直半径。其中一个为零就会变成直角。"
+    ],
+    "ja": [
+      "左上から時計回りに割り当てる",
+      "4 つの値は左上、右上、右下、左下の順です。2 つなら対角の組に割り当てます。`24px 8px` では左上と右下が 24px、もう一組が 8px になります。3 つなら左下は右上と同じです。",
+      "下の角を直角にしたアーチには `24px 24px 0 0` と書きます。`24px 0` と 2 つに縮めると対角が丸くなります。これは物理的な位置です。右から左のレイアウトで注記の始端の角を反対側に移すには、その角に `border-start-start-radius` を指定します。",
+      "角を 1 つ指定するプロパティでは、値を 2 つ書く意味が変わります。`border-top-left-radius: 24px 8px` の長さは両方とも左上の角に使います。最初が横、次が縦の半径です。どちらかがゼロなら直角になります。"
+    ],
+    "ko": [
+      "시계 방향으로 모서리 지정하기",
+      "값 네 개는 왼쪽 위, 오른쪽 위, 오른쪽 아래, 왼쪽 아래 순입니다. 두 값은 마주 보는 모서리 한 쌍씩을 정합니다. `24px 8px`이면 왼쪽 위와 오른쪽 아래가 24px, 나머지 두 모서리가 8px이 됩니다. 값이 세 개라면 왼쪽 아래가 오른쪽 위를 따릅니다.",
+      "밑부분이 직각인 아치에는 `24px 24px 0 0`을 쓰세요. `24px 0`으로 줄이면 대각선 방향의 두 모서리가 둥글어집니다. 이 순서는 물리적 위치 기준입니다. 오른쪽에서 왼쪽으로 읽는 레이아웃에서 도움말의 시작 모서리를 반대쪽으로 옮기려면 그 모서리에 `border-start-start-radius`를 쓰세요.",
+      "한 모서리용 속성은 값 두 개의 의미가 다릅니다. `border-top-left-radius: 24px 8px`에서는 두 길이가 모두 왼쪽 위 모서리에 적용됩니다. 첫 값은 가로, 둘째 값은 세로 반지름입니다. 어느 쪽이든 0이면 직각이 됩니다."
+    ],
+    "th": [
+      "กำหนดมุมตามเข็มนาฬิกา",
+      "อ่านค่าสี่ตัวจากซ้ายบน ขวาบน ขวาล่าง แล้วซ้ายล่าง หากมีสองค่า แต่ละค่าคุมมุมคู่ทแยง เมื่อใช้ `24px 8px` มุมซ้ายบนกับขวาล่างได้ 24px อีกคู่ได้ 8px หากมีสามค่า มุมซ้ายล่างจะใช้ค่าเดียวกับขวาบน",
+      "ถ้าต้องการยอดโค้งแต่ฐานเป็นมุมฉาก ให้เขียน `24px 24px 0 0` การย่อเหลือ `24px 0` จะทำให้มุมทแยงมนแทน ตำแหน่งเหล่านี้อิงด้านจริง หากต้องการให้มุมต้นข้อความของกล่องคำอธิบายสลับด้านเมื่อเขียนจากขวาไปซ้าย ให้ใช้ `border-start-start-radius` กับมุมนั้น",
+      "พร็อพเพอร์ตีของมุมเดียวใช้สองค่าต่างออกไป ใน `border-top-left-radius: 24px 8px` ความยาวทั้งสองใช้กับมุมซ้ายบน ค่าที่หนึ่งคือรัศมีแนวนอน ค่าที่สองคือแนวตั้ง หากตัวใดตัวหนึ่งเป็นศูนย์ มุมนั้นจะเป็นมุมฉาก"
+    ]
+  },
+  {
+    "id": "asymmetric-oval",
+    "en": [
+      "Shape a curved header with the slash",
+      "To bow the bottom edge of a banner, keep both top corners square and give the bottom pair a wide, shallow curve. In `0 0 50% 50% / 0 0 24px 24px`, the four values before the slash set horizontal radii. The four after it set vertical radii in the same order.",
+      "At a banner width of 320px each bottom curve reaches 160px toward the center. At 640px it reaches 320px. The dip remains 24px deep in both cases, so you can reserve space with a constant bottom padding.",
+      "Master CSS uses underscores for spaces. For the example’s simpler two-axis shape use `(border-radius:50%_/_25%)`. Use `r(24)` for a matching 24px radius on both axes."
+    ],
+    "tw": [
+      "用斜線做出弧形頁首",
+      "要讓橫幅下緣拱成弧線，保留上面兩個直角，下面兩個角設定寬而淺的曲線。`0 0 50% 50% / 0 0 24px 24px` 在斜線前用四個值設定水平半徑，後面四個值依相同順序設定垂直半徑。",
+      "橫幅寬 320px 時，每段底部曲線往中央延伸 160px。寬度增為 640px 時，各延伸 320px。兩種情況的弧線深度都是 24px，因此可以用固定的底部內距預留空間。",
+      "Master CSS 用底線表示空格。範例中比較簡單的雙軸形狀可以用 `(border-radius:50%_/_25%)`。兩個方向都要 24px 時則用 `r(24)`。"
+    ],
+    "cn": [
+      "用斜杠做出弧形页头",
+      "要让横幅下边缘弯成弧线，保留上面两个直角，下面两个角设置宽而浅的曲线。`0 0 50% 50% / 0 0 24px 24px` 在斜杠前用四个值设置水平半径，后面四个值按相同顺序设置垂直半径。",
+      "横幅宽 320px 时，每段底部曲线向中央延伸 160px。宽度增至 640px 时，各延伸 320px。两种情况下弧线深度都是 24px，因此可以用固定的底部内边距预留空间。",
+      "Master CSS 用下划线表示空格。示例中比较简单的双轴形状可以用 `(border-radius:50%_/_25%)`。两个方向都要 24px 时则用 `r(24)`。"
+    ],
+    "ja": [
+      "スラッシュでヘッダーの下辺を曲げる",
+      "バナーの下辺を弓形にするには、上の 2 つの角を直角にし、下の 2 つを浅く幅広い曲線にします。`0 0 50% 50% / 0 0 24px 24px` ではスラッシュの前の 4 つが横の半径、後ろの 4 つが同じ順で縦の半径です。",
+      "バナーの幅が 320px なら下の曲線は左右から中央に向かって各 160px 伸び、640px なら各 320px 伸びます。どちらも曲線の深さは 24px なので、下のパディングを一定にして空間を確保できます。",
+      "Master CSS では空白をアンダースコアで表します。例のシンプルな 2 軸の形には `(border-radius:50%_/_25%)` を使います。両軸とも半径 24px なら `r(24)` です。"
+    ],
+    "ko": [
+      "빗금으로 머리글 아래쪽에 곡선 만들기",
+      "배너 아래쪽을 활처럼 휘려면 위 두 모서리를 직각으로 두고 아래 두 모서리에 넓고 얕은 곡선을 줍니다. `0 0 50% 50% / 0 0 24px 24px`에서 빗금 앞 네 값은 가로 반지름이고 뒤 네 값은 같은 순서로 세로 반지름입니다.",
+      "배너 너비가 320px이면 아래쪽 곡선은 가운데로 160px씩 뻗습니다. 너비가 640px이면 320px씩 뻗습니다. 두 경우 모두 곡선 깊이는 24px이므로 아래쪽 패딩을 일정하게 두어 공간을 확보할 수 있습니다.",
+      "Master CSS는 공백을 밑줄로 표시합니다. 예제의 더 단순한 두 축 모양에는 `(border-radius:50%_/_25%)`를 쓰세요. 두 축의 반지름이 모두 24px이라면 `r(24)`를 씁니다."
+    ],
+    "th": [
+      "ใช้เครื่องหมายทับทำส่วนหัวโค้ง",
+      "หากต้องการให้ขอบล่างของแบนเนอร์โค้ง ให้มุมบนทั้งสองเป็นมุมฉากแล้วทำมุมล่างให้โค้งกว้างและตื้น ใน `0 0 50% 50% / 0 0 24px 24px` สี่ค่าก่อนเครื่องหมายทับกำหนดรัศมีแนวนอน ส่วนสี่ค่าหลังเครื่องหมายทับกำหนดรัศมีแนวตั้งตามลำดับเดียวกัน",
+      "เมื่อแบนเนอร์กว้าง 320px ส่วนโค้งด้านล่างแต่ละฝั่งยื่นเข้ากลาง 160px เมื่อกว้าง 640px จะยื่นข้างละ 320px ส่วนโค้งลึก 24px เท่ากันทั้งสองขนาด จึงกันที่ไว้ด้วยระยะห่างด้านในส่วนล่างที่คงที่ได้",
+      "Master CSS ใช้ขีดล่างแทนช่องว่าง หากต้องการรูปทรงสองแกนแบบเรียบง่ายในตัวอย่างให้ใช้ `(border-radius:50%_/_25%)` หากต้องการรัศมี 24px ทั้งสองแกนให้ใช้ `r(24)`"
+    ],
+    "css": ".banner {\n  background: #15516c;\n  color: white;\n  border-radius: 0 0 50% 50% / 0 0 24px 24px;\n  padding: 1rem 1rem calc(1rem + 24px);\n  text-align: center;\n}",
+    "html": "<header class=\"banner\">12 / 24</header>",
+    "classes": "(border-radius:50%_/_25%)"
+  },
+  {
+    "id": "overlap-reduction",
+    "en": [
+      "Why a small corner shrinks with a large one",
+      "Try `72px 24px 24px 24px` on the 160 × 80 box. The left edge needs 72px for the top curve and 24px for the bottom curve, a total of 96px. The available height is only 80px. The other three edges have room.",
+      "The browser finds the tightest fit and applies the same reduction to all radii. Here that factor is `80 / 96`, or five sixths. The large corner becomes 60px. Each small corner becomes 20px, including the two on the right.",
+      "Developer tools can still show the declared 72px and 24px values. Increase only the box height to 96px. The right corners grow back to 24px even though none of their declarations changed. This is why a compact card and a tall card can look different with the same rule."
+    ],
+    "tw": [
+      "為何小圓角也跟著大圓角縮小",
+      "在 160 × 80 的盒子上試試 `72px 24px 24px 24px`。左邊的上方曲線需要 72px，下方曲線需要 24px，合計 96px，可用高度卻只有 80px。其他三邊都放得下。",
+      "瀏覽器會找出空間最吃緊的一邊，將所有半徑按相同比例縮小。這裡的比例是 `80 / 96`，也就是六分之五。大圓角變成 60px，每個小圓角都變成 20px，包括右邊的兩個。",
+      "開發者工具仍可能顯示宣告的 72px 和 24px。只把盒子高度增為 96px。右邊的圓角會回到 24px，即使它們的宣告完全沒變。這就是同一條規則用在矮卡片和高卡片上，外觀可能不同的原因。"
+    ],
+    "cn": [
+      "为什么小圆角也跟着大圆角缩小",
+      "在 160 × 80 的盒子上试试 `72px 24px 24px 24px`。左边的上方曲线需要 72px，下方曲线需要 24px，合计 96px，可用高度却只有 80px。其他三边都放得下。",
+      "浏览器会找出空间最紧张的一边，将所有半径按相同比例缩小。这里的比例是 `80 / 96`，也就是六分之五。大圆角变成 60px，每个小圆角都变成 20px，包括右边的两个。",
+      "开发者工具仍可能显示声明的 72px 和 24px。只把盒子高度增至 96px。右边的圆角会恢复到 24px，即使它们的声明完全没变。这就是同一条规则用在矮卡片和高卡片上，外观可能不同的原因。"
+    ],
+    "ja": [
+      "大きな角と一緒に小さな角も縮む理由",
+      "160 × 80 のボックスで `72px 24px 24px 24px` を試します。左辺の上の曲線が 72px、下の曲線が 24px で合計 96px 必要ですが、高さは 80px しかありません。他の 3 辺は収まります。",
+      "ブラウザーは最も余裕のない辺に合わせてすべての半径を同じ比率で縮めます。ここでは `80 / 96`、つまり 6 分の 5 です。大きな角は 60px、小さな角は右側の 2 つも含めて各 20px になります。",
+      "開発者ツールには指定した 72px と 24px が表示されることがあります。高さだけを 96px にしてみます。宣言を変えていないのに右側の角も 24px に戻ります。同じルールでも背の低いカードと高いカードで見え方が違うのはこのためです。"
+    ],
+    "ko": [
+      "큰 모서리를 줄일 때 작은 모서리도 줄어드는 이유",
+      "160 × 80 상자에 `72px 24px 24px 24px`을 적용하세요. 왼쪽 변에서 위쪽 곡선은 72px, 아래쪽 곡선은 24px로 총 96px이 필요합니다. 쓸 수 있는 높이는 80px뿐이지만 나머지 세 변은 충분합니다.",
+      "브라우저는 가장 빠듯한 변에 맞춰 모든 반지름을 같은 비율로 줄입니다. 여기서는 `80 / 96`, 즉 6분의 5입니다. 큰 모서리는 60px이 됩니다. 오른쪽 두 개를 포함해 작은 모서리도 모두 20px로 줄어듭니다.",
+      "개발자 도구에는 선언한 72px과 24px이 그대로 보일 수 있습니다. 상자 높이만 96px로 늘려 보세요. 선언을 바꾸지 않아도 오른쪽 모서리가 24px로 돌아옵니다. 같은 규칙을 사용해도 낮은 카드와 높은 카드가 다르게 보일 수 있는 이유입니다."
+    ],
+    "th": [
+      "ทำไมมุมเล็กจึงหดตามมุมใหญ่",
+      "ลองใช้ `72px 24px 24px 24px` กับกล่อง 160 × 80 ขอบซ้ายต้องใช้พื้นที่ 72px สำหรับโค้งบนและ 24px สำหรับโค้งล่าง รวม 96px แต่มีความสูงเพียง 80px อีกสามด้านมีพื้นที่พอ",
+      "เบราว์เซอร์หาด้านที่มีพื้นที่จำกัดที่สุดแล้วลดรัศมีทั้งหมดด้วยสัดส่วนเดียวกัน ในกรณีนี้คือ `80 / 96` หรือห้าในหก มุมใหญ่เหลือ 60px มุมเล็กทุกมุมเหลือ 20px รวมถึงสองมุมทางขวา",
+      "เครื่องมือสำหรับนักพัฒนาอาจยังแสดงค่าที่ประกาศไว้เป็น 72px และ 24px ลองเพิ่มเฉพาะความสูงกล่องเป็น 96px มุมขวาจะกลับเป็น 24px แม้ไม่ได้แก้การประกาศของมุมนั้นเลย นี่คือเหตุผลที่การ์ดเตี้ยกับการ์ดสูงอาจดูต่างกันแม้ใช้กฎเดียวกัน"
+    ],
+    "source": "https://drafts.csswg.org/css-backgrounds/#corner-overlap"
+  },
+  {
+    "id": "circles-and-capsules",
+    "en": [
+      "Choose a circle or a pill",
+      "For a circular avatar, first produce a square border box. The example sets one size and gets the other from `aspect-ratio: 1`. Equal padding and border on every side preserve the proportions. With `border-radius: 50%` each radius then measures half the same side. If a portrait looks oval, measure the final box after flex sizing and inspect any unequal padding.",
+      "For a label that expands to fit its text, use a large length. On a 160 × 80 box, `9999px` is reduced to 40px in both axes. You get two semicircular ends and an 80px straight section across the top. The 50% ellipse has no straight section there.",
+      "In Master CSS, combine `(aspect-ratio:1)` and `(border-radius:50%)` with a chosen width for the avatar. For the label, `pill` supplies a large radius that adapts when the text wraps."
+    ],
+    "tw": [
+      "選擇圓形或膠囊形",
+      "要做圓形頭像，先讓邊框盒成為正方形。範例指定一邊的尺寸，另一邊由 `aspect-ratio: 1` 算出。四邊的內距和框線保持一致，就能維持比例。指定 `border-radius: 50%` 時，兩個半徑都是同一邊長的一半。頭像若變成橢圓，請量測 Flexbox 排版完成後的盒子，並檢查內距是否對稱。",
+      "標籤若要隨文字加寬，可以用很大的長度。160 × 80 的盒子會把 `9999px` 在兩個方向都縮成 40px。兩端是半圓，上緣中間有 80px 的直線。50% 的橢圓在這裡沒有直線。",
+      "使用 Master CSS 時，頭像可以搭配適當寬度、`(aspect-ratio:1)` 和 `(border-radius:50%)`。標籤用 `pill` 就能得到大半徑，換行時也會隨尺寸調整。"
+    ],
+    "cn": [
+      "选择圆形或胶囊形",
+      "要做圆形头像，先让边框盒成为正方形。示例指定一边的尺寸，另一边由 `aspect-ratio: 1` 算出。四边的内边距和边框保持一致，就能维持比例。指定 `border-radius: 50%` 时，两个半径都是同一边长的一半。头像如果变成椭圆，请测量弹性布局完成后的盒子，并检查内边距是否对称。",
+      "标签如果要随文字加宽，可以用很大的长度。160 × 80 的盒子会把 `9999px` 在两个方向都缩成 40px。两端是半圆，上边中间有 80px 的直线。50% 的椭圆在这里没有直线。",
+      "使用 Master CSS 时，头像可以搭配适当宽度、`(aspect-ratio:1)` 和 `(border-radius:50%)`。标签用 `pill` 就能得到大半径，换行时也会随尺寸调整。"
+    ],
+    "ja": [
+      "円とカプセル形を使い分ける",
+      "丸いアバターにはまず正方形のボーダーボックスを用意します。例では一辺を指定し、もう一辺を `aspect-ratio: 1` で求めます。四辺のパディングと線の太さを揃えると比率が保たれます。`border-radius: 50%` にすると両方の半径が同じ辺の半分になります。楕円になったらフレックス配置後の実寸を測り、パディングに差がないか確認します。",
+      "文字に合わせて伸びるラベルには大きな長さを使います。160 × 80 のボックスでは `9999px` が縦横とも 40px に縮みます。両端が半円になり、上辺に 80px の直線が残ります。50% の楕円ではここに直線がありません。",
+      "Master CSS のアバターでは幅を決めて `(aspect-ratio:1)` と `(border-radius:50%)` を組み合わせます。ラベルには `pill` を使うと、文字の折り返しにも追従する大きな半径を指定できます。"
+    ],
+    "ko": [
+      "원과 알약 모양 고르기",
+      "원형 아바타에는 먼저 정사각형 테두리 상자가 필요합니다. 예제는 한 변을 지정하고 다른 변은 `aspect-ratio: 1`로 구합니다. 네 변의 패딩과 테두리를 같게 하면 비율이 유지됩니다. `border-radius: 50%`를 주면 두 반지름은 같은 변 길이의 절반입니다. 아바타가 타원이라면 플렉스 배치 후 상자의 실제 크기와 패딩이 균일한지 확인하세요.",
+      "텍스트에 맞춰 늘어나는 레이블에는 큰 길이를 쓰세요. 160 × 80 상자에서 `9999px`은 두 축 모두 40px로 줄어듭니다. 양 끝이 반원이 되고 위쪽에는 80px의 직선이 남습니다. 50% 타원에는 이 직선이 없습니다.",
+      "Master CSS에서 아바타에 원하는 너비를 주고 `(aspect-ratio:1)`과 `(border-radius:50%)`를 조합하세요. 레이블에 `pill`을 쓰면 텍스트가 줄바꿈되어도 크기에 맞춰지는 큰 반지름을 얻습니다."
+    ],
+    "th": [
+      "เลือกวงกลมหรือทรงแคปซูล",
+      "หากต้องการรูปประจำตัววงกลม ให้ทำกล่องรวมขอบเป็นสี่เหลี่ยมจัตุรัสก่อน ตัวอย่างกำหนดด้านหนึ่งแล้วคำนวณอีกด้านด้วย `aspect-ratio: 1` ระยะห่างด้านในและเส้นขอบที่เท่ากันทุกด้านช่วยรักษาสัดส่วน เมื่อตั้ง `border-radius: 50%` รัศมีทั้งสองจะเท่ากับครึ่งหนึ่งของด้านเดียวกัน หากรูปออกมาเป็นวงรี ให้วัดขนาดกล่องจริงหลังจัดวางแบบเฟล็กซ์และตรวจว่าระยะห่างด้านในแต่ละด้านต่างกันหรือไม่",
+      "ป้ายที่ขยายตามข้อความใช้ค่าความยาวมาก ๆ ได้ ในกล่อง 160 × 80 ค่า `9999px` จะลดเหลือ 40px ทั้งสองแกน ปลายทั้งสองเป็นครึ่งวงกลมและขอบบนมีช่วงตรง 80px ส่วนวงรีจากค่า 50% ไม่มีช่วงตรงนี้",
+      "ใน Master CSS กำหนดความกว้างรูปประจำตัวตามต้องการแล้วใช้ `(aspect-ratio:1)` กับ `(border-radius:50%)` สำหรับป้าย ใช้ `pill` เพื่อให้ได้รัศมีขนาดใหญ่ที่ปรับตามเมื่อข้อความขึ้นบรรทัดใหม่"
+    ],
+    "css": ".avatar, .tag {\n  display: inline-grid;\n  place-items: center;\n  background: #d2e8fa;\n  color: #163454;\n}\n\n.avatar {\n  width: 4rem;\n  aspect-ratio: 1;\n  border-radius: 50%;\n}\n\n.tag {\n  padding: .5rem 1.25rem;\n  border-radius: 9999px;\n}",
+    "html": "<span class=\"avatar\">AJ</span>\n<span class=\"tag\">CSS 2026</span>",
+    "classes": "(aspect-ratio:1) (border-radius:50%) pill"
+  },
+  {
+    "id": "nest-the-radii",
+    "en": [
+      "Align a panel and its inset surface",
+      "Giving a parent and child identical radii can produce an uneven gap around the corner. For concentric circles, measure how far the child’s outer edge sits inside the parent’s outer edge. Subtract that inset from the parent’s radius. This works when the inset is equal on both sides of the corner and the radii fit.",
+      "Consider a panel with a 24px outer radius, 4px border and 8px padding. The padding edge curves at 20px. A child flush with the content edge sits 12px inside the panel. Its matching radius is `24 - 4 - 8`, or 12px. If the subtraction goes below zero, use zero.",
+      "The custom properties in this example keep the relationship intact. Change `--gap` to 16px and the inner radius falls to 4px. Compare that with `border-radius: inherit` on the child, which copies the full outer value."
+    ],
+    "tw": [
+      "讓面板與內層表面的圓弧對齊",
+      "父子元素若用相同的半徑，角落的間距可能看起來不均勻。要讓圓弧同心，先量出子元素外緣比父元素外緣往內縮多少，再從父元素半徑扣除這段距離。這個算法適用於角落兩側內縮相同、半徑也放得下的情況。",
+      "假設面板外半徑為 24px，框線 4px、內距 8px。內距區的外緣半徑為 20px。子元素貼齊內容區時，離面板外緣 12px。配對的半徑是 `24 - 4 - 8`，也就是 12px。若扣完小於零，就取零。",
+      "範例用自訂屬性維持這個關係。把 `--gap` 改成 16px，內層半徑就會降為 4px。再試試讓子元素使用 `border-radius: inherit`，觀察完整複製外層數值後的差別。"
+    ],
+    "cn": [
+      "让面板和内层表面的圆弧对齐",
+      "父子元素如果用相同的半径，角落的间距可能显得不均匀。要让圆弧同心，先量出子元素外缘比父元素外缘向内缩多少，再从父元素半径扣除这段距离。这个算法适用于角落两侧内缩相同、半径也放得下的情况。",
+      "假设面板外半径为 24px，边框 4px、内边距 8px。内边距区域的外缘半径为 20px。子元素贴齐内容区时，离面板外缘 12px。匹配的半径为 `24 - 4 - 8`，也就是 12px。如果扣完小于零，就取零。",
+      "示例用自定义属性维持这个关系。把 `--gap` 改为 16px，内层半径就会降为 4px。再试试让子元素使用 `border-radius: inherit`，观察完整复制外层数值后的差别。"
+    ],
+    "ja": [
+      "外枠と内側の面の曲線を揃える",
+      "親と子に同じ半径を指定すると角の隙間が不均一に見えることがあります。同心円にするには、親の外端から子の外端がどれだけ内側にあるかを測り、親の半径から引きます。角を挟む 2 辺で内側に入る量が等しく、半径が収まる場合の計算です。",
+      "外側の半径が 24px、境界線が 4px、パディングが 8px のパネルを考えます。パディングの外端の半径は 20px です。コンテンツの端に揃えた子は外側から 12px の位置にあります。対応する半径は `24 - 4 - 8` で 12px です。負になったらゼロにします。",
+      "例ではカスタムプロパティでこの関係を保ちます。`--gap` を 16px にすると内側の半径は 4px になります。子に `border-radius: inherit` を指定して外側の値をそのまま使った場合と比べます。"
+    ],
+    "ko": [
+      "패널과 안쪽 표면의 곡선 맞추기",
+      "부모와 자식의 반지름이 같으면 모서리 간격이 고르지 않아 보일 수 있습니다. 두 원의 중심을 맞추려면 자식의 바깥 가장자리가 부모의 바깥 가장자리에서 얼마나 들어가는지 재고 그만큼 부모 반지름에서 빼세요. 모서리 양쪽에서 들어간 거리가 같고 반지름이 충분히 들어갈 때 쓰는 계산입니다.",
+      "패널의 바깥 반지름이 24px, 테두리가 4px, 패딩이 8px이라고 합시다. 패딩 가장자리의 반지름은 20px입니다. 콘텐츠 가장자리에 맞닿은 자식은 바깥에서 12px 안쪽입니다. 맞는 반지름은 `24 - 4 - 8`, 즉 12px입니다. 계산 결과가 음수라면 0을 사용하세요.",
+      "예제는 사용자 지정 속성으로 이 관계를 유지합니다. `--gap`을 16px로 바꾸면 안쪽 반지름이 4px이 됩니다. 자식에 `border-radius: inherit`를 써서 바깥 값을 그대로 복사한 경우와 비교하세요."
+    ],
+    "th": [
+      "จัดส่วนโค้งของแผงกับพื้นผิวด้านในให้เข้ากัน",
+      "การให้กล่องแม่และลูกใช้รัศมีเท่ากันอาจทำให้ช่องตรงมุมดูกว้างไม่สม่ำเสมอ หากต้องการให้ส่วนโค้งมีศูนย์กลางเดียวกัน ให้วัดว่าขอบนอกของลูกอยู่ลึกจากขอบนอกของแม่เท่าไรแล้วลบออกจากรัศมีของแม่ วิธีนี้ใช้เมื่อระยะร่นสองด้านของมุมเท่ากันและมีที่พอสำหรับรัศมี",
+      "สมมติแผงมีรัศมีนอก 24px เส้นขอบ 4px และระยะห่างด้านใน 8px ขอบนอกของพื้นที่ระยะห่างด้านในมีรัศมี 20px ลูกที่ชิดขอบเนื้อหาอยู่ลึกเข้าไป 12px รัศมีที่พอดีคือ `24 - 4 - 8` หรือ 12px ถ้าลบแล้วติดลบให้ใช้ศูนย์",
+      "ตัวอย่างนี้ใช้คัสตอมพร็อพเพอร์ตีเพื่อรักษาความสัมพันธ์ ลองเปลี่ยน `--gap` เป็น 16px รัศมีด้านในจะเหลือ 4px เทียบกับการใช้ `border-radius: inherit` บนลูกซึ่งคัดลอกค่าเต็มจากด้านนอก"
+    ],
+    "css": ".panel {\n  --corner: 24px;\n  --line: 4px;\n  --gap: 8px;\n  border: var(--line) solid #366688;\n  border-radius: var(--corner);\n  padding: var(--gap);\n}\n\n.surface {\n  background: #b9ddee;\n  min-height: 6rem;\n  border-radius: max(\n    0px, var(--corner) - var(--line) - var(--gap)\n  );\n}",
+    "html": "<div class=\"panel\">\n  <div class=\"surface\"></div>\n</div>",
+    "source": "https://drafts.csswg.org/css-backgrounds/#corner-shaping"
+  },
+  {
+    "id": "contain-the-cover",
+    "en": [
+      "Stop a cover from spilling over the corners",
+      "The card’s own background follows its rounded corners. A child with its own background paints a separate box. Give the child a bright color and temporarily hide it in developer tools. If the card’s curve reappears, you have found which layer needs attention.",
+      "For a cover flush with the top of a borderless card, inherit only the top two radii. The lower corners of the cover meet the caption along a straight line. An image can take the same two properties directly. Set it to `display: block` to avoid the extra baseline gap under an inline image.",
+      "If several layers need the same clip, put `overflow: clip` on a rounded wrapper around those layers. Keep a menu or a floating action button outside that wrapper. Otherwise part of the control or its keyboard focus indicator can be cut off too."
+    ],
+    "tw": [
+      "避免封面蓋住圓角",
+      "卡片本身的背景會配合圓角彎曲。子元素若有自己的背景，就會另外畫一個盒子。先把子元素改成鮮豔的顏色，再用開發者工具暫時隱藏它。卡片的圓弧若重新出現，就找到該處理的圖層了。",
+      "封面若貼齊無框線卡片的頂端，只繼承上面兩個角的半徑。封面下方兩角與圖說之間會維持一條直線。圖片本身也可以直接套用這兩個屬性。設成 `display: block`，就能避免行內圖片下方的基線空隙。",
+      "多個圖層需要同樣的裁切範圍時，用圓角容器包住這幾層，再設定 `overflow: clip`。選單或浮動操作按鈕要放在容器之外，否則控制項的一部分或鍵盤焦點指示也可能被裁掉。"
+    ],
+    "cn": [
+      "避免封面盖住圆角",
+      "卡片本身的背景会配合圆角弯曲。子元素如果有自己的背景，就会另外绘制一个盒子。先把子元素改成鲜艳的颜色，再用开发者工具暂时隐藏它。如果卡片的圆弧重新出现，就找到了需要处理的图层。",
+      "封面如果贴齐无边框卡片的顶端，只继承上面两个角的半径。封面下方两角与图注之间会保持一条直线。图片本身也可以直接应用这两个属性。设为 `display: block`，就能避免行内图片下方的基线空隙。",
+      "多个图层需要同样的裁剪范围时，用圆角容器包住这几层，再设置 `overflow: clip`。菜单或浮动操作按钮要放在容器之外，否则控件的一部分或键盘焦点指示也可能被裁掉。"
+    ],
+    "ja": [
+      "カバーが角からはみ出すのを防ぐ",
+      "カード自身の背景は角の丸みに沿います。独自の背景を持つ子は別のボックスを描きます。子を目立つ色にしてから、開発者ツールで一時的に隠します。カードの曲線が戻れば、どの層を直すべきか分かります。",
+      "線のないカードの上端にカバーを揃えるなら、上の 2 つの角だけを継承します。カバーとキャプションはまっすぐな境目で接します。画像に直接この 2 つのプロパティを付けても構いません。`display: block` にするとインライン画像の下のベースラインによる余白も防げます。",
+      "複数の層を一緒に切り抜くなら、角を丸めたラッパーでその層を囲んで `overflow: clip` を指定します。メニューやフローティングボタンは外に置きます。中に入れるとコントロールの一部やキーボードのフォーカス表示まで切れることがあります。"
+    ],
+    "ko": [
+      "표지가 둥근 모서리를 덮지 않게 하기",
+      "카드 자체의 배경은 둥근 모서리를 따릅니다. 배경이 따로 있는 자식은 별도의 상자를 그립니다. 자식을 눈에 띄는 색으로 바꾸고 개발자 도구에서 잠시 숨기세요. 카드의 곡선이 다시 보이면 어느 층을 고칠지 알 수 있습니다.",
+      "테두리 없는 카드의 윗부분에 표지를 붙일 때는 위쪽 모서리 두 개의 반지름만 상속하세요. 표지 아래쪽 모서리는 설명과 직선으로 만납니다. 이미지에 두 속성을 직접 지정해도 됩니다. `display: block`을 쓰면 인라인 이미지 아래에 기준선 때문에 생기는 여백도 없앨 수 있습니다.",
+      "여러 층을 함께 잘라야 한다면 둥근 모서리의 컨테이너로 그 부분을 감싸고 `overflow: clip`을 지정하세요. 메뉴나 플로팅 버튼은 컨테이너 바깥에 두세요. 안에 두면 컨트롤 일부나 키보드 포커스 표시도 잘릴 수 있습니다."
+    ],
+    "th": [
+      "ป้องกันภาพปกล้นมุมโค้ง",
+      "พื้นหลังของการ์ดเองโค้งตามมุม แต่องค์ประกอบลูกที่มีพื้นหลังของตัวเองจะวาดอีกกล่องหนึ่ง ลองให้สีสดกับลูกแล้วซ่อนชั่วคราวในเครื่องมือสำหรับนักพัฒนา ถ้าส่วนโค้งของการ์ดกลับมา แสดงว่าพบชั้นที่ต้องแก้แล้ว",
+      "หากภาพปกชิดขอบบนของการ์ดที่ไม่มีเส้นขอบ ให้สืบทอดเฉพาะรัศมีสองมุมบน มุมล่างของปกจะต่อกับคำบรรยายเป็นเส้นตรง รูปภาพใช้พร็อพเพอร์ตีสองตัวนี้โดยตรงได้ ตั้ง `display: block` เพื่อเลี่ยงช่องว่างจากเส้นฐานใต้รูปภาพที่แสดงแบบอินไลน์",
+      "ถ้าหลายชั้นต้องถูกตัดขอบเหมือนกัน ให้ครอบเฉพาะชั้นเหล่านั้นด้วยกล่องมุมมนที่ใช้ `overflow: clip` วางเมนูหรือปุ่มลอยไว้นอกกล่อง ไม่เช่นนั้นบางส่วนของตัวควบคุมหรือเครื่องหมายโฟกัสคีย์บอร์ดอาจถูกตัดไปด้วย"
+    ],
+    "css": ".card {\n  margin: 0;\n  background: #e3edf4;\n  color: #243548;\n  border-radius: 1.25rem;\n}\n\n.cover {\n  height: 6rem;\n  background: linear-gradient(110deg, teal, indigo);\n  border-top-left-radius: inherit;\n  border-top-right-radius: inherit;\n}\n\n.card figcaption {\n  padding: 1rem;\n}",
+    "html": "<figure class=\"card\">\n  <div class=\"cover\"></div>\n  <figcaption>110°</figcaption>\n</figure>",
+    "source": "https://drafts.csswg.org/css-backgrounds/#corner-clipping"
+  },
+  {
+    "id": "test-a-rounded-control",
+    "en": [
+      "Check the clickable area",
+      "A radius changes the part of the box that can receive a pointer hit. Try the 160 × 80 shape with `50%` and test a point 4px from its top and left. That point is inside the rectangular layout bounds but outside the ellipse. Set the radius to `0` and the point belongs to the box again.",
+      "For a small circular icon, put the round artwork inside a larger button with its own padding. The button’s shape determines how much of that padding can be clicked. Keep the icon centered and give the button an accessible name.",
+      "Test a control at the corners, along the middle of an edge and in the center. Then use the keyboard. The focus indicator should still identify the whole control against its surroundings."
+    ],
+    "tw": [
+      "檢查能點擊的範圍",
+      "圓角會改變盒子能接收指標操作的區域。把 160 × 80 的形狀設為 `50%`，測試距離上緣、左緣各 4px 的位置。這個點在排版的矩形範圍內，卻在橢圓外。把半徑設為 `0`，這個點又屬於盒子。",
+      "小型圓形圖示可以放進較大的按鈕，讓按鈕本身有內距。按鈕的外形決定這些內距有多少可以點擊。讓圖示置中，也替按鈕提供無障礙名稱。",
+      "分別在控制項的角落、邊線中點和中央測試，再使用鍵盤操作。焦點指示仍應讓人從周圍環境中辨識出完整的控制項。"
+    ],
+    "cn": [
+      "检查可点击的范围",
+      "圆角会改变盒子能接收指针操作的区域。把 160 × 80 的形状设为 `50%`，测试距上边、左边各 4px 的位置。这个点在布局的矩形范围内，却在椭圆外。把半径设为 `0`，这个点又属于盒子。",
+      "小型圆形图标可以放进较大的按钮，让按钮本身有内边距。按钮的外形决定这些内边距有多少可以点击。让图标居中，也为按钮提供无障碍名称。",
+      "分别在控件的角落、边线中点和中央测试，再使用键盘操作。焦点指示仍应让人从周围环境中辨认出完整的控件。"
+    ],
+    "ja": [
+      "クリックできる範囲を確認する",
+      "角の丸みはポインター操作を受け付ける範囲に影響します。160 × 80 の形を `50%` にして、上端と左端から各 4px の点を試します。その点はレイアウトの長方形の内側でも楕円の外です。半径を `0` にすると再びボックスの一部になります。",
+      "小さい丸いアイコンは、パディングのある大きめのボタンの中に置きます。パディングのどこまでクリックできるかはボタン自体の形で決まります。アイコンを中央に揃え、ボタンにはアクセシブルな名前を付けます。",
+      "コントロールの角、辺の中央、中心で操作を試した後、キーボードでも確認します。フォーカス表示によって周囲からコントロール全体を見分けられるようにします。"
+    ],
+    "ko": [
+      "클릭 가능한 영역 확인하기",
+      "반지름은 상자에서 포인터 입력을 받는 영역을 바꿉니다. 160 × 80 도형에 `50%`를 적용하고 위쪽과 왼쪽에서 각각 4px 떨어진 지점을 확인하세요. 레이아웃의 사각형 안에 있지만 타원 밖에 있는 점입니다. 반지름을 `0`으로 바꾸면 이 점이 다시 상자에 포함됩니다.",
+      "작은 원형 아이콘은 자체 패딩이 있는 더 큰 버튼 안에 넣으세요. 패딩 중 클릭할 수 있는 범위는 버튼 모양이 결정합니다. 아이콘을 중앙에 놓고 버튼에는 접근 가능한 이름을 지정하세요.",
+      "컨트롤의 모서리, 변의 중간, 중심에서 각각 테스트한 뒤 키보드로도 확인하세요. 포커스 표시를 통해 주변과 컨트롤 전체를 구분할 수 있어야 합니다."
+    ],
+    "th": [
+      "ตรวจพื้นที่ที่คลิกได้",
+      "รัศมีเปลี่ยนส่วนของกล่องที่รับการชี้ได้ ลองตั้งรูปทรง 160 × 80 เป็น `50%` แล้วทดสอบจุดที่ห่างจากขอบบนและขอบซ้ายด้านละ 4px จุดนั้นอยู่ในสี่เหลี่ยมที่ใช้จัดวางแต่อยู่นอกวงรี เมื่อตั้งรัศมีเป็น `0` จุดนั้นจะกลับมาอยู่ในกล่องอีกครั้ง",
+      "หากไอคอนกลมมีขนาดเล็ก ให้วางไว้กลางปุ่มที่ใหญ่กว่าและมีระยะห่างด้านในของตัวเอง รูปทรงปุ่มเป็นตัวกำหนดว่าคลิกพื้นที่ส่วนนี้ได้มากเท่าไร ตั้งชื่อปุ่มให้เทคโนโลยีสิ่งอำนวยความสะดวกอ่านได้ด้วย",
+      "ทดสอบตัวควบคุมที่มุม กึ่งกลางขอบ และตรงกลาง จากนั้นลองใช้คีย์บอร์ด เครื่องหมายโฟกัสควรช่วยแยกตัวควบคุมทั้งชิ้นออกจากบริเวณรอบข้างได้"
+    ],
+    "css": ".target {\n  appearance: none;\n  box-sizing: border-box;\n  width: 160px;\n  height: 80px;\n  border: 0;\n  border-radius: 50%;\n  background: #d2e8fa;\n  color: #163454;\n}\n\n.target:hover {\n  background: #8cc6ee;\n}\n\n.target:focus-visible {\n  outline: 3px solid #154776;\n  outline-offset: 3px;\n}",
+    "html": "<button class=\"target\" type=\"button\">160 × 80</button>"
+  },
+  {
+    "id": "remaining-square-corners",
+    "en": [
+      "Find the layer that still looks square",
+      "For a gradient frame, inspect `border-image`. A border image paints independently of the rounded edge. If you need a rounded frame with a solid interior, try two backgrounds clipped to the padding box and border box over a transparent border.",
+      "On a table with `border-collapse: collapse`, do not rely on cell radii to round a shared grid. For a rounded outer shell, put the table in a wrapper with its own radius and clipping. Give the wrapper the outside border and keep the internal dividers on the cells. If the table must scroll horizontally, test the wrapper at both ends of the scroll range.",
+      "When the issue appears only on wrapped text, compare the first and last line fragments. Use `box-decoration-break: clone` if every fragment should have rounded ends."
+    ],
+    "tw": [
+      "找出仍是直角的圖層",
+      "漸層框線若沒有變圓，檢查 `border-image`。邊框圖片會獨立繪製，不受圓角影響。需要實色內層和圓角框線時，可以用透明框線搭配兩層背景，分別裁切到內距盒和邊框盒。",
+      "表格設定 `border-collapse: collapse` 時，不宜依靠儲存格的半徑讓共用格線變圓。若要圓角外框，可在表格外加一層容器，由它設定半徑和裁切。外框線交給容器，內部分隔線留在儲存格上。如果表格需要水平捲動，請分別捲到兩端測試容器。",
+      "如果問題只出現在換行的文字，比較第一行和最後一行的片段。每個片段的兩端都需要圓角時，使用 `box-decoration-break: clone`。"
+    ],
+    "cn": [
+      "找出仍是直角的图层",
+      "渐变边框如果没有变圆，检查 `border-image`。边框图像会独立绘制，不受圆角影响。需要纯色内部和圆角边框时，可以用透明边框搭配两层背景，分别裁剪到内边距盒和边框盒。",
+      "表格设置 `border-collapse: collapse` 时，不宜依赖单元格的半径让共用网格线变圆。需要圆角外框时，可以在表格外加一层容器，由它设置半径和裁剪。外边框交给容器，内部分隔线留在单元格上。如果表格需要水平滚动，请分别滚到两端测试容器。",
+      "如果问题只出现在换行的文字中，比较第一行和最后一行的片段。每个片段的两端都需要圆角时，使用 `box-decoration-break: clone`。"
+    ],
+    "ja": [
+      "直角のまま残る層を探す",
+      "グラデーションの枠では `border-image` を確認します。枠の画像は角の丸みとは独立して描画されます。内側を単色にした角丸の枠なら、透明な境界線に、パディングボックスとボーダーボックスで切り抜いた 2 層の背景を組み合わせます。",
+      "`border-collapse: collapse` の表ではセルの半径で共有の罫線を丸めるのは避けます。外側を丸めるには表をラッパーで囲み、ラッパーに半径とクリッピングを設定します。外枠はラッパーに、内側の仕切りはセルに付けます。横にスクロールする表なら両端まで動かして確認します。",
+      "折り返す文字だけで問題が起きる場合は先頭と最終行の断片を比べます。各断片の両端を丸めたいときは `box-decoration-break: clone` を使います。"
+    ],
+    "ko": [
+      "직각으로 남는 층 찾기",
+      "그라데이션 테두리라면 `border-image`를 확인하세요. 테두리 이미지는 둥근 모서리와 무관하게 그려집니다. 안쪽은 단색이고 모서리는 둥근 테두리가 필요하면 투명 테두리에 패딩 상자와 테두리 상자로 각각 자른 두 배경을 조합하세요.",
+      "`border-collapse: collapse`인 표에서는 공유 격자선을 둥글게 만들려고 셀 반지름에 의존하지 마세요. 표를 감싸는 컨테이너에 반지름과 잘라내기를 적용해 외곽을 둥글게 만듭니다. 외곽 테두리는 컨테이너가 맡고 안쪽 구분선은 셀에 둡니다. 가로 스크롤이 필요하다면 양 끝까지 이동해 확인하세요.",
+      "줄바꿈되는 텍스트에서만 문제가 생긴다면 첫 줄과 마지막 줄 조각을 비교하세요. 모든 조각의 양 끝을 둥글게 하려면 `box-decoration-break: clone`을 사용하세요."
+    ],
+    "th": [
+      "หาชั้นที่ยังเป็นมุมฉาก",
+      "สำหรับกรอบไล่สี ให้ตรวจ `border-image` ภาพขอบวาดแยกจากขอบที่โค้งมน ถ้าต้องการกรอบมุมมนที่ด้านในเป็นสีทึบ ให้ลองใช้เส้นขอบโปร่งใสร่วมกับพื้นหลังสองชั้นที่ตัดตามกล่องระยะห่างด้านในและกล่องรวมขอบ",
+      "ในตารางที่ใช้ `border-collapse: collapse` อย่าพึ่งรัศมีของเซลล์เพื่อทำเส้นตารางร่วมให้มน หากต้องการกรอบนอกโค้ง ให้ครอบตารางด้วยกล่องที่กำหนดรัศมีและตัดส่วนเกินเอง ใช้กล่องนี้วาดขอบนอกและให้เซลล์วาดเส้นคั่นภายใน หากตารางต้องเลื่อนแนวนอน ให้ทดสอบกล่องที่ปลายทั้งสองของระยะเลื่อน",
+      "หากปัญหาเกิดเฉพาะเมื่อข้อความขึ้นบรรทัดใหม่ ให้เทียบชิ้นส่วนของบรรทัดแรกกับบรรทัดสุดท้าย ใช้ `box-decoration-break: clone` หากต้องการให้ปลายทั้งสองข้างของทุกชิ้นส่วนโค้งมน"
+    ],
+    "source": "https://drafts.csswg.org/css-backgrounds/#border-radius-tables"
+  }
+]

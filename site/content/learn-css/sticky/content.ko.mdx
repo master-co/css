@@ -18,7 +18,13 @@ import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
 ## 직접 해 보기 \{#try\}
 
-<Lab client:visible lesson="sticky" title="같은 거리만큼 스크롤한 결과" caption="B를 지나친 뒤 top을 0으로 바꾸고 반대 방향으로 스크롤합니다. B가 멈추는 위치를 비교합니다." />
+<Lab client:visible lesson="sticky" title="같은 거리만큼 스크롤한 결과" caption="96px을 선택하고 스크롤 위치를 유지한 채 top 값을 바꿔 보세요. B의 수치는 패널 상단에서 잰 B의 윗변 위치입니다." />
+
+## B가 위쪽 경계를 넘는 순간 확인하기 \{#read-offset\}
+
+기본 글자 크기에서는 A가 처음 48px을 차지합니다. `0px`을 선택하면 두 모드 모두 B가 패널 상단에서 48px 아래에 있습니다. `48px`을 선택하면 B가 위쪽 경계에 막 닿습니다. 이때까지는 두 모드가 똑같이 보입니다. 조금만 스크롤하고 멈추면 고정 동작이 적용되지 않았다고 오해하기 쉽습니다.
+
+`96px`을 선택하고 두 top 값을 번갈아 보세요. `auto`일 때 B의 윗변은 −48px로 이동해 화면 밖으로 나갑니다. `0`일 때는 0px에 머뭅니다. 미리보기 아래 첫 번째 숫자는 패널의 스크롤 거리이고 두 번째는 B의 위치를 실측한 값입니다. 패널 안에서 직접 스크롤해 중간값도 확인하세요.
 
 ## 네이티브 CSS \{#css\}
 
@@ -30,10 +36,136 @@ import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
 <Example lesson="sticky" />
 
-가로로 스크롤할 때는 가로 인셋을 지정합니다. 고정 내비게이션이 제목을 가리지 않도록 여유 공간을 둡니다.
+[표의 첫 번째 열을 고정할 때](/learn-css/pinned-table-column)처럼 가로로 스크롤하는 경우에는 가로 인셋을 지정합니다. 고정 내비게이션이 제목을 가리지 않도록 여유 공간을 둡니다.
+
+## 스크롤포트와 컨테이닝 블록 구분하기 \{#two-boundaries\}
+
+패널의 스크롤에 반응하는 제목도 마지막에는 해당 섹션과 함께 사라질 수 있습니다. 두 경계가 관여합니다. 스크롤포트는 패널 콘텐츠를 볼 수 있는 영역이고 그 윗변은 `top: 0`의 기준입니다. 제목이 움직일 수 있는 범위는 컨테이닝 블록이 제한합니다. 이 예제에서는 더 짧은 섹션이 그 범위를 정합니다.
+
+회색 제목은 섹션 안에 두고 긴 바닥글은 바깥에 둡니다. 도입부에서 바닥글까지 천천히 스크롤하면 세 단계가 보입니다. 제목이 패널 상단으로 다가가고, 섹션 내용이 지나가는 동안 그 자리에 머물다가 마지막에 섹션 끝과 함께 위로 밀려납니다.
+
+```html
+<div class="panel">
+  <section class="entry">
+    <div class="intro">A</div>
+    <header class="head">B</header>
+    <div>C</div>
+  </section>
+  <footer>D</footer>
+</div>
+```
+
+```css
+.panel { height: 144px; overflow: auto; }
+.entry { height: 220px; }
+.intro { height: 48px; }
+.head {
+  position: sticky;
+  top: 0;
+  height: 40px;
+  background: #eee;
+  color: #222;
+}
+.panel > footer { height: 384px; }
+```
+
+## 제목이 떠나는 위치 계산하기 \{#end-stop\}
+
+섹션 예제에서는 높이 220px인 섹션의 시작점에서 48px 떨어진 곳에 높이 40px인 제목이 있습니다. 48px 스크롤하면 제목이 위쪽 경계에 닿습니다. 섹션 아랫변이 제목 아랫변에 닿을 때까지 그 자리를 지킬 수 있습니다. 220에서 40을 빼면 스크롤 위치는 180px입니다. 따라서 132px을 스크롤하는 동안 제목이 위에 머뭅니다.
+
+16px 더 스크롤해서 196px에 도달하면 섹션 아랫변과 패널 상단 사이에는 24px밖에 남지 않습니다. 제목 윗변이 패널 위로 16px 올라가야 합니다. 마진과 테두리가 없는 경우의 계산입니다. 실제 화면에서는 제목 상자와 컨테이닝 블록의 끝 경계를 함께 살펴보세요.
+
+## 제목의 기준을 가로챈 조상 찾기 \{#intercepted\}
+
+앞의 짧은 섹션에 `overflow: hidden`을 주고 패널을 96px 스크롤하면 제목이 패널 상단보다 48px 위로 올라갑니다. [섹션이 가장 가까운 스크롤 컨테이너가 되었지만](/learn-css/clip-sticky-scroll) 내부 콘텐츠가 스크롤할 만큼 길지 않습니다. 이 섹션의 `scrollHeight`와 `clientHeight`를 비교해 보세요. 예제에서는 둘 다 220px입니다. 패널의 스크롤 위치만 변하고 섹션은 계속 0에 머뭅니다.
+
+장식 이미지만 잘라야 한다면 이미지 래퍼로 자르기 설정을 옮기고 제목은 래퍼의 형제로 두세요. 섹션 전체의 hidden을 `clip`으로 바꿀 때는 hidden이 만든 서식 맥락에 의존하는 배치가 있는지 확인합니다. 별도의 블록 서식 맥락이 필요하면 `display: flow-root`로 만들 수 있습니다.
+
+[기술 자료 · www.w3.org](https://www.w3.org/TR/css-overflow-3/#overflow-control)
+
+## 가로 넘침을 고쳤는데 세로 스크롤이 달라지는 이유 \{#both-axes\}
+
+너무 넓은 삽화를 숨기려고 페이지 래퍼에 `overflow-x: hidden`만 지정하는 경우가 있습니다. 이 조합에서는 세로축 초깃값 `visible`이 `auto`로 계산됩니다. 래퍼의 두 축 계산값을 모두 확인하고 실제로 스크롤 위치가 바뀌는 상자를 찾아보세요. 가로 문제를 고치려고 건드린 래퍼가 세로 고정의 기준이 될 수 있습니다.
+
+장식이 조금 삐져나온 경우에는 `overflow-x: clip`을 시도하고 다른 축은 visible로 두세요. 제목이 다시 패널을 따르는지 확인합니다. clip을 `overflow-y: auto`와 함께 쓰면 스크롤 조상이 남습니다. 검사 도구에 가로 값이 clip으로 보여도 세로 설정은 영향을 줍니다. 테스트를 통과하려고 조작할 수 있는 영역까지 잘라내지 마세요.
+
+## 그리드 안에서 고정할 사이드바의 실제 높이 재기 \{#stretched-sidebar\}
+
+그리드 한 행에 짧은 목차와 긴 글이 있다고 해 보세요. 높이가 자동인 일반 그리드 항목은 행 높이만큼 늘어나는 경우가 많습니다. 탐색 상자가 이미 220px인 행을 다 채우면 행 안에서 움직일 여지가 없습니다. 링크 자체는 40px만 차지할 수도 있어서 그리드 오버레이를 켜기 전까지 놓치기 쉽습니다.
+
+탐색 요소를 선택해 `align-self: start`를 켜고 꺼 보세요. 강조된 사각형이 링크에 필요한 높이로 줄어드는지 확인합니다. 그리드 항목은 전체 높이로 두고 안쪽의 짧은 자식에 고정 동작을 적용해도 됩니다. 열의 배경을 아래까지 이어야 할 때 유용합니다.
+
+```html
+<div class="viewport">
+  <section class="reader">
+    <nav><a href="#entry">A</a></nav>
+    <article id="entry">B</article>
+  </section>
+</div>
+```
+
+```css
+.viewport { height: 144px; overflow: auto; }
+
+.reader {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  height: 220px;
+}
+
+.reader > nav {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  line-height: 40px;
+}
+```
+
+## 고정 제목 두 개를 함께 읽을 수 있게 하기 \{#layered-headings\}
+
+제목 둘에 모두 `top: 0`을 주면 같은 위치에 머물 수 있습니다. 각자 기준점을 따르므로 다음 제목이 첫 제목 아래로 자동 정렬되지 않습니다. `z-index`를 높이면 어느 제목을 앞에 그릴지 정할 수 있지만 겹침은 그대로입니다. 두 번째 제목으로 첫 번째를 대체할지 둘 다 보여 줄지 정하세요.
+
+높이 40px인 도구 모음을 계속 표시하고 아래에 32px짜리 섹션 제목을 두려면 위에서부터의 거리를 명시하세요. 두 영역에 배경을 주고 확대 상태에서 글자가 보이는지도 확인합니다. 도구 모음이 여러 줄이 되고 두 영역이 함께 머물다가 함께 사라져야 한다면 하나의 고정 래퍼 안에 넣으세요. 뒤쪽 내용이 앞쪽의 실제 높이를 따라 배치됩니다.
+
+```html
+<div class="pane">
+  <header>View</header>
+  <div class="topic">Index</div>
+  <article>A</article>
+</div>
+```
+
+```css
+.pane { height: 144px; overflow: auto; }
+.pane > header, .topic {
+  position: sticky;
+  background: white;
+  color: #222;
+}
+.pane > header { top: 0; height: 40px; }
+.topic { top: 40px; height: 32px; }
+.pane > article { height: 320px; }
+```
+
+## 링크 대상이 보일 공간 확보하기 \{#target-visibility\}
+
+패널 중간쯤의 제목으로 가는 링크를 클릭하세요. 브라우저가 대상을 상단까지 스크롤하면 고정 도구 모음이 가릴 수 있습니다. 높이 40px인 도구 모음 하나가 있다면 패널에 `scroll-padding-block-start: 48px`을 적용해 보세요. 대상이 시작점에 맞춰질 때 도구 모음과 추가 여백 8px을 위한 자리가 생깁니다. 그 위치까지 갈 수 있는 스크롤 거리도 남아 있어야 합니다.
+
+Tab과 Shift+Tab으로 컨트롤 사이를 오가 보세요. 위로 돌아갈 때 포커스를 받은 컨트롤이 제목 아래 가려질 수 있습니다. 높이가 낮은 창, 확대된 글자, 긴 번역문도 확인하세요. 항상 보이는 막대가 두 개라면 둘 다 차지하는 공간을 포함해 여백을 계산합니다.
+
+[기술 자료 · www.w3.org](https://www.w3.org/TR/css-scroll-snap-1/#scroll-padding)
+
+## 어떤 요소를 고정할지 정하기 \{#missing-travel\}
+
+높이 40px인 제목 하나만 감싸는 래퍼를 만듭니다. 제목에 고정 동작을 지정하고 본문 전체를 래퍼 뒤에 두면 제목이 래퍼 안에서 움직일 자리가 없습니다. 바깥에 문단을 더 추가하면 문서의 스크롤 범위는 늘지만 제목은 여전히 짧은 래퍼와 함께 사라집니다.
+
+`position: sticky`와 인셋을 함께 래퍼로 옮겨 보세요. 래퍼의 컨테이닝 블록에 제목과 함께 보여 줄 내용이 포함되는지 확인하세요. 장이 끝날 때 제목이 사라지게 하려면 해당 장의 본문과 제목을 같은 섹션에 넣습니다. 긴 두 장 사이에 아주 짧은 장을 넣는 경우도 포함해 다음 장으로 넘어가는 순간을 확인하세요.
 
 ## 관련 자료 \{#related\}
 
+- [CSS overflow-y 속성](/learn-css/overflow-y)
+- [헤더에 가린 앵커 대상 표시하기](/learn-css/anchor-under-header)
+- [쌓임 순서 충돌 찾기](/learn-css/z-index)
 - [CSS position 값은 어떻게 선택하나요?](/learn-css/position)
 - [CSS 학습](/learn-css)
 - [선언](/reference/rules/declarations)

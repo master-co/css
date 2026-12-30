@@ -8,10 +8,11 @@
     "classes": "(grid-template-columns:1fr_2fr)",
     "values": [
       "1fr 1fr",
-      "1fr 2fr"
+      "1fr 2fr",
+      ".25fr .5fr"
     ],
     "html": "<section class=\"sample\"><b>A</b><b>B</b></section>",
-    "css": "section { display:grid; width:212px; gap:20px; } b { background:#cae0fa; color:#163654; padding-block:8px; }",
+    "css": "section { display:grid; width:212px; gap:20px; outline:1px dashed #748399; } b { background:#cae0fa; color:#163654; text-align:center; padding-block:8px; }",
     "related": [
       "gap",
       "grid-template-columns",
@@ -28,32 +29,32 @@
     },
     "en": [
       "Flexible tracks share the space left after fixed sizes and gutters. With these short labels the track minimums do not constrain the split.",
-      "The 212px grid has a 20px gutter. Equal tracks take 96px each. Change the ratio to 1 and 2 to get 64px and 128px.",
+      "Switch between equal tracks, a 1 to 2 ratio and a pair of fractions totaling less than one. The dashed line marks all 212px. Watch the two rulers and the empty space after B.",
       "A long word can force an automatic minimum above its share. Use minmax(0,1fr) where shrinking the track takes priority and handle the text overflow separately."
     ],
     "tw": [
       "彈性軌道分配扣除固定尺寸與間距後的空間。這裡的標籤很短，軌道下限不影響分配。",
-      "212px 的網格留了 20px 間距，兩欄平分各 96px。比例改成一比二後，兩欄分別得到 64px 和 128px。",
+      "試試等寬、一比二，以及兩個分數加起來不到一的組合。虛線框標出完整的 212px。觀察兩把尺和 B 後面的空白。",
       "長單字可能讓自動下限超過分配值。若軌道要優先縮小，可用 minmax(0,1fr)，再另外處理文字溢位。"
     ],
     "cn": [
       "弹性轨道分配扣除固定尺寸和间距后的空间。这里标签很短，轨道下限不影响分配。",
-      "212px 的网格留有 20px 间距，平分后每列 96px。比例改成一比二后，两列分别得到 64px 和 128px。",
+      "试试等宽、一比二，以及两个分数加起来不到一的组合。虚线框标出完整的 212px。观察两把标尺和 B 后面的空白。",
       "长单词可能让自动下限超过分配值。若轨道要优先收缩，可用 minmax(0,1fr)，再单独处理文字溢出。"
     ],
     "ja": [
       "伸縮するトラックは固定寸法と溝を引いた残りを分けます。この短いラベルなら最小幅は分配に影響しません。",
-      "212px の幅から溝の 20px を引くと均等なら各 96px です。比率を 1 対 2 にすると 64px と 128px になります。",
+      "等分、1 対 2、合計が 1 未満の組み合わせに切り替えます。破線は 212px の全幅です。2 つの目盛りと B の後の空白を見てください。",
       "長い単語で自動最小幅が割り当てを超える場合があります。列を縮めるには minmax(0,1fr) を使い、文字のはみ出しを別に処理します。"
     ],
     "ko": [
       "유연한 트랙은 고정 크기와 간격을 뺀 공간을 나눕니다. 여기서는 레이블이 짧아 트랙 최솟값이 분배를 제한하지 않습니다.",
-      "212px에서 간격 20px을 빼면 두 열이 각각 96px입니다. 비율을 1 대 2로 바꾸면 64px과 128px이 됩니다.",
+      "등분, 1 대 2, 합이 1보다 작은 두 분수로 바꿔 보세요. 점선은 전체 212px을 표시합니다. 두 눈금과 B 뒤에 남는 공간을 살펴보세요.",
       "긴 단어가 자동 최소 너비를 키울 수 있습니다. 트랙을 먼저 줄이려면 minmax(0,1fr)을 쓰고 글자 넘침은 따로 처리하세요."
     ],
     "th": [
       "แทร็กยืดหยุ่นแบ่งพื้นที่ที่เหลือหลังหักขนาดคงที่และช่องว่าง ป้ายที่สั้นในตัวอย่างนี้ทำให้ค่าต่ำสุดไม่จำกัดการแบ่ง",
-      "กริดกว้าง 212px เว้นช่อง 20px แบ่งเท่ากันได้ช่องละ 96px เปลี่ยนสัดส่วนเป็นหนึ่งต่อสองจะได้ 64px กับ 128px",
+      "ลองสลับระหว่างแบ่งเท่ากัน อัตราส่วน 1 ต่อ 2 และเศษส่วนสองค่าที่รวมกันไม่ถึงหนึ่ง เส้นประแสดงความกว้างทั้งหมด 212px ดูไม้บรรทัดทั้งสองกับพื้นที่ว่างหลัง B",
       "คำยาวอาจทำให้ค่าต่ำสุดอัตโนมัติเกินส่วนแบ่ง ใช้ minmax(0,1fr) เมื่อต้องการให้แทร็กหด แล้วจัดการข้อความที่ล้นแยกต่างหาก"
     ]
   },
@@ -69,7 +70,7 @@
       "column"
     ],
     "html": "<section class=\"sample\"><b>A</b><b>B</b><b>C</b></section>",
-    "css": "section { display:grid; grid-template:repeat(2,44px)/repeat(2,84px); gap:6px; } b { padding:8px; background:#cce8f8; color:#143857; }",
+    "css": "section { display:grid; grid-template:repeat(2,44px)/repeat(2,84px); gap:6px; } b { padding:8px; text-align:center; background:#cce8f8; color:#143857; }",
     "related": [
       "grid-auto-rows",
       "grid-auto-columns",
@@ -87,32 +88,32 @@
     "en": [
       "Grid places items without explicit positions by scanning for available cells. The flow direction determines which coordinate advances first.",
       "A occupies the first cell. In row flow B goes to its right. Switch to column flow and B lands below A while C moves to the right.",
-      "The fourth cell remains empty in both cases. An extra item beyond the explicit grid creates implicit tracks, so define their sizes before adding more content."
+      "In the opening example with A, B and C, the bottom right cell stays empty in both directions. An extra item beyond the explicit grid creates implicit tracks, so define their sizes before adding more content."
     ],
     "tw": [
       "Grid 會掃描空格，放入未指定位置的項目。流向決定先移動哪一個座標。",
       "A 占第一格。沿橫向填入時，B 在 A 右側。改成沿欄填入，B 會到 A 下方，C 移到右側。",
-      "兩種排列都留下第四格。超過明確網格範圍的項目會建立隱含軌道，加入更多內容前可先指定它們的尺寸。"
+      "開頭只有 A、B、C 的例子裡，沿列或沿欄填入都會空出右下角。超過明確網格範圍的項目會建立隱含軌道，加入更多內容前可先指定它們的尺寸。"
     ],
     "cn": [
       "网格会扫描空位，放入未指定位置的项目。流向决定先移动哪个坐标。",
       "A 占第一格。按行填充时 B 在 A 右侧。改成按列填充，B 会到 A 下方，C 移到右侧。",
-      "两种排列都留下第四格。超出显式网格的项目会创建隐式轨道，添加更多内容前可先指定它们的尺寸。"
+      "开头只有 A、B、C 的例子中，按行或按列填充都会空出右下角。超出显式网格的项目会创建隐式轨道，添加更多内容前可先指定它们的尺寸。"
     ],
     "ja": [
       "グリッドは空きセルを探して位置の指定がない項目を置きます。流し込む方向によって先に進める座標が決まります。",
       "A が最初のセルに入ります。行方向なら B はその右です。列方向にすると B は A の下に移り、C が右に来ます。",
-      "どちらも四つ目は空きます。明示グリッドを超えると暗黙のトラックができるため、追加前にその寸法を決めます。"
+      "冒頭の A、B、C だけの例では、行方向でも列方向でも右下のセルが空きます。明示グリッドを超えると暗黙のトラックができるため、追加前にその寸法を決めます。"
     ],
     "ko": [
       "그리드는 빈 셀을 찾아 위치가 지정되지 않은 항목을 배치합니다. 흐름 방향에 따라 먼저 움직이는 좌표가 달라집니다.",
       "첫 칸에는 A가 놓입니다. 행 방향에서는 B가 오른쪽에 옵니다. 열 방향으로 바꾸면 B는 A 아래로, C는 오른쪽으로 이동합니다.",
-      "두 경우 모두 네 번째 칸이 비어 있습니다. 명시적 그리드를 넘으면 암시적 트랙이 생기므로 내용을 추가하기 전에 크기를 정하세요."
+      "처음에 본 A, B, C만 있는 예제에서는 행과 열 중 어느 방향으로 채워도 오른쪽 아래 칸이 비어 있습니다. 명시적 그리드를 넘으면 암시적 트랙이 생기므로 내용을 추가하기 전에 크기를 정하세요."
     ],
     "th": [
       "กริดหาเซลล์ว่างให้รายการที่ไม่ได้กำหนดตำแหน่ง ทิศการไหลกำหนดว่าจะเลื่อนพิกัดไหนก่อน",
       "A อยู่ช่องแรก เมื่อเติมตามแถว B อยู่ทางขวา เปลี่ยนเป็นตามคอลัมน์แล้ว B จะอยู่ใต้ A ส่วน C ไปทางขวา",
-      "ทั้งสองแบบเหลือช่องที่สี่ว่าง ถ้าเพิ่มรายการเกินกริดที่กำหนดไว้จะเกิดแทร็กโดยปริยาย จึงควรกำหนดขนาดก่อนเพิ่มเนื้อหา"
+      "ในตัวอย่างแรกที่มีแค่ A, B และ C ช่องขวาล่างจะว่างทั้งเมื่อเติมตามแถวและตามคอลัมน์ ถ้าเพิ่มรายการเกินกริดที่กำหนดไว้จะเกิดแทร็กโดยปริยาย จึงควรกำหนดขนาดก่อนเพิ่มเนื้อหา"
     ]
   },
   {
@@ -127,7 +128,7 @@
       "body / end"
     ],
     "html": "<section><b class=\"sample\">A</b></section>",
-    "css": "section { display:grid; grid-template-columns:[rail] 52px [body] 140px [end]; outline:1px dashed #8597af; width:192px; } b { background:#bbdefc; color:#143654; padding-block:8px; }",
+    "css": "section { display:grid; grid-template-columns:[rail] 52px [body] 140px [end]; outline:1px dashed #8597af; width:192px; } b { background:#bbdefc; color:#143654; padding-block:8px; text-align:center; }",
     "related": [
       "grid-column",
       "grid-template-columns",
@@ -145,32 +146,32 @@
     "en": [
       "A grid line name identifies a boundary. Naming both sides lets a placement describe its purpose even when track numbers change.",
       "A starts in the 52px rail. Select the named range. It begins at body, ends at end and fills 140px.",
-      "Insert a narrow track before rail. Numeric placement still starts at line one. The named range keeps following the body track."
+      "Insert a narrow track before rail. The range 1 / 2 still starts at line one. The range body / end follows the 140px track."
     ],
     "tw": [
       "網格線名稱用來識別邊界。把兩側命名後，即使軌道編號改變，位置設定仍可表達用途。",
       "A 起初在 52px 的側欄。切換成具名範圍，起點為 body，終點為 end，寬度變成 140px。",
-      "在 rail 之前插入一條窄軌道。數字定位仍從第一條線開始，具名範圍則跟著正文軌道。"
+      "在 rail 之前插入一條窄軌道。1 / 2 仍從第一條線開始，body / end 則跟著寬 140px 的軌道。"
     ],
     "cn": [
       "网格线名称标记边界。给两侧命名后，即使轨道编号变化，位置设置仍能表达用途。",
       "A 起初在 52px 的侧栏。切换到命名范围，起点为 body，终点为 end，宽度变成 140px。",
-      "在 rail 之前插入一条窄轨道。数字定位仍从第一条线开始，命名范围则跟着正文轨道。"
+      "在 rail 之前插入一条窄轨道。1 / 2 仍从第一条线开始，body / end 则跟着宽 140px 的轨道。"
     ],
     "ja": [
       "グリッド線の名前は境界を表します。両端に名前を付けるとトラック番号が変わっても配置の意図を残せます。",
       "A は最初 52px の列にあります。名前で範囲を選ぶと body から end までの 140px を埋めます。",
-      "rail の前に細い列を追加してみましょう。番号指定は常に最初の線から始まり、名前指定は本文の列を追います。"
+      "rail の前に細い列を追加してみましょう。1 / 2 は引き続き最初の線から始まり、body / end は幅 140px の列を指したままです。"
     ],
     "ko": [
       "그리드 선의 이름은 경계를 표시합니다. 양쪽에 이름을 붙이면 트랙 번호가 바뀌어도 배치 의도를 유지할 수 있습니다.",
       "A는 처음에 52px 사이드바에 있습니다. 이름으로 범위를 선택하면 body에서 end까지 140px을 채웁니다.",
-      "rail 앞에 좁은 트랙을 넣어 보세요. 숫자로 지정한 위치는 첫 선에서 시작하지만 이름으로 지정한 범위는 본문 트랙을 따라갑니다."
+      "rail 앞에 좁은 트랙을 넣어 보세요. 1 / 2는 여전히 첫 번째 선에서 시작하고 body / end는 너비가 140px인 트랙을 따라갑니다."
     ],
     "th": [
       "ชื่อเส้นกริดระบุขอบเขต การตั้งชื่อทั้งสองด้านช่วยสื่อหน้าที่ตำแหน่งแม้หมายเลขแทร็กเปลี่ยน",
       "ตอนแรก A อยู่ในแถบด้านข้างกว้าง 52px เลือกช่วงที่มีชื่อแล้วจะเริ่มที่ body จบที่ end และกินพื้นที่ 140px",
-      "ลองแทรกแทร็กแคบก่อน rail ตำแหน่งแบบตัวเลขยังเริ่มที่เส้นแรก ส่วนช่วงแบบชื่อยังตามแทร็กเนื้อหา"
+      "ลองแทรกแทร็กแคบก่อน rail ช่วง 1 / 2 ยังเริ่มที่เส้นแรก ส่วน body / end ยังตามแทร็กกว้าง 140px"
     ]
   }
 ]

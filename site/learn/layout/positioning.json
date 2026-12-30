@@ -33,9 +33,9 @@
       "親が静的配置だと、さらに外側の祖先が基準になることがあります。基準にしたい枠に相対配置を指定してください。"
     ],
     "cn": [
-      "用 bottom 控制绝对定位的徽标与包含块底边的距离。",
-      "把 0 换成 16px，徽标随之上移，离右边仍有 12px。",
-      "如果父元素采用静态定位，徽标可能相对于更外层的祖先定位。给目标边框所在的元素设置相对定位。"
+      "用 bottom 控制绝对定位的徽章与包含块底边的距离。",
+      "把 0 换成 16px，徽章随之上移，离右边仍有 12px。",
+      "如果父元素采用静态定位，徽章可能相对于更外层的祖先定位。给目标边框所在的元素设置相对定位。"
     ],
     "ko": [
       "절대 배치한 배지와 컨테이닝 블록 아래쪽 가장자리 사이의 거리를 bottom으로 지정합니다.",
@@ -59,11 +59,12 @@
     "before": "none",
     "after": "left",
     "classes": "(float:left)",
-    "html": "<article><b class=\"sample\">A</b>One two three four five six seven eight nine ten</article>",
-    "css": "b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } article { width: 190px; line-height: 22px; } b { width: 50px; line-height: 32px; margin-right: 8px; }",
+    "html": "<article lang=\"en\" dir=\"ltr\"><b class=\"sample\">A</b>One two three four five six seven eight nine ten</article>",
+    "css": "b { box-sizing: content-box; display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } article { width: 190px; line-height: 22px; } b { width: 50px; line-height: 32px; margin-right: 8px; }",
     "related": [
       "clear",
-      "display"
+      "shape-outside",
+      "float-parent-collapse"
     ],
     "en": [
       "Float lets text flow along one side of a box, useful for a small illustration inside a paragraph.",
@@ -108,7 +109,7 @@
     "after": "both",
     "classes": "(clear:both)",
     "html": "<article><b>A</b><i>B</i><footer class=\"sample\">C</footer></article>",
-    "css": "b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } article { width: 200px; } b { float: left; height: 40px; } i { float: right; height: 70px; } footer { background: #8a98ae33; text-align: center; padding: 4px; }",
+    "css": "b, i { display: block; box-sizing: content-box; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } article { width: 200px; } b { float: left; height: 40px; } i { float: right; height: 70px; } footer { background: #8a98ae33; text-align: center; padding: 4px; }",
     "related": [
       "float",
       "display"
@@ -163,32 +164,32 @@
       "inset-inline"
     ],
     "en": [
-      "Inset sets all four physical offsets at once. A single length gives an overlay an even border of exposed background.",
+      "Inset sets all four physical offsets of a positioned box at once. A single length gives an overlay an even border of exposed background.",
       "Switch to 16px. The auto-sized layer shrinks by 32px in each dimension because both opposing edges move inward.",
       "Explicit width and height can prevent stretching. Check those sizes when one edge misses its target."
     ],
     "tw": [
-      "inset 一次設定四個實體方向的偏移量。單一長度可讓覆蓋層四周均勻露出背景。",
+      "inset 一次設定已定位盒子四個實體方向的偏移量。單一長度可讓覆蓋層四周均勻露出背景。",
       "切換到 16px。兩側同時內縮，自動調整大小的圖層寬高各減少 32px。",
       "指定寬高可能妨礙拉伸。某側沒有對齊時，請檢查這兩項設定。"
     ],
     "ja": [
-      "inset は物理的な四辺のオフセットを一括指定します。長さを一つ指定すると周囲の背景が均等に見えます。",
+      "inset は位置指定したボックスの物理的な四辺のオフセットを一括指定します。長さを一つ指定すると周囲の背景が均等に見えます。",
       "16px にすると両端が内側に移動し、自動サイズの層は幅も高さも 32px 縮みます。",
       "幅や高さの指定で伸縮が妨げられます。辺が合わなければ寸法を確認してください。"
     ],
     "cn": [
-      "inset 一次指定四条物理边的偏移量。用一个长度就能让覆盖层四周均匀露出背景。",
+      "inset 一次指定已定位盒子四条物理边的偏移量。用一个长度就能让覆盖层四周均匀露出背景。",
       "切到 16px，两端同时内移，尺寸自动的图层宽高各减 32px。",
       "固定宽高会限制拉伸。若有一边没对齐，先检查尺寸。"
     ],
     "ko": [
-      "inset은 네 물리적 변의 오프셋을 한 번에 지정합니다. 길이 하나로 덮개 주위에 배경을 고르게 드러낼 수 있습니다.",
+      "inset은 위치를 지정한 상자의 네 물리적 변의 오프셋을 한 번에 지정합니다. 길이 하나로 덮개 주위에 배경을 고르게 드러낼 수 있습니다.",
       "16px로 바꾸면 양끝이 안쪽으로 이동해 자동 크기인 층의 너비와 높이가 각각 32px 줄어듭니다.",
       "너비와 높이를 지정하면 늘어나지 않을 수 있습니다. 한쪽이 맞지 않으면 크기를 확인합니다."
     ],
     "th": [
-      "inset กำหนดระยะเยื้องทั้งสี่ด้านทางกายภาพพร้อมกัน ใช้ความยาวค่าเดียวเพื่อให้เห็นพื้นหลังรอบชั้นซ้อนเท่ากัน",
+      "inset กำหนดระยะเยื้องทั้งสี่ด้านทางกายภาพของกล่องที่มีการจัดตำแหน่งพร้อมกัน ใช้ความยาวค่าเดียวเพื่อให้เห็นพื้นหลังรอบชั้นซ้อนเท่ากัน",
       "เปลี่ยนเป็น 16px ขอบทั้งสองเลื่อนเข้าหากัน ชั้นที่ปรับขนาดอัตโนมัติจึงแคบลงและเตี้ยลงอย่างละ 32px",
       "การระบุความกว้างและความสูงอาจขัดขวางการยืด หากขอบไม่ตรงให้ตรวจสอบขนาด"
     ]
@@ -205,7 +206,7 @@
     "after": "20px",
     "classes": "iy(20)",
     "html": "<section><b class=\"sample\">A</b></section>",
-    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { position: relative; writing-mode: vertical-rl; } b { position: absolute; top: 24px; height: 60px; }",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b { box-sizing: content-box; display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } section { position: relative; writing-mode: vertical-rl; } b { position: absolute; top: 24px; height: 60px; }",
     "related": [
       "inset-block-start",
       "inset-block-end"
@@ -232,7 +233,7 @@
     ],
     "ko": [
       "inset-block은 블록이 쌓이는 축의 양끝을 지정합니다. 세로쓰기에서는 좌우에 해당합니다.",
-      "20px를 선택하면 A의 너비가 40px 줄고 높이와 위쪽 오프셋은 유지됩니다.",
+      "20px을 선택하면 A의 너비가 40px 줄고 높이와 위쪽 오프셋은 유지됩니다.",
       "값이 두 개면 첫 값이 블록 시작점입니다. vertical-rl에서는 오른쪽입니다."
     ],
     "th": [
@@ -269,7 +270,7 @@
       "rtl 會反轉行內方向。若要反轉欄的排列方向，請改用 vertical-rl。"
     ],
     "ja": [
-      "章の印をブロックの始端に寄せるには inset-block-start を使います。基準の辺は書字方向に従います。",
+      "章の印をブロックの始端に寄せるには inset-block-start を使います。基準の辺は書字モードに従います。",
       "vertical-lr では最初の列が左にあります。24px にすると A は右へ移動します。",
       "rtl で反転するのはインライン方向です。列の進行方向を反転するには vertical-rl にします。"
     ],
@@ -425,7 +426,7 @@
     ],
     "ko": [
       "inset-inline-start로 아이콘을 줄 시작점에 놓습니다. 배치하는 요소 자체의 방향이 중요합니다.",
-      "왼쪽부터 읽는 틀 안에서 A는 rtl입니다. 20px를 주면 오른쪽 끝에서 왼쪽으로 이동합니다.",
+      "왼쪽부터 읽는 틀 안에서 A는 rtl입니다. 20px을 주면 오른쪽 끝에서 왼쪽으로 이동합니다.",
       "아이콘 하나만 반대편에 보이면 해당 요소의 direction을 확인합니다."
     ],
     "th": [
@@ -570,13 +571,13 @@
     ],
     "ko": [
       "상대 배치에서는 left로 원래 자리를 유지하며 상자를 옮깁니다.",
-      "B에 24px를 주면 A와 멀어지고 C와 가까워집니다. 양옆 항목은 그대로입니다.",
+      "B에 24px을 주면 A와 멀어지고 C와 가까워집니다. 양옆 항목은 그대로입니다.",
       "너무 옮기면 C와 겹칩니다. 다음 항목도 이동시키려면 바깥 여백을 조절합니다."
     ],
     "th": [
       "ในการจัดตำแหน่งแบบสัมพัทธ์ left เลื่อนกล่องโดยยังจองที่เดิมในเค้าโครง",
       "กำหนด 24px ให้ B ระยะจาก A เพิ่มขึ้นและระยะถึง C ลดลง ทั้งสองข้างไม่ขยับ",
-      "ถ้าเลื่อนมากไปอาจทับ C หากต้องการเลื่อนรายการถัดไปด้วยให้ปรับระยะขอบ"
+      "ถ้าเลื่อนมากไปอาจทับ C หากต้องการเลื่อนรายการถัดไปด้วยให้ปรับระยะขอบนอก"
     ]
   },
   {
@@ -602,8 +603,8 @@
       "With a fixed width and both offsets specified in a left-to-right container, the browser can ignore right."
     ],
     "tw": [
-      "絕對定位的長條已設 left 時，可用 right 決定可用寬度。",
-      "將右側偏移量增加至 32px。左端仍離邊緣 12px，長條因此縮短。",
+      "絕對定位的橫條已設 left 時，可用 right 決定可用寬度。",
+      "將右側偏移量增加至 32px。左端仍離邊緣 12px，橫條因此縮短。",
       "在由左至右的容器中同時指定固定寬度和左右偏移量時，瀏覽器可能忽略 right。"
     ],
     "ja": [
@@ -637,7 +638,7 @@
     "after": "isolate",
     "classes": "isolate",
     "html": "<section><div class=\"sample\"><b>A</b></div><i>B</i></section>",
-    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } div { position: relative; } b, i { position: relative; width: 92px; height: 40px; } b { z-index: 9; } i { z-index: 1; margin: -32px 0 0 38px; }",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } div { position: relative; } b, i { box-sizing: content-box; position: relative; width: 92px; height: 40px; } b { z-index: 9; } i { z-index: 1; margin: -32px 0 0 38px; }",
     "related": [
       "z-index",
       "position"

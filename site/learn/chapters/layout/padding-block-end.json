@@ -1,0 +1,115 @@
+[
+  {
+    "id": "pin-one-edge",
+    "en": [
+      "Why the rule moves instead of the text",
+      "The preview aligns the outer box to the right. The two columns of text are `32px` wide each. The closing rule adds `2px` to the left, for a total width of `66px`. With `pye(28)`, the box widens to `94px`. A and B stay at their original positions. The height stays at `108px`.",
+      "Change `text-align` on `body` to `left`. This aligns the entire `inline-block`. Repeat the switch from `0` to `28px`. Now the rule stays still and both columns move `28px` to the right. Either alignment leaves `28px` between B and the rule."
+    ],
+    "tw": [
+      "為什麼移動的是框線？",
+      "預覽將外框靠右對齊。兩行直排文字各寬 `32px`，左側收尾的框線再占 `2px`，合計寬 `66px`。加上 `pye(28)` 後，外框變寬至 `94px`。A 和 B 都留在原位。高度維持 `108px`。",
+      "將 `body` 的 `text-align` 改為 `left`，讓整個 `inline-block` 靠左對齊。再把內距從 `0` 改為 `28px`。這次框線留在原位，兩行文字一起右移 `28px`。兩種對齊方式下，B 和框線之間都留下 `28px`。"
+    ],
+    "cn": [
+      "为什么移动的是边框？",
+      "预览将外框靠右对齐。两行竖排文字各宽 `32px`，左侧收尾的边框再占 `2px`，合计宽 `66px`。加上 `pye(28)` 后，外框变宽到 `94px`。A 和 B 都留在原位。高度保持在 `108px`。",
+      "将 `body` 的 `text-align` 改为 `left`，让整个 `inline-block` 靠左对齐。再把内边距从 `0` 改为 `28px`。这次边框留在原位，两行文字一起右移 `28px`。两种对齐方式下，B 和边框之间都留下 `28px`。"
+    ],
+    "ja": [
+      "文字を残して線が動く理由",
+      "プレビューは外枠を右に揃えています。縦書き 2 行の幅は各 `32px` で、左端の線が `2px` 加わり、全幅は `66px` です。`pye(28)` を付けると幅が `94px` に広がります。A と B は元の位置のままです。高さも `108px` のままです。",
+      "`body` の `text-align` を `left` に変えて `inline-block` 全体を左に揃えます。もう一度パディングを `0` から `28px` に変えます。今度は線が元の位置に残り、両方の行が右に `28px` 動きます。どちらに揃えても B と線の間は `28px` です。"
+    ],
+    "ko": [
+      "글 대신 선이 움직이는 이유",
+      "미리 보기는 바깥 상자를 오른쪽에 맞춥니다. 세로로 쓴 두 줄의 너비가 각각 `32px`이고 왼쪽 끝 선에 `2px`이 더해져 전체 너비는 `66px`입니다. `pye(28)`을 붙이면 상자 너비가 `94px`로 늘어납니다. A와 B는 원래 위치에 그대로 있고 높이도 `108px`입니다.",
+      "`body`의 `text-align`을 `left`로 바꿔 `inline-block` 전체를 왼쪽에 맞추세요. 다시 안쪽 여백을 `0`에서 `28px`로 바꿉니다. 이번에는 선이 제자리에 있고 두 줄 모두 오른쪽으로 `28px` 이동합니다. 어느 쪽에 맞춰도 B와 선 사이 거리는 `28px`입니다."
+    ],
+    "th": [
+      "ทำไมเส้นจึงขยับแต่ข้อความอยู่ที่เดิม",
+      "ตัวอย่างจัดกล่องชิดขวา ข้อความแนวตั้งสองบรรทัดกว้างบรรทัดละ `32px` บวกเส้นปิดด้านซ้าย `2px` รวมกว้าง `66px` เมื่อใส่ `pye(28)` กล่องจะกว้างขึ้นเป็น `94px` โดย A และ B ยังอยู่ตำแหน่งเดิม ความสูงยังเป็น `108px`",
+      "เปลี่ยน `text-align` ของ `body` เป็น `left` เพื่อจัด `inline-block` ทั้งกล่องชิดซ้าย ลองเปลี่ยนระยะขอบในจาก `0` เป็น `28px` อีกครั้ง คราวนี้เส้นจะอยู่ที่เดิมและข้อความทั้งสองบรรทัดเลื่อนไปทางขวา `28px` ไม่ว่าจะจัดชิดด้านใด B กับเส้นก็ห่างกัน `28px`"
+    ]
+  },
+  {
+    "id": "closing-rule",
+    "keys": [
+      "0",
+      "12px",
+      "28px"
+    ],
+    "en": [
+      "Keep the final space next to the rule",
+      "Let the last column touch the line. Clearing this side preserves the inset at the beginning of the passage.",
+      "Use a small separation inside a compact label. Check the total width when several labels share one row.",
+      "Leave a wider closing band. Pair it with `border-block-end` so both move to the bottom in horizontal writing and to the right in `vertical-lr`."
+    ],
+    "tw": [
+      "讓末端留白緊鄰收尾框線",
+      "讓最後一行貼齊框線。清除這一側的內距仍會保留段落開頭的留白。",
+      "在緊湊的標籤裡保留一小段間隔。同一列放多個標籤時，請檢查總寬度。",
+      "在末端留下較寬的色帶。搭配 `border-block-end`，橫排時兩者會一起移到底部，在 `vertical-lr` 中則移到右邊。"
+    ],
+    "cn": [
+      "让末端留白紧邻收尾边框",
+      "让最后一行贴齐边框。清除这一侧的内边距仍会保留段落开头的留白。",
+      "在紧凑的标签里保留一小段间隔。同一行放多个标签时，请检查总宽度。",
+      "在末端留下较宽的色带。搭配 `border-block-end`，横排时两者会一起移到底部，在 `vertical-lr` 中则移到右边。"
+    ],
+    "ja": [
+      "末尾の余白を線に沿わせる",
+      "最終行を線に接する位置に置きます。この側の余白だけを消すので冒頭の余白は残ります。",
+      "小さなラベルに狭い間隔を取ります。横に複数並べるときは合計の幅を確認します。",
+      "末尾に広い帯を取ります。`border-block-end` と組み合わせると、両方が横書きで下に、`vertical-lr` で右に移ります。"
+    ],
+    "ko": [
+      "끝 여백과 선을 함께 두기",
+      "마지막 줄이 선에 닿게 합니다. 이쪽 안쪽 여백만 지우면 문단 시작 쪽 여백은 남습니다.",
+      "작은 레이블 안에 좁은 간격을 둡니다. 여러 레이블을 한 행에 놓을 때 전체 너비를 확인합니다.",
+      "끝에 더 넓은 띠를 둡니다. `border-block-end`와 함께 쓰면 둘 다 가로쓰기에서 아래쪽으로, `vertical-lr`에서 오른쪽으로 이동합니다."
+    ],
+    "th": [
+      "ให้ช่องท้ายอยู่ติดเส้นปิด",
+      "ให้บรรทัดสุดท้ายชิดเส้น การล้างเฉพาะด้านนี้ยังคงระยะขอบในตอนต้นข้อความไว้",
+      "เว้นช่องเล็ก ๆ ในป้ายขนาดกะทัดรัด ตรวจความกว้างรวมเมื่อวางหลายป้ายในแถวเดียวกัน",
+      "เว้นแถบท้ายให้กว้างขึ้น ใช้คู่กับ `border-block-end` เพื่อให้ทั้งสองย้ายไปด้านล่างเมื่อเขียนแนวนอน และไปด้านขวาใน `vertical-lr`"
+    ]
+  },
+  {
+    "id": "leave-a-line",
+    "en": [
+      "Leave a line of space before the tear line",
+      "A ticket has two lines of text and a dashed border. Set the final padding to `1lh` to follow the ticket’s line height. At a font size of `16px` and a multiplier of `1.5`, the two lines and the padding take `24px` each. With the border, the ticket is `74px` tall.",
+      "Change the font size on `.ticket` to `20px`. The padding grows to `30px` and the ticket to `92px`. Try `1em` instead and the gap drops to `20px`. Restore `1lh` and wrap just the seat number in a `span` with `font-size: 32px`. Its line height grows to `48px`. The padding stays at `30px` because it uses the ticket’s own line height."
+    ],
+    "tw": [
+      "撕線前留一行空白",
+      "票券上有兩行文字，底部以虛線標示撕線。將結尾內距設為 `1lh`，讓它跟著票券的行高變化。字級 `16px`、行高倍數 `1.5` 時，兩行文字與內距各占 `24px`。加上框線，票券高 `74px`。",
+      "把 `.ticket` 的字級改為 `20px`。內距會增為 `30px`，整張票高 `92px`。若改用 `1em`，間隔會縮到 `20px`。把內距改回 `1lh`，只用 `span` 包住座位號碼，並在上面設定 `font-size: 32px`。號碼的行高增為 `48px`。內距仍依票券本身的行高計算，所以維持 `30px`。"
+    ],
+    "cn": [
+      "在撕线前留一行空白",
+      "票面上有两行文字，底部用虚线标出撕线。把末端内边距设为 `1lh`，让它跟着票面的行高变化。字号 `16px`、行高倍数 `1.5` 时，两行文字和内边距各占 `24px`。加上边框，票面高 `74px`。",
+      "把 `.ticket` 的字号改为 `20px`。内边距会增至 `30px`，整张票高 `92px`。如果改用 `1em`，间隔会缩到 `20px`。把内边距改回 `1lh`，只用 `span` 包住座位号，并在上面设置 `font-size: 32px`。号码的行高增至 `48px`。内边距仍按票面本身的行高计算，所以保持 `30px`。"
+    ],
+    "ja": [
+      "切り取り線の前を 1 行分空ける",
+      "チケットには 2 行の文字と破線の切り取り線があります。終端のパディングを `1lh` にすると、チケットの行の高さに連動します。文字サイズが `16px`、行の高さが `1.5` 倍なら、各行とパディングはそれぞれ `24px` です。罫線を含めた高さは `74px` です。",
+      "`.ticket` の文字サイズを `20px` に変えます。パディングは `30px`、チケットの高さは `92px` になります。`1em` に変えると空きは `20px` に縮みます。`1lh` に戻し、座席番号だけを `span` で囲んで `font-size: 32px` を指定します。番号の行の高さは `48px` に増えます。パディングはチケット自体の行の高さが基準なので、`30px` のままです。"
+    ],
+    "ko": [
+      "절취선 앞에 한 줄만큼 공간 두기",
+      "입장권에는 두 줄의 글과 파선으로 된 절취선이 있습니다. 끝 쪽 안쪽 여백을 `1lh`로 지정하면 입장권의 줄 높이를 따릅니다. 글자 크기가 `16px`이고 줄 높이가 `1.5`배이면 두 줄과 여백이 각각 `24px`을 차지합니다. 테두리를 포함한 높이는 `74px`입니다.",
+      "`.ticket`의 글자 크기를 `20px`로 바꾸세요. 여백은 `30px`로 늘고 입장권은 높이가 `92px`이 됩니다. `1em`을 쓰면 간격이 `20px`로 줄어듭니다. 안쪽 여백을 `1lh`로 되돌리고 좌석 번호만 `span`으로 감싸서 `font-size: 32px`을 지정하세요. 번호의 줄 높이는 `48px`로 늘어납니다. 안쪽 여백은 입장권 자체의 줄 높이를 기준으로 하므로 `30px`로 유지됩니다."
+    ],
+    "th": [
+      "เว้นหนึ่งบรรทัดก่อนรอยปรุ",
+      "บนบัตรมีข้อความสองบรรทัดและเส้นประแสดงรอยปรุ ตั้งระยะขอบในด้านท้ายเป็น `1lh` เพื่อให้เปลี่ยนตามความสูงบรรทัดของบัตร เมื่อฟอนต์มีขนาด `16px` และความสูงบรรทัดเป็น `1.5` เท่า ข้อความแต่ละบรรทัดและระยะขอบในใช้พื้นที่อย่างละ `24px` รวมเส้นขอบแล้วบัตรสูง `74px`",
+      "ลองเปลี่ยนขนาดฟอนต์ของ `.ticket` เป็น `20px` ระยะขอบในจะเพิ่มเป็น `30px` และบัตรจะสูง `92px` ถ้าเปลี่ยนไปใช้ `1em` ช่องว่างจะลดเหลือ `20px` เปลี่ยนกลับเป็น `1lh` แล้วใช้ `span` ครอบเฉพาะหมายเลขที่นั่งและกำหนด `font-size: 32px` ความสูงบรรทัดของหมายเลขจะเพิ่มเป็น `48px` ระยะขอบในยังคงเป็น `30px` เพราะอิงความสูงบรรทัดของบัตรเอง"
+    ],
+    "css": ".ticket {\n  width: 220px;\n  font: 16px/1.5 sans-serif;\n  padding-block-end: 1lh;\n  border-block-end: 2px dashed;\n}",
+    "html": "<div class=\"ticket\">\n  Seat 24<br>\n  Evening show\n</div>",
+    "source": "https://www.w3.org/TR/css-values-4/#lh"
+  }
+]

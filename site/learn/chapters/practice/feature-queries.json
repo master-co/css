@@ -1,0 +1,106 @@
+[
+  {
+    "id": "two-switches",
+    "en": [
+      "Two independent decisions",
+      "First ask whether the browser accepts `display: grid`. If it does, the rules inside `@supports` join the cascade. The example now has a column template even if you leave the switch on `block`. Open the Styles panel and find the matching declaration.",
+      "Then ask which layout the section uses. The template only sizes tracks in a grid. Select `grid` and B starts `60px + 6px` from the left edge of the section. The Master CSS class `grid` makes this second choice. The feature query stays in the stylesheet."
+    ],
+    "tw": [
+      "兩個條件分開看",
+      "先看瀏覽器能否接受 `display: grid`。若接受，`@supports` 內的規則便會參與階層串接。即使開關仍在 `block`，範例也有欄軌道的設定。打開開發者工具的樣式面板，找出符合條件的宣告。",
+      "再看區段採用哪種排版。區段採用網格排版時，欄位範本才能決定軌道寬度。選 `grid` 後，B 的起點距區段左緣 `60px + 6px`。Master CSS 的 `grid` class 負責這個選擇，功能查詢留在樣式表裡。"
+    ],
+    "cn": [
+      "分清两个条件",
+      "先看浏览器能否接受 `display: grid`。如果接受，`@supports` 内的规则就会参与层叠。即使开关还在 `block`，示例中也有列轨道的设置。打开开发者工具的样式面板，找到匹配的声明。",
+      "再看区块用的是什么布局。只有在网格中，列模板才会决定轨道宽度。选 `grid` 后，B 的起点距区块左边缘 `60px + 6px`。Master CSS 的 `grid` 类负责这一步，特性查询留在样式表中。"
+    ],
+    "ja": [
+      "二つの条件を切り分ける",
+      "まずブラウザーが `display: grid` を受け付けるか調べます。対応していれば `@supports` 内の規則がカスケードに加わります。スイッチが `block` のままでも列の指定があります。開発者ツールのスタイル欄で一致した宣言を探します。",
+      "次にセクションのレイアウトを確認します。テンプレートでトラックの幅を決めるにはグリッドが必要です。`grid` を選ぶと B はセクションの左端から `60px + 6px` の位置で始まります。Master CSS の `grid` クラスがこの指定を担当し、機能クエリーはスタイルシートに残ります。"
+    ],
+    "ko": [
+      "두 조건을 따로 확인하기",
+      "먼저 브라우저가 `display: grid`를 받아들이는지 봅니다. 지원하면 `@supports` 안의 규칙이 캐스케이드에 참여합니다. 스위치가 `block`인 상태에서도 열 설정이 있습니다. 개발자 도구의 스타일 패널에서 일치하는 선언을 찾으세요.",
+      "다음으로 구역에 어떤 레이아웃이 적용됐는지 확인합니다. 열 템플릿이 트랙 너비를 정하려면 그리드가 필요합니다. `grid`를 고르면 B가 구역 왼쪽 끝에서 `60px + 6px` 떨어진 지점에서 시작합니다. Master CSS의 `grid` 클래스가 이 역할을 맡고 기능 쿼리는 스타일시트에 남습니다."
+    ],
+    "th": [
+      "แยกตรวจสองเงื่อนไข",
+      "เริ่มจากดูว่าเบราว์เซอร์ยอมรับ `display: grid` หรือไม่ ถ้ายอมรับ กฎภายใน `@supports` จะเข้าร่วมคาสเคด แม้สวิตช์ยังอยู่ที่ `block` ก็มีการกำหนดคอลัมน์แล้ว เปิดแผงสไตล์ในเครื่องมือนักพัฒนาเพื่อหาการประกาศที่ตรงกัน",
+      "จากนั้นดูว่าส่วนนี้ใช้ผังแบบใด แม่แบบคอลัมน์จะกำหนดความกว้างแทร็กได้เมื่อใช้กริด พอเลือก `grid` ตำแหน่งเริ่มต้นของ B จะห่างจากขอบซ้ายของส่วนนี้ `60px + 6px` คลาส `grid` ของ Master CSS ทำหน้าที่นี้ ส่วนคิวรีคุณสมบัติยังอยู่ในสไตล์ชีต"
+    ],
+    "source": "https://www.w3.org/TR/css-conditional-3/#at-supports"
+  },
+  {
+    "id": "group-the-conditions",
+    "en": [
+      "Guard the layout and its spacing together",
+      "For a fallback that also works without `@supports`, keep the basic blocks outside the query. Move `display` into the query with the column sizes and gap. Try changing `grid` to `tiles` only in the condition. Neither the two-column layout nor the gap applies now.",
+      "The `and` operator requires both declarations to be accepted. With `or` one is enough. To combine the two operators, enclose one group in parentheses, as in `((display: grid) and (gap: 6px)) or (display: flex)`. If the rule body needs grid tracks, admitting Flexbox alone would be a mistake."
+    ],
+    "tw": [
+      "把排版和間距放進同一個條件",
+      "要讓不支援 `@supports` 的瀏覽器也能閱讀，請把基本區塊留在查詢外。將 `display`、欄寬和間距一起放進查詢。試著只把條件裡的 `grid` 改為 `tiles`，雙欄排版和間距就都不會生效。",
+      "`and` 要求兩項宣告都能被接受，`or` 則只需一項。混用時要將其中一組加上括號，例如 `((display: grid) and (gap: 6px)) or (display: flex)`。若規則內需要網格軌道，放行只支援 Flexbox 的情況就不合適。"
+    ],
+    "cn": [
+      "布局和间距用同一个条件控制",
+      "要兼容不支持 `@supports` 的浏览器，请把基本块布局留在查询外。将 `display`、列宽和间距一起放进查询。只把条件里的 `grid` 改成 `tiles`，双列布局和间距就都不会生效。",
+      "`and` 要求两项声明都能被接受，`or` 则只需一项。混用时要给其中一组加上括号，例如 `((display: grid) and (gap: 6px)) or (display: flex)`。如果规则里需要网格轨道，就不该让仅支持 Flexbox 的浏览器通过。"
+    ],
+    "ja": [
+      "レイアウトと間隔を同じ条件で切り替える",
+      "`@supports` に対応しないブラウザーでも読めるよう、基本のブロック配置はクエリーの外に置きます。`display` を列幅や間隔と一緒にクエリー内に移します。条件内の `grid` だけを `tiles` に変えてみます。2 列の配置も間隔も適用されなくなります。",
+      "`and` なら両方の宣言、`or` なら一方の宣言が有効であれば条件を満たします。混ぜるときは `((display: grid) and (gap: 6px)) or (display: flex)` のように一方の組を括弧で囲みます。中の規則がグリッドのトラックに依存する場合、Flexbox の対応だけで通すと困ります。"
+    ],
+    "ko": [
+      "레이아웃과 간격에 같은 조건 적용하기",
+      "`@supports`를 지원하지 않는 브라우저에서도 읽을 수 있도록 기본 블록 배치는 쿼리 밖에 둡니다. 열 너비와 간격을 지정하는 쿼리 안으로 `display`를 옮기세요. 조건에서만 `grid`를 `tiles`로 바꿔 보세요. 두 열 배치와 간격이 모두 사라집니다.",
+      "`and`를 쓰면 선언 두 개를 모두 지원해야 하고 `or`를 쓰면 하나만 지원해도 됩니다. 함께 쓸 때는 `((display: grid) and (gap: 6px)) or (display: flex)`처럼 한 묶음을 괄호로 감싸세요. 내부 규칙에 그리드 트랙이 필요하다면 Flexbox만 지원하는 경우까지 허용하면 안 됩니다."
+    ],
+    "th": [
+      "ใช้เงื่อนไขเดียวกันกับผังและระยะห่าง",
+      "เก็บผังบล็อกพื้นฐานไว้นอกคิวรีเพื่อให้ยังอ่านได้ในเบราว์เซอร์ที่ไม่รองรับ `@supports` แล้วย้าย `display` เข้าไปในคิวรีพร้อมความกว้างคอลัมน์และระยะห่าง ลองเปลี่ยน `grid` เป็น `tiles` เฉพาะในเงื่อนไข ทั้งผังสองคอลัมน์และระยะห่างจะหายไป",
+      "เมื่อใช้ `and` เบราว์เซอร์ต้องยอมรับการประกาศทั้งสองรายการ ส่วน `or` ยอมรับเพียงข้อเดียวก็พอ หากใช้ร่วมกันให้ใส่วงเล็บครอบกลุ่มหนึ่งอย่าง `((display: grid) and (gap: 6px)) or (display: flex)` ถ้ากฎด้านในต้องใช้แทร็กกริด การยอมให้เบราว์เซอร์ที่รองรับเพียง Flexbox ผ่านเงื่อนไขจะทำให้ผังผิดไป"
+    ],
+    "css": "section { width: 186px; }\n\nb {\n  display: block;\n  height: 32px;\n}\n\n@supports (display: grid) and (gap: 6px) {\n  section {\n    display: grid;\n    grid-template-columns: 60px 120px;\n    gap: 6px;\n  }\n}",
+    "html": "<section><b>A</b><b>B</b></section>",
+    "source": "https://www.w3.org/TR/css-conditional-3/#supports-queries"
+  },
+  {
+    "id": "scope-of-the-test",
+    "en": [
+      "What can the query prove?",
+      "`@supports selector(label:has(> input:checked))` tests whether the browser supports that selector. You can use it to group a new outline with extra spacing for the active label. Check the box separately to see whether your markup matches.",
+      "Similarly, `@supports (color: var(--ink))` can succeed when `--ink` is missing. The browser cannot resolve that name for a particular element until later. Try `color: var(--ink, navy)` if the missing value needs a default."
+    ],
+    "tw": [
+      "查詢能證明什麼？",
+      "`@supports selector(label:has(> input:checked))` 測試瀏覽器是否支援該選擇器。可以把勾選後標籤的外框和額外間距放在同一條件裡。至於這個選擇器能否選到目前的標籤，要實際勾選來確認。",
+      "即使未定義 `--ink`，`@supports (color: var(--ink))` 也可能成立。瀏覽器稍後才會在特定元素上解析變數。若變數缺少時需要預設顏色，試試 `color: var(--ink, navy)`。"
+    ],
+    "cn": [
+      "查询能证明什么？",
+      "`@supports selector(label:has(> input:checked))` 检测浏览器是否支持该选择器。可以在同一个条件里给选中的标签添加轮廓和额外间距。至于当前的标记结构是否匹配，还需要勾选复选框来确认。",
+      "即使没定义 `--ink`，`@supports (color: var(--ink))` 也可能成立。浏览器稍后才会在具体元素上解析这个变量。变量缺失时如果需要默认颜色，可以用 `color: var(--ink, navy)`。"
+    ],
+    "ja": [
+      "クエリーから何が分かるか",
+      "`@supports selector(label:has(> input:checked))` はこのセレクターへの対応を調べます。選択中のラベルに付ける輪郭線と余白を同じ条件で指定できます。実際のマークアップに一致するかどうかは、チェックを入れて確かめます。",
+      "同様に `--ink` が未定義でも `@supports (color: var(--ink))` は成立し得ます。各要素で変数を解決するのは後の段階です。未定義の場合に使う色を用意するなら `color: var(--ink, navy)` を試します。"
+    ],
+    "ko": [
+      "쿼리로 알 수 있는 범위",
+      "`@supports selector(label:has(> input:checked))`는 브라우저가 이 선택자를 지원하는지 검사합니다. 선택한 레이블에 줄 외곽선과 여백을 한 조건으로 묶을 수 있습니다. 실제 마크업과 일치하는지는 체크박스를 선택해서 확인하세요.",
+      "마찬가지로 `--ink`가 없어도 `@supports (color: var(--ink))`가 참일 수 있습니다. 각 요소에서 변수 값을 찾는 과정은 나중에 일어납니다. 변수가 없을 때 기본색이 필요하다면 `color: var(--ink, navy)`를 사용해 보세요."
+    ],
+    "th": [
+      "คิวรีบอกอะไรได้บ้าง",
+      "`@supports selector(label:has(> input:checked))` ตรวจว่าเบราว์เซอร์รองรับซีเล็กเตอร์นี้หรือไม่ จึงใช้เงื่อนไขเดียวกันกับเส้นขอบนอกและระยะห่างที่เพิ่มให้ป้ายที่เลือกได้ ส่วนการตรวจว่าโครงสร้าง HTML ตรงกันหรือไม่ต้องลองเลือกช่องทำเครื่องหมายด้วย",
+      "เช่นเดียวกัน `@supports (color: var(--ink))` อาจเป็นจริงแม้ไม่ได้กำหนด `--ink` เบราว์เซอร์จะหาค่าตัวแปรของแต่ละองค์ประกอบในขั้นถัดไป หากต้องการสีสำรองเมื่อไม่พบตัวแปรให้ลอง `color: var(--ink, navy)`"
+    ],
+    "source": "https://www.w3.org/TR/css-conditional-4/#at-supports-ext"
+  }
+]

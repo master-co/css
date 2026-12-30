@@ -1,0 +1,217 @@
+[
+  {
+    "id": "reading-path",
+    "en": [
+      "Follow a character, then a line",
+      "In 東京 (Tokyo), trace a path from 東 to 京. That is the inline axis. Then jump to 大 at the start of 大阪 (Osaka) to see the direction in which lines accumulate along the block axis. In the vertical example, the characters run down the sign and the next column is to the left.",
+      "The two letters at the end of `vertical-rl` describe that second movement. They tell you where to look for the next column. The base direction of the text is a separate input. These examples assume `direction: ltr`, the usual setting for Japanese."
+    ],
+    "tw": [
+      "先跟著字走，再看下一行",
+      "從「東京」的「東」移到「京」，就能找到行內軸。再跳到「大阪」的「大」，看看新的一行沿著區塊軸往哪裡排。直排範例的文字沿著指示牌往下讀，下一行在左邊。",
+      "`vertical-rl` 最後兩個字母描述的是第二個動作，告訴你要往哪裡找下一行。文字的基底方向由另一項設定決定。這裡的範例採用日文常用的 `direction: ltr`。"
+    ],
+    "cn": [
+      "先跟着字走，再看下一行",
+      "在日语地名“東京”中，从“東”移到“京”，就能找到行内轴。再跳到“大阪”的“大”，看看新的一行沿着块轴往哪里排。竖排示例的文字沿着指示牌往下读，下一行在左边。",
+      "`vertical-rl` 最后两个字母描述的是第二个动作，告诉你往哪里找下一行。文字的基础方向由另一项设置决定。这里的示例采用日语常用的 `direction: ltr`。"
+    ],
+    "ja": [
+      "一文字進んでから次の行へ移る",
+      "「東京」の「東」から「京」に指を動かすとインライン軸をたどれます。次に「大阪」の「大」に移ると、ブロック軸に沿って行が増える方向が分かります。縦書きの例では案内板の文字は上から下に進み、次の行は左側に来ます。",
+      "`vertical-rl` の末尾の二文字が表すのは二つ目の動きです。次の行を探す方向が分かります。テキストの基本方向は別の指定で決まります。ここでは日本語で通常使う `direction: ltr` を想定します。"
+    ],
+    "ko": [
+      "한 글자 이동한 뒤 다음 줄 찾기",
+      "도쿄(東京)의 첫 글자 東에서 京으로 손가락을 움직이면 인라인 축을 따라가게 됩니다. 이어서 오사카(大阪)의 첫 글자 大로 이동하면 블록 축을 따라 줄이 늘어나는 방향을 알 수 있습니다. 세로쓰기 예제에서 안내판의 글자는 아래로 이어지고 다음 줄은 왼쪽에 있습니다.",
+      "`vertical-rl` 끝의 두 글자는 두 번째 움직임을 나타냅니다. 다음 줄을 어느 쪽에서 찾아야 하는지 알려 줍니다. 텍스트의 기본 방향은 따로 정합니다. 여기서는 일본어에서 일반적으로 사용하는 `direction: ltr`을 가정합니다."
+    ],
+    "th": [
+      "ไล่ทีละตัวอักษรแล้วข้ามไปบรรทัดใหม่",
+      "ในชื่อโตเกียว (東京) ลองเลื่อนนิ้วจาก 東 ไปที่ 京 เพื่อดูแนวแกนอินไลน์ จากนั้นข้ามไปที่ 大 ซึ่งเป็นตัวแรกของชื่อโอซาก้า (大阪) เพื่อดูทิศทางที่บรรทัดเพิ่มขึ้นตามแกนบล็อก ในตัวอย่างแนวตั้ง ตัวอักษรเรียงลงตามป้ายและบรรทัดถัดไปอยู่ทางซ้าย",
+      "ตัวอักษรสองตัวท้ายของ `vertical-rl` บอกการเคลื่อนที่ครั้งที่สอง นั่นคือด้านที่จะพบบรรทัดถัดไป ทิศทางพื้นฐานของข้อความกำหนดแยกต่างหาก ตัวอย่างนี้ใช้ `direction: ltr` ตามปกติของภาษาญี่ปุ่น"
+    ],
+    "source": "https://www.w3.org/TR/css-writing-modes-4/#block-flow"
+  },
+  {
+    "id": "flow-choice",
+    "keys": [
+      "horizontal-tb",
+      "vertical-rl",
+      "vertical-lr",
+      "sideways-rl / sideways-lr"
+    ],
+    "en": [
+      "Choose the order of the lines",
+      "Each line runs horizontally. The next line starts below it. Use this to resume ordinary horizontal text inside a vertical publication.",
+      "Columns accumulate from right to left. Read the first column at the right edge, as in a traditional Japanese title.",
+      "Columns accumulate from left to right. Switching between the vertical modes exchanges which column comes first while keeping the characters in each column in the same order.",
+      "Use horizontal typesetting turned sideways. For left-to-right text, the first mode runs downward and the second upward. Test target browsers before relying on the direction of a rotated label."
+    ],
+    "tw": [
+      "選擇行的排列順序",
+      "每行橫向書寫，下一行在下方。可用來在直排出版物裡恢復一般橫排。",
+      "各行由右往左排。像傳統日文書名一樣，從右邊第一行開始讀。",
+      "各行由左往右排。切換兩種直排模式時，第一行所在的側邊會對調，各行裡的字序保持不變。",
+      "把橫排文字側轉。由左往右讀的文字用第一種模式會往下讀，第二種則往上讀。若標籤的轉向很重要，請先在目標瀏覽器測試。"
+    ],
+    "cn": [
+      "选择行的排列顺序",
+      "每行横向书写，下一行在下方。可用来在竖排出版物里恢复一般横排。",
+      "各行从右向左排。像传统日语书名一样，从右边第一行开始读。",
+      "各行从左向右排。切换两种竖排模式时，第一行所在的侧边会对调，各行里的字序保持不变。",
+      "把横排文字侧转。从左向右读的文字用第一种模式会向下读，第二种则向上读。如果标签的转向很重要，请先在目标浏览器测试。"
+    ],
+    "ja": [
+      "行の並び順を選ぶ",
+      "文字が横に進み、次の行は下に来ます。縦書きの刊行物で一部を通常の横書きに戻すときにも使えます。",
+      "行を右から左に並べます。従来の和書の題名のように右端の行から読みます。",
+      "行を左から右に並べます。二つの縦書きモードを切り替えると、一行目の位置が左右で入れ替わり、各行の中の文字の順番は変わりません。",
+      "横書きで組んだものを横倒しにします。左から右に読む文字の場合、前者は下向き、後者は上向きに進みます。ラベルの向きが重要なら対象のブラウザーで先に試します。"
+    ],
+    "ko": [
+      "줄 순서 선택하기",
+      "각 줄이 가로로 진행하고 다음 줄은 아래에 놓입니다. 세로쓰기 출판물 안에서 일반 가로쓰기로 돌아갈 때 사용합니다.",
+      "줄이 오른쪽에서 왼쪽으로 늘어납니다. 전통적인 일본어 책 제목처럼 오른쪽 끝의 첫 줄부터 읽습니다.",
+      "줄이 왼쪽에서 오른쪽으로 늘어납니다. 두 세로쓰기 모드 사이를 전환하면 첫 줄이 놓인 쪽이 바뀌고 각 줄 안의 글자 순서는 유지됩니다.",
+      "가로쓰기로 조판한 글자를 옆으로 돌립니다. 왼쪽에서 오른쪽으로 읽는 글에서는 첫 번째가 아래로, 두 번째가 위로 진행합니다. 레이블의 회전 방향이 중요하다면 지원할 브라우저에서 먼저 확인합니다."
+    ],
+    "th": [
+      "เลือกลำดับบรรทัด",
+      "แต่ละบรรทัดวิ่งตามแนวนอน บรรทัดใหม่อยู่ด้านล่าง ใช้เมื่อต้องการกลับมาเขียนแนวนอนตามปกติในสิ่งพิมพ์แนวตั้ง",
+      "เพิ่มคอลัมน์จากขวาไปซ้าย เริ่มอ่านคอลัมน์แรกทางขวาเหมือนชื่อหนังสือญี่ปุ่นแบบดั้งเดิม",
+      "เพิ่มคอลัมน์จากซ้ายไปขวา เมื่อสลับโหมดแนวตั้งทั้งสอง คอลัมน์แรกจะสลับฝั่งโดยยังรักษาลำดับตัวอักษรในแต่ละคอลัมน์",
+      "จัดแบบแนวนอนแล้วหมุนตะแคง สำหรับข้อความที่อ่านจากซ้ายไปขวา แบบแรกอ่านลงและแบบที่สองอ่านขึ้น ลองในเบราว์เซอร์เป้าหมายก่อนหากทิศที่ป้ายหันสำคัญต่อการใช้งาน"
+    ]
+  },
+  {
+    "id": "column-length",
+    "en": [
+      "Fit four characters per column",
+      "With a 20px font, `inline-size: 4em` gives a vertical line 80px of height. In a font where each of these Japanese characters advances by one em, the first four occupy the right column and the next four form a second column. The unitless line height of 1.5 gives each column 30px of width. Two columns need roughly 60px across.",
+      "Change the inline size to 3em. The heading grows wider as the characters wrap into three columns. If you set a fixed physical width as well, make sure the additional column can be seen. Punctuation, font substitution and embedded Latin words can all change the break positions."
+    ],
+    "tw": [
+      "每行放四個字",
+      "字級為 20px 時，`inline-size: 4em` 能讓直排的一行有 80px 高。如果所用字型裡這幾個日文字元各占一個 em，前四個排在右邊，後四個排成第二行。無單位的行高 1.5 讓每一行有 30px 寬，兩行合計約需 60px 寬。",
+      "把行內尺寸改成 3em。文字換成三行，標題就會變寬。若也固定了實體寬度，要確認多出來的一行仍看得到。標點、替代字型與穿插的拉丁單字都可能改變換行位置。"
+    ],
+    "cn": [
+      "每行放四个字",
+      "字号为 20px 时，`inline-size: 4em` 能让竖排的一行有 80px 高。如果所用字体里这几个日语字符各占一个 em，前四个排在右边，后四个排成第二行。无单位的行高 1.5 让每一行有 30px 宽，两行合计约需 60px 宽。",
+      "把行内尺寸改成 3em。文字换成三行，标题就会变宽。如果也固定了物理宽度，要确认多出来的一行仍看得到。标点、替代字体和穿插的拉丁单词都可能改变换行位置。"
+    ],
+    "ja": [
+      "一行に四文字を収める",
+      "フォントサイズが 20px なら、`inline-size: 4em` で縦書きの行の長さは 80px になります。ここにある漢字が一文字につき 1em 進むフォントでは、最初の四文字が右側の行に収まり、残る四文字が二行目に来ます。行の高さを単位なしの 1.5 にしたので、一行の幅は 30px、二行でおよそ 60px です。",
+      "インラインサイズを 3em に変えてみます。三行に折り返して見出しの幅が広がります。物理的な幅も固定した場合、増えた行が見えるか確認します。句読点、代替フォント、欧文の単語が交じると折り返し位置も変わります。"
+    ],
+    "ko": [
+      "한 줄에 네 글자 넣기",
+      "글꼴 크기가 20px이면 `inline-size: 4em`으로 세로줄의 높이가 80px이 됩니다. 예제의 일본어 글자가 하나에 1em씩 차지하는 글꼴이라면 첫 네 글자는 오른쪽 줄에 들어가고 나머지 네 글자는 둘째 줄이 됩니다. 단위 없는 줄 높이 1.5가 한 줄에 30px의 너비를 주므로 두 줄은 약 60px이 필요합니다.",
+      "인라인 크기를 3em으로 바꿉니다. 글자가 세 줄로 나뉘면서 제목의 너비가 커집니다. 물리적 너비도 고정했다면 추가된 줄이 보이는지 확인합니다. 문장 부호나 대체 글꼴, 중간에 들어간 라틴 문자 단어에 따라 줄바꿈 위치가 달라질 수 있습니다."
+    ],
+    "th": [
+      "วางสี่ตัวอักษรต่อคอลัมน์",
+      "เมื่อฟอนต์มีขนาด 20px ค่า `inline-size: 4em` ให้ความสูงบรรทัดแนวตั้ง 80px ถ้าฟอนต์ที่ใช้เลื่อนทีละหนึ่ง em ต่ออักษรญี่ปุ่นในตัวอย่าง สี่ตัวแรกจะอยู่คอลัมน์ขวาและอีกสี่ตัวอยู่คอลัมน์ที่สอง ความสูงบรรทัดแบบไม่มีหน่วยที่ 1.5 ทำให้แต่ละคอลัมน์กว้าง 30px สองคอลัมน์จึงใช้ความกว้างประมาณ 60px",
+      "ลองเปลี่ยนขนาดตามแกนอินไลน์เป็น 3em หัวเรื่องจะกว้างขึ้นเมื่อข้อความตัดเป็นสามคอลัมน์ ถ้ากำหนดความกว้างทางกายภาพไว้ตายตัวด้วย ให้ตรวจว่ายังเห็นคอลัมน์ที่เพิ่มมา เครื่องหมายวรรคตอน ฟอนต์สำรอง และคำอักษรละตินที่แทรกอยู่ล้วนเปลี่ยนจุดตัดบรรทัดได้"
+    ],
+    "css": ".poem {\n  margin: 0;\n  writing-mode: vertical-rl;\n  font: 20px/1.5 serif;\n  inline-size: 4em;\n}",
+    "html": "<h2 class=\"poem\" lang=\"ja\">春夏秋冬花鳥風月</h2>"
+  },
+  {
+    "id": "ribbon-edges",
+    "en": [
+      "Move a heading beside horizontal copy",
+      "The card places a vertical heading beside a horizontal description. Give the heading the vertical mode and let the card keep its usual horizontal flow. The flex row can then allocate a narrow strip to the title and give the rest of its width to the description.",
+      "The heading’s `border-block-end` faces left because the next column would appear on that side. Here the heading sits on the right of the description, so the border becomes a divider. Change the heading alone to `vertical-lr` and the divider moves to its outside edge. The card’s `gap` still measures the space between the two items."
+    ],
+    "tw": [
+      "把直排標題放在橫排說明旁",
+      "這張卡片把直排標題和橫排說明並列。只在標題設定直排，卡片維持原本的橫排方向。Flex 橫列就能分一條窄帶給標題，把剩下的寬度留給說明。",
+      "標題的 `border-block-end` 在左側，因為下一行會出現在這一邊。這裡的標題位於說明右邊，框線剛好成為分隔線。只把標題改成 `vertical-lr`，分隔線就會移到外側。卡片的 `gap` 仍然量的是兩個項目之間的距離。"
+    ],
+    "cn": [
+      "把竖排标题放在横排说明旁",
+      "这张卡片把竖排标题和横排说明并列。只在标题设置竖排，卡片保持原来的横排方向。Flex 横排就能分一条窄带给标题，把剩下的宽度留给说明。",
+      "标题的 `border-block-end` 在左侧，因为下一行会出现在这一边。这里的标题位于说明右边，边框正好成为分隔线。只把标题改成 `vertical-lr`，分隔线就会移到外侧。卡片的 `gap` 仍然量的是两个项目之间的距离。"
+    ],
+    "ja": [
+      "横書きの説明の横に縦書きの見出しを置く",
+      "このカードは縦書きの見出しと横書きの説明を並べます。見出しだけを縦書きにし、カードは通常の横書きのままにします。Flex の行では細い帯状の領域を見出しに割り当て、残った幅を説明に使えます。",
+      "見出しの `border-block-end` は次の行が来る左側に付きます。ここでは見出しが説明の右側にあるので、この罫線が仕切りになります。見出しだけを `vertical-lr` に変えると、仕切りが外側に移ります。カードの `gap` は引き続き二つのアイテムの間隔です。"
+    ],
+    "ko": [
+      "가로 설명문 옆에 세로 제목 놓기",
+      "이 카드는 세로 제목과 가로 설명문을 나란히 놓습니다. 제목만 세로쓰기로 지정하고 카드는 일반 가로쓰기를 유지합니다. 그러면 Flex 행이 제목에 좁은 띠 모양의 공간을 주고 남은 너비를 설명문에 할당할 수 있습니다.",
+      "제목의 `border-block-end`는 다음 줄이 놓일 왼쪽에 생깁니다. 여기서는 제목이 설명문 오른쪽에 있어 이 테두리가 구분선이 됩니다. 제목만 `vertical-lr`로 바꾸면 구분선이 바깥쪽으로 이동합니다. 카드의 `gap`은 여전히 두 항목 사이의 간격입니다."
+    ],
+    "th": [
+      "วางหัวเรื่องแนวตั้งข้างคำอธิบายแนวนอน",
+      "การ์ดนี้วางหัวเรื่องแนวตั้งไว้ข้างคำอธิบายแนวนอน กำหนดโหมดแนวตั้งเฉพาะที่หัวเรื่องแล้วปล่อยการ์ดไว้ในแนวนอนตามเดิม แถว Flex จึงแบ่งพื้นที่แถบแคบให้หัวเรื่องและให้ความกว้างที่เหลือแก่คำอธิบายได้",
+      "`border-block-end` ของหัวเรื่องอยู่ซ้ายเพราะเป็นด้านที่จะเพิ่มคอลัมน์ถัดไป ในที่นี้หัวเรื่องอยู่ขวาของคำอธิบาย เส้นขอบจึงทำหน้าที่เป็นเส้นแบ่ง ลองเปลี่ยนหัวเรื่องอย่างเดียวเป็น `vertical-lr` เส้นแบ่งจะย้ายไปขอบด้านนอก ส่วน `gap` ของการ์ดยังวัดช่องว่างระหว่างรายการทั้งสอง"
+    ],
+    "css": ".card {\n  display: flex;\n  gap: 1rem;\n  align-items: flex-start;\n}\n\n.card p {\n  flex: 1;\n  margin: 0;\n}\n\n.card strong {\n  writing-mode: vertical-rl;\n  border-block-end: 2px solid;\n  padding-block-end: 0.5rem;\n}",
+    "html": "<div class=\"card\" lang=\"ja\">\n  <p>夜の庭をゆっくり歩く。</p>\n  <strong>月明かり</strong>\n</div>"
+  },
+  {
+    "id": "vertical-details",
+    "en": [
+      "Decide what to do with Latin text",
+      "A station sign might contain both a Japanese place name and the airport code HND. In a mixed vertical line the Latin code normally turns as a group. To stack just those three letters upright, wrap the code and set `text-orientation: upright` on it. Check that the extra height still fits the available line.",
+      "A transform on a horizontal sign leaves its original footprint in layout. Vertical writing changes the footprint as the text wraps. Compare the room left for neighboring entries when you insert a longer translation. A transform may be enough for a purely decorative stamp that never participates in a text column."
+    ],
+    "tw": [
+      "處理穿插的拉丁文字",
+      "車站標示可能同時有日文地名和機場代碼 HND。混排的直行裡，拉丁代碼通常會整組側轉。若要只讓這三個字母直立堆疊，包住代碼並在該元素上設定 `text-orientation: upright`。確認增加的高度仍放得進這一行。",
+      "對橫排標示套用變形，版面仍會保留原本的位置與尺寸。直排文字則會隨著換行改變占用空間。換成較長的譯文，比較相鄰項目還剩多少空間。純裝飾的印章若完全不參與文字分行，使用變形可能就夠了。"
+    ],
+    "cn": [
+      "处理穿插的拉丁文字",
+      "车站标识可能同时有日语地名和机场代码 HND。混排的竖行里，拉丁代码通常会整组侧转。如果只想让这三个字母直立堆叠，包住代码并在该元素上设置 `text-orientation: upright`。确认增加的高度仍放得进这一行。",
+      "对横排标识应用变换，布局仍会保留原来的位置和尺寸。竖排文字则会随着换行改变占用空间。换成较长的译文，比较相邻项目还剩多少空间。纯装饰的印章如果完全不参与文字分行，使用变换可能就够了。"
+    ],
+    "ja": [
+      "欧文をどう組むか",
+      "駅の案内板には日本語の地名と空港コード HND が一緒に入ることがあります。和欧混植の縦書きでは、通常コード全体が横倒しになります。この三文字だけを一字ずつ立てるには、コードを囲んでその要素に `text-orientation: upright` を指定します。長くなっても一行に収まるか確認します。",
+      "横書きの案内板を変形しても、レイアウト上の占有領域は元のままです。縦書きでは折り返しに応じて占有領域も変わります。長い訳文を入れたときに隣の項目に残る空間を比べます。文字組みに関わらない飾りのスタンプなら変形でも足りることがあります。"
+    ],
+    "ko": [
+      "라틴 문자 처리하기",
+      "역 안내판에는 일본어 지명과 공항 코드 HND가 함께 올 수 있습니다. 세로로 혼합 조판할 때 라틴 문자 코드는 보통 한 덩어리로 옆으로 눕습니다. 이 세 글자만 똑바로 세워 쌓으려면 코드를 감싸고 해당 요소에 `text-orientation: upright`를 지정합니다. 늘어난 높이로도 한 줄에 들어가는지 확인합니다.",
+      "가로 안내판에 변환을 적용해도 레이아웃에서 원래 차지한 공간은 그대로 남습니다. 세로쓰기에서는 줄바꿈에 따라 차지하는 공간이 바뀝니다. 더 긴 번역문을 넣어 이웃한 항목에 남는 공간을 비교합니다. 텍스트 줄에 참여하지 않는 장식용 도장이라면 변환으로도 충분할 수 있습니다."
+    ],
+    "th": [
+      "จัดการตัวอักษรละตินที่แทรกอยู่",
+      "ป้ายสถานีอาจมีทั้งชื่อสถานที่ภาษาญี่ปุ่นและรหัสสนามบิน HND ในบรรทัดแนวตั้งแบบผสม รหัสละตินมักตะแคงไปทั้งกลุ่ม ถ้าต้องการตั้งตรงซ้อนกันเฉพาะสามตัวนี้ ให้ครอบรหัสแล้วกำหนด `text-orientation: upright` ที่องค์ประกอบนั้น ตรวจว่าความสูงที่เพิ่มขึ้นยังพอดีกับบรรทัด",
+      "การแปลงรูปป้ายแนวนอนยังคงพื้นที่เดิมไว้ในเลย์เอาต์ ส่วนการเขียนแนวตั้งจะเปลี่ยนพื้นที่ที่ใช้เมื่อตัดบรรทัด ลองใส่คำแปลที่ยาวขึ้นแล้วเทียบพื้นที่ที่เหลือให้รายการข้างเคียง ถ้าเป็นตราประทับตกแต่งล้วน ๆ ที่ไม่ร่วมจัดบรรทัดกับข้อความ การแปลงรูปอาจเพียงพอ"
+    ]
+  },
+  {
+    "id": "column-audit",
+    "en": [
+      "Trace an unexpected extra column",
+      "Select the element containing the text. Check its computed writing mode, the physical height that limits each line and any inherited font size or letter spacing. In a vertical line even a small increase in tracking can push one more character into a new column. Zoom the page and verify that the last column is still reachable and the first and last characters remain selectable."
+    ],
+    "tw": [
+      "找出多排一行的原因",
+      "選取包含文字的元素。查看算出的書寫模式、限制每一行的實體高度，以及繼承來的字級與字距。直排時字距只要增加一點，就可能把一個字推到新的一行。放大頁面，確認最後一行仍然能看到，第一個字與最後一個字都能選取。"
+    ],
+    "cn": [
+      "找出多排一行的原因",
+      "选中包含文字的元素。查看计算出的书写模式、限制每一行的物理高度，以及继承来的字号和字距。竖排时字距只要增加一点，就可能把一个字推到新的一行。放大页面，确认最后一行仍然能看到，第一个字和最后一个字都能选中。"
+    ],
+    "ja": [
+      "想定外に行が増えたら",
+      "文字を含む要素を選びます。書字モードの計算値、各行の長さを制限する物理的な高さ、継承したフォントサイズや字間を調べます。縦書きでは字間が少し広がるだけで一文字が次の行に送られることがあります。ページを拡大して最終行にたどり着けるか、先頭と末尾の文字を選択できるか確認します。"
+    ],
+    "ko": [
+      "예상보다 줄이 늘어났을 때",
+      "텍스트가 들어 있는 요소를 선택합니다. 계산된 쓰기 모드와 각 줄을 제한하는 물리적 높이, 상속된 글꼴 크기와 자간을 검사합니다. 세로쓰기에서는 자간이 조금만 늘어나도 한 글자가 새 줄로 밀려날 수 있습니다. 페이지를 확대해 마지막 줄에 여전히 접근할 수 있고 첫 글자와 마지막 글자를 선택할 수 있는지 확인합니다."
+    ],
+    "th": [
+      "หาสาเหตุที่มีคอลัมน์เกินมา",
+      "เลือกองค์ประกอบที่มีข้อความ ตรวจค่าโหมดการเขียนที่คำนวณแล้ว ความสูงทางกายภาพที่จำกัดแต่ละบรรทัด รวมทั้งขนาดฟอนต์และระยะห่างตัวอักษรที่สืบทอดมา ในแนวตั้งการเพิ่มช่องไฟเพียงเล็กน้อยอาจดันตัวอักษรหนึ่งตัวไปขึ้นคอลัมน์ใหม่ ลองซูมหน้าแล้วตรวจว่ายังเข้าถึงคอลัมน์สุดท้ายและเลือกตัวอักษรตัวแรกกับตัวสุดท้ายได้"
+    ]
+  }
+]

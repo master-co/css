@@ -1,0 +1,115 @@
+[
+  {
+    "id": "hidden-character",
+    "en": [
+      "What separates sun and flower?",
+      "In the HTML source the sequence `&shy;` stands for one soft hyphen, `U+00AD`. It marks a possible break between sun and flower. The box is seven cells wide and the complete English word needs nine. With `manual` the browser can show a mark after sun and place the remaining six letters on the next line.",
+      "Widen the box to `10ch`. The two parts should read as one word with no mark between them. A literal hyphen typed into the word would still be visible at that width. The Master CSS class `(hyphens:manual)` controls how the browser uses the opportunity. The author supplies its position in the text."
+    ],
+    "tw": [
+      "sun 與 flower 之間藏了什麼？",
+      "HTML 原始碼中的 `&shy;` 代表一個軟連字號 `U+00AD`，標出 sun 和 flower 之間可斷行的位置。框寬七格，完整的英文單字需要九格。使用 `manual` 時，瀏覽器可以在 sun 後顯示記號，將剩下六個字母放到下一行。",
+      "把框加寬到 `10ch`。兩部分應該會合成一個單字，中間沒有記號。如果直接在字中輸入連字號，這個寬度下仍會顯示。Master CSS 的 `(hyphens:manual)` 類別控制瀏覽器如何使用斷點，斷點位置由作者在文字裡指定。"
+    ],
+    "cn": [
+      "sun 和 flower 之间藏着什么？",
+      "HTML 源码中的 `&shy;` 代表一个软连字符 `U+00AD`，标出 sun 和 flower 之间可以断行的位置。框宽七格，完整的英文单词需要九格。使用 `manual` 时，浏览器可以在 sun 后显示记号，把剩下的六个字母放到下一行。",
+      "把框加宽到 `10ch`。两部分应该会合成一个单词，中间没有记号。如果直接在词中输入连字符，在这个宽度下仍会显示。Master CSS 的 `(hyphens:manual)` 类控制浏览器如何使用断行位置，具体位置由作者在文字中指定。"
+    ],
+    "ja": [
+      "sun と flower の間にある文字",
+      "HTML ソースの `&shy;` は 1 文字のソフトハイフン `U+00AD` を表します。sun と flower の間で分割できることを示します。枠の幅は 7 文字分で、英単語全体には 9 文字分が必要です。`manual` にすると、ブラウザーは sun のあとに記号を表示し、残りの 6 文字を次の行に送れます。",
+      "枠を `10ch` に広げます。二つの部分が記号を挟まず一つの単語として読めるはずです。直接入力したハイフンならこの幅でも見えます。Master CSS の `(hyphens:manual)` クラスはブラウザーによる分割位置の使い方を制御します。位置は作成者がテキストの中で指定します。"
+    ],
+    "ko": [
+      "sun과 flower 사이에 숨은 문자",
+      "HTML 소스의 `&shy;`는 소프트 하이픈 한 문자 `U+00AD`를 나타냅니다. sun과 flower 사이에서 줄을 나눌 수 있음을 표시합니다. 상자는 일곱 칸 너비이고 영어 단어 전체는 아홉 칸이 필요합니다. `manual`을 사용하면 브라우저가 sun 뒤에 기호를 표시하고 남은 여섯 글자를 다음 줄에 놓을 수 있습니다.",
+      "상자를 `10ch`로 넓힙니다. 두 부분이 기호 없이 한 단어로 보여야 합니다. 직접 입력한 하이픈은 이 너비에서도 보입니다. Master CSS의 `(hyphens:manual)` 클래스는 브라우저가 줄바꿈 지점을 사용하는 방식을 제어합니다. 위치는 작성자가 텍스트에 지정합니다."
+    ],
+    "th": [
+      "สิ่งที่ซ่อนอยู่ระหว่าง sun กับ flower",
+      "ในต้นฉบับ HTML ชุดอักขระ `&shy;` แทนยัติภังค์แบบอ่อนหนึ่งตัว `U+00AD` ซึ่งระบุจุดที่แบ่งระหว่าง sun กับ flower ได้ กล่องกว้างเจ็ดช่องแต่คำภาษาอังกฤษทั้งคำต้องใช้เก้าช่อง เมื่อใช้ `manual` เบราว์เซอร์สามารถแสดงเครื่องหมายหลัง sun แล้ววางตัวอักษรอีกหกตัวในบรรทัดถัดไป",
+      "ขยายกล่องเป็น `10ch` ทั้งสองส่วนควรอ่านเป็นคำเดียวโดยไม่มีเครื่องหมายคั่น หากพิมพ์ยัติภังค์ปกติลงในคำจะยังมองเห็นได้ที่ความกว้างนี้ คลาส `(hyphens:manual)` ของ Master CSS ควบคุมวิธีที่เบราว์เซอร์ใช้จุดตัด ส่วนผู้เขียนระบุตำแหน่งในข้อความ"
+    ]
+  },
+  {
+    "id": "choose-a-break",
+    "keys": [
+      "none",
+      "manual",
+      "auto"
+    ],
+    "en": [
+      "Who chooses the break?",
+      "Disable hyphenation even at soft hyphens. An ordinary visible hyphen in a name such as Jean-Luc can still offer a line break. Use a separate wrapping rule if the entire name must stay together.",
+      "Use only explicitly suggested positions within a word. This is the initial value. It suits a short, carefully edited heading where you know exactly how a compound word should split.",
+      "Let the browser find suitable positions using the language of the text and available hyphenation resources. A word with an explicit soft hyphen usually uses the author’s suggestions in preference to automatic ones."
+    ],
+    "tw": [
+      "誰來選擇斷點？",
+      "停用斷字，連軟連字號也不採用。Jean-Luc 這類名字裡可見的一般連字號仍可能提供斷點。若整個名字必須保持完整，請另外設定折行規則。",
+      "只在單字內明確建議的位置斷字。這是初始值。適合經過仔細編輯的短標題，尤其是已確定複合字應在哪裡斷開時。",
+      "讓瀏覽器依文字語言與可用的斷字資源尋找合適位置。單字若含有明確的軟連字號，通常會優先使用作者建議的斷點。"
+    ],
+    "cn": [
+      "谁来选择断行位置？",
+      "禁用断词，连软连字符也不采用。Jean-Luc 这类名字里可见的普通连字符仍可能提供断行位置。如果整个名字必须保持完整，请另外设置换行规则。",
+      "只在单词内部明确建议的位置断词。这是初始值。适合经过仔细编辑的短标题，尤其是已确定复合词应该在哪里断开时。",
+      "让浏览器根据文字语言和可用的断词资源寻找合适的位置。单词如果包含明确的软连字符，通常会优先使用作者建议的位置。"
+    ],
+    "ja": [
+      "分割位置を誰が選ぶか",
+      "ソフトハイフンの位置でもハイフネーションを行いません。Jean-Luc のような名前にある、常に見えるハイフンでは引き続き折り返せることがあります。名前全体を一緒に保つには折り返しを別に指定します。",
+      "単語内で明示された位置だけを使います。これが初期値です。複合語の分け方が決まっている、丁寧に編集した短い見出しに向いています。",
+      "テキストの言語と利用可能なハイフネーション用のデータに基づいて、ブラウザーが適切な位置を探します。ソフトハイフンのある単語では通常、作成者が提案した位置が優先されます。"
+    ],
+    "ko": [
+      "나눌 위치는 누가 정할까?",
+      "소프트 하이픈 위치에서도 하이픈 처리를 하지 않습니다. Jean-Luc 같은 이름에 보이는 일반 하이픈은 여전히 줄바꿈 지점이 될 수 있습니다. 이름 전체를 붙여 두려면 별도 줄바꿈 규칙을 사용합니다.",
+      "단어 안에 명시적으로 제안한 위치만 사용합니다. 초깃값입니다. 합성어를 나눌 위치가 분명하고 세밀하게 편집한 짧은 제목에 적합합니다.",
+      "브라우저가 텍스트의 언어와 사용 가능한 하이픈 처리 자료에 따라 적절한 위치를 찾습니다. 명시적인 소프트 하이픈이 있는 단어는 보통 작성자가 제안한 위치가 우선합니다."
+    ],
+    "th": [
+      "ใครเป็นผู้เลือกจุดตัด",
+      "ปิดการแบ่งคำด้วยยัติภังค์แม้ตรงที่มียัติภังค์แบบอ่อน ยัติภังค์ปกติที่มองเห็นในชื่ออย่าง Jean-Luc ยังอาจเป็นจุดตัดบรรทัด ถ้าต้องการให้ชื่ออยู่ด้วยกันทั้งชื่อ ให้ใช้กฎการตัดบรรทัดแยกต่างหาก",
+      "ใช้เฉพาะตำแหน่งที่แนะนำไว้ชัดเจนภายในคำ เป็นค่าเริ่มต้น เหมาะกับหัวข้อสั้นที่ผ่านการตรวจแก้และรู้แน่ชัดว่าควรแบ่งคำประสมตรงไหน",
+      "ให้เบราว์เซอร์หาตำแหน่งที่เหมาะสมจากภาษาของข้อความและข้อมูลการแบ่งคำที่มีอยู่ ถ้าระบุยัติภังค์แบบอ่อนในคำ มักใช้ตำแหน่งที่ผู้เขียนแนะนำก่อนตำแหน่งอัตโนมัติ"
+    ],
+    "source": "https://www.w3.org/TR/css-text-3/#hyphens-property"
+  },
+  {
+    "id": "automatic-language",
+    "en": [
+      "Test a German caption",
+      "Set the language on the caption, especially when the rest of the page uses another language. Try several widths. If a long German compound still runs past the edge, confirm that the caption can wrap and that `word-break: break-all` is absent. That setting allows arbitrary breaks without hyphenation.",
+      "A browser can recognize `hyphens: auto` without having German hyphenation data available. Test the actual text on target devices. In this caption, `overflow-wrap: anywhere` provides a last resort when a word cannot fit. A break with no hyphen may come from that fallback. Temporarily remove it to see what the language rules can do on their own."
+    ],
+    "tw": [
+      "測試德文圖說",
+      "替圖說設定語言，尤其在頁面其餘部分使用另一種語言時。試幾種寬度。若德文複合長字仍超出邊緣，請確認圖說允許折行，也沒有套用 `word-break: break-all`。這個設定允許字中斷行，卻不會套用連字號斷字。",
+      "瀏覽器可能認得 `hyphens: auto`，卻沒有德文斷字資料。請在目標裝置上測試實際文字。這則圖說用 `overflow-wrap: anywhere` 在單字放不下時提供最後的斷行機會。沒有連字號的斷行可能來自這項備援方式。暫時移除它，看看只靠語言規則能做到什麼程度。"
+    ],
+    "cn": [
+      "测试德语图注",
+      "给图注设置语言，尤其是在页面其他部分使用另一种语言时。试几种宽度。若德语复合长词仍超出边缘，请确认图注允许换行，也没有应用 `word-break: break-all`。这个设置允许在词内断行，但不会进行连字符断词。",
+      "浏览器可能识别 `hyphens: auto`，却没有德语断词数据。请在目标设备上测试实际文字。这则图注用 `overflow-wrap: anywhere` 在单词放不下时提供最后的断行机会。没有连字符的断行可能来自这项回退方案。暂时移除它，看看仅靠语言规则能做到什么程度。"
+    ],
+    "ja": [
+      "ドイツ語のキャプションを試す",
+      "ページのほかの部分が別の言語なら、キャプションの言語を特に忘れずに指定します。複数の幅で試します。長いドイツ語の複合語がまだはみ出す場合は、折り返しが許可されているか、`word-break: break-all` が適用されていないか確認します。この指定はハイフネーションを行わず単語内での折り返しを許可します。",
+      "ブラウザーが `hyphens: auto` を認識しても、ドイツ語のハイフネーション用データを持っているとは限りません。対象端末で実際の文を試してください。この例の `overflow-wrap: anywhere` は単語が入らないときの最後の手段です。ハイフンのない折り返しはこの指定による可能性があります。一時的に外して言語の規則だけでどうなるか確認します。"
+    ],
+    "ko": [
+      "독일어 설명문 시험하기",
+      "특히 나머지 페이지의 언어가 다르다면 설명문에 언어를 지정합니다. 여러 너비로 시험합니다. 긴 독일어 합성어가 계속 넘친다면 줄바꿈이 허용되고 `word-break: break-all`이 적용되지 않았는지 확인하세요. 이 설정은 하이픈 처리 없이 단어 안에서 줄을 바꿀 수 있게 합니다.",
+      "브라우저가 `hyphens: auto`를 인식하더라도 독일어 하이픈 처리 데이터가 없을 수 있습니다. 대상 기기에서 실제 문장을 시험하세요. 이 예제의 `overflow-wrap: anywhere`는 단어가 들어가지 않을 때 쓰는 마지막 수단입니다. 하이픈이 없는 줄바꿈은 이 설정 때문일 수 있습니다. 잠시 제거해 언어 규칙만으로 어떻게 나뉘는지 봅니다."
+    ],
+    "th": [
+      "ทดสอบคำบรรยายภาษาเยอรมัน",
+      "ตั้งภาษาให้คำบรรยาย โดยเฉพาะเมื่อส่วนอื่นของหน้าใช้ภาษาอื่น ลองหลายความกว้าง ถ้าคำประสมภาษาเยอรมันที่ยาวยังล้นขอบ ตรวจว่าคำบรรยายตัดบรรทัดได้และไม่ได้ใช้ `word-break: break-all` เพราะค่านี้อนุญาตให้แบ่งภายในคำโดยไม่ใช้ยัติภังค์",
+      "เบราว์เซอร์อาจรู้จัก `hyphens: auto` แต่ไม่มีข้อมูลแบ่งคำภาษาเยอรมัน ให้ลองข้อความจริงบนอุปกรณ์เป้าหมาย ตัวอย่างนี้ใช้ `overflow-wrap: anywhere` เป็นทางสุดท้ายเมื่อคำยาวเกินที่ว่าง จุดตัดที่ไม่มียัติภังค์อาจมาจากค่าสำรองนี้ ลองนำออกชั่วคราวเพื่อดูผลจากกฎของภาษาเพียงอย่างเดียว"
+    ],
+    "css": ".caption {\n  inline-size: 13ch;\n  hyphens: auto;\n  overflow-wrap: anywhere;\n}",
+    "html": "<p class=\"caption\" lang=\"de\">\n  Sonnenblumenfelder im August\n</p>"
+  }
+]

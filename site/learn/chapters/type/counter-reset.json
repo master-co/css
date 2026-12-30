@@ -1,0 +1,116 @@
+[
+  {
+    "id": "first-number",
+    "keys": [
+      "part 0",
+      "part 3",
+      "none"
+    ],
+    "en": [
+      "Pick the number before the first label",
+      "Create a counter named `part` with the usual starting value. `counter-reset: part` has the same effect. The first entry adds 1 before its label reads the counter.",
+      "Start three steps into a longer series. With an increment of 1 the first two labels read 4 and 5. Put `(counter-reset:part_3)` on the section that contains both entries.",
+      "Create no counter here. The first increment can create one at zero, so this looks like the first option in isolation. If there is an outer `part` counter, the entries can continue that sequence instead."
+    ],
+    "tw": [
+      "選擇第一個標籤之前的數字",
+      "用一般的起始值建立名為 `part` 的計數器。`counter-reset: part` 效果相同。第一項會先加 1，再由標籤讀取計數值。",
+      "接續較長序列的前三項。每次加 1，前兩個標籤就是 4 和 5。將 `(counter-reset:part_3)` 放在包含這兩個項目的區段上。",
+      "這裡不建立計數器。第一次遞增可以從零建立一個，所以單獨測試時看起來和第一個選項一樣。若外層有 `part` 計數器，各項就可能接著外層的序列編號。"
+    ],
+    "cn": [
+      "选择第一个标签之前的数字",
+      "用通常的起始值创建名为 `part` 的计数器。`counter-reset: part` 效果相同。第一项会先加 1，再由标签读取计数值。",
+      "接续较长序列的前三项。每次加 1，前两个标签就是 4 和 5。将 `(counter-reset:part_3)` 放在包含这两个项目的区段上。",
+      "这里不创建计数器。第一次递增可以从零创建一个，所以单独测试时看起来和第一个选项一样。如果外层有 `part` 计数器，各项就可能接着外层的序列编号。"
+    ],
+    "ja": [
+      "最初のラベルの直前の値を決める",
+      "通常の初期値で `part` というカウンターを作ります。`counter-reset: part` でも同じです。最初の項目で 1 を足し、その後ラベルが値を読みます。",
+      "長い連番の 3 件目までが済んだ状態です。1 ずつ増やすと最初の 2 件は 4 と 5 です。両方を含むセクションに `(counter-reset:part_3)` を付けます。",
+      "ここでは作成しません。最初の加算でゼロから作れるので、単独では最初の選択肢と同じに見えます。外側に `part` があればその続きを数えられます。"
+    ],
+    "ko": [
+      "첫 레이블 직전의 숫자 고르기",
+      "기본 시작값으로 `part`라는 카운터를 만듭니다. `counter-reset: part`와 효과가 같습니다. 첫 항목에서 1을 더한 뒤 레이블이 값을 읽습니다.",
+      "긴 순서에서 세 항목 다음부터 시작합니다. 1씩 증가하면 첫 두 레이블은 4와 5입니다. 두 항목을 모두 감싸는 구역에 `(counter-reset:part_3)`을 지정합니다.",
+      "여기에서는 카운터를 만들지 않습니다. 첫 증가에서 0부터 만들 수 있어 단독으로 보면 첫 번째 옵션과 같습니다. 바깥에 `part` 카운터가 있다면 그 순서를 이어 갈 수 있습니다."
+    ],
+    "th": [
+      "เลือกตัวเลขก่อนป้ายแรก",
+      "สร้างตัวนับชื่อ `part` ด้วยค่าเริ่มต้นตามปกติ `counter-reset: part` ให้ผลเหมือนกัน ข้อแรกบวก 1 ก่อนที่ป้ายจะอ่านค่า",
+      "เริ่มต่อจากสามข้อแรกของชุดที่ยาวกว่า เมื่อเพิ่มทีละ 1 สองป้ายแรกจะแสดง 4 และ 5 ใส่ `(counter-reset:part_3)` ที่ส่วนที่ครอบทั้งสองข้อ",
+      "ไม่สร้างตัวนับตรงนี้ การเพิ่มครั้งแรกสร้างตัวนับจากศูนย์ได้ เมื่อทดสอบแยกจึงดูเหมือนตัวเลือกแรก ถ้ามีตัวนับ `part` อยู่ด้านนอก รายการอาจนับต่อจากชุดนั้น"
+    ],
+    "source": "https://www.w3.org/TR/css-lists-3/#counter-reset"
+  },
+  {
+    "id": "nested-outline",
+    "en": [
+      "Number the sections within each chapter",
+      "A second reset on a descendant can create a nested counter with the same name. In this outline Weather is topic 2. The inner list creates its own `topic` and counts Rain and Wind as 1 and 2. Gear belongs to the outer list and takes 3.",
+      "`counter(topic)` would read only the innermost value. Use `counters(topic, \".\")` to join the levels and get 2.1 and 2.2. In the HTML, move the Wind item to the outer list just before Gear. It becomes 3 and Gear becomes 4 without editing any label."
+    ],
+    "tw": [
+      "分章為小節編號",
+      "在後代元素再次重設，可建立同名的巢狀計數器。大綱中的 Weather 是第 2 個主題。內層清單建立自己的 `topic`，把 Rain 和 Wind 編為 1 和 2。Gear 屬於外層清單，因此是 3。",
+      "`counter(topic)` 只會讀取最內層的值。用 `counters(topic, \".\")` 串起各層，就能得到 2.1 和 2.2。試著在 HTML 中把 Wind 移到外層清單，放在 Gear 前面。它會變成 3，Gear 變成 4，無須編輯任何標籤。"
+    ],
+    "cn": [
+      "分章给小节编号",
+      "在后代元素再次重置，可以创建同名的嵌套计数器。大纲中的 Weather 是第 2 个主题。内层列表创建自己的 `topic`，把 Rain 和 Wind 编为 1 和 2。Gear 属于外层列表，因此是 3。",
+      "`counter(topic)` 只会读取最内层的值。用 `counters(topic, \".\")` 串起各层，就能得到 2.1 和 2.2。试着在 HTML 中把 Wind 移到外层列表，放在 Gear 前面。它会变成 3，Gear 变成 4，无须编辑任何标签。"
+    ],
+    "ja": [
+      "章ごとに節番号を付ける",
+      "子孫で再度リセットすると同名のカウンターを入れ子にできます。この目次で Weather は 2 番目です。内側のリストは独自の `topic` を作り、Rain と Wind を 1 と 2 と数えます。Gear は外側のリストなので 3 です。",
+      "`counter(topic)` は最も内側の値だけを読みます。`counters(topic, \".\")` で階層をつなぐと 2.1 と 2.2 になります。HTML で Wind を外側のリストの Gear の直前に移すと、ラベルを書き換えなくても Wind が 3、Gear が 4 になります。"
+    ],
+    "ko": [
+      "장마다 절 번호 매기기",
+      "자손에서 다시 초기화하면 같은 이름의 중첩 카운터를 만들 수 있습니다. 이 목차에서 Weather는 2번 주제입니다. 안쪽 목록은 자체 `topic`을 만들어 Rain과 Wind에 1과 2를 붙입니다. Gear는 바깥 목록에 속해 3번입니다.",
+      "`counter(topic)`은 가장 안쪽 값만 읽습니다. `counters(topic, \".\")`으로 단계를 연결하면 2.1과 2.2가 됩니다. HTML에서 Wind를 바깥 목록의 Gear 바로 앞으로 옮기면 레이블을 고치지 않아도 Wind가 3, Gear가 4가 됩니다."
+    ],
+    "th": [
+      "ใส่เลขหัวข้อย่อยในแต่ละบท",
+      "การรีเซ็ตอีกครั้งที่องค์ประกอบภายในสร้างตัวนับชื่อเดียวกันซ้อนอีกชั้นได้ ในโครงร่างนี้ Weather เป็นหัวข้อ 2 รายการด้านในสร้าง `topic` ของตัวเองแล้วนับ Rain กับ Wind เป็น 1 และ 2 ส่วน Gear อยู่ในรายการด้านนอกจึงเป็น 3",
+      "`counter(topic)` อ่านเฉพาะค่าชั้นในสุด ใช้ `counters(topic, \".\")` เชื่อมแต่ละระดับเพื่อให้ได้ 2.1 และ 2.2 ใน HTML ลองย้าย Wind ไปไว้ในรายการด้านนอกก่อน Gear แล้ว Wind จะเปลี่ยนเป็น 3 และ Gear เป็น 4 โดยไม่ต้องแก้ป้ายใด ๆ"
+    ],
+    "css": ".outline, .outline ol {\n  counter-reset: topic;\n  list-style: none;\n  padding-inline-start: 1.5em;\n}\n\n.outline li {\n  counter-increment: topic;\n}\n\n.outline li::before {\n  content: counters(topic, \".\") \" \";\n}",
+    "html": "<ol class=\"outline\" role=\"list\">\n  <li>Overview</li>\n  <li>Weather\n    <ol role=\"list\">\n      <li>Rain</li>\n      <li>Wind</li>\n    </ol>\n  </li>\n  <li>Gear</li>\n</ol>",
+    "source": "https://www.w3.org/TR/css-lists-3/#nested-counters"
+  },
+  {
+    "id": "two-sequences",
+    "en": [
+      "Restart two series together",
+      "For separate figure and table numbers, put both names in one declaration such as `counter-reset: figure 0 table 0`. Two reset declarations on the same element compete in the cascade. Only the winning list of names takes effect.",
+      "Check where the reset lives if a new chapter keeps counting figures from the previous one. A counter can reach the following siblings of the element that created it. A fresh reset on every chapter starts its own series. Use the same spelling and case when you increment and read each counter."
+    ],
+    "tw": [
+      "一起重設兩組編號",
+      "圖和表分開編號時，把兩個名稱放在同一個宣告裡，如 `counter-reset: figure 0 table 0`。同一元素的兩個重設宣告會經過階層串接，只有勝出的那份名稱清單會生效。",
+      "若新章仍接續前一章的圖片編號，請檢查重設的位置。計數器可以延伸到建立它的元素之後的同層元素。在每一章重新設定，就能各自編號。遞增和讀取各計數器時，拼字與大小寫都要一致。"
+    ],
+    "cn": [
+      "一起重置两组编号",
+      "图和表分开编号时，把两个名称放在同一个声明里，如 `counter-reset: figure 0 table 0`。同一元素的两个重置声明会经过层叠，只有胜出的那份名称列表会生效。",
+      "如果新章仍接着上一章的图片编号，请检查重置的位置。计数器可以延伸到创建它的元素之后的兄弟元素。在每一章重新设置，就能分别编号。递增和读取各计数器时，拼写与大小写都要一致。"
+    ],
+    "ja": [
+      "2 つの連番を一緒にリセットする",
+      "図と表を別々に数えるなら `counter-reset: figure 0 table 0` のように名前を 1 つの宣言にまとめます。同じ要素にリセットを 2 回宣言するとカスケードで競合し、優先された名前のリストだけが有効になります。",
+      "新しい章で図番号が前章から続く場合はリセットの場所を確認します。カウンターは作成した要素の後続の兄弟にも届きます。章ごとにリセットするとそれぞれの連番が始まります。加算と読み取りの際は名前のつづりと大文字小文字を揃えます。"
+    ],
+    "ko": [
+      "두 번호를 함께 다시 시작하기",
+      "그림과 표를 따로 세려면 `counter-reset: figure 0 table 0`처럼 한 선언에 두 이름을 넣습니다. 같은 요소에 초기화를 두 번 선언하면 캐스케이드에서 경쟁해 우선하는 이름 목록만 적용됩니다.",
+      "새 장의 그림 번호가 앞 장에서 이어지면 초기화 위치를 확인합니다. 카운터는 자신을 만든 요소의 뒤쪽 형제까지 전달될 수 있습니다. 장마다 초기화하면 별개의 번호가 시작됩니다. 각 카운터의 값을 늘리고 읽을 때 철자와 대소문자를 일치시킵니다."
+    ],
+    "th": [
+      "เริ่มตัวเลขสองชุดใหม่พร้อมกัน",
+      "หากต้องการแยกเลขภาพกับตาราง ให้ใส่ชื่อทั้งสองในการประกาศเดียว เช่น `counter-reset: figure 0 table 0` การประกาศรีเซ็ตสองครั้งบนองค์ประกอบเดียวกันจะแข่งกันในคาสเคด มีเพียงชุดชื่อที่ชนะเท่านั้นที่มีผล",
+      "หากบทใหม่ยังนับเลขภาพต่อจากบทก่อนให้ตรวจตำแหน่งรีเซ็ต ตัวนับอาจส่งต่อถึงองค์ประกอบพี่น้องที่ตามหลังตัวที่สร้างมัน รีเซ็ตทุกบทเพื่อเริ่มชุดของตัวเอง ใช้ชื่อที่สะกดและมีตัวพิมพ์เล็กใหญ่ตรงกันเมื่อเพิ่มหรืออ่านค่าแต่ละตัวนับ"
+    ]
+  }
+]

@@ -1,0 +1,204 @@
+[
+  {
+    "id": "find-the-constrained-item",
+    "en": [
+      "Find the item that will not shrink",
+      "Inspect the direct children of the flex row. The row is `148px` wide. B has a `26px` content width, `6px` padding on each side and no flexibility. Its outer width is `38px`. That leaves `110px` for the article. The long sequence of digits needs more than that on one line.",
+      "The label already clips overflowing text. The article outside it still has an automatic minimum. In the initial state that minimum stops the article shrinking to its share. Apply `min-w(0)` to the article and inspect both boxes again. The article fits its `110px` slot, and the label can finally show the ellipsis."
+    ],
+    "tw": [
+      "找出無法縮小的項目",
+      "檢查彈性列的直接子元素。整列寬 `148px`，B 的內容寬 `26px`，兩側各有 `6px` 內距，且不會伸縮。外部寬度為 `38px`，所以文章區塊只剩 `110px`。要讓整串數字排在同一行，需要更多空間。",
+      "內層標籤原本就會裁切超出的文字。外面的文章區塊仍有自動最小尺寸。初始狀態下，這個下限讓文章區塊無法縮到分配給它的寬度。將 `min-w(0)` 套用在文章區塊上，再檢查兩層盒子。文章區塊能放進 `110px` 的空間，標籤也終於可以顯示省略號。"
+    ],
+    "cn": [
+      "找出无法缩小的项目",
+      "检查弹性行的直接子元素。整行宽 `148px`，B 的内容宽 `26px`，两侧各有 `6px` 内边距，且不会伸缩。外部宽度为 `38px`，所以文章区块只剩 `110px`。要让整串数字排在同一行，需要更多空间。",
+      "内层标签本来就会裁剪超出的文字。外面的文章区块仍有自动最小尺寸。初始状态下，这个下限让文章区块无法缩到分配给它的宽度。将 `min-w(0)` 应用到文章区块上，再检查两层盒子。文章区块能放进 `110px` 的空间，标签也终于可以显示省略号。"
+    ],
+    "ja": [
+      "縮まないアイテムを見つける",
+      "フレックス行の直下の子を調べます。行の幅は `148px` です。B の内容幅は `26px`、左右のパディングは各 `6px` で伸縮しません。外幅は `38px` になり、記事に残るのは `110px` です。長い数字の列を 1 行で表示するにはさらに幅が必要です。",
+      "内側のラベルはすでにはみ出す文字を切り取ります。その外の記事には自動最小サイズが残っています。最初はこの下限で記事が割り当て幅まで縮みません。記事に `min-w(0)` を付けて両方のボックスを確認します。記事が `110px` に収まり、ラベルに省略記号が表示されます。"
+    ],
+    "ko": [
+      "줄어들지 않는 항목 찾기",
+      "플렉스 행의 바로 아래 자식을 검사합니다. 행은 `148px`입니다. B는 내용 너비가 `26px`이고 양쪽에 안쪽 여백이 `6px`씩 있으며 늘거나 줄지 않습니다. 바깥 너비는 `38px`로 본문에 `110px`이 남습니다. 긴 숫자열을 한 줄에 보이려면 이보다 넓어야 합니다.",
+      "안쪽 레이블은 이미 넘치는 텍스트를 자릅니다. 바깥 본문에는 여전히 자동 최소 크기가 있습니다. 초기 상태에서는 이 하한 때문에 본문이 할당된 너비까지 줄지 않습니다. 본문에 `min-w(0)`을 지정하고 두 상자를 다시 확인하세요. 본문이 `110px` 안에 들어가고 레이블에 말줄임표가 표시됩니다."
+    ],
+    "th": [
+      "หารายการที่ไม่ยอมหด",
+      "ตรวจองค์ประกอบลูกโดยตรงของแถวเฟล็กซ์ แถวกว้าง `148px` ส่วน B มีเนื้อหากว้าง `26px` ระยะขอบในด้านละ `6px` และไม่ยืดหด ความกว้างภายนอกจึงเป็น `38px` เหลือ `110px` ให้บทความ การแสดงตัวเลขยาวชุดนี้ในบรรทัดเดียวต้องใช้พื้นที่มากกว่านั้น",
+      "ป้ายชั้นในตัดข้อความที่ล้นอยู่แล้ว แต่บทความที่ครอบป้ายยังมีขนาดขั้นต่ำอัตโนมัติ ในสถานะเริ่มต้น ค่านี้ทำให้บทความหดไม่ถึงส่วนแบ่งของตัวเอง ใช้ `min-w(0)` ที่บทความแล้วตรวจทั้งสองกล่องอีกครั้ง บทความจะพอดีกับพื้นที่ `110px` และป้ายจึงแสดงจุดไข่ปลาได้"
+    ]
+  },
+  {
+    "id": "how-small-is-useful",
+    "keys": [
+      "auto",
+      "0",
+      "64px",
+      "25%",
+      "min-content",
+      "max-content"
+    ],
+    "en": [
+      "How narrow can the item remain useful?",
+      "Use the automatic minimum. It usually resolves to zero in ordinary block layout. Flex and grid items have additional rules that can protect their contents.",
+      "Allow shrinking past the content minimum. Padding and borders still occupy space. Specify how the contents should behave when the box narrows.",
+      "At `148px` this gives the same result as zero. Narrow `section` to `90px`. Only `52px` remain beside B. A `64px` minimum pushes B out by `12px`.",
+      "Reserve a share of the containing block. Two items with this minimum already require at least half the reference width together.",
+      "Keep enough space for the narrowest intrinsic layout. Adding wrap opportunities can reduce this floor.",
+      "Preserve the width needed without soft wrapping. Try it only where the widest label can safely fit."
+    ],
+    "tw": [
+      "縮到多窄仍然好用？",
+      "使用自動最小尺寸。在一般區塊排版中通常為零。彈性項目與網格項目另有規則，可保留容納內容的空間。",
+      "允許縮到比內容最小尺寸更小。內距和邊框仍會佔用空間。請指定盒子變窄後要如何處理內容。",
+      "整列寬 `148px` 時，結果和設為零相同。將 `section` 縮到 `90px`，B 旁邊只剩 `52px`。下限若為 `64px`，B 就會超出 `12px`。",
+      "預留包含塊寬度的一定比例。兩個項目都用這個下限，合計就至少需要一半的參考寬度。",
+      "保留內容以最窄方式排列時需要的空間。增加可換行位置可能會降低這個下限。",
+      "保留不自動換行時需要的寬度。請先確認最長的標籤也能放得下。"
+    ],
+    "cn": [
+      "缩到多窄仍然好用？",
+      "使用自动最小尺寸。在普通块布局中通常为零。弹性项目和网格项目另有规则，可以保留容纳内容的空间。",
+      "允许缩到比内容最小尺寸更小。内边距和边框仍会占用空间。请指定盒子变窄后如何处理内容。",
+      "整行宽 `148px` 时，结果和设为零相同。将 `section` 缩到 `90px`，B 旁边只剩 `52px`。下限若为 `64px`，B 就会超出 `12px`。",
+      "预留包含块宽度的一定比例。两个项目都用这个下限，合计就至少需要一半的参考宽度。",
+      "保留内容以最窄方式排列时需要的空间。增加可换行位置可能降低这个下限。",
+      "保留不自动换行时需要的宽度。请先确认最长的标签也能放得下。"
+    ],
+    "ja": [
+      "使いやすさを保てる幅を決める",
+      "自動最小サイズを使います。通常のブロックレイアウトでは多くの場合ゼロです。フレックスやグリッドの項目には内容を保護する追加の規則があります。",
+      "内容の最小サイズより小さくできます。パディングと境界線は依然として場所を取ります。狭くなったときの内容の扱いを決めます。",
+      "行幅が `148px` ならゼロと同じ結果です。`section` を `90px` にすると B の隣には `52px` しか残りません。下限が `64px` なら B が `12px` はみ出します。",
+      "包含ブロックの幅の一定割合を確保します。この下限の項目が 2 つあると、合計で少なくとも基準幅の半分を使います。",
+      "内容を最も狭く組んだときに必要な空間を確保します。折り返し位置を増やすと下限が下がることがあります。",
+      "自動で折り返さずに必要な幅を保ちます。最も長いラベルでも無理なく収まる場合に試します。"
+    ],
+    "ko": [
+      "사용할 수 있는 최소 너비 정하기",
+      "자동 최소 크기를 씁니다. 일반 블록 레이아웃에서는 보통 0입니다. 플렉스와 그리드 항목에는 내용을 보호하기 위한 추가 규칙이 있습니다.",
+      "내용의 최소 크기보다 작게 줄어들 수 있습니다. 안쪽 여백과 테두리는 여전히 공간을 차지합니다. 상자가 좁아졌을 때 내용 처리 방식을 정합니다.",
+      "행 너비가 `148px`이면 0과 결과가 같습니다. `section`을 `90px`로 줄이면 B 옆에 `52px`만 남습니다. 최솟값이 `64px`이면 B가 `12px`만큼 삐져나옵니다.",
+      "컨테이닝 블록 너비의 일정 비율을 확보합니다. 이 하한을 가진 항목 두 개만 해도 기준 너비의 절반 이상이 필요합니다.",
+      "내용을 가장 좁게 배치하는 데 필요한 공간을 남깁니다. 줄바꿈 기회를 추가하면 하한이 낮아질 수 있습니다.",
+      "자동 줄바꿈 없이 필요한 너비를 보존합니다. 가장 긴 레이블도 안전하게 들어갈 때만 사용합니다."
+    ],
+    "th": [
+      "แคบแค่ไหนจึงยังใช้งานได้",
+      "ใช้ขนาดขั้นต่ำอัตโนมัติ ในเค้าโครงบล็อกทั่วไปมักเป็นศูนย์ รายการเฟล็กซ์และกริดมีกฎเพิ่มเติมเพื่อรักษาพื้นที่สำหรับเนื้อหา",
+      "อนุญาตให้หดเล็กกว่าขนาดเนื้อหาขั้นต่ำ ระยะขอบในและเส้นขอบยังใช้พื้นที่อยู่ ให้กำหนดวิธีจัดการเนื้อหาเมื่อกล่องแคบลง",
+      "ที่ความกว้างแถว `148px` ผลเหมือนตั้งเป็นศูนย์ ลองลดความกว้าง `section` เป็น `90px` จะเหลือที่ข้าง B เพียง `52px` ถ้ากำหนดค่าต่ำสุดเป็น `64px` จะดัน B ล้นออกไป `12px`",
+      "กันพื้นที่ตามสัดส่วนของบล็อกอ้างอิง เพียงสองรายการที่ใช้ค่าต่ำสุดนี้ก็ต้องการพื้นที่รวมอย่างน้อยครึ่งหนึ่งของความกว้างอ้างอิง",
+      "เหลือพื้นที่พอสำหรับการจัดเนื้อหาให้แคบที่สุด การเพิ่มจุดตัดบรรทัดอาจลดขอบเขตนี้ได้",
+      "รักษาความกว้างที่จำเป็นเมื่อไม่ตัดบรรทัดอัตโนมัติ ใช้เมื่อป้ายที่ยาวที่สุดยังวางได้พอดี"
+    ]
+  },
+  {
+    "id": "basis-and-shrink",
+    "en": [
+      "Why extra shrink cannot release a minimum",
+      "On a horizontal flex main axis, a non-scrollable overflow value such as `visible` allows the automatic minimum to be based on content. A specified preferred size or a size transferred through an aspect ratio can also matter. A replaced image and a text wrapper can therefore reach different minimums at the same height.",
+      "The preview article already uses `flex: 1`. The basis resolves to zero in this fixed-width row. Try `flex-shrink: 99` on the article. The shrink factor is multiplied by its zero inner base size, and the automatic minimum still applies. Setting `overflow: hidden` on the article can also change that minimum, but it clips any protruding content, including parts of menus. Specify the minimum directly if shrinking is the only goal."
+    ],
+    "tw": [
+      "為什麼提高收縮比例也無法突破下限？",
+      "當彈性主軸為水平時，像 `visible` 這樣不提供捲動的溢位值會讓自動最小尺寸依內容決定。指定的偏好尺寸，或透過長寬比換算的尺寸，也可能有影響。因此在相同高度下，圖片這類替換元素與包住文字的區塊，最小寬度可能不同。",
+      "預覽的文章區塊已經使用 `flex: 1`。在這個固定寬度的列中，基準尺寸會解析為零。試著在文章區塊設定 `flex-shrink: 99`。收縮係數乘上為零的內部基準尺寸，結果仍是零，自動最小尺寸也仍然有效。把文章區塊改成 `overflow: hidden` 也可能改變下限，但會一併裁掉伸出盒子的內容，包括選單的一部分。若只想允許縮小，請直接設定最小尺寸。"
+    ],
+    "cn": [
+      "为什么提高收缩比例也无法突破下限？",
+      "当弹性主轴为水平时，像 `visible` 这样不提供滚动的溢出值会让自动最小尺寸根据内容决定。指定的首选尺寸，或通过宽高比换算的尺寸，也可能产生影响。因此在相同高度下，图片这类替换元素与包住文字的块，最小宽度可能不同。",
+      "预览的文章区块已经使用 `flex: 1`。在这个固定宽度的行中，基准尺寸会解析为零。试着在文章区块设置 `flex-shrink: 99`。收缩因子乘以为零的内部基准尺寸，结果仍为零，自动最小尺寸也依然有效。把文章区块改成 `overflow: hidden` 也可能改变下限，但会一并裁掉伸出盒子的内容，包括菜单的一部分。若只想允许缩小，请直接设置最小尺寸。"
+    ],
+    "ja": [
+      "縮小係数を上げても下限を越えられない理由",
+      "フレックスの主軸が水平なら、`visible` などスクロールできないオーバーフロー値では自動最小サイズが内容に基づきます。指定した推奨サイズやアスペクト比を通して換算したサイズも影響し得ます。このため高さが同じでも、画像のような置換要素と文字を包む要素では最小幅が異なることがあります。",
+      "プレビューの記事にはすでに `flex: 1` が指定されています。行の幅が決まっているので、基準サイズはゼロになります。記事に `flex-shrink: 99` を指定してみます。縮小係数に内側の基準サイズであるゼロを掛けてもゼロのままで、自動最小サイズも適用されます。記事に `overflow: hidden` を指定しても下限が変わることがありますが、メニューの一部などはみ出す内容も切り取られます。縮めるだけなら最小サイズを直接指定します。"
+    ],
+    "ko": [
+      "축소 계수를 높여도 하한을 넘지 못하는 이유",
+      "플렉스 주축이 가로일 때 `visible`처럼 스크롤할 수 없는 오버플로 값에서는 자동 최소 크기가 내용을 기준으로 정해질 수 있습니다. 지정한 선호 크기나 종횡비로 환산한 크기도 영향을 줍니다. 따라서 높이가 같아도 이미지 같은 대체 요소와 텍스트를 감싼 요소의 최소 너비가 다를 수 있습니다.",
+      "미리보기 본문은 이미 `flex: 1`을 사용합니다. 행 너비가 고정되어 있어 기준 크기는 0으로 계산됩니다. 본문에 `flex-shrink: 99`를 지정해 보세요. 축소 계수에 내부 기준 크기인 0을 곱하면 여전히 0이고 자동 최소 크기도 그대로 적용됩니다. 본문에 `overflow: hidden`을 지정해도 하한이 바뀔 수 있지만 메뉴 일부처럼 튀어나온 내용까지 잘립니다. 줄어들게만 하려면 최소 크기를 직접 지정하세요."
+    ],
+    "th": [
+      "เหตุใดเพิ่มตัวคูณการหดแล้วยังข้ามขนาดขั้นต่ำไม่ได้",
+      "เมื่อแกนหลักของเฟล็กซ์เป็นแนวนอน ค่าโอเวอร์โฟลว์ที่เลื่อนไม่ได้อย่าง `visible` ทำให้ขนาดขั้นต่ำอัตโนมัติอิงเนื้อหาได้ ขนาดที่ต้องการซึ่งระบุไว้หรือขนาดที่แปลงผ่านอัตราส่วนก็อาจมีผล องค์ประกอบที่ถูกแทนที่อย่างรูปภาพกับตัวครอบข้อความจึงอาจมีความกว้างขั้นต่ำต่างกันแม้สูงเท่ากัน",
+      "บทความในตัวอย่างใช้ `flex: 1` อยู่แล้ว แถวนี้มีความกว้างแน่นอนจึงคำนวณขนาดฐานได้ศูนย์ ลองตั้ง `flex-shrink: 99` ที่บทความ เมื่อนำตัวคูณการหดไปคูณกับขนาดฐานด้านในที่เป็นศูนย์ ผลยังเป็นศูนย์และขนาดขั้นต่ำอัตโนมัติยังมีผลอยู่ การตั้ง `overflow: hidden` ที่บทความอาจเปลี่ยนขนาดขั้นต่ำได้เช่นกัน แต่จะตัดเนื้อหาที่ยื่นออกมา รวมถึงส่วนของเมนู หากต้องการเพียงให้หดได้ ให้กำหนดขนาดขั้นต่ำโดยตรง"
+    ],
+    "source": "https://www.w3.org/TR/css-flexbox-1/#min-size-auto"
+  },
+  {
+    "id": "grid-items",
+    "en": [
+      "Check the column as well as the item",
+      "In a grid, an item with non-scrollable overflow can get a content-based automatic minimum when it covers a column with an automatic minimum. If the item spans multiple columns, none of them can be flexible for that rule to apply. A single `1fr` column has an automatic minimum and can expose the problem.",
+      "Set `min-width: 0` on a long title if that title alone can yield. To let the entire column yield for every row, change its track definition to `minmax(0, 1fr)`. Then check separately whether the text can wrap or truncate."
+    ],
+    "tw": [
+      "同時檢查欄位和項目",
+      "在網格中，若項目使用不提供捲動的溢位值，且涵蓋至少一個最小尺寸為自動的欄位，自動最小尺寸就可能依內容決定。若項目跨越多欄，還必須沒有任何一欄屬於彈性軌道，這項規則才適用。單獨一欄 `1fr` 的最小尺寸為自動，可能會出現這個問題。",
+      "若只有一個長標題可以讓出空間，就在它身上設定 `min-width: 0`。若所有列中的這一欄都可以縮小，請把軌道定義改為 `minmax(0, 1fr)`。接著另外確認文字能否換行或截斷。"
+    ],
+    "cn": [
+      "同时检查列和项目",
+      "在网格中，若项目使用不提供滚动的溢出值，且覆盖至少一列最小尺寸为自动的轨道，自动最小尺寸就可能根据内容决定。若项目跨越多列，还必须没有任何一列属于弹性轨道，这条规则才适用。单独一列 `1fr` 的最小尺寸为自动，可能会出现这个问题。",
+      "若只有一个长标题可以让出空间，就在它上面设置 `min-width: 0`。若所有行中的这一列都可以缩小，请把轨道定义改为 `minmax(0, 1fr)`。接着另外确认文字能否换行或截断。"
+    ],
+    "ja": [
+      "列とアイテムの両方を確認する",
+      "グリッドではスクロールできないオーバーフロー値を持つ項目が、最小サイズが自動の列を少なくとも 1 本占めると、自動最小サイズが内容に基づく場合があります。複数列にまたがるなら、さらにその中に伸縮する列がないことが条件です。`1fr` の 1 列は最小サイズが自動なので問題が起こり得ます。",
+      "長いタイトルだけが幅を譲れるなら、その項目に `min-width: 0` を指定します。すべての行で列を縮められるならトラックを `minmax(0, 1fr)` に変えます。その後で、文字を折り返したり省略したりできるか確認します。"
+    ],
+    "ko": [
+      "열과 항목 함께 확인하기",
+      "그리드에서 스크롤할 수 없는 오버플로 값을 가진 항목이 최소 크기가 자동인 열을 하나 이상 차지하면 내용에 따른 자동 최소 크기를 가질 수 있습니다. 항목이 여러 열에 걸친 경우 그중 유연한 열이 없어야 이 규칙이 적용됩니다. `1fr` 열 하나는 최소 크기가 자동이어서 문제가 나타날 수 있습니다.",
+      "긴 제목 하나만 공간을 내줘도 된다면 그 항목에 `min-width: 0`을 지정합니다. 모든 행에서 해당 열이 줄어들어도 된다면 트랙 정의를 `minmax(0, 1fr)`로 바꿉니다. 그런 뒤 텍스트를 줄바꿈하거나 잘라 표시할 수 있는지 따로 확인합니다."
+    ],
+    "th": [
+      "ตรวจทั้งคอลัมน์และรายการ",
+      "ในกริด รายการที่มีค่าโอเวอร์โฟลว์แบบเลื่อนไม่ได้อาจมีขนาดขั้นต่ำอัตโนมัติที่อิงเนื้อหา เมื่อกินพื้นที่อย่างน้อยหนึ่งคอลัมน์ที่มีค่าต่ำสุดอัตโนมัติ หากคร่อมหลายคอลัมน์ ต้องไม่มีคอลัมน์ใดเป็นแทร็กยืดหยุ่นด้วยจึงจะใช้กฎนี้ได้ คอลัมน์ `1fr` เพียงคอลัมน์เดียวมีค่าต่ำสุดอัตโนมัติและอาจเกิดปัญหานี้",
+      "หากมีเพียงชื่อเรื่องยาวรายการเดียวที่ยอมเสียพื้นที่ได้ ให้ตั้ง `min-width: 0` ที่รายการนั้น หากต้องการให้ทั้งคอลัมน์หดได้ในทุกแถว ให้เปลี่ยนแทร็กเป็น `minmax(0, 1fr)` แล้วตรวจแยกว่าข้อความตัดบรรทัดหรือย่อได้หรือไม่"
+    ],
+    "source": "https://www.w3.org/TR/css-grid-2/#min-size-auto"
+  },
+  {
+    "id": "keep-the-identifier-readable",
+    "en": [
+      "When the last characters matter",
+      "Truncation can make two filenames look identical. In a download list, prefer wrapping the name and keeping the action next to it. The example allows the details item to shrink and introduces break opportunities inside a long name. The button can keep its normal width. Test the longest name with the longest translated action.",
+      "With `overflow-wrap: anywhere`, the browser can consider those extra breaks when measuring the minimum content width. With `overflow-wrap: break-word`, the extra breaks do not count toward that measurement. Neither works while `white-space: nowrap` forbids wrapping. If the action itself can fill the row, allow it to move onto another line before it covers the filename."
+    ],
+    "tw": [
+      "最後幾個字元很重要時",
+      "截斷後，兩個檔名可能看起來完全相同。製作下載清單時，最好讓檔名換行，並將操作按鈕保留在旁邊。這個例子允許詳細資料區縮小，長檔名也能在字串中間斷行。按鈕可以保留正常寬度。請把最長的檔名和翻譯後最長的按鈕文字放在一起測試。",
+      "使用 `overflow-wrap: anywhere` 時，瀏覽器在測量內容的最小寬度時，會考慮額外的斷行位置。使用 `overflow-wrap: break-word` 時，這些位置不列入測量。若 `white-space: nowrap` 禁止換行，兩者都無法讓文字換行。如果按鈕本身就能佔滿整列，務必讓它能另起一行，以免蓋住檔名。"
+    ],
+    "cn": [
+      "最后几个字符很重要时",
+      "截断后，两个文件名可能看起来完全相同。制作下载列表时，最好让文件名换行，并将操作按钮保留在旁边。这个示例允许详细信息区缩小，长文件名也能在字符串中间断行。按钮可以保留正常宽度。请把最长的文件名和翻译后最长的按钮文字放在一起测试。",
+      "使用 `overflow-wrap: anywhere` 时，浏览器在测量内容的最小宽度时会考虑额外的断行位置。使用 `overflow-wrap: break-word` 时，这些位置不计入测量。若 `white-space: nowrap` 禁止换行，两者都无法让文字换行。如果按钮本身就能占满整行，请允许它另起一行，以免盖住文件名。"
+    ],
+    "ja": [
+      "末尾の文字が重要なとき",
+      "省略すると 2 つのファイル名が同じに見えることがあります。ダウンロード一覧では名前を折り返して操作ボタンを横に残します。この例では詳細部分が縮み、長いファイル名も途中で折り返せます。ボタンは通常の幅を保てます。最長の名前と翻訳後に最も長くなる操作ラベルを組み合わせて試します。",
+      "`overflow-wrap: anywhere` では、ブラウザーは内容の最小幅を測る際に追加の折り返し位置を考慮できます。`overflow-wrap: break-word` では測定に含めません。`white-space: nowrap` で折り返しが禁止されているとどちらも効きません。ボタンだけで行を占める場合は、ファイル名に重なる前に別の行に移れるようにします。"
+    ],
+    "ko": [
+      "끝 글자까지 구분해야 할 때",
+      "줄임 표시 때문에 파일 이름 두 개가 같아 보일 수 있습니다. 다운로드 목록에서는 이름을 줄바꿈하고 옆에 작업 버튼을 남기는 편이 좋습니다. 예제는 세부 정보 항목이 줄어들고 긴 파일 이름 중간에서도 줄을 바꿀 수 있게 합니다. 버튼은 일반 너비를 유지할 수 있습니다. 가장 긴 이름과 가장 길게 번역된 버튼 레이블을 함께 테스트합니다.",
+      "`overflow-wrap: anywhere`를 쓰면 브라우저는 내용의 최소 너비를 측정할 때 추가된 줄바꿈 위치도 고려합니다. `overflow-wrap: break-word`에서는 이 위치를 측정에 포함하지 않습니다. `white-space: nowrap`이 줄바꿈을 막으면 둘 다 작동하지 않습니다. 버튼만으로 한 줄을 채울 수 있다면 파일 이름을 가리기 전에 다음 줄로 옮길 수 있게 하세요."
+    ],
+    "th": [
+      "เมื่ออักขระท้ายชื่อสำคัญ",
+      "การตัดทอนอาจทำให้ชื่อไฟล์สองชื่อดูเหมือนกัน ในรายการดาวน์โหลดควรให้ชื่อขึ้นบรรทัดใหม่และเก็บปุ่มไว้ข้างกัน ตัวอย่างให้ส่วนรายละเอียดหดได้และเพิ่มจุดตัดบรรทัดในชื่อไฟล์ยาว ปุ่มจึงรักษาความกว้างปกติได้ ทดสอบชื่อที่ยาวที่สุดกับข้อความปุ่มที่ยาวที่สุดหลังแปล",
+      "เมื่อใช้ `overflow-wrap: anywhere` เบราว์เซอร์จะพิจารณาจุดตัดที่เพิ่มขึ้นเมื่อวัดความกว้างเนื้อหาขั้นต่ำ ส่วน `overflow-wrap: break-word` ไม่นำจุดเหล่านี้มาคำนวณ ทั้งสองใช้ไม่ได้หาก `white-space: nowrap` ห้ามตัดบรรทัด ถ้าปุ่มเองอาจกว้างเต็มแถว ให้ปุ่มย้ายไปบรรทัดใหม่ได้ก่อนที่จะบังชื่อไฟล์"
+    ],
+    "css": ".download {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n.details {\n  flex: 1 1 8rem;\n  min-width: 0;\n  overflow-wrap: anywhere;\n}\n.download button { flex: none; }",
+    "html": "<div class=\"download\">\n  <span class=\"details\">report-2026-04-final-v3.pdf</span>\n  <button type=\"button\">Download</button>\n</div>",
+    "source": "https://www.w3.org/TR/css-text-3/#overflow-wrap-property"
+  }
+]

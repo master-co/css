@@ -1,0 +1,104 @@
+[
+  {
+    "id": "measure-the-gap",
+    "en": [
+      "Where did 12px go?",
+      "Measure from the right edge of A's background to the left edge of B's. At first you cross an `8px` flex gap, the wrapper's `2px` border and `10px` of padding. That puts the backgrounds `20px` apart.",
+      "Apply the Master CSS `contents` class to the wrapper. Its border and padding have no box to paint on. The `8px` gap remains. Inspect B's parent in the Elements panel to see why its background is still gray."
+    ],
+    "tw": [
+      "少掉的 12px 在哪裡",
+      "從 A 的背景右緣量到 B 的背景左緣。起初這段距離包含 `8px` 的 Flex 間距、外層元素的 `2px` 框線和 `10px` 內距。兩塊背景一共相隔 `20px`。",
+      "把 Master CSS 的 `contents` 類別加在外層元素上。它已經沒有盒子可供繪製框線或配置內距，只剩 `8px` 間距。到元素面板檢查 B 的父元素，就知道背景為什麼仍是灰色。"
+    ],
+    "cn": [
+      "少掉的 12px 在哪里",
+      "从 A 的背景右边缘量到 B 的背景左边缘。起初这段距离包含 `8px` 的 Flex 间距、外层元素的 `2px` 边框和 `10px` 内边距。两块背景一共相隔 `20px`。",
+      "把 Master CSS 的 `contents` 类加在外层元素上。它已经没有盒子可供绘制边框或安排内边距，只剩 `8px` 间距。到元素面板检查 B 的父元素，就知道背景为什么仍是灰色。"
+    ],
+    "ja": [
+      "消えた 12px の内訳",
+      "A の背景の右端から B の背景の左端までを測ります。最初はフレックスの間隔 `8px`、ラッパーの罫線 `2px`、パディング `10px` を通り、背景同士は `20px` 離れています。",
+      "ラッパーに Master CSS の `contents` クラスを付けます。罫線やパディングのためのボックスがなくなり、間隔 `8px` だけが残ります。要素パネルで B の親を調べると、背景が灰色のままである理由が分かります。"
+    ],
+    "ko": [
+      "사라진 12px 찾기",
+      "A 배경의 오른쪽 끝에서 B 배경의 왼쪽 끝까지 재세요. 처음에는 플렉스 간격 `8px`, 래퍼의 테두리 `2px`와 패딩 `10px`를 지납니다. 두 배경은 서로 `20px` 떨어져 있습니다.",
+      "래퍼에 Master CSS의 `contents` 클래스를 추가하면 테두리와 패딩을 둘 상자가 사라집니다. `8px` 간격만 남습니다. 요소 패널에서 B의 부모를 살펴보면 배경이 여전히 회색인 이유를 알 수 있습니다."
+    ],
+    "th": [
+      "ระยะ 12px หายไปไหน",
+      "วัดจากขอบขวาของพื้นหลัง A ถึงขอบซ้ายของพื้นหลัง B ตอนแรกมีช่องไฟเฟล็กซ์ `8px` เส้นขอบของตัวครอบ `2px` และระยะด้านใน `10px` พื้นหลังทั้งสองจึงห่างกัน `20px`",
+      "ใส่คลาส `contents` ของ Master CSS ให้ตัวครอบ เมื่อไม่มีกล่องสำหรับเส้นขอบกับระยะด้านในแล้ว จะเหลือเพียงช่องไฟ `8px` ดูองค์ประกอบแม่ของ B ในแผงองค์ประกอบเพื่อหาสาเหตุที่พื้นหลังยังเป็นสีเทา"
+    ],
+    "source": "https://www.w3.org/TR/css-display-3/#valdef-display-contents"
+  },
+  {
+    "id": "inspect-matches",
+    "en": [
+      "A missing rule or an overridden one?",
+      "Select B in the inspector and try `$0.matches(\"section > b\")` in a console that exposes the selected node as `$0`. A `false` result explains why the rule never enters the list of matched styles. Adding `!important` to it would change nothing.",
+      "Now try `$0.matches(\"section > div > b\")`. Once the selector matches, examine the declaration. A crossed-out background can point to a competing rule or a later shorthand."
+    ],
+    "tw": [
+      "沒選到，還是被覆蓋",
+      "在檢查器選取 B。如果主控台能用 `$0` 取得所選節點，試著執行 `$0.matches(\"section > b\")`。結果是 `false`，所以這條規則不會出現在符合的樣式清單裡。即使加上 `!important` 也沒有作用。",
+      "再試 `$0.matches(\"section > div > b\")`。確認選擇器符合之後，再查看宣告。若背景宣告被畫線刪除，可以找找其他競爭規則或後面的簡寫。"
+    ],
+    "cn": [
+      "没有匹配，还是被覆盖",
+      "在检查器里选中 B。如果控制台支持用 `$0` 访问选中节点，试着执行 `$0.matches(\"section > b\")`。结果为 `false`，所以这条规则不会进入匹配样式列表。加上 `!important` 也没有效果。",
+      "再试 `$0.matches(\"section > div > b\")`。确认选择器匹配后，再查看声明。如果背景声明被划掉，可以找找其他竞争规则或后面的简写。"
+    ],
+    "ja": [
+      "規則が見つからない場合と上書きされた場合",
+      "検証ツールで B を選びます。選択ノードを `$0` で参照できるコンソールで `$0.matches(\"section > b\")` を試します。結果は `false` なので、一致する規則の一覧に現れません。`!important` を付けても変わりません。",
+      "次は `$0.matches(\"section > div > b\")` を試します。一致したら宣言を見ます。背景の宣言に取り消し線があれば、競合する規則や後の一括指定を調べます。"
+    ],
+    "ko": [
+      "규칙이 빠졌는지 덮어썼는지 확인하기",
+      "요소 검사기에서 B를 선택하세요. 선택한 노드를 `$0`으로 참조할 수 있는 콘솔에서 `$0.matches(\"section > b\")`를 실행하세요. 결과가 `false`여서 일치하는 규칙 목록에 나타나지 않습니다. `!important`를 붙여도 달라지지 않습니다.",
+      "이제 `$0.matches(\"section > div > b\")`를 실행하세요. 선택자가 일치하는지 확인한 다음 선언을 봅니다. 배경 선언에 취소선이 있으면 경쟁하는 규칙이나 뒤에 나온 단축 속성을 찾아보세요."
+    ],
+    "th": [
+      "กฎไม่ตรงหรือถูกเขียนทับ",
+      "เลือก B ในเครื่องมือตรวจองค์ประกอบ ถ้าคอนโซลใช้ `$0` แทนโหนดที่เลือกได้ ให้ลอง `$0.matches(\"section > b\")` ผลคือ `false` กฎจึงไม่อยู่ในรายการสไตล์ที่ตรงกับองค์ประกอบ การเติม `!important` ก็ไม่ช่วย",
+      "ลอง `$0.matches(\"section > div > b\")` ต่อ เมื่อยืนยันว่าซีเล็กเตอร์ตรงแล้วจึงตรวจการประกาศ ถ้าการประกาศพื้นหลังมีเส้นขีดฆ่า ให้หากฎที่แข่งกันหรือพร็อพเพอร์ตีแบบย่อที่ตามมา"
+    ]
+  },
+  {
+    "id": "preserve-the-boundary",
+    "en": [
+      "Match the two intended paths",
+      "For a fixed structure, list the two paths explicitly. A third label at `section > div > span > b` will match neither path. If both labels play the same role across layouts, put a class on the labels themselves instead.",
+      "You can also observe inheritance across the absent box. Give the wrapper a text color and remove the explicit color on the labels. Only B takes its color from the wrapper."
+    ],
+    "tw": [
+      "限定兩條路徑",
+      "結構固定時可直接列出兩條路徑。若第三個標籤位於 `section > div > span > b`，這兩條路徑都選不到它。若兩個標籤在不同版面裡都扮演相同角色，也可以直接替標籤加上類別。",
+      "還可以觀察盒子消失後的繼承。替外層元素指定文字顏色，移除標籤本身的顏色宣告，只有 B 會從外層元素取得顏色。"
+    ],
+    "cn": [
+      "限定两条路径",
+      "结构固定时可以直接列出两条路径。如果第三个标签位于 `section > div > span > b`，这两条路径都不会匹配它。若两个标签在不同布局里都承担相同角色，也可以直接给标签添加类。",
+      "还可以观察盒子消失后的继承。给外层元素指定文字颜色，移除标签自身的颜色声明，只有 B 会从外层元素取得颜色。"
+    ],
+    "ja": [
+      "対象の経路を二つに絞る",
+      "構造が決まっていれば二つの経路を列挙できます。`section > div > span > b` の位置にある 3 番目のラベルはどちらにも一致しません。別の配置でも役割が同じなら、ラベル自身にクラスを付ける方法があります。",
+      "ボックスが消えた後の継承も確認できます。ラッパーに文字色を指定し、ラベル自体の色指定を外します。B だけがラッパーから色を受け継ぎます。"
+    ],
+    "ko": [
+      "두 경로로 범위 좁히기",
+      "구조가 정해져 있다면 두 경로를 명시하세요. `section > div > span > b` 위치에 있는 세 번째 레이블은 두 경로 모두에 해당하지 않습니다. 다른 배치에서도 역할이 같다면 레이블 자체에 클래스를 붙일 수 있습니다.",
+      "상자가 사라져도 상속되는 것을 확인할 수 있습니다. 래퍼에 글자색을 지정하고 레이블에 직접 지정한 색을 제거하면 B만 래퍼의 색을 물려받습니다."
+    ],
+    "th": [
+      "จำกัดให้ตรงแค่สองเส้นทาง",
+      "หากโครงสร้างตายตัว ให้ระบุสองเส้นทางโดยตรง ป้ายที่สามซึ่งอยู่ที่ `section > div > span > b` จะไม่ตรงกับทั้งสองเส้นทาง หากป้ายทั้งสองทำหน้าที่เหมือนกันในหลายรูปแบบการจัดวาง อาจใส่คลาสที่ตัวป้ายเอง",
+      "ลองสังเกตการสืบทอดหลังกล่องหายไป กำหนดสีตัวอักษรให้ตัวครอบแล้วเอาสีที่ตั้งไว้กับป้ายโดยตรงออก เฉพาะ B จะได้สีจากตัวครอบ"
+    ],
+    "css": "section {\n  display: flex;\n  gap: 8px;\n  color: maroon;\n}\ndiv {\n  display: contents;\n  color: #15494b;\n}\nsection > b,\nsection > div > b {\n  background: #86d9ba;\n}",
+    "html": "<section><b>A</b><div><b>B</b></div></section>"
+  }
+]

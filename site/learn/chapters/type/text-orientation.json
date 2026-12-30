@@ -1,0 +1,118 @@
+[
+  {
+    "id": "glyph-direction",
+    "keys": [
+      "mixed",
+      "upright",
+      "sideways"
+    ],
+    "en": [
+      "Which way should the letters face?",
+      "Use the vertical orientation assigned to each character. In the station sign the ideograph stays upright and the two Latin letters read together sideways.",
+      "Give the Latin letters individual upright positions. This works for a short code that someone might spell out, but a full English word can become hard to recognize.",
+      "Lay out the text as a horizontal run and turn it clockwise in vertical writing. Even the station character turns. Check the viewing angle if a reader needs to scan several nearby labels."
+    ],
+    "tw": [
+      "字母應該朝哪裡？",
+      "依照每個字元的直排方向呈現。車站標示中的漢字保持直立，兩個拉丁字母一起側轉。",
+      "讓拉丁字母各自直立排開。適合逐字母念出的短代碼，完整的英文單字這樣排可能不容易辨識。",
+      "在直排中，先把文字排成一段橫排文字，再順時針轉向。連代表車站的漢字也會跟著轉。若讀者要連續掃讀相鄰的標籤，請檢查觀看角度是否合適。"
+    ],
+    "cn": [
+      "字母应该朝哪里？",
+      "按照每个字符的竖排方向显示。车站标识中的汉字保持直立，两个拉丁字母一起侧转。",
+      "让拉丁字母各自直立排开。适合逐个字母念出的短代码，完整的英语单词这样排可能不容易辨认。",
+      "在竖排中，先把文字排成一段横排文字，再顺时针转向。连代表车站的汉字也会跟着转。如果读者要连续浏览相邻的标签，请检查观看角度是否合适。"
+    ],
+    "ja": [
+      "文字をどちらに向けるか",
+      "文字ごとに定められた縦書き時の向きを使います。駅の表示では漢字が正立し、二つのラテン文字はひとまとまりで横倒しになります。",
+      "ラテン文字を一文字ずつ正立させます。一字ずつ読み上げる短い記号に向きますが、英単語全体をこう並べると認識しづらくなることがあります。",
+      "縦書きの中で横書きのように組んで時計回りに回します。「駅」も横倒しになります。隣り合うラベルを続けて見る場合、無理なく読める角度か確認します。"
+    ],
+    "ko": [
+      "글자가 향할 방향 고르기",
+      "각 문자에 지정된 세로쓰기 방향을 따릅니다. 역 표지에서 한자는 똑바로 서고 두 라틴 문자는 함께 옆으로 눕습니다.",
+      "라틴 문자를 하나씩 똑바로 세웁니다. 한 글자씩 읽는 짧은 코드에는 적합하지만 영어 단어 전체를 이렇게 놓으면 알아보기 어려울 수 있습니다.",
+      "세로쓰기에서 가로쓰기처럼 조판한 뒤 시계 방향으로 돌립니다. 역을 나타내는 한자도 돌아갑니다. 이웃한 레이블 여러 개를 훑어볼 때 읽기 편한 각도인지 확인합니다."
+    ],
+    "th": [
+      "เลือกทิศที่ตัวอักษรหันไป",
+      "ใช้ทิศทางแนวตั้งที่กำหนดไว้สำหรับอักขระแต่ละตัว ในป้ายสถานี อักษรคันจิจะตั้งตรง ส่วนตัวอักษรละตินสองตัวจะตะแคงไปด้วยกัน",
+      "ตั้งตัวอักษรละตินทีละตัว เหมาะกับรหัสสั้นที่อ่านทีละตัวอักษร แต่ถ้าใช้กับคำภาษาอังกฤษเต็มคำอาจจำรูปคำได้ยาก",
+      "จัดข้อความแบบแนวนอนแล้วหมุนตามเข็มนาฬิกาในการเขียนแนวตั้ง แม้แต่อักษรที่หมายถึงสถานีก็หมุนด้วย ถ้าต้องอ่านหลายป้ายติดกัน ให้ตรวจว่ามุมมองอ่านง่ายหรือไม่"
+    ],
+    "source": "https://www.w3.org/TR/css-writing-modes-4/#text-orientation"
+  },
+  {
+    "id": "combined-number",
+    "en": [
+      "Keep two digits together",
+      "An issue number such as 12 can fit side by side in a single character space. Wrap just the digits and use `text-combine-upright: all` on that span. The outer column remains vertical. At a 20px font size, the combined pair occupies one 20px slot instead of two separate upright slots.",
+      "Keep the pair in one text run. A separate wrapper for each digit defeats the grouping. Try a wider number before extending the technique to a whole catalog, since forcing many digits into one slot can make them difficult to read."
+    ],
+    "tw": [
+      "把兩位數排在一起",
+      "期號 12 可以在一個字的位置內左右並排。只包住數字，在該元素上設定 `text-combine-upright: all`，外側文字仍然直排。字級為 20px 時，這兩個數字合占一個 20px 的位置，比分開直立排列少用一個位置。",
+      "讓兩個數字留在同一段連續文字裡。分別包住每個數字會破壞組合。要套用到整份目錄之前，請先試試更長的數字，太多位數擠在一個字的位置會變得難讀。"
+    ],
+    "cn": [
+      "把两位数排在一起",
+      "期号 12 可以在一个字的位置内左右并排。只包住数字，在该元素上设置 `text-combine-upright: all`，外侧文字仍然竖排。字号为 20px 时，这两个数字合占一个 20px 的位置，比分开直立排列少用一个位置。",
+      "让两个数字留在同一段连续文本里。分别包住每个数字会破坏组合。要应用到整份目录之前，请先试试更长的数字，太多位数挤在一个字的位置会变得难读。"
+    ],
+    "ja": [
+      "二桁の数字を縦中横にする",
+      "号数の 12 を一文字分の枠の中で横に並べられます。数字だけを囲み、その要素に `text-combine-upright: all` を指定します。周りは縦書きのままです。フォントサイズが 20px なら、二桁を一字ずつ正立させた二枠分が 20px の一枠に収まります。",
+      "二桁を一続きのテキストに保ちます。一桁ずつ囲むとまとまりが切れます。目録全体に適用する前に桁数の多い数字でも試します。一枠に詰め込むと読みにくくなる場合があります。"
+    ],
+    "ko": [
+      "두 자릿수 함께 표시하기",
+      "잡지 제12호의 숫자 1과 2를 한 글자 공간에 나란히 넣을 수 있습니다. 숫자만 감싼 요소에 `text-combine-upright: all`을 지정합니다. 주변 열은 세로쓰기를 유지합니다. 글꼴 크기가 20px이면 두 숫자가 개별 세로 글자 두 칸 대신 한 칸인 20px을 차지합니다.",
+      "숫자 둘을 하나의 연속된 텍스트로 둡니다. 한 자리씩 감싸면 묶이지 않습니다. 목록 전체에 적용하기 전에 더 긴 숫자로 시험해 봅니다. 여러 자리를 한 칸에 넣으면 읽기 어려울 수 있습니다."
+    ],
+    "th": [
+      "วางเลขสองหลักไว้ด้วยกัน",
+      "เลขฉบับอย่าง 12 สามารถวางคู่กันในพื้นที่หนึ่งตัวอักษรได้ ครอบเฉพาะตัวเลขแล้วใส่ `text-combine-upright: all` ที่องค์ประกอบนั้น ข้อความรอบ ๆ ยังคงเป็นแนวตั้ง ที่ขนาดฟอนต์ 20px ตัวเลขทั้งคู่จะใช้พื้นที่ 20px เพียงช่องเดียวแทนการตั้งตรงแยกกันสองช่อง",
+      "เก็บตัวเลขทั้งคู่เป็นข้อความต่อเนื่องกัน หากครอบทีละหลักจะไม่รวมเป็นกลุ่มเดียวกัน ลองจำนวนที่มีหลายหลักขึ้นก่อนใช้กับทั้งแค็ตตาล็อก เพราะการบีบหลายหลักในช่องเดียวอาจทำให้อ่านยาก"
+    ],
+    "css": ".issue {\n  font-size: 20px;\n  writing-mode: vertical-rl;\n}\n\n.issue span {\n  text-combine-upright: all;\n}",
+    "html": "<p class=\"issue\" lang=\"ja\">第<span>12</span>号</p>",
+    "source": "https://www.w3.org/TR/css-writing-modes-4/#text-combine-upright"
+  },
+  {
+    "id": "vertical-brackets",
+    "en": [
+      "Why punctuation can turn in upright text",
+      "Compare the fullwidth parentheses in `（月）` with the ASCII pair in `(月)` on these book spines. With `upright`, our Japanese font put the fullwidth marks around the character, one curving over it and one under it. The ASCII marks kept the shapes you would see in a horizontal sentence.",
+      "Switch to `mixed` and watch the ASCII pair turn. A font can supply special glyphs for vertical punctuation. Before rotating a stray mark by hand, check the actual character in the source and the font that drew it. Try the fallback font too, since it may lack the vertical forms."
+    ],
+    "tw": [
+      "為什麼直立排字時標點仍會轉向？",
+      "比較這兩個書背上 `（月）` 的全形括號與 `(月)` 的 ASCII 括號。使用 `upright` 時，我們測試的日文字型會讓全形括號從上下包住文字。ASCII 括號則保留橫排時的形狀。",
+      "改用 `mixed`，觀察 ASCII 括號如何轉向。字型可以提供直排專用的標點字形。若某個符號方向不對，先檢查原始文字中的字元與實際繪製它的字型，再考慮手動旋轉。也請試試備援字型，它可能沒有直排字形。"
+    ],
+    "cn": [
+      "为什么直立排字时标点仍会转向？",
+      "比较这两个书脊上 `（月）` 的全角括号和 `(月)` 的 ASCII 括号。使用 `upright` 时，我们测试的日文字体会让全角括号从上下包住文字。ASCII 括号则保留横排时的形状。",
+      "改用 `mixed`，观察 ASCII 括号如何转向。字体可以提供竖排专用的标点字形。如果某个符号方向不对，先检查原始文本中的字符和实际绘制它的字体，再考虑手动旋转。也请试试后备字体，它可能没有竖排字形。"
+    ],
+    "ja": [
+      "正立させても括弧の向きが変わる理由",
+      "二つの背表紙で `（月）` の全角括弧と `(月)` の ASCII の括弧を比べます。検証に使った日本語フォントでは `upright` を指定すると、全角括弧は文字を上下から囲みました。ASCII の括弧は横書きのときと同じ向きのままでした。",
+      "`mixed` に切り替え、ASCII の括弧の向きが変わる様子を見ます。フォントには縦書き用の約物の字形が用意されていることがあります。向きが気になる記号を手動で回す前に、元の文字と実際に描画したフォントを確認してください。フォールバックフォントでは縦書き用の字形がない場合もあるので試しておきます。"
+    ],
+    "ko": [
+      "글자를 세워도 문장 부호가 돌아가는 이유",
+      "두 책등에서 `（月）`의 전각 괄호와 `(月)`의 ASCII 괄호를 비교하세요. 시험한 일본어 글꼴에 `upright`를 지정하면 전각 괄호는 위아래에서 글자를 감쌌습니다. ASCII 괄호는 가로쓰기에서 보이던 모양을 유지했습니다.",
+      "`mixed`로 바꾸고 ASCII 괄호가 돌아가는 모습을 보세요. 글꼴은 세로쓰기 전용 문장 부호 글리프를 제공할 수 있습니다. 방향이 이상한 기호를 직접 회전하기 전에 원문의 문자와 실제로 그린 글꼴을 확인합니다. 대체 글꼴에는 세로쓰기용 모양이 없을 수 있으니 함께 시험하세요."
+    ],
+    "th": [
+      "ทำไมเครื่องหมายจึงหมุนแม้ตั้งตัวอักษรตรง",
+      "เปรียบเทียบวงเล็บแบบเต็มความกว้างใน `（月）` กับวงเล็บ ASCII ใน `(月)` บนสันหนังสือสองเล่มนี้ เมื่อใช้ `upright` ฟอนต์ญี่ปุ่นที่ทดสอบจัดวงเล็บแบบเต็มความกว้างให้คร่อมอักษรจากด้านบนและด้านล่าง ส่วนวงเล็บ ASCII ยังมีรูปเหมือนในประโยคแนวนอน",
+      "เปลี่ยนเป็น `mixed` แล้วดูวงเล็บ ASCII หมุน ฟอนต์อาจมีรูปเครื่องหมายวรรคตอนสำหรับการเขียนแนวตั้งโดยเฉพาะ ก่อนหมุนเครื่องหมายที่ดูผิดทิศด้วยตัวเอง ให้ตรวจอักขระต้นฉบับกับฟอนต์ที่ใช้วาดจริง ลองใช้ฟอนต์สำรองด้วยเพราะอาจไม่มีรูปสำหรับแนวตั้ง"
+    ],
+    "css": ".shelf {\n  font: 24px/1.5 serif;\n  writing-mode: vertical-rl;\n  text-orientation: upright;\n}",
+    "html": "<div class=\"shelf\" lang=\"ja\">（月）<br>(月)</div>"
+  }
+]

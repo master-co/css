@@ -46,7 +46,7 @@
     "inherits": false
   },
   "animation-delay": {
-    "url": "https://drafts.csswg.org/css-animations-2/#propdef-animation-delay",
+    "url": "https://www.w3.org/TR/css-animations-1/#propdef-animation-delay",
     "initial": "0s",
     "inherits": false
   },
@@ -57,7 +57,7 @@
   },
   "animation-duration": {
     "url": "https://drafts.csswg.org/css-animations-2/#propdef-animation-duration",
-    "initial": "0s",
+    "initial": "auto",
     "inherits": false
   },
   "animation-fill-mode": {
@@ -86,7 +86,7 @@
     "inherits": false
   },
   "animation-timing-function": {
-    "url": "https://drafts.csswg.org/css-animations-2/#propdef-animation-timing-function",
+    "url": "https://drafts.csswg.org/css-animations-1/#propdef-animation-timing-function",
     "initial": "ease",
     "inherits": false
   },
@@ -151,7 +151,7 @@
   },
   "background-size": {
     "url": "https://drafts.csswg.org/css-backgrounds-4/#propdef-background-size",
-    "initial": "auto auto",
+    "initial": "auto",
     "inherits": false
   },
   "block-size": {
@@ -270,7 +270,7 @@
   },
   "border-spacing": {
     "url": "https://drafts.csswg.org/css-tables-3/#propdef-border-spacing",
-    "initial": "0",
+    "initial": "0px 0px",
     "inherits": true
   },
   "border-start-start-radius": {
@@ -356,7 +356,7 @@
     "inherits": true
   },
   "column-gap": {
-    "url": "https://drafts.csswg.org/css-align/#propdef-column-gap",
+    "url": "https://www.w3.org/TR/css-gaps-1/#propdef-column-gap",
     "initial": "normal",
     "inherits": false
   },
@@ -445,6 +445,7 @@
   },
   "flex": {
     "url": "https://drafts.csswg.org/css-flexbox/#propdef-flex",
+    "initial": "0 1 auto",
     "inherits": false
   },
   "flex-basis": {
@@ -531,15 +532,17 @@
     "inherits": true
   },
   "gap": {
-    "url": "https://drafts.csswg.org/css-align/#propdef-gap",
+    "url": "https://www.w3.org/TR/css-gaps-1/#propdef-gap",
     "inherits": false
   },
   "grid": {
     "url": "https://drafts.csswg.org/css-grid-1/#propdef-grid",
+    "initial": "none",
     "inherits": false
   },
   "grid-area": {
     "url": "https://drafts.csswg.org/css-grid-1/#propdef-grid-area",
+    "initial": "auto",
     "inherits": false
   },
   "grid-auto-columns": {
@@ -559,14 +562,17 @@
   },
   "grid-column": {
     "url": "https://drafts.csswg.org/css-grid-1/#propdef-grid-column",
+    "initial": "auto",
     "inherits": false
   },
   "grid-row": {
     "url": "https://drafts.csswg.org/css-grid-1/#propdef-grid-row",
+    "initial": "auto",
     "inherits": false
   },
   "grid-template": {
     "url": "https://drafts.csswg.org/css-grid-1/#propdef-grid-template",
+    "initial": "none",
     "inherits": false
   },
   "grid-template-areas": {
@@ -687,6 +693,7 @@
   },
   "margin": {
     "url": "https://drafts.csswg.org/css-box-3/#propdef-margin",
+    "initial": "0",
     "inherits": false
   },
   "margin-block": {
@@ -768,8 +775,8 @@
     "inherits": false
   },
   "min-block-size": {
-    "url": "https://drafts.csswg.org/css-logical-1/#propdef-min-block-size",
-    "initial": "0",
+    "url": "https://drafts.csswg.org/css-sizing-3/#propdef-min-block-size",
+    "initial": "auto",
     "inherits": false
   },
   "min-height": {
@@ -778,8 +785,8 @@
     "inherits": false
   },
   "min-inline-size": {
-    "url": "https://drafts.csswg.org/css-logical-1/#propdef-min-inline-size",
-    "initial": "0",
+    "url": "https://drafts.csswg.org/css-sizing-3/#propdef-min-inline-size",
+    "initial": "auto",
     "inherits": false
   },
   "min-width": {
@@ -817,7 +824,7 @@
     "inherits": false
   },
   "outline-color": {
-    "url": "https://drafts.csswg.org/css-ui-3/#propdef-outline-color",
+    "url": "https://drafts.csswg.org/css-ui-4/#propdef-outline-color",
     "initial": "auto",
     "inherits": false
   },
@@ -858,11 +865,12 @@
   },
   "overscroll-behavior": {
     "url": "https://drafts.csswg.org/css-overscroll-1/#propdef-overscroll-behavior",
-    "initial": "auto",
+    "initial": "auto auto",
     "inherits": false
   },
   "padding": {
     "url": "https://drafts.csswg.org/css-box-3/#propdef-padding",
+    "initial": "0",
     "inherits": false
   },
   "padding-block": {
@@ -925,6 +933,7 @@
   },
   "place-content": {
     "url": "https://drafts.csswg.org/css-align/#propdef-place-content",
+    "initial": "normal",
     "inherits": false
   },
   "place-items": {
@@ -933,6 +942,7 @@
   },
   "place-self": {
     "url": "https://drafts.csswg.org/css-align/#propdef-place-self",
+    "initial": "auto",
     "inherits": false
   },
   "pointer-events": {
@@ -961,7 +971,7 @@
     "inherits": false
   },
   "row-gap": {
-    "url": "https://drafts.csswg.org/css-align/#propdef-row-gap",
+    "url": "https://www.w3.org/TR/css-gaps-1/#propdef-row-gap",
     "initial": "normal",
     "inherits": false
   },
@@ -977,10 +987,12 @@
   },
   "scroll-margin": {
     "url": "https://drafts.csswg.org/css-scroll-snap-1/#propdef-scroll-margin",
+    "initial": "0",
     "inherits": false
   },
   "scroll-padding": {
     "url": "https://drafts.csswg.org/css-scroll-snap-1/#propdef-scroll-padding",
+    "initial": "auto",
     "inherits": false
   },
   "scroll-snap-align": {
@@ -1015,7 +1027,7 @@
   },
   "shape-image-threshold": {
     "url": "https://drafts.csswg.org/css-shapes/#propdef-shape-image-threshold",
-    "initial": "0.0",
+    "initial": "0",
     "inherits": false
   },
   "shape-margin": {
@@ -1030,6 +1042,7 @@
   },
   "stroke": {
     "url": "https://www.w3.org/TR/SVG2/painting.html#StrokeProperty",
+    "initial": "none",
     "inherits": true
   },
   "stroke-width": {
@@ -1044,6 +1057,7 @@
   },
   "text-align": {
     "url": "https://drafts.csswg.org/css-text-3/#propdef-text-align",
+    "initial": "start",
     "inherits": true
   },
   "text-align-last": {
@@ -1157,7 +1171,7 @@
   },
   "transform-origin": {
     "url": "https://drafts.csswg.org/css-transforms/#propdef-transform-origin",
-    "initial": "50% 50% 0",
+    "initial": "50% 50%",
     "inherits": false
   },
   "transform-style": {
@@ -1195,7 +1209,7 @@
     "inherits": false
   },
   "user-drag": {
-    "url": "https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariCSSRef/Articles/StandardCSSProperties.html"
+    "url": "https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariCSSRef/Articles/StandardCSSProperties.html#//apple_ref/doc/uid/TP30001266--webkit-user-drag"
   },
   "user-select": {
     "url": "https://drafts.csswg.org/css-ui-4/#propdef-user-select",

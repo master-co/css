@@ -1,0 +1,217 @@
+[
+  {
+    "id": "pointer-target",
+    "en": [
+      "Find what sits under the pointer",
+      "When you point at Preview, the browser looks for an eligible target at that screen position. In the first state the button receives the pointer and the hover rule turns it blue. In the second state the pointer reaches the surrounding section. The button still paints its label and takes up exactly the same space.",
+      "Now move the pointer away and use Tab. The coral outline appears around Preview in both states. A keyboard user can still activate a focused button with Space or Enter. Here the button has no action attached, so the outline is the useful signal to watch."
+    ],
+    "tw": [
+      "找出指標下方的目標",
+      "指向 Preview 時，瀏覽器會在畫面上的那個位置尋找能接收事件的目標。第一種狀態下按鈕會接收指標事件，懸停規則讓它變藍。第二種狀態下指標會落到外層區段。按鈕仍會畫出標籤，占用的空間也完全相同。",
+      "現在移開指標，改按 Tab。兩種狀態下 Preview 周圍都會出現珊瑚色外框。鍵盤使用者仍能用空白鍵或 Enter 啟用取得焦點的按鈕。這裡按鈕沒有綁定動作，觀察外框就能確認焦點。"
+    ],
+    "cn": [
+      "找出指针下方的目标",
+      "指向 Preview 时，浏览器会在屏幕上的那个位置寻找能接收事件的目标。第一种状态下按钮会接收指针事件，悬停规则让它变蓝。第二种状态下指针会落到外层区块。按钮仍会绘制标签，占用的空间也完全相同。",
+      "现在移开指针，改按 Tab。两种状态下 Preview 周围都会出现珊瑚色轮廓。键盘用户仍能用空格键或 Enter 激活获得焦点的按钮。这里按钮没有绑定操作，观察轮廓就能确认焦点。"
+    ],
+    "ja": [
+      "ポインターの下の対象を調べる",
+      "Preview を指すと、ブラウザーは画面上のその位置でイベントを受け取れる対象を探します。最初の状態ではボタンが対象になり、ホバーの規則で青くなります。次の状態では外側のセクションが対象になります。ボタンのラベルは描画され、場所も同じだけ取ります。",
+      "ポインターを外して Tab を使います。どちらの状態でも Preview の周りにコーラル色の枠が出ます。キーボードからはフォーカス中のボタンをスペースキーや Enter で操作できます。ここではボタンに動作を割り当てていないため、枠を目印にします。"
+    ],
+    "ko": [
+      "포인터 아래 대상 찾기",
+      "Preview를 가리키면 브라우저가 그 화면 위치에서 이벤트를 받을 수 있는 대상을 찾습니다. 첫 상태에서는 버튼이 대상이 되어 호버 규칙으로 파랗게 바뀝니다. 두 번째 상태에서는 바깥 구역이 대상이 됩니다. 버튼의 레이블은 그대로 그려지고 차지하는 공간도 같습니다.",
+      "포인터를 옮기고 Tab을 누릅니다. 두 상태 모두 Preview 주위에 산호색 외곽선이 나타납니다. 키보드로는 여전히 포커스가 있는 버튼을 Space나 Enter로 작동시킬 수 있습니다. 여기서는 버튼에 동작이 연결되어 있지 않으므로 외곽선으로 확인합니다."
+    ],
+    "th": [
+      "หาเป้าหมายใต้ตัวชี้",
+      "เมื่อชี้ที่ Preview เบราว์เซอร์จะหาเป้าหมายที่รับเหตุการณ์ได้ตรงตำแหน่งนั้นบนหน้าจอ สถานะแรกปุ่มเป็นเป้าหมายและกฎเมื่อชี้ทำให้เป็นสีน้ำเงิน สถานะที่สองตัวชี้จะไปถึงส่วนที่ครอบอยู่ ปุ่มยังวาดป้ายและใช้พื้นที่เท่าเดิม",
+      "ตอนนี้เลื่อนตัวชี้ออกแล้วกด Tab ทั้งสองสถานะมีเส้นสีคอรัลรอบ Preview ผู้ใช้แป้นพิมพ์ยังกด Space หรือ Enter เพื่อสั่งงานปุ่มที่มีโฟกัสได้ ตัวอย่างนี้ไม่ได้ผูกการทำงานกับปุ่ม จึงใช้เส้นรอบปุ่มเป็นตัวสังเกต"
+    ]
+  },
+  {
+    "id": "target-options",
+    "keys": [
+      "auto",
+      "none"
+    ],
+    "en": [
+      "Choose which box can receive a click",
+      "Use normal targeting rules. Set this explicitly on a control inside a layer that passes clicks through. The property inherits, so a child otherwise takes the layer’s value.",
+      "Skip this box when looking for a pointer target. The next eligible box may be a sibling underneath, an ancestor or another element farther back. There is no automatic forwarding to a particular control."
+    ],
+    "tw": [
+      "選擇能接收點擊的盒子",
+      "使用一般的目標判定規則。若控制項位於能穿透點擊的圖層內，請在控制項上明確指定此值。這個屬性會繼承，否則子元素會沿用圖層的設定。",
+      "尋找指標目標時跳過這個盒子。下一個符合條件的盒子可能是下方的同層元素、祖先，或更後面的其他元素。點擊不會自動轉送給特定控制項。"
+    ],
+    "cn": [
+      "选择能接收点击的盒子",
+      "使用常规的目标判断规则。如果控件位于能穿透点击的图层内，请在控件上明确指定此值。这个属性会继承，否则子元素会沿用图层的设置。",
+      "寻找指针目标时跳过这个盒子。下一个符合条件的盒子可能是下面的兄弟元素、祖先，或更后面的其他元素。点击不会自动转发给特定控件。"
+    ],
+    "ja": [
+      "クリックを受け取るボックスを選ぶ",
+      "通常の対象判定を使います。クリックを通す層の中に操作部品を置く場合は、その部品で明示します。継承されるプロパティなので、指定がなければ子が層の値を引き継ぎます。",
+      "ポインターの対象を探すときにこのボックスを飛ばします。次の候補は下に重なる兄弟要素、祖先、さらに背面の別要素などです。特定の操作部品にクリックが自動転送されるわけではありません。"
+    ],
+    "ko": [
+      "클릭을 받을 상자 선택하기",
+      "일반 대상 판정 규칙을 사용합니다. 클릭을 통과시키는 레이어 안에 컨트롤을 둘 때 컨트롤에 직접 지정합니다. 상속되는 속성이므로 지정하지 않으면 자식이 레이어 값을 따릅니다.",
+      "포인터 대상을 찾을 때 이 상자를 건너뜁니다. 다음 후보는 아래에 겹친 형제 요소나 조상, 더 뒤에 있는 다른 요소일 수 있습니다. 특정 컨트롤로 클릭이 자동 전달되지는 않습니다."
+    ],
+    "th": [
+      "เลือกกล่องที่รับคลิกได้",
+      "ใช้กฎหาเป้าหมายตามปกติ กำหนดค่านี้โดยตรงให้ตัวควบคุมในชั้นที่ปล่อยคลิกผ่าน พร็อพเพอร์ตีนี้สืบทอดได้ หากไม่กำหนด ลูกจะใช้ค่าของชั้นนั้น",
+      "ข้ามกล่องนี้เมื่อหาเป้าหมายตัวชี้ กล่องถัดไปที่เข้าเกณฑ์อาจเป็นองค์ประกอบพี่น้องที่อยู่ข้างใต้ บรรพบุรุษ หรือองค์ประกอบอื่นที่อยู่ลึกลงไป ไม่มีการส่งต่อคลิกไปยังตัวควบคุมใดโดยเฉพาะโดยอัตโนมัติ"
+    ],
+    "source": "https://www.w3.org/TR/css-ui-4/#pointer-events-control"
+  },
+  {
+    "id": "decorative-glass",
+    "en": [
+      "Leave a decorative surface over a control",
+      "The highlight here covers the whole label. The checkbox belongs to the label, so clicking the words should toggle it. Leave the highlight where it is and exclude only its pseudo-element from pointer targeting. The entire label stays useful, including the bright part of the gradient.",
+      "Temporarily remove the last declaration. The pseudo-element belongs to a separate wrapper, so clicks on it reach that wrapper instead of the label. Making the gradient fully transparent still leaves a box in front. Try the left and right edges as well as the center."
+    ],
+    "tw": [
+      "在控制項上方保留裝飾圖層",
+      "這裡的亮面覆蓋整個標籤。核取方塊位於標籤內，點擊文字就應該能切換勾選。讓亮面留在原處，只將繪製亮面的偽元素排除在指標目標之外。整個標籤都能操作，包含漸層較亮的部分。",
+      "暫時移除最後一條宣告。偽元素屬於另一個外層容器，點擊它時事件會落在該容器，無法點到標籤。即使漸層完全透明，前方仍有一個盒子。除了中央，也試試左右邊緣。"
+    ],
+    "cn": [
+      "在控件上方保留装饰图层",
+      "这里的亮面覆盖整个标签。复选框位于标签内，点击文字就应该能切换勾选。让亮面留在原处，只将绘制亮面的伪元素排除在指针目标之外。整个标签都能操作，包括渐变较亮的部分。",
+      "暂时移除最后一条声明。伪元素属于另一个外层容器，点击它时事件会落在该容器，无法点到标签。即使渐变完全透明，前方仍有一个盒子。除了中央，也试试左右边缘。"
+    ],
+    "ja": [
+      "操作部品に装飾を重ねたままにする",
+      "この光沢はラベル全体を覆います。チェックボックスはラベルの中にあるので、文字のクリックでも切り替わるはずです。光沢はそのままで、描画を担当する擬似要素だけをポインターの対象から外します。グラデーションの明るい部分も含め、ラベル全体が使えます。",
+      "最後の宣言を一時的に外します。擬似要素は別の外側の要素に属すので、クリックはその要素に届きラベルには届きません。グラデーションを完全に透明にしても手前にボックスは残ります。中央と左右の端を試します。"
+    ],
+    "ko": [
+      "컨트롤 위에 장식 레이어 유지하기",
+      "여기서는 광택이 레이블 전체를 덮습니다. 체크박스가 레이블 안에 있어 글자를 클릭해도 선택 상태가 바뀌어야 합니다. 광택 위치를 유지하고 이를 그리는 가상 요소만 포인터 대상에서 제외합니다. 그라데이션의 밝은 부분까지 레이블 전체를 쓸 수 있습니다.",
+      "마지막 선언을 잠시 제거합니다. 가상 요소가 별도 래퍼에 속하므로 클릭이 레이블 대신 래퍼에 도달합니다. 그라데이션을 완전히 투명하게 만들어도 앞쪽에 상자가 남습니다. 가운데뿐 아니라 양 끝도 시험합니다."
+    ],
+    "th": [
+      "คงชั้นตกแต่งไว้เหนือตัวควบคุม",
+      "แสงเงานี้คลุมป้ายทั้งหมด ช่องทำเครื่องหมายอยู่ในป้าย การคลิกข้อความจึงควรเปลี่ยนสถานะได้ ให้แสงเงาอยู่ที่เดิมและตัดเฉพาะองค์ประกอบเทียมที่วาดแสงออกจากเป้าหมายตัวชี้ ป้ายทั้งใบยังใช้ได้รวมถึงส่วนสว่างของภาพไล่สี",
+      "ลองเอาการประกาศสุดท้ายออก องค์ประกอบเทียมเป็นของกล่องครอบแยกต่างหาก การคลิกจึงไปที่กล่องครอบแทนป้าย แม้ทำให้ภาพไล่สีโปร่งใสทั้งหมดก็ยังมีกล่องอยู่ด้านหน้า ลองทั้งตรงกลางและริมซ้ายขวา"
+    ],
+    "css": ".gloss {\n  position: relative;\n  width: fit-content;\n}\n\n.gloss label {\n  display: block;\n  padding: 12px;\n  color: #123654;\n  background: #c4def6;\n}\n\n.gloss::after {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  background: linear-gradient(110deg, #fff5, transparent);\n  pointer-events: none;\n}",
+    "html": "<div class=\"gloss\">\n  <label><input type=\"checkbox\"> Keep receipt</label>\n</div>"
+  },
+  {
+    "id": "interactive-child",
+    "en": [
+      "Keep a button active inside an overlay",
+      "An overlay spans the timetable, but only the fare button needs a pointer target. Put `pointer-none` on the overlay and `pointer-auto` on the button. Clicking Timetable opens the schedule underneath. Clicking Fare opens its own popover. Reserve room for the button so it never conceals part of the summary text.",
+      "A click on Fare still travels through the overlay in the event path. A listener on the overlay can observe the event during capture or bubbling. Compare the event’s `target` with `currentTarget` when debugging an unexpected second action.",
+      "A click on Timetable takes a different path. The overlay is a sibling of the disclosure, so it is outside that path. Moving a listener to the shared station wrapper lets it observe clicks on either control."
+    ],
+    "tw": [
+      "讓覆蓋層裡的按鈕仍能操作",
+      "覆蓋層橫跨整張時刻表，但只有票價按鈕需要接收指標事件。將 `pointer-none` 放在覆蓋層，`pointer-auto` 放在按鈕。點擊 Timetable 可展開下層的時刻表，點擊 Fare 則會開啟自己的彈出內容。為按鈕留出空間，避免遮住摘要文字。",
+      "點擊 Fare 時，事件路徑仍會經過覆蓋層。覆蓋層的監聽器能在捕獲或冒泡階段收到事件。若意外觸發第二個動作，可比較事件的 `target` 與 `currentTarget`。",
+      "點擊 Timetable 時走的是另一條路徑。覆蓋層與展開元件是同層元素，所以不在這條路徑上。把監聽器移到共用的車站容器，就能觀察兩個控制項的點擊。"
+    ],
+    "cn": [
+      "让覆盖层里的按钮仍能操作",
+      "覆盖层横跨整张时刻表，但只有票价按钮需要接收指针事件。将 `pointer-none` 放在覆盖层，`pointer-auto` 放在按钮。点击 Timetable 可展开下层的时刻表，点击 Fare 则会打开自己的弹出内容。为按钮留出空间，避免遮住摘要文字。",
+      "点击 Fare 时，事件路径仍会经过覆盖层。覆盖层的监听器能在捕获或冒泡阶段收到事件。如果意外触发第二个操作，可以比较事件的 `target` 和 `currentTarget`。",
+      "点击 Timetable 时走的是另一条路径。覆盖层和展开组件是兄弟元素，所以不在这条路径上。把监听器移到共用的车站容器，就能观察两个控件的点击。"
+    ],
+    "ja": [
+      "重なった層の中でボタンだけ操作できるようにする",
+      "オーバーレイは時刻表全体に重なりますが、対象にしたいのは運賃ボタンだけです。オーバーレイに `pointer-none`、ボタンに `pointer-auto` を付けます。Timetable をクリックすると下の時刻表が開き、Fare をクリックすると専用のポップオーバーが開きます。見出しの文字が隠れないようボタンの場所を確保します。",
+      "Fare のクリックはイベント経路上でオーバーレイを通ります。オーバーレイのリスナーはキャプチャやバブリングの段階でイベントを受け取れます。予期せず別の動作も起きたら `target` と `currentTarget` を比べます。",
+      "Timetable のクリックは別の経路を通ります。オーバーレイは開閉要素の兄弟なので経路に含まれません。両方のクリックを観察するには共通の駅情報の要素にリスナーを移します。"
+    ],
+    "ko": [
+      "오버레이 안의 버튼은 작동하게 두기",
+      "오버레이가 시간표 전체를 덮지만 포인터 대상은 요금 버튼만 필요합니다. 오버레이에 `pointer-none`, 버튼에 `pointer-auto`를 적용합니다. Timetable을 클릭하면 아래 시간표가 열리고 Fare를 클릭하면 별도 팝오버가 열립니다. 버튼이 요약 텍스트를 가리지 않도록 공간을 확보합니다.",
+      "Fare를 클릭할 때 이벤트 경로는 여전히 오버레이를 거칩니다. 오버레이의 리스너는 캡처나 버블링 단계에서 이벤트를 관찰할 수 있습니다. 예상치 못한 동작이 하나 더 발생하면 이벤트의 `target`과 `currentTarget`을 비교합니다.",
+      "Timetable을 클릭하면 경로가 다릅니다. 오버레이는 펼침 요소의 형제라서 이 경로에 포함되지 않습니다. 공통 역 정보 래퍼로 리스너를 옮기면 두 컨트롤의 클릭을 모두 관찰할 수 있습니다."
+    ],
+    "th": [
+      "ให้ปุ่มในชั้นซ้อนยังทำงานได้",
+      "ชั้นซ้อนคลุมตารางเดินรถแต่มีเพียงปุ่มค่าโดยสารที่ต้องเป็นเป้าหมายตัวชี้ ใส่ `pointer-none` ที่ชั้นซ้อนและ `pointer-auto` ที่ปุ่ม คลิก Timetable เพื่อเปิดตารางข้างใต้ คลิก Fare เพื่อเปิดป๊อปโอเวอร์ของปุ่ม เผื่อพื้นที่ให้ปุ่มไม่บังข้อความสรุป",
+      "เส้นทางเหตุการณ์จากการคลิก Fare ยังผ่านชั้นซ้อน ตัวรับฟังที่ชั้นซ้อนอาจเห็นเหตุการณ์ในช่วงจับหรือช่วงส่งย้อนขึ้น หากมีการกระทำที่สองเกิดโดยไม่คาดคิด ให้เทียบ `target` กับ `currentTarget` ของเหตุการณ์",
+      "การคลิก Timetable ใช้อีกเส้นทาง ชั้นซ้อนเป็นองค์ประกอบพี่น้องของส่วนเปิดปิด จึงไม่อยู่ในเส้นทางนั้น ย้ายตัวรับฟังไปที่กล่องข้อมูลสถานีที่ครอบทั้งคู่เพื่อสังเกตคลิกจากทั้งสองตัวควบคุม"
+    ],
+    "css": ".station {\n  position: relative;\n  width: 216px;\n  padding: 12px;\n  background: #e3f0fa;\n  color: #163454;\n}\n\n.station summary {\n  padding-right: 72px;\n}\n\n.tools {\n  position: absolute;\n  inset: 0;\n  pointer-events: none;\n}\n\n.tools button {\n  position: absolute;\n  top: 8px;\n  right: 8px;\n  border: 1px solid currentColor;\n  padding: 4px 8px;\n  pointer-events: auto;\n}",
+    "html": "<div class=\"station\">\n  <details>\n    <summary>Timetable</summary>\n    Platform 3\n  </details>\n  <div class=\"tools\">\n    <button type=\"button\" popovertarget=\"fare\">Fare</button>\n  </div>\n</div>\n<div id=\"fare\" popover>$8</div>",
+    "classes": "pointer-none pointer-auto"
+  },
+  {
+    "id": "svg-geometry",
+    "en": [
+      "Check whether an SVG shape has a fill",
+      "An outlined circle can react at its rim and miss the center. SVG uses painted geometry for the usual hit test. With `fill: none`, a visible stroked circle has a painted outline but an empty center. With `fill: transparent`, a fill exists even though you cannot see it. The center can now target the circle.",
+      "For an icon button, attach the action to a labeled HTML button around the SVG. Size the button generously so a person can click inside the circle, on its line or just outside it. The button then supplies keyboard activation as well."
+    ],
+    "tw": [
+      "確認 SVG 圖形有沒有填色",
+      "空心圓可能只有邊緣有反應，點中央卻沒反應。SVG 通常依繪製的幾何範圍判定目標。設為 `fill: none` 時，可見的描邊圓只有外圈有繪製，中央是空的。設為 `fill: transparent` 時，雖然看不見，填色仍存在，點中央就能選到這個圓。",
+      "製作圖示按鈕時，把動作綁在包住 SVG 且有名稱的 HTML 按鈕上。按鈕要夠大，點圓心、線條或圓外一點都能操作，也能使用鍵盤啟用。"
+    ],
+    "cn": [
+      "确认 SVG 图形有没有填充",
+      "空心圆可能只有边缘有反应，点中央却没反应。SVG 通常根据绘制的几何范围判断目标。设为 `fill: none` 时，可见的描边圆只有外圈被绘制，中央是空的。设为 `fill: transparent` 时，虽然看不见，填充仍然存在，点中央就能选中这个圆。",
+      "制作图标按钮时，把操作绑定到包住 SVG 且有名称的 HTML 按钮上。按钮要足够大，点圆心、线条或圆外一点都能操作，也能使用键盘激活。"
+    ],
+    "ja": [
+      "SVG 図形に塗りがあるか確認する",
+      "輪郭だけの円は縁で反応して中央では反応しない場合があります。SVG の通常の判定は描画される形状を使います。`fill: none` では表示中の線付きの円は輪郭だけが描画され、内部が空きます。`fill: transparent` では見えなくても塗りがあるので中央でも円が対象になります。",
+      "アイコンボタンなら SVG を囲む名前付きの HTML ボタンに操作を割り当てます。円の中や線上、少し外でもクリックできる大きさにします。キーボードでも操作できるようになります。"
+    ],
+    "ko": [
+      "SVG 도형에 채우기가 있는지 확인하기",
+      "윤곽만 있는 원은 테두리에서 반응하고 가운데는 놓칠 수 있습니다. SVG는 보통 그려진 도형을 기준으로 대상을 판정합니다. `fill: none`이면 보이는 원의 선만 그려지고 가운데는 비어 있습니다. `fill: transparent`이면 눈에 보이지 않아도 채우기가 있어 가운데에서 원이 대상이 될 수 있습니다.",
+      "아이콘 버튼이라면 SVG를 감싸고 이름이 지정된 HTML 버튼에 동작을 연결합니다. 원 안과 선 위, 바로 바깥까지 클릭할 수 있게 버튼을 넉넉히 만듭니다. 이렇게 하면 키보드로도 작동할 수 있습니다."
+    ],
+    "th": [
+      "ตรวจว่ารูปทรง SVG มีสีเติมหรือไม่",
+      "วงกลมที่มีแต่เส้นอาจตอบสนองตรงขอบแต่ไม่ตรงกลาง SVG ปกติใช้พื้นที่รูปทรงที่วาดหาเป้าหมาย เมื่อใช้ `fill: none` วงกลมที่มีเส้นให้เห็นจะวาดเฉพาะขอบและเว้นกลางว่าง เมื่อใช้ `fill: transparent` จะมีสีเติมแม้มองไม่เห็น ตรงกลางจึงเป็นเป้าหมายของวงกลมได้",
+      "ถ้าเป็นปุ่มไอคอน ให้ผูกการกระทำกับปุ่ม HTML ที่มีชื่อและครอบ SVG ทำปุ่มให้ใหญ่พอที่จะคลิกในวงกลม บนเส้น หรือเลยออกไปเล็กน้อยได้ ปุ่มยังรองรับการสั่งงานด้วยแป้นพิมพ์ด้วย"
+    ],
+    "source": "https://www.w3.org/TR/SVG2/interact.html#PointerEventsProperty"
+  },
+  {
+    "id": "input-boundary",
+    "en": [
+      "Choose how unavailable controls behave",
+      "Leaving a purchase button visible but skipping pointer targeting can send a tap to a link behind it. For a real pause in availability, use `disabled` on the button and explain the reason nearby. When a whole panel becomes inactive, consider `inert` and make the change visually clear.",
+      "Test a click, a touch and the keyboard sequence separately. Check the target behind any skipped surface, especially when the layout changes and two controls begin to overlap."
+    ],
+    "tw": [
+      "決定暫時不能操作時的行為",
+      "若購買按鈕仍顯示，只把它排除在指標目標之外，輕觸時可能會點到後面的連結。要暫停購買，請在按鈕上用 `disabled`，並在旁邊說明原因。若整個面板都停用，可考慮 `inert`，並讓變化清楚可見。",
+      "分別測試滑鼠點擊、觸控與鍵盤操作。檢查每個能穿透點擊的表面後方有哪些目標，尤其在版面改變、兩個控制項開始重疊時。"
+    ],
+    "cn": [
+      "决定暂时不能操作时的行为",
+      "如果购买按钮仍显示，只把它排除在指针目标之外，轻触时可能会点到后面的链接。要暂停购买，请在按钮上用 `disabled`，并在旁边说明原因。如果整个面板都停用，可以考虑 `inert`，并让变化清楚可见。",
+      "分别测试鼠标点击、触摸和键盘操作。检查每个能穿透点击的表面后面有哪些目标，尤其在布局改变、两个控件开始重叠时。"
+    ],
+    "ja": [
+      "利用できない操作の扱いを決める",
+      "購入ボタンを表示したままポインターの対象から外すと、タップが背後のリンクに届く場合があります。購入を一時停止するならボタンに `disabled` を指定し、理由を近くに示します。パネル全体を無効にするなら `inert` を検討し、変化が見て分かるようにします。",
+      "クリック、タッチ、キーボード操作を個別に試します。特にレイアウトの変更で二つの操作部品が重なり始めたら、通り抜けた先にある対象を確認します。"
+    ],
+    "ko": [
+      "사용할 수 없는 컨트롤의 동작 정하기",
+      "구매 버튼을 그대로 보이게 두고 포인터 대상에서만 빼면 탭이 뒤의 링크로 갈 수 있습니다. 구매를 잠시 중지하려면 버튼에 `disabled`를 쓰고 주변에 이유를 설명합니다. 패널 전체가 비활성화되면 `inert`를 고려하고 변화가 분명하게 보이도록 합니다.",
+      "클릭과 터치, 키보드 조작을 따로 시험합니다. 특히 레이아웃 변경으로 두 컨트롤이 겹치기 시작할 때 통과한 포인터가 도달하는 뒤쪽 대상을 확인합니다."
+    ],
+    "th": [
+      "เลือกพฤติกรรมของตัวควบคุมที่ใช้ไม่ได้",
+      "ถ้ายังแสดงปุ่มซื้อแต่ข้ามปุ่มเมื่อหาเป้าหมาย การแตะอาจไปถึงลิงก์ข้างหลัง หากหยุดรับการซื้อชั่วคราวให้ใช้ `disabled` ที่ปุ่มและอธิบายเหตุผลไว้ใกล้ ๆ ถ้าปิดทั้งแผงให้พิจารณา `inert` และทำให้เห็นการเปลี่ยนแปลงชัดเจน",
+      "ทดสอบคลิก สัมผัส และลำดับแป้นพิมพ์แยกกัน ตรวจเป้าหมายด้านหลังทุกชั้นที่ปล่อยผ่าน โดยเฉพาะเมื่อเลย์เอาต์เปลี่ยนจนตัวควบคุมสองตัวเริ่มซ้อนกัน"
+    ]
+  }
+]

@@ -1,0 +1,123 @@
+[
+  {
+    "id": "color-dependencies",
+    "keys": [
+      "currentColor",
+      "teal",
+      "transparent",
+      "rgb(0 128 128 / 50%)"
+    ],
+    "en": [
+      "Decide what the line should follow",
+      "Use the element’s own `color`. Change the purple text in the example and the line follows. Text color often comes from a parent, so this can work even when the element has no explicit text color.",
+      "Fix the frame at one hue. Changing the text color no longer changes the frame. Check the result against both the inside fill and the outside surface.",
+      "Make the border itself clear and keep all 4px of thickness. The pale fill in the example still reaches the outer edge because the background can paint under the border.",
+      "Tint the surface below the border. The alpha applies to the line alone. Setting `opacity` on the whole element would also fade the letters."
+    ],
+    "tw": [
+      "決定框線要跟著什麼變色",
+      "使用元素本身的 `color`。改變範例中的紫色文字，框線就會跟著變。文字顏色常從父元素繼承，因此即使元素沒有明確指定文字顏色也能運作。",
+      "把框線固定為一種顏色。之後改變文字顏色不會再影響框線。請分別對照內部填色和外部底色。",
+      "讓框線本身透明，同時保留完整的 4px 厚度。範例中的淺色填色仍然延伸到外緣，因為背景能畫在框線底下。",
+      "為框線底下的表面染色。透明度只作用在線條上。若改在整個元素設定 `opacity`，連字母也會一起變淡。"
+    ],
+    "cn": [
+      "决定边框要跟着什么变色",
+      "使用元素自身的 `color`。改变示例中的紫色文字，边框就会跟着变。文字颜色经常从父元素继承，因此即使元素没有明确指定文字颜色也能生效。",
+      "把边框固定为一种颜色。之后改变文字颜色不会再影响边框。请分别对照内部填充和外部底色。",
+      "让边框本身透明，同时保留完整的 4px 厚度。示例中的浅色填充仍然延伸到外缘，因为背景可以绘制在边框下面。",
+      "为边框下面的表面着色。透明度只作用在线条上。如果在整个元素上设置 `opacity`，连字母也会一起变淡。"
+    ],
+    "ja": [
+      "線の色を何に合わせるか決める",
+      "その要素の `color` を使います。例の紫色の文字を別の色にすると線も変わります。文字色は親から継承されることが多いので、要素自身に文字色を指定していなくても使えます。",
+      "枠の色を固定します。文字色を変えても枠の色は変わりません。内側の塗りと外側の下地の両方に対して見え方を確認します。",
+      "4px の太さを保ったまま線自体を透明にします。背景は線の下にも描かれるので、例の薄い塗りは外端まで届きます。",
+      "線の下の面に色を重ねます。透明度が効くのは線だけです。要素全体に `opacity` を指定すると文字も薄くなります。"
+    ],
+    "ko": [
+      "선 색상의 기준 정하기",
+      "요소 자신의 `color`를 사용합니다. 예제에서 보라색 글자를 바꾸면 선도 따라 바뀝니다. 글자색은 부모에게서 상속되는 경우가 많아서 요소에 직접 글자색을 주지 않아도 작동합니다.",
+      "테두리 색상을 고정합니다. 글자색을 바꿔도 테두리는 그대로입니다. 안쪽 채움색과 바깥 배경 양쪽에서 어떻게 보이는지 확인하세요.",
+      "테두리 자체를 투명하게 하되 두께 4px은 유지합니다. 배경이 테두리 밑에도 그려지므로 예제의 밝은 채움색은 바깥 가장자리까지 이어집니다.",
+      "테두리 밑의 표면에 색을 입힙니다. 투명도는 선에만 적용됩니다. 요소 전체에 `opacity`를 설정하면 글자도 함께 흐려집니다."
+    ],
+    "th": [
+      "เลือกว่าสีเส้นควรอิงอะไร",
+      "ใช้ `color` ขององค์ประกอบนั้นเอง เปลี่ยนสีข้อความสีม่วงในตัวอย่างแล้วเส้นจะเปลี่ยนตาม สีข้อความมักสืบทอดจากองค์ประกอบแม่ จึงใช้วิธีนี้ได้แม้ไม่ได้ระบุสีข้อความบนองค์ประกอบเอง",
+      "กำหนดสีกรอบให้คงที่ เปลี่ยนสีข้อความแล้วกรอบจะไม่เปลี่ยนตาม ตรวจผลเทียบกับทั้งสีพื้นด้านในและพื้นผิวด้านนอก",
+      "ทำให้เส้นขอบโปร่งใสโดยคงความหนา 4px ไว้ครบ สีพื้นอ่อนในตัวอย่างยังถึงขอบนอกเพราะพื้นหลังวาดใต้เส้นขอบได้",
+      "ย้อมสีพื้นผิวใต้ขอบ ความโปร่งใสมีผลเฉพาะเส้น หากตั้ง `opacity` บนทั้งองค์ประกอบ ตัวอักษรจะจางลงด้วย"
+    ]
+  },
+  {
+    "id": "current-color-in-a-badge",
+    "en": [
+      "Tie a file badge to its label",
+      "Put the type name and frame on the same element. In this example the enclosing row sets the text color. The badge inherits it and its line follows. Override `color` on the badge itself to see both change while the rest of the row stays put.",
+      "Now move the color override to a child inside the badge. Only the letters in that child change. A parent’s `currentColor` cannot read the color of its descendants. In Master CSS use `b-current` on the element whose line you want to match, with `b(1)` and `b-solid` for the width and style."
+    ],
+    "tw": [
+      "讓檔案標籤和框線同色",
+      "把類型名稱和框線放在同一個元素上。範例由外層的列設定文字顏色，標籤繼承這個顏色，框線也跟著變。直接在標籤覆寫 `color`，就能看見兩者一起改變，列裡的其他內容則維持原色。",
+      "再把顏色覆寫移到標籤內的子元素。現在只有子元素中的字母變色。父元素的 `currentColor` 讀不到後代的顏色。在 Master CSS 中，把 `b-current` 加在要讓框線跟隨文字的元素上，再用 `b(1)` 和 `b-solid` 設定寬度與樣式。"
+    ],
+    "cn": [
+      "让文件标签和边框同色",
+      "把类型名称和边框放在同一个元素上。示例由外层的行设置文字颜色，标签继承这个颜色，边框也跟着变。直接在标签上覆盖 `color`，就能看到两者一起改变，行内其他内容则保持原色。",
+      "再把颜色覆盖移到标签内的子元素。现在只有子元素中的字母变色。父元素的 `currentColor` 读不到后代的颜色。在 Master CSS 中，把 `b-current` 加在需要边框跟随文字的元素上，再用 `b(1)` 和 `b-solid` 设置宽度和样式。"
+    ],
+    "ja": [
+      "ファイル種別と枠の色を揃える",
+      "種別名と枠を同じ要素に持たせます。例では外側の行で文字色を指定し、バッジがそれを継承して線にも使います。バッジ自体の `color` を上書きすると、行の残りはそのままで文字と枠が変わります。",
+      "上書きをバッジ内の子要素に移すと、子要素内の文字だけが変わります。親の `currentColor` は子孫の色を参照できません。Master CSS では線と文字を揃えたい要素に `b-current` を付け、`b(1)` と `b-solid` で太さとスタイルを指定します。"
+    ],
+    "ko": [
+      "파일 배지의 글자색과 테두리 맞추기",
+      "파일 형식 이름과 테두리를 같은 요소에 둡니다. 예제에서는 바깥 행이 글자색을 정하고 배지가 그 색상을 상속해 선도 따라갑니다. 배지 자체의 `color`를 덮어쓰면 행의 나머지 부분은 그대로인 채 글자와 선이 함께 바뀝니다.",
+      "이제 색상 덮어쓰기를 배지 안의 자식 요소로 옮겨 보세요. 자식 안의 글자만 바뀝니다. 부모의 `currentColor`는 자손의 색상을 읽을 수 없습니다. Master CSS에서는 글자색과 선을 맞출 요소에 `b-current`를 쓰고 `b(1)`과 `b-solid`로 너비와 스타일을 지정합니다."
+    ],
+    "th": [
+      "ให้กรอบป้ายชนิดไฟล์ตรงกับสีข้อความ",
+      "วางชื่อชนิดไฟล์กับกรอบไว้บนองค์ประกอบเดียวกัน ในตัวอย่าง แถวที่ครอบอยู่กำหนดสีข้อความ ป้ายสืบทอดสีนั้นและเส้นก็ใช้สีตาม ลองเขียนทับ `color` บนป้ายโดยตรง ทั้งสองจะเปลี่ยนพร้อมกันโดยส่วนที่เหลือของแถวยังคงสีเดิม",
+      "ย้ายการเขียนทับสีไปยังองค์ประกอบลูกในป้าย คราวนี้เฉพาะตัวอักษรในองค์ประกอบลูกจะเปลี่ยน `currentColor` ขององค์ประกอบแม่อ่านสีขององค์ประกอบที่อยู่ภายในไม่ได้ ใน Master CSS ใส่ `b-current` บนองค์ประกอบที่ต้องการให้สีเส้นตรงกับข้อความ ใช้ `b(1)` และ `b-solid` กำหนดความกว้างและรูปแบบ"
+    ],
+    "css": ".file {\n  color: #204f7a;\n  background: white;\n  padding: .75rem;\n}\n\n.type {\n  display: inline-block;\n  border: 1px solid currentColor;\n  padding: .1em .4em;\n}",
+    "html": "<div class=\"file\">\n  map.svg <span class=\"type\"><b>SVG</b></span>\n</div>",
+    "classes": "b-current b(1) b-solid",
+    "source": "https://drafts.csswg.org/css-color-4/#currentcolor-color"
+  },
+  {
+    "id": "separate-the-edges",
+    "en": [
+      "Separate the colors at the corners",
+      "Try `border-color: teal transparent navy` on a thick solid frame. The top becomes teal, the bottom navy and both verticals stay transparent. All four sides keep their width. Zoom in on a corner and notice where the neighboring colors meet.",
+      "If the horizontal line needs a square end, remove the side widths with `border-inline-width: 0` in horizontal writing. If the outer width stays fixed, this leaves more room for content. Add the lost width to the horizontal padding to keep the same inset."
+    ],
+    "tw": [
+      "分開指定角落兩側的顏色",
+      "在粗實線框上試試 `border-color: teal transparent navy`。上邊變藍綠色，下邊變深藍色，左右保持透明。四邊的寬度都還在。放大角落，觀察相鄰顏色的交界。",
+      "若要讓水平線以平直的端點收尾，在水平書寫模式用 `border-inline-width: 0` 移除兩條側邊的寬度。外框寬度固定時，內容可用的空間就會增加。把移除的寬度加到水平內距，就能保留原本的縮排。"
+    ],
+    "cn": [
+      "分开指定角落两侧的颜色",
+      "在粗实线边框上试试 `border-color: teal transparent navy`。上边变蓝绿色，下边变深蓝色，左右保持透明。四边的宽度都还在。放大角落，观察相邻颜色的交界。",
+      "如果希望水平线以平直的端点收尾，在水平书写模式下用 `border-inline-width: 0` 移除两条侧边的宽度。外框宽度固定时，内容可用的空间就会增加。把移除的宽度加到水平内边距，就能保留原来的缩进。"
+    ],
+    "ja": [
+      "角で隣り合う色を分ける",
+      "太い実線の枠に `border-color: teal transparent navy` を試します。上は青緑、下は紺、左右は透明になります。四辺すべてに太さが残ります。角を拡大し、隣の色との境目を見てみます。",
+      "横線をまっすぐに切りそろえるには、横書きで `border-inline-width: 0` を使い、左右の線の太さを取り除きます。外側の幅が一定なら、コンテンツに使える幅が広がります。元の位置を保つには取り除いた太さを左右のパディングに足します。"
+    ],
+    "ko": [
+      "모서리에서 만나는 색상 나누기",
+      "두꺼운 실선 테두리에 `border-color: teal transparent navy`를 적용하세요. 위쪽은 청록색, 아래쪽은 남색이고 양옆은 투명합니다. 네 변의 너비는 모두 유지됩니다. 모서리를 확대해 이웃한 색상이 만나는 지점을 살펴보세요.",
+      "가로선 끝을 반듯하게 자르려면 가로쓰기에서 `border-inline-width: 0`으로 양옆 너비를 없애세요. 바깥 너비가 고정되어 있다면 콘텐츠에 쓸 공간이 늘어납니다. 없앤 너비만큼 양옆 패딩을 늘리면 원래 들여쓰기 간격을 유지할 수 있습니다."
+    ],
+    "th": [
+      "แยกสีที่มาบรรจบกันตรงมุม",
+      "ลองใส่ `border-color: teal transparent navy` บนกรอบเส้นทึบหนา ด้านบนจะเป็นสีเขียวอมฟ้า ด้านล่างสีน้ำเงินเข้ม และสองข้างโปร่งใส ทั้งสี่ด้านยังคงความกว้างไว้ ซูมที่มุมเพื่อดูแนวต่อระหว่างสีที่ติดกัน",
+      "หากอยากให้ปลายเส้นแนวนอนตัดตรง ในโหมดเขียนแนวนอนให้ใช้ `border-inline-width: 0` เอาความกว้างขอบข้างออก ถ้าความกว้างภายนอกคงที่ เนื้อหาจะมีพื้นที่มากขึ้น เพิ่มความกว้างที่เอาออกกลับเข้าไปในระยะห่างด้านในซ้ายขวาเพื่อให้เนื้อหาเยื้องเท่าเดิม"
+    ]
+  }
+]

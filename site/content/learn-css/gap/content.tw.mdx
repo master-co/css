@@ -22,6 +22,12 @@ import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
 <Lab client:visible lesson="gap" title="間距相同，順序不同" caption="切換方向，找出 B 的位置，再量出各邊之間的水平與垂直距離。" />
 
+## 切換方向，看 B 移到哪裡 \{#read-edges\}
+
+先選 `row` 和 `24px 8px`。從 A 的右邊量到 B 的左邊，應該是 8px。再從 A 的下緣往下量到 C 的上緣，這 24px 是兩行之間的距離。畫面上的數值是從方塊的實際邊緣量起，陰影不算在內。
+
+保留間距設定，切換成 `column`。B 移到 A 下方，兩者相距 24px。C 會在右邊另起一行。選 `12px` 讓兩個方向的距離相等，最後改成 `0`，看看圓角輪廓本身還會留下多少視覺上的空隙。
+
 ## 原生 CSS \{#css\}
 
 <Example lesson="gap" native />
@@ -34,10 +40,171 @@ import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
 外距和分散對齊都可能增加可見間距。請分開檢查間距的計算值和項目的外距。容器外緣不會因 gap 而多出空間。
 
+## 找出換行的臨界點 \{#one-pixel\}
+
+兩塊 80px 的方塊加一道 8px 的間距，正好需要 168px。複製範例，把寬度減少 1px。到了 167px，B 就會換行。A 末端沒有額外間距，B 從和 A 相同的邊緣開始排。第二行起點比第一行低 76px，包含方塊的 52px 和行距的 24px。
+
+瀏覽器先根據項目在主軸上的假設外部尺寸分行。這裡每個方塊都要求 80px，且沒有外距。分好行以後，才分別計算各行的彈性尺寸。只調高 `flex-shrink`，[無法把第二塊拉回第一行](/learn-css/flex-wrap-early)。
+
+```html
+<div class="pair"><b>A</b><b>B</b></div>
+```
+
+```css
+.pair {
+  display: flex;
+  flex-wrap: wrap;
+  width: 168px;
+  gap: 24px 8px;
+}
+
+.pair > b { width: 80px; height: 52px; }
+```
+
+[技術資料 · www.w3.org](https://www.w3.org/TR/css-flexbox-1/#algo-line-break)
+
+## 不准換行時，誰負責縮小？ \{#single-line\}
+
+保留兩塊方塊，設成 `flex-wrap: nowrap`，把容器縮到 160px。這時兩塊必須留在同一行。扣掉唯一一道間距後，它們能分到 152px。起始尺寸相等、收縮係數維持預設，標籤又短，每塊就會縮成 76px。水平間距仍有 8px。沒有第二行，自然看不到垂直的 24px。
+
+如果其中一塊標籤很長，自動最小尺寸可能會把它撐大。先檢查各塊實際分到的寬度。若文字可以折行，可用 `min-inline-size: 0` 讓方塊繼續縮小，再決定文字本身能在哪裡斷行。
+
+## 直向排列要有高度限制才會換欄 \{#column-limit\}
+
+在這個書寫模式下，改用直向排列後，要看的是可用高度。四塊各高 52px，加上三道 24px 的間距，共需 280px。如果容器高度是自動的，通常可以長到這個尺寸，四塊就能排在同一欄。只縮窄容器，不會迫使下一塊移到右邊。
+
+把高度設成 128px，A 和 B 剛好放得下，C 另起一欄。降到 127px，連 B 都會移到右邊。替選單固定高度之前，先看多出來的欄需要多少橫向空間。若標籤會折行，要預留項目變高的空間，也要放大文字測一次。
+
+```html
+<nav class="menu"><b>A</b><b>B</b><b>C</b><b>D</b></nav>
+```
+
+```css
+.menu {
+  display: flex;
+  flex-flow: column wrap;
+  align-content: flex-start;
+  height: 128px;
+  gap: 24px 8px;
+}
+
+.menu > b { width: 80px; height: 52px; }
+```
+
+## 為什麼尺量出來比 gap 大？ \{#distributed-space\}
+
+回到寬 184px、高 144px 的橫向排列，加上 `justify-content: space-between`。一行裡兩個方塊加一道間距共 168px，剩下 16px。這 16px 全部分到兩個項目中間。雖然 `column-gap` 的計算值還是 8px，兩者的可見距離已經拉到 24px。
+
+接著設 `align-content: space-between`。兩行加行距共需 128px，高度還多出 16px 可以分配，因此 A 到 C 的距離會變成 40px。一次只切換一條對齊規則，才能看清每行內部的剩餘空間和多行之間的剩餘空間各有多少。
+
+```html
+<div class="lines"><b>A</b><b>B</b><b>C</b><b>D</b></div>
+```
+
+```css
+.lines {
+  display: flex;
+  flex-wrap: wrap;
+  width: 184px;
+  height: 144px;
+  gap: 24px 8px;
+  justify-content: space-between;
+  align-content: space-between;
+}
+
+.lines > b { width: 80px; height: 52px; }
+```
+
+網格的間距即使只設了 8px，套用 `justify-content: space-between` 後，[相鄰兩欄也可能相隔 40px](/learn-css/grid-gaps-too-wide)。
+
+## 三等分之前先扣兩道間距 \{#thirds\}
+
+在 300px 的工具列裡，三個項目各占三分之一，已經用完 300px。加上兩道 12px 的間距就要 324px。允許換行時，第三個控制項可能會掉到下一行。先從整行寬度扣掉兩道間距，再把留給項目的 276px 分成三份。
+
+每個項目預計寬 92px。開發者工具有時會顯示 91.984375px 之類的小數，這和引擎內部的排版精度有關。若整個項目換了行，就值得仔細查。檢查扣掉內距後的內容寬度、項目外距，還有使用者偏好的字級下最長的按鈕標籤。
+
+```html
+<div class="tools"><b>A</b><b>B</b><b>C</b></div>
+```
+
+```css
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  width: 300px;
+  gap: 12px;
+}
+
+.tools > b {
+  flex: 0 0 calc((100% - 24px) / 3);
+}
+```
+
+## 從盒模型追查外緣的空間 \{#edge-cost\}
+
+容器回到 184px，改用 `border-box` 計算尺寸，左右各加 8px 內距。內容區剩 168px，仍然剛好放得下兩個 80px 方塊和一道 8px 間距。外緣的留白來自內距。兩個項目中間只有一道間距。
+
+現在每塊在行內方向兩端各加 4px 外距。分行時每塊都要算 88px，加上間距，兩塊就需要 184px，但內容區只有 168px。觀察第一塊的左緣，內距加外距讓它往內移了 12px。即使拿掉間距，兩塊仍需 176px，所以還是會換行。
+
+## 百分比間距以什麼尺寸為準？ \{#percent-reference\}
+
+直向堆疊兩個 40px 高的項目，給 10% 的間距。內容區高度明確為 120px 時，間距就有 12px。移除高度，容器得根據項目決定尺寸。間距要靠容器高度算，容器高度又和間距有關。遇到這種循環相依，Flex 以零為基準計算百分比。整欄高 80px，兩個項目緊貼。
+
+不設定高度，改成 `display: grid`。計算尺寸時，兩列各貢獻 40px，合計仍是 80px。實際排列軌道時，10% 的間距會算成 8px。第二個項目的下緣因此落在 88px，超出容器的內容區。追查溢位時，記得兩個矩形都要量。
+
+```html
+<div class="stack"><b>A</b><b>B</b></div>
+```
+
+```css
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10%;
+}
+
+.stack > b {
+  flex: none;
+  height: 40px;
+}
+```
+
+[技術資料 · www.w3.org](https://www.w3.org/TR/css-gaps-1/#gap-percent)
+
+## 直書時再試一次相同的數值 \{#different-axis\}
+
+`row-gap` 和 `column-gap` 的名稱對應的是邏輯方向。拿四個方塊，在 Flex 容器上設 `writing-mode: vertical-rl`，排列方向仍選 `row`。讓容器沿行內軸長 184px，沿區塊軸長 144px。方塊也使用邏輯尺寸，讓長寬隨著文字方向改變。
+
+第一行會在最右邊從上往下排。A 與 B 上下相隔 8px，這是欄距。C 在左邊開始下一行，中間水平相隔 24px，這是列距。改成 `wrap-reverse`，會換到另一側開始排各行。這兩種情況下，簡寫裡的數值順序都維持不變。
+
+```html
+<div class="labels"><b>A</b><b>B</b><b>C</b><b>D</b></div>
+```
+
+```css
+.labels {
+  writing-mode: vertical-rl;
+  display: flex;
+  flex-flow: row wrap;
+  align-content: flex-start;
+  inline-size: 184px;
+  block-size: 144px;
+  gap: 24px 8px;
+}
+
+.labels > b {
+  inline-size: 80px;
+  block-size: 52px;
+}
+```
+
 ## 延伸閱讀 \{#related\}
 
+- [CSS flex-wrap 屬性](/learn-css/flex-wrap)
+- [CSS row-gap 屬性](/learn-css/row-gap)
+- [CSS column-gap 屬性](/learn-css/column-gap)
 - [CSS Grid 該用 auto-fit 還是 auto-fill？](/learn-css/auto-fit)
 - [學習 CSS](/learn-css)
 - [宣告](/reference/rules/declarations)
 - [安裝 Master CSS](/guide/installation)
-- [CSS 規範](https://www.w3.org/TR/css-align-3/#gaps)
+- [CSS 規範](https://www.w3.org/TR/css-gaps-1/#gaps)

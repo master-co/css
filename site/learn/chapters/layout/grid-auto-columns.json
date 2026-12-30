@@ -1,0 +1,164 @@
+[
+  {
+    "id": "budget-a-strip",
+    "en": [
+      "Budget for the next column",
+      "The first column has a width of `44px` in the template. The first two additional columns get `64px` and `80px`. Include two `4px` gaps and the occupied width becomes `196px`. The `200px` strip still has room for the three items.",
+      "A fourth column repeats the first additional width and introduces one more gap. The strip now needs `264px`. If the number of items can grow, test that fourth item. Either allow horizontal scrolling or choose a grid that adds rows instead.",
+      "Changing the pattern has no visible effect if every item occupies a column already sized by the template. Try switching `grid-auto-flow: column` to `row` in the shared styles. With just one explicit column here, each item takes a separate row and stays `44px` wide."
+    ],
+    "tw": [
+      "先算下一欄需要的寬度",
+      "範本指定第一欄寬 `44px`。接著新增的兩欄分別取得 `64px` 和 `80px`。加上兩道 `4px` 間距，總共佔 `196px`。這三個項目在 `200px` 寬的清單裡還放得下。",
+      "第四欄會重複第一個新增欄的寬度，並多一道間距。這時清單需要 `264px`。若項目數量可能增加，請實際加入第四個測試。可以允許水平捲動，或改用會新增列的網格。",
+      "若所有項目都排在範本已指定寬度的欄裡，改變寬度模式就看不出差異。試試將共用樣式的 `grid-auto-flow: column` 改成 `row`。這裡只有一個明確欄，每個項目會各佔一列，寬度都是 `44px`。"
+    ],
+    "cn": [
+      "先算下一列需要的宽度",
+      "模板指定第一列宽 `44px`。接着新增的两列分别获得 `64px` 和 `80px`。加上两道 `4px` 间距，总共占 `196px`。这三个项在 `200px` 宽的列表中还放得下。",
+      "第四列会重复第一个新增列的宽度，并多一道间距。这时列表需要 `264px`。如果项数可能增加，请实际加入第四项测试。可以允许水平滚动，或者改用会新增行的网格。",
+      "如果所有项目都排在模板已指定宽度的列里，改变宽度模式就看不出差异。试着把共用样式中的 `grid-auto-flow: column` 改成 `row`。这里只有一个显式列，每个项目会各占一行，宽度都是 `44px`。"
+    ],
+    "ja": [
+      "次の列に必要な幅を見積もる",
+      "テンプレートの最初の列は幅 `44px` です。追加される 2 列は順に `64px`、`80px` です。溝 `4px` を 2 つ加えると合計 `196px` になり、幅 `200px` の一覧に 3 項目が収まります。",
+      "4 列目は最初の追加列の幅に戻り、溝も 1 つ増えます。必要な幅は `264px` です。項目が増える可能性があれば 4 つ目で試してください。横スクロールを許可するか、行を増やすグリッドを選びます。",
+      "すべてのアイテムがテンプレートで幅を指定した列に収まると、幅のパターンを変えても見た目は変わりません。共通スタイルの `grid-auto-flow: column` を `row` に変えてみましょう。ここで明示した列は 1 本なので、各アイテムは別々の行に置かれ、どれも幅は `44px` です。"
+    ],
+    "ko": [
+      "다음 열에 필요한 너비 계산하기",
+      "템플릿이 지정한 첫 열의 너비는 `44px`입니다. 이어서 추가된 두 열은 각각 `64px`과 `80px`을 받습니다. `4px` 간격 두 개를 더하면 총 `196px`을 차지합니다. 너비 `200px`인 목록에 세 항목이 들어갑니다.",
+      "네 번째 열은 첫 추가 열의 너비를 반복하고 간격도 하나 늘어납니다. 이제 `264px`이 필요합니다. 항목이 늘어날 수 있다면 네 번째 항목으로 시험하세요. 가로 스크롤을 허용하거나 행이 늘어나는 그리드를 선택합니다.",
+      "모든 항목이 템플릿에서 너비를 정해 둔 열에 들어가면 너비 패턴을 바꿔도 차이가 없습니다. 공통 스타일의 `grid-auto-flow: column`을 `row`로 바꿔 보세요. 이 예제는 명시적 열이 하나라 각 항목이 서로 다른 행에 놓이고 너비는 모두 `44px`입니다."
+    ],
+    "th": [
+      "คำนวณที่ว่างสำหรับคอลัมน์ถัดไป",
+      "เทมเพลตกำหนดคอลัมน์แรกไว้กว้าง `44px` สองคอลัมน์แรกที่เพิ่มได้ `64px` และ `80px` ตามลำดับ รวมช่องคั่น `4px` อีกสองช่องเป็น `196px` แถบกว้าง `200px` ยังใส่สามรายการนี้ได้",
+      "คอลัมน์ที่สี่จะวนกลับไปใช้ความกว้างของคอลัมน์แรกที่เพิ่ม และมีช่องคั่นใหม่อีกหนึ่งช่อง ตอนนี้แถบต้องกว้าง `264px` หากจำนวนรายการอาจเพิ่ม ให้ลองใส่รายการที่สี่ อาจเปิดการเลื่อนแนวนอนหรือเลือกกริดที่เพิ่มแถวแทน",
+      "หากทุกรายการอยู่ในคอลัมน์ที่เทมเพลตกำหนดความกว้างไว้ เปลี่ยนรูปแบบความกว้างไปก็ไม่เห็นความต่าง ลองเปลี่ยน `grid-auto-flow: column` ในสไตล์ที่ใช้ร่วมกันเป็น `row` ตัวอย่างนี้กำหนดคอลัมน์ไว้เพียงคอลัมน์เดียว แต่ละรายการจึงอยู่คนละแถวและกว้าง `44px` เท่ากัน"
+    ]
+  },
+  {
+    "id": "sizing-pattern",
+    "keys": [
+      "auto",
+      "40px",
+      "64px 80px",
+      "minmax(6rem, auto)"
+    ],
+    "en": [
+      "Choose a repeating width",
+      "Let content and the available space influence the size. Under normal grid alignment auto columns can stretch.",
+      "Give each new column the same fixed width. Verify that labels can wrap or fit at larger text sizes.",
+      "Alternate a narrower column and a wider one, useful for repeating pairs of codes and descriptions.",
+      "Set a minimum width and let the column expand to fit its contents. Long unbroken text may still demand extra space."
+    ],
+    "tw": [
+      "選擇重複使用的欄寬",
+      "讓內容與可用空間影響尺寸。一般網格對齊下，自動寬度的欄可以伸展。",
+      "所有新增欄都用相同的固定寬度。請確認放大文字後標籤仍能換行或放得下。",
+      "窄欄和寬欄交替，適合重複出現的代碼與說明。",
+      "設定最小寬度，允許欄位配合內容擴張。無法斷行的長文字可能需要更多空間。"
+    ],
+    "cn": [
+      "选择重复使用的列宽",
+      "让内容和可用空间影响尺寸。普通网格对齐下，自动宽度的列可以拉伸。",
+      "所有新增列都使用相同的固定宽度。请确认放大文字后标签仍能换行或放得下。",
+      "窄列和宽列交替，适合重复出现的代码和说明。",
+      "设置最小宽度，允许列随内容扩张。无法断行的长文本可能需要更多空间。"
+    ],
+    "ja": [
+      "繰り返す幅を選ぶ",
+      "内容と使える空間に応じて決めます。通常のグリッド配置では自動幅の列は伸びることがあります。",
+      "新しい列はすべて同じ固定幅です。文字を拡大してもラベルが収まるか折り返せるか確認します。",
+      "狭い列と広い列を交互に置きます。コードと説明を繰り返す場合に便利です。",
+      "最小幅を指定し、内容に合わせて列を広げられます。折り返せない長い文字列にはさらに幅が必要になることがあります。"
+    ],
+    "ko": [
+      "반복할 너비 선택하기",
+      "콘텐츠와 사용 가능한 공간에 따라 크기를 정합니다. 기본 그리드 정렬에서 너비가 자동인 열은 늘어날 수 있습니다.",
+      "모든 새 열에 고정 너비를 똑같이 지정합니다. 글자를 키워도 레이블이 들어가거나 줄바꿈되는지 확인하세요.",
+      "좁은 열과 넓은 열을 번갈아 배치합니다. 코드와 설명이 짝으로 반복될 때 유용합니다.",
+      "최소 너비를 두고 콘텐츠에 맞춰 열이 커질 수 있게 합니다. 줄바꿈할 수 없는 긴 텍스트는 더 많은 공간이 필요할 수 있습니다."
+    ],
+    "th": [
+      "เลือกความกว้างที่จะวนซ้ำ",
+      "ให้เนื้อหาและพื้นที่ที่มีเป็นตัวกำหนดขนาด เมื่อจัดแนวกริดตามปกติ คอลัมน์ความกว้างอัตโนมัติอาจยืดได้",
+      "ให้คอลัมน์ใหม่ทุกคอลัมน์กว้างคงที่เท่ากัน ตรวจว่าป้ายยังใส่ได้หรือตัดบรรทัดได้เมื่อขยายตัวอักษร",
+      "สลับคอลัมน์แคบกับคอลัมน์กว้าง เหมาะกับรหัสและคำอธิบายที่มาเป็นคู่ซ้ำกัน",
+      "กำหนดความกว้างขั้นต่ำแล้วให้คอลัมน์ขยายตามเนื้อหา ข้อความยาวที่ตัดบรรทัดไม่ได้อาจต้องใช้พื้นที่เพิ่ม"
+    ]
+  },
+  {
+    "id": "before-the-first",
+    "en": [
+      "What if a column appears before the template?",
+      "An out-of-range negative line can create a column before the first explicit track. The repeating pattern runs backward on that side. The nearest preceding column uses the final width in the list.",
+      "Here the single explicit column lies between lines `-2` and `-1`. The earlier item starts at `-3`, so it gets `80px`. The column after the template gets `64px`. Use the line numbers in the inspector to confirm which track is the original one."
+    ],
+    "tw": [
+      "如果範本前面多出一欄呢？",
+      "超出範圍的負格線編號可能在第一個明確軌道之前建立一欄。這一側會反向重複寬度模式。離範本最近的前一欄先用清單中最後一個寬度。",
+      "這裡唯一的明確欄介於 `-2` 和 `-1` 兩條格線之間。前一個項目從 `-3` 開始，因此取得 `80px`。範本後面的欄則取得 `64px`。請在檢查器裡用格線編號確認原本的軌道是哪一條。"
+    ],
+    "cn": [
+      "如果模板前面多出一列呢？",
+      "超出范围的负网格线编号可能在第一条显式轨道之前创建一列。这一侧会反向重复宽度模式。离模板最近的前一列先用列表中的最后一个宽度。",
+      "这里唯一的显式列位于 `-2` 和 `-1` 两条网格线之间。前一项从 `-3` 开始，因此获得 `80px`。模板后面的列则获得 `64px`。请在检查器里用网格线编号确认原来的轨道是哪一条。"
+    ],
+    "ja": [
+      "テンプレートより手前に列ができたら",
+      "範囲外の負の線番号によって、最初の明示的なトラックの手前に列ができることがあります。この側ではパターンを逆向きに繰り返します。直前の列はリストの最後の幅を使います。",
+      "例で明示した唯一の列は線 `-2` と `-1` の間です。手前の項目は `-3` から始まるため幅は `80px` です。テンプレートの後の列は `64px` になります。検査ツールの線番号で元のトラックを見分けましょう。"
+    ],
+    "ko": [
+      "템플릿 앞에 열이 추가되면?",
+      "범위를 벗어난 음수 선 번호는 첫 명시적 트랙 앞에 열을 만들 수 있습니다. 이쪽에서는 패턴을 거꾸로 반복합니다. 바로 앞 열은 목록의 마지막 너비를 씁니다.",
+      "예제에서 명시한 열 하나는 `-2`와 `-1` 선 사이에 있습니다. 앞 항목은 `-3`에서 시작하므로 너비가 `80px`입니다. 템플릿 뒤의 열은 `64px`입니다. 검사기의 선 번호를 보고 원래 트랙을 찾으세요."
+    ],
+    "th": [
+      "หากเกิดคอลัมน์ก่อนเทมเพลตล่ะ",
+      "หมายเลขเส้นติดลบที่เกินขอบเขตอาจสร้างคอลัมน์ก่อนแทร็กแรกที่กำหนดไว้ ด้านนี้จะวนรูปแบบย้อนกลับ คอลัมน์ที่อยู่ก่อนเทมเพลตติดกันจะใช้ความกว้างค่าสุดท้ายในรายการ",
+      "ในตัวอย่างนี้คอลัมน์เดียวที่กำหนดไว้อยู่ระหว่างเส้น `-2` กับ `-1` รายการก่อนหน้าเริ่มที่ `-3` จึงกว้าง `80px` ส่วนคอลัมน์หลังเทมเพลตกว้าง `64px` ตรวจหมายเลขเส้นในเครื่องมือนักพัฒนาเพื่อดูว่าแทร็กใดเป็นแทร็กเดิม"
+    ],
+    "css": ".sequence {\n  display: grid;\n  grid-template-columns: 44px;\n  grid-auto-columns: 64px 80px;\n  gap: 4px;\n}\n.earlier { grid-column: -3 / -2; }\n.current { grid-column: 1; }\n.later { grid-column: 2; }",
+    "html": "<div class=\"sequence\">\n  <span class=\"earlier\">P</span>\n  <span class=\"current\">A</span>\n  <span class=\"later\">B</span>\n</div>",
+    "source": "https://www.w3.org/TR/css-grid-2/#auto-tracks"
+  },
+  {
+    "id": "size-an-area",
+    "en": [
+      "Why did the fare column shrink?",
+      "The timetable declares three columns in `grid-template-areas`, but `grid-template-columns` gives only the route a width. The time and fare are part of the explicit grid. They still need sizes, so they take `64px` and `88px` from the repeating list.",
+      "Change the template widths to `96px 80px` to give the time more room. The fare is now the first column without a declared width. It drops to `64px` even though `grid-area: price` still puts it in the same column. If the fare must keep its width, write all three widths into the template."
+    ],
+    "tw": [
+      "票價欄怎麼變窄了？",
+      "時刻表用 `grid-template-areas` 定義三欄，`grid-template-columns` 卻只指定路線欄的寬度。時間和票價都在明確網格內。這兩欄仍缺少寬度，因此依序從重複清單取得 `64px` 與 `88px`。",
+      "把範本欄寬改為 `96px 80px`，讓時間欄寬一些。票價欄變成第一個未指定寬度的欄位。即使 `grid-area: price` 仍把票價放在同一欄，欄寬也會縮到 `64px`。若要維持票價欄寬，請在範本中寫明三欄的寬度。"
+    ],
+    "cn": [
+      "票价列为什么变窄了？",
+      "时刻表用 `grid-template-areas` 定义三列，`grid-template-columns` 却只指定了路线列的宽度。时间和票价都在显式网格中。这两列仍缺少宽度，因此依次从重复列表中取 `64px` 和 `88px`。",
+      "把模板列宽改为 `96px 80px`，给时间列多留些空间。票价列成了第一个没有指定宽度的列。即使 `grid-area: price` 仍将票价放在同一列，列宽也会缩到 `64px`。如果需要保持票价列的宽度，请在模板中写明三列的宽度。"
+    ],
+    "ja": [
+      "運賃の列が狭くなる理由",
+      "時刻表では `grid-template-areas` で 3 列を定義し、`grid-template-columns` で路線の幅だけを指定しています。時刻と運賃の列も明示的なグリッドの一部ですが、幅が決まっていないため、繰り返しのリストから順に `64px` と `88px` を使います。",
+      "テンプレートの列幅を `96px 80px` に変え、時刻の列を広げます。幅を指定していない最初の列が運賃になります。`grid-area: price` で同じ列に配置したままでも、幅は `64px` に縮みます。運賃の列幅を保つなら、テンプレートに 3 列分の幅を書きます。"
+    ],
+    "ko": [
+      "요금 열이 좁아진 이유",
+      "시간표의 `grid-template-areas`는 세 열을 정의하지만 `grid-template-columns`는 노선 열의 너비만 정합니다. 시각과 요금도 명시적 그리드에 속합니다. 이 두 열은 너비가 아직 정해지지 않아 반복 목록에서 `64px`과 `88px`을 차례로 가져옵니다.",
+      "템플릿의 열 너비를 `96px 80px`로 바꿔 시각 열을 넓혀 보세요. 이제 요금 열이 너비를 지정하지 않은 첫 열이 됩니다. `grid-area: price`가 요금을 여전히 같은 열에 배치해도 너비는 `64px`로 줄어듭니다. 요금 열의 너비를 유지하려면 템플릿에 세 열의 너비를 모두 지정하세요."
+    ],
+    "th": [
+      "ทำไมคอลัมน์ค่าโดยสารจึงแคบลง",
+      "ตารางเดินรถนี้ใช้ `grid-template-areas` กำหนดสามคอลัมน์ แต่ `grid-template-columns` ระบุความกว้างเฉพาะเส้นทาง เวลาและค่าโดยสารอยู่ในกริดที่กำหนดไว้อย่างชัดเจนเช่นกัน แต่ยังไม่ระบุความกว้าง จึงใช้ค่าจากรายการที่วนซ้ำตามลำดับคือ `64px` และ `88px`",
+      "ลองเปลี่ยนความกว้างในเทมเพลตเป็น `96px 80px` เพื่อให้คอลัมน์เวลากว้างขึ้น คอลัมน์ค่าโดยสารกลายเป็นคอลัมน์แรกที่ไม่ได้กำหนดความกว้าง จึงหดเหลือ `64px` แม้ `grid-area: price` ยังวางราคาในคอลัมน์เดิม หากต้องการคงความกว้างค่าโดยสารไว้ ให้ระบุความกว้างทั้งสามคอลัมน์ในเทมเพลต"
+    ],
+    "css": ".trip {\n  display: grid;\n  grid-template-areas: \"route time price\";\n  grid-template-columns: 96px;\n  grid-auto-columns: 64px 88px;\n  gap: 8px;\n}\n.trip > :last-child { grid-area: price; }",
+    "html": "<div class=\"trip\">\n  <strong>Harbor</strong>\n  <span>08:15</span>\n  <span>$24</span>\n</div>",
+    "source": "https://www.w3.org/TR/css-grid-2/#explicit-grids"
+  }
+]

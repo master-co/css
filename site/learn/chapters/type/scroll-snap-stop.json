@@ -1,0 +1,121 @@
+[
+  {
+    "id": "second-panel",
+    "keys": [
+      "normal",
+      "always"
+    ],
+    "en": [
+      "Which stops may a scroll pass?",
+      "The second panel is an eligible destination. A long scroll may carry on past it. The container’s `mandatory` rule still requires a snap at the end.",
+      "A directional scroll passing over this position must stop here. Put `(scroll-snap-stop:always)` on panel 2 alongside `scroll-snap-align: start`. A fresh scroll can continue to 3 or 4."
+    ],
+    "tw": [
+      "哪些吸附點可以越過？",
+      "第 2 格是可選的終點，長距離捲動也可以越過它。容器上的 `mandatory` 仍要求捲動結束時吸附。",
+      "有方向的捲動經過這個位置時必須停下來。把 `(scroll-snap-stop:always)` 和 `scroll-snap-align: start` 一起用在第 2 格。再次捲動就能繼續前往第 3 或第 4 格。"
+    ],
+    "cn": [
+      "可以越过哪些吸附点？",
+      "第二格可以作为终点，长距离滚动也可以越过它。容器上的 `mandatory` 仍要求滚动结束时吸附。",
+      "有方向的滚动经过这个位置时必须停下。把 `(scroll-snap-stop:always)` 和 `scroll-snap-align: start` 一起用在第 2 格。再次滚动就能前往第 3 或第 4 格。"
+    ],
+    "ja": [
+      "どの位置を通過できるか",
+      "2 は移動先の候補ですが、長くスクロールすると通過できます。コンテナーの `mandatory` により最後はどこかにスナップします。",
+      "方向を伴うスクロールがこの位置を通るときは必ず止まります。2 のパネルに `scroll-snap-align: start` と一緒に `(scroll-snap-stop:always)` を指定します。もう一度スクロールすると 3 や 4 に進めます。"
+    ],
+    "ko": [
+      "어느 지점을 지날 수 있나요?",
+      "두 번째 패널은 도착 후보이며 길게 스크롤하면 지나칠 수 있습니다. 컨테이너에 `mandatory`가 지정되어 있어 끝에서는 여전히 스냅됩니다.",
+      "방향이 있는 스크롤은 이 지점을 지날 때 반드시 멈춥니다. 2번 패널에 `scroll-snap-align: start`와 함께 `(scroll-snap-stop:always)`를 적용합니다. 다시 스크롤하면 3번이나 4번으로 갈 수 있습니다."
+    ],
+    "th": [
+      "เลื่อนผ่านจุดไหนได้บ้าง",
+      "แผงที่สองเป็นจุดปลายทางได้ แต่การเลื่อนไกลอาจผ่านไปเลย กฎ `mandatory` ของคอนเทนเนอร์ยังคงกำหนดให้สแนปเมื่อจบการเลื่อน",
+      "การเลื่อนแบบมีทิศทางที่ผ่านตำแหน่งนี้ต้องหยุดที่นี่ ใส่ `(scroll-snap-stop:always)` พร้อม `scroll-snap-align: start` ที่แผง 2 เมื่อเริ่มเลื่อนอีกครั้งจึงไปต่อที่ 3 หรือ 4 ได้"
+    ],
+    "source": "https://www.w3.org/TR/css-scroll-snap-1/#scroll-snap-stop"
+  },
+  {
+    "id": "relative-or-absolute",
+    "en": [
+      "Why the two buttons differ",
+      "Each panel is 76px tall. The four possible `y` readings are 0, 76, 152 and 228px. Both buttons reset the view to panel 1 first, so both requests would end at 216px before snapping.",
+      "`scrollBy(0, 216)` asks to move down by 216px. With `normal` the view can settle on 4 at 228px. With `always` it meets 2 at 76px and stops early.",
+      "`scrollTo(0, 216)` names an endpoint directly. The browser can choose 4 at 228px in both modes. A direct jump to a destination carries no intended direction for this rule."
+    ],
+    "tw": [
+      "兩個按鈕的結果為何不同？",
+      "每格高 76px，`y` 讀數有 0、76、152、228px 四種可能。兩個按鈕都會先回到第 1 格，所以在套用吸附規則前，兩種操作的終點都是 216px。",
+      "`scrollBy(0, 216)` 要求向下移動 216px。使用 `normal` 時可以停在第 4 格的 228px。改成 `always` 後，遇到第 2 格就提早停在 76px。",
+      "`scrollTo(0, 216)` 直接指定終點。兩種模式下瀏覽器都可以選擇第 4 格的 228px。就這項規則而言，直接跳到目的地的操作沒有指定捲動方向。"
+    ],
+    "cn": [
+      "两个按钮的结果为什么不同？",
+      "每格高 76px，`y` 读数可能为 0、76、152 或 228px。两个按钮都会先回到第 1 格，所以在应用吸附规则前，两种操作的终点都是 216px。",
+      "`scrollBy(0, 216)` 要求向下移动 216px。使用 `normal` 时可以停在第 4 格的 228px。改为 `always` 后，遇到第 2 格就提前停在 76px。",
+      "`scrollTo(0, 216)` 直接指定终点。两种模式下浏览器都可以选择第 4 格的 228px。就这项规则而言，直接跳到目的地的操作没有指定滚动方向。"
+    ],
+    "ja": [
+      "ボタンによって結果が違う理由",
+      "パネルの高さは 76px で、`y` の表示は 0、76、152、228px のいずれかです。どちらのボタンも最初に 1 に戻るので、スナップする前の移動先はともに 216px です。",
+      "`scrollBy(0, 216)` は下に 216px 進む操作です。`normal` なら 4 の 228px まで進めます。`always` なら途中の 2 に出会った時点で 76px に止まります。",
+      "`scrollTo(0, 216)` は終点を直接指定します。どちらの設定でもブラウザーは 4 の 228px を選べます。この規則では、移動先に直接ジャンプする操作に方向の指定はありません。"
+    ],
+    "ko": [
+      "두 버튼의 결과가 다른 이유",
+      "각 패널 높이는 76px이며 `y`에는 0, 76, 152, 228px 중 하나가 표시됩니다. 두 버튼 모두 먼저 1번으로 돌아가므로 스냅 전의 도착 위치는 216px로 같습니다.",
+      "`scrollBy(0, 216)`은 아래로 216px 이동을 요청합니다. `normal`이면 4번의 228px까지 갈 수 있습니다. `always`라면 도중에 2번을 만나 76px에서 멈춥니다.",
+      "`scrollTo(0, 216)`은 도착 지점을 직접 지정합니다. 두 설정 모두 브라우저가 4번의 228px을 선택할 수 있습니다. 이 규칙에서 목적지로 바로 이동하는 동작에는 지정된 방향이 없습니다."
+    ],
+    "th": [
+      "ทำไมผลของสองปุ่มจึงต่างกัน",
+      "แต่ละแผงสูง 76px ค่า `y` ที่อ่านได้คือ 0, 76, 152 หรือ 228px ทั้งสองปุ่มกลับไปแผง 1 ก่อนเสมอ ตำแหน่งปลายทางก่อนสแนปจึงอยู่ที่ 216px เหมือนกัน",
+      "`scrollBy(0, 216)` ขอให้เลื่อนลง 216px เมื่อใช้ `normal` อาจไปหยุดที่แผง 4 ตรง 228px เมื่อใช้ `always` จะพบแผง 2 ระหว่างทางและหยุดที่ 76px",
+      "`scrollTo(0, 216)` ระบุปลายทางโดยตรง เบราว์เซอร์เลือกแผง 4 ที่ 228px ได้ทั้งสองโหมด ตามกฎนี้การกระโดดตรงไปยังปลายทางไม่มีการระบุทิศทาง"
+    ],
+    "source": "https://www.w3.org/TR/css-scroll-snap-1/#snap-concepts"
+  },
+  {
+    "id": "tour-map",
+    "en": [
+      "Stop at the map in either direction",
+      "A walking tour has five cards in a row. Pause at the map when approaching from either end. Put `always` on `.map`. If you put it on `.tour` alone, the map cannot inherit the setting.",
+      "Copy the tour’s HTML and CSS to a test page. With the first card visible, run `document.querySelector('.tour').scrollBy(640, 0)` in that page’s console. Each card takes up 160px. The first call should stop at the map at 320px. Wait for it to settle, then repeat the call to reach the end at 640px. Change the distance to `-640` and repeat twice. The map should interrupt the return trip too.",
+      "Follow the End link to jump directly past the map. Give important instructions a link of their own so people can return to them."
+    ],
+    "tw": [
+      "往返都在地圖停下",
+      "步行導覽有五張橫排卡片，希望從任一端出發都能在地圖停下。把 `always` 設在 `.map` 上。若只設在 `.tour` 上，地圖不會繼承這項設定。",
+      "將這份導覽的 HTML 和 CSS 複製到測試頁。顯示第一張卡片後，在測試頁的主控台執行 `document.querySelector('.tour').scrollBy(640, 0)`。每張卡片占 160px，第一次應該停在 320px 的地圖。等捲動結束，再執行一次到達 640px 的終點。把距離改為 `-640`，分兩次執行。回程也應該在地圖停一次。",
+      "點選 End 連結仍可直接跳過地圖。若有重要說明，請提供專屬連結，方便讀者回來查看。"
+    ],
+    "cn": [
+      "往返都在地图停下",
+      "步行导览有五张横排卡片，希望从任意一端出发都能在地图停下。将 `always` 设在 `.map` 上。如果只设在 `.tour` 上，地图不会继承这项设置。",
+      "将这份导览的 HTML 和 CSS 复制到测试页。显示第一张卡片后，在测试页的控制台执行 `document.querySelector('.tour').scrollBy(640, 0)`。每张卡片占 160px，第一次应该停在 320px 的地图。等滚动结束，再执行一次到达 640px 的终点。把距离改为 `-640`，分两次执行。返程也应该在地图停一次。",
+      "点击 End 链接仍可直接跳过地图。如果有重要说明，请提供单独的链接，方便读者返回查看。"
+    ],
+    "ja": [
+      "往復どちらでも地図で止める",
+      "散策ガイドのカードが横に 5 枚並んでいます。どちらの端から進んでも地図で止まるように、`.map` に `always` を指定します。`.tour` だけに指定しても地図には継承されません。",
+      "散策ガイドの HTML と CSS をテスト用のページにコピーします。最初のカードを表示し、そのページのコンソールで `document.querySelector('.tour').scrollBy(640, 0)` を実行します。カードは 1 枚 160px なので、最初は 320px の地図で止まります。停止後にもう一度実行すると 640px の終点に進みます。距離を `-640` に変えて同じように 2 回実行します。戻る途中でも地図で一度止まるはずです。",
+      "End のリンクを使うと地図を通過して終点へ直接移動できます。重要な案内には専用のリンクを用意して、後から戻れるようにします。"
+    ],
+    "ko": [
+      "양방향 모두 지도에서 멈추기",
+      "도보 여행 안내 카드 다섯 장을 가로로 배치합니다. 어느 쪽 끝에서 출발해도 지도에서 멈추도록 `.map`에 `always`를 지정하세요. `.tour`에만 지정하면 지도에는 상속되지 않습니다.",
+      "안내 카드의 HTML과 CSS를 테스트 페이지에 복사하세요. 첫 카드가 보일 때 해당 페이지의 콘솔에서 `document.querySelector('.tour').scrollBy(640, 0)`을 실행합니다. 카드 한 장의 너비가 160px이므로 첫 호출은 320px 지점의 지도에서 멈춥니다. 멈춘 뒤 한 번 더 실행하면 끝인 640px에 도착합니다. 거리를 `-640`으로 바꿔 같은 방식으로 두 번 실행하세요. 돌아오는 길에도 지도에서 한 번 멈춰야 합니다.",
+      "End 링크를 누르면 지도를 건너뛰고 끝으로 바로 갈 수 있습니다. 중요한 안내에는 별도 링크를 제공해 다시 찾아올 수 있게 하세요."
+    ],
+    "th": [
+      "หยุดที่แผนที่ทั้งขาไปและขากลับ",
+      "คู่มือเดินเที่ยวมีการ์ดห้าใบเรียงตามแนวนอน หากต้องการให้หยุดที่แผนที่ไม่ว่าจะเริ่มจากปลายด้านใด ให้กำหนด `always` ที่ `.map` หากกำหนดเฉพาะที่ `.tour` แผนที่จะไม่สืบทอดค่านี้",
+      "คัดลอก HTML และ CSS ของคู่มือไปยังหน้าทดสอบ เมื่อเห็นการ์ดใบแรก ให้เรียก `document.querySelector('.tour').scrollBy(640, 0)` ในคอนโซลของหน้านั้น การ์ดแต่ละใบกว้าง 160px ครั้งแรกควรหยุดที่แผนที่ตรง 320px รอให้หยุดแล้วเรียกอีกครั้งเพื่อไปสุดทางที่ 640px เปลี่ยนระยะเป็น `-640` แล้วทำซ้ำสองครั้ง ขากลับก็ควรหยุดที่แผนที่ด้วย",
+      "กดลิงก์ End เพื่อข้ามแผนที่ไปยังปลายทางโดยตรง หากมีคำแนะนำสำคัญให้ทำลิงก์เฉพาะเพื่อให้ผู้อ่านกลับมาดูได้"
+    ],
+    "css": ".tour {\n  display: flex;\n  width: 160px;\n  overflow-x: auto;\n  scroll-snap-type: x mandatory;\n}\n\n.tour div {\n  flex: 0 0 160px;\n  scroll-snap-align: start;\n}\n\n.tour .map {\n  scroll-snap-stop: always;\n}",
+    "html": "<a href=\"#map\" tabindex=\"0\">Map</a> · <a href=\"#finish\" tabindex=\"0\">End</a>\n<section class=\"tour\" aria-label=\"Tour\" tabindex=\"0\">\n  <div>Start</div>\n  <div>Park</div>\n  <div class=\"map\" id=\"map\">Map</div>\n  <div>Bridge</div>\n  <div id=\"finish\">End</div>\n</section>"
+  }
+]

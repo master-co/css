@@ -1,0 +1,104 @@
+[
+  {
+    "id": "rule-or-box",
+    "en": [
+      "Distinguish a lost declaration from an inline box",
+      "Inspect the span around the number. In the rules panel `width: 96px` can win the cascade and still have no effect on the space occupied by the text. Toggle the declaration while the span is `inline`. The colored area stays as wide as the two digits. A longer number widens it.",
+      "Ordinary inline text can split into several pieces across lines. Its width follows those pieces. Change only the display to `inline-block` and repeat the test. The span now takes a single slot on the line and changing its width moves B."
+    ],
+    "tw": [
+      "先分辨是宣告被覆寫，還是行內盒不接受寬度",
+      "檢查包住數字的 span。規則面板中的 `width: 96px` 即使沒有被其他宣告覆寫，也可能完全不影響文字占用的空間。保留 `inline`，再開關這條宣告。色塊都只有兩個數字那麼寬，換成更長的數字才會變寬。",
+      "一般行內文字可以跨行拆成幾段，寬度隨各段文字而定。只把顯示方式改成 `inline-block` 再試一次。這時 span 在行內占據完整的一格，調整寬度就會讓 B 移動。"
+    ],
+    "cn": [
+      "先分清是声明被覆盖还是行内盒不接受宽度",
+      "检查包裹数字的 span。即使规则面板中的 `width: 96px` 在层叠中胜出，它也可能完全不影响文字占用的空间。保留 `inline`，反复启用和禁用该声明。色块始终只有两位数字那么宽，换成更长的数字才会变宽。",
+      "普通行内文本可以跨行拆成几段，宽度由各段文字决定。只把显示方式改成 `inline-block` 再试一次。现在 span 在行内占据完整的一格，调整宽度就会让 B 移动。"
+    ],
+    "ja": [
+      "宣言の上書きとインラインボックスの制約を区別する",
+      "数字を囲む span を調べます。規則パネルで `width: 96px` がカスケードに勝っていても、文字の占める幅に影響しないことがあります。`inline` のまま宣言をオン、オフすると、色の付く幅は数字 2 桁分のままです。桁数を増やすと広がります。",
+      "通常のインラインテキストは行をまたいで複数の断片に分かれ、幅は断片ごとに決まります。表示だけを `inline-block` に変えてもう一度試してください。行の中で span が 1 つのまとまりとして場所を取るので、幅を変えると B が移動します。"
+    ],
+    "ko": [
+      "선언이 덮어써진 경우와 인라인 상자 구분하기",
+      "숫자를 감싼 span을 검사하세요. 규칙 패널에서 `width: 96px`이 캐스케이드에서 이겨도 글자가 차지하는 폭에는 영향이 없을 수 있습니다. `inline` 상태에서 선언을 켰다 끄면 색이 칠해진 영역은 두 자릿수 너비 그대로입니다. 숫자의 자릿수를 늘려야 넓어집니다.",
+      "일반 인라인 텍스트는 여러 줄에 걸쳐 나뉠 수 있고 각 조각의 내용에 따라 너비가 정해집니다. 표시 방식만 `inline-block`으로 바꾸고 다시 시험해 보세요. 이제 span이 한 줄 안에서 한 칸을 통째로 차지하므로 너비를 조정하면 B가 움직입니다."
+    ],
+    "th": [
+      "แยกกรณีที่กฎถูกเขียนทับออกจากข้อจำกัดของกล่องอินไลน์",
+      "ตรวจ span ที่ครอบตัวเลข แม้ `width: 96px` จะชนะตามกฎคาสเคดในแผงสไตล์ ก็อาจไม่มีผลต่อพื้นที่ที่ข้อความใช้ ลองเปิดและปิดการประกาศนี้ขณะที่ span ยังเป็น `inline` พื้นที่สีจะกว้างเท่าตัวเลขสองหลักเท่าเดิม แต่ถ้าเพิ่มจำนวนหลัก พื้นที่ก็จะกว้างขึ้น",
+      "ข้อความอินไลน์ทั่วไปแยกเป็นหลายส่วนเมื่อขึ้นบรรทัดใหม่ได้ แต่ละส่วนกว้างตามข้อความของตัวเอง ลองเปลี่ยนเฉพาะการแสดงผลเป็น `inline-block` แล้วทดสอบอีกครั้ง ตอนนี้ span จะกินพื้นที่ทั้งช่องในบรรทัด การปรับความกว้างจึงทำให้ B เลื่อนตาม"
+    ],
+    "source": "https://www.w3.org/TR/CSS22/visudet.html#inline-width"
+  },
+  {
+    "id": "count-slot",
+    "en": [
+      "Reserve room for a changing count",
+      "For a live count, use a minimum so a fourth digit can expand the slot. One `ch` is based on the advance of the zero glyph in horizontal text. A font with tabular figures makes a slot of `3ch` a useful starting point for three digits. The padding in this example goes outside that minimum.",
+      "Try 9, 100 and 1000. The first two should occupy the same space when the digits have equal widths. At four digits the next word should move or wrap. Include separators and any signs in the longest value you test."
+    ],
+    "tw": [
+      "替變動的計數預留空間",
+      "即時更新的數字適合設定最小寬度，增加到四位數時仍能撐開欄位。橫排文字的 `ch` 以字型中數字 0 的前進寬度為基準。若字型提供等寬數字，可以先用 `3ch` 預留三位數的空間。範例的內距會另外加在這個最小寬度之外。",
+      "依序試試 9、100 和 1000。若數字等寬，前兩個值應該占用相同空間。到四位數時，後面的文字會移動或換行。測試最長的值時，也別漏掉分隔符號和正負號。"
+    ],
+    "cn": [
+      "给动态计数预留空间",
+      "实时更新的数字适合设置最小宽度，这样增加到四位数时还能撑宽字段。横排时 `ch` 以字体中数字 0 的前进宽度为基准。如果字体支持等宽数字，可以先用 `3ch` 给三位数留出空间。示例中的内边距会加在最小宽度之外。",
+      "依次试试 9、100 和 1000。如果数字等宽，前两个值应当占用相同空间。到四位数时，后面的文字应当移动或换行。测试最长的值时，别漏掉分隔符和正负号。"
+    ],
+    "ja": [
+      "変動する件数の幅を確保する",
+      "件数が変わるときは最小幅を設定して、4 桁になったら枠を広げられるようにします。横書きの `ch` は数字の 0 の送り幅が基準です。等幅数字を使えるフォントなら、まず `3ch` で 3 桁分を確保します。この例のパディングは最小幅の外側に加わります。",
+      "9、100、1000 と切り替えてみましょう。数字の幅がそろっていれば最初の 2 つは同じ幅を使います。4 桁になると後ろの語がずれるか、次の行に移ります。最大の桁数を試すときは区切り記号や符号も含めてください。"
+    ],
+    "ko": [
+      "바뀌는 숫자의 자리 확보하기",
+      "실시간으로 바뀌는 숫자에는 최소 너비를 지정해 네 자릿수가 되어도 칸이 늘어날 수 있게 합니다. 가로쓰기에서 `ch`는 현재 글꼴의 숫자 0의 전진 폭이 기준입니다. 고정폭 숫자를 지원하는 글꼴이라면 `3ch`로 세 자리를 확보해 보세요. 예제의 안쪽 여백은 이 최소 너비 밖에 더해집니다.",
+      "9, 100, 1000을 차례로 넣어 보세요. 숫자의 폭이 같다면 앞의 두 값은 같은 공간을 차지합니다. 네 자리가 되면 다음 단어가 이동하거나 줄이 바뀝니다. 가장 긴 값을 시험할 때는 구분 기호와 부호도 포함하세요."
+    ],
+    "th": [
+      "กันที่ไว้ให้ยอดที่เปลี่ยนแปลง",
+      "กำหนดความกว้างขั้นต่ำให้ตัวเลขที่อัปเดตอยู่เสมอ เพื่อให้ช่องขยายเมื่อถึงหลักที่สี่ ในข้อความแนวนอน หน่วย `ch` อ้างอิงระยะเลื่อนของเลขศูนย์ในแบบอักษรนั้น หากแบบอักษรรองรับตัวเลขที่กว้างเท่ากัน ลองเริ่มจาก `3ch` เพื่อกันที่ไว้สามหลัก ระยะขอบในของตัวอย่างนี้จะบวกเพิ่มจากความกว้างขั้นต่ำ",
+      "ลองใส่ 9, 100 และ 1000 ตามลำดับ ถ้าตัวเลขกว้างเท่ากัน สองค่าแรกควรใช้พื้นที่เท่ากัน พอถึงสี่หลัก คำถัดไปควรเลื่อนหรือขึ้นบรรทัดใหม่ อย่าลืมรวมตัวคั่นหลักและเครื่องหมายบวกหรือลบตอนทดสอบค่าที่ยาวที่สุด"
+    ],
+    "css": ".count {\n  display: inline-block;\n  box-sizing: content-box;\n  min-width: 3ch;\n  padding-inline: 0.25em;\n  font-variant-numeric: tabular-nums;\n  text-align: end;\n}",
+    "html": "<p>Saved <span class=\"count\">100</span> items</p>"
+  },
+  {
+    "id": "when-to-wrap",
+    "en": [
+      "What has to wrap?",
+      "An `inline-block` can move to the next line as a unit and its contents can wrap inside its own box. If a long phrase should wrap naturally with surrounding prose, keep it inline. Add horizontal padding to highlight the phrase and let its text determine the width.",
+      "If the span is already a direct flex item, inspect `flex-basis` and `flex-shrink` first. The parent may have distributed space and changed the final width. Switching the item to an inline display type cannot opt it out of that calculation."
+    ],
+    "tw": [
+      "要讓哪一段換行？",
+      "`inline-block` 可以整體移到下一行，內文也能在自己的盒內換行。若長片語應該隨著前後文自然斷行，就保留行內排版。加上水平內距來凸顯片語，寬度則交給文字決定。",
+      "若 span 本身已是直接參與排版的彈性項目，先檢查 `flex-basis` 和 `flex-shrink`。父元素可能在分配空間時改變最終寬度。把項目改成行內顯示也避不開這段計算。"
+    ],
+    "cn": [
+      "需要在哪里换行？",
+      "`inline-block` 可以整体移到下一行，内容也能在自己的盒子内换行。如果长短语需要随着上下文自然换行，就保留行内布局。加上水平内边距来突出短语，让文字决定宽度。",
+      "如果 span 本身已经是弹性项，请先检查 `flex-basis` 和 `flex-shrink`。父元素可能在分配空间时改变了最终宽度。把该项改成行内显示也无法跳过这一步计算。"
+    ],
+    "ja": [
+      "どこで折り返すか",
+      "`inline-block` はまとまって次の行に移動でき、中の文字もそのボックス内で折り返せます。長い語句を前後の文と連続して折り返すなら、インラインのままにします。左右にパディングを付けて強調し、幅はテキストに任せましょう。",
+      "span 自体がフレックスアイテムなら、最初に `flex-basis` と `flex-shrink` を確認してください。親が空間を配分した結果、最終的な幅が変わった可能性があります。表示型をインラインに変えてもこの計算は行われます。"
+    ],
+    "ko": [
+      "어디서 줄을 바꿔야 할까?",
+      "`inline-block`은 통째로 다음 줄로 이동할 수 있고 그 안의 내용은 자체 상자 안에서 줄을 바꿀 수 있습니다. 긴 구절이 주변 문장과 이어져 자연스럽게 줄바꿈되어야 한다면 인라인으로 유지하세요. 좌우 안쪽 여백으로 구절을 강조하고 너비는 텍스트에 맡깁니다.",
+      "span 자체가 플렉스 항목이라면 먼저 `flex-basis`와 `flex-shrink`를 확인하세요. 부모가 공간을 배분하면서 최종 너비가 달라졌을 수 있습니다. 표시 유형을 인라인으로 바꿔도 이 계산은 그대로 적용됩니다."
+    ],
+    "th": [
+      "ต้องการให้ส่วนไหนขึ้นบรรทัดใหม่",
+      "`inline-block` ย้ายไปบรรทัดถัดไปได้ทั้งก้อน และข้อความข้างในก็ตัดบรรทัดในกล่องของตัวเองได้ หากวลียาวควรตัดบรรทัดไปพร้อมกับข้อความรอบ ๆ ให้คงการแสดงผลแบบอินไลน์ เพิ่มระยะขอบในทางซ้ายและขวาเพื่อเน้นวลี แล้วให้ข้อความกำหนดความกว้าง",
+      "หาก span เป็นรายการเฟล็กซ์อยู่แล้ว ให้ตรวจ `flex-basis` และ `flex-shrink` ก่อน องค์ประกอบแม่อาจกระจายพื้นที่จนความกว้างสุดท้ายเปลี่ยนไป แม้เปลี่ยนชนิดการแสดงผลของรายการเป็นอินไลน์ก็ยังต้องผ่านการคำนวณนี้"
+    ]
+  }
+]

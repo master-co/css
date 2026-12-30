@@ -1,0 +1,105 @@
+[
+  {
+    "id": "track-the-axes",
+    "en": [
+      "Follow the local x-axis",
+      "Imagine a horizontal arrow attached to the square. In `translateX(48px) rotate(90deg)` the translation uses the original horizontal direction. The turn changes the orientation of A at its destination. Its center moves from the start by `(48, 0)`.",
+      "In `rotate(90deg) translateX(48px)`, the local arrow already points down by the time you follow it. The center moves by `(0, 48)`. Both letters end up sideways. Their different positions tell you which axis the translation used."
+    ],
+    "tw": [
+      "沿著局部 x 軸看",
+      "想像方塊上有一支水平箭頭。寫成 `translateX(48px) rotate(90deg)` 時，平移沿著原本的水平方向，旋轉讓 A 在終點改變朝向。中心相對起點移動了 `(48, 0)`。",
+      "寫成 `rotate(90deg) translateX(48px)` 時，輪到沿著局部箭頭移動，箭頭已經朝下了。中心移動了 `(0, 48)`。兩種情況下字母最後都側躺，從位置差異才能看出平移用了哪一條軸。"
+    ],
+    "cn": [
+      "沿局部 x 轴观察",
+      "想象方块上有一支水平箭头。写成 `translateX(48px) rotate(90deg)` 时，平移沿原来的水平方向，旋转让 A 在终点改变朝向。中心相对起点移动了 `(48, 0)`。",
+      "写成 `rotate(90deg) translateX(48px)` 时，轮到沿局部箭头移动，箭头已经指向下方。中心移动了 `(0, 48)`。两种情况下字母最后都横倒着，从位置差异才能看出平移用的是哪条轴。"
+    ],
+    "ja": [
+      "ローカルの x 軸をたどる",
+      "正方形に横向きの矢印が付いていると考えます。`translateX(48px) rotate(90deg)` では元の水平方向に移動し、移動先で A の向きが変わります。中心の移動量は `(48, 0)` です。",
+      "`rotate(90deg) translateX(48px)` では矢印に沿って移動するときには既に下を向いています。中心の移動量は `(0, 48)` です。どちらも文字は横倒しです。位置の差を見れば移動に使った軸が分かります。"
+    ],
+    "ko": [
+      "로컬 x축 따라가기",
+      "정사각형에 가로 화살표를 하나 그렸다고 생각해 보세요. `translateX(48px) rotate(90deg)`에서는 원래 가로 방향을 따라 이동합니다. 회전은 도착점에서 A의 방향을 바꿉니다. 중심은 처음 위치에서 `(48, 0)`만큼 움직입니다.",
+      "`rotate(90deg) translateX(48px)`에서는 화살표를 따라 이동할 때 이미 화살표가 아래쪽을 향합니다. 중심은 `(0, 48)`만큼 움직입니다. 두 경우 모두 글자는 옆으로 눕습니다. 위치 차이로 어떤 축을 따라 이동했는지 알 수 있습니다."
+    ],
+    "th": [
+      "ตามแกน x ของสี่เหลี่ยม",
+      "ลองนึกว่ามีลูกศรแนวนอนติดอยู่บนสี่เหลี่ยม เมื่อเขียน `translateX(48px) rotate(90deg)` การเลื่อนใช้แนวนอนเดิม แล้วการหมุนเปลี่ยนทิศของ A ที่ปลายทาง จุดศูนย์กลางขยับจากจุดเริ่มต้นไป `(48, 0)`",
+      "เมื่อเขียน `rotate(90deg) translateX(48px)` พอถึงตอนเลื่อนตามลูกศร ลูกศรก็ชี้ลงแล้ว จุดศูนย์กลางจึงขยับไป `(0, 48)` ตัวอักษรทั้งสองกรณีนอนตะแคงเหมือนกัน ตำแหน่งที่ต่างกันบอกได้ว่าเลื่อนตามแกนใด"
+    ],
+    "source": "https://www.w3.org/TR/css-transforms-1/#transform-rendering"
+  },
+  {
+    "id": "compare-the-matrices",
+    "en": [
+      "Read the last two numbers",
+      "Inspect `transform` after each change. The first four entries of the two-dimensional matrix are `0, 1, -1, 0` in both cases. They describe the same quarter turn. The last pair changes from `48, 0` to `0, 48`. The Master CSS class keeps the second list together as one declaration.",
+      "Try `transform-origin: top left` with the second list. The matrix reported for `transform` stays the same. The `36px` square now swings to the left of its pivot. Its visible top-left corner ends up `36px` left and `48px` below the slot’s top-left corner. Check the origin alongside the matrix."
+    ],
+    "tw": [
+      "讀取矩陣最後兩個數字",
+      "每次切換後檢查 `transform`。兩個二維矩陣的前四項都是 `0, 1, -1, 0`，表示相同的四分之一圈旋轉。最後一對從 `48, 0` 變成 `0, 48`。Master CSS 的 class 會把第二種順序保留在同一個宣告裡。",
+      "在第二種寫法加上 `transform-origin: top left`。`transform` 顯示的矩陣沒變，但邊長 `36px` 的方塊會轉到支點左側。它在畫面上的左上角，最後位於原位置左上角往左 `36px`、往下 `48px` 的地方。讀矩陣時要一起檢查變形原點。"
+    ],
+    "cn": [
+      "读取矩阵最后两个数字",
+      "每次切换后检查 `transform`。两个二维矩阵的前四项都是 `0, 1, -1, 0`，表示相同的四分之一圈旋转。最后一对从 `48, 0` 变成 `0, 48`。Master CSS 的类把第二种顺序保留在同一条声明里。",
+      "给第二种写法加上 `transform-origin: top left`。`transform` 显示的矩阵没变，但边长 `36px` 的方块会转到支点左侧。它在画面上的左上角最终位于原位置左上角往左 `36px`、往下 `48px` 的地方。看矩阵时也要检查变换原点。"
+    ],
+    "ja": [
+      "行列の最後の二つを読む",
+      "切り替えるたびに `transform` を調べます。2 次元行列の最初の 4 項はどちらも `0, 1, -1, 0` で、同じ 90 度の回転です。末尾の組は `48, 0` から `0, 48` に変わります。Master CSS のクラスは後者の順序を一つの宣言に保ちます。",
+      "後者に `transform-origin: top left` を加えてみます。`transform` で表示される行列は変わりません。ところが一辺 `36px` の正方形は支点の左側に回り込みます。画面上の左上隅は、元の枠の左上隅から左に `36px`、下に `48px` の位置です。行列と一緒に変形の原点も確認しましょう。"
+    ],
+    "ko": [
+      "행렬의 마지막 두 숫자 읽기",
+      "전환할 때마다 `transform`을 살펴보세요. 두 2차원 행렬에서 앞 네 항은 `0, 1, -1, 0`으로 같은 90도 회전을 나타냅니다. 마지막 두 항은 `48, 0`에서 `0, 48`로 바뀝니다. Master CSS 클래스는 두 번째 순서를 선언 하나에 그대로 담습니다.",
+      "두 번째 목록에 `transform-origin: top left`를 더해 보세요. `transform`에 표시되는 행렬은 그대로입니다. 하지만 한 변이 `36px`인 정사각형이 변환 원점 왼쪽으로 돌아갑니다. 화면에 보이는 왼쪽 위 모서리는 원래 칸의 왼쪽 위에서 왼쪽으로 `36px`, 아래로 `48px` 떨어진 곳에 놓입니다. 행렬과 함께 변환 원점도 확인하세요."
+    ],
+    "th": [
+      "อ่านตัวเลขสองตัวท้ายของเมทริกซ์",
+      "ตรวจ `transform` หลังเปลี่ยนแต่ละครั้ง สี่ค่าแรกในเมทริกซ์สองมิติทั้งคู่คือ `0, 1, -1, 0` ซึ่งบอกการหมุนหนึ่งในสี่รอบเหมือนกัน ค่าสองตัวท้ายเปลี่ยนจาก `48, 0` เป็น `0, 48` คลาส Master CSS เก็บลำดับที่สองไว้ในการประกาศเดียว",
+      "ลองเพิ่ม `transform-origin: top left` ให้ลำดับที่สอง เมทริกซ์ที่แสดงสำหรับ `transform` ยังคงเดิม แต่สี่เหลี่ยมด้านละ `36px` หมุนไปอยู่ซ้ายของจุดหมุน มุมซ้ายบนที่เห็นบนจอจึงอยู่ทางซ้าย `36px` และต่ำลงมา `48px` จากมุมซ้ายบนของช่องเดิม ตรวจจุดกำเนิดการแปลงพร้อมกับเมทริกซ์เสมอ"
+    ],
+    "source": "https://www.w3.org/TR/css-transforms-1/#transform-origin-property"
+  },
+  {
+    "id": "scale-the-offset",
+    "en": [
+      "Does the offset grow with the object?",
+      "With the pivot at the upper left, both squares in this example double in size. A moves `24px` from its starting edge. B moves `48px` because its local x-axis has doubled in scale.",
+      "For a marker that should stay a fixed distance from a chart axis, put the translation first. To separate those jobs across elements, translate a wrapper and scale its child. This also lets a hover rule replace the child’s transform without dropping the offset."
+    ],
+    "tw": [
+      "位移會跟著物件放大嗎？",
+      "把支點放在左上角，下例兩個方塊的邊長都會變成原來的兩倍。A 從原本的左緣向右移 `24px`，B 的局部 x 軸刻度也變成原來的兩倍，因此向右移 `48px`。",
+      "如果標記和圖表座標軸要保持固定距離，把平移寫在前面。也可以分給兩個元素處理，平移外層，再縮放子元素。這樣懸停規則就能替換子元素的變形，同時保留位移。"
+    ],
+    "cn": [
+      "位移会跟着物体放大吗？",
+      "把支点放在左上角，下面两个方块都会放大到原来的两倍。A 距原本的左边缘 `24px`，B 的局部 x 轴比例放大到原来的两倍，所以距离为 `48px`。",
+      "如果标记和图表坐标轴要保持固定距离，请把平移写在前面。也可以分给两个元素处理，平移外层，再缩放子元素。这样悬停规则可以替换子元素的变换，同时保留位移。"
+    ],
+    "ja": [
+      "移動量も拡大するか",
+      "支点を左上にすると、この例の正方形は両方とも 2 倍になります。A は元の左端から `24px` 移動します。B はローカルの x 軸の目盛りも 2 倍なので `48px` 移動します。",
+      "グラフの軸から一定の距離に印を置くなら移動を先に書きます。外側の要素で移動し、子を拡大する形にも分けられます。こうすればホバー時に子の変形を置き換えても移動量は残ります。"
+    ],
+    "ko": [
+      "이동 거리도 함께 커질까?",
+      "변환 원점을 왼쪽 위에 두면 다음 두 정사각형의 한 변 길이는 모두 두 배가 됩니다. A는 원래 왼쪽 끝에서 `24px` 이동합니다. B는 로컬 x축의 눈금도 두 배가 되어 `48px` 이동합니다.",
+      "차트 축과 표시 사이의 거리를 일정하게 유지하려면 이동을 먼저 쓰세요. 바깥 요소를 이동하고 자식을 확대하도록 나눠도 됩니다. 그러면 호버 규칙으로 자식의 변환을 바꿔도 이동 거리가 유지됩니다."
+    ],
+    "th": [
+      "ระยะเลื่อนเพิ่มตามขนาดวัตถุไหม",
+      "เมื่อกำหนดจุดยึดไว้ที่มุมซ้ายบน สี่เหลี่ยมสองรูปในตัวอย่างนี้จะขยายเป็นสองเท่าทั้งคู่ รูป A เลื่อนจากขอบเดิม `24px` ส่วน B เลื่อน `48px` เพราะสเกลบนแกน x ของมันเพิ่มเป็นสองเท่าแล้ว",
+      "หากต้องการให้เครื่องหมายอยู่ห่างจากแกนกราฟเท่าเดิม ให้เขียนการเลื่อนไว้ก่อน หรือแยกให้ตัวครอบเลื่อนแล้วขยายลูก วิธีนี้ยังช่วยให้กฎตอนชี้เปลี่ยนการแปลงของลูกได้โดยไม่เสียระยะเลื่อนเดิม"
+    ],
+    "css": "div {\n  width: 24px;\n  line-height: 24px;\n  margin-bottom: 36px;\n  text-align: center;\n  color: #173555;\n  background: #c2defa;\n  transform-origin: 0 0;\n}\n.a { transform: translateX(24px) scale(2); }\n.b { transform: scale(2) translateX(24px); }",
+    "html": "<div class=\"a\">A</div>\n<div class=\"b\">B</div>"
+  }
+]

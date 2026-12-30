@@ -1,0 +1,390 @@
+[
+  {
+    "id": "do-the-arithmetic",
+    "en": [
+      "Read the width first",
+      "The first number in a ratio represents width and the second represents height. Divide the known width by the first number and multiply by the second. The preview starts with a square, so the two sides both measure `128px`. With `16 / 9`, each horizontal unit uses `8px`. Nine vertical units give `72px`. The blue box loses `56px` of height without changing the letter’s size.",
+      "You can work backward from a height too. An empty block with `height: 120px`, automatic width and a ratio of `4 / 3` can be `160px` wide. The two numbers keep their physical meaning in vertical writing. You still divide width by height."
+    ],
+    "tw": [
+      "先讀寬度",
+      "比例的第一個數字代表寬度，第二個代表高度。用已知的寬度除以第一個數字，再乘上第二個數字。預覽一開始是正方形，兩邊都是 `128px`。換成 `16 / 9`，水平方向每一份為 `8px`，垂直方向的九份就是 `72px`。藍色盒子減少了 `56px` 的高度，字母尺寸不變。",
+      "也可以從高度反推。空白區塊若設為 `height: 120px`，寬度維持自動，比例用 `4 / 3`，寬度就能算出 `160px`。直排時兩個數字仍代表相同的實體方向，寬高比依然是寬度除以高度。"
+    ],
+    "cn": [
+      "先读宽度",
+      "比例的第一个数字代表宽度，第二个代表高度。用已知的宽度除以第一个数字，再乘以第二个数字。预览一开始是正方形，两边都是 `128px`。换成 `16 / 9`，水平方向每一份为 `8px`，垂直方向的九份就是 `72px`。蓝色盒子减少了 `56px` 的高度，字母尺寸不变。",
+      "也可以从高度反推。空白块若设为 `height: 120px`，宽度保持自动，比例用 `4 / 3`，宽度就能算出 `160px`。竖排时两个数字仍代表相同的物理方向，宽高比依然是宽度除以高度。"
+    ],
+    "ja": [
+      "最初の数が幅を表す",
+      "比率の最初の数は幅、次が高さです。分かっている幅を最初の数で割り、次の数を掛けます。プレビューは正方形から始まり、両辺とも `128px` です。`16 / 9` にすると横 1 単位は `8px` です。縦 9 単位で `72px` になります。青いボックスは高さが `56px` 減り、文字の大きさは変わりません。",
+      "高さから逆算することもできます。空のブロックが `height: 120px`、幅が自動で比率が `4 / 3` なら幅は `160px` になります。縦書きでも 2 つの数が表す物理方向は同じで、比率は幅を高さで割った値です。"
+    ],
+    "ko": [
+      "첫 번째 수는 너비",
+      "비율의 첫 번째 수는 너비, 두 번째 수는 높이를 나타냅니다. 알려진 너비를 첫 번째 수로 나눈 다음 두 번째 수를 곱합니다. 미리보기는 정사각형으로 시작해 두 변 모두 `128px`입니다. `16 / 9`로 바꾸면 가로 한 단위는 `8px`입니다. 세로 아홉 단위는 `72px`입니다. 글자 크기는 그대로이고 파란 상자의 높이만 `56px` 줄어듭니다.",
+      "높이로부터 거꾸로 계산할 수도 있습니다. 빈 블록에 `height: 120px`을 지정하고 너비는 자동, 비율은 `4 / 3`으로 두면 너비가 `160px`이 될 수 있습니다. 세로쓰기에서도 두 수는 같은 물리적 방향을 가리키며 여전히 너비를 높이로 나눕니다."
+    ],
+    "th": [
+      "อ่านความกว้างก่อน",
+      "ตัวเลขแรกของอัตราส่วนแทนความกว้าง ตัวที่สองแทนความสูง นำความกว้างที่ทราบมาหารด้วยเลขแรกแล้วคูณด้วยเลขที่สอง ตัวอย่างเริ่มจากสี่เหลี่ยมจัตุรัสที่ทั้งสองด้านยาว `128px` เมื่อใช้อัตราส่วน `16 / 9` หนึ่งหน่วยแนวนอนจะเท่ากับ `8px` แนวตั้งเก้าหน่วยจึงเป็น `72px` กล่องสีฟ้าเตี้ยลง `56px` โดยตัวอักษรไม่เปลี่ยนขนาด",
+      "คำนวณย้อนจากความสูงได้เช่นกัน บล็อกว่างที่ใช้ `height: 120px` ความกว้างอัตโนมัติ และอัตราส่วน `4 / 3` อาจกว้าง `160px` ในการเขียนแนวตั้ง ตัวเลขทั้งคู่ยังคงหมายถึงมิติทางกายภาพเดิม อัตราส่วนยังเป็นความกว้างหารด้วยความสูง"
+    ]
+  },
+  {
+    "id": "which-ratio",
+    "keys": [
+      "auto",
+      "1 / 1",
+      "16 / 9",
+      "3 / 4",
+      "auto 16 / 9"
+    ],
+    "en": [
+      "Choose the source of the ratio",
+      "Use a replaced element’s natural ratio if it has one. An ordinary empty block has no preferred ratio from this value.",
+      "Request a square for an avatar frame or a gallery tile. The shorter spelling `1` means the same thing because an omitted second number defaults to one.",
+      "Keep a wide video frame proportional to its column. The preview’s `(aspect-ratio:16_/_9)` sets this property on the box whose height should adapt.",
+      "Use a portrait shape. The height will be one third greater than the width if the ratio governs both sides.",
+      "Supply a provisional ratio. An image can switch to its natural ratio when available. A regular block without a natural ratio continues using the supplied one."
+    ],
+    "tw": [
+      "選擇比例的來源",
+      "替換元素若有自然比例，就使用它。一般空白區塊不會因為這個值而取得偏好比例。",
+      "替頭像外框或圖庫格子指定正方形。簡寫為 `1` 也一樣，因為省略第二個數字時預設為一。",
+      "讓寬螢幕影片外框跟著欄寬等比例縮放。預覽中的 `(aspect-ratio:16_/_9)` 將這項屬性設在需要調整高度的盒子上。",
+      "選用直幅形狀。若寬高依這個比例決定，高度會比寬度多三分之一。",
+      "提供暫用比例。圖片的自然比例一旦可用，就能改用自然比例。沒有自然比例的一般區塊則會繼續使用指定的比例。"
+    ],
+    "cn": [
+      "选择比例的来源",
+      "替换元素若有自然比例，就使用它。普通空白块不会因为这个值而获得首选比例。",
+      "给头像外框或图库格子指定正方形。简写为 `1` 也一样，因为省略第二个数字时默认为一。",
+      "让宽屏视频外框跟着列宽等比例缩放。预览中的 `(aspect-ratio:16_/_9)` 将这个属性设置在需要调整高度的盒子上。",
+      "选用竖幅形状。若宽高根据这个比例确定，高度会比宽度多三分之一。",
+      "提供临时比例。图片的自然比例一旦可用，就能改用自然比例。没有自然比例的普通块则会继续使用指定的比例。"
+    ],
+    "ja": [
+      "比率の元を選ぶ",
+      "置換要素に自然な比率があればそれを使います。空の通常ブロックはこの値では優先比率を持ちません。",
+      "アバターの枠やギャラリーのタイルに正方形を指定します。2 番目の数を省くと 1 になるので `1` だけでも同じです。",
+      "動画の横長の枠を列幅に合わせて拡大縮小します。プレビューの `(aspect-ratio:16_/_9)` は高さを変えたいボックスにこのプロパティを指定します。",
+      "縦長の形にします。この比率どおりなら高さは幅より 3 分の 1 大きくなります。",
+      "仮の比率を指定します。画像は自然な比率が分かるとそちらに切り替えられます。自然な比率のない通常ブロックは指定した比率を使い続けます。"
+    ],
+    "ko": [
+      "비율의 출처 선택하기",
+      "대체 요소에 자연 비율이 있으면 사용합니다. 일반 빈 블록에는 이 값으로 선호 비율이 생기지 않습니다.",
+      "프로필 사진 틀이나 갤러리 타일을 정사각형으로 지정합니다. 두 번째 숫자를 생략하면 1이므로 `1`만 써도 같습니다.",
+      "가로로 긴 동영상 틀을 열 너비에 맞춰 비례 조절합니다. 미리보기의 `(aspect-ratio:16_/_9)`는 높이를 바꿀 상자에 이 속성을 설정합니다.",
+      "세로로 긴 모양입니다. 이 비율을 따르면 높이는 너비보다 3분의 1만큼 더 큽니다.",
+      "임시 비율을 제공합니다. 이미지의 자연 비율을 알게 되면 그 비율로 바꿀 수 있습니다. 자연 비율이 없는 일반 블록은 지정된 비율을 계속 씁니다."
+    ],
+    "th": [
+      "เลือกที่มาของอัตราส่วน",
+      "ใช้อัตราส่วนธรรมชาติขององค์ประกอบที่ถูกแทนที่เมื่อมีค่านั้น บล็อกว่างทั่วไปจะไม่ได้อัตราส่วนที่ต้องการจากค่านี้",
+      "ขอสี่เหลี่ยมจัตุรัสสำหรับกรอบรูปประจำตัวหรือช่องแกลเลอรี เขียนสั้นเป็น `1` ได้ผลเดียวกัน เพราะตัวเลขที่สองมีค่าเริ่มต้นเป็นหนึ่งเมื่อละไว้",
+      "รักษาสัดส่วนกรอบวิดีโอแนวกว้างตามคอลัมน์ ในตัวอย่าง `(aspect-ratio:16_/_9)` กำหนดพร็อพเพอร์ตีนี้บนกล่องที่ต้องการให้ปรับความสูง",
+      "ใช้รูปทรงแนวตั้ง เมื่อได้ขนาดตามสัดส่วนนี้ ความสูงจะมากกว่าความกว้างหนึ่งในสาม",
+      "ให้อัตราส่วนชั่วคราว ภาพเปลี่ยนไปใช้อัตราส่วนธรรมชาติได้เมื่อทราบค่า ส่วนบล็อกทั่วไปที่ไม่มีอัตราส่วนธรรมชาติจะใช้ค่าที่กำหนดต่อไป"
+    ],
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/aspect-ratio"
+  },
+  {
+    "id": "leave-one-side-open",
+    "en": [
+      "Leave one side for layout to calculate",
+      "A ratio relates two measurements. It does not specify how large the element should be on its own. This preview panel takes the width of its parent up to `480px`. At that limit the ratio gives a `270px` height. At a width of `320px` the same panel is `180px` tall.",
+      "Add `height: 200px`. The width already has a definite value in this example, so the panel now keeps that height at both widths. Check for a height set elsewhere, including by utility classes. Restore `height: auto` to let the width drive the shape again. The preferred ratio can then respond to the column even without a media query."
+    ],
+    "tw": [
+      "留一個尺寸讓排版計算",
+      "比例描述兩個尺寸的關係，單靠比例無法指定元素要多大。這個預覽面板採用父元素的寬度，上限為 `480px`。達到上限時，依比例算出的高度為 `270px`。寬度為 `320px` 時，同一個面板高 `180px`。",
+      "加上 `height: 200px`。這個例子裡的寬度已經有確定值，因此不論使用哪個寬度，面板都會保持這個高度。請檢查其他地方是否設了高度，包括 utility。恢復 `height: auto`，就能讓寬度再次決定形狀。即使不用媒體查詢，偏好比例也能配合欄寬調整。"
+    ],
+    "cn": [
+      "留一个尺寸让布局计算",
+      "比例描述两个尺寸的关系，单靠比例无法指定元素应该有多大。这个预览面板采用父元素的宽度，上限为 `480px`。达到上限时，根据比例算出的高度为 `270px`。宽度为 `320px` 时，同一个面板高 `180px`。",
+      "加上 `height: 200px`。这个示例里的宽度已经有确定值，因此不论使用哪个宽度，面板都会保持这个高度。请检查其他地方是否设置了高度，包括工具类。恢复 `height: auto`，就能让宽度再次决定形状。即使不用媒体查询，首选比例也能适应列宽。"
+    ],
+    "ja": [
+      "片方のサイズをレイアウトに任せる",
+      "比率は 2 つの寸法の関係を表します。比率だけでは要素の大きさは決まりません。このパネルの幅は親に合わせ、上限は `480px` です。上限では比率から高さ `270px` になります。幅 `320px` のときは同じパネルが高さ `180px` になります。",
+      "`height: 200px` を加えます。この例では幅がすでに確定しているので、どちらの幅でもその高さを保ちます。ユーティリティクラスなど他の場所で高さが指定されていないか確認します。`height: auto` に戻すと再び幅から形が決まり、メディアクエリーなしでも列幅に合わせて比率を保てます。"
+    ],
+    "ko": [
+      "한쪽 크기를 레이아웃에 맡기기",
+      "비율은 두 치수의 관계를 나타냅니다. 비율만으로 요소의 크기를 정하지는 않습니다. 이 미리보기 패널은 `480px`을 상한으로 부모 너비를 따릅니다. 상한에 도달하면 비율에 따른 높이는 `270px`입니다. 너비 `320px`에서는 같은 패널의 높이가 `180px`입니다.",
+      "`height: 200px`을 추가합니다. 이 예제에서는 너비가 이미 확정되어 있어 어느 너비에서도 패널은 지정한 높이를 유지합니다. 유틸리티 클래스 등 다른 곳에 높이 지정이 있는지 확인하세요. `height: auto`로 복구하면 다시 너비에 따라 모양이 정해집니다. 미디어 쿼리 없이도 열 너비에 맞춰 선호 비율을 유지할 수 있습니다."
+    ],
+    "th": [
+      "เหลือด้านหนึ่งให้เค้าโครงคำนวณ",
+      "อัตราส่วนบอกความสัมพันธ์ของสองมิติ แต่ลำพังอัตราส่วนไม่ได้ระบุว่าองค์ประกอบควรใหญ่แค่ไหน แผงตัวอย่างนี้ใช้ความกว้างขององค์ประกอบแม่จนถึง `480px` เมื่อถึงขีดจำกัดนั้น ความสูงตามอัตราส่วนคือ `270px` เมื่อกว้าง `320px` แผงเดิมจะสูง `180px`",
+      "เพิ่ม `height: 200px` ในตัวอย่างนี้ความกว้างมีค่าแน่นอนแล้ว แผงจึงคงความสูงนี้ที่ความกว้างทั้งสองค่า ตรวจว่ามีการกำหนดความสูงไว้ที่อื่นหรือไม่ รวมถึงในคลาสยูทิลิตี คืนค่า `height: auto` เพื่อให้ความกว้างกำหนดรูปทรงอีกครั้ง อัตราส่วนที่ต้องการจึงปรับตามคอลัมน์ได้โดยไม่ต้องใช้มีเดียคิวรี"
+    ],
+    "css": ".preview {\n  width: min(100%, 480px);\n  height: auto;\n  aspect-ratio: 16 / 9;\n  background: #8ab3ee;\n}",
+    "html": "<div class=\"preview\"></div>",
+    "source": "https://www.w3.org/TR/css-sizing-4/#aspect-ratio-automatic"
+  },
+  {
+    "id": "ratio-of-which-box",
+    "en": [
+      "Which rectangle keeps the ratio?",
+      "Explicit ratios use the box selected by `box-sizing`. In the example, the declared width is `160px`. The ratio supplies `90px` of height. With `content-box` those are the inner measurements. Add `8px` of padding and a `2px` border on all sides. The outside is now `180px` by `110px`. The visible outline no longer matches the ratio.",
+      "Switch to `border-box` if the entire tile must fit the design. Its outside measures `160px` by `90px`, leaving `140px` by `70px` for the content. This distinction also explains why a square with uneven padding can look rectangular. A natural ratio obtained from an image uses the content box."
+    ],
+    "tw": [
+      "哪一層矩形會維持比例？",
+      "明確指定的比例採用 `box-sizing` 選定的盒子。範例宣告的寬度為 `160px`，比例算出高度為 `90px`。使用 `content-box` 時，這兩個數字都是內部尺寸。四邊加上 `8px` 內距與 `2px` 邊框，外部就會變成 `180px` 乘 `110px`。看到的外框已不符合原本比例。",
+      "若整張圖卡都要符合設計尺寸，可改用 `border-box`。外部為 `160px` 乘 `90px`，留給內容的是 `140px` 乘 `70px`。這也解釋了為何不同方向的內距不一致時，正方形可能看起來像長方形。從圖片取得的自然比例則以內容盒為基準。"
+    ],
+    "cn": [
+      "哪一层矩形会保持比例？",
+      "明确指定的比例采用 `box-sizing` 选定的盒子。示例声明的宽度为 `160px`，按比例算出的高度为 `90px`。使用 `content-box` 时，这两个数字都是内部尺寸。四边加上 `8px` 内边距与 `2px` 边框，外部就会变成 `180px` 乘 `110px`。看见的外框已不符合原来的比例。",
+      "若整张图卡都要符合设计尺寸，可改用 `border-box`。外部为 `160px` 乘 `90px`，留给内容的是 `140px` 乘 `70px`。这也解释了为什么不同方向的内边距不一致时，正方形可能看起来像长方形。从图片取得的自然比例则以内容盒为基准。"
+    ],
+    "ja": [
+      "比率が保たれる矩形はどれか",
+      "明示的な比率では `box-sizing` で選んだボックスを使います。例では指定した幅が `160px` で、比率から得られる高さは `90px` です。`content-box` ならどちらも内側の寸法です。全辺に `8px` のパディングと `2px` の境界線を加えると、外寸は `180px` × `110px` です。見える枠は元の比率と異なります。",
+      "タイル全体を設計寸法に合わせるなら `border-box` にします。外寸は `160px` × `90px` で、内容には `140px` × `70px` 残ります。縦横でパディングが異なると正方形が長方形に見えるのもこのためです。画像から得る自然な比率は内容ボックスを基準にします。"
+    ],
+    "ko": [
+      "어느 사각형이 비율을 유지할까?",
+      "명시한 비율은 `box-sizing`으로 선택한 상자를 기준으로 합니다. 예제에서 지정한 너비는 `160px`이고 비율에서 얻은 높이는 `90px`입니다. `content-box`에서는 둘 다 안쪽 치수입니다. 네 면에 안쪽 여백 `8px`과 테두리 `2px`을 더하면 바깥은 `180px` × `110px`입니다. 보이는 외곽은 원래 비율과 달라집니다.",
+      "타일 전체 크기를 설계와 맞춰야 한다면 `border-box`로 바꿉니다. 바깥은 `160px` × `90px`이고 내용에는 `140px` × `70px`이 남습니다. 가로와 세로의 안쪽 여백이 다르면 정사각형도 직사각형으로 보일 수 있는 이유입니다. 이미지에서 얻는 자연 비율은 내용 상자를 기준으로 합니다."
+    ],
+    "th": [
+      "สี่เหลี่ยมส่วนใดคงอัตราส่วนไว้",
+      "อัตราส่วนที่ระบุโดยตรงอิงกล่องที่เลือกด้วย `box-sizing` ตัวอย่างกำหนดความกว้าง `160px` จึงได้ความสูงตามอัตราส่วน `90px` เมื่อใช้ `content-box` ทั้งสองเป็นขนาดภายใน เพิ่มระยะขอบใน `8px` และเส้นขอบ `2px` ทุกด้าน ขนาดภายนอกจะเป็น `180px` คูณ `110px` กรอบที่เห็นจึงไม่ตรงกับอัตราส่วนเดิม",
+      "หากต้องการให้ทั้งแผ่นตรงกับขนาดที่ออกแบบ ให้เปลี่ยนเป็น `border-box` ขนาดภายนอกคือ `160px` คูณ `90px` เหลือ `140px` คูณ `70px` ให้เนื้อหา นี่เป็นเหตุผลที่สี่เหลี่ยมจัตุรัสซึ่งมีระยะขอบในแนวตั้งและแนวนอนไม่เท่ากันอาจดูเป็นสี่เหลี่ยมผืนผ้า ส่วนอัตราส่วนธรรมชาติที่ได้จากภาพจะอิงกล่องเนื้อหา"
+    ],
+    "css": ".tile {\n  box-sizing: content-box;\n  width: 160px;\n  aspect-ratio: 16 / 9;\n  padding: 8px;\n  border: 2px solid;\n}",
+    "html": "<div class=\"tile\"></div>",
+    "source": "https://www.w3.org/TR/css-sizing-4/#aspect-ratio"
+  },
+  {
+    "id": "before-the-image-arrives",
+    "en": [
+      "What changes when an image loads?",
+      "Imagine a photo displayed at `320px` wide with an automatic height. The declaration `aspect-ratio: auto 16 / 9` gives the browser a fallback while the photo’s own ratio is unavailable. It can start with `180px` of height. If the file turns out to be `1200` by `900` pixels, the natural ratio is `4 / 3` and the resulting height becomes `240px`. Content below may move by `60px`.",
+      "Drop the `auto` keyword and the explicit ratio continues to govern the box after the photo arrives. This gives a consistent outer frame. You still need to choose how the photo itself fills that frame to avoid distortion."
+    ],
+    "tw": [
+      "圖片載入後會改變什麼？",
+      "假設照片顯示寬度為 `320px`，高度自動。宣告 `aspect-ratio: auto 16 / 9` 能在照片本身的比例還未知時，替瀏覽器提供暫用值。起初可以預留 `180px` 的高度。若檔案實際為 `1200` 乘 `900` 像素，自然比例是 `4 / 3`，最後的高度會變成 `240px`。下方內容可能因此移動 `60px`。",
+      "拿掉 `auto` 關鍵字後，明確指定的比例在照片載入後仍會控制盒子，讓外框保持一致。為避免變形，仍需決定照片本身如何填入外框。"
+    ],
+    "cn": [
+      "图片加载后会改变什么？",
+      "假设照片显示宽度为 `320px`，高度自动。声明 `aspect-ratio: auto 16 / 9` 能在照片自身的比例还未知时，给浏览器提供临时值。起初可以预留 `180px` 的高度。若文件实际为 `1200` 乘 `900` 像素，自然比例是 `4 / 3`，最终高度会变成 `240px`。下方内容可能因此移动 `60px`。",
+      "去掉 `auto` 关键字后，明确指定的比例在照片加载后仍会控制盒子，使外框保持一致。为避免变形，仍需决定照片本身如何填入外框。"
+    ],
+    "ja": [
+      "画像の読み込みで何が変わるか",
+      "写真の表示幅が `320px` で高さが自動の場合を考えます。`aspect-ratio: auto 16 / 9` は写真自体の比率がまだ分からないときの仮の値を指定します。最初は高さ `180px` を確保できます。実際のファイルが `1200` × `900` ピクセルなら自然な比率は `4 / 3` で、最終的な高さは `240px` です。下の内容が `60px` 動くかもしれません。",
+      "`auto` キーワードを外すと読み込み後も指定した比率がボックスに適用され、外枠の形をそろえられます。写真の変形を避けるには枠内への収め方も決めます。"
+    ],
+    "ko": [
+      "이미지가 로드되면 달라지는 점",
+      "사진을 너비 `320px`, 자동 높이로 표시한다고 가정합니다. `aspect-ratio: auto 16 / 9` 선언은 사진의 자체 비율을 모를 때 임시 값을 제공합니다. 처음에는 높이 `180px`을 확보할 수 있습니다. 실제 파일이 `1200` × `900`픽셀이면 자연 비율은 `4 / 3`이고 최종 높이가 `240px`이 됩니다. 아래 내용이 `60px` 움직일 수 있습니다.",
+      "`auto` 키워드를 빼면 사진을 불러온 뒤에도 지정한 비율이 상자에 적용되어 바깥 틀의 형태를 일정하게 유지합니다. 사진이 왜곡되지 않도록 틀 안에 채울 방식도 선택해야 합니다."
+    ],
+    "th": [
+      "เมื่อภาพโหลดแล้วอะไรเปลี่ยนไป",
+      "สมมติว่าแสดงภาพถ่ายกว้าง `320px` และสูงอัตโนมัติ การประกาศ `aspect-ratio: auto 16 / 9` ให้ค่าสำรองเมื่อเบราว์เซอร์ยังไม่รู้อัตราส่วนของภาพ จึงอาจเริ่มจองความสูง `180px` หากไฟล์จริงมีขนาด `1200` คูณ `900` พิกเซล อัตราส่วนธรรมชาติคือ `4 / 3` ความสูงจึงเปลี่ยนเป็น `240px` เนื้อหาด้านล่างอาจเลื่อนไป `60px`",
+      "เมื่อละคำสำคัญ `auto` อัตราส่วนที่ระบุจะยังควบคุมกล่องหลังโหลดภาพ ทำให้กรอบภายนอกคงรูปสม่ำเสมอ แต่ต้องเลือกวิธีวางภาพในกรอบด้วยเพื่อไม่ให้ภาพผิดสัดส่วน"
+    ]
+  },
+  {
+    "id": "reserve-the-right-shape",
+    "en": [
+      "Reserve the right shape before download",
+      "If you know the image dimensions, include both `width=\"1200\"` and `height=\"900\"` on the `img` element. The browser can use them as a hint for the ratio before decoding the file. Allow CSS to adapt the displayed size. In this example the image can shrink to fit a narrow column while retaining the intended shape.",
+      "Test with a cold cache and a slow connection. Look for the position of the caption before and after the photo appears. If it jumps, check whether the image selected at this screen size has the ratio the attributes describe. Also check for an overriding CSS ratio or a fixed height in the component."
+    ],
+    "tw": [
+      "下載前就預留正確的形狀",
+      "若已知圖片尺寸，請在 `img` 元素同時寫上 `width=\"1200\"` 與 `height=\"900\"`。瀏覽器在解碼檔案前，就能把兩者當成比例提示。再讓 CSS 調整顯示尺寸。在這個例子中，圖片可以縮小到放進較窄的欄位，並保留預期形狀。",
+      "清除快取後，以慢速連線測試。觀察照片出現前後的圖說位置。若圖說跳動，請確認這個螢幕尺寸下選用的圖片是否符合屬性描述的比例。也請檢查元件中是否有覆寫比例的 CSS 或固定高度。"
+    ],
+    "cn": [
+      "下载前就预留正确的形状",
+      "若已知图片尺寸，请在 `img` 元素上同时写上 `width=\"1200\"` 和 `height=\"900\"`。浏览器在解码文件前就能将两者当作比例提示。再让 CSS 调整显示尺寸。在这个示例中，图片可以缩小到放进较窄的列，并保留预期形状。",
+      "清除缓存后，以慢速连接测试。观察照片出现前后的图注位置。若图注跳动，请确认这个屏幕尺寸下选用的图片是否符合属性描述的比例。也请检查组件中是否有覆盖比例的 CSS 或固定高度。"
+    ],
+    "ja": [
+      "ダウンロード前に正しい形を確保する",
+      "画像の寸法が分かっていれば、`img` 要素に `width=\"1200\"` と `height=\"900\"` の両方を書きます。ブラウザーはファイルをデコードする前に比率のヒントとして使えます。表示サイズは CSS で調整します。この例では形を保ちながら狭い列に合わせて縮められます。",
+      "キャッシュが空で接続が遅い状態で試します。写真が現れる前後でキャプションの位置を見ます。位置が跳ねる場合は、その画面サイズで選ばれた画像が属性どおりの比率か確認します。コンポーネントで CSS の比率が上書きしていないか、高さが固定されていないかも調べます。"
+    ],
+    "ko": [
+      "다운로드 전에 올바른 모양 확보하기",
+      "이미지 크기를 안다면 `img` 요소에 `width=\"1200\"`과 `height=\"900\"`을 모두 작성합니다. 브라우저가 파일을 디코딩하기 전에 비율을 추정하는 데 활용할 수 있습니다. 표시 크기는 CSS가 조절하게 합니다. 예제의 이미지는 의도한 모양을 유지하며 좁은 열에 맞춰 줄어듭니다.",
+      "캐시가 비어 있고 연결이 느릴 때 테스트합니다. 사진이 나타나기 전후의 설명 위치를 보세요. 위치가 튀면 이 화면 크기에서 선택된 이미지가 속성에 적은 비율과 일치하는지 확인합니다. 컴포넌트에 비율을 덮어쓰는 CSS나 고정 높이가 있는지도 살핍니다."
+    ],
+    "th": [
+      "จองรูปทรงที่ถูกต้องก่อนดาวน์โหลด",
+      "หากรู้ขนาดภาพ ให้ใส่ทั้ง `width=\"1200\"` และ `height=\"900\"` ที่องค์ประกอบ `img` เบราว์เซอร์ใช้เป็นข้อมูลช่วยหาอัตราส่วนก่อนถอดรหัสไฟล์ได้ แล้วให้ CSS ปรับขนาดที่แสดง ในตัวอย่างนี้ภาพหดให้พอดีคอลัมน์แคบได้โดยคงรูปทรงที่ต้องการ",
+      "ทดสอบเมื่อไม่มีข้อมูลในแคชและใช้การเชื่อมต่อช้า สังเกตตำแหน่งคำบรรยายก่อนและหลังภาพปรากฏ หากตำแหน่งกระโดด ให้ตรวจว่าภาพที่เลือกสำหรับขนาดหน้าจอนี้มีอัตราส่วนตรงกับแอตทริบิวต์หรือไม่ ตรวจด้วยว่าคอมโพเนนต์มี CSS กำหนดอัตราส่วนทับหรือบังคับความสูงคงที่หรือไม่"
+    ],
+    "css": ".post img {\n  display: block;\n  max-width: 100%;\n  height: auto;\n}",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img#height"
+  },
+  {
+    "id": "frame-and-crop",
+    "en": [
+      "Size the frame and fit the picture",
+      "For a consistent gallery, suppose every photo should occupy a `320px` by `180px` rectangle. With `object-fit: cover`, a standard `4 / 3` photo scales to `320px` by `240px`. Centering removes `30px` from the top and bottom. Adjust `object-position` to keep the subject in the visible area.",
+      "With `object-fit: contain`, the whole picture is visible at `240px` by `180px`. Each side has `40px` of unused space. This option suits a diagram whose edges carry information. Both versions occupy exactly the same slot in the grid.",
+      "For the cropped version, apply `block w-full h-auto (aspect-ratio:16_/_9) object-cover` to the image. The ratio shapes the element, and the fit controls the pixels inside it."
+    ],
+    "tw": [
+      "分開設定外框與圖片裁切",
+      "要讓圖庫排列整齊，假設每張照片都要放在 `320px` 乘 `180px` 的矩形內。使用 `object-fit: cover`，一般的 `4 / 3` 照片會縮放到 `320px` 乘 `240px`。置中時，上下各會裁掉 `30px`。可以調整 `object-position` 將主體留在可見範圍內。",
+      "使用 `object-fit: contain`，就能看到整張照片，尺寸為 `240px` 乘 `180px`，左右各留 `40px` 空間。這個做法適合邊緣也有重要資訊的圖表。兩種版本在網格中佔用的空間完全相同。",
+      "要採用裁切版，可以在圖片上套用 `block w-full h-auto (aspect-ratio:16_/_9) object-cover`。比例決定元素的形狀，填入方式控制裡面的像素。"
+    ],
+    "cn": [
+      "分别设置外框与图片裁剪",
+      "要让图库排列整齐，假设每张照片都要放在 `320px` 乘 `180px` 的矩形内。使用 `object-fit: cover`，常见的 `4 / 3` 照片会缩放到 `320px` 乘 `240px`。居中时，上下各会裁掉 `30px`。可以调整 `object-position` 将主体留在可见范围内。",
+      "使用 `object-fit: contain` 就能看到整张照片，尺寸为 `240px` 乘 `180px`，左右各留 `40px` 空间。这种做法适合边缘也有重要信息的图表。两种版本在网格中占用的空间完全相同。",
+      "要采用裁剪版，可以在图片上应用 `block w-full h-auto (aspect-ratio:16_/_9) object-cover`。比例决定元素的形状，填充方式控制里面的像素。"
+    ],
+    "ja": [
+      "枠の寸法と写真の切り取りを分ける",
+      "ギャラリーの各写真を `320px` × `180px` の矩形にそろえるとします。`object-fit: cover` なら通常の `4 / 3` の写真は `320px` × `240px` に拡大縮小されます。中央に置くと上下が `30px` ずつ切れます。`object-position` を調整して被写体を見える範囲に残します。",
+      "`object-fit: contain` なら `240px` × `180px` で全体が見え、左右に `40px` ずつ空きができます。端まで情報がある図に向きます。どちらもグリッド内で占める場所は同じです。",
+      "切り取る場合は画像に `block w-full h-auto (aspect-ratio:16_/_9) object-cover` を付けます。比率が要素の形を決め、収め方の指定が内部の画素を制御します。"
+    ],
+    "ko": [
+      "틀 크기와 사진 자르기를 따로 설정하기",
+      "갤러리의 모든 사진을 `320px` × `180px` 사각형에 맞춘다고 가정합니다. `object-fit: cover`에서는 일반적인 `4 / 3` 사진이 `320px` × `240px`로 조절됩니다. 가운데 놓으면 위아래가 `30px`씩 잘립니다. `object-position`을 조절해 피사체가 보이는 영역에 남도록 합니다.",
+      "`object-fit: contain`에서는 `240px` × `180px`로 전체가 보입니다. 양옆에 `40px`씩 빈 공간이 생깁니다. 가장자리에 중요한 정보가 있는 도표에 적합합니다. 어느 쪽이든 그리드에서 차지하는 자리는 같습니다.",
+      "잘라내는 버전이라면 이미지에 `block w-full h-auto (aspect-ratio:16_/_9) object-cover`를 적용합니다. 비율이 요소의 모양을 정하고 맞춤 방식이 내부 픽셀을 제어합니다."
+    ],
+    "th": [
+      "กำหนดขนาดกรอบและวิธีจัดภาพแยกกัน",
+      "สมมติว่าต้องการให้ทุกภาพในแกลเลอรีอยู่ในสี่เหลี่ยม `320px` คูณ `180px` เมื่อใช้ `object-fit: cover` ภาพสัดส่วน `4 / 3` ทั่วไปจะปรับขนาดเป็น `320px` คูณ `240px` หากวางกึ่งกลางจะถูกตัดด้านบนและล่างด้านละ `30px` ปรับ `object-position` ให้จุดสำคัญของภาพอยู่ในบริเวณที่มองเห็น",
+      "เมื่อใช้ `object-fit: contain` จะเห็นภาพครบที่ขนาด `240px` คูณ `180px` โดยมีพื้นที่ว่างด้านซ้ายและขวาด้านละ `40px` เหมาะกับแผนภาพที่มีข้อมูลตามขอบ ทั้งสองแบบใช้พื้นที่ในกริดเท่ากันทุกประการ",
+      "สำหรับแบบตัดภาพ ให้ใช้ `block w-full h-auto (aspect-ratio:16_/_9) object-cover` ที่ภาพ อัตราส่วนกำหนดรูปทรงองค์ประกอบ ส่วนวิธีจัดภาพควบคุมพิกเซลภายใน"
+    ],
+    "css": ".gallery img {\n  display: block;\n  width: 100%;\n  height: auto;\n  aspect-ratio: 16 / 9;\n  object-fit: cover;\n}",
+    "classes": "block w-full h-auto (aspect-ratio:16_/_9) object-cover",
+    "source": "https://www.w3.org/TR/css-images-3/#the-object-fit"
+  },
+  {
+    "id": "when-content-is-taller",
+    "en": [
+      "What if the caption needs six lines?",
+      "An ordinary text box can grow past its preferred ratio. Start with a width of `160px` and a ratio that calls for `90px` of height. The six lines in this example require `144px`. With visible overflow, an automatic content minimum lets the box reach that height. The ratio is a preference, and the text has room to display.",
+      "Set `min-height: 0` to see the box return to `90px`. The last lines can now stick out. For a panel that must keep its shape, try `overflow: auto` and provide keyboard access to the scroll region. For a photo with a variable-length description, keep the ratio on the photo alone and place the caption outside."
+    ],
+    "tw": [
+      "圖說需要六行時會怎樣？",
+      "一般文字盒子可以長到超出偏好比例。寬度為 `160px`，按比例算出的高度為 `90px`。範例中的六行文字需要 `144px`。允許溢出顯示時，依內容決定的自動最小尺寸能讓盒子增高到這個高度。比例是偏好值，文字仍有空間顯示。",
+      "設定 `min-height: 0`，觀察盒子回到 `90px`，這時最後幾行可能會伸出盒子。若面板必須保持形狀，可試試 `overflow: auto`，並讓鍵盤能操作捲動區。若照片搭配長短不一的說明，可以只對照片設定比例，將圖說放在外面。"
+    ],
+    "cn": [
+      "图注需要六行时会怎样？",
+      "普通文本盒可以增高到超出首选比例。宽度为 `160px`，按比例算出的高度为 `90px`。示例中的六行文字需要 `144px`。允许溢出显示时，根据内容确定的自动最小尺寸能让盒子增高到这个高度。比例是首选值，文字仍有空间显示。",
+      "设置 `min-height: 0`，观察盒子回到 `90px`，这时最后几行可能会伸出盒子。若面板必须保持形状，可试试 `overflow: auto`，并让键盘能够操作滚动区域。若照片搭配长短不一的说明，可以只给照片设置比例，把图注放在外面。"
+    ],
+    "ja": [
+      "説明が 6 行必要ならどうなるか",
+      "通常のテキストボックスは優先比率を超えて伸びることがあります。幅 `160px` で、比率から得られる高さは `90px` です。例の 6 行には `144px` 必要です。はみ出しを表示する場合、内容に基づく自動最小サイズによってボックスはその高さまで伸びます。比率は希望値であり、文字を表示する空間が確保されます。",
+      "`min-height: 0` にするとボックスは `90px` に戻り、最後の行がはみ出すことがあります。形を保つ必要があるパネルには `overflow: auto` を試し、キーボードでもスクロールできるようにします。写真に長さの変わる説明を付けるなら写真だけに比率を指定し、説明は外に置きます。"
+    ],
+    "ko": [
+      "설명에 여섯 줄이 필요할 때",
+      "일반 텍스트 상자는 선호 비율을 넘어 커질 수 있습니다. 너비가 `160px`이고 비율로 구한 높이는 `90px`입니다. 예제의 여섯 줄에는 `144px`이 필요합니다. 넘친 내용을 표시하면 내용에 따른 자동 최소 크기가 상자를 이 높이까지 늘릴 수 있습니다. 비율은 선호값이며 글자가 표시될 공간이 생깁니다.",
+      "`min-height: 0`으로 바꾸면 상자는 `90px`로 돌아가고 마지막 몇 줄이 튀어나올 수 있습니다. 형태를 유지해야 하는 패널이라면 `overflow: auto`를 시도하고 스크롤 영역에 키보드로 접근할 수 있게 하세요. 사진에 길이가 다양한 설명이 붙는다면 사진에만 비율을 정하고 설명은 밖에 놓습니다."
+    ],
+    "th": [
+      "ถ้าคำบรรยายต้องใช้หกบรรทัดจะเกิดอะไรขึ้น",
+      "กล่องข้อความทั่วไปอาจสูงเกินอัตราส่วนที่ต้องการ เริ่มจากความกว้าง `160px` ซึ่งให้อัตราส่วนที่คำนวณความสูงได้ `90px` ข้อความหกบรรทัดในตัวอย่างต้องใช้ `144px` เมื่อแสดงส่วนล้น ขนาดขั้นต่ำอัตโนมัติที่อิงเนื้อหาจะให้กล่องสูงถึงค่านี้ได้ อัตราส่วนเป็นค่าที่ต้องการ และข้อความยังมีพื้นที่แสดงผล",
+      "กำหนด `min-height: 0` จะเห็นกล่องกลับไปสูง `90px` บรรทัดท้าย ๆ อาจยื่นออกมา หากแผงต้องคงรูปทรงไว้ ลองใช้ `overflow: auto` และให้เข้าถึงบริเวณเลื่อนได้ด้วยแป้นพิมพ์ สำหรับภาพที่มีคำบรรยายยาวต่างกัน ให้กำหนดอัตราส่วนเฉพาะภาพแล้ววางคำบรรยายไว้ภายนอก"
+    ],
+    "css": ".note {\n  width: 160px;\n  aspect-ratio: 16 / 9;\n  line-height: 24px;\n  outline: 1px dashed;\n}",
+    "html": "<div class=\"note\">\n  A<br>B<br>C<br>D<br>E<br>F\n</div>",
+    "source": "https://www.w3.org/TR/css-sizing-4/#aspect-ratio-minimum"
+  },
+  {
+    "id": "watch-the-parent",
+    "en": [
+      "Check for stretching by the parent",
+      "A row of previews can all become as tall as the tallest card. In this flex example the parent is `180px` tall. A short, empty preview has a `160px` width, and its ratio suggests a `90px` height. Default cross-axis stretching can make it occupy the full `180px` instead.",
+      "To test that explanation, add `align-self: flex-start` to the preview in developer tools. Its height returns to `90px` while its siblings keep their alignment. If all previews need that behavior, set `align-items: flex-start` on the row. For cards that should be equally tall overall, apply the ratio to a nested media region and leave the card itself free to stretch."
+    ],
+    "tw": [
+      "檢查父容器是否拉伸項目",
+      "一列預覽可能都變得和最高的卡片一樣高。在這個彈性範例中，父元素高 `180px`。空白預覽寬 `160px`，依比例應高 `90px`。預設的交叉軸拉伸可能讓它佔滿整個 `180px`。",
+      "可以在開發者工具中替預覽加上 `align-self: flex-start` 來確認原因。它會恢復為 `90px` 高，其他項目則保持原本的對齊方式。若所有預覽都要這樣排列，就在整列上設定 `align-items: flex-start`。若卡片整體需要等高，則可將比例套用到內層媒體區域，保留卡片本身的拉伸能力。"
+    ],
+    "cn": [
+      "检查父容器是否拉伸项目",
+      "一行预览可能都变得和最高的卡片一样高。在这个弹性示例中，父元素高 `180px`。空白预览宽 `160px`，按比例应高 `90px`。默认的交叉轴拉伸可能让它占满整个 `180px`。",
+      "可以在开发者工具中给预览加上 `align-self: flex-start` 来确认原因。它会恢复为 `90px` 高，其他项目则保持原来的对齐方式。若所有预览都要这样排列，就在整行上设置 `align-items: flex-start`。若卡片整体需要等高，则可以将比例应用到内层媒体区域，保留卡片自身的拉伸能力。"
+    ],
+    "ja": [
+      "親による引き伸ばしを調べる",
+      "横に並べたプレビューがどれも一番高いカードと同じ高さになることがあります。このフレックスの例では親の高さが `180px` です。空のプレビューは幅 `160px` で、比率から求める高さは `90px` です。既定の交差軸の引き伸ばしで `180px` 全体を使う場合があります。",
+      "開発者ツールでプレビューに `align-self: flex-start` を加えて原因を確認します。高さが `90px` に戻り、兄弟の配置は変わりません。全体に適用するには行に `align-items: flex-start` を指定します。カード全体の高さはそろえたいなら、内側のメディア領域に比率を指定してカード自体は伸びられるようにします。"
+    ],
+    "ko": [
+      "부모가 항목을 늘리는지 확인하기",
+      "미리보기 한 줄이 모두 가장 높은 카드만큼 커질 수 있습니다. 이 플렉스 예제의 부모 높이는 `180px`입니다. 빈 미리보기는 너비가 `160px`이고 비율에 따른 높이는 `90px`입니다. 기본 교차축 늘림으로 인해 `180px`을 모두 차지할 수 있습니다.",
+      "개발자 도구에서 미리보기에 `align-self: flex-start`를 추가해 원인을 확인하세요. 높이는 `90px`로 돌아가고 형제 요소는 정렬을 유지합니다. 모든 미리보기가 이렇게 동작해야 한다면 행에 `align-items: flex-start`를 지정합니다. 카드 전체 높이를 맞추려면 중첩된 미디어 영역에 비율을 적용하고 카드 자체는 늘어날 수 있도록 둡니다."
+    ],
+    "th": [
+      "ตรวจว่าองค์ประกอบแม่ยืดรายการหรือไม่",
+      "ภาพตัวอย่างในแถวอาจสูงเท่าการ์ดที่สูงที่สุดทั้งหมด ในตัวอย่างเฟล็กซ์นี้ องค์ประกอบแม่สูง `180px` กล่องตัวอย่างว่างกว้าง `160px` และควรสูง `90px` ตามอัตราส่วน แต่การยืดตามแกนขวางเริ่มต้นอาจทำให้ใช้เต็ม `180px`",
+      "ลองเพิ่ม `align-self: flex-start` ที่กล่องตัวอย่างในเครื่องมือนักพัฒนาเพื่อตรวจสาเหตุ ความสูงจะกลับไปเป็น `90px` ส่วนรายการอื่นยังจัดแนวเหมือนเดิม หากต้องการให้ทุกกล่องทำงานเช่นนี้ ให้กำหนด `align-items: flex-start` ที่แถว หากต้องการให้การ์ดทั้งหมดสูงเท่ากัน ให้กำหนดอัตราส่วนที่บริเวณสื่อด้านในและปล่อยให้ตัวการ์ดยืดได้"
+    ],
+    "css": ".row {\n  display: flex;\n  height: 180px;\n}\n.row > .preview {\n  width: 160px;\n  aspect-ratio: 16 / 9;\n  background: #8ab3ee;\n}",
+    "html": "<div class=\"row\">\n  <div class=\"preview\"></div>\n  <span>Notes</span>\n</div>",
+    "source": "https://www.w3.org/TR/css-flexbox-1/#align-items-property"
+  },
+  {
+    "id": "when-one-side-has-a-limit",
+    "en": [
+      "Can a maximum height limit the width?",
+      "Try an empty ordinary block inside a `320px` column. With both dimensions automatic, set `aspect-ratio: 16 / 9` and `max-height: 144px`. At the full column width the ratio would require `180px` of height. The maximum can transfer through the ratio to the automatic width, so the box ends up `256px` wide and `144px` tall.",
+      "Now give the block `width: 100%`. In this definite column the width is fixed at `320px`. The height remains capped at `144px`. The transferred maximum cannot reduce the definite preferred width, so the ratio is lost. If the box must stay within both limits, cap the width too. A `max-width: 256px` rule lets this frame fit the height limit. In a narrower `192px` column the original percentage then gives a `108px` height.",
+      "When checking a real card, disable one constraint at a time and repeat at two column widths. A ratio that only works at one width may simply be the coincidence of two independent limits."
+    ],
+    "tw": [
+      "最大高度也能限制寬度嗎？",
+      "在寬 `320px` 的欄位裡放一個一般空白區塊。讓寬高都維持自動，設定 `aspect-ratio: 16 / 9` 和 `max-height: 144px`。若佔用完整欄寬，依比例就需要 `180px` 的高度。高度上限可以透過比例換算成自動寬度的上限，因此最後盒子寬 `256px`、高 `144px`。",
+      "現在替區塊加上 `width: 100%`。在這個尺寸已確定的欄位中，寬度固定為 `320px`。高度仍限制在 `144px`。換算後的上限無法縮小確定的偏好寬度，所以比例失效。若盒子必須同時符合兩個上限，也請限制寬度。`max-width: 256px` 能讓這個外框放進高度上限內。若欄寬縮為 `192px`，原本的百分比就會讓高度變成 `108px`。",
+      "檢查實際卡片時，每次停用一個限制，再用兩種欄寬測試。若只有一個寬度符合比例，可能只是兩個獨立的限制剛好湊出這個結果。"
+    ],
+    "cn": [
+      "最大高度也能限制宽度吗？",
+      "在宽 `320px` 的列中放一个普通空白块。让宽高都保持自动，设置 `aspect-ratio: 16 / 9` 和 `max-height: 144px`。若占用完整列宽，按比例就需要 `180px` 的高度。高度上限可以通过比例换算成自动宽度的上限，因此最终盒子宽 `256px`、高 `144px`。",
+      "现在给块加上 `width: 100%`。在这个尺寸已确定的列中，宽度固定为 `320px`。高度仍限制在 `144px`。换算后的上限无法缩小确定的首选宽度，所以比例失效。若盒子必须同时符合两个上限，也请限制宽度。`max-width: 256px` 能让这个外框放进高度上限内。若列宽缩为 `192px`，原来的百分比就会让高度变成 `108px`。",
+      "检查实际卡片时，每次停用一个限制，再用两种列宽测试。若只有一个宽度符合比例，可能只是两个独立的限制刚好凑出了这个结果。"
+    ],
+    "ja": [
+      "最大高さは幅も制限できるか",
+      "幅 `320px` の列に空の通常ブロックを置きます。両方の寸法を自動のまま `aspect-ratio: 16 / 9` と `max-height: 144px` を指定します。列幅全体を使うと比率から高さ `180px` が必要です。上限は比率を通して自動幅にも転送されるので、結果は幅 `256px`、高さ `144px` になります。",
+      "今度は `width: 100%` を指定します。列の幅が確定しているため幅は `320px` で固定されます。高さの上限は `144px` のままです。転送された上限は確定した推奨幅を縮められず、比率が崩れます。両方の上限に収めるには幅も制限します。`max-width: 256px` なら高さの上限に収まります。列が `192px` に狭まると元のパーセント指定によって高さは `108px` になります。",
+      "実際のカードでは制約を 1 つずつ外し、列幅を 2 通り試します。ある幅だけで比率が合うのは、別々の制約がたまたま一致したためかもしれません。"
+    ],
+    "ko": [
+      "최대 높이가 너비도 제한할 수 있을까?",
+      "너비 `320px`인 열에 일반 빈 블록을 놓습니다. 두 치수를 자동으로 둔 채 `aspect-ratio: 16 / 9`와 `max-height: 144px`을 설정합니다. 열 너비를 모두 쓰려면 비율상 높이 `180px`이 필요합니다. 높이 상한이 비율을 통해 자동 너비에 전달될 수 있어 최종 상자는 너비 `256px`, 높이 `144px`이 됩니다.",
+      "이제 블록에 `width: 100%`를 지정합니다. 이 열의 크기가 확정되어 있으므로 너비는 `320px`로 고정됩니다. 높이는 여전히 `144px`로 제한됩니다. 전달된 상한이 확정된 선호 너비를 줄일 수 없어 비율이 깨집니다. 두 한계 안에 맞추려면 너비도 제한합니다. `max-width: 256px`을 쓰면 높이 제한에 들어갑니다. 열이 `192px`로 좁아지면 기존 백분율에 따라 높이는 `108px`이 됩니다.",
+      "실제 카드에서는 한 번에 제약 하나만 끄고 두 가지 열 너비에서 반복해 보세요. 한 가지 너비에서만 비율이 맞는다면 두 개의 독립된 한계가 우연히 맞아떨어진 것일 수 있습니다."
+    ],
+    "th": [
+      "ความสูงสูงสุดจำกัดความกว้างได้หรือไม่",
+      "ลองวางบล็อกว่างทั่วไปในคอลัมน์กว้าง `320px` ให้ทั้งสองมิติเป็นอัตโนมัติแล้วกำหนด `aspect-ratio: 16 / 9` และ `max-height: 144px` หากใช้เต็มความกว้างคอลัมน์จะต้องสูง `180px` ตามอัตราส่วน ขีดจำกัดความสูงส่งผ่านอัตราส่วนไปจำกัดความกว้างอัตโนมัติได้ กล่องจึงกว้าง `256px` และสูง `144px`",
+      "ลองเพิ่ม `width: 100%` ให้บล็อก เมื่อขนาดคอลัมน์แน่นอน ความกว้างจึงคงที่ที่ `320px` แต่ความสูงยังถูกจำกัดไว้ที่ `144px` ขีดจำกัดที่ส่งผ่านมาลดความกว้างที่กำหนดแน่นอนไม่ได้ จึงเสียอัตราส่วน หากต้องการให้อยู่ในขอบเขตทั้งสอง ให้จำกัดความกว้างด้วย กฎ `max-width: 256px` ช่วยให้กรอบนี้พอดีกับความสูงสูงสุด เมื่อคอลัมน์แคบลงเหลือ `192px` ค่าเปอร์เซ็นต์เดิมจะให้ความสูง `108px`",
+      "เมื่อตรวจการ์ดจริง ให้ปิดข้อจำกัดทีละข้อแล้วลองที่ความกว้างคอลัมน์สองค่า หากสัดส่วนตรงเฉพาะความกว้างเดียว อาจเป็นเพราะขีดจำกัดอิสระสองข้อบังเอิญตรงกัน"
+    ],
+    "css": ".column { width: 320px; }\n.poster {\n  aspect-ratio: 16 / 9;\n  max-height: 144px;\n  outline: 1px solid;\n}",
+    "html": "<div class=\"column\">\n  <div class=\"poster\"></div>\n</div>",
+    "source": "https://www.w3.org/TR/css-sizing-4/#aspect-ratio-size-transfers"
+  }
+]

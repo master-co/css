@@ -16,33 +16,33 @@
       "animation"
     ],
     "en": [
-      "Transition combines the property, duration, easing and delay used when a computed value changes. None disables the interpolation.",
-      "Toggle A in both examples. The square travels 120px over 600ms or jumps immediately. With reduced motion both changes are immediate.",
+      "Use `transition` to control how a property changes between two states. Choose which values to animate, how long they take, their easing and any delay.",
+      "Check A and watch the square travel 120px in 600ms. Switch to the second setting and check A again. The square jumps immediately. With reduced motion both changes are immediate.",
       "Put the transition on the resting rule so it also governs the return trip when the checkbox clears."
     ],
     "tw": [
-      "transition 簡寫把計算值改變時使用的屬性、時長、緩動與延遲放在一起。none 會停用插值。",
-      "在兩種設定下勾選 A。方塊會花 600ms 移動 120px，或立刻跳到終點。減少動態效果時兩者都立即移動。",
+      "使用 `transition` 控制屬性在兩個狀態間如何變化。可以指定哪些值要漸變、花多少時間、採用何種緩動方式，以及是否延遲。",
+      "勾選 A，觀察方塊花 600ms 移動 120px。切換到第二種設定再勾選 A，方塊會立刻跳到終點。啟用減少動態效果時，兩種設定都會立即移動。",
       "請把轉場寫在基本規則上，取消勾選時的回程才會套用相同設定。"
     ],
     "cn": [
-      "transition 简写将计算值改变时使用的属性、时长、缓动和延迟放在一起。none 会禁用插值。",
-      "在两种设置下勾选 A。方块会花 600ms 移动 120px，或立刻跳到终点。减少动态效果时两者都立即移动。",
+      "使用 `transition` 控制属性在两个状态之间如何变化。可以指定哪些值要过渡、需要多长时间、采用哪种缓动方式，以及是否延迟。",
+      "勾选 A，观察方块花 600ms 移动 120px。切换到第二种设置再勾选 A，方块会立刻跳到终点。开启减少动态效果时，两种设置都会立即移动。",
       "请把过渡写在基础规则上，取消勾选时的回程才会应用相同设置。"
     ],
     "ja": [
-      "transition は計算値が変わる際の対象、時間、イージング、遅延をまとめます。none で補間を無効にできます。",
-      "両方で A を切り替えます。四角は 600ms かけて 120px 進むか、一瞬で移ります。動きを抑える設定では両方とも即座に移ります。",
+      "`transition` で二つの状態の間でプロパティがどう変化するかを指定します。対象、所要時間、イージング、遅延を選べます。",
+      "A をオンにすると、四角が 600ms かけて 120px 進みます。二つ目の設定に切り替えてもう一度 A をオンにすると、一瞬で移動します。動きを抑える設定では両方とも即座に移ります。",
       "チェックを外すときも同じ動きにするには通常のルールに transition を書きます。"
     ],
     "ko": [
-      "transition은 계산값이 바뀔 때 사용할 속성, 시간, 완화 함수와 지연을 함께 지정합니다. none은 보간을 끕니다.",
-      "양쪽에서 A를 전환하세요. 사각형이 600ms 동안 120px 움직이거나 즉시 이동합니다. 동작 줄이기 설정에서는 둘 다 즉시 바뀝니다.",
+      "`transition`은 두 상태 사이에서 속성이 변하는 방식을 정합니다. 전환할 속성과 걸리는 시간, 속도 변화 방식, 지연 시간을 지정할 수 있습니다.",
+      "A를 선택하면 사각형이 600ms 동안 120px 이동합니다. 두 번째 설정으로 바꾼 뒤 A를 다시 선택하면 사각형이 즉시 이동합니다. 동작 줄이기 설정에서는 둘 다 즉시 바뀝니다.",
       "체크를 풀 때도 적용하려면 기본 규칙에 전환을 지정하세요."
     ],
     "th": [
-      "transition รวมพร็อพเพอร์ตี ระยะเวลา การผ่อนความเร็ว และการหน่วงเมื่อค่าที่คำนวณเปลี่ยนไป none ปิดการคำนวณค่าระหว่างทาง",
-      "สลับ A ในทั้งสองแบบ สี่เหลี่ยมจะเลื่อน 120px ใน 600ms หรือย้ายทันที หากลดการเคลื่อนไหวทั้งคู่จะย้ายทันที",
+      "ใช้ `transition` ควบคุมการเปลี่ยนค่าพร็อพเพอร์ตีระหว่างสองสถานะ เลือกค่าที่ต้องการให้เปลี่ยน ระยะเวลา จังหวะความเร็ว และเวลาหน่วง",
+      "เลือก A แล้วดูสี่เหลี่ยมเลื่อน 120px ใน 600ms เปลี่ยนเป็นการตั้งค่าที่สองแล้วเลือก A อีกครั้ง สี่เหลี่ยมจะย้ายทันที หากเปิดการลดการเคลื่อนไหว ทั้งคู่จะย้ายทันที",
       "กำหนด transition ในกฎพื้นฐานเพื่อให้ใช้ตอนเอาเครื่องหมายออกด้วย"
     ]
   },
@@ -65,32 +65,32 @@
       "transition-duration"
     ],
     "en": [
-      "Transition-property selects which changes interpolate. Other values still reach their new state immediately.",
+      "Use `transition-property` to select which changes should take time. Once a duration is set, the same interaction can animate a tile’s position while its opacity changes immediately.",
       "Check B with opacity selected. The tile jumps and fades. With translate selected it dims immediately and slides. Reduced motion skips the intermediate frames.",
       "Using all can animate unintended size changes when styles evolve. List only the properties that should move gradually."
     ],
     "tw": [
-      "transition-property 選出要插值的屬性。其他值會立即切換到新狀態。",
+      "使用 `transition-property` 選擇哪些變化需要時間。設定時長後，同一次操作可以讓方塊平順移動，同時立即調整不透明度。",
       "選 opacity 並勾選 B，方塊會跳動後淡化。選 translate 則會立即變淡再滑動。減少動態效果時會跳過中間影格。",
       "使用 all 可能讓日後新增的尺寸變化也產生動畫。請只列出要漸變的屬性。"
     ],
     "cn": [
-      "transition-property 选出要插值的属性。其他值会立即切换到新状态。",
+      "使用 `transition-property` 选择哪些变化需要时间。设置时长后，同一次操作可以让方块平滑移动，同时立即调整不透明度。",
       "选 opacity 并勾选 B，方块会跳动后淡化。选 translate 则会立即变淡再滑动。减少动态效果时会跳过中间帧。",
       "使用 all 可能让日后新增的尺寸变化也产生动画。请只列出要渐变的属性。"
     ],
     "ja": [
-      "transition-property は補間する変化を選びます。ほかの値はすぐに新しい状態になります。",
+      "`transition-property` で時間をかけて変えるプロパティを選びます。所要時間を設定すると、一度の操作でタイルを滑らかに動かしながら不透明度をすぐに変えられます。",
       "opacity で B を選ぶと移動後に薄くなります。translate ならすぐ薄くなってから滑ります。動きを抑える設定では途中のフレームを飛ばします。",
       "all では後から加えた寸法の変化も動く場合があります。徐々に変えたいものだけ列挙します。"
     ],
     "ko": [
-      "transition-property는 보간할 속성을 고릅니다. 나머지는 새 상태로 즉시 바뀝니다.",
+      "`transition-property`로 시간을 들여 바꿀 속성을 선택합니다. 지속 시간을 설정하면 한 번의 조작으로 타일은 부드럽게 이동하면서 불투명도는 즉시 바뀌게 할 수 있습니다.",
       "opacity에서 B를 체크하면 타일이 바로 이동하고 서서히 흐려집니다. translate에서는 즉시 흐려지고 미끄러집니다. 동작 줄이기 설정에서는 중간 프레임을 건너뜁니다.",
       "all은 나중에 추가한 크기 변화도 움직이게 합니다. 서서히 바꿀 속성만 나열하세요."
     ],
     "th": [
-      "transition-property เลือกค่าที่จะค่อย ๆ เปลี่ยน ค่าอื่นจะเข้าสู่สถานะใหม่ทันที",
+      "ใช้ `transition-property` เลือกพร็อพเพอร์ตีที่จะค่อย ๆ เปลี่ยน เมื่อระบุระยะเวลาแล้ว การทำงานครั้งเดียวอาจทำให้แผ่นค่อย ๆ เลื่อนแต่เปลี่ยนความทึบทันที",
       "เลือก opacity แล้วติ๊ก B แผ่นจะย้ายทันทีแล้วจางลง หากเลือก translate แผ่นจะจางทันทีแล้วเลื่อน การลดการเคลื่อนไหวจะข้ามเฟรมระหว่างทาง",
       "all อาจทำให้ขนาดที่เปลี่ยนในภายหลังเคลื่อนไหวด้วย ให้ระบุเฉพาะพร็อพเพอร์ตีที่ต้องการ"
     ]
@@ -113,7 +113,7 @@
       "animation-duration"
     ],
     "en": [
-      "Transition-duration specifies how long a change takes once it begins. Zero skips the intermediate values.",
+      "CSS `transition-duration` sets the time from the start of a change to its end. Set it to `0s` to skip the intermediate values.",
       "Toggle C at each duration. The bar reaches the same width in 120ms or one second. Reduced motion makes the change immediate.",
       "Wait for the bar to stop before timing a return trip. Reversing an unfinished transition can shorten the return."
     ],
@@ -139,7 +139,7 @@
     ],
     "th": [
       "transition-duration กำหนดเวลาจากเริ่มเปลี่ยนจนเสร็จ ค่าเป็นศูนย์จะข้ามค่าระหว่างทาง",
-      "สลับ C ที่แต่ละระยะเวลา แถบจะกว้างเท่ากันใน 120ms หรือหนึ่งวินาที หากลดการเคลื่อนไหวจะเปลี่ยนทันที",
+      "สลับ C ที่แต่ละระยะเวลา แถบจะกว้างเท่ากันใน 120ms หรือหนึ่งวินาที หากเปิดการลดการเคลื่อนไหว ความกว้างจะเปลี่ยนทันที",
       "รอแถบหยุดก่อนจับเวลาขากลับ การย้อนระหว่างทางอาจทำให้ขากลับสั้นลง"
     ]
   },
@@ -161,19 +161,19 @@
       "transition-property"
     ],
     "en": [
-      "Transition-delay can postpone a change or start it partway through. Both signs use the original transition duration.",
+      "A positive `transition-delay` adds a wait before a CSS transition. A negative delay starts the change partway through, using the original duration.",
       "Check D. A positive half second adds a wait. A negative half second starts this one-second slide 60px along its path. Reduced motion skips both.",
       "If the negative offset consumes the full duration, there is no remaining motion to observe."
     ],
     "tw": [
       "transition-delay 能延後變化或讓它從中途開始。正負延遲都以原本的轉場時長為基礎。",
       "勾選 D。正半秒會增加等待時間。負半秒會讓這段一秒的滑動從 60px 處開始。減少動態效果時兩者都會跳過。",
-      "若負偏移量用完整段時長，畫面就不會再有移動。"
+      "若負延遲跳過的時間已達轉場時長，就會立刻顯示終點狀態。"
     ],
     "cn": [
       "transition-delay 能推迟变化或让它从中途开始。正负延迟都以原来的过渡时长为基础。",
       "勾选 D。正半秒会增加等待时间。负半秒会让这段一秒的滑动从 60px 处开始。减少动态效果时两者都跳过。",
-      "若负偏移量用完整段时长，画面就不会再有移动。"
+      "如果负延迟跳过的时间已达到过渡时长，就会立即显示结束状态。"
     ],
     "ja": [
       "transition-delay は変化を遅らせたり途中から始めたりします。どちらも元の所要時間が基準です。",
@@ -210,8 +210,8 @@
       "translate"
     ],
     "en": [
-      "Transition-timing-function controls how quickly a value progresses within a fixed duration. Compare it with a linear reference.",
-      "Toggle E. Ease-in trails F at first. Ease-out pulls ahead. Both finish after 1.2 seconds unless reduced motion skips playback.",
+      "The `transition-timing-function` property controls how quickly a value changes during a CSS transition. Compare its progress with a marker moving at constant speed.",
+      "Toggle E. With `ease-in`, E trails F at first. With `ease-out`, E pulls ahead. Both finish after 1.2 seconds unless reduced motion skips playback.",
       "Wait for both markers to settle between trials. Changing duration as well would make their separation harder to interpret."
     ],
     "tw": [
@@ -236,7 +236,7 @@
     ],
     "th": [
       "transition-timing-function ควบคุมอัตราการเปลี่ยนค่าภายในเวลาคงที่ ลองเทียบกับตัวชี้ที่เคลื่อนด้วยความเร็วคงที่",
-      "สลับ E ช่วงแรก ease-in จะตามหลัง F ส่วน ease-out จะนำหน้า ทั้งคู่จบใน 1.2 วินาทีเว้นแต่เปิดลดการเคลื่อนไหว",
+      "สลับ E ช่วงแรก ease-in จะตามหลัง F ส่วน ease-out จะนำหน้า ทั้งคู่จบใน 1.2 วินาที เว้นแต่จะเปิดการลดการเคลื่อนไหว",
       "รอให้ทั้งสองหยุดก่อนลองรอบถัดไป หากเปลี่ยนระยะเวลาด้วยจะแยกสาเหตุของระยะห่างได้ยาก"
     ]
   }

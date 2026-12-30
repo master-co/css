@@ -11,6 +11,15 @@ const { class: className, ...props } = Astro.props
 const { pathname, locale, i18n } = siteOf(Astro)
 const referencePathname = localizePathname('/reference', { ...i18n, locale })
 const isReference = pathname === referencePathname || pathname.startsWith(referencePathname + '/')
+const learnRoot = localizePathname('/learn-css', { ...i18n, locale }) + '/'
+if (pathname.startsWith(learnRoot)) {
+  const { directoryEntry } = await import('../learn/directory')
+  const entry = directoryEntry(pathname.slice(learnRoot.length), locale)
+  if (entry) {
+    props.metadata = { ...props.metadata, category: entry.category }
+    props.categoryLink = entry.href
+  }
+}
 ---
 
 <Layout {...props} class:list={[className, { 'reference-document': isReference }]} footerProps={footerProps}><slot /></Layout>

@@ -1,0 +1,118 @@
+[
+  {
+    "id": "stroke-and-page",
+    "keys": [
+      "currentColor",
+      "coral",
+      "teal"
+    ],
+    "en": [
+      "Compare the line with the page",
+      "Follow the foreground of the element that starts the line. Change that element’s `color` and both the title and underline change together.",
+      "Against white this orange-pink has a contrast ratio of about 2.5 to 1. The large dark letters can be easy to read while the thin line is easy to miss.",
+      "Against the same white, teal reaches about 4.8 to 1. Check it again on a dark surface. A fixed color cannot adapt when the background changes."
+    ],
+    "tw": [
+      "比對線條與頁面背景",
+      "跟隨產生線條的元素的前景色。改變該元素的 `color`，標題與底線會一起變色。",
+      "這個橘粉色和白色的對比度約為 2.5 比 1。深色大字可能很好讀，細線卻很容易被忽略。",
+      "藍綠色與相同白色的對比度約為 4.8 比 1。換到暗色背景後請再檢查一次。固定顏色不會隨著背景變化自動調整。"
+    ],
+    "cn": [
+      "对比线条与页面背景",
+      "跟随产生线条的元素的前景色。改变该元素的 `color`，标题和下划线会一起变色。",
+      "这个橙粉色和白色的对比度约为 2.5 比 1。深色大字可能很好读，细线却很容易被忽略。",
+      "蓝绿色与相同白色的对比度约为 4.8 比 1。换到深色背景后请再检查一次。固定颜色不会随着背景变化自动调整。"
+    ],
+    "ja": [
+      "線とページの背景を比べる",
+      "線を引いた要素の前景色に従います。その要素の `color` を変えると見出しと下線が一緒に変わります。",
+      "このオレンジがかったピンクと白のコントラスト比は約 2.5 対 1 です。大きく濃い文字は読みやすくても細い線は見落としやすくなります。",
+      "同じ白地で青緑は約 4.8 対 1 です。暗い背景でも再確認します。固定色は背景が変わっても自動で調整されません。"
+    ],
+    "ko": [
+      "선과 페이지 배경 비교하기",
+      "선을 그린 요소의 전경색을 따릅니다. 해당 요소의 `color`를 바꾸면 제목과 밑줄이 함께 바뀝니다.",
+      "이 주황빛 분홍색은 흰색과의 명암비가 약 2.5 대 1입니다. 크고 진한 글자는 읽기 쉬워도 가는 선은 놓치기 쉽습니다.",
+      "같은 흰색 배경에서 청록색은 약 4.8 대 1입니다. 어두운 배경에서도 다시 확인합니다. 고정된 색은 배경 변화에 자동으로 대응하지 않습니다."
+    ],
+    "th": [
+      "เทียบเส้นกับพื้นหลังหน้า",
+      "ใช้สีพื้นหน้าขององค์ประกอบที่เริ่มวาดเส้น เปลี่ยน `color` ขององค์ประกอบนั้นแล้วทั้งชื่อเรื่องและเส้นใต้จะเปลี่ยนสีพร้อมกัน",
+      "สีชมพูอมส้มนี้มีอัตราส่วนคอนทราสต์กับสีขาวประมาณ 2.5 ต่อ 1 ตัวอักษรใหญ่สีเข้มอาจอ่านง่ายแต่เส้นบางมองข้ามได้ง่าย",
+      "เมื่อเทียบกับสีขาวเดียวกัน สีเขียวอมฟ้ามีอัตราส่วนประมาณ 4.8 ต่อ 1 ตรวจอีกครั้งบนพื้นสีเข้ม สีที่กำหนดตายตัวไม่ปรับตามพื้นหลังที่เปลี่ยน"
+    ],
+    "source": "https://www.w3.org/TR/css-text-decor-3/#text-decoration-color-property"
+  },
+  {
+    "id": "color-owner",
+    "en": [
+      "Give the inner word its own color",
+      "In this example the heading’s underline stays teal through the word four. The nested `em` has brown letters. Its own `text-decoration-color` can be brown too, but that setting only colors lines the child creates.",
+      "For two line colors, remove the underline from the parent and underline each phrase separately. If you only need a different color for the whole line on hover, update the element that draws it."
+    ],
+    "tw": [
+      "讓內層單字有自己的顏色",
+      "範例中，標題的底線經過 four 時仍是藍綠色。內層 `em` 的字母是棕色。它自己的 `text-decoration-color` 也可以是棕色，但只會影響子元素自己產生的線條。",
+      "若要兩段不同顏色的線，請移除父元素的底線，再分別為兩段文字畫底線。若只需在指標停留時改變整條線的顏色，就更新畫出這條線的元素。"
+    ],
+    "cn": [
+      "让内层单词有自己的颜色",
+      "示例中，标题的下划线经过 four 时仍为蓝绿色。内层 `em` 的字母是棕色。它自己的 `text-decoration-color` 也可以是棕色，但只会影响子元素自己生成的线条。",
+      "如果要两段不同颜色的线，请移除父元素的下划线，再分别给两段文字画下划线。如果只需要在指针悬停时改变整条线的颜色，就更新画出这条线的元素。"
+    ],
+    "ja": [
+      "内側の単語の色を変える",
+      "この例で見出しの下線は four の下でも青緑のままです。入れ子の `em` の文字は茶色です。その `text-decoration-color` も茶色にできますが、効くのは子が自分で引く線だけです。",
+      "下線を 2 色にするなら親の下線を外し、各部分に別々に引きます。ホバー時に線全体の色だけを変える場合は線を引いている要素を更新します。"
+    ],
+    "ko": [
+      "안쪽 단어에 별도 색 지정하기",
+      "이 예제에서 제목의 밑줄은 four 아래에서도 청록색입니다. 중첩된 `em`의 글자는 갈색입니다. 이 요소의 `text-decoration-color`도 갈색일 수 있지만 자식이 직접 만든 선에만 적용됩니다.",
+      "밑줄을 두 색으로 나누려면 부모의 밑줄을 없애고 각 구절에 따로 밑줄을 긋습니다. 포인터를 올렸을 때 선 전체의 색만 바꾸려면 선을 그리는 요소를 변경합니다."
+    ],
+    "th": [
+      "กำหนดสีให้คำด้านใน",
+      "ในตัวอย่างนี้เส้นใต้หัวข้อยังเป็นสีเขียวอมฟ้าเมื่อผ่านคำว่า four ตัวอักษรใน `em` ที่ซ้อนอยู่เป็นสีน้ำตาล ค่า `text-decoration-color` ขององค์ประกอบลูกอาจเป็นสีน้ำตาลด้วย แต่มีผลเฉพาะเส้นที่ลูกวาดเอง",
+      "หากต้องการเส้นสองสี ให้เอาเส้นใต้ของแม่ออกแล้วขีดเส้นใต้แต่ละวลีแยกกัน ถ้าต้องการเพียงเปลี่ยนสีทั้งเส้นเมื่อวางตัวชี้ ให้ปรับองค์ประกอบที่วาดเส้น"
+    ],
+    "css": ".chapter {\n  color: #18334c;\n  background: white;\n  text-decoration: underline 3px teal;\n}\n\n.chapter em {\n  color: #91430f;\n  text-decoration-color: currentColor;\n}",
+    "html": "<h3 class=\"chapter\">Chapter <em>four</em></h3>"
+  },
+  {
+    "id": "reading-schemes",
+    "en": [
+      "Keep a link visible in both color schemes",
+      "The link uses the same text color as the sentence. Its underline helps readers spot it. A fixed `#174d70` line has a contrast ratio of about 9 to 1 on white. On `#13293d` it drops to 1.65 to 1.",
+      "Set `color-scheme` on `.reading` to `light` and then `dark`. The second color in `light-dark()` gives the underline about 9.4 to 1 against the dark background. If the browser skips that function, the earlier `text-decoration` still draws a line in the text color. Press `Tab` to check that the focus ring clears the line."
+    ],
+    "tw": [
+      "兩種配色下都看得見連結",
+      "連結與句子同色，讀者靠底線找出連結。若固定用 `#174d70` 畫線，在白底上的對比度約為 9 比 1，換成 `#13293d` 背景就降到 1.65 比 1。",
+      "將 `.reading` 的 `color-scheme` 先設為 `light`，再改成 `dark`。`light-dark()` 的第二個顏色讓底線與深色背景的對比度達到約 9.4 比 1。即使瀏覽器略過這個函式，前面的 `text-decoration` 仍會用文字顏色畫線。按 `Tab`，檢查焦點框是否避開底線。"
+    ],
+    "cn": [
+      "让链接在两种配色下都清晰可见",
+      "链接与句子同色，读者靠下划线找到链接。如果固定用 `#174d70` 画线，在白底上的对比度约为 9 比 1，换成 `#13293d` 背景就降到了 1.65 比 1。",
+      "把 `.reading` 的 `color-scheme` 先设为 `light`，再改为 `dark`。`light-dark()` 的第二个颜色让下划线与深色背景的对比度达到约 9.4 比 1。即使浏览器忽略这个函数，前面的 `text-decoration` 仍会用文字颜色画线。按 `Tab`，检查焦点框有没有挡住下划线。"
+    ],
+    "ja": [
+      "明るい背景でも暗い背景でもリンクを見つけやすくする",
+      "リンクの文字色は本文と同じで、下線がリンクを見つける手がかりです。線を `#174d70` に固定すると、白い背景とのコントラスト比は約 9 対 1 ですが、背景を `#13293d` にすると 1.65 対 1 まで下がります。",
+      "`.reading` の `color-scheme` を `light` にしてから `dark` に切り替えます。`light-dark()` の 2 色目を使うと、下線と暗い背景のコントラスト比は約 9.4 対 1 になります。この関数をブラウザーが無視しても、先に指定した `text-decoration` で文字色の下線が引かれます。`Tab` を押してフォーカス枠が下線に重ならないか確かめます。"
+    ],
+    "ko": [
+      "두 가지 색상 모드에서 링크 구별하기",
+      "링크와 본문의 글자색이 같아서 밑줄이 링크를 찾는 단서가 됩니다. 밑줄을 `#174d70`으로 고정하면 흰 배경에서는 명암비가 약 9 대 1이지만 `#13293d` 배경에서는 1.65 대 1로 떨어집니다.",
+      "`.reading`의 `color-scheme`을 `light`에서 `dark`로 바꿔 봅니다. `light-dark()`의 두 번째 색을 쓰면 밑줄과 어두운 배경의 명암비가 약 9.4 대 1이 됩니다. 브라우저가 이 함수를 무시해도 앞서 지정한 `text-decoration`으로 글자색 밑줄을 그립니다. `Tab`을 눌러 포커스 외곽선이 밑줄과 겹치지 않는지 확인합니다."
+    ],
+    "th": [
+      "ให้เห็นลิงก์ชัดทั้งสองโหมดสี",
+      "ลิงก์ใช้สีตัวอักษรเดียวกับข้อความรอบข้าง ผู้อ่านจึงอาศัยเส้นใต้ในการหาลิงก์ ถ้าใช้ `#174d70` วาดเส้นทั้งสองโหมด อัตราส่วนคอนทราสต์บนพื้นขาวจะอยู่ที่ประมาณ 9 ต่อ 1 แต่บนพื้น `#13293d` จะลดเหลือ 1.65 ต่อ 1",
+      "ลองตั้ง `color-scheme` ของ `.reading` เป็น `light` แล้วเปลี่ยนเป็น `dark` สีที่สองใน `light-dark()` ทำให้เส้นใต้ตัดกับพื้นเข้มในอัตราส่วนประมาณ 9.4 ต่อ 1 หากเบราว์เซอร์ข้ามฟังก์ชันนี้ `text-decoration` ที่กำหนดไว้ก่อนก็ยังวาดเส้นด้วยสีตัวอักษร กด `Tab` แล้วตรวจว่ากรอบโฟกัสไม่ทับเส้นใต้"
+    ],
+    "css": ".reading {\n  color-scheme: light dark;\n  color: CanvasText;\n  background: Canvas;\n  color: light-dark(#13293d, white);\n  background: light-dark(white, #13293d);\n  padding: 12px;\n  line-height: 2;\n}\n\n.reading a {\n  color: inherit;\n  margin-inline-start: 6px;\n  outline-offset: 5px;\n  text-decoration: underline 2px;\n  text-underline-offset: 4px;\n  text-decoration-color: light-dark(#174d70, #72e0ce);\n}",
+    "html": "<div class=\"reading\">\n  See <a tabindex=\"0\" href=\"#notes\">field notes</a>\n  <p id=\"notes\">Check the trail at dawn.</p>\n</div>",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark"
+  }
+]

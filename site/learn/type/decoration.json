@@ -16,32 +16,32 @@
       "text-decoration-style"
     ],
     "en": [
-      "Use the shorthand to choose which line to draw, how it looks and what color it uses in one declaration.",
+      "Set the line, pattern, color and thickness of a text decoration together. The underline’s position and offset are independent.",
       "Underline the misspelling with a crimson wave. Only the marked word gets the decoration, and its letters retain their original color.",
       "A later shorthand can reset a custom thickness. Specify the thickness afterward when it must survive."
     ],
     "tw": [
-      "用簡寫在一條宣告中指定裝飾線的位置、樣式和顏色。",
+      "一次設定文字裝飾的線條類型、圖案、顏色與粗細。底線的位置與偏移量分開設定。",
       "替拼錯的字加上深紅色波浪底線。只有標記的單字有裝飾，文字顏色不變。",
       "後面的簡寫可能重設自訂粗細。需要保留時，請在簡寫後指定粗細。"
     ],
     "ja": [
-      "一括指定で装飾線の位置、形、色をまとめて決めます。",
+      "文字の装飾線の種類、模様、色、太さをまとめて指定します。下線の位置とオフセットは個別に指定します。",
       "つづりを誤った単語に深紅の波線を引きます。選んだ単語だけが装飾され、文字の色は変わりません。",
       "後の一括指定で太さがリセットされる場合があります。太さはその後に指定します。"
     ],
     "cn": [
-      "用简写在一条声明里设置装饰线的位置、样式和颜色。",
+      "一次设置文字装饰的线条类型、图案、颜色和粗细。下划线的位置和偏移量单独设置。",
       "给拼错的单词添加深红色波浪下划线。只有标记的单词带装饰，文字颜色保持不变。",
       "后续简写可能重置自定义粗细。要保留线宽，请在简写之后设置。"
     ],
     "ko": [
-      "단축 속성 하나로 장식선의 위치와 모양, 색을 정합니다.",
+      "텍스트 장식선의 종류와 무늬, 색, 두께를 함께 지정합니다. 밑줄의 위치와 오프셋은 별도로 설정합니다.",
       "철자가 틀린 단어에 진홍색 물결 밑줄을 긋습니다. 표시한 단어만 꾸며지고 글자색은 유지됩니다.",
       "나중에 쓴 단축 속성이 선 굵기를 초기화할 수 있습니다. 굵기는 그 뒤에 지정합니다."
     ],
     "th": [
-      "ใช้รูปย่อกำหนดตำแหน่ง รูปแบบ และสีเส้นตกแต่งในการประกาศเดียว",
+      "กำหนดชนิดเส้น ลวดลาย สี และความหนาของเส้นตกแต่งข้อความพร้อมกัน ตำแหน่งและระยะเยื้องของเส้นใต้กำหนดแยกได้",
       "เพิ่มเส้นหยักสีแดงเข้มใต้คำที่สะกดผิด เฉพาะคำที่เลือกมีเส้นตกแต่งและตัวอักษรยังสีเดิม",
       "รูปย่อที่ตามมาอาจล้างค่าความหนา กำหนดความหนาหลังรูปย่อหากต้องการคงไว้"
     ]
@@ -64,32 +64,32 @@
       "text-decoration-thickness"
     ],
     "en": [
-      "Choose a decoration line to mark a previous price while leaving the replacement untouched.",
+      "Choose which lines to draw under, over or through a run of text. Several lines can share one declaration.",
       "Apply line-through to 48. A line crosses those digits, while the new price 36 sits outside the decorated span.",
       "A child cannot erase a line drawn by its parent with none. Keep only the old amount inside the decorated element."
     ],
     "tw": [
-      "選擇刪除線標記舊價格，讓新價格維持原樣。",
+      "選擇要在一段文字的下方、上方或中間畫哪些線。一個宣告可同時指定多條線。",
       "替 48 套用 line-through。線條穿過這兩個數字，新價格 36 在裝飾範圍外。",
       "子元素使用 none 無法消除父元素繪製的線條。請只把舊金額放在加線的元素內。"
     ],
     "ja": [
-      "取り消し線で旧価格だけを示し、新価格はそのままにできます。",
+      "文字列の下、上、中央に引く線を選びます。1 つの宣言で複数の線を指定できます。",
       "48 に line-through を指定します。二桁の数字に線が付き、外側の新価格 36 には付きません。",
       "子の none では親が引いた線を消せません。対象の要素には旧価格だけを入れます。"
     ],
     "cn": [
-      "用删除线标记原价，同时保留新价格的显示效果。",
+      "选择要在一段文字的下方、上方或中间画哪些线。一个声明可以同时指定多条线。",
       "给 48 设置 line-through。线条穿过这两个数字，新价格 36 在装饰范围之外。",
       "子元素设置 none 无法消除父元素画的线。请只把原价放进带装饰的元素。"
     ],
     "ko": [
-      "취소선으로 이전 가격만 표시하고 새 가격은 그대로 둡니다.",
+      "텍스트 아래, 위 또는 가운데에 그릴 선을 고릅니다. 한 선언에 여러 선을 지정할 수 있습니다.",
       "48에 line-through를 적용하면 두 숫자에 선이 그어지고 바깥의 새 가격 36에는 선이 없습니다.",
       "자식의 none은 부모가 그린 선을 지울 수 없습니다. 장식할 요소에는 이전 가격만 넣습니다."
     ],
     "th": [
-      "ใช้เส้นขีดฆ่าราคาเดิมโดยคงราคาใหม่ไว้ตามปกติ",
+      "เลือกว่าจะขีดเส้นใต้ เหนือ หรือผ่านกลางข้อความช่วงใดช่วงหนึ่ง กำหนดหลายเส้นในการประกาศเดียวได้",
       "กำหนด line-through ให้ 48 เส้นจะพาดตัวเลขสองตัวนี้ ส่วนราคาใหม่ 36 อยู่ข้างนอกจึงไม่มีเส้น",
       "ค่า none ที่องค์ประกอบลูกลบเส้นจากแม่ไม่ได้ ใส่เฉพาะราคาเดิมในองค์ประกอบที่ขีดเส้น"
     ]
@@ -229,12 +229,12 @@
     ],
     "ko": [
       "장식선 굵기를 em으로 지정하면 각 제목의 글자 크기에 비례합니다.",
-      "0.15em에서 32px 글자는 4.8px, 16px 글자는 2.4px를 요청합니다. 그릴 때 반올림될 수 있습니다.",
+      "0.15em을 선택하면 글자 크기가 32px일 때 밑줄 두께는 4.8px, 16px일 때는 2.4px로 계산됩니다. 그릴 때 반올림될 수 있습니다.",
       "같은 굵기를 유지하려면 픽셀 단위를 사용합니다."
     ],
     "th": [
       "ความหนาแบบ em ทำให้เส้นตกแต่งปรับตามสัดส่วนขนาดหัวเรื่องแต่ละระดับ",
-      "เลือก 0.15em ป้ายขนาด 32px จะขอเส้นหนา 4.8px ส่วนป้าย 16px จะขอ 2.4px ระบบอาจปัดเศษตอนวาด",
+      "เลือก 0.15em ป้ายตัวอักษรขนาด 32px จะได้ความหนาเส้น 4.8px ส่วนป้าย 16px จะได้ 2.4px ระบบอาจปัดเศษตอนวาด",
       "ใช้หน่วยพิกเซลหากต้องการเส้นหนาเท่ากันทั้งสองป้าย"
     ]
   },
@@ -295,7 +295,7 @@
     "before": "auto",
     "after": "none",
     "classes": "(text-decoration-skip-ink:none)",
-    "html": "<span class=\"sample\">gypsy</span>",
+    "html": "<span class=\"sample\">glyph</span>",
     "css": "span { text-decoration-line:underline; text-decoration-color:#d55b38; text-decoration-thickness:2px; font-size:48px; }",
     "related": [
       "text-underline-offset",
@@ -323,7 +323,7 @@
     ],
     "ko": [
       "글자와 밑줄이 교차하는 곳에서 선을 끊을 수 있습니다. 아래로 뻗는 획에서 차이가 뚜렷합니다.",
-      "g, y, p 아래를 봅니다. none에서는 기준선 아래 획에도 색 선이 이어집니다.",
+      "g, y, p 아래를 봅니다. none에서는 기준선 아래로 뻗은 획에도 주황색 밑줄이 이어집니다.",
       "선을 끊지 않고 글자를 피하려면 밑줄을 아래로 옮깁니다."
     ],
     "th": [
@@ -342,7 +342,7 @@
     "before": "auto",
     "after": "under",
     "classes": "(text-underline-position:under)",
-    "html": "<div class=\"sample\">Type gyp</div>",
+    "html": "<div class=\"sample\">typing</div>",
     "css": "div { text-decoration-line:underline; text-decoration-skip-ink:none; font:40px/2 serif; }",
     "related": [
       "text-underline-offset",
@@ -350,32 +350,32 @@
     ],
     "en": [
       "An underline can follow the alphabetic baseline or sit beneath the text’s lower extent. Use under to clear descending letters.",
-      "Watch the rule beneath gyp. Switching to under places it below the descending strokes, even with ink skipping disabled.",
+      "Watch the line beneath `typing`. Switching to under places it below the descending strokes, even with ink skipping disabled.",
       "The browser may already choose a low position in auto. Use an offset for finer adjustment."
     ],
     "tw": [
       "底線可依字母基線定位，也能用 under 放在文字下緣以避開下伸筆畫。",
-      "觀察 gyp 下方。即使關閉底線避讓，切到 under 後，線也會移到下伸筆畫下方。",
+      "觀察 `typing` 下方的線條。即使關閉底線避讓，切到 under 後，線也會移到下伸筆畫下方。",
       "auto 可能已選用較低的位置。細部調整可用底線偏移量。"
     ],
     "ja": [
       "下線は欧文のベースライン付近にも、under で文字の下端より下にも置けます。",
-      "gyp の下を見ます。線を途切れさせない設定でも under なら下に伸びる部分の下に線を引けます。",
+      "`typing` の下を見ます。線を途切れさせない設定でも under なら下に伸びる部分の下に線を引けます。",
       "auto でも低い位置が選ばれる場合があります。微調整にはオフセットを使います。"
     ],
     "cn": [
       "下划线可以沿字母基线定位，也可以用 under 放到文字底部，避开下伸笔画。",
-      "观察 gyp 下方。即使关闭下划线避让，切到 under 后线条也会落在下伸笔画下面。",
+      "观察 `typing` 下方的线条。即使关闭下划线避让，切到 under 后线条也会落在下伸笔画下面。",
       "auto 可能已经采用较低的位置。需要微调时请用下划线偏移量。"
     ],
     "ko": [
       "밑줄을 알파벳 기준선 근처에 놓거나 under로 글자 아래쪽에 놓아 내려오는 획을 피합니다.",
-      "gyp 아래를 봅니다. 선 건너뛰기를 꺼도 under에서는 내려온 획 밑에 선이 놓입니다.",
+      "`typing` 아래를 봅니다. 선 건너뛰기를 꺼도 under에서는 내려온 획 밑에 선이 놓입니다.",
       "auto가 이미 낮은 위치를 선택할 수 있습니다. 미세 조정에는 오프셋을 사용합니다."
     ],
     "th": [
       "เส้นใต้อาจอยู่ใกล้เส้นฐานอักษรละตินหรือใช้ under เพื่อวางต่ำกว่าส่วนห้อยของตัวอักษร",
-      "ดูเส้นใต้ gyp เมื่อใช้ under เส้นจะอยู่ใต้ส่วนห้อยแม้ปิดการเว้นช่วงเส้นแล้ว",
+      "ดูเส้นใต้ `typing` เมื่อใช้ under เส้นจะอยู่ใต้ส่วนห้อยแม้ปิดการเว้นช่วงเส้นแล้ว",
       "ค่า auto อาจเลือกตำแหน่งต่ำอยู่แล้ว ใช้ระยะชดเชยเพื่อปรับละเอียด"
     ]
   }

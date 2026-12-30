@@ -5,7 +5,9 @@
       "1",
       "1.6",
       "normal",
-      "24px"
+      "24px",
+      "160%",
+      "1.6em"
     ],
     "before": "1",
     "after": "1.6",
@@ -14,37 +16,38 @@
     "css": "div { font-size:24px; } small { display:block; font-size:15px; border-top:1px dotted #8191a3; }",
     "related": [
       "font-size",
-      "vertical-align"
+      "vertical-align",
+      "line-height-inheritance"
     ],
     "en": [
-      "A unitless line height multiplies each element’s own font size. This keeps related text sizes in proportion.",
+      "The line-height property sets the space a line of text requests. A unitless number scales that space with each element’s own font size.",
       "Set 1.6 and inspect the 15px gate label. Its line becomes 24px high while the 24px heading gets 38.4px.",
-      "An inherited length stays fixed. A length chosen for small text can squeeze larger descendants together."
+      "If one line is taller than expected, inspect the size and alignment of images or badges inside it before changing the whole paragraph."
     ],
     "tw": [
-      "無單位行高會乘上各元素自己的字級，讓不同大小的文字維持比例。",
+      "line-height 設定一行文字需要的空間。使用無單位數字時，這個空間會隨每個元素自己的字級等比例調整。",
       "切到 1.6。15px 的登船口標籤行高為 24px，24px 標題的行高則為 38.4px。",
-      "繼承的長度值固定不變。為小字設定的長度可能擠壓內層大字。"
+      "若有一行特別高，請先檢查其中圖片或徽章的尺寸與對齊方式，再調整整段文字。"
     ],
     "ja": [
-      "単位のない行高は各要素の文字サイズに掛けるため、文字の大きさに比例します。",
+      "line-height は文字の行が必要とする空間を指定します。単位のない数値なら要素ごとのフォントサイズに比例します。",
       "1.6 にすると 15px の案内は行高 24px、24px の見出しは 38.4px になります。",
-      "長さを継承すると値は固定されます。小さな文字用の行高では大きな文字が詰まる場合があります。"
+      "1 行だけ高い場合は、段落全体を変える前に行内の画像やバッジのサイズと配置を確認します。"
     ],
     "cn": [
-      "无单位行高会乘以每个元素自身的字号，让大小不同的文字保持比例。",
+      "line-height 设置一行文字需要的空间。使用无单位数字时，这个空间会随每个元素自己的字号等比例调整。",
       "切到 1.6。15px 的登船口标签行高为 24px，24px 标题的行高为 38.4px。",
-      "继承的长度值保持不变。给小字设置的长度可能让后代的大字过于拥挤。"
+      "如果有一行特别高，请先检查其中图片或徽标的尺寸和对齐方式，再调整整段文字。"
     ],
     "ko": [
-      "단위 없는 줄 높이는 각 요소의 글자 크기에 곱해져 크기에 비례합니다.",
+      "line-height는 텍스트 한 줄이 요청하는 공간을 정합니다. 단위 없는 숫자는 각 요소의 글자 크기에 비례해 그 공간을 조절합니다.",
       "1.6으로 바꾸면 15px 탑승구 표시는 줄 높이가 24px, 24px 제목은 38.4px가 됩니다.",
-      "길이를 상속하면 값이 고정됩니다. 작은 글자에 맞춘 길이는 큰 하위 글자의 줄을 좁힐 수 있습니다."
+      "한 줄만 예상보다 높다면 문단 전체를 바꾸기 전에 줄 안의 이미지나 배지 크기와 정렬을 확인하세요."
     ],
     "th": [
-      "ความสูงบรรทัดแบบไม่มีหน่วยจะคูณกับขนาดตัวอักษรของแต่ละองค์ประกอบเพื่อรักษาสัดส่วน",
+      "line-height กำหนดพื้นที่ที่ข้อความหนึ่งบรรทัดต้องการ ตัวเลขไม่มีหน่วยจะปรับพื้นที่นี้ตามสัดส่วนขนาดฟอนต์ของแต่ละองค์ประกอบ",
       "ตั้งเป็น 1.6 ป้ายขนาด 15px จะมีบรรทัดสูง 24px ส่วนหัวเรื่องขนาด 24px จะได้ 38.4px",
-      "ความยาวที่สืบทอดจะคงที่ ค่าที่เหมาะกับตัวเล็กอาจเบียดตัวใหญ่ด้านใน"
+      "หากบรรทัดหนึ่งสูงเกินคาด ให้ตรวจขนาดและการจัดแนวภาพหรือป้ายภายในก่อนเปลี่ยนทั้งย่อหน้า"
     ]
   },
   {
@@ -132,7 +135,7 @@
     ],
     "ko": [
       "단어 간격은 공백 같은 구분자의 너비를 늘립니다. 단어 안의 자간을 유지할 때 사용합니다.",
-      "East, Sea, Bay 사이에 12px를 더하면 두 공백만 넓어집니다.",
+      "East, Sea, Bay 사이에 12px을 더하면 두 공백만 넓어집니다.",
       "공백으로 단어를 구분하지 않는 언어에서는 차이가 작을 수 있으므로 실제 번역문으로 확인합니다."
     ],
     "th": [
@@ -160,32 +163,32 @@
     "en": [
       "Indent the first formatted line of a paragraph without shifting all its lines away from the margin.",
       "Switch to 2em. The first word moves away from the guide, and the next line begins back at the guide.",
-      "For a uniform inset on every line, use padding-inline-start. Percentage indents depend on the containing block’s width in horizontal writing."
+      "For a uniform inset on every line, use `padding-inline-start`. Check the paragraph’s own content width when a percentage indent looks too small."
     ],
     "tw": [
       "段落縮排可讓首行內縮，其餘各行仍靠齊邊界。",
       "切到 2em，開頭的 The 離參考線更遠，換行後的文字又回到線旁。",
-      "每行都要內縮時可用 padding-inline-start。橫書的百分比縮排以包含區塊的寬度為準。"
+      "若每行都要內縮相同距離，請用 `padding-inline-start`。百分比縮排太小時，檢查段落本身的內容寬度。"
     ],
     "ja": [
       "段落の先頭行だけを字下げし、ほかの行は端に揃えられます。",
       "2em にすると冒頭の The が目印の線から離れ、折り返した文字は線の位置に戻ります。",
-      "全行を下げるには padding-inline-start を使います。横書きでの割合指定は包含ブロックの幅が基準です。"
+      "すべての行を同じだけ下げるには `padding-inline-start` を使います。パーセント指定の字下げが小さすぎるときは段落自体の内容幅を確認してください。"
     ],
     "cn": [
       "段落缩进可让首行向内移动，其余各行仍与边界对齐。",
       "切换为 2em，开头的 The 远离参考线，换行后的文字回到线旁。",
-      "每行都要内缩时使用 padding-inline-start。横排时百分比缩进以包含块宽度为基准。"
+      "如果每行都要缩进相同距离，请用 `padding-inline-start`。百分比缩进太小时，检查段落本身的内容宽度。"
     ],
     "ko": [
       "문단의 첫 줄만 들여쓰고 나머지 줄은 가장자리에 맞출 수 있습니다.",
       "2em으로 바꾸면 첫 단어 The가 기준선에서 멀어지고 다음 줄은 다시 선에 붙습니다.",
-      "모든 줄을 들여쓰려면 padding-inline-start를 사용합니다. 가로쓰기에서 백분율의 기준은 컨테이닝 블록의 너비입니다."
+      "모든 줄을 같은 거리만큼 들여 쓰려면 `padding-inline-start`를 사용합니다. 백분율로 지정한 들여쓰기가 너무 작으면 문단 자체의 콘텐츠 너비를 확인합니다."
     ],
     "th": [
       "เยื้องบรรทัดแรกของย่อหน้าโดยให้บรรทัดอื่นยังชิดขอบ",
       "เปลี่ยนเป็น 2em คำแรก The จะห่างจากเส้นอ้างอิง แต่ข้อความที่ขึ้นบรรทัดใหม่จะกลับมาชิดเส้น",
-      "ใช้ padding-inline-start หากต้องการเยื้องทุกบรรทัด ในแนวนอนค่าเปอร์เซ็นต์อิงความกว้างของบล็อกที่ครอบอยู่"
+      "ถ้าต้องการเยื้องทุกบรรทัดเท่ากัน ให้ใช้ `padding-inline-start` เมื่อระยะเยื้องแบบเปอร์เซ็นต์น้อยเกินไป ให้ตรวจความกว้างของเนื้อหาในย่อหน้านั้นเอง"
     ]
   },
   {
@@ -231,7 +234,7 @@
       "좁은 블록 자체를 가운데 놓으려면 인라인 방향 여백을 auto로 설정합니다."
     ],
     "th": [
-      "จัดเนื้อหาในแต่ละบรรทัดของบล็อกให้มีจุดกึ่งกลางเดียวกันแม้ความยาวต่างกัน",
+      "กำหนดการจัดแนวเนื้อหาอินไลน์ในแต่ละบรรทัดของบล็อก แม้แต่ละบรรทัดยาวไม่เท่ากันก็จัดให้มีจุดกึ่งกลางตรงกันได้",
       "จัดหมายเลขชานชาลาและปลายทางกึ่งกลาง แต่ละบรรทัดเลื่อนตามความกว้างของตนโดยกรอบอยู่ที่เดิม",
       "หากต้องการจัดบล็อกแคบให้อยู่กึ่งกลาง ให้ตั้งระยะขอบนอกในแนวอินไลน์เป็น auto"
     ]
@@ -248,7 +251,7 @@
     "after": "end",
     "classes": "(text-align-last:end)",
     "html": "<p class=\"sample\">A quiet path runs along the river bank.</p>",
-    "css": "p { width:17ch; text-align:justify; line-height:1.6; border-inline:1px dashed #879cbc; }",
+    "css": "p { width:12ch; text-align:justify; line-height:1.6; border-inline:1px dashed #879cbc; }",
     "related": [
       "text-align",
       "direction"
@@ -302,32 +305,32 @@
       "align-items"
     ],
     "en": [
-      "Vertical alignment places an inline box relative to its line. Middle uses the parent’s baseline plus half its x-height.",
+      "The `vertical-align` property positions an inline-level box in a line or aligns a table cell’s content within its row. The meaning of `middle` depends on which box you style.",
       "Watch the green dot drop as its center replaces its bottom edge as the point of comparison with the text.",
       "This technique needs an inline-level box here. A flex item uses align-self for individual cross-axis placement."
     ],
     "tw": [
-      "垂直對齊可調整行內盒的位置。middle 的基準是父元素的基線加上小寫 x 高度的一半。",
+      "`vertical-align` 能調整行內層級盒子在行中的位置，或對齊表格同一列的儲存格內容。`middle` 的意義取決於設定在哪一種盒子上。",
       "觀察綠點往下移動，與文字對齊的參照從底邊變成圓心。",
       "這裡需要行內層級的盒子。Flex 項目要單獨調整交錯軸位置可用 align-self。"
     ],
     "ja": [
-      "行内のボックスの位置を調整します。middle の基準は親のベースラインに小文字 x の高さの半分を足した位置です。",
+      "`vertical-align` は行内でインラインレベルのボックスを配置したり、表の行の中でセルの内容を揃えたりします。`middle` の意味は指定先のボックスによって変わります。",
       "緑の点が下がり、文字と揃える基準が下端から中心に移ります。",
       "この例ではインラインレベルのボックスが必要です。Flex アイテムの交差軸には align-self を使います。"
     ],
     "cn": [
-      "垂直对齐控制行内盒的位置。middle 的基准是父元素的基线加上小写 x 高度的一半。",
+      "`vertical-align` 能调整行内级盒子在行中的位置，或对齐表格同一行的单元格内容。`middle` 的含义取决于设置在哪一种盒子上。",
       "观察绿点下移，和文字对齐的参照从底边变成圆心。",
       "这里需要行内级盒子。要单独调整 Flex 项在交叉轴上的位置，请用 align-self。"
     ],
     "ko": [
-      "줄 안에서 인라인 상자의 위치를 조절합니다. middle의 기준은 부모 기준선에서 소문자 x 높이의 절반만큼 위입니다.",
+      "`vertical-align`은 줄 안에서 인라인 수준 상자의 위치를 정하거나 표의 행 안에서 셀 내용을 정렬합니다. 어떤 상자에 지정하는지에 따라 `middle`의 의미가 달라집니다.",
       "초록색 점이 내려가며 글자와 맞추는 기준이 아래쪽에서 중심으로 바뀝니다.",
       "여기서는 인라인 수준 상자가 필요합니다. 개별 Flex 항목의 교차축 위치에는 align-self를 사용합니다."
     ],
     "th": [
-      "ปรับตำแหน่งกล่องในบรรทัด ค่า middle อ้างอิงเส้นฐานขององค์ประกอบแม่บวกครึ่งหนึ่งของความสูงตัว x เล็ก",
+      "`vertical-align` กำหนดตำแหน่งของกล่องระดับอินไลน์ในบรรทัด หรือจัดเนื้อหาของเซลล์ภายในแถวตาราง ความหมายของ `middle` ขึ้นอยู่กับชนิดของกล่องที่กำหนดค่า",
       "จุดสีเขียวเลื่อนลงเมื่อจุดอ้างอิงเทียบกับข้อความเปลี่ยนจากขอบล่างเป็นจุดศูนย์กลาง",
       "ตัวอย่างนี้ต้องใช้กล่องระดับอินไลน์ สำหรับตำแหน่งตามแกนขวางของรายการ Flex เดี่ยวให้ใช้ align-self"
     ]

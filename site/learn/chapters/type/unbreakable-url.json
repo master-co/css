@@ -1,0 +1,184 @@
+[
+  {
+    "id": "inspect-columns",
+    "en": [
+      "Measure both columns before changing the link",
+      "Open the grid inspector and look at the numbers beside the tracks. The container is 200 pixels wide. If the URL label uses about 32 pixels, the eight-pixel gap leaves about 160 for the address. Yet the second track can be about 278 pixels wide in this example. That is enough to hold the entire address in one line in the sample font.",
+      "A quick way to locate the cause is to replace the address temporarily with a short word. If the grid fits again, restore the real address and apply `wrap-anywhere` to the code element. Watch the width of the second track fall and the height of the row rise. You have changed an input to the grid’s size calculation without touching the column definition."
+    ],
+    "tw": [
+      "改連結前，先量兩欄的寬度",
+      "開啟網格檢查器，查看軌道旁的數字。容器寬 200 像素。若 URL 標籤約占 32 像素，再扣掉八像素間隔，網址約剩 160 像素可用。但範例中的第二條軌道可能寬達約 278 像素。以範例字型來說，足以讓整串網址排在同一行。",
+      "快速找出原因的方法，是暫時用一個短字取代網址。若網格又放得下，請還原真實網址，並將 `wrap-anywhere` 套用到 code 元素。觀察第二條軌道變窄，列高跟著增加。欄位定義維持原樣，你改動的是網格計算尺寸所用的資料。"
+    ],
+    "cn": [
+      "改链接前，先量两列的宽度",
+      "打开网格检查器，查看轨道旁的数字。容器宽 200 像素。如果 URL 标签约占 32 像素，再减去八像素的间距，网址约剩 160 像素可用。但示例中的第二条轨道可能宽达约 278 像素。用示例字体显示，足以让整串网址排在同一行。",
+      "快速定位原因的方法是暂时用一个短词替换网址。如果网格又放得下，请恢复真实网址，把 `wrap-anywhere` 应用到 code 元素。观察第二条轨道变窄，行高随之增加。列定义保持原样，你改动的是网格计算尺寸时用到的数据。"
+    ],
+    "ja": [
+      "リンクを変える前に両方の列を測る",
+      "グリッドの検査ツールでトラックの横の数値を確認します。コンテナーの幅は 200 ピクセルです。URL のラベルが約 32 ピクセルなら、間隔の 8 ピクセルを引くとアドレス用に約 160 ピクセル残ります。ところがこの例の 2 列目は約 278 ピクセルにもなります。例のフォントでアドレス全体を 1 行に置ける幅です。",
+      "原因を絞るため、一時的にアドレスを短い単語に置き換えます。グリッドが収まるなら元のアドレスに戻し、code 要素に `wrap-anywhere` を指定します。2 列目の幅が縮まり、行が高くなる様子を見てください。列の定義には触れず、グリッドがサイズ計算に使う情報を変えています。"
+    ],
+    "ko": [
+      "링크를 바꾸기 전에 두 열 측정하기",
+      "그리드 검사기에서 트랙 옆의 숫자를 확인합니다. 컨테이너 너비는 200픽셀입니다. URL 레이블에 약 32픽셀이 필요하다면 간격 8픽셀을 빼고 주소에 약 160픽셀이 남습니다. 그런데 예제의 둘째 트랙은 약 278픽셀까지 넓어질 수 있습니다. 예제 글꼴로 주소 전체가 한 줄에 들어갈 너비입니다.",
+      "원인을 빨리 찾으려면 주소를 잠시 짧은 단어로 바꿔 보세요. 그리드가 다시 들어맞으면 실제 주소를 복원하고 code 요소에 `wrap-anywhere`를 적용합니다. 둘째 트랙의 너비는 줄고 행의 높이는 늘어나는지 보세요. 열 정의는 그대로 두고 그리드 크기 계산에 쓰이는 정보를 바꾼 것입니다."
+    ],
+    "th": [
+      "วัดทั้งสองคอลัมน์ก่อนเปลี่ยนลิงก์",
+      "เปิดตัวตรวจสอบกริดแล้วดูตัวเลขข้างแทร็ก คอนเทนเนอร์กว้าง 200 พิกเซล ถ้าป้าย URL ใช้ประมาณ 32 พิกเซล เมื่อหักช่องว่างแปดพิกเซลจะเหลือให้ที่อยู่ราว 160 พิกเซล แต่แทร็กที่สองในตัวอย่างอาจกว้างประมาณ 278 พิกเซล พอใส่ที่อยู่ทั้งหมดในบรรทัดเดียวด้วยฟอนต์ตัวอย่าง",
+      "วิธีหาสาเหตุอย่างรวดเร็วคือแทนที่อยู่ด้วยคำสั้น ๆ ชั่วคราว ถ้ากริดกลับมาพอดี ให้คืนที่อยู่จริงแล้วใช้ `wrap-anywhere` กับองค์ประกอบ code สังเกตว่าความกว้างของแทร็กที่สองลดลงและความสูงของแถวเพิ่มขึ้น คุณเปลี่ยนข้อมูลที่กริดใช้คำนวณขนาดโดยไม่แตะการกำหนดคอลัมน์"
+    ]
+  },
+  {
+    "id": "track-minimum",
+    "en": [
+      "Why a flexible column can demand extra space",
+      "The second column is `1fr`. Written on its own, that track size has an automatic minimum, like `minmax(auto, 1fr)`. The address occupies that one track. Its own overflow is visible and it has no explicit minimum, so its content can set a floor for the track.",
+      "The grid needs to estimate how narrow the content can get before it assigns the track its final size. The emergency breaks offered by `break-word` do not count toward that estimate. A long run of letters without spaces can therefore claim the width it needs to stay intact. If the track gets that width, the emergency never arrives. Changing to `anywhere` makes those breaks count during the estimate."
+    ],
+    "tw": [
+      "彈性欄位為何會要求更多空間？",
+      "第二欄設成 `1fr`。單獨使用時，這種軌道尺寸有自動最小值，類似 `minmax(auto, 1fr)`。網址只占這一條軌道，本身的溢位可見，也沒明確設定最小尺寸，因此內容可決定軌道寬度的下限。",
+      "網格在分配最終軌道尺寸前，得先估計內容能縮到多窄。`break-word` 提供的緊急斷點不列入這次估計。沒有空格的一長串字母就可能要求足以保持完整的寬度。一旦軌道拿到這個寬度，就不再需要緊急斷行。換成 `anywhere`，估算時就會把這些斷點算進去。"
+    ],
+    "cn": [
+      "弹性列为什么会要求更多空间？",
+      "第二列设为 `1fr`。单独使用时，这种轨道尺寸有自动最小值，类似 `minmax(auto, 1fr)`。网址只占这一条轨道，本身的溢出可见，也没有明确设置最小尺寸，因此内容可决定轨道宽度的下限。",
+      "网格在分配最终轨道尺寸前，得先估计内容能缩到多窄。`break-word` 提供的紧急断行位置不计入这次估算。没有空格的一长串字母就可能要求足以保持完整的宽度。一旦轨道拿到这个宽度，就不再需要紧急断行。换成 `anywhere`，估算时就会把这些位置算进去。"
+    ],
+    "ja": [
+      "伸縮する列が余分な幅を求める理由",
+      "2 列目は `1fr` です。これを単独で指定すると `minmax(auto, 1fr)` のように最小値が自動になります。アドレスが占めるのはその 1 トラックだけです。要素自体のはみ出しは可視で最小値の明示もないため、内容がトラックの下限を決める場合があります。",
+      "グリッドは最終的な幅を割り当てる前に、内容がどこまで縮むか見積もります。`break-word` が許す緊急の折り返し位置はこの見積もりに入りません。空白のない長い文字列は一続きで表示する幅を要求できます。トラックにその幅があれば、緊急の折り返し自体が不要です。`anywhere` に変えるとこの位置を見積もりに含めます。"
+    ],
+    "ko": [
+      "유연한 열이 더 많은 공간을 요구하는 이유",
+      "둘째 열은 `1fr`입니다. 이 값을 단독으로 사용하면 `minmax(auto, 1fr)`처럼 트랙 최솟값이 자동으로 정해집니다. 주소는 그 트랙 하나만 차지합니다. 자체적으로 넘친 내용이 보이고 명시한 최솟값도 없으므로 콘텐츠가 트랙 너비의 하한을 정할 수 있습니다.",
+      "그리드는 최종 트랙 크기를 할당하기 전에 콘텐츠를 얼마나 좁힐 수 있는지 추정합니다. 이때 `break-word`가 제공하는 긴급 줄바꿈 지점은 제외합니다. 따라서 공백 없이 긴 문자열은 한 덩어리로 유지하는 데 필요한 너비를 요구할 수 있습니다. 트랙이 그 너비를 받으면 긴급 줄바꿈이 필요하지 않습니다. `anywhere`로 바꾸면 추정할 때 이 지점도 포함합니다."
+    ],
+    "th": [
+      "ทำไมคอลัมน์ที่ยืดหดได้จึงขอที่เพิ่ม",
+      "คอลัมน์ที่สองเป็น `1fr` เมื่อใช้เดี่ยว ๆ ขนาดแทร็กนี้มีค่าต่ำสุดอัตโนมัติแบบ `minmax(auto, 1fr)` ที่อยู่กินพื้นที่เฉพาะแทร็กนี้ ส่วนที่ล้นของตัวมันมองเห็นได้และไม่ได้ตั้งขนาดต่ำสุดไว้อย่างชัดเจน เนื้อหาจึงกำหนดขีดล่างของความกว้างแทร็กได้",
+      "ก่อนจัดสรรขนาดสุดท้ายให้แทร็ก กริดจะประเมินว่าเนื้อหาหดได้แคบแค่ไหน จุดตัดเมื่อจำเป็นของ `break-word` ไม่ถูกนับในการประเมินนี้ ชุดตัวอักษรยาวที่ไม่มีช่องว่างจึงอาจขอความกว้างพอที่จะอยู่ด้วยกันทั้งหมด เมื่อแทร็กได้ความกว้างนั้นก็ไม่จำเป็นต้องตัดอีก การเปลี่ยนเป็น `anywhere` จะทำให้นับจุดตัดเหล่านี้ตอนประเมิน"
+    ],
+    "source": "https://www.w3.org/TR/css-grid-1/#min-size-auto"
+  },
+  {
+    "id": "choose-the-level",
+    "keys": [
+      "overflow-wrap: anywhere",
+      "min-inline-size: 0",
+      "minmax(0, 1fr)"
+    ],
+    "en": [
+      "Which part of the layout should change?",
+      "Use on text such as an address, checksum or tracking number that may wrap. Other cells in the column keep their own rules for measuring and wrapping content.",
+      "Use on the grid item if that item can shrink below the space its content would request. Choose how the contents will fit once it shrinks. A long address can still spill out without a wrapping or scrolling rule.",
+      "Use in the grid definition when this entire track should yield space regardless of what each row contains. Check every cell in the track, including images and controls, for overflow at narrow widths."
+    ],
+    "tw": [
+      "應該改哪一層？",
+      "用在可以折行的文字，例如網址、校驗碼或追蹤編號。同欄其他儲存格仍依各自的規則量測內容與折行。",
+      "當網格項目可以縮到比內容要求的空間更小時，設在該項目上。縮小後得決定內容如何放入。若沒設定折行或捲動，長網址仍可能跑出來。",
+      "若整條軌道都應讓出空間，無論各列放了什麼，就在網格定義中使用。縮窄寬度時，逐一檢查這條軌道的儲存格，包括圖片和控制項，確認沒有溢位。"
+    ],
+    "cn": [
+      "应该改哪一层？",
+      "用在可以换行的文字上，例如网址、校验码或跟踪编号。同一列其他单元格仍按各自的规则测量内容与换行。",
+      "当网格项可以缩到比内容要求的空间更小时，设置在该项上。缩小后要决定如何容纳内容。若没设置换行或滚动，长网址仍可能溢出。",
+      "如果整条轨道都应该让出空间，不管每行放了什么，就在网格定义中使用。缩窄宽度时，逐一检查这条轨道的单元格，包括图片和控件，确认没有溢出。"
+    ],
+    "ja": [
+      "どの部分を変更するか",
+      "アドレス、チェックサム、追跡番号など折り返せるテキストに使います。同じ列のほかのセルはそれぞれのサイズ計算と折り返しの規則を保ちます。",
+      "グリッドアイテムを内容が要求する幅より小さくできる場合は、そのアイテムに使います。縮んだあとに内容をどう収めるかも決めます。折り返しやスクロールの指定がなければ長いアドレスはまだはみ出す場合があります。",
+      "各行の内容にかかわらずトラック全体が幅を譲るべき場合にグリッド定義で使います。幅を狭め、画像や操作部品も含めてトラックの全セルではみ出しを確認します。"
+    ],
+    "ko": [
+      "어느 부분을 바꿔야 할까?",
+      "주소, 체크섬, 추적 번호처럼 줄을 바꿔도 되는 텍스트에 사용합니다. 같은 열의 다른 셀은 각자의 콘텐츠 측정 및 줄바꿈 규칙을 유지합니다.",
+      "그리드 항목을 콘텐츠가 요구하는 공간보다 더 줄일 수 있다면 그 항목에 사용합니다. 줄어든 뒤 내용을 어떻게 넣을지도 정합니다. 줄바꿈이나 스크롤 규칙이 없으면 긴 주소가 여전히 넘칠 수 있습니다.",
+      "각 행에 어떤 내용이 있든 트랙 전체가 공간을 양보해야 할 때 그리드 정의에 사용합니다. 너비를 좁혀 이미지와 조작 요소를 포함한 모든 셀이 넘치지 않는지 확인하세요."
+    ],
+    "th": [
+      "ควรเปลี่ยนส่วนใดของเลย์เอาต์",
+      "ใช้กับข้อความที่ตัดบรรทัดได้ เช่น ที่อยู่ ผลรวมตรวจสอบ หรือเลขติดตาม เซลล์อื่นในคอลัมน์ยังใช้กฎวัดและตัดบรรทัดของตัวเอง",
+      "ใช้กับรายการกริดเมื่อยอมให้หดเล็กกว่าพื้นที่ที่เนื้อหาขอได้ ตัดสินใจด้วยว่าจะจัดเนื้อหาอย่างไรเมื่อหดแล้ว หากไม่มีกฎตัดบรรทัดหรือเลื่อน ที่อยู่ยาวก็ยังอาจล้น",
+      "ใช้ในการกำหนดกริดเมื่อแทร็กทั้งหมดควรยอมคืนพื้นที่ไม่ว่าแต่ละแถวมีอะไร ตรวจทุกเซลล์ในแทร็กรวมถึงภาพและตัวควบคุมว่าล้นหรือไม่เมื่อความกว้างลดลง"
+    ],
+    "source": "https://www.w3.org/TR/css-grid-1/#track-sizing"
+  },
+  {
+    "id": "fixed-lower-bound",
+    "en": [
+      "Reproduce the difference with the same URL",
+      "This audit table has a label column and a value column. The value column can shrink to zero because the track has an explicit lower bound. The browser now has to make the address fit an already constrained width. In that situation `overflow-wrap: break-word` can work just as visibly as `anywhere`.",
+      "Try restoring `1fr` alone in the second column. The long address can push out the entire value column, including the short date in the next row. Inspect the shaded area behind the date. If it extends past the table’s outline, the shared track exceeds the space left for it. Restore the zero minimum, then check whether the address itself still extends beyond its cell."
+    ],
+    "tw": [
+      "用相同網址重現差異",
+      "這張稽核表有一欄標籤和一欄值。數值欄的軌道有明確的下限，可以縮到零。此時瀏覽器得讓網址放進已受限制的寬度。這種情況下，`overflow-wrap: break-word` 和 `anywhere` 可以產生相同的折行效果。",
+      "試著把第二欄改回單獨的 `1fr`。長網址可能撐寬整欄，連下一列的簡短日期也受到影響。查看日期後面的底色。若底色超出表格外框，表示這條共用軌道超出了分給它的空間。還原為零的最小值，再看網址本身是否仍超出儲存格。"
+    ],
+    "cn": [
+      "用相同网址重现差异",
+      "这张审计表有一列标签和一列值。值所在的轨道有明确的下限，可以缩到零。这时浏览器得让网址放进已经受限的宽度。在这种情况下，`overflow-wrap: break-word` 和 `anywhere` 可以产生相同的换行效果。",
+      "试着把第二列改回单独的 `1fr`。长网址可能撑宽整列，连下一行的简短日期也会受影响。查看日期后面的底色。若底色超出表格轮廓，表示这条共用轨道超出了分给它的空间。恢复为零的最小值，再看网址本身是否仍超出单元格。"
+    ],
+    "ja": [
+      "同じアドレスで違いを再現する",
+      "この監査表にはラベル列と値の列があります。値の列には下限を明示したため、ゼロまで縮められます。ここでは先に決まった幅にアドレスを収める必要があります。この状況なら `overflow-wrap: break-word` でも `anywhere` と同じように折り返せます。",
+      "2 列目を単独の `1fr` に戻してみます。長い URL は次の行の短い日付まで含め、値の列全体を押し広げます。日付の背景色が表のアウトラインを越えていれば、共通のトラックが利用できる幅を超えています。最小値をゼロに戻し、アドレス自体がまだセルを越えていないか確認します。"
+    ],
+    "ko": [
+      "같은 URL로 차이 재현하기",
+      "이 감사 기록에는 레이블 열과 값 열이 있습니다. 값 열의 트랙에 명시적인 하한이 있어 0까지 줄어들 수 있습니다. 이제 브라우저는 이미 제한된 너비에 주소를 넣어야 합니다. 이 상황에서는 `overflow-wrap: break-word`도 `anywhere`와 비슷하게 줄을 바꿀 수 있습니다.",
+      "둘째 열을 단독 `1fr`로 되돌려 보세요. 긴 URL이 다음 행의 짧은 날짜가 들어간 부분까지 값 열 전체를 늘릴 수 있습니다. 날짜 뒤의 배경색을 보세요. 표의 윤곽선 밖으로 이어지면 공유 트랙이 남은 공간보다 넓은 것입니다. 최솟값을 다시 0으로 하고 주소 자체가 셀 밖으로 나가는지도 확인합니다."
+    ],
+    "th": [
+      "ทดลองความต่างด้วย URL เดียวกัน",
+      "ตารางบันทึกการตรวจสอบนี้มีคอลัมน์ป้ายกับคอลัมน์ค่า คอลัมน์ค่าหดได้ถึงศูนย์เพราะระบุขีดล่างของแทร็กไว้ คราวนี้เบราว์เซอร์ต้องจัดที่อยู่ให้ลงในความกว้างที่ถูกจำกัดแล้ว ภายใต้เงื่อนไขนี้ `overflow-wrap: break-word` อาจตัดบรรทัดได้เหมือน `anywhere`",
+      "ลองเปลี่ยนคอลัมน์ที่สองกลับเป็น `1fr` เดี่ยว ๆ URL ยาวอาจดันคอลัมน์ค่าทั้งหมดรวมถึงวันที่สั้นในแถวถัดไปด้วย สังเกตพื้นหลังของวันที่ หากยื่นเกินเส้นรอบนอกของตาราง แสดงว่าแทร็กที่ใช้ร่วมกันกว้างเกินพื้นที่ที่เหลือ คืนค่าต่ำสุดเป็นศูนย์แล้วตรวจว่าที่อยู่เองยังล้นเซลล์หรือไม่"
+    ],
+    "css": ".audit {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr);\n  gap: 0.5rem;\n  max-inline-size: 15rem;\n  outline: 1px solid currentColor;\n}\n\n.audit code {\n  font: 16px monospace;\n  overflow-wrap: break-word;\n}\n\n.audit time {\n  background: rgb(100 145 225 / 20%);\n}",
+    "html": "<div class=\"audit\">\n  <span>Source</span>\n  <code>site.test/p/zkfviqhtasudxpnef</code>\n  <span>Added</span>\n  <time datetime=\"2026-06-21\">21 Jun 2026</time>\n</div>"
+  },
+  {
+    "id": "copy-check",
+    "en": [
+      "Check the address people actually use",
+      "A URL from a real export can include an unusually long query value. Test one that contains no spaces or convenient punctuation in that value. Select it across a line break and paste it into a plain text editor. The address should have the same characters in the same order. Avoid inserting literal spaces into the data to create breaks.",
+      "Some logs require one record per line so colleagues can compare entries. For those, allow the code cell to scroll horizontally with `overflow: auto` and keep the unbroken line. Make sure keyboard users can focus the scrollable area and reach the last part of the address without scrolling the entire page."
+    ],
+    "tw": [
+      "檢查讀者實際使用的網址",
+      "真實匯出的網址可能帶有很長的查詢參數值。找一個值裡沒有空格或方便斷行的標點來測試。跨行選取並貼進純文字編輯器，網址的字元與順序應保持原樣。別為了折行而在資料中插入實際空格。",
+      "某些紀錄需要每筆維持一行，方便同事比對。這時用 `overflow: auto` 讓程式碼儲存格可水平捲動，保留完整的一行。確認鍵盤使用者能讓捲動區取得焦點，並在不捲動整個頁面的情況下看到網址末尾。"
+    ],
+    "cn": [
+      "检查读者实际使用的网址",
+      "真实导出的网址可能带有很长的查询参数值。找一个值里没有空格或方便断行的标点来测试。跨行选取并粘贴进纯文本编辑器，网址的字符和顺序应保持原样。别为了换行而在数据中插入实际空格。",
+      "某些日志需要每条记录保持一行，方便同事比对。这时用 `overflow: auto` 让代码单元格可水平滚动，保留完整的一行。确认键盘用户能让滚动区域获得焦点，并在不滚动整个页面的情况下看到网址末尾。"
+    ],
+    "ja": [
+      "実際に使うアドレスを確認する",
+      "実際に書き出した URL には非常に長いクエリーの値が入ることがあります。空白や区切りやすい記号のない値を試します。折り返しをまたいで選択し、プレーンテキストのエディターに貼り付けます。アドレスの文字と順序は同じはずです。折り返すためにデータ自体に空白を挿入しないでください。",
+      "記録を見比べるために 1 行 1 件を保ちたいログもあります。その場合はコードのセルを `overflow: auto` で横にスクロールできるようにして行を保ちます。キーボードでスクロール領域にフォーカスでき、ページ全体をスクロールせずに末尾まで読めるか確認します。"
+    ],
+    "ko": [
+      "실제로 사용할 주소 확인하기",
+      "실제 내보내기 URL에는 아주 긴 쿼리 값이 들어갈 수 있습니다. 값에 공백이나 끊기 쉬운 문장 부호가 없는 경우를 시험하세요. 줄을 넘겨 선택한 뒤 일반 텍스트 편집기에 붙여 넣습니다. 주소의 문자와 순서가 그대로여야 합니다. 줄바꿈을 위해 데이터 자체에 공백을 넣지 마세요.",
+      "동료가 항목을 비교하려면 한 줄에 한 건을 유지해야 하는 로그도 있습니다. 이때는 코드 셀에 `overflow: auto`를 주어 가로로 스크롤되도록 하고 한 줄을 유지합니다. 키보드 사용자가 스크롤 영역에 초점을 맞추고 페이지 전체를 스크롤하지 않아도 주소 끝에 도달하는지 확인합니다."
+    ],
+    "th": [
+      "ตรวจที่อยู่ที่ผู้อ่านใช้งานจริง",
+      "URL จากการส่งออกจริงอาจมีค่าพารามิเตอร์ในส่วนคำค้นที่ยาวมาก ลองค่าที่ไม่มีช่องว่างหรือเครื่องหมายที่ตัดได้สะดวก เลือกข้ามจุดตัดบรรทัดและวางในโปรแกรมแก้ไขข้อความธรรมดา อักขระและลำดับของที่อยู่ควรเหมือนเดิม อย่าแทรกช่องว่างจริงลงในข้อมูลเพื่อให้ตัดบรรทัด",
+      "บันทึกบางชนิดต้องเก็บหนึ่งรายการต่อบรรทัดเพื่อให้เพื่อนร่วมงานเปรียบเทียบได้ กรณีนี้ให้เซลล์โค้ดเลื่อนแนวนอนด้วย `overflow: auto` และคงข้อความบรรทัดเดียว ตรวจว่าผู้ใช้แป้นพิมพ์ย้ายโฟกัสไปยังบริเวณที่เลื่อนได้และอ่านถึงท้ายที่อยู่โดยไม่ต้องเลื่อนทั้งหน้า"
+    ],
+    "css": ".log-address {\n  max-inline-size: 18rem;\n  overflow: auto;\n  white-space: nowrap;\n}\n\n.log-address code {\n  font: 16px monospace;\n}",
+    "html": "<div class=\"log-address\" tabindex=\"0\">\n  <code>site.test/search?batch=23016358230912875190</code>\n</div>"
+  }
+]

@@ -1,0 +1,129 @@
+[
+  {
+    "id": "line-patterns",
+    "keys": [
+      "dotted",
+      "solid",
+      "auto",
+      "dashed",
+      "none"
+    ],
+    "en": [
+      "Compare the outer pattern against the keycap",
+      "A row of dots surrounds the key. Dot shape and spacing depend on the browser and line width. Look closely at the corners.",
+      "A continuous line makes it easy to distinguish the 3px outer ring from the key’s own 1px border.",
+      "Let the browser choose the treatment. It may use the platform focus appearance and can treat the specified color differently.",
+      "Longer strokes alternate with gaps. The rhythm adapts to the available perimeter. This property does not specify individual dash lengths.",
+      "Hide the ring. Use this only where the highlight is unnecessary or an alternative focus indicator is present."
+    ],
+    "tw": [
+      "對照鍵帽和外圍線型",
+      "一圈點線圍住按鍵。點的形狀和間距會依瀏覽器與線寬而異，可以仔細看看角落。",
+      "連續實線讓人容易分辨 3px 的外框和按鍵本身 1px 的邊框。",
+      "讓瀏覽器決定外觀。它可能採用平台的焦點樣式，也可能用不同方式處理指定的顏色。",
+      "較長的線段與空隙交替。排列節奏會配合周長調整。這個屬性無法單獨指定每段虛線的長度。",
+      "隱藏外框。只在無須醒目標示，或已有其他焦點標示時使用。"
+    ],
+    "cn": [
+      "对照键帽与外围线型",
+      "一圈点线围住按键。点的形状和间距会因浏览器和线宽而异，可以仔细看看角落。",
+      "连续实线让人容易分辨 3px 的轮廓和按键本身 1px 的边框。",
+      "让浏览器决定外观。它可能采用平台的焦点样式，也可能用不同方式处理指定的颜色。",
+      "较长的线段与空隙交替。排列节奏会根据周长调整。这个属性无法单独指定每段虚线的长度。",
+      "隐藏轮廓。只在无需高亮，或已有其他焦点指示时使用。"
+    ],
+    "ja": [
+      "キーの縁と外側の線種を比べる",
+      "点の列がキーを囲みます。点の形や間隔はブラウザーと線幅によって変わります。角をよく見てください。",
+      "連続した実線なので、外側の 3px のリングとキー自体の 1px のボーダーを区別しやすくなります。",
+      "外観をブラウザーに任せます。プラットフォームのフォーカス表示を使ったり、指定色を異なる扱いにしたりできます。",
+      "長めの線と隙間が交互に並びます。周囲の長さに合わせて配置が変わります。個々の破線の長さは指定できません。",
+      "リングを隠します。強調が不要な場合や代わりのフォーカス表示がある場合に限って使います。"
+    ],
+    "ko": [
+      "키캡과 바깥 선 모양 비교하기",
+      "점이 줄지어 키를 둘러쌉니다. 점의 모양과 간격은 브라우저와 선 두께에 따라 달라집니다. 모서리를 자세히 보세요.",
+      "끊기지 않는 실선이라 바깥 3px 고리와 키 자체의 1px 테두리를 쉽게 구별할 수 있습니다.",
+      "브라우저가 모양을 선택합니다. 플랫폼의 포커스 스타일을 사용하고 지정한 색을 다르게 처리할 수 있습니다.",
+      "긴 선과 빈칸이 번갈아 나타납니다. 둘레 길이에 맞춰 배열이 바뀝니다. 개별 선분의 길이는 이 속성에서 지정할 수 없습니다.",
+      "고리를 숨깁니다. 강조가 필요 없거나 다른 포커스 표시가 있을 때만 사용합니다."
+    ],
+    "th": [
+      "เทียบลายเส้นด้านนอกกับขอบปุ่มกด",
+      "จุดเรียงล้อมปุ่ม รูปจุดและระยะห่างขึ้นกับเบราว์เซอร์และความหนาเส้น ลองสังเกตมุมใกล้ ๆ",
+      "เส้นต่อเนื่องช่วยให้แยกวงนอก 3px จากเส้นขอบปุ่ม 1px ได้ง่าย",
+      "ให้เบราว์เซอร์เลือกวิธีแสดง อาจใช้รูปแบบโฟกัสของแพลตฟอร์มและจัดการสีที่ระบุต่างออกไป",
+      "ขีดยาวสลับช่องว่าง จังหวะปรับตามความยาวรอบรูป พร็อพเพอร์ตีนี้ไม่ได้กำหนดความยาวแต่ละขีด",
+      "ซ่อนวง ใช้เมื่อไม่ต้องเน้นหรือมีตัวบ่งชี้โฟกัสอื่นอยู่แล้วเท่านั้น"
+    ]
+  },
+  {
+    "id": "single-pattern",
+    "en": [
+      "Switch just the pattern",
+      "The `outline-solid` class changes the pattern while keeping the width, color and 4px offset in the example. Try a longer label such as `Shift`. The outline adjusts to the larger key without changing the surrounding line’s height.",
+      "One pattern applies to every side. A dashed top with a solid bottom calls for separate borders. Also watch for `hidden` copied from a border rule. It is invalid as an outline style, so an earlier valid style may remain visible."
+    ],
+    "tw": [
+      "只切換線型",
+      "`outline-solid` 類別只改線型，保留範例的線寬、顏色與 4px 偏移。試著換成 `Shift` 這樣較長的標籤。外框會配合較大的鍵帽調整，不會改變周圍的行高。",
+      "四邊共用一種線型。若上方要虛線、下方要實線，請分開設定邊框。也要留意從邊框規則複製過來的 `hidden`。它不是有效的外框樣式，先前有效的線型可能仍會顯示。"
+    ],
+    "cn": [
+      "只切换线型",
+      "`outline-solid` 类只改线型，保留示例的线宽、颜色和 4px 偏移。试着换成 `Shift` 这样较长的标签。轮廓会根据较大的键帽调整，不会改变周围的行高。",
+      "四边共用一种线型。如果上方要虚线、下方要实线，请分别设置边框。也要留意从边框规则复制过来的 `hidden`。它不是有效的轮廓样式，先前有效的线型可能仍会显示。"
+    ],
+    "ja": [
+      "線種だけを切り替える",
+      "`outline-solid` クラスは例の幅、色、4px のオフセットを保って線種だけを変えます。`Shift` のように長いラベルを試します。アウトラインは大きなキーに合わせて変わっても周囲の行の高さに影響しません。",
+      "線種は四辺共通です。上が破線で下が実線なら辺別のボーダーを使います。ボーダーのルールからコピーした `hidden` にも注意します。アウトラインの線種として無効なので、以前の有効な線が残る場合があります。"
+    ],
+    "ko": [
+      "선 모양만 전환하기",
+      "`outline-solid` 클래스는 예제의 너비와 색, 4px 오프셋을 유지하고 선 모양만 바꿉니다. `Shift`처럼 더 긴 레이블을 써 보세요. 외곽선은 더 큰 키에 맞춰 달라지지만 주변 줄 높이에 영향을 주지 않습니다.",
+      "모든 변이 하나의 선 모양을 사용합니다. 위는 파선, 아래는 실선이어야 한다면 테두리를 개별로 지정하세요. 테두리 규칙에서 복사한 `hidden`도 주의합니다. 외곽선 스타일로 유효하지 않아 이전에 지정한 유효한 스타일이 계속 보일 수 있습니다."
+    ],
+    "th": [
+      "เปลี่ยนเฉพาะลายเส้น",
+      "คลาส `outline-solid` เปลี่ยนลายโดยคงความหนา สี และระยะเลื่อน 4px ในตัวอย่าง ลองใช้ป้ายยาวขึ้น เช่น `Shift` เส้นรอบนอกจะปรับตามปุ่มที่ใหญ่ขึ้นโดยไม่เปลี่ยนความสูงบรรทัดรอบ ๆ",
+      "ทุกด้านใช้ลายเดียวกัน หากต้องการเส้นประด้านบนและเส้นทึบด้านล่าง ให้กำหนดเส้นขอบแยกกัน ระวัง `hidden` ที่คัดลอกจากกฎเส้นขอบด้วย ค่านี้ใช้เป็นรูปแบบเส้นรอบนอกไม่ได้ จึงอาจยังเห็นรูปแบบเดิมที่ถูกต้อง"
+    ]
+  },
+  {
+    "id": "focus-and-selection",
+    "en": [
+      "Distinguish focus from selection",
+      "Tab to the first checkbox, then press Space to check it. The label keeps its solid outline. Tab to the second option. Now the first label has a dashed line for selection and the second has a solid line for keyboard focus. The checkbox keeps its own focus indicator.",
+      "Both rules match the label text when the checkbox is checked and shows focus. With equal specificity, the later `:focus-visible` rule wins. Reverse the last two rules and repeat the test. A checked label now stays dashed even while its checkbox has keyboard focus."
+    ],
+    "tw": [
+      "分辨焦點與勾選狀態",
+      "按 Tab 移到第一個核取方塊，再按空白鍵勾選。標籤仍有實線外框。再按 Tab 移到第二個選項，第一個標籤改用虛線表示已勾選，第二個則以實線標出鍵盤焦點。核取方塊本身的焦點標示也保留著。",
+      "核取方塊已勾選又顯示焦點時，兩條規則都符合標籤文字。兩者的選擇器權重相同，後寫的 `:focus-visible` 規則優先。把最後兩條規則對調再試一次。這次即使鍵盤焦點還在已勾選的核取方塊上，標籤也會顯示虛線。"
+    ],
+    "cn": [
+      "区分焦点与选中状态",
+      "按 Tab 移到第一个复选框，再按空格键选中它。标签仍有实线轮廓。再按 Tab 移到第二个选项，第一个标签改用虚线表示已选中，第二个则以实线标出键盘焦点。复选框本身的焦点指示也保留着。",
+      "复选框已选中且显示焦点时，两条规则都匹配标签文字。两者的选择器优先级相同，后写的 `:focus-visible` 规则生效。把最后两条规则对调再试一次。这次即使键盘焦点还在已选中的复选框上，标签也会显示虚线。"
+    ],
+    "ja": [
+      "フォーカスと選択を見分ける",
+      "Tab キーで最初のチェックボックスに移動し、スペースキーでチェックを入れます。ラベルのアウトラインは実線のままです。Tab キーで次の項目に移ると、最初のラベルは選択を表す破線に変わり、次のラベルにキーボードフォーカスを示す実線が付きます。チェックボックス自体のフォーカス表示も残しています。",
+      "チェックが入っていてフォーカスも表示されるときは、ラベルの文字に両方のルールが一致します。詳細度が等しいので、後に書いた `:focus-visible` のルールが優先されます。最後の 2 つのルールを入れ替えて試してください。今度はチェック済みの項目にキーボードフォーカスがあってもラベルが破線のままです。"
+    ],
+    "ko": [
+      "포커스와 선택 구별하기",
+      "Tab 키로 첫 번째 체크박스로 이동하고 스페이스바로 선택하세요. 레이블의 외곽선은 실선으로 유지됩니다. 다시 Tab 키로 다음 항목에 가면 첫 번째 레이블은 파선으로 선택 상태를, 두 번째 레이블은 실선으로 키보드 포커스를 보여 줍니다. 체크박스 자체의 포커스 표시도 유지합니다.",
+      "체크박스를 선택하고 포커스도 표시될 때는 두 규칙이 모두 레이블 텍스트와 일치합니다. 명시도가 같으므로 나중에 쓴 `:focus-visible` 규칙이 우선합니다. 마지막 두 규칙의 순서를 바꿔 다시 시도해 보세요. 이제 선택한 체크박스에 키보드 포커스가 있어도 레이블은 계속 파선입니다."
+    ],
+    "th": [
+      "แยกโฟกัสออกจากสถานะที่เลือก",
+      "กด Tab ไปยังช่องทำเครื่องหมายช่องแรก แล้วกด Space เพื่อเลือก เส้นรอบนอกป้ายยังเป็นเส้นทึบ กด Tab ไปที่ตัวเลือกที่สอง ป้ายแรกจะเปลี่ยนเป็นเส้นประเพื่อแสดงว่าเลือกไว้ ส่วนป้ายที่สองจะมีเส้นทึบแสดงโฟกัสจากแป้นพิมพ์ ช่องทำเครื่องหมายเองยังคงมีตัวบ่งชี้โฟกัส",
+      "เมื่อช่องมีเครื่องหมายและแสดงโฟกัส ทั้งสองกฎจะตรงกับข้อความบนป้าย ความเจาะจงของซีเล็กเตอร์เท่ากัน กฎ `:focus-visible` ที่เขียนทีหลังจึงมีผล ลองสลับลำดับสองกฎสุดท้ายแล้วทดสอบอีกครั้ง ป้ายของช่องที่เลือกไว้จะเป็นเส้นประแม้ช่องนั้นจะมีโฟกัสจากแป้นพิมพ์"
+    ],
+    "css": ".option {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  padding: 10px;\n}\n.option span {\n  outline-width: 2px;\n  outline-offset: 3px;\n}\n.option input:checked + span {\n  outline-style: dashed;\n}\n.option input:focus-visible + span {\n  outline-style: solid;\n}",
+    "html": "<label class=\"option\">\n  <input type=\"checkbox\" tabindex=\"0\">\n  <span>Print charts</span>\n</label>\n<label class=\"option\">\n  <input type=\"checkbox\" tabindex=\"0\">\n  <span>Print notes</span>\n</label>",
+    "source": "https://www.w3.org/TR/selectors-4/#the-focus-visible-pseudo"
+  }
+]

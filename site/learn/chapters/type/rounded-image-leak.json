@@ -1,0 +1,106 @@
+[
+  {
+    "id": "separate-outlines",
+    "en": [
+      "Find the square layer",
+      "Hide the SVG temporarily in developer tools while preserving its space with `visibility: hidden`. If the ring is round on all four sides, the card already has the right shape. Restore the artwork and inspect its own corners. A child starts with a radius of zero unless a rule gives it one.",
+      "Here the card and SVG measure 180px by 92px and share all four edges. Applying `inherit` to the SVG copies the card’s 28px radius. The blue ring is a shadow, so it adds no distance between the image and the card. If a square corner still appears, inspect `overflow` on the inline SVG. With `visible`, clipping can vary by browser. Test `overflow: hidden` on the SVG itself."
+    ],
+    "tw": [
+      "找出方角的圖層",
+      "在開發者工具用 `visibility: hidden` 暫時隱藏 SVG 並保留它的空間。若外環四角都是圓的，卡片本身的形狀就已經正確。還原圖像，檢查它自己的角落。子元素的初始半徑為零，除非有規則另外指定。",
+      "這裡的卡片與 SVG 都是 180px × 92px，四條邊完全重合。在 SVG 上套用 `inherit`，就能取得卡片的 28px 半徑。藍色外環是陰影，不會在圖片與卡片之間增加距離。如果仍然看到直角，檢查行內 SVG 的 `overflow`。設為 `visible` 時，各瀏覽器的裁切結果可能不同。試著在 SVG 本身設定 `overflow: hidden`。"
+    ],
+    "cn": [
+      "找出方角的图层",
+      "在开发者工具中用 `visibility: hidden` 暂时隐藏 SVG 并保留它的空间。如果外环四角都是圆的，卡片本身的形状就已经正确。还原图像，检查它自己的角落。子元素的初始半径为零，除非有规则另外指定。",
+      "这里的卡片和 SVG 都是 180px × 92px，四条边完全重合。在 SVG 上应用 `inherit`，就能取得卡片的 28px 半径。蓝色外环是阴影，不会在图片与卡片之间增加距离。如果仍能看到直角，检查内联 SVG 的 `overflow`。取值为 `visible` 时，不同浏览器的裁剪结果可能不同。试着给 SVG 本身设置 `overflow: hidden`。"
+    ],
+    "ja": [
+      "四角い層を探す",
+      "開発者ツールで `visibility: hidden` を使い、場所を残して SVG を一時的に隠します。リングの四隅が丸ければカードはすでに正しい形です。絵を戻し、その角を調べます。子の半径は規則で指定しない限り初期値のゼロです。",
+      "ここではカードと SVG がどちらも 180px × 92px で四辺が重なります。SVG に `inherit` を指定するとカードの半径 28px が引き継がれます。青いリングは影なので、画像とカードの間に距離は生じません。まだ角が四角い場合はインライン SVG の `overflow` を確認します。`visible` の場合はブラウザーによって切り取りが異なります。SVG 自体に `overflow: hidden` を試してください。"
+    ],
+    "ko": [
+      "사각 모서리 레이어 찾기",
+      "개발자 도구에서 `visibility: hidden`으로 공간을 유지한 채 SVG를 잠시 숨깁니다. 고리의 네 모서리가 둥글면 카드 모양은 이미 맞습니다. 그림을 복원하고 그림 자체의 모서리를 확인합니다. 자식의 반지름은 규칙으로 지정하지 않으면 초깃값이 0입니다.",
+      "여기서는 카드와 SVG가 모두 180px × 92px로 네 변이 겹칩니다. SVG에 `inherit`를 적용하면 카드의 반지름 28px이 복사됩니다. 파란 고리는 그림자라서 이미지와 카드 사이에 거리를 더하지 않습니다. 아직 모서리가 각져 있다면 인라인 SVG의 `overflow`를 확인합니다. `visible`이면 브라우저에 따라 잘리는 부분이 달라질 수 있습니다. SVG 자체에 `overflow: hidden`을 지정해 보세요."
+    ],
+    "th": [
+      "หาชั้นที่มีมุมเหลี่ยม",
+      "ในเครื่องมือนักพัฒนา ใช้ `visibility: hidden` ซ่อน SVG ชั่วคราวโดยรักษาที่ไว้ ถ้ากรอบวงนอกโค้งครบสี่มุม แสดงว่าการ์ดมีรูปทรงถูกแล้ว แสดงภาพอีกครั้งและตรวจมุมของภาพเอง รัศมีเริ่มต้นขององค์ประกอบลูกเป็นศูนย์จนกว่าจะมีกฎกำหนด",
+      "การ์ดและ SVG ในตัวอย่างมีขนาด 180px × 92px เท่ากัน ขอบทั้งสี่ตรงกัน ใช้ `inherit` กับ SVG เพื่อคัดลอกรัศมี 28px จากการ์ด กรอบสีน้ำเงินเป็นเงาจึงไม่เพิ่มระยะระหว่างภาพกับการ์ด ถ้ายังเห็นมุมเหลี่ยม ให้ตรวจ `overflow` ของ SVG แบบอินไลน์ เมื่อใช้ `visible` การตัดอาจต่างกันในแต่ละเบราว์เซอร์ ลองกำหนด `overflow: hidden` ที่ SVG เอง"
+    ]
+  },
+  {
+    "id": "inner-curve",
+    "en": [
+      "Subtract the inset from the radius",
+      "Now put a 3px border and 7px of padding around the artwork. Its top and left edges sit 10px inside the outer edges. For concentric corners, subtract 10px from 28px to get an 18px inner radius. Reusing 28px on both boxes shifts their curve centers apart.",
+      "This subtraction works for equal insets on a circular corner that fits the box. If the inset exceeds the radius, use zero. With different horizontal and vertical insets, calculate the two radii separately. Percentage radii also depend on each box’s own dimensions."
+    ],
+    "tw": [
+      "從半徑扣掉內縮量",
+      "現在替圖像加上 3px 的邊框與 7px 的內距。圖像的上緣與左緣都比外緣內縮 10px。要讓圓角同心，從 28px 減掉 10px，得到 18px 的內半徑。若兩個盒子都用 28px，圓心就會錯開。",
+      "這種減法適用於內縮量相同且盒子容得下的圓形角落。內縮量超過半徑時用零。水平與垂直內縮量不同時，分別計算兩個半徑。百分比半徑還會隨各自盒子的尺寸改變。"
+    ],
+    "cn": [
+      "从半径扣掉内缩量",
+      "现在给图像加上 3px 的边框和 7px 的内边距。图像的上边缘和左边缘都比外缘内缩 10px。要让圆角同心，从 28px 减掉 10px，得到 18px 的内半径。如果两个盒子都用 28px，圆心就会错开。",
+      "这种减法适用于内缩量相同且盒子容得下的圆形角落。内缩量超过半径时用零。水平和垂直内缩量不同时，分别计算两个半径。百分比半径还会随各自盒子的尺寸改变。"
+    ],
+    "ja": [
+      "半径から内側への距離を引く",
+      "絵の周りに 3px の枠線と 7px のパディングを付けます。絵の上端と左端は外縁から 10px 内側です。角の中心をそろえるには 28px から 10px を引き、内側の半径を 18px にします。両方に 28px を使うと中心がずれます。",
+      "この引き算は内側への距離が等しく、円弧がボックスに収まる場合に使えます。距離が半径を超えたらゼロにします。横と縦の距離が違う場合は二つの半径を別々に計算します。百分率の半径はそれぞれのボックスの寸法にもよります。"
+    ],
+    "ko": [
+      "반지름에서 안쪽 거리 빼기",
+      "이제 그림 둘레에 3px 테두리와 7px 패딩을 둡니다. 그림 위쪽과 왼쪽은 바깥 가장자리에서 10px 안쪽에 놓입니다. 모서리 중심을 맞추려면 28px에서 10px을 빼 안쪽 반지름을 18px로 정합니다. 두 상자 모두 28px을 쓰면 중심이 어긋납니다.",
+      "이 뺄셈은 안쪽 거리가 같고 원호가 상자 안에 들어갈 때 적용합니다. 거리가 반지름보다 크면 0을 씁니다. 가로와 세로 거리가 다르면 두 반지름을 따로 계산합니다. 백분율 반지름은 각 상자의 크기에도 영향을 받습니다."
+    ],
+    "th": [
+      "หักระยะร่นจากรัศมี",
+      "คราวนี้ใส่ขอบ 3px และแพดดิง 7px รอบภาพ ขอบบนและซ้ายของภาพจะร่นจากขอบนอก 10px ถ้าต้องการให้ส่วนโค้งมีจุดศูนย์กลางตรงกัน ให้ลบ 10px จาก 28px ได้รัศมีด้านใน 18px ถ้าใช้ 28px ทั้งสองกล่อง จุดศูนย์กลางจะเหลื่อมกัน",
+      "วิธีลบนี้ใช้กับมุมวงกลมที่พอดีกล่องและร่นเท่ากัน ถ้าระยะร่นมากกว่ารัศมีให้ใช้ศูนย์ เมื่อระยะแนวนอนกับแนวตั้งต่างกัน ให้คำนวณรัศมีสองแกนแยกกัน รัศมีแบบเปอร์เซ็นต์ยังขึ้นกับขนาดกล่องแต่ละใบด้วย"
+    ],
+    "css": ".frame {\n  width: 180px;\n  border: 3px solid #648bb1;\n  padding: 7px;\n  border-radius: 28px;\n}\n\n.art {\n  height: 92px;\n  background: linear-gradient(135deg, #b7dfef, #396790);\n  border-radius: 18px;\n}",
+    "html": "<div class=\"frame\"><div class=\"art\"></div></div>",
+    "source": "https://www.w3.org/TR/css-backgrounds-3/#corner-shaping"
+  },
+  {
+    "id": "clip-wrapper",
+    "en": [
+      "Keep the crop local to the artwork",
+      "For a photo above a caption, round only the top two corners. An image with a caption below has no reason to curve away from that shared edge. If several layers must share the crop, group them in a media wrapper with `overflow: clip` and give that wrapper the intended radius.",
+      "Before clipping the entire card, test badges that extend past its edge and tab to every link. A parent clip can cut off those badges and the outside part of a focus ring. Keeping links and controls outside the cropped group preserves their space."
+    ],
+    "tw": [
+      "只在圖像區裁切",
+      "相片下方有圖說時，只讓上方兩角變圓。相片與圖說共用的邊緣可以保持平直。若好幾層需要同樣的裁切，將它們包在設有 `overflow: clip` 的媒體容器中，並為容器設定需要的半徑。",
+      "裁切整張卡片之前，檢查伸出邊緣的徽章，也按 Tab 逐一移到每個連結。父元素的裁切可能切掉徽章或焦點外框的外側。將連結與控制項放在裁切群組之外，可以保留所需的空間。"
+    ],
+    "cn": [
+      "只在图像区裁剪",
+      "照片下方有图注时，只让上方两角变圆。照片和图注共用的边缘可以保持平直。如果好几层需要同样的裁剪，将它们包在设置了 `overflow: clip` 的媒体容器中，并给容器设置需要的半径。",
+      "裁剪整张卡片之前，检查伸出边缘的徽章，也按 Tab 逐一移到每个链接。父元素的裁剪可能切掉徽章或焦点轮廓的外侧。将链接和控件放在裁剪组之外，可以保留所需的空间。"
+    ],
+    "ja": [
+      "画像の範囲だけ切り取る",
+      "写真の下に説明文がある場合は上の二隅だけ丸めます。説明文と接する辺はまっすぐのままで構いません。複数の層を同じ形で切り取るには `overflow: clip` を指定したメディア用の要素でまとめ、その要素に目的の半径を指定します。",
+      "カード全体を切り取る前に、縁から出るバッジを調べ、Tab で各リンクへ移動します。親のクリップでバッジやフォーカス枠の外側が欠けることがあります。リンクやコントロールを切り取り範囲の外に置けば場所を確保できます。"
+    ],
+    "ko": [
+      "그림 영역만 잘라내기",
+      "사진 아래에 설명이 있으면 위쪽 모서리 두 곳만 둥글게 합니다. 설명과 맞닿는 변은 곧게 둬도 됩니다. 여러 레이어를 같은 모양으로 자르려면 `overflow: clip`이 있는 미디어 래퍼로 묶고 래퍼에 원하는 반지름을 지정합니다.",
+      "카드 전체를 자르기 전에 가장자리 밖으로 나가는 배지를 확인하고 Tab으로 각 링크에 이동합니다. 부모가 배지와 초점 테두리 바깥쪽을 자를 수 있습니다. 링크와 컨트롤을 잘라내는 그룹 밖에 두면 공간을 유지할 수 있습니다."
+    ],
+    "th": [
+      "ตัดเฉพาะส่วนภาพ",
+      "ภาพที่มีคำอธิบายด้านล่างให้โค้งเฉพาะสองมุมบน ขอบที่ติดคำอธิบายปล่อยให้ตรงได้ ถ้าหลายชั้นต้องตัดตามรูปเดียวกัน ให้รวมไว้ในกล่องสื่อที่ใช้ `overflow: clip` และกำหนดรัศมีที่ต้องการให้กล่องนั้น",
+      "ก่อนตัดทั้งการ์ด ให้ตรวจป้ายที่ยื่นพ้นขอบและกด Tab ไปยังทุกลิงก์ การตัดที่องค์ประกอบแม่อาจตัดป้ายและส่วนนอกของเส้นโฟกัส วางลิงก์และตัวควบคุมไว้นอกกลุ่มที่ถูกตัดเพื่อรักษาพื้นที่ไว้"
+    ],
+    "css": ".media {\n  overflow: clip;\n  border-radius: 28px 28px 0 0;\n}\n\n.media img {\n  display: block;\n  width: 100%;\n  height: auto;\n}",
+    "source": "https://www.w3.org/TR/css-backgrounds-3/#corner-clipping"
+  }
+]

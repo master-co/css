@@ -1,0 +1,225 @@
+[
+  {
+    "id": "selection-boundary",
+    "en": [
+      "Choose the unit people want to copy",
+      "Start the drag just after the first hyphen and stop before the second. In the first state you can highlight only `279`. In the second, the selection expands to `AB-279-Q` because the whole identifier sits inside one code element. The leading word Ticket remains outside that boundary.",
+      "Now imagine a support agent searching by just the three digits. For that task, forcing the whole identifier adds a cleanup step after every paste. Use whole-element selection for values that people normally transfer intact. Keep partial selection for diagnostic messages, addresses and commands that people adapt."
+    ],
+    "tw": [
+      "決定讀者想複製的單位",
+      "從第一個連字號後方開始拖曳，在第二個連字號前停下。第一種狀態可以只選取 `279`。第二種狀態會擴大到 `AB-279-Q`，因為完整識別碼都在同一個程式碼元素中。前面的 Ticket 仍在這個範圍外。",
+      "想像客服人員只用三位數字查詢。若強制選取整組識別碼，每次貼上後都得多做一步清理。需要原樣複製的值才適合整個元素一起選取。診斷訊息、地址與需要修改的指令則要能局部選取。"
+    ],
+    "cn": [
+      "决定读者想复制的单位",
+      "从第一个连字符后面开始拖动，在第二个连字符前停下。第一种状态可以只选中 `279`。第二种状态会扩大到 `AB-279-Q`，因为完整标识符都在同一个代码元素中。前面的 Ticket 仍在这个范围外。",
+      "想象客服人员只用三位数字查询。如果强制选中整组标识符，每次粘贴后都要多做一步清理。需要原样复制的值才适合整个元素一起选中。诊断信息、地址和需要修改的命令则要能局部选中。"
+    ],
+    "ja": [
+      "コピーしたい単位を決める",
+      "最初のハイフンの直後から二つ目の手前までドラッグします。最初の状態では `279` だけを選択できます。次の状態では識別子全体が一つのコード要素に入っているため `AB-279-Q` に選択が広がります。先頭の Ticket は範囲外に残ります。",
+      "サポート担当者が数字三桁だけで検索する場面を考えます。識別子全体の選択を強制すると、貼り付けるたびに余分な文字を消す手間が増えます。通常そのまま転記する値には要素全体の選択が向きます。診断メッセージ、住所、変更して使うコマンドは部分選択できるようにします。"
+    ],
+    "ko": [
+      "복사하려는 단위 정하기",
+      "첫 하이픈 바로 뒤에서 드래그를 시작하고 두 번째 하이픈 앞에서 멈춥니다. 첫 상태에서는 `279`만 선택할 수 있습니다. 두 번째 상태에서는 식별자 전체가 코드 요소 하나에 들어 있어 선택이 `AB-279-Q`로 확장됩니다. 앞의 Ticket은 범위 밖에 남습니다.",
+      "고객 지원 담당자가 숫자 세 자리로만 검색하는 상황을 생각해 봅니다. 식별자 전체를 선택하게 하면 붙여 넣을 때마다 불필요한 부분을 지워야 합니다. 보통 그대로 옮기는 값에만 요소 전체 선택을 씁니다. 진단 메시지나 주소, 수정해서 쓰는 명령은 부분 선택을 허용합니다."
+    ],
+    "th": [
+      "เลือกหน่วยที่คนต้องการคัดลอก",
+      "เริ่มลากหลังเครื่องหมายขีดแรกแล้วหยุดก่อนขีดที่สอง สถานะแรกเลือกเฉพาะ `279` ได้ สถานะที่สองการเลือกขยายเป็น `AB-279-Q` เพราะรหัสทั้งหมดอยู่ในองค์ประกอบโค้ดเดียว คำว่า Ticket ด้านหน้ายังอยู่นอกขอบเขต",
+      "ลองนึกถึงเจ้าหน้าที่ที่ค้นหาด้วยตัวเลขสามหลักเท่านั้น หากบังคับเลือกทั้งรหัสจะต้องลบส่วนเกินทุกครั้งที่วาง ใช้การเลือกทั้งองค์ประกอบกับค่าที่ปกติคัดลอกไปทั้งชุด ส่วนข้อความวินิจฉัย ที่อยู่ และคำสั่งที่คนต้องดัดแปลงควรเลือกบางส่วนได้"
+    ]
+  },
+  {
+    "id": "select-modes",
+    "keys": [
+      "auto",
+      "text",
+      "all",
+      "none"
+    ],
+    "en": [
+      "Select a behavior for each part",
+      "Ordinary text usually allows partial selection. An ancestor that groups or excludes text can affect the result.",
+      "Allow text selection explicitly. Useful inside a region where nearby labels suppress accidental selection.",
+      "Include the whole element when a selection would take only part of it. Nested groups can enlarge the range again.",
+      "Discourage starting a selection on this part. Use it sparingly on drag handles or other controls where an accidental highlight interferes with the action."
+    ],
+    "tw": [
+      "分別選擇各部分的行為",
+      "一般文字通常可以局部選取。若祖先將文字整組選取或排除選取，結果也可能受到影響。",
+      "明確允許選取文字。適合在周圍標籤都防止誤選的區域中使用。",
+      "若選取範圍只涵蓋一部分，會納入整個元素。巢狀群組可能讓範圍繼續擴大。",
+      "避免從這一部分開始選取。只在拖曳把手等容易因誤選文字干擾操作的控制項上使用。"
+    ],
+    "cn": [
+      "分别选择各部分的行为",
+      "普通文字通常可以局部选中。如果祖先将文字整组选中或排除选择，结果也可能受到影响。",
+      "明确允许选择文本。适合用在周围标签都防止误选的区域中。",
+      "如果选区只覆盖一部分，会纳入整个元素。嵌套组可能让选区继续扩大。",
+      "避免从这一部分开始选择。只在拖动手柄等容易因误选文字干扰操作的控件上使用。"
+    ],
+    "ja": [
+      "部分ごとに選択方法を決める",
+      "通常の文字は多くの場合部分選択できます。祖先で一括選択や選択除外を指定していると結果に影響します。",
+      "文字選択を明示的に許可します。周囲のラベルで誤選択を抑えている領域などに使えます。",
+      "一部だけ選択される場合に要素全体を含めます。グループを入れ子にするとさらに範囲が広がることがあります。",
+      "この部分から選択を始めにくくします。ドラッグハンドルなど、意図しない選択が操作を妨げる箇所に絞って使います。"
+    ],
+    "ko": [
+      "각 부분의 선택 방식 정하기",
+      "일반 텍스트는 보통 부분 선택이 가능합니다. 조상에서 텍스트를 한꺼번에 선택하거나 제외하면 결과에 영향을 줄 수 있습니다.",
+      "텍스트 선택을 명시적으로 허용합니다. 주변 레이블이 우발적 선택을 막는 영역 안에서 유용합니다.",
+      "일부만 선택하려 해도 요소 전체를 포함합니다. 그룹이 중첩되면 범위가 다시 커질 수 있습니다.",
+      "이 부분에서 선택을 시작하는 것을 억제합니다. 드래그 핸들처럼 우발적인 선택이 조작을 방해하는 컨트롤에만 제한적으로 씁니다."
+    ],
+    "th": [
+      "เลือกพฤติกรรมให้แต่ละส่วน",
+      "ข้อความทั่วไปมักเลือกบางส่วนได้ หากบรรพบุรุษจัดข้อความเป็นชุดเดียวหรือกันไม่ให้เลือก อาจส่งผลต่อพฤติกรรมนี้",
+      "อนุญาตให้เลือกข้อความโดยตรง เหมาะกับบริเวณที่ป้ายรอบข้างป้องกันการเลือกโดยไม่ตั้งใจ",
+      "หากเลือกเพียงบางส่วนจะรวมทั้งองค์ประกอบ กลุ่มที่ซ้อนกันอาจขยายขอบเขตอีก",
+      "ป้องกันการเริ่มเลือกข้อความในส่วนนี้ ใช้เท่าที่จำเป็นกับจุดลากหรือตัวควบคุมที่การเน้นข้อความโดยพลาดรบกวนการใช้งาน"
+    ],
+    "source": "https://www.w3.org/TR/css-ui-4/#content-selection"
+  },
+  {
+    "id": "one-ticket",
+    "en": [
+      "Leave the label and punctuation outside",
+      "The sentence here ends with a period that belongs to the prose. If the period were inside the code element, the next paste could produce a reference the booking form rejects. Keep punctuation, tooltips and copy buttons outside the selected element. Include any hyphens that are part of the actual value.",
+      "Use `select-all` on the code element in Master CSS. The preset emits the WebKit-prefixed declaration as well as the standard one. Test a real drag in the browsers you support. Seeing an expected value in the computed panel alone does not demonstrate how the selection expands."
+    ],
+    "tw": [
+      "標籤與標點留在外面",
+      "這個句子末尾的句點屬於說明文字。若把句點放進程式碼元素，下次貼上時訂票表單可能拒絕這組編號。標點、工具提示與複製按鈕都要留在選取元素外，屬於識別碼的連字號則要保留在內。",
+      "在 Master CSS 中，將 `select-all` 套在程式碼元素上。預設集會同時產生帶 WebKit 前綴與標準的宣告。請在支援的瀏覽器實際拖曳。只在開發者工具中看到預期的計算值，無法確認選取範圍如何擴大。"
+    ],
+    "cn": [
+      "标签和标点留在外面",
+      "这个句子末尾的句点属于说明文字。如果把句点放进代码元素，下次粘贴时订票表单可能拒绝这组编号。标点、工具提示和复制按钮都要留在选中元素外，属于实际值的连字符则要保留在内。",
+      "在 Master CSS 中，把 `select-all` 用在代码元素上。预设会同时生成带 WebKit 前缀和标准的声明。请在支持的浏览器中实际拖动。只在开发者工具中看到预期的计算值，无法确认选区如何扩大。"
+    ],
+    "ja": [
+      "ラベルと句読点は外に置く",
+      "この文の末尾のピリオドは説明文の一部です。コード要素の中に入れると、貼り付けた番号が予約フォームで拒否されるかもしれません。句読点、ツールチップ、コピーボタンは選択単位の外に置きます。値の一部であるハイフンは中に残します。",
+      "Master CSS ではコード要素に `select-all` を指定します。プリセットは WebKit 接頭辞付きと標準の宣言を両方出力します。対象ブラウザーで実際にドラッグします。計算値のパネルに期待した値が出ても、選択がどう広がるかはそれだけでは分かりません。"
+    ],
+    "ko": [
+      "레이블과 문장 부호는 밖에 두기",
+      "이 문장 끝의 마침표는 설명의 일부입니다. 코드 요소 안에 넣으면 붙여 넣은 번호가 예약 폼에서 거부될 수 있습니다. 문장 부호와 툴팁, 복사 버튼은 선택 요소 밖에 둡니다. 실제 값의 일부인 하이픈은 안에 남깁니다.",
+      "Master CSS에서는 코드 요소에 `select-all`을 적용합니다. 프리셋이 WebKit 접두사가 붙은 선언과 표준 선언을 모두 생성합니다. 지원하는 브라우저에서 실제로 드래그해 봅니다. 계산값 패널에 예상한 값이 나와도 선택이 어떻게 확장되는지는 그것만으로 알 수 없습니다."
+    ],
+    "th": [
+      "วางป้ายและเครื่องหมายวรรคตอนไว้ข้างนอก",
+      "จุดท้ายประโยคในตัวอย่างเป็นส่วนของคำอธิบาย ถ้าอยู่ในองค์ประกอบโค้ด เมื่อนำไปวางฟอร์มจองอาจปฏิเสธรหัส วางเครื่องหมายวรรคตอน คำแนะนำ และปุ่มคัดลอกไว้นอกองค์ประกอบที่เลือก แต่เก็บขีดที่เป็นส่วนหนึ่งของค่าจริงไว้ข้างใน",
+      "ใน Master CSS ใช้ `select-all` บนองค์ประกอบโค้ด พรีเซ็ตสร้างทั้งการประกาศที่มีคำนำหน้า WebKit และแบบมาตรฐาน ลองลากจริงในเบราว์เซอร์ที่รองรับ การเห็นค่าตามคาดในแผงค่าที่คำนวณอย่างเดียวไม่บอกว่าการเลือกจะขยายอย่างไร"
+    ],
+    "css": ".reference {\n  -webkit-user-select: all;\n  user-select: all;\n}",
+    "html": "<p>Use reference <code class=\"reference\">AB-279-Q</code>.</p>"
+  },
+  {
+    "id": "nested-code",
+    "en": [
+      "Select only part of a command",
+      "Someone copying a terminal command may want only the file path. Leave the command under ordinary text selection and suppress accidental selection on the decorative prompt alone. Use `select-none` on that prompt and `select-text` on the command when using Master CSS. Drag over the filename, then try starting outside the prompt and selecting across both elements.",
+      "The initial `auto` value can follow the parent’s behavior even though the specification defines the property as non-inherited. Browser implementations have differed in nested cases. Explicitly request text selection where it matters, and check the actual pasted result when a selection crosses a boundary."
+    ],
+    "tw": [
+      "保留局部選取指令的能力",
+      "複製終端機指令的人可能只想取出檔案路徑。讓指令保持一般的文字選取方式，只在裝飾用的提示符號上防止誤選。使用 Master CSS 時，將 `select-none` 放在提示符號上，`select-text` 放在指令上。先拖曳選取檔名，再從提示符號外開始，跨過兩個元素選取。",
+      "即使規範將這個屬性定義為不繼承，初始值 `auto` 的行為仍可能跟隨父元素。不同瀏覽器對巢狀情況的實作曾有差異。重要的文字要明確允許選取，跨越邊界時也要確認實際貼上的結果。"
+    ],
+    "cn": [
+      "保留局部选择命令的能力",
+      "复制终端命令的人可能只想取出文件路径。让命令保持普通的文本选择方式，只在装饰用的提示符上防止误选。使用 Master CSS 时，将 `select-none` 放在提示符上，`select-text` 放在命令上。先拖动选择文件名，再从提示符外开始，跨过两个元素选择。",
+      "即使规范将这个属性定义为不继承，初始值 `auto` 的行为仍可能跟随父元素。不同浏览器对嵌套情况的实现曾有差异。重要的文字要明确允许选择，跨越边界时也要确认实际粘贴的结果。"
+    ],
+    "ja": [
+      "コマンドの一部だけ選べるようにする",
+      "端末のコマンドからファイルパスだけを取りたいことがあります。コマンドは通常の文字選択を残し、装飾用のプロンプトだけ誤選択を防ぎます。Master CSS ではプロンプトに `select-none`、コマンドに `select-text` を使います。ファイル名をドラッグし、次はプロンプトの外から両方をまたいで選びます。",
+      "仕様では継承しないプロパティですが、初期値の `auto` は親の動作に従うことがあります。入れ子の場合はブラウザーによる実装の違いもあります。選択が重要な箇所は明示的に文字選択を許可し、境界をまたぐ場合は貼り付けた結果も確認します。"
+    ],
+    "ko": [
+      "명령의 일부만 선택할 수 있게 두기",
+      "터미널 명령에서 파일 경로만 복사하려는 사람이 있을 수 있습니다. 명령은 일반 텍스트 선택을 유지하고 장식용 프롬프트만 우발적인 선택을 막습니다. Master CSS에서는 프롬프트에 `select-none`, 명령에 `select-text`를 씁니다. 파일 이름 위를 드래그한 뒤 프롬프트 밖에서 시작해 두 요소를 가로질러 선택합니다.",
+      "명세에서는 상속되지 않는 속성이지만 초깃값 `auto`는 부모 동작을 따를 수 있습니다. 중첩된 경우에는 브라우저별 구현 차이가 있었습니다. 중요한 부분에는 텍스트 선택을 명시적으로 허용하고 경계를 가로질러 선택하면 실제 붙여 넣은 결과도 확인합니다."
+    ],
+    "th": [
+      "ให้เลือกบางส่วนของคำสั่งได้",
+      "คนที่คัดลอกคำสั่งเทอร์มินัลอาจต้องการเพียงพาธไฟล์ คงการเลือกข้อความตามปกติของคำสั่งและป้องกันการเลือกโดยพลาดเฉพาะที่สัญลักษณ์พร้อมรับคำสั่ง ใน Master CSS ใช้ `select-none` บนสัญลักษณ์นั้นและ `select-text` บนคำสั่ง ลองลากเลือกชื่อไฟล์ แล้วเริ่มจากนอกสัญลักษณ์และลากผ่านทั้งสององค์ประกอบ",
+      "แม้ข้อกำหนดระบุว่าพร็อพเพอร์ตีนี้ไม่สืบทอด แต่ค่าเริ่มต้น `auto` อาจทำงานตามองค์ประกอบแม่ การรองรับกรณีซ้อนกันเคยต่างกันตามเบราว์เซอร์ ระบุให้เลือกข้อความได้โดยตรงในส่วนสำคัญ และตรวจผลที่วางจริงเมื่อลากข้ามขอบเขต"
+    ],
+    "css": ".prompt {\n  -webkit-user-select: none;\n  user-select: none;\n}\n\n.command {\n  -webkit-user-select: text;\n  user-select: text;\n}",
+    "html": "<p>\n  <span class=\"prompt\" aria-hidden=\"true\">$</span>\n  <code class=\"command\">cat notes/route.txt</code>\n</p>",
+    "classes": "select-none select-text",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/user-select"
+  },
+  {
+    "id": "copy-check",
+    "en": [
+      "Verify the destination as well as the highlight",
+      "Select the identifier and use the platform’s Copy command. Paste into a plain text field. The ticket reference should contain eight characters, including both hyphens. Check both ends for stray spaces. Repeat with a value that starts with zero to catch a form that converts the reference to a number. Highlighting alone does not guarantee a clipboard update. A dedicated Copy button should confirm success only after copying the value.",
+      "Try a long press and adjust the selection handles on a touch device. Text selection, dragging a link and opening a context menu use different browser behaviors. If a selection starts a link drag, inspect the markup before changing the selection rule."
+    ],
+    "tw": [
+      "確認貼上結果與反白範圍",
+      "選取識別碼，使用平台的複製指令，再貼進純文字欄位。這組訂票編號應該有八個字元，包含兩個連字號。檢查頭尾有沒有多出空格。換成以零開頭的值再試一次，就能發現表單是否把代碼轉成數字。反白本身不保證剪貼簿已更新。專用的複製按鈕應在複製完成後才顯示成功。",
+      "也在觸控裝置上長按並調整選取把手。選取文字、拖曳連結與開啟快顯選單各有不同的瀏覽器行為。若選取時變成拖曳連結，先檢查標記，再改選取規則。"
+    ],
+    "cn": [
+      "确认粘贴结果和高亮范围",
+      "选中标识符，使用平台的复制命令，再粘贴到纯文本字段。这组订票编号应该有八个字符，包括两个连字符。检查首尾有没有多余的空格。换成以零开头的值再试一次，就能发现表单是否把代码转成数字。高亮本身不能保证剪贴板已更新。专用的复制按钮应该在复制完成后才显示成功。",
+      "也在触屏设备上长按并调整选择手柄。选择文本、拖动链接和打开上下文菜单各有不同的浏览器行为。如果选择时变成拖动链接，先检查标记，再改选择规则。"
+    ],
+    "ja": [
+      "選択範囲と貼り付け先を確認する",
+      "識別子を選んでプラットフォームのコピー操作を使い、プレーンテキスト欄に貼り付けます。このチケット番号はハイフン 2 つを含む 8 文字です。両端に余分な空白がないか確認します。ゼロで始まる値でも試し、フォームがコードを数値に変換していないか調べます。選択表示だけでクリップボードの更新は保証されません。専用のコピーボタンはコピーが完了してから成功を知らせます。",
+      "タッチ端末で長押しして範囲のハンドルも調整します。文字選択、リンクのドラッグ、コンテキストメニューの表示は別の動作です。選択しようとしてリンクのドラッグが始まるなら選択規則を変える前にマークアップを調べます。"
+    ],
+    "ko": [
+      "강조 범위와 붙여 넣은 결과 함께 확인하기",
+      "식별자를 선택하고 플랫폼의 복사 명령을 사용해 일반 텍스트 필드에 붙여 넣습니다. 이 티켓 번호는 하이픈 두 개를 포함해 여덟 글자입니다. 양 끝에 여분의 공백이 없는지 확인합니다. 0으로 시작하는 값으로도 시험해 양식이 코드를 숫자로 변환하는지 알아봅니다. 강조 표시만으로는 클립보드 갱신을 보장하지 않습니다. 전용 복사 버튼은 복사가 완료된 후에만 성공을 알려야 합니다.",
+      "터치 기기에서 길게 누르고 선택 핸들을 조절해 봅니다. 텍스트 선택과 링크 드래그, 상황에 맞는 메뉴 열기는 서로 다른 브라우저 동작입니다. 선택하려다 링크 드래그가 시작되면 선택 규칙을 바꾸기 전에 마크업을 확인합니다."
+    ],
+    "th": [
+      "ตรวจทั้งแถบที่เลือกและผลที่ปลายทาง",
+      "เลือกรหัสแล้วใช้คำสั่งคัดลอกของแพลตฟอร์ม วางในช่องข้อความธรรมดา รหัสตั๋วนี้ควรได้แปดอักขระรวมยัติภังค์สองตัว ตรวจว่าหัวท้ายไม่มีช่องว่างเกิน ลองซ้ำด้วยค่าที่ขึ้นต้นด้วยศูนย์เพื่อดูว่าฟอร์มแปลงรหัสเป็นตัวเลขหรือไม่ การเน้นอย่างเดียวไม่ได้รับประกันว่าคลิปบอร์ดเปลี่ยนแล้ว ปุ่มคัดลอกควรแจ้งผลสำเร็จเมื่อคัดลอกเสร็จแล้วเท่านั้น",
+      "ลองกดค้างแล้วปรับจุดจับขอบเขตการเลือกบนอุปกรณ์สัมผัส การเลือกข้อความ การลากลิงก์ และการเปิดเมนูตามบริบทใช้พฤติกรรมเบราว์เซอร์ต่างกัน หากพยายามเลือกแล้วกลายเป็นลากลิงก์ ให้ตรวจมาร์กอัปก่อนแก้กฎการเลือก"
+    ]
+  },
+  {
+    "id": "selection-access",
+    "en": [
+      "Preserve reading and translation workflows",
+      "Some readers highlight a line to keep their place, select a word for a dictionary or copy an error message into a support request. Disabling selection across the page removes those options from ordinary use. Restrict exceptions to the smallest relevant control.",
+      "Selection rules do not protect sensitive content. Text included in the document can still be read by other means. Keep private data out of responses sent to anyone who should not see it."
+    ],
+    "tw": [
+      "保留閱讀與翻譯的操作方式",
+      "有些讀者會反白一行來記住閱讀位置、選取單字查字典，或把錯誤訊息複製到客服表單。整頁停用選取會讓這些日常操作變得困難。只在必要控制項的最小範圍內限制選取。",
+      "選取規則無法保護敏感內容。放進文件的文字仍可以透過其他方式讀取。傳給沒有權限查看的使用者時，回應裡就不應包含私人資料。"
+    ],
+    "cn": [
+      "保留阅读和翻译的操作方式",
+      "有些读者会高亮一行来记住阅读位置、选中单词查字典，或把错误消息复制到客服表单。整页禁用选择会让这些日常操作变得困难。只在必要控件的最小范围内限制选择。",
+      "选择规则无法保护敏感内容。放进文档的文字仍可以通过其他方式读取。发给无权查看的用户时，响应里就不应包含私人数据。"
+    ],
+    "ja": [
+      "読み方や翻訳の手段を保つ",
+      "読んでいる位置を見失わないよう一行を選ぶ人も、単語を辞書で調べたりエラーメッセージを問い合わせにコピーしたりする人もいます。ページ全体で選択を止めるとこうした日常操作が難しくなります。例外は必要な部品の最小範囲に絞ります。",
+      "選択の規則では機密情報を保護できません。文書内の文字は他の方法でも読めます。閲覧権限のないユーザーへのレスポンスには非公開のデータを含めないようにします。"
+    ],
+    "ko": [
+      "읽기와 번역에 쓰는 방법 보존하기",
+      "읽는 위치를 표시하려고 한 줄을 선택하거나 단어를 사전에서 찾고 오류 메시지를 지원 요청에 복사하는 독자도 있습니다. 페이지 전체에서 선택을 막으면 이런 일상적인 동작이 어려워집니다. 예외는 필요한 컨트롤의 최소 범위로 제한합니다.",
+      "선택 규칙으로 민감한 내용을 보호할 수 없습니다. 문서에 담긴 텍스트는 다른 수단으로도 읽을 수 있습니다. 볼 권한이 없는 사람에게 보내는 응답에는 비공개 데이터를 포함하지 않습니다."
+    ],
+    "th": [
+      "คงวิธีอ่านและแปลข้อความ",
+      "บางคนเลือกหนึ่งบรรทัดเพื่อจำตำแหน่งที่อ่าน เลือกคำไปเปิดพจนานุกรม หรือคัดลอกข้อความผิดพลาดไปแจ้งฝ่ายสนับสนุน การปิดการเลือกทั้งหน้าทำให้วิธีใช้ปกติเหล่านี้ทำได้ยาก จำกัดข้อยกเว้นไว้เฉพาะส่วนเล็กที่สุดของตัวควบคุมที่จำเป็น",
+      "กฎการเลือกไม่ปกป้องข้อมูลอ่อนไหว ข้อความที่อยู่ในเอกสารยังอ่านได้ด้วยวิธีอื่น อย่าใส่ข้อมูลส่วนตัวในผลตอบกลับที่ส่งให้คนที่ไม่มีสิทธิ์ดู"
+    ]
+  }
+]

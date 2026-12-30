@@ -1,0 +1,115 @@
+[
+  {
+    "id": "count-the-buttons",
+    "en": [
+      "Which item starts the second group?",
+      "Count the labels from the right in the preview. Each has `32px` of content width and `6px` of padding per side. The three together take `132px`. The `200px` row therefore has `68px` to distribute.",
+      "Give B the class `mxs-auto`. Its inline start is its right edge, so the entire remainder falls between A and B. Put the same class on C instead and only C separates from the group. No element changes its place in the document."
+    ],
+    "tw": [
+      "哪個項目是第二組的開頭？",
+      "在預覽中從右邊開始數標籤。每個標籤的內容寬 `32px`，兩側各有 `6px` 內距。三個合計佔 `132px`，因此寬 `200px` 的一列還有 `68px` 可分配。",
+      "替 B 加上 `mxs-auto`。它的行內起點在右緣，所以全部剩餘空間都會落在 A 和 B 之間。若改將同一個類別放在 C 上，就只會把 C 從群組中分開。元素在文件中的順序完全不變。"
+    ],
+    "cn": [
+      "哪个项目是第二组的开头？",
+      "在预览中从右边开始数标签。每个标签的内容宽 `32px`，两侧各有 `6px` 内边距。三个合计占 `132px`，因此宽 `200px` 的一行还有 `68px` 可以分配。",
+      "给 B 加上 `mxs-auto`。它的行内起点在右缘，所以全部剩余空间都会落在 A 和 B 之间。若改将同一个类放在 C 上，就只会把 C 从组里分开。元素在文档中的顺序完全不变。"
+    ],
+    "ja": [
+      "2 組目の先頭はどの項目か",
+      "プレビューのラベルを右から数えます。それぞれ内容幅は `32px`、左右のパディングは各 `6px` です。3 つで `132px` を使うため、幅 `200px` の行で分けられるのは `68px` です。",
+      "B に `mxs-auto` を付けます。インライン始端が右端なので、余りはすべて A と B の間に入ります。代わりに C に同じクラスを付けると C だけが離れます。文書での要素の順番は変わりません。"
+    ],
+    "ko": [
+      "두 번째 그룹을 시작하는 항목 찾기",
+      "미리보기에서 레이블을 오른쪽부터 셉니다. 각 레이블은 내용 너비가 `32px`이고 양옆에 안쪽 여백이 `6px`씩 있습니다. 셋을 합쳐 `132px`을 쓰므로 너비 `200px`인 행에서 `68px`을 나눌 수 있습니다.",
+      "B에 `mxs-auto`를 적용합니다. 인라인 시작은 오른쪽 끝이므로 남은 공간이 모두 A와 B 사이에 들어갑니다. 대신 C에 같은 클래스를 적용하면 C만 그룹에서 떨어집니다. 문서에서 요소의 순서는 그대로입니다."
+    ],
+    "th": [
+      "รายการใดขึ้นต้นกลุ่มที่สอง",
+      "นับป้ายในตัวอย่างจากขวา แต่ละป้ายมีเนื้อหากว้าง `32px` และระยะขอบในด้านละ `6px` สามป้ายรวมกันใช้ `132px` ในแถวกว้าง `200px` จึงเหลือพื้นที่ให้แบ่ง `68px`",
+      "ใส่คลาส `mxs-auto` ที่ B ด้านเริ่มอินไลน์คือขอบขวา พื้นที่ที่เหลือทั้งหมดจึงอยู่ระหว่าง A กับ B หากย้ายคลาสเดียวกันไปที่ C จะแยกเฉพาะ C ออกจากกลุ่ม ลำดับองค์ประกอบในเอกสารไม่เปลี่ยน"
+    ]
+  },
+  {
+    "id": "split-or-space",
+    "keys": [
+      "0",
+      "12px",
+      "auto"
+    ],
+    "en": [
+      "Split the row or add a fixed gap?",
+      "Keep this item next to its predecessor, subject to spacing supplied by the container or the previous item.",
+      "Keep a predictable amount of space before just this item. It is additional to any `gap` set on the row.",
+      "Use spare room after flex sizing. If both B and C have automatic start margins, they share the `68px` in this example equally, leaving `34px` before each one."
+    ],
+    "tw": [
+      "分開整列，還是加入固定間距？",
+      "讓項目緊鄰前一項，兩者之間仍會保留容器或前一項所提供的間距。",
+      "只在這個項目前保留可預測的距離。這會加在整列設定的 `gap` 之外。",
+      "使用彈性尺寸分配後的剩餘空間。若 B 和 C 的起始側外距都設為自動，它們就會平分範例中的 `68px`，各自前面留出 `34px`。"
+    ],
+    "cn": [
+      "分开整行，还是添加固定间距？",
+      "让项目紧邻前一项，两者之间仍会保留容器或前一项提供的间距。",
+      "只在这个项目前保留可预测的距离。这会加在整行设置的 `gap` 之外。",
+      "使用弹性尺寸分配后的剩余空间。若 B 和 C 的起始侧外边距都设为自动，它们就会平分示例中的 `68px`，各自前面留出 `34px`。"
+    ],
+    "ja": [
+      "グループを分けるか固定の間隔を足すか",
+      "前の項目の隣に置きます。コンテナーや前の項目が設けた間隔は残ります。",
+      "この項目の手前だけに一定の空きを取ります。行に設定した `gap` に加算されます。",
+      "伸縮の後に余った空間を使います。B と C の始端マージンを両方とも自動にすると、例の `68px` を等分してそれぞれの前に `34px` ずつ入ります。"
+    ],
+    "ko": [
+      "그룹 나누기와 고정 간격 추가하기",
+      "항목을 앞 항목 옆에 둡니다. 컨테이너나 앞 항목에서 제공하는 간격은 남습니다.",
+      "이 항목 앞에만 일정한 공간을 둡니다. 행에 설정한 `gap`에 추가됩니다.",
+      "플렉스 크기 계산 후 남은 공간을 씁니다. B와 C의 시작 쪽 바깥 여백이 모두 자동이면 예제의 `68px`을 똑같이 나누어 각각 앞에 `34px`씩 둡니다."
+    ],
+    "th": [
+      "แยกกลุ่มหรือเพิ่มระยะคงที่",
+      "ให้รายการนี้อยู่ติดกับรายการก่อนหน้า โดยยังมีระยะที่คอนเทนเนอร์หรือรายการก่อนหน้ากำหนดไว้",
+      "เว้นระยะคงที่เฉพาะก่อนรายการนี้ ระยะนี้จะบวกกับ `gap` ที่ตั้งไว้บนแถว",
+      "ใช้พื้นที่ที่เหลือหลังคำนวณขนาดเฟล็กซ์ หากทั้ง B และ C มีระยะขอบนอกด้านเริ่มอัตโนมัติ ทั้งสองจะแบ่ง `68px` ในตัวอย่างเท่ากัน จึงเหลือด้านหน้ารายการละ `34px`"
+    ],
+    "source": "https://www.w3.org/TR/css-flexbox-1/#auto-margins"
+  },
+  {
+    "id": "keep-the-group-together",
+    "en": [
+      "Keep the actions together when the row wraps",
+      "Automatic margins distribute space within each flex line. If B and C must stay together when the row narrows, group the actions inside a wrapper and put the automatic margin on that wrapper. It can move to the next line as a unit. Let the wrapper itself wrap if translated actions get too wide.",
+      "Try both text directions on the toolbar. Keep the group’s direction consistent with the toolbar. An individual label with a different direction can set it inside the group without changing which edge of the wrapper takes the margin."
+    ],
+    "tw": [
+      "換行時讓操作項目留在一起",
+      "自動外距會在每個彈性行內分配空間。若整列變窄時 B 和 C 必須留在一起，請用一個元素包住這組操作，將自動外距設在外層。這組項目就能整組移到下一行。如果翻譯後的操作太寬，也請允許群組內部換行。",
+      "在工具列上測試兩種文字方向。讓群組的方向和工具列一致。若個別標籤需要不同方向，可以在群組內設定，不會改變外層元素取得外距的那一側。"
+    ],
+    "cn": [
+      "换行时让操作项留在一起",
+      "自动外边距会在每个弹性行内分配空间。若整行变窄时 B 和 C 必须留在一起，请用一个元素包住这组操作，将自动外边距设在外层。这组项目就能整体移到下一行。如果翻译后的操作太宽，也请允许组内换行。",
+      "在工具栏上测试两种文本方向。让组的方向与工具栏一致。若个别标签需要不同方向，可以在组内设置，不会改变外层元素获得外边距的那一侧。"
+    ],
+    "ja": [
+      "折り返しても操作をまとめておく",
+      "自動マージンはフレックス行ごとに空間を分けます。行が狭くなっても B と C をまとめたいなら、操作をラッパーで囲み、自動マージンはラッパーに指定します。まとまって次の行に移れます。翻訳した操作名が長すぎる場合はグループ内の折り返しも許可します。",
+      "ツールバーの文字方向を両方試します。グループはツールバーと同じ方向に保ちます。一部のラベルを別の方向にしたい場合は内側で指定すると、ラッパーのマージンの付く側は変わりません。"
+    ],
+    "ko": [
+      "줄바꿈할 때도 작업을 함께 두기",
+      "자동 바깥 여백은 플렉스 줄마다 공간을 나눕니다. 행이 좁아져도 B와 C가 함께 있어야 한다면 두 작업을 한 요소로 감싸고 그 요소에 자동 바깥 여백을 지정합니다. 한 묶음으로 다음 줄로 옮겨갈 수 있습니다. 번역된 작업 이름이 너무 넓으면 그룹 안에서도 줄바꿈을 허용합니다.",
+      "도구 모음에서 두 텍스트 방향을 모두 테스트합니다. 그룹 방향은 도구 모음과 같게 유지합니다. 개별 레이블의 방향이 달라야 한다면 그룹 안쪽에 지정해 바깥 요소의 여백 방향이 바뀌지 않도록 합니다."
+    ],
+    "th": [
+      "เก็บปุ่มไว้ด้วยกันเมื่อขึ้นบรรทัดใหม่",
+      "ระยะขอบนอกอัตโนมัติแบ่งพื้นที่ภายในแต่ละบรรทัดเฟล็กซ์ หาก B และ C ต้องอยู่ด้วยกันเมื่อแถวแคบลง ให้ครอบกลุ่มปุ่มแล้วกำหนดระยะขอบนอกอัตโนมัติที่ตัวครอบ ทั้งกลุ่มจะย้ายไปบรรทัดใหม่พร้อมกันได้ หากปุ่มที่แปลแล้วกว้างเกินไป ให้ตัดบรรทัดภายในกลุ่มด้วย",
+      "ลองทิศข้อความทั้งสองแบบที่แถบเครื่องมือ รักษาทิศของกลุ่มให้ตรงกับแถบ หากป้ายใดต้องใช้ทิศต่างออกไป ให้กำหนดที่ป้ายภายในกลุ่มโดยไม่เปลี่ยนด้านที่ตัวครอบรับระยะขอบนอก"
+    ],
+    "css": ".toolbar,\n.actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n.actions { margin-inline-start: auto; }",
+    "html": "<div class=\"toolbar\" dir=\"rtl\">\n  <span>A</span>\n  <div class=\"actions\">\n    <button type=\"button\">B</button>\n    <button type=\"button\">C</button>\n  </div>\n</div>"
+  }
+]

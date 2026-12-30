@@ -1,0 +1,105 @@
+[
+  {
+    "id": "find-the-missing-list",
+    "en": [
+      "Find the declaration that won",
+      "Try this broken label. In the Styles panel, `.turned` wins because both rules are unlayered, their selectors have equal specificity and `.turned` comes later. The center of A is back in its layout slot. Disable the second declaration and the label moves right again.",
+      "Replace the second property with `rotate: 30deg`. Both declarations are now active, just as in the preview. Inspect `rotate` and `transform` separately in Computed. The matrix shown for `transform` alone omits the independent rotation."
+    ],
+    "tw": [
+      "找出最後生效的宣告",
+      "試試這個有問題的標籤。在樣式面板可以看到 `.turned` 勝出。兩條規則都未分層，選擇器權重相同，而 `.turned` 寫在後面。A 的中心回到排版時的位置。停用第二個宣告，標籤就會再向右移。",
+      "把第二個宣告改成 `rotate: 30deg`。現在兩個宣告都會生效，和預覽一樣。在計算樣式中分別查看 `rotate` 和 `transform`。單看 `transform` 的矩陣，會漏掉獨立設定的旋轉。"
+    ],
+    "cn": [
+      "找出最终生效的声明",
+      "试试这个有问题的标签。在样式面板中可以看到 `.turned` 胜出。两条规则都未分层，选择器优先级相同，而 `.turned` 写在后面。A 的中心回到了布局时的位置。停用第二条声明，标签就会再次向右移动。",
+      "把第二条声明改为 `rotate: 30deg`。现在两条声明都会生效，和预览一样。在计算样式中分别查看 `rotate` 和 `transform`。单看 `transform` 的矩阵，会漏掉单独设置的旋转。"
+    ],
+    "ja": [
+      "どの宣言が適用されたかを調べる",
+      "次のラベルで問題を再現します。スタイルパネルでは `.turned` が優先されています。どちらのルールもレイヤーの外にあり、詳細度が等しく、`.turned` が後にあるためです。A の中心はレイアウト上の元の位置に戻ります。二つ目の宣言を無効にすると再び右に動きます。",
+      "二つ目の宣言を `rotate: 30deg` に変えます。プレビューと同じく両方が有効になります。計算済みスタイルで `rotate` と `transform` を別々に確認してください。`transform` の行列だけでは個別に指定した回転がわかりません。"
+    ],
+    "ko": [
+      "어떤 선언이 적용됐는지 확인하기",
+      "다음 레이블로 문제를 재현해 보세요. 스타일 패널에서 `.turned`가 우선합니다. 두 규칙 모두 레이어 밖에 있고 선택자의 명시도가 같으며 `.turned`가 뒤에 나오기 때문입니다. A의 중심은 레이아웃에서 차지했던 원래 위치로 돌아갑니다. 두 번째 선언을 끄면 레이블이 다시 오른쪽으로 움직입니다.",
+      "두 번째 선언을 `rotate: 30deg`로 바꾸면 미리보기처럼 두 선언이 모두 적용됩니다. 계산된 스타일에서 `rotate`와 `transform`을 따로 확인하세요. `transform`의 행렬에는 개별 속성으로 지정한 회전이 포함되지 않습니다."
+    ],
+    "th": [
+      "หาการประกาศที่มีผล",
+      "ลองใช้ป้ายนี้เพื่อดูปัญหา ในแผงสไตล์จะเห็นว่า `.turned` มีผล เพราะกฎทั้งสองอยู่นอกเลเยอร์ ความเจาะจงของซีเล็กเตอร์เท่ากัน และ `.turned` อยู่ทีหลัง จุดกึ่งกลางของ A กลับไปยังตำแหน่งเดิมในเลย์เอาต์ ปิดการประกาศที่สองแล้วป้ายจะเลื่อนไปทางขวาอีกครั้ง",
+      "เปลี่ยนการประกาศที่สองเป็น `rotate: 30deg` ตอนนี้ทั้งสองมีผลเหมือนในตัวอย่าง ดู `rotate` และ `transform` แยกกันในแผงค่าที่คำนวณแล้ว เมทริกซ์ของ `transform` เพียงอย่างเดียวจะไม่รวมการหมุนที่กำหนดแยกไว้"
+    ],
+    "css": "div {\n  width: 48px;\n  line-height: 48px;\n  text-align: center;\n}\n\n.label { transform: translateX(60px); }\n.turned { transform: rotate(30deg); }",
+    "html": "<div class=\"label turned\">A</div>"
+  },
+  {
+    "id": "measure-the-center",
+    "en": [
+      "Follow the new axis",
+      "The browser builds the coordinate system using the individual properties in the order `translate`, `rotate`, `scale`, then the `transform` list in this example. The list’s `translateX(60px)` follows an axis already turned clockwise. The horizontal distance is `60 × cos(30°)` and the vertical distance is `60 × sin(30°)`.",
+      "Dragging a ruler to the left edge will give a smaller number. A `48px` square turned by `30deg` has a bounding rectangle about `65.6px` wide. Compare the centers, or add half of each rectangle’s width to its own left coordinate before subtracting."
+    ],
+    "tw": [
+      "沿著轉過的軸量距離",
+      "在這個例子裡，瀏覽器依序用 `translate`、`rotate`、`scale` 這些獨立屬性建立座標系，再套用 `transform` 清單。清單中的 `translateX(60px)` 沿著已經順時針轉動的軸移動。水平距離是 `60 × cos(30°)`，垂直距離是 `60 × sin(30°)`。",
+      "如果用尺量到左邊緣，數字會比較小。邊長 `48px` 的正方形轉 `30deg` 後，外接矩形寬約 `65.6px`。請比較中心位置，或先在每個矩形的左側座標加上自身寬度的一半再相減。"
+    ],
+    "cn": [
+      "沿旋转后的轴测距",
+      "在这个例子中，浏览器依次用 `translate`、`rotate`、`scale` 这些独立属性建立坐标系，再应用 `transform` 列表。列表中的 `translateX(60px)` 沿着已经顺时针旋转的轴移动。水平距离是 `60 × cos(30°)`，垂直距离是 `60 × sin(30°)`。",
+      "如果用尺量到左边缘，数值会偏小。边长 `48px` 的正方形旋转 `30deg` 后，外接矩形宽约 `65.6px`。请比较中心位置，或先在每个矩形的左侧坐标加上自身宽度的一半再相减。"
+    ],
+    "ja": [
+      "回転後の軸に沿って測る",
+      "この例では個別プロパティ `translate`、`rotate`、`scale` の順で座標系を作り、その後に `transform` のリストを適用します。リストの `translateX(60px)` は既に時計回りに傾いた軸に沿います。水平方向の距離は `60 × cos(30°)`、垂直方向は `60 × sin(30°)` です。",
+      "左端までの距離を測ると値が小さくなります。一辺 `48px` の正方形を `30deg` 回転すると外接矩形の幅は約 `65.6px` になります。それぞれの矩形の左端の座標に自身の幅の半分を足し、中心同士の差を求めましょう。"
+    ],
+    "ko": [
+      "돌아간 축을 따라 거리 재기",
+      "이 예제에서는 개별 속성 `translate`, `rotate`, `scale` 순서로 좌표계를 만들고 그 뒤에 `transform` 목록을 적용합니다. 목록의 `translateX(60px)`는 이미 시계 방향으로 돌아간 축을 따릅니다. 수평 거리는 `60 × cos(30°)`이고 수직 거리는 `60 × sin(30°)`입니다.",
+      "왼쪽 끝까지 재면 값이 작게 나옵니다. 한 변이 `48px`인 정사각형을 `30deg` 돌리면 경계 사각형의 너비가 약 `65.6px`이 됩니다. 각 사각형의 왼쪽 좌표에 자기 너비의 절반을 더한 뒤 두 중심의 차이를 구하세요."
+    ],
+    "th": [
+      "วัดตามแกนที่หมุนแล้ว",
+      "ในตัวอย่างนี้เบราว์เซอร์สร้างระบบพิกัดจากพร็อพเพอร์ตีแยกตามลำดับ `translate`, `rotate`, `scale` แล้วจึงใช้รายการ `transform` ดังนั้น `translateX(60px)` ในรายการจึงเลื่อนตามแกนที่หมุนตามเข็มนาฬิกาไปแล้ว ระยะแนวนอนคือ `60 × cos(30°)` และระยะแนวตั้งคือ `60 × sin(30°)`",
+      "หากวัดจากขอบซ้ายจะได้ค่าน้อยกว่า สี่เหลี่ยมจัตุรัสด้านละ `48px` ที่หมุน `30deg` จะมีกรอบครอบกว้างประมาณ `65.6px` ลองบวกครึ่งหนึ่งของความกว้างของแต่ละกรอบเข้ากับพิกัดด้านซ้ายของกรอบนั้น แล้วหาผลต่างระหว่างจุดกึ่งกลาง"
+    ],
+    "source": "https://www.w3.org/TR/css-transforms-2/#transform-rendering"
+  },
+  {
+    "id": "horizontal-offset",
+    "en": [
+      "Keep all 60 pixels horizontal",
+      "If you control the full list, write `transform: translateX(60px) rotate(30deg)`. This time the horizontal axis is still level at the translation step. The label turns in place around its center.",
+      "For independent controls, remove both `transform` declarations from the broken label and use the two individual properties. Add `(translate:60px)` and `(rotate:30deg)` to the same label. Keeping the old translation as well would give you two displacements."
+    ],
+    "tw": [
+      "保持水平位移 60px",
+      "能控制整份清單時，寫成 `transform: translateX(60px) rotate(30deg)`。這次套用平移時，水平軸還沒轉動。標籤會繞著自己的中心原地旋轉。",
+      "若想分開控制，請移除問題範例中兩個 `transform` 宣告，改用獨立屬性。把 `(translate:60px)` 和 `(rotate:30deg)` 一起加到標籤上。若保留舊的平移，位移就會套用兩次。"
+    ],
+    "cn": [
+      "保持水平位移 60px",
+      "能控制整个列表时，写成 `transform: translateX(60px) rotate(30deg)`。这次应用平移时，水平轴还没旋转。标签会围绕自己的中心原地旋转。",
+      "如果想分开控制，请移除问题示例中的两条 `transform` 声明，改用独立属性。把 `(translate:60px)` 和 `(rotate:30deg)` 一起加到标签上。保留旧的平移会叠加两次位移。"
+    ],
+    "ja": [
+      "水平方向の移動を 60px に保つ",
+      "リスト全体を編集できる場合は `transform: translateX(60px) rotate(30deg)` と書きます。移動を適用するときはまだ水平軸が傾いていません。ラベルは自身の中心を軸にその場で回転します。",
+      "個別に制御する場合は、問題を再現した例から `transform` の宣言を二つとも取り除き、個別プロパティを使います。同じラベルに `(translate:60px)` と `(rotate:30deg)` を付けます。以前の移動を残すと二重に移動してしまいます。"
+    ],
+    "ko": [
+      "수평 이동 거리 60px 유지하기",
+      "목록 전체를 수정할 수 있다면 `transform: translateX(60px) rotate(30deg)`로 작성하세요. 이동을 적용할 때 수평축이 아직 기울지 않아 레이블이 자신의 중심을 기준으로 제자리에서 회전합니다.",
+      "따로 제어하려면 문제를 재현한 예제에서 `transform` 선언 두 개를 모두 지우고 개별 속성을 사용하세요. 같은 레이블에 `(translate:60px)`과 `(rotate:30deg)`를 붙입니다. 기존 이동을 남기면 이동이 두 번 적용됩니다."
+    ],
+    "th": [
+      "รักษาระยะในแนวนอนให้เท่ากับ 60px",
+      "หากแก้รายการได้ทั้งหมด ให้เขียน `transform: translateX(60px) rotate(30deg)` คราวนี้แกนแนวนอนยังไม่เอียงในขั้นที่เลื่อน ป้ายจึงหมุนอยู่กับที่รอบจุดกึ่งกลางของตัวเอง",
+      "หากต้องการควบคุมแยกกัน ให้ลบการประกาศ `transform` ทั้งสองรายการในตัวอย่างที่มีปัญหาแล้วใช้พร็อพเพอร์ตีแยก ใส่ `(translate:60px)` และ `(rotate:30deg)` บนป้ายเดียวกัน หากเก็บการเลื่อนเดิมไว้จะเกิดการเลื่อนสองครั้ง"
+    ],
+    "classes": "(translate:60px) (rotate:30deg)"
+  }
+]

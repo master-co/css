@@ -1,0 +1,110 @@
+[
+  {
+    "id": "thumb-and-track",
+    "keys": [
+      "auto",
+      "#174d70 #dbefff"
+    ],
+    "en": [
+      "Choose a pair the reader can see",
+      "The browser can match system scrollbars to the page’s `color-scheme`. On some platforms the track disappears until you move the pointer over the control.",
+      "The first color follows the visible portion of the list as you scroll. The second stays in place. Their contrast ratio is about 7.6 to 1. Supplying just one color makes the declaration invalid."
+    ],
+    "tw": [
+      "選擇容易辨識的配色",
+      "瀏覽器可依照頁面的 `color-scheme` 調整系統捲軸。在某些平台上，要等到指標移到捲軸上才看得到軌道。",
+      "第一個顏色會隨著清單可見範圍移動，第二個留在原處。兩者的對比度約為 7.6 比 1。只提供一個顏色會讓整個宣告失效。"
+    ],
+    "cn": [
+      "选择容易辨认的配色",
+      "浏览器可根据页面的 `color-scheme` 调整系统滚动条。在某些平台上，要等到指针移到滚动条上才看得见轨道。",
+      "第一个颜色会随着列表可见范围移动，第二个留在原处。两者的对比度约为 7.6 比 1。只提供一个颜色会让整个声明失效。"
+    ],
+    "ja": [
+      "見分けやすい配色を選ぶ",
+      "ブラウザーはページの `color-scheme` に応じてシステムのスクロールバーを調整できます。環境によってはポインターを重ねるまでトラックが見えません。",
+      "最初の色はリストの表示範囲に合わせて移動し、次の色は同じ場所に残ります。両者のコントラスト比は約 7.6 対 1 です。色が 1 つだけだと宣言は無効です。"
+    ],
+    "ko": [
+      "알아보기 쉬운 색상 조합 고르기",
+      "브라우저는 페이지의 `color-scheme`에 맞춰 시스템 스크롤바를 조정할 수 있습니다. 일부 환경에서는 포인터를 올릴 때까지 트랙이 보이지 않습니다.",
+      "첫 색은 목록의 표시 범위에 따라 움직이고 둘째 색은 제자리에 있습니다. 둘의 명암비는 약 7.6 대 1입니다. 색을 하나만 지정하면 선언이 무효가 됩니다."
+    ],
+    "th": [
+      "เลือกคู่สีที่แยกออกได้ง่าย",
+      "เบราว์เซอร์ปรับแถบเลื่อนของระบบให้เข้ากับ `color-scheme` ของหน้าได้ บางแพลตฟอร์มจะไม่แสดงรางจนกว่าจะเลื่อนตัวชี้ไปเหนือแถบ",
+      "สีแรกเคลื่อนตามส่วนของรายการที่มองเห็น สีที่สองอยู่กับที่ ทั้งคู่มีอัตราส่วนคอนทราสต์ประมาณ 7.6 ต่อ 1 หากใส่เพียงสีเดียวการประกาศจะไม่มีผล"
+    ],
+    "source": "https://www.w3.org/TR/css-scrollbars-1/#scrollbar-color"
+  },
+  {
+    "id": "nested-palette",
+    "en": [
+      "Limit a palette to one panel",
+      "Scrollbar colors inherit. If a navy scrollbar also appears in a nested notes field, reset `scrollbar-color` on that field. To change the page scrollbar itself, place the declaration on `html`. A declaration on `body` can reach descendants without reaching the viewport.",
+      "On a platform without a visible track, check the thumb against the actual list background too. Test both idle and hover colors, since the browser can adjust them during use."
+    ],
+    "tw": [
+      "將配色限制在單一面板",
+      "捲軸顏色會繼承。若內層的備註欄也出現深藍色捲軸，請在該欄位重設 `scrollbar-color`。要改變整頁的捲軸，就把宣告寫在 `html` 上。寫在 `body` 上的宣告能傳到後代元素，卻不會套用到檢視區。",
+      "平台若沒有可見的軌道，也要比對滑塊和清單實際背景的顏色。瀏覽器可能在操作時調整色彩，請分別檢查閒置和指標停留時的配色。"
+    ],
+    "cn": [
+      "把配色限制在单个面板",
+      "滚动条颜色会继承。如果内层的备注栏也出现深蓝色滚动条，请在该字段重置 `scrollbar-color`。要改整页的滚动条，就把声明写在 `html` 上。写在 `body` 上的声明能传到后代元素，却不会应用到视口。",
+      "平台如果没有可见的轨道，也要对比滑块和列表实际背景的颜色。浏览器可能在操作时调整颜色，请分别检查空闲和指针悬停时的配色。"
+    ],
+    "ja": [
+      "配色を 1 つのパネルに限定する",
+      "スクロールバーの色は継承されます。中のメモ欄にも紺色のバーが出たら、その欄で `scrollbar-color` を戻します。ページのスクロールバーを変えるには `html` に宣言します。`body` の指定は子孫に届いてもビューポートには適用されません。",
+      "トラックが見えない環境では、つまみとリストの実際の背景色も比べます。操作中はブラウザーが色を変えることがあるので、通常時とホバー時を確認します。"
+    ],
+    "ko": [
+      "한 패널에만 색상 적용하기",
+      "스크롤바 색은 상속됩니다. 안쪽 메모란에도 남색 스크롤바가 나타나면 해당 필드에서 `scrollbar-color`를 초기화합니다. 페이지 스크롤바 색을 바꾸려면 `html`에 선언합니다. `body`에 선언하면 자손에게는 전달되지만 뷰포트에는 적용되지 않습니다.",
+      "트랙이 보이지 않는 환경이라면 손잡이 색을 실제 목록 배경색과도 비교합니다. 사용 중에 브라우저가 색을 조정할 수 있으므로 평소와 포인터를 올렸을 때 모두 확인합니다."
+    ],
+    "th": [
+      "จำกัดคู่สีไว้ที่แผงเดียว",
+      "สีแถบเลื่อนสืบทอดได้ ถ้าช่องบันทึกข้างในมีแถบสีน้ำเงินเข้มด้วย ให้คืนค่า `scrollbar-color` ที่ช่องนั้น หากต้องการเปลี่ยนแถบเลื่อนของหน้าให้ประกาศที่ `html` การประกาศที่ `body` ส่งต่อไปยังองค์ประกอบภายในได้แต่ไม่ส่งไปที่วิวพอร์ต",
+      "ถ้าแพลตฟอร์มไม่แสดงราง ให้เทียบสีตัวเลื่อนกับพื้นหลังจริงของรายการด้วย ตรวจทั้งตอนพักและตอนวางตัวชี้ เพราะเบราว์เซอร์อาจปรับสีขณะใช้งาน"
+    ],
+    "css": ".notes {\n  max-height: 18rem;\n  overflow: auto;\n  scrollbar-color: #174d70 #dbefff;\n}\n\n.notes textarea {\n  scrollbar-color: auto;\n}"
+  },
+  {
+    "id": "dark-log",
+    "en": [
+      "Check a dark activity log while scrolling",
+      "In a dark log the navy thumb `#174d70` can blend into `#13293d` when the overlay track fades. Those two colors have a contrast ratio of only about 1.7 to 1. The lighter thumb `#a8d8ff` gives about 9.9 to 1 against the log and 7.3 to 1 against the track `#213f57`.",
+      "Focus the log with `Tab` and press `End`. Watch the thumb as the final entry comes into view. In forced colors mode, check that you can still find and use the control with the system palette. The computed value can return to `auto`."
+    ],
+    "tw": [
+      "捲動時檢查深色活動記錄",
+      "覆蓋式捲軸的軌道淡出時，深藍色滑塊 `#174d70` 很容易和記錄區的深色背景 `#13293d` 混在一起，兩者的對比度只有約 1.7 比 1。改用淺色滑塊 `#a8d8ff`，與背景的對比度約為 9.9 比 1，與軌道 `#213f57` 則約為 7.3 比 1。",
+      "按 `Tab` 將焦點移到記錄區，再按 `End`。觀察最後一筆記錄出現時的滑塊。開啟強制色彩模式後，計算值可能回到 `auto`，請確認改用系統配色後仍能找到並操作捲軸。"
+    ],
+    "cn": [
+      "滚动时检查深色活动日志",
+      "覆盖式滚动条的轨道淡出时，深蓝色滑块 `#174d70` 容易和日志的深色背景 `#13293d` 混在一起，两者的对比度只有约 1.7 比 1。改用浅色滑块 `#a8d8ff`，与背景的对比度约为 9.9 比 1，与轨道 `#213f57` 则约为 7.3 比 1。",
+      "按 `Tab` 将焦点移到日志区域，再按 `End`。观察最后一条记录出现时的滑块。开启强制颜色模式后，计算值可能恢复为 `auto`，请确认使用系统配色时仍能找到并操作滚动条。"
+    ],
+    "ja": [
+      "暗い背景のログをスクロールして確認する",
+      "重ねて表示されるスクロールバーのトラックが消えると、紺色のつまみ `#174d70` がログの背景 `#13293d` に紛れます。この二色のコントラスト比は約 1.7 対 1 です。つまみを明るい `#a8d8ff` に変えると、背景とは約 9.9 対 1、トラック `#213f57` とは約 7.3 対 1 になります。",
+      "`Tab` でログにフォーカスし、`End` を押します。最後の記録が見えるまでつまみを観察します。強制カラーモードでは計算値が `auto` に戻る場合があります。システムの配色でもスクロールバーを見つけて操作できるか確認します。"
+    ],
+    "ko": [
+      "어두운 활동 로그를 스크롤하며 확인하기",
+      "오버레이 스크롤바의 트랙이 사라지면 손잡이 색(`#174d70`)과 로그 배경색(`#13293d`)을 구분하기 어려울 수 있습니다. 두 색의 명암비는 약 1.7 대 1입니다. 손잡이를 밝은 색(`#a8d8ff`)으로 바꾸면 배경과의 명암비는 약 9.9 대 1, 트랙 색(`#213f57`)과의 명암비는 약 7.3 대 1이 됩니다.",
+      "`Tab`으로 로그에 포커스를 두고 `End`를 누르세요. 마지막 항목이 나타날 때 손잡이를 살펴봅니다. 강제 색상 모드에서는 계산값이 `auto`로 돌아갈 수 있습니다. 시스템 색상으로도 스크롤바를 찾아 조작할 수 있는지 확인하세요."
+    ],
+    "th": [
+      "ตรวจบันทึกพื้นเข้มขณะเลื่อน",
+      "เมื่อรางของแถบเลื่อนแบบซ้อนทับจางหาย ตัวเลื่อนสีน้ำเงินเข้ม `#174d70` อาจกลืนกับพื้นหลังบันทึก `#13293d` สองสีนี้มีอัตราส่วนคอนทราสต์เพียงประมาณ 1.7 ต่อ 1 หากใช้ตัวเลื่อนสีอ่อน `#a8d8ff` จะได้ประมาณ 9.9 ต่อ 1 เมื่อเทียบกับพื้นหลัง และ 7.3 ต่อ 1 เมื่อเทียบกับราง `#213f57`",
+      "กด `Tab` เพื่อโฟกัสบันทึกแล้วกด `End` สังเกตตัวเลื่อนเมื่อรายการสุดท้ายปรากฏ ในโหมดบังคับสี ค่าที่คำนวณได้อาจกลับเป็น `auto` ตรวจว่าคุณยังหาและใช้แถบเลื่อนได้เมื่อใช้ชุดสีของระบบ"
+    ],
+    "css": ".log {\n  width: 14rem;\n  max-width: 100%;\n  height: 4.5rem;\n  overflow: auto;\n  line-height: 1.5rem;\n  color: #f0f6ff;\n  background: #13293d;\n  scrollbar-color: #a8d8ff #213f57;\n}",
+    "html": "<section class=\"log\" aria-label=\"Run log\" tabindex=\"0\">\n  09:00 Started<br>09:02 Imported<br>09:04 Validated<br>\n  09:05 Saved<br>09:07 Published\n</section>",
+    "source": "https://www.w3.org/TR/css-color-adjust-1/#forced-colors-properties"
+  }
+]

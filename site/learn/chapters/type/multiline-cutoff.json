@@ -1,0 +1,159 @@
+[
+  {
+    "id": "count-the-lines",
+    "en": [
+      "Where did the deadline go?",
+      "Read the card’s content in the element inspector. Two explicit breaks divide it into three lines. The boarding time is still there. With a font size of `16px` and a line height of `1.4`, each plain line needs about 22.4 pixels. Three need about 67.2 pixels. The card’s `2.8em` height gives them just 44.8 pixels.",
+      "Turn off `overflow: hidden` briefly. If the deadline reappears below the background, you have found the missing line and the edge that cut it off. The next card can still overlap it. Restore the clipping rule and try `h-auto` on the article. The background should now reach the end of the message."
+    ],
+    "tw": [
+      "登船期限去哪了？",
+      "在元素檢查器裡讀取卡片內容。兩個明確的換行把內容分成三行，登船時間仍在裡面。字級為 `16px`、行高為 `1.4` 時，每行純文字約需 22.4 像素。三行約需 67.2 像素。卡片高度 `2.8em` 只提供了 44.8 像素。",
+      "暫時關閉 `overflow: hidden`。若期限在背景下方重新出現，你就找到了消失的那一行和裁掉它的邊界。下一張卡片仍可能和它重疊。還原裁切規則，在 article 試用 `h-auto`。這時背景應該延伸到訊息結尾。"
+    ],
+    "cn": [
+      "登船截止时间去哪了？",
+      "在元素检查器中读取卡片内容。两个明确的换行把内容分成三行，登船时间仍在里面。字号为 `16px`、行高为 `1.4` 时，每行纯文字约需 22.4 像素。三行约需 67.2 像素。卡片高度 `2.8em` 只提供了 44.8 像素。",
+      "暂时关闭 `overflow: hidden`。如果截止时间在背景下方重新出现，你就找到了消失的那一行和裁掉它的边界。下一张卡片仍可能与它重叠。恢复裁剪规则，在 article 上试用 `h-auto`。这时背景应该延伸到消息结尾。"
+    ],
+    "ja": [
+      "乗船の締め切りはどこへ行ったか",
+      "要素の検査ツールでカードの内容を読みます。明示的な改行が二つあり、3 行に分かれています。乗船時刻はまだそこにあります。フォントサイズが `16px`、行の高さが `1.4` なら、通常の文字は 1 行約 22.4 ピクセル、3 行で約 67.2 ピクセル必要です。カードの高さ `2.8em` は 44.8 ピクセルしかありません。",
+      "一時的に `overflow: hidden` を外します。締め切りが背景の下に現れたら、消えた行と切り取った境界が分かります。このままでは次のカードと重なる場合があります。切り取りを元に戻して article に `h-auto` を試します。今度はメッセージの最後まで背景が伸びるはずです。"
+    ],
+    "ko": [
+      "승선 마감 시간은 어디로 갔을까?",
+      "요소 검사기에서 카드 내용을 읽습니다. 명시적인 줄바꿈 두 개로 세 줄이 나뉘고 승선 시간은 여전히 남아 있습니다. 글자 크기가 `16px`, 줄 높이가 `1.4`라면 일반 텍스트 한 줄에 약 22.4픽셀, 세 줄에 약 67.2픽셀이 필요합니다. 카드 높이 `2.8em`은 44.8픽셀만 제공합니다.",
+      "잠시 `overflow: hidden`을 끕니다. 마감 시간이 배경 아래에 나타나면 사라진 줄과 잘라 낸 경계를 찾은 것입니다. 이 상태로는 다음 카드와 겹칠 수 있습니다. 잘림 규칙을 복원하고 article에 `h-auto`를 적용하세요. 이제 메시지 끝까지 배경이 늘어나야 합니다."
+    ],
+    "th": [
+      "เวลาปิดรับขึ้นเรือหายไปไหน",
+      "อ่านเนื้อหาการ์ดในตัวตรวจสอบองค์ประกอบ การขึ้นบรรทัดใหม่ที่ระบุไว้สองครั้งแบ่งข้อความเป็นสามบรรทัด เวลาขึ้นเรือยังอยู่ เมื่อขนาดฟอนต์เป็น `16px` และความสูงบรรทัดเป็น `1.4` ข้อความธรรมดาต้องใช้ประมาณ 22.4 พิกเซลต่อบรรทัด สามบรรทัดต้องใช้ราว 67.2 พิกเซล แต่การ์ดสูง `2.8em` มีให้เพียง 44.8 พิกเซล",
+      "ลองปิด `overflow: hidden` ชั่วคราว หากเวลาปรากฏใต้พื้นหลัง คุณพบทั้งบรรทัดที่หายไปและขอบที่ตัดแล้ว แต่การ์ดถัดไปยังอาจทับบรรทัดนั้น คืนกฎการตัดแล้วลองใช้ `h-auto` กับ article คราวนี้พื้นหลังควรยาวถึงท้ายข้อความ"
+    ]
+  },
+  {
+    "id": "minimum-space",
+    "en": [
+      "Reserve two lines and allow more",
+      "For a timetable, give each announcement room for at least two lines. Use `min-block-size: 2lh` on the text area. The unit `lh` represents its computed line height. A short gate change and a two-line departure notice now occupy the same minimum space, while a longer cancellation notice can push the next row down.",
+      "Keep the actual block size automatic. A minimum by itself cannot undo a separate height limit. Inspect `max-height`, fixed grid rows and clipping on ancestors if the text area grows but its background still appears cut off."
+    ],
+    "tw": [
+      "預留兩行，容許更多行",
+      "時刻表中的每則公告可先預留至少兩行。在文字區設定 `min-block-size: 2lh`。單位 `lh` 代表這個元素的計算行高。簡短的登船口變更和兩行的出發通知會占用相同的最小空間，較長的取消通知則可把下一列往下推。",
+      "實際區塊尺寸請維持自動。單靠最小值無法解除另外設定的高度限制。如果文字區已增高，背景看起來仍被裁掉，請檢查 `max-height`、固定的網格列高以及祖先元素的裁切規則。"
+    ],
+    "cn": [
+      "预留两行，允许更多行",
+      "时刻表中的每则公告可以先预留至少两行。在文字区域设置 `min-block-size: 2lh`。单位 `lh` 代表该元素的计算行高。简短的登船口变更和两行的出发通知会占用相同的最小空间，较长的取消通知则可以把下一行往下推。",
+      "实际块尺寸请保持自动。仅靠最小值无法解除另外设置的高度限制。如果文字区域已经增高，背景看起来仍被裁掉，请检查 `max-height`、固定的网格行高以及祖先元素的裁剪规则。"
+    ],
+    "ja": [
+      "2 行分を確保して必要なら伸ばす",
+      "時刻表では各案内に少なくとも 2 行分の場所を取ります。文字領域に `min-block-size: 2lh` を指定します。`lh` はその要素の行の高さの計算値を表す単位です。短い乗船口変更と 2 行の出発案内には同じ最小領域が確保され、長い運休案内なら次の行を下に押し出せます。",
+      "実際のブロックサイズは自動のままにします。最小値だけでは、別に指定した高さの制限を解除できません。文字領域が伸びても背景が切れるなら `max-height`、グリッドの固定行、祖先の切り取りを確認します。"
+    ],
+    "ko": [
+      "두 줄을 확보하고 더 늘어날 수 있게 하기",
+      "시간표의 각 안내에 두 줄 이상의 공간을 마련합니다. 텍스트 영역에 `min-block-size: 2lh`를 지정합니다. `lh` 단위는 해당 요소의 계산된 줄 높이를 나타냅니다. 짧은 승선 구역 변경과 두 줄 출발 안내는 같은 최소 공간을 쓰고, 긴 운항 취소 안내는 다음 행을 아래로 밀 수 있습니다.",
+      "실제 블록 크기는 자동으로 둡니다. 최솟값만으로는 별도의 높이 제한을 없앨 수 없습니다. 텍스트 영역이 커져도 배경이 잘려 보이면 `max-height`, 고정된 그리드 행, 조상 요소의 잘림 규칙을 확인하세요."
+    ],
+    "th": [
+      "สำรองสองบรรทัดและให้เพิ่มได้",
+      "ในตารางเวลา ให้แต่ละประกาศมีที่อย่างน้อยสองบรรทัด ใช้ `min-block-size: 2lh` ที่บริเวณข้อความ หน่วย `lh` แทนความสูงบรรทัดที่คำนวณแล้วขององค์ประกอบนั้น ข้อความเปลี่ยนประตูสั้น ๆ กับประกาศออกเดินทางสองบรรทัดจะมีพื้นที่ต่ำสุดเท่ากัน ส่วนประกาศยกเลิกที่ยาวกว่าจะดันแถวถัดไปลงได้",
+      "ปล่อยให้ขนาดจริงในแนวบล็อกเป็นอัตโนมัติ การตั้งค่าต่ำสุดเพียงอย่างเดียวไม่สามารถยกเลิกข้อจำกัดความสูงอื่นได้ ถ้าบริเวณข้อความขยายแล้วแต่พื้นหลังยังถูกตัด ให้ตรวจ `max-height` แถวกริดขนาดคงที่ และการตัดส่วนเกินขององค์ประกอบชั้นนอก"
+    ],
+    "css": ".notice {\n  max-inline-size: 22ch;\n  block-size: auto;\n  line-height: 1.4;\n  min-block-size: 2lh;\n  outline: 1px solid currentColor;\n}",
+    "html": "<p class=\"notice\">Gate C</p>\n<p class=\"notice\">The ferry is cancelled. Please take the shuttle from Gate C.</p>",
+    "source": "https://www.w3.org/TR/css-values-4/#lh"
+  },
+  {
+    "id": "two-line-limit",
+    "en": [
+      "Test what happens when the text grows",
+      "Even a height set in `em` can hide information when readers enlarge text. The box can grow taller with the font while holding fewer words across its width. Change the gate name to a longer one, hold the width fixed and increase the font size until the name wraps. Count the lines again.",
+      "If the design requires a two-line preview, keep the deadline outside that preview. A continuation marker cannot tell a passenger whether the hidden line contains optional directions or the last time to board."
+    ],
+    "tw": [
+      "文字變大後再測一次",
+      "即使用 `em` 設高度，讀者放大文字後仍可能看不到部分資訊。盒子可以隨字型增高，橫向卻容得下更少的字。換上較長的登船口名稱，保持寬度不變，調大字級到名稱折行，再數一次行數。",
+      "若設計要求只預覽兩行，請把登船期限放在預覽之外。光看省略號，乘客無從得知隱藏的那一行是補充路線說明，還是最晚登船時間。"
+    ],
+    "cn": [
+      "文字变大后再测一次",
+      "即便用 `em` 设置高度，读者放大文字后仍可能看不到部分信息。盒子可以随字体增高，横向却只能放下更少的字。换上较长的登船口名称，保持宽度不变，增大字号到名称换行，再数一次行数。",
+      "如果设计要求只预览两行，请把登船截止时间放在预览之外。仅看省略号，乘客无法知道隐藏的那一行是补充路线说明，还是最晚登船时间。"
+    ],
+    "ja": [
+      "文字を大きくして試す",
+      "高さの単位が `em` でも、読者が文字を拡大すると情報が隠れる場合があります。文字に合わせて枠の高さは伸びても、横に入る文字は減るためです。ゲート名を長いものに変え、幅を固定したまま折り返すまでフォントサイズを大きくして、もう一度行数を数えます。",
+      "2 行のプレビューが必要なら、締め切りはその外に置きます。省略記号だけでは隠れた行が補足の道案内なのか、乗船できる最終時刻なのかを乗客は判断できません。"
+    ],
+    "ko": [
+      "글자가 커질 때 확인하기",
+      "높이를 `em`으로 지정해도 독자가 글자를 키우면 정보가 숨겨질 수 있습니다. 글꼴에 따라 상자 높이가 늘어나는 동안 가로로 들어가는 단어는 줄어들 수 있습니다. 승선 구역 이름을 더 긴 것으로 바꾸고 너비를 고정한 채 줄이 바뀔 때까지 글자 크기를 키워 줄 수를 다시 세어 보세요.",
+      "디자인상 두 줄 미리 보기가 필요하다면 마감 시간은 미리 보기 밖에 둡니다. 말줄임표만으로는 숨은 줄이 보충 길 안내인지 마지막 승선 시간인지 승객이 구별할 수 없습니다."
+    ],
+    "th": [
+      "ทดสอบเมื่อขยายข้อความ",
+      "แม้กำหนดความสูงด้วย `em` ข้อมูลก็อาจถูกซ่อนเมื่อผู้อ่านขยายตัวอักษร กล่องอาจสูงขึ้นตามฟอนต์แต่ใส่คำตามแนวกว้างได้น้อยลง เปลี่ยนชื่อประตูให้ยาวขึ้น คงความกว้างไว้แล้วเพิ่มขนาดฟอนต์จนชื่อตัดบรรทัด จากนั้นนับบรรทัดใหม่",
+      "ถ้าต้องออกแบบให้แสดงตัวอย่างสองบรรทัด ให้วางเวลาปิดรับขึ้นเรือไว้นอกตัวอย่าง เครื่องหมายว่ามีข้อความต่อไม่อาจบอกผู้โดยสารได้ว่าบรรทัดที่ซ่อนนั้นเป็นคำแนะนำเส้นทางเพิ่มเติมหรือเวลาสุดท้ายที่ขึ้นเรือได้"
+    ]
+  },
+  {
+    "id": "two-line-preview",
+    "en": [
+      "An expandable two-line title",
+      "Use a two-line preview when one line gives too little context and readers can open the full title. On this ferry card, shorten only the tour title. Keep `Gate B` and `16:40` outside the preview. Let the title wrap and leave its height automatic so a browser that ignores the line limit can show it all.",
+      "Support for unprefixed `line-clamp: 2` still varies. Here `-webkit-line-clamp: 2` needs `display: -webkit-box` and `-webkit-box-orient: vertical`. Hide the overflow. Try disabling just the line count in the inspector. The full title returns even with `text-overflow: ellipsis`, which marks overflow along a line. Restore the line count before testing the control.",
+      "With Master CSS, add `clamp-lines(2)` to the `span` alongside `tour-title`. Remove only the standalone `.tour-title` rule. The preset supplies all six declarations. Keep the card rule and leave `details[open] .tour-title` outside `@layer` so it can override the preset.",
+      "Opening the card sets `-webkit-line-clamp: none`. A line count must be a positive integer, so `0` cannot clear it. Removing the limit alone leaves `overflow: hidden` in place. The open rule also restores block layout and visible overflow while retaining `break-word` for long names.",
+      "Set `font-size: 200%` on `html` in your test page. Focus `Tour details` and press Space. Check that you can read through `lighthouse` and see the note about jackets. Close it again. With clamping active, the second line should end in an ellipsis. The deadline stays visible."
+    ],
+    "tw": [
+      "標題限兩行，也能展開閱讀",
+      "一行看不出主題，又能展開閱讀完整標題時，可以預覽兩行。這張渡輪卡片只截斷行程標題。把 `Gate B` 和 `16:40` 放在預覽區外。標題要能自動換行，高度也維持自動。這樣即使瀏覽器不支援行數限制，仍能顯示完整標題。",
+      "各瀏覽器對不帶前綴的 `line-clamp: 2` 支援程度仍有差異。範例中的 `-webkit-line-clamp: 2` 要搭配 `display: -webkit-box` 和 `-webkit-box-orient: vertical`，並隱藏溢位內容。在元素檢查器中只停用行數限制，完整標題就會重現。保留的 `text-overflow: ellipsis` 處理的是沿著單行文字方向的溢位。測試展開功能前，請先重新啟用行數限制。",
+      "使用 Master CSS 時，在 `span` 上保留 `tour-title`，再加上 `clamp-lines(2)`。預設集會產生全部六個宣告，因此只需刪掉單獨以 `.tour-title` 為選擇器的規則。保留卡片的規則，將 `details[open] .tour-title` 寫在 `@layer` 外，讓展開時的樣式優先於預設集。",
+      "展開時用 `-webkit-line-clamp: none` 解除限制。行數必須是正整數，不能用 `0` 重設。單獨解除行數限制仍會留下 `overflow: hidden`。展開規則還會恢復區塊排版、讓溢位內容可見，並保留 `break-word` 讓過長的名稱可以斷行。",
+      "在測試頁的 `html` 設定 `font-size: 200%`。將焦點移到 `Tour details`，按空白鍵，確認能讀到標題末尾的 `lighthouse` 和外套說明。再次收合後，若行數限制生效，第二行末尾就會出現省略號。登船期限始終可見。"
+    ],
+    "cn": [
+      "标题限制为两行，展开后可读全文",
+      "一行说不清主题，又能展开查看完整标题时，可以预览两行。这张渡轮卡片只截断行程标题。把 `Gate B` 和 `16:40` 放在预览区外。允许标题自动换行，高度也保持自动。这样即使浏览器不支持行数限制，仍能显示完整标题。",
+      "各浏览器对不带前缀的 `line-clamp: 2` 支持程度仍有差异。示例中的 `-webkit-line-clamp: 2` 要配合 `display: -webkit-box` 和 `-webkit-box-orient: vertical` 使用，并隐藏溢出内容。在元素检查器中只禁用行数限制，完整标题就会重新出现。保留的 `text-overflow: ellipsis` 处理的是沿单行文本方向的溢出。测试展开功能前，请先重新启用行数限制。",
+      "使用 Master CSS 时，保留 `span` 上的 `tour-title`，再添加 `clamp-lines(2)`。预设会生成全部六条声明，因此只需删除单独以 `.tour-title` 为选择器的规则。保留卡片的规则，并将 `details[open] .tour-title` 放在 `@layer` 外，确保展开时的样式优先于预设。",
+      "展开时用 `-webkit-line-clamp: none` 解除限制。行数必须是正整数，不能用 `0` 重置。单独解除行数限制仍会留下 `overflow: hidden`。展开规则还会恢复块布局、让溢出内容可见，并保留 `break-word` 让过长的名称可以换行。",
+      "在测试页的 `html` 上设置 `font-size: 200%`。将焦点移到 `Tour details`，按空格键，确认能读到标题末尾的 `lighthouse` 和有关外套的说明。再次收起后，如果行数限制生效，第二行末尾就会出现省略号。登船截止时间始终可见。"
+    ],
+    "ja": [
+      "2 行で省略したタイトルを開いて読む",
+      "1 行では内容が伝わりにくく、開けばタイトル全体を読める場合は、2 行のプレビューが役立ちます。このフェリーの案内カードでは、ツアーのタイトルだけを省略します。`Gate B` と `16:40` はプレビューの外に置きます。タイトルは折り返せるようにし、高さは自動のままにします。行数の制限に未対応のブラウザーでも全文を表示できます。",
+      "接頭辞のない `line-clamp: 2` はブラウザーによって対応状況が異なります。ここでは `-webkit-line-clamp: 2` に `display: -webkit-box` と `-webkit-box-orient: vertical` を組み合わせ、はみ出した部分を隠します。開発者ツールで行数の指定だけを無効にしてみましょう。`text-overflow: ellipsis` は行の進行方向にはみ出した場合の指定なので、残してもタイトルは最後まで表示されます。開閉を試す前に行数の指定を元に戻します。",
+      "Master CSS では `span` に `tour-title` を残して `clamp-lines(2)` を加えます。プリセットが 6 つの宣言をすべて生成するので、`.tour-title` 単独の規則だけを削除します。カードの規則は残し、展開時の指定が優先されるように `details[open] .tour-title` は `@layer` の外に置きます。",
+      "開いたときに `-webkit-line-clamp: none` で制限を解除します。行数には正の整数が必要なので、`0` では解除できません。行数の制限を外すだけでは `overflow: hidden` が残ります。展開時はブロック配置に戻し、はみ出した部分も表示します。長い名前を途中で折り返せるように `break-word` は残します。",
+      "テストページの `html` に `font-size: 200%` を指定します。`Tour details` にフォーカスを移してスペースキーを押し、タイトル末尾の `lighthouse` と上着に関する案内が読めるか確認します。閉じると、行数の制限が効いていれば 2 行目の末尾に省略記号が付きます。乗船の締め切り時刻は常に見えます。"
+    ],
+    "ko": [
+      "두 줄로 줄인 제목을 펼쳐 읽기",
+      "한 줄로는 내용을 파악하기 어렵고 펼쳐서 제목 전체를 읽을 수 있다면 두 줄 미리 보기를 사용하세요. 이 페리 안내 카드에서는 여행 제목만 줄입니다. `Gate B`와 `16:40`은 미리 보기 밖에 둡니다. 제목은 줄바꿈을 허용하고 높이를 자동으로 두세요. 줄 수 제한을 지원하지 않는 브라우저에서도 제목 전체를 볼 수 있습니다.",
+      "접두사가 없는 `line-clamp: 2`는 브라우저마다 지원 여부가 다릅니다. 여기서는 `-webkit-line-clamp: 2`를 `display: -webkit-box`, `-webkit-box-orient: vertical`과 함께 쓰고 넘치는 부분을 숨깁니다. 개발자 도구에서 줄 수 지정만 꺼 보세요. `text-overflow: ellipsis`는 한 줄이 진행 방향으로 넘칠 때 적용되므로 그대로 두어도 제목 전체가 보입니다. 펼치기 기능을 시험하기 전에 줄 수 지정을 다시 켜세요.",
+      "Master CSS를 쓴다면 `span`에 `tour-title`을 그대로 두고 `clamp-lines(2)`를 추가하세요. 프리셋이 여섯 가지 선언을 모두 생성하므로 선택자가 `.tour-title`뿐인 규칙만 삭제합니다. 카드 규칙은 남겨 두고, 펼쳤을 때의 스타일이 우선하도록 `details[open] .tour-title`은 `@layer` 밖에 둡니다.",
+      "펼칠 때는 `-webkit-line-clamp: none`으로 제한을 해제합니다. 줄 수는 양의 정수여야 하므로 `0`으로는 해제할 수 없습니다. 줄 수 제한만 풀면 `overflow: hidden`이 남습니다. 펼친 상태에서는 블록 레이아웃으로 되돌리고 넘치는 내용도 표시합니다. 긴 이름이 줄을 바꿀 수 있도록 `break-word`는 유지합니다.",
+      "테스트 페이지의 `html`에 `font-size: 200%`를 지정합니다. `Tour details`에 포커스를 옮기고 스페이스 키를 누르세요. 제목 마지막 단어인 `lighthouse`와 재킷 안내까지 읽을 수 있는지 확인합니다. 다시 접었을 때 줄 수 제한이 적용되면 둘째 줄 끝에 말줄임표가 나타납니다. 승선 마감 시간은 계속 보입니다."
+    ],
+    "th": [
+      "จำกัดชื่อไว้สองบรรทัดแล้วเปิดอ่านชื่อเต็ม",
+      "ถ้าบรรทัดเดียวสื่อความได้ไม่พอและผู้อ่านเปิดดูชื่อเต็มได้ ให้แสดงตัวอย่างสองบรรทัด การ์ดเรือข้ามฟากนี้ย่อเฉพาะชื่อทัวร์ วาง `Gate B` และ `16:40` ไว้นอกส่วนแสดงตัวอย่าง ให้ชื่อขึ้นบรรทัดใหม่ได้และปรับความสูงตามเนื้อหา เบราว์เซอร์ที่ไม่รองรับการจำกัดจำนวนบรรทัดจึงแสดงชื่อเต็มได้",
+      "เบราว์เซอร์บางตัวยังไม่รองรับ `line-clamp: 2` ที่ไม่มีคำนำหน้า ในตัวอย่างนี้ต้องใช้ `-webkit-line-clamp: 2` ร่วมกับ `display: -webkit-box` และ `-webkit-box-orient: vertical` แล้วซ่อนส่วนที่ล้น ลองปิดเฉพาะการกำหนดจำนวนบรรทัดในเครื่องมือสำหรับนักพัฒนา ชื่อเต็มจะกลับมาแม้ยังมี `text-overflow: ellipsis` เพราะค่านี้ใช้เมื่อข้อความล้นตามแนวบรรทัด เปิดใช้การจำกัดจำนวนบรรทัดอีกครั้งก่อนทดสอบปุ่มเปิดรายละเอียด",
+      "ถ้าใช้ Master CSS ให้เพิ่ม `clamp-lines(2)` ใน `span` โดยคง `tour-title` ไว้ พรีเซ็ตสร้างการประกาศทั้งหกรายการให้แล้ว จึงลบเฉพาะกฎที่ใช้ `.tour-title` เพียงอย่างเดียว เก็บกฎของการ์ดไว้และวาง `details[open] .tour-title` นอก `@layer` เพื่อให้สไตล์เมื่อเปิดมีผลเหนือพรีเซ็ต",
+      "เมื่อเปิดรายละเอียด ใช้ `-webkit-line-clamp: none` เพื่อยกเลิกขีดจำกัด จำนวนบรรทัดต้องเป็นจำนวนเต็มบวก จึงใช้ `0` ยกเลิกไม่ได้ ถ้ายกเลิกเฉพาะขีดจำกัดนี้ `overflow: hidden` จะยังมีผล กฎเมื่อเปิดจึงคืนเลย์เอาต์แบบบล็อกและแสดงส่วนที่ล้นด้วย โดยเก็บ `break-word` ไว้เพื่อตัดบรรทัดในชื่อยาว ๆ",
+      "กำหนด `font-size: 200%` ที่ `html` ในหน้าทดสอบ เลื่อนโฟกัสไปที่ `Tour details` แล้วกดแป้นเว้นวรรค ตรวจว่าอ่านชื่อได้ถึงคำสุดท้ายคือ `lighthouse` และเห็นข้อความเกี่ยวกับเสื้อแจ็กเก็ต เมื่อปิดรายละเอียด หากเบราว์เซอร์จำกัดจำนวนบรรทัดได้ จะเห็นจุดไข่ปลาท้ายบรรทัดที่สอง เวลาปิดรับขึ้นเรือยังมองเห็นตลอด"
+    ],
+    "css": ".tour-card {\n  max-inline-size: 240px;\n  font: 1rem/1.5 sans-serif;\n}\n.tour-title {\n  display: -webkit-box;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 2;\n  overflow: hidden;\n  overflow-wrap: break-word;\n  text-overflow: ellipsis;\n}\ndetails[open] .tour-title {\n  display: block;\n  -webkit-box-orient: initial;\n  -webkit-line-clamp: none;\n  overflow: visible;\n  text-overflow: clip;\n}",
+    "html": "<article class=\"tour-card\" lang=\"en\">\n  <p>Gate B · Board by 16:40</p>\n  <details>\n    <summary tabindex=\"0\">\n      Tour details\n      <span class=\"tour-title\">\n        A sunset ferry tour past the shipyards,\n        the floating market and the old lighthouse\n      </span>\n    </summary>\n    <p>Jackets are available on deck.</p>\n  </details>\n</article>",
+    "classes": "clamp-lines(2)",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/line-clamp"
+  }
+]

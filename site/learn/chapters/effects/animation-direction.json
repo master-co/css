@@ -1,0 +1,121 @@
+[
+  {
+    "id": "outward-and-back",
+    "keys": [
+      "normal",
+      "reverse",
+      "alternate",
+      "alternate-reverse"
+    ],
+    "en": [
+      "Choose where each pass starts",
+      "Begin at `from` and head toward `to` every time. The dot jumps back to the left when another pass begins.",
+      "Begin at `to` every time. With three quarters of the distance left to travel after one second, the dot is 90px from the left.",
+      "Start on the left, then use the right endpoint as the start of the second pass. Two passes make one round trip.",
+      "Start on the right, go left, then return to the right. The first pass looks exactly like `reverse`."
+    ],
+    "tw": [
+      "選擇每一趟的起點",
+      "每次都從 `from` 往 `to` 前進。下一趟開始時，圓點會跳回左側。",
+      "每次都從 `to` 出發。經過一秒還剩四分之三的距離，因此圓點離左側 90px。",
+      "從左側出發，再從右側終點開始第二趟。兩趟合起來才是一次來回。",
+      "從右側往左，再回到右側。第一趟看起來和 `reverse` 完全相同。"
+    ],
+    "cn": [
+      "选择每一趟的起点",
+      "每次都从 `from` 向 `to` 前进。下一趟开始时，圆点会跳回左侧。",
+      "每次都从 `to` 出发。经过一秒还剩四分之三的距离，因此圆点离左侧 90px。",
+      "从左侧出发，再从右侧终点开始第二趟。两趟合起来才是一次往返。",
+      "从右侧向左，再回到右侧。第一趟看起来和 `reverse` 完全相同。"
+    ],
+    "ja": [
+      "各回の出発点を選ぶ",
+      "毎回 `from` から `to` に向かいます。次の回が始まると点は左端に飛びます。",
+      "毎回 `to` から始まります。1 秒後に残りの距離は全体の 4 分の 3 なので、点は左から 90px の位置にあります。",
+      "左から出発し、右の終点から 2 回目を始めます。2 回再生すると 1 往復になります。",
+      "右から左へ進み、右に戻ります。1 回目の動きは `reverse` と同じです。"
+    ],
+    "ko": [
+      "매번 어디서 출발할지 선택하기",
+      "항상 `from`에서 `to`로 향합니다. 다음 주기가 시작되면 점이 왼쪽으로 뛰어갑니다.",
+      "항상 `to`에서 출발합니다. 1초 후 거리가 4분의 3 남았으므로 점은 왼쪽에서 90px 떨어져 있습니다.",
+      "왼쪽에서 출발해 오른쪽 끝에서 두 번째 주기를 시작합니다. 두 주기를 재생해야 한 번 왕복합니다.",
+      "오른쪽에서 왼쪽으로 갔다가 오른쪽으로 돌아옵니다. 첫 주기의 모습은 `reverse`와 같습니다."
+    ],
+    "th": [
+      "เลือกจุดเริ่มของแต่ละรอบ",
+      "เริ่มที่ `from` และไปหา `to` ทุกรอบ จุดจะกระโดดกลับไปทางซ้ายเมื่อเริ่มรอบใหม่",
+      "เริ่มที่ `to` ทุกรอบ หลังผ่านไปหนึ่งวินาทียังเหลือระยะทางสามในสี่ จุดจึงอยู่ห่างจากด้านซ้าย 90px",
+      "เริ่มทางซ้าย แล้วใช้ปลายทางขวาเป็นจุดเริ่มของรอบที่สอง ต้องเล่นสองรอบจึงไปกลับครบหนึ่งครั้ง",
+      "เริ่มทางขวา ไปทางซ้าย แล้วกลับมาทางขวา รอบแรกดูเหมือน `reverse` ทุกประการ"
+    ]
+  },
+  {
+    "id": "second-pass",
+    "en": [
+      "Freeze two dots on the return trip",
+      "Use the same 120px path and four-second duration as the demo, then allow two passes and set a negative five-second delay. Both dots are one second into the second pass.",
+      "The first dot is returning from the right. Subtract 30px from 120px to find it at 90px. The second dot has already reached the left and is moving right again, so it sits at 30px. Change the delay to `-1s` to swap the two positions without editing the keyframes."
+    ],
+    "tw": [
+      "把兩個圓點停在回程",
+      "沿用範例的 120px 路徑與四秒時長，改成播放兩次，並設定負五秒的延遲。兩個圓點都會停在第二趟開始後一秒。",
+      "第一個圓點正在從右側返回。用 120px 減去 30px，就得到位置 90px。第二個圓點已經到過左側，正往右移，因此位於 30px。將延遲改成 `-1s`，不用修改關鍵影格就能交換兩者的位置。"
+    ],
+    "cn": [
+      "让两个圆点停在返程",
+      "沿用示例的 120px 路径和四秒时长，改成播放两次，并设置负五秒的延迟。两个圆点都会停在第二趟开始后一秒。",
+      "第一个圆点正在从右侧返回。用 120px 减去 30px，就得到位置 90px。第二个圆点已经到过左侧，正向右移，因此位于 30px。将延迟改成 `-1s`，不用修改关键帧就能交换两者的位置。"
+    ],
+    "ja": [
+      "復路で二つの点を止める",
+      "例と同じ 120px の経路と 4 秒の再生時間を使い、2 回再生するようにして遅延をマイナス 5 秒にします。どちらの点も 2 回目の開始から 1 秒の位置にあります。",
+      "一つ目は右から戻る途中です。120px から 30px を引いた 90px の位置にあります。二つ目はすでに左まで来て再び右に進むので、位置は 30px です。遅延を `-1s` に変えると、キーフレームを編集せずに位置が入れ替わります。"
+    ],
+    "ko": [
+      "두 점을 돌아오는 길에 멈추기",
+      "예제와 같은 120px 경로와 4초 재생 시간을 사용합니다. 두 번 반복하고 지연 시간을 마이너스 5초로 설정하면 두 점 모두 두 번째 주기가 시작된 지 1초가 지난 위치에 멈춥니다.",
+      "첫 번째 점은 오른쪽에서 돌아오고 있습니다. 120px에서 30px을 빼면 위치는 90px입니다. 두 번째 점은 이미 왼쪽에 닿은 뒤 다시 오른쪽으로 이동하므로 30px에 있습니다. 지연을 `-1s`로 바꾸면 키프레임을 수정하지 않고도 두 점의 위치가 바뀝니다."
+    ],
+    "th": [
+      "หยุดจุดสองจุดระหว่างทางกลับ",
+      "ใช้เส้นทาง 120px และระยะเวลาสี่วินาทีตามตัวอย่าง แล้วกำหนดให้เล่นสองรอบและตั้งเวลาหน่วงเป็นลบห้าวินาที ทั้งสองจุดจะหยุดอยู่ที่หนึ่งวินาทีหลังเริ่มรอบที่สอง",
+      "จุดแรกกำลังกลับจากด้านขวา นำ 120px ลบ 30px จึงอยู่ที่ 90px จุดที่สองไปถึงด้านซ้ายแล้วและกำลังไปทางขวา จึงอยู่ที่ 30px เปลี่ยนเวลาหน่วงเป็น `-1s` เพื่อสลับตำแหน่งโดยไม่ต้องแก้คีย์เฟรม"
+    ],
+    "css": "@keyframes cross {\n  from { translate: 0; }\n  to { translate: 120px; }\n}\n.dot {\n  display: block;\n  width: 16px;\n  height: 16px;\n  margin-block: 4px;\n  background: #26658a;\n  border-radius: 50%;\n  animation: cross 4s linear -5s 2 alternate paused;\n}\n.dot.return { animation-direction: alternate-reverse; }",
+    "html": "<i class=\"dot\"></i>\n<i class=\"dot return\"></i>"
+  },
+  {
+    "id": "reversed-pace",
+    "en": [
+      "Reverse the easing too",
+      "Change `linear` to `ease-in`. The forward trip picks up speed. Playing the same keyframes backward starts fast and slows down toward the left, like `ease-out`. This is useful for a pendulum if you choose `ease-in-out` so it slows near both ends.",
+      "If both trips should start slowly and finish quickly, write separate outward and return segments in one cycle, with a turning point at `50%`. Apply `ease-in` to both segments and keep the cycle playing forward."
+    ],
+    "tw": [
+      "緩動也會反過來",
+      "把 `linear` 換成 `ease-in`。去程逐漸加速，同一組關鍵影格反向播放時會先快後慢，接近左側時減速，效果類似 `ease-out`。要模擬鐘擺，可以選 `ease-in-out`，讓兩端都減速。",
+      "若去程與回程都要先慢後快，可以在單一週期內分別寫出兩段路徑，將轉折點放在 `50%`。兩段都套用 `ease-in`，整個週期維持正向播放。"
+    ],
+    "cn": [
+      "缓动也会反过来",
+      "把 `linear` 换成 `ease-in`。去程逐渐加速，同一组关键帧反向播放时会先快后慢，接近左侧时减速，效果类似 `ease-out`。要模拟钟摆，可以选 `ease-in-out`，让两端都减速。",
+      "如果去程与返程都要先慢后快，可以在单个周期内分别写出两段路径，将转折点放在 `50%`。两段都应用 `ease-in`，整个周期保持正向播放。"
+    ],
+    "ja": [
+      "イージングも逆になる",
+      "`linear` を `ease-in` に変えると、往路は加速します。同じキーフレームを逆再生すると、`ease-out` のように速く始まり、左端に近づくと減速します。振り子を表すなら `ease-in-out` で両端をゆっくりにできます。",
+      "往路も復路もゆっくり始めて速く終えたい場合、1 周の中に `50%` を折り返しとする二つの区間を作ります。両方に `ease-in` を適用し、周期全体を順方向に再生します。"
+    ],
+    "ko": [
+      "이징도 반대가 됩니다",
+      "`linear`를 `ease-in`으로 바꾸면 갈 때는 빨라집니다. 같은 키프레임을 역재생하면 `ease-out`처럼 빠르게 시작해 왼쪽 끝에 가까워질수록 느려집니다. 진자라면 `ease-in-out`을 선택해 양쪽 끝에서 느려지게 할 수 있습니다.",
+      "갈 때와 올 때 모두 천천히 시작해 빠르게 끝내려면 한 주기에 두 구간을 만들고 `50%`에 반환점을 둡니다. 양쪽에 `ease-in`을 적용하고 주기 전체를 정방향으로 재생합니다."
+    ],
+    "th": [
+      "จังหวะก็กลับทิศด้วย",
+      "เปลี่ยน `linear` เป็น `ease-in` ขาไปจะค่อย ๆ เร็วขึ้น เมื่อเล่นคีย์เฟรมชุดเดิมย้อนกลับ จะเริ่มเร็วแล้วช้าลงเมื่อเข้าใกล้ด้านซ้ายคล้าย `ease-out` หากทำลูกตุ้มให้เลือก `ease-in-out` เพื่อให้ช้าลงที่ปลายทั้งสองด้าน",
+      "หากต้องการให้ทั้งขาไปและขากลับเริ่มช้าแล้วจบเร็ว ให้เขียนสองช่วงในรอบเดียวโดยมีจุดกลับตัวที่ `50%` ใช้ `ease-in` กับทั้งสองช่วงแล้วเล่นทั้งรอบไปข้างหน้า"
+    ]
+  }
+]

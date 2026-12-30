@@ -1,0 +1,324 @@
+[
+  {
+    "id": "four-edges",
+    "en": [
+      "Find the edge you want to measure",
+      "Pick a block with a visible border and open the box model in your browser’s developer tools. Hover over each band, starting in the middle. The content area holds the text or image. Its width tells you how much room a line of text has before wrapping. Padding adds breathing room inside the border, and the background usually paints through it. The outer edge of the border is a convenient place to line up this block with a neighbor.",
+      "Margin sets space beyond that edge. You can see another element’s background through the margin. An outline or a shadow may also appear there, but neither adds to the width that the layout reserves. Measure to the border when deciding whether two controls will fit, then budget separately for any margins and gap."
+    ],
+    "tw": [
+      "先找出要量到哪一層",
+      "挑一個看得見框線的區塊，打開瀏覽器開發者工具的盒模型圖，從中間往外逐層指過去。最內層的內容區放文字或圖片，它的寬度決定一行能容納多少字。內距在內容與框線之間留白，背景通常也會畫到這裡。要讓區塊和旁邊的元件排齊，可以用框線外緣當基準。",
+      "外距留在框線外面，透過這塊空間可以看見其他元素的背景。外框或陰影也可能畫到這裡，但都不會增加排版時保留的寬度。想知道兩個控制項能否並排，先量到各自的框線外緣，再另外算入外距和間隔。"
+    ],
+    "cn": [
+      "先确定要量到哪一层",
+      "选一个看得见边框的块，在浏览器开发者工具中打开盒模型图，从中心向外依次悬停。内容区放文字或图片，这里的宽度决定一行文字能排多长。内边距在内容和边框之间留出空隙，背景通常也会铺到这部分。要让它与旁边的组件对齐，可以用边框外沿作为基准。",
+      "外边距位于边框之外，透过这片区域能看到其他元素的背景。轮廓线和阴影也可能画到这里，但不会增加布局预留的宽度。判断两个控件能否并排时，先分别量到边框外沿，再单独计入外边距和间隔。"
+    ],
+    "ja": [
+      "どの端まで測るか",
+      "境界線が見えるブロックを選び、ブラウザーの開発者ツールでボックスモデルの図を開きます。中央から順にポインターを当ててみましょう。テキストや画像が入るのはコンテンツ領域です。その幅で、折り返すまでに何文字入るかが決まります。パディングはコンテンツと境界線の間を空け、通常はここにも背景が描かれます。隣の要素と位置をそろえるときは、境界線の外側の端を目安にできます。",
+      "その外側にマージンがあり、他の要素の背景が透けて見えます。アウトラインや影がここに伸びても、レイアウトで確保する幅は増えません。二つのコントロールが並ぶか判断するには、それぞれ境界線の外側まで測り、マージンと間隔を別に足します。"
+    ],
+    "ko": [
+      "어느 경계까지 잴까",
+      "테두리가 보이는 블록을 골라 브라우저 개발자 도구에서 박스 모델 그림을 엽니다. 가운데부터 바깥쪽으로 포인터를 옮겨 보세요. 글이나 이미지가 들어가는 콘텐츠 영역의 너비에 따라 한 줄에 들어갈 글자 수가 달라집니다. 패딩은 콘텐츠와 테두리 사이를 띄우며 보통 이 영역까지 배경이 칠해집니다. 이웃한 요소와 나란히 맞출 때는 테두리 바깥쪽 끝을 기준으로 삼을 수 있습니다.",
+      "마진은 그 바깥에 있어 다른 요소의 배경이 비쳐 보입니다. 외곽선이나 그림자가 여기에 그려져도 레이아웃이 확보하는 너비는 늘지 않습니다. 컨트롤 두 개가 한 줄에 들어가는지 보려면 각각 테두리 바깥쪽 끝까지 잰 다음 마진과 간격을 따로 더하세요."
+    ],
+    "th": [
+      "เลือกขอบที่จะวัด",
+      "เลือกบล็อกที่เห็นเส้นขอบชัด เปิดแผนภาพโมเดลกล่องในเครื่องมือสำหรับนักพัฒนาของเบราว์เซอร์ แล้วเลื่อนตัวชี้จากตรงกลางออกไปทีละชั้น ตรงกลางเป็นพื้นที่ของข้อความหรือรูปภาพ ความกว้างของส่วนนี้กำหนดว่าแต่ละบรรทัดจะใส่ข้อความได้แค่ไหนก่อนขึ้นบรรทัดใหม่ ถัดออกมาคือระยะห่างระหว่างเนื้อหากับเส้นขอบ ซึ่งโดยปกติจะมีสีพื้นหลังด้วย หากต้องการจัดบล็อกให้ตรงกับองค์ประกอบข้าง ๆ ให้ใช้ริมด้านนอกของเส้นขอบเป็นแนวอ้างอิง",
+      "ระยะขอบด้านนอกอยู่ถัดจากเส้นขอบออกไป จึงมองเห็นพื้นหลังขององค์ประกอบอื่นได้ เส้นรอบนอกหรือเงาอาจทอดมาถึงบริเวณนี้โดยไม่เพิ่มความกว้างที่ระบบจัดวางกันไว้ เมื่อต้องการดูว่าตัวควบคุมสองตัวจะวางเรียงกันได้ไหม ให้วัดแต่ละตัวถึงริมด้านนอกของเส้นขอบ แล้วบวกระยะขอบด้านนอกกับช่องว่างระหว่างตัวควบคุมแยกต่างหาก"
+    ],
+    "source": "https://www.w3.org/TR/css-box-3/#box-model"
+  },
+  {
+    "id": "width-budget",
+    "keys": [
+      "content-box",
+      "border-box"
+    ],
+    "en": [
+      "Where the 32 pixels go",
+      "Use this when the inside must hold a 120px drawing at its natural size. Read from the left border to the right border. The five widths are `4 + 12 + 120 + 12 + 4 = 152px`. Increasing padding moves the outside edge while the drawing keeps its room.",
+      "Use this when the outside must fit a 120px slot. Work inward with `120 − 4 − 12 − 12 − 4 = 88px`. Padding now takes space away from the drawing. If the drawing still demands 120px, it may paint past the content edge. Changing the measuring rule does not resize a fixed-width child."
+    ],
+    "tw": [
+      "32px 算在哪裡？",
+      "要讓內容區放得下原寬 120px 的插圖，可以選這個值。從左框線量到右框線，五段寬度相加是 `4 + 12 + 120 + 12 + 4 = 152px`。增加內距，外緣會往外移，插圖可用的空間不變。",
+      "要讓整個盒子放進寬 120px 的欄位，就從外往內算。`120 − 4 − 12 − 12 − 4 = 88px`。這時內距會占用插圖的空間。如果插圖仍指定為 120px，就可能超出內容區。改變父元素的量法，並不會跟著縮小固定寬度的子元素。"
+    ],
+    "cn": [
+      "32px 算在哪里？",
+      "如果内容区要放下一张原宽 120px 的插图，可以选这个值。从左边框量到右边框，五段宽度加起来是 `4 + 12 + 120 + 12 + 4 = 152px`。增加内边距，外沿会向外移，插图可用的空间保持不变。",
+      "要把整个盒子放进宽 120px 的槽位，就从外往里算。`120 − 4 − 12 − 12 − 4 = 88px`。这时内边距会占用插图的空间。如果插图仍指定为 120px，就可能超出内容区。改变父元素的测量方式并不会缩小固定宽度的子元素。"
+    ],
+    "ja": [
+      "32px はどこへ行くか",
+      "元の幅が 120px のイラストを収めるなら、この値で内側の幅を確保します。左の境界線から右の境界線までを足すと `4 + 12 + 120 + 12 + 4 = 152px` です。パディングを増やすと、イラストの場所はそのままで外側の端が移動します。",
+      "外側を 120px の枠に収めるなら、外から引き算します。`120 − 4 − 12 − 12 − 4 = 88px` です。今度はパディングの分だけイラストの場所が狭くなります。イラストの幅を 120px に固定したままだと、コンテンツ領域からはみ出すことがあります。親の測り方を変えても、幅を固定した子は縮みません。"
+    ],
+    "ko": [
+      "32px은 어디에 들어갈까",
+      "원래 너비가 120px인 그림을 그대로 담아야 할 때 선택합니다. 왼쪽 테두리부터 오른쪽 테두리까지 다섯 부분을 합치면 `4 + 12 + 120 + 12 + 4 = 152px`입니다. 패딩을 늘리면 바깥쪽 끝이 이동하고 그림이 들어갈 공간은 유지됩니다.",
+      "바깥 너비를 120px 칸에 맞춰야 할 때 선택합니다. 바깥에서 안으로 빼면 `120 − 4 − 12 − 12 − 4 = 88px`입니다. 이제 패딩이 그림 영역을 차지합니다. 그림 너비가 여전히 120px이면 콘텐츠 영역 밖으로 나갈 수 있습니다. 부모의 측정 기준을 바꿔도 너비가 고정된 자식은 줄어들지 않습니다."
+    ],
+    "th": [
+      "32px อยู่ตรงไหน",
+      "เลือกค่านี้เมื่อต้องการพื้นที่ให้ภาพกว้าง 120px ตามขนาดเดิม วัดจากเส้นขอบซ้ายไปถึงเส้นขอบขวาจะได้ความกว้างห้าส่วนรวมกันเป็น `4 + 12 + 120 + 12 + 4 = 152px` เมื่อเพิ่มระยะขอบด้านใน ริมด้านนอกจะขยับออกแต่ภาพยังมีที่เท่าเดิม",
+      "เลือกค่านี้เมื่อทั้งกล่องต้องพอดีกับช่องกว้าง 120px ลบจากด้านนอกเข้ามาจะได้ `120 − 4 − 12 − 12 − 4 = 88px` คราวนี้ระยะขอบด้านในกินพื้นที่ของภาพ หากยังกำหนดให้ภาพกว้าง 120px ภาพอาจล้นพื้นที่เนื้อหา การเปลี่ยนวิธีวัดขององค์ประกอบแม่ไม่ได้ย่อองค์ประกอบลูกที่กำหนดความกว้างคงที่"
+    ]
+  },
+  {
+    "id": "sizing-the-right-element",
+    "classes": "box-border w(120) p(12) b(4) b-solid box-content",
+    "en": [
+      "Put the size and the measuring rule together",
+      "In the Master CSS tab, `box-border` belongs on the section with the padding. That class sets only `box-sizing`. The shared styles still supply the width, padding and visible border. Move the class to the child and inspect the section again. In this isolated example the section returns to `content-box` and measures 152px. With `@master/css/base.css` loaded, the section stays at 120px because the base layer already gives it `border-box`.",
+      "A useful test is to rebuild the same geometry using just preset classes. Put `box-border w(120) p(12) b(4) b-solid` on one block, then switch `box-border` to `box-content`. The class `b(4)` supplies the border width. With `box-content` selected, remove `b-solid`. The base stylesheet supplies a solid style, so you still get 152px. In a plain document with just those utilities, the style falls back to `none`. Both borders then use zero width and the block measures 144px."
+    ],
+    "tw": [
+      "量法與尺寸要設在同一個元素",
+      "在 Master CSS 分頁裡，`box-border` 放在有內距的 section 上。這個 class 只設定 `box-sizing`。寬度、內距和看得見的框線仍由共用樣式提供。把 class 移到子元素，再量一次 `section`。在這個獨立範例裡，`section` 會恢復為 `content-box`，外寬變成 152px。若載入 `@master/css/base.css`，基礎層已套用 `border-box`，外寬就會維持 120px。",
+      "試著只用預設集重建相同的尺寸。在同一區塊加上 `box-border w(120) p(12) b(4) b-solid`，再把 `box-border` 換成 `box-content`。`b(4)` 提供框線寬度。保留 `box-content`，移除 `b-solid`。若有載入基礎樣式表，框線仍是實線，外寬維持 152px。若文件只載入這些 utility，框線樣式會回到 `none`。兩側框線的實際寬度都變成零，區塊就只剩 144px 寬。"
+    ],
+    "cn": [
+      "把测量方式与尺寸设在同一元素上",
+      "在 Master CSS 选项卡中，`box-border` 放在有内边距的 section 上。这个类只设置 `box-sizing`。宽度、内边距和可见边框仍由共用样式提供。把类移到子元素，再测一次 `section`。在这个独立示例里，`section` 会恢复为 `content-box`，外宽变成 152px。如果加载了 `@master/css/base.css`，基础层已经应用了 `border-box`，外宽就会保持 120px。",
+      "可以只用预设类重建相同的尺寸。给一个块加上 `box-border w(120) p(12) b(4) b-solid`，再把 `box-border` 换成 `box-content`。其中 `b(4)` 提供边框宽度。保留 `box-content`，移除 `b-solid`。如果加载了基础样式表，边框仍是实线，外宽保持 152px。如果文档只加载了这些工具类，边框样式会回到 `none`。两侧边框的实际宽度都变为零，块的宽度就只剩 144px。"
+    ],
+    "ja": [
+      "寸法と測り方を同じ要素に指定する",
+      "Master CSS のタブでは、パディングのある section に `box-border` が付いています。このクラスが設定するのは `box-sizing` だけです。幅、パディング、見える境界線は共通のスタイルで指定しています。クラスを子要素へ移し、`section` をもう一度測ります。この例では `section` が `content-box` に戻り、外幅が 152px になります。`@master/css/base.css` を読み込んだ場合は、ベースレイヤーで `border-box` が指定されているため、外幅は 120px のままです。",
+      "プリセットのクラスだけでも同じ寸法にできます。ブロックに `box-border w(120) p(12) b(4) b-solid` を付け、`box-border` を `box-content` に替えます。`b(4)` が指定するのは線幅です。`box-content` のまま `b-solid` を外します。基本のスタイルシートを読み込んでいれば実線の指定が残り、外幅は 152px のままです。これらのユーティリティだけを適用した文書では線種が `none` に戻り、左右の境界線の幅がゼロになるため、外幅は 144px になります。"
+    ],
+    "ko": [
+      "크기와 측정 기준을 같은 요소에 지정하기",
+      "Master CSS 탭에서 `box-border`는 패딩이 있는 section에 붙습니다. 이 클래스는 `box-sizing`만 설정합니다. 너비, 패딩, 눈에 보이는 테두리는 공통 스타일이 지정합니다. 클래스를 자식 요소로 옮겨 `section`의 너비를 다시 재세요. 이 예제만 따로 실행하면 `section`이 `content-box`로 돌아가 바깥 너비가 152px이 됩니다. `@master/css/base.css`를 불러왔다면 기본 레이어에서 이미 `border-box`를 지정했으므로 바깥 너비가 120px로 유지됩니다.",
+      "프리셋 클래스만으로 같은 치수를 만들어 보세요. 블록 하나에 `box-border w(120) p(12) b(4) b-solid`를 붙이고 `box-border`를 `box-content`로 바꿉니다. `b(4)`는 선의 너비를 지정합니다. `box-content`를 둔 채 `b-solid`를 제거하세요. 기본 스타일시트가 실선을 지정하므로 바깥 너비는 152px로 유지됩니다. 이 유틸리티만 적용한 문서에서는 선 스타일이 `none`으로 돌아갑니다. 양쪽 테두리의 실제 너비가 0이 되어 블록의 바깥 너비는 144px이 됩니다."
+    ],
+    "th": [
+      "กำหนดขนาดและวิธีวัดให้องค์ประกอบเดียวกัน",
+      "ในแท็บ Master CSS คลาส `box-border` อยู่บน section ที่มีระยะขอบด้านใน คลาสนี้กำหนดเฉพาะ `box-sizing` ส่วนความกว้าง ระยะขอบด้านใน และเส้นขอบที่มองเห็นยังมาจากสไตล์ร่วม ลองย้ายคลาสไปยังองค์ประกอบลูกแล้ววัด `section` อีกครั้ง เมื่อใช้ตัวอย่างนี้แยกต่างหาก `section` จะกลับไปใช้ `content-box` จึงกว้างรวม 152px หากโหลด `@master/css/base.css` ไว้ เลเยอร์พื้นฐานกำหนด `border-box` ให้อยู่แล้ว ความกว้างรวมจึงยังเป็น 120px",
+      "ลองสร้างกล่องขนาดเดียวกันด้วยคลาสจากพรีเซ็ตล้วน ๆ ใส่ `box-border w(120) p(12) b(4) b-solid` บนบล็อกเดียวแล้วเปลี่ยน `box-border` เป็น `box-content` คลาส `b(4)` กำหนดความหนาของเส้นขอบ ลองลบ `b-solid` แต่คง `box-content` ไว้ หากโหลดสไตล์ชีตพื้นฐานจะยังได้เส้นทึบและความกว้างรวม 152px ในเอกสารที่ใช้เฉพาะยูทิลิตีเหล่านี้ รูปแบบเส้นขอบจะกลับเป็น `none` ทำให้เส้นขอบทั้งสองด้านมีความหนาที่ใช้จริงเป็นศูนย์ บล็อกจึงกว้างรวม 144px"
+    ]
+  },
+  {
+    "id": "fluid-panel",
+    "en": [
+      "When a full-width panel sticks out",
+      "Give a normal block a 320px containing block and 16px of padding on each side. With `width: 100%` and `content-box` its content alone gets 320px. Adding the padding produces 352px. Hiding overflow on the parent conceals the extra 32px and may cut off the end of the text or a keyboard focus ring.",
+      "First try leaving the width at `auto`. In normal horizontal flow, a non-replaced block with auto width usually fills the available space after its margins, padding and borders have been accounted for. Here, its content ends up at 288px. An explicit `100%` with `border-box` also gives 288px of content when the margins and borders are zero. The difference shows up when a designer adds 8px of margin to each side. Auto width makes room for those margins. The percentage still requests a 320px border box."
+    ],
+    "tw": [
+      "滿版面板為什麼會突出？",
+      "假設一般區塊的包含塊寬 320px，區塊左右各有 16px 內距。用 `width: 100%` 搭配 `content-box`，光是內容區就占了 320px，加上內距變成 352px。在父元素隱藏溢位只會把多出的 32px 藏起來，文字末端或鍵盤焦點框也可能被裁掉。",
+      "先試著把寬度留在 `auto`。在一般水平排版中，非置換區塊的自動寬度通常會先扣掉外距、內距和框線，再填滿可用空間。這裡內容寬度是 288px。外距和框線為零時，明確指定 `100%` 搭配 `border-box` 也能得到 288px。等到設計師在左右各加 8px 外距，差異就出現了。自動寬度會留出外距的位置，百分比仍然要求框線盒寬 320px。"
+    ],
+    "cn": [
+      "满宽面板为什么会凸出来？",
+      "假设普通块的包含块宽 320px，块的左右内边距各为 16px。用 `width: 100%` 配合 `content-box`，光是内容区就占了 320px，加上内边距变成 352px。在父元素上隐藏溢出只会遮住多出的 32px，还可能裁掉文字末尾或键盘焦点框。",
+      "先试试把宽度保留为 `auto`。在普通水平文档流中，非替换块元素的自动宽度通常会先扣掉外边距、内边距和边框，再填满可用空间。这里内容宽度为 288px。当外边距和边框都是零时，显式指定 `100%` 配合 `border-box` 也能得到 288px。等设计师在左右各加 8px 外边距，区别就出来了。自动宽度会给外边距留出空间，百分比仍然要求边框盒宽 320px。"
+    ],
+    "ja": [
+      "幅いっぱいのパネルがはみ出すとき",
+      "通常のブロックの包含ブロックを 320px とし、ブロックの左右に 16px ずつパディングを付けます。`width: 100%` と `content-box` の組み合わせでは、内容だけで 320px を使います。パディングを加えると 352px です。親ではみ出しを隠すと、余分な 32px と一緒に行末やキーボードのフォーカスリングまで切れることがあります。",
+      "まず幅を `auto` にしてみましょう。横書きの通常フローにある非置換ブロックの自動幅は、通常、マージンとパディングと境界線を引いた残りを埋めます。この場合は内容に 288px を使えます。マージンと境界線がゼロなら、`100%` と `border-box` の組み合わせでも同じです。左右に 8px ずつマージンを足すと違いが出ます。自動幅ではマージンの場所を空けますが、割合で指定した場合は境界ボックスに引き続き 320px を要求します。"
+    ],
+    "ko": [
+      "너비를 가득 채운 패널이 튀어나올 때",
+      "일반 블록의 컨테이닝 블록이 320px이고 좌우 패딩이 각각 16px이라고 합시다. `width: 100%`에 `content-box`를 쓰면 콘텐츠만으로 320px을 차지합니다. 패딩까지 합하면 352px입니다. 부모에서 넘치는 부분을 숨기면 남는 32px과 함께 문장 끝이나 키보드 포커스 표시까지 잘릴 수 있습니다.",
+      "우선 너비를 `auto`로 두세요. 가로쓰기 일반 흐름에서 비대체 블록의 자동 너비는 보통 마진, 패딩, 테두리를 뺀 나머지 공간을 채웁니다. 여기서는 콘텐츠가 288px입니다. 마진과 테두리가 0이면 `100%`와 `border-box`를 조합해도 288px이 됩니다. 양쪽에 마진을 8px씩 더하면 차이가 드러납니다. 자동 너비는 마진의 자리를 남기지만 백분율은 여전히 테두리 박스에 320px을 요구합니다."
+    ],
+    "th": [
+      "เมื่อแผงเต็มความกว้างยื่นออกมา",
+      "สมมติว่าบล็อกครอบกว้าง 320px และบล็อกปกติด้านในมีระยะขอบด้านในซ้ายขวาข้างละ 16px เมื่อใช้ `width: 100%` กับ `content-box` เฉพาะเนื้อหาก็กว้าง 320px แล้ว พอบวกระยะขอบด้านในจะได้ 352px หากซ่อนส่วนที่ล้นตรงองค์ประกอบแม่ ส่วนเกิน 32px จะหายไปจากสายตาแต่ท้ายข้อความหรือวงโฟกัสจากคีย์บอร์ดอาจถูกตัดไปด้วย",
+      "ลองปล่อยความกว้างไว้ที่ `auto` ก่อน ในการจัดวางแนวนอนตามปกติ บล็อกที่ไม่ใช่องค์ประกอบแทนที่จะใช้พื้นที่ที่เหลือหลังหักระยะขอบทั้งด้านนอกและด้านในกับเส้นขอบ ตัวอย่างนี้เนื้อหาจึงกว้าง 288px ถ้าเส้นขอบและระยะขอบด้านนอกเป็นศูนย์ การใช้ `100%` กับ `border-box` ก็ให้เนื้อหากว้าง 288px เหมือนกัน ความต่างจะเห็นชัดเมื่อเพิ่มระยะขอบด้านนอกซ้ายขวาข้างละ 8px ความกว้างอัตโนมัติจะกันที่ให้ระยะนี้ ส่วนแบบเปอร์เซ็นต์ยังคงขอกล่องรวมเส้นขอบกว้าง 320px"
+    ],
+    "css": ".panel {\n  width: auto;\n  margin-inline: 8px;\n  padding-inline: 16px;\n}",
+    "source": "https://www.w3.org/TR/CSS22/visudet.html#blockwidth"
+  },
+  {
+    "id": "two-columns",
+    "en": [
+      "Leave space for the gap",
+      "Suppose two equal product cards share a row whose content area is 640px wide. The design leaves a 24px gap. Setting each card to `50%` asks for two 320px widths. Even if that includes padding and borders, the gap brings the total to 664px. A wrapping layout may send the second card to a new line. A shrinking flex layout may hide the error by taking space back from both items.",
+      "Give the row responsibility for the division. These grid tracks split the 616px that remain after the gap. Each track gets 308px. With auto width and the default stretch behavior, each ordinary card fills its track. Subtract the two 16px paddings and two 1px borders, and the text has 274px. Try an unbroken product code. The zero minimum lets the track shrink, and the line breaking rule gives the code a way to fit."
+    ],
+    "tw": [
+      "兩欄之間先留出間隔",
+      "兩張等寬商品卡共用一列，內容區寬 640px，中間要留 24px。若每張指定 `50%`，就各需要 320px。即使已含內距和框線，加上間隔仍會得到 664px。允許換行時，第二張可能掉到下一行。若 Flex 項目可以縮小，兩張卡可能各退讓一點，讓問題不容易被發現。",
+      "把分配寬度的工作交給這一列。下面的 Grid 先扣除間隔，再把剩下的 616px 平分成兩欄，每欄 308px。一般卡片用自動寬度和預設的延展行為，就會填滿所在欄。扣掉兩側各 16px 的內距和 1px 的框線，文字可用 274px。放入一串沒有空格的商品編號試試。欄寬下限設為零，欄就能縮小，斷行規則則讓編號排得進去。"
+    ],
+    "cn": [
+      "给两列之间的间隔留出空间",
+      "两张等宽商品卡共用一行，内容区宽 640px，中间要留 24px。若每张都设为 `50%`，就各需要 320px。即使已经包含内边距和边框，加上间隔仍然要占 664px。允许换行时，第二张可能掉到下一行。若 Flex 项可以收缩，两张卡可能各让出一点空间，问题就不容易被发现。",
+      "把分配宽度的工作交给这一行。下方的网格先扣除间隔，再把剩下的 616px 平分成两列，每列 308px。普通卡片用自动宽度和默认的拉伸行为就会填满所在列。扣掉两侧各 16px 的内边距和 1px 的边框，文字可用 274px。放入一串没有空格的商品编码试试。列宽下限为零能让列收缩，换行规则则让编码排得进去。"
+    ],
+    "ja": [
+      "列間の余白を先に引く",
+      "内容幅 640px の行に同じ幅の商品カードを 2 枚、間隔 24px で並べます。カードをそれぞれ `50%` にすると、1 枚あたり 320px 必要です。パディングと境界線を含めても、間隔を足すと合計 664px です。折り返しを許すと 2 枚目が次の行へ移ることがあります。縮小できるフレックスアイテムなら、両方が少しずつ縮んで計算違いに気づきにくくなります。",
+      "幅の配分は行に任せます。このグリッドは間隔を引いた 616px を等分し、各列が 308px になります。幅が自動で既定の伸長が効く通常のカードなら、列いっぱいに広がります。左右のパディング各 16px と境界線各 1px を差し引くと、文字には 274px 残ります。空白のない商品コードを入れてみてください。列の最小幅をゼロにすると列を縮められ、改行規則でコードを折り返せます。"
+    ],
+    "ko": [
+      "열 사이 간격부터 빼기",
+      "콘텐츠 너비가 640px인 행에 너비가 같은 상품 카드 두 장을 24px 간격으로 배치합니다. 카드마다 `50%`를 지정하면 각각 320px이 필요합니다. 패딩과 테두리를 포함해도 간격을 더하면 총 664px입니다. 줄바꿈을 허용하면 두 번째 카드가 다음 줄로 갈 수 있습니다. 플렉스 항목이 줄어들 수 있으면 두 카드가 조금씩 양보해 계산이 맞지 않는 걸 알아차리기 어렵습니다.",
+      "행에 너비 배분을 맡겨 보세요. 이 그리드는 간격을 뺀 616px을 반으로 나눠 열마다 308px을 배정합니다. 너비가 자동이고 기본 늘이기가 적용되는 일반 카드는 열을 채웁니다. 양쪽 패딩 16px씩과 테두리 1px씩을 빼면 글에 274px이 남습니다. 공백 없는 상품 코드를 넣어 보세요. 열의 최소 너비가 0이라 열이 줄어들 수 있고 줄바꿈 규칙 덕분에 코드도 폭에 맞게 표시됩니다."
+    ],
+    "th": [
+      "หักช่องว่างระหว่างสองคอลัมน์ก่อน",
+      "สมมติว่าวางการ์ดสินค้ากว้างเท่ากันสองใบในแถวที่มีพื้นที่เนื้อหากว้าง 640px โดยเว้นช่องว่าง 24px หากตั้งการ์ดแต่ละใบเป็น `50%` จะต้องใช้ใบละ 320px แม้จะรวมระยะขอบด้านในและเส้นขอบแล้ว เมื่อบวกช่องว่างก็ยังได้ 664px หากอนุญาตให้ขึ้นบรรทัดใหม่ การ์ดใบที่สองอาจตกลงไปแถวถัดไป หากเป็นรายการ Flex ที่หดได้ ทั้งสองใบอาจยอมเสียพื้นที่บางส่วนจนสังเกตข้อผิดพลาดได้ยาก",
+      "ให้แถวเป็นตัวแบ่งความกว้าง กริดนี้แบ่งพื้นที่ 616px ที่เหลือหลังหักช่องว่างออกเท่ากัน คอลัมน์ละ 308px การ์ดปกติที่ใช้ความกว้างอัตโนมัติและยืดตามค่าเริ่มต้นจะเต็มคอลัมน์พอดี เมื่อหักระยะขอบด้านในข้างละ 16px และเส้นขอบข้างละ 1px จะเหลือพื้นที่ข้อความ 274px ลองใส่รหัสสินค้ายาวติดกัน การกำหนดค่าต่ำสุดเป็นศูนย์ช่วยให้คอลัมน์หดได้ ส่วนกฎตัดบรรทัดช่วยให้รหัสพอดีกับพื้นที่"
+    ],
+    "css": ".products {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 24px;\n}\n.product {\n  padding: 16px;\n  border: 1px solid;\n  overflow-wrap: anywhere;\n}",
+    "html": "<div class=\"products\">\n  <div class=\"product\">A-170</div>\n  <div class=\"product\">B-220</div>\n</div>"
+  },
+  {
+    "id": "browser-measurements",
+    "keys": [
+      "offsetWidth",
+      "clientWidth",
+      "getBoundingClientRect().width"
+    ],
+    "en": [
+      "Match the tool to the question",
+      "Select the section in the second state. This reads the laid-out border box in whole CSS pixels. Expect `120`. It excludes margin and ignores transforms. Small discrepancies at fractional widths can come from rounding.",
+      "Measure inside the border, including padding and excluding any vertical scrollbar that takes up space. Expect `112` here. Subtract both 12px paddings to recover the 88px content area. This integer measurement is handy when checking how much of a scrollable area is visible.",
+      "Measure the rectangle enclosing the rendered border boxes. It can include fractions and reflects transforms. On this single block, apply `transform: scale(1.25)` and the reading changes from `120` to `150`. Its neighbor still receives the original space in layout. A rotated box may have a larger enclosing rectangle than either of its sides."
+    ],
+    "tw": [
+      "選對瀏覽器量測工具",
+      "選取第二種狀態的 section。這個值用整數 CSS 像素回報排版後的框線盒寬度，應為 `120`。外距不算，變形也不會影響結果。尺寸有小數時，些微差異可能來自取整。",
+      "量框線內側，包含內距，扣掉會占用版面的垂直捲軸。這裡應為 `112`。減去兩側各 12px 的內距，就得到 88px 的內容區。想知道捲動區域一次能顯示多寬時，這個整數很好用。",
+      "量包住所有框線盒的可視矩形。數值可以有小數，也會反映變形。對這個單一區塊套用 `transform: scale(1.25)`，讀值會從 `120` 變成 `150`，旁邊元素分到的排版空間仍然一樣。旋轉後的外接矩形甚至可能比原來的任一邊都寬。"
+    ],
+    "cn": [
+      "选对浏览器测量工具",
+      "选中第二种状态的 section。这个值以整数 CSS 像素返回布局后的边框盒宽度，应该是 `120`。不计外边距，也不受变换影响。尺寸有小数时，微小差异可能来自取整。",
+      "量边框内侧，包含内边距，扣掉占用布局空间的垂直滚动条。这里应为 `112`。减掉两侧各 12px 的内边距，就得到 88px 的内容区。想知道滚动区域一次能显示多宽时，这个整数很有用。",
+      "量包住所有边框盒的可视矩形。读数可以带小数，也反映变换。对这个单独的块应用 `transform: scale(1.25)`，读数从 `120` 变为 `150`，相邻元素分到的布局空间仍然一样。旋转后的外接矩形甚至可能比原来的任意一边都宽。"
+    ],
+    "ja": [
+      "目的に合った計測方法",
+      "二つ目の状態で section を選びます。レイアウト上の境界ボックスの幅を CSS ピクセルの整数で読み取ると、ここでは `120` です。マージンは含まず、変形も反映しません。小数の幅で生じるわずかな差は丸めによる場合があります。",
+      "境界線の内側を測ります。パディングを含み、場所を取る縦スクロールバーは除きます。ここでは `112` です。左右のパディングを 12px ずつ引くと内容幅の 88px になります。スクロール領域のうち、一度に見える幅を知りたい場合に便利な整数値です。",
+      "描画された境界ボックスを囲む矩形を測ります。小数も扱え、変形も反映します。この単一ブロックに `transform: scale(1.25)` を指定すると、値は `120` から `150` になります。隣の要素に割り当てられたレイアウト上の場所は変わりません。回転すると外接矩形の幅が元のどの辺よりも長くなる場合があります。"
+    ],
+    "ko": [
+      "목적에 맞게 측정하기",
+      "두 번째 상태에서 section을 선택하세요. 레이아웃의 테두리 박스 너비를 정수 CSS 픽셀로 읽으면 여기서는 `120`입니다. 마진은 제외하며 변환도 반영하지 않습니다. 소수 너비에서 생기는 작은 차이는 반올림 때문일 수 있습니다.",
+      "테두리 안쪽을 잽니다. 패딩을 포함하고 공간을 차지하는 세로 스크롤바는 제외합니다. 여기서는 `112`입니다. 양쪽 패딩을 12px씩 빼면 콘텐츠 너비 88px이 나옵니다. 스크롤 영역에서 한 번에 보이는 너비를 확인할 때 유용한 정숫값입니다.",
+      "렌더링된 테두리 박스들을 감싸는 사각형을 잽니다. 소수도 표시하며 변환을 반영합니다. 이 블록 하나에 `transform: scale(1.25)`를 적용하면 값이 `120`에서 `150`으로 바뀝니다. 옆 요소에 배정된 레이아웃 공간은 그대로입니다. 회전하면 외접 사각형의 너비가 원래 어느 변보다도 길어질 수 있습니다."
+    ],
+    "th": [
+      "เลือกวิธีวัดให้ตรงกับคำถาม",
+      "เลือก section ในสถานะที่สอง ค่านี้บอกความกว้างของกล่องรวมเส้นขอบตามการจัดวางเป็นจำนวนเต็มหน่วยพิกเซล CSS ในตัวอย่างนี้จะได้ `120` โดยไม่รวมระยะขอบด้านนอกและไม่คิดผลจากการแปลงรูป หากความกว้างมีเศษทศนิยม ค่าที่ต่างกันเล็กน้อยอาจมาจากการปัดเศษ",
+      "วัดพื้นที่ด้านในเส้นขอบโดยรวมระยะขอบด้านในและหักแถบเลื่อนแนวตั้งที่กินพื้นที่ออก ตัวอย่างนี้ได้ `112` เมื่อหักระยะขอบด้านในข้างละ 12px จะได้พื้นที่เนื้อหา 88px ค่าจำนวนเต็มนี้มีประโยชน์เมื่อต้องการทราบว่าพื้นที่เลื่อนแสดงได้กว้างเท่าไรในคราวเดียว",
+      "วัดสี่เหลี่ยมที่ล้อมกล่องรวมเส้นขอบทั้งหมดหลังวาด ค่าที่ได้มีทศนิยมได้และสะท้อนผลการแปลงรูป ลองใส่ `transform: scale(1.25)` ให้บล็อกเดี่ยวนี้ ค่าจะเปลี่ยนจาก `120` เป็น `150` แต่พื้นที่ที่องค์ประกอบข้างเคียงได้รับในการจัดวางยังเท่าเดิม หากหมุนกล่อง สี่เหลี่ยมที่ล้อมอยู่อาจกว้างกว่าความยาวของทุกด้านเดิม"
+    ],
+    "source": "https://drafts.csswg.org/cssom-view/#dom-element-getboundingclientrect"
+  },
+  {
+    "id": "decorations-and-size",
+    "en": [
+      "Keep a focus indicator from moving text",
+      "A search field can change size when a focus style adds a 2px border. With a fixed content width, that border adds 4px to the outside width. With a fixed border box width, it takes 4px from the space for typing. Near a wrapping threshold, even that small difference can move a label to another line.",
+      "Reserve the same border thickness at rest and on focus, then change its color. An additional outline makes focus easy to locate without taking room from the text. Tab to the field and check all four sides, especially when the input sits next to a clipped container edge. Leave enough space for both the outline and its offset. Keep a visible indicator in forced colors as well."
+    ],
+    "tw": [
+      "讓焦點提示出現時文字不移位",
+      "搜尋欄取得焦點時如果才加上 2px 框線，尺寸就可能改變。內容寬度固定時，外寬多出 4px。框線盒寬度固定時，打字空間則少了 4px。遇到剛好要換行的標籤，這點差異也可能讓它掉到下一行。",
+      "平時就保留一樣厚的框線，取得焦點時只改顏色。再加一圈外框，不占用文字空間，焦點也更好辨認。用 Tab 鍵移到欄位，檢查四邊是否看得見，尤其要注意靠近容器裁切邊界的地方。記得為外框和偏移量留空間，也要確認強制色彩模式下仍有明顯提示。"
+    ],
+    "cn": [
+      "焦点提示出现时保持文字位置",
+      "搜索框获得焦点时如果才加上 2px 边框，尺寸就可能变化。内容宽度固定时，外部宽度多出 4px。边框盒宽度固定时，输入空间则少了 4px。遇到正好要换行的标签，这点差异也可能让它掉到下一行。",
+      "平时就保留同样厚的边框，获得焦点时只改颜色。再加一圈轮廓线，不占用文字空间，焦点也更好辨认。用 Tab 键移到输入框，检查四边能否看清，尤其要注意靠近容器裁剪边界的位置。给轮廓线和偏移量留出空间，并确认强制颜色模式下仍有明显提示。"
+    ],
+    "ja": [
+      "フォーカスで文字を動かさない",
+      "検索欄にフォーカスしたときだけ 2px の境界線を追加すると、寸法が変わることがあります。内容幅が固定なら外側の幅が 4px 増えます。境界ボックスの幅が固定なら入力できる幅が 4px 減ります。折り返しの境目にあるラベルなら、この差で次の行に移ることもあります。",
+      "普段から同じ太さの境界線を確保し、フォーカス時には色を変えます。さらにアウトラインを付ければ、文字の場所を削らずにフォーカスを見つけやすくできます。Tab キーで欄に移り、四辺とも見えるか確認してください。特にコンテナーのクリップ境界に近い側に注意します。アウトラインとそのオフセットの場所を空け、強制カラーモードでも目印が見えることを確認します。"
+    ],
+    "ko": [
+      "포커스 표시가 생겨도 글자가 움직이지 않게 하기",
+      "검색창이 포커스를 받을 때 2px 테두리를 추가하면 크기가 바뀔 수 있습니다. 콘텐츠 너비가 고정이면 바깥 너비가 4px 늘어납니다. 테두리 박스 너비가 고정이면 입력 공간이 4px 줄어듭니다. 줄바꿈 직전의 레이블이라면 이 차이만으로도 다음 줄로 넘어갈 수 있습니다.",
+      "평소에도 같은 두께의 테두리를 확보하고 포커스가 오면 색만 바꾸세요. 외곽선을 추가하면 글자 공간을 줄이지 않고도 포커스를 쉽게 찾을 수 있습니다. Tab 키로 입력란에 이동한 뒤 네 변을 모두 확인하세요. 특히 컨테이너가 잘리는 경계에 가까운 쪽에 주의합니다. 외곽선과 오프셋만큼 공간을 남기고 강제 색상 모드에서도 표시가 보이는지 확인하세요."
+    ],
+    "th": [
+      "ให้ตัวบอกโฟกัสปรากฏโดยไม่ดันข้อความ",
+      "ช่องค้นหาอาจเปลี่ยนขนาดหากเพิ่มเส้นขอบ 2px ตอนรับโฟกัส เมื่อกำหนดความกว้างเนื้อหาคงที่ เส้นขอบจะเพิ่มความกว้างด้านนอก 4px หากกำหนดความกว้างกล่องรวมเส้นขอบคงที่ พื้นที่พิมพ์จะลดลง 4px แม้ต่างกันเพียงเท่านี้ก็อาจทำให้ป้ายกำกับที่เกือบเต็มบรรทัดขึ้นบรรทัดใหม่ได้",
+      "กันที่สำหรับเส้นขอบหนาเท่ากันทั้งในสถานะปกติและเมื่อรับโฟกัส แล้วเปลี่ยนเพียงสี เพิ่มเส้นรอบนอกเพื่อให้หาโฟกัสได้ง่ายโดยไม่แย่งพื้นที่ข้อความ กด Tab ไปยังช่องแล้วตรวจดูทั้งสี่ด้าน โดยเฉพาะด้านที่อยู่ใกล้ขอบตัดของคอนเทนเนอร์ เผื่อพื้นที่ให้ทั้งเส้นรอบนอกและระยะเยื้อง แล้วตรวจว่าตัวบอกโฟกัสยังมองเห็นได้ในโหมดบังคับสี"
+    ],
+    "css": ".search {\n  box-sizing: border-box;\n  width: 100%;\n  border: 2px solid GrayText;\n}\n.search:focus-visible {\n  border-color: currentColor;\n  outline: 2px solid currentColor;\n  outline-offset: 2px;\n}"
+  },
+  {
+    "id": "percentage-padding",
+    "en": [
+      "Which side sets percentage padding?",
+      "Try a card in a horizontal writing mode with a 400px wide parent and a 200px wide border box. Give the card `padding: 5%`. All four paddings resolve to 20px. Even the top and bottom percentages are relative to the containing block’s inline size. The percentage follows the parent’s width here, regardless of the card’s own fixed width or height.",
+      "Narrow the parent to 300px. The card keeps its 200px border box, but the padding drops to 15px per side. With no border, that leaves 170px for text, up from 160px. A narrower parent has just made the line longer. If the designer expects constant insets, choose a length such as `1rem` and test with a larger root font."
+    ],
+    "tw": [
+      "百分比內距以哪一邊為準？",
+      "在水平書寫模式下，讓父元素的內容寬 400px，卡片的框線盒寬 200px。把卡片設為 `padding: 5%`，四邊內距都會是 20px。連上、下內距的百分比也以包含塊的行內尺寸為準。這裡看的是父元素的寬度，即使卡片本身的寬高都固定也一樣。",
+      "把父元素縮到 300px。卡片的框線盒仍寬 200px，但每邊內距變成 15px。若沒有框線，文字可用的寬度便從 160px 增加到 170px。父元素變窄，每行反而能排更多字。如果希望留白不隨容器變動，可用 `1rem` 這類長度，並試著放大根元素的字級。"
+    ],
+    "cn": [
+      "百分比内边距以哪条边为准？",
+      "在水平书写模式下，让父元素的内容宽 400px，卡片的边框盒宽 200px。给卡片设置 `padding: 5%`，四边内边距都会是 20px。连上下内边距的百分比也以包含块的行内尺寸为基准。这里取的是父元素的宽度，即使卡片自身的宽高都固定也一样。",
+      "把父元素缩到 300px。卡片的边框盒仍宽 200px，但每边内边距降至 15px。没有边框时，文字可用的宽度就从 160px 增加到 170px。父元素变窄，每行反而能排更多字。如果希望留白不随容器变化，可以使用 `1rem` 这样的长度，再试着调大根元素的字号。"
+    ],
+    "ja": [
+      "パーセントのパディングはどの辺が基準か",
+      "横書きで、親の内容幅を 400px、カードの境界ボックスの幅を 200px とします。カードに `padding: 5%` を指定すると、四辺とも 20px になります。上下のパディングも、割合の基準は包含ブロックのインラインサイズです。ここではカード自身の幅や高さを固定しても、親の幅に従います。",
+      "親を 300px に狭めてみましょう。カードの境界ボックスは 200px のままですが、各辺のパディングは 15px になります。境界線がなければ文字に使える幅が 160px から 170px に増えます。親が狭くなったのに、1 行に入る文字が増えるわけです。コンテナーに応じて余白を変えたくないときは `1rem` などの長さを選び、ルートの文字サイズを大きくして確認します。"
+    ],
+    "ko": [
+      "백분율 패딩은 어느 쪽을 기준으로 할까",
+      "가로쓰기에서 부모 콘텐츠 너비를 400px, 카드 테두리 박스 너비를 200px로 두세요. 카드에 `padding: 5%`를 주면 네 방향 모두 20px이 됩니다. 위아래 패딩도 백분율 기준은 컨테이닝 블록의 인라인 크기입니다. 여기서는 카드 자체의 너비나 높이를 고정해도 부모 너비를 따릅니다.",
+      "부모를 300px로 줄여 보세요. 카드 테두리 박스는 200px을 유지하지만 각 방향 패딩은 15px로 줄어듭니다. 테두리가 없으면 글에 쓸 수 있는 너비가 160px에서 170px로 늘어납니다. 부모가 좁아졌는데 한 줄에 들어갈 글자는 오히려 많아집니다. 여백이 컨테이너에 따라 변하지 않게 하려면 `1rem` 같은 길이를 고르고 루트 글꼴 크기를 키워 시험하세요."
+    ],
+    "th": [
+      "ระยะขอบด้านในแบบเปอร์เซ็นต์อิงด้านไหน",
+      "ในโหมดการเขียนแนวนอน ให้พื้นที่เนื้อหาขององค์ประกอบแม่กว้าง 400px และกล่องรวมเส้นขอบของการ์ดกว้าง 200px ใส่ `padding: 5%` ให้การ์ด จะได้ระยะขอบด้านในทั้งสี่ด้านเท่ากับ 20px แม้แต่ด้านบนและด้านล่างก็คิดเปอร์เซ็นต์จากขนาดตามแนวอินไลน์ของบล็อกครอบ กรณีนี้จึงขึ้นกับความกว้างขององค์ประกอบแม่ แม้การ์ดเองจะมีความกว้างหรือความสูงคงที่",
+      "ลองลดความกว้างขององค์ประกอบแม่เหลือ 300px กล่องรวมเส้นขอบของการ์ดยังกว้าง 200px แต่ระยะขอบด้านในลดเหลือด้านละ 15px หากไม่มีเส้นขอบ พื้นที่ข้อความจะเพิ่มจาก 160px เป็น 170px แม้องค์ประกอบแม่จะแคบลง แต่ละบรรทัดกลับยาวขึ้น หากต้องการระยะที่ไม่เปลี่ยนตามคอนเทนเนอร์ ให้เลือกหน่วยความยาวอย่าง `1rem` แล้วทดสอบเมื่อขยายขนาดฟอนต์ที่ราก"
+    ],
+    "css": ".card {\n  box-sizing: border-box;\n  width: 200px;\n  padding: 5%;\n}",
+    "source": "https://www.w3.org/TR/css-box-3/#padding-physical"
+  },
+  {
+    "id": "trace-overflow",
+    "en": [
+      "Follow the first overflowing edge",
+      "When a page scrolls sideways, start with the container that ought to constrain the content. Compare its inside edge with the child’s border edge. If the child fits but its text continues past the edge, inspect wrapping and any fixed widths on descendants. If the entire child is too wide, turn off one declaration at a time and watch the measured box. Keep an eye on `min-width` and on rules that set a flex item’s starting size.",
+      "Finally, repeat the check with longer content and at a narrower viewport. In the card example, a translation may add a line, increasing the height even though every horizontal measurement is correct. Let the card grow with its content unless the design includes a deliberate scrolling region. A fixed height can turn a solved width problem into clipped text."
+    ],
+    "tw": [
+      "沿著第一個溢出的邊緣追查",
+      "網頁出現水平捲軸時，先找到原本應該限制內容的容器。比較它的內緣與子元素的框線外緣。如果子元素放得下，文字卻越過邊界，就檢查換行設定與後代元素的固定寬度。如果整個子元素都太寬，逐一停用宣告，同時觀察盒模型尺寸。留意 `min-width` 和決定 Flex 項目起始尺寸的規則。",
+      "最後換成更長的內容，再縮小檢視區重測。以商品卡為例，翻譯後可能多出一行。即使水平尺寸都算對，高度也會增加。除非刻意設計成可捲動區域，否則讓卡片隨內容長高。把高度鎖死，可能解決了寬度問題卻裁掉文字。"
+    ],
+    "cn": [
+      "从第一处溢出的边缘往里查",
+      "页面出现水平滚动条时，先找到原本应该限制内容的容器。比较它的内沿和子元素的边框外沿。如果子元素放得下，文字却越过边界，就检查换行设置和后代元素的固定宽度。如果整个子元素都太宽，就逐条停用声明，观察盒模型的尺寸变化。留意 `min-width` 和决定 Flex 项初始尺寸的规则。",
+      "最后换成更长的内容，再缩小视口重测。以商品卡为例，翻译后可能多出一行。即使水平方向的尺寸都算对了，高度也会增加。除非有意设计成可滚动区域，否则让卡片随内容增高。固定高度可能在解决宽度问题后又导致文字被裁掉。"
+    ],
+    "ja": [
+      "最初にはみ出す位置を追う",
+      "ページが横にスクロールするときは、内容を収めるはずのコンテナーから調べます。その内側の端と子の境界線の外側を比べます。子は収まっているのに文字がはみ出すなら、折り返しの設定や子孫要素の固定幅を調べます。子全体が広すぎるなら宣言を一つずつ無効にして寸法を見ます。`min-width` とフレックスアイテムの開始サイズを決める規則にも注意してください。",
+      "最後に内容を長くし、ビューポートも狭めて再確認します。商品カードの場合、翻訳で 1 行増えると、横の寸法がすべて正しくても高さが増えます。意図的にスクロール領域を作る場合を除き、内容に合わせてカードを伸ばします。高さを固定すると、幅の問題を解決した後で文字が切れるおそれがあります。"
+    ],
+    "ko": [
+      "처음 넘치는 경계부터 추적하기",
+      "페이지가 가로로 스크롤되면 콘텐츠를 제한해야 하는 컨테이너부터 확인합니다. 그 안쪽 끝과 자식의 테두리 바깥쪽 끝을 비교하세요. 자식은 들어가지만 글자가 경계를 넘는다면 줄바꿈 설정과 하위 요소의 고정 너비를 살펴봅니다. 자식 전체가 너무 넓다면 선언을 하나씩 끄며 박스 치수를 관찰합니다. `min-width`와 플렉스 항목의 시작 크기를 정하는 규칙도 확인하세요.",
+      "마지막으로 내용을 더 길게 바꾸고 뷰포트도 좁혀 다시 확인하세요. 상품 카드의 경우 번역으로 한 줄이 늘면 가로 치수가 모두 맞아도 높이는 늘어납니다. 의도적으로 스크롤 영역을 만들 때를 제외하고는 콘텐츠에 맞게 카드가 커지도록 두세요. 높이를 고정하면 너비 문제를 해결한 뒤 글자가 잘릴 수 있습니다."
+    ],
+    "th": [
+      "ไล่จากขอบแรกที่เริ่มล้น",
+      "เมื่อหน้าเว็บเลื่อนด้านข้างได้ ให้เริ่มจากคอนเทนเนอร์ที่ควรจำกัดพื้นที่เนื้อหา เปรียบเทียบขอบด้านในของมันกับริมด้านนอกของเส้นขอบองค์ประกอบลูก หากกล่องลูกพอดีแต่ข้อความล้น ให้ตรวจการตัดบรรทัดและความกว้างคงที่ขององค์ประกอบที่ซ้อนอยู่ หากกล่องลูกกว้างเกินไปทั้งกล่อง ให้ปิดการประกาศทีละรายการแล้วสังเกตขนาดที่วัดได้ อย่าลืมดู `min-width` และกฎที่กำหนดขนาดตั้งต้นของรายการ Flex",
+      "สุดท้ายให้ทดสอบอีกครั้งด้วยเนื้อหาที่ยาวขึ้นและวิวพอร์ตที่แคบลง ในตัวอย่างการ์ดสินค้า คำแปลอาจทำให้มีข้อความเพิ่มอีกหนึ่งบรรทัด ความสูงจึงเพิ่มแม้ขนาดแนวนอนทั้งหมดจะถูกต้องแล้ว ปล่อยให้การ์ดสูงขึ้นตามเนื้อหาเว้นแต่ตั้งใจทำพื้นที่เลื่อน การกำหนดความสูงคงที่อาจทำให้ข้อความถูกตัดหลังจากแก้ปัญหาความกว้างแล้ว"
+    ]
+  }
+]

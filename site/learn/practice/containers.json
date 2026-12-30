@@ -69,49 +69,51 @@
       "inline-size"
     ],
     "html": "<div class=\"sample\"><p>A</p></div><div class=\"sample\"><p>B</p></div>",
-    "css": "div { width:120px; } div + div { width:208px; } p { margin:6px 0; padding:6px; background:#b6d9fa; color:#123459; } @container (width >= 180px) { p { background:#a0e7cd; } }",
+    "css": "div { width:120px; } div + div { width:208px; } p { display:flex; align-items:center; justify-content:space-between; min-height:44px; margin:10px 0; padding-inline:12px; font:500 14px ui-monospace,monospace; border-radius:9px; background:#d7e9ff; color:#1c416c; } @container (width >= 180px) { p { color:#154f43; background:#d5f4e6; box-shadow:inset 0 0 0 2px #499780; } }",
     "related": [
+      "container-type",
       "container-name",
       "media-queries",
-      "container-query-inactive"
+      "container-query-inactive",
+      "writing-axes"
     ],
     "source": "https://drafts.csswg.org/css-conditional-5/#container-queries",
     "title": {
-      "en": "One component in two containers",
-      "tw": "同一元件放在兩個容器裡",
-      "cn": "同一组件放进两个容器",
-      "ja": "同じ部品を二つのコンテナーに置く",
-      "ko": "같은 컴포넌트를 두 컨테이너에 배치하기",
-      "th": "ใช้คอมโพเนนต์เดียวในสองคอนเทนเนอร์"
+      "en": "How CSS container queries adapt a component",
+      "tw": "用 CSS 容器查詢讓元件配合可用空間",
+      "cn": "用 CSS 容器查询让组件适应可用空间",
+      "ja": "CSS コンテナークエリーで部品を幅に合わせる",
+      "ko": "CSS 컨테이너 쿼리로 공간에 맞춰 구성하기",
+      "th": "ปรับคอมโพเนนต์ตามพื้นที่ด้วยคอนเทนเนอร์คิวรีของ CSS"
     },
     "en": [
       "A size query compares the size of an eligible ancestor. Copies of a component can take different styles in the same viewport.",
-      "Enable inline-size containment. B’s parent is 208px wide and clears the 180px threshold. A’s parent is only 120px, so A stays blue.",
+      "Switch `container-type` to `inline-size`. Look for the inset shadow along the edges of B. Its parent is 208px wide and meets the 180px threshold. A’s parent is only 120px wide.",
       "The rule styles p inside the container. To change the container itself at that threshold, supply a separate outer query container."
     ],
     "tw": [
       "尺寸查詢會比較符合條件的祖先尺寸。同一檢視區裡，同一元件能呈現不同樣式。",
-      "啟用 inline-size。B 的父元素寬 208px，超過 180px 門檻。A 的父元素只有 120px，所以 A 維持藍色。",
+      "把 `container-type` 切到 `inline-size`，觀察 B 四周出現的內陰影。B 的父元素寬 208px，達到 180px 的門檻。A 的父元素只有 120px 寬。",
       "規則套用在容器內的 p。若要依門檻改變容器本身，需另設一層外部查詢容器。"
     ],
     "cn": [
       "尺寸查询比较符合条件的祖先尺寸。在同一视口中，同一组件可以呈现不同样式。",
-      "启用 inline-size。B 的父元素宽 208px，超过 180px 门槛。A 的父元素只有 120px，所以 A 仍是蓝色。",
+      "把 `container-type` 切到 `inline-size`，观察 B 四周出现的内阴影。B 的父元素宽 208px，达到 180px 的阈值。A 的父元素只有 120px 宽。",
       "规则作用于容器里的 p。要按门槛改变容器本身，需另设外层查询容器。"
     ],
     "ja": [
       "サイズクエリーは対象となる祖先の寸法を比較します。同じ画面内でも部品ごとに違うスタイルを使えます。",
-      "inline-size にすると B の親は幅 208px で 180px を超えます。A の親は 120px なので A は青いままです。",
+      "`container-type` を `inline-size` に切り替えると B の縁に沿って内側に影が付きます。B の親は幅 208px で 180px の条件を満たします。A の親は 120px しかありません。",
       "規則が対象にするのは中の p です。コンテナー自体を変更するには外側に別のクエリーコンテナーを用意します。"
     ],
     "ko": [
       "크기 쿼리는 조건에 맞는 조상의 크기를 비교합니다. 같은 뷰포트에서도 컴포넌트마다 다른 스타일을 쓸 수 있습니다.",
-      "inline-size를 선택하면 B의 부모 너비는 208px이라 기준 180px을 넘습니다. A의 부모는 120px라서 A는 파란색을 유지합니다.",
+      "`container-type`을 `inline-size`로 바꿔 B 가장자리 안쪽에 생기는 그림자를 확인하세요. B의 부모는 너비가 208px이라 180px 기준을 충족하지만 A의 부모는 120px뿐입니다.",
       "규칙은 내부의 p를 꾸밉니다. 컨테이너 자체를 바꾸려면 바깥에 다른 쿼리 컨테이너를 두세요."
     ],
     "th": [
       "คิวรีขนาดเปรียบเทียบขนาดขององค์ประกอบบรรพบุรุษที่เข้าเกณฑ์ คอมโพเนนต์เดียวกันในวิวพอร์ตเดียวจึงมีสไตล์ต่างกันได้",
-      "เปิด inline-size แม่ของ B กว้าง 208px เกินเกณฑ์ 180px ส่วนแม่ของ A กว้างเพียง 120px จึงยังเห็น A เป็นสีฟ้า",
+      "เปลี่ยน `container-type` เป็น `inline-size` แล้วดูเงาที่ปรากฏตามขอบด้านในของ B องค์ประกอบแม่ของ B กว้าง 208px จึงผ่านเกณฑ์ 180px ส่วนแม่ของ A กว้างเพียง 120px",
       "กฎนี้จัดสไตล์ p ข้างใน ถ้าต้องการเปลี่ยนตัวคอนเทนเนอร์เองให้เพิ่มคอนเทนเนอร์สำหรับคิวรีอีกชั้นด้านนอก"
     ]
   },
@@ -127,51 +129,53 @@
       "120px"
     ],
     "html": "<section class=\"sample\"><b>A</b><b>B</b></section>",
-    "css": "section { display:grid; gap:6px; } b { color:#133755; background:#c4defa; } @media (min-width:360px) { section { grid-template-columns:1fr 1fr; } }",
+    "css": "section { display:grid; gap:8px; margin-inline:auto; } b { display:grid; place-items:center; min-height:44px; font:500 14px ui-monospace,monospace; color:#1c416c; background:#d7e9ff; border-radius:9px; } b + b { color:#523982; background:#e9e0fb; } @media (min-width:360px) { section { grid-template-columns:1fr 1fr; } }",
     "related": [
       "viewport-units",
       "container-queries",
-      "width"
+      "feature-queries",
+      "reduced-motion",
+      "intrinsic-card-grid"
     ],
     "source": "https://drafts.csswg.org/mediaqueries-5/#width",
     "responsive": true,
     "title": {
-      "en": "Which width a media query measures",
-      "tw": "媒體查詢量的是哪個寬度？",
-      "cn": "媒体查询测量哪个宽度？",
-      "ja": "メディアクエリーが測る幅",
-      "ko": "미디어 쿼리가 측정하는 너비",
-      "th": "มีเดียคิวรีวัดความกว้างของอะไร"
+      "en": "Which width does a CSS media query measure?",
+      "tw": "CSS 媒體查詢量的是哪個寬度？",
+      "cn": "CSS 媒体查询测量的是哪个宽度？",
+      "ja": "CSS のメディアクエリーが測る幅は？",
+      "ko": "CSS 미디어 쿼리는 어느 너비를 측정할까?",
+      "th": "มีเดียคิวรีใน CSS วัดความกว้างของอะไร"
     },
     "en": [
-      "A width media query tests the document viewport. An element inside can be much narrower without changing that result.",
-      "With the preview wider than 360px select 120px. The pair stays side by side. Shrink the preview below 360px and the labels stack.",
+      "A width media query tests the viewport of the current document. A grid inside can be narrower and still match a wide layout rule.",
+      "Choose `120px` for the grid. Switch the viewport below it from `359px` to `360px`. A and B move onto one row while the ruler above them still reads `120px`.",
       "If a sidebar should stack independently of the window, query the sidebar as a container. The preview uses its own embedded viewport."
     ],
     "tw": [
-      "寬度媒體查詢測量文件檢視區。內部元素即使窄得多，也不會改變查詢結果。",
-      "讓預覽寬於 360px，再選 120px，兩項仍並排。把預覽縮到 360px 以下，標籤才會上下排列。",
+      "寬度媒體查詢看的是目前文件的檢視區寬度。裡面的 Grid 即使窄得多，仍可能套用寬版規則。",
+      "把 Grid 設為 `120px`，再用下方按鈕把檢視區從 `359px` 切到 `360px`。A 和 B 會排到同一列，上方的尺仍顯示 `120px`。",
       "如果側欄應該獨立於檢視區決定是否換行，可改查詢側欄容器。這個預覽有自己的嵌入檢視區。"
     ],
     "cn": [
-      "宽度媒体查询检测文档视口。内部元素即使窄得多也不会改变查询结果。",
-      "让预览宽于 360px，再选 120px，两项仍并排。把预览缩到 360px 以下，标签才会上下排列。",
+      "宽度媒体查询检测的是当前文档的视口宽度。里面的网格即使窄得多，仍可能应用宽屏布局规则。",
+      "把网格设为 `120px`，再用下方按钮把视口从 `359px` 切到 `360px`。A 和 B 会排到同一行，上方的标尺仍显示 `120px`。",
       "若侧栏要独立于窗口决定布局，可改查侧栏容器。这个预览有自己的嵌入视口。"
     ],
     "ja": [
-      "幅のメディアクエリーが調べるのは文書のビューポートです。中の要素を狭めても結果は変わりません。",
-      "プレビューを 360px より広くして 120px を選びます。二つは横並びのままです。プレビューを 360px 未満にすると縦に並びます。",
+      "幅のメディアクエリーは現在の文書のビューポートを調べます。中のグリッドがずっと狭くても、広い画面向けのルールが適用されることがあります。",
+      "グリッドを `120px` にして、下のボタンでビューポートを `359px` から `360px` に切り替えます。A と B が横に並んでも、上の目盛りは `120px` のままです。",
       "サイドバー独自の幅で切り替えたいときはコンテナークエリーを使います。このプレビューは独立したビューポートを持ちます。"
     ],
     "ko": [
-      "너비 미디어 쿼리는 문서의 뷰포트를 검사합니다. 내부 요소를 훨씬 좁혀도 결과는 같습니다.",
-      "미리보기를 360px보다 넓게 둔 채 120px을 선택하면 두 항목은 옆에 남습니다. 미리보기를 360px 미만으로 줄이면 세로로 쌓입니다.",
+      "너비 미디어 쿼리는 현재 문서의 뷰포트를 검사합니다. 안쪽 그리드가 훨씬 좁아도 넓은 화면용 규칙이 적용될 수 있습니다.",
+      "그리드 너비를 `120px`로 설정하고 아래 버튼으로 뷰포트를 `359px`에서 `360px`로 바꿔 보세요. A와 B가 한 줄로 바뀌어도 위쪽 눈금은 여전히 `120px`입니다.",
       "창과 별개로 사이드바를 바꾸려면 사이드바를 컨테이너로 쿼리하세요. 미리보기에는 별도 뷰포트가 있습니다."
     ],
     "th": [
-      "มีเดียคิวรีความกว้างตรวจวิวพอร์ตของเอกสาร แม้องค์ประกอบข้างในแคบลงมากผลก็ยังเหมือนเดิม",
-      "ขยายตัวอย่างให้กว้างกว่า 360px แล้วเลือก 120px ทั้งคู่ยังเรียงข้างกัน เมื่อย่อตัวอย่างต่ำกว่า 360px ป้ายจึงซ้อนกันแนวตั้ง",
-      "ถ้าแถบด้านข้างต้องปรับตามพื้นที่ตัวเองให้ใช้คิวรีคอนเทนเนอร์ ตัวอย่างนี้มีวิวพอร์ตแยกของตัวเอง"
+      "มีเดียคิวรีที่ตรวจความกว้างจะวัดวิวพอร์ตของเอกสารปัจจุบัน แม้กริดด้านในจะแคบกว่ามาก กฎสำหรับเลย์เอาต์แบบกว้างก็ยังมีผลได้",
+      "กำหนดความกว้างกริดเป็น `120px` แล้วใช้ปุ่มด้านล่างเปลี่ยนวิวพอร์ตจาก `359px` เป็น `360px` A และ B จะอยู่ในแถวเดียวกัน แต่ไม้บรรทัดด้านบนยังแสดง `120px`",
+      "ถ้าแถบด้านข้างต้องปรับตามพื้นที่ตัวเองให้ใช้คอนเทนเนอร์คิวรี ตัวอย่างนี้มีวิวพอร์ตแยกของตัวเอง"
     ]
   }
 ]

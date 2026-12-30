@@ -1,0 +1,121 @@
+[
+  {
+    "id": "locate-the-seam",
+    "keys": [
+      "solid",
+      "dashed",
+      "none"
+    ],
+    "en": [
+      "Locate the separator in a right-to-left row",
+      "The first item, 01, sits on the right. Its end edge is the left side, touching the next item. With 12px of padding and a 3px line, the outer edge is 15px from the text area.",
+      "Break the separator into dashes while keeping both numbers in place. The `bxe-dashed` class only changes the inline-end style.",
+      "Take away the separator. The first item becomes 3px narrower. With the row anchored on the right, 02 can now move 3px toward 01."
+    ],
+    "tw": [
+      "找到從右向左排列的分隔線",
+      "第一項 01 在右邊。它的結束邊是左側，與下一項相接。加上 3px 的線和 12px 的內距，文字區離這條接縫的外緣共 15px。",
+      "讓分隔線變成虛線，兩個數字留在原位。`bxe-dashed` 類別只改行內結束邊的樣式。",
+      "移除分隔線。第一項變窄 3px。整列靠右排列，因此 02 現在可以向 01 靠近 3px。"
+    ],
+    "cn": [
+      "找到从右向左排列的分隔线",
+      "第一项 01 在右边。它的结束边是左侧，与下一项相接。加上 3px 的线和 12px 的内边距，文字区离这条接缝的外缘共 15px。",
+      "让分隔线变成虚线，两个数字留在原位。`bxe-dashed` 类只改行内结束边的样式。",
+      "移除分隔线。第一项变窄 3px。整行靠右排列，因此 02 现在可以向 01 靠近 3px。"
+    ],
+    "ja": [
+      "右から左の行で仕切りを見つける",
+      "最初の 01 は右側です。終端の左辺で次の項目と接します。3px の線と 12px のパディングを合わせると文字領域から境目の外端までは 15px です。",
+      "数字の位置を保って仕切りを破線にします。`bxe-dashed` クラスはインライン終端のスタイルだけを変えます。",
+      "仕切りを消します。最初の項目の幅が 3px 狭くなります。右に揃った行なので 02 が 01 に 3px 近づきます。"
+    ],
+    "ko": [
+      "오른쪽에서 왼쪽으로 나열된 행에서 구분선 찾기",
+      "첫 항목 01은 오른쪽에 있습니다. 끝 변은 왼쪽으로 다음 항목과 맞닿습니다. 3px 선과 12px 패딩을 더하면 텍스트 영역에서 경계 바깥쪽까지 15px입니다.",
+      "두 숫자의 자리는 그대로 두고 구분선을 파선으로 만듭니다. `bxe-dashed` 클래스는 인라인 끝의 스타일만 바꿉니다.",
+      "구분선을 없앱니다. 첫 항목의 너비가 3px 줄어듭니다. 행이 오른쪽에 붙어 있어서 02가 01 쪽으로 3px 다가갑니다."
+    ],
+    "th": [
+      "หาเส้นคั่นในแถวจากขวาไปซ้าย",
+      "รายการแรก 01 อยู่ขวา ขอบปลายคือด้านซ้ายที่ติดกับรายการถัดไป เส้น 3px รวมระยะห่างด้านใน 12px ทำให้ขอบนอกของแนวต่อห่างจากพื้นที่ข้อความ 15px",
+      "เปลี่ยนเส้นคั่นเป็นเส้นประโดยตัวเลขทั้งคู่ไม่ขยับ คลาส `bxe-dashed` เปลี่ยนเฉพาะรูปแบบด้านปลายแนวอินไลน์",
+      "เอาเส้นคั่นออก รายการแรกแคบลง 3px เมื่อแถวยึดอยู่ทางขวา 02 จึงขยับเข้าใกล้ 01 ได้อีก 3px"
+    ]
+  },
+  {
+    "id": "keep-the-divider-between-items",
+    "en": [
+      "Keep the separator between items",
+      "Try `flex-direction: row-reverse` without changing `dir`. Item 01 moves to the left of 02. Its inline end stays on the left, so the divider now appears on the outside. Reversing placement did not reverse the text direction.",
+      "Keep the document order and choose a direction that matches the navigation language. For a single row of links, set `border-inline-end` on all but the last link. Use matching inline padding on both links to center the line between their labels."
+    ],
+    "tw": [
+      "讓分隔線留在項目之間",
+      "只改成 `flex-direction: row-reverse`，保留原來的 `dir`。01 會移到 02 左邊，但它的行內結束邊仍在左側，因此分隔線跑到了外面。排列順序反轉時，文字方向沒有改變。",
+      "保留文件順序，選用符合導覽語言的方向。若是一列連結，除了最後一個連結，其餘都設定 `border-inline-end`。相鄰連結的行內方向內距相同，就能讓線條位在兩個標籤的中間。"
+    ],
+    "cn": [
+      "让分隔线留在项目之间",
+      "只改为 `flex-direction: row-reverse`，保留原来的 `dir`。01 会移到 02 左边，但它的行内结束边仍在左侧，因此分隔线跑到了外面。排列顺序反转时，文字方向没有改变。",
+      "保留文档顺序，选择符合导航语言的方向。如果是一行链接，除了最后一个链接，其余都设置 `border-inline-end`。相邻链接的行内方向内边距相同，就能让线条位于两个标签中间。"
+    ],
+    "ja": [
+      "仕切りを項目の間に置く",
+      "`flex-direction: row-reverse` だけを指定し、`dir` はそのままにします。01 は 02 の左に移ります。インライン終端は左のままなので、仕切りが外側に来ます。配置を逆にしても文字の方向は反転しません。",
+      "文書の順番を保ち、ナビゲーションの言語に合う方向を選びます。1 行に並ぶリンクなら最後のリンク以外に `border-inline-end` を指定します。隣り合うリンクのインライン方向のパディングを揃えるとラベルの中間に線が来ます。"
+    ],
+    "ko": [
+      "항목 사이에 구분선 유지하기",
+      "`dir`은 그대로 두고 `flex-direction: row-reverse`를 써 보세요. 01이 02 왼쪽으로 갑니다. 인라인 끝 변은 여전히 왼쪽이어서 구분선이 바깥에 나타납니다. 배치 순서를 뒤집어도 글 방향은 바뀌지 않습니다.",
+      "문서 순서를 유지하고 탐색 메뉴의 언어에 맞는 방향을 고르세요. 한 줄로 놓인 링크라면 마지막 링크를 제외하고 `border-inline-end`를 지정합니다. 두 링크의 인라인 패딩을 맞추면 선이 두 레이블의 가운데에 놓입니다."
+    ],
+    "th": [
+      "ให้เส้นคั่นอยู่ระหว่างรายการ",
+      "ลองใช้ `flex-direction: row-reverse` โดยไม่เปลี่ยน `dir` รายการ 01 จะย้ายไปซ้ายของ 02 แต่ปลายแนวอินไลน์ของ 01 ยังอยู่ซ้าย เส้นคั่นจึงไปอยู่ด้านนอก การกลับลำดับการวางไม่ได้กลับทิศทางข้อความ",
+      "คงลำดับเอกสารและเลือกทิศทางที่ตรงกับภาษาของเมนูนำทาง หากลิงก์อยู่แถวเดียวกัน ให้ใช้ `border-inline-end` กับทุกลิงก์ยกเว้นลิงก์สุดท้าย กำหนดระยะห่างด้านในแนวอินไลน์ให้เท่ากันบนสองลิงก์เพื่อให้เส้นอยู่กลางระหว่างป้าย"
+    ]
+  },
+  {
+    "id": "three-departures",
+    "en": [
+      "Avoid a divider at a line break",
+      "A list of three departures needs just two separators. If a row wraps after the second time, `:last-child` still identifies the third time. A divider on the second item would be stranded at the end of the first row.",
+      "The base rule stacks the three times. When `.station` has `18rem` of inline space, the container query switches to three columns of `6rem` each. It removes the bottom strokes before drawing the `2px` dashed lines at the inline ends. Set `dir=\"rtl\"` on the station and check the left edges of the first two times.",
+      "Reduce the station’s `inline-size` to `17rem`. The separators should return below the times. This layout assumes three entries. If the count varies, check each row boundary before reusing this selector."
+    ],
+    "tw": [
+      "避免在換行處多出分隔線",
+      "三個發車時間只需要兩條分隔線。若第二個時間後面剛好換行，`:last-child` 指向的仍是第三個時間。此時第二項的分隔線就會留在第一列末端。",
+      "基本規則將三個時間上下排列。當 `.station` 在行內方向有 `18rem` 的空間時，容器查詢會切換成三欄，每欄 `6rem`。規則先移除下邊框，再於行內末端畫出 `2px` 虛線。替車站容器設定 `dir=\"rtl\"`，檢查前兩個時間的左緣。",
+      "將車站容器的 `inline-size` 減至 `17rem`，分隔線應該回到時間下方。這個版面假設只有三筆資料。若筆數會變動，沿用這個選擇器前請確認各列末端的位置。"
+    ],
+    "cn": [
+      "避免在换行处多出分隔线",
+      "三个发车时间只需要两条分隔线。若第二个时间后面恰好换行，`:last-child` 指向的仍是第三个时间。此时第二项的分隔线就会留在第一行末尾。",
+      "基础规则将三个时间上下排列。当 `.station` 在行内方向有 `18rem` 的空间时，容器查询会切换成三列，每列 `6rem`。规则先移除下边框，再在行内末端画出 `2px` 虚线。给车站容器设置 `dir=\"rtl\"`，检查前两个时间的左边缘。",
+      "将车站容器的 `inline-size` 减至 `17rem`，分隔线应该回到时间下方。这个布局假设只有三条记录。如果记录数会变化，沿用这个选择器前请确认各行末尾的位置。"
+    ],
+    "ja": [
+      "折り返し位置に区切り線を残さない",
+      "発車時刻を 3 つ並べるのに必要な区切り線は 2 本です。2 番目の時刻の後で折り返しても、`:last-child` が指すのは 3 番目です。そのため 2 番目の区切り線が 1 行目の末尾に残ってしまいます。",
+      "基本の規則では時刻を縦に並べます。`.station` のインライン方向に `18rem` の空間ができると、コンテナークエリーで各 `6rem` の 3 列に切り替えます。下辺の線を消してから、インライン終端に `2px` の破線を引きます。駅のコンテナーに `dir=\"rtl\"` を指定し、最初の 2 項目の左辺を確認します。",
+      "駅のコンテナーの `inline-size` を `17rem` に縮めると、区切り線が時刻の下に戻ります。これは 3 項目を想定した配置です。項目数が変わる場合は、このセレクターを使う前に各行の末尾を確認してください。"
+    ],
+    "ko": [
+      "줄 끝에 구분선이 남지 않게 하기",
+      "출발 시각 세 개에는 구분선 두 개가 필요합니다. 두 번째 시각 다음에 줄이 바뀌어도 `:last-child`는 여전히 세 번째 시각을 가리킵니다. 그래서 두 번째 항목의 구분선이 첫 줄 끝에 남을 수 있습니다.",
+      "기본 규칙은 출발 시각을 세로로 쌓습니다. `.station`에 인라인 방향으로 `18rem`의 공간이 생기면 컨테이너 쿼리로 너비가 각각 `6rem`인 세 열로 바꿉니다. 아래쪽 선을 지우고 인라인 끝에 `2px` 파선을 긋습니다. 역 정보 컨테이너에 `dir=\"rtl\"`을 지정하고 앞의 두 항목 왼쪽을 살펴보세요.",
+      "역 정보 컨테이너의 `inline-size`를 `17rem`으로 줄이면 구분선이 시각 아래로 돌아옵니다. 이 레이아웃은 항목 세 개를 가정합니다. 개수가 달라진다면 이 선택자를 재사용하기 전에 각 줄의 끝을 확인하세요."
+    ],
+    "th": [
+      "ป้องกันเส้นคั่นตกค้างตรงจุดขึ้นแถวใหม่",
+      "เวลาออกเดินทางสามเวลาต้องใช้เส้นคั่นเพียงสองเส้น หากขึ้นแถวใหม่หลังเวลาที่สอง `:last-child` ก็ยังหมายถึงเวลาที่สาม เส้นคั่นของรายการที่สองจึงอาจค้างอยู่ท้ายแถวแรก",
+      "กฎพื้นฐานเรียงเวลาทั้งสามในแนวตั้ง เมื่อ `.station` มีพื้นที่ตามแกนอินไลน์ `18rem` คอนเทนเนอร์คิวรีจะเปลี่ยนเป็นสามคอลัมน์กว้างคอลัมน์ละ `6rem` กฎนี้ลบเส้นด้านล่างแล้ววาดเส้นประหนา `2px` ที่ปลายแกนอินไลน์ ลองกำหนด `dir=\"rtl\"` ที่คอนเทนเนอร์ของสถานีแล้วตรวจขอบซ้ายของสองรายการแรก",
+      "ลด `inline-size` ของคอนเทนเนอร์สถานีเหลือ `17rem` เส้นคั่นควรกลับไปอยู่ใต้เวลา เค้าโครงนี้ออกแบบไว้สำหรับสามรายการ หากจำนวนเปลี่ยนได้ ให้ตรวจตำแหน่งท้ายแต่ละแถวก่อนนำซีเล็กเตอร์นี้ไปใช้อีก"
+    ],
+    "css": ".station {\n  container-type: inline-size;\n  inline-size: 18rem;\n  max-inline-size: 100%;\n}\n.times {\n  margin: 0;\n  padding: 0;\n  list-style: none;\n  text-align: center;\n}\n.times li { padding: .5rem; }\n.times li:not(:last-child) {\n  border-block-end: 2px dashed;\n}\n@container (inline-size >= 18rem) {\n  .times {\n    display: grid;\n    grid-template-columns: repeat(3, 1fr);\n  }\n  .times li:not(:last-child) {\n    border-block-end-style: none;\n    border-inline-end-width: 2px;\n    border-inline-end-style: dashed;\n  }\n}",
+    "html": "<div class=\"station\">\n  <ol class=\"times\" role=\"list\" aria-label=\"Departures\">\n    <li>07:45</li>\n    <li>08:10</li>\n    <li>08:30</li>\n  </ol>\n</div>",
+    "source": "https://drafts.csswg.org/css-conditional-5/#container-queries"
+  }
+]

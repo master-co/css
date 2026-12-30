@@ -1,0 +1,143 @@
+[
+  {
+    "id": "two-scrolls",
+    "en": [
+      "Scroll the contents and the page separately",
+      "The stripe is 36px high, exactly one row. Move the panel’s contents up by 36px so Two reaches the top. If Two lands on green, the stripe stayed attached to the frame. If it lands on blue, the stripe left with One.",
+      "Now scroll the surrounding page while keeping the panel’s internal position unchanged. Both of those backgrounds travel with the panel. The preview has its own viewport, so even `fixed` travels with the preview as you scroll this article. To test `fixed`, copy the panel to a separate page with `body { min-height: 200vh; }`. Scroll that page down a little. The panel moves up while the stripe stays at the top of the viewport."
+    ],
+    "tw": [
+      "分開捲動內容與頁面",
+      "色帶高 36px，正好是一列。將面板內容往上移 36px，讓 Two 到達頂端。若 Two 落在綠色區域，色帶就留在框架上。若落在藍色區域，色帶就跟著 One 離開了。",
+      "接著保持面板內部位置不變，捲動外面的頁面。這兩種背景都跟著面板移動。預覽有自己的檢視區，所以捲動這篇文章時，連 `fixed` 也會跟著預覽移動。想測試 `fixed`，可把面板複製到另一個頁面，加上 `body { min-height: 200vh; }`。將新頁面往下捲一點，面板會往上移，色帶則留在檢視區頂端。"
+    ],
+    "cn": [
+      "分别滚动内容和页面",
+      "色带高 36px，正好是一行。将面板内容向上移 36px，让 Two 到达顶端。如果 Two 落在绿色区域，色带就留在框架上。如果落在蓝色区域，色带就跟着 One 离开了。",
+      "接着保持面板内部位置不变，滚动外面的页面。这两种背景都跟着面板移动。预览有自己的视口，所以滚动这篇文章时，连 `fixed` 也会跟着预览移动。要测试 `fixed`，把面板复制到另一个页面，加上 `body { min-height: 200vh; }`。将新页面向下滚动一点，面板会向上移动，色带则留在视口顶部。"
+    ],
+    "ja": [
+      "内容とページを別々にスクロールする",
+      "帯の高さは 36px でちょうど一行分です。パネルの内容を 36px 上に動かして Two を一番上に置きます。Two の下が緑なら帯が枠に残り、青なら帯は One と一緒に移動しました。",
+      "次にパネル内の位置は変えず、外側のページをスクロールします。どちらの背景もパネルと一緒に動きます。プレビューには独自のビューポートがあるため、この記事をスクロールすると `fixed` でもプレビューと一緒に動きます。`fixed` を試すにはパネルを別ページにコピーし、`body { min-height: 200vh; }` を追加します。そのページを少し下へスクロールするとパネルは上に動き、帯はビューポートの上端に残ります。"
+    ],
+    "ko": [
+      "내용과 페이지를 따로 스크롤하기",
+      "띠의 높이는 36px로 정확히 한 줄입니다. 패널 내용을 위로 36px 움직여 Two를 맨 위에 둡니다. Two 아래가 초록색이면 띠가 틀에 남았고 파란색이면 띠가 One과 함께 사라졌습니다.",
+      "이번에는 패널 내부 위치를 그대로 두고 바깥 페이지를 스크롤합니다. 두 배경 모두 패널과 함께 움직입니다. 미리보기에는 별도의 뷰포트가 있어 이 글을 스크롤하면 `fixed`도 미리보기와 함께 움직입니다. `fixed`를 시험하려면 패널을 별도 페이지에 복사하고 `body { min-height: 200vh; }`를 추가합니다. 그 페이지를 아래로 조금 스크롤하면 패널이 위로 움직이고 띠는 뷰포트 위쪽에 남습니다."
+    ],
+    "th": [
+      "เลื่อนเนื้อหากับหน้าแยกกัน",
+      "แถบสูง 36px เท่ากับหนึ่งแถวพอดี เลื่อนเนื้อหาในแผงขึ้น 36px ให้ Two อยู่บนสุด ถ้า Two อยู่บนสีเขียวแสดงว่าแถบยังติดกับกรอบ ถ้าอยู่บนสีฟ้าแปลว่าแถบเลื่อนออกไปกับ One",
+      "ต่อไปคงตำแหน่งภายในแผงไว้แล้วเลื่อนหน้าด้านนอก พื้นหลังทั้งสองแบบเคลื่อนไปพร้อมแผง กรอบตัวอย่างมีวิวพอร์ตของตัวเอง เมื่อเลื่อนบทความนี้ แม้แต่ `fixed` ก็จะขยับไปพร้อมกรอบ หากต้องการทดสอบ `fixed` ให้คัดลอกแผงไปยังหน้าแยกแล้วเพิ่ม `body { min-height: 200vh; }` เลื่อนหน้านั้นลงเล็กน้อย แผงจะขยับขึ้นแต่แถบยังอยู่ด้านบนของวิวพอร์ต"
+    ]
+  },
+  {
+    "id": "attachment-points",
+    "keys": [
+      "scroll",
+      "local",
+      "fixed"
+    ],
+    "en": [
+      "Pick an anchor for each layer",
+      "The default keeps decoration aligned with the box while text moves inside.",
+      "Position and size the image against the scrollable area. A percentage height can now depend on the full content height.",
+      "Use the viewport for positioning on screen. The element still limits where you see the image, so a small nonrepeating image can disappear completely."
+    ],
+    "tw": [
+      "為各層選擇固定位置",
+      "預設讓裝飾與盒子對齊，文字可以在裡面移動。",
+      "以可捲動區域定位圖片並計算尺寸。百分比高度現在可能取決於完整內容高度。",
+      "在螢幕上以檢視區定位。元素仍限制能看見圖片的範圍，因此不重複的小圖可能完全看不見。"
+    ],
+    "cn": [
+      "为各层选择固定位置",
+      "默认让装饰与盒子对齐，文字可以在里面移动。",
+      "以可滚动区域定位图片并计算尺寸。百分比高度现在可能取决于完整内容高度。",
+      "在屏幕上以视口定位。元素仍限制能看见图片的范围，因此不重复的小图可能完全看不见。"
+    ],
+    "ja": [
+      "層ごとに固定先を選ぶ",
+      "初期値では文字が中で動いても装飾はボックスにそろいます。",
+      "スクロール可能な領域に対して位置とサイズを決めます。高さの百分率が内容全体の高さに応じて変わる場合があります。",
+      "画面上ではビューポートが基準です。画像が見える範囲は要素で制限されるため、繰り返さない小さな画像は完全に隠れることがあります。"
+    ],
+    "ko": [
+      "레이어마다 고정할 위치 고르기",
+      "기본값은 글자가 안에서 움직이는 동안 장식을 상자에 맞춰 둡니다.",
+      "스크롤 가능한 영역을 기준으로 이미지 위치와 크기를 정합니다. 백분율 높이가 전체 콘텐츠 높이에 따라 달라질 수 있습니다.",
+      "화면에서는 뷰포트를 기준으로 배치합니다. 보이는 범위는 여전히 요소로 제한되므로 반복하지 않는 작은 이미지는 아예 안 보일 수 있습니다."
+    ],
+    "th": [
+      "เลือกจุดยึดของแต่ละชั้น",
+      "ค่าเริ่มต้นให้ลวดลายอยู่ตรงกับกล่องขณะที่ข้อความข้างในเคลื่อน",
+      "จัดตำแหน่งและกำหนดขนาดภาพตามพื้นที่ที่เลื่อนได้ ความสูงแบบเปอร์เซ็นต์อาจขึ้นกับความสูงทั้งหมดของเนื้อหา",
+      "อิงวิวพอร์ตเมื่อแสดงบนหน้าจอ องค์ประกอบยังจำกัดพื้นที่ที่มองเห็นภาพ ภาพเล็กที่ไม่ทำซ้ำจึงอาจหายไปทั้งหมด"
+    ],
+    "source": "https://www.w3.org/TR/css-backgrounds-3/#background-attachment"
+  },
+  {
+    "id": "scroll-cue",
+    "en": [
+      "Reveal a shadow after the first row moves",
+      "A white layer covers the top 24px of the list. It moves with the stops and gradually uncovers a second layer, a shallow shadow attached to the frame. Scroll down a row and back up. The shadow should appear and disappear without an event listener.",
+      "Match the white cover to the actual list background. Opaque backgrounds on individual rows hide both layers. Keep the native scrollbar available and test arrow keys after focusing the list so the shadow is only a supplementary cue."
+    ],
+    "tw": [
+      "第一列移開後露出陰影",
+      "白色圖層蓋住清單頂端的 24px。它跟著站名移動，逐漸露出第二層固定在框架上的淡陰影。往下捲一列再捲回來，陰影就會出現又消失，無須監聽事件。",
+      "白色遮罩要配合實際的清單底色。若每列都有不透明的背景，就會蓋住這兩層。保留原生捲軸，讓清單取得焦點後測試方向鍵，使陰影只負責輔助提示。"
+    ],
+    "cn": [
+      "第一行移开后露出阴影",
+      "白色图层盖住列表顶端的 24px。它跟着站名移动，逐渐露出第二层固定在框架上的淡阴影。向下滚一行再滚回来，阴影就会出现又消失，无需监听事件。",
+      "白色遮盖层要配合实际的列表底色。如果每行都有不透明的背景，就会盖住这两层。保留原生滚动条，让列表获得焦点后测试方向键，使阴影只负责辅助提示。"
+    ],
+    "ja": [
+      "一行目が動いたら影を見せる",
+      "白い層でリスト上部の 24px を覆います。この層が駅名と一緒に動くと、枠に留まる二層目の薄い影が徐々に見えます。一行分スクロールして戻すと、イベントを監視せずに影が現れて消えます。",
+      "白いカバーの色は実際のリストの背景に合わせます。各行に不透明な背景を置くと両方の層が隠れます。標準のスクロールバーを残し、リストにフォーカスして矢印キーでも試します。影は補助的な手がかりに留めます。"
+    ],
+    "ko": [
+      "첫 줄이 움직이면 그림자 보이기",
+      "흰 레이어가 목록 위쪽 24px을 가립니다. 이 레이어가 정류장 이름과 함께 움직이며 틀에 붙은 두 번째 레이어의 옅은 그림자가 서서히 드러납니다. 한 줄 아래로 스크롤했다 돌아오면 이벤트 리스너 없이 그림자가 나타났다 사라집니다.",
+      "흰 덮개의 색을 실제 목록 배경에 맞춥니다. 각 행에 불투명한 배경을 깔면 두 레이어가 모두 가려집니다. 기본 스크롤 막대를 유지하고 목록에 초점을 둔 다음 방향키도 시험해 그림자는 보조 단서로만 씁니다."
+    ],
+    "th": [
+      "เผยเงาเมื่อแถวแรกเลื่อนออก",
+      "ชั้นสีขาวบังพื้นที่ 24px บนสุดของรายการ เมื่อชั้นนี้เลื่อนไปกับชื่อป้ายจะค่อย ๆ เผยชั้นที่สองซึ่งเป็นเงาบาง ๆ ติดกรอบ เลื่อนลงหนึ่งแถวแล้วย้อนกลับ เงาจะปรากฏและหายไปโดยไม่ต้องดักเหตุการณ์",
+      "ปรับสีของชั้นสีขาวให้ตรงกับพื้นจริงของรายการ พื้นหลังทึบในแต่ละแถวจะบังทั้งสองชั้น คงแถบเลื่อนมาตรฐานไว้แล้วทดสอบปุ่มลูกศรหลังโฟกัสรายการ ให้เงาเป็นเพียงตัวบอกเสริม"
+    ],
+    "css": ".route {\n  height: 90px;\n  overflow: auto;\n  padding-inline: 12px;\n  line-height: 36px;\n  color: #183759;\n  background-color: white;\n  background-image: linear-gradient(white, white),\n    linear-gradient(#18375933, transparent);\n  background-size: 100% 24px, 100% 16px;\n  background-repeat: no-repeat;\n  background-attachment: local, scroll;\n}",
+    "html": "<div class=\"route\" tabindex=\"0\">\n  Park<br>Bridge<br>Market<br>Marina<br>Pier\n</div>"
+  },
+  {
+    "id": "transform-test",
+    "en": [
+      "When a fixed background moves",
+      "Inspect transforms on the element and its ancestors. On an ordinary box affected by a transform, a fixed attachment behaves like `scroll` even if the computed value still says `fixed`. Temporarily disable each transform, including translations by zero. Verify the effect on the target phone as well as on a desktop."
+    ],
+    "tw": [
+      "固定背景跟著移動時",
+      "檢查元素本身與祖先的變形設定。受到變形影響的一般盒子，即使計算值仍是 `fixed`，固定背景的行為也會像 `scroll`。逐一暫停變形，包括位移量為零的平移。除了桌面電腦，也在目標手機上確認效果。"
+    ],
+    "cn": [
+      "固定背景跟着移动时",
+      "检查元素本身与祖先的变换设置。受变换影响的普通盒子，即使计算值仍是 `fixed`，固定背景的行为也会像 `scroll`。逐一停用变换，包括位移量为零的平移。除了桌面电脑，也在目标手机上确认效果。"
+    ],
+    "ja": [
+      "固定背景が動くとき",
+      "要素自身と祖先の変形を調べます。変形の影響を受ける通常のボックスでは、計算値が `fixed` のままでも背景は `scroll` と同じ動きをします。移動量ゼロの平行移動も含め、変形を一つずつ無効にします。デスクトップと対象のスマートフォンの両方で試します。"
+    ],
+    "ko": [
+      "고정 배경이 움직일 때",
+      "요소와 조상의 변형을 확인합니다. 변형의 영향을 받는 일반 상자에서는 계산값이 `fixed`로 남아 있어도 고정 배경이 `scroll`처럼 동작합니다. 이동 거리가 0인 변환도 포함하여 변형을 하나씩 끕니다. 데스크톱과 실제 대상 휴대폰에서 모두 확인합니다."
+    ],
+    "th": [
+      "เมื่อพื้นหลังที่ยึดไว้ขยับ",
+      "ตรวจการแปลงรูปขององค์ประกอบและบรรพบุรุษ ในกล่องทั่วไปที่ได้รับผลจากการแปลงรูป พื้นหลังที่ยึดไว้จะทำงานเหมือน `scroll` แม้ค่าที่คำนวณยังเป็น `fixed` ลองปิดการแปลงทีละตัวรวมถึงการเลื่อนระยะศูนย์ ตรวจทั้งบนเดสก์ท็อปและโทรศัพท์รุ่นที่ใช้งานจริง"
+    ],
+    "source": "https://www.w3.org/TR/css-transforms-1/#transform-rendering"
+  }
+]

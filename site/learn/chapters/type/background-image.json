@@ -1,0 +1,411 @@
+[
+  {
+    "id": "storage-edge",
+    "en": [
+      "Locate the end of the blue region",
+      "Imagine the storage track is exactly 200px wide. The gradient points right and fills the track. Both stops sit at 65% of that distance, or 130px from the left. Before the stops the image is blue, and after them it is transparent. The 70px that remain show the track’s background color. The element itself stays 200px wide.",
+      "Move only the transparent stop to 75%. Now the browser has 20px to interpolate between solid blue and clear. This is useful for a fade, but it makes an exact storage reading harder to judge. Keep both stops together when the edge represents a measured quantity."
+    ],
+    "tw": [
+      "找出藍色區域的終點",
+      "假設儲存空間的軌道正好寬 200px。漸層往右延伸並填滿軌道。兩個色標都在這段距離的 65%，也就是距離左側 130px。色標前方是藍色，後方是透明的圖片。剩下 70px 會露出軌道的背景顏色。元素本身仍寬 200px。",
+      "只把透明色標移到 75%。現在瀏覽器有 20px 能在純藍色到完全透明之間漸變。這適合做淡出效果，但比較難從邊緣精確判讀儲存空間的用量。若邊緣代表量測值，請讓兩個色標維持在同一個位置。"
+    ],
+    "cn": [
+      "找出蓝色区域的终点",
+      "假设存储空间的轨道正好宽 200px。渐变向右延伸并填满轨道。两个色标都在这段距离的 65%，也就是距离左侧 130px。色标前方是蓝色，后方是透明的图像。剩下 70px 会露出轨道的背景颜色。元素本身仍宽 200px。",
+      "只把透明色标移到 75%。现在浏览器有 20px 可以在纯蓝色到完全透明之间渐变。这适合做淡出效果，但比较难从边缘精确判断存储空间的用量。如果边缘代表测量值，请让两个色标保持在同一个位置。"
+    ],
+    "ja": [
+      "青い領域の終点を求める",
+      "ストレージの目盛りがちょうど 200px の幅だとします。グラデーションは右を向き、目盛り全体を覆います。二つの色経由点はどちらも 65% の位置、つまり左から 130px にあります。手前は青く、その先は透明です。残る 70px には目盛りの背景色が見えます。要素の幅は 200px のままです。",
+      "透明の経由点だけを 75% に移します。ブラウザーは 20px を使って青から透明に補間できます。フェードには向きますが、正確な使用量は読み取りづらくなります。測定値を境界で示すなら二つの経由点を同じ位置に置きます。"
+    ],
+    "ko": [
+      "파란 영역의 끝 찾기",
+      "저장 공간 막대 너비가 정확히 200px이라고 가정합니다. 그라데이션이 오른쪽을 향해 막대를 채웁니다. 두 색상 지점은 모두 거리의 65%인 왼쪽에서 130px 위치입니다. 그 앞은 파란색이고 이후 이미지는 투명합니다. 남은 70px에는 막대의 배경색이 보입니다. 요소 자체의 너비는 여전히 200px입니다.",
+      "투명한 지점만 75%로 옮깁니다. 이제 브라우저가 파랑에서 투명으로 보간할 공간이 20px 생깁니다. 페이드 효과에는 유용하지만 정확한 저장 공간 사용량은 읽기 어려워집니다. 경계가 측정값을 나타낸다면 두 지점을 같은 위치에 둡니다."
+    ],
+    "th": [
+      "หาจุดสิ้นสุดของพื้นที่สีน้ำเงิน",
+      "สมมติว่าแถบพื้นที่จัดเก็บกว้าง 200px พอดี ภาพไล่สีชี้ขวาและคลุมทั้งแถบ จุดหยุดสีทั้งสองอยู่ที่ 65% ของระยะนี้ หรือ 130px จากซ้าย ก่อนจุดหยุดเป็นสีน้ำเงิน หลังจากนั้นภาพโปร่งใส อีก 70px ที่เหลือจึงเห็นสีพื้นหลังของแถบ ตัวองค์ประกอบยังคงกว้าง 200px",
+      "เลื่อนเฉพาะจุดหยุดสีโปร่งใสไปที่ 75% ตอนนี้เบราว์เซอร์มีระยะ 20px เพื่อไล่จากสีน้ำเงินทึบไปสู่โปร่งใส เหมาะกับการทำให้สีจางลงแต่ทำให้อ่านค่าพื้นที่ที่ใช้จริงได้ยากขึ้น เมื่อขอบแสดงค่าที่วัดได้ ให้จุดหยุดทั้งสองอยู่ที่เดียวกัน"
+    ],
+    "source": "https://www.w3.org/TR/css-images-3/#gradient-colors"
+  },
+  {
+    "id": "image-sources",
+    "keys": [
+      "none",
+      "url(\"pier.webp\")",
+      "linear-gradient(to right, teal, white)",
+      "radial-gradient(circle, teal, white)",
+      "image-set(\"pier.webp\" 1x, \"pier@2x.webp\" 2x)"
+    ],
+    "en": [
+      "Choose the source of an image",
+      "Paint no image in this layer. A separate color remains. In a comma-separated list the empty layer still has a position in the list.",
+      "Use a resource. Verify the URL and provide a suitable base color while the resource loads or if the request fails.",
+      "Vary color along a straight line. The first color starts on the left here. For a vertical gradient, omit the direction to run from top to bottom.",
+      "Vary color outward from a center. A radial gradient can paint a soft spotlight or the single dot in a repeating pattern.",
+      "Offer two resolutions of the same artwork. The browser selects a candidate based on device needs and other conditions. This represents a single layer."
+    ],
+    "tw": [
+      "選擇圖片來源",
+      "這一層不繪製圖片。另設的顏色仍然保留。以逗號分隔的清單裡，空白圖層仍占一個位置。",
+      "使用圖片資源。確認網址正確，並提供合適的底色，讓資源載入中或請求失敗時也能顯示。",
+      "沿著直線改變顏色。這裡第一個顏色從左邊開始。若要由上往下的垂直漸層，省略方向即可。",
+      "從中心向外改變顏色。放射狀漸層可以畫出柔和的聚光效果，也可以畫出重複圖案裡的一個點。",
+      "提供同一張圖案的兩種解析度。瀏覽器會依裝置需求和其他條件選擇其中一張。這只算一個圖層。"
+    ],
+    "cn": [
+      "选择图片来源",
+      "这一层不绘制图片。单独设置的颜色仍然保留。逗号分隔的列表中，空图层仍占一个位置。",
+      "使用图片资源。确认网址正确，并提供合适的底色，让资源加载中或请求失败时也能显示。",
+      "沿着直线改变颜色。这里第一个颜色从左边开始。如果要从上到下的垂直渐变，省略方向即可。",
+      "从中心向外改变颜色。径向渐变可以画出柔和的聚光效果，也可以画出重复图案中的一个点。",
+      "提供同一张图案的两种分辨率。浏览器会根据设备需求和其他条件选择其中一张。这只算一个图层。"
+    ],
+    "ja": [
+      "画像の種類を選ぶ",
+      "この層に画像を描きません。別に指定した背景色は残ります。コンマ区切りのリストでは空の層も一つの位置を占めます。",
+      "画像リソースを使います。URL を確認し、読み込み中や取得失敗時に使う下地の色も用意します。",
+      "直線に沿って色を変えます。ここでは最初の色が左から始まります。方向を省略すると上から下へのグラデーションになります。",
+      "中心から外に向かって色を変えます。放射グラデーションで柔らかなスポットライトや繰り返し模様の一点を描けます。",
+      "同じ絵柄を二つの解像度で用意します。端末の条件などに合わせてブラウザーが一つを選びます。層としては一つです。"
+    ],
+    "ko": [
+      "이미지 출처 선택하기",
+      "이 레이어에 이미지를 그리지 않습니다. 별도로 지정한 색은 남습니다. 쉼표로 구분한 목록에서 빈 레이어도 한 자리를 차지합니다.",
+      "이미지 리소스를 사용합니다. URL을 확인하고 리소스를 불러오는 동안이나 요청이 실패했을 때 쓸 적절한 바탕색을 지정합니다.",
+      "직선을 따라 색을 바꿉니다. 여기서는 첫 색이 왼쪽에서 시작합니다. 위에서 아래로 향하는 세로 그라데이션은 방향을 생략하면 됩니다.",
+      "중심에서 바깥으로 색을 바꿉니다. 방사형 그라데이션으로 부드러운 조명이나 반복 패턴의 점 하나를 그릴 수 있습니다.",
+      "같은 그림을 두 가지 해상도로 제공합니다. 기기 요구 사항과 다른 조건에 따라 브라우저가 하나를 선택합니다. 하나의 레이어에 해당합니다."
+    ],
+    "th": [
+      "เลือกแหล่งที่มาของภาพ",
+      "ไม่วาดภาพในชั้นนี้ สีที่กำหนดแยกยังคงอยู่ ในรายการคั่นด้วยจุลภาค ชั้นว่างก็ยังนับเป็นหนึ่งตำแหน่ง",
+      "ใช้ไฟล์ภาพ ตรวจ URL และกำหนดสีพื้นที่เหมาะสมให้แสดงระหว่างโหลดหรือเมื่อคำขอล้มเหลว",
+      "เปลี่ยนสีตามเส้นตรง ในที่นี้สีแรกเริ่มทางซ้าย ถ้าต้องการไล่สีแนวตั้งจากบนลงล่างให้ละทิศทางได้",
+      "เปลี่ยนสีจากศูนย์กลางออกไป ใช้ภาพไล่สีแนวรัศมีวาดแสงส่องนุ่ม ๆ หรือจุดหนึ่งในลวดลายที่ทำซ้ำได้",
+      "เสนอความละเอียดสองระดับของภาพเดียวกัน เบราว์เซอร์เลือกไฟล์ตามความต้องการของอุปกรณ์และเงื่อนไขอื่น ทั้งหมดนี้นับเป็นภาพชั้นเดียว"
+    ],
+    "source": "https://www.w3.org/TR/css-images-4/#image-set-notation"
+  },
+  {
+    "id": "one-measure",
+    "en": [
+      "Use one value for both stops",
+      "Move the percentage into `--used` and reference it twice. The sample fixes the width at 200px so you can measure the result. Change the variable to 25% and the dividing edge moves to 50px. Change the width to 320px and the same fraction now occupies 80px. No element needs a calculated width of its own to draw that region.",
+      "The stop positions use the size of the gradient image. Try setting `background-size: 100px 100%` and `background-repeat: no-repeat`. The 25% stop now lands 25px from the start, regardless of the track’s full width. Inspect the rendered image size first when the number and the bar disagree."
+    ],
+    "tw": [
+      "兩個色標共用一個量測值",
+      "把百分比放進 `--used`，再引用兩次。範例把寬度固定為 200px，方便量測結果。把變數改為 25%，分界就會移到 50px。寬度改成 320px 時，同樣的比例會占 80px。要畫出這個區域，無須另外建立一個計算寬度的元素。",
+      "色標位置依據漸層圖片的尺寸計算。試著設定 `background-size: 100px 100%` 和 `background-repeat: no-repeat`。現在無論軌道有多寬，25% 的色標都落在距離起點 25px 處。數字和色條對不上時，先檢查實際渲染的圖片尺寸。"
+    ],
+    "cn": [
+      "两个色标共用一个测量值",
+      "把百分比放进 `--used`，再引用两次。示例把宽度固定为 200px，方便测量结果。把变量改为 25%，分界就会移到 50px。宽度改成 320px 时，同样的比例会占 80px。要画出这个区域，无须另外创建一个计算宽度的元素。",
+      "色标位置根据渐变图片的尺寸计算。试着设置 `background-size: 100px 100%` 和 `background-repeat: no-repeat`。现在无论轨道有多宽，25% 的色标都落在距离起点 25px 处。数字和色条对不上时，先检查实际渲染的图片尺寸。"
+    ],
+    "ja": [
+      "二つの経由点で一つの測定値を使う",
+      "割合を `--used` に入れて二回参照します。この例は幅を 200px に固定して測りやすくしています。変数を 25% にすると境界は 50px に移ります。幅を 320px に変えると同じ割合で 80px を占めます。この領域を描くために別の要素を設けて幅を計算する必要はありません。",
+      "経由点の位置はグラデーション画像のサイズを基準にします。`background-size: 100px 100%` と `background-repeat: no-repeat` を指定してみます。目盛りの幅にかかわらず 25% の経由点は先頭から 25px の位置です。数字と棒が合わないときは、まず実際の画像の描画サイズを調べます。"
+    ],
+    "ko": [
+      "두 지점에 하나의 측정값 쓰기",
+      "백분율을 `--used`에 넣고 두 번 참조합니다. 결과를 측정할 수 있도록 예제의 너비는 200px로 고정했습니다. 변수를 25%로 바꾸면 경계가 50px로 이동합니다. 너비를 320px로 바꾸면 같은 비율이 80px이 됩니다. 이 영역을 그리기 위해 너비를 별도 계산하는 요소를 추가할 필요가 없습니다.",
+      "색상 지점의 위치는 그라데이션 이미지 크기를 기준으로 합니다. `background-size: 100px 100%`와 `background-repeat: no-repeat`을 지정해 봅니다. 이제 막대 전체 너비와 관계없이 25% 지점은 시작에서 25px입니다. 숫자와 막대가 맞지 않으면 먼저 실제 렌더링된 이미지 크기를 확인합니다."
+    ],
+    "th": [
+      "ใช้ค่าเดียวกำหนดจุดหยุดทั้งสอง",
+      "ย้ายเปอร์เซ็นต์ไปไว้ใน `--used` แล้วอ้างถึงสองครั้ง ตัวอย่างกำหนดความกว้างไว้ที่ 200px เพื่อให้วัดผลได้ เปลี่ยนตัวแปรเป็น 25% แล้วขอบแบ่งจะย้ายไปที่ 50px เปลี่ยนความกว้างเป็น 320px สัดส่วนเดิมจะกินพื้นที่ 80px การวาดส่วนนี้ไม่ต้องมีองค์ประกอบเพิ่มให้คำนวณความกว้างแยก",
+      "ตำแหน่งจุดหยุดอิงขนาดภาพไล่สี ลองกำหนด `background-size: 100px 100%` และ `background-repeat: no-repeat` ตอนนี้จุดหยุด 25% อยู่ห่างจากจุดเริ่มต้น 25px ไม่ว่าแถบทั้งหมดกว้างเท่าใด เมื่อตัวเลขกับแถบไม่ตรงกัน ให้ตรวจขนาดภาพที่แสดงจริงก่อน"
+    ],
+    "css": ".track {\n  --used: 65%;\n  width: 200px;\n  height: 16px;\n  background-color: #cadaed;\n  background-image: linear-gradient(\n    90deg, #2c88b8 var(--used), transparent var(--used)\n  );\n}",
+    "html": "<p>Storage 65%</p>\n<div class=\"track\" aria-hidden=\"true\"></div>"
+  },
+  {
+    "id": "data-syntax",
+    "en": [
+      "Keep the measurement in the data",
+      "In Master CSS the storage example spells the two spaces before the percentages with underscores so the class stays one token in HTML. For changing measurements, keep the class static and reference a custom property from both stops. The class `(background-image:linear-gradient(90deg,#2c88b8_var(--used),transparent_var(--used)))` accepts the same `--used` as the native example. The compiler can see the entire class when scanning the template.",
+      "Have the application set the percentage and the visible reading from the same measurement. Guard against an empty total before dividing, and decide how to present an over-quota result. A visual bar can end at 100% while a precise label still says how far over the limit the user is."
+    ],
+    "tw": [
+      "讓量測值來自資料",
+      "在 Master CSS 的儲存空間範例中，兩個百分比前的空格都寫成底線，讓整個類別在 HTML 裡維持為一個單位。量測值會變動時，保留固定的類別，讓兩個色標都引用自訂屬性。類別 `(background-image:linear-gradient(90deg,#2c88b8_var(--used),transparent_var(--used)))` 能使用原生範例中的 `--used`。編譯器掃描範本時能看到完整類別。",
+      "讓應用程式從同一筆量測資料設定百分比和畫面上的讀值。相除前先處理總量為零的情況，並決定如何顯示超出額度的結果。色條可以停在 100%，標籤仍能精確說明超出了多少。"
+    ],
+    "cn": [
+      "让测量值来自数据",
+      "在 Master CSS 的存储空间示例中，两个百分比前的空格都写成下划线，让整个类在 HTML 里保持为一个单元。测量值会变化时，保留固定的类，让两个色标都引用自定义属性。类 `(background-image:linear-gradient(90deg,#2c88b8_var(--used),transparent_var(--used)))` 能使用原生示例中的 `--used`。编译器扫描模板时能看到完整的类。",
+      "让应用从同一笔测量数据设置百分比和页面上的读数。相除前先处理总量为零的情况，并决定如何显示超出配额的结果。色条可以停在 100%，标签仍能精确说明超出了多少。"
+    ],
+    "ja": [
+      "測定値をデータから渡す",
+      "Master CSS のストレージの例では、二つの割合の前にある空白をアンダースコアで表し、HTML で一つのクラスとして扱えるようにしています。測定値が変わるならクラスは固定し、両方の経由点でカスタムプロパティを参照します。クラス `(background-image:linear-gradient(90deg,#2c88b8_var(--used),transparent_var(--used)))` には通常の CSS の例と同じ `--used` を渡せます。コンパイラーはテンプレートを走査するときにクラス全体を読み取れます。",
+      "アプリで割合と表示する数値を同じ測定値から設定します。割り算の前に上限がゼロの場合を扱い、容量を超えたときの表示を決めます。棒が 100% で止まっても、表示する文字では正確な超過量を伝えられます。"
+    ],
+    "ko": [
+      "데이터에서 측정값 가져오기",
+      "Master CSS의 저장 공간 예제에서는 두 백분율 앞의 공백을 밑줄 문자로 써서 HTML에서 클래스가 하나로 유지되게 합니다. 측정값이 변할 때는 클래스를 고정하고 두 지점에서 사용자 지정 속성을 참조합니다. `(background-image:linear-gradient(90deg,#2c88b8_var(--used),transparent_var(--used)))` 클래스는 기본 CSS 예제와 같은 `--used`를 받습니다. 컴파일러는 템플릿을 스캔할 때 클래스 전체를 볼 수 있습니다.",
+      "애플리케이션에서 같은 측정값을 바탕으로 백분율과 화면의 숫자를 설정합니다. 나누기 전에 전체 용량이 0인 경우를 처리하고 한도를 넘었을 때 어떻게 보여 줄지 정합니다. 막대는 100%에서 멈추더라도 레이블에는 정확한 초과량을 표시할 수 있습니다."
+    ],
+    "th": [
+      "ส่งค่าที่วัดได้จากข้อมูล",
+      "ในตัวอย่างพื้นที่จัดเก็บของ Master CSS ใช้ขีดล่างแทนช่องว่างหน้าเปอร์เซ็นต์ทั้งสองจุดเพื่อให้ HTML มองเป็นคลาสเดียว เมื่อค่าที่วัดเปลี่ยนได้ ให้ใช้คลาสคงที่แล้วอ้างคัสตอมพร็อพเพอร์ตีจากจุดหยุดทั้งสอง คลาส `(background-image:linear-gradient(90deg,#2c88b8_var(--used),transparent_var(--used)))` ใช้ `--used` ตัวเดียวกับตัวอย่าง CSS ปกติได้ คอมไพเลอร์จึงเห็นคลาสครบเมื่อสแกนเทมเพลต",
+      "ให้แอปใช้ข้อมูลที่วัดชุดเดียวกันกำหนดทั้งเปอร์เซ็นต์และตัวเลขที่แสดง จัดการกรณียอดรวมเป็นศูนย์ก่อนหาร และตัดสินใจว่าจะแสดงกรณีเกินโควตาอย่างไร แถบอาจหยุดที่ 100% ขณะที่ป้ายยังบอกได้ชัดเจนว่าเกินอยู่เท่าไร"
+    ],
+    "classes": "(background-image:linear-gradient(90deg,#2c88b8_var(--used),transparent_var(--used)))"
+  },
+  {
+    "id": "meter-meaning",
+    "en": [
+      "Give the reading a meaning beyond the paint",
+      "A CSS background image supplies no accessible name or numeric value. For a bounded measurement such as storage usage, HTML provides `meter`. Here 26 units out of 40 represent 65% usage. Its label gives the quantity a name. The nearby text makes the exact measurement available to anyone who needs to read or copy it.",
+      "An upload that is still running is a different kind of quantity. Use `progress` for work that advances toward completion. A storage gauge can rise or fall as people add or delete files, even when no operation is running. Choose the element based on what the number means."
+    ],
+    "tw": [
+      "讓數值在圖案以外也有意義",
+      "CSS 背景圖片沒有可存取名稱或數值。儲存空間用量這類有上下限的量測值可以用 HTML 的 `meter`。這裡總量 40、已用 26，代表用了 65%。標籤為量測項目命名，旁邊的文字則讓需要的人能讀取或複製精確數值。",
+      "仍在進行的上傳代表另一種數量。持續朝完成狀態前進的工作適合用 `progress`。儲存空間的用量會隨著新增或刪除檔案增減，即使沒有正在執行的工作也有意義。請依數字代表的意義選擇元素。"
+    ],
+    "cn": [
+      "让数值在图案之外也有意义",
+      "CSS 背景图片没有无障碍名称或数值。存储空间用量这类有上下限的测量值可以用 HTML 的 `meter`。这里总量 40、已用 26，代表用了 65%。标签为测量项目命名，旁边的文字则让需要的人能读取或复制精确数值。",
+      "仍在进行的上传代表另一种数量。持续向完成状态推进的工作适合用 `progress`。存储空间的用量会随着添加或删除文件增减，即使没有正在执行的工作也有意义。请根据数字代表的意义选择元素。"
+    ],
+    "ja": [
+      "画像以外でも値の意味を伝える",
+      "CSS の背景画像自体にはアクセシブルな名前や数値がありません。容量の使用量のように範囲が決まった測定値には HTML の `meter` が使えます。ここでは 40 のうち 26 を使っているので使用率は 65% です。ラベルが測定項目の名前を示し、隣の文字で正確な値を読んだりコピーしたりできます。",
+      "進行中のアップロードは別の意味を持つ数値です。完了に向かう作業には `progress` を使います。容量の使用量はファイルを追加したり削除したりすると上下し、処理中でなくても意味があります。数値が何を表すかで要素を選びます。"
+    ],
+    "ko": [
+      "그림 외에도 수치의 의미 전달하기",
+      "CSS 배경 이미지는 접근 가능한 이름이나 수치를 제공하지 않습니다. 저장 공간 사용량처럼 범위가 정해진 측정값에는 HTML `meter`가 있습니다. 여기서 총 40 중 26은 사용률 65%입니다. 레이블이 측정 대상의 이름을 알려 줍니다. 옆의 텍스트는 정확한 수치를 읽거나 복사하는 데 쓸 수 있습니다.",
+      "진행 중인 업로드는 수치의 의미가 다릅니다. 완료를 향해 나아가는 작업에는 `progress`를 사용합니다. 저장 공간 사용량은 파일을 추가하거나 삭제하면서 늘고 줄며, 실행 중인 작업이 없어도 의미가 있습니다. 수치가 의미하는 것에 따라 요소를 선택합니다."
+    ],
+    "th": [
+      "ให้ค่าที่แสดงมีความหมายนอกเหนือจากภาพ",
+      "ภาพพื้นหลัง CSS ไม่มีชื่อที่เทคโนโลยีช่วยเหลือเข้าถึงได้หรือค่าตัวเลขในตัว สำหรับค่าที่มีขอบเขตแน่นอนอย่างปริมาณพื้นที่จัดเก็บที่ใช้ HTML มี `meter` ตัวอย่างนี้ใช้ไป 26 หน่วยจากทั้งหมด 40 หน่วย คิดเป็น 65% ป้ายบอกชื่อสิ่งที่วัด ส่วนข้อความข้าง ๆ ช่วยให้อ่านหรือคัดลอกค่าที่แน่นอนได้",
+      "การอัปโหลดที่ยังดำเนินอยู่เป็นปริมาณอีกแบบ ใช้ `progress` สำหรับงานที่คืบหน้าไปสู่จุดเสร็จสิ้น การใช้พื้นที่จัดเก็บอาจเพิ่มหรือลดเมื่อเพิ่มหรือลบไฟล์และยังมีความหมายแม้ไม่มีงานกำลังทำอยู่ เลือกองค์ประกอบตามสิ่งที่ตัวเลขสื่อ"
+    ],
+    "css": ".usage meter {\n  display: block;\n  width: 12rem;\n  max-width: 100%;\n}",
+    "html": "<div class=\"usage\">\n  <label for=\"storage\">Storage used</label>\n  <meter id=\"storage\" min=\"0\" max=\"40\" value=\"26\">65%</meter>\n  26 GB of 40 GB (65%)\n</div>",
+    "source": "https://html.spec.whatwg.org/multipage/form-elements.html#the-meter-element"
+  },
+  {
+    "id": "angle-axis",
+    "en": [
+      "Rotate the gradient, then recheck the value",
+      "CSS measures a gradient angle clockwise from the upward direction. A rightward track can use `90deg` or `to right`. For a reservoir that fills from the bottom, use `0deg` or `to top`. At 65% a 100px-tall tank then shows 65px of filled space measured upward. The width of the tank does not enter that calculation.",
+      "At 45 degrees on this tank, the gradient follows a longer line whose endpoints depend on the aspect ratio. A stop at a given percentage along it does not generally enclose the same percentage of the rectangle’s area. Keep an axis-aligned boundary when the graphic is meant to show a precise share."
+    ],
+    "tw": [
+      "轉動漸層後重新確認數值",
+      "CSS 漸層的角度從正上方開始，沿順時針方向計算。向右的軌道可寫 `90deg` 或 `to right`。從底部填起的水槽則用 `0deg` 或 `to top`。水槽高 100px，65% 就代表從底部往上填 65px。這項計算和水槽寬度無關。",
+      "在這個水槽上使用 45 度漸層時，漸層會沿著一條較長的線延伸，端點取決於長寬比。線上某個百分比的色標，通常不會剛好圍出矩形中同比例的面積。圖形要準確呈現占比時，請讓分界平行於水平或垂直軸。"
+    ],
+    "cn": [
+      "旋转渐变后重新确认数值",
+      "CSS 渐变的角度从正上方开始，沿顺时针方向计算。向右的轨道可写 `90deg` 或 `to right`。从底部填起的水槽则用 `0deg` 或 `to top`。水槽高 100px，65% 就代表从底部向上填 65px。这项计算和水槽宽度无关。",
+      "在这个水槽上使用 45 度渐变时，渐变会沿着一条较长的线延伸，端点取决于宽高比。线上某个百分比的色标，通常不会恰好围出矩形中同比例的面积。图形要准确呈现占比时，请让分界平行于水平或垂直轴。"
+    ],
+    "ja": [
+      "方向を変えたら値を確かめ直す",
+      "CSS のグラデーションの角度は真上から時計回りに測ります。右向きの目盛りは `90deg` とも `to right` とも書けます。底から満たす水槽には `0deg` または `to top` を使います。高さ 100px の水槽の 65% は、底から上へ 65px です。水槽の幅はこの計算に入りません。",
+      "この水槽で角度を 45 度にすると、グラデーションは縦横比によって端点が決まる長い線に沿います。線上の割合と、その位置で区切った長方形の面積の割合は一般に一致しません。正確な比率を表す図では境界を水平か垂直に保ちます。"
+    ],
+    "ko": [
+      "그라데이션을 돌리고 수치 확인하기",
+      "CSS 그라데이션 각도는 위쪽에서 시작해 시계 방향으로 잽니다. 오른쪽으로 향하는 막대는 `90deg`나 `to right`를 씁니다. 바닥부터 차오르는 물통에는 `0deg`나 `to top`을 씁니다. 높이 100px인 물통의 65%는 바닥부터 위로 65px입니다. 물통 너비는 이 계산에 들어가지 않습니다.",
+      "이 물통에서 각도를 45도로 바꾸면 그라데이션은 가로세로비에 따라 끝점이 정해지는 더 긴 선을 따릅니다. 선 위의 백분율과 그 지점에서 나뉜 사각형의 면적 비율은 일반적으로 일치하지 않습니다. 정확한 비중을 나타내는 그림에서는 경계를 가로축이나 세로축과 평행하게 둡니다."
+    ],
+    "th": [
+      "หมุนภาพไล่สีแล้วตรวจค่าอีกครั้ง",
+      "CSS วัดมุมภาพไล่สีตามเข็มนาฬิกาโดยเริ่มจากด้านบน แถบที่วิ่งไปขวาใช้ `90deg` หรือ `to right` ได้ ส่วนถังที่เติมจากด้านล่างใช้ `0deg` หรือ `to top` ที่ 65% ถังสูง 100px จะมีน้ำสูง 65px วัดจากล่างขึ้นบน ความกว้างถังไม่มีผลต่อการคำนวณนี้",
+      "ที่มุม 45 องศาบนถังนี้ ภาพไล่สีใช้เส้นยาวขึ้นที่มีจุดปลายขึ้นอยู่กับอัตราส่วนภาพ เปอร์เซ็นต์ของตำแหน่งบนเส้นโดยทั่วไปไม่เท่ากับเปอร์เซ็นต์พื้นที่สี่เหลี่ยมที่ถูกแบ่ง หากภาพต้องแสดงสัดส่วนแม่นยำ ให้ขอบแบ่งขนานกับแกนนอนหรือแนวตั้ง"
+    ],
+    "css": ".tank {\n  width: 56px;\n  height: 100px;\n  background-color: #cadaed;\n  background-image: linear-gradient(\n    to top, #2c88b8 65%, transparent 65%\n  );\n}",
+    "html": "<div class=\"tank\" aria-hidden=\"true\"></div>\n<p>Tank 65%</p>",
+    "source": "https://www.w3.org/TR/css-images-3/#linear-gradients"
+  },
+  {
+    "id": "layered-ticks",
+    "en": [
+      "Draw tick marks without extra elements",
+      "A scale can sit over both the filled and unfilled regions. Put a repeating gradient first in the list so its marks appear on top. Give it a 1px band of ink and a transparent remainder. The lower gradient supplies the reading. Its transparent tail exposes the background color.",
+      "This scale uses a 20px interval, exactly one tenth of the 200px track. Increase the track to 300px. More ticks appear because the interval stays fixed. For ten intervals at any width, change the final stop of the repeating gradient from `20px` to `10%`. Keep the ink itself at 1px so a wider track does not make heavier rules."
+    ],
+    "tw": [
+      "不增加元素也能畫刻度",
+      "刻度可以同時蓋在已填色和未填色的區域上。清單的第一層使用重複漸層，讓刻度顯示在最上方。每段先畫 1px 寬的線，其餘部分透明。下層漸層負責呈現用量，透明的尾端會露出背景顏色。",
+      "這組刻度每隔 20px 一格，正好是 200px 軌道的十分之一。把軌道加寬到 300px，間距固定不變，所以刻度會增加。若要讓任何寬度都維持十格，把重複漸層的最後一個色標從 `20px` 改為 `10%`。線條本身仍保留 1px，軌道變寬時才不會跟著變粗。"
+    ],
+    "cn": [
+      "不增加元素也能画刻度",
+      "刻度可以同时盖在已填色和未填色的区域上。列表的第一层使用重复渐变，让刻度显示在最上方。每段先画 1px 宽的线，其余部分透明。下层渐变负责呈现用量，透明的尾端会露出背景颜色。",
+      "这组刻度每隔 20px 一格，正好是 200px 轨道的十分之一。把轨道加宽到 300px，间距固定不变，所以刻度会增加。如果要让任何宽度都保持十格，把重复渐变的最后一个色标从 `20px` 改为 `10%`。线条本身仍保持 1px，轨道变宽时才不会跟着变粗。"
+    ],
+    "ja": [
+      "要素を増やさずに目盛りを描く",
+      "塗った部分と空いた部分の両方に目盛りを重ねられます。繰り返しグラデーションをリストの最初に置いて印を手前に描きます。各区間の先頭に幅 1px の線を入れ、残りは透明にします。下のグラデーションが使用量を示し、透明な末尾には背景色が見えます。",
+      "目盛りの間隔は 20px で、幅 200px の棒のちょうど十分の一です。棒を 300px に広げると間隔が固定なので印が増えます。幅を変えても十区間にするには、繰り返しグラデーションの最後の経由点を `20px` から `10%` に替えます。線自体を 1px に保てば棒が広がっても太くなりません。"
+    ],
+    "ko": [
+      "요소를 추가하지 않고 눈금 그리기",
+      "채워진 영역과 빈 영역 위에 모두 눈금을 놓을 수 있습니다. 반복 그라데이션을 목록 첫 번째에 넣어 눈금이 맨 위에 오게 합니다. 각 구간의 시작에 1px 선을 넣고 나머지는 투명하게 둡니다. 아래 그라데이션은 수치를 표시하고 투명한 끝에서 배경색을 드러냅니다.",
+      "눈금 간격은 20px로 200px 막대의 정확히 10분의 1입니다. 막대를 300px로 늘리면 간격은 고정이라 눈금이 늘어납니다. 너비와 관계없이 열 구간을 유지하려면 반복 그라데이션의 마지막 지점을 `20px`에서 `10%`로 바꿉니다. 선 자체는 1px로 두어 막대가 넓어져도 두꺼워지지 않도록 합니다."
+    ],
+    "th": [
+      "วาดขีดบอกระดับโดยไม่เพิ่มองค์ประกอบ",
+      "วางสเกลทับทั้งส่วนที่เติมสีแล้วและส่วนว่างได้ ใส่ภาพไล่สีซ้ำเป็นรายการแรกเพื่อให้ขีดอยู่บนสุด แต่ละช่วงใช้หมึกกว้าง 1px แล้วปล่อยส่วนที่เหลือให้โปร่งใส ภาพไล่สีชั้นล่างแสดงค่าที่วัดได้ ปลายที่โปร่งใสจะเผยสีพื้นหลัง",
+      "สเกลนี้มีระยะ 20px เท่ากับหนึ่งในสิบของแถบ 200px พอดี ขยายแถบเป็น 300px แล้วจะเห็นขีดเพิ่มเพราะระยะยังคงที่ หากต้องการสิบช่วงทุกความกว้าง ให้เปลี่ยนจุดหยุดสุดท้ายของภาพไล่สีซ้ำจาก `20px` เป็น `10%` คงความหนาขีดไว้ที่ 1px เพื่อไม่ให้ขีดหนาตามความกว้างแถบ"
+    ],
+    "css": ".scale {\n  width: 200px;\n  height: 20px;\n  background-color: #cadaed;\n  background-image:\n    repeating-linear-gradient(\n      90deg, #16354e 0 1px, transparent 1px 20px\n    ),\n    linear-gradient(90deg, #2c88b8 65%, transparent 65%);\n}",
+    "html": "<div class=\"scale\" aria-hidden=\"true\"></div>\n<p>Storage 65%</p>",
+    "source": "https://www.w3.org/TR/css-images-3/#repeating-gradients"
+  },
+  {
+    "id": "layer-slots",
+    "en": [
+      "Preserve an empty layer on purpose",
+      "A weather card can reserve one layer for an alert badge and a second for the base pattern. Initially the first image is `none`. Its size, position and repeat entries still occupy the first slots. The pattern therefore receives the second size of 16px square and repeats normally.",
+      "Remove the first entry including its comma, leaving a list of one image. The pattern now gets the badge’s 28px size, right-hand position and single occurrence. When a pattern unexpectedly turns into one enlarged dot, compare the list lengths before editing the gradient. To activate the badge later, replace the empty entry and retain the pattern in the image list."
+    ],
+    "tw": [
+      "刻意保留空白圖層",
+      "天氣卡片可以替警示徽章保留一層，第二層則放底紋。起初第一張圖片是 `none`，尺寸、位置與重複方式的第一個位置仍留給它。因此底紋會使用第二個尺寸，也就是邊長 16px 的正方形，並正常重複。",
+      "移除第一個項目與後面的逗號，圖片清單就只剩一張。底紋現在會拿到徽章的 28px 尺寸、靠右的位置與不重複的設定。如果底紋突然變成一個放大的圓點，先比較各清單的長度，再調整漸層。之後要顯示徽章時，請替換空白項目，並在圖片清單裡保留底紋。"
+    ],
+    "cn": [
+      "有意保留空图层",
+      "天气卡片可以给警示徽章预留一层，第二层则放底纹。起初第一张图片是 `none`，尺寸、位置和重复方式的第一个位置仍留给它。因此底纹会使用第二个尺寸，也就是边长 16px 的正方形，并正常重复。",
+      "移除第一项和后面的逗号，图片列表就只剩一张。底纹现在会得到徽章的 28px 尺寸、靠右的位置和不重复的设置。如果底纹突然变成一个放大的圆点，先比较各列表的长度，再调整渐变。之后要显示徽章时，请替换空项，并在图片列表里保留底纹。"
+    ],
+    "ja": [
+      "空の層を意図的に残す",
+      "天気カードで一層目を警報バッジ用に空け、二層目に地模様を置くことができます。最初の画像は `none` です。サイズ、位置、繰り返しの各リストの先頭はこの画像のために残ります。地模様には二番目の一辺 16px のサイズが使われ、通常どおり繰り返されます。",
+      "先頭の項目をコンマごと削除して画像を一枚にします。地模様にバッジの 28px というサイズ、右寄せの位置、繰り返しなしの指定が適用されます。地模様が突然大きな点一つになったら、グラデーションを直す前に各リストの長さを比べます。後からバッジを表示するときは空の項目を差し替え、地模様をリストに残します。"
+    ],
+    "ko": [
+      "빈 레이어를 의도적으로 남기기",
+      "날씨 카드에서 첫 레이어를 경보 배지용으로 비우고 두 번째에 바탕 무늬를 넣을 수 있습니다. 처음에는 첫 이미지가 `none`입니다. 크기, 위치, 반복 목록의 첫 자리는 여전히 이 이미지용입니다. 따라서 무늬는 두 번째 크기인 한 변 16px의 정사각형으로 정상 반복됩니다.",
+      "첫 항목과 쉼표를 제거해 이미지 하나만 남깁니다. 그러면 무늬에 배지의 28px 크기와 오른쪽 위치, 한 번만 그리는 설정이 적용됩니다. 무늬가 갑자기 큰 점 하나로 변했다면 그라데이션을 수정하기 전에 목록 길이를 비교합니다. 나중에 배지를 표시할 때는 빈 항목을 교체하고 이미지 목록에 무늬를 남겨 둡니다."
+    ],
+    "th": [
+      "ตั้งใจเก็บชั้นว่างไว้",
+      "การ์ดสภาพอากาศสามารถกันชั้นแรกไว้สำหรับป้ายแจ้งเตือนและใช้ชั้นที่สองเป็นลายพื้น ตอนแรกภาพแรกเป็น `none` แต่ยังครองตำแหน่งแรกในรายการขนาด ตำแหน่ง และการทำซ้ำ ลายพื้นจึงได้ขนาดที่สองเป็นสี่เหลี่ยมจัตุรัส 16px และทำซ้ำตามปกติ",
+      "ลบรายการแรกพร้อมจุลภาคออกให้เหลือภาพเดียว ลายพื้นจะใช้ขนาด 28px ของป้าย จัดชิดขวา และแสดงเพียงครั้งเดียว ถ้าลายพื้นกลายเป็นจุดใหญ่จุดเดียวกะทันหัน ให้เทียบความยาวแต่ละรายการก่อนแก้การไล่สี หากต้องการแสดงป้ายในภายหลัง ให้แทนที่ชั้นว่างและเก็บลายพื้นไว้ในรายการภาพ"
+    ],
+    "css": ".weather {\n  height: 72px;\n  background-color: #f0f8ff;\n  background-image:\n    none, radial-gradient(circle, #4679ae 18%, transparent 20%);\n  background-size: 28px 28px, 16px 16px;\n  background-position: right center, left top;\n  background-repeat: no-repeat, repeat;\n}",
+    "html": "<div class=\"weather\"></div>",
+    "source": "https://www.w3.org/TR/css-backgrounds-3/#layering"
+  },
+  {
+    "id": "asset-base",
+    "en": [
+      "Resolve a moved file",
+      "Suppose the page lives at `/trips/index.html` and links to `/styles/cards.css`. Inside that stylesheet, `url(\"pier.webp\")` points to `/styles/pier.webp`. If the image actually lives in `/images/`, the relative path from that stylesheet is `../images/pier.webp`. A bundler can rewrite the URL, so check the served stylesheet and the final request address.",
+      "Open the image response in the network panel. A successful status alone can be misleading if the server returned the application’s HTML fallback. Confirm that the response is really an image and that the browser can decode it before changing positioning or sizing."
+    ],
+    "tw": [
+      "找出搬動後的圖片位置",
+      "假設頁面位於 `/trips/index.html`，連結到 `/styles/cards.css`。在這份樣式表中，`url(\"pier.webp\")` 指向 `/styles/pier.webp`。若圖片實際位於 `/images/`，從樣式表所在位置出發的相對路徑就是 `../images/pier.webp`。打包工具可能改寫網址，因此要查看實際提供的樣式表和最後的請求網址。",
+      "在網路面板開啟圖片回應。如果伺服器回傳的是應用程式的備援 HTML 頁面，只看成功狀態可能會誤判。確認回應確實是圖片且瀏覽器能解碼，再調整位置或尺寸。"
+    ],
+    "cn": [
+      "找出移动后的图片位置",
+      "假设页面位于 `/trips/index.html`，链接到 `/styles/cards.css`。在这份样式表中，`url(\"pier.webp\")` 指向 `/styles/pier.webp`。如果图片实际位于 `/images/`，从样式表所在位置出发的相对路径就是 `../images/pier.webp`。打包工具可能改写网址，因此要查看实际提供的样式表和最终的请求地址。",
+      "在网络面板打开图片响应。如果服务器返回的是应用的 HTML 回退页面，只看成功状态可能会误判。确认响应确实是图片且浏览器能解码，再调整位置或尺寸。"
+    ],
+    "ja": [
+      "移動したファイルの参照先を確認する",
+      "ページが `/trips/index.html` にあり、`/styles/cards.css` を読み込むとします。そのスタイルシート内の `url(\"pier.webp\")` は `/styles/pier.webp` を指します。実際の画像が `/images/` にあるならシートからの相対パスは `../images/pier.webp` です。バンドラーが URL を書き換える場合もあるので、配信されたシートと最終的なリクエスト先を調べます。",
+      "ネットワークパネルで画像の応答を開きます。サーバーが代わりにアプリの HTML を返していると、成功ステータスだけでは判断を誤ります。位置やサイズを変える前に、実際に画像が返りブラウザーでデコードできるか確かめます。"
+    ],
+    "ko": [
+      "옮긴 파일의 경로 확인하기",
+      "페이지가 `/trips/index.html`에 있고 `/styles/cards.css`를 연결한다고 가정합니다. 그 스타일시트 안에서 `url(\"pier.webp\")`는 `/styles/pier.webp`를 가리킵니다. 이미지가 실제로 `/images/`에 있다면 스타일시트에서 시작하는 상대 경로는 `../images/pier.webp`입니다. 번들러가 URL을 다시 쓸 수 있으므로 제공된 스타일시트와 최종 요청 주소를 확인합니다.",
+      "네트워크 패널에서 이미지 응답을 엽니다. 서버가 애플리케이션의 대체 HTML을 반환했다면 성공 상태만 보고 판단하기 어렵습니다. 위치나 크기를 바꾸기 전에 실제 이미지가 반환됐고 브라우저가 디코딩할 수 있는지 확인합니다."
+    ],
+    "th": [
+      "หาไฟล์หลังย้ายตำแหน่ง",
+      "สมมติว่าหน้าอยู่ที่ `/trips/index.html` และเชื่อมไปยัง `/styles/cards.css` ภายในสไตล์ชีตนั้น `url(\"pier.webp\")` จะชี้ไปที่ `/styles/pier.webp` หากภาพอยู่ใน `/images/` จริง เส้นทางสัมพัทธ์จากสไตล์ชีตคือ `../images/pier.webp` เครื่องมือบันเดิลอาจเขียน URL ใหม่ ให้ตรวจสไตล์ชีตที่ส่งมาจริงและที่อยู่คำขอสุดท้าย",
+      "เปิดการตอบกลับของภาพในแผงเครือข่าย สถานะสำเร็จอย่างเดียวอาจทำให้เข้าใจผิดหากเซิร์ฟเวอร์ส่งหน้า HTML สำรองของแอปมาแทน ตรวจว่าผลตอบกลับเป็นภาพจริงและเบราว์เซอร์ถอดรหัสได้ก่อนปรับตำแหน่งหรือขนาด"
+    ],
+    "source": "https://www.w3.org/TR/css-values-4/#relative-urls"
+  },
+  {
+    "id": "resolution-choice",
+    "en": [
+      "Match source pixels to display size",
+      "A decorative card header measures 240 by 120 CSS pixels. At a pixel ratio of two, a bitmap 480 by 240 provides two source pixels per CSS pixel in each direction. Pair it with a 240 by 120 version as the lower-resolution candidate. Both should use the same crop so the focal point stays put when the browser switches resources.",
+      "In developer tools, compare the actual request at different device pixel ratios after reloading. Inspect the image the browser selected and the final painted dimensions. A high-resolution source can still look soft when `cover` enlarges it to fill a much taller header."
+    ],
+    "tw": [
+      "讓來源像素配合顯示尺寸",
+      "裝飾用的卡片頁首寬 240、高 120 個 CSS 像素。像素比為 2 時，480 × 240 的點陣圖能在兩個方向上為每個 CSS 像素提供兩個來源像素。再搭配 240 × 120 的版本作為低解析度候選。兩者應採用相同構圖，讓瀏覽器切換資源時主體位置不變。",
+      "在開發者工具中切換裝置像素比，重新載入後比較實際請求。查看瀏覽器選擇的圖片與最後繪製的尺寸。若 `cover` 把圖片放大到填滿高出許多的頁首，即使來源解析度很高也可能模糊。"
+    ],
+    "cn": [
+      "让源像素配合显示尺寸",
+      "装饰用的卡片页眉宽 240、高 120 个 CSS 像素。像素比为 2 时，480 × 240 的位图能在两个方向上为每个 CSS 像素提供两个源像素。再搭配 240 × 120 的版本作为低分辨率候选。两者应采用相同构图，让浏览器切换资源时主体位置不变。",
+      "在开发者工具中切换设备像素比，重新加载后比较实际请求。查看浏览器选择的图片和最终绘制的尺寸。如果 `cover` 把图片放大到填满高出许多的页眉，即使源图片分辨率很高也可能模糊。"
+    ],
+    "ja": [
+      "表示サイズに合う画素数を用意する",
+      "カード上部の装飾が幅 240、高さ 120 CSS ピクセルだとします。画素比が 2 なら 480 × 240 のビットマップで各方向に CSS ピクセルあたり二つの元画像の画素を用意できます。低解像度の候補として 240 × 120 も組み合わせます。切り替えで主役の位置が動かないように同じ構図で用意します。",
+      "開発者ツールで端末の画素比を変え、再読み込みして実際のリクエストを比べます。選ばれた画像と最終的な描画サイズを確認します。高さが大きく増えた見出しを埋めるために `cover` で拡大すると、高解像度の画像もぼやける場合があります。"
+    ],
+    "ko": [
+      "표시 크기에 맞는 원본 픽셀 준비하기",
+      "장식용 카드 헤더의 크기가 너비 240, 높이 120 CSS 픽셀입니다. 픽셀 비율이 2일 때 480 × 240 비트맵은 각 방향에서 CSS 픽셀당 원본 픽셀 두 개를 제공합니다. 낮은 해상도 후보로 240 × 120 버전을 함께 둡니다. 브라우저가 리소스를 바꿔도 초점이 움직이지 않게 두 이미지의 구도를 같게 합니다.",
+      "개발자 도구에서 기기 픽셀 비율을 바꾸고 새로고침한 뒤 실제 요청을 비교합니다. 브라우저가 선택한 이미지와 최종 그리기 크기를 확인합니다. 훨씬 높아진 헤더를 채우려고 `cover`가 이미지를 확대하면 고해상도 원본도 흐릿해질 수 있습니다."
+    ],
+    "th": [
+      "จับคู่พิกเซลต้นฉบับกับขนาดแสดงผล",
+      "ส่วนหัวตกแต่งของการ์ดกว้าง 240 สูง 120 พิกเซล CSS ที่อัตราส่วนพิกเซล 2 ภาพบิตแมปขนาด 480 × 240 จะให้พิกเซลต้นฉบับสองพิกเซลต่อหนึ่งพิกเซล CSS ในแต่ละแกน จับคู่กับไฟล์ขนาด 240 × 120 เป็นตัวเลือกความละเอียดต่ำ ทั้งคู่ควรใช้กรอบภาพเดียวกันเพื่อให้จุดสนใจอยู่ที่เดิมเมื่อเบราว์เซอร์เปลี่ยนไฟล์",
+      "ในเครื่องมือนักพัฒนา ลองเปลี่ยนอัตราส่วนพิกเซลของอุปกรณ์แล้วโหลดใหม่เพื่อเทียบคำขอจริง ตรวจภาพที่เบราว์เซอร์เลือกและขนาดที่วาดสุดท้าย แม้ภาพความละเอียดสูงก็อาจดูเบลอเมื่อ `cover` ขยายเพื่อเติมส่วนหัวที่สูงขึ้นมาก"
+    ]
+  },
+  {
+    "id": "zero-height",
+    "en": [
+      "Find the missing painting area",
+      "An image may load perfectly and still have no space to paint. An empty block in normal flow with automatic height, no padding and no border can collapse to zero height. The background does not set the element’s size. Give a decorative strip a height or an aspect ratio and inspect the box again.",
+      "If the picture itself identifies the product or shows a step in a procedure, use an HTML image with suitable alternative text. Ask what a reader would lose if the background were disabled. A decorative pattern can disappear safely. A map showing the only entrance needs an equivalent explanation."
+    ],
+    "tw": [
+      "找出消失的繪製區域",
+      "圖片可能已正常載入，卻沒有空間可畫。正常流中高度自動、沒有內距和框線的空區塊，高度可能縮成零。背景不會決定元素尺寸。替裝飾條帶設定高度或長寬比，再檢查一次盒子。",
+      "若圖片本身用來辨認產品或展示操作步驟，請使用有合適替代文字的 HTML 圖片。想想停用背景後讀者會失去什麼。裝飾圖案消失無妨，標出唯一入口的地圖則需要提供等效說明。"
+    ],
+    "cn": [
+      "找出消失的绘制区域",
+      "图片可能已正常加载，却没有空间可画。常规流中高度自动、没有内边距和边框的空块，高度可能缩为零。背景不会决定元素尺寸。给装饰条带设置高度或宽高比，再检查一次盒子。",
+      "如果图片本身用来辨认产品或展示操作步骤，请使用有合适替代文本的 HTML 图片。想想停用背景后读者会失去什么。装饰图案消失无妨，标出唯一入口的地图则需要提供等效说明。"
+    ],
+    "ja": [
+      "描画領域がなくなったとき",
+      "画像が正しく読み込まれても描く場所がないことがあります。通常フローにある高さが自動でパディングも枠線もない空のブロックは、高さがゼロになり得ます。背景は要素のサイズを決めません。装飾の帯に高さか縦横比を指定してもう一度ボックスを調べます。",
+      "写真そのもので商品を識別したり操作手順を示したりする場合は、適切な代替テキストを持つ HTML 画像を使います。背景を無効にしたとき何が伝わらなくなるか考えます。飾りの模様なら消えても構いませんが、唯一の入口を示す地図には同等の説明が必要です。"
+    ],
+    "ko": [
+      "사라진 그리기 영역 찾기",
+      "이미지를 정상적으로 불러와도 그릴 공간이 없을 수 있습니다. 일반 흐름에서 높이가 자동이고 안쪽 여백이나 테두리가 없는 빈 블록의 높이는 0이 될 수 있습니다. 배경은 요소 크기를 정하지 않습니다. 장식용 띠에 높이나 가로세로비를 지정하고 상자를 다시 확인합니다.",
+      "사진 자체로 상품을 식별하거나 절차의 한 단계를 보여 준다면 적절한 대체 텍스트가 있는 HTML 이미지를 사용합니다. 배경을 껐을 때 독자가 무엇을 잃는지 생각해 봅니다. 장식 무늬는 사라져도 괜찮지만 유일한 출입구를 표시한 지도에는 동등한 설명이 필요합니다."
+    ],
+    "th": [
+      "หาพื้นที่วาดที่หายไป",
+      "ภาพอาจโหลดได้สมบูรณ์แต่ไม่มีที่ให้วาด บล็อกว่างในกระแสปกติที่มีความสูงอัตโนมัติ ไม่มีระยะขอบด้านในและเส้นขอบ อาจมีความสูงเป็นศูนย์ พื้นหลังไม่กำหนดขนาดองค์ประกอบ ลองกำหนดความสูงหรืออัตราส่วนภาพให้แถบตกแต่งแล้วตรวจกล่องอีกครั้ง",
+      "ถ้าภาพนั้นใช้ระบุสินค้าหรืออธิบายขั้นตอน ให้ใช้ภาพ HTML พร้อมข้อความทดแทนที่เหมาะสม ถามว่าผู้อ่านจะพลาดอะไรหากปิดพื้นหลัง ลวดลายตกแต่งหายไปได้โดยไม่เสียข้อมูล แต่แผนที่ที่แสดงทางเข้าเพียงแห่งเดียวต้องมีคำอธิบายเทียบเท่า"
+    ],
+    "css": ".ribbon {\n  max-width: 240px;\n  aspect-ratio: 6 / 1;\n  background-image: linear-gradient(120deg, teal, navy);\n}",
+    "html": "<div class=\"ribbon\" aria-hidden=\"true\"></div>",
+    "source": "https://www.w3.org/TR/css-backgrounds-3/#background-image"
+  }
+]

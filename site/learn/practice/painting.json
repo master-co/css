@@ -8,10 +8,11 @@
     "classes": "(content:'')::before",
     "values": [
       "none",
-      "''"
+      "''",
+      "normal"
     ],
     "html": "<strong class=\"sample\">Online</strong>",
-    "css": "strong::before { display:inline-block; width:12px; height:12px; margin-right:8px; background:#248766; border-radius:50%; }",
+    "css": "strong::before { display:inline-block; vertical-align:middle; width:12px; height:12px; margin-right:8px; background:#248766; border-radius:50%; }",
     "related": [
       "content",
       "structural-selectors",
@@ -29,32 +30,32 @@
     },
     "en": [
       "The content value determines whether ::before generates a box. An empty string can create a box without adding characters.",
-      "Change none to two quotes. The green dot occupies 12px plus its margin and moves the label. The HTML still has a single text node.",
+      "Switch from `none` to `''`. The width grows by `20px` including the dot’s margin. Select `normal` and compare the reading with the first one.",
       "Keep meaningful status words in HTML. If the dot disappears when styles are disabled, the text should still convey the state."
     ],
     "tw": [
       "content 的值決定 ::before 是否產生盒子。空字串也能建立沒有字元的盒子。",
-      "把 none 換成一對引號。綠點占了 12px 加上外距，標籤跟著移動。HTML 仍然只有一個文字節點。",
+      "從 `none` 切到 `''`。算上圓點的外距，寬度會增加 `20px`。再選 `normal`，比較這時的讀數和最初的讀數。",
       "有意義的狀態文字要寫在 HTML 裡。即使關閉樣式讓圓點消失，讀者也應該看得出狀態。"
     ],
     "cn": [
       "content 的值决定 ::before 是否生成盒子。空字符串也能创建没有字符的盒子。",
-      "把 none 换成一对引号。绿点占了 12px 加上外边距，标签跟着移动。HTML 里仍然只有一个文本节点。",
+      "从 `none` 切换到 `''`。算上圆点的外边距，宽度会增加 `20px`。再选 `normal`，对比这时的读数和最初的读数。",
       "把有意义的状态文字放在 HTML 中。即使关闭样式后圆点消失，文字也应传达状态。"
     ],
     "ja": [
       "content の値で ::before のボックスを生成するかが決まります。空文字列なら文字を足さずにボックスを作れます。",
-      "none を引用符の対に変えます。緑の点が 12px とマージンを占め、文字が動きます。HTML のテキストノードは一つのままです。",
+      "`none` から `''` に切り替えます。丸印のマージンも含めて幅が `20px` 増えます。`normal` を選び、最初の数値と比べてみましょう。",
       "状態を表す言葉は HTML に書きます。スタイルを無効にして点が消えても状態を読み取れるようにします。"
     ],
     "ko": [
       "content 값으로 ::before 상자 생성 여부를 정합니다. 빈 문자열을 쓰면 글자를 추가하지 않고 상자를 만듭니다.",
-      "none을 따옴표 한 쌍으로 바꾸세요. 초록 점이 12px과 마진을 차지해 글자가 움직입니다. HTML의 텍스트 노드는 여전히 하나입니다.",
+      "`none`에서 `''`로 전환하면 점의 여백까지 포함해 너비가 `20px` 늘어납니다. `normal`을 선택하고 처음 측정한 값과 비교해 보세요.",
       "상태를 뜻하는 말은 HTML에 쓰세요. 스타일을 끄고 점이 사라져도 상태를 읽을 수 있어야 합니다."
     ],
     "th": [
       "ค่า content กำหนดว่า ::before จะสร้างกล่องหรือไม่ สตริงว่างสร้างกล่องได้โดยไม่เพิ่มอักขระ",
-      "เปลี่ยน none เป็นเครื่องหมายคำพูดหนึ่งคู่ จุดสีเขียวกินพื้นที่ 12px บวกมาร์จินและดันป้ายออกไป HTML ยังมีโหนดข้อความเพียงโหนดเดียว",
+      "เปลี่ยนจาก `none` เป็น `''` ความกว้างจะเพิ่ม `20px` เมื่อรวมระยะขอบด้านนอกของจุด เลือก `normal` แล้วเทียบค่าที่วัดได้กับค่าแรก",
       "เขียนสถานะที่มีความหมายใน HTML เมื่อปิดสไตล์แล้วจุดหายไป ข้อความยังควรบอกสถานะได้"
     ]
   },
@@ -67,7 +68,8 @@
     "classes": "(background-color:color-mix(in_oklab,red,blue))",
     "values": [
       "color-mix(in srgb,red,blue)",
-      "color-mix(in oklab,red,blue)"
+      "color-mix(in oklab,red,blue)",
+      "color-mix(in srgb-linear,red,blue)"
     ],
     "html": "<div><b></b><b class=\"sample\"></b><b></b></div>",
     "css": "div { display:flex; } b { width:64px; height:64px; } b:first-child { background:red; } b:last-child { background:blue; }",
@@ -87,33 +89,33 @@
     },
     "en": [
       "Color interpolation depends on a color space. The same endpoints and equal weights can produce different middle swatches.",
-      "Compare the central square in sRGB and Oklab. Nothing changes in the outer red and blue squares. Only the coordinates used for the average change.",
-      "A 50% mix does not make these opaque colors translucent. Include a transparent input or set alpha if the layer below should show."
+      "Switch between `srgb`, `oklab` and `srgb-linear`. Read the middle square’s color below the swatches. Both endpoints and their weights stay fixed.",
+      "Giving each opaque input a weight of 50% keeps the result opaque. Include a transparent input or set alpha if the layer below should show."
     ],
     "tw": [
       "色彩插值取決於色彩空間。即使兩端顏色和權重相同，中間色仍可能不同。",
-      "比較 sRGB 和 Oklab 中央的色塊。兩旁紅色和藍色保持原樣，只有計算平均所用的座標改變。",
-      "兩個不透明的色彩各占一半，結果仍不透明。若要透出下層，可混入透明色或設定透明度。"
+      "輪流選 `srgb`、`oklab` 和 `srgb-linear`，在色票下方讀取中央方塊的顏色。兩端的顏色和權重都保持不變。",
+      "兩種不透明顏色的權重各設為 50%，結果仍不透明。若要透出下層，可混入透明色或指定 alpha 值。"
     ],
     "cn": [
       "颜色插值取决于色彩空间。即使两端颜色和权重相同，中间色仍可能不同。",
-      "比较 sRGB 和 Oklab 中间的色块。两旁红色和蓝色保持原样，只有求平均值的坐标改变。",
-      "两种不透明颜色各占一半，结果仍不透明。要让下层透出来，可以混入透明色或设置透明度。"
+      "依次选择 `srgb`、`oklab` 和 `srgb-linear`，在色块下方读取中间方块的颜色。两端的颜色和权重都保持不变。",
+      "把两种不透明颜色的权重各设为 50%，结果仍不透明。要让下层透出来，可以混入透明色或指定 alpha 值。"
     ],
     "ja": [
       "色の補間は色空間に依存します。両端の色と比率が同じでも中間色が変わる場合があります。",
-      "中央の正方形を sRGB と Oklab で比べます。両端の赤と青は同じで、平均に使う座標だけが変わります。",
-      "不透明な二色を半分ずつ混ぜても不透明です。下を透かすには透明色を混ぜるかアルファ値を指定します。"
+      "`srgb`、`oklab`、`srgb-linear` に切り替え、色見本の下で中央の正方形の色を読み取ります。両端の色と重みは固定です。",
+      "不透明な二色の重みをそれぞれ 50% にしても結果は不透明です。下を透かすには透明色を混ぜるかアルファ値を指定します。"
     ],
     "ko": [
       "색상 보간은 색 공간에 따라 달라집니다. 양 끝 색과 비율이 같아도 중간색이 달라질 수 있습니다.",
-      "가운데 사각형을 sRGB와 Oklab으로 비교하세요. 양 끝의 빨강과 파랑은 그대로이고 평균에 사용하는 좌표만 바뀝니다.",
-      "불투명한 두 색을 절반씩 섞어도 불투명합니다. 아래가 보이려면 투명색을 섞거나 알파 값을 지정하세요."
+      "`srgb`, `oklab`, `srgb-linear`로 바꿔 보세요. 색상 견본 아래에 가운데 사각형의 색상이 나옵니다. 양 끝 색상과 가중치는 그대로입니다.",
+      "불투명한 두 색의 가중치를 각각 50%로 지정하면 결과도 불투명합니다. 아래가 보이려면 투명색을 섞거나 알파 값을 지정하세요."
     ],
     "th": [
       "การคำนวณสีระหว่างทางขึ้นกับปริภูมิสี แม้ปลายทั้งสองและสัดส่วนเท่ากันก็ได้สีตรงกลางต่างกัน",
-      "เปรียบเทียบสี่เหลี่ยมกลางใน sRGB กับ Oklab สีแดงและน้ำเงินด้านข้างยังเหมือนเดิม เปลี่ยนเพียงพิกัดที่ใช้หาค่าเฉลี่ย",
-      "สีทึบสองสีผสมครึ่งต่อครึ่งยังคงทึบ ถ้าอยากเห็นชั้นล่างให้ผสมสีโปร่งใสหรือกำหนดค่าแอลฟา"
+      "สลับระหว่าง `srgb`, `oklab` และ `srgb-linear` อ่านค่าสีของสี่เหลี่ยมตรงกลางที่แสดงใต้แถบตัวอย่าง สีปลายทั้งสองด้านและน้ำหนักยังคงเดิม",
+      "เมื่อตั้งน้ำหนักของสีทึบทั้งสองเป็นสีละ 50% ผลที่ได้ยังคงทึบ ถ้าอยากเห็นชั้นล่างให้ผสมสีโปร่งใสหรือกำหนดค่าแอลฟา"
     ]
   },
   {

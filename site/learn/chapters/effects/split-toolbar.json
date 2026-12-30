@@ -1,0 +1,104 @@
+[
+  {
+    "id": "one-margin",
+    "en": [
+      "Allocate the space between groups",
+      "In a horizontal flex row, each `gap` remains present when an automatic margin expands. The sample has three `6px` gaps. Put `mxs-auto` only on the first trailing item. If flex sizing leaves `90px` unused, the middle separation grows to `96px` and the two outside gaps stay at `6px`.",
+      "Putting the same class on the final item as well would split the spare space equally. Each automatic margin would take `45px`. Including the gap, that puts the menu `51px` from the plus. Check each item’s margin in the browser’s box model view when a group unexpectedly separates."
+    ],
+    "tw": [
+      "分配兩組之間的空間",
+      "橫向 flex 列中的 `gap` 不會因自動外距展開而消失。範例有三段 `6px` 間距。只把 `mxs-auto` 放在尾端群組的第一個項目。若彈性尺寸分配完還剩 `90px`，中間的間隔會增至 `96px`，兩側的間距仍各為 `6px`。",
+      "若最後一個項目也加上相同的 class，剩餘空間就會平分。兩段自動外距各占 `45px`，加上間距後，選單就和加號相隔 `51px`。若群組意外分開，請在瀏覽器的盒模型檢視每個項目的外距。"
+    ],
+    "cn": [
+      "分配两组之间的空间",
+      "横向 flex 行中的 `gap` 不会因自动外边距展开而消失。示例有三段 `6px` 间距。只把 `mxs-auto` 放在末端组的第一项上。若弹性尺寸分配完还剩 `90px`，中间的间隔会增至 `96px`，两侧的间距仍各为 `6px`。",
+      "若最后一项也使用同一个类，剩余空间就会平分。两段自动外边距各占 `45px`，加上间距后，菜单就和加号相隔 `51px`。若一组意外分开，请在浏览器的盒模型里查看每一项的外边距。"
+    ],
+    "ja": [
+      "グループの間に空きを配分する",
+      "横方向のフレックス行では自動マージンが広がっても各 `gap` が残ります。例には `6px` の間隔が 3 か所あります。後ろのグループの先頭だけに `mxs-auto` を付けます。伸縮した後で `90px` 余れば中央は `96px` に広がり、両側は `6px` のままです。",
+      "最後の項目にも同じクラスを付けると余白が均等に分かれます。自動マージンはそれぞれ `45px` です。間隔を足すとメニューはプラスから `51px` 離れます。意図せずグループが分かれたらブラウザーのボックスモデル表示で各項目のマージンを確認します。"
+    ],
+    "ko": [
+      "그룹 사이에 공간 배분하기",
+      "가로 플렉스 행에서 자동 마진이 늘어나도 각 `gap`은 남습니다. 예제에는 `6px` 간격이 세 곳 있습니다. 뒤쪽 그룹의 첫 항목에만 `mxs-auto`를 붙입니다. 크기 조절 후 `90px`이 남으면 가운데 간격은 `96px`로 늘고 양쪽 간격은 각각 `6px`로 유지됩니다.",
+      "마지막 항목에도 같은 클래스를 붙이면 남는 공간을 똑같이 나눕니다. 자동 마진은 각각 `45px`입니다. 간격까지 더하면 메뉴가 더하기 표시에서 `51px` 떨어집니다. 그룹이 예상치 않게 분리되면 브라우저의 박스 모델 보기에서 각 항목의 마진을 확인하세요."
+    ],
+    "th": [
+      "แบ่งพื้นที่ระหว่างกลุ่ม",
+      "ในแถวเฟล็กซ์แนวนอน `gap` แต่ละช่วงยังอยู่เมื่อมาร์จินอัตโนมัติขยาย ตัวอย่างมีช่องว่างสามช่วง ช่วงละ `6px` ใส่ `mxs-auto` เฉพาะรายการแรกของกลุ่มท้าย ถ้าหลังคำนวณขนาดเฟล็กซ์เหลือ `90px` ช่องกลางจะกว้างขึ้นเป็น `96px` ส่วนสองช่องข้างยังคง `6px`",
+      "ถ้าใส่คลาสเดียวกันที่รายการสุดท้ายด้วย พื้นที่ที่เหลือจะถูกแบ่งเท่ากัน มาร์จินอัตโนมัติแต่ละแห่งมีขนาด `45px` เมื่อรวมช่องว่างแล้ว เมนูจึงห่างจากเครื่องหมายบวก `51px` ถ้ากลุ่มแยกจากกันโดยไม่ตั้งใจ ให้ตรวจมาร์จินแต่ละรายการในมุมมองโมเดลกล่องของเบราว์เซอร์"
+    ],
+    "source": "https://drafts.csswg.org/css-flexbox-1/#auto-margins"
+  },
+  {
+    "id": "whole-groups",
+    "en": [
+      "Wrap related actions together",
+      "Wrap the previous and next links in one flex item and the editing links in another. Move the automatic margin to the editing group. The outer row can then move both editing links to the next line together. The inner flex rows also allow wrapping if just one group is too wide.",
+      "In this version, the editing group on its own line stays aligned to the inline end. Remove the automatic margin at the compact size if the second line should start under the first."
+    ],
+    "tw": [
+      "讓相關操作一起換行",
+      "把上一頁和下一頁連結放在同一個 flex 項目，編輯連結放在另一個。將自動外距移到編輯群組。外層就能將兩個編輯連結一起移到下一列。若單一群組仍太寬，內層 flex 也能換行。",
+      "這個版本中，編輯群組獨占一列時仍會對齊行內終點。若第二列想從第一列的起點開始，小尺寸時請移除自動外距。"
+    ],
+    "cn": [
+      "让相关操作一起换行",
+      "把上一页和下一页链接放在同一个 flex 项里，编辑链接放在另一个。把自动外边距移到编辑组。外层就能将两个编辑链接一起移到下一行。若单个组仍太宽，内层 flex 也能换行。",
+      "这个版本里，编辑组独占一行时仍会对齐行内终点。若第二行想从第一行的起点开始，小尺寸时请移除自动外边距。"
+    ],
+    "ja": [
+      "関連する操作をまとめて折り返す",
+      "前後のページへのリンクを一つのフレックスアイテムにまとめ、編集用リンクを別のアイテムにします。自動マージンは編集グループに移します。外側の行では編集リンク 2 個が一緒に次の行へ移ります。グループ一つでも幅に収まらなければ内側の行で折り返せます。",
+      "この例では編集グループだけの行でもインライン終端に揃います。2 行目を 1 行目の先頭に揃えたい場合は、狭い幅で自動マージンを外します。"
+    ],
+    "ko": [
+      "관련 동작을 함께 줄바꿈하기",
+      "이전과 다음 링크를 한 플렉스 항목에 넣고 편집 링크를 다른 항목에 넣습니다. 자동 마진은 편집 그룹으로 옮깁니다. 그러면 바깥 행에서 두 편집 링크를 함께 다음 줄로 보낼 수 있습니다. 그룹 하나가 너무 넓으면 안쪽 플렉스 행도 줄바꿈할 수 있습니다.",
+      "이 예제에서는 편집 그룹이 한 줄을 차지해도 인라인 끝에 맞춰집니다. 두 번째 행을 첫 번째 행의 시작점에 맞추려면 좁은 너비에서 자동 마진을 없앱니다."
+    ],
+    "th": [
+      "ให้การกระทำที่เกี่ยวข้องขึ้นบรรทัดใหม่ด้วยกัน",
+      "รวมลิงก์ก่อนหน้าและถัดไปไว้ในรายการเฟล็กซ์เดียวกัน แล้วใส่ลิงก์แก้ไขในอีกรายการ ย้ายมาร์จินอัตโนมัติไปที่กลุ่มแก้ไข แถวด้านนอกจะย้ายลิงก์แก้ไขทั้งสองไปแถวใหม่พร้อมกัน ถ้ากลุ่มเดียวกว้างเกินไป แถวเฟล็กซ์ด้านในก็ตัดบรรทัดได้",
+      "ในรูปแบบนี้ เมื่อกลุ่มแก้ไขอยู่แถวเดียวตามลำพังก็ยังชิดด้านท้ายตามแนวข้อความ ถ้าต้องการให้แถวที่สองเริ่มตรงกับแถวแรก ให้เอามาร์จินอัตโนมัติออกเมื่อพื้นที่แคบ"
+    ],
+    "css": ".tools, .tools > div {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: .5em;\n}\n.tools .editing {\n  margin-inline-start: auto;\n}\n.tools a {\n  padding: .5em;\n  overflow-wrap: anywhere;\n}",
+    "html": "<nav class=\"tools\" lang=\"en\" aria-label=\"Article tools\">\n  <div>\n    <a href=\"/posts/2\" tabindex=\"0\">Previous</a>\n    <a href=\"/posts/4\" tabindex=\"0\">Next</a>\n  </div>\n  <div class=\"editing\">\n    <a href=\"/posts/3/edit\" tabindex=\"0\">Edit</a>\n    <a href=\"/posts/3/history\" tabindex=\"0\">History</a>\n  </div>\n</nav>"
+  },
+  {
+    "id": "missing-space",
+    "en": [
+      "When the margin resolves to zero",
+      "Inspect the toolbar’s content width and the used widths of its direct children. A search field with `flex-grow: 1` can take all the spare space before automatic margins are considered. Cap that field’s width if the gap should appear once the field is wide enough.",
+      "Test the toolbar with the document set to `dir=\"rtl\"`. The automatic margin moves to the right of the trailing group. Avoid reversing the row a second time. Tab through both groups and confirm the order follows the intended reading direction."
+    ],
+    "tw": [
+      "自動外距為零時怎麼查",
+      "檢查工具列的內容寬度和直接子元素的實際寬度。搜尋欄若有 `flex-grow: 1`，可能在分配自動外距前就用掉所有剩餘空間。若希望搜尋欄夠寬後就出現間隔，請限制欄位寬度上限。",
+      "將文件設為 `dir=\"rtl\"` 測試工具列。自動外距會移到尾端群組的右側。避免再把整列反轉一次。用 Tab 走過兩組，確認順序符合預期的閱讀方向。"
+    ],
+    "cn": [
+      "自动外边距为零时怎么查",
+      "检查工具栏的内容宽度和直接子元素的实际宽度。搜索框若有 `flex-grow: 1`，可能在计算自动外边距前就用掉所有剩余空间。若希望搜索框足够宽后就出现间隔，请限制输入框的宽度上限。",
+      "将文档设置为 `dir=\"rtl\"` 测试工具栏。自动外边距会移到末端组的右侧。避免再把整行反转一次。用 Tab 走过两组，确认顺序符合预期的阅读方向。"
+    ],
+    "ja": [
+      "マージンがゼロになるとき",
+      "ツールバーの内容幅と直接の子の使用幅を確認します。`flex-grow: 1` の検索欄が自動マージンを計算する前に余白をすべて使うことがあります。十分に広がったら隙間が現れるようにするには、検索欄の幅に上限を付けます。",
+      "文書を `dir=\"rtl\"` にして試します。自動マージンが後ろのグループの右側に移ります。さらに行を反転しないようにします。両グループを Tab でたどり、想定した読み方向に沿うか確認します。"
+    ],
+    "ko": [
+      "마진이 0이 될 때",
+      "도구 모음의 콘텐츠 너비와 직계 자식이 사용한 너비를 확인합니다. `flex-grow: 1`이 있는 검색 필드가 자동 마진을 계산하기 전에 남은 공간을 모두 차지할 수 있습니다. 검색 필드가 충분히 커졌을 때 틈이 생기게 하려면 필드 너비에 상한을 둡니다.",
+      "문서를 `dir=\"rtl\"`로 설정하고 시험합니다. 자동 마진이 뒤쪽 그룹 오른쪽으로 이동합니다. 행을 한 번 더 뒤집지 않도록 합니다. Tab으로 두 그룹을 이동하면서 의도한 읽기 방향을 따르는지 확인합니다."
+    ],
+    "th": [
+      "เมื่อมาร์จินกลายเป็นศูนย์",
+      "ตรวจความกว้างเนื้อหาของแถบเครื่องมือกับความกว้างที่ลูกโดยตรงแต่ละตัวใช้ ช่องค้นหาที่มี `flex-grow: 1` อาจใช้พื้นที่เหลือทั้งหมดก่อนคำนวณมาร์จินอัตโนมัติ ถ้าต้องการให้มีช่องว่างเมื่อช่องค้นหากว้างพอแล้ว ให้กำหนดความกว้างสูงสุดของช่อง",
+      "ทดสอบแถบเครื่องมือโดยตั้งเอกสารเป็น `dir=\"rtl\"` มาร์จินอัตโนมัติจะย้ายไปด้านขวาของกลุ่มท้าย อย่ากลับทิศแถวซ้ำอีกครั้ง ลองกด Tab ผ่านทั้งสองกลุ่มแล้วตรวจว่าลำดับเป็นไปตามทิศทางการอ่านที่ต้องการ"
+    ]
+  }
+]

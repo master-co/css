@@ -1,0 +1,124 @@
+[
+  {
+    "id": "where-the-floor-applies",
+    "en": [
+      "Where does the reserved space appear?",
+      "The frame uses `vertical-lr`. Blocks start at the left, and the next block follows on the right. A takes `32px`. With no minimum, the line in B and its padding need another `32px`. The two backgrounds together cover `64px`.",
+      "Put `min-size-y(64)` on B. Its width doubles in this example, bringing the pair to `96px`, while the vertical line length stays the same. The rule leaves room for an additional line. If the caption becomes longer, B can keep expanding to the right."
+    ],
+    "tw": [
+      "預留空間會出現在哪一側？",
+      "外框使用 `vertical-lr`。區塊從左邊開始，下一個區塊排到右邊。A 佔 `32px`。沒有下限時，B 的一行文字和內距也需要 `32px`。兩者的背景合計覆蓋 `64px`。",
+      "在 B 套用 `min-size-y(64)`。它的寬度在這個例子中變成兩倍，兩個區塊合計寬 `96px`，垂直方向的行長不變。這條規則還能替下一行文字預留空間。若圖說更長，B 可以繼續往右擴展。"
+    ],
+    "cn": [
+      "预留空间会出现在哪一侧？",
+      "外框使用 `vertical-lr`。块从左边开始，下一个块排到右边。A 占 `32px`。没有下限时，B 的一行文字和内边距也需要 `32px`。两者的背景合计覆盖 `64px`。",
+      "在 B 应用 `min-size-y(64)`。它的宽度在这个示例中变成两倍，两个块合计宽 `96px`，垂直方向的行长不变。这条规则还能给下一行文字预留空间。若图注更长，B 可以继续向右扩展。"
+    ],
+    "ja": [
+      "確保した空間はどちら側に現れるか",
+      "枠の書字方向は `vertical-lr` です。ブロックは左から始まり、次のブロックが右に続きます。A は `32px` を使います。下限がないと B の 1 行とパディングにも `32px` 必要です。背景の合計は `64px` です。",
+      "B に `min-size-y(64)` を付けます。この例では幅が 2 倍になり、合計は `96px` です。縦方向の行長は変わりません。もう 1 行分の場所が確保できます。説明文がさらに長くなれば B は右に伸び続けられます。"
+    ],
+    "ko": [
+      "확보한 공간이 생기는 방향",
+      "틀은 `vertical-lr`을 사용합니다. 블록이 왼쪽에서 시작하고 다음 블록은 오른쪽에 이어집니다. A가 `32px`을 차지합니다. 하한이 없으면 B의 한 줄과 안쪽 여백에도 `32px`이 필요해 배경 두 개가 합쳐서 `64px`을 덮습니다.",
+      "B에 `min-size-y(64)`를 적용합니다. 이 예제에서는 너비가 두 배가 되어 합계 `96px`이고 세로 줄 길이는 그대로입니다. 한 줄 더 들어갈 자리가 생깁니다. 설명이 길어지면 B는 계속 오른쪽으로 커질 수 있습니다."
+    ],
+    "th": [
+      "พื้นที่ที่จองไว้จะเพิ่มทางไหน",
+      "กรอบใช้ `vertical-lr` บล็อกเริ่มทางซ้ายและบล็อกถัดไปอยู่ทางขวา A ใช้ `32px` เมื่อไม่กำหนดค่าต่ำสุด ข้อความหนึ่งบรรทัดและระยะขอบในของ B ต้องใช้อีก `32px` พื้นหลังทั้งสองรวมกันจึงกว้าง `64px`",
+      "ใช้ `min-size-y(64)` ที่ B ในตัวอย่างนี้ความกว้างจะเพิ่มเป็นสองเท่า รวมสองบล็อกได้ `96px` แต่ความยาวบรรทัดแนวตั้งเท่าเดิม กฎนี้กันพื้นที่สำหรับข้อความอีกบรรทัด หากคำบรรยายยาวขึ้น B ยังขยายต่อไปทางขวาได้"
+    ]
+  },
+  {
+    "id": "avoid-an-extra-column",
+    "keys": [
+      "auto",
+      "0",
+      "64px",
+      "100%"
+    ],
+    "en": [
+      "Choose how much to reserve",
+      "Keep the automatic minimum. In this ordinary block layout it resolves to zero. An inspector may report `0px` even when the authored value is `auto`. In a column flex container the minimum can depend on content.",
+      "Allow the block to use just the space its contents need in this layout. On a flex or grid item, zero can also undo a content-based automatic minimum.",
+      "Keep enough room for a short caption while it loads. To reserve roughly two lines as the font changes, try a content-box minimum of `2lh` and account for padding separately.",
+      "Use the full block dimension when the reference is definite. Here that would reserve `200px` for B alone. With A still present, the pair would extend `32px` beyond the right edge."
+    ],
+    "tw": [
+      "決定要預留多少空間",
+      "保留自動最小尺寸。在這個一般區塊版面中，實際下限為零。即使寫的是 `auto`，開發者工具仍可能顯示 `0px`。改用主軸沿區塊方向的 Flex 容器時，下限就可能取決於內容。",
+      "讓這個版面中的區塊只使用內容需要的空間。對彈性項目或網格項目，零也能解除依內容決定的自動最小尺寸。",
+      "載入期間先替短圖說預留空間。若希望字型改變後仍保留約兩行的位置，可試著替內容盒設定 `2lh` 的下限，並另外計算內距。",
+      "若基準已確定，取完整的區塊尺寸。在此光是 B 就會預留 `200px`。加上仍在原位的 A，兩者會超出右緣 `32px`。"
+    ],
+    "cn": [
+      "决定要预留多少空间",
+      "保留自动最小尺寸。在这个普通块布局中，实际下限为零。即使写的是 `auto`，开发者工具仍可能显示 `0px`。改用主轴沿块方向的 Flex 容器时，下限就可能取决于内容。",
+      "让这个布局中的块只使用内容需要的空间。对弹性项目或网格项目，零也能解除根据内容决定的自动最小尺寸。",
+      "加载期间先给简短图注预留空间。若希望字体改变后仍保留约两行的位置，可试着给内容盒设置 `2lh` 的下限，并另外计算内边距。",
+      "若基准已确定，取完整的块尺寸。在此光是 B 就会预留 `200px`。加上仍在原位的 A，两者会超出右缘 `32px`。"
+    ],
+    "ja": [
+      "確保する量を決める",
+      "自動最小サイズを保ちます。この通常ブロックのレイアウトでは下限がゼロになるので、`auto` と書いても開発者ツールには `0px` と表示される場合があります。フレックスの主軸がブロック方向なら、下限が内容に依存することもあります。",
+      "このレイアウトでは内容に必要な分だけ使えます。フレックスやグリッドの項目では、ゼロで内容に基づく自動最小サイズも解除できます。",
+      "読み込み中に短い説明文の場所を確保します。フォントが変わっても約 2 行分を取りたい場合、内容ボックスの下限に `2lh` を試し、パディングは別に数えます。",
+      "基準が確定していればブロック方向全体を使います。ここでは B だけで `200px` を確保します。A が残るので、合わせると右端から `32px` はみ出します。"
+    ],
+    "ko": [
+      "확보할 크기 선택하기",
+      "자동 최소 크기를 유지합니다. 이 일반 블록 레이아웃에서는 하한이 0이 되므로 `auto`라고 써도 개발자 도구에는 `0px`로 표시될 수 있습니다. 플렉스 주축이 블록 방향이면 하한이 내용에 따라 달라질 수 있습니다.",
+      "이 레이아웃에서 블록이 내용에 필요한 공간만 쓰게 합니다. 플렉스나 그리드 항목에서는 0으로 내용에 따른 자동 최소 크기도 해제할 수 있습니다.",
+      "불러오는 동안 짧은 설명이 들어갈 공간을 남깁니다. 글꼴이 바뀌어도 약 두 줄을 확보하려면 내용 상자 하한으로 `2lh`를 사용하고 안쪽 여백은 별도로 계산하세요.",
+      "기준이 확정되면 블록 방향 전체 크기를 씁니다. 여기서는 B만으로 `200px`을 확보합니다. A가 그대로 있으므로 합계는 오른쪽 끝을 `32px` 벗어납니다."
+    ],
+    "th": [
+      "เลือกว่าจะจองพื้นที่เท่าใด",
+      "คงขนาดขั้นต่ำอัตโนมัติไว้ ในเค้าโครงบล็อกปกตินี้ค่าต่ำสุดที่ใช้จริงเป็นศูนย์ แม้จะเขียน `auto` เครื่องมือนักพัฒนาก็อาจแสดง `0px` หากใช้ Flex ที่มีแกนหลักตามแกนบล็อก ค่าต่ำสุดอาจขึ้นกับเนื้อหา",
+      "ให้บล็อกใช้เพียงพื้นที่ที่เนื้อหาต้องการในเค้าโครงนี้ สำหรับรายการเฟล็กซ์หรือกริด ค่าศูนย์ยังยกเลิกขนาดขั้นต่ำอัตโนมัติที่อิงเนื้อหาได้",
+      "จองพื้นที่สำหรับคำบรรยายสั้นระหว่างโหลด หากต้องการเผื่อประมาณสองบรรทัดแม้เปลี่ยนแบบอักษร ลองใช้ `2lh` เป็นค่าต่ำสุดของกล่องเนื้อหาแล้วคิดระยะขอบในแยกต่างหาก",
+      "ใช้ขนาดเต็มตามแกนบล็อกเมื่อมีฐานอ้างอิงแน่นอน ในที่นี้ B เพียงตัวเดียวจะจอง `200px` เมื่อ A ยังอยู่ ทั้งคู่จะล้นขอบขวา `32px`"
+    ],
+    "source": "https://drafts.csswg.org/css-sizing-3/#automatic-minimum-size"
+  },
+  {
+    "id": "label-hit-area",
+    "en": [
+      "Make the whole checkbox label easier to tap",
+      "Click an empty blue corner of the `label`. It toggles the checkbox inside. Use Tab to reach the checkbox and Space to switch it from the keyboard. The label reserves at least `44px` of height. Increase `line-height` to `56px` and its background grows with the text line.",
+      "Reset the line height to `20px` and switch to `display: inline`. The minimum no longer applies to this ordinary inline label. Restore `inline-flex` so the label can sit in a line and still accept a minimum. In Master CSS, replace the display and minimum declarations with `inline-flex min-size-y(44)` on the label. With `writing-mode: vertical-rl` the same minimum now applies to the width of the tap area."
+    ],
+    "tw": [
+      "擴大核取方塊標籤的點按範圍",
+      "點一下 `label` 藍底角落的空白處，裡面的核取方塊就會切換狀態。也可以按 Tab 移到核取方塊，再用空白鍵切換。標籤至少會保留 `44px` 的高度。把 `line-height` 增至 `56px`，背景也會跟著文字行增高。",
+      "將行高改回 `20px`，再改成 `display: inline`，下限就不再適用於這個一般行內標籤。改回 `inline-flex`，標籤可以排在文字行中，也能設定最小尺寸。用 Master CSS 時，在標籤加上 `inline-flex min-size-y(44)`，取代顯示方式與最小尺寸的宣告。設為 `writing-mode: vertical-rl` 時，同一個下限會改為限制點按區域的最小寬度。"
+    ],
+    "cn": [
+      "让复选框的整个标签都方便点击",
+      "点击 `label` 蓝色背景角落的空白处，里面的复选框就会切换状态。也可以按 Tab 移到复选框，再用空格键切换。标签至少会保留 `44px` 的高度。把 `line-height` 增至 `56px`，背景也会跟着文本行增高。",
+      "将行高改回 `20px`，再改成 `display: inline`，下限就不再适用于这个普通行内标签。改回 `inline-flex`，标签可以排在文本行中，也能设置最小尺寸。用 Master CSS 时，在标签上添加 `inline-flex min-size-y(44)`，替代显示方式与最小尺寸的声明。设为 `writing-mode: vertical-rl` 时，同一个下限会改为限制点击区域的最小宽度。"
+    ],
+    "ja": [
+      "チェックボックスのラベル全体を押しやすくする",
+      "`label` の青い背景の隅にある余白をクリックすると、中のチェックボックスが切り替わります。Tab キーでチェックボックスに移動し、スペースキーで切り替えることもできます。ラベルの高さは少なくとも `44px` です。`line-height` を `56px` に上げると、行の高さに合わせて背景も広がります。",
+      "行の高さを `20px` に戻して `display: inline` にすると、この通常のインラインのラベルには下限が適用されなくなります。`inline-flex` に戻せば、行内に置いたまま最小サイズを指定できます。Master CSS では表示方法と最小サイズの宣言を外し、ラベルに `inline-flex min-size-y(44)` を付けます。`writing-mode: vertical-rl` にすると、同じ下限でタップ領域の最小幅を確保できます。"
+    ],
+    "ko": [
+      "체크박스 레이블 전체를 누르기 쉽게 만들기",
+      "`label`의 파란 배경 모서리에 있는 빈 곳을 클릭하면 안쪽 체크박스의 선택 상태가 바뀝니다. Tab 키를 눌러 체크박스에 포커스를 맞춘 뒤 스페이스바로 전환해도 됩니다. 레이블은 높이를 최소 `44px` 확보합니다. `line-height`를 `56px`로 늘리면 배경도 글줄을 따라 커집니다.",
+      "줄 높이를 `20px`로 되돌리고 `display: inline`으로 바꾸면 이 일반 인라인 레이블에는 하한이 적용되지 않습니다. `inline-flex`로 되돌리면 글줄 안에 배치하면서 최소 크기도 지정할 수 있습니다. Master CSS에서는 표시 방식과 최소 크기 선언을 없애고 레이블에 `inline-flex min-size-y(44)`를 붙이세요. `writing-mode: vertical-rl`로 바꾸면 같은 하한으로 누를 수 있는 영역의 최소 너비를 확보합니다."
+    ],
+    "th": [
+      "ทำให้แตะป้ายช่องทำเครื่องหมายได้สะดวกทั้งป้าย",
+      "คลิกที่ว่างตรงมุมพื้นสีฟ้าของ `label` แล้วช่องทำเครื่องหมายด้านในจะเปลี่ยนสถานะ จะใช้ Tab เพื่อไปยังช่องแล้วกด Space เพื่อสลับสถานะก็ได้ ป้ายจะมีความสูงอย่างน้อย `44px` เมื่อเพิ่ม `line-height` เป็น `56px` พื้นหลังก็จะสูงขึ้นตามบรรทัดข้อความ",
+      "คืนความสูงบรรทัดเป็น `20px` แล้วลองใช้ `display: inline` ขนาดขั้นต่ำจะไม่มีผลกับป้ายอินไลน์ธรรมดานี้ กลับไปใช้ `inline-flex` เพื่อวางป้ายในบรรทัดและยังกำหนดขนาดขั้นต่ำได้ ใน Master CSS ให้ใส่ `inline-flex min-size-y(44)` ที่ป้ายแทนการประกาศรูปแบบการแสดงผลและขนาดขั้นต่ำ เมื่อใช้ `writing-mode: vertical-rl` ค่าขั้นต่ำเดิมจะกำหนดความกว้างขั้นต่ำของพื้นที่ที่แตะได้"
+    ],
+    "css": ".option {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  box-sizing: border-box;\n  min-block-size: 44px;\n  padding-inline: 10px;\n  font: 16px/20px system-ui;\n  background: #c8deff;\n  color: #173659;\n}\n.option input {\n  margin: 0;\n}",
+    "html": "<label class=\"option\">\n  <input type=\"checkbox\" tabindex=\"0\">\n  Map\n</label>",
+    "classes": "inline-flex min-size-y(44)",
+    "source": "https://www.w3.org/TR/css-sizing-3/#min-size-properties"
+  }
+]

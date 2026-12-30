@@ -1,0 +1,123 @@
+[
+  {
+    "id": "find-the-face",
+    "en": [
+      "Look past the angle",
+      "The album title inherits its family and size from the player. Apply the Master CSS class `italic` to the title and watch the lowercase e and the tail of the r. A family with a drawn italic face may change strokes and letter widths as well as the angle. The line that says Now playing stays upright.",
+      "Try the words “a garden” in the same title. In some typefaces the italic a and g have a different construction. If the letters simply lean over, the browser may be using an oblique face or synthesizing the slant. Check which file it selected."
+    ],
+    "tw": [
+      "除了角度，還有什麼改變？",
+      "專輯名稱繼承播放器的字型家族與字級。把 Master CSS 類別 `italic` 套用到名稱上，留意小寫 e 和 r 的末端。若家族有專門繪製的斜體，除了角度，筆畫與字寬也可能改變。Now playing 那一行仍然直立。",
+      "把名稱換成「a garden」試試。有些字型的斜體 a 和 g 會改變結構。若字母只是傾斜，瀏覽器可能使用傾斜體，或自行合成斜度。請檢查實際選用的檔案。"
+    ],
+    "cn": [
+      "除了角度，还有什么变化？",
+      "专辑名称继承播放器的字体族和字号。把 Master CSS 的 `italic` 类应用到名称上，留意小写 e 和 r 的末端。如果字体族有专门绘制的斜体，除了角度，笔画和字宽也可能变化。Now playing 那一行仍然直立。",
+      "把名称换成“a garden”试试。有些字体的斜体 a 和 g 会改变结构。如果字母只是倾斜，浏览器可能使用倾斜体，或自行合成倾斜效果。请检查实际选用的文件。"
+    ],
+    "ja": [
+      "傾き以外の違いを見る",
+      "アルバム名はプレーヤーのフォントファミリーとサイズを継承します。タイトルに Master CSS の `italic` クラスを付け、小文字 e や r の端を見てください。専用のイタリックを持つファミリーなら傾きに加え線や文字幅も変わる場合があります。Now playing の行は正立したままです。",
+      "同じタイトルで「a garden」を試します。書体によってはイタリックの a や g の構造が変わります。単に文字が傾くだけならオブリーク体を使っているか、傾きを合成しているかもしれません。選ばれたファイルを確認します。"
+    ],
+    "ko": [
+      "기울기 외의 차이 살피기",
+      "앨범 제목은 플레이어의 글꼴 패밀리와 크기를 상속받습니다. Master CSS의 `italic` 클래스를 제목에 적용하고 소문자 e와 r의 끝을 살펴보세요. 별도로 그린 이탤릭이 있는 패밀리는 각도뿐 아니라 획과 글자 너비도 바뀔 수 있습니다. Now playing 줄은 똑바로 서 있습니다.",
+      "같은 제목에 “a garden”을 넣어 보세요. 어떤 서체는 이탤릭 a와 g의 구조가 다릅니다. 글자가 단순히 기울었다면 브라우저가 오블리크 서체를 쓰거나 기울기를 합성했을 수 있습니다. 선택한 파일을 확인하세요."
+    ],
+    "th": [
+      "ดูสิ่งที่เปลี่ยนนอกจากมุมเอียง",
+      "ชื่ออัลบั้มสืบทอดตระกูลและขนาดฟอนต์จากเครื่องเล่น ใช้คลาส `italic` ของ Master CSS กับชื่อแล้วสังเกต e พิมพ์เล็กและปลายตัว r ตระกูลที่มีตัวเอียงออกแบบแยกอาจเปลี่ยนทั้งเส้นและความกว้างอักษรนอกเหนือจากมุม บรรทัด Now playing ยังตั้งตรง",
+      "ลองเปลี่ยนชื่อเป็น “a garden” ในบางแบบอักษร ตัวเอียง a และ g มีโครงสร้างต่างไป หากตัวอักษรเพียงเอนไป เบราว์เซอร์อาจใช้แบบเอียงลาดหรือสังเคราะห์ความเอียงขึ้นเอง ตรวจว่าเลือกไฟล์ใด"
+    ]
+  },
+  {
+    "id": "style-options",
+    "keys": [
+      "normal",
+      "italic",
+      "oblique",
+      "oblique 10deg"
+    ],
+    "en": [
+      "Choose a style or request an angle",
+      "Request the upright face. Reset a catalog number inside an italic work title without changing the title’s weight or size.",
+      "Prefer a face designed as italic. The browser can match an oblique face when the family has no italic.",
+      "Prefer a sloped face. With no angle supplied the request corresponds to 14 degrees. Available faces determine what you see.",
+      "Request a shallower angle. A variable font with a suitable slant axis can follow the request more closely than a single static face."
+    ],
+    "tw": [
+      "選擇樣式或指定角度",
+      "要求直立字型。可讓斜體作品名稱中的型錄編號恢復直立，同時保留標題的字重與字級。",
+      "優先使用設計為斜體的字型。家族缺少斜體時，瀏覽器可以比對到傾斜體。",
+      "優先使用傾斜體。沒有指定角度時，相當於要求 14 度。實際效果取決於可用的字型。",
+      "要求較小的角度。有合適傾斜軸的可變字型，比單一靜態字型更能接近要求的斜度。"
+    ],
+    "cn": [
+      "选择样式或指定角度",
+      "请求直立字体。可以让斜体作品名称中的目录编号恢复直立，同时保留标题的字重和字号。",
+      "优先使用设计为斜体的字体。字体族缺少斜体时，浏览器可以匹配倾斜体。",
+      "优先使用倾斜体。未指定角度时，相当于请求 14 度。实际效果取决于可用的字体。",
+      "请求较小的角度。有合适倾斜轴的可变字体，比单个静态字体更能接近要求的倾斜程度。"
+    ],
+    "ja": [
+      "スタイルと角度を選ぶ",
+      "正立した書体を求めます。イタリックの作品名の中で、太さやサイズを保ったままカタログ番号の傾きだけをなくせます。",
+      "イタリック用にデザインされた書体を優先します。ファミリーにイタリックがなければオブリーク体を選ぶことがあります。",
+      "傾いた書体を優先します。角度を省くと 14 度に相当します。実際の表示は使える書体によります。",
+      "緩やかな角度を求めます。適切な傾斜軸のある可変フォントなら、一つの静的な書体より指定に近い角度を表現できます。"
+    ],
+    "ko": [
+      "스타일과 각도 선택하기",
+      "곧게 선 서체를 요청합니다. 이탤릭 작품명 안의 카탈로그 번호만 굵기와 크기를 유지한 채 똑바로 세울 수 있습니다.",
+      "이탤릭으로 설계된 서체를 우선합니다. 패밀리에 이탤릭이 없다면 오블리크 서체를 선택할 수 있습니다.",
+      "기울어진 서체를 우선합니다. 각도를 생략하면 14도 요청에 해당합니다. 실제 결과는 사용 가능한 서체에 따라 달라집니다.",
+      "더 작은 각도를 요청합니다. 알맞은 기울기 축이 있는 가변 글꼴은 정적 서체 한 종류보다 요청을 더 가깝게 따를 수 있습니다."
+    ],
+    "th": [
+      "เลือกรูปแบบหรือระบุมุม",
+      "ขอแบบตั้งตรง ใช้คืนเลขรายการในชื่อผลงานตัวเอียงให้ตั้งตรงโดยยังคงน้ำหนักและขนาดของชื่อ",
+      "เลือกแบบที่ออกแบบเป็นตัวเอียงก่อน หากตระกูลนั้นไม่มี เบราว์เซอร์อาจเลือกแบบเอียงลาดแทน",
+      "เลือกแบบเอียงลาดก่อน หากไม่ระบุมุมจะเทียบเท่าการขอ 14 องศา ผลที่เห็นขึ้นอยู่กับแบบที่มี",
+      "ขอมุมเอียงน้อยลง ฟอนต์แบบปรับได้ที่มีแกนความเอียงเหมาะสมอาจให้มุมใกล้ค่าที่ขอมากกว่าฟอนต์คงที่แบบเดียว"
+    ],
+    "source": "https://www.w3.org/TR/css-fonts-4/#font-style-prop"
+  },
+  {
+    "id": "verify-italic",
+    "en": [
+      "Check for a synthesized slant",
+      "Compare two copies of the same title, disabling synthesis on the second. If it becomes upright, the first copy likely depended on a slant created by the browser. If both stay slanted, inspect the rendered face. The family may supply an italic, an oblique or a variable style.",
+      "For a web font with a separate italic file, register it under the same family name as the regular file and set `font-style: italic` in its registration. Keep the catalog number upright with a local reset. Verify that the last slanted letter is still visible when the title sits next to a clipped edge."
+    ],
+    "tw": [
+      "檢查斜度是否由瀏覽器合成",
+      "用相同標題做兩份比較，第二份停用合成。若第二份恢復直立，第一份可能仰賴瀏覽器製造斜度。若兩份仍然傾斜，請檢查實際渲染的字型。家族可能提供斜體、傾斜體或可變樣式。",
+      "網頁字型若有獨立的斜體檔，請用與一般字型檔相同的家族名稱註冊，並在註冊規則中設定 `font-style: italic`。局部重設型錄編號，讓它維持直立。若標題緊鄰裁切邊緣，請確認最後一個傾斜字母仍完整可見。"
+    ],
+    "cn": [
+      "检查倾斜效果是否由浏览器合成",
+      "用相同标题做两份对比，第二份禁用合成。如果第二份恢复直立，第一份可能依赖浏览器生成倾斜效果。如果两份仍然倾斜，请检查实际渲染的字体。字体族可能提供斜体、倾斜体或可变样式。",
+      "网页字体若有独立的斜体文件，请用与常规字体文件相同的字体族名称注册，并在注册规则中设置 `font-style: italic`。局部重置目录编号，让它保持直立。如果标题紧邻裁剪边缘，请确认最后一个倾斜字母仍完整可见。"
+    ],
+    "ja": [
+      "傾きが合成されたものか確かめる",
+      "同じタイトルを二つ用意し、後者では合成を無効にします。後者の傾きがなくなれば、前者はブラウザーが作った傾きに頼っていた可能性があります。両方とも傾いていれば実際の書体を確認します。イタリック、オブリーク、可変スタイルなどが用意されているかもしれません。",
+      "ウェブフォントに専用のイタリックのファイルがある場合は、通常のファイルと同じファミリー名で登録し、登録時に `font-style: italic` を指定します。カタログ番号は個別に指定して傾きをなくします。タイトルが切り取り位置に接しても最後の文字の傾いた部分が欠けないか確認します。"
+    ],
+    "ko": [
+      "합성한 기울기인지 확인하기",
+      "같은 제목을 두 개 놓고 둘째 제목에서 합성을 끕니다. 똑바로 돌아오면 첫 번째 제목은 브라우저가 만든 기울기에 의존했을 가능성이 큽니다. 둘 다 기울어져 있다면 실제 서체를 살펴봅니다. 패밀리에 이탤릭, 오블리크 또는 가변 스타일이 있을 수 있습니다.",
+      "웹 글꼴의 이탤릭 파일이 별도라면 보통 파일과 같은 패밀리 이름으로 등록하면서 `font-style: italic`을 지정하세요. 카탈로그 번호만 따로 초기화해 똑바로 둡니다. 제목이 잘리는 경계 바로 옆에 있을 때 기울어진 마지막 글자가 온전히 보이는지도 확인하세요."
+    ],
+    "th": [
+      "ตรวจความเอียงที่เบราว์เซอร์สังเคราะห์",
+      "เทียบชื่อเดียวกันสองชุด ปิดการสังเคราะห์ในชุดที่สอง หากกลับเป็นตัวตั้งตรง ชุดแรกอาจอาศัยความเอียงที่เบราว์เซอร์สร้าง ถ้าทั้งสองยังเอียง ให้ตรวจแบบอักษรที่เรนเดอร์จริง ตระกูลนั้นอาจมีตัวเอียง แบบเอียงลาด หรือรูปแบบที่ปรับได้",
+      "สำหรับเว็บฟอนต์ที่แยกไฟล์ตัวเอียง ให้ลงทะเบียนใต้ชื่อตระกูลเดียวกับไฟล์ปกติและตั้ง `font-style: italic` ในกฎลงทะเบียน กำหนดเลขรายการกลับเป็นตัวตั้งเฉพาะจุด ตรวจว่าตัวเอียงสุดท้ายยังเห็นครบเมื่อชื่ออยู่ชิดขอบที่ตัด"
+    ],
+    "css": ".album {\n  font: italic 1.5rem Georgia, serif;\n}\n\n.album span {\n  font-style: normal;\n}\n\n.no-synthesis {\n  font-synthesis: none;\n}",
+    "html": "<p class=\"album\">A garden <span>07</span></p>\n<p class=\"album no-synthesis\">A garden <span>07</span></p>",
+    "source": "https://www.w3.org/TR/css-fonts-4/#font-synthesis"
+  }
+]

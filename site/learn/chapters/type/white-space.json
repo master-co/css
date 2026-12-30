@@ -1,0 +1,383 @@
+[
+  {
+    "id": "spaces-and-breaks",
+    "en": [
+      "Which breaks belong to the schedule?",
+      "Read the first two lines of the example twice. At `normal`, the browser renders the four spaces after Bay as one and treats the line feed before Gate as ordinary separation in this English text. Bay 04 and Gate 12 can now share a line. The width of the box decides which words fit.",
+      "At `pre-wrap`, the four spaces take up room and the line feed forces Gate onto a fresh line. The words after 12 can still move when the box gets narrower. Widen the box and the break before Gate stays. A break caused only by lack of space can disappear.",
+      "The Master CSS class `whitespace-pre-wrap` applies that decision to the element holding the text. Keep the width and monospace font if you want to reproduce the spacing in the schedule."
+    ],
+    "tw": [
+      "時刻表裡哪些換行要保留？",
+      "先看範例的前兩行。使用 `normal` 時，Bay 後的四個空格合併成一個。這段英文中，Gate 前的換行也會變成一般的分隔空格。Bay 04 和 Gate 12 因此能排在同一行，哪些字放得下取決於方框寬度。",
+      "改成 `pre-wrap` 後，四個空格都會占用空間，Gate 前的換行會讓它另起一行。方框變窄時，12 後面的單字仍可移到下一行。把方框加寬再看，Gate 前的換行依然存在，因空間不足而產生的換行則可能消失。",
+      "把 Master CSS 的 `whitespace-pre-wrap` 加在包含文字的元素上。若要重現時刻表的間距，請保留原本的寬度和等寬字型。"
+    ],
+    "cn": [
+      "时刻表里的哪些换行要保留？",
+      "先看示例的前两行。使用 `normal` 时，Bay 后的四个空格合并为一个。在这段英文中，Gate 前的换行也变成普通分隔空格。Bay 04 和 Gate 12 因此可以排在同一行，能放下哪些词取决于盒子的宽度。",
+      "改为 `pre-wrap` 后，四个空格都会占用空间，Gate 前的换行会让它另起一行。盒子变窄时，12 后面的单词仍可移到下一行。把盒子加宽再看，Gate 前的换行依然存在，因空间不足而产生的换行则可能消失。",
+      "把 Master CSS 的 `whitespace-pre-wrap` 加在包含文本的元素上。要重现时刻表的间距，请保留原来的宽度和等宽字体。"
+    ],
+    "ja": [
+      "時刻表のどこで改行を残すか",
+      "例の最初の 2 行を見比べましょう。`normal` では Bay の後の空白 4 個が 1 個にまとまります。この英文では Gate の前の改行も普通の空白に変わります。Bay 04 と Gate 12 が同じ行に入り、どの単語まで収まるかはボックスの幅で決まります。",
+      "`pre-wrap` にすると空白 4 個がそれぞれ幅を取り、改行の直後の Gate は次の行の先頭に来ます。幅を狭めると 12 の後の単語はさらに折り返せます。幅を広げると、狭さが原因の折り返しは解消しても Gate の前の改行は残ります。",
+      "文字列を含む要素に Master CSS の `whitespace-pre-wrap` を付けます。時刻表と同じ間隔を再現するには、幅と等幅フォントの指定も残してください。"
+    ],
+    "ko": [
+      "시간표에서 어떤 줄바꿈을 유지할까",
+      "예제의 첫 두 줄을 비교해 보세요. `normal`에서는 Bay 뒤의 공백 네 개가 하나로 합쳐집니다. 이 영문에서는 Gate 앞의 줄바꿈도 일반 공백이 됩니다. 이제 Bay 04와 Gate 12가 한 줄에 들어갈 수 있고, 상자 너비에 따라 들어가는 단어 수가 달라집니다.",
+      "`pre-wrap`에서는 공백 네 개가 모두 자리를 차지하고 Gate 앞의 줄바꿈 때문에 Gate가 새 줄에서 시작합니다. 상자를 좁히면 12 뒤의 단어는 여전히 다음 줄로 넘어갈 수 있습니다. 다시 넓히면 공간이 부족해서 생긴 줄바꿈은 사라질 수 있지만 Gate 앞의 줄바꿈은 남습니다.",
+      "텍스트를 담은 요소에 Master CSS의 `whitespace-pre-wrap`을 적용하세요. 시간표와 같은 간격을 재현하려면 너비와 고정폭 글꼴 설정도 유지하세요."
+    ],
+    "th": [
+      "ตารางเวลาควรเก็บการขึ้นบรรทัดตรงไหนไว้",
+      "ลองเทียบสองบรรทัดแรกในตัวอย่าง เมื่อใช้ `normal` เบราว์เซอร์จะรวมช่องว่างสี่ช่องหลัง Bay เป็นช่องเดียว ในข้อความภาษาอังกฤษนี้ การขึ้นบรรทัดก่อน Gate จะกลายเป็นช่องว่างธรรมดาด้วย จึงวาง Bay 04 กับ Gate 12 ในบรรทัดเดียวกันได้ จำนวนคำที่ใส่ได้ขึ้นอยู่กับความกว้างของกล่อง",
+      "เมื่อใช้ `pre-wrap` ช่องว่างทั้งสี่จะกินพื้นที่ตามจริง และการขึ้นบรรทัดก่อน Gate จะบังคับให้เริ่มบรรทัดใหม่ เมื่อกล่องแคบลง คำหลัง 12 ยังตัดไปบรรทัดถัดไปได้ ลองขยายกล่อง การขึ้นบรรทัดก่อน Gate ยังคงอยู่ ส่วนการตัดเพราะพื้นที่ไม่พออาจหายไป",
+      "ใส่คลาส `whitespace-pre-wrap` ของ Master CSS ที่องค์ประกอบซึ่งมีข้อความ หากต้องการระยะตรงกับตารางเวลา ให้คงความกว้างและฟอนต์แบบความกว้างคงที่ไว้ด้วย"
+    ]
+  },
+  {
+    "id": "which-value",
+    "keys": [
+      "normal",
+      "nowrap",
+      "pre",
+      "pre-wrap",
+      "pre-line",
+      "break-spaces"
+    ],
+    "en": [
+      "Choose by the meaning of the spaces",
+      "Use for ordinary paragraphs. Multiple spaces and tabs collapse, and the browser can wrap at word boundaries. You can indent the HTML source without asking the reader to follow that indentation.",
+      "Keep a short label such as Flight 27 together. Spaces still collapse. Long labels can run past the box, so decide how a narrow toolbar will make room before using this on every action.",
+      "Keep spaces, tabs and source line breaks. The browser will not add soft breaks. A line of code can extend beyond the viewer, so provide horizontal scrolling when every line must stay intact.",
+      "Keep the spacing of an address, poem or pasted message and allow extra breaks to fit the display. Preserved spaces at the ends of lines can hang outside the measured line.",
+      "Keep entered line breaks but collapse runs of spaces and tabs. This works well for delivery instructions when readers care about the order of the lines and accidental indentation would be distracting.",
+      "Retain spaces even at line ends and count their width. Each preserved space offers a possible break after it. Use this when the number of blanks matters, such as in a whitespace inspector."
+    ],
+    "tw": [
+      "依空白的用途選值",
+      "適合一般段落。連續空格和定位字元會合併，瀏覽器可在單字之間換行。HTML 原始碼可以縮排，讀者看到的內文仍會從正常位置開始。",
+      "讓 Flight 27 這類短標籤保持在同一行。空格仍會合併。較長的標籤可能超出方框，整排操作項目都要套用時，先決定窄工具列要怎麼騰出空間。",
+      "保留空格、定位字元和原文換行，不再自動折行。程式碼可能超出檢視範圍。若每行都要保持完整，請提供水平捲動。",
+      "保留地址、詩句或貼上訊息的空白，也允許隨顯示寬度折行。行尾保留的空格可能懸掛在行寬的量測範圍外。",
+      "保留輸入的換行，合併連續的空格和定位字元。配送說明重視各行順序，若不想顯示無意間加上的縮排，適合用這個值。",
+      "連行尾的空格都保留並計入寬度。每個保留的空格後都能折行。空白數量有意義時可用，例如檢查空白字元的工具。"
+    ],
+    "cn": [
+      "根据空白的用途选值",
+      "适合普通段落。连续空格和制表符会合并，浏览器可以在单词之间换行。HTML 源码可以缩进，读者看到的正文仍从正常位置开始。",
+      "让 Flight 27 这样的短标签保持在同一行。空格仍会合并。较长的标签可能超出盒子，给整排操作项都应用此值前，先确定窄工具栏如何腾出空间。",
+      "保留空格、制表符和原文换行，不再自动折行。代码可能超出可视范围。每行都要保持完整时，请提供横向滚动。",
+      "保留地址、诗句或粘贴消息的空白，也允许随显示宽度折行。行尾保留的空格可能悬挂在行宽的测量范围外。",
+      "保留输入的换行，合并连续的空格和制表符。配送说明重视各行顺序，如果不想显示无意间加上的缩进，适合用这个值。",
+      "连行尾的空格都保留并计入宽度。每个保留的空格后都能折行。空白数量有意义时可以使用，例如检查空白字符的工具。"
+    ],
+    "ja": [
+      "空白の役割に合わせて選ぶ",
+      "普通の段落に使います。連続する空白やタブはまとまり、単語の区切りで折り返せます。HTML のソースを字下げしても本文に同じ字下げは付きません。",
+      "Flight 27 のような短いラベルを一行に収めます。空白はまとまります。長いラベルはあふれるので、すべての操作に使う前に狭いツールバーでの配置を決めておきます。",
+      "空白、タブ、元の改行を残し、自動では折り返しません。コードが表示領域を越えることがあります。各行をそのまま残すなら横にスクロールできるようにします。",
+      "住所や詩、貼り付けたメッセージの空白を残し、画面に合わせた折り返しも許可します。行末に残した空白は行幅の計算から外れてぶら下がることがあります。",
+      "入力した改行は残し、連続する空白やタブはまとめます。行の順番が大切で、意図しない字下げは省きたい配達指示などに向きます。",
+      "行末の空白も残し、その幅を計算に含めます。残した空白の一つ一つの直後で折り返せます。空白文字を調べるツールなど、個数に意味がある場合に使います。"
+    ],
+    "ko": [
+      "공백의 역할에 맞게 값 고르기",
+      "일반 문단에 사용합니다. 연속된 공백과 탭은 합쳐지고 단어 사이에서 줄이 바뀔 수 있습니다. HTML 소스에 들여쓰기를 해도 본문에 그대로 나타나지 않습니다.",
+      "Flight 27처럼 짧은 레이블을 한 줄에 유지합니다. 공백은 합쳐집니다. 긴 레이블은 상자를 벗어날 수 있으니 도구 모음 전체에 적용하기 전에 좁은 화면에서 자리를 확보할 방법을 정하세요.",
+      "공백과 탭, 원문의 줄바꿈을 유지하며 자동으로 줄을 바꾸지 않습니다. 코드가 표시 영역을 벗어날 수 있습니다. 모든 줄을 그대로 유지하려면 가로 스크롤을 제공하세요.",
+      "주소나 시, 붙여 넣은 메시지의 공백을 남겨 두고 화면 너비에 따라 추가 줄바꿈을 허용합니다. 줄 끝에 남은 공백은 줄 너비 계산에서 빠져 바깥으로 나갈 수 있습니다.",
+      "직접 입력한 줄바꿈은 유지하고 연속된 공백과 탭은 합칩니다. 줄 순서가 중요하고 실수로 넣은 들여쓰기는 불필요한 배송 지시문에 적합합니다.",
+      "줄 끝의 공백도 보존하고 너비에 포함합니다. 보존된 각 공백 뒤에서 줄을 바꿀 수 있습니다. 공백 검사기처럼 빈칸 수가 중요한 곳에 사용하세요."
+    ],
+    "th": [
+      "เลือกค่าตามหน้าที่ของช่องว่าง",
+      "ใช้กับย่อหน้าทั่วไป ช่องว่างและแท็บที่ติดกันจะถูกรวมและเบราว์เซอร์ตัดบรรทัดระหว่างคำได้ คุณจึงเยื้องซอร์ส HTML ได้โดยไม่ต้องให้ผู้อ่านเห็นระยะเยื้องนั้น",
+      "เก็บป้ายสั้นอย่าง Flight 27 ไว้บรรทัดเดียว ช่องว่างยังถูกรวม ป้ายยาวอาจล้นกล่อง ก่อนใช้กับทุกปุ่มให้วางแผนว่าจะจัดพื้นที่อย่างไรเมื่อแถบเครื่องมือแคบ",
+      "คงช่องว่าง แท็บ และการขึ้นบรรทัดเดิม โดยไม่ตัดบรรทัดเพิ่ม โค้ดยาวอาจเลยพื้นที่แสดงผล หากต้องการเก็บแต่ละบรรทัดไว้ทั้งบรรทัด ให้เลื่อนแนวนอนได้",
+      "รักษาช่องว่างในที่อยู่ บทกวี หรือข้อความที่วางลงมา พร้อมให้ตัดบรรทัดเพิ่มตามหน้าจอ ช่องว่างที่เก็บไว้ท้ายบรรทัดอาจยื่นพ้นความกว้างที่วัดได้",
+      "เก็บการขึ้นบรรทัดที่พิมพ์ไว้ แต่รวมช่องว่างและแท็บที่ติดกัน เหมาะกับคำแนะนำการส่งของที่ลำดับบรรทัดสำคัญและไม่ต้องการให้เห็นการเยื้องที่ใส่โดยไม่ได้ตั้งใจ",
+      "เก็บและนับความกว้างของช่องว่างแม้อยู่ท้ายบรรทัด สามารถตัดบรรทัดหลังช่องว่างแต่ละตัวได้ ใช้เมื่อจำนวนช่องว่างมีความหมาย เช่น ในเครื่องมือตรวจอักขระว่าง"
+    ]
+  },
+  {
+    "id": "input-and-markup",
+    "en": [
+      "Keep the breaks in a customer note",
+      "A customer enters a building name, a floor and a door code on separate lines. An ordinary paragraph may join the three lines. Before changing the CSS, inspect the paragraph’s text node. It should contain two actual line feeds. Two visible characters such as a backslash followed by n will stay visible under every whitespace mode.",
+      "With the line feeds intact, put `white-space: pre-line` on the element displaying the note. Insert customer input as text. There is no need to convert the message into HTML just to show newlines. In this example the extra spaces before the floor number collapse, while the building and the floor stay on separate lines.",
+      "If indentation carries meaning, switch to `pre-wrap` and check the spaces added by your own template around the note. They will also be preserved."
+    ],
+    "tw": [
+      "保留顧客備註的分行",
+      "顧客分三行輸入大樓名稱、樓層和門禁碼，放進一般段落卻可能連在一起。調整 CSS 前，先檢查段落的文字節點，裡面應該有兩個真正的換行字元。若只是反斜線後接字母 n，不管選哪種空白處理方式都會顯示這兩個字元。",
+      "換行字元還在時，在顯示備註的元素上設定 `white-space: pre-line`。將顧客輸入的內容當作純文字插入即可，無須為了顯示換行轉成 HTML。範例中樓層數字前的多餘空格會合併，大樓和樓層仍各占一行。",
+      "若縮排有意義，請改用 `pre-wrap`，也要檢查範本在備註前後加上的空白，這些空白也會保留。"
+    ],
+    "cn": [
+      "保留顾客备注的分行",
+      "顾客分三行输入楼名、楼层和门禁码，放进普通段落却可能连在一起。调整 CSS 前，先检查段落的文本节点，里面应该有两个真正的换行符。如果只是反斜杠后跟字母 n，无论选择哪种空白处理方式都会显示这两个字符。",
+      "换行符还在时，给显示备注的元素设置 `white-space: pre-line`。把顾客输入的内容当作纯文本插入即可，无须为了显示换行而转成 HTML。示例中楼层数字前的多余空格会合并，楼名和楼层仍各占一行。",
+      "如果缩进有意义，请改用 `pre-wrap`，同时检查模板在备注前后添加的空白，这些空白也会保留。"
+    ],
+    "ja": [
+      "お客様のメモの改行を残す",
+      "お客様が建物名、階、暗証番号を一行ずつ入力しても、普通の段落に表示するとつながってしまうことがあります。CSS を変える前に段落のテキストノードを確認します。改行文字が二つあるはずです。バックスラッシュと英字の n が並んでいるだけなら、どの設定でも二文字がそのまま見えます。",
+      "改行文字が残っていれば、メモを表示する要素に `white-space: pre-line` を指定します。入力はテキストとして挿入します。改行を見せるために HTML に変換する必要はありません。例では階数の前の余分な空白はまとまり、建物名と階は別々の行に残ります。",
+      "字下げにも意味がある場合は `pre-wrap` にします。テンプレートがメモの前後に加えた空白も残るので確認してください。"
+    ],
+    "ko": [
+      "고객 메모의 줄바꿈 유지하기",
+      "고객이 건물 이름과 층, 출입 코드를 따로 입력해도 일반 문단에 표시하면 세 줄이 붙을 수 있습니다. CSS를 바꾸기 전에 문단의 텍스트 노드를 확인하세요. 실제 줄바꿈 문자가 두 개 있어야 합니다. 역슬래시 다음에 영문 n이 오는 두 글자라면 어떤 공백 처리 방식을 쓰든 그대로 보입니다.",
+      "줄바꿈 문자가 남아 있으면 메모를 표시하는 요소에 `white-space: pre-line`을 지정하세요. 고객 입력은 텍스트로 삽입합니다. 줄바꿈을 표시하려고 HTML로 변환할 필요는 없습니다. 예제에서는 층수 앞의 추가 공백은 합쳐지지만 건물 이름과 층은 서로 다른 줄에 남습니다.",
+      "들여쓰기에 의미가 있다면 `pre-wrap`을 쓰세요. 템플릿이 메모 앞뒤에 넣은 공백도 남으니 함께 확인하세요."
+    ],
+    "th": [
+      "รักษาบรรทัดในหมายเหตุของลูกค้า",
+      "ลูกค้าพิมพ์ชื่ออาคาร ชั้น และรหัสประตูแยกกันสามบรรทัด แต่เมื่อแสดงในย่อหน้าปกติข้อความอาจต่อกัน ก่อนเปลี่ยน CSS ให้ตรวจโหนดข้อความของย่อหน้า ควรมีอักขระขึ้นบรรทัดใหม่จริงสองตัว หากมีเพียงแบ็กสแลชตามด้วยตัว n ทั้งสองตัวจะปรากฏให้เห็นไม่ว่าจะตั้งค่าช่องว่างแบบใด",
+      "เมื่ออักขระขึ้นบรรทัดยังอยู่ ให้ใส่ `white-space: pre-line` ที่องค์ประกอบแสดงหมายเหตุ แทรกข้อมูลของลูกค้าเป็นข้อความได้เลย ไม่ต้องแปลงเป็น HTML เพื่อแสดงบรรทัดใหม่ ในตัวอย่าง ช่องว่างส่วนเกินหน้าเลขชั้นจะถูกรวม แต่ชื่ออาคารกับชั้นยังอยู่คนละบรรทัด",
+      "หากการเยื้องมีความหมาย ให้เปลี่ยนเป็น `pre-wrap` และตรวจช่องว่างที่เทมเพลตเติมรอบหมายเหตุ เพราะช่องว่างเหล่านั้นจะถูกเก็บไว้ด้วย"
+    ],
+    "css": ".delivery-note {\n  white-space: pre-line;\n  overflow-wrap: anywhere;\n}",
+    "html": "<p class=\"delivery-note\">Bay House\nFloor    3\nCode 271</p>",
+    "source": "https://www.w3.org/TR/css-text-3/#white-space-processing"
+  },
+  {
+    "id": "columns-in-logs",
+    "en": [
+      "Line up a tabbed log",
+      "A tab in a log jumps to the next tab stop. It can occupy a different amount of room on every line. If you choose a monospace font and `tab-size: 4`, a tab after a two-character code fills the next two cells. After a three-character code it fills only one. Both descriptions then begin in the fifth cell.",
+      "Use `pre` when an operator needs to scan those columns vertically. Limit the width of the viewer and let it scroll. With `pre-wrap`, a long message might wrap under a time stamp and make the next entry harder to identify.",
+      "Changing the tab size has no visible effect once the tabs have collapsed into ordinary spaces. Also check the actual characters in an exported log. Some utilities expand tabs into spaces when writing a file."
+    ],
+    "tw": [
+      "對齊記錄檔中的定位字元",
+      "記錄檔的定位字元會跳到下一個定位點，每行占用的空間可能不同。使用等寬字型並設定 `tab-size: 4` 時，兩個字元的代碼後面會補兩格，三個字元的代碼後面只補一格。兩行說明都從第五格開始。",
+      "若操作人員需要逐欄往下看，請用 `pre`。限制檢視區塊的寬度並允許捲動。若用 `pre-wrap`，長訊息折行後可能排到時間戳記下方，讓下一筆記錄難以辨識。",
+      "定位字元一旦被合併成一般空格，調整定位點距離就看不出效果。也請確認匯出的記錄檔實際有哪些字元，有些工具寫入檔案時會先把定位字元展開成空格。"
+    ],
+    "cn": [
+      "对齐日志中的制表符",
+      "日志中的制表符会跳到下一个制表位，每行占用的空间可能不同。使用等宽字体并设置 `tab-size: 4` 时，两个字符的代码后面会补两格，三个字符的代码后面只补一格。两行说明都从第五格开始。",
+      "如果操作人员需要逐列向下看，请用 `pre`。限制查看区域的宽度并允许滚动。使用 `pre-wrap` 时，长消息折行后可能排到时间戳下方，让下一条记录难以辨认。",
+      "制表符一旦被合并成普通空格，调整制表位的间距就看不出效果。也请确认导出的日志中实际有哪些字符，有些工具写入文件时会把制表符展开成空格。"
+    ],
+    "ja": [
+      "ログのタブ位置をそろえる",
+      "ログのタブは次のタブ位置まで進むので、行によって幅が変わります。等幅フォントで `tab-size: 4` にすると、2 文字のコードの後では 2 マス、3 文字なら 1 マス進みます。どちらの説明も 5 マス目から始まります。",
+      "担当者が列を縦に追って確認するときは `pre` を使います。表示領域の幅を制限し、スクロールできるようにします。`pre-wrap` では長いメッセージが時刻の下に折り返し、次の記録との区別が難しくなることがあります。",
+      "タブが普通の空白にまとめられた後では、タブ幅を変えても表示は変わりません。書き出されたログの文字も調べます。ファイルへの書き込み時にタブを空白に展開するツールもあります。"
+    ],
+    "ko": [
+      "탭이 있는 로그의 열 맞추기",
+      "로그의 탭은 다음 탭 위치까지 이동하므로 줄마다 차지하는 공간이 다를 수 있습니다. 고정폭 글꼴에 `tab-size: 4`를 지정하면 두 글자 코드 뒤의 탭은 두 칸, 세 글자 코드 뒤의 탭은 한 칸만 차지합니다. 두 줄 모두 다섯째 칸에서 설명이 시작됩니다.",
+      "운영자가 열을 세로로 훑어봐야 한다면 `pre`를 쓰세요. 표시 영역의 너비를 제한하고 스크롤을 허용합니다. `pre-wrap`에서는 긴 메시지가 타임스탬프 아래로 이어져 다음 기록을 구분하기 어려울 수 있습니다.",
+      "탭이 이미 일반 공백으로 합쳐졌다면 탭 크기를 바꿔도 차이가 없습니다. 내보낸 로그에 실제로 어떤 문자가 있는지도 확인하세요. 파일을 쓸 때 탭을 공백으로 변환하는 도구도 있습니다."
+    ],
+    "th": [
+      "จัดคอลัมน์ของบันทึกที่คั่นด้วยแท็บ",
+      "แท็บในบันทึกจะเลื่อนไปยังจุดหยุดแท็บถัดไป ระยะที่ใช้จึงต่างกันได้ในแต่ละบรรทัด หากใช้ฟอนต์ความกว้างคงที่และ `tab-size: 4` แท็บหลังรหัสสองตัวจะกินสองช่อง ส่วนแท็บหลังรหัสสามตัวจะกินเพียงช่องเดียว คำอธิบายทั้งสองบรรทัดจึงเริ่มที่ช่องห้า",
+      "ใช้ `pre` เมื่อต้องไล่อ่านคอลัมน์จากบนลงล่าง จำกัดความกว้างของพื้นที่แสดงผลแล้วเปิดให้เลื่อนได้ หากใช้ `pre-wrap` ข้อความยาวอาจตัดไปอยู่ใต้เวลาบันทึก ทำให้แยกรายการถัดไปได้ยาก",
+      "หากแท็บถูกรวมเป็นช่องว่างธรรมดาไปแล้ว การเปลี่ยนระยะแท็บจะไม่เห็นผล ตรวจอักขระจริงในบันทึกที่ส่งออกด้วย เครื่องมือบางตัวขยายแท็บเป็นช่องว่างตอนเขียนไฟล์"
+    ],
+    "css": ".log {\n  max-inline-size: 26ch;\n  overflow: auto;\n  white-space: pre;\n  font-family: monospace;\n  tab-size: 4;\n}",
+    "html": "<pre class=\"log\" tabindex=\"0\">OK&#9;Files copied\nERR&#9;The destination is full</pre>",
+    "source": "https://www.w3.org/TR/css-text-3/#tab-size-property"
+  },
+  {
+    "id": "trailing-spaces",
+    "en": [
+      "Count the blanks at the end of a line",
+      "An editor shows the word END followed by three ordinary spaces. The preview is only five monospace cells wide. Three letters plus three spaces need six cells, even though the final space has no ink. To see which row it occupies, select the text or compare the height of the two previews.",
+      "Under `pre-wrap`, trailing spaces can hang past the line edge, so all six characters may use just one line. Under `break-spaces`, the spaces consume measured width. The last space can start another line on its own. That extra row can look empty even though it contains data.",
+      "This distinction matters when reviewing changes to a plain text export. Apply the same line height, font and width to both previews before attributing a height difference to a change in the data."
+    ],
+    "tw": [
+      "計算行尾的空格",
+      "編輯器裡的 END 後面有三個一般空格，預覽區只有五個等寬字元的寬度。三個字母加三個空格共需六格，即使最後一格看不到筆畫也一樣。選取文字或比較兩個預覽區的高度，就能知道它落在哪一行。",
+      "使用 `pre-wrap` 時，行尾空格可以懸掛在行框外，六個字元可能只用一行。改用 `break-spaces`，空格會計入寬度，最後一個空格可以自己排到下一行。這一行看似空白，其實有資料。",
+      "核對純文字匯出結果的差異時，這點很重要。請先統一兩個預覽區的行高、字型和寬度，再判斷高度差是否來自資料變動。"
+    ],
+    "cn": [
+      "计算行尾的空格",
+      "编辑器中的 END 后面有三个普通空格，预览区只有五个等宽字符的宽度。三个字母加三个空格共需六格，即使最后一格看不到笔画也一样。选中文本或比较两个预览区的高度，就能知道它落在哪一行。",
+      "使用 `pre-wrap` 时，行尾空格可以悬挂在行框外，六个字符可能只用一行。改用 `break-spaces` 后，空格会计入宽度，最后一个空格可以独自排到下一行。这一行看似空白，其实有数据。",
+      "核对纯文本导出结果的差异时，这一点很重要。请先统一两个预览区的行高、字体和宽度，再判断高度差是否来自数据变化。"
+    ],
+    "ja": [
+      "行末の空白を数える",
+      "エディターで END の後ろに普通の空白を 3 個入れます。プレビューの幅は等幅フォントで 5 文字分です。最後の空白には線が見えなくても、英字 3 個と空白 3 個で 6 マス必要です。文字列を選択するか、二つのプレビューの高さを比べて最後の空白がどの行に入るか確認します。",
+      "`pre-wrap` では行末の空白が行の外にぶら下がり、6 文字が一行に残ることがあります。`break-spaces` では空白も幅に含めます。最後の空白だけが次の行に回ると、データはあっても空行に見えます。",
+      "プレーンテキストの出力を比較するときに大切な違いです。データの変化で高さが変わったと判断する前に、両方の行の高さ、フォント、幅をそろえます。"
+    ],
+    "ko": [
+      "줄 끝 공백 세기",
+      "편집기에서 END 뒤에 일반 공백 세 개를 넣습니다. 미리 보기 너비는 고정폭 글꼴 다섯 칸입니다. 마지막 공백은 획이 보이지 않아도 글자 세 개와 공백 세 개를 합치면 여섯 칸이 필요합니다. 텍스트를 선택하거나 두 미리 보기의 높이를 비교해 마지막 공백이 어느 줄에 놓였는지 확인하세요.",
+      "`pre-wrap`에서는 줄 끝 공백이 바깥으로 나가 여섯 글자가 한 줄에 남을 수 있습니다. `break-spaces`에서는 공백 너비도 계산합니다. 마지막 공백만 다음 줄로 넘어가면 데이터가 있는데도 빈 줄처럼 보입니다.",
+      "일반 텍스트로 내보낸 결과의 변경 사항을 검토할 때 중요한 차이입니다. 데이터가 바뀌어 높이가 달라졌다고 판단하기 전에 두 미리 보기의 줄 높이와 글꼴, 너비를 맞추세요."
+    ],
+    "th": [
+      "นับช่องว่างท้ายบรรทัด",
+      "ในตัวแก้ไขมีคำว่า END ตามด้วยช่องว่างธรรมดาสามช่อง แต่พื้นที่ตัวอย่างกว้างเพียงห้าช่องของฟอนต์ความกว้างคงที่ ตัวอักษรสามตัวกับช่องว่างสามช่องต้องใช้หกช่องแม้ช่องสุดท้ายจะไม่มีเส้นที่มองเห็น ลองเลือกข้อความหรือเทียบความสูงของตัวอย่างทั้งสองเพื่อดูว่าช่องสุดท้ายอยู่บรรทัดใด",
+      "เมื่อใช้ `pre-wrap` ช่องว่างท้ายบรรทัดอาจยื่นเกินขอบ ทำให้ทั้งหกตัวอยู่ในบรรทัดเดียวได้ ส่วน `break-spaces` จะนับความกว้างของช่องว่างด้วย ช่องสุดท้ายจึงอาจขึ้นบรรทัดใหม่ตามลำพัง บรรทัดนั้นดูว่างแม้มีข้อมูล",
+      "ความต่างนี้สำคัญเมื่อตรวจไฟล์ข้อความธรรมดาที่ส่งออก ให้กำหนดความสูงบรรทัด ฟอนต์ และความกว้างของทั้งสองตัวอย่างให้ตรงกันก่อนสรุปว่าความสูงต่างกันเพราะข้อมูลเปลี่ยน"
+    ],
+    "css": ".sample-line {\n  inline-size: 5ch;\n  font: 1rem/1.5 monospace;\n  outline: 1px solid currentColor;\n  white-space: pre-wrap;\n}\n\n.count-spaces {\n  white-space: break-spaces;\n}",
+    "html": "<p class=\"sample-line\">END&#32;&#32;&#32;</p>\n<p class=\"sample-line count-spaces\">END&#32;&#32;&#32;</p>",
+    "source": "https://www.w3.org/TR/css-text-3/#white-space-property"
+  },
+  {
+    "id": "small-labels",
+    "en": [
+      "Keep a price together in a wrapping row",
+      "A product name and a price have different requirements. The name can use a second line. A price like 48 EUR is easier to scan when the amount and currency stay together. Apply `nowrap` to the price alone. The row can still wrap between its children, so the price can move down as a unit.",
+      "If you set the rule on the row, both items inherit it. Try a card with `138px` of space. The price can still move to the next flex line, but the unbroken name can now stick out of the card. Inspect the computed value on the name and trace it to the nearest ancestor with a whitespace rule.",
+      "Test the longest price format you actually show. A currency code, grouping marks and an extra decimal place can turn a compact amount into the widest item in the row."
+    ],
+    "tw": [
+      "在可換行的列裡保留完整價格",
+      "商品名稱和價格的需求不同。名稱可以排到第二行。像 48 EUR 這樣的價格，金額和幣別排在一起比較容易掃讀。只在價格設定 `nowrap`。整列仍可在子項目之間換行，價格就能整組移到下方。",
+      "若把規則設在整列，兩個項目都會繼承。試試可用寬度為 `138px` 的卡片。價格仍能移到下一列，無法折行的商品名稱卻可能伸出卡片。請查看名稱的計算值，再往上找最近一個設定了空白處理方式的祖先元素。",
+      "請用實際會顯示的最長價格格式測試。加上幣別代碼、千分位分隔符號和多一位小數，原本簡短的金額可能變成整列最寬的項目。"
+    ],
+    "cn": [
+      "在可换行的行里保留完整价格",
+      "商品名称和价格的需求不同。名称可以排到第二行。像 48 EUR 这样的价格，金额和币种排在一起更方便浏览。只给价格设置 `nowrap`。整行仍可在子项之间换行，价格就能整体移到下方。",
+      "如果把规则设在整行上，两个项目都会继承。试试可用宽度为 `138px` 的卡片。价格仍能移到下一行，无法换行的商品名称却可能超出卡片。请查看名称的计算值，再向上找到最近一个设置了空白处理方式的祖先元素。",
+      "请用实际会显示的最长价格格式测试。加上币种代码、千位分隔符和多一位小数，原本简短的金额可能变成整行最宽的项目。"
+    ],
+    "ja": [
+      "折り返す行でも金額と通貨を離さない",
+      "商品名と価格では折り返したい位置が違います。商品名は 2 行になっても、48 EUR のような価格は金額と通貨が並んでいる方が見つけやすくなります。価格だけに `nowrap` を指定します。行は子要素の間で折り返せるため、価格全体がまとまって次の行に移れます。",
+      "行全体に指定すると両方の項目が継承します。カード内の幅を `138px` にしてみます。価格は次の行に移れても、折り返せない商品名はカードからはみ出すことがあります。商品名の計算値を見て、空白の扱いを指定した最も近い祖先を探します。",
+      "実際に表示する中で最も長い価格表記を試しましょう。通貨コード、桁区切り、小数部が一桁増えるだけで、短かった金額が行で一番幅を取ることもあります。"
+    ],
+    "ko": [
+      "줄이 바뀌어도 가격을 한 덩어리로 유지하기",
+      "상품명과 가격은 요구 사항이 다릅니다. 상품명은 두 줄로 보여 줄 수 있지만 48 EUR처럼 금액과 통화가 붙어 있어야 가격을 빠르게 읽기 쉽습니다. 가격에만 `nowrap`을 적용하세요. 행은 자식 항목 사이에서 줄을 바꿀 수 있어 가격 전체가 아래로 내려갈 수 있습니다.",
+      "행에 규칙을 주면 두 항목 모두 상속받습니다. 카드 안쪽 너비를 `138px`로 줄여 보세요. 가격은 다음 행으로 이동해도 줄을 바꿀 수 없는 상품명은 카드 밖으로 넘칠 수 있습니다. 상품명의 계산값을 확인하고 공백 처리 규칙이 있는 가장 가까운 상위 요소를 찾으세요.",
+      "실제로 표시하는 가장 긴 가격 형식으로 테스트하세요. 통화 코드와 자릿수 구분 기호가 붙고 소수 자릿수가 하나만 늘어도 짧던 금액이 행에서 가장 넓은 항목이 될 수 있습니다."
+    ],
+    "th": [
+      "เก็บราคาไว้ด้วยกันในแถวที่ขึ้นบรรทัดใหม่ได้",
+      "ชื่อสินค้ากับราคามีข้อกำหนดต่างกัน ชื่อสินค้ายาวสองบรรทัดได้ ส่วนราคาอย่าง 48 EUR จะอ่านง่ายเมื่อจำนวนเงินและสกุลเงินอยู่ด้วยกัน ให้ใช้ `nowrap` เฉพาะกับราคา แถวยังแบ่งบรรทัดระหว่างรายการลูกได้ ราคาจึงย้ายลงไปทั้งชุด",
+      "หากตั้งกฎที่แถว ทั้งสองรายการจะสืบทอดค่า ลองกำหนดพื้นที่ภายในการ์ดให้กว้าง `138px` ราคายังย้ายไปแถวถัดไปได้ แต่ชื่อสินค้าที่ตัดบรรทัดไม่ได้อาจล้นออกจากการ์ด ตรวจค่าที่คำนวณได้ของชื่อสินค้า แล้วย้อนดูองค์ประกอบชั้นนอกที่ใกล้ที่สุดซึ่งกำหนดกฎช่องว่าง",
+      "ทดสอบด้วยรูปแบบราคาที่ยาวที่สุดที่ต้องแสดงจริง รหัสสกุลเงิน เครื่องหมายคั่นหลัก และทศนิยมที่เพิ่มอีกหนึ่งตำแหน่งอาจทำให้จำนวนสั้น ๆ กลายเป็นรายการที่กว้างที่สุดในแถว"
+    ],
+    "css": ".product {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 0.5rem 1rem;\n  justify-content: space-between;\n}\n\n.price {\n  white-space: nowrap;\n}",
+    "html": "<div class=\"product\">\n  <span>Recycled paper travel journal</span>\n  <span class=\"price\">48 EUR</span>\n</div>"
+  },
+  {
+    "id": "long-reference",
+    "en": [
+      "Make room for a pasted reference",
+      "A support message might contain one very long reference number among ordinary sentences. The sentences wrap under `pre-wrap`, yet the reference can still extend beyond the box. Allowing soft wraps only helps where the text already offers a place to break.",
+      "For a narrow message pane, add `overflow-wrap: anywhere`. Try removing that declaration. The line starting with the reference should now extend past the edge. Then restore it and switch to `pre`. The reference overflows again because the browser needs permission to wrap before it can use those extra breaks.",
+      "This solution keeps the original character sequence in the text node. It is useful for identifiers that another person needs to copy into a search field."
+    ],
+    "tw": [
+      "讓貼上的編號在框內換行",
+      "客服訊息中可能夾著一串很長的案件編號。使用 `pre-wrap` 時，一般句子會折行，編號卻仍可能超出框外。即使允許自動折行，文字本身也得有可斷行的位置。",
+      "訊息窗格較窄時，加上 `overflow-wrap: anywhere`。試著移除這項宣告，編號那行就會超出邊緣。還原後再改用 `pre`，編號又會溢位。瀏覽器必須先獲准自動折行，才能使用新增的斷點。",
+      "這樣做會保留文字節點中原有的字元順序，方便讀者複製編號並貼進搜尋欄。"
+    ],
+    "cn": [
+      "让粘贴的编号在框内换行",
+      "客服消息里可能夹着一串很长的工单编号。使用 `pre-wrap` 时，普通句子会换行，编号却仍可能超出边框。即便允许自动换行，文字本身也得有能断开的位置。",
+      "消息面板较窄时，加上 `overflow-wrap: anywhere`。试着移除这条声明，编号所在的行会超出边缘。恢复声明后再改用 `pre`，编号又会溢出。浏览器必须先获准自动换行，才能使用新增的断行位置。",
+      "这样能保留文本节点中原有的字符序列，方便读者复制编号并粘贴到搜索框。"
+    ],
+    "ja": [
+      "貼り付けた受付番号を枠に収める",
+      "サポートのメッセージには長い受付番号が入ることがあります。`pre-wrap` を使うと文章は折り返せても、番号だけがはみ出すことがあります。折り返しを許可しても、文字列の中に行を分けられる位置が必要です。",
+      "狭いメッセージ欄には `overflow-wrap: anywhere` を追加します。この宣言を外すと、番号で始まる行が枠を越えます。宣言を戻してから `pre` に変えると、またはみ出します。追加の改行位置を使うには、自動折り返し自体が許可されている必要があります。",
+      "テキストノードの文字列はそのままなので、受け取った人が検索欄に番号をコピーするのに便利です。"
+    ],
+    "ko": [
+      "붙여 넣은 접수 번호를 상자 안에 표시하기",
+      "고객 지원 메시지에는 일반 문장 사이에 아주 긴 접수 번호가 들어갈 수 있습니다. `pre-wrap`을 적용하면 문장은 줄이 바뀌어도 번호가 상자를 벗어날 수 있습니다. 자동 줄바꿈을 허용해도 텍스트 안에 줄을 나눌 수 있는 지점이 필요합니다.",
+      "좁은 메시지 창에 `overflow-wrap: anywhere`를 추가합니다. 이 선언을 빼면 번호로 시작하는 줄이 가장자리를 벗어납니다. 선언을 되살리고 `pre`로 바꾸면 번호가 다시 넘칩니다. 자동 줄바꿈이 허용되어야 브라우저가 추가 지점을 쓸 수 있기 때문입니다.",
+      "텍스트 노드의 문자 배열은 그대로 유지되므로 메시지를 받은 사람이 번호를 검색창에 복사하기 좋습니다."
+    ],
+    "th": [
+      "จัดเลขอ้างอิงที่วางให้พอดีกรอบ",
+      "ข้อความจากฝ่ายช่วยเหลืออาจมีเลขอ้างอิงยาวมากแทรกอยู่ระหว่างประโยคทั่วไป เมื่อใช้ `pre-wrap` ประโยคจะตัดบรรทัดได้ แต่เลขอ้างอิงยังอาจล้นกรอบ แม้จะอนุญาตให้ตัดบรรทัดอัตโนมัติ ตัวข้อความก็ต้องมีตำแหน่งที่ตัดได้ด้วย",
+      "ถ้าช่องข้อความแคบ ให้เพิ่ม `overflow-wrap: anywhere` ลองเอาการประกาศนี้ออก บรรทัดที่ขึ้นต้นด้วยเลขอ้างอิงจะล้นขอบ ใส่กลับแล้วเปลี่ยนเป็น `pre` เลขจะล้นอีกครั้ง เพราะเบราว์เซอร์ต้องได้รับอนุญาตให้ตัดบรรทัดอัตโนมัติก่อนจึงจะใช้จุดตัดที่เพิ่มมาได้",
+      "วิธีนี้เก็บลำดับอักขระเดิมในโหนดข้อความไว้ จึงสะดวกสำหรับผู้รับที่ต้องคัดลอกเลขไปใส่ในช่องค้นหา"
+    ],
+    "css": ".message {\n  inline-size: 16ch;\n  font-family: monospace;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}",
+    "html": "<p class=\"message\">Reference\n7362994100783571104536</p>",
+    "source": "https://www.w3.org/TR/css-text-3/#overflow-wrap-property"
+  },
+  {
+    "id": "wrapping-only",
+    "en": [
+      "Change wrapping without losing indentation",
+      "A code viewer often has a toggle for wrapping long lines. Its initial `white-space: pre` preserves spaces. Switching to `normal` would let the text wrap, but it would also flatten the indentation. Toggle between `pre` and `pre-wrap` to keep the formatting in both views.",
+      "The newer longhands let you inspect the two choices separately. Look for `white-space-collapse: preserve` and `text-wrap-mode: nowrap` on the unwrapped viewer. Change only the second to `wrap` and verify that the spaces are still there. A winning `white-space` shorthand can set both choices again. When the indentation disappears, inspect the order and priority of the declarations affecting that element."
+    ],
+    "tw": [
+      "只切換折行，保留縮排",
+      "程式碼檢視器常提供長行自動折行的開關。初始設定 `white-space: pre` 會保留空格。改成 `normal` 可以自動折行，縮排卻也跟著消失。改在 `pre` 與 `pre-wrap` 之間切換，兩種檢視方式都能保留格式。",
+      "較新的個別屬性讓你分開檢查這兩項設定。在尚未啟用折行的檢視器上找出 `white-space-collapse: preserve` 和 `text-wrap-mode: nowrap`。只把後者改成 `wrap`，確認空格還在。若 `white-space` 簡寫在階層串接中勝出，兩個設定都會被重新指定。縮排消失時，請檢查套用到該元素的宣告順序與優先順序。"
+    ],
+    "cn": [
+      "只切换换行，保留缩进",
+      "代码查看器常提供长行自动换行开关。初始设置 `white-space: pre` 会保留空格。改成 `normal` 可以自动换行，但缩进也会消失。在 `pre` 和 `pre-wrap` 之间切换，两种视图就都能保留格式。",
+      "较新的长写属性让你分别检查这两项设置。在未开启换行的查看器上找出 `white-space-collapse: preserve` 和 `text-wrap-mode: nowrap`。只把后者改为 `wrap`，确认空格还在。若 `white-space` 简写在层叠中胜出，两项设置都会被重新指定。缩进消失时，请检查作用在该元素上的声明顺序和优先级。"
+    ],
+    "ja": [
+      "字下げを残して折り返しを切り替える",
+      "コードビューアには長い行を折り返すスイッチがよくあります。初期設定の `white-space: pre` は空白を保ちます。`normal` にすると折り返せますが、字下げも消えます。`pre` と `pre-wrap` を切り替えれば、どちらの表示でも書式を保てます。",
+      "新しい個別プロパティでは、この二つの設定を別々に確認できます。折り返しを無効にしたビューアで `white-space-collapse: preserve` と `text-wrap-mode: nowrap` を確認します。後者だけを `wrap` に変えて空白が残るか見てください。カスケードで `white-space` 一括指定が優先されると両方が設定し直されます。字下げが消えたら、その要素に対する宣言の順序と優先順位を確認します。"
+    ],
+    "ko": [
+      "들여쓰기를 유지한 채 줄바꿈 전환하기",
+      "코드 뷰어에는 긴 줄을 자동으로 바꾸는 스위치가 있습니다. 초기 설정인 `white-space: pre`는 공백을 보존합니다. `normal`로 바꾸면 줄은 바뀌지만 들여쓰기도 사라집니다. `pre`와 `pre-wrap` 사이를 전환하면 양쪽 보기에서 서식이 유지됩니다.",
+      "새로운 개별 속성으로 두 설정을 따로 확인할 수 있습니다. 자동 줄바꿈을 끈 뷰어에서 `white-space-collapse: preserve`와 `text-wrap-mode: nowrap`을 찾습니다. 뒤의 값만 `wrap`으로 바꾸고 공백이 남는지 봅니다. 캐스케이드에서 `white-space` 단축 속성이 우선하면 두 설정 모두 다시 지정됩니다. 들여쓰기가 사라지면 해당 요소에 적용된 선언의 순서와 우선순위를 확인하세요."
+    ],
+    "th": [
+      "สลับการตัดบรรทัดโดยคงระยะเยื้องไว้",
+      "โปรแกรมดูโค้ดมักมีสวิตช์เปิดปิดการตัดบรรทัดยาว ค่าเริ่มต้นที่ตั้งเป็น `white-space: pre` จะเก็บช่องว่างไว้ หากเปลี่ยนเป็น `normal` ข้อความจะตัดบรรทัดได้แต่ระยะเยื้องจะหายไป สลับระหว่าง `pre` กับ `pre-wrap` เพื่อรักษารูปแบบไว้ในทั้งสองมุมมอง",
+      "พร็อพเพอร์ตีแบบแยกที่เพิ่มมาใหม่ช่วยให้ตรวจสองตัวเลือกนี้ต่างหากได้ ตรวจว่าโปรแกรมดูโค้ดที่ปิดการตัดบรรทัดใช้ `white-space-collapse: preserve` และ `text-wrap-mode: nowrap` เปลี่ยนเฉพาะตัวหลังเป็น `wrap` แล้วดูว่าช่องว่างยังอยู่หรือไม่ เมื่อรูปย่อ `white-space` ชนะในคาสเคด ทั้งสองค่าจะถูกกำหนดใหม่ หากระยะเยื้องหายไป ให้ตรวจลำดับและความสำคัญของการประกาศที่มีผลกับองค์ประกอบนั้น"
+    ],
+    "source": "https://www.w3.org/TR/css-text-4/#white-space-property"
+  },
+  {
+    "id": "source-language",
+    "en": [
+      "What happens between translated phrases?",
+      "Line feeds added to make source files easy to read can affect the published sentence. In English a collapsed line break between two words usually leaves a space. In scripts where words are written together, a browser may remove the break without leaving a space. Do not rely on a line feed in a template to join two parts of a translated phrase. Give the translator the entire phrase, including the intended separators.",
+      "A nonbreaking space such as `U+00A0` survives ordinary whitespace collapsing. It can keep a number next to its unit in a longer sentence. Use it sparingly. A whole paragraph joined by these characters may have no convenient place to wrap, even with `white-space: normal`."
+    ],
+    "tw": [
+      "翻譯後兩段文字之間會留下什麼？",
+      "為方便閱讀原始碼而加的換行，可能影響發布後的句子。英文單字之間的換行合併後通常會留下一個空格。在詞與詞緊接的文字系統中，瀏覽器可能直接移除換行，不留空格。串接譯文時，避免依賴範本中的換行。請把完整片語連同預期的分隔字元一起交給譯者。",
+      "像 `U+00A0` 這樣的不換行空格會在合併一般空白時保留下來，可讓長句中的數字與單位緊鄰。請適量使用。整段都用這種字元連起來時，即使設定 `white-space: normal`，也可能找不到合適的折行位置。"
+    ],
+    "cn": [
+      "翻译后两段文字之间会留下什么？",
+      "为方便阅读源代码而添加的换行，可能影响发布后的句子。英文单词之间的换行合并后通常会留下一个空格。在词与词紧挨着的书写系统中，浏览器可能直接移除换行，不留空格。拼接译文时，避免依赖模板中的换行。请把整个短语连同预期的分隔字符一起交给译者。",
+      "像 `U+00A0` 这样的不换行空格会在合并普通空白时保留下来，可让长句中的数字与单位紧挨着。请适量使用。整段都用这种字符连接时，即使设置 `white-space: normal`，也可能找不到合适的换行位置。"
+    ],
+    "ja": [
+      "翻訳した文の区切りを保つ",
+      "ソースを読みやすくするための改行が、公開後の文に影響する場合があります。英単語の間の改行は、空白をまとめたあとに通常一つのスペースになります。単語を続けて書く文字体系では、ブラウザーがスペースを残さず改行を取り除くこともあります。翻訳した文をつなぐ際にはテンプレートの改行に頼らず、必要な区切り文字も含めてまとまった句を翻訳者に渡しましょう。",
+      "`U+00A0` のような改行しないスペースは、通常の空白をまとめたあとも残ります。長い文の中で数値と単位を一緒に表示したいときに使えます。ただし段落全体をこの文字でつないでしまうと、`white-space: normal` でも適切な折り返し位置がなくなる場合があります。"
+    ],
+    "ko": [
+      "번역된 문구 사이의 간격 유지하기",
+      "소스 파일을 읽기 쉽게 넣은 줄바꿈이 실제로 보이는 문장에 영향을 줄 수 있습니다. 영어 단어 사이의 줄바꿈은 보통 공백 하나로 합쳐집니다. 단어 사이를 띄지 않는 문자 체계에서는 브라우저가 공백을 남기지 않고 줄바꿈을 없애기도 합니다. 번역된 문구를 합칠 때 템플릿의 줄바꿈에 의존하지 말고 원하는 구분 문자까지 포함한 문구 전체를 번역자에게 전달하세요.",
+      "`U+00A0` 같은 줄바꿈 방지 공백은 일반 공백을 합쳐도 남습니다. 긴 문장에서 숫자와 단위를 함께 표시할 때 유용합니다. 다만 문단 전체를 이 문자로 연결하면 `white-space: normal`을 설정해도 줄을 바꿀 적당한 지점이 없을 수 있습니다."
+    ],
+    "th": [
+      "รักษาระยะระหว่างวลีที่แปล",
+      "การขึ้นบรรทัดใหม่เพื่อให้อ่านไฟล์ต้นฉบับง่ายอาจส่งผลต่อประโยคที่เผยแพร่ ในภาษาอังกฤษ เมื่อยุบการขึ้นบรรทัดระหว่างคำสองคำ มักเหลือช่องว่างหนึ่งช่อง ในระบบการเขียนที่เขียนคำติดกัน เบราว์เซอร์อาจลบการขึ้นบรรทัดโดยไม่เหลือช่องว่าง อย่าอาศัยการขึ้นบรรทัดในเทมเพลตเพื่อเชื่อมข้อความที่แปลแยกกัน ส่งวลีทั้งวลีพร้อมตัวคั่นที่ต้องการให้ผู้แปล",
+      "ช่องว่างที่ไม่ให้ตัดบรรทัด เช่น `U+00A0` จะยังอยู่เมื่อยุบช่องว่างทั่วไป ใช้เพื่อให้ตัวเลขกับหน่วยอยู่ด้วยกันในประโยคยาวได้ แต่ควรใช้เท่าที่จำเป็น ถ้าเชื่อมทั้งย่อหน้าด้วยอักขระนี้ แม้ตั้ง `white-space: normal` ก็อาจไม่มีจุดที่เหมาะจะตัดบรรทัด"
+    ],
+    "source": "https://www.w3.org/TR/css-text-3/#white-space-phase-1"
+  }
+]

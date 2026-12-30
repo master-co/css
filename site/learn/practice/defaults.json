@@ -8,7 +8,8 @@
     "classes": "(display:revert)",
     "values": [
       "unset",
-      "revert"
+      "revert",
+      "initial"
     ],
     "html": "A <div class=\"sample\">B</div> C",
     "css": "div { padding:4px; background:#d2ebff; color:#185082; } body { line-height:2; }",
@@ -28,32 +29,32 @@
     },
     "en": [
       "For a non-inherited property like display, unset selects the initial value. Revert lets a lower origin, such as the browser stylesheet, supply the value.",
-      "B starts inline between A and C. Switch to revert. The browser’s rule for div puts B on a new line and pushes C below it.",
+      "Switch from unset to revert and watch B push C down to a third line. Select initial. B returns between A and C, even though its element is a div.",
       "Replace div with span and compare again. Revert depends on the element. Initial always selects the property’s defined starting value."
     ],
     "tw": [
       "display 預設不繼承，所以 unset 會採用初始值。revert 則讓較低優先的來源決定，例如瀏覽器的樣式表。",
-      "B 原本和 A、C 排在同一行。切換成 revert，瀏覽器對 div 的規則使 B 獨占一行，C 也會往下移。",
+      "從 unset 切到 revert，看看 B 如何把 C 推到第三行。再選 initial，B 雖然是 div，還是會回到 A 和 C 之間。",
       "把 div 換成 span 再比較。revert 的結果會隨元素改變。initial 一律取該屬性定義的初始值。"
     ],
     "cn": [
       "display 默认不继承，因此 unset 采用初始值。revert 会让优先级较低的来源决定，例如浏览器样式表。",
-      "B 起初和 A、C 在同一行。切换到 revert，浏览器给 div 的规则让 B 独占一行，把 C 推到下一行。",
+      "从 unset 切换到 revert，看看 B 如何把 C 推到第三行。再选 initial，B 虽然是 div，还是会回到 A 和 C 之间。",
       "把 div 换成 span 再比较。revert 的结果与元素有关。initial 始终采用属性定义的初始值。"
     ],
     "ja": [
       "display のように継承しないプロパティに unset を指定すると初期値になります。revert はブラウザーのスタイルシートなど、優先順位の低い出所に戻します。",
-      "最初は A と C の間に B が並びます。revert にするとブラウザーの div 用の規則が働き、B が独立した行に移って C が下がります。",
+      "unset から revert にすると B が C を 3 行目に押し下げます。initial を選ぶと、B は div 要素のまま A と C の間に戻ります。",
       "div を span に替えて比べてください。revert の結果は要素によって変わります。initial は常にプロパティの初期値を選びます。"
     ],
     "ko": [
       "display처럼 상속되지 않는 속성에 unset을 쓰면 초깃값이 적용됩니다. revert는 브라우저 스타일시트처럼 우선순위가 낮은 출처로 되돌립니다.",
-      "처음에는 B가 A와 C 사이에 놓입니다. revert를 선택하면 브라우저의 div 규칙이 적용되어 B가 한 줄을 차지하고 C는 아래로 밀립니다.",
+      "unset에서 revert로 바꾸면 B가 C를 셋째 줄로 밀어냅니다. initial을 선택하면 B는 div인 채로 다시 A와 C 사이에 들어갑니다.",
       "div를 span으로 바꿔 보세요. revert의 결과는 요소에 따라 달라집니다. initial은 항상 속성에 정의된 초깃값을 선택합니다."
     ],
     "th": [
       "เมื่อพร็อพเพอร์ตีไม่สืบทอดค่า เช่น display การใช้ unset จะได้ค่าเริ่มต้น ส่วน revert จะกลับไปใช้ค่าจากแหล่งที่มีลำดับต่ำกว่า เช่น สไตล์ชีตของเบราว์เซอร์",
-      "ตอนแรก B อยู่ระหว่าง A กับ C ในบรรทัดเดียวกัน ลองเลือก revert กฎของเบราว์เซอร์สำหรับ div ทำให้ B ขึ้นบรรทัดใหม่และดัน C ลงไปอีกบรรทัด",
+      "เปลี่ยนจาก unset เป็น revert แล้วดู B ดัน C ลงไปบรรทัดที่สาม จากนั้นเลือก initial แม้ B จะเป็น div ก็จะกลับมาอยู่ระหว่าง A กับ C",
       "เปลี่ยน div เป็น span แล้วเปรียบเทียบอีกครั้ง ผลของ revert ขึ้นกับองค์ประกอบ ส่วน initial ใช้ค่าเริ่มต้นตามนิยามของพร็อพเพอร์ตีเสมอ"
     ]
   },
@@ -128,49 +129,51 @@
       "var(--ink,teal)"
     ],
     "html": "<section><b class=\"sample\">A</b></section><section><b class=\"sample\">B</b></section>",
-    "css": "section { background:#eef6fd; padding:8px; font-size:28px; } section:first-child { --ink:purple; }",
+    "css": "section { background:#eef4fb; color:#233753; padding:10px 16px; margin-block:8px; border-radius:10px; } b { font:600 28px system-ui; } section:first-child { --ink:purple; }",
     "related": [
       "variable-invalid-value",
+      "cascade-order",
       "inheritance",
-      "color"
+      "color",
+      "initial-unset-revert"
     ],
     "source": "https://drafts.csswg.org/css-variables-1/#using-variables",
     "title": {
       "en": "When does var() use its fallback?",
-      "tw": "var() 何時會使用備用值？",
+      "tw": "var() 何時會使用備援值？",
       "cn": "var() 何时使用回退值？",
-      "ja": "var() が代替値を使う条件",
-      "ko": "var()가 대체 값을 쓰는 조건",
+      "ja": "var() がフォールバック値を使う条件",
+      "ko": "var()가 폴백 값을 쓰는 조건",
       "th": "var() จะใช้ค่าสำรองเมื่อใด"
     },
     "en": [
-      "A fallback supplies a value when the referenced custom property is missing or guaranteed invalid. The lookup happens on the element using var().",
-      "Select the second value. A inherits --ink from its section and turns purple. B lives in a different section and uses teal.",
+      "If an unregistered CSS variable is missing, `var()` uses the fallback. A variable that exists but holds the wrong kind of value can still be substituted.",
+      "Choose the second option to apply `var(--ink,teal)`. A inherits `--ink` from the first section and uses `purple`. B has no `--ink` here, so its color becomes `teal`. The readout marks the missing variable with ∅. Compare the two RGB readings.",
       "Defining --ink as 12px still gives var() a value. The color declaration becomes invalid after substitution. A fallback cannot validate the resulting color."
     ],
     "tw": [
-      "當自訂屬性不存在或處於保證無效的狀態時，var() 才會用備用值。瀏覽器在使用 var() 的元素上查找。",
-      "選第二個值。A 從自己的 section 繼承 --ink，變成紫色。B 在另一個 section 裡，會採用 teal。",
-      "若把 --ink 設為 12px，var() 仍然找得到值。代入後 color 宣告才失效，備用值無法驗證顏色。"
+      "找不到未註冊的 CSS 變數時，`var()` 會使用備援值。變數若已經有值，即使型別不合，也可能直接代入。",
+      "選擇第二個選項，套用 `var(--ink,teal)`。A 從第一個區塊繼承 `--ink`，因此使用 `purple`。B 沒有 `--ink`，所以顏色變成 `teal`。畫面以 ∅ 表示缺少變數。比對兩列的 RGB 數值。",
+      "若把 --ink 設為 12px，var() 仍然找得到值。代入後 color 宣告才失效，備援值無法驗證顏色。"
     ],
     "cn": [
-      "自定义属性不存在或处于保证无效的状态时，var() 才会使用回退值。浏览器在使用 var() 的元素上查找。",
-      "选择第二个值。A 从自己的 section 继承 --ink，变为紫色。B 在另一个 section 里，使用 teal。",
+      "找不到未注册的 CSS 变量时，`var()` 会使用回退值。变量已有值时，即使类型不合，也可能直接代入。",
+      "选择第二个选项，应用 `var(--ink,teal)`。A 从第一个区块继承 `--ink`，因此使用 `purple`。B 没有 `--ink`，所以颜色变成 `teal`。画面用 ∅ 表示缺少变量。对比两行的 RGB 数值。",
       "如果把 --ink 设为 12px，var() 仍会找到值。替换后 color 声明才失效，回退值无法验证颜色。"
     ],
     "ja": [
-      "参照先のカスタムプロパティが未定義か、無効であることが保証された値のときに代替値が使われます。検索は var() を使う要素で行われます。",
-      "二つ目の値を選ぶと A は親の section から --ink を継承して紫になります。別の section にある B は teal を使います。",
-      "--ink を 12px にしても値は存在します。置換後に color 宣言が無効になるため、代替値では色の妥当性を検査できません。"
+      "未登録の CSS 変数が見つからない場合、`var()` はフォールバック値を使います。値があれば型が合わなくても代入されることがあります。",
+      "二つ目の選択肢で `var(--ink,teal)` を適用します。A は最初のセクションから `--ink` を継承し、`purple` になります。B には `--ink` がないため `teal` になります。∅ は変数が未定義であることを示します。二つの RGB 値を比べてください。",
+      "--ink を 12px にしても値は存在します。置換後に color 宣言が無効になるため、フォールバック値では色の妥当性を検査できません。"
     ],
     "ko": [
-      "참조한 사용자 지정 속성이 없거나 무효가 보장된 값이면 대체 값을 씁니다. var()를 쓰는 요소에서 값을 찾습니다.",
-      "두 번째 값을 선택하세요. A는 부모 section에서 --ink를 상속해 보라색이 됩니다. 다른 section에 있는 B는 teal을 씁니다.",
-      "--ink를 12px로 정의해도 var()는 값을 찾습니다. 치환 후에야 color 선언이 무효가 됩니다. 대체 값은 색상의 유효성을 검사하지 않습니다."
+      "등록되지 않은 CSS 변수를 찾을 수 없으면 `var()`는 폴백 값을 사용합니다. 값이 있다면 타입이 맞지 않아도 그대로 들어갈 수 있습니다.",
+      "두 번째 항목을 선택해 `var(--ink,teal)`을 적용하세요. A는 첫 구역에서 `--ink`를 상속해 `purple`을 사용합니다. B에는 `--ink`가 없어 색이 `teal`이 됩니다. ∅는 변수가 없다는 표시입니다. 두 줄의 RGB 값을 비교하세요.",
+      "--ink를 12px로 정의해도 var()는 값을 찾습니다. 치환 후에야 color 선언이 무효가 됩니다. 폴백 값은 색상의 유효성을 검사하지 않습니다."
     ],
     "th": [
-      "เมื่อไม่มีคัสตอมพร็อพเพอร์ตีที่อ้างถึงหรือค่านั้นถูกกำหนดให้ไม่ถูกต้องแน่นอน var() จะใช้ค่าสำรอง เบราว์เซอร์ค้นหาค่าที่องค์ประกอบซึ่งใช้ var()",
-      "เลือกค่าที่สอง A สืบทอด --ink จาก section ของตัวเองจึงเป็นสีม่วง ส่วน B อยู่ในอีก section จึงใช้สี teal",
+      "ถ้าไม่พบตัวแปร CSS ที่ไม่ได้ลงทะเบียน `var()` จะใช้ค่าสำรอง แต่ถ้าตัวแปรมีค่าแล้ว แม้ชนิดจะไม่ตรง ค่านั้นก็อาจถูกนำไปแทน",
+      "เลือกตัวเลือกที่สองเพื่อใช้ `var(--ink,teal)` ตัว A สืบทอด `--ink` จากส่วนแรกจึงใช้สี `purple` ส่วน B ไม่มี `--ink` จึงใช้สี `teal` เครื่องหมาย ∅ บอกว่าไม่มีตัวแปรนี้ ลองเทียบค่า RGB ทั้งสองแถว",
       "แม้กำหนด --ink เป็น 12px แต่ var() ยังหาค่าเจอ การประกาศ color จะผิดไวยากรณ์หลังแทนค่าแล้ว ค่าสำรองจึงตรวจสอบความถูกต้องของสีไม่ได้"
     ]
   }

@@ -1,0 +1,123 @@
+[
+  {
+    "id": "pick-a-pattern",
+    "keys": [
+      "solid",
+      "dashed",
+      "dotted",
+      "double",
+      "none"
+    ],
+    "en": [
+      "Compare line patterns",
+      "Draw one continuous band. This is a useful control when testing whether the line is missing or gaps in the pattern are making it hard to see.",
+      "Draw a sequence of dashes. The browser adjusts the pattern to the available length. Inspect short sides separately because they may show only a few segments.",
+      "Use a series of dots. At small sizes the dots and gaps can merge visually, especially along a tight curve.",
+      "Fit two lines and the intervening gap inside the specified width. With 3px available, there is room for two 1px lines and a 1px gap. At 1px a double line can look solid.",
+      "Remove the line and its occupied width. With `box-sizing: content-box` in this example, the plus sign’s box shrinks from 150px to 144px across. The 3px width declaration remains ready for the next visible style."
+    ],
+    "tw": [
+      "比較線條樣式",
+      "畫出連續的色帶。若分不清是線條消失了，還是圖案中的空隙讓它難以辨識，可以先換成實線對照。",
+      "畫出一連串短線。瀏覽器會依照可用長度調整圖案。短邊可能只排得下幾段，要另外檢查。",
+      "畫出一排圓點。尺寸較小時，圓點和空隙可能在視覺上連成一片，尤其是轉彎很急的地方。",
+      "在指定的寬度內容納兩條線和中間的空隙。3px 足以放下兩條 1px 的線和 1px 的空隙。寬度只有 1px 時，雙線可能看起來像實線。",
+      "移除線條和占用的寬度。範例採用 `box-sizing: content-box`，加號的盒子從 150px 縮為 144px。3px 的寬度宣告仍然保留，下次換成可見的樣式時就會用到。"
+    ],
+    "cn": [
+      "比较线条样式",
+      "画出连续的色带。若分不清是线条消失了，还是图案中的空隙让它难以辨认，可以先换成实线对照。",
+      "画出一连串短线。浏览器会根据可用长度调整图案。短边可能只排得下几段，要单独检查。",
+      "画出一排圆点。尺寸较小时，圆点和空隙可能在视觉上连成一片，特别是在急弯处。",
+      "在指定宽度内容纳两条线和中间的空隙。3px 足以放下两条 1px 的线和 1px 的空隙。宽度只有 1px 时，双线可能看起来像实线。",
+      "移除线条和占用的宽度。示例采用 `box-sizing: content-box`，加号的盒子从 150px 缩为 144px。3px 的宽度声明仍然保留，下次换成可见的样式时就会用到。"
+    ],
+    "ja": [
+      "線のパターンを比べる",
+      "連続した帯を描きます。線が消えたのか、模様の隙間で見えにくいだけなのかを調べる基準になります。",
+      "短い線を連ねます。ブラウザーが長さに合わせて模様を調整します。短い辺は数本しか入らないこともあるため個別に確認します。",
+      "点を並べます。小さいと点と隙間がつながって見えることがあり、特に急なカーブで目立ちます。",
+      "指定した太さの中に 2 本の線とその隙間を収めます。3px なら 1px の線 2 本と 1px の隙間が入ります。太さが 1px では二重線も実線に見えることがあります。",
+      "線とその幅を取り除きます。例では `box-sizing: content-box` なので、プラス記号のボックスは幅 150px から 144px に縮みます。3px の太さの宣言は残り、次に線が見えるスタイルに変えたときに使われます。"
+    ],
+    "ko": [
+      "선 무늬 비교하기",
+      "끊기지 않는 띠를 그립니다. 선이 사라졌는지 무늬의 간격 때문에 보기 어려운지 확인할 때 비교 기준으로 쓰기 좋습니다.",
+      "짧은 선을 이어 그립니다. 브라우저가 사용할 수 있는 길이에 맞게 무늬를 조정합니다. 짧은 변에는 몇 조각만 들어갈 수 있으니 따로 확인하세요.",
+      "점을 나란히 그립니다. 크기가 작으면 점과 간격이 이어져 보일 수 있습니다. 특히 곡선이 급할 때 그렇습니다.",
+      "지정한 너비 안에 선 두 개와 사이 간격을 넣습니다. 3px이면 1px 선 두 개와 1px 간격이 들어갑니다. 너비가 1px이면 이중선도 실선처럼 보일 수 있습니다.",
+      "선과 그 선이 차지한 너비를 제거합니다. 예제에서는 `box-sizing: content-box`를 사용하므로 더하기 기호 상자의 너비가 150px에서 144px로 줄어듭니다. 3px 너비 선언은 남아서 다음에 보이는 스타일로 바뀌면 다시 사용됩니다."
+    ],
+    "th": [
+      "เปรียบเทียบลวดลายเส้น",
+      "วาดแถบต่อเนื่อง ใช้เป็นตัวเทียบเพื่อตรวจว่าเส้นหายไปจริงหรือมองยากเพราะช่องว่างในลาย",
+      "วาดขีดสั้นต่อกัน เบราว์เซอร์ปรับลายตามความยาวที่มี ควรตรวจด้านสั้นแยกด้วยเพราะอาจเห็นเพียงไม่กี่ขีด",
+      "วาดจุดเรียงกัน เมื่อขนาดเล็ก จุดกับช่องว่างอาจดูกลืนกัน โดยเฉพาะบริเวณโค้งแคบ",
+      "ใส่เส้นสองเส้นและช่องว่างตรงกลางภายในความกว้างที่กำหนด ที่ 3px มีที่พอสำหรับเส้น 1px สองเส้นและช่องว่าง 1px ถ้ากว้างเพียง 1px เส้นคู่อาจดูเหมือนเส้นทึบ",
+      "เอาเส้นและความกว้างที่ใช้ไปออก ตัวอย่างใช้ `box-sizing: content-box` กล่องเครื่องหมายบวกจึงหดจาก 150px เหลือ 144px การประกาศความกว้าง 3px ยังอยู่และจะใช้เมื่อเลือกรูปแบบที่มองเห็นได้อีกครั้ง"
+    ]
+  },
+  {
+    "id": "perforated-ticket",
+    "en": [
+      "Mark a tear line on a ticket",
+      "Use `border-style: solid solid dashed` on the ticket stub. The first value sets the top, the second both verticals, the third the bottom. Put the perforation on just one of the adjoining pieces so a second line cannot crowd the dashes.",
+      "Change the width of the ticket. The dashes may shift, but the solid rails remain aligned because both pieces keep the same side widths. With different styles on adjacent sides, the precise join at the corner can vary by browser."
+    ],
+    "tw": [
+      "在票根標出撕取線",
+      "把票根設為 `border-style: solid solid dashed`。第一個值設定上邊，第二個設定左右兩邊，第三個設定下邊。相接的兩片只讓其中一片畫撕取線，避免多一條線擠在虛線旁。",
+      "調整票券寬度。虛線的位置可能改變，兩片的側邊寬度相同，所以實線仍然對齊。相鄰兩邊使用不同樣式時，各瀏覽器在角落的銜接細節可能不同。"
+    ],
+    "cn": [
+      "在票根上标出撕取线",
+      "把票根设为 `border-style: solid solid dashed`。第一个值设置上边，第二个设置左右两边，第三个设置下边。相接的两片只让其中一片画撕取线，避免多一条线挤在虚线旁。",
+      "调整票券宽度。虚线的位置可能改变，两片的侧边宽度相同，所以实线仍然对齐。相邻两边使用不同样式时，各浏览器在角落的衔接细节可能不同。"
+    ],
+    "ja": [
+      "チケットに切り取り線を付ける",
+      "半券に `border-style: solid solid dashed` を指定します。最初が上辺、次が左右、最後が下辺です。接する 2 枚の片方だけに切り取り線を付け、破線のすぐそばにもう 1 本の線が並ばないようにします。",
+      "チケットの幅を変えてみます。破線の位置が動いても、両方の側面が同じ太さなので実線は揃います。隣り合う辺のスタイルが異なる場合、角のつなぎ方はブラウザーによって違うことがあります。"
+    ],
+    "ko": [
+      "티켓에 절취선 표시하기",
+      "티켓 윗부분에 `border-style: solid solid dashed`를 사용합니다. 첫 값은 위쪽, 두 번째는 양옆, 세 번째는 아래쪽을 정합니다. 맞닿은 두 조각 중 하나에만 절취선을 그려 파선 바로 옆에 다른 선이 붙지 않게 하세요.",
+      "티켓 너비를 바꿔 보세요. 파선 위치는 바뀔 수 있지만 두 조각의 옆선 너비가 같아서 실선은 계속 맞아떨어집니다. 인접한 두 변의 스타일이 다르면 모서리에서 이어지는 세부 모양은 브라우저마다 다를 수 있습니다."
+    ],
+    "th": [
+      "ทำแนวฉีกบนตั๋ว",
+      "กำหนด `border-style: solid solid dashed` บนต้นขั้วตั๋ว ค่าแรกกำหนดด้านบน ค่าที่สองกำหนดซ้ายขวา ค่าที่สามกำหนดด้านล่าง ใส่แนวฉีกไว้บนชิ้นใดชิ้นหนึ่งที่ต่อกันเพื่อไม่ให้มีอีกเส้นมาเบียดเส้นประ",
+      "ลองปรับความกว้างตั๋ว ตำแหน่งขีดประอาจเปลี่ยน แต่เส้นทึบยังตรงกันเพราะขอบข้างของทั้งสองชิ้นกว้างเท่ากัน หากใช้รูปแบบต่างกันในด้านที่ติดกัน รายละเอียดรอยต่อที่มุมอาจต่างกันตามเบราว์เซอร์"
+    ],
+    "css": ".ticket > div {\n  border: 2px solid #42718a;\n  padding: .75rem;\n}\n\n.ticket > .stub {\n  border-style: solid solid dashed;\n}\n\n.ticket > .seat {\n  border-top-style: none;\n}",
+    "html": "<div class=\"ticket\">\n  <div class=\"stub\">AX 107</div>\n  <div class=\"seat\">14C</div>\n</div>"
+  },
+  {
+    "id": "hidden-or-none",
+    "en": [
+      "Why a table line can survive none",
+      "In a collapsed table, two cells can propose different lines for the same seam. With `none` on your cell, the neighbor’s dashed line can still win. Use `hidden` on that edge to suppress the shared line altogether. Outside this conflict rule both styles give an ordinary border zero width."
+    ],
+    "tw": [
+      "為何表格設成 none 還有線",
+      "合併框線的表格裡，兩個儲存格都能替同一條接縫指定線條。自己的儲存格設為 `none`，隔壁的虛線仍可能勝出。要完全隱藏這條共用線，請在該邊使用 `hidden`。在這項衝突規則以外，兩種樣式都會讓一般框線的寬度歸零。"
+    ],
+    "cn": [
+      "为什么表格设成 none 还有线",
+      "在合并边框的表格里，两个单元格都能给同一条接缝指定线条。自己的单元格设为 `none`，隔壁的虚线仍可能胜出。要彻底隐藏这条共用线，请在该边使用 `hidden`。在这项冲突规则以外，两种样式都会让普通边框的宽度归零。"
+    ],
+    "ja": [
+      "表で none にしても線が残る理由",
+      "境界線を結合した表では、同じ境目に 2 つのセルから異なる線が指定されることがあります。自分のセルが `none` でも隣の破線が優先される場合があります。共有する線を消すにはその辺に `hidden` を使います。この競合規則の外ではどちらも通常の境界線の太さをゼロにします。"
+    ],
+    "ko": [
+      "표에서 none을 써도 선이 남는 이유",
+      "테두리를 합친 표에서는 두 셀이 같은 경계에 서로 다른 선을 지정할 수 있습니다. 한 셀에 `none`을 써도 이웃 셀의 파선이 우선할 수 있습니다. 공유하는 선을 완전히 없애려면 그 변에 `hidden`을 사용하세요. 이 충돌 규칙 밖에서는 두 스타일 모두 일반 테두리의 너비를 0으로 만듭니다."
+    ],
+    "th": [
+      "ทำไมในตารางยังเห็นเส้นเมื่อใช้ none",
+      "ในตารางที่รวมเส้นขอบ สองเซลล์อาจกำหนดเส้นคนละแบบให้กับแนวเดียวกัน แม้เซลล์หนึ่งใช้ `none` เส้นประของเซลล์ข้างเคียงก็ยังชนะได้ ใช้ `hidden` ที่ด้านนั้นเพื่อซ่อนเส้นร่วมทั้งหมด นอกจากกฎตัดสินข้อขัดแย้งนี้แล้ว ทั้งสองรูปแบบทำให้ขอบปกติกว้างเป็นศูนย์"
+    ],
+    "source": "https://www.w3.org/TR/CSS22/tables.html#border-conflict-resolution"
+  }
+]

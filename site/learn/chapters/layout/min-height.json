@@ -1,0 +1,205 @@
+[
+  {
+    "id": "watch-the-next-item",
+    "en": [
+      "Watch the item after the panel",
+      "Apply `min-h(80)` to the panel around A. Its child still uses a `20px` line with `6px` padding above and below. The panel’s minimum changes where B starts. It does not stretch the child or vertically center the text.",
+      "Force A onto three lines. The child needs `72px`, so B stays where it was. Add a fourth line. The child now needs `92px`. The panel grows and B moves another `12px` down the page. Compare this with `height: 80px`. That fixed panel can leave the last line painting into the next item."
+    ],
+    "tw": [
+      "觀察面板後面的項目",
+      "把 `min-h(80)` 套用在 A 外面的面板。子元素仍用一行 `20px` 的文字，上下各有 `6px` 內距。面板的最小高度會改變 B 的起點，不會拉高子元素或讓文字垂直置中。",
+      "讓 A 強制分成三行，子元素需要 `72px`，因此 B 還在原位。再加第四行，子元素現在需要 `92px`。面板跟著增高，B 再往下移 `12px`。試著改成 `height: 80px` 比較。固定高度的面板可能讓最後一行文字繪製到下一個項目上。"
+    ],
+    "cn": [
+      "观察面板后面的项目",
+      "把 `min-h(80)` 应用到 A 外面的面板。子元素仍用一行 `20px` 的文字，上下各有 `6px` 内边距。面板的最小高度会改变 B 的起点，不会拉高子元素或让文字垂直居中。",
+      "让 A 强制分成三行，子元素需要 `72px`，因此 B 还在原位。再加第四行，子元素现在需要 `92px`。面板随之增高，B 再向下移 `12px`。试着改成 `height: 80px` 比较。固定高度的面板可能让最后一行文字绘制到下一个项目上。"
+    ],
+    "ja": [
+      "パネルの次の項目を見る",
+      "A を囲むパネルに `min-h(80)` を付けます。子は高さ `20px` の 1 行と上下各 `6px` のパディングのままです。パネルの最小高さで B の始点が変わります。子が伸びたり文字が上下中央に来たりする効果はありません。",
+      "A を強制改行で 3 行にすると、子に必要な高さは `72px` なので B は動きません。4 行目を加えると `92px` 必要になります。パネルが伸びて B はさらに `12px` 下がります。`height: 80px` と比べます。高さを固定すると最終行が次の項目に重なることがあります。"
+    ],
+    "ko": [
+      "패널 다음 항목 살펴보기",
+      "A를 감싼 패널에 `min-h(80)`을 적용합니다. 자식은 여전히 `20px` 높이의 한 줄과 위아래 각각 `6px`의 안쪽 여백을 사용합니다. 패널의 최소 높이는 B의 시작점을 바꿉니다. 자식을 늘리거나 텍스트를 세로 가운데 정렬하지 않습니다.",
+      "강제로 A를 세 줄로 나누면 자식에 `72px`이 필요해 B는 그대로입니다. 네 번째 줄을 추가하면 `92px`이 필요합니다. 패널이 커지고 B는 `12px` 더 내려갑니다. `height: 80px`과 비교하세요. 높이를 고정하면 마지막 줄이 다음 항목에 겹쳐 그려질 수 있습니다."
+    ],
+    "th": [
+      "สังเกตรายการถัดจากแผง",
+      "ใช้ `min-h(80)` ที่แผงครอบ A ลูกยังใช้ข้อความหนึ่งบรรทัดสูง `20px` และระยะขอบในบนล่างด้านละ `6px` ความสูงขั้นต่ำของแผงเปลี่ยนจุดเริ่มของ B แต่ไม่ได้ยืดลูกหรือจัดข้อความให้อยู่กึ่งกลางแนวตั้ง",
+      "บังคับให้ A แบ่งเป็นสามบรรทัด ลูกต้องการ `72px` จึงทำให้ B ยังอยู่ที่เดิม เมื่อเพิ่มบรรทัดที่สี่ ลูกต้องการ `92px` แผงจะสูงขึ้นแล้ว B เลื่อนลงอีก `12px` ลองเทียบกับ `height: 80px` แผงที่สูงคงที่อาจทำให้บรรทัดสุดท้ายวาดทับรายการถัดไป"
+    ]
+  },
+  {
+    "id": "reserve-a-minimum",
+    "keys": [
+      "auto",
+      "0",
+      "80px",
+      "2lh",
+      "100%",
+      "100svh"
+    ],
+    "en": [
+      "Decide how to measure the minimum",
+      "Keep the initial behavior. An ordinary block usually gets a zero minimum. A flex item in a column or a grid item can have a content-based minimum.",
+      "Allow an item to shrink when the parent gives it less space. Give any overflowing content a place to go.",
+      "Keep a consistent slot even when it is empty. Check whether padding and borders should fit within that height.",
+      "Scale the minimum with the panel’s own line height. Taller inline elements can still make actual lines larger.",
+      "Use the containing block’s height when it is definite. A normal parent whose height depends on content usually cannot provide that reference.",
+      "Make a section at least as tall as the small viewport. This can keep a short page looking complete without limiting a longer one."
+    ],
+    "tw": [
+      "選擇下限的量測方式",
+      "保留初始行為。一般區塊的下限通常為零，垂直排列的彈性項目或網格項目則可能有依內容決定的下限。",
+      "允許項目在父元素提供的空間較少時縮小。請安排溢出內容的顯示方式。",
+      "即使內容為空也保留固定的基本空間。請確認內距和邊框是否應包含在這個高度內。",
+      "讓下限隨面板本身的行高調整。較高的行內元素仍可能讓實際文字行變高。",
+      "使用包含塊已確定的高度。高度取決於內容的一般父元素通常無法提供這個基準。",
+      "讓區段至少和小型檢視區一樣高。短頁面也能填滿基本範圍，較長的頁面仍可繼續延伸。"
+    ],
+    "cn": [
+      "选择下限的测量方式",
+      "保留初始行为。普通块的下限通常为零，垂直排列的弹性项目或网格项目则可能有根据内容决定的下限。",
+      "允许项目在父元素提供的空间较少时缩小。请安排溢出内容的显示方式。",
+      "即使内容为空也保留固定的基本空间。请确认内边距和边框是否应包含在这个高度内。",
+      "让下限随面板本身的行高调整。较高的行内元素仍可能让实际文本行变高。",
+      "使用包含块已确定的高度。高度取决于内容的普通父元素通常无法提供这个基准。",
+      "让区段至少和小视口一样高。短页面也能填满基本范围，较长的页面仍可继续延伸。"
+    ],
+    "ja": [
+      "下限の測り方を選ぶ",
+      "初期の動作を保ちます。通常ブロックでは下限は多くの場合ゼロです。縦方向のフレックス項目やグリッド項目では内容に基づく場合があります。",
+      "親が割り当てる空間が小さいときに項目を縮められます。はみ出す内容の扱いも決めます。",
+      "空でも一定の場所を確保します。パディングや境界線をこの高さに含めるべきか確認します。",
+      "パネル自身の行の高さに合わせて下限を変えます。背の高いインライン要素があると実際の行は高くなり得ます。",
+      "包含ブロックの高さが確定していればそれを使います。内容で高さが決まる通常の親ではこの基準を得られないことが多いです。",
+      "セクションを小さなビューポートの高さ以上にします。短いページに高さを持たせつつ、長いページは伸ばせます。"
+    ],
+    "ko": [
+      "하한을 측정할 기준 선택하기",
+      "초기 동작을 유지합니다. 일반 블록에서는 보통 최소 높이가 0입니다. 세로 플렉스 항목이나 그리드 항목에서는 내용을 기준으로 할 수 있습니다.",
+      "부모가 더 적은 공간을 줄 때 항목이 줄어들 수 있도록 합니다. 넘치는 내용을 처리할 방법도 정합니다.",
+      "비어 있을 때도 일정한 자리를 확보합니다. 안쪽 여백과 테두리를 높이에 포함할지 확인합니다.",
+      "패널 자체의 줄 높이에 맞춰 하한을 조절합니다. 키가 큰 인라인 요소가 있으면 실제 줄이 더 높아질 수 있습니다.",
+      "컨테이닝 블록의 높이가 확정된 경우 그 높이를 사용합니다. 내용에 따라 높이가 정해지는 일반 부모는 보통 이 기준을 제공하지 못합니다.",
+      "구역의 높이를 작은 뷰포트 이상으로 유지합니다. 짧은 페이지에도 충분한 높이를 주면서 긴 페이지는 계속 늘어날 수 있습니다."
+    ],
+    "th": [
+      "เลือกวิธีวัดขอบเขตล่าง",
+      "ใช้พฤติกรรมเริ่มต้น บล็อกทั่วไปมักมีค่าต่ำสุดเป็นศูนย์ ส่วนรายการเฟล็กซ์ที่เรียงแนวตั้งหรือรายการกริดอาจมีค่าต่ำสุดตามเนื้อหา",
+      "ให้รายการหดได้เมื่อองค์ประกอบแม่จัดพื้นที่ให้น้อยลง กำหนดวิธีเข้าถึงเนื้อหาที่ล้นด้วย",
+      "รักษาพื้นที่ขั้นต่ำไว้แม้ไม่มีเนื้อหา ตรวจว่าควรรวมระยะขอบในและเส้นขอบในความสูงนี้หรือไม่",
+      "ปรับขอบเขตล่างตามความสูงบรรทัดของแผงเอง องค์ประกอบอินไลน์ที่สูงอาจทำให้บรรทัดจริงสูงขึ้น",
+      "ใช้ความสูงของบล็อกอ้างอิงเมื่อมีค่าแน่นอน องค์ประกอบแม่ทั่วไปที่สูงตามเนื้อหามักไม่ให้ขนาดอ้างอิงนี้",
+      "ให้ส่วนนี้สูงอย่างน้อยเท่าวิวพอร์ตขนาดเล็ก หน้าสั้นจึงมีความสูงเพียงพอและหน้ายาวยังขยายต่อได้"
+    ]
+  },
+  {
+    "id": "two-lines-of-feedback",
+    "en": [
+      "Reserve two lines for a form message",
+      "A field can show a hint, a validation message or no message at all. Keep the feedback element in the document and reserve `2lh` for its content. With a `16px` font and a line-height multiplier of `1.5`, that gives `48px` before padding. The two `8px` padding edges bring the minimum footprint to `64px`.",
+      "Try a three-line error. Its content now needs `72px` and the total becomes `88px`. The submit button moves down, leaving the entire error visible. Remove the text and the original slot returns. Removing the whole element or using `display: none` also removes the reserved space."
+    ],
+    "tw": [
+      "替表單訊息預留兩行",
+      "欄位可能顯示提示、驗證訊息，也可能沒有任何訊息。將回饋元素保留在文件裡，替內容預留 `2lh`。字級為 `16px`、行高倍數為 `1.5` 時，不含內距就有 `48px`。上下各加 `8px` 內距，最少會佔 `64px`。",
+      "試著放入三行錯誤訊息。內容現在需要 `72px`，總高度增至 `88px`。送出按鈕往下移，整段錯誤訊息仍能顯示。清空文字後，原本預留的位置會恢復。若移除整個元素或使用 `display: none`，預留的空間也會消失。"
+    ],
+    "cn": [
+      "给表单消息预留两行",
+      "字段可能显示提示、验证消息，也可能没有任何消息。将反馈元素保留在文档中，给内容预留 `2lh`。字号为 `16px`、行高倍数为 `1.5` 时，不含内边距就有 `48px`。上下各加 `8px` 内边距，最少会占 `64px`。",
+      "试着放入三行错误消息。内容现在需要 `72px`，总高度增至 `88px`。提交按钮向下移，整段错误消息仍能显示。清空文字后，原本预留的位置会恢复。若移除整个元素或使用 `display: none`，预留的空间也会消失。"
+    ],
+    "ja": [
+      "フォームのメッセージに 2 行分を確保する",
+      "入力欄にはヒントを出すことも、検証結果を出すことも、何も出さないこともあります。メッセージ用の要素を文書に残し、内容に `2lh` を確保します。文字が `16px` で行の高さが `1.5` 倍なら、パディングを除いて `48px` です。上下各 `8px` のパディングを加えると最小で `64px` 取ります。",
+      "3 行のエラー文を入れてみます。内容には `72px` 必要で、全体は `88px` になります。送信ボタンが下がりエラー全文が見えます。文字を消すと元の高さに戻ります。要素ごと削除したり `display: none` にしたりすると確保した空間もなくなります。"
+    ],
+    "ko": [
+      "폼 메시지에 두 줄 확보하기",
+      "입력란에는 힌트나 유효성 검사 메시지가 나타날 수도 있고 아무 메시지도 없을 수 있습니다. 안내 요소를 문서에 남겨 두고 내용에 `2lh`를 확보합니다. 글꼴 크기가 `16px`이고 줄 높이 배수가 `1.5`이면 안쪽 여백을 제외하고 `48px`입니다. 위아래 안쪽 여백을 각각 `8px` 더하면 최소 `64px`을 차지합니다.",
+      "세 줄짜리 오류 메시지를 넣어 보세요. 내용에 `72px`이 필요해 전체 높이는 `88px`입니다. 제출 버튼이 내려가 오류 메시지 전체가 보입니다. 텍스트를 지우면 원래 자리가 돌아옵니다. 요소 전체를 제거하거나 `display: none`을 사용하면 확보한 공간도 사라집니다."
+    ],
+    "th": [
+      "จองสองบรรทัดสำหรับข้อความในฟอร์ม",
+      "ช่องกรอกอาจแสดงคำแนะนำ ผลตรวจสอบข้อมูล หรือไม่แสดงข้อความเลย คงองค์ประกอบข้อความไว้ในเอกสารแล้วจอง `2lh` ให้เนื้อหา เมื่อขนาดตัวอักษรเป็น `16px` และตัวคูณความสูงบรรทัดเป็น `1.5` จะได้ `48px` ก่อนรวมระยะขอบใน เพิ่มระยะขอบในบนล่างด้านละ `8px` จึงกินพื้นที่อย่างน้อย `64px`",
+      "ลองใส่ข้อความผิดพลาดสามบรรทัด เนื้อหาจะใช้ `72px` รวมแล้วเป็น `88px` ปุ่มส่งข้อมูลเลื่อนลงเพื่อแสดงข้อความผิดพลาดได้ครบ เมื่อลบข้อความก็กลับไปใช้พื้นที่เดิม หากเอาองค์ประกอบทั้งตัวออกหรือใช้ `display: none` พื้นที่ที่จองไว้จะหายไปด้วย"
+    ],
+    "css": ".feedback {\n  box-sizing: content-box;\n  margin: 0;\n  font-size: 16px;\n  line-height: 1.5;\n  min-height: 2lh;\n  padding-block: 8px;\n}",
+    "html": "<form>\n  <label>Email <input type=\"email\" aria-describedby=\"hint\"></label>\n  <p class=\"feedback\" id=\"hint\">Enter an email address.</p>\n  <button type=\"submit\">Send</button>\n</form>",
+    "source": "https://www.w3.org/TR/css-values-4/#lh"
+  },
+  {
+    "id": "short-page-footer",
+    "en": [
+      "Keep the footer low on a short page",
+      "Put the header, main content and footer into a three-row grid. When `100svh` equals `720px`, the single-line header takes `56px`, the footer takes `40px` and the flexible middle row gets `624px`. To simulate a long article, give `main` a temporary `min-height: 700px`. The grid grows to `796px` and the footer stays in the document flow below the article.",
+      "The example uses `100svh` for a stable minimum that accounts for expanded mobile browser controls. Use `100dvh` if you want the minimum to follow those controls as they retract. That can resize the page during scrolling. A virtual keyboard may overlay the page without changing either unit, so test the last input on a phone."
+    ],
+    "tw": [
+      "讓短頁面的頁尾靠近底部",
+      "用三列網格放置頁首、主要內容和頁尾。當 `100svh` 等於 `720px`，單行頁首高 `56px`、頁尾高 `40px`，中間的彈性列就有 `624px`。試著暫時替 `main` 設定 `min-height: 700px`，模擬長篇文章。網格會長到 `796px`，頁尾仍在文件排版流程中，跟在文章之後。",
+      "範例使用 `100svh`，提供能容納行動瀏覽器展開工具列的穩定下限。若希望下限隨工具列收合而變化，可用 `100dvh`，但可能在捲動期間改變頁面尺寸。虛擬鍵盤可能覆蓋頁面而不改變這兩種單位，請在手機上測試最後一個輸入欄位。"
+    ],
+    "cn": [
+      "让短页面的页脚靠近底部",
+      "用三行网格放置页头、主要内容和页脚。当 `100svh` 等于 `720px`，单行页头高 `56px`、页脚高 `40px`，中间的弹性行就有 `624px`。试着临时给 `main` 设置 `min-height: 700px`，模拟长篇文章。网格会增高到 `796px`，页脚仍在文档流中，跟在文章之后。",
+      "示例使用 `100svh`，提供考虑了移动浏览器工具栏展开状态的稳定下限。若希望下限随工具栏收起而变化，可用 `100dvh`，但可能在滚动期间改变页面尺寸。虚拟键盘可能覆盖页面而不改变这两种单位，请在手机上测试最后一个输入框。"
+    ],
+    "ja": [
+      "短いページのフッターを下端に寄せる",
+      "ヘッダー、本文、フッターを 3 行のグリッドに置きます。`100svh` が `720px` なら、1 行のヘッダーが `56px`、フッターが `40px` で、中央の伸縮する行には `624px` 残ります。長い記事を想定して、一時的に `main` に `min-height: 700px` を指定します。グリッドは `796px` に伸び、フッターは文書のフローに沿って記事の後に続きます。",
+      "例ではモバイルブラウザーの操作部が開いた状態を基準に、`100svh` で安定した下限を設けます。操作部が閉じたときも下限を追従させたいなら `100dvh` を使います。スクロール中にページのサイズが変わることがあります。仮想キーボードはどちらの単位も変えずに重なる場合があるので、スマートフォンで最後の入力欄を試します。"
+    ],
+    "ko": [
+      "짧은 페이지의 바닥글을 아래에 두기",
+      "머리글, 본문, 바닥글을 세 행의 그리드에 배치합니다. `100svh`가 `720px`이면 한 줄짜리 머리글이 `56px`, 바닥글이 `40px`을 차지하고 가운데 행에는 `624px`이 남습니다. 긴 글이 들어오는 상황을 시험하려면 `main`에 임시로 `min-height: 700px`을 지정합니다. 그리드는 `796px`로 커지고 바닥글은 문서 흐름에 따라 본문 뒤에 놓입니다.",
+      "예제는 모바일 브라우저 조작부가 펼쳐진 상태를 기준으로 `100svh`를 써서 안정적인 하한을 정합니다. 조작부가 접힐 때 하한도 따라가게 하려면 `100dvh`를 씁니다. 이때 스크롤 중에 페이지 크기가 변할 수 있습니다. 가상 키보드는 두 단위에 영향을 주지 않고 페이지를 덮을 수 있으니 휴대전화에서 마지막 입력란을 테스트하세요."
+    ],
+    "th": [
+      "ให้ส่วนท้ายอยู่ล่างเมื่อหน้าสั้น",
+      "ใช้กริดสามแถวสำหรับส่วนหัว เนื้อหาหลัก และส่วนท้าย เมื่อ `100svh` เท่ากับ `720px` ส่วนหัวหนึ่งบรรทัดใช้ `56px` ส่วนท้ายใช้ `40px` จึงเหลือ `624px` ให้แถวกลางที่ยืดได้ ลองกำหนด `min-height: 700px` ที่ `main` ชั่วคราวเพื่อจำลองบทความยาว กริดจะสูงขึ้นเป็น `796px` และส่วนท้ายจะยังอยู่หลังบทความในโฟลว์เอกสาร",
+      "ตัวอย่างใช้ `100svh` เป็นค่าต่ำสุดที่คงที่โดยคำนึงถึงส่วนควบคุมของเบราว์เซอร์มือถือเมื่อขยาย หากต้องการให้ค่าต่ำสุดเปลี่ยนตามส่วนควบคุมเมื่อยุบ ให้ใช้ `100dvh` ซึ่งอาจทำให้ขนาดหน้าเปลี่ยนระหว่างเลื่อน แป้นพิมพ์เสมือนอาจทับหน้าโดยไม่เปลี่ยนทั้งสองหน่วย จึงควรทดสอบช่องสุดท้ายบนโทรศัพท์"
+    ],
+    "css": "body { margin: 0; }\n.page {\n  display: grid;\n  grid-template-rows: auto 1fr auto;\n  min-height: 100svh;\n}\n.page > header { min-height: 56px; }\n.page > footer { min-height: 40px; }",
+    "html": "<div class=\"page\">\n  <header>Notes</header>\n  <main>Today</main>\n  <footer>Archive</footer>\n</div>",
+    "source": "https://www.w3.org/TR/css-values-4/#viewport-variants"
+  },
+  {
+    "id": "conflicting-rules",
+    "en": [
+      "When the minimum seems to do nothing",
+      "Check whether content already makes the box taller. Lowering the minimum below the current content height cannot shrink an automatic block. To make part of a column flex layout scroll, first give its parent a bounded height. An intermediate flex item may also need `min-height: 0` so the actual scroll area can contract.",
+      "A definite minimum can override a smaller `height` or `max-height`. It does not necessarily give a child a definite percentage reference. In ordinary block flow an empty child with `height: 100%` can stay at zero in a parent that only has a minimum. Inspect how the parent got its height."
+    ],
+    "tw": [
+      "最小高度看似沒有效果時",
+      "先確認內容是否已經把盒子撐得更高。將下限降到目前內容高度以下，無法縮小高度為自動的區塊。若要讓垂直彈性版面中的一部分捲動，請先限制父元素高度。中間的彈性項目可能還需要 `min-height: 0`，實際捲動區才有空間縮小。",
+      "確定的下限可以優先於較小的 `height` 或 `max-height`，卻未必能為子元素提供確定的百分比基準。在一般區塊排版流程中，若父元素只設了最小高度，使用 `height: 100%` 的空白子元素仍可能維持零高度。請檢查父元素的高度如何決定。"
+    ],
+    "cn": [
+      "最小高度看似没有效果时",
+      "先确认内容是否已经把盒子撑得更高。将下限降到当前内容高度以下，无法缩小高度为自动的块。若要让垂直弹性布局中的一部分滚动，请先限制父元素高度。中间的弹性项目可能还需要 `min-height: 0`，实际滚动区才有空间缩小。",
+      "确定的下限可以优先于较小的 `height` 或 `max-height`，却未必能为子元素提供确定的百分比基准。在普通块布局流中，若父元素只设置了最小高度，使用 `height: 100%` 的空白子元素仍可能保持零高度。请检查父元素的高度如何确定。"
+    ],
+    "ja": [
+      "最小高さが効かないように見えるとき",
+      "内容がすでにボックスを高くしていないか確認します。下限を内容の高さより下げても自動高さのブロックは縮みません。縦方向のフレックスの一部をスクロールさせるには、まず親の高さを制限します。実際のスクロール領域が縮めるように途中のフレックスアイテムに `min-height: 0` が必要な場合もあります。",
+      "確定した下限は、より小さな `height` や `max-height` より優先しますが、必ずしも子の割合計算の基準にはなりません。通常のブロックフローでは最小高さしか指定していない親の中で `height: 100%` の空の子が高さゼロのままになることがあります。親の高さがどう決まったか確認します。"
+    ],
+    "ko": [
+      "최소 높이가 효과 없어 보일 때",
+      "내용 때문에 상자가 이미 더 높은지 확인하세요. 하한을 현재 내용 높이보다 낮춰도 자동 높이 블록은 줄지 않습니다. 세로 플렉스 레이아웃 일부를 스크롤하려면 먼저 부모의 높이를 제한합니다. 실제 스크롤 영역이 줄어들 수 있게 중간 플렉스 항목에도 `min-height: 0`이 필요할 수 있습니다.",
+      "확정된 하한은 더 작은 `height`나 `max-height`에 우선하지만 자식의 백분율에 확정된 기준을 제공한다고 볼 수는 없습니다. 일반 블록 흐름에서 최소 높이만 지정한 부모 안의 빈 자식은 `height: 100%`여도 높이가 0일 수 있습니다. 부모 높이가 결정된 방식을 확인합니다."
+    ],
+    "th": [
+      "เมื่อค่าต่ำสุดดูเหมือนไม่มีผล",
+      "ตรวจก่อนว่าเนื้อหาทำให้กล่องสูงกว่าค่าต่ำสุดอยู่แล้วหรือไม่ การลดค่าต่ำสุดให้ต่ำกว่าความสูงเนื้อหาปัจจุบันไม่ทำให้บล็อกที่สูงอัตโนมัติหด หากต้องการให้บางส่วนของเค้าโครงเฟล็กซ์แนวตั้งเลื่อนได้ ให้จำกัดความสูงขององค์ประกอบแม่ก่อน รายการเฟล็กซ์ชั้นกลางอาจต้องใช้ `min-height: 0` เพื่อให้บริเวณเลื่อนจริงหดได้",
+      "ค่าต่ำสุดที่แน่นอนอาจมีผลเหนือ `height` หรือ `max-height` ที่เล็กกว่า แต่ไม่จำเป็นต้องเป็นฐานเปอร์เซ็นต์ที่แน่นอนให้ลูก ในโฟลว์บล็อกปกติ ลูกว่างที่ใช้ `height: 100%` อาจยังสูงศูนย์เมื่อแม่มีเพียงความสูงขั้นต่ำ ตรวจว่าความสูงของแม่ได้มาอย่างไร"
+    ]
+  }
+]

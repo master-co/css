@@ -1,0 +1,192 @@
+[
+  {
+    "id": "growth-ledger",
+    "keys": [
+      "B = 1",
+      "B = 3",
+      "B = 0"
+    ],
+    "en": [
+      "Split 120px three ways",
+      "There are two factors of one. Each item receives half the surplus, or `60px`. Add the `40px` starting width to each share and the boxes meet exactly at the center of the row.",
+      "One part plus three parts makes four. Each part is `30px`. A gets one part above its base, B gets three. The final widths are `70px` and `130px`. B is still less than twice as wide as A.",
+      "B sits out the distribution but keeps its `40px` starting width. The full `120px` goes to A. The bottom readings now add up as `160 + 40 = 200`."
+    ],
+    "tw": [
+      "把 120px 分成不同份額",
+      "兩項的係數都是 1，各拿到一半的剩餘空間，也就是 `60px`。把 `40px` 起始寬度加回各自的份額，兩個盒子剛好在這排正中央相接。",
+      "一份加三份，共四份。每份是 `30px`。A 在基準上多拿一份，B 多拿三份，最後寬度是 `70px` 和 `130px`。B 仍然不到 A 的兩倍寬。",
+      "B 不參與分配，起始寬度仍有 `40px`。剩下的 `120px` 全給 A。此時下方的兩個讀值相加就是 `160 + 40 = 200`。"
+    ],
+    "cn": [
+      "120px 的三种分法",
+      "两项的系数都是 1，各拿到一半的剩余空间，也就是 `60px`。把 `40px` 起始宽度加回各自的份额，两个盒子正好在这一行的中央相接。",
+      "一份加三份，共四份。每份是 `30px`。A 在基准上多拿一份，B 多拿三份，最终宽度是 `70px` 和 `130px`。B 仍然不到 A 的两倍宽。",
+      "B 不参与分配，仍保留 `40px` 起始宽度。剩下的 `120px` 全给 A。此时下方两个读数相加就是 `160 + 40 = 200`。"
+    ],
+    "ja": [
+      "120px の三つの分け方",
+      "どちらの係数も 1 です。余白の半分に当たる `60px` ずつを受け取ります。各配分に元の幅 `40px` を加えると、二つのボックスは行の中央で接します。",
+      "1 と 3 を足した 4 で割ると、1 つ分は `30px` です。元の幅に A は 1 つ分、B は 3 つ分を加えると `70px` と `130px` になります。B の幅は A の 2 倍にも届きません。",
+      "B は配分に加わらず、元の `40px` を保ちます。A が `120px` をすべて受け取ります。下の数値を足すと `160 + 40 = 200` です。"
+    ],
+    "ko": [
+      "120px을 나누는 세 가지 방법",
+      "두 항목의 계수가 모두 1입니다. 여유 공간의 절반인 `60px`씩을 받습니다. 각 몫에 시작 너비 `40px`을 더하면 두 상자가 행의 한가운데에서 만납니다.",
+      "한 몫과 세 몫을 합치면 네 몫이고 한 몫은 `30px`입니다. A는 기본 크기에 한 몫, B는 세 몫을 더해 최종 너비가 `70px`과 `130px`이 됩니다. B는 여전히 A 너비의 두 배가 안 됩니다.",
+      "B는 분배에 참여하지 않아도 시작 너비 `40px`을 유지합니다. `120px` 전부를 A가 가져갑니다. 아래에 표시된 두 값을 더하면 `160 + 40 = 200`입니다."
+    ],
+    "th": [
+      "สามวิธีแบ่งพื้นที่ 120px",
+      "ทั้งคู่มีตัวคูณเป็น 1 แต่ละกล่องได้ครึ่งหนึ่งของพื้นที่ว่างคือ `60px` บวกความกว้างตั้งต้น `40px` กลับเข้าไปในแต่ละส่วน กล่องทั้งสองจะบรรจบกันตรงกลางแถวพอดี",
+      "หนึ่งส่วนรวมกับสามส่วนได้สี่ส่วน แต่ละส่วนมีค่า `30px` A ได้เพิ่มจากฐานหนึ่งส่วน B ได้สามส่วน ความกว้างสุดท้ายคือ `70px` กับ `130px` ดังนั้น B ยังกว้างไม่ถึงสองเท่าของ A",
+      "B ไม่รับส่วนแบ่งแต่ยังคงความกว้างตั้งต้น `40px` ไว้ A ได้ `120px` ทั้งหมด เมื่อนำสองค่าที่แสดงด้านล่างมาบวกกันจะได้ `160 + 40 = 200`"
+    ],
+    "source": "https://www.w3.org/TR/css-flexbox-1/#resolve-flexible-lengths"
+  },
+  {
+    "id": "change-the-width",
+    "en": [
+      "Predict the next width",
+      "Leave B at `3` and edit the complete example so the container is `280px` wide. Before you run it, consider only the increase. The starting widths have stayed put. All `80px` of new room goes into the same four shares.",
+      "A gains `20px` and B gains `60px`. Add those changes to their previous widths and you get `90px` and `190px`. Check by subtracting both bases from the new container. The surplus is `200px`, which gives increments of `50px` and `150px` over the two bases."
+    ],
+    "tw": [
+      "預測下一個寬度",
+      "讓 B 維持 `3`，把完整範例中的容器改成 `280px` 寬。執行前先只看增量。起始寬度沒有變，新增的 `80px` 全部分到原來的四份裡。",
+      "A 再多 `20px`，B 再多 `60px`。加到前一次的寬度上，就得到 `90px` 和 `190px`。也可以從新容器寬度扣掉兩個基準來驗算。剩下 `200px`，所以兩項在各自的基準上分別增加 `50px` 和 `150px`。"
+    ],
+    "cn": [
+      "预测下一个宽度",
+      "让 B 保持 `3`，把完整示例中的容器改成 `280px` 宽。运行前先只看增量。起始宽度没变，新增的 `80px` 全部分到原来的四份里。",
+      "A 再增加 `20px`，B 再增加 `60px`。加到上次的宽度上，就得到 `90px` 和 `190px`。也可以从新容器宽度中扣掉两个基准来验算。剩下 `200px`，所以两项在各自的基准上分别增加 `50px` 和 `150px`。"
+    ],
+    "ja": [
+      "次の幅を予測する",
+      "B を `3` にしたまま、完全な例でコンテナーの幅を `280px` に変えます。実行前に増えた分だけを考えます。開始幅は変わらないので、増分の `80px` がそのまま同じように 4 等分されます。",
+      "A は `20px`、B は `60px` 増えます。前の幅に加えると `90px` と `190px` になります。検算するには新しい幅から二つの基準幅を引きます。残りの `200px` から、元の幅にそれぞれ `50px` と `150px` が加わります。"
+    ],
+    "ko": [
+      "다음 너비 예측하기",
+      "B를 `3`으로 둔 채 전체 예제에서 컨테이너 너비를 `280px`로 바꾸세요. 실행하기 전에 늘어난 양만 생각해 보세요. 시작 너비가 그대로라서 새로 생긴 `80px` 전체를 똑같이 네 몫으로 나눕니다.",
+      "A는 `20px`, B는 `60px` 늘어납니다. 이전 너비에 더하면 `90px`과 `190px`입니다. 검산하려면 새 컨테이너 너비에서 두 기본 크기를 뺍니다. 남은 공간이 `200px`이므로 처음 크기에서 각각 `50px`과 `150px` 늘어납니다."
+    ],
+    "th": [
+      "คาดการณ์ความกว้างถัดไป",
+      "คงค่า B ไว้ที่ `3` แล้วแก้ความกว้างคอนเทนเนอร์ในตัวอย่างเต็มเป็น `280px` ก่อนลองรัน ให้นึกถึงเฉพาะส่วนที่เพิ่มขึ้น ความกว้างตั้งต้นไม่เปลี่ยน พื้นที่ใหม่ `80px` จึงถูกแบ่งเป็นสี่ส่วนตามเดิม",
+      "A ได้เพิ่ม `20px` และ B ได้เพิ่ม `60px` บวกกับความกว้างก่อนหน้าจะได้ `90px` กับ `190px` ตรวจซ้ำได้โดยลบฐานทั้งสองออกจากความกว้างใหม่ จะเหลือพื้นที่ `200px` จึงเพิ่มจากฐานเดิม `50px` และ `150px` ตามลำดับ"
+    ]
+  },
+  {
+    "id": "read-two-mockups",
+    "en": [
+      "Infer the factors from two mockups",
+      "A filter bar contains two controls separated by a fixed `16px` gap. In the narrow mockup, the bar is `224px` wide. Its controls measure `88px` and `120px`. In the wider mockup the bar measures `344px` and the controls measure `118px` and `210px`.",
+      "Subtract the narrow measurements from the wide ones. Of the `120px` increase, A took `30px` and B took `90px`. Reduce those increments to `1:3`. You can use `grow(1)` on A and `grow(3)` on B if their bases are fixed and neither item hits a limit.",
+      "Two pictures alone cannot tell you the original bases. You need one more design decision. Say the controls can start as small as `68px` and `60px`. Those bases plus the gap take `144px`. At `224px`, split the remaining `80px` into `20px` and `60px` to recover the first pair of measurements."
+    ],
+    "tw": [
+      "從兩張設計稿反推係數",
+      "篩選列有兩個控制項，中間固定相隔 `16px`。窄版設計稿裡，整列寬 `224px`，控制項各寬 `88px` 和 `120px`。寬版整列是 `344px`，兩項則是 `118px` 和 `210px`。",
+      "拿寬版的尺寸減掉窄版。新增的 `120px` 裡，A 取得 `30px`，B 取得 `90px`。把兩個增量約成 `1:3`。如果基準固定，兩項都沒碰到尺寸限制，可以在 A 用 `grow(1)`、B 用 `grow(3)`。",
+      "只看兩張圖還無法推回原本的基準，得再做一個設計決定。假設控制項可以從 `68px` 和 `60px` 開始，連間距算進去共 `144px`。在 `224px` 的列裡，剩下的 `80px` 分成 `20px` 和 `60px`，就能還原第一組尺寸。"
+    ],
+    "cn": [
+      "从两张设计稿反推系数",
+      "筛选栏有两个控件，中间固定相隔 `16px`。窄版设计稿里，整栏宽 `224px`，控件各宽 `88px` 和 `120px`。宽版整栏是 `344px`，两项分别是 `118px` 和 `210px`。",
+      "用宽版的尺寸减去窄版。新增的 `120px` 里，A 分到 `30px`，B 分到 `90px`。将两个增量化简为 `1:3`。如果基准固定，两项都没碰到尺寸限制，可以在 A 用 `grow(1)`，在 B 用 `grow(3)`。",
+      "只看两张图还无法推回原来的基准，需要再做一个设计决定。假设控件从 `68px` 和 `60px` 起步，加上间距共 `144px`。在 `224px` 的栏里，把剩下的 `80px` 分成 `20px` 和 `60px`，就能还原第一组尺寸。"
+    ],
+    "ja": [
+      "二つのデザインから係数を逆算する",
+      "フィルターバーの二つの操作欄の間隔は `16px` 固定です。狭い案ではバーの幅が `224px`、各欄は `88px` と `120px` です。広い案ではバーが `344px`、各欄は `118px` と `210px` です。",
+      "広い案から狭い案の寸法を引きます。増分 `120px` のうち A は `30px`、B は `90px` を受け取りました。増分の比を約分すると `1:3` です。基準幅が固定でどちらも制限に達しなければ、A に `grow(1)`、B に `grow(3)` を使えます。",
+      "二つの図だけでは元の基準幅は特定できません。もう一つ設計上の判断が必要です。各欄の開始幅を `68px` と `60px` にすると、間隔を含めて `144px` です。`224px` なら残りの `80px` を `20px` と `60px` に分けると最初の寸法を再現できます。"
+    ],
+    "ko": [
+      "시안 두 개에서 계수 구하기",
+      "필터 바에 있는 두 컨트롤 사이 간격은 `16px`로 고정입니다. 좁은 시안에서는 바 너비가 `224px`이고 두 컨트롤은 `88px`과 `120px`입니다. 넓은 시안에서 바는 `344px`이고 둘은 `118px`과 `210px`입니다.",
+      "넓은 시안에서 좁은 시안의 치수를 빼 보세요. 늘어난 `120px` 중 A는 `30px`, B는 `90px`을 가져갔습니다. 증가량 비율을 줄이면 `1:3`입니다. 기본 크기가 고정되어 있고 둘 다 제한에 걸리지 않는다면 A에는 `grow(1)`, B에는 `grow(3)`을 쓸 수 있습니다.",
+      "그림 두 개만으로 원래 기본 크기를 알아낼 수는 없습니다. 설계 결정을 하나 더 내려야 합니다. 컨트롤이 `68px`과 `60px`에서 시작한다고 하면 간격까지 `144px`입니다. `224px`일 때 남은 `80px`을 `20px`과 `60px`로 나누면 첫 번째 치수가 나옵니다."
+    ],
+    "th": [
+      "หาตัวคูณจากแบบร่างสองขนาด",
+      "แถบตัวกรองมีช่องควบคุมสองช่องห่างกันคงที่ `16px` ในแบบแคบ แถบกว้าง `224px` และช่องกว้าง `88px` กับ `120px` ในแบบกว้าง แถบมีขนาด `344px` และช่องกว้าง `118px` กับ `210px`",
+      "ลบขนาดของแบบแคบออกจากแบบกว้าง ในพื้นที่ที่เพิ่มขึ้น `120px` นั้น A ได้ `30px` ส่วน B ได้ `90px` ย่ออัตราส่วนของส่วนเพิ่มได้ `1:3` ถ้าฐานคงที่และทั้งคู่ยังไม่ชนขีดจำกัด ใช้ `grow(1)` ที่ A และ `grow(3)` ที่ B ได้",
+      "ภาพสองภาพยังบอกฐานเดิมไม่ได้ ต้องตัดสินใจด้านการออกแบบอีกข้อ สมมติว่าช่องเริ่มที่ `68px` กับ `60px` เมื่อรวมช่องไฟจะใช้ `144px` ที่ความกว้าง `224px` แบ่งพื้นที่ที่เหลือ `80px` เป็น `20px` กับ `60px` ก็จะได้ขนาดตามแบบแรก"
+    ],
+    "css": "section {\n  display: flex;\n  width: 224px;\n  gap: 16px;\n}\nb:first-child { flex: 1 1 68px; }\nb:last-child { flex: 3 1 60px; }",
+    "html": "<section><b>A</b><b>B</b></section>",
+    "classes": "basis(68) grow(1) basis(60) grow(3)"
+  },
+  {
+    "id": "find-the-breakpoint",
+    "en": [
+      "Where the ratio stops working",
+      "Suppose the second control should never exceed `168px`. It needs `108px` above its `60px` base to reach that cap. Since B takes three quarters of the surplus, the row must supply `144px` of free space. Add the original `144px` for both bases and the gap. Your turning point is a row width of `288px`.",
+      "At that exact width A is `104px` and B is `168px`. Beyond it B cannot grow. Increase the row to `344px` with the cap in place. All `56px` of new space goes to A, taking it to `160px`. A design review at only the smallest width could easily miss that change in behavior."
+    ],
+    "tw": [
+      "比例在哪裡失效",
+      "假設第二個控制項最多只能寬 `168px`。從 `60px` 的基準到上限還需要 `108px`。B 會分到剩餘空間的四分之三，所以整列要有 `144px` 的剩餘空間。再加上兩個基準與間距原本占的 `144px`，就知道轉折點是整列寬 `288px` 的時候。",
+      "在這個寬度下，A 是 `104px`、B 是 `168px`。再往上，B 不能繼續成長。保留上限，把整列加寬到 `344px`，多出的 `56px` 全部都會給 A，使它變成 `160px`。只看最窄的畫面很容易漏掉這個變化。"
+    ],
+    "cn": [
+      "比例在哪里失效",
+      "假设第二个控件的宽度不能超过 `168px`。从 `60px` 的基准到上限还需要 `108px`。B 分到剩余空间的四分之三，所以整栏需要 `144px` 的剩余空间。再加上两个基准与间距本来占用的 `144px`，就能算出转折点是整栏宽 `288px` 的时候。",
+      "此时 A 是 `104px`、B 是 `168px`。继续加宽，B 不能再增长。保留上限，把整栏加宽到 `344px`，多出的 `56px` 都会给 A，使它达到 `160px`。只看最窄的画面很容易漏掉这个变化。"
+    ],
+    "ja": [
+      "比率が変わる幅を求める",
+      "2 番目の欄の上限を `168px` とします。基準の `60px` から上限まであと `108px` です。B は余白の 4 分の 3 を受け取るため、行に必要な余白は `144px` です。基準幅と間隔の合計 `144px` を加えると、配分が変わるのは行幅 `288px` と分かります。",
+      "ちょうどこの幅では A が `104px`、B が `168px` です。ここから先は B が伸びません。上限を付けたまま行を `344px` に広げると、増分の `56px` はすべて A に入り、`160px` になります。最小幅だけの確認ではこの変化を見落としがちです。"
+    ],
+    "ko": [
+      "비율이 바뀌는 지점 찾기",
+      "두 번째 컨트롤의 최대 너비를 `168px`로 제한해 보세요. 기본 크기 `60px`에서 상한까지 `108px`이 더 필요합니다. B가 여유 공간의 4분의 3을 받으므로 행에 여유 공간이 `144px` 있어야 합니다. 두 기본 크기와 간격을 합한 `144px`을 더하면 행 너비 `288px`에서 변화가 시작됩니다.",
+      "바로 이 너비에서 A는 `104px`, B는 `168px`입니다. 이후에는 B가 더 커질 수 없습니다. 상한을 둔 채 행을 `344px`로 넓히면 늘어난 `56px` 전부가 A로 가서 `160px`이 됩니다. 가장 좁은 화면만 검토하면 이 변화를 놓치기 쉽습니다."
+    ],
+    "th": [
+      "หาจุดที่อัตราส่วนเปลี่ยน",
+      "สมมติว่าช่องที่สองกว้างได้ไม่เกิน `168px` จากฐาน `60px` ต้องเพิ่มอีก `108px` จึงจะถึงขีดจำกัด เมื่อ B รับสามในสี่ของพื้นที่ว่าง แถวต้องมีพื้นที่ว่าง `144px` บวกฐานทั้งสองกับช่องไฟที่ใช้ไป `144px` จุดเปลี่ยนจึงอยู่ที่แถวกว้าง `288px`",
+      "ที่ความกว้างนี้ A กว้าง `104px` และ B กว้าง `168px` จากนั้น B จะขยายต่อไม่ได้ คงเพดานไว้แล้วขยายแถวเป็น `344px` พื้นที่ใหม่ `56px` ทั้งหมดจะตกเป็นของ A ซึ่งขยายถึง `160px` การตรวจแบบเฉพาะตอนแคบที่สุดอาจทำให้พลาดการเปลี่ยนแปลงนี้"
+    ],
+    "css": "section {\n  display: flex;\n  width: 344px;\n  gap: 16px;\n}\nb:first-child { flex: 1 1 68px; }\nb:last-child {\n  flex: 3 1 60px;\n  max-width: 168px;\n}",
+    "html": "<section><b>A</b><b>B</b></section>",
+    "classes": "max-w(168)"
+  },
+  {
+    "id": "trace-the-surplus",
+    "en": [
+      "What eight pixels of padding cost",
+      "Remove the cap. At `224px`, add `8px` of padding on both sides of both controls with `content-box` sizing. Four edges consume `32px`. That leaves just `48px` of the earlier `80px` surplus. The new shares are `12px` and `36px`.",
+      "To get the visible widths, include the padding again. A measures `68 + 12 + 16 = 96px`. B measures `60 + 36 + 16 = 112px`. With equal padding the smaller control became wider and the larger one narrower. If your app uses `border-box`, check what each basis already includes before subtracting the edges."
+    ],
+    "tw": [
+      "每邊加 8px 內距的代價",
+      "拿掉上限，回到 `224px`。在 `content-box` 下替兩個控制項的左右各加 `8px` 內距。四個邊合計占 `32px`，原本剩下的 `80px` 現在只剩 `48px`。兩項各分到 `12px` 和 `36px`。",
+      "算看得見的寬度時，再把內距加回來。A 是 `68 + 12 + 16 = 96px`，B 是 `60 + 36 + 16 = 112px`。兩邊都加一樣的內距，較小的控制項變寬，較大的反而變窄。若應用程式採用 `border-box`，扣除邊緣尺寸前先看每個基準已包含哪些部分。"
+    ],
+    "cn": [
+      "每边加 8px 内边距的代价",
+      "去掉上限，回到 `224px`。在 `content-box` 下给两个控件左右各加 `8px` 内边距。四条边合计占用 `32px`，原来的 `80px` 剩余空间现在只有 `48px`。两项各分到 `12px` 和 `36px`。",
+      "计算可见宽度时，再把内边距加回来。A 是 `68 + 12 + 16 = 96px`，B 是 `60 + 36 + 16 = 112px`。两项都加同样的内边距，较小的控件变宽，较大的反而变窄。若应用使用 `border-box`，扣除边缘尺寸前先看每个基准已包含哪些部分。"
+    ],
+    "ja": [
+      "左右に 8px ずつ足した影響",
+      "上限を外し、幅を `224px` に戻します。`content-box` で両方の欄の左右に `8px` ずつパディングを取ります。4 辺で `32px` を使うので、もとの余白 `80px` は `48px` になり、配分は `12px` と `36px` です。",
+      "見た目の幅にはパディングを足し戻します。A は `68 + 12 + 16 = 96px`、B は `60 + 36 + 16 = 112px` です。同じパディングを付けても小さい欄は広がり、大きい欄は狭くなりました。`border-box` を使う場合は基準幅の内訳を確認してから各辺の寸法を引きます。"
+    ],
+    "ko": [
+      "양쪽에 패딩 8px을 넣은 효과",
+      "상한을 없애고 `224px`로 돌아갑니다. `content-box`에서 두 컨트롤의 좌우에 각각 `8px` 패딩을 더하세요. 네 변에 `32px`이 들어가므로 원래 `80px`이었던 여유 공간이 `48px`만 남습니다. 새로 나눈 몫은 `12px`과 `36px`입니다.",
+      "눈에 보이는 너비를 구하려면 패딩을 다시 더합니다. A는 `68 + 12 + 16 = 96px`, B는 `60 + 36 + 16 = 112px`입니다. 같은 패딩을 넣었는데 작은 컨트롤은 넓어지고 큰 컨트롤은 좁아졌습니다. `border-box`를 쓴다면 가장자리 치수를 빼기 전에 기본 크기에 어떤 부분이 포함됐는지 확인하세요."
+    ],
+    "th": [
+      "ผลของระยะด้านในข้างละ 8px",
+      "เอาเพดานออกแล้วกลับไปที่ `224px` ใช้ `content-box` และเพิ่มระยะด้านในซ้ายขวาข้างละ `8px` ให้ทั้งสองช่อง สี่ด้านรวมกันใช้ `32px` พื้นที่ว่างเดิม `80px` จึงเหลือเพียง `48px` ส่วนแบ่งใหม่คือ `12px` กับ `36px`",
+      "เมื่อหาความกว้างที่มองเห็นให้บวกระยะด้านในกลับไป A ได้ `68 + 12 + 16 = 96px` ส่วน B ได้ `60 + 36 + 16 = 112px` แม้เพิ่มระยะเท่ากัน ช่องเล็กก็กว้างขึ้น ส่วนช่องใหญ่แคบลง หากแอปใช้ `border-box` ให้ดูก่อนว่าฐานรวมอะไรไว้แล้วบ้างก่อนหักขนาดที่ขอบ"
+    ],
+    "source": "https://www.w3.org/TR/css-flexbox-1/#flex-basis-property"
+  }
+]

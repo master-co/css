@@ -1,0 +1,122 @@
+[
+  {
+    "id": "final-word",
+    "en": [
+      "Give the last word some company",
+      "Read the last line in the 19-cell example. At the default setting the word train may sit alone. Apply `(text-wrap-style:pretty)` to the paragraph. A browser might now end the previous line earlier, leaving the train or on the train together. That moves a few words while keeping the full sentence in the same box.",
+      "The browser chooses the improvement. A different font can change which words fit, and a different engine can choose another compromise. Judge the whole ending of the paragraph. Moving a word to the last line would do little good if it left the line before it nearly empty."
+    ],
+    "tw": [
+      "讓最後一個單字有個伴",
+      "看看寬 19 格的範例最後一行。使用預設值時，train 可能單獨占一行。把 `(text-wrap-style:pretty)` 套用到段落。瀏覽器可能讓前一行提早結束，使 the train 或 on the train 一起留在末行。這只移動幾個單字，整句仍放在同一個框內。",
+      "如何改善由瀏覽器決定。換個字型，放得下的單字可能不同，換個引擎，也可能有另一種取捨。請一起看段落結尾的幾行。若把一個字移到末行，卻讓前一行幾乎空白，幫助就不大。"
+    ],
+    "cn": [
+      "让末行最后一个词有个伴",
+      "看看宽 19 格的示例最后一行。使用默认值时，train 可能单独占一行。把 `(text-wrap-style:pretty)` 应用到段落。浏览器可能让前一行提早结束，使 the train 或 on the train 一起留在末行。这样只移动几个词，整句仍放在同一个框内。",
+      "如何改进由浏览器决定。换个字体，放得下的单词可能不同，换个引擎，也可能有另一种取舍。请一起看段落结尾的几行。如果把一个词移到末行，却让前一行几乎空白，帮助就不大。"
+    ],
+    "ja": [
+      "最後の単語だけが残るのを避ける",
+      "幅が 19 文字分の例で最終行を読みます。既定の設定では train だけが残ることがあります。段落に `(text-wrap-style:pretty)` を適用します。ブラウザーが前の行を早めに切り上げ、the train や on the train をまとめて残す場合があります。数語を動かしながら文全体は同じ枠に収めます。",
+      "調整方法はブラウザーが決めます。フォントによって収まる単語は変わり、エンジンが違えば別の判断になることもあります。段落の末尾全体を見てください。最終行に単語を送ってその手前がほとんど空になるようでは、効果があまりありません。"
+    ],
+    "ko": [
+      "마지막 단어가 혼자 남지 않게 하기",
+      "열아홉 칸 너비 예제의 마지막 줄을 읽어 보세요. 기본 설정에서는 train만 남을 수 있습니다. 문단에 `(text-wrap-style:pretty)`를 적용합니다. 브라우저가 앞줄을 더 일찍 끝내서 the train이나 on the train이 함께 남을 수 있습니다. 몇 단어를 옮기면서 문장 전체는 같은 상자에 둡니다.",
+      "개선 방법은 브라우저가 고릅니다. 글꼴이 바뀌면 들어가는 단어가 달라지고, 엔진에 따라 다른 절충안을 택할 수 있습니다. 문단의 끝부분 전체를 살펴보세요. 마지막 줄로 단어를 옮기느라 앞줄이 거의 비어 버린다면 별 도움이 되지 않습니다."
+    ],
+    "th": [
+      "ไม่ปล่อยให้คำสุดท้ายอยู่ลำพัง",
+      "อ่านบรรทัดสุดท้ายในตัวอย่างที่กว้าง 19 ช่อง เมื่อใช้ค่าเริ่มต้นอาจเหลือคำว่า train เพียงคำเดียว ใช้ `(text-wrap-style:pretty)` กับย่อหน้า เบราว์เซอร์อาจจบบรรทัดก่อนหน้าเร็วขึ้นเพื่อให้ the train หรือ on the train อยู่ด้วยกัน มีเพียงไม่กี่คำที่ย้ายและทั้งประโยคยังอยู่ในกล่องเดิม",
+      "เบราว์เซอร์เป็นผู้เลือกวิธีปรับ เมื่อเปลี่ยนฟอนต์ คำที่ใส่ได้อาจต่างออกไป และแต่ละเอนจินอาจเลือกจุดสมดุลต่างกัน ให้ดูส่วนท้ายของย่อหน้าทั้งหมด การย้ายคำไปบรรทัดสุดท้ายคงช่วยได้ไม่มากหากทำให้บรรทัดก่อนหน้าเกือบว่าง"
+    ]
+  },
+  {
+    "id": "read-or-edit",
+    "keys": [
+      "auto",
+      "pretty",
+      "balance",
+      "stable"
+    ],
+    "en": [
+      "What does the reader need?",
+      "Use the browser’s preferred strategy for ordinary lists or frequently changing text. This is also the starting point for comparing more expensive options on a long page.",
+      "Ask for improved composition in reading text. Apply it selectively to introductions or short descriptions, then check paragraph endings in several languages. A single-word test cannot reveal its effect.",
+      "Distribute leftover space more evenly across short lines. In a title this can include moving words far from the last line. A regular paragraph often reads better with a naturally shorter last line.",
+      "In editable text, favor choosing a break without considering what comes on later lines. Adding a sentence at the end is then less likely to rearrange the lines a writer just read."
+    ],
+    "tw": [
+      "讀者需要什麼？",
+      "普通清單或經常變動的文字可採用瀏覽器偏好的策略。長頁面若要比較運算成本較高的選項，也可以從這個值開始。",
+      "請瀏覽器改善閱讀用文字的排法。可先選用於導言或簡短說明，再檢查幾種語言的段落結尾。只拿一個單字測試看不出效果。",
+      "讓短文各行的剩餘空間更接近。標題中連離末行很遠的字都可能移動。一般段落的末行自然短一些，通常更好讀。",
+      "編輯文字時，優先在不考慮後續各行內容的情況下選擇斷點。這樣在末尾添一句話，比較不會讓作者剛讀完的幾行重新排列。"
+    ],
+    "cn": [
+      "读者需要什么？",
+      "普通列表或经常变化的文字可以采用浏览器偏好的策略。长页面要比较计算开销较大的选项时，也可以从这个值开始。",
+      "请浏览器改善阅读用文字的排版。可以先选用在导语或简短说明中，再检查几种语言的段落结尾。只拿一个单词测试看不出效果。",
+      "让短文各行的剩余空间更接近。标题中连离末行很远的词都可能移动。普通段落的末行自然短一些，通常更好读。",
+      "编辑文字时，优先在不考虑后续各行内容的情况下选择断行位置。这样在末尾添一句话，不太会让作者刚读完的几行重新排列。"
+    ],
+    "ja": [
+      "読む場面と書く場面で選ぶ",
+      "通常のリストや頻繁に変わる文章ではブラウザーの標準的な方法を使います。長いページで処理の重い選択肢と比較する基準にもなります。",
+      "読み物の組み方の改善を求めます。リード文や短い説明などに絞って使い、複数の言語で段落の末尾を見ます。単語一つだけのテストでは効果が分かりません。",
+      "短い文章の各行に残る空きを均等に近づけます。タイトルでは最終行から離れた単語も移動することがあります。通常の段落は最終行が自然に短いほうが読みやすい場合が多くあります。",
+      "編集可能な文章では、後続の行を考慮せずに改行位置を選ぶことを優先します。末尾に文を足したときに書き手が今読んだばかりの行が動きにくくなります。"
+    ],
+    "ko": [
+      "읽을 때와 편집할 때 선택하기",
+      "일반 목록이나 자주 바뀌는 글에는 브라우저가 선호하는 전략을 씁니다. 긴 페이지에서 계산 비용이 더 큰 옵션과 비교할 때 기준으로 삼을 수도 있습니다.",
+      "읽는 글의 조판 개선을 요청합니다. 도입부나 짧은 설명에 선택적으로 적용한 다음 여러 언어의 문단 끝을 확인하세요. 단어 하나로는 효과를 시험할 수 없습니다.",
+      "짧은 글의 각 줄에 남는 공간을 더 고르게 맞춥니다. 제목에서는 마지막 줄에서 멀리 떨어진 단어도 움직일 수 있습니다. 일반 문단은 마지막 줄이 자연스럽게 짧은 편이 더 읽기 좋을 때가 많습니다.",
+      "편집하는 글에서는 뒤쪽 줄의 내용을 고려하지 않고 줄을 나누는 방식을 우선합니다. 끝에 문장을 추가해도 작성자가 방금 읽은 줄이 재배치될 가능성이 작아집니다."
+    ],
+    "th": [
+      "เลือกตามการอ่านหรือแก้ไข",
+      "ใช้วิธีที่เบราว์เซอร์เลือกกับรายการทั่วไปหรือข้อความที่เปลี่ยนบ่อย ใช้เป็นจุดตั้งต้นสำหรับเปรียบเทียบตัวเลือกที่ใช้การคำนวณมากขึ้นบนหน้ายาวได้ด้วย",
+      "ขอให้จัดข้อความสำหรับอ่านได้ดีขึ้น ลองเลือกใช้กับบทนำหรือคำอธิบายสั้นแล้วตรวจท้ายย่อหน้าหลายภาษา การทดสอบด้วยคำเดียวจะไม่เห็นผล",
+      "กระจายพื้นที่ที่เหลือในแต่ละบรรทัดของข้อความสั้นให้ใกล้เคียงกัน ในหัวข้ออาจย้ายคำที่อยู่ห่างจากบรรทัดสุดท้ายด้วย ย่อหน้าทั่วไปมักอ่านง่ายกว่าเมื่อบรรทัดสุดท้ายสั้นลงตามธรรมชาติ",
+      "สำหรับข้อความที่แก้ไขได้ ให้เลือกจุดตัดโดยไม่ต้องพิจารณาเนื้อหาในบรรทัดต่อ ๆ ไป เมื่อเพิ่มประโยคที่ท้ายข้อความ บรรทัดที่ผู้เขียนเพิ่งอ่านจึงมีโอกาสจัดเรียงใหม่น้อยลง"
+    ],
+    "source": "https://www.w3.org/TR/css-text-4/#text-wrap-style"
+  },
+  {
+    "id": "editor-preview",
+    "en": [
+      "Switch from editing to reading",
+      "Use the style longhand when a note editor and its preview already agree about wrapping and preserving line feeds. Change `contenteditable` from `true` to `false` to preview the same text with `pretty`, then switch back to edit. Preserve an intentional blank line in the message and add words at the end. Only the group of lines after that forced break needs to respond to the edit.",
+      "If your browser does not support `stable`, the ordinary wrapping rules still apply. Do not depend on a particular line ending to position a button beside the cursor."
+    ],
+    "tw": [
+      "從編輯切到閱讀",
+      "筆記編輯器與預覽已採用相同的折行和保留換行設定時，可以只用樣式的個別屬性。把 `contenteditable` 從 `true` 改為 `false`，以 `pretty` 預覽同一則訊息，再切回編輯狀態。刻意在訊息中保留空白行，再到末尾加幾個字。只有強制換行後的那一組文字需要跟著調整。",
+      "若瀏覽器不支援 `stable`，原本的折行規則仍然適用。要把按鈕放在游標旁，請別依賴某個固定的行尾位置。"
+    ],
+    "cn": [
+      "从编辑切换到阅读",
+      "笔记编辑器与预览已采用相同的换行和保留换行符设置时，可以只用样式的长写属性。把 `contenteditable` 从 `true` 改为 `false`，用 `pretty` 预览同一条消息，再切回编辑状态。特意在消息中保留空白行，再到末尾加几个词。只有强制换行后的那组文字需要跟着调整。",
+      "如果浏览器不支持 `stable`，原有的换行规则仍然适用。要把按钮放在光标旁，请别依赖某个固定的行尾位置。"
+    ],
+    "ja": [
+      "編集から閲覧に切り替える",
+      "メモの編集とプレビューで折り返しと改行の保持が共通なら、スタイルの個別プロパティを使います。`contenteditable` を `true` から `false` に変えて同じ文章を `pretty` でプレビューし、編集状態に戻します。文中に意図的な空行を残し、末尾に語を追加してみます。編集に対応する必要があるのは強制改行よりあとの行のまとまりだけです。",
+      "ブラウザーが `stable` に対応していなくても通常の折り返し規則は適用されます。カーソルの横にボタンを置くときは特定の行末位置に頼らないでください。"
+    ],
+    "ko": [
+      "편집에서 읽기로 전환하기",
+      "메모 편집기와 미리 보기가 줄바꿈과 개행 보존 방식을 이미 공유한다면 스타일 개별 속성을 씁니다. `contenteditable`을 `true`에서 `false`로 바꾸면 같은 글을 `pretty`로 미리 볼 수 있습니다. 다시 편집 상태로 돌아가세요. 메시지에 의도한 빈 줄을 남기고 끝에 단어를 추가해 보세요. 강제 줄바꿈 뒤에 있는 줄 묶음만 편집에 맞춰 조정하면 됩니다.",
+      "브라우저가 `stable`을 지원하지 않아도 일반적인 줄바꿈 규칙은 적용됩니다. 커서 옆에 버튼을 배치할 때 특정 줄 끝 위치에 의존하지 마세요."
+    ],
+    "th": [
+      "สลับจากการแก้ไขเป็นการอ่าน",
+      "เมื่อโปรแกรมแก้ไขโน้ตและตัวอย่างใช้กฎการตัดบรรทัดและการเก็บอักขระขึ้นบรรทัดเหมือนกันอยู่แล้ว ให้ใช้พร็อพเพอร์ตีแบบแยกสำหรับรูปแบบ เปลี่ยน `contenteditable` จาก `true` เป็น `false` เพื่อดูตัวอย่างข้อความเดิมด้วย `pretty` แล้วกลับไปแก้ไขอีกครั้ง ลองเว้นบรรทัดว่างโดยตั้งใจแล้วเพิ่มคำที่ท้ายข้อความ มีเพียงกลุ่มบรรทัดหลังจุดบังคับขึ้นบรรทัดใหม่ที่ต้องปรับตามการแก้ไข",
+      "หากเบราว์เซอร์ไม่รองรับ `stable` กฎการตัดบรรทัดปกติยังมีผล อย่าอาศัยตำแหน่งจบบรรทัดที่ตายตัวเพื่อจัดวางปุ่มข้างเคอร์เซอร์"
+    ],
+    "css": ".note {\n  max-inline-size: 28ch;\n  white-space: pre-wrap;\n}\n\n.note:not([contenteditable=\"true\"]) {\n  text-wrap-style: pretty;\n}\n\n.note[contenteditable=\"true\"] {\n  text-wrap-style: stable;\n}",
+    "html": "<p class=\"note\" contenteditable=\"true\">Meeting notes\n\nSend the final map before the doors open.</p>"
+  }
+]

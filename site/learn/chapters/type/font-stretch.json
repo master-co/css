@@ -1,0 +1,151 @@
+[
+  {
+    "id": "width-request",
+    "en": [
+      "Read the line under EXPRESS",
+      "The example makes the box fit its text, so the underline follows the width of the word. Apply `(font-stretch:condensed)` and keep the font size at 32 pixels. If the browser can select a narrower design, the rule may shorten and the shapes of the letters can change.",
+      "A font with a single width can give you the same word twice. The browser does not squeeze an ordinary face horizontally to satisfy this request. A percentage on the width scale cannot predict the exact width of a particular word. For example, if the line goes from `134px` to `113px`, it retains about 84% of its width, even with `75%` selected."
+    ],
+    "tw": [
+      "看懂 EXPRESS 下方的線",
+      "範例讓盒子貼合文字，因此下方的線會跟著單字寬度變化。套用 `(font-stretch:condensed)`，字級維持 32 像素。若瀏覽器能選用較窄的設計，這條線可能縮短，字母的外形也可能改變。",
+      "只有一種寬度的字型可能兩次都顯示相同結果。瀏覽器不會為了符合要求而把一般字型水平壓扁。字寬級距上的百分比無法預測某個單字的確切寬度。例如選了 `75%`，若線長從 `134px` 變成 `113px`，實際還有原先約 84% 的寬度。"
+    ],
+    "cn": [
+      "看懂 EXPRESS 下方的线",
+      "示例让盒子贴合文字，因此下方的线会随单词宽度变化。应用 `(font-stretch:condensed)`，字号保持 32 像素。如果浏览器能选用较窄的设计，这条线可能缩短，字母形状也可能改变。",
+      "只有一种宽度的字体可能两次都显示相同的结果。浏览器不会为了满足请求而把常规字体水平压扁。字宽等级上的百分比无法预测某个单词的确切宽度。例如选择 `75%` 后，如果线长从 `134px` 变为 `113px`，实际仍有原来约 84% 的宽度。"
+    ],
+    "ja": [
+      "EXPRESS の下の線を読む",
+      "例ではボックスを文字列に合わせているため、下の線は単語の幅に追従します。フォントサイズを 32 ピクセルに保って `(font-stretch:condensed)` を指定します。幅の狭いデザインが使えれば、線が短くなり文字の形も変わることがあります。",
+      "幅が 1 種類しかないフォントならどちらも同じ表示になる場合があります。ブラウザーは通常の書体を横に押しつぶして指定に合わせることはしません。幅の尺度上の割合だけでは個々の単語の正確な幅は分かりません。例えば `75%` を選んで線が `134px` から `113px` に変わった場合、実際の幅は元の約 84% です。"
+    ],
+    "ko": [
+      "EXPRESS 아래의 선 읽기",
+      "예제는 상자를 텍스트에 맞추므로 아래 선이 단어 너비를 따릅니다. 글자 크기를 32픽셀로 유지하면서 `(font-stretch:condensed)`를 적용하세요. 브라우저가 좁은 디자인을 선택할 수 있다면 선이 짧아지고 글자 모양도 바뀔 수 있습니다.",
+      "너비가 한 종류뿐인 글꼴은 두 번 모두 똑같이 보일 수 있습니다. 브라우저가 요청을 맞추려고 일반 서체를 가로로 찌그러뜨리지는 않습니다. 너비 척도의 백분율만으로 특정 단어의 실제 너비를 예측할 수 없습니다. 예를 들어 `75%`를 선택했을 때 선 길이가 `134px`에서 `113px`로 줄었다면 실제 너비는 원래의 약 84%입니다."
+    ],
+    "th": [
+      "อ่านเส้นใต้คำว่า EXPRESS",
+      "ตัวอย่างจัดกล่องให้พอดีกับข้อความ เส้นด้านล่างจึงยาวตามความกว้างของคำ ใช้ `(font-stretch:condensed)` โดยคงขนาดฟอนต์ไว้ที่ 32 พิกเซล หากเบราว์เซอร์เลือกแบบที่แคบกว่าได้ เส้นอาจสั้นลงและรูปอักษรอาจเปลี่ยนด้วย",
+      "ฟอนต์ที่มีความกว้างเดียวอาจให้ผลเหมือนกันทั้งสองครั้ง เบราว์เซอร์ไม่บีบฟอนต์ปกติในแนวนอนเพื่อให้ตรงกับคำขอนี้ เปอร์เซ็นต์บนมาตราความกว้างบอกความกว้างจริงของแต่ละคำล่วงหน้าไม่ได้ เช่น หากเลือก `75%` แล้วเส้นสั้นลงจาก `134px` เหลือ `113px` ความกว้างจริงยังอยู่ที่ประมาณ 84% ของเดิม"
+    ]
+  },
+  {
+    "id": "widths",
+    "keys": [
+      "normal",
+      "condensed",
+      "75%",
+      "expanded"
+    ],
+    "en": [
+      "Compare the width scale",
+      "Request the family’s standard width, equivalent to 100 percent.",
+      "Request a narrow design at 75 percent. Try this for a short route label where the font includes a condensed face.",
+      "Use the same numeric position as condensed. If exact matching matters, check the available range of the `wdth` axis.",
+      "Request a wider design at 125 percent. Allow extra space around the label in case the family has that width."
+    ],
+    "tw": [
+      "比較字寬級距",
+      "要求家族的標準寬度，相當於 100%。",
+      "要求 75% 的窄版設計。若字型有窄體，可用簡短的路線標籤試試。",
+      "與 condensed 要求的數值相同。若需精確比對，請檢查 `wdth` 軸可用的範圍。",
+      "要求 125% 的寬版設計。若家族提供這個寬度，標籤周圍需要預留更多空間。"
+    ],
+    "cn": [
+      "比较字宽等级",
+      "请求字体族的标准宽度，相当于 100%。",
+      "请求 75% 的窄版设计。如果字体有窄体，可以用简短的路线标签试试。",
+      "与 condensed 请求的数值相同。若需精确匹配，请检查 `wdth` 轴可用的范围。",
+      "请求 125% 的宽版设计。如果字体族提供这个宽度，标签周围需要预留更多空间。"
+    ],
+    "ja": [
+      "幅の尺度を比べる",
+      "ファミリーの標準幅を求めます。100 パーセントに相当します。",
+      "75 パーセントの狭いデザインを求めます。長体のあるフォントで短い路線ラベルに試せます。",
+      "condensed と同じ数値を指定します。正確な一致が必要なら `wdth` 軸の対応範囲を調べます。",
+      "125 パーセントの広いデザインを求めます。対応する幅がある場合に備えラベルの周囲に余裕を取ります。"
+    ],
+    "ko": [
+      "너비 척도 비교하기",
+      "패밀리의 표준 너비인 100퍼센트를 요청합니다.",
+      "75퍼센트의 좁은 디자인을 요청합니다. 좁은 서체가 있는 글꼴로 짧은 노선 레이블에 시험해 보세요.",
+      "condensed와 같은 숫자를 지정합니다. 정확히 일치해야 한다면 `wdth` 축의 지원 범위를 확인하세요.",
+      "125퍼센트의 넓은 디자인을 요청합니다. 패밀리가 이 너비를 지원할 때를 대비해 레이블 주변에 공간을 더 남깁니다."
+    ],
+    "th": [
+      "เทียบมาตราความกว้าง",
+      "ขอความกว้างมาตรฐานของตระกูล เทียบเท่า 100 เปอร์เซ็นต์",
+      "ขอแบบแคบที่ 75 เปอร์เซ็นต์ ลองใช้กับป้ายเส้นทางสั้น ๆ หากฟอนต์มีแบบแคบ",
+      "ระบุตัวเลขเดียวกับ condensed หากต้องการค่าที่ตรงพอดี ให้ตรวจช่วงที่รองรับของแกน `wdth`",
+      "ขอแบบกว้างที่ 125 เปอร์เซ็นต์ เผื่อที่รอบป้ายเพิ่มหากตระกูลรองรับความกว้างนี้"
+    ],
+    "source": "https://www.w3.org/TR/css-fonts-4/#font-width-prop"
+  },
+  {
+    "id": "name-change",
+    "en": [
+      "Recognize the newer property name",
+      "CSS Fonts defines `font-stretch` as a legacy name for `font-width`. Both names describe face selection. Check support in your target browser before changing an existing declaration. In particular, shrinking the label’s own `width` changes the available space for wrapping and can hide the difference you wanted to measure."
+    ],
+    "tw": [
+      "認識較新的屬性名稱",
+      "CSS Fonts 將 `font-stretch` 定義為 `font-width` 的舊名稱。兩者都用於選擇字型。更改現有宣告前，請先確認目標瀏覽器是否支援。若縮小標籤本身的 `width`，折行可用空間也會變少，可能讓你看不出原本想量測的差異。"
+    ],
+    "cn": [
+      "了解较新的属性名称",
+      "CSS Fonts 将 `font-stretch` 定义为 `font-width` 的旧名称。两者都用于选择字体。更改现有声明前，请先确认目标浏览器是否支持。如果缩小标签自身的 `width`，换行可用空间也会变少，可能掩盖原本想测量的差异。"
+    ],
+    "ja": [
+      "新しいプロパティ名を知る",
+      "CSS Fonts は `font-stretch` を `font-width` の従来の名前として定義しています。どちらも書体の選択を指します。既存の宣言を変える前に対象ブラウザーの対応を確認します。ラベル自身の `width` を縮めると折り返せる幅が変わり、測りたかった違いを見失う場合があります。"
+    ],
+    "ko": [
+      "새 속성 이름 알아보기",
+      "CSS Fonts는 `font-stretch`를 `font-width`의 이전 이름으로 정의합니다. 두 이름 모두 서체 선택을 나타냅니다. 기존 선언을 바꾸기 전에 대상 브라우저의 지원을 확인하세요. 레이블 자체의 `width`를 줄이면 줄바꿈 공간이 바뀌어 측정하려던 차이가 가려질 수 있습니다."
+    ],
+    "th": [
+      "รู้จักชื่อพร็อพเพอร์ตีใหม่",
+      "CSS Fonts กำหนดให้ `font-stretch` เป็นชื่อเดิมของ `font-width` ทั้งคู่ใช้เลือกแบบอักษร ตรวจการรองรับในเบราว์เซอร์เป้าหมายก่อนเปลี่ยนการประกาศเดิม การลด `width` ของป้ายเองจะเปลี่ยนพื้นที่สำหรับตัดบรรทัดและอาจบดบังความต่างที่ต้องการวัด"
+    ],
+    "source": "https://www.w3.org/TR/css-fonts-4/#font-stretch-prop"
+  },
+  {
+    "id": "route-shorthand",
+    "en": [
+      "Why a route label loses its condensed face",
+      "Inspect `font-stretch` on each route. The first rule asks for condensed letters, then `font` resets that request to `100%`. The second label sets the width again after the shorthand. Its computed value is `75%` even if your system font has only one width.",
+      "To request a condensed face at `20px` on both labels, move the `font-stretch` declaration below the shorthand in the shared rule. Be careful with `font: 75% system-ui`. The percentage there sets the font size to three quarters of the parent’s size. To include a width in the shorthand, use a keyword as in `font: condensed 20px/1.4 system-ui`."
+    ],
+    "tw": [
+      "為什麼路線標籤失去了窄體",
+      "檢查兩個路線標籤的 `font-stretch`。第一條規則先指定窄體，接著 `font` 又把字寬重設為 `100%`。第二個標籤在簡寫之後重新指定字寬。即使系統字型只有一種寬度，計算值仍是 `75%`。",
+      "若兩個標籤都要用 `20px` 的窄體，請把共用規則中的 `font-stretch` 宣告移到簡寫之後。留意 `font: 75% system-ui` 的百分比會把字級設為父元素的四分之三。若要在簡寫中指定字寬，可以用關鍵字，寫成 `font: condensed 20px/1.4 system-ui`。"
+    ],
+    "cn": [
+      "为什么路线标签失去了窄体",
+      "检查两个路线标签的 `font-stretch`。第一条规则先指定窄体，接着 `font` 又把字宽重置为 `100%`。第二个标签在简写之后重新指定字宽。即使系统字体只有一种宽度，计算值仍是 `75%`。",
+      "如果两个标签都要使用 `20px` 的窄体，请把共用规则中的 `font-stretch` 声明移到简写之后。注意 `font: 75% system-ui` 中的百分比会把字号设为父元素字号的四分之三。要在简写中指定字宽，可以使用关键字，写成 `font: condensed 20px/1.4 system-ui`。"
+    ],
+    "ja": [
+      "路線名に長体が使われない理由",
+      "二つの路線名で `font-stretch` を確認します。最初の規則は長体を指定していますが、その後の `font` が幅を `100%` に戻します。二つ目のラベルは一括指定の後で改めて幅を指定します。システムフォントの幅が 1 種類でも計算値は `75%` です。",
+      "両方に `20px` の長体を指定するには、共通の規則で `font-stretch` の宣言を一括指定の後ろに移します。`font: 75% system-ui` と書くと文字サイズが親の 4 分の 3 になるので注意してください。一括指定に幅を含めるには `font: condensed 20px/1.4 system-ui` のようにキーワードを使います。"
+    ],
+    "ko": [
+      "노선 이름에서 좁은 서체가 풀리는 이유",
+      "두 노선 이름의 `font-stretch` 값을 확인하세요. 첫 규칙은 좁은 서체를 요청하자마자 `font`로 너비를 `100%`로 되돌립니다. 두 번째 레이블은 단축 속성 뒤에 너비를 다시 지정합니다. 시스템 글꼴에 너비가 한 종류뿐이어도 계산값은 `75%`입니다.",
+      "두 레이블에 모두 `20px` 크기의 좁은 서체를 요청하려면 공통 규칙에서 `font-stretch` 선언을 단축 속성 뒤로 옮기세요. `font: 75% system-ui`에서 백분율은 글자 크기를 부모의 4분의 3으로 지정합니다. 단축 속성에 너비를 포함하려면 `font: condensed 20px/1.4 system-ui`처럼 키워드를 쓰세요."
+    ],
+    "th": [
+      "ทำไมชื่อเส้นทางจึงไม่ใช้แบบแคบ",
+      "ตรวจ `font-stretch` ของป้ายชื่อเส้นทางทั้งสอง กฎแรกขอแบบแคบแต่ `font` ที่ตามมารีเซ็ตความกว้างเป็น `100%` ป้ายที่สองระบุความกว้างอีกครั้งหลังพร็อพเพอร์ตีแบบย่อ ค่าที่คำนวณได้จึงเป็น `75%` แม้ฟอนต์ของระบบจะมีเพียงความกว้างเดียว",
+      "หากต้องการขอแบบแคบขนาด `20px` ทั้งสองป้าย ให้ย้ายการประกาศ `font-stretch` ในกฎร่วมไปไว้หลังพร็อพเพอร์ตีแบบย่อ ระวังว่าเปอร์เซ็นต์ใน `font: 75% system-ui` กำหนดขนาดฟอนต์เป็นสามในสี่ของขนาดขององค์ประกอบแม่ หากจะระบุความกว้างในแบบย่อ ให้ใช้คีย์เวิร์ดอย่างใน `font: condensed 20px/1.4 system-ui`"
+    ],
+    "css": ".tag {\n  width: max-content;\n  font-stretch: condensed;\n  font: 20px/1.4 system-ui;\n}\n\n.tag.express {\n  font-stretch: condensed;\n}",
+    "html": "<div class=\"tag\">Airport Express</div>\n<div class=\"tag express\">Airport Express</div>",
+    "source": "https://www.w3.org/TR/css-fonts-4/#font-prop"
+  }
+]

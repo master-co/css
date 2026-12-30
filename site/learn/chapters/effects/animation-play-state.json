@@ -1,0 +1,121 @@
+[
+  {
+    "id": "held-time",
+    "keys": [
+      "paused",
+      "running"
+    ],
+    "en": [
+      "What actually stops",
+      "Pause the animation clock. The 32px marker can move 128px inside the 160px rail. One of three seconds has already elapsed, so the left edge sits about 42.7px from the start. Pausing also freezes a positive delay.",
+      "Continue advancing the clock. With the same animation attached, the marker has about 85.3px left to travel. At the end, forward fill keeps it at 128px. The play state can still say `running` after the last frame."
+    ],
+    "tw": [
+      "暫停時什麼會停下來",
+      "暫停動畫時鐘。32px 的標記在 160px 的軌道內可以移動 128px。三秒已過了一秒，因此左緣距起點約 42.7px。若有正延遲，暫停也會凍結倒數。",
+      "繼續讓時鐘前進。若仍是同一個動畫，標記還有約 85.3px 要走。結束後，保留的影格會讓它停在 128px。即使最後一格已播完，播放狀態仍可能顯示 `running`。"
+    ],
+    "cn": [
+      "暂停时什么会停下来",
+      "暂停动画时钟。32px 的标记在 160px 的轨道内可以移动 128px。三秒已过了一秒，因此左边缘距起点约 42.7px。如果有正延迟，暂停也会冻结倒计时。",
+      "继续让时钟前进。如果仍是同一个动画，标记还有约 85.3px 要走。结束后，保留的帧会让它停在 128px。即使最后一帧已播完，播放状态仍可能显示 `running`。"
+    ],
+    "ja": [
+      "一時停止で何が止まるか",
+      "アニメーションの時計を止めます。幅 32px のマーカーが 160px のレールを移動できる距離は 128px です。3 秒のうち 1 秒が経過したので、左端は開始位置から約 42.7px にあります。正の遅延の計測も止まります。",
+      "時計を進めます。同じアニメーションなら残りは約 85.3px です。最後は終了値の保持によって 128px に残ります。最後のフレームが終わっても再生状態は `running` のままになり得ます。"
+    ],
+    "ko": [
+      "일시 정지하면 무엇이 멈출까",
+      "애니메이션 시계를 멈춥니다. 32px 표시가 160px 레일에서 이동할 수 있는 거리는 128px입니다. 3초 중 1초가 지났으므로 왼쪽 가장자리가 출발점에서 약 42.7px 떨어져 있습니다. 양수 지연의 카운트다운도 멈춥니다.",
+      "시계를 계속 진행합니다. 같은 애니메이션이 유지되면 표시가 이동할 거리는 약 85.3px 남았습니다. 종료 상태를 유지하므로 마지막에 128px에 머뭅니다. 마지막 프레임이 끝나도 재생 상태는 `running`으로 표시될 수 있습니다."
+    ],
+    "th": [
+      "เมื่อหยุดชั่วคราว อะไรหยุดบ้าง",
+      "หยุดนาฬิกาแอนิเมชัน ตัวชี้กว้าง 32px เคลื่อนได้ 128px ในรางกว้าง 160px ผ่านไปแล้วหนึ่งวินาทีจากสามวินาที ขอบซ้ายจึงอยู่ห่างจากจุดเริ่มประมาณ 42.7px การหยุดชั่วคราวยังหยุดนับเวลาหน่วงที่เป็นบวกด้วย",
+      "ให้นาฬิกาเดินต่อ หากยังเป็นแอนิเมชันเดิม ตัวชี้เหลือระยะทางอีกประมาณ 85.3px เมื่อจบจะคงสถานะสุดท้ายไว้ที่ 128px แม้จบเฟรมสุดท้ายแล้ว สถานะการเล่นอาจยังแสดง `running`"
+    ]
+  },
+  {
+    "id": "opt-in-preview",
+    "en": [
+      "Offer a keyboard-operated preview",
+      "Let people start a repeating path themselves. Put a labeled checkbox before the rail and leave the marker paused until it is checked. Press Space on the focused checkbox to play, pause halfway, then play again. Watch for any jump back to the start.",
+      "The selector changes only `animation-play-state` on the marker. Applying that property to the rail alone would leave the child’s clock untouched. Removing the keyframes or hiding the subtree with `display: none` would end the existing animation.",
+      "When the reader prefers reduced motion, the example shows a stationary marker and omits the unused control. Keep any instructions, measurements or results outside that control so they stay readable."
+    ],
+    "tw": [
+      "讓鍵盤也能控制預覽",
+      "讓讀者自行決定何時開始重複的路徑。在軌道前放一個有標籤的核取方塊，勾選前讓標記保持暫停。焦點移到核取方塊後按空白鍵播放，途中暫停再繼續，檢查是否跳回起點。",
+      "選擇器只改變標記上的 `animation-play-state`。若只套用在軌道上，子元素的時鐘不受影響。若移除關鍵影格或用 `display: none` 隱藏整個子樹，現有動畫就會結束。",
+      "啟用減少動態效果時，範例會顯示靜止的標記，並省略用不到的控制項。請將指示、測量值或結果放在控制項以外，確保仍然可讀。"
+    ],
+    "cn": [
+      "让键盘也能控制预览",
+      "让读者自行决定何时开始重复的路径。在轨道前放一个有标签的复选框，选中前让标记保持暂停。焦点移到复选框后按空格键播放，中途暂停再继续，检查是否跳回起点。",
+      "选择器只改变标记上的 `animation-play-state`。如果只应用在轨道上，子元素的时钟不受影响。如果移除关键帧或用 `display: none` 隐藏整个子树，现有动画就会结束。",
+      "启用减少动态效果时，示例会显示静止的标记，并省略用不到的控件。请将说明、测量值或结果放在控件以外，确保仍然可读。"
+    ],
+    "ja": [
+      "キーボードで操作できるプレビュー",
+      "繰り返す動きは読者が開始できるようにします。レールの前にラベル付きチェックボックスを置き、チェックが入るまでマーカーを止めます。フォーカスを合わせてスペースキーで再生し、途中で一時停止して再開します。開始位置に飛ばないかを確認します。",
+      "セレクターはマーカーの `animation-play-state` だけを変えます。レールだけに指定しても子要素の時計は止まりません。キーフレームを削除したり `display: none` でサブツリーを隠したりすると既存のアニメーションは終了します。",
+      "動きを抑える設定では静止したマーカーを表示し、使わない操作部は省きます。説明や測定値、結果は操作部の外に置き、読めるようにしておきます。"
+    ],
+    "ko": [
+      "키보드로 조작하는 미리보기",
+      "반복 경로를 독자가 직접 시작하게 합니다. 레일 앞에 레이블이 있는 체크박스를 두고 선택하기 전에는 표시를 일시 정지합니다. 체크박스에 포커스를 둔 채 스페이스바로 재생하고 중간에 멈췄다가 다시 재생합니다. 출발점으로 튀지 않는지 확인하세요.",
+      "선택자는 표시의 `animation-play-state`만 바꿉니다. 레일에만 속성을 적용하면 자식의 시계에 영향을 주지 않습니다. 키프레임을 지우거나 `display: none`으로 하위 트리를 숨기면 기존 애니메이션이 끝납니다.",
+      "동작 줄이기를 설정하면 예제에서는 움직이지 않는 표시를 보여 주고 사용하지 않는 컨트롤을 숨깁니다. 안내나 측정값, 결과는 계속 읽을 수 있도록 컨트롤 바깥에 둡니다."
+    ],
+    "th": [
+      "ทำตัวอย่างที่ควบคุมได้ด้วยแป้นพิมพ์",
+      "ให้ผู้อ่านเริ่มการเคลื่อนไหวซ้ำเอง วางช่องทำเครื่องหมายพร้อมป้ายกำกับไว้หน้าราง แล้วหยุดตัวชี้ไว้จนกว่าจะเลือกช่องนั้น เมื่อโฟกัสที่ช่อง ให้กดแป้นเว้นวรรคเพื่อเล่น หยุดกลางทาง แล้วเล่นต่อ สังเกตว่ามีการกระโดดกลับไปจุดเริ่มหรือไม่",
+      "ซีเล็กเตอร์เปลี่ยนเฉพาะ `animation-play-state` ของตัวชี้ หากกำหนดเฉพาะบนราง นาฬิกาขององค์ประกอบลูกจะไม่เปลี่ยน การลบคีย์เฟรมหรือซ่อนทั้งโครงสร้างย่อยด้วย `display: none` จะทำให้แอนิเมชันเดิมสิ้นสุด",
+      "เมื่อเปิดการลดการเคลื่อนไหว ตัวอย่างจะแสดงตัวชี้นิ่งและซ่อนตัวควบคุมที่ไม่ได้ใช้ วางคำแนะนำ ค่าที่วัด หรือผลลัพธ์ไว้นอกตัวควบคุมเพื่อให้ยังอ่านได้"
+    ],
+    "css": ".play { display: none; }\n.rail { width: 144px; background: #e4eef7; }\n.rail i {\n  display: block;\n  width: 16px;\n  height: 16px;\n  background: #245f88;\n}\n@keyframes travel { to { translate: 128px; } }\n@media (prefers-reduced-motion: no-preference) {\n  .play { display: block; }\n  .rail i {\n    animation: travel 3s linear infinite alternate paused;\n  }\n  .play:has(:checked) + .rail i {\n    animation-play-state: running;\n  }\n}",
+    "html": "<label class=\"play\"><input type=\"checkbox\"> Play preview</label>\n<div class=\"rail\" aria-hidden=\"true\"><i></i></div>",
+    "source": "https://drafts.csswg.org/css-animations/#animation-play-state"
+  },
+  {
+    "id": "two-clocks",
+    "en": [
+      "Pause one effect while another continues",
+      "With `animation-name: travel, highlight`, the single Master CSS class `(animation-play-state:paused)` pauses both. Replace it with `(animation-play-state:running)` to resume both. Each clock retains its own elapsed time.",
+      "To freeze only the movement, set `animation-play-state: paused, running` instead. The first entry matches `travel` and the second matches `highlight`. If a later `animation` shorthand resets the state, move the individual declaration after that shorthand and check the computed list on the marker.",
+      "An unlayered shorthand can also outrank a class in the `utilities` layer. Check the winning declaration before swapping classes."
+    ],
+    "tw": [
+      "讓一個效果暫停，另一個繼續",
+      "若設定 `animation-name: travel, highlight`，一個 Master CSS 類別 `(animation-play-state:paused)` 就會暫停兩者。換成 `(animation-play-state:running)` 即可一起恢復。各自的時鐘都保留自己的經過時間。",
+      "若只想停住移動，改設 `animation-play-state: paused, running`。第一項對應 `travel`，第二項對應 `highlight`。若後面的 `animation` 簡寫重設了狀態，請把個別宣告移到簡寫之後，並檢查標記上的計算值清單。",
+      "未分層的簡寫也可能優先於 `utilities` 層裡的類別。更換類別前先確認哪一條宣告生效。"
+    ],
+    "cn": [
+      "让一个效果暂停，另一个继续",
+      "如果设置 `animation-name: travel, highlight`，一个 Master CSS 类 `(animation-play-state:paused)` 就会暂停两者。换成 `(animation-play-state:running)` 即可一起恢复。各自的时钟都保留自己的经过时间。",
+      "如果只想停住移动，改设 `animation-play-state: paused, running`。第一项对应 `travel`，第二项对应 `highlight`。如果后面的 `animation` 简写重置了状态，请把单独的声明移到简写之后，并检查标记上的计算值列表。",
+      "未分层的简写也可能优先于 `utilities` 层里的类。更换类之前先确认哪条声明生效。"
+    ],
+    "ja": [
+      "片方だけ一時停止する",
+      "`animation-name: travel, highlight` なら、Master CSS のクラス `(animation-play-state:paused)` 一つで両方が止まります。`(animation-play-state:running)` に置き換えると両方を再開できます。それぞれの時計は個別に経過時間を保持します。",
+      "移動だけ止めるには `animation-play-state: paused, running` を指定します。最初の項目は `travel`、二つ目は `highlight` に対応します。後の `animation` 一括指定で状態がリセットされる場合は、個別の宣言をその後に移し、マーカーの算出値のリストを確認します。",
+      "レイヤー外の一括指定が `utilities` レイヤーのクラスより優先される場合もあります。クラスを替える前にどの宣言が有効か確認します。"
+    ],
+    "ko": [
+      "한 효과만 일시 정지하기",
+      "`animation-name: travel, highlight`를 지정했다면 Master CSS 클래스 `(animation-play-state:paused)` 하나로 둘 다 일시 정지합니다. `(animation-play-state:running)`으로 교체하면 둘 다 재개합니다. 시계마다 각자의 경과 시간을 유지합니다.",
+      "이동만 멈추려면 `animation-play-state: paused, running`을 지정합니다. 첫째 항목은 `travel`, 둘째는 `highlight`에 대응합니다. 뒤에 나오는 `animation` 단축 속성이 상태를 초기화한다면 개별 선언을 단축 속성 뒤로 옮기고 표시 요소의 계산값 목록을 확인합니다.",
+      "레이어 밖의 단축 속성이 `utilities` 레이어의 클래스보다 우선할 수도 있습니다. 클래스를 바꾸기 전에 어떤 선언이 적용됐는지 확인하세요."
+    ],
+    "th": [
+      "หยุดเอฟเฟกต์หนึ่งแล้วให้อีกเอฟเฟกต์เล่นต่อ",
+      "เมื่อใช้ `animation-name: travel, highlight` คลาส Master CSS เพียงคลาสเดียวอย่าง `(animation-play-state:paused)` จะหยุดทั้งสองเอฟเฟกต์ เปลี่ยนเป็น `(animation-play-state:running)` เพื่อให้ทั้งคู่เล่นต่อ นาฬิกาแต่ละเรือนจะเก็บเวลาที่ผ่านไปของตัวเอง",
+      "หากต้องการหยุดเฉพาะการเคลื่อนที่ ให้ตั้ง `animation-play-state: paused, running` รายการแรกตรงกับ `travel` และรายการที่สองตรงกับ `highlight` หาก `animation` แบบย่อที่ตามมารีเซ็ตสถานะ ให้ย้ายการประกาศแยกไปไว้หลังแบบย่อแล้วตรวจรายการค่าที่คำนวณแล้วบนตัวชี้",
+      "พร็อพเพอร์ตีแบบย่อที่อยู่นอกเลเยอร์อาจชนะคลาสในเลเยอร์ `utilities` ได้เช่นกัน ตรวจว่าการประกาศใดชนะก่อนสลับคลาส"
+    ],
+    "classes": "(animation-play-state:paused) (animation-play-state:running)"
+  }
+]

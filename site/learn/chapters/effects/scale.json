@@ -1,0 +1,130 @@
+[
+  {
+    "id": "factor-and-area",
+    "keys": [
+      "0.5",
+      "1",
+      "1.5 1",
+      "-1 1",
+      "none"
+    ],
+    "en": [
+      "Compare length and area",
+      "A single factor applies to both screen axes. The demo’s 96px by 56px box would appear 48px wide and 28px high. That leaves one quarter of the original area.",
+      "An explicit identity scale preserves dimensions. It still creates a stacking context on this box.",
+      "Stretch only the width. The painted area grows by half because the vertical factor stays at one.",
+      "Reflect horizontally around the origin. With a left-edge origin the reflected box extends to the left of its layout slot.",
+      "Remove this scaling step. Other transforms on the element or its ancestors can still change the final dimensions."
+    ],
+    "tw": [
+      "比較長度和面積",
+      "單一倍率同時套用到螢幕的兩個軸。範例中寬 96px、高 56px 的盒子會顯示為 48px 寬、28px 高，面積只剩四分之一。",
+      "明確指定原始倍率時，尺寸不變，但這個盒子仍會建立堆疊上下文。",
+      "只拉寬盒子。垂直倍率維持一倍，繪製面積因此增加一半。",
+      "以原點為基準左右鏡射。若原點在左緣，鏡射後的盒子會伸到原排版位置的左側。",
+      "移除這一步縮放。元素或祖先上的其他變形仍可能改變最後的尺寸。"
+    ],
+    "cn": [
+      "比较长度和面积",
+      "单个系数同时应用到屏幕的两个轴。示例中宽 96px、高 56px 的盒子会显示为 48px 宽、28px 高，面积只剩四分之一。",
+      "显式指定原始倍率时尺寸不变，但这个盒子仍会创建层叠上下文。",
+      "只拉宽盒子。垂直倍率保持一倍，绘制面积因此增加一半。",
+      "以原点为基准左右镜像翻转。如果原点在左边缘，翻转后的盒子会延伸到原布局位置的左侧。",
+      "移除这一步缩放。元素或祖先上的其他变换仍可能改变最终尺寸。"
+    ],
+    "ja": [
+      "長さと面積を比べる",
+      "一つの倍率が縦横両方に効きます。例の幅 96px、高さ 56px のボックスが幅 48px、高さ 28px に見えます。面積は元の 4 分の 1 です。",
+      "元の倍率を明示します。寸法は変わりませんが、このボックスに重ね合わせコンテキストができます。",
+      "幅だけを伸ばします。縦の倍率は 1 のままなので描画面積は 1.5 倍になります。",
+      "原点を基準に左右反転します。左端を原点にすると、元の配置領域の左側に反転したボックスが現れます。",
+      "この拡大縮小を解除します。要素や祖先にほかの変形があれば最終寸法は変わる場合があります。"
+    ],
+    "ko": [
+      "길이와 면적 비교하기",
+      "배율 하나가 가로와 세로 모두에 적용됩니다. 예제의 너비 96px, 높이 56px인 상자가 너비 48px, 높이 28px로 보입니다. 면적은 원래의 4분의 1입니다.",
+      "원래 배율을 명시합니다. 크기는 달라지지 않아도 이 상자에 쌓임 맥락이 생깁니다.",
+      "너비만 늘립니다. 세로 배율은 1이므로 그려지는 면적이 절반만큼 늘어납니다.",
+      "원점을 기준으로 좌우를 뒤집습니다. 원점이 왼쪽 가장자리에 있으면 상자가 원래 배치 영역의 왼쪽에 나타납니다.",
+      "이 확대·축소 단계를 해제합니다. 요소나 조상에 있는 다른 변환은 최종 크기에 계속 영향을 줄 수 있습니다."
+    ],
+    "th": [
+      "เปรียบเทียบความยาวกับพื้นที่",
+      "ตัวคูณเดียวมีผลกับทั้งสองแกนบนจอ กล่องขนาด 96px คูณ 56px ในตัวอย่างจะดูกว้าง 48px สูง 28px เหลือพื้นที่หนึ่งในสี่ของเดิม",
+      "ระบุอัตราส่วนเดิมอย่างชัดเจน ขนาดไม่เปลี่ยนแต่กล่องนี้ยังสร้างบริบทการซ้อน",
+      "ยืดเฉพาะความกว้าง ตัวคูณแนวตั้งยังเป็นหนึ่ง พื้นที่ที่วาดจึงเพิ่มขึ้นครึ่งหนึ่ง",
+      "กลับภาพซ้ายขวารอบจุดกำเนิด หากจุดกำเนิดอยู่ขอบซ้าย กล่องที่กลับแล้วจะยื่นไปทางซ้ายของพื้นที่เดิมในเลย์เอาต์",
+      "ยกเลิกขั้นตอนย่อขยายนี้ การแปลงรูปอื่นบนตัวองค์ประกอบหรือชั้นนอกยังเปลี่ยนขนาดสุดท้ายได้"
+    ]
+  },
+  {
+    "id": "mirror-icon",
+    "en": [
+      "Mirror a navigation arrow",
+      "A forward arrow often needs to point the other way when a page switches reading direction. Use `scale: -1 1` on the arrow alone. A negative horizontal factor leaves the upper edge at the top, which matters for an asymmetrical arrow with a curved tail.",
+      "The example uses `:dir(rtl)` to match the link’s direction, including a direction inherited from an ancestor. Change the container’s `dir` to `ltr` to see the original shape. For a logo or an icon marking a geographic direction, decide whether a reversal would change its meaning."
+    ],
+    "tw": [
+      "左右翻轉導覽箭頭",
+      "頁面切換閱讀方向時，前進箭頭常需要跟著反向。只對箭頭套用 `scale: -1 1`。水平方向用負倍率，上緣仍在上方，對尾端帶有弧度的不對稱箭頭很重要。",
+      "範例使用 `:dir(rtl)` 比對連結的方向，也涵蓋從祖先繼承的方向。將容器的 `dir` 改成 `ltr` 就能看到原始圖形。若是標誌或標示地理方位的圖示，請先判斷翻轉是否會改變含意。"
+    ],
+    "cn": [
+      "水平翻转导航箭头",
+      "页面切换阅读方向时，前进箭头经常需要跟着反向。只对箭头应用 `scale: -1 1`。水平方向用负倍率，上边缘仍在上方，这对于尾部带弧度的不对称箭头很重要。",
+      "示例用 `:dir(rtl)` 匹配链接的方向，包括从祖先继承的方向。把容器的 `dir` 改为 `ltr` 就能看到原始图形。对于标志或标记地理方向的图标，请先判断翻转是否会改变含义。"
+    ],
+    "ja": [
+      "ナビゲーションの矢印を反転する",
+      "ページの書字方向に合わせて進む矢印の向きを変える場合、矢印だけに `scale: -1 1` を指定します。横の倍率だけを負にすると上端は上のままです。尾が曲がった非対称の矢印ではこの違いが重要です。",
+      "例では `:dir(rtl)` で祖先から継承した方向も含めてリンクの方向を判定します。コンテナーの `dir` を `ltr` に変えると元の形を確認できます。ロゴや地理的な方向を示すアイコンは、反転で意味が変わらないか考えてください。"
+    ],
+    "ko": [
+      "탐색 화살표 좌우 반전하기",
+      "페이지의 읽기 방향이 바뀌면 앞으로 가는 화살표도 반대쪽을 가리켜야 할 때가 많습니다. 화살표에만 `scale: -1 1`을 적용하세요. 가로 배율만 음수이므로 위쪽은 위에 남습니다. 꼬리가 휘어진 비대칭 화살표에서는 이 차이가 중요합니다.",
+      "예제는 `:dir(rtl)`로 조상에서 상속한 방향을 포함해 링크의 방향을 판별합니다. 컨테이너의 `dir`을 `ltr`로 바꾸면 원래 모양을 볼 수 있습니다. 로고나 지리적 방위를 나타내는 아이콘은 뒤집었을 때 의미가 달라지는지 먼저 판단하세요."
+    ],
+    "th": [
+      "กลับทิศลูกศรนำทาง",
+      "เมื่อเปลี่ยนทิศทางการอ่านของหน้า ลูกศรไปข้างหน้ามักต้องชี้อีกทาง ใช้ `scale: -1 1` เฉพาะกับลูกศร ตัวคูณแนวนอนที่ติดลบจะคงขอบบนไว้ด้านบน ซึ่งสำคัญกับลูกศรไม่สมมาตรที่มีหางโค้ง",
+      "ตัวอย่างใช้ `:dir(rtl)` ตรวจทิศทางของลิงก์ รวมถึงทิศที่สืบทอดจากองค์ประกอบชั้นนอก เปลี่ยน `dir` บนกล่องเป็น `ltr` เพื่อดูรูปเดิม สำหรับโลโก้หรือไอคอนบอกทิศทางภูมิศาสตร์ ให้พิจารณาว่ากลับภาพแล้วความหมายเปลี่ยนหรือไม่"
+    ],
+    "css": ".next svg {\n  display: inline-block;\n  vertical-align: middle;\n}\n.next:dir(rtl) svg {\n  scale: -1 1;\n}",
+    "html": "<nav dir=\"rtl\">\n  <a class=\"next\" href=\"#step-2\">\n    2\n    <svg width=\"24\" height=\"24\" aria-hidden=\"true\">\n      <path d=\"M4 19 Q4 9 12 9 H20 M14 3 L20 9 L14 15\"\n            stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/>\n    </svg>\n  </a>\n</nav>\n<section id=\"step-2\">2</section>",
+    "source": "https://www.w3.org/TR/selectors-4/#the-dir-pseudo"
+  },
+  {
+    "id": "zero-crossing",
+    "en": [
+      "Why a mirrored icon disappears halfway",
+      "A linear transition from `1 1` to `-1 1` crosses zero on the horizontal axis. At the midpoint every column maps to the same line. The transformation has no inverse, so the browser skips drawing the element at that instant.",
+      "If the icon must stay legible during direction changes, switch the reflection immediately and transition a different property such as color. Check that a broad `transition: all 200ms` rule on the icon does not animate the reflection by accident."
+    ],
+    "tw": [
+      "鏡射時圖示為何中途消失",
+      "從 `1 1` 等速過渡到 `-1 1` 時，水平倍率會經過零。到達中點時，每個直欄都映射到同一條線。這時變形無法反轉運算，瀏覽器會在該瞬間略過這個元素的繪製。",
+      "若切換方向時圖示必須一直清晰可辨，可立即翻轉圖示，改讓顏色等其他屬性產生轉場。請檢查圖示是否套用了 `transition: all 200ms`，以免意外把鏡射也納入轉場。"
+    ],
+    "cn": [
+      "镜像翻转时图标为何中途消失",
+      "从 `1 1` 线性过渡到 `-1 1` 时，水平倍率会经过零。到达中点时，每一列都映射到同一条线。此时变换不可逆，浏览器会在这一瞬间跳过该元素的绘制。",
+      "如果切换方向时图标必须始终清晰可辨，可以立即翻转图标，让颜色等其他属性过渡。请检查图标是否应用了 `transition: all 200ms`，以免意外把镜像翻转也纳入过渡。"
+    ],
+    "ja": [
+      "反転の途中でアイコンが消える理由",
+      "`1 1` から `-1 1` へ等速で変化すると、横の倍率はゼロを通ります。中間点ですべての列が同じ線に重なります。この瞬間は逆変換できないのでブラウザーが要素の描画を省きます。",
+      "方向を変える間もアイコンを読めるようにするには反転を即座に行い、色など別のプロパティだけを徐々に変えます。アイコンに `transition: all 200ms` が指定されて意図せず反転までアニメーションしていないか確認します。"
+    ],
+    "ko": [
+      "반전 도중 아이콘이 사라지는 이유",
+      "`1 1`에서 `-1 1`로 선형 전환하면 가로 배율이 0을 지납니다. 중간 지점에서는 모든 열이 한 줄에 겹칩니다. 이 순간에는 역변환이 불가능해 브라우저가 요소를 그리지 않습니다.",
+      "방향이 바뀌는 동안에도 아이콘을 알아볼 수 있어야 한다면 즉시 뒤집고 색상 같은 다른 속성만 전환합니다. 아이콘에 `transition: all 200ms`가 적용되어 반전까지 애니메이션되는지 확인하세요."
+    ],
+    "th": [
+      "ทำไมไอคอนจึงหายไประหว่างกลับภาพ",
+      "การเปลี่ยนเชิงเส้นจาก `1 1` เป็น `-1 1` ทำให้ตัวคูณแนวนอนผ่านศูนย์ ณ จุดกึ่งกลาง ทุกคอลัมน์ทับกันเป็นเส้นเดียว การแปลงรูปจึงย้อนกลับไม่ได้ในขณะนั้นและเบราว์เซอร์จะข้ามการวาดองค์ประกอบ",
+      "หากต้องเห็นไอคอนชัดตลอดการเปลี่ยนทิศ ให้กลับภาพทันทีแล้วค่อย ๆ เปลี่ยนพร็อพเพอร์ตีอื่น เช่น สี ตรวจว่าไอคอนไม่ได้ใช้ `transition: all 200ms` ซึ่งอาจทำให้การกลับภาพเคลื่อนไหวโดยไม่ตั้งใจ"
+    ],
+    "source": "https://www.w3.org/TR/css-transforms-1/#interpolation-of-transforms"
+  }
+]

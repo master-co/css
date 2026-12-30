@@ -1,0 +1,104 @@
+[
+  {
+    "id": "account-for-the-overshoot",
+    "en": [
+      "Account for all 44 extra pixels",
+      "The section’s content width is `160px`. With `width: 100%`, the article requests all of it for content. The browser then adds `20px` of padding twice and two `2px` borders. The article reaches `204px`, exactly `44px` beyond the guide.",
+      "Try temporarily disabling the horizontal padding. The discrepancy drops to `4px`. Disable the border as well and the edges meet. That isolates a sizing problem even when a long label might look like the cause. The text “100%” in the sample is only a label and stays the same after the switch."
+    ],
+    "tw": [
+      "算出多出來的 44 像素",
+      "外層區段的內容寬度是 `160px`。設定 `width: 100%` 時，文章區塊把全部寬度都分給內容。瀏覽器再加上兩側各 `20px` 的內距與兩道 `2px` 邊框，區塊就會寬達 `204px`，剛好超出參考線 `44px`。",
+      "試著暫時停用水平內距，差距會降到 `4px`。再停用邊框，兩邊就會對齊。即使看起來像是標籤太長，也能這樣找出尺寸問題。範例中的「100%」只是標籤文字，切換後仍然不變。"
+    ],
+    "cn": [
+      "算出多出来的 44 像素",
+      "外层区段的内容宽度是 `160px`。设置 `width: 100%` 时，文章区块把全部宽度都分给内容。浏览器再加上两侧各 `20px` 的内边距与两道 `2px` 边框，区块就会宽达 `204px`，刚好超出参考线 `44px`。",
+      "试着暂时停用水平内边距，差距会降到 `4px`。再停用边框，两边就会对齐。即使看起来像是标签太长，也能这样找出尺寸问题。示例中的“100%”只是标签文字，切换后仍然不变。"
+    ],
+    "ja": [
+      "余分な 44 ピクセルを計算する",
+      "外側のセクションの内容幅は `160px` です。記事に `width: 100%` を指定すると内容だけで全幅を使います。開発者ツールで左右各 `20px` のパディングと 2 本の `2px` の境界線を加えると、全幅は `204px` で、ちょうど `44px` はみ出します。",
+      "左右のパディングを一時的に無効にすると、差は `4px` になります。境界線も無効にすると端がそろいます。長いラベルが原因に見えるときでも、こうしてサイズ指定の問題を切り分けられます。例の「100%」はラベルの文字なので切り替えても変わりません。"
+    ],
+    "ko": [
+      "넘치는 44픽셀 계산하기",
+      "바깥 구역의 내용 너비는 `160px`입니다. 본문에 `width: 100%`를 설정하면 내용만으로 전체를 사용합니다. 개발자 도구에서 양쪽 `20px`씩의 안쪽 여백과 두 개의 `2px` 테두리를 더하면 전체 너비가 `204px`이 됩니다. 기준선에서 정확히 `44px` 벗어납니다.",
+      "가로 안쪽 여백을 잠시 끄면 차이가 `4px`로 줄어듭니다. 테두리까지 끄면 가장자리가 맞습니다. 긴 레이블 때문인 것처럼 보여도 이렇게 크기 지정 문제를 분리해 볼 수 있습니다. 예제의 ‘100%’는 레이블 텍스트일 뿐이므로 전환해도 그대로입니다."
+    ],
+    "th": [
+      "หาที่มาของ 44 พิกเซลส่วนเกิน",
+      "พื้นที่เนื้อหาของส่วนครอบกว้าง `160px` เมื่อกำหนด `width: 100%` บทความจะขอใช้ทั้งหมดสำหรับเนื้อหา ลองบวกระยะขอบในด้านละ `20px` และเส้นขอบสองด้านหนา `2px` ในเครื่องมือนักพัฒนา บทความจะกว้าง `204px` ล้นแนวเทียบพอดี `44px`",
+      "ลองปิดระยะขอบในแนวนอนชั่วคราว ส่วนต่างจะเหลือ `4px` ปิดเส้นขอบด้วยแล้วขอบจะตรงกัน วิธีนี้ช่วยแยกปัญหาการกำหนดขนาดได้แม้ดูเหมือนว่าเกิดจากป้ายข้อความยาว ข้อความ “100%” ในตัวอย่างเป็นเพียงป้ายที่ยังคงเดิมหลังสลับค่า"
+    ]
+  },
+  {
+    "id": "fit-the-normal-block",
+    "en": [
+      "Choose a fix that survives new spacing",
+      "Use the preview’s `w-auto` on a normal block in flow. The browser can solve for the width after subtracting horizontal margins, borders and padding. Raising the padding later reduces the space inside.",
+      "If the block needs an explicit percentage, remove the example’s `box-sizing: content-box` and replace `w-auto` with `w-full box-border`. With no margins this also gives a `160px` border box. The value of the percentage is now assigned to the outer edge of the border. The height remains automatic in both versions, so wrapped lines can still increase it."
+    ],
+    "tw": [
+      "選擇間距改變後仍適用的做法",
+      "一般排版流程中的區塊可以使用預覽裡的 `w-auto`。瀏覽器能先扣掉水平方向的外距、邊框和內距，再算出寬度。日後增加內距，內部空間會跟著縮小。",
+      "若區塊需要指定百分比，請移除範例中的 `box-sizing: content-box`，並把 `w-auto` 換成 `w-full box-border`。沒有外距時，這樣也會得到 `160px` 的邊框盒。百分比這時量到邊框外緣。兩種做法的高度都維持自動，換行仍可讓高度增加。"
+    ],
+    "cn": [
+      "选择间距改变后仍适用的做法",
+      "普通布局流中的区块可以使用预览里的 `w-auto`。浏览器能先扣除水平方向的外边距、边框和内边距，再算出宽度。今后增加内边距，内部空间会跟着缩小。",
+      "若区块需要指定百分比，请移除示例里的 `box-sizing: content-box`，并把 `w-auto` 换成 `w-full box-border`。没有外边距时，这样也会得到 `160px` 的边框盒。百分比这时量到边框外缘。两种做法的高度都保持自动，换行仍可让高度增加。"
+    ],
+    "ja": [
+      "間隔を変えても使える直し方",
+      "通常フローのブロックならプレビューの `w-auto` を使います。ブラウザーは横方向のマージン、境界線、パディングを引いて幅を求めます。後でパディングを増やすと内側の空間が減ります。",
+      "ブロックにパーセント指定が必要な場合は、例の `box-sizing: content-box` を削除し、`w-auto` を `w-full box-border` に置き換えます。マージンがなければこれでも境界ボックスは `160px` です。パーセント値は境界線の外側までの幅に適用されます。どちらも高さは自動のままなので、折り返しに応じて高さが増します。"
+    ],
+    "ko": [
+      "간격이 바뀌어도 유지되는 해결책 고르기",
+      "일반 흐름의 블록에는 미리보기의 `w-auto`를 사용합니다. 브라우저는 가로 방향의 바깥 여백, 테두리, 안쪽 여백을 뺀 뒤 너비를 구합니다. 나중에 안쪽 여백을 늘리면 내부 공간이 줄어듭니다.",
+      "블록 너비에 백분율을 명시하려면 예제의 `box-sizing: content-box`를 지우고 `w-auto`를 `w-full box-border`로 바꿉니다. 바깥 여백이 없으면 이 방법으로도 테두리 상자 너비는 `160px`입니다. 백분율이 테두리 바깥 경계까지 적용됩니다. 두 방법 모두 높이가 자동으로 유지되어 줄바꿈에 따라 커질 수 있습니다."
+    ],
+    "th": [
+      "เลือกวิธีแก้ที่ยังใช้ได้เมื่อเปลี่ยนระยะ",
+      "สำหรับบล็อกในโฟลว์ปกติ ใช้ `w-auto` ตามตัวอย่าง เบราว์เซอร์จะคำนวณความกว้างหลังหักระยะขอบนอก เส้นขอบ และระยะขอบในตามแนวนอน เมื่อเพิ่มระยะขอบในภายหลัง พื้นที่ด้านในจะลดลง",
+      "หากต้องกำหนดความกว้างของบล็อกเป็นเปอร์เซ็นต์ ให้ลบ `box-sizing: content-box` ออกจากตัวอย่างแล้วเปลี่ยน `w-auto` เป็น `w-full box-border` เมื่อไม่มีระยะขอบนอก กล่องถึงเส้นขอบจะกว้าง `160px` เช่นกัน เปอร์เซ็นต์นี้วัดถึงด้านนอกของเส้นขอบ ทั้งสองวิธียังคงความสูงอัตโนมัติ จึงสูงขึ้นตามการตัดบรรทัดได้"
+    ],
+    "css": ".field {\n  box-sizing: border-box;\n  width: 100%;\n  padding: 16px 20px;\n  border: 2px solid;\n}",
+    "classes": "w-full box-border",
+    "source": "https://www.w3.org/TR/CSS22/visudet.html#blockwidth"
+  },
+  {
+    "id": "test-with-margins",
+    "en": [
+      "Add margins to distinguish the fixes",
+      "On the sample article, try `margin-inline: 8px`. The automatic width leaves a `144px` border box centered between the two margins. The full-width border box still takes `160px`. In left-to-right text the starting margin moves its right edge `8px` past the guide.",
+      "When the border sits inside the frame but the page still scrolls horizontally, inspect the widest descendant. A fixed-width image or an unbroken URL can protrude through a correctly sized parent. Hiding the overflow on the whole page would also hide useful content."
+    ],
+    "tw": [
+      "加上外距看出差別",
+      "在範例的文章區塊上試試 `margin-inline: 8px`。自動寬度會讓邊框盒寬 `144px`，置於兩側外距中間。滿寬的邊框盒仍佔 `160px`。在由左至右的文字方向下，起始側外距會讓右緣超出參考線 `8px`。",
+      "若邊框已在框線內，頁面卻仍能水平捲動，請檢查最寬的子孫元素。固定寬度的圖片或無法斷行的網址可能穿出尺寸正確的父元素。隱藏整頁溢出的部分也會藏起有用內容。"
+    ],
+    "cn": [
+      "加上外边距看出差别",
+      "在示例的文章区块上试试 `margin-inline: 8px`。自动宽度会让边框盒宽 `144px`，位于两侧外边距中间。满宽的边框盒仍占 `160px`。在从左到右的文字方向下，起始侧外边距会让右缘超出参考线 `8px`。",
+      "若边框已在框线内，页面却仍能水平滚动，请检查最宽的后代元素。固定宽度的图片或无法断行的网址可能超出尺寸正确的父元素。隐藏整页溢出的部分也会藏起有用内容。"
+    ],
+    "ja": [
+      "マージンを加えて違いを確認する",
+      "例の記事に `margin-inline: 8px` を加えます。自動幅なら境界ボックスは `144px` で両側のマージンの間に収まります。全幅指定では境界ボックスは `160px` のままです。左から右に書く場合、始端のマージンによって右端が目印から `8px` はみ出します。",
+      "境界線が枠内にあるのにページを横にスクロールできるなら、一番広い子孫を調べます。固定幅の画像や折り返せない URL が、正しい寸法の親からはみ出すことがあります。ページ全体のはみ出しを隠すと必要な内容も見えなくなります。"
+    ],
+    "ko": [
+      "바깥 여백을 더해 차이 확인하기",
+      "예제 본문에 `margin-inline: 8px`을 지정해 보세요. 자동 너비에서는 테두리 상자가 `144px`이 되어 양쪽 바깥 여백 사이에 놓입니다. 전체 너비로 지정한 테두리 상자는 여전히 `160px`을 차지합니다. 왼쪽에서 오른쪽으로 쓰면 시작 쪽 바깥 여백 때문에 오른쪽 끝이 기준선에서 `8px` 벗어납니다.",
+      "테두리가 틀 안에 있는데도 페이지가 가로로 스크롤되면 가장 넓은 자손을 확인합니다. 고정 너비 이미지나 끊기지 않는 URL이 크기가 올바른 부모를 벗어날 수 있습니다. 페이지 전체에서 넘친 부분을 숨기면 필요한 내용까지 감춰집니다."
+    ],
+    "th": [
+      "เพิ่มระยะขอบนอกเพื่อดูความต่าง",
+      "ลองกำหนด `margin-inline: 8px` ที่บทความในตัวอย่าง ความกว้างอัตโนมัติจะเหลือกล่องถึงเส้นขอบกว้าง `144px` อยู่กึ่งกลางระหว่างระยะขอบนอกสองด้าน ส่วนกล่องที่ใช้ความกว้างเต็มยังคงกว้าง `160px` เมื่อเขียนจากซ้ายไปขวา ระยะขอบนอกด้านเริ่มจะดันขอบขวาให้ล้นแนวเทียบ `8px`",
+      "หากเส้นขอบอยู่ในกรอบแล้วแต่หน้าเว็บยังเลื่อนแนวนอนได้ ให้ตรวจองค์ประกอบลูกหลานที่กว้างที่สุด ภาพกว้างคงที่หรือ URL ที่ตัดบรรทัดไม่ได้อาจล้นองค์ประกอบแม่ที่มีขนาดถูกต้อง การซ่อนส่วนล้นของทั้งหน้าจะซ่อนเนื้อหาที่มีประโยชน์ด้วย"
+    ]
+  }
+]

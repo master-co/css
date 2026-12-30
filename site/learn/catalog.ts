@@ -41,7 +41,7 @@ export function describe(article: Article, locale: string) {
   return {
     id, title, definition, description: definition.replaceAll('`', ''), observation, troubleshooting,
     category: language(locale)[kind], property, spec,
-    url: '/learn-css/' + id, sourcePath: 'site/learn/' + article.file,
+    url: '/learn-css/' + id,
     urlSource: article.source ?? spec.url,
     extension: property === 'user-drag' || property === '-webkit-font-smoothing'
   }
@@ -57,8 +57,8 @@ export function seeAlso(id: string, locale: string) {
 
 /** Dates and reviews include the experiment and conditions, while each language
  * depends only on its own copy and the shared source. */
-export function articleSource(article: Article, locale: string) {
+export function experimentSource(article: Article, locale: string) {
   const { en, tw, cn, ja, ko, th, title, file, ...experiment } = article
   const lang = locale as Language
-  return JSON.stringify([title?.[lang], { en, tw, cn, ja, ko, th }[lang], experiment, standards[article.property ?? article.id]])
+  return [title?.[lang], { en, tw, cn, ja, ko, th }[lang], experiment, standards[article.property ?? article.id]]
 }

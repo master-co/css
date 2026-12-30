@@ -1,13 +1,8 @@
 ---
-import { createPageMetadata } from '@master/internal-site/factories/create-page'
-import dictionaries from '~/site/dictionaries'
 import Article from '~/site/learn/Article.astro'
-import { byId, describe } from '~/site/learn/catalog'
+import { lessonMetadata, type LessonProps } from '~/site/learn/route'
 
-interface Props { params: { topic: string, locale: string } }
-export function generateMetadata({ params }: Props) {
-  const { title, description, category } = describe(byId.get(params.topic)!, params.locale)
-  return createPageMetadata({ title, description, category }, dictionaries)({ params })
-}
+type Props = LessonProps
+export const generateMetadata = lessonMetadata
 ---
 <Article {...Astro.props} />

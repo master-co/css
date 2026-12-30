@@ -1,0 +1,116 @@
+[
+  {
+    "id": "read-from-the-leading-edge",
+    "en": [
+      "Start at the previous block",
+      "Each vertical label is `32px` wide. A stays against the right edge of the `200px` frame. B initially starts at A’s left edge, `168px` from the frame’s left side. The `mys(24)` class adds a margin to B’s right. Its starting edge moves left to `144px` and its far edge to `112px`.",
+      "Change only `direction` to `rtl`. It reverses the inline direction, while the block start stays on the right. Switch `writing-mode` to `vertical-lr` to put the start margin on the left."
+    ],
+    "tw": [
+      "從前一個區塊開始量",
+      "每個直排標籤寬 `32px`。A 緊靠 `200px` 外框的右緣。B 原本從 A 的左緣開始，距外框左側 `168px`。類別 `mys(24)` 在 B 右側加入外距，讓起點往左移到 `144px` 處，另一端移到 `112px` 處。",
+      "只將 `direction` 改為 `rtl`，行內方向會反轉，區塊起點仍在右邊。若要將起點外距移至左邊，請將 `writing-mode` 改為 `vertical-lr`。"
+    ],
+    "cn": [
+      "从前一个块开始测量",
+      "每个竖排标签宽 `32px`。A 紧靠 `200px` 外框的右边缘。B 原本从 A 的左边缘开始，距外框左侧 `168px`。类名 `mys(24)` 在 B 右侧加上外边距，让起点往左移到 `144px` 处，另一端移到 `112px` 处。",
+      "只把 `direction` 改为 `rtl`，行内方向会反转，块起点仍在右边。若要把起始外边距移到左边，请把 `writing-mode` 改为 `vertical-lr`。"
+    ],
+    "ja": [
+      "直前のブロックから測る",
+      "縦書きのラベルの幅は各 `32px` です。A は幅 `200px` の枠の右端に接したままです。B の開始位置は最初、枠の左から `168px` の A の左端にあります。`mys(24)` で B の右側にマージンを付けると、開始位置は左へ移って `144px`、反対側の端は `112px` になります。",
+      "`direction` だけを `rtl` にすると、インライン方向は反転しますが、ブロックの開始側は右のままです。開始側のマージンを左にするには `writing-mode` を `vertical-lr` に変えます。"
+    ],
+    "ko": [
+      "이전 블록에서 재기",
+      "세로쓰기 레이블의 너비는 각각 `32px`입니다. A는 너비 `200px`인 틀의 오른쪽 끝에 붙어 있습니다. B는 처음에 틀의 왼쪽에서 `168px` 떨어진 A의 왼쪽 끝에서 시작합니다. `mys(24)` 클래스로 B의 오른쪽에 여백을 주면 시작점은 왼쪽으로 이동해 `144px`, 반대쪽 끝은 `112px` 위치에 옵니다.",
+      "`direction`만 `rtl`로 바꾸면 인라인 방향은 뒤집히지만 블록 시작 쪽은 오른쪽 그대로입니다. 시작 여백을 왼쪽으로 옮기려면 `writing-mode`를 `vertical-lr`로 바꿉니다."
+    ],
+    "th": [
+      "วัดจากบล็อกก่อนหน้า",
+      "ป้ายแนวตั้งแต่ละอันกว้าง `32px` โดย A ยังชิดด้านขวาของกรอบกว้าง `200px` เดิม B เริ่มที่ขอบซ้ายของ A ซึ่งห่างจากด้านซ้ายของกรอบ `168px` คลาส `mys(24)` เพิ่มระยะขอบนอกทางขวาของ B จุดเริ่มต้นจึงเลื่อนไปทางซ้ายที่ตำแหน่ง `144px` และอีกขอบอยู่ที่ `112px`",
+      "เมื่อเปลี่ยนเฉพาะ `direction` เป็น `rtl` ทิศทางอินไลน์จะกลับด้าน แต่จุดเริ่มต้นบล็อกยังอยู่ทางขวา ถ้าต้องการย้ายระยะขอบนอกที่ต้นแกนไปด้านซ้าย ให้เปลี่ยน `writing-mode` เป็น `vertical-lr`"
+    ]
+  },
+  {
+    "id": "section-divider",
+    "keys": [
+      "0",
+      "24px",
+      "auto"
+    ],
+    "en": [
+      "Separate the first block of a group",
+      "Clear the leading margin when a section opens the document. Any trailing margin from a previous sibling still counts.",
+      "Use a deliberate break before a new group. Check for an adjoining end margin on its neighbor. Two positive block margins can collapse even in vertical writing.",
+      "Here the margin resolves to zero in block layout. Keep `vertical-rl` and add `display: flex` and `flex-direction: column` to the parent. B absorbs the spare `136px` on its right and moves to the left edge."
+    ],
+    "tw": [
+      "分隔群組的第一個區塊",
+      "段落位於文件開頭時，清掉起點外距。若前面仍有相鄰元素，它的終點外距仍會影響間距。",
+      "在新群組前保留明顯的分隔。檢查前一個區塊的終點外距。即使是直排，兩個相鄰的正外距也可能折疊。",
+      "在這裡的一般區塊排版中，外距為零。保留 `vertical-rl`，在父元素加上 `display: flex` 和 `flex-direction: column`。B 右側的外距就會吸收剩餘的 `136px`，讓 B 貼齊左緣。"
+    ],
+    "cn": [
+      "分隔分组的第一个块",
+      "段落位于文档开头时，清除起始外边距。如果前面仍有相邻元素，它的结束外边距仍会影响间距。",
+      "在新分组前保留明显的分隔。检查前一个块的结束外边距。即使是竖排，两个相邻的正外边距也可能折叠。",
+      "在这里的普通块布局中，外边距为零。保留 `vertical-rl`，在父元素加上 `display: flex` 和 `flex-direction: column`。B 右侧的外边距就会吸收剩余的 `136px`，让 B 靠到左边缘。"
+    ],
+    "ja": [
+      "グループの先頭を区切る",
+      "文書の先頭にある節では開始マージンをなくします。前に別の要素があれば、その終了マージンの分は残ります。",
+      "グループの前をはっきり空けます。直前のブロックの終了マージンも確認します。縦書きでも隣接する正のマージンは相殺されることがあります。",
+      "このブロックレイアウトではマージンはゼロです。`vertical-rl` を保ったまま親に `display: flex` と `flex-direction: column` を加えます。B の右マージンが残りの `136px` をすべて使い、B が左端に移ります。"
+    ],
+    "ko": [
+      "그룹의 첫 블록 구분하기",
+      "문서의 첫 부분에서는 시작 여백을 없앱니다. 앞에 다른 요소가 있다면 그 요소의 끝 여백은 여전히 간격에 영향을 줍니다.",
+      "새 그룹 앞에 뚜렷한 간격을 둡니다. 이전 블록의 끝 여백도 살펴봅니다. 세로쓰기에서도 인접한 양수 여백끼리 상쇄될 수 있습니다.",
+      "이 블록 레이아웃에서는 바깥 여백이 0입니다. `vertical-rl`을 유지하고 부모에 `display: flex`와 `flex-direction: column`을 추가하세요. B의 오른쪽 바깥 여백이 남은 `136px`을 모두 차지하면서 B는 왼쪽 끝으로 이동합니다."
+    ],
+    "th": [
+      "เว้นระยะหน้าบล็อกแรกของกลุ่ม",
+      "ล้างระยะขอบนอกที่ต้นแกนเมื่อหัวข้ออยู่ต้นเอกสาร ถ้ามีองค์ประกอบก่อนหน้า ระยะขอบนอกท้ายขององค์ประกอบนั้นยังมีผลอยู่",
+      "แยกกลุ่มใหม่ด้วยช่องว่างที่เห็นชัด ตรวจระยะขอบนอกท้ายของบล็อกก่อนหน้าด้วย ระยะขอบนอกที่เป็นค่าบวกที่ติดกันอาจยุบรวมแม้ในโหมดเขียนแนวตั้ง",
+      "ในเลย์เอาต์แบบบล็อกนี้ระยะขอบนอกเป็นศูนย์ คง `vertical-rl` ไว้แล้วเพิ่ม `display: flex` และ `flex-direction: column` ที่องค์ประกอบแม่ ระยะขอบนอกด้านขวาของ B จะใช้พื้นที่ที่เหลือ `136px` จน B ชิดขอบซ้าย"
+    ],
+    "source": "https://www.w3.org/TR/css-writing-modes-4/#abstract-box"
+  },
+  {
+    "id": "optional-first-line",
+    "en": [
+      "Skip the margin when a notice is hidden",
+      "Suppose a holiday notice appears above two pickup instructions only on certain days. Give a paragraph `16px` of start margin only if a preceding paragraph is also visible. Here `~` can match across intervening siblings, and `:not([hidden])` excludes paragraphs marked `hidden` on either side. Move that attribute to the middle paragraph and the two remaining paragraphs still have one gap.",
+      "Try replacing the last selector with `.notice > p + p` and hide only the holiday notice again. The hidden paragraph still counts as a sibling. The first instruction starts `17px` below the top instead of just inside the `1px` border. If your site hides rows through a class, test for that class in the selector."
+    ],
+    "tw": [
+      "第一則通知隱藏時，去掉開頭的外距",
+      "取件說明前只在特定日期顯示休假通知。前面已有可見段落時，才在下一段的區塊起點留 `16px` 外距。`~` 可以跨過中間的同層元素，兩側的 `:not([hidden])` 則排除標有 `hidden` 的段落。把這個屬性移到中間那段，剩下的兩段仍有一個間隔。",
+      "試著把最後一個選擇器改為 `.notice > p + p`，再只隱藏休假通知。隱藏的段落仍算同層元素。第一行說明會從距頂端 `17px` 處開始，與 `1px` 的上框線之間多出一段空白。若網站用 class 隱藏項目，請在選擇器裡改用該 class 判斷。"
+    ],
+    "cn": [
+      "首条通知隐藏时，去掉开头的外边距",
+      "取件说明前只在特定日期显示放假通知。前面已有可见段落时，才在下一段的块起点留 `16px` 外边距。`~` 可以跨过中间的兄弟元素，两侧的 `:not([hidden])` 则排除带有 `hidden` 的段落。把这个属性移到中间那段，剩下的两段之间仍有一个间隔。",
+      "试着把最后一个选择器改为 `.notice > p + p`，再只隐藏放假通知。隐藏的段落仍算兄弟元素。第一行说明会从距顶端 `17px` 处开始，和 `1px` 的上边框之间多出一段空白。如果网站用类隐藏条目，请在选择器里改用该类判断。"
+    ],
+    "ja": [
+      "休業案内を隠したときの先頭の余白",
+      "受け取り方法の前に、特定の日だけ休業案内を出すとします。先に表示する段落がある場合だけ、次の段落の始端に `16px` のマージンを取ります。`~` は間に別の兄弟要素があっても一致します。両側の `:not([hidden])` で `hidden` の付いた段落を除きます。属性を中央の段落に移しても、残りの 2 段落の間に余白が一つ残ります。",
+      "最後のセレクターを `.notice > p + p` に変え、再び休業案内だけを隠します。非表示の段落も兄弟要素に数えられます。受け取り方法の最初の行は上端から `17px` 下に来て、`1px` の上罫線との間に余白ができます。クラスで隠す場合はセレクターでもそのクラスを条件にします。"
+    ],
+    "ko": [
+      "첫 공지를 숨길 때 위쪽 여백 없애기",
+      "수령 안내 앞에 특정 날짜에만 휴무 공지를 표시한다고 가정해 보세요. 앞에 표시되는 문단이 있을 때만 다음 문단의 블록 시작 쪽에 `16px`의 바깥 여백을 줍니다. `~`는 중간에 다른 형제 요소가 있어도 일치합니다. 양쪽의 `:not([hidden])`으로 `hidden`이 붙은 문단을 제외합니다. 이 속성을 가운데 문단으로 옮겨도 남은 두 문단 사이에는 한 번만 간격이 생깁니다.",
+      "마지막 선택자를 `.notice > p + p`로 바꾸고 휴무 공지만 다시 숨겨 보세요. 숨긴 문단도 형제 요소로 셉니다. 첫 안내가 맨 위에서 `17px` 떨어진 곳에 시작하므로 `1px` 위쪽 테두리와 첫 안내 사이에 여백이 생깁니다. 사이트에서 클래스로 항목을 숨긴다면 선택자에서도 그 클래스를 조건으로 쓰세요."
+    ],
+    "th": [
+      "เอาระยะขอบนอกด้านต้นออกเมื่อซ่อนประกาศแรก",
+      "สมมติว่าแสดงประกาศวันหยุดก่อนคำแนะนำการรับของเฉพาะบางวัน ให้เว้นระยะขอบนอกด้านต้นของบล็อก `16px` เฉพาะเมื่อมีย่อหน้าก่อนหน้าที่แสดงอยู่ ในตัวอย่างนี้ `~` ข้ามองค์ประกอบระดับเดียวกันที่คั่นอยู่ได้ ส่วน `:not([hidden])` ทั้งสองด้านช่วยตัดย่อหน้าที่มี `hidden` ออก ลองย้ายแอตทริบิวต์นี้ไปย่อหน้ากลาง สองย่อหน้าที่เหลือยังมีช่องว่างระหว่างกันหนึ่งช่วง",
+      "ลองเปลี่ยนซีเล็กเตอร์สุดท้ายเป็น `.notice > p + p` แล้วกลับไปซ่อนเฉพาะประกาศวันหยุด ย่อหน้าที่ซ่อนยังนับเป็นองค์ประกอบระดับเดียวกัน คำแนะนำแรกจึงเริ่มห่างจากขอบบน `17px` มีช่องว่างเพิ่มจากเส้นขอบหนา `1px` หากเว็บไซต์ใช้คลาสซ่อนรายการ ให้ใช้คลาสนั้นเป็นเงื่อนไขในซีเล็กเตอร์ด้วย"
+    ],
+    "css": ".notice {\n  border: 1px solid;\n  line-height: 24px;\n}\n.notice > p { margin: 0; }\n.notice > :not([hidden]) ~ :not([hidden]) {\n  margin-block-start: 16px;\n}",
+    "html": "<div class=\"notice\">\n  <p hidden>Tomorrow is a holiday.</p>\n  <p>Collect by noon.</p>\n  <p>Bring your ticket.</p>\n</div>",
+    "source": "https://www.w3.org/TR/selectors-4/#general-sibling-combinators"
+  }
+]

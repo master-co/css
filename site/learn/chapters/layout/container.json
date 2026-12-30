@@ -1,0 +1,205 @@
+[
+  {
+    "id": "name-and-type",
+    "keys": [
+      "none",
+      "card",
+      "card / inline-size",
+      "card panel / inline-size",
+      "none / inline-size"
+    ],
+    "en": [
+      "Read the two sides of the slash",
+      "Clear the names and restore the normal type. In the preview both labels remain in the grid. The two `32px` labels and their `4px` gap make a group `68px` tall.",
+      "Give the container a name only. The omitted type resets to `normal`. A width query cannot use this section, even if a separate earlier declaration had enabled size queries.",
+      "Register the name and make the inline axis queryable. The `200px` width passes the condition. B leaves the grid, the gap disappears, and the remaining label shifts down `18px` as the group centers again.",
+      "Use either of two names to find the section. They share a single type and a single measured box.",
+      "Provide an unnamed container with a queryable inline axis. An unnamed size condition can use it, while a condition that asks for `card` cannot."
+    ],
+    "tw": [
+      "讀懂斜線兩側的設定",
+      "清除名稱並恢復一般類型。預覽中兩個標籤都留在 Grid 裡，各高 `32px`，加上 `4px` 間距，整組高 `68px`。",
+      "只替容器命名。省略的類型會重設為 `normal`。即使先前有另一筆宣告開啟尺寸查詢，寬度查詢也無法使用這個區段。",
+      "註冊名稱並開啟行內軸查詢。寬度 `200px` 通過條件，B 離開 Grid，間距消失。群組重新置中時，留下的標籤會下移 `18px`。",
+      "可用兩個名稱中的任一個找到區段。兩者共用同一個類型和同一個受測盒子。",
+      "建立沒有名稱、行內軸可查詢的容器。未指定名稱的尺寸條件可以使用它，指定 `card` 的條件則不行。"
+    ],
+    "cn": [
+      "读懂斜线两侧的设置",
+      "清除名称并恢复普通类型。预览中两个标签都留在 Grid 里，各高 `32px`，加上 `4px` 间距，整组高 `68px`。",
+      "只给容器命名。省略的类型会重置为 `normal`。即使先前有另一条声明开启尺寸查询，宽度查询也无法使用这个区域。",
+      "注册名称并开启行内轴查询。宽度 `200px` 通过条件，B 离开 Grid，间距消失。分组重新居中时，留下的标签会下移 `18px`。",
+      "可以用两个名称中的任意一个找到这个区域。两者共用同一个类型和同一个被测盒子。",
+      "创建没有名称、行内轴可查询的容器。未指定名称的尺寸条件可以使用它，指定 `card` 的条件则不行。"
+    ],
+    "ja": [
+      "スラッシュの両側の指定を読む",
+      "名前を消し、種類を通常に戻します。プレビューではラベルが 2 つともグリッドに残ります。各 `32px`、間隔が `4px` なので全体の高さは `68px` です。",
+      "名前だけを指定します。省略した種類は `normal` に戻ります。以前の宣言でサイズクエリーを有効にしていても、幅のクエリーはこのセクションを使えません。",
+      "名前を登録しインライン軸を照会できるようにします。幅 `200px` が条件を満たし、B がグリッドから外れ、間隔が消えます。グループが中央に揃い直し、残ったラベルは `18px` 下がります。",
+      "どちらの名前でもセクションを参照できます。種類と測定するボックスは共通です。",
+      "インライン軸を照会できる無名のコンテナーにします。名前のないサイズ条件では使えますが、`card` を指定した条件では使えません。"
+    ],
+    "ko": [
+      "슬래시 양쪽의 설정 읽기",
+      "이름을 없애고 기본 유형으로 되돌립니다. 미리보기의 두 레이블이 모두 그리드에 남습니다. 각 레이블 높이 `32px`과 간격 `4px`을 더한 그룹 높이는 `68px`입니다.",
+      "이름만 지정합니다. 생략한 유형은 `normal`로 초기화됩니다. 앞선 선언에서 크기 쿼리를 켰어도 너비 쿼리에서 이 섹션을 쓸 수 없습니다.",
+      "이름을 등록하고 인라인 축 쿼리를 켭니다. 너비 `200px`이 조건에 맞아 B가 그리드에서 빠지고 간격이 사라집니다. 그룹이 다시 중앙에 맞춰져 남은 레이블이 `18px` 내려갑니다.",
+      "두 이름 중 어느 것으로도 섹션을 찾을 수 있습니다. 유형과 측정할 상자는 하나입니다.",
+      "인라인 축을 쿼리할 수 있는 이름 없는 컨테이너를 만듭니다. 이름 없는 크기 조건에서는 쓸 수 있지만 `card`를 요청하는 조건에서는 쓸 수 없습니다."
+    ],
+    "th": [
+      "อ่านค่าทั้งสองฝั่งของเครื่องหมายทับ",
+      "ล้างชื่อและคืนชนิดปกติ ในตัวอย่างป้ายทั้งคู่ยังอยู่ใน Grid ป้ายสูงอันละ `32px` กับช่องว่าง `4px` รวมเป็นกลุ่มสูง `68px`",
+      "ตั้งชื่ออย่างเดียว ชนิดที่ละไว้จะกลับเป็น `normal` คิวรีความกว้างจึงใช้ส่วนนี้ไม่ได้แม้กฎก่อนหน้าจะเปิดคิวรีขนาดไว้",
+      "ลงทะเบียนชื่อและเปิดคิวรีแกนอินไลน์ ความกว้าง `200px` ผ่านเงื่อนไข B ออกจาก Grid และช่องว่างหายไป เมื่อกลุ่มจัดกลางอีกครั้ง ป้ายที่เหลือจะเลื่อนลง `18px`",
+      "ใช้ชื่อใดชื่อหนึ่งจากสองชื่อเพื่อหาส่วนนี้ ทั้งสองใช้ชนิดเดียวกันและวัดกล่องเดียวกัน",
+      "สร้างคอนเทนเนอร์ไม่มีชื่อที่คิวรีแกนอินไลน์ได้ เงื่อนไขขนาดที่ไม่ระบุชื่อจะใช้ได้ แต่เงื่อนไขที่ขอชื่อ `card` ใช้ไม่ได้"
+    ],
+    "source": "https://www.w3.org/TR/css-conditional-5/#container-shorthand"
+  },
+  {
+    "id": "avoid-the-name-trap",
+    "en": [
+      "Why container: inline-size can parse and still fail",
+      "The first part of the shorthand takes names. A lone `inline-size` is a valid name here. Inspect the longhands after writing `container: inline-size`. The name reads `inline-size` and the type reads `normal`. The browser accepted the declaration and still has no size container to measure at this level.",
+      "Choose `container-type: inline-size` when the type is the only setting you intend to change. In Master CSS use `container-inline` on the wrapper. To register both settings in one class, `(container:card_/_inline-size)` produces the named container used in the preview. The slash separates the two parts and the underscores encode spaces."
+    ],
+    "tw": [
+      "為什麼 container: inline-size 合法卻沒有效果？",
+      "簡寫的第一部分接收名稱。單獨的 `inline-size` 在這裡是合法名稱。寫下 `container: inline-size` 後，請檢查展開的屬性。名稱為 `inline-size`，類型卻是 `normal`。瀏覽器接受了這筆宣告，這一層仍然沒有可量測的尺寸容器。",
+      "若只想改變類型，可用 `container-type: inline-size`。使用 Master CSS 時，將 `container-inline` 加在外層。若要在同一個 class 中註冊兩項設定，`(container:card_/_inline-size)` 會產生預覽中的具名容器。斜線分隔兩部分，底線代表空格。"
+    ],
+    "cn": [
+      "为什么 container: inline-size 合法却没效果？",
+      "简写的第一部分接收名称。单独的 `inline-size` 在这里是合法名称。写下 `container: inline-size` 后，请检查展开的属性。名称为 `inline-size`，类型却是 `normal`。浏览器接受了这条声明，这一层仍然没有可测量的尺寸容器。",
+      "如果只想改变类型，可以用 `container-type: inline-size`。使用 Master CSS 时，将 `container-inline` 加在外层。若要在同一个类中注册两项设置，`(container:card_/_inline-size)` 会生成预览中的具名容器。斜线分隔两部分，下划线代表空格。"
+    ],
+    "ja": [
+      "container: inline-size が有効でも効かない理由",
+      "一括指定の最初の部分は名前を受け取ります。ここでは `inline-size` 単独でも有効な名前です。`container: inline-size` を指定して個別のプロパティを調べます。名前は `inline-size`、種類は `normal` です。ブラウザーは宣言を受け入れますが、この階層に測定できるサイズコンテナーはできません。",
+      "種類だけを変えるなら `container-type: inline-size` を使います。Master CSS では外側の要素に `container-inline` を付けます。両方を 1 クラスで登録するには `(container:card_/_inline-size)` でプレビューの名前付きコンテナーを作ります。スラッシュは 2 つの部分を分け、アンダースコアは空白を表します。"
+    ],
+    "ko": [
+      "container: inline-size가 유효해도 작동하지 않는 이유",
+      "단축 속성의 첫 부분에는 이름이 들어갑니다. `inline-size` 하나만 있어도 여기서는 유효한 이름입니다. `container: inline-size`를 쓰고 개별 속성을 확인합니다. 이름은 `inline-size`, 유형은 `normal`입니다. 브라우저가 선언을 받아들여도 이 계층에는 크기를 측정할 컨테이너가 없습니다.",
+      "유형만 바꾸려면 `container-type: inline-size`를 씁니다. Master CSS에서는 바깥 요소에 `container-inline`을 붙입니다. 한 클래스로 둘 다 등록하려면 `(container:card_/_inline-size)`로 미리보기의 이름 있는 컨테이너를 만듭니다. 슬래시가 두 부분을 나누고 밑줄이 공백을 나타냅니다."
+    ],
+    "th": [
+      "ทำไม container: inline-size จึงใช้ได้แต่ไม่เกิดผล",
+      "ส่วนแรกของรูปย่อรับชื่อ ค่า `inline-size` เดี่ยว ๆ จึงเป็นชื่อที่ถูกต้อง ลองตรวจพร็อพเพอร์ตีย่อยหลังเขียน `container: inline-size` จะพบว่าชื่อเป็น `inline-size` แต่ชนิดเป็น `normal` เบราว์เซอร์รับกฎแล้วแต่ยังไม่มีคอนเทนเนอร์สำหรับวัดขนาดในชั้นนี้",
+      "ถ้าต้องการเปลี่ยนเฉพาะชนิด ใช้ `container-type: inline-size` ใน Master CSS ใส่ `container-inline` ที่กล่องหุ้ม หากต้องการลงทะเบียนทั้งสองค่าในคลาสเดียว `(container:card_/_inline-size)` จะสร้างคอนเทนเนอร์มีชื่อตามตัวอย่าง เครื่องหมายทับแบ่งสองส่วนและขีดล่างแทนช่องว่าง"
+    ],
+    "classes": "container-inline"
+  },
+  {
+    "id": "one-component-two-widths",
+    "en": [
+      "Let each result decide how it fits",
+      "A search result can appear both in a narrow sidebar and in a wide main column. Give each slot a container name and type. Inside it, the result starts as a one-column grid. Once the slot reaches `360px`, move the thumbnail and description onto one row. The browser evaluates the same rule separately for each result.",
+      "At exactly the threshold, the thumbnail uses `96px` and the gutter uses `16px`. That leaves `248px` for the description. A narrower sidebar still shows the entire description underneath. This preserves the details when there is no room for them beside the image."
+    ],
+    "tw": [
+      "讓每筆結果依所在位置排版",
+      "搜尋結果可能同時出現在窄側欄與寬版主欄。為各個放置區設定容器名稱和類型。裡面的結果先採單欄 Grid。放置區寬度達到 `360px`，就把縮圖和說明移到同一列。瀏覽器會對每筆結果分別判斷相同的規則。",
+      "剛好達到門檻時，縮圖占 `96px`，間距占 `16px`，留給說明的寬度為 `248px`。較窄的側欄仍能在縮圖下方顯示完整說明。即使圖片旁邊放不下，詳細資訊也能保留。"
+    ],
+    "cn": [
+      "让每条结果按所在位置布局",
+      "搜索结果可能同时出现在窄侧栏和较宽的主栏。给各个放置区域设置容器名称和类型。里面的结果先采用单列 Grid。区域宽度达到 `360px`，就把缩略图和说明移到同一行。浏览器会对每条结果分别判断相同的规则。",
+      "刚好达到阈值时，缩略图占 `96px`，间距占 `16px`，留给说明的宽度为 `248px`。较窄的侧栏仍能在缩略图下方显示完整说明。即使图片旁边放不下，详细信息也能保留。"
+    ],
+    "ja": [
+      "検索結果を置き場所に合わせて並べる",
+      "検索結果は狭いサイドバーと広い本文欄の両方に表示されることがあります。配置先ごとにコンテナーの名前と種類を設定します。中の結果は最初 1 列のグリッドです。配置先が `360px` に達したらサムネイルと説明を同じ行に並べます。ブラウザーは結果ごとに同じ規則を別々に評価します。",
+      "ちょうど境目ではサムネイルが `96px`、間隔が `16px` を使い、説明に `248px` 残ります。狭いサイドバーでは引き続きサムネイルの下に説明全体が表示されます。画像の脇に収まらなくても詳細を残せます。"
+    ],
+    "ko": [
+      "검색 결과를 놓인 공간에 맞추기",
+      "검색 결과는 좁은 사이드바와 넓은 본문 열에 모두 나올 수 있습니다. 각 영역에 컨테이너 이름과 유형을 지정합니다. 안쪽 결과는 한 열 그리드로 시작합니다. 영역 너비가 `360px`에 도달하면 썸네일과 설명을 한 행에 둡니다. 브라우저는 각 결과마다 같은 규칙을 따로 평가합니다.",
+      "정확히 경계에 있을 때 썸네일이 `96px`, 간격이 `16px`을 차지해 설명에 `248px`이 남습니다. 더 좁은 사이드바에서는 썸네일 아래에 설명 전체가 보입니다. 이미지 옆에 자리가 없어도 세부 정보를 유지할 수 있습니다."
+    ],
+    "th": [
+      "ให้ผลการค้นหาแต่ละรายการปรับตามพื้นที่",
+      "ผลการค้นหาอาจปรากฏทั้งในแถบด้านข้างที่แคบและคอลัมน์หลักที่กว้าง กำหนดชื่อและชนิดคอนเทนเนอร์ให้แต่ละพื้นที่ ด้านในเริ่มด้วย Grid คอลัมน์เดียว เมื่อพื้นที่กว้างถึง `360px` ให้ย้ายภาพย่อและคำอธิบายมาอยู่แถวเดียวกัน เบราว์เซอร์จะประเมินกฎเดียวกันแยกสำหรับผลแต่ละรายการ",
+      "ที่เบรกพอยต์พอดี ภาพย่อใช้ `96px` และช่องว่างใช้ `16px` เหลือที่สำหรับคำอธิบาย `248px` ในแถบด้านข้างที่แคบกว่า ข้อความทั้งหมดยังปรากฏใต้ภาพย่อ จึงคงรายละเอียดไว้ได้แม้ด้านข้างภาพมีที่ไม่พอ"
+    ],
+    "css": ".slot {\n  container: result / inline-size;\n}\n.result {\n  display: grid;\n  gap: 16px;\n}\n@container result (min-width: 360px) {\n  .result {\n    grid-template-columns: 96px minmax(0, 1fr);\n  }\n}",
+    "html": "<div class=\"slot\">\n  <article class=\"result\">\n    <div class=\"thumbnail\">A</div>\n    <div class=\"description\">B</div>\n  </article>\n</div>"
+  },
+  {
+    "id": "units-in-a-nested-query",
+    "en": [
+      "A named condition and a length can measure different boxes",
+      "Inside a named query, a unit such as `cqi` still uses the nearest eligible ancestor for its axis. The query name filters the condition. It does not redirect the length unit. This matters when a nested detail panel also registers an inline-size container.",
+      "Here the outer shelf measures `320px` and passes the named minimum. Its detail panel measures only `140px`. A length of `10cqi` on the bar uses the detail panel, producing `14px`. Remove the panel’s container type and the bar can use the shelf instead, growing to `32px`.",
+      "If a design depends on the outer measure, check for a nearer eligible box before tuning the numbers. Keep related sizing rules close to the container they are meant to track."
+    ],
+    "tw": [
+      "具名條件與長度可能量到不同盒子",
+      "在具名查詢內，`cqi` 之類的單位仍使用該軸上最近的合適祖先。查詢名稱會篩選條件的對象，不會替長度單位改用另一個基準。內層詳細資料面板若也註冊為行內尺寸容器，就需要注意這一點。",
+      "範例的外層區域寬 `320px`，通過具名查詢的最小寬度條件。裡面的詳細資料面板僅寬 `140px`。橫條上的 `10cqi` 使用該面板為基準，算出 `14px`。移除面板的容器類型後，橫條就能改用外層區域為基準，增長至 `32px`。",
+      "若設計需要跟著外層尺寸變化，調整數字前請先檢查是否有更近的合適盒子。讓相關尺寸規則靠近它們應該跟隨的容器。"
+    ],
+    "cn": [
+      "具名条件与长度可能测量不同的盒子",
+      "在具名查询内，`cqi` 之类的单位仍使用该轴上最近的合适祖先。查询名称会筛选条件的对象，不会为长度单位改用另一个基准。内层详情面板如果也注册为行内尺寸容器，就需要注意这一点。",
+      "示例的外层区域宽 `320px`，通过具名查询的最小宽度条件。里面的详情面板仅宽 `140px`。横条上的 `10cqi` 使用该面板为基准，算出 `14px`。移除面板的容器类型后，横条就能改用外层区域为基准，增长到 `32px`。",
+      "如果设计需要跟着外层尺寸变化，调整数字前请先检查是否有更近的合适盒子。让相关尺寸规则靠近它们应该跟随的容器。"
+    ],
+    "ja": [
+      "名前付き条件と長さが別のボックスを測る場合",
+      "名前付きクエリー内でも `cqi` などの単位はその軸で対象になる最も近い祖先を使います。クエリーの名前は条件の対象を絞ります。長さの単位の参照先までは変えません。内側の詳細パネルもインラインサイズのコンテナーになっている場合に違いが出ます。",
+      "例の外枠は幅 `320px` で名前付きの最小幅条件を満たします。詳細パネルの幅は `140px` だけです。帯に指定した `10cqi` は詳細パネルを基準に `14px` になります。パネルのコンテナー種別を外すと外枠を参照できるようになり、帯は `32px` に伸びます。",
+      "外枠の寸法に合わせる設計なら、数値を調整する前に、対象になる近いボックスがないか確認します。関連するサイズ指定は参照したいコンテナーの近くに置きます。"
+    ],
+    "ko": [
+      "이름 있는 조건과 길이가 다른 상자를 재는 경우",
+      "이름 있는 쿼리 안에서도 `cqi` 같은 단위는 해당 축에서 자격을 갖춘 가장 가까운 조상을 씁니다. 쿼리 이름은 조건의 대상을 거릅니다. 길이 단위의 기준까지 바꾸지는 않습니다. 안쪽 상세 패널도 인라인 크기 컨테이너라면 차이가 드러납니다.",
+      "여기서 바깥 영역은 너비 `320px`로 이름 있는 최소 너비 조건에 맞습니다. 안쪽 상세 패널의 너비는 `140px`뿐입니다. 막대에 쓴 `10cqi`는 상세 패널을 기준으로 `14px`이 됩니다. 패널의 컨테이너 유형을 제거하면 바깥 영역을 기준으로 삼아 막대가 `32px`로 늘어납니다.",
+      "바깥 크기를 따라야 하는 디자인이라면 수치를 조절하기 전에 더 가까운 대상 상자가 있는지 확인합니다. 관련된 크기 규칙을 기준으로 삼을 컨테이너 가까이에 둡니다."
+    ],
+    "th": [
+      "เงื่อนไขที่ระบุชื่อกับหน่วยความยาวอาจวัดคนละกล่อง",
+      "แม้อยู่ในคิวรีที่ระบุชื่อ หน่วยอย่าง `cqi` ยังใช้บรรพบุรุษที่เข้าเกณฑ์ใกล้ที่สุดสำหรับแกนนั้น ชื่อคิวรีคัดกรองเป้าหมายของเงื่อนไข แต่ไม่ได้เปลี่ยนฐานของหน่วยความยาว ความต่างนี้สำคัญเมื่อแผงรายละเอียดด้านในเป็นคอนเทนเนอร์ขนาดอินไลน์ด้วย",
+      "ตัวอย่างนี้พื้นที่ชั้นนอกกว้าง `320px` ผ่านเงื่อนไขขั้นต่ำที่ระบุชื่อ ส่วนแผงรายละเอียดกว้างเพียง `140px` แถบที่ใช้ `10cqi` อิงแผงรายละเอียดจึงกว้าง `14px` หากนำชนิดคอนเทนเนอร์ของแผงออก แถบจะหันไปอิงพื้นที่ชั้นนอกและขยายเป็น `32px`",
+      "ถ้างานออกแบบต้องอิงขนาดชั้นนอก ให้ตรวจว่ามีกล่องที่เข้าเกณฑ์อยู่ใกล้กว่าหรือไม่ก่อนปรับตัวเลข วางกฎกำหนดขนาดใกล้กับคอนเทนเนอร์ที่ต้องการใช้เป็นฐาน"
+    ],
+    "css": ".shelf {\n  width: 320px;\n  container: shelf / inline-size;\n}\n.detail {\n  width: 140px;\n  container-type: inline-size;\n}\n@container shelf (min-width: 300px) {\n  .bar {\n    width: 10cqi;\n    height: 4px;\n    background: currentColor;\n  }\n}",
+    "html": "<div class=\"shelf\">\n  <div class=\"detail\">\n    <div class=\"bar\"></div>\n  </div>\n</div>",
+    "source": "https://www.w3.org/TR/css-conditional-5/#container-lengths"
+  },
+  {
+    "id": "check-the-rule",
+    "en": [
+      "Debug the condition before changing the layout",
+      "Inspect the element the rule should style. Walk up its ancestors, checking each name and type. Stop at the nearest one that can answer the requested condition and matches the name. Compare its content width with the threshold. If the condition passes, inspect the inner selector and the cascade. A more specific rule can still override a matching declaration.",
+      "When the browser has no eligible ancestor for the condition, the base styles remain important. Check the component once outside its intended slot as well. Give it a readable layout before adding the query, and preserve information and controls in each variant."
+    ],
+    "tw": [
+      "先查條件，再改排版",
+      "選取規則應該套用的元素，沿著祖先逐層檢查名稱與類型。找到最近、能回應指定條件且名稱相符的祖先後，將它的內容寬度與門檻比較。若條件通過，再查內部選擇器與階層串接順序。權重較高的選擇器仍可能覆寫符合條件的宣告。",
+      "若瀏覽器找不到符合資格的祖先，基礎樣式就很重要。也請將元件移到原本預定的區域之外測試一次。加入查詢前就要讓版面易讀，各種版面都應保留資訊和控制項。"
+    ],
+    "cn": [
+      "先查条件，再改布局",
+      "选中规则应该应用的元素，沿着祖先逐层检查名称与类型。找到最近、能够响应指定条件且名称匹配的祖先后，将它的内容宽度与阈值比较。如果条件通过，再查内部选择器和层叠顺序。选择器优先级更高的规则仍可能覆盖满足条件的声明。",
+      "如果浏览器找不到符合资格的祖先，基础样式就很重要。也请将组件移到原本预定的区域之外测试一次。加入查询前就要让布局易读，各种布局都应保留信息和控件。"
+    ],
+    "ja": [
+      "レイアウトを変える前に条件を調べる",
+      "規則を適用する要素から祖先をさかのぼり、名前と種類を確認します。条件を照会でき、名前が一致する最も近い祖先で止まり、内容の幅をしきい値と比較します。条件を満たすなら中のセレクターとカスケードを調べます。条件に一致した宣言でも、詳細度の高い規則が上書きする場合があります。",
+      "対象の祖先がない場合は基本スタイルが重要です。想定の配置先から部品を外して試します。クエリーを加える前から読めるレイアウトにし、どの状態でも情報と操作部を保ちます。"
+    ],
+    "ko": [
+      "레이아웃을 바꾸기 전에 조건 확인하기",
+      "규칙을 적용할 요소를 검사합니다. 조상을 따라 올라가며 이름과 유형을 확인합니다. 요청한 조건에 응답할 수 있고 이름이 맞는 가장 가까운 조상에서 멈춰 콘텐츠 너비와 임계값을 비교합니다. 조건을 통과하면 안쪽 선택자와 캐스케이드를 확인합니다. 조건을 만족한 선언도 명시도가 높은 규칙이 덮어쓸 수 있습니다.",
+      "브라우저가 적합한 조상을 찾지 못하면 기본 스타일이 중요합니다. 컴포넌트를 원래 영역 밖에서도 시험합니다. 쿼리를 더하기 전에 읽기 편한 레이아웃을 만들고 모든 변형에서 정보와 컨트롤을 유지합니다."
+    ],
+    "th": [
+      "ตรวจเงื่อนไขก่อนปรับเลย์เอาต์",
+      "ตรวจองค์ประกอบที่ต้องการจัดสไตล์ ไล่ขึ้นตามบรรพบุรุษเพื่อตรวจชื่อกับชนิดแต่ละชั้น หยุดที่ตัวใกล้ที่สุดซึ่งตอบเงื่อนไขที่ขอได้และชื่อตรงกัน เทียบความกว้างเนื้อหากับเกณฑ์ ถ้าผ่านแล้วให้ตรวจซีเล็กเตอร์ด้านในและลำดับคาสเคด กฎที่มีความเจาะจงของซีเล็กเตอร์สูงกว่าอาจเขียนทับค่าที่เข้าเงื่อนไขได้",
+      "เมื่อเบราว์เซอร์ไม่พบบรรพบุรุษที่เข้าเกณฑ์ สไตล์พื้นฐานจะสำคัญ ลองวางคอมโพเนนต์นอกพื้นที่ที่วางแผนไว้ด้วย จัดเลย์เอาต์ให้อ่านได้ตั้งแต่ก่อนใส่คิวรี และรักษาข้อมูลกับส่วนควบคุมในทุกแบบ"
+    ]
+  }
+]

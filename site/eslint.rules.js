@@ -90,6 +90,8 @@ const reviewedGeometry = [
   { files: ["components/demo/foundations/FoundationAxes.astro", "components/demo/foundations/FoundationMedia.astro", "components/demo/foundations/FoundationRadius.astro", "components/demo/foundations/FoundationShrink.astro"], values: ["2.5rem", "3.5rem", "5rem", "9rem"] },
   // Measured chart bars use a compact rem-scaled thickness.
   { files: ["content/components/BenchmarkSizeChart.svelte"], values: ["1.25rem"] },
+  // Preserve one line in fixed tracks and room for B · 9999 at 200% text. See tests/learn-lab-zoom.mjs.
+  { files: ["content/learn-css/components/Lab.svelte"], values: ["1lh", "9ch"] },
   // Large-screen handbook preview boundary.
   { files: ["content/components/DesignSystemSection.astro"], values: ["30rem"] },
   // Matched shopping artboards; icon badge geometry and compact display rhythm.

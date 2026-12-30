@@ -1,0 +1,111 @@
+[
+  {
+    "id": "same-height",
+    "en": [
+      "A line disappears without changing the type size",
+      "The caption is 156 pixels wide and the text is set at 18 pixels. On a machine where the monospace version of “Little lilac lilies” measures 205 pixels on a single line, it must wrap. A proportional sans-serif face can fit all those narrow letters into about 114 pixels on the same machine.",
+      "Try `(font-family:sans-serif)`. If the caption goes from two lines to one, the blue rule rises by about 25.2 pixels, the height of one line at a multiplier of 1.4. The switch simulates two sets of font metrics using installed fonts. There is no download in this experiment."
+    ],
+    "tw": [
+      "字級沒變，怎麼少了一行？",
+      "圖說寬 156 像素，字級為 18 像素。在某台裝置上，等寬字型的「Little lilac lilies」排成一行會占 205 像素，因而必須折行。同一台裝置若使用比例無襯線字型，這些窄字母可能只需約 114 像素就放得下。",
+      "試用 `(font-family:sans-serif)`。若圖說從兩行變成一行，藍線會上移約 25.2 像素，正是行高倍數 1.4 時一行的高度。這裡透過已安裝的字型模擬兩組字型度量，實驗中沒有下載字型。"
+    ],
+    "cn": [
+      "字号没变，怎么少了一行？",
+      "图注宽 156 像素，字号为 18 像素。在某台设备上，等宽字体的“Little lilac lilies”排成一行会占 205 像素，因此必须换行。同一台设备如果使用比例无衬线字体，这些窄字母可能只需约 114 像素就放得下。",
+      "试用 `(font-family:sans-serif)`。如果图注从两行变为一行，蓝线会上移约 25.2 像素，正是行高倍数 1.4 时一行的高度。这里通过已安装的字体模拟两组字体度量，实验中没有下载字体。"
+    ],
+    "ja": [
+      "文字サイズが同じでも 1 行減る理由",
+      "キャプションの幅は 156 ピクセル、文字は 18 ピクセルです。等幅で「Little lilac lilies」が 1 行 205 ピクセルになる端末では折り返す必要があります。同じ端末でもプロポーショナルのサンセリフなら、この細い文字列が約 114 ピクセルに収まる場合があります。",
+      "`(font-family:sans-serif)` を試します。キャプションが 2 行から 1 行になると青い線が約 25.2 ピクセル上がります。行の高さが 1.4 倍のときの 1 行分です。この実験はインストール済みのフォントで二つのメトリクスを再現し、フォントはダウンロードしません。"
+    ],
+    "ko": [
+      "글자 크기 그대로 한 줄이 사라지는 이유",
+      "설명은 너비 156픽셀에 글자 크기 18픽셀입니다. “Little lilac lilies”가 고정폭 글꼴로 한 줄에 205픽셀을 차지하는 기기에서는 줄이 바뀌어야 합니다. 같은 기기에서 가변폭 산세리프 서체는 폭이 좁은 이 글자들을 약 114픽셀 안에 넣을 수 있습니다.",
+      "`(font-family:sans-serif)`를 적용합니다. 설명이 두 줄에서 한 줄로 줄면 파란 선은 약 25.2픽셀 올라갑니다. 배수 1.4일 때의 한 줄 높이입니다. 실험에서는 설치된 글꼴로 다른 두 메트릭을 재현합니다. 글꼴을 다운로드하지 않습니다."
+    ],
+    "th": [
+      "ทำไมขนาดเท่าเดิมแต่หายไปหนึ่งบรรทัด",
+      "คำบรรยายกว้าง 156 พิกเซลและใช้ฟอนต์ขนาด 18 พิกเซล หากเครื่องหนึ่งแสดง “Little lilac lilies” ด้วยฟอนต์ความกว้างคงที่เป็นบรรทัดเดียวยาว 205 พิกเซล ข้อความก็ต้องตัดบรรทัด บนเครื่องเดียวกัน ฟอนต์ไม่มีเชิงที่กว้างตามรูปอักษรอาจใช้เพียงประมาณ 114 พิกเซลสำหรับอักษรแคบเหล่านี้",
+      "ลองใช้ `(font-family:sans-serif)` หากคำบรรยายลดจากสองบรรทัดเหลือหนึ่งบรรทัด เส้นสีน้ำเงินจะเลื่อนขึ้นประมาณ 25.2 พิกเซล เท่ากับหนึ่งบรรทัดที่ใช้ตัวคูณ 1.4 ตัวอย่างนี้ใช้ฟอนต์ที่ติดตั้งแล้วจำลองค่าวัดสองชุด ไม่มีการดาวน์โหลดฟอนต์"
+    ]
+  },
+  {
+    "id": "record-a-swap",
+    "en": [
+      "Is the font responsible for the movement?",
+      "On a page with a web font, reload with the cache disabled and record the page as it renders. Compare the moment the font request finishes with the moment the text changes shape. Repeat once with that request blocked. If the position still changes, look for other causes such as a late image or a change in container width.",
+      "Count the lines before and after the swap. An entire line appearing or disappearing points toward different character widths. An unchanged line count with a shifted baseline may need a closer look at ascent, descent and line gap."
+    ],
+    "tw": [
+      "確認位移是否由字型造成",
+      "在使用網頁字型的頁面停用快取，重新載入並錄下渲染過程。比對字型請求結束和文字外形改變的時間。再封鎖該請求重試一次。若位置仍變動，請找找是否有較晚載入的圖片或容器寬度變化等其他原因。",
+      "計算替換前後的行數。若整行出現或消失，可能是字寬不同。若行數不變，基線卻移動了，請仔細檢查字型上升、下降與行間隙的度量。"
+    ],
+    "cn": [
+      "确认位移是否由字体引起",
+      "在使用网页字体的页面中禁用缓存，重新加载并记录渲染过程。对比字体请求结束和文字形状变化的时间。再屏蔽该请求重试一次。如果位置仍然变化，请检查是否有较晚加载的图片或容器宽度改变等其他原因。",
+      "计算替换前后的行数。如果整行出现或消失，可能是字宽不同。如果行数不变，基线却移动了，请仔细检查字体上升、下降和行间隙的度量。"
+    ],
+    "ja": [
+      "移動の原因がフォントか確かめる",
+      "ウェブフォントを使うページでキャッシュを無効にし、再読み込みの描画過程を記録します。フォントの取得が終わる時点と文字の形が変わる時点を比べます。今度はそのリクエストをブロックして試します。位置がまだ変わるなら、遅れて読み込む画像やコンテナーの幅の変化などを探します。",
+      "切り替えの前後で行数を数えます。行が丸ごと増減するなら文字幅の違いが考えられます。行数は変わらずベースラインが動くなら、アセント、ディセント、行間のメトリクスを詳しく調べます。"
+    ],
+    "ko": [
+      "이동의 원인이 글꼴인지 확인하기",
+      "웹 글꼴이 있는 페이지에서 캐시를 끄고 새로고침하면서 렌더링을 기록합니다. 글꼴 요청이 완료된 시점과 글자 모양이 바뀐 시점을 비교합니다. 해당 요청을 차단하고 다시 시도합니다. 위치가 계속 바뀐다면 늦게 로드되는 이미지나 컨테이너 너비 변화 등 다른 원인을 찾습니다.",
+      "교체 전후의 줄 수를 세어 보세요. 한 줄이 통째로 생기거나 사라진다면 글자 너비 차이가 원인일 수 있습니다. 줄 수는 같은데 기준선이 이동한다면 글꼴의 상승부, 하강부, 줄 간격 메트릭을 더 자세히 살펴봅니다."
+    ],
+    "th": [
+      "การขยับเกิดจากฟอนต์หรือไม่",
+      "บนหน้าที่ใช้เว็บฟอนต์ ให้ปิดแคชแล้วโหลดใหม่พร้อมบันทึกช่วงที่เรนเดอร์ เทียบเวลาที่คำขอฟอนต์เสร็จกับเวลาที่รูปข้อความเปลี่ยน ลองอีกครั้งโดยบล็อกคำขอนั้น หากตำแหน่งยังเปลี่ยน ให้หาสาเหตุอื่น เช่น ภาพที่โหลดช้าหรือความกว้างคอนเทนเนอร์เปลี่ยน",
+      "นับบรรทัดก่อนและหลังสลับฟอนต์ ถ้าหายหรือเพิ่มทั้งบรรทัด สาเหตุอาจมาจากความกว้างตัวอักษรต่างกัน เมื่อจำนวนบรรทัดคงเดิมแต่เส้นฐานเลื่อน ให้ตรวจค่าวัดส่วนสูง ส่วนต่ำ และช่องว่างบรรทัดของฟอนต์"
+    ],
+    "source": "https://www.w3.org/TR/css-fonts-4/#font-display-timeline"
+  },
+  {
+    "id": "tune-the-fallback",
+    "en": [
+      "Estimate a starting value for the fallback",
+      "Measure several representative strings on a single line in both faces at the same font size. If one sample is 121 pixels wide in the target face and 114 in the fallback, divide 121 by 114. Multiplying by 100 gives about 106 percent. Try that as the `size-adjust` descriptor on a separate registration for the fallback.",
+      "The example lets you compare a local target with an adjusted local fallback. Replace these names and measurements with your own. The descriptor scales glyphs and their metrics together. The computed CSS font size remains 18 pixels. A value that aligns these narrow letters can make a string of capitals too wide.",
+      "Check multiple widths near a line break. Include names in the languages you actually publish. If one percentage only helps one phrase, choose a closer fallback before adding more overrides."
+    ],
+    "tw": [
+      "估算備援字型的起始調整值",
+      "在相同字級下，分別用兩套字型量測幾串具代表性的單行文字。若某個樣本用目標字型寬 121 像素，備援字型寬 114 像素，就用 121 除以 114，再乘以 100，得到約 106%。將備援字型另外註冊，試著把這個值設為 `size-adjust` 描述符。",
+      "範例可比較本機的目標字型和調整後的本機備援字型。請換成自己的名稱與量測結果。這個描述符會一起縮放字形和相關度量，CSS 計算字級仍為 18 像素。能讓這些窄字母對齊的數值，卻可能讓一串大寫字母變得太寬。",
+      "請在接近折行的幾種寬度下檢查，包含實際發布語言中的名稱。若一個百分比只對一句話有效，請先選用更接近的備援字型，再考慮增加其他覆寫設定。"
+    ],
+    "cn": [
+      "估算备用字体的初始调整值",
+      "在相同字号下，分别用两套字体测量几串有代表性的单行文字。如果某个样本用目标字体宽 121 像素，备用字体宽 114 像素，就用 121 除以 114，再乘以 100，得到约 106%。单独注册备用字体，试着把这个值设为 `size-adjust` 描述符。",
+      "示例可以比较本地的目标字体和调整后的本地备用字体。请换成自己的名称和测量结果。这个描述符会一起缩放字形和相关度量，CSS 计算字号仍为 18 像素。能让这些窄字母对齐的数值，却可能让一串大写字母变得太宽。",
+      "请在接近换行的几种宽度下检查，包含实际发布语言中的名称。如果一个百分比只对一句话有效，请先选择更接近的备用字体，再考虑增加其他覆盖设置。"
+    ],
+    "ja": [
+      "代替フォントの初期調整値を見積もる",
+      "代表的な文字列をいくつか選び、両方のフォントを同じサイズにして 1 行での幅を測ります。ある例が目的の書体で 121 ピクセル、代替で 114 ピクセルなら、121 を 114 で割ります。100 を掛けると約 106 パーセントです。代替書体を別に登録し、`size-adjust` 記述子にこの値を試します。",
+      "例では端末の書体と調整した代替書体を比べられます。自分のフォント名と測定値に置き換えてください。記述子はグリフとメトリクスを一緒に拡大縮小します。CSS のフォントサイズの計算値は 18 ピクセルのままです。こうした細い文字で幅が合う数値でも、大文字の並びには広すぎる場合があります。",
+      "折り返しの境目に近い複数の幅で確認します。公開する言語ごとの人名や地名も含めます。一つの句しか改善しないなら、指定を増やす前により近い代替フォントを選びます。"
+    ],
+    "ko": [
+      "대체 글꼴의 초기 조정값 추정하기",
+      "대표 문자열 여러 개를 같은 크기로 두 서체에서 한 줄씩 측정합니다. 한 예시의 너비가 대상 서체에서는 121픽셀이고 대체 서체에서는 114픽셀이라면 121을 114로 나눕니다. 100을 곱하면 약 106퍼센트입니다. 대체 서체를 따로 등록해 이 값을 `size-adjust` 설명자에 넣어 보세요.",
+      "예제에서는 로컬 대상 글꼴과 조정한 로컬 대체 글꼴을 비교합니다. 자신의 글꼴 이름과 측정값으로 바꿔 쓰세요. 설명자는 글리프와 메트릭을 함께 조절합니다. CSS 글자 크기의 계산값은 여전히 18픽셀입니다. 이 좁은 글자에 맞는 값이 대문자 문자열은 너무 넓게 만들 수도 있습니다.",
+      "줄바꿈이 가까운 여러 너비에서 확인하세요. 콘텐츠를 제공하는 각 언어로 인명이나 지명도 넣어 봅니다. 특정 구절 하나에만 맞는 비율이라면 설정을 더 추가하기 전에 더 비슷한 대체 글꼴을 고르세요."
+    ],
+    "th": [
+      "ประมาณค่าเริ่มต้นสำหรับฟอนต์สำรอง",
+      "วัดข้อความตัวอย่างที่เป็นตัวแทนหลายชุดในบรรทัดเดียวด้วยทั้งสองฟอนต์ที่ขนาดเท่ากัน หากตัวอย่างหนึ่งกว้าง 121 พิกเซลในฟอนต์เป้าหมายและ 114 ในฟอนต์สำรอง ให้หาร 121 ด้วย 114 แล้วคูณ 100 จะได้ประมาณ 106 เปอร์เซ็นต์ ลองใช้ค่านี้กับตัวบรรยาย `size-adjust` ในกฎลงทะเบียนฟอนต์สำรองที่แยกต่างหาก",
+      "ตัวอย่างให้เทียบฟอนต์เป้าหมายในเครื่องกับฟอนต์สำรองในเครื่องที่ปรับแล้ว เปลี่ยนชื่อและผลวัดเป็นของคุณเอง ตัวบรรยายปรับทั้งรูปอักษรและค่าวัดพร้อมกัน ขนาดฟอนต์ CSS ที่คำนวณแล้วยังเป็น 18 พิกเซล ค่าที่ทำให้อักษรแคบชุดนี้ตรงกันอาจทำให้ชุดตัวพิมพ์ใหญ่กว้างเกินไป",
+      "ตรวจหลายความกว้างใกล้จุดตัดบรรทัด รวมถึงชื่อในภาษาที่เผยแพร่จริง หากเปอร์เซ็นต์นั้นช่วยได้เพียงวลีเดียว ให้เลือกฟอนต์สำรองที่ใกล้เคียงกว่าก่อนเพิ่มการกำหนดทับ"
+    ],
+    "css": "@font-face {\n  font-family: \"Adjusted Arial\";\n  src: local(\"Arial\");\n  size-adjust: 106%;\n}\n\n.target, .fallback {\n  font-size: 18px;\n  line-height: 1.4;\n  width: max-content;\n  border-bottom: 1px solid currentColor;\n}\n\n.target {\n  font-family: Georgia, serif;\n}\n\n.fallback {\n  font-family: \"Adjusted Arial\", sans-serif;\n}",
+    "html": "<p class=\"target\">Little lilac lilies</p>\n<p class=\"fallback\">Little lilac lilies</p>",
+    "source": "https://www.w3.org/TR/css-fonts-5/#size-adjust-desc"
+  }
+]

@@ -1,0 +1,105 @@
+[
+  {
+    "id": "measure-center-points",
+    "en": [
+      "Measure the two centers",
+      "In the frame, the halfway point is `100px` from the left and `60px` from the top. Disable the transform and measure A’s top left corner. It lands on exactly those coordinates. The label’s center starts farther down and right, at `136px` and `76px`.",
+      "Restore the negative translation. The label’s left edge moves to `64px` and its top edge to `44px`. Add half its width and height to confirm that the center now matches the frame’s. The original layout position still reflects the two percentage offsets. Use the visible rectangle when comparing the painted edges."
+    ],
+    "tw": [
+      "量出兩個中心點",
+      "外框中心距左側 `100px`、距頂端 `60px`。關閉變形後量 A 的左上角，剛好落在這組座標。標籤中心則往右下方偏，位於距左側 `136px`、距頂端 `76px` 處。",
+      "恢復負向平移。標籤左緣移到 `64px` 處，上緣移到 `44px` 處。各加回寬高的一半，就能確認中心與外框一致。原本的排版位置仍反映兩個百分比偏移量。比較繪製後的邊緣時，請量畫面上的矩形。"
+    ],
+    "cn": [
+      "量出两个中心点",
+      "外框中心距左侧 `100px`、距顶部 `60px`。关闭变换后测量 A 的左上角，刚好落在这组坐标。标签中心则向右下方偏，位于距左侧 `136px`、距顶部 `76px` 处。",
+      "恢复负向平移。标签左边缘移到 `64px` 处，上边缘移到 `44px` 处。分别加回宽高的一半，就能确认中心与外框一致。原来的布局位置仍反映两个百分比偏移量。比较绘制后的边缘时，请测量画面上的矩形。"
+    ],
+    "ja": [
+      "2 つの中心を測る",
+      "枠の中心は左から `100px`、上から `60px` です。変形を無効にして A の左上を測ると、ちょうどこの座標に来ます。ラベルの中心はさらに右下で、左から `136px`、上から `76px` です。",
+      "負の平行移動を再び有効にします。左端は `64px`、上端は `44px` に移動します。幅と高さの半分を足せば枠の中心と一致します。レイアウト上の位置には元の 2 つのパーセント指定が反映されています。描画された辺を比べるなら画面上の長方形を測ります。"
+    ],
+    "ko": [
+      "두 중심점 재기",
+      "틀의 중앙은 왼쪽에서 `100px`, 위에서 `60px`입니다. 변환을 끄고 A의 왼쪽 위 모서리를 재면 이 좌표에 정확히 옵니다. 레이블 중심은 틀의 중심보다 오른쪽 아래에 있습니다. 왼쪽에서 `136px`, 위에서 `76px` 위치에 있습니다.",
+      "음수 평행 이동을 복원합니다. 왼쪽 끝은 `64px`, 위쪽 끝은 `44px`로 이동합니다. 너비와 높이의 절반을 각각 더하면 틀 중심과 일치합니다. 레이아웃상 위치에는 기존의 두 백분율 오프셋이 반영되어 있습니다. 그려진 가장자리를 비교하려면 눈에 보이는 사각형을 잽니다."
+    ],
+    "th": [
+      "วัดจุดกึ่งกลางทั้งสอง",
+      "กึ่งกลางกรอบอยู่ห่างจากซ้าย `100px` และด้านบน `60px` ปิดการแปลงแล้ววัดมุมซ้ายบนของ A จะพบว่าตรงพิกัดนี้พอดี จุดกึ่งกลางของป้ายอยู่ค่อนไปทางขวาและต่ำกว่า ที่ระยะ `136px` จากซ้ายและ `76px` จากด้านบน",
+      "เปิดการเลื่อนด้วยค่าลบอีกครั้ง ขอบซ้ายจะย้ายไปที่ `64px` และขอบบนไปที่ `44px` บวกครึ่งหนึ่งของความกว้างและความสูงกลับเพื่อยืนยันว่าจุดกึ่งกลางตรงกับกรอบแล้ว ตำแหน่งในเลย์เอาต์ยังอิงระยะเยื้องเปอร์เซ็นต์เดิมทั้งสอง หากต้องการเทียบขอบที่วาด ให้ใช้สี่เหลี่ยมที่เห็นบนจอ"
+    ]
+  },
+  {
+    "id": "transform-box",
+    "en": [
+      "A small error the size of the padding",
+      "The label has a content area of `60px` by `20px` with `6px` of padding on each side. Its percentage translation normally uses the border box. Set `transform-box: content-box` to see a subtle failure. Half the content width is `30px`, and half its height is `10px`. Both shifts now fall short by exactly the padding thickness.",
+      "If the error changes when the label wraps, also check for a hard-coded translation in pixels. A percentage follows the new height automatically."
+    ],
+    "tw": [
+      "差距剛好等於內距時",
+      "標籤的內容區是 `60px` × `20px`，四周各有 `6px` 內距。百分比平移通常以邊框盒為基準。試著設定 `transform-box: content-box`，觀察細微的偏差。內容寬度的一半是 `30px`，高度的一半是 `10px`。這時兩個方向都少移動了剛好一個內距的長度。",
+      "若偏差會在標籤換行後改變，也請檢查是否將平移量寫成固定像素值。使用百分比就會自動跟著新的高度調整。"
+    ],
+    "cn": [
+      "偏差刚好等于内边距时",
+      "标签的内容区为 `60px` × `20px`，四周各有 `6px` 内边距。百分比平移通常以边框盒为基准。试着设置 `transform-box: content-box`，观察细微的偏差。内容宽度的一半是 `30px`，高度的一半是 `10px`。这时两个方向都少移动了刚好一个内边距的长度。",
+      "如果偏差会在标签换行后改变，也请检查是否将平移量写成固定像素值。使用百分比就会自动跟着新的高度调整。"
+    ],
+    "ja": [
+      "パディングの分だけずれる場合",
+      "ラベルの内容は `60px` × `20px` で、四辺に各 `6px` のパディングがあります。パーセントの平行移動は通常、境界ボックスが基準です。`transform-box: content-box` を試すとわずかなずれが出ます。内容の幅の半分は `30px`、高さの半分は `10px` です。両方向ともパディングの分だけ移動が足りなくなります。",
+      "ラベルの折り返しでずれが変わるなら、移動量をピクセルで固定していないかも調べます。割合なら新しい高さに自動で追従します。"
+    ],
+    "ko": [
+      "안쪽 여백만큼 어긋나는 경우",
+      "레이블 콘텐츠 영역은 `60px` × `20px`이고 사방에 안쪽 여백이 `6px`씩 있습니다. 백분율 평행 이동은 보통 테두리 상자를 기준으로 합니다. `transform-box: content-box`로 바꾸면 미세하게 어긋납니다. 콘텐츠 너비의 절반은 `30px`, 높이의 절반은 `10px`입니다. 양쪽 모두 안쪽 여백 두께만큼 이동이 부족합니다.",
+      "레이블이 줄바꿈될 때 오차가 달라진다면 이동량을 픽셀로 고정했는지도 확인합니다. 백분율을 쓰면 바뀐 높이를 자동으로 따릅니다."
+    ],
+    "th": [
+      "เมื่อคลาดเคลื่อนเท่าระยะขอบใน",
+      "พื้นที่เนื้อหาของป้ายมีขนาด `60px` × `20px` และระยะขอบในด้านละ `6px` ปกติการเลื่อนด้วยเปอร์เซ็นต์อิงกล่องเส้นขอบ ลองตั้ง `transform-box: content-box` แล้วดูความคลาดเคลื่อนเล็กน้อย ครึ่งหนึ่งของความกว้างเนื้อหาคือ `30px` และครึ่งหนึ่งของความสูงคือ `10px` ทั้งสองแกนจึงเลื่อนน้อยเกินไปเท่าความหนาของระยะขอบในพอดี",
+      "หากความคลาดเคลื่อนเปลี่ยนเมื่อป้ายขึ้นบรรทัดใหม่ ให้ตรวจว่าใช้ระยะเลื่อนแบบพิกเซลตายตัวหรือไม่ เปอร์เซ็นต์จะปรับตามความสูงใหม่โดยอัตโนมัติ"
+    ],
+    "source": "https://www.w3.org/TR/css-transforms-1/#transform-box"
+  },
+  {
+    "id": "keep-the-shift",
+    "en": [
+      "Keep the label centered during a scale effect",
+      "When a hover rule replaces `transform` with a scale, it can erase the centering shift. One option is to put the shift in the individual `translate` property and leave the scale in the transform list. The example keeps the default center origin. After scaling, the visible label is `90px` by `40px`, with the center unchanged.",
+      "Remove the old translation from the transform list when making the change. Otherwise the two translations can both apply."
+    ],
+    "tw": [
+      "縮放時仍讓標籤置中",
+      "若滑鼠游標停留時的規則以縮放取代 `transform`，可能會清掉置中所需的平移。一種做法是將位移寫在獨立的 `translate` 屬性，把縮放留在變形清單中。範例保留預設的中心原點。縮放後，畫面上的標籤是 `90px` × `40px`，中心不變。",
+      "調整時請從變形清單移除原本的平移，避免兩次平移同時生效。"
+    ],
+    "cn": [
+      "缩放时仍让标签居中",
+      "如果鼠标悬停时的规则用缩放替换 `transform`，可能会清掉居中所需的平移。一种做法是把位移写在独立的 `translate` 属性中，把缩放留在变换列表中。示例保留默认的中心原点。缩放后，画面上的标签为 `90px` × `40px`，中心不变。",
+      "调整时请从变换列表中移除原来的平移，避免两次平移同时生效。"
+    ],
+    "ja": [
+      "拡大しても中央を保つ",
+      "ホバー時に `transform` を拡大指定で上書きすると、中央揃えの移動が消える場合があります。移動を個別の `translate` プロパティに分け、拡大だけを変形のリストに残す方法があります。例では既定の中央の原点を保ちます。拡大後の表示は `90px` × `40px` で、中心は変わりません。",
+      "切り替えるときは元のリストから平行移動を外します。両方に残すと二重に移動することがあります。"
+    ],
+    "ko": [
+      "확대할 때도 중앙 유지하기",
+      "포인터를 올릴 때 `transform`을 확대 효과로 덮어쓰면 중앙 정렬에 필요한 이동이 사라질 수 있습니다. 이동은 개별 `translate` 속성에 두고 확대만 변환 목록에 남기는 방법이 있습니다. 예제는 기본 중앙 원점을 유지합니다. 확대한 레이블은 화면에서 `90px` × `40px`이 되고 중심은 그대로입니다.",
+      "변경할 때 원래 변환 목록의 평행 이동을 지웁니다. 두 곳에 남으면 이동이 중복 적용될 수 있습니다."
+    ],
+    "th": [
+      "รักษาจุดกึ่งกลางเมื่อขยายป้าย",
+      "เมื่อกฎตอนชี้เมาส์แทนที่ `transform` ด้วยการขยาย อาจทำให้ระยะเลื่อนที่จัดกลางหายไป วิธีหนึ่งคือแยกระยะเลื่อนไว้ที่พร็อพเพอร์ตี `translate` แล้วคงการขยายไว้ในรายการการแปลง ตัวอย่างใช้จุดกำเนิดตรงกลางตามค่าเริ่มต้น หลังขยาย ป้ายที่เห็นมีขนาด `90px` × `40px` โดยจุดกึ่งกลางคงเดิม",
+      "เมื่อปรับให้ลบการเลื่อนเดิมออกจากรายการการแปลงด้วย มิฉะนั้นการเลื่อนอาจมีผลซ้ำสองครั้ง"
+    ],
+    "css": ".frame {\n  position: relative;\n  width: 200px;\n  height: 120px;\n}\n.label {\n  position: absolute;\n  left: 50%;\n  top: 50%;\n  box-sizing: border-box;\n  width: 72px;\n  height: 32px;\n  font: 600 16px/32px system-ui;\n  text-align: center;\n  background: #c8deff;\n  color: #173659;\n  translate: -50% -50%;\n}\n.label:hover {\n  transform: scale(1.25);\n}",
+    "source": "https://www.w3.org/TR/css-transforms-2/#individual-transforms",
+    "html": "<div class=\"frame\"><b class=\"label\">A</b></div>"
+  }
+]

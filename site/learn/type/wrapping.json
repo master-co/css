@@ -5,46 +5,49 @@
       "normal",
       "pre-wrap",
       "nowrap",
-      "pre-line"
+      "pre-line",
+      "pre",
+      "break-spaces"
     ],
     "before": "normal",
     "after": "pre-wrap",
     "classes": "whitespace-pre-wrap",
     "html": "<div class=\"sample\">Bay    04&#10;Gate   12 opens soon</div>",
-    "css": "div { width:15ch; font-family:monospace; border:1px solid #8296ac; padding:6px; }",
+    "css": "div { box-sizing:content-box; width:15ch; font-family:monospace; border:1px solid #8296ac; padding:6px; }",
     "related": [
       "text-wrap-mode",
-      "overflow-wrap"
+      "overflow-wrap",
+      "spaces-disappear"
     ],
     "en": [
-      "Preserve intentional spaces and newlines in a pasted schedule while allowing the browser to wrap long lines.",
+      "The white-space property controls how the browser handles spaces, tabs and source line breaks, and whether it can wrap text to fit.",
       "Choose pre-wrap. Extra spaces return after Bay, Gate starts on its own line and the final words wrap inside the frame.",
-      "If only the line breaks matter, pre-line collapses extra spaces while preserving those breaks."
+      "Compare the text node with the displayed lines. CSS cannot restore a line break that was removed before the message reached the page."
     ],
     "tw": [
-      "保留貼上時刻表中的空格和換行，長行仍能自動折行。",
+      "white-space 控制瀏覽器處理空格、定位字元與原始換行的方式，也決定文字能否依可用空間自動折行。",
       "選擇 pre-wrap。Bay 後的空格重新出現，Gate 另起一行，最後幾個字在框內折行。",
-      "只需要換行時，pre-line 可合併多餘空格並保留換行。"
+      "比對文字節點和畫面上的各行。訊息送到頁面前就已移除的換行，CSS 無法還原。"
     ],
     "ja": [
-      "貼り付けた時刻表の空白と改行を保ちながら長い行を折り返せます。",
+      "white-space は空白、タブ、ソースの改行の扱いと、表示幅に合わせてテキストを折り返せるかどうかを決めます。",
       "pre-wrap で Bay の後の空白が戻り、Gate は次の行から始まります。末尾は枠内で折り返します。",
-      "改行だけを残すには連続した空白をまとめる pre-line を使います。"
+      "テキストノードと画面の各行を比べます。ページにメッセージが届く前に削除された改行は CSS では復元できません。"
     ],
     "cn": [
-      "保留粘贴时刻表里的空格和换行，同时允许长行自动折行。",
+      "white-space 控制浏览器处理空格、制表符和原始换行的方式，也决定文字能否根据可用空间自动换行。",
       "选择 pre-wrap。Bay 后的空格恢复，Gate 另起一行，最后几个词在框内换行。",
-      "只想保留换行时，pre-line 可以合并多余空格。"
+      "对照文本节点和屏幕上显示的各行。在消息到达页面之前就被移除的换行，CSS 无法恢复。"
     ],
     "ko": [
-      "붙여 넣은 시간표의 공백과 줄바꿈을 유지하면서 긴 줄을 자동으로 나눕니다.",
+      "white-space는 공백, 탭, 원문의 줄바꿈을 처리하는 방식과 공간에 맞춰 텍스트를 자동으로 줄바꿈할 수 있는지를 결정합니다.",
       "pre-wrap으로 바꾸면 Bay 뒤의 공백이 복원되고 Gate가 새 줄에 나타나며 끝부분은 상자 안에서 줄바꿈됩니다.",
-      "줄바꿈만 남기려면 연속 공백을 합치는 pre-line을 사용합니다."
+      "텍스트 노드와 화면에 보이는 줄을 비교하세요. 메시지가 페이지에 도착하기 전에 사라진 줄바꿈은 CSS로 복원할 수 없습니다."
     ],
     "th": [
-      "รักษาช่องว่างและการขึ้นบรรทัดของตารางเวลาที่วางลงมา โดยยังตัดบรรทัดยาวได้",
+      "white-space กำหนดวิธีที่เบราว์เซอร์จัดการช่องว่าง แท็บ และการขึ้นบรรทัดในต้นฉบับ รวมถึงว่าจะตัดบรรทัดอัตโนมัติให้พอดีกับพื้นที่ได้หรือไม่",
       "เลือก pre-wrap ช่องว่างหลัง Bay จะกลับมา Gate เริ่มบรรทัดใหม่และคำท้ายตัดบรรทัดภายในกรอบ",
-      "หากต้องการเก็บเฉพาะการขึ้นบรรทัด ใช้ pre-line เพื่อรวมช่องว่างที่ติดกัน"
+      "เปรียบเทียบโหนดข้อความกับบรรทัดบนหน้าจอ CSS กู้การขึ้นบรรทัดที่ถูกลบก่อนข้อความมาถึงหน้าเว็บไม่ได้"
     ]
   },
   {
@@ -58,40 +61,41 @@
     "after": "anywhere",
     "classes": "wrap-anywhere",
     "html": "<div class=\"sample\">order_74198236_confirmed</div>",
-    "css": "div { width:14ch; font-family:monospace; overflow:auto; border:1px solid #8798b1; }",
+    "css": "div { box-sizing:content-box; width:14ch; font-family:monospace; overflow:auto; border:1px solid #8798b1; }",
     "related": [
       "word-break",
-      "white-space"
+      "white-space",
+      "unbreakable-url"
     ],
     "en": [
-      "Allow an emergency break inside an otherwise unbreakable identifier. Ordinary words still use their usual break opportunities.",
+      "The overflow-wrap property allows an emergency break inside a word or identifier that would otherwise exceed the available line width.",
       "Switch to anywhere. The order number wraps within 14 character widths and no longer needs horizontal scrolling.",
-      "Unlike break-word, anywhere also counts the added breaks when calculating min-content width. This matters in narrow grid tracks."
+      "Paste the identifier into a search field after copying it. A visual line break should leave the sequence of characters intact."
     ],
     "tw": [
-      "讓原本無法換行的識別碼在必要時斷開，一般單字仍依正常規則換行。",
+      "overflow-wrap 允許在單字或識別碼原本會超出可用行寬時，從中緊急斷行。",
       "切到 anywhere。訂單編號會在 14 個字元寬度內換行，不再需要水平捲動。",
-      "計算 min-content 寬度時，anywhere 會納入新增的斷點，break-word 則不會。窄網格軌道尤其要注意。"
+      "複製識別碼並貼到搜尋欄，確認畫面上的折行沒有改變原有的字元順序。"
     ],
     "ja": [
-      "通常は分割できない識別子を必要なときだけ途中で折り返せます。",
+      "overflow-wrap は単語や識別子が行幅を越える場合に、その途中での緊急の折り返しを許可します。",
       "anywhere にすると注文番号が 14 文字分の幅で折り返し、横スクロールが不要になります。",
-      "anywhere は追加した改行位置を min-content 幅の計算に含めます。狭いグリッドでは break-word との差が出ます。"
+      "識別子をコピーして検索欄に貼り付けます。見た目の折り返しで文字の並びが変わっていないことを確認します。"
     ],
     "cn": [
-      "让原本不能断行的标识符在必要时折行，普通单词仍按常规规则换行。",
+      "overflow-wrap 允许在单词或标识符原本会超出可用行宽时，从中紧急断行。",
       "切到 anywhere。订单号会在 14 个字符的宽度内换行，无需横向滚动。",
-      "计算 min-content 宽度时，anywhere 会考虑新增的断点，break-word 则不会。窄网格轨道中要注意这个区别。"
+      "复制标识符并粘贴到搜索框，确认屏幕上的换行没有改变原有的字符序列。"
     ],
     "ko": [
-      "보통 끊을 수 없는 식별자를 필요한 경우에만 나눕니다. 일반 단어는 원래 줄바꿈 규칙을 따릅니다.",
+      "overflow-wrap은 단어나 식별자가 줄 너비를 넘을 때 중간에서 줄을 나눌 수 있게 합니다.",
       "anywhere로 바꾸면 주문 번호가 14자 너비 안에서 줄바꿈되어 가로 스크롤이 필요 없어집니다.",
-      "anywhere는 break-word와 달리 min-content 너비 계산에 추가 줄바꿈 위치를 포함합니다. 좁은 그리드에서 차이가 납니다."
+      "식별자를 복사해 검색창에 붙여 넣습니다. 화면에서 줄이 바뀌어도 원래의 문자 순서가 유지되는지 확인하세요."
     ],
     "th": [
-      "อนุญาตให้แบ่งรหัสที่ปกติแบ่งไม่ได้เมื่อจำเป็น คำทั่วไปยังตัดตามกฎเดิม",
+      "overflow-wrap อนุญาตให้ตัดบรรทัดภายในคำหรือรหัสเมื่อความยาวจะเกินพื้นที่ในบรรทัด",
       "เลือก anywhere เลขคำสั่งซื้อจะขึ้นบรรทัดใหม่ในกรอบกว้าง 14 ตัวอักษรโดยไม่ต้องเลื่อนแนวนอน",
-      "ต่างจาก break-word ค่า anywhere นำจุดตัดใหม่ไปคำนวณความกว้าง min-content ด้วย จึงมีผลกับแทร็กกริดแคบ"
+      "คัดลอกรหัสไปวางในช่องค้นหา ตรวจว่าการตัดบรรทัดที่เห็นบนหน้าจอยังคงลำดับอักขระเดิมไว้"
     ]
   },
   {
@@ -105,40 +109,40 @@
     "after": "break-all",
     "classes": "(word-break:break-all)",
     "html": "<p class=\"sample\">Next departure today</p>",
-    "css": "p { width:11ch; font-family:monospace; border-inline-end:2px solid #628ead; }",
+    "css": "p { box-sizing:content-box; width:11ch; font-family:monospace; border-inline-end:2px solid #628ead; }",
     "related": [
       "overflow-wrap",
       "hyphens"
     ],
     "en": [
-      "Word breaking controls which character boundaries can end a line. Break-all allows breaks inside ordinary Latin words even when a word would fit on the next line.",
+      "The word-break property controls which boundaries between letters normally allow a line break. Its effect depends on the writing system.",
       "Look at departure. Part of it now fills the space after Next instead of moving intact to line two.",
-      "For readable prose with occasional long codes, try overflow-wrap instead."
+      "If only long codes cause trouble, keep ordinary word breaks and allow extra breaks with overflow-wrap on those codes."
     ],
     "tw": [
-      "斷字規則決定哪些字元之間可以換行。break-all 可切開原本能完整放到下一行的拉丁單字。",
-      "觀察 departure。它的前半段會填入 Next 後的空間，原先整個單字會移到第二行。",
-      "段落偶爾出現長代碼時，可改用 overflow-wrap 維持易讀性。"
+      "word-break 控制文字單位之間哪些位置通常可以斷行。實際效果取決於書寫系統。",
+      "觀察 departure。它的前幾個字母會填入 Next 後的空間，原先整個單字會移到第二行。",
+      "若只有長代碼會出問題，請保留一般斷行規則，單獨在代碼上用 overflow-wrap 允許額外斷點。"
     ],
     "ja": [
-      "行末にできる文字の境界を決めます。break-all では次の行に収まる英単語も途中で分けられます。",
+      "word-break は文字と文字の間で通常どこに改行を許すかを決めます。効果は文字体系によって変わります。",
       "departure に注目します。二行目に丸ごと移っていた単語の一部が Next の後に入ります。",
-      "長いコードが時々混じる文章には overflow-wrap を試します。"
+      "長いコードだけが問題なら通常の折り返しは保ち、コードにだけ overflow-wrap で追加の折り返しを許可します。"
     ],
     "cn": [
-      "断词规则决定哪些字符之间可以换行。break-all 允许拆开原本可以完整放到下一行的英文单词。",
+      "word-break 控制文字单元之间哪些位置通常可以断行。实际效果取决于书写系统。",
       "观察 departure。它原先整体移到第二行，现在前半部分填进 Next 后的空白。",
-      "正文中偶尔夹有长代码时，建议用 overflow-wrap 保持可读性。"
+      "如果只有长代码会出问题，请保留常规断行规则，单独在代码上用 overflow-wrap 允许额外的断行位置。"
     ],
     "ko": [
-      "줄을 끊을 수 있는 문자 경계를 정합니다. break-all은 다음 줄에 온전히 들어갈 영단어도 나눕니다.",
+      "word-break는 문자 사이에서 일반적으로 줄을 바꿀 수 있는 위치를 정합니다. 효과는 문자 체계에 따라 다릅니다.",
       "departure를 봅니다. 둘째 줄로 통째로 옮겨가던 단어의 일부가 Next 뒤의 공간을 채웁니다.",
-      "긴 코드가 가끔 섞이는 본문에는 overflow-wrap을 사용해 봅니다."
+      "긴 코드만 문제가 된다면 일반 줄바꿈 규칙을 유지하고 해당 코드에만 overflow-wrap으로 추가 줄바꿈을 허용하세요."
     ],
     "th": [
-      "กำหนดตำแหน่งระหว่างอักขระที่ตัดบรรทัดได้ ค่า break-all แบ่งคำละตินได้แม้ทั้งคำจะพอดีในบรรทัดถัดไป",
+      "word-break กำหนดว่าปกติแล้วจะตัดบรรทัดระหว่างตัวอักษรตรงไหนได้บ้าง ผลลัพธ์ขึ้นอยู่กับระบบการเขียน",
       "ดูคำว่า departure ส่วนต้นจะเติมที่ว่างหลัง Next จากเดิมที่ทั้งคำย้ายไปบรรทัดสอง",
-      "หากเนื้อหามีรหัสยาวเป็นครั้งคราว ลองใช้ overflow-wrap เพื่อให้อ่านง่าย"
+      "หากมีปัญหาเฉพาะรหัสยาว ให้คงกฎการตัดคำทั่วไปไว้แล้วใช้ overflow-wrap เพื่อเพิ่มจุดตัดเฉพาะที่รหัสนั้น"
     ]
   },
   {
@@ -152,40 +156,40 @@
     "after": "manual",
     "classes": "(hyphens:manual)",
     "html": "<div lang=\"en\" class=\"sample\">sun&shy;flower</div>",
-    "css": "div { width:7ch; font:22px monospace; overflow:auto; border-inline-end:2px solid #5b89cc; }",
+    "css": "div { box-sizing:content-box; width:7ch; font:22px monospace; overflow:auto; border-inline-end:2px solid #5b89cc; }",
     "related": [
       "word-break",
       "overflow-wrap"
     ],
     "en": [
-      "Manual hyphenation uses an author-supplied soft hyphen to offer a line break within a word. The mark stays hidden when the word fits.",
+      "The hyphens property controls whether words can split at hyphenation points and whether the browser may choose those points automatically.",
       "Switch from none to manual. In this narrow box the browser can show a hyphen after sun and move flower below.",
-      "Automatic hyphenation needs the correct language and an available dictionary."
+      "If the mark is always visible, check whether the source contains a regular hyphen in place of a soft hyphen."
     ],
     "tw": [
-      "手動連字使用作者插入的軟連字號提供斷詞位置，單字放得下時不顯示符號。",
+      "hyphens 決定單字換行時能否用連字號拆開，以及瀏覽器能否自動選擇斷字位置。",
       "從 none 切到 manual。窄框內的 sun 後可出現連字號，flower 排到下一行。",
-      "自動連字需要正確的語言設定和可用的字典。"
+      "若記號一直顯示，請檢查原始文字中該放軟連字號的位置是否用了普通連字號。"
     ],
     "ja": [
-      "手動のハイフネーションはソフトハイフンで単語内の改行位置を示します。収まる場合は記号が隠れます。",
+      "hyphens は単語をハイフネーションの位置で分割できるか、ブラウザーがその位置を自動で選べるかを決めます。",
       "none から manual にすると狭い枠では sun の後にハイフンを表示して flower を次の行に送れます。",
-      "自動処理には正しい言語指定と辞書が必要です。"
+      "記号が常に見えるときはソースにソフトハイフンの代わりに通常のハイフンが入っていないか調べます。"
     ],
     "cn": [
-      "手动断词利用作者插入的软连字符指定可换行位置，单词能放下时符号隐藏。",
+      "hyphens 决定单词换行时能否用连字符拆开，以及浏览器能否自动选择断词位置。",
       "从 none 切到 manual。窄框里的 sun 后可以出现连字符，flower 移到下一行。",
-      "自动断词需要正确的语言设置和可用的词典。"
+      "如果记号一直显示，请检查原始文字中该放软连字符的位置是否用了普通连字符。"
     ],
     "ko": [
-      "수동 하이픈 처리는 소프트 하이픈으로 단어 안의 줄바꿈 위치를 표시합니다. 단어가 들어가면 기호는 숨겨집니다.",
+      "hyphens는 단어를 하이픈 처리 지점에서 나눌 수 있는지, 그 위치를 브라우저가 자동으로 정할 수 있는지 제어합니다.",
       "none에서 manual로 바꾸면 좁은 상자에서 sun 뒤에 하이픈이 붙고 flower가 다음 줄로 내려갈 수 있습니다.",
-      "자동 처리는 올바른 언어 설정과 사전이 필요합니다."
+      "기호가 항상 보인다면 소스에 소프트 하이픈 대신 일반 하이픈이 들어 있는지 확인하세요."
     ],
     "th": [
-      "การใส่ยัติภังค์แบบกำหนดเองใช้ยัติภังค์แบบอ่อนเพื่อระบุจุดตัดในคำ เครื่องหมายจะซ่อนเมื่อคำพอดี",
+      "hyphens กำหนดว่าแบ่งคำตรงจุดที่ใส่ยัติภังค์ได้หรือไม่ และเบราว์เซอร์เลือกจุดนั้นโดยอัตโนมัติได้หรือไม่",
       "เปลี่ยน none เป็น manual ในกรอบแคบอาจเห็นยัติภังค์หลัง sun และ flower ย้ายไปบรรทัดถัดไป",
-      "โหมดอัตโนมัติต้องระบุภาษาถูกต้องและมีพจนานุกรมที่รองรับ"
+      "หากเห็นเครื่องหมายตลอดเวลา ให้ตรวจว่าต้นฉบับใช้ยัติภังค์ปกติแทนยัติภังค์แบบอ่อนหรือไม่"
     ]
   },
   {
@@ -194,44 +198,46 @@
       "wrap",
       "balance",
       "nowrap",
-      "pretty"
+      "pretty",
+      "stable"
     ],
     "before": "wrap",
     "after": "balance",
     "classes": "(text-wrap:balance)",
     "html": "<div class=\"sample\">Design for the open web</div>",
-    "css": "div { font:bold 18px monospace; width:18ch; border-right:1px dashed #6683ab; }",
+    "css": "div { box-sizing:content-box; font:bold 18px monospace; width:18ch; border-right:1px dashed #6683ab; }",
     "related": [
       "text-wrap-mode",
-      "text-wrap-style"
+      "text-wrap-style",
+      "white-space"
     ],
     "en": [
-      "Use balanced wrapping to distribute the words of a short heading more evenly across its lines.",
+      "The text-wrap shorthand controls whether text may wrap and how the browser chooses among possible line breaks.",
       "Compare the last line before and after balance. The browser can move words down from the longer first line while keeping the same box width.",
       "Browsers limit how many lines they balance. A long paragraph may keep its usual layout."
     ],
     "tw": [
-      "短標題可使用平衡換行，讓每行的文字長度更平均。",
+      "text-wrap 簡寫控制文字能否自動折行，以及瀏覽器如何從可用的斷點中選擇。",
       "切換 balance 前後比較末行。瀏覽器可把較長首行的部分單字移到下方，盒寬不變。",
       "瀏覽器會限制平衡處理的行數，長段落可能保持原來的排版。"
     ],
     "ja": [
-      "短い見出しを複数行に分けるとき、各行の長さを揃えられます。",
+      "text-wrap 一括指定は折り返しの可否と、ブラウザーが利用できる改行位置からどれを選ぶかを制御します。",
       "balance の前後で最終行を比べます。枠幅を保ちながら長い一行目の単語を下に移せます。",
       "処理できる行数には制限があります。長い段落では通常の折り返しになる場合があります。"
     ],
     "cn": [
-      "平衡换行适合短标题，可以让各行的文字长度更均匀。",
+      "text-wrap 简写控制文字能否自动换行，以及浏览器如何从可用的断行位置中选择。",
       "切换 balance 前后比较末行。浏览器可以把较长首行的部分单词移到下方，盒子宽度不变。",
       "浏览器会限制平衡处理的行数，长段落可能维持原本的排版。"
     ],
     "ko": [
-      "짧은 제목에 균형 잡힌 줄바꿈을 사용하면 각 줄의 길이를 고르게 맞출 수 있습니다.",
+      "text-wrap 단축 속성은 텍스트의 자동 줄바꿈 허용 여부와 가능한 지점 중 브라우저가 줄을 나눌 위치를 고르는 방식을 제어합니다.",
       "balance 전후의 마지막 줄을 비교합니다. 상자 너비를 유지하면서 긴 첫 줄의 단어가 아래로 이동할 수 있습니다.",
       "브라우저마다 처리할 줄 수에 제한이 있어 긴 문단은 그대로일 수 있습니다."
     ],
     "th": [
-      "จัดสมดุลการตัดบรรทัดเพื่อให้แต่ละบรรทัดของหัวเรื่องสั้นมีความยาวใกล้เคียงกัน",
+      "พร็อพเพอร์ตีแบบย่อ text-wrap กำหนดว่าข้อความตัดบรรทัดอัตโนมัติได้หรือไม่ และเบราว์เซอร์เลือกจุดตัดจากตำแหน่งที่เป็นไปได้อย่างไร",
       "เปรียบเทียบบรรทัดสุดท้ายก่อนและหลังเลือก balance เบราว์เซอร์อาจย้ายคำจากบรรทัดแรกลงมาโดยกรอบกว้างเท่าเดิม",
       "เบราว์เซอร์จำกัดจำนวนบรรทัดที่ปรับสมดุล ย่อหน้ายาวอาจยังจัดเหมือนเดิม"
     ]
@@ -245,8 +251,8 @@
     "before": "wrap",
     "after": "nowrap",
     "classes": "(text-wrap-mode:nowrap)",
-    "html": "<div class=\"sample\">Gate    7 boarding now</div>",
-    "css": "div { width:13ch; font:17px monospace; overflow:auto; border:1px solid #6891ac; }",
+    "html": "<div class=\"sample\" tabindex=\"0\">Gate    7 boarding now</div>",
+    "css": "div { box-sizing:content-box; width:13ch; font:17px monospace; overflow:auto; border:1px solid #6891ac; }",
     "related": [
       "white-space",
       "text-overflow"
@@ -340,40 +346,41 @@
     "after": "ellipsis",
     "classes": "ellipsis",
     "html": "<div class=\"sample\">mountain-sunrise-final.jpg</div>",
-    "css": "div { white-space:nowrap; overflow:hidden; font:17px monospace; width:15ch; border:1px solid #8195a7; padding:4px; }",
+    "css": "div { box-sizing:content-box; white-space:nowrap; overflow:hidden; font:17px monospace; width:15ch; border:1px solid #8195a7; padding:4px; }",
     "related": [
       "overflow",
-      "white-space"
+      "white-space",
+      "ellipsis-missing"
     ],
     "en": [
-      "An ellipsis signals that text continues past a clipped inline edge. It needs a constrained line and actual overflow.",
+      "The text-overflow property chooses how to mark text clipped at the end of a line. The line must run out of room before an ellipsis can appear.",
       "Change clip to ellipsis. The filename gives up a little visible space to fit the marker. The complete name remains in the document.",
-      "When extensions distinguish files, show the extension separately so truncation cannot hide it."
+      "Test two names with the same opening words. Can someone identify each file and read the complete name with a keyboard or a touch screen?"
     ],
     "tw": [
-      "刪節號提示被裁切的行末還有文字，需要限制行寬並實際發生溢位。",
+      "text-overflow 指定如何標示行尾被裁切的文字。行內空間不足時，才可能出現省略號。",
       "從 clip 改成 ellipsis。檔名讓出一點顯示空間給符號，文件仍保留完整檔名。",
-      "若副檔名用來區分檔案，請分開顯示，避免一起被截掉。"
+      "拿起頭相同的兩個檔名測試。使用鍵盤或觸控螢幕的人能否辨識各個檔案，並讀到完整名稱？"
     ],
     "ja": [
-      "行末が切れていることを省略記号で示します。行の幅が限られ、実際にはみ出す必要があります。",
+      "text-overflow は行末で切り取られたテキストの示し方を決めます。行に収まらない場合に初めて省略記号を表示できます。",
       "clip を ellipsis にすると記号の分だけファイル名の表示が短くなります。文書には名前全体が残ります。",
-      "拡張子で区別する場合は省略されないよう別に表示します。"
+      "先頭の語が同じファイル名を二つ用意します。キーボードやタッチ操作で各ファイルを見分け、名前全体を読めるか確認してください。"
     ],
     "cn": [
-      "省略号提示被裁剪的行尾还有内容，需要限制行宽并实际发生溢出。",
+      "text-overflow 指定如何标示行尾被裁剪的文字。行内空间不足时，才可能出现省略号。",
       "将 clip 改为 ellipsis。文件名会让出一点显示空间给省略号，文档仍保留完整名称。",
-      "如果需要靠扩展名区分文件，请单独显示扩展名，避免一起截断。"
+      "用开头相同的两个文件名测试。使用键盘或触摸屏的人能否辨认每个文件，并读到完整名称？"
     ],
     "ko": [
-      "말줄임표는 잘린 줄 끝에 내용이 더 있음을 알립니다. 줄 너비에 제한이 있고 실제로 넘쳐야 합니다.",
+      "text-overflow는 줄 끝에서 잘린 텍스트를 어떻게 표시할지 정합니다. 줄에 공간이 부족해야 말줄임표가 나타날 수 있습니다.",
       "clip을 ellipsis로 바꾸면 기호가 들어갈 만큼 파일명이 짧게 표시됩니다. 문서에는 전체 이름이 남습니다.",
-      "확장자로 파일을 구분한다면 잘리지 않게 따로 표시합니다."
+      "같은 단어로 시작하는 두 파일 이름으로 시험합니다. 키보드나 터치스크린으로 각 파일을 구별하고 이름 전체를 읽을 수 있는지 확인하세요."
     ],
     "th": [
-      "จุดไข่ปลาบอกว่ายังมีข้อความต่อจากขอบที่ถูกตัด ต้องจำกัดความกว้างและมีข้อความล้นจริง",
+      "text-overflow กำหนดวิธีแสดงว่าข้อความถูกตัดที่ปลายบรรทัด จุดไข่ปลาจะปรากฏได้เมื่อที่ว่างในบรรทัดไม่พอเท่านั้น",
       "เปลี่ยน clip เป็น ellipsis ชื่อไฟล์จะสั้นลงเล็กน้อยเพื่อให้มีที่วางเครื่องหมาย ชื่อเต็มยังอยู่ในเอกสาร",
-      "หากใช้นามสกุลแยกไฟล์ ให้แสดงนามสกุลต่างหากเพื่อไม่ให้ถูกตัด"
+      "ทดสอบด้วยชื่อไฟล์สองชื่อที่ขึ้นต้นด้วยคำเดียวกัน ตรวจว่าผู้ใช้แป้นพิมพ์หรือหน้าจอสัมผัสแยกไฟล์ทั้งสองและอ่านชื่อเต็มได้หรือไม่"
     ]
   }
 ]

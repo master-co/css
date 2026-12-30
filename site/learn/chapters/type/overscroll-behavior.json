@@ -1,0 +1,121 @@
+[
+  {
+    "id": "nested-boundary",
+    "en": [
+      "Reach the inner boundary first",
+      "Six 32px lines occupy 192px in the white panel. Only 72px fit at once, so the panel can move 120px before it reaches the bottom. Until then, all three settings may feel identical. Keep the pointer inside the white area and use the wheel again after F is fully visible.",
+      "With normal scroll chaining the browser can pass further movement to the blue panel. Once you contain the inner panel, that extra movement stops there. Move the pointer onto the blue area and scroll again. The outer panel should still work on its own."
+    ],
+    "tw": [
+      "先捲到內層邊界",
+      "白色面板裡有六行文字，每行 32px，共占 192px。一次只能顯示 72px，所以面板能移動 120px 才會到底。到達之前，三種設定的感覺可能完全相同。讓指標停在白色區域內，等 F 完整顯示後再轉一次滾輪。",
+      "一般的捲動串接可以把後續移動傳到藍色面板。限制內層面板後，多出的移動會停在這裡。將指標移到藍色區域再捲動，外層面板本身仍應能捲動。"
+    ],
+    "cn": [
+      "先滚动到内层边界",
+      "白色面板里有六行文字，每行 32px，共占 192px。一次只能显示 72px，所以面板能移动 120px 才会到底。到达之前，三种设置的感觉可能完全相同。让指针停在白色区域内，等 F 完整显示后再滚一次滚轮。",
+      "正常的滚动链可以把后续移动传到蓝色面板。限制内层面板后，多出的移动会停在这里。将指针移到蓝色区域再滚动，外层面板本身仍应能滚动。"
+    ],
+    "ja": [
+      "先に内側の端まで移動する",
+      "白いパネルは一行 32px で六行、計 192px です。一度に見えるのは 72px で、下端までに 120px 移動できます。そこまでは三つの設定が同じように感じられるかもしれません。ポインターを白い領域に置いたまま F が完全に見えた後にもう一度ホイールを回します。",
+      "通常のスクロール連鎖ではその先の動きが青いパネルに伝わる場合があります。内側で連鎖を止めると追加分はそこで止まります。ポインターを青い部分に移し、もう一度スクロールします。外側のパネルは単独で動くはずです。"
+    ],
+    "ko": [
+      "안쪽 경계에 먼저 도달하기",
+      "흰 패널에서 한 줄 32px인 여섯 줄은 총 192px입니다. 한 번에 72px만 보여서 아래에 닿기까지 120px 움직일 수 있습니다. 그전까지는 세 설정이 같게 느껴질 수 있습니다. 포인터를 흰 영역 안에 두고 F가 다 보인 후 휠을 한 번 더 굴립니다.",
+      "일반적인 스크롤 연결에서는 추가 움직임이 파란 패널로 전달될 수 있습니다. 안쪽 패널에서 연결을 막으면 추가 이동도 거기서 멈춥니다. 포인터를 파란 영역으로 옮겨 다시 스크롤합니다. 바깥 패널 자체는 여전히 움직여야 합니다."
+    ],
+    "th": [
+      "เลื่อนให้ถึงขอบด้านในก่อน",
+      "แผงสีขาวมีหกบรรทัด บรรทัดละ 32px รวม 192px มองเห็นครั้งละ 72px จึงเลื่อนได้ 120px ก่อนถึงล่างสุด ระหว่างนั้นทั้งสามค่าอาจให้ความรู้สึกเหมือนกัน ค้างตัวชี้ไว้ในพื้นที่ขาวแล้วหมุนล้ออีกครั้งหลังเห็น F ครบ",
+      "การส่งต่อการเลื่อนตามปกติอาจส่งการเคลื่อนที่ต่อไปยังแผงสีฟ้า เมื่อจำกัดไว้ที่แผงใน ส่วนเกินจะหยุดที่นั่น ย้ายตัวชี้ไปที่พื้นสีฟ้าแล้วเลื่อนอีกครั้ง แผงนอกยังควรเลื่อนได้เอง"
+    ]
+  },
+  {
+    "id": "boundary-actions",
+    "keys": [
+      "auto",
+      "contain",
+      "none"
+    ],
+    "en": [
+      "Separate chaining from edge feedback",
+      "Allow the platform’s usual boundary behavior. That may include passing movement onward or showing a local bounce.",
+      "Block nonlocal effects such as chaining to an ancestor. A local glow or bounce may remain.",
+      "Block the local edge effect too. If the device has no such effect, this can look exactly like `contain`."
+    ],
+    "tw": [
+      "分辨捲動串接與邊緣回饋",
+      "允許平台的一般邊界行為，可能包含繼續傳遞移動或顯示局部回彈。",
+      "阻止串接到祖先等非局部效果。邊緣發光或回彈仍可能保留。",
+      "連局部邊緣效果也阻止。裝置若沒有這類效果，看起來可能與 `contain` 完全相同。"
+    ],
+    "cn": [
+      "区分滚动链和边缘反馈",
+      "允许平台的常规边界行为，可能包括继续传递移动或显示局部回弹。",
+      "阻止向祖先传递滚动等非局部效果。边缘发光或回弹仍可能保留。",
+      "连局部边缘效果也阻止。设备如果没有这类效果，看起来可能与 `contain` 完全相同。"
+    ],
+    "ja": [
+      "連鎖と端の反応を分ける",
+      "プラットフォームの通常の境界動作を許可します。動きの伝達やその場での跳ね返りなどです。",
+      "祖先への連鎖など外部に及ぶ効果を止めます。端の光や跳ね返りは残る場合があります。",
+      "その場の端の効果も止めます。その効果がない端末では `contain` とまったく同じに見えることがあります。"
+    ],
+    "ko": [
+      "연결과 가장자리 반응 구분하기",
+      "플랫폼의 일반 경계 동작을 허용합니다. 움직임을 전달하거나 그 자리에서 튕기는 효과가 나올 수 있습니다.",
+      "조상으로의 연결처럼 외부에 미치는 효과를 막습니다. 가장자리가 빛나거나 튕기는 효과는 남을 수 있습니다.",
+      "그 자리의 가장자리 효과도 막습니다. 그런 효과가 없는 기기에서는 `contain`과 똑같아 보일 수 있습니다."
+    ],
+    "th": [
+      "แยกการส่งต่อออกจากการตอบสนองที่ขอบ",
+      "อนุญาตพฤติกรรมปกติที่ขอบของแพลตฟอร์ม อาจส่งการเลื่อนต่อหรือแสดงการเด้งเฉพาะที่",
+      "หยุดการส่งต่อการเลื่อนไปยังองค์ประกอบชั้นนอก ขอบยังอาจเรืองแสงหรือเด้งเมื่อเลื่อนถึงปลาย",
+      "ป้องกันผลที่ขอบเฉพาะที่ด้วย หากอุปกรณ์ไม่มีเอฟเฟกต์นี้อาจดูเหมือน `contain` ทุกอย่าง"
+    ],
+    "source": "https://www.w3.org/TR/css-overscroll-1/#overscroll-behavior-properties"
+  },
+  {
+    "id": "contain-axis",
+    "en": [
+      "Limit the rule to the scrolling list",
+      "In a page with a compact activity log, put `overscroll-behavior-y` on the log itself. Keep the heading outside it. A wheel movement over the heading can then scroll the page directly. The two-value shorthand `auto contain` also leaves the horizontal axis at its default.",
+      "If the rule seems ineffective, compare the list’s `scrollHeight` with `clientHeight` and check its computed overflow. Without a height constraint, the list may simply expand with its entries. In that case the surrounding page is doing all the scrolling. Also test a short list before deciding whether to interrupt chaining there.",
+      "In this log four lines need 8rem. With the 5rem cap the last entry comes into view after 3rem of scrolling. Remove two entries and compare the wheel behavior again."
+    ],
+    "tw": [
+      "把規則限定在捲動清單",
+      "頁面裡有小型活動紀錄時，將 `overscroll-behavior-y` 設在紀錄清單本身，標題留在外面。這樣在標題上轉動滾輪時，能直接捲動頁面。雙值簡寫 `auto contain` 也會讓水平軸保留預設值。",
+      "若規則看似無效，比較清單的 `scrollHeight` 與 `clientHeight`，並檢查溢位計算值。若沒有限制高度，清單可能只會隨項目增長，實際捲動的全是外層頁面。決定是否在這裡中斷串接前，也要測試短清單。",
+      "活動紀錄的四行文字需要 8rem。高度上限為 5rem 時，捲動 3rem 就能看到完整的最後一筆。移除兩筆後，再比較一次滾輪行為。"
+    ],
+    "cn": [
+      "把规则限定在滚动列表",
+      "页面里有小型活动记录时，将 `overscroll-behavior-y` 设在记录列表本身，标题留在外面。这样在标题上转动滚轮时，可以直接滚动页面。双值简写 `auto contain` 也会让水平轴保留默认值。",
+      "如果规则看似无效，比较列表的 `scrollHeight` 和 `clientHeight`，并检查溢出计算值。如果没有限制高度，列表可能只会随项目增长，实际滚动的全是外层页面。决定是否在这里中断滚动链之前，也要测试短列表。",
+      "日志的四行文字需要 8rem。高度上限为 5rem 时，滚动 3rem 就能看到完整的最后一条。移除两条后，再比较一次滚轮行为。"
+    ],
+    "ja": [
+      "スクロールするリストだけに指定する",
+      "小さな活動ログがあるページでは `overscroll-behavior-y` をログ本体に指定し、見出しを外に置きます。見出しの上でホイールを回すとページを直接スクロールできます。二値の一括指定 `auto contain` でも横軸を初期値のままにできます。",
+      "規則が効かないように見えたらリストの `scrollHeight` と `clientHeight` を比べ、はみ出しの計算値も調べます。高さの制約がないと項目に合わせてリスト自体が伸び、外側のページだけがスクロールしている場合があります。ここで連鎖を止めるか決める前に短いリストでも試します。",
+      "このログの 4 行には 8rem 必要です。上限が 5rem なので 3rem スクロールすると最後の項目が全部見えます。2 件削除してホイールの動作をもう一度比べます。"
+    ],
+    "ko": [
+      "스크롤하는 목록에만 적용하기",
+      "작은 활동 기록이 있는 페이지에서 `overscroll-behavior-y`를 기록 목록 자체에 두고 제목은 밖에 둡니다. 그러면 제목 위에서 휠을 굴려 페이지를 직접 스크롤할 수 있습니다. 두 값 단축형 `auto contain`도 가로축을 기본값으로 유지합니다.",
+      "규칙이 효과가 없어 보이면 목록의 `scrollHeight`와 `clientHeight`를 비교하고 오버플로 계산값을 확인합니다. 높이 제한이 없으면 목록이 항목에 따라 커져 바깥 페이지만 스크롤될 수 있습니다. 여기서 연결을 막을지 정하기 전에 짧은 목록도 시험합니다.",
+      "이 기록의 네 줄에는 8rem이 필요합니다. 높이 상한이 5rem이므로 3rem 스크롤하면 마지막 항목 전체가 보입니다. 두 개를 지우고 휠 동작을 다시 비교합니다."
+    ],
+    "th": [
+      "จำกัดกฎไว้ที่รายการเลื่อน",
+      "ในหน้าที่มีบันทึกกิจกรรมขนาดเล็ก ให้ตั้ง `overscroll-behavior-y` ที่ตัวรายการเองและวางหัวข้อไว้ข้างนอก เมื่อหมุนล้อเหนือหัวข้อจึงเลื่อนหน้าได้โดยตรง ค่าย่อสองค่า `auto contain` ก็คงค่าเริ่มต้นของแกนนอนไว้เช่นกัน",
+      "หากกฎดูเหมือนไม่มีผล ให้เทียบ `scrollHeight` กับ `clientHeight` ของรายการและตรวจค่าการจัดการส่วนเกินที่คำนวณ หากไม่จำกัดความสูง รายการอาจขยายตามจำนวนแถวและมีแค่หน้าด้านนอกที่เลื่อน ลองรายการสั้นด้วยก่อนตัดสินใจว่าจะหยุดการส่งต่อที่นี่หรือไม่",
+      "บันทึกสี่บรรทัดนี้ต้องใช้ 8rem เมื่อจำกัดความสูงที่ 5rem ให้เลื่อน 3rem จะเห็นรายการสุดท้ายครบ ลองลบสองรายการแล้วเทียบการเลื่อนด้วยล้อเมาส์อีกครั้ง"
+    ],
+    "css": ".activity {\n  max-height: 5rem;\n  overflow-y: auto;\n  overscroll-behavior-y: contain;\n  line-height: 2rem;\n}",
+    "html": "<h3 id=\"activity-title\">Activity</h3>\n<section class=\"activity\" tabindex=\"0\" aria-labelledby=\"activity-title\">\n  Drafted<br>Edited<br>Reviewed<br>Published\n</section>"
+  }
+]

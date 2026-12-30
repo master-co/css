@@ -1,0 +1,116 @@
+[
+  {
+    "id": "two-alpha-levels",
+    "keys": [
+      "0",
+      "0.5",
+      "1"
+    ],
+    "en": [
+      "Which pixels push the text away?",
+      "The left half of the 100px gradient has alpha 1. The right half has alpha 0.2. Both exceed zero, so the first line begins 100px from the left.",
+      "Only the opaque half exceeds this cutoff. Text can begin 50px from the left, overlapping the pale half. The gradient still paints both bands.",
+      "A pixel must be strictly above the cutoff. Even a fully opaque pixel cannot exceed 1. The wrapping shape is empty, and text can start at the left edge over the artwork."
+    ],
+    "tw": [
+      "哪些像素會推開文字",
+      "100px 漸層的左半部 Alpha 值為 1，右半部為 0.2。兩者都大於零，所以第一行從距左側 100px 處開始。",
+      "只有不透明的那一半超過門檻。文字可以從距左側 50px 處開始，疊在較淡的半邊。漸層仍會畫出兩條色帶。",
+      "像素的值必須嚴格大於門檻。即使完全不透明也無法超過 1。繞排形狀變成空的，文字可以從左緣開始，蓋在圖案上。"
+    ],
+    "cn": [
+      "哪些像素会推开文字",
+      "100px 渐变的左半部分 Alpha 值为 1，右半部分为 0.2。两者都大于零，所以第一行从距左侧 100px 处开始。",
+      "只有不透明的那一半超过阈值。文字可以从距左侧 50px 处开始，叠在较淡的半边。渐变仍会画出两条色带。",
+      "像素的值必须严格大于阈值。即使完全不透明也无法超过 1。环绕形状变成空的，文字可以从左边缘开始，盖在图案上。"
+    ],
+    "ja": [
+      "どの画素が文字を押しのけるか",
+      "幅 100px のグラデーションの左半分はアルファ値が 1、右半分は 0.2 です。両方ともゼロより大きいため、最初の行は左から 100px の位置で始まります。",
+      "しきい値を超えるのは不透明な半分だけです。文字が左端から 50px の位置で始まり、薄い部分に重なります。グラデーションは両方の帯を描画したままです。",
+      "画素の値はしきい値を上回る必要があります。完全に不透明でも 1 は超えません。回り込みの形が空になり、文字は左端から絵に重なって始められます。"
+    ],
+    "ko": [
+      "어떤 픽셀이 글자를 밀어낼까",
+      "100px 그라데이션의 왼쪽 절반은 알파 값이 1이고 오른쪽 절반은 0.2입니다. 둘 다 0보다 크므로 첫 줄은 왼쪽에서 100px 떨어진 곳에서 시작합니다.",
+      "불투명한 절반만 이 기준을 넘습니다. 글자가 왼쪽에서 50px 떨어진 곳에서 시작해 옅은 쪽과 겹칠 수 있습니다. 그라데이션은 여전히 두 색 띠를 그립니다.",
+      "픽셀 값은 기준보다 커야 합니다. 완전히 불투명해도 1을 넘을 수 없습니다. 글이 감싸는 모양이 비므로 글자가 왼쪽 끝부터 그림과 겹쳐 시작할 수 있습니다."
+    ],
+    "th": [
+      "พิกเซลใดดันข้อความออก",
+      "ครึ่งซ้ายของการไล่สีกว้าง 100px มีค่าแอลฟา 1 ครึ่งขวามีค่า 0.2 ทั้งสองมากกว่าศูนย์ บรรทัดแรกจึงเริ่มห่างจากด้านซ้าย 100px",
+      "มีเพียงครึ่งที่ทึบเท่านั้นที่สูงกว่าเกณฑ์นี้ ข้อความเริ่มห่างจากด้านซ้าย 50px และทับครึ่งสีจางได้ การไล่สียังวาดแถบทั้งคู่",
+      "ค่าของพิกเซลต้องมากกว่าเกณฑ์จริง ๆ แม้ทึบเต็มที่ก็ไม่เกิน 1 รูปทรงที่ข้อความล้อมจึงว่าง และข้อความเริ่มจากขอบซ้ายทับภาพได้"
+    ]
+  },
+  {
+    "id": "faint-halo",
+    "en": [
+      "Ignore a faint halo around a cutout",
+      "A transparent image can have a soft shadow extending well past its silhouette. Start at zero and raise the threshold until the text stops following the faintest pixels. Then add a small `shape-margin` to keep dark letters away from the solid outline.",
+      "Check the actual image used by `shape-outside`. A white background saved into an opaque photo has the same alpha as its subject. No cutoff can separate them. Changing the element’s `opacity` also leaves the source image’s alpha values unchanged."
+    ],
+    "tw": [
+      "忽略去背圖片周圍的淡影",
+      "透明圖片的柔和陰影可能比剪影延伸得遠。從零開始調高門檻，直到文字不再跟著最淡的像素繞排。再加一點 `shape-margin`，讓深色文字與實心輪廓保持距離。",
+      "檢查 `shape-outside` 實際使用的圖片。若白底已存入不透明的照片，背景與主體的 Alpha 值就相同，無法靠調整門檻分開。改變元素的 `opacity` 也不會改變來源圖片的 Alpha 值。"
+    ],
+    "cn": [
+      "忽略抠图周围的淡影",
+      "透明图片的柔和阴影可能比剪影延伸得远。从零开始调高阈值，直到文字不再跟随最淡的像素环绕。再加一点 `shape-margin`，让深色文字和实心轮廓保持距离。",
+      "检查 `shape-outside` 实际使用的图片。如果白底已存入不透明的照片，背景与主体的 Alpha 值就相同，无法靠调整阈值分开。改变元素的 `opacity` 也不会改变源图片的 Alpha 值。"
+    ],
+    "ja": [
+      "切り抜きの周りの薄い影を無視する",
+      "透明な画像の柔らかな影は被写体の輪郭より遠くまで伸びることがあります。ゼロからしきい値を上げ、最も薄い画素に文字が沿わなくなるところを探します。次に `shape-margin` を少し加えて、濃い文字を被写体の輪郭から離します。",
+      "`shape-outside` が使う画像自体を調べます。不透明な写真に白い背景が保存されていれば、背景も被写体と同じアルファ値であり、しきい値では区別できません。要素の `opacity` を変えても元画像のアルファ値は変わりません。"
+    ],
+    "ko": [
+      "잘라 낸 이미지 둘레의 옅은 그림자 무시하기",
+      "투명 이미지의 부드러운 그림자가 윤곽보다 훨씬 멀리 뻗을 수 있습니다. 0부터 기준을 높여 글자가 가장 옅은 픽셀을 따라가지 않는 지점을 찾습니다. 그다음 `shape-margin`을 조금 더해 짙은 글자를 뚜렷한 윤곽에서 띄웁니다.",
+      "`shape-outside`가 실제로 쓰는 이미지를 확인합니다. 흰색 배경을 불투명한 사진에 함께 저장했다면 배경의 알파 값이 피사체와 같아 어떤 기준으로도 구분할 수 없습니다. 요소의 `opacity`를 바꿔도 원본 이미지의 알파 값은 바뀌지 않습니다."
+    ],
+    "th": [
+      "ข้ามเงาจางรอบภาพตัดพื้นหลัง",
+      "ภาพโปร่งใสอาจมีเงานุ่มยื่นออกไปไกลกว่าเส้นรอบรูป เริ่มที่ศูนย์แล้วค่อย ๆ เพิ่มเกณฑ์จนข้อความไม่ล้อมตามพิกเซลที่จางที่สุด จากนั้นเพิ่ม `shape-margin` เล็กน้อยเพื่อเว้นตัวอักษรสีเข้มจากขอบทึบ",
+      "ตรวจภาพที่ `shape-outside` ใช้จริง พื้นหลังสีขาวที่บันทึกรวมในภาพทึบมีค่าแอลฟาเท่ากับวัตถุ ไม่มีเกณฑ์ใดแยกสองส่วนนี้ได้ การเปลี่ยน `opacity` ขององค์ประกอบก็ไม่เปลี่ยนค่าแอลฟาของภาพต้นฉบับ"
+    ],
+    "source": "https://drafts.csswg.org/css-shapes/#shapes-from-image"
+  },
+  {
+    "id": "room-for-the-halo",
+    "en": [
+      "Measure the gap around a weather icon",
+      "The sun has an opaque radius of 32px and an 8px halo with alpha 0.15. With the cutoff at `.5`, look at the lines beside the center. They start about 78px from the left edge of the forecast. That’s 40px to the center, 32px to the rim and 6px for `shape-margin`. In Master CSS you can replace the threshold declaration with `(shape-image-threshold:0.5)` on the floating `.sun` element.",
+      "Lower the cutoff to `0`. The halo now counts, moving those lines to about 86px. Remove `margin-right` too. The lines start at 80px because the float’s margin box limits the wrapping shape. Leave room there for the extra 6px."
+    ],
+    "tw": [
+      "量出天氣圖示旁的間隔",
+      "太陽的不透明部分半徑為 32px，外圍有一圈寬 8px、alpha 值為 0.15 的光暈。門檻設為 `.5`，看看圓心旁的幾行文字。行首距離預報左緣約 78px。從左緣到圓心是 40px，再加上 32px 的半徑和 `shape-margin` 留的 6px。使用 Master CSS 時，可在浮動元素 `.sun` 上加上 `(shape-image-threshold:0.5)`，取代設定門檻的宣告。",
+      "把門檻降到 `0`。光暈也算進來，行首移到約 86px 處。接著移除 `margin-right`。浮動元素的外距盒限制了文繞圖的形狀，行首最遠只能到 80px。右側外距要夠大，才能容納額外的 6px。"
+    ],
+    "cn": [
+      "测量天气图标旁的间距",
+      "太阳的不透明部分半径为 32px，外面有一圈宽 8px、alpha 值为 0.15 的光晕。将阈值设为 `.5`，看看圆心旁的几行文字。行首距离预报左边缘约 78px。从左边缘到圆心是 40px，再加上 32px 的半径和 `shape-margin` 留出的 6px。使用 Master CSS 时，可在浮动元素 `.sun` 上添加 `(shape-image-threshold:0.5)`，替代设置阈值的声明。",
+      "把阈值降到 `0`。光晕也计入形状，行首移到约 86px 处。接着移除 `margin-right`。浮动元素的外边距盒限制了文字环绕的形状，行首最远只能到 80px。右侧外边距要够大，才能容纳额外的 6px。"
+    ],
+    "ja": [
+      "天気のアイコンと文字の間隔を測る",
+      "太陽の不透明な部分の半径は 32px で、外側には幅 8px、アルファ値 0.15 の光の輪があります。しきい値を `.5` にして、円の中心の横にある行を見てください。予報の左端から行頭まで約 78px です。中心までの 40px に半径 32px と `shape-margin` の 6px が加わります。Master CSS ではしきい値の宣言を外し、フロートさせた `.sun` に `(shape-image-threshold:0.5)` を付けても同じです。",
+      "しきい値を `0` に下げると光の輪まで含まれ、行頭は約 86px の位置に移ります。続いて `margin-right` を外します。フロートのマージンボックスが回り込みの範囲を制限するため、行頭は 80px までしか離れません。追加の 6px が収まるようマージンを確保してください。"
+    ],
+    "ko": [
+      "날씨 아이콘 옆의 간격 측정하기",
+      "해의 불투명한 부분은 반지름이 32px이고 둘레에는 폭 8px, 알파 값 0.15인 빛무리가 있습니다. 기준을 `.5`로 놓고 원의 중심 옆에 있는 줄을 보세요. 일기 예보의 왼쪽 끝에서 약 78px 떨어진 곳에서 시작합니다. 중심까지 40px에 반지름 32px과 `shape-margin`의 6px을 더한 값입니다. Master CSS에서는 기준을 설정하는 선언 대신 왼쪽으로 띄운 `.sun`에 `(shape-image-threshold:0.5)`를 붙여도 됩니다.",
+      "기준을 `0`으로 낮추면 빛무리도 포함되어 줄 시작점이 약 86px로 이동합니다. 이어서 `margin-right`도 제거하세요. 플로트의 바깥 여백 상자 안에서만 글이 감싸는 모양을 넓힐 수 있어 줄 시작점은 80px까지만 떨어집니다. 추가로 필요한 6px이 들어가도록 바깥 여백을 두세요."
+    ],
+    "th": [
+      "วัดช่องว่างข้างไอคอนสภาพอากาศ",
+      "ส่วนทึบของดวงอาทิตย์มีรัศมี 32px มีวงแสงกว้าง 8px ที่มีค่าแอลฟา 0.15 ล้อมอยู่ เมื่อตั้งเกณฑ์เป็น `.5` ให้ดูบรรทัดข้างจุดศูนย์กลาง บรรทัดเหล่านี้เริ่มห่างจากขอบซ้ายของข้อความพยากรณ์ประมาณ 78px มาจากระยะถึงจุดศูนย์กลาง 40px บวกรัศมี 32px และ `shape-margin` อีก 6px ใน Master CSS ใช้ `(shape-image-threshold:0.5)` บน `.sun` ที่ลอยแทนการประกาศค่าเกณฑ์ได้",
+      "ลดเกณฑ์เป็น `0` วงแสงจะถูกรวมด้วย ต้นบรรทัดจึงเลื่อนไปอยู่ที่ประมาณ 86px จากนั้นลองเอา `margin-right` ออกด้วย ต้นบรรทัดจะห่างได้เพียง 80px เพราะรูปทรงที่ข้อความล้อมขยายได้ถึงขอบของกล่องลอยรวมมาร์จินเท่านั้น จึงต้องเผื่อมาร์จินด้านขวาให้พอกับระยะ 6px ที่เพิ่มมา"
+    ],
+    "css": ".forecast {\n  display: flow-root;\n  max-width: 18rem;\n  font: 16px/20px sans-serif;\n  color: #142444;\n  background: white;\n}\n.sun {\n  float: left;\n  width: 80px;\n  height: 80px;\n  margin-right: 6px;\n  --disc: radial-gradient(\n    #d35e17 32px, rgb(255 160 0 / .15) 32px,\n    rgb(255 160 0 / .15) 40px, transparent 40px\n  );\n  background: var(--disc);\n  shape-outside: var(--disc);\n  shape-image-threshold: .5;\n  shape-margin: 6px;\n}",
+    "html": "<div class=\"forecast\">\n  <span class=\"sun\" aria-hidden=\"true\"></span>\n  Sunny with a light wind this morning. Clouds will gather\n  over the hills by noon. Expect a few showers before the\n  evening commute.\n</div>",
+    "source": "https://drafts.csswg.org/css-shapes/#shape-margin-property"
+  }
+]

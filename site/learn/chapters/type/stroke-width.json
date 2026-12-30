@@ -1,0 +1,117 @@
+[
+  {
+    "id": "half-width",
+    "keys": [
+      "2",
+      "12",
+      "0"
+    ],
+    "en": [
+      "Measure from the centerline",
+      "The path radius is 40. Half the width is 1, so the visible ring runs from radius 39 to 41. Its outside diameter is 82 units.",
+      "Half the width is now 6. The outside diameter grows to 92 units and the hole shrinks to 68. Both edges move even though the circle’s center and radius stay fixed.",
+      "Suppress the stroke without changing its color or the path. A separate fill would remain. Negative widths are invalid, so use zero when an animation should reach an invisible line."
+    ],
+    "tw": [
+      "從路徑的中心線量起",
+      "路徑半徑是 40，描邊寬度的一半為 1，可見圓環從半徑 39 延伸到 41。外徑是 82 個單位。",
+      "現在一半寬度為 6。外徑增加到 92 個單位，內孔直徑縮小到 68。即使圓心與半徑固定，兩側邊緣仍會移動。",
+      "停止繪製描邊，保留顏色與路徑。若另有填色也會留下。負寬度無效，動畫要讓線條消失時請用零。"
+    ],
+    "cn": [
+      "从路径的中心线量起",
+      "路径半径是 40，描边宽度的一半为 1，可见圆环从半径 39 延伸到 41。外径是 82 个单位。",
+      "现在一半宽度为 6。外径增加到 92 个单位，内孔直径缩小到 68。即使圆心和半径固定，两侧边缘仍会移动。",
+      "停止绘制描边，保留颜色和路径。如果另有填色也会留下。负宽度无效，动画要让线条消失时请用零。"
+    ],
+    "ja": [
+      "線の中心から測る",
+      "パスの半径は 40 で線幅の半分は 1 です。見える環は半径 39 から 41 にわたり、外径は 82 単位です。",
+      "線幅の半分は 6 になります。外径は 92 単位に広がり、穴の直径は 68 に縮みます。円の中心と半径が固定でも両側の縁が動きます。",
+      "色やパスを変えずに線を描かなくします。別の塗りがあれば残ります。負の幅は無効なので、アニメーションで線を消すときはゼロを使います。"
+    ],
+    "ko": [
+      "중심선에서 측정하기",
+      "경로 반지름은 40이고 획 너비의 절반은 1입니다. 보이는 고리는 반지름 39에서 41까지 걸치며 바깥지름은 82단위입니다.",
+      "너비의 절반은 이제 6입니다. 바깥지름은 92단위로 늘고 구멍 지름은 68로 줄어듭니다. 원의 중심과 반지름이 그대로여도 양쪽 가장자리가 움직입니다.",
+      "색이나 경로를 바꾸지 않고 획을 그리지 않습니다. 별도 채우기는 남습니다. 음수 너비는 유효하지 않으므로 애니메이션에서 선을 사라지게 하려면 0을 씁니다."
+    ],
+    "th": [
+      "วัดจากเส้นกึ่งกลาง",
+      "รัศมีเส้นทางคือ 40 ครึ่งหนึ่งของความหนาคือ 1 วงแหวนที่เห็นจึงอยู่ระหว่างรัศมี 39 ถึง 41 เส้นผ่านศูนย์กลางด้านนอกเท่ากับ 82 หน่วย",
+      "ครึ่งหนึ่งของความหนาตอนนี้คือ 6 เส้นผ่านศูนย์กลางด้านนอกเพิ่มเป็น 92 หน่วย ส่วนช่องกลางหดเหลือ 68 หน่วย ขอบทั้งสองขยับแม้จุดศูนย์กลางและรัศมีวงกลมคงเดิม",
+      "หยุดวาดเส้นโดยไม่เปลี่ยนสีหรือเส้นทาง สีเติมที่กำหนดแยกยังอยู่ ความหนาติดลบใช้ไม่ได้ จึงให้ใช้ศูนย์เมื่อต้องการให้เส้นหายไปในภาพเคลื่อนไหว"
+    ],
+    "source": "https://www.w3.org/TR/SVG2/painting.html#StrokeWidthProperty"
+  },
+  {
+    "id": "icon-scale",
+    "en": [
+      "Keep a hairline at two display sizes",
+      "The SVG displays 24 user units across 48 CSS pixels. Ordinary strokes scale along with the drawing, so the 2-unit upper line becomes 4 CSS pixels thick. The lower line uses `vector-effect: non-scaling-stroke` and stays 2 CSS pixels thick in this layout.",
+      "Change both dimensions to 96. The upper line doubles in thickness again while the lower line keeps its width. Choose the first behavior for an icon that should retain its proportions. The second is useful for a map whose paths must stay fine as the artwork scales."
+    ],
+    "tw": [
+      "讓細線在兩種顯示尺寸下保持粗細",
+      "這個 SVG 把 24 個使用者單位顯示在 48 個 CSS 像素內。一般描邊跟著圖形縮放，所以上方寬 2 個單位的線會變成 4 個 CSS 像素粗。下方的線設定了 `vector-effect: non-scaling-stroke`，在這個版面裡維持 2 個 CSS 像素粗。",
+      "把寬高都改成 96。上方的線再次加倍變粗，下方仍維持原來的寬度。圖示要維持原本比例時採用前者。地圖放大後路徑仍要纖細時，後者就很實用。"
+    ],
+    "cn": [
+      "让细线在两种显示尺寸下保持粗细",
+      "这个 SVG 把 24 个用户单位显示在 48 个 CSS 像素内。一般描边跟着图形缩放，所以上方宽 2 个单位的线会变成 4 个 CSS 像素粗。下方的线设置了 `vector-effect: non-scaling-stroke`，在这个布局里保持 2 个 CSS 像素粗。",
+      "把宽高都改成 96。上方的线再次加倍变粗，下方仍保持原来的宽度。图标要保持原来比例时采用前者。地图放大后路径仍要纤细时，后者就很实用。"
+    ],
+    "ja": [
+      "表示サイズを変えても細い線を保つ",
+      "この SVG はユーザー単位の 24 を 48 CSS ピクセルで表示します。通常の線は図形と一緒に拡大するので、上の 2 単位の線は 4 CSS ピクセルの太さになります。下の線は `vector-effect: non-scaling-stroke` を使い、この配置では 2 CSS ピクセルのままです。",
+      "幅と高さを両方 96 に変えます。上の線はさらに倍の太さになり、下の線は幅を保ちます。アイコンの比率を保つなら前者、拡大しても経路を細く保ちたい地図には後者が向きます。"
+    ],
+    "ko": [
+      "표시 크기가 달라도 가는 선 유지하기",
+      "SVG의 사용자 단위 24가 화면에서는 48 CSS 픽셀입니다. 일반 획은 도형과 함께 확대되므로 2단위인 위쪽 선의 두께는 4 CSS 픽셀이 됩니다. 아래 선은 `vector-effect: non-scaling-stroke`를 사용해 이 레이아웃에서 2 CSS 픽셀을 유지합니다.",
+      "너비와 높이를 모두 96으로 바꿉니다. 위쪽 선은 다시 두 배로 두꺼워지고 아래쪽 선은 같은 두께를 유지합니다. 아이콘의 비율을 유지하려면 첫 번째 방식이 맞습니다. 지도를 확대해도 경로가 가늘게 남아야 한다면 두 번째 방식이 유용합니다."
+    ],
+    "th": [
+      "รักษาความหนาของเส้นบางเมื่อเปลี่ยนขนาด",
+      "SVG นี้แสดง 24 หน่วยผู้ใช้ในระยะ 48 พิกเซล CSS เส้นปกติจะขยายตามรูป เส้นบนที่หนา 2 หน่วยจึงหนา 4 พิกเซล CSS เส้นล่างใช้ `vector-effect: non-scaling-stroke` จึงยังหนา 2 พิกเซล CSS ในเลย์เอาต์นี้",
+      "เปลี่ยนทั้งความกว้างและความสูงเป็น 96 เส้นบนหนาขึ้นอีกเท่าตัวแต่เส้นล่างคงความหนาเดิม ใช้แบบแรกเมื่อไอคอนต้องรักษาสัดส่วน ส่วนแบบที่สองเหมาะกับแผนที่ที่ต้องการให้เส้นทางยังบางแม้ขยายภาพ"
+    ],
+    "css": ".sample-lines path {\n  stroke: teal;\n  stroke-width: 2;\n}\n\n.sample-lines .fine {\n  vector-effect: non-scaling-stroke;\n}",
+    "html": "<svg class=\"sample-lines\" width=\"48\" height=\"48\" viewBox=\"0 0 24 24\">\n  <path d=\"M2 6H22\"/>\n  <path class=\"fine\" d=\"M2 18H22\"/>\n</svg>",
+    "source": "https://www.w3.org/TR/SVG2/coords.html#VectorEffectProperty"
+  },
+  {
+    "id": "percent-width",
+    "en": [
+      "What a percentage measures",
+      "A percentage stroke width uses the normalized diagonal of the `viewBox`, or of the SVG viewport if no `viewBox` is set. For a `viewBox` measuring 120 by 60, square the two dimensions, average them and take the square root. The result is about 94.87. A `10%` stroke is therefore about 9.49 units thick.",
+      "Changing the height alone can affect a horizontal line’s thickness. If the drawing calls for a constant fraction of a circle’s radius, calculate the width from that radius in the same user units."
+    ],
+    "tw": [
+      "百分比量的是哪段距離",
+      "描邊寬度的百分比以 `viewBox` 的正規化對角線為基準。未指定 `viewBox` 時，改用 SVG 檢視區的正規化對角線。若 `viewBox` 寬 120、高 60，分別平方後取平均，再開平方根，結果約為 94.87。因此 `10%` 的描邊約有 9.49 個單位粗。",
+      "只改高度也可能影響水平線的粗細。若圖形要求寬度固定為圓半徑的某個比例，請用相同的使用者單位，直接從半徑計算寬度。"
+    ],
+    "cn": [
+      "百分比量的是哪段距离",
+      "描边宽度的百分比以 `viewBox` 的归一化对角线为基准。未指定 `viewBox` 时，改用 SVG 视口的归一化对角线。如果 `viewBox` 宽 120、高 60，分别平方后取平均，再开平方根，结果约为 94.87。因此 `10%` 的描边约有 9.49 个单位粗。",
+      "只改高度也可能影响水平线的粗细。如果图形要求宽度固定为圆半径的某个比例，请用相同的用户单位，直接从半径计算宽度。"
+    ],
+    "ja": [
+      "パーセントの基準",
+      "パーセントの線幅は `viewBox` の正規化した対角線を基準にします。`viewBox` がなければ SVG ビューポートの正規化した対角線を使います。`viewBox` が幅 120、高さ 60 なら、それぞれを二乗し、平均を取って平方根を求めます。結果は約 94.87 です。`10%` の線幅は約 9.49 単位になります。",
+      "高さだけを変えても水平線の太さに影響することがあります。円の半径に対して一定の比率で線幅を決めたい場合は、同じユーザー単位で半径から計算します。"
+    ],
+    "ko": [
+      "백분율의 기준",
+      "획 너비의 백분율은 `viewBox`의 정규화된 대각선을 기준으로 합니다. `viewBox`가 없으면 SVG 뷰포트의 정규화된 대각선을 사용합니다. `viewBox`가 너비 120, 높이 60이라면 두 길이를 각각 제곱하고 평균을 내 제곱근을 구합니다. 결과는 약 94.87입니다. 따라서 `10%`인 획은 약 9.49단위 두께입니다.",
+      "높이만 바꿔도 수평선의 두께가 달라질 수 있습니다. 원 반지름의 일정 비율로 획을 그리려면 같은 사용자 단위로 반지름에서 직접 너비를 계산합니다."
+    ],
+    "th": [
+      "เปอร์เซ็นต์วัดจากอะไร",
+      "ความหนาแบบเปอร์เซ็นต์อิงเส้นทแยงมุมที่ปรับมาตรฐานของ `viewBox` ถ้าไม่มี `viewBox` จึงใช้เส้นทแยงมุมที่ปรับมาตรฐานของวิวพอร์ต SVG ถ้า `viewBox` กว้าง 120 สูง 60 ให้ยกกำลังสองแต่ละด้าน หาค่าเฉลี่ยแล้วถอดรากที่สอง จะได้ประมาณ 94.87 ดังนั้นเส้น `10%` จึงหนาประมาณ 9.49 หน่วย",
+      "เปลี่ยนความสูงอย่างเดียวก็อาจกระทบความหนาของเส้นแนวนอน หากต้องการความหนาเป็นสัดส่วนคงที่ของรัศมีวงกลม ให้คำนวณจากรัศมีโดยใช้หน่วยผู้ใช้เดียวกัน"
+    ],
+    "source": "https://www.w3.org/TR/SVG2/coords.html#Units"
+  }
+]

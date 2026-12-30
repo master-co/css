@@ -55,7 +55,7 @@
     "after": "content",
     "classes": "(field-sizing:content)",
     "html": "<label>Tag <input class=\"sample\" value=\"sea\" size=\"14\"></label>",
-    "css": "input { font:16px monospace; min-width:4ch; max-width:15ch; padding:5px; }",
+    "css": "input { font:16px monospace; box-sizing:content-box; min-width:4ch; max-width:15ch; padding:5px; border:1px solid currentColor; }",
     "related": [
       "min-width",
       "max-width"
@@ -83,7 +83,7 @@
     "ko": [
       "짧은 입력란을 내용에 맞추되 차지할 수 있는 너비를 제한합니다.",
       "content를 선택하고 sea 뒤에 입력합니다. 지원하는 브라우저에서는 좁은 입력란이 15ch까지 늘어납니다.",
-      "빈 입력란은 커서 너비까지 줄 수 있습니다. 최소 너비와 이전 브라우저용 기본 크기를 지정합니다."
+      "빈 입력란은 커서 너비까지 줄어들 수 있습니다. 최소 너비와 이전 브라우저용 기본 크기를 지정합니다."
     ],
     "th": [
       "ให้ช่องกรอกข้อมูลสั้นปรับตามเนื้อหาโดยจำกัดความกว้างสูงสุด",
@@ -102,7 +102,7 @@
     "after": "crimson",
     "classes": "(caret-color:crimson)",
     "html": "<label>City<br><input class=\"sample\" value=\"Lisbon\"></label>",
-    "css": "input { color:#143e61; background:white; font-size:20px; width:160px; padding:6px; }",
+    "css": "input { color:#143e61; background:white; font-size:20px; width:160px; padding:6px; border:1px solid #74889a; }",
     "related": [
       "color",
       "accent-color"
@@ -129,7 +129,7 @@
     ],
     "ko": [
       "글자색을 바꾸지 않고 입력 위치를 찾기 쉽게 만듭니다.",
-      "crimson을 선택하고 Lisbon 사이를 클릭한 뒤 방향키를 누릅니다. 파란 글자 사이로 빨간 선이 깜박이며 이동합니다.",
+      "crimson을 선택하고 Lisbon의 글자 사이를 클릭한 뒤 방향키를 누릅니다. 파란 글자 사이로 빨간 선이 깜박이며 이동합니다.",
       "텍스트 선택 중에는 선이 숨을 수 있습니다. 선택을 해제한 뒤 배경과 색을 비교합니다."
     ],
     "th": [
@@ -157,22 +157,22 @@
     ],
     "en": [
       "Change the pointer shape over a target to hint at what users can do there. The cursor is visible only on suitable pointing devices.",
-      "Choose help and hover over Delivery window. Click the summary to reveal the same information with either pointer.",
+      "Choose help and hover over Delivery window. Click the summary. All four cursor settings reveal the same delivery time.",
       "The cursor supplies no interaction by itself. Keep the native disclosure usable with a keyboard or touch."
     ],
     "tw": [
       "滑鼠游標形狀可提示目標的用途，只有適用的指標裝置能看見。",
-      "選擇 help，將滑鼠移到 Delivery window 上。兩種游標下點選摘要都會展開相同內容。",
+      "選擇 help，將滑鼠移到 Delivery window 上。試著點選摘要，四種游標設定都會顯示相同的配送時間。",
       "游標本身不提供操作功能。請保留鍵盤和觸控都能使用的原生展開控制項。"
     ],
     "ja": [
       "ポインターの形で操作の手がかりを示します。対応する機器でのみ見えます。",
-      "help を選んで Delivery window に合わせます。どちらの形でもクリックすると同じ説明が開きます。",
+      "help を選んで Delivery window に合わせます。どの設定でもクリックすると同じ配送日数が表示されます。",
       "形を変えても操作は追加されません。キーボードやタッチでも開ける標準の仕組みを残します。"
     ],
     "cn": [
       "鼠标指针形状可以提示目标的用途，只有合适的指向设备才能看到。",
-      "选择 help，把鼠标移到 Delivery window 上。两种指针下点击摘要都会展开同样的内容。",
+      "选择 help，把鼠标移到 Delivery window 上。试着点击摘要，四种指针设置都会显示相同的配送时间。",
       "改变指针不会添加操作功能。请保留键盘和触摸均可操作的原生展开控件。"
     ],
     "ko": [
@@ -182,7 +182,7 @@
     ],
     "th": [
       "เปลี่ยนรูปตัวชี้บนเป้าหมายเพื่อบอกใบ้การใช้งาน มองเห็นได้เฉพาะอุปกรณ์ชี้ตำแหน่งที่เหมาะสม",
-      "เลือก help แล้วเลื่อนตัวชี้เหนือ Delivery window คลิกเพื่อดูข้อมูลเดียวกันได้ทั้งสองรูปแบบ",
+      "เลือก help แล้วเลื่อนตัวชี้เหนือ Delivery window คลิกดูระยะเวลาจัดส่ง ตัวชี้ทั้งสี่แบบจะแสดงข้อมูลเดียวกัน",
       "ตัวชี้ไม่สร้างการโต้ตอบเอง รักษาการเปิดดูรายละเอียดด้วยแป้นพิมพ์และการสัมผัสไว้"
     ]
   },
@@ -196,39 +196,39 @@
     "after": "none",
     "classes": "pointer-none",
     "html": "<section><button type=\"button\" tabindex=\"0\" class=\"sample\">Preview</button></section>",
-    "css": "section { padding:16px; } button { padding:10px 16px; } button:hover { background:#2054a0; color:white; } button:focus-visible { outline:3px solid coral; }",
+    "css": "section { padding:16px; } button { padding:10px 16px; border:1px solid #74889a; } button:hover { background:#2054a0; color:white; } button:focus-visible { outline:3px solid coral; }",
     "related": [
       "cursor",
       "visibility"
     ],
     "en": [
       "Exclude an element from pointer hit testing while leaving its keyboard focus behavior intact.",
-      "Hover over Preview, then choose none. The blue hover state no longer appears. Press Tab to reach the same button and see its focus outline.",
+      "Hover over Preview. Choose none and move back over Preview. It no longer turns blue. Press Tab to reach the same button and see its focus outline.",
       "For an unavailable button, use the HTML disabled attribute to prevent activation from other input methods too."
     ],
     "tw": [
       "讓元素略過指標命中測試，同時保留鍵盤焦點行為。",
-      "將滑鼠移到 Preview，再選 none。藍色懸停狀態消失。按 Tab 仍能移到按鈕並看到焦點框。",
+      "將滑鼠移到 Preview。選擇 none 後再移回 Preview，按鈕就不會變藍。按 Tab 仍能移到按鈕並看到焦點框。",
       "若按鈕不可用，請用 HTML 的 disabled 屬性一併阻止其他輸入方式啟動。"
     ],
     "ja": [
       "ポインターの対象から外してもキーボードのフォーカスは残ります。",
-      "Preview にポインターを合わせ、none にします。青い表示は出なくなりますが Tab で移動するとフォーカス枠が見えます。",
+      "Preview にポインターを合わせます。none を選んでからもう一度合わせると、青くなりません。Tab で移動するとフォーカス枠が見えます。",
       "操作できないボタンには HTML の disabled 属性を使い、ほかの入力からの実行も防ぎます。"
     ],
     "cn": [
       "让元素跳过指针命中测试，同时保留键盘焦点行为。",
-      "将鼠标移到 Preview，再选 none。蓝色悬停效果消失。按 Tab 仍能移到按钮并看到焦点框。",
+      "将鼠标移到 Preview。选择 none 后再移回 Preview，按钮就不会变蓝。按 Tab 仍能移到按钮并看到焦点框。",
       "如果按钮不可用，请用 HTML 的 disabled 属性同时阻止其他输入方式激活按钮。"
     ],
     "ko": [
       "포인터 대상에서 제외해도 키보드 포커스 동작은 유지됩니다.",
-      "Preview에 포인터를 올리고 none을 선택합니다. 파란색은 나타나지 않지만 Tab으로 이동하면 포커스 윤곽선이 보입니다.",
+      "Preview에 포인터를 올립니다. none을 선택하고 다시 올리면 파란색으로 바뀌지 않습니다. Tab으로 이동하면 포커스 외곽선이 보입니다.",
       "사용할 수 없는 버튼에는 HTML disabled 속성을 사용해 다른 입력 방식의 실행도 막습니다."
     ],
     "th": [
       "ตัดองค์ประกอบออกจากการตรวจจับตัวชี้โดยคงการรับโฟกัสด้วยแป้นพิมพ์",
-      "เลื่อนตัวชี้เหนือ Preview แล้วเลือก none สีฟ้าเมื่อชี้จะไม่ปรากฏ แต่กด Tab ไปยังปุ่มเดิมแล้วยังเห็นกรอบโฟกัส",
+      "เลื่อนตัวชี้เหนือ Preview เลือก none แล้วชี้ที่ Preview อีกครั้ง ปุ่มจะไม่เปลี่ยนเป็นสีน้ำเงิน แต่กด Tab ไปยังปุ่มเดิมแล้วยังเห็นกรอบโฟกัส",
       "หากปุ่มใช้งานไม่ได้ ให้ใช้แอตทริบิวต์ disabled ของ HTML เพื่อป้องกันการสั่งงานด้วยวิธีอื่นด้วย"
     ]
   },
@@ -297,32 +297,32 @@
     ],
     "en": [
       "This nonstandard property requests control over native dragging. Master CSS also emits the WebKit-prefixed declaration for this example.",
-      "Drag the link toward Dock. Browsers honoring none suppress the usual link drag preview, while other engines may still show it.",
+      "Drag from the middle of the link text down to the bottom edge of Dock. Browsers honoring none suppress the usual link drag preview, while other engines may still show it.",
       "Use the HTML draggable attribute set to false for a more portable way to disable native dragging."
     ],
     "tw": [
       "這個非標準屬性可要求調整原生拖曳行為。此例的 Master CSS 也會產生 WebKit 前綴宣告。",
-      "將連結拖向 Dock。支援 none 的瀏覽器會隱藏原生拖曳預覽，其他引擎可能仍會顯示。",
+      "從連結文字中央往下拖到 Dock 的下緣。支援 none 的瀏覽器會隱藏原生拖曳預覽，其他引擎可能仍會顯示。",
       "若要跨瀏覽器停用原生拖曳，可將 HTML 的 draggable 屬性設為 false。"
     ],
     "ja": [
-      "標準外のプロパティで標準のドラッグ動作を制御します。この例では Master CSS が WebKit 接頭辞付きの宣言も出力します。",
-      "リンクを Dock に向けてドラッグします。none に対応していればドラッグのプレビューが出ません。",
+      "ブラウザーのドラッグ動作を制御する非標準のプロパティです。この例では Master CSS が WebKit 接頭辞付きの宣言も出力します。",
+      "リンクの文字の中央から Dock の下端までドラッグします。none に対応していればドラッグのプレビューが出ません。",
       "幅広い環境で無効にするには HTML の draggable 属性を false にします。"
     ],
     "cn": [
       "这项非标准属性用于控制原生拖动。此例中 Master CSS 还会输出带 WebKit 前缀的声明。",
-      "把链接拖向 Dock。支持 none 的浏览器会阻止原生拖动预览，其他引擎可能仍会显示。",
+      "从链接文字中央向下拖到 Dock 的下边缘。支持 none 的浏览器会阻止原生拖动预览，其他引擎可能仍会显示。",
       "要在更多浏览器中禁用原生拖动，可以把 HTML 的 draggable 属性设为 false。"
     ],
     "ko": [
       "이 비표준 속성은 기본 드래그를 제어합니다. 이 예제에서 Master CSS는 WebKit 접두사가 붙은 선언도 출력합니다.",
-      "링크를 Dock으로 드래그합니다. none을 지원하면 기본 미리보기가 사라지지만 다른 엔진에서는 보일 수 있습니다.",
+      "링크 텍스트 가운데에서 Dock의 아래쪽 가장자리까지 드래그합니다. none을 지원하면 기본 미리보기가 사라지지만 다른 엔진에서는 보일 수 있습니다.",
       "더 많은 환경에서 막으려면 HTML draggable 속성을 false로 설정합니다."
     ],
     "th": [
       "พร็อพเพอร์ตีนอกมาตรฐานนี้ควบคุมการลากแบบดั้งเดิม ตัวอย่างนี้ Master CSS สร้างการประกาศที่มีคำนำหน้า WebKit ด้วย",
-      "ลากลิงก์ไปทาง Dock เบราว์เซอร์ที่รองรับ none จะระงับภาพตัวอย่างการลาก ระบบอื่นอาจยังแสดงภาพ",
+      "ลากจากกลางข้อความลิงก์ลงไปถึงขอบล่างของ Dock เบราว์เซอร์ที่รองรับ none จะระงับภาพตัวอย่างการลาก ระบบอื่นอาจยังแสดงภาพ",
       "หากต้องการปิดการลากในหลายเบราว์เซอร์ ให้ตั้งแอตทริบิวต์ draggable ของ HTML เป็น false"
     ]
   },
@@ -345,32 +345,32 @@
     "en": [
       "Hide a box without removing its allocated space. This keeps adjacent items in their original positions as the content disappears.",
       "Hide B and compare the distance from A to C. The middle slot still occupies the same width, including both gaps around it.",
-      "Use display none when the remaining items should close the gap."
+      "To leave just one 8px gap between A and C, set `display: none` on B."
     ],
     "tw": [
       "隱藏盒子時仍保留配置的空間，讓相鄰項目維持原位。",
       "隱藏 B，觀察 A 到 C 的距離。中間位置和左右兩個間隙仍占用原來的寬度。",
-      "若要讓其餘項目靠攏，可將 display 設為 none。"
+      "若要讓 A 與 C 之間只剩一個 8px 的間隙，請在 B 上設定 `display: none`。"
     ],
     "ja": [
       "領域を確保したままボックスを隠すと、隣の項目が動きません。",
       "B を隠して A と C の距離を比べます。中央の幅と両側の隙間はそのままです。",
-      "残りの項目を詰める場合は display を none にします。"
+      "A と C の間を 8px の隙間一つにするには、B に `display: none` を指定します。"
     ],
     "cn": [
       "隐藏盒子时保留分配的空间，让相邻项留在原位。",
       "隐藏 B，比较 A 和 C 的距离。中间的位置和两侧间隙仍占用原来的宽度。",
-      "要让剩余项目靠拢，请将 display 设为 none。"
+      "要让 A 和 C 之间只剩一个 8px 的间隙，请给 B 设置 `display: none`。"
     ],
     "ko": [
       "공간을 유지한 채 상자를 숨기면 이웃 항목이 움직이지 않습니다.",
       "B를 숨기고 A와 C의 거리를 비교합니다. 가운데 너비와 양쪽 간격은 그대로입니다.",
-      "남은 항목을 붙이려면 display를 none으로 지정합니다."
+      "A와 C 사이에 8px 간격 하나만 남기려면 B에 `display: none`을 지정합니다."
     ],
     "th": [
       "ซ่อนกล่องโดยเก็บพื้นที่เดิมไว้เพื่อไม่ให้รายการข้างเคียงขยับ",
       "ซ่อน B แล้วเทียบระยะจาก A ถึง C ตำแหน่งตรงกลางและช่องว่างทั้งสองด้านยังกว้างเท่าเดิม",
-      "หากต้องการให้รายการที่เหลือเข้ามาแทนที่ ให้ตั้ง display เป็น none"
+      "หากต้องการให้เหลือช่องว่าง 8px เพียงช่องเดียวระหว่าง A กับ C ให้กำหนด `display: none` ที่ B"
     ]
   },
   {
@@ -385,39 +385,39 @@
     "after": "vertical",
     "classes": "(resize:vertical)",
     "html": "<textarea class=\"sample\" aria-label=\"Notes\">Check in at the harbor before sunset.</textarea>",
-    "css": "textarea { width:168px; height:50px; min-height:40px; max-height:118px; overflow:auto; font:16px system-ui; }",
+    "css": "textarea { box-sizing:content-box; width:168px; max-width:calc(100% - 10px); height:50px; min-height:40px; max-height:118px; padding:4px; border:1px solid #74889a; overflow:auto; font:16px system-ui; }",
     "related": [
       "overflow",
       "max-height"
     ],
     "en": [
-      "Allow manual resizing in one dimension while preserving the width of a narrow form. The platform must expose a resize handle.",
-      "Choose vertical and drag the corner downward on desktop. The notes field grows up to 118px, then longer content scrolls.",
+      "Choose which dimensions users can change by dragging. Limit resizing to the vertical axis to preserve the width of a narrow form. The platform must expose a resize handle.",
+      "Choose `vertical` and drag the corner downward on desktop. The content area stops at 118px. The total height reaches 128px with 4px of padding and a 1px border at both top and bottom.",
       "For a regular block, set overflow to auto first. Visible overflow can prevent the resize handle from appearing."
     ],
     "tw": [
-      "只開放一個方向的手動縮放，讓窄表單維持寬度。平台需要提供拖曳把手。",
-      "在桌面選 vertical 後往下拖曳角落。備註欄最高到 118px，更長的內容可捲動。",
-      "一般區塊請先將 overflow 設為 auto。visible 可能使縮放把手不出現。"
+      "指定使用者可以拖曳調整的方向。窄表單若要保持寬度，可以只開放上下調整。平台需要提供拖曳把手。",
+      "在桌面選擇 `vertical` 後往下拖曳角落。內容區最高 118px，上下各加 4px 內距與 1px 邊框，總高度上限為 128px。",
+      "一般區塊可先設定 `overflow: auto`。若使用 `visible`，可能不會出現調整大小的把手。"
     ],
     "ja": [
-      "一方向だけ手動でサイズを変えられるようにして、狭いフォームの幅を保ちます。操作用のつまみが必要です。",
-      "デスクトップで vertical にして角を下に引くと高さは 118px まで伸び、長い内容はスクロールできます。",
-      "通常のブロックには overflow の auto を使います。visible ではつまみが出ない場合があります。"
+      "手動でサイズを変えられる方向を指定します。縦だけにすると狭いフォームの幅を保てます。操作にはリサイズハンドルが必要です。",
+      "デスクトップで `vertical` にして角を下に引きます。内容領域の高さは最大 118px です。上下にそれぞれ 4px のパディングと 1px の枠線が加わり、全体の高さは最大 128px です。",
+      "通常のブロックには overflow の auto を使います。visible ではハンドルが出ない場合があります。"
     ],
     "cn": [
-      "只允许沿一个方向手动调整大小，让窄表单保持原宽。平台需要提供拖动手柄。",
-      "在桌面端选择 vertical，向下拖动角落。备注框最多增高到 118px，再长的内容可以滚动。",
+      "指定用户可以拖动调整的方向。窄表单要保持原宽，可以只允许上下调整。平台需要提供拖动手柄。",
+      "在桌面端选择 `vertical` 后向下拖动角落。内容区最高 118px，上下各加 4px 内边距和 1px 边框，总高度上限为 128px。",
       "普通块请先将 overflow 设为 auto。visible 可能导致调整手柄不显示。"
     ],
     "ko": [
-      "좁은 양식의 너비를 유지하며 한 방향으로만 크기를 조절합니다. 플랫폼이 조절 손잡이를 제공해야 합니다.",
-      "데스크톱에서 vertical을 선택하고 모서리를 내립니다. 메모란이 118px까지 커지며 긴 내용은 스크롤됩니다.",
-      "일반 블록은 overflow를 auto로 지정합니다. visible에서는 손잡이가 나타나지 않을 수 있습니다."
+      "사용자가 크기를 조절할 방향을 정합니다. 세로로만 조절하면 좁은 양식의 너비를 유지할 수 있습니다. 플랫폼에서 조절 핸들을 제공해야 합니다.",
+      "데스크톱에서 `vertical`을 고르고 모서리를 아래로 끕니다. 콘텐츠 영역의 최대 높이는 118px입니다. 위아래에 각각 패딩 4px과 테두리 1px이 더해져 전체 높이는 최대 128px입니다.",
+      "일반 블록은 overflow를 auto로 지정합니다. visible에서는 핸들이 나타나지 않을 수 있습니다."
     ],
     "th": [
-      "ให้ผู้ใช้ปรับขนาดแกนเดียวเพื่อรักษาความกว้างของแบบฟอร์มแคบ ระบบต้องมีจุดจับปรับขนาด",
-      "เลือก vertical บนเดสก์ท็อปแล้วลากมุมลง ช่องบันทึกจะสูงได้ถึง 118px จากนั้นเลื่อนดูเนื้อหาที่ยาวกว่าได้",
+      "เลือกทิศทางที่ผู้ใช้ปรับขนาดได้ หากแบบฟอร์มแคบ ให้ปรับเฉพาะแนวตั้งเพื่อคงความกว้างเดิม ระบบต้องมีจุดจับปรับขนาด",
+      "เลือก `vertical` บนเดสก์ท็อปแล้วลากมุมลง พื้นที่เนื้อหาสูงได้ถึง 118px เมื่อรวมแพดดิง 4px และเส้นขอบ 1px ทั้งด้านบนและล่าง ความสูงรวมจะไม่เกิน 128px",
       "สำหรับบล็อกทั่วไปตั้ง overflow เป็น auto ก่อน ค่า visible อาจทำให้ไม่มีจุดจับ"
     ]
   },
@@ -431,40 +431,40 @@
     "before": "auto",
     "after": "pan-y pinch-zoom",
     "classes": "(touch-action:pan-y_pinch-zoom)",
-    "html": "<section class=\"sample\"><div>North · East · South · West</div></section>",
-    "css": "section { overflow:auto; width:180px; border:1px solid #7094b9; } div { width:380px; padding:20px; }",
+    "html": "<section class=\"sample\" tabindex=\"0\"><div><span>North</span><span>East</span><span>South</span><span>West</span></div></section>",
+    "css": "section, div { box-sizing:content-box; } section { overflow:auto; width:180px; border:1px solid #7094b9; } div { display:flex; justify-content:space-between; width:380px; padding:20px; background:#e6f2fb; color:#194571; }",
     "related": [
       "overscroll-behavior",
       "pointer-events"
     ],
     "en": [
       "Tell a touch browser which gestures it may handle natively. Reserve horizontal gestures for custom behavior while keeping vertical panning and pinch zoom.",
-      "Swipe sideways on the strip. With pan-y pinch-zoom the browser no longer pans horizontally by touch. A mouse scrollbar can still move it.",
+      "With `auto`, swipe left along the strip until West appears. Try again with `pan-y pinch-zoom`. The strip stays put. Choose `manipulation` to restore horizontal swiping.",
       "Change the setting before a gesture begins. It cannot take over a swipe already in progress."
     ],
     "tw": [
       "告訴觸控瀏覽器哪些手勢可由系統處理。保留垂直平移與雙指縮放，將水平手勢留給自訂行為。",
-      "在橫條上左右滑動。pan-y pinch-zoom 會停用原生水平觸控平移，滑鼠仍可操作捲軸。",
+      "選 `auto`，在橫條上往左滑到看見 West。改選 `pan-y pinch-zoom` 再試，橫條會停在原處。選 `manipulation` 就能恢復水平滑動。",
       "要在手勢開始前設定，無法中途接手已開始的滑動。"
     ],
     "ja": [
       "ブラウザーが処理できるタッチ操作を指定します。縦移動とピンチズームを残し、横操作を独自処理用に確保します。",
-      "帯を横にスワイプします。pan-y pinch-zoom では標準の横移動が止まりますが、マウスでスクロールバーを動かせます。",
+      "`auto` で West が見えるまで帯を左にスワイプします。`pan-y pinch-zoom` にすると同じ操作でも帯は動きません。`manipulation` にするとまた横に動かせます。",
       "操作開始前に設定します。進行中のスワイプには反映されません。"
     ],
     "cn": [
       "指定浏览器可以原生处理的触摸手势。保留纵向平移和双指缩放，把横向手势留给自定义操作。",
-      "在横条上左右滑动。pan-y pinch-zoom 会禁止原生横向触摸平移，鼠标仍可拖动滚动条。",
+      "选择 `auto`，在横条上向左滑到看见 West。改选 `pan-y pinch-zoom` 再试，横条会停在原处。选择 `manipulation` 就能恢复横向滑动。",
       "请在手势开始前设置，无法中途接管已经开始的滑动。"
     ],
     "ko": [
       "브라우저가 처리할 터치 동작을 지정합니다. 세로 이동과 두 손가락 확대는 유지하고 가로 동작을 직접 처리할 수 있습니다.",
-      "띠를 옆으로 밉니다. pan-y pinch-zoom에서는 터치 가로 이동이 막히지만 마우스로 스크롤바를 움직일 수 있습니다.",
+      "`auto`에서 West가 보일 때까지 목록을 왼쪽으로 밉니다. `pan-y pinch-zoom`에서는 같은 동작을 해도 움직이지 않습니다. `manipulation`을 선택하면 다시 가로로 밀 수 있습니다.",
       "동작 전에 설정합니다. 진행 중인 스와이프에는 적용되지 않습니다."
     ],
     "th": [
       "ระบุท่าทางสัมผัสที่เบราว์เซอร์จัดการเองได้ เก็บการเลื่อนแนวตั้งและซูมด้วยสองนิ้วไว้โดยสงวนแนวนอนสำหรับการทำงานที่กำหนดเอง",
-      "ปัดไปทางซ้ายหรือขวาบนแถบ เมื่อใช้ pan-y pinch-zoom เบราว์เซอร์จะไม่เลื่อนแนวนอนด้วยการสัมผัส แต่ยังใช้เมาส์ลากแถบเลื่อนได้",
+      "เลือก `auto` แล้วปัดแถบไปทางซ้ายจนเห็น West ลองอีกครั้งด้วย `pan-y pinch-zoom` แถบจะอยู่กับที่ เลือก `manipulation` เพื่อให้ปัดแนวนอนได้อีกครั้ง",
       "ตั้งค่าก่อนเริ่มท่าทาง การเปลี่ยนค่าไม่ส่งผลต่อการปัดที่เริ่มแล้ว"
     ]
   }

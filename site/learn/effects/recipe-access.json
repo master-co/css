@@ -8,7 +8,7 @@
       "tw": "焦點移動時標示欄位群組",
       "cn": "焦点移动时标记字段组",
       "ja": "フォーカス中の入力グループを強調する",
-      "ko": "초점이 이동할 때 입력 그룹 강조하기",
+      "ko": "포커스가 이동할 때 입력 그룹 강조하기",
       "th": "เน้นกลุ่มช่องกรอกเมื่อย้ายโฟกัส"
     },
     "values": [
@@ -29,32 +29,32 @@
     "source": "https://www.w3.org/TR/selectors-4/#the-focus-within-pseudo",
     "en": [
       "Use :focus-within to draw a ring around a fieldset whenever one of its controls has focus. Preserve each input’s own focus indicator.",
-      "Select 3px and Tab from R to G. The outer ring stays in place while the inner focus moves. Leave the fieldset and the outer ring disappears.",
+      "Select 3px, click R, then press Tab to move to G. The outer ring stays in place while the inner focus moves. Leave the fieldset and the outer ring disappears.",
       "If a nearby control also triggers the ring, inspect the wrapper. Only include controls that belong to the group."
     ],
     "tw": [
       "用 :focus-within 在群組內任一控制項取得焦點時替 fieldset 畫外圈。保留每個輸入欄自己的焦點提示。",
-      "選擇 3px，用 Tab 從 R 移到 G。內部焦點移動時外圈仍在原位。離開群組後外圈就會消失。",
+      "選擇 3px，點擊 R，再按 Tab 移到 G。內部焦點移動時外圈仍在原位。離開群組後外圈就會消失。",
       "若附近的其他控制項也觸發外圈，請檢查包裝元素，只納入同組的控制項。"
     ],
     "cn": [
       "用 :focus-within 在组内任一控件获得焦点时给 fieldset 画外圈。保留每个输入框自己的焦点提示。",
-      "选择 3px，用 Tab 从 R 移到 G。内部焦点移动时外圈留在原位。离开该组后外圈消失。",
+      "选择 3px，点击 R，再按 Tab 移到 G。内部焦点移动时外圈留在原位。离开该组后外圈消失。",
       "若附近的其他控件也触发外圈，请检查包裹元素，只纳入同组的控件。"
     ],
     "ja": [
       ":focus-within を使い、どれかの入力欄にフォーカスがある間 fieldset を囲みます。各入力欄のフォーカス表示も残します。",
-      "3px を選び Tab で R から G に移ります。内側のフォーカスが動いても外枠は残り、グループを離れると消えます。",
+      "3px を選び、R をクリックしてから Tab キーで G に移ります。内側のフォーカスが動いても外枠は残り、グループを離れると消えます。",
       "隣の操作部でも枠が付く場合は囲む範囲を調べ、同じ組の操作部だけを入れます。"
     ],
     "ko": [
-      ":focus-within으로 내부 컨트롤에 초점이 있으면 fieldset에 윤곽선을 그립니다. 각 입력의 포커스 표시도 유지하세요.",
-      "3px를 고르고 Tab으로 R에서 G로 이동하세요. 안쪽 초점은 이동해도 바깥 윤곽은 남고 그룹에서 나가면 사라집니다.",
-      "옆 컨트롤도 윤곽을 켠다면 감싼 범위를 확인하고 같은 그룹의 컨트롤만 넣으세요."
+      ":focus-within을 사용해 내부 컨트롤에 포커스가 있을 때 fieldset에 외곽선을 그립니다. 각 입력란의 포커스 표시도 유지하세요.",
+      "3px을 고르고 R을 클릭한 뒤 Tab 키로 G로 이동하세요. 포커스가 이동해도 그룹의 외곽선은 남아 있다가 그룹을 벗어나면 사라집니다.",
+      "옆 컨트롤에 포커스를 두어도 외곽선이 나타나면 묶인 범위를 확인하고 같은 그룹의 컨트롤만 넣으세요."
     ],
     "th": [
       "ใช้ :focus-within วาดเส้นรอบ fieldset เมื่อช่องใดช่องหนึ่งมีโฟกัส และเก็บตัวบ่งชี้โฟกัสของแต่ละช่องไว้",
-      "เลือก 3px แล้วใช้ Tab จาก R ไป G เส้นนอกยังอยู่แม้โฟกัสภายในย้าย เมื่อออกจากกลุ่มเส้นนอกจะหายไป",
+      "เลือก 3px คลิก R แล้วกด Tab เพื่อย้ายไป G เส้นนอกยังอยู่แม้โฟกัสภายในย้าย เมื่อออกจากกลุ่มเส้นนอกจะหายไป",
       "ถ้าช่องข้างเคียงทำให้เส้นปรากฏด้วย ให้ตรวจขอบเขตกล่องและใส่เฉพาะช่องในกลุ่มนั้น"
     ]
   },
@@ -108,7 +108,7 @@
     ],
     "ko": [
       "체크박스와 글을 label로 감쌉니다. 기본 체크 상태를 유지하며 체크했을 때 바로 옆 글을 선택합니다.",
-      "line-through를 고르면 02에 취소선이 있습니다. 숫자를 누르거나 체크박스에 초점을 두고 스페이스를 누르면 선이 사라집니다.",
+      "line-through를 고르면 02에 취소선이 있습니다. 숫자를 누르거나 체크박스에 포커스를 두고 스페이스바를 누르면 선이 사라집니다.",
       "인접 형제 선택자는 input 바로 다음에 span이 와야 합니다. 추가 아이콘은 span 안에 넣으세요."
     ],
     "th": [
@@ -147,32 +147,32 @@
     "source": "https://html.spec.whatwg.org/multipage/interactive-elements.html#the-details-element",
     "en": [
       "Let details manage disclosure state. Draw a triangle before summary and rotate it only when the parent has the open attribute.",
-      "Choose 90deg. Close A and reopen it with Enter. The triangle points right when closed and down when B is visible.",
+      "Choose 90deg. Click A to close it, then press Enter to reopen it. The triangle points right when closed and down when B is visible.",
       "Watch for duplicate markers. Hide the browser’s default marker only when the custom indicator is available."
     ],
     "tw": [
       "讓 details 管理展開狀態。在 summary 前畫三角形，僅在父元素具有 open 屬性時旋轉。",
-      "選擇 90deg。用 Enter 收合 A 再展開。收合時箭頭向右，B 可見時箭頭向下。",
+      "選擇 90deg。點選 A 收合，再按 Enter 展開。收合時箭頭向右，B 可見時箭頭向下。",
       "留意是否出現兩個箭頭。只有自訂提示可用時，才隱藏瀏覽器的預設標記。"
     ],
     "cn": [
       "让 details 管理展开状态。在 summary 前画三角形，仅在父元素具有 open 属性时旋转。",
-      "选择 90deg。用 Enter 折叠 A 再展开。折叠时箭头向右，B 可见时箭头向下。",
+      "选择 90deg。点击 A 折叠，再按 Enter 展开。折叠时箭头向右，B 可见时箭头向下。",
       "留意是否出现两个箭头。只有自定义提示可用时，才隐藏浏览器的默认标记。"
     ],
     "ja": [
       "開閉状態は details に任せます。summary の前に三角形を描き、親に open 属性があるときだけ回転します。",
-      "90deg を選びます。Enter で A を閉じて再び開きます。閉じると右向き、B が見えるときは下向きになります。",
+      "90deg を選びます。A をクリックして閉じ、Enter キーでもう一度開きます。閉じると右向き、B が見えるときは下向きになります。",
       "マークが二重にならないか確認します。独自の印が使える場合だけ標準の印を隠します。"
     ],
     "ko": [
       "details가 펼침 상태를 관리하게 합니다. summary 앞에 삼각형을 그리고 부모에 open 속성이 있을 때만 회전합니다.",
-      "90deg를 고르고 Enter로 A를 닫았다 다시 여세요. 닫히면 오른쪽을, B가 보이면 아래를 가리킵니다.",
+      "90deg를 고른 뒤 A를 클릭해 닫고 Enter 키를 눌러 다시 여세요. 닫히면 오른쪽을, B가 보이면 아래를 가리킵니다.",
       "표시가 두 개 생기지 않는지 보세요. 맞춤 표시가 있을 때만 브라우저 기본 표시를 숨기세요."
     ],
     "th": [
       "ให้ details จัดการสถานะเปิดปิด วาดสามเหลี่ยมหน้า summary แล้วหมุนเฉพาะเมื่อกล่องแม่มีแอตทริบิวต์ open",
-      "เลือก 90deg ใช้ Enter ปิด A แล้วเปิดอีกครั้ง สามเหลี่ยมชี้ขวาเมื่อปิดและชี้ลงเมื่อเห็น B",
+      "เลือก 90deg คลิก A เพื่อปิด แล้วกด Enter เพื่อเปิดอีกครั้ง สามเหลี่ยมชี้ขวาเมื่อปิดและชี้ลงเมื่อเห็น B",
       "ตรวจว่ามีเครื่องหมายซ้ำหรือไม่ ซ่อนเครื่องหมายเดิมของเบราว์เซอร์เฉพาะเมื่อใช้ตัวบ่งชี้ใหม่ได้"
     ]
   },
@@ -206,33 +206,33 @@
     "source": "https://www.w3.org/WAI/WCAG22/Techniques/general/G1",
     "en": [
       "Place a link to the main region before navigation. Clip it only while unfocused so keyboard users can see the shortcut when they reach it.",
-      "Enable clipping and Tab into the preview. Press Enter on the revealed link. Focus moves past 01 and 02 to A.",
-      "Give the target a unique ID. Check that the next Tab continues after the destination, especially after client-side navigation."
+      "Choose inset(50%), then press Tab to enter the preview. Press Enter on the revealed link. Focus moves past 01 and 02 to A.",
+      "Give the target a unique ID. In the catalog, check that Tab from the destination still reaches the sort menu after client-side navigation."
     ],
     "tw": [
       "在導覽前放一個指向主要內容的連結。只在沒有焦點時裁切，讓鍵盤使用者移到連結時看得見它。",
-      "啟用裁切後，用 Tab 進入預覽。在顯示的連結上按 Enter，焦點會越過 01 和 02 移到 A。",
-      "目標要有唯一的 ID。確認下一次 Tab 從目標之後繼續，尤其在用戶端導覽後。"
+      "選擇 inset(50%)，再按 Tab 進入預覽。在顯示的連結上按 Enter，焦點會越過 01 和 02 移到 A。",
+      "目標要有唯一的 ID。在商品目錄中，用戶端換頁後，確認在目標位置按 Tab 仍能到達排序選單。"
     ],
     "cn": [
       "在导航前放一个指向主要内容的链接。仅在没有焦点时裁剪，让键盘用户移到链接时能看见它。",
-      "启用裁剪后，用 Tab 进入预览。在显示的链接上按 Enter，焦点会越过 01 和 02 移到 A。",
-      "目标要有唯一的 ID。确认下一次 Tab 从目标之后继续，尤其在客户端导航后。"
+      "选择 inset(50%)，再按 Tab 进入预览。在显示的链接上按 Enter，焦点会越过 01 和 02 移到 A。",
+      "目标要有唯一的 ID。在商品目录中，客户端切换页面后，确认在目标位置按 Tab 仍能到达排序菜单。"
     ],
     "ja": [
       "ナビゲーションの前に本文へのリンクを置きます。フォーカスがないときだけ切り抜き、キーボードで到達したときに表示します。",
-      "切り抜きを有効にして Tab でプレビューに入ります。現れたリンクで Enter を押すと 01 と 02 を飛ばして A に移ります。",
-      "移動先に固有の ID を付けます。特にクライアント側の移動後は次の Tab が移動先の後から続くか確認します。"
+      "inset(50%) を選び、Tab キーでプレビューに入ります。現れたリンクで Enter を押すと 01 と 02 を飛ばして A に移ります。",
+      "移動先に固有の ID を付けます。商品カタログではクライアント側でページを切り替えた後も、移動先で Tab キーを押すと並べ替えメニューに進めるか確認します。"
     ],
     "ko": [
-      "탐색 앞에 본문 링크를 둡니다. 초점이 없을 때만 잘라서 키보드로 도착하면 바로 보이게 합니다.",
-      "잘라내기를 켜고 Tab으로 미리보기에 들어가세요. 나타난 링크에서 Enter를 누르면 01과 02를 건너뛰고 A로 이동합니다.",
-      "대상에 고유 ID를 주세요. 특히 클라이언트 측 탐색 후 다음 Tab이 목적지 뒤에서 이어지는지 확인하세요."
+      "탐색 앞에 본문 링크를 둡니다. 포커스가 없을 때만 링크를 잘라 내어 키보드로 이동하면 바로 보이게 합니다.",
+      "inset(50%)를 고르고 Tab 키로 미리보기에 들어가세요. 나타난 링크에서 Enter를 누르면 01과 02를 건너뛰고 A로 이동합니다.",
+      "대상에 고유 ID를 주세요. 상품 목록에서 클라이언트 측 탐색 후에도 목적지에서 Tab 키를 누르면 정렬 메뉴로 이동하는지 확인하세요."
     ],
     "th": [
-      "วางลิงก์ไปเนื้อหาหลักก่อนเมนู ตัดภาพเฉพาะเมื่อไม่มีโฟกัสเพื่อให้ผู้ใช้แป้นพิมพ์เห็นเมื่อมาถึง",
-      "เปิดการตัดแล้วกด Tab เข้าตัวอย่าง กด Enter ที่ลิงก์ซึ่งปรากฏ โฟกัสจะข้าม 01 และ 02 ไป A",
-      "ให้เป้าหมายมี ID ไม่ซ้ำ ตรวจว่า Tab ครั้งถัดไปไปต่อจากเป้าหมาย โดยเฉพาะหลังการนำทางฝั่งไคลเอนต์"
+      "วางลิงก์ไปเนื้อหาหลักก่อนเมนู ตัดส่วนที่แสดงของลิงก์ออกเฉพาะเมื่อไม่มีโฟกัส เพื่อให้ผู้ใช้แป้นพิมพ์เห็นเมื่อเลื่อนโฟกัสมาถึง",
+      "เลือก inset(50%) แล้วกด Tab เข้าตัวอย่าง กด Enter ที่ลิงก์ซึ่งปรากฏ โฟกัสจะข้าม 01 และ 02 ไป A",
+      "ให้เป้าหมายมี ID ไม่ซ้ำ ในแค็ตตาล็อก หลังเปลี่ยนหน้าฝั่งไคลเอนต์ให้ตรวจว่าการกด Tab ที่ปลายทางยังย้ายโฟกัสไปยังเมนูเรียงลำดับ"
     ]
   },
   {
@@ -254,7 +254,7 @@
     "before": "none",
     "after": "inset(50%)",
     "classes": "(clip-path:inset(50%))",
-    "html": "<a href=\"#report\"><span aria-hidden=\"true\">↓</span><span class=\"sample\">Download report</span></a><p id=\"report\">PDF</p>",
+    "html": "<a href=\"#report\" tabindex=\"0\"><span aria-hidden=\"true\">↓</span><span class=\"sample\">Download report</span></a><p id=\"report\">PDF</p>",
     "css": "a { position:relative; display:inline-block; padding:8px; } .sample { position:absolute; width:1px; height:1px; white-space:nowrap; left:100%; top:8px; }",
     "related": [
       "skip-link",
@@ -263,34 +263,34 @@
     ],
     "source": "https://www.w3.org/WAI/WCAG22/Techniques/css/C7",
     "en": [
-      "Put the meaningful words inside the link. Position only the label off the normal flow and clip its paint so the words remain available to accessibility tools.",
+      "Put the meaningful words inside the link. Take only the label out of normal flow and clip its visible area so the words remain available to accessibility tools.",
       "Apply inset(50%). The label disappears beside the arrow. Inspect the link in the accessibility tree and check that it still reads “Download report”.",
-      "Keep keyboard focus on the visible link. Applying display none or aria-hidden to the label can remove its contribution to the name."
+      "Keep keyboard focus on the visible link. Applying `display: none` or `aria-hidden=\"true\"` to the label can remove its contribution to the name."
     ],
     "tw": [
       "把有意義的文字放在連結內。只讓標籤脫離正常排版並裁切其畫面，保留輔助工具可讀的文字。",
       "套用 inset(50%)。箭頭旁的標籤消失。檢查無障礙樹中的連結名稱是否仍為「Download report」。",
-      "讓鍵盤焦點留在可見的連結上。對標籤使用 display none 或 aria-hidden 可能讓名稱失去這段文字。"
+      "讓鍵盤焦點留在可見的連結上。對標籤使用 `display: none` 或 `aria-hidden=\"true\"` 可能讓名稱失去這段文字。"
     ],
     "cn": [
       "把有意义的文字放在链接内。仅让标签脱离正常布局并裁剪其画面，保留辅助工具可读的文字。",
       "应用 inset(50%)。箭头旁的标签消失。检查无障碍树中的链接名称是否仍为“Download report”。",
-      "让键盘焦点留在可见的链接上。对标签使用 display none 或 aria-hidden 可能让名称失去这段文字。"
+      "让键盘焦点留在可见的链接上。对标签使用 `display: none` 或 `aria-hidden=\"true\"` 可能让名称失去这段文字。"
     ],
     "ja": [
       "意味のある語句をリンク内に入れます。ラベルだけを通常の流れから外して描画を切り抜き、支援技術に文字を残します。",
       "inset(50%) で矢印の横のラベルが消えます。アクセシビリティツリーでリンク名が「Download report」のままか確認します。",
-      "フォーカスは見えるリンクに置きます。ラベルに display none や aria-hidden を使うと名前から文字が消える場合があります。"
+      "フォーカスは見えるリンクに置きます。ラベルに `display: none` や `aria-hidden=\"true\"` を使うと名前から文字が消える場合があります。"
     ],
     "ko": [
-      "의미 있는 문구를 링크 안에 넣습니다. 라벨만 일반 흐름에서 빼고 화면 표시를 잘라 보조 기술에 글자를 남깁니다.",
-      "inset(50%)를 적용하면 화살표 옆 라벨이 사라집니다. 접근성 트리에서 링크 이름이 여전히 “Download report”인지 확인하세요.",
-      "초점은 보이는 링크에 두세요. 라벨에 display none이나 aria-hidden을 적용하면 이름에서 글이 사라질 수 있습니다."
+      "의미 있는 문구를 링크 안에 넣습니다. 레이블만 일반 흐름에서 빼고 화면 표시를 잘라 보조 기술에 글자를 남깁니다.",
+      "inset(50%)를 적용하면 화살표 옆 레이블이 사라집니다. 접근성 트리에서 링크 이름이 여전히 “Download report”인지 확인하세요.",
+      "포커스는 보이는 링크에 두세요. 레이블에 `display: none`이나 `aria-hidden=\"true\"`를 적용하면 이름에서 글이 사라질 수 있습니다."
     ],
     "th": [
       "ใส่คำที่มีความหมายในลิงก์ นำเฉพาะป้ายออกจากผังปกติแล้วตัดการแสดงผลเพื่อเก็บข้อความให้เทคโนโลยีช่วยเหลือ",
-      "ใช้ inset(50%) ป้ายข้างลูกศรจะหายไป ตรวจชื่อในโครงสร้างการช่วยการเข้าถึงว่ายังเป็น “Download report”",
-      "ให้โฟกัสอยู่ที่ลิงก์ซึ่งมองเห็น การใช้ display none หรือ aria-hidden บนป้ายอาจทำให้ข้อความหายจากชื่อลิงก์"
+      "ใช้ inset(50%) แล้วป้ายข้างลูกศรจะหายไป ตรวจชื่อในโครงสร้างการเข้าถึงว่ายังเป็น “Download report”",
+      "ให้โฟกัสอยู่ที่ลิงก์ซึ่งมองเห็น การใช้ `display: none` หรือ `aria-hidden=\"true\"` บนป้ายอาจทำให้ข้อความหายจากชื่อลิงก์"
     ]
   },
   {
@@ -322,32 +322,32 @@
     "responsive": true,
     "en": [
       "Keep cards narrower than the scrolling area so the next one peeks through. Align each card’s start with a horizontal snap point.",
-      "Stop scrolling halfway between cards. With mandatory snapping the browser settles at a reachable point. The last card can stop at the end of the scroll range.",
+      "Stop halfway between 01 and 02. With `x mandatory` the browser settles at a reachable snap point. Scroll to the end and notice where the right edge of 04 stops.",
       "Try touch and the keyboard. Avoid mandatory stops if they make content between snap points hard to reach."
     ],
     "tw": [
       "讓卡片比捲動區窄，露出下一張的一部分。將每張卡片的起點設為水平吸附位置。",
-      "在兩張卡片間停止捲動。強制吸附會讓瀏覽器停在可到達的位置，最後一張可能停在捲動範圍末端。",
+      "捲到 01 和 02 之間再放開。使用 `x mandatory` 時，瀏覽器會停在可到達的吸附點。再捲到底，觀察 04 的右邊緣停在哪裡。",
       "請測試觸控與鍵盤。若強制吸附讓兩點間的內容難以操作，就避免強制停靠。"
     ],
     "cn": [
       "让卡片比滚动区窄，露出下一张的一部分。将每张卡片的起点设为水平吸附位置。",
-      "在两张卡片之间停止滚动。强制吸附会让浏览器停在可到达的位置，最后一张可能停在滚动范围末端。",
+      "滚动到 01 和 02 之间再松开。使用 `x mandatory` 时，浏览器会停在可到达的吸附点。再滚动到末尾，观察 04 的右边缘停在哪里。",
       "请测试触控和键盘。若强制吸附让两点之间的内容难以操作，就避免强制停靠。"
     ],
     "ja": [
       "カードを表示幅より狭くして次の一枚を少し見せます。各カードの始端を横方向のスナップ位置にします。",
-      "カードの途中でスクロールを止めます。mandatory なら到達できる位置に収まり、最後のカードはスクロール範囲の端で止まる場合があります。",
+      "01 と 02 の中間でスクロールを止めます。`x mandatory` なら到達可能なスナップ位置に収まります。最後までスクロールして、04 の右端がどこで止まるかを確認します。",
       "タッチとキーボードで試します。途中の内容に届きにくくなるときは強制しません。"
     ],
     "ko": [
       "카드를 스크롤 영역보다 좁게 만들어 다음 카드가 조금 보이게 합니다. 각 카드 시작에 가로 스냅 위치를 둡니다.",
-      "카드 사이에서 스크롤을 멈추세요. mandatory는 도달 가능한 위치에서 멈추게 합니다. 마지막 카드는 스크롤 범위 끝에 멈출 수 있습니다.",
+      "01과 02 중간에서 스크롤을 멈추세요. `x mandatory`에서는 도달 가능한 스냅 위치에 맞춰집니다. 끝까지 스크롤해서 04의 오른쪽 가장자리가 어디에 멈추는지 보세요.",
       "터치와 키보드로 시험하세요. 스냅 지점 사이의 내용에 접근하기 어렵다면 강제로 맞추지 마세요."
     ],
     "th": [
       "ให้การ์ดแคบกว่าพื้นที่เลื่อนเพื่อเห็นส่วนหนึ่งของใบถัดไป กำหนดด้านเริ่มของการ์ดเป็นจุดหยุดแนวนอน",
-      "หยุดเลื่อนกลางระหว่างการ์ด เมื่อใช้ mandatory เบราว์เซอร์จะหยุดที่จุดซึ่งไปถึงได้ ใบสุดท้ายอาจหยุดที่ปลายช่วงเลื่อน",
+      "ลองหยุดเลื่อนระหว่าง 01 กับ 02 เมื่อใช้ `x mandatory` เบราว์เซอร์จะหยุดที่จุดสแนปซึ่งไปถึงได้ จากนั้นเลื่อนจนสุดแล้วดูว่าขอบขวาของ 04 หยุดที่ใด",
       "ทดสอบทั้งสัมผัสและแป้นพิมพ์ หากเข้าถึงเนื้อหาระหว่างจุดได้ยากให้หลีกเลี่ยงการบังคับหยุด"
     ]
   },
@@ -496,32 +496,32 @@
     ],
     "en": [
       "Reuse one pulse animation and delay each dot by another 200ms. Keep a status message available even after the motion stops.",
-      "Switch from zero delay to the custom value. The dots fade in sequence for three cycles. Reduced motion leaves them steady.",
+      "Switch from `0s` to `var(--lag)`. The dots fade in sequence for three cycles. Reduced motion leaves them steady.",
       "Stop the animation when loading finishes and update the status text. A timer finishing on its own says nothing about the request."
     ],
     "tw": [
-      "共用一段明暗動畫，每個圓點比前一個多延遲 200ms。動態結束後仍保留狀態訊息。",
-      "把零延遲改成自訂值。圓點會依序淡化三輪。啟用減少動態效果時，圓點保持靜止。",
+      "共用一段改變不透明度的動畫，每個圓點比前一個多延遲 200ms。動態結束後仍保留狀態訊息。",
+      "把 `0s` 切換為 `var(--lag)`。圓點會依序淡化三輪。啟用減少動態效果時，圓點保持靜止。",
       "載入完成後請停止動畫並更新狀態文字。計時結束無法代表請求已經完成。"
     ],
     "cn": [
-      "共用一段明暗动画，每个圆点比前一个多延迟 200ms。动画结束后仍保留状态消息。",
-      "把零延迟改成自定义值。圆点会依次淡化三轮。开启减少动态效果时，圆点保持静止。",
+      "共用一段改变不透明度的动画，每个圆点比前一个多延迟 200ms。动画结束后仍保留状态消息。",
+      "把 `0s` 切换为 `var(--lag)`。圆点会依次淡化三轮。开启减少动态效果时，圆点保持静止。",
       "加载完成后请停止动画并更新状态文字。计时结束无法代表请求已经完成。"
     ],
     "ja": [
       "一つの明滅アニメーションを使い、点ごとに 200ms ずつ遅らせます。動きが終わっても状態の文字は残します。",
-      "遅延をゼロから独自の値にすると点が順に三周期明滅します。動きを抑える設定では静止します。",
+      "`0s` から `var(--lag)` に切り替えると、点が順に明滅する動きを 3 回繰り返します。動きを抑える設定では静止します。",
       "読み込みが完了したら動きを止め、状態の文字も更新します。タイマーの終了だけでは通信の完了は分かりません。"
     ],
     "ko": [
-      "하나의 밝기 애니메이션을 공유하고 점마다 200ms씩 더 지연합니다. 움직임이 끝나도 상태 문구를 남깁니다.",
-      "지연을 0에서 사용자 지정 값으로 바꾸면 점이 세 주기 동안 차례로 흐려집니다. 동작 줄이기 설정에서는 정지합니다.",
+      "하나의 불투명도 애니메이션을 공유하고 점마다 200ms씩 더 지연합니다. 움직임이 끝나도 상태 문구를 남깁니다.",
+      "지연을 `0s`에서 `var(--lag)`로 바꾸면 점이 세 주기 동안 차례로 흐려집니다. 동작 줄이기 설정에서는 정지합니다.",
       "로딩이 끝나면 애니메이션을 멈추고 상태 문구를 바꾸세요. 타이머 종료만으로 요청 완료를 알 수 없습니다."
     ],
     "th": [
-      "ใช้ภาพเคลื่อนไหวปรับความสว่างชุดเดียวแล้วเพิ่มเวลาหน่วงจุดละ 200ms เก็บข้อความสถานะไว้แม้การเคลื่อนไหวหยุดแล้ว",
-      "เปลี่ยนจากไม่หน่วงเป็นค่าที่กำหนด จุดจะจางตามลำดับสามรอบ เมื่อลดการเคลื่อนไหวจุดจะอยู่นิ่ง",
+      "ใช้แอนิเมชันปรับความทึบชุดเดียวแล้วเพิ่มเวลาหน่วงจุดละ 200ms เก็บข้อความสถานะไว้แม้การเคลื่อนไหวหยุดแล้ว",
+      "เปลี่ยนจาก `0s` เป็น `var(--lag)` จุดจะจางตามลำดับสามรอบ เมื่อเปิดการลดการเคลื่อนไหว จุดจะอยู่นิ่ง",
       "เมื่อโหลดเสร็จให้หยุดภาพเคลื่อนไหวและอัปเดตข้อความสถานะ เวลาที่ครบไม่ได้บอกว่าคำขอเสร็จแล้ว"
     ]
   },
@@ -530,7 +530,7 @@
     "kind": "recipe",
     "property": "content",
     "title": {
-      "en": "Print a link’s destination beside its label",
+      "en": "Print a link’s destination with its label",
       "tw": "列印連結時附上網址",
       "cn": "打印链接时附上网址",
       "ja": "印刷時にリンク先の URL を添える",
@@ -554,32 +554,32 @@
     "selector": "::after",
     "en": [
       "Use attr(href) in a generated suffix to make an address available on paper. Hide the preview control in print styles.",
-      "Enable the suffix. The PDF checkbox previews whether the address appears on screen. In print the suffix stays visible even when the box is cleared.",
+      "Choose `attr(href)`. The PDF checkbox toggles the address below A on screen. In print the suffix stays visible even when the box is cleared.",
       "The browser copies the literal attribute. Use public absolute links and exclude private query strings before printing."
     ],
     "tw": [
       "用 attr(href) 產生連結後綴，讓紙本讀者也能看到網址。列印樣式會隱藏預覽控制項。",
-      "啟用後綴。PDF 核取方塊控制畫面上是否預覽網址。即使取消勾選，列印時仍會顯示網址。",
+      "選擇 `attr(href)`，用 PDF 核取方塊切換畫面上 A 下方的網址。即使取消勾選，列印時仍會顯示網址。",
       "瀏覽器會直接取用屬性的原始值。請使用公開的絕對網址，並在列印前排除私人查詢參數。"
     ],
     "cn": [
       "用 attr(href) 生成链接后缀，让纸质版读者也能看到网址。打印样式会隐藏预览控件。",
-      "启用后缀。PDF 复选框控制屏幕上是否预览网址。即使取消勾选，打印时仍会显示网址。",
+      "选择 `attr(href)`，用 PDF 复选框切换屏幕上 A 下方的网址。即使取消勾选，打印时仍会显示网址。",
       "浏览器会直接取用属性的原始值。请使用公开的绝对网址，并在打印前排除私人查询参数。"
     ],
     "ja": [
       "attr(href) でリンクの後にアドレスを出し、紙でも参照できるようにします。印刷時にはプレビュー操作を隠します。",
-      "後置の表示を有効にします。PDF のチェックで画面上の URL を切り替えます。外しても印刷では表示されます。",
+      "`attr(href)` を選びます。PDF のチェックボックスで A の下にある URL の表示を切り替えます。外しても印刷では表示されます。",
       "属性に書かれた値がそのまま出ます。公開用の絶対 URL を使い、非公開のクエリは印刷前に除きます。"
     ],
     "ko": [
       "attr(href)로 링크 뒤에 주소를 생성해 종이에서도 볼 수 있게 합니다. 인쇄 스타일에서 미리보기 컨트롤을 숨깁니다.",
-      "주소를 켜세요. PDF 체크박스로 화면 표시를 전환합니다. 체크를 풀어도 인쇄할 때는 주소가 보입니다.",
+      "`attr(href)`를 고르고 PDF 체크박스로 A 아래 주소를 표시하거나 숨겨 보세요. 체크를 풀어도 인쇄할 때는 주소가 보입니다.",
       "속성에 적힌 값이 그대로 출력됩니다. 공개 절대 주소를 쓰고 비공개 쿼리는 인쇄 전에 제외하세요."
     ],
     "th": [
       "ใช้ attr(href) สร้างข้อความต่อท้ายลิงก์เพื่อให้เห็นที่อยู่บนกระดาษ ซ่อนตัวควบคุมตัวอย่างในสไตล์พิมพ์",
-      "เปิดข้อความต่อท้าย ช่อง PDF ควบคุมการแสดงที่อยู่บนจอ แม้เอาเครื่องหมายออกก็ยังพิมพ์ที่อยู่ได้",
+      "เลือก `attr(href)` แล้วใช้ช่อง PDF เพื่อแสดงหรือซ่อนที่อยู่ใต้ A บนจอ แม้เอาเครื่องหมายออกก็ยังพิมพ์ที่อยู่ได้",
       "เบราว์เซอร์คัดลอกค่าที่เขียนในแอตทริบิวต์ ใช้ URL เต็มที่เปิดเผยได้และตัดพารามิเตอร์ส่วนตัวออกก่อนพิมพ์"
     ]
   }

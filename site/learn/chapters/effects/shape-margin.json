@@ -1,0 +1,115 @@
+[
+  {
+    "id": "radius-plus-clearance",
+    "keys": [
+      "0",
+      "12px",
+      "5%"
+    ],
+    "en": [
+      "Add the gap to the radius",
+      "The 100px float centers its circle at 50px. With a 32px radius, a line through the middle begins at 82px from the left. The transparent part of the box can hold text.",
+      "Add 12px perpendicular to the curve. At the middle, text begins at 94px. Above and below the middle the horizontal shift can be larger, because the enlarged circle reaches farther into those lines.",
+      "The percentage uses the containing block’s inline size. At 210px wide it adds 10.5px, giving a 42.5px radius. Expect the middle line to start near 92.5px, allowing for browser rounding."
+    ],
+    "tw": [
+      "把間隙加到半徑上",
+      "100px 的浮動盒子以 50px 處為圓心。半徑為 32px，穿過中央的那一行會從距左側 82px 處開始。盒子裡透明的部分也能排文字。",
+      "沿著垂直於曲線的方向往外加 12px。中央的文字從 94px 處開始。圓心上下各行的水平位移可能更大，因為擴大的圓形伸進這些行的距離更多。",
+      "百分比以包含區塊的行內尺寸為基準。寬度為 210px 時，會加 10.5px，得到 42.5px 的半徑。考慮瀏覽器的取整方式，中間行的起點約為 92.5px。"
+    ],
+    "cn": [
+      "把间隙加到半径上",
+      "100px 的浮动盒子以 50px 处为圆心。半径为 32px，穿过中央的那一行会从距左侧 82px 处开始。盒子里透明的部分也能排文字。",
+      "沿垂直于曲线的方向向外加 12px。中央的文字从 94px 处开始。圆心上下各行的水平偏移可能更大，因为扩大的圆形伸进这些行的距离更多。",
+      "百分比以包含块的行内尺寸为基准。宽度为 210px 时，会加 10.5px，得到 42.5px 的半径。考虑浏览器的取整方式，中间行的起点约为 92.5px。"
+    ],
+    "ja": [
+      "半径に間隔を足す",
+      "幅 100px のフロートの円の中心は 50px の位置です。半径 32px なので、中央を通る行は左から 82px の位置で始まります。ボックスの透明な部分にはテキストを置けます。",
+      "曲線に垂直な方向に 12px 広げます。中央では 94px の位置から文字が始まります。上下の行では広がった円が行内により深く入り込むため、横方向の移動量がさらに大きくなることがあります。",
+      "パーセントは包含ブロックのインラインサイズが基準です。幅 210px なら 10.5px を加えて半径 42.5px になります。ブラウザーの丸めを考えると中央の行は約 92.5px から始まります。"
+    ],
+    "ko": [
+      "반지름에 간격 더하기",
+      "100px 플로트에서 원의 중심은 50px 지점입니다. 반지름이 32px이므로 가운데를 지나는 줄은 왼쪽에서 82px에 시작합니다. 상자의 투명한 부분에도 글이 들어갑니다.",
+      "곡선에 수직인 방향으로 12px 늘립니다. 가운데에서는 94px에 글이 시작됩니다. 위아래 줄에서는 커진 원이 줄 안쪽으로 더 깊이 들어가므로 가로 이동량이 더 클 수 있습니다.",
+      "백분율의 기준은 컨테이닝 블록의 인라인 크기입니다. 너비가 210px이면 10.5px을 더해 반지름이 42.5px이 됩니다. 브라우저의 반올림을 감안하면 가운데 줄은 약 92.5px에서 시작합니다."
+    ],
+    "th": [
+      "บวกช่องว่างเข้ากับรัศมี",
+      "กล่องลอยกว้าง 100px มีจุดศูนย์กลางวงกลมที่ 50px เมื่อรัศมี 32px บรรทัดที่ผ่านกลางวงจึงเริ่มห่างจากด้านซ้าย 82px ส่วนโปร่งใสของกล่องวางข้อความได้",
+      "ขยายออก 12px ในแนวตั้งฉากกับเส้นโค้ง ตรงกลางข้อความเริ่มที่ 94px บรรทัดด้านบนและด้านล่างอาจขยับแนวนอนมากกว่านี้ เพราะวงกลมที่ใหญ่ขึ้นยื่นเข้าไปในบรรทัดเหล่านั้นมากขึ้น",
+      "เปอร์เซ็นต์อิงขนาดตามแกนอินไลน์ของบล็อกครอบ เมื่อกว้าง 210px จะเพิ่ม 10.5px ได้รัศมี 42.5px เผื่อการปัดเศษของเบราว์เซอร์แล้ว บรรทัดกลางจะเริ่มที่ประมาณ 92.5px"
+    ]
+  },
+  {
+    "id": "space-to-grow",
+    "en": [
+      "Give the outline room to grow",
+      "In the example the original radius leaves 18px between the circle and each side of its square. Try increasing the gap to 24px. The desired right edge is 106px from the left, but the float’s margin box ends at 100px. The middle line stops moving outward there.",
+      "Add at least 6px of ordinary right margin to accommodate that edge. Anchor the wrapping circle explicitly to `border-box`. Otherwise the default reference box includes the new margin and the center of the circle can shift as well."
+    ],
+    "tw": [
+      "替擴大的輪廓留空間",
+      "範例原本的半徑讓圓周和正方形各邊相距 18px。試著把間隙增加到 24px。理想的右緣應在距左側 106px 處，但浮動元素的外距盒到 100px 就結束了。中間行移到這裡就不再往外。",
+      "在右側加上至少 6px 的一般外距，讓輪廓有地方伸展。請明確指定繞排圓形以 `border-box` 為基準。否則預設的參照盒會包含新增的外距，連圓心都可能跟著位移。"
+    ],
+    "cn": [
+      "为扩大的轮廓留空间",
+      "示例原来的半径让圆周和正方形各边相距 18px。试着把间隙增加到 24px。理想的右边缘应在距左侧 106px 处，但浮动元素的外边距盒到 100px 就结束了。中间行移到这里就不再向外。",
+      "在右侧加上至少 6px 的普通外边距，让轮廓有地方伸展。请明确指定环绕圆形以 `border-box` 为基准。否则默认的参照盒会包含新增的外边距，连圆心都可能跟着偏移。"
+    ],
+    "ja": [
+      "輪郭を広げる余地を作る",
+      "例の元の半径では円と正方形の各辺の間に 18px あります。間隔を 24px に増やしてみます。右端は左から 106px の位置まで広がるはずですが、フロートのマージンボックスは 100px までです。中央の行はそこで移動が止まります。",
+      "右に通常のマージンを 6px 以上加え、右端が収まるようにします。回り込みの円は `border-box` を基準に指定します。既定の参照ボックスでは追加したマージンも含むので円の中心まで動くことがあります。"
+    ],
+    "ko": [
+      "윤곽이 커질 공간 확보하기",
+      "예제의 원래 반지름에서는 원과 정사각형 각 변 사이에 18px이 남습니다. 간격을 24px로 늘려 보세요. 오른쪽 끝은 왼쪽에서 106px인 지점에 있어야 하지만 플로트의 마진 상자가 100px에서 끝납니다. 가운데 줄도 그 지점에서 더 이동하지 않습니다.",
+      "오른쪽에 일반 바깥 여백을 최소 6px 더해 오른쪽 끝을 수용합니다. 글이 둘러싸는 원의 기준을 `border-box`로 명시하세요. 그렇지 않으면 기본 참조 상자에 추가한 여백이 포함되어 원의 중심도 이동할 수 있습니다."
+    ],
+    "th": [
+      "เผื่อพื้นที่ให้เส้นรอบรูปขยายออก",
+      "รัศมีเดิมในตัวอย่างเหลือระยะระหว่างวงกลมกับแต่ละด้านของสี่เหลี่ยม 18px ลองเพิ่มช่องว่างเป็น 24px ขอบขวาควรอยู่ห่างจากซ้าย 106px แต่กล่องรวมระยะขอบขององค์ประกอบลอยสิ้นสุดที่ 100px บรรทัดกลางจึงหยุดขยับที่จุดนั้น",
+      "เพิ่มระยะขอบนอกด้านขวาตามปกติอย่างน้อย 6px เพื่อรองรับขอบนี้ ระบุให้ชัดว่าวงกลมที่ข้อความล้อมอิง `border-box` ไม่เช่นนั้นกล่องอ้างอิงเริ่มต้นจะรวมระยะขอบใหม่ ทำให้จุดศูนย์กลางอาจขยับตาม"
+    ],
+    "css": ".reading { width: 210px; font: 16px/20px monospace; }\n.disc {\n  float: left;\n  width: 100px;\n  height: 100px;\n  margin-right: 6px;\n  background: radial-gradient(circle, #71b9da 31px, transparent 32px);\n  shape-outside: circle(32px) border-box;\n  shape-margin: 24px;\n}",
+    "html": "<div class=\"reading\"><i class=\"disc\"></i>A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</div>",
+    "source": "https://drafts.csswg.org/css-shapes/#shape-margin-property"
+  },
+  {
+    "id": "preserve-artwork",
+    "en": [
+      "Keep the artwork fixed while adjusting the gap",
+      "The `shape-margin(12)` utility belongs on the float alongside its wrapping shape. Changing this gap leaves the painted radius at 32px. Changing the gradient stops would change the artwork itself.",
+      "To check the result, follow a line through the center as you resize the paragraph. A pixel gap stays constant. The percentage gap changes with the column width until the margin box limits it. For a gap that follows the font size, try `.75em` on the float."
+    ],
+    "tw": [
+      "調整間隙，維持圖案大小",
+      "將 `shape-margin(12)` utility 與繞排形狀一同放在浮動元素上。修改間隙，實際畫出的半徑仍為 32px。若改的是漸層色標，圖案本身就會改變。",
+      "調整段落寬度時，觀察穿過圓心的那一行。以像素指定的間隙固定不變。百分比間隙會隨欄寬改變，直到受外距盒限制。若希望間隙跟著字級變化，可在浮動元素上試試 `.75em`。"
+    ],
+    "cn": [
+      "调整间隙，保持图案大小",
+      "将 `shape-margin(12)` 工具类和环绕形状一起放在浮动元素上。修改间隙，实际画出的半径仍为 32px。如果改的是渐变色标，图案本身就会改变。",
+      "调整段落宽度时，观察穿过圆心的那一行。以像素指定的间隙固定不变。百分比间隙会随栏宽改变，直到受外边距盒限制。如果希望间隙跟随字号变化，可以在浮动元素上试试 `.75em`。"
+    ],
+    "ja": [
+      "絵の大きさを保って間隔を調整する",
+      "`shape-margin(12)` ユーティリティを回り込みの形と一緒にフロートに指定します。間隔を変えても描画される半径は 32px のままです。グラデーションのカラーストップを変えると絵自体が変わります。",
+      "段落の幅を変えながら、中心を通る行を観察します。ピクセル指定の間隔は一定です。パーセント指定の間隔はマージンボックスの制限に達するまで段の幅とともに変わります。文字サイズに合わせるならフロートに `.75em` を試します。"
+    ],
+    "ko": [
+      "그림 크기를 유지하고 간격 조정하기",
+      "플로트에 글이 감싸는 모양과 함께 `shape-margin(12)` 유틸리티를 지정합니다. 간격을 바꿔도 그려지는 반지름은 32px입니다. 그라데이션의 색상 정지점을 바꾸면 그림 자체가 달라집니다.",
+      "문단의 너비를 바꾸면서 중심을 지나는 줄을 살펴봅니다. 픽셀 간격은 일정합니다. 백분율 간격은 마진 상자에 막힐 때까지 열 너비에 따라 달라집니다. 글꼴 크기에 맞추려면 플로트에 `.75em`을 적용해 보세요."
+    ],
+    "th": [
+      "ปรับช่องว่างโดยคงขนาดภาพ",
+      "ใส่ยูทิลิตี `shape-margin(12)` บนองค์ประกอบที่ลอยพร้อมกับรูปทรงที่ข้อความล้อม เมื่อปรับช่องว่าง รัศมีที่วาดยังเป็น 32px หากเปลี่ยนจุดหยุดสีของการไล่สี ภาพเองจะเปลี่ยน",
+      "ลองปรับความกว้างย่อหน้าแล้วดูบรรทัดที่ผ่านศูนย์กลาง ช่องว่างที่กำหนดเป็นพิกเซลจะคงที่ ส่วนเปอร์เซ็นต์จะเปลี่ยนตามความกว้างคอลัมน์จนถึงขอบกล่องรวมระยะขอบ หากต้องการให้ช่องว่างเปลี่ยนตามขนาดตัวอักษร ลองใช้ `.75em` บนองค์ประกอบที่ลอย"
+    ]
+  }
+]

@@ -1,0 +1,223 @@
+[
+  {
+    "id": "paint-the-gap",
+    "en": [
+      "Measure what stays fixed",
+      "The example places two labels in a row with a 12px gap. Switching on the dashed outline draws a line around A. Its right edge occupies part of the gap while the two labels keep exactly the same positions and dimensions.",
+      "To make the numbers predictable, try `outline: 3px solid teal` with `outline-offset: 2px`. Along a straight edge the ring reaches about 5px beyond A. That leaves roughly 7px of the original gap clear before B.",
+      "Now add `border: 3px solid` to the same label. If the label sizes itself to its content, the border adds 6px to its outside width. Use a border for a permanent edge that belongs in the box dimensions, or an outline for a temporary highlight."
+    ],
+    "tw": [
+      "量出哪些距離維持不變",
+      "範例將兩個標籤並排，中間相隔 12px。開啟虛線外框後，A 周圍多了一條線，右側占用一部分間隙，兩個標籤的位置和尺寸都沒有變。",
+      "若要方便計算，試試 `outline: 3px solid teal` 搭配 `outline-offset: 2px`。沿著直邊看，外框會伸到 A 外側約 5px，原有的間隙在 B 前面還剩約 7px。",
+      "再替同一個標籤加上 `border: 3px solid`。若標籤由內容決定大小，邊框會讓外寬增加 6px。要把永久的邊緣算進盒子尺寸，可以用邊框。暫時的醒目標示則適合外框。"
+    ],
+    "cn": [
+      "量出哪些距离保持不变",
+      "示例将两个标签并排，中间相隔 12px。开启虚线轮廓后，A 周围多了一条线，右侧占用部分间隙，两个标签的位置和尺寸都没有变。",
+      "为了方便计算，试试 `outline: 3px solid teal` 搭配 `outline-offset: 2px`。沿直边看，轮廓会伸到 A 外侧约 5px，原来的间隙在 B 前面还剩约 7px。",
+      "再给同一个标签加上 `border: 3px solid`。如果标签由内容决定大小，边框会让外宽增加 6px。要把永久的边缘计入盒子尺寸，可以用边框。临时高亮则适合轮廓。"
+    ],
+    "ja": [
+      "変わらない距離を測る",
+      "例では二つのラベルを横に並べて 12px 空けています。破線のアウトラインを有効にすると A の周囲に線が描かれます。右辺が間隔の一部を使いますが、両方のラベルの位置と寸法は変わりません。",
+      "計算しやすくするには `outline: 3px solid teal` と `outline-offset: 2px` を試します。直線部分でリングは A の外側約 5px まで達します。B の前には元の間隔のうち約 7px が残ります。",
+      "同じラベルに `border: 3px solid` を追加します。内容に合わせてサイズが決まるラベルなら外幅が 6px 増えます。寸法に含めたい常設の縁にはボーダー、一時的な強調にはアウトラインが向いています。"
+    ],
+    "ko": [
+      "그대로 유지되는 거리 측정하기",
+      "예제는 레이블 두 개를 12px 간격으로 나란히 놓습니다. 파선 외곽선을 켜면 A 주위에 선이 생깁니다. 오른쪽 선이 간격 일부를 차지하지만 두 레이블의 위치와 크기는 그대로입니다.",
+      "계산하기 쉽게 `outline: 3px solid teal`과 `outline-offset: 2px`을 써 보세요. 직선 부분에서 고리가 A 밖으로 약 5px까지 뻗습니다. 원래 간격 중 B 앞에는 약 7px이 남습니다.",
+      "같은 레이블에 `border: 3px solid`를 추가해 보세요. 내용에 맞춰 크기가 결정되는 레이블이라면 바깥 너비가 6px 늘어납니다. 상자 크기에 들어갈 고정 가장자리에는 테두리를, 일시적인 강조에는 외곽선을 사용합니다."
+    ],
+    "th": [
+      "วัดระยะที่ยังคงเดิม",
+      "ตัวอย่างวางป้ายสองป้ายในแถวเดียวกันห่างกัน 12px เมื่อเปิดเส้นประรอบ A ขอบขวาจะกินพื้นที่ช่องว่างบางส่วน แต่ตำแหน่งและขนาดของทั้งสองป้ายคงเดิม",
+      "เพื่อให้คำนวณง่าย ลองใช้ `outline: 3px solid teal` คู่กับ `outline-offset: 2px` ตามแนวขอบตรง วงจะยื่นพ้น A ประมาณ 5px เหลือช่องว่างเดิมก่อนถึง B ประมาณ 7px",
+      "จากนั้นลองใส่ `border: 3px solid` ให้ป้ายเดียวกัน หากป้ายปรับขนาดตามเนื้อหา ความกว้างภายนอกจะเพิ่ม 6px ใช้เส้นขอบเมื่อต้องการขอบถาวรที่นับรวมในขนาดกล่อง หรือเส้นรอบนอกเมื่อต้องการเน้นชั่วคราว"
+    ],
+    "source": "https://drafts.csswg.org/css-ui-3/#outline-props"
+  },
+  {
+    "id": "shorthand-parts",
+    "keys": [
+      "none",
+      "dashed",
+      "2px solid currentColor",
+      "auto",
+      "3px teal"
+    ],
+    "en": [
+      "Choose the style before the color",
+      "Hide the outline. The span in the demo is a comparison target. Removing the only focus indicator from a button makes keyboard navigation difficult.",
+      "Provide just a line style. The omitted width and color return to their initial values, so an earlier explicit width can change.",
+      "Specify the width and pattern while keeping the ring tied to the element’s text color. Changing `color` now updates both.",
+      "Allow a browser or platform focus style. Its exact shape and treatment of color can vary.",
+      "Set a width and a color but omit the line style. The shorthand resets the style to `none`, so no visible outline appears."
+    ],
+    "tw": [
+      "先選線條樣式，再決定顏色",
+      "隱藏外框。範例裡的 span 用來比較效果。若移除按鈕唯一的焦點標示，鍵盤導覽就會變困難。",
+      "只指定線條樣式。省略的寬度與顏色回到初始值，先前明確指定的寬度可能因此改變。",
+      "指定寬度和線型，並讓外框跟隨元素文字顏色。修改 `color` 會同時更新兩者。",
+      "讓瀏覽器或平台決定焦點樣式。實際形狀和顏色的處理方式可能不同。",
+      "指定寬度與顏色，卻省略線型。簡寫會將樣式重設為 `none`，因此看不到外框。"
+    ],
+    "cn": [
+      "先选线条样式，再决定颜色",
+      "隐藏轮廓。示例中的 span 用来比较效果。如果移除按钮唯一的焦点指示，键盘导航就会变困难。",
+      "只指定线条样式。省略的宽度和颜色回到初始值，之前明确指定的宽度可能因此改变。",
+      "指定宽度和线型，并让轮廓跟随元素文字颜色。修改 `color` 会同时更新两者。",
+      "让浏览器或平台决定焦点样式。实际形状和颜色的处理方式可能不同。",
+      "指定宽度和颜色，却省略线型。简写会将样式重置为 `none`，因此看不到轮廓。"
+    ],
+    "ja": [
+      "色の前に線種を決める",
+      "アウトラインを隠します。例の span は比較用です。ボタンの唯一のフォーカス表示を外すとキーボードで移動しにくくなります。",
+      "線種だけを指定します。省略した幅と色は初期値に戻るため、先に指定した幅が変わる場合があります。",
+      "幅と線種を指定し、色は要素の文字色に合わせます。`color` を変えると両方が変わります。",
+      "ブラウザーやプラットフォームにフォーカスの表示を任せます。形状や色の扱いは異なることがあります。",
+      "幅と色を指定して線種を省いています。一括指定で線種が `none` に戻り、アウトラインは見えません。"
+    ],
+    "ko": [
+      "색보다 선 스타일 먼저 선택하기",
+      "외곽선을 숨깁니다. 예제의 span은 비교용입니다. 버튼에서 유일한 포커스 표시를 지우면 키보드 탐색이 어려워집니다.",
+      "선 스타일만 정합니다. 생략한 너비와 색은 초깃값으로 돌아가므로 앞서 지정한 너비가 바뀔 수 있습니다.",
+      "너비와 선 모양을 지정하고 색은 요소의 글자색을 따르게 합니다. `color`를 바꾸면 둘 다 바뀝니다.",
+      "브라우저나 플랫폼의 포커스 스타일을 사용합니다. 구체적인 모양과 색 처리 방식은 다를 수 있습니다.",
+      "너비와 색만 지정하고 선 스타일을 생략했습니다. 단축 속성이 스타일을 `none`으로 초기화해 외곽선이 보이지 않습니다."
+    ],
+    "th": [
+      "เลือกรูปแบบเส้นก่อนสี",
+      "ซ่อนเส้นรอบนอก span ในตัวอย่างใช้เพื่อเปรียบเทียบ หากลบตัวบ่งชี้โฟกัสเพียงอย่างเดียวของปุ่ม จะนำทางด้วยแป้นพิมพ์ยากขึ้น",
+      "ระบุเฉพาะรูปแบบเส้น ความกว้างและสีที่ละไว้จะกลับไปค่าเริ่มต้น ความกว้างที่กำหนดก่อนหน้าจึงอาจเปลี่ยน",
+      "ระบุความกว้างและลวดลาย โดยให้สีของวงตามสีข้อความขององค์ประกอบ เมื่อเปลี่ยน `color` ทั้งสองจะเปลี่ยนตาม",
+      "ให้เบราว์เซอร์หรือแพลตฟอร์มกำหนดรูปแบบโฟกัส รูปร่างจริงและวิธีใช้สีอาจต่างกัน",
+      "กำหนดความกว้างและสีโดยไม่ได้ระบุรูปแบบเส้น พร็อพเพอร์ตีแบบย่อรีเซ็ตรูปแบบเป็น `none` จึงไม่เห็นเส้นรอบนอก"
+    ]
+  },
+  {
+    "id": "keyboard-ring",
+    "en": [
+      "Style the focused control",
+      "Give the controls a permanent border and add the outline only when `:focus-visible` matches. This lets the browser decide when a visible indication is helpful. Tab between the input and button, then click each one. A text input can keep its ring after a click. If Tab skips buttons or links, check the keyboard navigation settings in your browser and operating system.",
+      "The separate `outline-offset` leaves a strip of the page between border and ring. This distance survives a later `outline` shorthand because the offset is outside that shorthand. To change it only at focus time, keep the two declarations in the same state rule.",
+      "Do not clear the default focus indicator first. If the custom selector fails to match or a stylesheet is unavailable, the browser still has its usual way to show focus."
+    ],
+    "tw": [
+      "替取得焦點的控制項加上外框",
+      "替控制項保留常態邊框，只在符合 `:focus-visible` 時加上外框。這樣能讓瀏覽器判斷何時需要明顯的標示。按 Tab 在輸入框與按鈕間移動，再分別點擊兩者。點擊文字輸入框後，焦點環可能仍會顯示。若 Tab 會跳過按鈕或連結，請檢查瀏覽器及作業系統的鍵盤導覽設定。",
+      "獨立設定 `outline-offset`，讓邊框和外框之間露出一條頁面底色。這段距離不包含在 `outline` 簡寫裡，後面的簡寫不會重設它。若只想在聚焦時調整距離，請將兩條宣告放在同一個狀態規則中。",
+      "請保留瀏覽器預設的焦點標示。即使自訂選擇器沒有相符，或樣式表無法載入，瀏覽器仍能照常顯示焦點。"
+    ],
+    "cn": [
+      "给获得焦点的控件加上轮廓",
+      "给控件保留常态边框，只在匹配 `:focus-visible` 时加上轮廓。这样能让浏览器判断何时需要明显的指示。按 Tab 在输入框与按钮间移动，再分别点击两者。点击文本输入框后，焦点环可能仍会显示。若 Tab 会跳过按钮或链接，请检查浏览器及操作系统的键盘导航设置。",
+      "单独设置 `outline-offset`，让边框与轮廓之间露出一条页面底色。这段距离不包含在 `outline` 简写里，后面的简写不会重置它。如果只想在聚焦时调整距离，请将两条声明放在同一个状态规则中。",
+      "请保留浏览器默认的焦点指示。即使自定义选择器没有匹配，或样式表无法加载，浏览器仍能照常显示焦点。"
+    ],
+    "ja": [
+      "フォーカスした操作部を強調する",
+      "操作部に常設のボーダーを付け、`:focus-visible` に一致するときだけアウトラインを加えます。表示が役立つかどうかはブラウザーが判断します。入力欄とボタンを Tab で移動し、それぞれクリックしてみます。テキスト入力欄ではクリック後もリングが表示されることがあります。Tab キーでボタンやリンクが飛ばされる場合は、ブラウザーと OS のキーボードナビゲーション設定を確認します。",
+      "別の `outline-offset` でボーダーとリングの間にページの色が見える隙間を作ります。この距離は `outline` 一括指定の対象外なので、後で一括指定しても残ります。フォーカス時だけ距離を変えるなら同じ状態のルールに二つの宣言を置きます。",
+      "既定のフォーカス表示は残します。独自のセレクターが一致しない場合やスタイルシートが使えないときもブラウザーの通常の表示を利用できます。"
+    ],
+    "ko": [
+      "포커스를 받은 컨트롤 꾸미기",
+      "컨트롤에 기본 테두리를 두고 `:focus-visible`이 일치할 때만 외곽선을 추가합니다. 눈에 보이는 표시가 필요한 때는 브라우저가 판단합니다. Tab 키로 입력란과 버튼 사이를 이동한 뒤 각각 클릭해 보세요. 텍스트 입력란을 클릭해도 포커스 링이 남을 수 있습니다. Tab 키로 이동할 때 버튼이나 링크를 건너뛰면 브라우저와 운영체제의 키보드 탐색 설정을 확인하세요.",
+      "별도의 `outline-offset`으로 테두리와 고리 사이에 페이지 바탕이 보이는 틈을 만듭니다. 이 거리는 `outline` 단축 속성에 포함되지 않아서 뒤쪽 단축 속성으로 초기화되지 않습니다. 포커스를 받을 때만 거리를 바꾸려면 두 선언을 같은 상태 규칙에 둡니다.",
+      "기본 포커스 표시를 먼저 지우지 마세요. 사용자 지정 선택자가 일치하지 않거나 스타일시트를 사용할 수 없을 때도 브라우저는 원래 방식으로 포커스를 보여 줄 수 있습니다."
+    ],
+    "th": [
+      "กำหนดสไตล์ให้ตัวควบคุมที่รับโฟกัส",
+      "ให้ตัวควบคุมมีเส้นขอบถาวรและเพิ่มเส้นรอบนอกเฉพาะเมื่อเข้าเงื่อนไข `:focus-visible` เบราว์เซอร์จะตัดสินว่าควรแสดงตัวบ่งชี้เมื่อใด ลองกด Tab ระหว่างช่องกรอกและปุ่มแล้วคลิกแต่ละตัว ช่องกรอกข้อความอาจยังแสดงวงโฟกัสหลังคลิก หากกด Tab แล้วข้ามปุ่มหรือลิงก์ ให้ตรวจการตั้งค่าการนำทางด้วยแป้นพิมพ์ของเบราว์เซอร์และระบบปฏิบัติการ",
+      "กำหนด `outline-offset` แยกเพื่อให้เห็นสีพื้นหลังของหน้าระหว่างเส้นขอบกับวง ระยะนี้อยู่นอกพร็อพเพอร์ตีแบบย่อ `outline` จึงยังอยู่แม้ใช้แบบย่อตามหลัง หากต้องการเปลี่ยนระยะเฉพาะตอนรับโฟกัส ให้วางการประกาศทั้งสองในกฎสถานะเดียวกัน",
+      "คงตัวบ่งชี้โฟกัสเริ่มต้นไว้ก่อน หากซีเล็กเตอร์ที่กำหนดเองไม่ตรงหรือโหลดสไตล์ชีตไม่ได้ เบราว์เซอร์ยังแสดงโฟกัสตามปกติได้"
+    ],
+    "css": ".lookup {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: end;\n  gap: 16px;\n  padding: 12px;\n  background: white;\n  color: #193b58;\n}\n.lookup input { display: block; width: 12ch; }\n.lookup :is(input, button) {\n  border: 1px solid #55758a;\n  padding: 8px;\n}\n.lookup :focus-visible {\n  outline: 3px solid #0754a2;\n  outline-offset: 3px;\n}",
+    "html": "<div class=\"lookup\">\n  <label>City <input type=\"search\"></label>\n  <button type=\"button\">Find</button>\n</div>",
+    "source": "https://www.w3.org/TR/selectors-4/#the-focus-visible-pseudo"
+  },
+  {
+    "id": "compose-a-ring",
+    "en": [
+      "Build the same ring with Master CSS",
+      "On each focusable element, pair `outline(3):focus-visible` with `outline-solid:focus-visible`. The function sets only the width. The second class gives the ring its pattern. Add `(outline-color:#0754a2):focus-visible` and `outline-offset(3):focus-visible` for the color and separation from the border.",
+      "These four classes can replace the focus rule in the lookup example. Keep the ordinary border and layout styles. Attach the classes to the input and the button individually. An outline on the group alone leaves visitors guessing which action will respond when they press a key.",
+      "If the result changes in a different theme, compare the ring against the surrounding page color. The surface immediately outside the control is the one directly touching the ring."
+    ],
+    "tw": [
+      "用 Master CSS 組出相同的焦點環",
+      "在每個可聚焦元素上，將 `outline(3):focus-visible` 搭配 `outline-solid:focus-visible`。函式只設定寬度，第二個類別決定線型。再加上 `(outline-color:#0754a2):focus-visible` 與 `outline-offset(3):focus-visible`，設定顏色及與邊框的距離。",
+      "這四個類別可以取代查詢範例裡的焦點規則。保留一般邊框與排版樣式，分別在輸入框與按鈕加上類別。若只在群組畫外框，訪客就得猜按下按鍵後是哪一個控制項會回應。",
+      "換了佈景主題若效果不同，請比較焦點環和周圍的頁面顏色。控制項外側的表面才是直接接觸焦點環的地方。"
+    ],
+    "cn": [
+      "用 Master CSS 组合相同的焦点环",
+      "在每个可聚焦元素上，将 `outline(3):focus-visible` 搭配 `outline-solid:focus-visible`。函数只设置宽度，第二个类决定线型。再加上 `(outline-color:#0754a2):focus-visible` 和 `outline-offset(3):focus-visible`，设置颜色及与边框的距离。",
+      "这四个类可以替换查询示例中的焦点规则。保留普通边框和布局样式，分别在输入框和按钮上添加类。如果只在整个组上画轮廓，访客就得猜按键后哪个控件会响应。",
+      "更换主题后如果效果不同，请比较焦点环和周围的页面颜色。控件外侧的表面才是直接接触焦点环的地方。"
+    ],
+    "ja": [
+      "Master CSS で同じリングを組み立てる",
+      "フォーカスできる各要素に `outline(3):focus-visible` と `outline-solid:focus-visible` を組み合わせます。関数は幅だけを決め、二つ目のクラスが線種を与えます。色とボーダーからの距離には `(outline-color:#0754a2):focus-visible` と `outline-offset(3):focus-visible` を加えます。",
+      "検索例のフォーカスのルールはこの四つのクラスで置き換えられます。通常のボーダーとレイアウトはそのままで、入力欄とボタンに別々に付けます。グループだけを囲むとキーにどちらが反応するか分かりづらくなります。",
+      "テーマを変えて見た目が変わったら、リングと周りのページの色を比べてください。リングに直接接するのは操作部の外の面です。"
+    ],
+    "ko": [
+      "Master CSS로 같은 고리 만들기",
+      "포커스를 받을 각 요소에 `outline(3):focus-visible`과 `outline-solid:focus-visible`을 함께 지정합니다. 함수는 너비만 설정합니다. 두 번째 클래스는 선 모양을 정합니다. 색과 테두리로부터의 거리에는 `(outline-color:#0754a2):focus-visible`과 `outline-offset(3):focus-visible`을 추가합니다.",
+      "이 네 클래스로 검색 예제의 포커스 규칙을 교체할 수 있습니다. 일반 테두리와 레이아웃 스타일을 유지하고 입력란과 버튼에 클래스를 각각 적용합니다. 그룹에만 외곽선을 그리면 키를 눌렀을 때 어느 컨트롤이 반응할지 알기 어렵습니다.",
+      "테마를 바꿨을 때 결과가 달라진다면 고리와 주변 페이지 색을 비교하세요. 고리와 직접 닿는 부분은 컨트롤 바깥의 표면입니다."
+    ],
+    "th": [
+      "สร้างวงโฟกัสแบบเดียวกันด้วย Master CSS",
+      "บนแต่ละองค์ประกอบที่รับโฟกัสได้ ให้ใช้ `outline(3):focus-visible` คู่กับ `outline-solid:focus-visible` ฟังก์ชันกำหนดเฉพาะความกว้าง คลาสที่สองกำหนดรูปแบบเส้น เพิ่ม `(outline-color:#0754a2):focus-visible` และ `outline-offset(3):focus-visible` สำหรับสีและระยะห่างจากเส้นขอบ",
+      "สี่คลาสนี้ใช้แทนกฎโฟกัสในตัวอย่างค้นหาได้ คงเส้นขอบปกติและสไตล์เลย์เอาต์ไว้ แล้วใส่คลาสให้ช่องกรอกและปุ่มแยกกัน หากใส่เส้นรอบนอกเฉพาะกลุ่ม ผู้ใช้จะต้องเดาว่าตัวควบคุมใดจะตอบสนองเมื่อกดแป้น",
+      "หากเปลี่ยนธีมแล้ววงโฟกัสดูต่างไป ให้เทียบสีวงกับสีพื้นหลังของหน้ารอบตัวควบคุม เพราะวงโฟกัสอยู่ชิดกับพื้นหลังด้านนอกของตัวควบคุม"
+    ],
+    "classes": "outline(3):focus-visible outline-solid:focus-visible (outline-color:#0754a2):focus-visible outline-offset(3):focus-visible"
+  },
+  {
+    "id": "follow-all-lines",
+    "en": [
+      "Check the entire path of a link",
+      "An inline link can break across two lines. The browser may trace the fragments as one irregular outline or draw a closed shape around each one. Its exact path can vary. Try narrowing the paragraph and watch the link as its last word drops to another line.",
+      "If the ring runs through text above or below the link, increase line height or reduce the offset. If the ring disappears at the edge of a scroll area, allow padding around the contents and retest the first and last links.",
+      "Check once with keyboard navigation at enlarged text size, then with forced colors if available. A plain solid outline gives you a visible boundary even in environments that suppress decorative shadows."
+    ],
+    "tw": [
+      "檢查連結每一行的輪廓",
+      "行內連結可能拆成兩行。瀏覽器可能沿各片段畫出一道不規則的外框，或畫成幾個各自閉合的形狀。實際路徑可能不同。試著縮窄段落，觀察連結最後一個詞掉到下一行時的變化。",
+      "若外框穿過連結上方或下方的文字，可以增加行高或縮短外框的偏移距離。若外框在捲動區域邊緣消失，就在內容周圍保留內距，再測試第一個與最後一個連結。",
+      "放大文字後用鍵盤導覽一次。若環境支援，再測試強制色彩。即使裝飾陰影被隱藏，一般實線外框仍能提供可見的邊界。"
+    ],
+    "cn": [
+      "检查链接每一行的轮廓",
+      "行内链接可能拆成两行。浏览器可能沿各片段画出一道不规则的轮廓，或画成几个各自闭合的形状。实际路径可能不同。试着缩窄段落，观察链接最后一个词掉到下一行时的变化。",
+      "如果轮廓穿过链接上方或下方的文字，可以增加行高或缩短轮廓的偏移距离。如果轮廓在滚动区域边缘消失，就在内容周围保留内边距，再测试第一个和最后一个链接。",
+      "放大文字后用键盘导航一次。如果环境支持，再测试强制颜色。即使装饰阴影被隐藏，普通实线轮廓仍能提供可见的边界。"
+    ],
+    "ja": [
+      "折り返したリンク全体を確認する",
+      "インラインリンクが 2 行に分かれることがあります。ブラウザーは各断片を一つの不規則な輪郭で囲んだり、複数の閉じた形で囲んだりします。経路は一定とは限りません。段落を狭めて最後の単語が次の行に移る様子を見ます。",
+      "リングが上下の文字にかかるなら、行の高さを広げるかオフセットを小さくします。スクロール領域の端で消えるなら、内容の周りにパディングを加え、最初と最後のリンクを試し直します。",
+      "文字を拡大してキーボードで移動し、利用できるなら強制カラーでも確認します。単純な実線のアウトラインなら、装飾の影を表示しない環境でも境界を示せます。"
+    ],
+    "ko": [
+      "여러 줄에 걸친 링크 전체 확인하기",
+      "인라인 링크가 두 줄로 나뉠 수 있습니다. 브라우저는 여러 조각을 하나의 불규칙한 외곽선이나 여러 개의 닫힌 모양으로 둘러쌀 수 있습니다. 정확한 경로는 달라질 수 있습니다. 문단을 좁혀 링크의 마지막 단어가 다음 줄로 이동하는 모습을 보세요.",
+      "고리가 링크 위아래 글자를 가로지르면 줄 높이를 늘리거나 오프셋을 줄입니다. 스크롤 영역 가장자리에서 사라지면 내용 주위에 안쪽 여백을 두고 첫 링크와 마지막 링크를 다시 시험합니다.",
+      "글자를 키워 키보드 탐색을 해 보고 가능하면 강제 색상에서도 확인합니다. 단순한 실선 외곽선은 장식용 그림자를 숨기는 환경에서도 경계를 보여 줍니다."
+    ],
+    "th": [
+      "ตรวจเส้นรอบลิงก์ทุกบรรทัด",
+      "ลิงก์อินไลน์อาจขึ้นสองบรรทัด เบราว์เซอร์อาจล้อมทุกส่วนด้วยเส้นเดียวที่รูปทรงไม่สม่ำเสมอหรือวาดหลายรูปปิด เส้นทางจริงอาจต่างกัน ลองลดความกว้างย่อหน้าแล้วดูคำสุดท้ายของลิงก์ย้ายไปอีกบรรทัด",
+      "หากวงพาดทับข้อความเหนือหรือใต้ลิงก์ ให้เพิ่มความสูงบรรทัดหรือลดระยะเลื่อนเส้น หากวงหายที่ขอบพื้นที่เลื่อน ให้เว้นระยะด้านในรอบเนื้อหาแล้วทดสอบลิงก์แรกและสุดท้ายอีกครั้ง",
+      "ลองขยายข้อความแล้วนำทางด้วยแป้นพิมพ์ จากนั้นทดสอบโหมดบังคับสีหากมี เส้นรอบนอกแบบทึบธรรมดายังแสดงขอบเขตในสภาพแวดล้อมที่ซ่อนเงาตกแต่งได้"
+    ],
+    "css": ".notes {\n  max-width: 22ch;\n  line-height: 1.8;\n  padding: 8px;\n}\n.notes a:focus-visible {\n  outline: 2px solid currentColor;\n  outline-offset: 2px;\n}",
+    "html": "<p class=\"notes\">\n  Read the <a href=\"#map\">guide to public transport</a> before arrival.\n</p>\n<h2 id=\"map\">Public transport</h2>"
+  }
+]

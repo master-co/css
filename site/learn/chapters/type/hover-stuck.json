@@ -1,0 +1,116 @@
+[
+  {
+    "id": "sticky-hover",
+    "en": [
+      "Reproduce the lingering label",
+      "Start with the pointer outside the button and the label at zero opacity. The blank space beside the star still belongs to Save. Some touch browsers simulate `:hover` after a tap and keep that match until the next tap. Other browsers may show it briefly or never match it.",
+      "Tap the star, tap a blank part of the page and repeat with the label fully opaque. If the word remains visible throughout the second test, the label no longer depends on the timing of simulated hover. Move through the page with Tab too. Keyboard focus can be another reason the label stays visible."
+    ],
+    "tw": [
+      "重現標籤一直顯示的情況",
+      "先把指標移到按鈕外，將標籤的不透明度設為零。Save 隱藏後仍占著星號旁的空間。部分觸控瀏覽器會在輕觸後模擬 `:hover`，並維持符合狀態直到下一次輕觸。其他瀏覽器可能只短暫顯示，或完全不符合。",
+      "輕觸星號，再輕觸頁面空白處。將標籤設為完全不透明後重試。若第二次測試全程都能看見文字，表示標籤已不再依賴模擬懸停的時機。也用 Tab 在頁面移動，鍵盤焦點也可能讓標籤持續顯示。"
+    ],
+    "cn": [
+      "重现标签一直显示的情况",
+      "先把指针移到按钮外，将标签的不透明度设为零。Save 隐藏后仍占据星号旁的空间。部分触屏浏览器会在轻触后模拟 `:hover`，并保持匹配状态直到下一次轻触。其他浏览器可能只短暂显示，或者完全不匹配。",
+      "轻触星号，再轻触页面空白处。将标签设为完全不透明后重试。如果第二次测试全程都能看见文字，说明标签已不再依赖模拟悬停的时机。也用 Tab 在页面中移动，键盘焦点也可能让标签持续显示。"
+    ],
+    "ja": [
+      "ラベルが残る状態を再現する",
+      "ポインターをボタンの外に置き、ラベルの不透明度をゼロにします。Save が見えなくても星の横には文字の分だけ空白が残ります。タッチ対応ブラウザーの中にはタップ後に `:hover` を再現し、次のタップまで一致したままにするものがあります。短時間だけ出たり、まったく一致しなかったりする場合もあります。",
+      "星をタップし、ページの空白をタップします。ラベルを完全に不透明にして繰り返します。二回目にずっと文字が見えれば、ラベルはホバーを再現するタイミングに依存しなくなっています。Tab でも移動します。キーボードフォーカスでラベルが残ることもあります。"
+    ],
+    "ko": [
+      "레이블이 남는 상태 재현하기",
+      "포인터를 버튼 밖에 두고 레이블의 불투명도를 0으로 정합니다. 별 옆 빈칸은 여전히 Save가 차지합니다. 일부 터치 브라우저는 탭 후 `:hover`를 흉내 내고 다음 탭까지 일치 상태를 유지합니다. 잠깐만 표시하거나 전혀 일치하지 않는 브라우저도 있습니다.",
+      "별을 탭하고 페이지의 빈 곳을 탭한 뒤 레이블을 완전히 불투명하게 해서 반복합니다. 두 번째 시험에서 내내 글자가 보이면 레이블이 더는 호버 시뮬레이션 시점에 의존하지 않습니다. Tab으로도 페이지를 이동합니다. 키보드 포커스 때문에 레이블이 남을 수도 있습니다."
+    ],
+    "th": [
+      "ทำให้เกิดอาการป้ายค้าง",
+      "เริ่มโดยให้ตัวชี้อยู่นอกปุ่มและป้ายมีความทึบศูนย์ ช่องว่างข้างดาวยังเป็นพื้นที่ของ Save เบราว์เซอร์สัมผัสบางตัวจำลอง `:hover` หลังแตะและคงสถานะนั้นจนแตะอีกครั้ง บางตัวอาจแสดงชั่วครู่หรือไม่ตรงเงื่อนไขเลย",
+      "แตะดาวแล้วแตะพื้นที่ว่างของหน้า จากนั้นทำซ้ำโดยให้ป้ายทึบเต็มที่ ถ้าเห็นคำตลอดการทดสอบครั้งที่สองแสดงว่าป้ายไม่ขึ้นกับจังหวะจำลองการชี้อีก ลองกด Tab ไปตามหน้าด้วย เพราะโฟกัสแป้นพิมพ์ก็อาจทำให้ป้ายยังแสดงอยู่ได้"
+    ]
+  },
+  {
+    "id": "capability-test",
+    "keys": [
+      ":hover",
+      "(hover: hover)",
+      "(any-hover: hover)"
+    ],
+    "en": [
+      "Separate a state from a device capability",
+      "This selector describes what the browser currently considers hovered. A simulated match is possible even on a device without convenient hovering.",
+      "This media query asks whether the primary pointing mechanism can hover conveniently. Use it for an extra border or surface change.",
+      "At least one available pointing mechanism can hover. A laptop with a mouse and a touch screen can match while the user is tapping the screen."
+    ],
+    "tw": [
+      "分辨目前狀態與裝置能力",
+      "這個選擇器描述瀏覽器目前認為正在懸停的目標。即使裝置不便懸停，也可能模擬出符合狀態。",
+      "這個媒體查詢會詢問主要指標裝置能否方便地懸停。適合用來增加邊框或底色變化。",
+      "至少有一種可用指標裝置能懸停。配有滑鼠和觸控螢幕的筆電，即使使用者正在輕觸螢幕也可能符合。"
+    ],
+    "cn": [
+      "区分当前状态和设备能力",
+      "这个选择器描述浏览器当前认为处于悬停状态的目标。即使设备不便悬停，也可能模拟出匹配状态。",
+      "这个媒体查询会询问主要指针设备能否方便地悬停。适合用来增加边框或底色变化。",
+      "至少有一种可用指针设备能悬停。配有鼠标和触摸屏的笔记本电脑，即使用户正在轻触屏幕也可能匹配。"
+    ],
+    "ja": [
+      "状態と機器の能力を分ける",
+      "ブラウザーが現在ホバーしていると判断する対象を示すセレクターです。ホバーが難しい機器でも模擬的に一致する場合があります。",
+      "主要なポインティング機器で無理なくホバーできるかを調べるメディアクエリーです。枠線や背景の変化を加えるのに使います。",
+      "利用可能なポインティング機器のうち一つ以上がホバーできます。マウスとタッチ画面のあるノートパソコンでは画面をタップしている間も一致し得ます。"
+    ],
+    "ko": [
+      "현재 상태와 기기 기능 구분하기",
+      "브라우저가 현재 호버 중으로 판단하는 대상을 나타내는 선택자입니다. 호버가 불편한 기기에서도 모의 상태로 일치할 수 있습니다.",
+      "주 포인팅 기기가 편하게 호버할 수 있는지 묻는 미디어 쿼리입니다. 테두리나 바탕 변화를 더할 때 사용합니다.",
+      "사용 가능한 포인팅 기기 중 하나 이상이 호버할 수 있습니다. 마우스와 터치스크린이 있는 노트북에서는 화면을 탭하는 중에도 일치할 수 있습니다."
+    ],
+    "th": [
+      "แยกสถานะออกจากความสามารถของอุปกรณ์",
+      "ซีเล็กเตอร์นี้อธิบายสิ่งที่เบราว์เซอร์ถือว่ากำลังถูกชี้อยู่ แม้อุปกรณ์ที่ชี้ค้างได้ไม่สะดวกก็อาจจำลองสถานะให้ตรงได้",
+      "มีเดียคิวรีนี้ถามว่าอุปกรณ์ชี้หลักชี้ค้างได้สะดวกหรือไม่ ใช้เพื่อเพิ่มการเปลี่ยนสีขอบหรือพื้นผิว",
+      "อุปกรณ์ชี้ที่ใช้งานได้อย่างน้อยหนึ่งชนิดชี้ค้างได้ แล็ปท็อปที่มีเมาส์และจอสัมผัสอาจตรงเงื่อนไขแม้ผู้ใช้กำลังแตะจอ"
+    ],
+    "source": "https://www.w3.org/TR/mediaqueries-4/#mf-interaction"
+  },
+  {
+    "id": "persistent-label",
+    "en": [
+      "Keep the action name visible",
+      "The button always says Save. A darker border responds to hover where appropriate, and the keyboard outline is independent of the media query. No JavaScript needs to guess which input device is active or clear the hover state on a timer.",
+      "For extra information that genuinely needs a separate panel, give it an explicit open and close action. If a floating hint appears on hover or focus, let people move the pointer over it and read at their own pace. When it covers other content, provide a way to dismiss it without moving focus."
+    ],
+    "tw": [
+      "讓動作名稱一直可見",
+      "按鈕永遠顯示 Save。適合懸停的環境會讓邊框變深，鍵盤焦點框則獨立於媒體查詢。不需要用 JavaScript 猜測正在使用哪種輸入裝置，或用計時器清除懸停狀態。",
+      "若額外資訊確實需要獨立面板，請提供明確的開啟與關閉操作。若浮動提示會在懸停或取得焦點時出現，讓人可以把指標移到提示上，按自己的速度閱讀。若提示遮住其他內容，要能在不移動焦點的情況下關閉。"
+    ],
+    "cn": [
+      "让操作名称一直可见",
+      "按钮始终显示 Save。适合悬停的环境会让边框变深，键盘焦点框则独立于媒体查询。无须用 JavaScript 猜测正在使用哪种输入设备，或用计时器清除悬停状态。",
+      "如果额外信息确实需要独立面板，请提供明确的打开与关闭操作。如果浮动提示会在悬停或获得焦点时出现，让人可以把指针移到提示上，按自己的速度阅读。如果提示遮住其他内容，要能在不移动焦点的情况下关闭。"
+    ],
+    "ja": [
+      "操作名を常に見せる",
+      "ボタンには常に Save と表示します。適切な環境だけホバーで枠線を濃くし、キーボードの枠はメディアクエリーの外に置きます。JavaScript で入力機器を推測したり、タイマーでホバー状態を解除したりする必要はありません。",
+      "追加情報に専用パネルが必要なら開閉操作を用意します。ホバーやフォーカスで浮いたヒントを出す場合は、ポインターをその上に移して自分のペースで読めるようにします。他の内容を覆うならフォーカスを移さずに閉じる方法を用意します。"
+    ],
+    "ko": [
+      "동작 이름을 항상 보이게 두기",
+      "버튼에는 항상 Save가 표시됩니다. 적절한 환경에서는 호버 시 테두리가 진해지고 키보드 포커스 외곽선은 미디어 쿼리와 관계없이 표시됩니다. JavaScript로 현재 입력 기기를 추측하거나 타이머로 호버 상태를 지울 필요가 없습니다.",
+      "추가 정보에 별도 패널이 꼭 필요하면 명확한 열기와 닫기 동작을 제공합니다. 호버나 포커스 시 나타나는 도움말은 포인터를 그 위로 옮기고 원하는 속도로 읽을 수 있게 합니다. 다른 내용을 가린다면 포커스를 옮기지 않고 닫을 방법을 제공합니다."
+    ],
+    "th": [
+      "แสดงชื่อคำสั่งไว้เสมอ",
+      "ปุ่มแสดง Save ตลอดเวลา เส้นขอบเข้มขึ้นเมื่อชี้ในสภาพแวดล้อมที่เหมาะ ส่วนเส้นโฟกัสแป้นพิมพ์ไม่ขึ้นกับมีเดียคิวรี ไม่ต้องใช้ JavaScript เดาอุปกรณ์ป้อนข้อมูลหรือตั้งเวลาล้างสถานะการชี้",
+      "หากข้อมูลเสริมจำเป็นต้องมีแผงแยก ให้มีคำสั่งเปิดปิดชัดเจน ถ้าคำแนะนำลอยขึ้นเมื่อชี้หรือโฟกัส ให้เลื่อนตัวชี้ไปบนคำแนะนำและอ่านได้ตามจังหวะของแต่ละคน หากบังเนื้อหาอื่นให้มีวิธีปิดโดยไม่ต้องย้ายโฟกัส"
+    ],
+    "css": ".save {\n  background: #e4efff;\n  color: #174472;\n  border: 2px solid #84a4c5;\n  padding: 10px;\n}\n\n.save:focus-visible {\n  outline: 3px solid #2067bf;\n  outline-offset: 3px;\n}\n\n@media (hover: hover) {\n  .save:hover {\n    border-color: #174472;\n  }\n}",
+    "html": "<button class=\"save\" type=\"button\" tabindex=\"0\">\n  <span aria-hidden=\"true\">★</span> Save\n</button>",
+    "source": "https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html"
+  }
+]

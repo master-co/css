@@ -1,0 +1,104 @@
+[
+  {
+    "id": "keyboard-probe",
+    "en": [
+      "Compare a click with keyboard activation",
+      "Click the middle of Route and then the edge where the blue gradient fades. The layer covers the whole section, so both positions can miss the disclosure even where the surface looks clear. Now focus the summary with the keyboard and press Enter. If Pier 4 appears, the disclosure itself works.",
+      "Temporarily hide the decorative layer in developer tools. A working click after that change points to an overlapping box. If keyboard and pointer activation both fail, inspect the markup and any inactive ancestor before editing the stacking order."
+    ],
+    "tw": [
+      "比較點擊與鍵盤啟用",
+      "點擊 Route 的中央，再點藍色漸層淡出的那一側。圖層覆蓋整個區段，即使看起來透明，這兩個位置都可能點不到展開控制項。接著用鍵盤將焦點移到摘要，按 Enter。若出現 Pier 4，展開功能本身就能運作。",
+      "在開發者工具中暫時隱藏裝飾圖層。若此時能點擊，問題就指向重疊的盒子。若鍵盤和指標操作都失敗，調整堆疊順序之前先檢查標記與停用的祖先元素。"
+    ],
+    "cn": [
+      "比较点击和键盘激活",
+      "点击 Route 的中央，再点蓝色渐变淡出的那一侧。图层覆盖整个区块，即使看起来透明，这两个位置都可能点不到展开控件。接着用键盘将焦点移到摘要，按 Enter。如果出现 Pier 4，展开功能本身就能工作。",
+      "在开发者工具中暂时隐藏装饰层。如果这时能点击，问题就指向重叠的盒子。如果键盘和指针操作都失败，调整层叠顺序之前先检查标记和停用的祖先元素。"
+    ],
+    "ja": [
+      "クリックとキーボード操作を比べる",
+      "Route の中央と青いグラデーションが薄くなる側をクリックします。層が区画全体を覆うので、透明に見える位置でも両方とも開閉部に届かない場合があります。次にキーボードで見出しにフォーカスして Enter を押します。Pier 4 が出るなら開閉機能自体は動いています。",
+      "開発者ツールで装飾の層を一時的に隠します。これでクリックできれば、ボックスの重なりが疑われます。キーボードとポインターが両方とも効かない場合は、重なり順を変える前にマークアップと無効になった祖先を調べます。"
+    ],
+    "ko": [
+      "클릭과 키보드 작동 비교하기",
+      "Route 가운데와 파란 그라데이션이 옅어지는 쪽을 클릭합니다. 레이어가 구역 전체를 덮어서 투명해 보여도 두 위치 모두 펼침 컨트롤에 닿지 않을 수 있습니다. 이번에는 키보드로 요약에 초점을 옮기고 Enter를 누릅니다. Pier 4가 나오면 펼침 기능 자체는 작동합니다.",
+      "개발자 도구에서 장식 레이어를 잠시 숨깁니다. 그 뒤 클릭이 되면 겹치는 상자가 문제일 가능성이 큽니다. 키보드와 포인터 모두 작동하지 않으면 쌓임 순서를 바꾸기 전에 마크업과 비활성 조상을 확인합니다."
+    ],
+    "th": [
+      "เทียบการคลิกกับการใช้แป้นพิมพ์",
+      "คลิกกลาง Route แล้วคลิกฝั่งที่ภาพไล่สีฟ้าจางลง ชั้นนี้คลุมทั้งส่วน ทั้งสองตำแหน่งจึงอาจคลิกไม่ถึงตัวเปิดปิดแม้พื้นจะดูใส จากนั้นใช้แป้นพิมพ์โฟกัสส่วนสรุปแล้วกด Enter ถ้าเห็น Pier 4 แสดงว่าตัวเปิดปิดเองทำงานได้",
+      "ซ่อนชั้นตกแต่งชั่วคราวในเครื่องมือนักพัฒนา ถ้าคลิกได้หลังเปลี่ยน แสดงว่าน่าจะมีกล่องซ้อนทับ ถ้าทั้งแป้นพิมพ์และตัวชี้ใช้ไม่ได้ ให้ตรวจมาร์กอัปและบรรพบุรุษที่ถูกปิดใช้งานก่อนเปลี่ยนลำดับการซ้อน"
+    ]
+  },
+  {
+    "id": "top-element",
+    "en": [
+      "Ask the browser what receives the click",
+      "In a console for the document containing the disclosure, try `document.elementFromPoint(62, 29)` with coordinates inside your own summary. The numbers count CSS pixels from the left and top of the current viewport. A page scroll changes which content lies under those coordinates.",
+      "Check the returned element and its ancestors. A pseudo-element can point you back to its owning element. After you exclude the overlay, repeat the same test. The result should be the `summary` or a child inside it. In an embedded preview, choose the frame’s document and use its local coordinates."
+    ],
+    "tw": [
+      "讓瀏覽器指出接收點擊的元素",
+      "在展開元件所在文件的主控台試試 `document.elementFromPoint(62, 29)`，改用自己摘要範圍內的座標。數字代表從目前檢視區左側與頂端起算的 CSS 像素。捲動頁面後，同一座標下的內容會改變。",
+      "檢查傳回的元素與祖先。若點到偽元素，傳回的可能是產生它的元素。排除覆蓋層後，在原處重測，結果應為 `summary` 或其中的子元素。若是內嵌預覽，選擇框架的文件並使用框架內部的座標。"
+    ],
+    "cn": [
+      "让浏览器指出接收点击的元素",
+      "在展开组件所在文档的控制台试试 `document.elementFromPoint(62, 29)`，换成自己摘要范围内的坐标。数字代表从当前视口左侧和顶部起算的 CSS 像素。滚动页面后，同一坐标下的内容会改变。",
+      "检查返回的元素和祖先。如果点到伪元素，返回的可能是生成它的元素。排除覆盖层后，在原处重测，结果应为 `summary` 或其中的子元素。如果是嵌入预览，选择框架的文档并使用框架内部的坐标。"
+    ],
+    "ja": [
+      "ブラウザーにクリック先を尋ねる",
+      "開閉部のある文書のコンソールで `document.elementFromPoint(62, 29)` を試します。数値は自分の見出し内の座標に替えます。現在のビューポートの左と上から数えた CSS ピクセルです。ページをスクロールすると同じ座標の下にある内容が変わります。",
+      "返された要素と祖先を調べます。擬似要素なら、それを生成した要素が返ることがあります。オーバーレイを対象から外して同じ位置で再確認します。`summary` かその子が返るはずです。埋め込みプレビューではフレームの文書を選び、フレーム内の座標を使います。"
+    ],
+    "ko": [
+      "브라우저에 클릭 대상 묻기",
+      "펼침 요소가 있는 문서의 콘솔에서 `document.elementFromPoint(62, 29)`를 시도합니다. 숫자는 실제 요약 안의 좌표로 바꿉니다. 현재 뷰포트 왼쪽과 위쪽부터 센 CSS 픽셀입니다. 페이지를 스크롤하면 그 좌표 아래의 콘텐츠가 달라집니다.",
+      "반환된 요소와 조상을 확인합니다. 가상 요소라면 그 소유 요소가 단서가 될 수 있습니다. 오버레이를 제외한 후 같은 위치에서 다시 확인합니다. `summary`나 그 안의 자식이 반환되어야 합니다. 삽입된 미리보기에서는 프레임 문서를 선택하고 그 안의 좌표를 씁니다."
+    ],
+    "th": [
+      "ถามเบราว์เซอร์ว่าใครรับคลิก",
+      "ในคอนโซลของเอกสารที่มีตัวเปิดปิด ลอง `document.elementFromPoint(62, 29)` แล้วเปลี่ยนตัวเลขเป็นพิกัดในส่วนสรุปของคุณ หน่วยเป็นพิกเซล CSS จากด้านซ้ายและด้านบนของวิวพอร์ตปัจจุบัน เมื่อเลื่อนหน้า เนื้อหาใต้พิกัดเดิมจะเปลี่ยนไป",
+      "ตรวจองค์ประกอบที่ได้กับบรรพบุรุษ หากเป็นองค์ประกอบเทียมอาจชี้กลับไปยังองค์ประกอบเจ้าของ หลังตัดชั้นซ้อนออกจากเป้าหมายให้ทดสอบที่เดิมอีกครั้ง ควรได้ `summary` หรือองค์ประกอบลูกข้างใน หากเป็นตัวอย่างฝังให้เลือกเอกสารของเฟรมและใช้พิกัดภายในเฟรมนั้น"
+    ],
+    "source": "https://developer.mozilla.org/en-US/docs/Web/API/Document/elementFromPoint"
+  },
+  {
+    "id": "decorative-only",
+    "en": [
+      "Keep the frame in front",
+      "This outline belongs above the route text. Sending it behind the panel with a negative `z-index` risks hiding the artwork behind an opaque background. Keep its placement. Apply `pointer-events: none` only to the decorative frame, or put `pointer-none` on that frame in Master CSS. Open and close the route several times to test the expanded height.",
+      "Use a different policy for a modal backdrop. A click through that surface could activate a button belonging to the page underneath. Keep the dialog’s background inactive and provide a clear way to dismiss the dialog."
+    ],
+    "tw": [
+      "讓裝飾框留在前方",
+      "這個外框應該位於路線文字上方。若用負的 `z-index` 把它送到面板後方，可能會被不透明背景遮住。保留原來的位置，只在裝飾框上設定 `pointer-events: none`。使用 Master CSS 時可改在該框加上 `pointer-none`。反覆展開與收合路線，測試展開後的高度。",
+      "模態對話框的背景遮罩需要不同的處理方式。點擊若能穿透，可能會啟用底下頁面的按鈕。讓對話框後方的頁面維持停用，並提供清楚的關閉方式。"
+    ],
+    "cn": [
+      "让装饰框留在前面",
+      "这个外框应该位于路线文字上方。如果用负的 `z-index` 把它送到面板后面，可能会被不透明背景挡住。保留原来的位置，只在装饰框上设置 `pointer-events: none`。使用 Master CSS 时可以改为给该框添加 `pointer-none`。反复展开和收起路线，测试展开后的高度。",
+      "模态对话框的背景遮罩需要不同的处理方式。点击如果能穿透，可能会激活下面页面的按钮。让对话框后面的页面保持停用，并提供清楚的关闭方式。"
+    ],
+    "ja": [
+      "装飾の枠を手前に残す",
+      "この枠は経路の文字の上に置くものです。負の `z-index` でパネルの裏に送ると、不透明な背景に隠れるおそれがあります。位置は維持して、装飾枠だけに `pointer-events: none` を指定します。Master CSS ではその枠に `pointer-none` を付けます。経路を数回開閉して開いたときの高さも試します。",
+      "モーダルダイアログの背景は別に扱います。ここを通ったクリックが背後のページのボタンを操作してしまう危険があります。背後のページは操作できない状態にし、ダイアログを閉じる方法を明示します。"
+    ],
+    "ko": [
+      "장식 테두리를 앞에 유지하기",
+      "이 테두리는 경로 텍스트 위에 있어야 합니다. 음수 `z-index`로 패널 뒤에 보내면 불투명 배경에 가려질 수 있습니다. 위치를 유지하고 장식 테두리에만 `pointer-events: none`을 적용합니다. Master CSS에서는 이 테두리에 `pointer-none`을 붙입니다. 경로를 여러 번 열고 닫아 펼쳐진 높이에서도 시험합니다.",
+      "모달 대화상자 배경은 다르게 처리합니다. 여기를 통과한 클릭이 뒤쪽 페이지의 버튼을 작동시킬 수 있습니다. 대화상자 뒤 페이지를 비활성 상태로 유지하고 닫는 방법을 명확히 제공합니다."
+    ],
+    "th": [
+      "คงกรอบไว้ด้านหน้า",
+      "กรอบนี้ควรอยู่เหนือข้อความเส้นทาง การใช้ `z-index` ติดลบส่งไปหลังแผงอาจทำให้พื้นทึบบังลวดลาย คงตำแหน่งเดิมและใช้ `pointer-events: none` เฉพาะกรอบตกแต่ง ถ้าใช้ Master CSS ให้ใส่ `pointer-none` ที่กรอบนั้น เปิดปิดเส้นทางหลายครั้งเพื่อทดสอบเมื่อความสูงเพิ่มขึ้น",
+      "ฉากหลังของกล่องโต้ตอบแบบโมดัลต้องจัดการต่างออกไป หากคลิกทะลุอาจสั่งงานปุ่มของหน้าข้างใต้ได้ ปิดการโต้ตอบกับหน้าด้านหลังไว้และให้วิธีปิดกล่องที่ชัดเจน"
+    ],
+    "css": ".route {\n  position: relative;\n  width: 172px;\n  padding: 12px;\n}\n\n.frame {\n  position: absolute;\n  inset: 0;\n  border: 2px solid #5293c2;\n  pointer-events: none;\n}",
+    "html": "<section class=\"route\">\n  <details><summary>Route</summary>Pier 4</details>\n  <div class=\"frame\"></div>\n</section>"
+  }
+]

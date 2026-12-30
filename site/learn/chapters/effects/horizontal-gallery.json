@@ -1,0 +1,185 @@
+[
+  {
+    "id": "card-math",
+    "en": [
+      "Budget for the next card",
+      "At the sample’s maximum width of `320px`, each card takes `74%` of the row, or about `237px`. Add the `8px` gap to find the distance between starts, about `245px`. Around `75px` of the next card remains visible. That slice hints that the row can scroll.",
+      "The zero shrink factor in `flex: 0 0 74%` is what keeps four cards from squeezing into a single view. Before enabling snapping, check that `scrollWidth` exceeds `clientWidth` on the section. If the page scrolls sideways instead, inspect the gallery’s grid or flex parent. A flexible column with a content-based minimum may need `min-inline-size: 0` on the item carrying the gallery."
+    ],
+    "tw": [
+      "替下一張卡片留出空間",
+      "範例達到最大寬度 `320px` 時，每張卡片占整列 `74%`，約 `237px`。加上 `8px` 間距，兩張卡片起點相距約 `245px`。下一張還能露出約 `75px`，提示這一列可以捲動。",
+      "`flex: 0 0 74%` 的縮小係數為零，所以四張卡片不會硬擠進同一個畫面。啟用吸附前，確認區段的 `scrollWidth` 大於 `clientWidth`。若變成整頁左右捲動，檢查圖庫的網格或 flex 父元素。彈性欄位若以內容決定最小寬度，可能需要在承載圖庫的項目上設定 `min-inline-size: 0`。"
+    ],
+    "cn": [
+      "给下一张卡片留出空间",
+      "示例达到最大宽度 `320px` 时，每张卡片占整行 `74%`，约 `237px`。加上 `8px` 间距，两张卡片起点相距约 `245px`。下一张还能露出约 `75px`，提示这一行可以滚动。",
+      "`flex: 0 0 74%` 的收缩系数为零，所以四张卡片不会硬挤进同一个画面。启用吸附前，确认区段的 `scrollWidth` 大于 `clientWidth`。若变成整页左右滚动，检查图库的网格或 flex 父元素。弹性列若以内容决定最小宽度，可能需要在承载图库的项目上设置 `min-inline-size: 0`。"
+    ],
+    "ja": [
+      "次のカードを見せる幅を計算する",
+      "例の最大幅 `320px` では、カード 1 枚が行の `74%`、約 `237px` を占めます。`8px` の間隔を足すと、開始位置の差は約 `245px` です。次のカードが約 `75px` 見えるので、行をスクロールできることが伝わります。",
+      "`flex: 0 0 74%` は縮小係数がゼロなので 4 枚が無理に 1 画面に収まりません。スナップを有効にする前にセクションの `scrollWidth` が `clientWidth` より大きいか確認します。ページ全体が横に動く場合は親のグリッドやフレックスを調べます。列の最小幅が内容で決まる場合、ギャラリーを載せるアイテムに `min-inline-size: 0` が必要なことがあります。"
+    ],
+    "ko": [
+      "다음 카드를 보여 줄 공간 계산하기",
+      "예제의 최대 너비 `320px`에서 카드 한 장은 행의 `74%`인 약 `237px`을 차지합니다. `8px` 간격을 더하면 카드 시작점의 차이는 약 `245px`입니다. 다음 카드가 약 `75px` 보여서 이 행을 스크롤할 수 있다는 단서가 됩니다.",
+      "`flex: 0 0 74%`의 축소 계수가 0이므로 카드 네 장이 한 화면에 억지로 들어가지 않습니다. 스냅을 켜기 전에 섹션의 `scrollWidth`가 `clientWidth`보다 큰지 확인합니다. 페이지 전체가 옆으로 움직이면 갤러리의 그리드나 플렉스 부모를 살핍니다. 가변 열의 최소 너비가 콘텐츠로 결정되면 갤러리를 담은 항목에 `min-inline-size: 0`이 필요할 수 있습니다."
+    ],
+    "th": [
+      "คำนวณพื้นที่ให้เห็นการ์ดใบถัดไป",
+      "เมื่อแถวกว้างเต็มที่ `320px` ตามตัวอย่าง การ์ดแต่ละใบใช้ `74%` ของแถวหรือประมาณ `237px` บวกช่องว่าง `8px` จุดเริ่มการ์ดแต่ละใบจึงห่างกันราว `245px` เห็นใบถัดไปราว `75px` ช่วยบอกว่าแถวนี้เลื่อนได้",
+      "ค่าการหดตัวเป็นศูนย์ใน `flex: 0 0 74%` ทำให้การ์ดสี่ใบไม่ถูกบีบให้พอดีหน้าจอเดียว ก่อนเปิดการสแนป ให้ตรวจว่า `scrollWidth` ของส่วนนี้มากกว่า `clientWidth` ถ้าทั้งหน้าเลื่อนด้านข้างแทน ให้ตรวจองค์ประกอบแม่ที่เป็นกริดหรือเฟล็กซ์ ถ้าขนาดต่ำสุดของคอลัมน์ที่ยืดหยุ่นขึ้นกับเนื้อหา อาจต้องตั้ง `min-inline-size: 0` ที่รายการซึ่งครอบแกลเลอรี"
+    ],
+    "source": "https://drafts.csswg.org/css-flexbox-1/#min-size-auto"
+  },
+  {
+    "id": "settling",
+    "keys": [
+      "none",
+      "x proximity",
+      "x mandatory"
+    ],
+    "en": [
+      "Decide how a swipe ends",
+      "Leave scrolling unconstrained for a continuous image or a wide diagram where any intermediate position can matter.",
+      "Offer nearby alignment for product cards with long descriptions. The browser chooses how close is close enough, so test the feel on the devices you support.",
+      "Apply `(scroll-snap-type:x_mandatory)` to the scrolling section for a sequence of distinct panels. Each card supplies a position with `scroll-snap-align: start`. A fast swipe can skip several cards. Use `scroll-snap-stop: always` on a card when directional scrolling needs to stop there, and test whether it makes long rows tedious."
+    ],
+    "tw": [
+      "決定滑動後怎麼停",
+      "連續圖像或大型圖表可能需要停在任何中間位置，讓讀者自由捲動。",
+      "商品卡片若有長篇說明，可讓它在接近時對齊。多近才算接近由瀏覽器判斷，請在支援的裝置實際試滑。",
+      "一連串獨立面板可把 `(scroll-snap-type:x_mandatory)` 加在捲動區段。各卡片用 `scroll-snap-align: start` 提供停靠點。快速滑動可能一次越過好幾張。若沿特定方向捲動時必須在某張停下，就在那張設定 `scroll-snap-stop: always`，並確認長列是否變得難以瀏覽。"
+    ],
+    "cn": [
+      "决定滑动后怎么停",
+      "连续图像或大型图表可能需要停在任意中间位置，让读者自由滚动。",
+      "商品卡片若有长篇说明，可让它在接近时对齐。多近才算接近由浏览器判断，请在支持的设备上实际试滑。",
+      "一系列独立面板可以把 `(scroll-snap-type:x_mandatory)` 加在滚动区域。每张卡片用 `scroll-snap-align: start` 提供停靠点。快速滑动可能一次越过好几张。若沿特定方向滚动时必须在某张停下，就在那张设置 `scroll-snap-stop: always`，并确认长列表是否变得难以浏览。"
+    ],
+    "ja": [
+      "スワイプの止まり方を選ぶ",
+      "連続した画像や幅の広い図では、途中のどの位置にも意味があるため自由にスクロールできるようにします。",
+      "長い説明がある商品カードでは、近くまで来たときの位置合わせに使えます。近いと判断する距離はブラウザーが決めるので、対象端末で操作感を試します。",
+      "独立したパネルの並びなら、スクロールするセクションに `(scroll-snap-type:x_mandatory)` を付けます。各カードが `scroll-snap-align: start` で停止位置を提供します。速くスワイプすると数枚飛ばせます。方向を指定したスクロールで特定のカードに必ず止める必要があれば、そのカードに `scroll-snap-stop: always` を指定し、長い列で操作が煩雑にならないか試します。"
+    ],
+    "ko": [
+      "쓸어 넘긴 뒤 멈추는 방식 정하기",
+      "연속 사진이나 넓은 도표처럼 중간의 어느 위치든 중요할 수 있다면 자유롭게 스크롤하도록 둡니다.",
+      "설명이 긴 상품 카드에는 가까워졌을 때만 맞추는 방법을 씁니다. 충분히 가까운지는 브라우저가 판단하므로 지원 기기에서 직접 조작감을 확인합니다.",
+      "독립된 패널이 이어지면 스크롤 섹션에 `(scroll-snap-type:x_mandatory)`를 붙입니다. 각 카드는 `scroll-snap-align: start`로 정지 위치를 제공합니다. 빠르게 넘기면 여러 장을 건너뛸 수 있습니다. 방향이 정해진 스크롤에서 특정 카드를 꼭 거쳐야 하면 그 카드에 `scroll-snap-stop: always`를 설정하고 긴 행을 볼 때 불편하지 않은지 확인합니다."
+    ],
+    "th": [
+      "เลือกว่าจะหยุดอย่างไรเมื่อปัด",
+      "รูปที่ต่อเนื่องกันหรือแผนภาพกว้างอาจต้องดูตรงกลางตำแหน่งใดก็ได้ จึงควรปล่อยให้เลื่อนอย่างอิสระ",
+      "ให้การ์ดสินค้าที่มีคำอธิบายยาวจัดแนวเมื่ออยู่ใกล้จุดหยุด เบราว์เซอร์กำหนดเองว่าใกล้แค่ไหนจึงพอ ควรลองปัดจริงบนอุปกรณ์ที่รองรับ",
+      "สำหรับชุดแผงที่แยกกันชัดเจน ให้ใส่ `(scroll-snap-type:x_mandatory)` ที่ส่วนที่เลื่อน การ์ดแต่ละใบกำหนดจุดหยุดด้วย `scroll-snap-align: start` การปัดเร็วอาจข้ามหลายใบ ถ้าต้องหยุดที่การ์ดบางใบเมื่อเลื่อนตามทิศทาง ให้ใส่ `scroll-snap-stop: always` ที่ใบนั้นแล้วลองดูว่าทำให้ดูแถวยาว ๆ ลำบากหรือไม่"
+    ],
+    "source": "https://drafts.csswg.org/css-scroll-snap-1/#scroll-snap-stop"
+  },
+  {
+    "id": "inset-cards",
+    "en": [
+      "Keep a consistent inset",
+      "For an itinerary, a list keeps the stops in reading order even if the row turns into a vertical list for print. Give the scroller a name and make the list items the snap targets. If an item contains a link, give the focus outline enough space on all sides.",
+      "Use actual padding to inset the first card, then reserve the same distance with `scroll-padding-inline` to align later cards. The second declaration describes the preferred viewing area and adds no empty pixels of its own. Limit the card width on large screens and let text wrap on small ones. If you add images, provide their dimensions up front to reduce position changes during loading."
+    ],
+    "tw": [
+      "每張卡片保留相同內縮",
+      "行程表用清單排出各站。即使列印時改成垂直清單，閱讀順序也會保留。替捲動區命名，讓清單項目成為吸附目標。若項目中有連結，四周要留足焦點外框需要的空間。",
+      "用真正的內距讓第一張卡片內縮，再用 `scroll-padding-inline` 預留相同距離，讓後續卡片對齊。後者描述理想的觀看區域，本身不會新增空白。大螢幕限制卡片寬度，小螢幕讓文字換行。加入圖片時先提供尺寸，減少載入過程的位置變化。"
+    ],
+    "cn": [
+      "每张卡片保留相同的内缩",
+      "行程表用列表排出各站。即使打印时改成垂直列表，阅读顺序也会保留。为滚动区命名，让列表项成为吸附目标。若项目中有链接，四周要留足焦点轮廓需要的空间。",
+      "用真正的内边距让第一张卡片内缩，再用 `scroll-padding-inline` 预留相同距离，让后续卡片对齐。后者描述理想的查看区域，本身不会添加空白。大屏幕限制卡片宽度，小屏幕让文字换行。添加图片时先提供尺寸，减少加载过程中的位置变化。"
+    ],
+    "ja": [
+      "一定の余白を保つ",
+      "旅程の各地点をリストにすると、印刷時に縦並びに変えても読む順序が保たれます。スクロール領域に名前を付け、リスト項目をスナップ対象にします。リンクを含む項目にはフォーカス枠が収まる余白を四方に取ります。",
+      "最初のカードをパディングで内側に寄せ、`scroll-padding-inline` で同じ距離を予約して後続のカードを揃えます。後者は見せたい領域を定義するもので、それ自体に空白を増やす効果はありません。広い画面ではカード幅に上限を設け、狭い画面では文字を折り返します。画像を加える場合は先に寸法を指定し、読み込み中の位置ずれを減らします。"
+    ],
+    "ko": [
+      "카드마다 일정한 여백 유지하기",
+      "여행 일정의 각 장소를 목록으로 만들면 인쇄할 때 세로 목록으로 바꿔도 읽는 순서가 유지됩니다. 스크롤 영역에 이름을 붙이고 목록 항목을 스냅 대상으로 삼습니다. 항목에 링크가 있으면 포커스 윤곽선이 들어갈 공간을 사방에 확보합니다.",
+      "실제 패딩으로 첫 카드를 들여놓고 `scroll-padding-inline`으로 같은 거리를 확보해 다음 카드들을 맞춥니다. 후자는 보여 줄 영역을 지정하며 자체적으로 빈 공간을 늘리지 않습니다. 큰 화면에서는 카드 너비에 상한을 두고 작은 화면에서는 글을 줄바꿈합니다. 이미지를 추가할 때 미리 치수를 지정해 로딩 중 위치 변화를 줄입니다."
+    ],
+    "th": [
+      "รักษาระยะร่นให้เท่ากันทุกใบ",
+      "ใช้รายการแสดงจุดแวะในแผนการเดินทางเพื่อรักษาลำดับการอ่านแม้เปลี่ยนเป็นรายการแนวตั้งตอนพิมพ์ ตั้งชื่อให้ส่วนที่เลื่อนและใช้รายการแต่ละข้อเป็นเป้าหมายสแนป ถ้ามีลิงก์ในรายการ ให้เผื่อพื้นที่สำหรับเส้นโฟกัสรอบด้าน",
+      "ใช้แพดดิงจริงเพื่อร่นการ์ดใบแรกเข้ามา แล้วใช้ `scroll-padding-inline` จองระยะเท่ากันเพื่อจัดแนวการ์ดใบถัดไป ค่าหลังบอกพื้นที่ที่ต้องการให้เห็นและไม่เพิ่มช่องว่างด้วยตัวเอง จำกัดความกว้างการ์ดบนจอใหญ่และให้ข้อความตัดบรรทัดบนจอเล็ก ถ้าเพิ่มรูปภาพให้ระบุขนาดไว้ล่วงหน้าเพื่อลดการขยับตำแหน่งระหว่างโหลด"
+    ],
+    "css": ".stops {\n  display: flex;\n  gap: .75rem;\n  padding: 1rem;\n  overflow-x: auto;\n  scroll-padding-inline: 1rem;\n  scroll-snap-type: x mandatory;\n  list-style-position: inside;\n}\n.stops li {\n  flex: 0 0 min(78%, 18rem);\n  min-inline-size: 0;\n  box-sizing: border-box;\n  padding: 1rem;\n  border: 1px solid;\n  overflow-wrap: anywhere;\n  scroll-snap-align: start;\n}\n@media print {\n  .stops {\n    display: block;\n    overflow: visible;\n  }\n}",
+    "html": "<ol class=\"stops\" tabindex=\"0\" aria-label=\"Itinerary\" lang=\"en\">\n  <li>09:30 Station</li>\n  <li>10:15 River market</li>\n  <li>11:30 Glass museum</li>\n  <li>13:00 Lunch</li>\n</ol>",
+    "source": "https://drafts.csswg.org/css-scroll-snap-1/#scroll-padding"
+  },
+  {
+    "id": "last-position",
+    "en": [
+      "Why the last card stops short",
+      "Return to the numbered gallery at its maximum width. The four cards and three gaps fill roughly `971px`. Subtract the `320px` viewing width. The largest scroll offset is about `651px`, but the last card starts around `734px`. Aligning that start to the left would need `83px` more room after the card. The browser takes the closest reachable position, leaving the last edge flush with the right side.",
+      "If every card must reach the same left guide, add real trailing space that covers the shortfall. Recalculate it from the current viewing width minus one card’s width. When testing, temporarily disable snapping and drag to the end. An unreachable guide remains unreachable even with the strictest snap rule."
+    ],
+    "tw": [
+      "最後一張為何停不到起點",
+      "回到上方有編號的圖庫。寬度達到上限時，四張卡片和三段間距共約 `971px`。扣掉 `320px` 的可視寬度，最大捲動偏移量約 `651px`，但最後一張起點約在 `734px`。若要把起點對齊左側，卡片後方還需要約 `83px`。瀏覽器會選最接近且能到達的位置，讓最後的邊緣貼齊右側。",
+      "若每一張都必須抵達同一條左側基準線，請補足實際尾端空間。用目前可視寬度減掉一張卡片的寬度重新計算。測試時暫時停用吸附再拖到底。若這樣還到不了基準線，再嚴格的吸附規則也無法讓它抵達。"
+    ],
+    "cn": [
+      "最后一张为什么停不到起点",
+      "回到上方带编号的图库。宽度达到上限时，四张卡片和三段间距共约 `971px`。扣掉 `320px` 的可视宽度，最大滚动偏移量约 `651px`，但最后一张起点约在 `734px`。若要把起点对齐左侧，卡片后方还需要约 `83px`。浏览器会选择最接近且能到达的位置，让最后的边缘贴齐右侧。",
+      "若每一张都必须抵达同一条左侧基准线，请补足实际尾端空间。用当前可视宽度减掉一张卡片的宽度重新计算。测试时暂时停用吸附再拖到底。若这样还到不了基准线，再严格的吸附规则也无法让它抵达。"
+    ],
+    "ja": [
+      "最後のカードが手前で止まる理由",
+      "最初の番号付きカードの例に戻ります。最大幅のとき、4 枚のカードと 3 か所の間隔を合計すると約 `971px` です。表示幅 `320px` を引くと最大スクロール量は約 `651px` ですが、最後のカードの開始位置は約 `734px` です。そこを左端に合わせるにはカードの後ろにあと約 `83px` 必要です。ブラウザーは到達できる最も近い位置を選ぶため、最後の辺が右端に揃います。",
+      "すべてのカードを左の同じ線に合わせる必要があれば、不足分を実際の末尾の余白で補います。その時点の表示幅からカード 1 枚の幅を引いて計算し直します。試すときはスナップを一時的に切って端までドラッグします。それで届かない線には最も厳しいスナップ設定でも届きません。"
+    ],
+    "ko": [
+      "마지막 카드가 일찍 멈추는 이유",
+      "번호가 있는 첫 갤러리로 돌아갑니다. 최대 너비에서 카드 네 장과 간격 세 곳을 합하면 약 `971px`입니다. 보이는 너비 `320px`을 빼면 최대 스크롤 거리는 약 `651px`이지만 마지막 카드는 약 `734px`에서 시작합니다. 시작점을 왼쪽에 맞추려면 카드 뒤에 약 `83px`이 더 필요합니다. 브라우저는 도달 가능한 가장 가까운 위치에서 멈추므로 끝 변이 오른쪽에 붙습니다.",
+      "모든 카드를 왼쪽의 같은 선에 맞춰야 한다면 끝에 부족한 만큼 실제 공간을 더합니다. 현재 보이는 너비에서 카드 한 장의 너비를 빼서 다시 계산합니다. 시험할 때는 스냅을 잠시 끄고 끝까지 끌어 보세요. 그래도 닿지 않는 선은 가장 엄격한 스냅 설정으로도 닿을 수 없습니다."
+    ],
+    "th": [
+      "ทำไมการ์ดใบสุดท้ายหยุดก่อนถึงแนว",
+      "กลับไปดูแกลเลอรีที่มีเลขกำกับด้านบน เมื่อขยายจนกว้างที่สุด การ์ดสี่ใบกับช่องว่างสามช่วงกว้างรวมประมาณ `971px` หักความกว้างที่มองเห็น `320px` แล้วเลื่อนได้ไกลสุดประมาณ `651px` แต่การ์ดใบสุดท้ายเริ่มที่ราว `734px` ถ้าจะให้จุดเริ่มชิดซ้ายต้องมีที่ว่างหลังการ์ดอีกประมาณ `83px` เบราว์เซอร์จึงเลือกตำแหน่งใกล้ที่สุดที่ไปถึงได้ ทำให้ขอบสุดท้ายชิดขวา",
+      "ถ้าการ์ดทุกใบต้องไปถึงแนวซ้ายเดียวกัน ให้เพิ่มพื้นที่จริงต่อท้ายเท่าที่ขาด คำนวณใหม่จากความกว้างที่มองเห็นในขณะนั้นลบความกว้างการ์ดหนึ่งใบ เวลาทดสอบให้ปิดการสแนปชั่วคราวแล้วลากจนสุด ถ้ายังไปไม่ถึงแนว แม้ใช้กฎสแนปที่เข้มงวดที่สุดก็ไปไม่ถึง"
+    ],
+    "source": "https://drafts.csswg.org/css-scroll-snap-1/#unreachable"
+  },
+  {
+    "id": "input-methods",
+    "en": [
+      "Test a full trip in both directions",
+      "Focus the row with Tab and try the horizontal arrow keys in both directions. If it contains links, Tab through them separately. The active link and its outline should be visible after each scroll. Keep the browser’s scrollbar available for people who cannot swipe.",
+      "Test at enlarged text sizes and with the longest translation. Make sure no unsnapped content sits between distant targets. Try a vertical gesture over the gallery and check that the rest of the page still scrolls. For right-to-left pages, compare the logical start edges of the card and the frame. A test that assumes a positive `scrollLeft` can fail even when the card is aligned correctly."
+    ],
+    "tw": [
+      "測試各種操作的來回路徑",
+      "用 Tab 讓整列取得焦點，試著按左右方向鍵來回移動。若含有連結，再用 Tab 逐一走過。每次捲動後，取得焦點的連結和外框都應看得見。保留瀏覽器的捲軸，讓無法滑動的人也能操作。",
+      "放大文字並使用最長的譯文測試。確認相距很遠的目標之間沒有缺少吸附點的內容。在圖庫上垂直滑動，看看頁面其他部分是否仍能捲動。從右至左的頁面請比較卡片與外框的邏輯起始邊。即使卡片對齊正確，假設 `scrollLeft` 必為正數的測試仍可能失敗。"
+    ],
+    "cn": [
+      "测试各种操作的往返路径",
+      "用 Tab 让整行获得焦点，试着按左右方向键来回移动。若包含链接，再用 Tab 逐一走过。每次滚动后，获得焦点的链接和轮廓都应可见。保留浏览器的滚动条，让无法滑动的人也能操作。",
+      "放大文字并使用最长的译文测试。确认相距很远的目标之间没有缺少吸附点的内容。在图库上垂直滑动，看看页面其他部分是否仍能滚动。从右到左的页面请比较卡片与外框的逻辑起始边。即使卡片对齐正确，假设 `scrollLeft` 必为正数的测试仍可能失败。"
+    ],
+    "ja": [
+      "両方向の移動を一通り試す",
+      "Tab で行にフォーカスし、左右の矢印キーで往復します。リンクがあれば別途 Tab で順番にたどります。各スクロール後にフォーカス中のリンクと枠が見えることを確かめます。スワイプできない人のためブラウザーのスクロールバーも残します。",
+      "文字を拡大し、最も長い翻訳でも試します。離れたスナップ対象の間にスナップできない内容がないか確認します。ギャラリー上で縦にスワイプし、ページ全体が引き続きスクロールできるか試します。右から左に書くページではカードと枠の論理的な開始辺を比較します。位置が正しくても `scrollLeft` が正になると仮定したテストは失敗することがあります。"
+    ],
+    "ko": [
+      "양쪽 방향으로 끝까지 시험하기",
+      "Tab으로 행에 포커스를 두고 좌우 방향키로 오갑니다. 링크가 있다면 따로 Tab으로 하나씩 이동합니다. 스크롤할 때마다 포커스를 받은 링크와 윤곽선이 보여야 합니다. 쓸어 넘기기 어려운 사람을 위해 브라우저 스크롤바를 남겨 둡니다.",
+      "글자를 키우고 가장 긴 번역으로 시험합니다. 멀리 떨어진 대상 사이에 스냅되지 않는 콘텐츠가 없는지 확인합니다. 갤러리 위에서 세로로 쓸어 페이지 전체가 계속 스크롤되는지 확인합니다. 오른쪽에서 왼쪽으로 쓰는 페이지에서는 카드와 프레임의 논리적 시작 변을 비교합니다. 정렬이 정확해도 `scrollLeft`가 양수라고 가정한 테스트는 실패할 수 있습니다."
+    ],
+    "th": [
+      "ทดสอบทั้งไปและกลับให้ครบ",
+      "กด Tab ไปที่แถวแล้วลองใช้ปุ่มลูกศรซ้ายขวาทั้งสองทิศ หากมีลิงก์ ให้ลองกด Tab ผ่านทีละลิงก์ด้วย หลังเลื่อนแต่ละครั้งควรเห็นทั้งลิงก์ที่มีโฟกัสและเส้นรอบลิงก์ เก็บแถบเลื่อนของเบราว์เซอร์ไว้สำหรับคนที่ปัดหน้าจอไม่ได้",
+      "ทดสอบเมื่อขยายข้อความและใช้คำแปลที่ยาวที่สุด ตรวจว่าไม่มีเนื้อหาที่ไม่มีจุดสแนปอยู่ระหว่างเป้าหมายที่ห่างกันมาก ลองปัดแนวตั้งบนแกลเลอรีแล้วตรวจว่าส่วนอื่นของหน้ายังเลื่อนได้ สำหรับหน้าที่เขียนจากขวาไปซ้าย ให้เทียบขอบเริ่มตามทิศการเขียนของการ์ดกับกรอบ การทดสอบที่คาดว่า `scrollLeft` ต้องเป็นบวกอาจไม่ผ่านแม้การ์ดจะตรงแนวแล้ว"
+    ],
+    "source": "https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollLeft"
+  }
+]

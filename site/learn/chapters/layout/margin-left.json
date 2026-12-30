@@ -1,0 +1,114 @@
+[
+  {
+    "id": "after-flexing",
+    "en": [
+      "How far does the action move?",
+      "The preview’s two flex bases are `64px` and `32px`. Each item also has `12px` of horizontal padding in total. With no growth, the items occupy `120px` of the `200px` row together. An automatic margin on B’s left receives the remaining `80px`. B now begins `156px` from the left edge.",
+      "Add `gap: 12px` to the row. B stays in the same place. The gutter takes some of the spare room, reducing the automatic margin to `68px`. Use the gutter to preserve a minimum separation when the toolbar narrows."
+    ],
+    "tw": [
+      "操作項目移動了多遠？",
+      "預覽中兩個彈性項目的基準尺寸是 `64px` 與 `32px`，每個項目的水平內距合計還有 `12px`。兩者都不會增長，因此在寬 `200px` 的一列中合計佔 `120px`。B 的左外距設為自動，會取得剩下的 `80px`，所以 B 的起點距離左緣 `156px`。",
+      "在整列加上 `gap: 12px`，B 還在原位。間距先使用一部分剩餘空間，自動外距就降為 `68px`。可以利用間距在工具列變窄時保留基本距離。"
+    ],
+    "cn": [
+      "操作项移动了多远？",
+      "预览中两个弹性项目的基准尺寸是 `64px` 与 `32px`，每个项目的水平内边距合计还有 `12px`。两者都不会增长，因此在宽 `200px` 的一行中合计占 `120px`。B 的左外边距设为自动，会取得余下的 `80px`，所以 B 的起点距离左缘 `156px`。",
+      "在整行添加 `gap: 12px`，B 仍在原位。间隙先使用一部分剩余空间，自动外边距就降为 `68px`。可以利用间隙在工具栏变窄时保留基本距离。"
+    ],
+    "ja": [
+      "操作部品はどれだけ移動するか",
+      "プレビューのフレックス基準サイズは `64px` と `32px` です。各項目にはさらに左右合計 `12px` のパディングがあります。どちらも拡大せず、幅 `200px` の行で計 `120px` を使います。B の左マージンが自動なら残りの `80px` を受け取り、B は左端から `156px` の位置で始まります。",
+      "行に `gap: 12px` を加えても B は動きません。溝が余りの一部を使うので自動マージンは `68px` に減ります。ツールバーが狭くても最小限の間隔を残すには溝を使います。"
+    ],
+    "ko": [
+      "작업 항목이 이동하는 거리",
+      "미리보기의 두 플렉스 기준 크기는 `64px`과 `32px`입니다. 각 항목에는 가로 안쪽 여백이 총 `12px` 더 있습니다. 둘 다 늘어나지 않으므로 너비 `200px`인 행에서 합계 `120px`을 씁니다. B의 왼쪽 자동 바깥 여백이 남은 `80px`을 받아 B는 왼쪽 끝에서 `156px` 떨어진 곳에서 시작합니다.",
+      "행에 `gap: 12px`을 추가해도 B는 같은 위치입니다. 간격이 남은 공간 일부를 써서 자동 바깥 여백은 `68px`로 줄어듭니다. 도구 모음이 좁아져도 최소한의 간격을 유지하려면 이 속성을 사용합니다."
+    ],
+    "th": [
+      "รายการเลื่อนไปไกลเท่าใด",
+      "ขนาดฐานเฟล็กซ์ในตัวอย่างคือ `64px` และ `32px` แต่ละรายการมีระยะขอบในแนวนอนรวมอีก `12px` ทั้งคู่ไม่ขยาย จึงใช้พื้นที่รวม `120px` ในแถวกว้าง `200px` ระยะขอบนอกซ้ายอัตโนมัติของ B ได้พื้นที่ที่เหลือ `80px` ทำให้ B เริ่มห่างขอบซ้าย `156px`",
+      "เพิ่ม `gap: 12px` ที่แถว B จะยังอยู่ที่เดิม ช่องคั่นใช้พื้นที่ส่วนหนึ่งไป ระยะขอบนอกอัตโนมัติจึงลดเหลือ `68px` ใช้ช่องคั่นเพื่อรักษาระยะขั้นต่ำเมื่อแถบเครื่องมือแคบลง"
+    ]
+  },
+  {
+    "id": "auto-or-fixed",
+    "keys": [
+      "0",
+      "20px",
+      "auto"
+    ],
+    "en": [
+      "Automatic or fixed?",
+      "Keep B adjacent to A when the row has no gap. This does not remove any padding around the text.",
+      "Reserve exactly this distance on the left. In the original frame, B now begins at `96px` and the remaining `60px` stays at the end of the row.",
+      "Give B the class `ml-auto` to take the positive remainder. An extra automatic margin on A’s right would share that remainder with B’s left margin."
+    ],
+    "tw": [
+      "自動還是固定？",
+      "若整列沒有間距，B 會緊鄰 A。文字周圍的內距仍然保留。",
+      "在左側保留這段固定距離。在原本的外框中，B 會從 `96px` 的位置開始，行末留下其餘的 `60px`。",
+      "給 B 套用 `ml-auto`，讓左外距取得正的剩餘空間。若再將 A 的右外距設為自動，就會與 B 的左外距平分剩餘空間。"
+    ],
+    "cn": [
+      "自动还是固定？",
+      "若整行没有间隙，B 会紧邻 A。文字周围的内边距仍然保留。",
+      "在左侧保留这段固定距离。在原来的外框中，B 会从 `96px` 的位置开始，行尾留下其余的 `60px`。",
+      "给 B 应用 `ml-auto`，让左外边距取得正的剩余空间。若再将 A 的右外边距设为自动，就会与 B 的左外边距平分剩余空间。"
+    ],
+    "ja": [
+      "自動か固定か",
+      "行に溝がなければ B は A の隣に付きます。文字の周りのパディングは残ります。",
+      "左にこの距離を確保します。元の枠では B が `96px` の位置から始まり、残りの `60px` が行末に残ります。",
+      "B に `ml-auto` を付けて正の余りを受け取ります。A の右マージンも自動にすると B の左マージンと余りを分け合います。"
+    ],
+    "ko": [
+      "자동값과 고정값 선택하기",
+      "행에 간격이 없다면 B가 A 바로 옆에 놓입니다. 문자 주변의 안쪽 여백은 유지됩니다.",
+      "왼쪽에 이 거리만큼 확보합니다. 원래 틀에서 B는 `96px` 지점에서 시작하고 나머지 `60px`은 행 끝에 남습니다.",
+      "B에 `ml-auto`를 적용해 남은 공간이 있으면 모두 차지합니다. A의 오른쪽 바깥 여백도 자동으로 지정하면 B 왼쪽 여백과 남는 공간을 나눕니다."
+    ],
+    "th": [
+      "เลือกอัตโนมัติหรือคงที่",
+      "ให้ B อยู่ติดกับ A เมื่อแถวไม่มีช่องคั่น ระยะขอบในรอบข้อความยังคงอยู่",
+      "เว้นด้านซ้ายตามระยะนี้ ในกรอบเดิม B จะเริ่มที่ `96px` และเหลือ `60px` ไว้ท้ายแถว",
+      "ใส่ `ml-auto` ที่ B เพื่อรับพื้นที่ส่วนที่เหลือเป็นบวก หากระยะขอบนอกขวาของ A เป็นอัตโนมัติด้วย ทั้งสองด้านจะแบ่งพื้นที่ที่เหลือกัน"
+    ]
+  },
+  {
+    "id": "physical-or-logical",
+    "en": [
+      "Test the toolbar in both directions",
+      "Switch the original row to `dir=\"rtl\"`. A starts from the right, with B just to its left. The automatic margin is still physically on B’s left, now at the outside of the pair. It cannot open a gap between the two items there.",
+      "Keep a physical margin for a control that must clear a fixed left-hand rail. To separate the final action from earlier controls in either reading direction, use `margin-inline-start: auto` on B. Test again with only that logical rule active."
+    ],
+    "tw": [
+      "測試工具列的兩種方向",
+      "將原本的列改為 `dir=\"rtl\"`。A 從右邊開始，B 緊接在它左邊。自動外距仍然在 B 的實體左側，現在位於兩個項目的外面，無法在兩者之間拉開距離。",
+      "若控制項必須避開固定在左邊的側欄，請保留實體外距。若要讓最後一個操作項目在兩種閱讀方向下都和前面的控制項分開，可在 B 上使用 `margin-inline-start: auto`。只保留這條邏輯規則，再測試一次。"
+    ],
+    "cn": [
+      "测试工具栏的两个方向",
+      "将原来的行改为 `dir=\"rtl\"`。A 从右边开始，B 紧接在它左边。自动外边距仍然在 B 的物理左侧，现在位于两个项目的外面，无法在两者之间拉开距离。",
+      "若控件必须避开固定在左边的侧栏，请保留物理外边距。若要让最后一个操作项在两种阅读方向下都和前面的控件分开，可在 B 上使用 `margin-inline-start: auto`。只保留这条逻辑规则，再测试一次。"
+    ],
+    "ja": [
+      "ツールバーを両方向で試す",
+      "元の行を `dir=\"rtl\"` にします。A は右から始まり、B はそのすぐ左です。自動マージンは物理的には B の左側に残ります。今度は 2 つの外側なので間には空きができません。",
+      "左側に固定されたサイドバーを避ける操作部品には物理的なマージンを使います。どちらの読む方向でも最後の操作だけを前の項目から離したいなら、B に `margin-inline-start: auto` を使います。この論理的な指定だけを残して再度試します。"
+    ],
+    "ko": [
+      "도구 모음 양방향으로 테스트하기",
+      "원래 행을 `dir=\"rtl\"`로 바꿉니다. A는 오른쪽에서 시작하고 B는 바로 왼쪽에 놓입니다. 자동 바깥 여백은 여전히 B의 물리적인 왼쪽입니다. 이제 두 항목 바깥에 있으므로 사이를 벌릴 수 없습니다.",
+      "왼쪽에 고정된 사이드바를 피해야 하는 컨트롤에는 물리적인 바깥 여백을 유지합니다. 두 읽기 방향에서 모두 마지막 작업을 앞선 컨트롤과 분리하려면 B에 `margin-inline-start: auto`를 씁니다. 이 논리적 규칙만 남기고 다시 테스트하세요."
+    ],
+    "th": [
+      "ทดสอบแถบเครื่องมือทั้งสองทิศ",
+      "สลับแถวเดิมเป็น `dir=\"rtl\"` A เริ่มทางขวาและ B อยู่ติดกันทางซ้าย ระยะขอบนอกอัตโนมัติยังอยู่ทางซ้ายทางกายภาพของ B ซึ่งตอนนี้เป็นด้านนอกของทั้งคู่ จึงไม่สร้างช่องว่างระหว่างสองรายการ",
+      "ใช้ระยะขอบนอกทางกายภาพสำหรับตัวควบคุมที่ต้องเว้นจากแถบที่ตรึงไว้ทางซ้าย หากต้องการแยกปุ่มสุดท้ายออกจากปุ่มก่อนหน้าในทั้งสองทิศการอ่าน ให้ใช้ `margin-inline-start: auto` ที่ B แล้วทดสอบอีกครั้งโดยคงไว้เฉพาะกฎเชิงตรรกะนี้"
+    ],
+    "css": ".tools {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}\n.tools button { margin-inline-start: auto; }",
+    "html": "<div class=\"tools\" dir=\"rtl\">\n  <span>A</span>\n  <button type=\"button\">B</button>\n</div>"
+  }
+]

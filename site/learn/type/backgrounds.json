@@ -9,41 +9,41 @@
     "before": "#173452",
     "after": "linear-gradient(120deg,#14436c,#18534f) #173452",
     "classes": "(background:linear-gradient(120deg,#14436c,#18534f)_#173452)",
-    "html": "<div class=\"sample\">Island pass</div>",
-    "css": "div { color:white; padding:24px; border-radius:12px; font-weight:700; }",
+    "html": "<section><div class=\"sample\">Island pass</div></section>",
+    "css": "section { background:#70465f; padding:12px; border-radius:20px; } div { color:white; padding:24px; border-radius:12px; font-weight:700; }",
     "related": [
       "background-image",
       "background-color"
     ],
     "en": [
-      "Set a background image and a solid base in one shorthand. The color belongs to the final layer and sits below all the images.",
-      "Switch the pass from solid blue to the angled gradient. The base remains underneath the opaque image.",
+      "The `background` shorthand sets the images, base color, size, position, repetition, attachment and painting boundaries of a box. The color belongs to the final layer and sits below all the images.",
+      "Switch the pass from solid blue to the angled gradient. The base remains underneath the opaque image. Choose `none` to reveal the purple backing behind the pass.",
       "A subsequent background declaration resets omitted layers. Change background-color alone to preserve an existing image."
     ],
     "tw": [
-      "用簡寫一次指定背景圖片與底色。顏色只能寫在最後一層，繪製在所有圖片下方。",
-      "把通行證的純藍色切換成斜向漸層。底色仍在不透明的圖片下方。",
+      "`background` 簡寫設定盒子的圖片、底色、尺寸、位置、重複與附著方式，以及背景繪製的邊界。底色屬於最後一層，位於所有圖片下方。",
+      "把票券的深藍底色切換成斜向漸層。底色仍在不透明的圖片下方。選 `none` 就能看見票券後方的紫色背景。",
       "後續的背景簡寫會重設未列出的圖層。要保留圖片時，請只改 background-color。"
     ],
     "ja": [
-      "背景画像と下地の色をまとめて指定します。色は最後の層に書き、全画像の下に描かれます。",
-      "パスを青一色から斜めのグラデーションに切り替えます。不透明な画像の下には元の色が残ります。",
+      "`background` 一括指定ではボックスの背景画像、下地の色、サイズ、位置、繰り返し、固定方法、描画範囲を設定します。下地の色は最後の層に指定し、すべての画像の下に置かれます。",
+      "パスを青一色から斜めのグラデーションに切り替えます。不透明な画像の下には元の色が残ります。`none` を選ぶとパスの下にある紫の背景が見えます。",
       "一括指定は省略した層をリセットします。画像を残すには background-color だけを変えます。"
     ],
     "cn": [
-      "用简写同时指定背景图片和底色。颜色只能写在最后一层，绘制在所有图片下方。",
-      "把通行证的纯蓝色换成斜向渐变。不透明图片下方仍保留底色。",
+      "`background` 简写设置盒子的图片、底色、尺寸、位置、重复和附着方式，以及背景绘制的边界。底色属于最后一层，位于所有图片下方。",
+      "把票券的深蓝底色切换成斜向渐变。不透明图片下方仍保留底色。选择 `none` 就能看到票券后面的紫色背景。",
       "后续简写会重置省略的图层。要保留图片，请只改 background-color。"
     ],
     "ko": [
-      "배경 이미지와 바탕색을 함께 지정합니다. 색은 마지막 레이어에 쓰며 모든 이미지 아래에 그려집니다.",
-      "이용권을 단색 파랑에서 대각선 그레이디언트로 바꿉니다. 불투명한 이미지 아래에 바탕색이 남습니다.",
+      "`background` 단축 속성으로 상자의 배경 이미지, 바탕색, 크기, 위치, 반복, 부착 방식과 그리기 경계를 설정합니다. 바탕색은 마지막 레이어에 지정하며 모든 이미지 아래에 놓입니다.",
+      "이용권의 남색 배경을 대각선 그라데이션으로 바꿉니다. 불투명한 이미지 아래에 바탕색이 남습니다. `none`을 고르면 이용권 뒤쪽의 보라색 배경이 보입니다.",
       "단축 속성은 생략한 레이어를 초기화합니다. 이미지를 유지하려면 background-color만 바꿉니다."
     ],
     "th": [
-      "กำหนดภาพและสีพื้นด้วยรูปย่อเดียวกัน สีต้องอยู่ในชั้นสุดท้ายและวาดใต้ภาพทั้งหมด",
-      "เปลี่ยนบัตรจากสีน้ำเงินล้วนเป็นการไล่สีแนวเฉียง สีพื้นยังอยู่ใต้ภาพทึบ",
-      "รูปย่อครั้งถัดไปจะล้างชั้นที่ละไว้ เปลี่ยนเฉพาะ background-color หากต้องการเก็บภาพ"
+      "พร็อพเพอร์ตีแบบย่อ `background` กำหนดภาพพื้นหลัง สีพื้น ขนาด ตำแหน่ง การทำซ้ำ การยึด และขอบเขตการวาดของกล่อง สีพื้นอยู่ในชั้นสุดท้ายใต้ภาพทั้งหมด",
+      "เปลี่ยนบัตรจากสีน้ำเงินล้วนเป็นการไล่สีแนวเฉียง สีพื้นยังอยู่ใต้ภาพทึบ เลือก `none` แล้วจะเห็นพื้นหลังสีม่วงที่อยู่ใต้บัตร",
+      "การกำหนดพร็อพเพอร์ตีแบบย่ออีกครั้งจะรีเซ็ตชั้นที่ไม่ได้ระบุ เปลี่ยนเฉพาะ background-color หากต้องการเก็บภาพ"
     ]
   },
   {
@@ -64,32 +64,32 @@
     ],
     "en": [
       "The background color paints behind a box’s content. A transparent box reveals its surroundings even though it does not inherit their background.",
-      "Fill the inner panel with pale turquoise. The gold behind the label disappears, leaving a gold rim around it.",
+      "Fill the inner panel with pale turquoise. The gold behind the label disappears, leaving a gold rim around it. Try `currentColor` to see why the text vanishes when the fill matches its color.",
       "A fully opaque background image can hide this change. Inspect all image layers when the computed color looks correct."
     ],
     "tw": [
       "背景色繪製在內容後面。透明盒子會透出周圍背景，並未繼承該背景。",
-      "把內層面板填成淡青色。標籤背後的金色消失，四周仍留有金色邊緣。",
+      "把內層面板填成淺藍綠色。標籤背後的金色消失，四周仍留有金色邊緣。再選 `currentColor`，這時文字和背景同色，字就看不見了。",
       "不透明背景圖片會擋住底色。若計算值正確，請檢查各圖片圖層。"
     ],
     "ja": [
       "背景色は内容の後ろに描かれます。透明なボックスでは背景を継承せずに周囲の色が透けます。",
-      "内側を淡い青緑にすると文字の背後の金色が消え、周囲だけに残ります。",
+      "内側を淡い青緑にすると文字の背後の金色が消え、周囲だけに残ります。`currentColor` を選ぶと文字と背景が同じ色になり、文字が見えなくなります。",
       "不透明な画像が色を隠す場合があります。計算値が正しければ画像の各層を調べます。"
     ],
     "cn": [
       "背景色绘制在内容后方。透明盒子会透出周围背景，并未继承该背景。",
-      "把内层面板填成浅青色。标签后面的金色消失，周围仍有一圈金色。",
+      "把内层面板填成浅蓝绿色。标签后面的金色消失，周围仍有一圈金色。再选 `currentColor`，文字与背景同色，字就看不见了。",
       "不透明的背景图片可能遮住底色。若计算值正确，请检查各图片图层。"
     ],
     "ko": [
       "배경색은 콘텐츠 뒤에 그려집니다. 투명한 상자는 주변 배경을 상속하지 않아도 그 배경이 비칩니다.",
-      "안쪽을 연한 청록색으로 채우면 글자 뒤의 금색이 사라지고 테두리 주변에만 남습니다.",
+      "안쪽을 연한 청록색으로 채우면 글자 뒤의 금색이 사라지고 테두리 주변에만 남습니다. `currentColor`를 고르면 글자색과 배경색이 같아져 글자가 보이지 않습니다.",
       "불투명한 배경 이미지가 색을 가릴 수 있습니다. 계산값이 맞으면 이미지 레이어를 확인합니다."
     ],
     "th": [
       "สีพื้นวาดหลังเนื้อหา กล่องโปร่งใสมองเห็นพื้นด้านหลังได้แม้ไม่ได้สืบทอดสีพื้นนั้น",
-      "เติมสีฟ้าอมเขียวอ่อนในแผงด้านใน สีทองหลังข้อความหายไปแต่ยังเหลือรอบขอบ",
+      "เติมสีเขียวอมฟ้าอ่อนในแผงด้านใน สีทองหลังข้อความหายไปแต่ยังเหลือรอบขอบ ลองเลือก `currentColor` แล้วข้อความจะกลืนไปกับพื้นหลังเพราะใช้สีเดียวกัน",
       "ภาพพื้นหลังทึบอาจบังสี หากค่าที่คำนวณถูกต้องให้ตรวจชั้นภาพทั้งหมด"
     ]
   },
@@ -109,32 +109,32 @@
       "background-color"
     ],
     "en": [
-      "A gradient counts as a background image. Two color stops at the same position create a sharp edge.",
+      "The `background-image` property paints one or more images behind the content of a box. A gradient counts as an image. Two color stops at the same position create a sharp edge.",
       "Add the gradient to fill 65% of the storage bar. The transparent remainder reveals the existing track color.",
       "The painted bar carries no text alternative. Keep the percentage in the label as well."
     ],
     "tw": [
-      "漸層屬於背景圖片。兩個色標放在同一位置，就能形成清楚的分界。",
+      "`background-image` 在盒子的內容後方繪製一張或多張圖片。漸層也算圖片。兩個色標落在相同位置時，會形成清楚的分界。",
       "加上漸層，填滿容量條的 65%。透明的剩餘部分會透出原本的軌道色。",
       "背景圖沒有替代文字。標籤也要寫出百分比。"
     ],
     "ja": [
-      "グラデーションも背景画像です。二つの色を同じ位置で切り替えると境界がくっきりします。",
+      "`background-image` はボックスの内容の背後に一枚以上の画像を描きます。グラデーションも画像の一種です。二つの色経由点を同じ位置に置くと境界がくっきりします。",
       "容量バーの 65% を塗ります。残りの透明な部分には下地が見えます。",
       "背景画像には代替テキストがありません。ラベルにも割合を書きます。"
     ],
     "cn": [
-      "渐变也属于背景图片。把两个色标设在同一位置就能形成清晰的分界。",
+      "`background-image` 在盒子的内容后方绘制一张或多张图片。渐变也算图片。两个色标落在相同位置时，会形成清晰的分界。",
       "添加渐变填满容量条的 65%。余下的透明部分会露出原来的轨道颜色。",
       "背景图没有替代文本。请同时在标签中写出百分比。"
     ],
     "ko": [
-      "그레이디언트도 배경 이미지입니다. 두 색상 정지점을 같은 위치에 두면 경계가 선명해집니다.",
+      "`background-image`는 상자 콘텐츠 뒤에 하나 이상의 이미지를 그립니다. 그라데이션도 이미지입니다. 두 색상 지점을 같은 위치에 놓으면 경계가 선명해집니다.",
       "저장 공간 막대의 65%를 채웁니다. 남은 투명 부분은 기존 트랙 색을 보여 줍니다.",
       "배경 이미지에는 대체 텍스트가 없습니다. 레이블에도 백분율을 표시합니다."
     ],
     "th": [
-      "การไล่สีเป็นภาพพื้นหลังชนิดหนึ่ง จุดสีสองจุดที่ตำแหน่งเดียวกันทำให้ขอบคมชัด",
+      "`background-image` วาดภาพหนึ่งภาพขึ้นไปหลังเนื้อหาของกล่อง การไล่สีก็นับเป็นภาพ เมื่อจุดหยุดสีสองจุดอยู่ที่ตำแหน่งเดียวกันจะเกิดขอบแบ่งชัดเจน",
       "เพิ่มการไล่สีให้เต็ม 65% ของแถบพื้นที่จัดเก็บ ส่วนโปร่งใสที่เหลือจะแสดงสีรางเดิม",
       "ภาพพื้นหลังไม่มีข้อความทดแทน จึงควรใส่เปอร์เซ็นต์ในป้ายด้วย"
     ]
@@ -176,12 +176,12 @@
       "图片和区域等宽时，水平百分比无法移动图片。"
     ],
     "ko": [
-      "백분율은 이미지와 배치 영역에서 같은 비율의 지점을 맞춥니다.",
-      "가로 위치를 100%로 바꾸면 180px에서 사각형 너비 40px를 뺀 140px만큼 움직여 오른쪽이 맞습니다.",
+      "백분율로 위치를 지정하면 이미지와 위치 지정 영역에서 같은 비율에 있는 두 점이 맞춰집니다.",
+      "가로 위치를 100%로 바꾸면 180px에서 정사각형 너비 40px을 뺀 140px만큼 움직여 오른쪽 끝이 맞춰집니다.",
       "이미지와 영역 너비가 같으면 가로 백분율로 움직일 수 없습니다."
     ],
     "th": [
-      "ตำแหน่งแบบเปอร์เซ็นต์จับคู่จุดบนภาพกับจุดสัดส่วนเดียวกันในพื้นที่จัดวาง",
+      "การระบุตำแหน่งเป็นเปอร์เซ็นต์จะจับคู่จุดบนภาพกับจุดที่มีสัดส่วนเดียวกันในพื้นที่จัดตำแหน่ง",
       "ตั้งแนวนอนเป็น 100% สี่เหลี่ยมเลื่อนไปชิดขวาเป็นระยะ 140px จากความกว้าง 180px ลบความกว้างภาพ 40px",
       "หากภาพกว้างเท่าพื้นที่ การเปลี่ยนเปอร์เซ็นต์แนวนอนจะไม่ขยับภาพ"
     ]
@@ -198,40 +198,40 @@
     "after": "space",
     "classes": "(background-repeat:space)",
     "html": "<div class=\"sample\"></div>",
-    "css": "div { width:190px; height:36px; background-color:#d3e5f0; background-image:linear-gradient(#5374bd,#5374bd); background-size:40px 36px; }",
+    "css": "div { width:190px; height:36px; background-color:#d3e5f0; background-image:linear-gradient(90deg,#5374bd 75%,#14335e 75%); background-size:40px 36px; }",
     "related": [
       "background-size",
       "background-position"
     ],
     "en": [
-      "Tile an image with even gaps when cutting off the last tile would spoil the pattern.",
+      "Background repeat controls whether copies of an image fill each axis, leave gaps or change size to fit.",
       "Choose space. Four 40px tiles fit in 190px, leaving three 10px gaps. The first and last tiles touch the edges.",
-      "If only one tile fits, the browser uses background-position to place it and creates no gaps."
+      "With space, if only one tile fits, the browser uses background-position to place it and creates no gaps."
     ],
     "tw": [
-      "若不想讓最後一塊圖案被截斷，可設定等距重複。",
+      "背景重複方式決定圖片副本是否沿各軸鋪滿、留出間隙，或調整尺寸以配合空間。",
       "選擇 space。190px 可放四塊 40px 圖案，中間留下三個 10px 空隙，首尾貼邊。",
-      "若只放得下一塊，會依 background-position 定位，不會產生間隙。"
+      "使用 space 時，若只放得下一塊，會依 background-position 定位，不會產生間隙。"
     ],
     "ja": [
-      "末端の画像が切れるのを避けるには等間隔で繰り返します。",
+      "背景画像を各軸に繰り返すか、間隔を空けるか、収まるようサイズを変えるかを指定します。",
       "space では 190px に 40px の画像が四枚入り、間に 10px の隙間が三つできます。両端は枠に接します。",
-      "一枚しか入らないときは隙間を作らず background-position に従います。"
+      "space で一枚しか入らないときは隙間を作らず background-position に従います。"
     ],
     "cn": [
-      "不想截断最后一块图案时，可以让背景等距重复。",
+      "背景重复方式决定图片副本是否沿各轴铺满、留出间隙，或调整尺寸以适应空间。",
       "选择 space。190px 能放四块 40px 的图案，中间留下三个 10px 的间隙，首尾贴边。",
-      "只放得下一块时，浏览器会按 background-position 定位，不会产生间隙。"
+      "使用 space 时，如果只放得下一块，浏览器会按 background-position 定位，不会产生间隙。"
     ],
     "ko": [
-      "마지막 무늬가 잘리지 않도록 이미지를 같은 간격으로 반복할 수 있습니다.",
+      "배경 이미지를 각 축으로 반복할지, 간격을 둘지, 공간에 맞게 크기를 바꿀지 정합니다.",
       "space에서는 190px에 40px 타일 네 개가 들어가고 사이에 10px 간격 세 개가 생깁니다. 양끝은 가장자리에 붙습니다.",
-      "한 개만 들어가면 간격 없이 background-position으로 배치합니다."
+      "space에서 타일 한 개만 들어가면 간격 없이 background-position으로 배치합니다."
     ],
     "th": [
-      "วางภาพซ้ำโดยเว้นระยะเท่ากันเพื่อป้องกันภาพสุดท้ายถูกตัด",
+      "กำหนดว่าจะทำซ้ำภาพพื้นหลังตามแต่ละแกน เว้นช่องว่าง หรือปรับขนาดให้พอดีพื้นที่",
       "เลือก space พื้นที่ 190px วางภาพกว้าง 40px ได้สี่ภาพ เหลือช่องว่าง 10px สามช่อง ภาพแรกและสุดท้ายชิดขอบ",
-      "หากใส่ได้ภาพเดียว เบราว์เซอร์จะใช้ background-position โดยไม่มีช่องว่าง"
+      "เมื่อใช้ space แล้วใส่ได้ภาพเดียว เบราว์เซอร์จะใช้ background-position โดยไม่มีช่องว่าง"
     ]
   },
   {
@@ -258,13 +258,13 @@
     ],
     "tw": [
       "背景尺寸決定重複前單張圖片的大小，漸層本身沒有固有尺寸。",
-      "兩邊從 20px 加倍到 40px。200px 寬的區域每排從十點變五點，每個點也跟著變大。",
+      "把圖塊的寬高從 20px 加倍到 40px。200px 寬的區域每列從十個圓點減為五個，圓點也跟著變大。",
       "只想加大間距時，請用固定長度指定放射漸層的色標。"
     ],
     "ja": [
       "繰り返す前の画像一枚の寸法を決めます。グラデーション自体には固有の寸法がありません。",
       "縦横を 20px から 40px に倍増すると、幅 200px の一列が十個から五個になり、点も大きくなります。",
-      "間隔だけを広げるには放射グラデーションの色の位置を固定長にします。"
+      "間隔だけを広げるには放射グラデーションの色経由点に固定長を使います。"
     ],
     "cn": [
       "背景尺寸决定重复前单张图片的大小，渐变本身没有固有尺寸。",
@@ -272,9 +272,9 @@
       "只想增大间距时，用固定长度指定径向渐变的色标。"
     ],
     "ko": [
-      "반복 전 이미지 한 장의 크기를 정합니다. 그레이디언트에는 고유 크기가 없습니다.",
+      "반복 전 이미지 한 장의 크기를 정합니다. 그라데이션에는 고유 크기가 없습니다.",
       "가로세로를 20px에서 40px로 늘리면 200px 너비에 점이 열 개에서 다섯 개로 줄고 각 점은 커집니다.",
-      "간격만 늘리려면 방사형 그레이디언트의 색상 정지점에 고정 길이를 씁니다."
+      "간격만 늘리려면 방사형 그라데이션의 색상 지점에 고정 길이를 씁니다."
     ],
     "th": [
       "กำหนดขนาดภาพแต่ละภาพก่อนวางซ้ำ ภาพไล่สีไม่มีขนาดในตัว",
@@ -310,7 +310,7 @@
     ],
     "ja": [
       "背景をどこまで描くかを決めます。内容、パディング、枠線の寸法は変わりません。",
-      "border-box から content-box にすると余白と破線の隙間からミント色が消えます。",
+      "border-box から content-box にするとパディングと破線の隙間からミント色が消えます。",
       "画像も移動するには原点を変えます。切り抜きは範囲外を隠すだけです。"
     ],
     "cn": [
@@ -320,7 +320,7 @@
     ],
     "ko": [
       "배경을 어디까지 칠할지 정합니다. 콘텐츠, 안쪽 여백, 테두리 크기는 유지됩니다.",
-      "border-box를 content-box로 바꾸면 안쪽 여백과 점선 틈에서 민트색이 사라집니다.",
+      "border-box를 content-box로 바꾸면 패딩과 파선 틈에서 민트색이 사라집니다.",
       "이미지도 옮기려면 기준점을 바꿉니다. 잘라내기는 바깥을 숨기기만 합니다."
     ],
     "th": [
@@ -340,7 +340,7 @@
     "after": "content-box",
     "classes": "(background-origin:content-box)",
     "html": "<div class=\"sample\"></div>",
-    "css": "div { height:48px; padding:20px; border:6px dashed #6085b4; background-image:linear-gradient(teal,teal); background-repeat:no-repeat; background-size:36px 36px; }",
+    "css": "div { box-sizing:content-box; height:48px; padding:20px; border:6px dashed #6085b4; background-image:linear-gradient(teal,teal); background-repeat:no-repeat; background-size:36px 36px; }",
     "related": [
       "background-clip",
       "background-position"
@@ -357,7 +357,7 @@
     ],
     "ja": [
       "背景画像を配置する領域を選びます。左上指定なら選んだボックスの角が起点です。",
-      "padding-box から content-box にすると正方形が縦横に余白分の 20px 移動し、破線は動きません。",
+      "padding-box から content-box にすると正方形が縦横にパディング分の 20px 移動し、破線は動きません。",
       "固定背景はビューポートを基準にするため、この指定を無視します。"
     ],
     "cn": [
@@ -366,12 +366,12 @@
       "固定背景以视口为定位区域，会忽略这个设置。"
     ],
     "ko": [
-      "배경 이미지의 배치 영역을 선택합니다. 왼쪽 위를 지정하면 선택한 상자 모서리가 기준입니다.",
-      "padding-box를 content-box로 바꾸면 사각형이 양쪽으로 안쪽 여백인 20px만큼 이동하고 점선은 그대로입니다.",
+      "배경 이미지의 위치 지정 영역을 선택합니다. 왼쪽 위를 지정하면 선택한 상자 모서리가 기준입니다.",
+      "padding-box를 content-box로 바꾸면 정사각형이 오른쪽과 아래로 패딩만큼 20px씩 이동하고 파선은 그대로입니다.",
       "고정 배경은 뷰포트를 기준으로 삼아 이 설정을 무시합니다."
     ],
     "th": [
-      "เลือกกล่องที่ใช้เป็นพื้นที่จัดวางภาพพื้นหลัง ตำแหน่งซ้ายบนเริ่มจากมุมของกล่องนั้น",
+      "เลือกกล่องที่ใช้เป็นพื้นที่จัดตำแหน่งภาพพื้นหลัง ตำแหน่งซ้ายบนเริ่มจากมุมของกล่องนั้น",
       "เปลี่ยน padding-box เป็น content-box สี่เหลี่ยมจะขยับเข้าทั้งสองแกนตามระยะด้านใน 20px กรอบเส้นประอยู่ที่เดิม",
       "พื้นหลังแบบ fixed อ้างอิงวิวพอร์ตและละเว้นค่านี้"
     ]
@@ -445,7 +445,7 @@
       "This mode cannot blend a separate foreground element with the scene behind it. Use mix-blend-mode there."
     ],
     "tw": [
-      "背景圖片可與同一元素的底色混合。multiply 會加深重疊色彩，白色則保留原色。",
+      "背景圖片可與同一元素的底色混合。multiply 會加深重疊色彩，白色區域則保留底色。",
       "讓藍白漸層使用 multiply。白色端露出蜜桃底色，藍色端變深。",
       "若要讓前景元素與背後畫面混合，請用 mix-blend-mode。"
     ],
@@ -456,12 +456,12 @@
     ],
     "cn": [
       "让背景图片与同一元素的底色混合。multiply 会让重叠颜色变深，白色区域保留底色。",
-      "给蓝白渐变设置 multiply。白色一端露出桃色底色，蓝色一端变深。",
+      "给蓝白渐变设置 multiply。白色一端透出下层的蜜桃色，蓝色一端变深。",
       "要把单独的前景元素与背后的画面混合，请用 mix-blend-mode。"
     ],
     "ko": [
       "같은 요소의 배경 이미지와 바탕색을 섞습니다. multiply는 겹친 색을 어둡게 하며 흰색 부분은 바탕색을 유지합니다.",
-      "파랑에서 흰색으로 가는 그레이디언트에 multiply를 적용하면 흰 쪽에 복숭아색이 드러나고 파란 쪽은 어두워집니다.",
+      "파랑에서 흰색으로 이어지는 그라데이션에 multiply를 적용하면 흰 쪽에 복숭아색이 드러나고 파란 쪽은 어두워집니다.",
       "별도 전경 요소와 뒤의 장면을 섞으려면 mix-blend-mode를 사용합니다."
     ],
     "th": [

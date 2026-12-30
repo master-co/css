@@ -1,24 +1,30 @@
 ---
 title: "CSS position 的五種定位方式怎麼選？"
-description: "先判斷元素是否留在正常排版流程，以及偏移量以哪個方塊為準，再選 static、relative、absolute、fixed 或 sticky。"
+description: "先判斷元素是否留在正常排版流程，以及偏移量以哪個盒子為準，再選 static、relative、absolute、fixed 或 sticky。"
 ---
 import Diagram from '~/site/content/learn-css/components/Diagram.astro'
 import Example from '~/site/content/learn-css/components/Example.astro'
 import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
-要把標章固定在卡片一角，請為卡片設定 `position: relative`，為標章設定 `position: absolute`。試著調整卡片大小，標章與角落的距離應保持不變。
+要把角標固定在卡片一角，請為卡片設定 `position: relative`，為角標設定 `position: absolute`。試著調整卡片大小，角標與角落的距離應保持不變。
 
 ## 哪些元素需要保留空間？ \{#mechanism\}
 
-一般排版使用 `static`，偏移屬性不會生效。使用 `relative` 時，即使方塊因偏移而移動，原本的空間仍會保留。`sticky` 也會保留空間，捲到門檻位置才開始偏移。
+一般排版使用 `static`，偏移屬性不會生效。使用 `relative` 時，即使盒子因偏移而移動，原本的空間仍會保留。`sticky` 也會保留空間，捲到門檻位置才開始偏移。
 
-浮在內容上方、不必占用排版空間的元素可用 `absolute`。它會找最近一個能建立絕對定位包含塊的祖先。需要跟著檢視區的控制項可用 `fixed`。套用變形的祖先可能成為其包含塊。若控制項跟著頁面捲走，請先檢查祖先。
+浮在內容上方、不必占用排版空間的元素可用 `absolute`。它會找最近一個能建立絕對定位包含塊的祖先。需要跟著檢視區的控制項可用 `fixed`。[套用變形的祖先可能成為其包含塊](/learn-css/fixed-inside-transform)。若控制項跟著頁面捲走，請先檢查祖先。
 
-<Diagram lesson="position" title="B 以哪個方塊為定位基準？" alt="A 為 static 時，B 在外框右上角。將 A 改為 relative，B 就移到 A 的右上角。" caption="兩個偏移量都維持 8px，改變的只有包含塊。" />
+<Diagram lesson="position" title="B 以哪個盒子為定位基準？" alt="A 為 static 時，B 在外框右上角。將 A 改為 relative，B 就移到 A 的右上角。" caption="兩個偏移量都維持 8px，改變的只有包含塊。" />
 
 ## 動手試試 \{#try\}
 
-<Lab client:visible lesson="position" title="B 以哪個方塊為定位基準？" caption="將 A 切換為 relative，觀察外框不動時 B 移到哪裡。" />
+<Lab client:visible lesson="position" title="B 以哪個盒子為定位基準？" caption="將 A 切換為 relative，觀察外框不動時 B 移到哪裡。" />
+
+## 改變寬度，保持偏移量不變 \{#move-anchor\}
+
+讓 A 保持 `static`，先選 128px，再選 208px。A 從中央往兩側變寬。B 則停在標有 `relative` 的外框角落。從標記結構來看，B 是 A 的子元素，但這個狀態下 A 沒有為它建立定位基準。
+
+把 A 改成 `relative`，再調一次寬度。B 現在會跟著 A 的右上角。A 保持置中，所以寬度增加 80px，右緣就往右移 40px。B 和這條邊的距離仍是 8px。若你的應用程式裡移動的是另一個盒子，先沿著祖先元素往上找。
 
 ## 原生 CSS \{#css\}
 
@@ -30,10 +36,181 @@ import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
 <Example lesson="position" />
 
-換成較長的標題試試。若標章擋住文字，請預留空間，或用 Flexbox 讓兩者都留在排版流程中。
+換成較長的標題試試。若角標擋住文字，請預留空間，或用 Flexbox 讓兩者都留在排版流程中。
+
+## 比較一般排版流程裡的三個盒子 \{#reserved-space\}
+
+把 A、B、C 由上往下疊，每個高 32px，沒有外距。替 B 設 `top: 12px`。在靜態定位下，B 的起點仍是 32px。將 B 改成 `relative`，畫面上的上緣會移到 44px，但 C 還是從 64px 開始。父層仍高 96px。B 底下的 12px 會和 C 的開頭重疊。
+
+只把定位模式改成 `absolute`。B 離開一般排版流程，起點距離已定位父層的上緣 12px。C 往上移到 32px。現在父層只高 64px。如果角標需要為自己的文字保留空間，父層高度的這個變化就提醒你，可以考慮讓它留在排版流程裡。
+
+```html
+<div class="stack"><div>A</div><div class="pin">B</div><div>C</div></div>
+```
+
+```css
+.stack { position: relative; }
+.stack > div { height: 32px; }
+.stack > .pin {
+  position: relative;
+  top: 12px;
+  background: rgb(80 144 224 / 25%);
+}
+```
+
+## 從邊框內側開始量 \{#padding-reference\}
+
+一般已定位的區塊通常會用內距盒作為絕對定位的包含塊。卡片總寬 240px，邊框 4px，內距 16px。角標沒有外距，設 `right: 8px`，它的右緣距離卡片最外側就是 12px。這是 4px 邊框加上 8px 偏移。角標可以落在內距的範圍裡。
+
+改成 `right: 10%`。內距盒寬 232px，偏移約為 23.2px。現在距離最外緣約 27.2px。若設計稿是從文字欄開始量，就要把內距算進去，或另外加一個內層作為定位基準。
+
+```html
+<article class="card">A <span class="badge">B</span></article>
+```
+
+```css
+.card {
+  box-sizing: border-box;
+  position: relative;
+  width: 240px;
+  border: 4px solid;
+  padding: 16px;
+}
+
+.badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+}
+```
+
+[技術資料 · www.w3.org](https://www.w3.org/TR/css-position-3/#def-cb)
+
+## 絕對定位的項目看起來沒動？ \{#auto-insets\}
+
+B 夾在兩個區塊兄弟元素之間。把它設成絕對定位，移除所有偏移設定。在這種簡單的區塊排版裡，瀏覽器會依照 B 原本會排在哪裡，推算出一個靜態位置。B 可能看起來還是在 A 正下方。這時要看 C。它的上緣已經往上移，即使 B 看似沒動，也可能遮住 C。
+
+明確設定 `top: 0`，觀察 B 移到父層頂端。再移除它，把父層換成 Grid 或 Flex 容器。排版模式與對齊方式都可能影響靜態位置。若靠這個預設行為把圖示放在角落，日後改變排版就容易讓圖示跑位。
+
+## 讓兩側偏移決定寬度 \{#opposing-edges\}
+
+要讓圖說橫跨圖片，可在一般非替換區塊上設 `left: 16px` 和 `right: 24px`，寬度保持自動。包含塊寬 240px，沒有外距或其他限制時，圖說的外框寬度是 200px。包住圖片的容器變寬，圖說也跟著變寬，兩側仍留出相同距離。
+
+讓圖說保持沒有內距與邊框，再加上 `width: 48px`。這三個指定尺寸不可能同時成立。在水平由左到右的容器裡，使用預設對齊方式時，左側優先，盒子從 16px 開始。包含塊改成由右到左，右側就會優先，盒子左緣距左側 168px。
+
+```html
+<div class="photo"><span>A</span></div>
+```
+
+```css
+.photo {
+  position: relative;
+  width: 240px;
+  height: 120px;
+}
+
+.photo > span {
+  position: absolute;
+  left: 16px;
+  right: 24px;
+  bottom: 8px;
+  background: silver;
+  color: #222;
+}
+```
+
+[技術資料 · www.w3.org](https://www.w3.org/TR/css-position-3/#abspos-layout)
+
+## 是固定角落，還是跟著行尾？ \{#direction-aware\}
+
+標題末端的通知數量，可能需要隨文件方向換邊。把實體偏移換成 `inset-block-start: 8px` 和 `inset-inline-end: 8px`，再替卡片設 `dir="rtl"`。在水平書寫時，角標現在靠近左上角。方向改回 `ltr`，角標又回到右上角。
+
+若標記指著照片右側的某個位置，所有語系可能都要留在那裡。這種設計就保留 `right`。測試邏輯方向的寫法時，先移除原來的實體宣告。否則可能不小心同時指定相對的兩側，或讓兩個宣告爭用同一條邊。
+
+## 為什麼固定按鈕會跟著面板捲走？ \{#fixed-descendant\}
+
+把固定定位的按鈕放進一般卡片，再捲動文件。卡片只設 `relative`，不會接手按鈕的定位。設 `top: 8px` 時，按鈕會留在檢視區上緣附近。接著替卡片加上 `transform: translateY(0)`。雖然沒有移動半個像素，這個值仍會替固定定位的後代建立包含塊。卡片捲出檢視區時，按鈕也可能一起離開。
+
+在開發者工具裡暫時關掉變形。若按鈕跳回原位，就要決定它應該屬於哪一層。整頁共用的操作可以移出套用變形的子樹。若操作本來就該留在卡片內，用絕對定位的子元素通常更容易表達這層關係。
+
+```html
+<article class="story">A <button type="button">B</button></article>
+```
+
+```css
+.story {
+  position: relative;
+  transform: translateY(0);
+  width: 240px;
+  min-height: 150vh;
+}
+
+.story > button {
+  position: fixed;
+  top: 8px;
+  right: 8px;
+}
+```
+
+[技術資料 · www.w3.org](https://www.w3.org/TR/css-transforms-1/#transform-rendering)
+
+## 置中時，兩組百分比各看哪個盒子？ \{#two-percentages\}
+
+卡片寬 240px、高 120px。角標沒有外距時，`left: 50%` 和 `top: 50%` 會把它的左上角放在水平 120px、垂直 60px 的位置。[角標中心仍在卡片中心的右下方](/learn-css/absolute-lost-center)。這組偏移百分比以包含塊的尺寸為基準。
+
+一般 HTML 角標若寬 48px、高 32px，`translate(-50%, -50%)` 會讓它左移 24px、上移 16px。這組百分比看的是角標自己的變形參考盒。它的左上角現在位於水平 96px、垂直 44px。若角標還有動畫在使用 transform，請確認最後套用的樣式同時保留了兩種變形。
+
+```html
+<div class="cover"><span>B</span></div>
+```
+
+```css
+.cover {
+  position: relative;
+  width: 240px;
+  height: 120px;
+}
+
+.cover > span {
+  position: absolute;
+  width: 48px;
+  height: 32px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+```
+
+## 判斷角標能不能覆蓋內容 \{#long-labels\}
+
+把一位數的角標換成「等待確認中」這類較長的在地化狀態文字。試著讓標題排到第二行，再放大字級。如果兩段文字都傳達資訊，就要確保同時讀得清楚。只有在知道角標最寬會占多少時，才適合用固定內距預留一條空間。
+
+若標題和狀態都可能變長，可以採用下面的換行排法。兩者都留在一般排版流程裡。狀態可以自己排到下一行，過長的識別碼也能在盒子裡斷行。地圖上的標記等確實需要疊放的設計，再考慮絕對定位。標記若同時是控制項，也要確認鍵盤焦點清晰可見。
+
+```html
+<div class="summary">
+  <strong>Order 1634</strong>
+  <span>Waiting for confirmation</span>
+</div>
+```
+
+```css
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+```
 
 ## 延伸閱讀 \{#related\}
 
+- [CSS inset 屬性](/learn-css/inset)
+- [CSS inset-inline-end 屬性](/learn-css/inset-inline-end)
+- [堆疊上下文如何影響 z-index](/learn-css/z-index)
 - [為什麼 position sticky 沒有吸附？](/learn-css/sticky)
 - [學習 CSS](/learn-css)
 - [宣告](/reference/rules/declarations)

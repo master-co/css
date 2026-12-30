@@ -1,0 +1,219 @@
+[
+  {
+    "id": "behind-the-panel",
+    "en": [
+      "Follow one stripe under the panel",
+      "Look where a diagonal stripe crosses the edge of the translucent panel. With no backdrop filter, the white tint lightens the stripe but its edge stays sharp. With `blur(5px)`, the two blues blend inside the panel. Follow the same stripe past the far edge and the sharp boundary returns.",
+      "The browser filters pixels behind the panel, clips the result to its border box including rounded corners, then draws the panel’s own background and content over the result. That is why the letter A remains legible. Applying `filter: blur(5px)` to the same panel would soften A itself.",
+      "Try a solid color behind the panel. Blurring a large uniform area produces almost no visible change. Use a pattern or a high-contrast edge when testing the effect."
+    ],
+    "tw": [
+      "追蹤面板下方的一條斜紋",
+      "觀察斜紋穿過半透明面板邊緣的地方。沒有背景濾鏡時，白色底讓斜紋變亮，邊界仍清晰。套用 `blur(5px)` 後，兩種藍色在面板內混合。沿著同一條斜紋看過另一側邊緣，清晰的分界又出現了。",
+      "瀏覽器先處理面板後方的像素，依面板的邊框盒和圓角裁切結果，再把面板自己的背景與內容畫在上面。因此字母 A 仍然清楚。若對同一個面板套用 `filter: blur(5px)`，連 A 本身也會模糊。",
+      "試著在面板後方放純色。對大片均勻的色塊做模糊處理，幾乎看不出變化。測試時可以用圖案或對比明顯的邊緣。"
+    ],
+    "cn": [
+      "跟踪面板下方的一条斜纹",
+      "观察斜纹穿过半透明面板边缘的地方。没有背景滤镜时，白色底让斜纹变亮，边界仍清晰。应用 `blur(5px)` 后，两种蓝色在面板内混合。沿着同一条斜纹看过另一侧边缘，清晰的分界又出现了。",
+      "浏览器先处理面板后方的像素，按面板的边框盒和圆角裁剪结果，再把面板自身的背景和内容画在上面。因此字母 A 仍然清楚。如果对同一面板应用 `filter: blur(5px)`，连 A 本身也会模糊。",
+      "试着在面板后方放纯色。对大片均匀的色块做模糊处理，几乎看不出变化。测试时可以用图案或对比明显的边缘。"
+    ],
+    "ja": [
+      "パネルの下で一本の縞を追う",
+      "斜めの縞が半透明のパネルの端を横切る場所を見ます。背景フィルターがなければ白い色が縞を明るくしても境目はくっきりしています。`blur(5px)` を指定するとパネル内で二つの青が混ざります。同じ縞を反対側までたどると鮮明な境目が戻ります。",
+      "ブラウザーはパネルの背後の画素を処理し、角丸を含めたボーダーボックスで切り抜き、その上にパネル自身の背景と内容を描きます。そのため A は読みやすいままです。同じパネルに `filter: blur(5px)` を指定すると A もぼやけます。",
+      "背後を単色にしてみます。均一な広い面をぼかしても見た目はほとんど変わりません。効果を試すときは模様やコントラストの高い境界を使います。"
+    ],
+    "ko": [
+      "패널 아래 줄무늬 하나 따라가기",
+      "사선이 반투명 패널의 가장자리를 통과하는 곳을 보세요. 배경 필터가 없으면 흰색이 줄무늬를 밝게 해도 경계는 선명합니다. `blur(5px)`를 적용하면 패널 안에서 두 파란색이 섞입니다. 같은 줄무늬를 반대쪽 가장자리까지 따라가면 다시 선명한 경계가 나타납니다.",
+      "브라우저는 패널 뒤 픽셀을 처리한 다음 둥근 모서리를 포함한 테두리 상자로 자르고 그 위에 패널 자체의 배경과 내용을 그립니다. 그래서 글자 A가 선명하게 남습니다. 같은 패널에 `filter: blur(5px)`를 적용하면 A 자체가 흐려집니다.",
+      "패널 뒤에 단색을 놓아 보세요. 넓고 균일한 면을 흐리게 해도 눈에 띄는 변화가 거의 없습니다. 효과를 시험할 때는 무늬나 대비가 큰 가장자리를 사용합니다."
+    ],
+    "th": [
+      "ตามเส้นทแยงหนึ่งเส้นใต้แผง",
+      "มองจุดที่แถบทแยงตัดขอบแผงโปร่งแสง หากไม่มีฟิลเตอร์ฉากหลัง สีขาวจะทำให้แถบสว่างขึ้นแต่ขอบยังคม เมื่อใช้ `blur(5px)` สีน้ำเงินสองสีจะผสมกันภายในแผง ไล่ตามแถบเดิมผ่านขอบอีกฝั่งแล้วจะเห็นเส้นแบ่งคมชัดอีกครั้ง",
+      "เบราว์เซอร์ใช้ฟิลเตอร์กับพิกเซลด้านหลังแผง ตัดผลลัพธ์ตามกล่องขอบรวมถึงมุมโค้ง แล้ววาดพื้นหลังและเนื้อหาของแผงทับ จึงยังอ่านตัว A ได้ชัด หากใช้ `filter: blur(5px)` กับแผงเดียวกัน ตัว A เองจะเบลอด้วย",
+      "ลองวางสีพื้นเรียบไว้หลังแผง การเบลอบริเวณกว้างที่มีสีเดียวกันแทบไม่เปลี่ยนภาพ ใช้ลวดลายหรือขอบที่มีความเปรียบต่างสูงเมื่อทดสอบ"
+    ],
+    "source": "https://drafts.csswg.org/filter-effects-2/#backdrop-filter-operation"
+  },
+  {
+    "id": "blur-and-tint",
+    "keys": [
+      "none",
+      "blur(5px)",
+      "saturate(1.5)",
+      "blur(5px) saturate(1.2)"
+    ],
+    "en": [
+      "Separate the filter from the tint",
+      "Keep the translucent fill and the original detail behind it. This is a useful baseline when checking readability.",
+      "Mix nearby colors to soften detail. The length controls the blur’s standard deviation. Start with a small value if you want the stripe direction to remain recognizable.",
+      "Increase the color intensity of the scene. The hard stripe boundaries remain in place. Try this when a white overlay makes the colors look too pale.",
+      "Soften detail first, then increase saturation slightly. Each function takes the preceding result as its input. The white tint is applied afterward."
+    ],
+    "tw": [
+      "把濾鏡和底色分開調整",
+      "保留半透明底色與後方原本的細節，適合當作檢查可讀性的基準。",
+      "混合附近色彩，柔化細節。長度控制模糊的標準差。若要保留能辨識的條紋方向，可以從較小的值開始。",
+      "提高後方景物的色彩飽和度，斜紋之間的銳利邊界仍在。白色覆蓋層讓色彩過淡時可以試試看。",
+      "先柔化細節，再稍微提高飽和度。每個函式接收前一步的結果，最後才疊上白色底。"
+    ],
+    "cn": [
+      "把滤镜和底色分开调整",
+      "保留半透明底色和后方原来的细节，适合作为检查可读性的基准。",
+      "混合附近颜色，柔化细节。长度控制模糊的标准差。如果要让人看得出条纹方向，可以从较小的值开始。",
+      "提高后方景物的色彩饱和度，斜纹之间的锐利边界仍在。白色覆盖层让色彩过淡时可以试试。",
+      "先柔化细节，再稍微提高饱和度。每个函数接收前一步的结果，最后才叠上白色底。"
+    ],
+    "ja": [
+      "フィルターと重ねる色を分ける",
+      "半透明の塗りと背後の細部を保ちます。読みやすさを比べる基準になります。",
+      "近くの色を混ぜて細部をぼかします。長さはぼかしの標準偏差です。縞の向きが分かる程度にしたいときは小さい値から試します。",
+      "背後の彩度を上げます。縞の境目はくっきりしたままです。白を重ねて色が薄くなりすぎたときに試します。",
+      "細部をぼかしてから彩度を少し上げます。関数は直前の処理結果を受け取り、白い色が重なるのはその後です。"
+    ],
+    "ko": [
+      "필터와 덧입힐 색 구분하기",
+      "반투명 채우기와 뒤의 원래 세부 묘사를 유지합니다. 가독성을 비교할 기준으로 좋습니다.",
+      "이웃한 색을 섞어 세부 묘사를 부드럽게 합니다. 길이는 흐림의 표준 편차입니다. 줄무늬 방향을 알아볼 수 있게 하려면 작은 값부터 시작합니다.",
+      "배경의 색상 채도를 높입니다. 줄무늬의 뚜렷한 경계는 남습니다. 흰색을 덮어 색이 너무 옅어졌을 때 시도하세요.",
+      "먼저 세부 묘사를 부드럽게 한 다음 채도를 조금 높입니다. 각 함수는 직전 결과를 입력으로 받습니다. 흰색은 그 뒤에 덮입니다."
+    ],
+    "th": [
+      "แยกฟิลเตอร์ออกจากสีที่ทับ",
+      "คงสีพื้นโปร่งแสงและรายละเอียดเดิมด้านหลัง ใช้เป็นจุดอ้างอิงเมื่อตรวจว่าข้อความอ่านง่ายหรือไม่",
+      "ผสมสีใกล้กันเพื่อให้รายละเอียดนุ่มลง ความยาวควบคุมส่วนเบี่ยงเบนมาตรฐานของการเบลอ เริ่มจากค่าน้อยหากยังต้องการให้เห็นทิศทางของลายทาง",
+      "เพิ่มความอิ่มตัวของสีฉากหลัง ขอบของลายทางยังชัดเหมือนเดิม ลองใช้เมื่อสีขาวที่ทับทำให้สีจางเกินไป",
+      "ทำให้รายละเอียดนุ่มก่อนแล้วเพิ่มความอิ่มตัวเล็กน้อย แต่ละฟังก์ชันรับผลจากขั้นก่อนหน้าเป็นข้อมูลเข้า แล้วจึงทับด้วยสีขาว"
+    ]
+  },
+  {
+    "id": "resilient-caption",
+    "en": [
+      "Keep a caption readable over changing artwork",
+      "Start with a solid panel and a dark label. Only when the browser accepts the filter declaration should the panel become translucent. Use alpha in the background color so the letters retain their full opacity. Reducing `opacity` on the caption would fade its letters along with the background.",
+      "The caption sits over a painted card, so there is an actual image to sample. Move it from one end of the card to the other. Check text against both the darkest patch and the lightest one. A blur can soften sharp boundaries while still leaving a large dark area dark.",
+      "Disable both declarations inside `@supports` in developer tools. You should still see a legible caption on a solid surface. If the caption contains a link, test its keyboard focus ring against the artwork too."
+    ],
+    "tw": [
+      "讓圖說在變動的圖案上保持可讀",
+      "先用實色面板搭配深色文字。只有在瀏覽器接受濾鏡宣告時，才讓面板半透明。請在背景色裡設定 Alpha，讓字母維持完全不透明。降低圖說的 `opacity` 會連文字一起淡化。",
+      "圖說放在畫有圖案的卡片上，所以背後有實際圖片可以取樣。把圖說從卡片一端移到另一端，分別檢查最暗與最亮區域的文字。模糊可以柔化銳利邊界，大片暗色區塊仍可能很暗。",
+      "在開發者工具停用功能查詢內的規則。應該仍能在實色表面上看清楚圖說。若圖說裡有連結，也要檢查鍵盤焦點環和背景圖案的對比。"
+    ],
+    "cn": [
+      "让图注在变化的图案上保持可读",
+      "先用实色面板搭配深色文字。只有在浏览器接受滤镜声明时，才让面板半透明。请在背景色里设置 Alpha，让字母保持完全不透明。降低图注的 `opacity` 会连文字一起淡化。",
+      "图注放在绘有图案的卡片上，所以背后有实际图片可以采样。把图注从卡片一端移到另一端，分别检查最暗和最亮区域的文字。模糊可以柔化锐利边界，大片暗色区域仍可能很暗。",
+      "在开发者工具中停用功能查询内的规则。应该仍能在实色表面上看清楚图注。如果图注里有链接，也要检查键盘焦点环和背景图案的对比。"
+    ],
+    "ja": [
+      "絵が変わっても読めるキャプション",
+      "まず不透明なパネルに濃い色の文字を置きます。ブラウザーがフィルターの宣言を受け入れる場合だけ半透明にします。背景色のアルファ値で調整すれば文字は不透明なままです。キャプションの `opacity` を下げると文字も一緒に薄くなります。",
+      "キャプションは模様のあるカードに重なるので、背後に処理する画像があります。カードの一端から反対側まで移し、最も暗い部分と明るい部分で文字を確認します。ぼかしで鋭い境目が和らいでも、広い暗部は暗いままのことがあります。",
+      "開発者ツールで機能クエリー内のルールを外します。単色の面でキャプションが読めるはずです。リンクを入れたら、絵の上でキーボードのフォーカスリングも確かめます。"
+    ],
+    "ko": [
+      "배경이 바뀌어도 읽기 쉬운 설명 만들기",
+      "먼저 불투명한 패널과 짙은 글자로 시작합니다. 브라우저가 필터 선언을 받아들일 때만 패널을 반투명하게 만듭니다. 배경색의 알파 값으로 조절하면 글자가 완전히 불투명하게 남습니다. 설명의 `opacity`를 낮추면 글자도 배경과 함께 옅어집니다.",
+      "설명이 무늬가 있는 카드 위에 있어 실제로 처리할 이미지가 있습니다. 카드 한쪽 끝에서 반대쪽 끝으로 옮겨 가장 어두운 부분과 밝은 부분에서 글자를 확인하세요. 흐림으로 날카로운 경계가 부드러워져도 넓고 어두운 면은 그대로 어두울 수 있습니다.",
+      "개발자 도구에서 기능 쿼리 안의 규칙을 끕니다. 단색 면 위에 설명이 계속 잘 보여야 합니다. 링크가 있다면 배경 위에서 키보드 포커스 링도 확인하세요."
+    ],
+    "th": [
+      "ให้คำบรรยายอ่านง่ายแม้ภาพด้านหลังเปลี่ยน",
+      "เริ่มจากแผงทึบและข้อความสีเข้ม ให้แผงโปร่งแสงเฉพาะเมื่อเบราว์เซอร์ยอมรับการประกาศฟิลเตอร์ ใช้ค่าแอลฟาในสีพื้นหลังเพื่อให้ตัวอักษรทึบเต็มที่ หากลด `opacity` ของคำบรรยาย ตัวอักษรจะจางลงพร้อมพื้นหลัง",
+      "คำบรรยายซ้อนบนการ์ดที่มีลาย จึงมีภาพให้ฟิลเตอร์ประมวลผลจริง ลองเลื่อนจากปลายหนึ่งของการ์ดไปอีกปลาย ตรวจข้อความทั้งบริเวณที่มืดที่สุดและสว่างที่สุด การเบลอทำให้ขอบคมนุ่มลงได้ แต่พื้นที่มืดกว้าง ๆ อาจยังมืดอยู่",
+      "ปิดกฎในเงื่อนไขตรวจสอบการรองรับด้วยเครื่องมือสำหรับนักพัฒนา คำบรรยายควรยังอ่านง่ายบนพื้นสีทึบ หากมีลิงก์ ให้ตรวจวงโฟกัสจากแป้นพิมพ์บนลายภาพด้วย"
+    ],
+    "css": ".map {\n  padding: 24px;\n  background: repeating-linear-gradient(\n    55deg, #23566d 0 12px, #abe3ce 12px 24px\n  );\n}\n.caption {\n  width: fit-content;\n  padding: 10px 14px;\n  border-radius: 12px;\n  background: white;\n  color: #102d4e;\n}\n@supports (backdrop-filter: blur(6px)) {\n  .caption {\n    background: rgb(255 255 255 / .8);\n    backdrop-filter: blur(6px);\n  }\n}",
+    "html": "<div class=\"map\"><div class=\"caption\">Harbor route</div></div>"
+  },
+  {
+    "id": "nested-effects",
+    "en": [
+      "Find the layer that blocks the view",
+      "Suppose the blur works on a stand-alone panel and disappears when the panel moves into a header. Start with the nearest wrapper. Temporarily remove any solid background that might sit between the panel and the patterned page.",
+      "If the wrapper is transparent, inspect its effects. A filter, a mask, another backdrop filter or `opacity` below one can limit how far behind the panel the browser samples. The Filter Effects draft describes this boundary as a backdrop root. Details can vary by browser. Disable one effect at a time and compare.",
+      "If the header needs a fade, try applying it to a decorative sibling of the panel. Raising the panel’s `z-index` changes painting order, but cannot reliably extend the backdrop beyond that boundary."
+    ],
+    "tw": [
+      "找出遮住後方景物的圖層",
+      "假設獨立面板上的模糊正常，移入頁首後就消失。從最近的外層容器開始，暫時移除可能擋在面板和頁面圖案之間的實色背景。",
+      "若外層是透明的，請檢查它的效果。濾鏡、遮罩、另一層背景濾鏡或小於一的 `opacity`，都可能限制瀏覽器向後取樣的範圍。Filter Effects 草案把這道邊界稱為背景根節點。各瀏覽器的細節可能不同，請一次停用一個效果來比較。",
+      "若頁首需要淡出，可以試著把效果放在裝飾用的相鄰元素上，讓整個頁首維持原貌。提高面板的 `z-index` 會改變繪製順序，卻未必能讓背景取樣跨越這道邊界。"
+    ],
+    "cn": [
+      "找出挡住后方景物的图层",
+      "假设独立面板上的模糊正常，移入页眉后就消失。从最近的外层容器开始，暂时移除可能挡在面板和页面图案之间的实色背景。",
+      "如果外层是透明的，请检查它的效果。滤镜、蒙版、另一层背景滤镜或小于一的 `opacity`，都可能限制浏览器向后采样的范围。Filter Effects 草案把这道边界称为背景根节点。各浏览器的细节可能不同，请一次停用一个效果来比较。",
+      "如果页眉需要淡出，可以试着把效果放在装饰用的相邻元素上，让整个页眉保持原貌。提高面板的 `z-index` 会改变绘制顺序，却未必能让背景采样跨过这道边界。"
+    ],
+    "ja": [
+      "背後を遮るレイヤーを探す",
+      "単独のパネルではぼかしが効くのにヘッダーに入れると消えるとします。まず一番近い親を調べます。パネルとページの模様の間にある不透明な背景を一時的に外します。",
+      "親が透明なら効果を調べます。フィルター、マスク、別の背景フィルター、1 未満の `opacity` などで、ブラウザーが背後のどこまで取り込めるかが制限されることがあります。Filter Effects 草案ではこの境界を背景ルートと呼びます。ブラウザーで細部が異なることがあるので、一つずつ外して比べます。",
+      "ヘッダーにフェードが必要なら、装飾用の兄弟要素だけに指定してみます。パネルの `z-index` を上げると描画順は変わりますが、必ずしもこの境界の先まで背景を広げられるわけではありません。"
+    ],
+    "ko": [
+      "배경을 가리는 레이어 찾기",
+      "단독 패널에서는 흐림이 잘 보이는데 헤더 안으로 옮기면 사라진다고 가정합니다. 가장 가까운 바깥 요소부터 확인합니다. 패널과 페이지 무늬 사이를 막을 수 있는 불투명 배경을 잠시 제거합니다.",
+      "바깥 요소가 투명하다면 효과를 확인합니다. 필터, 마스크, 다른 배경 필터, 1 미만의 `opacity`는 브라우저가 얼마나 뒤까지 가져올지 제한할 수 있습니다. Filter Effects 초안은 이 경계를 배경 루트라고 합니다. 브라우저마다 세부 동작이 다를 수 있으므로 효과를 하나씩 끄며 비교합니다.",
+      "헤더에 페이드 효과가 필요하다면 장식용 형제 요소에만 적용해 보세요. 패널의 `z-index`를 높이면 그리기 순서는 달라지지만 배경이 그 경계 너머로 확장된다는 보장은 없습니다."
+    ],
+    "th": [
+      "หาเลเยอร์ที่บังฉากหลัง",
+      "สมมติว่าแผงเดี่ยวเบลอได้ แต่เมื่อย้ายเข้าไปในส่วนหัวกลับไม่เห็นการเบลอ เริ่มตรวจกล่องครอบใกล้ที่สุด ปิดพื้นหลังทึบที่อาจคั่นระหว่างแผงกับลายบนหน้าชั่วคราว",
+      "หากกล่องครอบโปร่งใส ให้ตรวจเอฟเฟกต์ ฟิลเตอร์ มาสก์ ฟิลเตอร์ฉากหลังอีกชั้น หรือ `opacity` ต่ำกว่าหนึ่ง อาจจำกัดว่าเบราว์เซอร์จะเก็บภาพลึกไปด้านหลังแค่ไหน ร่าง Filter Effects เรียกขอบเขตนี้ว่ารากฉากหลัง รายละเอียดอาจต่างกันตามเบราว์เซอร์ ลองปิดทีละเอฟเฟกต์แล้วเทียบกัน",
+      "หากส่วนหัวต้องค่อย ๆ จาง ลองใส่เอฟเฟกต์เฉพาะองค์ประกอบตกแต่งระดับเดียวกัน การเพิ่ม `z-index` ของแผงเปลี่ยนลำดับการวาด แต่ไม่ได้รับประกันว่าจะขยายการเก็บฉากหลังข้ามขอบเขตนั้นได้"
+    ],
+    "source": "https://drafts.csswg.org/filter-effects-2/#BackdropRoot"
+  },
+  {
+    "id": "scroll-test",
+    "en": [
+      "Test a moving backdrop",
+      "A sticky toolbar can stay in the same spot while the pixels underneath change on every scroll. Check it on the devices you actually support with a realistic page of cards, images and text. Record a scroll in the performance tools with the effect on and again with it off.",
+      "If frames are missed, narrow the filtered area to the toolbar itself, use a smaller blur and compare with a more opaque background. Avoid putting a separate blur on every control when one surface can serve the whole row.",
+      "Check positioning as well. A backdrop filter on an ordinary toolbar can become the containing block for a fixed descendant. Open any fixed menu and verify its position as the page scrolls.",
+      "A successful `@supports` check confirms that the browser accepts the syntax. Compare the sharpness of the same stripe just inside and outside the panel to verify the rendered effect too."
+    ],
+    "tw": [
+      "測試捲動中的背景",
+      "黏在頂端的工具列可以停在同一個位置，底下的像素卻會在每次捲動時改變。請在實際支援的裝置上，使用有卡片、圖片與文字的真實頁面測試。在效能工具錄製一次捲動，再關掉效果錄一次。",
+      "若出現掉格，請把濾鏡範圍縮到工具列本身，降低模糊程度，再與較不透明的背景比較。若一個表面就能涵蓋整列，便不必為每個控制項分別套用模糊。",
+      "也要檢查定位。一般工具列設定背景濾鏡後，可能成為固定定位後代的包含區塊。打開固定定位的選單，在頁面捲動時確認位置。",
+      "通過 `@supports` 檢查表示瀏覽器接受這段語法。也請比較同一條斜紋在面板邊界內外的清晰程度，確認實際渲染效果。"
+    ],
+    "cn": [
+      "测试滚动中的背景",
+      "吸附在顶部的工具栏可以停在同一个位置，底下的像素却会在每次滚动时变化。请在实际支持的设备上，使用有卡片、图片与文字的真实页面测试。在性能工具中录制一次滚动，再关闭效果录一次。",
+      "如果出现掉帧，请把滤镜范围缩到工具栏本身，降低模糊程度，再与更不透明的背景比较。如果一个表面就能覆盖整行，就不必为每个控件分别应用模糊。",
+      "也要检查定位。普通工具栏设置背景滤镜后，可能成为固定定位后代的包含块。打开固定定位的菜单，在页面滚动时确认位置。",
+      "通过 `@supports` 检查表示浏览器接受这段语法。也请比较同一条斜纹在面板边界内外的清晰程度，确认实际渲染效果。"
+    ],
+    "ja": [
+      "スクロール中の背景を試す",
+      "上に張り付くツールバーの位置が変わらなくても、下の画素はスクロールごとに変化します。実際に対応する端末でカード、画像、テキストが並ぶページを使います。効果の有無を切り替えてパフォーマンスツールでスクロールを記録します。",
+      "フレームが落ちるなら処理範囲をツールバー自体に絞り、ぼかしを小さくして、不透明度を上げた背景とも比較します。列全体を一枚で処理できるなら操作部ごとにぼかす必要はありません。",
+      "配置も確認します。通常のツールバーに背景フィルターがあると固定配置の子孫の包含ブロックになることがあります。固定メニューを開き、スクロール中の位置を確認します。",
+      "`@supports` で確認できるのは構文が受け入れられることです。同じ縞がパネルの境界のすぐ内側と外側でどの程度鮮明かを比べて、レンダリング結果も確かめます。"
+    ],
+    "ko": [
+      "스크롤할 때 배경 테스트하기",
+      "상단에 붙는 도구 모음의 위치는 그대로여도 아래 픽셀은 스크롤할 때마다 달라집니다. 실제 지원 기기에서 카드, 이미지, 글이 있는 현실적인 페이지로 확인합니다. 성능 도구에서 효과를 켰을 때와 껐을 때의 스크롤을 각각 기록합니다.",
+      "프레임이 누락된다면 필터 영역을 도구 모음 자체로 좁히고 흐림을 줄인 뒤 불투명도를 높인 배경과 비교합니다. 한 면으로 행 전체를 처리할 수 있다면 컨트롤마다 흐림 효과를 추가하지 않아도 됩니다.",
+      "위치도 확인하세요. 일반 도구 모음에 배경 필터를 적용하면 고정 위치 하위 요소의 컨테이닝 블록이 될 수 있습니다. 고정 메뉴를 열어 페이지 스크롤 중 위치를 확인합니다.",
+      "`@supports` 검사를 통과하면 브라우저가 구문을 받아들인다는 뜻입니다. 패널 경계 바로 안쪽과 바깥쪽에서 같은 줄무늬의 선명도를 비교해 렌더링 결과도 확인하세요."
+    ],
+    "th": [
+      "ทดสอบฉากหลังขณะเลื่อน",
+      "แถบเครื่องมือที่ติดด้านบนอยู่ที่เดิมได้แม้พิกเซลด้านล่างเปลี่ยนทุกครั้งที่เลื่อน ลองบนอุปกรณ์ที่รองรับจริงด้วยหน้าที่มีการ์ด รูปภาพ และข้อความ บันทึกการเลื่อนในเครื่องมือวัดประสิทธิภาพทั้งตอนเปิดและปิดเอฟเฟกต์",
+      "หากเฟรมตก ให้จำกัดพื้นที่ฟิลเตอร์เฉพาะแถบเครื่องมือ ลดการเบลอ แล้วเทียบกับพื้นหลังที่ทึบขึ้น หากใช้พื้นเดียวครอบทั้งแถวได้ ก็ไม่จำเป็นต้องเบลอแยกทุกตัวควบคุม",
+      "ตรวจตำแหน่งด้วย แถบเครื่องมือทั่วไปที่ใช้ฟิลเตอร์ฉากหลังอาจกลายเป็นบล็อกครอบขององค์ประกอบลูกหลานที่ตรึงตำแหน่ง เปิดเมนูที่ตรึงไว้แล้วตรวจตำแหน่งขณะเลื่อนหน้า",
+      "การผ่าน `@supports` ยืนยันว่าเบราว์เซอร์ยอมรับไวยากรณ์ ให้เทียบความคมของแถบเดียวกันตรงขอบแผงทั้งด้านในและนอกเพื่อตรวจผลการเรนเดอร์ด้วย"
+    ]
+  }
+]

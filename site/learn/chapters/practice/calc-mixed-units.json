@@ -1,0 +1,105 @@
+[
+  {
+    "id": "reserve-the-slot",
+    "en": [
+      "Where did the extra 48px come from?",
+      "Both items use `flex: none`. They keep their specified widths. The `100%` on A uses the full `200px` content width of the container. B still needs `48px` of its own, so the row asks for `248px`.",
+      "At `calc(100% - 48px)`, the same percentage resolves to `200px` and the subtraction leaves `152px`. Add B back to reach `200px`. The two lower readings now match the extent of the upper ruler."
+    ],
+    "tw": [
+      "多出來的 48px 從哪裡來",
+      "兩個項目都用了 `flex: none`，各自保留指定寬度。A 的 `100%` 取容器完整的 `200px` 內容寬度。B 自己還需要 `48px`，因此整排要求的空間達到 `248px`。",
+      "換成 `calc(100% - 48px)`，同一個百分比仍算出 `200px`，扣除固定部分後剩 `152px`。把 B 加回去剛好是 `200px`。現在下方兩個讀值合計和上方標尺一樣長。"
+    ],
+    "cn": [
+      "多出来的 48px 从哪里来",
+      "两个项目都用了 `flex: none`，各自保留指定宽度。A 的 `100%` 取容器完整的 `200px` 内容宽度。B 自己还需要 `48px`，所以整行要求的空间达到 `248px`。",
+      "换成 `calc(100% - 48px)`，同一个百分比仍算出 `200px`，减去固定部分后剩下 `152px`。把 B 加回来正好是 `200px`。现在下方两个读数合计和上方标尺一样长。"
+    ],
+    "ja": [
+      "余分な 48px はどこから来るか",
+      "どちらの項目も `flex: none` で指定幅を保ちます。A の `100%` はコンテナーの内容幅 `200px` 全体です。B にも `48px` 必要なので、行が要求する幅は `248px` になります。",
+      "`calc(100% - 48px)` にしても百分率は同じ `200px` です。引き算の後に `152px` が残り、B を加えると `200px` になります。下の二つの数値の合計が上の目盛りの長さと一致します。"
+    ],
+    "ko": [
+      "추가 48px의 출처",
+      "두 항목은 모두 `flex: none`을 사용해 지정한 너비를 유지합니다. A의 `100%`는 컨테이너 콘텐츠 너비 `200px` 전체입니다. B도 따로 `48px`이 필요하므로 행이 요구하는 총너비는 `248px`입니다.",
+      "`calc(100% - 48px)`에서도 백분율은 똑같이 `200px`입니다. 고정된 부분을 빼면 `152px`이 남습니다. B를 더하면 `200px`입니다. 이제 아래 두 눈금의 합이 위 눈금 길이와 일치합니다."
+    ],
+    "th": [
+      "ส่วนเกิน 48px มาจากไหน",
+      "ทั้งสองรายการใช้ `flex: none` จึงรักษาความกว้างที่ระบุไว้ ค่า `100%` ของ A ใช้ความกว้างเนื้อหาทั้งหมดของคอนเทนเนอร์คือ `200px` ส่วน B ยังต้องการอีก `48px` แถวนี้จึงต้องใช้ `248px`",
+      "เมื่อเปลี่ยนเป็น `calc(100% - 48px)` เปอร์เซ็นต์เดิมยังเท่ากับ `200px` เมื่อลบส่วนคงที่ออกจะเหลือ `152px` บวก B กลับเข้าไปได้ `200px` ผลรวมของสองค่าด้านล่างจึงตรงกับความยาวของไม้บรรทัดด้านบน"
+    ],
+    "source": "https://www.w3.org/TR/css-values-4/#calc-func"
+  },
+  {
+    "id": "include-the-gap",
+    "en": [
+      "Include the gap in the calculation",
+      "Add a `12px` gap and reserve it in the calculation. A now gets `140px`. Widen the container to `260px`. The fixed costs stay at `60px`, so A takes all the additional room and reaches `200px`.",
+      "Give A `8px` of padding on each side. With the default `content-box` sizing the row overruns the container by `16px`. The example uses `border-box` to include both edges in the requested width. In Master CSS, put `gap(12)` on the parent, `box-border (width:calc(100%_-_48px_-_12px))` on A and `w(48)` on B."
+    ],
+    "tw": [
+      "間距也會占用寬度",
+      "加上 `12px` 間距，把這筆空間也列入算式。A 現在分到 `140px`。把容器加寬到 `260px`，固定占用的寬度仍是 `60px`，因此新增的空間全給 A，讓它長到 `200px`。",
+      "替 A 的左右各加 `8px` 內距。採用預設的 `content-box` 時，整排會超出容器 `16px`。範例改用 `border-box`，讓指定寬度包含兩側的內距。用 Master CSS 時，父元素加上 `gap(12)`，A 加上 `box-border (width:calc(100%_-_48px_-_12px))`，B 加上 `w(48)`。"
+    ],
+    "cn": [
+      "间距也会占用宽度",
+      "加上 `12px` 间距，在算式里也要预留这部分空间。A 现在分到 `140px`。把容器加宽到 `260px`，固定占用的宽度仍是 `60px`，因此新增的空间全给 A，让它长到 `200px`。",
+      "给 A 的左右各加 `8px` 内边距。采用默认的 `content-box` 时，整行会超出容器 `16px`。示例改用 `border-box`，将两侧内边距计入指定宽度。使用 Master CSS 时，给父元素加上 `gap(12)`，给 A 加上 `box-border (width:calc(100%_-_48px_-_12px))`，给 B 加上 `w(48)`。"
+    ],
+    "ja": [
+      "間隔の幅も計算に入れる",
+      "間隔を `12px` 追加し、その幅も式で確保します。A の幅は `140px` です。コンテナーを `260px` に広げても固定分は `60px` のままです。増えた分はすべて A に渡り、幅は `200px` になります。",
+      "A の左右に `8px` ずつパディングを加えます。既定の `content-box` だと行が `16px` はみ出します。例では `border-box` で両端のパディングも指定幅に含めます。Master CSS では親に `gap(12)`、A に `box-border (width:calc(100%_-_48px_-_12px))`、B に `w(48)` を付けます。"
+    ],
+    "ko": [
+      "간격도 같은 너비를 사용합니다",
+      "간격 `12px`을 추가하고 계산식에도 반영합니다. 이제 A의 너비는 `140px`입니다. 컨테이너를 `260px`로 넓혀도 고정된 부분은 `60px`입니다. 늘어난 공간이 모두 A로 가서 너비가 `200px`이 됩니다.",
+      "A의 좌우에 각각 `8px` 패딩을 넣으세요. 기본값 `content-box`에서는 행이 컨테이너보다 `16px` 넘칩니다. 예제는 `border-box`로 양쪽 패딩을 지정한 너비에 포함합니다. Master CSS에서는 부모에 `gap(12)`, A에 `box-border (width:calc(100%_-_48px_-_12px))`, B에 `w(48)`을 지정합니다."
+    ],
+    "th": [
+      "ช่องไฟก็ใช้ความกว้างส่วนเดียวกัน",
+      "เพิ่มช่องไฟ `12px` แล้วกันที่เผื่อไว้ในสูตรด้วย A จะได้ `140px` เมื่อขยายคอนเทนเนอร์เป็น `260px` ส่วนคงที่ยังใช้ `60px` พื้นที่ที่เพิ่มจึงไปอยู่ที่ A ทั้งหมด ทำให้กว้าง `200px`",
+      "เพิ่มระยะด้านในซ้ายขวาให้ A ข้างละ `8px` เมื่อใช้ค่าเริ่มต้น `content-box` แถวจะล้นคอนเทนเนอร์ `16px` ตัวอย่างใช้ `border-box` เพื่อรวมระยะทั้งสองด้านไว้ในความกว้างที่กำหนด ใน Master CSS ให้ใส่ `gap(12)` ที่องค์ประกอบแม่ ใส่ `box-border (width:calc(100%_-_48px_-_12px))` ที่ A และ `w(48)` ที่ B"
+    ],
+    "css": "section {\n  display: flex;\n  width: 200px;\n  gap: 12px;\n}\nb, i { flex: none; }\nb {\n  box-sizing: border-box;\n  width: calc(100% - 48px - 12px);\n  padding-inline: 8px;\n}\ni { width: 48px; }",
+    "html": "<section><b>A</b><i>B</i></section>",
+    "classes": "gap(12) box-border (width:calc(100%_-_48px_-_12px)) w(48)"
+  },
+  {
+    "id": "parse-or-fit",
+    "en": [
+      "A missing rule or a box that cannot fit?",
+      "Test `CSS.supports(\"width\", \"calc(100%-48px)\")`. The missing spaces cause a syntax failure. A bare zero also changes the type of this expression. Subtract `0px` if a length can be zero.",
+      "A valid expression can still run out of room. At a container width of `40px` the fixed slot and gap alone need `60px`. A still needs `16px` of padding, bringing the total to `76px`. Even on its own line, B is `8px` too wide. Try `flex-direction: column` on the container and set `width: 100%` on both items, keeping `border-box` on A."
+    ],
+    "tw": [
+      "算式無效或空間不夠",
+      "試著執行 `CSS.supports(\"width\", \"calc(100%-48px)\")`。少了空格，語法就不成立。只寫數字零也會改變算式的型別。要減去的長度可能是零時，用 `0px` 表示。",
+      "算式有效也可能空間不足。容器寬 `40px` 時，光是固定欄位和間距就需要 `60px`。A 還需要 `16px` 內距，合計 `76px`。即使讓 B 單獨占一行，仍會超出 `8px`。試著把容器改成 `flex-direction: column`，兩個項目都設為 `width: 100%`，並保留 A 的 `border-box`。"
+    ],
+    "cn": [
+      "算式无效还是空间不够",
+      "试着执行 `CSS.supports(\"width\", \"calc(100%-48px)\")`。缺少空格会造成语法错误。只写数字零也会改变算式的类型。要减去的长度可能为零时，用 `0px` 表示。",
+      "算式有效也可能空间不足。容器宽 `40px` 时，光是固定栏位和间距就需要 `60px`。A 还需要 `16px` 内边距，合计 `76px`。即使让 B 单独占一行，仍会超出 `8px`。试着把容器改成 `flex-direction: column`，两个项目都设为 `width: 100%`，并保留 A 的 `border-box`。"
+    ],
+    "ja": [
+      "構文の誤りと幅の不足を切り分ける",
+      "`CSS.supports(\"width\", \"calc(100%-48px)\")` を試します。空白がないと構文エラーになります。単位のないゼロも型を変えます。引く長さがゼロになる場合は `0px` を使います。",
+      "式が正しくても収まらない場合があります。コンテナーが `40px` なら固定欄と間隔だけで `60px` 必要です。A のパディング `16px` を足すと合計 `76px` です。B だけを次の行に移しても `8px` はみ出します。コンテナーに `flex-direction: column`、両方の項目に `width: 100%` を指定してみましょう。A の `border-box` は残します。"
+    ],
+    "ko": [
+      "잘못된 식과 공간 부족 구별하기",
+      "`CSS.supports(\"width\", \"calc(100%-48px)\")`를 실행하세요. 공백이 빠져 구문 오류가 납니다. 단위 없는 0도 식의 자료형을 바꿉니다. 빼는 길이가 0일 수 있다면 `0px`을 쓰세요.",
+      "유효한 식이라도 공간이 모자랄 수 있습니다. 컨테이너 너비가 `40px`이라면 고정 칸과 간격만 해도 `60px`이 필요합니다. A의 패딩 `16px`까지 더하면 총 `76px`입니다. B만 다음 줄로 내려도 `8px` 넘칩니다. 컨테이너에는 `flex-direction: column`을, 두 항목에는 `width: 100%`를 지정해 보세요. A의 `border-box`는 유지합니다."
+    ],
+    "th": [
+      "แยกสูตรผิดออกจากพื้นที่ไม่พอ",
+      "ลองเรียก `CSS.supports(\"width\", \"calc(100%-48px)\")` การขาดช่องว่างทำให้ไวยากรณ์ผิด เลขศูนย์ที่ไม่มีหน่วยก็เปลี่ยนชนิดของค่าในนิพจน์ หากความยาวที่ลบอาจเป็นศูนย์ให้ใช้ `0px`",
+      "สูตรที่ถูกต้องก็อาจมีที่ไม่พอ เมื่อคอนเทนเนอร์กว้าง `40px` เฉพาะช่องคงที่กับช่องไฟก็ต้องใช้ `60px` แล้ว เมื่อบวกระยะขอบด้านในของ A อีก `16px` จะเป็น `76px` แม้แยก B ไปอยู่อีกบรรทัดก็ยังล้น `8px` ลองตั้ง `flex-direction: column` ที่คอนเทนเนอร์และ `width: 100%` ที่ทั้งสองรายการ โดยคง `border-box` ของ A ไว้"
+    ]
+  }
+]

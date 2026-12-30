@@ -2,21 +2,27 @@ import Diagram from '~/site/content/learn-css/components/Diagram.astro'
 import Example from '~/site/content/learn-css/components/Example.astro'
 import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
-Give the outer card a radius and a shadow. Put `overflow: hidden` on an inner wrapper that inherits the radius. Let the shadow extend outside the card and crop the image inside it.
+On a block box, `overflow` controls what happens beyond its padding box. With both axes set to `visible`, the content can paint outside. Both `hidden` and `clip` crop it. Of these two, only `hidden` allows programmatic scrolling. Choose `auto` for scrollbars as needed or `scroll` to request them even when content fits.
 
-On a block box, `overflow` controls what happens beyond its padding box. With both axes set to `visible`, the content can paint outside. Both `hidden` and `clip` crop it. Only `hidden` allows programmatic scrolling of the two. Choose `auto` for scrollbars as needed or `scroll` to request them even when content fits.
+Give the outer card a radius and a shadow. Put `overflow: hidden` on an inner wrapper that inherits the radius. Let the shadow extend outside the card and crop the image inside it.
 
 ## Find the first clipping edge \{#mechanism\}
 
 Temporarily toggle overflow on each ancestor. When the missing edge returns, inspect that box. Check `clip-path` and paint containment too. Increasing z-index changes paint order and cannot extend the clip.
 
-If the ancestor is a carousel that must scroll, keep its overflow. Add space inside the scrolling area for the blur and offset. Test the first and last cards as well as the middle ones.
+If the ancestor is a carousel that must scroll, keep its overflow. [Leave space for the shadow inside the scrolling area](/learn-css/box-shadow-scroll-cut), allowing for the blur and offset. Test the first and last cards as well as the middle ones.
 
 <Diagram lesson="overflow" title="Where the clip belongs" alt="A tight ancestor cuts the left shadow at the card edge. On the right the clip lies inside the shadow." caption="A box can paint its own outer shadow even when it clips its children. An ancestor can still cut that shadow off." />
 
 ## Try it \{#try\}
 
 <Lab client:visible lesson="overflow" title="Where the clip belongs" caption="Switch the tight outer wrapper to visible. The image stays rounded while the shadow extends past its edge." />
+
+## Change the silhouette and the shadow separately \{#two-switches\}
+
+Choose `32px` to make the curve easy to see. Look at the lower corners of the mountain image, then switch from `hidden` to `visible`. The mountain stays inside the same curve. The shadow below the image spreads onto the dotted background. The switch controls an extra wrapper fitted tightly around the whole card.
+
+Leave the wrapper visible and select `0px`. The illustration now has square corners, and the shadow follows the new outline. Try `12px` again. That is the radius in the code example. The artwork is just a way to see the crop. The plain color block in the code lets you reproduce it without an image file.
 
 ## Native CSS \{#css\}
 
@@ -28,10 +34,168 @@ Use `r(12)` and a shadow on the outer card. Use `(border-radius:inherit) overflo
 
 <Example lesson="overflow" />
 
-Tab through the card. Keep focus outlines and floating controls outside the clipped layer if the crop hides them.
+If your card includes links or buttons, use Tab to move through them. Keep focus outlines and floating controls outside the clipped layer if the crop hides them.
+
+## Distinguish paint from scrollable overflow \{#ink-or-content\}
+
+Give a 160px by 80px card an unblurred shadow offset by 12px horizontally and 8px vertically. The shadow reaches past the right and bottom edges. Inspect the tightly fitted wrapper. Its `clientWidth` and `scrollWidth` can both read 160px, and both heights can read 80px. That painted extension is called ink overflow. It does not add an extra 12px of scroll range.
+
+Change the card itself to 172px wide while keeping the wrapper at 160px. You now have a wider descendant box. With `overflow: auto` the wrapper can scroll horizontally. Inspect the two widths separately before deciding that a clipped shadow needs a new scrollbar.
+
+```html
+<section class="window"><article>A</article></section>
+```
+
+```css
+.window {
+  width: 160px;
+  overflow: visible;
+}
+
+.window > article {
+  width: 160px;
+  height: 80px;
+  background: #def;
+  color: #234;
+  box-shadow: 12px 8px 0 #345;
+}
+```
+
+[Technical source · www.w3.org](https://www.w3.org/TR/css-overflow-3/#ink-overflow)
+
+## Test which box owns the shadow \{#own-shadow\}
+
+A box can clip its children and still draw its own outer shadow. Try putting the shadow, `border-radius: 12px` and `overflow: hidden` on the very same card. If it contains only an image, that may be all you need. Now put a tight wrapper around the card and set hidden on the wrapper. The shadow belongs to a descendant of that new box, so the wrapper can cut it off.
+
+Use the two-layer version when only the image must be cropped. A control that needs to hang over the edge can be a sibling of the cropped area. Check for additional wrappers inserted by a carousel, link or animation component before changing the radius again.
+
+## Compare hidden and clip with a scroll request \{#script-scroll\}
+
+Put 180px of content in an 80px panel. In developer tools, set the panel’s `scrollTop` to 48 and read it back. With `overflow: hidden` the panel can report 48 even though the user sees no scrollbar. With `clip` the panel itself stays at zero. Focusing a descendant can also reveal movement that a mouse-wheel test misses.
+
+Choose `auto` when the reader needs access to all the content. Hiding the scrollbar and relying on focus is a poor way to present a long list. If [a list inside a flex column still won’t scroll](/learn-css/flex-scroll-child), check whether its wrapper can shrink vertically.
+
+Clipping works for decorative material that can safely disappear. If a link can land in a clipped area, change the structure or provide a usable way to reveal it.
+
+```html
+<div class="crop"><div>A</div></div>
+```
+
+```css
+.crop {
+  height: 80px;
+  overflow: hidden;
+}
+
+.crop > div {
+  height: 180px;
+  background: linear-gradient(#ade, #ace);
+  color: #123;
+}
+```
+
+[Technical source · www.w3.org](https://www.w3.org/TR/css-overflow-3/#overflow-control)
+
+## Keep the blur visible on both backgrounds \{#tone\}
+
+The card in the example is 192px wide. Its shadow uses a vertical offset of 6px, a blur radius of 16px and no horizontal offset. A translucent black that is easy to see on white can be very hard to distinguish against charcoal. The example sets `color-scheme: light dark` on the card. The `light-dark()` function selects the lighter or stronger shadow according to the scheme in use.
+
+Change the color to a solid purple and set the blur to zero while investigating. A hard edge is easier to trace. Once you have located the clip, restore the blur and both color choices. Test the page’s actual theme controls, especially if you override the system preference.
+
+## Protect the first and last card in a scroller \{#rail-ends\}
+
+In this 252px rail, three cards of 112px and two 16px gaps occupy 368px. Without padding, the last card meets the right edge at the end of the scroll. Its shadow still wants another 4px. Increasing the gap pushes the cards apart, but the last edge is just as tight. Margins outside the scroll container do not help either.
+
+Add 12px of padding to the rail itself. When you scroll all the way to the right you should have room for the hard shadow on the right and below. With a 252px client width and no reserved scrollbar strip, the scroll width becomes 392px and the maximum horizontal offset is 140px. Check both ends again if you replace the hard edge with a blur.
+
+```html
+<div class="rail" tabindex="0">
+  <b>A</b><b>B</b><b>C</b>
+</div>
+```
+
+```css
+.rail {
+  display: flex;
+  box-sizing: border-box;
+  width: 252px;
+  overflow: auto;
+  gap: 16px;
+  padding: 12px;
+}
+
+.rail > b {
+  flex: 0 0 112px;
+  height: 72px;
+  background: #def;
+  color: #123;
+  box-shadow: 4px 6px 0 #669;
+}
+```
+
+## Check what hidden was doing for floats \{#float-containment\}
+
+Replacing `overflow: hidden` with `clip` can make a parent lose height. Consider a plain block whose only content is a floated image 64px high. With hidden, the block establishes a new formatting context that accounts for that float when sizing its automatic height. With clip alone the float can extend out of a zero-height parent. The image may vanish behind the newly collapsed clip.
+
+Set `display: flow-root` on the parent when it needs to contain floats independently. Now you can choose whether to clip. If the old overflow declaration was only a way to include a float in the parent’s height, flow-root with visible overflow may be enough.
+
+```html
+<div class="frame"><div class="thumbnail">A</div></div>
+```
+
+```css
+.frame {
+  display: flow-root;
+  overflow: clip;
+}
+
+.thumbnail {
+  float: left;
+  width: 96px;
+  height: 64px;
+  background: #def;
+  color: #123;
+}
+```
+
+## Extend a deliberate clip by a few pixels \{#extend-clip\}
+
+If a clip is essential, `overflow-clip-margin` can move its edge outward in a supporting browser. Take an ancestor with `overflow: clip` and a child with a hard shadow extending 12px to the right. Try an 8px clip margin. A sample point 6px outside the ancestor can now show the shadow. A point 10px outside remains beyond the clip.
+
+Run this experiment with `clip`. The property does not extend the edge of an ancestor with `overflow: hidden`. Check support for the value you intend to use, then inspect the rendered edge. Keep the layout usable with the default clipping boundary. Use real padding for space that must always be there.
+
+```html
+<div class="edge"><div>A</div></div>
+```
+
+```css
+.edge {
+  width: 160px;
+  overflow: clip;
+  overflow-clip-margin: 8px;
+}
+
+.edge > div {
+  height: 80px;
+  background: #def;
+  color: #123;
+  box-shadow: 12px 0 0 #345;
+}
+```
+
+[Technical source · www.w3.org](https://www.w3.org/TR/css-overflow-3/#overflow-clip-margin)
+
+## Check the card with a keyboard \{#reachable-controls\}
+
+A cropped thumbnail and a cropped focus ring call for different fixes. Tab to the first control, then work backward from the next card. Look for a complete outline on every side and check that no corner of the button is hidden. A mouse can reach one visible part of a control even when its keyboard indicator is hard to see.
+
+Keep the control outside the media crop. A link that wraps the card can draw its own outline, with an inner element responsible for clipping the picture. When the card is inside another scroller, inspect that outer boundary too. Leave enough room around the focused card or scroll it into a position where its indicator is clear.
 
 ## Related reading \{#related\}
 
+- [CSS box-shadow](/learn-css/box-shadow)
+- [Match the radii of nested panels](/learn-css/border-radius)
+- [Block formatting contexts](/learn-css/formatting-context)
 - [Why is z-index not working?](/learn-css/z-index)
 - [Learn CSS](/learn-css)
 - [Declarations](/reference/rules/declarations)

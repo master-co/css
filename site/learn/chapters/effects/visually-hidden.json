@@ -1,0 +1,190 @@
+[
+  {
+    "id": "name-from-contents",
+    "en": [
+      "Start with the name a user needs",
+      "Read a list of links without the surrounding page. An isolated arrow does little to identify its destination. The sample link gets its name from its contents. Marking the arrow `aria-hidden=\"true\"` leaves the words in the adjacent span to supply that name. The example targets a local PDF label to keep the preview self-contained. Use the actual file address on a download page.",
+      "If two reports share the same icon, include the period or department in each name. Keep identifying information visible whenever people also need it to tell the links apart by sight. A short, visible label often saves a reader from having to guess what an icon means."
+    ],
+    "tw": [
+      "先想使用者需要聽到什麼名稱",
+      "把連結清單抽離頁面單獨讀。只有箭頭很難判斷目的地。範例連結的名稱來自內容，在箭頭加上 `aria-hidden=\"true\"` 後，相鄰 span 的文字就能提供名稱。為了讓預覽能獨立運作，範例連到頁內的 PDF 標記。實際下載頁請換成檔案網址。",
+      "若兩份報告使用相同圖示，把期間或部門寫進各自的名稱。若讀者也得靠這些資訊從畫面分辨連結，請讓資訊保持可見。一小段可見的標籤常能省去猜測圖示含意的功夫。"
+    ],
+    "cn": [
+      "先想用户需要听到什么名称",
+      "把链接列表从页面中抽出来单独读。只有箭头很难判断目的地。示例链接的名称来自内容，在箭头上加 `aria-hidden=\"true\"` 后，相邻 span 的文字就能提供名称。为了让预览能独立运行，示例指向页内的 PDF 标记。实际下载页请换成文件地址。",
+      "若两份报告使用相同图标，把时间段或部门写进各自的名称。若读者也得靠这些信息从画面上区分链接，请让信息保持可见。一小段可见的标签常能省去猜测图标含义的功夫。"
+    ],
+    "ja": [
+      "必要な名前から考える",
+      "周りのページを離れてリンク一覧だけを読んでみます。矢印だけでは移動先が分かりにくいものです。例のリンクは内容から名前が決まります。矢印に `aria-hidden=\"true\"` を付けると隣の span のテキストが名前になります。プレビュー内で完結させるため、例のリンク先は同じ文書内の PDF 表示です。ダウンロードページでは実際のファイルのアドレスを使います。",
+      "同じアイコンのレポートが 2 件あればそれぞれの名前に期間や部門を入れます。目で見て区別するのにも必要な情報は表示したままにします。短いラベルが見えていればアイコンの意味を推測する手間が省けます。"
+    ],
+    "ko": [
+      "사용자에게 필요한 이름부터 정하기",
+      "페이지의 다른 부분을 제외하고 링크 목록만 읽어 보세요. 화살표 하나만으로는 목적지를 알기 어렵습니다. 예제 링크는 콘텐츠에서 이름을 얻습니다. 화살표에 `aria-hidden=\"true\"`를 붙이면 옆 span의 글이 이름을 제공합니다. 예제는 미리보기 안에서 동작하도록 같은 문서의 PDF 표시를 가리킵니다. 다운로드 페이지에서는 실제 파일 주소를 사용하세요.",
+      "같은 아이콘을 쓰는 보고서가 두 개라면 각 이름에 기간이나 부서를 넣습니다. 눈으로도 그 정보가 있어야 링크를 구분할 수 있다면 보이게 둡니다. 짧은 레이블만 보여도 아이콘의 의미를 추측할 수고를 덜 수 있습니다."
+    ],
+    "th": [
+      "เริ่มจากชื่อที่ผู้ใช้ต้องการ",
+      "ลองอ่านเฉพาะรายการลิงก์โดยไม่มีข้อความรอบข้าง ลูกศรเพียงตัวเดียวบอกปลายทางได้ยาก ลิงก์ตัวอย่างได้ชื่อจากเนื้อหา เมื่อใส่ `aria-hidden=\"true\"` ที่ลูกศร ข้อความใน span ข้าง ๆ จะเป็นชื่อของลิงก์ ตัวอย่างชี้ไปที่คำว่า PDF ภายในเอกสารเดียวกันเพื่อให้ทดลองได้ในหน้าตัวอย่าง เมื่อทำหน้าดาวน์โหลดให้ใช้ที่อยู่ไฟล์จริง",
+      "ถ้ารายงานสองฉบับใช้ไอคอนเดียวกัน ให้ใส่ช่วงเวลาหรือชื่อแผนกในชื่อของแต่ละลิงก์ ถ้าจำเป็นต้องใช้ข้อมูลนี้เพื่อแยกลิงก์ด้วยสายตา ให้แสดงข้อมูลไว้ด้วย ป้ายสั้น ๆ ที่มองเห็นได้มักช่วยให้ผู้อ่านไม่ต้องเดาความหมายของไอคอน"
+    ],
+    "source": "https://www.w3.org/TR/accname-1.2/#computation-steps"
+  },
+  {
+    "id": "pieces",
+    "keys": [
+      "position: absolute",
+      "width: 1px; height: 1px",
+      "white-space: nowrap; overflow: hidden",
+      "clip-path: inset(50%)"
+    ],
+    "en": [
+      "What each declaration prevents",
+      "Take the label out of the row’s sizing calculations. Anchor it to a positioned parent close to the icon. The preview deliberately puts it just beyond the right edge to expose the text before clipping.",
+      "Give the label a small box. Remove padding and borders that a shared badge style might add. The visible parent still needs a comfortable hit area and a focus ring.",
+      "Keep the label on one line. The preview allows overflow so you can see the text before clipping. In the order list below, clip overflow at the box so long translated names cannot spill across the page or add an unexpected horizontal scrollbar.",
+      "The half-size insets meet at the center and remove the remaining painted pixel. Put `(clip-path:inset(50%))` on that small span only. The icon and the link’s own focus indicator remain visible."
+    ],
+    "tw": [
+      "每項宣告解決什麼問題",
+      "讓標籤不參與整列的尺寸計算，定位在靠近圖示的父元素內。預覽刻意把它放在右邊緣外側，好讓裁切前能看見文字。",
+      "給標籤一個小盒子，清除共用徽章樣式可能加入的內距和邊框。可見的父元素仍需容易點選的範圍和焦點環。",
+      "讓標籤保持單行。預覽刻意允許文字溢出，才能在裁切前看見文字。下方的訂單清單則在盒子邊緣裁去溢出部分，避免較長的翻譯跨過頁面或造成意外的水平捲軸。",
+      "從兩側各內縮一半，在中心相接，剩下的一個像素也會隱去。只把 `(clip-path:inset(50%))` 放在小 span 上。圖示和連結本身的焦點標記仍然可見。"
+    ],
+    "cn": [
+      "每条声明解决什么问题",
+      "让标签不参与整行的尺寸计算，定位在靠近图标的父元素内。预览刻意把它放在右边缘外侧，以便裁剪前能看见文字。",
+      "给标签一个小盒子，清除共用徽章样式可能添加的内边距和边框。可见的父元素仍需方便点击的区域和焦点环。",
+      "让标签保持单行。预览刻意允许文字溢出，才能在裁剪前看见文字。下方的订单列表则在盒子边缘裁掉溢出部分，避免较长的译文跨过页面或造成意外的水平滚动条。",
+      "两侧各内缩一半，在中心相接，剩下的一个像素也会隐藏。只把 `(clip-path:inset(50%))` 放在小 span 上。图标和链接自身的焦点指示仍然可见。"
+    ],
+    "ja": [
+      "各宣言で防げること",
+      "ラベルを行サイズの計算から外します。アイコンの近くで位置指定した親を基準に配置します。プレビューは切り取る前の文字を見せるため、意図的に右端の外へ出しています。",
+      "ラベルを小さなボックスに収めます。共通のバッジスタイルに含まれる余白や境界線も取り除きます。見える親要素には押しやすい領域とフォーカス枠を確保します。",
+      "ラベルを 1 行に保ちます。プレビューでは切り抜き前の文字が見えるよう、はみ出た部分を表示しています。次の注文一覧ではボックスの端で切り取ります。翻訳した長い名前がページにあふれたり、横スクロールバーが現れたりするのを防ぎます。",
+      "両端から半分ずつ内側に寄せると中央で接し、残った 1 ピクセルも消えます。`(clip-path:inset(50%))` はその小さな span にだけ付けます。アイコンとリンク自体のフォーカス表示は残ります。"
+    ],
+    "ko": [
+      "각 선언이 막아 주는 문제",
+      "행 크기 계산에서 레이블을 제외합니다. 아이콘 가까이에 위치가 지정된 부모를 기준으로 배치합니다. 미리보기에서는 자르기 전 글자를 보여 주기 위해 일부러 오른쪽 가장자리 밖으로 뺐습니다.",
+      "레이블에 작은 상자를 줍니다. 공통 배지 스타일에서 추가했을 수 있는 안쪽 여백과 테두리를 없앱니다. 보이는 부모에는 여전히 누르기 편한 영역과 포커스 링이 필요합니다.",
+      "레이블을 한 줄로 유지합니다. 미리보기에서는 자르기 전의 글자를 볼 수 있도록 넘치는 부분을 표시합니다. 아래 주문 목록에서는 상자 가장자리에서 자릅니다. 번역한 이름이 길어도 페이지를 가로지르거나 뜻밖의 가로 스크롤바가 생기지 않습니다.",
+      "양쪽에서 절반씩 줄이면 가운데서 만나 남은 한 픽셀도 사라집니다. `(clip-path:inset(50%))`는 작은 span에만 붙입니다. 아이콘과 링크 자체의 포커스 표시는 계속 보입니다."
+    ],
+    "th": [
+      "การประกาศแต่ละข้อป้องกันอะไร",
+      "นำป้ายออกจากการคำนวณขนาดแถว อิงตำแหน่งกับองค์ประกอบแม่ที่กำหนดตำแหน่งไว้ใกล้ไอคอน ตัวอย่างจงใจวางป้ายเลยขอบขวาออกมาเพื่อให้เห็นข้อความก่อนตัด",
+      "กำหนดกล่องเล็ก ๆ ให้ป้าย ลบระยะในและเส้นขอบที่อาจมาจากสไตล์ป้ายร่วม องค์ประกอบแม่ที่มองเห็นยังต้องมีพื้นที่กดที่สะดวกและมีวงแสดงโฟกัส",
+      "ให้ป้ายอยู่บรรทัดเดียว ในตัวอย่างด้านบนจะแสดงส่วนที่ล้นเพื่อให้เห็นข้อความก่อนตัด ส่วนรายการคำสั่งซื้อด้านล่างจะตัดส่วนที่ล้นตรงขอบกล่อง ป้องกันชื่อที่ยาวขึ้นหลังแปลล้นข้ามหน้าหรือทำให้มีแถบเลื่อนแนวนอนโดยไม่ตั้งใจ",
+      "เมื่อตัดจากทั้งสองด้านเข้ามาครึ่งหนึ่ง ขอบจะบรรจบที่กลางกล่องและซ่อนพิกเซลสุดท้าย ใส่ `(clip-path:inset(50%))` เฉพาะ span เล็ก ๆ นี้ ไอคอนและตัวบอกโฟกัสของลิงก์ยังมองเห็นได้"
+    ]
+  },
+  {
+    "id": "distinct-actions",
+    "en": [
+      "Label repeated actions in an order list",
+      "Both buttons say Edit. Include the order number in each button after the visible verb, with a separating space. Someone reading controls out of context can then distinguish “Edit order 41” from “Edit order 58”. The visible word remains at the beginning of each name, which also helps people referring to it by voice.",
+      "Use this layout for a list that already shows the order number in each row. Keep the number in sync when the list sorts. Inspect the name after sorting and after changing the language. A translation may need to change the order of the visible and hidden words."
+    ],
+    "tw": [
+      "區分訂單清單中重複的操作",
+      "兩個按鈕都寫著「Edit」（編輯）。在按鈕裡可見的動詞後留一個空格，接上訂單編號。單獨閱讀控制項時就能區分「Edit order 41」和「Edit order 58」。名稱開頭仍是畫面上看得到的詞，也方便用語音指定。",
+      "這種排版適用於每列都已顯示訂單編號的清單。排序時要同步更新編號。排序和切換語言後都要檢查名稱。翻譯時可能需要調整可見和隱藏詞句的順序。"
+    ],
+    "cn": [
+      "区分订单列表中重复的操作",
+      "两个按钮都写着“Edit”（编辑）。在按钮里可见的动词后留一个空格，接上订单编号。单独阅读控件时就能区分“Edit order 41”和“Edit order 58”。名称开头仍是画面上看得见的词，也方便用语音指定。",
+      "这种布局适用于每行都已显示订单编号的列表。排序时要同步更新编号。排序和切换语言后都检查名称。翻译时可能需要调整可见和隐藏词句的顺序。"
+    ],
+    "ja": [
+      "注文一覧の同じ操作を区別する",
+      "どちらのボタンにも「Edit」（編集）と表示します。例ではボタン内の見える動詞の後に空白を入れて注文番号を続けます。操作部品だけを読み上げても「Edit order 41」と「Edit order 58」を区別できます。画面にある単語が名前の先頭に残るため、音声での指定にも役立ちます。",
+      "各行に注文番号が表示されている一覧で使う配置です。並べ替えても番号を一致させます。並べ替え後と言語の変更後に名前を確認します。翻訳に応じて見える語と隠す語の順序を変えることもあります。"
+    ],
+    "ko": [
+      "주문 목록에서 반복되는 동작 구분하기",
+      "두 버튼 모두 ‘Edit’(수정)이라고 표시합니다. 버튼 안에서 보이는 동사 뒤에 공백 하나를 두고 주문 번호를 넣습니다. 컨트롤만 따로 읽을 때도 ‘Edit order 41’과 ‘Edit order 58’을 구별할 수 있습니다. 화면에 보이는 단어가 이름 맨 앞에 있어 음성으로 지정할 때도 도움이 됩니다.",
+      "각 행에 주문 번호가 이미 보이는 목록에 맞는 배치입니다. 목록을 정렬해도 번호를 일치시키세요. 정렬하거나 언어를 바꾼 뒤 이름을 확인합니다. 번역에 따라 보이는 말과 숨긴 말의 순서를 바꿔야 할 수도 있습니다."
+    ],
+    "th": [
+      "แยกการกระทำที่ซ้ำกันในรายการคำสั่งซื้อ",
+      "ทั้งสองปุ่มมีคำว่า “Edit” (แก้ไข) เพิ่มเลขคำสั่งซื้อในปุ่มต่อจากคำกริยาที่มองเห็น โดยคั่นด้วยช่องว่าง เมื่อฟังเฉพาะตัวควบคุมจะแยก “Edit order 41” ออกจาก “Edit order 58” ได้ คำที่เห็นบนจอยังอยู่ต้นชื่อ ซึ่งช่วยคนที่สั่งงานด้วยเสียงด้วย",
+      "ใช้รูปแบบนี้กับรายการที่แสดงเลขคำสั่งซื้อในแต่ละแถวอยู่แล้ว เมื่อเรียงรายการใหม่ต้องให้เลขตรงกัน ตรวจชื่อหลังเรียงและหลังเปลี่ยนภาษา คำแปลอาจต้องสลับลำดับคำที่แสดงกับคำที่ซ่อน"
+    ],
+    "css": ".orders button {\n  position: relative;\n  padding: .5em 1em;\n}\n.context {\n  position: absolute;\n  inset: 0 auto auto 0;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  border: 0;\n  white-space: nowrap;\n  overflow: hidden;\n  clip-path: inset(50%);\n}",
+    "html": "<ul class=\"orders\" lang=\"en\">\n  <li>41\n    <button type=\"button\">\n      Edit <span class=\"context\">order 41</span>\n    </button>\n  </li>\n  <li>58\n    <button type=\"button\">\n      Edit <span class=\"context\">order 58</span>\n    </button>\n  </li>\n</ul>",
+    "source": "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html"
+  },
+  {
+    "id": "when-text-vanishes",
+    "en": [
+      "Find a missing or repeated name",
+      "If the link is announced only as a link, inspect the name source in the browser’s accessibility panel. Look up the span’s parent chain for `aria-hidden=\"true\"`. Adding `aria-hidden=\"false\"` lower in a hidden branch cannot reliably restore it. Keep the icon and the text in separate branches.",
+      "If the name sounds wrong even though the words are present, check `aria-labelledby` and `aria-label` on the control. An explicit name can take priority over text inside it. Conversely, an icon with its own title plus an equivalent text span can supply the same action twice. Decide which source owns the label, then remove the redundant one."
+    ],
+    "tw": [
+      "找出名稱遺失或重複的原因",
+      "若只聽到「連結」，請在瀏覽器的無障礙面板查看名稱來源。從 span 往上檢查是否有 `aria-hidden=\"true\"`。在已隱藏的分支內補 `aria-hidden=\"false\"` 無法可靠地恢復名稱。讓圖示和文字分屬不同分支。",
+      "文字都在，名稱卻不對時，檢查控制項上的 `aria-labelledby` 和 `aria-label`。明確指定的名稱可能優先於內部文字。反過來，有標題的圖示加上意思相同的文字 span，也可能把同個動作說兩次。選定標籤的來源，再移除多餘的那一份。"
+    ],
+    "cn": [
+      "查找名称丢失或重复的原因",
+      "若只听到“链接”，请在浏览器的无障碍面板中查看名称来源。从 span 往上检查是否有 `aria-hidden=\"true\"`。在已隐藏的分支内补上 `aria-hidden=\"false\"` 无法可靠地恢复名称。让图标和文字分属不同分支。",
+      "文字都在，名称却不对时，检查控件上的 `aria-labelledby` 和 `aria-label`。显式指定的名称可能优先于内部文本。反过来，有标题的图标加上意思相同的文本 span，也可能把同个操作说两次。选定标签来源，再移除多余的那一份。"
+    ],
+    "ja": [
+      "名前の欠落や重複を調べる",
+      "「リンク」としか読み上げられない場合はブラウザーのアクセシビリティパネルで名前の出所を調べます。span から親をたどって `aria-hidden=\"true\"` を探します。隠れた枝の下位に `aria-hidden=\"false\"` を足しても確実には復元できません。アイコンとテキストは別々の枝に分けます。",
+      "文字があるのに名前が違う場合は操作部品の `aria-labelledby` と `aria-label` を確認します。明示した名前が中のテキストよりも優先されることがあります。逆にアイコンのタイトルと同じ意味の span があると操作名が重複することがあります。ラベルの出所を一つ決めて余分なものを外します。"
+    ],
+    "ko": [
+      "이름이 빠지거나 반복되는 이유 찾기",
+      "‘링크’라고만 읽어 주면 브라우저 접근성 패널에서 이름의 출처를 확인합니다. span부터 부모를 따라가며 `aria-hidden=\"true\"`를 찾습니다. 숨겨진 가지 아래에 `aria-hidden=\"false\"`를 넣어도 이름이 확실하게 복구되지 않습니다. 아이콘과 텍스트를 별개의 가지에 둡니다.",
+      "글자가 있는데도 이름이 다르면 컨트롤의 `aria-labelledby`와 `aria-label`을 확인합니다. 명시한 이름이 내부 텍스트보다 우선할 수 있습니다. 반대로 제목이 있는 아이콘에 뜻이 같은 span까지 있으면 같은 동작을 두 번 읽을 수 있습니다. 레이블의 출처를 정하고 중복을 제거하세요."
+    ],
+    "th": [
+      "หาสาเหตุที่ชื่อหายหรือซ้ำ",
+      "ถ้าได้ยินแค่คำว่า “ลิงก์” ให้ตรวจแหล่งที่มาของชื่อในแผงการเข้าถึงของเบราว์เซอร์ ไล่จาก span ไปตามองค์ประกอบแม่เพื่อหา `aria-hidden=\"true\"` การเติม `aria-hidden=\"false\"` ในระดับที่ต่ำกว่าของกิ่งที่ถูกซ่อนอาจไม่ช่วยให้ชื่อกลับมา แยกไอคอนกับข้อความไว้คนละกิ่ง",
+      "ถ้ามีข้อความอยู่แต่ชื่อไม่ตรง ให้ตรวจ `aria-labelledby` และ `aria-label` บนตัวควบคุม ชื่อที่ระบุโดยตรงอาจมีลำดับความสำคัญเหนือข้อความภายใน ในทางกลับกัน ไอคอนที่มีชื่อเรื่องและ span ที่มีความหมายเดียวกันอาจทำให้อ่านการกระทำซ้ำสองครั้ง เลือกว่าจะใช้ป้ายจากแหล่งใดแล้วนำส่วนซ้ำออก"
+    ],
+    "source": "https://www.w3.org/TR/wai-aria-1.2/#aria-hidden"
+  },
+  {
+    "id": "visible-interaction",
+    "en": [
+      "Check what can still receive focus",
+      "Tab through the controls with clipping enabled. Each stop needs a visible target. Use the utility for a text fragment. If the shortcut itself should stay out of sight until needed, switch to a focus-revealed skip link. A permanently clipped button can leave a keyboard user on an invisible stop.",
+      "Temporarily turn the rule off and check that the words make sense next to the icon. Then restore it, inspect the accessible name again, and listen with a screen reader. The accessibility tree shows the name supplied by the browser. Actual speech also depends on the assistive technology, language and verbosity settings."
+    ],
+    "tw": [
+      "確認鍵盤還能移到哪裡",
+      "啟用裁切後用 Tab 走過每個控制項。每個停靠點都需要可見的目標。把隱藏樣式用在文字片段上。若要讓捷徑本身等到需要時才出現，改用取得焦點才顯示的跳轉連結。按鈕若永久被裁切，鍵盤使用者可能停在看不到的位置。",
+      "暫時關閉規則，檢查文字放在圖示旁是否合理。再恢復規則，重看無障礙名稱，並用螢幕閱讀器聽一次。無障礙樹顯示的是瀏覽器提供的名稱。實際朗讀還會受輔助科技、語言和詳細程度設定影響。"
+    ],
+    "cn": [
+      "确认键盘还能移到哪里",
+      "启用裁剪后用 Tab 走过每个控件。每个停靠点都需要可见的目标。把隐藏样式用在文字片段上。若希望快捷链接本身等到需要时才出现，改用获得焦点才显示的跳转链接。按钮若始终被裁剪，键盘用户可能停在看不到的位置。",
+      "暂时关闭规则，检查文字放在图标旁边是否合理。再恢复规则，重新检查无障碍名称，并用屏幕阅读器听一次。无障碍树显示的是浏览器提供的名称。实际朗读还会受辅助技术、语言和详细程度设置影响。"
+    ],
+    "ja": [
+      "フォーカスが当たる場所を確かめる",
+      "切り取りを有効にして各操作部品を Tab でたどります。停止するたびに対象が見える必要があります。隠すスタイルはテキストの断片に使います。ショートカット自体を必要なときまで隠すには、フォーカス時に現れるスキップリンクを使います。ボタンを常に切り取っているとキーボード操作が見えない位置で止まることがあります。",
+      "ルールを一時的に外し、アイコンの隣に並べたときに意味が通るか確認します。元に戻してアクセシブルな名前をもう一度確認し、スクリーンリーダーで聞きます。アクセシビリティツリーが示すのはブラウザーが提供する名前です。実際の読み上げは支援技術や言語、詳細度の設定によっても変わります。"
+    ],
+    "ko": [
+      "여전히 포커스를 받을 수 있는 곳 확인하기",
+      "클리핑을 켜고 Tab 키로 컨트롤 사이를 이동합니다. 멈추는 곳마다 대상이 보여야 합니다. 숨김 스타일은 텍스트 조각에 적용합니다. 바로 가기 자체를 필요할 때만 보이려면 포커스를 받을 때 나타나는 건너뛰기 링크로 바꿉니다. 버튼을 계속 잘라 두면 키보드 사용자가 보이지 않는 지점에 멈출 수 있습니다.",
+      "규칙을 잠깐 꺼서 아이콘 옆에 놓인 글이 자연스러운지 확인합니다. 다시 켠 뒤 접근 가능한 이름을 확인하고 스크린 리더로 들어 보세요. 접근성 트리에는 브라우저가 제공한 이름이 표시됩니다. 실제로 읽어 주는 내용은 보조 기술과 언어, 상세 수준 설정에도 영향을 받습니다."
+    ],
+    "th": [
+      "ตรวจว่าส่วนใดยังรับโฟกัสได้",
+      "เปิดการตัดแล้วกด Tab ผ่านตัวควบคุม เป้าหมายที่หยุดแต่ละจุดต้องมองเห็นได้ ใช้สไตล์ซ่อนกับข้อความบางส่วน ถ้าต้องการให้ทางลัดปรากฏเมื่อจำเป็นเท่านั้น ให้ใช้ลิงก์ข้ามเนื้อหาที่แสดงเมื่อรับโฟกัส การตัดปุ่มทิ้งตลอดเวลาอาจทำให้ผู้ใช้แป้นพิมพ์หยุดอยู่ที่จุดที่มองไม่เห็น",
+      "ปิดกฎชั่วคราวเพื่อตรวจว่าข้อความสื่อความหมายดีเมื่ออยู่ข้างไอคอน จากนั้นเปิดกฎใหม่ ตรวจชื่อที่เทคโนโลยีสิ่งอำนวยความสะดวกเข้าถึงได้อีกครั้ง แล้วลองฟังผ่านโปรแกรมอ่านหน้าจอ โครงสร้างการเข้าถึงแสดงชื่อที่เบราว์เซอร์ส่งให้ ส่วนเสียงที่อ่านจริงยังขึ้นกับเทคโนโลยีที่ใช้ ภาษา และการตั้งค่าระดับรายละเอียด"
+    ]
+  }
+]

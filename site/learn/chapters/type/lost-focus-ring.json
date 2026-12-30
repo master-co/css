@@ -1,0 +1,227 @@
+[
+  {
+    "id": "focus-or-paint",
+    "en": [
+      "Separate missing focus from missing paint",
+      "Move from A to B with Tab before changing any colors. In the first state B has an outline style, a width and an offset, yet its transparent color gives no visible signal on this pale surface. Switch the color and repeat the same key sequence. Neither button needs to move for the blue outline to appear.",
+      "If B never receives focus, a color change cannot help. Check `document.activeElement` in the document containing the button. Look for a disabled control, a hidden ancestor, an inactive panel or a custom keyboard handler moving focus somewhere else. If B does receive focus, continue with the rendering checks."
+    ],
+    "tw": [
+      "分辨焦點沒移入還是外框沒畫出來",
+      "改顏色前，先按 Tab 從 A 移到 B。第一種狀態下 B 已經有外框樣式、寬度和偏移量，但透明的顏色在這個淺色底面上看不出任何提示。切換顏色後重複相同按鍵操作。藍色外框出現時，兩個按鈕都留在原位。",
+      "若 B 一直沒取得焦點，改色也無法解決。在按鈕所在文件檢查 `document.activeElement`。看看控制項是否停用、祖先是否隱藏、面板是否無法互動，或自訂鍵盤處理程式是否把焦點移到別處。若確認 B 有取得焦點，再檢查渲染。"
+    ],
+    "cn": [
+      "分辨焦点没移入还是轮廓没画出来",
+      "改颜色前，先按 Tab 从 A 移到 B。第一种状态下 B 已经有轮廓样式、宽度和偏移量，但透明的颜色在这个浅色底面上看不出任何提示。切换颜色后重复相同的按键操作。蓝色轮廓出现时，两个按钮都不必移动。",
+      "如果 B 一直没获得焦点，改色也无法解决。在按钮所在文档检查 `document.activeElement`。看看控件是否禁用、祖先是否隐藏、面板是否无法交互，或者自定义键盘处理程序是否把焦点移到别处。如果确认 B 有焦点，再检查渲染。"
+    ],
+    "ja": [
+      "フォーカス移動と描画を切り分ける",
+      "色を変える前に Tab で A から B に移動します。最初から B にはアウトラインのスタイル、幅、オフセットがありますが、色が透明なのでこの淡い背景には目印が見えません。色を切り替えて同じキー操作を繰り返します。ボタンの位置は変わらず青い枠が現れます。",
+      "B にフォーカスが移らないなら色を変えても解決しません。ボタンを含む文書で `document.activeElement` を確認します。部品が無効か、祖先が非表示か、パネルが操作不可か、独自のキー処理で別の場所に移動していないか調べます。B にフォーカスがあるなら描画を調べます。"
+    ],
+    "ko": [
+      "포커스 이동과 표시 문제 구분하기",
+      "색을 바꾸기 전에 Tab으로 A에서 B로 이동합니다. 첫 상태의 B에는 이미 외곽선 스타일과 너비, 간격이 있지만 색이 투명해 이 옅은 바탕에서 아무 표시도 보이지 않습니다. 색을 바꾼 뒤 같은 키 조작을 반복합니다. 두 버튼 모두 움직이지 않고 파란 외곽선이 나타납니다.",
+      "B가 포커스를 받지 못하면 색을 바꿔도 해결되지 않습니다. 버튼이 있는 문서에서 `document.activeElement`를 확인합니다. 비활성 컨트롤, 숨긴 조상, 비활성 패널, 포커스를 다른 곳으로 옮기는 사용자 지정 키보드 처리기가 있는지 봅니다. B가 포커스를 받는다면 렌더링을 확인합니다."
+    ],
+    "th": [
+      "แยกปัญหาโฟกัสออกจากการวาด",
+      "กด Tab จาก A ไป B ก่อนเปลี่ยนสี ในสถานะแรก B มีทั้งรูปแบบ ความกว้าง และระยะห่างของเส้นรอบแล้ว แต่สีโปร่งใสจึงไม่มีสัญญาณที่มองเห็นบนพื้นอ่อนนี้ สลับสีแล้วกดปุ่มตามลำดับเดิม เส้นสีน้ำเงินจะปรากฏโดยที่ปุ่มทั้งสองไม่ต้องขยับ",
+      "ถ้า B ไม่ได้รับโฟกัสเลย เปลี่ยนสีก็ไม่ช่วย ตรวจ `document.activeElement` ในเอกสารที่มีปุ่ม มองหาตัวควบคุมที่ปิดใช้งาน บรรพบุรุษที่ซ่อน แผงที่ไม่พร้อมใช้งาน หรือโค้ดจัดการแป้นพิมพ์ที่ย้ายโฟกัสไปจุดอื่น ถ้า B รับโฟกัสแล้วจึงตรวจการเรนเดอร์"
+    ],
+    "source": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html"
+  },
+  {
+    "id": "matched-state",
+    "en": [
+      "Inspect the state a keyboard triggers",
+      "An element matches `:focus` while it has focus. The more specific question for `:focus-visible` is whether the browser judges a visible indication useful. A keyboard move often qualifies. A mouse click on a button may give a different result. Clicking a text field can still show the indicator because typing is expected.",
+      "Test by tabbing into the control, then force its focus states in developer tools to inspect matching rules. A reset on `:focus` can still win over an earlier rule for `:focus-visible`. Those two pseudo-classes have the same specificity. Check the winning declaration on the actual element, including any shorthand that clears the style."
+    ],
+    "tw": [
+      "檢查鍵盤觸發的狀態",
+      "元素取得焦點時符合 `:focus`。是否符合 `:focus-visible`，還要看瀏覽器是否認為顯示提示有幫助。用鍵盤移動通常符合，滑鼠點按鈕的結果可能不同。點文字欄位時仍可能出現提示，因為接下來通常需要輸入文字。",
+      "先按 Tab 移到控制項，再到開發者工具強制套用焦點狀態，檢查符合的規則。`:focus` 上的重設仍可能蓋過較早的 `:focus-visible` 規則。兩個偽類別的選擇器權重相同。確認實際元素上最後生效的宣告，包含會清除樣式的簡寫。"
+    ],
+    "cn": [
+      "检查键盘触发的状态",
+      "元素获得焦点时匹配 `:focus`。是否匹配 `:focus-visible`，还要看浏览器是否认为显示提示有帮助。用键盘移动通常匹配，鼠标点按钮的结果可能不同。点文本框时仍可能出现提示，因为接下来通常需要输入文字。",
+      "先按 Tab 移到控件，再到开发者工具中强制应用焦点状态，检查匹配的规则。`:focus` 上的重置仍可能覆盖较早的 `:focus-visible` 规则。两个伪类的优先级相同。确认实际元素上最终生效的声明，包括会清除样式的简写。"
+    ],
+    "ja": [
+      "キーボードで一致する状態を確認する",
+      "フォーカスのある要素には `:focus` が一致します。`:focus-visible` には目印を表示すると役立つとブラウザーが判断した場合に一致します。キーボード移動ではよく一致しますが、ボタンをマウスでクリックしたときは異なる場合があります。文字欄は入力が予想されるためクリックでも目印が出ることがあります。",
+      "Tab で部品に移ってから開発者ツールでフォーカス状態を強制し、一致した規則を調べます。`:focus` のリセットが先に書いた `:focus-visible` の規則に勝つことがあります。二つの擬似クラスの詳細度は同じです。スタイルを消す一括指定も含め、実際の要素でどの宣言が効いたか確認します。"
+    ],
+    "ko": [
+      "키보드가 만드는 상태 확인하기",
+      "포커스를 가진 요소는 `:focus`에 일치합니다. `:focus-visible`은 브라우저가 포커스 표시가 유용하다고 판단할 때 일치합니다. 키보드 이동은 보통 해당하지만 마우스로 버튼을 클릭한 결과는 다를 수 있습니다. 텍스트 입력란은 타이핑이 예상되므로 클릭해도 표시가 나타날 수 있습니다.",
+      "Tab을 눌러 컨트롤로 이동한 다음 개발자 도구에서 포커스 상태를 강제로 적용해 일치하는 규칙을 봅니다. `:focus`에 둔 초기화가 앞선 `:focus-visible` 규칙을 이길 수도 있습니다. 두 가상 클래스의 명시도는 같습니다. 스타일을 지우는 단축 속성을 포함해 실제 요소에 적용된 선언을 확인합니다."
+    ],
+    "th": [
+      "ตรวจสถานะที่แป้นพิมพ์ทำให้เกิด",
+      "องค์ประกอบตรงกับ `:focus` เมื่อมีโฟกัส ส่วน `:focus-visible` ขึ้นกับว่าเบราว์เซอร์เห็นว่าควรแสดงตัวบอกโฟกัสหรือไม่ การย้ายด้วยแป้นพิมพ์มักตรงเงื่อนไข คลิกปุ่มด้วยเมาส์อาจต่างออกไป การคลิกช่องข้อความยังอาจแสดงตัวบอกเพราะคาดว่าจะมีการพิมพ์",
+      "ลองกด Tab เข้าหาตัวควบคุม แล้วบังคับสถานะโฟกัสในเครื่องมือนักพัฒนาเพื่อตรวจกฎที่ตรง การรีเซ็ตที่ `:focus` ยังอาจชนะกฎ `:focus-visible` ที่เขียนก่อนหน้า เพราะความเจาะจงของซีเล็กเตอร์ที่ใช้คลาสเทียมสองตัวนี้เท่ากัน ตรวจการประกาศที่มีผลกับองค์ประกอบจริงรวมถึงแบบย่อที่ล้างรูปแบบเส้น"
+    ],
+    "source": "https://www.w3.org/TR/selectors-4/#the-focus-visible-pseudo"
+  },
+  {
+    "id": "outline-parts",
+    "keys": [
+      "outline-style",
+      "outline-width",
+      "outline-color",
+      "outline-offset"
+    ],
+    "en": [
+      "Read the four computed values",
+      "Look for a drawable style such as `solid`. Setting a color alone cannot draw an outline with a style of `none`.",
+      "Start with 3px so you can see every side clearly. Outlines take no layout space and will not push adjacent buttons away.",
+      "Compare the ring with the pixels beside it. Here `#2067bf` against `#eef5ff` has a contrast ratio of about 5.1 to 1.",
+      "A 3px gap plus a 3px line extends roughly 6px beyond each straight edge. A positive offset needs that much clear space."
+    ],
+    "tw": [
+      "讀懂四個計算值",
+      "確認樣式能繪製，例如 `solid`。樣式為 `none` 時，只設顏色畫不出外框。",
+      "先用 3px，讓每一側都清楚可見。外框不占排版空間，不會推開旁邊的按鈕。",
+      "比較外框與旁邊像素的顏色。這裡 `#2067bf` 對 `#eef5ff` 的對比度約為 5.1 比 1。",
+      "間隔 3px 再加上 3px 的線條，會從每條直邊向外延伸約 6px。使用正偏移量時，需要預留這些空間。"
+    ],
+    "cn": [
+      "读懂四个计算值",
+      "确认样式能绘制，例如 `solid`。样式为 `none` 时，只设颜色画不出轮廓。",
+      "先用 3px，让每一侧都清楚可见。轮廓不占布局空间，不会推开旁边的按钮。",
+      "比较轮廓与旁边像素的颜色。这里 `#2067bf` 与 `#eef5ff` 的对比度约为 5.1 比 1。",
+      "间隔 3px 再加上 3px 的线条，会从每条直边向外延伸约 6px。使用正偏移量时，需要预留这些空间。"
+    ],
+    "ja": [
+      "四つの計算値を読む",
+      "`solid` のように描画できるスタイルを確認します。スタイルが `none` なら色だけ指定しても枠は出ません。",
+      "まず 3px にして各辺をはっきり見ます。アウトラインはレイアウトの場所を使わず、隣のボタンを押しません。",
+      "枠と隣接するピクセルの色を比べます。ここでの `#2067bf` と `#eef5ff` のコントラスト比は約 5.1 対 1 です。",
+      "3px の間隔と 3px の線で直線部分から約 6px 外側まで広がります。正のオフセットにはその分の空きが必要です。"
+    ],
+    "ko": [
+      "계산값 네 가지 읽기",
+      "`solid`처럼 그릴 수 있는 스타일인지 확인합니다. 스타일이 `none`이면 색만 지정해도 외곽선이 나오지 않습니다.",
+      "각 변이 잘 보이도록 3px로 시작합니다. 외곽선은 레이아웃 공간을 차지하지 않아 옆 버튼을 밀지 않습니다.",
+      "외곽선과 인접한 픽셀을 비교합니다. 여기서 `#2067bf`와 `#eef5ff`의 대비는 약 5.1 대 1입니다.",
+      "간격 3px과 선 두께 3px을 합쳐 각 직선 가장자리에서 약 6px 바깥으로 뻗습니다. 양수 간격을 쓰려면 이만큼 빈 공간이 필요합니다."
+    ],
+    "th": [
+      "อ่านค่าที่คำนวณทั้งสี่",
+      "หารูปแบบที่วาดได้เช่น `solid` ถ้ารูปแบบเป็น `none` ตั้งสีอย่างเดียวก็วาดเส้นไม่ได้",
+      "เริ่มที่ 3px เพื่อให้เห็นแต่ละด้านชัด เส้นรอบไม่กินพื้นที่เลย์เอาต์และไม่ดันปุ่มข้าง ๆ ออกไป",
+      "เทียบเส้นกับพิกเซลที่ติดกัน ในตัวอย่าง `#2067bf` กับ `#eef5ff` มีอัตราส่วนคอนทราสต์ประมาณ 5.1 ต่อ 1",
+      "ช่องห่าง 3px บวกเส้น 3px ยื่นออกไปจากขอบตรงแต่ละด้านราว 6px เมื่อใช้ระยะห่างเป็นบวกต้องเผื่อที่ว่างเท่านี้"
+    ],
+    "source": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html"
+  },
+  {
+    "id": "clipped-edge",
+    "en": [
+      "Give the outline room inside a panel",
+      "A parent with clipped overflow can cut off a perfectly valid outline. This panel gives the button 8px of padding on every side, enough for the 6px reach of the indicator. Set the panel padding to zero and use Tab again. The line disappears beyond the clipping edge while the button still receives focus.",
+      "If the surrounding frame cannot grow, try a small negative offset to draw the indicator inside the button. Recheck its contrast against the button’s own surface. Leave room around the text and icon so the inward line does not obscure either."
+    ],
+    "tw": [
+      "在面板內為焦點框留空間",
+      "父元素裁切溢位時，即使外框設定正確也可能被切掉。這個面板在按鈕四周各留 8px 內距，足以容納向外延伸 6px 的提示。把面板內距設為零再按 Tab。按鈕仍取得焦點，線條卻消失在裁切邊緣之外。",
+      "若面板無法增大，試著用小幅負偏移量把提示畫進按鈕內。重新檢查它與按鈕本身底色的對比。文字與圖示周圍要留空間，避免內縮的線條遮住它們。"
+    ],
+    "cn": [
+      "在面板内为焦点框留空间",
+      "父元素裁剪溢出时，即使轮廓设置正确也可能被裁掉。这个面板在按钮四周各留 8px 内边距，足以容纳向外延伸 6px 的提示。把面板内边距设为零再按 Tab。按钮仍获得焦点，线条却消失在裁剪边缘之外。",
+      "如果面板无法增大，试试用小幅负偏移量把提示画进按钮内。重新检查它与按钮本身底色的对比。文字和图标周围要留空间，避免内缩的线条遮住它们。"
+    ],
+    "ja": [
+      "パネル内に枠の場所を確保する",
+      "親がはみ出しを切り取ると、指定が正しいアウトラインでも欠けます。このパネルはボタンの周りに各 8px のパディングを取り、6px 外まで広がる目印を収めます。パネルのパディングをゼロにして Tab を試します。ボタンにフォーカスが移っても線は切り取り範囲の外に消えます。",
+      "外枠を広げられない場合は小さな負のオフセットで目印をボタンの中に描いてみます。ボタン自身の背景とのコントラストを再確認し、文字やアイコンを覆わないよう周りに余白を残します。"
+    ],
+    "ko": [
+      "패널 안에 외곽선 자리 확보하기",
+      "부모가 넘치는 부분을 자르면 올바르게 지정된 외곽선도 잘릴 수 있습니다. 이 패널은 버튼 사방에 패딩 8px씩을 둬 6px까지 뻗는 표시를 수용합니다. 패널 패딩을 0으로 바꾸고 Tab을 다시 누릅니다. 버튼은 포커스를 받지만 선은 잘리는 경계 밖으로 사라집니다.",
+      "바깥 틀을 키울 수 없으면 작은 음수 간격으로 버튼 안쪽에 표시를 그려 봅니다. 버튼 자체의 바탕과 대비를 다시 확인합니다. 안으로 들어간 선이 텍스트나 아이콘을 가리지 않도록 여백을 둡니다."
+    ],
+    "th": [
+      "เผื่อที่ให้เส้นโฟกัสในแผง",
+      "เมื่อองค์ประกอบแม่ตัดส่วนเกิน เส้นที่กำหนดถูกต้องก็อาจถูกตัดได้ แผงนี้เว้นแพดดิงรอบปุ่มด้านละ 8px พอสำหรับเส้นที่ยื่นออกไป 6px เปลี่ยนแพดดิงแผงเป็นศูนย์แล้วกด Tab อีกครั้ง ปุ่มยังรับโฟกัสแต่เส้นหายไปนอกขอบตัด",
+      "หากขยายกรอบไม่ได้ ลองใช้ระยะห่างติดลบเล็กน้อยเพื่อวาดเส้นเข้าไปในปุ่ม ตรวจคอนทราสต์กับสีพื้นของปุ่มเองอีกครั้ง เผื่อที่รอบข้อความกับไอคอนเพื่อไม่ให้เส้นด้านในบัง"
+    ],
+    "css": ".panel {\n  width: fit-content;\n  padding: 8px;\n  overflow: clip;\n  background: #eef5ff;\n}\n\n.panel button {\n  display: block;\n  padding: 10px 16px;\n}\n\n.panel button:focus-visible {\n  outline: 3px solid #2067bf;\n  outline-offset: 3px;\n}",
+    "html": "<div class=\"panel\">\n  <button type=\"button\" tabindex=\"0\">Review</button>\n</div>"
+  },
+  {
+    "id": "forced-palette",
+    "en": [
+      "Keep a line when shadows disappear",
+      "A shadow can make an attractive second ring, but browsers suppress box shadows in forced colors mode. Pair the shadow with a real outline. Leave the browser free to choose system colors and test on a light and a dark palette.",
+      "On the dark surface here, the white inner band separates the button from the blue outer line. In forced colors the extra band may go away. Check the shape and contrast of the remaining outline with Tab, including when the pointer is also hovering over the button."
+    ],
+    "tw": [
+      "陰影消失時仍保留線條",
+      "陰影可以畫出第二圈，但瀏覽器在強制色彩模式下會停用盒陰影。把陰影搭配真正的外框使用。讓瀏覽器能選擇系統色，並在亮色與暗色調色盤下測試。",
+      "這裡的深色底面上，白色內圈把按鈕與藍色外線分開。在強制色彩模式下，額外的內圈可能消失。按 Tab 檢查剩下的外框形狀與對比，也要試試指標同時停在按鈕上的情況。"
+    ],
+    "cn": [
+      "阴影消失时仍保留线条",
+      "阴影可以画出第二圈，但浏览器在强制颜色模式下会停用盒阴影。把阴影和真正的轮廓搭配使用。让浏览器能选择系统色，并在浅色和深色调色板下测试。",
+      "这里的深色底面上，白色内圈把按钮与蓝色外线分开。在强制颜色模式下，额外的内圈可能消失。按 Tab 检查剩下的轮廓形状与对比，也要试试指针同时悬停在按钮上的情况。"
+    ],
+    "ja": [
+      "影が消えても線を残す",
+      "影で二重の枠を作れますが、強制カラーモードではブラウザーがボックスの影を消します。影と実際のアウトラインを組み合わせます。ブラウザーがシステム色を選べるようにし、明暗両方の配色で試します。",
+      "この暗い背景では白い内側の帯がボタンと青い外線を分けます。強制カラーでは内側の帯が消える場合があります。Tab で残った枠の形とコントラストを確認し、ポインターもボタンに重なる場合を試します。"
+    ],
+    "ko": [
+      "그림자가 사라져도 선 남기기",
+      "그림자로 두 번째 고리를 만들 수 있지만 강제 색상 모드에서는 브라우저가 상자 그림자를 제거합니다. 그림자에 실제 외곽선을 함께 씁니다. 브라우저가 시스템 색을 고를 수 있도록 두고 밝고 어두운 팔레트에서 시험합니다.",
+      "이 어두운 바탕에서는 흰 안쪽 띠가 버튼과 파란 바깥 선을 나눕니다. 강제 색상에서는 안쪽 띠가 사라질 수 있습니다. Tab으로 남은 외곽선의 모양과 대비를 확인하고 포인터도 버튼 위에 있는 상태를 시험합니다."
+    ],
+    "th": [
+      "คงเส้นไว้เมื่อเงาหายไป",
+      "เงาใช้ทำวงที่สองได้ แต่เบราว์เซอร์ปิดเงากล่องในโหมดบังคับสี ใช้เส้นรอบจริงร่วมกับเงา ให้เบราว์เซอร์เลือกสีระบบได้และทดสอบกับชุดสีทั้งสว่างและมืด",
+      "บนพื้นเข้มนี้แถบขาวด้านในแยกปุ่มออกจากเส้นสีน้ำเงินด้านนอก ในโหมดบังคับสีแถบเสริมอาจหายไป ตรวจรูปทรงและคอนทราสต์ของเส้นที่เหลือด้วย Tab รวมถึงกรณีที่ตัวชี้อยู่บนปุ่มพร้อมกัน"
+    ],
+    "css": ".dock {\n  background: #112d4c;\n  padding: 16px;\n}\n\n.dock button {\n  background: #22517e;\n  color: white;\n  border: 0;\n  padding: 10px 16px;\n}\n\n.dock button:focus-visible {\n  box-shadow: 0 0 0 3px white;\n  outline: 3px solid #60acff;\n  outline-offset: 3px;\n}",
+    "html": "<div class=\"dock\">\n  <button type=\"button\" tabindex=\"0\">Next stop</button>\n</div>",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/forced-colors"
+  },
+  {
+    "id": "obscured-focus",
+    "en": [
+      "Follow focus past sticky content",
+      "Repeat the test after scrolling down and then tabbing backward. A sticky header can cover the first button even when the outline is drawn correctly. A fixed footer can do the same at the other end. Reserve scroll clearance on the actual scrolling container and retry at a larger text size.",
+      "Check the control and its indicator separately. You should know both which action has focus and what that action does. A sliver of blue at the viewport edge tells you very little about a button whose label is hidden."
+    ],
+    "tw": [
+      "確認頁首或頁尾是否遮住焦點框",
+      "向下捲動後，用鍵盤往回移動再測一次。即使外框正確繪製，吸附在頂端的頁首也可能蓋住第一個按鈕。固定頁尾在另一端也可能有同樣問題。在實際捲動的容器上預留捲動空間，再放大字級測試。",
+      "分別檢查控制項與提示。使用者應能知道目前哪個動作有焦點，以及它的用途。如果按鈕標籤被遮住，檢視區邊緣的一小條藍線並不能提供多少資訊。"
+    ],
+    "cn": [
+      "检查页头或页脚是否遮住焦点框",
+      "向下滚动后，用键盘往回移动再测一次。即使轮廓正确绘制，粘性页头也可能盖住第一个按钮。固定页脚在另一端也可能有同样问题。在实际滚动的容器上预留滚动空间，再放大字号测试。",
+      "分别检查控件和提示。用户应该知道当前哪个操作有焦点，以及它的用途。如果按钮标签被遮住，视口边缘的一小条蓝线并不能提供多少信息。"
+    ],
+    "ja": [
+      "追従する要素の前後でフォーカスを追う",
+      "下にスクロールしてからキーボードで逆方向に移動し、もう一度試します。枠が正しく描画されても追従ヘッダーが最初のボタンを覆う場合があります。反対側では固定フッターも同様です。実際にスクロールするコンテナーに余裕を設け、文字を大きくして再確認します。",
+      "操作部品とその目印を別々に確認します。どの操作にフォーカスがあり、何ができるかが分かる必要があります。ラベルが隠れたボタンではビューポートの端に細い青線だけ見えてもほとんど情報が得られません。"
+    ],
+    "ko": [
+      "상단에 붙는 요소 주변에서 포커스 따라가기",
+      "아래로 스크롤한 후 키보드로 거꾸로 이동하며 다시 시험합니다. 외곽선을 올바르게 그려도 상단에 붙는 머리글이 첫 버튼을 가릴 수 있습니다. 반대편에는 고정 바닥글이 같은 문제를 일으킬 수 있습니다. 실제 스크롤 컨테이너에 여유를 두고 글자 크기를 키워 다시 시험합니다.",
+      "컨트롤과 표시를 따로 확인합니다. 어떤 동작에 포커스가 있고 무엇을 하는 동작인지 모두 알 수 있어야 합니다. 레이블이 가려진 버튼의 경우 뷰포트 가장자리의 가느다란 파란 선만으로는 거의 알 수 없습니다."
+    ],
+    "th": [
+      "ตามโฟกัสเมื่อผ่านส่วนที่ตรึงอยู่",
+      "เลื่อนลงแล้วใช้แป้นพิมพ์ย้อนกลับเพื่อทดสอบอีกครั้ง ส่วนหัวที่ติดขอบอาจบังปุ่มแรกแม้วาดเส้นถูกต้อง ส่วนท้ายที่ตรึงไว้ก็อาจบังอีกด้าน เผื่อระยะเลื่อนบนกล่องที่เลื่อนจริงแล้วทดสอบซ้ำด้วยขนาดข้อความใหญ่ขึ้น",
+      "ตรวจตัวควบคุมและตัวบอกโฟกัสแยกกัน ผู้ใช้ควรรู้ทั้งว่าคำสั่งใดมีโฟกัสและคำสั่งนั้นทำอะไร หากป้ายปุ่มถูกบัง เส้นสีน้ำเงินบาง ๆ ตรงขอบวิวพอร์ตแทบไม่บอกข้อมูลอะไรเลย"
+    ],
+    "source": "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html"
+  }
+]

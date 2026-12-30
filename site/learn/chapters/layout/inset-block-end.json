@@ -1,0 +1,81 @@
+[
+  {
+    "id": "a-moving-baseline",
+    "keys": [
+      "0",
+      "25%",
+      "auto"
+    ],
+    "en": [
+      "Read the distance from the panel’s end",
+      "A rests on the bottom of the `120px` panel. With a height of `32px`, its top edge is at `88px`.",
+      "The lower quarter of the panel stays visible. A’s bottom edge is `90px` down and its top edge is `58px` down. Widening the panel alone leaves both positions unchanged.",
+      "Release the end offset. If you specify `inset-block-start` instead, the start side anchors the label and any extra lines grow toward the end."
+    ],
+    "tw": [
+      "從面板末端量距離",
+      "A 貼齊 `120px` 高的面板底部。它高 `32px`，上緣就在 `88px` 處。",
+      "面板下方四分之一保持可見。A 的下緣距頂端 `90px`，上緣距頂端 `58px`。只加寬面板，這兩個位置都不會改變。",
+      "解除終點偏移量。若改用 `inset-block-start`，標籤會固定在起點側，增加的文字行就會往終點延伸。"
+    ],
+    "cn": [
+      "从面板末端量距离",
+      "A 贴齐 `120px` 高的面板底部。它高 `32px`，上边缘就在 `88px` 处。",
+      "面板下方四分之一保持可见。A 的下边缘距顶部 `90px`，上边缘距顶部 `58px`。只增加面板宽度，这两个位置都不会改变。",
+      "解除终点偏移量。如果改用 `inset-block-start`，标签会固定在起始侧，增加的文本行就会向结束侧延伸。"
+    ],
+    "ja": [
+      "パネルの末尾から距離を測る",
+      "A は高さ `120px` のパネルの下端に接します。高さが `32px` なので上端は `88px` の位置です。",
+      "パネルの下 4 分の 1 が見えます。A の下端は上から `90px`、上端は上から `58px` です。パネルの幅だけを広げても両方の位置は変わりません。",
+      "終了側の指定を外します。代わりに `inset-block-start` を指定すると開始側にラベルが固定され、行が増えると終了側に伸びます。"
+    ],
+    "ko": [
+      "패널 끝에서 거리 재기",
+      "A는 높이 `120px`인 패널 바닥에 닿습니다. 높이가 `32px`이어서 위쪽 끝은 `88px` 위치입니다.",
+      "패널 아래 4분의 1이 드러납니다. A의 아래쪽 끝은 위에서 `90px`, 위쪽 끝은 `58px` 위치입니다. 패널의 너비만 늘리면 두 위치 모두 그대로입니다.",
+      "끝 오프셋을 풉니다. 대신 `inset-block-start`를 지정하면 시작 쪽에 레이블이 고정되고 추가된 줄은 끝을 향해 늘어납니다."
+    ],
+    "th": [
+      "วัดระยะจากปลายแผง",
+      "A ชิดด้านล่างของแผงสูง `120px` ป้ายสูง `32px` ขอบบนจึงอยู่ที่ `88px`",
+      "ส่วนล่างหนึ่งในสี่ของแผงยังมองเห็นได้ ขอบล่างของ A อยู่ห่างจากด้านบน `90px` และขอบบนอยู่ที่ `58px` หากเพิ่มเฉพาะความกว้างของแผง ทั้งสองตำแหน่งจะคงเดิม",
+      "ปล่อยระยะเยื้องด้านสิ้นสุด หากเปลี่ยนไปใช้ `inset-block-start` ป้ายจะยึดด้านเริ่มต้นและบรรทัดที่เพิ่มจะขยายไปทางด้านสิ้นสุด"
+    ]
+  },
+  {
+    "id": "switch-the-reference",
+    "en": [
+      "Test the percentage in vertical text",
+      "First replace the example’s `left: 20px` with `inset-inline-start: 20px`. Otherwise the left and block-end rules could compete for the same side. Now set the whole panel to `vertical-rl`. The end of the block is on the left and its reference size is the panel’s `200px` width. The same quarter now puts `50px` between the left edge and A.",
+      "For a fixed decorative strip, let the strip and caption share a length. The strip takes `24px`. Setting the caption `32px` from the edge leaves an `8px` gap. Widen `.plate` to `320px`. The gap holds. Replace only the caption’s block-end offset with `25%`. Its offset becomes `80px`, so the gap grows to `56px`."
+    ],
+    "tw": [
+      "直排時重新確認百分比基準",
+      "先將範例的 `left: 20px` 換成 `inset-inline-start: 20px`，避免左側和區塊終點的規則作用在同一邊。再將整個面板改成 `vertical-rl`。區塊終點在左邊，計算基準變成面板的 `200px` 寬度。同樣取四分之一，左緣與 A 之間就會留下 `50px`。",
+      "若裝飾條寬度固定，讓裝飾條與圖說共用同一個長度值。裝飾條占 `24px`，圖說距邊緣 `32px`，兩者相隔 `8px`。將 `.plate` 加寬至 `320px`，間距不變。只把圖說的區塊終點偏移量改為 `25%`，偏移量就變成 `80px`，間距也增至 `56px`。"
+    ],
+    "cn": [
+      "竖排时重新确认百分比基准",
+      "先将示例的 `left: 20px` 换成 `inset-inline-start: 20px`，避免左侧和块终点的规则作用在同一边。再将整个面板改成 `vertical-rl`。块终点在左边，计算基准变成面板的 `200px` 宽度。同样取四分之一，左边缘与 A 之间就会留下 `50px`。",
+      "如果装饰条宽度固定，让装饰条与图注共用同一个长度值。装饰条占 `24px`，图注距边缘 `32px`，两者相隔 `8px`。将 `.plate` 加宽到 `320px`，间距不变。只把图注的块末端偏移量改为 `25%`，偏移量就会变成 `80px`，间距也会增至 `56px`。"
+    ],
+    "ja": [
+      "縦書きで割合の基準を確かめる",
+      "まず例の `left: 20px` を `inset-inline-start: 20px` に変えます。左とブロック終了側が同じ辺で競合するのを防ぐためです。パネル全体を `vertical-rl` にすると、ブロックの終了側は左で、基準はパネルの幅 `200px` です。同じ 4 分の 1 でも左端から A までは `50px` になります。",
+      "装飾帯の幅が固定なら、帯とキャプションに共通の長さを使います。帯の幅は `24px` なので、端から `32px` の位置にキャプションを置くと `8px` 空きます。`.plate` の幅を `320px` にしても間隔は同じです。キャプションのブロック終端のオフセットだけを `25%` に変えると、オフセットは `80px`、隙間は `56px` に広がります。"
+    ],
+    "ko": [
+      "세로쓰기에서 백분율 기준 확인하기",
+      "먼저 예제의 `left: 20px`을 `inset-inline-start: 20px`로 바꿉니다. 왼쪽과 블록 끝 규칙이 같은 변에서 충돌하는 것을 피하기 위해서입니다. 이제 패널 전체를 `vertical-rl`로 바꿉니다. 블록 끝이 왼쪽에 오고 기준 크기는 패널 너비 `200px`입니다. 같은 4분의 1이라도 왼쪽 끝과 A 사이에 `50px`이 남습니다.",
+      "장식 띠의 너비가 고정이라면 띠와 설명에 같은 길이 값을 사용합니다. 띠가 `24px`을 차지하므로 가장자리에서 `32px` 떨어진 곳에 설명을 두면 `8px`이 남습니다. `.plate`의 너비를 `320px`로 늘려도 간격은 같습니다. 설명의 블록 끝 오프셋만 `25%`로 바꾸면 오프셋이 `80px`이 되어 간격은 `56px`로 늘어납니다."
+    ],
+    "th": [
+      "ทดสอบเปอร์เซ็นต์ในข้อความแนวตั้ง",
+      "ก่อนอื่นเปลี่ยน `left: 20px` ในตัวอย่างเป็น `inset-inline-start: 20px` เพื่อป้องกันกฎด้านซ้ายกับกฎท้ายบล็อกกำหนดด้านเดียวกัน แล้วตั้งทั้งแผงเป็น `vertical-rl` ท้ายบล็อกจะอยู่ทางซ้ายและขนาดอ้างอิงคือความกว้างแผง `200px` ค่าหนึ่งในสี่เท่าเดิมจึงเหลือช่องระหว่างขอบซ้ายกับ A `50px`",
+      "หากแถบตกแต่งกว้างคงที่ ให้แถบและคำบรรยายใช้ค่าความยาวร่วมกัน แถบกว้าง `24px` จึงเหลือช่องว่าง `8px` เมื่อวางคำบรรยายห่างจากขอบ `32px` ลองขยาย `.plate` ให้กว้าง `320px` ช่องว่างยังเท่าเดิม เปลี่ยนเฉพาะระยะเยื้องท้ายบล็อกของคำบรรยายเป็น `25%` ระยะเยื้องจะกลายเป็น `80px` ช่องว่างจึงเพิ่มเป็น `56px`"
+    ],
+    "css": ".plate {\n  --band: 24px;\n  position: relative;\n  margin: 0;\n  width: 200px;\n  height: 120px;\n  writing-mode: vertical-rl;\n  background: #e7dffc;\n  color: #173659;\n}\n.plate::after {\n  content: \"\";\n  position: absolute;\n  inset-inline: 0;\n  inset-block-end: 0;\n  block-size: var(--band);\n  background: #7484aa;\n}\n.plate figcaption {\n  position: absolute;\n  inset-inline-start: 20px;\n  inset-block-end: calc(var(--band) + 8px);\n}",
+    "html": "<figure class=\"plate\">\n  <figcaption>Plate 8</figcaption>\n</figure>"
+  }
+]

@@ -1,0 +1,116 @@
+[
+  {
+    "id": "reserved-width",
+    "keys": [
+      "auto",
+      "stable",
+      "stable both-edges"
+    ],
+    "en": [
+      "How far can the center move?",
+      "Assume a `14px` scrollbar on the right of this `192px` panel. On overflow the row narrows to `178px`. Its center moves from `96px` to `89px` from the left. The label shifts by half the scrollbar width.",
+      "With classic scrollbars, A already has `178px` when closed. Opening it leaves the center at `89px`. This avoids the jump, but the label is still offset from the panel’s physical center.",
+      "Reserve the same space on the opposite side. A now has `164px` and starts `14px` from the left. Its center returns to `96px`. The tradeoff is less room for long titles."
+    ],
+    "tw": [
+      "中心點會移動多少？",
+      "假設這個 `192px` 寬的面板右側會出現 `14px` 的捲軸。溢位時，標題列縮成 `178px`，中心點從距離左側 `96px` 移到 `89px`。標籤移動了捲軸寬度的一半。",
+      "使用傳統捲軸時，A 收合時就只有 `178px` 寬。展開後中心點維持在 `89px`。這樣可以避免跳動，但標籤仍偏離面板的實體中心。",
+      "在另一側也保留一樣的空間。現在 A 寬 `164px`，起點離左側 `14px`，中心點回到 `96px`。代價是長標題可用的空間變少。"
+    ],
+    "cn": [
+      "中心点会移动多少？",
+      "假设这个 `192px` 宽的面板右侧会出现 `14px` 的滚动条。溢出时，标题行缩为 `178px`，中心点从距左侧 `96px` 移到 `89px`。标签移动了滚动条宽度的一半。",
+      "使用传统滚动条时，A 折叠时就只有 `178px` 宽。展开后中心点保持在 `89px`。这样能避免跳动，但标签仍偏离面板的物理中心。",
+      "在另一侧也预留相同空间。现在 A 宽 `164px`，起点离左侧 `14px`，中心点回到 `96px`。代价是长标题的可用空间变少。"
+    ],
+    "ja": [
+      "中央はどれだけ動くか",
+      "幅 `192px` のパネルの右に `14px` のバーが出るとします。あふれた時点で行は `178px` に狭まり、中心は左から `96px` の位置から `89px` に移ります。ラベルの移動量はバーの幅の半分です。",
+      "従来型のバーでは A を閉じた状態ですでに幅が `178px` です。開いても中央は `89px` のままです。動きは防げますが、パネル自体の中心からはずれています。",
+      "反対側にも同じ幅を残します。A は幅 `164px` で左から `14px` の位置で始まり、中心は `96px` に戻ります。長い見出しに使える幅が減ります。"
+    ],
+    "ko": [
+      "중심이 얼마나 이동할까",
+      "너비 `192px`인 이 패널 오른쪽에 `14px` 스크롤바가 생긴다고 가정합니다. 넘치면 행이 `178px`로 줄어듭니다. 중심은 왼쪽에서 `96px`인 지점에서 `89px`로 옮겨 갑니다. 레이블이 스크롤바 너비의 절반만큼 움직입니다.",
+      "일반 스크롤바라면 A가 닫힌 상태에서도 이미 너비가 `178px`입니다. 열어도 중심은 `89px`에 있습니다. 갑자기 움직이지는 않지만 패널 자체의 중심에서 여전히 벗어나 있습니다.",
+      "반대쪽에도 같은 공간을 확보합니다. 이제 A는 너비 `164px`이고 왼쪽에서 `14px` 떨어진 곳에서 시작합니다. 중심은 다시 `96px`입니다. 대신 긴 제목에 쓸 공간이 줄어듭니다."
+    ],
+    "th": [
+      "จุดกึ่งกลางเลื่อนได้เท่าไร",
+      "สมมติว่าแผงกว้าง `192px` นี้มีแถบเลื่อนกว้าง `14px` ทางขวา เมื่อเนื้อหาล้น แถวจะแคบลงเหลือ `178px` จุดกึ่งกลางย้ายจากระยะ `96px` เป็น `89px` จากซ้าย ป้ายจึงเลื่อนไปครึ่งหนึ่งของความกว้างแถบเลื่อน",
+      "ถ้าใช้แถบเลื่อนแบบดั้งเดิม แถว A กว้าง `178px` ตั้งแต่ยังปิดอยู่ เมื่อเปิดจุดกึ่งกลางจึงยังอยู่ที่ `89px` วิธีนี้ป้องกันการขยับแต่ป้ายยังเยื้องจากกึ่งกลางจริงของแผง",
+      "จองพื้นที่เท่ากันไว้อีกด้านด้วย ตอนนี้ A กว้าง `164px` เริ่มห่างจากซ้าย `14px` จุดกึ่งกลางกลับมาที่ `96px` ข้อแลกเปลี่ยนคือพื้นที่สำหรับชื่อยาวลดลง"
+    ]
+  },
+  {
+    "id": "owner",
+    "en": [
+      "Reserve space on the scrolling box",
+      "Select the element whose `scrollTop` changes while you scroll over B. Here the section owns the fixed height and `overflow: auto`. That is where the gutter belongs. Setting it on the summary does nothing for the section’s changing width. If opening a dialog causes the whole page to jump, check the document root instead.",
+      "A table with headers outside its scrollable body can use matching gutters on the two panels. Keep both widths equal, put `overflow: hidden` on the non-scrolling header and `overflow: auto` on the body. The header can reserve a classic gutter even without a visible bar."
+    ],
+    "tw": [
+      "在負責捲動的盒子上留空間",
+      "在 B 上捲動，找出 `scrollTop` 跟著變化的元素。這裡是區段設定固定高度和 `overflow: auto`，因此要在區段保留捲軸空間。把設定放在標題列上無法解決區段寬度變化。若開啟對話框會讓整頁跳動，請改查文件根元素。",
+      "當表頭放在可捲動的表身外面，兩個面板可以預留相同的捲軸空間。兩者設為等寬，無須捲動的表頭使用 `overflow: hidden`，表身使用 `overflow: auto`。即使沒有顯示捲軸，表頭仍能保留傳統捲軸的空間。"
+    ],
+    "cn": [
+      "在负责滚动的盒子上留空间",
+      "在 B 上滚动，找出 `scrollTop` 随之变化的元素。这里是区块设置固定高度和 `overflow: auto`，所以要在区块上预留滚动条空间。把设置放在标题行上无法解决区块宽度变化。如果打开对话框会让整页跳动，请检查文档根元素。",
+      "如果表头放在可滚动的表体外面，两个面板可以预留相同的滚动条空间。让两者等宽，无需滚动的表头使用 `overflow: hidden`，表体使用 `overflow: auto`。即使没有显示滚动条，表头仍能为传统滚动条预留空间。"
+    ],
+    "ja": [
+      "スクロールするボックスに余白を取る",
+      "B の上でスクロールし、`scrollTop` が変わる要素を探します。この例ではセクションに固定の高さと `overflow: auto` があるので、ガターもそこに指定します。見出しに設定してもセクションの幅の変化は防げません。ダイアログを開いたときページ全体がずれるなら文書のルートを調べます。",
+      "表の見出しがスクロールする本体の外にある場合、両方のパネルに同じガターを用意できます。幅をそろえ、動かさない見出しには `overflow: hidden` を、本体には `overflow: auto` を指定します。バーが表示されない見出しにも従来型のバーの場所を残せます。"
+    ],
+    "ko": [
+      "스크롤하는 상자에 공간 확보하기",
+      "B 위에서 스크롤할 때 `scrollTop`이 바뀌는 요소를 찾습니다. 여기서는 섹션에 고정 높이와 `overflow: auto`가 있으므로 여백도 섹션에 지정합니다. 제목 행에 지정해도 섹션 너비 변화를 막을 수 없습니다. 대화상자를 열 때 전체 페이지가 움직인다면 문서 루트를 확인하세요.",
+      "표 머리글이 스크롤되는 본문 밖에 있다면 두 패널에 같은 스크롤바 여백을 둘 수 있습니다. 너비를 같게 하고 움직이지 않을 머리글에는 `overflow: hidden`을, 본문에는 `overflow: auto`를 줍니다. 스크롤바가 보이지 않는 머리글에도 일반 스크롤바용 공간을 둘 수 있습니다."
+    ],
+    "th": [
+      "จองพื้นที่บนกล่องที่เลื่อนจริง",
+      "เลื่อนตรง B แล้วหาองค์ประกอบที่ค่า `scrollTop` เปลี่ยน ในตัวอย่างนี้ส่วนครอบเป็นตัวกำหนดความสูงคงที่และ `overflow: auto` จึงต้องจองพื้นที่แถบเลื่อนที่นั่น การตั้งบนแถวหัวข้อแก้ความกว้างส่วนครอบที่เปลี่ยนไปไม่ได้ ถ้าเปิดกล่องโต้ตอบแล้วทั้งหน้าขยับ ให้ตรวจรากเอกสารแทน",
+      "ถ้าหัวตารางอยู่นอกส่วนข้อมูลที่เลื่อนได้ ให้จองพื้นที่แถบเลื่อนเท่ากันบนสองแผง กำหนดให้กว้างเท่ากัน ใช้ `overflow: hidden` กับส่วนหัวที่ไม่ต้องเลื่อนและ `overflow: auto` กับส่วนข้อมูล แม้ไม่มีแถบปรากฏ ส่วนหัวก็จองพื้นที่สำหรับแถบเลื่อนแบบดั้งเดิมได้"
+    ],
+    "css": "header, section {\n  width: 192px;\n  scrollbar-gutter: stable;\n  text-align: center;\n}\n\nheader { overflow: hidden; }\nsection { overflow: auto; height: 88px; }\ndiv { height: 180px; }",
+    "html": "<header>A</header>\n<section><div>B</div></section>",
+    "source": "https://www.w3.org/TR/css-overflow-3/#scrollbar-gutter-property"
+  },
+  {
+    "id": "verify-gutter",
+    "en": [
+      "Compare native and customized scrollbars",
+      "Try the example with the browser’s default scrollbars first. If your system offers an option to always show scrollbars, repeat the test with it enabled. Compare the measured widths before judging the label by eye. The disclosure triangle rotates as the panel opens and can make an unmoved row look different.",
+      "Test any custom scrollbar styling separately. In a controlled test with a `14px` custom WebKit scrollbar, Chromium kept the row at `178px` with `stable`. Our WebKit run changed from `192px` to `178px` on opening. Check the target browser with your actual styling before relying on a particular reserved width."
+    ],
+    "tw": [
+      "分開比較原生和自訂捲軸",
+      "先保留瀏覽器預設的捲軸測試。若系統能設定永遠顯示捲軸，再開啟這項設定重測一次。先比對量到的寬度，再用肉眼判斷標籤位置。面板展開時三角形會旋轉，即使整列沒移動，看起來也可能不同。",
+      "自訂捲軸樣式要分開測試。我們在受控環境把 WebKit 捲軸寬度設為 `14px`。採用 `stable` 時，Chromium 的標題列維持 `178px`，這次 WebKit 測試則在展開後從 `192px` 縮到 `178px`。若設計依賴特定的預留寬度，先在目標瀏覽器用實際樣式驗證。"
+    ],
+    "cn": [
+      "分别比较原生和自定义滚动条",
+      "先保留浏览器默认的滚动条测试。如果系统可以设置为始终显示滚动条，再打开该选项重测。先比较测得的宽度，再用肉眼判断标签位置。面板展开时三角形会旋转，即使整行没移动，看起来也可能不同。",
+      "自定义滚动条样式要单独测试。我们在受控环境中把 WebKit 滚动条宽度设为 `14px`。使用 `stable` 时，Chromium 的标题行保持 `178px`，本次 WebKit 测试则在展开后从 `192px` 缩为 `178px`。如果设计依赖特定的预留宽度，请在目标浏览器中用实际样式验证。"
+    ],
+    "ja": [
+      "標準とカスタムのスクロールバーを分けて試す",
+      "まずブラウザー標準のスクロールバーで試します。常にバーを表示するシステム設定があれば有効にしてもう一度試します。目で位置を判断する前に幅の実測値を比べます。開閉時に三角が回転するため、行が動かなくても違って見えることがあります。",
+      "スクロールバーを装飾した場合は別に試します。WebKit のカスタムスクロールバーを `14px` に設定した検証では、`stable` を使うと Chromium は行幅が `178px` のままでした。今回の WebKit では開いたときに `192px` から `178px` に縮みました。特定の幅の確保を前提にする前に対象ブラウザーで実際のスタイルを試します。"
+    ],
+    "ko": [
+      "기본 스크롤바와 사용자 지정 스크롤바를 따로 비교하기",
+      "먼저 브라우저 기본 스크롤바로 시험합니다. 시스템에 스크롤바를 항상 표시하는 설정이 있다면 켜고 다시 확인하세요. 눈으로 레이블 위치를 판단하기 전에 측정한 너비를 비교합니다. 패널을 열 때 삼각형이 회전하므로 행이 그대로여도 달라 보일 수 있습니다.",
+      "스크롤바에 직접 스타일을 줬다면 별도로 확인하세요. WebKit 스크롤바 너비를 `14px`로 지정한 실험에서 `stable`을 쓴 Chromium은 행 너비가 `178px`로 유지됐습니다. 이번 WebKit 실험에서는 열 때 `192px`에서 `178px`로 줄었습니다. 특정 여백을 전제하기 전에 대상 브라우저에서 실제 스타일로 확인하세요."
+    ],
+    "th": [
+      "เทียบแถบเลื่อนเดิมกับแบบปรับแต่งแยกกัน",
+      "เริ่มจากแถบเลื่อนเริ่มต้นของเบราว์เซอร์ ถ้าระบบมีตัวเลือกแสดงแถบเลื่อนเสมอให้เปิดแล้วทดสอบซ้ำ เทียบความกว้างที่วัดได้ก่อนตัดสินตำแหน่งป้ายด้วยตา สามเหลี่ยมจะหมุนเมื่อเปิดแผงจึงอาจดูต่างแม้แถวไม่ขยับ",
+      "ทดสอบสไตล์แถบเลื่อนที่ปรับแต่งแยกต่างหาก ในการทดสอบที่กำหนดแถบเลื่อน WebKit เองให้กว้าง `14px` เมื่อใช้ `stable` บน Chromium แถวยังกว้าง `178px` ส่วน WebKit ที่เราทดสอบครั้งนี้แถวลดจาก `192px` เป็น `178px` เมื่อเปิด ก่อนอาศัยความกว้างที่จองไว้ค่าหนึ่ง ให้ลองใช้สไตล์จริงกับเบราว์เซอร์เป้าหมาย"
+    ],
+    "css": "section::-webkit-scrollbar { width: 14px; }\nsection::-webkit-scrollbar-thumb { background: gray; }"
+  }
+]

@@ -1,0 +1,392 @@
+[
+  {
+    "id": "read-the-border",
+    "keys": [
+      "none",
+      "solid",
+      "1px dashed teal",
+      "2px teal",
+      "2px solid transparent"
+    ],
+    "en": [
+      "Read a border declaration",
+      "Remove the ordinary line. The style is `none`, so the used width is zero. Switching to this from a visible border can move nearby content.",
+      "Draw one continuous line. The missing width defaults to `medium` and the color to `currentColor`. In this example the dark text and all four edges share the same color.",
+      "Set all three parts. The keywords, color and length can appear in any order, but writing the width first makes thickness easy to compare across rules.",
+      "This declaration is valid. It specifies a width and a color, then resets the omitted style to `none`. If you meant to preserve a dashed line, use `border-width` and `border-color` separately.",
+      "Reserve 2px on each side while letting the surface underneath show through. Later, give the line a color without resizing the box."
+    ],
+    "tw": [
+      "讀懂一條框線宣告",
+      "移除一般框線。樣式為 `none`，所以實際使用的寬度是零。從可見的框線切換到這個值，可能會讓附近的內容移位。",
+      "畫出連續的實線。省略寬度時預設為 `medium`，顏色預設為 `currentColor`。範例中的深色文字與四邊框線同色。",
+      "同時設定三個項目。關鍵字、顏色和長度的順序可以互換，習慣把寬度寫在前面，就容易比較不同規則的粗細。",
+      "這是有效的宣告。它指定寬度和顏色，並把省略的樣式重設為 `none`。若想保留原本的虛線，分別設定 `border-width` 和 `border-color`。",
+      "每邊預留 2px，讓底下的表面透出來。之後只要替線條上色，就不必改變盒子的大小。"
+    ],
+    "cn": [
+      "读懂一条边框声明",
+      "移除普通边框。样式为 `none`，所以实际使用的宽度为零。从可见边框切换到这个值，可能让附近的内容移位。",
+      "绘制连续的实线。省略宽度时默认为 `medium`，颜色默认为 `currentColor`。示例中的深色文字和四条边框同色。",
+      "同时设置三个部分。关键字、颜色和长度的顺序可以互换，把宽度写在前面更容易比较不同规则的粗细。",
+      "这是有效的声明。它指定宽度和颜色，并把省略的样式重置为 `none`。如果想保留原有的虚线，请分别设置 `border-width` 和 `border-color`。",
+      "每边预留 2px，让下面的表面透出来。之后只要给线条上色，就不必改变盒子的大小。"
+    ],
+    "ja": [
+      "境界線の宣言を読み解く",
+      "通常の線を消します。スタイルが `none` なので使用される太さはゼロです。見えていた線を消すと、周囲のコンテンツが動くことがあります。",
+      "連続した実線を引きます。省略した太さは `medium`、色は `currentColor` です。例では濃い文字と四辺の線が同じ色になります。",
+      "3 項目をすべて指定します。キーワード、色、長さはどの順でも書けますが、太さを先にすると複数のルールで線の太さを比べやすくなります。",
+      "これは有効な宣言です。太さと色を設定し、省いたスタイルを `none` に戻します。破線を維持したいなら `border-width` と `border-color` を個別に設定します。",
+      "下地を透かしながら各辺に 2px ずつ確保します。後から線に色を付けてもボックスの大きさは変わりません。"
+    ],
+    "ko": [
+      "테두리 선언 읽기",
+      "일반 테두리를 제거합니다. 스타일이 `none`이므로 실제 쓰이는 너비는 0입니다. 보이는 테두리에서 이 값으로 바꾸면 주변 콘텐츠가 움직일 수 있습니다.",
+      "끊기지 않는 실선을 그립니다. 생략한 너비는 `medium`, 색상은 `currentColor`입니다. 예제에서는 어두운 글자색을 네 변이 함께 사용합니다.",
+      "세 가지를 모두 지정합니다. 키워드, 색상, 길이의 순서는 자유롭지만 너비를 앞에 쓰면 여러 규칙의 두께를 비교하기 편합니다.",
+      "유효한 선언입니다. 너비와 색상을 지정하고 생략한 스타일을 `none`으로 초기화합니다. 기존 파선을 유지하려면 `border-width`와 `border-color`를 따로 설정하세요.",
+      "각 변에 2px씩 공간을 확보하고 아래쪽 표면이 비치게 둡니다. 나중에 선 색상만 바꾸면 상자 크기는 그대로입니다."
+    ],
+    "th": [
+      "อ่านการประกาศเส้นขอบ",
+      "เอาเส้นขอบปกติออก เมื่อรูปแบบเป็น `none` ความกว้างที่ใช้จริงจะเป็นศูนย์ การเปลี่ยนจากเส้นขอบที่มองเห็นได้มาค่านี้อาจทำให้เนื้อหาใกล้เคียงขยับ",
+      "วาดเส้นทึบต่อเนื่อง เมื่อละความกว้างจะได้ `medium` และเมื่อละสีจะได้ `currentColor` ในตัวอย่าง ข้อความสีเข้มกับขอบทั้งสี่ด้านใช้สีเดียวกัน",
+      "กำหนดครบทั้งสามส่วน จะเรียงคำสำคัญ สี และความยาวอย่างไรก็ได้ แต่การเขียนความกว้างไว้ก่อนช่วยให้เทียบความหนาระหว่างกฎได้ง่าย",
+      "การประกาศนี้ถูกต้อง โดยกำหนดความกว้างกับสีแล้วรีเซ็ตรูปแบบที่ละไว้เป็น `none` หากต้องการคงเส้นประเดิม ให้กำหนด `border-width` กับ `border-color` แยกกัน",
+      "กันที่ด้านละ 2px และปล่อยให้เห็นพื้นผิวข้างใต้ ภายหลังจึงใส่สีเส้นได้โดยขนาดกล่องไม่เปลี่ยน"
+    ]
+  },
+  {
+    "id": "measure-the-container",
+    "en": [
+      "Measure the card before and after",
+      "The example has a declared width of 120px and 12px of padding on either side. With `box-sizing: content-box`, those 120px belong to the content. In the first state the border box measures 144px. Switch to `solid` and check the box model in developer tools. With a medium line of 3px on each side, the total becomes `120 + 24 + 6`, or 150px.",
+      "Now set `box-sizing: border-box`. The same 120px must accommodate all three parts. Subtract 24px of padding and 6px of border, leaving 90px for content. A short fraction still fits. Try a longer label near a line break. An unchanged outer width can hide a change in height when a word wraps.",
+      "For a percentage width of `100%`, this choice matters even on a roomy screen. Content that already fills the containing block leaves no room beside it for extra horizontal padding or border."
+    ],
+    "tw": [
+      "量出卡片前後的大小",
+      "範例指定寬度 120px，左右各有 12px 內距。使用 `box-sizing: content-box` 時，120px 全部留給內容。初始狀態的邊框盒寬 144px。切換到 `solid`，在開發者工具查看盒模型。左右各加上 3px 的中等粗細框線，總寬變成 `120 + 24 + 6`，也就是 150px。",
+      "再設定 `box-sizing: border-box`，這時 120px 要容納三個部分。扣除 24px 內距和 6px 框線，內容剩下 90px。短短的分數仍然放得下。試著換成差一點就要換行的長標籤。即使外框寬度不變，多換一行也會增加高度。",
+      "指定寬度為 `100%` 時，即使螢幕很寬也要注意這項選擇。內容若已經占滿包含區塊，兩側就沒有空間再容納額外的水平內距和框線。"
+    ],
+    "cn": [
+      "测量卡片前后的大小",
+      "示例指定宽度 120px，左右各有 12px 内边距。使用 `box-sizing: content-box` 时，120px 全部留给内容。初始状态的边框盒宽 144px。切换到 `solid`，在开发者工具中查看盒模型。左右各加上 3px 的中等粗细边框，总宽变为 `120 + 24 + 6`，也就是 150px。",
+      "再设置 `box-sizing: border-box`，这时 120px 要容纳三个部分。扣除 24px 内边距和 6px 边框，内容还剩 90px。简短的分数仍能放下。试着换成差一点就要换行的长标签。即使外框宽度不变，多换一行也会增加高度。",
+      "指定宽度为 `100%` 时，即使屏幕很宽也要注意这个选择。内容如果已经占满包含块，两侧就没有空间再容纳额外的水平内边距和边框。"
+    ],
+    "ja": [
+      "カードの幅を前後で測る",
+      "例のカードの指定幅は 120px、左右のパディングは各 12px です。`box-sizing: content-box` では 120px すべてがコンテンツ用です。最初の状態でボーダーボックスの幅は 144px です。`solid` に切り替えて開発者ツールでボックスモデルを確認します。左右に中程度の 3px の線が加わると、合計は `120 + 24 + 6` で 150px です。",
+      "今度は `box-sizing: border-box` にします。120px に 3 つの部分を収めるため、パディング 24px と線 6px を引くとコンテンツ用に 90px 残ります。短い分数はまだ収まります。折り返す直前の長いラベルで試してみます。外側の幅が変わらなくても、折り返しが増えれば高さが変わります。",
+      "幅に `100%` を指定するときは画面が広くても注意が必要です。コンテンツが包含ブロックいっぱいに広がっていると、その両側にパディングや境界線を追加する余地はありません。"
+    ],
+    "ko": [
+      "카드 크기 전후 비교하기",
+      "예제는 너비가 120px이고 양쪽 패딩이 각각 12px입니다. `box-sizing: content-box`에서는 120px 전체가 콘텐츠 몫입니다. 첫 상태의 테두리 상자 너비는 144px입니다. `solid`로 바꾼 뒤 개발자 도구에서 상자 모델을 살펴보세요. 양옆에 중간 두께인 3px 선이 더해지면 합계는 `120 + 24 + 6`, 즉 150px입니다.",
+      "이제 `box-sizing: border-box`를 지정하면 같은 120px 안에 세 부분이 모두 들어가야 합니다. 패딩 24px과 테두리 6px을 빼면 콘텐츠에는 90px이 남습니다. 짧은 분수는 여전히 들어갑니다. 줄이 바뀌기 직전인 긴 레이블로 바꿔 보세요. 바깥 너비가 그대로여도 단어가 다음 줄로 넘어가면 높이는 달라질 수 있습니다.",
+      "너비를 `100%`로 지정할 때는 화면이 넓어도 이 차이가 중요합니다. 콘텐츠가 이미 컨테이닝 블록 너비를 채우면 양쪽에 패딩이나 테두리를 추가할 자리가 없습니다."
+    ],
+    "th": [
+      "วัดการ์ดก่อนและหลัง",
+      "ตัวอย่างกำหนดความกว้าง 120px และระยะห่างด้านในซ้ายขวาข้างละ 12px เมื่อใช้ `box-sizing: content-box` พื้นที่ 120px ทั้งหมดเป็นของเนื้อหา สถานะแรกกล่องรวมขอบกว้าง 144px เปลี่ยนเป็น `solid` แล้วดูโมเดลกล่องในเครื่องมือสำหรับนักพัฒนา เมื่อเพิ่มเส้นขอบขนาดกลางข้างละ 3px ความกว้างรวมคือ `120 + 24 + 6` หรือ 150px",
+      "ลองตั้ง `box-sizing: border-box` พื้นที่ 120px เดิมต้องรวมทั้งสามส่วน เมื่อหักระยะห่างด้านใน 24px และขอบ 6px จะเหลือเนื้อที่สำหรับเนื้อหา 90px ตัวเลขเศษส่วนสั้น ๆ ยังใส่ได้ ลองเปลี่ยนเป็นป้ายข้อความยาวเกือบเต็มบรรทัด แม้ความกว้างด้านนอกคงเดิม แต่เมื่อคำหนึ่งขึ้นบรรทัดใหม่ ความสูงอาจเปลี่ยนได้",
+      "เมื่อกำหนดความกว้าง `100%` ตัวเลือกนี้สำคัญแม้บนจอกว้าง ถ้าเนื้อหากว้างเต็มบล็อกที่ครอบอยู่แล้ว จะไม่มีพื้นที่ด้านข้างให้เพิ่มระยะห่างภายในหรือเส้นขอบแนวนอน"
+    ],
+    "source": "https://drafts.csswg.org/css-sizing-3/#box-sizing"
+  },
+  {
+    "id": "master-css-width-and-style",
+    "en": [
+      "Choose a shorthand or individual classes in Master CSS",
+      "In the example, `(border:solid)` sets the entire shorthand. It replaces a previous width as well as the style. Use the same form with all three parts, `(border:1px_dashed_teal)`, when you want a complete frame in one class. The underscores stand for spaces inside the value.",
+      "For independent control, combine `b(2)` and `b-dashed`. The first sets a 2px width. The second sets only the pattern. You can replace it with `b-solid` without losing the width or a separately assigned color.",
+      "Check the starting styles when moving between this example and an application. On an unstyled `article` element the initial style is `none`. The optional `@master/css/base.css` stylesheet starts boxes at zero border width, solid style and border-box sizing. With that stylesheet loaded, a width alone can reveal a line, while a style alone can leave the width at zero."
+    ],
+    "tw": [
+      "Master CSS 簡寫與個別類別的選擇",
+      "範例中的 `(border:solid)` 設定完整的簡寫，除了樣式也會取代原本的寬度。想用一個類別指定完整框線時，可以寫出三項 `(border:1px_dashed_teal)`。底線代表值裡的空格。",
+      "要分開控制，可以組合 `b(2)` 和 `b-dashed`。前者把寬度設為 2px，後者只設定線條樣式。把後者換成 `b-solid`，寬度和另外設定的顏色都能保留。",
+      "從範例移到應用程式時，請確認起始樣式。未套用樣式的 `article` 元素，其框線初始樣式是 `none`。選用的 `@master/css/base.css` 樣式表將盒子的框線設為零寬實線，尺寸計算採用邊框盒。載入這份樣式表後，只設定寬度就可能看見框線，只設定樣式則可能仍是零寬。"
+    ],
+    "cn": [
+      "选择 Master CSS 简写或单独的类",
+      "示例中的 `(border:solid)` 设置完整的简写，除了样式也会替换原来的宽度。希望用一个类指定完整边框时，可以写出三项 `(border:1px_dashed_teal)`。下划线代表值中的空格。",
+      "要分开控制，可以组合 `b(2)` 和 `b-dashed`。前者把宽度设为 2px，后者只设置线条样式。把后者换成 `b-solid`，宽度和单独设置的颜色都能保留。",
+      "从示例移到应用时，请检查起始样式。未设置样式的 `article` 元素的边框初始样式为 `none`。可选的 `@master/css/base.css` 样式表将盒子的边框设为零宽实线，尺寸计算采用边框盒。加载这份样式表后，只设置宽度就可能看到边框，只设置样式则可能仍是零宽。"
+    ],
+    "ja": [
+      "Master CSS で一括指定と個別クラスを選ぶ",
+      "例の `(border:solid)` は一括指定全体を設定します。スタイルとともに以前の太さも置き換えます。1 つのクラスで枠を指定するなら、3 項目を含めた `(border:1px_dashed_teal)` と書けます。値の中の空白をアンダースコアで表します。",
+      "別々に変更するなら `b(2)` と `b-dashed` を組み合わせます。前者は太さを 2px に、後者は線のスタイルだけを設定します。後者を `b-solid` に置き換えても、太さと別途指定した色は保たれます。",
+      "例をアプリケーションに移すときは元のスタイルを確認します。スタイルを指定しない `article` 要素では線のスタイルの初期値は `none` です。任意で使える `@master/css/base.css` は太さゼロの実線とボーダーボックス基準の寸法を設定します。読み込んでいれば太さだけで線が見える一方、スタイルだけを指定しても太さはゼロのままの場合があります。"
+    ],
+    "ko": [
+      "Master CSS에서 단축 속성과 개별 클래스 선택하기",
+      "예제의 `(border:solid)`는 단축 속성 전체를 설정합니다. 스타일과 함께 기존 너비도 바뀝니다. 한 클래스로 테두리 전체를 설정하려면 `(border:1px_dashed_teal)`처럼 세 부분을 모두 씁니다. 밑줄은 값 안의 공백을 나타냅니다.",
+      "따로 제어하려면 `b(2)`와 `b-dashed`를 조합하세요. 앞의 클래스는 너비를 2px로 설정하고 뒤의 클래스는 선 스타일만 지정합니다. 뒤의 클래스를 `b-solid`로 바꿔도 너비와 별도로 설정한 색상이 유지됩니다.",
+      "예제를 앱으로 옮길 때는 시작 스타일을 확인하세요. 별도 스타일이 없는 `article` 요소는 선 스타일의 초깃값이 `none`입니다. 선택적으로 사용하는 `@master/css/base.css`는 상자에 너비 0의 실선을 지정하고 테두리 상자를 기준으로 크기를 계산합니다. 이 스타일시트를 불러오면 너비만 줘도 선이 보일 수 있고 스타일만 주면 너비가 0으로 남을 수 있습니다."
+    ],
+    "th": [
+      "เลือกใช้แบบย่อหรือคลาสแยกใน Master CSS",
+      "ในตัวอย่าง `(border:solid)` กำหนดแบบย่อทั้งชุด จึงแทนที่ความกว้างเดิมพร้อมกับรูปแบบเส้น หากต้องการกำหนดทั้งกรอบในคลาสเดียว ให้ใส่ทั้งสามส่วนเป็น `(border:1px_dashed_teal)` เครื่องหมายขีดล่างแทนช่องว่างในค่า",
+      "ถ้าต้องการควบคุมแยกกัน ให้ใช้ `b(2)` คู่กับ `b-dashed` คลาสแรกกำหนดความกว้าง 2px คลาสหลังเปลี่ยนเฉพาะรูปแบบเส้น เปลี่ยนคลาสหลังเป็น `b-solid` ได้โดยยังคงความกว้างและสีที่กำหนดแยกไว้",
+      "เมื่อนำตัวอย่างไปใช้ในแอป ให้ตรวจสไตล์ตั้งต้น องค์ประกอบ `article` ที่ยังไม่ได้กำหนดสไตล์มีรูปแบบเส้นเริ่มต้นเป็น `none` สไตล์ชีตเสริม `@master/css/base.css` กำหนดเส้นทึบกว้างศูนย์และคำนวณขนาดกล่องรวมขอบ เมื่อโหลดสไตล์ชีตนี้แล้ว การตั้งแค่ความกว้างอาจทำให้เห็นเส้น แต่การตั้งแค่รูปแบบเส้นอาจยังได้ความกว้างเป็นศูนย์"
+    ],
+    "classes": "(border:1px_dashed_teal) b(2) b-dashed b-solid"
+  },
+  {
+    "id": "reserve-selection-space",
+    "en": [
+      "Keep a selection border from moving the label",
+      "A filter button often gets a thicker line when pressed. If the resting button has no border, adding 2px all around changes its size or reduces the space for its label. It can even push the next button to another row. Reserve the full thickness in both states and change only the color.",
+      "In this pair the selected button also underlines its label. The second cue helps readers distinguish the state without relying on color. The separate focus outline identifies where a keyboard action will apply, including on a selected button.",
+      "Toggle `aria-pressed` in developer tools and compare each button’s width before and after. In an application, update that attribute when the button’s action actually changes the filter. CSS only renders the state supplied by the application."
+    ],
+    "tw": [
+      "選取時讓標籤維持原位",
+      "篩選按鈕按下後，常會加粗框線。如果原本沒有框線，四周各加 2px 可能會改變按鈕大小、壓縮標籤，甚至把下一個按鈕擠到另一列。兩種狀態都先預留完整厚度，再只改顏色。",
+      "這組按鈕還會替已選取的標籤加底線。多一個線索，讀者就能在不依賴顏色的情況下辨識狀態。獨立的焦點外框會標出鍵盤操作的位置，即使目前的按鈕已選取也看得出來。",
+      "在開發者工具切換 `aria-pressed`，比較按鈕切換前後的寬度。實際應用中，當按鈕操作真的改變篩選條件時，要同步更新這個屬性。CSS 只負責呈現應用程式提供的狀態。"
+    ],
+    "cn": [
+      "选中时让标签保持原位",
+      "筛选按钮按下后经常会加粗边框。如果原来没有边框，四周各加 2px 可能改变按钮大小、挤压标签，甚至把下一个按钮挤到另一行。两种状态都先预留完整厚度，再只改颜色。",
+      "这组按钮还会给已选中的标签加下划线。多一条线索，读者就能在不依赖颜色的情况下辨认状态。单独的焦点轮廓标出了键盘操作的位置，即使当前按钮已选中也看得出来。",
+      "在开发者工具中切换 `aria-pressed`，比较按钮切换前后的宽度。实际应用中，当按钮操作真正改变筛选条件时，要同步更新这个属性。CSS 只负责呈现应用提供的状态。"
+    ],
+    "ja": [
+      "選択時にラベルを動かさない",
+      "絞り込みボタンでは押した状態で線を太くすることがあります。通常時に線がなく、後から四辺に 2px ずつ足すと、ボタンの大きさが変わったりラベルが狭くなったりします。隣のボタンが次の行に送られることもあります。両方の状態で必要な太さを確保し、線の色だけを変えます。",
+      "この例では選択中のボタンのラベルに下線も引きます。色だけに頼らずに状態が分かります。フォーカスの輪郭線は別に描くので、選択中のボタンでもキーボード操作の対象が分かります。",
+      "開発者ツールで `aria-pressed` を切り替えて、前後でボタンの幅を比べます。実際のアプリではボタンの操作で絞り込み条件が変わるときに属性も更新します。CSS はアプリから渡された状態を表示します。"
+    ],
+    "ko": [
+      "선택할 때 레이블 위치 유지하기",
+      "필터 버튼을 누르면 선을 굵게 표시하는 경우가 많습니다. 평소에 테두리가 없다가 사방에 2px씩 생기면 버튼 크기가 달라지거나 레이블 공간이 줄어듭니다. 옆 버튼이 다음 줄로 밀릴 수도 있습니다. 두 상태 모두 필요한 두께를 미리 확보하고 선 색상만 바꾸세요.",
+      "이 예제는 선택한 버튼의 레이블에 밑줄도 긋습니다. 덕분에 색상에만 의존하지 않고 상태를 구분할 수 있습니다. 포커스 외곽선은 별도로 그려 선택한 버튼에서도 키보드 조작 대상을 알 수 있습니다.",
+      "개발자 도구에서 `aria-pressed`를 전환하고 버튼의 너비를 전후로 비교하세요. 실제 앱에서는 버튼을 눌러 필터 상태가 바뀔 때 속성값도 함께 갱신하세요. CSS는 앱이 전달한 상태를 표시합니다."
+    ],
+    "th": [
+      "ไม่ให้ข้อความเลื่อนเมื่อเลือกปุ่ม",
+      "ปุ่มกรองมักมีเส้นหนาขึ้นเมื่อกด หากตอนปกติไม่มีขอบ การเพิ่มขอบด้านละ 2px อาจเปลี่ยนขนาดปุ่มหรือลดพื้นที่ข้อความ จนอาจดันปุ่มถัดไปลงบรรทัดใหม่ ให้กันความหนาเต็มไว้ทั้งสองสถานะแล้วเปลี่ยนเฉพาะสีเส้น",
+      "ตัวอย่างนี้ขีดเส้นใต้ข้อความบนปุ่มที่เลือกด้วย ตัวบอกสถานะอีกอย่างช่วยให้แยกแยะได้โดยไม่ต้องอาศัยสีอย่างเดียว เส้นโฟกัสที่วาดแยกกันบอกว่าคีย์บอร์ดจะสั่งงานปุ่มใด แม้ปุ่มนั้นจะถูกเลือกอยู่แล้ว",
+      "สลับ `aria-pressed` ในเครื่องมือสำหรับนักพัฒนาแล้วเทียบความกว้างปุ่มก่อนและหลัง ในแอปจริง ให้อัปเดตแอตทริบิวต์นี้เมื่อการกดปุ่มเปลี่ยนตัวกรองจริง ๆ CSS ทำหน้าที่แสดงสถานะที่แอปส่งมา"
+    ],
+    "css": ".filter {\n  appearance: none;\n  border: 2px solid transparent;\n  padding: .5em 1em;\n  background: #e2f1f2;\n  color: #154755;\n  font: inherit;\n}\n\n.filter[aria-pressed=\"true\"] {\n  border-color: currentColor;\n  text-decoration: underline;\n}\n\n.filter:focus-visible {\n  outline: 2px solid currentColor;\n  outline-offset: 2px;\n}",
+    "html": "<button class=\"filter\" type=\"button\" aria-pressed=\"true\">PDF</button>\n<button class=\"filter\" type=\"button\" aria-pressed=\"false\">SVG</button>",
+    "source": "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+  },
+  {
+    "id": "style-one-edge",
+    "en": [
+      "Give one edge more weight",
+      "An editorial note can use a fine frame with a thicker line at the start of each line of text. Set the whole frame first. Then override the width and color of its inline-start edge. In horizontal English text the accent is on the left. Add `dir=\"rtl\"` to the note to verify that the accent follows the text to the right.",
+      "If you need two fixed thicknesses, `border-width: 1px 4px` gives 1px to the top and bottom and 4px to the right and left. The shorthand `border: 1px 4px solid` is invalid because it takes only one width.",
+      "Watch what happens when you replace the two overrides with `border-inline-start: 5px`. That shorter rule also resets the style for that edge. It disappears. Keep the longhands or include a visible style in the replacement."
+    ],
+    "tw": [
+      "加強其中一邊",
+      "編按可以用細框線圍住，在文字行的起點加一道粗線。先設定完整框線，再個別覆寫行內起始邊的寬度和顏色。水平英文的強調線在左側。替編按加上 `dir=\"rtl\"`，確認強調線會隨著文字方向移到右側。",
+      "如果需要兩種固定粗細，`border-width: 1px 4px` 會讓上下各為 1px，左右各為 4px。簡寫 `border: 1px 4px solid` 只能接受一個寬度，這樣寫會失效。",
+      "把兩項覆寫換成 `border-inline-start: 5px` 試試看。這條較短的規則也會重設該邊的樣式，線條就消失了。可以保留個別屬性，或在替代的簡寫中補上可見的線條樣式。"
+    ],
+    "cn": [
+      "强调其中一边",
+      "编者按可以用细边框围住，在文本行的起点加一道粗线。先设置整个边框，再单独覆盖行内起始边的宽度和颜色。水平英文的强调线在左侧。给编者按加上 `dir=\"rtl\"`，确认强调线会随文字方向移到右侧。",
+      "如果需要两种固定粗细，`border-width: 1px 4px` 会让上下各为 1px，左右各为 4px。简写 `border: 1px 4px solid` 只能接受一个宽度，这样写会失效。",
+      "试着把两项覆盖换成 `border-inline-start: 5px`。这条更短的规则也会重置该边的样式，线条就消失了。可以保留单独的属性，或在替代的简写中补上可见的线条样式。"
+    ],
+    "ja": [
+      "一辺だけを強調する",
+      "編集部からの注記を細い枠で囲み、行頭側だけ太くする例です。最初に枠全体を指定し、次にインライン始端の太さと色を上書きします。横書きの英語なら強調線は左側です。注記に `dir=\"rtl\"` を付けて、文字の向きに合わせて線が右側に移ることを確かめます。",
+      "物理的な辺に 2 種類の太さを付けるなら、`border-width: 1px 4px` で上下が 1px、左右が 4px になります。一括指定の `border: 1px 4px solid` は太さを 1 つしか取れないため無効です。",
+      "2 つの上書きを `border-inline-start: 5px` に置き換えてみます。短くなった指定はその辺のスタイルも初期値に戻すため、線が消えます。個別指定のままにするか、置き換えるときに線が見えるスタイルを含めます。"
+    ],
+    "ko": [
+      "한쪽 변 강조하기",
+      "편집자 주를 얇은 테두리로 두르고 텍스트의 줄이 시작되는 쪽만 굵게 그릴 수 있습니다. 전체 테두리를 지정한 뒤 인라인 시작 변의 너비와 색상을 덮어씁니다. 가로로 쓰는 영문에서는 강조선이 왼쪽에 있습니다. 주석에 `dir=\"rtl\"`을 추가해 글 방향을 따라 강조선이 오른쪽으로 옮겨 가는지 확인하세요.",
+      "물리적 위치에 따라 두 가지 두께를 지정하려면 `border-width: 1px 4px`을 사용하세요. 위아래는 1px, 양옆은 4px이 됩니다. 단축 속성인 `border: 1px 4px solid`는 너비를 하나만 받으므로 무효입니다.",
+      "두 개의 개별 선언을 `border-inline-start: 5px`로 바꿔 보세요. 짧은 선언이 해당 변의 스타일까지 초기화해 선이 사라집니다. 개별 속성을 유지하거나 단축 속성에 보이는 선 스타일을 넣으세요."
+    ],
+    "th": [
+      "เน้นขอบเพียงด้านเดียว",
+      "หมายเหตุจากบรรณาธิการอาจใช้กรอบบางแล้วเน้นเส้นหนาที่จุดเริ่มต้นบรรทัด กำหนดทั้งกรอบก่อนแล้วค่อยเขียนทับความกว้างกับสีของขอบต้นแนวอินไลน์ ในภาษาอังกฤษแนวนอน เส้นเน้นอยู่ด้านซ้าย ลองใส่ `dir=\"rtl\"` บนหมายเหตุแล้วตรวจว่าเส้นย้ายตามทิศข้อความไปด้านขวา",
+      "ถ้าต้องการความหนาสองแบบตามด้านที่ตายตัว ใช้ `border-width: 1px 4px` จะได้ขอบบนล่าง 1px และซ้ายขวา 4px แบบย่อ `border: 1px 4px solid` ใช้ไม่ได้เพราะรับความกว้างเพียงค่าเดียว",
+      "ลองแทนที่การเขียนทับสองรายการด้วย `border-inline-start: 5px` กฎที่สั้นลงนี้รีเซ็ตรูปแบบเส้นด้านนั้นด้วย เส้นจึงหายไป ให้คงพร็อพเพอร์ตีแยกไว้หรือใส่รูปแบบเส้นที่มองเห็นได้ในแบบย่อ"
+    ],
+    "css": ".note {\n  border: 1px solid #abc6ce;\n  border-inline-start-width: 5px;\n  border-inline-start-color: #176579;\n  padding: .75rem;\n}",
+    "html": "<aside class=\"note\">§ 4.2</aside>",
+    "source": "https://drafts.csswg.org/css-logical-1/#border-properties"
+  },
+  {
+    "id": "paint-under-the-line",
+    "en": [
+      "Find the color under a translucent line",
+      "A border is painted over the element’s background. The default `background-clip` is `border-box`, so a transparent line on a white card can look white even on a dark page. Reduce the clipping area to `padding-box` when the page should show through the border area.",
+      "Compare the two swatches on the same dark surface. Both use a half-transparent blue line. The first blends with the light fill. The second blends with the surrounding dark color. The declared border color is identical. Change the background behind the swatches again before choosing the final color.",
+      "This also affects dashed and dotted patterns. The spaces between strokes reveal whatever background is allowed to paint there."
+    ],
+    "tw": [
+      "半透明框線底下是什麼顏色",
+      "框線畫在元素背景的上方。`background-clip` 預設為 `border-box`，因此白色卡片的透明框線在深色網頁上也可能看起來是白色。希望框線區域透出網頁底色時，請把背景裁切範圍縮到 `padding-box`。",
+      "在相同的深色底面比較兩個色塊。兩者都用半透明藍線，第一個和淺色填色混合，第二個則與周圍的深色混合。它們宣告的框線顏色完全相同。挑選最後的顏色前，再換一次色塊後方的背景。",
+      "虛線和點線也會受到影響。線段之間的空隙會露出允許畫在該處的背景。"
+    ],
+    "cn": [
+      "半透明边框下面是什么颜色",
+      "边框绘制在元素背景的上方。`background-clip` 默认为 `border-box`，因此白色卡片的透明边框在深色网页上也可能看起来是白色。希望边框区域透出网页底色时，请把背景裁剪范围缩到 `padding-box`。",
+      "在同一块深色底面比较两个色块。两者都用半透明蓝线，第一个与浅色填充混合，第二个与周围的深色混合。它们声明的边框颜色完全相同。挑选最终颜色前，再换一次色块后面的背景。",
+      "虚线和点线也会受到影响。线段之间的空隙会露出允许绘制在那里的背景。"
+    ],
+    "ja": [
+      "半透明の線の下にある色を調べる",
+      "境界線は要素の背景の上に描かれます。`background-clip` の初期値は `border-box` なので、白いカードの透明な線は暗いページでも白く見えることがあります。線の領域からページの色を見せるには、背景の範囲を `padding-box` に狭めます。",
+      "同じ暗い面にある 2 つの色見本を比べます。どちらも半透明の青い線です。最初は明るい塗りと混ざり、次は周囲の暗い色と混ざります。指定した線の色は同じです。最終的な色を決める前に、見本の後ろの背景も変えてみます。",
+      "破線や点線にも影響します。線の隙間からは、その位置に描画できる背景が見えます。"
+    ],
+    "ko": [
+      "반투명 선 밑의 색상 확인하기",
+      "테두리는 요소 배경 위에 그려집니다. `background-clip`의 초깃값은 `border-box`이므로 어두운 페이지에서도 흰색 카드의 투명 테두리가 흰색으로 보일 수 있습니다. 테두리 영역으로 페이지가 비쳐야 한다면 배경을 `padding-box`까지로 제한하세요.",
+      "같은 어두운 바탕에 놓인 두 색상 견본을 비교하세요. 둘 다 반투명 파란 선을 사용합니다. 첫 번째는 밝은 채움색과 섞이고 두 번째는 주변의 어두운 색과 섞입니다. 선언한 테두리 색상은 같습니다. 최종 색상을 고르기 전에 견본 뒤 배경을 다시 바꿔 보세요.",
+      "파선과 점선도 영향을 받습니다. 선 사이의 틈으로는 그 위치에 그려질 수 있는 배경이 보입니다."
+    ],
+    "th": [
+      "ดูสีที่อยู่ใต้เส้นขอบโปร่งแสง",
+      "เบราว์เซอร์วาดเส้นขอบทับพื้นหลังขององค์ประกอบ ค่าเริ่มต้นของ `background-clip` คือ `border-box` เส้นขอบโปร่งใสบนการ์ดสีขาวจึงอาจดูเป็นสีขาวแม้หน้าเว็บมีสีเข้ม หากต้องการให้เห็นสีหน้าเว็บผ่านบริเวณขอบ ให้ลดขอบเขตพื้นหลังเหลือ `padding-box`",
+      "เทียบแถบสีสองตัวบนพื้นสีเข้มเดียวกัน ทั้งคู่ใช้เส้นสีน้ำเงินโปร่งแสงครึ่งหนึ่ง แถบแรกผสมกับสีพื้นอ่อน ส่วนแถบที่สองผสมกับสีเข้มรอบข้าง ทั้งคู่ประกาศสีเส้นขอบเหมือนกัน ลองเปลี่ยนพื้นหลังของแถบสีอีกครั้งก่อนเลือกสีจริง",
+      "หลักนี้มีผลต่อเส้นประและเส้นจุดเช่นกัน ช่องว่างระหว่างขีดจะเผยพื้นหลังที่วาดได้ในบริเวณนั้น"
+    ],
+    "css": ".swatches {\n  display: flex;\n  gap: 1rem;\n  padding: 1rem;\n  background: #14364e;\n}\n\n.swatches span {\n  width: 3rem;\n  height: 3rem;\n  border: 10px solid rgb(64 150 240 / 50%);\n  background: white;\n}\n\n.swatches span + span {\n  background-clip: padding-box;\n}",
+    "html": "<div class=\"swatches\" aria-hidden=\"true\">\n  <span></span><span></span>\n</div>",
+    "source": "https://drafts.csswg.org/css-backgrounds/#background-clip"
+  },
+  {
+    "id": "restore-a-missing-line",
+    "en": [
+      "Trace a missing line in developer tools",
+      "Inspect one edge at a time. Expand `border-top-style`, `border-top-width` and `border-top-color` in the computed styles. If the style is `none` or `hidden`, a zero resolved width is expected. Follow the winning declaration back to its rule. A shorthand that mentions only a color is easy to overlook.",
+      "For a positive width and visible style, try a contrasting temporary color. If the line still looks the same, disable `border-image-source`. A valid border image replaces the ordinary border. Look for the opposite problem too. A later `border` can reset the source, slices and tiling even if the width stays the same.",
+      "If the change appears on three sides, check that last edge for a separate rule. An inline-start declaration may target the left edge in one language and the right edge in another. Inspect the element’s actual writing direction before deciding which selector to change."
+    ],
+    "tw": [
+      "用開發者工具追查消失的線",
+      "一次檢查一邊。在計算樣式中展開 `border-top-style`、`border-top-width` 和 `border-top-color`。樣式若是 `none` 或 `hidden`，讀到的寬度是零很正常。從生效的宣告追到原本的規則，特別留意只寫顏色的簡寫。",
+      "如果寬度大於零、樣式也看得見，暫時換個對比強烈的顏色。若線條仍然沒變，停用 `border-image-source`。有效的邊框圖片會取代一般框線。也要留意反過來的問題，即使寬度相同，後面的 `border` 也可能重設圖片來源、切片和重複方式。",
+      "如果只有三邊改變，檢查剩下那一邊有沒有個別規則。行內起始邊的宣告，在一種語言可能落在左邊，另一種語言則落在右邊。決定修改哪個選擇器前，先確認元素實際的書寫方向。"
+    ],
+    "cn": [
+      "用开发者工具追查消失的线",
+      "一次检查一边。在计算样式中展开 `border-top-style`、`border-top-width` 和 `border-top-color`。样式如果是 `none` 或 `hidden`，读到的宽度为零很正常。从生效的声明追溯到原来的规则，特别留意只写颜色的简写。",
+      "如果宽度大于零、样式也可见，暂时换个对比强烈的颜色。如果线条仍没变化，停用 `border-image-source`。有效的边框图像会替换普通边框。也要留意反过来的问题，即使宽度相同，后面的 `border` 也可能重置图像来源、切片和平铺方式。",
+      "如果只有三边改变，检查剩下那一边是否有单独的规则。行内起始边的声明在一种语言可能落在左边，另一种语言则落在右边。决定修改哪个选择器前，先确认元素实际的书写方向。"
+    ],
+    "ja": [
+      "開発者ツールで消えた線を追う",
+      "一辺ずつ調べます。計算済みスタイルで `border-top-style`、`border-top-width`、`border-top-color` を展開します。スタイルが `none` または `hidden` なら、表示される太さがゼロなのは正常です。有効な宣言から元のルールに移動します。色だけを書いた一括指定は見落としがちです。",
+      "太さが正で線が見えるスタイルなら、一時的に対照的な色を試します。線が変わらなければ `border-image-source` を無効にします。有効な枠の画像は通常の境界線に代わって描かれます。逆の問題にも注意します。後から書いた `border` は、太さが同じでも画像の指定や切り分け、繰り返しを初期化します。",
+      "三辺しか変わらない場合は、残る一辺に個別のルールがないか調べます。インライン始端の指定は言語によって左辺にも右辺にもなります。どのセレクターを変えるか決める前に、要素の実際の書字方向を確認します。"
+    ],
+    "ko": [
+      "개발자 도구에서 사라진 선 추적하기",
+      "한 변씩 검사하세요. 계산된 스타일에서 `border-top-style`, `border-top-width`, `border-top-color`를 펼칩니다. 스타일이 `none` 또는 `hidden`이면 표시되는 너비가 0인 것이 정상입니다. 적용된 선언을 따라 원래 규칙을 찾아가세요. 색상만 적은 단축 속성은 놓치기 쉽습니다.",
+      "너비가 양수이고 보이는 선 스타일이라면 대비가 큰 색상으로 잠시 바꿔 보세요. 그래도 선이 같다면 `border-image-source`를 끕니다. 유효한 테두리 이미지가 일반 테두리를 대체합니다. 반대 상황도 살피세요. 뒤에 쓴 `border`는 너비가 같아도 이미지 소스, 분할 방식, 반복을 초기화할 수 있습니다.",
+      "세 변만 바뀐다면 나머지 한 변에 개별 규칙이 있는지 확인하세요. 인라인 시작 변을 지정한 선언은 언어에 따라 왼쪽이나 오른쪽에 적용됩니다. 어느 선택자를 고칠지 결정하기 전에 요소의 실제 쓰기 방향을 확인하세요."
+    ],
+    "th": [
+      "ไล่หาสาเหตุที่เส้นหายในเครื่องมือสำหรับนักพัฒนา",
+      "ตรวจทีละด้าน ขยาย `border-top-style`, `border-top-width` และ `border-top-color` ในแผงสไตล์ที่คำนวณแล้ว ถ้ารูปแบบเป็น `none` หรือ `hidden` การเห็นความกว้างเป็นศูนย์ถือว่าปกติ ตามการประกาศที่มีผลกลับไปยังกฎต้นทาง อย่ามองข้ามแบบย่อที่ระบุแค่สี",
+      "ถ้าความกว้างเป็นบวกและเลือกรูปแบบเส้นที่มองเห็นได้ ลองเปลี่ยนเป็นสีตัดกันชั่วคราว หากเส้นยังเหมือนเดิม ให้ปิด `border-image-source` ภาพขอบที่ใช้ได้จะแทนที่เส้นขอบปกติ ระวังปัญหากลับกันด้วย การกำหนด `border` ภายหลังอาจรีเซ็ตแหล่งภาพ การแบ่งส่วน และการทำซ้ำแม้ว่าความกว้างเท่าเดิม",
+      "ถ้าเปลี่ยนเพียงสามด้าน ให้ตรวจว่ามีกฎแยกสำหรับอีกด้านหรือไม่ การกำหนดขอบต้นแนวอินไลน์อาจมีผลทางซ้ายในภาษาหนึ่งและทางขวาในอีกภาษา ตรวจทิศทางการเขียนจริงขององค์ประกอบก่อนเลือกซีเล็กเตอร์ที่จะแก้ไข"
+    ],
+    "source": "https://drafts.csswg.org/css-backgrounds/#border-shorthands"
+  },
+  {
+    "id": "single-dividers",
+    "en": [
+      "Avoid double seams in a list or table",
+      "Put a 1px border around each of two touching list items and the internal seam becomes 2px thick. For a single continuous frame, draw the outer border on the list, then give each item with a previous sibling one start edge. With zero gap between items, each internal line now appears exactly once.",
+      "The selector `li + li` matches the second and later items in this list. It also counts siblings hidden with CSS. If filtering hides the first item, check the newly exposed first row for an extra line.",
+      "A data table has another option. With `border-collapse: collapse` the browser resolves competing borders on a shared edge. Setting only the table’s spacing to zero leaves both cell borders in place."
+    ],
+    "tw": [
+      "讓清單或表格只有一道分隔線",
+      "兩個緊鄰的清單項目若各自畫一圈 1px 框線，中間就會出現 2px 的接縫。想要連續的單線外框，可以把外圈畫在清單上，再替前面有相鄰項目的列加一道起始邊。項目間距為零時，每道分隔線就只畫一次。",
+      "在這份清單中，`li + li` 選到第二項和後續項目。以 CSS 隱藏的相鄰元素仍會計入。如果篩選後隱藏了第一項，請檢查新露出的首列有沒有多一條線。",
+      "資料表格還有另一種選擇。使用 `border-collapse: collapse` 時，瀏覽器會在共用邊上決定競爭的框線由誰勝出。只把表格間距歸零，兩個儲存格的框線都還在。"
+    ],
+    "cn": [
+      "让列表或表格只有一道分隔线",
+      "两个紧邻的列表项如果各自画一圈 1px 边框，中间就会出现 2px 的接缝。要得到连续的单线外框，可以把外圈画在列表上，再给前面有相邻列表项的行加一道起始边。列表项间距为零时，每道分隔线就只绘制一次。",
+      "在这份列表中，`li + li` 选中第二项和后面的列表项。用 CSS 隐藏的相邻元素仍会计入。如果筛选后隐藏了第一项，请检查新露出的首行是否多了一条线。",
+      "数据表格还有另一种选择。使用 `border-collapse: collapse` 时，浏览器会在共用边上决定哪条竞争的边框胜出。只把表格间距清零，两个单元格的边框仍然保留。"
+    ],
+    "ja": [
+      "リストや表で線が二重になるのを防ぐ",
+      "隣り合うリスト項目を個別に 1px の線で囲むと、内側の境目は 2px になります。外枠はリストに付け、直前に項目がある行だけ始端に線を引きます。項目の間隔をゼロにすると、各仕切り線が 1 回ずつ描かれます。",
+      "このリストで `li + li` が選ぶのは 2 番目以降の項目です。CSS で非表示にした兄弟要素も判定に含まれます。絞り込みで先頭の項目を隠したら、新たに先頭になった行に余分な線がないか確認します。",
+      "データ表では `border-collapse: collapse` を使うと、共有する辺の境界線の競合をブラウザーが解決します。表の間隔だけゼロにしても、両セルの線は残ります。"
+    ],
+    "ko": [
+      "목록이나 표에서 이중 구분선 피하기",
+      "서로 맞닿은 두 목록 항목을 각각 1px 선으로 둘러싸면 안쪽 경계는 2px이 됩니다. 외곽 테두리는 목록에 적용하고 바로 앞에 다른 항목이 있는 행에만 시작 변을 추가하세요. 항목 간격이 0이면 내부 구분선이 한 번씩 그려집니다.",
+      "이 목록에서 `li + li`는 두 번째 이후 항목과 일치합니다. CSS로 숨긴 형제 요소도 조건에 포함됩니다. 필터를 적용해 첫 항목을 감췄다면 새로 드러난 첫 행에 선이 하나 더 생기지 않았는지 확인하세요.",
+      "데이터 표에는 다른 방법도 있습니다. `border-collapse: collapse`를 쓰면 두 셀이 공유하는 변의 테두리 충돌을 브라우저가 해결합니다. 표 간격만 0으로 두면 양쪽 셀의 테두리가 모두 남습니다."
+    ],
+    "th": [
+      "เลี่ยงเส้นคั่นซ้อนในรายการหรือตาราง",
+      "เมื่อใส่กรอบ 1px ให้แต่ละรายการที่ชิดกัน แนวต่อจะหนา 2px หากต้องการกรอบเส้นเดียวต่อเนื่อง ให้วาดกรอบนอกรอบรายการทั้งหมด แล้วใส่ขอบต้นบล็อกเฉพาะแถวที่มีรายการก่อนหน้าติดกัน เมื่อระยะระหว่างรายการเป็นศูนย์ เส้นคั่นภายในแต่ละเส้นจะถูกวาดเพียงครั้งเดียว",
+      "ซีเล็กเตอร์ `li + li` ในตัวอย่างนี้ตรงกับรายการที่สองเป็นต้นไป และยังนับองค์ประกอบข้างเคียงที่ซ่อนด้วย CSS หากกรองจนรายการแรกถูกซ่อน ให้ตรวจแถวแรกที่มองเห็นใหม่ว่ามีเส้นเกินมาหรือไม่",
+      "ตารางข้อมูลมีอีกทางเลือก เมื่อใช้ `border-collapse: collapse` เบราว์เซอร์จะตัดสินว่าเส้นขอบใดชนะตรงแนวร่วม การตั้งระยะห่างในตารางเป็นศูนย์อย่างเดียวยังคงเส้นขอบของทั้งสองเซลล์ไว้"
+    ],
+    "css": ".files {\n  padding: 0;\n  list-style: none;\n  border: 1px solid #7d9da8;\n}\n\n.files > li {\n  padding: .5rem;\n}\n\n.files > li + li {\n  border-block-start: 1px solid #7d9da8;\n}",
+    "html": "<ul class=\"files\">\n  <li>logo.svg</li>\n  <li>hero.avif</li>\n  <li>cover.webp</li>\n</ul>"
+  },
+  {
+    "id": "choose-where-the-line-lives",
+    "keys": [
+      "border",
+      "outline",
+      "box-shadow"
+    ],
+    "en": [
+      "Choose where the line belongs",
+      "Use a border for the edge of an input, panel or button. Its thickness belongs to the box. It follows rounded corners, and you can set each side separately.",
+      "Use an outline for a second ring around the focused control. It takes no layout space and can leave a visible gap with `outline-offset`. Check that an enclosing scroll area leaves room for the ring.",
+      "Use a shadow for an extra decorative rim, soft edge or depth cue. Forced colors mode can remove shadows. Keep an actual border or outline when the line is necessary to locate a control or identify focus."
+    ],
+    "tw": [
+      "決定線條該畫在哪裡",
+      "輸入欄、面板或按鈕的邊界適合用框線。厚度算在盒子裡，線條會跟著圓角彎曲，而且每一邊都可以分別設定。",
+      "需要在取得焦點的控制項外再畫一圈時，用外框。它不占排版空間，可以用 `outline-offset` 留出看得見的間隔。請確認外層的捲動區域替這一圈留了空間。",
+      "想多一圈裝飾、柔化邊緣或表現深度，可以用陰影。強制色彩模式可能會移除陰影。若使用者必須靠這條線找到控制項或辨識焦點，請保留真正的框線或外框。"
+    ],
+    "cn": [
+      "决定线条该画在哪里",
+      "输入框、面板或按钮的边界适合用边框。厚度算在盒子里，线条会跟着圆角弯曲，而且每一边都可以单独设置。",
+      "需要在获得焦点的控件外再画一圈时，用轮廓。它不占布局空间，可以用 `outline-offset` 留出看得见的间隔。请确认外层滚动区域为这圈线留了空间。",
+      "想多一圈装饰、柔化边缘或表现深度，可以用阴影。强制颜色模式可能会移除阴影。如果用户必须靠这条线找到控件或识别焦点，请保留真正的边框或轮廓。"
+    ],
+    "ja": [
+      "線を描く位置で選ぶ",
+      "入力欄やパネル、ボタンの端には境界線を使います。太さはボックスの一部です。丸い角に沿って曲がり、辺ごとに指定できます。",
+      "フォーカス中のコントロールをもう一重囲むなら輪郭線を使います。レイアウトの場所を取らず、`outline-offset` で隙間も作れます。外側のスクロール領域に線を描く余地があるか確認します。",
+      "装飾の縁を加えたり、端をぼかしたり、奥行きを示したりするには影が使えます。強制カラーモードでは影が消えることがあります。コントロールやフォーカスの位置を示すのに必要な線は、境界線か輪郭線として残します。"
+    ],
+    "ko": [
+      "선이 그려지는 위치에 따라 선택하기",
+      "입력란, 패널, 버튼의 가장자리에는 테두리를 사용하세요. 두께가 상자에 포함됩니다. 둥근 모서리를 따라 휘고 각 변을 따로 설정할 수 있습니다.",
+      "포커스를 받은 컨트롤 바깥에 선을 하나 더 두르려면 외곽선을 사용하세요. 레이아웃 공간을 차지하지 않고 `outline-offset`으로 간격을 띄울 수 있습니다. 상위 스크롤 영역에 선을 그릴 자리가 있는지 확인하세요.",
+      "장식용 테두리를 더하거나 가장자리를 부드럽게 하거나 깊이감을 줄 때는 그림자를 사용하세요. 강제 색상 모드는 그림자를 제거할 수 있습니다. 컨트롤을 찾거나 포커스를 식별하는 데 꼭 필요한 선이라면 실제 테두리나 외곽선을 유지하세요."
+    ],
+    "th": [
+      "เลือกตามตำแหน่งของเส้น",
+      "ใช้เส้นขอบกับขอบช่องกรอก แผง หรือปุ่ม ความหนาของเส้นเป็นส่วนหนึ่งของกล่อง เส้นโค้งตามมุมมนและกำหนดแยกแต่ละด้านได้",
+      "ใช้เส้นรอบนอกเมื่อต้องการวงที่สองรอบตัวควบคุมที่มีโฟกัส เส้นนี้ไม่กินพื้นที่จัดวางและเว้นช่องให้เห็นได้ด้วย `outline-offset` ตรวจว่าพื้นที่เลื่อนด้านนอกมีที่ว่างพอสำหรับเส้นนี้",
+      "ใช้เงาเมื่อต้องการขอบตกแต่งเพิ่ม ขอบนุ่ม หรือมิติความลึก โหมดบังคับสีอาจตัดเงาออก หากต้องใช้เส้นเพื่อหาตัวควบคุมหรือระบุตำแหน่งโฟกัส ให้คงเส้นขอบหรือเส้นรอบนอกจริงไว้"
+    ],
+    "source": "https://drafts.csswg.org/css-color-adjust/#forced-colors-properties"
+  }
+]

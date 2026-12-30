@@ -1,0 +1,112 @@
+[
+  {
+    "id": "local-direction",
+    "keys": [
+      "0",
+      "20px",
+      "auto"
+    ],
+    "en": [
+      "Check the icon’s own direction",
+      "A starts at the right edge, even though the surrounding frame reads left to right. The icon has its own `direction: rtl`. Its inline start therefore maps to its physical right.",
+      "Apply `ixs(20)` to A. Its right edge moves to `180px` from the left of the `200px` frame. Remove the local direction and its left edge lands `20px` from the left instead.",
+      "Release the start offset. With both inline offsets automatic, A uses its static position at the left of the frame. Set `dir=\"rtl\"` on `section`. Now A starts on the right for both `auto` and `0`, even though A’s own direction never changed."
+    ],
+    "tw": [
+      "檢查圖示本身的文字方向",
+      "外框由左至右，A 卻從右緣開始。圖示本身設有 `direction: rtl`，所以行內起點對應到實體右側。",
+      "將 `ixs(20)` 加在 A 上。在寬 `200px` 的外框中，A 的右緣移到距左側 `180px` 處。移除局部文字方向後，則是左緣距左側 `20px`。",
+      "解除起點偏移量。行內兩端都為自動時，A 會採用靜態位置，靠在外框左邊。將 `section` 設為 `dir=\"rtl\"`。此時無論選 `auto` 或 `0`，A 都會靠右，雖然 A 自身的方向一直沒變。"
+    ],
+    "cn": [
+      "检查图标自身的文字方向",
+      "外框从左到右，A 却从右边缘开始。图标自身设有 `direction: rtl`，所以行内起点对应到物理右侧。",
+      "将 `ixs(20)` 加在 A 上。在宽 `200px` 的外框中，A 的右边缘移到距左侧 `180px` 处。移除局部文字方向后，则是左边缘距左侧 `20px`。",
+      "解除起点偏移量。行内两端都为自动时，A 会采用静态位置，靠在外框左边。给 `section` 设置 `dir=\"rtl\"`。此时无论选择 `auto` 还是 `0`，A 都会靠右，尽管 A 自身的方向一直没变。"
+    ],
+    "ja": [
+      "アイコン自体の文字の方向を調べる",
+      "外枠は左から右ですが、A は右端から始まります。アイコン自体に `direction: rtl` があるため、インラインの開始側が物理的な右に対応します。",
+      "A に `ixs(20)` を付けます。幅 `200px` の枠で、A の右端は左から `180px` に移動します。アイコンの方向指定を外すと、今度は左端が左から `20px` の位置に来ます。",
+      "始端の指定を外します。インライン方向の両端が自動なら、A は静的位置を使い枠の左に来ます。`section` に `dir=\"rtl\"` を付けると `auto` でも `0` でも右に来ます。A 自体の文字の方向は変えていません。"
+    ],
+    "ko": [
+      "아이콘 자체의 글 방향 확인하기",
+      "바깥 틀은 왼쪽에서 오른쪽으로 읽지만 A는 오른쪽 끝에서 시작합니다. 아이콘 자체에 `direction: rtl`이 있어 인라인 시작 쪽이 물리적으로 오른쪽에 대응합니다.",
+      "A에 `ixs(20)`을 붙입니다. 너비 `200px`인 틀에서 A의 오른쪽 끝은 왼쪽에서 `180px`인 위치로 이동합니다. 아이콘의 방향 지정을 없애면 왼쪽 끝이 왼쪽에서 `20px`인 위치에 옵니다.",
+      "시작 오프셋을 풉니다. 인라인 양쪽 오프셋이 자동이면 A는 정적 위치인 틀의 왼쪽에 놓입니다. `section`에 `dir=\"rtl\"`을 지정하세요. A 자체의 글 방향은 그대로인데도 `auto`와 `0` 모두 A가 오른쪽에 놓입니다."
+    ],
+    "th": [
+      "ตรวจทิศทางของไอคอนเอง",
+      "กรอบรอบนอกอ่านจากซ้ายไปขวา แต่ A เริ่มชิดขอบขวา เพราะตัวไอคอนมี `direction: rtl` ด้านเริ่มต้นอินไลน์จึงตรงกับด้านขวาทางกายภาพ",
+      "ใส่ `ixs(20)` ที่ A ในกรอบกว้าง `200px` ขอบขวาของ A จะเลื่อนไปอยู่ที่ระยะ `180px` จากซ้าย เมื่อลบค่าทิศทางเฉพาะไอคอน ขอบซ้ายจะอยู่ห่างจากซ้าย `20px` แทน",
+      "ยกเลิกระยะเยื้องด้านเริ่มต้น เมื่อระยะเยื้องทั้งสองด้านตามแกนอินไลน์เป็นอัตโนมัติ A จะอยู่ที่ตำแหน่งตามการไหลปกติทางซ้ายของกรอบ ลองตั้ง `dir=\"rtl\"` ที่ `section` คราวนี้ทั้ง `auto` และ `0` จะวาง A ไว้ทางขวา แม้ทิศทางของ A เองไม่เปลี่ยน"
+    ]
+  },
+  {
+    "id": "one-source-of-direction",
+    "en": [
+      "Keep a leading icon and its space together",
+      "For a field with a leading icon, put the text direction on the wrapper so both the icon’s offset and the field’s padding follow it. This rule leaves `8px` beside a `20px` icon, then another `8px` before the text. Keep a short left-to-right reference number inside its own child. Changing that number’s direction then has no effect on the icon."
+    ],
+    "tw": [
+      "讓前置圖示與預留空間一起換邊",
+      "欄位前方有圖示時，在外層指定文字方向，讓圖示偏移量與欄位內距一起跟著變化。這條規則在寬 `20px` 的圖示外側留 `8px`，到文字之間再留 `8px`。若有由左至右的短編號，可放在獨立的子元素中。改變編號的方向就不會影響圖示。"
+    ],
+    "cn": [
+      "让前置图标与预留空间一起换边",
+      "字段前方有图标时，在外层指定文字方向，让图标偏移量与字段内边距一起跟着变化。这条规则在宽 `20px` 的图标外侧留 `8px`，到文字之间再留 `8px`。如果有从左到右的短编号，可以放在独立的子元素中。改变编号的方向就不会影响图标。"
+    ],
+    "ja": [
+      "先頭のアイコンと余白を一緒に移す",
+      "先頭にアイコンのある欄では外枠に文字の方向を設定します。アイコンのオフセットと欄のパディングが一緒に移ります。この規則では幅 `20px` のアイコンの外側に `8px`、文字の手前にもう `8px` 取ります。左から右に読む短い番号は別の子要素に入れます。番号の方向を変えてもアイコンに影響しません。"
+    ],
+    "ko": [
+      "앞 아이콘과 공간 함께 옮기기",
+      "필드 앞에 아이콘이 있다면 바깥 요소에 글 방향을 지정해 아이콘 오프셋과 필드의 안쪽 여백이 함께 따라가게 합니다. 이 규칙은 너비 `20px`인 아이콘 바깥쪽에 `8px`, 글 앞에 다시 `8px`을 둡니다. 왼쪽에서 오른쪽으로 읽는 짧은 번호는 별도 자식에 넣습니다. 그러면 번호 방향을 바꿔도 아이콘에 영향을 주지 않습니다."
+    ],
+    "th": [
+      "ย้ายไอคอนนำพร้อมพื้นที่ที่เว้นไว้",
+      "สำหรับช่องที่มีไอคอนนำ ให้กำหนดทิศทางข้อความที่กล่องหุ้ม เพื่อให้ระยะเยื้องของไอคอนกับระยะขอบในของช่องเปลี่ยนตามกัน กฎนี้เว้น `8px` ข้างไอคอนกว้าง `20px` แล้วเว้นอีก `8px` ก่อนข้อความ ใส่รหัสสั้นที่อ่านจากซ้ายไปขวาในลูกแยกต่างหาก การเปลี่ยนทิศทางของรหัสจึงไม่มีผลต่อไอคอน"
+    ],
+    "css": ".field {\n  position: relative;\n  padding-inline-start: 36px;\n}\n.field > .icon {\n  position: absolute;\n  inset-inline-start: 8px;\n  inline-size: 20px;\n}",
+    "html": "<div class=\"field\" dir=\"rtl\">\n  <span class=\"icon\" aria-hidden=\"true\">#</span>\n  <span dir=\"ltr\">AB-12</span>\n</div>"
+  },
+  {
+    "id": "center-a-time-label",
+    "en": [
+      "Why does a centered label move in RTL?",
+      "A `72px` time label leaves `168px` on a `240px` timeline. Set both inline offsets to zero and let the two automatic margins take `84px` each. In Master CSS, `ix(0) mx-auto` supplies these two declarations. Switch `dir` on the timeline to check both directions.",
+      "Now replace the offset and margin rules with `inset-inline-start: 50%` and `transform: translateX(-50%)`. The offset places the label’s leading edge at the midpoint. The transform always moves it `36px` left. In right-to-left text the right edge was already at the midpoint, so the label’s left edge lands just `12px` from the left of the timeline."
+    ],
+    "tw": [
+      "由右至左時，置中的標籤怎麼偏了？",
+      "時間軸寬 `240px`，扣掉 `72px` 的標籤還有 `168px`。將行內兩端的偏移量都設為零，讓兩側自動外距各分得 `84px`。在 Master CSS 中用 `ix(0) mx-auto` 就能設定這兩項宣告。切換時間軸的 `dir`，確認兩種方向都能置中。",
+      "接著將偏移量和外距規則換成 `inset-inline-start: 50%` 與 `transform: translateX(-50%)`。前者讓標籤的起點側對齊中點，後者一律往左移 `36px`。文字由右至左時，原本對齊中點的是標籤右緣。再往左移，標籤左緣離時間軸左側就只剩 `12px`。"
+    ],
+    "cn": [
+      "从右向左时，居中的标签怎么偏了？",
+      "时间轴宽 `240px`，扣除 `72px` 的标签还剩 `168px`。将行内两端的偏移量都设为零，让两侧自动外边距各分到 `84px`。在 Master CSS 中用 `ix(0) mx-auto` 就能设置这两条声明。切换时间轴的 `dir`，确认两个方向都能居中。",
+      "接着将偏移量和外边距规则换成 `inset-inline-start: 50%` 与 `transform: translateX(-50%)`。前者让标签的起始边对齐中点，后者总是往左移 `36px`。文字从右向左时，原本对齐中点的是标签右边缘。再往左移，标签左边缘距时间轴左侧就只剩 `12px`。"
+    ],
+    "ja": [
+      "右から左に書くと中央のラベルがずれる理由",
+      "幅 `240px` の時間軸に `72px` の時刻ラベルを置くと `168px` 残ります。インライン方向の両端のオフセットをゼロにして、自動マージンに左右 `84px` ずつ割り当てます。Master CSS では `ix(0) mx-auto` がこの 2 つの宣言に対応します。時間軸の `dir` を切り替えて両方向で試します。",
+      "次にオフセットとマージンを `inset-inline-start: 50%` と `transform: translateX(-50%)` に置き換えます。オフセットでラベルの開始辺を中央に合わせます。変形は常に左へ `36px` 移動します。右から左に書く場合、中央にあるのはラベルの右端なので、移動後の左端は時間軸の左端からわずか `12px` の位置に来ます。"
+    ],
+    "ko": [
+      "오른쪽에서 왼쪽으로 쓸 때 가운데 레이블이 밀리는 이유",
+      "너비 `240px`인 시간축에 `72px`짜리 시각 레이블을 두면 `168px`이 남습니다. 인라인 양 끝의 오프셋을 0으로 두면 양쪽 자동 바깥 여백이 `84px`씩 나눠 갖습니다. Master CSS에서는 `ix(0) mx-auto`로 두 선언을 지정합니다. 시간축의 `dir`을 바꿔 양방향으로 확인하세요.",
+      "이제 오프셋과 바깥 여백 대신 `inset-inline-start: 50%`와 `transform: translateX(-50%)`를 지정하세요. 오프셋은 레이블의 시작 가장자리를 중앙에 맞추고 변환은 항상 왼쪽으로 `36px` 이동합니다. 오른쪽에서 왼쪽으로 쓸 때는 이미 레이블의 오른쪽 끝이 중앙에 있으므로 이동 후 왼쪽 끝과 시간축 왼쪽 사이에는 `12px`만 남습니다."
+    ],
+    "th": [
+      "ทำไมป้ายที่อยู่กึ่งกลางจึงเลื่อนเมื่อเขียนจากขวาไปซ้าย",
+      "เมื่อวางป้ายบอกเวลากว้าง `72px` บนเส้นเวลากว้าง `240px` จะเหลือที่ `168px` กำหนดระยะเยื้องที่ปลายทั้งสองของแกนอินไลน์เป็นศูนย์ ระยะขอบนอกอัตโนมัติจะแบ่งพื้นที่ข้างละ `84px` ใน Master CSS ใช้ `ix(0) mx-auto` สำหรับการประกาศสองรายการนี้ ลองสลับ `dir` ของเส้นเวลาเพื่อตรวจทั้งสองทิศทาง",
+      "จากนั้นเปลี่ยนกฎระยะเยื้องและระยะขอบนอกเป็น `inset-inline-start: 50%` และ `transform: translateX(-50%)` ระยะเยื้องจะวางขอบเริ่มต้นของป้ายที่จุดกึ่งกลาง ส่วนการแปลงจะเลื่อนป้ายไปทางซ้าย `36px` เสมอ เมื่อเขียนจากขวาไปซ้าย ขอบขวาของป้ายอยู่ที่จุดกึ่งกลางอยู่แล้ว หลังเลื่อนจึงเหลือระยะจากขอบซ้ายของเส้นเวลาถึงขอบซ้ายของป้ายเพียง `12px`"
+    ],
+    "css": ".timeline {\n  position: relative;\n  inline-size: 240px;\n  block-size: 40px;\n  background: #e7dffc;\n}\n.timeline time {\n  position: absolute;\n  inline-size: 72px;\n  inset-inline: 0;\n  margin-inline: auto;\n  font: 16px/40px monospace;\n  text-align: center;\n  background: #173659;\n  color: white;\n}",
+    "html": "<div class=\"timeline\" dir=\"rtl\">\n  <time>12:00</time>\n</div>",
+    "classes": "ix(0) mx-auto",
+    "source": "https://www.w3.org/TR/css-position-3/#abspos-margins"
+  }
+]

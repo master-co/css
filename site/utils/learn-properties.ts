@@ -287,6 +287,8 @@ export const propertyGroups = Object.entries(examples).map(([group, names]) => (
     const declaration = result.declarations?.at(-1)
     if (result.matchStatus !== 'matched' || !declaration) throw new Error('Invalid CSS example ' + result.className)
     const { property, value } = declaration
-    return { property, className: result.className, declaration: property + ': ' + value }
+    const prefix = result.declarations?.find(row => row.property === '-webkit-' + property)
+    const alternate = prefix && [prefix.property, prefix.property + ': ' + prefix.value]
+    return { property, className: result.className, declaration: property + ': ' + value, alternate }
   }).sort((a, b) => a.property.localeCompare(b.property))
 }))

@@ -1,0 +1,123 @@
+[
+  {
+    "id": "length-or-metrics",
+    "keys": [
+      "auto",
+      "from-font",
+      "0.15em",
+      "2px"
+    ],
+    "en": [
+      "Choose how the stroke scales",
+      "Let the browser pick a thickness. Compare the large Index label with the smaller Appendix label before choosing a fixed measure.",
+      "Request the preferred underline thickness in the first available font. When the font supplies no usable metric, the browser falls back to `auto`. Two fonts at the same size can give different results.",
+      "Multiply each decorated element’s font size by 0.15. A percentage of `15%` requests the same proportion on these two labels.",
+      "Request two CSS pixels on both labels. Compared with 16px text this is an eighth of the font size. On 32px text the proportion drops to a sixteenth."
+    ],
+    "tw": [
+      "選擇線條粗細的縮放方式",
+      "讓瀏覽器選擇粗細。決定是否使用固定尺寸前，先比較大字的 Index 與小字的 Appendix。",
+      "使用第一個可用字型建議的底線粗細。若字型沒有可用的度量資訊，瀏覽器會退回 `auto`。兩種字型即使字級相同，結果仍可能不同。",
+      "分別將兩個元素的字級乘以 0.15。在這裡，改用 `15%` 也能得到相同比例。",
+      "兩個標籤的線條都設為兩個 CSS 像素粗。對 16px 文字而言，這是字級的八分之一。對 32px 文字而言，比例降為十六分之一。"
+    ],
+    "cn": [
+      "选择线条粗细的缩放方式",
+      "让浏览器选择粗细。决定是否使用固定尺寸前，先比较大字的 Index 和小字的 Appendix。",
+      "使用第一个可用字体推荐的下划线粗细。如果字体没有可用的度量信息，浏览器会回退到 `auto`。两种字体即使字号相同，结果仍可能不同。",
+      "分别把两个元素的字号乘以 0.15。在这里，改用 `15%` 也能得到相同比例。",
+      "两个标签的线条都设为两个 CSS 像素粗。对 16px 文字而言，这是字号的八分之一。对 32px 文字而言，比例降为十六分之一。"
+    ],
+    "ja": [
+      "太さの決め方を選ぶ",
+      "ブラウザーが太さを選びます。固定値を決める前に大きな Index と小さな Appendix を比べます。",
+      "最初に使えるフォントが推奨する下線の太さを指定します。適切な情報がなければ `auto` に戻ります。同じ文字サイズでもフォントによって結果が異なります。",
+      "装飾を指定した各要素の文字サイズに 0.15 を掛けます。この 2 つのラベルでは `15%` でも同じ比率を指定できます。",
+      "両方のラベルに 2 CSS ピクセルを指定します。16px の文字なら 8 分の 1、32px の文字なら 16 分の 1 の太さです。"
+    ],
+    "ko": [
+      "선 두께가 달라지는 방식 고르기",
+      "브라우저가 두께를 정합니다. 고정값을 정하기 전에 큰 Index 레이블과 작은 Appendix 레이블을 비교합니다.",
+      "처음 사용 가능한 글꼴에서 권장 밑줄 두께를 가져옵니다. 적절한 메트릭이 없으면 브라우저는 `auto`로 돌아갑니다. 같은 크기라도 글꼴에 따라 결과가 달라질 수 있습니다.",
+      "장식을 지정한 각 요소의 글자 크기에 0.15를 곱합니다. 여기서는 `15%`를 써도 두 레이블 모두 같은 비율로 계산됩니다.",
+      "두 레이블의 선 두께를 모두 2 CSS 픽셀로 지정합니다. 16px 글자에서는 글자 크기의 8분의 1이고 32px에서는 16분의 1로 비율이 줄어듭니다."
+    ],
+    "th": [
+      "เลือกวิธีปรับความหนาเส้น",
+      "ให้เบราว์เซอร์เลือกความหนา เปรียบเทียบป้าย Index ขนาดใหญ่กับ Appendix ขนาดเล็กก่อนเลือกความหนาคงที่",
+      "ใช้ค่าความหนาเส้นใต้ตามคำแนะนำของฟอนต์แรกที่ใช้ได้ หากฟอนต์ไม่มีข้อมูลที่เหมาะสม เบราว์เซอร์จะกลับไปใช้ `auto` ฟอนต์สองแบบที่ขนาดเท่ากันอาจให้ผลต่างกัน",
+      "คูณขนาดฟอนต์ของแต่ละองค์ประกอบที่มีเส้นตกแต่งด้วย 0.15 สำหรับสองป้ายนี้ใช้ `15%` เพื่อขอสัดส่วนเดียวกันได้",
+      "กำหนดให้ทั้งสองป้ายมีเส้นหนาสองพิกเซล CSS เมื่อเทียบกับข้อความ 16px จะเป็นหนึ่งในแปดของขนาดฟอนต์ พอข้อความเป็น 32px สัดส่วนจะลดเหลือหนึ่งในสิบหก"
+    ],
+    "source": "https://www.w3.org/TR/css-text-decor-4/#text-decoration-thickness-property"
+  },
+  {
+    "id": "shared-run",
+    "en": [
+      "What if one label contains two sizes?",
+      "In the experiment, each label starts its own underline. Now put a 16px note inside a decorated 32px label. The parent requests a 4.8px line. That same underline continues through the smaller text on the same line.",
+      "Inspect `small`. Its own thickness can still be `auto` even though a thick line runs below it. Applying `2px` to the child cannot thin the parent's decoration. For different thicknesses, remove the shared line and put `text-decoration-line` and the desired thickness on each part separately."
+    ],
+    "tw": [
+      "同一個標籤裡有兩種字級時",
+      "實驗中的兩個標籤各自產生底線。現在把 16px 的附註放進有裝飾線的 32px 標籤裡。父元素指定的線條粗細為 4.8px。同一行內，這條底線會以相同粗細延伸到小字下方。",
+      "檢查 `small`。即使下方有粗線，它自己的粗細仍可能是 `auto`。在子元素上設定 `2px` 無法讓父元素的裝飾線變細。若要不同的粗細，請移除共用的線，再分別設定各段的 `text-decoration-line` 與所需粗細。"
+    ],
+    "cn": [
+      "同一个标签里有两种字号时",
+      "实验中的两个标签各自生成下划线。现在把 16px 的附注放进有装饰线的 32px 标签里。父元素指定的线条粗细为 4.8px。同一行内，这条下划线会以相同粗细延伸到小字下方。",
+      "检查 `small`。即使下方有粗线，它自己的粗细仍可能是 `auto`。在子元素上设置 `2px` 无法让父元素的装饰线变细。如果需要不同的粗细，请移除共用的线，再分别设置各段的 `text-decoration-line` 和所需粗细。"
+    ],
+    "ja": [
+      "1 つのラベルに 2 つの文字サイズがある場合",
+      "実験のラベルはそれぞれ自分で下線を引きます。次は装飾した 32px のラベルの中に 16px の注記を入れます。親が指定した線の太さは 4.8px です。同じ行では小さな文字の下にも同じ太さの線が続きます。",
+      "`small` を調べます。下に太い線が見えても自身の太さは `auto` のままの場合があります。子に `2px` を指定しても親の装飾は細くなりません。太さを変えたいときは共通の線を外し、各部分に `text-decoration-line` と太さを別々に指定します。"
+    ],
+    "ko": [
+      "한 레이블에 글자 크기가 두 가지라면",
+      "실험의 두 레이블은 각자 밑줄을 만듭니다. 이번에는 장식이 있는 32px 레이블 안에 16px 주석을 넣습니다. 부모가 지정한 밑줄 두께는 4.8px입니다. 같은 줄에서는 작은 글자 아래까지 같은 두께의 밑줄이 이어집니다.",
+      "`small`을 살펴봅니다. 아래에 굵은 선이 보여도 자체 두께는 `auto`일 수 있습니다. 자식에 `2px`을 적용해도 부모의 장식선은 가늘어지지 않습니다. 서로 다른 두께가 필요하면 공통 선을 없애고 각 부분에 `text-decoration-line`과 두께를 따로 지정합니다."
+    ],
+    "th": [
+      "ถ้าป้ายเดียวมีสองขนาดตัวอักษร",
+      "ในตัวอย่างแต่ละป้ายเริ่มเส้นใต้ของตัวเอง ลองใส่หมายเหตุ 16px ในป้าย 32px ที่มีเส้นตกแต่ง องค์ประกอบแม่กำหนดเส้นหนา 4.8px เส้นเดียวกันนี้จะลากต่อใต้ตัวอักษรขนาดเล็กในบรรทัดเดียวกันด้วยความหนาเท่าเดิม",
+      "ตรวจ `small` แม้มีเส้นหนาผ่านข้างใต้ แต่ความหนาของตัวมันเองอาจยังเป็น `auto` ตั้ง `2px` ที่ลูกก็ไม่ทำให้เส้นของแม่บางลง หากต้องการความหนาต่างกัน ให้เอาเส้นร่วมออกแล้วกำหนด `text-decoration-line` กับความหนาที่ต้องการแยกให้แต่ละส่วน"
+    ],
+    "css": ".entry {\n  font-size: 32px;\n  line-height: 1.5;\n  text-decoration: underline 0.15em #1360b5;\n  text-underline-offset: 4px;\n}\n\n.entry small {\n  font-size: 16px;\n}",
+    "html": "<div class=\"entry\">Index <small>revised</small></div>",
+    "source": "https://www.w3.org/TR/css-text-decor-4/#text-line-constancy"
+  },
+  {
+    "id": "screen-rounding",
+    "en": [
+      "Check the painted result at two zoom levels",
+      "On a screen with one device pixel per CSS pixel, try `0.1px` and `0.8px`. Both can appear as the same one-pixel line even when developer tools show two different lengths. Zoom in and compare the strokes again before assuming the rule failed.",
+      "To hide a decoration, remove the line with `text-decoration-line: none` on the element that started it. In our test a zero thickness still left a visible hairline in Chromium, while WebKit removed it."
+    ],
+    "tw": [
+      "用兩種縮放比例檢查繪製結果",
+      "若螢幕上每個 CSS 像素對應一個裝置像素，試試 `0.1px` 和 `0.8px`。即使開發者工具顯示不同長度，兩種設定都可能畫成相同的一個像素粗的線。請先放大再比較線條，確認規則是否生效。",
+      "若要隱藏裝飾，請在產生裝飾的元素上用 `text-decoration-line: none` 移除線條。實測粗細設為零時，Chromium 仍留下一條可見的細線，WebKit 則讓線條消失。"
+    ],
+    "cn": [
+      "用两种缩放比例检查绘制结果",
+      "如果屏幕上每个 CSS 像素对应一个设备像素，试试 `0.1px` 和 `0.8px`。即使开发者工具显示不同长度，两种设置都可能画成相同的一个像素粗的线。请先放大再比较线条，确认规则是否生效。",
+      "要隐藏装饰，请在产生装饰的元素上用 `text-decoration-line: none` 移除线条。实测粗细设为零时，Chromium 仍留下一条可见的细线，WebKit 则让线条消失。"
+    ],
+    "ja": [
+      "2 段階のズームで描画を確認する",
+      "1 CSS ピクセルが 1 デバイスピクセルに対応する画面で `0.1px` と `0.8px` を試します。開発者ツールの長さは異なっても、どちらも同じ 1 ピクセルの線に見える場合があります。規則が効かないと判断する前に拡大して比べます。",
+      "装飾を消すには線を引いた要素で `text-decoration-line: none` を使います。検証では太さをゼロにしても Chromium で細い線が残り、WebKit では消えました。"
+    ],
+    "ko": [
+      "두 확대 수준에서 그려진 결과 확인하기",
+      "CSS 픽셀 하나가 기기 픽셀 하나인 화면에서 `0.1px`과 `0.8px`을 시험합니다. 개발자 도구에 다른 길이가 표시되어도 두 값 모두 한 픽셀 선으로 보일 수 있습니다. 규칙이 적용되지 않았다고 판단하기 전에 확대하고 다시 비교합니다.",
+      "장식을 숨기려면 선을 만든 요소에 `text-decoration-line: none`을 적용합니다. 테스트에서 두께를 0으로 설정했을 때 Chromium에는 가는 선이 남았고 WebKit에서는 사라졌습니다."
+    ],
+    "th": [
+      "ตรวจผลที่วาดด้วยการซูมสองระดับ",
+      "บนจอที่หนึ่งพิกเซล CSS ตรงกับหนึ่งพิกเซลอุปกรณ์ ลองใช้ `0.1px` กับ `0.8px` ทั้งสองค่าอาจแสดงเป็นเส้นหนาหนึ่งพิกเซลเหมือนกันแม้เครื่องมือนักพัฒนาแสดงความยาวต่างกัน ลองซูมแล้วเทียบอีกครั้งก่อนสรุปว่ากฎไม่ได้ผล",
+      "หากต้องการซ่อนเส้น ให้ใช้ `text-decoration-line: none` ที่องค์ประกอบที่เริ่มวาดเส้น ในการทดสอบเมื่อกำหนดความหนาเป็นศูนย์ Chromium ยังแสดงเส้นบางอยู่ ส่วน WebKit ไม่แสดงเส้น"
+    ]
+  }
+]

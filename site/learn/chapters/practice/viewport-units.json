@@ -1,0 +1,196 @@
+[
+  {
+    "id": "threshold",
+    "keys": [
+      "240px",
+      "320px",
+      "352px"
+    ],
+    "en": [
+      "Predict when the strip crosses the line",
+      "The containing block of A is the section’s `160px` content box. The dashed border sits outside it. Half the content width is `80px` at every setting. Half a `240px` viewport is `120px`, so the viewport-based strip still fits, leaving `40px` unused.",
+      "Half of `320px` equals the full content width. At this one size, `50vw` and `100%` produce the same width for A. A test at exactly this size can hide a mistaken choice of unit.",
+      "At `352px`, A reaches `176px` with `50vw`. That is `16px` beyond the content edge. The section’s content box stays at `160px`. Its border box measures `162px`. A child can outgrow a fixed-width containing block without making that block wider."
+    ],
+    "tw": [
+      "預測藍條何時越線",
+      "A 的包含塊是區段的 `160px` 內容盒，虛線邊框在它外面。內容寬度的一半始終是 `80px`。`240px` 檢視區的一半是 `120px`，所以採用檢視區寬度的藍條仍放得下，還剩 `40px`。",
+      "`320px` 的一半剛好等於整個內容寬度。在這個特定尺寸，`50vw` 與 `100%` 會讓 A 一樣寬。只測這個尺寸，可能看不出單位選錯了。",
+      "到 `352px` 時，採用 `50vw` 的 A 會有 `176px` 寬，超過內容邊緣 `16px`。區段的內容盒仍寬 `160px`，算入兩側邊框則是 `162px`。子元素可以超出固定寬度的包含塊，卻不會把它撐寬。"
+    ],
+    "cn": [
+      "预测蓝条何时越线",
+      "A 的包含块是区块的 `160px` 内容盒，虚线边框在它外面。内容宽度的一半始终是 `80px`。`240px` 视口的一半是 `120px`，因此采用视口宽度的蓝条仍放得下，还剩 `40px`。",
+      "`320px` 的一半刚好等于整个内容宽度。在这个特定尺寸，`50vw` 和 `100%` 会让 A 一样宽。只测试这个尺寸，可能看不出单位选错了。",
+      "到 `352px` 时，采用 `50vw` 的 A 会有 `176px` 宽，超过内容边缘 `16px`。区块的内容盒仍宽 `160px`，算上两侧边框则是 `162px`。子元素可以超出固定宽度的包含块，却不会把它撑宽。"
+    ],
+    "ja": [
+      "帯が線を越える幅を予測する",
+      "A の包含ブロックはセクションの `160px` の内容ボックスです。破線の境界線はその外側にあります。内容幅の半分は常に `80px` です。`240px` のビューポートの半分は `120px` なので、ビューポート基準の帯も収まり、`40px` 残ります。",
+      "`320px` の半分が内容幅全体と一致します。この幅に限り、`50vw` と `100%` は A を同じ幅にします。ここでしかテストしないと、単位の選び間違いを見落とします。",
+      "`352px` では `50vw` の A が `176px` になり、内容の端から `16px` はみ出ます。セクションの内容幅は `160px` のままで、両側の境界線を含めると `162px` です。子が固定幅の包含ブロックを越えてもブロック自体は広がりません。"
+    ],
+    "ko": [
+      "막대가 선을 넘는 시점 예측하기",
+      "A의 컨테이닝 블록은 섹션의 `160px` 콘텐츠 상자입니다. 점선 테두리는 그 바깥에 있습니다. 콘텐츠 너비의 절반은 항상 `80px`입니다. `240px` 뷰포트의 절반은 `120px`이므로 뷰포트 기준 막대도 들어가고 `40px`이 남습니다.",
+      "`320px`의 절반이 콘텐츠 전체 너비와 같습니다. 이 크기에서만 `50vw`와 `100%`가 A에 같은 너비를 줍니다. 여기서만 테스트하면 단위를 잘못 고른 것을 놓칠 수 있습니다.",
+      "`352px`에서는 `50vw`인 A가 `176px`이 되어 콘텐츠 경계를 `16px` 넘습니다. 섹션의 콘텐츠 너비는 여전히 `160px`이고 양쪽 테두리까지 포함하면 `162px`입니다. 자식이 고정 너비의 컨테이닝 블록을 넘어도 블록 자체가 넓어지지 않습니다."
+    ],
+    "th": [
+      "คาดว่าแถบจะข้ามเส้นเมื่อใด",
+      "บล็อกอ้างอิงของ A คือกล่องเนื้อหากว้าง `160px` ของส่วนครอบ เส้นประอยู่ด้านนอก ครึ่งหนึ่งของความกว้างเนื้อหาจึงเป็น `80px` เสมอ ครึ่งหนึ่งของวิวพอร์ต `240px` คือ `120px` แถบที่อิงวิวพอร์ตยังวางได้และเหลือ `40px`",
+      "ครึ่งหนึ่งของ `320px` เท่ากับความกว้างเนื้อหาทั้งหมด ที่ขนาดนี้พอดี `50vw` กับ `100%` ให้ความกว้าง A เท่ากัน ถ้าทดสอบแค่ขนาดนี้อาจมองไม่เห็นว่าเลือกหน่วยผิด",
+      "ที่ `352px` ค่า `50vw` ทำให้ A กว้าง `176px` เลยขอบเนื้อหาไป `16px` เนื้อหาของส่วนครอบยังกว้าง `160px` เมื่อรวมเส้นขอบทั้งสองด้านจะกว้าง `162px` รายการลูกอาจกว้างเกินบล็อกอ้างอิงที่มีความกว้างคงที่โดยไม่ทำให้บล็อกนั้นกว้างขึ้น"
+    ]
+  },
+  {
+    "id": "cap-width",
+    "en": [
+      "Limit a viewport-sized preview to its slot",
+      "Suppose a product thumbnail should use half the available screen on a small phone but never spill into the next card. With `min(100%, 50vw)` the browser compares both lengths in the same unit and uses the smaller one. In the example the thumbnail measures `120px` at the first preset and stops at `160px` for the other two.",
+      "Put the Master CSS class on the thumbnail itself. Its width still depends on where you insert the card. If the thumbnail has a border or padding, include them with `box-sizing: border-box`. Otherwise even the percentage cap applies to the content alone."
+    ],
+    "tw": [
+      "讓預覽圖跟著螢幕縮放又不超出欄位",
+      "假設商品縮圖在小手機上要占半個螢幕，但不能伸進隔壁的卡片。`min(100%, 50vw)` 會把兩個長度換算成相同單位再取較小值。這個例子的縮圖在第一種預設寬度下是 `120px`，另外兩種都停在 `160px`。",
+      "把 Master CSS 類別加在縮圖本身。縮圖的寬度仍與卡片插入的位置有關。若縮圖有邊框或內距，請用 `box-sizing: border-box` 把它們算進去。否則即使設了百分比上限，也只會限制內容寬度。"
+    ],
+    "cn": [
+      "让预览图跟随屏幕缩放又不超出所在列",
+      "假设商品缩略图在小手机上要占半个屏幕，但不能伸到旁边的卡片里。`min(100%, 50vw)` 会把两个长度换算成相同单位再取较小值。此例的缩略图在第一种预设宽度下为 `120px`，另外两种都停在 `160px`。",
+      "把 Master CSS 类加在缩略图本身。它的宽度仍与卡片插入的位置有关。如果缩略图有边框或内边距，请用 `box-sizing: border-box` 把它们计算在内。否则即使设置了百分比上限，也只会限制内容宽度。"
+    ],
+    "ja": [
+      "画面に合わせたプレビューを枠内に収める",
+      "小さな端末で商品のサムネイルに画面の半分を使い、隣のカードへのはみ出しを防ぎたいとします。`min(100%, 50vw)` は 2 つの長さを同じ単位で比べて小さい方を使います。最初のプリセットでは `120px` で、残り 2 つでは `160px` で止まります。",
+      "Master CSS のクラスはサムネイル自体に付けます。幅はカードを置く場所によっても変わります。境界線やパディングがあれば `box-sizing: border-box` で幅に含めます。そうしなければパーセントの上限も内容だけに適用されます。"
+    ],
+    "ko": [
+      "뷰포트에 맞춘 미리보기를 칸 안에 넣기",
+      "작은 휴대폰에서 상품 미리보기가 화면 절반을 쓰되 옆 카드까지 넘어가지 않아야 한다고 가정하세요. `min(100%, 50vw)`는 두 길이를 같은 단위로 비교해 작은 쪽을 고릅니다. 첫 번째 프리셋에서는 `120px`이고 나머지 두 개에서는 `160px`에서 멈춥니다.",
+      "Master CSS 클래스는 미리보기 자체에 붙이세요. 카드가 어디에 놓이는지에 따라서도 너비가 달라집니다. 테두리나 패딩이 있다면 `box-sizing: border-box`로 함께 계산하세요. 그렇지 않으면 백분율 상한도 콘텐츠에만 적용됩니다."
+    ],
+    "th": [
+      "จำกัดภาพตัวอย่างที่อิงวิวพอร์ตให้อยู่ในช่อง",
+      "สมมติว่าต้องการให้ภาพย่อสินค้าใช้ครึ่งหน้าจอบนมือถือขนาดเล็กแต่ไม่ล้นไปยังการ์ดข้าง ๆ `min(100%, 50vw)` จะเทียบความยาวทั้งสองในหน่วยเดียวกันแล้วใช้ค่าที่น้อยกว่า ในตัวอย่างนี้ภาพย่อกว้าง `120px` ที่ความกว้างสำเร็จรูปแรก และหยุดที่ `160px` สำหรับอีกสองขนาด",
+      "ใส่คลาส Master CSS บนภาพย่อโดยตรง ความกว้างยังขึ้นกับตำแหน่งที่วางการ์ดด้วย ถ้าภาพมีเส้นขอบหรือระยะขอบด้านใน ให้รวมเข้าไปด้วย `box-sizing: border-box` มิฉะนั้นแม้แต่เพดานแบบเปอร์เซ็นต์ก็จะจำกัดเฉพาะเนื้อหา"
+    ],
+    "css": "article { width: 160px; }\n\n.thumbnail {\n  width: min(100%, 50vw);\n  background: lightblue;\n  color: midnightblue;\n}",
+    "html": "<article><div class=\"thumbnail\">A</div></article>",
+    "classes": "(width:min(100%,50vw))"
+  },
+  {
+    "id": "local-axes",
+    "en": [
+      "Pick a physical or logical direction",
+      "On a `390px` by `640px` viewport, `50vw` is `195px`. Setting a caption to vertical writing still leaves its physical width calculation tied to the horizontal dimension. Use that unit if the object should always line up with a physical screen edge.",
+      "For `50vi`, examine the writing mode of the box using the length. Horizontal text uses `195px` here. In a vertically written caption on the same page, the inline axis runs down the screen and the length becomes `320px`. The block-relative `50vb` changes in the other direction. Try switching just the caption’s writing mode."
+    ],
+    "tw": [
+      "選擇實體方向或邏輯方向",
+      "檢視區寬 `390px`、高 `640px` 時，`50vw` 就是 `195px`。即使把圖說改成直排，這個寬度仍跟著實體水平方向計算。若物件要一直對齊螢幕的實體邊緣，可以選這個單位。",
+      "使用 `50vi` 時，要看採用這段長度的盒子如何書寫。橫排文字在這裡會得到 `195px`。同一頁的直排圖說沿著畫面往下寫，行內軸轉為垂直，長度就會變成 `320px`。沿區塊軸的 `50vb` 會往另一方向變化。試著只切換圖說的書寫模式。"
+    ],
+    "cn": [
+      "选择物理方向或逻辑方向",
+      "视口宽 `390px`、高 `640px` 时，`50vw` 就是 `195px`。即使把图注改为竖排，这个宽度仍按物理水平方向计算。如果对象要始终对齐屏幕的物理边缘，可以选择这个单位。",
+      "使用 `50vi` 时，要看采用这个长度的盒子的书写模式。横排文字在这里得到 `195px`。同一页的竖排图注沿着屏幕向下写，行内轴转为垂直，长度就变成 `320px`。沿块轴的 `50vb` 会向另一个方向变化。试着只切换图注的书写模式。"
+    ],
+    "ja": [
+      "物理方向と論理方向を選ぶ",
+      "幅 `390px`、高さ `640px` のビューポートでは `50vw` は `195px` です。キャプションを縦書きにしても、この幅の計算には物理的な水平方向を使います。常に画面の物理的な端に合わせたいときに使えます。",
+      "`50vi` ではその長さを使うボックスの書字モードを調べます。横書きでは `195px` です。同じページの縦書きのキャプションでは、インライン軸が画面の下に向かうので `320px` になります。ブロック軸に沿う `50vb` は逆に変わります。キャプションの書字モードだけを変えてみましょう。"
+    ],
+    "ko": [
+      "물리 방향과 논리 방향 고르기",
+      "너비 `390px`, 높이 `640px`인 뷰포트에서 `50vw`는 `195px`입니다. 설명 문구를 세로쓰기로 바꿔도 이 너비 계산은 물리적인 가로 방향을 따릅니다. 물체를 화면의 물리적인 가장자리에 계속 맞춰야 할 때 적합합니다.",
+      "`50vi`는 그 길이를 쓰는 상자의 쓰기 모드를 보세요. 여기서 가로쓰기는 `195px`입니다. 같은 페이지의 세로쓰기 설명 문구는 인라인 축이 화면 아래로 뻗어 `320px`이 됩니다. 블록 축을 따르는 `50vb`는 반대로 바뀝니다. 설명 문구의 쓰기 모드만 바꿔 보세요."
+    ],
+    "th": [
+      "เลือกทิศทางกายภาพหรือทิศทางตามการเขียน",
+      "ถ้าวิวพอร์ตกว้าง `390px` และสูง `640px` ค่า `50vw` เท่ากับ `195px` แม้เปลี่ยนคำบรรยายเป็นแนวตั้ง ความกว้างนี้ยังคำนวณจากแนวนอนทางกายภาพ ใช้หน่วยนี้เมื่อต้องการให้วัตถุอิงขอบจริงของหน้าจอเสมอ",
+      "สำหรับ `50vi` ให้ดูโหมดการเขียนของกล่องที่ใช้ความยาวนี้ ข้อความแนวนอนได้ `195px` ส่วนคำบรรยายแนวตั้งในหน้าเดียวกันมีแกนอินไลน์ลงตามจอจึงได้ `320px` ค่า `50vb` ที่อิงแกนบล็อกจะเปลี่ยนในทางกลับกัน ลองเปลี่ยนโหมดการเขียนเฉพาะคำบรรยาย"
+    ],
+    "css": "p {\n  width: 50vi;\n  outline: 2px solid;\n}\n\n.vertical { writing-mode: vertical-rl; }",
+    "html": "<p>A</p>\n<p class=\"vertical\">B</p>",
+    "source": "https://www.w3.org/TR/css-values-4/#viewport-relative-lengths"
+  },
+  {
+    "id": "rotation",
+    "en": [
+      "Keep a square inside either orientation",
+      "Use `vmin` when both dimensions constrain a shape. A square with a side of `50vmin` measures `195px` on that portrait display. Turn it sideways to a `640px` by `390px` viewport and the square still uses the shorter side. A square based on `50vw` would grow to `320px` instead.",
+      "The longer side determines `vmax`. A decorative disk can use it to cover a broad background, but a control sized to `100vmax` could be taller than a landscape window. Also account for nearby controls, margins and the actual panel width before promising a fit."
+    ],
+    "tw": [
+      "旋轉螢幕後仍放得下的正方形",
+      "當形狀同時受寬高限制時，可用 `vmin`。在剛才的直向畫面，邊長 `50vmin` 的正方形量起來是 `195px`。轉成寬 `640px`、高 `390px` 的橫向檢視區後，仍採用較短的一邊。若用 `50vw`，邊長就會長到 `320px`。",
+      "`vmax` 採用較長的一邊。裝飾用圓形可以用它鋪滿大面積背景，但若控制項設為 `100vmax`，高度就可能超過橫向視窗。判斷是否放得下時，還要把旁邊的控制項、外距和實際面板寬度算進去。"
+    ],
+    "cn": [
+      "旋转屏幕后仍能放下的正方形",
+      "当形状同时受宽高限制时，可以使用 `vmin`。在刚才的竖屏中，边长为 `50vmin` 的正方形量起来是 `195px`。转成宽 `640px`、高 `390px` 的横向视口后，仍采用较短的一边。如果用 `50vw`，边长就会增长到 `320px`。",
+      "`vmax` 采用较长的一边。装饰圆形可以用它覆盖大面积背景，但如果控件设为 `100vmax`，高度可能超过横向窗口。判断是否能放下时，还要考虑旁边的控件、外边距和实际面板宽度。"
+    ],
+    "ja": [
+      "画面の向きを変えても収まる正方形",
+      "形が縦横両方の制約を受けるときは `vmin` を使えます。先ほどの縦向きの画面では一辺 `50vmin` の正方形が `195px` になります。幅 `640px`、高さ `390px` の横向きにしても短い辺を使い続けます。`50vw` なら一辺は `320px` になります。",
+      "`vmax` は長い方の辺で決まります。装飾の円で広い背景を覆うのに使えますが、操作部品の高さを `100vmax` にすると横向きのウィンドウを越える場合があります。収まるかを判断するには周囲の操作部品やマージン、パネルの実際の幅も考慮します。"
+    ],
+    "ko": [
+      "회전해도 들어가는 정사각형",
+      "너비와 높이가 모두 도형을 제한하면 `vmin`을 쓸 수 있습니다. 앞의 세로 화면에서 한 변이 `50vmin`인 정사각형은 `195px`입니다. 너비 `640px`, 높이 `390px`인 가로 뷰포트로 돌려도 짧은 변을 계속 씁니다. `50vw`를 쓰면 한 변이 `320px`로 커집니다.",
+      "`vmax`는 긴 변으로 결정됩니다. 장식용 원으로 넓은 배경을 덮을 때 쓸 수 있지만 컨트롤 높이를 `100vmax`로 주면 가로 창보다 클 수 있습니다. 공간에 맞는지 판단할 때 주변 컨트롤과 마진, 패널의 실제 너비도 고려하세요."
+    ],
+    "th": [
+      "ให้สี่เหลี่ยมจัตุรัสอยู่ได้ทั้งสองแนวจอ",
+      "เมื่อทั้งความกว้างและความสูงจำกัดรูปทรง ให้ใช้ `vmin` บนจอแนวตั้งเมื่อครู่ สี่เหลี่ยมจัตุรัสด้านละ `50vmin` จะยาวด้านละ `195px` เมื่อหมุนเป็นวิวพอร์ตกว้าง `640px` สูง `390px` ก็ยังใช้ด้านสั้นเหมือนเดิม ถ้าใช้ `50vw` ด้านจะยาวขึ้นเป็น `320px`",
+      "`vmax` ใช้ด้านที่ยาวกว่า วงกลมตกแต่งอาจใช้หน่วยนี้เพื่อคลุมพื้นที่พื้นหลังขนาดใหญ่ แต่ถ้ากำหนดความสูงของตัวควบคุมเป็น `100vmax` ก็อาจสูงเกินหน้าต่างแนวนอน ตรวจตัวควบคุมรอบ ๆ ระยะขอบและความกว้างจริงของแผงก่อนสรุปว่าพื้นที่พอ"
+    ],
+    "css": ".tile {\n  width: 50vmin;\n  aspect-ratio: 1;\n  outline: 1px solid;\n}",
+    "html": "<div class=\"tile\">A</div>"
+  },
+  {
+    "id": "resize-source",
+    "en": [
+      "Resize the right box",
+      "Open two copies of the same card in one page. One occupies a sidebar, the other a wide reading column. A `50vw` thumbnail will request the same width in both copies. If the thumbnail should track the card itself, `width: 50%` is enough for an ordinary direct child. When deeper descendants need to share that measurement, establish a query container and use `50cqi` for half its inline size.",
+      "A is `80px` wide inside this `112px` section. Replace `50cqi` with `50%` and A shrinks to `56px`.",
+      "For an embedded document, change the width of its frame and watch the strip. A responsive design tool may instead scale the whole frame down to fit a device mockup. Check the CSS pixel width inside the frame before comparing a screenshot to the ruler."
+    ],
+    "tw": [
+      "調整正確的盒子",
+      "在同一頁放兩張相同的卡片，一張放側欄，另一張放寬大的閱讀欄。`50vw` 會替兩張卡片的縮圖要求相同寬度。若縮圖要跟著卡片本身變化，一般直接子元素用 `width: 50%` 就足夠。若更深層的子孫也要共用這個基準，可建立查詢容器，用 `50cqi` 取得行內尺寸的一半。",
+      "在這個 `112px` 的區段裡，A 仍有 `80px` 寬。把 `50cqi` 換成 `50%`，A 就會縮到 `56px`。",
+      "遇到內嵌文件，改變框架寬度再觀察藍條。有些響應式設計工具會把整個框架等比縮小，塞進裝置模型裡。在拿截圖與尺標比較前，請先確認框架內的 CSS 像素寬度。"
+    ],
+    "cn": [
+      "调整正确的盒子",
+      "在同一页放两张相同的卡片，一张在侧栏，另一张在宽大的阅读栏。`50vw` 会为两张卡片的缩略图要求相同宽度。如果缩略图要跟随卡片本身变化，普通直接子元素使用 `width: 50%` 就足够。如果更深层的后代也要共用这个基准，可以建立查询容器，用 `50cqi` 取得行内尺寸的一半。",
+      "在这个 `112px` 的区块中，A 仍有 `80px` 宽。把 `50cqi` 换成 `50%`，A 就会缩到 `56px`。",
+      "面对嵌入文档，改变框架宽度再观察蓝条。有些响应式设计工具会把整个框架等比缩小，以便放进设备模型。在拿截图与标尺比较前，先确认框架内的 CSS 像素宽度。"
+    ],
+    "ja": [
+      "サイズを変える対象を見極める",
+      "同じページのサイドバーと幅広い本文列に同じカードを置きます。`50vw` は両方のサムネイルに同じ幅を要求します。カード自体に合わせるなら通常の直接の子には `width: 50%` で十分です。深い階層の子孫も同じ基準が必要ならクエリーコンテナーを作り、`50cqi` でインラインサイズの半分を指定します。",
+      "この `112px` のセクション内で A は `80px` です。`50cqi` を `50%` に変えると `56px` に縮みます。",
+      "埋め込み文書ならフレームの幅を変えて帯を観察します。レスポンシブデザインツールによっては端末の模型に収めるためフレームごと縮小します。スクリーンショットを目盛りと比較する前にフレーム内部の幅を CSS ピクセルで確かめましょう。"
+    ],
+    "ko": [
+      "크기를 바꿀 상자 확인하기",
+      "한 페이지에 같은 카드 두 개를 놓고 하나는 사이드바에, 하나는 넓은 본문 열에 둡니다. `50vw`를 쓰면 두 카드의 미리보기가 같은 너비를 요구합니다. 카드 자체에 맞춰야 한다면 일반적인 직계 자식에는 `width: 50%`로 충분합니다. 깊이 있는 자손도 같은 기준이 필요하면 쿼리 컨테이너를 만들고 `50cqi`로 인라인 크기의 절반을 지정합니다.",
+      "이 `112px` 섹션에서 A는 `80px`입니다. `50cqi`를 `50%`로 바꾸면 `56px`로 줄어듭니다.",
+      "삽입 문서라면 프레임 너비를 바꾸고 막대를 관찰하세요. 반응형 디자인 도구가 기기 모형에 맞춰 프레임 전체를 축소하기도 합니다. 스크린샷을 눈금과 비교하기 전에 프레임 안의 CSS 픽셀 너비를 확인하세요."
+    ],
+    "th": [
+      "เลือกกล่องที่จะปรับขนาดให้ถูก",
+      "วางการ์ดแบบเดียวกันสองใบในหน้าเดียว ใบหนึ่งอยู่แถบข้าง อีกใบอยู่คอลัมน์เนื้อหากว้าง ใช้ `50vw` แล้วภาพย่อทั้งสองจะขอความกว้างเท่ากัน ถ้าต้องการให้อิงการ์ดเอง ปกติลูกโดยตรงใช้ `width: 50%` ก็พอ ถ้าองค์ประกอบที่ซ้อนลึกลงไปต้องใช้ฐานเดียวกัน ให้สร้างคอนเทนเนอร์สำหรับคิวรีแล้วใช้ `50cqi` เพื่อกำหนดครึ่งหนึ่งของขนาดตามแกนอินไลน์",
+      "ในส่วนกว้าง `112px` นี้ A กว้าง `80px` เปลี่ยนจาก `50cqi` เป็น `50%` แล้ว A จะหดเหลือ `56px`",
+      "ถ้าเป็นเอกสารฝัง ลองเปลี่ยนความกว้างของเฟรมแล้วดูแถบสี เครื่องมือออกแบบแบบตอบสนองบางตัวอาจย่อทั้งเฟรมให้พอดีกับภาพจำลองอุปกรณ์ ตรวจความกว้างภายในเฟรมเป็นพิกเซล CSS ก่อนเทียบภาพหน้าจอกับไม้บรรทัด"
+    ],
+    "css": "article {\n  container-type: inline-size;\n  width: 160px;\n}\n\nsection { width: 112px; }\n.preview {\n  inline-size: 50cqi;\n  background: lightblue;\n  color: midnightblue;\n}",
+    "html": "<article>\n  <section><div class=\"preview\">A</div></section>\n</article>",
+    "classes": "(inline-size:50cqi)",
+    "source": "https://www.w3.org/TR/css-conditional-5/#container-query-length"
+  }
+]

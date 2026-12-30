@@ -1,0 +1,105 @@
+[
+  {
+    "id": "zero-space",
+    "en": [
+      "How much space is left to divide?",
+      "The input to centering is the space that remains after sizing the block. In the initial frame, the badge is a normal block with automatic width. Its padding and text area together fill `200px`. Both automatic margins have a used value of zero. Double the frame width and the background will widen to match.",
+      "Change only the width with `w-fit`. The badge now measures roughly `64px` in the font shown, leaving about `136px` free. Each side receives about `68px`. The two automatic margins were present in both states."
+    ],
+    "tw": [
+      "還剩多少空間可以平分？",
+      "能用來置中的空間，是決定區塊尺寸後剩下的部分。起初的徽章是自動寬度的一般區塊，內距和文字區合計用滿 `200px`，兩側自動外距的使用值都是零。若把外框寬度加倍，背景也會跟著變寬。",
+      "只用 `w-fit` 改變寬度。以圖中的字型來看，徽章現在約寬 `64px`，剩下約 `136px` 的空間，每側各分到約 `68px`。兩種狀態其實都已經設了兩側自動外距。"
+    ],
+    "cn": [
+      "还剩多少空间可以平分？",
+      "能用于居中的空间，是确定块尺寸后剩下的部分。起初的徽标是自动宽度的普通块，内边距和文字区合计用满 `200px`，两侧自动外边距的使用值都是零。若把外框宽度加倍，背景也会跟着变宽。",
+      "只用 `w-fit` 改变宽度。以图中的字体来看，徽标现在约宽 `64px`，剩下约 `136px` 的空间，每侧各分到约 `68px`。两种状态其实都已经设置了两侧自动外边距。"
+    ],
+    "ja": [
+      "分けられる空間はどれだけあるか",
+      "中央寄せに使えるのはブロックのサイズが決まった後の余りです。最初のバッジは自動幅の通常ブロックです。パディングと文字領域で `200px` を使い切り、両側の自動マージンの使用値はゼロです。枠の幅を倍にすると背景も広がります。",
+      "`w-fit` で幅だけを変えます。表示中のフォントでは幅が約 `64px` で、残りは約 `136px` です。両側に約 `68px` ずつ割り当てられます。両側の自動マージンは変更前から指定されています。"
+    ],
+    "ko": [
+      "나눌 공간이 얼마나 남았을까?",
+      "가운데 정렬에 쓰는 공간은 블록 크기를 정한 뒤 남는 부분입니다. 처음 배지는 너비가 자동인 일반 블록입니다. 안쪽 여백과 텍스트 영역을 합쳐 `200px`을 모두 채우므로 양쪽 자동 바깥 여백의 사용값은 0입니다. 틀을 두 배로 넓히면 배경도 따라 넓어집니다.",
+      "`w-fit`으로 너비만 바꿉니다. 표시된 글꼴에서 배지 너비는 약 `64px`이므로 약 `136px`이 남습니다. 양쪽에 약 `68px`씩 돌아갑니다. 두 상태 모두 양쪽에 자동 바깥 여백이 지정되어 있었습니다."
+    ],
+    "th": [
+      "เหลือพื้นที่ให้แบ่งเท่าใด",
+      "พื้นที่ที่ใช้จัดกึ่งกลางคือส่วนที่เหลือหลังกำหนดขนาดบล็อก ตอนแรกป้ายเป็นบล็อกทั่วไปที่กว้างอัตโนมัติ ระยะขอบในและพื้นที่ข้อความรวมกันเต็ม `200px` ระยะขอบนอกอัตโนมัติทั้งสองด้านจึงใช้ค่าศูนย์ เมื่อเพิ่มความกว้างกรอบเป็นสองเท่า พื้นหลังก็ขยายตาม",
+      "เปลี่ยนเฉพาะความกว้างด้วย `w-fit` ป้ายในแบบอักษรที่แสดงกว้างประมาณ `64px` เหลือพื้นที่ประมาณ `136px` แต่ละด้านได้ประมาณ `68px` ทั้งสองสถานะกำหนดระยะขอบนอกอัตโนมัติทั้งสองด้านไว้แล้ว"
+    ],
+    "source": "https://www.w3.org/TR/CSS22/visudet.html#blockwidth"
+  },
+  {
+    "id": "keep-an-outline",
+    "en": [
+      "Outline the box and change the right rule",
+      "Temporarily add an outline. If it spans the entire row, decide whether the box should shrink. To center the year inside a full-width color band, leave the width alone and use `text-align: center`. For a compact badge, constrain its width and let the two margins center the box.",
+      "If the badge is an ordinary inline span, make it a block first. In the following example, `block w-fit mx-auto` puts the three required choices on the badge itself."
+    ],
+    "tw": [
+      "加上輪廓線再決定該改哪裡",
+      "暫時加上輪廓線。若輪廓橫跨整行，先決定盒子是否應縮小。若希望年份在滿寬色帶裡置中，請保留原寬並使用 `text-align: center`。若想要精簡的徽章，就限制它的寬度，讓兩側外距把盒子置中。",
+      "若徽章是一般行內 span，請先把它變成區塊。以下範例可用 `block w-fit mx-auto` 在徽章本身一次指定所需的三個設定。"
+    ],
+    "cn": [
+      "加上轮廓线再决定该改哪里",
+      "临时加上轮廓线。若轮廓横跨整行，先决定盒子是否应该缩小。若希望年份在满宽色带里居中，请保留原宽并使用 `text-align: center`。若想要紧凑的徽标，就限制它的宽度，让两侧外边距把盒子居中。",
+      "若徽标是普通行内 span，请先把它变成块。以下示例可用 `block w-fit mx-auto` 在徽标自身一次指定所需的三个设置。"
+    ],
+    "ja": [
+      "輪郭線で変更箇所を見極める",
+      "一時的に輪郭線を付けます。行全体に広がる場合は、ボックスを縮めたいかを考えます。全幅の帯の中で年を中央に置くなら幅は変えずに `text-align: center` を使います。小さなバッジにするなら幅を制限し、両側のマージンでボックスを中央に置きます。",
+      "バッジが通常のインライン span なら最初にブロックにします。次の例では `block w-fit mx-auto` で必要な 3 つの指定をバッジ自体に適用できます。"
+    ],
+    "ko": [
+      "외곽선으로 바꿀 규칙 찾기",
+      "잠시 외곽선을 추가합니다. 한 줄 전체를 덮으면 상자를 줄일지 정합니다. 전체 너비의 띠 안에서 연도만 가운데 두려면 너비를 그대로 두고 `text-align: center`를 씁니다. 작은 배지가 필요하면 너비를 제한하고 양쪽 바깥 여백으로 상자를 가운데 놓습니다.",
+      "배지가 일반 인라인 span이라면 먼저 블록으로 만듭니다. 다음 예제는 `block w-fit mx-auto`로 필요한 세 가지 설정을 배지 자체에 적용할 수 있습니다."
+    ],
+    "th": [
+      "ใช้เส้นรอบนอกหากฎที่ควรเปลี่ยน",
+      "เพิ่มเส้นรอบนอกชั่วคราว หากกินพื้นที่เต็มแถว ให้ตัดสินใจว่าต้องการให้กล่องหดหรือไม่ หากต้องการให้ปีอยู่กลางแถบสีเต็มความกว้าง ให้คงความกว้างเดิมแล้วใช้ `text-align: center` หากต้องการป้ายกะทัดรัด ให้จำกัดความกว้างแล้วใช้ระยะขอบนอกสองด้านจัดกล่องกึ่งกลาง",
+      "หากป้ายเป็น span อินไลน์ทั่วไป ให้ทำเป็นบล็อกก่อน ในตัวอย่างนี้ใช้ `block w-fit mx-auto` เพื่อกำหนดทั้งสามอย่างที่ตัวป้ายได้"
+    ],
+    "css": ".year {\n  display: block;\n  width: fit-content;\n  margin-inline: auto;\n  outline: 1px dashed;\n}",
+    "html": "<span class=\"year\">2026</span>",
+    "classes": "block w-fit mx-auto"
+  },
+  {
+    "id": "no-positive-remainder",
+    "en": [
+      "What if the badge is too wide?",
+      "Return to the `200px` frame and add `min-width: 220px` to the badge. It uses `box-sizing: border-box`, so that minimum includes both sides of the padding. There is now a deficit of `20px`. In normal left-to-right block flow, the badge starts at the left and extends past the right. Automatic margins cannot create the missing space.",
+      "Remove the conflicting minimum. Repeat the test with a long date and enlarged text. If the outline fits but the date does not, allow wrapping inside the badge before adjusting its alignment again."
+    ],
+    "tw": [
+      "徽章太寬時會怎樣？",
+      "回到原本 `200px` 的外框，替徽章加上 `min-width: 220px`。因為已設 `box-sizing: border-box`，最小寬度包含左右兩側的內距。這時少了 `20px` 空間。在由左至右的一般區塊排版中，徽章會從左邊開始並超出右緣。自動外距無法補足缺少的空間。",
+      "移除衝突的下限，再用較長的日期和放大的文字測試。若輪廓線放得下，日期卻放不下，請先允許徽章裡的文字換行，再評估是否需要調整對齊。"
+    ],
+    "cn": [
+      "徽标太宽时会怎样？",
+      "回到原来 `200px` 的外框，给徽标加上 `min-width: 220px`。由于已设置 `box-sizing: border-box`，最小宽度包含左右两侧的内边距。这时少了 `20px` 空间。在从左到右的普通块布局中，徽标会从左边开始并超出右缘。自动外边距无法补足缺少的空间。",
+      "移除冲突的下限，再用较长的日期和放大的文字测试。若轮廓线放得下，日期却放不下，请先允许徽标里的文字换行，再评估是否需要调整对齐。"
+    ],
+    "ja": [
+      "バッジが広すぎる場合",
+      "元の `200px` の枠に戻してバッジに `min-width: 220px` を追加します。`box-sizing: border-box` が指定されているので、最小幅には左右のパディングも含まれます。これで `20px` 足りなくなります。左から右の通常のブロックフローではバッジは左から始まり、右端を超えます。自動マージンで足りない空間は作れません。",
+      "矛盾する下限を外し、長い日付と大きな文字で試します。輪郭線が収まっても日付が入らないなら、配置を再調整する前にバッジ内の折り返しを許可します。"
+    ],
+    "ko": [
+      "배지가 너무 넓을 때",
+      "원래 `200px` 틀로 돌아가 배지에 `min-width: 220px`을 추가합니다. 이미 `box-sizing: border-box`를 지정했으므로 양쪽 안쪽 여백도 최소 너비에 포함됩니다. 이제 `20px`이 부족합니다. 왼쪽에서 오른쪽으로 쓰는 일반 블록 흐름에서는 배지가 왼쪽에서 시작해 오른쪽 끝을 벗어납니다. 자동 바깥 여백이 부족한 공간을 만들어 내지는 못합니다.",
+      "충돌하는 하한을 제거하고 긴 날짜와 큰 글자로 다시 테스트합니다. 외곽선이 들어가는데 날짜가 들어가지 않으면 정렬을 다시 조정하기 전에 배지 안에서 줄바꿈을 허용하세요."
+    ],
+    "th": [
+      "เมื่อป้ายกว้างเกินไป",
+      "กลับไปที่กรอบเดิมกว้าง `200px` แล้วเพิ่ม `min-width: 220px` ให้ป้าย เนื่องจากตั้ง `box-sizing: border-box` ไว้แล้ว ความกว้างขั้นต่ำจึงรวมระยะขอบในทั้งสองด้าน ตอนนี้ขาดพื้นที่ `20px` ในโฟลว์บล็อกปกติที่เขียนจากซ้ายไปขวา ป้ายเริ่มทางซ้ายแล้วล้นขอบขวา ระยะขอบนอกอัตโนมัติสร้างพื้นที่ส่วนที่ขาดไม่ได้",
+      "นำค่าต่ำสุดที่ขัดกันออก ทดสอบซ้ำด้วยวันที่ยาวและตัวอักษรที่ขยาย หากเส้นรอบนอกพอดีแต่วันที่ไม่พอดี ให้อนุญาตให้ตัดบรรทัดในป้ายก่อนปรับการจัดแนวอีกครั้ง"
+    ]
+  }
+]

@@ -1,0 +1,104 @@
+[
+  {
+    "id": "account-for-the-action",
+    "en": [
+      "Measure both boxes before changing the text",
+      "A needs a `132px` starting width and `12px` of horizontal padding. The action marked 48 has a `36px` content width and the same padding. Together with the gap, the row requests `200px`. The dashed frame offers only `152px`. That puts the overflow at `48px` even though the title contains just one letter.",
+      "Select A and inspect its computed `flex-shrink`. At zero it cannot give up those pixels. The action also opts out through `flex: none`. Set `shrink(1)` on A in Master CSS to let it take the reduction while preserving its original basis."
+    ],
+    "tw": [
+      "先量兩個方塊，再改文字",
+      "A 需要 `132px` 起始寬度和 `12px` 水平內距。標示 48 的操作區有 `36px` 內容寬度和相同的內距。加上間隔，整列需要 `200px`。虛線框內只有 `152px`。即使標題只有一個字母，也會溢出 `48px`。",
+      "選取 A，查看 `flex-shrink` 的計算值。係數為零時，A 無法讓出這些像素。操作區也透過 `flex: none` 停用了收縮。使用 Master CSS 時，可在 A 加上 `shrink(1)`，保留原本的基準並讓它承擔收縮。"
+    ],
+    "cn": [
+      "先量两个盒子，再改文字",
+      "A 需要 `132px` 起始宽度和 `12px` 水平内边距。标着 48 的操作区有 `36px` 内容宽度和相同的内边距。加上间隔，整行需要 `200px`。虚线框内只有 `152px`。即使标题只有一个字母，也会溢出 `48px`。",
+      "选中 A，查看 `flex-shrink` 的计算值。系数为零时，A 无法让出这些像素。操作区也通过 `flex: none` 禁用了收缩。使用 Master CSS 时，可以给 A 加上 `shrink(1)`，保留原有基准并让它承担收缩。"
+    ],
+    "ja": [
+      "文字を変える前に両方の幅を測る",
+      "A は開始幅 `132px` と左右合計 `12px` のパディングを使います。48 と表示した操作部は内容幅 `36px` に同じパディングが付きます。間隔を加えると一行に `200px` 必要です。破線の枠は `152px` しかないので、タイトルが一文字でも `48px` はみ出します。",
+      "A を選び、`flex-shrink` の計算値を調べます。ゼロではこの幅を譲れません。操作部も `flex: none` で縮小を止めています。Master CSS では A に `shrink(1)` を付けると元の基準を保ったまま縮小を引き受けられます。"
+    ],
+    "ko": [
+      "문구를 바꾸기 전에 두 상자 측정하기",
+      "A에는 시작 너비 `132px`과 가로 안쪽 여백 `12px`이 필요합니다. 48이라고 표시한 작업 영역은 콘텐츠 너비가 `36px`이고 같은 안쪽 여백을 씁니다. 간격을 더하면 한 줄에 `200px`이 필요합니다. 점선 틀은 `152px`뿐이므로 제목이 한 글자여도 `48px`이 넘칩니다.",
+      "A를 선택해 `flex-shrink` 계산값을 보세요. 0이면 A가 이 너비를 양보할 수 없습니다. 작업 영역도 `flex: none`으로 축소를 막았습니다. Master CSS에서는 A에 `shrink(1)`을 지정해 원래 기본 크기를 유지하면서 축소를 맡길 수 있습니다."
+    ],
+    "th": [
+      "วัดทั้งสองกล่องก่อนแก้ข้อความ",
+      "A ต้องการความกว้างตั้งต้น `132px` และระยะขอบในแนวนอน `12px` ส่วนควบคุมที่เขียนว่า 48 มีเนื้อหากว้าง `36px` และระยะขอบในเท่ากัน บวกช่องว่างแล้วแถวต้องใช้ `200px` กรอบเส้นประมีแค่ `152px` แม้ชื่อเรื่องมีตัวอักษรเดียวก็ล้น `48px`",
+      "เลือก A แล้วดูค่าที่คำนวณแล้วของ `flex-shrink` เมื่อเป็นศูนย์ A จะคืนพื้นที่ส่วนนี้ไม่ได้ ส่วนควบคุมก็ปิดการหดด้วย `flex: none` ใน Master CSS ให้ใส่ `shrink(1)` ที่ A เพื่อให้รับส่วนที่ต้องหดโดยคงฐานเดิมไว้"
+    ]
+  },
+  {
+    "id": "test-the-title",
+    "en": [
+      "Find a second limit with a real title",
+      "Paste a long product identifier into A. If the row breaks again, outline the title’s flex item. When its outline is still too wide, try `min-inline-size: 0` on that item. If the outline fits but letters project beyond it, inspect text wrapping on the element that holds the letters.",
+      "For an identifier users need to copy, let the text wrap at any point on narrow screens. Remove a conflicting `white-space: nowrap` first. If the text must stay on one line, decide how people will read the complete identifier before you truncate it."
+    ],
+    "tw": [
+      "換成真實標題，找出第二層限制",
+      "把一串很長的產品識別碼貼到 A。如果整列又放不下，請在標題所屬的 Flex 項目畫外框。外框仍太寬時，試著在該項目設定 `min-inline-size: 0`。如果外框已經放得下，字母卻超出去，請查看實際包住文字的元素如何換行。",
+      "若識別碼需要讓使用者複製，可允許文字在窄螢幕上任意換行。先移除衝突的 `white-space: nowrap`。若必須維持單行，請先決定讀者要怎麼取得完整識別碼，再考慮截斷文字。"
+    ],
+    "cn": [
+      "换成真实标题，找出第二层限制",
+      "把一串很长的产品标识符贴到 A。如果整行又放不下，给标题所在的 Flex 项画轮廓。轮廓仍然太宽时，尝试在该项设置 `min-inline-size: 0`。如果轮廓已经放得下，字母却超出去，请查看实际包住文字的元素如何换行。",
+      "如果标识符需要让用户复制，可以允许文字在窄屏上任意换行。先移除冲突的 `white-space: nowrap`。如果必须保持单行，先决定读者如何获取完整标识符，再考虑截断文字。"
+    ],
+    "ja": [
+      "実際のタイトルでもう一つの制限を探す",
+      "A に長い商品識別子を貼り付けます。再びはみ出したらタイトルのフレックス項目に輪郭線を付けます。輪郭がまだ広すぎる場合はその項目に `min-inline-size: 0` を試します。輪郭が収まっても文字がはみ出す場合は文字を含む要素の折り返し設定を調べます。",
+      "コピーする必要のある識別子なら、狭い画面では途中でも折り返せるようにします。まず競合する `white-space: nowrap` を外します。一行を保つ必要があれば、省略する前に利用者が識別子全体を確認する手段を決めます。"
+    ],
+    "ko": [
+      "실제 제목으로 두 번째 제약 찾기",
+      "A에 긴 제품 식별자를 붙여 넣으세요. 행에 다시 넘침이 생기면 제목이 있는 플렉스 항목에 윤곽선을 표시하세요. 윤곽이 여전히 너무 넓으면 그 항목에 `min-inline-size: 0`을 시험하세요. 윤곽은 들어가는데 글자가 넘치면 글자를 담은 요소의 줄바꿈 설정을 살펴보세요.",
+      "사용자가 복사해야 하는 식별자라면 좁은 화면에서 중간에도 줄을 바꿀 수 있게 하세요. 먼저 충돌하는 `white-space: nowrap`을 지우세요. 꼭 한 줄로 유지해야 한다면 생략 전에 독자가 식별자 전체를 확인할 방법을 정하세요."
+    ],
+    "th": [
+      "หาข้อจำกัดอีกชั้นด้วยชื่อจริง",
+      "วางรหัสสินค้ายาว ๆ ใน A หากแถวล้นอีกให้วาดเส้นรอบรายการเฟล็กซ์ที่มีชื่อ ถ้ากรอบยังกว้างเกิน ให้ลองใช้ `min-inline-size: 0` กับรายการนั้น หากกรอบพอดีแล้วแต่ตัวอักษรยังล้น ให้ตรวจการตัดบรรทัดขององค์ประกอบที่เก็บข้อความ",
+      "ถ้าผู้ใช้ต้องคัดลอกรหัส ให้ข้อความตัดได้ทุกจุดบนจอแคบ เอา `white-space: nowrap` ที่ขัดกันออกก่อน หากจำเป็นต้องแสดงบรรทัดเดียว ให้คิดว่าผู้อ่านจะดูรหัสเต็มได้อย่างไรก่อนตัดข้อความ"
+    ],
+    "css": ".product {\n  display: flex;\n  max-width: 152px;\n  gap: 0.5rem;\n  align-items: start;\n}\n\n.product-name {\n  flex: 1 1 auto;\n  min-inline-size: 0;\n  white-space: normal;\n  overflow-wrap: anywhere;\n}\n\n.product button { flex: none; }",
+    "html": "<div class=\"product\">\n  <span class=\"product-name\">AX0240169XZ8043</span>\n  <button type=\"button\">Edit</button>\n</div>",
+    "source": "https://www.w3.org/TR/css-flexbox-1/#min-size-auto"
+  },
+  {
+    "id": "keep-the-action",
+    "en": [
+      "Verify that the action is usable",
+      "Test the widest button label with enlarged text. The action and gap are fixed costs in this layout. If together they consume the whole row, a title allowed to shrink to zero still has nowhere to go. Move the action to a second line while the title still has a readable width.",
+      "Tab to the action and inspect its focus outline. Hiding overflow on the row can make a screenshot look clean while cutting off part of the button or its focus indicator."
+    ],
+    "tw": [
+      "確認操作按鈕仍可使用",
+      "用最寬的按鈕文字並放大字級測試。這個版面會保留操作區與間隔的寬度。如果兩者加起來已占滿整列，即使標題能縮到零也沒有地方顯示。請趁標題還有足夠的閱讀寬度時，就讓操作按鈕移到第二行。",
+      "用 Tab 將焦點移到按鈕並檢查焦點外框。在整列隱藏溢位，截圖看起來可能很整齊，卻可能裁掉部分按鈕或焦點提示。"
+    ],
+    "cn": [
+      "确认操作按钮仍可使用",
+      "用最宽的按钮文字并放大字号测试。这个布局会保留操作区和间隔的宽度。如果两者加起来已占满整行，即使标题能缩到零也没有地方显示。请在标题还有足够阅读宽度时，就让操作按钮移到第二行。",
+      "用 Tab 将焦点移到按钮并检查焦点轮廓。在整行隐藏溢出，截图看起来可能很整齐，却可能裁掉部分按钮或焦点提示。"
+    ],
+    "ja": [
+      "操作できることを確かめる",
+      "最も幅の広いボタンの文言で文字を拡大して試します。この配置では操作部と間隔の幅を確保します。両方で幅を使い切ればタイトルがゼロまで縮めても表示場所がありません。まだタイトルが読みやすい幅のうちに操作部を二行目に移します。",
+      "Tab で操作部に移り、フォーカスの輪郭を調べます。行のはみ出しを隠すと画像ではきれいに見えても、ボタンやフォーカス表示の一部が切れることがあります。"
+    ],
+    "ko": [
+      "작업 버튼을 사용할 수 있는지 확인하기",
+      "가장 넓은 버튼 문구로 글자를 키워 시험하세요. 이 배치에서는 버튼과 간격에 필요한 너비가 고정됩니다. 둘만으로 줄이 꽉 차면 제목을 0까지 줄일 수 있어도 보여 줄 자리가 없습니다. 제목이 아직 읽을 만한 너비일 때 작업 버튼을 둘째 줄로 옮기세요.",
+      "Tab으로 버튼에 이동해 포커스 윤곽선을 확인하세요. 행의 넘침을 숨기면 스크린샷은 깔끔해 보여도 버튼이나 포커스 표시가 일부 잘릴 수 있습니다."
+    ],
+    "th": [
+      "ตรวจว่ายังใช้ปุ่มได้",
+      "ทดสอบข้อความปุ่มที่กว้างที่สุดโดยขยายตัวอักษร ผังนี้กันความกว้างของปุ่มและช่องว่างไว้ หากรวมกันแล้วเต็มแถว แม้ชื่อจะหดได้ถึงศูนย์ก็ไม่มีที่แสดง ให้ย้ายปุ่มไปแถวที่สองขณะที่ชื่อยังมีความกว้างพออ่าน",
+      "กด Tab ไปที่ปุ่มแล้วตรวจเส้นโฟกัส การซ่อนส่วนล้นทั้งแถวอาจทำให้ภาพหน้าจอดูเรียบร้อย แต่ตัดบางส่วนของปุ่มหรือเครื่องหมายโฟกัสไปด้วย"
+    ]
+  }
+]

@@ -1,15 +1,10 @@
-import { themeStyle } from './materials'
 import { drawing, type Theme } from '@master/internal-site/demo/illustration-materials.ts'
 
 /** Each comparison keeps the viewport or item size constant. In the stacking
  * study B and C actually overlap, so the visible edge identifies the winner. */
 export function comparison(id: string) {
   return { id, render(theme: Theme) {
-    const { scene: draw, window, sheet, bars, text, label, divider, route } = drawing(theme)
-    const scene = (...args: Parameters<typeof draw>) => {
-      const result = draw(...args)
-      return { ...result, html: result.html.replace('</head>', () => themeStyle + '</head>') }
-    }
+    const { scene, window, sheet, bars, text, label, divider, route } = drawing(theme)
     const title = (x: number, y: number, value: string) => text(x, y, value, 'code', 'center')
     const tile = (x: number, y: number, width: number, name: string, height = 58) =>
       sheet(x, y, width, height, label(name, 'code'))

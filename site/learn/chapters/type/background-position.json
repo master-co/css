@@ -1,0 +1,237 @@
+[
+  {
+    "id": "available-travel",
+    "en": [
+      "Calculate how far the square can move",
+      "Measure the positioning area first, then the image after sizing. Subtract the image width from the available width and multiply the result by the horizontal percentage. For the example, 180px minus 40px gives 140px of possible travel between the two edges. At 25% the square’s left edge is 35px from the left. Its own quarter point lands at 45px, a quarter of the entire area.",
+      "Repeat the calculation vertically. The height difference is 72px minus 40px, or 32px. At 50% the top edge is 16px down, leaving 16px below the square too."
+    ],
+    "tw": [
+      "計算正方形能移動多遠",
+      "先量定位區域，再量設定尺寸後的圖片。從可用寬度減去圖片寬度，再乘上水平百分比。範例中 180px 減去 40px，兩端之間可以移動 140px。設為 25% 時，正方形左緣距離左側 35px。正方形本身四分之一的位置落在 45px，剛好也是整個區域的四分之一。",
+      "垂直方向也照樣計算。高度相差 72px 減去 40px，也就是 32px。設為 50% 時，上緣往下移 16px，正方形下方也留下 16px。"
+    ],
+    "cn": [
+      "计算正方形能移动多远",
+      "先量定位区域，再量设置尺寸后的图片。从可用宽度减去图片宽度，再乘以水平百分比。示例中 180px 减去 40px，两端之间可以移动 140px。设为 25% 时，正方形左缘距离左侧 35px。正方形自身四分之一的位置落在 45px，正好也是整个区域的四分之一。",
+      "垂直方向也同样计算。高度相差 72px 减去 40px，也就是 32px。设为 50% 时，上缘向下移 16px，正方形下方也留下 16px。"
+    ],
+    "ja": [
+      "正方形の移動距離を計算する",
+      "まず配置領域を測り、次にサイズ調整後の画像を測ります。使える幅から画像の幅を引き、横のパーセントを掛けます。例では 180px から 40px を引いた 140px が両端の間を移動できる距離です。25% なら正方形の左端は左から 35px です。正方形自身の四分の一の点は 45px に来て、領域全体の四分の一の点と重なります。",
+      "縦も同じように計算します。高さの差は 72px から 40px を引いた 32px です。50% では上端が 16px 下がり、正方形の下にも 16px 残ります。"
+    ],
+    "ko": [
+      "정사각형이 움직일 수 있는 거리 계산하기",
+      "먼저 위치 지정 영역을 측정하고 크기가 조정된 이미지를 측정합니다. 사용 가능한 너비에서 이미지 너비를 빼고 가로 백분율을 곱합니다. 예제에서는 180px에서 40px을 뺀 140px이 양 끝 사이의 이동 거리입니다. 25%에서는 정사각형 왼쪽 끝이 왼쪽에서 35px 떨어집니다. 정사각형 자체의 4분의 1 지점은 45px에 놓여 전체 영역의 4분의 1 지점과 일치합니다.",
+      "세로도 똑같이 계산합니다. 높이 차이는 72px에서 40px을 뺀 32px입니다. 50%에서 위쪽 끝이 16px 내려가고 정사각형 아래에도 16px이 남습니다."
+    ],
+    "th": [
+      "คำนวณระยะที่สี่เหลี่ยมเคลื่อนได้",
+      "วัดพื้นที่จัดตำแหน่งก่อนแล้ววัดภาพหลังปรับขนาด นำความกว้างพื้นที่ลบความกว้างภาพแล้วคูณเปอร์เซ็นต์แนวนอน ในตัวอย่าง 180px ลบ 40px เหลือระยะเคลื่อนระหว่างสองขอบ 140px ที่ 25% ขอบซ้ายของสี่เหลี่ยมอยู่ห่างจากซ้าย 35px จุดหนึ่งในสี่ของสี่เหลี่ยมเองอยู่ที่ 45px พอดีกับหนึ่งในสี่ของพื้นที่ทั้งหมด",
+      "คำนวณแนวตั้งซ้ำแบบเดิม ความสูงต่างกัน 72px ลบ 40px เท่ากับ 32px ที่ 50% ขอบบนเลื่อนลงมา 16px และเหลือที่ใต้สี่เหลี่ยมอีก 16px"
+    ],
+    "source": "https://www.w3.org/TR/css-backgrounds-3/#background-position"
+  },
+  {
+    "id": "position-forms",
+    "keys": [
+      "0% 50%",
+      "center",
+      "100% 50%",
+      "12px",
+      "right 12px",
+      "right 12px center"
+    ],
+    "en": [
+      "Read each coordinate",
+      "Keep the left edges together and center vertically. The equivalent keyword pair is `left center`.",
+      "Center on both axes. The 40px square starts 70px from the left in this 180px area.",
+      "Align the right edges and center vertically. The square’s left edge is now 140px from the left.",
+      "Move the image 12px from the left and center it vertically. A single length supplies the horizontal position.",
+      "Keep the right edges together and place the image 12px down from the top. With two values, the length is the vertical coordinate.",
+      "Leave a 12px inset from the right and center vertically. Naming the other axis makes the length an offset from the named edge."
+    ],
+    "tw": [
+      "讀懂每個座標",
+      "左緣貼齊，垂直方向置中。等價的關鍵字組合是 `left center`。",
+      "兩個軸都置中。40px 的正方形在 180px 寬的區域裡從左側 70px 處開始。",
+      "右緣貼齊，垂直方向置中。此時正方形左緣距離左側 140px。",
+      "圖片距離左側 12px，垂直方向置中。只有一個長度時，指定的是水平位置。",
+      "右緣貼齊，圖片距離頂部 12px。只有兩個值時，這裡的長度代表垂直座標。",
+      "距離右側 12px，垂直方向置中。明確寫出另一個軸的位置，長度就會從指定的邊緣算起。"
+    ],
+    "cn": [
+      "读懂每个坐标",
+      "左缘对齐，垂直方向居中。等价的关键字组合是 `left center`。",
+      "两个轴都居中。40px 的正方形在 180px 宽的区域里从左侧 70px 处开始。",
+      "右缘对齐，垂直方向居中。此时正方形左缘距离左侧 140px。",
+      "图片距离左侧 12px，垂直方向居中。只有一个长度时，指定的是水平位置。",
+      "右缘对齐，图片距离顶部 12px。只有两个值时，这里的长度代表垂直坐标。",
+      "距离右侧 12px，垂直方向居中。明确写出另一个轴的位置，长度就会从指定的边缘算起。"
+    ],
+    "ja": [
+      "各座標を読み解く",
+      "左端を揃えて縦は中央に置きます。同じ意味のキーワードは `left center` です。",
+      "両方の軸で中央に置きます。この幅 180px の領域では 40px の正方形が左から 70px の位置から始まります。",
+      "右端を揃えて縦は中央に置きます。正方形の左端は左から 140px の位置です。",
+      "画像を左から 12px、縦は中央に置きます。長さが一つなら横位置の指定です。",
+      "右端を揃え、上から 12px の位置に置きます。二つの値の場合、この長さは縦の座標です。",
+      "右から 12px 空け、縦は中央に置きます。もう一方の軸も書くことで、長さが指定した辺からの距離になります。"
+    ],
+    "ko": [
+      "각 좌표 읽기",
+      "왼쪽 끝을 맞추고 세로로 가운데에 놓습니다. 같은 키워드 조합은 `left center`입니다.",
+      "두 축 모두 가운데에 둡니다. 너비 180px인 이 영역에서 40px 정사각형은 왼쪽에서 70px 지점에 시작합니다.",
+      "오른쪽 끝을 맞추고 세로로 가운데에 놓습니다. 정사각형 왼쪽 끝은 왼쪽에서 140px 떨어집니다.",
+      "왼쪽에서 12px 떨어뜨리고 세로로 가운데에 둡니다. 길이가 하나면 가로 위치를 지정합니다.",
+      "오른쪽 끝을 맞추고 위에서 12px 내려놓습니다. 값이 두 개일 때 이 길이는 세로 좌표입니다.",
+      "오른쪽에서 12px 띄우고 세로로 가운데에 둡니다. 다른 축을 명시하면 길이는 지정된 가장자리에서 잰 거리가 됩니다."
+    ],
+    "th": [
+      "อ่านแต่ละพิกัด",
+      "ให้ขอบซ้ายตรงกันและจัดกึ่งกลางแนวตั้ง เขียนเป็นคู่คีย์เวิร์ด `left center` ได้เช่นกัน",
+      "จัดกึ่งกลางทั้งสองแกน สี่เหลี่ยม 40px ในพื้นที่กว้าง 180px นี้เริ่มที่ระยะ 70px จากซ้าย",
+      "ให้ขอบขวาตรงกันและจัดกึ่งกลางแนวตั้ง ตอนนี้ขอบซ้ายของสี่เหลี่ยมอยู่ห่างจากซ้าย 140px",
+      "วางภาพห่างจากซ้าย 12px และกึ่งกลางแนวตั้ง ความยาวค่าเดียวใช้ระบุตำแหน่งแนวนอน",
+      "ให้ขอบขวาตรงกันแล้ววางภาพต่ำจากด้านบน 12px เมื่อมีสองค่า ความยาวนี้คือพิกัดแนวตั้ง",
+      "เว้นระยะจากขวา 12px แล้วจัดกึ่งกลางแนวตั้ง การระบุอีกแกนทำให้ค่าความยาวเป็นระยะจากขอบที่ระบุ"
+    ]
+  },
+  {
+    "id": "corner-offset",
+    "en": [
+      "Pin a mark to a corner",
+      "For a corner tab, write both edges and both offsets explicitly. This 40px by 20px image sits 12px in from the right and 8px down. Its left edge is 128px from the left of the 180px panel. Increasing the panel width to 220px moves that edge to 168px without changing the right inset.",
+      "Try the shorter `right 12px` in the same example. The tab now touches the right side and drops to 12px from the top. The values are valid in both cases, so a syntax checker cannot tell you which result you intended."
+    ],
+    "tw": [
+      "把標記固定在角落",
+      "角落標記可以把兩個邊緣和兩段位移都寫清楚。這張寬 40px、高 20px 的圖片距離右側 12px、頂部 8px。面板寬 180px 時，圖片左緣距離左側 128px。把面板加寬到 220px，左緣就移到 168px，右側的空隙保持不變。",
+      "在同一個範例試用較短的 `right 12px`。標記現在會貼齊右側，並往下移到距離頂部 12px 的位置。兩種寫法都有效，因此語法檢查工具無法判斷哪一種結果才符合你的需求。"
+    ],
+    "cn": [
+      "把标记固定在角落",
+      "角落标记可以把两个边缘和两段偏移都写清楚。这张宽 40px、高 20px 的图片距离右侧 12px、顶部 8px。面板宽 180px 时，图片左缘距离左侧 128px。把面板加宽到 220px，左缘就移到 168px，右侧的空隙保持不变。",
+      "在同一个示例中试用较短的 `right 12px`。标记现在会贴齐右侧，并向下移到距离顶部 12px 的位置。两种写法都有效，因此语法检查工具无法判断哪一种结果才符合你的需求。"
+    ],
+    "ja": [
+      "角に印を固定する",
+      "角に付ける印では二辺の名前と二つの距離を明示します。この幅 40px、高さ 20px の画像は右から 12px、上から 8px の位置です。幅 180px のパネルでは画像の左端が左から 128px に来ます。パネルを 220px に広げると、右側の空きを保ったまま左端が 168px に移ります。",
+      "同じ例で短い `right 12px` を試します。印は右端に接し、上から 12px の位置まで下がります。どちらも有効な値なので、構文チェックでは意図した結果を判定できません。"
+    ],
+    "ko": [
+      "모서리에 표시 고정하기",
+      "모서리에 붙일 표시에는 두 가장자리와 두 거리를 모두 명시합니다. 이 40px × 20px 이미지는 오른쪽에서 12px, 위에서 8px 떨어집니다. 너비 180px인 패널에서 이미지 왼쪽 끝은 왼쪽에서 128px 지점입니다. 패널 너비를 220px로 늘리면 오른쪽 간격을 유지한 채 왼쪽 끝이 168px 지점으로 이동합니다.",
+      "같은 예제에 더 짧은 `right 12px`을 사용해 봅니다. 표시가 오른쪽에 붙고 위에서 12px 지점까지 내려갑니다. 두 방식 모두 유효한 값이라 문법 검사로는 원하는 결과를 판단할 수 없습니다."
+    ],
+    "th": [
+      "ตรึงเครื่องหมายไว้ที่มุม",
+      "สำหรับแถบที่มุม ให้ระบุทั้งสองขอบพร้อมระยะทั้งสอง ภาพกว้าง 40px สูง 20px นี้อยู่ห่างจากขวา 12px และต่ำลงมาจากบน 8px ขอบซ้ายภาพอยู่ที่ระยะ 128px จากซ้ายของแผงกว้าง 180px เพิ่มความกว้างแผงเป็น 220px แล้วขอบซ้ายจะเลื่อนไปที่ 168px โดยที่ระยะด้านขวายังเท่าเดิม",
+      "ลองใช้ `right 12px` ที่สั้นกว่าในตัวอย่างเดียวกัน ตอนนี้แถบชิดขวาแล้วเลื่อนลงมาอยู่ห่างจากบน 12px ค่าทั้งสองแบบถูกต้องตามไวยากรณ์ เครื่องมือตรวจจึงบอกไม่ได้ว่าผลแบบไหนตรงใจคุณ"
+    ],
+    "css": ".tab {\n  width: 180px;\n  height: 72px;\n  background-color: #ddecfc;\n  background-image: linear-gradient(teal, teal);\n  background-size: 40px 20px;\n  background-repeat: no-repeat;\n  background-position: right 12px top 8px;\n}",
+    "html": "<div class=\"tab\"></div>"
+  },
+  {
+    "id": "negative-room",
+    "en": [
+      "When the image is wider than the box",
+      "A 300px image inside a 180px window has a difference of negative 120px. Centering it produces an offset of negative 60px, hiding 60px on each side. Changing the horizontal position to 100% gives negative 120px. The image moves left and reveals its rightmost portion.",
+      "The gold and teal bands are each 60px wide. At the center position both are just outside the window. Try 0% to reveal gold or 100% to reveal teal. The same calculation explains why moving a photo toward 100% can bring a subject on the right into view."
+    ],
+    "tw": [
+      "圖片比盒子還寬時",
+      "把 300px 寬的圖片放進 180px 的開口，兩者的差是負 120px。置中後位移為負 60px，左右各藏起 60px。把水平位置改成 100%，位移就變成負 120px。圖片往左移，露出最右側的部分。",
+      "金色與藍綠色的區段各寬 60px。置中時，兩段剛好都在開口外。試試 0% 露出金色，或 100% 露出藍綠色。同樣的計算也解釋了為何把相片位置調向 100%，能讓右側主體進入畫面。"
+    ],
+    "cn": [
+      "图片比盒子还宽时",
+      "把 300px 宽的图片放进 180px 的窗口，两者的差是负 120px。居中后偏移为负 60px，左右各藏起 60px。把水平位置改成 100%，偏移就变成负 120px。图片向左移，露出最右侧的部分。",
+      "金色和蓝绿色的区段各宽 60px。居中时，两段正好都在窗口外。试试 0% 露出金色，或 100% 露出蓝绿色。同样的计算也解释了为什么把照片位置调向 100%，能让右侧主体进入画面。"
+    ],
+    "ja": [
+      "画像がボックスより広いとき",
+      "幅 180px の窓に幅 300px の画像を入れると差はマイナス 120px です。中央に置くとマイナス 60px ずれ、左右で 60px ずつ隠れます。横位置を 100% に変えるとずれはマイナス 120px です。画像が左に動き、いちばん右の部分が見えます。",
+      "金色と青緑の帯はそれぞれ幅 60px です。中央ではどちらの帯もちょうど窓の外にあります。0% で金色、100% で青緑を表示できます。写真の位置を 100% に近づけると右側の被写体が見えるのも同じ計算です。"
+    ],
+    "ko": [
+      "이미지가 상자보다 넓을 때",
+      "너비 180px인 창에 300px 이미지를 넣으면 차이는 음수인 −120px입니다. 가운데에 놓으면 오프셋이 −60px이 되어 양쪽에서 60px씩 가려집니다. 가로 위치를 100%로 바꾸면 오프셋은 −120px입니다. 이미지가 왼쪽으로 움직여 맨 오른쪽 부분이 보입니다.",
+      "금색 띠와 청록색 띠는 각각 너비가 60px입니다. 가운데 위치에서는 두 띠가 모두 창 바깥에 있습니다. 0%로 금색을, 100%로 청록색을 확인합니다. 사진 위치를 100% 쪽으로 바꾸면 오른쪽 피사체가 보이는 이유도 같은 계산으로 설명됩니다."
+    ],
+    "th": [
+      "เมื่อภาพกว้างกว่ากล่อง",
+      "ภาพกว้าง 300px ในช่องมองกว้าง 180px ให้ส่วนต่างติดลบ 120px จัดกึ่งกลางแล้วจะได้ระยะเลื่อน −60px จึงซ่อนด้านละ 60px เปลี่ยนตำแหน่งแนวนอนเป็น 100% จะได้ −120px ภาพเลื่อนซ้ายและเผยส่วนขวาสุด",
+      "แถบสีทองและสีเขียวอมฟ้ากว้างแถบละ 60px เมื่อจัดกึ่งกลาง ทั้งคู่จะอยู่นอกช่องมองพอดี ลอง 0% เพื่อดูสีทองหรือ 100% เพื่อดูสีเขียวอมฟ้า การคำนวณเดียวกันนี้อธิบายว่าทำไมการปรับตำแหน่งภาพถ่ายไปทาง 100% จึงช่วยให้เห็นวัตถุที่อยู่ด้านขวา"
+    ],
+    "css": ".window {\n  width: 180px;\n  height: 64px;\n  background-image: linear-gradient(\n    90deg, gold 60px, navy 60px 240px, teal 240px\n  );\n  background-size: 300px 100%;\n  background-position: 50% 50%;\n  background-repeat: no-repeat;\n}",
+    "html": "<div class=\"window\"></div>"
+  },
+  {
+    "id": "same-size",
+    "en": [
+      "A gradient that refuses to move",
+      "With automatic sizing a gradient usually fills the positioning area. The difference between the two widths is then zero. Every percentage produces the same zero offset, whether you choose 0%, 50% or 100%. Check the height separately. The image might still move vertically if you gave it a shorter height.",
+      "To test movement, set an explicit smaller size and turn off repetition. A length can move an image even with zero spare width, but a repeated copy may immediately fill the space it leaves behind. Disable the copies so you can track one particular edge."
+    ],
+    "tw": [
+      "漸層怎麼調都不動",
+      "尺寸自動時，漸層通常會填滿定位區域。兩者寬度相差零，不管選 0%、50% 或 100%，位移都同樣為零。高度請另外檢查。若設定了較小的高度，圖片仍可能垂直移動。",
+      "要測試移動，請明確設定較小的尺寸並關閉重複。即使沒有剩餘寬度，指定長度也能移動圖片，但重複的下一張可能立刻填滿空出來的位置。先關掉重複，才能追蹤某一條邊緣。"
+    ],
+    "cn": [
+      "渐变怎么调都不动",
+      "尺寸自动时，渐变通常会填满定位区域。两者宽度相差零，不管选 0%、50% 还是 100%，偏移都同样为零。高度请单独检查。如果设置了较小的高度，图片仍可能垂直移动。",
+      "要测试移动，请明确设置较小的尺寸并关闭重复。即使没有剩余宽度，指定长度也能移动图片，但重复的下一张可能立刻填满空出来的位置。先关闭重复，才能追踪某一条边缘。"
+    ],
+    "ja": [
+      "グラデーションが動かないとき",
+      "サイズが自動ならグラデーションは通常、配置領域を埋めます。二つの幅の差はゼロです。0%、50%、100% のどれを選んでも移動量はゼロになります。高さは別に確かめます。高さを小さくしていれば縦には動く可能性があります。",
+      "動きを調べるには小さいサイズを明示し、繰り返しを止めます。横の空きがゼロでも長さの指定なら画像を移動できますが、空いた場所に繰り返しの画像がすぐに現れることがあります。一つの端を追えるよう繰り返しを無効にします。"
+    ],
+    "ko": [
+      "그라데이션이 움직이지 않을 때",
+      "자동 크기의 그라데이션은 보통 위치 지정 영역을 채웁니다. 두 너비의 차이는 0입니다. 0%, 50%, 100% 중 무엇을 골라도 이동량은 0입니다. 높이는 따로 확인합니다. 높이를 더 짧게 지정했다면 세로로는 움직일 수 있습니다.",
+      "이동을 시험하려면 더 작은 크기를 명시하고 반복을 끕니다. 여유 너비가 없어도 길이를 지정하면 이미지를 움직일 수 있지만 반복된 다음 이미지가 빈자리를 바로 채울 수 있습니다. 한쪽 가장자리를 추적하려면 반복을 끕니다."
+    ],
+    "th": [
+      "เมื่อภาพไล่สีไม่ยอมขยับ",
+      "เมื่อใช้ขนาดอัตโนมัติ ภาพไล่สีมักเต็มพื้นที่จัดตำแหน่ง ส่วนต่างความกว้างจึงเป็นศูนย์ ทุกเปอร์เซ็นต์ให้ระยะเลื่อนเป็นศูนย์เหมือนกันไม่ว่าจะเป็น 0%, 50% หรือ 100% ให้ตรวจความสูงแยกกัน ภาพอาจยังเลื่อนแนวตั้งได้หากกำหนดความสูงไว้สั้นกว่า",
+      "เพื่อทดสอบการเลื่อน ให้ระบุขนาดเล็กลงและปิดการทำซ้ำ การระบุความยาวเลื่อนภาพได้แม้ไม่มีความกว้างเหลือ แต่ภาพที่ทำซ้ำอาจเข้ามาเติมช่องว่างทันที ปิดการทำซ้ำเพื่อให้ตามดูขอบหนึ่งของภาพได้"
+    ]
+  },
+  {
+    "id": "coordinate-origin",
+    "en": [
+      "Check which edge is zero",
+      "An image positioned at `0 0` normally begins at the padding edge. A thick border therefore creates a visible offset from the outside of the box. Inspect `background-origin` before compensating with negative numbers. If the component uses several images, check the matching origin and position for each layer.",
+      "Physical keywords such as `right` keep their meaning when a paragraph switches to a right-to-left language. For an ornament that belongs beside the end of the label, test the mirrored layout and swap the physical edge when needed."
+    ],
+    "tw": [
+      "確認座標零點在哪一側",
+      "位置為 `0 0` 的圖片通常從內距邊緣開始。框線很厚時，圖片和盒子外緣就會有明顯距離。使用負數補償以前先檢查 `background-origin`。若元件使用多張圖片，逐層確認對應的定位基準和位置。",
+      "`right` 這類實體方向關鍵字，在段落切換為由右往左的語言後仍維持原意。若裝飾應該跟著標籤末端，請測試鏡像版面，必要時對調實體方向。"
+    ],
+    "cn": [
+      "确认坐标零点在哪一侧",
+      "位置为 `0 0` 的图片通常从内边距边缘开始。边框很厚时，图片和盒子外缘就会有明显距离。使用负数补偿以前先检查 `background-origin`。如果组件使用多张图片，逐层确认对应的定位基准和位置。",
+      "`right` 这类物理方向关键字，在段落切换为从右向左的语言后仍保持原意。如果装饰应该跟着标签末端，请测试镜像布局，必要时对调物理方向。"
+    ],
+    "ja": [
+      "座標の原点を確認する",
+      "`0 0` に置いた画像は通常パディングの端から始まります。太い枠線があればボックスの外縁からのずれが目立ちます。負の値で補正する前に `background-origin` を調べます。画像を複数使う部品なら、層ごとに対応する基準と位置を確認します。",
+      "`right` のような物理的な方向を示すキーワードは、段落が右から左に読む言語に変わっても意味が変わりません。ラベルの末尾に置きたい飾りなら、左右を反転した配置でも試し、必要に応じて指定する辺を替えます。"
+    ],
+    "ko": [
+      "좌표의 원점 확인하기",
+      "`0 0`에 놓인 이미지는 보통 안쪽 여백의 가장자리에서 시작합니다. 테두리가 두꺼우면 상자 외곽에서 떨어진 거리가 눈에 띕니다. 음수로 보정하기 전에 `background-origin`을 확인합니다. 이미지가 여러 개라면 레이어별로 해당 위치 기준과 좌표를 확인합니다.",
+      "`right`처럼 물리적 방향을 가리키는 키워드는 문단이 오른쪽에서 왼쪽으로 읽는 언어로 바뀌어도 의미가 같습니다. 레이블 끝에 있어야 하는 장식이라면 좌우가 바뀐 배치에서 시험하고 필요할 때 물리적 방향을 바꿉니다."
+    ],
+    "th": [
+      "ตรวจว่าจุดศูนย์อยู่ขอบไหน",
+      "ภาพที่ตำแหน่ง `0 0` มักเริ่มจากขอบของระยะขอบด้านใน เส้นขอบหนาจึงทำให้เห็นระยะจากขอบนอกของกล่องชัด ตรวจ `background-origin` ก่อนชดเชยด้วยค่าติดลบ หากคอมโพเนนต์ใช้หลายภาพ ให้ตรวจจุดอ้างอิงและตำแหน่งที่ตรงกับแต่ละชั้น",
+      "คีย์เวิร์ดทิศทางกายภาพอย่าง `right` ยังมีความหมายเดิมเมื่อย่อหน้าเปลี่ยนเป็นภาษาที่อ่านจากขวาไปซ้าย หากลวดลายควรอยู่ข้างท้ายป้าย ให้ทดสอบเลย์เอาต์ที่กลับด้านแล้วสลับขอบเมื่อจำเป็น"
+    ]
+  }
+]

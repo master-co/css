@@ -1,0 +1,116 @@
+[
+  {
+    "id": "measure-the-rule",
+    "keys": [
+      "none",
+      "solid",
+      "2px dotted teal"
+    ],
+    "en": [
+      "Measure the line above the sum",
+      "Remove the top line. The 4px top padding survives, so there is still a small gap before the result.",
+      "Use the default medium thickness and the text color. The example gains 3px of height. The digits stay right aligned because the available horizontal space is unchanged.",
+      "Give this edge a 2px dotted line and a color of its own. The other three edges keep their previous settings. For independent adjustments in Master CSS, `bt(2)` sets the thickness and `bt-dotted` sets the pattern."
+    ],
+    "tw": [
+      "量出總和上方的線",
+      "移除上框線。頂端的 4px 內距仍在，結果上方還會留一道小空隙。",
+      "採用預設的中等粗細與文字顏色。範例會多出 3px 的高度。可用的水平空間沒有改變，數字仍然靠右對齊。",
+      "替這條邊指定 2px 點線和獨立的顏色。其他三邊保留原本設定。在 Master CSS 裡要分開調整時，`bt(2)` 設定粗細，`bt-dotted` 設定樣式。"
+    ],
+    "cn": [
+      "测量总和上方的线",
+      "移除上边框。顶部的 4px 内边距仍在，结果上方还有一道小空隙。",
+      "采用默认的中等粗细与文字颜色。示例会增加 3px 高度。可用的水平空间没有变化，数字仍然右对齐。",
+      "给这一边指定 2px 点线和独立的颜色。其他三边保留原来的设置。在 Master CSS 中要分开调整时，`bt(2)` 设置粗细，`bt-dotted` 设置样式。"
+    ],
+    "ja": [
+      "合計の上の線を測る",
+      "上の線を消します。上のパディング 4px は残るので、答えの上には少し空きがあります。",
+      "既定の中程度の太さと文字色を使います。例では高さが 3px 増えます。横幅は変わらないので数字は右揃えのままです。",
+      "この辺に独自の色で 2px の点線を付けます。他の 3 辺は元のままです。Master CSS で別々に調整するには `bt(2)` で太さ、`bt-dotted` で線のスタイルを指定します。"
+    ],
+    "ko": [
+      "합계 위의 선 측정하기",
+      "윗선을 없앱니다. 위쪽 패딩 4px은 남아서 결과 위에 약간의 간격이 있습니다.",
+      "기본 중간 두께와 글자색을 사용합니다. 예제에서는 높이가 3px 늘어납니다. 가로 공간이 그대로라 숫자는 오른쪽 정렬을 유지합니다.",
+      "이 변에 별도 색상으로 2px 점선을 그립니다. 나머지 세 변은 기존 설정을 유지합니다. Master CSS에서 따로 조절하려면 `bt(2)`로 두께를, `bt-dotted`로 무늬를 지정합니다."
+    ],
+    "th": [
+      "วัดเส้นเหนือผลรวม",
+      "เอาเส้นขอบบนออก ระยะห่างด้านในส่วนบน 4px ยังอยู่ จึงมีช่องเล็ก ๆ เหนือผลลัพธ์",
+      "ใช้ความหนาปานกลางตามค่าเริ่มต้นกับสีข้อความ ในตัวอย่างความสูงเพิ่ม 3px ตัวเลขยังชิดขวาเพราะพื้นที่แนวนอนไม่เปลี่ยน",
+      "ใส่เส้นจุดหนา 2px พร้อมกำหนดสีเฉพาะด้านนี้ อีกสามด้านคงค่าเดิม หากต้องการปรับแยกกันใน Master CSS ใช้ `bt(2)` กำหนดความหนาและ `bt-dotted` กำหนดรูปแบบ"
+    ],
+    "classes": "bt(2) bt-dotted"
+  },
+  {
+    "id": "group-a-total",
+    "en": [
+      "Keep the label and amount under one rule",
+      "Put the label and amount in the same row and draw the line on that row. A flex container can hold a long label and keep the amount aligned at the end. If the label wraps, the rule remains above the entire group.",
+      "Try moving `border-top` from `.total` to `.total strong`. The line contracts to the width of `USD 20`. This shorter treatment suits a subtotal within one column. Choose the element that covers the amount of space the line should identify."
+    ],
+    "tw": [
+      "用一道線統整標籤和金額",
+      "把標籤和金額放在同一列，線條也畫在這一列上。彈性容器可以容納較長的標籤，並讓金額靠末端對齊。標籤換行時，線條仍然在整組內容的上方。",
+      "試著把 `border-top` 從 `.total` 移到 `.total strong`。線條就會縮到 `USD 20` 的寬度。這種短線適合標示單一欄位的小計。先決定線條要涵蓋的區域，再選擇覆蓋這個區域的元素。"
+    ],
+    "cn": [
+      "在标签和金额上方画一条连续的线",
+      "把标签和金额放在同一行，线条也画在这一行上。弹性容器可以容纳较长的标签，并让金额靠末端对齐。标签换行时，线条仍在整组内容的上方。",
+      "试着把 `border-top` 从 `.total` 移到 `.total strong`。线条就会缩到 `USD 20` 的宽度。这种短线适合标记单列的小计。先决定线条要涵盖的区域，再选择覆盖这个区域的元素。"
+    ],
+    "ja": [
+      "見出しと金額の上にまとめて線を引く",
+      "ラベルと金額を同じ行に置き、その行に線を引きます。フレックスコンテナーなら長いラベルを収めて金額を末尾に揃えられます。ラベルが折り返しても線は全体の上に残ります。",
+      "`border-top` を `.total` から `.total strong` に移すと、線が `USD 20` の幅に縮みます。この短い線は 1 列だけの小計に適しています。線で示したい範囲を占める要素を選びます。"
+    ],
+    "ko": [
+      "레이블과 금액 위에 한 줄 긋기",
+      "레이블과 금액을 같은 행에 놓고 행에 선을 그리세요. 플렉스 컨테이너라면 긴 레이블을 넣으면서 금액은 끝에 정렬할 수 있습니다. 레이블이 줄바꿈되어도 선은 전체 묶음 위에 남습니다.",
+      "`border-top`을 `.total`에서 `.total strong`으로 옮겨 보세요. 선이 `USD 20`의 너비로 줄어듭니다. 이 짧은 선은 한 열 안의 소계에 적합합니다. 선으로 나타낼 범위를 차지하는 요소를 고르세요."
+    ],
+    "th": [
+      "ใช้เส้นเดียวเหนือป้ายกับจำนวนเงิน",
+      "วางป้ายและจำนวนเงินในแถวเดียวกันแล้ววาดเส้นบนแถวนั้น กล่องเฟล็กซ์รองรับป้ายยาวและจัดจำนวนเงินให้ชิดปลายแถวได้ หากป้ายขึ้นบรรทัดใหม่ เส้นยังอยู่เหนือทั้งกลุ่ม",
+      "ลองย้าย `border-top` จาก `.total` ไปที่ `.total strong` เส้นจะสั้นลงเหลือเท่าความกว้างของ `USD 20` รูปแบบเส้นสั้นนี้เหมาะกับยอดย่อยของคอลัมน์เดียว เลือกองค์ประกอบที่ครอบคลุมพื้นที่ที่เส้นต้องการสื่อ"
+    ],
+    "css": ".total {\n  display: flex;\n  align-items: baseline;\n  gap: 1rem;\n  border-top: 2px solid currentColor;\n  padding-top: .5rem;\n}\n\n.total strong {\n  margin-inline-start: auto;\n  white-space: nowrap;\n}",
+    "html": "<div class=\"total\">\n  <span>Σ</span><strong>USD 20</strong>\n</div>"
+  },
+  {
+    "id": "unexpected-space",
+    "en": [
+      "Explain a sudden gap above a heading",
+      "Suppose a plain block begins with a heading that has `margin-top: 24px`. With no top padding or border and nothing separating the margins, the heading’s top margin can collapse with its parent’s. It appears outside the block’s background.",
+      "Add a 1px top border to the parent. That line separates the margins. The heading’s 24px now sits inside the background, so the visible change can look much larger than 1px. Toggle only the heading’s margin to confirm. If the gap belongs to the panel, use explicit top padding on the parent and reset the first heading’s top margin."
+    ],
+    "tw": [
+      "找出標題上方突然多出的空白",
+      "假設一般區塊以一個設有 `margin-top: 24px` 的標題開頭。沒有頂端內距或框線，也沒有其他東西隔開外距時，標題的上外距可能和父元素的上外距合併。這段空間會出現在區塊背景之外。",
+      "替父元素加上 1px 上框線，這條線就會隔開兩個外距。標題的 24px 現在落在背景內，看起來的變化可能遠大於 1px。只切換標題的外距就能確認。若這段間距應由面板負責，請明確設定父元素的頂端內距，並把第一個標題的上外距歸零。"
+    ],
+    "cn": [
+      "找出标题上方突然多出的空白",
+      "假设普通块以一个设有 `margin-top: 24px` 的标题开头。没有顶部内边距或边框，也没有其他内容隔开外边距时，标题的上外边距可能和父元素的上外边距折叠。这段空间会出现在块背景之外。",
+      "给父元素加上 1px 上边框，这条线就会隔开两个外边距。标题的 24px 现在落在背景内，看起来的变化可能远大于 1px。只切换标题的外边距就能确认。如果这段间距应该由面板负责，请明确设置父元素的顶部内边距，并把第一个标题的上外边距清零。"
+    ],
+    "ja": [
+      "見出しの上に突然できた空きを調べる",
+      "通常のブロックの先頭に `margin-top: 24px` を持つ見出しがあるとします。上のパディングや線がなく、マージンを隔てるものがなければ、見出しの上マージンは親の上マージンと相殺されることがあります。空きはブロックの背景の外に出ます。",
+      "親に 1px の上の線を引くとマージンが隔てられます。見出しの 24px が背景の内側に入り、1px よりずっと大きな変化に見えることがあります。見出しのマージンだけを切り替えて確認します。パネル側に空きを持たせるなら親の上パディングを指定し、先頭の見出しの上マージンをゼロにします。"
+    ],
+    "ko": [
+      "제목 위에 갑자기 생긴 여백 확인하기",
+      "일반 블록의 첫 요소가 `margin-top: 24px`인 제목이라고 가정하세요. 위 패딩이나 테두리가 없고 여백을 가르는 다른 요소도 없으면 제목의 위쪽 마진이 부모의 위쪽 마진과 상쇄될 수 있습니다. 이 여백은 블록 배경 바깥에 보입니다.",
+      "부모에 1px 윗선을 더하면 두 마진이 분리됩니다. 제목의 24px이 배경 안으로 들어와 1px보다 훨씬 크게 달라 보일 수 있습니다. 제목의 마진만 켰다 껐다 하며 확인하세요. 패널에 속하는 간격이라면 부모에 위 패딩을 직접 지정하고 첫 제목의 위쪽 마진을 0으로 두세요."
+    ],
+    "th": [
+      "ตรวจช่องที่เพิ่มขึ้นเหนือหัวข้อ",
+      "สมมติว่าบล็อกปกติเริ่มด้วยหัวข้อที่กำหนด `margin-top: 24px` หากไม่มีระยะห่างด้านในส่วนบน เส้นขอบ หรือสิ่งใดคั่นระหว่างระยะขอบนอก ระยะขอบบนของหัวข้ออาจรวมกับขององค์ประกอบแม่ ช่องว่างนี้จึงปรากฏนอกพื้นหลังบล็อก",
+      "เมื่อเพิ่มเส้นขอบบน 1px ให้องค์ประกอบแม่ เส้นจะคั่นระยะขอบทั้งสอง พื้นที่ 24px ของหัวข้อจึงมาอยู่ในพื้นหลัง ทำให้ดูเปลี่ยนไปมากกว่า 1px ลองเปิดปิดเฉพาะระยะขอบนอกของหัวข้อเพื่อยืนยัน หากต้องการให้แผงเป็นผู้กำหนดช่องว่าง ให้ตั้งระยะห่างด้านในส่วนบนของแม่แล้วกำหนดระยะขอบบนของหัวข้อแรกเป็นศูนย์"
+    ],
+    "source": "https://www.w3.org/TR/CSS22/box.html#collapsing-margins"
+  }
+]

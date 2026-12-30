@@ -1,0 +1,98 @@
+[
+  {
+    "id": "separate-flows",
+    "en": [
+      "How can a wider heading leave the height unchanged?",
+      "The article is `200px` wide with an `8px` gap. With `none` each label gets one `96px` column. A, B and C stack on the left. D and E follow on the right. The taller column uses three rows of `32px`, giving a total of `96px`.",
+      "With `all` the browser finishes the current set of columns before C. A and B now fit side by side. C takes the entire `200px` including the space where the gap would be. Another set starts beneath C, placing D beside E. There are still three bands of `32px`, so the article’s height has not changed. A longer heading that wraps would change the total."
+    ],
+    "tw": [
+      "標題變寬，為什麼總高沒變？",
+      "文章寬 `200px`，欄距 `8px`。使用 `none` 時，每個標籤佔一個寬 `96px` 的欄。A、B、C 在左欄上下排列，D 和 E 接在右欄。較高的欄有三列，每列高 `32px`，總高 `96px`。",
+      "改用 `all`，瀏覽器會在 C 之前結束這組欄。A 和 B 現在並排，C 則佔滿 `200px`，連原本留給欄距的空間也用上。C 下方重新分欄，D 和 E 並排。整篇仍有三層，每層高 `32px`，所以文章總高沒變。標題較長而換行時，總高就會改變。"
+    ],
+    "cn": [
+      "标题变宽，为什么总高没变？",
+      "文章宽 `200px`，栏距 `8px`。使用 `none` 时，每个标签占一个宽 `96px` 的栏。A、B、C 在左栏上下排列，D 和 E 接在右栏。较高的栏有三行，每行高 `32px`，总高 `96px`。",
+      "改用 `all`，浏览器会在 C 之前结束这组分栏。A 和 B 现在并排，C 则占满 `200px`，连原本留给栏距的空间也用上。C 下方重新分栏，D 和 E 并排。整篇仍有三层，每层高 `32px`，所以文章总高没变。标题较长而换行时，总高就会改变。"
+    ],
+    "ja": [
+      "見出しが広がっても全体の高さが変わらない理由",
+      "記事の幅は `200px`、段の間隔は `8px` です。`none` では各ラベルが幅 `96px` の 1 段に収まります。左に A、B、C が縦に並び、右に D、E が続きます。高い方の段は `32px` の行が 3 つで計 `96px` です。",
+      "`all` では C の前でいったん段組みを終えます。A と B が横に並び、C は間隔があった部分も含めて `200px` 全体を使います。C の下で新たな段組みが始まり、D と E が並びます。高さ `32px` の帯が 3 つなので、記事の高さは変わりません。長い見出しが折り返せば高さも変わります。"
+    ],
+    "ko": [
+      "제목이 넓어져도 전체 높이는 같은 이유",
+      "글 너비는 `200px`이고 단 간격은 `8px`입니다. `none`에서는 각 레이블이 너비 `96px`인 한 단을 씁니다. 왼쪽에 A, B, C가 쌓이고 오른쪽에 D, E가 이어집니다. 더 높은 단에는 `32px`짜리 세 줄이 있어 총 `96px`입니다.",
+      "`all`에서는 브라우저가 C 앞에서 현재 단 구성을 끝냅니다. A와 B가 나란히 놓이고 C는 간격이 있던 부분까지 `200px` 전체를 씁니다. C 아래에서는 단 구성이 다시 시작되어 D와 E가 나란히 놓입니다. 여전히 높이 `32px`인 세 줄이므로 글의 높이는 그대로입니다. 긴 제목이 줄바꿈되면 전체 높이도 달라집니다."
+    ],
+    "th": [
+      "ทำไมหัวเรื่องกว้างขึ้นแต่ความสูงรวมเท่าเดิม",
+      "บทความกว้าง `200px` มีช่องว่าง `8px` เมื่อใช้ `none` ป้ายแต่ละอันจะอยู่ในคอลัมน์กว้าง `96px` โดย A, B และ C เรียงลงมาทางซ้าย ตามด้วย D และ E ทางขวา คอลัมน์ที่สูงกว่ามีสามแถวสูงแถวละ `32px` รวม `96px`",
+      "เมื่อใช้ `all` เบราว์เซอร์จะจบชุดคอลัมน์ปัจจุบันก่อน C ทำให้ A กับ B อยู่ข้างกัน C ใช้เต็ม `200px` รวมถึงส่วนที่เคยเป็นช่องว่าง ใต้ C เริ่มคอลัมน์ชุดใหม่โดย D อยู่ข้าง E ยังคงมีสามแถบสูงแถบละ `32px` ความสูงของบทความจึงไม่เปลี่ยน ถ้าหัวเรื่องยาวจนขึ้นบรรทัดใหม่ความสูงรวมจะเปลี่ยนไป"
+    ]
+  },
+  {
+    "id": "span-the-wrapper",
+    "en": [
+      "Let a caption travel with a chart",
+      "Place a figure in the normal flow between paragraphs. Put `column-span: all` on the figure so its chart and caption share the wider space. Reset the figure’s default side margins if the edges must line up with the article. The image still needs its own sizing rule to use that space.",
+      "If the figure uses `display: flex`, putting the spanning declaration on a child image will not pull it out of the flex layout. Move the declaration to the figure that participates in the multicolumn flow. The same principle works for a heading that includes an icon and text."
+    ],
+    "tw": [
+      "讓圖表和圖說一起跨欄",
+      "把圖表放在段落之間的正常排版流中。將 `column-span: all` 套用在包住圖表和圖說的元素上，讓兩者共用寬度。若要兩側對齊文章邊緣，請重設圖表容器預設的左右外距。圖片本身也需要尺寸規則才能用滿空間。",
+      "如果圖表容器使用 `display: flex`，將跨欄宣告放在子圖片上，無法讓它脫離彈性排版。請把宣告移到參與多欄排版的圖表容器。含圖示與文字的標題也能這樣處理。"
+    ],
+    "cn": [
+      "让图表和图注一起跨栏",
+      "把图表放在段落之间的正常流中。将 `column-span: all` 应用在包裹图表和图注的元素上，让两者共用宽度。若要两侧对齐文章边缘，请重置图表容器默认的左右外边距。图片本身也需要尺寸规则才能用满空间。",
+      "如果图表容器使用 `display: flex`，把跨栏声明放在子图片上，无法让它脱离弹性布局。请把声明移到参与多栏布局的图表容器。含图标和文字的标题也能这样处理。"
+    ],
+    "ja": [
+      "図と説明を一緒に段抜きする",
+      "段落の間の通常フローに図を置きます。図全体に `column-span: all` を指定して図と説明の両方に広い幅を使います。記事の端に揃える場合は図の既定の左右マージンをリセットします。画像自体にもその幅を使うためのサイズ指定が必要です。",
+      "図全体が `display: flex` の場合、子の画像に段抜きを指定してもフレックスレイアウトからは出られません。段組みに参加している図の要素に指定を移します。アイコンとテキストのある見出しにも同じ方法を使えます。"
+    ],
+    "ko": [
+      "차트와 설명을 함께 여러 단에 걸치기",
+      "단락 사이의 일반 흐름에 그림을 배치합니다. 차트와 설명을 감싼 요소에 `column-span: all`을 지정해 둘 다 넓은 공간을 쓰게 합니다. 글 가장자리에 맞춰야 하면 그림의 기본 좌우 바깥 여백을 초기화합니다. 이미지 자체에도 공간을 채울 크기 규칙이 필요합니다.",
+      "그림을 감싼 요소에 `display: flex`를 쓰면 자식 이미지에 단을 걸치도록 지정해도 플렉스 레이아웃을 벗어날 수 없습니다. 다단 흐름에 참여하는 바깥 요소로 선언을 옮깁니다. 아이콘과 텍스트를 포함한 제목에도 같은 방법을 씁니다."
+    ],
+    "th": [
+      "ให้แผนภูมิกับคำอธิบายพาดไปด้วยกัน",
+      "วางรูปไว้ในลำดับปกติระหว่างย่อหน้า ตั้ง `column-span: all` ที่ตัวห่อรูปเพื่อให้แผนภูมิและคำอธิบายใช้พื้นที่กว้างร่วมกัน หากต้องการให้ขอบตรงกับบทความ ให้ล้างระยะขอบนอกซ้ายขวาเริ่มต้นของตัวห่อ ตัวภาพยังต้องมีกฎกำหนดขนาดของตัวเองเพื่อใช้พื้นที่ดังกล่าว",
+      "ถ้าตัวห่อรูปใช้ `display: flex` การกำหนดให้ภาพลูกพาดข้ามคอลัมน์จะดึงภาพออกจากการจัดวางแบบเฟล็กซ์ไม่ได้ ให้ย้ายกฎไปที่ตัวห่อรูปที่อยู่ในลำดับหลายคอลัมน์ ใช้วิธีเดียวกันกับหัวเรื่องที่มีไอคอนและข้อความได้"
+    ],
+    "css": ".story {\n  columns: 18rem 2;\n}\n.story > figure {\n  column-span: all;\n  margin-inline: 0;\n}\n.story > figure img,\n.story > figure svg {\n  display: block;\n  width: 100%;\n  height: auto;\n}",
+    "html": "<article class=\"story\" lang=\"en\">\n  <p>Start at the lake.</p>\n  <p>Follow the river.</p>\n  <figure>\n    <svg viewBox=\"0 0 200 40\" role=\"img\"\n         aria-label=\"Two climbs, the second steeper than the first\">\n      <path d=\"M0 38L80 18L120 30L160 4L200 12V40H0Z\" fill=\"#478399\"/>\n    </svg>\n    <figcaption>Route elevation</figcaption>\n  </figure>\n  <p>Rest on the ridge.</p>\n  <p>Descend before dusk.</p>\n</article>",
+    "source": "https://www.w3.org/TR/css-multicol-1/#column-span"
+  },
+  {
+    "id": "partial-span",
+    "en": [
+      "What if the heading should cross only two of three columns?",
+      "For a portable multicolumn layout, plan around `none` and `all`. When a design needs one heading across the first two tracks and a sidebar in the third, make those tracks a grid and set `grid-column: 1 / 3` on the heading. Keep continuous prose in its own container inside that grid if it should still flow from one column to the next."
+    ],
+    "tw": [
+      "標題只要橫跨三欄中的兩欄呢？",
+      "需要跨瀏覽器使用的多欄排版，可先以 `none` 和 `all` 規劃。如果標題要跨前兩條軌道，第三條留給側欄，請用網格建立軌道，並在標題上設定 `grid-column: 1 / 3`。若內文仍需讀完一欄再接下一欄，可在網格裡另外設一個多欄容器。"
+    ],
+    "cn": [
+      "标题只要横跨三栏中的两栏呢？",
+      "需要跨浏览器使用的多栏布局，可先按 `none` 和 `all` 规划。如果标题要跨前两条轨道，第三条留给侧栏，请用网格建立轨道，并在标题上设置 `grid-column: 1 / 3`。如果正文仍需读完一栏再接下一栏，可在网格里另设一个多栏容器。"
+    ],
+    "ja": [
+      "3 段のうち 2 段だけをまたぐには",
+      "幅広いブラウザーで使う段組みは `none` と `all` を前提に設計します。見出しを最初の 2 列に渡し、3 列目をサイドバーにする場合はグリッドを使い、見出しに `grid-column: 1 / 3` を指定します。本文を段から段へ流したい場合は、グリッドの中に専用の段組みコンテナーを置きます。"
+    ],
+    "ko": [
+      "세 단 중 두 단에만 제목을 걸치려면?",
+      "여러 브라우저에서 쓸 다단 레이아웃은 `none`과 `all`을 기준으로 설계합니다. 제목은 처음 두 트랙에 걸치고 세 번째는 사이드바로 쓴다면 그리드를 만들고 제목에 `grid-column: 1 / 3`을 지정합니다. 본문은 한 단에서 다음 단으로 계속 흐르게 하려면 그리드 안에 별도의 다단 컨테이너를 둡니다."
+    ],
+    "th": [
+      "ถ้าหัวเรื่องต้องพาดแค่สองในสามคอลัมน์ล่ะ",
+      "หากต้องการให้ใช้ได้ในหลายเบราว์เซอร์ ให้วางแผนการจัดหลายคอลัมน์โดยยึด `none` กับ `all` หากต้องการให้หัวเรื่องพาดสองแทร็กแรกแล้วเก็บแทร็กที่สามไว้เป็นแถบด้านข้าง ให้ใช้กริดและตั้ง `grid-column: 1 / 3` บนหัวเรื่อง ถ้ายังต้องการให้เนื้อหาไหลจากคอลัมน์หนึ่งไปอีกคอลัมน์ ให้วางคอนเทนเนอร์หลายคอลัมน์แยกภายในกริด"
+    ]
+  }
+]

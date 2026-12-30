@@ -1,0 +1,128 @@
+[
+  {
+    "id": "measure-the-strip",
+    "keys": [
+      "1",
+      "2",
+      "12px",
+      "auto",
+      "10%"
+    ],
+    "en": [
+      "Measure the strip from the outer edge",
+      "Match each ordinary border width. A card with a 4px top border and 8px side borders gets a 4px top strip and 8px side strips.",
+      "Double those measurements independently, to 8px and 16px. This factor uses the ordinary border on each side, even when `border-image-slice` has a different number.",
+      "Paint every strip 12px wide. A length keeps its thickness when the ordinary border changes, provided there is room to draw it.",
+      "Use the natural thickness of the image slice when available, otherwise use the corresponding border width. Try it with the one-unit cuts in this gradient. The result can be much thinner than the reserved 8px.",
+      "Take one tenth of the image area’s height for the top and bottom, and one tenth of its width for the sides. A wide, short card gets heavier verticals."
+    ],
+    "tw": [
+      "從外緣量出色帶厚度",
+      "依照每一邊的一般框線寬度繪製。卡片若有 4px 上框線和 8px 側框線，上方的色帶就是 4px，左右色帶各為 8px。",
+      "分別加倍成 8px 和 16px。即使 `border-image-slice` 的數字不同，這個倍數仍以各邊的一般框線為基準。",
+      "四邊一律畫成 12px。只要繪製空間足夠，一般框線變寬或變窄都不影響這個長度。",
+      "優先使用影像切片的自然厚度，無法取得時才採用對應的框線寬度。用範例中只切一個單位的漸層試試看，畫出的色帶可能比預留的 8px 細很多。",
+      "上下各取影像區域高度的十分之一，左右各取寬度的十分之一。卡片寬而矮時，兩條直邊會比較粗。"
+    ],
+    "cn": [
+      "从外缘量出色带厚度",
+      "按照每一边的普通边框宽度绘制。卡片如果有 4px 上边框和 8px 侧边框，上方色带就是 4px，左右色带各为 8px。",
+      "分别加倍到 8px 和 16px。即使 `border-image-slice` 的数字不同，这个倍数仍以各边的普通边框为基准。",
+      "四边一律绘制成 12px。只要绘制空间足够，普通边框变宽或变窄都不影响这个长度。",
+      "优先使用图像切片的固有厚度，无法取得时才采用对应的边框宽度。用示例中只切一个单位的渐变试一试，绘制出来的色带可能比预留的 8px 细很多。",
+      "上下各取图像区域高度的十分之一，左右各取宽度的十分之一。卡片宽而矮时，两条竖边会比较粗。"
+    ],
+    "ja": [
+      "外側の端から帯の太さを測る",
+      "通常の境界線の太さに辺ごとに合わせます。上辺が 4px、両側が 8px のカードなら、画像の帯も上が 4px、左右が 8px です。",
+      "それぞれを 2 倍の 8px と 16px にします。`border-image-slice` の数値に関係なく、各辺の通常の境界線に掛ける倍率です。",
+      "すべての帯を 12px の太さで描きます。描画する余地があれば、通常の線の太さを変えてもこの長さは一定です。",
+      "画像から切り出した帯の固有の太さを使い、取得できなければ対応する境界線の太さを使います。例のように 1 単位だけ切り出すグラデーションでは、確保した 8px よりずっと細く見えることがあります。",
+      "上下は画像領域の高さの 10 分の 1、左右は幅の 10 分の 1 です。横長で背の低いカードでは縦の帯が太くなります。"
+    ],
+    "ko": [
+      "바깥 가장자리부터 띠 두께 재기",
+      "각 변의 일반 테두리 너비에 맞춥니다. 위 테두리가 4px이고 양옆이 8px인 카드라면 이미지 띠도 위가 4px, 양옆이 8px입니다.",
+      "각각 두 배인 8px과 16px로 그립니다. `border-image-slice` 값이 달라도 이 배수는 각 변의 일반 테두리 너비에 곱합니다.",
+      "모든 띠를 12px로 그립니다. 그릴 공간만 충분하면 일반 테두리 너비를 바꿔도 이 길이는 유지됩니다.",
+      "이미지 조각의 고유 두께를 구할 수 있으면 그 값을, 아니면 해당 변의 테두리 너비를 사용합니다. 예제처럼 한 단위씩 자르는 그라데이션에서는 확보한 8px보다 훨씬 얇게 보일 수 있습니다.",
+      "위아래는 이미지 영역 높이의 10분의 1, 양옆은 너비의 10분의 1을 사용합니다. 가로로 긴 낮은 카드라면 세로 띠가 더 두껍습니다."
+    ],
+    "th": [
+      "วัดความหนาแถบจากขอบนอก",
+      "ใช้ความกว้างเส้นขอบปกติของแต่ละด้าน ถ้าการ์ดมีขอบบน 4px และขอบข้าง 8px แถบภาพด้านบนจะหนา 4px และด้านข้าง 8px",
+      "เพิ่มแต่ละด้านเป็นสองเท่า ได้ 8px กับ 16px ตัวคูณนี้ใช้กับเส้นขอบปกติแต่ละด้าน แม้ตัวเลขใน `border-image-slice` จะต่างออกไป",
+      "วาดทุกแถบหนา 12px ความหนานี้คงเดิมเมื่อเปลี่ยนเส้นขอบปกติ ตราบใดที่มีพื้นที่วาดเพียงพอ",
+      "ใช้ความหนาตามธรรมชาติของส่วนที่ตัดจากภาพ หากระบุไม่ได้จะใช้ความกว้างขอบด้านนั้น ลองกับการไล่สีในตัวอย่างที่ตัดด้านละหนึ่งหน่วย แถบที่ได้อาจบางกว่าพื้นที่ 8px ที่กันไว้มาก",
+      "ใช้หนึ่งในสิบของความสูงพื้นที่ภาพสำหรับด้านบนและล่าง และหนึ่งในสิบของความกว้างสำหรับด้านข้าง การ์ดที่กว้างแต่เตี้ยจึงมีแถบแนวตั้งหนากว่า"
+    ]
+  },
+  {
+    "id": "protect-the-content",
+    "en": [
+      "Keep the type clear of the artwork",
+      "In the example the left edge of the content starts 26px from the outside, after 8px of border and 18px of padding. A 16px strip leaves 10px of clear space. At `3` the image would reach 24px inward, with only 2px to spare.",
+      "For a reusable frame, decide how much clear space you need and add the extra paint to the padding. To keep 12px clear beside a 16px strip on an 8px border, use 20px of padding. Test with a line of text long enough to reach both sides."
+    ],
+    "tw": [
+      "保留文字與圖案的間隔",
+      "範例的左框線寬 8px，內距是 18px，內容起點離外緣共 26px。色帶寬 16px 時還剩 10px 的空白。改成 `3` 時，影像往內畫到 24px，只剩下 2px。",
+      "製作共用圖框時，先決定要留多少空白，再把圖案超出框線的部分加到內距。框線寬 8px、色帶寬 16px，若要留白 12px，就把內距設為 20px。用長度足以觸及兩邊的一行文字來測試。"
+    ],
+    "cn": [
+      "保留文字和图案的间隔",
+      "示例的左边框宽 8px，内边距为 18px，内容起点离外缘共 26px。色带宽 16px 时还剩 10px 空白。改成 `3` 时，图像向内画到 24px，只剩下 2px。",
+      "制作通用图框时，先决定要留多少空白，再把图案超出边框的部分加到内边距。边框宽 8px、色带宽 16px，如果要留白 12px，就把内边距设为 20px。用长度足以触及两边的一行文字测试。"
+    ],
+    "ja": [
+      "文字と模様の間隔を確保する",
+      "例では左の境界線が 8px、内側の余白が 18px なので、コンテンツは外端から 26px のところで始まります。帯の太さが 16px なら 10px の空きが残ります。`3` にすると画像は 24px まで入り込み、空きはわずか 2px です。",
+      "共通で使う枠では、必要な空きに、画像が線を越えて入り込む量を足してパディングを決めます。8px の線に 16px の帯を描いて 12px 空けるならパディングを 20px にします。左右の端まで届く長さの文で試してみます。"
+    ],
+    "ko": [
+      "글자와 무늬 사이 간격 확보하기",
+      "예제에서 왼쪽 테두리 8px에 안쪽 여백 18px을 더하면 콘텐츠가 바깥 가장자리에서 26px 떨어진 곳에서 시작합니다. 띠가 16px이면 여백 10px이 남습니다. `3`으로 바꾸면 이미지가 24px 안쪽까지 들어와 여백이 2px만 남습니다.",
+      "여러 곳에 적용할 테두리라면 필요한 여백에 그림이 테두리를 넘는 만큼을 더해 패딩을 정합니다. 8px 테두리에 16px 띠를 그리고 12px을 비우려면 패딩을 20px로 설정하세요. 양옆에 닿을 만큼 긴 문장으로 확인해 보세요."
+    ],
+    "th": [
+      "เว้นระยะระหว่างข้อความกับลวดลาย",
+      "ในตัวอย่าง เนื้อหาเริ่มห่างจากขอบนอกด้านซ้าย 26px จากขอบ 8px และระยะห่างด้านใน 18px แถบหนา 16px จะเหลือที่ว่าง 10px ถ้าเปลี่ยนเป็น `3` ภาพจะกินพื้นที่เข้ามา 24px เหลือที่ว่างเพียง 2px",
+      "เมื่อออกแบบกรอบที่ใช้ซ้ำ ให้กำหนดที่ว่างที่ต้องการแล้วบวกส่วนของภาพที่ล้ำเข้ามาในระยะห่างด้านใน หากขอบหนา 8px แถบหนา 16px และต้องการที่ว่าง 12px ให้ตั้งระยะห่างด้านในเป็น 20px ทดลองด้วยข้อความยาวพอที่จะชิดทั้งสองด้าน"
+    ]
+  },
+  {
+    "id": "fit-both-pairs",
+    "en": [
+      "Why all four sides can shrink",
+      "On a decorative rail 120px wide and 30px tall, request 20px top and bottom strips and 12px side strips. The top and bottom need 40px between them. The browser scales every width by the same factor, `30 / 40`, to avoid overlap.",
+      "The strips end up 15px across the top and bottom and 9px along the sides. The computed declaration can still say `20px 12px`. Increase the rail height to 48px and watch the side strips recover their full width."
+    ],
+    "tw": [
+      "為何四邊會一起縮小",
+      "在寬 120px、高 30px 的裝飾條上，上下各要求 20px，左右各要求 12px。上下兩條合計需要 40px。為避免重疊，瀏覽器會把每一邊都乘上相同的比例 `30 / 40`。",
+      "最後上下各為 15px，左右各為 9px。查看計算值可能仍是 `20px 12px`。把裝飾條的高度提高到 48px，觀察左右兩邊恢復原來的寬度。"
+    ],
+    "cn": [
+      "为什么四边会一起缩小",
+      "在宽 120px、高 30px 的装饰条上，上下各要求 20px，左右各要求 12px。上下两条合计需要 40px。为避免重叠，浏览器会把每一边都乘以相同的比例 `30 / 40`。",
+      "最后上下各为 15px，左右各为 9px。查看计算值可能仍是 `20px 12px`。把装饰条的高度增至 48px，观察左右两边恢复原来的宽度。"
+    ],
+    "ja": [
+      "四辺が同時に細くなる理由",
+      "幅 120px、高さ 30px の飾りに、上下それぞれ 20px、左右それぞれ 12px の帯を指定します。上下だけで合計 40px 必要です。ブラウザーは重なりを防ぐため、四辺すべての太さに同じ比率 `30 / 40` を掛けます。",
+      "結果は上下が 15px ずつ、左右が 9px ずつです。計算値を調べると `20px 12px` のままの場合があります。高さを 48px に増やして左右の帯が元の幅に戻る様子を確認します。"
+    ],
+    "ko": [
+      "네 변이 함께 얇아지는 이유",
+      "너비 120px, 높이 30px인 장식에 위아래 20px씩, 양옆 12px씩을 지정합니다. 위아래만 합쳐도 40px이 필요합니다. 브라우저는 띠가 겹치지 않도록 네 변의 두께에 같은 비율인 `30 / 40`을 곱합니다.",
+      "결과는 위아래 15px씩, 양옆 9px씩입니다. 계산값은 여전히 `20px 12px`일 수 있습니다. 높이를 48px로 늘려 양옆 띠가 원래 두께로 돌아오는지 확인하세요."
+    ],
+    "th": [
+      "ทำไมทั้งสี่ด้านจึงบางลงพร้อมกัน",
+      "กำหนดแถบตกแต่งกว้าง 120px สูง 30px ให้มีขอบภาพด้านบนล่างหนาด้านละ 20px และซ้ายขวาด้านละ 12px ด้านบนกับล่างต้องใช้พื้นที่รวม 40px เบราว์เซอร์จึงคูณความหนาทุกด้านด้วยสัดส่วนเดียวกันคือ `30 / 40` เพื่อไม่ให้ทับซ้อนกัน",
+      "ด้านบนและล่างจึงหนาด้านละ 15px ด้านข้างหนาด้านละ 9px แม้ค่าที่คำนวณแล้วอาจยังแสดง `20px 12px` ลองเพิ่มความสูงเป็น 48px แล้วดูแถบด้านข้างกลับมาหนาเต็มขนาด"
+    ],
+    "css": ".rail {\n  box-sizing: border-box;\n  width: 120px;\n  height: 30px;\n  border: 4px solid teal;\n  border-image: linear-gradient(\n    90deg, teal 1px, #cdeaff 1px calc(100% - 1px),\n    teal calc(100% - 1px)\n  ) 1 / 20px 12px;\n}",
+    "html": "<div class=\"rail\" aria-hidden=\"true\"></div>"
+  }
+]

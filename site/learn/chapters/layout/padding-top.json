@@ -1,0 +1,122 @@
+[
+  {
+    "id": "top-distance",
+    "keys": [
+      "0",
+      "16px",
+      "12.5%",
+      "1em"
+    ],
+    "en": [
+      "Read the purple strip",
+      "The first child meets the top edge. A is `32px` tall, so the auto-height article is also `32px` tall.",
+      "Reserve a fixed strip above A. The article reaches `48px` and its top edge stays where it was.",
+      "Divide the parent’s content width by eight. The article is now `56px` tall. At a parent width of `256px` the strip grows to `32px` and the article reaches `64px`.",
+      "Tie the inset to the article’s own font size. Increasing only the child’s font leaves this spacing unchanged."
+    ],
+    "tw": [
+      "讀取紫色帶的高度",
+      "第一個子元素貼齊上緣。A 高 `32px`，所以高度為自動的文章區塊也高 `32px`。",
+      "在 A 上方保留固定高度。文章區塊增高至 `48px`，上緣仍在原位。",
+      "用父元素內容寬度除以八。此時文章區塊高 `56px`。父元素寬度增至 `256px` 時，紫色帶會增高至 `32px`，文章區塊高 `64px`。",
+      "讓內距隨文章區塊本身的字級變化。只放大子元素的文字，這段留白不會改變。"
+    ],
+    "cn": [
+      "读取紫色带的高度",
+      "第一个子元素贴齐上边缘。A 高 `32px`，所以高度为自动的文章块也高 `32px`。",
+      "在 A 上方保留固定高度。文章块增高到 `48px`，上边缘仍在原位。",
+      "用父元素内容宽度除以八。此时文章块高 `56px`。父元素宽度增至 `256px` 时，紫色带会增高到 `32px`，文章块高 `64px`。",
+      "让内边距随文章块本身的字号变化。只放大子元素的文字，这段留白不会改变。"
+    ],
+    "ja": [
+      "紫の帯の高さを読む",
+      "最初の子が上端に接します。A の高さが `32px` なので、高さが自動の本文も `32px` です。",
+      "A の上を固定の長さで空けます。本文の高さは `48px` になり、上端の位置は変わりません。",
+      "親の内容の幅を 8 で割ります。本文の高さは `56px` になります。親の幅を `256px` にすると帯は `32px`、本文は `64px` の高さになります。",
+      "本文自体のフォントサイズに合わせます。子の文字だけを大きくしてもこの余白は変わりません。"
+    ],
+    "ko": [
+      "보라색 띠 높이 읽기",
+      "첫 자식이 위쪽 끝에 닿습니다. A의 높이가 `32px`이므로 높이가 자동인 본문도 `32px`입니다.",
+      "A 위에 고정된 띠를 둡니다. 본문 높이가 `48px`이 되고 위쪽 가장자리는 제자리입니다.",
+      "부모 콘텐츠 너비를 8로 나눕니다. 본문 높이는 `56px`입니다. 부모 너비가 `256px`로 늘면 띠 높이는 `32px`, 본문 높이는 `64px`이 됩니다.",
+      "본문 자체의 글꼴 크기에 맞춥니다. 자식의 글꼴만 키워도 이 간격은 바뀌지 않습니다."
+    ],
+    "th": [
+      "อ่านความสูงของแถบสีม่วง",
+      "ลูกตัวแรกชิดขอบบน A สูง `32px` ดังนั้นบทความที่มีความสูงอัตโนมัติจึงสูง `32px` เช่นกัน",
+      "เว้นแถบความสูงคงที่เหนือ A บทความจะสูง `48px` และขอบบนอยู่ที่เดิม",
+      "หารความกว้างเนื้อหาของแม่ด้วยแปด ตอนนี้บทความสูง `56px` เมื่อแม่กว้าง `256px` แถบจะสูง `32px` และบทความสูง `64px`",
+      "ปรับระยะตามขนาดฟอนต์ของบทความเอง ถ้าขยายเฉพาะตัวอักษรของลูก ช่องนี้จะคงเดิม"
+    ]
+  },
+  {
+    "id": "ratio-trap",
+    "en": [
+      "Why a half-width video becomes too tall",
+      "An older way to reserve a widescreen rectangle uses a zero-height wrapper with `padding-top: 56.25%`. That percentage is nine divided by sixteen. At full width inside a `320px` parent, the wrapper becomes `320px` wide and `180px` tall, leaving room to position a video over the padding.",
+      "Now set the wrapper to half width. The top padding still uses the parent’s width. The frame becomes `160px` wide but remains `180px` tall. Compare the two empty boxes here. The second one uses its own width and `aspect-ratio` to produce the intended height of `90px`."
+    ],
+    "tw": [
+      "為什麼影片縮成半寬後太高？",
+      "過去常用高度為零的外框配合 `padding-top: 56.25%` 預留寬螢幕影片的空間。這個百分比來自九除以十六。在寬 `320px` 的父元素中，滿寬外框寬 `320px`、高 `180px`，可以把影片定位在內距上方。",
+      "把外框寬度改成一半。上內距仍按父元素寬度計算。外框變成寬 `160px`，高度卻仍是 `180px`。比較這兩個空盒子。第二個使用自己的寬度與 `aspect-ratio`，得到預期的 `90px` 高度。"
+    ],
+    "cn": [
+      "为什么视频缩成半宽后太高？",
+      "过去常用高度为零的外框配合 `padding-top: 56.25%` 预留宽屏视频的空间。这个百分比来自九除以十六。在宽 `320px` 的父元素中，满宽外框宽 `320px`、高 `180px`，可以把视频定位在内边距上方。",
+      "把外框宽度改成一半。上内边距仍按父元素宽度计算。外框变成宽 `160px`，高度却仍是 `180px`。比较这两个空盒子。第二个使用自身宽度与 `aspect-ratio`，得到预期的 `90px` 高度。"
+    ],
+    "ja": [
+      "幅を半分にした動画が縦長になる理由",
+      "以前は高さゼロの外枠に `padding-top: 56.25%` を指定してワイド動画の場所を確保していました。割合は 9 を 16 で割った値です。幅 `320px` の親いっぱいに広げると、枠は幅 `320px`、高さ `180px` となり、パディングの上に動画を配置できます。",
+      "外枠の幅を半分にします。上のパディングは引き続き親の幅を使います。枠の幅が `160px` になっても高さは `180px` のままです。この 2 つの空のボックスを比べます。後者は自分の幅と `aspect-ratio` から意図した高さ `90px` を得られます。"
+    ],
+    "ko": [
+      "너비를 반으로 줄인 영상이 너무 높아지는 이유",
+      "예전에는 높이가 0인 상자에 `padding-top: 56.25%`를 주어 와이드 영상 공간을 확보했습니다. 이 백분율은 9를 16으로 나눈 값입니다. 너비 `320px`인 부모를 가득 채우면 상자는 너비 `320px`, 높이 `180px`이 되어 안쪽 여백 위에 영상을 배치할 수 있습니다.",
+      "이제 상자 너비를 반으로 줄입니다. 위쪽 안쪽 여백은 여전히 부모 너비를 따릅니다. 상자 너비는 `160px`이지만 높이는 `180px`로 유지됩니다. 여기 있는 빈 상자 두 개를 비교합니다. 두 번째는 자체 너비와 `aspect-ratio`를 사용해 원한 높이 `90px`을 얻습니다."
+    ],
+    "th": [
+      "ทำไมวิดีโอจึงสูงเกินไปเมื่อลดความกว้างครึ่งหนึ่ง",
+      "วิธีเดิมในการจองพื้นที่วิดีโอจอกว้างคือใช้กรอบที่สูงเป็นศูนย์ร่วมกับ `padding-top: 56.25%` เปอร์เซ็นต์นี้มาจากเก้าหารสิบหก เมื่อขยายเต็มความกว้างของแม่ที่กว้าง `320px` จะได้กรอบกว้าง `320px` สูง `180px` เพื่อวางวิดีโอทับระยะขอบใน",
+      "ลองลดความกว้างกรอบลงครึ่งหนึ่ง ระยะขอบในด้านบนยังอิงความกว้างของแม่ กรอบกว้าง `160px` แต่ยังสูง `180px` เปรียบเทียบกล่องว่างทั้งสองนี้ กล่องที่สองใช้ความกว้างของตัวเองกับ `aspect-ratio` จึงได้ความสูง `90px` ตามต้องการ"
+    ],
+    "css": ".player {\n  width: 320px;\n}\n.player > div {\n  width: 50%;\n  background: #8ebafe66;\n}\n.by-padding {\n  height: 0;\n  padding-top: 56.25%;\n}\n.by-ratio {\n  aspect-ratio: 16 / 9;\n  outline: 1px solid;\n}",
+    "html": "<section class=\"player\">\n  <div class=\"by-padding\"></div>\n  <div class=\"by-ratio\"></div>\n</section>",
+    "source": "https://www.w3.org/TR/css-sizing-4/#aspect-ratio"
+  },
+  {
+    "id": "replace-the-wrapper",
+    "en": [
+      "Remove the old sizing rules together",
+      "When updating a video wrapper, remove the old top padding and restore `height: auto`. A fixed zero height and a specified width leave no automatic size for the ratio to calculate. Padding left behind can add a second band above the new frame.",
+      "To check how the content affects sizing, nest a `div` with `min-height: 130px` inside `.by-ratio`. The frame grows to `130px`. Setting `visibility: hidden` on the child hides it but keeps its space. Switch the child to `display: none` to measure the empty frame again. Its height returns to `90px`."
+    ],
+    "tw": [
+      "一起移除舊尺寸規則",
+      "更新影片外框時，請移除原本的上內距並恢復 `height: auto`。高度固定為零、寬度也已指定時，就沒有自動尺寸能交給比例計算。殘留的內距還可能在新外框上方多加一條空白。",
+      "在 `.by-ratio` 裡放一個設有 `min-height: 130px` 的 `div`，看內容如何影響尺寸。外框會增高至 `130px`。在子元素上設定 `visibility: hidden` 只會隱藏它，仍會保留空間。將子元素改為 `display: none`，再量一次空外框，高度就會回到 `90px`。"
+    ],
+    "cn": [
+      "一起移除旧尺寸规则",
+      "更新视频外框时，请移除原来的上内边距并恢复 `height: auto`。高度固定为零、宽度也已指定时，就没有自动尺寸能交给比例计算。残留的内边距还可能在新外框上方多加一条空白。",
+      "在 `.by-ratio` 里放一个设有 `min-height: 130px` 的 `div`，观察内容如何影响尺寸。外框会增高到 `130px`。给子元素设置 `visibility: hidden` 只会隐藏它，仍会保留空间。将子元素改为 `display: none`，再量一次空外框，高度就会回到 `90px`。"
+    ],
+    "ja": [
+      "古いサイズ指定をまとめて外す",
+      "動画の枠を更新するときは、以前の上パディングを消して `height: auto` に戻します。高さをゼロに固定し幅も指定すると、比率で計算する自動の寸法がありません。パディングが残ると新しい枠の上に余分な空白が入ることもあります。",
+      "内容が寸法に与える影響を調べるには、`.by-ratio` の中に `min-height: 130px` を指定した `div` を置きます。枠の高さは `130px` に増えます。子に `visibility: hidden` を指定しても場所は残ります。子を `display: none` にして空の枠をもう一度測ると、高さは `90px` に戻ります。"
+    ],
+    "ko": [
+      "기존 크기 규칙 함께 제거하기",
+      "영상 상자를 수정할 때 이전 위쪽 안쪽 여백을 없애고 `height: auto`로 복원합니다. 높이를 0으로 고정하고 너비도 지정하면 비율로 계산할 자동 크기가 없습니다. 남은 안쪽 여백은 새 틀 위에 빈 띠를 하나 더 만들 수 있습니다.",
+      "내용이 크기에 미치는 영향을 확인하려면 `.by-ratio` 안에 `min-height: 130px`을 지정한 `div`를 넣으세요. 틀 높이는 `130px`로 늘어납니다. 자식에 `visibility: hidden`을 지정하면 보이지 않아도 공간은 그대로 남습니다. 자식을 `display: none`으로 바꾸고 빈 틀을 다시 재면 높이는 `90px`로 돌아갑니다."
+    ],
+    "th": [
+      "นำกฎกำหนดขนาดเดิมออกพร้อมกัน",
+      "เมื่อปรับกรอบวิดีโอ ให้นำระยะขอบในด้านบนเดิมออกและคืนค่า `height: auto` หากกำหนดความสูงเป็นศูนย์และระบุความกว้างไว้ด้วย จะไม่มีขนาดอัตโนมัติให้อัตราส่วนคำนวณ ระยะขอบในที่ค้างอยู่อาจเพิ่มแถบว่างเหนือกรอบใหม่อีกชั้น",
+      "ลองใส่ `div` ที่กำหนด `min-height: 130px` ไว้ใน `.by-ratio` เพื่อดูว่าเนื้อหามีผลต่อขนาดอย่างไร กรอบจะสูงขึ้นเป็น `130px` การตั้ง `visibility: hidden` ที่ลูกจะซ่อนลูกแต่ยังเก็บพื้นที่ไว้ เปลี่ยนลูกเป็น `display: none` เพื่อวัดกรอบว่างอีกครั้ง ความสูงจะกลับมาเป็น `90px`"
+    ]
+  }
+]

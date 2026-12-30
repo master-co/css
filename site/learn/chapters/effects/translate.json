@@ -1,0 +1,142 @@
+[
+  {
+    "id": "axis-distances",
+    "keys": [
+      "none",
+      "0",
+      "50%",
+      "12px 4px",
+      "0 -100%",
+      "0 0 24px"
+    ],
+    "en": [
+      "Resolve a distance on each axis",
+      "Clear the independent translation. A `translateX()` inside a separate transform list can still move the box.",
+      "Keep an explicit zero displacement. Even here, the transform can establish a containing block for positioned descendants.",
+      "Move by half the reference width. Doubling the demo’s track width leaves the 40px offset untouched. Doubling the blue box width doubles the offset.",
+      "Move 12px to the right and 4px down. Separate the two distances with a space in the property value.",
+      "Lift a marker by its full height. Its bottom edge lands where its top edge was.",
+      "Bring the element 24px toward the viewer. The third distance is a length. Use perspective on the parent if the movement should change its apparent size."
+    ],
+    "tw": [
+      "分別計算各軸的位移",
+      "清除獨立的平移設定。其他變形函式清單中的 `translateX()` 仍會移動盒子。",
+      "明確指定零位移。即便如此，這個變形仍可能為定位的後代建立包含區塊。",
+      "移動半個參考框寬。範例中的軌道加寬一倍，位移仍是 40px。若藍色盒子加寬一倍，位移也會加倍。",
+      "向右移 12px、向下移 4px。屬性值中的兩段距離用空格分開。",
+      "讓標記向上移動自身的完整高度。底邊會落在原本頂邊的位置。",
+      "將元素往觀看者移近 24px。第三個距離要填長度。若希望移動改變視覺大小，請在父元素設定透視。"
+    ],
+    "cn": [
+      "分别计算各轴的位移",
+      "清除独立的平移设置。其他变换函数列表中的 `translateX()` 仍会移动盒子。",
+      "显式指定零位移。即便如此，这个变换仍可能为定位的后代建立包含块。",
+      "移动半个参考框宽。示例中的轨道加宽一倍，位移仍是 40px。如果蓝色盒子加宽一倍，位移也会加倍。",
+      "向右移动 12px、向下移动 4px。属性值中的两段距离用空格分开。",
+      "将标记向上移动自身的完整高度。底边会落在原本顶边的位置。",
+      "将元素向观察者移近 24px。第三个距离要填长度。如果希望移动改变视觉大小，请在父元素上设置透视。"
+    ],
+    "ja": [
+      "各軸の移動量を求める",
+      "個別の平行移動を解除します。変形関数のリストに `translateX()` があればその移動は残ります。",
+      "移動量を明示的にゼロにします。この場合も配置された子孫の包含ブロックを作ることがあります。",
+      "参照ボックスの幅の半分だけ移動します。例のトラック幅を 2 倍にしても移動量は 40px です。青いボックスの幅を 2 倍にすると移動量も 2 倍になります。",
+      "右に 12px、下に 4px 移動します。プロパティの値では二つの距離を空白で区切ります。",
+      "マーカー自身の高さだけ上に動かします。下端は元の上端に重なります。",
+      "要素を 24px 手前に動かします。3 番目の距離は長さで指定します。見かけの大きさも変えるには親に遠近感を設定します。"
+    ],
+    "ko": [
+      "축별 이동 거리 계산하기",
+      "개별 이동을 해제합니다. 다른 변환 함수 목록에 `translateX()`가 있으면 그 이동은 계속 적용됩니다.",
+      "이동 거리를 명시적으로 0으로 설정합니다. 이 경우에도 위치가 지정된 자손의 컨테이닝 블록을 만들 수 있습니다.",
+      "기준 상자 너비의 절반만큼 이동합니다. 예제의 트랙 너비를 두 배로 늘려도 이동 거리는 40px입니다. 파란 상자의 너비를 두 배로 늘리면 이동 거리도 두 배가 됩니다.",
+      "오른쪽으로 12px, 아래로 4px 이동합니다. 속성값에서 두 거리는 공백으로 구분합니다.",
+      "표시를 자체 높이만큼 위로 올립니다. 아래쪽 끝이 원래 위쪽 끝에 옵니다.",
+      "요소를 시점 쪽으로 24px 당깁니다. 세 번째 거리는 길이로 지정합니다. 움직일 때 보이는 크기도 바꾸려면 부모에 원근감을 지정합니다."
+    ],
+    "th": [
+      "คำนวณระยะเลื่อนแต่ละแกน",
+      "ยกเลิกการเลื่อนที่กำหนดแยกไว้ หากมี `translateX()` ในรายการฟังก์ชันแปลงรูป กล่องยังเลื่อนตามนั้น",
+      "ระบุระยะเลื่อนเป็นศูนย์โดยตรง แม้ค่านี้ก็อาจสร้างบล็อกอ้างอิงตำแหน่งให้แก่องค์ประกอบภายในได้",
+      "เลื่อนครึ่งหนึ่งของความกว้างกล่องอ้างอิง เมื่อเพิ่มความกว้างรางเป็นสองเท่า ระยะเลื่อนยังเป็น 40px แต่ถ้าเพิ่มความกว้างกล่องสีน้ำเงินเป็นสองเท่า ระยะเลื่อนจะเพิ่มเป็นสองเท่าด้วย",
+      "เลื่อนขวา 12px และลง 4px คั่นสองระยะด้วยช่องว่างในค่าพร็อพเพอร์ตี",
+      "ยกเครื่องหมายขึ้นเท่ากับความสูงของตัวเอง ขอบล่างจะไปอยู่ตรงตำแหน่งเดิมของขอบบน",
+      "เลื่อนองค์ประกอบเข้าหาผู้มอง 24px ระยะที่สามต้องเป็นค่าความยาว หากต้องการให้ขนาดที่เห็นเปลี่ยนด้วย ให้กำหนดมุมมองแบบมีมิติบนองค์ประกอบแม่"
+    ]
+  },
+  {
+    "id": "anchor-a-label",
+    "en": [
+      "Pin a label above a changing data point",
+      "A chart label can have an unknown width. Place its upper left corner at the data point, then move it left by half its width and up by its full height plus a 6px gap. That keeps the label centered above the point when its text changes.",
+      "On a 240px by 120px chart the point at `50% 50%` lies at `(120px, 60px)`. A label measuring 80px by 24px will start at `(80px, 30px)`. Change the value from 42 to 100 and verify that the bottom edge still sits 6px above the point.",
+      "Keep `position: relative` on the chart. To use Master CSS, put all six classes on the `span` and remove the `.chart > span` rule. The underscores in `(translate:-50%_calc(-100%_-_6px))` stand for spaces."
+    ],
+    "tw": [
+      "將標籤固定在變動的資料點上方",
+      "圖表標籤的寬度可能無法預知。先讓標籤左上角對準資料點，再往左移半個標籤寬、往上移一個標籤高加 6px 間距。如此一來，文字改變時標籤仍會在資料點上方置中。",
+      "圖表寬 240px、高 120px 時，`50% 50%` 的位置是 `(120px, 60px)`。若標籤寬 80px、高 24px，左上角就會落在 `(80px, 30px)`。把數字從 42 改為 100，確認標籤下緣仍比資料點高 6px。",
+      "圖表保留 `position: relative`。改用 Master CSS 時，請將六個 class 都加在 `span` 上，再移除 `.chart > span` 規則。`(translate:-50%_calc(-100%_-_6px))` 中的底線代表空格。"
+    ],
+    "cn": [
+      "将标签固定在变化的数据点上方",
+      "图表标签的宽度可能无法预知。先让标签左上角对准数据点，再向左移半个标签宽、向上移一个标签高加 6px 间距。文字改变时，标签仍然会在数据点上方居中。",
+      "图表宽 240px、高 120px 时，`50% 50%` 的位置是 `(120px, 60px)`。如果标签宽 80px、高 24px，左上角就会落在 `(80px, 30px)`。把数字从 42 改为 100，确认标签下边缘仍比数据点高 6px。",
+      "图表保留 `position: relative`。改用 Master CSS 时，在 `span` 上添加全部六个类，再移除 `.chart > span` 规则。`(translate:-50%_calc(-100%_-_6px))` 中的下划线代表空格。"
+    ],
+    "ja": [
+      "変化するデータ点の上にラベルを置く",
+      "グラフのラベルの幅は事前に分からない場合があります。左上をデータ点に置き、ラベルの幅の半分だけ左へ、高さに 6px を加えた分だけ上へ移動します。文字が変わってもデータ点の真上に中央揃えで表示されます。",
+      "幅 240px、高さ 120px のグラフで `50% 50%` の点は `(120px, 60px)` です。幅 80px、高さ 24px のラベルの左上は `(80px, 30px)` になります。42 を 100 に変えても下端が点の 6px 上にあるか確認します。",
+      "グラフには `position: relative` を残します。Master CSS では `span` に六つのクラスをすべて付けて `.chart > span` の規則を削除します。`(translate:-50%_calc(-100%_-_6px))` のアンダースコアは空白を表します。"
+    ],
+    "ko": [
+      "바뀌는 데이터 지점 위에 레이블 고정하기",
+      "차트 레이블의 너비를 미리 알기 어려울 수 있습니다. 왼쪽 위를 데이터 지점에 맞춘 뒤 너비의 절반만큼 왼쪽으로, 높이에 6px을 더한 만큼 위로 옮깁니다. 텍스트가 바뀌어도 레이블은 지점 위 중앙에 남습니다.",
+      "너비 240px, 높이 120px인 차트의 `50% 50%` 지점은 `(120px, 60px)`입니다. 너비 80px, 높이 24px인 레이블은 `(80px, 30px)`에서 시작합니다. 42를 100으로 바꾸고 아래쪽 끝이 여전히 지점보다 6px 위에 있는지 확인하세요.",
+      "차트에 `position: relative`를 유지합니다. Master CSS를 쓰려면 `span`에 클래스 여섯 개를 모두 추가하고 `.chart > span` 규칙을 지우세요. `(translate:-50%_calc(-100%_-_6px))`에서 밑줄은 공백을 뜻합니다."
+    ],
+    "th": [
+      "ตรึงป้ายเหนือจุดข้อมูลที่เปลี่ยนได้",
+      "ป้ายบนกราฟอาจมีความกว้างไม่แน่นอน วางมุมซ้ายบนไว้ที่จุดข้อมูล แล้วเลื่อนไปทางซ้ายครึ่งความกว้างและขึ้นด้านบนเท่าความสูงของป้ายบวกช่องว่าง 6px วิธีนี้ทำให้ป้ายอยู่กึ่งกลางเหนือจุดแม้ข้อความเปลี่ยนไป",
+      "กราฟกว้าง 240px สูง 120px มีจุด `50% 50%` ที่ `(120px, 60px)` ถ้าป้ายกว้าง 80px สูง 24px มุมซ้ายบนจะอยู่ที่ `(80px, 30px)` เปลี่ยนเลข 42 เป็น 100 แล้วตรวจว่าขอบล่างยังสูงกว่าจุด 6px",
+      "คง `position: relative` ไว้บนกราฟ หากใช้ Master CSS ให้เพิ่มคลาสทั้งหกบน `span` แล้วลบกฎ `.chart > span` เครื่องหมายขีดล่างใน `(translate:-50%_calc(-100%_-_6px))` แทนช่องว่าง"
+    ],
+    "css": ".chart {\n  position: relative;\n  width: 240px;\n  height: 120px;\n  background: radial-gradient(circle, currentColor 2px, transparent 3px);\n}\n.chart > span {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  translate: -50% calc(-100% - 6px);\n  width: max-content;\n  line-height: 24px;\n}",
+    "html": "<div class=\"chart\"><span>42</span></div>",
+    "classes": "absolute (top:50%) (left:50%) (translate:-50%_calc(-100%_-_6px)) w-max (line-height:24px)"
+  },
+  {
+    "id": "edge-collision",
+    "en": [
+      "Check the first and last points",
+      "Move the point near the left edge by changing `circle` to `circle at 8px 50%` in the gradient and setting `left: 8px` on the label. A centered label 80px wide needs at least 40px on either side of its anchor. Near the first point, set the horizontal offset to zero to grow rightward. Near the last point, use `-100%` to grow leftward. Keep the vertical calculation unchanged.",
+      "If a responsive chart moves the point across the plot, recalculate which side has room. Translation alone cannot detect the chart’s boundaries."
+    ],
+    "tw": [
+      "檢查第一個與最後一個資料點",
+      "將漸層中的 `circle` 改成 `circle at 8px 50%`，並在標籤上設定 `left: 8px`，讓資料點與標籤一起移向左緣。寬 80px 的置中標籤在定位點兩側各需至少 40px。靠近第一個點時，將水平位移設為零，標籤就能往右延伸。靠近最後一個點時改用 `-100%`，讓標籤往左延伸。垂直位移的計算式保持不變。",
+      "響應式圖表若會改變資料點位置，請重新判斷哪一側有空間。平移本身無法偵測圖表邊界。"
+    ],
+    "cn": [
+      "检查第一个和最后一个数据点",
+      "将渐变中的 `circle` 改为 `circle at 8px 50%`，并在标签上设置 `left: 8px`，让数据点和标签一起移向左边缘。宽 80px 的居中标签在定位点两侧各需要至少 40px。靠近第一个点时，将水平位移设为零，标签就能向右延伸。靠近最后一个点时改用 `-100%`，让标签向左延伸。垂直位移的计算式保持不变。",
+      "如果响应式图表会改变数据点的位置，请重新判断哪一侧有空间。平移本身无法检测图表边界。"
+    ],
+    "ja": [
+      "最初と最後の点を確認する",
+      "グラデーションの `circle` を `circle at 8px 50%` に変え、ラベルに `left: 8px` を指定して点とラベルを左端に寄せます。幅 80px のラベルを中央に置くには基準点の左右に最低 40px ずつ必要です。先頭付近では横移動をゼロにして右に広げ、末尾付近では `-100%` を指定して左に広げます。縦の計算式は変えません。",
+      "レスポンシブなグラフで点の位置が変わったら、どちらに余裕があるか判断し直します。平行移動だけではグラフの境界を検出できません。"
+    ],
+    "ko": [
+      "처음과 마지막 지점 확인하기",
+      "그레이디언트의 `circle`을 `circle at 8px 50%`로 바꾸고 레이블에 `left: 8px`을 지정해 점과 레이블을 왼쪽 가장자리로 옮깁니다. 너비가 80px인 레이블을 가운데 놓으려면 기준점 양쪽에 최소 40px씩 필요합니다. 첫 점 근처에서는 가로 이동을 0으로 맞춰 오른쪽으로 펼치고, 마지막 점 근처에서는 `-100%`를 써서 왼쪽으로 펼칩니다. 세로 계산식은 유지합니다.",
+      "반응형 차트에서 점이 이동하면 어느 쪽에 공간이 있는지 다시 판단합니다. 이동 자체로는 차트의 경계를 감지할 수 없습니다."
+    ],
+    "th": [
+      "ตรวจจุดแรกและจุดสุดท้าย",
+      "เปลี่ยน `circle` ในฟังก์ชันไล่ระดับสีเป็น `circle at 8px 50%` แล้วกำหนด `left: 8px` บนป้ายเพื่อเลื่อนจุดกับป้ายไปใกล้ขอบซ้าย ป้ายกว้าง 80px ที่จัดกึ่งกลางต้องมีที่ว่างสองข้างของจุดยึดอย่างน้อยข้างละ 40px ใกล้จุดแรกให้ตั้งระยะเลื่อนแนวนอนเป็นศูนย์เพื่อให้ป้ายยื่นไปทางขวา ใกล้จุดสุดท้ายใช้ `-100%` เพื่อให้ยื่นไปทางซ้าย คงสูตรคำนวณแนวตั้งไว้ตามเดิม",
+      "หากกราฟขยับตำแหน่งจุดตามขนาดหน้าจอ ให้ประเมินใหม่ว่าด้านใดพอมีพื้นที่ การเลื่อนอย่างเดียวตรวจจับขอบกราฟไม่ได้"
+    ]
+  }
+]

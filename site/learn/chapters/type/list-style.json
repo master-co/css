@@ -1,0 +1,236 @@
+[
+  {
+    "id": "marker-choices",
+    "keys": [
+      "disc outside",
+      "square inside",
+      "none"
+    ],
+    "en": [
+      "What changes on each item?",
+      "A solid round bullet sits before each tinted box. The left edge of Oats lines up with the left edge of Honey and with the start of any continuation line.",
+      "A square takes space on the first line. The tinted boxes stay put, but each word starts farther in. On a narrow row this can move the last word onto another line.",
+      "Both the marker type and image become `none`. The list still has 28px of starting padding in this example. Removing a bullet leaves the box spacing alone."
+    ],
+    "tw": [
+      "各個項目會有什麼變化？",
+      "實心圓點在每個有底色的方塊前方。Oats、Honey 的左緣和換行後的行首對齊。",
+      "方塊符號占用第一行的空間。底色區塊留在原處，文字起點往內移。若行寬較窄，最後一個字可能因此換到下一行。",
+      "標記類型和圖片都變成 `none`。範例中的清單仍有 28px 的起始側內距。移除項目符號會保留原來的盒子間距。"
+    ],
+    "cn": [
+      "各个项目会有什么变化？",
+      "实心圆点在每个有底色的方块前方。Oats、Honey 的左边缘和换行后的行首对齐。",
+      "方块符号占用第一行的空间。底色区域留在原处，文字起点往内移。行宽较窄时，最后一个词可能因此换到下一行。",
+      "标记类型和图片都变成 `none`。示例中的列表仍有 28px 的起始侧内边距。移除项目符号会保留原来的盒子间距。"
+    ],
+    "ja": [
+      "各項目で変わるところ",
+      "塗りつぶした丸が背景色の付いた各ボックスの手前に現れます。Oats と Honey の左端は折り返した行の先頭と揃います。",
+      "四角い印が 1 行目の場所を取ります。背景色の付いたボックスは動かず、文字の先頭が内側へ移ります。幅が狭いと最後の単語が次の行に移ることもあります。",
+      "マーカーの種類と画像の両方が `none` になります。この例ではリストの開始側に 28px のパディングが残ります。記号を消してもボックスの余白は変わりません。"
+    ],
+    "ko": [
+      "항목마다 무엇이 달라질까요?",
+      "배경색이 있는 각 상자 앞에 속이 찬 원이 붙습니다. Oats와 Honey의 왼쪽 끝이 줄 바꿈된 행의 시작과 일치합니다.",
+      "사각형이 첫 줄의 공간을 차지합니다. 배경색이 있는 상자는 그대로이고 단어의 시작점이 안으로 이동합니다. 줄이 좁으면 마지막 단어가 다음 줄로 넘어갈 수 있습니다.",
+      "마커 유형과 이미지가 모두 `none`이 됩니다. 이 예제에서는 목록의 시작 쪽 패딩 28px이 남습니다. 글머리 기호를 지워도 상자 간격은 유지됩니다."
+    ],
+    "th": [
+      "แต่ละรายการเปลี่ยนตรงไหน",
+      "จุดกลมทึบอยู่หน้ากล่องสีแต่ละกล่อง ขอบซ้ายของ Oats และ Honey ตรงกับต้นบรรทัดที่ตัดลงมา",
+      "สี่เหลี่ยมกินพื้นที่บรรทัดแรก กล่องสียังอยู่ที่เดิมแต่จุดเริ่มคำขยับเข้ามา ในแถวแคบคำสุดท้ายอาจตกไปบรรทัดใหม่",
+      "ชนิดและภาพของเครื่องหมายกลายเป็น `none` ทั้งคู่ รายการในตัวอย่างยังมีแพดดิงด้านเริ่มต้น 28px การเอาจุดนำหน้าออกไม่เปลี่ยนระยะของกล่อง"
+    ],
+    "source": "https://www.w3.org/TR/css-lists-3/#list-style-property"
+  },
+  {
+    "id": "base-styles",
+    "en": [
+      "Restore bullets after a reset",
+      "The browser usually supplies both bullets and indentation for a bare `ul`. If you load `@master/css/base.css`, its base layer removes the markers on `ul` and clears margin and padding on both `ul` and `ol`. Inspect the styles on the list before adding another rule to every item.",
+      "For a conventional ingredient list apply `(list-style:disc_outside)` and `pxs(28)` to the list. One restores the bullet. The other gives it room at the inline start. Try `dir=\"rtl\"` on the list. The space follows the direction of the text.",
+      "To match the markers on the tinted items above, replace `(list-style:disc_outside)` with `(list-style:square_inside)` on the list. Decide separately whether to keep the outer indent. Setting the marker inside already reserves space on the first line of each item."
+    ],
+    "tw": [
+      "在重設樣式後恢復項目符號",
+      "只有 `ul` 時，瀏覽器通常會提供項目符號與縮排。若載入 `@master/css/base.css`，基礎層會移除 `ul` 上的標記，並清除 `ul` 和 `ol` 的外距與內距。逐項新增規則前，先檢查清單本身的樣式。",
+      "一般的食材清單可以在清單元素上加上 `(list-style:disc_outside)` 和 `pxs(28)`。前者恢復圓點，後者在行內起始側留出空間。試著在清單上設定 `dir=\"rtl\"`，空間會隨文字方向移動。",
+      "若要重現上方有底色項目的標記，請把清單上的 `(list-style:disc_outside)` 換成 `(list-style:square_inside)`。外層的縮排可以另外決定是否保留，因為內側標記已在各項的第一行占用空間。"
+    ],
+    "cn": [
+      "在重置样式后恢复项目符号",
+      "只有 `ul` 时，浏览器通常会提供项目符号与缩进。如果加载 `@master/css/base.css`，基础层会移除 `ul` 上的标记，并清除 `ul` 和 `ol` 的外边距与内边距。逐项添加规则前，先检查列表本身的样式。",
+      "普通的食材清单可以在列表元素上添加 `(list-style:disc_outside)` 和 `pxs(28)`。前者恢复圆点，后者在行内起始侧留出空间。试着在列表上设置 `dir=\"rtl\"`，空白会随文字方向移动。",
+      "要重现上方浅色背景中的标记，请将列表上的 `(list-style:disc_outside)` 换成 `(list-style:square_inside)`。是否保留外层缩进可以单独决定，因为内侧标记已经在各项第一行占用空间。"
+    ],
+    "ja": [
+      "リセット後に記号を戻す",
+      "ブラウザーは通常、素の `ul` に記号と字下げを付けます。`@master/css/base.css` を読み込むと、ベースレイヤーが `ul` のマーカーを消し、`ul` と `ol` のマージンとパディングを取り除きます。各項目に規則を足す前にリスト自体のスタイルを確認します。",
+      "普通の材料リストなら、リストに `(list-style:disc_outside)` と `pxs(28)` を指定します。前者が丸印を戻し、後者がインライン開始側に場所を作ります。リストに `dir=\"rtl\"` を付けると、文字方向に合わせて余白が移動します。",
+      "上の背景色付きの例と同じマーカーを使うには、リストの `(list-style:disc_outside)` を `(list-style:square_inside)` に置き換えます。マーカーが各項目の 1 行目に場所を取るので、外側の字下げを残すかは別に判断します。"
+    ],
+    "ko": [
+      "초기화 후 글머리 기호 복원하기",
+      "브라우저는 대개 기본 `ul`에 글머리 기호와 들여쓰기를 제공합니다. `@master/css/base.css`를 불러오면 기본 레이어가 `ul`의 마커를 없애고 `ul`과 `ol`에서 마진과 패딩을 지웁니다. 모든 항목에 규칙을 추가하기 전에 목록 자체의 스타일을 확인합니다.",
+      "일반적인 재료 목록에는 `(list-style:disc_outside)`와 `pxs(28)`을 목록에 적용합니다. 앞쪽은 원을 복원하고 뒤쪽은 인라인 시작 쪽에 자리를 마련합니다. 목록에 `dir=\"rtl\"`을 지정해 보면 텍스트 방향에 맞춰 여백이 옮겨갑니다.",
+      "위 예제에서 배경색 안에 보이는 마커를 쓰려면 목록의 `(list-style:disc_outside)`를 `(list-style:square_inside)`로 바꿉니다. 안쪽 마커가 각 항목의 첫 줄에 이미 자리를 차지하므로 바깥 들여쓰기를 유지할지는 별개로 결정합니다."
+    ],
+    "th": [
+      "คืนจุดนำหน้าหลังรีเซ็ตสไตล์",
+      "เบราว์เซอร์มักใส่จุดนำหน้าและระยะเยื้องให้ `ul` ที่ยังไม่ได้ตกแต่ง เมื่อโหลด `@master/css/base.css` เลเยอร์พื้นฐานจะลบเครื่องหมายบน `ul` และล้างมาร์จินกับแพดดิงของทั้ง `ul` และ `ol` ตรวจสไตล์ของรายการก่อนเพิ่มกฎให้ทุกข้อ",
+      "สำหรับรายการวัตถุดิบทั่วไป ใช้ `(list-style:disc_outside)` และ `pxs(28)` ที่รายการ ตัวแรกคืนจุดนำหน้า ตัวหลังเผื่อพื้นที่ด้านเริ่มต้นตามแนวอินไลน์ ลองใส่ `dir=\"rtl\"` ที่รายการ พื้นที่จะย้ายตามทิศทางข้อความ",
+      "ถ้าต้องการเครื่องหมายเหมือนในตัวอย่างพื้นสีข้างต้น ให้เปลี่ยน `(list-style:disc_outside)` บนรายการเป็น `(list-style:square_inside)` ตัดสินใจแยกว่าจะเก็บระยะเยื้องด้านนอกไหม เพราะเครื่องหมายด้านในใช้พื้นที่บรรทัดแรกของแต่ละข้ออยู่แล้ว"
+    ],
+    "css": ".ingredients {\n  list-style: disc outside;\n  padding-inline-start: 28px;\n}",
+    "html": "<ul class=\"ingredients\">\n  <li>Rolled oats</li>\n  <li>Local honey</li>\n</ul>",
+    "classes": "(list-style:disc_outside) pxs(28)"
+  },
+  {
+    "id": "marker-source",
+    "en": [
+      "Which marker wins?",
+      "Start with `::marker`. Explicit `content` there can replace the bullet or suppress it. With the usual `normal` content, a usable `list-style-image` supplies the marker. If there is no usable image, `list-style-type` supplies the text or symbol.",
+      "Try `list-style: square inside` on a list with a gradient marker. It resets the image to `none`, so a square replaces it. If the goal is to move the gradient inside, changing `list-style-position` alone leaves the image intact.",
+      "The single keyword `none` can mean two things in the shorthand. Pair it with `disc` and it only clears the image. Use it alone to clear both image and type. In either case the omitted position returns to `outside`."
+    ],
+    "tw": [
+      "哪一種標記會顯示？",
+      "先看 `::marker`。在這裡明確設定 `content` 可以取代或隱藏項目符號。內容為一般的 `normal` 時，可用的 `list-style-image` 會提供標記。若沒有可用圖片，則由 `list-style-type` 提供文字或符號。",
+      "試著在使用漸層標記的清單上設定 `list-style: square inside`。圖片會重設為 `none`，因此改為顯示方塊。若只是要把漸層移到內側，單獨改 `list-style-position` 即可保留圖片。",
+      "簡寫中的 `none` 有兩種用途。和 `disc` 一起使用時，它只會清除圖片。單獨使用時，圖片和類型都會清除。兩種情況下，省略的位置都會回到 `outside`。"
+    ],
+    "cn": [
+      "哪一种标记会显示？",
+      "先看 `::marker`。在这里显式设置 `content` 可以替换或隐藏项目符号。内容为通常的 `normal` 时，可用的 `list-style-image` 会提供标记。如果没有可用图片，则由 `list-style-type` 提供文字或符号。",
+      "试着在使用渐变标记的列表上设置 `list-style: square inside`。图片会重置为 `none`，因此改为显示方块。如果只想把渐变移到内侧，单独改 `list-style-position` 即可保留图片。",
+      "简写中的 `none` 有两种用途。和 `disc` 一起使用时，它只会清除图片。单独使用时，图片和类型都会清除。两种情况下，省略的位置都会回到 `outside`。"
+    ],
+    "ja": [
+      "どのマーカーが表示されるか",
+      "まず `::marker` を確認します。ここで `content` を明示すると記号を置き換えたり隠したりできます。通常の `normal` なら、有効な `list-style-image` がマーカーになります。画像が使えない場合は `list-style-type` がテキストや記号を提供します。",
+      "グラデーションを使ったリストに `list-style: square inside` を指定してみます。画像が `none` に戻り、代わりに四角い印が出ます。グラデーションを内側に移したいだけなら `list-style-position` のみを変えると画像が残ります。",
+      "一括指定の `none` には 2 つの役割があります。`disc` と組み合わせると画像だけを消し、単独なら画像と種類を両方消します。どちらも位置を省略すると `outside` に戻ります。"
+    ],
+    "ko": [
+      "어떤 마커가 표시될까요?",
+      "먼저 `::marker`를 확인합니다. 여기서 `content`를 직접 지정하면 기호를 바꾸거나 숨길 수 있습니다. 일반적인 `normal`이면 사용할 수 있는 `list-style-image`가 마커를 제공합니다. 사용할 이미지가 없으면 `list-style-type`이 텍스트나 기호를 제공합니다.",
+      "그라데이션 마커가 있는 목록에 `list-style: square inside`를 지정해 봅니다. 이미지가 `none`으로 초기화되어 사각형으로 바뀝니다. 그라데이션을 안으로 옮기기만 하려면 `list-style-position`만 바꿔 이미지를 유지합니다.",
+      "단축 속성에서 `none`은 두 가지 역할을 합니다. `disc`와 함께 쓰면 이미지만 지우고 단독으로 쓰면 이미지와 유형을 모두 지웁니다. 두 경우 모두 생략된 위치는 `outside`로 돌아갑니다."
+    ],
+    "th": [
+      "เครื่องหมายใดจะแสดงผล",
+      "เริ่มจาก `::marker` การระบุ `content` ที่นี่แทนที่หรือซ่อนจุดนำหน้าได้ เมื่อใช้ค่า `normal` ตามปกติ เบราว์เซอร์ใช้ `list-style-image` ที่แสดงได้เป็นเครื่องหมาย หากไม่มีภาพที่ใช้ได้จะใช้ข้อความหรือสัญลักษณ์จาก `list-style-type`",
+      "ลองกำหนด `list-style: square inside` ที่รายการซึ่งมีเครื่องหมายไล่สี ภาพจะถูกรีเซ็ตเป็น `none` จึงเห็นสี่เหลี่ยมแทน หากต้องการเพียงย้ายภาพไล่สีเข้าด้านใน เปลี่ยนเฉพาะ `list-style-position` เพื่อเก็บภาพไว้",
+      "คำว่า `none` ในรูปย่อใช้ได้สองแบบ ถ้าใช้คู่กับ `disc` จะล้างเฉพาะภาพ ถ้าใช้เดี่ยว ๆ จะล้างทั้งภาพและชนิด ทั้งสองกรณีตำแหน่งที่ละไว้จะกลับเป็น `outside`"
+    ],
+    "source": "https://www.w3.org/TR/css-lists-3/#content-property"
+  },
+  {
+    "id": "nested-lists",
+    "en": [
+      "Style a second level deliberately",
+      "A nested list has a style of its own. A browser rule on the inner `ul` can supply a different bullet. A broad selector such as `.menu li` can also set a type directly on every item and defeat a value inherited from the inner list.",
+      "Set each level on its container and use `>` to restrict the marker color to one level. The outer square marks a course. The inner circle marks an ingredient. Change the color on `::marker` to tint just the symbol. To change the space before the items, adjust the list padding."
+    ],
+    "tw": [
+      "分別設定第二層清單",
+      "巢狀清單有自己的樣式。瀏覽器套用在內層 `ul` 的規則可能換用另一種項目符號。像 `.menu li` 這樣涵蓋範圍廣的選擇器，也可能在每一項直接指定類型，蓋過從內層清單繼承的值。",
+      "在各層的清單容器上設定樣式，用 `>` 把標記顏色限制在其中一層。外層方塊代表一道菜，內層空心圓代表一種食材。只想改變符號顏色就設定 `::marker`。要改變項目前方的空間，則調整清單內距。"
+    ],
+    "cn": [
+      "分别设置第二层列表",
+      "嵌套列表有自己的样式。浏览器应用在内层 `ul` 上的规则可能改用另一种项目符号。像 `.menu li` 这样范围较广的选择器，也可能在每一项直接指定类型，覆盖从内层列表继承的值。",
+      "在各层的列表容器上设置样式，用 `>` 把标记颜色限制在其中一层。外层方块代表一道菜，内层空心圆代表一种食材。只想改变符号颜色就设置 `::marker`。要改变项目前方的空间，则调整列表内边距。"
+    ],
+    "ja": [
+      "2 階層目のスタイルを決める",
+      "入れ子のリストには独自のスタイルがあります。内側の `ul` にブラウザーの規則が当たり別の記号になることがあります。`.menu li` のような広いセレクターで全項目に種類を直接指定すると、内側のリストからの継承より優先されます。",
+      "階層ごとにリストの要素で指定し、`>` でマーカーの色を 1 階層に限定します。外側の四角は料理、内側の白丸は材料を表します。記号だけ色を変えるには `::marker` を使います。項目の手前の余白はリストのパディングで調整します。"
+    ],
+    "ko": [
+      "두 번째 단계의 스타일 지정하기",
+      "중첩 목록에는 자체 스타일이 있습니다. 브라우저가 안쪽 `ul`에 다른 기호를 지정할 수 있습니다. `.menu li`처럼 넓은 선택자로 모든 항목에 유형을 직접 지정해도 안쪽 목록에서 상속되는 값보다 우선합니다.",
+      "단계마다 목록 컨테이너에 스타일을 지정하고 `>`로 마커 색 적용 범위를 한 단계로 제한합니다. 바깥 사각형은 요리, 안쪽 빈 원은 재료를 나타냅니다. 기호만 색을 바꾸려면 `::marker`를 사용합니다. 항목 앞의 공간은 목록의 패딩으로 조정합니다."
+    ],
+    "th": [
+      "กำหนดสไตล์ระดับที่สองแยกกัน",
+      "รายการซ้อนมีสไตล์ของตัวเอง กฎของเบราว์เซอร์ที่ `ul` ด้านในอาจใช้เครื่องหมายต่างออกไป ซีเล็กเตอร์ที่ครอบคลุมกว้างอย่าง `.menu li` ก็อาจกำหนดชนิดที่ทุกข้อโดยตรงจนทับค่าที่สืบทอดจากรายการด้านใน",
+      "ตั้งค่าแต่ละระดับที่คอนเทนเนอร์ของระดับนั้นและใช้ `>` จำกัดสีเครื่องหมายไว้ระดับเดียว สี่เหลี่ยมด้านนอกแทนเมนูอาหาร วงกลมโปร่งด้านในแทนวัตถุดิบ เปลี่ยนสีที่ `::marker` เพื่อเปลี่ยนเฉพาะสัญลักษณ์ หากต้องการปรับช่องว่างหน้ารายการให้ปรับแพดดิงของรายการ"
+    ],
+    "css": ".menu {\n  list-style: square outside;\n  padding-inline-start: 2em;\n}\n\n.menu > li::marker {\n  color: #167469;\n}\n\n.menu ul {\n  list-style: circle outside;\n  padding-inline-start: 1.5em;\n}",
+    "html": "<ul class=\"menu\">\n  <li>Breakfast bowl\n    <ul>\n      <li>Oats</li>\n      <li>Honey</li>\n    </ul>\n  </li>\n</ul>",
+    "source": "https://www.w3.org/TR/css-lists-3/#marker-properties"
+  },
+  {
+    "id": "flex-row",
+    "en": [
+      "Keep the bullet beside a price",
+      "If a marker vanishes as soon as you add `display: flex` to `li`, inspect its computed `display`. The browser generates the marker for a list item. Turning the item itself into a flex container removes that display type even if the computed `list-style-type` still says `disc`.",
+      "Leave the item at `display: list-item` and put the flex layout on a wrapper inside it. In Master CSS, move `flex` to that wrapper. If a reset also changed the item’s display, `list-item` restores it. The price can now align to the far edge while the bullet stays beside the label."
+    ],
+    "tw": [
+      "在價格列旁保留項目符號",
+      "若在 `li` 加上 `display: flex` 後標記立刻消失，請檢查 `display` 的計算值。瀏覽器會為清單項目產生標記。將項目本身變成彈性容器就會失去這個顯示類型，即便 `list-style-type` 的計算值仍是 `disc`。",
+      "讓項目維持 `display: list-item`，在項目內多包一層來做彈性排版。使用 Master CSS 時，將 `flex` 移到這一層。若重設樣式也改了項目的顯示類型，可用 `list-item` 恢復。這樣價格就能靠另一端對齊，圓點仍留在名稱旁。"
+    ],
+    "cn": [
+      "在价格行旁保留项目符号",
+      "如果给 `li` 加上 `display: flex` 后标记立刻消失，请检查 `display` 的计算值。浏览器会为列表项生成标记。把列表项本身变成弹性容器就会失去这个显示类型，即使 `list-style-type` 的计算值仍是 `disc`。",
+      "让列表项保持 `display: list-item`，在列表项内多包一层来做弹性布局。使用 Master CSS 时，将 `flex` 移到这一层。如果重置样式也改了列表项的显示类型，可用 `list-item` 恢复。这样价格就能靠另一端对齐，圆点仍留在名称旁。"
+    ],
+    "ja": [
+      "価格を右に寄せても記号を残す",
+      "`li` に `display: flex` を加えた途端に記号が消えたら、`display` の計算値を調べます。ブラウザーはリスト項目に対してマーカーを作ります。項目自体をフレックスコンテナーにすると、`list-style-type` の計算値が `disc` のままでもリスト項目の表示型を失います。",
+      "項目は `display: list-item` のままにし、内部を囲む要素にフレックスレイアウトを使います。Master CSS では `flex` を内側に移します。リセットで項目の表示型も変わった場合は `list-item` で戻せます。価格を反対側に寄せても記号は品名の横に残ります。"
+    ],
+    "ko": [
+      "가격 행에 글머리 기호 남기기",
+      "`li`에 `display: flex`를 더하자마자 기호가 사라지면 `display`의 계산값을 확인합니다. 브라우저는 목록 항목에 마커를 생성합니다. 항목 자체를 플렉스 컨테이너로 바꾸면 `list-style-type`의 계산값이 `disc`인 채로도 목록 항목이라는 표시 유형을 잃습니다.",
+      "항목은 `display: list-item`으로 두고 안쪽을 감싸는 요소에 플렉스 레이아웃을 적용합니다. Master CSS에서는 `flex`를 이 안쪽 요소로 옮깁니다. 초기화 스타일로 항목의 표시 유형까지 달라졌다면 `list-item`으로 복원합니다. 이제 가격을 반대쪽 끝에 맞춰도 기호는 이름 옆에 남습니다."
+    ],
+    "th": [
+      "เก็บจุดนำหน้าไว้ในแถวราคา",
+      "ถ้าเครื่องหมายหายทันทีที่เพิ่ม `display: flex` ให้ `li` ให้ตรวจค่าที่คำนวณแล้วของ `display` เบราว์เซอร์สร้างเครื่องหมายให้กับข้อในรายการ เมื่อเปลี่ยนตัวข้อนั้นเป็นเฟล็กซ์คอนเทนเนอร์จะเสียชนิดการแสดงผลนี้แม้ `list-style-type` ยังคำนวณได้ `disc`",
+      "คง `display: list-item` ไว้ที่แต่ละข้อ แล้วใช้เฟล็กซ์กับองค์ประกอบครอบด้านใน ใน Master CSS ให้ย้าย `flex` ไปไว้ที่องค์ประกอบนั้น หากสไตล์รีเซ็ตเปลี่ยนชนิดการแสดงผลของข้อด้วย ให้คืนค่าด้วย `list-item` จึงจัดราคาให้ชิดอีกฝั่งได้โดยจุดยังอยู่ข้างชื่อ"
+    ],
+    "css": ".prices {\n  list-style: disc outside;\n  padding-inline-start: 1.75em;\n}\n\n.prices > li > div {\n  display: flex;\n  justify-content: space-between;\n  gap: 1em;\n}",
+    "html": "<ul class=\"prices\">\n  <li><div><span>Oats</span><span>$3</span></div></li>\n  <li><div><span>Honey</span><span>$5</span></div></li>\n</ul>",
+    "classes": "flex list-item",
+    "source": "https://www.w3.org/TR/css-lists-3/#declaring-a-list-item"
+  },
+  {
+    "id": "list-semantics",
+    "en": [
+      "Check a list without bullets",
+      "Keep ingredients in `ul` and steps in `ol` so their meaning survives a change in styling. In Safari, a list with `list-style: none` outside a `nav` can lose its list role in the accessibility tree.",
+      "Check a markerless list with a screen reader. Can you find it by navigating between lists and hear how many items it contains? If the role is missing, add `role=\"list\"` to the list element and check again. Keep any essential step number visible to readers who rely on it."
+    ],
+    "tw": [
+      "檢查沒有項目符號的清單",
+      "食材用 `ul`，步驟用 `ol`，變更樣式時仍能保留語意。在 Safari 中，若清單位於 `nav` 之外並設定 `list-style: none`，可能在無障礙樹中失去清單角色。",
+      "用螢幕閱讀器檢查沒有標記的清單。使用清單間導覽時找得到它嗎？聽得到總共有幾項嗎？若缺少角色，在清單元素上加上 `role=\"list\"` 後再試一次。若讀者需要依照步驟編號操作，請讓編號保持可見。"
+    ],
+    "cn": [
+      "检查没有项目符号的列表",
+      "食材用 `ul`，步骤用 `ol`，更改样式时仍能保留语义。在 Safari 中，如果列表位于 `nav` 之外并设置了 `list-style: none`，可能在无障碍树中失去列表角色。",
+      "用屏幕阅读器检查没有标记的列表。在列表之间导航时找得到它吗？听得到一共有几项吗？如果缺少角色，在列表元素上加上 `role=\"list\"` 后再试一次。如果读者需要按照步骤编号操作，请让编号保持可见。"
+    ],
+    "ja": [
+      "記号のないリストを確認する",
+      "材料には `ul`、手順には `ol` を使うと、スタイルを変えても意味が残ります。Safari では `nav` の外にあり `list-style: none` が指定されたリストがアクセシビリティツリー上でリストの役割を失う場合があります。",
+      "記号のないリストをスクリーンリーダーで確認します。リスト間の移動で見つかり、項目数が読み上げられるでしょうか。役割が消えていたらリスト要素に `role=\"list\"` を加えて再確認します。手順番号が操作に欠かせない場合は画面でも見えるようにします。"
+    ],
+    "ko": [
+      "글머리 기호 없는 목록 확인하기",
+      "재료에는 `ul`, 단계에는 `ol`을 사용해 스타일이 바뀌어도 의미를 유지합니다. Safari에서는 `nav` 밖에 있는 목록에 `list-style: none`을 지정하면 접근성 트리에서 목록 역할이 사라질 수 있습니다.",
+      "스크린 리더로 마커 없는 목록을 확인합니다. 목록 사이를 탐색할 때 찾을 수 있나요? 항목 수가 들리나요? 역할이 없다면 목록 요소에 `role=\"list\"`를 추가해 다시 확인합니다. 단계 번호를 보며 작업해야 하는 독자에게는 번호가 계속 보이도록 합니다."
+    ],
+    "th": [
+      "ตรวจรายการที่ไม่มีจุดนำหน้า",
+      "ใช้ `ul` สำหรับวัตถุดิบและ `ol` สำหรับขั้นตอนเพื่อคงความหมายเมื่อเปลี่ยนสไตล์ ใน Safari รายการที่อยู่นอก `nav` และใช้ `list-style: none` อาจสูญเสียบทบาทรายการในโครงสร้างการช่วยการเข้าถึง",
+      "ใช้โปรแกรมอ่านหน้าจอตรวจรายการที่ไม่มีเครื่องหมาย พบรายการนี้เมื่อนำทางระหว่างรายการหรือไม่ และได้ยินจำนวนข้อไหม หากบทบาทหายไป ให้เพิ่ม `role=\"list\"` ที่องค์ประกอบรายการแล้วตรวจอีกครั้ง หากผู้อ่านต้องอ้างอิงหมายเลขขั้นตอนก็ให้แสดงหมายเลขไว้"
+    ],
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/list-style#accessibility"
+  }
+]

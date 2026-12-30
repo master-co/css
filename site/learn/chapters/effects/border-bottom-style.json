@@ -1,0 +1,126 @@
+[
+  {
+    "id": "read-the-baseline",
+    "keys": [
+      "solid",
+      "dotted",
+      "dashed",
+      "none"
+    ],
+    "en": [
+      "Look below the descending letters",
+      "A continuous line runs across the full box beneath the letters. Adding spaces or inline padding can extend it beyond the ink.",
+      "A row of dots occupies the same 3px thickness as the solid line. The positions of the dots are independent of where g, y and p descend.",
+      "Dashes are longer than dots. Widen the phrase to see the pattern adjust to a new line length.",
+      "The line disappears. The 8px padding declared below the text remains, so the box still extends below the letters."
+    ],
+    "tw": [
+      "觀察字母下伸部下方",
+      "連續的線條橫跨字母下方的整個盒子。加上空格或行內方向的內距，線條就能延伸到字形之外。",
+      "一排圓點和實線同樣占 3px 厚度。圓點的位置與 g、y、p 往下延伸的位置無關。",
+      "短橫線比圓點長。把片語加長，觀察圖案如何配合新的線條長度調整。",
+      "線條消失。文字下方設定的 8px 內距仍在，所以盒子還會向下延伸。"
+    ],
+    "cn": [
+      "观察字母下伸部下方",
+      "连续的线条横跨字母下方的整个盒子。加上空格或行内方向的内边距，线条就能延伸到字形之外。",
+      "一排圆点和实线同样占 3px 厚度。圆点的位置与 g、y、p 向下延伸的位置无关。",
+      "短横线比圆点长。把短语加长，观察图案如何配合新的线条长度调整。",
+      "线条消失。文字下方设置的 8px 内边距仍在，所以盒子还会向下延伸。"
+    ],
+    "ja": [
+      "ベースラインを下回る文字の下を見る",
+      "文字の下でボックスの幅いっぱいに線が続きます。空白やインライン方向のパディングを加えると字形の外にも線が伸びます。",
+      "点の列も実線と同じく 3px の太さです。点の位置は g、y、p の下に伸びた部分の位置とは無関係です。",
+      "点よりも長い線の並びです。語句を長くして新しい長さに模様がどう合わせられるか観察します。",
+      "線が消えます。文字の下に指定した 8px のパディングは残るので、ボックスは文字よりも下に伸びています。"
+    ],
+    "ko": [
+      "기준선 아래로 내려온 글자 살펴보기",
+      "글자 아래 상자 너비 전체에 선이 이어집니다. 공백이나 인라인 방향 패딩을 더하면 글자 모양 밖까지 선이 뻗습니다.",
+      "점들이 실선과 같은 3px 두께를 차지합니다. 점의 위치는 g, y, p가 아래로 내려온 위치와 관계없습니다.",
+      "점보다 긴 획들이 이어집니다. 구절을 늘려 새 길이에 맞춰 무늬가 달라지는지 보세요.",
+      "선이 사라집니다. 글자 밑에 지정한 8px 패딩이 남아 상자가 여전히 글자 아래까지 이어집니다."
+    ],
+    "th": [
+      "สังเกตใต้ส่วนที่ยื่นต่ำกว่าเส้นฐาน",
+      "เส้นต่อเนื่องพาดเต็มความกว้างกล่องใต้ตัวอักษร การเพิ่มช่องว่างหรือระยะห่างด้านในตามแนวอินไลน์ทำให้เส้นยื่นเลยรูปตัวอักษรได้",
+      "แถวจุดใช้ความหนา 3px เท่ากับเส้นทึบ ตำแหน่งจุดไม่ขึ้นกับตำแหน่งที่หาง g, y และ p ยื่นลงมา",
+      "ขีดประยาวกว่าจุด ลองเพิ่มความยาววลีเพื่อดูรูปแบบปรับตามความยาวเส้นใหม่",
+      "เส้นหายไป แต่ระยะห่างด้านใน 8px ที่กำหนดใต้ข้อความยังคงอยู่ กล่องจึงยังยื่นต่ำกว่าตัวอักษร"
+    ]
+  },
+  {
+    "id": "leave-room-below",
+    "en": [
+      "Protect the next line of text",
+      "On an ordinary inline span in horizontal writing, vertical padding and borders can paint beyond the line box. The live example adds 8px of padding and a 3px line below the span. That is 11px of decoration that may reach into the next line.",
+      "The narrow paragraph below reduces that to 5px with 3px of padding and a 2px line. If the dots touch the next line, reduce the padding or increase the paragraph’s `line-height`. Switching from `dotted` to `solid` alone does not add breathing room."
+    ],
+    "tw": [
+      "替下一行文字留空間",
+      "水平書寫的一般行內元素，上下內距與框線可能畫到行盒之外。上方互動範例在元素下方加了 8px 內距和 3px 的線。這 11px 的裝飾範圍可能會伸到下一行。",
+      "下方窄段落改用 3px 內距和 2px 點線，合計只占 5px。如果圓點碰到下一行，就減少內距或提高段落的 `line-height`。只把 `dotted` 改成 `solid` 並不會增加間隔。"
+    ],
+    "cn": [
+      "给下一行文字留出空间",
+      "水平书写的普通行内元素，上下内边距和边框可能绘制到行框之外。上方互动示例在元素下方加了 8px 内边距和 3px 的线。这 11px 的装饰范围可能会伸到下一行。",
+      "下方窄段落改用 3px 内边距和 2px 点线，合计只占 5px。如果圆点碰到下一行，就减少内边距或增加段落的 `line-height`。只把 `dotted` 改成 `solid` 并不会增加间隔。"
+    ],
+    "ja": [
+      "次の行に余裕を持たせる",
+      "横書きの通常のインライン要素では上下のパディングと境界線が行ボックスを越えて描画されることがあります。冒頭の実例では下に 8px のパディングと 3px の線を付けています。この 11px 分が次の行にかかる可能性があります。",
+      "下の幅の狭い段落ではパディングを 3px、点線を 2px にして合計 5px に抑えています。点が次の行に触れるなら、パディングを減らすか段落の `line-height` を増やします。`dotted` を `solid` に変えるだけでは間隔は増えません。"
+    ],
+    "ko": [
+      "다음 줄 공간 확보하기",
+      "가로쓰기의 일반 인라인 요소는 세로 패딩과 테두리가 줄 상자 밖에 그려질 수 있습니다. 위의 실습 예제에서는 아래 패딩 8px과 선 3px을 더했습니다. 이 11px의 장식이 다음 줄까지 내려올 수 있습니다.",
+      "아래 좁은 문단에서는 패딩 3px과 점선 2px로 합계가 5px이 됩니다. 점이 다음 줄과 닿으면 패딩을 줄이거나 문단의 `line-height`를 늘리세요. `dotted`를 `solid`로 바꾸기만 해서는 간격이 늘어나지 않습니다."
+    ],
+    "th": [
+      "เผื่อพื้นที่ให้ข้อความบรรทัดถัดไป",
+      "ในองค์ประกอบอินไลน์ปกติที่เขียนแนวนอน ระยะห่างด้านในแนวตั้งและเส้นขอบอาจวาดเกินกล่องบรรทัด ตัวอย่างที่ลองปรับค่าได้ด้านบนเพิ่มระยะห่างด้านในส่วนล่าง 8px กับเส้น 3px รวม 11px ที่อาจล้ำไปถึงบรรทัดถัดไป",
+      "ย่อหน้าแคบด้านล่างใช้ระยะห่างด้านใน 3px กับเส้นจุด 2px รวมเพียง 5px หากจุดชนบรรทัดถัดไป ให้ลดระยะห่างด้านในหรือเพิ่ม `line-height` ของย่อหน้า การเปลี่ยนจาก `dotted` เป็น `solid` อย่างเดียวไม่ได้เพิ่มช่องว่าง"
+    ],
+    "css": ".measure {\n  max-width: 14ch;\n  font: 1.25rem/2 serif;\n}\n\n.measure span {\n  padding-bottom: 3px;\n  border-bottom: 2px dotted currentColor;\n}",
+    "html": "<p class=\"measure\">ABC <span>gyp</span> ABC XYZ UVW</p>",
+    "source": "https://www.w3.org/TR/CSS22/visudet.html#line-height"
+  },
+  {
+    "id": "wrapped-headline",
+    "en": [
+      "Draw one rule below a wrapped headline",
+      "This title wraps after `roof` in a 16ch column. The inline span splits into two fragments. Each has a bottom edge, so a short second line appears under `gardens`. Switching from `solid` to `dotted` changes the pattern on both fragments.",
+      "Set `display: block` on `.title` to draw just one line across the full 16ch below the whole heading. The words still wrap. For the same single dotted line with Master CSS, remove the `border-bottom-style` declaration and add `block bb-dotted` to the span. Keep the width and color rules."
+    ],
+    "tw": [
+      "在換行標題下只畫一條線",
+      "標題在 16ch 寬的欄位中會於 `roof` 之後換行。行內 span 分成兩個片段，各自都有下邊框，所以 `gardens` 下方會出現第二條較短的線。從 `solid` 換成 `dotted`，兩個片段的線型都會改變。",
+      "在 `.title` 設定 `display: block`，整個標題下方就只剩一條橫跨 16ch 的線，文字仍然會換行。若要用 Master CSS 畫出同樣的一條點線，請移除 `border-bottom-style` 宣告，在 span 加上 `block bb-dotted`，保留寬度和顏色規則。"
+    ],
+    "cn": [
+      "在换行标题下只画一条线",
+      "标题在 16ch 宽的栏中会在 `roof` 之后换行。行内 span 分成两个片段，各自都有下边框，所以 `gardens` 下方会出现第二条较短的线。从 `solid` 换成 `dotted`，两个片段的线型都会改变。",
+      "在 `.title` 上设置 `display: block`，整个标题下方就只剩一条横跨 16ch 的线，文字仍然会换行。要用 Master CSS 画出同样的一条点线，请移除 `border-bottom-style` 声明，在 span 上添加 `block bb-dotted`，保留宽度和颜色规则。"
+    ],
+    "ja": [
+      "折り返した見出しの下に線を 1 本引く",
+      "幅 16ch の段では見出しが `roof` の後で折り返されます。インラインの span は 2 つに分かれ、どちらにも下辺があるので `gardens` の下に短い 2 本目の線が現れます。`solid` から `dotted` に変えると両方の線種が変わります。",
+      "`.title` に `display: block` を指定すると、見出し全体の下に幅 16ch いっぱいの線が 1 本だけ引かれます。テキストは引き続き折り返されます。Master CSS で同じ点線を 1 本引くには、`border-bottom-style` の宣言を外して span に `block bb-dotted` を付けます。幅と色のルールは残します。"
+    ],
+    "ko": [
+      "두 줄 제목 아래에 선 하나만 긋기",
+      "열 너비가 16ch이면 제목이 `roof` 뒤에서 다음 줄로 넘어갑니다. 인라인 span이 두 조각으로 나뉘고 각각 아래쪽 변이 있어 `gardens` 아래에 더 짧은 두 번째 선이 생깁니다. `solid`를 `dotted`로 바꾸면 두 조각의 선 모양이 모두 바뀝니다.",
+      "`.title`에 `display: block`을 설정하면 제목 전체 아래에 너비 16ch를 가로지르는 선 하나만 생깁니다. 글은 여전히 두 줄입니다. Master CSS로 같은 점선을 하나만 그리려면 `border-bottom-style` 선언을 제거하고 span에 `block bb-dotted`를 추가하세요. 너비와 색 규칙은 유지합니다."
+    ],
+    "th": [
+      "ขีดเส้นเดียวใต้หัวเรื่องที่ขึ้นบรรทัดใหม่",
+      "ในคอลัมน์กว้าง 16ch หัวเรื่องจะขึ้นบรรทัดใหม่หลัง `roof` โดย span แบบอินไลน์แยกเป็นสองส่วน แต่ละส่วนมีขอบล่างของตัวเอง จึงเห็นเส้นที่สองสั้นกว่าอยู่ใต้ `gardens` เมื่อเปลี่ยน `solid` เป็น `dotted` ลายเส้นของทั้งสองส่วนจะเปลี่ยนตาม",
+      "กำหนด `display: block` ให้ `.title` เพื่อขีดเพียงเส้นเดียวกว้างเต็ม 16ch ใต้หัวเรื่องทั้งหมด ข้อความยังขึ้นบรรทัดใหม่เหมือนเดิม หากต้องการเส้นจุดเส้นเดียวแบบนี้ใน Master CSS ให้เอาการประกาศ `border-bottom-style` ออกแล้วเพิ่ม `block bb-dotted` ที่ span โดยเก็บกฎความกว้างและสีไว้"
+    ],
+    "css": ".issue {\n  width: 16ch;\n  margin: 0;\n  font: 20px/2 monospace;\n}\n.title {\n  border-bottom-width: 3px;\n  border-bottom-style: solid;\n  border-bottom-color: #165686;\n}",
+    "html": "<h2 class=\"issue\">\n  <span class=\"title\">A guide to roof gardens</span>\n</h2>",
+    "classes": "block bb-dotted",
+    "source": "https://www.w3.org/TR/CSS22/visuren.html#inline-formatting"
+  }
+]

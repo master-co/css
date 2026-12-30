@@ -1,0 +1,115 @@
+[
+  {
+    "id": "locate-the-outer-edge",
+    "keys": [
+      "0",
+      "12px",
+      "1"
+    ],
+    "en": [
+      "Locate the outer edge",
+      "Start painting at the outer border edge. In this panel the 6px strip lies entirely over the ordinary border area.",
+      "Move the outer edge 12px away from the panel. The strip is still only 6px thick, so 6px of the margin shows through as a gap.",
+      "Extend each edge by its own border width. Here that is 6px, just enough for the inner edge of the strip to touch the panel. A thicker bottom border would push that side farther out."
+    ],
+    "tw": [
+      "找出圖框的外緣",
+      "從框線外緣開始繪製。範例的 6px 色帶完全落在一般框線的區域內。",
+      "把圖框外緣往外移 12px。色帶仍只有 6px 寬，因此中間露出 6px 的外距，形成空隙。",
+      "各邊往外延伸一個自身的框線寬度。這裡是 6px，剛好讓色帶內緣碰到面板。下框線若更厚，下方就會延伸得更遠。"
+    ],
+    "cn": [
+      "找出图框的外缘",
+      "从边框外缘开始绘制。示例的 6px 色带完全落在普通边框的区域内。",
+      "把图框外缘向外移 12px。色带仍然只有 6px 宽，因此中间露出 6px 的外边距，形成空隙。",
+      "各边向外延伸一个自身的边框宽度。这里是 6px，刚好让色带内缘碰到面板。下边框如果更厚，下方就会延伸得更远。"
+    ],
+    "ja": [
+      "画像の外端を見つける",
+      "境界線の外端から描き始めます。例では 6px の帯がすべて通常の境界線の領域に収まります。",
+      "画像の外端をパネルから 12px 外に移します。帯の太さは 6px のままなので、間にマージンが 6px 分見えます。",
+      "各辺でその境界線の太さだけ外へ広げます。ここでは 6px なので、帯の内端がちょうどパネルに接します。下辺がもっと太ければ、その辺だけさらに外へ広がります。"
+    ],
+    "ko": [
+      "이미지 바깥쪽 경계 찾기",
+      "테두리의 바깥쪽 경계부터 그립니다. 예제의 6px 띠가 일반 테두리 영역 안에 모두 들어갑니다.",
+      "그림의 바깥쪽 경계를 패널에서 12px 밖으로 옮깁니다. 띠 두께는 여전히 6px이므로 그 사이로 바깥 여백이 6px만큼 보입니다.",
+      "각 변의 테두리 너비만큼 바깥으로 늘립니다. 여기서는 6px이라 띠 안쪽이 패널과 꼭 맞닿습니다. 아래쪽 테두리가 더 두꺼우면 그쪽이 더 멀리 나갑니다."
+    ],
+    "th": [
+      "หาขอบนอกของภาพ",
+      "เริ่มวาดจากขอบนอกของเส้นขอบปกติ ในตัวอย่าง แถบหนา 6px อยู่ในพื้นที่เส้นขอบเดิมทั้งหมด",
+      "เลื่อนขอบนอกให้ห่างจากแผง 12px แถบยังหนาเพียง 6px จึงเห็นระยะขอบนอกเป็นช่องว่างกว้าง 6px",
+      "ยื่นออกไปด้านละหนึ่งเท่าของความกว้างเส้นขอบด้านนั้น ในตัวอย่างคือ 6px ขอบในของแถบจึงแตะแผงพอดี ถ้าเส้นขอบล่างหนากว่าด้านอื่น ด้านล่างจะยื่นไกลกว่า"
+    ]
+  },
+  {
+    "id": "make-room-for-flourishes",
+    "en": [
+      "Allow for ornaments outside the panel",
+      "To extend only the upper and lower flourishes, use `border-image-outset: 8px 0`. The first length handles top and bottom, the second left and right. Negative lengths and percentages are invalid. To bring the frame farther inside, increase `border-image-width` instead.",
+      "The extra paint creates no scrollable space. Two panels with 8px extensions toward each other need a gap of at least 16px to keep their images from overlapping. If one image disappears at the end of a scrolling list, add padding inside the scroll container and inspect the last panel again."
+    ],
+    "tw": [
+      "為面板外的裝飾留空間",
+      "要只讓上下的裝飾伸出去，使用 `border-image-outset: 8px 0`。第一個長度控制上下，第二個控制左右。負長度與百分比都無效。若要讓框線往內延伸，請調大 `border-image-width`。",
+      "額外畫出的部分不會增加捲動範圍。兩個面板面對面的邊若各伸出 8px，間距至少要 16px 才不會讓圖案重疊。如果捲動清單尾端的裝飾被裁掉，請在捲動容器內增加內距，再檢查最後一個面板。"
+    ],
+    "cn": [
+      "为面板外的装饰留出空间",
+      "要只让上下的装饰伸出去，使用 `border-image-outset: 8px 0`。第一个长度控制上下，第二个控制左右。负长度和百分比都无效。如果想让边框向内延伸，请调大 `border-image-width`。",
+      "额外绘制的部分不会增加滚动范围。两个面板相对的边如果各伸出 8px，间距至少要 16px 才不会让图案重叠。如果滚动列表末尾的装饰被裁掉，请在滚动容器内增加内边距，再检查最后一个面板。"
+    ],
+    "ja": [
+      "パネルからはみ出す飾りの余白",
+      "上下の飾りだけを外に出すには `border-image-outset: 8px 0` を使います。最初の長さは上下、次の長さは左右です。負の長さやパーセント値は無効です。内側へ広げるときは `border-image-width` を大きくします。",
+      "はみ出した描画はスクロール範囲を広げません。パネルが向かい合う側にそれぞれ 8px 出ているなら、重なりを避けるには少なくとも 16px の間隔が必要です。スクロールするリストの末尾で飾りが欠けるときは、スクロールコンテナーの内側に余白を足して最後のパネルを確認します。"
+    ],
+    "ko": [
+      "패널 밖으로 나온 장식에 여유 두기",
+      "위아래 장식만 바깥으로 내밀려면 `border-image-outset: 8px 0`을 사용하세요. 첫 번째 길이는 위아래, 두 번째는 양옆에 적용됩니다. 음수 길이와 백분율은 쓸 수 없습니다. 테두리를 안으로 더 그리려면 `border-image-width`를 늘립니다.",
+      "바깥으로 그린 부분은 스크롤 범위를 늘리지 않습니다. 두 패널이 마주 보는 쪽으로 각각 8px씩 뻗으면 이미지가 겹치지 않도록 간격을 최소 16px 두어야 합니다. 스크롤 목록 끝에서 장식이 잘릴 때는 스크롤 컨테이너 안쪽에 여백을 추가한 뒤 마지막 패널을 다시 확인하세요."
+    ],
+    "th": [
+      "เผื่อพื้นที่ให้ลายที่ยื่นออกจากแผง",
+      "ถ้าต้องการให้ลายยื่นเฉพาะด้านบนและล่าง ใช้ `border-image-outset: 8px 0` ค่าความยาวแรกควบคุมด้านบนล่าง ค่าที่สองควบคุมซ้ายขวา ใช้ความยาวติดลบหรือเปอร์เซ็นต์ไม่ได้ หากต้องการให้กรอบล้ำเข้าด้านในมากขึ้น ให้เพิ่ม `border-image-width`",
+      "พื้นที่ที่วาดเกินออกมาไม่เพิ่มระยะเลื่อน ถ้าขอบที่หันเข้าหากันของสองแผงยื่นด้านละ 8px ต้องเว้นช่องอย่างน้อย 16px เพื่อไม่ให้ภาพทับกัน หากลายถูกตัดท้ายรายการที่เลื่อนได้ ให้เพิ่มระยะห่างด้านในของกล่องเลื่อนแล้วตรวจแผงสุดท้ายอีกครั้ง"
+    ]
+  },
+  {
+    "id": "keep-voucher-padding",
+    "en": [
+      "Thicken a frame without covering the padding",
+      "The voucher reserves 4px for a border. Both unitless numbers use that 4px as their base. With `border-image-width: 2` the gradient covers 8px. An outset of `1` puts 4px outside the box, leaving the other 4px exactly over the border. The pale green padding stays visible.",
+      "Change only the image width to `3`. The 12px strip now covers 4px of the padding. Set `border-image-outset: 2` to move 8px outside and recover the full green area. Inspect the voucher’s box in developer tools. Its size stays the same through both edits."
+    ],
+    "tw": [
+      "加粗框線又不遮住內距",
+      "這張優惠券為邊框預留了 4px。兩個無單位的數字都以這 4px 為基準。`border-image-width: 2` 讓漸層寬達 8px。外擴量設為 `1`，就有 4px 在盒子外，另外 4px 剛好蓋住邊框。淺綠色的內距區域仍完整可見。",
+      "只把影像寬度改為 `3`。現在 12px 的色帶會蓋住 4px 的內距。改用 `border-image-outset: 2` 讓色帶向外伸出 8px，整片綠色又會露出來。在開發者工具檢查優惠券的盒子，兩次調整都沒有改變尺寸。"
+    ],
+    "cn": [
+      "加粗边框又不遮住内边距",
+      "这张优惠券为边框预留了 4px。两个无单位的数字都以这 4px 为基准。`border-image-width: 2` 让渐变宽达 8px。外扩量设为 `1`，就有 4px 在盒子外，另外 4px 刚好盖住边框。浅绿色的内边距区域仍完整可见。",
+      "只把图像宽度改为 `3`。现在 12px 的色带会盖住 4px 的内边距。改用 `border-image-outset: 2` 让色带向外伸出 8px，整片绿色又会露出来。在开发者工具中检查优惠券的盒子，两次调整都没有改变尺寸。"
+    ],
+    "ja": [
+      "パディングを隠さずに枠を太くする",
+      "クーポンのボーダーは 4px です。単位のない 2 つの数値はどちらもこの 4px が基準です。`border-image-width: 2` でグラデーションの幅は 8px になります。外に出す量を `1` にすると、4px がボックスの外に出て、残りの 4px がちょうどボーダーに重なります。薄緑のパディングはすべて見えます。",
+      "画像の幅だけを `3` に変えます。幅 12px の帯がパディングを 4px 覆います。`border-image-outset: 2` で 8px を外に出すと緑の領域がすべて見えるようになります。開発者ツールでクーポンのボックスを確認してください。どちらの変更でもサイズは変わりません。"
+    ],
+    "ko": [
+      "안쪽 여백을 가리지 않고 테두리 굵게 만들기",
+      "쿠폰에서 테두리에 배정한 너비는 4px입니다. 단위 없는 두 숫자 모두 이 4px을 기준으로 합니다. `border-image-width: 2`로 그라데이션 너비를 8px로 만듭니다. 바깥으로 내미는 값을 `1`로 정하면 4px은 상자 밖으로 나가고 나머지 4px은 테두리에 딱 맞게 겹칩니다. 연두색 안쪽 여백은 그대로 보입니다.",
+      "이미지 너비만 `3`으로 바꿔 보세요. 이제 12px 너비의 띠가 안쪽 여백을 4px 가립니다. `border-image-outset: 2`로 8px을 밖에 내밀면 녹색 영역이 전부 다시 보입니다. 개발자 도구에서 쿠폰 상자를 확인하세요. 두 번 바꿔도 크기는 그대로입니다."
+    ],
+    "th": [
+      "เพิ่มความหนากรอบโดยไม่บังระยะห่างด้านใน",
+      "คูปองนี้เว้นที่ให้เส้นขอบ 4px ตัวเลขที่ไม่มีหน่วยทั้งสองค่าใช้ 4px นี้เป็นฐาน เมื่อกำหนด `border-image-width: 2` แถบไล่สีจะกว้าง 8px หากตั้งระยะยื่นเป็น `1` แถบจะอยู่นอกกล่อง 4px ส่วนอีก 4px ทับเส้นขอบพอดี จึงยังเห็นพื้นที่สีเขียวอ่อนด้านในทั้งหมด",
+      "ลองเปลี่ยนเฉพาะความกว้างภาพเป็น `3` แถบกว้าง 12px จะบังพื้นที่ด้านใน 4px จากนั้นใช้ `border-image-outset: 2` ให้แถบยื่นออกไป 8px พื้นที่สีเขียวจะกลับมาให้เห็นเต็มอีกครั้ง ตรวจกล่องคูปองในเครื่องมือสำหรับนักพัฒนา ขนาดกล่องเท่าเดิมทั้งสองครั้ง"
+    ],
+    "css": ".voucher {\n  width: fit-content;\n  margin: 16px;\n  padding: 10px 18px;\n  background: #e4f7eb padding-box;\n  color: #133523;\n  border: 4px solid #105a46;\n  border-image-source: linear-gradient(90deg, #105a46, #285494);\n  border-image-slice: 1;\n  border-image-width: 2;\n  border-image-outset: 1;\n}",
+    "html": "<div class=\"voucher\">Voucher <code>JULY</code></div>",
+    "source": "https://www.w3.org/TR/css-backgrounds-3/#border-image-width"
+  }
+]

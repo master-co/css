@@ -1,0 +1,104 @@
+[
+  {
+    "id": "line-endings",
+    "en": [
+      "Compare the words at each break",
+      "At the full `25ch` width, look at the words `for a` in the sample. With ordinary wrapping they can fit on the first line, leaving `better grid` on its own. With `(text-wrap:balance)` on the heading, those words can move down and leave the first line ending in `step`.",
+      "The browser compares the spare space at the ends of lines and tries other permitted breaks. It has little to do if the heading already fits on one line. CSS Text requires the same number of lines for a heading that takes five lines or fewer with ordinary wrapping. Where each line ends still depends on the font and browser. The lines can have different character counts."
+    ],
+    "tw": [
+      "比較換行處的字詞",
+      "標題寬度達到 `25ch` 時，觀察範例中的 `for a`。一般折行時，這兩個單字還能放在第一行，第二行只剩 `better grid`。標題套用 `(text-wrap:balance)` 後，這兩個單字可能移到下一行，讓第一行停在 `step`。",
+      "瀏覽器會比較各行末端的剩餘空間，嘗試其他允許的換行位置。標題原本就只占一行時，幾乎沒有調整空間。若標題一般換行後不超過五行，CSS Text 規範要求平衡後的行數維持不變。實際斷點取決於字型和瀏覽器，每行字數仍可不同。"
+    ],
+    "cn": [
+      "比较换行处的字词",
+      "标题宽度达到 `25ch` 时，观察示例中的 `for a`。普通换行时，这两个词还能放在第一行，第二行只剩 `better grid`。标题应用 `(text-wrap:balance)` 后，这两个词可能移到下一行，让第一行停在 `step`。",
+      "浏览器会比较各行末尾的剩余空间，尝试其他允许的换行位置。标题本来就只占一行时，几乎没有调整空间。若标题普通换行后不超过五行，CSS Text 规范要求平衡后的行数保持不变。实际断点取决于字体和浏览器，每行字数仍可不同。"
+    ],
+    "ja": [
+      "改行位置の語を見比べる",
+      "幅が `25ch` ある状態で例の `for a` に注目します。通常の折り返しではこの 2 語が 1 行目に入り、2 行目には `better grid` だけが残ります。見出しに `(text-wrap:balance)` を付けると 2 語が次の行に移り、1 行目が `step` で終わることがあります。",
+      "ブラウザーは各行末の余白を比べ、別の改行可能な位置を試します。見出しが 1 行に収まるならほとんど調整の余地はありません。通常の折り返しで 5 行以下の見出しは、CSS Text 仕様により調整後も行数を変えないことになっています。どこで折り返すかはフォントやブラウザーによって変わり、各行の文字数は異なっても構いません。"
+    ],
+    "ko": [
+      "줄이 바뀌는 단어 비교하기",
+      "너비가 `25ch`일 때 예시의 `for a`를 살핍니다. 보통 줄바꿈에서는 두 단어가 첫 줄에 들어가고 `better grid`만 둘째 줄에 남습니다. 제목에 `(text-wrap:balance)`를 붙이면 두 단어가 아래로 이동해 첫 줄이 `step`에서 끝날 수 있습니다.",
+      "브라우저는 각 줄 끝에 남은 공간을 비교하며 허용된 다른 줄바꿈 위치를 시도합니다. 제목이 이미 한 줄에 들어가면 조절할 여지가 거의 없습니다. CSS Text 명세에 따르면 일반적인 줄바꿈에서 다섯 줄 이하인 제목은 균형을 맞춘 뒤에도 줄 수가 같아야 합니다. 줄바꿈 위치는 글꼴과 브라우저에 따라 다르며 글자 수가 같을 필요는 없습니다."
+    ],
+    "th": [
+      "เทียบคำตรงจุดตัดบรรทัด",
+      "เมื่อกว้างเต็ม `25ch` ให้ดูคำว่า `for a` ในตัวอย่าง เมื่อตัดบรรทัดตามปกติ สองคำนี้อยู่บรรทัดแรกได้ เหลือเพียง `better grid` อยู่บรรทัดถัดไป เมื่อใส่ `(text-wrap:balance)` ที่หัวเรื่อง สองคำนั้นอาจย้ายลง ทำให้บรรทัดแรกจบที่ `step`",
+      "เบราว์เซอร์เปรียบเทียบพื้นที่ว่างท้ายบรรทัดและลองจุดตัดอื่นที่อนุญาต ถ้าหัวเรื่องอยู่ในบรรทัดเดียวได้แล้วก็แทบไม่มีอะไรให้ปรับ ข้อกำหนด CSS Text ระบุว่าหากหัวเรื่องขึ้นบรรทัดตามปกติไม่เกินห้าบรรทัด หลังปรับสมดุลแล้วจำนวนบรรทัดต้องเท่าเดิม จุดตัดจริงขึ้นอยู่กับฟอนต์และเบราว์เซอร์ จำนวนตัวอักษรแต่ละบรรทัดไม่จำเป็นต้องเท่ากัน"
+    ],
+    "source": "https://drafts.csswg.org/css-text-4/#propdef-text-wrap-style"
+  },
+  {
+    "id": "box-vs-text",
+    "en": [
+      "Center the box and the lines separately",
+      "For an event title, limit the measure and center the heading box with automatic inline margins. Use `text-align: center` to center the words inside it. The background shows how wide the box stays when the text balances.",
+      "Toggle the wrapping declaration in developer tools. If the text looks centered but a bottom border or background still stretches too far, adjust the maximum inline size. Balancing leaves that size in place."
+    ],
+    "tw": [
+      "分別置中標題盒和文字",
+      "活動標題可以限制行寬，再用行內方向的自動外距將標題盒置中。`text-align: center` 負責把裡面的文字置中。背景能顯示文字平衡後盒子仍有多寬。",
+      "在開發者工具切換折行宣告。若文字已置中，下邊框或背景仍延伸太遠，就調整行內尺寸上限。平衡折行會保留這個尺寸。"
+    ],
+    "cn": [
+      "分别居中标题盒和文字",
+      "活动标题可以限制行宽，再用行内方向的自动外边距将标题盒居中。`text-align: center` 负责把里面的文字居中。背景能显示文字平衡后盒子仍有多宽。",
+      "在开发者工具中切换换行声明。若文字已居中，下边框或背景仍延伸太远，就调整行内尺寸上限。平衡换行会保留这个尺寸。"
+    ],
+    "ja": [
+      "ボックスと各行を別々に中央に置く",
+      "イベント名は行の長さを制限し、インライン方向の自動マージンで見出しのボックスを中央に配置します。`text-align: center` は内側の文字を中央に寄せます。背景を見ると折り返しを均した後のボックスの幅が分かります。",
+      "開発者ツールで折り返しの宣言を切り替えます。文字は中央にあっても下辺の線や背景が長すぎるなら最大インラインサイズを調整します。改行位置を均してもこのサイズは変わりません。"
+    ],
+    "ko": [
+      "상자와 줄을 따로 가운데 맞추기",
+      "행사 제목은 줄 길이를 제한하고 인라인 방향의 자동 마진으로 제목 상자를 가운데 놓습니다. `text-align: center`는 그 안에서 글자를 가운데 맞춥니다. 배경을 보면 줄을 고르게 나눈 뒤에도 상자가 유지하는 너비를 알 수 있습니다.",
+      "개발자 도구에서 줄바꿈 선언을 켰다 끕니다. 글자는 가운데 놓였지만 아래쪽 테두리나 배경이 너무 길다면 최대 인라인 크기를 조절합니다. 줄 균형을 맞춰도 이 크기는 그대로입니다."
+    ],
+    "th": [
+      "จัดกึ่งกลางกล่องและบรรทัดแยกกัน",
+      "สำหรับชื่องาน ให้จำกัดความยาวบรรทัดและจัดกล่องหัวเรื่องไว้ตรงกลางด้วยระยะขอบนอกอัตโนมัติแนวอินไลน์ ใช้ `text-align: center` จัดคำให้อยู่กึ่งกลางภายใน พื้นหลังแสดงว่ากล่องยังคงกว้างแค่ไหนหลังปรับสมดุลข้อความ",
+      "ลองเปิดปิดการประกาศการตัดบรรทัดในเครื่องมือสำหรับนักพัฒนา ถ้าข้อความอยู่ตรงกลางแล้วแต่เส้นขอบล่างหรือพื้นหลังยังยาวไป ให้ปรับขนาดสูงสุดแนวอินไลน์ การปรับสมดุลบรรทัดคงขนาดนั้นไว้"
+    ],
+    "css": ".event-title {\n  max-inline-size: 24ch;\n  margin-inline: auto;\n  text-align: center;\n  text-wrap: balance;\n  line-height: 1.2;\n  background: #dbeafe;\n  color: #173456;\n}",
+    "html": "<h2 lang=\"en\" class=\"event-title\">\n  A summer of outdoor music in the park\n</h2>"
+  },
+  {
+    "id": "hard-breaks",
+    "en": [
+      "Find the break CSS cannot move",
+      "Look for a `br` left by an editor. It forces a new line and splits the heading into groups that balance separately. Remove the break when it was inserted only for a particular screen width. Keep it when the author needs a deliberate division.",
+      "Inspect the computed `text-wrap-mode` too. Setting only `text-wrap-style: balance` cannot enable wrapping if the mode is `nowrap`. A later `white-space` shorthand can also change the mode. Test the widest translation after the final font loads."
+    ],
+    "tw": [
+      "找出 CSS 移不動的斷點",
+      "找找編輯器留下的 `br`。它會強制換行，把標題拆成分開平衡的群組。若只為某個螢幕寬度插入，就移除該斷點。若是作者刻意要分段，就保留。",
+      "也要檢查 `text-wrap-mode` 的計算值。模式為 `nowrap` 時，單設 `text-wrap-style: balance` 無法啟用折行。後面的 `white-space` 簡寫也可能改變模式。等最終字型載入後，再試最寬的譯文。"
+    ],
+    "cn": [
+      "找出 CSS 移不动的断点",
+      "找找编辑器留下的 `br`。它会强制换行，把标题拆成分别平衡的组。若只为某个屏幕宽度插入，就移除该断点。若是作者刻意要分段，就保留。",
+      "也要检查 `text-wrap-mode` 的计算值。模式为 `nowrap` 时，单设 `text-wrap-style: balance` 无法开启换行。后面的 `white-space` 简写也可能改变模式。等最终字体加载后，再试最宽的译文。"
+    ],
+    "ja": [
+      "CSS で動かせない改行を探す",
+      "エディターが残した `br` を探します。強制改行で見出しが分かれ、前後で別々に均されます。特定の画面幅のためだけに入れた改行なら削除し、書き手が意図的に区切った場合は残します。",
+      "`text-wrap-mode` の計算値も確認します。モードが `nowrap` なら `text-wrap-style: balance` だけでは折り返しを有効にできません。後に書いた一括指定の `white-space` がモードを変えることもあります。最終的なフォントが読み込まれたら最も幅の広い訳文を試します。"
+    ],
+    "ko": [
+      "CSS가 움직일 수 없는 줄바꿈 찾기",
+      "편집기가 남긴 `br`을 찾습니다. 강제 줄바꿈이 있으면 그 앞뒤의 줄은 따로 균형을 맞춥니다. 특정 화면 너비에 맞추기 위해 넣은 줄바꿈은 지우고 작성자가 구분을 의도했다면 남깁니다.",
+      "`text-wrap-mode`의 계산값도 확인합니다. 모드가 `nowrap`이면 `text-wrap-style: balance`만으로 줄바꿈을 켤 수 없습니다. 뒤에 오는 `white-space` 단축 속성도 모드를 바꿀 수 있습니다. 최종 글꼴을 불러온 뒤 가장 넓은 번역을 시험합니다."
+    ],
+    "th": [
+      "หาจุดขึ้นบรรทัดที่ CSS ย้ายไม่ได้",
+      "ตรวจว่ามี `br` จากเครื่องมือแก้ไขหรือไม่ คำสั่งนี้บังคับขึ้นบรรทัดและแบ่งหัวเรื่องเป็นกลุ่มที่ปรับสมดุลแยกกัน เอาออกหากใส่ไว้เพื่อความกว้างหน้าจอขนาดเดียว เก็บไว้หากผู้เขียนตั้งใจแยกส่วน",
+      "ตรวจค่าที่คำนวณของ `text-wrap-mode` ด้วย ถ้าโหมดเป็น `nowrap` การตั้ง `text-wrap-style: balance` อย่างเดียวจะไม่เปิดการตัดบรรทัด พร็อพเพอร์ตีแบบย่อ `white-space` ที่มาทีหลังก็เปลี่ยนโหมดได้เช่นกัน ทดสอบคำแปลที่กว้างที่สุดหลังโหลดฟอนต์จริง"
+    ]
+  }
+]

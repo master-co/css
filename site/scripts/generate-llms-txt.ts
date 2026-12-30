@@ -281,11 +281,12 @@ export async function loadPages(localeRoot: string, locale = DEFAULT_LOCALE, { s
   }
   for (const page of pages) page.body = localizedMarkdownLinks(page.body, locale)
   if (path.resolve(localeRoot) === fileURLToPath(new URL('../content', import.meta.url))) {
+    const titles = new Map(pages.filter(page => page.section === 'learn-css').map(page => [page.url, page.title]))
     for (const article of articles) {
       const { url, title, description } = describe(article, locale)
       pages.push({
         file: path.resolve(localeRoot, '../learn', article.file), section: 'learn-css',
-        title, description, url: local(locale, url), body: articleMarkdown(article, locale)
+        title, description, url: local(locale, url), body: articleMarkdown(article, locale, titles)
       })
     }
   }

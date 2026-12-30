@@ -1,0 +1,130 @@
+[
+  {
+    "id": "axis-angle",
+    "keys": [
+      "none",
+      "0deg",
+      "90deg",
+      ".5turn",
+      "y 45deg"
+    ],
+    "en": [
+      "Choose an axis and angle",
+      "Remove the independent rotation. This leaves rotations inside a separate `transform` list intact.",
+      "Keep an explicit starting angle for a dial. This still counts as a transform and creates a stacking context even though the angle is zero.",
+      "Turn a right-pointing arrow downward in this example. Writing `z 90deg` gives the same result.",
+      "Half a revolution equals `180deg`. This reverses both the horizontal and vertical directions of a graphic.",
+      "Tilt around a vertical line. A flat sign appears narrower. Add perspective to its parent to see the difference between its near and far edges."
+    ],
+    "tw": [
+      "選擇旋轉軸與角度",
+      "移除獨立的旋轉設定。另一份 `transform` 清單內的旋轉仍會保留。",
+      "為轉盤保留明確的起始角度。角度雖然是零，仍算變形，也會建立堆疊上下文。",
+      "將範例中朝右的箭頭轉向下方。寫成 `z 90deg` 效果相同。",
+      "半圈相當於 `180deg`，圖形的水平和垂直方向都會反轉。",
+      "繞垂直線傾斜，平面招牌會顯得較窄。替父元素加上透視效果，就能看出近端和遠端的差異。"
+    ],
+    "cn": [
+      "选择旋转轴和角度",
+      "移除独立的旋转设置。另一个 `transform` 列表中的旋转仍会保留。",
+      "为转盘保留明确的起始角度。即使角度为零，也算一次变换，会创建层叠上下文。",
+      "将示例中向右的箭头转向下方。写成 `z 90deg` 效果相同。",
+      "半圈等于 `180deg`，图形的水平和垂直方向都会反转。",
+      "绕垂直线倾斜，平面招牌会显得较窄。给父元素加上透视效果，就能看出近端和远端的差别。"
+    ],
+    "ja": [
+      "回転軸と角度を選ぶ",
+      "個別の回転を解除します。別の `transform` リストに含まれる回転は残ります。",
+      "ダイヤルの開始角度を明示します。角度はゼロでも変形として扱われ、重ね合わせコンテキストを作ります。",
+      "例の右向きの矢印が下向きになります。`z 90deg` でも同じ結果です。",
+      "半回転は `180deg` と同じです。図形の上下左右が反転します。",
+      "縦軸の周りに傾けます。平面の看板は幅が狭く見えます。親に遠近感を付けると、手前と奥の辺の違いが見えます。"
+    ],
+    "ko": [
+      "회전축과 각도 선택하기",
+      "개별 회전을 해제합니다. 별도 `transform` 목록 안의 회전은 남습니다.",
+      "다이얼의 시작 각도를 명시합니다. 각도가 0이어도 변환으로 간주되어 쌓임 맥락이 생깁니다.",
+      "예제의 오른쪽 화살표가 아래를 향합니다. `z 90deg`로 써도 결과는 같습니다.",
+      "반 바퀴는 `180deg`와 같습니다. 그림의 가로와 세로 방향이 모두 반대로 바뀝니다.",
+      "세로축을 중심으로 기울입니다. 평면 표지판은 더 좁아 보입니다. 부모에 원근감을 더하면 가까운 변과 먼 변의 차이가 드러납니다."
+    ],
+    "th": [
+      "เลือกแกนและมุมหมุน",
+      "ยกเลิกการหมุนที่กำหนดแยกไว้ การหมุนในรายการ `transform` ยังมีผลอยู่",
+      "ระบุมุมเริ่มต้นของหน้าปัดให้ชัด แม้มุมเป็นศูนย์ก็ยังนับเป็นการแปลงรูปและสร้างบริบทการซ้อน",
+      "ลูกศรที่ชี้ขวาในตัวอย่างจะชี้ลง เขียนเป็น `z 90deg` ก็ให้ผลเดียวกัน",
+      "ครึ่งรอบเท่ากับ `180deg` ทิศทางของรูปจะกลับทั้งแนวนอนและแนวตั้ง",
+      "เอียงรอบแกนตั้ง ป้ายแบนจะดูแคบลง เพิ่มมุมมองแบบมีมิติที่องค์ประกอบแม่เพื่อให้เห็นความต่างของขอบด้านใกล้กับไกล"
+    ]
+  },
+  {
+    "id": "sort-direction",
+    "en": [
+      "Indicate a table’s sort direction",
+      "A sortable column can use one arrow for both directions. Keep the header’s `aria-sort` value in sync with the actual order of the rows. The CSS reads that value and rotates only the decorative arrow for descending order. Switching the attribute alone cannot reorder the data.",
+      "Try changing the attribute from `ascending` to `descending` in the inspector. The arrow should point down and the column name should stay horizontal. Keep the symbol hidden from assistive technology so the header’s sort state provides the direction once."
+    ],
+    "tw": [
+      "標示表格排序方向",
+      "可排序的欄位只要一個箭頭就能表示兩個方向。將欄標題的 `aria-sort` 值與資料列的實際順序同步。CSS 會讀取這個值，降冪時只旋轉裝飾箭頭。單獨切換屬性無法重新排列資料。",
+      "在開發者工具將屬性從 `ascending` 改為 `descending`。箭頭應指向下方，欄名維持水平。將符號對輔助技術隱藏，讓欄標題的排序狀態只傳達一次方向。"
+    ],
+    "cn": [
+      "标明表格排序方向",
+      "可排序的列只要一个箭头就能表示两个方向。让列标题的 `aria-sort` 值与数据行的实际顺序保持同步。CSS 读取这个值，降序时只旋转装饰箭头。单独切换属性无法重新排列数据。",
+      "在开发者工具中将属性从 `ascending` 改为 `descending`。箭头应指向下方，列名保持水平。对辅助技术隐藏装饰符号，避免与列标题的排序状态重复播报方向。"
+    ],
+    "ja": [
+      "表の並べ替え方向を示す",
+      "並べ替え可能な列では矢印一つで両方の方向を示せます。列見出しの `aria-sort` の値を実際の行順と同期させます。CSS はその値を見て、降順のときだけ装飾の矢印を回転させます。属性の切り替えだけでは行は並び替わりません。",
+      "開発者ツールで値を `ascending` から `descending` に変えます。矢印が下を向いても列名は水平のままです。記号は支援技術から隠して、見出しの並べ替え状態で一度だけ方向を伝えます。"
+    ],
+    "ko": [
+      "표의 정렬 방향 표시하기",
+      "정렬 가능한 열은 화살표 하나로 두 방향을 표시할 수 있습니다. 열 머리글의 `aria-sort` 값을 실제 행 순서와 동기화합니다. CSS는 이 값을 읽고 내림차순일 때 장식용 화살표만 돌립니다. 속성만 바꿔서는 데이터 순서가 달라지지 않습니다.",
+      "개발자 도구에서 값을 `ascending`에서 `descending`으로 바꿔 보세요. 화살표는 아래를 향하고 열 이름은 수평을 유지합니다. 기호는 보조 기술에 노출하지 않아서 머리글의 정렬 상태가 방향을 한 번만 전달하도록 합니다."
+    ],
+    "th": [
+      "บอกทิศทางการเรียงตาราง",
+      "คอลัมน์ที่เรียงลำดับได้ใช้ลูกศรเดียวบอกได้ทั้งสองทิศ ให้ค่า `aria-sort` ของหัวคอลัมน์ตรงกับลำดับแถวจริง CSS อ่านค่านี้แล้วหมุนเฉพาะลูกศรตกแต่งเมื่อเรียงจากมากไปน้อย การเปลี่ยนแอตทริบิวต์อย่างเดียวไม่จัดเรียงข้อมูลใหม่",
+      "ลองเปลี่ยนค่าจาก `ascending` เป็น `descending` ในเครื่องมือนักพัฒนา ลูกศรควรชี้ลงและชื่อคอลัมน์ยังอยู่ในแนวนอน ซ่อนสัญลักษณ์จากเทคโนโลยีสิ่งอำนวยความสะดวกเพื่อให้สถานะการเรียงของหัวคอลัมน์บอกทิศทางเพียงครั้งเดียว"
+    ],
+    "css": "th > span {\n  display: inline-block;\n}\nth[aria-sort=\"descending\"] > span {\n  rotate: .5turn;\n}",
+    "html": "<table>\n  <tr>\n    <th scope=\"col\" aria-sort=\"ascending\">\n      Date <span aria-hidden=\"true\">↑</span>\n    </th>\n  </tr>\n  <tr><td>2025-10-01</td></tr>\n  <tr><td>2025-10-02</td></tr>\n</table>",
+    "source": "https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/"
+  },
+  {
+    "id": "compounded-turns",
+    "en": [
+      "Find a double rotation",
+      "A right arrow pointing left after a quarter turn often has two rotations. Inspect both `rotate` and `transform` on the arrow. A separate `rotate(90deg)` function adds another quarter turn around the same axis.",
+      "In Master CSS, pair `inline-block` with `(rotate:none)` to isolate the effect of the transform list. If the arrow is still tilted, inspect that list and any rotated ancestors before changing the icon."
+    ],
+    "tw": [
+      "找出重複的旋轉",
+      "向右箭頭轉四分之一圈後卻朝左，可能是套用了兩次旋轉。請同時檢查箭頭的 `rotate` 與 `transform`。若函式清單還有 `rotate(90deg)`，就會繞同一根軸再轉四分之一圈。",
+      "在 Master CSS 中，可搭配 `inline-block` 和 `(rotate:none)`，單獨觀察變形函式清單的效果。若箭頭仍然傾斜，先檢查函式清單與旋轉過的祖先元素，再考慮改圖示。"
+    ],
+    "cn": [
+      "找出重复的旋转",
+      "向右箭头转四分之一圈后却朝左，可能是应用了两次旋转。请同时检查箭头的 `rotate` 和 `transform`。如果函数列表中还有 `rotate(90deg)`，就会绕同一条轴再转四分之一圈。",
+      "在 Master CSS 中，可以搭配 `inline-block` 和 `(rotate:none)`，单独观察变换函数列表的效果。如果箭头仍然倾斜，请先检查函数列表和旋转过的祖先元素，再考虑修改图标。"
+    ],
+    "ja": [
+      "二重の回転を探す",
+      "右向きの矢印を 4 分の 1 回転して左を向く場合は、二重に回転している可能性があります。矢印の `rotate` と `transform` を両方確認します。関数リストに `rotate(90deg)` があれば同じ軸でもう 4 分の 1 回転します。",
+      "Master CSS では `inline-block` と `(rotate:none)` を組み合わせると変形関数の効果だけを切り分けられます。それでも傾く場合はアイコンを修正する前に関数リストと回転した祖先を調べてください。"
+    ],
+    "ko": [
+      "중복 회전 찾기",
+      "오른쪽 화살표를 4분의 1바퀴 돌렸는데 왼쪽을 향하면 두 번 회전했을 수 있습니다. 화살표의 `rotate`와 `transform`을 모두 확인합니다. 목록에 `rotate(90deg)` 함수가 있으면 같은 축으로 4분의 1바퀴 더 돕니다.",
+      "Master CSS에서는 `inline-block`과 `(rotate:none)`을 함께 써서 변환 함수 목록의 효과를 분리할 수 있습니다. 그래도 기울어져 있다면 아이콘을 바꾸기 전에 함수 목록과 회전한 조상 요소를 확인하세요."
+    ],
+    "th": [
+      "ตรวจการหมุนซ้ำ",
+      "ถ้าหมุนลูกศรชี้ขวาหนึ่งในสี่รอบแล้วกลับชี้ซ้าย อาจมีการหมุนสองครั้ง ตรวจทั้ง `rotate` และ `transform` บนลูกศร หากมีฟังก์ชัน `rotate(90deg)` ในรายการด้วย ลูกศรจะหมุนรอบแกนเดิมเพิ่มอีกหนึ่งในสี่รอบ",
+      "ใน Master CSS ใช้ `inline-block` คู่กับ `(rotate:none)` เพื่อแยกดูผลของรายการฟังก์ชันแปลงรูป หากลูกศรยังเอียง ให้ตรวจรายการกับองค์ประกอบชั้นนอกที่หมุนก่อนแก้ไอคอน"
+    ],
+    "classes": "inline-block (rotate:none)"
+  }
+]

@@ -1,0 +1,109 @@
+[
+  {
+    "id": "aliases",
+    "en": [
+      "Add a track without losing the placement",
+      "Start with A in `body / end`. Insert a `24px` track at the beginning and make the container `216px` wide. The start of A moves from x = 52 to x = 76, but its width remains `140px`. By contrast, `1 / 2` now selects the new `24px` track. Check the start edge in the grid overlay.",
+      "Multiple names inside one pair of brackets label a single line. In this template `body / end` and `content / end` are equivalent. You can introduce the second name while updating the consumers of a shared layout. A name alone creates no extra column."
+    ],
+    "tw": [
+      "插入軌道後保留原本的定位",
+      "先把 A 放在 `body / end`。在最前面插入一條 `24px` 軌道，再把容器加寬到 `216px`。A 的起點會從 x = 52 移到 x = 76，寬度仍為 `140px`。此時 `1 / 2` 會選到新增的 `24px` 軌道。打開網格輔助線檢查起始邊緣。",
+      "同一對中括號裡的多個名稱都指向同一條線。這裡的 `body / end` 與 `content / end` 等效。更新使用共用版面的各個元件時，可以先加上第二個名稱。光是加名稱不會多出一欄。"
+    ],
+    "cn": [
+      "插入轨道后保留原来的定位",
+      "先把 A 放在 `body / end`。在最前面插入一条 `24px` 轨道，再把容器加宽到 `216px`。A 的起点从 x = 52 移到 x = 76，宽度仍为 `140px`。此时 `1 / 2` 会选中新加的 `24px` 轨道。打开网格辅助线检查起始边缘。",
+      "同一对方括号里的多个名称都指向同一条线。这里的 `body / end` 和 `content / end` 等效。更新使用共用布局的各个组件时，可以先添加第二个名称。仅添加名称不会多出一列。"
+    ],
+    "ja": [
+      "配置を保ったままトラックを追加する",
+      "A を `body / end` に置きます。先頭に `24px` のトラックを追加してコンテナーを `216px` に広げます。A の始点は x = 52 から x = 76 に移りますが、幅は `140px` のままです。一方 `1 / 2` は新しい `24px` のトラックを選びます。グリッドを重ねて始端を確認します。",
+      "同じ角括弧の中の複数の名前は 1 本の線を指します。ここでは `body / end` と `content / end` が同じ配置になります。共通レイアウトを使う部品を順に更新する間、2 つ目の名前を付けられます。名前だけでは列は増えません。"
+    ],
+    "ko": [
+      "배치를 유지하며 트랙 추가하기",
+      "A를 `body / end`에 놓습니다. 맨 앞에 `24px` 트랙을 끼우고 컨테이너를 `216px`로 늘리세요. A의 시작점은 x = 52에서 x = 76으로 옮겨 가지만 너비는 `140px` 그대로입니다. 이때 `1 / 2`는 새 `24px` 트랙을 선택합니다. 그리드 오버레이에서 시작 가장자리를 확인하세요.",
+      "대괄호 한 쌍 안의 여러 이름은 선 하나를 가리킵니다. 이 템플릿에서는 `body / end`와 `content / end`가 같습니다. 공통 레이아웃을 쓰는 컴포넌트를 갱신하는 동안 두 번째 이름을 추가해 둘 수 있습니다. 이름만으로 열이 늘지는 않습니다."
+    ],
+    "th": [
+      "เพิ่มแทร็กโดยคงตำแหน่งที่ต้องการ",
+      "เริ่มจากวาง A ที่ `body / end` แทรกแทร็ก `24px` ไว้ข้างหน้าแล้วเพิ่มความกว้างของตัวครอบเป็น `216px` จุดเริ่ม A ขยับจาก x = 52 ไป x = 76 แต่ยังกว้าง `140px` ส่วน `1 / 2` ตอนนี้จะเลือกแทร็กใหม่กว้าง `24px` ลองเปิดเส้นกริดตรวจขอบเริ่มต้น",
+      "ชื่อหลายชื่อในวงเล็บเหลี่ยมคู่เดียวกันระบุเส้นเดียว ในแม่แบบนี้ `body / end` กับ `content / end` จึงเทียบเท่ากัน คุณอาจเพิ่มชื่อที่สองไว้ระหว่างปรับคอมโพเนนต์ที่ใช้ผังร่วมกัน การเพิ่มชื่ออย่างเดียวไม่ทำให้เกิดคอลัมน์ใหม่"
+    ],
+    "css": "section {\n  display: grid;\n  width: 216px;\n  grid-template-columns: 24px [rail] 52px [body content] 140px [end];\n}\n\nb { grid-column: content / end; }",
+    "html": "<section><b>A</b></section>"
+  },
+  {
+    "id": "occurrence",
+    "en": [
+      "Count matches of a repeated name",
+      "A name can occur on several distinct lines. Here each repetition creates a `slot` at the start of a `60px` column. The final `[slot]` closes the third column, giving four matches for three tracks. Read `slot 2` as the second occurrence of that name.",
+      "From the second to the fourth match, A covers two columns and one internal gap. Its width is 60 + 8 + 60 = `128px`. Removing the trailing name makes the fourth match unavailable in the explicit grid and can create an unintended implicit track."
+    ],
+    "tw": [
+      "數同名網格線出現的次數",
+      "同一名稱可以出現在不同線上。這裡每次重複，都會在 `60px` 欄位的起點建立一條 `slot` 線。最後的 `[slot]` 標出第三欄的終點，所以三條軌道共有四個符合的名稱。`slot 2` 指的是第二次出現這個名稱的線。",
+      "從第二條同名線到第四條，A 會占兩欄加上一個內部間距。寬度為 60 + 8 + 60 = `128px`。若刪掉最後的名稱，明確網格裡就找不到第四條同名線，可能意外建立隱含軌道。"
+    ],
+    "cn": [
+      "数同名网格线出现的次数",
+      "同一个名称可以出现在不同线上。这里每次重复，都会在 `60px` 列的起点建立一条 `slot` 线。最后的 `[slot]` 标出第三列的终点，因此三条轨道共有四个匹配的名称。`slot 2` 指第二次出现这个名称的线。",
+      "从第二条同名线到第四条，A 会占两列加一个内部间距。宽度为 60 + 8 + 60 = `128px`。如果删除最后的名称，显式网格中就找不到第四条同名线，可能意外创建隐式轨道。"
+    ],
+    "ja": [
+      "同じ名前の出現回数を数える",
+      "同じ名前が複数の線に付くこともあります。ここでは繰り返すたびに `60px` の列の始端に `slot` ができます。末尾の `[slot]` が 3 列目を閉じるので、3 トラックに同名の線が 4 本あります。`slot 2` はその名前が 2 回目に現れる線です。",
+      "2 番目から 4 番目までで A は 2 列と間の空き 1 つを占めます。幅は 60 + 8 + 60 = `128px` です。末尾の名前を消すと明示的なグリッドに 4 番目の線がなくなり、意図せず暗黙のトラックができることがあります。"
+    ],
+    "ko": [
+      "반복되는 이름의 등장 횟수 세기",
+      "여러 선에 같은 이름을 붙일 수 있습니다. 여기서는 반복할 때마다 `60px` 열의 시작에 `slot` 선을 만듭니다. 마지막 `[slot]`이 세 번째 열을 닫으므로 트랙 세 개에 이름이 일치하는 선은 네 개입니다. `slot 2`는 이 이름이 두 번째로 나타나는 선입니다.",
+      "두 번째에서 네 번째 선까지 A는 두 열과 그 사이 간격 하나를 차지합니다. 너비는 60 + 8 + 60 = `128px`입니다. 끝 이름을 빼면 명시적 그리드에서 네 번째 일치를 찾을 수 없어 의도하지 않은 암시적 트랙이 생길 수 있습니다."
+    ],
+    "th": [
+      "นับครั้งที่ชื่อเดิมปรากฏ",
+      "หลายเส้นอาจมีชื่อเดียวกัน ในที่นี้แต่ละรอบที่ทำซ้ำจะสร้าง `slot` ที่จุดเริ่มคอลัมน์กว้าง `60px` ส่วน `[slot]` ท้ายสุดปิดคอลัมน์ที่สาม จึงมีสามแทร็กแต่มีชื่อที่ตรงกันสี่เส้น `slot 2` หมายถึงเส้นที่พบชื่อนี้ครั้งที่สอง",
+      "จากเส้นที่ตรงชื่อครั้งที่สองถึงครั้งที่สี่ A ครอบสองคอลัมน์กับช่องว่างตรงกลางหนึ่งช่อง จึงกว้าง 60 + 8 + 60 = `128px` ถ้าลบชื่อท้ายสุด กริดที่กำหนดไว้จะไม่มีชื่อที่ตรงครั้งที่สี่และอาจเกิดแทร็กโดยปริยายโดยไม่ได้ตั้งใจ"
+    ],
+    "css": "section {\n  display: grid;\n  grid-template-columns: repeat(3, [slot] 60px) [slot];\n  gap: 8px;\n}\n\nb { grid-column: slot 2 / slot 4; }",
+    "html": "<section><b>A</b></section>",
+    "classes": "(grid-column:slot_2_/_slot_4)"
+  },
+  {
+    "id": "implicit-name",
+    "en": [
+      "A misspelling can make the grid wider",
+      "A template area named `card` creates `card-start` and `card-end` lines along both axes. Use those names to align a separate item to the same columns. The area does not have to contain a card for its lines to exist.",
+      "In this test A is `140px` wide. Replace `card-end` with `typo`. The name is syntactically valid, so the browser searches beyond the explicit lines. The first implicit column adds `28px` and A becomes `168px`. Check the spelling of both edges when the inspector shows an unexpected extra track."
+    ],
+    "tw": [
+      "拼錯名稱可能把網格撐寬",
+      "名為 `card` 的範本區域會在兩個軸上建立 `card-start` 和 `card-end` 兩條線。可以用這些名稱讓另一個項目對齊相同的欄位。即使該區域沒有放卡片，這些線仍然存在。",
+      "這裡的 A 寬 `140px`。把 `card-end` 改成 `typo`。這個名稱語法有效，瀏覽器會往明確網格線之外尋找。第一個隱含欄再加上 `28px`，A 就變成 `168px`。若網格檢查工具顯示意外多出的軌道，請核對兩端名稱的拼字。"
+    ],
+    "cn": [
+      "拼错名称可能撑宽网格",
+      "名为 `card` 的模板区域会在两个轴上创建 `card-start` 和 `card-end` 两条线。可以用这些名称让另一个项目对齐相同的列。即使该区域里没有放卡片，这些线仍然存在。",
+      "这里的 A 宽 `140px`。把 `card-end` 改为 `typo`。这个名称语法有效，浏览器会向显式网格线以外查找。第一个隐式列又增加 `28px`，A 就变成 `168px`。如果网格检查工具显示意外多出的轨道，请核对两端名称的拼写。"
+    ],
+    "ja": [
+      "名前の誤記でグリッドが広がる場合",
+      "`card` という名前の領域をテンプレートに作ると、両軸に `card-start` と `card-end` ができます。この名前を使って別のアイテムを同じ列にそろえられます。領域にカードが入っていなくても線は存在します。",
+      "例の A は幅 `140px` です。`card-end` を `typo` に変えてみます。名前の構文は有効なので、ブラウザーは明示的な線の外まで探します。最初の暗黙の列で `28px` 増え、A は `168px` になります。インスペクターで余分なトラックを見つけたら、両端の名前のつづりを確認します。"
+    ],
+    "ko": [
+      "오타로 그리드가 넓어지는 경우",
+      "템플릿에 `card` 영역을 만들면 양쪽 축에 `card-start`와 `card-end` 선이 생깁니다. 이 이름을 이용해 다른 항목을 같은 열에 맞출 수 있습니다. 영역에 카드가 없어도 선은 존재합니다.",
+      "이 예제에서 A는 너비가 `140px`입니다. `card-end`를 `typo`로 바꿔 보세요. 이름 자체는 유효하므로 브라우저가 명시적 선 밖까지 찾습니다. 첫 암시적 열에서 `28px`이 더해져 A가 `168px`이 됩니다. 검사기에 뜻밖의 트랙이 보이면 양쪽 선 이름의 철자를 확인하세요."
+    ],
+    "th": [
+      "ชื่อที่สะกดผิดอาจทำให้กริดกว้างขึ้น",
+      "พื้นที่ชื่อ `card` ในแม่แบบจะสร้างเส้น `card-start` กับ `card-end` บนทั้งสองแกน ใช้ชื่อเหล่านี้เพื่อจัดอีกรายการให้ตรงคอลัมน์เดียวกันได้ ต่อให้ไม่มีการ์ดในพื้นที่ก็ยังมีเส้นอยู่",
+      "ในตัวอย่างนี้ A กว้าง `140px` ลองเปลี่ยน `card-end` เป็น `typo` ชื่อนี้ยังถูกไวยากรณ์ เบราว์เซอร์จึงค้นหาเลยเส้นที่กำหนดไว้ คอลัมน์แรกที่สร้างโดยปริยายเพิ่ม `28px` ทำให้ A กว้าง `168px` ถ้าเครื่องมือตรวจกริดแสดงแทร็กเกินมา ให้ตรวจการสะกดชื่อเส้นทั้งสองด้าน"
+    ],
+    "css": "section {\n  display: grid;\n  grid-template-areas: \"rail card\";\n  grid-template-columns: 52px 140px;\n  grid-auto-columns: 28px;\n}\n\nb { grid-column: card-start / card-end; }",
+    "html": "<section><b>A</b></section>",
+    "source": "https://www.w3.org/TR/css-grid-2/#implicit-named-lines"
+  }
+]

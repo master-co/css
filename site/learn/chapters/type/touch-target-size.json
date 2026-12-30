@@ -1,0 +1,111 @@
+[
+  {
+    "id": "measure-button",
+    "en": [
+      "Measure the control around the icon",
+      "The plus is drawn inside a 20px square SVG. The button has no border, so zero padding gives it a 20px square box too. Add 12px on each side and the box measures 44px across and 44px tall. The plus keeps the same stroke and size.",
+      "Press halfway along one edge, just inside the blue area. The pressed color should appear even though the pointer is outside the SVG. Now press in the gap beyond the button. Spacing can help separate actions, but it does not enlarge the button’s own target."
+    ],
+    "tw": [
+      "量測圖示按鈕的實際大小",
+      "加號畫在邊長 20px 的方形 SVG 裡。按鈕沒有邊框，因此內距為零時，按鈕盒子也是 20px 見方。四周各加 12px 後，盒子寬 44px、高 44px。加號的筆畫和尺寸都不變。",
+      "在其中一條邊的中點、剛好進入藍色區域的位置按下。即使指標已在 SVG 外，仍應顯示按下的顏色。再按按鈕外的空隙。間距能幫助區隔動作，但不會擴大按鈕本身的目標。"
+    ],
+    "cn": [
+      "测量图标按钮的实际大小",
+      "加号画在边长 20px 的方形 SVG 里。按钮没有边框，因此内边距为零时，按钮盒子也是 20px 见方。四周各加 12px 后，盒子宽 44px、高 44px。加号的笔画和尺寸都不变。",
+      "在其中一条边的中点、刚好进入蓝色区域的位置按下。即使指针已在 SVG 外，仍应显示按下的颜色。再按按钮外的空隙。间距能帮助区分操作，但不会扩大按钮本身的目标。"
+    ],
+    "ja": [
+      "アイコンを囲む操作部品を測る",
+      "プラス記号は一辺 20px の正方形の SVG に描かれます。ボタンは枠線がないので、パディングがゼロならボックスも一辺 20px です。各辺に 12px を足すと幅 44px、高さ 44px になります。プラス記号の線と大きさは同じです。",
+      "一辺の中央で青い領域のすぐ内側を押します。ポインターが SVG の外でも押した色が出るはずです。次にボタンの外の隙間を押します。間隔は操作を分けるのに役立ちますが、ボタン自体の対象範囲は広げません。"
+    ],
+    "ko": [
+      "아이콘을 감싼 컨트롤 재기",
+      "더하기 기호는 한 변이 20px인 정사각형 SVG 안에 그립니다. 버튼은 테두리가 없어 패딩이 0이면 버튼 상자도 한 변이 20px입니다. 사방에 12px씩 더하면 상자 너비와 높이가 모두 44px이 됩니다. 더하기 기호의 선과 크기는 그대로입니다.",
+      "한 변의 가운데에서 파란 영역 안쪽을 살짝 누릅니다. 포인터가 SVG 밖이어도 누른 색이 나타나야 합니다. 이번에는 버튼 너머의 틈을 누릅니다. 간격은 동작을 구분하는 데 도움이 되지만 버튼 자체의 대상 범위를 넓히지 않습니다."
+    ],
+    "th": [
+      "วัดตัวควบคุมรอบไอคอน",
+      "เครื่องหมายบวกวาดใน SVG จัตุรัสด้านละ 20px ปุ่มไม่มีเส้นขอบ เมื่อแพดดิงเป็นศูนย์กล่องปุ่มจึงมีด้านละ 20px เช่นกัน เพิ่มข้างละ 12px แล้วกล่องจะกว้าง 44px สูง 44px เส้นและขนาดของเครื่องหมายบวกยังเท่าเดิม",
+      "กดตรงกลางขอบด้านหนึ่งถัดเข้ามาในพื้นที่สีฟ้าเล็กน้อย แม้ตัวชี้อยู่นอก SVG ก็ควรเห็นสีเมื่อกด จากนั้นกดช่องว่างนอกปุ่ม ระยะห่างช่วยแยกคำสั่งแต่ไม่ขยายเป้าหมายของปุ่มเอง"
+    ]
+  },
+  {
+    "id": "target-guidelines",
+    "en": [
+      "Interpret the two common size thresholds",
+      "WCAG 2.2 has a 24 by 24 CSS pixel minimum target criterion at level AA, with exceptions. Check whether a square that size fits inside the active area, including at rounded corners.",
+      "The spacing exception tests a 24px diameter circle centered on an undersized target’s bounding box. It must avoid intersecting any other target or the corresponding circle around another undersized target. Two 20px squares side by side with a 4px gap have centers 24px apart. The circles just touch. With a 2px gap they overlap.",
+      "The enhanced criterion at level AAA uses 44 by 44 CSS pixels and has its own exceptions. Here 44px is a practical button size. For a real audit, inspect the active shape and adjacent controls as well as the reported box dimensions."
+    ],
+    "tw": [
+      "解讀兩個常見尺寸門檻",
+      "WCAG 2.2 的 AA 級最小目標尺寸準則採用 24 × 24 CSS 像素，並列有例外。先看可操作範圍能否完整容納這麼大的正方形，尤其要留意圓角。",
+      "間距例外會以過小目標的邊界盒中心為圓心，畫出直徑 24px 的圓。這個圓不能與其他目標或另一個過小目標的對應圓重疊。兩個 20px 見方的按鈕並排，間距 4px 時兩圓的圓心相距 24px，剛好相切。間距縮到 2px 就會重疊。",
+      "AAA 級的增強準則採用 44 × 44 CSS 像素，另有自己的例外。這裡選用 44px 作為實用的按鈕尺寸。實際稽核時，除了盒子尺寸，也要檢查可操作範圍的形狀與相鄰控制項。"
+    ],
+    "cn": [
+      "解读两个常见尺寸门槛",
+      "WCAG 2.2 的 AA 级最小目标尺寸准则采用 24 × 24 CSS 像素，并列有例外。先看可操作区域能否完整容纳这么大的正方形，尤其要留意圆角。",
+      "间距例外会以过小目标的边界框中心为圆心，画出直径 24px 的圆。这个圆不能与其他目标或另一个过小目标的对应圆重叠。两个 20px 见方的按钮并排，间距 4px 时两圆的圆心相距 24px，刚好相切。间距缩到 2px 就会重叠。",
+      "AAA 级的增强准则采用 44 × 44 CSS 像素，另有自己的例外。这里选用 44px 作为实用的按钮尺寸。实际审核时，除了盒子尺寸，也要检查可操作范围的形状和相邻控件。"
+    ],
+    "ja": [
+      "二つのサイズ基準を読み分ける",
+      "WCAG 2.2 のレベル AA ではターゲットサイズの最小基準が 24 × 24 CSS ピクセルで、例外があります。角の丸みを考慮して、この大きさの正方形が操作範囲に収まるかを確認します。",
+      "間隔による例外では、小さな対象の境界ボックスの中心に直径 24px の円を置きます。この円が他の対象や他の小さな対象の同様の円と重ならないことが条件です。一辺 20px の正方形を 4px の間隔で横に並べると、円の中心間は 24px で円同士は接するだけです。間隔を 2px にすると重なります。",
+      "レベル AAA の強化基準は 44 × 44 CSS ピクセルで、独自の例外があります。ここでは使いやすいボタン寸法として 44px を採用しています。実際の検査ではボックスの寸法に加えて操作可能な形状と隣接する部品も調べます。"
+    ],
+    "ko": [
+      "두 가지 크기 기준 구분하기",
+      "WCAG 2.2의 AA 수준 최소 대상 크기 기준은 24 × 24 CSS 픽셀이며 예외가 있습니다. 모서리가 둥근 경우에도 이 크기의 정사각형이 조작 영역 안에 들어가는지 확인합니다.",
+      "간격에 따른 예외는 작은 대상의 경계 상자 중심에 지름 24px의 원을 놓고 검사합니다. 원이 다른 대상이나 다른 작은 대상의 같은 원과 겹치지 않아야 합니다. 한 변이 20px인 정사각형 두 개를 4px 간격으로 나란히 놓으면 두 원의 중심 사이가 24px이라 한 점에서만 만납니다. 간격을 2px로 줄이면 두 원이 겹칩니다.",
+      "AAA 수준의 강화 기준은 44 × 44 CSS 픽셀이며 별도의 예외가 있습니다. 여기서 44px은 실용적인 버튼 크기로 선택한 값입니다. 실제 평가에서는 상자 치수 외에도 작동하는 영역의 모양과 이웃 컨트롤을 확인합니다."
+    ],
+    "th": [
+      "แยกเกณฑ์ขนาดสองระดับที่พบบ่อย",
+      "เกณฑ์ขนาดเป้าหมายขั้นต่ำระดับ AA ของ WCAG 2.2 ใช้ 24 × 24 พิกเซล CSS และมีข้อยกเว้น ตรวจว่าพื้นที่กดรองรับสี่เหลี่ยมจัตุรัสขนาดนี้ได้ทั้งรูป โดยเฉพาะเมื่อมีมุมโค้ง",
+      "ข้อยกเว้นด้านระยะห่างทดสอบโดยวางวงกลมเส้นผ่านศูนย์กลาง 24px ที่ศูนย์กลางกรอบของเป้าหมายที่เล็กเกินไป วงนี้ต้องไม่ตัดกับเป้าหมายอื่นหรือวงแบบเดียวกันของเป้าหมายเล็กอื่น เมื่อนำปุ่มจัตุรัสด้านละ 20px สองปุ่มมาวางเรียงกันโดยเว้นช่อง 4px จุดศูนย์กลางทั้งสองจะห่างกัน 24px วงกลมจึงแค่สัมผัสกัน แต่ถ้าลดช่องว่างเหลือ 2px วงกลมจะซ้อนกัน",
+      "เกณฑ์ขั้นสูงระดับ AAA ใช้ 44 × 44 พิกเซล CSS และมีข้อยกเว้นของตัวเอง ตัวอย่างนี้เลือก 44px เป็นขนาดปุ่มที่ใช้งานสะดวก เมื่อตรวจจริงให้ดูรูปทรงบริเวณที่สั่งงานได้และตัวควบคุมข้างเคียงพร้อมกับขนาดกล่อง"
+    ],
+    "source": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html"
+  },
+  {
+    "id": "neighbor-test",
+    "en": [
+      "Keep adjacent actions separate",
+      "Give the actual buttons minimum dimensions so they can grow with text or larger icons. A visible gap separates the controls. Avoid expanding both with overlapping transparent layers. The overlap may send a tap to the wrong action.",
+      "Test near the shared edge with a thumb and a mouse. Then move between the two with Tab. Each button needs its own accessible name and a visible focus indicator. Check both again after the toolbar wraps on a narrow screen."
+    ],
+    "tw": [
+      "讓相鄰的動作彼此分開",
+      "直接替按鈕設定最小尺寸，讓它能配合文字或較大的圖示增長。用看得到的空隙區隔控制項。避免用互相重疊的透明圖層擴大兩個按鈕，重疊處的輕觸可能觸發錯誤動作。",
+      "用拇指與滑鼠在相鄰邊緣附近測試，再用 Tab 在兩者之間移動。每個按鈕都需要自己的無障礙名稱與可見的焦點提示。窄螢幕上工具列換列後，再檢查一次。"
+    ],
+    "cn": [
+      "让相邻的操作彼此分开",
+      "直接给按钮设置最小尺寸，让它能适应文字或较大的图标。用看得见的空隙区分控件。避免用互相重叠的透明图层扩大两个按钮，重叠处的轻触可能触发错误操作。",
+      "用拇指和鼠标在相邻边缘附近测试，再用 Tab 在两者之间移动。每个按钮都需要自己的无障碍名称和可见的焦点提示。窄屏幕上工具栏换行后，再检查一次。"
+    ],
+    "ja": [
+      "隣り合う操作を分ける",
+      "ボタン自体に最小寸法を設定し、文字や大きなアイコンに合わせて広がるようにします。間に見える隙間を置きます。透明な層を重ねて両方を広げると、重なった部分のタップで別の操作が起きるおそれがあります。",
+      "隣り合う側の縁を親指とマウスで試し、Tab で両方の間を移動します。ボタンごとにアクセシブルな名前と見えるフォーカス表示が必要です。狭い画面でツールバーが折り返した状態でも確認します。"
+    ],
+    "ko": [
+      "이웃한 동작을 분리하기",
+      "버튼 자체에 최소 크기를 지정해 텍스트나 큰 아이콘에 맞게 늘어날 수 있게 합니다. 두 컨트롤 사이에는 눈에 보이는 틈을 둡니다. 겹치는 투명 레이어로 두 버튼을 넓히면 겹친 영역의 탭이 엉뚱한 동작을 일으킬 수 있습니다.",
+      "맞닿는 쪽 가장자리 근처를 엄지와 마우스로 시험합니다. Tab으로 두 버튼 사이를 이동합니다. 버튼마다 고유한 접근 가능한 이름과 눈에 보이는 포커스 표시가 필요합니다. 좁은 화면에서 도구 모음이 줄을 바꾼 뒤에도 확인합니다."
+    ],
+    "th": [
+      "แยกคำสั่งข้างเคียงออกจากกัน",
+      "กำหนดขนาดขั้นต่ำที่ปุ่มจริงเพื่อให้ขยายตามข้อความหรือไอคอนใหญ่ขึ้นได้ เว้นช่องว่างที่มองเห็นระหว่างตัวควบคุม อย่าขยายทั้งสองด้วยชั้นโปร่งใสที่ซ้อนกัน เพราะการแตะบริเวณทับซ้อนอาจไปสั่งงานผิดปุ่ม",
+      "ลองใช้นิ้วโป้งกับเมาส์ใกล้ขอบด้านที่ติดกัน แล้วกด Tab สลับสองปุ่ม แต่ละปุ่มต้องมีชื่อสำหรับเทคโนโลยีสิ่งอำนวยความสะดวกและตัวบอกโฟกัสที่มองเห็นได้ ตรวจซ้ำเมื่อแถบเครื่องมือขึ้นแถวใหม่บนจอแคบ"
+    ],
+    "css": ".quantity {\n  display: flex;\n  gap: 8px;\n  flex-wrap: wrap;\n}\n\n.quantity button {\n  min-width: 44px;\n  min-height: 44px;\n  font-size: 20px;\n}",
+    "html": "<div class=\"quantity\">\n  <button type=\"button\" aria-label=\"Remove one\" tabindex=\"0\">−</button>\n  <button type=\"button\" aria-label=\"Add one\" tabindex=\"0\">+</button>\n</div>",
+    "source": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html"
+  }
+]

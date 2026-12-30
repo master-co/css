@@ -1,0 +1,35 @@
+---
+import IconArrowRight from '@master/icons-astro/native/16/soft/arrow-right'
+import Link from '@master/internal-site/components/Link.svelte'
+import Code from '@master/internal-site/components/Code.astro'
+import DocumentOptionEntry from '@master/internal-site/components/DocumentOptionEntry.astro'
+import DocumentOptionList from '@master/internal-site/components/DocumentOptionList.astro'
+import Class2CSS from '~/site/components/Class2CSS.astro'
+import InlineText from '~/site/reference/InlineText.astro'
+import type DiagramComponent from '~/site/content/learn-css/components/Diagram.astro'
+import type { Chapter } from './chapters'
+
+interface Props { chapter: Chapter, sourceLabel: string, Diagram?: typeof DiagramComponent }
+const { chapter, sourceLabel, Diagram } = Astro.props
+if (chapter.figure && !Diagram) throw new Error('Missing diagram renderer for ' + chapter.figure.lesson)
+const { id, title, body, keys, html, css, classes, source, next } = chapter
+---
+<h2 id={id}>{title}</h2>
+{keys ? (
+  <DocumentOptionList label={title}>
+    {keys.map((key, index) => (
+      <DocumentOptionEntry name={key}><p><InlineText text={body[index]} /></p></DocumentOptionEntry>
+    ))}
+  </DocumentOptionList>
+) : body.map(text => <p><InlineText {text} /></p>)}
+{html && <Code lang="html" code={html} />}
+{css && <Code lang="css" code={css} />}
+{classes && <Class2CSS {classes} />}
+{chapter.figure && Diagram && <Diagram {...chapter.figure} />}
+{source && <p><small><a href={source}>{sourceLabel} · {new URL(source).hostname}</a></small></p>}
+{next && (
+  <p class="flex items-start gap(8)" data-lesson-links>
+    <IconArrowRight class="shrink(0) mt(8)" aria-hidden="true" size={16} />
+    <Link href={next.href}>{next.title}</Link>
+  </p>
+)}

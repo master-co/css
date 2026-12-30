@@ -16,7 +16,13 @@ Here A and C are positioned siblings. Compare 1 with 2, then 3 with 2. Changing 
 
 ## Try it \{#try\}
 
-<Lab client:visible lesson="z-index" title="Two levels of stacking" caption="Change A from 1 to 3. B stays at 99. Look for the edge that crosses the other panel." />
+<Lab client:visible lesson="z-index" title="Two levels of stacking" caption="Set A to 1. Raise B from 99 to 9999. Now raise A to 3 and watch the overlap between B and C." />
+
+## Read the overlap without guessing \{#test-overlap\}
+
+The number next to each letter is its stack level. Look only at the small rectangle shared by the blue B and the violet C. Set A to 1. Switch B from 99 to 9999. Its label changes, but C still covers the bottom right of B. Both of those numbers compete inside A, and A is below C at their shared level.
+
+Now change A to 3. The same rectangle turns blue. Return B to 99 and the rectangle stays blue. You have isolated the comparison that decides the result. The code example uses this final combination so the front edge is visible when you run it.
 
 ## Native CSS \{#css\}
 
@@ -28,11 +34,117 @@ Use `relative (z-index:3)` on A and `relative (z-index:2)` on C. B can keep its 
 
 <Example lesson="z-index" />
 
-If the menu disappears exactly at an edge, check clipping. Raising a stacking context cannot undo overflow clipping or place it above the browser’s top layer.
+If [the menu disappears exactly at an edge](/learn-css/dropdown-clipped), check clipping. Raising a stacking context cannot undo overflow clipping or place it above the browser’s top layer.
+
+## Use auto and zero as a diagnostic pair \{#auto-or-zero\}
+
+In the native example leave A relatively positioned and set its `z-index` to `auto`. Keep C at 2. Now B at 99 can participate in the outer context, so it appears in front of C. A still provides the reference for B’s absolute offsets. Positioning the badge and grouping its paint order are separate decisions.
+
+Replace `auto` with `0`. A now creates a context of its own. The browser compares A at 0 with C at 2 and B is back underneath. If changing between these values makes no difference, inspect A for another property that already establishes a context before looking for an even higher number.
+
+[Technical source · www.w3.org](https://www.w3.org/TR/css-position-3/#stacking)
+
+## Look for a context created by a visual effect \{#context-triggers\}
+
+Leave A at `z-index: auto` in the example and try `transform: translateY(0)` on it. A does not visibly move, yet B can drop behind C. Remove the transform and try `opacity: 0.99`. That nearly invisible change also groups the card and its contents. A motion utility left on a finished animation can explain why a menu fails only after an interaction.
+
+Check the computed style at the moment of failure. Inspect `isolation` and `position` as well. An isolated group creates a context intentionally. Fixed and sticky boxes form contexts even at `auto`. Disable one candidate at a time and note which change exposes B without moving its box.
+
+## Stack grid items without positioning them \{#grid-siblings\}
+
+Put two direct children in the same grid cell. With the default order and both levels set to `auto`, the later child paints over the first in this example. Give the first item `z-index: 1`. It comes to the front even though its position is still static. A non-auto level on a flex or grid item establishes a stacking context.
+
+Try the same declaration on an ordinary static block that is neither a grid nor a flex item. The integer alone will not raise it.
+
+If [two grid items overlap by mistake](/learn-css/grid-column-overlap), compare their row and column lines. For deliberate overlap, give competing grid items distinct levels. Combining equal integers with changes to `order` has produced different results across engines, and reordering the items can also affect their layout.
+
+```html
+<div class="layers"><b>A</b><i>B</i></div>
+```
+
+```css
+.layers {
+  display: grid;
+  width: 140px;
+}
+
+.layers > * {
+  grid-area: 1 / 1;
+  height: 72px;
+  background: silver;
+  color: #222;
+}
+
+.layers > b {
+  z-index: 1;
+  background: teal;
+  color: white;
+}
+```
+
+[Technical source · www.w3.org](https://www.w3.org/TR/css-grid-2/#z-order)
+
+## Keep a negative decoration above its own background \{#negative-level\}
+
+An absolutely positioned pseudo-element with `z-index: -1` often disappears when its parent gets an opaque background. If the parent has no stacking context of its own, the decoration can paint at a negative level in an ancestor context. The parent’s background is then painted over it. Making the number more negative does not recover the decoration.
+
+In the example, toggle `isolation: isolate` on the card. With isolation, the card paints its own background first. The negative child can sit above that background and underneath the text. The card now groups its other descendants too. Check any popover-like elements inside it before using this as a local fix.
+
+```html
+<article class="card">A</article>
+```
+
+```css
+.card {
+  position: relative;
+  isolation: isolate;
+  background: white;
+  color: #222;
+  width: 144px;
+  height: 84px;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  background: #bde4ef;
+  z-index: -1;
+}
+```
+
+## Recognize a clipped edge \{#cut-off\}
+
+Set A to 3 again so B covers C. Give A `overflow: hidden` in the native example. Now the lower portion of B disappears exactly at the bottom of A. The top of B is 48px down and its height is 80px. With A only 84px tall, the last 44px of B extend outside the clipping boundary. No stack level inside A can show that part.
+
+Toggle overflow back to `visible` before changing levels. If the missing area returns, split the card into a clipped wrapper for the media and an unclipped sibling for the controls. Check every ancestor up the chain. Moving the menu out by one level can still leave it under another clip.
+
+## Separate the visible layer from the click target \{#hit-testing\}
+
+A transparent overlay can still intercept a click, and a visible overlay can let a click pass through. In a test page, set `pointer-events: none` on A while B is clearly above C. With no override on B, a click in their shared rectangle can reach C even though you still see B there.
+
+To investigate a real menu, use the element picker or call `document.elementFromPoint(x, y)` with viewport coordinates in developer tools. Compare the hit element with the one you expected to see. This check tells you about pointer targeting. Test keyboard navigation separately. A control skipped by pointer hit testing can still be in the tab sequence.
+
+## Recognize the browser’s top layer \{#dialog-plane\}
+
+Open a native dialog with `showModal()`. The browser puts it in the top layer and makes the rest of that document inert. An ordinary page toolbar with `z-index: 9999` cannot jump above it. Opening the same dialog with `show()` produces a non-modal dialog that can still take part in the document’s ordinary stacking order.
+
+Use a modal when the interaction requires the user to finish or dismiss it before returning to the page. Provide a clear way to close it and test focus on opening and return. For a small non-modal menu, consider the popover API. Choose a behavior that fits the control before deciding how to manage its visual layer.
+
+[Technical source · www.w3.org](https://www.w3.org/TR/css-position-4/#top-layer)
+
+## Fix one menu without raising every card \{#menu-scope\}
+
+In a grid of product cards, raising the active card can be appropriate when its menu should cover neighboring thumbnails. Apply the higher level only while the menu is open. Close it and verify that a nearby card can now open its own menu above the first one. Check keyboard activation as well as pointer interaction. A hover-only rule stops working when the pointer leaves the trigger.
+
+If a menu must cross several clipping or stacking boundaries, reconsider where the menu is rendered. Moving it to a shared overlay container changes the ancestors used for position, inheritance and focus navigation. Recheck scrolling, text direction, theme variables and the route back to the trigger before treating the move as complete.
 
 ## Related reading \{#related\}
 
-- [How do I keep rounded corners without clipping a shadow?](/learn-css/overflow)
+- [CSS positioning](/learn-css/position)
+- [CSS isolation](/learn-css/isolation)
+- [CSS pointer-events](/learn-css/pointer-events)
+- [How CSS overflow controls clipping and scrolling](/learn-css/overflow)
 - [Learn CSS](/learn-css)
 - [Declarations](/reference/rules/declarations)
 - [Install Master CSS](/guide/installation)

@@ -1,0 +1,105 @@
+[
+  {
+    "id": "tail-geometry",
+    "en": [
+      "Place the tip precisely",
+      "The paragraph establishes a containing block. Its empty `::after` square is `16px` across with its bottom `7px` outside the paragraph, so the center lies `1px` inside. Without rotation, a flat strip sticks out. Apply `(rotate:45deg)::after` to the paragraph to turn that strip into a point.",
+      "After rotation the distance from center to tip is half the diagonal, about `11.31px`. Subtract the center’s inset to find the exposed height, about `10.31px`. Reserve at least that much room before the next message because an absolutely positioned tail adds no line height."
+    ],
+    "tw": [
+      "精準決定尾尖位置",
+      "段落建立包含區塊。空白的 `::after` 正方形邊長 `16px`，底邊超出段落 `7px`，所以中心在邊界內 `1px`。沒有旋轉時露出一段平邊。在段落加上 `(rotate:45deg)::after`，就會將平邊轉成尖角。",
+      "旋轉後從中心到尾尖的距離是對角線的一半，約 `11.31px`。扣掉中心內縮量，露出的高度約為 `10.31px`。絕對定位的尾巴不會增加行高，請在下一則訊息前至少留這麼多空間。"
+    ],
+    "cn": [
+      "精确确定尾尖位置",
+      "段落建立包含块。空白的 `::after` 正方形边长 `16px`，底边超出段落 `7px`，所以中心在边界内 `1px`。没有旋转时露出一段平边。在段落上加 `(rotate:45deg)::after`，就会把平边转成尖角。",
+      "旋转后从中心到尾尖的距离是对角线的一半，约 `11.31px`。扣掉中心内缩量，露出的高度约为 `10.31px`。绝对定位的尾巴不会增加行高，请在下一条消息前至少留出这么多空间。"
+    ],
+    "ja": [
+      "先端の位置を正確に決める",
+      "段落が包含ブロックを作ります。空の `::after` は一辺 `16px` の正方形で、下辺が段落の外に `7px` 出ています。中心は辺の内側 `1px` にあります。回転前は平らな帯が突き出しています。段落に `(rotate:45deg)::after` を付けて先端をとがらせます。",
+      "回転後の中心から先端までの距離は対角線の半分で、約 `11.31px` です。中心の入り込みを引くと見えている高さは約 `10.31px` です。絶対配置のしっぽは行の高さを増やさないので、次のメッセージまでに少なくともその分の余白を取ります。"
+    ],
+    "ko": [
+      "꼬리 끝 위치 정확히 정하기",
+      "문단이 컨테이닝 블록을 만듭니다. 빈 `::after` 정사각형은 한 변이 `16px`이고 아래쪽이 문단 밖으로 `7px` 나가므로 중심은 경계 안쪽 `1px`에 있습니다. 회전 전에는 평평한 띠가 나옵니다. 문단에 `(rotate:45deg)::after`를 붙여 끝을 뾰족하게 만듭니다.",
+      "회전 후 중심부터 끝까지의 거리는 대각선의 절반인 약 `11.31px`입니다. 중심이 안으로 들어온 만큼 빼면 밖으로 나온 높이는 약 `10.31px`입니다. 절대 위치의 꼬리는 줄 높이를 늘리지 않으므로 다음 메시지까지 적어도 그만큼의 공간을 남깁니다."
+    ],
+    "th": [
+      "วางปลายหางให้แม่นยำ",
+      "ย่อหน้าสร้างกรอบอ้างอิงให้สี่เหลี่ยมจัตุรัสว่าง `::after` ที่ยาวด้านละ `16px` ขอบล่างยื่นออกจากย่อหน้า `7px` ศูนย์กลางจึงอยู่ด้านใน `1px` เมื่อยังไม่หมุน ส่วนที่ยื่นออกมาจะเป็นแถบขอบแบน ใส่ `(rotate:45deg)::after` ที่ย่อหน้าเพื่อเปลี่ยนเป็นปลายแหลม",
+      "หลังหมุน ระยะจากศูนย์กลางถึงปลายคือครึ่งหนึ่งของเส้นทแยงมุมหรือประมาณ `11.31px` ลบระยะที่ศูนย์กลางอยู่ด้านใน จะได้ความสูงที่โผล่มาราว `10.31px` หางที่จัดตำแหน่งแบบสัมบูรณ์ไม่เพิ่มความสูงบรรทัด จึงควรเว้นที่ก่อนข้อความถัดไปอย่างน้อยเท่านี้"
+    ]
+  },
+  {
+    "id": "incoming-outgoing",
+    "en": [
+      "Switch sides for a reply",
+      "Give each message a minimum width so the tail fits between the rounded corners, even for a one-character reply. Let long messages wrap within the column. The tail uses logical offsets to follow the sender’s side in either reading direction.",
+      "The lowest part of the text needs enough clear padding to avoid the top corner of the rotated square. The example uses a single opaque color for each message and its tail. A translucent fill would paint twice where the two overlap and leave a visible seam."
+    ],
+    "tw": [
+      "讓回覆的尾巴換邊",
+      "每則訊息設一個最小寬度，即使只回覆一個字，兩個圓角之間也放得下尾巴。長訊息則在欄位內換行。尾巴用邏輯偏移量定位，切換閱讀方向時仍跟著傳送者所在的一側。",
+      "文字下緣需要足夠的內距，避開旋轉後正方形的頂角。範例中每則訊息和它的尾巴共用同一個不透明顏色。若半透明，重疊的地方會畫兩次，讓接縫處出現色差。"
+    ],
+    "cn": [
+      "让回复的尾巴换边",
+      "每条消息设置一个最小宽度，即使只回复一个字，两个圆角之间也放得下尾巴。长消息则在所在列内换行。尾巴用逻辑偏移量定位，切换阅读方向时仍跟着发送者所在的一侧。",
+      "文字下缘需要足够的内边距，避开旋转后正方形的顶角。示例中每条消息和它的尾巴共用同一个不透明颜色。若半透明，重叠处会绘制两次，让接缝处出现色差。"
+    ],
+    "ja": [
+      "返信でしっぽの位置を変える",
+      "各メッセージに最小幅を与え、1 文字の返信でも角丸の間にしっぽが収まるようにします。長いメッセージは列の中で折り返します。しっぽに論理的な位置指定を使うと、読む方向が変わっても送信者の側に付きます。",
+      "文字の下端には、回転した正方形の上の角と重ならないだけのパディングが必要です。例ではメッセージごとに本体としっぽに同じ不透明色を使います。半透明だと重なる部分が二度塗られ、継ぎ目に色の差が出ます。"
+    ],
+    "ko": [
+      "답장에 따라 꼬리 위치 바꾸기",
+      "메시지마다 최소 너비를 지정해 한 글자 답장도 둥근 모서리 사이에 꼬리가 들어가게 합니다. 긴 메시지는 열 안에서 줄바꿈합니다. 꼬리는 논리적 오프셋을 써서 읽는 방향이 바뀌어도 보낸 사람 쪽을 따릅니다.",
+      "글자의 아래쪽과 회전한 정사각형의 위쪽 모서리가 겹치지 않게 패딩을 충분히 둡니다. 예제는 각 메시지와 꼬리에 같은 불투명한 색을 씁니다. 반투명하게 채우면 겹치는 부분에 두 번 칠해져 경계에 색 차이가 생깁니다."
+    ],
+    "th": [
+      "สลับด้านหางเมื่อเป็นข้อความตอบ",
+      "กำหนดความกว้างต่ำสุดให้แต่ละข้อความเพื่อให้หางพอดีระหว่างมุมมนแม้ตอบเพียงตัวอักษรเดียว ให้ข้อความยาวตัดบรรทัดในคอลัมน์ หางใช้ระยะออฟเซตตามทิศการเขียนจึงอยู่ฝั่งผู้ส่งเมื่อเปลี่ยนทิศการอ่าน",
+      "เผื่อแพดดิงใต้ข้อความให้พอหลบมุมบนของสี่เหลี่ยมที่หมุนแล้ว ตัวอย่างใช้สีทึบเดียวกันสำหรับแต่ละข้อความกับหาง ถ้าใช้สีโปร่งแสงจะมีการวาดทับสองครั้งในส่วนที่ซ้อนกันจนเห็นรอยต่อที่สีต่างจากบริเวณอื่น"
+    ],
+    "css": ".message {\n  --surface: #d5eafa;\n  position: relative;\n  box-sizing: border-box;\n  inline-size: fit-content;\n  min-inline-size: min(5em, 100%);\n  max-inline-size: min(28em, 100%);\n  margin: 0 0 1.5em;\n  padding: 1em;\n  border-radius: 1em;\n  overflow-wrap: anywhere;\n  color: #143d61;\n  background-color: var(--surface);\n}\n.message::after {\n  content: \"\";\n  position: absolute;\n  inset-block-end: -.45em;\n  inset-inline-start: 1.5em;\n  width: 1em;\n  height: 1em;\n  rotate: 45deg;\n  background-color: var(--surface);\n  pointer-events: none;\n}\n.reply {\n  --surface: #c9efe4;\n  margin-inline-start: auto;\n}\n.reply::after {\n  inset-inline-start: auto;\n  inset-inline-end: 1.5em;\n}",
+    "html": "<div lang=\"en\">\n  <p class=\"message\">Mia · Gate 9?</p>\n  <p class=\"message reply\">Jo · Yes</p>\n</div>",
+    "source": "https://drafts.csswg.org/css-logical-1/#inset-properties"
+  },
+  {
+    "id": "seams",
+    "en": [
+      "Check the joint and the reading order",
+      "For a border or shadow that should follow the entire silhouette, inspect the joint at high zoom. Two separate borders can draw an unwanted line across the tail. A single `filter: drop-shadow(0 2px 4px #0003)` on the assembled bubble can follow the combined opaque outline when the background is solid.",
+      "Try the longest message, the shortest reply and a narrow chat panel. Keep the sender’s name in the content. If print styles remove the colored areas or a screen reader skips the decoration, the conversation still needs to identify each speaker."
+    ],
+    "tw": [
+      "檢查接合處和閱讀順序",
+      "若邊框或陰影需要沿著整體輪廓，請放大檢查接合處。兩條獨立的邊框可能在尾巴上畫出多餘的橫線。若底色為實色，可以在組合後的泡泡套用一次 `filter: drop-shadow(0 2px 4px #0003)`，讓陰影跟著合併後的不透明輪廓。",
+      "試用最長的訊息、最短的回覆和狹窄的聊天面板。傳送者的名字要寫在內容裡。即使列印樣式移除色塊，或螢幕閱讀器略過裝飾，仍要能知道每句話是誰說的。"
+    ],
+    "cn": [
+      "检查接合处和阅读顺序",
+      "若边框或阴影需要沿着整体轮廓，请放大检查接合处。两条独立的边框可能在尾巴上画出多余的横线。若底色为纯色，可以在组合后的气泡上应用一次 `filter: drop-shadow(0 2px 4px #0003)`，让阴影跟着合并后的不透明轮廓。",
+      "试用最长的消息、最短的回复和狭窄的聊天面板。发送者的名字要写在内容里。即使打印样式移除色块，或屏幕阅读器忽略装饰，仍要能知道每句话是谁说的。"
+    ],
+    "ja": [
+      "接合部と読む順序を確認する",
+      "全体の輪郭に境界線や影を付けたいときは、接合部を拡大して調べます。別々の境界線ではしっぽを横切る不要な線が出ることがあります。単色の不透明な背景なら、合成した吹き出しに `filter: drop-shadow(0 2px 4px #0003)` を一度かけると影が全体の輪郭に沿います。",
+      "最長のメッセージ、最短の返信、狭いチャット欄を試します。送信者名は本文に残します。印刷時に色の面が消えたり、スクリーンリーダーが装飾を飛ばしたりしても、発言者が分かるようにします。"
+    ],
+    "ko": [
+      "이음새와 읽기 순서 확인하기",
+      "전체 실루엣을 따라 테두리나 그림자를 그리려면 크게 확대해 이음새를 확인합니다. 테두리를 따로 그리면 꼬리를 가로지르는 불필요한 선이 생길 수 있습니다. 불투명한 단색 배경이라면 조합한 말풍선에 `filter: drop-shadow(0 2px 4px #0003)`를 한 번 적용해 합쳐진 윤곽을 따라 그림자를 만들 수 있습니다.",
+      "가장 긴 메시지와 가장 짧은 답장, 좁은 채팅 패널을 시험합니다. 보낸 사람 이름은 내용에 남겨 둡니다. 인쇄할 때 색 영역이 없어지거나 스크린 리더가 장식을 건너뛰어도 누가 한 말인지 알아야 합니다."
+    ],
+    "th": [
+      "ตรวจรอยต่อและลำดับการอ่าน",
+      "ถ้าต้องการให้เส้นขอบหรือเงาตามรูปร่างทั้งหมด ให้ขยายดูรอยต่อ เส้นขอบแยกสองชุดอาจทำให้มีเส้นเกินพาดหาง เมื่อพื้นเป็นสีทึบให้ใส่ `filter: drop-shadow(0 2px 4px #0003)` ครั้งเดียวที่กล่องข้อความซึ่งรวมหางแล้ว เงาจะตามขอบทึบของรูปที่ประกอบกัน",
+      "ลองข้อความยาวที่สุด คำตอบสั้นที่สุด และแผงแชตแคบ เก็บชื่อผู้ส่งไว้ในเนื้อหา แม้สไตล์พิมพ์จะเอาพื้นสีออกหรือโปรแกรมอ่านหน้าจอข้ามส่วนตกแต่ง ก็ยังต้องทราบว่าใครพูดแต่ละประโยค"
+    ],
+    "source": "https://drafts.csswg.org/filter-effects/#funcdef-filter-drop-shadow"
+  }
+]

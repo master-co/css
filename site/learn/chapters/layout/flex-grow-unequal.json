@@ -1,0 +1,104 @@
+[
+  {
+    "id": "trace-the-difference",
+    "en": [
+      "Explain the 80px difference",
+      "Select A and B in the inspector. Both compute to `flex-grow: 1`. A has `flex-basis: auto`. With `box-sizing: content-box`, its `80px` width sets its starting content size. B already has a zero basis. The horizontal padding costs `12px` per item. In a `200px` row that leaves `96px` to distribute.",
+      "Each item gains `48px`. A measures `80px + 48px + 12px = 140px` and B measures `0px + 48px + 12px = 60px`. Equal growth preserves the original difference. Widening the row by another `40px` would add `20px` to each and keep that difference intact."
+    ],
+    "tw": [
+      "找出相差 80px 的原因",
+      "在元素檢查器選取 A 和 B，兩項的計算值都是 `flex-grow: 1`。A 用 `flex-basis: auto` 和 `box-sizing: content-box`，所以指定的 `80px` 是內容的起始寬度。B 的基準已是零。每項的水平內距共 `12px`。在 `200px` 寬的列裡，還剩 `96px` 可以分配。",
+      "每項增加 `48px`。A 寬 `80px + 48px + 12px = 140px`，B 寬 `0px + 48px + 12px = 60px`。兩者增加相同的寬度，原本的差距就保留下來。即使把整列再加寬 `40px`，兩項也只會各多 `20px`，差距依舊。"
+    ],
+    "cn": [
+      "找出相差 80px 的原因",
+      "在元素检查器中选中 A 和 B，两项的计算值都是 `flex-grow: 1`。A 用 `flex-basis: auto` 和 `box-sizing: content-box`，所以指定的 `80px` 是内容的起始宽度。B 的基准已是零。每项的水平内边距共 `12px`。在 `200px` 宽的行里，还剩 `96px` 可以分配。",
+      "每项增加 `48px`。A 宽 `80px + 48px + 12px = 140px`，B 宽 `0px + 48px + 12px = 60px`。两者增加相同的宽度，原有差距就保留下来。即使把整行再加宽 `40px`，两项也只会各多 `20px`，差距依旧。"
+    ],
+    "ja": [
+      "80px の差をたどる",
+      "開発者ツールで A と B を選ぶと、どちらも計算値は `flex-grow: 1` です。A は `flex-basis: auto` と `box-sizing: content-box` を使うため、指定した `80px` が内容の初期幅になります。B の基準はすでにゼロです。左右のパディングは一つにつき合計 `12px` です。幅 `200px` の行に `96px` が残ります。",
+      "それぞれ `48px` 増えます。A の幅は `80px + 48px + 12px = 140px`、B は `0px + 48px + 12px = 60px` です。同じだけ伸びるので元の差が残ります。行をさらに `40px` 広げても両方とも `20px` ずつ伸び、差は変わりません。"
+    ],
+    "ko": [
+      "80px 차이가 생긴 이유",
+      "요소 검사기에서 A와 B를 선택하세요. 계산값은 둘 다 `flex-grow: 1`입니다. A는 `flex-basis: auto`와 `box-sizing: content-box`를 사용하므로 지정한 `80px`이 콘텐츠의 시작 너비입니다. B는 이미 기준 크기가 0입니다. 가로 안쪽 여백은 항목당 합계 `12px`입니다. `200px` 행에서 분배할 공간은 `96px`입니다.",
+      "각각 `48px` 늘어납니다. A의 너비는 `80px + 48px + 12px = 140px`, B는 `0px + 48px + 12px = 60px`입니다. 늘어나는 폭이 같아서 처음 차이가 그대로 남습니다. 행을 `40px` 더 넓혀도 각각 `20px`씩 더 받을 뿐 차이는 같습니다."
+    ],
+    "th": [
+      "หาที่มาของส่วนต่าง 80px",
+      "เลือก A กับ B ในเครื่องมือตรวจองค์ประกอบ ทั้งสองมีค่าที่คำนวณแล้วเป็น `flex-grow: 1` ส่วน A ใช้ `flex-basis: auto` และ `box-sizing: content-box` ค่า `80px` ที่กำหนดจึงเป็นความกว้างเริ่มต้นของเนื้อหา ขณะที่ B มีฐานศูนย์อยู่แล้ว ระยะขอบในแนวนอนรวมรายการละ `12px` ในแถวกว้าง `200px` จึงเหลือให้แบ่ง `96px`",
+      "แต่ละรายการได้เพิ่ม `48px` ทำให้ A กว้าง `80px + 48px + 12px = 140px` และ B กว้าง `0px + 48px + 12px = 60px` เมื่อขยายเท่ากัน ส่วนต่างเดิมจึงยังอยู่ แม้ขยายแถวอีก `40px` ทั้งคู่ก็จะได้เพิ่มคนละ `20px` และต่างกันเท่าเดิม"
+    ],
+    "source": "https://www.w3.org/TR/css-flexbox-1/#resolve-flexible-lengths"
+  },
+  {
+    "id": "match-the-bases",
+    "en": [
+      "Fix the starting sizes on the right elements",
+      "Apply `basis(0)` to A in the example. With neither item claiming a starting width, `176px` remains after padding. Each receives `88px`, making both border boxes `100px` wide. Changing the basis alone preserves any existing shrink policy.",
+      "In a pair of form actions, make both buttons direct children of the flex row. If a framework inserts wrappers, size the wrappers as the flexible items and make each button fill its own wrapper. Otherwise the buttons can still look unequal inside two perfectly equal boxes."
+    ],
+    "tw": [
+      "把起始尺寸設在正確的元素上",
+      "範例中，替 A 加上 `basis(0)`。兩項都不先占用寬度，扣完內距還有 `176px`，各自分到 `88px`，最後兩個邊框盒都寬 `100px`。只調整基準尺寸，就能保留原有的收縮設定。",
+      "表單有兩個操作按鈕時，讓兩者都成為 Flex 橫列的直接子元素。若框架在外面多包了一層，就把包裝元素當成伸縮項目，並讓按鈕填滿各自的外層。否則即使兩個外框完全等寬，裡面的按鈕看起來仍可能一大一小。"
+    ],
+    "cn": [
+      "把起始尺寸设在正确的元素上",
+      "示例中，给 A 加上 `basis(0)`。两项都不预先占用宽度，扣完内边距还有 `176px`，各自分到 `88px`，最终两个边框盒都宽 `100px`。只调整基准尺寸，就能保留原来的收缩设置。",
+      "表单有两个操作按钮时，让两者都成为 Flex 行的直接子元素。如果框架在外面多包了一层，就把包裹元素作为伸缩项，让按钮填满各自的外层。否则即使两个外框完全等宽，里面的按钮看起来仍可能一大一小。"
+    ],
+    "ja": [
+      "開始サイズを指定する要素を選ぶ",
+      "例の A に `basis(0)` を付けます。両方とも最初の幅を取らないので、パディングを引くと `176px` 残ります。各項目が `88px` ずつ受け取り、両方の境界ボックスが幅 `100px` になります。基準だけを変えれば既存の縮小設定は変わりません。",
+      "フォームに操作ボタンが二つある場合、両方をフレックス行の直下に置きます。フレームワークがボタンを要素で囲む場合は、その要素を伸縮させ、中のボタンを各要素の幅いっぱいに広げます。外枠が同じ幅でも中のボタンだけ幅が違う場合があるためです。"
+    ],
+    "ko": [
+      "시작 크기를 지정할 요소 고르기",
+      "예제의 A에 `basis(0)`을 적용하세요. 두 항목 모두 시작 너비를 차지하지 않으므로 안쪽 여백을 빼면 `176px`이 남습니다. 각각 `88px`을 받아 두 테두리 상자 모두 너비가 `100px`이 됩니다. 기준 크기만 바꾸면 기존 축소 설정이 유지됩니다.",
+      "폼에 작업 버튼이 두 개라면 모두 플렉스 행의 직계 자식으로 놓으세요. 프레임워크가 버튼을 다른 요소로 감싸면 그 요소를 유연하게 만들고 각 버튼이 감싼 요소를 채우도록 하세요. 바깥 상자 두 개의 너비가 같아도 안쪽 버튼은 서로 다르게 보일 수 있습니다."
+    ],
+    "th": [
+      "ตั้งขนาดต้นให้ถูกองค์ประกอบ",
+      "ใส่ `basis(0)` ที่ A ในตัวอย่าง เมื่อทั้งคู่ไม่จองความกว้างตั้งต้น หักระยะขอบในแล้วจะเหลือ `176px` ได้ส่วนละ `88px` กล่องรวมเส้นขอบจึงกว้าง `100px` เท่ากัน เปลี่ยนเฉพาะฐานจะเก็บกฎการหดเดิมไว้ได้",
+      "ถ้าฟอร์มมีปุ่มสองปุ่ม ให้วางทั้งคู่เป็นลูกโดยตรงของแถวเฟล็กซ์ หากเฟรมเวิร์กเพิ่มกล่องครอบ ให้ตั้งกล่องครอบเป็นรายการที่ยืดหดได้และให้ปุ่มกว้างเต็มกล่องของตัวเอง มิฉะนั้นแม้กล่องนอกเท่ากัน ปุ่มด้านในก็ยังอาจดูไม่เท่ากัน"
+    ],
+    "css": ".actions {\n  display: flex;\n  gap: 0.75rem;\n}\n\n.actions > button {\n  flex: 1 1 0px;\n  min-inline-size: 0;\n  white-space: normal;\n  overflow-wrap: anywhere;\n}",
+    "html": "<div class=\"actions\" lang=\"en\">\n  <button type=\"button\" tabindex=\"0\">Edit</button>\n  <button type=\"button\" tabindex=\"0\">Save a copy</button>\n</div>"
+  },
+  {
+    "id": "stress-the-labels",
+    "en": [
+      "Check the narrowest translation",
+      "Replace one label with your longest translation. Shrink the row until the text wraps. If one button grows wider at that point, check for an automatic minimum, a nonwrapping label or a minimum width set by the button component. Decide whether that limit protects the legibility of an icon or a key action.",
+      "Compare the widths in the browser’s box model, then focus both controls using Tab. If the buttons meet the width target but their labels collide or disappear, give them separate rows at that width. Equal widths alone do not guarantee usable controls."
+    ],
+    "tw": [
+      "測試最擠的語言版本",
+      "把一個標籤換成最長的譯文，再縮窄整列直到文字換行。若其中一個按鈕這時變得較寬，請檢查自動最小尺寸、禁止換行的標籤或按鈕元件自訂的最小寬度。先確認這個下限是否為了讓圖示或重要操作仍可辨認。",
+      "在瀏覽器的盒模型中比較寬度，再用 Tab 依序讓兩個控制項取得焦點。如果按鈕已經等寬，文字卻重疊或消失，請在這個寬度讓按鈕各占一列。等寬只是檢查操作是否方便的其中一步。"
+    ],
+    "cn": [
+      "测试最拥挤的语言版本",
+      "把一个标签换成最长的译文，再缩窄整行直到文字换行。如果其中一个按钮这时变得更宽，请检查自动最小尺寸、禁止换行的标签或按钮组件自定义的最小宽度。先确认这个下限是否为了让图标或重要操作仍可辨认。",
+      "在浏览器的盒模型中比较宽度，再用 Tab 依次让两个控件获得焦点。如果按钮已经等宽，文字却重叠或消失，请在这个宽度让按钮各占一行。等宽只是检查操作是否方便的其中一步。"
+    ],
+    "ja": [
+      "最も長い翻訳で確かめる",
+      "片方のラベルを最も長い翻訳に差し替え、文字が折り返すまで行を狭めます。そのとき片方が広くなるなら、自動最小サイズ、ラベルの折り返し禁止、ボタン部品の最小幅を調べます。アイコンや大切な操作を見分けるために必要な下限かを確認します。",
+      "ブラウザーのボックスモデルで幅を比べ、Tab で両方に順にフォーカスします。同じ幅でもラベルが重なったり消えたりするなら、その幅ではボタンを一つずつ別の行に置きます。幅をそろえた後も操作できることを確かめます。"
+    ],
+    "ko": [
+      "가장 긴 번역문으로 시험하기",
+      "레이블 하나를 가장 긴 번역문으로 바꾸고 글자가 다음 줄로 넘어갈 때까지 행을 좁히세요. 그 지점에서 한쪽 버튼이 더 넓어진다면 자동 최소 크기, 줄바꿈 금지 설정, 버튼 컴포넌트가 지정한 최소 너비를 살펴보세요. 아이콘이나 중요한 작업을 알아보는 데 필요한 하한인지 확인하세요.",
+      "브라우저의 상자 모델에서 너비를 비교하고 Tab으로 두 컨트롤에 차례로 포커스를 주세요. 버튼은 같은 너비인데 레이블이 겹치거나 사라진다면 그 너비에서는 한 줄에 하나씩 놓으세요. 너비가 같아도 조작하기 편한지 따로 확인해야 합니다."
+    ],
+    "th": [
+      "ทดสอบด้วยคำแปลที่ยาวที่สุด",
+      "เปลี่ยนป้ายหนึ่งเป็นคำแปลที่ยาวที่สุดแล้วลดความกว้างแถวจนข้อความขึ้นบรรทัดใหม่ หากปุ่มหนึ่งเริ่มกว้างกว่าอีกปุ่ม ให้ตรวจขนาดขั้นต่ำอัตโนมัติ ป้ายที่ห้ามตัดบรรทัด และความกว้างขั้นต่ำจากคอมโพเนนต์ปุ่ม ตรวจว่าขีดจำกัดนั้นจำเป็นต่อการมองเห็นไอคอนหรือการอ่านคำสั่งสำคัญหรือไม่",
+      "เปรียบเทียบความกว้างในโมเดลกล่องของเบราว์เซอร์ แล้วกด Tab ไปยังปุ่มทั้งคู่ตามลำดับ หากปุ่มกว้างเท่ากันแต่ข้อความซ้อนหรือหาย ให้แยกปุ่มคนละแถวที่ความกว้างนี้ ปุ่มที่กว้างเท่ากันยังต้องตรวจว่าใช้งานได้สะดวกด้วย"
+    ]
+  }
+]

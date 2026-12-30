@@ -1,0 +1,209 @@
+[
+  {
+    "id": "where-color-goes",
+    "keys": [
+      "none",
+      "linear-gradient(90deg, black, transparent)",
+      "radial-gradient(black, transparent)"
+    ],
+    "en": [
+      "Why the black end looks blue",
+      "With a single `none` value, the panel appears in its normal colors. Its background and lettering are both fully opaque.",
+      "The mask is opaque at the left, so the blue surface shows there. Halfway across the 176px box, at 88px, the mask passes through about half the opacity. At the far right the page behind the panel shows through.",
+      "The strongest part moves to the center. The gradient fades outward toward the corners. Look at the first and last letters. They fade according to distance from the center, just like the background beneath them."
+    ],
+    "tw": [
+      "為什麼黑色那一端看起來是藍的",
+      "單獨使用 `none`，面板呈現原來的顏色。背景與字母都完全不透明。",
+      "遮罩左側不透明，因此會看到藍色表面。176px 盒子的中點在 88px 處，遮罩會保留約一半的不透明度。最右側則會透出面板後面的頁面。",
+      "最明顯的部分移到中央。漸層往外朝角落淡出。觀察第一個和最後一個字母，它們會和底下的背景一樣，依距離中心的遠近變淡。"
+    ],
+    "cn": [
+      "为什么黑色那一端看起来是蓝的",
+      "单独使用 `none`，面板呈现原来的颜色。背景和字母都完全不透明。",
+      "蒙版左侧不透明，因此会看到蓝色表面。176px 盒子的中点在 88px 处，蒙版会保留约一半的不透明度。最右侧则会透出面板后面的页面。",
+      "最明显的部分移到中央。渐变向外朝角落淡出。观察第一个和最后一个字母，它们会和底下的背景一样，按距离中心的远近变淡。"
+    ],
+    "ja": [
+      "黒い側が青く見える理由",
+      "`none` を単独で指定するとパネルが通常の色で表示されます。背景も文字も完全に不透明です。",
+      "マスクの左側は不透明なので青い面が見えます。幅 176px のちょうど真ん中、88px の位置では不透明度が約半分になります。右端ではパネルの後ろのページが透けて見えます。",
+      "最も濃く見える部分が中央に移ります。グラデーションは角に向かって薄くなります。両端の文字を見ると、背景と同じように中央からの距離に応じて薄くなっています。"
+    ],
+    "ko": [
+      "검은 쪽이 파란색으로 보이는 이유",
+      "`none`을 단독으로 사용하면 패널의 원래 색이 보입니다. 배경과 글자 모두 완전히 불투명합니다.",
+      "마스크 왼쪽이 불투명해 파란 면이 드러납니다. 너비 176px 상자의 가운데인 88px 지점에서 마스크는 불투명도를 약 절반만 남깁니다. 맨 오른쪽에서는 패널 뒤 페이지가 비칩니다.",
+      "가장 진한 부분이 가운데로 옮겨 갑니다. 그라데이션은 모서리 쪽으로 갈수록 옅어집니다. 첫 글자와 마지막 글자를 보면 아래 배경처럼 중심에서 떨어진 거리에 따라 흐려집니다."
+    ],
+    "th": [
+      "ทำไมด้านสีดำจึงเห็นเป็นสีน้ำเงิน",
+      "เมื่อใช้ `none` ค่าเดียว แผงจะแสดงสีตามปกติ ทั้งพื้นหลังและตัวอักษรทึบเต็มที่",
+      "ด้านซ้ายของมาสก์ทึบจึงเห็นพื้นสีน้ำเงิน ตรงกึ่งกลางของกล่องกว้าง 176px ที่ระยะ 88px มาสก์คงความทึบไว้ประมาณครึ่งหนึ่ง ที่ริมขวาจะมองทะลุเห็นหน้าด้านหลัง",
+      "ส่วนที่เห็นชัดที่สุดย้ายไปตรงกลาง การไล่สีจางออกไปหามุมต่าง ๆ สังเกตตัวอักษรแรกและสุดท้าย ทั้งคู่จางตามระยะจากจุดศูนย์กลางเช่นเดียวกับพื้นหลังด้านล่าง"
+    ]
+  },
+  {
+    "id": "alpha-or-luminance",
+    "en": [
+      "Read the same gradient two ways",
+      "Replace the transparent stop with white. A black-to-white CSS gradient is fully opaque at both ends and everywhere between them. Under the default `mask-mode: match-source`, an ordinary CSS image supplies alpha values. The entire panel is now visible.",
+      "Change the mode to `luminance`. Dark pixels now hide more of the target and bright ones reveal more, with transparency still taken into account. The black end hides the panel and white reveals it. The panel now fades toward the left, reversing the effect in the original demo.",
+      "An SVG `mask` element commonly uses luminance by default. When reusing a black icon as a stencil, check whether the URL points to an ordinary image or references a mask element inside an SVG. That distinction can explain a missing icon."
+    ],
+    "tw": [
+      "同一個漸層的兩種讀法",
+      "把透明色標換成白色。黑到白的 CSS 漸層從頭到尾都完全不透明。預設的 `mask-mode: match-source` 會讓一般 CSS 圖片提供 Alpha 值，因此整個面板現在都看得見。",
+      "把模式改為 `luminance`。深色像素會遮住較多目標內容，亮色像素顯露較多，透明度仍會列入計算。黑端遮住面板，白端讓面板顯現。面板現在朝左淡出，和原始範例的效果相反。",
+      "SVG 的 `mask` 元素通常預設使用亮度。若拿黑色圖示當遮罩，請確認網址是指向一般圖片，還是參照 SVG 內部的遮罩元素。這個差別可能就是圖示消失的原因。"
+    ],
+    "cn": [
+      "同一个渐变的两种读法",
+      "把透明色标换成白色。黑到白的 CSS 渐变从头到尾都完全不透明。默认的 `mask-mode: match-source` 会让普通 CSS 图片提供 Alpha 值，因此整个面板现在都能看到。",
+      "把模式改为 `luminance`。深色像素会遮住更多目标内容，亮色像素显露更多，透明度仍会计入。黑端遮住面板，白端让面板显现。面板现在向左淡出，和原始示例的效果相反。",
+      "SVG 的 `mask` 元素通常默认使用亮度。如果用黑色图标当蒙版，请确认网址是指向普通图片，还是引用 SVG 内部的蒙版元素。这个差别可能就是图标消失的原因。"
+    ],
+    "ja": [
+      "同じグラデーションを二通りに読む",
+      "透明のカラーストップを白に変えます。黒から白への CSS グラデーションは両端もその間も完全に不透明です。既定の `mask-mode: match-source` では通常の CSS 画像はアルファ値を使うので、パネル全体が見えます。",
+      "モードを `luminance` に変えます。暗い画素ほど対象を隠し、明るい画素ほど見せます。透明度も考慮されます。黒の側でパネルが隠れ、白の側で見えます。同じ白黒の画像で元の例と逆向きの効果になります。",
+      "SVG の `mask` 要素は通常、既定で輝度を使います。黒いアイコンを型にする場合、URL が通常の画像を指すのか、SVG 内のマスク要素を参照するのか確認してください。この違いでアイコンが消える場合があります。"
+    ],
+    "ko": [
+      "같은 그라데이션을 두 가지로 읽기",
+      "투명한 색상 정지점을 흰색으로 바꾸세요. 검은색에서 흰색으로 이어지는 CSS 그라데이션은 양 끝과 그 사이가 모두 불투명합니다. 기본 `mask-mode: match-source`에서 일반 CSS 이미지는 알파 값을 사용하므로 패널 전체가 보입니다.",
+      "모드를 `luminance`로 바꿉니다. 어두운 픽셀은 대상을 더 가리고 밝은 픽셀은 더 드러내며 투명도도 반영합니다. 검은 쪽에서 패널이 숨겨지고 흰 쪽에서 보입니다. 같은 흑백 이미지로 원래 예제와 반대 방향의 효과가 납니다.",
+      "SVG `mask` 요소는 보통 기본적으로 휘도를 사용합니다. 검은 아이콘을 본으로 쓴다면 URL이 일반 이미지를 가리키는지 SVG 안의 마스크 요소를 참조하는지 확인합니다. 이 차이 때문에 아이콘이 사라질 수 있습니다."
+    ],
+    "th": [
+      "อ่านการไล่สีเดียวกันสองแบบ",
+      "เปลี่ยนจุดสีโปร่งใสเป็นสีขาว การไล่สี CSS จากดำไปขาวทึบเต็มที่ทั้งสองปลายและทุกจุดระหว่างนั้น ภายใต้ค่าเริ่มต้น `mask-mode: match-source` ภาพ CSS ปกติใช้ค่าแอลฟา จึงเห็นทั้งแผง",
+      "เปลี่ยนโหมดเป็น `luminance` พิกเซลมืดจะซ่อนเป้าหมายมากขึ้น ส่วนพิกเซลสว่างจะเผยมากขึ้น โดยยังคำนึงถึงความโปร่งใส ปลายสีดำซ่อนแผง ส่วนสีขาวเผยแผง ภาพขาวดำเดิมจึงให้ทิศทางตรงข้ามกับตัวอย่างแรก",
+      "องค์ประกอบ `mask` ของ SVG มักใช้ความสว่างเป็นค่าเริ่มต้น หากนำไอคอนสีดำมาเป็นแม่แบบ ให้ตรวจว่า URL ชี้ไปที่รูปภาพทั่วไปหรืออ้างอิงองค์ประกอบมาสก์ใน SVG ความต่างนี้อาจเป็นสาเหตุที่ไอคอนหายไป"
+    ],
+    "css": ".band {\n  width: 176px;\n  height: 48px;\n  background: #196398;\n  mask-image: linear-gradient(90deg, black, white);\n}\n.band.brightness { mask-mode: luminance; }",
+    "html": "<div class=\"band\"></div>\n<div class=\"band brightness\"></div>",
+    "source": "https://drafts.csswg.org/css-masking-1/#the-mask-mode"
+  },
+  {
+    "id": "separate-layer",
+    "en": [
+      "Fade a pattern and keep the heading solid",
+      "A mask on a banner is applied after the banner and all its descendants are rendered together. A heading inside it fades along with the pattern. Setting `mask-image: none` on the heading cannot undo the parent’s result.",
+      "Here the heading sits on an ordinary light background. Draw stripes on a separate `::before` layer behind it and apply the gradient mask there. Keep most of the left side transparent so the text has a quiet background. The stripes gradually appear toward the right edge.",
+      "Resize the banner and replace the heading with a longer one. Even if it wraps, the letters should stay solid. Check the text against the strongest stripe as well as the plain background."
+    ],
+    "tw": [
+      "讓圖案漸淡，標題保持清晰",
+      "橫幅和所有後代會先一起渲染，才套用橫幅的遮罩。裡面的標題也會跟著圖案淡出。即使在標題上設定 `mask-image: none`，也無法抵消父元素的效果。",
+      "這裡讓標題放在一般淺色背景上。在它後方另用 `::before` 圖層繪製條紋，把漸層遮罩套在這一層。左側大部分保持透明，讓文字背後的圖案不干擾閱讀。條紋朝右緣逐漸顯現。",
+      "調整橫幅大小，換上較長的標題。即使換行，文字仍應保持不透明。除了純色背景，也要在最明顯的條紋上檢查文字。"
+    ],
+    "cn": [
+      "让图案渐淡，标题保持清晰",
+      "横幅和所有后代会先一起渲染，再应用横幅的蒙版。里面的标题也会随图案淡出。即使在标题上设置 `mask-image: none`，也无法抵消父元素的效果。",
+      "这里让标题放在普通浅色背景上。在它后方另用 `::before` 图层绘制条纹，把渐变蒙版应用到这一层。左侧大部分保持透明，让文字背后的图案不干扰阅读。条纹向右边缘逐渐显现。",
+      "调整横幅大小，换上较长的标题。即使换行，文字仍应保持不透明。除了纯色背景，也要在最明显的条纹上检查文字。"
+    ],
+    "ja": [
+      "模様だけを薄くして見出しを残す",
+      "バナーのマスクはバナーとすべての子孫をまとめてレンダリングした後に適用されます。中の見出しも模様と一緒に薄くなります。見出しに `mask-image: none` を指定しても親の効果は取り消せません。",
+      "ここでは通常の明るい背景に見出しを置きます。その後ろの `::before` レイヤーに縞模様を描き、そこにグラデーションマスクをかけます。左側の大部分を透明にして文字を読みやすくします。右端に向かって縞模様が徐々に現れます。",
+      "バナーの幅を変えて長い見出しに置き換えます。折り返しても文字は不透明なままです。無地の背景だけでなく模様が最も濃い部分でも読みやすさを確かめます。"
+    ],
+    "ko": [
+      "무늬만 옅게 하고 제목은 선명하게 유지하기",
+      "배너와 모든 하위 요소가 함께 렌더링된 다음 배너에 마스크가 적용됩니다. 안에 있는 제목도 무늬와 함께 옅어집니다. 제목에 `mask-image: none`을 지정해도 부모의 효과를 취소할 수 없습니다.",
+      "여기서는 밝은 일반 배경에 제목을 놓습니다. 그 뒤에 별도 `::before` 레이어로 줄무늬를 그리고 그 레이어에 그라데이션 마스크를 적용합니다. 왼쪽 대부분은 투명하게 유지해 글을 읽기 쉽게 합니다. 오른쪽 가장자리로 갈수록 줄무늬가 점차 드러납니다.",
+      "배너 크기를 조정하고 더 긴 제목으로 바꿔 보세요. 줄이 바뀌어도 글자는 불투명해야 합니다. 단색 배경과 줄무늬가 가장 진한 부분에서 모두 읽기 쉬운지 확인합니다."
+    ],
+    "th": [
+      "ทำให้ลายจางแต่หัวข้อยังชัด",
+      "มาสก์บนแบนเนอร์จะมีผลหลังจากเรนเดอร์แบนเนอร์และองค์ประกอบลูกหลานทั้งหมดรวมกัน หัวข้อข้างในจึงจางตามลายไปด้วย การตั้ง `mask-image: none` ที่หัวข้อไม่สามารถยกเลิกผลขององค์ประกอบแม่ได้",
+      "ในตัวอย่างนี้หัวข้ออยู่บนพื้นสีอ่อนปกติ วาดลายทางบนเลเยอร์ `::before` แยกไว้ด้านหลังแล้วใส่มาสก์ไล่สีที่ชั้นนั้น ให้พื้นที่ด้านซ้ายส่วนใหญ่โปร่งใสเพื่อให้อ่านข้อความง่าย ลายทางจะค่อย ๆ ปรากฏเมื่อเข้าใกล้ขอบขวา",
+      "ปรับขนาดแบนเนอร์แล้วเปลี่ยนเป็นหัวข้อยาวขึ้น แม้ตัดบรรทัด ตัวอักษรยังควรทึบ ตรวจการอ่านข้อความทั้งตรงลายที่เข้มที่สุดและบนพื้นเรียบ"
+    ],
+    "css": ".banner {\n  position: relative;\n  isolation: isolate;\n  padding: 1rem;\n  background: #f3f8fc;\n  color: #17334f;\n}\n.banner::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  z-index: -1;\n  background: repeating-linear-gradient(\n    -45deg, #aed6de 0 6px, transparent 6px 14px\n  );\n  mask-image: linear-gradient(90deg, transparent 40%, black);\n}",
+    "html": "<h2 class=\"banner\">Coastal trails</h2>",
+    "source": "https://drafts.csswg.org/css-masking-1/#the-mask-image-rendering-model"
+  },
+  {
+    "id": "invisible-target",
+    "en": [
+      "An invisible edge can still catch a click",
+      "A CSS mask changes pixels, while the original box still participates in layout and pointer hit testing. A fully transparent end of a link can intercept a click meant for the content under it. It can also leave keyboard focus on controls you can no longer see.",
+      "For a purely decorative overlay above interactive content, consider `pointer-events: none` on the overlay. Keep links and buttons out of that layer. This pointer setting alone does not remove focusable elements from keyboard navigation.",
+      "If a hard-edged hole should let clicks pass through the cutout, use `clip-path` on the artwork. Test both by clicking the same spot. Then navigate by keyboard and check where the focus indicator appears."
+    ],
+    "tw": [
+      "看不見的邊緣仍可能攔下點擊",
+      "CSS 遮罩改變像素，原來的盒子仍參與排版和指標命中測試。連結完全透明的末端，可能攔下原本要點擊下方內容的操作。看不見的控制項也可能取得鍵盤焦點。",
+      "若互動內容上方的覆蓋層純粹用來裝飾，可在這一層考慮使用 `pointer-events: none`。把連結和按鈕放在這層外面。只改指標設定，無法讓可聚焦元素退出鍵盤導覽。",
+      "若希望點擊穿過邊界清楚的缺口，可在圖案上使用 `clip-path`。兩種方式都在同一處點擊測試，再用鍵盤導覽，檢查焦點指示出現的位置。"
+    ],
+    "cn": [
+      "看不见的边缘仍可能拦下点击",
+      "CSS 蒙版改变像素，原来的盒子仍参与布局和指针命中测试。链接完全透明的末端可能拦下原本要点击下方内容的操作。看不见的控件也可能获得键盘焦点。",
+      "如果交互内容上方的覆盖层纯粹用来装饰，可以考虑在这一层使用 `pointer-events: none`。把链接和按钮放在这层外面。只改指针设置，无法让可聚焦元素退出键盘导航。",
+      "如果希望点击穿过边界清晰的缺口，可以在图案上使用 `clip-path`。两种方式都在同一处点击测试，再用键盘导航，检查焦点指示出现的位置。"
+    ],
+    "ja": [
+      "見えない端がクリックを受け取ることがある",
+      "CSS マスクで変わるのは画素で、元のボックスはレイアウトにもポインターのヒットテストにも使われます。完全に透明なリンクの端が、その下のコンテンツへのクリックを受け取ることがあります。見えなくなった操作部にもキーボードフォーカスは移動できます。",
+      "操作するコンテンツの上に装飾だけを重ねるなら、そのレイヤーに `pointer-events: none` を検討します。リンクやボタンは外に置きます。ポインターの設定だけではフォーカス可能な要素をキーボード操作の順序から外せません。",
+      "境界が明確な切り欠きにクリックを通すには、絵に `clip-path` を使います。両方の方法で同じ位置をクリックし、キーボードでも移動してフォーカスの表示位置を確認します。"
+    ],
+    "ko": [
+      "보이지 않는 끝에서 클릭을 받을 수 있습니다",
+      "CSS 마스크가 픽셀을 바꿔도 기존 상자는 레이아웃과 포인터 적중 판정에 계속 쓰입니다. 링크의 완전히 투명한 끝이 그 아래 콘텐츠를 향한 클릭을 가로챌 수 있습니다. 보이지 않는 컨트롤도 키보드 포커스를 받을 수 있습니다.",
+      "상호작용하는 콘텐츠 위에 장식만 덮는다면 그 레이어에 `pointer-events: none`을 고려하세요. 링크와 버튼은 그 바깥에 둡니다. 포인터 설정만으로는 포커스를 받을 수 있는 요소가 키보드 탐색에서 빠지지 않습니다.",
+      "경계가 뚜렷한 잘린 부분으로 클릭이 통과해야 한다면 그림에 `clip-path`를 사용합니다. 두 방법 모두 같은 지점을 클릭해 보고 키보드로 이동해 포커스 표시가 어디 나타나는지 확인하세요."
+    ],
+    "th": [
+      "ขอบที่มองไม่เห็นยังรับคลิกได้",
+      "มาสก์ CSS เปลี่ยนพิกเซล ส่วนกล่องเดิมยังมีผลต่อเลย์เอาต์และการตรวจว่าเป้าหมายของตัวชี้อยู่ที่ใด ปลายลิงก์ที่โปร่งใสเต็มที่อาจดักคลิกที่ตั้งใจส่งให้เนื้อหาด้านล่าง ตัวควบคุมที่มองไม่เห็นก็ยังรับโฟกัสจากแป้นพิมพ์ได้",
+      "หากวางชั้นตกแต่งล้วนทับเนื้อหาที่โต้ตอบได้ ลองใช้ `pointer-events: none` กับชั้นตกแต่ง วางลิงก์และปุ่มไว้นอกชั้นนั้น การตั้งค่าตัวชี้อย่างเดียวไม่ได้นำองค์ประกอบที่รับโฟกัสได้ออกจากลำดับการใช้แป้นพิมพ์",
+      "หากต้องการให้คลิกทะลุรอยตัดที่มีขอบชัด ให้ใช้ `clip-path` กับภาพ ทดสอบทั้งสองวิธีโดยคลิกจุดเดียวกัน แล้วใช้แป้นพิมพ์เพื่อตรวจว่าตัวบ่งชี้โฟกัสปรากฏที่ใด"
+    ]
+  },
+  {
+    "id": "missing-image",
+    "en": [
+      "Recover a panel that disappears",
+      "A single mask URL that fails to load behaves like a fully transparent layer. This can hide the entire element. Temporarily set the mask to `none`. If the panel comes back, replace the URL with `linear-gradient(black, black)` in alpha mode. That gives you a known opaque mask without making a request.",
+      "Inspect the network request for a missing file, a cross-origin restriction or an unsupported image. For an SVG fragment, verify the referenced ID and confirm that the target is a mask. A successful HTTP response alone cannot tell you which element that ID selects.",
+      "Use remote masks on decorative layers where possible. A feature query can check whether the browser accepts a declaration, but it cannot promise the image will load."
+    ],
+    "tw": [
+      "找回消失的面板",
+      "若唯一的遮罩網址載入失敗，效果會像一層完全透明的遮罩，可能讓整個元素消失。暫時將遮罩設為 `none`。若面板出現了，再用 Alpha 模式的 `linear-gradient(black, black)` 取代網址。這樣不用發出請求，就能得到確定不透明的遮罩。",
+      "檢查網路請求，看看是否缺少檔案、有跨來源限制，或圖片格式不受支援。若網址指向 SVG 片段，請檢查所參照的 ID，確認目標是遮罩。光看 HTTP 回應成功還無法得知那個 ID 選中了哪個元素。",
+      "遠端遮罩盡量用在裝飾層。功能查詢能測試瀏覽器是否接受宣告，無法保證圖片會載入。"
+    ],
+    "cn": [
+      "找回消失的面板",
+      "如果唯一的蒙版网址加载失败，效果会像一层完全透明的蒙版，可能让整个元素消失。暂时将蒙版设为 `none`。如果面板出现，再用 Alpha 模式的 `linear-gradient(black, black)` 取代网址。这样不用发出请求，就能得到确定不透明的蒙版。",
+      "检查网络请求，看看是否缺少文件、有跨源限制，或图片格式不受支持。如果网址指向 SVG 片段，请检查引用的 ID，确认目标是蒙版。只看 HTTP 响应成功还无法得知那个 ID 选中了哪个元素。",
+      "远程蒙版尽量用在装饰层。功能查询能测试浏览器是否接受声明，无法保证图片会加载。"
+    ],
+    "ja": [
+      "消えたパネルを取り戻す",
+      "一つだけ指定したマスクの URL を読み込めないと、完全に透明なレイヤーと同じになり、要素全体が消えることがあります。一度 `none` にします。パネルが戻ったら、アルファモードで URL を `linear-gradient(black, black)` に置き換えます。通信せずに不透明なマスクで試せます。",
+      "ネットワークのリクエストでファイルの欠落、オリジン間の制限、未対応の画像形式を調べます。SVG フラグメントの場合は参照する ID がマスクを指すことを確認します。HTTP の成功応答だけでは ID が選ぶ要素は分かりません。",
+      "外部のマスクはなるべく装飾レイヤーに使います。機能クエリーは宣言が受け入れられるかを調べられますが、画像の読み込みまでは保証できません。"
+    ],
+    "ko": [
+      "사라진 패널 복구하기",
+      "하나뿐인 마스크 URL을 불러오지 못하면 완전히 투명한 레이어처럼 동작해 요소 전체가 숨을 수 있습니다. 마스크를 잠시 `none`으로 설정합니다. 패널이 돌아오면 알파 모드에서 URL을 `linear-gradient(black, black)`으로 바꿉니다. 요청 없이 확실히 불투명한 마스크로 확인할 수 있습니다.",
+      "네트워크 요청에서 파일 누락, 교차 출처 제한, 지원되지 않는 이미지 형식을 확인합니다. SVG 조각이라면 참조된 ID가 마스크를 가리키는지 확인합니다. HTTP 성공 응답만으로는 ID가 어느 요소를 선택하는지 알 수 없습니다.",
+      "외부 마스크는 가능하면 장식 레이어에 씁니다. 기능 쿼리는 브라우저가 선언을 받아들이는지 확인할 수 있지만 이미지가 로드된다고 보장하지는 않습니다."
+    ],
+    "th": [
+      "เรียกแผงที่หายไปกลับมา",
+      "หากมี URL มาสก์เดียวแล้วโหลดไม่สำเร็จ ผลจะเหมือนเลเยอร์โปร่งใสทั้งหมด จนอาจซ่อนทั้งองค์ประกอบ ตั้งมาสก์เป็น `none` ชั่วคราว หากแผงกลับมา ให้แทน URL ด้วย `linear-gradient(black, black)` ในโหมดแอลฟา จะได้มาสก์ที่ทึบแน่นอนโดยไม่ต้องส่งคำขอ",
+      "ตรวจคำขอเครือข่ายว่าขาดไฟล์ มีข้อจำกัดข้ามต้นทาง หรือรูปแบบภาพไม่รองรับหรือไม่ หากอ้างส่วนหนึ่งของ SVG ให้ตรวจ ID และยืนยันว่าเป้าหมายเป็นมาสก์ การตอบกลับ HTTP สำเร็จอย่างเดียวบอกไม่ได้ว่า ID นั้นเลือกองค์ประกอบใด",
+      "หากทำได้ ให้ใช้มาสก์จากภายนอกบนเลเยอร์ตกแต่ง การตรวจสอบการรองรับบอกได้ว่าเบราว์เซอร์ยอมรับการประกาศหรือไม่ แต่รับประกันไม่ได้ว่าภาพจะโหลดสำเร็จ"
+    ],
+    "source": "https://drafts.csswg.org/css-masking-1/#the-mask-image"
+  }
+]

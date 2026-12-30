@@ -1,0 +1,115 @@
+[
+  {
+    "id": "sample-the-track",
+    "keys": [
+      "0s",
+      "-3s",
+      "250ms"
+    ],
+    "en": [
+      "Read the first visible frame",
+      "The clock starts at the first keyframe. This example pauses there. The bar has a horizontal scale of zero, so the whole track looks empty.",
+      "Move the clock three seconds into a four-second cycle. The easing is linear, so the time fraction and the visible width fraction match. Resuming would leave one second to play.",
+      "The first keyframe is still 250ms away. A paused animation also pauses its delay. With the default fill, the bar keeps its ordinary full width until you resume and the delay expires."
+    ],
+    "tw": [
+      "判讀第一個可見影格",
+      "時鐘從第一個關鍵影格開始。範例暫停在這裡，長條的水平縮放比例為零，整條軌道看起來都是空的。",
+      "把時鐘推進到四秒週期的第三秒。由於採用線性緩動，經過的時間占比與可見寬度的占比相同。恢復播放後還有一秒。",
+      "再過 250ms 才會到第一個關鍵影格。暫停動畫也會暫停延遲的倒數。採用預設填充模式時，長條會維持原來的完整寬度，直到恢復播放且延遲結束。"
+    ],
+    "cn": [
+      "判断最先看到哪一帧",
+      "时钟从第一个关键帧开始。示例暂停在这里，长条的水平缩放比例为零，整条轨道看起来都是空的。",
+      "把时钟推进到四秒周期的第三秒。由于采用线性缓动，经过的时间占比与可见宽度的占比相同。恢复播放后还剩一秒。",
+      "再过 250ms 才会到第一个关键帧。暂停动画也会暂停延迟倒计时。采用默认填充模式时，长条会保持原来的完整宽度，直到恢复播放且延迟结束。"
+    ],
+    "ja": [
+      "最初に見えるフレームを読む",
+      "最初のキーフレームから時間を計り始めます。例ではその時点で一時停止しています。バーの横方向の倍率がゼロなので、トラック全体が空に見えます。",
+      "4 秒の周期のうち、3 秒の位置まで時計を進めます。線形のイージングなので経過時間の割合と見えている幅の割合が一致します。再開すると残り 1 秒を再生します。",
+      "最初のキーフレームまで 250ms あります。一時停止すると待ち時間の計測も止まります。既定の塗りつぶしモードでは、再開して待ち時間が過ぎるまでバーは元の幅いっぱいに表示されます。"
+    ],
+    "ko": [
+      "처음 보이는 프레임 읽기",
+      "첫 키프레임에서 시간을 재기 시작합니다. 이 예제는 그 상태에서 일시 정지합니다. 막대의 가로 배율이 0이므로 트랙 전체가 비어 보입니다.",
+      "4초 주기에서 3초 지점으로 시간을 옮깁니다. 선형 이징을 쓰므로 경과 시간의 비율이 보이는 너비의 비율과 같습니다. 재생을 재개하면 1초가 남습니다.",
+      "첫 키프레임까지 250ms가 남았습니다. 애니메이션을 일시 정지하면 대기 시간도 멈춥니다. 기본 채우기 모드에서는 재생을 재개하고 지연이 끝날 때까지 원래 너비대로 막대가 가득 차 있습니다."
+    ],
+    "th": [
+      "อ่านเฟรมแรกที่มองเห็น",
+      "นาฬิกาเริ่มที่คีย์เฟรมแรก ตัวอย่างนี้หยุดไว้ที่จุดนั้น อัตราขยายแนวนอนของแถบเป็นศูนย์จึงเห็นรางว่างทั้งหมด",
+      "เลื่อนเวลาไปที่วินาทีที่สามของรอบสี่วินาที จังหวะเป็นเส้นตรง สัดส่วนเวลาที่ผ่านไปจึงเท่ากับสัดส่วนความกว้างที่เห็น หากเล่นต่อจะเหลืออีกหนึ่งวินาที",
+      "ยังเหลืออีก 250ms กว่าจะถึงคีย์เฟรมแรก การหยุดแอนิเมชันชั่วคราวจะหยุดนับเวลาหน่วงด้วย เมื่อใช้โหมดเติมค่าเริ่มต้น แถบจะกว้างเต็มรางตามปกติจนกว่าจะเล่นต่อและครบเวลาหน่วง"
+    ]
+  },
+  {
+    "id": "stagger-results",
+    "en": [
+      "Stagger three search results",
+      "Let all three rows share one entrance effect. Set a different wait on each row after the shorthand. With a 240ms duration and starts spaced 60ms apart, the third row finishes 360ms after the first begins.",
+      "Use `backwards` to show the starting offset throughout each wait. Keep the text legible even at the starting position. In a long list, limit the stagger to the first few rows so people can read the later results immediately."
+    ],
+    "tw": [
+      "錯開三筆搜尋結果的進場時間",
+      "讓三列共用同一個進場效果。在簡寫後分別設定各列的等待時間。每次播放 240ms，啟動時間相隔 60ms，因此從第一列開始到第三列結束一共是 360ms。",
+      "用 `backwards` 在等待期間保持起始位移。即使在起點，文字也應清楚可讀。清單很長時，只讓前幾列錯開進場，方便讀者立即閱讀後面的結果。"
+    ],
+    "cn": [
+      "错开三条搜索结果的进场时间",
+      "让三行共用同一个进场效果。在简写后分别设置各行的等待时间。每次播放 240ms，启动时间相隔 60ms，因此从第一行开始到第三行结束一共是 360ms。",
+      "用 `backwards` 在等待期间保持起始偏移。即便位于起点，文字也应清晰可读。列表很长时，只让前几行错开进场，方便读者立即阅读后面的结果。"
+    ],
+    "ja": [
+      "検索結果を 3 件ずらして表示する",
+      "3 行に同じ登場アニメーションを使い、一括指定の後で各行の待ち時間を変えます。再生時間は 240ms で、60ms ずつずらすので、最初の行が動き始めてから 360ms 後に 3 行目の動きが終わります。",
+      "待つ間も開始位置を保つには `backwards` を使います。開始位置でも文字を読み取れるようにします。長いリストでは先頭の数行だけをずらすと、後の結果をすぐに読めます。"
+    ],
+    "ko": [
+      "검색 결과 세 줄에 시차 두기",
+      "세 줄에 같은 등장 효과를 적용합니다. 단축 속성 뒤에서 줄마다 대기 시간을 달리 지정합니다. 240ms씩 재생하고 60ms 간격으로 시작하므로 첫 줄이 시작한 지 360ms 뒤에 셋째 줄이 끝납니다.",
+      "기다리는 동안에도 시작 위치를 유지하려면 `backwards`를 사용합니다. 시작 위치에서도 글자를 읽을 수 있어야 합니다. 긴 목록이라면 앞부분 몇 줄만 시차를 둬서 나머지 결과를 바로 읽을 수 있게 하세요."
+    ],
+    "th": [
+      "แสดงผลการค้นหาสามแถวเหลื่อมกัน",
+      "ให้ทั้งสามแถวใช้เอฟเฟกต์ปรากฏแบบเดียวกัน แล้วกำหนดเวลารอแยกแต่ละแถวหลังพร็อพเพอร์ตีแบบย่อ เมื่อแต่ละแถวเล่นนาน 240ms และเริ่มห่างกัน 60ms แถวที่สามจะเล่นจบหลังจากแถวแรกเริ่ม 360ms",
+      "ใช้ `backwards` เพื่อคงตำแหน่งเริ่มต้นตลอดช่วงที่รอ ดูให้แน่ใจว่าข้อความอ่านได้ชัดเจนแม้อยู่ที่จุดเริ่มต้น หากรายการยาว ให้เหลื่อมเวลาเฉพาะสองสามแถวแรกเพื่อให้ผู้อ่านดูผลลัพธ์ที่เหลือได้ทันที"
+    ],
+    "css": "@keyframes settle {\n  from { translate: 0 4px; }\n  to { translate: 0 0; }\n}\n@media (prefers-reduced-motion: no-preference) {\n  .results > :nth-child(-n+3) {\n    animation: settle 240ms ease-out backwards;\n  }\n  .results > :nth-child(2) { animation-delay: 60ms; }\n  .results > :nth-child(3) { animation-delay: 120ms; }\n}",
+    "html": "<ol class=\"results\">\n  <li>Canberra</li>\n  <li>Melbourne</li>\n  <li>Sydney</li>\n</ol>"
+  },
+  {
+    "id": "beyond-the-end",
+    "en": [
+      "When the offset skips every frame",
+      "Try `-5s` on the four-second bar. One cycle has already ended. With no forward fill the element returns to its ordinary appearance. To tell the difference between that full bar and a retained final frame, change its underlying `scale` to `.5 1` and compare `none` with `forwards`.",
+      "With two cycles the same negative delay reaches one second into the second cycle. On this linear track you now see 40px of blue. A delay shifts the whole sequence once. It adds no gaps between repeats."
+    ],
+    "tw": [
+      "位移時間超過整段動畫時",
+      "在四秒長條上試試 `-5s`。一次播放已經結束。若未保留結束狀態，元素會恢復原貌。要分辨填滿的長條究竟是原貌還是保留的最後一格，可以將基礎樣式的 `scale` 改成 `.5 1`，再比較 `none` 與 `forwards`。",
+      "若播放兩次，相同的負延遲會落在第二次的第一秒。在這條線性軌道上會看到 40px 的藍色。延遲只會將整段播放時間挪動一次，各次重複之間不會多出間隔。"
+    ],
+    "cn": [
+      "偏移时间超过整段动画时",
+      "在四秒长条上试试 `-5s`。一次播放已经结束。若未保留结束状态，元素会恢复原貌。要分辨填满的长条究竟是原貌还是保留的最后一帧，可以将基础样式的 `scale` 改成 `.5 1`，再比较 `none` 与 `forwards`。",
+      "如果播放两次，相同的负延迟会落在第二次的第一秒。在这条线性轨道上会看到 40px 的蓝色。延迟只会将整段播放时间挪动一次，各次重复之间不会多出间隔。"
+    ],
+    "ja": [
+      "全フレームを飛び越えたら",
+      "4 秒のバーに `-5s` を指定してみます。すでに 1 周が終わっているので、終了時の状態を保持しなければ元の表示に戻ります。元の幅と最後のフレームを区別するには、通常のスタイルの `scale` を `.5 1` にして `none` と `forwards` を比べます。",
+      "2 周にすると、同じ負の遅延で 2 周目の 1 秒の位置に来ます。この線形の例では青い部分は 40px です。遅延は再生全体の開始を一度ずらすだけで、繰り返すたびに間が空くことはありません。"
+    ],
+    "ko": [
+      "모든 프레임을 건너뛸 때",
+      "4초짜리 막대에 `-5s`를 적용해 보세요. 한 주기가 이미 끝났습니다. 마지막 상태를 유지하지 않으면 원래 모양으로 돌아갑니다. 가득 찬 막대가 원래 모양인지 마지막 프레임인지 구별하려면 기본 스타일의 `scale`을 `.5 1`로 바꾸고 `none`과 `forwards`를 비교합니다.",
+      "두 주기를 재생하면 같은 음수 지연으로 두 번째 주기의 1초 지점에 도달합니다. 이 선형 트랙에서는 파란색이 40px만큼 보입니다. 지연은 재생 전체를 한 번 옮깁니다. 반복 사이에는 간격이 생기지 않습니다."
+    ],
+    "th": [
+      "เมื่อข้ามไปไกลกว่าจุดจบ",
+      "ลองตั้ง `-5s` ให้แถบที่เล่นนานสี่วินาที การเล่นหนึ่งรอบจบไปแล้ว หากไม่ได้คงสถานะสุดท้ายไว้ องค์ประกอบจะกลับสู่รูปลักษณ์ปกติ หากอยากแยกให้ออกว่าแถบเต็มรางมาจากสไตล์ปกติหรือเฟรมสุดท้ายที่ค้างไว้ ให้เปลี่ยน `scale` ในสไตล์ปกติเป็น `.5 1` แล้วเทียบ `none` กับ `forwards`",
+      "หากเล่นสองรอบ เวลาหน่วงติดลบเท่าเดิมจะพาไปยังวินาทีแรกของรอบสอง บนรางที่เล่นแบบเส้นตรงนี้จะเห็นสีน้ำเงิน 40px เวลาหน่วงเลื่อนทั้งชุดครั้งเดียว จึงไม่มีช่วงว่างระหว่างรอบ"
+    ],
+    "source": "https://drafts.csswg.org/css-animations/#animation-delay"
+  }
+]

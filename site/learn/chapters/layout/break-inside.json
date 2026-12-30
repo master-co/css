@@ -1,0 +1,122 @@
+[
+  {
+    "id": "group-the-pair",
+    "en": [
+      "Why does an empty area appear beneath A?",
+      "The column can hold `84px`. After a `32px` label A, `52px` remains. B and C are each `32px` tall. Protecting each label individually still allows a break between them, so B can fit under A while C continues in the next column.",
+      "Place the avoidance rule on the `article` element that contains both. Now the browser looks for a place for their combined `64px`. That fits in a fresh column. Compare the empty area under A with the combined height of B and C to see why the earlier break was necessary."
+    ],
+    "tw": [
+      "為什麼 A 下方出現空白？",
+      "每欄可容納 `84px`。放入高 `32px` 的 A 後，還剩 `52px`。B 和 C 各高 `32px`。分別保護兩個標籤仍容許在它們之間換欄，所以 B 能排在 A 下方，C 則接到下一欄。",
+      "把避免分割的規則放在包住兩者的 `article` 元素上。瀏覽器現在會找能放下合計 `64px` 的位置，剛好下一欄就有足夠空間。比較 A 下方的空白和 B、C 的總高度，就能看出為什麼需要提早換欄。"
+    ],
+    "cn": [
+      "为什么 A 下方出现了空白？",
+      "每栏可容纳 `84px`。放入高 `32px` 的 A 后，还剩 `52px`。B 和 C 各高 `32px`。分别保护两个标签仍允许在它们之间换栏，所以 B 能排在 A 下方，C 则接到下一栏。",
+      "把避免分割的规则放在包裹两者的 `article` 元素上。浏览器现在会找能放下合计 `64px` 的位置，正好下一栏就有足够空间。比较 A 下方的空白和 B、C 的总高度，就能看出为什么需要提前换栏。"
+    ],
+    "ja": [
+      "A の下に空きができる理由",
+      "段の高さは `84px` です。高さ `32px` の A を置くと `52px` 残ります。B と C はそれぞれ `32px` です。各ラベルの中で分割を避けてもラベル間では分けられるため、A の下に B が入り、次の段に C が続きます。",
+      "両方を囲む `article` 要素に分割を避ける指定を加えます。ブラウザーは 2 つ合わせて `64px` が収まる場所を探します。新しい段なら収まります。A の下の空きと B、C を合わせた高さを比べて、早めに改段する必要があった理由を確かめます。"
+    ],
+    "ko": [
+      "A 아래에 빈 공간이 생기는 이유",
+      "한 단에 `84px`이 들어갑니다. 높이 `32px`인 A를 놓으면 `52px`이 남습니다. B와 C의 높이는 각각 `32px`입니다. 각 레이블 안에서 분할을 피해도 그 사이에서는 나눌 수 있어 B가 A 아래에 들어가고 C가 다음 단에 이어집니다.",
+      "둘을 감싼 `article` 요소에 분할을 피하는 규칙을 지정합니다. 이제 브라우저는 합계 `64px`이 들어갈 곳을 찾습니다. 새 단에는 들어갑니다. A 아래의 빈 공간과 B와 C를 합친 높이를 비교해 단을 일찍 나눈 이유를 확인합니다."
+    ],
+    "th": [
+      "ทำไมจึงมีที่ว่างใต้ A",
+      "คอลัมน์สูง `84px` หลังวาง A ที่สูง `32px` แล้วเหลือ `52px` ส่วน B กับ C สูงป้ายละ `32px` การป้องกันการแบ่งภายในแต่ละป้ายยังเปิดให้แบ่งระหว่างป้ายได้ จึงวาง B ใต้ A แล้วต่อ C ในคอลัมน์ถัดไปได้",
+      "ใส่กฎหลีกเลี่ยงการแบ่งบนองค์ประกอบ `article` ที่ห่อทั้งคู่ ตอนนี้เบราว์เซอร์จะหาที่สำหรับความสูงรวม `64px` ซึ่งใส่ได้ในคอลัมน์ใหม่ เทียบที่ว่างใต้ A กับความสูงรวมของ B และ C เพื่อดูว่าทำไมจึงต้องขึ้นคอลัมน์ใหม่เร็วขึ้น"
+    ]
+  },
+  {
+    "id": "where-to-avoid",
+    "keys": [
+      "auto",
+      "avoid",
+      "avoid-column",
+      "avoid-page"
+    ],
+    "en": [
+      "Which breaks should the browser avoid?",
+      "Allow a break wherever the normal rules permit. Use this for a long article that can continue across several pages.",
+      "Discourage breaks within the box across fragmentation types. This is a practical starting point for short cards or a small figure with a caption.",
+      "Ask to avoid splitting across columns. This can let the same content split in a single-column print layout.",
+      "Ask to avoid page breaks within a group. Use print preview to check the actual page boundary."
+    ],
+    "tw": [
+      "希望瀏覽器避免哪種分割？",
+      "依一般規則決定在哪裡分割。適合可以連續排好幾頁的長文。",
+      "盡量避免在盒內換頁、換欄等分割。短卡片或附有圖說的小圖表可先試這個設定。",
+      "盡量避免跨欄分割。同一內容在單欄列印時仍可分頁。",
+      "盡量避免在群組內分頁。請用列印預覽檢查實際的分頁位置。"
+    ],
+    "cn": [
+      "希望浏览器避免哪种分割？",
+      "按一般规则决定在哪里分割。适合可以连续排好几页的长文。",
+      "尽量避免在盒内换页、换栏等分割。短卡片或附有图注的小图表可先试这个设置。",
+      "尽量避免跨栏分割。同一内容在单栏打印时仍可分页。",
+      "尽量避免在组内分页。请用打印预览检查实际的分页位置。"
+    ],
+    "ja": [
+      "どの種類の分割を避けるか",
+      "通常の規則で許される位置で分割できます。数ページに続く長い記事に向きます。",
+      "改ページや改段など、ボックス内部の分割をできるだけ避けます。短いカードや説明付きの小さな図でまず試せます。",
+      "段をまたぐ分割をできるだけ避けます。同じ内容を 1 段で印刷するときは改ページできます。",
+      "まとまりの中での改ページをできるだけ避けます。実際の区切りは印刷プレビューで確認します。"
+    ],
+    "ko": [
+      "어떤 분할을 피할까?",
+      "일반 규칙이 허용하는 곳에서 나눌 수 있습니다. 여러 페이지에 걸친 긴 글에 적합합니다.",
+      "가급적 상자 안에서 페이지나 단을 나누지 않습니다. 짧은 카드나 설명이 달린 작은 그림에 먼저 시도해 볼 수 있습니다.",
+      "내용이 여러 단에 걸치지 않도록 가급적 한 단에 모아 둡니다. 같은 내용을 한 단으로 인쇄할 때는 페이지가 나뉠 수 있습니다.",
+      "가급적 그룹 안에서 페이지를 나누지 않습니다. 실제 페이지 경계는 인쇄 미리보기에서 확인합니다."
+    ],
+    "th": [
+      "ต้องการหลีกเลี่ยงการแบ่งแบบไหน",
+      "อนุญาตให้แบ่งตามกฎปกติ เหมาะกับบทความยาวที่อ่านต่อเนื่องหลายหน้า",
+      "พยายามหลีกเลี่ยงการแบ่งภายในกล่องทั้งการแบ่งหน้าและคอลัมน์ เหมาะจะลองใช้กับการ์ดสั้น ๆ หรือรูปเล็กพร้อมคำอธิบาย",
+      "พยายามหลีกเลี่ยงการตัดข้ามคอลัมน์ เนื้อหาเดียวกันยังอาจแบ่งหน้าได้เมื่อพิมพ์แบบคอลัมน์เดียว",
+      "พยายามไม่แบ่งหน้าภายในกลุ่ม ตรวจตำแหน่งแบ่งหน้าจริงในตัวอย่างก่อนพิมพ์"
+    ],
+    "source": "https://www.w3.org/TR/css-break-3/#break-within"
+  },
+  {
+    "id": "long-caption",
+    "en": [
+      "Plan for a group that cannot fit",
+      "A figure with a long translated caption may exceed the height of an entire page. The browser can relax avoidance rules to make progress. An explicit forced break inside the group can also win. Try keeping just the image and its short caption together and moving extended commentary into a following paragraph.",
+      "In print preview, test a figure just above the page boundary and another taller than a whole page. Look for a detached caption, a missing bottom edge or a very large blank area. If the image itself cannot fit, resize it for print before adjusting the break rules."
+    ],
+    "tw": [
+      "群組大到放不下時",
+      "圖說翻譯後變長，整組圖表可能比一頁還高。為了繼續排版，瀏覽器可放寬避免分割的限制。群組內明確要求的強制分割也可能優先。試著只將圖片與簡短圖說放在一起，把延伸解說移到下一段。",
+      "在列印預覽中，測試一張緊鄰頁尾的圖和另一張比整頁還高的圖。查看圖說是否分離、下緣是否消失，或有沒有大片空白。如果圖片本身就放不下，請先調整列印尺寸，再處理分割規則。"
+    ],
+    "cn": [
+      "整组内容放不下时",
+      "图注翻译后变长，整组图表可能比一页还高。为了继续布局，浏览器可以放宽避免分割的限制。组内明确要求的强制分割也可能优先。试着只将图片和简短图注放在一起，把详细解说移到下一段。",
+      "在打印预览中，测试一张紧邻页尾的图和另一张比整页还高的图。查看图注是否分离、下边缘是否消失，或有没有大片空白。如果图片本身就放不下，请先调整打印尺寸，再处理分割规则。"
+    ],
+    "ja": [
+      "まとまり全体が収まらないとき",
+      "翻訳した説明が長いと、図全体が 1 ページの高さを超えることがあります。ブラウザーは配置を続けるため分割回避の条件を緩めることがあります。内部の強制分割が優先されることもあります。画像と短い説明だけをまとめ、詳しい解説は次の段落に移してみます。",
+      "印刷プレビューでページ末尾に近い図と、1 ページより高い図を試します。説明が離れたり、下端が欠けたり、大きな空白ができたりしないか確認します。画像自体が収まらないなら、分割規則より先に印刷用の画像サイズを調整します。"
+    ],
+    "ko": [
+      "그룹 전체가 들어가지 않을 때",
+      "번역한 설명이 길면 그림 전체가 한 페이지 높이를 넘을 수 있습니다. 브라우저는 배치를 이어 가기 위해 분할 회피 조건을 완화할 수 있습니다. 안쪽에 지정한 강제 나누기가 우선할 수도 있습니다. 이미지와 짧은 설명만 함께 두고 자세한 해설은 다음 문단으로 옮겨 봅니다.",
+      "인쇄 미리보기에서 페이지 끝에 가까운 그림과 페이지 전체보다 높은 그림을 시험합니다. 설명이 떨어지거나 아래쪽이 잘리거나 큰 빈 공간이 생기지 않는지 확인합니다. 이미지 자체가 들어가지 않으면 분할 규칙보다 먼저 인쇄용 크기를 조정합니다."
+    ],
+    "th": [
+      "เตรียมรับกรณีที่ทั้งกลุ่มใส่ไม่พอดี",
+      "รูปที่มีคำอธิบายยาวขึ้นหลังแปลอาจสูงเกินหนึ่งหน้า เบราว์เซอร์อาจผ่อนกฎหลีกเลี่ยงการแบ่งเพื่อจัดเนื้อหาต่อได้ การบังคับแบ่งภายในกลุ่มก็อาจมีผลก่อน ลองเก็บเฉพาะภาพกับคำอธิบายสั้น ๆ ไว้ด้วยกัน แล้วย้ายคำอธิบายละเอียดไปย่อหน้าถัดไป",
+      "ในตัวอย่างก่อนพิมพ์ ให้ลองทั้งรูปที่อยู่ใกล้ขอบล่างของหน้าและรูปที่สูงเกินหนึ่งหน้า ตรวจว่าคำอธิบายแยกออกจากรูป ขอบล่างหาย หรือมีที่ว่างขนาดใหญ่มากหรือไม่ ถ้าตัวภาพเองใหญ่เกินไป ให้ปรับขนาดสำหรับพิมพ์ก่อนแก้กฎแบ่งส่วน"
+    ],
+    "css": "@media print {\n  figure {\n    break-inside: avoid;\n  }\n  figure img {\n    max-width: 100%;\n    height: auto;\n  }\n}",
+    "source": "https://www.w3.org/TR/css-break-3/#unforced-breaks"
+  }
+]

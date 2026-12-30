@@ -1,0 +1,104 @@
+[
+  {
+    "id": "start-at-the-child",
+    "en": [
+      "Start with A3, then inspect Zone",
+      "Select A3 in the inspector. Its own rule requests 400. Zone is already at 700, so increasing the weight or specificity of the parent’s rule leaves A3 unchanged. Those declarations apply to different elements. The child would normally inherit the parent’s weight only if it had no value of its own.",
+      "Switch to `(font-weight:inherit)` on the child. It now asks for the parent’s computed weight. The blue color stays in place because inheritance is resolved separately for each property. Change the parent to 500 and verify that the label follows it too."
+    ],
+    "tw": [
+      "先看 A3，再檢查 Zone",
+      "在檢查器選取 A3。它本身的規則要求 400。Zone 已是 700，再提高父層規則的字重或選擇器權重，A3 也不會改變。這些宣告套用到不同元素。一般來說，子元素沒有自己的值時，才會繼承父層字重。",
+      "在子元素切換到 `(font-weight:inherit)`。它現在要求父層的計算字重。藍色仍保留，因為每個屬性分別處理繼承。將父層改為 500，確認標籤也跟著改變。"
+    ],
+    "cn": [
+      "先看 A3，再检查 Zone",
+      "在检查器中选中 A3。它自己的规则请求 400。Zone 已经是 700，再提高父级规则的字重或选择器优先级，A3 也不会变化。这些声明应用在不同元素上。一般来说，子元素没有自己的值时才会继承父级字重。",
+      "在子元素上切换到 `(font-weight:inherit)`。它现在请求父级的计算字重。蓝色仍然保留，因为每个属性分别处理继承。把父级改为 500，确认标签也跟着变化。"
+    ],
+    "ja": [
+      "A3 を先に見てから Zone を調べる",
+      "検査ツールで A3 を選びます。自身の規則で 400 を求めています。Zone はすでに 700 なので、親の指定を太くしたりセレクターの詳細度を高めたりしても A3 は変わりません。宣言の対象が別の要素だからです。通常、子は自分に値がなければ親の太さを継承します。",
+      "子を `(font-weight:inherit)` に切り替えます。親の太さの計算値を求めるようになります。継承はプロパティごとに決まるので青色は残ります。親を 500 に変え、ラベルも追従することを確かめます。"
+    ],
+    "ko": [
+      "A3부터 보고 Zone 확인하기",
+      "검사기에서 A3를 선택합니다. 자체 규칙이 400을 요청합니다. Zone은 이미 700이므로 부모 규칙의 굵기나 선택자 명시도를 높여도 A3는 바뀌지 않습니다. 선언들이 서로 다른 요소에 적용되기 때문입니다. 보통 자식은 자체 값이 없을 때 부모의 굵기를 상속받습니다.",
+      "자식에 `(font-weight:inherit)`를 적용합니다. 이제 부모의 계산된 굵기를 요청합니다. 상속은 각 속성에서 따로 결정되므로 파란색은 남습니다. 부모를 500으로 바꿔 레이블도 따라가는지 확인하세요."
+    ],
+    "th": [
+      "เริ่มที่ A3 แล้วตรวจ Zone",
+      "เลือก A3 ในตัวตรวจสอบ กฎของมันเองขอน้ำหนัก 400 ส่วน Zone เป็น 700 แล้ว การเพิ่มน้ำหนักหรือความเจาะจงของซีเล็กเตอร์ที่เลือกองค์ประกอบแม่จึงไม่เปลี่ยน A3 เพราะการประกาศเหล่านี้ใช้กับคนละองค์ประกอบ โดยปกติลูกจะสืบทอดน้ำหนักของแม่เมื่อไม่มีค่าของตัวเอง",
+      "เปลี่ยนลูกเป็น `(font-weight:inherit)` ตอนนี้จะขอน้ำหนักที่คำนวณแล้วของแม่ สีน้ำเงินยังอยู่เพราะการสืบทอดแยกตามพร็อพเพอร์ตี ลองเปลี่ยนแม่เป็น 500 แล้วตรวจว่าป้ายเปลี่ยนตามด้วย"
+    ]
+  },
+  {
+    "id": "hidden-reset",
+    "en": [
+      "Look for a font shorthand on the badge",
+      "A badge can look lighter even when no rule mentions its weight. In this example the badge has a small size and a system family. The `font` shorthand also resets its weight to normal. Inspect the expanded declaration to see that reset.",
+      "If the badge belongs to the heading, set just the size and family with individual properties. That leaves the weight free to inherit. If the shared badge rule must stay intact, add `font-weight: inherit` to the heading’s badge with enough priority to win on the badge itself. This keeps ordinary badges elsewhere unchanged."
+    ],
+    "tw": [
+      "檢查徽章上的字型簡寫",
+      "即使沒有規則提到字重，徽章也可能看起來較細。範例的徽章使用小字級和系統字型家族。`font` 簡寫也會把字重重設為一般值。請展開宣告確認這個重設。",
+      "若徽章屬於標題，只需分別設定字級和家族，讓字重自然繼承。若必須保留共用的徽章規則，請在標題內的徽章加上 `font-weight: inherit`，並確保這項宣告在徽章本身能勝出。其他地方的一般徽章就能維持原樣。"
+    ],
+    "cn": [
+      "检查徽标上的字体简写",
+      "即使没有规则提到字重，徽标也可能看起来较细。示例中的徽标使用小字号和系统字体族。`font` 简写还会把字重重置为常规值。请展开声明查看这次重置。",
+      "如果徽标属于标题，只需分别设置字号和字体族，让字重自然继承。如果必须保留共用的徽标规则，请在标题内的徽标上添加 `font-weight: inherit`，并确保这条声明在徽标本身能胜出。其他地方的普通徽标就能保持原样。"
+    ],
+    "ja": [
+      "バッジのフォント一括指定を探す",
+      "太さを明示した規則がなくてもバッジが細く見えることがあります。例のバッジは小さな文字とシステムフォントを使います。`font` 一括指定は太さも通常に戻します。宣言を展開して確認します。",
+      "見出し専用のバッジならサイズとファミリーだけを個別に指定します。太さはそのまま継承されます。共通のバッジ規則を保つ必要があれば、見出し内のバッジに `font-weight: inherit` を追加し、そのバッジ上で優先されるようにします。ほかの場所のバッジは変わりません。"
+    ],
+    "ko": [
+      "배지의 글꼴 단축 속성 찾기",
+      "굵기를 명시한 규칙이 없어도 배지가 더 가늘어 보일 수 있습니다. 예제의 배지는 작은 크기와 시스템 패밀리를 씁니다. `font` 단축 속성이 굵기도 보통으로 초기화합니다. 선언을 펼쳐 이 변화를 확인하세요.",
+      "제목 전용 배지라면 크기와 패밀리만 개별 속성으로 설정해 굵기가 상속되게 합니다. 공통 배지 규칙을 유지해야 한다면 제목 안에 있는 배지에 `font-weight: inherit`를 추가하고 그 배지에서 우선하도록 합니다. 다른 일반 배지는 그대로 유지됩니다."
+    ],
+    "th": [
+      "ตรวจพร็อพเพอร์ตีแบบย่อ font บนป้าย",
+      "ป้ายอาจดูบางลงแม้ไม่มีกฎเอ่ยถึงน้ำหนัก ในตัวอย่างนี้ป้ายใช้ฟอนต์ระบบขนาดเล็ก พร็อพเพอร์ตีแบบย่อ `font` คืนค่าน้ำหนักเป็นปกติด้วย ลองขยายการประกาศเพื่อดูค่าที่ถูกคืน",
+      "ถ้าป้ายนี้ใช้กับหัวข้อโดยเฉพาะ ให้กำหนดเพียงขนาดกับตระกูลผ่านพร็อพเพอร์ตีแยก น้ำหนักจึงสืบทอดได้ ถ้าต้องคงกฎป้ายที่ใช้ร่วมกัน ให้เพิ่ม `font-weight: inherit` ที่ป้ายในหัวข้อโดยให้มีลำดับความสำคัญพอที่จะชนะบนป้ายนั้น ป้ายทั่วไปที่อื่นจะไม่เปลี่ยน"
+    ],
+    "css": ".zone {\n  font-weight: 700;\n}\n\n.badge {\n  font: 0.8em system-ui;\n}\n\n.zone .badge {\n  font-weight: inherit;\n}",
+    "html": "<h2 class=\"zone\">Zone <span class=\"badge\">A3</span></h2>\n<p>Desk <span class=\"badge\">B2</span></p>",
+    "source": "https://www.w3.org/TR/css-fonts-4/#font-prop"
+  },
+  {
+    "id": "same-request",
+    "en": [
+      "When both weights already say 700",
+      "Compare the same word in parent and child at the same size. A narrow number and a wide capital can give different impressions of weight. Then inspect the rendered family and the chosen font file. A regular-only family may supply the same outlines for several requests.",
+      "For variable fonts, look for an explicit `wght` axis in `font-variation-settings`. Temporarily disable that declaration. If the label now follows the heading, remove the conflicting axis override and leave the weight under one control."
+    ],
+    "tw": [
+      "兩邊字重都已顯示 700 時",
+      "讓父子元素用同樣字級顯示同一個字來比較。窄數字和寬的大寫字母可能讓人對粗細有不同感受。接著檢查實際渲染的家族與選用的字型檔。只提供一般字重的家族，可能對多種要求都提供相同輪廓。",
+      "若是可變字型，請在 `font-variation-settings` 中找出明確指定的 `wght` 軸。暫時停用這項宣告。若標籤現在會跟著標題變化，請移除衝突的軸設定，只保留一處控制字重。"
+    ],
+    "cn": [
+      "两边字重都已显示 700 时",
+      "让父子元素用相同字号显示同一个词来比较。窄数字和宽的大写字母可能给人不同的粗细感受。接着检查实际渲染的字体族和选用的字体文件。只提供常规字重的字体族，可能对多种请求都提供相同的轮廓。",
+      "如果是可变字体，请在 `font-variation-settings` 中查找明确指定的 `wght` 轴。暂时禁用这条声明。如果标签现在会跟着标题变化，请移除冲突的轴设置，只保留一处控制字重。"
+    ],
+    "ja": [
+      "両方の太さがすでに 700 の場合",
+      "親と子で同じ単語を同じサイズで比べます。幅の狭い数字と幅の広い大文字では太さの印象が異なります。次に描画されたファミリーと選ばれたファイルを確認します。標準の太さしかないファミリーでは複数の指定に同じ輪郭が使われる場合があります。",
+      "可変フォントでは `font-variation-settings` に `wght` 軸の明示指定がないか探します。一時的に宣言を無効にします。これでラベルが見出しに追従するなら競合する軸指定を外し、太さを一か所で制御します。"
+    ],
+    "ko": [
+      "두 굵기가 이미 700일 때",
+      "부모와 자식에서 같은 단어를 같은 크기로 비교합니다. 좁은 숫자와 넓은 대문자는 굵기의 느낌이 다를 수 있습니다. 다음으로 렌더링된 패밀리와 선택된 글꼴 파일을 검사합니다. 보통 굵기만 있는 패밀리는 여러 요청에 같은 윤곽을 제공할 수 있습니다.",
+      "가변 글꼴이라면 `font-variation-settings`에서 `wght` 축을 명시했는지 확인합니다. 선언을 잠시 꺼 보세요. 레이블이 제목을 따라간다면 충돌하는 축 설정을 제거하고 한곳에서만 굵기를 제어합니다."
+    ],
+    "th": [
+      "เมื่อทั้งสองค่าแสดง 700 อยู่แล้ว",
+      "เปรียบเทียบคำเดียวกันที่ขนาดเท่ากันในแม่และลูก ตัวเลขแคบกับตัวพิมพ์ใหญ่กว้างอาจทำให้รู้สึกว่ามีน้ำหนักต่างกัน จากนั้นตรวจตระกูลที่เรนเดอร์จริงและไฟล์ฟอนต์ที่เลือก ตระกูลที่มีเฉพาะน้ำหนักปกติอาจใช้เส้นรอบรูปเดียวกันกับหลายค่าที่ขอ",
+      "สำหรับฟอนต์แบบปรับได้ ให้ดูว่ามีการระบุแกน `wght` ใน `font-variation-settings` หรือไม่ ลองปิดการประกาศนั้นชั่วคราว หากป้ายเปลี่ยนตามหัวข้อแล้ว ให้ลบการกำหนดแกนที่ขัดกันและควบคุมน้ำหนักจากจุดเดียว"
+    ]
+  }
+]

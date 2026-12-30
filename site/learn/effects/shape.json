@@ -17,7 +17,7 @@
       "shape-margin"
     ],
     "en": [
-      "Shape-outside changes how lines wrap around a float. The float still has a rectangular layout box.",
+      "Use shape-outside to change how lines wrap around a float. The float still has a rectangular layout box.",
       "Choose circle(50%). The first and last lines reach into the corners that the rounded blue float leaves empty.",
       "A border radius alone changes the paint. To curve the text as well, float the element and define its wrapping shape."
     ],
@@ -29,12 +29,12 @@
     "cn": [
       "shape-outside 改变文字环绕浮动元素的方式。浮动元素的布局框仍是矩形。",
       "选择 circle(50%)。首尾两行文字会移入蓝色圆形留下的空角。",
-      "只设圆角只会改变外观。要让文字沿曲线排列，请浮动元素并指定环绕形状。"
+      "仅设置圆角会改变外观。要让文字沿曲线排列，请浮动元素并指定环绕形状。"
     ],
     "ja": [
       "shape-outside はフロートを回り込む行の形を変えます。配置上の箱は長方形のままです。",
       "circle(50%) を選ぶと最初と最後の行が青い円の隅の空きに入り込みます。",
-      "角丸だけでは見た目が変わるだけです。文字も曲線に沿わせるには要素をフロートにして回り込みの形を指定します。"
+      "角を丸めても見た目しか変わりません。文字も曲線に沿わせるには要素をフロートにして回り込みの形を指定します。"
     ],
     "ko": [
       "shape-outside는 플로트 주위를 줄이 감싸는 방식을 바꿉니다. 배치에 쓰는 상자는 직사각형으로 유지됩니다.",
@@ -65,7 +65,7 @@
       "float"
     ],
     "en": [
-      "Shape-margin adds breathing room around the contour used for text wrapping. The drawn image keeps its size.",
+      "Use shape-margin to leave space between text and the contour it wraps around. The drawn image keeps its size.",
       "Increase the margin to 12px. Text now skirts a radius of 44px while the visible circle still measures about 32px in radius.",
       "The exclusion area stops at the float’s margin box. Enlarge that box if additional space has no effect."
     ],
@@ -106,14 +106,14 @@
     "after": "0.5",
     "classes": "(shape-image-threshold:0.5)",
     "html": "<div><i class=\"sample\"></i>A B C D E F G H I J K L M N O P Q R S T U V W</div>",
-    "css": "div { width:210px; font:16px/20px monospace; } i { float:left; width:100px; height:80px; --fade:linear-gradient(90deg,#478dbc 50%,rgb(66 144 190 / .2) 50%); background:var(--fade); shape-outside:var(--fade); }",
+    "css": "div { width:210px; font:16px/20px monospace; } i { float:left; width:100px; height:80px; --fade:linear-gradient(90deg, #478dbc 50%, rgb(66 144 190 / .2) 50%); background:var(--fade); shape-outside:var(--fade); }",
     "related": [
       "shape-outside",
       "opacity",
       "float"
     ],
     "en": [
-      "Shape-image-threshold selects pixels whose alpha exceeds a cutoff when an image defines a float’s wrapping shape.",
+      "When an image defines a float’s wrapping shape, shape-image-threshold includes only pixels whose alpha exceeds the cutoff.",
       "At 0 both bands repel text. Set 0.5 and letters enter the band with 20% opacity. The image itself stays visible.",
       "Match the gradient in shape-outside to the background. The browser cannot infer a shape from background-image alone."
     ],
@@ -133,7 +133,7 @@
       "shape-outside にも背景と同じグラデーションを指定します。background-image だけでは回り込みの形は決まりません。"
     ],
     "ko": [
-      "shape-image-threshold는 이미지의 알파값이 기준을 넘는 픽셀만 플로트의 감싸기 영역에 포함합니다.",
+      "shape-image-threshold는 이미지의 알파 값이 기준을 넘는 픽셀만 플로트의 감싸기 영역에 포함합니다.",
       "0에서는 글자가 두 띠를 모두 피합니다. 0.5로 바꾸면 불투명도가 20%인 띠에 글자가 들어가며 그림은 그대로 보입니다.",
       "shape-outside에도 배경과 같은 그라데이션을 쓰세요. background-image만으로는 감싸기 모양이 정해지지 않습니다."
     ],
@@ -162,32 +162,32 @@
       "overflow"
     ],
     "en": [
-      "Clip-path limits the visible part of an element to a shape. Its original box still participates in layout.",
+      "CSS `clip-path` sets the boundary of the visible part of an element and its contents. It changes where the result can be clicked while leaving the element’s layout box in place.",
       "Choose the circle. The 140px rectangle becomes an 80px disc, but B keeps its place beside the original rectangle.",
       "Clipping a portrait cannot make surrounding prose follow its curve. Use shape-outside on a float for that effect."
     ],
     "tw": [
-      "clip-path 依形狀限制元素可見的範圍，原本的框仍參與排版。",
+      "CSS `clip-path` 設定元素與內容的可見邊界。可點擊的範圍會隨之改變，元素在排版中占用的盒子仍留在原位。",
       "選擇圓形。140px 寬的矩形變成直徑 80px 的圓，B 仍留在原矩形旁。",
-      "裁切人像無法讓周圍文字沿弧線排列。要有這種效果，請在浮動元素使用 shape-outside。"
+      "裁切人像無法讓周圍文字沿弧線排列。要有這種效果，請在浮動元素上使用 shape-outside。"
     ],
     "cn": [
-      "clip-path 按形状限制元素的可见范围，原来的框仍参与布局。",
+      "CSS `clip-path` 设置元素及其内容的可见边界。可点击的范围会随之改变，元素在布局中占用的盒子仍留在原位。",
       "选择圆形。140px 宽的矩形变成直径 80px 的圆，B 仍留在原矩形旁。",
       "裁剪人像无法让周围文字沿弧线排列。要有这种效果，请在浮动元素上使用 shape-outside。"
     ],
     "ja": [
-      "clip-path は要素の見える範囲を図形で制限します。配置には元の箱が使われます。",
+      "CSS の `clip-path` は要素とその内容の見える範囲を決めます。クリックできる領域は変わりますが、レイアウト上のボックスは元の位置に残ります。",
       "円を選ぶと幅 140px の長方形が直径 80px の円に見えます。B は元の長方形の隣に残ります。",
       "写真を切り抜くだけでは文章は曲線に沿いません。フロートに shape-outside を指定します。"
     ],
     "ko": [
-      "clip-path는 요소가 보이는 부분을 도형으로 제한합니다. 배치에는 원래 상자가 쓰입니다.",
+      "CSS `clip-path`는 요소와 그 내용이 보이는 범위를 정합니다. 클릭할 수 있는 영역은 달라지지만 레이아웃에서 요소가 차지하는 상자는 그대로 남습니다.",
       "원을 선택하면 너비 140px의 사각형이 지름 80px의 원으로 보입니다. B는 원래 사각형 옆에 남습니다.",
       "사진을 잘라도 주위 글이 곡선을 따르지는 않습니다. 플로트에 shape-outside를 적용하세요."
     ],
     "th": [
-      "clip-path จำกัดส่วนที่เห็นขององค์ประกอบให้อยู่ในรูปทรง กล่องเดิมยังใช้จัดวาง",
+      "CSS `clip-path` กำหนดขอบเขตที่มองเห็นขององค์ประกอบและเนื้อหา พื้นที่ที่คลิกได้เปลี่ยนไป ส่วนกล่องที่ใช้จัดวางยังคงอยู่ตำแหน่งเดิม",
       "เลือกวงกลม สี่เหลี่ยมกว้าง 140px จะกลายเป็นวงกลมเส้นผ่านศูนย์กลาง 80px แต่ B ยังอยู่ข้างสี่เหลี่ยมเดิม",
       "การตัดภาพบุคคลไม่ทำให้ข้อความโค้งตาม หากต้องการผลนี้ให้ใช้ shape-outside กับองค์ประกอบลอย"
     ]
@@ -210,17 +210,17 @@
       "clip-path"
     ],
     "en": [
-      "Mask-image can fade a whole element, including its contents. A CSS gradient normally masks by alpha.",
+      "CSS mask-image can fade a whole element, including its contents. A CSS gradient normally masks by alpha.",
       "Apply the gradient. The opaque black end reveals the blue panel. The transparent end fades both the blue and the letters.",
       "To fade only the background, mask a separate layer. Keep legible text outside the masked element."
     ],
     "tw": [
-      "mask-image 能讓整個元素連同內容逐漸淡出。CSS 漸層遮罩通常依透明度運作。",
+      "mask-image 能讓整個元素連同內容逐漸淡出。CSS 漸層遮罩通常使用 Alpha 值。",
       "套用漸層。不透明的黑色端讓藍底顯現，透明端則讓藍底與字母一起淡出。",
       "若只想淡化背景，請把遮罩套在獨立圖層，讓需要閱讀的文字留在遮罩元素外。"
     ],
     "cn": [
-      "mask-image 能让整个元素连同内容逐渐淡出。CSS 渐变蒙版通常按透明度工作。",
+      "mask-image 能让整个元素连同内容逐渐淡出。CSS 渐变蒙版通常使用 Alpha 值。",
       "应用渐变。不透明的黑色端让蓝底显现，透明端则让蓝底与字母一起淡出。",
       "如果只想淡化背景，请把蒙版应用到独立图层，将需要阅读的文字留在蒙版元素外。"
     ],
@@ -230,7 +230,7 @@
       "背景だけ薄くするなら別の層にマスクをかけ、読ませたい文字をその外に置きます。"
     ],
     "ko": [
-      "mask-image는 내용까지 요소 전체를 서서히 사라지게 할 수 있습니다. CSS 그라데이션 마스크는 보통 알파값을 씁니다.",
+      "mask-image는 내용까지 요소 전체를 서서히 사라지게 할 수 있습니다. CSS 그라데이션 마스크는 보통 알파 값을 씁니다.",
       "그라데이션을 적용하세요. 불투명한 검은 쪽은 파란 면을 드러내고 투명한 쪽은 파란색과 글자를 함께 흐리게 합니다.",
       "배경만 흐리려면 별도 레이어에 마스크를 씌우고 읽어야 할 글자는 밖에 두세요."
     ],
@@ -259,7 +259,7 @@
       "background-repeat"
     ],
     "en": [
-      "Mask-size scales the mask within its positioning area. The element’s own dimensions stay fixed.",
+      "The mask-size property scales the mask within its positioning area. The element’s own dimensions stay fixed.",
       "Halve the mask width. Only the central 90px of the 180px gradient remains visible. The color at each end now comes from farther inside the gradient.",
       "Repeated tiles can hide this change. Disable mask repetition when one opening should reveal the image."
     ],
@@ -308,7 +308,7 @@
       "mix-blend-mode"
     ],
     "en": [
-      "Filter processes a rendered element and its descendants together. Grayscale removes color from that combined image.",
+      "CSS filter processes a rendered element and its descendants together. The grayscale() function removes color from that combined image.",
       "Enable grayscale(1). Both child panels lose their hue, even though their individual background declarations still specify blue and rose.",
       "A child cannot recover the original colors with filter set to none. Move the effect to the specific panel you want to change."
     ],
@@ -356,7 +356,7 @@
       "opacity"
     ],
     "en": [
-      "Backdrop-filter processes the scene behind a panel. Leave some transparency so the result can show through.",
+      "Use backdrop-filter to change the appearance of the scene behind a panel. Leave some transparency so the result can show through.",
       "Turn on blur(5px). Stripes soften under the panel while A and the uncovered stripes stay sharp.",
       "If the blur disappears, inspect the panel’s background first. A fully opaque fill conceals the filtered pixels."
     ],

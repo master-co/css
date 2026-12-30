@@ -1,0 +1,196 @@
+[
+  {
+    "id": "explicit-boundary",
+    "en": [
+      "Locate the last explicit row",
+      "A layout can declare room for the first row and let later rows appear as new items arrive. In the preview, the first template defines a `40px` row and two equal columns. The two columns fit A and B, so C needs another row. The `36px` height of that new row comes from `grid-auto-rows`.",
+      "After you change the template, the second row has a declared height of `56px`. C moves into that explicit row. Its top edge stays at `44px` because neither the first row nor the gap changed. The first column narrows to `60px`, leaving `136px` for the second after the gap. Both axes changed in one declaration."
+    ],
+    "tw": [
+      "找出最後一個明確指定的列",
+      "版面可以只指定第一列，讓後面的列隨著項目增加而出現。預覽中的第一個範本定義了高 `40px` 的一列和兩個等寬欄。兩欄放下 A 和 B 後，C 需要另外一列。新列的高度 `36px` 來自 `grid-auto-rows`。",
+      "切換範本後，第二列明確指定為 `56px` 高。C 改用這一列。因為第一列和間距都沒變，C 的上緣仍距頂端 `44px`。第一欄縮到 `60px` 寬，扣掉間距後，第二欄還有 `136px`。同一條宣告就改變了兩個軸的配置。"
+    ],
+    "cn": [
+      "找出最后一个显式行",
+      "布局可以只指定第一行，让后面的行随着项的增加而出现。预览中的第一个模板定义了高 `40px` 的一行和两个等宽列。两列放下 A 和 B 后，C 需要另一行。新行的高度 `36px` 来自 `grid-auto-rows`。",
+      "切换模板后，第二行显式指定为 `56px` 高。C 改用这一行。因为第一行和间距都没变，C 的上边缘仍距顶部 `44px`。第一列缩到 `60px` 宽，减去间距后，第二列还有 `136px`。同一条声明就改变了两个轴的布局。"
+    ],
+    "ja": [
+      "最後の明示的な行を見つける",
+      "最初の行だけ定義し、残りはアイテム数に応じて増やせます。プレビューの最初のテンプレートでは高さ `40px` の行と均等な 2 列を指定しています。A と B で 2 列が埋まるため C には次の行が必要です。この行の高さ `36px` は `grid-auto-rows` から来ています。",
+      "テンプレートを変えると 2 行目の高さが `56px` と明示されます。C はその行に入ります。1 行目と溝は変わらず、C の上端は上から `44px` のままです。1 列目の幅は `60px` に狭まり、溝を引いた `136px` が 2 列目に残ります。1 つの宣言で両軸の構成が変わりました。"
+    ],
+    "ko": [
+      "마지막 명시적 행 찾기",
+      "첫 행만 지정하고 이후 행은 항목이 더해질 때마다 만들 수 있습니다. 미리 보기의 첫 템플릿은 높이가 `40px`인 행과 같은 너비의 열 두 개를 정합니다. A와 B가 두 열을 채우므로 C는 다음 행이 필요합니다. 새 행의 높이 `36px`은 `grid-auto-rows`에서 옵니다.",
+      "템플릿을 바꾸면 두 번째 행의 높이가 `56px`로 명시됩니다. C는 이 명시적 행에 들어갑니다. 첫 행과 간격은 바뀌지 않아 C의 위쪽 가장자리는 위에서 `44px`에 그대로 있습니다. 첫 열이 `60px`로 좁아져 두 번째 열에는 간격을 뺀 `136px`이 남습니다. 선언 하나로 두 축의 구성이 달라졌습니다."
+    ],
+    "th": [
+      "หาแถวสุดท้ายที่กำหนดไว้โดยตรง",
+      "เลย์เอาต์อาจกำหนดแค่แถวแรกแล้วปล่อยให้แถวที่ตามมาเพิ่มตามจำนวนรายการ ในตัวอย่าง เทมเพลตแรกกำหนดแถวสูง `40px` และสองคอลัมน์กว้างเท่ากัน A และ B เต็มสองคอลัมน์แล้ว C จึงต้องมีอีกแถว ความสูง `36px` ของแถวใหม่นี้มาจาก `grid-auto-rows`",
+      "เมื่อเปลี่ยนเทมเพลต แถวที่สองจะมีความสูงระบุไว้ที่ `56px` C จึงใช้แถวนี้ ขอบบนยังอยู่ห่างจากด้านบน `44px` เพราะแถวแรกและช่องคั่นไม่ได้เปลี่ยน คอลัมน์แรกแคบลงเหลือ `60px` เมื่อหักช่องคั่นแล้วเหลือ `136px` ให้คอลัมน์ที่สอง ทั้งสองแกนเปลี่ยนด้วยการกำหนดเพียงครั้งเดียว"
+    ],
+    "source": "https://www.w3.org/TR/css-grid-2/#explicit-grid-shorthand"
+  },
+  {
+    "id": "template-forms",
+    "keys": [
+      "none",
+      "40px / 1fr 1fr",
+      "40px 56px / 60px 1fr",
+      "none / repeat(3, minmax(0, 1fr))",
+      "\"title title\" \"name price\" / 1fr auto"
+    ],
+    "en": [
+      "Choose which tracks to describe",
+      "Remove explicit rows, columns and area names. Placement can still introduce tracks. The automatic sizing rules stay in effect.",
+      "Describe one row and two flexible columns. Add another item below that row to see the implicit sizing rule take over.",
+      "Choose the sizes of two rows and two columns. The first value after the slash measures the first column in the writing direction.",
+      "Use a fixed number of equal flexible columns and leave row creation to placement. This is useful when the number of records is unknown.",
+      "Name the cells as well as sizing them. The row size follows its string and defaults to automatic if omitted."
+    ],
+    "tw": [
+      "選擇要描述哪些軌道",
+      "移除明確的列、欄和區域名稱。配置過程仍能建立軌道，自動尺寸規則依然生效。",
+      "描述一列和兩個彈性欄。在該列下方增加項目，觀察隱含軌道的尺寸規則如何接手。",
+      "指定兩列和兩欄的尺寸。斜線後第一個值是順著書寫方向數來的第一欄寬度。",
+      "使用固定數量的等寬彈性欄，將列的建立交給配置過程。適合筆數不確定的資料。",
+      "設定儲存格的名稱和尺寸。列高寫在對應字串後方，省略時預設為自動。"
+    ],
+    "cn": [
+      "选择要描述哪些轨道",
+      "移除显式行、列和区域名称。放置过程中仍能创建轨道，自动尺寸规则依然生效。",
+      "描述一行和两个弹性列。在该行下方增加一项，观察隐式轨道的尺寸规则如何接手。",
+      "指定两行两列的尺寸。斜线后的第一个值是顺着书写方向数来的第一列宽度。",
+      "使用固定数量的等宽弹性列，让放置过程自动创建行。适合条数不确定的数据。",
+      "设置单元格的名称和尺寸。行高写在对应字符串后面，省略时默认为自动。"
+    ],
+    "ja": [
+      "どのトラックを記述するか",
+      "明示的な行、列、領域名を外します。配置によってトラックを増やすことはでき、自動サイズの規則も有効なままです。",
+      "1 行と伸縮する 2 列を定義します。その行の下にアイテムを増やすと、暗黙のトラックのサイズ規則が働きます。",
+      "2 行 2 列の寸法を指定します。スラッシュ直後の値は書字方向に沿って数えた最初の列の幅です。",
+      "均等に伸縮する列の数を固定し、行は配置時に作ります。レコード数が不明なときに便利です。",
+      "セルの名前と寸法を指定します。行のサイズは文字列の後に書き、省略すると自動になります。"
+    ],
+    "ko": [
+      "어떤 트랙을 지정할지 고르기",
+      "명시적 행과 열, 영역 이름을 제거합니다. 배치에 따라 트랙은 여전히 생기며 자동 크기 규칙도 유효합니다.",
+      "한 행과 유연한 두 열을 지정합니다. 해당 행 아래에 항목을 더해 암시적 트랙 크기 규칙이 작동하는지 보세요.",
+      "두 행과 두 열의 크기를 정합니다. 슬래시 다음의 첫 값은 쓰기 방향으로 센 첫 열의 너비입니다.",
+      "유연한 균등 열의 수만 고정하고 행 생성은 배치에 맡깁니다. 데이터 수를 모를 때 유용합니다.",
+      "셀 이름과 크기를 함께 지정합니다. 행 크기는 해당 문자열 뒤에 쓰고 생략하면 자동으로 정해집니다."
+    ],
+    "th": [
+      "เลือกแทร็กที่ต้องการระบุ",
+      "ล้างแถว คอลัมน์ และชื่อพื้นที่ที่กำหนดไว้ การจัดวางยังสร้างแทร็กเพิ่มได้ และกฎขนาดอัตโนมัติยังมีผล",
+      "ระบุหนึ่งแถวและสองคอลัมน์ที่ยืดหยุ่น ลองเพิ่มรายการใต้แถวนั้นเพื่อดูว่ากฎขนาดแทร็กที่สร้างอัตโนมัติมีผลอย่างไร",
+      "กำหนดขนาดสองแถวสองคอลัมน์ ค่าแรกหลังเครื่องหมายทับคือความกว้างคอลัมน์แรกเมื่อนับตามทิศทางการเขียน",
+      "กำหนดจำนวนคอลัมน์ยืดหยุ่นที่กว้างเท่ากันไว้ แล้วปล่อยให้การวางรายการสร้างแถว เหมาะเมื่อไม่รู้จำนวนระเบียนล่วงหน้า",
+      "ตั้งชื่อเซลล์พร้อมกำหนดขนาด เขียนขนาดแถวตามหลังสตริง ถ้าละไว้จะเป็นอัตโนมัติ"
+    ]
+  },
+  {
+    "id": "schedule",
+    "en": [
+      "Keep an event time beside a title",
+      "A time stamp sits next to a session title with the speaker beneath the title. The first column takes the unwrapped width needed for the time. The second column can shrink, and a long title can wrap onto a new line. Repeating the time area gives it the combined height of both rows including their gutter. Start alignment keeps it level with the beginning of the title.",
+      "Read each string as one complete row. The period would represent an unnamed cell if you wanted an empty space below the time. Replacing the second occurrence of the name with a period also reduces the height of the time area to one row."
+    ],
+    "tw": [
+      "讓場次時間排在標題旁",
+      "時間排在場次標題旁邊，講者姓名則放在標題下方。第一欄使用時間不換行所需的寬度。第二欄可以縮小，長標題也能換行。重複指定時間區域，會讓它取得兩列加上中間間距的總高度。靠起點對齊就能讓時間和標題的開頭齊平。",
+      "每個字串都代表完整的一列。若要在時間下方留空，可用句點表示未命名的儲存格。把第二次出現的時間名稱改成句點，也會讓時間區域的高度縮為一列。"
+    ],
+    "cn": [
+      "让场次时间排在标题旁",
+      "时间排在场次标题旁边，讲者姓名放在标题下方。第一列使用时间不换行所需的宽度。第二列可以缩小，长标题也能换行。重复指定时间区域，会让它获得两行加上中间间距的总高度。靠起点对齐就能让时间和标题的开头齐平。",
+      "每个字符串都代表完整的一行。要在时间下方留空，可以用句点表示未命名的单元格。把第二次出现的时间名称改成句点，也会让时间区域的高度缩为一行。"
+    ],
+    "ja": [
+      "セッション名の横に開始時刻を置く",
+      "開始時刻の横にセッション名、その下に登壇者を置きます。最初の列は時刻を折り返さずに収める幅を使います。2 列目は縮められるので長いタイトルは折り返せます。時刻の領域名を繰り返すと、2 行と間の溝を合わせた高さが割り当てられます。始端に揃えてタイトルの先頭と高さを合わせます。",
+      "文字列 1 つが 1 行全体を表します。時刻の下を空けたいときは、ピリオドで名前のないセルを表せます。2 つ目の時刻の領域名をピリオドに置き換えると、時刻の領域の高さも 1 行分に縮まります。"
+    ],
+    "ko": [
+      "행사 시작 시간을 제목 옆에 놓기",
+      "세션 제목 옆에는 시간, 제목 아래에는 발표자를 둡니다. 첫 열은 시간을 줄바꿈 없이 표시할 너비를 씁니다. 두 번째 열은 줄어들 수 있어 긴 제목은 줄바꿈됩니다. 시간 영역 이름을 반복하면 두 행과 사이 간격을 합친 높이를 받습니다. 시작 쪽에 맞춰 시간을 제목 첫 부분과 나란히 놓습니다.",
+      "문자열 하나를 완전한 한 행으로 읽으세요. 시간 아래를 비워 두려면 마침표로 이름 없는 셀을 표시할 수 있습니다. 시간 이름의 두 번째 자리를 마침표로 바꾸면 시간 영역 높이도 한 행으로 줄어듭니다."
+    ],
+    "th": [
+      "วางเวลาเริ่มไว้ข้างชื่อกิจกรรม",
+      "วางเวลาไว้ข้างชื่อหัวข้อและวางชื่อผู้บรรยายใต้หัวข้อ คอลัมน์แรกใช้ความกว้างที่ใส่เวลาได้โดยไม่ตัดบรรทัด คอลัมน์ที่สองหดได้และหัวข้อยาวขึ้นบรรทัดใหม่ได้ การระบุชื่อพื้นที่เวลาซ้ำจะให้ความสูงรวมสองแถวและช่องคั่นตรงกลาง การจัดชิดต้นทำให้เวลาอยู่ระดับเดียวกับส่วนต้นของหัวข้อ",
+      "อ่านแต่ละสตริงเป็นหนึ่งแถวเต็ม หากต้องการเว้นที่ใต้เวลา ใช้จุดแทนเซลล์ที่ไม่มีชื่อได้ การแทนชื่อพื้นที่เวลาครั้งที่สองด้วยจุดจะลดความสูงพื้นที่เวลาลงเหลือแถวเดียวด้วย"
+    ],
+    "css": ".session {\n  display: grid;\n  grid-template:\n    \"when title\" auto\n    \"when speaker\" auto\n    / max-content minmax(0, 1fr);\n  gap: 0.25rem 1rem;\n}\n.session > time {\n  grid-area: when;\n  align-self: start;\n}\n.session > strong {\n  grid-area: title;\n  overflow-wrap: anywhere;\n}\n.session > span {\n  grid-area: speaker;\n  overflow-wrap: anywhere;\n}",
+    "html": "<article class=\"session\">\n  <time datetime=\"09:30\">09:30</time>\n  <strong>Designing a type scale</strong>\n  <span>Robin Lee</span>\n</article>"
+  },
+  {
+    "id": "select-one-property",
+    "en": [
+      "Resize a column without losing the map",
+      "In the session example, a wider layout might need a reserved `8rem` time column. Set only `grid-template-columns` at that breakpoint. If you replace the whole template with just lengths on either side of the slash, the new declaration also sets `grid-template-areas` to `none`. The elements still request the named areas and may start creating unexpected implicit tracks.",
+      "Compare the two layouts in the grid inspector and look for missing area names. Restore the map and change just the columns. The time should still span two rows and the speaker should stay under the title. The row heights remain free to follow their content."
+    ],
+    "tw": [
+      "只調整欄寬並保留區域圖",
+      "在場次範例中，較寬的版面可能要替時間預留 `8rem`。這個斷點只需設定 `grid-template-columns`。若用斜線兩側都是尺寸的寫法替換整個範本，新宣告也會把 `grid-template-areas` 設為 `none`。元素仍會沿用先前要求的名稱，因此可能建立意料之外的隱含軌道。",
+      "開啟網格檢查器，留意區域名稱消失後的結果。還原區域圖，再單獨修改欄寬。時間應該仍跨兩列，講者仍在標題下方，各列的高度也能繼續配合內容調整。"
+    ],
+    "cn": [
+      "只调整列宽并保留区域图",
+      "在场次示例中，较宽的布局可能要给时间预留 `8rem`。这个断点只需设置 `grid-template-columns`。如果用斜线两侧都是尺寸的写法替换整个模板，新声明也会把 `grid-template-areas` 设为 `none`。元素仍会请求原先的名称，因此可能创建意料之外的隐式轨道。",
+      "开启网格检查器，留意区域名称消失后的结果。还原区域图，再单独修改列宽。时间应该仍跨两行，讲者仍在标题下方，各行的高度也能继续随内容调整。"
+    ],
+    "ja": [
+      "領域図を残したまま列幅を変える",
+      "セッションの例で広い画面では時刻に `8rem` 確保したいとします。そのブレークポイントで `grid-template-columns` だけを指定します。スラッシュの両側にサイズだけを書いてテンプレート全体を置き換えると、`grid-template-areas` も `none` に設定されます。要素には元の名前が残っているので、意図しない暗黙のトラックが作られる場合があります。",
+      "グリッドの検査ツールで領域名がなくなったときの結果を見てください。領域図を戻し、列だけ変えます。時刻は 2 行にまたがったまま、登壇者はタイトルの下に残り、各行の高さは内容に合わせられます。"
+    ],
+    "ko": [
+      "영역 지도를 유지하면서 열 너비만 바꾸기",
+      "세션 예제에서 넓은 레이아웃에는 시간 열을 `8rem`만큼 확보해야 할 수 있습니다. 해당 중단점에서 `grid-template-columns`만 지정하세요. 슬래시 양쪽에 크기만 적어 전체 템플릿을 바꾸면 `grid-template-areas`도 `none`으로 설정됩니다. 요소가 여전히 기존 이름을 요청해 예상하지 못한 암시적 트랙이 생길 수 있습니다.",
+      "그리드 검사기에서 영역 이름이 없어진 결과를 비교하세요. 지도를 복원하고 열만 바꿉니다. 시간은 여전히 두 행에 걸치고 발표자는 제목 아래에 남아야 합니다. 행 높이도 계속 내용에 맞출 수 있습니다."
+    ],
+    "th": [
+      "ปรับความกว้างคอลัมน์โดยเก็บผังพื้นที่ไว้",
+      "ในตัวอย่างกิจกรรม เลย์เอาต์ที่กว้างขึ้นอาจต้องกันคอลัมน์เวลาไว้ `8rem` ให้กำหนดเฉพาะ `grid-template-columns` ที่เบรกพอยต์นั้น ถ้าแทนเทมเพลตทั้งหมดด้วยขนาดสองฝั่งเครื่องหมายทับ การประกาศใหม่จะตั้ง `grid-template-areas` เป็น `none` ด้วย องค์ประกอบยังคงอ้างชื่อเดิมจึงอาจเกิดแทร็กอัตโนมัติที่ไม่คาดไว้",
+      "ลองดูผลตอนชื่อพื้นที่หายไปในเครื่องมือตรวจกริด คืนผังเดิมแล้วเปลี่ยนเฉพาะคอลัมน์ เวลาควรยังคร่อมสองแถว ผู้บรรยายยังอยู่ใต้หัวข้อ และความสูงแถวยังปรับตามเนื้อหาได้"
+    ],
+    "css": "@media (min-width: 44rem) {\n  .session {\n    grid-template-columns: 8rem minmax(0, 1fr);\n  }\n}"
+  },
+  {
+    "id": "syntax-errors",
+    "en": [
+      "When the whole template is ignored",
+      "If both dimensions revert at once, inspect the declaration for a syntax error. The plain size form allows `repeat()`, for example `auto / repeat(2, 1fr)`. The quoted area form can stand alone, as in `\"a b\"`. If you include a slash, list the column sizes explicitly. Using `repeat()` after that slash invalidates the declaration. Write `\"a b\" / 1fr 1fr` to put the column widths next to the two named cells. An invalid value loses the entire declaration, so an older rule can reappear.",
+      "A different error is putting `auto-flow` in this shorthand. That keyword belongs to `grid`. If your existing automatic placement settings should stay in force, leave them on their own longhands and use a template only for the explicit grid."
+    ],
+    "tw": [
+      "整個範本被忽略時",
+      "兩個方向的尺寸一起恢復舊值時，請檢查宣告的語法。只寫尺寸的形式能使用 `repeat()`，例如 `auto / repeat(2, 1fr)`。具名區域可單寫 `\"a b\"`。若加上斜線，後面要直接列出欄寬，使用 `repeat()` 會使宣告失效。寫成 `\"a b\" / 1fr 1fr`，讓兩欄的寬度與兩個具名儲存格對應。無效值會讓整條宣告失效，舊規則就可能重新生效。",
+      "另一個常見問題是在這個縮寫裡加入 `auto-flow`。這個關鍵字屬於 `grid`。若要保留原本的自動配置設定，請繼續用各自的單項屬性設定，只用範本描述明確網格。"
+    ],
+    "cn": [
+      "整个模板被忽略时",
+      "两个方向的尺寸一起恢复旧值时，请检查声明的语法。只写尺寸的形式能使用 `repeat()`，例如 `auto / repeat(2, 1fr)`。命名区域可以单写 `\"a b\"`。如果加上斜线，后面要直接列出列宽，使用 `repeat()` 会使声明失效。写成 `\"a b\" / 1fr 1fr`，让两列的宽度和两个命名单元格对应。无效值会让整条声明失效，旧规则就可能重新生效。",
+      "另一个常见问题是在这个简写里加入 `auto-flow`。这个关键字属于 `grid`。如果需要保留原有的自动放置设置，请继续用各自的单项属性设置，只用模板描述显式网格。"
+    ],
+    "ja": [
+      "テンプレート全体が無視されるとき",
+      "両方向の寸法が一緒に元に戻ったら、宣言の構文を調べます。サイズだけなら `auto / repeat(2, 1fr)` のように `repeat()` が使えます。名前付き領域は `\"a b\"` だけでも指定できます。スラッシュを付ける場合は列幅を直接並べます。ここで `repeat()` を使うと宣言が無効になります。`\"a b\" / 1fr 1fr` と書けば、2 つの名前付きセルに 2 列の幅が対応します。値が無効だと宣言全体が無視され、前の規則が再び効くことがあります。",
+      "この一括指定に `auto-flow` を入れるのもよくある間違いです。このキーワードは `grid` で使います。自動配置の設定を残したい場合は個別のプロパティに任せ、テンプレートでは明示的なグリッドだけを記述します。"
+    ],
+    "ko": [
+      "템플릿 전체가 무시될 때",
+      "두 방향 크기가 한꺼번에 되돌아가면 선언에 문법 오류가 있는지 검사하세요. 크기만 지정하는 형식은 `auto / repeat(2, 1fr)`처럼 `repeat()`를 쓸 수 있습니다. 이름 있는 영역은 `\"a b\"`만 써도 됩니다. 슬래시를 넣는다면 그 뒤에 열 너비를 직접 나열하세요. 이 자리에 `repeat()`를 쓰면 선언이 무효가 됩니다. `\"a b\" / 1fr 1fr`로 쓰면 이름이 있는 두 셀에 열 너비가 대응합니다. 값이 유효하지 않으면 선언 전체가 무시되어 이전 규칙이 다시 나타날 수 있습니다.",
+      "이 단축 속성에 `auto-flow`를 넣는 실수도 있습니다. 이 키워드는 `grid`에 사용합니다. 자동 배치 설정을 유지하려면 각각의 개별 속성에 남겨 두고 템플릿에는 명시적 그리드만 작성하세요."
+    ],
+    "th": [
+      "เมื่อทั้งเทมเพลตถูกละเลย",
+      "หากขนาดทั้งสองแกนย้อนกลับพร้อมกัน ให้ตรวจไวยากรณ์ของกฎ รูปแบบที่ระบุแค่ขนาดใช้ `repeat()` ได้ เช่น `auto / repeat(2, 1fr)` เมื่อใช้พื้นที่ที่มีชื่อจะเขียนแค่ `\"a b\"` ก็ได้ หากใส่เครื่องหมายทับ ให้ระบุความกว้างคอลัมน์โดยตรงหลังเครื่องหมายนี้ การใช้ `repeat()` ตรงนี้ทำให้การประกาศไม่ถูกต้อง เขียน `\"a b\" / 1fr 1fr` เพื่อให้ความกว้างสองคอลัมน์ตรงกับสองเซลล์ที่ตั้งชื่อไว้ หากค่าไม่ถูกต้อง เบราว์เซอร์จะข้ามการประกาศนั้นทั้งรายการและกฎเก่าอาจมีผลอีกครั้ง",
+      "ข้อผิดพลาดอีกอย่างคือใส่ `auto-flow` ในพร็อพเพอร์ตีแบบย่อนี้ คำนี้ใช้กับ `grid` หากต้องการเก็บการตั้งค่าการวางอัตโนมัติเดิมไว้ ให้คงพร็อพเพอร์ตีแยกของมันไว้แล้วใช้เทมเพลตอธิบายกริดส่วนที่ระบุโดยตรงเท่านั้น"
+    ]
+  }
+]

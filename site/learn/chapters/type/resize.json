@@ -1,0 +1,124 @@
+[
+  {
+    "id": "manual-axes",
+    "keys": [
+      "none",
+      "vertical",
+      "horizontal",
+      "both"
+    ],
+    "en": [
+      "Decide which dimension a reader can adjust",
+      "Suppress the manual resize handle. The content can still scroll or grow through other sizing rules.",
+      "Allow height changes. In the notes field, drag past the 118px maximum and back toward the 40px minimum. Check that the width stays steady.",
+      "Allow width changes. Add a maximum width when the field shares space with other controls.",
+      "Allow both dimensions to change. Test the surrounding layout at the largest allowed size."
+    ],
+    "tw": [
+      "決定讀者能調整哪個尺寸",
+      "關閉手動調整尺寸的把手。內容仍能捲動，也可能因其他尺寸規則而增長。",
+      "允許調整高度。在備註欄嘗試拖過 118px 上限，再往 40px 下限拖回來。檢查寬度是否保持不變。",
+      "允許調整寬度。若欄位與其他控制項共用空間，記得設定寬度上限。",
+      "兩個尺寸都能調整。調到允許的最大尺寸時，檢查周圍版面。"
+    ],
+    "cn": [
+      "决定读者能调整哪个尺寸",
+      "关闭手动调整大小的手柄。内容仍能滚动，也可能因其他尺寸规则而增长。",
+      "允许调整高度。在备注框尝试拖过 118px 上限，再向 40px 下限拖回来。检查宽度是否保持不变。",
+      "允许调整宽度。如果字段与其他控件共用空间，记得设置宽度上限。",
+      "两个尺寸都能调整。调到允许的最大尺寸时，检查周围布局。"
+    ],
+    "ja": [
+      "読み手が調整できる寸法を選ぶ",
+      "手動のリサイズハンドルを消します。内容のスクロールや他のサイズ規則による拡大は可能です。",
+      "高さを調整できます。メモ欄を上限の 118px より大きくしようとしてから下限の 40px に向けて戻します。幅が変わらないことを確認します。",
+      "幅を調整できます。他の部品と場所を共有する場合は幅の上限を設けます。",
+      "縦横とも調整できます。許容する最大サイズで周囲のレイアウトを試します。"
+    ],
+    "ko": [
+      "독자가 조절할 크기 정하기",
+      "수동 크기 조절 핸들을 숨깁니다. 콘텐츠는 여전히 스크롤되거나 다른 크기 규칙에 따라 늘어날 수 있습니다.",
+      "높이 조절을 허용합니다. 메모 입력란을 상한 118px 너머까지 끌었다가 하한 40px 쪽으로 되돌립니다. 너비가 그대로인지 확인합니다.",
+      "너비 조절을 허용합니다. 다른 컨트롤과 공간을 나누면 최대 너비를 둡니다.",
+      "두 방향 모두 조절할 수 있습니다. 허용되는 최대 크기에서 주변 레이아웃을 시험합니다."
+    ],
+    "th": [
+      "เลือกมิติที่ผู้อ่านปรับได้",
+      "ปิดจุดปรับขนาดด้วยมือ เนื้อหายังเลื่อนหรือขยายตามกฎขนาดอื่นได้",
+      "อนุญาตให้ปรับความสูง ลากช่องบันทึกเลยขีดสูงสุด 118px แล้วย้อนกลับไปทางขั้นต่ำ 40px ตรวจว่าความกว้างคงเดิม",
+      "อนุญาตให้ปรับความกว้าง กำหนดเพดานความกว้างเมื่อช่องนี้ใช้พื้นที่ร่วมกับตัวควบคุมอื่น",
+      "ปรับได้ทั้งสองมิติ ทดสอบเลย์เอาต์รอบข้างเมื่อขยายเต็มขนาดที่อนุญาต"
+    ],
+    "source": "https://www.w3.org/TR/css-ui-4/#resize"
+  },
+  {
+    "id": "handle-limits",
+    "en": [
+      "Check a handle that will not move",
+      "A regular panel needs an eligible overflow mode. Set `overflow: auto` to make it a scroll container even if its current content fits. Look for equal minimum and maximum heights or a parent clipping the extra height. The example can grow from 5rem to 14rem before the panel reaches its limit.",
+      "Try a long paragraph and increase the text size. Readers on platforms without a drag handle still need a way to reach the last line. Keep scrolling available at the minimum size."
+    ],
+    "tw": [
+      "把手拖不動時要檢查什麼",
+      "一般面板需要適合的溢位模式。設定 `overflow: auto`，即使目前內容放得下，也能讓它成為捲動容器。檢查最小與最大高度是否相同，或父元素是否裁掉了多出來的高度。範例面板可以從 5rem 增高到 14rem 的上限。",
+      "試著放入長段落並調大字級。即使平台沒有拖曳把手，讀者也要能讀到最後一行。縮到最小尺寸時仍要保留捲動能力。"
+    ],
+    "cn": [
+      "手柄拖不动时检查什么",
+      "普通面板需要合适的溢出模式。设置 `overflow: auto`，即使当前内容放得下，也能让它成为滚动容器。检查最小和最大高度是否相同，或者父元素是否裁掉了多出来的高度。示例面板可以从 5rem 增高到 14rem 的上限。",
+      "试着放入长段落并调大字号。即使平台没有拖动手柄，读者也要能读到最后一行。缩到最小尺寸时仍要保留滚动能力。"
+    ],
+    "ja": [
+      "ハンドルが動かないときの確認",
+      "通常のパネルには適切なはみ出しの設定が必要です。`overflow: auto` なら現在の内容が収まっていてもスクロールコンテナーになります。高さの上下限が同じでないか、親が増えた高さを切り取っていないかを調べます。例のパネルは 5rem から上限の 14rem まで広げられます。",
+      "長い段落を入れ、文字を大きくして試します。ハンドルのない環境でも最後の行まで読める必要があります。最小サイズでもスクロールできるようにしておきます。"
+    ],
+    "ko": [
+      "핸들이 움직이지 않을 때 확인할 점",
+      "일반 패널에는 적절한 오버플로 설정이 필요합니다. `overflow: auto`를 쓰면 현재 콘텐츠가 들어맞아도 스크롤 컨테이너가 됩니다. 최소 높이와 최대 높이가 같은지, 부모가 늘어난 높이를 잘라 내는지 살펴봅니다. 예제 패널은 5rem에서 상한 14rem까지 커질 수 있습니다.",
+      "긴 단락을 넣고 글자 크기를 키워 봅니다. 드래그 핸들이 없는 플랫폼에서도 마지막 줄에 도달할 방법이 필요합니다. 최소 크기에서도 스크롤할 수 있게 둡니다."
+    ],
+    "th": [
+      "ตรวจเมื่อจุดปรับขนาดลากไม่ไป",
+      "แผงทั่วไปต้องใช้โหมดจัดการส่วนเกินที่เหมาะสม กำหนด `overflow: auto` ให้เป็นกล่องเลื่อนได้แม้เนื้อหาปัจจุบันจะพอดี ตรวจว่าความสูงต่ำสุดกับสูงสุดเท่ากันหรือไม่ หรือกล่องแม่ตัดส่วนสูงที่เพิ่มหรือเปล่า แผงตัวอย่างขยายจาก 5rem ถึงเพดาน 14rem ได้",
+      "ลองย่อหน้ายาวและเพิ่มขนาดข้อความ ผู้อ่านบนแพลตฟอร์มที่ไม่มีจุดลากยังต้องเข้าถึงบรรทัดสุดท้ายได้ คงการเลื่อนเมื่อขนาดเล็กสุดไว้"
+    ],
+    "css": ".notes {\n  width: 16rem;\n  max-width: 100%;\n  height: 5rem;\n  min-height: 4rem;\n  max-height: 14rem;\n  overflow: auto;\n  resize: vertical;\n  border: 1px solid #7291ae;\n  box-sizing: border-box;\n}",
+    "html": "<div class=\"notes\" tabindex=\"0\">\n  Park entrance<br>Ticket desk<br>Boat ramp<br>\n  Waiting area<br>Gate 4<br>Upper deck\n</div>"
+  },
+  {
+    "id": "remembered-height",
+    "en": [
+      "Why the draft stays tall after you hide the handle",
+      "Use this HTML and CSS on a test page. In a desktop browser that shows a resize handle, drag the corner of the draft field down. Inspect the `style` attribute of the textarea. A vertical drag writes a pixel value to `height` and leaves the width alone. That new inline height takes precedence over the `80px` starting height in this stylesheet.",
+      "In developer tools, change the rule to `resize: none` without reloading the page. The handle disappears but the draft keeps its new height. In the console, run `document.querySelector('.draft').style.removeProperty('height')`. The box returns to its original height without changing the text. In an editor, offer this reset as an explicit action so a routine change of mode preserves the reader’s choice."
+    ],
+    "tw": [
+      "隱藏把手後，草稿欄怎麼還是這麼高？",
+      "把這份 HTML 和 CSS 放進測試頁。在提供拖曳把手的桌面瀏覽器中拉高草稿欄，檢查文字區域的 `style` 屬性。垂直拖曳會把像素值寫入 `height`，寬度維持原樣。這個行內高度設定優先於樣式表中的起始高度 `80px`。",
+      "在開發者工具中直接將規則改為 `resize: none`，先別重新載入頁面。把手會消失，草稿欄仍保留新的高度。在主控台執行 `document.querySelector('.draft').style.removeProperty('height')`，欄位就會恢復原高，文字不變。在編輯器提供獨立的重設操作，讓讀者平常切換模式時能保留自己選的高度。"
+    ],
+    "cn": [
+      "隐藏手柄后，草稿框为什么还是那么高？",
+      "将这段 HTML 和 CSS 放进测试页。在支持拖动手柄的桌面浏览器中拉高草稿框，检查文本区域的 `style` 属性。垂直拖动会把像素值写入 `height`，宽度保持不变。这个行内高度设置优先于样式表中的初始高度 `80px`。",
+      "在开发者工具中直接把规则改为 `resize: none`，先别刷新页面。手柄消失了，草稿框仍保留新的高度。在控制台执行 `document.querySelector('.draft').style.removeProperty('height')`，文本框就会恢复原高，文字不变。编辑器可以单独提供重置操作，让读者平时切换模式时能保留自己选择的高度。"
+    ],
+    "ja": [
+      "ハンドルを消しても下書き欄が高いままになる理由",
+      "この HTML と CSS をテスト用のページに入れます。ハンドルを使えるデスクトップブラウザーで下書き欄を縦に広げ、テキストエリアの `style` 属性を調べます。縦方向のドラッグは `height` にピクセル値を書き込み、幅は変えません。このインライン指定がスタイルシートの初期設定 `80px` より優先されます。",
+      "ページを再読み込みせず、開発者ツールで規則を `resize: none` に変えます。ハンドルは消えますが、高さは変わりません。コンソールで `document.querySelector('.draft').style.removeProperty('height')` を実行すると、文章を残したまま元の高さに戻ります。エディターでは高さを戻す操作を別に用意すると、モードを切り替えても利用者が選んだ高さを保てます。"
+    ],
+    "ko": [
+      "조절 핸들을 숨겨도 초안 입력란이 큰 이유",
+      "이 HTML과 CSS를 테스트 페이지에 넣습니다. 크기 조절 핸들이 있는 데스크톱 브라우저에서 초안 입력란의 높이를 늘리고 텍스트 영역의 `style` 속성을 확인하세요. 세로로 드래그하면 `height`에 픽셀값이 기록되고 너비는 그대로입니다. 이 인라인 높이가 스타일시트의 시작 높이 `80px`보다 우선합니다.",
+      "페이지를 새로 고치지 말고 개발자 도구에서 규칙을 `resize: none`으로 바꾸세요. 핸들은 사라져도 높이는 바뀌지 않습니다. 콘솔에서 `document.querySelector('.draft').style.removeProperty('height')`를 실행하면 글을 그대로 둔 채 원래 높이로 돌아갑니다. 편집기에 별도 초기화 기능을 두면 평소 모드를 바꿀 때 사용자가 선택한 높이를 유지할 수 있습니다."
+    ],
+    "th": [
+      "ทำไมช่องร่างข้อความยังสูงอยู่เมื่อซ่อนจุดจับ",
+      "นำ HTML และ CSS นี้ไปใส่ในหน้าทดสอบ ในเบราว์เซอร์เดสก์ท็อปที่มีจุดจับปรับขนาด ให้ลากช่องร่างข้อความให้สูงขึ้นแล้วตรวจแอตทริบิวต์ `style` ของช่อง การลากในแนวตั้งจะเขียนค่าพิกเซลลงใน `height` โดยคงความกว้างไว้ ความสูงแบบอินไลน์นี้มีลำดับความสำคัญเหนือความสูงเริ่มต้น `80px` ในสไตล์ชีต",
+      "ใช้เครื่องมือนักพัฒนาเปลี่ยนกฎเป็น `resize: none` โดยไม่โหลดหน้าใหม่ จุดจับจะหายไปแต่ช่องยังสูงเท่าเดิม เรียก `document.querySelector('.draft').style.removeProperty('height')` ในคอนโซล ช่องจะกลับสู่ความสูงตั้งต้นโดยข้อความยังอยู่ครบ ในเครื่องมือแก้ไขควรแยกคำสั่งคืนขนาดไว้ต่างหากเพื่อให้ผู้ใช้ยังคงความสูงที่เลือกไว้เมื่อสลับโหมด"
+    ],
+    "css": ".draft {\n  display: block;\n  box-sizing: border-box;\n  width: 16rem;\n  max-width: 100%;\n  height: 80px;\n  max-height: 180px;\n  overflow: auto;\n  resize: vertical;\n}",
+    "html": "<label>Draft\n  <textarea class=\"draft\">One line</textarea>\n</label>"
+  }
+]

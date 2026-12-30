@@ -1,0 +1,197 @@
+[
+  {
+    "id": "vertical-range",
+    "en": [
+      "How much of the list is below the fold?",
+      "Each row has a `20px` line with `6px` of padding above and below. Four rows need `128px`. The panel offers `80px`. That leaves room for A, B and half of C at the top of the scroll range. At the bottom, half of B remains and C and D are fully visible.",
+      "In developer tools select the panel. With `overflow-y: auto`, the difference between `scrollHeight` and `clientHeight` is `48px` here. Try setting `scrollTop` to `24`. You should see the last `8px` of A and the first `8px` of D at opposite edges. The panel stays in place while its contents move."
+    ],
+    "tw": [
+      "清單有多少內容在下方看不到？",
+      "每列行高 `20px`，上下內距各 `6px`。四列需要 `128px`，面板只有 `80px`。捲到頂時放得下 A、B 和半個 C，捲到底時則看得到半個 B、完整的 C 和 D。",
+      "在開發者工具選取面板。設定 `overflow-y: auto` 時，這裡的 `scrollHeight` 減去 `clientHeight` 得到 `48px`。試著把 `scrollTop` 設為 `24`，上下邊緣應分別露出 A 最後的 `8px` 和 D 開始的 `8px`。內容上下移動，面板留在原位。"
+    ],
+    "cn": [
+      "列表下方还有多少内容看不到？",
+      "每行行高 `20px`，上下内边距各 `6px`。四行需要 `128px`，面板只有 `80px`。滚到顶部时放得下 A、B 和半个 C，滚到底时则看得到半个 B、完整的 C 和 D。",
+      "在开发者工具中选中面板。设置 `overflow-y: auto` 时，这里的 `scrollHeight` 减去 `clientHeight` 得到 `48px`。试着把 `scrollTop` 设为 `24`，上下边缘应分别露出 A 最后的 `8px` 和 D 开始的 `8px`。内容上下移动，面板留在原位。"
+    ],
+    "ja": [
+      "下に隠れる行の高さを求める",
+      "各行は行の高さが `20px`、上下のパディングが各 `6px` です。4 行で `128px` 必要ですが、パネルの高さは `80px` です。一番上では A、B と C の半分が収まります。一番下では B の半分と C、D の全体が見えます。",
+      "開発者ツールでパネルを選びます。`overflow-y: auto` のとき、この例で `scrollHeight` から `clientHeight` を引くと `48px` になります。`scrollTop` を `24` に設定してみましょう。上端に A の最後の `8px`、下端に D の最初の `8px` が現れます。パネルの位置はそのままで、中身が移動します。"
+    ],
+    "ko": [
+      "목록 아래에 가려진 높이 계산하기",
+      "각 행의 줄 높이는 `20px`이고 위아래 안쪽 여백이 각각 `6px`입니다. 네 행에는 `128px`이 필요하지만 패널 높이는 `80px`입니다. 맨 위에서는 A, B와 C의 절반이 보입니다. 맨 아래에서는 B의 절반과 C, D 전체가 보입니다.",
+      "개발자 도구에서 패널을 선택합니다. 이 예제에서 `overflow-y: auto`를 지정하면 `scrollHeight`에서 `clientHeight`를 뺀 값은 `48px`입니다. `scrollTop`을 `24`로 바꿔 봅니다. 위쪽에는 A의 마지막 `8px`, 아래쪽에는 D의 처음 `8px`이 보입니다. 패널은 제자리에 있고 내용이 움직입니다."
+    ],
+    "th": [
+      "คำนวณความสูงที่ซ่อนอยู่ด้านล่าง",
+      "แต่ละแถวมีความสูงบรรทัด `20px` และระยะขอบในด้านบนและด้านล่างด้านละ `6px` สี่แถวต้องใช้ `128px` แต่แผงสูง `80px` ตอนอยู่บนสุดจะเห็น A และ B เต็มแถวกับครึ่งหนึ่งของ C พอเลื่อนไปสุดล่างจะเห็น B ครึ่งแถวกับ C และ D เต็มแถว",
+      "เลือกแผงในเครื่องมือสำหรับนักพัฒนา เมื่อใช้ `overflow-y: auto` ค่า `scrollHeight` ลบด้วย `clientHeight` ในตัวอย่างนี้เท่ากับ `48px` ลองตั้ง `scrollTop` เป็น `24` จะเห็นส่วนท้าย `8px` ของ A ที่ขอบบนและส่วนแรก `8px` ของ D ที่ขอบล่าง ตัวแผงอยู่กับที่ขณะที่เนื้อหาเคลื่อน"
+    ]
+  },
+  {
+    "id": "choose-controls",
+    "keys": [
+      "visible",
+      "auto",
+      "scroll",
+      "hidden",
+      "clip"
+    ],
+    "en": [
+      "Choose a vertical scrolling policy",
+      "Let extra rows paint outside the box by default. Following siblings still use the box’s layout height and may overlap those rows.",
+      "Give long lists a local scrolling area and let short ones fit without a scrollbar. Set a maximum height if short lists should also use less room.",
+      "Request the scrolling mechanism even for short lists. Whether the scrollbar stays visible depends on system settings.",
+      "Prevent direct vertical scrolling. A link target, focus or a script can still move the panel to reveal content.",
+      "With horizontal overflow left visible, forbid vertical scrolling entirely. Avoid this on a list that people must read to the end."
+    ],
+    "tw": [
+      "決定垂直捲動方式",
+      "預設讓多出的列畫到盒子外。後面的相鄰元素仍依盒子的排版高度定位，可能和這些列重疊。",
+      "長清單有自己的捲動區，短清單放得下就不需捲軸。若還想讓短清單少占點空間，請設最大高度。",
+      "即使清單很短也要求提供捲動機制。捲軸是否一直顯示取決於系統設定。",
+      "停用直接垂直捲動。跳到連結目標、取得焦點或執行程式時仍可能捲動面板，讓內容露出。",
+      "橫向溢出保持可見時，完全禁止垂直捲動。需要讀到底的清單應避免這種設定。"
+    ],
+    "cn": [
+      "决定垂直滚动方式",
+      "默认让多出的行绘制到盒子外。后面的相邻元素仍按盒子的布局高度定位，可能和这些行重叠。",
+      "长列表有自己的滚动区域，短列表放得下就不需要滚动条。若还想让短列表少占些空间，请设最大高度。",
+      "即使列表很短也要求提供滚动机制。滚动条是否一直显示取决于系统设置。",
+      "禁用直接垂直滚动。跳到链接目标、获得焦点或执行脚本时仍可能滚动面板，让内容露出。",
+      "横向溢出保持可见时，完全禁止垂直滚动。需要读到底的列表应避免这种设置。"
+    ],
+    "ja": [
+      "縦のスクロール方法を決める",
+      "既定では余った行がボックスの外に描画されます。後続の兄弟要素はボックスのレイアウト上の高さを基準にするので、行と重なることがあります。",
+      "長い一覧だけにスクロールバーが必要になります。短い一覧の占める高さも抑えるなら最大の高さを指定します。",
+      "短い一覧にもスクロールの仕組みを要求します。バーが常に見えるかどうかはシステム設定によります。",
+      "直接の縦スクロールを無効にします。リンク先への移動、フォーカス、スクリプトでパネルがスクロールすることはあります。",
+      "横のはみ出しが表示されていれば、縦のスクロールを完全に禁止します。最後まで読む必要のある一覧には不向きです。"
+    ],
+    "ko": [
+      "세로 스크롤 방식 선택하기",
+      "기본적으로 남는 행이 상자 밖에 그려집니다. 뒤의 형제 요소는 상자의 레이아웃 높이를 기준으로 배치되어 그 행과 겹칠 수 있습니다.",
+      "긴 목록에 스크롤 영역을 제공하고 짧은 목록에는 스크롤바가 생기지 않습니다. 짧은 목록이 공간도 덜 차지하게 하려면 최대 높이를 지정합니다.",
+      "짧은 목록에도 스크롤 기능을 요청합니다. 스크롤바가 계속 보이는지는 시스템 설정에 따라 달라집니다.",
+      "직접적인 세로 스크롤을 막습니다. 링크 대상이나 포커스로 이동하거나 스크립트를 실행할 때는 패널이 스크롤될 수 있습니다.",
+      "가로로 넘친 내용이 보이는 상태에서 세로 스크롤을 완전히 막습니다. 끝까지 읽어야 하는 목록에는 피합니다."
+    ],
+    "th": [
+      "เลือกวิธีเลื่อนแนวตั้ง",
+      "ค่าเริ่มต้นให้วาดแถวที่เกินออกนอกกล่อง องค์ประกอบถัดไปที่อยู่ระดับเดียวกันยังยึดความสูงของกล่องตามการจัดวาง จึงอาจซ้อนทับแถวเหล่านั้น",
+      "รายการยาวมีพื้นที่เลื่อนในตัว ส่วนรายการสั้นไม่ต้องมีแถบเลื่อน หากต้องการให้รายการสั้นใช้พื้นที่น้อยลงด้วย ให้กำหนดความสูงสูงสุด",
+      "ขอระบบเลื่อนแม้รายการจะสั้น ส่วนแถบเลื่อนจะแสดงตลอดหรือไม่ขึ้นกับการตั้งค่าระบบ",
+      "ปิดการเลื่อนแนวตั้งโดยตรง การไปยังปลายทางลิงก์ การรับโฟกัส หรือสคริปต์ยังทำให้แผงเลื่อนไปแสดงเนื้อหาได้",
+      "ถ้ายังแสดงส่วนเกินแนวนอน จะห้ามเลื่อนแนวตั้งทุกวิธี หลีกเลี่ยงค่านี้กับรายการที่ต้องอ่านให้ครบ"
+    ]
+  },
+  {
+    "id": "grow-up-to-limit",
+    "en": [
+      "Let a result list grow to six lines",
+      "A hard height of `144px` leaves empty space after a single result. With a `16px` root font size, the example’s `1rem` font and `1.5` line height give each line `24px`. Set `max-height: 6lh` and keep the links free of extra spacing. The box can grow from one through six lines, then scroll. If the text size changes, the limit follows the line height. A wrapped result uses more than one line, so test with long translated text.",
+      "Put `overflow-y-auto` on the results container in Master CSS. The links can take focus individually. Tab down the list and make sure each link becomes visible. If a sticky heading covers the first line after a jump, reserve its height with `scroll-padding-top` on the scrolling element."
+    ],
+    "tw": [
+      "讓搜尋結果最多長到六行",
+      "高度固定為 `144px` 時，一筆結果下方會留下空白。根元素字級為 `16px` 時，範例用 `1rem` 字級和 `1.5` 倍行高，每行高 `24px`。設定 `max-height: 6lh`，連結之間不另加間距。盒子能從一行長到六行，之後才需要捲動。字級改變時，上限會跟著行高調整。換行的結果會占好幾行，請用較長的譯文測試。",
+      "在 Master CSS 中，將 `overflow-y-auto` 放在結果容器上。各個連結都能取得焦點。用 Tab 往下移動，確認每個連結都能露出。如果跳轉後有黏附標題蓋住第一行，可在捲動元素上用 `scroll-padding-top` 預留標題高度。"
+    ],
+    "cn": [
+      "让搜索结果最多长到六行",
+      "固定高度为 `144px` 时，一条结果下方会留下空白。根元素字号为 `16px` 时，示例用 `1rem` 字号和 `1.5` 倍行高，每行高 `24px`。设置 `max-height: 6lh`，链接之间不另加间距。盒子能从一行长到六行，之后才需要滚动。字号变化时，上限随行高调整。换行的结果会占好几行，请用较长的译文测试。",
+      "使用 Master CSS 时，将 `overflow-y-auto` 放在结果容器上。各个链接都能获得焦点。用 Tab 往下移动，确认每个链接都能露出。如果跳转后粘性标题遮住第一行，可在滚动元素上用 `scroll-padding-top` 预留标题高度。"
+    ],
+    "ja": [
+      "検索結果を 6 行まで伸ばす",
+      "高さを `144px` に固定すると、1 件しかないときに下が空きます。ルート要素の文字サイズが `16px` の場合、例の文字サイズ `1rem` と行の高さ `1.5` で 1 行は `24px` です。`max-height: 6lh` を指定し、リンク間には余白を追加しません。ボックスは 1 行から 6 行まで伸び、それを超えるとスクロールできます。文字サイズが変わると上限も行の高さに合わせて変わります。折り返すと 1 件で複数行を使うので、長い翻訳でも確認します。",
+      "Master CSS では結果のコンテナーに `overflow-y-auto` を付けます。各リンクにフォーカスを移せるので、Tab で下に進んですべて表示されるか確かめます。移動後に追従する見出しが 1 行目に重なる場合は、スクロール要素の `scroll-padding-top` で見出しの高さを確保します。"
+    ],
+    "ko": [
+      "검색 결과를 여섯 줄까지 늘리기",
+      "높이를 `144px`로 고정하면 결과가 하나일 때 아래가 빕니다. 루트 요소의 글자 크기가 `16px`이면 예제의 글자 크기 `1rem`과 줄 높이 `1.5`로 한 줄이 `24px`이 됩니다. `max-height: 6lh`를 설정하고 링크 사이에는 간격을 따로 두지 않습니다. 상자는 한 줄에서 여섯 줄까지 늘어난 뒤 스크롤됩니다. 글자 크기가 달라지면 상한도 줄 높이에 맞춰 바뀝니다. 줄이 바뀌면 한 항목이 여러 줄을 차지하므로 긴 번역문으로도 확인합니다.",
+      "Master CSS에서는 결과 컨테이너에 `overflow-y-auto`를 붙입니다. 링크마다 포커스를 받을 수 있습니다. Tab으로 아래로 이동하면서 각 링크가 보이는지 확인합니다. 이동 후 위에 붙은 제목이 첫 줄을 가리면 스크롤 요소의 `scroll-padding-top`으로 제목 높이만큼 자리를 둡니다."
+    ],
+    "th": [
+      "ให้รายการผลลัพธ์ขยายได้ถึงหกบรรทัด",
+      "การกำหนดความสูงตายตัวที่ `144px` จะเหลือที่ว่างด้านล่างถ้ามีผลลัพธ์เดียว เมื่อขนาดตัวอักษรขององค์ประกอบรากเป็น `16px` ขนาดตัวอักษร `1rem` และความสูงบรรทัด `1.5` ในตัวอย่างจะให้บรรทัดสูง `24px` ตั้ง `max-height: 6lh` โดยไม่เพิ่มระยะห่างระหว่างลิงก์ กล่องจะขยายจากหนึ่งถึงหกบรรทัดแล้วจึงเลื่อนได้ เมื่อขนาดตัวอักษรเปลี่ยน ค่าสูงสุดจะปรับตามความสูงบรรทัด ผลลัพธ์ที่ตัดขึ้นบรรทัดใหม่จะใช้หลายบรรทัด จึงควรลองด้วยคำแปลยาว ๆ",
+      "ใน Master CSS ให้ใส่ `overflow-y-auto` บนคอนเทนเนอร์ผลลัพธ์ แต่ละลิงก์รับโฟกัสได้ กด Tab ไล่ลงไปแล้วตรวจว่าเห็นแต่ละลิงก์ ถ้าหัวเรื่องที่เกาะอยู่ด้านบนบังบรรทัดแรกหลังข้ามไปยังลิงก์ ให้ใช้ `scroll-padding-top` บนองค์ประกอบที่เลื่อนเพื่อเว้นที่เท่าความสูงหัวเรื่อง"
+    ],
+    "css": ".results {\n  font-size: 1rem;\n  line-height: 1.5;\n  max-height: 6lh;\n  overflow-y: auto;\n}\n.results a {\n  display: block;\n}",
+    "html": "<div class=\"results\">\n  <a href=\"/learn-css/height\" tabindex=\"0\">height</a>\n  <a href=\"/learn-css/min-height\" tabindex=\"0\">min-height</a>\n  <a href=\"/learn-css/max-height\" tabindex=\"0\">max-height</a>\n  <a href=\"/learn-css/overflow-x\" tabindex=\"0\">overflow-x</a>\n  <a href=\"/learn-css/overflow-y\" tabindex=\"0\">overflow-y</a>\n  <a href=\"/learn-css/scroll-padding\" tabindex=\"0\">scroll-padding</a>\n  <a href=\"/learn-css/scroll-behavior\" tabindex=\"0\">scroll-behavior</a>\n</div>",
+    "source": "https://www.w3.org/TR/css-values-4/#lh"
+  },
+  {
+    "id": "fixed-controls",
+    "en": [
+      "Keep form actions outside the scrolling area",
+      "A form in a short dialog may need its title and actions to stay visible. Give the grid a definite height, let the outer rows size to their contents, and put the fields in `minmax(0, 1fr)`. Apply scrolling to the fields only. With a `400px` grid, a `56px` title and `64px` of actions, the fields receive `280px` before any gaps.",
+      "Try increasing text size until the action buttons wrap. The middle row should get shorter. If the outer rows alone approach the dialog height, switch to scrolling the entire form so that the first field and the last button remain reachable."
+    ],
+    "tw": [
+      "把表單操作留在捲動區外",
+      "高度有限的對話框可能需要一直顯示標題和操作按鈕。為網格設定明確高度，首尾兩列依內容決定尺寸，中間放欄位的列使用 `minmax(0, 1fr)`。只讓欄位區捲動。網格高 `400px`、標題高 `56px`、操作區高 `64px` 時，未扣間距前欄位區有 `280px`。",
+      "試著放大文字，直到操作按鈕換行。中間列應該會變矮。若光是首尾兩列就快占滿對話框高度，請改讓整份表單捲動，確保第一個欄位和最後一顆按鈕都能操作。"
+    ],
+    "cn": [
+      "把表单操作留在滚动区域外",
+      "高度有限的对话框可能需要一直显示标题和操作按钮。给网格设置明确高度，首尾两行根据内容确定尺寸，中间放字段的行使用 `minmax(0, 1fr)`。只让字段区域滚动。网格高 `400px`、标题高 `56px`、操作区高 `64px` 时，未扣除间距前字段区域有 `280px`。",
+      "放大文字，直到操作按钮换行。中间行应该会变矮。如果光是首尾两行就快占满对话框高度，请改为滚动整张表单，确保第一个字段和最后一个按钮都能操作。"
+    ],
+    "ja": [
+      "フォームの操作ボタンをスクロール領域から外す",
+      "高さの限られたダイアログでも、タイトルと操作ボタンを常に見せたいことがあります。グリッドの高さを決め、最初と最後の行を内容に合わせ、入力欄の行には `minmax(0, 1fr)` を指定します。スクロールするのは入力欄の領域だけです。グリッドが `400px`、タイトルが `56px`、操作部分が `64px` なら、間隔を引く前に入力欄には `280px` 残ります。",
+      "操作ボタンが折り返すまで文字を拡大します。中央の行が低くなることを確認します。上下の行だけで高さを使い切りそうなら、フォーム全体をスクロールさせ、最初の入力欄と最後のボタンの両方に移動できるようにします。"
+    ],
+    "ko": [
+      "폼 작업 버튼은 스크롤 영역 밖에 두기",
+      "높이가 제한된 대화 상자에서도 제목과 작업 버튼을 계속 보여야 할 수 있습니다. 그리드 높이를 정하고 첫 행과 끝 행을 콘텐츠에 맞춘 뒤 입력란이 있는 행에 `minmax(0, 1fr)`을 지정합니다. 입력란 영역에만 스크롤을 적용합니다. 그리드가 `400px`, 제목이 `56px`, 작업 영역이 `64px`이라면 간격을 빼기 전 입력란에 `280px`이 남습니다.",
+      "작업 버튼이 다음 줄로 넘어갈 때까지 글자를 키워 봅니다. 가운데 행이 낮아져야 합니다. 위아래 행만으로 높이를 거의 다 쓴다면 폼 전체를 스크롤하게 바꿔 첫 입력란과 마지막 버튼 모두에 접근할 수 있게 합니다."
+    ],
+    "th": [
+      "วางปุ่มของฟอร์มไว้นอกพื้นที่เลื่อน",
+      "ฟอร์มในกล่องโต้ตอบที่เตี้ยอาจต้องแสดงชื่อและปุ่มตลอดเวลา กำหนดความสูงให้กริด ปล่อยให้แถวบนล่างสูงตามเนื้อหา แล้วใช้ `minmax(0, 1fr)` กับแถวที่มีช่องกรอกข้อมูล ให้เลื่อนเฉพาะส่วนช่องกรอกข้อมูล ถ้ากริดสูง `400px` ชื่อสูง `56px` และส่วนปุ่มสูง `64px` จะเหลือ `280px` ให้ช่องกรอกข้อมูลก่อนหักช่องว่าง",
+      "ลองขยายตัวอักษรจนปุ่มขึ้นบรรทัดใหม่ แถวกลางควรเตี้ยลง ถ้าแค่แถวบนล่างก็เกือบเต็มความสูงกล่อง ให้เปลี่ยนเป็นเลื่อนทั้งฟอร์มเพื่อให้เข้าถึงช่องแรกกับปุ่มสุดท้ายได้"
+    ],
+    "css": ".editor {\n  display: grid;\n  height: min(25rem, 80dvh);\n  grid-template-rows: auto minmax(0, 1fr) auto;\n}\n.editor > .fields {\n  overflow-y: auto;\n}"
+  },
+  {
+    "id": "scrollbar-width",
+    "en": [
+      "Why does text rewrap when a row arrives?",
+      "A traditional vertical scrollbar takes space from the usable width. A row that just fit may now wrap, adding another line of overflow. Try `scrollbar-gutter: stable` to reserve that space before a scrollbar is needed. Overlay scrollbars float above content instead and do not reserve a gutter.",
+      "Check the horizontal axis as well. Setting `overflow-y: auto` changes a default horizontal `visible` to `auto`. A wide code sample can introduce a horizontal scrollbar, reducing the available height. If you explicitly pair horizontal `clip` with vertical `auto`, the specification calls for horizontal `hidden`. Browsers have differed in the computed value and whether scripts can move that axis. Use an explicit `overflow-x: hidden` when you need that behavior."
+    ],
+    "tw": [
+      "多一列時，文字為什麼重新換行？",
+      "傳統垂直捲軸會占用部分可用寬度。原本剛好放得下的列可能因而換行，又增加一行溢出。可嘗試 `scrollbar-gutter: stable`，在需要捲軸之前就預留位置。覆蓋式捲軸浮在內容上方，不會因此留出空間。",
+      "也要檢查橫向。設定 `overflow-y: auto` 會讓預設的橫向 `visible` 變成 `auto`。一段很寬的程式碼可能引入橫向捲軸，縮減可用高度。若明確指定橫向 `clip` 配垂直 `auto`，規格要求橫向計算為 `hidden`。不同瀏覽器的計算值與程式能否橫向捲動曾出現差異。需要這種隱藏行為時，請明確指定 `overflow-x: hidden`。"
+    ],
+    "cn": [
+      "多一行时，文字为什么重新换行？",
+      "传统垂直滚动条会占用部分可用宽度。原本刚好放得下的文字可能因此换行，又增加一行溢出。可试用 `scrollbar-gutter: stable`，在需要滚动条之前就预留位置。覆盖式滚动条浮在内容上方，不会因此留出空间。",
+      "也要检查横向。设置 `overflow-y: auto` 会让默认的横向 `visible` 变成 `auto`。一段很宽的代码可能引入横向滚动条，缩减可用高度。若明确指定横向 `clip` 配垂直 `auto`，规范要求横向计算为 `hidden`。不同浏览器的计算值和脚本能否横向滚动曾出现差异。需要这种隐藏行为时，请明确指定 `overflow-x: hidden`。"
+    ],
+    "ja": [
+      "項目を追加すると折り返しが変わる理由",
+      "従来型の縦スクロールバーは利用できる幅の一部を占めます。ぴったり収まっていた文字が折り返して、はみ出しがさらに 1 行分増えることがあります。`scrollbar-gutter: stable` でバーが必要になる前から幅を確保できます。オーバーレイ式ではコンテンツに重なるため、余白は確保されません。",
+      "横方向も確認します。`overflow-y: auto` は既定の横方向の `visible` を `auto` に変えます。長いコードで横スクロールバーが現れ、使える高さが減ることがあります。横の `clip` と縦の `auto` を明示した場合、仕様では横の計算値は `hidden` です。計算値やスクリプトによる横移動の可否にはブラウザー間で差が見られます。この動作を求める場合は `overflow-x: hidden` を明記します。"
+    ],
+    "ko": [
+      "행이 추가되면 줄바꿈이 달라지는 이유",
+      "전통적인 세로 스크롤바는 사용 가능한 너비의 일부를 차지합니다. 딱 맞던 글이 줄바꿈되어 한 줄이 더 넘칠 수 있습니다. `scrollbar-gutter: stable`로 스크롤바가 필요해지기 전부터 자리를 확보해 봅니다. 오버레이 스크롤바는 콘텐츠 위에 떠 있어서 여백을 확보하지 않습니다.",
+      "가로축도 확인합니다. `overflow-y: auto`를 지정하면 기본 가로값 `visible`이 `auto`로 바뀝니다. 긴 코드 때문에 가로 스크롤바가 생기면 가용 높이가 줄어듭니다. 가로 `clip`과 세로 `auto`를 함께 지정하면 명세상 가로 계산값은 `hidden`입니다. 브라우저에 따라 계산값과 스크립트로 가로 스크롤이 가능한지가 달랐습니다. 이 동작이 필요하면 `overflow-x: hidden`을 명시합니다."
+    ],
+    "th": [
+      "ทำไมข้อความจึงตัดบรรทัดใหม่เมื่อเพิ่มแถว",
+      "แถบเลื่อนแนวตั้งแบบดั้งเดิมกินพื้นที่ความกว้างบางส่วน ข้อความที่เคยพอดีอาจขึ้นบรรทัดใหม่ทำให้ล้นเพิ่มอีกบรรทัด ลองใช้ `scrollbar-gutter: stable` เพื่อกันพื้นที่ไว้ก่อนต้องใช้แถบเลื่อน ส่วนแถบแบบซ้อนทับลอยอยู่เหนือเนื้อหา จึงไม่กันพื้นที่ไว้",
+      "ตรวจแกนแนวนอนด้วย การตั้ง `overflow-y: auto` จะเปลี่ยนค่าเริ่มต้นแนวนอนจาก `visible` เป็น `auto` ตัวอย่างโค้ดกว้าง ๆ อาจทำให้มีแถบเลื่อนแนวนอนจนเหลือความสูงน้อยลง ถ้ากำหนด `clip` ในแนวนอนคู่กับ `auto` ในแนวตั้ง ตามข้อกำหนดค่าแนวนอนควรคำนวณเป็น `hidden` แต่เบราว์เซอร์ให้ทั้งค่าคำนวณและผลการเลื่อนแนวนอนด้วยสคริปต์ต่างกันได้ ถ้าต้องการพฤติกรรมนี้ให้ระบุ `overflow-x: hidden` โดยตรง"
+    ],
+    "source": "https://www.w3.org/TR/css-overflow-3/#overflow-control"
+  }
+]

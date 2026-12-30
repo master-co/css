@@ -1,0 +1,116 @@
+[
+  {
+    "id": "average-the-coordinates",
+    "keys": [
+      "srgb",
+      "oklab",
+      "srgb-linear"
+    ],
+    "en": [
+      "Which numbers are halfway?",
+      "Average the encoded red and blue channels. Red starts at 1 and ends at 0. Blue does the reverse. The middle color is `color(srgb 0.5 0 0.5)`, close to `#800080` after rounding to eight bits.",
+      "Convert both endpoints to lightness and two opponent axes before averaging. Look for a lightness near `0.54`. Converted back to eight-bit sRGB, the result is about `#8c53a2`. This time the green channel also contributes.",
+      "Average the light intensities. Half the linear intensity encodes to about `0.735` in sRGB. The swatch is close to `#bc00bc`. A tiny green component such as `-6.85e-9` represents numerical rounding near zero."
+    ],
+    "tw": [
+      "哪一組數字取中點？",
+      "把編碼後的紅、藍通道分別取平均。紅色通道從 1 降到 0，藍色反過來。中間色是 `color(srgb 0.5 0 0.5)`，四捨五入到 8 位元後接近 `#800080`。",
+      "先把兩端轉成明度與兩條對立色軸的座標，再取平均。留意明度接近 `0.54`。轉回 8 位元 sRGB 約為 `#8c53a2`，這次綠色通道也有了分量。",
+      "直接把光強度取平均。一半的線性強度在 sRGB 裡編碼成約 `0.735`，色票接近 `#bc00bc`。若綠色分量讀到 `-6.85e-9` 這樣的極小數字，那是零附近的數值誤差。"
+    ],
+    "cn": [
+      "哪组数字取中点？",
+      "把编码后的红、蓝通道分别取平均。红色通道从 1 降到 0，蓝色正好相反。中间色为 `color(srgb 0.5 0 0.5)`，舍入到 8 位后接近 `#800080`。",
+      "先把两个端点转换成明度与两条对立色轴的坐标再取平均。注意明度接近 `0.54`。转回 8 位 sRGB 约为 `#8c53a2`，这次绿色通道也有了分量。",
+      "直接对光强度取平均。一半的线性强度在 sRGB 中编码为约 `0.735`，色块接近 `#bc00bc`。如果绿色分量读到 `-6.85e-9` 这样极小的数值，那是零附近的数值误差。"
+    ],
+    "ja": [
+      "何の中点を取るか",
+      "符号化された赤と青のチャンネルを個別に平均します。赤は 1 から 0 へ、青は逆に変わります。中間色は `color(srgb 0.5 0 0.5)` で、8 ビットに丸めると `#800080` に近くなります。",
+      "両端を明度と二つの反対色軸の座標に変換してから平均します。明度は約 `0.54` です。8 ビットの sRGB に戻すとおよそ `#8c53a2` です。今度は緑の成分もあります。",
+      "光の強さを平均します。線形の強度の半分は sRGB で約 `0.735` に符号化され、見本は `#bc00bc` に近くなります。緑の成分が `-6.85e-9` のような小さな値になるのはゼロ付近の丸め誤差です。"
+    ],
+    "ko": [
+      "어떤 값의 중간을 구할까?",
+      "인코딩한 빨강과 파랑 채널의 평균을 각각 구합니다. 빨강은 1에서 0으로, 파랑은 반대로 변합니다. 중간색은 `color(srgb 0.5 0 0.5)`입니다. 8비트로 반올림하면 `#800080`에 가깝습니다.",
+      "양 끝 색을 명도와 두 대립색 축의 좌표로 변환한 뒤 평균을 구합니다. 명도가 `0.54`에 가까운지 보세요. 8비트 sRGB로 되돌리면 약 `#8c53a2`입니다. 이번에는 초록 채널에도 값이 있습니다.",
+      "빛의 세기를 평균합니다. 선형 강도의 절반을 sRGB로 인코딩하면 약 `0.735`입니다. 색상 견본은 `#bc00bc`에 가깝습니다. 초록 성분이 `-6.85e-9`처럼 아주 작게 나오는 것은 0 근처의 반올림 오차입니다."
+    ],
+    "th": [
+      "หาค่ากึ่งกลางของตัวเลขชุดไหน",
+      "หาค่าเฉลี่ยของช่องสีแดงและสีน้ำเงินที่เข้ารหัสแล้วแยกกัน สีแดงลดจาก 1 เป็น 0 ส่วนสีน้ำเงินกลับกัน สีตรงกลางคือ `color(srgb 0.5 0 0.5)` เมื่อปัดเป็น 8 บิตจะใกล้ `#800080`",
+      "แปลงสีปลายทั้งสองเป็นค่าความสว่างกับพิกัดบนแกนสีตรงข้ามสองแกนก่อนหาค่าเฉลี่ย สังเกตค่าความสว่างใกล้ `0.54` เมื่อแปลงกลับเป็น sRGB แบบ 8 บิต จะได้ประมาณ `#8c53a2` คราวนี้มีองค์ประกอบของสีเขียวด้วย",
+      "หาค่าเฉลี่ยของความเข้มแสง ครึ่งหนึ่งของความเข้มเชิงเส้นเข้ารหัสใน sRGB ได้ประมาณ `0.735` สีตัวอย่างจึงใกล้ `#bc00bc` หากค่าสีเขียวมีขนาดเล็กมากอย่าง `-6.85e-9` นั่นคือความคลาดเคลื่อนจากการปัดค่าใกล้ศูนย์"
+    ],
+    "source": "https://www.w3.org/TR/css-color-5/#color-mix-color-space-effect"
+  },
+  {
+    "id": "read-the-percentages",
+    "en": [
+      "The weight and the alpha are separate",
+      "Write `red 75%, blue` and the missing weight becomes `25%`. The result in sRGB has red and blue coordinates of `0.75` and `0.25`. The color is still opaque.",
+      "Now give each input `25%`. The total is `50%`. The browser normalizes the two shares to equal weights and multiplies the result’s alpha by `0.5`. In the example, both halves of the striped background show through B. Try `80%` for each input. The total exceeds 100%, so the two shares normalize to equal weights without that reduction in alpha."
+    ],
+    "tw": [
+      "分別看混色權重和 alpha 值",
+      "寫成 `red 75%, blue`，省略的權重會補成 `25%`。sRGB 中紅、藍座標分別為 `0.75` 和 `0.25`，結果依然不透明。",
+      "現在兩端各給 `25%`，合計 `50%`。瀏覽器先把比例正規化成各半，再將結果的 alpha 乘以 `0.5`。下例 B 底下的雙色背景會透出來。試著把兩端都改成 `80%`。合計超過 100%，兩者仍然各半，這次 alpha 不會降低。"
+    ],
+    "cn": [
+      "分开看混色权重和 alpha 值",
+      "写成 `red 75%, blue`，省略的权重会补成 `25%`。sRGB 中红、蓝坐标分别为 `0.75` 和 `0.25`，结果依然不透明。",
+      "现在两端各给 `25%`，合计 `50%`。浏览器先将比例归一化成各半，再把结果的 alpha 乘以 `0.5`。下例中 B 下面的双色背景会透出来。试着把两端都改成 `80%`。合计超过 100%，两者仍然各半，这次 alpha 不会降低。"
+    ],
+    "ja": [
+      "重みとアルファを分けて読む",
+      "`red 75%, blue` と書くと、省略した重みは `25%` になります。sRGB の赤と青の座標は `0.75` と `0.25` です。色は不透明なままです。",
+      "次は両方を `25%` にして合計を `50%` にします。ブラウザーは二つの比率を半分ずつに正規化してから、結果のアルファに `0.5` を掛けます。次の例では B の下にある 2 色の背景が透けます。両方を `80%` に変えてみます。合計が 100% を超えるので、重みは半分ずつになり、アルファは下がりません。"
+    ],
+    "ko": [
+      "가중치와 알파를 나눠 보기",
+      "`red 75%, blue`라고 쓰면 생략한 가중치는 `25%`가 됩니다. sRGB의 빨강과 파랑 좌표는 `0.75`와 `0.25`입니다. 여전히 불투명한 색입니다.",
+      "이제 두 색에 각각 `25%`를 주면 합이 `50%`입니다. 브라우저는 두 비율을 반씩으로 정규화한 뒤 결과의 알파에 `0.5`를 곱합니다. 아래 예제의 B에서는 두 가지 배경색이 비쳐 보입니다. 둘 다 `80%`로 바꿔 보세요. 합이 100%를 넘으므로 가중치는 반씩으로 계산되고 알파는 줄어들지 않습니다."
+    ],
+    "th": [
+      "แยกน้ำหนักออกจากค่าแอลฟา",
+      "เมื่อเขียน `red 75%, blue` น้ำหนักที่เว้นไว้จะเป็น `25%` ใน sRGB พิกัดสีแดงกับสีน้ำเงินจึงเป็น `0.75` กับ `0.25` และสียังทึบอยู่",
+      "คราวนี้กำหนดให้สีละ `25%` รวมเป็น `50%` เบราว์เซอร์จะปรับสัดส่วนให้เท่ากันแล้วคูณค่าแอลฟาของผลลัพธ์ด้วย `0.5` ในตัวอย่างจะเห็นพื้นหลังทั้งสองสีลอดผ่าน B ลองเปลี่ยนเป็นสีละ `80%` เมื่อผลรวมเกิน 100% น้ำหนักจะปรับเป็นครึ่งต่อครึ่งโดยไม่ลดค่าแอลฟา"
+    ],
+    "css": "div {\n  width: 144px;\n  display: flex;\n  background: linear-gradient(white 50%, black 50%);\n}\n\nb {\n  width: 72px;\n  height: 72px;\n  display: grid;\n  place-items: center;\n  background: color-mix(in srgb, red, blue);\n}\n\nb + b {\n  background: color-mix(in srgb, red 25%, blue 25%);\n}\n\nspan {\n  padding: 3px 6px;\n  background: #171823;\n  color: white;\n}",
+    "html": "<div>\n  <b><span>A</span></b>\n  <b><span>B</span></b>\n</div>",
+    "source": "https://www.w3.org/TR/css-color-5/#color-mix-percent-norm"
+  },
+  {
+    "id": "reuse-the-mix",
+    "en": [
+      "Carry the middle color into a component",
+      "The Master CSS class in this example sets only the background of the middle square. Keeping it on the middle element leaves the end colors available as references. To try a different ratio, copy the rule and change the mix in one place.",
+      "For a selected tab, check the label against the final paint in both themes. When the mix is translucent, place it over the actual tab strip first. A readable label over the dark half of B may disappear over the light half. The small backing behind the letter makes the contrast independent of that boundary."
+    ],
+    "tw": [
+      "在元件裡使用中間色",
+      "這個範例的 Master CSS class 只設定中間方塊的背景。把它留在中間元素上，就能用兩端的顏色當參照。若要試另一種比例，複製規則，單獨修改混色設定。",
+      "若拿來標示選取中的分頁，要在兩種佈景下檢查文字和最終底色。半透明的混色請先放到真正的分頁列上。B 下半部深色處能看清的字，在上半部亮色處可能看不見。字母後方的小底板讓文字對比不受這條分界影響。"
+    ],
+    "cn": [
+      "在组件中使用中间色",
+      "这个示例中的 Master CSS 类只设置中间方块的背景。把它留在中间元素上，两端的颜色就能作为参照。要试另一种比例，可以复制规则，单独修改混色设置。",
+      "如果用来标出选中的标签页，请在两种主题下检查文字和最终底色。半透明的混色要先放在实际的标签栏上。在 B 下半部深色区域能看清的字，到了上半部浅色区域可能就看不清了。字母后面的一小块底色让文字对比度不受这条分界线影响。"
+    ],
+    "ja": [
+      "中間色をコンポーネントで使う",
+      "この例の Master CSS クラスが指定するのは中央の正方形の背景だけです。中央の要素だけに付けておけば両端を比較に使えます。別の比率を試すときは規則をコピーして混色の指定だけ変えます。",
+      "選択中のタブに使うなら、両方のテーマで最終的な背景とラベルを確認します。半透明の色は実際のタブバーに重ねてみましょう。B の暗い下半分で読める字も明るい上半分では見えにくくなります。文字の裏に小さな背景を敷くと、この境目の影響を受けずにコントラストを保てます。"
+    ],
+    "ko": [
+      "컴포넌트에서 중간색 쓰기",
+      "예제의 Master CSS 클래스는 가운데 사각형의 배경만 지정합니다. 가운데 요소에만 붙여 두면 양쪽 색상을 비교 기준으로 삼을 수 있습니다. 다른 비율을 시험할 때는 규칙을 복사하고 혼합 설정만 바꿔 보세요.",
+      "선택한 탭에 쓰려면 두 테마에서 모두 최종 배경과 글자를 확인하세요. 반투명하게 섞은 색은 실제 탭 모음에 먼저 올려 보세요. B의 어두운 아래쪽에서 읽히던 글자가 밝은 위쪽에서는 잘 보이지 않을 수 있습니다. 글자 뒤에 작은 배경을 두면 이 경계와 무관하게 대비를 유지할 수 있습니다."
+    ],
+    "th": [
+      "ใช้สีกึ่งกลางในคอมโพเนนต์",
+      "คลาส Master CSS ในตัวอย่างกำหนดเฉพาะพื้นหลังของช่องกลาง ใส่คลาสที่องค์ประกอบตรงกลางเพื่อเก็บสีสองข้างไว้เทียบ หากต้องการลองสัดส่วนอื่นให้คัดลอกกฎแล้วเปลี่ยนเฉพาะค่าสีผสม",
+      "เมื่อนำไปใช้กับแท็บที่เลือก ให้ตรวจข้อความบนสีพื้นหลังจริงทั้งสองธีม หากสีผสมโปร่งแสง ให้วางบนแถบแท็บจริงก่อน ตัวอักษรที่อ่านได้บนครึ่งล่างสีเข้มของ B อาจมองยากบนครึ่งบนสีอ่อน พื้นหลังผืนเล็กที่รองตัวอักษรจะช่วยให้ความต่างระหว่างข้อความกับพื้นหลังไม่ขึ้นกับรอยต่อนั้น"
+    ]
+  }
+]

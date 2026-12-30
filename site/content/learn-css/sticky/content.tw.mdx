@@ -6,7 +6,7 @@ import Diagram from '~/site/content/learn-css/components/Diagram.astro'
 import Example from '~/site/content/learn-css/components/Example.astro'
 import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
-先在標題設定 `position: sticky` 和 `top: 0`，再捲動最近的捲動容器。標題會跟著內容移動，碰到頂端才吸附，直到包含塊內沒有空間可供移動。
+先在標題設定 `position: sticky` 和 `top: 0`，再捲動最近的捲動容器。標題會跟著內容移動，碰到頂端才吸附，直到包含區塊內沒有空間可供移動。
 
 ## 找出捲動容器 \{#mechanism\}
 
@@ -14,11 +14,17 @@ import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
 確認容器確實可以捲動。為內層面板設定高度並放入足夠的內容。若 Grid 項目被拉伸到和父元素一樣高，就沒有移動空間。試著在該項目設定 `align-self: start`。
 
-<Diagram lesson="sticky" title="捲動相同的距離" alt="top 為 auto 時，C 取代 B。top 為零時，B 留在 D 上方。" caption="兩種狀態的捲動可視區相同。頂端偏移量決定 B 開始吸附的位置。" />
+<Diagram lesson="sticky" title="捲動相同的距離" alt="top 為 auto 時，C 取代 B。top 為零時，B 留在 D 上方。" caption="兩種狀態使用同一個捲動視口。頂端偏移量決定 B 開始吸附的位置。" />
 
 ## 動手試試 \{#try\}
 
-<Lab client:visible lesson="sticky" title="捲動相同的距離" caption="捲過 B 後將 top 切換為零，再往回捲，比較 B 停在哪裡。" />
+<Lab client:visible lesson="sticky" title="捲動相同的距離" caption="先選 96px，保持捲動位置，切換兩種 top 設定。B 的讀值是它的上緣相對於面板頂端的位置。" />
+
+## 觀察 B 越過頂端的那一刻 \{#read-offset\}
+
+在預設字級下，A 占了前 48px。先選 `0px`，兩種模式下 B 的起點都在面板頂端下方 48px。選 `48px`，B 才剛好抵達上緣。停在這裡，兩種模式看起來還是一樣。如果只捲動一小段，很容易以為黏性定位沒作用。
+
+選 `96px`，再切換兩種 top 設定。選 `auto` 時，B 的上緣已移到 −48px，超出可見範圍。選 `0` 時，上緣留在 0px。示範下方第一個數字是面板的捲動量，第二個是實際量到的 B 位置。也可以在面板內手動捲動，試試中間的數值。
 
 ## 原生 CSS \{#css\}
 
@@ -30,10 +36,136 @@ import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
 <Example lesson="sticky" />
 
-水平捲動時改設水平方向的偏移量。若有固定導覽列，也要預留空間，避免標題被遮住。
+水平捲動時改設水平方向的偏移量，例如用來[固定表格的第一欄](/learn-css/pinned-table-column)。若有固定導覽列，也要預留空間，避免標題被遮住。
+
+## 分清楚捲動視口和包含區塊 \{#two-boundaries\}
+
+章節標題可以跟著面板的捲動調整位置，最後又和章節一起離開。這裡有兩個邊界。捲動視口是看得到面板內容的範圍，它的上緣是 `top: 0` 的定位基準。標題的包含區塊則限制了標題能移動的範圍。這個範例裡，範圍由較短的章節決定。
+
+把灰底標題留在章節內，較長的頁尾放在章節外。從前言慢慢捲向頁尾，可以看到三個階段。標題先靠近面板上緣，接著停在那裡讓章節內容通過，最後隨著章節末端一起離開。
+
+```html
+<div class="panel">
+  <section class="entry">
+    <div class="intro">A</div>
+    <header class="head">B</header>
+    <div>C</div>
+  </section>
+  <footer>D</footer>
+</div>
+```
+
+```css
+.panel { height: 144px; overflow: auto; }
+.entry { height: 220px; }
+.intro { height: 48px; }
+.head {
+  position: sticky;
+  top: 0;
+  height: 40px;
+  background: #eee;
+  color: #222;
+}
+.panel > footer { height: 384px; }
+```
+
+## 算出標題何時離開 \{#end-stop\}
+
+章節範例的標題高 40px，起點距離 220px 高的章節頂端 48px。捲動 48px 後，標題到達上緣。當章節底端碰到標題底端，就是標題能停留的最後一刻。用 220 減掉 40，得到捲動量 180px。因此有 132px 的捲動行程，標題都能留在上緣。
+
+再捲 16px，來到 196px。這時章節下緣離面板頂端只剩 24px，所以標題的上緣必須高出面板頂端 16px。這個算法假設沒有外距和邊框。實際排查時，請同時查看標題的盒子和包含區塊的結束邊緣。
+
+## 找到攔住標題的祖先元素 \{#intercepted\}
+
+替前面的短章節加上 `overflow: hidden`，再把面板捲動 96px。標題現在會高出面板上緣 48px。[章節成了最近的捲動容器](/learn-css/clip-sticky-scroll)，但裡面的內容高度不足以捲動。比較章節的 `scrollHeight` 和 `clientHeight`，這個範例裡兩者都是 220px。面板的捲動量改變了，章節本身卻一直是零。
+
+如果章節只是要裁切裝飾圖片，可把裁切移到圖片外層，讓標題和這層並列。若打算把整個章節的 hidden 換成 `clip`，先確認排版是否依賴 hidden 建立的格式化環境。需要獨立的區塊格式化環境時，可用 `display: flow-root` 建立。
+
+[技術資料 · www.w3.org](https://www.w3.org/TR/css-overflow-3/#overflow-control)
+
+## 只改橫向溢位，為什麼影響垂直捲動？ \{#both-axes\}
+
+有些頁面在外層設 `overflow-x: hidden`，用來藏住過寬的插圖，垂直方向可能根本沒寫。這組設定下，另一軸初始的 `visible` 會計算成 `auto`。查看外層兩個軸的計算值，再確認究竟是哪個盒子的捲動位置在變。原本只想處理橫向問題的外層，現在可能接手了垂直黏性定位。
+
+若只是裝飾圖突出，試試 `overflow-x: clip`，另一軸維持 visible。測試標題是否重新跟著面板移動。若 clip 搭配 `overflow-y: auto`，仍然會有一層可以捲動的祖先。即使檢查器的橫向值顯示 clip，垂直設定仍有影響。別為了讓測試通過就裁掉可互動的區域。
+
+## 確認黏性側欄實際有多高 \{#stretched-sidebar\}
+
+假設 Grid 一列裡有一份簡短目錄和一篇長文。一般的 Grid 項目在高度自動時，常會拉伸到和整列一樣高。若導覽盒子已經填滿 220px 的列高，就沒有空間在這一列裡移動。裡面的連結也許只占 40px，打開 Grid 輔助線才會發現問題。
+
+選取導覽元素，切換 `align-self: start`。反白的矩形應該縮到只剩連結需要的高度。另一個做法是讓 Grid 項目繼續占滿整列的高度，改在裡頭較短的子元素設定黏性定位。需要側欄背景一路延伸到底部時，這種安排就很合適。
+
+```html
+<div class="viewport">
+  <section class="reader">
+    <nav><a href="#entry">A</a></nav>
+    <article id="entry">B</article>
+  </section>
+</div>
+```
+
+```css
+.viewport { height: 144px; overflow: auto; }
+
+.reader {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  height: 220px;
+}
+
+.reader > nav {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  line-height: 40px;
+}
+```
+
+## 讓兩個黏性標題都能讀清楚 \{#layered-headings\}
+
+兩個標題都用 `top: 0`，可能會停在同一個位置。它們各自判斷何時抵達門檻，後面的標題不會自動排到第一個下面。提高 `z-index` 能決定哪個標題畫在前面，重疊本身還在。先決定第二個標題應該取代第一個，還是兩者都要看得見。
+
+若上方常駐一條 40px 的工具列，下面另有 32px 高的章節標題，可以明確保留這段距離。兩層都要有背景，並放大畫面檢查文字。若工具列會換行，而且兩者需要一起停留和離開，就把它們放進同一個黏性外層。第二部分就會自然跟著第一部分的實際高度排列。
+
+```html
+<div class="pane">
+  <header>View</header>
+  <div class="topic">Index</div>
+  <article>A</article>
+</div>
+```
+
+```css
+.pane { height: 144px; overflow: auto; }
+.pane > header, .topic {
+  position: sticky;
+  background: white;
+  color: #222;
+}
+.pane > header { top: 0; height: 40px; }
+.topic { top: 40px; height: 32px; }
+.pane > article { height: 320px; }
+```
+
+## 替連結目標留出停靠空間 \{#target-visibility\}
+
+點一個指向面板中段標題的連結。若瀏覽器將目標捲到頂端，黏性工具列可能會擋住它。只有一條 40px 高的工具列時，試著在面板設 `scroll-padding-block-start: 48px`。目標對齊起始邊時會留出工具列高度，還多 8px 的空隙。剩下的可捲動距離也要足夠，才能到達這個位置。
+
+再用 Tab 和 Shift+Tab 來回移動焦點。往上回移時，取得焦點的控制項可能會藏到標題下方。也要測試較矮的視窗、放大的文字和較長的譯文。若網站有兩條常駐工具列，計算停靠空間時要把兩者都算進去。
+
+[技術資料 · www.w3.org](https://www.w3.org/TR/css-scroll-snap-1/#scroll-padding)
+
+## 該讓哪個元素黏住？ \{#missing-travel\}
+
+做一個只包住 40px 高標題的外層。把標題設為黏性定位，正文全部排在外層之後。標題在外層裡沒有移動的空間。即使在外面加了更多段落，整份文件變得更長，標題還是會跟著這個短短的外層一起離開。
+
+試著把 `position: sticky` 和偏移設定一起移到外層。確認它的包含區塊涵蓋了標題需要跟隨的內容。如果標題要在某一章結束時離開，就把這一章的正文和標題放在同一個章節裡。實際捲到下一章，也試試兩個長章節中間夾一個很短的章節。
 
 ## 延伸閱讀 \{#related\}
 
+- [CSS overflow-y 屬性](/learn-css/overflow-y)
+- [避免頁首遮住錨點目標](/learn-css/anchor-under-header)
+- [找出堆疊順序衝突](/learn-css/z-index)
 - [CSS position 的五種定位方式怎麼選？](/learn-css/position)
 - [學習 CSS](/learn-css)
 - [宣告](/reference/rules/declarations)

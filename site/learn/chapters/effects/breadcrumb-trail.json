@@ -1,0 +1,105 @@
+[
+  {
+    "id": "current-location",
+    "en": [
+      "Name the trail and its destination",
+      "Show the hierarchy of the page. A reader who opens a shared recipe link directly should still see the links to the collection and its parent. Give the `nav` a short name in the page language so it is distinguishable from the site menu. The ordered list conveys the path.",
+      "In the preview A and B are links, and C identifies the current page. If C is also a link, put `aria-current=\"page\"` on that link. Reserve it for one item in the trail and keep a visual cue for the current item."
+    ],
+    "tw": [
+      "標示路徑和目前位置",
+      "顯示頁面所在的階層。讀者直接開啟分享來的食譜連結，也該看得到食譜集和再上一層的連結。用頁面語言替 `nav` 取個簡短名稱，方便與網站選單區分。有序清單負責表達路徑。",
+      "預覽中 A、B 是連結，C 表示目前頁面。若 C 也是連結，請在該連結上加 `aria-current=\"page\"`。整條路徑只需一個目前項目，也要保留能看出目前位置的視覺提示。"
+    ],
+    "cn": [
+      "标明路径和当前位置",
+      "展示页面所在的层级。读者直接打开分享来的食谱链接，也该看得到食谱集和再上一级的链接。用页面语言给 `nav` 取个简短名称，方便与网站菜单区分。有序列表负责表达路径。",
+      "预览中 A、B 是链接，C 表示当前页面。若 C 也是链接，请在该链接上添加 `aria-current=\"page\"`。整条路径只需一个当前项，也要保留能看出当前位置的视觉提示。"
+    ],
+    "ja": [
+      "経路と現在地を示す",
+      "ページが属する階層を示します。共有されたレシピを直接開いた人にも、レシピ集とその上の階層へのリンクが見えるようにします。サイトのメニューと区別できるように `nav` にページの言語で短い名前を付けます。順序付きリストで経路を表します。",
+      "例の A と B はリンクで、C は現在のページです。C もリンクならそのリンクに `aria-current=\"page\"` を指定します。経路の中の 1 項目だけに指定し、見た目でも現在地が分かるようにします。"
+    ],
+    "ko": [
+      "경로와 현재 위치 표시하기",
+      "페이지가 속한 계층을 보여 줍니다. 공유받은 조리법 링크를 바로 연 독자도 조리법 모음과 그 상위 페이지로 가는 링크를 볼 수 있어야 합니다. 사이트 메뉴와 구별하도록 `nav`에 페이지 언어로 짧은 이름을 붙입니다. 순서가 있는 목록으로 경로를 나타냅니다.",
+      "미리보기의 A와 B는 링크이고 C는 현재 페이지입니다. C도 링크라면 그 링크에 `aria-current=\"page\"`를 적용합니다. 경로에서 한 항목에만 쓰고 현재 위치를 알아볼 시각적 단서도 남깁니다."
+    ],
+    "th": [
+      "ระบุเส้นทางและตำแหน่งปัจจุบัน",
+      "แสดงลำดับชั้นของหน้า ผู้อ่านที่เปิดลิงก์สูตรอาหารที่ได้รับมาโดยตรงก็ควรเห็นลิงก์ไปยังชุดสูตรและระดับที่อยู่เหนือขึ้นไป ตั้งชื่อสั้น ๆ ให้ `nav` ในภาษาของหน้าเพื่อแยกจากเมนูเว็บไซต์ ใช้รายการเรียงลำดับสื่อถึงเส้นทาง",
+      "ในตัวอย่าง A กับ B เป็นลิงก์ ส่วน C คือหน้าปัจจุบัน ถ้า C เป็นลิงก์ด้วย ให้ใส่ `aria-current=\"page\"` บนลิงก์นั้น ใช้กับรายการเดียวในเส้นทาง และคงสัญลักษณ์ที่มองเห็นได้เพื่อบอกตำแหน่งปัจจุบัน"
+    ],
+    "source": "https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/"
+  },
+  {
+    "id": "attached-slashes",
+    "en": [
+      "Keep the slash with the next label",
+      "Use `inline` on the decorative spans in the preview. For longer labels, make each item a small flex row. A wrapping parent then moves the slash and label to the next line as one unit. The label can still wrap internally while the slash stays beside the first line.",
+      "The gap between items and the gap inside each item do different jobs. Compare the space on both sides of a slash. Using `gap` for both keeps the spacing usable when the page direction changes."
+    ],
+    "tw": [
+      "讓斜線跟著下一個標籤",
+      "在預覽中把 `inline` 用於裝飾用的 span。標籤較長時，把每個項目排成小型彈性列。外層換列時，斜線和標籤就會一起移到下一列。標籤內仍能折行，斜線留在第一行旁邊。",
+      "項目之間與項目內部的間距各有用途。比較斜線左右的空間。兩處都用 `gap`，頁面方向改變時也能維持合適間距。"
+    ],
+    "cn": [
+      "让斜线跟着下一个标签",
+      "在预览中把 `inline` 用于装饰性的 span。标签较长时，把每个列表项排成小型弹性行。外层换行时，斜线和标签就会一起移到下一行。标签内部仍能换行，斜线留在第一行旁边。",
+      "各项之间与每项内部的间距各有用途。比较斜线两侧的空间。两处都用 `gap`，页面方向改变时也能保持合适的间距。"
+    ],
+    "ja": [
+      "区切りと次のラベルをまとめる",
+      "例の装飾用の span に `inline` を付けます。長いラベルでは各項目を小さなフレックス行にします。親が折り返すときにスラッシュとラベルが一緒に次の行に移ります。ラベルの中は折り返せて、スラッシュは最初の行の横に残ります。",
+      "項目間と項目内の間隔には別々の役割があります。スラッシュの両側を見比べます。両方を `gap` で取るとページの向きが変わっても適切な間隔を保てます。"
+    ],
+    "ko": [
+      "빗금과 다음 레이블 묶기",
+      "미리보기에서 빗금 장식용 span에 `inline`을 적용합니다. 레이블이 길면 각 항목을 작은 플렉스 행으로 만듭니다. 부모에서 줄을 바꿀 때 빗금과 레이블이 한 덩어리로 다음 줄로 이동합니다. 레이블 내부는 줄바꿈할 수 있고 빗금은 첫 줄 옆에 남습니다.",
+      "항목 사이 간격과 항목 내부 간격은 서로 역할이 다릅니다. 빗금 양쪽의 공간을 비교합니다. 두 곳 모두 `gap`을 쓰면 페이지 방향이 바뀌어도 간격을 적절히 유지할 수 있습니다."
+    ],
+    "th": [
+      "ให้เครื่องหมายทับติดกับป้ายถัดไป",
+      "ใช้ `inline` กับ span ตกแต่งในตัวอย่าง หากป้ายยาว ให้แต่ละรายการเป็นแถวเฟล็กซ์ขนาดเล็ก เมื่อองค์ประกอบแม่ตัดบรรทัด เครื่องหมายทับกับป้ายจะย้ายไปด้วยกัน ป้ายยังตัดบรรทัดภายในได้โดยเครื่องหมายทับอยู่ข้างบรรทัดแรก",
+      "ช่องว่างระหว่างรายการกับช่องว่างในรายการทำหน้าที่ต่างกัน ลองเทียบพื้นที่สองข้างเครื่องหมายทับ ใช้ `gap` ทั้งสองจุดเพื่อคงระยะที่เหมาะสมแม้ทิศทางหน้าเปลี่ยน"
+    ],
+    "css": ".trail {\n  display: flex;\n  flex-wrap: wrap;\n  list-style: none;\n  padding: 0;\n  gap: .5em;\n}\n.trail li {\n  display: flex;\n  align-items: start;\n  gap: .5em;\n  overflow-wrap: anywhere;\n}\n.trail [aria-current] {\n  font-weight: bold;\n}",
+    "html": "<nav lang=\"en\" aria-label=\"Breadcrumb\">\n  <ol class=\"trail\">\n    <li><a href=\"/\" tabindex=\"0\">Home</a></li>\n    <li>\n      <span aria-hidden=\"true\">/</span>\n      <a href=\"/recipes\" tabindex=\"0\">Recipes</a>\n    </li>\n    <li aria-current=\"page\">\n      <span aria-hidden=\"true\">/</span>\n      <span>Spring vegetable soup</span>\n    </li>\n  </ol>\n</nav>"
+  },
+  {
+    "id": "check-the-tree",
+    "en": [
+      "Check what the trail announces",
+      "Inspect the navigation landmark and its list in the browser’s accessibility tree. Expect a descriptive name, three items and two links. Avoid putting the complete path in `aria-label`. That would repeat the content and could reintroduce the separators into the name.",
+      "Hide only the decorative span with `aria-hidden=\"true\"`. On the entire list item it can hide the link from assistive technology before focus reaches it, yet the link remains in the Tab order. Check both the tree and the Tab sequence after editing the markup."
+    ],
+    "tw": [
+      "檢查導覽讀出了什麼",
+      "在瀏覽器的無障礙樹中查看導覽地標與其中的清單。應有一個有意義的名稱、三個項目和兩個連結。避免把完整路徑放進 `aria-label`，以免重複內容，又把分隔符號帶回名稱裡。",
+      "只在裝飾用的 span 上設 `aria-hidden=\"true\"`。若套用到整個清單項目，裡面的連結在取得焦點前可能無法被輔助科技讀取，卻仍在 Tab 順序中。修改標記後，同時檢查無障礙樹和 Tab 順序。"
+    ],
+    "cn": [
+      "检查导航读出了什么",
+      "在浏览器的无障碍树中查看导航地标和其中的列表。应该有一个有意义的名称、三个列表项和两个链接。避免把完整路径放进 `aria-label`，以免重复内容，又把分隔符带回名称里。",
+      "只在装饰性的 span 上设置 `aria-hidden=\"true\"`。若应用到整个列表项，里面的链接在获得焦点前可能无法被辅助技术读取，却仍在 Tab 顺序中。修改标记后，同时检查无障碍树和 Tab 顺序。"
+    ],
+    "ja": [
+      "読み上げの対象を確認する",
+      "ブラウザーのアクセシビリティツリーでナビゲーションランドマークとそのリストを確認します。目的を表す名前、3 項目、2 リンクが目安です。`aria-label` に経路全体を入れると内容を繰り返し、区切りも名前に含まれてしまいます。",
+      "`aria-hidden=\"true\"` は装飾用の span だけに指定します。項目全体に指定すると、リンクは Tab キーの移動順に残っていても、フォーカスが当たるまで支援技術から見えなくなることがあります。マークアップを変えたらツリーと Tab キーの順序を両方確認します。"
+    ],
+    "ko": [
+      "읽히는 경로 확인하기",
+      "브라우저의 접근성 트리에서 탐색 랜드마크와 그 안의 목록을 확인합니다. 목적이 드러나는 이름과 항목 세 개, 링크 두 개가 있어야 합니다. `aria-label`에 경로 전체를 넣으면 내용이 반복되고 이름에 구분자까지 다시 들어갈 수 있습니다.",
+      "장식용 span에만 `aria-hidden=\"true\"`를 붙입니다. 목록 항목 전체에 붙이면 내부 링크가 Tab 순서에는 남아 있어도 초점을 받기 전까지 보조 기술에 노출되지 않을 수 있습니다. 마크업을 바꾼 뒤 트리와 Tab 순서를 모두 확인합니다."
+    ],
+    "th": [
+      "ตรวจสิ่งที่จะอ่านออกเสียง",
+      "ในโครงสร้างการเข้าถึงของเบราว์เซอร์ ให้ดูแลนด์มาร์กการนำทางและรายการข้างใน ควรเห็นชื่อที่สื่อความหมาย รายการสามรายการ และลิงก์สองลิงก์ หลีกเลี่ยงการใส่เส้นทางเต็มใน `aria-label` เพราะจะซ้ำกับเนื้อหาและอาจนำตัวคั่นกลับมาอยู่ในชื่อ",
+      "ใส่ `aria-hidden=\"true\"` เฉพาะบน span ตกแต่ง ถ้าใช้กับทั้งรายการ ลิงก์ข้างในอาจถูกซ่อนจากเทคโนโลยีสิ่งอำนวยความสะดวกก่อนจะได้รับโฟกัส ทั้งที่ยังอยู่ในลำดับการกด Tab หลังแก้มาร์กอัป ให้ตรวจทั้งโครงสร้างและลำดับการกด Tab"
+    ],
+    "source": "https://www.w3.org/TR/wai-aria-1.2/#aria-hidden"
+  }
+]

@@ -1,0 +1,24 @@
+@layer components.site {
+  /* Five product links can run out of space at text-only zoom even
+     while the shell is still above its desktop media breakpoint. */
+  @media (width >= 64rem) {
+    .ui-header:has(.ui-header-nav > a[href$="/learn-css"]) {
+      container: css-navigation / inline-size;
+      column-gap: min(var(--ui-space-lg), 2vw);
+      padding-inline: max(min(var(--ui-space-xl), 3.125vw), env(safe-area-inset-left))
+                      max(min(var(--ui-space-xl), 3.125vw), env(safe-area-inset-right));
+    }
+  }
+  @container css-navigation (width < 56rem) {
+    .ui-header .ui-header-brand { flex: none; }
+    .ui-header .ui-header-nav { gap: .25rem; }
+    .ui-header .ui-header-nav > a { padding-inline: .25rem; }
+    .ui-header .ui-header-search.btn { padding-inline: 0; width: var(--ui-header-target); }
+    .ui-header .ui-header-search > svg { width: var(--ui-header-icon); height: var(--ui-header-icon); }
+    .ui-header .ui-header-search .kbd { display: none; }
+  }
+  /* Discussions and GitHub stay available under Community in the footer. */
+  @container css-navigation (width < 41rem) {
+    .ui-header .ui-header-end > :is(a, .ui-header-divider) { display: none; }
+  }
+}

@@ -1,0 +1,105 @@
+[
+  {
+    "id": "half-the-clock",
+    "en": [
+      "Which curves hit the marker?",
+      "The animation takes four seconds. A delay of `-2s` puts the paused sample two seconds into that interval. Its input progress is `2 ÷ 4 = 0.5`. With `linear` the output is also 0.5. Multiply by the path length to get `72px`.",
+      "Switch to `ease-in`. The output is about 0.315, so the blue dot at A’s left edge reaches `45.4px`. With `ease-out` the same calculation gives `98.6px`. The two positions are equally far from the marker on opposite sides. The timing changed while the endpoints stayed fixed."
+    ],
+    "tw": [
+      "哪些曲線會碰到中點？",
+      "動畫時長四秒。延遲 `-2s` 讓暫停的畫面落在第二秒。輸入進度是 `2 ÷ 4 = 0.5`。用 `linear` 時，輸出也是 0.5，乘上路徑長度就得到 `72px`。",
+      "切到 `ease-in`，輸出約為 0.315，因此對齊 A 左緣的藍點只走到 `45.4px`。換成 `ease-out`，同樣的計算會得到 `98.6px`。兩個位置分列標記兩側，與標記的距離相同。改變的是時間分配，起點與終點都沒變。"
+    ],
+    "cn": [
+      "哪些曲线会碰到中点？",
+      "动画时长四秒。延迟 `-2s` 让暂停的画面落在第二秒。输入进度是 `2 ÷ 4 = 0.5`。使用 `linear` 时，输出也是 0.5，乘以路径长度就得到 `72px`。",
+      "切换到 `ease-in`，输出约为 0.315，所以对齐 A 左边缘的蓝点只走到 `45.4px`。换成 `ease-out`，同样的计算会得出 `98.6px`。两个位置分列标记两侧，到标记的距离相同。变化的是时间分配，起点和终点都没变。"
+    ],
+    "ja": [
+      "どの曲線が中点を通るか",
+      "アニメーションは 4 秒です。遅延を `-2s` にして一時停止すると開始から 2 秒の状態になります。入力の進捗は `2 ÷ 4 = 0.5` です。`linear` なら出力も 0.5 で、経路の長さを掛けると `72px` になります。",
+      "`ease-in` では出力は約 0.315 で、A の左端を示す青い点は `45.4px` まで進みます。`ease-out` では同じ計算で `98.6px` になります。二つの位置は目印の両側に等間隔で並びます。時間配分が変わっても両端は同じです。"
+    ],
+    "ko": [
+      "어떤 곡선이 중간 표시에 닿을까?",
+      "애니메이션의 지속 시간은 4초입니다. 지연 시간을 `-2s`로 두고 일시 정지하면 2초가 지난 시점이 보입니다. 입력 진행률은 `2 ÷ 4 = 0.5`입니다. `linear`에서는 출력도 0.5이므로 경로 길이를 곱하면 `72px`이 됩니다.",
+      "`ease-in`으로 바꾸면 출력이 약 0.315여서 A의 왼쪽 끝을 나타내는 파란 점이 `45.4px`까지 이동합니다. `ease-out`으로 계산하면 `98.6px`입니다. 두 위치는 표시 양쪽에 같은 거리로 떨어져 있습니다. 시간 배분만 달라지고 양 끝점은 그대로입니다."
+    ],
+    "th": [
+      "เส้นโค้งใดมาถึงจุดกึ่งกลาง",
+      "แอนิเมชันใช้เวลาสี่วินาที เมื่อหน่วง `-2s` ภาพที่หยุดไว้จะแสดงผล ณ วินาทีที่สอง สัดส่วนขาเข้าคือ `2 ÷ 4 = 0.5` หากใช้ `linear` ขาออกก็เป็น 0.5 เมื่อนำไปคูณความยาวเส้นทางจะได้ `72px`",
+      "เปลี่ยนเป็น `ease-in` จะได้ค่าขาออกประมาณ 0.315 จุดสีน้ำเงินที่ตรงกับขอบซ้ายของ A จึงเลื่อนไป `45.4px` เมื่อใช้ `ease-out` คำนวณแบบเดียวกันได้ `98.6px` ตำแหน่งทั้งสองอยู่คนละฝั่งของเส้นกำกับและห่างเท่ากัน การแบ่งเวลาเปลี่ยนไปแต่จุดเริ่มต้นกับปลายทางคงเดิม"
+    ],
+    "source": "https://www.w3.org/TR/css-easing-1/#cubic-bezier-easing-functions"
+  },
+  {
+    "id": "test-a-second-instant",
+    "en": [
+      "One sample can hide a difference",
+      "At two seconds `ease-in-out` and `linear` both put the edge at `72px`. Move the sample to one second by setting `animation-delay: -1s`. The linear version is now at `36px`. The eased version has reached only `18.6px`. At three seconds (`animation-delay: -3s`) the comparison reverses, with `108px` and `125.4px` respectively.",
+      "The example below holds the tile at one second. Change `ease-in-out` to `ease-in`. In developer tools, inspect the tile’s computed `translate` value. It should be about `13.5px`. To test the Master CSS version, remove the timing declaration and apply `(animation-timing-function:ease-in)` to the tile."
+    ],
+    "tw": [
+      "只看一個時刻會漏掉差異",
+      "第二秒時，`ease-in-out` 和 `linear` 都把左緣移到 `72px`。設定 `animation-delay: -1s`，改在第一秒取樣。等速版到了 `36px`，緩動版只到 `18.6px`。改成 `animation-delay: -3s`，到第三秒時，前後關係反過來，兩者分別是 `108px` 和 `125.4px`。",
+      "下例把方塊停在第一秒。把 `ease-in-out` 改成 `ease-in`，在開發者工具中檢查方塊的 `translate` 計算值，應該約為 `13.5px`。要測試 Master CSS 版，移除緩動函式宣告，再把 `(animation-timing-function:ease-in)` 加在方塊上。"
+    ],
+    "cn": [
+      "只看一个时刻会漏掉差异",
+      "第二秒时，`ease-in-out` 和 `linear` 都把左边缘移到 `72px`。设置 `animation-delay: -1s`，改在第一秒取样。匀速版到了 `36px`，缓动版只到 `18.6px`。改为 `animation-delay: -3s`，到第三秒时，两者的前后关系反过来，分别是 `108px` 和 `125.4px`。",
+      "下面的示例把方块停在第一秒。将 `ease-in-out` 改为 `ease-in`，在开发者工具中检查方块的 `translate` 计算值，应该约为 `13.5px`。测试 Master CSS 版本时，请删除缓动函数声明，再把 `(animation-timing-function:ease-in)` 加到方块上。"
+    ],
+    "ja": [
+      "一か所だけでは見えない違い",
+      "2 秒の時点では `ease-in-out` と `linear` の左端は両方とも `72px` にあります。`animation-delay: -1s` にして 1 秒の位置を見ます。等速なら `36px` ですが、イージングを付けた場合は `18.6px` です。`animation-delay: -3s` にして 3 秒の時点を見ると順序が逆転し、それぞれ `108px` と `125.4px` になります。",
+      "次の例は 1 秒で止めています。`ease-in-out` を `ease-in` に替えて、開発者ツールでタイルの `translate` の計算値を確認します。約 `13.5px` になります。Master CSS で試すには、イージングの宣言を外してタイルに `(animation-timing-function:ease-in)` を付けます。"
+    ],
+    "ko": [
+      "한 시점만 보면 놓치는 차이",
+      "2초에는 `ease-in-out`과 `linear` 모두 왼쪽 끝이 `72px`에 놓입니다. `animation-delay: -1s`로 바꿔 1초 시점을 보세요. 등속일 때는 `36px`을 움직였지만 이징을 적용했을 때는 `18.6px`만 움직였습니다. `animation-delay: -3s`로 바꾸면 3초 시점에는 각각 `108px`과 `125.4px`로 순서가 역전됩니다.",
+      "다음 예제는 1초 시점에 타일을 멈춥니다. `ease-in-out`을 `ease-in`으로 바꾸고 개발자 도구에서 타일의 `translate` 계산값이 약 `13.5px`인지 확인하세요. Master CSS로 시험할 때는 이징 선언을 지우고 타일에 `(animation-timing-function:ease-in)`을 붙이세요."
+    ],
+    "th": [
+      "ดูเพียงจุดเดียวอาจไม่เห็นความต่าง",
+      "เมื่อผ่านไปสองวินาที ทั้ง `ease-in-out` และ `linear` วางขอบซ้ายไว้ที่ `72px` เปลี่ยนเป็น `animation-delay: -1s` เพื่อดูวินาทีแรก แบบความเร็วคงที่ถึง `36px` แล้ว ส่วนแบบปรับจังหวะเพิ่งถึง `18.6px` เปลี่ยนเป็น `animation-delay: -3s` เพื่อดูเมื่อผ่านไปสามวินาที ลำดับจะสลับกัน โดยได้ `108px` และ `125.4px` ตามลำดับ",
+      "ตัวอย่างด้านล่างหยุดแผ่นไว้ที่วินาทีแรก เปลี่ยน `ease-in-out` เป็น `ease-in` แล้วเปิดเครื่องมือสำหรับนักพัฒนาเพื่อตรวจค่าที่คำนวณแล้วของ `translate` บนแผ่น ควรได้ประมาณ `13.5px` หากต้องการทดสอบด้วย Master CSS ให้ลบการประกาศฟังก์ชันกำหนดจังหวะแล้วใส่ `(animation-timing-function:ease-in)` บนแผ่น"
+    ],
+    "css": "@keyframes drift {\n  to { translate: 144px; }\n}\n\nb {\n  display: block;\n  width: 32px;\n  animation-name: drift;\n  animation-duration: 4s;\n  animation-delay: -1s;\n  animation-play-state: paused;\n  animation-timing-function: ease-in-out;\n}",
+    "html": "<b>A</b>"
+  },
+  {
+    "id": "cross-a-step",
+    "en": [
+      "Check exactly when a step jumps",
+      "Divide the path into four equal jumps of `36px`. The `end` version waits a whole second before its first jump. At the two-second boundary it takes its second jump to `72px`. The `start` version already jumped once at time zero, so the same boundary takes it to `108px`.",
+      "Compare `-1.999s` and `-2s` in the paused example after changing the timing function to `steps(4,end)`. The position jumps from `36px` to `72px`. This check is useful when a sprite sheet displays the next frame one beat too soon."
+    ],
+    "tw": [
+      "確認階梯在哪一刻跳動",
+      "把路徑分成四段，每次跳 `36px`。`end` 會等滿一秒才第一次跳動，到了第二秒剛好跳第二次，抵達 `72px`。`start` 在第零秒就已經跳過一次，所以在同一個時間點會抵達 `108px`。",
+      "把暫停範例的緩動函式改成 `steps(4,end)`，比較延遲 `-1.999s` 和 `-2s`。位置會從 `36px` 跳到 `72px`。使用精靈圖時，若下一格影像提早出現，可以這樣檢查。"
+    ],
+    "cn": [
+      "确认阶跃在哪一刻发生",
+      "把路径分成四段，每次跳 `36px`。`end` 会等满一秒才第一次跳动，到了第二秒正好跳第二次，到达 `72px`。`start` 在第零秒就已经跳过一次，所以在同一时刻会到达 `108px`。",
+      "把暂停示例的缓动函数改为 `steps(4,end)`，对比延迟 `-1.999s` 和 `-2s`。位置会从 `36px` 跳到 `72px`。使用精灵图时，如果下一帧提前出现，可以这样排查。"
+    ],
+    "ja": [
+      "段が変わる瞬間を確かめる",
+      "経路を 4 等分し、毎回 `36px` ずつ進みます。`end` は 1 秒たってから最初に進みます。2 秒ちょうどで 2 回目となり `72px` に着きます。`start` は 0 秒で既に一度進んでいるので、同じ時点で `108px` です。",
+      "一時停止の例で関数を `steps(4,end)` に替え、遅延 `-1.999s` と `-2s` を比べます。位置が `36px` から `72px` に飛びます。スプライトシートの次のコマが早く出てしまうときに役立つ確認方法です。"
+    ],
+    "ko": [
+      "계단이 바뀌는 순간 확인하기",
+      "경로를 네 단계로 나눠 매번 `36px`씩 이동합니다. `end`는 1초를 채운 뒤 처음 이동하고 2초가 되는 순간 두 번째로 이동해 `72px`에 도착합니다. `start`는 0초에 이미 한 번 이동했기 때문에 같은 순간에 `108px`에 도착합니다.",
+      "일시 정지 예제의 이징 함수를 `steps(4,end)`로 바꾸고 지연 시간이 `-1.999s`일 때와 `-2s`일 때를 비교하세요. 위치가 `36px`에서 `72px`로 뜁니다. 스프라이트 시트의 다음 프레임이 너무 일찍 보일 때 유용한 검사입니다."
+    ],
+    "th": [
+      "ตรวจจังหวะที่เปลี่ยนขั้น",
+      "แบ่งเส้นทางเป็นสี่ช่วงเท่ากัน กระโดดครั้งละ `36px` แบบ `end` จะรอให้ครบหนึ่งวินาทีก่อนกระโดดครั้งแรก พอครบสองวินาทีก็กระโดดครั้งที่สองไปที่ `72px` ส่วน `start` กระโดดมาแล้วครั้งหนึ่งตั้งแต่วินาทีที่ศูนย์ จึงไปถึง `108px` ในเวลาเดียวกัน",
+      "เปลี่ยนฟังก์ชันกำหนดจังหวะในตัวอย่างที่หยุดไว้เป็น `steps(4,end)` แล้วเทียบเวลาหน่วง `-1.999s` กับ `-2s` ตำแหน่งจะกระโดดจาก `36px` ไป `72px` ใช้วิธีนี้ตรวจเมื่อสไปรต์ชีตแสดงเฟรมถัดไปเร็วเกินไป"
+    ],
+    "source": "https://www.w3.org/TR/css-easing-1/#step-easing-functions"
+  }
+]

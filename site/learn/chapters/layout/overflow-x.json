@@ -1,0 +1,196 @@
+[
+  {
+    "id": "width-budget",
+    "en": [
+      "Where does the missing part of C go?",
+      "Each tile starts with an `84px` flex basis and has `6px` of padding on each side. The example disables shrinking. Three tiles therefore occupy `288px`, even though the strip offers only `200px`. The first two use `192px`. You can already see the first `8px` of the third before you scroll.",
+      "Switching between `hidden` and `auto` changes how you reach that last tile. It does not change the widths. In this left-to-right example the remaining `88px` become available by scrolling right. At the end, all of C fits and a narrow slice of A is left. Re-enable shrinking and the three short labels may fit without scrolling at all."
+    ],
+    "tw": [
+      "C 沒露出的部分在哪裡？",
+      "每張卡片的彈性基準為 `84px`，左右內距各 `6px`。範例停用了縮小功能，三張卡片總共占 `288px`，橫列卻只有 `200px`。前兩張用掉 `192px`，所以還沒捲動時就能看到第三張開頭的 `8px`。",
+      "切換 `hidden` 和 `auto` 會改變讀者查看最後一張的方式，各張寬度維持不變。範例由左到右排列，向右捲動就能看到剩下的 `88px`。捲到底時 C 全部露出，A 只剩一小段。若恢復縮小功能，三個短標籤可能不用捲動就放得下。"
+    ],
+    "cn": [
+      "C 没露出的部分在哪里？",
+      "每张卡片的弹性基准为 `84px`，左右内边距各 `6px`。示例禁止收缩，三张卡片总共占 `288px`，横排却只有 `200px`。前两张用掉 `192px`，所以还没滚动时就能看到第三张开头的 `8px`。",
+      "切换 `hidden` 和 `auto` 会改变读者查看最后一张的方式，各张宽度保持不变。示例从左到右排列，向右滚动就能看到剩下的 `88px`。滚到头时 C 全部露出，A 只剩一小段。若允许收缩，三个短标签可能无须滚动就放得下。"
+    ],
+    "ja": [
+      "C のどこまでが見えているか",
+      "各タイルのフレックス基底は `84px`、左右のパディングはそれぞれ `6px` です。この例では縮小を無効にしているので、幅 `200px` の領域に対して 3 枚で `288px` 必要です。先頭の 2 枚が `192px` を使い、スクロールする前から 3 枚目の先頭 `8px` が見えています。",
+      "`hidden` と `auto` を切り替えると、幅は変わらず、最後のタイルへの移動方法が変わります。この例は左から右へ並ぶので、右にスクロールすると残りの `88px` が見えます。端に達すると C がすべて見え、A はわずかに残ります。縮小を許すと、短いラベル 3 枚ならスクロールなしで収まることもあります。"
+    ],
+    "ko": [
+      "보이지 않는 C의 너비 계산하기",
+      "각 타일은 플렉스 기준 크기가 `84px`이고 좌우 안쪽 여백이 각각 `6px`입니다. 예제에서는 축소를 막았으므로 너비가 `200px`인 영역에 타일 세 개가 `288px`을 차지합니다. 처음 두 개가 `192px`을 쓰므로 스크롤하기 전에도 세 번째 타일 앞부분 `8px`이 보입니다.",
+      "`hidden`과 `auto`를 바꾸면 너비는 그대로이고 마지막 타일을 보는 방법이 달라집니다. 왼쪽에서 오른쪽으로 배치한 이 예제에서는 오른쪽으로 스크롤하면 나머지 `88px`이 보입니다. 끝까지 가면 C는 모두 보이고 A는 일부만 남습니다. 축소를 허용하면 짧은 레이블 세 개가 스크롤 없이 들어갈 수도 있습니다."
+    ],
+    "th": [
+      "ส่วนไหนของ C ที่ยังมองไม่เห็น",
+      "แต่ละช่องมีขนาดฐานเฟล็กซ์ `84px` และระยะขอบในซ้ายขวาด้านละ `6px` ตัวอย่างนี้ไม่ให้หดตัว ทั้งสามช่องจึงใช้พื้นที่ `288px` ในแถบที่กว้างเพียง `200px` สองช่องแรกใช้ไป `192px` ก่อนเลื่อนจึงเห็นส่วนต้นของช่องที่สามอยู่ `8px`",
+      "การสลับ `hidden` กับ `auto` เปลี่ยนวิธีไปยังช่องสุดท้ายโดยความกว้างยังเท่าเดิม ตัวอย่างนี้เรียงจากซ้ายไปขวา เลื่อนไปทางขวาเพื่อดูส่วนที่เหลืออีก `88px` เมื่อถึงสุดทางจะเห็น C เต็มช่องและเหลือ A เล็กน้อย หากยอมให้หดตัว ป้ายสั้นทั้งสามอาจวางได้พอดีโดยไม่ต้องเลื่อน"
+    ]
+  },
+  {
+    "id": "side-access",
+    "keys": [
+      "visible",
+      "auto",
+      "scroll",
+      "hidden",
+      "clip"
+    ],
+    "en": [
+      "Choose access to the horizontal overflow",
+      "By default, let the excess paint past the sides. With the vertical axis also visible, this box offers no local scrollbar and may widen the scrollable page.",
+      "Let readers scroll when needed. This suits a wide table or a strip of thumbnails. Overlay scrollbars may disappear while idle.",
+      "Request horizontal scrolling even when everything fits. A traditional scrollbar may take up height in the strip.",
+      "Clip at the padding edge and disable direct scrolling on this axis. A focus change or a script can still move the contents.",
+      "With the other axis visible, clip the excess and prevent scrolling even by script. Reserve this for dispensable decoration."
+    ],
+    "tw": [
+      "選擇如何查看橫向溢出的內容",
+      "預設允許內容畫到左右兩側之外。垂直軸也可見時，盒子沒有自己的捲軸，卻可能讓整頁可捲動的寬度增加。",
+      "需要時讓讀者捲動，適合寬表格或縮圖列。覆蓋式捲軸閒置時可能隱藏。",
+      "即使全部放得下也要求提供橫向捲動機制。傳統捲軸可能占用橫列的高度。",
+      "沿內距邊緣裁切，停用這條軸上的直接捲動。焦點移動或程式仍能讓內容位移。",
+      "另一軸可見時，裁掉超出部分，連程式也無法捲動。適合用在省略也無妨的裝飾。"
+    ],
+    "cn": [
+      "选择如何查看横向溢出的内容",
+      "默认允许内容绘制到左右两侧之外。垂直轴也可见时，盒子没有自己的滚动条，却可能增加整页可滚动的宽度。",
+      "需要时允许读者滚动，适合宽表格或缩略图列表。覆盖式滚动条空闲时可能隐藏。",
+      "即使全部放得下也要求提供横向滚动机制。传统滚动条可能占用横排的高度。",
+      "沿内边距边缘裁剪，禁用这条轴上的直接滚动。焦点变化或脚本仍可让内容移动。",
+      "另一轴可见时，裁掉超出部分，即使脚本也无法滚动。适用于可省略的装饰。"
+    ],
+    "ja": [
+      "横にはみ出す部分への移動方法を選ぶ",
+      "既定では左右にはみ出して描画できます。縦方向も表示する場合、このボックスには専用のスクロールバーがなく、ページ全体のスクロール幅が広がることがあります。",
+      "必要なときにスクロールできます。幅の広い表やサムネイルの列に向きます。オーバーレイ式のバーは操作していないときに隠れることがあります。",
+      "全体が収まっていても横スクロールの仕組みを要求します。従来型のバーは領域内で高さを取ることがあります。",
+      "パディングの端で切り、この軸での直接のスクロール操作を無効にします。フォーカスの移動やスクリプトで内容が動くことはあります。",
+      "もう一方の軸が表示されていれば、はみ出しを切り、スクリプトによるスクロールも防ぎます。省いてもよい装飾向きです。"
+    ],
+    "ko": [
+      "가로로 넘친 부분에 접근하는 방법 선택하기",
+      "기본적으로 양쪽을 넘어 그립니다. 세로축도 보이게 두면 이 상자에는 자체 스크롤바가 없고 페이지 전체의 스크롤 너비가 커질 수 있습니다.",
+      "필요할 때 스크롤할 수 있어 넓은 표나 썸네일 목록에 적합합니다. 오버레이 스크롤바는 조작하지 않는 동안 사라질 수 있습니다.",
+      "모두 들어가도 가로 스크롤 기능을 요청합니다. 전통적인 스크롤바는 영역의 높이를 일부 차지할 수 있습니다.",
+      "안쪽 여백 경계에서 자르고 이 축의 직접적인 스크롤 조작을 막습니다. 포커스 이동이나 스크립트로는 여전히 내용이 움직일 수 있습니다.",
+      "다른 축이 보이는 상태라면 넘친 부분을 자르고 스크립트로도 스크롤하지 못하게 합니다. 생략해도 되는 장식에 적합합니다."
+    ],
+    "th": [
+      "เลือกวิธีเข้าถึงส่วนที่ล้นแนวนอน",
+      "ค่าเริ่มต้นให้วาดเกินขอบซ้ายขวาได้ ถ้าอีกแกนยังแสดงส่วนเกิน กล่องนี้จะไม่มีแถบเลื่อนของตัวเอง แต่อาจทำให้ทั้งหน้าเลื่อนได้กว้างขึ้น",
+      "ให้เลื่อนเมื่อจำเป็น เหมาะกับตารางกว้างหรือแถวภาพขนาดย่อ แถบเลื่อนแบบซ้อนทับอาจหายไปเมื่อไม่ได้ใช้งาน",
+      "ขอให้มีระบบเลื่อนแนวนอนแม้เนื้อหาพอดี แถบเลื่อนแบบดั้งเดิมอาจกินพื้นที่ความสูงของแถว",
+      "ตัดที่ขอบนอกของระยะขอบในและไม่ให้ผู้ใช้งานเลื่อนแกนนี้โดยตรง การย้ายโฟกัสหรือสคริปต์ยังเลื่อนเนื้อหาได้",
+      "ถ้าอีกแกนแสดงส่วนเกิน ให้ตัดส่วนที่ล้นและป้องกันการเลื่อนแม้ผ่านสคริปต์ เหมาะกับของตกแต่งที่ตัดออกได้"
+    ]
+  },
+  {
+    "id": "bound-the-rail",
+    "en": [
+      "Keep a strip inside a flexible column",
+      "Give a product gallery a dedicated scroll area. Set `overflow-x: auto` on the strip containing the thumbnails. In Master CSS, put `overflow-x-auto` on that same strip. Keep the size and shrink rules on the thumbnails themselves. The wrapper is the item taking part in the surrounding flex layout. Setting its minimum width to zero allows that item to narrow.",
+      "With three `112px` thumbnails and two `12px` gaps, the strip needs `360px`. At `320px` there are `40px` to scroll. At `400px` there are none. If the entire page still scrolls horizontally, compare the wrapper’s rendered width with the space its neighbors leave. Another parent may have a minimum width you need to address."
+    ],
+    "tw": [
+      "把縮圖列留在彈性欄內",
+      "為商品圖庫留一塊獨立捲動區。在包住縮圖的橫列設定 `overflow-x: auto`，使用 Master CSS 時，就把 `overflow-x-auto` 放在同一列上。尺寸和縮小規則留在縮圖上。外層彈性排版的項目是包住整列的元素，將它的最小寬度設為零，才容許這個項目變窄。",
+      "三張 `112px` 的縮圖加兩道 `12px` 間距需要 `360px`。橫列寬 `320px` 時可捲動 `40px`，寬 `400px` 時不用捲動。若整頁仍然能橫向捲動，請比較外層項目的實際寬度與相鄰項目留下的空間。也許還有其他上層元素的最小寬度要處理。"
+    ],
+    "cn": [
+      "把缩略图列表留在弹性栏内",
+      "给商品图库设置独立的滚动区域。在包裹缩略图的横排上设置 `overflow-x: auto`，使用 Master CSS 时，就把 `overflow-x-auto` 放在同一横排上。尺寸和收缩规则留在缩略图上。参与外层弹性布局的是包裹整排的元素，将其最小宽度设为零，允许这个项目变窄。",
+      "三张 `112px` 的缩略图加两道 `12px` 的间距需要 `360px`。横排宽 `320px` 时可以滚动 `40px`，宽 `400px` 时无须滚动。若整页仍能横向滚动，请比较外层项目的实际宽度和相邻项目留下的空间。可能还有其他祖先元素的最小宽度需要处理。"
+    ],
+    "ja": [
+      "伸縮するカラムの中でスクロールさせる",
+      "商品ギャラリーに専用のスクロール領域を設けます。サムネイルを並べる要素に `overflow-x: auto` を設定します。Master CSS では同じ要素に `overflow-x-auto` を付けます。サイズと縮小の指定は各サムネイルに置きます。外側のフレックスレイアウトに参加するのは列全体を包む要素です。その最小幅をゼロにすると、このアイテムを縮められます。",
+      "`112px` のサムネイル 3 枚と `12px` の間隔 2 つで `360px` 必要です。幅 `320px` では `40px` スクロールでき、`400px` ではすべて収まります。ページ全体がまだ横にスクロールする場合は、ラッパーの実際の幅と隣の要素が残した幅を比べます。別の祖先要素の最小幅も確認してください。"
+    ],
+    "ko": [
+      "유연한 열 안에서만 스크롤하기",
+      "상품 갤러리에 별도의 스크롤 영역을 만듭니다. 썸네일을 나열하는 요소에 `overflow-x: auto`를 설정합니다. Master CSS에서는 같은 요소에 `overflow-x-auto`를 붙입니다. 크기와 축소 설정은 썸네일에 둡니다. 바깥 플렉스 레이아웃에 참여하는 항목은 목록 전체를 감싼 요소이므로 그 최소 너비를 0으로 설정해 좁아질 수 있게 합니다.",
+      "`112px` 썸네일 세 개와 `12px` 간격 두 개에는 `360px`이 필요합니다. 너비가 `320px`이면 `40px`만큼 스크롤할 수 있고 `400px`이면 모두 들어갑니다. 여전히 페이지 전체에 가로 스크롤이 생긴다면 감싸는 요소의 실제 너비와 이웃 항목이 남긴 공간을 비교합니다. 다른 조상 요소의 최소 너비도 조정해야 할 수 있습니다."
+    ],
+    "th": [
+      "ให้แถวเลื่อนอยู่ในคอลัมน์ที่ยืดหดได้",
+      "จัดพื้นที่เลื่อนแยกให้แกลเลอรีสินค้า ตั้ง `overflow-x: auto` บนแถบที่วางภาพขนาดย่อ ใน Master CSS ให้ใส่ `overflow-x-auto` บนแถบเดียวกัน ส่วนขนาดและการหดให้กำหนดบนภาพแต่ละภาพ ตัวที่เป็นรายการเฟล็กซ์ของชั้นนอกคือตัวห่อแถบทั้งแถว ตั้งความกว้างขั้นต่ำของตัวห่อเป็นศูนย์เพื่อให้แคบลงได้",
+      "ภาพกว้าง `112px` สามภาพกับช่องว่าง `12px` สองช่องต้องใช้พื้นที่ `360px` ถ้ากว้าง `320px` จะเลื่อนได้ `40px` แต่ถ้ากว้าง `400px` จะพอดีโดยไม่ต้องเลื่อน หากทั้งหน้ายังเลื่อนแนวนอนได้ ให้เทียบความกว้างจริงของตัวห่อกับพื้นที่ที่รายการข้าง ๆ เหลือไว้ อาจต้องตรวจความกว้างขั้นต่ำขององค์ประกอบบรรพบุรุษอื่นด้วย"
+    ],
+    "css": ".product {\n  display: flex;\n}\n.gallery {\n  flex: 1;\n  min-width: 0;\n}\n.thumbnails {\n  display: flex;\n  gap: 12px;\n  overflow-x: auto;\n}\n.thumbnails > * {\n  flex: 0 0 112px;\n}",
+    "html": "<div class=\"product\">\n  <div class=\"gallery\">\n    <h3 id=\"model\">T–200</h3>\n    <div class=\"thumbnails\" role=\"region\" aria-labelledby=\"model\" tabindex=\"0\">\n      <span>A</span><span>B</span><span>C</span>\n    </div>\n  </div>\n</div>"
+  },
+  {
+    "id": "coupled-axes",
+    "en": [
+      "Why did a sticky header stop moving?",
+      "An ancestor with `overflow-x: hidden` also changes a default `overflow-y: visible` to `auto`. A sticky heading inside can start using that ancestor’s scrollport even when the ancestor has no vertical travel. The page then scrolls past the entire section. Inspect both axes on every wrapper between the heading and the intended scroll area.",
+      "For a decorative horizontal overhang, try `overflow-x: clip` with the other axis left visible. That combination keeps the wrapper from becoming a scroll container. If the wrapper also relied on the independent block formatting context that `hidden` provides, add `display: flow-root` to the ordinary block. Check that you still have room for keyboard focus outlines."
+    ],
+    "tw": [
+      "黏附標題為什麼不再跟著捲動？",
+      "祖先元素設定 `overflow-x: hidden` 也會讓預設的 `overflow-y: visible` 變成 `auto`。即使這個祖先沒有可供垂直捲動的空間，內部的黏附標題仍可能改以它的捲動可視區為基準。捲動頁面時，整個區段就會一起離開畫面。檢查標題與預期捲動區之間每一層的兩條軸。",
+      "如果只有裝飾向左右突出，可嘗試 `overflow-x: clip` 並保持另一軸可見。這個組合不會讓外層元素變成捲動容器。若原本還利用 `hidden` 建立獨立的區塊格式化上下文，可在一般區塊加上 `display: flow-root`。別忘了確認鍵盤焦點外框仍有足夠空間。"
+    ],
+    "cn": [
+      "粘性标题为什么不再跟着滚动？",
+      "祖先元素设置 `overflow-x: hidden` 也会使默认的 `overflow-y: visible` 变成 `auto`。即使这个祖先没有可滚动的垂直距离，内部的粘性标题也可能改为相对它的滚动视口定位。滚动页面时，整个区段就会一起离开画面。检查标题与预期滚动区域之间每一层的两个轴。",
+      "如果只是装饰横向突出，可试用 `overflow-x: clip` 并保持另一轴可见。这个组合不会让外层元素变成滚动容器。如果原本还依靠 `hidden` 建立独立的块格式化上下文，可在普通块上添加 `display: flow-root`。检查键盘焦点轮廓是否仍有足够空间。"
+    ],
+    "ja": [
+      "見出しが追従しなくなった理由",
+      "祖先の `overflow-x: hidden` は既定の `overflow-y: visible` も `auto` に変えます。その祖先に縦のスクロール量がなくても、内側の粘着配置の見出しがそのスクロールポートを基準にすることがあります。ページをスクロールするとセクション全体が通り過ぎます。見出しから目的のスクロール領域まで、各要素の両軸を調べます。",
+      "装飾が左右にはみ出すだけなら、もう一方の軸は表示したまま `overflow-x: clip` を試します。この組み合わせではスクロールコンテナーになりません。`hidden` による独立したブロック整形コンテキストも必要なら、通常のブロックに `display: flow-root` を追加します。キーボードフォーカスの輪郭線が収まるかも確認します。"
+    ],
+    "ko": [
+      "고정되던 제목이 따라오지 않는 이유",
+      "조상에 `overflow-x: hidden`을 지정하면 기본값인 `overflow-y: visible`도 `auto`로 바뀝니다. 이 조상이 세로로 스크롤할 여유가 없어도 안쪽의 `sticky` 제목은 이 조상의 스크롤포트를 기준으로 삼을 수 있습니다. 그러면 페이지를 스크롤할 때 섹션 전체가 지나갑니다. 제목과 원하는 스크롤 영역 사이의 모든 요소에서 양쪽 축을 확인합니다.",
+      "장식만 좌우로 튀어나온다면 다른 축은 보이게 두고 `overflow-x: clip`을 시도합니다. 이 조합은 요소를 스크롤 컨테이너로 만들지 않습니다. `hidden`이 만들던 독립적인 블록 서식 맥락도 필요하면 일반 블록에 `display: flow-root`를 추가합니다. 키보드 포커스 외곽선이 들어갈 공간도 확인합니다."
+    ],
+    "th": [
+      "ทำไมหัวเรื่องจึงไม่เกาะขอบตอนเลื่อน",
+      "เมื่อตั้ง `overflow-x: hidden` บนองค์ประกอบบรรพบุรุษ ค่าเริ่มต้น `overflow-y: visible` จะเปลี่ยนเป็น `auto` ด้วย หัวเรื่องที่เกาะขอบอยู่ด้านในอาจเปลี่ยนไปอ้างอิงพื้นที่เลื่อนขององค์ประกอบนั้นแม้ไม่มีระยะให้เลื่อนแนวตั้ง พอเลื่อนหน้าทั้งส่วนจึงผ่านออกนอกจอ ตรวจทั้งสองแกนของทุกชั้นระหว่างหัวเรื่องกับพื้นที่ที่ต้องการให้เลื่อน",
+      "ถ้าแค่ของตกแต่งยื่นออกด้านข้าง ลองใช้ `overflow-x: clip` โดยปล่อยให้อีกแกนแสดงส่วนเกิน ชุดนี้จะไม่สร้างกล่องเลื่อน ถ้ายังต้องใช้บริบทการจัดรูปแบบบล็อกอิสระที่ `hidden` เคยสร้างไว้ ให้เพิ่ม `display: flow-root` บนบล็อกทั่วไป ตรวจด้วยว่ายังเหลือพื้นที่ให้เส้นขอบโฟกัสจากแป้นพิมพ์"
+    ],
+    "source": "https://www.w3.org/TR/css-overflow-3/#overflow-control"
+  },
+  {
+    "id": "test-direction",
+    "en": [
+      "Check both ends without a mouse",
+      "Try a sideways swipe, then move focus into the strip and use the arrow keys. Keyboard scrolling depends on the browser and platform. For noninteractive content, `tabindex=\"0\"` can provide a focus stop. For links, Tab through every tile and check whether focus reveals the full label. Give important scroll regions a useful accessible name.",
+      "Repeat with `dir=\"rtl\"`. Scrolling toward later items can produce a negative `scrollLeft` when the content starts on the right. Use the actual edges of the first and last tiles to test reachability. A check that assumes the final offset is always positive will miss this case."
+    ],
+    "tw": [
+      "不用滑鼠也能到達兩端嗎？",
+      "先試著左右滑動，再將焦點移到橫列內使用方向鍵。鍵盤捲動行為依瀏覽器與平台而異。沒有互動項目時，可用 `tabindex=\"0\"` 提供焦點停靠點。若每張都是連結，請用 Tab 逐一移動，確認取得焦點後能看到完整標籤。重要的捲動區域應有清楚的無障礙名稱。",
+      "再用 `dir=\"rtl\"` 測一次。內容從右側開始時，往後面的項目捲動可能得到負的 `scrollLeft`。請查看首尾卡片的實際邊緣能否露出。只檢查最後的位移量是否為正值，就會漏掉這種情況。"
+    ],
+    "cn": [
+      "不用鼠标也能到达两端吗？",
+      "先左右滑动，再把焦点移入横排，尝试使用方向键。键盘滚动行为因浏览器和平台而异。没有交互项时，可用 `tabindex=\"0\"` 提供焦点停靠点。如果每张都是链接，用 Tab 逐个移动，确认获得焦点后能看到完整标签。重要的滚动区域应有清晰的无障碍名称。",
+      "再用 `dir=\"rtl\"` 测一次。内容从右侧开始时，向后面的项目滚动可能得到负的 `scrollLeft`。查看首尾卡片的实际边缘能否露出。只检查最后的偏移量是否为正值，就会漏掉这种情况。"
+    ],
+    "ja": [
+      "マウスなしで両端まで移動する",
+      "左右にスワイプし、次に列にフォーカスを移して矢印キーを試します。キーボードでのスクロール動作はブラウザーや環境によって異なります。操作できる項目がない場合は `tabindex=\"0\"` でフォーカス先を設けられます。リンクなら Tab で順番に移動し、各ラベルがすべて見えるか確認します。重要なスクロール領域にはわかりやすいアクセシブルな名前を付けます。",
+      "`dir=\"rtl\"` でも試します。右端から始まる場合、後ろの項目に向かうと `scrollLeft` が負になることがあります。最初と最後のタイルの端が実際に見えるか調べます。最後のオフセットを正の値と仮定するとこのケースを見落とします。"
+    ],
+    "ko": [
+      "마우스 없이 양 끝에 도달하기",
+      "좌우로 쓸어 본 뒤 목록에 포커스를 옮겨 방향키를 사용합니다. 키보드 스크롤 동작은 브라우저와 환경에 따라 다릅니다. 조작할 항목이 없다면 `tabindex=\"0\"`으로 포커스를 받을 수 있게 합니다. 링크라면 Tab으로 각 항목을 차례로 이동하며 레이블 전체가 드러나는지 확인합니다. 중요한 스크롤 영역에는 용도를 알 수 있는 접근 가능한 이름을 지정합니다.",
+      "`dir=\"rtl\"`로도 반복합니다. 오른쪽에서 시작하면 뒤쪽 항목으로 스크롤할 때 `scrollLeft`가 음수가 될 수 있습니다. 처음과 마지막 타일의 끝이 실제로 보이는지 확인합니다. 마지막 위치가 항상 양수라고 가정하면 이 경우를 놓칩니다."
+    ],
+    "th": [
+      "ลองไปให้ถึงทั้งสองข้างโดยไม่ใช้เมาส์",
+      "ลองปัดซ้ายขวา จากนั้นย้ายโฟกัสเข้าในแถบแล้วใช้ปุ่มลูกศร การเลื่อนด้วยแป้นพิมพ์ขึ้นกับเบราว์เซอร์และแพลตฟอร์ม ถ้าเนื้อหาไม่มีส่วนให้โต้ตอบ อาจใช้ `tabindex=\"0\"` เป็นจุดรับโฟกัส ถ้าเป็นลิงก์ ให้กด Tab ไปทีละรายการแล้วตรวจว่าเห็นข้อความครบเมื่อรับโฟกัส ตั้งชื่อที่สื่อความหมายให้เทคโนโลยีช่วยเหลือระบุพื้นที่เลื่อนสำคัญได้",
+      "ทดสอบซ้ำโดยใช้ `dir=\"rtl\"` เมื่อเนื้อหาเริ่มทางขวา การเลื่อนไปยังรายการถัด ๆ ไปอาจทำให้ `scrollLeft` ติดลบ ตรวจว่าเห็นขอบจริงของช่องแรกและช่องสุดท้ายได้ หากคิดว่าค่าตำแหน่งสุดท้ายเป็นบวกเสมอจะพลาดกรณีนี้"
+    ],
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow#accessibility"
+  }
+]

@@ -1,0 +1,229 @@
+[
+  {
+    "id": "trace-tab",
+    "en": [
+      "Follow the invisible stop",
+      "Start on A and press Tab once. If the dashed outline appears around the empty space, focus moved to B. The outline comes from `:focus-within` on B’s wrapper. It stays visible because only the button has zero opacity. A focus outline painted on B itself would disappear with the button.",
+      "Press Tab again to reach C, then reverse with Shift and Tab. A second pass through the same empty space confirms a real stop in the focus sequence. After you hide B with `visibility`, a single step in either direction should cross that space."
+    ],
+    "tw": [
+      "追蹤看不見的停駐點",
+      "從 A 開始，按一次 Tab。如果空位周圍出現虛線外框，代表焦點移到了 B。外框來自 B 外層容器的 `:focus-within`。只有按鈕的不透明度為零，所以外框依然可見。若把焦點框畫在 B 本身，就會跟著按鈕消失。",
+      "再按一次 Tab 到 C，接著用 Shift 加 Tab 往回移。若再次停在同一個空位，就能確認焦點順序裡確實有這個停駐點。用 `visibility` 隱藏 B 後，兩個方向都應該只需一步就能跨過空位。"
+    ],
+    "cn": [
+      "追踪看不见的停靠点",
+      "从 A 开始，按一次 Tab。如果空位周围出现虚线轮廓，说明焦点移到了 B。轮廓来自 B 外层容器的 `:focus-within`。只有按钮的不透明度为零，所以轮廓依然可见。如果把焦点框画在 B 本身，就会跟着按钮消失。",
+      "再按一次 Tab 到 C，接着用 Shift 加 Tab 往回移。如果再次停在同一个空位，就能确认焦点顺序里确实有这个停靠点。用 `visibility` 隐藏 B 后，两个方向都应该只需一步就能跨过空位。"
+    ],
+    "ja": [
+      "見えない停止位置をたどる",
+      "A から Tab を一回押します。空白を囲む破線が出たら、フォーカスは B に移っています。枠は B を包む要素の `:focus-within` で描かれます。ボタンだけが不透明度ゼロなので枠は見えます。B 自身に描いたフォーカス枠ならボタンと一緒に消えます。",
+      "もう一度 Tab を押して C に移り、Shift と Tab で戻ります。同じ空白にまた止まれば、フォーカス順にその位置があると分かります。`visibility` で B を隠した後は、どちらの方向にも一回で空白を越えられるはずです。"
+    ],
+    "ko": [
+      "보이지 않는 정지 지점 추적하기",
+      "A에서 Tab을 한 번 누릅니다. 빈자리에 파선 윤곽선이 나타나면 초점이 B로 옮겨졌습니다. 윤곽선은 B를 감싼 요소의 `:focus-within`에서 나옵니다. 버튼만 불투명도가 0이라서 윤곽선은 보입니다. B 자체에 그린 초점 윤곽선이라면 버튼과 함께 사라집니다.",
+      "Tab을 다시 눌러 C로 이동한 뒤 Shift와 Tab으로 돌아옵니다. 같은 빈자리에 다시 멈추면 실제로 초점 순서에 그 지점이 있는 것입니다. `visibility`로 B를 숨기고 나면 어느 방향으로든 한 번에 빈자리를 건너야 합니다."
+    ],
+    "th": [
+      "ตามหาจุดหยุดที่มองไม่เห็น",
+      "เริ่มที่ A แล้วกด Tab หนึ่งครั้ง ถ้าเส้นประล้อมช่องว่างปรากฏขึ้นแสดงว่าโฟกัสย้ายไป B เส้นนี้มาจาก `:focus-within` บนกล่องครอบ B จึงยังมองเห็นเพราะมีเพียงปุ่มที่มีความทึบเป็นศูนย์ ถ้าวาดเส้นโฟกัสบน B เองจะหายไปพร้อมปุ่ม",
+      "กด Tab อีกครั้งไป C แล้วย้อนกลับด้วย Shift กับ Tab หากหยุดที่ช่องว่างเดิมอีก ยืนยันได้ว่ามีจุดนั้นในลำดับโฟกัสจริง เมื่อซ่อน B ด้วย `visibility` แล้วควรข้ามช่องว่างได้ในครั้งเดียวทั้งสองทิศทาง"
+    ]
+  },
+  {
+    "id": "focus-evidence",
+    "en": [
+      "Find the focused node before changing styles",
+      "When you cannot see where Tab landed, inspect `document.activeElement` in the page’s console. For an embedded preview, the outer document may report the frame. Select the preview’s document to inspect the inner button. Look up its computed opacity and visibility, then inspect the same properties on its ancestors.",
+      "An ancestor at zero opacity hides the entire rendered group. A button can report opacity one and still be transparent on screen. Temporarily restore the ancestor’s opacity. If the control appears at the expected position, check which interaction state reduced the group’s opacity."
+    ],
+    "tw": [
+      "先找出焦點所在的節點，再改樣式",
+      "看不出 Tab 停在哪裡時，在頁面主控台檢查 `document.activeElement`。若是內嵌預覽，外層文件可能回報框架。選擇預覽文件，才能檢查裡面的按鈕。查看它的不透明度與可見性計算值，接著檢查祖先的相同屬性。",
+      "祖先的不透明度為零時，整個渲染群組都會消失。即使按鈕的不透明度顯示為一，畫面上仍可能是透明的。暫時恢復祖先的不透明度。若控制項出現在預期位置，找出是哪個互動狀態降低了群組的不透明度。"
+    ],
+    "cn": [
+      "先找出焦点所在的节点，再改样式",
+      "看不出 Tab 停在哪里时，在页面控制台检查 `document.activeElement`。如果是嵌入预览，外层文档可能返回框架。选择预览文档，才能检查里面的按钮。查看它的不透明度和可见性计算值，然后检查祖先的相同属性。",
+      "祖先的不透明度为零时，整个渲染组都会消失。即使按钮的不透明度显示为一，屏幕上仍可能是透明的。暂时恢复祖先的不透明度。如果控件出现在预期位置，找出是哪个交互状态降低了组的不透明度。"
+    ],
+    "ja": [
+      "スタイル変更前にフォーカス先を特定する",
+      "Tab の移動先が見えない場合はページのコンソールで `document.activeElement` を確認します。埋め込みプレビューでは外側の文書はフレームを返すことがあります。プレビューの文書を選んで中のボタンを調べます。不透明度と可視性の計算値を見てから、祖先の同じプロパティも確認します。",
+      "祖先の不透明度がゼロなら描画グループ全体が消えます。ボタンの不透明度が一でも画面では透明なことがあります。祖先の不透明度を一時的に戻します。想定した位置に操作部品が現れたら、どの操作状態でグループの不透明度が下がったかを調べます。"
+    ],
+    "ko": [
+      "스타일을 바꾸기 전에 초점이 있는 노드 찾기",
+      "Tab이 어디에 멈췄는지 보이지 않으면 페이지 콘솔에서 `document.activeElement`를 확인합니다. 삽입된 미리보기라면 바깥 문서가 프레임을 반환할 수 있습니다. 미리보기 문서를 선택하고 내부 버튼을 확인합니다. 불투명도와 가시성의 계산값을 보고 조상의 같은 속성도 조사합니다.",
+      "조상의 불투명도가 0이면 렌더링 그룹 전체가 사라집니다. 버튼의 불투명도가 1로 나와도 화면에서는 투명할 수 있습니다. 잠시 조상의 불투명도를 복원합니다. 컨트롤이 예상 위치에 나타나면 어떤 상호작용 상태가 그룹의 불투명도를 낮췄는지 확인합니다."
+    ],
+    "th": [
+      "หาโหนดที่มีโฟกัสก่อนแก้สไตล์",
+      "เมื่อมองไม่เห็นว่า Tab ไปหยุดที่ไหน ให้ตรวจ `document.activeElement` ในคอนโซลของหน้า หากเป็นตัวอย่างฝัง เอกสารด้านนอกอาจรายงานเฟรม เลือกเอกสารของตัวอย่างเพื่อตรวจปุ่มข้างใน ดูค่าความทึบและการมองเห็นที่คำนวณแล้วตรวจพร็อพเพอร์ตีเดียวกันบนบรรพบุรุษ",
+      "บรรพบุรุษที่มีความทึบศูนย์จะซ่อนทั้งกลุ่มที่เรนเดอร์ ปุ่มอาจรายงานความทึบหนึ่งแต่ยังโปร่งใสบนหน้าจอ ลองคืนความทึบของบรรพบุรุษชั่วคราว ถ้าตัวควบคุมปรากฏตรงที่คาดไว้ ให้ตรวจว่าสถานะการโต้ตอบใดลดความทึบของกลุ่ม"
+    ],
+    "source": "https://developer.mozilla.org/en-US/docs/Web/API/Document/activeElement"
+  },
+  {
+    "id": "hide-or-disable",
+    "keys": [
+      "visibility: hidden",
+      "display: none",
+      "disabled",
+      "inert"
+    ],
+    "en": [
+      "Choose what should remain available",
+      "Keep an individual control’s slot while hiding it and skipping it in keyboard navigation. A nested element can explicitly restore its own visibility.",
+      "Remove the box and those of its descendants. Apply it to the `span` wrapping B here. Hiding only B leaves an empty flex item with a 12px gap on each side.",
+      "Keep a supported form control visible and unavailable. Put the explanation beside it so people can discover why without focusing it.",
+      "Suspend interaction across an ordinary subtree. Its content can still be painted, so give the inactive state a visible treatment too."
+    ],
+    "tw": [
+      "決定哪些內容要保留",
+      "保留個別控制項的位置，同時隱藏它，讓鍵盤導覽跳過它。巢狀元素可以明確恢復自己的可見性。",
+      "移除這個盒子和後代的盒子。這裡請套在包住 B 的 `span` 上。若只移除 B，空的 Flex 項目兩側仍各有 12px 間距。",
+      "讓支援的表單控制項維持可見但無法操作。把原因寫在旁邊，讓人不必移入焦點就能理解。",
+      "暫停一般子樹的互動。內容仍可能繪製出來，因此也要讓停用狀態清楚可見。"
+    ],
+    "cn": [
+      "决定哪些内容要保留",
+      "保留单个控件的位置，同时隐藏它，让键盘导航跳过它。嵌套元素可以明确恢复自己的可见性。",
+      "移除这个盒子及其后代的盒子。这里请设置在包着 B 的 `span` 上。如果只移除 B，空的 Flex 项目两侧仍各有 12px 间距。",
+      "让支持的表单控件保持可见但无法操作。把原因写在旁边，让人不必移入焦点就能理解。",
+      "暂停普通子树的交互。内容仍可能被绘制出来，因此也要让停用状态清楚可见。"
+    ],
+    "ja": [
+      "何を残すか決める",
+      "個別の部品の場所を残して非表示にし、キーボード移動では飛ばします。入れ子の要素は自分で表示を戻せます。",
+      "要素と子孫のボックスを取り除きます。この例では B を包む `span` に指定します。B だけに指定すると、空のフレックスアイテムの両側に 12px ずつ隙間が残ります。",
+      "対応するフォーム部品を表示したまま無効にします。フォーカスしなくても理由が分かるよう横に説明を書きます。",
+      "通常の部分ツリー全体で操作を停止します。内容は描画されるので無効状態が見て分かるようにもします。"
+    ],
+    "ko": [
+      "무엇을 남길지 결정하기",
+      "개별 컨트롤 자리는 유지하면서 숨기고 키보드 탐색에서 건너뜁니다. 중첩된 요소가 자체 가시성을 복원할 수 있습니다.",
+      "요소와 자손의 상자를 제거합니다. 여기서는 B를 감싼 `span`에 지정합니다. B에만 지정하면 빈 플렉스 항목 양쪽에 12px씩 간격이 남습니다.",
+      "지원하는 폼 컨트롤을 보이지만 사용할 수 없게 둡니다. 초점을 옮기지 않아도 이유를 알 수 있도록 옆에 설명을 씁니다.",
+      "일반 하위 트리 전체의 상호작용을 중지합니다. 내용은 여전히 그려질 수 있으므로 비활성 상태가 눈에도 보이도록 합니다."
+    ],
+    "th": [
+      "เลือกว่าจะคงอะไรไว้",
+      "กันที่ให้ตัวควบคุมเดี่ยวแต่ซ่อนและข้ามในการนำทางด้วยแป้นพิมพ์ องค์ประกอบซ้อนอาจกำหนดให้ตัวเองมองเห็นอีกครั้งได้",
+      "นำกล่องขององค์ประกอบและลูกหลานออก ในตัวอย่างนี้ให้กำหนดที่ `span` ที่ครอบ B ถ้ากำหนดที่ B อย่างเดียวจะเหลือรายการเฟล็กซ์ว่างที่มีช่องว่างสองข้างข้างละ 12px",
+      "คงตัวควบคุมฟอร์มที่รองรับไว้ให้เห็นแต่ใช้งานไม่ได้ วางคำอธิบายไว้ข้าง ๆ เพื่อให้รู้เหตุผลโดยไม่ต้องโฟกัส",
+      "ระงับการโต้ตอบทั้งโครงสร้างย่อยทั่วไป เนื้อหาอาจยังวาดอยู่ จึงต้องทำให้มองเห็นสถานะไม่พร้อมใช้ด้วย"
+    ]
+  },
+  {
+    "id": "inactive-group",
+    "en": [
+      "Suspend a group while it is unavailable",
+      "During an upload, keep Cancel and Help usable but suspend both edit buttons. Focus should move directly from Cancel to Help. The visible status belongs outside the inactive group because `inert` also removes that group from the accessibility tree and generally excludes its text from page search.",
+      "This example shows the busy state only. Remove the attribute in developer tools to try the ready state. Both edit buttons return to the focus sequence. The dimming rule uses the same attribute so the visual state and the interaction state change together. Update the status message when the upload completes.",
+      "Remove the attribute completely when editing resumes. Writing `inert=\"false\"` still leaves a Boolean HTML attribute present and the buttons unavailable."
+    ],
+    "tw": [
+      "暫停一整組無法使用的操作",
+      "上傳時讓 Cancel 和 Help 保持可用，暫停兩個編輯按鈕。焦點應從 Cancel 直接移到 Help。狀態說明要放在停用群組外，因為 `inert` 也會將該群組移出無障礙樹，頁面搜尋通常也找不到裡面的文字。",
+      "這個範例只呈現忙碌狀態。在開發者工具移除這個屬性，就能試試就緒狀態。兩個編輯按鈕會回到焦點順序中。讓按鈕變淡的規則使用同一個屬性，因此視覺與互動狀態會一起改變。上傳完成時記得更新狀態訊息。",
+      "恢復編輯時要完整移除這個屬性。寫成 `inert=\"false\"` 仍然保留了 HTML 布林屬性，按鈕依舊無法使用。"
+    ],
+    "cn": [
+      "暂停一整组无法使用的操作",
+      "上传时让 Cancel 和 Help 保持可用，暂停两个编辑按钮。焦点应从 Cancel 直接移到 Help。状态说明要放在停用组外，因为 `inert` 也会将该组移出无障碍树，页面搜索通常也找不到里面的文字。",
+      "这个例子只呈现忙碌状态。在开发者工具中移除这个属性，就能试试就绪状态。两个编辑按钮会回到焦点顺序中。让按钮变淡的规则使用同一个属性，因此视觉和交互状态会一起改变。上传完成时记得更新状态消息。",
+      "恢复编辑时要彻底移除这个属性。写成 `inert=\"false\"` 仍然保留了 HTML 布尔属性，按钮依旧无法使用。"
+    ],
+    "ja": [
+      "利用できない操作をグループごと止める",
+      "アップロード中も Cancel と Help は使えるようにし、二つの編集ボタンを一時停止します。フォーカスは Cancel から Help に直接移るはずです。`inert` はグループをアクセシビリティツリーから外し、通常はページ内検索からも文字を外すため、状態の説明はグループの外に置きます。",
+      "この例は処理中の状態だけを示します。開発者ツールで属性を外すと、操作可能な状態を試せます。両方の編集ボタンがフォーカス順に戻ります。薄くする規則も同じ属性を使うので、見た目と操作の状態が一緒に変わります。アップロード完了時に状態のメッセージを更新します。",
+      "編集を再開するときは属性を完全に取り除きます。`inert=\"false\"` と書いても HTML の論理属性が存在するためボタンは使えません。"
+    ],
+    "ko": [
+      "사용할 수 없는 그룹 전체 일시 중지하기",
+      "업로드 중에는 Cancel과 Help를 사용할 수 있게 두고 편집 버튼 두 개를 중지합니다. 초점이 Cancel에서 Help로 바로 이동해야 합니다. `inert`는 그룹을 접근성 트리에서 제거하고 일반적으로 페이지 내 검색에서도 텍스트를 제외하므로 상태 설명은 그룹 밖에 둡니다.",
+      "이 예제는 처리 중인 상태만 보여 줍니다. 개발자 도구에서 속성을 제거하면 준비된 상태를 시험할 수 있습니다. 두 편집 버튼이 초점 순서에 돌아옵니다. 흐리게 만드는 규칙도 같은 속성을 사용하므로 시각적 상태와 상호작용 상태가 함께 바뀝니다. 업로드가 끝나면 상태 메시지를 갱신합니다.",
+      "편집을 재개할 때 속성을 완전히 제거합니다. `inert=\"false\"`로 써도 HTML 불리언 속성이 남아 버튼을 사용할 수 없습니다."
+    ],
+    "th": [
+      "ระงับทั้งกลุ่มระหว่างที่ยังใช้ไม่ได้",
+      "ระหว่างอัปโหลดให้ Cancel กับ Help ยังใช้ได้ แต่พักปุ่มแก้ไขสองปุ่มไว้ โฟกัสควรย้ายจาก Cancel ไป Help โดยตรง วางข้อความสถานะไว้นอกกลุ่มที่พัก เพราะ `inert` ยังนำกลุ่มนั้นออกจากโครงสร้างการเข้าถึงและโดยทั่วไปการค้นหาในหน้าจะไม่พบข้อความข้างใน",
+      "ตัวอย่างนี้แสดงเฉพาะสถานะกำลังทำงาน ลบแอตทริบิวต์ในเครื่องมือนักพัฒนาเพื่อลองสถานะพร้อมใช้ ปุ่มแก้ไขทั้งสองจะกลับมาในลำดับโฟกัส กฎทำให้สีจางใช้แอตทริบิวต์เดียวกัน ภาพที่เห็นและการโต้ตอบจึงเปลี่ยนพร้อมกัน อย่าลืมเปลี่ยนข้อความสถานะเมื่ออัปโหลดเสร็จ",
+      "เมื่อต้องการแก้ไขอีกครั้งให้ลบแอตทริบิวต์ออกทั้งหมด การเขียน `inert=\"false\"` ยังทำให้แอตทริบิวต์บูลีนของ HTML มีอยู่และปุ่มยังใช้ไม่ได้"
+    ],
+    "css": ".edits[inert] {\n  opacity: 0.45;\n}",
+    "html": "<p role=\"status\">Uploading photo…</p>\n<button type=\"button\" tabindex=\"0\">Cancel</button>\n<span class=\"edits\" inert>\n  <button type=\"button\" tabindex=\"0\">Crop</button>\n  <button type=\"button\" tabindex=\"0\">Rotate</button>\n</span>\n<button type=\"button\" tabindex=\"0\">Help</button>",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inert"
+  },
+  {
+    "id": "partial-fixes",
+    "en": [
+      "Recognize fixes that cover one input method",
+      "Setting `pointer-events: none` lets clicks pass through, but B remains in the keyboard sequence. A negative `tabindex` usually removes that one stop, yet a script can still focus it. Other buttons in the same panel keep their own tab stops.",
+      "Avoid `aria-hidden=\"true\"` on a focusable control or one of its ancestors. It can hide the control from assistive technology while keyboard navigation still reaches it. A user then lands on a control with no useful announcement."
+    ],
+    "tw": [
+      "辨認只處理一種輸入方式的修正",
+      "設定 `pointer-events: none` 會讓點擊穿透，但 B 仍在鍵盤順序裡。負值的 `tabindex` 通常能移除這個停駐點，程式仍可以把焦點移到它。同一面板裡的其他按鈕也各自保有停駐點。",
+      "不要對能取得焦點的控制項或其祖先套用 `aria-hidden=\"true\"`。輔助科技可能無法辨識這個控制項，鍵盤卻仍能移到它，使用者停在這裡時就聽不到有用的說明。"
+    ],
+    "cn": [
+      "辨认只处理一种输入方式的修复",
+      "设置 `pointer-events: none` 会让点击穿透，但 B 仍在键盘顺序里。负值的 `tabindex` 通常能移除这个停靠点，脚本仍可以把焦点移到它。同一个面板里的其他按钮也各自保留停靠点。",
+      "不要给能获得焦点的控件或其祖先设置 `aria-hidden=\"true\"`。辅助技术可能无法识别这个控件，键盘却仍能移到它，用户停在这里时就听不到有用的说明。"
+    ],
+    "ja": [
+      "入力方法を一つしか扱わない修正に注意する",
+      "`pointer-events: none` でクリックは通りますが B はキーボードの順序に残ります。負の `tabindex` は通常その一か所を外しますが、スクリプトからはまだフォーカスできます。同じパネルの他のボタンにもそれぞれ停止位置が残ります。",
+      "フォーカスできる部品やその祖先には `aria-hidden=\"true\"` を指定しません。支援技術から部品が隠れても、キーボードでは移動できる場合があります。利用者がそこに止まっても有用な読み上げが得られません。"
+    ],
+    "ko": [
+      "입력 방식 하나만 다루는 수정 알아보기",
+      "`pointer-events: none`을 지정하면 클릭은 통과하지만 B는 키보드 순서에 남습니다. 음수 `tabindex`는 보통 그 지점 하나를 빼지만 스크립트로 여전히 초점을 옮길 수 있습니다. 같은 패널의 다른 버튼에도 각자의 정지 지점이 남습니다.",
+      "초점을 받을 수 있는 컨트롤이나 그 조상에 `aria-hidden=\"true\"`를 쓰지 않습니다. 보조 기술에서는 컨트롤을 숨기면서 키보드는 여전히 도달할 수 있습니다. 사용자가 거기에 멈춰도 유용한 안내를 듣지 못합니다."
+    ],
+    "th": [
+      "สังเกตวิธีแก้ที่ครอบคลุมการป้อนข้อมูลเพียงแบบเดียว",
+      "ตั้ง `pointer-events: none` แล้วคลิกผ่านได้ แต่ B ยังอยู่ในลำดับแป้นพิมพ์ ค่า `tabindex` ติดลบมักนำจุดหยุดนั้นจุดเดียวออก แต่สคริปต์ยังโฟกัสได้ ปุ่มอื่นในแผงยังมีจุดหยุดของตัวเอง",
+      "หลีกเลี่ยง `aria-hidden=\"true\"` บนตัวควบคุมที่รับโฟกัสได้หรือบรรพบุรุษ เพราะอาจซ่อนจากเทคโนโลยีสิ่งอำนวยความสะดวกทั้งที่แป้นพิมพ์ยังไปถึง ผู้ใช้จึงหยุดที่ตัวควบคุมโดยไม่ได้ยินคำอธิบายที่เป็นประโยชน์"
+    ],
+    "source": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-hidden"
+  },
+  {
+    "id": "closing-sequence",
+    "en": [
+      "Test the instant a panel closes",
+      "Open a panel, move focus to its last control and close it from there. Return focus to the opener or the next meaningful destination before hiding the focused element. Immediately press Tab again. The next stop should follow the visible page, even if a fade is still running.",
+      "Try again with reduced motion enabled and no fade duration. The change in availability should happen in both cases. If it relies solely on an event at the end of a transition, a skipped or interrupted transition can leave the panel reachable."
+    ],
+    "tw": [
+      "測試面板關閉的瞬間",
+      "展開面板，把焦點移到最後一個控制項，從那裡關閉面板。在隱藏取得焦點的元素之前，先把焦點移回開啟面板的控制項，或下一個有意義的位置。立刻再按 Tab。即使淡出還沒結束，下一站也應符合目前可見頁面的順序。",
+      "啟用減少動態效果，讓淡出時間為零後再測一次。這兩種情況都應改變可操作狀態。若只靠轉場結束事件，略過或中斷轉場時，面板就可能仍能取得焦點。"
+    ],
+    "cn": [
+      "测试面板关闭的瞬间",
+      "展开面板，把焦点移到最后一个控件，从那里关闭面板。在隐藏获得焦点的元素之前，先把焦点移回打开面板的控件，或下一个有意义的位置。立刻再按 Tab。即使淡出还没结束，下一站也应符合当前可见页面的顺序。",
+      "启用减少动态效果，让淡出时间为零后再测一次。这两种情况下都应改变可操作状态。如果只依靠过渡结束事件，跳过或中断过渡时，面板就可能仍能获得焦点。"
+    ],
+    "ja": [
+      "パネルを閉じる瞬間を試す",
+      "パネルを開き、最後の部品にフォーカスを移してそこから閉じます。フォーカス中の要素を隠す前に、開いた部品や次の適切な場所にフォーカスを戻します。すぐにもう一度 Tab を押します。フェードが続いていても、次の移動先は見えているページの順序に従うはずです。",
+      "動きを抑える設定を有効にし、フェード時間をゼロにしてもう一度試します。どちらでも操作の可否が切り替わる必要があります。遷移終了時のイベントだけに依存すると、遷移が省略または中断されたときにパネルへ移動できるまま残ることがあります。"
+    ],
+    "ko": [
+      "패널이 닫히는 순간 시험하기",
+      "패널을 열고 마지막 컨트롤로 초점을 옮긴 뒤 거기서 닫습니다. 초점이 있는 요소를 숨기기 전에 패널을 연 컨트롤이나 다음으로 알맞은 위치로 초점을 돌립니다. 즉시 Tab을 다시 누릅니다. 페이드가 진행 중이어도 다음 지점은 보이는 페이지 순서를 따라야 합니다.",
+      "동작 줄이기를 켜고 페이드 시간을 0으로 해 다시 시험합니다. 두 경우 모두 사용 가능 상태가 바뀌어야 합니다. 전환 종료 이벤트에만 의존하면 전환을 건너뛰거나 중단했을 때 여전히 패널에 접근할 수 있습니다."
+    ],
+    "th": [
+      "ทดสอบจังหวะที่แผงปิด",
+      "เปิดแผง ย้ายโฟกัสไปตัวควบคุมสุดท้ายแล้วปิดจากตรงนั้น ก่อนซ่อนองค์ประกอบที่มีโฟกัสให้คืนโฟกัสไปยังตัวเปิดหรือปลายทางที่เหมาะสมถัดไป กด Tab ซ้ำทันที แม้ยังเฟดอยู่ จุดถัดไปควรเป็นไปตามลำดับของหน้าที่มองเห็น",
+      "ลองอีกครั้งโดยเปิดการลดการเคลื่อนไหวและกำหนดเวลาเฟดเป็นศูนย์ ทั้งสองกรณีต้องเปลี่ยนสถานะการใช้งาน หากอาศัยเฉพาะเหตุการณ์เมื่อการเปลี่ยนผ่านจบ การข้ามหรือขัดจังหวะอาจทำให้แผงยังเข้าถึงได้"
+    ]
+  }
+]

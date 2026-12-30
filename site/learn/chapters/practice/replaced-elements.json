@@ -1,0 +1,117 @@
+[
+  {
+    "id": "two-rectangles",
+    "en": [
+      "Measure two rectangles",
+      "The SVG describes a `160 × 80` drawing. The CSS box starts at `160 × 48`. Both CSS dimensions are definite. For this particular image the default `object-fit: fill` leaves the horizontal scale alone and compresses the vertical scale to `48 / 80 = 0.6`. A circle with diameter 56 becomes about 34 pixels tall.",
+      "Choose `auto`. Divide the CSS width by the image's natural ratio of two to get `80px`. If the available width later drops to `120px` and you let the box shrink, the corresponding height is `60px`."
+    ],
+    "tw": [
+      "量兩個矩形",
+      "SVG 描述的圖面是 `160 × 80`。CSS 盒子起初是 `160 × 48`，寬和高都已確定。對這張圖來說，預設的 `object-fit: fill` 讓水平方向維持原尺寸，垂直方向壓縮成 `48 / 80 = 0.6` 倍。直徑 56 的圓只剩下約 34 像素高。",
+      "選擇 `auto`。把 CSS 寬度除以圖片固有的寬高比 2，就得到 `80px`。如果可用寬度後來降至 `120px`，也允許盒子縮小，對應的高度就是 `60px`。"
+    ],
+    "cn": [
+      "测量两个矩形",
+      "SVG 描述的画面是 `160 × 80`。CSS 盒子起初为 `160 × 48`，宽高都已确定。对这张图来说，默认的 `object-fit: fill` 让水平方向维持原尺寸，垂直方向压缩为 `48 / 80 = 0.6` 倍。直径 56 的圆只剩约 34 像素高。",
+      "选择 `auto`。把 CSS 宽度除以图片固有的宽高比 2，就得到 `80px`。如果可用宽度随后降到 `120px`，同时允许盒子缩小，对应高度就是 `60px`。"
+    ],
+    "ja": [
+      "二つの長方形を測る",
+      "SVG が表す絵は `160 × 80` です。最初の CSS ボックスは `160 × 48` で、幅と高さが両方決まっています。この画像では既定の `object-fit: fill` により横の倍率は変わらず、縦だけ `48 / 80 = 0.6` 倍になります。直径 56 の円は高さ約 34 ピクセルに縮みます。",
+      "`auto` を選びます。CSS の幅を画像本来の縦横比 2 で割ると `80px` になります。利用できる幅が `120px` に狭まり、ボックスも縮められる場合、高さは `60px` です。"
+    ],
+    "ko": [
+      "두 사각형 측정하기",
+      "SVG가 나타내는 그림은 `160 × 80`입니다. CSS 상자는 처음에 `160 × 48`로 너비와 높이가 모두 정해져 있습니다. 이 이미지에서는 기본값인 `object-fit: fill`이 가로 배율은 유지하고 세로만 `48 / 80 = 0.6`배로 줄입니다. 지름 56인 원의 높이가 약 34픽셀이 됩니다.",
+      "`auto`를 선택하세요. CSS 너비를 이미지 고유의 가로세로 비율인 2로 나누면 `80px`입니다. 사용 가능한 너비가 `120px`로 줄고 상자도 줄어들 수 있다면 높이는 `60px`입니다."
+    ],
+    "th": [
+      "วัดสี่เหลี่ยมสองกรอบ",
+      "ภาพที่ SVG ระบุมีขนาด `160 × 80` ส่วนกล่อง CSS เริ่มที่ `160 × 48` โดยกำหนดไว้ทั้งความกว้างและความสูง สำหรับภาพนี้ ค่าเริ่มต้น `object-fit: fill` คงขนาดแนวนอนไว้และบีบแนวตั้งให้เหลือ `48 / 80 = 0.6` เท่า วงกลมเส้นผ่านศูนย์กลาง 56 จึงสูงเพียงประมาณ 34 พิกเซล",
+      "เลือก `auto` แล้วหารความกว้าง CSS ด้วยอัตราส่วนความกว้างต่อความสูงตามธรรมชาติของภาพซึ่งเท่ากับสอง จะได้ `80px` ถ้าพื้นที่แคบลงเหลือ `120px` และกล่องหดได้ ความสูงที่สอดคล้องกันคือ `60px`"
+    ],
+    "source": "https://www.w3.org/TR/css-images-3/#natural-dimensions"
+  },
+  {
+    "id": "cap-the-width",
+    "en": [
+      "Keep a small image sharp",
+      "In a narrow column, `max-width: 100%` can cap the box without enlarging a small image to fill a wide desktop column. Leave its preferred width at `160px` in this example. Set the height to `auto` so the cap can also reduce the height.",
+      "Use `block` when the image occupies a row of its own. An inline image sits on a text baseline by default. Space for descenders can remain below it even when the image has exactly the height you computed."
+    ],
+    "tw": [
+      "小圖不必跟著放大",
+      "欄位變窄時，用 `max-width: 100%` 限制盒子寬度。到了桌面寬欄裡，小圖就不必放大到填滿整欄。此例把偏好寬度留在 `160px`。高度設為 `auto`，寬度受限時高度也能跟著縮小。",
+      "圖片獨占一列時可用 `block`。行內圖片預設對齊文字基線，即使圖片高度和算出來的完全相同，下方還是可能留有給字母下伸部的空間。"
+    ],
+    "cn": [
+      "小图不必跟着放大",
+      "在窄栏中用 `max-width: 100%` 限制盒子宽度。到了桌面宽栏里，小图就不必放大到填满整栏。此例把首选宽度保留在 `160px`。高度设为 `auto`，宽度受限时高度也能跟着缩小。",
+      "图片独占一行时可用 `block`。行内图片默认对齐文字基线，即使图片高度和计算结果完全相同，下方仍可能留有给字母下伸部分的空间。"
+    ],
+    "ja": [
+      "小さい画像を引き伸ばさない",
+      "狭い列では `max-width: 100%` でボックスの幅に上限を設けられます。広い画面で小さい画像を列いっぱいまで拡大せずに済みます。この例では希望する幅を `160px` に保ち、高さを `auto` にして幅の制限に合わせて高さも縮めます。",
+      "画像だけで 1 行を使う場合は `block` が使えます。行内画像は既定で文字のベースラインにそろいます。計算どおりの高さでも、その下に文字のディセンダーのための空間が残ることがあります。"
+    ],
+    "ko": [
+      "작은 이미지의 확대 막기",
+      "좁은 열에서는 `max-width: 100%`로 상자 너비를 제한할 수 있습니다. 데스크톱의 넓은 열에서 작은 이미지를 억지로 늘리지 않아도 됩니다. 이 예제는 선호 너비를 `160px`로 두고 높이를 `auto`로 설정하여 너비가 제한되면 높이도 함께 줄어들게 합니다.",
+      "이미지가 한 줄을 혼자 차지한다면 `block`을 쓰세요. 인라인 이미지는 기본적으로 글자의 기준선에 맞춰집니다. 이미지 높이가 계산과 정확히 일치해도 기준선 아래에 `g`나 `p`처럼 아래로 뻗은 글자를 위한 공간이 남을 수 있습니다."
+    ],
+    "th": [
+      "ป้องกันภาพเล็กถูกขยาย",
+      "ในคอลัมน์แคบ `max-width: 100%` ช่วยจำกัดความกว้างกล่องโดยไม่บังคับให้ภาพเล็กขยายเต็มคอลัมน์กว้างบนเดสก์ท็อป ตัวอย่างนี้คงความกว้างที่ต้องการไว้ที่ `160px` ตั้งความสูงเป็น `auto` เพื่อให้ลดตามเมื่อความกว้างถูกจำกัด",
+      "ใช้ `block` เมื่อภาพอยู่เต็มบรรทัดตามลำพัง ภาพอินไลน์จัดชิดเส้นฐานข้อความตามค่าเริ่มต้น จึงอาจมีที่ว่างด้านล่างสำหรับส่วนหางของตัวอักษรแม้ภาพจะสูงตรงตามที่คำนวณไว้"
+    ],
+    "css": "img {\n  display: block;\n  width: 160px;\n  max-width: 100%;\n  height: auto;\n}",
+    "classes": "block w(160) max-w-full h-auto"
+  },
+  {
+    "id": "fit-the-picture",
+    "keys": [
+      "contain",
+      "cover",
+      "fill"
+    ],
+    "en": [
+      "When the frame must stay short",
+      "Keep the frame at `160 × 48`. The full picture fits at `96 × 48`. With the default centering this leaves `32px` unused on each side.",
+      "The picture scales to `160 × 80` so the frame is covered. With the picture centered, the top and bottom `16px` are cropped. Check which part of the subject you lose.",
+      "This sample has no `viewBox`. Try adding `viewBox=\"0 0 160 80\"` inside the SVG. Its own aspect-ratio rules can then preserve the circle even with `fill`. Measure the outer image and the drawn shape separately."
+    ],
+    "tw": [
+      "外框必須維持扁長時",
+      "外框維持 `160 × 48`。整張圖片可以縮成 `96 × 48` 放進去。預設置中時，左右兩側會各留下 `32px`。",
+      "圖面縮放到 `160 × 80` 就能蓋滿外框。置中時，上下會各裁掉 `16px`，請確認會失去主體的哪個部分。",
+      "此例的圖片沒有 `viewBox`。試著在 SVG 裡加上 `viewBox=\"0 0 160 80\"`。這時即使用 `fill`，SVG 自己的比例規則也可能讓圓維持原形。請分開量外層圖片和實際畫出的形狀。"
+    ],
+    "cn": [
+      "外框必须保持扁长时",
+      "外框保持 `160 × 48`。整张图片可以缩成 `96 × 48` 放进去。默认居中时，左右两侧各留出 `32px`。",
+      "图像缩放到 `160 × 80` 就能覆盖整个外框。居中时，上下会各裁掉 `16px`，请确认会失去主体的哪个部分。",
+      "示例图片没有 `viewBox`。试着在 SVG 里加上 `viewBox=\"0 0 160 80\"`。这时即使使用 `fill`，SVG 自身的比例规则也可能让圆保持原形。请分别测量外层图片和实际绘制的形状。"
+    ],
+    "ja": [
+      "枠の高さを変えられない場合",
+      "枠を `160 × 48` に保つと、画像全体は `96 × 48` で収まります。既定の中央配置なら左右に `32px` ずつ空きます。",
+      "画像は `160 × 80` で枠全体を覆います。中央配置では上下が `16px` ずつ切れます。被写体のどこが欠けるかを確認します。",
+      "この画像には `viewBox` がありません。SVG に `viewBox=\"0 0 160 80\"` を追加してみましょう。`fill` でも SVG 自身の縦横比の規則で円形が保たれる場合があります。画像の外寸と描画された図形を別々に測ります。"
+    ],
+    "ko": [
+      "프레임 높이를 고정해야 할 때",
+      "프레임을 `160 × 48`로 유지합니다. 그림 전체가 `96 × 48`로 들어갑니다. 기본 중앙 정렬에서는 좌우에 `32px`씩 남습니다.",
+      "그림이 `160 × 80` 크기로 프레임을 덮습니다. 중앙에 놓으면 위아래에서 각각 `16px`가 잘립니다. 피사체의 어느 부분이 사라지는지 확인하세요.",
+      "이 그림에는 `viewBox`가 없습니다. SVG에 `viewBox=\"0 0 160 80\"`을 추가해 보세요. 그러면 `fill`에서도 SVG 자체의 비율 규칙이 원형을 유지할 수 있습니다. 바깥 이미지와 실제 그려진 도형을 따로 측정하세요."
+    ],
+    "th": [
+      "เมื่อกรอบต้องเตี้ยเท่าเดิม",
+      "คงกรอบไว้ที่ `160 × 48` ภาพทั้งภาพจะพอดีที่ `96 × 48` เมื่อจัดกึ่งกลางตามค่าเริ่มต้นจะเหลือพื้นที่ข้างละ `32px`",
+      "ภาพขนาด `160 × 80` จะคลุมกรอบพอดี เมื่อจัดกึ่งกลางจะถูกตัดด้านบนและล่างด้านละ `16px` ตรวจว่าส่วนใดของวัตถุในภาพหายไป",
+      "ภาพตัวอย่างไม่มี `viewBox` ลองเพิ่ม `viewBox=\"0 0 160 80\"` ใน SVG กฎอัตราส่วนของ SVG เองอาจรักษารูปวงกลมไว้แม้ใช้ `fill` จึงควรวัดขนาดภาพด้านนอกแยกจากรูปที่วาดจริง"
+    ],
+    "classes": "object-contain object-cover object-fill",
+    "source": "https://www.w3.org/TR/css-images-3/#the-object-fit"
+  }
+]

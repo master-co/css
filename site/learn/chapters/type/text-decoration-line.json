@@ -1,0 +1,124 @@
+[
+  {
+    "id": "price-line",
+    "keys": [
+      "none",
+      "line-through",
+      "underline",
+      "overline"
+    ],
+    "en": [
+      "Which mark fits the old price?",
+      "The old amount draws no line of its own. Without a written label the pair of numbers could be mistaken for two current prices.",
+      "Cross the digits of 48 to suggest the amount is out of date. A stroke through the middle leaves the baseline and surrounding spacing alone.",
+      "Draw a line below the digits. In running text this can look like a link, which is confusing when the amount cannot be selected to see details.",
+      "Place the line on the opposite side from the underline. Try this to see exactly where the decorated text begins and ends."
+    ],
+    "tw": [
+      "舊價格適合哪一種標記？",
+      "舊金額本身不畫線。若沒有文字標籤，兩個數字可能被誤以為都是現價。",
+      "在 48 的數字中間畫線，暗示金額已過時。這條線不改變基線與周圍間距。",
+      "在數字下方畫線。內文中看起來可能像連結，如果無法點選金額查看細節，容易讓人誤會。",
+      "在這組數字的上方畫線。試用這個值可以看清楚裝飾文字從哪裡開始、到哪裡結束。"
+    ],
+    "cn": [
+      "旧价格适合哪一种标记？",
+      "旧金额本身不画线。如果没有文字标签，两个数字可能被误认为都是现价。",
+      "在 48 的数字中间画线，暗示金额已过时。这条线不改变基线和周围间距。",
+      "在数字下方画线。在正文中看起来可能像链接，如果无法点击金额查看详情，容易让人误会。",
+      "在与下划线相反的一侧画线。试用这个值可以看清装饰文字从哪里开始、到哪里结束。"
+    ],
+    "ja": [
+      "旧価格に合う印を選ぶ",
+      "旧価格自体には線を引きません。説明がなければ両方とも現在の価格だと誤解されることがあります。",
+      "48 の中央に線を引き、以前の価格であることを示唆します。ベースラインと周囲の余白は変わりません。",
+      "数字の下に線を引きます。本文中ではリンクに見えることがあり、選択して詳細を開けない場合は紛らわしくなります。",
+      "下線の反対側に線を引きます。装飾する文字列の始まりと終わりを確認するのに使えます。"
+    ],
+    "ko": [
+      "이전 가격에 어울리는 표시 고르기",
+      "이전 가격 자체에는 선을 긋지 않습니다. 설명이 없으면 두 숫자 모두 현재 가격으로 오해할 수 있습니다.",
+      "48의 가운데에 선을 그어 예전 금액임을 나타냅니다. 기준선과 주변 간격은 그대로입니다.",
+      "숫자 밑에 선을 긋습니다. 본문에서는 링크처럼 보일 수 있어 금액을 선택해 세부 정보를 볼 수 없다면 혼란을 줍니다.",
+      "밑줄과 반대쪽에 선을 긋습니다. 장식한 텍스트의 시작과 끝을 정확히 확인해 봅니다."
+    ],
+    "th": [
+      "เส้นใดเหมาะกับราคาเดิม",
+      "ไม่มีเส้นที่กำหนดให้ราคาเดิมโดยตรง หากไม่มีข้อความกำกับ อาจเข้าใจผิดว่าตัวเลขทั้งสองเป็นราคาปัจจุบัน",
+      "ขีดทับกลางเลข 48 เพื่อสื่อว่าเป็นราคาเก่า ตำแหน่งเส้นฐานและช่องไฟโดยรอบคงเดิม",
+      "ขีดเส้นใต้ตัวเลข ในเนื้อหาอาจดูเหมือนลิงก์และทำให้สับสนหากกดที่ราคาเพื่อดูรายละเอียดไม่ได้",
+      "ขีดเส้นด้านตรงข้ามเส้นใต้ ลองใช้เพื่อดูว่าข้อความที่มีเส้นตกแต่งเริ่มและจบตรงไหน"
+    ],
+    "source": "https://www.w3.org/TR/css-text-decor-3/#text-decoration-line-property"
+  },
+  {
+    "id": "old-and-current",
+    "en": [
+      "Keep the two amounts distinguishable",
+      "A `span` is useful for the visual experiment. In a store, mark an outdated amount with `s` and write out which price is current. The sentence should still make sense if a screen reader omits the stroke or a stylesheet fails to load.",
+      "Wrap the currency symbol in the same element as the old amount. Leave the new amount and its label outside. Narrow the card until the current price moves to a new line. The words Was and Now still identify each amount."
+    ],
+    "tw": [
+      "讓兩個金額容易區分",
+      "視覺實驗可用 `span`。在商店中，用 `s` 標示已失效的金額，並寫明哪個是現價。即使螢幕閱讀器沒讀出刪除線，或樣式表載入失敗，句子也要能讓人懂。",
+      "把貨幣符號和舊金額放在同一個元素裡。新金額及其標籤留在外面。縮窄卡片直到現價換到下一行，Was 和 Now 仍能說明各自代表的金額。"
+    ],
+    "cn": [
+      "让两个金额容易区分",
+      "视觉实验可以用 `span`。在商店中，用 `s` 标记已经失效的金额，并写明哪个是现价。即使屏幕阅读器没读出删除线，或者样式表加载失败，句子也要能让人懂。",
+      "把货币符号和旧金额放在同一个元素里。新金额及其标签留在外面。缩窄卡片直到现价换到下一行，Was 和 Now 仍然能说明各自代表的金额。"
+    ],
+    "ja": [
+      "2 つの価格を区別できるようにする",
+      "見た目の実験には `span` が便利です。オンラインストアなら旧価格を `s` で囲み、現在の価格がどれかを書きます。スクリーンリーダーが取り消し線を読まない場合やスタイルシートの読み込みに失敗した場合も意味が通じるようにします。",
+      "通貨記号と旧価格を同じ要素に入れ、新価格とそのラベルは外に置きます。カードを狭めて新価格が次の行に移っても、Was と Now で各金額を区別できます。"
+    ],
+    "ko": [
+      "두 금액을 명확히 구별하기",
+      "시각적 실험에는 `span`이 편리합니다. 상점에서는 유효하지 않은 가격을 `s`로 표시하고 현재 가격이 무엇인지 명시합니다. 스크린 리더가 취소선을 읽지 않거나 스타일시트가 로드되지 않아도 문장이 이해되어야 합니다.",
+      "통화 기호와 이전 금액을 같은 요소로 감쌉니다. 새 금액과 해당 레이블은 바깥에 둡니다. 현재 가격이 다음 줄로 넘어가도록 카드를 좁혀도 Was와 Now가 각 금액을 구분합니다."
+    ],
+    "th": [
+      "แยกราคาสองค่าให้ชัดเจน",
+      "ใช้ `span` เพื่อทดลองภาพที่เห็นได้ ในร้านค้าให้ใช้ `s` กำกับราคาเดิมที่ใช้ไม่ได้แล้วและเขียนบอกว่าราคาใดเป็นราคาปัจจุบัน ประโยคควรยังเข้าใจได้แม้โปรแกรมอ่านหน้าจอไม่อ่านเส้นขีดฆ่าหรือโหลดสไตล์ชีตไม่ได้",
+      "วางสัญลักษณ์สกุลเงินกับราคาเดิมในองค์ประกอบเดียวกัน ให้ราคาใหม่กับป้ายอยู่นอกองค์ประกอบนั้น ลองลดความกว้างการ์ดจนราคาปัจจุบันตัดลงบรรทัดใหม่ คำว่า Was และ Now ยังแยกได้ว่าแต่ละจำนวนหมายถึงอะไร"
+    ],
+    "css": ".sale s {\n  text-decoration-line: line-through;\n  text-decoration-thickness: 0.1em;\n}",
+    "html": "<p class=\"sale\">Was <s>$48</s>. Now <strong>$36</strong>.</p>",
+    "source": "https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-s-element"
+  },
+  {
+    "id": "multiple-lines",
+    "en": [
+      "Request two lines in one declaration",
+      "A label can have both an underline and an overline. Write `text-decoration-line: underline overline` on it. Separate declarations for the same property compete, so only one wins. In Master CSS use `(text-decoration-line:underline_overline)` for the pair. Each of the individual `underline` and `overline` classes writes the same property.",
+      "Lines created together share their color and pattern. To give a second line a different color, have a nested inline element draw that line separately."
+    ],
+    "tw": [
+      "在同一個宣告中指定兩條線",
+      "標籤可以同時有底線和頂線。請在標籤上寫 `text-decoration-line: underline overline`。同一屬性的多個宣告會彼此競爭，只有一個生效。Master CSS 使用 `(text-decoration-line:underline_overline)` 來設定這一對。分開使用的 `underline` 和 `overline` 類別會寫入同一個屬性。",
+      "一起產生的線條會共用顏色與圖案。若要讓第二條線使用不同的顏色，可讓巢狀的行內元素另外畫出這條線。"
+    ],
+    "cn": [
+      "在同一个声明中指定两条线",
+      "标签可以同时有下划线和上划线。请在标签上写 `text-decoration-line: underline overline`。同一属性的多个声明会相互竞争，只有一个生效。Master CSS 使用 `(text-decoration-line:underline_overline)` 来设置这一对。分开使用的 `underline` 和 `overline` 类都会写入同一个属性。",
+      "一起生成的线条会共用颜色和图案。如果要让第二条线使用不同的颜色，可以让嵌套的行内元素单独画出这条线。"
+    ],
+    "ja": [
+      "1 つの宣言で 2 本の線を指定する",
+      "ラベルには下線と上線の両方を付けられます。`text-decoration-line: underline overline` と書きます。同じプロパティを別々に宣言すると優先された片方だけが有効です。Master CSS なら `(text-decoration-line:underline_overline)` で両方を指定します。個別の `underline` と `overline` は同じプロパティを書きます。",
+      "一緒に作る線は色と模様を共有します。2 本目を別の色にするなら内側のインライン要素にその線を引かせます。"
+    ],
+    "ko": [
+      "한 선언으로 선 두 개 지정하기",
+      "레이블에 밑줄과 윗줄을 함께 표시할 수 있습니다. `text-decoration-line: underline overline`을 씁니다. 같은 속성을 따로 선언하면 경쟁해 하나만 적용됩니다. Master CSS에서는 `(text-decoration-line:underline_overline)`으로 둘 다 지정합니다. 개별 `underline`과 `overline` 클래스는 같은 속성을 씁니다.",
+      "한꺼번에 생성한 선은 색과 무늬가 같습니다. 두 번째 선을 다른 색으로 표시하려면 중첩된 인라인 요소가 그 선을 별도로 그리도록 합니다."
+    ],
+    "th": [
+      "กำหนดสองเส้นในการประกาศเดียว",
+      "ป้ายมีได้ทั้งเส้นใต้และเส้นเหนือ เขียน `text-decoration-line: underline overline` ที่ป้าย หากแยกประกาศพร็อพเพอร์ตีเดียวกันจะมีเพียงค่าเดียวที่ชนะ ใน Master CSS ใช้ `(text-decoration-line:underline_overline)` สำหรับทั้งคู่ เพราะคลาส `underline` และ `overline` ต่างก็กำหนดพร็อพเพอร์ตีเดียวกัน",
+      "เส้นที่สร้างพร้อมกันใช้สีและลวดลายร่วมกัน หากต้องการให้เส้นที่สองมีสีต่างออกไป ให้องค์ประกอบอินไลน์ที่ซ้อนอยู่ด้านในวาดเส้นนั้นแยกเอง"
+    ],
+    "classes": "(text-decoration-line:underline_overline) underline overline"
+  }
+]

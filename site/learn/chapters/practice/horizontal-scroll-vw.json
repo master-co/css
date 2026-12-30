@@ -1,0 +1,185 @@
+[
+  {
+    "id": "two-edges",
+    "en": [
+      "Account for the starting edge",
+      "Take a `320px` preview without a vertical scrollbar. The `body` margin is zero. The main column leaves `16px` on each side, so its content begins at x = 16 and ends at x = 304. The upper ruler measures `288px`.",
+      "Now give the strip `100vw`. Its left edge stays at 16. The right edge moves to 16 + 320 = 336. The strip is `32px` wider than the column, but only `16px` hangs outside the viewport. Subtracting the two ruler readings gives the first number. Scrolling all the way to the right reveals the second."
+    ],
+    "tw": [
+      "從起點算到終點",
+      "假設預覽寬 `320px`，沒有垂直捲軸。`body` 的外距為零。主欄兩側各留 `16px`，內容從 x = 16 開始，到 x = 304 結束。上方尺標量到 `288px`。",
+      "現在把藍條設為 `100vw`。左緣維持在 16，右緣則到達 16 + 320 = 336。藍條比主欄寬 `32px`，但只有 `16px` 超出檢視區。兩把尺的讀數相減得到第一個數字，向右捲到底的距離才是第二個。"
+    ],
+    "cn": [
+      "从起点算到终点",
+      "假设预览宽 `320px`，没有垂直滚动条。`body` 的外边距为零。主栏两侧各留 `16px`，内容从 x = 16 开始，到 x = 304 结束。上方标尺测得 `288px`。",
+      "现在把蓝条设为 `100vw`。左边缘保持在 16，右边缘则到达 16 + 320 = 336。蓝条比主栏宽 `32px`，但只有 `16px` 超出视口。两把标尺的读数相减得到第一个数字，向右滚到底的距离才是第二个。"
+    ],
+    "ja": [
+      "開始位置も計算に入れる",
+      "縦スクロールバーのない幅 `320px` のプレビューで考えます。`body` のマージンはゼロです。メイン列が両側を `16px` ずつ空けるため、内容は x = 16 から x = 304 までです。上の目盛りは `288px` を示します。",
+      "帯を `100vw` にします。左端は 16 のまま、右端は 16 + 320 = 336 です。帯は列より `32px` 広いものの、ビューポートを越えるのは `16px` だけです。2 つの目盛りの差から最初の数値が分かり、右端までスクロールする距離から次の数値が分かります。"
+    ],
+    "ko": [
+      "시작 위치까지 계산하기",
+      "세로 스크롤바가 없는 너비 `320px` 미리보기를 가정합니다. `body`의 마진은 0입니다. 기본 열이 양쪽에 `16px`씩 남기므로 콘텐츠는 x = 16에서 시작해 x = 304에서 끝납니다. 위 눈금은 `288px`을 가리킵니다.",
+      "이제 막대에 `100vw`를 적용합니다. 왼쪽은 16에 그대로 있고 오른쪽은 16 + 320 = 336에 옵니다. 막대는 열보다 `32px` 넓지만 뷰포트 밖으로 나가는 부분은 `16px`뿐입니다. 두 눈금의 차이가 첫 번째 수치이고 오른쪽 끝까지 스크롤한 거리가 두 번째 수치입니다."
+    ],
+    "th": [
+      "นับจากขอบเริ่มต้นด้วย",
+      "สมมติว่าพรีวิวกว้าง `320px` ไม่มีแถบเลื่อนแนวตั้ง ระยะขอบด้านนอกของ `body` เป็นศูนย์ คอลัมน์หลักเว้นด้านละ `16px` เนื้อหาจึงเริ่มที่ x = 16 และจบที่ x = 304 ไม้บรรทัดบนวัดได้ `288px`",
+      "ตั้งแถบสีเป็น `100vw` ขอบซ้ายยังอยู่ที่ 16 ขอบขวาไปถึง 16 + 320 = 336 แถบกว้างกว่าคอลัมน์ `32px` แต่ล้นวิวพอร์ตเพียง `16px` นำค่าจากไม้บรรทัดสองอันมาลบกันจะได้ตัวเลขแรก ส่วนระยะที่เลื่อนไปจนสุดขวาคือตัวเลขที่สอง"
+    ]
+  },
+  {
+    "id": "extra-padding",
+    "keys": [
+      "auto",
+      "100% · content-box",
+      "100% · border-box"
+    ],
+    "en": [
+      "Check what the declared width includes",
+      "For this normal block with automatic width, the browser accounts for the horizontal padding and border when filling the column. Its outer width stays at `288px`. Test this by removing the width declaration entirely.",
+      "With content-box sizing, `100%` allocates `288px` to the content alone. Add `8px` of padding and a `2px` border on each side. The total becomes `308px`. Starting at 16 puts the right edge at 324, still `4px` too far.",
+      "Use border-box sizing to include those `20px` in the declared width. The content shrinks to `268px` and the outer width fits again. This is the pair to use with `w-full` when a component cannot assume a global sizing reset."
+    ],
+    "tw": [
+      "檢查宣告寬度包含哪些部分",
+      "這個正常流區塊採用自動寬度時，瀏覽器會把水平內距和邊框一起算進填滿欄位的空間裡。外寬維持 `288px`。試著直接拿掉寬度宣告來驗證。",
+      "採內容盒計算時，`100%` 會把 `288px` 全部分給內容。兩側各加 `8px` 內距和 `2px` 邊框，合計就成了 `308px`。從 16 開始，右緣落在 324，仍多出 `4px`。",
+      "改用邊框盒計算，讓這 `20px` 算在宣告寬度內。內容縮成 `268px`，外寬又放得下。元件若無法假設全站都已重設盒模型，就把這個設定和 `w-full` 搭配使用。"
+    ],
+    "cn": [
+      "检查声明宽度包含哪些部分",
+      "这个常规流中的块采用自动宽度时，浏览器会把水平内边距和边框纳入填满所在列的计算。外宽保持 `288px`。可以直接移除宽度声明来验证。",
+      "采用内容盒计算时，`100%` 会把 `288px` 全部分给内容。两侧各加 `8px` 内边距和 `2px` 边框，总计就变成 `308px`。从 16 开始，右边缘落在 324，仍多出 `4px`。",
+      "改用边框盒计算，把这 `20px` 包含在声明宽度内。内容缩为 `268px`，外宽又放得下。组件如果不能假定全站都已重置盒模型，就把这个设置和 `w-full` 搭配使用。"
+    ],
+    "ja": [
+      "指定した幅に含まれる範囲を調べる",
+      "この通常フローのブロックを自動幅にすると、ブラウザーは横のパディングと境界線を計算に入れて列を埋めます。外幅は `288px` のままです。幅の宣言を消して試します。",
+      "内容ボックス基準では `100%` で内容だけに `288px` を割り当てます。両側に `8px` のパディングと `2px` の境界線を付けると合計 `308px` です。16 から始めると右端は 324 で、まだ `4px` はみ出ます。",
+      "境界ボックス基準でこの `20px` を指定幅に含めると、内容が `268px` に縮んで外幅が収まります。サイト全体のリセットを前提にできない部品では、この指定を `w-full` と組み合わせます。"
+    ],
+    "ko": [
+      "지정한 너비에 무엇이 포함되는지 확인하기",
+      "일반 흐름의 이 블록이 자동 너비를 쓰면 브라우저가 가로 패딩과 테두리까지 고려해 열을 채웁니다. 바깥 너비는 `288px`로 유지됩니다. 너비 선언을 완전히 빼고 확인하세요.",
+      "콘텐츠 상자를 기준으로 `100%`를 쓰면 콘텐츠에만 `288px`이 배정됩니다. 양쪽에 패딩 `8px`과 테두리 `2px`씩을 더하면 총 `308px`입니다. 16에서 시작하면 오른쪽이 324에 와서 여전히 `4px` 넘칩니다.",
+      "테두리 상자를 기준으로 이 `20px`을 지정한 너비에 포함합니다. 콘텐츠가 `268px`로 줄고 바깥 너비가 다시 맞습니다. 전역 초기화를 전제할 수 없는 컴포넌트에서 `w-full`과 함께 쓰는 설정입니다."
+    ],
+    "th": [
+      "ตรวจว่าส่วนใดรวมอยู่ในความกว้างที่กำหนด",
+      "เมื่อบล็อกในผังปกตินี้ใช้ความกว้างอัตโนมัติ เบราว์เซอร์จะคิดระยะขอบด้านในแนวนอนและเส้นขอบด้วยตอนเติมคอลัมน์ ความกว้างภายนอกจึงคงที่ `288px` ลองลบการประกาศความกว้างออกทั้งหมดเพื่อทดสอบ",
+      "ถ้าคิดจากกล่องเนื้อหา `100%` จะให้เนื้อหาอย่างเดียว `288px` เมื่อเพิ่มระยะขอบด้านใน `8px` และเส้นขอบ `2px` ทั้งสองด้าน ความกว้างรวมเป็น `308px` เริ่มที่ 16 ขอบขวาจึงอยู่ที่ 324 ยังเกิน `4px`",
+      "คิดจากกล่องเส้นขอบเพื่อรวม `20px` นี้ไว้ในความกว้างที่กำหนด เนื้อหาจะหดเหลือ `268px` และความกว้างภายนอกพอดีอีกครั้ง ใช้คู่นี้กับ `w-full` เมื่อไม่แน่ใจว่าคอมโพเนนต์จะมีการตั้งค่าโมเดลกล่องทั้งเว็บไซต์หรือไม่"
+    ],
+    "css": "body { margin: 0; }\nmain { margin-inline: 16px; }\n\nb {\n  display: block;\n  box-sizing: border-box;\n  width: 100%;\n  padding: 8px;\n  border: 2px solid;\n}",
+    "html": "<main><b>A</b></main>",
+    "classes": "block box-border w-full p(8) b(2) b-solid"
+  },
+  {
+    "id": "full-bleed",
+    "en": [
+      "Make the banner intentionally span the page",
+      "If the design calls for a background across the whole page, give the banner a place outside the narrow reading column. The grid here keeps ordinary content in the middle track. At `320px` the two outer tracks are `16px` each. At `920px` they grow to `140px` each while the text stops at `640px`.",
+      "The banner spans all three tracks, starting at the page edge and ending at the opposite edge. Its automatic width uses the allocated grid area. If only the background should stretch, put the same column template on the banner and place a text wrapper on its middle track."
+    ],
+    "tw": [
+      "讓橫幅真正橫跨整頁",
+      "若設計要求背景橫跨整頁，請讓橫幅有空間延伸到閱讀欄之外。這個網格把一般內容放在中間軌道。寬度 `320px` 時，兩側軌道各 `16px`。寬度 `920px` 時，兩側各增至 `140px`，文字欄則停在 `640px`。",
+      "橫幅橫跨三條軌道，從頁面一側開始，到另一側結束。自動寬度會使用分配到的網格區域。若只有背景需要延伸，可以讓橫幅也採用同一套欄位範本，把包住文字的元素放進中間軌道。"
+    ],
+    "cn": [
+      "让横幅真正横跨整页",
+      "如果设计要求背景横跨整页，请为横幅留出阅读栏以外的空间。这个网格把普通内容放在中间轨道。宽度为 `320px` 时，两侧轨道各为 `16px`。宽度为 `920px` 时，两侧各增至 `140px`，文字栏则保持 `640px`。",
+      "横幅跨越三条轨道，从页面一侧开始，在另一侧结束。自动宽度会使用分配到的网格区域。如果只有背景需要延伸，可以让横幅也采用同一套列模板，把包裹文字的元素放在中间轨道上。"
+    ],
+    "ja": [
+      "バナーをページ全幅に広げる",
+      "背景をページ全体に広げたいなら、細い本文列の外までバナーの場所を用意します。このグリッドは通常の内容を中央のトラックに置きます。幅 `320px` では両側が `16px` ずつです。`920px` になると本文は `640px` で止まり、両側がそれぞれ `140px` に広がります。",
+      "バナーは 3 本すべてにまたがり、ページの端から反対側の端まで届きます。自動幅なので割り当てられたグリッド領域を使います。背景だけを伸ばすなら、バナーにも同じ列のテンプレートを設定して中央にテキストのラッパーを置きます。"
+    ],
+    "ko": [
+      "배너가 페이지 전체를 차지하게 만들기",
+      "배경이 페이지 전체로 뻗어야 한다면 좁은 본문 열 밖에도 배너가 들어갈 자리를 마련합니다. 이 그리드는 일반 콘텐츠를 가운데 트랙에 놓습니다. 너비가 `320px`이면 양쪽 트랙이 각각 `16px`입니다. `920px`에서는 본문이 `640px`에서 멈추고 양쪽이 각각 `140px`까지 커집니다.",
+      "배너는 세 트랙에 모두 걸쳐 페이지 한쪽 끝에서 반대쪽 끝까지 이어집니다. 너비는 자동이라 배정된 그리드 영역을 씁니다. 배경만 늘리려면 배너에도 같은 열 템플릿을 지정하고 텍스트를 감싼 요소를 가운데 트랙에 놓으세요."
+    ],
+    "th": [
+      "ให้แบนเนอร์พาดเต็มหน้าอย่างตั้งใจ",
+      "ถ้าออกแบบให้พื้นหลังพาดเต็มหน้า ให้แบนเนอร์มีพื้นที่นอกคอลัมน์เนื้อหาแคบ ๆ ด้วย กริดนี้วางเนื้อหาทั่วไปบนแทร็กกลาง ที่ความกว้าง `320px` แทร็กสองข้างกว้างข้างละ `16px` ที่ `920px` ทั้งสองข้างขยายเป็นข้างละ `140px` ขณะที่ข้อความหยุดที่ `640px`",
+      "แบนเนอร์ครอบทั้งสามแทร็กจากขอบหน้าด้านหนึ่งถึงอีกด้าน ความกว้างอัตโนมัติใช้พื้นที่กริดที่ได้รับ ถ้าต้องการยืดเฉพาะพื้นหลัง ให้ตั้งแม่แบบคอลัมน์เดียวกันบนแบนเนอร์แล้ววางตัวครอบข้อความบนแทร็กกลาง"
+    ],
+    "css": "body { margin: 0; }\n\nmain {\n  display: grid;\n  grid-template-columns: 1fr min(640px, 100% - 32px) 1fr;\n}\n\nmain > * {\n  grid-column: 2;\n  min-width: 0;\n}\n\nmain > .banner {\n  grid-column: 1 / -1;\n  background: lightblue;\n  color: midnightblue;\n}",
+    "html": "<main>\n  <p>A</p>\n  <aside class=\"banner\">B</aside>\n  <p>C</p>\n</main>"
+  },
+  {
+    "id": "locate-strip",
+    "en": [
+      "Find the overflow in a real page",
+      "Start at the left edge with horizontal scrolling reset. In a standards-mode document compare `document.documentElement.scrollWidth` with `document.documentElement.clientWidth`. A positive difference confirms the document has more horizontal scrolling area than the available width. Select the suspect banner and inspect its `getBoundingClientRect().right` relative to that available width.",
+      "Disable the width and measure again. If the banner now fits but the root still scrolls, check the next suspect. A translated decoration, long address or fixed-width image may be extending the document too. Check nested panels separately. An intentionally scrollable code sample can have a large scroll width while the page itself fits."
+    ],
+    "tw": [
+      "在實際頁面找出溢位來源",
+      "先把水平捲動位置移回最左側。在標準模式的文件中，比較 `document.documentElement.scrollWidth` 與 `document.documentElement.clientWidth`。前者較大，表示文件的水平捲動範圍超過可用寬度。選取可疑的橫幅，看看它的 `getBoundingClientRect().right` 與可用寬度相差多少。",
+      "停用寬度宣告再量一次。若橫幅已放得下，根元素仍能水平捲動，就繼續查下一個來源。平移過的裝飾、很長的網址或固定寬度圖片，也可能把文件撐寬。內層面板要分開檢查。刻意允許捲動的程式碼範例可以很寬，頁面本身仍然放得下。"
+    ],
+    "cn": [
+      "在实际页面找出溢出来源",
+      "先把水平滚动位置移回最左边。在标准模式的文档中，比较 `document.documentElement.scrollWidth` 和 `document.documentElement.clientWidth`。前者较大，说明文档的水平滚动范围超过可用宽度。选中可疑的横幅，看看它的 `getBoundingClientRect().right` 与可用宽度相差多少。",
+      "停用宽度声明再测一次。如果横幅已经能放下，根元素仍能水平滚动，就继续排查下一个来源。平移过的装饰、很长的网址或固定宽度图片也可能撑宽文档。内层面板要单独检查。有意允许滚动的代码示例可以很宽，页面本身仍然能放下。"
+    ],
+    "ja": [
+      "実際のページではみ出しを探す",
+      "横スクロールを左端に戻します。標準モードの文書で `document.documentElement.scrollWidth` と `document.documentElement.clientWidth` を比べます。前者が大きければ、文書の横スクロール領域が利用可能な幅を超えています。疑わしいバナーを選んで `getBoundingClientRect().right` と利用可能な幅を比べます。",
+      "幅の宣言を無効にして測り直します。バナーが収まってもルートで横スクロールできるなら次の候補を調べます。移動した装飾、長い URL、固定幅の画像も文書を広げることがあります。内側のパネルは別に調べます。意図的に横スクロールできるコード例はスクロール幅が広くても、ページには収まっている場合があります。"
+    ],
+    "ko": [
+      "실제 페이지에서 넘치는 요소 찾기",
+      "가로 스크롤을 맨 왼쪽으로 돌립니다. 표준 모드 문서에서 `document.documentElement.scrollWidth`와 `document.documentElement.clientWidth`를 비교하세요. 앞의 값이 더 크면 문서의 가로 스크롤 영역이 가용 너비를 넘습니다. 의심되는 배너를 선택하고 `getBoundingClientRect().right`가 가용 너비와 얼마나 다른지 봅니다.",
+      "너비 선언을 끄고 다시 측정합니다. 배너가 맞는데도 루트가 가로로 스크롤된다면 다음 후보를 살펴보세요. 이동시킨 장식이나 긴 주소, 고정 너비 이미지도 문서를 넓힐 수 있습니다. 중첩 패널은 별도로 확인합니다. 의도적으로 스크롤할 수 있는 코드 예제의 스크롤 너비가 커도 페이지 자체는 맞을 수 있습니다."
+    ],
+    "th": [
+      "ค้นหาต้นเหตุที่ล้นในหน้าจริง",
+      "เลื่อนแนวนอนกลับไปซ้ายสุดก่อน ในเอกสารโหมดมาตรฐานให้เทียบ `document.documentElement.scrollWidth` กับ `document.documentElement.clientWidth` ถ้าค่าแรกมากกว่า แสดงว่าพื้นที่เลื่อนแนวนอนของเอกสารกว้างเกินพื้นที่ใช้ได้ เลือกแบนเนอร์ที่สงสัยแล้วเทียบ `getBoundingClientRect().right` กับความกว้างที่ใช้ได้",
+      "ปิดการประกาศความกว้างแล้ววัดอีกครั้ง ถ้าแบนเนอร์พอดีแล้วแต่รากเอกสารยังเลื่อนแนวนอนได้ ให้ตรวจรายการถัดไป ของตกแต่งที่เลื่อนตำแหน่ง URL ยาวหรือภาพความกว้างคงที่ก็อาจทำให้เอกสารกว้างขึ้น ตรวจแผงที่ซ้อนอยู่แยกกัน ตัวอย่างโค้ดที่ตั้งใจให้เลื่อนได้อาจมีความกว้างสำหรับเลื่อนมากแต่ตัวหน้ายังพอดี"
+    ],
+    "source": "https://www.w3.org/TR/cssom-view/#dom-element-clientwidth"
+  },
+  {
+    "id": "desktop-gutter",
+    "en": [
+      "Why the problem can appear only on a long page",
+      "Make the page long enough to require vertical scrolling, then shorten it again. A classic scrollbar can reduce the root’s client width once it appears. With automatic overflow, viewport units generally assume no scrollbar. A `100vw` strip can therefore end beyond the available width even when it starts at zero. An overlay scrollbar occupies no layout space, so a second device may show no problem.",
+      "Avoid subtracting a constant scrollbar width. Platform settings vary, and a root that unconditionally reserves a gutter has special sizing rules. If the banner should follow the available column, size it to that column. Before clipping anything, tab to links near each edge and confirm the focus indicator remains visible."
+    ],
+    "tw": [
+      "為什麼長頁面才會出問題",
+      "把頁面拉長到需要垂直捲動，再把內容縮短。傳統捲軸出現後，根元素的可用寬度可能變小。自動處理溢位時，檢視區單位通常會按沒有捲軸的情況計算。所以即使從零開始，`100vw` 的藍條末端也可能超出可用寬度。覆蓋式捲軸不占排版空間，換一台裝置可能就看不到問題。",
+      "請避免直接扣掉固定的捲軸寬度。不同平台設定會有差異，根元素若無條件保留捲軸空間，也有專門的尺寸計算規則。若橫幅要跟隨可用欄寬，就以那一欄為準。裁切前先用 Tab 移到兩側邊緣附近的連結，確認焦點指示仍看得見。"
+    ],
+    "cn": [
+      "为什么只有长页面会出问题",
+      "把页面加长到需要垂直滚动，再缩短内容。传统滚动条出现后，根元素的可用宽度可能变小。自动处理溢出时，视口单位通常会按没有滚动条的情况计算。因此即使从零开始，`100vw` 蓝条的末端也可能超出可用宽度。覆盖式滚动条不占布局空间，换一台设备可能就看不到问题。",
+      "避免直接减去固定的滚动条宽度。不同平台设置会有差异，根元素如果无条件预留滚动条空间，也有专门的尺寸计算规则。如果横幅要跟随可用列宽，就以那一列为准。裁剪前先用 Tab 移到两侧边缘附近的链接，确认焦点指示仍然可见。"
+    ],
+    "ja": [
+      "長いページだけで発生する理由",
+      "縦スクロールが必要になるまでページを長くしてから短く戻します。従来型のスクロールバーが出るとルートの利用可能な幅が狭くなる場合があります。オーバーフローが自動ならビューポート単位は通常スクロールバーがない想定で計算されます。`100vw` の帯はゼロから始めても利用可能な幅を越えることがあります。重ねて表示するバーは場所を取らないので、別の端末では再現しないことがあります。",
+      "スクロールバーの幅を定数で引くのは避けます。環境設定で異なり、ルートが無条件に場所を確保する場合には専用のサイズ計算規則もあります。バナーを列に合わせるなら列幅を基準にします。切り取る前に両端近くのリンクに Tab で移動し、フォーカス表示が見えるか確認します。"
+    ],
+    "ko": [
+      "긴 페이지에서만 문제가 생기는 이유",
+      "세로 스크롤이 필요할 만큼 페이지를 늘렸다가 다시 줄이세요. 일반 스크롤바가 나타나면 루트의 가용 너비가 줄어들 수 있습니다. 오버플로가 자동이면 뷰포트 단위는 보통 스크롤바가 없다고 가정합니다. 그래서 `100vw` 막대는 0에서 시작해도 가용 너비를 넘을 수 있습니다. 오버레이 스크롤바는 레이아웃 공간을 차지하지 않아 다른 기기에서는 문제가 보이지 않을 수 있습니다.",
+      "고정된 스크롤바 너비를 빼지 마세요. 플랫폼 설정에 따라 달라지고 루트에 항상 여백을 확보하면 별도 크기 계산 규칙이 적용됩니다. 배너가 열을 따라야 한다면 열 너비를 기준으로 합니다. 잘라내기 전에 Tab으로 양 끝 근처의 링크로 이동해 초점 표시가 보이는지 확인합니다."
+    ],
+    "th": [
+      "ทำไมอาการอาจเกิดเฉพาะหน้ายาว",
+      "เพิ่มเนื้อหาจนต้องเลื่อนแนวตั้งแล้วลดลงอีกครั้ง แถบเลื่อนแบบดั้งเดิมอาจลดความกว้างที่ใช้ได้ของรากเมื่อปรากฏขึ้น เมื่อจัดการส่วนเกินแบบอัตโนมัติ หน่วยวิวพอร์ตมักคำนวณเสมือนว่าไม่มีแถบเลื่อน ดังนั้นแม้แถบ `100vw` เริ่มที่ศูนย์ก็อาจเลยพื้นที่ใช้ได้ แถบเลื่อนแบบซ้อนไม่ใช้พื้นที่จัดวาง อุปกรณ์อีกเครื่องจึงอาจไม่พบปัญหา",
+      "อย่าหักความกว้างแถบเลื่อนเป็นค่าคงที่ การตั้งค่าแต่ละแพลตฟอร์มต่างกัน และรากที่จองพื้นที่แถบเลื่อนเสมอก็มีกฎคำนวณขนาดเฉพาะ ถ้าต้องการให้แบนเนอร์พอดีคอลัมน์ให้ยึดความกว้างคอลัมน์ ก่อนตัดส่วนเกินให้กด Tab ไปยังลิงก์ใกล้ขอบทั้งสองด้านแล้วตรวจว่ายังเห็นตัวบ่งชี้โฟกัส"
+    ],
+    "source": "https://www.w3.org/TR/css-values-4/#viewport-variants"
+  }
+]

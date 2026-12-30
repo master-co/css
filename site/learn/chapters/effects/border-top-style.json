@@ -1,0 +1,128 @@
+[
+  {
+    "id": "split-the-width",
+    "keys": [
+      "none",
+      "double",
+      "solid",
+      "dashed"
+    ],
+    "en": [
+      "How much space do the two lines take?",
+      "Keep the 8px width declaration dormant. No top stroke or thickness is used, but the 8px top padding still separates the number from the edge.",
+      "Draw two strokes within a single 8px band. Eight does not divide evenly by three. The browser can allocate unequal pixel counts to the strokes and gap.",
+      "Fill the same 8px band. The total remains at the same height as with a double rule.",
+      "Break the band into segments. The available length and the thickness affect how many dashes fit. Try narrowing the 140px row."
+    ],
+    "tw": [
+      "雙線需要多少空間",
+      "暫時不使用已宣告的 8px 寬度。上方沒有線條，也不占厚度，但仍保留 8px 的頂端內距，讓數字與邊緣保持距離。",
+      "在同一段 8px 的厚度內畫出兩條線。八無法被三整除，瀏覽器可能會分配不同的像素數給兩條線和間隙。",
+      "填滿同樣的 8px 區域。總計數字的位置和使用雙線時相同。",
+      "將線條分段。可用長度和線條粗細會影響能放下的段數。試著把 140px 的列縮窄。"
+    ],
+    "cn": [
+      "双线需要多少空间",
+      "暂时不使用已声明的 8px 宽度。上方没有线条，也不占厚度，但仍保留 8px 的顶部内边距，让数字与边缘保持距离。",
+      "在同一段 8px 的厚度内画出两条线。八不能被三整除，浏览器可能给两条线和间隙分配不同的像素数。",
+      "填满同样的 8px 区域。合计数字的位置和使用双线时相同。",
+      "将线条分段。可用长度和线条粗细会影响能放下的段数。试着把 140px 的行缩窄。"
+    ],
+    "ja": [
+      "二重線が使う場所を調べる",
+      "指定した 8px の太さは一時的に使いません。上の線とその厚みは消えますが、上のパディング 8px は数字と端の間に残ります。",
+      "8px の帯の中に 2 本の線を引きます。8 は 3 で割り切れないので、線と隙間に割り当てられるピクセル数が異なる場合があります。",
+      "同じ 8px の帯を塗りつぶします。合計の位置は二重線のときと同じ高さです。",
+      "帯を短い線に分けます。収まる本数は使える長さと太さで変わります。幅 140px の行を狭めてみます。"
+    ],
+    "ko": [
+      "두 선이 차지하는 공간 확인하기",
+      "선언한 8px 너비를 잠시 쓰지 않습니다. 윗선과 두께가 사라져도 위 패딩 8px이 남아 숫자와 가장자리를 띄웁니다.",
+      "8px 띠 하나 안에 두 획을 그립니다. 8은 3으로 나누어떨어지지 않아서 브라우저가 두 획과 간격에 서로 다른 픽셀 수를 배분할 수 있습니다.",
+      "같은 8px 띠를 가득 채웁니다. 합계는 이중선일 때와 같은 높이에 있습니다.",
+      "띠를 짧은 선들로 나눕니다. 쓸 수 있는 길이와 두께에 따라 들어가는 선 개수가 달라집니다. 140px짜리 행을 좁혀 보세요."
+    ],
+    "th": [
+      "เส้นคู่ใช้พื้นที่เท่าไร",
+      "พักการใช้ความกว้าง 8px ที่ประกาศไว้ ไม่มีเส้นด้านบนและไม่กินพื้นที่ความหนา แต่ระยะห่างด้านในส่วนบน 8px ยังแยกตัวเลขออกจากขอบ",
+      "วาดสองเส้นในแถบเดียวหนา 8px เลขแปดหารสามไม่ลงตัว เบราว์เซอร์จึงอาจแบ่งจำนวนพิกเซลไม่เท่ากันให้เส้นและช่องว่าง",
+      "เติมสีเต็มแถบ 8px เดิม ยอดรวมยังอยู่ที่ระดับเดียวกับเมื่อใช้เส้นคู่",
+      "แบ่งแถบเป็นขีด จำนวนขีดที่วางได้ขึ้นกับความยาวที่มีและความหนา ลองลดความกว้างแถวจาก 140px"
+    ]
+  },
+  {
+    "id": "subtotal-or-total",
+    "en": [
+      "Distinguish a subtotal from a final sum",
+      "Give the top borders of the calculation rows the same thickness and color. Use a solid line for each subtotal and a double line for the final sum. Switch only `border-top-style` so the totals stay aligned. The `bt-double` class makes this isolated change.",
+      "If the double rule looks thinner after a refactor, look for `border-top: double`. That shorthand resets the width to medium. In the example the rule would lose 5px. Check the result in print preview at the intended page scale."
+    ],
+    "tw": [
+      "區分小計與總計",
+      "讓各列的上框線維持相同的粗細和顏色。小計用實線，總計用雙線。只切換 `border-top-style`，各個合計數字就會保持對齊。`bt-double` 類別只改這一項。",
+      "若重構後雙線變細，請找找是否寫了 `border-top: double`。這個簡寫會把寬度重設為中等粗細。套到範例上，框線會少掉 5px。請在預定的頁面縮放比例下查看列印預覽。"
+    ],
+    "cn": [
+      "区分小计和合计",
+      "让各行的上边框保持相同的粗细和颜色。小计用实线，合计用双线。只切换 `border-top-style`，各个合计数字就会保持对齐。`bt-double` 类只改这一项。",
+      "如果重构后双线变细，请检查是否写了 `border-top: double`。这个简写会把宽度重置为中等粗细。用在示例上，边框会少掉 5px。请按预定的页面缩放比例查看打印预览。"
+    ],
+    "ja": [
+      "小計と合計を区別する",
+      "計算結果の行では太さと色を共有します。小計には実線、最終結果には二重線を付けます。`border-top-style` だけを切り替えると結果の位置が揃います。`bt-double` クラスはこの変更だけを行います。",
+      "書き直して二重線が細くなったら `border-top: double` がないか探します。この一括指定は太さを中程度に戻します。例では線が 5px 細くなります。実際に使う印刷倍率でプレビューを確認します。"
+    ],
+    "ko": [
+      "소계와 최종 합계 구분하기",
+      "계산 결과 행의 위쪽 테두리를 같은 두께와 색상으로 맞추고 소계에는 실선, 최종 결과에는 이중선을 사용합니다. `border-top-style`만 전환하면 합계 위치가 유지됩니다. `bt-double` 클래스가 이 부분만 바꿉니다.",
+      "코드 정리 후 이중선이 얇아졌다면 `border-top: double`을 찾아보세요. 이 단축 속성은 너비를 중간 두께로 초기화합니다. 예제에서는 선이 5px 얇아집니다. 실제로 사용할 페이지 배율에서 인쇄 미리 보기도 확인하세요."
+    ],
+    "th": [
+      "แยกยอดย่อยกับยอดรวม",
+      "กำหนดเส้นขอบบนของทุกแถวที่แสดงผลคำนวณให้มีความหนาและสีเดียวกัน ใส่เส้นทึบให้ยอดย่อยและเส้นคู่ให้ผลรวมสุดท้าย เปลี่ยนเฉพาะ `border-top-style` เพื่อให้ยอดต่าง ๆ อยู่ในแนวเดิม คลาส `bt-double` เปลี่ยนเฉพาะส่วนนี้",
+      "ถ้าเส้นคู่ดูบางลงหลังปรับโค้ด ให้มองหา `border-top: double` แบบย่อนี้รีเซ็ตความกว้างเป็นขนาดกลาง ในตัวอย่างเส้นจะบางลง 5px ตรวจตัวอย่างก่อนพิมพ์ในระดับย่อขยายหน้าที่จะใช้จริง"
+    ]
+  },
+  {
+    "id": "when-the-total-shows-one-line",
+    "en": [
+      "Why does the total show a single line?",
+      "Inspect the cell containing 48. Its top style is `double`, but the bill shows one solid line. With `border-collapse: collapse`, the tax and total cells share an edge. The `8px` bottom border above wins over the `6px` top border below.",
+      "Reduce the bottom border to `6px`. At equal widths, `double` wins over `solid`. To let the total control the edge entirely, give the tax cells `border-bottom-style: none`. A value of `hidden` would suppress the shared edge for both rows.",
+      "To run the same test with Master CSS, remove only the top style declaration and put `bt-double` on both cells in `tfoot`. Keep the width and color in the stylesheet."
+    ],
+    "tw": [
+      "為什麼總計上方只有一條線？",
+      "檢查數字 48 所在的儲存格。上邊框樣式是 `double`，帳單上卻只有一條實線。使用 `border-collapse: collapse` 時，稅額與總計儲存格共用一條邊。上方的下邊框寬 `8px`，會優先於下方寬 `6px` 的上邊框。",
+      "把下邊框縮到 `6px`。兩邊等寬時，`double` 優先於 `solid`。若要讓總計列完全決定這條邊的樣式，可替稅額列的儲存格設定 `border-bottom-style: none`。若用 `hidden`，兩列共用的邊都會消失。",
+      "改用 Master CSS 測試時，只移除上邊框的樣式宣告，在 `tfoot` 的兩個儲存格上都加上 `bt-double`。寬度和顏色保留在樣式表中。"
+    ],
+    "cn": [
+      "为什么总计上方只有一条线？",
+      "检查数字 48 所在的单元格。上边框样式是 `double`，账单上却只有一条实线。使用 `border-collapse: collapse` 时，税额与总计单元格共用一条边。上方的下边框宽 `8px`，会优先于下方宽 `6px` 的上边框。",
+      "把下边框缩到 `6px`。两边等宽时，`double` 优先于 `solid`。若想让总计行完全决定这条边的样式，可以给税额行的单元格设置 `border-bottom-style: none`。如果用 `hidden`，两行共用的边就会消失。",
+      "改用 Master CSS 测试时，只移除上边框的样式声明，在 `tfoot` 的两个单元格上都加上 `bt-double`。宽度和颜色保留在样式表中。"
+    ],
+    "ja": [
+      "合計の上が 1 本の線になるのはなぜか",
+      "48 が入ったセルを調べます。上辺のスタイルは `double` ですが、明細には実線が 1 本だけ見えます。`border-collapse: collapse` では税額と合計のセルが境界線を共有します。税額の下辺は `8px` なので、合計の `6px` の上辺より優先されます。",
+      "下辺を `6px` に減らします。太さが同じなら `double` が `solid` より優先されます。境界線を合計行だけで決めたい場合は、税額行のセルに `border-bottom-style: none` を指定します。`hidden` にすると共有する境界線自体が消えます。",
+      "Master CSS で同じ比較をするには、上辺のスタイルの宣言だけを外し、`tfoot` 内の両方のセルに `bt-double` を付けます。太さと色はスタイルシートに残します。"
+    ],
+    "ko": [
+      "합계 위에 선이 하나만 보이는 이유",
+      "48이 적힌 셀을 검사합니다. 위쪽 테두리 스타일은 `double`인데 명세서에는 실선 하나만 보입니다. `border-collapse: collapse`를 쓰면 세액 셀과 합계 셀이 경계를 공유합니다. 세액 셀의 아래쪽 테두리가 `8px`이므로 합계 셀의 `6px` 위쪽 테두리보다 우선합니다.",
+      "아래쪽 테두리를 `6px`로 줄입니다. 두께가 같으면 `double`이 `solid`보다 우선합니다. 합계 행에서만 이 선을 정하려면 세액 행의 셀에 `border-bottom-style: none`을 지정합니다. `hidden`을 쓰면 두 행이 공유하는 선 자체가 사라집니다.",
+      "Master CSS로 같은 실험을 하려면 위쪽 테두리 스타일 선언만 지우고 `tfoot` 안의 두 셀에 모두 `bt-double`을 붙입니다. 두께와 색상은 스타일시트에 남겨 둡니다."
+    ],
+    "th": [
+      "ทำไมเหนือยอดรวมจึงเห็นเส้นเดียว",
+      "ตรวจเซลล์ที่มีเลข 48 รูปแบบเส้นขอบบนเป็น `double` แต่ในใบแจ้งยอดกลับเห็นเส้นทึบเส้นเดียว เมื่อใช้ `border-collapse: collapse` เซลล์ภาษีและยอดรวมจะใช้ขอบร่วมกัน เส้นขอบล่างของเซลล์ภาษีหนา `8px` จึงมีผลเหนือเส้นขอบบนของเซลล์ยอดรวมที่หนา `6px`",
+      "ลดความหนาเส้นขอบล่างเหลือ `6px` เมื่อหนาเท่ากัน `double` จะมีผลเหนือ `solid` หากต้องการให้แถวยอดรวมกำหนดเส้นนี้เพียงฝ่ายเดียว ให้ใช้ `border-bottom-style: none` ที่เซลล์ในแถวภาษี หากใช้ `hidden` เส้นที่ทั้งสองแถวใช้ร่วมกันจะหายไป",
+      "หากต้องการลองด้วย Master CSS ให้ลบเฉพาะการประกาศรูปแบบเส้นขอบบน แล้วใส่ `bt-double` ที่ทั้งสองเซลล์ใน `tfoot` คงความหนาและสีไว้ในสไตล์ชีต"
+    ],
+    "css": ".bill {\n  border-collapse: collapse;\n}\n.bill :is(th, td) {\n  padding: 8px 16px;\n}\n.bill tbody tr:last-child > * {\n  border-bottom: 8px solid #60768e;\n}\n.bill tfoot tr > * {\n  border-top-width: 6px;\n  border-top-style: double;\n  border-top-color: #153453;\n}",
+    "html": "<table class=\"bill\">\n  <tbody>\n    <tr><th scope=\"row\">Items</th><td>40</td></tr>\n    <tr><th scope=\"row\">Tax</th><td>8</td></tr>\n  </tbody>\n  <tfoot>\n    <tr><th scope=\"row\">Total</th><td>48</td></tr>\n  </tfoot>\n</table>",
+    "source": "https://www.w3.org/TR/CSS22/tables.html#border-conflict-resolution"
+  }
+]

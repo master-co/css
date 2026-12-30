@@ -1,0 +1,412 @@
+[
+  {
+    "id": "what-changes",
+    "en": [
+      "Separate the line from the box",
+      "In the preview, the parent’s content area is `200px` wide. A block with `width: auto`, zero horizontal margins and `6px` of padding on each side has `188px` left for text. The blue background reaches both edges even though the text is short.",
+      "Apply `w-fit` to the blue element. The label now takes the width of the three letters and their spaces, plus the same padding. Its exact size depends on the font. The parent still has its original width and the label is still a block. A following block starts on the next line. To let another label sit on the same line, choose a suitable layout for the group."
+    ],
+    "tw": [
+      "分清一行的寬度與盒子的寬度",
+      "預覽中，父元素的內容區寬 `200px`。若區塊使用 `width: auto`，水平外距為零，且兩側各有 `6px` 內距，就剩 `188px` 可放文字。即使文字很短，藍色背景也會延伸到兩邊。",
+      "在藍色元素上套用 `w-fit`。標籤現在只佔三個字母與空格的寬度，再加上原本的內距。確切尺寸取決於字型。父元素保持原寬，標籤也還是區塊。後面的區塊會另起一行。如果希望下一個標籤排在同一行，請為整組標籤選擇合適的排版方式。"
+    ],
+    "cn": [
+      "分清一行的宽度与盒子的宽度",
+      "预览中，父元素的内容区宽 `200px`。若块使用 `width: auto`，水平外边距为零，且两侧各有 `6px` 内边距，就剩 `188px` 可以放文字。即使文字很短，蓝色背景也会延伸到两边。",
+      "在蓝色元素上应用 `w-fit`。标签现在只占三个字母与空格的宽度，再加上原有的内边距。确切尺寸取决于字体。父元素保持原宽，标签也仍是块。后面的块会另起一行。如果希望下一个标签排在同一行，请为整组标签选择合适的布局。"
+    ],
+    "ja": [
+      "行の幅とボックスの幅を区別する",
+      "プレビューでは親の内容幅は `200px` です。ブロックが `width: auto`、左右のマージンがゼロで、パディングが片側 `6px` なら、文字に使える幅は `188px` です。文字が短くても青い背景は両端まで届きます。",
+      "青い要素に `w-fit` を付けます。ラベルの幅は 3 文字と空白の幅に元のパディングを加えたものになります。正確な値はフォント次第です。親の幅は変わらず、ラベルは引き続きブロックです。次のブロックは次の行から始まります。別のラベルも同じ行に並べたい場合は、グループ全体のレイアウトを選びます。"
+    ],
+    "ko": [
+      "줄 너비와 상자 너비 구분하기",
+      "미리보기에서 부모의 내용 영역은 `200px`입니다. 블록에 `width: auto`가 적용되고 가로 바깥 여백이 0이며 양쪽 안쪽 여백이 각각 `6px`이면 글자에 `188px`이 남습니다. 텍스트가 짧아도 파란 배경은 양끝까지 닿습니다.",
+      "파란 요소에 `w-fit`을 적용합니다. 레이블은 이제 세 글자와 공백 너비에 기존 안쪽 여백을 더한 만큼만 차지합니다. 정확한 크기는 글꼴에 따라 다릅니다. 부모 너비는 그대로이고 레이블도 여전히 블록입니다. 뒤따르는 블록은 다음 줄에서 시작합니다. 다른 레이블을 같은 줄에 놓으려면 그룹 전체에 맞는 레이아웃을 선택하세요."
+    ],
+    "th": [
+      "แยกความกว้างบรรทัดออกจากความกว้างกล่อง",
+      "ในตัวอย่าง พื้นที่เนื้อหาขององค์ประกอบแม่กว้าง `200px` บล็อกที่ใช้ `width: auto` มีระยะขอบนอกแนวนอนเป็นศูนย์และระยะขอบในด้านละ `6px` จะเหลือ `188px` สำหรับข้อความ พื้นหลังสีฟ้าจรดทั้งสองขอบแม้ข้อความสั้น",
+      "ใช้ `w-fit` ที่องค์ประกอบสีฟ้า ตอนนี้ป้ายกว้างเท่าตัวอักษรสามตัวพร้อมช่องว่างบวกระยะขอบในเดิม ขนาดที่แน่นอนขึ้นอยู่กับแบบอักษร องค์ประกอบแม่ยังกว้างเท่าเดิมและป้ายยังเป็นบล็อก บล็อกถัดไปจึงเริ่มบรรทัดใหม่ หากต้องการวางป้ายถัดไปในบรรทัดเดียวกัน ให้เลือกเค้าโครงที่เหมาะกับป้ายทั้งกลุ่ม"
+    ]
+  },
+  {
+    "id": "size-from-space-or-content",
+    "keys": [
+      "auto",
+      "96px",
+      "12rem",
+      "100%",
+      "min-content",
+      "max-content",
+      "fit-content"
+    ],
+    "en": [
+      "Choose a source for the width",
+      "Let the layout decide. A normal block, a float, an image and a flex item have different rules for an automatic width.",
+      "Give a thumbnail a fixed width in CSS pixels. Check that there is room for the thumbnail plus its spacing at high zoom.",
+      "Tie the size to the root font. This works well for controls sized to accommodate text, provided you also test translations.",
+      "Take the full reference width from the containing block. In a normal flow block, this reference is usually the parent’s content width.",
+      "Measure content using available soft wrap opportunities. For simple Latin text this often leaves room for just the longest word.",
+      "Measure the width needed without soft wrapping. A forced break can still produce separate lines.",
+      "Let short content use its natural width, longer content wrap to available space, and unbreakable content impose a lower bound."
+    ],
+    "tw": [
+      "選擇寬度的依據",
+      "交給排版方式決定。一般區塊、浮動元素、圖片與彈性項目的自動寬度各有不同規則。",
+      "以 CSS 像素固定縮圖寬度。請確認頁面放大後，剩餘空間仍能放下縮圖和周圍的間距。",
+      "依根元素字級設定尺寸。適合需要容納文字的控制項，仍要搭配各語系的翻譯測試。",
+      "使用包含塊提供的完整參考寬度。一般排版流程中的區塊通常以父元素的內容寬度為基準。",
+      "利用可自動換行的位置測量內容。簡單的拉丁文字通常只會留下最長單字需要的寬度。",
+      "測量不自動換行時需要的寬度。強制斷行仍可讓內容分成多行。",
+      "短內容使用自然寬度，較長的內容依可用空間換行，不能斷行的內容則形成下限。"
+    ],
+    "cn": [
+      "选择宽度的依据",
+      "交给布局方式决定。普通块、浮动元素、图片和弹性项目的自动宽度各有不同规则。",
+      "以 CSS 像素固定缩略图宽度。请确认页面放大后，剩余空间仍能放下缩略图和周围的间距。",
+      "根据根元素字号设置尺寸。适合需要容纳文字的控件，仍要结合不同语言的翻译测试。",
+      "使用包含块提供的完整参考宽度。普通布局流中的块通常以父元素的内容宽度为基准。",
+      "利用可以自动换行的位置测量内容。简单的拉丁文字通常只会留下最长单词需要的宽度。",
+      "测量不自动换行时需要的宽度。强制换行仍可将内容分成多行。",
+      "短内容使用自然宽度，较长内容根据可用空间换行，无法断行的内容则形成下限。"
+    ],
+    "ja": [
+      "幅を決める基準を選ぶ",
+      "レイアウトに任せます。通常のブロック、フロート、画像、フレックスアイテムでは自動幅を決める規則が異なります。",
+      "サムネイルを CSS ピクセルで固定します。拡大してもサムネイルとその間隔が収まるか確認します。",
+      "ルートの文字サイズに合わせます。文字を収めるコントロールに向いていますが、翻訳したラベルでも試します。",
+      "包含ブロックから基準の幅全体を取ります。通常フローのブロックなら多くの場合、親の内容幅が基準です。",
+      "折り返し可能な位置を使って内容を測ります。単純な欧文なら最長の単語が入る程度の幅になることが多いです。",
+      "自動で折り返さずに必要な幅を測ります。強制改行があれば行は分かれます。",
+      "短い内容は自然な幅を使い、長い内容は空きに合わせて折り返し、分割できない内容が下限を決めます。"
+    ],
+    "ko": [
+      "너비를 정할 기준 선택하기",
+      "레이아웃에 맡깁니다. 일반 블록, 플로트, 이미지, 플렉스 항목은 자동 너비를 정하는 규칙이 다릅니다.",
+      "미리 보기 이미지에 CSS 픽셀 단위로 고정 너비를 줍니다. 화면을 크게 확대해도 이미지와 주변 간격이 들어갈지 확인합니다.",
+      "루트 글꼴 크기에 맞춥니다. 텍스트를 담는 컨트롤에 적합하며 번역된 레이블로도 테스트합니다.",
+      "컨테이닝 블록이 제공하는 기준 너비 전체를 씁니다. 일반 흐름의 블록에서는 대개 부모의 내용 너비가 기준입니다.",
+      "자동 줄바꿈이 가능한 위치를 이용해 내용을 측정합니다. 간단한 라틴 문자 텍스트는 보통 가장 긴 단어가 들어갈 정도의 너비가 됩니다.",
+      "자동 줄바꿈 없이 필요한 너비를 측정합니다. 강제 줄바꿈이 있으면 줄이 나뉠 수 있습니다.",
+      "짧은 내용은 자연스러운 너비를 쓰고 긴 내용은 주어진 공간에 맞춰 줄을 바꾸며 끊을 수 없는 내용이 하한을 정합니다."
+    ],
+    "th": [
+      "เลือกที่มาของความกว้าง",
+      "ให้เค้าโครงตัดสิน บล็อกทั่วไป องค์ประกอบลอย ภาพ และรายการเฟล็กซ์มีกฎหาความกว้างอัตโนมัติต่างกัน",
+      "กำหนดความกว้างคงที่ให้ภาพขนาดย่อเป็นพิกเซล CSS ตรวจว่าเมื่อซูมมาก ๆ ยังมีที่พอสำหรับภาพและระยะห่างรอบภาพ",
+      "ผูกขนาดกับขนาดตัวอักษรขององค์ประกอบราก เหมาะกับตัวควบคุมที่ต้องมีที่ให้ข้อความ และควรทดสอบกับคำแปลด้วย",
+      "ใช้ความกว้างอ้างอิงทั้งหมดจากบล็อกอ้างอิง สำหรับบล็อกในโฟลว์ปกติ มักเป็นความกว้างเนื้อหาขององค์ประกอบแม่",
+      "วัดเนื้อหาโดยใช้จุดที่ตัดบรรทัดอัตโนมัติได้ สำหรับข้อความอักษรละตินทั่วไป มักเหลือที่พอสำหรับคำที่ยาวที่สุด",
+      "วัดความกว้างที่ต้องใช้เมื่อไม่ตัดบรรทัดอัตโนมัติ การบังคับขึ้นบรรทัดใหม่ยังทำให้เกิดหลายบรรทัดได้",
+      "ให้เนื้อหาสั้นใช้ความกว้างตามธรรมชาติ เนื้อหายาวตัดบรรทัดตามพื้นที่ และให้ส่วนที่แบ่งไม่ได้กำหนดขอบเขตล่าง"
+    ],
+    "source": "https://www.w3.org/TR/css-sizing-3/#width-height-keywords"
+  },
+  {
+    "id": "fit-content-in-three-frames",
+    "en": [
+      "Try the same label in three frames",
+      "Use the words `FAST TICKET` in a monospace font. Here one `ch` approximates one character cell. At `14ch` the label needs just `11ch`. That is its unwrapped width, including the space. At `9ch` the label fills the frame and breaks at the space. Its background now covers two lines.",
+      "Reduce the frame to `4ch`. The second word still needs `6ch`, so the label itself overflows. This shows both bounds on `fit-content`. It can expand as far as the unwrapped size and contract as far as the minimum content size.",
+      "Replace the ticket’s width declaration with the Master CSS class `w-min`, then `w-max`, to inspect those two bounds. Switch back to `w-min` and add `overflow-wrap: anywhere`. With breaks allowed inside each word, the minimum falls from `6ch` to about `1ch`. The same test with proportional type gives different measurements because the letters no longer match the zero glyph’s advance."
+    ],
+    "tw": [
+      "在三種寬度中測試同一個標籤",
+      "用等寬字型顯示 `FAST TICKET`。這裡的 `ch` 約等於一個字元的寬度。外框寬 `14ch` 時，標籤只需要 `11ch`，也就是連同空格在內不換行的寬度。改為 `9ch`，標籤會填滿外框並在空格處換行，背景現在會覆蓋兩行。",
+      "再把外框縮到 `4ch`。第二個單字仍需要 `6ch`，所以標籤本身會溢出。這就能看出 `fit-content` 的上下限。最寬可以到不換行時的尺寸，最窄可以縮到內容的最小尺寸。",
+      "移除票券的寬度宣告，依次改用 Master CSS 類別 `w-min` 和 `w-max` 觀察兩個界限。換回 `w-min`，再加上 `overflow-wrap: anywhere`。單字內也能斷行時，下限會從 `6ch` 降到約 `1ch`。換成比例字型做相同測試，因為字母的前進量與數字零的字寬不同，量到的結果也會不同。"
+    ],
+    "cn": [
+      "在三种宽度中测试同一个标签",
+      "用等宽字体显示 `FAST TICKET`。这里的 `ch` 约等于一个字符的宽度。外框宽 `14ch` 时，标签只需要 `11ch`，也就是包括空格在内不换行的宽度。改为 `9ch`，标签会填满外框并在空格处换行，背景现在会覆盖两行。",
+      "再把外框缩到 `4ch`。第二个单词仍需要 `6ch`，所以标签本身会溢出。这样就能看出 `fit-content` 的上下限。最宽可以到不换行时的尺寸，最窄可以缩到内容的最小尺寸。",
+      "移除票券的宽度声明，依次改用 Master CSS 类 `w-min` 和 `w-max` 观察两个界限。换回 `w-min`，再加上 `overflow-wrap: anywhere`。单词内部也能断行时，下限会从 `6ch` 降到约 `1ch`。换成比例字体做相同测试，因为字母的前进量与数字零的字宽不同，测到的结果也会不同。"
+    ],
+    "ja": [
+      "3 種類の枠で同じラベルを試す",
+      "等幅フォントで `FAST TICKET` と表示します。ここでの `ch` はほぼ 1 文字分です。枠が `14ch` なら、ラベルに必要な幅は空白を含めて折り返さない場合の `11ch` だけです。枠を `9ch` にするとラベルは枠を埋めて空白で折り返し、背景は 2 行分になります。",
+      "枠を `4ch` に縮めます。後半の単語には `6ch` 必要なので、ラベル自体がはみ出します。これで `fit-content` の上限と下限が分かります。折り返さない幅まで広がり、内容の最小サイズまで縮みます。",
+      "チケットの幅指定を外し、Master CSS のクラス `w-min` と `w-max` を順に使って両端の値を確認します。`w-min` に戻して `overflow-wrap: anywhere` を加えます。単語の途中でも折り返せるため、下限は `6ch` から約 `1ch` になります。プロポーショナルフォントでは文字の送り幅が数字のゼロとは異なるため、同じテストでも測定値が変わります。"
+    ],
+    "ko": [
+      "세 가지 틀에서 같은 레이블 시험하기",
+      "고정폭 글꼴로 `FAST TICKET`을 표시합니다. 여기서 `ch`는 한 글자 칸에 가깝습니다. 틀이 `14ch`라면 레이블은 공백을 포함해 줄바꿈 없이 `11ch`만 필요합니다. 틀을 `9ch`로 바꾸면 레이블이 틀을 채우고 공백에서 줄을 바꿔 배경이 두 줄을 덮습니다.",
+      "틀을 `4ch`로 줄입니다. 두 번째 단어에는 여전히 `6ch`가 필요해 레이블 자체가 넘칩니다. 여기서 `fit-content`의 상한과 하한이 드러납니다. 줄바꿈 없는 크기까지 늘어날 수 있고 내용의 최소 크기까지 줄어들 수 있습니다.",
+      "티켓의 너비 선언을 지우고 Master CSS 클래스 `w-min`과 `w-max`를 차례로 써서 두 한계를 확인합니다. `w-min`으로 돌아가 `overflow-wrap: anywhere`를 추가하세요. 단어 중간에서도 줄바꿈할 수 있어 하한이 `6ch`에서 약 `1ch`로 줄어듭니다. 가변폭 글꼴에서는 글자별 전진 폭이 숫자 0과 달라 같은 테스트에서도 측정값이 바뀝니다."
+    ],
+    "th": [
+      "ลองป้ายเดียวกันในกรอบสามขนาด",
+      "แสดง `FAST TICKET` ด้วยแบบอักษรความกว้างคงที่ ในที่นี้ `ch` ใกล้เคียงกับความกว้างหนึ่งช่องตัวอักษร เมื่อกรอบกว้าง `14ch` ป้ายจะใช้เพียง `11ch` ซึ่งเป็นความกว้างรวมช่องว่างเมื่อไม่ตัดบรรทัด เมื่อกรอบกว้าง `9ch` ป้ายจะเต็มกรอบและตัดบรรทัดที่ช่องว่าง พื้นหลังจึงครอบคลุมสองบรรทัด",
+      "ลดความกว้างกรอบเหลือ `4ch` คำที่สองยังต้องใช้ `6ch` ตัวป้ายจึงล้น เห็นได้ว่า `fit-content` มีทั้งขอบเขตบนและล่าง โดยขยายได้ถึงขนาดเมื่อไม่ตัดบรรทัด และหดได้ถึงขนาดเนื้อหาขั้นต่ำ",
+      "ลบการประกาศความกว้างของตั๋วแล้วลองใช้คลาส Master CSS `w-min` และ `w-max` ทีละคลาสเพื่อดูขอบเขตทั้งสอง เปลี่ยนกลับเป็น `w-min` แล้วเพิ่ม `overflow-wrap: anywhere` เมื่อตัดบรรทัดกลางคำได้ ขอบเขตล่างจะลดจาก `6ch` เหลือประมาณ `1ch` หากเปลี่ยนเป็นแบบอักษรความกว้างตามสัดส่วนจะได้ค่าต่างกัน เพราะความกว้างที่ตัวอักษรใช้ไม่เท่ากับของเลขศูนย์"
+    ],
+    "css": ".frame {\n  font: 16px/24px monospace;\n  width: 9ch;\n  outline: 1px dashed;\n}\n.ticket {\n  display: block;\n  width: fit-content;\n  background: #c8deff;\n  color: #173659;\n}",
+    "html": "<div class=\"frame\" lang=\"en\">\n  <span class=\"ticket\">FAST TICKET</span>\n</div>",
+    "classes": "w-min w-max",
+    "source": "https://www.w3.org/TR/css-sizing-3/#fit-content-size"
+  },
+  {
+    "id": "auto-versus-full",
+    "en": [
+      "Why full width can spill out",
+      "Compare two ordinary blocks in a `240px` parent. Give each block `12px` of margin, `16px` of padding and a `2px` border on both sides. Leave the first width automatic. Subtracting the margins, padding and borders leaves `180px` for content and a `216px` border box.",
+      "On the second block, set `width: 100%`. With `box-sizing: content-box`, the content itself now takes `240px`. The border box is `276px` wide. Even switching to `border-box` still leaves a starting margin pushing the whole `240px` box toward the far edge.",
+      "Use `w-auto` when normal flow should account for outside spacing. Reserve `w-full box-border` for a component intended to fill a slot with its border, with any necessary outer spacing supplied by the container."
+    ],
+    "tw": [
+      "為什麼滿寬可能會超出邊界？",
+      "在寬 `240px` 的父元素中比較兩個一般區塊。每個區塊左右兩側各有 `12px` 外距、`16px` 內距和 `2px` 邊框。第一個區塊維持自動寬度。扣除外距、內距和邊框後，內容剩下 `180px`，邊框盒寬 `216px`。",
+      "第二個區塊設定 `width: 100%`。當 `box-sizing: content-box` 生效時，光是內容就佔 `240px`，邊框盒寬 `276px`。即使改為 `border-box`，起始側的外距仍會把整個 `240px` 的盒子推向另一端。",
+      "一般排版流程需要把外部間距算進去時，可以用 `w-auto`。若元件要連同邊框填滿空位，且由容器提供外部間距，則適合用 `w-full box-border`。"
+    ],
+    "cn": [
+      "为什么满宽可能会越界？",
+      "在宽 `240px` 的父元素中比较两个普通块。每个块左右两侧各有 `12px` 外边距、`16px` 内边距和 `2px` 边框。第一个块保持自动宽度。扣除外边距、内边距和边框后，内容剩下 `180px`，边框盒宽 `216px`。",
+      "第二个块设置 `width: 100%`。当 `box-sizing: content-box` 生效时，光是内容就占 `240px`，边框盒宽 `276px`。即使改为 `border-box`，起始侧的外边距仍会把整个 `240px` 的盒子推向另一端。",
+      "普通布局流需要将外部间距算进去时，可以用 `w-auto`。若组件要连同边框填满空位，且由容器提供外部间距，则适合用 `w-full box-border`。"
+    ],
+    "ja": [
+      "全幅ではみ出す理由",
+      "幅 `240px` の親の中で通常のブロック 2 つを比べます。それぞれ左右にマージン `12px`、パディング `16px`、境界線 `2px` を付けます。最初のブロックは自動幅のままです。マージン、パディング、境界線を引くと、内容幅が `180px`、境界ボックスの幅が `216px` になります。",
+      "2 つ目に `width: 100%` を指定します。`box-sizing: content-box` なら内容だけで `240px` を取り、境界ボックスは `276px` です。`border-box` に変えても始端のマージンが幅 `240px` のボックス全体を終端側へ押します。",
+      "通常フローで外側の余白まで考慮するなら `w-auto` を使います。境界線まで含めて枠を埋め、外側の間隔はコンテナーで確保する部品には `w-full box-border` が向きます。"
+    ],
+    "ko": [
+      "전체 너비가 넘칠 수 있는 이유",
+      "너비 `240px`인 부모 안에서 일반 블록 두 개를 비교합니다. 각 블록 양쪽에 바깥 여백 `12px`, 안쪽 여백 `16px`, 테두리 `2px`을 줍니다. 첫 블록의 너비는 자동으로 둡니다. 바깥 여백, 안쪽 여백, 테두리를 빼면 내용에 `180px`이 남고 테두리 상자는 `216px`입니다.",
+      "두 번째 블록에 `width: 100%`를 지정합니다. `box-sizing: content-box`를 적용하면 내용만으로 `240px`을 차지하고 테두리 상자는 `276px`로 늘어납니다. `border-box`로 바꿔도 시작 쪽 바깥 여백이 `240px` 상자 전체를 반대쪽으로 밀어냅니다.",
+      "일반 흐름에서 바깥 간격을 고려해야 한다면 `w-auto`를 씁니다. 테두리까지 포함해 자리를 채우고 바깥 간격은 컨테이너에서 주는 컴포넌트라면 `w-full box-border`가 적합합니다."
+    ],
+    "th": [
+      "ทำไมใช้ความกว้างเต็มแล้วยังล้น",
+      "เปรียบเทียบบล็อกทั่วไปสองบล็อกในองค์ประกอบแม่กว้าง `240px` กำหนดระยะขอบนอก `12px` ระยะขอบใน `16px` และเส้นขอบ `2px` ที่ทั้งสองด้านของแต่ละบล็อก ปล่อยความกว้างบล็อกแรกเป็นอัตโนมัติ เมื่อหักระยะขอบนอก ระยะขอบใน และเส้นขอบ จะเหลือ `180px` สำหรับเนื้อหาและได้กล่องถึงเส้นขอบกว้าง `216px`",
+      "กำหนด `width: 100%` ที่บล็อกที่สอง เมื่อตั้ง `box-sizing: content-box` เฉพาะเนื้อหาก็ใช้ `240px` แล้ว กล่องถึงเส้นขอบจึงกว้าง `276px` แม้เปลี่ยนเป็น `border-box` ระยะขอบนอกด้านเริ่มก็ยังดันกล่อง `240px` ทั้งกล่องไปทางขอบอีกด้าน",
+      "ใช้ `w-auto` เมื่อให้โฟลว์ปกติคำนึงถึงระยะภายนอก ส่วน `w-full box-border` เหมาะกับคอมโพเนนต์ที่ต้องเติมพื้นที่จนถึงเส้นขอบและให้คอนเทนเนอร์จัดระยะภายนอก"
+    ],
+    "classes": "w-auto w-full box-border",
+    "source": "https://www.w3.org/TR/CSS22/visudet.html#blockwidth"
+  },
+  {
+    "id": "half-of-which-box",
+    "en": [
+      "Half of which box?",
+      "Two siblings can both request `50%` and end up with different widths. This panel has a `300px` content area, `30px` of padding on each side and a `3px` border. The first child participates in normal block flow. Half of the content width gives it `150px`.",
+      "The second child uses absolute positioning, and the panel’s `position: relative` establishes its containing block. In this example the reference runs to the panel’s padding edges. Half of `360px` gives the note `180px`. Neither child includes the panel’s border in its calculation.",
+      "Disable positioning on the note. Both widths now match. Check the relevant containing block whenever a percentage changes after moving a badge to a corner."
+    ],
+    "tw": [
+      "究竟是哪個盒子的一半？",
+      "兩個兄弟元素都指定 `50%`，最後的寬度卻可能不同。這個面板的內容區寬 `300px`，兩側各有 `30px` 內距和 `3px` 邊框。第一個子元素參與一般區塊排版，因此取內容寬度的一半，得到 `150px`。",
+      "第二個子元素採用絕對定位。面板上的 `position: relative` 為它建立包含塊。在這個例子中，參考範圍延伸到面板內距的外緣。註記取 `360px` 的一半，得到 `180px`。兩個子元素都不會把面板邊框算進去。",
+      "停用註記的定位，兩個寬度就會相同。若把徽章移到角落後百分比算出的尺寸變了，請檢查它的包含塊。"
+    ],
+    "cn": [
+      "究竟是哪个盒子的一半？",
+      "两个兄弟元素都指定 `50%`，最终宽度却可能不同。这个面板的内容区宽 `300px`，两侧各有 `30px` 内边距和 `3px` 边框。第一个子元素参与普通块布局，因此取内容宽度的一半，得到 `150px`。",
+      "第二个子元素采用绝对定位。面板上的 `position: relative` 为它创建包含块。在这个示例中，参考范围延伸到面板内边距的外缘。注释取 `360px` 的一半，得到 `180px`。两个子元素都不会将面板边框算进去。",
+      "停用注释的定位，两个宽度就会相同。若把徽标移到角落后百分比算出的尺寸变了，请检查它的包含块。"
+    ],
+    "ja": [
+      "どのボックスの半分か",
+      "兄弟要素がどちらも `50%` を指定しても幅が異なることがあります。このパネルの内容幅は `300px`、左右のパディングは各 `30px`、境界線は `3px` です。最初の子は通常のブロックフローに参加し、内容幅の半分の `150px` になります。",
+      "次の子は絶対配置で、パネルの `position: relative` によって包含ブロックが作られます。この例での基準はパネルのパディングの外端までです。注釈の幅は `360px` の半分の `180px` です。どちらもパネルの境界線は含めません。",
+      "注釈の配置指定を無効にすると幅がそろいます。バッジを隅に移したらパーセント指定の結果が変わった場合は、どこが包含ブロックなのか確かめます。"
+    ],
+    "ko": [
+      "어느 상자의 절반일까?",
+      "형제 요소가 모두 `50%`를 지정해도 너비가 다를 수 있습니다. 패널의 내용 영역은 `300px`이며 양쪽에 각각 안쪽 여백 `30px`과 테두리 `3px`이 있습니다. 첫 자식은 일반 블록 흐름에 참여하므로 내용 너비의 절반인 `150px`이 됩니다.",
+      "둘째 자식은 절대 위치를 사용하고 패널의 `position: relative`가 컨테이닝 블록을 만듭니다. 이 예제의 기준은 패널 안쪽 여백의 바깥 경계까지입니다. 주석의 너비는 `360px`의 절반인 `180px`입니다. 어느 쪽도 패널의 테두리는 계산에 포함하지 않습니다.",
+      "주석의 위치 지정을 끄면 두 너비가 같아집니다. 배지를 모서리로 옮긴 뒤 백분율로 계산한 크기가 바뀌면 컨테이닝 블록을 확인하세요."
+    ],
+    "th": [
+      "ครึ่งหนึ่งของกล่องไหน",
+      "องค์ประกอบที่มีแม่เดียวกันอาจกำหนด `50%` ทั้งคู่แต่ได้ความกว้างต่างกัน แผงนี้มีพื้นที่เนื้อหากว้าง `300px` ระยะขอบในด้านละ `30px` และเส้นขอบหนา `3px` ลูกตัวแรกอยู่ในโฟลว์บล็อกปกติ จึงได้ครึ่งหนึ่งของความกว้างเนื้อหาคือ `150px`",
+      "ลูกตัวที่สองใช้ตำแหน่งสัมบูรณ์ โดย `position: relative` ที่แผงสร้างบล็อกอ้างอิงให้ ในตัวอย่างนี้วัดไปถึงขอบนอกของระยะขอบในของแผง หมายเหตุจึงได้ครึ่งหนึ่งของ `360px` คือ `180px` ทั้งสองตัวไม่รวมเส้นขอบของแผงในการคำนวณ",
+      "ปิดการกำหนดตำแหน่งที่หมายเหตุ ความกว้างจะเท่ากัน หากย้ายป้ายไปที่มุมแล้วขนาดที่คำนวณจากเปอร์เซ็นต์เปลี่ยน ให้ตรวจบล็อกอ้างอิงของป้ายนั้น"
+    ],
+    "css": ".panel {\n  position: relative;\n  box-sizing: content-box;\n  width: 300px;\n  padding: 30px;\n  border: 3px solid;\n}\n.panel > div { width: 50%; }\n.note {\n  position: absolute;\n  left: 0;\n  bottom: 0;\n}",
+    "html": "<div class=\"panel\">\n  <div>Flow</div>\n  <div class=\"note\">Note</div>\n</div>",
+    "source": "https://www.w3.org/TR/CSS22/visudet.html#containing-block-details"
+  },
+  {
+    "id": "apply-the-bounds",
+    "en": [
+      "Try a preferred width between two limits",
+      "Give an ordinary panel `width: 75%`, `min-width: 240px` and `max-width: 360px`. When its parent is `400px` wide, the preferred size of `300px` fits inside both limits. Now resize the parent to `600px`. Three quarters would give `450px`, so the maximum takes effect.",
+      "At a parent width of `300px`, the preferred size drops to `225px` and the minimum takes over. Below `240px` the panel can overflow. A larger minimum also wins over a conflicting maximum. Adding `max-width: 100%` alone cannot fix that conflict.",
+      "For a reading panel that may use the entire line on small screens, try the simpler rule below. Shrink the window to check the text and the outer gutters together."
+    ],
+    "tw": [
+      "測試上下限之間的偏好寬度",
+      "替一般面板設定 `width: 75%`、`min-width: 240px` 和 `max-width: 360px`。父元素寬 `400px` 時，偏好尺寸為 `300px`，落在兩個界限之間。把父元素放大到 `600px`，四分之三是 `450px`，這時上限就會生效。",
+      "父元素寬 `300px` 時，偏好尺寸降為 `225px`，改由下限決定寬度。父元素窄於 `240px` 時，面板可能會溢出。當上下限衝突，較大的最小寬度也會優先。只加上 `max-width: 100%` 無法解決這個衝突。",
+      "若閱讀面板在小螢幕上可以佔滿整行，可試試以下較簡單的規則。縮窄頁面，同時檢查文字與兩側留白。"
+    ],
+    "cn": [
+      "测试上下限之间的首选宽度",
+      "给普通面板设置 `width: 75%`、`min-width: 240px` 和 `max-width: 360px`。父元素宽 `400px` 时，首选尺寸为 `300px`，落在两个界限之间。把父元素放大到 `600px`，四分之三是 `450px`，这时上限就会生效。",
+      "父元素宽 `300px` 时，首选尺寸降为 `225px`，改由下限决定宽度。父元素窄于 `240px` 时，面板可能会溢出。当上下限冲突，较大的最小宽度也会优先。只加上 `max-width: 100%` 无法解决这个冲突。",
+      "若阅读面板在小屏幕上可以占满整行，可试试以下较简单的规则。缩窄浏览器窗口，同时检查文字与两侧留白。"
+    ],
+    "ja": [
+      "上下限の間で推奨幅を試す",
+      "通常のパネルに `width: 75%`、`min-width: 240px`、`max-width: 360px` を指定します。親の幅が `400px` なら推奨幅は `300px` で上下限の間です。親を `600px` に広げると、4 分の 3 は `450px` なので上限が効きます。",
+      "親が `300px` になると推奨幅は `225px` に下がり、下限が適用されます。親が `240px` より狭いとパネルがはみ出しかねません。上下限が矛盾しても大きい最小幅が優先します。`max-width: 100%` だけを足しても解決しません。",
+      "小さい画面で行いっぱいに広げてよい閲覧用のパネルには、次の簡単な規則を試します。ウィンドウを狭めて文字と両端の余白を一緒に確認します。"
+    ],
+    "ko": [
+      "두 한계 사이에서 선호 너비 시험하기",
+      "일반 패널에 `width: 75%`, `min-width: 240px`, `max-width: 360px`을 지정합니다. 부모 너비가 `400px`이면 선호 크기가 `300px`로 두 한계 사이에 들어갑니다. 부모를 `600px`로 넓히면 4분의 3이 `450px`이어서 상한이 적용됩니다.",
+      "부모가 `300px`이면 선호 크기가 `225px`로 떨어져 하한이 적용됩니다. 부모가 `240px`보다 좁으면 패널이 넘칠 수 있습니다. 두 한계가 충돌할 때도 더 큰 최소 너비가 우선합니다. `max-width: 100%`만 추가해서는 이 문제가 풀리지 않습니다.",
+      "작은 화면에서 한 줄을 모두 써도 되는 읽기 패널이라면 다음과 같이 더 간단한 규칙을 시도해 보세요. 창을 좁혀 텍스트와 양쪽 여백을 함께 확인합니다."
+    ],
+    "th": [
+      "ลองความกว้างที่ต้องการระหว่างขอบเขตสองด้าน",
+      "กำหนด `width: 75%`, `min-width: 240px` และ `max-width: 360px` ให้แผงทั่วไป เมื่อองค์ประกอบแม่กว้าง `400px` ขนาดที่ต้องการคือ `300px` ซึ่งอยู่ระหว่างขอบเขตทั้งสอง ลองขยายองค์ประกอบแม่เป็น `600px` สามในสี่จะได้ `450px` จึงใช้ค่าสูงสุด",
+      "เมื่อองค์ประกอบแม่กว้าง `300px` ขนาดที่ต้องการลดเหลือ `225px` จึงใช้ค่าต่ำสุด ถ้าแคบกว่า `240px` แผงอาจล้น เมื่อขอบเขตขัดกัน ค่าต่ำสุดที่มากกว่าก็มีผลเหนือค่าสูงสุด การเพิ่มเพียง `max-width: 100%` จึงแก้ปัญหานี้ไม่ได้",
+      "สำหรับแผงอ่านที่ใช้ความกว้างเต็มบรรทัดบนจอเล็กได้ ลองกฎที่เรียบง่ายกว่านี้ ย่อหน้าต่างเพื่อตรวจข้อความและพื้นที่เว้นด้านข้างพร้อมกัน"
+    ],
+    "css": ".reader {\n  box-sizing: border-box;\n  width: min(100%, 360px);\n  margin-inline: auto;\n  padding-inline: 1rem;\n}"
+  },
+  {
+    "id": "line-or-block",
+    "en": [
+      "Why a span ignores the declared width",
+      "A non-replaced inline box, such as an ordinary span in a sentence, is sized from its text. A declaration like `width: 8rem` can appear in the style panel without making it occupy a fixed slot. An inline image is a different case. It is a replaced element and can take a width.",
+      "For a code that should align with other codes while staying in the line of text, give the span `display: inline-block`. It becomes one unit when the surrounding line wraps. Check its baseline and try a narrow screen. A fixed unit wider than the available line can still stick out."
+    ],
+    "tw": [
+      "為什麼 span 不照指定寬度顯示？",
+      "句子中一般的 span 屬於行內非替換元素，盒子寬度取決於文字。樣式面板雖然可能列出 `width: 8rem`，它卻不會因此佔用固定的空間。行內圖片的情況不同。圖片屬於替換元素，可以指定寬度。",
+      "若代碼要與其他代碼對齊，又要留在文字行內，可以在 span 上指定 `display: inline-block`。周圍文字換行時，這個盒子會整個一起移動。請檢查它的基線，並在窄螢幕上測試。如果固定寬度超過一行可用的空間，仍可能溢出。"
+    ],
+    "cn": [
+      "为什么 span 不按指定宽度显示？",
+      "句子中普通的 span 属于行内非替换元素，盒子宽度取决于文字。样式面板虽然可能列出 `width: 8rem`，它却不会因此占用固定的空间。行内图片的情况不同。图片属于替换元素，可以指定宽度。",
+      "若编号要与其他编号对齐，又要留在文字行内，可以在 span 上指定 `display: inline-block`。周围文字换行时，这个盒子会整体移动。请检查它的基线，并在窄屏幕上测试。如果固定宽度超过一行可用的空间，仍可能溢出。"
+    ],
+    "ja": [
+      "span に指定した幅が効かない理由",
+      "文中の通常の span のような非置換インラインボックスは、文字に応じて幅が決まります。スタイル欄に `width: 8rem` が表示されても、それだけでは固定幅の場所を取りません。行内の画像は置換要素なので幅を指定できます。",
+      "文中のコードを他のコードとそろえるなら、span に `display: inline-block` を指定します。周りの文章が折り返すときは 1 つの単位として扱われます。ベースラインと狭い画面での表示を確認します。固定幅の単位が行幅より広いとはみ出すことがあります。"
+    ],
+    "ko": [
+      "span에 지정한 너비가 적용되지 않는 이유",
+      "문장 안의 일반 span처럼 대체되지 않는 인라인 상자는 텍스트에 따라 너비가 정해집니다. 스타일 패널에 `width: 8rem`이 보여도 고정된 공간을 차지하지 않습니다. 인라인 이미지는 대체 요소이므로 너비를 지정할 수 있습니다.",
+      "코드를 텍스트 줄에 유지하면서 다른 코드와 맞추려면 span에 `display: inline-block`을 지정합니다. 주변 텍스트가 줄바꿈될 때 하나의 단위로 움직입니다. 기준선을 확인하고 좁은 화면에서도 시험해 보세요. 고정 단위가 한 줄의 가용 너비보다 넓으면 여전히 넘칠 수 있습니다."
+    ],
+    "th": [
+      "ทำไม span จึงไม่ใช้ความกว้างที่กำหนด",
+      "กล่องอินไลน์ขององค์ประกอบที่ไม่ถูกแทนที่ เช่น span ทั่วไปในประโยค จะกว้างตามข้อความ แม้เห็น `width: 8rem` ในแผงสไตล์ก็ไม่ได้ทำให้กล่องจองพื้นที่กว้างคงที่ ส่วนภาพอินไลน์เป็นองค์ประกอบที่ถูกแทนที่ จึงกำหนดความกว้างได้",
+      "หากต้องการจัดรหัสให้ตรงกับรหัสอื่นโดยยังอยู่ในบรรทัดข้อความ ให้กำหนด `display: inline-block` ที่ span เมื่อข้อความรอบข้างตัดบรรทัด กล่องจะย้ายไปทั้งหน่วย ตรวจเส้นฐานและลองบนจอแคบ หากหน่วยกว้างคงที่เกินพื้นที่หนึ่งบรรทัดก็ยังล้นได้"
+    ],
+    "source": "https://www.w3.org/TR/CSS22/visudet.html#inline-width"
+  },
+  {
+    "id": "flex-and-grid-items",
+    "en": [
+      "When a parent gets the final say",
+      "In this flex row, two `160px` items and a `16px` gap need `336px`, but only `240px` is available. With the default `flex: 0 1 auto` and short labels, each item gives up `48px` and ends up `112px` wide. Set `flex: none` and both keep their requested width, at the cost of overflow. A non-automatic `flex-basis` can supply a different starting size altogether.",
+      "In a grid, compare the item with its grid area. A typical text item with automatic width stretches across its cell. Give it a smaller explicit width and it can leave empty space inside the cell. Use the grid overlay to see whether the item or the track needs adjusting."
+    ],
+    "tw": [
+      "父容器如何改變結果？",
+      "這個彈性列要放兩個寬 `160px` 的項目和 `16px` 的間距，總共需要 `336px`，但可用空間只有 `240px`。使用預設的 `flex: 0 1 auto` 和短標籤時，每個項目會讓出 `48px`，最後寬 `112px`。改用 `flex: none`，兩者都能保留指定寬度，代價是溢出。非自動的 `flex-basis` 還可以另外指定起始尺寸。",
+      "在網格中，請比較項目和它的網格區域。寬度為自動的一般文字項目會伸展到填滿儲存格。若指定較小的寬度，格子裡就可能留下空白。透過網格覆蓋圖確認該調整的是項目還是軌道。"
+    ],
+    "cn": [
+      "父容器如何改变结果？",
+      "这个弹性行要放两个宽 `160px` 的项目和 `16px` 的间隙，总共需要 `336px`，但可用空间只有 `240px`。使用默认的 `flex: 0 1 auto` 和短标签时，每个项目会让出 `48px`，最终宽 `112px`。改用 `flex: none`，两者都能保留指定宽度，代价是溢出。非自动的 `flex-basis` 还可以另外指定起始尺寸。",
+      "在网格中，请比较项目和它的网格区域。宽度为自动的普通文字项目会拉伸到填满单元格。若指定较小的宽度，格子里就可能留下空白。通过网格叠加层确认该调整的是项目还是轨道。"
+    ],
+    "ja": [
+      "親のレイアウトが幅を変えるとき",
+      "このフレックス行では幅 `160px` の項目 2 つと `16px` の間隔に `336px` 必要ですが、使えるのは `240px` です。既定の `flex: 0 1 auto` でラベルが短ければ、各項目が `48px` ずつ譲り、幅は `112px` になります。`flex: none` にすると両方が指定幅を保ち、はみ出します。`flex-basis` を自動以外にして別の開始サイズを与えることもできます。",
+      "グリッドでは項目とそのグリッド領域を比べます。一般的な文字の項目は自動幅ならセルいっぱいに伸びます。小さい幅を指定するとセル内に空きができます。グリッドのオーバーレイで項目とトラックのどちらを調整すべきか確認します。"
+    ],
+    "ko": [
+      "부모 레이아웃이 최종 너비를 바꿀 때",
+      "이 플렉스 행에서 너비 `160px`인 항목 두 개와 `16px` 간격에는 `336px`이 필요하지만 가용 공간은 `240px`입니다. 기본값 `flex: 0 1 auto`에 레이블이 짧으면 각 항목이 `48px`을 양보해 최종 너비가 `112px`이 됩니다. `flex: none`을 쓰면 둘 다 지정한 너비를 유지하는 대신 넘칩니다. `flex-basis`에 자동 이외의 값을 사용해 다른 시작 크기를 지정할 수도 있습니다.",
+      "그리드에서는 항목을 그리드 영역과 비교합니다. 너비가 자동인 일반 텍스트 항목은 셀을 채우도록 늘어납니다. 너비를 작게 지정하면 셀 안이 빌 수 있습니다. 그리드 오버레이를 보고 항목과 트랙 중 어느 쪽을 조절할지 확인합니다."
+    ],
+    "th": [
+      "เมื่อเค้าโครงขององค์ประกอบแม่เปลี่ยนผลลัพธ์",
+      "แถวเฟล็กซ์นี้ต้องใช้พื้นที่ `336px` สำหรับสองรายการกว้างรายการละ `160px` และช่องคั่น `16px` แต่มีเพียง `240px` เมื่อใช้ค่าเริ่มต้น `flex: 0 1 auto` กับป้ายสั้น แต่ละรายการจะลดไป `48px` เหลือความกว้าง `112px` หากตั้ง `flex: none` ทั้งสองจะคงความกว้างที่ขอไว้แต่ล้นได้ การกำหนด `flex-basis` ที่ไม่ใช่ค่าอัตโนมัติยังให้ขนาดเริ่มต้นต่างออกไปได้",
+      "ในกริด ให้เทียบรายการกับพื้นที่กริดของมัน รายการข้อความทั่วไปที่มีความกว้างอัตโนมัติจะยืดเต็มเซลล์ เมื่อระบุความกว้างที่เล็กลงอาจเหลือที่ว่างในเซลล์ ดูเส้นกริดที่แสดงทับหน้าเว็บเพื่อตัดสินใจว่าควรปรับรายการหรือแทร็ก"
+    ],
+    "css": ".row {\n  display: flex;\n  width: 240px;\n  gap: 16px;\n}\n.row > span { width: 160px; }",
+    "html": "<div class=\"row\">\n  <span>A</span><span>B</span>\n</div>",
+    "source": "https://www.w3.org/TR/css-flexbox-1/#flex-basis-property"
+  },
+  {
+    "id": "image-limit",
+    "en": [
+      "Should a small image grow?",
+      "A raster image with a natural size of `320px` by `180px` fits easily in a `640px` article. The rule below keeps it at natural size there. In a `240px` column it scales down to `240px` by `135px`. Let the height stay automatic to preserve the ratio.",
+      "Change the width to `100%` and the wider article enlarges the image to `640px` by `360px`. That may be the intended visual treatment for a banner, but check whether the source has enough pixels for the display. Forcing both dimensions on an image can change its shape. If a fixed frame is required, choose separately how the image should fit inside it."
+    ],
+    "tw": [
+      "小圖片應該放大嗎？",
+      "自然尺寸為 `320px` 乘 `180px` 的點陣圖可以輕鬆放進寬 `640px` 的文章。以下規則會在這裡保留原始尺寸。若放進寬 `240px` 的欄位，則會縮小到 `240px` 乘 `135px`。讓高度維持自動就能保留比例。",
+      "把寬度改為 `100%`，較寬的文章就會將圖片放大到 `640px` 乘 `360px`。這可能正是橫幅需要的效果，但請確認來源圖片有足夠的像素供裝置顯示。強制設定圖片的寬高可能讓它變形。若版面需要固定的外框，請另外決定圖片在框內的縮放方式。"
+    ],
+    "cn": [
+      "小图片应该放大吗？",
+      "自然尺寸为 `320px` 乘 `180px` 的位图可以轻松放进宽 `640px` 的文章。以下规则会在这里保留原始尺寸。若放进宽 `240px` 的列，则会缩小到 `240px` 乘 `135px`。让高度保持自动就能保留比例。",
+      "把宽度改为 `100%`，较宽的文章就会将图片放大到 `640px` 乘 `360px`。这可能正是横幅需要的效果，但请确认源图片有足够的像素供设备显示。强制设置图片的宽高可能使它变形。若布局需要固定的外框，请另外决定图片在框内的缩放方式。"
+    ],
+    "ja": [
+      "小さな画像を拡大するか",
+      "自然な寸法が `320px` × `180px` のラスター画像は、幅 `640px` の記事に収まります。次の規則ならそのままの寸法を保ちます。幅 `240px` の列では `240px` × `135px` に縮みます。比率を保つには高さを自動にします。",
+      "幅を `100%` に変えると、広い記事では画像が `640px` × `360px` に拡大されます。バナーなら意図した見せ方かもしれませんが、画面に対して元画像の画素数が十分か確認します。画像の幅と高さを両方固定すると形が変わることがあります。枠の寸法を固定する場合は中の画像の収め方も選びます。"
+    ],
+    "ko": [
+      "작은 이미지를 확대할지 결정하기",
+      "자연 크기 `320px` × `180px`인 래스터 이미지는 너비 `640px`인 본문에 충분히 들어갑니다. 다음 규칙은 이때 원래 크기를 유지합니다. 너비 `240px`인 열에서는 `240px` × `135px`로 줄어듭니다. 높이를 자동으로 두어 비율을 유지합니다.",
+      "너비를 `100%`로 바꾸면 넓은 본문에서 이미지가 `640px` × `360px`로 확대됩니다. 배너에는 의도한 표현일 수 있지만 원본 픽셀 수가 화면에 충분한지 확인하세요. 이미지의 두 치수를 강제로 지정하면 모양이 달라질 수 있습니다. 고정 틀이 필요하면 그 안에 이미지를 맞추는 방법도 따로 정하세요."
+    ],
+    "th": [
+      "ควรขยายภาพขนาดเล็กหรือไม่",
+      "ภาพบิตแมปที่มีขนาดตามธรรมชาติ `320px` คูณ `180px` วางในบทความกว้าง `640px` ได้สบาย กฎนี้จะรักษาขนาดเดิมไว้ที่นั่น เมื่ออยู่ในคอลัมน์กว้าง `240px` จะย่อเหลือ `240px` คูณ `135px` ให้ความสูงเป็นอัตโนมัติเพื่อรักษาสัดส่วน",
+      "หากเปลี่ยนความกว้างเป็น `100%` บทความที่กว้างขึ้นจะขยายภาพเป็น `640px` คูณ `360px` อาจเป็นลักษณะที่ต้องการสำหรับแบนเนอร์ แต่ควรตรวจว่าต้นฉบับมีพิกเซลเพียงพอสำหรับจอหรือไม่ การบังคับทั้งสองด้านอาจทำให้ภาพผิดรูป หากต้องใช้กรอบขนาดคงที่ ให้เลือกวิธีจัดภาพภายในกรอบแยกต่างหาก"
+    ],
+    "css": ".article img {\n  display: block;\n  width: auto;\n  max-width: 100%;\n  height: auto;\n}"
+  },
+  {
+    "id": "measure-what-you-see",
+    "en": [
+      "Compare the right measurements",
+      "Select the label and inspect the box diagram. The width reported in the styles panel may describe the content box. For a single untransformed block, `offsetWidth` gives the layout width through the border as an integer. Use `getBoundingClientRect().width` for the visual bounding rectangle, which can include fractions and reflects transforms. A `200px` border box under `scale(0.75)` still occupies the same layout space even though its visible width is `150px`.",
+      "Finally, try switching to vertical writing. The physical width stays horizontal. If the requirement is to limit the length of a line of text in any writing mode, use `inline-size` for that dimension."
+    ],
+    "tw": [
+      "選對要比較的寬度",
+      "選取標籤並檢視盒模型圖。樣式面板顯示的寬度可能指內容盒。對單一、未變形的區塊，`offsetWidth` 會以整數回報量到邊框外緣的排版寬度。若要量視覺邊界矩形，請用 `getBoundingClientRect().width`。它能保留小數，並反映變形效果。寬 `200px` 的邊框盒套用 `scale(0.75)` 後，看起來只有 `150px`，仍佔用原本的排版空間。",
+      "最後試著改為直排。實體寬度仍沿水平方向量測。如果需求是在不同書寫模式下控制一行文字的長度，可用 `inline-size` 指定這個尺寸。"
+    ],
+    "cn": [
+      "选对要比较的宽度",
+      "选中标签并查看盒模型图。样式面板显示的宽度可能指内容盒。对单个未变换的块，`offsetWidth` 会以整数返回量到边框外缘的布局宽度。若要测量视觉边界矩形，请用 `getBoundingClientRect().width`。它能保留小数，并反映变换效果。宽 `200px` 的边框盒应用 `scale(0.75)` 后，看起来只有 `150px`，仍占用原来的布局空间。",
+      "最后试着改为竖排。物理宽度仍沿水平方向测量。如果需求是在不同书写模式下控制一行文字的长度，可用 `inline-size` 指定这个尺寸。"
+    ],
+    "ja": [
+      "比べる幅の種類を選ぶ",
+      "ラベルを選択しボックスモデルの図を確認します。スタイル欄の幅は内容ボックスを指している場合があります。変形していない単一のブロックでは、`offsetWidth` は境界線までのレイアウト幅を整数で返します。見た目の外接矩形には `getBoundingClientRect().width` を使います。小数も扱え、変形も反映します。幅 `200px` の境界ボックスに `scale(0.75)` を適用すると見た目の幅は `150px` ですが、レイアウト上の場所は変わりません。",
+      "最後に縦書きに切り替えます。物理的な幅は横方向のままです。どの書字方向でも 1 行の長さを制御したい場合は、その寸法に `inline-size` を使います。"
+    ],
+    "ko": [
+      "비교할 너비 고르기",
+      "레이블을 선택해 상자 모델 그림을 봅니다. 스타일 패널의 너비는 내용 상자를 나타낼 수 있습니다. 변형하지 않은 단일 블록에서 `offsetWidth`는 테두리까지의 레이아웃 너비를 정수로 반환합니다. 시각적인 경계 사각형은 `getBoundingClientRect().width`로 측정합니다. 소수점을 포함할 수 있고 변형도 반영합니다. 너비 `200px`인 테두리 상자에 `scale(0.75)`를 적용하면 눈에 보이는 너비는 `150px`이지만 차지하는 레이아웃 공간은 변하지 않습니다.",
+      "마지막으로 세로쓰기로 바꿔 봅니다. 물리적 너비는 여전히 가로 방향입니다. 쓰기 모드에 관계없이 한 줄의 길이를 제어하려면 그 크기에 `inline-size`를 사용합니다."
+    ],
+    "th": [
+      "เลือกความกว้างที่ต้องการเปรียบเทียบ",
+      "เลือกป้ายแล้วดูภาพแบบจำลองกล่อง ความกว้างในแผงสไตล์อาจหมายถึงกล่องเนื้อหา สำหรับบล็อกเดี่ยวที่ไม่ผ่านการแปลงรูป `offsetWidth` ให้ความกว้างเค้าโครงถึงเส้นขอบเป็นจำนวนเต็ม หากต้องการวัดกรอบสี่เหลี่ยมที่เห็น ใช้ `getBoundingClientRect().width` ซึ่งให้ค่าทศนิยมได้และสะท้อนการแปลงรูป เมื่อใช้ `scale(0.75)` กับกล่องถึงเส้นขอบกว้าง `200px` จะเห็นความกว้าง `150px` แต่ยังกินพื้นที่เค้าโครงเท่าเดิม",
+      "สุดท้ายลองเปลี่ยนเป็นการเขียนแนวตั้ง ความกว้างทางกายภาพยังอยู่ในแนวนอน หากต้องการควบคุมความยาวข้อความหนึ่งบรรทัดในทุกโหมดการเขียน ให้ใช้ `inline-size` กำหนดขนาดนั้น"
+    ],
+    "source": "https://developer.mozilla.org/en-US/docs/Web/API/CSS_Object_Model/Determining_the_dimensions_of_elements"
+  }
+]

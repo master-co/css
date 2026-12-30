@@ -1,0 +1,194 @@
+[
+  {
+    "id": "kept-box",
+    "en": [
+      "Which parts of the panel stay visible?",
+      "The panel has a declared content area of `200px` by `120px`. Its `2px` border makes the outside rectangle `204px` by `124px`. The centered labels belong to its contents. The background and border belong to the box itself.",
+      "Select `hidden` on the panel. The label backgrounds, letters and the visible gap between them disappear. The panel keeps its outside dimensions because the example sets them explicitly. A following paragraph would still start below that rectangle.",
+      "Try the same change on a panel whose height is automatic. Skipping its contents can remove the height supplied by the labels. Retaining the box does not guarantee that its dimensions stay unchanged."
+    ],
+    "tw": [
+      "面板哪些部分還看得見？",
+      "面板指定的內容區是 `200px` × `120px`。加上 `2px` 邊框，外部矩形為 `204px` × `124px`。置中的標籤屬於面板內容，背景與邊框則屬於面板盒子本身。",
+      "在面板選擇 `hidden`。標籤的底色、字母與兩者之間看得見的間隔都會消失。範例明確指定了尺寸，所以面板的外部尺寸不變。若後面有段落，起點仍在這個矩形下方。",
+      "再對高度為自動的面板做相同調整。略過內容時，標籤提供的高度可能跟著消失。保留盒子不代表尺寸也會維持不變。"
+    ],
+    "cn": [
+      "面板哪些部分仍然可见？",
+      "面板指定的内容区为 `200px` × `120px`。加上 `2px` 边框，外部矩形为 `204px` × `124px`。居中的标签属于面板内容，背景和边框则属于面板盒子本身。",
+      "在面板上选择 `hidden`。标签的底色、字母与两者之间可见的间隔都会消失。示例明确指定了尺寸，所以面板的外部尺寸不变。如果后面有段落，起点仍在这个矩形下方。",
+      "再对高度为自动的面板做相同调整。跳过内容时，标签贡献的高度可能随之消失。保留盒子不代表尺寸也会保持不变。"
+    ],
+    "ja": [
+      "パネルのどこが表示されたままか",
+      "パネルの内容領域は `200px` × `120px` です。`2px` の境界線を含めた外寸は `204px` × `124px` です。中央のラベルはパネルの内容に、背景と境界線はボックス自体に属します。",
+      "パネルで `hidden` を選びます。ラベルの背景、文字、両者の間に見えていた隙間が消えます。例では寸法を明示しているのでパネルの外寸は同じです。後続の段落があれば、この長方形の下から始まります。",
+      "高さが自動のパネルで同じ変更を試します。内容を省くとラベルが作っていた高さもなくなることがあります。ボックスを残しても寸法が一定とは限りません。"
+    ],
+    "ko": [
+      "패널에서 무엇이 남아 보일까?",
+      "패널에 지정된 콘텐츠 영역은 `200px` × `120px`입니다. `2px` 테두리를 포함한 바깥 크기는 `204px` × `124px`입니다. 가운데 레이블은 패널 콘텐츠에 속하고 배경과 테두리는 상자 자체에 속합니다.",
+      "패널에서 `hidden`을 선택합니다. 레이블 배경과 글자, 그 사이에 보이던 간격이 사라집니다. 예제는 치수를 명시했기 때문에 패널 바깥 크기가 유지됩니다. 다음 문단이 있다면 여전히 이 사각형 아래에서 시작합니다.",
+      "높이가 자동인 패널에서 같은 변경을 시험합니다. 내용을 건너뛰면 레이블이 만들던 높이도 사라질 수 있습니다. 상자가 남더라도 크기가 그대로라는 보장은 없습니다."
+    ],
+    "th": [
+      "ส่วนใดของแผงยังมองเห็นได้",
+      "พื้นที่เนื้อหาของแผงกำหนดไว้ `200px` × `120px` เมื่อรวมเส้นขอบ `2px` กล่องภายนอกจึงมีขนาด `204px` × `124px` ป้ายตรงกลางเป็นเนื้อหาของแผง ส่วนพื้นหลังกับเส้นขอบเป็นของตัวกล่องเอง",
+      "เลือก `hidden` ที่แผง พื้นหลังของป้าย ตัวอักษร และช่องที่เห็นระหว่างป้ายจะหายไป แผงยังคงขนาดภายนอกเพราะตัวอย่างกำหนดขนาดไว้ชัดเจน หากมีย่อหน้าถัดไปก็ยังเริ่มใต้สี่เหลี่ยมนี้",
+      "ลองเปลี่ยนแบบเดียวกันกับแผงที่สูงอัตโนมัติ เมื่อข้ามเนื้อหา ความสูงที่มาจากป้ายอาจหายไปด้วย การคงกล่องไว้ไม่ได้รับประกันว่าขนาดจะเท่าเดิม"
+    ]
+  },
+  {
+    "id": "skip-or-hide",
+    "keys": [
+      "visible",
+      "hidden",
+      "auto",
+      "display: none"
+    ],
+    "en": [
+      "Decide whether people should still reach the content",
+      "Request normal rendering. Use this for a section that needs no skipping behavior or when removing the extra containment changes introduced by the other values.",
+      "Skip the contents even when the box is on screen. Readers cannot normally find that text through page search or Tab into the skipped controls. Use a deliberate state change to restore the contents.",
+      "Let the browser skip rendering work when a section is not relevant to the reader. Content remains available for page search, selection and sequential focus. A section near the viewport can render before it becomes visible. There is no fixed distance you should assume.",
+      "This separate declaration removes the element’s layout box and its descendants’ boxes. Use it when the entire area should disappear and following content should close the gap."
+    ],
+    "tw": [
+      "讀者還需要存取內容嗎？",
+      "要求正常渲染。適合不需要略過內容的區段，或用來解除其他值額外帶來的限制。",
+      "即使盒子在畫面上也略過內容。讀者通常無法用頁面搜尋找到這段文字，也不能用 Tab 移到被略過的控制項。請在狀態切換時明確恢復內容。",
+      "讓瀏覽器在區段與讀者當下操作無關時略過渲染。內容仍可供頁面搜尋、選取與循序聚焦。接近檢視區的區段可能提早渲染，請勿假設有固定距離。",
+      "這是另一個屬性，會移除元素與後代的排版盒子。若整個區域都要消失，且後面的內容應補上空位，就適合使用。"
+    ],
+    "cn": [
+      "读者还需要访问内容吗？",
+      "要求正常渲染。适合不需要跳过内容的区域，或用来解除其他值额外带来的包含限制。",
+      "即使盒子在屏幕上也跳过内容。读者通常无法通过页面查找找到这段文字，也不能用 Tab 移到被跳过的控件。请在切换状态时明确恢复内容。",
+      "让浏览器在区域与读者当前操作无关时跳过渲染。内容仍可供页面查找、选取与顺序聚焦。接近视口的区域可能提前渲染，请勿假设有固定距离。",
+      "这是另一个属性，会移除元素与后代的布局盒子。如果整个区域都要消失，而且后面的内容应该填补空位，就适合使用。"
+    ],
+    "ja": [
+      "読者が内容にアクセスできる必要はあるか",
+      "通常の描画を指定します。内容の省略が不要な部分や、ほかの値が加える封じ込めを解除するときに使います。",
+      "ボックスが画面内にあっても内容を省きます。通常、読者はページ内検索でその文字を探したり、Tab キーで中の操作部に移動したりできません。状態を明示的に切り替えて内容を戻します。",
+      "読者に必要のない間はブラウザーが描画処理を省けます。内容は引き続きページ内検索、選択、順次フォーカスの対象です。ビューポートに近づくと表示前から描画される場合があり、固定の距離は想定できません。",
+      "こちらは別のプロパティで、要素と子孫のレイアウトボックスをなくします。領域全体を消して後続の内容で隙間を埋めたいときに使います。"
+    ],
+    "ko": [
+      "독자가 여전히 내용에 접근해야 할까?",
+      "정상적으로 렌더링합니다. 내용을 건너뛸 필요가 없는 영역이나 다른 값이 추가한 격리를 해제할 때 씁니다.",
+      "상자가 화면에 있어도 내용을 건너뜁니다. 일반적으로 페이지 검색으로 해당 글을 찾거나 Tab으로 내부 컨트롤에 갈 수 없습니다. 상태를 명시적으로 바꿔 내용을 복원합니다.",
+      "독자에게 아직 필요하지 않은 영역의 렌더링 작업을 브라우저가 건너뛸 수 있습니다. 내용은 여전히 페이지 검색, 선택, 순차 포커스 대상입니다. 뷰포트 근처에 오면 보이기 전부터 렌더링될 수 있으므로 고정된 거리를 가정하지 않습니다.",
+      "이 별도 선언은 요소와 하위 요소의 레이아웃 상자를 없앱니다. 전체 영역이 사라지고 뒤의 내용이 자리를 메워야 할 때 씁니다."
+    ],
+    "th": [
+      "ยังต้องให้ผู้อ่านเข้าถึงเนื้อหาหรือไม่",
+      "ให้เรนเดอร์ตามปกติ ใช้กับส่วนที่ไม่ต้องข้ามเนื้อหาหรือเมื่อต้องการยกเลิกข้อจำกัดเพิ่มเติมที่เกิดจากค่าอื่น",
+      "ข้ามเนื้อหาแม้กล่องอยู่บนจอ โดยทั่วไปผู้อ่านจะค้นหาข้อความนั้นในหน้าไม่ได้และกด Tab ไปยังปุ่มที่ข้ามไม่ได้ ต้องเปลี่ยนสถานะเพื่อให้เนื้อหากลับมา",
+      "ให้เบราว์เซอร์ข้ามงานเรนเดอร์เมื่อผู้อ่านยังไม่จำเป็นต้องใช้ส่วนนั้น เนื้อหายังเข้าถึงได้ด้วยการค้นหาในหน้า การเลือก และการเลื่อนโฟกัสตามลำดับ ส่วนที่อยู่ใกล้วิวพอร์ตอาจเรนเดอร์ก่อนเข้าจอ จึงไม่ควรสมมติระยะตายตัว",
+      "การประกาศนี้ใช้พร็อพเพอร์ตีอื่นเพื่อนำกล่องเลย์เอาต์ขององค์ประกอบและลูกหลานออก ใช้เมื่อต้องการให้พื้นที่ทั้งหมดหายไปและให้เนื้อหาถัดไปขยับมาแทน"
+    ],
+    "source": "https://www.w3.org/TR/css-contain-2/#content-visibility"
+  },
+  {
+    "id": "reserve-space",
+    "en": [
+      "Give unread sections a plausible height",
+      "Suppose each entry in a long history usually contains `240px` of content. Use `contain-intrinsic-block-size: auto 240px` on each entry. Before its first full rendering, a skipped entry has a useful estimate. After the browser measures the rendered entry, it can reuse the remembered size when skipping the entry again.",
+      "The estimate is for the content area. With `16px` of padding at both ends and no border, plan for a total of `272px`. If an entry actually needs `400px` of content, revealing it adds `160px` beyond the estimate. A long list of poor estimates can make the scrollbar change size noticeably. Try separate estimates for short notes and illustrated reports."
+    ],
+    "tw": [
+      "替尚未閱讀的區段預估高度",
+      "假設歷史清單中的每筆紀錄通常有 `240px` 高的內容。可在每筆紀錄設定 `contain-intrinsic-block-size: auto 240px`。第一次完整渲染前，略過的紀錄就有可用的估計值。瀏覽器量過實際渲染的尺寸後，下一次略過時可以沿用記住的尺寸。",
+      "估計值對應內容區。兩端各有 `16px` 內距且沒有邊框時，預計總高為 `272px`。若某筆紀錄的內容其實需要 `400px`，顯示後就比估計值多 `160px`。清單很長又估得不準，捲軸大小可能明顯變化。可以替簡短筆記和圖文報告分別設定估計值。"
+    ],
+    "cn": [
+      "为尚未阅读的区域预估高度",
+      "假设较长的历史列表中，每条记录通常有 `240px` 高的内容。可以在每条记录上设置 `contain-intrinsic-block-size: auto 240px`。首次完整渲染前，被跳过的记录就有可用的估算值。浏览器测量过实际渲染的尺寸后，下次跳过时可以沿用记住的尺寸。",
+      "估算值对应内容区。两端各有 `16px` 内边距且没有边框时，预计总高为 `272px`。如果某条记录的内容其实需要 `400px`，显示后就比估算值多 `160px`。列表很长而且估算不准，滚动条大小可能明显变化。可以给简短笔记和图文报告分别设置估算值。"
+    ],
+    "ja": [
+      "未読の区間に見込みの高さを与える",
+      "長い履歴の各項目に通常 `240px` の高さの内容があるとします。それぞれに `contain-intrinsic-block-size: auto 240px` を指定します。最初の完全な描画までは省略した項目に見積もりを使えます。実際に描画して寸法を測った後は、次に省略するときに記憶したサイズを使えます。",
+      "見積もりは内容領域の分です。上下に `16px` ずつパディングがあり、境界線がなければ、見込む全高は `272px` です。実際の内容に `400px` 必要な項目なら、表示時に見積もりより `160px` 増えます。長いリストでずれが多いとスクロールバーの大きさが目立って変わります。短いメモと図入りのレポートで見積もりを分けてみます。"
+    ],
+    "ko": [
+      "아직 읽지 않은 영역의 높이 예상하기",
+      "긴 기록 목록의 각 항목이 보통 높이 `240px`의 내용을 담는다고 가정합니다. 항목마다 `contain-intrinsic-block-size: auto 240px`을 줍니다. 처음 완전히 렌더링하기 전에는 건너뛴 항목에 예상 크기를 쓸 수 있습니다. 실제 렌더링한 항목을 측정하고 나면 다음에 건너뛸 때 기억한 크기를 다시 쓸 수 있습니다.",
+      "예상값은 콘텐츠 영역에 해당합니다. 양 끝 안쪽 여백이 각각 `16px`이고 테두리가 없다면 전체 예상 높이는 `272px`입니다. 실제 콘텐츠가 `400px` 필요하다면 표시할 때 예상보다 `160px` 늘어납니다. 긴 목록에서 추정이 빗나가면 스크롤 막대 크기가 눈에 띄게 변할 수 있습니다. 짧은 메모와 그림이 있는 보고서에 서로 다른 예상값을 써 봅니다."
+    ],
+    "th": [
+      "ประมาณความสูงของส่วนที่ยังไม่ได้อ่าน",
+      "สมมติแต่ละรายการในประวัติยาวมักมีเนื้อหาสูง `240px` ใช้ `contain-intrinsic-block-size: auto 240px` กับแต่ละรายการ ก่อนเรนเดอร์เต็มครั้งแรก รายการที่ถูกข้ามจะมีค่าประมาณให้ใช้ เมื่อเบราว์เซอร์วัดขนาดหลังเรนเดอร์แล้ว จะใช้ขนาดที่จำไว้เมื่อข้ามรายการนั้นอีกครั้งได้",
+      "ค่าประมาณนี้ใช้กับพื้นที่เนื้อหา เมื่อมีระยะขอบในสองด้านด้านละ `16px` และไม่มีเส้นขอบ ให้เผื่อความสูงรวม `272px` หากเนื้อหาจริงต้องใช้ `400px` เมื่อแสดงจะเพิ่มจากที่ประมาณไว้ `160px` ถ้ารายการยาวและค่าประมาณคลาดเคลื่อนมาก ขนาดแถบเลื่อนอาจเปลี่ยนอย่างเห็นได้ชัด ลองแยกค่าประมาณสำหรับบันทึกสั้นกับรายงานที่มีภาพ"
+    ],
+    "css": ".history > article {\n  content-visibility: auto;\n  contain-intrinsic-block-size: auto 240px;\n  padding-block: 16px;\n}\n.history > .report {\n  contain-intrinsic-block-size: auto 400px;\n}",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/contain-intrinsic-size"
+  },
+  {
+    "id": "containment-costs",
+    "en": [
+      "Inspect overlays even on a visible card",
+      "Enabling `auto` applies layout, style and paint containment even while a card is being rendered. Paint containment can trim a menu that opens outside its card. A fixed button inside may start positioning itself relative to that card. Neither problem needs a long page to reproduce.",
+      "Open a menu on the first card and toggle `content-visibility` between `visible` and `auto` in developer tools. If the menu edge vanishes, test a separate overlay host outside the contained element. Increasing the menu’s `z-index` cannot remove the clip. Another option is to apply `auto` only to the card’s expensive body and keep the menu with the header."
+    ],
+    "tw": [
+      "卡片可見時也要檢查浮層",
+      "一旦套用 `auto`，即使卡片正在畫面上顯示，版面、樣式與繪製仍會受到侷限。繪製範圍受限，超出卡片的選單可能被裁掉。內部採固定定位的按鈕也可能改以卡片為定位基準。不用拉長頁面就能重現這些現象。",
+      "開啟第一張卡片的選單，在開發者工具中將 `content-visibility` 切換為 `visible` 和 `auto`。如果選單邊緣消失，可把浮層移到受限元素外測試。提高選單的 `z-index` 無法解除裁切。也可以只在繪製成本高的卡片內文套用 `auto`，將選單留在標題區。"
+    ],
+    "cn": [
+      "卡片可见时也要检查浮层",
+      "使用 `auto` 后，即使卡片正在显示，布局、样式和绘制仍受到限制。绘制区域受限时，超出卡片的菜单可能会被裁剪。卡片内固定定位的按钮也可能转而相对卡片定位。短页面上也能复现这两种现象。",
+      "打开第一张卡片的菜单，在开发者工具中将 `content-visibility` 切换为 `visible` 和 `auto`。如果菜单边缘消失，试着把浮层移到受限元素外。提高菜单的 `z-index` 无法解除裁剪。也可以只给渲染开销大的卡片正文设置 `auto`，让菜单留在标题区。"
+    ],
+    "ja": [
+      "表示中のカードでも重なりを確認する",
+      "`auto` を指定すると、カードが表示されている間もレイアウト、スタイル、描画の封じ込めが働きます。描画範囲が限られるため、カードの外に開くメニューが切れることがあります。中の固定配置ボタンもカードを基準に配置されることがあります。どちらも短いページで再現できます。",
+      "先頭のカードでメニューを開き、開発者ツールで `content-visibility` を `visible` と `auto` に切り替えます。端が切れたら、メニューを封じ込めの外に移してみましょう。`z-index` を上げてもクリップは解除されません。描画の重い本文だけに `auto` を適用し、メニューを見出し側に残す方法もあります。"
+    ],
+    "ko": [
+      "화면에 보이는 카드에서도 메뉴 확인하기",
+      "`auto`를 설정하면 카드를 표시하는 동안에도 레이아웃, 스타일, 페인트 격리가 적용됩니다. 페인트 영역이 제한되면 카드 밖으로 펼친 메뉴가 잘릴 수 있습니다. 내부의 고정 배치 버튼도 카드를 기준으로 배치될 수 있습니다. 둘 다 짧은 페이지에서 재현할 수 있습니다.",
+      "첫 번째 카드의 메뉴를 열고 개발자 도구에서 `content-visibility`를 `visible`과 `auto`로 바꿔 봅니다. 메뉴 끝이 사라지면 격리된 요소 밖에 메뉴를 배치해 봅니다. 메뉴의 `z-index`를 높여도 잘린 부분은 보이지 않습니다. 렌더링 비용이 높은 카드 본문에만 `auto`를 지정하고 메뉴를 헤더에 두는 방법도 있습니다."
+    ],
+    "th": [
+      "ตรวจเมนูซ้อนแม้การ์ดอยู่ในจอ",
+      "เมื่อตั้ง `auto` เบราว์เซอร์จะจำกัดขอบเขตการจัดวาง สไตล์ และการวาด แม้ขณะแสดงการ์ดอยู่ การจำกัดขอบเขตการวาดอาจตัดส่วนของเมนูที่เปิดออกนอกการ์ด และปุ่มที่ตรึงตำแหน่งไว้ข้างในอาจเปลี่ยนมาอ้างอิงตำแหน่งของการ์ด ทั้งสองกรณีนี้ทดสอบบนหน้าสั้น ๆ ได้",
+      "เปิดเมนูบนการ์ดแรก แล้วใช้เครื่องมือสำหรับนักพัฒนาสลับ `content-visibility` ระหว่าง `visible` กับ `auto` ถ้าขอบเมนูหายไป ให้ลองย้ายเมนูออกนอกองค์ประกอบที่ถูกจำกัดขอบเขต การเพิ่ม `z-index` ของเมนูจะไม่ยกเลิกการตัด อีกทางคือให้ `auto` เฉพาะเนื้อหาการ์ดที่ใช้เวลาเรนเดอร์มาก แล้วเก็บเมนูไว้ในส่วนหัว"
+    ]
+  },
+  {
+    "id": "test-the-skip",
+    "en": [
+      "Measure a real visit to the list",
+      "Record the same long list twice in the performance panel, with `visible` and with `auto`. Compare time spent on layout and painting at startup, then scroll quickly through several screens. Look for pauses as new entries appear. A script that measures every nested box on startup may force the very work you wanted to defer. Use the network panel separately to check image downloads.",
+      "Pick a unique word in the last entry. Find it through page search, then try reaching that entry’s links with the keyboard. Check that the page scrolls to the right place, the focused control is visible and a return trip does not shift earlier entries unexpectedly."
+    ],
+    "tw": [
+      "實測開啟與瀏覽清單的過程",
+      "開啟效能面板，分別用 `visible` 和 `auto` 記錄同一份長清單。比較載入初期在版面配置和繪製上花的時間，再快速捲動好幾個畫面。留意每批新項目出現時會不會停頓。載入時就測量每個內部盒子的程式可能會迫使瀏覽器提早執行原本可以延後的工作。圖片下載情形要另外到網路面板檢查。",
+      "挑一個只出現在最後一筆的詞，使用頁面搜尋尋找，再試著用鍵盤移到該筆連結。確認頁面捲到正確位置、取得焦點的控制項清楚可見，往回捲時前面的項目也不會意外位移。"
+    ],
+    "cn": [
+      "实测打开和浏览列表的过程",
+      "打开性能面板，分别用 `visible` 和 `auto` 记录同一份长列表。比较初次加载时布局和绘制的耗时，再快速滚动几屏，留意新条目出现时是否卡顿。一加载就测量所有内部盒子的脚本可能迫使浏览器提前执行原本可以推迟的工作。图片下载情况要另看网络面板。",
+      "选一个只出现在最后一条记录里的词，用页内搜索查找，再尝试用键盘移到该条目的链接。检查页面是否滚动到正确位置、获得焦点的控件是否可见，以及往回滚时前面的条目是否意外移位。"
+    ],
+    "ja": [
+      "一覧の読み込みと移動を計測する",
+      "同じ長い一覧を `visible` と `auto` の両方で開き、パフォーマンスパネルで記録します。初期表示時のレイアウトと描画にかかった時間を比較し、続いて数画面分を素早くスクロールします。新しい項目が現れるたびに処理が止まらないかを確認します。読み込み時に内部のボックスをすべて計測するスクリプトがあると、後回しにするはずの処理が走ることがあります。画像のダウンロードは別途ネットワークパネルで確認します。",
+      "最後の項目にしかない語をページ内で検索し、その項目のリンクにキーボードでも移動します。正しい場所までスクロールするか、フォーカス先が見えるか、戻ったときに手前の項目が不意にずれないかを確認してください。"
+    ],
+    "ko": [
+      "목록을 열고 이동하는 과정 측정하기",
+      "같은 긴 목록을 `visible`과 `auto`로 각각 열고 성능 패널에서 기록합니다. 처음 열 때 레이아웃과 페인트에 걸리는 시간을 비교하고 여러 화면을 빠르게 스크롤합니다. 새 항목이 나타날 때마다 잠깐씩 멈추는지 살펴봅니다. 시작할 때 내부 박스를 모두 측정하는 스크립트가 있으면 미루려던 작업을 즉시 실행해야 할 수 있습니다. 이미지 다운로드는 네트워크 패널에서 따로 확인합니다.",
+      "마지막 항목에만 있는 단어를 페이지 안에서 검색하고 키보드로도 해당 항목의 링크에 이동해 봅니다. 정확한 위치로 스크롤되는지, 포커스를 받은 컨트롤이 보이는지, 되돌아갈 때 이전 항목이 갑자기 밀리지 않는지 확인합니다."
+    ],
+    "th": [
+      "วัดผลตอนเปิดและเลื่อนรายการ",
+      "บันทึกผลในแผงประสิทธิภาพเมื่อเปิดรายการยาวชุดเดิมสองครั้ง ครั้งแรกใช้ `visible` อีกครั้งใช้ `auto` เปรียบเทียบเวลาที่ใช้จัดวางและวาดตอนเริ่มต้น แล้วเลื่อนผ่านไปหลายหน้าจออย่างรวดเร็ว สังเกตว่ากระตุกทุกครั้งที่รายการใหม่ปรากฏไหม สคริปต์ที่วัดทุกกล่องย่อยตั้งแต่เปิดหน้าอาจบังคับให้เบราว์เซอร์ทำงานที่ตั้งใจจะเลื่อนออกไปทันที ส่วนการดาวน์โหลดภาพให้ตรวจแยกในแผงเครือข่าย",
+      "เลือกคำที่มีเฉพาะในรายการสุดท้ายแล้วใช้การค้นหาในหน้า จากนั้นลองใช้แป้นพิมพ์ไปยังลิงก์ในรายการนั้น ตรวจว่าหน้าเลื่อนไปถูกที่ เห็นตัวควบคุมที่ได้รับโฟกัส และเมื่อเลื่อนกลับรายการก่อนหน้าไม่ขยับผิดจากที่คาด"
+    ]
+  }
+]

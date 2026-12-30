@@ -1,0 +1,210 @@
+[
+  {
+    "id": "price-row",
+    "en": [
+      "Share a row for prices",
+      "Compare two plans. One has a short name and two lines of details. The other has a two-line name and one line of details. Even if the cards end at exactly the same height, their prices start at different positions when each card sizes its own three `auto` rows.",
+      "Sharing the rows changes which content contributes to their heights. The longer name in B helps size the first parent row. Both prices start after that row and the same gap. The longer description in A helps size the last row. The card structure stays intact, so each name, price and description still form one group in the document."
+    ],
+    "tw": [
+      "讓價格共用一列",
+      "比較兩個方案。一個名稱短，詳細資訊有兩行，另一個名稱有兩行，詳細資訊只有一行。就算卡片底部完全對齊，只要各自決定三個 `auto` 列的高度，價格的起點仍可能不同。",
+      "共用列會改變哪些內容參與列高計算。B 較長的名稱影響父網格第一列的高度。兩個價格都從這一列加上相同間距之後開始。A 較長的說明則影響最後一列的高度。卡片結構維持完整，每個名稱、價格和說明在文件中仍同屬一組。"
+    ],
+    "cn": [
+      "让价格共用一行",
+      "比较两个方案。一个名称短，详情有两行，另一个名称有两行，详情只有一行。即使卡片底部完全对齐，只要各自决定三个 `auto` 行的高度，价格的起点仍可能不同。",
+      "共享行会改变哪些内容参与行高计算。B 较长的名称影响父网格第一行的高度。两个价格都从这一行加上相同间距之后开始。A 较长的说明则影响最后一行的高度。卡片结构保持完整，每个名称、价格和说明在文档中仍同属一组。"
+    ],
+    "ja": [
+      "料金を同じ行にそろえる",
+      "名前が短く説明が 2 行のプランと、名前が 2 行で説明が 1 行のプランを比べます。カードの下端が完全にそろっても、各カードが 3 つの `auto` 行の高さを個別に決めると料金の開始位置はずれます。",
+      "行を共有すると、高さの計算に参加する内容が変わります。B の長い名前が親グリッドの最初の行の高さに影響し、両方の料金はその行に同じ間隔を加えた位置から始まります。最後の行の高さには A の長い説明が影響します。カードの構造は保たれ、名前、料金、説明は文書内でプランごとのまとまりを維持します。"
+    ],
+    "ko": [
+      "가격을 한 행에 맞추기",
+      "두 요금제를 비교합니다. 하나는 이름이 짧고 설명이 두 줄이며 다른 하나는 이름이 두 줄이고 설명이 한 줄입니다. 카드 아래쪽이 정확히 맞아도 각각 `auto` 행 세 개의 높이를 따로 정하면 가격이 시작하는 위치가 달라집니다.",
+      "행을 공유하면 높이 계산에 참여하는 내용이 바뀝니다. B의 긴 이름은 부모 그리드 첫 행의 높이에 영향을 줍니다. 두 가격 모두 그 행에 같은 간격을 더한 위치에서 시작합니다. A의 긴 설명은 마지막 행 높이에 영향을 줍니다. 카드 구조는 그대로라서 이름과 가격, 설명은 문서에서 요금제별로 한 그룹을 이룹니다."
+    ],
+    "th": [
+      "ใช้แถวราคาร่วมกัน",
+      "เปรียบเทียบสองแพ็กเกจ แพ็กเกจแรกมีชื่อสั้นและรายละเอียดสองบรรทัด อีกแพ็กเกจมีชื่อสองบรรทัดแต่รายละเอียดบรรทัดเดียว แม้ขอบล่างของการ์ดเสมอกันพอดี ตำแหน่งเริ่มต้นของราคาก็ยังต่างกันเมื่อการ์ดแต่ละใบคำนวณความสูงของแถว `auto` ทั้งสามเอง",
+      "การใช้แถวร่วมกันเปลี่ยนว่าเนื้อหาใดมีส่วนกำหนดความสูง ชื่อที่ยาวกว่าใน B มีผลต่อความสูงแถวแรกของกริดแม่ ราคาทั้งคู่เริ่มหลังแถวนั้นบวกช่องว่างเท่ากัน ส่วนคำอธิบายที่ยาวกว่าใน A มีผลต่อความสูงแถวสุดท้าย โครงสร้างการ์ดยังคงเดิม ชื่อ ราคา และคำอธิบายของแต่ละแพ็กเกจจึงยังอยู่กลุ่มเดียวกันในเอกสาร"
+    ],
+    "source": "https://drafts.csswg.org/css-grid-2/#subgrids"
+  },
+  {
+    "id": "action-row",
+    "en": [
+      "Add a fourth row for the action",
+      "Place the plan cards directly in the outer grid. Within each card give the heading, price, description and link one row each. The base layout uses four independent rows. Its flexible third row takes up spare space, keeping the action near the bottom even if row sharing is unavailable.",
+      "Inside the feature query, make every card span four rows and switch its own row template to `subgrid`. Keep the column sizing on the outer grid. This lets a long description make room across both cards without giving every plan a fixed height or truncating the price."
+    ],
+    "tw": [
+      "加上第四列放操作連結",
+      "把方案卡片直接放進外層網格。每張卡片內的標題、價格、說明和連結各占一列。基本排版先用四個獨立的列。第三列可以伸縮，會吸收剩餘空間，即使無法共用列，也能讓操作連結靠近底部。",
+      "在功能查詢裡，讓每張卡片跨四列，並把自己的列範本改為 `subgrid`。欄寬仍由外層網格決定。這樣一段較長的說明就能替兩張卡片一起撐出空間，無須固定每個方案的高度或截短價格。"
+    ],
+    "cn": [
+      "增加第四行放操作链接",
+      "把方案卡片直接放进外层网格。每张卡片内的标题、价格、说明和链接各占一行。基础布局先用四个独立的行。第三行可以伸缩，会吸收剩余空间，即使无法共享行，也能让操作链接靠近底部。",
+      "在特性查询里，让每张卡片跨四行，并把自己的行模板改为 `subgrid`。列宽仍由外层网格决定。这样一段较长的说明就能为两张卡片一起撑出空间，无需固定每个方案的高度或截短价格。"
+    ],
+    "ja": [
+      "操作用の 4 行目を追加する",
+      "外側のグリッドにプランのカードを直接置きます。カードの中では見出し、料金、説明、リンクに 1 行ずつ使います。基本の配置では 4 行をカードごとに作ります。伸縮する 3 行目が余白を吸収するので、行を共有できなくてもリンクを下端近くに保てます。",
+      "機能クエリーの中で各カードに 4 行分の範囲を取り、カード自身の行の指定を `subgrid` に変えます。列幅は外側のグリッドで決めます。長い説明に合わせて両方のカードに場所ができ、各プランの高さの固定や料金の切り詰めが不要になります。"
+    ],
+    "ko": [
+      "선택 링크를 둘 네 번째 행 추가하기",
+      "바깥 그리드에 요금제 카드를 직접 넣습니다. 각 카드에서 제목과 가격, 설명, 링크에 한 행씩 배정합니다. 기본 배치는 네 행을 카드마다 따로 만듭니다. 유연한 세 번째 행이 남는 공간을 차지하므로 행 공유를 지원하지 않아도 링크를 아래쪽에 유지할 수 있습니다.",
+      "기능 쿼리 안에서 카드마다 네 행에 걸치도록 하고 카드 자체의 행 템플릿을 `subgrid`로 바꿉니다. 열 너비는 바깥 그리드가 정합니다. 긴 설명이 두 카드 모두에 공간을 확보하므로 요금제별 높이를 고정하거나 가격을 자를 필요가 없습니다."
+    ],
+    "th": [
+      "เพิ่มแถวที่สี่สำหรับลิงก์ดำเนินการ",
+      "วางการ์ดแพ็กเกจเป็นลูกโดยตรงของกริดด้านนอก ภายในการ์ดแบ่งให้หัวเรื่อง ราคา คำอธิบาย และลิงก์อย่างละแถว เลย์เอาต์พื้นฐานใช้สี่แถวแยกกันในแต่ละการ์ด แถวที่สามยืดหยุ่นเพื่อรับพื้นที่ว่าง ลิงก์จึงยังอยู่ใกล้ขอบล่างแม้ใช้แถวร่วมกันไม่ได้",
+      "ภายในคิวรีตรวจสอบการรองรับ ให้การ์ดทุกใบพาดสี่แถวแล้วเปลี่ยนเทมเพลตแถวของตัวเองเป็น `subgrid` กำหนดขนาดคอลัมน์ที่กริดด้านนอก วิธีนี้เปิดพื้นที่ให้คำอธิบายยาวพร้อมกันทั้งสองการ์ดโดยไม่ต้องตรึงความสูงทุกแพ็กเกจหรือตัดราคา"
+    ],
+    "css": ".plans {\n  display: grid;\n  grid-template-columns: repeat(\n    auto-fit, minmax(min(100%, 13rem), 1fr)\n  );\n  gap: 1rem;\n}\n.plan {\n  display: grid;\n  grid-template-rows: auto auto 1fr auto;\n  gap: 1rem;\n  padding: 1rem;\n  border: 1px solid;\n  overflow-wrap: anywhere;\n}\n.plan h3, .plan p {\n  margin: 0;\n}\n.plan a {\n  grid-row: 4;\n  align-self: start;\n}\n@supports (grid-template-rows: subgrid) {\n  .plan {\n    grid-row: span 4;\n    grid-template-rows: subgrid;\n  }\n}",
+    "html": "<section class=\"plans\" lang=\"en\" aria-label=\"Passes\">\n  <article class=\"plan\">\n    <h3>Day</h3>\n    <strong>$8</strong>\n    <p>All galleries and the afternoon workshop.</p>\n    <a href=\"/day\">Choose a day</a>\n  </article>\n  <article class=\"plan\">\n    <h3>Weekend and evening</h3>\n    <strong>$12</strong>\n    <p>All sessions.</p>\n    <a href=\"/weekend\">Choose a weekend</a>\n  </article>\n</section>"
+  },
+  {
+    "id": "class-placement",
+    "en": [
+      "Put the span on the card",
+      "In Master CSS, combine `grid`, `(grid-row:span_4)` and `(grid-template-rows:subgrid)` on each `article` for the shared version. The card plays two roles. As an outer grid item it claims four tracks. As an inner grid container it lets its children use those tracks. A wrapper around the card can separate those roles.",
+      "Apply `(grid-row:4)` to the link. Line numbers start locally in each subgrid. A card occupying parent rows five through eight still puts its link in local row four, which corresponds to parent row eight.",
+      "These four classes assume subgrid support. To try them in the example, remove the `@supports` block, the `display` and `grid-template-rows` declarations on `.plan`, and `grid-row` on `.plan a`. An unlayered row template would override the utility. Keep the outer grid and spacing. If you need the independent rows as a fallback, retain the original CSS with its feature query instead."
+    ],
+    "tw": [
+      "把跨列設定放在卡片上",
+      "用 Master CSS 製作共用列版本時，在每個 `article` 元素上組合 `grid`、`(grid-row:span_4)` 和 `(grid-template-rows:subgrid)`。卡片有兩個角色。它是外層網格項目，占用四條軌道，也是內層網格容器，讓子元素使用這些軌道。若在卡片外再包一層，就可能把這兩個角色拆開。",
+      "連結套用 `(grid-row:4)`。每個子網格都從自己的起點編列格線號碼。即使一張卡片占父網格第五到第八列，連結仍放在卡片的第四列，對應父網格第八列。",
+      "這四個 class 適用於支援子網格的瀏覽器。要在範例中試用，請移除 `@supports` 區塊、`.plan` 的 `display` 和 `grid-template-rows` 宣告，以及 `.plan a` 的 `grid-row`。未分層的列範本會覆寫 utility。保留外層網格和間距。若需要用獨立的列作為備援，請沿用含功能查詢的原始 CSS。"
+    ],
+    "cn": [
+      "把跨行设置放在卡片上",
+      "用 Master CSS 制作共享行的版本时，在每个 `article` 元素上组合 `grid`、`(grid-row:span_4)` 和 `(grid-template-rows:subgrid)`。卡片有两个角色。它是外层网格项，占用四条轨道，也是内层网格容器，让子元素使用这些轨道。若在卡片外再包一层，就可能把这两个角色拆开。",
+      "链接应用 `(grid-row:4)`。每个子网格都从自己的起点为网格线编号。即使一张卡片占父网格第五到第八行，链接仍放在卡片的第四行，对应父网格第八行。",
+      "这四个类适用于支持子网格的浏览器。要在示例中试用，请移除 `@supports` 代码块、`.plan` 的 `display` 和 `grid-template-rows` 声明，以及 `.plan a` 的 `grid-row`。未分层的行模板会覆盖工具类。保留外层网格和间距。若需要用独立的行作为回退方案，请沿用带特性查询的原始 CSS。"
+    ],
+    "ja": [
+      "カード自体に行の範囲を指定する",
+      "Master CSS で行を共有するには各 `article` 要素に `grid`、`(grid-row:span_4)`、`(grid-template-rows:subgrid)` を組み合わせます。このカードには 2 つの役割があります。外側のグリッドアイテムとして 4 トラックを確保し、内側のグリッドコンテナーとして子にそのトラックを使わせます。カードを別の要素で包むと、2 つの役割が分かれることがあります。",
+      "リンクには `(grid-row:4)` を付けます。グリッド線の番号はサブグリッドごとに振り直されます。親の 5 行目から 8 行目までを占めるカードでも、リンクはカード内の 4 行目に置きます。親の 8 行目に当たります。",
+      "これら 4 つのクラスはサブグリッドのサポートが前提です。例で試すときは `@supports` ブロックと、`.plan` の `display` と `grid-template-rows`、`.plan a` の `grid-row` を削除します。レイヤー外の行テンプレートが残るとユーティリティより優先されます。外側のグリッドと間隔は残します。未対応の環境で各カードの行を個別に決めたい場合は、機能クエリーを含む元の CSS を使います。"
+    ],
+    "ko": [
+      "카드에 걸칠 행 수 지정하기",
+      "Master CSS로 행을 공유할 때 각 `article` 요소에 `grid`, `(grid-row:span_4)`, `(grid-template-rows:subgrid)`를 조합합니다. 이 요소는 두 역할을 합니다. 바깥 그리드 항목으로 트랙 네 개를 차지하고 안쪽 그리드 컨테이너로 자식이 그 트랙을 쓰게 합니다. 카드 주위에 감싸는 요소를 넣으면 두 역할이 분리될 수 있습니다.",
+      "링크에는 `(grid-row:4)`를 적용합니다. 그리드 선 번호는 서브그리드마다 새로 시작합니다. 부모 그리드의 다섯 번째부터 여덟 번째 행까지 차지한 카드도 링크는 카드 안의 네 번째 행에 둡니다. 부모의 여덟 번째 행에 해당합니다.",
+      "이 네 클래스는 서브그리드를 지원하는 환경에서 사용합니다. 예제에서 시험하려면 `@supports` 블록, `.plan`의 `display`와 `grid-template-rows` 선언, `.plan a`의 `grid-row`를 제거하세요. 레이어 밖에 둔 행 템플릿은 유틸리티보다 우선합니다. 바깥 그리드와 간격은 유지합니다. 미지원 환경에서 카드별로 독립된 행이 필요하다면 기능 쿼리가 있는 원래 CSS를 사용하세요."
+    ],
+    "th": [
+      "กำหนดจำนวนแถวที่พาดบนการ์ด",
+      "ใน Master CSS หากต้องการใช้แถวร่วมกัน ให้รวม `grid`, `(grid-row:span_4)` และ `(grid-template-rows:subgrid)` บน `article` แต่ละตัว องค์ประกอบนี้ทำสองหน้าที่ ในฐานะรายการของกริดด้านนอกจะจองสี่แทร็ก และในฐานะคอนเทนเนอร์กริดด้านในจะให้ลูกใช้แทร็กเหล่านั้นได้ การเพิ่มองค์ประกอบครอบการ์ดอาจแยกสองหน้าที่นี้ออกจากกัน",
+      "ใส่ `(grid-row:4)` ที่ลิงก์ หมายเลขเส้นจะเริ่มใหม่ในแต่ละกริดย่อย การ์ดที่อยู่ในแถวที่ห้าถึงแปดของกริดแม่ก็ยังวางลิงก์ไว้แถวที่สี่ภายในการ์ด ซึ่งตรงกับแถวที่แปดของกริดแม่",
+      "สี่คลาสนี้ใช้กับเบราว์เซอร์ที่รองรับกริดย่อย เมื่อลองใช้ในตัวอย่าง ให้ลบบล็อก `@supports` รวมทั้ง `display` และ `grid-template-rows` บน `.plan` กับ `grid-row` บน `.plan a` เทมเพลตแถวที่อยู่นอกเลเยอร์จะทับยูทิลิตี ให้เก็บกริดด้านนอกกับระยะห่างไว้ ถ้าต้องใช้แถวแยกเป็นทางสำรองในเบราว์เซอร์ที่ไม่รองรับ ให้ใช้ CSS เดิมที่มีคิวรีตรวจสอบการรองรับ"
+    ],
+    "classes": "grid (grid-row:span_4) (grid-template-rows:subgrid) (grid-row:4)"
+  },
+  {
+    "id": "optional-fields",
+    "en": [
+      "Handle missing and extra fields",
+      "Remove the second description. The link stays in the fourth row because its position is explicit. Automatic placement alone could put it in the now vacant third row. If the price is optional too, give the description its own `grid-row: 3` so it cannot move into the price row.",
+      "Try inserting a sale badge as a fifth direct child. Once all four rows are taken, extra content can overlap at the edge of the subgrid. Keep the badge inside the heading’s row by wrapping them in one element. If the badge needs its own row across all plans, update the span, fallback template and link position together."
+    ],
+    "tw": [
+      "處理缺漏與額外欄位",
+      "刪掉第二張卡片的說明。因為位置已明訂，連結仍在第四列。若完全依賴自動放置，連結可能補到空出的第三列。價格也能省略時，替說明指定 `grid-row: 3`，避免它移進價格列。",
+      "試著把特價標章當作第五個直接子元素插入。四列都用完後，多出的內容可能在子網格邊緣重疊。用一個元素包住標章和標題，讓它們共用標題列。若所有方案都需要獨立的標章列，就一起調整跨列數、備援方式中的列範本和連結位置。"
+    ],
+    "cn": [
+      "处理缺少和新增的字段",
+      "删掉第二张卡片的说明。因为位置已明确指定，链接仍在第四行。如果完全依赖自动放置，链接可能补到空出的第三行。价格也能省略时，给说明指定 `grid-row: 3`，避免它移入价格行。",
+      "试着把特价徽标作为第五个直接子元素插入。四行都用完后，多出的内容可能在子网格边缘重叠。用一个元素包住徽标和标题，让它们共用标题行。若所有方案都需要单独的徽标行，就一起调整跨行数、回退模板和链接位置。"
+    ],
+    "ja": [
+      "項目の省略と追加に対応する",
+      "2 枚目の説明を削除します。リンクは位置を指定しているので 4 行目に残ります。自動配置に任せると空いた 3 行目に入ることがあります。料金も省略できるなら説明には `grid-row: 3` を指定し、料金の行に移らないようにします。",
+      "セールのバッジを 5 個目の直接の子として追加してみます。4 行を使い切ると、余分な内容がサブグリッドの端で重なることがあります。バッジと見出しを 1 要素で包んで見出しの行にまとめます。全プランで専用の行が必要なら、行の範囲、代替の行テンプレート、リンクの位置を一緒に変えます。"
+    ],
+    "ko": [
+      "항목이 빠지거나 추가될 때",
+      "두 번째 설명을 지웁니다. 위치를 지정한 링크는 네 번째 행에 남습니다. 자동 배치에만 맡기면 빈 세 번째 행으로 올라갈 수 있습니다. 가격도 생략할 수 있다면 설명에 `grid-row: 3`을 지정해 가격 행으로 옮겨 가지 않게 합니다.",
+      "할인 배지를 다섯 번째 직계 자식으로 넣어 봅니다. 네 행을 다 쓰면 추가한 내용이 서브그리드 끝에서 겹칠 수 있습니다. 제목과 배지를 한 요소로 감싸 제목 행에 함께 둡니다. 모든 요금제에 전용 배지 행이 필요하면 걸칠 행 수와 대체 템플릿, 링크 위치를 함께 바꿉니다."
+    ],
+    "th": [
+      "รองรับช่องที่ขาดหรือเพิ่มเข้ามา",
+      "ลบคำอธิบายใบที่สอง ลิงก์ยังอยู่แถวที่สี่เพราะกำหนดตำแหน่งไว้ชัดเจน หากวางอัตโนมัติอย่างเดียว ลิงก์อาจขึ้นไปอยู่แถวที่สามที่ว่างลง ถ้าราคาก็ละได้เช่นกัน ให้กำหนด `grid-row: 3` กับคำอธิบายเพื่อไม่ให้เลื่อนไปอยู่แถวราคา",
+      "ลองแทรกป้ายลดราคาเป็นลูกโดยตรงลำดับที่ห้า เมื่อใช้ครบสี่แถวแล้ว เนื้อหาที่เกินมาอาจทับกันที่ขอบกริดย่อย ครอบป้ายกับหัวเรื่องด้วยองค์ประกอบเดียวเพื่อให้อยู่ในแถวหัวเรื่องด้วยกัน หากต้องการแถวป้ายแยกทุกแพ็กเกจ ให้ปรับจำนวนแถวที่พาด เทมเพลตสำรอง และตำแหน่งลิงก์พร้อมกัน"
+    ]
+  },
+  {
+    "id": "row-groups",
+    "en": [
+      "Resize one group at a time",
+      "Two `13rem` columns and a `1rem` gap need `27rem`. At a `16px` root, resize the plans container from `432px` to `431px`. The two cards now occupy separate sets of four rows. A long name on the second card can no longer push the first price down.",
+      "Add a third plan and repeat at a width that fits only two cards side by side. Expect the first pair to align and the third card to size its own set of rows. In the grid inspector compare the row lines spanned by each card before trying to equalize their heights."
+    ],
+    "tw": [
+      "調整寬度觀察共用範圍",
+      "兩個 `13rem` 的欄加上 `1rem` 間距，需要 `27rem`。根元素字級為 `16px` 時，把方案容器從 `432px` 縮到 `431px`。兩張卡片會分別占用自己的四列。第二張卡片較長的名稱無法再把第一個價格往下推。",
+      "加上第三個方案，在只能並排兩張卡片的寬度重試。前兩張會對齊，第三張依自己的內容決定另一組列高。嘗試統一高度前，先在網格檢查工具比對每張卡片跨過哪些列格線。"
+    ],
+    "cn": [
+      "调整宽度观察共享范围",
+      "两个 `13rem` 的列加上 `1rem` 间距，需要 `27rem`。根元素字号为 `16px` 时，把方案容器从 `432px` 缩到 `431px`。两张卡片会分别占用自己的四行。第二张卡片较长的名称无法再把第一个价格往下推。",
+      "加上第三个方案，在只能并排两张卡片的宽度重试。前两张会对齐，第三张根据自己的内容决定另一组行高。尝试统一高度前，先在网格检查工具里对比各张卡片跨过的行网格线。"
+    ],
+    "ja": [
+      "幅を変えて共有範囲を調べる",
+      "`13rem` の列が 2 本と `1rem` の間隔で `27rem` 必要です。ルートの文字サイズが `16px` ならプランのコンテナーを `432px` から `431px` に縮めます。2 枚のカードは別々の 4 行を占めます。2 枚目の長い名前は 1 枚目の料金を押し下げなくなります。",
+      "3 つ目のプランを追加し、2 枚だけ横に並ぶ幅で繰り返します。最初の 2 枚はそろい、3 枚目は独自の行の高さを決めます。高さを統一しようとする前に、グリッドの検査ツールで各カードがまたぐ行のグリッド線を比べます。"
+    ],
+    "ko": [
+      "너비를 바꿔 공유 범위 확인하기",
+      "`13rem` 열 두 개와 `1rem` 간격에 `27rem`이 필요합니다. 루트 글자 크기가 `16px`일 때 요금제 컨테이너를 `432px`에서 `431px`로 줄입니다. 두 카드는 각각 별개의 네 행을 차지합니다. 두 번째 카드의 긴 이름이 첫 번째 가격을 더는 아래로 밀지 않습니다.",
+      "세 번째 요금제를 추가하고 두 카드만 나란히 들어가는 너비에서 다시 확인합니다. 첫 두 카드가 맞춰지고 세 번째는 별도 행 묶음의 높이를 정합니다. 높이를 통일하기 전에 그리드 검사기에서 각 카드가 걸친 행의 그리드 선을 비교합니다."
+    ],
+    "th": [
+      "ปรับความกว้างเพื่อดูขอบเขตการใช้แถวร่วมกัน",
+      "คอลัมน์กว้าง `13rem` สองคอลัมน์และช่องว่าง `1rem` ต้องใช้ `27rem` ถ้าฟอนต์รากมีขนาด `16px` ให้ย่อคอนเทนเนอร์แพ็กเกจจาก `432px` เหลือ `431px` การ์ดทั้งสองจะแยกไปใช้แถวคนละชุด ชุดละสี่แถว ชื่อยาวในการ์ดใบที่สองจะไม่ดันราคาใบแรกลงอีก",
+      "เพิ่มแพ็กเกจที่สามแล้วลองซ้ำที่ความกว้างที่วางข้างกันได้เพียงสองใบ คู่แรกจะตรงกัน ส่วนใบที่สามกำหนดความสูงของชุดแถวตัวเอง ก่อนพยายามปรับให้สูงเท่ากัน ให้เปรียบเทียบเส้นแถวที่การ์ดแต่ละใบพาดในเครื่องมือตรวจสอบกริด"
+    ]
+  },
+  {
+    "id": "text-offset",
+    "en": [
+      "When boxes align but prices look uneven",
+      "Inspect the top edges of the price boxes. If they match, compare the price fonts, line heights and default margins. A large currency symbol or a superscript billing period can move a text baseline within the same row. Keep comparable amounts in the same type style and put long billing conditions on their own line.",
+      "If neighboring boxes have different edges, check each card’s `row-gap`. A different gap can shift where a child begins relative to a shared grid line. Remove overrides and restore a common gap before adjusting padding."
+    ],
+    "tw": [
+      "價格盒對齊，文字卻不齊",
+      "檢查價格盒的上緣。若已對齊，就比較價格的字型、行高和預設外距。大型貨幣符號或用上標顯示的計費週期，都可能改變同一列內的文字基線。可比較的金額用相同字樣，較長的計費條件另起一行。",
+      "若相鄰盒的邊緣有落差，檢查每張卡片的 `row-gap`。不同的間距會影響子元素相對於共用格線的起點。先移除覆寫、恢復一致的間距，再調整內距。"
+    ],
+    "cn": [
+      "价格盒对齐，文字却不齐",
+      "检查价格盒的上边缘。若已对齐，就比较价格的字体、行高和默认外边距。大型货币符号或用上标显示的计费周期都可能改变同一行内的文字基线。可比较的金额用相同的文字样式，较长的计费条件单独换行。",
+      "若相邻盒的边缘有落差，检查每张卡片的 `row-gap`。不同的间距会影响子元素相对共享网格线的起点。先移除覆盖样式、恢复一致的间距，再调整内边距。"
+    ],
+    "ja": [
+      "ボックスがそろっても金額がずれる場合",
+      "料金のボックスの上端を調べます。そろっていればフォント、行の高さ、既定のマージンを比較します。大きな通貨記号や上付きの課金期間は同じ行でもテキストのベースラインを動かすことがあります。比較する金額は書式をそろえ、長い課金条件は次の行に分けます。",
+      "隣り合うボックスの端がずれていたら各カードの `row-gap` を調べます。間隔が違うと共有のグリッド線に対する子の開始位置が動きます。パディングを調整する前に個別の上書きを外し、間隔をそろえます。"
+    ],
+    "ko": [
+      "상자는 맞는데 가격이 어긋나는 경우",
+      "가격 상자의 윗변을 살핍니다. 일치한다면 가격의 글꼴과 줄 높이, 기본 마진을 비교합니다. 큰 통화 기호나 위 첨자로 쓴 결제 주기가 같은 행 안에서 텍스트 기준선을 옮길 수 있습니다. 비교할 금액의 서식을 통일하고 긴 결제 조건은 별도 줄에 둡니다.",
+      "이웃한 상자의 가장자리가 다르면 각 카드의 `row-gap`을 확인합니다. 간격이 다르면 공유하는 그리드 선에 대한 자식의 시작 위치가 달라질 수 있습니다. 패딩을 조절하기 전에 개별 재정의를 지워 간격을 통일합니다."
+    ],
+    "th": [
+      "เมื่อกล่องตรงกันแต่ราคาเหลื่อม",
+      "ตรวจขอบบนของกล่องราคา ถ้าตรงกันแล้ว ให้เปรียบเทียบฟอนต์ ความสูงบรรทัด และระยะขอบนอกเริ่มต้น สัญลักษณ์สกุลเงินขนาดใหญ่หรือรอบบิลที่เป็นตัวยกอาจขยับเส้นฐานข้อความภายในแถวเดียวกัน ใช้รูปแบบตัวอักษรเดียวกันสำหรับจำนวนเงินที่เปรียบเทียบกันและแยกเงื่อนไขการเรียกเก็บเงินยาว ๆ ไว้อีกบรรทัด",
+      "ถ้าขอบกล่องที่อยู่ข้างกันไม่ตรง ให้ตรวจ `row-gap` ของแต่ละการ์ด ช่องว่างต่างกันอาจขยับจุดเริ่มต้นขององค์ประกอบลูกเมื่อเทียบกับเส้นกริดร่วม เอากฎที่ทับค่าออกแล้วคืนช่องว่างให้เท่ากันก่อนปรับแพดดิง"
+    ]
+  }
+]

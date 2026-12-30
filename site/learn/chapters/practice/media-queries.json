@@ -1,0 +1,365 @@
+[
+  {
+    "id": "three-measurements",
+    "keys": [
+      "@media",
+      "width",
+      "1fr"
+    ],
+    "en": [
+      "Which numbers change together?",
+      "The slider sets the width of a real embedded viewport. At 359px the condition `(min-width: 360px)` is false. At exactly 360px it is true. The outer article can stay the same size throughout.",
+      "With the grid set to `100%`, the ruler changes from 335px to 336px. The preview has a 12px margin on each side. The percentage fills that smaller containing block. Changing the grid to `120px` leaves the viewport alone.",
+      "With a 360px viewport and a 120px grid, the two tracks share 112px after the 8px gap. Each label gets 56px. Switch the grid back to `100%` at the same viewport width and each gets 164px. The query matches in both cases."
+    ],
+    "tw": [
+      "三種寬度，哪些會一起變？",
+      "滑桿控制的是內嵌文件真正的檢視區寬度。359px 時，`(min-width: 360px)` 不成立。剛好 360px 就成立。整個過程中，外面的文章可以維持原寬。",
+      "把 Grid 設為 `100%`，尺會從 335px 變成 336px。預覽內容左右各有 12px 外距，百分比會填滿扣除外距後的包含塊。改成 `120px` 不會動到檢視區。",
+      "檢視區 360px、Grid 120px 時，扣除 8px 間距，兩欄平分 112px，每個標籤寬 56px。保持檢視區不動，切回 `100%`，每欄變成 164px。兩次都符合查詢條件。"
+    ],
+    "cn": [
+      "三种宽度，哪些会一起变？",
+      "滑块控制的是嵌入文档的实际视口宽度。359px 时，`(min-width: 360px)` 不成立。恰好 360px 就成立。整个过程中，外面的文章可以保持原宽。",
+      "网格设为 `100%` 时，标尺会从 335px 变到 336px。预览内容左右各有 12px 外边距，百分比填满扣除外边距后的包含块。改成 `120px` 不会影响视口。",
+      "视口 360px、网格 120px 时，扣掉 8px 间距，两列平分 112px，每个标签宽 56px。保持视口不动，切回 `100%`，每列变成 164px。两次都满足查询条件。"
+    ],
+    "ja": [
+      "一緒に変わるのはどの幅か",
+      "スライダーで埋め込み文書の実際のビューポート幅を変えます。359px では `(min-width: 360px)` は偽で、ちょうど 360px で真になります。外側の記事の幅は変える必要がありません。",
+      "グリッドを `100%` にすると目盛りは 335px から 336px に変わります。プレビューの内容には左右 12px ずつマージンがあり、割合はその内側の包含ブロックを基準にします。`120px` に変えてもビューポートはそのままです。",
+      "ビューポートが 360px、グリッドが 120px のとき、8px の溝を除く 112px を二列で分け、各ラベルは 56px になります。同じビューポートで `100%` に戻すと各列は 164px です。どちらもクエリーには一致します。"
+    ],
+    "ko": [
+      "함께 바뀌는 너비 구분하기",
+      "슬라이더는 삽입한 문서의 실제 뷰포트 너비를 조절합니다. 359px에서는 `(min-width: 360px)` 조건이 거짓이고 정확히 360px에 이르면 참입니다. 그동안 바깥 글의 너비는 그대로 둘 수 있습니다.",
+      "그리드가 `100%`일 때 눈금은 335px에서 336px로 변합니다. 미리 보기 본문 양옆에 12px씩 마진이 있어 백분율은 그 안의 컨테이닝 블록을 채웁니다. `120px`로 바꿔도 뷰포트는 그대로입니다.",
+      "뷰포트가 360px이고 그리드가 120px이면 간격 8px을 뺀 112px을 두 열이 나눠 각 레이블은 56px이 됩니다. 같은 뷰포트에서 `100%`로 바꾸면 각 열이 164px입니다. 둘 다 쿼리 조건은 참입니다."
+    ],
+    "th": [
+      "ความกว้างใดเปลี่ยนไปด้วยกัน",
+      "แถบเลื่อนปรับความกว้างจริงของวิวพอร์ตในเอกสารที่ฝังอยู่ ที่ 359px เงื่อนไข `(min-width: 360px)` เป็นเท็จ เมื่อถึง 360px พอดีจึงเป็นจริง ระหว่างนั้นบทความด้านนอกกว้างเท่าเดิมได้",
+      "เมื่อกำหนดกริดเป็น `100%` ไม้บรรทัดจะเปลี่ยนจาก 335px เป็น 336px เนื้อหาในตัวอย่างมีระยะขอบนอกข้างละ 12px ค่าเปอร์เซ็นต์จึงเติมเต็มบล็อกภายในระยะนั้น การเปลี่ยนเป็น `120px` ไม่กระทบวิวพอร์ต",
+      "เมื่อวิวพอร์ตกว้าง 360px และกริดกว้าง 120px หักช่องว่าง 8px เหลือ 112px ให้สองคอลัมน์แบ่งกัน ป้ายแต่ละอันจึงกว้าง 56px หากคงวิวพอร์ตเดิมแล้วกลับไปใช้ `100%` แต่ละคอลัมน์จะกว้าง 164px เงื่อนไขเป็นจริงทั้งสองครั้ง"
+    ],
+    "source": "https://www.w3.org/TR/mediaqueries-4/#width"
+  },
+  {
+    "id": "choose-a-breakpoint",
+    "en": [
+      "Derive a breakpoint from the content",
+      "Suppose a settings page needs two columns of at least 264px, a 24px gutter and 24px of space at each edge. If the page owns the whole viewport, the first width worth testing is 600px. That is 528px for the columns plus 72px for the three spaces. Start with a single column and add the second only when that budget is available.",
+      "Try the longest label in every supported language, increase the text size and include any persistent sidebar. With a 160px sidebar the same 600px viewport can no longer meet the budget. Raise the threshold for a page that always has that sidebar. For a reusable panel, measure its own space instead."
+    ],
+    "tw": [
+      "從內容算出斷點",
+      "假設設定頁要放兩欄，每欄至少 264px。欄間留 24px，左右也各留 24px。若頁面占滿檢視區，先測試 600px。兩欄需要 528px，三處留白共 72px。預設先排一欄，等到空間足夠再加第二欄。",
+      "把各語系最長的標籤放進去、放大文字，並計入常駐側欄。若多了 160px 側欄，同樣的 600px 就不夠了。頁面一定有側欄時可以提高門檻。若面板會用在多種地方，直接量它能用的空間更可靠。"
+    ],
+    "cn": [
+      "从内容推算断点",
+      "假设设置页要放两列，每列至少 264px。列间距 24px，两侧也各留 24px。如果页面占满视口，先测试 600px。两列需要 528px，三处留白合计 72px。默认先排一列，等空间足够再加第二列。",
+      "放入每种语言最长的标签，放大文字，并计入常驻侧栏。多了 160px 侧栏，同样的 600px 就不够了。如果页面始终有侧栏，可以提高阈值。如果面板会复用在不同位置，直接测量它的可用空间更可靠。"
+    ],
+    "ja": [
+      "内容からブレークポイントを求める",
+      "設定画面で各列に 264px 以上、列の間に 24px、左右の端に各 24px 必要だとします。画面全体を使えるなら最初に試す幅は 600px です。二列で 528px、三つの余白で 72px です。まず一列で組み、幅が足りるときだけ二列目を追加します。",
+      "対応言語ごとに最長のラベルを試し、文字を拡大して常設のサイドバーも計算に入れます。160px のサイドバーが入ると 600px では足りません。必ずサイドバーがあるページならブレークポイントを上げます。パネルを使い回す場合はパネル自体の空き幅を調べます。"
+    ],
+    "ko": [
+      "내용을 기준으로 중단점 정하기",
+      "설정 페이지에 최소 264px인 열 두 개와 열 사이 간격 24px, 양쪽 끝에 각각 24px의 여유가 필요하다고 가정하세요. 전체 뷰포트를 쓴다면 먼저 600px에서 시험합니다. 두 열에 528px, 세 공간에 72px이 필요합니다. 한 열로 시작해 공간이 확보될 때만 두 번째 열을 추가합니다.",
+      "언어별로 가장 긴 레이블을 넣고 텍스트도 키워 보세요. 항상 보이는 사이드바도 계산합니다. 160px 사이드바가 들어오면 똑같은 600px로는 부족합니다. 늘 사이드바가 있는 페이지라면 기준을 높입니다. 여러 곳에 쓰는 패널이라면 패널 자체에 주어진 공간을 측정하세요."
+    ],
+    "th": [
+      "หาเบรกพอยต์จากเนื้อหา",
+      "สมมติว่าหน้าตั้งค่าต้องมีสองคอลัมน์กว้างอย่างน้อยคอลัมน์ละ 264px เว้นช่องกลาง 24px และขอบสองด้านด้านละ 24px ถ้าหน้าใช้พื้นที่วิวพอร์ตทั้งหมด ให้เริ่มทดสอบที่ 600px เพราะสองคอลัมน์ใช้ 528px และช่องว่างสามจุดใช้ 72px เริ่มที่คอลัมน์เดียวแล้วเพิ่มคอลัมน์ที่สองเมื่อพื้นที่พอ",
+      "ลองใส่ป้ายข้อความที่ยาวที่สุดของแต่ละภาษา ขยายตัวอักษร และรวมความกว้างของแถบด้านข้างที่แสดงตลอดด้วย ถ้ามีแถบกว้าง 160px วิวพอร์ตเดิมที่ 600px จะไม่พอ หากหน้านั้นมีแถบนี้เสมอให้เพิ่มเกณฑ์ แต่ถ้าใช้แผงนี้ซ้ำหลายที่ ให้วัดพื้นที่ของตัวแผงเอง"
+    ],
+    "css": "body { margin: 0; }\n.settings {\n  display: grid;\n  padding-inline: 24px;\n  gap: 24px;\n}\n@media (width >= 600px) {\n  .settings { grid-template-columns: repeat(2, minmax(0, 1fr)); }\n}"
+  },
+  {
+    "id": "breakpoint-units",
+    "en": [
+      "Why 37.5rem may differ from 600px",
+      "Look at the unit in the query, then check the browser’s initial font size. Both `em` and `rem` in a media query use the initial font size. A declaration on `html` cannot alter that reference. With an initial size of 16px, 37.5 times 16 gives 600px. With a reader’s default of 20px, the same query waits until 750px.",
+      "Test this in a 600px viewport. Change the browser’s default font size to 20px and reload. The pixel rule still applies. The relative rule no longer applies, even after you set `html` to 10px in the page. Restore your browser setting afterwards. Relative breakpoints can give larger text room before another column appears."
+    ],
+    "tw": [
+      "37.5rem 何時不等於 600px？",
+      "先看查詢的單位，再查瀏覽器的初始字級。媒體查詢中的 `em` 和 `rem` 都以初始字級為準。寫在 `html` 上的宣告改不了這個基準。初始字級是 16px 時，37.5 乘以 16 就是 600px。讀者若把預設字級設為 20px，同一條查詢要到 750px 才成立。",
+      "在 600px 的檢視區試試。把瀏覽器預設字級調成 20px，重新載入。以像素設定的條件仍成立，相對單位的條件則不成立，就算在頁面中把 `html` 字級改為 10px 也一樣。測完記得還原瀏覽器設定。採用相對斷點，可以讓較大的文字保有更多空間，再切成多欄。"
+    ],
+    "cn": [
+      "37.5rem 何时不等于 600px？",
+      "先看查询的单位，再查浏览器的初始字号。媒体查询中的 `em` 和 `rem` 都以初始字号为准。写在 `html` 上的声明改变不了这个基准。初始字号为 16px 时，37.5 乘以 16 得到 600px。读者把默认字号改为 20px 时，同一条件要等到 750px 才成立。",
+      "在 600px 的视口试试。把浏览器默认字号改为 20px 并重新加载。像素条件仍然成立，相对单位条件不再成立，即使在页面里把 `html` 字号设为 10px 也一样。测完记得恢复浏览器设置。相对断点能为大号文字留出更多空间，等宽度足够再增加列数。"
+    ],
+    "ja": [
+      "37.5rem が 600px と異なるとき",
+      "クエリーの単位とブラウザーの初期フォントサイズを確認します。メディアクエリーの `em` と `rem` はどちらも初期フォントサイズが基準です。ページの `html` への指定では変わりません。初期値が 16px なら 37.5 倍で 600px ですが、読者の既定値が 20px なら同じ条件は 750px で成立します。",
+      "ビューポートを 600px にしてブラウザーの既定の文字サイズを 20px に変更し、再読み込みします。ピクセルの条件は真のままですが、相対単位の条件は偽になります。ページの `html` を 10px にしても同じです。実験後はブラウザーの設定を戻してください。相対単位のブレークポイントなら大きな文字のための幅を確保してから列を増やせます。"
+    ],
+    "ko": [
+      "37.5rem과 600px이 달라질 때",
+      "쿼리 단위와 브라우저의 초기 글꼴 크기를 확인하세요. 미디어 쿼리 안의 `em`과 `rem`은 모두 초기 글꼴 크기를 사용합니다. 페이지에서 `html`에 적용하는 선언으로는 이 기준을 바꿀 수 없습니다. 초기 크기가 16px이면 37.5를 곱해 600px입니다. 독자의 기본 크기가 20px이면 같은 쿼리는 750px에서야 참이 됩니다.",
+      "뷰포트를 600px로 두고 브라우저 기본 글꼴 크기를 20px로 바꾼 뒤 새로 고침하세요. 픽셀 조건은 여전히 참이고 상대 단위 조건은 거짓이 됩니다. 페이지의 `html`에 10px을 지정해도 마찬가지입니다. 시험 후 브라우저 설정을 복구하세요. 상대 단위 중단점은 열을 늘리기 전에 큰 글자가 차지할 공간을 확보해 줍니다."
+    ],
+    "th": [
+      "เมื่อ 37.5rem ไม่เท่ากับ 600px",
+      "ดูหน่วยในคิวรีแล้วตรวจขนาดตัวอักษรตั้งต้นของเบราว์เซอร์ ทั้ง `em` และ `rem` ในมีเดียคิวรีอิงขนาดตัวอักษรตั้งต้น การประกาศขนาดใน `html` ของหน้าเว็บเปลี่ยนฐานนี้ไม่ได้ ถ้าเริ่มที่ 16px เมื่อนำ 37.5 คูณ 16 จะได้ 600px แต่ถ้าผู้อ่านตั้งค่าเริ่มต้นเป็น 20px เงื่อนไขเดียวกันจะเป็นจริงที่ 750px",
+      "ลองใช้วิวพอร์ตกว้าง 600px เปลี่ยนขนาดตัวอักษรเริ่มต้นในเบราว์เซอร์เป็น 20px แล้วโหลดใหม่ เงื่อนไขพิกเซลยังเป็นจริง แต่เงื่อนไขหน่วยสัมพัทธ์เป็นเท็จแม้จะตั้ง `html` ในหน้าให้มีขนาด 10px ทดสอบเสร็จแล้วอย่าลืมคืนค่าเบราว์เซอร์ เบรกพอยต์แบบสัมพัทธ์ช่วยให้ข้อความขนาดใหญ่มีพื้นที่เพียงพอก่อนเพิ่มคอลัมน์"
+    ],
+    "source": "https://www.w3.org/TR/mediaqueries-4/#units"
+  },
+  {
+    "id": "preset-at-2xs",
+    "en": [
+      "Read the generated breakpoint",
+      "Here is a version of the settings grid that follows the reader’s default size. Keep the zero body margin from the earlier example. The base class supplies one column. The conditional class asks for two columns from the default `2xs` viewport threshold. Read the emitted `@media` rule to see which width your build uses.",
+      "At an initial font size of 16px the two versions have identical tracks at 599px, 600px and 601px. At 601px the columns measure 264.5px each. The class name alone does not promise an exact pixel boundary. If a contract requires precisely 600 CSS pixels regardless of font preference, keep the pixel query in your stylesheet."
+    ],
+    "tw": [
+      "讀懂預設集產生的斷點",
+      "下例讓設定頁的欄數跟著讀者的預設字級調整。沿用前例，把 body 的外距設為零。基礎 class 設一欄，條件 class 在到達預設 `2xs` 檢視區門檻時改成兩欄。請展開編譯出來的 `@media` 規則，確認專案實際使用的寬度。",
+      "初始字級為 16px 時，兩個版本在 599px、600px 和 601px 都會得到相同的欄寬。601px 時，每欄是 264.5px。只看 class 名稱無法保證特定的像素邊界。若需求明定不論字級偏好都必須在 600 個 CSS 像素切換，就在樣式表裡保留像素查詢。"
+    ],
+    "cn": [
+      "读懂预设生成的断点",
+      "下面的设置页网格会跟随读者的默认字号调整。沿用前例，将 body 的外边距设为零。基础类设置一列，条件类在达到预设的 `2xs` 视口阈值时改为两列。展开编译得到的 `@media` 规则，确认项目实际采用的宽度。",
+      "初始字号为 16px 时，两个版本在 599px、600px 和 601px 都得到相同的列宽。601px 时每列宽 264.5px。只看类名无法保证精确的像素边界。如果需求规定不论字体偏好如何都必须在 600 个 CSS 像素切换，就在样式表中保留像素查询。"
+    ],
+    "ja": [
+      "プリセットのブレークポイントを出力から読む",
+      "次の設定画面は読者の既定の文字サイズに合わせて列数を変えます。先ほどと同じく body のマージンをゼロにします。基本のクラスで一列にし、既定の `2xs` のビューポート幅に達したら条件付きクラスで二列にします。生成された `@media` ルールを開き、実際のビルドで使われる幅を確認します。",
+      "初期サイズが 16px なら 599px、600px、601px のすべてで先の例と同じ列幅になります。601px では各列が 264.5px です。名前だけではピクセル単位のブレークポイントは保証されません。文字サイズの設定にかかわらず 600 CSS ピクセルで切り替える要件なら、シート内にピクセル指定の条件を残します。"
+    ],
+    "ko": [
+      "프리셋이 생성한 중단점 읽기",
+      "다음 설정 화면은 독자의 기본 글꼴 크기에 맞춰 열 수를 바꿉니다. 앞의 예처럼 body 마진은 0으로 둡니다. 기본 클래스가 한 열을 만들고 뷰포트가 프리셋의 `2xs` 기준에 도달하면 조건부 클래스가 두 열을 만듭니다. 출력된 `@media` 규칙을 펼쳐 빌드에 쓰인 너비를 확인하세요.",
+      "초기 글꼴 크기가 16px이면 599px, 600px, 601px 모두 앞의 예와 열 너비가 같습니다. 601px에서는 각 열이 264.5px입니다. 클래스 이름만으로 정확한 픽셀 경계를 보장할 수는 없습니다. 글꼴 설정에 관계없이 600 CSS 픽셀에서 전환해야 한다면 스타일시트에 픽셀 쿼리를 유지하세요."
+    ],
+    "th": [
+      "อ่านเบรกพอยต์ที่พรีเซ็ตสร้างขึ้น",
+      "กริดหน้าตั้งค่าตัวอย่างนี้เปลี่ยนตามขนาดตัวอักษรเริ่มต้นของผู้อ่าน ใช้ระยะขอบนอกของ body เป็นศูนย์ตามตัวอย่างก่อน คลาสพื้นฐานสร้างหนึ่งคอลัมน์ ส่วนคลาสที่มีเงื่อนไขจะเปลี่ยนเป็นสองคอลัมน์เมื่อวิวพอร์ตถึงเกณฑ์ `2xs` ของพรีเซ็ต เปิดดูกฎ `@media` ที่สร้างขึ้นเพื่อดูความกว้างจริงของโปรเจกต์",
+      "ถ้าขนาดตัวอักษรตั้งต้นเป็น 16px ทั้งสองแบบจะได้ความกว้างคอลัมน์เท่ากันที่ 599px, 600px และ 601px ที่ 601px แต่ละคอลัมน์จะกว้าง 264.5px ชื่อคลาสเพียงอย่างเดียวไม่ได้รับประกันเบรกพอยต์เป็นพิกเซล หากต้องเปลี่ยนที่ 600 CSS พิกเซลเสมอโดยไม่ขึ้นกับค่าตัวอักษร ให้เก็บคิวรีหน่วยพิกเซลในสไตล์ชีตไว้"
+    ],
+    "html": "<section class=\"grid-cols(1) gap(24) px(24) grid-cols(2)@2xs\">\n  <div>A</div>\n  <div>B</div>\n</section>",
+    "classes": "grid-cols(1) gap(24) px(24) grid-cols(2)@2xs"
+  },
+  {
+    "id": "one-boundary",
+    "en": [
+      "Keep the boundary covered",
+      "A pair of queries ending at `599px` and starting at `600px` assumes only integer measurements. A fractional width between them satisfies neither condition. Zoom and display scaling are good reasons to avoid that assumption. A viewport may also be rounded by the browser, so a fractional width on the outer iframe is no proof that the inner document sees a fraction.",
+      "Keep the narrow layout outside any condition. Add a single inclusive lower bound for wider screens. If separate branches are unavoidable, use `width < 600px` on one side and `width >= 600px` on the other. At the boundary exactly one of those tests succeeds."
+    ],
+    "tw": [
+      "別讓斷點之間出現空隙",
+      "一條查詢只到 `599px`，下一條從 `600px` 開始，等於假設寬度都是整數。落在中間的小數兩邊都不符合。縮放頁面或調整顯示比例時，這個假設未必成立。瀏覽器也可能先取整數，所以光看外面的 iframe 寬度有小數，不能證明裡面的文件也量到小數。",
+      "窄版排版先寫在查詢外，寬版只要加一個包含下限的條件。若必須寫成兩段，一邊用 `width < 600px`，另一邊用 `width >= 600px`，在交界處就只會有一段成立。"
+    ],
+    "cn": [
+      "别在断点之间留下空隙",
+      "一条查询只到 `599px`，下一条从 `600px` 开始，相当于假设宽度都是整数。落在中间的小数两边都不满足。缩放页面或调整显示比例时，这个假设未必成立。浏览器也可能先取整，所以外部 iframe 宽度有小数，不能证明内部文档测到的也是小数。",
+      "把窄屏布局写在查询外，宽屏布局只需加一个包含下限的条件。如果必须分两段，就一边用 `width < 600px`，另一边用 `width >= 600px`。在边界处恰好只有一段生效。"
+    ],
+    "ja": [
+      "境界に隙間を作らない",
+      "一方を `599px` まで、もう一方を `600px` からにすると、幅は整数だと仮定したことになります。間の小数値はどちらにも一致しません。ページのズームや画面の拡大率を考えると、この仮定は避けたいところです。ブラウザーが丸める場合もあり、外側の iframe の幅が小数でも内側の文書で同じ値になるとは限りません。",
+      "狭い画面の指定は条件の外に書き、広い画面には下限を含む条件を一つ追加します。分岐が必要なら `width < 600px` と `width >= 600px` を使います。境界では片方だけが成立します。"
+    ],
+    "ko": [
+      "중단점 사이에 틈을 두지 않기",
+      "한 조건을 `599px`에서 끝내고 다음 조건을 `600px`에서 시작하면 너비가 정수라고 가정하게 됩니다. 그 사이의 소수 값은 어느 쪽에도 해당하지 않습니다. 페이지 확대나 화면 배율을 생각하면 이 가정을 피하는 편이 좋습니다. 브라우저가 반올림할 수도 있어 바깥 iframe의 너비가 소수라도 안쪽 문서가 같은 소수 값을 본다고 단정할 수 없습니다.",
+      "좁은 레이아웃을 조건 밖에 두고 넓은 화면용으로 하한을 포함하는 조건 하나만 추가하세요. 분리해야 한다면 `width < 600px`과 `width >= 600px`을 씁니다. 경계에서 정확히 한 조건만 참이 됩니다."
+    ],
+    "th": [
+      "อย่าให้เกิดช่องว่างระหว่างเบรกพอยต์",
+      "การจบคิวรีหนึ่งที่ `599px` แล้วเริ่มคิวรีถัดไปที่ `600px` เท่ากับสมมติว่าความกว้างเป็นจำนวนเต็มเสมอ ค่าทศนิยมระหว่างนั้นไม่ตรงกับทั้งสองข้อ การซูมหน้าและการปรับสเกลจอทำให้ไม่ควรตั้งสมมติฐานนี้ เบราว์เซอร์อาจปัดค่าได้ด้วย ดังนั้นความกว้าง iframe ด้านนอกเป็นทศนิยมไม่ได้แปลว่าเอกสารด้านในจะเห็นค่าทศนิยมด้วย",
+      "กำหนดเลย์เอาต์แบบแคบไว้นอกเงื่อนไข แล้วเพิ่มเงื่อนไขที่รวมค่าขอบล่างสำหรับจอกว้าง หากจำเป็นต้องแยกสองกรณี ให้ใช้ `width < 600px` คู่กับ `width >= 600px` ตรงรอยต่อจะมีเพียงเงื่อนไขเดียวที่เป็นจริง"
+    ],
+    "source": "https://www.w3.org/TR/mediaqueries-4/#mq-min-max"
+  },
+  {
+    "id": "on-a-phone",
+    "en": [
+      "When a phone shows the wide page",
+      "Open the page itself on a phone. If a desktop-sized layout appears in miniature, check the viewport metadata in the document head before editing your breakpoints. Without an appropriate setting a mobile browser can lay out the page in a wide virtual viewport and then scale it down. The wide query may be doing exactly what it was asked to do.",
+      "The setting below starts the page at the device’s intended CSS width. Keep user zoom available. A device’s physical pixel count, camera resolution and marketing screen size are poor inputs to a layout decision. Check the CSS width again after rotating the device or putting the page beside another app.",
+      "For example, in fresh Chromium and WebKit mobile emulation at 390 × 784 CSS pixels and device scale factor 3, a page with a single short paragraph reported `innerWidth` of 980 without the tag and 390 with it. The value 980 describes this setup and can vary elsewhere."
+    ],
+    "tw": [
+      "手機為什麼顯示縮小的寬版？",
+      "在手機上直接開啟頁面。若看到縮得很小的桌機版，先檢查文件 head 裡的 viewport 設定，再調整斷點。少了合適的設定，行動瀏覽器可能先在很寬的虛擬檢視區排版，再把整頁縮小。寬版查詢可能完全符合當下的排版寬度。",
+      "下方設定會讓頁面從裝置適合的 CSS 寬度開始。保留使用者縮放的能力。實體像素數量、相機解析度或產品標示的螢幕尺寸都很難告訴你頁面能用多少寬度。旋轉裝置或把兩個 App 並排後，請重新量測 CSS 寬度。",
+      "以 Chromium 和 WebKit 的行動裝置模擬為例，我們設為 390 × 784 個 CSS 像素，裝置像素比為 3。只放一段短文的頁面，未加此標籤時 `innerWidth` 都是 980，加上後都是 390。980 是這次測到的結果，其他環境可能不同。"
+    ],
+    "cn": [
+      "为什么手机显示缩小的宽屏页面？",
+      "在手机上直接打开页面。如果桌面布局缩成了一小块，先检查文档 head 里的 viewport 设置，再改断点。缺少合适的设置时，移动浏览器可能先在很宽的虚拟视口中布局，再把整页缩小。宽屏查询可能正好符合当时的布局宽度。",
+      "下面的设置让页面从适合设备的 CSS 宽度开始。保留用户缩放能力。物理像素数量、相机分辨率或宣传中的屏幕尺寸都难以说明页面的实际可用宽度。旋转设备或分屏使用其他应用后，再测一次 CSS 宽度。",
+      "在 Chromium 和 WebKit 的移动设备模拟中，我们设为 390 × 784 个 CSS 像素，设备像素比为 3。只放一段短文的页面，没加这个标签时 `innerWidth` 都是 980，加上后都是 390。980 是本次观察值，其他环境可能不同。"
+    ],
+    "ja": [
+      "スマートフォンで広いページが縮小表示される",
+      "スマートフォンでページ自体を開きます。デスクトップ向けの画面が小さく縮んでいるなら、ブレークポイントを変える前に文書の head で viewport の設定を確認します。適切な指定がないと、モバイルブラウザーは広い仮想ビューポートで組み立てたページを縮小して表示することがあります。広い画面の条件はその幅に正しく一致しているかもしれません。",
+      "下の設定なら端末に合った CSS の幅で表示を始められます。利用者のズームは制限しないでください。物理ピクセル数やカメラの解像度、製品の画面サイズではレイアウトに使える幅は分かりません。端末の回転や他のアプリとの分割表示の後にも CSS の幅を確認します。",
+      "Chromium と WebKit のモバイルエミュレーションで、390 × 784 CSS ピクセル、デバイスピクセル比 3 に設定して測りました。短い段落だけのページで `innerWidth` はタグなしで 980、ありで 390 でした。980 はこの環境での測定値であり、環境によって変わります。"
+    ],
+    "ko": [
+      "휴대전화에 넓은 페이지가 작게 표시될 때",
+      "휴대전화에서 페이지를 직접 여세요. 데스크톱용 화면이 축소되어 보인다면 중단점을 바꾸기 전에 문서 head의 viewport 설정부터 확인합니다. 적절한 설정이 없으면 모바일 브라우저가 넓은 가상 뷰포트에서 페이지를 배치한 뒤 통째로 축소할 수 있습니다. 넓은 화면용 조건이 실제 레이아웃 너비에 정확히 맞았을 수도 있습니다.",
+      "아래 설정은 기기에 맞는 CSS 너비로 페이지를 시작합니다. 사용자가 확대할 수 있도록 두세요. 물리적 픽셀 수나 카메라 해상도, 제품 설명의 화면 크기로는 레이아웃에 쓸 수 있는 너비를 알기 어렵습니다. 기기를 회전하거나 다른 앱과 분할 화면으로 사용할 때 CSS 너비를 다시 확인하세요.",
+      "Chromium과 WebKit에서 390 × 784 CSS 픽셀, 기기 픽셀 비율 3으로 모바일 환경을 모의해 측정했습니다. 짧은 문단 하나만 있는 페이지의 `innerWidth`는 태그가 없을 때 980, 있을 때 390이었습니다. 980은 이 환경에서 관찰한 값으로 환경에 따라 달라집니다."
+    ],
+    "th": [
+      "เมื่อมือถือแสดงหน้าแบบกว้างที่ถูกย่อ",
+      "ลองเปิดหน้าเว็บโดยตรงบนมือถือ หากเห็นหน้าเดสก์ท็อปที่ถูกย่อเล็กมาก ให้ตรวจการตั้งค่า viewport ใน head ของเอกสารก่อนปรับเบรกพอยต์ ถ้าไม่ได้ตั้งค่าให้เหมาะสม เบราว์เซอร์มือถืออาจจัดหน้าบนวิวพอร์ตเสมือนที่กว้างแล้วค่อยย่อทั้งหน้า คิวรีสำหรับจอกว้างจึงอาจตรงกับความกว้างที่ใช้จัดหน้าจริง",
+      "การตั้งค่าด้านล่างเริ่มหน้าเว็บด้วยความกว้าง CSS ที่เหมาะกับอุปกรณ์ ควรเปิดให้ผู้ใช้ซูมได้ จำนวนพิกเซลจริง ความละเอียดกล้อง และขนาดจอที่ระบุในโฆษณาไม่ได้บอกพื้นที่ที่มีให้จัดหน้า ลองวัดความกว้าง CSS อีกครั้งเมื่อหมุนอุปกรณ์หรือแบ่งหน้าจอกับแอปอื่น",
+      "เมื่อจำลองมือถือใน Chromium และ WebKit ที่ 390 × 784 CSS พิกเซล โดยมีอัตราส่วนพิกเซลของอุปกรณ์เป็น 3 เราวัด `innerWidth` ของหน้าที่มีเพียงย่อหน้าสั้น ๆ ได้ 980 เมื่อไม่มีแท็กและ 390 เมื่อใส่แท็ก ค่า 980 เป็นผลที่วัดได้ในสภาพแวดล้อมนี้และอาจต่างออกไปในเครื่องอื่น"
+    ],
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport"
+  },
+  {
+    "id": "combine-conditions",
+    "en": [
+      "Express the exception precisely",
+      "The comma below separates alternatives. Printing is enough to hide the floating tools. On a screen both comparisons must be true. A 720px-wide window that is 400px tall qualifies. Increase its height to exactly 420px and the exception ends. A tall 390px-wide phone never enters this branch.",
+      "A width test alone would treat a short laptop window and a spacious desktop the same. Consider whether the problem is lack of height, lack of width or both. Hide only a duplicate control whose actions remain reachable elsewhere. A toolbar that obscures content in a short window often works better in normal flow."
+    ],
+    "tw": [
+      "精確描述例外條件",
+      "下例的逗號分隔不同選項。列印時就會隱藏浮動工具。螢幕上則必須同時符合兩個比較條件。寬 720px、高 400px 的視窗符合，把高度拉到剛好 420px 就不符合。寬 390px 的直式手機也不會套用這段螢幕規則。",
+      "只查寬度，可能把高度很小的筆電視窗和寬敞的桌機視窗當成同一種情況。先想想缺的是高度、寬度，還是兩者都缺。只有其他地方也能完成同一操作時，才適合隱藏重複的控制項。工具列在矮視窗裡擋住內容時，也可以把它放回正常排版流程。"
+    ],
+    "cn": [
+      "精确描述例外条件",
+      "下例中的逗号分隔不同选项。打印时就会隐藏浮动工具。在屏幕上则要同时满足两个比较条件。宽 720px、高 400px 的窗口符合要求，把高度拉到恰好 420px 就不再符合。宽 390px 的竖屏手机也不会应用这段屏幕规则。",
+      "只查宽度，可能会把高度很小的笔记本窗口和宽敞的桌面窗口当成同一种情况。想清楚缺的是高度、宽度还是两者。只有在其他地方也能完成相同操作时，才适合隐藏重复的控件。工具栏在矮窗口里遮住内容时，也可以让它回到正常文档流。"
+    ],
+    "ja": [
+      "例外の条件を正確に書く",
+      "下のカンマは条件の選択肢を分けています。印刷時はそれだけでフローティングツールが非表示になります。画面では両方の比較を満たす必要があります。幅 720px、高さ 400px なら該当し、高さをちょうど 420px にすると外れます。幅 390px の縦長のスマートフォンもこの画面用の条件には入りません。",
+      "幅だけでは高さの低いノート PC のウィンドウと広いデスクトップを区別できない場合があります。足りないのが高さか幅か、あるいは両方かを考えましょう。操作を別の場所からも実行できる場合に限り重複したコントロールを隠します。低いウィンドウでツールバーが内容に重なる場合は通常フローに戻す方法もあります。"
+    ],
+    "ko": [
+      "예외 조건을 정확하게 표현하기",
+      "아래 쉼표는 대안을 나눕니다. 인쇄할 때는 다른 조건 없이 떠 있는 도구가 숨겨집니다. 화면에서는 두 비교가 모두 참이어야 합니다. 너비 720px, 높이 400px인 창은 해당하지만 높이를 정확히 420px로 늘리면 해당하지 않습니다. 너비 390px의 세로로 긴 휴대전화도 이 화면 조건에 들지 않습니다.",
+      "너비만 검사하면 높이가 낮은 노트북 창과 여유 있는 데스크톱 창을 구분하지 못할 수 있습니다. 높이와 너비 중 무엇이 부족한지 생각하세요. 같은 작업을 다른 곳에서도 할 수 있는 중복 컨트롤만 숨겨야 합니다. 낮은 창에서 도구 모음이 내용을 가린다면 일반 흐름으로 돌려놓는 방법도 있습니다."
+    ],
+    "th": [
+      "เขียนเงื่อนไขข้อยกเว้นให้ตรงจุด",
+      "เครื่องหมายจุลภาคด้านล่างแยกทางเลือกออกจากกัน เมื่อพิมพ์จะซ่อนแถบเครื่องมือลอยทันที ส่วนบนจอต้องผ่านการเปรียบเทียบทั้งสองข้อ หน้าต่างกว้าง 720px สูง 400px ตรงตามเงื่อนไข แต่เมื่อเพิ่มความสูงเป็น 420px พอดีก็จะไม่ตรง มือถือแนวตั้งกว้าง 390px ก็ไม่ตรงกับเงื่อนไขสำหรับจอนี้เช่นกัน",
+      "การตรวจเพียงความกว้างอาจแยกหน้าต่างแล็ปท็อปที่เตี้ยออกจากหน้าต่างเดสก์ท็อปที่กว้างขวางไม่ได้ ลองดูว่าที่ขาดคือความสูง ความกว้าง หรือทั้งสองด้าน ควรซ่อนเฉพาะปุ่มซ้ำที่ยังเรียกใช้ได้จากที่อื่น ถ้าแถบเครื่องมือบังเนื้อหาในหน้าต่างเตี้ย ลองนำแถบกลับมาอยู่ในลำดับปกติของหน้า"
+    ],
+    "css": "@media print, screen and (width >= 600px) and (height < 420px) {\n  .floating-copy { display: none; }\n}",
+    "source": "https://www.w3.org/TR/mediaqueries-4/#mq-list"
+  },
+  {
+    "id": "input-capability",
+    "en": [
+      "Do not infer a mouse from a wide window",
+      "A large touch display can have a wide viewport and no convenient way to hover. Conversely a narrow desktop window can have a precise pointer. Ask about the capability you actually need. The link works even when the query is false and shows a focus outline for keyboard users. If the primary pointer is precise and can hover easily, hovering thickens the underline.",
+      "The `hover` and `pointer` tests describe the primary pointing device. A tablet may also have a connected mouse. `any-hover` can tell you whether at least one available pointer can hover. Even if it matches, a person could still be tapping the screen. Keep the action reachable without hovering."
+    ],
+    "tw": [
+      "視窗寬，能推斷使用者有滑鼠嗎？",
+      "大型觸控螢幕可能很寬，卻不方便讓指標停在元素上。桌機視窗很窄，也可能搭配精準的滑鼠。查詢時要問實際需要的能力。下例連結在條件不成立時仍然可用，鍵盤操作有清楚的焦點提示，主要指標精準且支援懸停時，停在連結上會讓底線變粗。",
+      "`hover` 和 `pointer` 檢查主要的指向裝置。平板也可能接了滑鼠。`any-hover` 能檢查是否至少有一個可用裝置支援懸停。即使條件成立，讀者仍可能正用手指點螢幕。操作入口要讓不使用懸停的人也能找到。"
+    ],
+    "cn": [
+      "窗口宽就意味着有鼠标吗？",
+      "大型触摸屏可能很宽，却不便悬停。桌面窗口很窄，也可能配有精确的鼠标。应该查询实际需要的能力。下例中的链接在条件不成立时仍能操作，键盘用户有清晰的焦点提示，主要指针精准且支持悬停时，停在链接上会让下划线变粗。",
+      "`hover` 和 `pointer` 检查主要指针设备。平板也可能接了鼠标。`any-hover` 检查是否至少有一个可用设备支持悬停。即使满足条件，读者也可能正在用手指点屏幕。操作入口应当让不使用悬停的人也能找到。"
+    ],
+    "ja": [
+      "広い画面でもマウスがあるとは限らない",
+      "大きなタッチ画面では幅が広くてもホバーが難しいことがあります。逆に狭いデスクトップのウィンドウでも精密なポインターが使えます。必要な能力を直接問い合わせます。下のリンクは条件が偽でも使え、キーボード操作にはフォーカス表示があり、主要なポインターが精密でホバーしやすい場合はリンクに重ねると下線が太くなります。",
+      "`hover` と `pointer` が調べるのは主要なポインティングデバイスです。タブレットにマウスを接続していることもあります。`any-hover` なら使える機器のどれかでホバーできるか分かります。一致しても利用者は指でタップしているかもしれません。ホバーなしでも操作できるようにします。"
+    ],
+    "ko": [
+      "넓은 창이라고 마우스가 있는 것은 아니다",
+      "큰 터치 화면은 너비가 넓어도 호버하기 어려울 수 있습니다. 반대로 좁은 데스크톱 창에서도 정밀한 포인터를 쓸 수 있습니다. 실제로 필요한 기능을 검사하세요. 아래 링크는 조건이 거짓이어도 작동합니다. 키보드로 접근하면 초점이 표시됩니다. 주 포인터가 정밀하고 호버하기 쉬운 기기에서는 링크에 포인터를 올리면 밑줄이 굵어집니다.",
+      "`hover`와 `pointer`는 주 포인팅 장치를 검사합니다. 태블릿에 마우스도 연결했을 수 있습니다. `any-hover`로 사용 가능한 장치 중 하나라도 호버할 수 있는지 알 수 있습니다. 참이어도 사용자는 손으로 화면을 누르고 있을 수 있습니다. 호버 없이도 조작할 수 있게 하세요."
+    ],
+    "th": [
+      "หน้าต่างกว้างไม่ได้บอกว่ามีเมาส์",
+      "จอสัมผัสขนาดใหญ่อาจกว้างแต่ไม่สะดวกต่อการชี้ค้าง ส่วนหน้าต่างเดสก์ท็อปแคบ ๆ ก็ใช้ตัวชี้ที่แม่นยำได้ ตรวจสอบความสามารถที่ต้องใช้โดยตรง ลิงก์ตัวอย่างนี้กดได้แม้เงื่อนไขเป็นเท็จ มีกรอบโฟกัสเมื่อใช้แป้นพิมพ์ หากตัวชี้หลักแม่นยำและชี้ค้างได้สะดวก เส้นใต้จะหนาขึ้นเมื่อชี้ค้างบนลิงก์",
+      "`hover` และ `pointer` ตรวจอุปกรณ์ชี้ตำแหน่งหลัก แท็บเล็ตอาจต่อเมาส์ไว้ด้วย `any-hover` ใช้ตรวจว่ามีอุปกรณ์ใดอย่างน้อยหนึ่งชิ้นชี้ค้างได้หรือไม่ แม้เป็นจริง ผู้อ่านก็อาจกำลังแตะจอด้วยนิ้ว ควรให้ใช้งานได้โดยไม่ต้องชี้ค้าง"
+    ],
+    "css": "a:focus-visible { outline: 2px solid currentColor; }\n@media (hover: hover) and (pointer: fine) {\n  a:hover { text-decoration-thickness: 3px; }\n}",
+    "html": "<a href=\"#details\" tabindex=\"0\">Details</a>\n<p id=\"details\" tabindex=\"-1\">$24 · 2 days</p>",
+    "source": "https://www.w3.org/TR/mediaqueries-4/#mf-interaction"
+  },
+  {
+    "id": "matched-but-overridden",
+    "en": [
+      "When a matching query seems to do nothing",
+      "A true condition admits its rules into the cascade. It does not give the selectors extra specificity. In this example a wide viewport makes both rules eligible for the list. The first selector contains two classes. Its one-column value still wins against the single class inside the media query.",
+      "In the Styles pane, temporarily disable `grid-template-columns: 1fr` and leave `display: grid` active. If two columns appear, changing the breakpoint will not solve the conflict. Give the base and the wide rule the same intentional scope, or lower the base selector’s specificity with `:where(.sidebar)`. Separately check that the element is actually a grid container. A winning track declaration cannot create a grid on its own."
+    ],
+    "tw": [
+      "條件成立，為什麼畫面沒變？",
+      "條件成立只會讓規則參與階層串接，不會增加選擇器權重。下例在寬視窗裡，兩條規則都符合這份清單。第一個選擇器有兩個類別，指定的一欄仍會贏過媒體查詢裡只有一個類別的規則。",
+      "在樣式面板暫時停用 `grid-template-columns: 1fr`，保留 `display: grid`。如果變成兩欄，改斷點也無法解決衝突。讓基礎規則與寬版規則選取相同範圍，或用 `:where(.sidebar)` 降低基礎選擇器的權重。另外要確認元素確實是 Grid 容器。就算欄寬宣告生效，也不會自動建立 Grid。"
+    ],
+    "cn": [
+      "条件成立，为什么页面没变？",
+      "条件成立只会让规则参与层叠，不会增加选择器优先级。下面的列表在宽窗口里同时匹配两条规则。第一个选择器有两个类，它设置的一列仍会胜过媒体查询里只有一个类的规则。",
+      "在样式面板暂时禁用 `grid-template-columns: 1fr`，保留 `display: grid`。如果出现两列，修改断点也解决不了冲突。让基础规则和宽屏规则选取相同范围，或用 `:where(.sidebar)` 降低基础选择器的优先级。另外要确认元素确实是网格容器。即使列定义胜出，也不会自动建立网格。"
+    ],
+    "ja": [
+      "条件に一致しても表示が変わらない",
+      "条件が真になると中のルールがカスケードに参加できます。セレクターの詳細度は上がりません。下のリストは広い画面で両方に一致します。最初のセレクターにはクラスが二つあり、メディアクエリー内のクラス一つのルールよりも一列の指定が優先されます。",
+      "スタイルパネルで `display: grid` は残し、`grid-template-columns: 1fr` だけを一時的に無効にします。二列になるならブレークポイントを変えても解決しません。両方のセレクターの範囲をそろえるか、`:where(.sidebar)` で基本ルールの詳細度を下げます。実際にグリッドコンテナーになっていることも確認します。列の指定だけではグリッドは作られません。"
+    ],
+    "ko": [
+      "조건이 참인데 화면이 그대로일 때",
+      "조건이 참이 되면 안쪽 규칙이 캐스케이드에 참여합니다. 선택자의 명시도는 올라가지 않습니다. 아래 목록은 넓은 화면에서 두 규칙에 모두 일치합니다. 첫 선택자에는 클래스가 두 개라 미디어 쿼리 안의 클래스 하나짜리 규칙보다 한 열 설정이 우선합니다.",
+      "스타일 패널에서 `display: grid`는 유지하고 `grid-template-columns: 1fr`만 잠시 끄세요. 두 열이 나타난다면 중단점을 바꿔도 충돌을 해결할 수 없습니다. 기본 규칙과 넓은 화면 규칙의 선택 범위를 맞추거나 `:where(.sidebar)`로 기본 선택자의 명시도를 낮추세요. 실제 그리드 컨테이너인지도 확인하세요. 열 선언이 우선해도 그 자체로 그리드가 만들어지지는 않습니다."
+    ],
+    "th": [
+      "เงื่อนไขเป็นจริงแต่หน้าตาไม่เปลี่ยน",
+      "เมื่อเงื่อนไขเป็นจริง กฎด้านในจะเข้าร่วมคาสเคดได้ แต่ความเจาะจงของซีเล็กเตอร์ไม่เพิ่มขึ้น บนจอกว้างรายการด้านล่างตรงทั้งสองกฎ ซีเล็กเตอร์แรกมีสองคลาส การกำหนดหนึ่งคอลัมน์จึงยังชนะกฎที่มีคลาสเดียวในมีเดียคิวรี",
+      "ในแผงสไตล์ให้ปิด `grid-template-columns: 1fr` ชั่วคราวโดยคง `display: grid` ไว้ ถ้ากลายเป็นสองคอลัมน์ การเปลี่ยนเบรกพอยต์ก็แก้ข้อขัดแย้งนี้ไม่ได้ ให้กฎพื้นฐานและกฎจอกว้างเลือกขอบเขตเดียวกัน หรือลดความเจาะจงของซีเล็กเตอร์ในกฎพื้นฐานด้วย `:where(.sidebar)` และตรวจว่าองค์ประกอบนั้นเป็นคอนเทนเนอร์กริดจริง เพราะกำหนดคอลัมน์อย่างเดียวไม่ได้สร้างกริด"
+    ],
+    "css": ".sidebar .items {\n  display: grid;\n  grid-template-columns: 1fr;\n}\n@media (width >= 600px) {\n  .items { grid-template-columns: 1fr 1fr; }\n}",
+    "html": "<aside class=\"sidebar\">\n  <ul class=\"items\"><li>A</li><li>B</li></ul>\n</aside>"
+  },
+  {
+    "id": "test-the-document",
+    "en": [
+      "Ask the document what matched",
+      "Select the frame that contains the grid in the console’s execution context. Evaluate `matchMedia('(min-width: 360px)').matches`. In the example above you should get `false` at 359px and `true` at 360px. Run the same expression in the outer page and you may get a different answer. A narrow preview on a laptop makes the difference obvious.",
+      "This is also a useful bug report. Include the exact query, which document evaluated it, the returned boolean and the grid’s computed `grid-template-columns`. Those facts separate a condition that never matched from a rule that matched but lost, and from a track size that was simply too small for its contents."
+    ],
+    "tw": [
+      "直接問這份文件符合條件嗎？",
+      "在主控台的執行環境選擇包含 Grid 的內嵌文件，執行 `matchMedia('(min-width: 360px)').matches`。上方範例在 359px 會得到 `false`，在 360px 得到 `true`。切回外層網頁執行相同的指令，答案可能不同。用筆電開窄版預覽，差異就很明顯。",
+      "回報問題時，附上完整查詢、執行查詢的文件、布林結果，以及 Grid 的 `grid-template-columns` 計算結果。這能幫你區分條件沒有成立、規則符合卻被蓋過，或只是欄位太窄放不下內容。"
+    ],
+    "cn": [
+      "直接询问当前文档",
+      "在控制台的执行环境中选择网格所在的嵌入文档，运行 `matchMedia('(min-width: 360px)').matches`。上方示例在 359px 会得到 `false`，在 360px 得到 `true`。回到外层网页运行相同的表达式，答案可能不同。在笔记本上打开窄屏预览就很容易看出差异。",
+      "报告问题时附上完整查询、执行查询的文档、布尔结果，以及网格的 `grid-template-columns` 计算结果。这能帮你区分条件没有成立、规则匹配却被覆盖，或仅仅是列太窄放不下内容。"
+    ],
+    "ja": [
+      "文書に直接問い合わせる",
+      "コンソールの実行コンテキストでグリッドを含むフレームを選び、`matchMedia('(min-width: 360px)').matches` を評価します。上の例では 359px で `false`、360px で `true` です。外側のページで同じ式を実行すると答えが違うことがあります。ノート PC でプレビューを狭くすると違いがよく分かります。",
+      "不具合の報告にはクエリー全文、評価した文書、真偽値、グリッドの `grid-template-columns` の計算結果を添えます。条件が偽だったのか、一致したルールが負けたのか、単に列が内容に対して狭すぎたのかを切り分けられます。"
+    ],
+    "ko": [
+      "문서에 직접 물어보기",
+      "콘솔 실행 컨텍스트에서 그리드가 들어 있는 프레임을 선택하고 `matchMedia('(min-width: 360px)').matches`를 실행하세요. 위 예제에서 359px이면 `false`, 360px이면 `true`입니다. 바깥 페이지에서 같은 식을 실행하면 답이 다를 수 있습니다. 노트북에서 미리 보기를 좁혀 보면 차이가 분명해집니다.",
+      "버그를 제보할 때는 쿼리 전체, 평가한 문서, 반환된 불리언 값과 그리드의 `grid-template-columns` 계산 결과를 적으세요. 조건이 거짓이었는지, 일치한 규칙이 덮였는지, 단순히 열이 내용보다 좁았는지 구분할 수 있습니다."
+    ],
+    "th": [
+      "ถามเอกสารโดยตรงว่าเงื่อนไขตรงหรือไม่",
+      "เลือกเฟรมที่มีกริดในบริบทการทำงานของคอนโซล แล้วรัน `matchMedia('(min-width: 360px)').matches` ในตัวอย่างด้านบนจะได้ `false` ที่ 359px และ `true` ที่ 360px เมื่อกลับไปรันในหน้าด้านนอก คำตอบอาจต่างกัน ลองใช้หน้าพรีวิวแคบบนแล็ปท็อปจะเห็นชัด",
+      "เมื่อรายงานปัญหา ให้แนบคิวรีเต็ม เอกสารที่ใช้ประเมิน ค่าจริงหรือเท็จที่ได้ และผลคำนวณ `grid-template-columns` ของกริด ข้อมูลนี้ช่วยแยกได้ว่าเงื่อนไขไม่ตรง กฎตรงแต่ถูกเขียนทับ หรือคอลัมน์แคบเกินไปสำหรับเนื้อหา"
+    ],
+    "source": "https://developer.mozilla.org/en-US/docs/Web/API/Window/matchMedia"
+  }
+]

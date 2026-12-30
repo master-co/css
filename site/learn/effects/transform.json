@@ -17,32 +17,32 @@
       "translate"
     ],
     "en": [
-      "Transform combines functions in order. Rotating the coordinate system changes the direction of a following translation.",
+      "Use `transform` to move, rotate, scale or skew a box after layout. Changing the order of the functions can change where the box lands.",
       "Swap the functions. A moves from the right of the dashed square to its lower right. The 56px translation now follows a tilted x-axis.",
       "Transforms preserve the original layout slot. Reserve space separately if the moved box overlaps its neighbors."
     ],
     "tw": [
-      "transform 依序組合函式。先旋轉座標系統會改變後續平移的方向。",
+      "使用 `transform` 在排版完成後移動、旋轉、縮放或傾斜盒子。調換函式順序可能改變盒子最後落下的位置。",
       "對調兩個函式。A 從虛線框右側移到右下方，因為 56px 的平移現在沿著傾斜的 x 軸進行。",
       "變形會保留原本的排版位置。若移動後蓋到鄰近元素，請另留空間。"
     ],
     "cn": [
-      "transform 按顺序组合函数。先旋转坐标系会改变后续平移的方向。",
+      "使用 `transform` 在布局完成后移动、旋转、缩放或倾斜盒子。调换函数顺序可能改变盒子的最终位置。",
       "对调两个函数。A 从虚线框右侧移到右下方，因为 56px 的平移现在沿着倾斜的 x 轴进行。",
       "变换会保留原来的布局位置。若移动后盖住相邻元素，请另留空间。"
     ],
     "ja": [
-      "transform は関数を順に組み合わせます。座標系を先に回転すると続く移動の向きが変わります。",
+      "`transform` でレイアウト後のボックスを移動、回転、拡大縮小、傾斜できます。関数の順序によって最終的な位置が変わることがあります。",
       "関数の順番を入れ替えます。56px の移動が傾いた x 軸に沿うため、A は破線の右から右下へ移ります。",
       "変形前の配置領域は残ります。隣と重なる場合は別途空間を確保します。"
     ],
     "ko": [
-      "transform은 함수를 순서대로 합칩니다. 좌표계를 먼저 회전하면 다음 이동 방향이 바뀝니다.",
+      "`transform`으로 배치가 끝난 상자를 이동하거나 회전하고, 크기를 바꾸거나 기울일 수 있습니다. 함수 순서에 따라 상자의 최종 위치가 달라질 수 있습니다.",
       "함수 순서를 바꾸세요. 기울어진 x축을 따라 56px 이동하므로 A가 점선 오른쪽에서 오른쪽 아래로 갑니다.",
       "변환 전 공간은 그대로 남습니다. 이동한 상자가 이웃과 겹치면 공간을 따로 확보하세요."
     ],
     "th": [
-      "transform รวมฟังก์ชันตามลำดับ การหมุนระบบพิกัดก่อนจะเปลี่ยนทิศทางการเลื่อนที่ตามมา",
+      "ใช้ `transform` เพื่อเลื่อน หมุน ย่อขยาย หรือเอียงกล่องหลังจัดเลย์เอาต์ การเปลี่ยนลำดับฟังก์ชันอาจทำให้ตำแหน่งสุดท้ายของกล่องเปลี่ยนไป",
       "สลับฟังก์ชัน A จะย้ายจากขวาของกรอบเส้นประไปทางขวาล่าง เพราะระยะ 56px วัดตามแกน x ที่เอียงแล้ว",
       "ตำแหน่งเดิมในผังยังถูกจองไว้ หากกล่องทับกล่องข้างเคียงให้เว้นพื้นที่เพิ่ม"
     ]
@@ -66,32 +66,32 @@
       "perspective-origin"
     ],
     "en": [
-      "Transform-origin chooses the pivot for rotation and scaling. Moving it changes which point stays fixed.",
+      "Set `transform-origin` on a rotating or scaling element to choose the point it pivots around. The position is measured within its transform reference box.",
       "Switch from center to left center. The arrow keeps its 20° tilt, but the midpoint of its left edge now touches the original edge.",
       "A pure translation looks identical at either origin. Use rotation to locate a suspected pivot."
     ],
     "tw": [
-      "transform-origin 選擇旋轉和縮放的支點。移動支點可以改變哪一點保持不動。",
+      "在旋轉或縮放的元素上設定 `transform-origin`，指定變形時的軸心。軸心位置以該元素的變形參考框為基準。",
       "從 center 切到 left center。箭頭仍傾斜 20°，但左邊緣的中點現在貼著原本的左邊緣。",
       "單純平移時，兩種原點看起來相同。想確認支點位置，可用旋轉測試。"
     ],
     "cn": [
-      "transform-origin 选择旋转和缩放的支点。移动支点可以改变哪个点保持不动。",
+      "在旋转或缩放的元素上设置 `transform-origin`，指定变换的中心点。其位置以该元素的变换参考框为基准。",
       "从 center 切到 left center。箭头仍倾斜 20°，但左边缘的中点现在贴着原来的左边缘。",
       "单纯平移时，两种原点看起来相同。想确认支点位置，可用旋转测试。"
     ],
     "ja": [
-      "transform-origin は回転や拡大縮小の支点を決めます。移すと固定される点が変わります。",
+      "回転や拡大縮小を行う要素に `transform-origin` を指定し、支点を決めます。支点の位置は変形の参照ボックスを基準にします。",
       "center を left center に変えます。矢印の傾きは 20° のまま、左辺の中点が元の左辺に接します。",
       "平行移動だけではどちらの原点でも同じ見た目です。支点を調べるには回転させます。"
     ],
     "ko": [
-      "transform-origin은 회전과 크기 조절의 중심점을 정합니다. 중심을 옮기면 고정되는 점이 바뀝니다.",
+      "회전하거나 확대·축소할 요소에 `transform-origin`을 지정해 중심을 정합니다. 이 위치는 해당 요소의 변환 기준 상자에서 측정합니다.",
       "center에서 left center로 바꾸세요. 화살표는 20°를 유지하지만 왼쪽 변의 중점이 원래 변에 닿습니다.",
       "평행 이동만 하면 어느 원점이든 똑같아 보입니다. 회전시켜 중심점을 확인하세요."
     ],
     "th": [
-      "transform-origin กำหนดจุดหมุนและจุดอ้างอิงในการย่อขยาย การย้ายจุดนี้เปลี่ยนตำแหน่งที่อยู่นิ่ง",
+      "กำหนด `transform-origin` บนองค์ประกอบที่จะหมุนหรือย่อขยายเพื่อเลือกจุดศูนย์กลาง โดยวัดตำแหน่งจากกล่องอ้างอิงของการแปลงรูป",
       "เปลี่ยน center เป็น left center ลูกศรยังเอียง 20° แต่จุดกึ่งกลางด้านซ้ายจะสัมผัสขอบเดิม",
       "การเลื่อนอย่างเดียวให้ภาพเหมือนกันทั้งสองจุด ลองหมุนเพื่อตรวจตำแหน่งจุดหมุน"
     ]
@@ -114,8 +114,8 @@
       "fill"
     ],
     "en": [
-      "Transform-box selects the reference rectangle for a transform. In SVG the viewport and the painted shape may have different centers.",
-      "At view-box, a half turn moves the blue square across the canvas. Fill-box centers the rotation on the square itself, covering the pale copy.",
+      "Use transform-box to choose a transform’s reference rectangle. In SVG the viewport and the painted shape may have different centers.",
+      "With view-box, a half turn moves the blue square across the canvas. Switch to fill-box to rotate the square around its own center, covering the pale copy.",
       "Setting the origin to center is only half the setup. Check which box supplies that center."
     ],
     "tw": [
@@ -129,7 +129,7 @@
       "把原点设为 center 只完成一半。还要检查中心是以哪个框计算。"
     ],
     "ja": [
-      "transform-box は変形の基準となる矩形を選びます。SVG の表示領域と図形の中心は異なることがあります。",
+      "transform-box は変形の基準となる矩形を選びます。SVG のビューポートと図形の中心は異なることがあります。",
       "view-box では半回転で青い正方形が反対側に移ります。fill-box では図形自身の中心で回り、淡い複製に重なります。",
       "原点を center にしたら、どの箱の中心かも確認します。"
     ],
@@ -139,7 +139,7 @@
       "원점을 center로 설정한 뒤 어느 상자의 중심인지도 확인하세요."
     ],
     "th": [
-      "transform-box เลือกสี่เหลี่ยมอ้างอิงสำหรับการแปลง ใน SVG จุดกลางของพื้นที่แสดงผลกับรูปทรงอาจต่างกัน",
+      "transform-box เลือกสี่เหลี่ยมอ้างอิงสำหรับการแปลง ใน SVG จุดศูนย์กลางของวิวพอร์ตกับรูปทรงอาจต่างกัน",
       "ที่ view-box การหมุนครึ่งรอบย้ายสี่เหลี่ยมสีน้ำเงินไปอีกฝั่ง เมื่อใช้ fill-box จะหมุนรอบตัวเองและทับสำเนาสีอ่อน",
       "หลังตั้งจุดกำเนิดเป็น center ให้ตรวจด้วยว่าเป็นศูนย์กลางของกล่องใด"
     ]
@@ -161,7 +161,7 @@
       "opacity"
     ],
     "en": [
-      "Transform-style determines whether children retain depth in a shared 3D scene. Set it on the intermediate container.",
+      "The transform-style property determines whether children retain depth in a shared 3D scene. Set it on the intermediate container.",
       "Enable preserve-3d. A projects to the right of the tilted panel because its 40px displacement toward the viewer survives the parent rotation.",
       "Some grouping effects force flattening. Inspect intermediate containers for opacity below 1 and overflow set to hidden."
     ],
@@ -209,7 +209,7 @@
       "transform"
     ],
     "en": [
-      "Perspective sets a viewing distance for transformed children. A shorter distance makes differences in depth more pronounced.",
+      "CSS perspective sets a viewing distance for transformed children. A shorter distance makes differences in depth more pronounced.",
       "Apply 180px to the parent. The near edge of the rotated card becomes taller than the far edge, revealing a trapezoid.",
       "A flat child with no depth difference may look unchanged. Rotate around the x or y axis to reveal the perspective."
     ],
@@ -230,7 +230,7 @@
     ],
     "ko": [
       "perspective는 변환된 자식을 바라보는 거리를 정합니다. 거리가 짧을수록 깊이 차이가 두드러집니다.",
-      "부모에 180px를 적용하세요. 회전한 카드의 가까운 변이 먼 변보다 길어져 사다리꼴로 보입니다.",
+      "부모에 180px을 적용하세요. 회전한 카드의 가까운 변이 먼 변보다 길어져 사다리꼴로 보입니다.",
       "깊이 차이가 없는 평면은 그대로 보일 수 있습니다. x축이나 y축을 중심으로 회전해 원근감을 확인하세요."
     ],
     "th": [
@@ -257,7 +257,7 @@
       "translate"
     ],
     "en": [
-      "Perspective-origin places the viewer relative to the parent. Objects closer to the viewer expand away from this point.",
+      "Use perspective-origin to place the viewpoint relative to the parent. Objects closer to the viewer expand away from this point.",
       "Move the viewpoint from left to right. The enlarged panel now aligns with the dashed right edge and extends to the left.",
       "The property needs perspective on the same container. To move a rotation pivot instead, change transform-origin on the rotating element."
     ],
@@ -306,7 +306,7 @@
       "scale"
     ],
     "en": [
-      "Rotate turns an element independently of its transform list. A single angle rotates in the plane of the screen.",
+      "The rotate property turns an element independently of its transform list. A single angle rotates in the plane of the screen.",
       "Choose 90deg. In this left-to-right example the arrow points down. Its existing 1.2 scale still applies.",
       "Ordinary inline text cannot be transformed this way. Make the arrow an inline-block so it has a transformable box."
     ],
@@ -355,7 +355,7 @@
       "transform"
     ],
     "en": [
-      "Scale resizes the rendered box around its origin. With two factors the first controls width and the second height.",
+      "Use scale to resize the rendered box around its origin. With two factors the first controls width and the second height.",
       "Choose 1.5 1. The box grows rightward from 96px to 144px while its height stays at 56px. The letter widens too.",
       "To keep letter shapes intact when expanding a panel, change its width or scale a separate background layer."
     ],
@@ -404,7 +404,7 @@
       "left"
     ],
     "en": [
-      "Translate offsets a box without rearranging its neighbors. A horizontal percentage uses the width of its own reference box.",
+      "The translate property offsets a box without rearranging its neighbors. A horizontal percentage uses the width of its own reference box.",
       "Select 50%. A shifts by 40px, half its 80px width. The 180px track does not determine the distance.",
       "For absolute centering, position the element at 50% of its container first, then translate it back by half its own width."
     ],
@@ -429,7 +429,7 @@
       "절대 위치로 가운데에 놓으려면 컨테이너의 50% 위치에서 자체 너비의 절반만큼 되돌리세요."
     ],
     "th": [
-      "translate เลื่อนกล่องโดยไม่จัดวางเพื่อนบ้านใหม่ ค่าร้อยละแนวนอนอิงความกว้างของกล่องอ้างอิงของตัวเอง",
+      "translate เลื่อนกล่องโดยไม่เปลี่ยนตำแหน่งขององค์ประกอบข้างเคียง ค่าร้อยละแนวนอนอิงความกว้างของกล่องอ้างอิงของตัวเอง",
       "เลือก 50% แล้ว A เลื่อน 40px ซึ่งเป็นครึ่งหนึ่งของความกว้าง 80px ความกว้างราง 180px ไม่มีผลต่อระยะนี้",
       "หากจัดกึ่งกลางด้วยตำแหน่งสัมบูรณ์ ให้วางที่ 50% ของกล่องบรรจุก่อนแล้วเลื่อนกลับครึ่งหนึ่งของความกว้างตัวเอง"
     ]
@@ -453,7 +453,7 @@
       "transform"
     ],
     "en": [
-      "Will-change hints at an upcoming change. Naming transform creates a stacking context even before any movement starts.",
+      "The will-change property tells the browser what may change soon. Naming transform creates a stacking context even before any movement starts.",
       "Enable transform as the hint. A now paints under B where they overlap. A’s z-index of 5 is confined to its parent’s new context.",
       "Extra layers can cost memory. Profile first and remove the hint once the expected change ends."
     ],

@@ -1,0 +1,199 @@
+[
+  {
+    "id": "follow-the-text",
+    "en": [
+      "Trace the reading path before counting columns",
+      "The four labels are consecutive parts of one stream. In one column, each `32px` label follows the previous one, giving a total height of `128px`. In two balanced columns the browser finds a break between B and C. The height drops to `64px` because both pairs fit in that height. The document still contains A, B, C and D in that order.",
+      "Try making A much longer than B. A break can now fall in a different place. C has no obligation to start opposite A or D opposite B. This independence suits a glossary or continuous article. A pricing comparison that readers scan sideways needs a layout with shared rows."
+    ],
+    "tw": [
+      "先看閱讀順序再算欄數",
+      "四個標籤屬於同一段連續內容。單欄時每個標籤高 `32px`，依序往下排，總高 `128px`。平衡為兩欄時，瀏覽器在 B 和 C 之間換欄。兩組各自都放得進 `64px`，因此總高降到這個數字。文件順序仍是 A、B、C、D。",
+      "試著讓 A 比 B 長很多，換欄的位置可能就變了。C 不一定與 A 齊頭，D 也不一定對齊 B。這種自由度適合用在詞彙表或連續文章。若是要讓讀者橫向對照的價目表，就需要共用列的排版方式。"
+    ],
+    "cn": [
+      "先看阅读顺序再算栏数",
+      "四个标签属于同一段连续内容。单栏时每个标签高 `32px`，依次往下排，总高 `128px`。均衡分为两栏时，浏览器在 B 和 C 之间换栏。两组各自都能放进 `64px`，因此总高降到这个数值。文档顺序仍是 A、B、C、D。",
+      "试着让 A 比 B 长很多，换栏的位置可能就变了。C 不一定与 A 齐头，D 也不一定对齐 B。这种灵活性适合词汇表或连续文章。如果是让读者横向对照的价目表，就需要共享行的布局方式。"
+    ],
+    "ja": [
+      "段数を数える前に読む順序を追う",
+      "4 つのラベルは一続きの内容です。1 段では高さ `32px` のラベルが順に並び、計 `128px` になります。2 段で高さを揃えると、ブラウザーは B と C の間で改段します。どちらの組も `64px` に収まるので、全体の高さもそこまで下がります。文書の順序は A、B、C、D のままです。",
+      "A を B よりかなり長くしてみます。改段の位置が変わることがあります。C が A の横から始まるとも、D が B の横に来るとも限りません。用語集や一続きの記事に向く性質です。横に見比べる価格表には行を共有するレイアウトが必要です。"
+    ],
+    "ko": [
+      "단 수를 세기 전에 읽는 순서 따라가기",
+      "레이블 네 개는 하나로 이어지는 내용입니다. 한 단에서는 높이 `32px`인 레이블이 차례로 놓여 전체 높이가 `128px`이 됩니다. 두 단의 높이를 맞추면 브라우저가 B와 C 사이에서 단을 나눕니다. 두 쌍이 각각 `64px`에 들어가므로 전체 높이도 그만큼으로 줄어듭니다. 문서 순서는 여전히 A, B, C, D입니다.",
+      "A를 B보다 훨씬 길게 만들어 봅니다. 단을 나누는 위치가 달라질 수 있습니다. C가 A 옆에서 시작하거나 D가 B와 나란히 놓인다는 보장은 없습니다. 이런 특성은 용어집이나 이어지는 글에 적합합니다. 가로로 비교하는 가격표에는 행을 공유하는 레이아웃이 필요합니다."
+    ],
+    "th": [
+      "ดูลำดับการอ่านก่อนนับคอลัมน์",
+      "ป้ายทั้งสี่เป็นเนื้อหาที่ไหลต่อกัน เมื่อมีหนึ่งคอลัมน์ ป้ายสูง `32px` แต่ละอันจะเรียงลงมารวมสูง `128px` เมื่อแบ่งสองคอลัมน์ให้สมดุล เบราว์เซอร์จะตัดระหว่าง B กับ C ความสูงรวมลดเหลือ `64px` เพราะแต่ละคู่ใส่ได้พอดีในความสูงนี้ ลำดับในเอกสารยังเป็น A, B, C, D",
+      "ลองทำให้ A ยาวกว่า B มาก ๆ จุดเปลี่ยนคอลัมน์อาจเปลี่ยนไป C ไม่จำเป็นต้องเริ่มตรงกับ A และ D ก็ไม่จำเป็นต้องอยู่ตรงกับ B ลักษณะนี้เหมาะกับอภิธานศัพท์หรือบทความที่อ่านต่อเนื่อง ส่วนตารางราคาเปรียบเทียบในแนวนอนควรใช้รูปแบบที่มีแถวร่วมกัน"
+    ]
+  },
+  {
+    "id": "preferred-width",
+    "keys": [
+      "auto",
+      "1",
+      "2",
+      "80px",
+      "80px 3"
+    ],
+    "en": [
+      "Choose a column count, a width or both",
+      "Reset both the count and width to their automatic values. This removes the multicolumn layout created by this shorthand.",
+      "Request a single column while keeping a multicolumn formatting context. This differs from resetting both settings to automatic.",
+      "Request two columns regardless of how narrow they become. Allow for the gap before dividing the available width.",
+      "Suggest a column width and let the browser calculate a suitable count. The final column width can be larger so that unused space is distributed. A single column can shrink below the suggestion.",
+      "Use the suggested width but cap the planned count at three. Extra columns can still appear if the height is constrained and the content overflows."
+    ],
+    "tw": [
+      "指定欄數、欄寬或兩者",
+      "將欄數和欄寬都重設為自動，移除這個簡寫建立的多欄排版。",
+      "要求單欄，仍保留多欄格式化上下文。這與兩項設定都恢復自動不同。",
+      "要求兩欄，即使欄寬變得很窄。分配可用寬度前要先扣除間距。",
+      "提供建議欄寬，由瀏覽器計算合適的欄數。分配多餘空間後，實際欄寬可能更大。只剩一欄時也可能縮到比建議值窄。",
+      "依建議寬度排版，預計欄數最多三欄。若高度受限而內容溢出，仍可能產生額外的欄。"
+    ],
+    "cn": [
+      "指定栏数、栏宽或两者",
+      "将栏数和栏宽都重置为自动，移除这个简写属性建立的多栏布局。",
+      "要求单栏，仍保留多栏格式化上下文。这与两项设置都恢复自动不同。",
+      "要求两栏，即使栏宽变得很窄。分配可用宽度前要先扣除间距。",
+      "提供建议栏宽，由浏览器计算合适的栏数。分配多余空间后，实际栏宽可能更大。只剩一栏时也可能缩到比建议值窄。",
+      "按建议宽度排版，预计栏数最多三栏。如果高度受限而内容溢出，仍可能产生额外的栏。"
+    ],
+    "ja": [
+      "段数と段幅を選ぶ",
+      "段数と段幅を両方とも自動に戻し、この一括指定で作った段組みを解除します。",
+      "1 段を要求し、段組みの整形コンテキストは維持します。両方を自動に戻す場合とは異なります。",
+      "幅が狭くなっても 2 段を要求します。幅を分ける前に間隔を差し引きます。",
+      "段幅の目安を示し、段数はブラウザーに決めてもらいます。余った空間を配るので実際の段幅は広がることがあります。1 段なら目安より狭くなることもあります。",
+      "段幅の目安を使い、予定する段数を 3 段までにします。高さが限られ、内容があふれると追加の段ができることもあります。"
+    ],
+    "ko": [
+      "단 수와 단 너비 선택하기",
+      "단 수와 너비를 모두 자동으로 되돌려 이 단축 속성이 만든 다단 레이아웃을 해제합니다.",
+      "한 단을 요청하되 다단 서식 맥락은 유지합니다. 두 설정을 모두 자동으로 돌리는 경우와 다릅니다.",
+      "아무리 좁아져도 두 단을 요청합니다. 너비를 나누기 전에 간격을 뺍니다.",
+      "단 너비의 기준을 제시하고 브라우저가 알맞은 단 수를 계산하게 합니다. 여분의 공간을 분배해 실제 너비가 더 넓어질 수 있습니다. 한 단이라면 제안한 너비보다 좁아질 수도 있습니다.",
+      "제안한 너비를 사용하되 계획한 단 수를 세 단으로 제한합니다. 높이가 제한되어 콘텐츠가 넘치면 추가 단이 생길 수 있습니다."
+    ],
+    "th": [
+      "เลือกจำนวนหรือความกว้างของคอลัมน์ หรือกำหนดทั้งคู่",
+      "คืนทั้งจำนวนและความกว้างเป็นอัตโนมัติ ยกเลิกการจัดหลายคอลัมน์ที่สร้างด้วยพร็อพเพอร์ตีแบบย่อนี้",
+      "ขอหนึ่งคอลัมน์โดยยังรักษาบริบทการจัดรูปแบบหลายคอลัมน์ไว้ จึงต่างจากการคืนทั้งสองค่าเป็นอัตโนมัติ",
+      "ขอสองคอลัมน์แม้จะแคบลงมาก ให้หักช่องว่างก่อนแบ่งความกว้างที่มี",
+      "เสนอความกว้างแล้วให้เบราว์เซอร์คำนวณจำนวนที่เหมาะสม ความกว้างจริงอาจมากขึ้นเมื่อแบ่งพื้นที่ที่เหลือ หากมีคอลัมน์เดียวอาจแคบกว่าค่าที่เสนอ",
+      "ใช้ความกว้างที่เสนอแต่จำกัดจำนวนที่วางแผนไว้ไม่เกินสามคอลัมน์ หากจำกัดความสูงแล้วเนื้อหาล้น ยังอาจมีคอลัมน์เพิ่มได้"
+    ],
+    "source": "https://www.w3.org/TR/css-multicol-1/#columns"
+  },
+  {
+    "id": "count-at-width",
+    "en": [
+      "Find the width that admits another column",
+      "With a suggested width of `80px` and a `12px` gap, two columns need `172px` and three need `264px`. Narrow the container from `172px` to `171px`. The two narrow columns become one wide column. At `200px` the browser can fit two, then divides the space left after the gap into two equal widths of `94px`.",
+      "The rule drawn between columns occupies part of the gap. Changing its thickness does not change those thresholds. Keep the rule thinner than the gap to leave breathing room on both sides. Measure the content area of the container when checking the calculation."
+    ],
+    "tw": [
+      "再加一欄需要多寬？",
+      "建議欄寬 `80px`、間距 `12px` 時，兩欄需要 `172px`，三欄需要 `264px`。將容器從 `172px` 縮到 `171px`，兩個窄欄就會變成一個寬欄。容器寬 `200px` 時放得下兩欄，瀏覽器將扣除間距的剩餘空間平分，每欄寬 `94px`。",
+      "欄間的分隔線畫在間距上。調整線條粗細不會改變換欄的寬度門檻。讓線條比間距窄，兩旁才有留白。驗算時請量容器的內容區。"
+    ],
+    "cn": [
+      "再加一栏需要多宽？",
+      "建议栏宽 `80px`、间距 `12px` 时，两栏需要 `172px`，三栏需要 `264px`。将容器从 `172px` 缩到 `171px`，两个窄栏就会变成一个宽栏。容器宽 `200px` 时放得下两栏，浏览器将扣除间距的剩余空间平分，每栏宽 `94px`。",
+      "栏间的分隔线画在间距上。调整线条粗细不会改变换栏的宽度门槛。让线条比间距窄，两旁才有留白。验算时请量容器的内容区。"
+    ],
+    "ja": [
+      "もう 1 段入る幅を求める",
+      "段幅の目安が `80px` で間隔が `12px` なら、2 段には `172px`、3 段には `264px` 必要です。コンテナーを `172px` から `171px` に縮めると、狭い 2 段が広い 1 段に変わります。`200px` では 2 段が入り、間隔を引いた残りを等分して各段が `94px` になります。",
+      "段の間の罫線は間隔の中に描かれます。線の太さを変えても段数が変わる幅は同じです。線を間隔より細くすると両側に余白を残せます。計算の確認にはコンテナーのコンテンツ領域を測ります。"
+    ],
+    "ko": [
+      "단이 하나 더 들어가는 너비 구하기",
+      "제안한 단 너비가 `80px`이고 간격이 `12px`이면 두 단에 `172px`, 세 단에 `264px`이 필요합니다. 컨테이너를 `172px`에서 `171px`로 줄이면 좁은 두 단이 넓은 한 단으로 바뀝니다. `200px`에서는 두 단이 들어가고 간격을 뺀 공간을 반씩 나눠 각 단이 `94px`이 됩니다.",
+      "단 사이의 구분선은 간격 안에 그려집니다. 선 두께를 바꿔도 단 수가 바뀌는 너비는 그대로입니다. 선이 간격보다 얇아야 양쪽에 빈 공간이 남습니다. 계산을 확인할 때는 컨테이너의 콘텐츠 영역을 측정합니다."
+    ],
+    "th": [
+      "ต้องกว้างเท่าใดจึงเพิ่มคอลัมน์ได้",
+      "เมื่อเสนอความกว้าง `80px` และเว้นระยะ `12px` สองคอลัมน์ต้องใช้ `172px` สามคอลัมน์ต้องใช้ `264px` ลองลดความกว้างคอนเทนเนอร์จาก `172px` เหลือ `171px` สองคอลัมน์แคบจะเปลี่ยนเป็นคอลัมน์กว้างคอลัมน์เดียว ที่ `200px` วางได้สองคอลัมน์ เบราว์เซอร์หักช่องว่างแล้วแบ่งเท่ากันได้คอลัมน์ละ `94px`",
+      "เส้นคั่นคอลัมน์วาดในช่องว่าง การเปลี่ยนความหนาเส้นไม่มีผลต่อจุดที่จำนวนคอลัมน์เปลี่ยน ใช้เส้นบางกว่าช่องว่างเพื่อให้เหลือที่ทั้งสองข้าง เวลาตรวจการคำนวณให้วัดพื้นที่เนื้อหาของคอนเทนเนอร์"
+    ],
+    "css": ".key {\n  columns: 80px 3;\n  column-gap: 12px;\n  column-rule: 1px solid currentColor;\n}",
+    "html": "<div class=\"key\">\n  <div>A</div><div>B</div><div>C</div>\n  <div>D</div><div>E</div><div>F</div>\n</div>",
+    "source": "https://www.w3.org/TR/css-multicol-1/#pseudo-algorithm"
+  },
+  {
+    "id": "readable-measure",
+    "en": [
+      "Let a glossary return to one column",
+      "A fixed count of two can produce very short lines on a phone. Try `columns: 18rem 2` with `column-gap: 2rem` on the glossary itself. With a `16px` root font, two columns become possible at `608px`. If a reader increases the root size to `20px`, that threshold becomes `760px`. The glossary can respond even when it is in a narrow sidebar on a large screen.",
+      "Apply `break-inside: avoid` to each short definition group. Leave long entries free to split so that one large entry does not push every other entry far away. Check the first and last term in each column after changing the font."
+    ],
+    "tw": [
+      "讓詞彙表在窄處回到單欄",
+      "固定兩欄可能讓手機上的每一行都很短。試著在詞彙表本身設定 `columns: 18rem 2` 與 `column-gap: 2rem`。根元素字級為 `16px` 時，寬度達 `608px` 就能排兩欄。讀者把根元素字級放大到 `20px` 時，門檻會變成 `760px`。即使放在大螢幕的窄側欄裡，詞彙表也能因應空間調整。",
+      "對每組簡短的詞條套用 `break-inside: avoid`。長詞條則保留換欄的彈性，避免單一長項目把其他項目推得太遠。換字型後請檢查各欄的第一個和最後一個詞條。"
+    ],
+    "cn": [
+      "让词汇表在窄处回到单栏",
+      "固定两栏可能让手机上的每一行都很短。试着在词汇表本身设置 `columns: 18rem 2` 和 `column-gap: 2rem`。根元素字号为 `16px` 时，宽度达到 `608px` 就能排两栏。读者把根元素字号放大到 `20px` 时，门槛会变成 `760px`。即使放在大屏幕的窄侧栏里，词汇表也能根据空间调整。",
+      "对每组简短的词条应用 `break-inside: avoid`。长词条则允许跨栏，避免单个长条目把其他条目推得太远。更换字体后请检查各栏的第一个和最后一个词条。"
+    ],
+    "ja": [
+      "狭い場所では用語集を 1 段に戻す",
+      "2 段に固定するとスマートフォンで 1 行が短くなりすぎることがあります。用語集自体に `columns: 18rem 2` と `column-gap: 2rem` を指定します。ルートのフォントサイズが `16px` なら幅 `608px` から 2 段にできます。読者がサイズを `20px` に拡大すると境目は `760px` になります。大画面の狭いサイドバーでも利用できる幅に応じて段数が変わります。",
+      "短い用語と説明の組には `break-inside: avoid` を指定します。長い項目は途中で分けられるようにして、他の項目が大きく押し出されるのを防ぎます。フォントを変更したら各段の最初と最後の項目を確認します。"
+    ],
+    "ko": [
+      "좁은 곳에서 용어집을 한 단으로 되돌리기",
+      "두 단으로 고정하면 휴대폰에서 한 줄이 너무 짧아질 수 있습니다. 용어집 자체에 `columns: 18rem 2`와 `column-gap: 2rem`을 지정해 봅니다. 루트 글꼴 크기가 `16px`이면 너비 `608px`부터 두 단을 쓸 수 있습니다. 독자가 루트 크기를 `20px`로 키우면 기준이 `760px`로 바뀝니다. 큰 화면의 좁은 사이드바에 있어도 용어집이 공간에 맞춰 바뀝니다.",
+      "짧은 용어와 설명을 묶은 요소에 `break-inside: avoid`를 적용합니다. 긴 항목은 나뉠 수 있게 두어 하나가 나머지를 멀리 밀어내지 않게 합니다. 글꼴을 바꾼 후 각 단의 첫 항목과 마지막 항목을 확인합니다."
+    ],
+    "th": [
+      "ให้อภิธานศัพท์กลับมาเป็นคอลัมน์เดียวเมื่อพื้นที่แคบ",
+      "การกำหนดสองคอลัมน์ตายตัวอาจทำให้แต่ละบรรทัดสั้นมากบนโทรศัพท์ ลองใช้ `columns: 18rem 2` กับ `column-gap: 2rem` บนตัวอภิธานศัพท์ เมื่อขนาดตัวอักษรรากเป็น `16px` จะเริ่มวางสองคอลัมน์ได้ที่ `608px` ถ้าผู้อ่านขยายเป็น `20px` เกณฑ์จะเปลี่ยนเป็น `760px` แม้อยู่ในแถบด้านข้างแคบ ๆ บนจอใหญ่ อภิธานศัพท์ก็ปรับตามพื้นที่ได้",
+      "ใช้ `break-inside: avoid` กับแต่ละกลุ่มคำศัพท์และคำอธิบายสั้น ๆ ส่วนรายการยาวให้ตัดข้ามคอลัมน์ได้ เพื่อไม่ให้รายการเดียวผลักรายการอื่นออกไปไกล หลังเปลี่ยนแบบอักษรให้ตรวจคำแรกและคำสุดท้ายในแต่ละคอลัมน์"
+    ],
+    "css": ".glossary {\n  columns: 18rem 2;\n  column-gap: 2rem;\n}\n.glossary > .short {\n  break-inside: avoid;\n}",
+    "html": "<dl class=\"glossary\" lang=\"en\">\n  <div class=\"short\">\n    <dt>Gutter</dt>\n    <dd>The gap between columns.</dd>\n  </div>\n  <div class=\"short\">\n    <dt>Spanner</dt>\n    <dd>A box that spans several columns.</dd>\n  </div>\n</dl>"
+  },
+  {
+    "id": "balance-or-fill",
+    "en": [
+      "When content runs off the side",
+      "The default `column-fill: balance` tries to distribute content evenly, subject to available breaks. Set a definite height and try `column-fill: auto` to fill one column before advancing. In the two-column preview, set `height: 64px` and add a fifth label. Each column holds two labels, so the fifth begins `212px` from the left, in a third column outside the `200px` container. A requested count is no guarantee against horizontal overflow.",
+      "For long reading on a small screen, try removing the height limit and returning to one column. Readers should be able to finish a passage without repeatedly scrolling up to find the next column. Check the print preview separately, where a page boundary gives the browser another place to continue."
+    ],
+    "tw": [
+      "內容為什麼跑到側邊？",
+      "預設的 `column-fill: balance` 會在可換欄的位置間盡量平均分配內容。設定明確高度，再試試 `column-fill: auto`，就能先填滿一欄再換下一欄。在兩欄預覽中設定 `height: 64px`，再加入第五個標籤。每欄只能放兩個，所以第五個會從距左緣 `212px` 處開始，落在 `200px` 寬容器外的第三欄。指定欄數無法保證不會橫向溢出。",
+      "在小螢幕閱讀長文時，可移除高度限制並恢復單欄。讀者應該能順著讀完一段內容，不必反覆往上捲動尋找下一欄。請另外檢查列印預覽，因為分頁時瀏覽器還可以在下一頁接續內容。"
+    ],
+    "cn": [
+      "内容为什么跑到了侧边？",
+      "默认的 `column-fill: balance` 会在允许换栏的位置之间尽量均衡分配内容。设置明确高度，再试试 `column-fill: auto`，就能先填满一栏再换下一栏。在双栏预览中设置 `height: 64px`，再添加第五个标签。每栏只能放两个，所以第五个会从距左边缘 `212px` 处开始，落在 `200px` 宽容器外的第三栏。指定栏数无法保证不会横向溢出。",
+      "在小屏幕上阅读长文时，可移除高度限制并恢复单栏。读者应该能顺着读完一段内容，不必反复向上滚动寻找下一栏。请另外检查打印预览，因为分页时浏览器还可以在下一页接续内容。"
+    ],
+    "ja": [
+      "内容が横にはみ出すとき",
+      "既定の `column-fill: balance` は改段できる位置を考慮して内容を均等に配ろうとします。高さを決めて `column-fill: auto` を試すと、1 段を埋めてから次に進みます。2 段のプレビューで `height: 64px` を指定して 5 つ目のラベルを追加します。各段に 2 つずつしか入らないので、5 つ目は左端から `212px` の位置、幅 `200px` のコンテナーの外にある 3 段目から始まります。段数を指定しても横にはみ出す可能性があります。",
+      "小さな画面で長文を読むときは、高さの制限を外して 1 段に戻す方法を試します。次の段を探して何度も上へスクロールせずに読み続けられるようにします。印刷では次のページにも続きを置けるので、印刷プレビューを別途確認します。"
+    ],
+    "ko": [
+      "내용이 옆으로 넘칠 때",
+      "기본값인 `column-fill: balance`는 단을 나눌 수 있는 지점을 고려해 내용을 고르게 배분합니다. 높이를 확정하고 `column-fill: auto`를 사용하면 한 단을 먼저 채운 뒤 다음 단으로 넘어갑니다. 두 단인 미리 보기에 `height: 64px`을 지정하고 다섯 번째 레이블을 추가합니다. 각 단에는 두 개씩만 들어갑니다. 따라서 다섯 번째는 왼쪽에서 `212px` 떨어진 세 번째 단에 놓이며 너비 `200px`인 컨테이너 밖으로 나갑니다. 단 수를 지정해도 가로로 넘칠 수 있습니다.",
+      "작은 화면에서 긴 글을 읽을 때는 높이 제한을 없애고 한 단으로 되돌려 봅니다. 독자가 다음 단을 찾으려고 계속 위로 스크롤하지 않아도 글을 끝까지 읽을 수 있어야 합니다. 인쇄에서는 다음 페이지에서 내용을 이을 수 있으므로 인쇄 미리보기를 따로 확인합니다."
+    ],
+    "th": [
+      "เมื่อเนื้อหาล้นออกด้านข้าง",
+      "ค่าเริ่มต้น `column-fill: balance` พยายามกระจายเนื้อหาให้สมดุลตามจุดที่แบ่งได้ ลองกำหนดความสูงให้แน่นอนแล้วใช้ `column-fill: auto` เพื่อเติมทีละคอลัมน์ก่อนขึ้นคอลัมน์ถัดไป ในตัวอย่างแบบสองคอลัมน์ ให้ตั้ง `height: 64px` แล้วเพิ่มป้ายที่ห้า แต่ละคอลัมน์วางได้แค่สองป้าย ป้ายที่ห้าจึงเริ่มห่างจากขอบซ้าย `212px` ในคอลัมน์ที่สามนอกคอนเทนเนอร์กว้าง `200px` การระบุจำนวนจึงไม่ได้ป้องกันการล้นแนวนอนเสมอไป",
+      "เมื่ออ่านบทความยาวบนจอเล็ก ลองเอาข้อจำกัดความสูงออกแล้วใช้คอลัมน์เดียว ผู้อ่านควรอ่านต่อจนจบได้โดยไม่ต้องเลื่อนกลับขึ้นไปหาคอลัมน์ถัดไปซ้ำ ๆ ตรวจตัวอย่างก่อนพิมพ์แยกด้วย เพราะเบราว์เซอร์สามารถต่อเนื้อหาในหน้าถัดไปได้"
+    ],
+    "source": "https://www.w3.org/TR/css-multicol-1/#filling-columns"
+  }
+]

@@ -1,0 +1,115 @@
+[
+  {
+    "id": "control-size",
+    "keys": [
+      "auto",
+      "thin",
+      "none"
+    ],
+    "en": [
+      "How much control does the reader need?",
+      "Keep the system thickness for the main document and for regions where people need a large drag target.",
+      "Request a compact control in a crowded panel. The browser can keep the usual thickness to honor a user preference. Pixel lengths such as `8px` are invalid here.",
+      "Hide the scrollbar while leaving the region scrollable. Someone using a mouse without a wheel may have no way to reach the end unless you provide another control."
+    ],
+    "tw": [
+      "讀者需要多大的操作區域？",
+      "主要文件以及需要較大拖曳目標的區域，適合保留系統的捲軸粗細。",
+      "空間有限的面板可以要求使用較細的捲軸。瀏覽器可能依照使用者偏好維持原本的粗細。這裡不能使用 `8px` 之類的長度。",
+      "隱藏捲軸，區域仍可捲動。若沒有其他控制項，使用無滾輪滑鼠的人可能無法到達底端。"
+    ],
+    "cn": [
+      "读者需要多大的操作区域？",
+      "主文档以及需要较大拖动目标的区域，适合保留系统的滚动条粗细。",
+      "空间有限的面板可以请求使用较细的滚动条。浏览器可能按照用户偏好保留原来的粗细。这里不能使用 `8px` 之类的长度。",
+      "隐藏滚动条，区域仍然可以滚动。如果没有其他控件，使用无滚轮鼠标的人可能无法到达底部。"
+    ],
+    "ja": [
+      "必要な操作領域の大きさ",
+      "文書全体や大きなドラッグ対象が必要な領域ではシステムの太さを保ちます。",
+      "場所の限られたパネルで細いバーを要求します。ブラウザーは利用者の設定に従って通常の太さを保つことがあります。`8px` のような長さは無効です。",
+      "バーを隠しても領域はスクロールできます。ほかに操作手段がないと、ホイールのないマウスでは末尾に届かない場合があります。"
+    ],
+    "ko": [
+      "필요한 조작 영역의 크기",
+      "문서 전체와 큰 드래그 대상이 필요한 영역에는 시스템의 기본 두께를 유지합니다.",
+      "여유가 없는 패널에 가는 막대를 요청합니다. 브라우저는 사용자 설정에 따라 원래 두께를 유지할 수 있습니다. `8px`과 같은 길이는 유효하지 않습니다.",
+      "스크롤바를 숨겨도 해당 영역은 스크롤할 수 있습니다. 다른 조작 수단이 없으면 휠 없는 마우스를 쓰는 사람이 끝까지 갈 수 없을 수 있습니다."
+    ],
+    "th": [
+      "พื้นที่ควบคุมควรใหญ่แค่ไหน",
+      "คงความหนาของระบบไว้สำหรับเอกสารหลักและพื้นที่ที่ต้องมีเป้าหมายลากขนาดใหญ่",
+      "ขอแถบที่บางลงในแผงที่มีพื้นที่จำกัด เบราว์เซอร์อาจคงความหนาเดิมตามการตั้งค่าของผู้ใช้ ความยาวอย่าง `8px` ใช้ไม่ได้ที่นี่",
+      "ซ่อนแถบแต่ยังเลื่อนพื้นที่ได้ ผู้ที่ใช้เมาส์ไม่มีล้อเลื่อนอาจไปไม่ถึงท้ายรายการหากไม่มีปุ่มควบคุมอื่น"
+    ],
+    "source": "https://www.w3.org/TR/css-scrollbars-1/#scrollbar-width"
+  },
+  {
+    "id": "track-space",
+    "en": [
+      "Separate space from scrolling",
+      "The six lines here need 180px and the opening is 86px tall. All three settings leave 94px to scroll. Focus the list and press `End` to check that 06 is still reachable.",
+      "On a system where a classic bar shrinks from 15px to 11px, a list with 170px inside the border gains 4px of line width. A nested list retains its own default thickness because `scrollbar-width` does not inherit. Measure `clientWidth` on the actual scroller before counting on the extra room."
+    ],
+    "tw": [
+      "分開看空間與捲動距離",
+      "六行內容需要 180px，可視區域高 86px。三種設定都留下 94px 的捲動距離。讓清單取得焦點後按 `End`，確認仍能到達 06。",
+      "若系統的傳統捲軸從 15px 縮成 11px，邊框內寬 170px 的清單就多出 4px 行寬。內層清單會保留自己的預設粗細，因為 `scrollbar-width` 不會繼承。先量出實際捲動元素的 `clientWidth`，再決定能否利用多出的空間。"
+    ],
+    "cn": [
+      "分开看空间与滚动距离",
+      "六行内容需要 180px，可视区域高 86px。三种设置都留下 94px 的滚动距离。让列表获得焦点后按 `End`，确认仍能到达 06。",
+      "如果系统的传统滚动条从 15px 缩到 11px，边框内宽 170px 的列表就多出 4px 行宽。内层列表会保留自己的默认粗细，因为 `scrollbar-width` 不会继承。先测量实际滚动元素的 `clientWidth`，再决定能否利用多出的空间。"
+    ],
+    "ja": [
+      "幅とスクロール距離を分けて考える",
+      "6 行に必要な高さは 180px で、表示枠は 86px です。どの設定でも 94px スクロールできます。リストにフォーカスし、`End` を押して 06 に届くか確認します。",
+      "従来型のバーが 15px から 11px に変わる環境なら、境界の内側が 170px のリストで行に使える幅は 4px 増えます。`scrollbar-width` は継承されないため、入れ子のリストでは既定の太さが保たれます。増えた幅を使う前に実際のスクロール要素で `clientWidth` を測ります。"
+    ],
+    "ko": [
+      "너비와 스크롤 거리 구분하기",
+      "여섯 줄의 높이는 180px이고 표시 영역은 86px입니다. 세 설정 모두 94px만큼 스크롤할 수 있습니다. 목록에 포커스를 두고 `End`를 눌러 06까지 갈 수 있는지 확인합니다.",
+      "기존 방식의 막대가 15px에서 11px로 줄어드는 시스템이라면 테두리 안쪽이 170px인 목록에서 줄 너비가 4px 늘어납니다. `scrollbar-width`는 상속되지 않아 안쪽 목록은 기본 두께를 유지합니다. 여분의 공간에 의존하기 전에 실제 스크롤 요소의 `clientWidth`를 측정합니다."
+    ],
+    "th": [
+      "แยกความกว้างออกจากระยะเลื่อน",
+      "หกบรรทัดนี้ใช้ความสูง 180px ส่วนที่แสดงสูง 86px ทั้งสามค่าจึงยังเลื่อนได้ 94px ให้โฟกัสรายการแล้วกด `End` เพื่อตรวจว่ายังไปถึง 06 ได้",
+      "ถ้าแถบแบบดั้งเดิมของระบบบางลงจาก 15px เป็น 11px รายการที่กว้าง 170px ภายในขอบจะมีความกว้างบรรทัดเพิ่ม 4px รายการที่ซ้อนอยู่ยังคงความหนาเริ่มต้นของตนเองเพราะ `scrollbar-width` ไม่สืบทอด วัด `clientWidth` ที่องค์ประกอบที่เลื่อนจริงก่อนใช้พื้นที่ที่คาดว่าจะเพิ่ม"
+    ]
+  },
+  {
+    "id": "two-scrollbars",
+    "en": [
+      "Check both axes of a timetable",
+      "This table overflows in both directions. A single `thin` request affects both bars. In our Chromium test with classic scrollbars, the `192px` by `90px` panel provided 177 by 75 pixels of room with `auto` and 181 by 79 with `thin`. The horizontal bar gave back 4px of height too. With overlay scrollbars the full panel can remain available in either case.",
+      "Press `Tab` to focus the panel, then press it again to reach the Gate E link. Both axes should move enough to reveal the link. Also try finding it with a mouse using only the bars. Keep the regular thickness if the smaller controls are difficult to grab."
+    ],
+    "tw": [
+      "檢查時刻表的兩個捲軸",
+      "這份時刻表在兩個方向都溢位，只要指定一次 `thin` 就能同時調整兩個捲軸。我們在 Chromium 使用傳統捲軸測試，寬 `192px`、高 `90px` 的面板在 `auto` 時可用空間為 177 × 75 像素，改用 `thin` 後為 181 × 79 像素。水平捲軸也讓出了 4px 的高度。若使用覆蓋式捲軸，兩種設定都可能保有完整空間。",
+      "按 `Tab` 將焦點移到面板，再按一次前往 Gate E 連結。兩個方向都應捲動，讓連結出現在可見範圍內。也試著只用滑鼠拖曳捲軸找到它。如果較細的捲軸難以操作，請保留一般粗細。"
+    ],
+    "cn": [
+      "检查时刻表的两个滚动条",
+      "这张时刻表在两个方向都溢出，指定一次 `thin` 就能同时调整两个滚动条。我们在 Chromium 中使用传统滚动条测试，宽 `192px`、高 `90px` 的面板在 `auto` 时可用空间为 177 × 75 像素，改用 `thin` 后为 181 × 79 像素。水平滚动条也让出了 4px 的高度。使用覆盖式滚动条时，两种设置都可能保留完整空间。",
+      "按 `Tab` 将焦点移到面板，再按一次前往 Gate E 链接。两个方向都应滚动，让链接出现在可见区域内。也试着只用鼠标拖动滚动条找到它。如果较细的滚动条难以操作，请保留常规粗细。"
+    ],
+    "ja": [
+      "時刻表の縦横のスクロールバーを確認する",
+      "この時刻表は縦にも横にもはみ出します。`thin` の指定は両方のバーに効きます。Chromium で従来型のバーを使って試すと、幅 `192px`、高さ `90px` のパネルの表示領域は `auto` で 177 × 75 ピクセル、`thin` で 181 × 79 ピクセルでした。横のバーも細くなり、高さも 4px 増えています。重ねて表示するバーならどちらの指定でもパネル全体を使える場合があります。",
+      "`Tab` でパネルにフォーカスし、もう一度押して Gate E のリンクに移動します。リンクが見えるまで縦横にスクロールするか確認します。マウスでバーだけを操作して探してみてください。細いバーをつかみにくければ標準の太さを保ちます。"
+    ],
+    "ko": [
+      "시간표의 두 스크롤바 확인하기",
+      "이 시간표는 양방향으로 넘칩니다. `thin`을 한 번 지정하면 두 스크롤바에 모두 적용됩니다. Chromium에서 일반 스크롤바로 시험했을 때 너비 `192px`, 높이 `90px`인 패널의 표시 영역은 `auto`에서 177 × 75픽셀, `thin`에서 181 × 79픽셀이었습니다. 가로 스크롤바도 가늘어져 높이도 4px 늘었습니다. 오버레이 스크롤바라면 두 설정 모두 패널 전체를 쓸 수 있습니다.",
+      "`Tab`으로 패널에 포커스를 둔 뒤 한 번 더 눌러 Gate E 링크로 이동합니다. 링크가 보일 만큼 양방향으로 스크롤되는지 확인하세요. 마우스로 스크롤바만 움직여서도 찾아보세요. 가는 스크롤바를 잡기 어렵다면 기본 두께를 유지합니다."
+    ],
+    "th": [
+      "ตรวจแถบเลื่อนทั้งสองแกนของตารางเวลา",
+      "ตารางนี้ล้นทั้งสองแกน กำหนด `thin` ครั้งเดียวก็มีผลกับแถบเลื่อนทั้งคู่ เมื่อทดสอบใน Chromium ด้วยแถบเลื่อนแบบดั้งเดิม แผงกว้าง `192px` สูง `90px` มีพื้นที่แสดงผล 177 × 75 พิกเซลเมื่อใช้ `auto` และ 181 × 79 พิกเซลเมื่อใช้ `thin` แถบแนวนอนที่บางลงทำให้ได้ความสูงเพิ่ม 4px ด้วย หากใช้แถบแบบซ้อนทับอาจใช้พื้นที่ได้เต็มแผงทั้งสองค่า",
+      "กด `Tab` เพื่อโฟกัสแผงแล้วกดอีกครั้งเพื่อไปยังลิงก์ Gate E ตรวจว่าตารางเลื่อนทั้งสองแกนจนเห็นลิงก์ ลองหาลิงก์ด้วยเมาส์โดยลากเฉพาะแถบเลื่อนด้วย หากจับแถบที่บางลงได้ยากให้ใช้ความหนาปกติ"
+    ],
+    "css": ".times {\n  width: 192px;\n  height: 90px;\n  overflow: auto;\n  scrollbar-width: thin;\n}\n\n.times table {\n  table-layout: fixed;\n  width: 396px;\n  border-spacing: 0;\n}\n\n.times th, .times td {\n  height: 48px;\n  padding: 0;\n  text-align: start;\n}\n\n.times a {\n  display: inline-block;\n  padding: 4px;\n  text-decoration: underline;\n}",
+    "html": "<section class=\"times\" aria-label=\"Departures\" tabindex=\"0\">\n  <table>\n    <tr><th>Time</th><th>Stop</th><th>Gate</th></tr>\n    <tr><td>09:20</td><td>Park</td><td>Gate C</td></tr>\n    <tr>\n      <td>09:30</td><td>Port</td>\n      <td><a tabindex=\"0\" href=\"#gate-e\">Gate E</a></td>\n    </tr>\n  </table>\n</section>\n<div id=\"gate-e\">Gate E · East</div>"
+  }
+]

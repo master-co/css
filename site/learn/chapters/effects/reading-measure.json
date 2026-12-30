@@ -1,0 +1,105 @@
+[
+  {
+    "id": "zero-width",
+    "en": [
+      "Count the spaces as well as the digits",
+      "In the preview the paragraph uses a monospaced font. Eight two-digit groups need sixteen digits and seven spaces. Those `23` character advances fit inside `24ch`. Adding another space and a ninth group would take `26`, so `09` starts the next line.",
+      "The Master CSS class `(max-inline-size:24ch)` goes on the paragraph. Its own font determines what `1ch` means. Set the limit on an outer container with a different font and the resulting measure can change even when the text looks identical."
+    ],
+    "tw": [
+      "數字和空格都要算",
+      "預覽的段落使用等寬字型。八組兩位數需要十六個數字和七個空格。這 `23` 個字元占用的寬度能放進 `24ch`。再加一個空格和第九組會需要 `26` 個字元的寬度，`09` 就會排在下一行開頭。",
+      "Master CSS 的 class `(max-inline-size:24ch)` 放在段落上。`1ch` 的大小取決於段落本身的字型。若把限制移到使用另一種字型的外層容器，即使文字看起來相同，行寬也可能改變。"
+    ],
+    "cn": [
+      "数字和空格都要算",
+      "预览的段落使用等宽字体。八组两位数需要十六个数字和七个空格。这 `23` 个字符占用的宽度能放进 `24ch`。再加一个空格和第九组会需要 `26` 个字符的宽度，`09` 就会排在下一行开头。",
+      "Master CSS 类 `(max-inline-size:24ch)` 放在段落上。`1ch` 的大小取决于段落自身的字体。若把限制移到使用另一种字体的外层容器，即使文字看起来相同，行宽也可能改变。"
+    ],
+    "ja": [
+      "数字だけでなく空白も数える",
+      "例の段落には等幅フォントを使っています。2 桁の数を 8 組並べるには数字 16 個と空白 7 個が必要です。合計 `23` 文字分の幅なら `24ch` に収まります。空白と 9 組目を加えると `26` 文字分になり、`09` が次の行の先頭に来ます。",
+      "Master CSS のクラス `(max-inline-size:24ch)` は段落に付けます。`1ch` の大きさはその段落のフォントで決まります。別のフォントを使う外側のコンテナーに制限を移すと、文字の見た目が同じでも行の長さが変わることがあります。"
+    ],
+    "ko": [
+      "숫자와 공백 함께 세기",
+      "미리보기 문단은 고정폭 글꼴을 사용합니다. 두 자리 숫자 여덟 묶음에 숫자 열여섯 개와 공백 일곱 개가 필요합니다. 총 `23`글자 너비라 `24ch` 안에 들어갑니다. 공백과 아홉 번째 묶음을 더하면 `26`글자 너비가 필요해 `09`가 다음 줄의 시작에 옵니다.",
+      "Master CSS 클래스 `(max-inline-size:24ch)`는 문단에 붙입니다. `1ch`의 크기는 문단 자체의 글꼴로 정해집니다. 다른 글꼴을 쓰는 바깥 컨테이너에 제한을 걸면 글자 모양이 같아도 줄 길이가 달라질 수 있습니다."
+    ],
+    "th": [
+      "นับทั้งตัวเลขและช่องว่าง",
+      "ย่อหน้าในตัวอย่างใช้ฟอนต์ความกว้างคงที่ เลขสองหลักแปดกลุ่มใช้ตัวเลขสิบหกตัวกับช่องว่างเจ็ดช่อง รวมความกว้าง `23` ตัวอักษรจึงใส่ใน `24ch` ได้ เพิ่มช่องว่างกับกลุ่มที่เก้าจะต้องใช้พื้นที่ `26` ตัวอักษร `09` จึงขึ้นต้นบรรทัดถัดไป",
+      "ใส่คลาส Master CSS `(max-inline-size:24ch)` ที่ย่อหน้า ฟอนต์ของย่อหน้านั้นเองกำหนดขนาดของ `1ch` ถ้าย้ายข้อจำกัดไปยังคอนเทนเนอร์ด้านนอกที่ใช้คนละฟอนต์ ความยาวบรรทัดอาจเปลี่ยนแม้ตัวอักษรดูเหมือนเดิม"
+    ],
+    "source": "https://drafts.csswg.org/css-values-4/#ch"
+  },
+  {
+    "id": "languages",
+    "en": [
+      "Tune the measure for each script",
+      "Try `60ch` for a paragraph of proportional Latin text. Repeat a narrow word and a wide one in separate copies. They wrap at different character counts even when the paragraph edges line up. Check an actual translation before choosing the final limit.",
+      "For a passage set mainly in Japanese, compare `32ic`. The `ic` unit uses the advance of the character `水`. Latin text, punctuation and font substitution can all change how much fits. The two limits here are starting points for comparison."
+    ],
+    "tw": [
+      "依文字系統調整行寬",
+      "比例字型的拉丁文段落可以先試 `60ch`。複製兩份，分別重複排一個窄字詞和一個寬字詞。即使段落邊緣對齊，每行的字元數也會不同。決定上限前，先看實際譯文。",
+      "以日文為主的段落可以比較 `32ic`。`ic` 以 `水` 字的字形推進量為基準。拉丁字母、標點符號和替代字型都會影響一行能放多少內容。這兩個上限適合拿來開始比較。"
+    ],
+    "cn": [
+      "依文字系统调整行宽",
+      "使用比例字体的拉丁文段落可以先试 `60ch`。复制两份，分别重复排列一个窄词和一个宽词。即使段落边缘对齐，每行的字符数也会不同。确定上限前，先看实际译文。",
+      "以日文为主的段落可以比较 `32ic`。`ic` 以 `水` 字的字形推进量为基准。拉丁字母、标点符号和字体替换都会影响一行能放多少内容。这两个上限适合作为比较的起点。"
+    ],
+    "ja": [
+      "文字体系に合わせて行長を調整する",
+      "欧文のプロポーショナルフォントを使う段落で `60ch` を試します。段落を 2 つ用意し、片方で幅の狭い語、もう片方で幅の広い語を繰り返します。段落の端がそろっても行に入る文字数は違います。実際の翻訳で上限を決めます。",
+      "日本語中心の段落では `32ic` と比べます。`ic` は `水` の字の送り量を基準にします。欧文や句読点、フォントの置き換えで収まる量が変わります。ここでの 2 つの上限は比較の出発点です。"
+    ],
+    "ko": [
+      "문자 체계에 맞게 줄 길이 조절하기",
+      "가변폭 글꼴의 라틴 문자 문단에 `60ch`를 써 봅니다. 사본 두 개에 각각 폭이 좁은 단어와 넓은 단어를 반복합니다. 문단 가장자리가 맞아도 줄이 바뀌는 글자 수가 다릅니다. 상한을 결정하기 전에 실제 번역을 확인합니다.",
+      "일본어가 대부분인 문단에서는 `32ic`를 비교합니다. `ic` 단위는 `水` 글자의 진행 폭을 기준으로 합니다. 라틴 문자와 문장 부호, 글꼴 대체는 한 줄에 들어가는 양에 영향을 줍니다. 두 상한은 비교의 출발점입니다."
+    ],
+    "th": [
+      "ปรับความยาวบรรทัดตามระบบอักษร",
+      "ลอง `60ch` กับข้อความละตินที่ใช้ฟอนต์ความกว้างตามสัดส่วน ทำสองสำเนาแล้วพิมพ์คำที่แคบซ้ำในฉบับหนึ่งและคำที่กว้างซ้ำในอีกฉบับ แม้ขอบย่อหน้าตรงกัน จำนวนตัวอักษรก่อนตัดบรรทัดก็ต่างกัน ตรวจคำแปลจริงก่อนเลือกขีดจำกัด",
+      "สำหรับย่อหน้าที่ใช้ภาษาญี่ปุ่นเป็นหลัก ลองเทียบกับ `32ic` หน่วย `ic` อิงระยะเลื่อนของอักขระ `水` อักษรละติน เครื่องหมายวรรคตอน และการแทนฟอนต์ล้วนเปลี่ยนปริมาณเนื้อหาที่ใส่ได้ ขนาดทั้งสองเป็นจุดเริ่มต้นในการเปรียบเทียบ"
+    ],
+    "css": ".excerpt {\n  max-inline-size: 60ch;\n  margin-inline: auto;\n  line-height: 1.65;\n  overflow-wrap: anywhere;\n}\n.excerpt:lang(ja) {\n  max-inline-size: 32ic;\n}",
+    "html": "<p class=\"excerpt\" lang=\"en\">\n  From the top of the hill we could see the fishing\n  boats returning to the harbor before sunset.\n</p>\n<p class=\"excerpt\" lang=\"ja\">\n  丘の上からは、日が沈む前に漁船が港へ戻ってくる様子が見えました。\n</p>",
+    "source": "https://drafts.csswg.org/css-values-4/#ic"
+  },
+  {
+    "id": "narrow-columns",
+    "en": [
+      "Test the column before and after fonts load",
+      "Narrow the preview until the available space is below the cap. Both settings should now wrap similarly. If an address still sticks out, inspect its own wrapping rules. A maximum limits the paragraph box, and a child can overflow that box.",
+      "If your site loads a web font, repeat the test there with that font temporarily disabled. A change in the zero glyph can move the column edges at the same time that the text reflows. Compare the first few line endings and check that readers can still find the start of the next line after increasing text size."
+    ],
+    "tw": [
+      "載入字型前後都要檢查欄寬",
+      "縮窄預覽，讓可用空間小於上限。兩種設定的折行方式此時應該相近。若網址仍超出邊界，檢查它本身的折行規則。上限約束的是段落盒，子元素仍可能超出這個盒子。",
+      "若網站有載入網頁字型，請在該頁暫時停用字型再試一次。數字零的字形改變時，欄位邊緣可能跟著文字重排一起移動。比較前幾行的行尾，放大文字後也要檢查讀者能否順利找到下一行的開頭。"
+    ],
+    "cn": [
+      "加载字体前后都要检查列宽",
+      "缩窄预览，让可用空间小于上限。两种设置的换行方式此时应该相近。若网址仍超出边界，检查它自身的换行规则。上限约束的是段落盒，子元素仍可能超出这个盒子。",
+      "若网站加载了网页字体，请在该页暂时停用字体再试一次。数字零的字形改变时，列边缘可能随着文字重排一起移动。比较前几行的行尾，放大文字后也要检查读者能否顺利找到下一行的开头。"
+    ],
+    "ja": [
+      "フォントの読み込み前後で列を調べる",
+      "上限より空間が小さくなるまでプレビューを狭めます。両方の設定で折り返し方が近くなるはずです。URL がはみ出すならその折り返し規則を確認します。上限が制限するのは段落のボックスで、子はそこからはみ出すことがあります。",
+      "ウェブフォントを使うサイトでは、そのページでウェブフォントを一時的に無効にして繰り返します。数字のゼロの字形が変わると、テキストの再配置と同時に列の端も動くことがあります。最初の数行の行末を比べ、文字を拡大しても次の行頭を追いやすいか確認します。"
+    ],
+    "ko": [
+      "글꼴 로드 전후에 열 확인하기",
+      "사용 가능한 공간이 상한보다 작아질 때까지 미리보기를 좁힙니다. 두 설정에서 줄바꿈이 비슷해집니다. 주소가 여전히 넘친다면 주소 자체의 줄바꿈 규칙을 확인합니다. 상한은 문단 상자를 제한하며 자식은 그 상자를 벗어날 수 있습니다.",
+      "웹 글꼴을 쓰는 사이트에서는 해당 페이지의 웹 글꼴을 잠시 끄고 다시 시험합니다. 숫자 0의 글리프가 바뀌면 글이 다시 배치되는 동시에 열 가장자리도 움직일 수 있습니다. 처음 몇 줄의 끝을 비교하고 글자를 키운 뒤에도 다음 줄 시작을 찾기 쉬운지 살핍니다."
+    ],
+    "th": [
+      "ตรวจคอลัมน์ก่อนและหลังโหลดฟอนต์",
+      "ย่อตัวอย่างจนพื้นที่ที่มีน้อยกว่าขนาดสูงสุด ทั้งสองค่าควรตัดบรรทัดใกล้เคียงกัน ถ้า URL ยังล้น ให้ตรวจข้อกำหนดการตัดบรรทัดของมันเอง ขนาดสูงสุดจำกัดกล่องย่อหน้า แต่องค์ประกอบลูกยังล้นกล่องนั้นได้",
+      "ถ้าเว็บไซต์ใช้เว็บฟอนต์ ให้ลองอีกครั้งที่หน้านั้นโดยปิดเว็บฟอนต์ชั่วคราว เมื่อรูปอักขระเลขศูนย์เปลี่ยน ขอบคอลัมน์อาจขยับไปพร้อมกับการจัดข้อความใหม่ เปรียบเทียบปลายบรรทัดช่วงแรกและดูว่าเมื่อขยายตัวอักษรแล้วผู้อ่านยังหาจุดเริ่มต้นบรรทัดถัดไปได้ง่ายหรือไม่"
+    ]
+  }
+]

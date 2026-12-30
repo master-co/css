@@ -8,7 +8,9 @@
     "classes": "(width:clamp(60px,50%,100px))",
     "values": [
       "50%",
-      "clamp(60px,50%,100px)"
+      "clamp(60px,50%,100px)",
+      "min(50%,100px)",
+      "max(60px,50%)"
     ],
     "html": "<section><b class=\"sample\">A</b></section><section><b class=\"sample\">B</b></section><section><b class=\"sample\">C</b></section>",
     "css": "section { width:80px; margin:8px; outline:1px dashed #788ba7; } section:nth-of-type(2) { width:160px; } section:last-child { width:220px; } b { display:block; background:#cfe7fa; color:#194975; }",
@@ -27,33 +29,33 @@
       "th": "วิธีที่ clamp() เลือกจากสามขนาด"
     },
     "en": [
-      "Clamp takes a minimum, a preferred calculation and a maximum. Think of max(minimum, min(preferred, maximum)).",
-      "Half of each outline gives 40px, 80px and 110px. Select the second option. A stops at 60px, B stays at 80px and C stops at 100px.",
+      "CSS `clamp()` takes a minimum, a preferred value and a maximum. First take the smaller of the preferred value and the maximum. Then take the larger of that result and the minimum.",
+      "Half of each outline gives 40px, 80px and 110px. Select clamp(). A stops at 60px, B stays at 80px and C stops at 100px. Try min() and max() to remove one bound at a time.",
       "Swap the bounds. If the minimum exceeds the maximum the minimum wins. Check the smallest parent before treating that floor as safe."
     ],
     "tw": [
       "clamp() 依序接受下限、期望值和上限。先取期望值和上限中較小者，再與下限取較大者。",
-      "三個虛線框的一半是 40px、80px 和 110px。選第二項，A 停在 60px，B 保持 80px，C 停在 100px。",
+      "三個虛線框的一半是 40px、80px 和 110px。選 clamp()，A 停在 60px，B 保持 80px，C 停在 100px。再試 min() 和 max()，一次拿掉一個限制。",
       "交換上下限試試。下限比上限大時會採用下限。先檢查最小的父元素能否容納這個寬度。"
     ],
     "cn": [
       "clamp() 依次接受下限、首选值和上限。先取首选值和上限中较小的一个，再与下限取较大的一个。",
-      "三个虚线框的一半是 40px、80px 和 110px。选择第二项，A 变为 60px，B 保持 80px，C 变为 100px。",
+      "三个虚线框的一半是 40px、80px 和 110px。选择 clamp()，A 停在 60px，B 保持 80px，C 停在 100px。再试试 min() 和 max()，每次去掉一个限制。",
       "试着交换上下限。下限比上限大时会采用下限。先检查最小的父元素能否容纳这个宽度。"
     ],
     "ja": [
       "clamp() は下限、希望値、上限の順で指定します。希望値と上限の小さい方を取り、それと下限の大きい方を採用します。",
-      "各枠の半分は 40px、80px、110px です。二つ目を選ぶと A は 60px、B は 80px のまま、C は 100px になります。",
+      "破線の枠の半分は 40px、80px、110px です。clamp() を選ぶと A は 60px、B は 80px のまま、C は 100px になります。min() と max() で片方ずつ制限を外してみましょう。",
       "上下限を入れ替えると下限が上限を超え、下限が優先されます。一番狭い親にその幅が収まるか確認してください。"
     ],
     "ko": [
       "clamp()는 하한, 선호 값, 상한 순서로 받습니다. 선호 값과 상한 중 작은 값을 고른 뒤 하한과 비교해 큰 값을 씁니다.",
-      "점선 상자의 절반은 각각 40px, 80px, 110px입니다. 두 번째를 선택하면 A는 60px, B는 그대로 80px, C는 100px이 됩니다.",
+      "점선으로 표시한 세 상자의 너비를 절반으로 줄이면 각각 40px, 80px, 110px입니다. clamp()를 선택하면 A는 60px이 되고 B는 80px을 유지하며 C는 100px이 됩니다. min()과 max()로 제한을 하나씩 없애 보세요.",
       "상한과 하한을 바꿔 보세요. 하한이 상한보다 크면 하한이 우선합니다. 가장 좁은 부모에 그 너비가 들어가는지 확인하세요."
     ],
     "th": [
       "clamp() รับค่าต่ำสุด ค่าที่ต้องการ และค่าสูงสุดตามลำดับ เลือกค่าที่น้อยกว่าระหว่างค่าที่ต้องการกับค่าสูงสุด แล้วเลือกค่าที่มากกว่าเมื่อเทียบกับค่าต่ำสุด",
-      "ครึ่งหนึ่งของกรอบทั้งสามคือ 40px, 80px และ 110px เลือกตัวเลือกที่สอง A จะกว้าง 60px ส่วน B คงที่ 80px และ C เหลือ 100px",
+      "ครึ่งหนึ่งของกรอบเส้นประทั้งสามคือ 40px, 80px และ 110px เลือก clamp() แล้ว A จะอยู่ที่ 60px ส่วน B ยังเป็น 80px และ C หยุดที่ 100px ลอง min() กับ max() เพื่อเอาขีดจำกัดออกทีละด้าน",
       "ลองสลับขอบเขต ถ้าค่าต่ำสุดมากกว่าค่าสูงสุด ค่าต่ำสุดจะชนะ ตรวจด้วยว่าแม่ที่แคบที่สุดรองรับความกว้างนั้นได้"
     ]
   },
@@ -102,11 +104,11 @@
     "ja": [
       "パーセントでコンテナーに追従しながら、ピクセルで固定の領域を確保できます。割合の基準が決まった後に引き算します。",
       "最初は A が 200px を使い切り、B がはみ出します。48px を引くと A は 152px となり、どちらも縮まずに収まります。",
-      "減算記号の前後に空白が必要です。Master CSS のクラスでは下線で表します。間隔を足したら計算も見直します。"
+      "減算記号の前後に空白が必要です。Master CSS のクラスでは空白をアンダースコアで表します。間隔を足したら計算も見直します。"
     ],
     "ko": [
       "백분율로 컨테이너를 따라가면서 픽셀로 고정 공간을 남길 수 있습니다. 백분율 기준이 정해지면 뺄셈을 합니다.",
-      "처음엔 A가 200px를 다 써서 B가 밖으로 나갑니다. 48px를 빼면 A가 152px가 되어 두 상자가 줄어들지 않고 들어갑니다.",
+      "처음에는 A가 200px을 다 써서 B가 밖으로 나갑니다. 48px을 빼면 A의 너비가 152px이 되어 두 상자가 줄어들지 않고 들어갑니다.",
       "빼기 기호 양쪽에 공백을 두세요. Master CSS 클래스에서는 밑줄로 공백을 표시합니다. 간격을 추가하면 계산식도 확인하세요."
     ],
     "th": [
@@ -126,8 +128,8 @@
       "content-box",
       "border-box"
     ],
-    "html": "<section class=\"sample\"><div>120</div></section>",
-    "css": "section { width:120px; padding:12px; border:4px solid #4679be; margin:8px; background:#dfebff; } div { background:#aed2fc; color:#132a47; }",
+    "html": "<section class=\"sample\"><div>A</div></section>",
+    "css": "section { width: 120px; padding: 12px; border: 4px solid #4478c3; margin: 8px; background: #deebff; } div { background: #b1d1ff; color: #122e55; font: 600 14px/40px system-ui; text-align: center; }",
     "related": [
       "width",
       "padding",
@@ -159,13 +161,13 @@
     ],
     "ja": [
       "指定した幅には内容だけを含める場合と、パディングと枠まで含める場合があります。どちらでもマージンは外側です。",
-      "内容が 120px で左右に 12px の余白と 4px の枠があれば全体は 152px です。border-box では内容が 88px に縮みます。",
-      "内容の幅はゼロ未満になりません。幅を 20px に指定しても余白と枠に 32px 必要です。"
+      "内容幅が 120px で左右に 12px のパディングと 4px の境界線があれば外幅は 152px です。border-box では内容が 88px に縮みます。",
+      "内容の幅はゼロ未満になりません。幅を 20px に指定してもパディングと境界線に 32px 必要です。"
     ],
     "ko": [
       "지정한 너비는 콘텐츠만 재거나 안쪽 여백과 테두리까지 포함할 수 있습니다. 바깥 여백은 어느 쪽이든 제외됩니다.",
-      "콘텐츠 120px에 양쪽 여백 12px와 테두리 4px를 각각 더하면 152px입니다. border-box로 바꾸면 콘텐츠가 88px로 줄어듭니다.",
-      "콘텐츠 너비는 음수가 될 수 없습니다. 너비를 20px로 지정해도 여백과 테두리에 32px이 필요합니다."
+      "콘텐츠 너비 120px에 양쪽 패딩 12px과 테두리 4px을 각각 더하면 152px입니다. border-box로 바꾸면 콘텐츠가 88px로 줄어듭니다.",
+      "콘텐츠 너비는 음수가 될 수 없습니다. 너비를 20px로 지정해도 패딩과 테두리에 32px이 필요합니다."
     ],
     "th": [
       "ความกว้างที่ระบุอาจนับเฉพาะเนื้อหาหรือรวมระยะขอบด้านในและเส้นขอบด้วย ระยะขอบด้านนอกอยู่นอกทั้งสองแบบ",

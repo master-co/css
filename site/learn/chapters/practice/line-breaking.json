@@ -1,0 +1,118 @@
+[
+  {
+    "id": "seven-columns",
+    "en": [
+      "Count seven columns",
+      "With this monospace font each letter and ordinary space takes one column. Between B and C the HTML reference `&#10;` produces a line feed. Check the text node and you will find eleven characters in all three modes.",
+      "For this Latin sample, three runs of white space each become one space under `normal`. Four letters plus three gaps fit in `7ch`. With `pre-line` each line uses three columns. With `pre-wrap` each uses five."
+    ],
+    "tw": [
+      "數一數七個字格",
+      "這裡用等寬字型，每個字母和一般空格各占一格。B 和 C 之間的 HTML 字元參照 `&#10;` 會產生換行字元。檢查文字節點，三種模式下都會找到 11 個字元。",
+      "在這段拉丁字母中，`normal` 會把三段空白各縮成一格，四個字母加三個空格剛好放進 `7ch`。用 `pre-line` 時每行占三格，用 `pre-wrap` 時每行占五格。"
+    ],
+    "cn": [
+      "数一数七个字符格",
+      "这里使用等宽字体，每个字母和普通空格各占一格。B 和 C 之间的 HTML 字符引用 `&#10;` 会生成换行符。检查文本节点，三种模式下都能看到 11 个字符。",
+      "在这段拉丁字母中，`normal` 会将三段空白分别折叠成一个空格，四个字母加三个空格刚好占满 `7ch`。使用 `pre-line` 时每行占三格，使用 `pre-wrap` 时则占五格。"
+    ],
+    "ja": [
+      "7 文字分の幅に収まる条件",
+      "この等幅フォントでは英字と通常の空白が各 1 マスを占めます。B と C の間にある HTML の文字参照 `&#10;` は改行文字になります。テキストノードを調べると、どのモードでも 11 文字のままです。",
+      "この英文では `normal` にすると 3 か所の空白がそれぞれ 1 マスになります。英字 4 個に空白 3 個を加えると `7ch` にぴったり収まります。`pre-line` なら 1 行 3 マス、`pre-wrap` なら 5 マスです。"
+    ],
+    "ko": [
+      "일곱 칸에 들어가는 글자 수",
+      "이 고정폭 글꼴에서는 알파벳과 일반 공백이 각각 한 칸을 차지합니다. B와 C 사이에 있는 HTML 문자 참조 `&#10;`는 줄 바꿈 문자로 변환됩니다. 텍스트 노드를 살펴보면 세 모드 모두 11자입니다.",
+      "이 영문 예제에서 `normal`은 세 곳의 공백을 각각 한 칸으로 줄입니다. 글자 네 개와 공백 세 칸이 `7ch`에 꼭 맞습니다. `pre-line`은 한 줄에 세 칸, `pre-wrap`은 다섯 칸을 씁니다."
+    ],
+    "th": [
+      "นับพื้นที่เจ็ดช่อง",
+      "ฟอนต์ความกว้างคงที่ในตัวอย่างนี้ใช้หนึ่งช่องต่ออักษรละตินหรือช่องว่างธรรมดาหนึ่งตัว รหัสอักขระ HTML `&#10;` ระหว่าง B กับ C จะกลายเป็นอักขระขึ้นบรรทัดใหม่ ลองตรวจโหนดข้อความ จะพบว่ามี 11 อักขระเท่ากันทั้งสามโหมด",
+      "ในข้อความละตินชุดนี้ `normal` ยุบกลุ่มช่องว่างทั้งสามตำแหน่งให้เหลือจุดละหนึ่งช่อง อักษรสี่ตัวกับช่องว่างสามตัวจึงพอดีกับ `7ch` หากใช้ `pre-line` แต่ละบรรทัดกินพื้นที่สามช่อง ส่วน `pre-wrap` กินพื้นที่ห้าช่อง"
+    ],
+    "source": "https://www.w3.org/TR/css-text-3/#white-space-phase-1"
+  },
+  {
+    "id": "choose-a-break",
+    "keys": [
+      "pre-line",
+      "pre-wrap",
+      "overflow-wrap: anywhere"
+    ],
+    "en": [
+      "Keep deliberate breaks",
+      "For delivery instructions, keep explicit line endings and let the text wrap at narrower widths. A reader can put an apartment number on a separate line without accidentally indenting it.",
+      "For a pasted log, retain spaces between columns and use a monospace font. Check a line with a long path. Wrapping may separate a value from its heading.",
+      "For a single identifier in a narrow message, allow an emergency break. Leave wrapping enabled on the message. A parent that passes down `white-space: nowrap` can defeat this safeguard."
+    ],
+    "tw": [
+      "保留刻意的換行",
+      "配送備註要保留手動換行，窄螢幕也要能自動換行。填寫的人可以把門牌號碼另列一行，前面多敲的空格也不會變成縮排。",
+      "貼上記錄檔時，保留各欄之間的空格並使用等寬字型。挑一行有長路徑的資料檢查，換行後數值可能會跟欄名錯開。",
+      "狹窄的訊息框裡若只有一長串識別碼，可以允許必要時斷字。訊息本身仍須允許換行，從父層繼承的 `white-space: nowrap` 會讓這招失效。"
+    ],
+    "cn": [
+      "保留有意插入的换行",
+      "配送备注要保留手动换行，在窄屏上也要能自动换行。填写的人可以把门牌号单独写在一行，行首多打的空格会被去掉。",
+      "粘贴日志时，保留各列之间的空格并使用等宽字体。找一行带长路径的记录检查，换行后数值可能和列名错位。",
+      "如果窄消息框中只有一长串标识符，可以允许必要时断行。消息本身仍要允许换行，从父元素继承的 `white-space: nowrap` 会让这个办法失效。"
+    ],
+    "ja": [
+      "入力した改行を生かす",
+      "配送メモでは入力した改行を残し、狭い画面での折り返しも許可します。部屋番号を別の行に書けて、余分な空白による字下げも防げます。",
+      "貼り付けたログでは列間の空白を残し、等幅フォントを使います。長いパスがある行で、折り返した値と列見出しの対応が分かるか確認します。",
+      "狭いメッセージ欄に長い識別子が続く場合は、必要に応じて途中で折り返せるようにします。親から `white-space: nowrap` を継承していると折り返せません。"
+    ],
+    "ko": [
+      "직접 입력한 줄 바꿈 유지하기",
+      "배송 요청 사항에 입력한 줄 바꿈을 살리면서 좁은 화면에서 자동으로 줄을 바꿀 수 있습니다. 동과 호수를 별도 줄에 적어도 앞에 잘못 입력한 공백 때문에 들여쓰기가 생기지 않습니다.",
+      "붙여 넣은 로그에서 열 사이 공백을 유지하고 고정폭 글꼴을 사용합니다. 경로가 긴 줄을 찾아 줄이 바뀌어도 값과 열 제목을 짝지을 수 있는지 확인하세요.",
+      "좁은 메시지 칸에 긴 식별자가 하나 있으면 필요한 곳에서 나눌 수 있게 합니다. 메시지에서 줄 바꿈이 가능해야 합니다. 부모에게서 `white-space: nowrap`을 상속하면 이 방법이 통하지 않습니다."
+    ],
+    "th": [
+      "รักษาการขึ้นบรรทัดที่ตั้งใจไว้",
+      "หมายเหตุถึงผู้ส่งของควรเก็บจุดขึ้นบรรทัดที่ผู้ใช้ป้อนและยังตัดบรรทัดได้เมื่อจอแคบ ผู้ใช้จึงแยกเลขห้องไว้อีกบรรทัดได้โดยไม่เกิดย่อหน้าจากช่องว่างที่เผลอพิมพ์ไว้ข้างหน้า",
+      "เมื่อวางบันทึกระบบ ให้เก็บช่องว่างระหว่างคอลัมน์และใช้ฟอนต์ความกว้างคงที่ ตรวจบรรทัดที่มีพาธยาว เพราะการตัดบรรทัดอาจทำให้ค่าไม่ตรงกับหัวคอลัมน์",
+      "ในกรอบข้อความแคบที่มีรหัสยาวติดกัน ให้แบ่งรหัสเมื่อจำเป็น ตัวข้อความต้องอนุญาตให้ตัดบรรทัดด้วย หากสืบทอด `white-space: nowrap` จากองค์ประกอบแม่ วิธีนี้จะไม่ทำงาน"
+    ],
+    "classes": "whitespace-pre-wrap (overflow-wrap:anywhere)"
+  },
+  {
+    "id": "trailing-spaces",
+    "en": [
+      "When spaces fill a line",
+      "There are four ordinary spaces between `AB` and `C` below. With `pre-wrap` they can hang past the line end. Under the `break-spaces` rule each space occupies room and gives the browser another place to wrap. Expect one space after `AB`, three on the next line and `C` on the third.",
+      "With a line height of `32px`, three lines give a box height of `96px`. If you measure `64px`, check that all four spaces survived in the text node and compare the actual widths of a space and a letter. For an editor that counts rows, test both a fresh page and a switch from `pre-wrap`."
+    ],
+    "tw": [
+      "空格占滿一行時",
+      "下例的 `AB` 和 `C` 中間有四個一般空格。使用 `pre-wrap` 時，這些空格可以懸在行尾外。依 `break-spaces` 的規則，每個空格都占寬度，後面也都能斷行。預期 `AB` 後面放一格，第二行放三格，`C` 排在第三行。",
+      "行高為 `32px`，三行的盒子應高 `96px`。若量到 `64px`，先檢查文字節點裡是否還有四個空格，再比較空格和字母的實際寬度。若編輯器需要計算行數，請分別測試剛載入頁面和從 `pre-wrap` 切換過來的結果。"
+    ],
+    "cn": [
+      "空格占满一行时",
+      "下例的 `AB` 和 `C` 之间有四个普通空格。使用 `pre-wrap` 时，这些空格可以悬挂在行尾之外。按 `break-spaces` 的规则，每个空格都占宽度，后面也都能换行。预计 `AB` 后面放一格，第二行放三格，`C` 排到第三行。",
+      "行高为 `32px`，三行的盒子应高 `96px`。如果测得 `64px`，先检查文本节点里是否还保留了四个空格，再比较空格和字母的实际宽度。如果编辑器需要计算行数，请分别测试刚加载页面和从 `pre-wrap` 切换过来的结果。"
+    ],
+    "ja": [
+      "空白だけで 1 行を埋める場合",
+      "次の `AB` と `C` の間には通常の空白が 4 個あります。`pre-wrap` では空白が行末からはみ出せます。`break-spaces` の規則では空白が一つずつ幅を取り、その直後で折り返せます。`AB` の後に 1 個、次の行に 3 個入り、`C` は 3 行目に来る計算です。",
+      "行の高さが `32px` なら、3 行でボックスの高さは `96px` になります。`64px` なら、テキストノードに空白が 4 個残っているか調べ、空白と英字の実際の幅を比べます。行数を使うエディターでは、ページを開いた直後と `pre-wrap` から切り替えた直後の両方で確認してください。"
+    ],
+    "ko": [
+      "공백만으로 한 줄을 채울 때",
+      "아래 `AB`와 `C` 사이에는 일반 공백이 네 칸 있습니다. `pre-wrap`에서는 공백이 줄 끝에 걸쳐 밖으로 나갈 수 있습니다. `break-spaces` 규칙에 따르면 각 공백이 너비를 차지하고 공백 뒤마다 줄을 바꿀 수 있습니다. `AB` 뒤에 한 칸, 둘째 줄에 세 칸이 들어가고 `C`는 셋째 줄에 놓일 것으로 예상됩니다.",
+      "줄 높이가 `32px`이면 세 줄을 담은 상자의 높이는 `96px`입니다. `64px`이 나오면 텍스트 노드에 공백 네 칸이 모두 남아 있는지 확인하고 공백과 영문자의 실제 너비를 비교하세요. 줄 수를 계산하는 편집기라면 페이지를 처음 열 때와 `pre-wrap`에서 전환할 때를 따로 테스트하세요."
+    ],
+    "th": [
+      "เมื่อช่องว่างเต็มบรรทัด",
+      "ตัวอย่างด้านล่างมีช่องว่างธรรมดาสี่ตัวระหว่าง `AB` กับ `C` เมื่อใช้ `pre-wrap` ช่องว่างอาจห้อยเลยท้ายบรรทัดได้ ตามกฎของ `break-spaces` ช่องว่างแต่ละตัวกินพื้นที่และตัดบรรทัดต่อจากตัวนั้นได้ จึงควรมีหนึ่งช่องต่อจาก `AB` อีกสามช่องในบรรทัดที่สอง และ `C` ในบรรทัดที่สาม",
+      "เมื่อบรรทัดสูง `32px` กล่องที่มีสามบรรทัดควรสูง `96px` หากวัดได้ `64px` ให้ตรวจว่าโหนดข้อความยังมีช่องว่างครบสี่ตัวหรือไม่ แล้วเปรียบเทียบความกว้างจริงของช่องว่างกับตัวอักษร หากโปรแกรมแก้ไขข้อความต้องใช้จำนวนบรรทัด ให้ทดสอบทั้งตอนเปิดหน้าใหม่และตอนเปลี่ยนจาก `pre-wrap`"
+    ],
+    "css": "div {\n  width: 3ch;\n  font: 20px/1.6 monospace;\n  white-space: break-spaces;\n}",
+    "html": "<div>AB    C</div>",
+    "classes": "whitespace-break-spaces",
+    "source": "https://www.w3.org/TR/css-text-3/#valdef-white-space-break-spaces"
+  }
+]

@@ -1,0 +1,365 @@
+[
+  {
+    "id": "three-jobs",
+    "keys": [
+      "div",
+      "container-type",
+      "p"
+    ],
+    "en": [
+      "Give the boxes different jobs",
+      "Each outer `div` receives a width from the layout around it. In this small experiment the numbers are fixed to keep the result repeatable. In a product they might come from a grid column, a side panel or a resizable split view.",
+      "`container-type: inline-size` lets descendants ask about the available distance along the container’s line of text. With horizontal writing, this gives the browser what it needs to test the width. The query can now distinguish the two parents without knowing the window size.",
+      "The inner `p` receives the new style. Its content could be a compact price label in a rail or a price and delivery estimate in the main column. Either way, the outer layout allocates space and the content reacts to that allocation."
+    ],
+    "tw": [
+      "讓不同的方塊各司其職",
+      "外層的 `div` 從周圍的版面取得寬度。示範固定數字，方便重現結果。實際產品裡，寬度可能來自 Grid 欄位、側邊面板，或可以拖曳的分割畫面。",
+      "`container-type: inline-size` 讓後代元素查詢容器沿著文字行前進方向的可用長度。使用水平書寫時，這就提供了測試寬度需要的資訊。查詢可以區分兩個父元素，完全不需要知道視窗多寬。",
+      "裡面的 `p` 會套用新樣式。換成商品頁，可以在側欄只顯示精簡的價格標籤，在主欄同時放價格與預計送達時間。外面的排版負責分配空間，裡面的內容再配合調整。"
+    ],
+    "cn": [
+      "让不同的盒子各司其职",
+      "外层 `div` 从周围布局获得宽度。示例把数值固定下来，方便复现。在实际产品里，宽度可能由网格列、侧边面板或可拖动的分栏决定。",
+      "`container-type: inline-size` 让后代元素查询容器沿文字行方向的可用长度。水平书写时，这就提供了测试宽度需要的信息。查询可以区分两个父元素，完全不需要知道窗口有多宽。",
+      "内部的 `p` 应用新样式。换成商品页，可以在侧栏只显示简短的价格标签，在主栏同时放价格和预计送达时间。外层布局负责分配空间，内部内容再根据空间调整。"
+    ],
+    "ja": [
+      "ボックスごとの役割を分ける",
+      "外側の `div` は周囲のレイアウトから幅を割り当てられます。ここでは再現しやすいように固定しています。実際の画面ではグリッドの列、サイドパネル、幅を変えられる分割表示などで決まります。",
+      "`container-type: inline-size` を指定すると、子孫はコンテナーの文字が進む方向の長さを調べられます。横書きなら幅の判定に必要な情報がそろいます。ウィンドウ幅を知らずに二つの親を区別できます。",
+      "新しいスタイルが付くのは内側の `p` です。商品ページならサイドバーでは価格を簡潔に示し、メインの列では価格と配送予定を並べる場面が考えられます。外側が場所を割り当て、内容はその広さに合わせて変わります。"
+    ],
+    "ko": [
+      "상자마다 역할 나누기",
+      "바깥 `div`는 주변 레이아웃에서 너비를 할당받습니다. 이 실험은 결과를 재현하기 쉽도록 수치를 고정했습니다. 실제 제품에서는 그리드 열, 옆 패널, 너비를 조절할 수 있는 분할 화면이 결정할 수 있습니다.",
+      "`container-type: inline-size`를 지정하면 자손은 컨테이너에서 글줄이 진행하는 방향의 길이를 조회할 수 있습니다. 가로쓰기에서는 너비를 검사할 수 있으므로 창 크기를 몰라도 두 부모를 구분할 수 있습니다.",
+      "새 스타일은 안쪽 `p`에 적용됩니다. 상품 페이지라면 사이드바에서는 간결한 가격표를 쓰고 본문 열에서는 가격과 배송 예정일을 나란히 표시할 수 있습니다. 바깥 레이아웃이 공간을 할당하고 내용이 그 공간에 맞춥니다."
+    ],
+    "th": [
+      "แยกหน้าที่ของแต่ละกล่อง",
+      "`div` ด้านนอกรับความกว้างจากเลย์เอาต์รอบตัว ตัวอย่างนี้กำหนดตัวเลขคงที่เพื่อให้ทดสอบซ้ำได้ ในงานจริงความกว้างอาจมาจากคอลัมน์กริด แผงด้านข้าง หรือหน้าจอแบ่งส่วนที่ลากปรับได้",
+      "`container-type: inline-size` ทำให้องค์ประกอบภายในตรวจความยาวที่มีตามแนวบรรทัดของคอนเทนเนอร์ได้ เมื่อเขียนแนวนอน ข้อมูลนี้ใช้ทดสอบความกว้างได้ จึงแยกองค์ประกอบแม่สองตัวออกจากกันโดยไม่ต้องรู้ขนาดหน้าต่าง",
+      "`p` ด้านในเป็นตัวรับสไตล์ใหม่ ในหน้าสินค้าอาจแสดงป้ายราคาสั้น ๆ ในแถบด้านข้าง หรือแสดงราคาพร้อมวันส่งโดยประมาณในคอลัมน์หลัก เลย์เอาต์ด้านนอกจัดสรรพื้นที่แล้วเนื้อหาด้านในปรับตามพื้นที่นั้น"
+    ],
+    "source": "https://www.w3.org/TR/css-conditional-5/#container-queries"
+  },
+  {
+    "id": "measure-content",
+    "en": [
+      "Why a 208px box can miss 180px",
+      "The width feature measures the container’s content box. In the first experiment a 208px parent offers all 208px to the query. Now give it `box-sizing: border-box`, 12px of padding and a 3px border on each side. The two insets consume 30px. The box still looks 208px wide to the outside world, but only 178px remain inside.",
+      "Give the frame below a width of 210px. It now supplies exactly 180px and the extra information appears. Open the box model in developer tools and read the center number. Measuring the outside edge with `getBoundingClientRect()` would give you the wrong quantity for this question."
+    ],
+    "tw": [
+      "為什麼 208px 的盒子過不了 180px？",
+      "寬度條件量的是容器的內容盒。第一個實驗中，父元素的 208px 全都可用。現在加上 `box-sizing: border-box`，左右各設 12px 內距和 3px 框線。兩側共用掉 30px，外面看起來仍是 208px 寬，裡面卻只剩 178px。",
+      "把下例外框的寬度改成 210px。這時內容剛好有 180px，額外資訊就出現了。打開開發者工具的盒模型，讀取正中央的數字。若用 `getBoundingClientRect()` 量外緣，拿到的數字就不適合回答這個問題。"
+    ],
+    "cn": [
+      "为什么 208px 的盒子达不到 180px？",
+      "宽度条件测量的是容器的内容盒。第一个实验中，父元素的 208px 全部可用。现在加上 `box-sizing: border-box`，左右各设 12px 内边距和 3px 边框。两侧共占 30px，从外面看仍然是 208px 宽，里面却只剩 178px。",
+      "把下面外框的宽度改成 210px。这时内容区域恰好有 180px，额外信息就出现了。打开开发者工具的盒模型，读取正中央的数值。用 `getBoundingClientRect()` 测量外沿得到的数字无法直接回答这个问题。"
+    ],
+    "ja": [
+      "幅 208px のボックスが 180px に届かない理由",
+      "幅の条件が測るのはコンテナーのコンテンツボックスです。最初の実験では親の 208px をすべて使えました。次に `box-sizing: border-box` と左右にそれぞれ 12px のパディング、3px の境界線を設定します。両側で 30px を使うため、外から見ると幅は 208px のままでも中には 178px しか残りません。",
+      "下の枠の幅を 210px にします。中身がちょうど 180px になり追加情報が現れます。開発者ツールでボックスモデルを開き、中央の数値を読んでください。`getBoundingClientRect()` で外縁を測った数値ではこの条件を判断できません。"
+    ],
+    "ko": [
+      "208px 상자가 180px 조건을 통과하지 못하는 이유",
+      "너비 조건은 컨테이너의 콘텐츠 박스를 잽니다. 첫 실험에서 부모의 208px은 전부 쓸 수 있었습니다. 이제 `box-sizing: border-box`를 지정하고 양쪽에 패딩 12px과 테두리 3px을 각각 줍니다. 양쪽에서 30px을 차지해 겉보기 너비는 여전히 208px이지만 안에는 178px만 남습니다.",
+      "아래 프레임의 너비를 210px로 바꾸세요. 콘텐츠 영역이 정확히 180px이 되면서 추가 정보가 보입니다. 개발자 도구의 박스 모델에서 가운데 수치를 읽으세요. `getBoundingClientRect()`로 바깥 테두리를 재면 이 조건을 판단하기에 맞지 않는 값이 나옵니다."
+    ],
+    "th": [
+      "ทำไมกล่อง 208px ถึงไม่ผ่านเกณฑ์ 180px",
+      "เงื่อนไขความกว้างวัดกล่องเนื้อหาของคอนเทนเนอร์ ในการทดลองแรกแม่ที่กว้าง 208px มีพื้นที่ให้วัดเต็ม 208px ตอนนี้เพิ่ม `box-sizing: border-box` ระยะห่างด้านในข้างละ 12px และเส้นขอบข้างละ 3px รวมสองด้านใช้ไป 30px ภายนอกยังกว้าง 208px แต่ด้านในเหลือเพียง 178px",
+      "เปลี่ยนกรอบด้านล่างเป็น 210px คราวนี้เนื้อหากว้าง 180px พอดี ข้อมูลเพิ่มเติมจึงปรากฏ เปิดโมเดลกล่องในเครื่องมือนักพัฒนาแล้วอ่านตัวเลขตรงกลาง การวัดขอบนอกด้วย `getBoundingClientRect()` จะให้ค่าคนละส่วนกับที่เงื่อนไขนี้ใช้"
+    ],
+    "css": ".frame {\n  container-type: inline-size;\n  box-sizing: border-box;\n  width: 208px;\n  padding: 12px;\n  border: 3px solid;\n}\n.note { display: none; }\n@container (width >= 180px) {\n  .note { display: inline; }\n}",
+    "html": "<div class=\"frame\">$24 <span class=\"note\">· 2 days</span></div>",
+    "source": "https://www.w3.org/TR/css-conditional-5/#width"
+  },
+  {
+    "id": "choose-the-owner",
+    "en": [
+      "A query cannot resize its own measuring box",
+      "If you give `.card` a container type and then target `.card` inside a query, the browser starts looking for a suitable container above that card. On a standalone test page it might find none. In a dashboard the same code might silently respond to the whole workspace. Both results follow the same lookup rule.",
+      "Assign the measuring job to a slot that already has a width. Put the card inside it and let the card change its own layout. The slot now gets its width from the parent grid. Adding a second column to the card has no say in whether the slot was wide enough to qualify."
+    ],
+    "tw": [
+      "不能拿自己當量尺",
+      "若把容器類型設在 `.card`，又在查詢裡選取 `.card`，瀏覽器會從這張卡片上方找符合條件的容器。獨立測試頁裡可能完全找不到。到了儀表板，相同寫法卻可能跟著整個工作區的寬度變化。兩種結果遵循同一套搜尋方式。",
+      "找一個已經取得寬度的外框負責測量。把卡片放進去，讓卡片改變自己的排版。外框的寬度由上層 Grid 分配。卡片多排一欄，不會反過來決定外框是否夠寬。"
+    ],
+    "cn": [
+      "不能拿自己当尺子",
+      "如果给 `.card` 设置容器类型，又在查询里选取 `.card`，浏览器会从卡片的祖先中寻找合适的容器。独立测试页里可能找不到。在仪表板中，同样的代码却可能悄悄跟随整个工作区的宽度变化。两种结果遵循相同的查找规则。",
+      "让已经分到宽度的外框负责测量。把卡片放在里面，让卡片改变自己的布局。外框宽度由上层网格分配。卡片多排一列，不会反过来决定外框是否足够宽。"
+    ],
+    "ja": [
+      "自分自身を測ることはできない",
+      "`.card` にコンテナーの種類を設定し、クエリー内でも `.card` を対象にすると、ブラウザーはカードより上の祖先から適切なコンテナーを探します。単独のテストページでは見つからず、ダッシュボードに置くと同じコードが作業領域全体の幅に反応することがあります。どちらも同じ探索規則によるものです。",
+      "幅がすでに決まる外枠を測定役にし、中のカードでレイアウトを変えます。枠の幅は親グリッドが割り当てます。カードが二列に変わること自体は、枠の幅が条件を満たすかどうかには影響しません。"
+    ],
+    "ko": [
+      "자기 자신을 측정 대상으로 삼을 수 없는 이유",
+      "`.card`에 컨테이너 유형을 지정하고 쿼리 안에서도 `.card`를 선택하면 브라우저는 카드의 조상 중에서 적합한 컨테이너를 찾습니다. 단독 시험 페이지에서는 찾지 못할 수 있습니다. 같은 코드를 대시보드에 놓으면 전체 작업 영역 너비에 반응할 수도 있습니다. 둘 다 같은 탐색 규칙을 따릅니다.",
+      "이미 너비를 할당받은 바깥 틀에 측정을 맡기세요. 그 안에 카드를 넣고 카드가 자체 레이아웃을 바꾸게 합니다. 틀의 너비는 부모 그리드가 할당하므로 카드에 두 번째 열이 생긴다고 해서 틀의 너비 조건이 달라지지 않습니다."
+    ],
+    "th": [
+      "คิวรีวัดตัวเองไม่ได้",
+      "ถ้ากำหนดชนิดคอนเทนเนอร์ให้ `.card` แล้วเลือก `.card` ในคิวรีด้วย เบราว์เซอร์จะมองหาคอนเทนเนอร์ที่เหมาะสมเหนือการ์ดขึ้นไป ในหน้าทดสอบเดี่ยวอาจไม่พบเลย แต่ในแดชบอร์ดโค้ดเดียวกันอาจตอบสนองต่อความกว้างของพื้นที่ทำงานทั้งหมด ทั้งสองกรณีใช้กฎการค้นหาแบบเดียวกัน",
+      "ให้กรอบด้านนอกที่ได้รับความกว้างมาแล้วทำหน้าที่วัด ใส่การ์ดข้างในแล้วให้การ์ดเปลี่ยนเลย์เอาต์ของตัวเอง กริดแม่เป็นผู้จัดสรรความกว้างให้กรอบ การเพิ่มคอลัมน์ที่สองในการ์ดจึงไม่ย้อนกลับไปตัดสินว่ากรอบนั้นกว้างพอหรือไม่"
+    ],
+    "css": ".slot { container-type: inline-size; }\n.card { display: grid; gap: 16px; }\n@container (width >= 28rem) {\n  .card { grid-template-columns: repeat(2, minmax(0, 1fr)); }\n}",
+    "html": "<div class=\"slot\">\n  <article class=\"card\"><h2>Map</h2><p>12 km</p></article>\n</div>",
+    "source": "https://www.w3.org/TR/css-conditional-5/#container-rule"
+  },
+  {
+    "id": "preset-container",
+    "en": [
+      "Run the same card through the preset",
+      "Apply `container-inline` to the slot and both column classes plus `gap(16)` to its child. Inspect the generated query. The default container threshold selected by `--md` in this expression is 28rem. Its viewport counterpart is a separate setting. A name that sounds like a screen size cannot tell you which thing is measured. Look at whether the output says `@container` or `@media`.",
+      "With a root font size of 16px, try a slot with 447px of content. Each row takes the full 447px. Widen the slot to 448px and the two tracks get 216px each, separated by 16px. At 528px they grow to 256px each. No resize listener needs to measure the cards."
+    ],
+    "tw": [
+      "用預設集重做同一張卡片",
+      "在外框加上 `container-inline`，把兩個設定欄數的 class 和 `gap(16)` 加在子元素上。展開產生的查詢。在這個寫法裡，`--md` 選到的預設容器門檻是 28rem。檢視區的斷點另有設定。名稱看起來像螢幕尺寸，也要看輸出是 `@container` 還是 `@media`，才能知道量哪裡。",
+      "根元素字級為 16px 時，把外框的內容寬度設為 447px。每一列都能用滿 447px。加寬到 448px 後，兩欄各有 216px，中間留 16px。到 528px 時每欄增為 256px。整個過程都不用監聽尺寸變化來量卡片。"
+    ],
+    "cn": [
+      "用预设重做同一张卡片",
+      "把 `container-inline` 加在外框上，把两个设置列数的类和 `gap(16)` 加在子元素上。展开生成的查询。在这个写法里，`--md` 选到的默认容器阈值是 28rem。视口断点有单独的设置。名称看起来像屏幕尺寸，也要看输出是 `@container` 还是 `@media`，才能知道测量的对象。",
+      "根元素字号为 16px 时，把外框的内容宽度设为 447px。每一行都能用满 447px。加宽到 448px 后，两列各有 216px，中间留 16px。到 528px 时每列增为 256px。整个过程不需要监听尺寸变化来测量卡片。"
+    ],
+    "ja": [
+      "同じカードをプリセットで作る",
+      "枠に `container-inline` を付け、列数を指定する二つのクラスと `gap(16)` を子要素に付けます。出力されたクエリーを開いてください。この式で `--md` が選ぶコンテナーの既定のブレークポイントは 28rem です。ビューポートのブレークポイントは別に設定されています。画面サイズのような名前でも、測定対象は出力が `@container` か `@media` かで判断します。",
+      "ルート要素のフォントサイズが 16px のとき、枠の内容幅を 447px にすると各行は 447px を使えます。448px に広げると 16px の間隔を挟んで二列が 216px ずつになります。528px では各列が 256px に広がります。リサイズイベントでカードを測る必要はありません。"
+    ],
+    "ko": [
+      "같은 카드를 프리셋으로 구현하기",
+      "바깥 틀에 `container-inline`을 붙이고 열 수를 지정하는 클래스 두 개와 `gap(16)`을 자식에 붙이세요. 생성된 쿼리를 펼쳐 보세요. 이 표현식에서 `--md`가 선택하는 기본 컨테이너 중단점은 28rem입니다. 뷰포트 중단점은 별도로 설정합니다. 화면 크기처럼 보이는 이름이라도 무엇을 재는지는 출력이 `@container`인지 `@media`인지 보고 판단하세요.",
+      "루트 요소의 글꼴 크기가 16px일 때 틀의 콘텐츠 너비를 447px로 설정하면 각 행이 447px 전체를 씁니다. 448px로 늘리면 16px 간격을 두고 두 열이 각각 216px이 됩니다. 528px에서는 한 열이 256px입니다. 크기 변경 이벤트로 카드를 측정할 필요가 없습니다."
+    ],
+    "th": [
+      "สร้างการ์ดเดียวกันด้วยพรีเซ็ต",
+      "ใส่ `container-inline` ที่กรอบ และใส่คลาสกำหนดจำนวนคอลัมน์ทั้งสองคลาสพร้อม `gap(16)` ที่องค์ประกอบลูก เปิดดูคิวรีที่สร้างขึ้น ในรูปแบบนี้ `--md` เลือกเบรกพอยต์เริ่มต้นของคอนเทนเนอร์ที่ 28rem ส่วนเบรกพอยต์ของวิวพอร์ตตั้งค่าแยกกัน แม้ชื่อจะดูเหมือนขนาดจอ ให้ดูว่าโค้ดที่ได้เป็น `@container` หรือ `@media` เพื่อระบุสิ่งที่วัด",
+      "เมื่อขนาดตัวอักษรขององค์ประกอบรากเป็น 16px ให้ลองใช้กรอบที่กว้างด้านใน 447px แต่ละแถวจะใช้ได้เต็ม 447px เมื่อขยายเป็น 448px ทั้งสองคอลัมน์จะกว้างคอลัมน์ละ 216px โดยมีช่องกลาง 16px เมื่อถึง 528px จะกว้างคอลัมน์ละ 256px ไม่ต้องเขียนตัวรับเหตุการณ์ปรับขนาดมาวัดการ์ด"
+    ],
+    "html": "<div class=\"container-inline\">\n  <article class=\"grid-cols(1) gap(16) grid-cols(2)@container(--md)\">\n    <h2>Map</h2>\n    <p>12 km</p>\n  </article>\n</div>",
+    "classes": "container-inline grid-cols(1) gap(16) grid-cols(2)@container(--md)"
+  },
+  {
+    "id": "nearest-or-named",
+    "en": [
+      "A smaller ancestor can mask a larger one",
+      "Consider two nested containers. A 600px page contains a 240px slot. The innermost paragraph has two eligible ancestors for a width query. Without a name, the nearest wins the selection. Its 240px width fails the 400px test. The browser stops there. It does not walk further up the tree in search of a passing width.",
+      "Add the name `page` between `@container` and the opening parenthesis. Now the 600px page supplies the measurement, so the paragraph becomes bold. Use this for information that really belongs to the page layout. Keep local card decisions tied to the nearby slot, or moving the card into another rail can reintroduce overflow."
+    ],
+    "tw": [
+      "較小的祖先會擋住較大的祖先嗎？",
+      "把寬 240px 的外框放在寬 600px 的頁面中。兩者都能接受最裡面段落的寬度查詢。若沒有指定名稱，就選最近的外框。它只有 240px，未達 400px 門檻，搜尋到這裡就結束了。瀏覽器不會繼續往上找一個夠寬的容器。",
+      "在 `@container` 和左括號之間加上名稱 `page`，這次會量到 600px 的頁面，段落就變成粗體。適合跟著整頁調整的資訊可以這樣寫。卡片本身的排版仍應該跟著附近的外框，否則移到其他側欄時又可能溢位。"
+    ],
+    "cn": [
+      "较小的祖先会挡住较大的祖先吗？",
+      "在 600px 宽的页面中放入 240px 宽的外框。两者都能接受最里面段落的宽度查询。没有指定名称时，选中最近的外框。它只有 240px，没达到 400px 的阈值，查找就此结束。浏览器不会继续向上找一个足够宽的容器。",
+      "在 `@container` 和左括号之间加上名称 `page`，这次测到的是 600px 的页面，段落就变成粗体。需要跟随整页调整的信息可以这样写。卡片本身的布局仍应跟随附近的外框，否则移到其他侧栏时可能再次溢出。"
+    ],
+    "ja": [
+      "小さい祖先の外に大きな祖先があるとき",
+      "幅 600px のページの中に 240px の枠があり、最も内側の段落からどちらにも幅を問い合わせられるとします。名前を指定しないと最も近い枠が選ばれます。幅 240px では 400px の条件に届かず、判定はそこで終わります。条件を満たす幅が見つかるまで上の祖先を探すことはありません。",
+      "`@container` と開き括弧の間に `page` と書き加えると、幅 600px のページが測定対象になり段落は太字になります。ページ全体に応じる情報にはこの方法が使えます。カード内の配置は近い枠に合わせておくと、別のサイドバーに移したときのはみ出しを防げます。"
+    ],
+    "ko": [
+      "작은 조상이 큰 조상을 가리는 경우",
+      "너비가 600px인 페이지에 240px짜리 틀을 넣습니다. 안쪽 문단 기준으로 두 조상 모두 너비 쿼리의 대상이 될 수 있습니다. 이름을 지정하지 않으면 가장 가까운 틀이 선택됩니다. 너비가 240px이라 400px 기준을 충족하지 못하고 거기서 끝납니다. 브라우저가 충분히 넓은 조상을 찾을 때까지 계속 올라가지는 않습니다.",
+      "`@container`와 여는 괄호 사이에 `page`를 넣어 보세요. 이번에는 600px인 페이지를 측정하므로 문단이 굵어집니다. 실제로 페이지 레이아웃에 따라 달라지는 정보에 쓰세요. 카드 배치는 가까운 틀에 맞춰야 다른 사이드바로 옮겼을 때 다시 넘치지 않습니다."
+    ],
+    "th": [
+      "เมื่อมีกรอบเล็กซ้อนในกรอบใหญ่",
+      "สมมติว่าหน้ากว้าง 600px มีกรอบกว้าง 240px อยู่ด้านใน ย่อหน้าที่อยู่ข้างในสุดมีบรรพบุรุษสองตัวที่ใช้ตรวจความกว้างได้ หากไม่ระบุชื่อจะเลือกกรอบที่ใกล้ที่สุด เมื่อกว้างเพียง 240px จึงไม่ผ่านเกณฑ์ 400px และจบการตรวจตรงนั้น เบราว์เซอร์ไม่ไล่ขึ้นไปหากรอบอื่นที่กว้างพอ",
+      "เติมชื่อ `page` ระหว่าง `@container` กับวงเล็บเปิด คราวนี้จะวัดหน้ากว้าง 600px ย่อหน้าจึงเป็นตัวหนา ใช้แบบนี้กับข้อมูลที่ขึ้นกับเลย์เอาต์ทั้งหน้าจริง ๆ ส่วนการจัดวางในการ์ดให้ยึดกรอบใกล้ตัวเพื่อไม่ให้ล้นอีกเมื่อย้ายไปแถบด้านข้างอื่น"
+    ],
+    "css": ".page { container: page / inline-size; width: 600px; }\n.slot { container-type: inline-size; width: 240px; }\n@container (width >= 400px) {\n  p { font-weight: bold; }\n}",
+    "html": "<div class=\"page\">\n  <div class=\"slot\"><p>Map</p></div>\n</div>",
+    "source": "https://www.w3.org/TR/css-conditional-5/#container-name"
+  },
+  {
+    "id": "font-references",
+    "en": [
+      "Two ways to express a type-based threshold",
+      "Set the root font to 16px, the slot font to 20px and its content width to 448px. A container condition of `width >= 28rem` matches because it uses the root’s computed font size. A condition of `width >= 28em` uses the queried container’s font size, giving a 560px threshold. It fails. Swap the two font sizes and the results switch places.",
+      "This distinction is useful in a reader that lets a person enlarge only the article text. An `em` condition on the reading area can hold back a second column until the enlarged text fits. A `rem` condition follows the page-wide type scale. Width media queries have their own rule for relative units, based on initial values."
+    ],
+    "tw": [
+      "跟著哪一個字級調整門檻？",
+      "把根元素字級設成 16px，外框字級設成 20px，內容寬度固定 448px。容器條件 `width >= 28rem` 使用根元素的計算字級，所以成立。`width >= 28em` 使用被查詢容器的字級，門檻是 560px，因此不成立。對調兩個字級，結果也會對調。",
+      "閱讀器若允許單獨放大文章文字，這個差異就很有用。在閱讀區用 `em` 設定條件，可以等到放大後的文字放得下，再排第二欄。用 `rem` 則跟著整頁的字級尺度。媒體查詢另有規則，寬度條件裡的相對單位要看初始值。"
+    ],
+    "cn": [
+      "门槛跟随哪个字号？",
+      "把根元素字号设为 16px，外框字号设为 20px，内容宽度固定在 448px。容器条件 `width >= 28rem` 依据根元素的计算字号，因此成立。`width >= 28em` 使用被查询容器的字号，门槛为 560px，因此不成立。交换两个字号，结果也会互换。",
+      "如果阅读器允许单独放大正文，这个区别就很实用。阅读区用 `em` 设置条件，可以等到放大后的文字放得下再排第二列。用 `rem` 则跟随整页的字号尺度。媒体查询另有规则，宽度条件里的相对单位取决于初始值。"
+    ],
+    "ja": [
+      "どの文字サイズを境界値の基準にするか",
+      "ルートの文字を 16px、枠の文字を 20px、内容幅を 448px にします。コンテナー条件 `width >= 28rem` はルートの計算済み文字サイズを基準にするため真です。`width >= 28em` は問い合わせ先の文字サイズを使うため境界値は 560px となり、偽です。文字サイズを入れ替えると結果も逆転します。",
+      "記事だけを拡大できるリーダーでこの違いが役立ちます。本文領域に `em` で条件を設けると、拡大後の文字が収まってから二列にできます。`rem` はページ全体の文字の尺度に従います。幅のメディアクエリーには初期値を基準にする別の規則があります。"
+    ],
+    "ko": [
+      "어느 글꼴 크기를 기준으로 삼을까?",
+      "루트 글꼴은 16px, 틀의 글꼴은 20px, 콘텐츠 너비는 448px로 설정합니다. 컨테이너 조건 `width >= 28rem`은 루트의 계산된 글꼴 크기를 사용하므로 참입니다. `width >= 28em`은 조회 대상 컨테이너의 글꼴 크기를 사용해 기준이 560px이므로 거짓입니다. 두 글꼴 크기를 맞바꾸면 결과도 뒤집힙니다.",
+      "본문만 확대할 수 있는 읽기 도구에서 이 차이가 유용합니다. 읽기 영역에 `em` 조건을 쓰면 커진 글자가 들어갈 공간을 확보한 뒤 두 번째 열을 추가할 수 있습니다. `rem` 조건은 페이지 전체의 글꼴 크기를 따릅니다. 너비 미디어 쿼리에는 초깃값을 기준으로 삼는 별도 규칙이 있습니다."
+    ],
+    "th": [
+      "เกณฑ์อิงขนาดตัวอักษรของส่วนไหน",
+      "กำหนดขนาดตัวอักษรที่รากเป็น 16px ที่กรอบเป็น 20px และให้เนื้อหากว้าง 448px เงื่อนไขคอนเทนเนอร์ `width >= 28rem` เป็นจริงเพราะใช้ขนาดตัวอักษรที่คำนวณได้ของราก ส่วน `width >= 28em` ใช้ขนาดตัวอักษรของคอนเทนเนอร์ที่ถูกตรวจ จึงมีเกณฑ์ 560px และเป็นเท็จ เมื่อสลับขนาดตัวอักษรสองตำแหน่ง ผลก็จะกลับกัน",
+      "ความต่างนี้มีประโยชน์ในแอปอ่านที่ขยายเฉพาะเนื้อหาบทความได้ เงื่อนไข `em` บนพื้นที่อ่านช่วยให้รอจนมีที่พอสำหรับอักษรที่ขยายจึงเพิ่มคอลัมน์ที่สอง ส่วน `rem` จะอิงขนาดอักษรของทั้งหน้า สำหรับมีเดียคิวรีที่ตรวจความกว้าง หน่วยสัมพัทธ์มีกฎแยกที่อิงค่าตั้งต้น"
+    ],
+    "css": "html { font-size: 16px; }\n.slot { container-type: inline-size; font-size: 20px; width: 448px; }\n@container (width >= 28rem) {\n  p { color: teal; }\n}\n@container (width >= 28em) {\n  p { font-style: italic; }\n}",
+    "source": "https://www.w3.org/TR/css-conditional-5/#size-features"
+  },
+  {
+    "id": "units-find-their-own-container",
+    "en": [
+      "A named condition and a length can use different boxes",
+      "Keep the 600px page and 240px slot from the nested example. The named condition below uses the page, so its rule applies. But the length `60cqi` has to find its own eligible container for the inline axis. The slot is nearer. In horizontal writing, 60 percent of that slot gives 144px. A calculation based on the page would wrongly predict 360px.",
+      "Remove the container type from the slot. The page now supplies both measurements and the paragraph grows to 360px. What if you remove the page container too? The named query stops matching. To test `60cqi` on its own, move the rule for `p` outside `@container`. With no eligible ancestor, the unit uses the small viewport size on that axis. In horizontal writing a small viewport width of 390px gives 234px."
+    ],
+    "tw": [
+      "具名條件和長度單位可能看不同的盒子",
+      "沿用巢狀範例中 600px 的頁面與 240px 的外框。下方具名條件量的是頁面，所以規則成立。可是 `60cqi` 這個長度要沿行內軸自己找合適的容器。外框比較近，水平書寫時取它的六成就是 144px。若拿整頁去算，會誤以為是 360px。",
+      "移除外框的容器類型。這時查詢和長度都以頁面為準，段落寬度變為 360px。若再移除頁面的容器設定，具名查詢就不會成立。要單獨測試 `60cqi`，請把 `p` 的規則移到 `@container` 外面。找不到合適的祖先時，這個單位使用該軸的小型檢視區尺寸。水平書寫時，若小型檢視區寬 390px，段落就有 234px 寬。"
+    ],
+    "cn": [
+      "具名条件和长度单位可能看不同的盒子",
+      "沿用嵌套示例里的 600px 页面和 240px 外框。下面的具名条件测量页面，所以规则生效。但 `60cqi` 这个长度需要沿行内轴自行寻找合适的容器。外框更近，水平书写时取它的六成就是 144px。按整页计算会误以为是 360px。",
+      "移除外框的容器类型。此时查询和长度都以页面为准，段落宽度变为 360px。如果再移除页面的容器设置，命名查询就不会成立。要单独测试 `60cqi`，请把 `p` 的规则移到 `@container` 外面。找不到合适的祖先时，这个单位使用该轴的小视口尺寸。横向书写时，如果小视口宽 390px，段落就有 234px 宽。"
+    ],
+    "ja": [
+      "名前付き条件と長さの単位が別の箱を見る場合",
+      "先ほどの幅 600px のページと 240px の枠を使います。下の名前付き条件が測るのはページなので、ルールは適用されます。一方、`60cqi` はインライン軸に適したコンテナーを独自に探します。近いのは内側の枠です。横書きではその 60% で 144px です。ページから計算すると 360px と誤って予測してしまいます。",
+      "枠のコンテナー指定を外すと、条件と長さの基準が共にページになり、段落の幅は 360px になります。ページの指定も外すと名前付きクエリーは成立しません。`60cqi` だけを試すには `p` の規則を `@container` の外に移します。適切な祖先がない場合は、その軸の小さいビューポートの寸法が基準です。横書きで小さいビューポートの幅が 390px なら段落の幅は 234px です。"
+    ],
+    "ko": [
+      "이름으로 찾은 상자와 길이의 기준이 다를 때",
+      "앞에서 쓴 600px 페이지와 240px 틀을 유지하세요. 아래 이름이 붙은 조건은 페이지를 재므로 규칙이 적용됩니다. 하지만 길이 `60cqi`는 인라인 축에 맞는 컨테이너를 따로 찾습니다. 더 가까운 쪽은 틀입니다. 가로쓰기에서 이 틀의 60%는 144px입니다. 페이지를 기준으로 계산하면 360px로 잘못 예상하게 됩니다.",
+      "틀의 컨테이너 유형을 제거하면 조건과 길이 모두 페이지를 기준으로 삼아 문단 너비가 360px로 바뀝니다. 페이지의 컨테이너 설정도 없애면 이름을 지정한 쿼리는 더 이상 일치하지 않습니다. `60cqi`만 시험하려면 `p` 규칙을 `@container` 밖으로 옮기세요. 적합한 조상이 없으면 해당 축의 작은 뷰포트 크기를 기준으로 삼습니다. 가로쓰기에서 작은 뷰포트 너비가 390px이면 문단 너비는 234px입니다."
+    ],
+    "th": [
+      "เงื่อนไขระบุชื่อและหน่วยความยาวอาจอิงคนละกล่อง",
+      "ใช้หน้ากว้าง 600px กับกรอบ 240px จากตัวอย่างซ้อนเดิม เงื่อนไขที่ระบุชื่อด้านล่างวัดหน้า กฎจึงทำงาน แต่ความยาว `60cqi` ต้องหาคอนเทนเนอร์ที่เหมาะกับแกนตามบรรทัดเอง กรอบด้านในอยู่ใกล้กว่า เมื่อเขียนแนวนอน 60 เปอร์เซ็นต์ของกรอบนี้เท่ากับ 144px ถ้าคิดจากทั้งหน้าจะเดาผิดว่าเป็น 360px",
+      "เอาชนิดคอนเทนเนอร์ออกจากกรอบ คราวนี้ทั้งเงื่อนไขและความยาวใช้หน้าเป็นฐาน ย่อหน้าจึงกว้าง 360px หากเอาการตั้งค่าคอนเทนเนอร์ของหน้าออกด้วย คิวรีที่ระบุชื่อจะไม่ทำงาน หากต้องการทดสอบเฉพาะ `60cqi` ให้ย้ายกฎของ `p` ออกไปนอก `@container` เมื่อไม่มีบรรพบุรุษที่เหมาะสม หน่วยนี้จะอิงขนาดวิวพอร์ตแบบเล็กตามแกนนั้น เมื่อเขียนแนวนอนและวิวพอร์ตแบบเล็กกว้าง 390px ย่อหน้าจะกว้าง 234px"
+    ],
+    "css": "@container page (width >= 400px) {\n  p { width: 60cqi; }\n}",
+    "source": "https://www.w3.org/TR/css-conditional-5/#container-lengths"
+  },
+  {
+    "id": "follow-the-line",
+    "en": [
+      "Turn the writing direction",
+      "The inline axis follows a line of text. In a vertical Japanese caption the line can run from the top to the bottom of the box. A frame 140px wide and 300px tall offers 300px on that axis. The logical test below succeeds and the note’s `50cqi` is 150px.",
+      "A physical width query would ask a different question about this frame. With only inline-size containment, a vertical frame cannot supply its physical width to that test. Another eligible ancestor could be selected. Use `inline-size` when what matters is how many characters can fit along the line. Use `width` when fitting something with an actual horizontal requirement, such as a chart."
+    ],
+    "tw": [
+      "讓條件沿著文字走",
+      "行內軸跟著一行文字前進。直排日文的圖說可以從上往下讀。外框寬 140px、高 300px 時，行內軸有 300px。下方的邏輯尺寸條件會成立，圖說的 `50cqi` 等於 150px。",
+      "若改查實體寬度，問的就不同了。直排外框若只設定行內尺寸限制，無法提供這個查詢需要的實體寬度，瀏覽器可能選到另一個合適的祖先。關心每行放得下幾個字時用 `inline-size`。若圖表確實需要水平空間，就用 `width`。"
+    ],
+    "cn": [
+      "让条件沿着文字方向变化",
+      "行内轴跟随一行文字前进。竖排日文的图注可以从上往下读。外框宽 140px、高 300px 时，行内轴有 300px。下面的逻辑尺寸条件成立，图注的 `50cqi` 等于 150px。",
+      "改查物理宽度，问的就是另一件事。竖排外框若只设置行内尺寸限制，无法为该查询提供物理宽度，浏览器可能选到另一个合适的祖先。关心每行放得下几个字时用 `inline-size`。如果图表确实需要水平空间，就用 `width`。"
+    ],
+    "ja": [
+      "文字の進む向きに合わせる",
+      "インライン軸は行の進む向きに沿います。日本語の縦書きのキャプションなら上から下に進みます。幅 140px、高さ 300px の枠ではこの軸に 300px あります。下の論理サイズの条件は真になり、注釈の `50cqi` は 150px になります。",
+      "物理的な幅を条件にすると別の問いになります。縦書きでインラインサイズだけを封じ込めた枠からは物理的な幅を取得できず、別の祖先が選ばれる可能性があります。一行に入る文字数を考えるなら `inline-size`、グラフなど実際の横幅が必要なら `width` を使います。"
+    ],
+    "ko": [
+      "글줄 방향을 따라가기",
+      "인라인 축은 글줄이 진행하는 방향을 따릅니다. 세로쓰기 일본어 설명은 위에서 아래로 읽을 수 있습니다. 너비가 140px이고 높이가 300px이면 이 축의 길이는 300px입니다. 아래 논리 크기 조건이 참이 되고 설명의 `50cqi`는 150px입니다.",
+      "물리적인 너비를 검사하면 다른 질문이 됩니다. 인라인 크기만 격리한 세로쓰기 틀은 물리 너비 쿼리에 너비를 제공할 수 없습니다. 다른 조상이 선택될 수 있습니다. 한 줄에 몇 글자가 들어갈지가 중요하면 `inline-size`를 쓰세요. 차트처럼 실제 가로 공간이 필요하면 `width`를 씁니다."
+    ],
+    "th": [
+      "วัดตามทิศทางบรรทัด",
+      "แกนอินไลน์ไปตามแนวบรรทัดข้อความ คำบรรยายภาษาญี่ปุ่นแนวตั้งอาจอ่านจากบนลงล่าง กรอบกว้าง 140px สูง 300px จึงมีระยะตามแกนนี้ 300px เงื่อนไขขนาดแบบตรรกะด้านล่างเป็นจริง และ `50cqi` ของคำบรรยายเท่ากับ 150px",
+      "คิวรีความกว้างทางกายภาพถามอีกเรื่องหนึ่ง กรอบแนวตั้งที่แยกเฉพาะขนาดอินไลน์ไม่สามารถให้ความกว้างทางกายภาพสำหรับคิวรีนั้นได้ เบราว์เซอร์อาจเลือกบรรพบุรุษอื่น หากสนใจจำนวนตัวอักษรที่วางได้ต่อบรรทัดให้ใช้ `inline-size` แต่หากต้องการพื้นที่แนวนอนจริง ๆ เช่น กราฟ ให้ใช้ `width`"
+    ],
+    "css": ".frame {\n  writing-mode: vertical-rl;\n  container-type: inline-size;\n  width: 140px;\n  height: 300px;\n}\n@container (inline-size >= 280px) {\n  p { inline-size: 50cqi; }\n}",
+    "html": "<div class=\"frame\"><p>東京</p></div>",
+    "source": "https://www.w3.org/TR/css-conditional-5/#inline-size"
+  },
+  {
+    "id": "block-size-trap",
+    "en": [
+      "Why the wrapper collapsed",
+      "It is tempting to switch to `container-type: size` whenever a height query fails. That setting introduces size containment on both axes. When the outer layout supplies no height, an ordinary block with auto height can be sized as though its contents were absent. The child still exists and can paint outside the resulting box.",
+      "Try the following isolated case without any other styles. The paragraph is 70px tall. With inline-size containment in horizontal writing the wrapper is also 70px tall. Change only the container type to `size`. The wrapper measures 0px, even though the text is visible. If a height test is genuinely required, give the frame a height through its parent layout or an explicit size."
+    ],
+    "tw": [
+      "外框的高度為什麼消失？",
+      "高度查詢沒反應時，很容易直接改成 `container-type: size`。這個值會在兩個軸都套用尺寸限制。如果外層排版沒有提供高度，一般區塊的自動高度可能按空盒子計算。子元素仍然存在，也可能畫在盒子外面。",
+      "請單獨測試下例，先不要混入其他樣式。段落高 70px。水平書寫搭配行內尺寸限制時，外框也是 70px。只把容器類型改成 `size`，外框就會量到 0px，文字卻還看得見。若確實需要查詢高度，讓父層排版分配高度，或明確設定外框尺寸。"
+    ],
+    "cn": [
+      "外框的高度为什么消失了？",
+      "高度查询没反应时，很容易直接改成 `container-type: size`。这个值会在两个轴上都应用尺寸限制。如果外层布局没有提供高度，普通块的自动高度可能按空盒子计算。子元素仍然存在，也可能绘制在盒子外面。",
+      "请单独测试下面的例子，先不混入其他样式。段落高 70px。水平书写只限制行内尺寸时，外框也是 70px。只把容器类型改成 `size`，外框就会测得 0px，文字却仍然可见。如果确实需要查询高度，让父布局分配高度，或明确设置外框尺寸。"
+    ],
+    "ja": [
+      "外枠の高さが消える理由",
+      "高さの条件に反応しないと `container-type: size` に変えたくなります。この値は両軸のサイズを封じ込めます。外側から高さを与えられていない通常のブロックで高さが自動なら、中身が空であるかのように寸法が決まることがあります。子要素は残り、枠の外にも描画できます。",
+      "下の例だけを他のスタイルなしで試します。段落の高さは 70px です。横書きでインラインサイズのみ封じ込めた枠の高さは同じ 70px です。種類だけを `size` に変えると文字が見えていても枠は 0px になります。高さを問い合わせる必要がある場合は親レイアウトで割り当てるか、枠のサイズを明示します。"
+    ],
+    "ko": [
+      "바깥 틀의 높이가 사라지는 이유",
+      "높이 쿼리가 작동하지 않으면 `container-type: size`로 바꾸기 쉽습니다. 이 값은 두 축의 크기를 모두 격리합니다. 바깥 레이아웃이 높이를 제공하지 않으면 자동 높이인 일반 블록이 빈 상자처럼 크기를 정할 수 있습니다. 자식은 여전히 존재하고 상자 밖에 그려질 수도 있습니다.",
+      "다른 스타일 없이 아래 예제만 시험하세요. 문단 높이는 70px입니다. 가로쓰기에서 인라인 크기만 격리하면 틀도 70px입니다. 컨테이너 유형만 `size`로 바꾸면 텍스트가 보이는데도 틀은 0px로 측정됩니다. 실제로 높이 검사가 필요하다면 부모 레이아웃에서 높이를 할당하거나 틀의 크기를 명시하세요."
+    ],
+    "th": [
+      "ทำไมกรอบจึงยุบ",
+      "เมื่อคิวรีความสูงไม่ทำงาน เราอาจอยากเปลี่ยนเป็น `container-type: size` ทันที ค่านี้แยกขนาดทั้งสองแกน หากเลย์เอาต์ด้านนอกไม่ได้กำหนดความสูง บล็อกทั่วไปที่มีความสูงอัตโนมัติอาจคำนวณขนาดเสมือนว่าไม่มีเนื้อหา ลูกยังอยู่และอาจถูกวาดเลยกรอบออกไป",
+      "ลองตัวอย่างด้านล่างแยกจากสไตล์อื่น ย่อหน้าสูง 70px เมื่อเขียนแนวนอนและแยกเฉพาะขนาดอินไลน์ กรอบจะสูง 70px เช่นกัน หากเปลี่ยนแค่ชนิดคอนเทนเนอร์เป็น `size` กรอบจะวัดได้ 0px แม้ยังเห็นตัวหนังสือ ถ้าจำเป็นต้องตรวจความสูง ให้เลย์เอาต์แม่จัดสรรความสูงหรือกำหนดขนาดกรอบให้ชัดเจน"
+    ],
+    "css": ".shell { container-type: inline-size; }\n.shell p { margin: 0; height: 70px; }",
+    "html": "<div class=\"shell\"><p>70px</p></div>",
+    "source": "https://www.w3.org/TR/css-conditional-5/#container-type"
+  },
+  {
+    "id": "reusable-test",
+    "en": [
+      "Test a component in two places",
+      "Place two copies of the same markup on one page, one in the narrowest supported slot and one in the widest. Keep the viewport fixed. Switch only the width of the surrounding tracks, then swap the two slots. The compact presentation should follow the narrow space. If it follows the first copy, check for a structural selector that targets its position in the document.",
+      "Finally disable the query and read the resulting card from top to bottom. The price and any essential delivery commitment should remain available. Put essential content in the base layout and use the extra width for alignment, whitespace or a richer secondary hint. A query that never matches should still leave a usable product."
+    ],
+    "tw": [
+      "把同一張卡片放進兩個位置",
+      "在同一頁放兩份相同的標記，分別放進支援的最窄和最寬位置。固定檢視區，只改周圍的欄寬，然後交換兩個位置。精簡排版應該跟著較窄的空間走。如果一直跟著第一張卡片，檢查是否有結構選擇器依照文件中的位置套用規則。",
+      "最後停用查詢，從頭到尾讀一次卡片。價格與必要的送達承諾仍應該找得到。把重要內容放在基本版面，額外寬度可以用來調整對齊、留白或補充提示。即使條件從未成立，讀者仍然能使用這張卡片。"
+    ],
+    "cn": [
+      "把同一张卡片放到两个位置",
+      "在同一页放两份相同的标记，一份放到支持的最窄位置，另一份放到最宽位置。固定视口，只改外围列宽，然后交换两个位置。紧凑布局应该跟着较窄的空间走。如果总是跟着第一张卡片，检查是否有结构选择器根据文档中的位置应用规则。",
+      "最后禁用查询，从头到尾读一遍卡片。价格与必要的送达承诺仍应当能找到。把重要内容放在基础布局里，额外宽度用来调整对齐、留白或补充提示。即使条件从未成立，卡片也应当可用。"
+    ],
+    "ja": [
+      "同じ部品を二か所で試す",
+      "同じマークアップを二つ用意し、一つは対応する最も狭い場所、もう一つは最も広い場所に置きます。ビューポートを固定し、周囲の列幅だけを変えてから両方の位置を交換します。簡潔な表示は狭い場所に追従するはずです。常に一番目のカードに付くなら文書内の位置で選ぶ構造擬似クラスなどを調べます。",
+      "最後にクエリーを無効にしてカードを上から読みます。価格や必須の配送条件を確認できることが大切です。必要な情報は基本レイアウトに残し、増えた幅は整列や余白、補足情報に使います。条件が一度も成立しなくてもカードは使えるようにします。"
+    ],
+    "ko": [
+      "같은 컴포넌트를 두 곳에서 시험하기",
+      "한 페이지에 같은 마크업을 두 벌 놓고 지원하는 가장 좁은 자리와 가장 넓은 자리에 넣습니다. 뷰포트는 고정하고 주변 열 너비만 바꾼 뒤 두 자리도 맞바꿔 보세요. 간결한 배치는 좁은 공간을 따라가야 합니다. 계속 첫 카드만 따라간다면 문서의 위치를 기준으로 삼는 구조 선택자가 있는지 확인하세요.",
+      "마지막으로 쿼리를 끄고 카드를 위에서 아래로 읽으세요. 가격과 필수 배송 조건을 여전히 확인할 수 있어야 합니다. 꼭 필요한 내용은 기본 레이아웃에 넣고 늘어난 너비를 정렬, 여백, 보충 안내에 사용하세요. 조건이 한 번도 참이 되지 않아도 카드를 쓸 수 있어야 합니다."
+    ],
+    "th": [
+      "ทดสอบคอมโพเนนต์เดียวกันในสองตำแหน่ง",
+      "วางมาร์กอัปเดียวกันสองชุดในหน้าเดียว ชุดหนึ่งในช่องที่แคบที่สุดที่รองรับ อีกชุดในช่องกว้างที่สุด คงวิวพอร์ตไว้ เปลี่ยนเฉพาะความกว้างคอลัมน์รอบ ๆ แล้วสลับตำแหน่งทั้งสอง รูปแบบกะทัดรัดควรย้ายตามพื้นที่แคบ หากยังอยู่ที่การ์ดใบแรก ให้ตรวจว่ามีซีเล็กเตอร์ตามโครงสร้างที่อิงตำแหน่งในเอกสารหรือไม่",
+      "สุดท้ายปิดคิวรีแล้วอ่านการ์ดจากบนลงล่าง ผู้อ่านยังควรเห็นราคาและเงื่อนไขการจัดส่งที่จำเป็น วางข้อมูลสำคัญไว้ในเลย์เอาต์พื้นฐาน แล้วใช้ความกว้างที่เพิ่มขึ้นจัดแนว เพิ่มที่ว่าง หรือเสริมคำแนะนำ แม้เงื่อนไขไม่เป็นจริงเลย การ์ดก็ควรยังใช้ได้"
+    ]
+  }
+]

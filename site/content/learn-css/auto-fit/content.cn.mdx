@@ -18,7 +18,13 @@ import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
 ## 动手试一试 \{#try\}
 
-<Lab client:visible lesson="auto-fit" title="三列只放两个网格项" caption="根元素字号为 16px 时，先把网格宽度设为至少 304px。切换两种模式，再缩小页面宽度。" />
+<Lab client:visible lesson="auto-fit" title="第三列会怎么变？" countLabel="卡片数量" caption="先放两张卡片，切换模式对比 A 的宽度。再加到三张、四张。演示区窄于 304px 时会调低列宽下限，确保能放下三列。" />
+
+## 怎么看预览区的数字？ \{#narrow-preview\}
+
+方块下方第一个数字是网格内部宽度，第二个是 A 的渲染宽度。宽 304px、只有两个项目时切换重复方式，第一个数字不变，第二个会变。加到三个项目时，两种模式分配的空间相同。加到四个，D 会换到下一行，宽度仍和 A 相同。
+
+小屏幕上的演示把列宽下限调整为 `6rem` 和 `(100% - 16px) / 3` 中较小的值，留出第三个位置让你比较。宽 240px 时，下限约为 74.7px。下方原生示例采用普通的固定下限，可以再试试放不下第三列时会发生什么。
 
 ## 原生 CSS \{#css\}
 
@@ -30,10 +36,122 @@ import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
 <Example lesson="auto-fit" />
 
-如果网格可能窄于 6rem，可以用 `minmax(min(100%,6rem),1fr)` 允许单列收窄。另行检查无法断行的长内容。
+查看父元素生成的规则，确认列模板包含选定的关键字。比较两种写法时，同一个元素一次只保留一个设置列模板的类。
+
+## 在阈值前一个像素试试 \{#threshold-arithmetic\}
+
+这个示例只重复一种有固定下限的列轨道。把可用宽度加上一个间距，除以列宽下限加一个间距，再向下取整。宽 303px 时就是 `311 / 104`，差一点到三，只能放两列。扣除间距后剩 295px，每列分到 147.5px。两种关键字结果相同。
+
+到 304px，商正好是三。使用 `auto-fill` 时，容器只增加 1px，已有项目的每一列却可能从 147.5px 缩到 96px。这个跳变看起来像样式表里的断点。这里没有媒体查询，只是网格刚好多放得下一列。
+
+```html
+<section class="shelf"><div>A</div><div>B</div></section>
+```
+
+```css
+.shelf {
+  display: grid;
+  width: 303px;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+}
+```
+
+[技术资料 · www.w3.org](https://www.w3.org/TR/css-grid-2/#auto-repeat)
+
+## 放置项目后再数占用了几列 \{#occupancy\}
+
+在 304px 的网格中，让第一张卡片跨两列。第二张落到第三列。虽然只有两个元素，三列却全都被占用。A 宽 200px，其中包括跨列范围内的 8px 间距。B 宽 96px。改成 `auto-fit` 也不会多出空间。
+
+放在同一网格里的通栏标题很容易意外触发这种行为。标题从第 1 条线跨到第 -1 条线，就没有空的重复列轨道了。如果不希望标题影响列占用情况，把它移到卡片网格外面。
+
+```html
+<div class="shelf"><div>A</div><div>B</div></div>
+```
+
+```css
+.shelf {
+  display: grid;
+  gap: 8px;
+  width: 304px;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+}
+.shelf > :first-child { grid-column: span 2; }
+```
+
+## 筛选掉的卡片还占空间吗？ \{#hidden-items\}
+
+- `visibility: hidden` · 先放三张卡片。对 C 应用 `visibility: hidden`，它的盒子仍留在网格中。虽然看不见，第三列仍被占用，A 依旧宽 96px。
+- `display: none` · 把 C 改成 `display: none`，它的盒子就不再参与排版。在这个 `auto-fit` 示例中，A 会增至 148px。如果要暂时隐藏的卡片内有控件正处于焦点状态，隐藏前先考虑把焦点移到哪里。
+- `position: absolute` · 绝对定位的子元素会脱离正常流。在合适的包含块中它可以依据网格线定位，却不会让重复轨道保持占用。测量时把流内项目和叠在上面的角标分开看。
+
+## 为什么 repeat(auto-fit, 1fr) 无效？ \{#fixed-minimum\}
+
+浏览器要算出能重复几次，得先有可以用于计数的轨道尺寸。单独的 `1fr` 表示列数确定后再[分配剩余空间](/learn-css/grid-fr)。写成 `repeat(auto-fit, 1fr)` 会让整个重复写法无效。这里用 `minmax(auto, 1fr)` 也缺少固定的一端。无效声明在布局前就会被排除。
+
+给重复轨道设置具体下限，上限保持弹性。下限用来计数，项目放好后再按比例分配空间。每次重复可以包含多条轨道，但一份轨道列表里不能有两组独立计数的自动重复。想保留常驻侧栏，可以在一组自动重复旁放一列普通的固定轨道。
+
+[技术资料 · www.w3.org](https://www.w3.org/TR/css-grid-2/#repeat-syntax)
+
+## 网格检查器里的零代表什么？ \{#collapsed-lines\}
+
+在宽 408px 的网格里放两张卡片。下限 96px、间距 8px，可以重复四次。`auto-fill` 会列出四条 96px 的列轨道。改用 `auto-fit`，解析结果可能为 `200px 200px 0px 0px`。有项目的轨道之间只剩一道间距。最后两列折叠，相邻间距也不再占空间。
+
+这些重复轨道仍属于显式网格。折叠处还保留网格线编号，多条线可能共用一个坐标。看到项目跨到第 `-1` 条线时，从显式网格的末尾倒数。仅凭可见卡片的数量无法推算最后一条线的位置。
+
+[技术资料 · www.w3.org](https://www.w3.org/TR/css-grid-2/#explicit-grids)
+
+## 外框比最小列宽还窄怎么办？ \{#smallest-host\}
+
+设置固定下限，就表示轨道不能继续缩小。如果整个列表只有 80px，下限却是 96px，浏览器仍会建立一条轨道。这条 96px 的轨道会超出列表 16px。唯一的轨道里已经有卡片，折叠空轨道也帮不上忙。
+
+像下例一样，让下限最多只到可用空间。这时测得的列宽是 80px。列轨道不再越界，卡片里的长商品编号仍可能溢出。换上实际长度的编号，检查卡片的自动最小尺寸，再考虑能否[允许编号在必要时断行](/learn-css/overflow-wrap)。
+
+```html
+<div class="shelf"><div class="sku">SKU-8654129731</div></div>
+```
+
+```css
+.shelf {
+  display: grid;
+  width: 80px;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
+}
+.sku { overflow-wrap: anywhere; }
+```
+
+## 找回少掉的 16px \{#inner-width\}
+
+设计稿上卡片区宽 304px，实际放入三张卡片，却只排成两列。盒模型面板显示外框确实宽 304px，可是卡片区使用了 `box-sizing: border-box`，左右内边距各占 8px。轨道和间距只能分到 288px。两列各宽 140px，第三张卡片换行。
+
+临时把行内方向的内边距清零。如果 C 回到第一行，就恢复内边距，在空间允许时把卡片区加宽到 320px。这样内容区才有需要的 304px。组件嵌在面板里时，先量它自己的内容区，直接用视口宽度计算容易高估列数。
+
+```html
+<div class="shelf"><b>A</b><b>B</b><b>C</b></div>
+```
+
+```css
+.shelf {
+  box-sizing: border-box;
+  width: 304px;
+  padding-inline: 8px;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+}
+```
+
+## 搜索结果陆续出现时怎么选？ \{#loading-results\}
+
+假设商品区宽 304px，先返回一条结果，接着又返回两条。用 `auto-fit` 时，第一张卡片起初占满 304px。三张到齐后，宽度降到 96px。如果希望加载过程中价格、缩略图或按钮都保持稳定的列宽，`auto-fill` 可以从第一条结果起就预留位置。如果是两块需要铺满空间的摘要面板，这种扩展就很合适。
+
+也试试没有结果的状态。正常流中使用 `grid-column: 1 / -1` 的提示会跨过每一列。卡片出现时就移除提示，或把状态信息放在网格外。始终保留横跨整行的提示可能撑开所有轨道，下一行的布局也会跟着变化。
 
 ## 延伸阅读 \{#related\}
 
+- [CSS grid-template-columns 属性](/learn-css/grid-template-columns)
+- [制作响应式卡片网格](/learn-css/intrinsic-card-grid)
 - [Flexbox 换行时 gap 如何分配？](/learn-css/gap)
 - [学习 CSS](/learn-css)
 - [声明](/reference/rules/declarations)

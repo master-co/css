@@ -1,0 +1,206 @@
+[
+  {
+    "id": "one-center-per-area",
+    "en": [
+      "Each item has its own center",
+      "The preview has two grid areas. Each is `100px` wide and `120px` tall. After you select `center`, the background of each label follows its content width and padding. The centers fall `50px` and `150px` from the left of the grid. Neither label lands at the center of the full frame.",
+      "Each label has a `20px` line and `6px` of padding above and below. Its total height of `32px` leaves `44px` on each side vertically. Set `line-height: 40px` on A. Its box grows to `52px`, leaving `34px` above and below. The adjacent label can keep its position as long as the track sizes do not change."
+    ],
+    "tw": [
+      "每個項目都有自己的中心",
+      "預覽中有兩個網格區域，各寬 `100px`、高 `120px`。選擇 `center` 後，每個標籤的背景會配合內容寬度和內距。兩個中心分別距網格左側 `50px` 和 `150px`。兩個標籤都沒有落在整個外框的中心。",
+      "每個標籤有一行高 `20px` 的文字，上下內距各 `6px`。總高 `32px`，因此上下各留 `44px`。在 A 上設定 `line-height: 40px`。盒子高度增至 `52px`，上下各留 `34px`。只要軌道尺寸不變，相鄰的標籤就能留在原位。"
+    ],
+    "cn": [
+      "每个项都有自己的中心",
+      "预览中有两个网格区域，各宽 `100px`、高 `120px`。选择 `center` 后，每个标签的背景会跟随内容宽度和内边距。两个中心分别距网格左侧 `50px` 和 `150px`。两个标签都没有落在整个外框的中心。",
+      "每个标签有一行高 `20px` 的文字，上下内边距各 `6px`。总高 `32px`，因此上下各留 `44px`。给 A 设置 `line-height: 40px`。盒子高度增至 `52px`，上下各留 `34px`。只要轨道尺寸不变，相邻的标签就能留在原位。"
+    ],
+    "ja": [
+      "アイテムごとに中心がある",
+      "プレビューには幅 `100px`、高さ `120px` のグリッド領域が 2 つあります。`center` を選ぶとラベルごとに内容の幅とパディングに合わせて背景が縮みます。中心はグリッドの左から `50px` と `150px` の位置です。どちらのラベルも枠全体の中心にはありません。",
+      "各ラベルは行の高さが `20px` で上下に各 `6px` のパディングがあります。高さは合計 `32px` なので、上下に `44px` ずつ残ります。A に `line-height: 40px` を指定します。高さは `52px` に増え、上下に `34px` ずつ残ります。トラックのサイズが変わらなければ隣のラベルは元の位置を保てます。"
+    ],
+    "ko": [
+      "항목마다 중심이 다르다",
+      "미리 보기에는 너비 `100px`, 높이 `120px`인 그리드 영역이 두 개 있습니다. `center`를 선택하면 각 레이블의 배경은 콘텐츠 너비와 안쪽 여백에 맞춰집니다. 중심은 그리드 왼쪽에서 각각 `50px`과 `150px` 위치에 있습니다. 둘 다 전체 프레임의 중심에는 있지 않습니다.",
+      "각 레이블은 줄 높이가 `20px`이고 위아래 안쪽 여백이 각각 `6px`입니다. 총 높이가 `32px`이므로 위아래에 `44px`씩 남습니다. A에 `line-height: 40px`을 지정하세요. 높이가 `52px`로 늘어나 위아래에 `34px`씩 남습니다. 트랙 크기가 그대로라면 이웃 레이블은 위치를 유지할 수 있습니다."
+    ],
+    "th": [
+      "แต่ละรายการมีจุดกึ่งกลางของตัวเอง",
+      "ตัวอย่างมีพื้นที่กริดสองส่วน แต่ละส่วนกว้าง `100px` สูง `120px` เมื่อเลือก `center` พื้นหลังของแต่ละป้ายจะพอดีกับความกว้างเนื้อหาและระยะขอบใน จุดกึ่งกลางอยู่ห่างจากขอบซ้ายของกริด `50px` และ `150px` ตามลำดับ ไม่มีป้ายใดอยู่ตรงกลางของทั้งกรอบ",
+      "แต่ละป้ายมีบรรทัดสูง `20px` และระยะขอบในบนล่างด้านละ `6px` ความสูงรวม `32px` จึงเหลือพื้นที่บนล่างด้านละ `44px` ลองตั้ง `line-height: 40px` ให้ A กล่องจะสูงขึ้นเป็น `52px` จึงเหลือพื้นที่บนล่างด้านละ `34px` ป้ายข้างเคียงอาจอยู่ที่เดิมได้ตราบใดที่ขนาดแทร็กไม่เปลี่ยน"
+    ]
+  },
+  {
+    "id": "two-defaults",
+    "keys": [
+      "center",
+      "start end",
+      "center stretch",
+      "stretch center",
+      "stretch"
+    ],
+    "en": [
+      "Read the pair in order",
+      "Set `align-items` and `justify-items` to center together. The first works along the block axis in a grid, the second along the inline axis.",
+      "Keep labels at the block start and inline end. In horizontal left-to-right text that puts each one at the top right. The Master CSS class is `(place-items:start_end)`.",
+      "Center along the block axis and let an automatically sized item fill the inline space. Useful for a full-width field inside a tall row.",
+      "Fill the available block space and center along the inline axis. A divider can reach the top and bottom while keeping a narrow width.",
+      "Allow both dimensions to stretch when they are automatic. A specified width or height can prevent stretching in that dimension."
+    ],
+    "tw": [
+      "兩個值分別控制哪一軸？",
+      "將 `align-items` 和 `justify-items` 一起設為置中。在網格裡，前者沿區塊軸，後者沿行內軸。",
+      "標籤靠區塊起點和行內終點。在由左至右的橫排文字中，就是各自的右上角。Master CSS 的類別是 `(place-items:start_end)`。",
+      "沿區塊軸置中，讓尺寸為自動的項目填滿行內空間。適合較高的列中需要全寬的欄位。",
+      "填滿區塊方向的可用空間，沿行內軸置中。分隔線可以頂到上下兩端，同時保持窄幅。",
+      "兩個方向的尺寸為自動時都能伸展。若明確指定寬度或高度，就可能阻止該方向的伸展。"
+    ],
+    "cn": [
+      "两个值分别控制哪一轴？",
+      "把 `align-items` 和 `justify-items` 一起设为居中。在网格中，前者沿块轴，后者沿行内轴。",
+      "标签靠块起点和行内终点。从左向右横排时，就是各自的右上角。Master CSS 的类名是 `(place-items:start_end)`。",
+      "沿块轴居中，让自动尺寸的项填满行内空间。适合较高的行中需要全宽的字段。",
+      "填满块方向的可用空间，沿行内轴居中。分隔线可以顶到上下两端，同时保持窄幅。",
+      "两个方向的尺寸为自动时都能拉伸。如果显式指定宽度或高度，就可能阻止该方向的拉伸。"
+    ],
+    "ja": [
+      "2 つの値と軸の対応を読む",
+      "`align-items` と `justify-items` の両方を中央揃えにします。グリッドでは前者がブロック軸、後者がインライン軸に沿って働きます。",
+      "ラベルをブロック始端とインライン終端に寄せます。左から右への横書きでは各領域の右上です。Master CSS のクラスは `(place-items:start_end)` です。",
+      "ブロック軸で中央に置き、自動サイズのアイテムをインライン方向に広げます。高い行の中で入力欄を幅いっぱいにしたいときに便利です。",
+      "ブロック方向の空間を埋め、インライン軸で中央に置きます。細い区切り線を上下の端まで伸ばせます。",
+      "両方向のサイズが自動ならどちらにも伸びます。幅や高さを指定すると、その方向には伸びないことがあります。"
+    ],
+    "ko": [
+      "두 값이 가리키는 축 확인하기",
+      "`align-items`와 `justify-items`를 모두 가운데 정렬로 지정합니다. 그리드에서 전자는 블록 축을, 후자는 인라인 축을 따릅니다.",
+      "레이블을 블록 시작과 인라인 끝에 맞춥니다. 왼쪽에서 오른쪽으로 읽는 가로쓰기라면 각 영역 오른쪽 위입니다. Master CSS 클래스는 `(place-items:start_end)`입니다.",
+      "블록 축에서는 가운데에 놓고 크기가 자동인 항목은 인라인 공간을 채우게 합니다. 높은 행에서 전체 너비 입력란을 둘 때 유용합니다.",
+      "블록 방향의 공간을 채우고 인라인 축 가운데에 놓습니다. 구분선이 좁은 너비를 유지하면서 위아래 끝까지 닿을 수 있습니다.",
+      "두 방향 모두 크기가 자동이면 늘어날 수 있습니다. 너비나 높이를 지정하면 그 방향으로 늘어나지 않을 수 있습니다."
+    ],
+    "th": [
+      "อ่านค่าสองแกนตามลำดับ",
+      "ตั้ง `align-items` และ `justify-items` เป็นกึ่งกลางพร้อมกัน ในกริดค่าแรกทำงานตามแกนบล็อก ค่าที่สองตามแกนอินไลน์",
+      "วางป้ายชิดต้นแกนบล็อกและท้ายแกนอินไลน์ เมื่อเขียนแนวนอนจากซ้ายไปขวาจะอยู่มุมขวาบนของแต่ละพื้นที่ คลาสใน Master CSS คือ `(place-items:start_end)`",
+      "จัดกึ่งกลางตามแกนบล็อกและให้รายการขนาดอัตโนมัติเต็มพื้นที่แกนอินไลน์ เหมาะกับช่องกรอกเต็มความกว้างในแถวสูง",
+      "เติมพื้นที่ตามแกนบล็อกและจัดกึ่งกลางตามแกนอินไลน์ เส้นแบ่งจึงสูงจรดขอบบนล่างได้โดยยังแคบเท่าเดิม",
+      "ให้ยืดทั้งสองมิติเมื่อขนาดเป็นอัตโนมัติ การระบุความกว้างหรือความสูงอาจทำให้ไม่ยืดในมิตินั้น"
+    ],
+    "classes": "(place-items:start_end)",
+    "source": "https://www.w3.org/TR/css-align-3/#propdef-place-items"
+  },
+  {
+    "id": "one-grid-child",
+    "en": [
+      "Center a heading and its explanation together",
+      "An empty results panel often needs a heading and a short explanation. Put both inside one wrapper. The wrapper is the single grid item, and the panel centers that item. The text alignment inside it is a separate decision. In Master CSS put `grid (place-items:center)` on the panel and `text-center` on the wrapper.",
+      "Try removing the wrapper. The heading and paragraph become two items and can occupy separate implicit rows. Both are centered correctly in their own areas, yet the space between them can be much larger than intended.",
+      "The panel has a minimum size so a longer message can make it taller. Change the language or increase the text size. Check that the last line stays inside the painted panel."
+    ],
+    "tw": [
+      "讓標題與說明整組置中",
+      "沒有搜尋結果時，面板通常需要一個標題和簡短說明。用同一個元素包住兩者。這個元素是唯一的網格項目，面板會把它置中。內部文字如何對齊則可另外決定。Master CSS 把 `grid (place-items:center)` 放在面板上，`text-center` 放在包住文字的元素上。",
+      "試著移除外包元素。標題和段落會變成兩個項目，可能分別佔用不同的隱含列。它們在各自的區域內都正確置中，彼此的間距卻可能比預期大很多。",
+      "面板設定最小尺寸，讓比較長的訊息可以撐高面板。切換語言或放大文字，確認最後一行仍在面板背景內。"
+    ],
+    "cn": [
+      "让标题和说明整体居中",
+      "没有搜索结果时，面板通常需要一个标题和简短说明。用同一个元素包住两者。这个元素是唯一的网格项，面板会把它居中。内部文字如何对齐则可以另外决定。Master CSS 把 `grid (place-items:center)` 放在面板上，`text-center` 放在包裹文字的元素上。",
+      "试着移除包裹元素。标题和段落变成两个项，可能分别占用不同的隐式行。它们在各自的区域内都正确居中，彼此的间距却可能比预期大很多。",
+      "面板设置最小尺寸，让较长的消息可以撑高面板。切换语言或放大文字，确认最后一行仍在面板背景内。"
+    ],
+    "ja": [
+      "見出しと説明をまとめて中央に置く",
+      "検索結果がないときのパネルには、見出しと短い説明が必要なことがあります。2 つを 1 つの要素で包みます。その要素だけがグリッドアイテムになり、パネルが中央に置きます。中のテキストの揃え方は別に決めます。Master CSS ではパネルに `grid (place-items:center)`、包む要素に `text-center` を付けます。",
+      "包む要素を外してみましょう。見出しと段落は別々のアイテムになり、異なる暗黙の行に入ることがあります。どちらも各領域の中央にあっても、両者の間隔が意図したより広くなることがあります。",
+      "パネルは最小サイズで指定し、長いメッセージなら高くなるようにしています。言語を変えたり文字を拡大したりして、最後の行もパネルの背景に収まるか確認してください。"
+    ],
+    "ko": [
+      "제목과 설명을 묶어서 가운데 놓기",
+      "검색 결과가 없는 패널에는 제목과 짧은 설명이 필요한 경우가 많습니다. 하나의 요소로 둘을 감쌉니다. 이 요소가 유일한 그리드 항목이 되고 패널은 그 항목을 가운데에 놓습니다. 내부 글자 정렬은 따로 정합니다. Master CSS에서는 패널에 `grid (place-items:center)`를, 감싼 요소에 `text-center`를 붙입니다.",
+      "감싼 요소를 제거해 보세요. 제목과 문단이 개별 항목이 되어 서로 다른 암시적 행에 놓일 수 있습니다. 각자 영역의 가운데에 잘 정렬되어도 둘 사이의 간격은 의도보다 훨씬 넓을 수 있습니다.",
+      "패널에 최소 크기를 지정해 메시지가 길면 높이가 늘어나게 합니다. 언어를 바꾸거나 글자 크기를 키웠을 때 마지막 줄도 패널 배경 안에 있는지 확인하세요."
+    ],
+    "th": [
+      "จัดหัวข้อและคำอธิบายไว้กึ่งกลางด้วยกัน",
+      "แผงที่ไม่มีผลการค้นหามักต้องมีหัวข้อและคำอธิบายสั้น ให้ครอบทั้งคู่ด้วยองค์ประกอบเดียว องค์ประกอบนี้จะเป็นรายการกริดเพียงรายการเดียวที่แผงจัดไว้กึ่งกลาง ส่วนแนวข้อความข้างในกำหนดแยกได้ ใน Master CSS ใส่ `grid (place-items:center)` ที่แผงและ `text-center` ที่กล่องครอบ",
+      "ลองเอากล่องครอบออก หัวข้อกับย่อหน้าจะกลายเป็นสองรายการและอาจอยู่คนละแถวที่กริดสร้างโดยอัตโนมัติ ทั้งคู่ยังอยู่กึ่งกลางพื้นที่ตัวเองถูกต้อง แต่ระยะระหว่างกันอาจกว้างเกินที่ต้องการมาก",
+      "แผงกำหนดขนาดขั้นต่ำเพื่อให้สูงขึ้นได้เมื่อข้อความยาวขึ้น ลองเปลี่ยนภาษาหรือเพิ่มขนาดข้อความ แล้วตรวจว่าบรรทัดสุดท้ายยังอยู่ในพื้นหลังของแผง"
+    ],
+    "css": ".empty {\n  display: grid;\n  min-block-size: 14rem;\n  padding: 1rem;\n  place-items: center;\n  background: #eef2ff;\n  color: #17204a;\n}\n.empty > div {\n  max-inline-size: 32ch;\n  text-align: center;\n}",
+    "html": "<section class=\"empty\">\n  <div>\n    <h2>No matches</h2>\n    <p>Try a different search term.</p>\n  </div>\n</section>",
+    "classes": "grid (place-items:center) text-center"
+  },
+  {
+    "id": "button-target",
+    "en": [
+      "Keep a centered symbol easy to press",
+      "A small symbol can sit inside a larger button. Make the button itself a grid and place its contents at the center. Here a plus sign stays at the center of an area at least `44px` square with a standard `16px` root font. An accessible name on the button tells a screen reader what the symbol does.",
+      "If you center a small button inside a large tile instead, the space around the button can look clickable but remain inert. Press and hold just inside the button’s border. The background should turn blue. Navigate by keyboard to confirm that focus surrounds the actual button."
+    ],
+    "tw": [
+      "讓置中的符號容易按",
+      "小符號可以放在較大的按鈕裡。把按鈕本身設成網格，再讓內容置中。根元素字級為常見的 `16px` 時，加號會留在寬高至少 `44px` 的範圍中央。按鈕的無障礙名稱可讓螢幕閱讀器說出這個符號的用途。",
+      "如果改把小按鈕放在大格子的中央，按鈕周圍可能看起來也能點擊，實際上卻沒有作用。在按鈕邊框內側靠近邊緣處按住，背景應該會變成藍色。再用鍵盤導覽，確認焦點外框圈住實際的按鈕。"
+    ],
+    "cn": [
+      "让居中的符号容易按",
+      "小符号可以放在较大的按钮里。把按钮本身设成网格，再让内容居中。根元素字号为常见的 `16px` 时，加号会留在宽高至少 `44px` 的范围中央。按钮的无障碍名称可以让屏幕阅读器读出这个符号的用途。",
+      "如果把小按钮放在大格子的中央，按钮周围可能看起来也能点击，实际上却没有作用。在按钮边框内侧靠近边缘处按住，背景应该会变成蓝色。再用键盘导航，确认焦点轮廓围住实际的按钮。"
+    ],
+    "ja": [
+      "中央の記号を押しやすくする",
+      "小さな記号は大きなボタンの中に置けます。ボタン自体をグリッドにして中身を中央に置きます。ルートの文字サイズが一般的な `16px` なら、プラス記号は縦横がそれぞれ最低 `44px` の領域の中央に置かれます。ボタンのアクセシブルな名前でスクリーンリーダーに用途を伝えます。",
+      "逆に小さなボタンを大きなタイルの中央に置くと、ボタンの周囲は押せそうに見えても反応しないことがあります。ボタンの境界線のすぐ内側を押したままにして、背景が青くなることを確認しましょう。キーボードで移動して実際のボタンにフォーカスの輪郭が付くことも確認します。"
+    ],
+    "ko": [
+      "가운데 기호를 누르기 쉽게 만들기",
+      "작은 기호를 큰 버튼 안에 놓을 수 있습니다. 버튼 자체를 그리드로 만들고 내용물을 가운데에 놓습니다. 루트 글자 크기가 일반적인 `16px`이면 더하기 기호는 가로세로가 각각 최소 `44px`인 영역의 가운데에 있습니다. 버튼에 접근 가능한 이름을 제공해 스크린 리더에 기호의 용도를 전달합니다.",
+      "반대로 큰 칸 가운데에 작은 버튼을 놓으면 주변도 클릭할 수 있어 보이지만 반응하지 않을 수 있습니다. 버튼 테두리 바로 안쪽을 누른 채 배경이 파란색으로 바뀌는지 확인하세요. 키보드로 이동해 포커스가 실제 버튼을 감싸는지도 확인합니다."
+    ],
+    "th": [
+      "ทำให้สัญลักษณ์ตรงกลางกดง่าย",
+      "วางสัญลักษณ์เล็กไว้ในปุ่มที่ใหญ่กว่า ให้ตัวปุ่มเป็นกริดแล้วจัดเนื้อหาไว้กึ่งกลาง เมื่อรากเอกสารใช้ขนาดตัวอักษรทั่วไป `16px` เครื่องหมายบวกจะอยู่กลางพื้นที่กว้างและสูงอย่างน้อย `44px` ชื่อปุ่มสำหรับเทคโนโลยีสิ่งอำนวยความสะดวกจะบอกโปรแกรมอ่านหน้าจอว่าสัญลักษณ์นี้ทำอะไร",
+      "หากจัดปุ่มเล็กไว้กลางช่องใหญ่แทน พื้นที่รอบปุ่มอาจดูเหมือนกดได้แต่ไม่ตอบสนอง ลองกดค้างตรงด้านในชิดเส้นขอบปุ่ม พื้นหลังควรเปลี่ยนเป็นสีฟ้า ใช้แป้นพิมพ์เลื่อนโฟกัสเพื่อตรวจว่าเส้นแสดงโฟกัสล้อมตัวปุ่มจริง"
+    ],
+    "css": ".add {\n  display: inline-grid;\n  place-items: center;\n  min-inline-size: 2.75rem;\n  min-block-size: 2.75rem;\n  padding: 0;\n  border: 1px solid currentColor;\n  border-radius: 0.5rem;\n  outline-offset: 2px;\n  font-size: 1.25rem;\n  line-height: 1;\n}\n.add:active {\n  background: #cbe7ff;\n  color: #17204a;\n}",
+    "html": "<button class=\"add\" type=\"button\" tabindex=\"0\" aria-label=\"Add item\">\n  <span aria-hidden=\"true\">+</span>\n</button>"
+  },
+  {
+    "id": "one-axis-stuck",
+    "en": [
+      "When it centers along only one axis",
+      "Inspect the parent’s layout mode. On a flex container the `justify-items` half does not position flex items. For a flex row with spare width, pair `align-items: center` with `justify-content: center`. If the items have already grown to fill the row, there is no group movement to see.",
+      "On a grid, look for a child with an explicit `place-self` override or automatic margins. Next compare the child’s dimensions with the highlighted area. A full-width panel can be centered perfectly while its text still sits at the start. Center the text separately or remove the width if you need a smaller box."
+    ],
+    "tw": [
+      "只有一個方向置中時",
+      "檢查父元素的排版模式。彈性容器上的 `justify-items` 不會改變彈性項目的位置。水平彈性行還有剩餘寬度時，可搭配 `align-items: center` 和 `justify-content: center`。若項目已經伸展到填滿整行，就看不到整組移動。",
+      "在網格中，先找有沒有子元素用 `place-self` 個別覆寫對齊方式，或設定了自動外距。再把子元素和反白顯示的區域比一比。全寬面板可以完全置中，裡面的文字仍然靠起點。請另外將文字置中，若需要較小的盒子則移除寬度設定。"
+    ],
+    "cn": [
+      "只有一个方向居中时",
+      "检查父元素的布局模式。弹性容器上的 `justify-items` 不会改变弹性项的位置。水平弹性行还有剩余宽度时，可以搭配 `align-items: center` 和 `justify-content: center`。若项已经增长到填满整行，就看不到整体移动。",
+      "在网格中，先找有没有子元素用 `place-self` 单独覆盖对齐方式，或设置了自动外边距。再把子元素和高亮的区域对比一下。全宽面板可以完全居中，里面的文字仍然靠起点。请单独将文字居中，如果需要较小的盒子就移除宽度设置。"
+    ],
+    "ja": [
+      "一方の軸しか中央に揃わないとき",
+      "親のレイアウト方式を調べます。フレックスコンテナーでは `justify-items` の指定はフレックスアイテムの位置に影響しません。幅に余裕がある横向きのフレックス行では `align-items: center` と `justify-content: center` を組み合わせます。アイテムがすでに行いっぱいに伸びていれば全体は動きません。",
+      "グリッドでは、子が `place-self` で上書きしていないか、自動マージンがないかを確認します。次に子の寸法と強調表示された領域を比べます。幅いっぱいのパネル自体が中央でも中の文字は始端に残ります。文字を別に中央に揃えるか、小さなボックスが必要なら幅の指定を外しましょう。"
+    ],
+    "ko": [
+      "한 축에서만 가운데에 놓일 때",
+      "부모의 레이아웃 방식을 살펴보세요. 플렉스 컨테이너에서 `justify-items`는 플렉스 항목을 배치하지 않습니다. 가로 여유 공간이 있는 플렉스 행이라면 `align-items: center`와 `justify-content: center`를 조합합니다. 항목이 이미 행을 채우도록 늘어났다면 그룹이 움직이는 모습은 보이지 않습니다.",
+      "그리드에서는 `place-self`를 따로 지정하거나 자동 바깥 여백을 준 자식을 찾습니다. 이어서 자식의 크기와 강조된 영역을 비교하세요. 전체 너비 패널은 정확히 가운데에 있어도 텍스트가 시작 쪽에 남을 수 있습니다. 글자는 따로 가운데에 맞추고 더 작은 상자가 필요하다면 너비 지정을 제거하세요."
+    ],
+    "th": [
+      "เมื่ออยู่กึ่งกลางเพียงแกนเดียว",
+      "ดูรูปแบบเลย์เอาต์ขององค์ประกอบแม่ ในเฟล็กซ์คอนเทนเนอร์ ส่วนของ `justify-items` ไม่ได้จัดตำแหน่งรายการเฟล็กซ์ ถ้าแถวเฟล็กซ์ยังเหลือความกว้าง ให้ใช้ `align-items: center` คู่กับ `justify-content: center` หากรายการขยายเต็มแถวแล้วจะไม่เห็นกลุ่มขยับ",
+      "ในกริด มองหารายการลูกที่ใช้ `place-self` กำหนดแนวทับไว้หรือมีระยะขอบนอกอัตโนมัติ จากนั้นเทียบขนาดของรายการลูกกับพื้นที่ที่เน้นไว้ แผงกว้างเต็มอาจอยู่กึ่งกลางพอดีแต่ข้อความยังชิดต้น ให้จัดข้อความกึ่งกลางแยกต่างหาก หรือนำความกว้างที่กำหนดออกหากอยากได้กล่องเล็กลง"
+    ],
+    "source": "https://www.w3.org/TR/css-align-3/#propdef-justify-items"
+  }
+]

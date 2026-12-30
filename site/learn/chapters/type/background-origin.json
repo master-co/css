@@ -1,0 +1,118 @@
+[
+  {
+    "id": "reference-box",
+    "keys": [
+      "padding-box",
+      "content-box",
+      "border-box"
+    ],
+    "en": [
+      "Measure from the dashed frame",
+      "The default starts a top-left image just inside the 6px border. The square starts 6px from the outer edges.",
+      "Add the 20px padding. The same square now starts 26px from both outer edges and lines up with the content.",
+      "The image starts at the outer corner. Part of the square appears through the gaps between dashes."
+    ],
+    "tw": [
+      "從虛線外框開始量",
+      "預設情況下，左上角的圖片從 6px 框線的內側開始。正方形距離外緣 6px。",
+      "再加上 20px 的內距。同一個正方形此時距離上方和左側外緣各 26px，與內容對齊。",
+      "圖片從外側角落開始。虛線的空隙間可以看到正方形的一部分。"
+    ],
+    "cn": [
+      "从虚线外框开始量",
+      "默认情况下，左上角的图片从 6px 边框的内侧开始。正方形距离外缘 6px。",
+      "再加上 20px 的内边距。同一个正方形此时距离上方和左侧外缘各 26px，与内容对齐。",
+      "图片从外侧角落开始。虚线的空隙间可以看到正方形的一部分。"
+    ],
+    "ja": [
+      "破線の枠から測る",
+      "初期値では左上配置の画像が 6px の枠線のすぐ内側から始まります。正方形と外縁との距離は 6px です。",
+      "20px のパディングを加えます。同じ正方形が上と左の外縁から各 26px 離れ、内容の位置にそろいます。",
+      "画像は外側の角から始まります。破線の隙間に正方形の一部が見えます。"
+    ],
+    "ko": [
+      "파선 테두리에서 거리 재기",
+      "기본값에서 왼쪽 위 이미지는 6px 테두리 바로 안쪽에 놓입니다. 정사각형이 바깥 가장자리에서 6px 떨어집니다.",
+      "패딩 20px을 더합니다. 같은 정사각형이 위와 왼쪽 바깥 가장자리에서 26px씩 떨어져 콘텐츠와 정렬됩니다.",
+      "이미지가 바깥쪽 모서리에서 시작합니다. 파선 사이로 정사각형 일부가 보입니다."
+    ],
+    "th": [
+      "วัดจากกรอบเส้นประ",
+      "ค่าเริ่มต้นวางภาพที่มุมซ้ายบนชิดด้านในของเส้นขอบ 6px สี่เหลี่ยมจึงเริ่มห่างขอบนอก 6px",
+      "บวกแพดดิงอีก 20px สี่เหลี่ยมเดิมเริ่มห่างจากขอบนอกทั้งสองด้านด้านละ 26px และตรงกับเนื้อหา",
+      "ภาพเริ่มที่มุมนอก เห็นสี่เหลี่ยมบางส่วนผ่านช่องของเส้นประ"
+    ]
+  },
+  {
+    "id": "percentage-width",
+    "en": [
+      "Match a stripe to the content box",
+      "This label has 160px of content and 20px of padding at each side. A background sized to `100% 3px` measures 160px wide with a content origin. Switch to a padding origin and it grows to 200px. The stripe also moves down by the 14px bottom padding.",
+      "Turn off repetition so a second copy cannot extend the stripe. Keep `background-origin: padding-box` and add `background-clip: content-box`. The whole stripe disappears because it sits in the bottom padding. Set `background-position: left bottom 14px` to bring it back into view. You now see the middle 160px of a 200px gradient. Sizing it from the content box compresses the full color range into 160px."
+    ],
+    "tw": [
+      "讓底線與文字區域同寬",
+      "標籤的內容寬 160px，左右內距各 20px。以內容盒為定位區域時，`100% 3px` 的背景寬 160px。換成內距盒就變成 200px，色帶也會下移 14px，正好是底部內距。",
+      "關閉重複，避免另一張圖片接續延長色帶。保留 `background-origin: padding-box`，加上 `background-clip: content-box`。色帶位於底部內距裡，整條都會消失。設定 `background-position: left bottom 14px` 把它移回來，此時只看得到 200px 漸層中間的 160px。若依內容盒計算尺寸，則會把完整的色彩範圍縮進 160px 內。"
+    ],
+    "cn": [
+      "让底线与文字区域同宽",
+      "标签的内容宽 160px，左右内边距各 20px。以内容盒为定位区域时，`100% 3px` 的背景宽 160px。改成内边距盒就变成 200px，色带也会下移 14px，正好是底部内边距。",
+      "关闭重复，避免另一张图片接着延长色带。保留 `background-origin: padding-box`，加上 `background-clip: content-box`。色带位于底部内边距中，整条都会消失。设置 `background-position: left bottom 14px` 把它移回来，此时只能看到 200px 渐变中间的 160px。如果按内容盒计算尺寸，则会将完整的颜色范围缩进 160px 内。"
+    ],
+    "ja": [
+      "文字領域の幅に線を合わせる",
+      "このラベルの内容幅は 160px で左右のパディングは各 20px です。内容ボックスを基準にすると、`100% 3px` の背景の幅は 160px です。パディングボックスに替えると 200px に広がり、帯も下側のパディングの分だけ 14px 下がります。",
+      "二枚目の画像で帯が延びないように繰り返しを止めます。`background-origin: padding-box` のまま `background-clip: content-box` を加えます。帯は下側のパディングにあるため、すべて消えます。`background-position: left bottom 14px` で元の位置に戻すと、200px のグラデーションのうち中央の 160px だけが見えます。内容ボックスからサイズを決めるとすべての色が 160px の中に収まります。"
+    ],
+    "ko": [
+      "텍스트 영역 너비에 맞춘 선",
+      "레이블의 콘텐츠 너비는 160px이고 좌우 패딩은 각각 20px입니다. 콘텐츠 상자를 기준으로 `100% 3px`을 지정하면 배경 너비가 160px입니다. 패딩 상자로 바꾸면 200px로 늘어나고 띠도 아래쪽 패딩만큼 14px 내려갑니다.",
+      "반복을 꺼서 두 번째 이미지가 띠를 연장하지 않게 합니다. `background-origin: padding-box`를 유지한 채 `background-clip: content-box`를 추가합니다. 띠가 아래쪽 패딩에 있어 통째로 사라집니다. `background-position: left bottom 14px`로 원래 위치에 돌려놓으면 200px 그라데이션에서 가운데 160px만 보입니다. 콘텐츠 상자로 크기를 정하면 전체 색 범위를 160px 안에 압축합니다."
+    ],
+    "th": [
+      "ขีดเส้นให้พอดีกับความกว้างของกล่องเนื้อหา",
+      "ป้ายนี้มีเนื้อหากว้าง 160px และแพดดิงซ้ายขวาข้างละ 20px พื้นหลังขนาด `100% 3px` จะกว้าง 160px เมื่ออิงกล่องเนื้อหา เปลี่ยนไปอิงกล่องแพดดิงแล้วจะกว้าง 200px และแถบเลื่อนลง 14px เท่ากับแพดดิงด้านล่าง",
+      "ปิดการทำซ้ำเพื่อไม่ให้ภาพแผ่นที่สองต่อแถบให้ยาวขึ้น คง `background-origin: padding-box` ไว้แล้วเพิ่ม `background-clip: content-box` แถบจะหายไปทั้งแถบเพราะอยู่ในแพดดิงด้านล่าง ตั้ง `background-position: left bottom 14px` เพื่อย้ายกลับมาที่เดิม ตอนนี้จะเห็นเฉพาะช่วงกลาง 160px ของภาพไล่สีกว้าง 200px หากคำนวณขนาดจากกล่องเนื้อหาจะย่อช่วงสีทั้งหมดลงใน 160px"
+    ],
+    "css": ".section-label {\n  box-sizing: content-box;\n  width: 160px;\n  padding: 14px 20px;\n  background-image: linear-gradient(90deg, teal, orange);\n  background-origin: content-box;\n  background-size: 100% 3px;\n  background-position: left bottom;\n  background-repeat: no-repeat;\n}",
+    "html": "<div class=\"section-label\">Arrivals</div>",
+    "source": "https://www.w3.org/TR/css-backgrounds-3/#background-origin"
+  },
+  {
+    "id": "two-origins",
+    "en": [
+      "Keep an accent bar still as the text moves",
+      "Give each image in a notice its own origin. The first image is a narrow bar, 8px inside the padding edge. With the 2px border it starts 10px from the outside. The second image highlights the content, so its left edge lines up with the text at 26px.",
+      "Increase the horizontal padding from `24px` to `36px`. The highlight and text move to 38px, but the bar stays at 10px. Now try a single `content-box` value. The browser repeats it for both layers, so the bar moves into the text. Restore `padding-box, content-box` in the same order as the images."
+    ],
+    "tw": [
+      "移動文字時讓裝飾條留在原位",
+      "通知中的兩張背景圖片各有自己的原點。第一張是細條，從內距區的左緣往內 8px 開始。加上 2px 框線，離最外緣就是 10px。第二張替內容加上底色，左緣與文字一起從 26px 處開始。",
+      "將水平內距從 `24px` 加到 `36px`。底色和文字移到 38px 處，細條仍留在 10px 處。再試著只指定一個 `content-box`，瀏覽器會把它重複套用到兩層，細條因而移進文字區。請依照圖片順序還原為 `padding-box, content-box`。"
+    ],
+    "cn": [
+      "移动文字时让装饰条留在原位",
+      "通知中的两张背景图片各有自己的原点。第一张是细条，从内边距区域的左边缘向内 8px 开始。加上 2px 边框，离最外侧就是 10px。第二张给内容加上底色，左边缘与文字一起从 26px 处开始。",
+      "将水平内边距从 `24px` 增加到 `36px`。底色和文字移到 38px 处，细条仍在 10px 处。再试着只指定一个 `content-box`，浏览器会把它重复应用到两层，细条因此移入文字区域。请按照图片顺序恢复为 `padding-box, content-box`。"
+    ],
+    "ja": [
+      "文字を移動しても飾り線の位置を保つ",
+      "お知らせの 2 枚の背景画像に別々の原点を指定します。1 枚目の細い帯はパディング領域の左端から 8px 内側に始まります。2px の境界線を足すと外端から 10px です。2 枚目は内容に背景色を付けるので、左端が文字と同じ 26px の位置に揃います。",
+      "左右のパディングを `24px` から `36px` に増やします。背景色と文字は 38px の位置に移り、帯は 10px のままです。次に `content-box` だけを指定します。両方の層に同じ値が適用され、帯が文字の領域に入り込みます。画像の順に `padding-box, content-box` と指定し直してください。"
+    ],
+    "ko": [
+      "글자가 움직여도 강조 막대의 위치 유지하기",
+      "알림의 두 배경 이미지에 각각 다른 원점을 지정합니다. 첫 이미지는 패딩 상자의 왼쪽 가장자리에서 8px 안으로 들어간 가는 막대입니다. 테두리 2px을 더하면 바깥 가장자리에서 10px 떨어집니다. 두 번째 이미지는 콘텐츠에 배경색을 더하므로 왼쪽 끝이 글자와 같은 26px 지점에 맞춰집니다.",
+      "좌우 패딩을 `24px`에서 `36px`로 늘려 보세요. 배경색과 글자는 38px 지점으로 이동하지만 막대는 10px 지점에 남습니다. 이번에는 `content-box` 하나만 지정하세요. 브라우저가 같은 값을 두 레이어에 반복해서 적용하므로 막대가 글자 영역에 들어옵니다. 이미지 순서대로 `padding-box, content-box`를 복원합니다."
+    ],
+    "th": [
+      "ตรึงแถบเน้นไว้เมื่อข้อความขยับ",
+      "กำหนดจุดกำเนิดแยกให้ภาพพื้นหลังทั้งสองของประกาศ ภาพแรกเป็นแถบเล็ก ๆ ที่เริ่มถัดจากขอบซ้ายของพื้นที่แพดดิงเข้ามา 8px เมื่อรวมเส้นขอบ 2px จึงห่างจากขอบนอก 10px ภาพที่สองให้สีพื้นกับเนื้อหา ขอบซ้ายจึงตรงกับข้อความที่ระยะ 26px",
+      "เพิ่มแพดดิงแนวนอนจาก `24px` เป็น `36px` พื้นสีและข้อความย้ายไปที่ระยะ 38px แต่แถบยังอยู่ที่ 10px ลองระบุ `content-box` เพียงค่าเดียว เบราว์เซอร์จะใช้ค่านี้ซ้ำทั้งสองชั้น แถบจึงเลื่อนเข้าไปในพื้นที่ข้อความ ตั้งค่ากลับเป็น `padding-box, content-box` ตามลำดับภาพ"
+    ],
+    "css": ".notice {\n  box-sizing: border-box;\n  width: 180px;\n  border: 2px solid #193453;\n  padding: 12px 24px;\n  color: #193453;\n  background-color: white;\n  background-image: linear-gradient(teal, teal),\n    linear-gradient(#dfefff, #dfefff);\n  background-origin: padding-box, content-box;\n  background-position: left 8px center, center;\n  background-size: 6px 100%, 100% 100%;\n  background-repeat: no-repeat;\n}",
+    "html": "<div class=\"notice\">Check in</div>",
+    "source": "https://www.w3.org/TR/css-backgrounds-3/#layering"
+  }
+]

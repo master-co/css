@@ -127,7 +127,7 @@
       "4px"
     ],
     "html": "<label class=\"sample\"><input type=\"checkbox\"> A</label><label class=\"sample\"><input type=\"checkbox\" checked> B</label>",
-    "css": "label { display:inline-block; padding:10px; margin:8px; outline-style:solid; outline-color:#8693a4; } label:has(> :checked) { outline-color:#34866d; }",
+    "css": "label { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-width:54px; padding:12px 10px; margin:10px; outline-style:solid; outline-color:#808b9b; border-radius:10px; cursor:pointer; } input { margin:0; width:18px; height:18px; accent-color:#187358; } input:focus-visible { outline:2px solid currentColor; outline-offset:3px; } label:has(> :checked) { outline-color:#228264; }",
     "related": [
       "specificity",
       "structural-selectors",
@@ -144,32 +144,32 @@
     },
     "en": [
       "A relative selector in :has() lets a parent match when a child meets a condition. Here the direct child must be checked.",
-      "Thicken the outlines. Toggle A and B separately. Each label follows its own input, even though the checkboxes share no script.",
+      "Switch to `4px`. Both outlines get thicker. Check A, then uncheck B. Only the checked label has a green outline. Try pressing Space with a checkbox focused.",
       "Wrap the checkbox in a span and the direct-child condition fails. Remove the child combinator only if deeper descendants should count."
     ],
     "tw": [
-      ":has() 中的相對選擇器讓父元素在子元素符合條件時匹配。這裡要求直接子元素已勾選。",
-      "把外框加粗，再分別勾選 A 和 B。各標籤都會跟著自己的輸入框變色，不需要程式控制。",
-      "把勾選框包進 span，直接子元素的條件就不成立。確定要涵蓋更深層的後代時才移除子組合器。"
+      ":has() 中的相對選擇器可在子元素符合條件時選取父元素。這裡要求直接子元素已勾選。",
+      "切到 `4px`，兩個外框都會變粗。勾選 A，再取消勾選 B。只有勾選中的標籤會有綠色外框。也試著在核取方塊取得焦點時按空白鍵。",
+      "把核取方塊包進 span，直接子元素的條件就不成立。確定要涵蓋更深層的後代時才移除子代組合器 `>`。"
     ],
     "cn": [
       ":has() 里的相对选择器让父元素在子元素满足条件时匹配。这里要求直接子元素已勾选。",
-      "加粗轮廓，再分别切换 A 和 B。各标签会随自己的复选框变色，无需脚本。",
+      "切换到 `4px`，两个轮廓都会变粗。勾选 A，再取消勾选 B。只有选中的标签才有绿色轮廓。也可以让复选框获得焦点后按空格键。",
       "把复选框包进 span，直接子元素的条件就会失效。确定需要匹配更深的后代时才移除子组合器。"
     ],
     "ja": [
       ":has() の相対セレクターを使うと、子が条件を満たす場合に親を選べます。ここでは直下の子にチェックが必要です。",
-      "輪郭を太くし A と B を別々に切り替えます。スクリプトがなくても各ラベルは自分の入力欄に応じて色を変えます。",
+      "`4px` に切り替えると両方の輪郭線が太くなります。A にチェックを入れ、B のチェックを外します。選択中のラベルだけに緑の輪郭線が付きます。チェックボックスにフォーカスを合わせてスペースキーも試してください。",
       "入力欄を span で囲むと直下の条件から外れます。深い子孫も対象にするときだけ子結合子を外します。"
     ],
     "ko": [
       ":has() 안의 상대 선택자는 자식이 조건을 만족할 때 부모를 선택합니다. 여기서는 바로 아래 자식이 체크되어야 합니다.",
-      "윤곽선을 두껍게 하고 A와 B를 따로 전환하세요. 스크립트 없이 각 레이블이 자기 체크박스에 맞춰 색을 바꿉니다.",
+      "`4px`로 바꾸면 두 레이블의 외곽선이 두꺼워집니다. A를 선택한 다음 B의 선택을 해제하세요. 선택한 레이블에만 녹색 외곽선이 생깁니다. 체크박스에 포커스를 두고 스페이스바도 눌러 보세요.",
       "체크박스를 span으로 감싸면 직계 자식 조건이 깨집니다. 더 깊은 자손도 포함할 때만 자식 결합자를 빼세요."
     ],
     "th": [
       "ซีเล็กเตอร์สัมพัทธ์ใน :has() ทำให้เลือกแม่ได้เมื่อลูกตรงเงื่อนไข ในตัวอย่างนี้ลูกโดยตรงต้องถูกเลือก",
-      "เพิ่มความหนาเส้นรอบแล้วสลับ A กับ B แยกกัน แต่ละป้ายเปลี่ยนสีตามช่องของตัวเองโดยไม่ใช้สคริปต์",
+      "เปลี่ยนเป็น `4px` เส้นขอบนอกทั้งสองจะหนาขึ้น เลือก A แล้วยกเลิกการเลือก B เฉพาะป้ายที่เลือกอยู่เท่านั้นที่จะมีเส้นขอบนอกสีเขียว ลองกดแป้นเว้นวรรคขณะโฟกัสอยู่ที่ช่องทำเครื่องหมายด้วย",
       "ถ้าครอบช่องด้วย span จะไม่ตรงเงื่อนไขลูกโดยตรง เอาเครื่องหมายลูกโดยตรงออกเมื่อต้องการนับลูกหลานที่ลึกลงไปด้วย"
     ]
   }

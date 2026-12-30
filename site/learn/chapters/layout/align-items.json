@@ -1,0 +1,399 @@
+[
+  {
+    "id": "read-the-boxes",
+    "en": [
+      "Decide what should line up",
+      "A price and its unit often need to sit on the same writing line. A search field and an icon usually look better when their boxes share a center. The same two boxes can satisfy one of those goals while missing the other. Choose the feature you want to compare before changing alignment.",
+      "The preview makes that difference measurable. A has a `50px` line box plus `12px` of vertical padding. B has a `20px` line box with the same padding. Centering their `62px` and `32px` boxes in a `120px` row leaves `29px` above A and `44px` above B. Their centers match, but the letters sit on different baselines.",
+      "With `baseline` the browser uses a text reference inside each box. The smaller label moves to meet the larger letter’s baseline. The result depends on the fonts, even if the box heights stay the same."
+    ],
+    "tw": [
+      "先決定要對齊哪個位置",
+      "價格和單位通常需要共用一條文字基線。搜尋欄位和圖示則多半適合讓盒子中心對齊。相同的兩個盒子，對齊中心後，文字仍可能高低不一。調整前先決定要比較哪個位置。",
+      "預覽裡可以直接量出差別。A 的行盒高 `50px`，上下內距合計 `12px`。B 的行盒高 `20px`，內距相同。把 `62px` 和 `32px` 高的兩個盒子放進 `120px` 高的行裡置中，A 上方留 `29px`，B 上方留 `44px`。兩者的中心相同，字母卻落在不同的基線上。",
+      "使用 `baseline` 時，瀏覽器會參考各盒子內的文字位置。較小的標籤會移到大字母的基線上。即使盒子高度不變，字型也會影響結果。"
+    ],
+    "cn": [
+      "先决定要对齐哪个位置",
+      "价格和单位通常需要共用一条文字基线。搜索框和图标则大多适合让盒子中心对齐。同样的两个盒子，对齐中心后，文字仍可能高低不一。调整前先决定要比较哪个位置。",
+      "预览中可以直接量出差别。A 的行盒高 `50px`，上下内边距合计 `12px`。B 的行盒高 `20px`，内边距相同。把 `62px` 和 `32px` 高的两个盒子放入 `120px` 高的行中居中，A 上方留 `29px`，B 上方留 `44px`。二者的中心相同，字母却落在不同的基线上。",
+      "使用 `baseline` 时，浏览器会参考各个盒子中的文字位置。较小的标签会移到大字母的基线上。即使盒子高度不变，字体也会影响结果。"
+    ],
+    "ja": [
+      "どの位置を揃えるか決める",
+      "価格と単位は同じ文字の基準線に乗せたい場合が多く、検索欄とアイコンはボックスの中心を合わせたほうが自然なことがあります。同じ 2 つのボックスでも中心を揃えると文字が上下にずれることがあります。まず比較する位置を決めましょう。",
+      "プレビューで違いを測れます。A は行ボックスの高さが `50px`、上下のパディングは合計 `12px` です。B は行ボックスが `20px` で、パディングは同じです。高さ `62px` と `32px` のボックスを高さ `120px` の行の中央に置くと、A の上に `29px`、B の上に `44px` 残ります。中心は一致しても文字のベースラインは異なります。",
+      "`baseline` では各ボックス内の文字の位置を基準にします。小さなラベルが大きな文字のベースラインに合わせて動きます。ボックスの高さが同じでもフォントによって結果が変わります。"
+    ],
+    "ko": [
+      "어느 지점을 맞출지 정하기",
+      "가격과 단위는 같은 글자 기준선에 놓는 편이 좋습니다. 검색창과 아이콘은 상자 중심을 맞춰야 자연스러울 때가 많습니다. 같은 두 상자도 중심을 맞추면 글자가 위아래로 어긋날 수 있습니다. 정렬하기 전에 어느 지점을 비교할지 정하세요.",
+      "미리 보기에서 차이를 잴 수 있습니다. A는 줄 상자 높이가 `50px`이고 위아래 안쪽 여백 합계가 `12px`입니다. B는 줄 상자 높이가 `20px`이고 안쪽 여백은 같습니다. 높이가 `62px`과 `32px`인 상자를 `120px` 높이의 줄에 가운데 정렬하면 A 위에 `29px`, B 위에 `44px`이 남습니다. 중심은 같아도 글자는 다른 기준선에 놓입니다.",
+      "`baseline`을 쓰면 브라우저가 상자 안의 글자 위치를 기준으로 삼습니다. 작은 레이블이 큰 글자의 기준선에 맞춰 이동합니다. 상자 높이가 그대로여도 글꼴에 따라 결과가 달라집니다."
+    ],
+    "th": [
+      "เลือกจุดที่ต้องการให้ตรงกัน",
+      "ราคาและหน่วยมักต้องอยู่บนเส้นฐานเดียวกัน ส่วนช่องค้นหากับไอคอนมักดูพอดีเมื่อจุดกึ่งกลางของกล่องตรงกัน กล่องสองใบเดียวกันอาจมีจุดกึ่งกลางตรงกันแต่ตัวอักษรยังสูงต่ำต่างกัน ก่อนปรับแนวให้เลือกจุดที่จะเทียบก่อน",
+      "ตัวอย่างนี้วัดความต่างได้ A มีกล่องบรรทัดสูง `50px` และระยะขอบในบนล่างรวม `12px` ส่วน B มีกล่องบรรทัดสูง `20px` และระยะขอบในเท่ากัน เมื่อจัดกล่องสูง `62px` และ `32px` ให้อยู่กึ่งกลางแถวสูง `120px` จะเหลือพื้นที่เหนือ A `29px` และเหนือ B `44px` จุดกึ่งกลางตรงกันแต่ตัวอักษรอยู่คนละเส้นฐาน",
+      "เมื่อใช้ `baseline` เบราว์เซอร์จะอิงตำแหน่งข้อความภายในแต่ละกล่อง ป้ายเล็กจะย้ายให้เส้นฐานตรงกับตัวอักษรใหญ่ ผลลัพธ์ขึ้นอยู่กับแบบอักษรแม้ความสูงของกล่องจะเท่าเดิม"
+    ]
+  },
+  {
+    "id": "item-alignments",
+    "keys": [
+      "normal",
+      "stretch",
+      "start",
+      "end",
+      "center",
+      "baseline",
+      "last baseline",
+      "safe center"
+    ],
+    "en": [
+      "Choose a default for the children",
+      "Let the layout mode decide. Flex items generally stretch. A grid item with a natural image ratio can keep its natural proportions.",
+      "Fit an automatically sized item to its line or grid area along the alignment axis. Useful for card backgrounds that should reach the same edge.",
+      "Keep the start edges together. A thumbnail beside a multiline title can stay level with its first line.",
+      "Keep the end edges together. Useful for buttons next to inputs whose labels take different amounts of space.",
+      "Center each margin box in its own alignment space. Common for a row of differently sized controls.",
+      "Align using the first baseline shared by participating items. The longer spelling is `first baseline`.",
+      "Use the last available baseline. Useful when the total beside a wrapped description should sit on its final line.",
+      "Center when the item fits. If it would overflow its alignment space, fall back to start alignment."
+    ],
+    "tw": [
+      "替子元素選擇預設對齊方式",
+      "由排版模式決定。彈性項目通常會伸展，具有固有長寬比的網格圖片則能保留原有比例。",
+      "讓尺寸為自動的項目沿對齊軸填滿所在行或網格區域。適合讓卡片背景延伸到同一邊緣。",
+      "對齊起點。縮圖位於多行標題旁時，可讓上緣對齊第一行的頂部。",
+      "對齊終點。輸入欄位上方的標籤高度不同時，適合用來排列旁邊的按鈕。",
+      "讓每個外距盒在自己的對齊空間中置中。常用於一排大小不同的控制項。",
+      "以共同參與對齊的項目所共享的第一條基線對齊。完整寫法是 `first baseline`。",
+      "使用最後一條可用基線。多行說明旁的總計金額就能和最後一行文字對齊。",
+      "放得下時置中，若項目會超出對齊空間，就改為靠起點對齊。"
+    ],
+    "cn": [
+      "给子元素选择默认对齐方式",
+      "由布局模式决定。弹性项通常会拉伸，有固有宽高比的网格图片则能保留原有比例。",
+      "让自动尺寸的项沿对齐轴填满所在行或网格区域。适合让卡片背景延伸到同一边缘。",
+      "对齐起点。缩略图放在多行标题旁时，可让上边缘对齐第一行的顶部。",
+      "对齐终点。输入框上方的标签高度不同时，适合用来排列旁边的按钮。",
+      "让每个外边距盒在自己的对齐空间中居中。常用于一排大小不同的控件。",
+      "按参与对齐的项共享的第一条基线对齐。完整写法是 `first baseline`。",
+      "使用最后一条可用基线。多行说明旁的总计金额就能和最后一行文字对齐。",
+      "放得下时居中，如果项会超出对齐空间，就改为靠起点对齐。"
+    ],
+    "ja": [
+      "子要素の既定の揃え方を選ぶ",
+      "レイアウト方式に任せます。フレックスアイテムは一般に伸びます。グリッド内の画像は固有の縦横比を維持できる場合があります。",
+      "自動サイズのアイテムを配置軸に沿って行やグリッド領域に合わせます。カードの背景を同じ端まで伸ばすのに便利です。",
+      "始端を揃えます。複数行の見出しの横にあるサムネイルを 1 行目の上端に揃えられます。",
+      "終端を揃えます。ラベルの高さが異なる入力欄の隣にボタンを置くときに使えます。",
+      "各マージンボックスをそれぞれの配置領域の中央に置きます。大きさの違うコントロールを 1 行に並べるときによく使います。",
+      "参加するアイテムが共有する最初のベースラインを揃えます。`first baseline` とも書けます。",
+      "最後のベースラインを使います。折り返す説明の横に合計額を置き、最終行に揃えたい場合に便利です。",
+      "収まれば中央に配置し、はみ出す場合は始端揃えに切り替えます。"
+    ],
+    "ko": [
+      "자식의 기본 정렬 선택하기",
+      "레이아웃 방식에 맡깁니다. 플렉스 항목은 대개 늘어나고 고유 종횡비가 있는 그리드 이미지는 원래 비율을 유지할 수 있습니다.",
+      "크기가 자동인 항목을 정렬 축을 따라 줄 또는 그리드 영역에 맞춥니다. 카드 배경을 같은 끝까지 늘리기에 좋습니다.",
+      "시작 쪽 가장자리를 맞춥니다. 여러 줄 제목 옆의 썸네일을 첫 줄 위쪽에 맞출 수 있습니다.",
+      "끝 쪽 가장자리를 맞춥니다. 레이블 높이가 다른 입력란 옆에 버튼을 놓을 때 유용합니다.",
+      "각 바깥 여백 상자를 해당 정렬 공간 가운데에 놓습니다. 크기가 다른 컨트롤을 한 줄로 놓을 때 자주 사용합니다.",
+      "참여하는 항목이 공유하는 첫 기준선을 맞춥니다. `first baseline`으로도 씁니다.",
+      "마지막 기준선을 사용합니다. 여러 줄 설명 옆의 합계 금액을 마지막 줄에 맞출 때 좋습니다.",
+      "들어갈 수 있으면 가운데에 놓고 정렬 공간을 넘치면 시작 쪽 정렬로 바꿉니다."
+    ],
+    "th": [
+      "เลือกแนวเริ่มต้นให้รายการลูก",
+      "ให้รูปแบบเลย์เอาต์เป็นตัวกำหนด รายการเฟล็กซ์มักยืด ส่วนรูปในกริดที่มีอัตราส่วนตามธรรมชาติอาจคงสัดส่วนเดิมไว้",
+      "ปรับรายการที่มีขนาดอัตโนมัติให้พอดีกับบรรทัดหรือพื้นที่กริดตามแกนจัดแนว เหมาะเมื่อต้องการให้พื้นหลังการ์ดไปถึงขอบเดียวกัน",
+      "จัดขอบด้านต้นให้ตรงกัน ภาพย่อข้างหัวข้อหลายบรรทัดจะวางชิดด้านบนของบรรทัดแรกได้",
+      "จัดขอบด้านท้ายให้ตรงกัน มีประโยชน์กับปุ่มข้างช่องป้อนข้อมูลที่มีป้ายกำกับสูงไม่เท่ากัน",
+      "จัดกล่องที่รวมระยะขอบนอกแต่ละใบไว้กลางพื้นที่จัดแนวของตัวเอง มักใช้กับตัวควบคุมต่างขนาดที่อยู่ในแถวเดียวกัน",
+      "จัดตามเส้นฐานแรกที่รายการใช้ร่วมกัน เขียนแบบเต็มได้ว่า `first baseline`",
+      "ใช้เส้นฐานสุดท้าย เหมาะเมื่อต้องการให้ยอดรวมข้างคำอธิบายหลายบรรทัดตรงกับบรรทัดสุดท้าย",
+      "จัดกึ่งกลางเมื่อวางได้พอดี ถ้ารายการจะล้นพื้นที่จัดแนวให้เปลี่ยนเป็นชิดด้านต้น"
+    ],
+    "source": "https://www.w3.org/TR/css-align-3/#propdef-align-items"
+  },
+  {
+    "id": "row-or-column",
+    "en": [
+      "Find the axis before choosing an edge",
+      "In a horizontal writing mode with `flex-direction: row`, the main axis follows the text line. The cross axis runs from top to bottom by default. Changing to a column rotates the job of `align-items`. It now moves the children across the column’s width. In a left-to-right column the start edge is on the left.",
+      "Try the two arrangements with a short button label and a longer one. To try Master CSS, keep only `gap` in `.actions`. Start with `flex items-center` and add `flex-col`. The labels stack and their horizontal centers match. To keep a common left edge in this example, change the alignment to `items-start`.",
+      "In Grid, the block axis follows the direction in which text lines stack. Moving from a two-column grid to a one-column grid changes the available width, but the block axis keeps its direction unless the writing mode changes."
+    ],
+    "tw": [
+      "先找對軸向，再選邊緣",
+      "在橫排文字中，`flex-direction: row` 的主軸順著文字行，交叉軸預設從上往下。改成直欄後，`align-items` 的作用方向也跟著轉換，會沿著欄寬移動子元素。由左至右的直欄以左邊為起點。",
+      "分別拿一長一短的按鈕標籤試試兩種排法。若要試用 Master CSS，請在 `.actions` 只留下 `gap`。先設定 `flex items-center`，再加上 `flex-col`。標籤會上下排列，水平中心對齊。這個例子若想讓左緣切齊，改成 `items-start` 即可。",
+      "在 Grid 中，區塊軸沿著文字行堆疊的方向。從兩欄網格改成單欄網格時，可用寬度會改變。只要書寫模式不變，區塊軸方向就保持不變。"
+    ],
+    "cn": [
+      "先找准轴向，再选边缘",
+      "在横排文字中，`flex-direction: row` 的主轴沿着文本行，交叉轴默认从上往下。改成纵向排列后，`align-items` 的作用方向也随之转换，沿着列宽移动子元素。从左向右书写时，左边是列的交叉轴起点。",
+      "用一长一短的按钮标签试试两种排法。要试用 Master CSS，请在 `.actions` 中只保留 `gap`。先设置 `flex items-center`，再加上 `flex-col`。标签会上下排列，水平中心对齐。这个例子若想让左边缘对齐，改成 `items-start` 即可。",
+      "在网格中，块轴沿着文本行堆叠的方向。从两列网格改成单列时，可用宽度会改变。只要书写模式不变，块轴方向就保持不变。"
+    ],
+    "ja": [
+      "端を選ぶ前に軸を確認する",
+      "横書きの `flex-direction: row` では主軸が文字の行に沿い、交差軸は既定で上から下に延びます。縦に並べると `align-items` の作用する方向も変わり、列の幅の中で子を動かします。左から右に読む場合は左が始端です。",
+      "短いラベルと長いラベルのボタンで両方の配置を試してみましょう。Master CSS を試すときは `.actions` に `gap` だけ残します。`flex items-center` から始めて `flex-col` を追加します。ラベルは縦に並び、水平方向の中心が一致します。この例で左端を揃えるには `items-start` に切り替えます。",
+      "グリッドのブロック軸は、文字の行が積み重なる向きに沿います。2 列から 1 列に切り替えると使える幅は変わりますが、書字方向が変わらなければブロック軸の向きはそのままです。"
+    ],
+    "ko": [
+      "가장자리를 고르기 전에 축 확인하기",
+      "가로쓰기에서 `flex-direction: row`의 주축은 글줄을 따릅니다. 교차축은 기본적으로 위에서 아래로 향합니다. 세로 열로 바꾸면 `align-items`가 작용하는 방향도 바뀌어 열의 너비 안에서 자식을 이동시킵니다. 왼쪽에서 오른쪽으로 읽는 열에서는 왼쪽이 시작입니다.",
+      "레이블이 짧은 버튼과 긴 버튼으로 두 배치를 시험하세요. Master CSS를 시험할 때는 `.actions`에 `gap`만 남기세요. `flex items-center`로 시작한 후 `flex-col`을 더합니다. 레이블은 위아래로 쌓이고 가로 중심이 일치합니다. 이 예제에서 왼쪽 가장자리를 맞추려면 `items-start`로 바꾸세요.",
+      "그리드의 블록 축은 글줄이 쌓이는 방향을 따릅니다. 두 열에서 한 열로 바꾸면 사용 가능한 너비는 달라지지만 쓰기 모드가 바뀌지 않으면 블록 축 방향은 그대로입니다."
+    ],
+    "th": [
+      "หาแกนก่อนเลือกขอบ",
+      "เมื่อเขียนแนวนอนและใช้ `flex-direction: row` แกนหลักจะตามแนวบรรทัด ส่วนแกนขวางเริ่มจากบนลงล่างตามค่าเริ่มต้น เมื่อเปลี่ยนเป็นคอลัมน์ ทิศที่ `align-items` มีผลก็เปลี่ยนไปเป็นการเลื่อนรายการลูกตามความกว้างคอลัมน์ ถ้าอ่านจากซ้ายไปขวา ขอบต้นคือด้านซ้าย",
+      "ลองทั้งสองแบบกับปุ่มที่มีข้อความสั้นและยาว หากจะลองใช้ Master CSS ให้เหลือแค่ `gap` ใน `.actions` แล้วเริ่มจาก `flex items-center` แล้วเพิ่ม `flex-col` ป้ายจะเรียงจากบนลงล่างและจุดกึ่งกลางแนวนอนจะตรงกัน ถ้าอยากให้ขอบซ้ายตรงกันในตัวอย่างนี้ เปลี่ยนค่าจัดแนวเป็น `items-start`",
+      "ในกริด แกนบล็อกจะตามทิศที่บรรทัดข้อความเรียงต่อกัน การเปลี่ยนจากกริดสองคอลัมน์เป็นคอลัมน์เดียวเปลี่ยนความกว้างที่ใช้ได้ แต่แกนบล็อกยังคงทิศเดิมตราบใดที่โหมดการเขียนไม่เปลี่ยน"
+    ],
+    "css": ".actions {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 0.5rem;\n}",
+    "html": "<div class=\"actions\">\n  <button type=\"button\">Save</button>\n  <button type=\"button\">Save a copy</button>\n</div>",
+    "classes": "flex items-center flex-col items-start"
+  },
+  {
+    "id": "price-line",
+    "en": [
+      "Match a price with its billing period",
+      "In this price line the amount uses a larger font. The billing period may wrap when translated. With `baseline` its first line stays level with the number, even if another line is added. Compare `last baseline` to place the number by the last line instead. The choice becomes visible when the text occupies more than one line.",
+      "Keep both pieces of text inside the same flex line. If the billing period moves to a second flex line, the two no longer share a common alignment group. Let the words wrap within the second item or intentionally switch to a stacked layout.",
+      "A box with no usable text baseline, such as a standalone image, can supply a synthesized baseline. For an icon whose visual center matters more than its bottom edge, override its alignment individually."
+    ],
+    "tw": [
+      "對齊價格和計費週期",
+      "這行價格用大字顯示金額。計費週期翻譯後可能需要換行。使用 `baseline` 時，即使又多了一行，第一行仍會和金額對齊。試著換成 `last baseline`，讓金額對齊最後一行。文字超過一行時，兩者差別才會顯現。",
+      "讓這兩段文字留在同一個彈性行內。若計費週期跑到第二個彈性行，就無法再和金額共用基線。可以讓單字在第二個項目內換行，或明確改成上下排列。",
+      "獨立圖片這類沒有可用文字基線的盒子，瀏覽器可以為它合成基線。若圖示需要對齊視覺中心，個別覆寫它的對齊方式會更合適。"
+    ],
+    "cn": [
+      "对齐价格和计费周期",
+      "这里用大字号显示金额。计费周期翻译后可能需要换行。使用 `baseline` 时，即使又多了一行，第一行仍会和金额对齐。试试 `last baseline`，让金额对齐最后一行。文字超过一行时，二者的差别才会显现。",
+      "让两段文字留在同一条弹性行内。如果计费周期移到第二条弹性行，就无法再和金额共用基线。可以让单词在第二项内部换行，或明确改成上下排列。",
+      "对于单独的图片这类没有可用文字基线的盒子，浏览器可以合成基线。若图标需要对齐视觉中心，单独覆盖它的对齐方式会更合适。"
+    ],
+    "ja": [
+      "金額と請求期間を揃える",
+      "料金表示では金額を大きな文字で示します。請求期間は翻訳すると折り返すことがあります。`baseline` なら行が増えても最初の行が金額と揃います。`last baseline` に変えると金額が最後の行に揃います。文字が複数行になったときに差が見えます。",
+      "2 つのテキストは同じフレックス行に置きましょう。請求期間が次のフレックス行に移ると金額と基準線を共有できません。2 番目のアイテムの中で単語を折り返すか、意図的に縦並びに切り替えます。",
+      "単独の画像のように利用できる文字のベースラインがないボックスには、ブラウザーが基準線を合成できます。下端よりも見た目の中心を揃えたいアイコンなら、個別に配置を上書きします。"
+    ],
+    "ko": [
+      "금액과 청구 주기 맞추기",
+      "가격 표시에서 금액은 큰 글씨를 씁니다. 청구 주기는 번역하면 여러 줄이 될 수 있습니다. `baseline`을 쓰면 한 줄이 더 생겨도 첫 줄이 금액과 같은 기준선에 놓입니다. `last baseline`으로 바꾸면 금액이 마지막 줄에 맞춰집니다. 텍스트가 여러 줄일 때 차이를 볼 수 있습니다.",
+      "두 텍스트를 같은 플렉스 줄에 유지하세요. 청구 주기가 다음 플렉스 줄로 가면 금액과 기준선을 공유할 수 없습니다. 두 번째 항목 안에서 단어가 줄바꿈되도록 하거나 의도적으로 세로 배치로 바꿉니다.",
+      "독립된 이미지처럼 사용할 텍스트 기준선이 없는 상자에는 브라우저가 기준선을 합성할 수 있습니다. 아래쪽 끝보다 시각적 중심이 중요한 아이콘은 정렬을 개별적으로 바꾸세요."
+    ],
+    "th": [
+      "จัดราคาให้ตรงกับรอบเรียกเก็บเงิน",
+      "ตัวเลขราคาใช้แบบอักษรใหญ่กว่า ข้อความรอบเรียกเก็บเงินอาจขึ้นบรรทัดใหม่เมื่อแปลเป็นภาษาอื่น เมื่อใช้ `baseline` บรรทัดแรกยังตรงกับตัวเลขแม้จะมีบรรทัดเพิ่ม ลองเปลี่ยนเป็น `last baseline` เพื่อให้ตัวเลขตรงกับบรรทัดสุดท้ายแทน จะเห็นความต่างเมื่อมีข้อความหลายบรรทัด",
+      "เก็บข้อความทั้งสองส่วนไว้ในบรรทัดเฟล็กซ์เดียวกัน หากรอบเรียกเก็บเงินย้ายไปบรรทัดเฟล็กซ์ถัดไป ทั้งสองส่วนจะไม่อยู่ในกลุ่มจัดแนวเดียวกันแล้ว ปล่อยให้คำตัดบรรทัดภายในรายการที่สอง หรือเปลี่ยนเป็นวางซ้อนกันในแนวตั้งให้ชัดเจน",
+      "สำหรับกล่องที่ไม่มีเส้นฐานข้อความให้ใช้ เช่น รูปภาพเดี่ยว เบราว์เซอร์สามารถสร้างเส้นฐานขึ้นมาได้ ถ้าไอคอนต้องจัดตามจุดกึ่งกลางที่มองเห็นมากกว่าขอบล่าง ให้ปรับแนวเฉพาะไอคอนนั้น"
+    ],
+    "css": ".price {\n  font: 1rem/1.3 monospace;\n  display: flex;\n  align-items: baseline;\n  gap: 0.5rem;\n}\n.price > strong {\n  font-size: 2rem;\n}\n.price > span {\n  max-inline-size: 10ch;\n}",
+    "html": "<p class=\"price\">\n  <strong>$24</strong>\n  <span>per member per month</span>\n</p>",
+    "source": "https://www.w3.org/TR/css-align-3/#baseline-rules"
+  },
+  {
+    "id": "stretch-limits",
+    "en": [
+      "Give card backgrounds equal height",
+      "Put the backgrounds on the direct children of a flex row and let their heights stay automatic. With `align-items: stretch` they can extend to the height of the tallest card in that line. On a `144px` line a card with `8px` of margin above and below has room for a `128px` border box. Padding goes inside that box.",
+      "A card with an explicit height keeps that height. A maximum height can cap the stretch as well. If one panel looks short, inspect its height limits, then check whether the background belongs to a nested element. Stretching the outer card cannot make its inner paragraph fill the card.",
+      "To keep a button at the bottom of each card, give the card its own column layout. A start margin set to auto on the button takes the remaining vertical space."
+    ],
+    "tw": [
+      "讓卡片背景等高",
+      "把背景放在彈性行的直接子元素上，讓它們保持自動高度。使用 `align-items: stretch` 後，各張卡片就能延伸到同一行中最高卡片的高度。若行高為 `144px`，某張卡片上下各有 `8px` 外距，邊框盒就有 `128px` 高，內距包含在其中。",
+      "指定了高度的卡片會保留該高度，最大高度也能限制伸展。若某個面板看起來比較矮，先檢查高度限制，再看背景是否設在更深一層的元素上。外層卡片伸展時，裡面的段落並不會自動填滿卡片。",
+      "若要讓各張卡片的按鈕貼底，讓卡片內部採用直欄排版。按鈕的區塊起始外距設為自動，就能吸收剩下的垂直空間。"
+    ],
+    "cn": [
+      "让卡片背景等高",
+      "把背景放在弹性行的直接子元素上，保持自动高度。使用 `align-items: stretch` 后，各张卡片就能延伸到同一行中最高卡片的高度。如果行高是 `144px`，某张卡片上下各有 `8px` 外边距，边框盒就有 `128px` 高，内边距包含在其中。",
+      "指定了高度的卡片会保留该高度，最大高度也能限制拉伸。如果某个面板看起来比较矮，先检查高度限制，再看背景是否设在更深一层的元素上。外层卡片拉伸时，里面的段落并不会自动填满卡片。",
+      "要让各张卡片的按钮贴底，让卡片内部采用纵向弹性布局。将按钮的块首外边距设为自动，就能吸收剩下的垂直空间。"
+    ],
+    "ja": [
+      "カードの背景の高さを揃える",
+      "フレックス行の直接の子に背景を付け、高さは自動のままにします。`align-items: stretch` なら同じ行で最も高いカードに合わせて伸ばせます。高さ `144px` の行で上下に各 `8px` のマージンを取ると、ボーダーボックスに使える高さは `128px` です。パディングはその中に含まれます。",
+      "高さを指定したカードはその高さを保ちます。最大の高さでも伸びを制限できます。短いパネルがあれば、高さの制約を調べ、背景が内側の要素に付いていないか確認します。外側のカードを伸ばしても、中の段落は自動でカードを埋めません。",
+      "各カードの下端にボタンを置くには、カード内を縦並びにします。ボタンのブロック始端側のマージンを自動にすると残りの縦の空間を引き受けます。"
+    ],
+    "ko": [
+      "카드 배경 높이 맞추기",
+      "플렉스 행의 직접 자식에 배경을 넣고 높이를 자동으로 둡니다. `align-items: stretch`를 쓰면 같은 줄에서 가장 높은 카드의 높이까지 늘어날 수 있습니다. 높이가 `144px`인 줄에 위아래 바깥 여백이 각각 `8px`인 카드를 놓으면 테두리 상자에는 `128px`이 남습니다. 안쪽 여백은 이 안에 포함됩니다.",
+      "높이를 직접 지정한 카드는 그 높이를 유지합니다. 최대 높이도 늘어나는 범위를 제한합니다. 패널 하나가 짧아 보인다면 높이 제한을 살피고 배경이 안쪽 요소에 있는지 확인하세요. 바깥 카드를 늘려도 안의 문단이 저절로 카드를 채우지는 않습니다.",
+      "카드마다 버튼을 아래에 두려면 카드 내부를 세로 열로 배치합니다. 버튼의 블록 시작 쪽 바깥 여백을 자동으로 두면 남은 세로 공간을 차지합니다."
+    ],
+    "th": [
+      "ทำให้พื้นหลังการ์ดสูงเท่ากัน",
+      "ใส่พื้นหลังที่ลูกโดยตรงของแถวเฟล็กซ์และคงความสูงอัตโนมัติไว้ เมื่อใช้ `align-items: stretch` การ์ดจะยืดได้เท่าการ์ดที่สูงที่สุดในบรรทัดนั้น ในบรรทัดสูง `144px` ถ้าการ์ดมีระยะขอบนอกบนล่างด้านละ `8px` จะเหลือความสูง `128px` ให้กล่องรวมเส้นขอบ ระยะขอบในนับรวมอยู่ด้วย",
+      "การ์ดที่ระบุความสูงชัดเจนจะคงความสูงนั้นไว้ ความสูงสูงสุดก็จำกัดการยืดได้ หากมีการ์ดใบหนึ่งดูเตี้ย ให้ตรวจข้อจำกัดความสูงแล้วดูว่าพื้นหลังอยู่ที่องค์ประกอบซ้อนข้างในหรือไม่ การยืดการ์ดด้านนอกไม่ได้ทำให้ย่อหน้าข้างในขยายเต็มการ์ดเอง",
+      "หากต้องการให้ปุ่มอยู่ล่างสุดทุกใบ ให้จัดเนื้อหาในการ์ดเป็นคอลัมน์ ระยะขอบนอกอัตโนมัติทางต้นแกนบล็อกของปุ่มจะรับพื้นที่แนวตั้งที่เหลือ"
+    ],
+    "css": ".cards {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: stretch;\n  gap: 1rem;\n}\n.card {\n  display: flex;\n  flex: 1 1 15rem;\n  flex-direction: column;\n  padding: 1rem;\n  background: #eef2ff;\n  color: #17204a;\n}\n.card > button {\n  margin-block-start: auto;\n  align-self: start;\n}"
+  },
+  {
+    "id": "line-or-item",
+    "en": [
+      "Center two lines as a group",
+      "A wrapping toolbar has two independent questions. Where does each button sit within its line? Where do the lines sit within the toolbar? Use `align-items` for the first and `align-content` for the second.",
+      "Try a `144px` tall toolbar with two `32px` lines and an `8px` row gap. That leaves `72px`. With content and items both centered, the first line starts `36px` from the top. Change the content alignment to `stretch`. Each line receives another `36px`, so the same buttons are now centered inside lines of `68px`. The first button starts just `18px` from the top.",
+      "Inspect the space between the lines with the flex overlay. The visible distance between the buttons can change even though the row gap stays fixed."
+    ],
+    "tw": [
+      "讓兩行整組置中",
+      "可換行的工具列需要分別處理兩件事。每個按鈕放在行內哪裡？各行又放在工具列的哪裡？前者用 `align-items`，後者用 `align-content`。",
+      "試著把兩行 `32px` 高的按鈕放進 `144px` 高的工具列，行間距設為 `8px`，還剩下 `72px`。各行整組置中，項目也置中時，第一行從頂端往下 `36px` 處開始。把整組對齊改為 `stretch`。每行多分到 `36px`，相同的按鈕現在會在 `68px` 高的行內置中。第一顆按鈕上方只剩 `18px`。",
+      "開啟 Flex 輔助線檢查行與行之間的空間。即使行間距設定不變，按鈕之間看起來也可能變遠。"
+    ],
+    "cn": [
+      "让两行整体居中",
+      "可换行的工具栏要分别处理两件事。每个按钮放在行内哪里？各行又放在工具栏的哪里？前者用 `align-items`，后者用 `align-content`。",
+      "试着把两行 `32px` 高的按钮放进 `144px` 高的工具栏，行间距设为 `8px`，还剩下 `72px`。各行整体居中，项也居中时，第一行从顶部往下 `36px` 处开始。把整体对齐改为 `stretch`。每行多分到 `36px`，相同的按钮现在会在 `68px` 高的行内居中。第一个按钮上方只剩 `18px`。",
+      "开启 Flex 辅助线检查行与行之间的空间。即使行间距设置不变，按钮之间看起来也可能变远。"
+    ],
+    "ja": [
+      "2 行をまとめて中央に置く",
+      "折り返せるツールバーでは、行の中でのボタンの位置と、ツールバー内での行の位置を別々に決めます。前者には `align-items`、後者には `align-content` を使います。",
+      "高さ `144px` のツールバーに高さ `32px` の行を 2 つと `8px` の行間を入れると、`72px` 残ります。行全体とアイテムの両方を中央に揃えると、最初の行は上から `36px` の位置で始まります。行全体の揃え方を `stretch` に変えると、各行に `36px` ずつ加わります。ボタンは高さ `68px` になった各行の中央に置かれ、最初のボタンの上は `18px` だけになります。",
+      "フレックスのオーバーレイで行間を確認してください。行間の設定が一定でも、ボタン同士の見た目の距離は変わります。"
+    ],
+    "ko": [
+      "두 줄을 묶어서 가운데 놓기",
+      "줄바꿈이 되는 도구 모음에서는 줄 안의 버튼 위치와 도구 모음 안의 줄 위치를 따로 정합니다. 전자는 `align-items`로, 후자는 `align-content`로 정합니다.",
+      "높이 `144px`의 도구 모음에 `32px` 높이 두 줄과 `8px` 행 간격을 넣으면 `72px`이 남습니다. 줄 전체와 항목을 모두 가운데 정렬하면 첫 줄은 위에서 `36px` 떨어져 시작합니다. 줄 전체 정렬을 `stretch`로 바꾸면 각 줄에 `36px`이 더해집니다. 같은 버튼이 이제 높이 `68px`인 줄 가운데에 놓입니다. 첫 버튼 위에는 `18px`만 남습니다.",
+      "플렉스 오버레이로 줄 사이 공간을 확인하세요. 행 간격 설정이 같아도 버튼 사이에 보이는 거리는 달라질 수 있습니다."
+    ],
+    "th": [
+      "จัดสองบรรทัดไว้กึ่งกลางเป็นกลุ่ม",
+      "แถบเครื่องมือที่ขึ้นบรรทัดใหม่ได้มีสองเรื่องต้องกำหนด ปุ่มจะอยู่ตรงไหนในบรรทัด และบรรทัดทั้งหมดจะอยู่ตรงไหนในแถบเครื่องมือ เรื่องแรกใช้ `align-items` เรื่องหลังใช้ `align-content`",
+      "ลองใช้แถบเครื่องมือสูง `144px` มีสองบรรทัดสูงบรรทัดละ `32px` และช่องระหว่างแถว `8px` จะเหลือ `72px` เมื่อจัดทั้งกลุ่มบรรทัดและรายการไว้กึ่งกลาง บรรทัดแรกจะเริ่มจากด้านบน `36px` เปลี่ยนการจัดกลุ่มบรรทัดเป็น `stretch` แต่ละบรรทัดจะได้เพิ่มอีก `36px` ปุ่มเดิมจึงอยู่กลางบรรทัดสูง `68px` เหนือปุ่มแรกเหลือเพียง `18px`",
+      "เปิดเส้นแสดงเฟล็กซ์เพื่อตรวจพื้นที่ระหว่างบรรทัด แม้กำหนดช่องระหว่างแถวเท่าเดิม ระยะระหว่างปุ่มที่เห็นอาจเปลี่ยนได้"
+    ],
+    "css": ".tools {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  align-content: center;\n  width: 180px;\n  height: 144px;\n  gap: 8px;\n}\n.tools button {\n  box-sizing: border-box;\n  width: 84px;\n  height: 32px;\n}",
+    "html": "<div class=\"tools\">\n  <button type=\"button\">Edit</button>\n  <button type=\"button\">Copy</button>\n  <button type=\"button\">Paste</button>\n</div>",
+    "source": "https://www.w3.org/TR/css-flexbox-1/#align-content-property"
+  },
+  {
+    "id": "grid-portraits",
+    "en": [
+      "Watch what happens to a grid image",
+      "Imagine a `120px` grid row with a `96px` wide thumbnail and a panel of details. The picture has a natural ratio of two to one. Under `normal` the panel’s automatic height can fill the row while the picture stays `48px` tall. Changing the grid to `stretch` can make the image box as tall as the panel, distorting a face if the image fills the box without preserving its proportions.",
+      "Keep the panel stretched and give the image `align-self: start` to preserve its natural height. If the design calls for uniform image boxes, keep the larger box and use `object-fit: cover` instead. Check the resulting crop around faces or text."
+    ],
+    "tw": [
+      "觀察網格圖片的變化",
+      "假設網格的一列高 `120px`，其中有一張寬 `96px` 的縮圖和一個詳細資料面板。圖片原始長寬比為二比一。採用 `normal` 時，面板的自動高度可以填滿整列，圖片則維持 `48px` 高。把網格改為 `stretch`，圖片盒就可能和面板等高。若圖片填滿盒子時沒有維持比例，人物的臉就會變形。",
+      "若面板要伸展，圖片則要保留自然高度，可只替圖片設定 `align-self: start`。若設計需要統一圖片盒的尺寸，保留較大的盒子並使用 `object-fit: cover`，再檢查臉部或文字是否被裁掉。"
+    ],
+    "cn": [
+      "观察网格图片的变化",
+      "假设网格的一行高 `120px`，其中有一张宽 `96px` 的缩略图和一个详情面板。图片原始宽高比为二比一。使用 `normal` 时，面板的自动高度可以填满整行，图片则维持 `48px` 高。把网格改为 `stretch`，图片盒就可能和面板等高。如果图片填满盒子时没有保持比例，人脸就会变形。",
+      "要让面板拉伸，图片却保留自然高度，可以只给图片设置 `align-self: start`。如果设计需要统一图片盒的尺寸，保留较大的盒子并使用 `object-fit: cover`，再检查人脸或文字是否被裁掉。"
+    ],
+    "ja": [
+      "グリッド内の画像の変化を見る",
+      "高さ `120px` の行に幅 `96px` のサムネイルと詳細パネルを並べます。画像の元の縦横比は横 2、縦 1 です。`normal` では高さが自動のパネルが行を埋めても画像は高さ `48px` を維持できます。グリッドを `stretch` に変えると、画像のボックスはパネルと同じ高さまで伸びる場合があります。画像が比率を保たず枠に合わせて伸びると顔がゆがみます。",
+      "パネルは伸ばしたまま画像だけに `align-self: start` を付けると自然な高さを保てます。画像の枠を統一したい場合は、大きな枠を残して `object-fit: cover` を使います。顔や文字が切れていないか確認してください。"
+    ],
+    "ko": [
+      "그리드 이미지의 변화 살피기",
+      "높이가 `120px`인 그리드 행에 너비가 `96px`인 썸네일과 상세 정보 패널이 있다고 합시다. 사진의 가로세로 비율은 2대 1입니다. `normal`에서는 높이가 자동인 패널이 행을 채워도 사진은 높이 `48px`을 유지할 수 있습니다. 그리드 정렬을 `stretch`로 바꾸면 이미지 상자가 패널만큼 높아질 수 있습니다. 사진이 비율을 유지하지 않고 상자를 채우면 얼굴이 일그러집니다.",
+      "패널은 늘리고 이미지에만 `align-self: start`를 지정해 자연스러운 높이를 유지하세요. 이미지 상자를 통일해야 한다면 큰 상자를 유지하고 `object-fit: cover`를 사용합니다. 얼굴이나 글자가 잘리지 않는지 확인하세요."
+    ],
+    "th": [
+      "สังเกตภาพในกริด",
+      "สมมติว่าแถวกริดสูง `120px` มีภาพย่อกว้าง `96px` อยู่ข้างแผงรายละเอียด ภาพมีอัตราส่วนกว้างต่อสูงสองต่อหนึ่ง เมื่อใช้ `normal` แผงที่มีความสูงอัตโนมัติจะขยายเต็มแถวได้ในขณะที่รูปยังสูง `48px` ถ้าเปลี่ยนเป็น `stretch` กล่องภาพอาจสูงเท่าแผง เมื่อภาพยืดเต็มกล่องโดยไม่รักษาสัดส่วน ใบหน้าอาจผิดรูปได้",
+      "ให้แผงยืดต่อไปแล้วใส่ `align-self: start` เฉพาะที่ภาพเพื่อรักษาความสูงตามธรรมชาติ ถ้าต้องการกล่องภาพขนาดเดียวกัน ให้คงกล่องที่ใหญ่กว่าไว้แล้วใช้ `object-fit: cover` ตรวจว่าใบหน้าหรือข้อความถูกตัดหรือไม่"
+    ],
+    "source": "https://www.w3.org/TR/css-grid-2/#grid-item-sizing"
+  },
+  {
+    "id": "follow-one-item",
+    "en": [
+      "Trace a single exception",
+      "Select one child that refuses to align. Is its parent the container with the rule? A nested label inside a link follows the layout of the link. If the link itself is centered correctly, set up its internal layout separately to align the label with its icon.",
+      "Inspect the child’s `align-self`. Its initial value of `auto` normally follows the parent’s default. The Master CSS class `self-end` requests a different position for just that child. Remove the override to follow the parent again.",
+      "Finally check for automatic margins along the same axis. In a horizontal flex row, an automatic top margin on a short item can absorb all spare vertical space and push the item down even when the row requests center alignment."
+    ],
+    "tw": [
+      "追查單一項目為何沒對齊",
+      "選取那個沒有對齊的子元素。它的父元素就是設定這條規則的容器嗎？連結內的標籤會遵循連結自己的排版方式。若連結本身已經置中，就另外設定連結的內部排版，讓標籤和圖示對齊。",
+      "檢查子元素的 `align-self`。初始值 `auto` 通常會沿用父元素的預設方式。Master CSS 的 `self-end` 會單獨指定這個子元素的位置。移除這個覆寫就會重新遵循父元素。",
+      "最後檢查同一軸上是否有自動外距。在水平彈性行中，較矮項目的自動上外距能吸收所有剩餘的垂直空間。即使整行設定置中，這個項目仍會被推到底部。"
+    ],
+    "cn": [
+      "排查单个项目为什么没对齐",
+      "选中没有对齐的子元素。它的父元素就是设置这条规则的容器吗？链接内的标签会遵循链接自己的布局方式。如果链接本身已经居中，就单独设置链接的内部布局，让标签和图标对齐。",
+      "检查子元素的 `align-self`。初始值 `auto` 通常会沿用父元素的默认方式。Master CSS 的 `self-end` 会单独指定这个子元素的位置。移除这个覆盖就会重新遵循父元素。",
+      "最后检查同一轴上是否有自动外边距。在水平弹性行中，较矮项的自动上外边距可以吸收所有剩余的垂直空间。即使整行设置为居中，这个项仍会被推到底部。"
+    ],
+    "ja": [
+      "1 つだけ揃わない原因を追う",
+      "揃わない子を選びます。規則を指定したコンテナーがその親でしょうか。リンク内のラベルはリンクのレイアウトに従います。リンク自体が中央にあるなら、リンクの中でラベルとアイコンを揃えるレイアウトを別に設定します。",
+      "子の `align-self` を確認します。初期値の `auto` は通常、親の既定の配置に従います。Master CSS の `self-end` はその子だけに別の位置を指定します。上書きを外すと親に従います。",
+      "最後に同じ軸の自動マージンを調べます。横向きのフレックス行では、低いアイテムの上マージンが自動だと縦の余白をすべて吸収することがあります。行が中央揃えでもそのアイテムは下に押されます。"
+    ],
+    "ko": [
+      "한 항목만 정렬되지 않는 원인 찾기",
+      "정렬되지 않는 자식을 선택하세요. 부모가 규칙을 지정한 컨테이너인가요? 링크 안의 레이블은 링크 자체의 레이아웃을 따릅니다. 링크가 올바로 가운데에 있다면 링크 내부 레이아웃을 따로 설정해 레이블과 아이콘을 맞춥니다.",
+      "자식의 `align-self`를 확인하세요. 초깃값 `auto`는 보통 부모의 기본 정렬을 따릅니다. Master CSS의 `self-end`는 해당 자식에만 다른 위치를 지정합니다. 이 설정을 빼면 다시 부모를 따릅니다.",
+      "마지막으로 같은 축에 자동 바깥 여백이 있는지 살펴보세요. 가로 플렉스 행에서 낮은 항목의 위쪽 바깥 여백이 자동이면 세로 여유 공간을 전부 차지할 수 있습니다. 행이 가운데 정렬이어도 해당 항목은 아래로 밀립니다."
+    ],
+    "th": [
+      "ไล่หาสาเหตุเมื่อมีรายการเดียวไม่ตรงแนว",
+      "เลือกรายการลูกที่ไม่ตรงแนว องค์ประกอบแม่ของรายการนั้นคือคอนเทนเนอร์ที่ใส่กฎไว้หรือเปล่า ป้ายในลิงก์จะตามเลย์เอาต์ของลิงก์เอง ถ้าลิงก์อยู่กึ่งกลางถูกต้องแล้ว ให้กำหนดเลย์เอาต์ภายในลิงก์แยกต่างหากเพื่อจัดป้ายให้ตรงกับไอคอน",
+      "ตรวจ `align-self` ของรายการลูก ค่าเริ่มต้น `auto` มักตามแนวที่องค์ประกอบแม่กำหนด คลาส `self-end` ของ Master CSS ขอจัดตำแหน่งเฉพาะลูกตัวนั้น เมื่อนำออกก็จะกลับไปตามองค์ประกอบแม่",
+      "สุดท้ายให้ตรวจระยะขอบนอกอัตโนมัติในแกนเดียวกัน ในแถวเฟล็กซ์แนวนอน ระยะขอบนอกด้านบนอัตโนมัติของรายการเตี้ยอาจรับพื้นที่แนวตั้งที่เหลือทั้งหมดและดันรายการลงล่าง แม้แถวกำหนดให้จัดกึ่งกลาง"
+    ],
+    "classes": "self-end",
+    "source": "https://www.w3.org/TR/css-flexbox-1/#auto-margins"
+  },
+  {
+    "id": "protect-the-start",
+    "en": [
+      "Keep the first line reachable at high zoom",
+      "A toolbar designed for a `64px` row may contain a translated control that grows to `96px`. In `.toolbar`, temporarily replace `min-height` with `height: 64px`, switch to `flex-wrap: nowrap` and set `align-items: center`. This puts `16px` above the row and the same amount below it. An ancestor that clips overflow could hide the first line of the label.",
+      "Prefer a minimum height so the row can grow. When space really is fixed, `safe center` lets an oversized item start at the beginning instead. In Master CSS the class is `(align-items:safe_center)`. This can still leave overflow at the end. Provide room or scrolling there and tab through every control at increased text size. Verify the complete label and focus indicator remain visible."
+    ],
+    "tw": [
+      "放大文字後仍能看到第一行",
+      "為 `64px` 高的行設計的工具列，翻譯後的控制項可能長到 `96px` 高。試著把 `.toolbar` 裡的 `min-height` 換成 `height: 64px`，改用 `flex-wrap: nowrap` 與 `align-items: center`。上下各會超出 `16px`。若祖先元素裁切溢位內容，標籤的第一行可能消失。",
+      "優先使用最小高度，讓整行能夠長高。如果空間確實固定，可以用 `safe center` 讓放不下的項目改從起點開始。Master CSS 的類別是 `(align-items:safe_center)`。末端仍可能溢位，請預留空間或允許捲動，再把文字放大，逐一按 Tab 走過所有控制項。確認完整標籤和焦點指示都看得見。"
+    ],
+    "cn": [
+      "放大文字后仍能看到第一行",
+      "为 `64px` 高的行设计的工具栏，翻译后的控件可能长到 `96px` 高。试着把 `.toolbar` 中的 `min-height` 替换为 `height: 64px`，改用 `flex-wrap: nowrap` 和 `align-items: center`。上下各会超出 `16px`。如果祖先元素裁剪溢出内容，标签的第一行可能消失。",
+      "优先使用最小高度，让整行可以增高。如果空间确实固定，可以用 `safe center` 让放不下的项改从起点开始。Master CSS 的类名是 `(align-items:safe_center)`。末端仍可能溢出，请预留空间或允许滚动，再放大文字，逐个按 Tab 走过所有控件。确认完整标签和焦点指示都看得见。"
+    ],
+    "ja": [
+      "拡大しても最初の行を読めるようにする",
+      "高さ `64px` の行を想定したツールバーでも、翻訳したコントロールが `96px` まで高くなる場合があります。試しに `.toolbar` の `min-height` を `height: 64px` に置き換え、`flex-wrap: nowrap` と `align-items: center` に変えます。すると上下に `16px` ずつはみ出します。祖先で切り取るとラベルの最初の行が隠れてしまいます。",
+      "まず最小の高さで指定して行を伸ばせるようにします。領域が固定されている場合、`safe center` なら収まらないアイテムは始端から配置されます。Master CSS のクラスは `(align-items:safe_center)` です。終端でのはみ出しには空間やスクロールを確保します。文字を拡大して Tab キーで全コントロールをたどり、ラベル全体とフォーカス表示が見えることを確認しましょう。"
+    ],
+    "ko": [
+      "확대해도 첫 줄을 볼 수 있게 하기",
+      "높이 `64px`인 행에 맞춰 만든 도구 모음이라도 번역 후 컨트롤이 `96px`까지 커질 수 있습니다. `.toolbar`의 `min-height`를 잠시 `height: 64px`로 바꾸고 `flex-wrap: nowrap`과 `align-items: center`를 지정하세요. 그러면 위아래로 각각 `16px`씩 넘칩니다. 조상이 넘친 부분을 잘라내면 레이블 첫 줄이 숨을 수 있습니다.",
+      "먼저 최소 높이로 지정해 행이 커질 수 있게 하세요. 공간이 고정되어 있다면 `safe center`로 너무 큰 항목을 시작 쪽에 놓을 수 있습니다. Master CSS 클래스는 `(align-items:safe_center)`입니다. 끝 쪽은 여전히 넘칠 수 있으므로 공간이나 스크롤을 확보하세요. 글자를 키우고 Tab 키로 모든 컨트롤을 이동하며 레이블 전체와 포커스 표시가 보이는지 확인합니다."
+    ],
+    "th": [
+      "ให้บรรทัดแรกยังอ่านได้เมื่อขยายข้อความ",
+      "แถบเครื่องมือที่ออกแบบมาสำหรับแถวสูง `64px` อาจมีตัวควบคุมที่สูงถึง `96px` หลังแปล ใน `.toolbar` ลองแทน `min-height` ด้วย `height: 64px` ชั่วคราว แล้วเปลี่ยนเป็น `flex-wrap: nowrap` กับ `align-items: center` ปุ่มจะล้นด้านบนและล่างด้านละ `16px` หากองค์ประกอบบรรพบุรุษตัดส่วนที่ล้น บรรทัดแรกของป้ายอาจหายไป",
+      "ลองใช้ความสูงขั้นต่ำก่อนเพื่อให้แถวขยายได้ หากพื้นที่ต้องคงที่จริง ๆ ใช้ `safe center` เพื่อให้รายการที่ใหญ่เกินไปย้ายไปชิดด้านต้น คลาสใน Master CSS คือ `(align-items:safe_center)` ด้านท้ายอาจยังล้นได้ จึงต้องเผื่อพื้นที่หรือให้เลื่อนได้ ลองเพิ่มขนาดข้อความแล้วกด Tab ผ่านตัวควบคุมทุกตัว ตรวจว่าป้ายและตัวบอกโฟกัสยังแสดงครบ"
+    ],
+    "css": ".toolbar {\n  display: flex;\n  flex-wrap: wrap;\n  min-height: 4rem;\n  align-items: safe center;\n  gap: 0.5rem;\n}\n.toolbar button {\n  min-height: 96px;\n}",
+    "html": "<div class=\"toolbar\">\n  <button type=\"button\">Save<br>as a<br>draft</button>\n</div>",
+    "classes": "(align-items:safe_center)",
+    "source": "https://www.w3.org/TR/css-align-3/#overflow-values"
+  }
+]

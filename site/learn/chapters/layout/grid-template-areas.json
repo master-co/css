@@ -1,0 +1,210 @@
+[
+  {
+    "id": "area-versus-track",
+    "en": [
+      "Separate the map from the measurements",
+      "Each quoted string represents one row. In the first layout, `\"a\" \"b\" \"b\"` describes three rows and one column. A belongs to the first row, while B occupies a single area covering the other two. The names establish the boundaries. The separate `grid-template-rows` declaration determines their sizes.",
+      "In the `120px` preview, two `4px` gaps leave `112px` for three equal rows. Each gets about `37.33px`. The item spanning two rows covers both tracks and their shared gutter, about `78.67px` altogether. Changing the repeated name from `b` to `a` passes that larger area to A. No item needs a new height."
+    ],
+    "tw": [
+      "把區域圖和尺寸分開看",
+      "每個引號字串代表一列。第一種配置中的 `\"a\" \"b\" \"b\"` 描述三列一欄。A 在第一列，B 則佔據一個跨過另外兩列的區域。名稱決定邊界，各列尺寸由另一條 `grid-template-rows` 宣告決定。",
+      "預覽高 `120px`，扣掉兩道 `4px` 間距，三個等高列可分配 `112px`，每列約為 `37.33px`。跨兩列的項目覆蓋兩條軌道和中間的間距，共約 `78.67px`。把重複的名稱從 `b` 改成 `a`，這塊較大的區域就會交給 A。項目本身都無須改變高度設定。"
+    ],
+    "cn": [
+      "把区域图和尺寸分开看",
+      "每个带引号的字符串代表一行。第一种布局中的 `\"a\" \"b\" \"b\"` 描述三行一列。A 在第一行，B 则占据一个跨过另外两行的区域。名称决定边界，各行尺寸由另一条 `grid-template-rows` 声明决定。",
+      "预览高 `120px`，减去两道 `4px` 间距，三个等高行可分配 `112px`，每行约为 `37.33px`。跨两行的项覆盖两条轨道和中间的间距，共约 `78.67px`。把重复的名称从 `b` 改成 `a`，这块较大的区域就会交给 A。项本身都不用改变高度设置。"
+    ],
+    "ja": [
+      "領域図と寸法を分けて読む",
+      "引用符で囲んだ文字列 1 つが 1 行を表します。最初の配置の `\"a\" \"b\" \"b\"` は 3 行 1 列です。A が 1 行目に入り、B は残りの 2 行を占める 1 つの領域に入ります。名前が境界を決め、別に宣言した `grid-template-rows` が各行の寸法を決めます。",
+      "高さ `120px` から `4px` の溝を 2 つ引くと 3 行に使える高さは `112px`、各行は約 `37.33px` です。2 行にまたがるアイテムには 2 つのトラックと間の溝が含まれ、合計で約 `78.67px` になります。繰り返す名前を `b` から `a` に変えると、広い領域が A に移ります。アイテム自体の高さを変更する必要はありません。"
+    ],
+    "ko": [
+      "영역 지도와 크기 구분하기",
+      "따옴표로 묶은 문자열 하나가 한 행을 나타냅니다. 첫 배치의 `\"a\" \"b\" \"b\"`는 세 행 한 열을 지정합니다. A는 첫 행에 있고 B는 나머지 두 행을 차지하는 하나의 영역에 들어갑니다. 이름은 경계를 정하고 행 크기는 별도로 선언한 `grid-template-rows`가 정합니다.",
+      "높이 `120px`인 미리 보기에서 `4px` 간격 두 개를 빼면 균등한 세 행에 `112px`이 남아 각 행은 약 `37.33px`입니다. 두 행에 걸친 항목은 두 트랙과 사이 간격을 합쳐 약 `78.67px`입니다. 반복되는 이름을 `b`에서 `a`로 바꾸면 큰 영역이 A에 주어집니다. 항목 자체의 높이 설정은 바꿀 필요가 없습니다."
+    ],
+    "th": [
+      "แยกผังพื้นที่ออกจากขนาด",
+      "แต่ละสตริงในเครื่องหมายคำพูดแทนหนึ่งแถว ในเลย์เอาต์แรก `\"a\" \"b\" \"b\"` หมายถึงสามแถวหนึ่งคอลัมน์ A อยู่แถวแรก ส่วน B อยู่ในพื้นที่เดียวที่คร่อมอีกสองแถว ชื่อกำหนดขอบเขต ส่วน `grid-template-rows` ที่เขียนแยกไว้กำหนดขนาดแถว",
+      "ในตัวอย่างสูง `120px` หักช่องคั่น `4px` สองช่องแล้วเหลือ `112px` ให้สามแถวเท่ากัน แต่ละแถวจึงสูงราว `37.33px` รายการที่คร่อมสองแถวจะครอบทั้งสองแทร็กและช่องคั่นระหว่างกลาง รวมประมาณ `78.67px` เมื่อเปลี่ยนชื่อที่ซ้ำจาก `b` เป็น `a` พื้นที่ใหญ่ก็ย้ายไปให้ A โดยไม่ต้องปรับความสูงของตัวรายการ"
+    ],
+    "source": "https://www.w3.org/TR/css-grid-2/#grid-template-areas-property"
+  },
+  {
+    "id": "valid-maps",
+    "keys": [
+      "none",
+      "\"title\" \"body\"",
+      "\"title title\" \"side body\"",
+      "\"title title\" \". body\"",
+      "\"title title\" \"body\"",
+      "\"title title\" \"title body\""
+    ],
+    "en": [
+      "Read valid maps and spot broken ones",
+      "Clear the map. In the preview A and B still request `a` and `b`, so both land in the same implicit cell and overlap. Clear their `grid-area` declarations to see automatic placement.",
+      "A single-column layout with two rows. The first item has room above the body.",
+      "A full-width heading above a sidebar and body. Both rows have exactly two cells and each name forms a filled rectangle.",
+      "One unnamed cell at the start of the second row. A later auto-placed item can occupy it if the other items leave it open.",
+      "Invalid. The first row has two cells and the second has one. Add a second name or a separated period to the shorter row.",
+      "Invalid. Three occurrences of the first name form an L. Split the shape into two named rectangles or place one box inside another."
+    ],
+    "tw": [
+      "判讀有效與無效的區域圖",
+      "移除區域圖。預覽中的 A 和 B 仍指定 `a` 和 `b`，因此落在同一個隱含儲存格而重疊。移除兩者的 `grid-area` 宣告即可觀察自動配置。",
+      "一欄兩列的配置。第一個項目在內文上方有自己的位置。",
+      "通欄標題下方排列側欄與內文。兩列都恰好有兩格，每個名稱都形成完整的矩形。",
+      "第二列開頭有一個未命名的格子。若其他項目沒有佔用，後續自動配置的項目就可能放進來。",
+      "無效。第一列有兩格，第二列只有一格。請在較短的列補上第二個名稱，或加上用空格隔開的句點。",
+      "無效。第一個名稱出現三次，形成 L 形。請拆成兩個具名矩形，或讓其中一個盒子放在另一個盒子裡。"
+    ],
+    "cn": [
+      "识别有效和无效的区域图",
+      "移除区域图。预览中的 A 和 B 仍指定 `a` 和 `b`，因此落在同一个隐式单元格中，互相重叠。移除两者的 `grid-area` 声明即可观察自动放置。",
+      "一列两行的布局。第一项在正文上方有自己的位置。",
+      "通栏标题下方排列侧栏与正文。两行都恰好有两格，每个名称都形成完整的矩形。",
+      "第二行开头有一个未命名的格子。如果其他项没有占用，后续自动放置的项就可能进入这里。",
+      "无效。第一行有两格，第二行只有一格。请在较短的行补上第二个名称，或加上用空格隔开的句点。",
+      "无效。第一个名称出现三次，形成 L 形。请拆成两个命名矩形，或把其中一个盒子放在另一个盒子里。"
+    ],
+    "ja": [
+      "有効な領域図と無効な領域図を見分ける",
+      "領域図を外します。プレビューの A と B には `a` と `b` の指定が残り、同じ暗黙のセルで重なります。両方の `grid-area` 宣言を外すと自動配置を確認できます。",
+      "1 列 2 行です。最初のアイテムには本文の上に専用の場所があります。",
+      "幅いっぱいの見出しの下にサイドバーと本文を並べます。両方の行にセルが 2 つずつあり、各名前が隙間のない長方形になります。",
+      "2 行目の最初は名前のないセルです。他のアイテムが使っていなければ、後から自動配置されるアイテムが入ることがあります。",
+      "無効です。1 行目にはセルが 2 つ、2 行目には 1 つしかありません。短い行にもう 1 つの名前か空白で区切ったピリオドを追加します。",
+      "無効です。最初の名前が 3 か所にあり L 字になります。2 つの名前付きの長方形に分けるか、ボックスを入れ子にします。"
+    ],
+    "ko": [
+      "유효한 지도와 잘못된 지도 구분하기",
+      "영역 지도를 지웁니다. 미리 보기의 A와 B에는 `a`와 `b` 지정이 남아 있어 같은 암시적 셀에서 겹칩니다. 두 항목의 `grid-area` 선언을 지우면 자동 배치를 확인할 수 있습니다.",
+      "한 열에 두 행이 있는 배치입니다. 첫 항목은 본문 위에 자체 공간이 있습니다.",
+      "전체 너비 제목 아래에 사이드바와 본문을 놓습니다. 두 행에 정확히 두 칸씩 있고 각 이름은 빈틈없는 직사각형을 이룹니다.",
+      "둘째 행 시작에 이름 없는 셀이 하나 있습니다. 다른 항목이 비워 두면 뒤에 자동 배치되는 항목이 들어올 수 있습니다.",
+      "유효하지 않습니다. 첫 행은 두 칸인데 둘째 행은 한 칸입니다. 짧은 행에 다른 이름을 쓰거나 공백으로 구분한 마침표를 추가하세요.",
+      "유효하지 않습니다. 첫 이름이 세 번 나와 L자 모양입니다. 이름 있는 직사각형 두 개로 나누거나 상자를 중첩하세요."
+    ],
+    "th": [
+      "อ่านผังที่ใช้ได้และหาผังที่ผิด",
+      "ลบผังพื้นที่ ในตัวอย่าง A และ B ยังระบุ `a` และ `b` จึงซ้อนกันในเซลล์เดียวที่กริดสร้างเพิ่ม ลบการประกาศ `grid-area` ของทั้งคู่เพื่อดูการวางอัตโนมัติ",
+      "เลย์เอาต์หนึ่งคอลัมน์สองแถว รายการแรกมีพื้นที่ของตัวเองเหนือเนื้อหาหลัก",
+      "หัวข้อเต็มความกว้างอยู่เหนือแถบข้างและเนื้อหา ทั้งสองแถวมีสองเซลล์เท่ากัน และแต่ละชื่อเป็นพื้นที่สี่เหลี่ยมผืนผ้าเต็มรูป",
+      "เซลล์แรกของแถวที่สองไม่มีชื่อ หากรายการอื่นไม่ได้ใช้ รายการที่วางอัตโนมัติทีหลังอาจเข้ามาอยู่ตรงนี้",
+      "ใช้ไม่ได้ แถวแรกมีสองเซลล์แต่แถวที่สองมีเซลล์เดียว เติมชื่อที่สองหรือจุดที่คั่นด้วยช่องว่างในแถวที่สั้นกว่า",
+      "ใช้ไม่ได้ ชื่อแรกปรากฏสามครั้งเป็นรูปตัว L ให้แยกเป็นสี่เหลี่ยมผืนผ้าสองส่วนที่มีชื่อต่างกัน หรือซ้อนกล่องหนึ่งในอีกกล่อง"
+    ]
+  },
+  {
+    "id": "responsive-invoice",
+    "en": [
+      "Rearrange a receipt without moving its fields",
+      "A narrow receipt reads from the order number to the description and then the total. At a wider breakpoint the total can sit next to the description while the order number spans both columns. Change the map and column sizes on the receipt. The elements that supply each value keep their area names.",
+      "Assign each name with `grid-area` on the corresponding child. A class name or an HTML tag that happens to match a word in the map has no placement effect by itself. The area named `amount` also gives the grid implicit line names `amount-start` and `amount-end` on both axes. These can be useful for lining up a separate rule or marker.",
+      "Test the longest order number, a translated description and the full currency format. A large total in a content-sized column can leave too little width for the description. Choose the breakpoint by measuring those values together."
+    ],
+    "tw": [
+      "調整收據版面，欄位不用搬家",
+      "窄版收據從訂單編號讀到說明，再讀到總額。較寬的版面可以把總額放在說明旁邊，訂單編號則橫跨兩欄。更改收據的區域圖和欄寬，各欄位元素沿用原本的區域名稱。",
+      "在對應的子元素上用 `grid-area` 指定名稱。類別名稱或 HTML 標籤剛好和區域圖中的字相同，本身並不會決定位置。名為 `amount` 的區域還會在兩軸上自動產生 `amount-start` 和 `amount-end` 格線名稱，能用來對齊額外的分隔線或標記。",
+      "用最長的訂單編號、翻譯後的說明和完整的貨幣格式一起測試。較長的總額若使用配合內容的欄寬，可能讓說明的空間太窄。請根據這些值同時出現時所需的寬度選擇斷點。"
+    ],
+    "cn": [
+      "调整收据布局，无需移动字段",
+      "窄版收据从订单编号读到说明，再读到总额。较宽的布局可以把总额放在说明旁边，订单编号则横跨两列。修改收据的区域图和列宽，各字段元素沿用原本的区域名称。",
+      "在对应的子元素上用 `grid-area` 指定名称。类名或 HTML 标签恰好和区域图中的单词相同，本身并不会决定位置。名为 `amount` 的区域还会在两轴上自动生成 `amount-start` 和 `amount-end` 网格线名称，可用来对齐额外的分隔线或标记。",
+      "用最长的订单编号、翻译后的说明和完整的货币格式一起测试。较长的总额如果使用按内容定宽的列，可能让说明的空间太窄。请根据这些值同时出现时所需的宽度选择断点。"
+    ],
+    "ja": [
+      "項目を動かさず明細の配置を変える",
+      "幅の狭い明細は注文番号、説明、合計額の順に読みます。幅が広いときは合計を説明の横に置き、注文番号を 2 列にまたがらせます。明細の領域図と列幅を変え、各値を持つ要素の領域名は保ちます。",
+      "対応する子に `grid-area` で名前を指定します。クラス名や HTML タグが領域図の語と一致するだけでは配置されません。`amount` という領域は両軸に `amount-start` と `amount-end` という線名も自動的に作ります。別の区切り線や目印を揃えるのに便利です。",
+      "最も長い注文番号、翻訳後の説明、通貨を含めた金額でテストします。金額が長く、内容に合わせる列を使っていると、説明の幅が足りなくなることがあります。これらの値を並べて測り、ブレークポイントを選びます。"
+    ],
+    "ko": [
+      "필드를 옮기지 않고 영수증 배치 바꾸기",
+      "좁은 영수증은 주문 번호, 설명, 합계 순으로 읽습니다. 넓은 화면에서는 합계를 설명 옆에 두고 주문 번호는 두 열에 걸치게 합니다. 영수증의 지도와 열 크기를 바꾸면 각 값을 담은 요소의 영역 이름은 그대로 유지할 수 있습니다.",
+      "해당 자식에 `grid-area`로 이름을 지정합니다. 클래스 이름이나 HTML 태그가 지도 속 단어와 같다는 이유만으로는 배치되지 않습니다. `amount`라는 영역은 두 축에 `amount-start`와 `amount-end`라는 선 이름도 자동으로 만듭니다. 다른 구분선이나 표시를 맞출 때 유용합니다.",
+      "가장 긴 주문 번호, 번역된 설명, 통화 표기가 포함된 금액을 함께 시험하세요. 콘텐츠 크기에 맞춘 열에 큰 금액이 들어가면 설명에 쓸 너비가 부족할 수 있습니다. 이 값들을 나란히 놓고 측정해 중단점을 선택하세요."
+    ],
+    "th": [
+      "จัดใบเสร็จใหม่โดยไม่ย้ายช่องข้อมูล",
+      "เมื่อใบเสร็จแคบ ให้อ่านจากเลขคำสั่งซื้อไปยังรายละเอียดแล้วตามด้วยยอดรวม เมื่อกว้างขึ้น ยอดรวมวางข้างรายละเอียดได้ ส่วนเลขคำสั่งซื้อคร่อมสองคอลัมน์ เปลี่ยนผังและขนาดคอลัมน์ที่ใบเสร็จโดยให้องค์ประกอบที่แสดงแต่ละค่ายังใช้ชื่อพื้นที่เดิม",
+      "กำหนดชื่อด้วย `grid-area` ที่องค์ประกอบลูกที่เกี่ยวข้อง ชื่อคลาสหรือแท็ก HTML ที่ตรงกับคำในผังไม่ได้กำหนดตำแหน่งเอง พื้นที่ชื่อ `amount` ยังสร้างชื่อเส้น `amount-start` และ `amount-end` โดยอัตโนมัติทั้งสองแกน ใช้จัดเส้นคั่นหรือเครื่องหมายอื่นให้ตรงแนวได้",
+      "ทดสอบเลขคำสั่งซื้อที่ยาวที่สุด คำอธิบายที่แปลแล้ว และรูปแบบเงินเต็มจำนวนพร้อมกัน เมื่อคอลัมน์กว้างตามเนื้อหา ยอดเงินที่ยาวอาจเหลือที่ให้คำอธิบายน้อยเกินไป ให้วัดค่าทั้งหมดขณะวางด้วยกันก่อนเลือกเบรกพอยต์"
+    ],
+    "css": ".receipt {\n  display: grid;\n  gap: 0.5rem 1rem;\n  overflow-wrap: anywhere;\n  grid-template-areas:\n    \"reference\"\n    \"description\"\n    \"amount\";\n}\n.receipt > strong { grid-area: reference; }\n.receipt > span { grid-area: description; }\n.receipt > data { grid-area: amount; }\n\n@media (min-width: 32rem) {\n  .receipt {\n    grid-template-columns: minmax(0, 1fr) max-content;\n    grid-template-areas:\n      \"reference reference\"\n      \"description amount\";\n  }\n}",
+    "html": "<article class=\"receipt\">\n  <strong>Order 4017</strong>\n  <span>Two notebooks, blue</span>\n  <data value=\"28.00\">$28.00</data>\n</article>",
+    "source": "https://www.w3.org/TR/css-grid-2/#implicit-named-lines"
+  },
+  {
+    "id": "count-periods",
+    "en": [
+      "Can another item occupy a dot?",
+      "A run of dots such as `...` represents one unnamed cell. To create three cells you need spaces between the dots, as in `. . .`. These two patterns can look similar in a source editor but have different column counts.",
+      "Suppose a two-column map reads `\"photo title\" \". price\"`. If all three named areas have occupants, a fourth child with no placement rule can land below the photo. The period leaves that position available. If the empty space matters, give the photo a two-row area or explicitly place the extra child elsewhere."
+    ],
+    "tw": [
+      "句點代表儲存格，空位仍可能被使用",
+      "連寫的句點，例如 `...`，代表一個未命名的儲存格。若要建立三格，請用空格分開，寫成 `. . .`。兩種寫法在編輯器裡看起來相近，欄數卻不同。",
+      "假設兩欄的區域圖是 `\"photo title\" \". price\"`。若三個具名區域都已有項目，第四個未指定位置的子元素可能落在照片下方。句點讓這個位置可供配置。若必須留白，可以讓照片區域跨兩列，或明確把額外的子元素放到別處。"
+    ],
+    "cn": [
+      "句点代表单元格，空位仍可能被使用",
+      "连写的句点，例如 `...`，代表一个未命名的单元格。要创建三格，请用空格隔开，写成 `. . .`。两种写法在编辑器里看起来相近，列数却不同。",
+      "假设两列的区域图是 `\"photo title\" \". price\"`。如果三个命名区域都有项，第四个未指定位置的子元素可能落在照片下方。句点让这个位置可供放置。如果必须留白，可以让照片区域跨两行，或显式把额外的子元素放到其他位置。"
+    ],
+    "ja": [
+      "ピリオドのセルには別の項目が入る",
+      "`...` のように連続したピリオドは名前のないセル 1 つを表します。3 つのセルを作るには `. . .` のように空白で区切ります。エディター上で似ていても列数が異なります。",
+      "2 列の領域図が `\"photo title\" \". price\"` だとします。3 つの名前付き領域にそれぞれアイテムがある場合、配置を指定していない 4 番目の子が写真の下に入ることがあります。ピリオドの位置は配置に使えます。空間を確保するには写真の領域を 2 行に広げるか、追加の子の配置先を別に明示します。"
+    ],
+    "ko": [
+      "마침표 자리에도 항목이 들어올 수 있다",
+      "`...`처럼 연속된 마침표는 이름 없는 셀 한 개를 나타냅니다. 셀 세 개를 만들려면 `. . .`처럼 공백으로 구분합니다. 편집기에서는 비슷해 보여도 열 개수는 다릅니다.",
+      "두 열의 지도가 `\"photo title\" \". price\"`라고 합시다. 이름이 붙은 세 영역이 모두 차 있다면 배치 규칙이 없는 네 번째 자식이 사진 아래에 놓일 수 있습니다. 마침표 자리는 배치에 쓸 수 있기 때문입니다. 공간을 남겨야 한다면 사진 영역을 두 행에 걸치게 하거나 추가 자식의 위치를 다른 곳으로 명시하세요."
+    ],
+    "th": [
+      "เซลล์ที่ใช้จุดยังรับรายการอื่นได้",
+      "จุดที่เขียนติดกันอย่าง `...` หมายถึงเซลล์ไม่มีชื่อหนึ่งเซลล์ หากต้องการสามเซลล์ต้องใช้ช่องว่างคั่นแบบ `. . .` สองแบบนี้อาจดูคล้ายกันในโปรแกรมแก้ไข แต่จำนวนคอลัมน์ต่างกัน",
+      "สมมติว่าผังสองคอลัมน์เป็น `\"photo title\" \". price\"` หากพื้นที่ที่มีชื่อทั้งสามมีรายการอยู่แล้ว องค์ประกอบลูกตัวที่สี่ที่ไม่ได้กำหนดตำแหน่งอาจมาอยู่ใต้ภาพ ตำแหน่งที่ใช้จุดยังวางรายการได้ หากต้องการรักษาที่ว่าง ให้พื้นที่ภาพคร่อมสองแถวหรือกำหนดให้รายการที่เพิ่มไปอยู่ที่อื่น"
+    ]
+  },
+  {
+    "id": "check-the-connection",
+    "en": [
+      "When a named panel appears outside the map",
+      "First inspect the container’s computed area map. A malformed row can make the declaration invalid. A later `grid-template` or `grid` shorthand can also clear the map. If the result is `none`, find which rule supplied it before editing the child.",
+      "If the map is correct, compare the exact spelling and case of each requested name. A missing name can send placement searching for lines beyond the template and create extra tracks. Check that the box bearing the placement rule is a grid item. A heading inside an ordinary wrapper cannot claim an area in the outer grid by itself."
+    ],
+    "tw": [
+      "具名面板跑到區域圖外時",
+      "先檢查容器實際生效的區域圖。格式錯誤的列可能讓宣告無效，後寫的 `grid-template` 或 `grid` 縮寫也可能清除區域圖。若結果是 `none`，先找出產生這個值的規則，再調整子元素。",
+      "若區域圖正確，請逐一比對名稱的拼法和大小寫。找不到名稱時，配置演算法可能到範本之外尋找格線，因而多出軌道。再確認帶有配置規則的盒子是否為網格項目。包在一般元素裡的標題無法自行佔用外層網格的區域。"
+    ],
+    "cn": [
+      "命名面板跑到区域图外时",
+      "先检查容器实际生效的区域图。格式错误的行可能让声明无效，写在后面的 `grid-template` 或 `grid` 简写也可能清除区域图。如果结果是 `none`，先找出产生这个值的规则，再调整子元素。",
+      "若区域图正确，请逐个对比名称的拼写和大小写。找不到名称时，放置算法可能到模板之外寻找网格线，因而多出轨道。再确认带有放置规则的盒子是否为网格项。包在普通元素内的标题无法自行占用外层网格的区域。"
+    ],
+    "ja": [
+      "名前付きのパネルが図の外に出るとき",
+      "まずコンテナーで有効な領域図を調べます。形式が誤った行が 1 つあると宣言が無効になります。後に書いた `grid-template` や `grid` の一括指定でも図が消えます。結果が `none` なら子を変更する前にどの規則が効いたか確認します。",
+      "図が正しければ指定した名前の綴りと大文字、小文字を照合します。名前が見つからないとテンプレートの外まで線を探して余分なトラックができることがあります。配置規則を付けたボックス自体がグリッドアイテムかも確認しましょう。通常の要素で包んだ見出しは単独で外側のグリッド領域を指定できません。"
+    ],
+    "ko": [
+      "이름 붙인 패널이 지도 밖에 나타날 때",
+      "먼저 컨테이너에 실제 적용된 영역 지도를 확인하세요. 잘못된 행 하나 때문에 선언이 무효가 될 수 있습니다. 뒤에 쓴 `grid-template`이나 `grid` 단축 속성이 지도를 지울 수도 있습니다. 결과가 `none`이면 자식을 수정하기 전에 어느 규칙에서 온 값인지 찾으세요.",
+      "지도가 올바르면 요청한 이름의 철자와 대소문자를 각각 비교하세요. 이름을 찾지 못하면 배치 과정에서 템플릿 밖의 선까지 찾아 추가 트랙이 생길 수 있습니다. 배치 규칙을 지정한 상자 자체가 그리드 항목인지도 확인하세요. 일반 요소에 감싸인 제목은 혼자서 바깥 그리드 영역을 차지할 수 없습니다."
+    ],
+    "th": [
+      "เมื่อแผงที่ตั้งชื่อไปอยู่นอกผัง",
+      "เริ่มจากตรวจผังพื้นที่ที่คำนวณได้ของคอนเทนเนอร์ แถวที่เขียนผิดอาจทำให้ทั้งผังใช้ไม่ได้ พร็อพเพอร์ตีแบบย่อ `grid-template` หรือ `grid` ที่เขียนทีหลังก็อาจล้างผัง หากผลเป็น `none` ให้หากฎที่ให้ค่านี้ก่อนแก้องค์ประกอบลูก",
+      "หากผังถูกต้อง ให้เทียบการสะกดและตัวพิมพ์เล็กใหญ่ของชื่อแต่ละส่วน เมื่อหาชื่อไม่เจอ การวางอาจต้องหาเส้นเลยเทมเพลตออกไปจนเกิดแทร็กเพิ่ม ตรวจว่ากล่องที่กำหนดตำแหน่งเป็นรายการกริดจริง หัวข้อที่อยู่ในกล่องครอบธรรมดาไม่สามารถเลือกพื้นที่ของกริดชั้นนอกได้เอง"
+    ],
+    "source": "https://www.w3.org/TR/css-grid-2/#grid-placement-slot"
+  }
+]

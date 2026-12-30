@@ -1,0 +1,376 @@
+[
+  {
+    "id": "three-columns",
+    "en": [
+      "Count in three columns",
+      "Start with a single element, one property and the rules that actually match it. In the demo, look at the top border of A. A rule for the border color cannot settle the width. A shorthand such as `border` can, because it also supplies a width. Expand the shorthand in the inspector to find which declarations compete.",
+      "Write the selector’s specificity as three numbers, reading from left to right. A match for `:where(div)` has weight `0-0-0`. A class such as `.sample` has `0-1-0`. The middle column decides, so the class sets the width on A. B also matches `:is(#b, aside)`, whose ID supplies `1-0-0`. The first column wins before the browser compares the number of classes. You can predict the two widths without reading any color or padding values."
+    ],
+    "tw": [
+      "用三欄計算權重",
+      "先鎖定一個元素、一個屬性，以及確實符合它的規則。以示範中 A 的上框線為例，框線顏色的規則不會決定寬度。`border` 這類簡寫也指定了寬度，會參與競爭。可以在檢查器裡展開簡寫，看哪些宣告在決定同一件事。",
+      "把選擇器的權重寫成三個數字，從左往右比。`:where(div)` 的權重是 `0-0-0`，`.sample` 這類類別選擇器則是 `0-1-0`。第二欄就能分出高下，A 的框線寬度由類別決定。B 還符合 `:is(#b, aside)`，裡面的 ID 帶來 `1-0-0`。在第一欄就有結果，瀏覽器無須再比較類別數量。即使不看顏色和內距，也能預測兩邊的框線寬度。"
+    ],
+    "cn": [
+      "用三列计算权重",
+      "先锁定一个元素、一个属性和实际匹配它的规则。以示例中 A 的上边框为例，设置边框颜色的规则无法决定宽度。`border` 这样的简写也给出了宽度，会参与竞争。可以在检查器中展开简写，找到影响同一属性的声明。",
+      "把选择器的权重写成三个数字，从左往右比。`:where(div)` 的权重是 `0-0-0`，`.sample` 这样的类选择器则是 `0-1-0`。第二列就能分出高低，A 的边框宽度由类决定。B 还匹配 `:is(#b, aside)`，里面的 ID 带来 `1-0-0`。第一列已有结果，浏览器无须再比较类的数量。即使不看颜色和内边距，也能预测两边的边框宽度。"
+    ],
+    "ja": [
+      "3 列に分けて数える",
+      "まず一つの要素とプロパティを選び、実際に一致する規則を探します。例の A の上辺を見てみましょう。境界線の色を決める規則は線幅には関わりません。`border` のような一括指定は線幅も含むため、比較に加わります。インスペクターで一括指定を開くと、競合する宣言が分かります。",
+      "詳細度を三つの数字に分け、左から比べます。`:where(div)` は `0-0-0`、`.sample` のようなクラスは `0-1-0` です。中央の列で差がつくため、A の線幅はクラスが決めます。B は `:is(#b, aside)` にも一致し、中の ID によって `1-0-0` になります。最初の列で決まるため、クラスの数を比べる必要はありません。色やパディングの値を見なくても両方の線幅を予測できます。"
+    ],
+    "ko": [
+      "세 열로 나눠 세기",
+      "요소 하나와 속성 하나를 정하고 실제로 일치하는 규칙을 찾습니다. 예제에서 A의 위쪽 테두리를 보세요. 테두리 색상만 지정하는 규칙은 두께에 관여하지 않습니다. `border` 같은 단축 속성은 두께도 지정하므로 경쟁에 참여합니다. 검사기에서 단축 속성을 펼쳐 어떤 선언들이 같은 속성을 정하는지 확인하세요.",
+      "명시도를 숫자 세 개로 적고 왼쪽부터 비교하세요. `:where(div)`는 `0-0-0`이고 `.sample` 같은 클래스는 `0-1-0`입니다. 가운데 열에서 승부가 나므로 A의 테두리 두께는 클래스가 정합니다. B는 `:is(#b, aside)`에도 일치하며 여기에 있는 ID는 `1-0-0`을 부여합니다. 첫 열에서 이미 결정되므로 브라우저가 클래스 수를 비교할 필요가 없습니다. 색이나 패딩을 보지 않고도 두 테두리의 두께를 예상할 수 있습니다."
+    ],
+    "th": [
+      "นับแยกเป็นสามคอลัมน์",
+      "เริ่มจากองค์ประกอบเดียว พร็อพเพอร์ตีเดียว และกฎที่ตรงกับองค์ประกอบนั้นจริง ๆ ลองดูเส้นขอบบนของ A ในตัวอย่าง กฎที่กำหนดสีเส้นขอบอย่างเดียวไม่มีส่วนตัดสินความหนา ส่วนพร็อพเพอร์ตีแบบย่ออย่าง `border` กำหนดความหนาด้วย จึงต้องนำมาเปรียบเทียบ ขยายพร็อพเพอร์ตีแบบย่อในเครื่องมือตรวจสอบเพื่อหาการประกาศที่แข่งขันกัน",
+      "เขียนความเจาะจงของซีเล็กเตอร์เป็นตัวเลขสามตัวแล้วเทียบจากซ้ายไปขวา `:where(div)` มีน้ำหนัก `0-0-0` ส่วนคลาสอย่าง `.sample` มีน้ำหนัก `0-1-0` คอลัมน์กลางเป็นตัวตัดสิน คลาสจึงกำหนดความหนาของเส้นขอบ A สำหรับ B ยังมีกฎ `:is(#b, aside)` ที่ตรงด้วย ID ในนั้นให้น้ำหนัก `1-0-0` จึงตัดสินได้ตั้งแต่คอลัมน์แรกโดยไม่ต้องเทียบจำนวนคลาส เราจึงคาดความหนาของเส้นขอบทั้งสองได้โดยไม่ต้องดูค่าสีหรือระยะขอบด้านใน"
+    ]
+  },
+  {
+    "id": "count-selectors",
+    "keys": [
+      "#menu",
+      ".link[href]:hover",
+      "nav > .link::before",
+      ".panel *"
+    ],
+    "en": [
+      "Which marks add weight?",
+      "An ID selector increments the first column. An attribute selector such as `[id=\"menu\"]` still checks an ID value, yet it increments the middle column. The spelling of the selector determines the count.",
+      "A class, an attribute selector and an ordinary pseudo-class each contribute one to the middle column. This selector needs all three to match one element. Its weight is `0-3-0`.",
+      "A type selector and a pseudo-element each contribute one to the last column. The class adds one to the middle, so this weighs `0-1-2`. The child combinator limits which nodes can match without adding weight.",
+      "The universal selector and the descendant combinator add nothing. The only contribution here is the class, giving `0-1-0`. Even eleven classes in this column cannot overtake a single ID in the first."
+    ],
+    "tw": [
+      "哪些符號會增加權重？",
+      "ID 選擇器讓第一欄加一。`[id=\"menu\"]` 這種屬性選擇器雖然也檢查 ID 值，增加的卻是第二欄。計算方式取決於選擇器的寫法。",
+      "類別、屬性選擇器和一般偽類別各讓第二欄加一。這裡三個條件都要在同一元素上成立，權重為 `0-3-0`。",
+      "型別選擇器和偽元素各讓最後一欄加一。類別讓第二欄加一，合計 `0-1-2`。子代組合器限制了符合條件的節點，不會增加權重。",
+      "通用選擇器和後代組合器都不計分。這裡只有類別貢獻 `0-1-0`。第二欄就算有十一個類別，仍比不上第一欄的一個 ID。"
+    ],
+    "cn": [
+      "哪些符号会增加权重？",
+      "ID 选择器让第一列加一。`[id=\"menu\"]` 这样的属性选择器虽然也检查 ID 值，增加的却是第二列。计算方式取决于选择器的写法。",
+      "类、属性选择器和普通伪类各让第二列加一。这里三个条件都要在同一元素上成立，权重为 `0-3-0`。",
+      "类型选择器和伪元素各让最后一列加一。类让第二列加一，合计 `0-1-2`。子组合器限制了能匹配的节点，不增加权重。",
+      "通配选择器和后代组合器都不计分。这里只有类贡献 `0-1-0`。第二列即使有十一个类，仍然比不上第一列的一个 ID。"
+    ],
+    "ja": [
+      "重みが加わる記号",
+      "ID セレクターは左の列に 1 を加えます。`[id=\"menu\"]` という属性セレクターも ID の値を調べますが、加算するのは中央の列です。セレクターの書き方で決まります。",
+      "クラス、属性セレクター、通常の擬似クラスはそれぞれ中央の列に 1 を加えます。ここでは三つの条件が同じ要素に必要なので `0-3-0` です。",
+      "型セレクターと擬似要素はそれぞれ右の列に 1 を加えます。クラスが中央に 1 を加えて `0-1-2` です。子結合子は一致するノードを限定しますが、重みは増やしません。",
+      "全称セレクターと子孫結合子の加算はゼロです。クラスだけが残り `0-1-0` です。中央の列にクラスが 11 個あっても、左の列の ID 一つには勝てません。"
+    ],
+    "ko": [
+      "가중치를 더하는 기호",
+      "ID 선택자는 첫 열에 1을 더합니다. `[id=\"menu\"]` 같은 속성 선택자도 ID 값을 확인하지만 가운데 열에 1을 더합니다. 선택자를 어떻게 적었는지에 따라 달라집니다.",
+      "클래스, 속성 선택자, 일반 의사 클래스가 각각 가운데 열에 1씩 더합니다. 세 조건이 한 요소에 모두 일치해야 하며 명시도는 `0-3-0`입니다.",
+      "유형 선택자와 의사 요소는 각각 마지막 열에 1을 더합니다. 클래스가 가운데 열에 1을 더해 `0-1-2`입니다. 자식 결합자는 일치할 수 있는 노드를 제한하되 가중치는 더하지 않습니다.",
+      "전체 선택자와 자손 결합자는 점수가 없습니다. 클래스만 남아 `0-1-0`입니다. 가운데 열에 클래스가 열한 개 있어도 첫 열의 ID 한 개를 이기지 못합니다."
+    ],
+    "th": [
+      "เครื่องหมายไหนเพิ่มน้ำหนัก",
+      "ซีเล็กเตอร์ ID เพิ่มหนึ่งในคอลัมน์แรก แม้ซีเล็กเตอร์แอตทริบิวต์อย่าง `[id=\"menu\"]` จะตรวจค่า ID เหมือนกัน แต่จะเพิ่มในคอลัมน์กลาง รูปแบบที่ใช้เขียนซีเล็กเตอร์จึงมีผลต่อการนับ",
+      "คลาส ซีเล็กเตอร์แอตทริบิวต์ และคลาสเทียมทั่วไปเพิ่มอย่างละหนึ่งในคอลัมน์กลาง ทั้งสามเงื่อนไขต้องตรงกับองค์ประกอบเดียวกัน จึงมีน้ำหนัก `0-3-0`",
+      "ซีเล็กเตอร์ชนิดและองค์ประกอบเทียมเพิ่มอย่างละหนึ่งในคอลัมน์สุดท้าย ส่วนคลาสเพิ่มหนึ่งในคอลัมน์กลาง รวมเป็น `0-1-2` ตัวเชื่อมแบบลูกจำกัดโหนดที่จะตรงโดยไม่เพิ่มน้ำหนัก",
+      "ซีเล็กเตอร์สากลและตัวเชื่อมแบบลูกหลานไม่นับคะแนน จึงเหลือแค่คลาสที่ให้น้ำหนัก `0-1-0` แม้จะมีสิบเอ็ดคลาสในคอลัมน์กลางก็ยังแพ้ ID เดียวในคอลัมน์แรก"
+    ],
+    "source": "https://www.w3.org/TR/selectors-4/#specificity-rules"
+  },
+  {
+    "id": "matching-branches",
+    "en": [
+      "A comma and a function behave differently",
+      "This notice has two classes and no ID. In the first rule, only the `.notice` branch matches. Treat the ordinary comma list as separate selectors sharing the same declarations. The best match for this element in that list has weight `0-1-0`. The second rule has `0-2-0`, so the notice is purple.",
+      "Now replace the first selector list with `:is(.notice, #banner)`. The notice turns teal even on a page where no element has the ID `banner`. The class still provides the match. The function takes the maximum weight of the whole argument list, giving that match `1-0-0`. This is worth checking whenever you shorten a repeated selector. The set of elements can stay the same while their final styles change."
+    ],
+    "tw": [
+      "逗號清單與函式的差異",
+      "這則通知有兩個類別，沒有 ID。第一條規則只有 `.notice` 這一支符合。一般的逗號清單可以看成多個選擇器共用一組宣告。對這個元素來說，清單中符合的最高權重是 `0-1-0`。第二條規則的權重是 `0-2-0`，所以通知呈現紫色。",
+      "接著把第一條規則的選擇器改成 `:is(.notice, #banner)`。即使頁面上沒有任何元素的 ID 叫 `banner`，通知仍會變成藍綠色。符合條件的依舊是類別，但函式會取整份參數清單裡最高的權重，得到 `1-0-0`。想縮短重複的選擇器時，值得先做這個測試。選到的元素相同，最後的樣式卻可能改變。"
+    ],
+    "cn": [
+      "逗号列表和函数的区别",
+      "这条通知有两个类，没有 ID。第一条规则中只有 `.notice` 这一支匹配。普通的逗号列表可以看作多个选择器共用一组声明。对于这个元素，列表里匹配的最高权重是 `0-1-0`。第二条规则的权重为 `0-2-0`，所以通知呈现紫色。",
+      "现在把第一条规则的选择器换成 `:is(.notice, #banner)`。即使页面上没有任何元素的 ID 叫 `banner`，通知也会变为蓝绿色。匹配的仍然是类，但函数会取整份参数列表中最高的权重，得到 `1-0-0`。简化重复的选择器时，值得先做这个测试。匹配的元素相同，最终样式却可能发生变化。"
+    ],
+    "ja": [
+      "カンマ区切りと関数の違い",
+      "この通知にはクラスが二つあり、ID はありません。最初の規則で一致するのは `.notice` だけです。通常のカンマ区切りは、別々のセレクターが宣言を共有していると考えます。この要素に一致する中で最も高い詳細度は `0-1-0` です。次の規則は `0-2-0` なので通知は紫色になります。",
+      "最初のセレクターを `:is(.notice, #banner)` に書き換えてみましょう。ページ上に `banner` という ID がなくても通知は青緑色になります。一致したのは同じクラスですが、関数は引数全体の最大の詳細度を取るので `1-0-0` です。繰り返しを短く書き直すときはこの点を確認します。選ばれる要素が同じでも、最終的なスタイルが変わることがあります。"
+    ],
+    "ko": [
+      "쉼표 목록과 함수의 차이",
+      "이 알림에는 클래스가 두 개 있으며 ID는 없습니다. 첫 규칙에서는 `.notice`만 일치합니다. 일반 쉼표 목록은 여러 선택자가 한 묶음의 선언을 공유한다고 보면 됩니다. 이 요소에 일치한 것 중 가장 높은 명시도는 `0-1-0`입니다. 두 번째 규칙이 `0-2-0`이므로 알림은 보라색입니다.",
+      "첫 선택자를 `:is(.notice, #banner)`로 바꿔 보세요. 페이지 어디에도 `banner`라는 ID가 없어도 알림은 청록색으로 바뀝니다. 일치한 것은 여전히 클래스이지만 함수는 전체 인수에서 명시도가 가장 높은 것을 취해 `1-0-0`을 얻습니다. 반복되는 선택자를 줄여 쓸 때 확인할 만한 부분입니다. 선택하는 요소가 같아도 최종 스타일은 달라질 수 있습니다."
+    ],
+    "th": [
+      "รายการที่คั่นด้วยจุลภาคกับฟังก์ชันต่างกันอย่างไร",
+      "ข้อความแจ้งเตือนนี้มีสองคลาสและไม่มี ID กฎแรกจึงตรงเฉพาะส่วน `.notice` มองรายการที่คั่นด้วยจุลภาคตามปกติเป็นซีเล็กเตอร์แยกกันที่ใช้การประกาศชุดเดียวกัน น้ำหนักสูงสุดในบรรดาซีเล็กเตอร์ที่ตรงกับองค์ประกอบนี้คือ `0-1-0` กฎที่สองมีน้ำหนัก `0-2-0` ข้อความจึงเป็นสีม่วง",
+      "ลองเปลี่ยนรายการในกฎแรกเป็น `:is(.notice, #banner)` ข้อความจะเปลี่ยนเป็นสีเขียวอมฟ้าแม้ในหน้าที่ไม่มีองค์ประกอบใดใช้ ID `banner` ตัวที่ตรงยังเป็นคลาสเดิม แต่ฟังก์ชันเลือกน้ำหนักสูงสุดจากอาร์กิวเมนต์ทั้งหมด จึงได้ `1-0-0` ควรตรวจเรื่องนี้ทุกครั้งที่ย่อซีเล็กเตอร์ซ้ำ ๆ เพราะแม้จะเลือกองค์ประกอบชุดเดิม สไตล์สุดท้ายก็อาจเปลี่ยนได้"
+    ],
+    "css": ".notice, #banner { color: teal; }\n.notice.fresh { color: purple; }",
+    "html": "<p class=\"notice fresh\">Saved</p>",
+    "source": "https://www.w3.org/TR/selectors-4/#matches"
+  },
+  {
+    "id": "defaults",
+    "en": [
+      "Use context without raising the cost of an override",
+      "A documentation theme may need a default underline only on links inside an article. Start with `:where(article) a`. The context still restricts matching, but only the type selector `a` counts. A single class on a navigation link inside that article can override the underline within the same layer, even if you load the theme later.",
+      "Move the final `a` inside `:where()` and the entire selector becomes weightless. This is useful for a reset that should give way to an ordinary type selector. Keep any condition that should win a tie outside. For instance, `:where(article) a:focus-visible` retains one pseudo-class and one type. When you change a link treatment, check that keyboard focus and the link itself remain recognizable."
+    ],
+    "tw": [
+      "保留範圍，讓預設樣式容易覆寫",
+      "文件佈景可能只想替文章裡的連結加上預設底線。可以從 `:where(article) a` 開始。祖先條件仍然限制範圍，計算權重時只有型別選擇器 `a` 會計入。同一層裡，即使佈景比較晚載入，文章內的導覽連結也能用一個類別覆寫底線。",
+      "把最後的 `a` 也放進 `:where()`，整個選擇器的權重就變成零，適合要讓位給一般型別選擇器的重設樣式。希望比較時仍有效的條件可以留在外面。例如 `:where(article) a:focus-visible` 保留一個偽類別和一個型別。調整連結外觀後，確認讀者仍能認出連結，也看得見鍵盤焦點。"
+    ],
+    "cn": [
+      "保留范围，让默认样式易于覆盖",
+      "文档主题可能只想给文章里的链接加上默认下划线。可以从 `:where(article) a` 开始。祖先条件仍然限制匹配范围，计算权重时只有类型选择器 `a` 会计入。在同一层里，即使主题加载得更晚，文章内的导航链接也能用一个类覆盖下划线。",
+      "把最后的 `a` 也放进 `:where()`，整个选择器的权重就变成零，适合需要让位给普通类型选择器的重置样式。希望比较时仍然有效的条件可以留在外面。例如 `:where(article) a:focus-visible` 保留一个伪类和一个类型。调整链接外观后，确认读者仍能认出链接，也能看清键盘焦点。"
+    ],
+    "ja": [
+      "範囲を絞りつつ既定のスタイルを上書きしやすくする",
+      "ドキュメントのテーマで、記事内のリンクだけに既定の下線を付けたいとします。`:where(article) a` なら祖先の条件で範囲を限定しながら、詳細度には型セレクター `a` だけが加わります。同じレイヤーなら、テーマを後で読み込んでも記事内のナビゲーションリンクはクラス一つで下線を変更できます。",
+      "最後の `a` も `:where()` の中に入れると、全体の詳細度がゼロになります。通常の型セレクターに譲りたいリセットに便利です。比較に使いたい条件は外に残します。例えば `:where(article) a:focus-visible` には擬似クラス一つと型一つが残ります。変更後もリンクとキーボードフォーカスの両方を識別できることを確かめてください。"
+    ],
+    "ko": [
+      "범위를 제한하면서 기본값을 쉽게 덮어쓰기",
+      "문서 테마에서 본문 안의 링크에만 기본 밑줄을 넣고 싶다면 `:where(article) a`로 시작해 보세요. 조상 조건은 범위를 제한하지만 명시도에는 유형 선택자 `a`만 들어갑니다. 같은 레이어라면 테마를 나중에 불러와도 본문 안의 탐색 링크는 클래스 하나로 밑줄을 바꿀 수 있습니다.",
+      "끝의 `a`도 `:where()` 안에 넣으면 전체 명시도가 0이 됩니다. 일반 유형 선택자에 우선권을 넘기려는 초기화 규칙에 알맞습니다. 비교에 남겨 둘 조건은 바깥에 적으세요. 예를 들어 `:where(article) a:focus-visible`에는 의사 클래스 하나와 유형 하나가 남습니다. 링크를 바꾼 뒤에도 링크 자체와 키보드 포커스를 모두 식별할 수 있는지 확인하세요."
+    ],
+    "th": [
+      "จำกัดบริบทโดยให้เขียนทับค่าเริ่มต้นได้ง่าย",
+      "ธีมเอกสารอาจต้องการขีดเส้นใต้เฉพาะลิงก์ในบทความ ลองเริ่มด้วย `:where(article) a` เงื่อนไขขององค์ประกอบบรรพบุรุษยังจำกัดขอบเขต แต่มีเพียงซีเล็กเตอร์ชนิด `a` ที่เพิ่มน้ำหนัก ในเลเยอร์เดียวกัน ลิงก์นำทางในบทความจึงเปลี่ยนรูปแบบเส้นใต้ได้ด้วยคลาสเดียวแม้โหลดธีมทีหลัง",
+      "ย้าย `a` ตัวท้ายเข้าไปใน `:where()` ด้วย น้ำหนักของซีเล็กเตอร์ทั้งหมดจะเป็นศูนย์ เหมาะกับกฎรีเซ็ตที่ต้องการให้ซีเล็กเตอร์ชนิดธรรมดาเขียนทับได้ วางเงื่อนไขที่ยังต้องการให้นับไว้นอกฟังก์ชัน เช่น `:where(article) a:focus-visible` ยังมีน้ำหนักของคลาสเทียมหนึ่งตัวและชนิดหนึ่งตัว เมื่อเปลี่ยนรูปแบบลิงก์แล้ว ให้ตรวจว่ายังแยกลิงก์ออกจากข้อความและเห็นตำแหน่งโฟกัสคีย์บอร์ดได้"
+    ],
+    "css": ".chapter-link { text-decoration-style: double; }\n:where(article) a { text-decoration: underline; }",
+    "source": "https://www.w3.org/TR/selectors-4/#zero-matches"
+  },
+  {
+    "id": "functional-arguments",
+    "keys": [
+      ".notice:not(#archived, .draft)",
+      ".notice:has(> a, > #more)",
+      ":nth-child(2 of li, #featured)"
+    ],
+    "en": [
+      "Count the weight of a condition",
+      "The notice must have neither the ID nor the class in the parentheses. A matching element cannot itself match either exclusion. The ID still gives the function `1-0-0`, and the class before it brings the total to `1-1-0`.",
+      "The rule matches a notice containing a direct child link or a direct child with ID `more`. A plain link is enough to trigger the rule. The ID branch sets the weight even in that case, so the total is `1-1-0`.",
+      "Count the pseudo-class itself, then add the strongest selector after `of`. Here the result is `1-1-0`. Only list items and elements with ID `featured` take part in the count. To style the second child only if it is a list item, write `li:nth-child(2)` instead. That changes both the test and the weight."
+    ],
+    "tw": [
+      "條件本身怎麼計算？",
+      "這則通知既不能有括號裡的 ID，也不能有裡面的類別。符合整條規則的元素一定不符合那兩個排除條件。ID 仍然讓函式得到 `1-0-0`，加上前面的類別，合計 `1-1-0`。",
+      "通知只要有直屬的連結子元素，或是某個直屬子元素的 ID 為 `more`，就符合規則。即使只有普通連結，權重仍由 ID 那一支決定，合計 `1-1-0`。",
+      "先算偽類別本身，再加上 `of` 後方最高的權重。這裡得到 `1-1-0`。計數時只看清單項目和 ID 為 `featured` 的元素。如果想先找第二個子元素，確認它是清單項目才套樣式，請寫 `li:nth-child(2)`。判斷條件和權重都會改變。"
+    ],
+    "cn": [
+      "条件本身怎么算？",
+      "这条通知既不能有括号里的 ID，也不能有里面的类。匹配整条规则的元素一定不匹配这两个排除条件。ID 仍然让函数获得 `1-0-0`，加上前面的类，总计 `1-1-0`。",
+      "通知只要有直接子元素是链接，或某个直接子元素的 ID 是 `more`，就匹配规则。即使只有普通链接，权重仍由 ID 那一支决定，总计 `1-1-0`。",
+      "先算伪类本身，再加上 `of` 后面最高的权重。这里得到 `1-1-0`。计数时只考虑列表项和 ID 为 `featured` 的元素。如果想先找第二个子元素，再确认它是列表项才应用样式，请写 `li:nth-child(2)`。判断条件和权重都会改变。"
+    ],
+    "ja": [
+      "条件の重みを数える",
+      "この通知には括弧内の ID もクラスもあってはいけません。規則に一致する要素は除外条件のどちらにも一致しません。それでも ID により関数は `1-0-0` となり、前のクラスを合わせて `1-1-0` です。",
+      "直下にリンクか ID が `more` の要素がある通知に一致します。普通のリンクだけでも規則は適用されます。その場合も ID の枝が重みを決めるので、合計は `1-1-0` です。",
+      "擬似クラス自体に `of` の後で最も高い詳細度を加えます。ここでは `1-1-0` です。順番を数える対象はリスト項目と ID が `featured` の要素だけです。先に 2 番目の子を選び、それがリスト項目のときだけスタイルを付けるなら `li:nth-child(2)` と書きます。条件も詳細度も変わります。"
+    ],
+    "ko": [
+      "조건 자체의 가중치 계산하기",
+      "알림에 괄호 안의 ID나 클래스가 없어야 합니다. 이 규칙에 일치하는 요소는 두 제외 조건 중 어느 것에도 일치하지 않습니다. 그래도 ID로 인해 함수는 `1-0-0`이 되고 앞의 클래스까지 합치면 `1-1-0`입니다.",
+      "알림의 바로 아래에 링크가 있거나 ID가 `more`인 자식이 있으면 일치합니다. 평범한 링크 하나만 있어도 규칙이 적용됩니다. 이때도 ID 쪽이 가중치를 정하므로 합계는 `1-1-0`입니다.",
+      "의사 클래스 자체에 `of` 뒤의 선택자 중 가장 높은 명시도를 더합니다. 여기서는 `1-1-0`입니다. 목록 항목과 ID가 `featured`인 요소만 순서에 포함합니다. 먼저 두 번째 자식을 고르고 목록 항목일 때만 스타일을 주려면 `li:nth-child(2)`로 씁니다. 조건과 명시도가 모두 바뀝니다."
+    ],
+    "th": [
+      "นับน้ำหนักของเงื่อนไข",
+      "ข้อความแจ้งเตือนต้องไม่มีทั้ง ID และคลาสในวงเล็บ องค์ประกอบที่ตรงกับกฎจึงไม่ตรงกับเงื่อนไขที่ตัดออกทั้งสองข้อ แต่ ID ยังให้น้ำหนักฟังก์ชัน `1-0-0` เมื่อรวมคลาสด้านหน้าจะได้ `1-1-0`",
+      "กฎนี้ตรงกับข้อความแจ้งเตือนที่มีลูกโดยตรงเป็นลิงก์หรือมีลูกโดยตรงที่ใช้ ID `more` เพียงมีลิงก์ปกติก็ตรงแล้ว แต่แม้ในกรณีนั้นสาขา ID ยังเป็นตัวกำหนดน้ำหนัก รวมเป็น `1-1-0`",
+      "นับคลาสเทียมเองแล้วบวกน้ำหนักสูงสุดของซีเล็กเตอร์หลัง `of` ผลลัพธ์คือ `1-1-0` การนับลำดับจะรวมเฉพาะรายการและองค์ประกอบที่มี ID `featured` หากต้องการเลือกลูกตัวที่สองก่อนแล้วจัดสไตล์เฉพาะเมื่อลูกนั้นเป็นรายการ ให้เขียน `li:nth-child(2)` ทั้งเงื่อนไขและน้ำหนักจะเปลี่ยนไป"
+    ]
+  },
+  {
+    "id": "nested-parent",
+    "en": [
+      "Nesting can bring an ID along",
+      "Consider a link inside `<p class=\"notice fresh\">`. Its parent has no ID. In a native nested rule, `&` gets the specificity of the strongest selector in the parent list. The nested link rule therefore has `1-0-1`. The later selector has `0-2-1`. Open the link’s computed color and you should see teal.",
+      "If the two sections need different override behavior, split the parent rules. A flat list `.notice > a, #banner > a` lets this particular link match the first branch on its own. It now weighs `0-1-1` and the purple rule wins. This is a good regression test when converting a stylesheet to native nesting."
+    ],
+    "tw": [
+      "巢狀選擇器也會帶進 ID",
+      "想像一個連結放在 `<p class=\"notice fresh\">` 裡。它的父元素沒有 ID。在原生巢狀規則中，`&` 會取得父層清單裡最高的權重，因此巢狀的連結規則為 `1-0-1`。後面的選擇器是 `0-2-1`。查看連結的計算色彩，應該是藍綠色。",
+      "如果這兩個區域希望用不同方式覆寫，就把父層規則拆開。改寫成一般清單 `.notice > a, #banner > a` 後，這個連結只符合第一支，權重成為 `0-1-1`，紫色規則就會勝出。把樣式表改成原生巢狀寫法時，可以用這個情境檢查結果是否改變。"
+    ],
+    "cn": [
+      "嵌套选择器也会带入 ID",
+      "假设一个链接放在 `<p class=\"notice fresh\">` 里。它的父元素没有 ID。在原生嵌套规则中，`&` 取父层列表里最高的权重，因此嵌套的链接规则为 `1-0-1`。后面的选择器是 `0-2-1`。查看链接的计算颜色，应该是蓝绿色。",
+      "如果两个区域需要不同的覆盖方式，就把父层规则拆开。改写成普通列表 `.notice > a, #banner > a` 后，这个链接只匹配第一支，权重变成 `0-1-1`，紫色规则就会胜出。把样式表改成原生嵌套写法时，可以用这个场景检查结果有没有变化。"
+    ],
+    "ja": [
+      "ネストで ID の重みを引き継ぐ場合",
+      "`<p class=\"notice fresh\">` の中にあるリンクを考えます。親に ID はありません。ネイティブなネストでは `&` が親のリストで最も高い詳細度を取ります。ネストしたリンクの規則は `1-0-1`、後のセレクターは `0-2-1` です。リンクの色の計算値を調べると青緑色になるはずです。",
+      "二つの場所で上書きの仕方を変えたいなら、親の規則を分けます。通常のリスト `.notice > a, #banner > a` にすると、このリンクは最初の枝だけに一致します。詳細度が `0-1-1` になり、紫色の規則が勝ちます。スタイルシートをネイティブなネストに移すときに試しておきたい例です。"
+    ],
+    "ko": [
+      "중첩할 때 따라오는 ID 가중치",
+      "`<p class=\"notice fresh\">` 안의 링크를 생각해 보세요. 부모에 ID가 없습니다. 네이티브 중첩 규칙에서 `&`는 부모 목록에서 가장 높은 명시도를 취합니다. 따라서 중첩된 링크 규칙은 `1-0-1`이고 뒤의 선택자는 `0-2-1`입니다. 링크의 계산된 색을 보면 청록색이 나옵니다.",
+      "두 영역에서 서로 다른 방식으로 덮어써야 한다면 부모 규칙을 나누세요. 일반 목록인 `.notice > a, #banner > a`로 바꾸면 이 링크는 첫 번째 선택자에만 일치합니다. 명시도가 `0-1-1`로 바뀌어 보라색 규칙이 이깁니다. 스타일시트를 네이티브 중첩으로 옮길 때 회귀 테스트로 쓰기 좋습니다."
+    ],
+    "th": [
+      "น้ำหนักของ ID ที่ติดมากับกฎซ้อน",
+      "ลองพิจารณาลิงก์ใน `<p class=\"notice fresh\">` องค์ประกอบแม่ไม่มี ID แต่เมื่อใช้กฎซ้อนของ CSS ตัว `&` จะใช้น้ำหนักสูงสุดจากรายการซีเล็กเตอร์ของกฎแม่ กฎลิงก์ที่ซ้อนอยู่จึงมีน้ำหนัก `1-0-1` ส่วนซีเล็กเตอร์ที่เขียนทีหลังมีน้ำหนัก `0-2-1` เมื่อตรวจสีที่คำนวณได้ของลิงก์จะเห็นสีเขียวอมฟ้า",
+      "หากสองส่วนต้องให้เขียนทับได้ต่างกัน ให้แยกกฎแม่ออกจากกัน เมื่อเขียนเป็นรายการปกติ `.notice > a, #banner > a` ลิงก์นี้จะตรงกับซีเล็กเตอร์แรกเพียงตัวเดียว น้ำหนักจึงเป็น `0-1-1` และกฎสีม่วงชนะ ใช้กรณีนี้ทดสอบผลข้างเคียงเมื่อปรับสไตล์ชีตไปใช้การซ้อนกฎของ CSS ได้"
+    ],
+    "css": ".notice, #banner {\n  & > a { color: teal; }\n}\n.notice.fresh > a { color: purple; }",
+    "html": "<p class=\"notice fresh\"><a href=\"#entry\">Open</a></p>",
+    "source": "https://www.w3.org/TR/css-nesting-1/#nest-selector"
+  },
+  {
+    "id": "generated-selector",
+    "en": [
+      "Read a generated selector in the inspector",
+      "Look for the selector that Master CSS actually generated. In `b(8)` the parentheses are part of the class name. Escaping them in the stylesheet keeps the whole name inside one class selector, so the weight is `0-1-0`. The number controls the border width. Changing `b(2)` to `b(8)` leaves the weight alone.",
+      "Compare that with `b(8):hover`. The generated selector contains one escaped class name followed by a real `:hover` pseudo-class. It weighs `0-2-0` while the pointer is over the element. Force the hover state in the inspector to check the match. Even this extra condition cannot beat B’s ID in the same layer. To give the class control of B as well, reduce the weight of the default rule."
+    ],
+    "tw": [
+      "在檢查器讀懂產生的選擇器",
+      "找出 Master CSS 實際產生的選擇器。`b(8)` 的括號屬於類別名稱。在樣式表裡把括號跳脫，整個名稱仍是一個類別選擇器，權重為 `0-1-0`。數字控制框線寬度，從 `b(2)` 改成 `b(8)`，權重不變。",
+      "再看 `b(8):hover`。產生的選擇器先是一個經過跳脫的類別名稱，後面才是真正的 `:hover` 偽類別。指標移到元素上時，符合的權重是 `0-2-0`。可以在檢查器裡強制啟用滑入狀態來確認。即使多了這個條件，同一層裡仍然比不上 B 的 ID。如果希望 B 也受類別控制，可以降低預設規則的權重。"
+    ],
+    "cn": [
+      "在检查器中读懂生成的选择器",
+      "找到 Master CSS 实际生成的选择器。`b(8)` 的括号属于类名。在样式表中转义括号，整个名称仍然是一个类选择器，权重为 `0-1-0`。数字控制边框宽度，从 `b(2)` 改成 `b(8)`，权重不变。",
+      "再看 `b(8):hover`。生成的选择器先是一个经过转义的类名，后面才是真正的 `:hover` 伪类。指针悬停在元素上时，匹配的权重是 `0-2-0`。可以在检查器中强制启用悬停状态来确认。即使多了这个条件，同一层里仍然比不上 B 的 ID。如果希望 B 也受类控制，可以降低默认规则的权重。"
+    ],
+    "ja": [
+      "生成されたセレクターをインスペクターで読む",
+      "Master CSS が実際に生成したセレクターを探します。`b(8)` の括弧はクラス名の一部です。スタイルシート内でエスケープされるため、名前全体で一つのクラスセレクターとなり、詳細度は `0-1-0` です。数字は線幅を決めます。`b(2)` を `b(8)` に変えても詳細度は変わりません。",
+      "`b(8):hover` と比べてみましょう。生成されたセレクターはエスケープされた一つのクラス名に、本物の `:hover` 擬似クラスが続きます。ポインターが重なっているときの詳細度は `0-2-0` です。インスペクターでホバー状態を強制して一致を確認できます。この条件を加えても同じレイヤーの B の ID には勝てません。B でもクラスを優先したいときは、既定の規則の詳細度を下げます。"
+    ],
+    "ko": [
+      "검사기에서 생성된 선택자 읽기",
+      "Master CSS가 실제로 생성한 선택자를 찾으세요. `b(8)`의 괄호는 클래스 이름의 일부입니다. 스타일시트에서 괄호를 이스케이프하므로 전체 이름이 하나의 클래스 선택자가 되어 명시도는 `0-1-0`입니다. 숫자는 테두리 두께를 정합니다. `b(2)`를 `b(8)`로 바꿔도 명시도는 그대로입니다.",
+      "`b(8):hover`와 비교해 보세요. 생성된 선택자는 이스케이프된 클래스 이름 하나 뒤에 실제 `:hover` 의사 클래스가 따라옵니다. 포인터가 올라가 일치할 때 명시도는 `0-2-0`입니다. 검사기에서 호버 상태를 강제해 확인할 수 있습니다. 조건이 하나 더 있어도 같은 레이어에 있는 B의 ID를 이기지 못합니다. B도 클래스로 제어하려면 기본 규칙의 명시도를 낮추세요."
+    ],
+    "th": [
+      "อ่านซีเล็กเตอร์ที่สร้างขึ้นในเครื่องมือตรวจสอบ",
+      "หาซีเล็กเตอร์ที่ Master CSS สร้างจริง วงเล็บของ `b(8)` เป็นส่วนหนึ่งของชื่อคลาส ในสไตล์ชีตจะมีการใส่อักขระหลีกหน้าวงเล็บ ชื่อทั้งหมดจึงเป็นซีเล็กเตอร์คลาสเดียวที่มีน้ำหนัก `0-1-0` ตัวเลขกำหนดความหนาของเส้นขอบ เปลี่ยนจาก `b(2)` เป็น `b(8)` แล้วน้ำหนักยังเท่าเดิม",
+      "ลองเทียบกับ `b(8):hover` ซีเล็กเตอร์ที่สร้างขึ้นมีชื่อคลาสที่ใส่อักขระหลีกแล้วหนึ่งชื่อ ตามด้วยคลาสเทียม `:hover` จริง เมื่อเลื่อนตัวชี้ไปเหนือองค์ประกอบ น้ำหนักคือ `0-2-0` ลองบังคับสถานะโฮเวอร์ในเครื่องมือตรวจสอบเพื่อดูว่าตรงหรือไม่ ถึงมีเงื่อนไขเพิ่มก็ยังแพ้ ID ของ B ในเลเยอร์เดียวกัน หากต้องการให้คลาสควบคุม B ด้วย ให้ลดน้ำหนักของกฎเริ่มต้น"
+    ],
+    "classes": "b(2) b(8) b(8):hover"
+  },
+  {
+    "id": "layers-before-weight",
+    "en": [
+      "When the lighter selector wins",
+      "The demonstration puts the competing rules into the same `utilities` layer on purpose. Move one of them outside every layer and you change the question. For normal rules in the same author stylesheet, an unlayered declaration takes precedence over a layered one. A named layer declared later also takes precedence over one declared earlier when both declarations are normal.",
+      "Here the paragraph has the ID and the class, but it ends up teal. The layer order settles the result before either selector’s weight can matter. Switching the order of those names in the first line changes the result to purple. Try both directions before adding `!important`. Important declarations follow a different layer order."
+    ],
+    "tw": [
+      "權重比較低也能勝出的情況",
+      "示範刻意把競爭的規則放在同一個 `utilities` 層。只要把其中一條移出所有層，判斷依據就變了。在同一份作者樣式表中，一般宣告以未分層的優先。如果兩條都是一般宣告且都在具名層裡，順序較後的層優先。",
+      "下面的段落同時有 ID 和類別，最後呈現藍綠色。層的順序已經決定結果，還沒輪到比較選擇器的權重。調換第一行兩個層的順序，結果就變成紫色。想加上 `!important` 之前，先試試這兩種順序。重要宣告採用的層順序不同。"
+    ],
+    "cn": [
+      "权重较低也能胜出的情况",
+      "示例特意把竞争的规则放在同一个 `utilities` 层。把其中一条移到所有层之外，判断依据就变了。在同一份作者样式表中，普通声明以未分层的优先。如果两条都是普通声明且都在命名层中，顺序靠后的层优先。",
+      "下面的段落同时有 ID 和类，最后呈现蓝绿色。层的顺序已经决定结果，还没轮到比较选择器的权重。调换第一行两个层的顺序，结果就变为紫色。添加 `!important` 之前，先试试这两种顺序。重要声明采用的层顺序不同。"
+    ],
+    "ja": [
+      "詳細度の低い規則が勝つとき",
+      "デモでは競合する規則を意図的に同じ `utilities` レイヤーに置いています。片方をすべてのレイヤーの外に出すと、判断の基準が変わります。同じ作成者スタイルシートの通常の宣言では、レイヤー外のものがレイヤー内のものより優先されます。両方とも名前付きレイヤー内の通常の宣言なら、後のレイヤーが優先されます。",
+      "以下の段落は ID とクラスの両方を持ちますが、青緑色になります。詳細度を比較する前にレイヤー順で決まるためです。1 行目で名前の順番を入れ替えると紫色に変わります。`!important` を加える前に両方の順番を試してください。重要な宣言ではレイヤーの優先順が変わります。"
+    ],
+    "ko": [
+      "명시도가 낮은 규칙이 이길 때",
+      "예제는 경쟁하는 규칙을 일부러 같은 `utilities` 레이어에 두었습니다. 한 규칙을 모든 레이어 밖으로 옮기면 판단 기준이 달라집니다. 같은 작성자 스타일시트의 일반 선언은 레이어 밖의 선언이 안쪽 선언보다 우선합니다. 둘 다 이름이 있는 레이어 안의 일반 선언이라면 순서가 뒤인 레이어가 우선합니다.",
+      "아래 단락은 ID와 클래스가 모두 있지만 청록색으로 표시됩니다. 명시도를 비교하기 전에 레이어 순서로 결정되기 때문입니다. 첫 줄에서 두 이름의 순서를 바꾸면 보라색으로 바뀝니다. `!important`를 붙이기 전에 두 순서를 모두 시험해 보세요. 중요 선언은 레이어 우선순위가 달라집니다."
+    ],
+    "th": [
+      "เมื่อซีเล็กเตอร์ที่มีน้ำหนักน้อยกว่าชนะ",
+      "ในตัวอย่างเราตั้งใจวางกฎที่แข่งขันกันไว้ในเลเยอร์ `utilities` เดียวกัน ถ้าย้ายกฎหนึ่งออกไปนอกทุกเลเยอร์ เกณฑ์ตัดสินจะเปลี่ยน สำหรับการประกาศปกติในสไตล์ชีตของผู้เขียนเดียวกัน การประกาศนอกเลเยอร์มีลำดับสูงกว่าการประกาศในเลเยอร์ ถ้าทั้งคู่เป็นการประกาศปกติในเลเยอร์ที่มีชื่อ เลเยอร์ที่อยู่ลำดับหลังจะชนะ",
+      "ย่อหน้าด้านล่างมีทั้ง ID และคลาสแต่แสดงเป็นสีเขียวอมฟ้า ลำดับเลเยอร์ตัดสินผลก่อนถึงขั้นเทียบความเจาะจง ลองสลับชื่อในบรรทัดแรก สีจะเปลี่ยนเป็นม่วง ทดลองทั้งสองลำดับก่อนเพิ่ม `!important` เพราะการประกาศสำคัญใช้ลำดับเลเยอร์ต่างออกไป"
+    ],
+    "css": "@layer base, response;\n\n@layer base {\n  #card { color: purple; }\n}\n@layer response {\n  .notice { color: teal; }\n}",
+    "html": "<p id=\"card\" class=\"notice\">Saved</p>",
+    "source": "https://www.w3.org/TR/css-cascade-5/#layer-ordering"
+  },
+  {
+    "id": "inherited-color",
+    "en": [
+      "A parent’s ID cannot win on the child",
+      "Suppose `#pane` sets a purple text color and its child matches `:where(.notice)`. The notice is teal. The two selectors never compete for the same element. The browser resolves the color on the child using its own declarations. An inherited value would supply the color if the child had no winning declaration for that inherited property.",
+      "In the inspector, check whether the stronger rule appears under an inherited section. Disable the teal declaration and watch purple return. Restore the declaration, then try `color: inherit`. The child now explicitly takes the parent’s computed color, which makes the dependency clear even when a component supplies its own defaults elsewhere."
+    ],
+    "tw": [
+      "父元素的 ID 不會在子元素上勝出",
+      "假設 `#pane` 把文字設成紫色，裡面的子元素符合 `:where(.notice)`。通知顯示藍綠色。兩個選擇器分別作用在不同元素上，彼此沒有競爭。瀏覽器先用子元素自己的宣告決定它的顏色。像顏色這樣會繼承的屬性，在子元素上沒有勝出的宣告時，才會由繼承值補上。",
+      "在檢查器找找看，較強的規則是否列在繼承區。停用藍綠色宣告，紫色就回來了。恢復宣告後再試試 `color: inherit`。子元素現在明確採用父元素的計算色彩，即使元件在別處另有預設樣式，也能看出這層關係。"
+    ],
+    "cn": [
+      "父元素的 ID 不会在子元素上胜出",
+      "假设 `#pane` 把文字设成紫色，里面的子元素匹配 `:where(.notice)`。通知显示蓝绿色。两个选择器分别作用于不同元素，彼此没有竞争。浏览器先用子元素自身的声明决定它的颜色。对于颜色这类可继承的属性，如果子元素上没有胜出的声明，就会由继承值补上。",
+      "在检查器中看看权重更高的规则是否列在继承区域。停用蓝绿色声明，紫色就回来了。恢复声明后再试试 `color: inherit`。子元素现在明确采用父元素的计算颜色，即使组件在别处另有默认样式，也能看出这层关系。"
+    ],
+    "ja": [
+      "親の ID は子の詳細度に加わらない",
+      "`#pane` で文字を紫色にし、その子が `:where(.notice)` に一致するとします。通知は青緑色です。二つのセレクターは別々の要素に作用するため競合しません。ブラウザーは子自身の宣言で子の色を決めます。色のように継承するプロパティで、子に勝ち残る宣言がなければ、継承値が使われます。",
+      "インスペクターで、詳細度の高い規則が継承の欄にないか調べます。青緑色の宣言を無効にすると紫色に戻ります。宣言を戻して `color: inherit` に替えてみましょう。親の色の計算値を子で明示的に使うため、別の場所にコンポーネントの既定値があっても依存関係が読み取れます。"
+    ],
+    "ko": [
+      "부모 ID는 자식에서 경쟁하지 않는다",
+      "`#pane`이 글자색을 보라색으로 정하고 그 자식이 `:where(.notice)`에 일치한다고 합시다. 알림은 청록색입니다. 두 선택자는 서로 다른 요소에 적용되므로 경쟁하지 않습니다. 브라우저는 자식 자신의 선언으로 자식의 색을 정합니다. 색처럼 상속하는 속성에 대해 자식에서 이긴 선언이 없으면 상속값을 사용합니다.",
+      "검사기에서 명시도가 높은 규칙이 상속 영역에 있는지 살펴보세요. 청록색 선언을 끄면 보라색이 돌아옵니다. 선언을 복원한 뒤 `color: inherit`로 바꿔 보세요. 자식이 부모의 계산된 색을 명시적으로 사용하므로 다른 곳에 컴포넌트 기본값이 있어도 의존 관계를 알 수 있습니다."
+    ],
+    "th": [
+      "ID ขององค์ประกอบแม่ไม่เข้าแข่งขันบนองค์ประกอบลูก",
+      "สมมติว่า `#pane` กำหนดข้อความสีม่วง และองค์ประกอบลูกตรงกับ `:where(.notice)` ข้อความแจ้งเตือนจะเป็นสีเขียวอมฟ้า ซีเล็กเตอร์ทั้งสองมีผลกับคนละองค์ประกอบจึงไม่ได้แข่งขันกัน เบราว์เซอร์กำหนดสีของลูกจากการประกาศของลูกเอง สำหรับพร็อพเพอร์ตีที่สืบทอดค่าอย่างสี หากลูกไม่มีการประกาศที่ชนะจึงจะใช้ค่าที่สืบทอดมา",
+      "ในเครื่องมือตรวจสอบ ให้ดูว่ากฎที่น้ำหนักสูงกว่าอยู่ในส่วนสืบทอดหรือไม่ ปิดการประกาศสีเขียวอมฟ้าแล้วสีม่วงจะกลับมา เปิดการประกาศอีกครั้งแล้วลองใช้ `color: inherit` คราวนี้ลูกใช้สีที่คำนวณได้ของแม่อย่างชัดเจน ทำให้เห็นความสัมพันธ์แม้คอมโพเนนต์จะมีค่าเริ่มต้นกำหนดไว้ที่อื่น"
+    ],
+    "css": "#pane { color: purple; }\n:where(.notice) { color: teal; }",
+    "html": "<div id=\"pane\"><p class=\"notice\">Saved</p></div>"
+  },
+  {
+    "id": "test-the-rule",
+    "en": [
+      "Test a smaller selector before shipping",
+      "Take the real element and list the states in which it should change. A button might have a default border, a focus style and an invalid state. Check the combinations as well. If the invalid state removes a focus indicator, use separate properties for those jobs so both cues can survive. Increasing specificity would just choose which cue disappears.",
+      "Remove one qualifier in the inspector. Check the intended element and a neighboring component that should stay unchanged. If a selector needs several ancestors only to outrank a library default, consider placing that default in an earlier layer. If those ancestors actually identify the right context, keep them inside `:where()`. Retest the same states and a second instance of the component in another part of the page."
+    ],
+    "tw": [
+      "上線前試著簡化選擇器",
+      "從實際元素出發，列出外觀應該改變的狀態。按鈕可能有預設框線、焦點樣式和無效狀態。也要測試這些狀態同時出現的情況。如果無效狀態讓焦點提示消失，可以把兩個提示交給不同的屬性，讓它們同時保留。提高權重只會決定哪個提示被蓋掉。",
+      "先在檢查器移除一個限定條件。檢查目標元素，也看看旁邊原本不該受影響的元件。如果加好幾層祖先只是為了壓過函式庫的預設樣式，可以考慮把預設樣式移到較早的層。若這些祖先確實能辨認正確範圍，就保留在 `:where()` 裡。最後重測相同狀態，並檢查頁面別處同一元件的另一個實例。"
+    ],
+    "cn": [
+      "上线前试着简化选择器",
+      "从实际元素出发，列出外观应该变化的状态。按钮可能有默认边框、焦点样式和无效状态。还要测试这些状态同时出现的情况。如果无效状态让焦点提示消失，可以把两个提示交给不同的属性，让它们都保留下来。提高权重只会决定哪个提示被盖住。",
+      "先在检查器中去掉一个限定条件。检查目标元素，也看看旁边原本不该受影响的组件。如果加好几层祖先只是为了压过库的默认样式，可以考虑把默认样式放到更早的层。如果这些祖先确实能识别正确范围，就保留在 `:where()` 里。最后重测相同状态，并检查页面其他位置同一组件的另一个实例。"
+    ],
+    "ja": [
+      "公開前にセレクターを簡単にして試す",
+      "実際の要素で、見た目を変えたい状態を列挙します。ボタンには既定の境界線、フォーカス時のスタイル、入力エラーを示す状態があるかもしれません。状態の組み合わせも試します。エラー表示でフォーカスが見えなくなるなら、別々のプロパティを使って両方の目印を残します。詳細度を上げるだけでは、どちらが消えるかを選ぶことになります。",
+      "インスペクターで条件を一つ外し、対象の要素と、変化してはいけない隣のコンポーネントを確認します。祖先をいくつも指定する理由がライブラリーの既定値に勝つためだけなら、既定値を先のレイヤーに移すことを検討します。祖先が範囲を特定するのに必要なら `:where()` に残します。同じ状態と、ページの別の場所にある同じコンポーネントをもう一度確認します。"
+    ],
+    "ko": [
+      "배포 전에 더 단순한 선택자로 시험하기",
+      "실제 요소에서 모양이 바뀌어야 할 상태를 적어 보세요. 버튼에는 기본 테두리, 포커스 스타일, 유효하지 않은 상태가 있을 수 있습니다. 상태가 겹칠 때도 확인하세요. 오류 표시 때문에 포커스가 사라지면 두 표시에 서로 다른 속성을 써서 둘 다 남길 수 있습니다. 명시도를 높이기만 하면 어느 쪽이 사라질지를 정할 뿐입니다.",
+      "검사기에서 한 조건을 빼고 대상 요소와 그대로여야 하는 옆 컴포넌트를 확인하세요. 라이브러리 기본값을 이기기 위해서만 여러 조상을 추가했다면 기본값을 앞쪽 레이어로 옮기는 방법을 고려하세요. 조상이 올바른 범위를 정하는 데 필요하다면 `:where()` 안에 남깁니다. 같은 상태를 다시 확인하고 페이지 다른 곳에서 같은 컴포넌트를 사용한 경우도 시험하세요."
+    ],
+    "th": [
+      "ทดสอบซีเล็กเตอร์ที่สั้นลงก่อนเผยแพร่",
+      "เลือกองค์ประกอบที่ใช้จริงแล้วจดสถานะที่ควรเปลี่ยนรูปลักษณ์ ปุ่มอาจมีเส้นขอบปกติ สไตล์เมื่อโฟกัส และสถานะข้อมูลไม่ถูกต้อง ทดสอบเมื่อหลายสถานะเกิดพร้อมกันด้วย หากสถานะผิดพลาดทำให้ตัวบอกโฟกัสหายไป ให้ใช้พร็อพเพอร์ตีคนละตัวเพื่อเก็บตัวบอกทั้งสองไว้ การเพิ่มความเจาะจงเพียงอย่างเดียวจะแค่เลือกว่าอะไรหายไป",
+      "ลองลบเงื่อนไขหนึ่งในเครื่องมือตรวจสอบ ดูทั้งองค์ประกอบเป้าหมายและคอมโพเนนต์ข้าง ๆ ที่ไม่ควรเปลี่ยน หากเพิ่มบรรพบุรุษหลายชั้นเพียงเพื่อเอาชนะค่าเริ่มต้นของไลบรารี ลองย้ายค่าเริ่มต้นนั้นไปไว้ในเลเยอร์ก่อนหน้า หากต้องใช้บรรพบุรุษเพื่อระบุบริบทจริง ๆ ให้เก็บไว้ใน `:where()` แล้วทดสอบสถานะเดิมและคอมโพเนนต์แบบเดียวกันอีกตัวที่อยู่ส่วนอื่นของหน้า"
+    ]
+  }
+]

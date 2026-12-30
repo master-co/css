@@ -1,0 +1,162 @@
+[
+  {
+    "id": "same-cell",
+    "en": [
+      "Read the cell boundaries first",
+      "The preview has one implicit column. B occupies the second row across the full `200px` width. Moving it to the end changes its position inside that area without changing its row. Give B `box-sizing: border-box` and `width: 60px` so its padding fits inside the measured width. With no margins, centering places its left edge at `70px` and end alignment puts it at `140px` in left-to-right text.",
+      "If a badge stops halfway across the grid, turn on the grid overlay. It may already be at the end of a narrower column. Change its column placement if the target edge belongs to another cell."
+    ],
+    "tw": [
+      "先看儲存格的邊界",
+      "預覽只有一個隱含欄。B 佔第二列，所在區域橫跨完整的 `200px` 寬度。靠終點對齊只會改變它在區域內的位置，所在列不變。替 B 設定 `box-sizing: border-box` 與 `width: 60px`，把內距算在寬度內。在由左至右的文字中，若沒有外距，置中時左緣位於 `70px`，靠終點時位於 `140px`。",
+      "若標籤停在網格中途，請開啟網格輔助線。它可能已經抵達較窄欄位的終點。若想對齊的邊緣屬於另一格，就要改變欄位配置。"
+    ],
+    "cn": [
+      "先看单元格的边界",
+      "预览只有一个隐式列。B 占第二行，所在区域横跨完整的 `200px` 宽度。靠终点对齐只改变它在区域内的位置，所在行不变。给 B 设置 `box-sizing: border-box` 和 `width: 60px`，把内边距算在宽度内。在从左向右的文字中，如果没有外边距，居中时左边缘位于 `70px`，靠终点时位于 `140px`。",
+      "如果标签停在网格中途，请开启网格辅助线。它可能已经到达较窄列的终点。如果想对齐的边缘属于另一个单元格，就要改变列位置。"
+    ],
+    "ja": [
+      "まずセルの境界を見る",
+      "プレビューには暗黙の列が 1 列だけあります。B は 2 行目にあり、領域の幅は全体の `200px` です。終端に寄せると行はそのままで領域内の位置が変わります。B に `box-sizing: border-box` と `width: 60px` を指定し、幅にパディングを含めます。左から右へ読む場合、マージンがなければ左端は中央揃えで `70px`、終端揃えで `140px` に来ます。",
+      "グリッドの途中でラベルが止まるときはオーバーレイを有効にします。幅の狭い列の終端にすでに達しているかもしれません。目的の端が別のセルに属する場合は列の配置を変えます。"
+    ],
+    "ko": [
+      "먼저 셀 경계 확인하기",
+      "미리 보기에는 암시적 열이 하나 있습니다. B의 영역은 두 번째 행에서 전체 너비 `200px`을 차지합니다. 끝에 맞추면 해당 영역 안의 위치만 바뀌고 행은 바뀌지 않습니다. B에 `box-sizing: border-box`와 `width: 60px`을 지정해 안쪽 여백까지 너비에 포함하세요. 왼쪽에서 오른쪽으로 읽고 바깥 여백이 없다면 왼쪽 끝은 가운데 정렬에서 `70px`, 끝 정렬에서 `140px`에 놓입니다.",
+      "배지가 그리드 중간에 멈춘다면 그리드 오버레이를 켜세요. 좁은 열의 끝에 이미 닿았을 수 있습니다. 목표 가장자리가 다른 셀에 속한다면 열 배치를 바꿔야 합니다."
+    ],
+    "th": [
+      "ดูขอบเขตของช่องก่อน",
+      "ตัวอย่างมีคอลัมน์ที่สร้างโดยอัตโนมัติหนึ่งคอลัมน์ B อยู่แถวที่สองในพื้นที่กว้างเต็ม `200px` การจัดชิดด้านท้ายเปลี่ยนตำแหน่งภายในพื้นที่นั้นโดยไม่เปลี่ยนแถว กำหนด `box-sizing: border-box` และ `width: 60px` ให้ B เพื่อรวมระยะขอบในไว้ในความกว้าง เมื่ออ่านจากซ้ายไปขวาและไม่มีระยะขอบนอก ขอบซ้ายของป้ายจะอยู่ที่ `70px` เมื่อจัดกึ่งกลาง และ `140px` เมื่อชิดด้านท้าย",
+      "หากป้ายหยุดกลางกริด ให้เปิดเส้นแสดงกริด ป้ายอาจถึงขอบท้ายของคอลัมน์ที่แคบกว่าแล้ว ถ้าขอบที่ต้องการอยู่ในอีกช่อง ให้เปลี่ยนตำแหน่งคอลัมน์"
+    ]
+  },
+  {
+    "id": "badge-options",
+    "keys": [
+      "auto",
+      "start",
+      "center",
+      "end",
+      "stretch"
+    ],
+    "en": [
+      "Choose a width and an edge",
+      "Use the grid’s `justify-items` setting again. This removes a local alignment exception.",
+      "Keep a new-item badge at the start of its area, which follows the reading direction.",
+      "Center a small icon while leaving the rest of the row unchanged.",
+      "Align a status label to the end with `(justify-self:end)` on that label in Master CSS. In right-to-left horizontal text it moves to the left.",
+      "Let an automatically sized control fill the available inline space. Check for a maximum width if it stops short."
+    ],
+    "tw": [
+      "選擇寬度和邊緣",
+      "重新使用網格的 `justify-items` 設定，取消此處的個別對齊方式。",
+      "將新品標籤放在區域起點，跟隨閱讀方向。",
+      "將小圖示置中，同一列的其他項目維持原位。",
+      "在狀態標籤上用 Master CSS 的 `(justify-self:end)` 靠終點對齊。由右至左橫排時會靠左。",
+      "讓尺寸為自動的控制項填滿可用的行內空間。若沒有填滿，請檢查最大寬度。"
+    ],
+    "cn": [
+      "选择宽度和边缘",
+      "重新使用网格的 `justify-items` 设置，取消此处的单独对齐方式。",
+      "把新品标签放在区域起点，跟随阅读方向。",
+      "将小图标居中，同一行的其他项保持原位。",
+      "在状态标签上用 Master CSS 的 `(justify-self:end)` 靠终点对齐。从右向左横排时会靠左。",
+      "让自动尺寸的控件填满可用的行内空间。若没有填满，请检查最大宽度。"
+    ],
+    "ja": [
+      "幅と端を選ぶ",
+      "グリッドの `justify-items` に戻し、個別の指定を解除します。",
+      "新着バッジを読み始める側に合わせて領域の始端に置きます。",
+      "同じ行の他のアイテムを動かさず、小さなアイコンを中央に置きます。",
+      "Master CSS の `(justify-self:end)` をステータス表示に付けて終端に寄せます。右から左への横書きでは左に移ります。",
+      "サイズが自動のコントロールでインライン方向の空間を埋めます。途中で止まる場合は最大幅を確認します。"
+    ],
+    "ko": [
+      "너비와 가장자리 고르기",
+      "그리드의 `justify-items` 설정을 다시 따르도록 개별 정렬을 해제합니다.",
+      "새 항목 배지를 읽기 방향에 따라 영역 시작에 놓습니다.",
+      "같은 행의 다른 항목은 그대로 두고 작은 아이콘을 가운데에 놓습니다.",
+      "상태 레이블에 Master CSS의 `(justify-self:end)`를 붙여 끝에 맞춥니다. 가로쓰기에서 오른쪽에서 왼쪽으로 읽으면 왼쪽으로 이동합니다.",
+      "크기가 자동인 컨트롤이 인라인 공간을 채우게 합니다. 끝에 닿지 않으면 최대 너비를 확인하세요."
+    ],
+    "th": [
+      "เลือกความกว้างและขอบ",
+      "กลับไปใช้ `justify-items` ของกริดเพื่อยกเลิกแนวเฉพาะรายการ",
+      "วางป้ายสินค้าใหม่ไว้ด้านต้นของพื้นที่ตามทิศทางการอ่าน",
+      "วางไอคอนเล็กไว้กึ่งกลางโดยไม่ขยับรายการอื่นในแถว",
+      "ใส่ `(justify-self:end)` ของ Master CSS ที่ป้ายสถานะเพื่อจัดชิดด้านท้าย เมื่อเขียนแนวนอนจากขวาไปซ้าย ป้ายจะชิดซ้าย",
+      "ให้ตัวควบคุมขนาดอัตโนมัติเต็มพื้นที่แกนอินไลน์ ถ้าขยายไม่สุดให้ตรวจความกว้างสูงสุด"
+    ],
+    "classes": "(justify-self:end)",
+    "source": "https://www.w3.org/TR/css-align-3/#propdef-justify-self"
+  },
+  {
+    "id": "auto-margin-first",
+    "en": [
+      "Why does the total stay on the left?",
+      "The second column starts at `92px` and has `128px` of space. The outlined total needs `96px`. Its automatic end margin takes the remaining `32px` before `justify-self` can use it. The inspector still shows `end`.",
+      "Change `margin-inline-end` to `0`. The total’s box now starts at `124px` and ends at the grid’s right edge. The outline extends 1px beyond the box. In Master CSS, remove the margin declaration and put `mxe(0)` on `output` for the same result."
+    ],
+    "tw": [
+      "總金額怎麼還在左邊？",
+      "第二欄從 `92px` 處開始，寬 `128px`。有外框的總金額占 `96px`。在 `justify-self` 對齊之前，終點側的自動外距先用完剩下的 `32px`。檢查器裡看到的值仍是 `end`。",
+      "把 `margin-inline-end` 改為 `0`。總金額的盒子現在從 `124px` 處開始，右緣與網格齊平。外框會超出盒子 1px。使用 Master CSS 時，移除外距宣告，改在 `output` 加上 `mxe(0)`，效果相同。"
+    ],
+    "cn": [
+      "总金额怎么还在左边？",
+      "第二列从 `92px` 处开始，宽 `128px`。带轮廓线的总金额占 `96px`。在 `justify-self` 对齐之前，末端的自动外边距先用完了剩余的 `32px`。检查器中看到的值仍是 `end`。",
+      "把 `margin-inline-end` 改为 `0`。总金额的盒子现在从 `124px` 处开始，右边缘与网格对齐。轮廓线会超出盒子 1px。使用 Master CSS 时，移除外边距声明，改在 `output` 上添加 `mxe(0)`，效果相同。"
+    ],
+    "ja": [
+      "合計金額が左に残る理由",
+      "2 列目は `92px` の位置から始まり、幅は `128px` です。枠で囲んだ合計金額の幅は `96px` です。終端側の自動マージンが `justify-self` による配置より先に残りの `32px` を使い切ります。開発者ツールで見ても値は `end` のままです。",
+      "`margin-inline-end` を `0` に変えます。合計金額のボックスは `124px` から始まり、右端がグリッドの右端にそろいます。アウトラインはボックスの外に 1px 出ます。Master CSS ではマージンの宣言を外し、`output` に `mxe(0)` を付けても同じ結果です。"
+    ],
+    "ko": [
+      "합계가 왼쪽에 남는 이유",
+      "두 번째 열은 `92px` 지점에서 시작하고 너비는 `128px`입니다. 외곽선으로 표시한 합계는 `96px`을 차지합니다. `justify-self`로 정렬하기 전에 끝 쪽 자동 바깥 여백이 나머지 `32px`을 모두 가져갑니다. 검사기에는 여전히 `end`가 표시됩니다.",
+      "`margin-inline-end`를 `0`으로 바꾸세요. 이제 합계 상자는 `124px` 지점에서 시작하고 오른쪽 끝이 그리드의 오른쪽 끝에 맞습니다. 외곽선은 상자 밖으로 1px 나갑니다. Master CSS에서는 바깥 여백 선언을 빼고 `output`에 `mxe(0)`을 붙여도 결과가 같습니다."
+    ],
+    "th": [
+      "ทำไมยอดรวมยังอยู่ทางซ้าย",
+      "คอลัมน์ที่สองเริ่มที่ `92px` และกว้าง `128px` ยอดรวมที่มีเส้นรอบนอกใช้พื้นที่ `96px` ระยะขอบนอกแบบอัตโนมัติทางด้านท้ายใช้พื้นที่ที่เหลือ `32px` จนหมดก่อนที่ `justify-self` จะจัดแนว ในเครื่องมือตรวจสอบจึงยังเห็นค่า `end`",
+      "ลองเปลี่ยน `margin-inline-end` เป็น `0` กล่องยอดรวมจะเริ่มที่ `124px` และสิ้นสุดพอดีที่ขอบขวาของกริด เส้นรอบนอกยื่นออกจากกล่อง 1px หากใช้ Master CSS ให้ลบการประกาศระยะขอบนอกแล้วใส่ `mxe(0)` ที่ `output` เพื่อให้ได้ผลเดียวกัน"
+    ],
+    "css": ".bill {\n  display: grid;\n  grid-template-columns: 80px 1fr;\n  gap: 12px;\n  width: 220px;\n}\n.bill output {\n  width: 96px;\n  justify-self: end;\n  margin-inline-end: auto;\n  outline: 1px solid currentColor;\n}",
+    "html": "<div class=\"bill\">\n  <span>Total</span>\n  <output>$48.00</output>\n</div>",
+    "classes": "mxe(0)",
+    "source": "https://www.w3.org/TR/css-grid-2/#auto-margins"
+  },
+  {
+    "id": "flex-alternative",
+    "en": [
+      "What if the parent is a flex row?",
+      "Flex items do not use `justify-self` along the main axis. To separate a trailing status from the other items, give it an automatic start margin. The first item can remain next to the second while the status takes the far edge. In Master CSS put `mxs-auto` on the status in this row."
+    ],
+    "tw": [
+      "如果父元素是水平彈性行呢？",
+      "彈性項目不會用 `justify-self` 沿主軸對齊。若要把末端的狀態標籤和其他項目分開，給它自動的起始外距。第一個項目仍能緊鄰第二個，狀態標籤則靠另一端。這個例子可在狀態標籤加上 Master CSS 的 `mxs-auto`。"
+    ],
+    "cn": [
+      "如果父元素是水平弹性行呢？",
+      "弹性项不会用 `justify-self` 沿主轴对齐。要把末尾的状态标签和其他项分开，可以给它自动的起始外边距。第一个项仍能紧邻第二个，状态标签则靠另一端。这个例子可以在状态标签上加 Master CSS 的 `mxs-auto`。"
+    ],
+    "ja": [
+      "親が横向きのフレックス行なら？",
+      "フレックスアイテムの主軸方向の配置に `justify-self` は使えません。末尾のステータス表示だけを離すには始端側のマージンを自動にします。最初の 2 つは隣り合ったままステータスだけ反対側に寄せられます。この行ではステータス表示に Master CSS の `mxs-auto` を付けます。"
+    ],
+    "ko": [
+      "부모가 가로 플렉스 행이라면?",
+      "플렉스 항목은 주축 정렬에 `justify-self`를 쓰지 않습니다. 마지막 상태 표시만 떨어뜨리려면 시작 쪽 바깥 여백을 자동으로 지정하세요. 처음 두 항목은 가까이 두고 상태 표시만 반대쪽 끝에 놓을 수 있습니다. 이 행에서는 상태 표시에 Master CSS의 `mxs-auto`를 붙입니다."
+    ],
+    "th": [
+      "ถ้าองค์ประกอบแม่เป็นแถวเฟล็กซ์ล่ะ",
+      "รายการเฟล็กซ์ไม่ใช้ `justify-self` ตามแกนหลัก หากต้องการแยกป้ายสถานะท้ายแถวออกจากรายการอื่น ให้กำหนดระยะขอบนอกทางต้นเป็นอัตโนมัติ รายการแรกยังติดกับรายการที่สองได้ ส่วนสถานะจะไปอยู่ขอบอีกด้าน ในแถวนี้ใส่ `mxs-auto` ของ Master CSS ที่ป้ายสถานะ"
+    ],
+    "css": ".file {\n  display: flex;\n  gap: 0.5rem;\n}\n.file > output {\n  margin-inline-start: auto;\n}",
+    "html": "<div class=\"file\">\n  <strong>notes.txt</strong>\n  <span>3 KB</span>\n  <output>Saved</output>\n</div>",
+    "classes": "mxs-auto"
+  }
+]

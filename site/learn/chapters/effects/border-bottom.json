@@ -1,0 +1,122 @@
+[
+  {
+    "id": "watch-the-height",
+    "keys": [
+      "2px solid transparent",
+      "solid",
+      "none"
+    ],
+    "en": [
+      "Track the extra pixel under A",
+      "Reserve 2px under the label before it becomes active. The background paints underneath the transparent line, so the label looks like an uninterrupted color block.",
+      "Reveal a line that follows the text color. This shorthand leaves the thickness out, so A gets a medium line of 3px. The flex row grows by 1px and B can stretch with it.",
+      "Remove the line and the reserved thickness together. In this row A loses 2px compared with the initial state. To hide the indicator and keep the space, change only `border-bottom-color`."
+    ],
+    "tw": [
+      "追蹤 A 下方多出的一像素",
+      "標籤啟用前，先在下方預留 2px。背景會畫在透明線條底下，標籤看起來就是一整塊連續的底色。",
+      "顯示跟著文字變色的線。這個簡寫省略粗細，因此 A 會得到中等粗細的 3px 線條。整個彈性列高了 1px，B 也可能跟著伸展。",
+      "同時移除線條和預留的厚度。在這一列中，A 比初始狀態少了 2px。若要隱藏指示線並保留空間，只改 `border-bottom-color`。"
+    ],
+    "cn": [
+      "追踪 A 下方多出的一像素",
+      "标签启用前，先在下方预留 2px。背景会绘制在透明线条下面，标签看起来就是一整块连续的底色。",
+      "显示跟着文字变色的线。这个简写省略粗细，因此 A 会得到中等粗细的 3px 线条。整个弹性行高了 1px，B 也可能跟着拉伸。",
+      "同时移除线条和预留的厚度。在这一行中，A 比初始状态少了 2px。要隐藏指示线并保留空间，只改 `border-bottom-color`。"
+    ],
+    "ja": [
+      "A の下の 1px の差を追う",
+      "ラベルが選ばれる前に下に 2px 確保します。背景は透明な線の下にも描かれるため、一続きの色面に見えます。",
+      "文字色に合わせた線が現れます。この一括指定は太さを省いているので、A の線は中程度の 3px になります。フレックスの行が 1px 高くなり、B も一緒に伸びることがあります。",
+      "線と確保した太さをまとめて取り除きます。この行では最初の状態に比べて A の高さが 2px 減ります。場所を残して印を消すときは `border-bottom-color` だけを変えます。"
+    ],
+    "ko": [
+      "A 아래 1픽셀 차이 추적하기",
+      "레이블이 활성화되기 전 아래에 2px을 확보합니다. 투명한 선 밑에도 배경이 그려져 레이블이 끊기지 않는 색상 블록처럼 보입니다.",
+      "글자색을 따르는 선을 표시합니다. 이 단축 속성은 두께를 생략해서 A에 중간 두께인 3px 선이 생깁니다. 플렉스 행이 1px 높아지고 B도 함께 늘어날 수 있습니다.",
+      "선과 확보한 두께를 함께 제거합니다. 이 행에서 A는 첫 상태보다 높이가 2px 줄어듭니다. 간격을 유지하면서 표시를 숨기려면 `border-bottom-color`만 바꾸세요."
+    ],
+    "th": [
+      "ติดตามความต่างหนึ่งพิกเซลใต้ A",
+      "กันพื้นที่ใต้ป้ายไว้ 2px ก่อนป้ายถูกเลือก พื้นหลังวาดใต้เส้นโปร่งใสด้วย ป้ายจึงดูเป็นพื้นสีต่อเนื่อง",
+      "แสดงเส้นที่ใช้สีเดียวกับข้อความ แบบย่อนี้ละความหนาไว้ A จึงได้เส้นขนาดกลาง 3px แถวเฟล็กซ์สูงขึ้น 1px และ B อาจยืดตาม",
+      "เอาทั้งเส้นและความหนาที่กันไว้ออก ในแถวนี้ A เตี้ยกว่าสถานะแรก 2px หากต้องการซ่อนเส้นบอกสถานะโดยยังเก็บพื้นที่ไว้ ให้เปลี่ยนเฉพาะ `border-bottom-color`"
+    ]
+  },
+  {
+    "id": "current-section",
+    "en": [
+      "Mark the current section without a jump",
+      "In a row of section links, give every link a transparent bottom border of the same width. Use `aria-current=\"location\"` on the link that points to the current section. Move that attribute when the current location changes. The border and the background respond to the same state.",
+      "Keyboard focus can be on a different link. Leave space around the links for an outline and use Tab to check that the two indicators remain distinguishable. The border spans the padding, so its width can be larger than the word itself.",
+      "In Master CSS the resting edge can be assembled from `bb(2)`, `bb-solid` and `(border-bottom-color:transparent)`. Add these classes to both links and remove `border-bottom` from `.sections a`. Keep the `aria-current` rule outside `@layer` so its color overrides the normal declaration in the `utilities` layer."
+    ],
+    "tw": [
+      "標示目前區段並避免跳動",
+      "在一列區段連結中，替每個連結設定相同寬度的透明下框線。指向目前區段的連結加上 `aria-current=\"location\"`，位置改變時也要移動這個屬性。框線和背景會回應同一個狀態。",
+      "鍵盤焦點可能落在另一個連結上。連結周圍要替外框留空間，再用 Tab 檢查兩種指示是否容易分辨。框線涵蓋內距，所以寬度可能比文字本身更長。",
+      "使用 Master CSS 時，可以用 `bb(2)`、`bb-solid` 和 `(border-bottom-color:transparent)` 組合出未選取時的框線。兩個連結都加上這些 class，再從 `.sections a` 移除 `border-bottom`。將 `aria-current` 的規則保留在 `@layer` 之外，讓它的顏色覆寫 `utilities` 層的一般宣告。"
+    ],
+    "cn": [
+      "标记当前区段并避免跳动",
+      "在一行区段链接中，给每个链接设置相同宽度的透明下边框。指向当前区段的链接加上 `aria-current=\"location\"`，位置变化时也要移动这个属性。边框和背景会响应同一状态。",
+      "键盘焦点可能落在另一个链接上。链接周围要为轮廓留出空间，再用 Tab 检查两种指示是否容易分辨。边框包含内边距，所以宽度可能比文字本身更长。",
+      "使用 Master CSS 时，可以用 `bb(2)`、`bb-solid` 和 `(border-bottom-color:transparent)` 组合出未选中时的边框。两个链接都添加这些类，再从 `.sections a` 中移除 `border-bottom`。将 `aria-current` 规则保留在 `@layer` 之外，这样它的颜色就能覆盖 `utilities` 层中的普通声明。"
+    ],
+    "ja": [
+      "高さを変えずに現在のセクションを示す",
+      "セクションへのリンクを並べ、すべてに同じ太さの透明な下の線を付けます。現在のセクションを指すリンクには `aria-current=\"location\"` を付け、現在地の変化に応じて属性を移します。線と背景が同じ状態に反応します。",
+      "キーボードのフォーカスは別のリンクにあるかもしれません。リンクの周りに輪郭線を描く場所を残し、Tab キーで 2 つの表示を区別できるか確認します。線はパディングの下まで伸びるので、単語自体よりも長くできます。",
+      "Master CSS では `bb(2)`、`bb-solid`、`(border-bottom-color:transparent)` を組み合わせて通常時の線を作れます。両方のリンクにこれらのクラスを付け、`.sections a` から `border-bottom` を外します。`aria-current` のルールは `@layer` の外に置くと、色の指定が `utilities` レイヤーの通常の宣言より優先されます。"
+    ],
+    "ko": [
+      "위치를 바꾸지 않고 현재 구역 표시하기",
+      "구역 링크를 한 줄로 배치할 때 각 링크 아래에 두께가 같은 투명 테두리를 두세요. 현재 구역을 가리키는 링크에는 `aria-current=\"location\"`을 붙이고 현재 위치가 바뀌면 속성도 옮겨 주세요. 테두리와 배경이 같은 상태에 반응합니다.",
+      "키보드 포커스는 다른 링크에 있을 수 있습니다. 링크 주변에 외곽선을 그릴 공간을 남기고 Tab 키로 두 표시를 구분할 수 있는지 확인하세요. 테두리는 패딩까지 이어져 단어 자체보다 길 수 있습니다.",
+      "Master CSS에서는 `bb(2)`, `bb-solid`, `(border-bottom-color:transparent)`를 조합해 기본 선을 만듭니다. 두 링크 모두에 이 클래스들을 추가하고 `.sections a`에서 `border-bottom`을 제거하세요. `aria-current` 규칙을 `@layer` 바깥에 두면 색상 설정이 `utilities` 레이어의 일반 선언보다 우선합니다."
+    ],
+    "th": [
+      "ระบุส่วนปัจจุบันโดยไม่ให้แถวขยับ",
+      "ในแถวลิงก์ไปยังส่วนต่าง ๆ ให้ทุกลิงก์มีเส้นขอบล่างโปร่งใสหนาเท่ากัน ใส่ `aria-current=\"location\"` บนลิงก์ที่ชี้ไปส่วนปัจจุบันและย้ายแอตทริบิวต์เมื่อตำแหน่งเปลี่ยน เส้นขอบกับพื้นหลังจะตอบสนองต่อสถานะเดียวกัน",
+      "โฟกัสคีย์บอร์ดอาจอยู่บนอีกลิงก์หนึ่ง เว้นพื้นที่รอบลิงก์ให้เส้นรอบนอกและกด Tab ตรวจว่าตัวบอกสองแบบยังแยกกันได้ เส้นขอบยาวคลุมระยะห่างด้านในจึงอาจยาวกว่าคำ",
+      "ใน Master CSS ใช้ `bb(2)`, `bb-solid` และ `(border-bottom-color:transparent)` ร่วมกันเพื่อสร้างเส้นในสถานะปกติ เพิ่มคลาสเหล่านี้ให้ทั้งสองลิงก์แล้วลบ `border-bottom` ออกจาก `.sections a` วางกฎ `aria-current` ไว้นอก `@layer` เพื่อให้สีของกฎนี้มีผลเหนือการประกาศปกติในเลเยอร์ `utilities`"
+    ],
+    "css": ".sections {\n  display: flex;\n  gap: .75rem;\n  padding: .5rem;\n}\n\n.sections a {\n  border-bottom: 2px solid transparent;\n  padding: .5rem .75rem;\n}\n\n.sections [aria-current=\"location\"] {\n  color: #123951;\n  background: #d6edfa;\n  border-bottom-color: currentColor;\n}\n\n.sections a:focus-visible {\n  outline: 2px solid currentColor;\n  outline-offset: 2px;\n}",
+    "html": "<nav class=\"sections\">\n  <a href=\"#html\" aria-current=\"location\">HTML</a>\n  <a href=\"#css\">CSS</a>\n</nav>\n<h2 id=\"html\">HTML</h2>\n<h2 id=\"css\">CSS</h2>",
+    "classes": "bb(2) bb-solid (border-bottom-color:transparent)",
+    "source": "https://www.w3.org/TR/wai-aria-1.2/#aria-current"
+  },
+  {
+    "id": "text-or-box",
+    "en": [
+      "Distinguish a box edge from a text underline",
+      "If both lines appear under a link, inspect `text-decoration-line` as well as the border. A native link can already have an underline. The two lines sit at different distances from the letters, particularly with bottom padding.",
+      "For a link embedded in a paragraph, try `text-underline-offset` on the existing underline. It follows the text through line breaks. A bottom border is better suited to the edge of a button or a full row and stays on the physical bottom in vertical writing."
+    ],
+    "tw": [
+      "分辨盒子底邊和文字底線",
+      "連結下方若出現兩條線，除了框線也要檢查 `text-decoration-line`。原生連結可能已經有底線。這兩條線和文字的距離不同，尤其在下方有內距時更明顯。",
+      "段落內的連結，可以試著用 `text-underline-offset` 調整原本的底線。它會隨著文字換行。按鈕或整列的邊緣則適合用下框線，即使垂直書寫，線條也會留在實體下方。"
+    ],
+    "cn": [
+      "区分盒子底边和文字下划线",
+      "如果链接下方出现两条线，除了边框也要检查 `text-decoration-line`。原生链接可能已经有下划线。两条线和文字的距离不同，特别是下方有内边距时更明显。",
+      "段落内的链接可以试着用 `text-underline-offset` 调整原来的下划线。它会跟着文字换行。按钮或整行的边缘则适合用下边框，即使垂直书写，线条也会留在物理下方。"
+    ],
+    "ja": [
+      "ボックスの下辺と文字の下線を見分ける",
+      "リンクの下に線が 2 本あるときは、境界線とあわせて `text-decoration-line` を確認します。通常のリンクにはすでに下線があることがあります。特に下にパディングがあると、2 本の線と文字との距離に差が出ます。",
+      "段落の中のリンクなら、元の下線に `text-underline-offset` を試します。文字の折り返しに沿って線が続きます。ボタンや行全体の端には下辺の境界線が向きます。縦書きでも物理的な下側に残ります。"
+    ],
+    "ko": [
+      "상자 아래 테두리와 글자 밑줄 구분하기",
+      "링크 아래 선이 두 개라면 테두리와 함께 `text-decoration-line`도 확인하세요. 기본 링크에 이미 밑줄이 있을 수 있습니다. 특히 아래 패딩이 있으면 두 선이 글자에서 떨어진 거리가 다르게 보입니다.",
+      "문단 안 링크라면 기존 밑줄에 `text-underline-offset`을 적용해 보세요. 텍스트가 줄바꿈되어도 밑줄이 따라갑니다. 버튼이나 행 전체의 가장자리는 아래 테두리가 적합합니다. 세로쓰기에서도 물리적 아래쪽에 남습니다."
+    ],
+    "th": [
+      "แยกขอบล่างกล่องจากเส้นใต้ข้อความ",
+      "ถ้าเห็นสองเส้นใต้ลิงก์ ให้ตรวจ `text-decoration-line` ควบคู่กับเส้นขอบ ลิงก์ปกติอาจมีเส้นใต้อยู่แล้ว ระยะจากเส้นทั้งสองถึงตัวอักษรต่างกัน โดยเฉพาะเมื่อมีระยะห่างด้านในส่วนล่าง",
+      "สำหรับลิงก์ในย่อหน้า ลองใช้ `text-underline-offset` กับเส้นใต้เดิม เส้นจะตามข้อความไปเมื่อขึ้นบรรทัดใหม่ ส่วนเส้นขอบล่างเหมาะกับขอบของปุ่มหรือทั้งแถว และยังอยู่ด้านล่างจริงเมื่อเขียนแนวตั้ง"
+    ]
+  }
+]

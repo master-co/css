@@ -1,0 +1,121 @@
+[
+  {
+    "id": "compare-segments",
+    "keys": [
+      "dotted",
+      "solid",
+      "double"
+    ],
+    "en": [
+      "Compare two timeline segments",
+      "Keep both segments dotted. Each list item draws its own pattern. A dot at the end of one item may be closer to the next dot than the rest of the sequence.",
+      "Give the second segment a continuous stroke while the first remains dotted. The shared 6px width keeps both labels 18px from the left edge, including 12px of padding.",
+      "Divide the second segment into two parallel strokes. The pair still fits in 6px. Increase the width on both items together if the inner gap is hard to see."
+    ],
+    "tw": [
+      "比較兩段時間軸",
+      "兩段都使用點線。每個清單項目各自繪製圖案。某項末端的圓點和下一個圓點的距離，可能比其他圓點更近。",
+      "第二段改成連續實線，第一段仍是點線。兩段同樣寬 6px，加上 12px 內距，兩個標籤都離左緣 18px。",
+      "把第二段分成兩條平行線。兩條線和空隙仍在 6px 之內。若中間的空隙很難看見，可以一起加寬兩個項目的線條。"
+    ],
+    "cn": [
+      "比较两段时间轴",
+      "两段都使用点线。每个列表项单独绘制图案。某项末尾的圆点和下一个圆点的距离可能比其余圆点更近。",
+      "第二段改成连续实线，第一段仍是点线。两段同样宽 6px，加上 12px 内边距，两个标签都离左边缘 18px。",
+      "把第二段分成两条平行线。两条线和空隙仍在 6px 以内。如果中间的空隙很难看见，可以一起加宽两个列表项的线条。"
+    ],
+    "ja": [
+      "タイムラインの 2 区間を比べる",
+      "両区間を点線にします。リスト項目ごとに別のパターンを描きます。項目の末尾の点と次の点の間隔が、他の箇所より狭くなることがあります。",
+      "最初は点線のまま、次の区間だけ実線にします。太さは共通の 6px で、パディングの 12px を含めてどちらのラベルも左端から 18px の位置です。",
+      "次の区間を平行な 2 本の線にします。2 本とも 6px の中に収まります。間の隙間が分かりにくければ両方の項目の太さを一緒に増やします。"
+    ],
+    "ko": [
+      "타임라인 두 구간 비교하기",
+      "두 구간 모두 점선을 유지합니다. 각 목록 항목이 자체 무늬를 그립니다. 한 항목의 마지막 점과 다음 항목의 첫 점이 다른 점들보다 가까울 수 있습니다.",
+      "첫 구간은 점선으로 두고 두 번째 구간에 실선을 씁니다. 두 구간 모두 너비 6px에 패딩 12px을 더해 두 레이블은 왼쪽에서 18px 떨어집니다.",
+      "두 번째 구간을 평행한 두 선으로 나눕니다. 두 선이 여전히 6px 안에 들어갑니다. 안쪽 틈이 잘 보이지 않으면 두 항목의 선 너비를 함께 늘리세요."
+    ],
+    "th": [
+      "เปรียบเทียบเส้นเวลาสองช่วง",
+      "ให้ทั้งสองช่วงเป็นเส้นจุด แต่ละรายการวาดลายของตัวเอง จุดท้ายรายการหนึ่งอาจอยู่ใกล้จุดถัดไปมากกว่าระยะระหว่างจุดอื่น",
+      "เปลี่ยนช่วงที่สองเป็นเส้นทึบโดยช่วงแรกยังเป็นเส้นจุด ทั้งคู่กว้าง 6px เท่ากัน เมื่อรวมระยะห่างด้านใน 12px ป้ายทั้งสองจึงห่างจากขอบซ้าย 18px",
+      "แบ่งช่วงที่สองเป็นเส้นขนานสองเส้น ทั้งคู่ยังอยู่ใน 6px หากช่องว่างตรงกลางมองยาก ให้เพิ่มความกว้างเส้นของทั้งสองรายการพร้อมกัน"
+    ]
+  },
+  {
+    "id": "preserve-the-indent",
+    "en": [
+      "Hide part of the rail without shifting the text",
+      "For a pause in the timeline, keep a visible style and apply `border-left-color: transparent` only to that item. Its label stays aligned. Changing `border-left-style` to `none` would reclaim 6px and pull the label toward the left.",
+      "If the pattern communicates progress, pair it with a status word or a timestamp. For the current step in a process, `aria-current=\"step\"` lets assistive technology identify it independently of the line."
+    ],
+    "tw": [
+      "隱藏一段線並保留文字縮排",
+      "時間軸若要留一段空白，保留可見的樣式，只在該項目設定 `border-left-color: transparent`。標籤仍會對齊。若把 `border-left-style` 改成 `none`，就會收回 6px，標籤也會往左移。",
+      "線條圖案若代表進度，請一起標出狀態文字或時間。流程中的目前步驟可以加上 `aria-current=\"step\"`，讓輔助科技不必依賴線條就能辨識。"
+    ],
+    "cn": [
+      "隐藏一段线并保留文字缩进",
+      "时间轴如果要留一段空白，保留可见的样式，只在该列表项设置 `border-left-color: transparent`。标签仍会对齐。如果把 `border-left-style` 改成 `none`，就会收回 6px，标签也会向左移。",
+      "线条图案如果代表进度，请同时标出状态文字或时间。流程中的当前步骤可以加上 `aria-current=\"step\"`，让辅助技术不依赖线条也能识别。"
+    ],
+    "ja": [
+      "文字の位置を保ったまま一部の線を隠す",
+      "タイムラインの途中を空けるには、線が見えるスタイルを保ち、その項目だけ `border-left-color: transparent` を指定します。ラベルは揃ったままです。`border-left-style` を `none` に変えると 6px の幅がなくなり、ラベルが左に寄ります。",
+      "線の種類で進捗を示すときは状態を表す言葉や時刻も添えます。手順の現在位置には `aria-current=\"step\"` を付けると、支援技術でも線に依存せず識別できます。"
+    ],
+    "ko": [
+      "들여쓰기를 유지한 채 선 일부 숨기기",
+      "타임라인 한 구간을 비우려면 보이는 선 스타일은 유지하고 해당 항목에만 `border-left-color: transparent`를 적용하세요. 레이블 정렬이 유지됩니다. `border-left-style`을 `none`으로 바꾸면 6px 공간이 사라져 레이블이 왼쪽으로 당겨집니다.",
+      "선 무늬로 진행 상황을 나타낸다면 상태를 나타내는 문구나 시각도 표시하세요. 현재 단계에 `aria-current=\"step\"`을 사용하면 보조 기술이 선과 관계없이 현재 단계를 식별할 수 있습니다."
+    ],
+    "th": [
+      "ซ่อนเส้นบางช่วงโดยข้อความไม่ขยับ",
+      "หากต้องการเว้นช่วงว่างบนเส้นเวลา ให้คงรูปแบบเส้นที่มองเห็นได้แล้วใช้ `border-left-color: transparent` เฉพาะรายการนั้น ป้ายจะยังตรงแนวเดิม การเปลี่ยน `border-left-style` เป็น `none` จะคืนพื้นที่ 6px และดึงป้ายไปทางซ้าย",
+      "หากใช้ลายเส้นสื่อความคืบหน้า ให้ใส่ข้อความสถานะหรือเวลากำกับ สำหรับขั้นตอนปัจจุบัน ใช้ `aria-current=\"step\"` เพื่อให้เทคโนโลยีสิ่งอำนวยความสะดวกระบุได้โดยไม่ต้องอาศัยเส้น"
+    ],
+    "source": "https://www.w3.org/TR/wai-aria-1.2/#aria-current"
+  },
+  {
+    "id": "shipping-status",
+    "en": [
+      "Let the line grow with a delivery update",
+      "The current step in this shipment has a solid left edge. Insert `<br>` just before the opening parenthesis. The edge grows from `36px` to `60px` as the extra line adds `24px`. The dotted segment for delivery starts exactly where the solid edge ends.",
+      "Try `margin-top: 12px` on the last item. The border stops before the margin and a break opens in the timeline. Replace that margin with `padding-top: 18px` to keep the same text position and extend the dotted segment into the gap.",
+      "In Master CSS, remove the last rule and add `bl-solid` to the current list item. When the shipment advances, move the class, `aria-current` attribute and visible status together."
+    ],
+    "tw": [
+      "讓時間軸隨配送訊息增高",
+      "配送進度中的目前步驟以左側實線標示。在左括號前插入 `<br>` 強制換行，新增的一行高 `24px`，實線就從 `36px` 增至 `60px`。下一個步驟的點線剛好從實線末端開始。",
+      "試著替最後一項設定 `margin-top: 12px`。邊框會停在外距之前，時間軸中間便出現缺口。移除這個外距，改成 `padding-top: 18px`，就能維持文字的位置，並讓點線延伸到缺口中。",
+      "使用 Master CSS 時，移除最後一條規則，在目前的清單項目加上 `bl-solid`。配送進度更新時，請一併移動類別、`aria-current` 屬性和畫面上的狀態文字。"
+    ],
+    "cn": [
+      "让时间轴随配送信息增高",
+      "配送进度中的当前步骤以左侧实线标示。在左括号前插入 `<br>` 强制换行，新增的一行高 `24px`，实线就从 `36px` 增至 `60px`。下一步的点线恰好从实线末端开始。",
+      "试着给最后一项设置 `margin-top: 12px`。边框会停在外边距之前，时间轴中间便出现缺口。移除这个外边距，改成 `padding-top: 18px`，就能保持文字的位置，并让点线延伸到缺口中。",
+      "使用 Master CSS 时，移除最后一条规则，给当前列表项加上 `bl-solid`。配送进度更新时，请一起移动类名、`aria-current` 属性和页面上的状态文字。"
+    ],
+    "ja": [
+      "配送状況の行数に合わせて線を伸ばす",
+      "配送の現在の段階には左に実線を引きます。開き括弧の前に `<br>` を入れると、`24px` の行が増えて実線が `36px` から `60px` に伸びます。次の段階の点線は実線が終わる位置から始まります。",
+      "最後の項目に `margin-top: 12px` を指定します。境界線がマージンの手前で止まり、タイムラインが途切れます。このマージンを外して `padding-top: 18px` に変えると、文字の位置を保ちながら隙間まで点線が伸びます。",
+      "Master CSS では最後の規則を外し、現在のリスト項目に `bl-solid` を付けます。配送が進んだら、クラスと `aria-current` 属性、画面上の状態表示を一緒に次の項目に移します。"
+    ],
+    "ko": [
+      "배송 안내의 줄 수에 맞춰 선 늘리기",
+      "현재 배송 단계는 왼쪽에 실선이 있습니다. 여는 괄호 앞에 `<br>`을 넣어 줄을 바꿉니다. `24px` 높이의 줄이 하나 늘면서 실선 길이가 `36px`에서 `60px`로 늘어납니다. 다음 단계의 점선은 실선이 끝나는 곳에서 시작합니다.",
+      "마지막 항목에 `margin-top: 12px`을 지정하면 테두리가 바깥 여백 앞에서 멈춰 타임라인이 끊깁니다. 그 여백을 지우고 `padding-top: 18px`을 주면 글자의 위치는 유지하면서 빈 곳까지 점선이 이어집니다.",
+      "Master CSS에서는 마지막 규칙을 빼고 현재 목록 항목에 `bl-solid`를 붙입니다. 배송 단계가 바뀌면 클래스와 `aria-current` 속성, 화면에 보이는 상태 문구를 함께 옮깁니다."
+    ],
+    "th": [
+      "ให้เส้นยาวขึ้นตามข้อความสถานะการจัดส่ง",
+      "ขั้นตอนปัจจุบันของการจัดส่งมีเส้นทึบด้านซ้าย ลองใส่ `<br>` ก่อนวงเล็บเปิดเพื่อขึ้นบรรทัดใหม่ บรรทัดที่เพิ่มมาสูง `24px` ทำให้เส้นทึบยาวขึ้นจาก `36px` เป็น `60px` เส้นจุดของขั้นตอนถัดไปเริ่มตรงที่เส้นทึบจบพอดี",
+      "ลองใช้ `margin-top: 12px` ที่รายการสุดท้าย เส้นขอบจะหยุดก่อนถึงระยะขอบนอกจึงเกิดช่องว่างในเส้นเวลา ลบระยะขอบนอกนั้นออกแล้วใช้ `padding-top: 18px` เพื่อให้ข้อความอยู่ที่เดิมและให้เส้นจุดยาวขึ้นมาเติมช่องว่าง",
+      "เมื่อใช้ Master CSS ให้ลบกฎสุดท้ายแล้วใส่ `bl-solid` ที่รายการปัจจุบัน เมื่อการจัดส่งเข้าสู่ขั้นถัดไป ให้ย้ายคลาส แอตทริบิวต์ `aria-current` และข้อความสถานะที่มองเห็นไปพร้อมกัน"
+    ],
+    "css": ".steps {\n  list-style: decimal outside;\n  padding-inline-start: 2rem;\n}\n.steps > li {\n  padding: 6px 12px;\n  line-height: 24px;\n  border-left-width: 6px;\n  border-left-color: #427faf;\n}\n.steps > li:not([aria-current=\"step\"]) {\n  border-left-style: dotted;\n}\n.steps > li[aria-current=\"step\"] {\n  border-left-style: solid;\n}",
+    "html": "<ol class=\"steps\">\n  <li>Received</li>\n  <li aria-current=\"step\">In transit (now)</li>\n  <li>Delivery</li>\n</ol>"
+  }
+]

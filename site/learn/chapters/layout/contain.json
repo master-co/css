@@ -1,0 +1,219 @@
+[
+  {
+    "id": "paint-boundary",
+    "en": [
+      "Separate what gets laid out from what gets painted",
+      "The dashed panel is `140px` wide. A fills that width before its relative offset moves it `44px` to the right. Without containment the band ends `184px` from the panel’s left edge. You can see the part that extends beyond the dashed line.",
+      "Apply `(contain:paint)` to the panel. It now clips its descendant at the edge. The visible width falls to `96px`. Select A and check its box in developer tools. The band itself is still `140px` wide. Text near the right end can disappear without wrapping onto a new line. If the content needs to fit, change its sizing or positioning too."
+    ],
+    "tw": [
+      "分辨排版尺寸與實際繪製範圍",
+      "虛線面板寬 `140px`。A 先鋪滿這個寬度，再因相對定位向右移 `44px`。沒有套用限制時，色帶的終點距面板左緣 `184px`。超出虛線的部分也看得見。",
+      "將 `(contain:paint)` 套用在面板上。面板現在會沿著邊緣裁切後代，可見寬度降至 `96px`。在開發者工具中選取 A，檢查它的盒子。色帶本身仍寬 `140px`。靠近右端的文字可能直接消失，並未換行。若內容必須完整放入，還需調整它的尺寸或位置。"
+    ],
+    "cn": [
+      "区分布局尺寸与实际绘制范围",
+      "虚线面板宽 `140px`。A 先铺满这个宽度，再因相对定位向右移 `44px`。没有应用包含时，色带终点距面板左边缘 `184px`。超出虚线的部分也能看到。",
+      "将 `(contain:paint)` 应用在面板上。面板现在会沿边缘裁剪后代，可见宽度降至 `96px`。在开发者工具中选中 A，检查它的盒子。色带本身仍宽 `140px`。靠近右端的文字可能直接消失，并没有换行。如果内容必须完整放入，还需调整它的尺寸或位置。"
+    ],
+    "ja": [
+      "レイアウトの寸法と描画範囲を見分ける",
+      "破線のパネルは幅 `140px` です。A はこの幅いっぱいに広がってから相対配置で右に `44px` 動きます。封じ込めがなければ帯の右端はパネルの左から `184px` です。破線の外に出た部分も見えます。",
+      "パネルに `(contain:paint)` を付けます。パネルの端で子孫の描画が切れ、見える幅は `96px` に減ります。開発者ツールで A のボックスを調べます。帯自体の幅は `140px` のままです。右端の文字は改行されずに消えることがあります。内容を収めるには寸法や位置も調整します。"
+    ],
+    "ko": [
+      "레이아웃 크기와 그려지는 영역 구분하기",
+      "점선 패널의 너비는 `140px`입니다. A는 이 너비를 채운 뒤 상대 위치 지정으로 오른쪽으로 `44px` 이동합니다. 격리가 없으면 띠의 오른쪽 끝은 패널 왼쪽에서 `184px`에 옵니다. 점선 밖의 부분도 볼 수 있습니다.",
+      "패널에 `(contain:paint)`를 붙입니다. 패널 가장자리에서 하위 요소의 그리기를 잘라 보이는 너비가 `96px`로 줄어듭니다. 개발자 도구에서 A의 상자를 확인합니다. 띠 자체의 너비는 여전히 `140px`입니다. 오른쪽 끝의 글은 줄바꿈 없이 사라질 수 있습니다. 내용을 다 담으려면 크기나 위치도 바꿉니다."
+    ],
+    "th": [
+      "แยกขนาดที่จัดวางออกจากพื้นที่ที่วาด",
+      "แผงเส้นประกว้าง `140px` A ขยายเต็มความกว้างนี้ก่อนเลื่อนไปทางขวา `44px` ตามการวางแบบสัมพัทธ์ เมื่อยังไม่จำกัด แถบจะสิ้นสุดที่ระยะ `184px` จากขอบซ้ายของแผง มองเห็นส่วนที่ยื่นออกนอกเส้นประด้วย",
+      "ใส่ `(contain:paint)` ที่แผง ตอนนี้แผงตัดส่วนที่ลูกวาดตรงขอบ ความกว้างที่เห็นจึงเหลือ `96px` เลือก A แล้วตรวจกล่องในเครื่องมือนักพัฒนา แถบยังคงกว้าง `140px` ข้อความใกล้ปลายขวาอาจหายไปโดยไม่ขึ้นบรรทัดใหม่ ถ้าต้องการให้เนื้อหาพอดี ต้องปรับขนาดหรือตำแหน่งด้วย"
+    ],
+    "source": "https://www.w3.org/TR/css-contain-2/#containment-paint"
+  },
+  {
+    "id": "choose-the-boundary",
+    "keys": [
+      "none",
+      "layout",
+      "paint",
+      "style",
+      "inline-size",
+      "size",
+      "content",
+      "strict"
+    ],
+    "en": [
+      "What should the browser keep local?",
+      "Request no containment through this property. Other properties can still impose some forms of containment.",
+      "Give internal layout its own formatting context. This also affects positioned descendants and stacking, while still allowing paint to extend outside.",
+      "Clip descendant painting. A graph that must stay inside a chart panel may benefit. A dropdown expected to extend outside can be cut off.",
+      "Limit effects such as counter increments and quote nesting. Ordinary selectors can still match inside and inherited properties still flow in.",
+      "Compute intrinsic inline sizing independently of the contents. The other axis can still grow with text. This alone does not register a size query container.",
+      "Ignore contents when determining intrinsic size on both axes. Supply dimensions or a fallback size where children would normally determine them.",
+      "Combine layout, paint and style containment. The box can still grow in response to its contents.",
+      "Add size containment to everything in `content`. Try this only when the outside dimensions can be determined independently of the children."
+    ],
+    "tw": [
+      "哪些影響要限制在元件內？",
+      "此屬性不要求任何限制。其他屬性仍可能施加某些限制。",
+      "讓內部排版擁有獨立的格式化上下文。這也會影響定位後代與堆疊，繪製內容仍可延伸到外面。",
+      "裁切後代的繪製內容。需要留在面板內的圖表可使用。原本要向外延伸的下拉選單則可能被裁掉。",
+      "限制計數器遞增與引號巢狀層級等效果。一般選擇器仍能選到內部元素，繼承屬性仍會傳入。",
+      "計算行內方向的固有尺寸時不依賴內容。另一條軸仍能隨文字增長。單靠這個值不會註冊尺寸查詢容器。",
+      "決定兩條軸的固有尺寸時都忽略內容。若尺寸原本由子元素決定，請明訂尺寸，或指定備援尺寸。",
+      "同時限制排版、繪製和樣式。盒子仍能隨內容增大。",
+      "在 `content` 的所有限制之外再加上尺寸限制。只有在外部尺寸可獨立於子元素決定時才適合使用。"
+    ],
+    "cn": [
+      "哪些影响要限制在组件内？",
+      "此属性不要求任何包含。其他属性仍可能施加某些包含效果。",
+      "让内部布局拥有独立的格式化上下文。这也会影响定位后代与层叠，绘制内容仍可延伸到外面。",
+      "裁剪后代的绘制内容。需要留在面板内的图表可以使用。原本要向外延伸的下拉菜单则可能被裁掉。",
+      "限制计数器递增与引号嵌套层级等效果。普通选择器仍能匹配内部元素，继承属性仍会传入。",
+      "计算行内方向的固有尺寸时不依赖内容。另一条轴仍能随文字增长。单靠这个值不会注册尺寸查询容器。",
+      "决定两条轴的固有尺寸时都忽略内容。如果尺寸原本由子元素决定，请提供尺寸或回退值。",
+      "同时启用布局、绘制和样式包含。盒子仍能随内容增大。",
+      "在 `content` 的所有限制之外再加上尺寸包含。只有在外部尺寸能独立于子元素确定时才适合使用。"
+    ],
+    "ja": [
+      "どの影響を内部にとどめるか",
+      "このプロパティからは封じ込めを要求しません。ほかのプロパティで一部の封じ込めが効くことはあります。",
+      "内部のレイアウトに独立した整形コンテキストを作ります。位置指定された子孫や重なり順にも影響しますが、外への描画は可能です。",
+      "子孫の描画を切り取ります。パネル内に収めるグラフに使えます。外に開くドロップダウンは切れることがあります。",
+      "カウンターの増分や引用符の入れ子などの影響を制限します。通常のセレクターは内部にも一致し、プロパティの継承も続きます。",
+      "インライン方向の内在サイズを内容から独立して求めます。もう一方の軸は文字に合わせて伸びられます。これだけではサイズクエリー用のコンテナーになりません。",
+      "両軸の内在サイズを求めるとき内容を無視します。通常は子が決める寸法に、サイズや代替値を用意します。",
+      "レイアウト、描画、スタイルの封じ込めを組み合わせます。内容に応じてボックスが広がる余地は残ります。",
+      "`content` のすべてにサイズの封じ込めを追加します。外寸を子から独立して決められる場合に使います。"
+    ],
+    "ko": [
+      "어떤 영향을 안에 가둘까?",
+      "이 속성으로는 격리를 요청하지 않습니다. 다른 속성으로 일부 격리가 적용될 수 있습니다.",
+      "내부 레이아웃에 독립적인 서식 맥락을 만듭니다. 위치가 지정된 하위 요소와 쌓임에도 영향을 주지만 바깥으로 그릴 수 있습니다.",
+      "하위 요소의 그리기를 자릅니다. 패널 안에 있어야 하는 그래프에 유용합니다. 바깥으로 열리는 드롭다운은 잘릴 수 있습니다.",
+      "카운터 증가나 인용 부호의 중첩 같은 영향을 제한합니다. 일반 선택자는 여전히 내부와 일치하고 속성도 상속됩니다.",
+      "내용과 독립적으로 인라인 축의 내재 크기를 계산합니다. 다른 축은 글에 맞게 늘어날 수 있습니다. 이 값만으로 크기 쿼리 컨테이너가 되지는 않습니다.",
+      "두 축의 내재 크기를 정할 때 내용을 무시합니다. 원래 자식이 크기를 결정하는 곳에는 치수나 대체 크기를 줍니다.",
+      "레이아웃, 페인트, 스타일 격리를 함께 적용합니다. 상자는 여전히 내용에 따라 커질 수 있습니다.",
+      "`content`의 모든 격리에 크기 격리를 더합니다. 자식과 독립적으로 바깥 크기를 정할 수 있을 때만 씁니다."
+    ],
+    "th": [
+      "ควรจำกัดผลใดไว้ภายใน",
+      "พร็อพเพอร์ตีนี้ไม่ขอให้จำกัดผลใด แต่พร็อพเพอร์ตีอื่นอาจยังสร้างข้อจำกัดบางอย่าง",
+      "สร้างบริบทการจัดรูปแบบอิสระให้เลย์เอาต์ภายใน มีผลต่อลูกหลานที่กำหนดตำแหน่งและการซ้อน แต่ภาพยังวาดออกนอกกล่องได้",
+      "ตัดภาพที่ลูกหลานวาด เหมาะกับกราฟที่ต้องอยู่ในแผง ส่วนเมนูที่ต้องเปิดยื่นออกไปอาจถูกตัด",
+      "จำกัดผลบางอย่าง เช่น การเพิ่มตัวนับและระดับการซ้อนเครื่องหมายคำพูด ซีเล็กเตอร์ปกติยังจับคู่องค์ประกอบภายในได้และพร็อพเพอร์ตียังสืบทอดได้",
+      "คำนวณขนาดตามธรรมชาติบนแกนอินไลน์โดยไม่อิงเนื้อหา อีกแกนยังขยายตามข้อความได้ ค่านี้อย่างเดียวไม่ได้ลงทะเบียนคอนเทนเนอร์สำหรับคิวรีขนาด",
+      "ไม่ใช้เนื้อหาในการกำหนดขนาดตามธรรมชาติทั้งสองแกน ให้กำหนดขนาดหรือค่าสำรองเมื่อปกติขนาดขึ้นอยู่กับลูก",
+      "จำกัดทั้งเลย์เอาต์ การวาด และสไตล์ กล่องยังขยายตามเนื้อหาได้",
+      "เพิ่มการจำกัดขนาดจากทุกข้อที่ `content` กำหนดไว้ ใช้เมื่อกำหนดขนาดภายนอกได้โดยไม่ต้องอิงลูก"
+    ],
+    "source": "https://www.w3.org/TR/css-contain-2/#contain-property"
+  },
+  {
+    "id": "where-the-height-went",
+    "en": [
+      "Why strict can leave an empty-looking panel",
+      "First remove the `contain-intrinsic-block-size` declaration from the example. Consider two `32px` rows inside a panel with `8px` padding and a `2px` border. Under `contain: content` the automatic height includes both rows, so the outside height is `84px`. Change just that keyword to `strict`. The children no longer contribute to the panel’s automatic height. The outside height can fall to `20px`, just enough for padding and borders. Paint containment can then hide most of the rows.",
+      "Specify `contain-intrinsic-block-size: 64px` to supply the expected content height in this test. The outside height returns to `84px`. Try adding a third row. The estimate stays the same. For a list of unpredictable length, allowing content to size the box may be a better choice."
+    ],
+    "tw": [
+      "為什麼 strict 讓面板看似空白？",
+      "先移除範例中的 `contain-intrinsic-block-size` 宣告。假設面板有兩列，各高 `32px`，四邊有 `8px` 內距與 `2px` 框線。使用 `contain: content` 時，自動高度會算入兩列，總高為 `84px`。只將關鍵字改為 `strict`，子元素就不再參與面板自動高度的計算。總高可能降至 `20px`，只夠容納內距與框線。繪製限制接著會隱藏兩列的大部分內容。",
+      "在這個測試中，可用 `contain-intrinsic-block-size: 64px` 指定預期的內容高度，總高就會回到 `84px`。試著加入第三列，估計值仍然不變。若清單長度無法預測，讓內容決定盒子尺寸可能更合適。"
+    ],
+    "cn": [
+      "为什么 strict 让面板看起来是空的？",
+      "先移除示例中的 `contain-intrinsic-block-size` 声明。假设面板有两行，各高 `32px`，四边有 `8px` 内边距与 `2px` 边框。使用 `contain: content` 时，自动高度会算入两行，总高为 `84px`。只将关键字改为 `strict`，子元素就不再参与面板自动高度的计算。总高可能降至 `20px`，只够容纳内边距和边框。绘制包含接着会隐藏两行的大部分内容。",
+      "在这个测试中，可以用 `contain-intrinsic-block-size: 64px` 指定预期的内容高度，总高就会回到 `84px`。试着加入第三行，估算值仍然不变。如果列表长度无法预测，让内容决定盒子尺寸可能更合适。"
+    ],
+    "ja": [
+      "strict でパネルが空に見える理由",
+      "最初に例から `contain-intrinsic-block-size` の宣言を外します。パディング `8px`、境界線 `2px` のパネルに、高さ `32px` の行を 2 つ置きます。`contain: content` なら自動の高さに 2 行が含まれ、外側の高さは `84px` です。キーワードだけを `strict` にすると、子はパネルの自動の高さに寄与しません。外側の高さはパディングと境界線だけの `20px` まで縮み、描画の封じ込めで行の大部分が隠れます。",
+      "この例では `contain-intrinsic-block-size: 64px` で内容の想定の高さを与えると、外側の高さは `84px` に戻ります。3 行目を追加しても見積もりは変わりません。長さを予測できないリストなら、内容から寸法を決める方が適しています。"
+    ],
+    "ko": [
+      "strict로 패널이 비어 보이는 이유",
+      "먼저 예제에서 `contain-intrinsic-block-size` 선언을 뺍니다. 안쪽 여백 `8px`, 테두리 `2px`인 패널에 높이 `32px`인 행 두 개를 넣습니다. `contain: content`에서는 자동 높이에 두 행이 포함되어 바깥 높이가 `84px`입니다. 키워드만 `strict`로 바꾸면 자식이 패널의 자동 높이에 기여하지 않습니다. 바깥 높이가 안쪽 여백과 테두리만 남은 `20px`로 줄어들 수 있습니다. 그러면 페인트 격리가 두 행의 대부분을 가립니다.",
+      "이 예에서는 `contain-intrinsic-block-size: 64px`로 예상 콘텐츠 높이를 주면 바깥 높이가 `84px`로 돌아옵니다. 세 번째 행을 추가해도 예상값은 그대로입니다. 길이를 예측하기 어려운 목록이라면 내용으로 크기를 정하게 하는 쪽이 더 알맞을 수 있습니다."
+    ],
+    "th": [
+      "ทำไม strict จึงทำให้แผงดูว่าง",
+      "เริ่มจากลบการประกาศ `contain-intrinsic-block-size` ออกจากตัวอย่าง สมมติแผงมีสองแถวสูงแถวละ `32px` ระยะขอบใน `8px` และเส้นขอบ `2px` เมื่อใช้ `contain: content` ความสูงอัตโนมัติจะรวมทั้งสองแถว ความสูงภายนอกจึงเป็น `84px` เปลี่ยนเฉพาะคีย์เวิร์ดเป็น `strict` ลูกจะไม่ร่วมกำหนดความสูงอัตโนมัติของแผง ความสูงภายนอกอาจลดเหลือ `20px` พอสำหรับระยะขอบในและเส้นขอบเท่านั้น การจำกัดการวาดจึงอาจบังพื้นที่ส่วนใหญ่ของแถว",
+      "ในตัวอย่างนี้ กำหนด `contain-intrinsic-block-size: 64px` เป็นความสูงเนื้อหาที่คาดไว้ ความสูงภายนอกจะกลับเป็น `84px` ลองเพิ่มแถวที่สาม ค่าประมาณยังเท่าเดิม หากคาดความยาวรายการไม่ได้ การให้เนื้อหากำหนดขนาดกล่องอาจเหมาะกว่า"
+    ],
+    "css": ".panel {\n  contain: strict;\n  contain-intrinsic-block-size: 64px;\n  padding: 8px;\n  border: 2px solid;\n}\n.panel > div {\n  height: 32px;\n}",
+    "html": "<section class=\"panel\">\n  <div>A</div>\n  <div>B</div>\n</section>",
+    "source": "https://www.w3.org/TR/css-contain-2/#containment-size"
+  },
+  {
+    "id": "positioning-effects",
+    "en": [
+      "Why a fixed control starts moving",
+      "For an ordinary panel, both layout and paint containment create a stacking context and establish containing blocks for absolute and fixed descendants. A fixed help button nested under the panel can start using the panel as its reference. Scroll the page. If the button travels with the panel, raising its stack level cannot restore the viewport as its anchor.",
+      "Place a page-level control outside the contained subtree. If only a chart needs isolation, apply containment to the chart surface. Keep its legend or menu outside that boundary when either needs to extend beyond the chart."
+    ],
+    "tw": [
+      "固定控制項為什麼開始移動？",
+      "對一般面板來說，排版與繪製限制都會建立堆疊上下文，也為絕對定位與固定定位的後代建立包含塊。放在面板內的固定說明按鈕可能改以面板為基準。捲動頁面。若按鈕跟著面板移動，提高堆疊層級也無法讓按鈕重新固定在檢視區。",
+      "將頁面層級的控制項放在受限制的元素樹之外。若只有圖表需要隔離，就只對圖表的繪製區套用限制。圖例或選單若要向外延伸，請將它們留在這道邊界之外。"
+    ],
+    "cn": [
+      "固定控件为什么开始移动？",
+      "对于普通面板，布局与绘制包含都会创建层叠上下文，也会为绝对定位和固定定位的后代建立包含块。放在面板内的固定帮助按钮可能改以面板为基准。滚动页面。如果按钮跟着面板移动，提高层叠级别也无法让按钮重新固定在视口。",
+      "将页面级控件放在受包含限制的子树之外。如果只有图表需要隔离，就只对图表的绘制区域应用包含。图例或菜单如果要向外延伸，请将它们留在这道边界之外。"
+    ],
+    "ja": [
+      "固定した操作部が動き始める理由",
+      "通常のパネルでは、レイアウトと描画のどちらの封じ込めも重ね合わせコンテキストを作り、絶対配置や固定配置の子孫の包含ブロックになります。パネル内の固定ヘルプボタンがパネルを基準にすることがあります。ページをスクロールします。パネルに追従した場合、重なりレベルを上げても基準はビューポートに戻りません。",
+      "ページ全体で使う操作部は封じ込めの外に置きます。グラフだけを分けるなら描画面に限定して適用します。凡例やメニューが外へ広がる必要があれば境界の外に置きます。"
+    ],
+    "ko": [
+      "고정한 컨트롤이 움직이기 시작하는 이유",
+      "일반 패널에서 레이아웃 격리와 페인트 격리는 모두 쌓임 맥락을 만들고 절대 위치와 고정 위치인 하위 요소의 컨테이닝 블록을 설정합니다. 패널 안의 고정 도움말 버튼이 패널을 기준으로 삼게 될 수 있습니다. 페이지를 스크롤해 봅니다. 버튼이 패널과 함께 움직이면 쌓임 수준을 올려도 기준을 뷰포트로 되돌릴 수 없습니다.",
+      "페이지 전체에 쓰는 컨트롤은 격리된 하위 트리 밖에 둡니다. 그래프만 격리해야 한다면 그래프를 그리는 영역에 적용합니다. 범례나 메뉴가 밖으로 나와야 한다면 해당 경계 밖에 둡니다."
+    ],
+    "th": [
+      "ทำไมปุ่มที่ตรึงจึงเริ่มเคลื่อน",
+      "สำหรับแผงปกติ ทั้งการจำกัดเลย์เอาต์และการจำกัดการวาดสร้างบริบทการซ้อนและบล็อกอ้างอิงให้ลูกหลานที่วางแบบสัมบูรณ์หรือแบบตรึง ปุ่มช่วยเหลือแบบตรึงที่อยู่ในแผงอาจเปลี่ยนมาอิงแผง ลองเลื่อนหน้า ถ้าปุ่มเลื่อนตามแผง การเพิ่มระดับการซ้อนจะไม่ทำให้กลับไปยึดกับวิวพอร์ต",
+      "วางปุ่มที่ใช้ทั้งหน้าไว้นอกส่วนที่จำกัด หากต้องแยกเฉพาะกราฟ ให้ใช้การจำกัดกับพื้นที่วาดกราฟ หากคำอธิบายสัญลักษณ์หรือเมนูต้องยื่นออกนอกกราฟ ให้จัดวางไว้ด้านนอกขอบเขตนั้น"
+    ],
+    "source": "https://www.w3.org/TR/css-contain-2/#containment-layout"
+  },
+  {
+    "id": "measure-the-benefit",
+    "en": [
+      "Check the cost of an update",
+      "Record one repeatable action in browser performance tools, such as refreshing a chart while a long article stays still. Compare layout and paint work before and after adding containment. Use the same data and viewport. A boundary gives the browser opportunities to reduce work. The actual benefit depends on what changed.",
+      "Repeat with long labels and keyboard focus. If a focus indicator disappears or the page height changes unexpectedly, narrow the scope of containment and measure again."
+    ],
+    "tw": [
+      "量測一次更新的成本",
+      "在瀏覽器效能工具中記錄一項可重複的操作，例如讓長文章保持不動，只更新圖表。使用相同資料和檢視區，比較加上限制前後的排版與繪製工作。這道邊界讓瀏覽器有機會減少工作，實際效益取決於更新的內容。",
+      "再以較長的標籤和鍵盤焦點重測。若焦點指示消失或頁面高度意外改變，請縮小限制範圍，再量一次。"
+    ],
+    "cn": [
+      "测量一次更新的成本",
+      "在浏览器性能工具中记录一项可重复的操作，例如让长文章保持不动，只更新图表。使用相同数据和视口，比较加上包含前后的布局与绘制工作。这道边界让浏览器有机会减少工作，实际收益取决于更新的内容。",
+      "再用较长的标签和键盘焦点重测。如果焦点指示消失或页面高度意外改变，请缩小包含范围，重新测量。"
+    ],
+    "ja": [
+      "更新処理の負荷を測る",
+      "ブラウザーのパフォーマンスツールで、長い記事を動かさずにグラフだけ更新するなど、繰り返せる操作を記録します。同じデータとビューポートで封じ込めの前後のレイアウトと描画の処理を比較します。境界によって処理を減らせる場合があります。実際の効果は何を更新したかによります。",
+      "長いラベルやキーボードフォーカスでも試します。フォーカス表示が消えたりページの高さが意図せず変わったりしたら、封じ込めの範囲を絞って測り直します。"
+    ],
+    "ko": [
+      "업데이트 비용 측정하기",
+      "긴 글은 그대로 두고 그래프만 새로 고치는 등 반복 가능한 동작을 브라우저 성능 도구에 기록합니다. 같은 데이터와 뷰포트로 격리 적용 전후의 레이아웃과 페인트 작업을 비교합니다. 경계가 있으면 브라우저가 작업량을 줄일 여지가 생깁니다. 실제 효과는 바뀐 내용에 달려 있습니다.",
+      "긴 레이블과 키보드 포커스에서도 시험합니다. 포커스 표시가 사라지거나 페이지 높이가 예상과 다르게 바뀐다면 격리 범위를 좁히고 다시 측정합니다."
+    ],
+    "th": [
+      "วัดต้นทุนของการอัปเดต",
+      "ใช้เครื่องมือวัดประสิทธิภาพของเบราว์เซอร์บันทึกการกระทำที่ทำซ้ำได้ เช่น อัปเดตกราฟโดยคงบทความยาวไว้ที่เดิม ใช้ข้อมูลและวิวพอร์ตเดิมเทียบงานจัดเลย์เอาต์และการวาดก่อนและหลังเพิ่มข้อจำกัด ขอบเขตช่วยเปิดโอกาสให้เบราว์เซอร์ลดงาน ผลจริงขึ้นกับสิ่งที่เปลี่ยน",
+      "ทดสอบซ้ำด้วยป้ายข้อความยาวและโฟกัสจากแป้นพิมพ์ หากตัวบ่งชี้โฟกัสหายไปหรือความสูงหน้าเปลี่ยนโดยไม่ตั้งใจ ให้ลดขอบเขตที่จำกัดแล้ววัดอีกครั้ง"
+    ]
+  }
+]

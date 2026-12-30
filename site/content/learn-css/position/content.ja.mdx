@@ -12,13 +12,19 @@ import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
 通常フローでは `static` を使います。インセットは効きません。`relative` ではインセットで移動しても元の場所が確保されます。`sticky` でも場所が確保され、スクロールがしきい値に達すると位置がずれます。
 
-フロー内に場所を取らずに重ねるには `absolute` を使います。絶対配置の包含ブロックを作る最も近い祖先が基準になります。ビューポートに固定する操作部品には `fixed` を使います。変形を適用した祖先が包含ブロックになる場合があるため、一緒にスクロールしてしまうときは祖先を調べてください。
+フロー内に場所を取らずに重ねるには `absolute` を使います。絶対配置の包含ブロックを作る最も近い祖先が基準になります。ビューポートに固定する操作部品には `fixed` を使います。[変形を適用した祖先が包含ブロックになる](/learn-css/fixed-inside-transform)場合があるため、一緒にスクロールしてしまうときは祖先を調べてください。
 
 <Diagram lesson="position" title="B は何を基準に配置されますか？" alt="A が static のとき、B は外枠の右上にあります。A を relative にすると B は A の右上に移ります。" caption="どちらのオフセットも 8px のままです。変わるのは包含ブロックだけです。" />
 
 ## 試してみる \{#try\}
 
 <Lab client:visible lesson="position" title="B は何を基準に配置されますか？" caption="A を relative に切り替えます。外枠は動かず、B の位置が変わります。" />
+
+## オフセットを保ったまま幅を変える \{#move-anchor\}
+
+A を `static` のままにして、128px、208px の順に選びます。A は中央から両側へ広がります。B は `relative` と書かれた外枠の隅にとどまります。マークアップでは B は A の子ですが、この状態の A は B の位置の基準を作りません。
+
+A を `relative` にして同じ操作を繰り返します。今度は B が A の右上隅に付いて動きます。A は中央にあるので、幅を 80px 広げると右端は 40px 右に移ります。B からその端までの間隔は 8px のままです。実際のアプリで別のボックスが動く場合は、祖先要素を順にたどりましょう。
 
 ## ネイティブ CSS \{#css\}
 
@@ -32,8 +38,179 @@ import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
 長いタイトルで試してください。バッジが文字を隠す場合は余白を確保するか、Flexbox で両方をフローに残します。
 
+## 通常フローで三つのボックスを比べる \{#reserved-space\}
+
+A、B、C を縦に積みます。高さは各 32px、マージンはゼロです。B に `top: 12px` を指定しても、静的位置指定なら開始位置は 32px のままです。B を `relative` にすると、表示上の上端が 44px に移ります。C は変わらず 64px から始まり、親の高さも 96px のままです。B の下 12px が C の先頭と重なります。
+
+位置指定だけを `absolute` に変えます。B は通常フローを外れ、位置指定された親の上端から 12px 下に来ます。C は 32px に繰り上がり、親の高さは 64px になります。バッジの文字に領域を確保したいなら、親の高さの変化を手掛かりに、フロー内に置く方法を検討します。
+
+```html
+<div class="stack"><div>A</div><div class="pin">B</div><div>C</div></div>
+```
+
+```css
+.stack { position: relative; }
+.stack > div { height: 32px; }
+.stack > .pin {
+  position: relative;
+  top: 12px;
+  background: rgb(80 144 224 / 25%);
+}
+```
+
+## 境界線の内側から測る \{#padding-reference\}
+
+位置指定された通常のブロックでは、一般にパディングボックスが絶対位置指定の包含ブロックになります。カードの外寸を 240px、境界線を 4px、パディングを 16px にします。バッジにマージンがなければ `right: 8px` で右端はカードの外側から 12px の位置です。境界線 4px とインセット 8px の合計です。バッジはパディングに重なることができます。
+
+`right: 10%` に変えます。パディングボックスは幅 232px なので、インセットは約 23.2px です。外端までは約 27.2px になります。文章の列から測るデザインなら、パディングを計算に入れるか、内側に基準となる要素を置きます。
+
+```html
+<article class="card">A <span class="badge">B</span></article>
+```
+
+```css
+.card {
+  box-sizing: border-box;
+  position: relative;
+  width: 240px;
+  border: 4px solid;
+  padding: 16px;
+}
+
+.badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+}
+```
+
+[技術資料 · www.w3.org](https://www.w3.org/TR/css-position-3/#def-cb)
+
+## 絶対位置指定にしても動かないように見えるとき \{#auto-insets\}
+
+二つの兄弟ブロックの間にある B を絶対位置指定にして、インセットをすべて外してみます。この単純なブロックレイアウトでは、ブラウザーは B がフロー内で置かれるはずだった場所を基に静的位置を決めます。B はまだ A の真下に見えるかもしれません。手掛かりは C です。C の上端が繰り上がるので、B が動いていないように見えても C を覆うことがあります。
+
+`top: 0` を明示して B が親の上端に移ることを確認します。次にこの指定を外し、親をグリッドかフレックスコンテナーに変えます。レイアウト方式と整列の設定が静的位置に影響することがあります。既定の位置に頼ってアイコンを隅に置くと、後でレイアウトを変えたときにずれやすくなります。
+
+## 左右の指定から幅を決める \{#opposing-edges\}
+
+画像の幅に合わせてキャプションを広げるなら、通常の非置換ブロックに `left: 16px` と `right: 24px` を指定し、幅は自動にします。包含ブロックが幅 240px でマージンや追加の制約がなければ、キャプションの外寸は 200px です。画像を包む要素が広くなるとキャプションも広がり、両側の空きは変わりません。
+
+キャプションのパディングと境界線はゼロのまま `width: 48px` を加えます。三つの指定をすべて満たすことはできません。横書きで左から右へ進むコンテナーの既定の整列では左が優先され、開始位置は 16px です。包含ブロックを右から左へ進む向きにすると右が優先され、左端は左から 168px になります。
+
+```html
+<div class="photo"><span>A</span></div>
+```
+
+```css
+.photo {
+  position: relative;
+  width: 240px;
+  height: 120px;
+}
+
+.photo > span {
+  position: absolute;
+  left: 16px;
+  right: 24px;
+  bottom: 8px;
+  background: silver;
+  color: #222;
+}
+```
+
+[技術資料 · www.w3.org](https://www.w3.org/TR/css-position-3/#abspos-layout)
+
+## 物理的な隅と行末を使い分ける \{#direction-aware\}
+
+見出しの末尾に添える通知件数なら、文書の方向に応じて左右を入れ替える場合があります。物理方向の指定を `inset-block-start: 8px` と `inset-inline-end: 8px` に置き換え、カードに `dir="rtl"` を付けます。横書きではバッジが左上に来ます。方向を `ltr` に戻すと右上に戻ります。
+
+写真の右端を指すマーカーは、言語が変わっても同じ位置に置きたい場合があります。その場合は `right` を残します。論理方向への置き換えを試すときは、元の物理方向の宣言を先に外します。両端を同時に指定したり、同じ辺で二つの宣言が競合したりするのを防げます。
+
+## 固定したボタンがパネルと一緒に流れる理由 \{#fixed-descendant\}
+
+通常のカードの中に固定位置のボタンを置き、文書をスクロールします。カードが `relative` というだけではボタンの基準は変わりません。`top: 8px` ならビューポート上端付近に残ります。次にカードに `transform: translateY(0)` を付けます。移動量はゼロでも、この値は固定位置の子孫の包含ブロックを作ります。カードを画面の上にスクロールするとボタンも一緒に流れることがあります。
+
+開発者ツールで変形を一時的に切ります。ボタンが元の場所に戻ったら、どの範囲の操作かを考えます。ページ全体の操作なら変形を受ける部分木の外に置きます。カード内の操作なら、子を絶対位置指定にすると関係が分かりやすくなります。
+
+```html
+<article class="story">A <button type="button">B</button></article>
+```
+
+```css
+.story {
+  position: relative;
+  transform: translateY(0);
+  width: 240px;
+  min-height: 150vh;
+}
+
+.story > button {
+  position: fixed;
+  top: 8px;
+  right: 8px;
+}
+```
+
+[技術資料 · www.w3.org](https://www.w3.org/TR/css-transforms-1/#transform-rendering)
+
+## 中央配置の二つの割合は何を基準にする？ \{#two-percentages\}
+
+幅 240px、高さ 120px のカードで、バッジのマージンがゼロなら `left: 50%` と `top: 50%` で左上隅が横 120px、縦 60px の位置に来ます。[バッジの中心はまだカードの中心より右下です](/learn-css/absolute-lost-center)。このインセットの割合は包含ブロックの寸法を基準にします。
+
+通常の HTML のバッジが幅 48px、高さ 32px なら、`translate(-50%, -50%)` で左に 24px、上に 16px 移動します。こちらの割合はバッジ自体の変形の参照ボックスを使います。左上隅は横 96px、縦 44px の位置です。アニメーションも transform を使う場合は、最終的なスタイルに両方の変形が残るか確認します。
+
+```html
+<div class="cover"><span>B</span></div>
+```
+
+```css
+.cover {
+  position: relative;
+  width: 240px;
+  height: 120px;
+}
+
+.cover > span {
+  position: absolute;
+  width: 48px;
+  height: 32px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+```
+
+## バッジを重ねてもよいか判断する \{#long-labels\}
+
+1 桁のバッジを「確認を待っています」のような長い状態表示に置き換えます。2 行にわたる見出しを試し、文字も大きくします。両方に意味があるなら同時に読める必要があります。パディングで一定の幅を確保する方法は、バッジの最大幅を予測できる場合に向いています。
+
+見出しも状態表示も長くなるなら、次のように折り返せる配置にします。両方がフロー内に残り、状態表示は次の行へ移れます。長い識別子もボックス内で折り返せます。地図のマーカーなど、重ねる必要があるときには絶対位置指定が役立ちます。操作できるマーカーならキーボードフォーカスが見えるかも確認します。
+
+```html
+<div class="summary">
+  <strong>Order 1634</strong>
+  <span>Waiting for confirmation</span>
+</div>
+```
+
+```css
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+```
+
 ## 関連する資料 \{#related\}
 
+- [CSS の inset プロパティ](/learn-css/inset)
+- [CSS の inset-inline-end プロパティ](/learn-css/inset-inline-end)
+- [重ね合わせコンテキストと z-index](/learn-css/z-index)
 - [position sticky が効かないのはなぜですか？](/learn-css/sticky)
 - [CSS を学ぶ](/learn-css)
 - [宣言](/reference/rules/declarations)

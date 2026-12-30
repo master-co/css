@@ -1,0 +1,105 @@
+[
+  {
+    "id": "empty-or-unresolved",
+    "en": [
+      "Why the empty bar disappears",
+      "The bar requests `height: 75%`. In this ordinary block layout the parent has to measure its children to determine its automatic height. The child in turn requests a fraction of that very height. With no definite reference, its height behaves like `auto`. The empty bar contains no line boxes, padding or borders, so it measures zero.",
+      "Keep the parent at `height: auto` and add one line of text to the bar with `line-height: 24px`. The bar now measures `24px`. If the browser had simply multiplied by zero, adding text would not have made the box itself taller."
+    ],
+    "tw": [
+      "空白長條為什麼會消失？",
+      "長條指定了 `height: 75%`。這個一般區塊版面中的父元素必須先量測子元素，才能決定自己的自動高度。偏偏子元素又要取這個高度的一部分。缺少確定的參考尺寸時，子元素的高度行為就像 `auto`。空白長條沒有行盒、內距或邊框，因此量到零。",
+      "維持父元素的 `height: auto`，在長條內加入一行使用 `line-height: 24px` 的文字，長條就高 `24px`。如果瀏覽器只是直接乘上零，加了文字也不會讓盒子本身變高。"
+    ],
+    "cn": [
+      "空白长条为什么会消失？",
+      "长条指定了 `height: 75%`。这个普通块布局中的父元素必须先测量子元素，才能决定自己的自动高度。偏偏子元素又要取这个高度的一部分。缺少确定的参考尺寸时，子元素的高度行为就像 `auto`。空白长条没有行盒、内边距或边框，因此测得零。",
+      "保持父元素的 `height: auto`，在长条内加入一行使用 `line-height: 24px` 的文字，长条就高 `24px`。如果浏览器只是直接乘上零，加了文字也不会让盒子本身变高。"
+    ],
+    "ja": [
+      "空のバーが消える理由",
+      "バーに `height: 75%` が指定されています。通常のブロックレイアウトでは親が自動の高さを決めるために子を測ります。その子は同じ高さの一部を要求します。基準が確定しないと子の高さは `auto` のように振る舞います。空のバーには行ボックスもパディングも境界線もないため、高さはゼロです。",
+      "親を `height: auto` にしたままバーに `line-height: 24px` の文字を 1 行入れると、バーの高さは `24px` になります。もし単にゼロを掛けているだけなら、文字を入れてもボックス自体は高くなりません。"
+    ],
+    "ko": [
+      "빈 막대가 사라지는 이유",
+      "막대에는 `height: 75%`가 지정되어 있습니다. 이 일반 블록 레이아웃에서 부모는 자동 높이를 정하기 위해 자식을 측정해야 합니다. 그런데 자식은 다시 그 높이의 일부를 요청합니다. 기준이 확정되지 않으면 자식 높이는 `auto`처럼 작동합니다. 빈 막대에는 줄 상자나 안쪽 여백, 테두리가 없어 높이가 0입니다.",
+      "부모의 `height: auto`를 유지한 채 막대에 `line-height: 24px`인 텍스트 한 줄을 넣으면 막대가 `24px`이 됩니다. 브라우저가 단순히 0을 곱했다면 글자를 넣어도 상자 자체는 높아지지 않았을 것입니다."
+    ],
+    "th": [
+      "ทำไมแถบว่างจึงหายไป",
+      "แถบกำหนด `height: 75%` ในเลย์เอาต์บล็อกปกตินี้ องค์ประกอบแม่ต้องวัดลูกเพื่อหาความสูงอัตโนมัติของตัวเอง แต่ลูกกลับขอส่วนหนึ่งของความสูงเดียวกัน เมื่อไม่มีขนาดอ้างอิงที่แน่นอน ความสูงของลูกจะทำงานเหมือน `auto` แถบว่างไม่มีกล่องบรรทัด ระยะขอบใน หรือเส้นขอบ จึงวัดได้ศูนย์",
+      "คง `height: auto` ที่องค์ประกอบแม่แล้วเพิ่มข้อความในแถบหนึ่งบรรทัดโดยใช้ `line-height: 24px` แถบจะสูง `24px` หากเบราว์เซอร์เพียงคูณด้วยศูนย์ การเพิ่มข้อความจะไม่ทำให้ตัวกล่องเองสูงขึ้น"
+    ],
+    "source": "https://www.w3.org/TR/CSS22/visudet.html#the-height-property"
+  },
+  {
+    "id": "trace-the-wrapper",
+    "en": [
+      "Find the first missing reference",
+      "Place a wrapper between the bar and a `128px` panel. Give the wrapper only `min-height: 96px`. Its own outline is now visible, but the empty child can still measure zero. A minimum lets this wrapper grow with its contents and does not supply the required reference here.",
+      "Replace that minimum with `height: 100%`. The wrapper now resolves against the panel and the bar receives three quarters of `128px`, or `96px`. Inspect each level separately. A final height in pixels in the box diagram does not tell you how it was obtained."
+    ],
+    "tw": [
+      "找出第一個缺少基準的地方",
+      "在長條和高 `128px` 的面板之間加一層容器。只給這一層 `min-height: 96px`，就能看到它自己的輪廓線，但空白子元素仍可能量到零。最小高度允許這一層隨內容增高，在此無法提供需要的參考高度。",
+      "把最小高度換成 `height: 100%`。中間層現在能依面板解析高度，長條也就得到 `128px` 的四分之三，也就是 `96px`。請逐層檢查。盒模型圖中的最終像素高度，並不會告訴你這個值是怎麼來的。"
+    ],
+    "cn": [
+      "找出第一个缺少基准的位置",
+      "在长条和高 `128px` 的面板之间加一层容器。只给这一层 `min-height: 96px`，就能看到它自己的轮廓线，但空白子元素仍可能测得零。最小高度允许这一层随内容增高，在此无法提供所需的参考高度。",
+      "把最小高度换成 `height: 100%`。中间层现在能根据面板解析高度，长条也就得到 `128px` 的四分之三，即 `96px`。请逐层检查。盒模型图中的最终像素高度并不会告诉你这个值是怎么来的。"
+    ],
+    "ja": [
+      "基準が途切れる最初の箇所を探す",
+      "高さ `128px` のパネルとバーの間にラッパーを追加します。ラッパーに `min-height: 96px` だけを指定すると、その輪郭線は見えても空の子の高さはゼロのままです。最小高さだけでは内容に合わせて高くなる余地があり、ここで必要な基準にはなりません。",
+      "最小高さを `height: 100%` に置き換えます。ラッパーはパネルを基準に計算でき、バーは `128px` の 4 分の 3、つまり `96px` になります。階層ごとに確認します。ボックスモデルの図で最終的な高さがピクセルで分かっても、決まり方までは分かりません。"
+    ],
+    "ko": [
+      "기준이 처음 끊기는 지점 찾기",
+      "높이 `128px`인 패널과 막대 사이에 요소를 하나 더 넣습니다. 이 요소에 `min-height: 96px`만 지정하면 외곽선은 보여도 빈 자식 높이는 여전히 0일 수 있습니다. 최소 높이는 내용에 따라 더 커질 수 있게 하며 여기서 필요한 기준을 제공하지 않습니다.",
+      "최소 높이를 `height: 100%`로 바꿉니다. 중간 요소는 이제 패널을 기준으로 계산되고 막대는 `128px`의 4분의 3인 `96px`을 받습니다. 각 단계를 따로 확인하세요. 상자 모델 그림의 최종 픽셀 높이만으로는 그 값이 어떻게 나왔는지 알 수 없습니다."
+    ],
+    "th": [
+      "หาจุดแรกที่ขนาดอ้างอิงขาดหาย",
+      "เพิ่มตัวครอบระหว่างแถบกับแผงสูง `128px` หากให้ตัวครอบมีเพียง `min-height: 96px` จะเห็นเส้นรอบนอกของตัวครอบ แต่ลูกที่ว่างอาจยังสูงศูนย์ ค่าต่ำสุดให้ตัวครอบสูงขึ้นตามเนื้อหาได้ จึงไม่ได้ให้ขนาดอ้างอิงที่ต้องใช้ในกรณีนี้",
+      "แทนค่าต่ำสุดด้วย `height: 100%` ตัวครอบจะคำนวณจากแผงได้ แถบจึงได้สามในสี่ของ `128px` หรือ `96px` ตรวจทีละชั้น ความสูงสุดท้ายในภาพแบบจำลองกล่องที่แสดงเป็นพิกเซลไม่ได้บอกว่าค่านั้นได้มาอย่างไร"
+    ],
+    "css": ".panel { height: 128px; }\n.track {\n  height: 100%;\n  outline: 1px dashed;\n}\n.fill {\n  height: 75%;\n  background: #8ab3ee;\n}",
+    "html": "<div class=\"panel\">\n  <div class=\"track\">\n    <div class=\"fill\"></div>\n  </div>\n</div>"
+  },
+  {
+    "id": "choose-the-reference",
+    "en": [
+      "Choose the reference you really want",
+      "In the preview, `h(96)` goes on the parent. That sets the scale, and changing the bar’s percentage changes only the fill. A parent height of `96px` leaves `24px` unfilled at three quarters.",
+      "If you meant to fill the space below a toolbar, have a bounded flex or grid layout allocate the remaining height first. A child can then use a percentage of the resulting definite area. For ordinary text that should simply grow with its contents, remove the percentage and allow natural height."
+    ],
+    "tw": [
+      "選出真正需要的基準",
+      "預覽將 `h(96)` 放在父元素上，先決定整體尺度。改變長條的百分比時，只會改變填滿的範圍。父元素高 `96px`，填滿四分之三後還剩 `24px` 空白。",
+      "如果要填滿工具列下方的空間，可先讓高度受限的彈性或網格版面分配剩餘高度。子元素再依分配後尺寸確定的區域計算百分比。一般文字若只需要隨內容增高，可以移除百分比，讓高度自然決定。"
+    ],
+    "cn": [
+      "选出真正需要的基准",
+      "预览将 `h(96)` 放在父元素上，先确定整体尺度。改变长条的百分比时，只会改变填充范围。父元素高 `96px`，填满四分之三后还剩 `24px` 空白。",
+      "如果要填满工具栏下方的空间，可先让高度受限的弹性或网格布局分配剩余高度。子元素再根据分配后尺寸确定的区域计算百分比。普通文字若只需要随内容增高，可以移除百分比，让高度自然确定。"
+    ],
+    "ja": [
+      "必要な基準を選ぶ",
+      "プレビューでは親に `h(96)` を付けてバーの高さの基準を決めます。バーの割合を変えると塗られる範囲だけが変わります。親が高さ `96px` なら 4 分の 3 を塗ると `24px` 残ります。",
+      "ツールバーの下の空間を埋めたい場合は、高さを制限したフレックスやグリッドで残りを先に割り当てます。確定した領域を基準に子の割合を計算できます。通常の文章で内容に応じて伸びればよいなら割合を外し、自然な高さに任せます。"
+    ],
+    "ko": [
+      "실제로 필요한 기준 선택하기",
+      "미리보기에서는 부모에 `h(96)`을 지정해 막대 높이의 기준을 정합니다. 막대 백분율을 바꾸면 채우는 범위만 달라집니다. 부모 높이가 `96px`이면 4분의 3을 채운 뒤 `24px`이 남습니다.",
+      "도구 모음 아래 공간을 채우려면 높이가 제한된 플렉스나 그리드 레이아웃에서 남는 높이를 먼저 할당하세요. 확정된 영역을 기준으로 자식의 백분율을 계산할 수 있습니다. 일반 텍스트가 내용에 따라 커지기만 하면 될 때는 백분율을 제거하고 자연스러운 높이에 맡깁니다."
+    ],
+    "th": [
+      "เลือกขนาดอ้างอิงที่ต้องการจริง",
+      "ตัวอย่างใช้ `h(96)` ที่องค์ประกอบแม่เพื่อกำหนดสเกลทั้งหมด การเปลี่ยนเปอร์เซ็นต์ของแถบจะเปลี่ยนเฉพาะส่วนที่เติม หากองค์ประกอบแม่สูง `96px` เมื่อเติมสามในสี่จะเหลือที่ว่าง `24px`",
+      "หากต้องการเติมพื้นที่ใต้แถบเครื่องมือ ให้เลย์เอาต์เฟล็กซ์หรือกริดที่จำกัดความสูงจัดสรรความสูงที่เหลือก่อน ลูกจึงคำนวณเปอร์เซ็นต์จากพื้นที่ที่มีขนาดแน่นอนนั้นได้ สำหรับข้อความทั่วไปที่ต้องการให้สูงตามเนื้อหาเท่านั้น ให้เอาเปอร์เซ็นต์ออกแล้วใช้ความสูงตามธรรมชาติ"
+    ],
+    "source": "https://www.w3.org/TR/css-flexbox-1/#definite-sizes"
+  }
+]

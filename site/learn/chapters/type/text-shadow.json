@@ -1,0 +1,116 @@
+[
+  {
+    "id": "read-the-offsets",
+    "keys": [
+      "none",
+      "3px 4px 0 coral",
+      "0 2px 6px gray"
+    ],
+    "en": [
+      "Read the lengths from left to right",
+      "Leave Echo unshadowed. The thin frame makes it easy to check whether a change affects the box. A nested caption can also use this value to cancel an inherited shadow.",
+      "Move the shadow 3px to the right and 4px down. The zero blur preserves sharp edges. Look inside the last letter to see how the shadow follows the curve.",
+      "Keep the shadow centered horizontally, shift it down by 2px and soften it with a 6px blur. The blur radius describes softness and does not tell you exactly how many pixels need to be clear."
+    ],
+    "tw": [
+      "由左至右讀取長度",
+      "讓 Echo 不帶陰影。細框方便確認變更是否影響盒子。內層圖說也可用這個值取消繼承來的陰影。",
+      "讓陰影向右移 3px、向下移 4px。模糊半徑為零，邊緣會保持銳利。觀察最後一個字母內側，看陰影如何沿著曲線延伸。",
+      "水平方向維持置中，向下移 2px，再用 6px 的模糊半徑柔化。模糊半徑表示柔化程度，無法直接推知需要預留幾個像素。"
+    ],
+    "cn": [
+      "从左到右读取长度",
+      "让 Echo 不带阴影。细框便于确认更改是否影响盒子。内层图片说明也可以用这个值取消继承来的阴影。",
+      "让阴影向右移 3px、向下移 4px。模糊半径为零，边缘会保持锐利。观察最后一个字母内侧，看阴影如何沿着曲线延伸。",
+      "水平方向保持居中，向下移 2px，再用 6px 的模糊半径柔化。模糊半径表示柔化程度，无法直接推断需要预留几个像素。"
+    ],
+    "ja": [
+      "長さを左から順に読む",
+      "Echo に影を付けません。細い枠でボックスに変化があるか確認できます。内側の説明文で継承した影を取り消すときにも使えます。",
+      "影を右に 3px、下に 4px 動かします。ぼかしがゼロなので輪郭はくっきりします。最後の文字の内側で曲線に沿う影を見ます。",
+      "水平位置はそのまま、下に 2px 動かして 6px のぼかしをかけます。ぼかし半径は柔らかさを表すため、空けるべき正確な幅は分かりません。"
+    ],
+    "ko": [
+      "길이를 왼쪽부터 읽기",
+      "Echo에 그림자를 표시하지 않습니다. 가는 테두리로 상자에 변화가 있는지 쉽게 확인할 수 있습니다. 안쪽 설명에서 상속한 그림자를 취소할 때도 씁니다.",
+      "그림자를 오른쪽으로 3px, 아래로 4px 옮깁니다. 흐림이 0이라 가장자리가 선명합니다. 마지막 글자 안쪽에서 그림자가 곡선을 따라가는지 살펴봅니다.",
+      "수평 위치를 유지하고 아래로 2px 옮긴 다음 6px의 흐림 효과를 줍니다. 흐림 반경은 부드러운 정도를 나타내므로 필요한 여백을 정확한 픽셀 수로 알려 주지 않습니다."
+    ],
+    "th": [
+      "อ่านค่าความยาวจากซ้ายไปขวา",
+      "ให้ Echo ไม่มีเงา กรอบบางช่วยให้ตรวจได้ว่ากล่องเปลี่ยนหรือไม่ ใช้ค่านี้กับคำบรรยายด้านในเพื่อยกเลิกเงาที่สืบทอดมาได้ด้วย",
+      "เลื่อนเงาไปขวา 3px และลง 4px รัศมีเบลอเป็นศูนย์จึงคงขอบคม ดูในตัวอักษรสุดท้ายว่าเงาตามแนวโค้งอย่างไร",
+      "คงตำแหน่งแนวนอน เลื่อนลง 2px และทำให้นุ่มด้วยรัศมีเบลอ 6px รัศมีบอกความนุ่มแต่ไม่ได้บอกจำนวนพิกเซลที่ต้องเว้นไว้อย่างแน่นอน"
+    ]
+  },
+  {
+    "id": "shadow-order",
+    "en": [
+      "Stack a crisp edge over a soft shadow",
+      "Separate shadows with commas. The first one is closest to the reader, directly behind the letters. In this sign, the small warm offset sits in front of the softer blue shadow. Reverse their order and compare the overlap.",
+      "Give the first shadow a negative horizontal offset to move its edge to the left. These offsets are physical even in right-to-left text. The blur radius must be nonnegative. CSS Text Decoration Level 3 excludes a fourth length for spread and the `inset` keyword. The Level 4 draft adds both. Keep the three-length form for broad support. In our tests Chromium and WebKit rejected the entire declaration when we added either option."
+    ],
+    "tw": [
+      "將銳利邊緣疊在柔和陰影上",
+      "用逗號分開多個陰影。第一層最靠近讀者，緊貼在字母後方。這個招牌中，稍微偏移的暖色陰影位於柔和藍色陰影前方。對調順序，比較重疊處。",
+      "把第一層陰影的水平偏移量改成負值，邊緣就會移到左方。即使文字由右至左書寫，偏移仍按實體方向計算。模糊半徑不能為負。CSS Text Decoration 第 3 級不允許以第四個長度指定擴張距離，也不接受 `inset` 關鍵字。第 4 級草案加入了這兩種寫法。若要支援較多瀏覽器，請保留三個長度。實測在 Chromium 和 WebKit，加入任一選項都會讓整項宣告失效。"
+    ],
+    "cn": [
+      "将锐利边缘叠在柔和阴影上",
+      "用逗号分开多个阴影。第一层最靠近读者，紧贴在字母后方。这个招牌中，稍微偏移的暖色阴影位于柔和蓝色阴影前方。对调顺序，比较重叠处。",
+      "把第一层阴影的水平偏移量改为负值，边缘就会移到左边。即使文字从右向左书写，偏移仍按物理方向计算。模糊半径不能为负。CSS Text Decoration 第 3 级不允许用第四个长度指定扩散距离，也不接受 `inset` 关键字。第 4 级草案加入了这两种写法。为了兼容更多浏览器，请保留三个长度。实测在 Chromium 和 WebKit 中，添加任一选项都会让整条声明失效。"
+    ],
+    "ja": [
+      "柔らかい影にくっきりした縁を重ねる",
+      "複数の影をカンマで区切ります。先頭の影が最も手前で文字のすぐ後ろに来ます。この看板では少しずらした暖色の影が柔らかい青い影の前にあります。順序を逆にして重なりを比べます。",
+      "最初の影の水平オフセットを負にすると左側に移ります。右から左に書く場合も物理方向で指定します。ぼかし半径は負にできません。CSS Text Decoration Level 3 では、広がりを表す 4 つ目の長さと `inset` キーワードは使えません。Level 4 の草案で両方が追加されました。幅広い環境に対応するには長さを三つまでにします。Chromium と WebKit で試したところ、どちらを追加しても宣言全体が無効になりました。"
+    ],
+    "ko": [
+      "부드러운 그림자 위에 선명한 가장자리 쌓기",
+      "그림자 여러 개는 쉼표로 구분합니다. 첫 번째 그림자가 독자와 가장 가깝고 글자 바로 뒤에 있습니다. 이 간판에서는 살짝 옮긴 따뜻한 색 그림자가 부드러운 파란 그림자 앞에 옵니다. 순서를 뒤집어 겹친 곳을 비교합니다.",
+      "첫 그림자에 음수 수평 오프셋을 주면 가장자리가 왼쪽으로 옮겨갑니다. 오른쪽에서 왼쪽으로 쓰는 글에서도 물리적 방향을 따릅니다. 흐림 반경은 음수가 될 수 없습니다. CSS Text Decoration Level 3은 퍼짐을 나타내는 네 번째 길이와 `inset` 키워드를 허용하지 않습니다. Level 4 초안에 둘 다 추가되었습니다. 여러 브라우저를 지원하려면 길이를 세 개까지만 쓰세요. Chromium과 WebKit에서 시험했을 때는 둘 중 어느 하나를 추가해도 선언 전체가 무효가 됐습니다."
+    ],
+    "th": [
+      "ซ้อนขอบคมไว้หน้าเงานุ่ม",
+      "คั่นเงาแต่ละชั้นด้วยจุลภาค เงาแรกอยู่ใกล้ผู้อ่านที่สุดชิดด้านหลังตัวอักษร ในป้ายนี้เงาสีอุ่นที่ขยับเล็กน้อยอยู่หน้าเงาสีน้ำเงินที่นุ่มกว่า ลองสลับลำดับแล้วเทียบส่วนซ้อนกัน",
+      "กำหนดระยะเยื้องแนวนอนของเงาแรกเป็นลบเพื่อเลื่อนขอบไปซ้าย ระยะเยื้องใช้ทิศทางกายภาพแม้เขียนจากขวาไปซ้าย รัศมีเบลอต้องไม่ติดลบ CSS Text Decoration ระดับ 3 ไม่รองรับค่าความยาวที่สี่สำหรับระยะแผ่ของเงาหรือคีย์เวิร์ด `inset` ร่างระดับ 4 เพิ่มทั้งสองตัวเลือกแล้ว หากต้องการให้ใช้ได้ในหลายเบราว์เซอร์ ให้ระบุความยาวไม่เกินสามค่า ในการทดสอบกับ Chromium และ WebKit การเพิ่มตัวเลือกใดตัวเลือกหนึ่งทำให้การประกาศทั้งหมดไม่มีผล"
+    ],
+    "css": ".sign {\n  background: #17304a;\n  color: white;\n  padding: 0.5em;\n  font: 800 36px/1.3 sans-serif;\n  text-shadow:\n    2px 2px 0 #b45125,\n    5px 6px 8px #3278be;\n}\n\n.sign small {\n  display: block;\n  font: 16px/1.5 sans-serif;\n  text-shadow: none;\n}",
+    "html": "<div class=\"sign\">Pier 8<small>Last ferry 19:00</small></div>",
+    "source": "https://www.w3.org/TR/css-text-decor-4/#text-shadow-property"
+  },
+  {
+    "id": "protect-small-type",
+    "en": [
+      "Check the small print without the effect",
+      "Disable only `text-shadow: none` on `small`. The departure time inherits both shadows, including the same 2px offset as the much larger sign. Close digits can start to run together. Restore `none` on the small print and check that every number stays clear.",
+      "Disable all shadows for a second test. The white lettering should remain easy to read against the dark panel on its own. Forced color modes can suppress text shadows, and a shadow does not add space that a reader can scroll into view."
+    ],
+    "tw": [
+      "拿掉效果，檢查小字",
+      "只停用 `small` 上的 `text-shadow: none`。出發時間會繼承兩層陰影，連 2px 的偏移量都和大得多的招牌一樣。相鄰數字可能開始黏在一起。為小字恢復 `none`，確認每個數字都清楚。",
+      "第二次測試請停用所有陰影。單靠深色面板，白字也應該容易閱讀。強制色彩模式可能隱藏文字陰影，陰影也不會額外增加可捲動到的空間。"
+    ],
+    "cn": [
+      "去掉效果，检查小字",
+      "只禁用 `small` 上的 `text-shadow: none`。出发时间会继承两层阴影，连 2px 的偏移量都和大得多的招牌一样。相邻数字可能开始粘在一起。给小字恢复 `none`，确认每个数字都清楚。",
+      "第二次测试请停用所有阴影。单靠深色面板，白字也应该容易阅读。强制颜色模式可能隐藏文字阴影，阴影也不会额外增加可滚动到的空间。"
+    ],
+    "ja": [
+      "効果を外して小さな文字を確認する",
+      "`small` の `text-shadow: none` だけを無効にします。出発時刻が両方の影を継承し、大きな看板と同じ 2px のずれが残ります。隣り合う数字がつながって見えることがあります。小さな文字に `none` を戻し、すべての数字が読めるか確認します。",
+      "次は影をすべて無効にします。暗いパネルだけでも白い文字が読みやすいことを確認します。強制カラーモードでは影が消える場合があり、影でスクロール範囲が広がることもありません。"
+    ],
+    "ko": [
+      "효과 없이 작은 글자 확인하기",
+      "`small`의 `text-shadow: none`만 끕니다. 출발 시각이 두 그림자를 모두 상속해 훨씬 큰 간판과 같은 2px 오프셋이 적용됩니다. 이웃한 숫자가 붙어 보일 수 있습니다. 작은 글자에 `none`을 복원하고 모든 숫자가 또렷한지 확인합니다.",
+      "두 번째로 그림자 전체를 끕니다. 어두운 패널만으로도 흰 글자가 읽기 쉬워야 합니다. 강제 색상 모드에서는 텍스트 그림자가 사라질 수 있고 그림자는 스크롤해 볼 수 있는 공간을 늘리지 않습니다."
+    ],
+    "th": [
+      "ตรวจข้อความเล็กเมื่อไม่มีเอฟเฟกต์",
+      "ปิดเฉพาะ `text-shadow: none` ที่ `small` เวลาออกเรือจะสืบทอดเงาทั้งสองชั้นรวมทั้งระยะเยื้อง 2px เท่าป้ายที่ใหญ่กว่ามาก ตัวเลขติดกันอาจเริ่มดูปนกัน คืนค่า `none` ที่ข้อความเล็กแล้วตรวจว่าทุกหลักยังชัดเจน",
+      "ทดสอบอีกครั้งด้วยการปิดเงาทั้งหมด ตัวอักษรสีขาวควรยังอ่านง่ายบนแผงสีเข้มเพียงอย่างเดียว โหมดบังคับสีอาจปิดเงาข้อความ และเงาไม่เพิ่มพื้นที่ที่ผู้อ่านจะเลื่อนไปดูได้"
+    ],
+    "source": "https://www.w3.org/TR/css-color-adjust-1/#forced-colors-properties"
+  }
+]

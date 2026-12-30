@@ -1,0 +1,115 @@
+[
+  {
+    "id": "word-scale",
+    "keys": [
+      "normal",
+      "12px",
+      "0.25em"
+    ],
+    "en": [
+      "How much wider will the phrase be?",
+      "Leave the separator at its natural width. A space in a proportional face can be much narrower than a space in a monospaced font at the same size.",
+      "Add 12px to each eligible separator. With two ordinary spaces, East Sea Bay takes up an extra 24px if the phrase fits on one line. Its original spaces still contribute their own widths.",
+      "With a 20px font the increase is 5px per space. A child inherits that 5px even if it uses a smaller font. Set the relative value on the child to scale it again."
+    ],
+    "tw": [
+      "整句文字會變寬多少？",
+      "保留分隔字元本身的寬度。相同字級下，比例字型中的空格可能比等寬字型中的空格窄得多。",
+      "在每個符合條件的分隔字元加上 12px。East Sea Bay 含兩個一般空格，整句若放得進同一行，就會多占 24px。原本的空格仍有自己的寬度。",
+      "字級為 20px 時，每個空格多出 5px。子元素即使用了較小的字級，繼承到的仍是 5px。若要重新依比例計算，在子元素上設定相對值。"
+    ],
+    "cn": [
+      "整句文字会变宽多少？",
+      "保留分隔字符本身的宽度。相同字号下，比例字体中的空格可能比等宽字体中的空格窄得多。",
+      "在每个符合条件的分隔字符上增加 12px。East Sea Bay 含两个普通空格，整句如果放得进同一行，就会多占 24px。原来的空格仍有自己的宽度。",
+      "字号为 20px 时，每个空格多出 5px。子元素即使用了较小的字号，继承到的仍是 5px。如果要重新按比例计算，在子元素上设置相对值。"
+    ],
+    "ja": [
+      "句全体がどれだけ広がるか",
+      "区切り文字の本来の幅を使います。同じサイズでもプロポーショナルフォントの空白は等幅フォントの空白よりかなり狭いことがあります。",
+      "対象の区切り文字ごとに 12px を足します。通常の空白が二つある East Sea Bay は、一行に収まる場合、全体で 24px 広がります。元の空白の幅も残ります。",
+      "フォントサイズが 20px なら空白ごとに 5px 広がります。子要素の文字が小さくても 5px が継承されます。比率を保ちたい場合は子要素でも相対値を指定します。"
+    ],
+    "ko": [
+      "문구가 얼마나 넓어질까",
+      "구분 문자의 원래 너비를 유지합니다. 같은 크기라도 가변폭 글꼴의 공백은 고정폭 글꼴의 공백보다 훨씬 좁을 수 있습니다.",
+      "해당하는 구분 문자마다 12px을 더합니다. East Sea Bay에는 일반 공백이 두 개 있으므로 한 줄에 들어가면 전체 너비가 24px 늘어납니다. 원래 공백의 너비도 남습니다.",
+      "글꼴 크기가 20px이면 공백마다 5px 늘어납니다. 자식 요소의 글꼴 크기가 작아져도 5px을 상속합니다. 비율에 따라 다시 계산하려면 자식에도 상대값을 지정합니다."
+    ],
+    "th": [
+      "วลีจะกว้างขึ้นเท่าไร",
+      "คงความกว้างเดิมของตัวคั่น ช่องว่างในฟอนต์ที่ความกว้างแปรตามตัวอักษรอาจแคบกว่าในฟอนต์ความกว้างคงที่มากแม้ใช้ขนาดเท่ากัน",
+      "เพิ่ม 12px ให้ตัวคั่นแต่ละตัวที่เข้าเกณฑ์ East Sea Bay มีช่องว่างธรรมดาสองตัว จึงกว้างขึ้นรวม 24px ถ้าข้อความอยู่ในบรรทัดเดียว ทั้งนี้ยังมีความกว้างเดิมของช่องว่างอยู่ด้วย",
+      "ที่ขนาดฟอนต์ 20px ช่องว่างแต่ละตัวจะกว้างขึ้น 5px องค์ประกอบลูกสืบทอดค่า 5px นี้แม้ใช้ฟอนต์เล็กกว่า ถ้าต้องการคำนวณตามสัดส่วนอีกครั้ง ให้กำหนดค่าสัมพัทธ์ที่องค์ประกอบลูก"
+    ]
+  },
+  {
+    "id": "count-spaces",
+    "en": [
+      "Count the spaces that survive",
+      "Both lines contain three spaces between the animal’s color and name. In the first line the browser collapses them to one, so turning on the 8px adjustment adds just 8px. The second line preserves all three and gains 24px. Switch off the spacing declaration to compare the two increases independently.",
+      "A nonbreaking space such as `&nbsp;` also receives extra room. It still binds the neighboring words under ordinary wrapping rules. A zero-width space such as `&#x200B;` can allow a break and still contribute no visible gap."
+    ],
+    "tw": [
+      "計算處理後留下的空格",
+      "兩行在動物的顏色和名稱之間都有三個空格。瀏覽器將第一行的空格合併成一個，所以開啟 8px 的調整只會多出 8px。第二行保留三個空格，會多出 24px。關閉詞距宣告，分別比較兩行增加的寬度。",
+      "`&nbsp;` 這類不換行空格也會得到額外空間。在一般的換行規則下，旁邊兩個詞仍會留在一起。`&#x200B;` 這類零寬空格能提供換行機會，卻不會留下看得見的空隙。"
+    ],
+    "cn": [
+      "计算处理后留下的空格",
+      "两行在动物的颜色和名称之间都有三个空格。浏览器将第一行的空格合并成一个，所以开启 8px 的调整只会多出 8px。第二行保留三个空格，会多出 24px。关闭词距声明，分别比较两行增加的宽度。",
+      "`&nbsp;` 这类不换行空格也会得到额外空间。在一般的换行规则下，旁边两个词仍会留在一起。`&#x200B;` 这类零宽空格能提供换行机会，却不会留下看得见的空隙。"
+    ],
+    "ja": [
+      "処理後に残る空白を数える",
+      "両方の行に、動物の色と名前の間に空白が三つあります。一行目ではブラウザーが空白を一つにまとめるため、8px の調整で増えるのは 8px だけです。二行目は三つとも残るので 24px 増えます。単語間隔の宣言を無効にして、それぞれの行で増えた幅を比べます。",
+      "`&nbsp;` のような改行しない空白も幅が増えます。通常の折り返し規則では前後の単語が同じ行に残ります。`&#x200B;` のようなゼロ幅スペースは目に見える隙間を作らずに改行の機会を与えます。"
+    ],
+    "ko": [
+      "처리 후 남은 공백 세기",
+      "두 줄 모두 동물의 색과 이름 사이에 공백이 세 개 있습니다. 첫 줄에서 브라우저는 공백을 하나로 합치므로 8px 조정을 켜면 8px만 늘어납니다. 둘째 줄은 세 개를 모두 유지하므로 24px 늘어납니다. 단어 간격 선언을 끄고 각 줄에서 늘어난 너비를 따로 비교합니다.",
+      "`&nbsp;` 같은 줄바꿈 없는 공백도 너비가 늘어납니다. 일반적인 줄바꿈 규칙에서 양쪽 단어는 여전히 같은 줄에 남습니다. `&#x200B;` 같은 폭 없는 공백은 눈에 보이는 간격을 남기지 않으면서 줄바꿈 기회를 제공합니다."
+    ],
+    "th": [
+      "นับช่องว่างที่เหลือหลังประมวลผล",
+      "ทั้งสองบรรทัดมีช่องว่างสามตัวระหว่างสีกับชื่อสัตว์ ในบรรทัดแรกเบราว์เซอร์ยุบช่องว่างเหลือหนึ่งตัว เมื่อเปิดการปรับระยะ 8px จึงกว้างขึ้นเพียง 8px บรรทัดที่สองเก็บทั้งสามตัวไว้ จึงกว้างขึ้น 24px ลองปิดการประกาศระยะห่างระหว่างคำแล้วเปรียบเทียบความกว้างที่เพิ่มขึ้นแยกทีละบรรทัด",
+      "ช่องว่างที่ไม่ตัดบรรทัดอย่าง `&nbsp;` ได้พื้นที่เพิ่มเช่นกัน โดยคำสองข้างยังอยู่ด้วยกันภายใต้กฎการตัดบรรทัดปกติ ส่วนช่องว่างความกว้างศูนย์อย่าง `&#x200B;` ช่วยให้ตัดบรรทัดได้โดยไม่มีช่องว่างให้เห็น"
+    ],
+    "css": ".species {\n  font: 20px monospace;\n  word-spacing: 8px;\n}\n\n.species .preserve {\n  white-space: pre;\n}",
+    "html": "<div class=\"species\">\n  <div>Red   Fox</div>\n  <div class=\"preserve\">Red   Fox</div>\n</div>",
+    "source": "https://www.w3.org/TR/css-text-3/#word-spacing-property"
+  },
+  {
+    "id": "no-separators",
+    "en": [
+      "When a translation closes the gap",
+      "An English two-word name may become a single run of characters without spaces in Japanese. The browser has no word separator to widen there. If you want two independent links with a consistent gap, make them separate items and set `gap` on their flex or grid container. The layout will then survive changes to the text and the whitespace between tags.",
+      "Check the copied phrase as well. Adding space with CSS preserves the original characters. Typing extra spaces into a place name changes the stored text."
+    ],
+    "tw": [
+      "譯文沒有空格時",
+      "由兩個單字組成的英文名稱，翻成日文後可能是一串不含空格的字元。瀏覽器找不到能加寬的分隔字元。若要讓兩個獨立連結之間有穩定的間距，請把它們分成兩個項目，並在外層的 Flex 或 Grid 容器設定 `gap`。文字和標籤之間的空白改變時，仍能保有間距。",
+      "也要檢查複製後的片語。用 CSS 增加間距會保留原始字元。直接在地名裡多打幾個空格，就會改變儲存的文字。"
+    ],
+    "cn": [
+      "译文没有空格时",
+      "由两个单词组成的英语名称，翻成日语后可能是一串不含空格的字符。浏览器找不到能加宽的分隔字符。如果要让两个独立链接之间有稳定的间距，请把它们分成两个项目，并在外层的 Flex 或 Grid 容器设置 `gap`。文字和标签之间的空白改变时，仍能保留间距。",
+      "也要检查复制后的短语。用 CSS 增加间距会保留原始字符。直接在地名里多打几个空格，就会改变存储的文本。"
+    ],
+    "ja": [
+      "訳文から空白がなくなったら",
+      "英語で二語の名前も、日本語にすると空白を挟まない一続きの文字になる場合があります。ブラウザーには広げられる区切り文字がありません。二つの独立したリンクに一定の間隔を設けるなら、別々のアイテムにして Flex や Grid のコンテナーに `gap` を指定します。文言やタグ間の空白が変わっても間隔を保てます。",
+      "コピーした語句も確かめます。CSS で間隔を広げると元の文字列が残ります。地名に余分な空白を打ち込むと保存する文字列が変わります。"
+    ],
+    "ko": [
+      "번역문에 공백이 없을 때",
+      "영어로 두 단어인 이름이 일본어로 번역되면 공백 없는 문자열이 될 수 있습니다. 브라우저가 넓힐 구분 문자가 없습니다. 독립된 링크 두 개 사이를 일정하게 띄우려면 별개의 항목으로 만들고 Flex나 Grid 컨테이너에 `gap`을 지정합니다. 문구나 태그 사이의 공백이 바뀌어도 간격을 유지할 수 있습니다.",
+      "복사한 구절도 확인합니다. CSS로 간격을 늘리면 원래 문자가 유지됩니다. 지명에 공백을 더 입력하면 저장되는 텍스트가 달라집니다."
+    ],
+    "th": [
+      "เมื่อคำแปลไม่มีช่องว่าง",
+      "ชื่อภาษาอังกฤษสองคำอาจกลายเป็นข้อความติดกันโดยไม่มีช่องว่างในภาษาญี่ปุ่น เบราว์เซอร์จึงไม่มีตัวคั่นคำให้ขยาย ถ้าต้องการเว้นระยะคงที่ระหว่างลิงก์อิสระสองลิงก์ ให้ทำเป็นคนละรายการแล้วกำหนด `gap` ที่คอนเทนเนอร์ Flex หรือ Grid ระยะห่างจะคงอยู่แม้ข้อความหรือช่องว่างระหว่างแท็กเปลี่ยนไป",
+      "ตรวจวลีที่คัดลอกด้วย การเพิ่มระยะด้วย CSS ยังคงอักขระเดิม การพิมพ์ช่องว่างเพิ่มในชื่อสถานที่จะเปลี่ยนข้อความที่เก็บไว้"
+    ]
+  }
+]

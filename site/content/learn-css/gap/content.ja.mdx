@@ -22,6 +22,12 @@ import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
 <Lab client:visible lesson="gap" title="間隔は同じで順番が変わる" caption="方向を切り替えて B を探し、縁と縁の間を横と縦に測ります。" />
 
+## 方向を切り替えて B を追う \{#read-edges\}
+
+まず `row` と `24px 8px` を選びます。A の右端から B の左端までは 8px です。次に A の下端から C の上端までを見ます。この 24px がフレックス行の間隔です。表示される数値はタイルの端を基準に測っているので、影は含みません。
+
+間隔を変えずに `column` に切り替えます。B が A の下に移り、両者の距離が 24px になります。C は右隣の行の先頭です。`12px` を選んで両方向の間隔をそろえてから `0` にすると、角の丸みだけでも隙間があるように見えることが分かります。
+
 ## ネイティブ CSS \{#css\}
 
 <Example lesson="gap" native />
@@ -34,10 +40,171 @@ import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
 マージンや均等配置で見た目の距離が広がることがあります。間隔の計算値とマージンは別々に確認します。gap はコンテナーの外縁には余白を追加しません。
 
+## 折り返す境目を 1px 単位で探す \{#one-pixel\}
+
+幅 80px のタイル 2 枚と 8px の溝には、ちょうど 168px が必要です。次の例をコピーして幅を 1px 狭めます。167px になると B が次の行に移ります。A の後ろに余分な溝は付かず、B の左端は A とそろいます。タイルの高さ 52px と行間 24px を足すので、次の行の先頭は 76px 下です。
+
+ブラウザーは各アイテムの仮の主軸サイズにマージンを含めた値を使って行を組みます。ここではどちらも 80px でマージンはありません。伸縮量を行ごとに決めるのはその後です。`flex-shrink` を増やすだけでは [2 枚のタイルは同じ行に収まりません](/learn-css/flex-wrap-early)。
+
+```html
+<div class="pair"><b>A</b><b>B</b></div>
+```
+
+```css
+.pair {
+  display: flex;
+  flex-wrap: wrap;
+  width: 168px;
+  gap: 24px 8px;
+}
+
+.pair > b { width: 80px; height: 52px; }
+```
+
+[技術資料 · www.w3.org](https://www.w3.org/TR/css-flexbox-1/#algo-line-break)
+
+## 折り返さないときは何が縮む？ \{#single-line\}
+
+タイル 2 枚のまま `flex-wrap: nowrap` にして、コンテナーを 160px に縮めます。今度は両方とも同じ行に収まる必要があります。溝 1 本を引くと残りは 152px です。最初の幅が等しく、縮小係数は既定値でラベルも短いので、各タイルは 76px になります。横の間隔は 8px のままです。次の行がないので縦の 24px は現れません。
+
+片方のラベルが長いと、自動最小サイズが大きくなる場合があります。まず各タイルの実際の幅を調べます。文字を折り返せる場合は `min-inline-size: 0` でタイルを縮められるようにし、テキストをどこで改行できるかも決めます。
+
+## 縦に並べるときは高さに上限を設ける \{#column-limit\}
+
+この書字方向で縦に並べると、折り返しを決めるのは使える高さです。高さ 52px のタイルが 4 枚、24px の溝が 3 本で合計 280px です。高さが自動のコンテナーは通常そこまで伸びるので、4 枚とも 1 列に並びます。幅を狭めるだけでは次のタイルは右に移りません。
+
+高さを 128px にすると A と B がちょうど収まり、C が次の列に移ります。127px では B も右に移ります。メニューの高さを固定する前に、増えた列が横にどれだけ広がるか確かめましょう。ラベルが折り返すなら項目の高さに余裕を持たせ、文字を拡大して試します。
+
+```html
+<nav class="menu"><b>A</b><b>B</b><b>C</b><b>D</b></nav>
+```
+
+```css
+.menu {
+  display: flex;
+  flex-flow: column wrap;
+  align-content: flex-start;
+  height: 128px;
+  gap: 24px 8px;
+}
+
+.menu > b { width: 80px; height: 52px; }
+```
+
+## 測った間隔が gap より広くなる理由 \{#distributed-space\}
+
+幅 184px、高さ 144px の横並びに戻し、`justify-content: space-between` を加えます。タイル 2 枚と溝 1 本で 168px を使い、残りは 16px です。そのすべてが同じ行の 2 枚の間に入ります。`column-gap` の計算値は 8px のままでも、端から端までの距離は 24px に広がります。
+
+次に `align-content: space-between` を指定します。2 行とその間の溝は計 128px なので、縦にも 16px 余ります。その結果 A と C の間隔は 40px になります。整列の指定を一つずつ切り替えると、行ごとの余白と複数行に配る余白を区別できます。
+
+```html
+<div class="lines"><b>A</b><b>B</b><b>C</b><b>D</b></div>
+```
+
+```css
+.lines {
+  display: flex;
+  flex-wrap: wrap;
+  width: 184px;
+  height: 144px;
+  gap: 24px 8px;
+  justify-content: space-between;
+  align-content: space-between;
+}
+
+.lines > b { width: 80px; height: 52px; }
+```
+
+溝を 8px に設定したグリッドでも、`justify-content: space-between` で[列と列の間が 40px に広がる](/learn-css/grid-gaps-too-wide)ことがあります。
+
+## 3 等分する前に溝 2 本を引く \{#thirds\}
+
+300px のツールバーで 3 項目に幅の 3 分の 1 ずつを割り当てると、それだけで 300px を使い切ります。12px の溝 2 本を加えると合計は 324px です。折り返しが有効なら 3 番目の操作部品が次の行に移ることがあります。先に 2 本分を引き、残った 276px を 3 で割ります。
+
+目標は 1 項目 92px です。開発者ツールにはエンジンのレイアウト計算の精度によって 91.984375px などと表示される場合があります。項目ごと次の行に移るときは、パディングを引いたコンテンツ幅、各項目のマージン、利用者が設定した文字サイズでの最長のラベルを調べましょう。
+
+```html
+<div class="tools"><b>A</b><b>B</b><b>C</b></div>
+```
+
+```css
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  width: 300px;
+  gap: 12px;
+}
+
+.tools > b {
+  flex: 0 0 calc((100% - 24px) / 3);
+}
+```
+
+## 外縁の余白をボックスモデルで追う \{#edge-cost\}
+
+コンテナーの幅を 184px に戻し、`border-box` にして左右に 8px ずつパディングを付けます。コンテンツ幅は 168px なので、80px のタイル 2 枚と 8px の溝がちょうど収まります。両端の余白はパディングによるものです。溝は項目の間に 1 本だけあります。
+
+次に各タイルのインライン方向の両端に 4px ずつマージンを付けます。行を組むときは 1 枚 88px です。溝を含めると必要な幅は 184px ですが、内容領域には 168px しかありません。最初のタイルの左端はパディングとマージンの合計で 12px 内側です。溝だけを消しても 176px 必要なので、折り返しは解消しません。
+
+## パーセントの基準サイズを確かめる \{#percent-reference\}
+
+高さ 40px の項目を 2 個縦に積んで、間隔を 10% にします。コンテンツの高さが 120px に決まっていれば、間隔は 12px です。高さを外すと項目からコンテナーのサイズを決める必要があります。間隔が高さに依存し、高さも間隔に依存するため、フレックスレイアウトではこの割合をゼロ基準で解決します。列は 80px になり、項目同士は接します。
+
+高さを指定せず `display: grid` に変えます。サイズ計算では 40px の行 2 本で計 80px です。実際にトラックを配置するときに 10% の溝が 8px と決まり、2 個目の下端は 88px に達して内容領域からはみ出します。オーバーフローを調べるときは両方の矩形を測ります。
+
+```html
+<div class="stack"><b>A</b><b>B</b></div>
+```
+
+```css
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10%;
+}
+
+.stack > b {
+  flex: none;
+  height: 40px;
+}
+```
+
+[技術資料 · www.w3.org](https://www.w3.org/TR/css-gaps-1/#gap-percent)
+
+## 同じ値を縦書きでも試す \{#different-axis\}
+
+`row-gap` と `column-gap` の名前は論理方向に対応します。タイルを 4 枚並べ、フレックスコンテナーに `writing-mode: vertical-rl` を指定します。並べる方向は `row` のままです。コンテナーのインライン方向を 184px、ブロック方向を 144px にします。タイルにも論理サイズを使い、文字の向きに寸法を合わせます。
+
+最初の行は右端を上から下に進みます。A と B の間は縦に 8px で、これが列の間隔です。C は左隣の行に置かれ、横に 24px の行間が空きます。`wrap-reverse` にすると行を置き始める側が変わります。どちらでも一括指定の値の順序は変わりません。
+
+```html
+<div class="labels"><b>A</b><b>B</b><b>C</b><b>D</b></div>
+```
+
+```css
+.labels {
+  writing-mode: vertical-rl;
+  display: flex;
+  flex-flow: row wrap;
+  align-content: flex-start;
+  inline-size: 184px;
+  block-size: 144px;
+  gap: 24px 8px;
+}
+
+.labels > b {
+  inline-size: 80px;
+  block-size: 52px;
+}
+```
+
 ## 関連する資料 \{#related\}
 
+- [CSS の flex-wrap プロパティ](/learn-css/flex-wrap)
+- [CSS の row-gap プロパティ](/learn-css/row-gap)
+- [CSS の column-gap プロパティ](/learn-css/column-gap)
 - [CSS Grid の auto-fit と auto-fill の違いは？](/learn-css/auto-fit)
 - [CSS を学ぶ](/learn-css)
 - [宣言](/reference/rules/declarations)
 - [Master CSS をインストールする](/guide/installation)
-- [CSS 仕様](https://www.w3.org/TR/css-align-3/#gaps)
+- [CSS 仕様](https://www.w3.org/TR/css-gaps-1/#gaps)

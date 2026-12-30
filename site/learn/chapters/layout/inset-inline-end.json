@@ -1,0 +1,87 @@
+[
+  {
+    "id": "down-the-column",
+    "keys": [
+      "0",
+      "16px",
+      "auto"
+    ],
+    "en": [
+      "Locate the last character in the column",
+      "With vertical lines running downward, the marker’s bottom edge meets the bottom of the frame. Do not infer the edge from the direction that the columns stack.",
+      "Apply `ixe(16)` to the marker. Its bottom edge now lies `104px` below the top of the `120px` frame. Its right edge remains `28px` from the right side.",
+      "Release the line end. If the line start is automatic too, the marker can return to its static position near the top of this otherwise empty column."
+    ],
+    "tw": [
+      "找出直排行末的位置",
+      "文字行由上往下延伸，所以標記的下緣貼齊外框底部。判斷行末時，請沿著文字行閱讀，別只看各行堆疊的方向。",
+      "將 `ixe(16)` 加在標記上。在高 `120px` 的外框中，標記下緣現在距頂端 `104px`，右緣仍距右側 `28px`。",
+      "解除行末限制。若行首也是自動，標記可以回到這個空白直排行頂端附近的靜態位置。"
+    ],
+    "cn": [
+      "找出竖排行尾的位置",
+      "文本行从上向下延伸，所以标记下边缘贴齐外框底部。判断行尾时，请沿着文本行阅读，别只看各行堆叠的方向。",
+      "将 `ixe(16)` 加在标记上。在高 `120px` 的外框中，标记下边缘现在距顶部 `104px`，右边缘仍距右侧 `28px`。",
+      "解除行尾限制。如果行首也是自动，标记可以回到这个空白竖排行顶部附近的静态位置。"
+    ],
+    "ja": [
+      "縦の行末を見つける",
+      "行が下に向かうので、マーカーの下端が枠の下端に接します。行の並ぶ方向だけから行末を判断しないようにします。",
+      "マーカーに `ixe(16)` を付けます。高さ `120px` の枠で、マーカーの下端は上から `104px` の位置です。右端は枠の右から `28px` を保ちます。",
+      "行末の指定を外します。行頭も自動なら、ほかに内容のないこの縦の行では上端に近い静的位置にマーカーが戻れます。"
+    ],
+    "ko": [
+      "세로줄의 끝 찾기",
+      "세로줄이 아래로 진행하므로 표시의 아래쪽 끝이 틀의 바닥에 닿습니다. 줄이 쌓이는 방향만 보고 줄 끝을 판단하지 않습니다.",
+      "표시에 `ixe(16)`을 붙입니다. 높이 `120px`인 틀에서 표시 아래쪽 끝은 위에서 `104px` 위치에 있습니다. 오른쪽 끝은 여전히 오른쪽에서 `28px` 떨어져 있습니다.",
+      "줄 끝 제약을 풉니다. 줄 시작도 자동이면 다른 내용이 없는 이 세로줄 위쪽의 정적 위치로 표시가 돌아갈 수 있습니다."
+    ],
+    "th": [
+      "หาจุดท้ายบรรทัดแนวตั้ง",
+      "บรรทัดแนวตั้งอ่านลงด้านล่าง ขอบล่างของเครื่องหมายจึงชิดด้านล่างของกรอบ อย่าตัดสินปลายบรรทัดจากทิศที่เรียงแต่ละคอลัมน์เพียงอย่างเดียว",
+      "ใส่ `ixe(16)` ที่เครื่องหมาย ในกรอบสูง `120px` ขอบล่างของเครื่องหมายอยู่ห่างจากด้านบน `104px` ขอบขวายังห่างจากขวา `28px`",
+      "ปล่อยข้อจำกัดท้ายบรรทัด หากต้นบรรทัดเป็นอัตโนมัติด้วย เครื่องหมายอาจกลับสู่ตำแหน่งตามการไหลปกติใกล้ด้านบนของคอลัมน์ที่ไม่มีเนื้อหาอื่นนี้"
+    ]
+  },
+  {
+    "id": "reverse-the-line",
+    "en": [
+      "Reverse one direction at a time",
+      "Change the frame from `vertical-rl` to `vertical-lr`. Columns now progress to the right, but A still sits above the bottom edge. Next, keep vertical writing and set `direction: rtl`. The line now runs upward, and the same end offset places A below the top edge.",
+      "You can use this pair of tests to diagnose a misplaced page marker. A rule using `bottom` alone would stay attached to the same physical edge in both tests.",
+      "For a horizontal page number on a vertical page, keep `.number` in the page’s writing mode. Set `horizontal-tb` only on the inner `span`. If you set it on `.number` instead, the inline end in left-to-right text becomes the right side and conflicts with `right`. The number loses its `16px` bottom offset."
+    ],
+    "tw": [
+      "一次反轉一個方向",
+      "將外框從 `vertical-rl` 改成 `vertical-lr`。各行現在往右排列，A 仍在底部上方。接著保留直排，設定 `direction: rtl`。此時文字行往上延伸，同一個終點偏移量會讓 A 位於頂端下方。",
+      "頁面標記位置不如預期時，可以依序做這兩個測試。若規則只用了 `bottom`，兩次測試都會固定在同一個實體邊緣。",
+      "若直排頁面上的頁碼要橫排，讓 `.number` 沿用頁面的書寫模式，只在內層 `span` 設定 `horizontal-tb`。若改在 `.number` 上設定，由左至右的文字行就會以右側為行尾，與 `right` 衝突。頁碼也就失去距底部 `16px` 的偏移量。"
+    ],
+    "cn": [
+      "一次反转一个方向",
+      "将外框从 `vertical-rl` 改成 `vertical-lr`。各行现在向右排列，A 仍在底部上方。接着保留竖排，设置 `direction: rtl`。此时文本行向上延伸，同一个终点偏移量会让 A 位于顶部下方。",
+      "页面标记位置不如预期时，可以依次做这两个测试。如果规则只用了 `bottom`，两次测试都会固定在同一个物理边缘。",
+      "若竖排页面上的页码需要横排，让 `.number` 沿用页面的书写模式，只在内层 `span` 设置 `horizontal-tb`。如果改在 `.number` 上设置，从左向右的文本行就会以右侧为行尾，与 `right` 冲突。页码也就失去了距底部 `16px` 的偏移量。"
+    ],
+    "ja": [
+      "一度に一方向ずつ反転する",
+      "枠を `vertical-rl` から `vertical-lr` に変えます。行は右に進みますが、A はまだ下端の上にあります。次に縦書きのまま `direction: rtl` を指定します。行は上に向かい、同じ終了オフセットで A が上端のすぐ下に来ます。",
+      "ページのマーカーが思った位置にないときにこの 2 つを試します。`bottom` だけを使う規則なら、どちらでも同じ物理的な辺に留まります。",
+      "縦書きのページでページ番号だけ横書きにする場合は、`.number` は縦書きのまま、内側の `span` にだけ `horizontal-tb` を設定します。`.number` に指定すると左から右の横書きでは行末が右側になり、`right` と競合します。下端からの `16px` の指定も効かなくなります。"
+    ],
+    "ko": [
+      "한 번에 한 방향씩 뒤집기",
+      "틀을 `vertical-rl`에서 `vertical-lr`로 바꿉니다. 이제 줄이 오른쪽으로 쌓이지만 A는 여전히 바닥 위에 있습니다. 다음으로 세로쓰기를 유지한 채 `direction: rtl`을 지정합니다. 줄 방향이 위로 바뀌면서 같은 끝 오프셋으로 A가 위쪽 가장자리 바로 아래에 옵니다.",
+      "페이지 표시의 위치가 이상할 때 이 두 가지를 시험합니다. `bottom`만 사용하는 규칙이면 두 경우 모두 같은 물리적 변에 붙어 있습니다.",
+      "세로쓰기 페이지에서 쪽 번호만 가로로 쓰려면 `.number`는 페이지와 같은 쓰기 모드로 두고 안쪽 `span`에만 `horizontal-tb`를 지정하세요. `.number`에 지정해 왼쪽에서 오른쪽으로 쓰면 줄 끝이 오른쪽이 되어 `right`와 충돌합니다. 번호를 아래에서 `16px` 띄우는 설정도 사라집니다."
+    ],
+    "th": [
+      "กลับทิศทางทีละแกน",
+      "เปลี่ยนกรอบจาก `vertical-rl` เป็น `vertical-lr` คอลัมน์จะเรียงไปทางขวาแต่ A ยังอยู่เหนือขอบล่าง จากนั้นคงแนวตั้งไว้และตั้ง `direction: rtl` คราวนี้บรรทัดจะอ่านขึ้นด้านบน ระยะเยื้องท้ายเท่าเดิมจึงวาง A ใต้ขอบบน",
+      "ใช้การทดสอบทั้งสองนี้เมื่อเครื่องหมายบนหน้าอยู่ผิดตำแหน่ง กฎที่ใช้เฉพาะ `bottom` จะยึดด้านทางกายภาพเดิมในการทดสอบทั้งสอง",
+      "หากต้องการแสดงเลขหน้าแนวนอนบนหน้าที่เขียนแนวตั้ง ให้ `.number` ใช้โหมดการเขียนเดียวกับหน้า แล้วกำหนด `horizontal-tb` เฉพาะ `span` ด้านใน หากกำหนดที่ `.number` แทน ท้ายบรรทัดที่อ่านจากซ้ายไปขวาจะอยู่ทางขวาและชนกับ `right` ระยะ `16px` จากขอบล่างจึงหายไป"
+    ],
+    "css": ".leaf {\n  position: relative;\n  width: 200px;\n  height: 120px;\n  writing-mode: vertical-rl;\n  background: #c8deff;\n  color: #173659;\n}\n.number {\n  position: absolute;\n  inset-inline-end: 16px;\n  right: 28px;\n}\n.number > span {\n  display: inline-block;\n  writing-mode: horizontal-tb;\n}",
+    "html": "<article class=\"leaf\">\n  <span class=\"number\"><span>24</span></span>\n</article>"
+  }
+]

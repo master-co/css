@@ -1,0 +1,124 @@
+[
+  {
+    "id": "follow-a",
+    "keys": [
+      "row",
+      "column",
+      "row-reverse",
+      "column-reverse"
+    ],
+    "en": [
+      "Locate A before looking at B",
+      "A starts at the left. B follows to its right. `align-items: flex-end` pulls both boxes down to the bottom edge.",
+      "A starts at the top. B follows below it. The same alignment rule pulls both boxes to the right edge.",
+      "A starts on the right and B follows to the left. They still touch the bottom. Reversing the main direction preserves the cross direction.",
+      "A starts at the bottom with B above. Both still touch the right edge. The source order in all four modes remains A, then B."
+    ],
+    "tw": [
+      "先找 A 再找 B",
+      "A 從左邊開始，B 跟在右邊。`align-items: flex-end` 把兩個盒子都拉到底邊。",
+      "A 從上方開始，B 接在下方。同一條對齊規則把兩個盒子都拉到右邊。",
+      "A 從右邊開始，B 接在左邊。兩項仍貼著底邊。反轉主軸時，交叉軸的方向保持不變。",
+      "A 從下方開始，B 在它上方。兩項仍貼著右邊。四種模式在原始碼中都是先 A 後 B。"
+    ],
+    "cn": [
+      "先找 A 再找 B",
+      "A 从左边开始，B 跟在右边。`align-items: flex-end` 让两个盒子都贴到底边。",
+      "A 从上方开始，B 接在下方。同一条对齐规则让两个盒子都靠右。",
+      "A 从右边开始，B 跟在左边。两项仍然贴着底边。反转主轴时，交叉轴的方向保持不变。",
+      "A 从下方开始，B 在它上方。两项仍然靠右。四种模式的源码顺序都是先 A 后 B。"
+    ],
+    "ja": [
+      "A の位置から B を探す",
+      "A は左から始まり、右に B が続きます。`align-items: flex-end` で二つのボックスは下端にそろいます。",
+      "A は上から始まり、下に B が続きます。同じ整列の規則で両方とも右端にそろいます。",
+      "A は右から始まり、左に B が続きます。下端にそろったままです。主軸を反転しても交差軸の向きは変わりません。",
+      "A は下から始まり、上に B が来ます。どちらも右端にそろったままです。四つのモードすべてでソースの順序は A、B です。"
+    ],
+    "ko": [
+      "A를 먼저 찾고 B 따라가기",
+      "A는 왼쪽에서 시작하고 오른쪽에 B가 이어집니다. `align-items: flex-end`가 두 상자를 아래쪽에 맞춥니다.",
+      "A는 위에서 시작하고 아래에 B가 이어집니다. 같은 정렬 규칙이 두 상자를 오른쪽에 맞춥니다.",
+      "A는 오른쪽에서 시작하고 B는 왼쪽으로 이어집니다. 둘은 여전히 아래에 붙습니다. 주축을 뒤집어도 교차축 방향은 유지됩니다.",
+      "A는 아래에서 시작하고 그 위에 B가 있습니다. 둘은 여전히 오른쪽에 붙습니다. 네 모드 모두 소스에서는 A 다음에 B가 나옵니다."
+    ],
+    "th": [
+      "มองหา A ก่อนแล้วค่อยดู B",
+      "A เริ่มทางซ้าย B ตามมาทางขวา `align-items: flex-end` ดึงทั้งคู่ลงชิดขอบล่าง",
+      "A เริ่มด้านบน B อยู่ถัดลงมา กฎจัดแนวเดิมดึงทั้งคู่ชิดขอบขวา",
+      "A เริ่มทางขวา B ตามมาทางซ้าย ทั้งคู่ยังชิดขอบล่าง เมื่อกลับทิศแกนหลัก ทิศของแกนขวางยังเหมือนเดิม",
+      "A เริ่มด้านล่างและ B อยู่ด้านบน ทั้งคู่ยังชิดขอบขวา ซอร์สของทั้งสี่โหมดเรียง A ก่อน B เหมือนกัน"
+    ],
+    "source": "https://www.w3.org/TR/css-flexbox-1/#flex-direction-property"
+  },
+  {
+    "id": "change-script",
+    "en": [
+      "Repeat with a different writing direction",
+      "Add `dir=\"rtl\"` to the section in the complete example. The row now starts at the right and still aligns along the bottom. In a column the top item stays first, but both labels move to the left because the cross axis follows the inline direction.",
+      "Try `writing-mode: vertical-rl` with `dir=\"ltr\"`. A row now runs down the page. Its cross axis points from right to left, so the boxes rest against the left edge. Read the computed writing mode on the flex container before drawing arrows on a screenshot."
+    ],
+    "tw": [
+      "換一種書寫方向重試",
+      "在完整範例的區段加上 `dir=\"rtl\"`。橫列會從右邊開始，仍貼著底邊。在直欄中，第一項依然在上方，但交叉軸沿著行內方向，所以兩個標籤都移到左邊。",
+      "再用 `dir=\"ltr\"` 試試 `writing-mode: vertical-rl`。這次 row 向下排列，交叉軸從右指向左，因此兩個盒子貼在左邊。要在截圖上畫方向箭頭時，先查看 Flex 容器實際算出的書寫模式。"
+    ],
+    "cn": [
+      "换一种书写方向重试",
+      "在完整示例的区段加上 `dir=\"rtl\"`。横行会从右边开始，仍然贴着底边。在纵列中，第一项依旧在上方，但交叉轴沿着行内方向，所以两个标签都会移到左边。",
+      "再用 `dir=\"ltr\"` 试试 `writing-mode: vertical-rl`。这次 row 向下排列，交叉轴从右指向左，因此两个盒子贴在左边。要在截图上画方向箭头时，先查看 Flex 容器实际计算出的书写模式。"
+    ],
+    "ja": [
+      "書字方向を変えて確認する",
+      "完全な例のセクションに `dir=\"rtl\"` を付けます。行は右から始まり、下端にそろったままです。列では最初の項目が上に残りますが、交差軸が行内方向に沿うので両方のラベルが左へ移ります。",
+      "今度は `dir=\"ltr\"` で `writing-mode: vertical-rl` を試します。行は下へ進みます。交差軸は右から左へ向かうため、ボックスは左端にそろいます。画面に矢印を描く前に、フレックスコンテナーの書字モードの計算値を確かめましょう。"
+    ],
+    "ko": [
+      "다른 쓰기 방향으로 확인하기",
+      "전체 예제의 구역에 `dir=\"rtl\"`을 추가하세요. 행은 오른쪽에서 시작하고 여전히 아래쪽에 정렬됩니다. 열에서는 첫 항목이 위에 그대로 있지만 교차축이 인라인 방향을 따라 두 레이블 모두 왼쪽으로 갑니다.",
+      "`dir=\"ltr\"`에서 `writing-mode: vertical-rl`을 적용하세요. 이번에는 행이 아래로 진행합니다. 교차축은 오른쪽에서 왼쪽을 향하므로 두 상자는 왼쪽에 붙습니다. 화면에 화살표를 그리기 전에 플렉스 컨테이너의 계산된 쓰기 모드를 확인하세요."
+    ],
+    "th": [
+      "ลองอีกครั้งเมื่อเปลี่ยนทิศการเขียน",
+      "เพิ่ม `dir=\"rtl\"` ในส่วนของตัวอย่างเต็ม แถวจะเริ่มทางขวาแต่ยังชิดล่าง ส่วนคอลัมน์ยังมีรายการแรกอยู่บนสุด แต่ป้ายทั้งสองย้ายไปทางซ้ายเพราะแกนขวางตามทิศอินไลน์",
+      "ลอง `writing-mode: vertical-rl` ร่วมกับ `dir=\"ltr\"` ตอนนี้แถวเรียงลงด้านล่าง แกนขวางชี้จากขวาไปซ้าย กล่องจึงชิดขอบซ้าย ก่อนวาดลูกศรบนภาพหน้าจอให้ตรวจค่าโหมดการเขียนที่คำนวณได้ของเฟล็กซ์คอนเทนเนอร์"
+    ]
+  },
+  {
+    "id": "reverse-the-lines",
+    "en": [
+      "Two different ends",
+      "For the horizontal row below, `wrap-reverse` swaps the start and end of the cross axis. The items fit on one line that stretches by default. To test Master CSS, remove `align-items: flex-end` from the rule and put `items-flex-end` on the `section`. The boxes stay at the top.",
+      "Replace it with `items-end`. This emits `align-items: end`, which follows the logical end on that axis. Here that is the bottom. The two alignments looked identical until the wrapping direction changed."
+    ],
+    "tw": [
+      "兩種不同的終點",
+      "下面的橫列使用 `wrap-reverse`，會交換交叉軸的起點與終點。項目放得進同一列，列按預設方式伸展。要測試 Master CSS，先從規則中移除 `align-items: flex-end`，再把 `items-flex-end` 加在 `section` 上。盒子仍然靠上。",
+      "換成 `items-end`，編譯後得到 `align-items: end`，會沿著這條軸找到邏輯終點。此例的邏輯終點在底部。要改變換行方向，才看得出兩種對齊方式的差別。"
+    ],
+    "cn": [
+      "两种不同的终点",
+      "下面的横行使用 `wrap-reverse`，会交换交叉轴的起点与终点。各项放得进同一行，行按默认方式拉伸。要测试 Master CSS，先从规则中移除 `align-items: flex-end`，再把 `items-flex-end` 加在 `section` 上。盒子仍然靠上。",
+      "换成 `items-end`，编译后得到 `align-items: end`，会沿着这条轴找到逻辑终点。本例的逻辑终点在底部。改变换行方向之后，才能看出这两种对齐方式的区别。"
+    ],
+    "ja": [
+      "二つの終端の違い",
+      "次の横書きの行では `wrap-reverse` によって交差軸の始端と終端が入れ替わります。項目は 1 行に収まり、行は既定どおり伸びます。Master CSS を試すには、規則から `align-items: flex-end` を削除し、`section` に `items-flex-end` を付けます。ボックスは上端にそろったままです。",
+      "`items-end` に置き換えると `align-items: end` が生成されます。これはその軸の論理的な終端に従うので、ここでは下端です。折り返す向きを変えるまでこの二つの配置は同じに見えます。"
+    ],
+    "ko": [
+      "두 가지 끝점의 차이",
+      "아래 가로 행에서 `wrap-reverse`는 교차축의 시작과 끝을 바꿉니다. 항목은 한 줄에 들어가고 줄은 기본 동작대로 늘어납니다. Master CSS를 시험하려면 규칙에서 `align-items: flex-end`를 지우고 `section`에 `items-flex-end`를 추가하세요. 상자는 위에 붙은 채로 유지됩니다.",
+      "`items-end`로 바꾸면 `align-items: end`가 생성됩니다. 이 값은 해당 축의 논리적 끝을 따르므로 여기서는 아래쪽입니다. 줄 바꿈 방향을 바꾸기 전에는 두 정렬이 같아 보였습니다."
+    ],
+    "th": [
+      "ปลายแกนสองแบบ",
+      "ในแถวแนวนอนด้านล่าง `wrap-reverse` จะสลับจุดเริ่มกับจุดสิ้นสุดของแกนขวาง รายการทั้งหมดอยู่ในบรรทัดเดียวและบรรทัดยืดตามค่าเริ่มต้น หากต้องการลอง Master CSS ให้ลบ `align-items: flex-end` ออกจากกฎแล้วเพิ่ม `items-flex-end` ที่ `section` กล่องจะยังชิดด้านบน",
+      "ลองเปลี่ยนเป็น `items-end` จะได้ `align-items: end` ซึ่งอิงจุดสิ้นสุดตามทิศทางการเขียนบนแกนนั้น ในที่นี้คือด้านล่าง ก่อนเปลี่ยนทิศการขึ้นบรรทัด ทั้งสองแบบดูเหมือนกัน"
+    ],
+    "css": "section {\n  display: flex;\n  flex-wrap: wrap-reverse;\n  align-items: flex-end;\n  width: 180px;\n  height: 112px;\n  gap: 6px;\n  outline: 1px dashed #698cb6;\n}\nb { padding: 6px; }",
+    "html": "<section><b>A</b><b>B</b></section>",
+    "classes": "items-flex-end items-end",
+    "source": "https://www.w3.org/TR/css-flexbox-1/#flex-wrap-property"
+  }
+]

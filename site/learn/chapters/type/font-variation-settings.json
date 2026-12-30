@@ -1,0 +1,123 @@
+[
+  {
+    "id": "axis-request",
+    "en": [
+      "Find the axis behind 720",
+      "An axis is a dimension of a variable font’s design. The `wght` axis controls weight. In the example, `(font-variation-settings:'wght'_720)` asks the current face to use position 720. The system font on your device may have no weight axis. A valid request can therefore leave the text unchanged.",
+      "Find the font actually drawing Axis 720. Inspect its list of axes, their ranges and their defaults. If the weight axis stops at 700, a request for 720 is clamped to that endpoint. If the axis is missing entirely, the browser ignores that entry. Neither outcome is a syntax error."
+    ],
+    "tw": [
+      "找出 720 背後的軸",
+      "軸是可變字型設計中的一個維度。`wght` 軸控制字重。範例的 `(font-variation-settings:'wght'_720)` 要求目前字型使用 720 這個位置。裝置上的系統字型可能沒有字重軸，因此有效的要求也可能不改變外觀。",
+      "找出實際渲染 Axis 720 的字型，檢查有哪些軸、各自的範圍和預設值。如果字重軸最高只到 700，要求 720 會被限制在這個端點。若整個軸都不存在，瀏覽器就會忽略這一項。兩種情況都不是語法錯誤。"
+    ],
+    "cn": [
+      "找出 720 背后的轴",
+      "轴是可变字体设计中的一个维度。`wght` 轴控制字重。示例中的 `(font-variation-settings:'wght'_720)` 请求当前字体使用 720 这个位置。设备上的系统字体可能没有字重轴，因此有效的请求也可能不改变外观。",
+      "找出实际渲染 Axis 720 的字体，检查有哪些轴、各自的范围和默认值。如果字重轴最高只到 700，请求 720 会被限制在这个端点。如果整个轴都不存在，浏览器会忽略这一项。两种情况都不是语法错误。"
+    ],
+    "ja": [
+      "720 を指定する軸を調べる",
+      "軸は可変フォントのデザインを変える方向の一つです。`wght` 軸は太さを制御します。例の `(font-variation-settings:'wght'_720)` は現在の書体で 720 の位置を求めます。端末のシステムフォントに太さの軸がない場合もあるため、有効な指定でも文字が変わらないことがあります。",
+      "Axis 720 を実際に描いたフォントを調べます。軸の一覧、範囲、既定値を確認します。太さの軸の上限が 700 なら、720 を指定してもその上限に制限されます。軸自体がなければブラウザーはその項目を無視します。どちらも構文エラーではありません。"
+    ],
+    "ko": [
+      "720을 지정한 축 찾기",
+      "축은 가변 글꼴 디자인을 바꾸는 차원 하나입니다. `wght` 축은 굵기를 제어합니다. 예제의 `(font-variation-settings:'wght'_720)`은 현재 서체에 위치 720을 요청합니다. 기기 시스템 글꼴에 굵기 축이 없을 수도 있어 유효한 요청이어도 텍스트가 그대로일 수 있습니다.",
+      "Axis 720을 실제로 그린 글꼴을 찾습니다. 축 목록과 범위, 기본값을 확인합니다. 굵기 축이 700까지라면 720 요청은 해당 끝값으로 제한됩니다. 축 자체가 없다면 브라우저는 그 항목을 무시합니다. 둘 다 구문 오류는 아닙니다."
+    ],
+    "th": [
+      "หาแกนที่ใช้ค่า 720",
+      "แกนคือมิติหนึ่งในการออกแบบฟอนต์แบบปรับได้ แกน `wght` ควบคุมน้ำหนัก ในตัวอย่าง `(font-variation-settings:'wght'_720)` ขอให้แบบอักษรปัจจุบันใช้ตำแหน่ง 720 ฟอนต์ระบบในอุปกรณ์ของคุณอาจไม่มีแกนน้ำหนัก ดังนั้นคำขอที่ถูกต้องจึงอาจไม่เปลี่ยนข้อความเลย",
+      "หาฟอนต์ที่ใช้วาด Axis 720 จริง ตรวจรายการแกน ช่วง และค่าเริ่มต้น หากแกนน้ำหนักสิ้นสุดที่ 700 ค่าที่ขอ 720 จะถูกจำกัดที่ปลายช่วงนั้น หากไม่มีแกนเลย เบราว์เซอร์จะละเว้นรายการนี้ ทั้งสองกรณีไม่ใช่ข้อผิดพลาดทางไวยากรณ์"
+    ]
+  },
+  {
+    "id": "axis-values",
+    "keys": [
+      "normal",
+      "'wght' 720",
+      "'wdth' 90",
+      "'slnt' -10"
+    ],
+    "en": [
+      "Read the numbers in context",
+      "Clear the explicit axis list. Higher-level properties such as `font-weight` can still choose a variation.",
+      "Ask for a weight just above conventional bold. For ordinary text, `font-weight: 720` also participates in choosing a suitable face.",
+      "Set the width axis to 90. Axis coordinates are numbers. A percentage sign after the number makes this setting invalid.",
+      "On a font with a slant axis, request ten degrees clockwise. The OpenType slant axis and CSS oblique angle use opposite signs."
+    ],
+    "tw": [
+      "看懂不同軸上的數字",
+      "清除明確指定的軸清單。`font-weight` 等高階屬性仍可選擇字型變化。",
+      "要求比一般粗體再粗一點。一般文字可用 `font-weight: 720`，同時讓這個值參與字型比對。",
+      "將寬度軸設成 90。軸的座標是數字，數字後面加百分號會讓設定失效。",
+      "若字型有傾斜軸，就要求順時針傾斜十度。OpenType 傾斜軸與 CSS 的傾斜角度使用相反的正負號。"
+    ],
+    "cn": [
+      "看懂不同轴上的数字",
+      "清除明确指定的轴列表。`font-weight` 等高级属性仍可选择字体变体。",
+      "请求比普通粗体再粗一点。一般文字可以用 `font-weight: 720`，同时让这个值参与字体匹配。",
+      "将宽度轴设为 90。轴的坐标是数字，数字后面加百分号会让设置失效。",
+      "如果字体有倾斜轴，就请求顺时针倾斜十度。OpenType 倾斜轴和 CSS 的倾斜角度使用相反的正负号。"
+    ],
+    "ja": [
+      "軸ごとの数値の意味",
+      "明示した軸のリストを解除します。`font-weight` などの上位プロパティで引き続きバリエーションを選べます。",
+      "通常の太字より少し太くします。一般的な文字には `font-weight: 720` を使うと適切な書体の選択にも反映されます。",
+      "幅の軸を 90 にします。軸の座標は数値です。数字のあとにパーセント記号を付けると無効になります。",
+      "傾斜軸のあるフォントで時計回りに 10 度の傾きを求めます。OpenType の傾斜軸と CSS の斜体の角度では正負が逆です。"
+    ],
+    "ko": [
+      "축에 따라 숫자 읽기",
+      "명시된 축 목록을 지웁니다. `font-weight` 같은 상위 속성으로는 여전히 변형을 선택할 수 있습니다.",
+      "일반적인 굵은 글씨보다 조금 더 굵게 요청합니다. 일반 텍스트라면 `font-weight: 720`을 써서 적절한 서체를 선택하는 과정에도 반영할 수 있습니다.",
+      "너비 축을 90으로 설정합니다. 축 좌표는 숫자입니다. 숫자 뒤에 퍼센트 기호를 붙이면 설정이 무효가 됩니다.",
+      "기울기 축이 있는 글꼴에서 시계 방향으로 10도 기울도록 요청합니다. OpenType 기울기 축과 CSS 오블리크 각도는 부호가 반대입니다."
+    ],
+    "th": [
+      "อ่านตัวเลขตามแกน",
+      "ล้างรายการแกนที่ระบุเอง พร็อพเพอร์ตีระดับสูงเช่น `font-weight` ยังเลือกความแปรผันได้",
+      "ขอน้ำหนักมากกว่าตัวหนาทั่วไปเล็กน้อย สำหรับข้อความทั่วไป `font-weight: 720` จะช่วยเลือกแบบอักษรที่เหมาะสมด้วย",
+      "ตั้งแกนความกว้างเป็น 90 พิกัดแกนเป็นตัวเลข การใส่เครื่องหมายเปอร์เซ็นต์หลังตัวเลขทำให้ค่านี้ใช้ไม่ได้",
+      "ในฟอนต์ที่มีแกนเอียง ขอให้เอียงตามเข็มนาฬิกาสิบองศา แกนเอียงของ OpenType ใช้เครื่องหมายบวกลบตรงข้ามกับมุมเอียงใน CSS"
+    ],
+    "source": "https://www.w3.org/TR/css-fonts-4/#font-variation-settings-def"
+  },
+  {
+    "id": "one-owner",
+    "en": [
+      "Keep one control for each axis",
+      "A label can compute to `font-weight: 400` and still look heavy. An explicit `\"wght\" 720` can override the variation implied by the weight property on the selected variable face. Moving the weight declaration lower in the same rule does not remove that axis. Compare the two labels with a font that covers both values.",
+      "When a component really needs a special axis, keep only that axis in the low-level list and use ordinary properties for weight, width and style. Each tag needs four case-sensitive printable ASCII characters in quotes. Separate entries with commas. A later `font-variation-settings` declaration replaces the entire list, so it can also remove settings you wanted to retain."
+    ],
+    "tw": [
+      "每個軸留一處控制",
+      "標籤的計算值可能是 `font-weight: 400`，看起來卻仍很粗。在選定的可變字型上，明確指定的 `\"wght\" 720` 能覆寫字重屬性隱含的軸值。把字重宣告移到同一條規則的後面也不會移除這個軸。請用涵蓋兩個值的字型比較這兩個標籤。",
+      "若元件確實需要特殊的軸，在底層清單只保留該軸，字重、字寬和樣式則用一般屬性。每個標籤都需用引號括住四個區分大小寫的可列印 ASCII 字元。各項以逗號分隔。後面的 `font-variation-settings` 宣告會替換整份清單，也可能移除你想保留的設定。"
+    ],
+    "cn": [
+      "每个轴留一处控制",
+      "标签的计算值可能是 `font-weight: 400`，看起来却仍很粗。在选定的可变字体上，明确指定的 `\"wght\" 720` 能覆盖字重属性隐含的轴值。把字重声明移到同一条规则的后面也不会移除这个轴。请用覆盖两个值的字体比较这两个标签。",
+      "如果组件确实需要特殊的轴，在底层列表中只保留该轴，字重、字宽和样式则用普通属性。每个标签都需用引号括住四个区分大小写的可打印 ASCII 字符。各项以逗号分隔。后面的 `font-variation-settings` 声明会替换整个列表，也可能移除你想保留的设置。"
+    ],
+    "ja": [
+      "一つの軸を一か所で制御する",
+      "ラベルの計算値が `font-weight: 400` でも太く見えることがあります。選択した可変フォントでは `\"wght\" 720` の明示指定が太さのプロパティから決まる軸の値を上書きできます。同じ規則で太さの宣言をあとに移しても軸指定は消えません。両方の数値に対応したフォントで二つのラベルを比べます。",
+      "コンポーネントで特殊な軸が必要なら、その軸だけを低水準のリストに残し、太さや幅、スタイルには通常のプロパティを使います。各タグは大文字と小文字を区別する印字可能な ASCII 文字 4 個を引用符で囲みます。項目はコンマで区切ります。あとの `font-variation-settings` 宣言はリスト全体を置き換え、残したかった設定まで消すことがあります。"
+    ],
+    "ko": [
+      "축 하나는 한곳에서 제어하기",
+      "레이블의 계산값이 `font-weight: 400`이어도 굵어 보일 수 있습니다. 선택된 가변 서체에서는 명시한 `\"wght\" 720`이 굵기 속성이 지정하는 축 값을 덮어쓸 수 있습니다. 같은 규칙 안에서 굵기 선언을 뒤로 옮겨도 축 지정은 사라지지 않습니다. 두 값을 모두 지원하는 글꼴에서 두 레이블을 비교하세요.",
+      "특수한 축이 꼭 필요한 컴포넌트라면 저수준 목록에 그 축만 남기고 굵기, 너비, 스타일에는 일반 속성을 씁니다. 각 태그는 대소문자를 구분하는 출력 가능한 ASCII 문자 네 개를 따옴표로 묶습니다. 쉼표로 항목을 나눕니다. 뒤의 `font-variation-settings` 선언이 목록 전체를 바꾸므로 남겨 두려던 설정도 없어질 수 있습니다."
+    ],
+    "th": [
+      "ควบคุมแต่ละแกนจากจุดเดียว",
+      "ป้ายอาจมีค่าที่คำนวณแล้วเป็น `font-weight: 400` แต่ยังดูหนา การระบุ `\"wght\" 720` โดยตรงอาจกำหนดทับค่าแกนที่มาจากพร็อพเพอร์ตีน้ำหนักของฟอนต์แบบปรับได้ที่เลือก ย้ายการประกาศน้ำหนักไปท้ายกฎเดียวกันก็ไม่ได้ลบแกนนั้น เทียบป้ายทั้งสองด้วยฟอนต์ที่รองรับทั้งสองค่า",
+      "หากคอมโพเนนต์ต้องใช้แกนพิเศษจริง ๆ ให้เก็บเฉพาะแกนนั้นในรายการระดับล่าง แล้วใช้พร็อพเพอร์ตีทั่วไปสำหรับน้ำหนัก ความกว้าง และรูปแบบ แท็กแต่ละตัวต้องมีอักขระ ASCII ที่พิมพ์ได้สี่ตัวในอัญประกาศและแยกตัวพิมพ์เล็กใหญ่ คั่นรายการด้วยจุลภาค การประกาศ `font-variation-settings` ที่ตามมาจะแทนทั้งรายการ จึงอาจลบค่าที่ต้องการเก็บไว้ด้วย"
+    ],
+    "css": ".tag {\n  font-family: system-ui, sans-serif;\n  font-size: 2rem;\n  font-variation-settings: \"wght\" 720;\n  font-weight: 400;\n}\n\n.tag.reset {\n  font-variation-settings: normal;\n}",
+    "html": "<div class=\"tag\">Ticket</div>\n<div class=\"tag reset\">Ticket</div>",
+    "source": "https://www.w3.org/TR/css-fonts-4/#font-feature-variation-resolution"
+  }
+]

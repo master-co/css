@@ -18,6 +18,12 @@ Wrapping needs a limit on the main axis. Give a column layout a height. Use `ali
 
 <Lab client:visible lesson="gap" title="Same gaps, different order" caption="Switch the direction. Find B, then measure the horizontal and vertical distances between the edges." />
 
+## Follow B as the direction changes \{#read-edges\}
+
+Start with `row` and `24px 8px`. Read the distance from the right edge of A to the left edge of B. It should be 8px. Now look down from the bottom edge of A to the top of C. That is the 24px space between flex lines. The readout uses the actual tile edges, so it ignores their shadows.
+
+Switch to `column` and leave the gap alone. B moves below A, so their edges now have 24px between them. C begins the next line to the right. Select `12px` to give both axes the same distance, then `0` to see how much of the remaining separation comes from the rounded outlines.
+
 ## Native CSS \{#css\}
 
 <Example lesson="gap" native />
@@ -30,10 +36,171 @@ Use `flex flex-wrap` on the parent. Set the row gap with `row-gap(24)` and the c
 
 Margins and distributed alignment can increase the visible distance. Check computed gaps and item margins separately. Gap adds no space at the container edges.
 
+## Find the pixel where a line breaks \{#one-pixel\}
+
+Two 80px tiles with an 8px gap need exactly 168px. Copy the example below, then reduce the width by one pixel. At 167px, B starts a new line. There is no trailing gap after A, and B starts flush against the same edge as A. The second line begins 76px below the first because the 52px tile and the 24px line gap both count.
+
+The browser collects items into lines using their outer hypothetical main sizes. Here each tile requests 80px and has no margin. The browser resolves flexible lengths separately on each line afterward. Increasing `flex-shrink` alone [cannot keep both tiles on one line](/learn-css/flex-wrap-early).
+
+```html
+<div class="pair"><b>A</b><b>B</b></div>
+```
+
+```css
+.pair {
+  display: flex;
+  flex-wrap: wrap;
+  width: 168px;
+  gap: 24px 8px;
+}
+
+.pair > b { width: 80px; height: 52px; }
+```
+
+[Technical source · www.w3.org](https://www.w3.org/TR/css-flexbox-1/#algo-line-break)
+
+## What changes when wrapping is off \{#single-line\}
+
+Keep the two tiles, set `flex-wrap: nowrap` and shrink the container to 160px. Both must now stay on a single line. Only one gap is needed, so the tiles share 152px. With equal starting sizes, default shrink factors and short labels, each tile ends up 76px wide. The 8px horizontal gap remains intact. There is no second line to receive the 24px vertical gap.
+
+A long label can impose a larger automatic minimum on one item. Inspect each tile’s resulting width before blaming the gap. If the text can wrap, give the tile room to shrink with `min-inline-size: 0` and decide where the text itself may break.
+
+## Give a column a reason to wrap \{#column-limit\}
+
+In a column the relevant limit is the available height in this writing mode. Four 52px tiles and three 24px gaps ask for 280px. With an automatic height the container can grow to that size, so all four tiles normally fit in a single column. A narrow width by itself does not force the next tile to the right.
+
+Set the height to 128px. A and B fit exactly, and C starts another column. At 127px even B moves to the right. Check how much inline space the additional columns require before applying a fixed height to a menu. If labels can wrap onto more lines, allow for taller items and try a larger text setting.
+
+```html
+<nav class="menu"><b>A</b><b>B</b><b>C</b><b>D</b></nav>
+```
+
+```css
+.menu {
+  display: flex;
+  flex-flow: column wrap;
+  align-content: flex-start;
+  height: 128px;
+  gap: 24px 8px;
+}
+
+.menu > b { width: 80px; height: 52px; }
+```
+
+## Why the ruler can show more than the gap \{#distributed-space\}
+
+Return to the 184px by 144px row layout. Add `justify-content: space-between`. The line needs 168px for the two tiles and their gutter, so 16px remain. All 16px go between the two items on that line. Their visible separation grows to 24px even though the computed `column-gap` still says 8px.
+
+Next set `align-content: space-between`. The two lines need 128px including the row gap. The container has another 16px to distribute vertically, so the distance between A and C reaches 40px. Toggle the alignment rules one by one. This separates free space inside each line from space distributed across the set of lines.
+
+```html
+<div class="lines"><b>A</b><b>B</b><b>C</b><b>D</b></div>
+```
+
+```css
+.lines {
+  display: flex;
+  flex-wrap: wrap;
+  width: 184px;
+  height: 144px;
+  gap: 24px 8px;
+  justify-content: space-between;
+  align-content: space-between;
+}
+
+.lines > b { width: 80px; height: 52px; }
+```
+
+In a grid with an 8px gap, `justify-content: space-between` can [spread the columns 40px apart](/learn-css/grid-gaps-too-wide).
+
+## Leave room for two gutters in a three-item row \{#thirds\}
+
+In a 300px toolbar, three items at one third of the width already use all 300px. Two 12px gaps bring the request to 324px. With wrapping enabled the third control can move to the next line. Subtract the two gutters from the row first, then divide the 276px available for items by three.
+
+The target is 92px per item. Developer tools may show a fraction such as 91.984375px because the calculation runs at the engine’s internal layout precision. A whole extra line deserves closer inspection. Check the content width after padding, the size of any margins and the longest control label at the user’s preferred text size.
+
+```html
+<div class="tools"><b>A</b><b>B</b><b>C</b></div>
+```
+
+```css
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  width: 300px;
+  gap: 12px;
+}
+
+.tools > b {
+  flex: 0 0 calc((100% - 24px) / 3);
+}
+```
+
+## Trace outer spacing through the box model \{#edge-cost\}
+
+Bring the container back to 184px, switch to `border-box` sizing and add 8px of padding on each side. The content width becomes 168px. Two 80px tiles and the 8px gap still fit exactly. Padding makes the inset at the edges. There is still just one gap between the items.
+
+Now give each tile 4px of margin on both inline sides. Each tile contributes 88px to line formation. The pair and their gap require 184px inside a content box that has only 168px. Inspect the first tile’s left edge. Its offset is now 12px, made up of padding and margin. Removing the gap alone still leaves 176px of requested space, so the pair continues to wrap.
+
+## Check the reference size for a percentage gap \{#percent-reference\}
+
+Stack two 40px items in a column and ask for a 10% gap. With a definite 120px content height, the gap is 12px. Remove the height and the container must derive its size from the items. The percentage now depends on a size that also depends on the gap. Flex layout resolves this cyclic percentage against zero. The column measures 80px and the items touch.
+
+Change the container to `display: grid` with no set height. The two 40px rows still contribute 80px to sizing. When the tracks are laid out, the 10% gap resolves to 8px. The bottom of the second item now reaches 88px, beyond the container’s content box. Look at both rectangles when investigating overflow.
+
+```html
+<div class="stack"><b>A</b><b>B</b></div>
+```
+
+```css
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10%;
+}
+
+.stack > b {
+  flex: none;
+  height: 40px;
+}
+```
+
+[Technical source · www.w3.org](https://www.w3.org/TR/css-gaps-1/#gap-percent)
+
+## Try the same values in vertical writing \{#different-axis\}
+
+The names `row-gap` and `column-gap` describe logical directions. Take the four tiles and set `writing-mode: vertical-rl` on the flex container. Leave the direction at `row`. Make the container 184px along its inline axis and 144px along its block axis. Use logical sizes for the tiles too, so their dimensions follow the text.
+
+The first line now runs from top to bottom on the right. A and B are separated vertically by the 8px column gap. C begins the next line to the left, across a horizontal 24px row gap. Switching to `wrap-reverse` moves the starting side for the lines. The values in the shorthand keep their original order in both cases.
+
+```html
+<div class="labels"><b>A</b><b>B</b><b>C</b><b>D</b></div>
+```
+
+```css
+.labels {
+  writing-mode: vertical-rl;
+  display: flex;
+  flex-flow: row wrap;
+  align-content: flex-start;
+  inline-size: 184px;
+  block-size: 144px;
+  gap: 24px 8px;
+}
+
+.labels > b {
+  inline-size: 80px;
+  block-size: 52px;
+}
+```
+
 ## Related reading \{#related\}
 
+- [CSS flex-wrap](/learn-css/flex-wrap)
+- [CSS row-gap](/learn-css/row-gap)
+- [CSS column-gap](/learn-css/column-gap)
 - [CSS Grid auto-fit or auto-fill?](/learn-css/auto-fit)
 - [Learn CSS](/learn-css)
 - [Declarations](/reference/rules/declarations)
 - [Install Master CSS](/guide/installation)
-- [CSS specification](https://www.w3.org/TR/css-align-3/#gaps)
+- [CSS specification](https://www.w3.org/TR/css-gaps-1/#gaps)

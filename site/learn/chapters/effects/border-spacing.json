@@ -1,0 +1,126 @@
+[
+  {
+    "id": "space-two-axes",
+    "keys": [
+      "0",
+      "10px",
+      "4px 8px",
+      "0 12px"
+    ],
+    "en": [
+      "Compare the horizontal and vertical gaps",
+      "Bring the cell borders together without merging them. The initial value is zero, but a browser style sheet may give `table` a 2px gap. Set `border-spacing: 0` explicitly for a continuous line under each row.",
+      "Leave 10px in both directions. The space also surrounds the outermost cells. In Master CSS, `border-spacing(10)` sets this single distance on the table.",
+      "Leave 4px between columns and 8px between rows in this horizontal table. Use `(border-spacing:4px_8px)` when the two distances differ.",
+      "Set the columns flush and give each row room above and below. Adjacent rows share one gap, so the distance between their borders is 12px."
+    ],
+    "tw": [
+      "比較水平與垂直間距",
+      "讓儲存格的框線靠在一起，仍各自繪製。初始值雖然是零，瀏覽器的樣式表卻可能為 `table` 設定 2px 間距。若要讓每列下方的分隔線連成一條，請明確設定 `border-spacing: 0`。",
+      "兩個方向都留 10px，最外側的儲存格四周也會有間距。使用 Master CSS 時，在表格加上 `border-spacing(10)` 就能指定這個共同距離。",
+      "在這張水平表格中，欄與欄之間留 4px，列與列之間留 8px。兩個距離不同時，使用 `(border-spacing:4px_8px)`。",
+      "讓欄與欄緊貼，資料列上下留白。相鄰兩列共用一道間隙，因此框線之間的距離是 12px。"
+    ],
+    "cn": [
+      "比较水平和垂直间距",
+      "让单元格的边框靠在一起，仍各自绘制。虽然初始值是零，浏览器的样式表却可能为 `table` 设置 2px 间距。要让每行下方的分隔线连成一条，请显式设置 `border-spacing: 0`。",
+      "两个方向都留 10px，最外侧的单元格周围也有间距。使用 Master CSS 时，给表格加上 `border-spacing(10)` 就能指定这个共同距离。",
+      "在这张水平表格中，列与列之间留 4px，行与行之间留 8px。两个距离不同时，使用 `(border-spacing:4px_8px)`。",
+      "让列与列紧贴，数据行上下留白。相邻两行共用一道间隙，因此边框之间的距离是 12px。"
+    ],
+    "ja": [
+      "横と縦の間隔を比べる",
+      "セルの線を結合せずに隣り合わせます。初期値はゼロですが、ブラウザーのスタイルシートが `table` に 2px の間隔を指定していることがあります。各行の下の線をつなげるには、`border-spacing: 0` を明示します。",
+      "両方向に 10px 空けます。一番外側のセルの周囲にも間隔ができます。Master CSS では表に `border-spacing(10)` を付けて共通の距離を設定します。",
+      "この横書きの表では列間を 4px、行間を 8px 空けます。距離が異なる場合は `(border-spacing:4px_8px)` を使います。",
+      "列は隙間なく並べ、行の上下に空きを取ります。隣り合う行は 1 つの隙間を共有するので、線から線までの距離は 12px です。"
+    ],
+    "ko": [
+      "가로 간격과 세로 간격 비교하기",
+      "셀 테두리를 합치지 않고 맞닿게 합니다. 초깃값은 0이지만 브라우저 스타일시트에서 `table`에 2px 간격을 지정하기도 합니다. 각 행 아래의 선이 끊기지 않도록 `border-spacing: 0`을 명시하세요.",
+      "두 방향 모두 10px씩 띄웁니다. 가장자리 셀의 바깥에도 간격이 생깁니다. Master CSS에서는 표에 `border-spacing(10)`을 적용해 이 거리를 한 번에 정합니다.",
+      "이 가로쓰기 표의 열 사이는 4px, 행 사이는 8px입니다. 두 거리가 다르면 `(border-spacing:4px_8px)`를 쓰세요.",
+      "열은 붙이고 행 위아래에는 여유를 둡니다. 이웃한 두 행이 간격 하나를 공유하므로 테두리 사이는 12px입니다."
+    ],
+    "th": [
+      "เทียบช่องว่างแนวนอนกับแนวตั้ง",
+      "วางขอบเซลล์ให้ชิดกันโดยไม่รวมเส้น แม้ค่าเริ่มต้นเป็นศูนย์ แต่สไตล์ชีตของเบราว์เซอร์อาจกำหนดระยะ 2px ให้ `table` หากต้องการเส้นต่อเนื่องใต้แต่ละแถว ให้ระบุ `border-spacing: 0` โดยตรง",
+      "เว้น 10px ทั้งสองแนว รวมถึงรอบเซลล์ที่อยู่นอกสุดด้วย ใน Master CSS ใส่ `border-spacing(10)` บนตารางเพื่อกำหนดระยะเดียวกันนี้",
+      "ในตารางแนวนอนนี้ เว้น 4px ระหว่างคอลัมน์และ 8px ระหว่างแถว ใช้ `(border-spacing:4px_8px)` เมื่อระยะสองแนวต่างกัน",
+      "วางคอลัมน์ชิดกันแล้วเว้นที่เหนือและใต้แต่ละแถว แถวที่ติดกันใช้ช่องว่างร่วมกันช่องเดียว ระยะระหว่างขอบจึงเป็น 12px"
+    ],
+    "classes": "(border-spacing:4px_8px)"
+  },
+  {
+    "id": "include-the-outside",
+    "en": [
+      "Account for the outside gaps",
+      "The two columns in this example create three horizontal spaces. Count one before A, one between A and B and one after B. Going from zero to `10px` adds 30px to the table’s natural width when the cells keep their sizes. Two rows add another 30px to its height.",
+      "Now try `4px 8px`. The same table gains 12px in width and 24px in height compared with zero spacing. Add 6px of padding on the table and the first cell begins 10px from the inside of the left border. The gap between columns stays at 4px.",
+      "A table with a constrained width may absorb some of the extra spacing by narrowing cells. Test a long product name next to a price. If the price starts wrapping, inspect the outside gaps as well as the columns."
+    ],
+    "tw": [
+      "別漏算外圍的間距",
+      "範例的兩欄會產生三道水平間隙。A 前面一道、A 和 B 之間一道、B 後面一道。儲存格尺寸不變時，從零改為 `10px`，表格自然寬度就會增加 30px。兩列也會讓高度增加 30px。",
+      "再試 `4px 8px`。同一張表格比零間距時多了 12px 寬和 24px 高。在表格加上 6px 內距，第一個儲存格到左框線內緣的距離就變成 10px。欄與欄之間仍是 4px。",
+      "若表格有寬度限制，部分新增的間距可能由儲存格變窄來吸收。把很長的商品名稱放在價格旁測試。若價格開始換行，除了欄寬也要檢查外圍間距。"
+    ],
+    "cn": [
+      "别漏算外围间距",
+      "示例的两列会产生三道水平间隙。A 前面一道、A 和 B 之间一道、B 后面一道。单元格尺寸不变时，从零改为 `10px`，表格自然宽度就会增加 30px。两行也会让高度增加 30px。",
+      "再试试 `4px 8px`。同一张表格比零间距时多了 12px 宽和 24px 高。给表格加上 6px 内边距，第一个单元格到左边框内缘的距离就变为 10px。列与列之间仍是 4px。",
+      "如果表格有宽度限制，单元格可能会变窄，腾出一部分新增的间距。把很长的商品名称放在价格旁边测试。如果价格开始换行，除了列宽还要检查外围间距。"
+    ],
+    "ja": [
+      "外側の間隔も数える",
+      "例の 2 列には横方向の隙間が 3 つあります。A の前、A と B の間、B の後ろです。セルの大きさが一定なら、ゼロから `10px` にすると表の自然な幅は 30px 増えます。行も 2 つあるので高さは 30px 増えます。",
+      "次は `4px 8px` を試します。間隔がゼロのときと比べて幅が 12px、高さが 24px 増えます。表に 6px のパディングを加えると、左の境界線の内端から最初のセルまで 10px になります。列間は 4px のままです。",
+      "表の幅に制約があると、セルの幅が狭くなることで間隔の一部が確保される場合があります。長い商品名の横に価格を置いて試します。価格が折り返すときは列幅に加えて外側の間隔も確認します。"
+    ],
+    "ko": [
+      "바깥쪽 간격도 포함하기",
+      "예제의 열 두 개에는 가로 간격이 세 곳 있습니다. A 앞, A와 B 사이, B 뒤입니다. 셀 크기가 그대로일 때 0에서 `10px`로 바꾸면 표의 자연스러운 너비가 30px 늘어납니다. 행도 두 개라 높이가 30px 늘어납니다.",
+      "이제 `4px 8px`을 써 보세요. 간격이 0일 때보다 너비는 12px, 높이는 24px 늘어납니다. 표에 패딩 6px을 주면 왼쪽 테두리 안쪽에서 첫 셀까지가 10px이 됩니다. 열 사이는 여전히 4px입니다.",
+      "표 너비에 제약이 있다면 셀이 좁아지면서 새 간격의 일부를 확보할 수 있습니다. 긴 제품명 옆에 가격을 놓아 보세요. 가격이 줄바꿈되면 열 너비와 바깥쪽 간격을 함께 확인하세요."
+    ],
+    "th": [
+      "นับช่องว่างรอบนอกด้วย",
+      "สองคอลัมน์ในตัวอย่างมีช่องแนวนอนสามช่อง ได้แก่ ก่อน A ระหว่าง A กับ B และหลัง B เมื่อขนาดเซลล์คงเดิม การเปลี่ยนจากศูนย์เป็น `10px` ทำให้ความกว้างตามธรรมชาติของตารางเพิ่ม 30px สองแถวก็ทำให้ความสูงเพิ่ม 30px เช่นกัน",
+      "ลองเปลี่ยนเป็น `4px 8px` เมื่อเทียบกับระยะศูนย์ ตารางจะกว้างขึ้น 12px และสูงขึ้น 24px หากเพิ่มระยะห่างด้านในตาราง 6px เซลล์แรกจะเริ่มห่างจากขอบซ้ายด้านใน 10px ส่วนช่องระหว่างคอลัมน์ยังคง 4px",
+      "หากจำกัดความกว้างตาราง เซลล์อาจแคบลงเพื่อให้มีที่สำหรับช่องว่างที่เพิ่มขึ้นบางส่วน ทดลองวางชื่อสินค้ายาว ๆ ข้างราคา หากราคาเริ่มขึ้นบรรทัดใหม่ ให้ตรวจช่องว่างรอบนอกพร้อมกับความกว้างคอลัมน์"
+    ]
+  },
+  {
+    "id": "trace-a-missing-gap",
+    "en": [
+      "Find an invisible gap",
+      "Set a temporary dark background on the table and a light one on each cell. The channels reveal the table’s background. If they remain absent, inspect `border-collapse` on the table. A value of `collapse` disables spacing even when developer tools show a positive spacing declaration.",
+      "Set spacing on the table itself. A rule on a row or cell cannot enlarge one particular seam. Only nonnegative lengths are valid. For spacing that grows with text, try `0 .5em` on the table and check the table’s own font size."
+    ],
+    "tw": [
+      "找出看不見的間隙",
+      "暫時把表格背景改成深色，各儲存格設為淺色。間隙會露出表格的背景。若還是沒出現，檢查表格的 `border-collapse`。即使開發者工具顯示正值的間距宣告，`collapse` 仍會停用間距。",
+      "間距要設定在表格本身。在個別列或儲存格上寫規則，無法只把某一道間隙加寬。有效值只能是非負長度。要讓間距隨文字放大，可以在表格設定 `0 .5em`，並確認表格自己的字級。"
+    ],
+    "cn": [
+      "找出看不见的间隙",
+      "暂时把表格背景改成深色，各单元格设为浅色。间隙会露出表格的背景。如果还是没有出现，检查表格的 `border-collapse`。即使开发者工具显示正值的间距声明，`collapse` 仍会停用间距。",
+      "间距要设置在表格本身。在单独的行或单元格上写规则，不能只把某一道间隙加宽。有效值只能是非负长度。要让间距随文字放大，可以在表格上设置 `0 .5em`，并确认表格自己的字号。"
+    ],
+    "ja": [
+      "見えない隙間を探す",
+      "一時的に表の背景を暗く、各セルの背景を明るくします。隙間から表の背景が見えます。まだ現れない場合は表の `border-collapse` を確認します。開発者ツールに正の間隔の宣言が表示されても、`collapse` では間隔が無効になります。",
+      "間隔は表自体に指定します。行やセルのルールで特定の境目だけ広げることはできません。指定できるのはゼロ以上の長さです。文字に連動させたいときは表に `0 .5em` を指定し、表自身の文字サイズを確認します。"
+    ],
+    "ko": [
+      "보이지 않는 간격 찾기",
+      "표 배경을 잠시 어둡게 하고 각 셀 배경은 밝게 하세요. 틈으로 표의 배경이 보입니다. 여전히 없다면 표의 `border-collapse`를 확인하세요. 개발자 도구에 간격이 양수로 선언돼 있어도 `collapse`이면 적용되지 않습니다.",
+      "간격은 표 자체에 설정하세요. 특정 경계만 넓히려고 행이나 셀에 지정해도 효과가 없습니다. 0 이상의 길이만 유효합니다. 글자에 맞춰 간격을 늘리려면 표에 `0 .5em`을 지정하고 표 자체의 글자 크기를 확인하세요."
+    ],
+    "th": [
+      "หาช่องว่างที่มองไม่เห็น",
+      "ตั้งพื้นหลังตารางเป็นสีเข้มและพื้นหลังแต่ละเซลล์เป็นสีอ่อนชั่วคราว ช่องว่างจะเผยพื้นหลังตาราง หากยังไม่เห็น ให้ตรวจ `border-collapse` บนตาราง ค่า `collapse` ปิดการเว้นระยะแม้เครื่องมือสำหรับนักพัฒนาจะแสดงการประกาศระยะเป็นค่าบวก",
+      "กำหนดระยะบนตารางเอง กฎบนแถวหรือเซลล์ขยายเฉพาะช่องใดช่องหนึ่งไม่ได้ ใช้ได้เฉพาะความยาวที่ไม่ติดลบ หากต้องการให้ระยะขยายตามตัวอักษร ลองใช้ `0 .5em` บนตารางแล้วตรวจขนาดตัวอักษรของตารางเอง"
+    ]
+  }
+]

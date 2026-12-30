@@ -1,0 +1,107 @@
+[
+  {
+    "id": "compare-the-matches",
+    "en": [
+      "Why only B grows",
+      "Both labels match the same class. B is the control. Its `16px` padding shows that the class reached the browser, matched an element and produced a valid length. On A, expand `padding-left` in the Computed panel to trace the winning `4px` back to `#pin`.",
+      "The two rules are normal author declarations in the same `utilities` layer. The ID scores `1-0-0`. The generated selector for `p(16)` is a single class, `0-1-0`. Escaping its parentheses in CSS adds no weight."
+    ],
+    "tw": [
+      "只有 B 變大的原因",
+      "兩個標籤都符合相同類別。先把 B 當作對照組。它有 `16px` 內距，表示類別已送到瀏覽器，能選到元素，也產生了有效的長度。再到 A 的計算樣式面板展開 `padding-left`，就能從生效的 `4px` 回頭找到 `#pin`。",
+      "兩條規則都在 `utilities` 層，都是一般的作者宣告。ID 的權重是 `1-0-0`。`p(16)` 編譯出的選擇器只有一個類別，權重是 `0-1-0`。CSS 裡為括號加上的跳脫字元不會提高權重。"
+    ],
+    "cn": [
+      "为什么只有 B 变大",
+      "两个标签都匹配同一个类。先用 B 做对照。它有 `16px` 内边距，说明类已经送达浏览器，能够匹配元素，也产生了有效长度。再到 A 的计算样式面板展开 `padding-left`，就能从生效的 `4px` 追溯到 `#pin`。",
+      "两条规则都是 `utilities` 层中的普通作者声明。ID 选择器的优先级是 `1-0-0`。`p(16)` 编译出的选择器只有一个类，优先级为 `0-1-0`。CSS 中转义括号不会提高选择器优先级。"
+    ],
+    "ja": [
+      "B だけが大きくなる理由",
+      "両方のラベルに同じクラスが一致します。比較対象は B です。パディングが `16px` なら、そのクラスがブラウザーに届き、要素に一致して、有効な長さを指定できています。次に A の計算済みスタイルで `padding-left` を展開し、採用された `4px` を `#pin` までたどります。",
+      "どちらも `utilities` レイヤーにある作成者の通常宣言です。ID の詳細度は `1-0-0` です。`p(16)` から生成されたセレクターはクラス一つで `0-1-0` です。CSS で丸括弧をエスケープしても詳細度は増えません。"
+    ],
+    "ko": [
+      "B만 커지는 이유",
+      "두 레이블 모두 같은 클래스에 일치합니다. B를 비교 기준으로 삼으세요. B의 패딩이 `16px`이면 클래스가 브라우저에 전달되어 요소에 일치하고 유효한 길이를 만들어 냈다는 뜻입니다. 이제 A의 계산된 스타일 패널에서 `padding-left`를 펼쳐 적용된 `4px`의 출처인 `#pin`을 찾으세요.",
+      "두 규칙은 같은 `utilities` 레이어의 일반 작성자 선언입니다. ID의 명시도는 `1-0-0`입니다. `p(16)`으로 생성한 선택자는 클래스 하나이므로 `0-1-0`입니다. CSS에서 괄호를 이스케이프해도 명시도는 늘지 않습니다."
+    ],
+    "th": [
+      "ทำไมมีแค่ B ที่ใหญ่ขึ้น",
+      "ป้ายทั้งสองตรงกับคลาสเดียวกัน ใช้ B เป็นตัวเทียบ ระยะด้านใน `16px` ยืนยันว่าคลาสมาถึงเบราว์เซอร์แล้ว ตรงกับองค์ประกอบ และให้ค่าความยาวที่ถูกต้อง จากนั้นขยาย `padding-left` ในแผง Computed ของ A เพื่อไล่จากค่า `4px` ที่มีผลกลับไปถึง `#pin`",
+      "ทั้งสองกฎใช้การประกาศปกติของผู้เขียนในเลเยอร์ `utilities` เดียวกัน ความเจาะจงของซีเล็กเตอร์ ID คือ `1-0-0` ซีเล็กเตอร์ที่สร้างจาก `p(16)` เป็นคลาสเดียว จึงมีค่า `0-1-0` การเอสเคปวงเล็บใน CSS ไม่เพิ่มความเจาะจง"
+    ]
+  },
+  {
+    "id": "lower-the-default",
+    "en": [
+      "Keep the fragment link",
+      "The ID stays in the markup so `#pin` still works as a fragment. Put only the styling selector inside `:where()`. Everything in its argument contributes zero specificity, so the class now wins even when the default appears later in the same layer.",
+      "An attribute selector such as `[id=\"pin\"]` behaves differently. It ties the class at `0-1-0` and leaves this contest to source order."
+    ],
+    "tw": [
+      "保留頁內連結",
+      "在標記中保留 ID，頁內連結 `#pin` 就照常可用。只要把樣式規則的選擇器放進 `:where()`。括號裡的部分權重為零，所以在同一層裡，就算預設規則寫在後面，類別還是會生效。",
+      "屬性選擇器 `[id=\"pin\"]` 的結果不同。它和類別的權重都是 `0-1-0`，這時要看兩者在樣式表裡的順序。"
+    ],
+    "cn": [
+      "保留页内链接",
+      "保留标记中的 ID，页内链接 `#pin` 就能照常使用。只把样式规则的选择器放进 `:where()`。括号中的部分优先级为零，所以在同一层里，即使默认规则写在后面，类也会生效。",
+      "属性选择器 `[id=\"pin\"]` 的结果不同。它和类的优先级都是 `0-1-0`，这时要看两者在样式表中的顺序。"
+    ],
+    "ja": [
+      "ページ内リンクを残す",
+      "マークアップの ID は残し、`#pin` へのリンクを維持します。スタイルのセレクターだけを `:where()` に入れます。引数の詳細度はゼロなので、同じレイヤーで既定の規則が後にあってもクラスが勝ちます。",
+      "属性セレクター `[id=\"pin\"]` を使うとクラスと同じ `0-1-0` になるため、この場合はソース内の順序で決まります。"
+    ],
+    "ko": [
+      "페이지 내 링크 유지하기",
+      "마크업의 ID는 남겨서 `#pin` 링크를 유지합니다. 스타일 선택자만 `:where()`로 감싸세요. 인수의 명시도가 0이 되므로 같은 레이어 안에서 기본 규칙이 뒤에 나와도 클래스가 이깁니다.",
+      "속성 선택자 `[id=\"pin\"]`은 동작이 다릅니다. 클래스와 명시도가 `0-1-0`으로 같아 이 경우 소스 순서로 결정됩니다."
+    ],
+    "th": [
+      "คงลิงก์ภายในหน้าไว้",
+      "เก็บ ID ในมาร์กอัปเพื่อให้ลิงก์ `#pin` ยังใช้ได้ ครอบเฉพาะซีเล็กเตอร์ของกฎสไตล์ด้วย `:where()` ทุกอย่างในอาร์กิวเมนต์มีความเจาะจงเป็นศูนย์ คลาสจึงชนะได้แม้กฎเริ่มต้นจะมาทีหลังในเลเยอร์เดียวกัน",
+      "ซีเล็กเตอร์แอตทริบิวต์ `[id=\"pin\"]` ให้ผลต่างออกไป ค่าความเจาะจง `0-1-0` เท่ากับคลาส กรณีนี้จึงตัดสินกันด้วยลำดับในซอร์ส"
+    ],
+    "css": "@layer utilities {\n  .roomy { padding: 16px; }\n  :where(#pin) { padding: 4px; }\n}",
+    "html": "<b id=\"pin\" class=\"roomy\">A</b>",
+    "source": "https://www.w3.org/TR/selectors-4/#zero-matches"
+  },
+  {
+    "id": "verify-the-layer",
+    "en": [
+      "When lowering specificity changes nothing",
+      "Inspect the layer badge on the winning rule. A normal unlayered `:where(#pin)` still beats a normal class inside `utilities`. Layer precedence is decided first.",
+      "In a project with the Master CSS base layer order, move the component's default to `components`. The normal utility in the later layer then wins even if the earlier rule keeps its ID selector. Confirm each side of the padding, particularly if another rule sets only one edge."
+    ],
+    "tw": [
+      "降低權重仍沒變化時",
+      "查看生效規則的層級標示。未分層的一般 `:where(#pin)` 仍會贏過 `utilities` 裡的一般類別，因為要先比較層的優先順序。",
+      "專案若採用 Master CSS 基礎樣式的分層順序，可以把元件預設值移到 `components`。就算較早的規則保留 ID 選擇器，較晚一層的一般 utility 仍會生效。逐邊檢查內距，尤其要留意只設定單邊的規則。"
+    ],
+    "cn": [
+      "降低选择器优先级后仍没有变化",
+      "查看生效规则的层级标记。未分层的普通 `:where(#pin)` 仍会胜过 `utilities` 里的普通类，因为要先比较层的优先顺序。",
+      "如果项目采用 Master CSS 基础样式的分层顺序，可以把组件默认值移到 `components`。即使较早的规则保留 ID 选择器，较晚一层的普通工具类也会生效。逐边检查内边距，特别留意只设置一条边的规则。"
+    ],
+    "ja": [
+      "詳細度を下げても変わらないとき",
+      "採用された規則のレイヤー表示を確認します。レイヤー外の通常の `:where(#pin)` は `utilities` 内の通常のクラスより優先されます。レイヤーの優先順位が先に決まるためです。",
+      "Master CSS の基本スタイルのレイヤー順を使っている場合は、コンポーネントの既定値を `components` に移します。先の規則に ID を残しても後のレイヤーの通常ユーティリティが勝ちます。片側だけを指定する規則に注意し、四辺のパディングを確認します。"
+    ],
+    "ko": [
+      "명시도를 낮춰도 달라지지 않는 경우",
+      "적용된 규칙의 레이어 표시를 확인하세요. 레이어 우선순위가 먼저 결정되므로 레이어 밖의 일반 `:where(#pin)` 규칙은 `utilities` 안의 일반 클래스보다 우선합니다.",
+      "Master CSS 기본 스타일의 레이어 순서를 쓴다면 컴포넌트 기본값을 `components`로 옮기세요. 앞선 규칙에 ID 선택자를 남겨도 뒤쪽 레이어의 일반 유틸리티가 이깁니다. 한쪽만 지정한 규칙이 있는지 주의하며 네 방향의 패딩을 확인하세요."
+    ],
+    "th": [
+      "เมื่อลดความเจาะจงแล้วไม่เห็นผล",
+      "ดูป้ายเลเยอร์ของกฎที่ชนะ กฎปกติ `:where(#pin)` ที่อยู่นอกเลเยอร์ยังชนะคลาสปกติใน `utilities` เพราะระบบเทียบลำดับเลเยอร์ก่อน",
+      "ถ้าใช้ลำดับเลเยอร์ตามสไตล์พื้นฐานของ Master CSS ให้ย้ายค่าเริ่มต้นของคอมโพเนนต์ไปไว้ใน `components` ยูทิลิตีปกติในเลเยอร์ถัดไปจะชนะแม้กฎเดิมยังใช้ซีเล็กเตอร์ ID ตรวจระยะด้านในทั้งสี่ด้าน โดยเฉพาะเมื่อมีกฎอื่นกำหนดแค่ด้านเดียว"
+    ],
+    "css": "@layer components, utilities;\n@layer components {\n  #pin { padding: 4px; }\n}\n@layer utilities {\n  .roomy { padding: 16px; }\n}",
+    "html": "<b id=\"pin\" class=\"roomy\">A</b>",
+    "source": "https://www.w3.org/TR/css-cascade-5/#layer-ordering"
+  }
+]

@@ -1,0 +1,184 @@
+[
+  {
+    "id": "peel-back",
+    "en": [
+      "What the color switch removes",
+      "Look at the background of the time label. The rule for `#note` in `base` supplies sky blue. A class in `utilities` supplies gold. The class wins for these normal declarations even though an ID would win a specificity comparison inside the same layer. Here the browser has settled the layer order first.",
+      "Switch to `revert-layer`. The browser looks past the utilities layer for this property on this element, so the background becomes sky blue. Other properties of the label stay in place. Try changing the base color in the source. The second state follows that change, which tells you why hard-coding sky blue again would be a different decision."
+    ],
+    "tw": [
+      "切換顏色時，略過了哪一層？",
+      "觀察時間標籤的背景。`base` 裡的 `#note` 提供天藍色，`utilities` 裡的類別則提供金色。同一層裡比較選擇器權重時，ID 通常會贏。但這裡比較一般宣告，瀏覽器先依層的順序決定結果，所以類別的金色生效。",
+      "切到 `revert-layer`，瀏覽器會略過這個元素在 utilities 層對這個屬性的設定，背景便回到天藍色。標籤的其他屬性仍然保留。試著修改原始碼裡的基礎顏色，第二個狀態會跟著變。若直接再寫一次天藍色，就失去了這個連動。"
+    ],
+    "cn": [
+      "切换颜色时，跳过了哪一层？",
+      "观察时间标签的背景。`base` 中的 `#note` 提供天蓝色，`utilities` 中的类提供金色。同一层内比较选择器优先级时，ID 通常会胜出。但这里比较普通声明，浏览器先根据层的顺序决定结果，所以类的金色生效。",
+      "切换到 `revert-layer`，浏览器会跳过该元素在 utilities 层对这个属性的设置，背景回到天蓝色。标签的其他属性仍然保留。试着修改源码里的基础颜色，第二个状态会跟着变化。如果直接再写一次天蓝色，就失去了这种联动。"
+    ],
+    "ja": [
+      "色を切り替えるとどのレイヤーが外れる？",
+      "時刻ラベルの背景を見ます。`base` の `#note` が空色を、`utilities` のクラスが金色を指定します。同じレイヤー内で詳細度を比較すれば ID が優先されますが、ここでは通常宣言のレイヤー順で先に決着し、クラスの金色が使われます。",
+      "`revert-layer` に切り替えると、この要素のこのプロパティについて utilities をさかのぼり、空色の背景が現れます。他のプロパティはそのままです。ソースで基準の色を変えてみます。後者の状態も連動して変わります。空色をもう一度直接指定した場合には得られない動作です。"
+    ],
+    "ko": [
+      "색을 바꾸면 어떤 레이어가 빠질까?",
+      "시간 레이블의 배경을 보세요. `base`의 `#note`가 하늘색을, `utilities`의 클래스가 금색을 지정합니다. 같은 레이어에서 명시도를 비교하면 ID가 이기지만 이 예제의 일반 선언은 레이어 순서에서 이미 결론이 나므로 클래스의 금색이 적용됩니다.",
+      "`revert-layer`로 바꾸면 이 요소의 해당 속성에 대해 utilities 레이어를 건너뛰어 배경이 하늘색이 됩니다. 다른 속성은 그대로입니다. 소스에서 기본 색을 바꿔 보세요. 두 번째 상태가 변경을 따라갑니다. 하늘색을 한 번 더 직접 지정하면 이런 연동이 사라집니다."
+    ],
+    "th": [
+      "เมื่อสลับสีจะข้ามชั้นใด",
+      "ดูพื้นหลังป้ายเวลา กฎ `#note` ใน `base` ให้สีฟ้า ส่วนคลาสใน `utilities` ให้สีทอง หากเทียบความเจาะจงของซีเล็กเตอร์ในเลเยอร์เดียวกัน ID จะชนะ แต่ในตัวอย่างนี้เบราว์เซอร์พิจารณาลำดับคาสเคดเลเยอร์ของการประกาศปกติก่อน จึงใช้สีทองจากคลาส",
+      "เปลี่ยนเป็น `revert-layer` เบราว์เซอร์จะข้ามชั้น utilities สำหรับพร็อพเพอร์ตีนี้บนองค์ประกอบนี้ พื้นหลังจึงกลับเป็นสีฟ้า ส่วนค่าอื่นยังอยู่ ลองแก้สีพื้นฐานในโค้ด สถานะที่สองจะเปลี่ยนตาม หากเขียนสีฟ้าซ้ำโดยตรงก็จะเสียการเชื่อมโยงนี้"
+    ]
+  },
+  {
+    "id": "reserve-order",
+    "en": [
+      "Reserve the names before loading the rules",
+      "Place a layer order statement before the rules that use those names. The first declaration of a name reserves its place. In the example, `utilities` has the later place even though the block for `base` comes last. A second statement listing the same names in reverse order cannot rearrange them.",
+      "You can reopen a named layer in a different file. New rules join that existing layer, where their selectors and source order can matter again. A block written as `@layer { … }` has no reusable name. Two separate anonymous blocks create two different layers, so they are a poor fit when several files need to contribute to the same group."
+    ],
+    "tw": [
+      "先排定名稱，再載入各層規則",
+      "在使用層名稱的規則之前，先寫一行層順序宣告。名稱第一次出現時，位置就保留了。範例裡 `base` 的區塊寫在最後，順序較後的層仍然是 `utilities`。即使再寫一行，把相同名稱反過來列，也無法重新排列它們。",
+      "在另一個檔案可以繼續寫同名層。新規則會加入原來的層，層內又會用到選擇器和原始碼順序。若只寫 `@layer { … }`，就沒有可重用的名稱。兩個匿名區塊會建立兩層，想讓多個檔案共同補充同一層時，不適合這樣寫。"
+    ],
+    "cn": [
+      "先排好名称，再加载各层规则",
+      "在使用层名称的规则之前，先写一行层顺序声明。名称第一次出现时，位置就保留了。示例中 `base` 的块写在最后，顺序更靠后的层仍然是 `utilities`。即使再写一行，把同样的名称倒过来列，也无法重新排列它们。",
+      "在另一个文件中可以继续写同名层。新规则加入原来的层，层内又会用到选择器和源码顺序。只写 `@layer { … }` 就没有可复用的名称。两个匿名块会建立两个不同的层，如果多个文件需要共同补充同一层，就不适合这样写。"
+    ],
+    "ja": [
+      "規則を読み込む前に名前の順序を決める",
+      "名前を使う規則より先にレイヤー順を宣言します。名前の位置は最初に宣言した時点で確保されます。例では `base` のブロックが最後にありますが、順序が後なのは `utilities` です。同じ名前を逆順に並べた文を追加しても並べ直せません。",
+      "別のファイルで同じ名前のレイヤーを開き直すことはできます。新しい規則が既存のレイヤーに入り、その中ではセレクターやソース順が再び関わります。`@layer { … }` には再利用できる名前がありません。匿名ブロックを二つ書くと別々のレイヤーになるので、複数のファイルで一つのグループを構成する用途には向きません。"
+    ],
+    "ko": [
+      "규칙을 불러오기 전에 이름 순서 정하기",
+      "이름을 사용하는 규칙보다 앞에 레이어 순서 선언을 두세요. 처음 이름을 선언할 때 자리가 정해집니다. 예제는 `base` 블록이 마지막에 있지만 순서가 뒤인 레이어는 `utilities`입니다. 같은 이름들을 거꾸로 나열한 선언을 다시 넣어도 순서가 바뀌지 않습니다.",
+      "다른 파일에서 같은 이름의 레이어를 다시 열 수 있습니다. 새 규칙이 기존 레이어에 들어가고 그 안에서는 선택자와 소스 순서가 다시 영향을 줍니다. `@layer { … }` 블록에는 재사용할 이름이 없습니다. 익명 블록을 두 개 쓰면 서로 다른 두 레이어가 생기므로 여러 파일이 같은 그룹에 규칙을 더해야 할 때는 적합하지 않습니다."
+    ],
+    "th": [
+      "จองลำดับชื่อก่อนโหลดกฎ",
+      "วางคำสั่งจัดลำดับชั้นก่อนกฎที่ใช้ชื่อเหล่านั้น ตำแหน่งจะถูกจองเมื่อประกาศชื่อครั้งแรก ในตัวอย่างนี้แม้บล็อก `base` จะอยู่ท้ายสุด แต่ชั้นที่มีลำดับหลังคือ `utilities` การประกาศชื่อเดิมอีกครั้งในลำดับกลับกันไม่สามารถสลับตำแหน่งได้",
+      "คุณเปิดชั้นชื่อเดิมในอีกไฟล์ได้ กฎใหม่จะอยู่ในเลเยอร์เดิม ซึ่งซีเล็กเตอร์และลำดับในโค้ดจะมีผลอีกครั้ง ถ้าเขียนแค่ `@layer { … }` จะไม่มีชื่อให้ใช้ต่อ บล็อกนิรนามสองบล็อกสร้างคนละชั้น จึงไม่เหมาะเมื่อหลายไฟล์ต้องเพิ่มกฎเข้ากลุ่มเดียวกัน"
+    ],
+    "css": "@layer base, utilities;\n\n@layer utilities {\n  p { color: teal; }\n}\n\n@layer base {\n  #note { color: purple; }\n}",
+    "html": "<p id=\"note\">A</p>",
+    "source": "https://www.w3.org/TR/css-cascade-5/#layer-empty"
+  },
+  {
+    "id": "project-entry",
+    "en": [
+      "Trace the layer order in Master CSS",
+      "The public `@master/css/base.css` entry declares the order shown below. Read from the beginning for normal declarations. A default can override a base rule, a component can override that default, and a generated utility can override the component for the same property. You can inspect the compiled program for the label to see which layer wraps the generated rule.",
+      "Keep the order declaration ahead of stylesheets that open these layers. Loading an isolated utility output before the order has been established can reserve its name too early. When debugging an integration, inspect the final style and link elements in document order. Compare the first occurrence of each layer name with the intended sequence.",
+      "Add `(color:teal)` beside `notice`. The generated utility changes A from purple to teal."
+    ],
+    "tw": [
+      "追蹤 Master CSS 專案裡的層順序",
+      "公開入口 `@master/css/base.css` 宣告了下面這組順序。看一般宣告時，從前往後讀。同一個屬性，預設樣式可以覆蓋基礎規則，元件可以覆蓋預設樣式，產生的 utility 又可以覆蓋元件。展開時間標籤的編譯結果，看看產生的規則包在哪一層。",
+      "讓順序宣告排在開啟這幾層的樣式表之前。如果先載入單獨輸出的 utility，可能會太早占住 utilities 的位置。排查整合問題時，依文件順序檢查最後產生的 style 和 link 元素，對照各層名稱第一次出現的位置是否符合預期。",
+      "在 `notice` 旁加上 `(color:teal)`，產生的 utility 會把 A 從紫色改成藍綠色。"
+    ],
+    "cn": [
+      "追踪 Master CSS 项目里的层顺序",
+      "公共入口 `@master/css/base.css` 声明了下面这组顺序。看普通声明时，从前向后读。同一个属性，默认样式可以覆盖基础规则，组件可以覆盖默认样式，生成的工具类又可以覆盖组件。展开时间标签的编译结果，看看生成的规则包在哪一层。",
+      "让顺序声明排在开启这些层的样式表之前。如果先加载单独输出的工具类，可能会过早占住 utilities 的位置。排查集成问题时，按照文档顺序检查最终生成的 style 和 link 元素，对照各层名称第一次出现的位置是否符合预期。",
+      "在 `notice` 旁加上 `(color:teal)`，生成的工具类会把 A 从紫色改为蓝绿色。"
+    ],
+    "ja": [
+      "Master CSS のエントリーで順序を追う",
+      "公開エントリーの `@master/css/base.css` には次の順序が宣言されています。通常宣言は先頭から読みます。同じプロパティについて、既定スタイルはベース規則を、コンポーネントは既定スタイルを、生成されたユーティリティはコンポーネントを上書きできます。時刻ラベルのコンパイル結果を開き、生成規則がどのレイヤーに入るか確認します。",
+      "順序の宣言を各レイヤーを開くスタイルシートよりも前に置きます。ユーティリティだけの出力を先に読み込むと、名前の位置が早く決まりすぎる場合があります。統合時の問題を調べるには、最終的な style と link 要素を文書順にたどり、各レイヤー名の初出を想定した順序と照らし合わせます。",
+      "`notice` の隣に `(color:teal)` を加えると、生成されたユーティリティで A が紫から青緑に変わります。"
+    ],
+    "ko": [
+      "Master CSS 진입점에서 레이어 순서 추적하기",
+      "공개 진입점 `@master/css/base.css`는 아래 순서를 선언합니다. 일반 선언은 앞에서부터 읽으세요. 같은 속성에 대해 기본 스타일이 기초 규칙을 덮고, 컴포넌트가 기본 스타일을 덮고, 생성된 유틸리티가 컴포넌트를 덮을 수 있습니다. 시간 레이블의 컴파일 결과를 열고 생성된 규칙을 감싼 레이어를 확인하세요.",
+      "각 레이어를 여는 스타일시트보다 앞에 순서 선언을 두세요. 유틸리티만 담은 출력을 먼저 불러오면 그 이름의 자리가 너무 일찍 정해질 수 있습니다. 통합 문제를 조사할 때는 최종 style과 link 요소를 문서 순서대로 살펴보고 각 레이어 이름이 처음 나온 위치를 의도한 순서와 비교하세요.",
+      "`notice` 옆에 `(color:teal)`을 추가하면 생성된 유틸리티가 A를 보라색에서 청록색으로 바꿉니다."
+    ],
+    "th": [
+      "ตามลำดับชั้นจากจุดเข้า Master CSS",
+      "จุดเข้าสาธารณะ `@master/css/base.css` ประกาศลำดับตามด้านล่าง สำหรับการประกาศปกติให้อ่านจากต้นไปท้าย ในพร็อพเพอร์ตีเดียวกัน สไตล์เริ่มต้นเขียนทับกฎพื้นฐานได้ คอมโพเนนต์เขียนทับสไตล์เริ่มต้นได้ และยูทิลิตีที่สร้างขึ้นเขียนทับคอมโพเนนต์ได้ เปิดผลคอมไพล์ของป้ายเวลาแล้วดูว่าชั้นใดครอบกฎที่สร้างขึ้น",
+      "วางคำสั่งจัดลำดับไว้ก่อนสไตล์ชีตที่เปิดชั้นเหล่านี้ หากโหลดผลลัพธ์ที่มีแค่ยูทิลิตีก่อนกำหนดลำดับ ชื่อชั้นนั้นอาจจองตำแหน่งเร็วเกินไป เมื่อตรวจปัญหาการเชื่อมต่อ ให้ไล่ดูองค์ประกอบ style และ link ที่ได้จริงตามลำดับเอกสาร แล้วเทียบจุดที่ชื่อแต่ละชั้นปรากฏครั้งแรกกับลำดับที่ตั้งใจ",
+      "เพิ่ม `(color:teal)` ข้าง `notice` ยูทิลิตีที่สร้างขึ้นจะเปลี่ยน A จากสีม่วงเป็นสีเขียวอมฟ้า"
+    ],
+    "css": "@layer theme, base, defaults, components, utilities;\n\n@layer components {\n  .notice { color: purple; }\n}",
+    "html": "<p class=\"notice\">A</p>",
+    "classes": "(color:teal)"
+  },
+  {
+    "id": "children",
+    "en": [
+      "Read nested names from the outside in",
+      "Compare `ui.defaults` with `app`. The order of the outer names decides this contest. If `app` comes after `ui`, a normal declaration in app can override every nested ui layer. Adding `ui.last` near the end of a file does not move it outside its parent.",
+      "Now stay inside `ui`. Rules written directly inside it follow its named sublayers for normal precedence. In the example, A is purple. The rule for the ID is inside `ui.defaults` while the type selector is directly inside `ui`. If the result surprises you, write down each complete layer path before comparing selectors."
+    ],
+    "tw": [
+      "從外往內讀巢狀層名稱",
+      "比較 `ui.defaults` 和 `app` 時，要先看外層名稱的順序。如果 `app` 排在 `ui` 之後，app 裡的一般宣告能覆蓋 ui 的各個子層。即使在檔案末端新增 `ui.last`，它仍然留在自己的父層裡。",
+      "接著只看 `ui` 內部。對一般宣告而言，直接寫在這一層的規則排在具名子層之後。範例中的 A 會是紫色。ID 規則放在 `ui.defaults`，型別選擇器則直接放在 `ui`。若結果出乎意料，先寫下每條規則完整的層路徑，再比較選擇器。"
+    ],
+    "cn": [
+      "从外向内读嵌套层名称",
+      "比较 `ui.defaults` 和 `app` 时，要先看外层名称的顺序。如果 `app` 排在 `ui` 之后，app 里的普通声明可以覆盖 ui 的各个子层。即使在文件末尾新增 `ui.last`，它依然留在自己的父层中。",
+      "接着只看 `ui` 内部。对普通声明来说，直接写在这一层的规则排在具名子层之后。示例中的 A 会是紫色。ID 规则放在 `ui.defaults`，类型选择器直接放在 `ui`。如果结果出乎意料，先写下每条规则完整的层路径，再比较选择器。"
+    ],
+    "ja": [
+      "入れ子の名前を外側から読む",
+      "`ui.defaults` と `app` を比べるときは、外側の名前の順序で決まります。`app` が `ui` の後なら、app の通常宣言は ui のすべてのサブレイヤーを上書きできます。ファイルの末尾に `ui.last` を追加しても、親の外には出ません。",
+      "今度は `ui` の中だけを見ます。通常宣言では直下の規則が名前付きサブレイヤーの後に並びます。例の A は紫です。ID の規則は `ui.defaults` の中、型セレクターは `ui` の直下にあります。予想外の結果なら、セレクターの比較に入る前に各規則のレイヤー名を先頭から書き出します。"
+    ],
+    "ko": [
+      "중첩된 이름을 바깥부터 읽기",
+      "`ui.defaults`와 `app`을 비교할 때는 바깥 이름의 순서가 먼저 결정합니다. `app`이 `ui` 뒤에 있으면 app의 일반 선언이 ui의 모든 중첩 레이어를 덮을 수 있습니다. 파일 끝에 `ui.last`를 추가해도 부모 바깥으로 나가지 않습니다.",
+      "이제 `ui` 내부만 보세요. 일반 선언에서는 바로 안에 작성한 규칙이 이름 있는 하위 레이어보다 뒤에 옵니다. 예제의 A는 보라색입니다. ID 규칙은 `ui.defaults` 안에 있고 유형 선택자는 `ui` 바로 안에 있습니다. 결과가 예상과 다르면 선택자를 비교하기 전에 각 규칙의 레이어 경로를 처음부터 적어 보세요."
+    ],
+    "th": [
+      "อ่านชื่อชั้นซ้อนจากนอกเข้าใน",
+      "เมื่อเทียบ `ui.defaults` กับ `app` ลำดับของชื่อชั้นนอกเป็นตัวตัดสิน ถ้า `app` อยู่หลัง `ui` การประกาศปกติใน app จะเขียนทับชั้นย่อยทุกชั้นของ ui ได้ แม้เพิ่ม `ui.last` ใกล้ท้ายไฟล์ ชั้นนี้ก็ยังอยู่ในชั้นแม่",
+      "ต่อไปดูเฉพาะใน `ui` สำหรับการประกาศปกติ กฎที่เขียนลงในชั้นนี้โดยตรงอยู่หลังชั้นย่อยที่มีชื่อ ในตัวอย่าง A จึงเป็นสีม่วง กฎของ ID อยู่ใน `ui.defaults` ส่วนซีเล็กเตอร์ชนิดอยู่ใน `ui` โดยตรง ถ้าผลไม่ตรงที่คิด ให้จดเส้นทางชั้นแบบเต็มของแต่ละกฎก่อนเทียบซีเล็กเตอร์"
+    ],
+    "css": "@layer ui {\n  p { color: purple; }\n}\n\n@layer ui.defaults {\n  #note { color: teal; }\n}",
+    "html": "<p id=\"note\">A</p>"
+  },
+  {
+    "id": "migration",
+    "en": [
+      "Move an existing stylesheet into a layer",
+      "Suppose you add a `components` layer alongside an existing stylesheet of unlayered rules. The new normal declarations can lose even to a simple older selector. If you control the old sheet, give it a named layer at the import site. Reserve its place before the application layer and check a small set of shared elements before moving the next sheet.",
+      "In a small test, paste a vendor rule into the first block below and an application override into the second. Use ordinary declarations first. Then search the vendor sheet for `!important`. Important declarations reverse the layer priority, so moving the same rules can have the opposite effect on them. Review those cases separately."
+    ],
+    "tw": [
+      "把現有樣式表移進層裡",
+      "常見的搬移方式，是在舊有的未分層規則旁加上新的 `components` 層。這時舊樣式即使選擇器簡單，也可能蓋過新的一般宣告。若能調整舊樣式表的載入方式，可以在匯入時替它指定層名稱。先讓它排在應用程式的層之前，檢查幾個共用元素，再搬下一份樣式表。",
+      "小範圍測試時，把第三方規則貼進下面的第一個區塊，應用程式的覆寫放在第二個。先測一般宣告，再搜尋第三方樣式表裡的 `!important`。重要宣告的層順序會反轉，所以同一次搬移對它們可能有相反效果。請把這些情況分開檢查。"
+    ],
+    "cn": [
+      "把现有样式表移入层中",
+      "常见的迁移方式是在旧的未分层规则旁增加一个新的 `components` 层。这时旧样式即使选择器简单，也可能盖过新的普通声明。如果能调整旧样式表的加载方式，可以在导入时为它指定层名。先让它排在应用层之前，检查几个共用元素，再迁移下一份样式表。",
+      "小范围测试时，把第三方规则放进下面第一个块，应用的覆盖规则放进第二个。先测普通声明，再搜索第三方样式表里的 `!important`。重要声明的层顺序会反转，所以同一次迁移对它们可能有相反效果。请单独检查这些情况。"
+    ],
+    "ja": [
+      "既存のスタイルシートをレイヤーに移す",
+      "移行時には、レイヤー外の古い規則と新しい `components` レイヤーが並ぶことがあります。古いセレクターが単純でも新しい通常宣言が負ける場合があります。読み込み方を変更できるなら、インポート時に古いシートのレイヤー名を指定します。アプリのレイヤーより前に位置を確保し、共通の要素を数個確認してから次のシートを移します。",
+      "小さく試すには、次の最初のブロックに外部の規則を、二つ目にアプリ側の上書きを置きます。通常宣言を先に試してから、外部シートで `!important` を探します。重要宣言はレイヤーの優先順が逆になるため、同じ移行が逆の効果を持つ場合があります。分けて確認してください。"
+    ],
+    "ko": [
+      "기존 스타일시트를 레이어로 옮기기",
+      "레이어가 없는 기존 규칙 옆에 새 `components` 레이어를 두고 이전을 시작하는 경우가 많습니다. 이때 단순한 기존 선택자도 새 일반 선언을 이길 수 있습니다. 기존 시트를 불러오는 방식을 바꿀 수 있다면 가져올 때 레이어 이름을 지정하세요. 앱 레이어 앞에 자리를 정하고 공통 요소 몇 개를 확인한 뒤 다음 시트를 옮기세요.",
+      "작게 시험하려면 아래 첫 블록에 외부 규칙을, 두 번째 블록에 앱의 재정의 규칙을 넣으세요. 일반 선언을 먼저 확인한 뒤 외부 시트에서 `!important`를 찾아보세요. 중요 선언에서는 레이어 우선순위가 반대라서 같은 변경이 정반대 결과를 낼 수 있습니다. 이런 경우는 따로 검토하세요."
+    ],
+    "th": [
+      "ย้ายสไตล์ชีตเดิมเข้าเลเยอร์",
+      "หลายโครงการเริ่มย้ายโดยเพิ่มชั้น `components` ข้างกฎเดิมที่ไม่ได้อยู่ในชั้นใด การประกาศปกติในเลเยอร์ใหม่อาจแพ้แม้แต่กฎเก่าที่ใช้ซีเล็กเตอร์เรียบง่าย ถ้าควบคุมการโหลดชีตเก่าได้ ให้ระบุชื่อชั้นตอนนำเข้า จองตำแหน่งไว้ก่อนชั้นของแอปแล้วตรวจองค์ประกอบที่ใช้ร่วมกันสองสามจุดก่อนย้ายชีตถัดไป",
+      "ลองในขอบเขตเล็ก ๆ โดยใส่กฎจากภายนอกในบล็อกแรกด้านล่างและกฎที่แอปเขียนทับในบล็อกที่สอง ลองใช้การประกาศปกติก่อนแล้วค้นหา `!important` ในชีตภายนอก ลำดับของเลเยอร์จะกลับกันสำหรับการประกาศที่สำคัญ การย้ายครั้งเดียวกันจึงอาจให้ผลตรงข้ามกับกฎกลุ่มนี้ ให้ตรวจแยกต่างหาก"
+    ],
+    "css": "@layer vendor, app;\n\n@layer vendor {\n  #label { color: navy; }\n}\n\n@layer app {\n  .status { color: teal; }\n}",
+    "html": "<p id=\"label\" class=\"status\">A</p>",
+    "source": "https://www.w3.org/TR/css-cascade-5/#layering"
+  }
+]

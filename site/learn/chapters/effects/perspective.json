@@ -1,0 +1,207 @@
+[
+  {
+    "id": "edge-lengths",
+    "en": [
+      "Read the near and far edges",
+      "The card is 124px wide and 72px high. Its center stays on the drawing plane. Turning the card 48 degrees around its vertical axis brings one edge about 46px toward you and sends the other about 46px away. The angle stays fixed when you change the viewing distance.",
+      "For a point at depth `z` and viewing distance `d`, the projected scale is `d / (d - z)`. Substitute a distance of 180px and a depth of 46px to get a factor of about 1.34. The near edge therefore looks about 97px high. The far edge has negative depth and looks about 57px high.",
+      "Use the difference between those two heights to judge the intensity of the effect. The height of the actual layout box remains 72px."
+    ],
+    "tw": [
+      "判讀近端與遠端的邊長",
+      "卡片寬 124px、高 72px，中心留在繪圖平面上。繞垂直軸旋轉 48 度，會讓一側邊緣向你靠近約 46px，另一側遠離約 46px。改變觀看距離時，角度保持固定。",
+      "若某點的深度是 `z`、觀看距離是 `d`，投影倍率就是 `d / (d - z)`。代入 180px 的距離和 46px 的深度，得到約 1.34 倍，因此近端看起來高約 97px。遠端的深度是負值，看起來高約 57px。",
+      "可以用兩端的高度差判斷透視效果的強弱。卡片的排版盒高度仍是 72px。"
+    ],
+    "cn": [
+      "判断近端和远端的边长",
+      "卡片宽 124px、高 72px，中心留在绘图平面上。绕垂直轴旋转 48 度，会让一侧边缘向你靠近约 46px，另一侧远离约 46px。改变观察距离时，角度保持不变。",
+      "如果某点的深度是 `z`、观察距离是 `d`，投影缩放系数就是 `d / (d - z)`。代入 180px 的距离和 46px 的深度，得到约 1.34 倍，因此近端看上去高约 97px。远端的深度为负值，看上去高约 57px。",
+      "可以用两端的高度差判断透视效果的强弱。卡片的布局盒高度仍为 72px。"
+    ],
+    "ja": [
+      "手前と奥の辺の長さを読む",
+      "カードは幅 124px、高さ 72px です。中心を描画平面に置いたまま縦軸の周りに 48 度回すと、片方の辺が手前に約 46px、もう一方が奥に約 46px 移動します。視点までの距離を変えても角度は一定です。",
+      "点の奥行きを `z`、視点までの距離を `d` とすると投影倍率は `d / (d - z)` です。距離に 180px、奥行きに 46px を入れると約 1.34 倍になります。手前の辺の見かけの高さは約 97px です。奥の辺は奥行きが負になるので約 57px に見えます。",
+      "この二辺の高さの差から遠近感の強さを判断できます。レイアウト上のボックスの高さは 72px のままです。"
+    ],
+    "ko": [
+      "가까운 변과 먼 변의 길이 읽기",
+      "카드는 너비 124px, 높이 72px입니다. 중심을 그리는 평면에 둔 채 세로축을 따라 48도 돌리면 한쪽 변은 약 46px 가까워지고 반대편 변은 약 46px 멀어집니다. 시점 거리를 바꿔도 각도는 그대로입니다.",
+      "어떤 점의 깊이가 `z`이고 시점까지의 거리가 `d`라면 투영 배율은 `d / (d - z)`입니다. 거리에 180px, 깊이에 46px을 넣으면 약 1.34배가 됩니다. 따라서 가까운 변의 높이는 약 97px로 보입니다. 먼 변은 깊이가 음수여서 약 57px로 보입니다.",
+      "두 변의 높이 차이로 원근감의 강도를 판단할 수 있습니다. 레이아웃 상자 높이는 여전히 72px입니다."
+    ],
+    "th": [
+      "ดูความยาวขอบด้านใกล้และไกล",
+      "การ์ดกว้าง 124px สูง 72px จุดกึ่งกลางยังอยู่บนระนาบที่วาด เมื่อหมุนรอบแกนตั้ง 48 องศา ขอบด้านหนึ่งจะเข้ามาใกล้ประมาณ 46px ส่วนอีกด้านไกลออกไปประมาณ 46px เมื่อเปลี่ยนระยะมอง มุมยังเท่าเดิม",
+      "สำหรับจุดที่มีความลึก `z` และระยะมอง `d` อัตราขยายของภาพฉายคือ `d / (d - z)` แทนระยะมองด้วย 180px และความลึกด้วย 46px จะได้ประมาณ 1.34 เท่า ขอบด้านใกล้จึงดูสูงประมาณ 97px ส่วนด้านไกลมีความลึกติดลบและดูสูงประมาณ 57px",
+      "ใช้ผลต่างของความสูงทั้งสองด้านเพื่อประเมินความชัดของมิติความลึก กล่องในเลย์เอาต์ยังสูง 72px"
+    ],
+    "source": "https://drafts.csswg.org/css-transforms-2/#perspective"
+  },
+  {
+    "id": "distance-scale",
+    "keys": [
+      "none",
+      "180px",
+      "800px",
+      "40em"
+    ],
+    "en": [
+      "Set the viewing distance",
+      "Remove the parent’s projection. The turned card still appears narrower, but its vertical edges have equal lengths. Use this as a baseline to separate rotation from projection.",
+      "An eye close to this small card exaggerates the depth difference. Check how far the corners extend beyond the space reserved by layout.",
+      "The near edge now measures about 76px in this example. This gentler projection leaves more room for text and neighboring cards.",
+      "Tie the viewing distance to the parent’s font size. At 16px this gives 640px. When the card dimensions also use `em`, changing text size can preserve the proportions."
+    ],
+    "tw": [
+      "設定觀看距離",
+      "移除父元素的透視投影。旋轉後的卡片看起來仍較窄，兩條垂直邊則等長。以此為基準，可分辨旋轉和投影各自的影響。",
+      "從近處看這張小卡片，深度差會更加明顯。請檢查四角超出排版預留空間多少。",
+      "此例的近端高度約為 76px。較柔和的透視效果能為文字和相鄰卡片留下更多空間。",
+      "讓觀看距離隨父元素的字級變化。字級 16px 時距離為 640px。若卡片尺寸也用 `em`，改變字級時就能維持比例。"
+    ],
+    "cn": [
+      "设置观察距离",
+      "移除父元素的透视投影。旋转后的卡片看起来仍较窄，两条垂直边则等长。以此为基准，可以区分旋转和投影各自的影响。",
+      "从近处看这张小卡片，深度差会更加明显。请检查四角超出布局预留空间多少。",
+      "本例中近端的高度约为 76px。较柔和的透视效果能为文字和相邻卡片留下更多空间。",
+      "让观察距离随父元素的字号变化。字号 16px 时距离为 640px。如果卡片尺寸也用 `em`，改变字号时就能保持比例。"
+    ],
+    "ja": [
+      "視点までの距離を指定する",
+      "親の透視投影を解除します。回転でカードの幅は狭く見えますが、左右の辺は同じ長さです。この状態を基準にすると回転と投影の効果を区別できます。",
+      "小さなカードに視点を近づけると奥行きの差が強調されます。配置用の領域から四隅がどこまではみ出すか確認します。",
+      "この例では手前の辺が約 76px になります。穏やかな遠近感になり、文字や隣のカードとの間に余裕ができます。",
+      "親の文字サイズに距離を連動させます。16px なら 640px です。カードの寸法にも `em` を使えば文字サイズを変えても比率を保てます。"
+    ],
+    "ko": [
+      "시점 거리 정하기",
+      "부모의 원근 투영을 해제합니다. 회전한 카드는 여전히 좁아 보이지만 두 세로 변의 길이는 같습니다. 이 상태를 기준으로 회전과 투영의 효과를 구분합니다.",
+      "작은 카드 가까이에서 보면 깊이 차이가 두드러집니다. 모서리가 배치 공간을 얼마나 벗어나는지 확인하세요.",
+      "이 예제에서 가까운 쪽 높이는 약 76px입니다. 원근감이 완만해져 글자와 옆 카드 사이에 더 많은 공간이 생깁니다.",
+      "시점 거리를 부모의 글자 크기에 맞춥니다. 글자 크기가 16px이면 거리는 640px입니다. 카드 크기에도 `em`을 쓰면 글자 크기가 바뀌어도 비율을 유지할 수 있습니다."
+    ],
+    "th": [
+      "กำหนดระยะมอง",
+      "ยกเลิกการฉายภาพแบบมีมิติจากองค์ประกอบแม่ การ์ดที่หมุนแล้วยังดูแคบลง แต่ขอบตั้งทั้งสองยาวเท่ากัน ใช้เป็นจุดเริ่มต้นเพื่อแยกผลของการหมุนออกจากการฉายภาพ",
+      "เมื่อมองการ์ดเล็กใบนี้ใกล้ ๆ ระยะลึกที่ต่างกันจะชัดขึ้น ตรวจว่ามุมยื่นพ้นพื้นที่ที่เลย์เอาต์จัดไว้แค่ไหน",
+      "ในตัวอย่างนี้ขอบด้านใกล้จะสูงประมาณ 76px มุมมองที่นุ่มนวลขึ้นช่วยให้มีที่ว่างสำหรับข้อความและการ์ดข้างเคียง",
+      "ให้ระยะมองเปลี่ยนตามขนาดตัวอักษรขององค์ประกอบแม่ ที่ขนาด 16px จะได้ระยะ 640px เมื่อใช้ `em` กับขนาดการ์ดด้วย การเปลี่ยนขนาดตัวอักษรจะช่วยรักษาสัดส่วน"
+    ]
+  },
+  {
+    "id": "shared-view",
+    "en": [
+      "Give two panels a shared viewpoint",
+      "A pair of doors needs a common viewing position. Set `perspective` on the frame and give each door a hinge on its outer edge. With the angles shown here, the two free edges move into the room behind the frame. The gap between them widens as the doors open.",
+      "Remove `perspective: 500px` from `.doors` and add the Master CSS class `(perspective:180px)` to that frame. At the same opening angle, the projected gap narrows from about 27.5px to 23.5px. Move the class onto one door and its perspective will apply to that door’s transformed children. It cannot project the rotation of the door itself.",
+      "For a standalone card with no scene wrapper, you can put `perspective(500px) rotateY(32deg)` in its own `transform`. Each card using that list gets its own projection. In a row of cards, shifting the viewpoint on a shared parent gives the row a consistent vanishing point."
+    ],
+    "tw": [
+      "讓兩片門共用視點",
+      "雙開門需要共同的觀看位置。在門框設定 `perspective`，把每扇門的鉸鏈設在各自的外側邊緣。依範例的角度，兩片門活動的一側會往門框後方移動。門越開越大，中間的縫隙也越寬。",
+      "從 `.doors` 移除 `perspective: 500px`，再把 Master CSS class `(perspective:180px)` 加到門框上。開門角度不變，投影後的縫隙從約 27.5px 縮到 23.5px。把 class 移到單片門上時，透視效果會作用在這片門內有變形的子元素，無法投影門片本身的旋轉。",
+      "若只有單張卡片，外面沒有場景容器，可以在卡片自己的 `transform` 寫入 `perspective(500px) rotateY(32deg)`。每張使用這組函式的卡片都有自己的投影。若有一整排卡片，改在共同的父元素調整視點，就能讓整排共用消失點。"
+    ],
+    "cn": [
+      "让两扇门共用一个视点",
+      "双开门需要共同的观察位置。在门框上设置 `perspective`，将每扇门的铰链设在各自的外侧边缘。按照示例的角度，两扇门活动的一侧会往门框后方移动。门开得越大，中间的缝隙就越宽。",
+      "从 `.doors` 中移除 `perspective: 500px`，再把 Master CSS 类 `(perspective:180px)` 加到门框上。开门角度不变，投影后的缝隙从约 27.5px 缩到 23.5px。把类移到单扇门上时，透视效果会应用到这扇门内有变换的子元素，无法投影门本身的旋转。",
+      "如果只有一张卡片，外面没有场景容器，可以在卡片自己的 `transform` 中写入 `perspective(500px) rotateY(32deg)`。每张使用这组函数的卡片都有自己的投影。如果有一整排卡片，改在共同的父元素上调整视点，就能让整排共用一个消失点。"
+    ],
+    "ja": [
+      "二枚の扉で視点を共有する",
+      "両開きの扉には共通の視点が必要です。枠に `perspective` を指定して、各扉の外側の辺に蝶番を置きます。この例の角度では、動く側の辺がそれぞれ枠の奥に入ります。扉が開くにつれて中央の隙間が広がります。",
+      "`.doors` から `perspective: 500px` を外し、枠に Master CSS のクラス `(perspective:180px)` を付けます。開き角は同じでも、投影された隙間は約 27.5px から 23.5px に狭まります。クラスを片方の扉に移すと、その扉の中で変形する子に投影がかかり、扉自身の回転は投影できません。",
+      "単独のカードで外側にシーン用の要素がない場合、カード自身の `transform` に `perspective(500px) rotateY(32deg)` を指定できます。このリストを使うカードはそれぞれ独自の投影を持ちます。横一列のカードに共通の消失点を持たせるなら親で視点を調整します。"
+    ],
+    "ko": [
+      "두 패널이 시점을 공유하도록 만들기",
+      "양쪽으로 열리는 문에는 공통 시점이 필요합니다. 문틀에 `perspective`를 지정하고 각 문의 바깥쪽 변에 경첩을 둡니다. 예제의 각도를 적용하면 양쪽 문의 움직이는 변이 문틀 뒤로 들어갑니다. 문이 열릴수록 가운데 틈이 넓어집니다.",
+      "`.doors`에서 `perspective: 500px`을 지우고 문틀에 Master CSS 클래스 `(perspective:180px)`을 적용합니다. 문이 열린 각도는 그대로인데 화면에 보이는 틈은 약 27.5px에서 23.5px로 좁아집니다. 클래스를 한쪽 문에 옮기면 그 문 안에서 변환한 자식에 원근감이 적용됩니다. 문 자체의 회전은 투영할 수 없습니다.",
+      "장면을 감싸는 요소 없이 카드 한 장만 있다면 카드의 `transform`에 `perspective(500px) rotateY(32deg)`를 쓸 수 있습니다. 이 목록을 적용한 카드마다 별도의 투영이 생깁니다. 여러 카드를 나란히 둘 때는 공통 부모에서 시점을 바꿔 한 줄이 같은 소실점을 갖도록 합니다."
+    ],
+    "th": [
+      "ให้สองบานใช้จุดมองเดียวกัน",
+      "ประตูบานคู่ต้องมีตำแหน่งมองร่วมกัน กำหนด `perspective` บนกรอบและวางบานพับไว้ที่ขอบนอกของแต่ละบาน มุมในตัวอย่างจะทำให้ขอบด้านที่ขยับได้ของทั้งสองบานเคลื่อนเข้าไปหลังกรอบ ยิ่งเปิดกว้าง ช่องว่างตรงกลางก็ยิ่งกว้างขึ้น",
+      "นำ `perspective: 500px` ออกจาก `.doors` แล้วเพิ่มคลาส Master CSS `(perspective:180px)` ที่กรอบประตู มุมเปิดยังเท่าเดิม แต่ช่องว่างที่เห็นบนจอจะแคบลงจากประมาณ 27.5px เหลือ 23.5px หากย้ายคลาสไปบนประตูบานเดียว การฉายภาพจะมีผลกับลูกที่แปลงรูปภายในบานนั้น จึงฉายการหมุนของตัวบานเองไม่ได้",
+      "หากมีการ์ดใบเดียวโดยไม่มีกล่องครอบฉาก ให้ใส่ `perspective(500px) rotateY(32deg)` ใน `transform` ของการ์ดเอง การ์ดแต่ละใบที่ใช้รายการนี้จะมีการฉายภาพแยกกัน หากวางการ์ดหลายใบในแถวเดียวกัน ให้ปรับจุดมองบนองค์ประกอบแม่ร่วมเพื่อให้ทั้งแถวมีจุดรวมสายตาเดียวกัน"
+    ],
+    "css": ".doors {\n  display: flex;\n  width: 200px;\n  perspective: 500px;\n}\n.doors > span {\n  flex: 1;\n  height: 120px;\n  background: #376a86;\n  transform-origin: left center;\n  transform: rotateY(32deg);\n}\n.doors > span + span {\n  transform-origin: right center;\n  transform: rotateY(-32deg);\n}",
+    "html": "<div class=\"doors\" aria-hidden=\"true\">\n  <span></span>\n  <span></span>\n</div>"
+  },
+  {
+    "id": "projection-limit",
+    "en": [
+      "Avoid clipping at the viewer’s position",
+      "Keep the closest point of the object comfortably short of the viewing distance. With `perspective: 200px` and `translateZ(150px)`, a panel parallel to the screen already appears four times its layout size. Moving it another 25px toward the viewer doubles that apparent size again.",
+      "As the depth approaches the viewing distance, the denominator in the scale calculation approaches zero. Parts that pass behind the viewer disappear. If a corner vanishes during rotation, try doubling the viewing distance while keeping the rotation and translation unchanged. Then check the ancestor chain for a separate overflow clip.",
+      "Negative viewing distances are invalid. Values below 1px are clamped to 1px for rendering, so use `none` to switch the projection off."
+    ],
+    "tw": [
+      "避免物件穿過視點而被裁掉",
+      "讓物件最近的一點與視點之間保留足夠距離。設定 `perspective: 200px` 和 `translateZ(150px)` 時，與螢幕平行的面板看起來已經是排版尺寸的四倍。再朝觀看者移動 25px，看起來會再放大一倍。",
+      "深度越接近觀看距離，計算倍率時的分母就越接近零。越過視點到後方的部分會消失。若旋轉時某個角不見了，可維持旋轉和位移不變，只將觀看距離加倍，再檢查祖先元素是否另有溢位裁切。",
+      "負的觀看距離無效。小於 1px 的有效值在渲染時會以 1px 處理。要關閉投影請用 `none`。"
+    ],
+    "cn": [
+      "避免物体越过视点而被裁掉",
+      "让物体最近的一点与视点之间保持足够距离。设置 `perspective: 200px` 和 `translateZ(150px)` 时，平行于屏幕的面板看起来已经是布局尺寸的四倍。再向观察者移动 25px，看起来会再放大一倍。",
+      "深度越接近观察距离，计算缩放系数时的分母就越接近零。越过视点到后方的部分会消失。如果旋转时某个角不见了，可以保持旋转和位移不变，只把观察距离加倍，再检查祖先元素是否另有溢出裁剪。",
+      "负的观察距离无效。小于 1px 的有效值在渲染时会按 1px 处理。要关闭投影请用 `none`。"
+    ],
+    "ja": [
+      "視点を越えて切れるのを防ぐ",
+      "物体の最も手前の点と視点の間に余裕を持たせます。`perspective: 200px` と `translateZ(150px)` を組み合わせると、画面に平行なパネルはすでに配置寸法の 4 倍に見えます。さらに 25px 手前に動かすと見かけの大きさはもう 2 倍になります。",
+      "奥行きが視点までの距離に近づくほど、倍率を求める式の分母がゼロに近づきます。視点を越えて後ろに回った部分は消えます。回転中に角が消えたら角度と移動量を保って距離を 2 倍にしてみます。次に祖先で別途はみ出しを切り取っていないか確認します。",
+      "負の距離は無効です。有効な値でも 1px 未満ならレンダリング時に 1px として扱うため、投影を解除するには `none` を使います。"
+    ],
+    "ko": [
+      "시점을 지나 잘리는 현상 방지하기",
+      "물체에서 가장 가까운 점과 시점 사이에 거리를 충분히 둡니다. `perspective: 200px`과 `translateZ(150px)`을 쓰면 화면과 평행한 패널은 이미 배치 크기의 네 배로 보입니다. 앞으로 25px 더 옮기면 보이는 크기가 다시 두 배가 됩니다.",
+      "깊이가 시점 거리와 가까워질수록 배율 계산식의 분모가 0에 가까워집니다. 시점 뒤로 넘어가는 부분은 보이지 않습니다. 회전하다가 모서리가 사라지면 회전과 이동은 그대로 두고 시점 거리를 두 배로 늘려 보세요. 그런 다음 조상이 넘치는 부분을 따로 자르는지도 확인합니다.",
+      "음수 거리는 유효하지 않습니다. 유효한 값 중 1px 미만은 렌더링할 때 1px로 처리되므로 투영을 끄려면 `none`을 사용합니다."
+    ],
+    "th": [
+      "ป้องกันภาพถูกตัดเมื่อเลยจุดมอง",
+      "เว้นระยะให้พอระหว่างจุดที่ใกล้ที่สุดของวัตถุกับผู้มอง เมื่อใช้ `perspective: 200px` และ `translateZ(150px)` แผงที่ขนานกับหน้าจอจะดูใหญ่กว่าขนาดในเลย์เอาต์สี่เท่าแล้ว หากเลื่อนเข้าหาผู้มองอีก 25px ขนาดที่เห็นจะเพิ่มเป็นสองเท่าอีกครั้ง",
+      "เมื่อความลึกเข้าใกล้ระยะมอง ตัวหารในสูตรอัตราขยายจะเข้าใกล้ศูนย์ ส่วนที่ผ่านไปด้านหลังผู้มองจะหายไป หากมุมหายระหว่างหมุน ให้ลองเพิ่มระยะมองเป็นสองเท่าโดยคงมุมและระยะเลื่อนเดิม จากนั้นตรวจว่าองค์ประกอบชั้นนอกตัดส่วนที่ล้นแยกไว้อีกหรือไม่",
+      "ระยะมองติดลบใช้ไม่ได้ ค่าที่ใช้ได้แต่ต่ำกว่า 1px จะถูกปรับเป็น 1px ขณะเรนเดอร์ หากต้องการปิดการฉายภาพให้ใช้ `none`"
+    ],
+    "source": "https://drafts.csswg.org/css-transforms-2/#perspective-property"
+  },
+  {
+    "id": "moving-cards",
+    "en": [
+      "Keep tilted controls usable",
+      "Check the far edge of a tilted card at the narrowest layout you support. Its text and tap targets can appear much smaller than their declared sizes. Place essential controls on an untilted layer when that happens.",
+      "For a tilt driven by pointer movement, offer the same content in a stable position to keyboard and touch users. With reduced motion enabled, try a static view and confirm that turning off the tilt still exposes every action."
+    ],
+    "tw": [
+      "確認傾斜後仍能操作",
+      "在支援的最窄版面檢查卡片遠端。文字和可點擊範圍看起來可能比宣告的尺寸小很多。遇到這種情況，請將重要控制項放到沒有傾斜的圖層。",
+      "若傾斜角度跟著游標移動，請讓使用鍵盤或觸控螢幕的人也能在穩定位置讀到相同內容。啟用減少動態效果後，測試靜態畫面，確認關閉傾斜仍能使用所有操作。"
+    ],
+    "cn": [
+      "确认倾斜后仍能操作",
+      "在支持的最窄布局中检查卡片远端。文字和可点击区域看起来可能比声明的尺寸小很多。这时应把重要控件放到没有倾斜的图层。",
+      "如果倾斜角度跟随指针移动，请让使用键盘或触摸屏的用户也能在稳定的位置读到相同内容。启用减少动态效果后，测试静态视图，确认关闭倾斜后仍能使用全部操作。"
+    ],
+    "ja": [
+      "傾けても操作できるか確かめる",
+      "対応する最も狭い画面でカードの奥側を確認します。文字やタップ領域が指定した寸法よりかなり小さく見える場合は、重要な操作部を傾いていない面に置きます。",
+      "ポインターの動きに合わせて傾ける場合も、キーボードやタッチ操作では同じ内容を安定した位置で読めるようにします。動きを抑える設定で静止表示を試し、傾けなくてもすべての操作ができるか確認します。"
+    ],
+    "ko": [
+      "기울여도 조작할 수 있는지 확인하기",
+      "지원하는 가장 좁은 화면에서 카드의 먼 쪽을 살펴봅니다. 글자와 터치 영역이 지정한 크기보다 훨씬 작아 보인다면 중요한 조작부는 기울이지 않은 면에 둡니다.",
+      "포인터 이동에 따라 기울이는 경우에도 키보드와 터치 사용자는 고정된 위치에서 같은 내용을 읽을 수 있어야 합니다. 동작 줄이기를 켜고 정지 화면을 시험해 기울이지 않아도 모든 기능을 사용할 수 있는지 확인하세요."
+    ],
+    "th": [
+      "ตรวจว่ายังใช้งานได้เมื่อเอียง",
+      "ตรวจขอบด้านไกลของการ์ดในเลย์เอาต์ที่แคบที่สุดที่รองรับ ข้อความและพื้นที่แตะอาจดูเล็กกว่าขนาดที่กำหนดมาก หากเป็นเช่นนั้นให้วางส่วนควบคุมสำคัญบนชั้นที่ไม่เอียง",
+      "ถ้ามุมเอียงเปลี่ยนตามการขยับตัวชี้ ให้ผู้ใช้แป้นพิมพ์และจอสัมผัสอ่านเนื้อหาเดียวกันได้ในตำแหน่งคงที่ เปิดการลดการเคลื่อนไหวแล้วลองมุมมองนิ่ง ตรวจว่าปิดการเอียงแล้วยังเข้าถึงทุกการทำงานได้"
+    ]
+  }
+]

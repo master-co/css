@@ -1,0 +1,137 @@
+[
+  {
+    "id": "preferred-size",
+    "keys": [
+      "fixed",
+      "content"
+    ],
+    "en": [
+      "Where the starting width comes from",
+      "The browser gives this text field its usual preferred width, influenced by `size=\"14\"`. Typing a longer tag can scroll the text inside the same field.",
+      "In supporting browsers the value or a displayed placeholder supplies the preferred width. The `size` attribute no longer determines it. An explicit CSS width can still prevent growth."
+    ],
+    "tw": [
+      "初始寬度從哪裡來",
+      "瀏覽器給文字欄位一般的偏好寬度，會受到 `size=\"14\"` 影響。輸入較長的標籤時，文字可以在原寬度內捲動。",
+      "支援的瀏覽器會用欄位值或顯示中的提示文字決定偏好寬度。此時 `size` 屬性不再決定寬度。明確指定的 CSS 寬度仍可能阻止欄位增長。"
+    ],
+    "cn": [
+      "初始宽度从哪里来",
+      "浏览器给文本字段常规的首选宽度，受 `size=\"14\"` 影响。输入较长的标签时，文字可以在原宽度内滚动。",
+      "支持的浏览器会用字段值或显示中的占位文本决定首选宽度。此时 `size` 属性不再决定宽度。明确指定的 CSS 宽度仍可能阻止字段增长。"
+    ],
+    "ja": [
+      "初期幅の決まり方",
+      "通常の推奨幅を使います。この欄では `size=\"14\"` が影響します。長いタグを入力すると同じ幅の中で文字がスクロールすることがあります。",
+      "対応ブラウザーでは値や表示中のプレースホルダーから推奨幅を決めます。`size` 属性は幅を決めなくなります。CSS で幅を明示していると広がらない場合があります。"
+    ],
+    "ko": [
+      "시작 너비가 정해지는 방식",
+      "브라우저가 일반적인 선호 너비를 정하며 `size=\"14\"`가 영향을 줍니다. 긴 태그를 입력하면 같은 너비 안에서 텍스트가 스크롤될 수 있습니다.",
+      "지원하는 브라우저는 값이나 표시 중인 자리표시자로 선호 너비를 정합니다. `size` 속성은 더 이상 너비를 결정하지 않습니다. CSS로 너비를 명시하면 여전히 늘어나지 않을 수 있습니다."
+    ],
+    "th": [
+      "ความกว้างเริ่มต้นมาจากไหน",
+      "เบราว์เซอร์ให้ความกว้างตามปกติของช่องข้อความโดยมี `size=\"14\"` เป็นปัจจัย เมื่อพิมพ์แท็กยาวขึ้นข้อความอาจเลื่อนภายในช่องเดิม",
+      "ในเบราว์เซอร์ที่รองรับ ค่าหรือข้อความตัวอย่างที่แสดงเป็นตัวกำหนดความกว้างที่ต้องการ แอตทริบิวต์ `size` ไม่มีผลแล้ว แต่ความกว้างที่ระบุชัดด้วย CSS ยังอาจขัดขวางการขยายได้"
+    ],
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/field-sizing"
+  },
+  {
+    "id": "empty-field",
+    "en": [
+      "Check what happens after clearing the field",
+      "Delete all three letters of `sea`. The minimum width of `4ch` leaves a place to click even when the field is empty. Now add a long placeholder. The field can start near its maximum width, shrink as soon as you type one letter and then grow again. Keep the permanent label outside the input.",
+      "The unit `ch` follows the advance of the zero glyph. A 15ch limit does not impose a 15-character limit. Paste a long name, move the caret to the end and verify that all of the text is still editable."
+    ],
+    "tw": [
+      "清空欄位後會發生什麼事",
+      "刪除 `sea` 這三個字母。最小寬度 `4ch` 讓空欄位也有地方可以點擊。接著加入較長的提示文字。欄位起初可能接近最大寬度，一輸入字母就縮小，之後又逐漸變寬。固定的標籤要放在輸入框外。",
+      "`ch` 單位取決於數字零的字形前進寬度。15ch 的上限不會限制只能輸入 15 個字元。貼上長名稱，將插入點移到末端，確認整段文字都能編輯。"
+    ],
+    "cn": [
+      "清空字段后会发生什么",
+      "删除 `sea` 这三个字母。最小宽度 `4ch` 让空字段也有地方可以点击。接着加入较长的占位文本。字段起初可能接近最大宽度，一输入字母就缩小，之后又逐渐变宽。固定标签要放在输入框外。",
+      "`ch` 单位取决于数字零的字形前进宽度。15ch 的上限不会限制只能输入 15 个字符。粘贴长名称，将插入点移到末尾，确认整段文字都能编辑。"
+    ],
+    "ja": [
+      "入力欄を空にしてみる",
+      "`sea` の三文字を消します。最小幅 `4ch` があるので空でもクリックする場所が残ります。次に長いプレースホルダーを付けます。最初は最大幅近くまで広がり、一文字入力した途端に縮み、その後また広がることがあります。常時表示するラベルは欄の外に置きます。",
+      "`ch` は数字のゼロの送り幅に従います。上限 15ch は文字数を 15 に制限しません。長い名前を貼り付けて末尾にカーソルを移し、全文を編集できることを確認します。"
+    ],
+    "ko": [
+      "필드를 비운 뒤 확인하기",
+      "`sea` 세 글자를 모두 지웁니다. 최소 너비 `4ch` 덕분에 비어도 클릭할 공간이 남습니다. 이제 긴 자리표시자를 추가합니다. 최대 너비에 가깝게 시작했다가 한 글자를 입력하는 순간 줄어든 뒤 다시 커질 수 있습니다. 항상 보이는 레이블은 입력란 밖에 둡니다.",
+      "`ch`는 숫자 0 글리프의 전진 너비를 따릅니다. 15ch 상한은 입력을 15자로 제한하지 않습니다. 긴 이름을 붙여 넣고 캐럿을 끝으로 옮겨 텍스트 전체를 편집할 수 있는지 확인합니다."
+    ],
+    "th": [
+      "ตรวจหลังล้างค่าในช่อง",
+      "ลบ `sea` ทั้งสามตัว ความกว้างขั้นต่ำ `4ch` ทำให้ยังมีพื้นที่ให้คลิกแม้ช่องว่าง ลองเพิ่มข้อความตัวอย่างยาว ๆ ช่องอาจเริ่มใกล้ความกว้างสูงสุด หดทันทีที่พิมพ์หนึ่งตัว แล้วค่อยขยายอีกครั้ง วางป้ายถาวรไว้นอกช่อง",
+      "หน่วย `ch` อิงระยะเดินหน้าของรูปอักษรเลขศูนย์ ขีดจำกัด 15ch ไม่ได้จำกัดไว้ 15 ตัวอักษร วางชื่อยาว เลื่อนจุดแทรกไปท้ายสุด แล้วตรวจว่ายังแก้ไขข้อความได้ทั้งหมด"
+    ]
+  },
+  {
+    "id": "grow-down",
+    "en": [
+      "Let notes grow vertically",
+      "Give a textarea a definite width and limit its height. Once a line wraps, a supporting field can grow downward to show more rows. At a 24px line height, the content box grows from 48px to 144px, then scrolls internally. The HTML row count provides a starting height in browsers that ignore the CSS property."
+    ],
+    "tw": [
+      "讓備註欄往下增高",
+      "為多行文字欄位指定寬度並限制高度。換行後，支援這項屬性的欄位能往下增高以顯示更多行。這裡行高為 24px，內容區會從 48px 增高到 144px，再多的內容就要在欄位內捲動。忽略這個 CSS 屬性的瀏覽器則能用 HTML 指定的行數決定起始高度。"
+    ],
+    "cn": [
+      "让备注框向下增高",
+      "给多行文本框指定宽度并限制高度。换行后，支持这项属性的字段能向下增高以显示更多行。这里行高为 24px，内容区会从 48px 增高到 144px，更多的内容就要在框内滚动。忽略这个 CSS 属性的浏览器则能用 HTML 指定的行数决定起始高度。"
+    ],
+    "ja": [
+      "メモ欄を下に広げる",
+      "複数行の欄は幅を指定して高さを制限します。対応する欄では折り返すと下に広がって行を増やせます。行の高さが 24px なので、内容領域は 48px から 144px まで伸び、さらに増えると内部でスクロールします。この CSS プロパティを無視するブラウザーでは HTML の行数が初期の高さを与えます。"
+    ],
+    "ko": [
+      "메모 입력란을 아래로 늘리기",
+      "여러 줄 입력란의 너비를 정하고 높이를 제한합니다. 지원하는 입력란은 줄이 바뀌면 아래로 늘어나 더 많은 행을 보여 줍니다. 여기서는 줄 높이가 24px이라 콘텐츠 영역이 48px에서 144px까지 늘어난 뒤 내부에서 스크롤됩니다. 이 CSS 속성을 무시하는 브라우저는 HTML 행 수로 초기 높이를 정합니다."
+    ],
+    "th": [
+      "ให้ช่องบันทึกขยายลงด้านล่าง",
+      "กำหนดความกว้างแน่นอนและจำกัดความสูงของช่องหลายบรรทัด เมื่อข้อความตัดบรรทัด ช่องที่รองรับจะขยายลงเพื่อแสดงแถวเพิ่ม ในตัวอย่างนี้แต่ละบรรทัดสูง 24px พื้นที่เนื้อหาจึงขยายจาก 48px ถึง 144px จากนั้นจะเลื่อนภายในช่อง จำนวนแถวใน HTML ใช้เป็นความสูงเริ่มต้นในเบราว์เซอร์ที่ละเว้นพร็อพเพอร์ตี CSS นี้"
+    ],
+    "css": ".note {\n  field-sizing: content;\n  box-sizing: content-box;\n  width: 22ch;\n  border: 1px solid currentColor;\n  padding: 4px;\n  min-height: 2lh;\n  max-height: 6lh;\n  overflow: auto;\n  font: 16px/1.5 monospace;\n}",
+    "html": "<label>Note<br><textarea class=\"note\" rows=\"2\"></textarea></label>"
+  },
+  {
+    "id": "period-filter",
+    "en": [
+      "Keep a help link steady beside a changing menu",
+      "Choose Last three months in the period menu, then return to Day. With `fixed`, a single-choice menu normally reserves room for its longest option. With `content`, the closed menu can follow the selected text. Our test menu grew by about 100px, enough to move a nearby link away from the pointer.",
+      "The automatic margin on Help absorbs the change while both items fit on one line. Remove `margin-inline-start: auto` and switch periods again to see the link move. Restore the margin, set `width: 220px` on `.filters` and choose the longer option. The link can wrap onto its own line. Press `Tab` after choosing a period to check where the focus goes."
+    ],
+    "tw": [
+      "讓選單旁的說明連結留在原位",
+      "在期間選單選取 Last three months，再切回 Day。設為 `fixed` 時，單選下拉選單通常會為最長的選項預留空間。設為 `content` 時，收合後的選單可以隨所選文字調整寬度。實測這份選單變寬約 100px，足以讓旁邊的連結移出滑鼠指標所在的位置。",
+      "只要兩個項目還放得進同一行，Help 的自動外距就會吸收寬度變化。移除 `margin-inline-start: auto` 再切換期間，就能看到連結移動。恢復外距後，將 `.filters` 設為 `width: 220px` 再選較長的選項。連結可能單獨換到下一行。選好期間後按 `Tab`，檢查焦點移到哪裡。"
+    ],
+    "cn": [
+      "让菜单旁的帮助链接留在原位",
+      "在时间范围菜单中选择 Last three months，再切回 Day。设为 `fixed` 时，单选下拉菜单通常会为最长的选项预留空间。设为 `content` 时，收起后的菜单可以根据所选文字调整宽度。实测这个菜单变宽约 100px，足以让旁边的链接离开鼠标指针所在的位置。",
+      "只要两个项目还放得下，Help 的自动外边距就能吸收宽度变化。移除 `margin-inline-start: auto` 再切换时间范围，就能看到链接移动。恢复外边距后，给 `.filters` 设置 `width: 220px`，再选较长的选项。链接可能单独换到下一行。选好时间范围后按 `Tab`，检查焦点移到了哪里。"
+    ],
+    "ja": [
+      "メニューの幅が変わってもヘルプを同じ位置に保つ",
+      "期間のメニューで Last three months を選び、Day に戻します。単一選択のメニューは `fixed` なら通常、最も長い選択肢に合わせて幅を確保します。`content` なら閉じたときの幅が選択中の文字列に合わせて変わります。検証では幅が約 100px 広がり、隣のリンクがポインターの位置から離れるほどでした。",
+      "両方が 1 行に収まる間は、Help の自動マージンが幅の変化を吸収します。`margin-inline-start: auto` を外して期間を切り替えるとリンクも動きます。マージンを戻し、`.filters` に `width: 220px` を指定して長い選択肢を選びます。リンクだけ次の行に移ることがあります。期間を選んだ後に `Tab` を押してフォーカスの移動先も確認します。"
+    ],
+    "ko": [
+      "메뉴 너비가 바뀌어도 도움말 링크 위치 유지하기",
+      "기간 메뉴에서 Last three months를 선택했다가 Day로 돌아갑니다. 한 항목만 선택하는 드롭다운은 `fixed`일 때 보통 가장 긴 항목에 맞춰 자리를 확보합니다. `content`를 쓰면 닫힌 메뉴의 너비가 선택한 텍스트에 맞춰 바뀔 수 있습니다. 시험한 메뉴는 약 100px 늘어 옆 링크가 포인터 위치에서 벗어날 만했습니다.",
+      "두 항목이 한 줄에 들어가는 동안에는 Help의 자동 바깥 여백이 너비 변화를 흡수합니다. `margin-inline-start: auto`를 지우고 기간을 바꿔 링크가 움직이는지 확인하세요. 바깥 여백을 복원하고 `.filters`에 `width: 220px`을 지정한 뒤 더 긴 항목을 선택하세요. 링크만 다음 줄로 넘어갈 수 있습니다. 기간을 고른 뒤 `Tab`을 눌러 포커스가 어디로 이동하는지도 확인합니다."
+    ],
+    "th": [
+      "ตรึงลิงก์ช่วยเหลือข้างเมนูที่เปลี่ยนความกว้าง",
+      "เลือก Last three months ในเมนูช่วงเวลาแล้วกลับไปเลือก Day เมื่อใช้ `fixed` เมนูแบบเลือกค่าเดียวมักเผื่อที่ให้ตัวเลือกที่ยาวที่สุด เมื่อใช้ `content` ความกว้างของเมนูที่ปิดอยู่จะปรับตามข้อความที่เลือก ในการทดสอบของเราเมนูกว้างขึ้นราว 100px มากพอให้ลิงก์ข้าง ๆ เลื่อนออกจากตำแหน่งตัวชี้",
+      "ตราบใดที่ทั้งสองรายการยังอยู่บรรทัดเดียวกัน ระยะขอบนอกอัตโนมัติของ Help จะชดเชยความกว้างที่เปลี่ยนไป ลองลบ `margin-inline-start: auto` แล้วสลับช่วงเวลาอีกครั้งเพื่อดูลิงก์ขยับ คืนค่าระยะขอบนอก กำหนด `width: 220px` ที่ `.filters` แล้วเลือกตัวเลือกที่ยาวกว่า ลิงก์อาจย้ายไปอยู่บรรทัดใหม่ตามลำพัง หลังเลือกช่วงเวลาให้กด `Tab` เพื่อตรวจว่าโฟกัสย้ายไปที่ใด"
+    ],
+    "css": ".filters {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-wrap: wrap;\n  width: 20rem;\n  max-width: 100%;\n}\n\n.filters select {\n  field-sizing: content;\n  min-width: 5ch;\n  font: 16px system-ui;\n}\n\n.filters a {\n  margin-inline-start: auto;\n  text-decoration: underline;\n}",
+    "html": "<div class=\"filters\">\n  <label>Period\n    <select tabindex=\"0\">\n      <option>Day</option>\n      <option>Last three months</option>\n    </select>\n  </label>\n  <a href=\"#period-help\" tabindex=\"0\">Help</a>\n</div>\n<p id=\"period-help\">Times use UTC.</p>"
+  }
+]

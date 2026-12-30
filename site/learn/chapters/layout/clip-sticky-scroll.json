@@ -1,0 +1,123 @@
+[
+  {
+    "id": "scroll-range",
+    "en": [
+      "Find the box whose scroll position changes",
+      "The outer panel is `92px` tall. Five `32px` rows and four `4px` gaps produce an inner wrapper `176px` tall. The panel can scroll `84px`. The wrapper itself fits its contents and has no extra distance to scroll.",
+      "Set the panel’s scroll position to `72px`. With the wrapper set to `hidden`, it still creates the nearest scrollport for A. The whole wrapper moves up. A is now `72px` above the visible panel. Change the wrapper to `clip` and repeat the same scroll. A stays at the panel’s top and the later labels pass under it."
+    ],
+    "tw": [
+      "找出捲動位置改變的盒子",
+      "外層面板高 `92px`。五列各高 `32px`，加上四段 `4px` 間距，內層包裝元素高 `176px`。面板可捲動 `84px`。包裝元素本身剛好容納全部內容，沒有多餘的捲動距離。",
+      "將面板捲動位置設為 `72px`。包裝元素設為 `hidden` 時，仍為 A 建立最近的捲動視區。整個包裝元素一起上移，A 的上緣距可見面板上方 `72px`。將包裝元素改為 `clip`，再捲動相同距離。A 會留在面板頂端，後面的標籤從它下方通過。"
+    ],
+    "cn": [
+      "找出滚动位置改变的盒子",
+      "外层面板高 `92px`。五行各高 `32px`，加上四段 `4px` 间距，内层包裹元素高 `176px`。面板可以滚动 `84px`。包裹元素本身正好容纳全部内容，没有多余的滚动距离。",
+      "将面板滚动位置设为 `72px`。包裹元素设为 `hidden` 时，仍为 A 创建最近的滚动视口。整个包裹元素一起上移，A 的上边缘在可见面板上方 `72px`。将包裹元素改为 `clip`，再滚动相同距离。A 会留在面板顶部，后面的标签从它下方经过。"
+    ],
+    "ja": [
+      "スクロール位置が変わるボックスを探す",
+      "外側のパネルの高さは `92px` です。高さ `32px` の行が 5 本、`4px` の間隔が 4 つあるので、内側のラッパーの高さは `176px` です。パネルは `84px` スクロールできます。ラッパー自体は内容にぴったり合い、スクロールできる余りがありません。",
+      "パネルのスクロール位置を `72px` にします。ラッパーに `hidden` があると、ここが A に最も近いスクロールポートになります。ラッパー全体が上がり、A の上端はパネルの表示領域より `72px` 上に来ます。ラッパーを `clip` にして同じ距離をスクロールします。A はパネルの上端に残り、後のラベルはその下を通ります。"
+    ],
+    "ko": [
+      "스크롤 위치가 바뀌는 상자 찾기",
+      "바깥 패널 높이는 `92px`입니다. 높이 `32px`인 다섯 행과 `4px` 간격 네 개를 더한 안쪽 래퍼 높이는 `176px`입니다. 패널은 `84px`만큼 스크롤할 수 있습니다. 래퍼 자체는 콘텐츠가 꼭 맞아 스크롤할 여분이 없습니다.",
+      "패널의 스크롤 위치를 `72px`로 맞춥니다. 래퍼가 `hidden`이면 여전히 이 래퍼가 A에서 가장 가까운 스크롤포트를 만듭니다. 래퍼 전체가 올라가 A의 위쪽 끝은 패널 표시 영역보다 `72px` 위에 있습니다. 래퍼를 `clip`으로 바꾸고 같은 만큼 스크롤합니다. A는 패널 맨 위에 남고 뒤의 레이블이 그 밑을 지나갑니다."
+    ],
+    "th": [
+      "หากล่องที่ตำแหน่งเลื่อนเปลี่ยนไป",
+      "แผงชั้นนอกสูง `92px` มีห้าแถวสูงแถวละ `32px` และสี่ช่องว่างช่องละ `4px` กล่องครอบชั้นในจึงสูง `176px` แผงเลื่อนได้ `84px` ส่วนกล่องครอบเองพอดีกับเนื้อหา ไม่มีระยะเหลือให้เลื่อน",
+      "ตั้งตำแหน่งเลื่อนของแผงเป็น `72px` เมื่อกล่องครอบใช้ `hidden` จะยังเป็นพื้นที่เลื่อนที่ใกล้ A ที่สุด กล่องครอบจะขยับขึ้นทั้งกล่อง ขอบบนของ A จึงอยู่เหนือส่วนที่เห็นของแผง `72px` เปลี่ยนกล่องครอบเป็น `clip` แล้วเลื่อนเท่าเดิม A จะอยู่ด้านบนของแผงและป้ายถัดไปจะผ่านด้านใต้"
+    ]
+  },
+  {
+    "id": "both-axes",
+    "keys": [
+      "overflow-x: hidden",
+      "overflow: clip visible",
+      "overflow: clip auto",
+      "overflow: clip"
+    ],
+    "en": [
+      "Inspect both overflow axes",
+      "Hiding horizontal overflow alone can turn the default vertical value into `auto`. A wrapper added to hide a wide illustration can therefore capture a vertical sticky heading.",
+      "When vertical overflow stays visible, this pairing trims sideways paint without creating a new scroll container. Check focus outlines near the trimmed edge.",
+      "The vertical axis can still scroll. Switching only the first keyword to clipping will not restore the outer panel as the sticky reference.",
+      "Use this when the wrapper must clip both ways without scrolling. Add `display: flow-root` separately if the old rule also needed to enclose floats."
+    ],
+    "tw": [
+      "同時檢查兩條溢位軸",
+      "只隱藏水平溢位，也可能讓預設的垂直值變成 `auto`。原本只為了隱藏過寬插圖而加的包裝元素，就可能變成垂直黏附標題的定位基準。",
+      "垂直溢位維持可見時，這組設定能裁掉左右超出的部分，並且不會建立新的捲動容器。請檢查裁切邊緣附近的焦點外框。",
+      "垂直軸仍然可捲動。只把第一個關鍵字改成裁切，無法讓外層面板重新成為黏附基準。",
+      "包裝元素需要在兩個方向裁切且不能捲動時使用。若原本的規則還需要包住浮動元素，可另加 `display: flow-root`。"
+    ],
+    "cn": [
+      "同时检查两条溢出轴",
+      "只隐藏水平溢出，也可能让默认的垂直值变为 `auto`。原本只是为了隐藏过宽插图而加的包裹元素，就可能变成垂直粘性标题的定位基准。",
+      "垂直溢出保持可见时，这组设置可以裁掉左右超出的部分，并且不会创建新的滚动容器。请检查裁剪边缘附近的焦点轮廓线。",
+      "垂直轴仍然可以滚动。只把第一个关键字改为裁剪，无法让外层面板重新成为粘性定位的基准。",
+      "包裹元素需要在两个方向裁剪且不能滚动时使用。如果原来的规则还需要包住浮动元素，可以另加 `display: flow-root`。"
+    ],
+    "ja": [
+      "オーバーフローを両軸で調べる",
+      "横のはみ出しだけを隠しても、縦の既定値が `auto` に変わることがあります。幅の広い挿絵を隠すために追加したラッパーが、縦に張り付く見出しの基準になり得ます。",
+      "縦のはみ出しを表示したままなら、横の描画を切り取っても新しいスクロールコンテナーはできません。切り抜きの端でフォーカスの輪郭を確認します。",
+      "縦はまだスクロール可能です。最初のキーワードだけを切り抜きに変えても、外側のパネルは見出しの基準に戻りません。",
+      "ラッパーで両方向を切り取り、スクロールさせない場合に使います。以前の指定でフロートも囲んでいたなら `display: flow-root` を別に追加します。"
+    ],
+    "ko": [
+      "두 오버플로 축 함께 확인하기",
+      "가로 넘침만 숨겨도 세로 기본값이 `auto`로 바뀔 수 있습니다. 넓은 삽화를 가리려고 넣은 래퍼가 세로로 붙는 제목의 기준이 될 수 있습니다.",
+      "세로 넘침을 보이게 유지하면 새 스크롤 컨테이너를 만들지 않고 양옆을 자릅니다. 잘리는 가장자리 근처에서 포커스 윤곽선을 확인합니다.",
+      "세로 축은 여전히 스크롤할 수 있습니다. 첫 키워드만 잘림으로 바꿔도 바깥 패널이 다시 기준이 되지는 않습니다.",
+      "래퍼가 스크롤 없이 두 방향을 모두 잘라야 할 때 씁니다. 기존 규칙이 플로트도 감싸야 했다면 `display: flow-root`를 따로 추가합니다."
+    ],
+    "th": [
+      "ตรวจการล้นทั้งสองแกน",
+      "การซ่อนเฉพาะส่วนล้นแนวนอนอาจทำให้ค่าเริ่มต้นแนวตั้งเปลี่ยนเป็น `auto` กล่องครอบที่เพิ่มเพื่อซ่อนภาพกว้างจึงอาจกลายเป็นฐานอ้างอิงของหัวเรื่องที่ติดขอบในแนวตั้ง",
+      "เมื่อส่วนล้นแนวตั้งยังแสดงอยู่ คู่นี้จะตัดภาพส่วนเกินด้านข้างโดยไม่สร้างคอนเทนเนอร์เลื่อนใหม่ ตรวจเส้นโฟกัสใกล้ขอบที่ถูกตัด",
+      "แกนตั้งยังเลื่อนได้ การเปลี่ยนเฉพาะคีย์เวิร์ดแรกให้ตัดส่วนเกินจะไม่ทำให้แผงนอกกลับมาเป็นฐานของหัวเรื่องที่ติดขอบ",
+      "ใช้เมื่อกล่องครอบต้องตัดทั้งสองทิศโดยไม่เลื่อน หากกฎเดิมต้องครอบองค์ประกอบลอยด้วย ให้เพิ่ม `display: flow-root` แยกต่างหาก"
+    ],
+    "source": "https://www.w3.org/TR/css-overflow-3/#overflow-control"
+  },
+  {
+    "id": "short-parent",
+    "en": [
+      "If the heading still leaves",
+      "Check that the heading has an active offset such as `top: 0`. Then outline its immediate parent. A parent just as tall as the heading leaves no room for it to move. Group the heading with the rows it should follow. The heading can then remain visible until the group’s own end pushes it away.",
+      "Try this two-group version. Each group is `128px` tall, including its `32px` heading. A can stick for `96px` of scrolling. At `112px` only its lower half remains visible. By `128px` B has taken its place."
+    ],
+    "tw": [
+      "標題還是會捲走時",
+      "確認標題有生效的偏移量，例如 `top: 0`。再替直接父元素畫出輪廓線。若父元素和標題一樣高，就沒有移動空間。把標題與它應該跟隨的各列包在一起。標題就能保持可見，直到這一組的末端將它推走。",
+      "試試這個有兩組內容的範例。每組連同 `32px` 的標題共高 `128px`，因此往下捲動的前 `96px`，A 都能留在頂端。捲到 `112px` 時，A 只剩下半部可見。到 `128px` 時，B 就會取代 A。"
+    ],
+    "cn": [
+      "标题仍然会滚走时",
+      "确认标题有生效的偏移量，例如 `top: 0`。再给直接父元素画上轮廓线。如果父元素和标题一样高，就没有移动空间。把标题与它应该跟随的各行包在一起。标题就能保持可见，直到这一组的末端将它推走。",
+      "试试这个有两组内容的示例。每组连同 `32px` 的标题共高 `128px`，因此向下滚动的前 `96px`，A 都能留在顶部。滚到 `112px` 时，A 只剩下半部分可见。到 `128px` 时，B 就会取代 A。"
+    ],
+    "ja": [
+      "見出しがまだ流れてしまう場合",
+      "見出しに `top: 0` などの有効なオフセットがあるか確認します。次に直接の親を輪郭線で囲みます。親が見出しと同じ高さなら移動する余地がありません。見出しと対象の各行をまとめて囲むと、そのグループの末尾に押し出されるまで表示を保てます。",
+      "2 グループある例で試しましょう。各グループの高さは `32px` の見出しを含めて `128px` です。`96px` スクロールするまで A は上端に残ります。`112px` では A の下半分だけが見え、`128px` になると B がその位置に来ます。"
+    ],
+    "ko": [
+      "제목이 계속 사라질 때",
+      "제목에 `top: 0`과 같은 유효한 오프셋이 있는지 확인합니다. 직계 부모에 윤곽선을 그립니다. 부모 높이가 제목과 같다면 움직일 공간이 없습니다. 제목과 함께 보여야 할 행들을 한 부모로 묶습니다. 그러면 그룹의 끝이 제목을 밀어낼 때까지 보이게 할 수 있습니다.",
+      "그룹이 두 개인 예제로 시험해 보세요. 각 그룹의 높이는 `32px`인 제목을 포함해 `128px`입니다. `96px`만큼 스크롤할 때까지 A는 위쪽 끝에 머뭅니다. `112px`에서는 A의 아래쪽 절반만 보이고 `128px`이 되면 B가 그 자리에 옵니다."
+    ],
+    "th": [
+      "หากหัวเรื่องยังเลื่อนหายไป",
+      "ตรวจว่าหัวเรื่องมีระยะเยื้องที่มีผล เช่น `top: 0` แล้ววาดเส้นรอบองค์ประกอบแม่โดยตรง ถ้าแม่สูงเท่าหัวเรื่องจะไม่มีพื้นที่ให้ขยับ จัดหัวเรื่องกับแถวที่เกี่ยวข้องให้อยู่กลุ่มเดียวกัน หัวเรื่องจะมองเห็นได้จนกว่าท้ายกลุ่มจะดันออกไป",
+      "ลองตัวอย่างที่มีสองกลุ่ม แต่ละกลุ่มสูง `128px` รวมหัวเรื่องสูง `32px` แล้ว A จึงติดอยู่ด้านบนได้ตลอดระยะเลื่อน `96px` แรก เมื่อเลื่อนถึง `112px` จะเห็นเพียงครึ่งล่างของ A และเมื่อถึง `128px` หัวเรื่อง B จะมาแทนที่"
+    ],
+    "css": ".panel {\n  height: 92px;\n  line-height: 32px;\n  overflow: auto;\n}\n.group {\n  overflow: clip;\n}\n.group > header {\n  position: sticky;\n  top: 0;\n  background: Canvas;\n}",
+    "html": "<section class=\"panel\" tabindex=\"0\">\n  <div class=\"group\">\n    <header>A</header>\n    <div>A1</div><div>A2</div><div>A3</div>\n  </div>\n  <div class=\"group\">\n    <header>B</header>\n    <div>B1</div><div>B2</div><div>B3</div>\n  </div>\n</section>",
+    "source": "https://www.w3.org/TR/css-position-3/#sticky-position"
+  }
+]

@@ -17,34 +17,34 @@
       "animation-play-state"
     ],
     "en": [
-      "The animation shorthand associates keyframes with playback settings. Use none to remove the entire effect.",
+      "CSS `animation` connects an element to named keyframes. Set the timing, repetition, direction and playback state to control one change or a sequence of changes.",
       "The paused slide starts two seconds into a four-second linear trip. Select none. A returns from the midpoint to its underlying position.",
-      "The first time value sets duration and the second sets delay. Put the negative offset second to keep the declaration valid."
+      "Write the duration first and the delay second. With the paused slide selected, the computed `animation-duration` should be `4s` and `animation-delay` should be `-2s`. Only the delay can be negative."
     ],
     "tw": [
-      "animation 簡寫把關鍵影格與播放設定連在一起。使用 none 可移除整個效果。",
-      "這段暫停的等速滑動從四秒中的第二秒開始。選擇 none，A 會從中點回到套用動畫前的位置。",
-      "第一個時間值是時長，第二個是延遲。負的時間偏移必須寫在第二個位置。"
+      "CSS `animation` 將元素連到具名的關鍵影格。設定時間、重複次數、方向與播放狀態，即可控制單次變化或一連串動作。",
+      "這段四秒的等速滑動暫停在已經過兩秒的位置。選擇 none，A 會從中點回到套用動畫前的位置。",
+      "建議先寫時長，再寫延遲。選取暫停的滑動時，`animation-duration` 計算值應為 `4s`，`animation-delay` 應為 `-2s`。兩者之中只有延遲可以是負值。"
     ],
     "cn": [
-      "animation 简写将关键帧和播放设置关联起来。使用 none 可以移除整个效果。",
-      "这段暂停的匀速滑动从四秒中的第二秒开始。选择 none，A 会从中点回到应用动画前的位置。",
-      "第一个时间值是时长，第二个是延迟。负的时间偏移必须写在第二个位置。"
+      "CSS `animation` 将元素连接到命名的关键帧。设置时间、重复次数、方向和播放状态，即可控制单次变化或一系列动作。",
+      "这段四秒的匀速滑动暂停在已经过去两秒的位置。选择 none，A 会从中点回到应用动画前的位置。",
+      "建议先写时长，再写延迟。选择暂停的滑动时，`animation-duration` 计算值应为 `4s`，`animation-delay` 应为 `-2s`。两者中只有延迟可以为负值。"
     ],
     "ja": [
-      "animation はキーフレームと再生設定をまとめます。none で効果全体を解除できます。",
+      "CSS の `animation` は要素と名前付きのキーフレームを結び付けます。時間、繰り返し、方向、再生状態を指定して一度の変化や一連の動きを制御します。",
       "4 秒かけて等速で進むスライドを 2 秒の位置で止めています。none にすると A が中間点から元の位置に戻ります。",
-      "時間は再生時間、遅延の順です。負の時間を指定できるのは二つ目です。"
+      "再生時間、遅延の順に書きます。一時停止したスライドを選び、`animation-duration` の算出値が `4s`、`animation-delay` が `-2s` になっていることを確認します。負の値を指定できるのは遅延だけです。"
     ],
     "ko": [
-      "animation 단축 속성은 키프레임과 재생 설정을 연결합니다. none으로 전체 효과를 없앨 수 있습니다.",
+      "CSS `animation`은 요소와 이름이 있는 키프레임을 연결합니다. 시간과 반복 횟수, 방향, 재생 상태를 지정해 한 번의 변화나 연속 동작을 제어합니다.",
       "4초 동안 등속 이동하는 장면을 2초 지점에 멈췄습니다. none을 고르면 A가 중간에서 원래 자리로 돌아갑니다.",
-      "첫 번째 시간은 재생 시간이고 두 번째는 지연입니다. 음수 시간은 두 번째에 쓰세요."
+      "재생 시간을 먼저 쓰고 지연 시간을 그다음에 쓰세요. 일시 정지한 슬라이드를 고르면 `animation-duration`의 계산값은 `4s`, `animation-delay`의 계산값은 `-2s`여야 합니다. 둘 중 지연 시간만 음수일 수 있습니다."
     ],
     "th": [
-      "animation เป็นคำสั่งย่อที่เชื่อมคีย์เฟรมกับการตั้งค่าการเล่น ใช้ none เพื่อลบเอฟเฟกต์ทั้งหมด",
+      "`animation` ใน CSS เชื่อมองค์ประกอบกับคีย์เฟรมที่ตั้งชื่อไว้ กำหนดเวลา จำนวนรอบ ทิศทาง และสถานะการเล่นเพื่อควบคุมการเปลี่ยนครั้งเดียวหรือหลายจังหวะต่อเนื่อง",
       "ตัวอย่างหยุดการเลื่อนความเร็วคงที่ 4 วินาทีไว้ที่วินาทีที่ 2 เลือก none แล้ว A จะกลับจากกึ่งกลางไปตำแหน่งเดิม",
-      "เวลาแรกคือระยะเล่น เวลาที่สองคือการหน่วง ค่าติดลบต้องอยู่ตำแหน่งที่สอง"
+      "เขียนระยะเวลาเล่นก่อนแล้วจึงตามด้วยเวลาหน่วง เมื่อเลือกการเลื่อนที่หยุดไว้ ค่าที่คำนวณแล้วของ `animation-duration` ควรเป็น `4s` ส่วน `animation-delay` ควรเป็น `-2s` มีเพียงเวลาหน่วงเท่านั้นที่ติดลบได้"
     ]
   },
   {
@@ -65,33 +65,33 @@
       "animation-timing-function"
     ],
     "en": [
-      "Animation-delay sets when playback begins. A negative delay starts partway through the animation.",
-      "Select −3s on this paused four-second bar. The browser samples 75% progress, so 120px of the 160px track turns blue.",
+      "CSS `animation-delay` shifts the start of a timed animation. A positive delay adds one wait before playback. A negative delay starts the clock with time already elapsed.",
+      "Select `-3s` on this paused four-second bar. The browser samples 75% progress, so 120px of the 160px track turns blue.",
       "A positive delay waits before starting. To show the first keyframe during that wait, use backwards fill."
     ],
     "tw": [
-      "animation-delay 設定動畫何時開始。負延遲能從動畫中途開始播放。",
-      "在這條暫停的四秒進度條選擇 −3s。瀏覽器取出進度 75% 的畫面，160px 的軌道會有 120px 變藍。",
+      "CSS `animation-delay` 會挪動計時動畫的起點。正值會在播放前等待一次，負值則讓時鐘從已經過一段時間的位置開始。",
+      "在這條暫停的四秒進度條上選擇 `-3s`。瀏覽器取出進度 75% 的畫面，160px 的軌道會有 120px 變藍。",
       "正延遲會先等待。若等待期間要顯示第一個關鍵影格，請用 backwards 填充模式。"
     ],
     "cn": [
-      "animation-delay 设置动画何时开始。负延迟能从动画中途开始播放。",
-      "在这条暂停的四秒进度条上选择 −3s。浏览器取出进度 75% 的画面，160px 的轨道会有 120px 变蓝。",
+      "CSS `animation-delay` 会移动计时动画的起点。正值会在播放前等待一次，负值则让时钟从已经过一段时间的位置开始。",
+      "在这条暂停的四秒进度条上选择 `-3s`。浏览器取出进度 75% 的画面，160px 的轨道会有 120px 变蓝。",
       "正延迟会先等待。若等待期间要显示第一个关键帧，请用 backwards 填充模式。"
     ],
     "ja": [
-      "animation-delay は再生の開始時点を指定します。負の値なら途中から始まります。",
-      "4 秒のバーを一時停止した状態で −3s を選びます。進み具合は 75% なので 160px のうち 120px が青くなります。",
+      "CSS の `animation-delay` は時間で進むアニメーションの開始時点をずらします。正の値なら再生前に一度待ち、負の値ならすでに時間が経過した状態から始まります。",
+      "4 秒のバーを一時停止した状態で `-3s` を選びます。進み具合は 75% なので 160px のうち 120px が青くなります。",
       "正の値では開始前に待ちます。その間に最初のキーフレームを見せるには backwards を指定します。"
     ],
     "ko": [
-      "animation-delay는 재생 시작 시점을 정합니다. 음수 지연은 애니메이션 중간부터 시작합니다.",
-      "멈춰 둔 4초짜리 막대에서 −3s를 고르세요. 진행률이 75%라 160px 트랙 중 120px가 파랗게 됩니다.",
+      "CSS `animation-delay`는 시간 기반 애니메이션의 시작 시점을 옮깁니다. 양수이면 재생 전 한 번 기다리고 음수이면 이미 시간이 지난 상태에서 시작합니다.",
+      "멈춰 둔 4초짜리 막대에서 `-3s`를 고르세요. 진행률이 75%라 160px 트랙 중 120px이 파랗게 됩니다.",
       "양수면 시작 전에 기다립니다. 그동안 첫 키프레임을 보이려면 채우기 모드를 backwards로 지정하세요."
     ],
     "th": [
-      "animation-delay กำหนดเวลาเริ่มเล่น ค่าติดลบเริ่มจากช่วงกลางของภาพเคลื่อนไหว",
-      "เลือก −3s บนแถบเวลา 4 วินาทีที่หยุดไว้ เบราว์เซอร์จะแสดงความคืบหน้า 75% ทำให้แถบ 160px เป็นสีน้ำเงิน 120px",
+      "CSS `animation-delay` เลื่อนจุดเริ่มของแอนิเมชันที่เดินตามเวลา ค่าบวกทำให้รอหนึ่งครั้งก่อนเล่น ส่วนค่าลบเริ่มเสมือนว่าเวลาผ่านไปแล้ว",
+      "เลือก `-3s` บนแถบเวลา 4 วินาทีที่หยุดไว้ เบราว์เซอร์จะแสดงความคืบหน้า 75% ทำให้แถบ 160px เป็นสีน้ำเงิน 120px",
       "ค่าบวกจะรอก่อนเริ่ม หากต้องการแสดงคีย์เฟรมแรกระหว่างรอให้ใช้โหมด backwards"
     ]
   },
@@ -114,32 +114,32 @@
       "transition-duration"
     ],
     "en": [
-      "Animation-duration sets the time for one cycle. A longer cycle covers less distance in the same elapsed time.",
+      "CSS `animation-duration` sets the length of a single cycle. On a time-based animation, a longer duration spreads the same keyframes over more seconds.",
       "Inspect the arrow one second into a clockwise turn. It points down with a 2s duration and right with 4s.",
       "For repeated playback, multiply duration by the iteration count to find the active time. Add any initial wait separately."
     ],
     "tw": [
-      "animation-duration 設定一個週期的時間。週期越長，相同時間內移動的距離越短。",
+      "CSS `animation-duration` 設定單一週期的長度。對計時動畫來說，時長越長，播放同一組關鍵影格花的秒數就越多。",
       "觀察順時針旋轉一秒後的箭頭。週期 2s 時朝下，4s 時朝右。",
       "重複播放時，週期乘上重複次數才是作用時間。開始前的等待需另計。"
     ],
     "cn": [
-      "animation-duration 设置一个周期的时间。周期越长，相同时间内移动的距离越短。",
+      "CSS `animation-duration` 设置单个周期的长度。对于计时动画，时长越长，播放同一组关键帧花的秒数就越多。",
       "观察顺时针旋转一秒后的箭头。周期 2s 时朝下，4s 时朝右。",
       "重复播放时，周期乘以重复次数才是活动时长。开始前的等待需另计。"
     ],
     "ja": [
-      "animation-duration は一周にかかる時間です。長くすると同じ経過時間で進む距離が短くなります。",
+      "CSS の `animation-duration` は 1 周の長さを決めます。時間で進むアニメーションでは、値を長くすると同じキーフレームをより多くの時間をかけて再生します。",
       "時計回りに 1 秒回った矢印を見ます。周期が 2s なら下、4s なら右を向きます。",
       "反復する場合は一周の時間に回数を掛けると実際に動く時間になります。開始前の待ち時間は別に足します。"
     ],
     "ko": [
-      "animation-duration은 한 주기의 시간입니다. 주기가 길수록 같은 시간에 이동하는 거리가 짧아집니다.",
+      "CSS `animation-duration`은 한 주기의 길이를 정합니다. 시간 기반 애니메이션에서 재생 시간을 늘리면 같은 키프레임을 더 오랜 시간에 걸쳐 재생합니다.",
       "시계 방향으로 1초 돈 화살표를 보세요. 주기가 2s이면 아래를, 4s이면 오른쪽을 향합니다.",
       "반복할 때는 주기와 횟수를 곱해 동작 시간을 구합니다. 시작 전 대기 시간은 따로 더하세요."
     ],
     "th": [
-      "animation-duration กำหนดเวลาต่อรอบ รอบที่ยาวกว่าจะเคลื่อนที่ได้น้อยกว่าในเวลาเท่ากัน",
+      "CSS `animation-duration` กำหนดระยะเวลาหนึ่งรอบ สำหรับแอนิเมชันที่เดินตามเวลา การเพิ่มระยะเวลาทำให้ใช้เวลาเล่นคีย์เฟรมชุดเดิมนานขึ้น",
       "สังเกตลูกศรหลังหมุนตามเข็มนาฬิกาหนึ่งวินาที รอบ 2s จะชี้ลง ส่วน 4s จะชี้ขวา",
       "เมื่อเล่นซ้ำให้คูณเวลาต่อรอบกับจำนวนรอบเพื่อหาเวลาที่ทำงานจริง แล้วบวกเวลารอก่อนเริ่มแยกต่างหาก"
     ]
@@ -163,34 +163,34 @@
       "direction"
     ],
     "en": [
-      "Animation-direction determines which way each cycle traverses the keyframes. Reverse begins at the final keyframe.",
+      "CSS `animation-direction` sets the order in which each cycle plays the keyframes. With `reverse`, every cycle starts at the final keyframe.",
       "Compare both directions one second into a four-second glide. The dot sits 30px from the left in normal playback and 90px from the left in reverse.",
-      "Alternate reverses every other cycle. With just one cycle it looks like normal playback."
+      "With `alternate`, odd cycles play forward and even cycles play backward. A single cycle looks just like `normal`."
     ],
     "tw": [
       "animation-direction 決定每個週期走過關鍵影格的方向。reverse 從最後一個影格開始。",
       "比較四秒滑動經過一秒時的兩個方向。正向時圓點距左側 30px，反向時距左側 90px。",
-      "alternate 每隔一個週期才會反轉。只播放一次時，看起來和正向相同。"
+      "使用 `alternate` 時，奇數次正向播放，偶數次反向播放。只播放一次時，效果和 `normal` 相同。"
     ],
     "cn": [
       "animation-direction 决定每个周期经过关键帧的方向。reverse 从最后一帧开始。",
       "比较四秒滑动经过一秒时的两个方向。正向时圆点距左侧 30px，反向时距左侧 90px。",
-      "alternate 每隔一个周期才会反转。只播放一次时，看起来和正向相同。"
+      "使用 `alternate` 时，奇数次正向播放，偶数次反向播放。只播放一次时，效果和 `normal` 相同。"
     ],
     "ja": [
       "animation-direction は各周期でキーフレームをたどる向きです。reverse は最後のフレームから始まります。",
       "4 秒の移動を 1 秒の時点で比べます。点は通常なら左から 30px、逆向きなら 90px の位置です。",
-      "alternate は一周おきに向きを変えます。一周だけなら通常の再生と同じです。"
+      "`alternate` では奇数回は順方向、偶数回は逆方向に再生します。1 回だけなら `normal` と同じです。"
     ],
     "ko": [
       "animation-direction은 주기마다 키프레임을 따라가는 방향을 정합니다. reverse는 마지막 프레임부터 시작합니다.",
       "4초 이동 중 1초 시점에서 비교하세요. 점은 정방향에서 왼쪽 30px, 역방향에서 왼쪽 90px에 있습니다.",
-      "alternate는 한 주기씩 번갈아 방향을 바꿉니다. 한 번만 재생하면 정방향과 같습니다."
+      "`alternate`는 홀수 번째 주기는 정방향으로, 짝수 번째 주기는 역방향으로 재생합니다. 한 번만 재생하면 `normal`과 같습니다."
     ],
     "th": [
       "animation-direction กำหนดทิศทางที่ผ่านคีย์เฟรมในแต่ละรอบ reverse เริ่มจากเฟรมสุดท้าย",
       "เปรียบเทียบที่วินาทีแรกของการเลื่อน 4 วินาที จุดจะอยู่ห่างด้านซ้าย 30px เมื่อเล่นปกติและ 90px เมื่อย้อนกลับ",
-      "alternate สลับทิศทางทุกรอบ หากเล่นรอบเดียวจะเหมือนการเล่นปกติ"
+      "เมื่อใช้ `alternate` รอบคี่จะเล่นไปข้างหน้าและรอบคู่จะเล่นย้อนกลับ หากเล่นรอบเดียวจะเหมือน `normal`"
     ]
   },
   {
@@ -212,8 +212,8 @@
       "animation-name"
     ],
     "en": [
-      "Animation-fill-mode decides whether keyframe styles apply outside the active interval. Forwards holds the result of the final iteration.",
-      "This sample is already past its one-second animation. With none the check returns to gray. Forwards keeps the green result.",
+      "CSS `animation-fill-mode` determines whether keyframe styles apply outside the active interval. Use `forwards` to hold the result of the final iteration.",
+      "This sample is already past its one-second animation. With `none` the check mark’s background returns to gray. Choose `forwards` to keep the green background.",
       "Removing the animation also removes its fill. Set a lasting success state in the element’s normal styles."
     ],
     "tw": [
@@ -239,7 +239,7 @@
     "th": [
       "animation-fill-mode กำหนดว่าจะใช้รูปแบบจากคีย์เฟรมนอกช่วงเล่นหรือไม่ forwards คงผลของรอบสุดท้ายไว้",
       "ตัวอย่างนี้ผ่านช่วงเล่นหนึ่งวินาทีแล้ว none ทำให้พื้นหลังเครื่องหมายถูกกลับเป็นสีเทา ส่วน forwards คงสีเขียวไว้",
-      "ลบภาพเคลื่อนไหวแล้วผลที่ค้างอยู่จะหายไปด้วย กำหนดสถานะสำเร็จถาวรในสไตล์ปกติขององค์ประกอบ"
+      "เมื่อลบแอนิเมชัน ผลที่ค้างอยู่จะหายไปด้วย กำหนดสถานะสำเร็จถาวรในสไตล์ปกติขององค์ประกอบ"
     ]
   },
   {
@@ -261,32 +261,32 @@
       "animation-direction"
     ],
     "en": [
-      "Animation-iteration-count accepts fractional cycles. A fraction stops playback at the corresponding time within the last cycle.",
+      "CSS `animation-iteration-count` sets how many times a sequence of keyframes plays. A fraction ends the last cycle partway through. Use `infinite` for continuous playback.",
       "Compare the held final frames. One turn leaves the arrow pointing up. One and a half turns leave it pointing down.",
       "Half a cycle means half the time. Use linear easing if the angle must also be exactly halfway."
     ],
     "tw": [
-      "animation-iteration-count 可指定小數次數。最後一輪會在對應的時間比例停下。",
+      "CSS `animation-iteration-count` 設定一組關鍵影格的播放次數。小數會讓最後一次停在中途，要持續重複播放則用 `infinite`。",
       "比較保留的結束畫面。轉一圈後箭頭朝上，轉一圈半後朝下。",
       "半個週期表示經過一半時間。若角度也必須剛好一半，請使用 linear 等速播放。"
     ],
     "cn": [
-      "animation-iteration-count 可指定小数次数。最后一轮会在对应的时间比例停下。",
+      "CSS `animation-iteration-count` 设置一组关键帧的播放次数。小数会让最后一次停在中途，要持续重复播放则用 `infinite`。",
       "比较保留的结束画面。转一圈后箭头朝上，转一圈半后朝下。",
       "半个周期表示经过一半时间。若角度也必须刚好一半，请使用 linear 匀速播放。"
     ],
     "ja": [
-      "animation-iteration-count には小数を指定できます。最後の周期は小数部分に対応する時点で終わります。",
+      "CSS の `animation-iteration-count` は一連のキーフレームの再生回数を決めます。小数部があれば最後の回は途中で終わります。繰り返し続けるには `infinite` を使います。",
       "保持した最終フレームを比べます。一周で矢印は上を、一周半で下を向きます。",
       "半周は時間の半分です。角度も正確に半分にするには linear を使います。"
     ],
     "ko": [
-      "animation-iteration-count는 소수 횟수를 허용합니다. 마지막 주기는 소수 부분에 해당하는 시점에서 끝납니다.",
+      "CSS `animation-iteration-count`는 키프레임을 몇 번 재생할지 정합니다. 소수 부분이 있으면 마지막 주기가 도중에 끝납니다. 계속 반복하려면 `infinite`를 사용합니다.",
       "유지된 마지막 프레임을 비교하세요. 한 바퀴면 화살표가 위를, 한 바퀴 반이면 아래를 향합니다.",
       "반 주기는 시간의 절반입니다. 각도도 정확히 절반이어야 한다면 linear를 쓰세요."
     ],
     "th": [
-      "animation-iteration-count รับจำนวนรอบแบบทศนิยมได้ รอบสุดท้ายจะจบที่สัดส่วนเวลาตามเศษของรอบ",
+      "CSS `animation-iteration-count` กำหนดจำนวนครั้งที่เล่นคีย์เฟรมหนึ่งชุด หากมีทศนิยม รอบสุดท้ายจะจบกลางทาง ใช้ `infinite` เพื่อเล่นซ้ำต่อเนื่อง",
       "เปรียบเทียบเฟรมสุดท้ายที่ค้างไว้ ครบรอบเดียวลูกศรชี้ขึ้น ส่วนรอบครึ่งลูกศรชี้ลง",
       "ครึ่งรอบหมายถึงครึ่งเวลา หากต้องการให้มุมหมุนถึงครึ่งหนึ่งพอดีให้ใช้ linear"
     ]
@@ -309,7 +309,7 @@
       "animation-play-state"
     ],
     "en": [
-      "Animation-name selects a set of keyframes. Keep the timing fixed to compare different paths at the same progress.",
+      "CSS `animation-name` selects a set of keyframes. Keep the timing fixed to compare different paths at the same progress.",
       "Switch from across to down. Halfway through playback A changes from a 60px horizontal offset to a 50px vertical one.",
       "Keyframe names are case-sensitive. If nothing happens, check the spelling and confirm the stylesheet containing the matching keyframes loaded."
     ],
@@ -356,7 +356,7 @@
       "animation-fill-mode"
     ],
     "en": [
-      "Animation-play-state freezes playback or lets it advance. Resuming the same animation retains its elapsed time.",
+      "Use `animation-play-state` to pause a CSS animation. When you resume it, playback continues from the same point.",
       "Compare the paused sample at one second with running. The marker covers the remaining two seconds. Reduced motion shows the endpoint immediately.",
       "Replacing the element can restart playback. To resume exactly where the user stopped, change the state on the existing element."
     ],
@@ -381,8 +381,8 @@
       "요소를 교체하면 재생이 다시 시작될 수 있습니다. 멈춘 지점에서 재개하려면 기존 요소의 상태를 바꾸세요."
     ],
     "th": [
-      "animation-play-state ใช้หยุดการเล่นชั่วคราวหรือเล่นต่อ เมื่อเล่นภาพเคลื่อนไหวเดิมต่อจะคงเวลาที่ผ่านไปไว้",
-      "เทียบตัวอย่างที่หยุดตรงวินาทีแรกกับ running ตัวชี้จะเดินต่ออีกสองวินาที หากตั้งค่าลดการเคลื่อนไหวจะเห็นจุดจบทันที",
+      "animation-play-state ใช้หยุดการเล่นชั่วคราวหรือเล่นต่อ เมื่อเล่นแอนิเมชันเดิมต่อ จะคงเวลาที่ผ่านไปไว้",
+      "เทียบตัวอย่างที่หยุดตรงวินาทีแรกกับ running ตัวชี้จะเดินต่ออีกสองวินาที หากเปิดการลดการเคลื่อนไหว จะเห็นจุดสิ้นสุดทันที",
       "การเปลี่ยนองค์ประกอบอาจเริ่มเล่นใหม่ หากต้องการเล่นต่อจากจุดเดิมให้เปลี่ยนสถานะบนองค์ประกอบเดิม"
     ]
   },
@@ -405,34 +405,34 @@
       "transition-timing-function"
     ],
     "en": [
-      "Animation-timing-function maps elapsed time to progress between keyframes. Steps can hold an image until the next interval.",
-      "At 1.5 seconds linear fills 60px. Four end steps finish one 40px jump each second, so the bar still shows only 40px.",
-      "Intermediate keyframes divide the animation into more intervals. The timing function runs separately within each one."
+      "CSS `animation-timing-function` maps elapsed time to progress between keyframes. A step function can hold an image until the next interval.",
+      "At 1.5 seconds `linear` fills 60px. With `steps(4,end)` the bar grows by 40px at the end of each second, so it still shows only 40px.",
+      "Check which keyframes set the property you’re following. The timing function runs separately between each consecutive pair of those keyframes."
     ],
     "tw": [
       "animation-timing-function 把經過時間換算成關鍵影格之間的進度。階梯函式能把畫面維持到下一個區間。",
-      "在 1.5 秒時，linear 已填滿 60px。四階的 end 設定每秒末才跳 40px，所以仍只顯示 40px。",
-      "中間的關鍵影格會切出更多區間。每個區間都會各自套用時間函式。"
+      "在 1.5 秒時，`linear` 已填滿 60px。使用 `steps(4,end)` 時，每滿一秒才增加 40px，因此只顯示 40px。",
+      "先找出哪些關鍵影格設定了你正在觀察的屬性。每兩個相鄰的這類影格之間會各自套用緩動函式。"
     ],
     "cn": [
       "animation-timing-function 把经过时间换算成关键帧之间的进度。阶梯函数能让画面保持到下一个区间。",
-      "在 1.5 秒时，linear 已填满 60px。四阶的 end 设置每秒末才跳 40px，所以仍只显示 40px。",
-      "中间的关键帧会划分出更多区间。每个区间都单独应用时间函数。"
+      "在 1.5 秒时，`linear` 已填满 60px。使用 `steps(4,end)` 时，每满一秒才增加 40px，因此只显示 40px。",
+      "先找出哪些关键帧设置了你正在观察的属性。每两个相邻的此类关键帧之间会单独应用缓动函数。"
     ],
     "ja": [
       "animation-timing-function は経過時間をキーフレーム間の進み具合に変換します。段階式なら次の区切りまで静止します。",
-      "1.5 秒で linear は 60px 進みます。四段階の end は毎秒末に 40px 進むのでまだ 40px です。",
-      "途中にキーフレームを置くと区間が増えます。時間関数は各区間で個別に働きます。"
+      "1.5 秒の時点で `linear` の幅は 60px です。`steps(4,end)` は 1 秒経過するごとに 40px ずつ伸びるので、この時点ではまだ 40px です。",
+      "注目しているプロパティを指定したキーフレームを確認します。そのうちの一つから次の一つまでを 1 区間として、区間ごとにイージング関数が働きます。"
     ],
     "ko": [
       "animation-timing-function은 경과 시간을 키프레임 사이의 진행률로 변환합니다. 계단 함수는 다음 구간까지 화면을 유지합니다.",
-      "1.5초에 linear는 60px를 채웁니다. 네 단계의 end는 매초 끝에 40px씩 뛰므로 아직 40px만 보입니다.",
-      "중간 키프레임을 넣으면 구간이 늘어납니다. 시간 함수는 각 구간에 따로 적용됩니다."
+      "1.5초가 지나면 `linear`는 60px을 채웁니다. `steps(4,end)`는 1초가 지날 때마다 40px씩 늘어나므로 아직 40px만 보입니다.",
+      "관찰하는 속성의 값을 지정한 키프레임을 찾으세요. 이 키프레임들을 순서대로 이은 각 구간에 이징 함수가 따로 적용됩니다."
     ],
     "th": [
       "animation-timing-function แปลงเวลาที่ผ่านไปเป็นความคืบหน้าระหว่างคีย์เฟรม ฟังก์ชันขั้นบันไดค้างภาพไว้ถึงช่วงถัดไปได้",
-      "ที่ 1.5 วินาที linear เติม 60px เมื่อใช้สี่ขั้นแบบ end จะเพิ่ม 40px ตอนสิ้นแต่ละวินาที จึงยังเห็นแค่ 40px",
-      "คีย์เฟรมระหว่างทางแบ่งช่วงเพิ่ม ฟังก์ชันเวลาทำงานแยกในแต่ละช่วง"
+      "ที่ 1.5 วินาที `linear` เติม 60px เมื่อใช้ `steps(4,end)` แถบจะยาวขึ้น 40px ทุกครั้งที่ครบหนึ่งวินาที จึงยังเห็นแค่ 40px",
+      "ตรวจว่าคีย์เฟรมใดบ้างที่กำหนดค่าพร็อพเพอร์ตีที่กำลังดู ฟังก์ชันกำหนดจังหวะจะทำงานแยกกันในแต่ละช่วงระหว่างคีย์เฟรมเหล่านั้น"
     ]
   },
   {
@@ -454,7 +454,7 @@
       "position"
     ],
     "en": [
-      "Animation-timeline chooses what drives playback. In supporting browsers scroll() tracks the nearest scrolling ancestor.",
+      "Choose what drives a CSS animation with `animation-timeline`. In supporting browsers `scroll()` tracks the nearest ancestor that acts as a scroll container.",
       "Select scroll() and scroll the numbered panel. The blue bar follows the scroll fraction in either direction. With reduced motion it stays full.",
       "The container needs an actual scroll range. A later animation shorthand can also reset the timeline, so declare the timeline last."
     ],
@@ -480,8 +480,8 @@
     ],
     "th": [
       "animation-timeline เลือกสิ่งที่ขับการเล่น ในเบราว์เซอร์ที่รองรับ scroll() จะติดตามกล่องเลื่อนที่ใกล้ที่สุดในลำดับบรรพบุรุษ",
-      "เลือก scroll() แล้วเลื่อนแผงตัวเลข แถบสีน้ำเงินจะยืดหดตามสัดส่วนที่เลื่อน หากลดการเคลื่อนไหวแถบจะเต็มตลอด",
-      "กล่องต้องมีระยะให้เลื่อนได้จริง คำสั่งย่อ animation ที่ตามมาอาจรีเซ็ตไทม์ไลน์ จึงควรระบุไทม์ไลน์ทีหลัง"
+      "เลือก scroll() แล้วเลื่อนแผงตัวเลข แถบสีน้ำเงินจะยืดหดตามสัดส่วนที่เลื่อน หากเปิดการลดการเคลื่อนไหว แถบจะเต็มตลอด",
+      "กล่องต้องมีระยะให้เลื่อนได้จริง พร็อพเพอร์ตีแบบย่อ `animation` ที่ตามมาอาจรีเซ็ตไทม์ไลน์ จึงควรระบุไทม์ไลน์ทีหลัง"
     ]
   }
 ]

@@ -1,0 +1,106 @@
+[
+  {
+    "id": "find-the-cut",
+    "en": [
+      "Does the cut follow the card or a sibling?",
+      "The menu begins `32px` below the card’s top. Its two rows are `32px` each, so the menu reaches `96px` down. The clipping edge is at `48px`. Only the first `16px` of B is visible, and C lies completely outside. Increase the card height by a few pixels. If the cut moves with it, inspect the card’s overflow.",
+      "Try hiding a nearby sibling in developer tools. If that uncovers the entire menu even with the same clipping settings, investigate stacking. A card can have both problems at once. Fix the clipping first and then compare the relevant stacking contexts."
+    ],
+    "tw": [
+      "裁切位置跟著卡片還是旁邊的元素？",
+      "選單從距卡片頂端 `32px` 處開始。兩列各高 `32px`，所以選單下緣距頂端 `96px`。裁切邊緣在 `48px` 處，只看得見 B 開頭的 `16px`，C 完全在外面。將卡片增高幾個像素。若切線跟著移動，請檢查卡片的溢位設定。",
+      "在開發者工具中暫時隱藏相鄰元素。若裁切設定不變就能看到整份選單，請查堆疊順序。卡片也可能同時有兩個問題。先排除裁切，再比較相關的堆疊上下文。"
+    ],
+    "cn": [
+      "裁剪位置跟着卡片还是相邻元素？",
+      "菜单从距卡片顶部 `32px` 处开始。两行各高 `32px`，所以菜单下边缘距顶部 `96px`。裁剪边缘在 `48px` 处，只能看到 B 开头的 `16px`，C 完全在外面。将卡片增高几个像素。如果切线跟着移动，请检查卡片的溢出设置。",
+      "在开发者工具中暂时隐藏相邻元素。如果裁剪设置不变就能看到整个菜单，请查层叠顺序。卡片也可能同时有两个问题。先排除裁剪，再比较相关的层叠上下文。"
+    ],
+    "ja": [
+      "切れ目がカードと隣の要素のどちらに沿うか",
+      "メニューはカードの上から `32px` の位置に始まります。2 行はそれぞれ高さ `32px` なので、下端は上から `96px` です。切り抜きの端は `48px` にあり、B は先頭の `16px` だけ見え、C は完全に外にあります。カードの高さを数ピクセル増やし、切れ目が追従すればカードのオーバーフローを調べます。",
+      "開発者ツールで隣の要素を一時的に隠します。切り抜きの設定が同じでもメニュー全体が見えるなら重なり順を調べます。両方の問題が同時にあることもあります。先に切り抜きを直し、関係する重ね合わせコンテキストを比べます。"
+    ],
+    "ko": [
+      "잘린 위치가 카드와 이웃 요소 중 어디를 따르는지 확인하기",
+      "메뉴는 카드 위에서 `32px` 위치에 시작합니다. 두 행은 각각 `32px`이므로 메뉴 끝은 위에서 `96px`입니다. 잘리는 가장자리가 `48px` 위치라 B 처음 `16px`만 보이고 C는 전부 밖에 있습니다. 카드 높이를 몇 픽셀 늘립니다. 잘리는 곳도 따라가면 카드의 오버플로를 확인합니다.",
+      "개발자 도구에서 이웃 요소를 잠시 숨깁니다. 잘림 설정이 같은데도 전체 메뉴가 드러나면 쌓임 순서를 확인합니다. 한 카드에 두 문제가 동시에 있을 수 있습니다. 잘림부터 고친 뒤 관련된 쌓임 맥락을 비교합니다."
+    ],
+    "th": [
+      "ดูว่ารอยตัดตามขอบการ์ดหรือองค์ประกอบข้างเคียง",
+      "เมนูเริ่มห่างจากด้านบนการ์ด `32px` มีสองแถวสูงแถวละ `32px` จึงสิ้นสุดที่ระยะ `96px` ขอบตัดอยู่ที่ `48px` จึงเห็น B แค่ `16px` แรก ส่วน C อยู่นอกทั้งหมด ลองเพิ่มความสูงการ์ดอีกไม่กี่พิกเซล ถ้ารอยตัดขยับตาม ให้ตรวจการจัดการส่วนล้นของการ์ด",
+      "ลองซ่อนองค์ประกอบข้างเคียงในเครื่องมือนักพัฒนาชั่วคราว ถ้าเมนูปรากฏครบโดยยังใช้ค่าตัดเดิม ให้ตรวจการวางซ้อน การ์ดอาจมีทั้งสองปัญหาพร้อมกัน ให้แก้ส่วนที่ถูกตัดก่อนแล้วจึงเทียบบริบทการซ้อนที่เกี่ยวข้อง"
+    ]
+  },
+  {
+    "id": "clip-one-surface",
+    "en": [
+      "Round the photo without clipping the menu",
+      "Keep the outer card positioned so it remains the menu’s reference. Move the radius and clipping to a child that owns the artwork. The menu is a sibling of that child, so it can cross the artwork’s edge. The Master CSS class `overflow-visible` belongs on the outer card in this arrangement.",
+      "Check farther up the tree if the menu still disappears. A second clipping wrapper around the entire list can impose its own boundary."
+    ],
+    "tw": [
+      "讓相片保留圓角，選單自由延伸",
+      "讓外層卡片維持定位，繼續作為選單的定位基準。將圓角和裁切移到放置圖片的子元素。選單和這個子元素同層，就能越過圖片邊緣。這種結構下，Master CSS 的 `overflow-visible` 應套在外層卡片。",
+      "若選單仍消失，請沿著元素樹往上查。整份清單外可能還有另一層裁切容器，形成第二道邊界。"
+    ],
+    "cn": [
+      "让照片保留圆角，菜单自由延伸",
+      "让外层卡片保持定位，继续作为菜单的定位基准。将圆角和裁剪移到放置图片的子元素。菜单和这个子元素同级，就能越过图片边缘。这种结构下，Master CSS 的 `overflow-visible` 应用在外层卡片上。",
+      "如果菜单仍然消失，请沿着元素树向上查。整个列表外可能还有另一层裁剪容器，形成第二道边界。"
+    ],
+    "ja": [
+      "写真だけを角丸にする",
+      "メニューの基準となる外側のカードには位置指定を残します。角丸と切り抜きは画像を入れる子要素に移します。メニューはその子と兄弟なので画像の端を越えられます。この構成では外側のカードに Master CSS の `overflow-visible` を付けます。",
+      "それでも消える場合はさらに祖先を調べます。リスト全体を囲む別の要素でも切り抜かれることがあります。"
+    ],
+    "ko": [
+      "사진만 둥글게 자르기",
+      "바깥 카드는 위치 지정을 유지해 메뉴의 기준으로 남겨 둡니다. 모서리 둥글기와 잘림은 그림을 담은 자식으로 옮깁니다. 메뉴는 그 자식의 형제이므로 그림 가장자리를 넘어갈 수 있습니다. 이 구조에서 Master CSS의 `overflow-visible`은 바깥 카드에 붙입니다.",
+      "메뉴가 여전히 사라진다면 더 위의 조상도 확인합니다. 목록 전체를 감싸는 다른 상자에서 한 번 더 자를 수 있습니다."
+    ],
+    "th": [
+      "ทำมุมรูปให้มนโดยไม่ตัดเมนู",
+      "คงการกำหนดตำแหน่งของการ์ดชั้นนอกไว้ให้เป็นฐานของเมนู ย้ายมุมมนและการตัดไปที่ลูกที่เก็บรูป เมนูอยู่ระดับเดียวกับลูกนั้นจึงข้ามขอบรูปได้ โครงสร้างนี้ให้ใส่คลาส `overflow-visible` ของ Master CSS ที่การ์ดชั้นนอก",
+      "ถ้าเมนูยังหายไป ให้ตรวจชั้นที่สูงขึ้นไป กล่องอีกชั้นที่ครอบรายการทั้งหมดอาจสร้างขอบตัดเพิ่ม"
+    ],
+    "css": ".card {\n  position: relative;\n  width: 172px;\n  line-height: 32px;\n  text-align: center;\n  overflow: visible;\n}\n.card > .photo {\n  border-radius: 10px;\n  overflow: clip;\n  height: 48px;\n  color: #173659;\n  background: linear-gradient(115deg, #c8deff, #e7dffc);\n}\n.card > .menu {\n  position: absolute;\n  top: 32px;\n  left: 16px;\n  width: 120px;\n  color: #46366e;\n  background: #e7dffc;\n  outline: 1px solid currentColor;\n}",
+    "html": "<article class=\"card\">\n  <div class=\"photo\">A</div>\n  <div class=\"menu\">\n    <div>B</div>\n    <div>C</div>\n  </div>\n</article>"
+  },
+  {
+    "id": "preserve-scrolling",
+    "en": [
+      "If the ancestor must scroll",
+      "Keep the card scrollable. For a floating panel, consider a native `popover` opened by a button with `popovertarget`. An open popover goes to the browser’s top layer, outside ordinary ancestor clipping. You still need to choose its position and handle limited space near the viewport edges.",
+      "Focus the CSS button and press Enter. The two links appear in the middle of the viewport, beyond the `4rem` scroll box. Press Tab twice to reach `z-index`, then Escape. Check that focus returns to the button. Top-layer placement alone does not provide the semantics or arrow-key behavior of a full application menu."
+    ],
+    "tw": [
+      "祖先元素必須捲動時",
+      "讓卡片保留捲動功能。若內容為浮動面板，可考慮原生 `popover`，透過設有 `popovertarget` 的按鈕開啟。開啟的面板會進入瀏覽器的頂層，避開一般祖先的裁切。仍要自行安排位置，並處理靠近檢視區邊緣時空間不足的情況。",
+      "讓 CSS 按鈕取得焦點後按 Enter。兩個連結會出現在檢視區中央，不受 `4rem` 捲動盒的範圍限制。按兩次 Tab 到 `z-index`，再按 Escape。確認焦點回到按鈕。單靠頂層顯示無法提供完整應用程式選單所需的語意與方向鍵操作。"
+    ],
+    "cn": [
+      "祖先元素必须滚动时",
+      "让卡片保留滚动功能。如果内容是浮动面板，可以考虑原生 `popover`，通过设有 `popovertarget` 的按钮打开。打开的面板会进入浏览器顶层，避开普通祖先的裁剪。仍要自行安排位置，并处理靠近视口边缘时空间不足的情况。",
+      "让 CSS 按钮获得焦点后按 Enter。两个链接会出现在视口中央，不受 `4rem` 滚动盒的范围限制。按两次 Tab 到 `z-index`，再按 Escape。确认焦点回到按钮。仅靠顶层显示无法提供完整应用菜单所需的语义与方向键操作。"
+    ],
+    "ja": [
+      "祖先のスクロールを残す場合",
+      "カードのスクロールは維持します。浮かぶパネルなら、`popovertarget` を指定したボタンでネイティブの `popover` を開く方法もあります。開いたパネルはブラウザーのトップレイヤーに移り、通常の祖先による切り抜きを受けません。位置を決めたりビューポートの端で空間が足りない場合に対応したりする必要は残ります。",
+      "CSS ボタンにフォーカスして Enter キーを押します。2 つのリンクは高さ `4rem` のスクロール領域に制限されず、ビューポートの中央に表示されます。Tab キーを 2 回押して `z-index` に移動し、Escape キーを押します。ボタンにフォーカスが戻ることを確認してください。トップレイヤーに置くだけでは、アプリケーションメニューの意味付けや矢印キー操作は備わりません。"
+    ],
+    "ko": [
+      "조상이 스크롤되어야 한다면",
+      "카드의 스크롤은 유지합니다. 떠 있는 패널이라면 `popovertarget`을 지정한 버튼으로 기본 `popover`를 여는 방법을 고려합니다. 열린 패널은 브라우저 최상위 레이어에 올라가 일반적인 조상 요소의 잘림에서 벗어납니다. 위치를 정하고 뷰포트 가장자리에서 공간이 부족한 경우를 처리하는 일은 남습니다.",
+      "CSS 버튼에 포커스를 두고 Enter 키를 누르세요. 두 링크가 높이 `4rem`인 스크롤 상자에 갇히지 않고 뷰포트 가운데에 나타납니다. Tab 키를 두 번 눌러 `z-index`로 이동한 다음 Escape 키를 누르세요. 포커스가 버튼으로 돌아가는지 확인하세요. 최상위 레이어에 놓는 것만으로 애플리케이션 메뉴의 의미와 화살표 키 동작이 생기지는 않습니다."
+    ],
+    "th": [
+      "เมื่อองค์ประกอบบรรพบุรุษต้องเลื่อนได้",
+      "ให้การ์ดยังเลื่อนได้ หากเป็นแผงลอย ลองใช้ `popover` แบบเนทีฟที่เปิดจากปุ่มที่มี `popovertarget` เมื่อเปิด แผงจะอยู่ชั้นบนสุดของเบราว์เซอร์จึงพ้นการตัดปกติขององค์ประกอบบรรพบุรุษ ยังต้องกำหนดตำแหน่งและรองรับกรณีที่พื้นที่ใกล้ขอบวิวพอร์ตไม่พอ",
+      "โฟกัสปุ่ม CSS แล้วกด Enter ลิงก์สองรายการจะปรากฏกลางวิวพอร์ตโดยไม่ถูกจำกัดในกล่องเลื่อนสูง `4rem` กด Tab สองครั้งเพื่อไปที่ `z-index` แล้วกด Escape ตรวจว่าโฟกัสกลับไปที่ปุ่ม การวางไว้ชั้นบนสุดอย่างเดียวไม่ได้ให้ความหมายหรือพฤติกรรมปุ่มลูกศรแบบเมนูแอปพลิเคชันเต็มรูปแบบ"
+    ],
+    "css": ".library {\n  max-height: 4rem;\n  overflow: auto;\n}\n#topics a {\n  display: block;\n  padding: 0.5rem;\n}",
+    "html": "<article class=\"library\">\n  <button type=\"button\" tabindex=\"0\" popovertarget=\"topics\">CSS</button>\n  <nav id=\"topics\" aria-label=\"CSS\" popover=\"auto\">\n    <a href=\"/learn-css/overflow\" tabindex=\"0\">overflow</a>\n    <a href=\"/learn-css/z-index\" tabindex=\"0\">z-index</a>\n  </nav>\n  <pre><code>.library {\n  overflow: auto;\n  max-height: 4rem;\n}</code></pre>\n</article>",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/popover"
+  }
+]

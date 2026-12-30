@@ -1,0 +1,111 @@
+[
+  {
+    "id": "reserve-cell",
+    "en": [
+      "Reserve occupied cells first",
+      "For a grid of single-cell items, first mark the ones with a definite row and column. Here E is last in the markup but explicitly occupies the top left. With horizontal left-to-right writing, A therefore lands in the top right. B and C fill the next row. D needs an extra row.",
+      "Temporarily remove E’s placement. In row flow, A and B now share the top row. Add `direction: rtl` to the section. A moves to the right because the inline start edge changed. Row flow still fills a row before continuing on the next one."
+    ],
+    "tw": [
+      "先標出已占用的格子",
+      "當每個項目都只占一格，先標出列與欄位置都已確定的項目。這裡 E 在原始碼最後，卻明確指定占用左上角。採用從左往右的橫排時，A 因此會放在右上角。B 和 C 填滿下一列，D 需要再多一列。",
+      "暫時拿掉 E 的位置設定。沿列填入時，A 和 B 現在同在最上列。替區段加上 `direction: rtl`。行內起點換了方向，所以 A 會移到右側。填入順序仍是先填滿一列，再繼續下一列。"
+    ],
+    "cn": [
+      "先标出已占用的格子",
+      "当每个项目只占一格时，先标出行和列位置都已确定的项目。这里 E 在源码最后，却明确指定占用左上角。采用从左到右的横排时，A 因此会放在右上角。B 和 C 填满下一行，D 需要再多一行。",
+      "暂时去掉 E 的位置设置。按行填入时，A 和 B 现在同在第一行。给区块加上 `direction: rtl`。行内起点换了方向，所以 A 会移到右侧。填入顺序仍是先填满一行，再继续下一行。"
+    ],
+    "ja": [
+      "先に使用済みのセルを記す",
+      "各アイテムが 1 セルを占める場合、まず行と列の両方が決まったアイテムを記します。例ではマークアップで最後の E が左上を指定しています。左から右の横書きなら A は右上に入ります。B と C が次の行を埋め、D にはもう 1 行必要です。",
+      "一時的に E の配置を外します。行方向の自動配置では A と B が 1 行目に並びます。セクションに `direction: rtl` を付けます。インラインの始端が変わるので A が右に移ります。1 行ずつ埋めてから次の行に進む点は同じです。"
+    ],
+    "ko": [
+      "먼저 사용 중인 칸 표시하기",
+      "각 항목이 한 칸을 차지하는 그리드에서는 먼저 행과 열이 모두 정해진 항목을 표시합니다. 여기서 E는 마크업 마지막에 있지만 왼쪽 위 칸에 명시적으로 배치됐습니다. 왼쪽에서 오른쪽으로 가로쓰기하면 A는 오른쪽 위에 놓입니다. B와 C가 다음 행을 채우고 D에 행이 하나 더 필요합니다.",
+      "잠시 E의 배치를 빼세요. 행 방향으로 채우면 이제 A와 B가 첫 행에 놓입니다. 섹션에 `direction: rtl`을 넣습니다. 인라인 시작점이 바뀌어 A가 오른쪽으로 갑니다. 여전히 행 하나를 채운 뒤 다음 행으로 넘어갑니다."
+    ],
+    "th": [
+      "ทำเครื่องหมายช่องที่ถูกจองไว้ก่อน",
+      "ในกริดที่แต่ละรายการใช้หนึ่งช่อง ให้ทำเครื่องหมายรายการที่กำหนดทั้งแถวและคอลัมน์แน่นอนก่อน E อยู่ท้ายมาร์กอัปแต่ระบุช่องซ้ายบนไว้โดยตรง เมื่อเขียนแนวนอนจากซ้ายไปขวา A จึงอยู่ขวาบน B กับ C เติมแถวถัดไป ส่วน D ต้องใช้แถวเพิ่ม",
+      "ลองเอาตำแหน่งของ E ออกชั่วคราว เมื่อเติมตามแถว A กับ B จะอยู่แถวบนด้วยกัน เพิ่ม `direction: rtl` ที่ส่วนครอบ A จะย้ายไปทางขวาเพราะจุดเริ่มแกนอินไลน์เปลี่ยนไป ยังคงเติมแถวให้เต็มก่อนขึ้นแถวถัดไป"
+    ],
+    "css": "section {\n  display: grid;\n  grid-template: repeat(2, 44px) / repeat(2, 84px);\n  grid-auto-rows: 32px;\n  grid-auto-columns: 56px;\n  gap: 6px;\n}\n\nb:last-child { grid-area: 1 / 1; }",
+    "html": "<section>\n  <b>A</b><b>B</b><b>C</b><b>D</b><b>E</b>\n</section>"
+  },
+  {
+    "id": "fifth",
+    "keys": [
+      "row",
+      "column"
+    ],
+    "en": [
+      "Where will a fifth item fit?",
+      "Restore left-to-right writing and leave all five positions automatic. The first four items use the explicit cells. E starts the third row at y = 100 relative to the grid, after two `44px` rows and two `6px` gaps. The implicit row is `32px` high.",
+      "Apply `(grid-auto-flow:column)` to the grid. The fifth item now starts the third column at x = 180, after two `84px` columns and two gaps. This implicit column is `56px` wide. If the container only has room for the explicit columns, check for horizontal overflow."
+    ],
+    "tw": [
+      "第五個項目會放在哪裡？",
+      "恢復從左往右書寫，讓五個位置都自動決定。前四個項目用完明確指定的格子。經過兩列 `44px` 和兩個 `6px` 間距，E 在相對網格起點 y = 100 的位置開啟第三列。這個隱含列高 `32px`。",
+      "把 `(grid-auto-flow:column)` 套到網格。第五個項目現在會在兩個 `84px` 欄位和兩個間距之後，從 x = 180 開啟第三欄。這個隱含欄寬 `56px`。若容器只放得下明確指定的欄位，請檢查水平溢位。"
+    ],
+    "cn": [
+      "第五个项目会放在哪里？",
+      "恢复从左到右书写，让五个位置都自动决定。前四个项目用完显式指定的格子。经过两个 `44px` 的行和两个 `6px` 的间距，E 在相对网格起点 y = 100 的位置开启第三行。这个隐式行高 `32px`。",
+      "把 `(grid-auto-flow:column)` 应用到网格。第五个项目会在两个 `84px` 的列和两个间距之后，从 x = 180 开启第三列。这个隐式列宽 `56px`。如果容器只能容纳显式指定的列，请检查水平溢出。"
+    ],
+    "ja": [
+      "5 個目が入る場所",
+      "左から右の横書きに戻し、5 個とも位置を自動にします。最初の 4 個が明示的なセルを使います。`44px` の行が 2 本と `6px` の間隔が 2 つあるので、E はグリッド基準の y = 100 から 3 行目を始めます。この暗黙の行は高さ `32px` です。",
+      "グリッドに `(grid-auto-flow:column)` を付けます。今度は `84px` の列 2 本と間隔 2 つの後、x = 180 から 5 個目が 3 列目を始めます。この暗黙の列は幅 `56px` です。コンテナーに明示的な列の幅しかなければ横のはみ出しを調べます。"
+    ],
+    "ko": [
+      "다섯 번째 항목이 들어갈 위치",
+      "왼쪽에서 오른쪽으로 쓰는 방식으로 되돌리고 다섯 항목의 위치를 모두 자동으로 둡니다. 처음 네 항목이 명시적 칸을 채웁니다. `44px` 행 두 개와 `6px` 간격 두 개를 지나 E가 그리드 시작점 기준 y = 100에서 셋째 행을 시작합니다. 이 암시적 행은 높이가 `32px`입니다.",
+      "그리드에 `(grid-auto-flow:column)`을 적용하세요. 이제 `84px` 열 두 개와 간격 두 개를 지나 다섯 번째 항목이 x = 180에서 셋째 열을 시작합니다. 이 암시적 열은 너비가 `56px`입니다. 컨테이너에 명시적 열만 들어갈 공간이 있다면 가로로 넘치는지 확인하세요."
+    ],
+    "th": [
+      "รายการที่ห้าจะอยู่ตรงไหน",
+      "กลับไปเขียนจากซ้ายไปขวาและให้ทั้งห้ารายการวางตำแหน่งอัตโนมัติ สี่รายการแรกใช้ช่องที่กำหนดไว้หมดแล้ว หลังแถวสูง `44px` สองแถวกับช่องว่าง `6px` สองช่อง E จะเริ่มแถวที่สามที่ y = 100 นับจากจุดเริ่มกริด แถวที่สร้างโดยปริยายนี้สูง `32px`",
+      "ใส่ `(grid-auto-flow:column)` บนกริด คราวนี้รายการที่ห้าจะเริ่มคอลัมน์ที่สามที่ x = 180 หลังคอลัมน์กว้าง `84px` สองคอลัมน์และช่องว่างสองช่อง คอลัมน์ที่สร้างโดยปริยายกว้าง `56px` ถ้าตัวครอบมีที่พอสำหรับคอลัมน์ที่กำหนดไว้เท่านั้น ให้ตรวจการล้นแนวนอน"
+    ],
+    "classes": "(grid-auto-rows:32px) (grid-auto-columns:56px)"
+  },
+  {
+    "id": "backfill",
+    "en": [
+      "Can a smaller item fill an earlier hole?",
+      "In a three-column gallery, give both A and B a two-column span. A leaves one cell free, and B has to start a new row. With ordinary row flow the search moves forward. C fits at the end of row two, leaving a hole above it.",
+      "Try `grid-auto-flow: row dense`. C can now fill the remaining cell in row one and appear before B. Its position in the document has not changed. For ordered steps or interactive cards, follow the keyboard focus through the result before deciding whether to pack the gaps."
+    ],
+    "tw": [
+      "較小的項目能回頭填空嗎？",
+      "在三欄圖廊裡，讓 A 與 B 各跨兩欄。A 留下一格，B 必須另開一列。一般沿列填入時，搜尋會繼續往前。C 剛好能放在第二列末端，上面仍空著一格。",
+      "試試 `grid-auto-flow: row dense`。C 現在可以補進第一列的空格，看起來排在 B 前面。它在文件裡的位置仍然不變。若顯示有順序的步驟或互動卡片，先用鍵盤走過一次焦點順序，再決定是否要填補空隙。"
+    ],
+    "cn": [
+      "较小的项目能回头填空吗？",
+      "在三列图库里，让 A 和 B 各跨两列。A 留下一格，B 必须另起一行。普通的按行填入会继续向前搜索。C 刚好能放在第二行末尾，上面仍空着一格。",
+      "试试 `grid-auto-flow: row dense`。C 现在可以填入第一行的空格，看起来排在 B 前面。它在文档里的位置仍然不变。如果显示有顺序的步骤或交互卡片，先用键盘走一遍焦点顺序，再决定是否要填补空隙。"
+    ],
+    "ja": [
+      "小さいアイテムは前の空きに戻れるか",
+      "3 列のギャラリーで A と B をそれぞれ 2 列分にします。A が 1 セルを残し、B は新しい行に移る必要があります。通常の行方向の配置では探索が先に進みます。C が 2 行目の末尾に入り、上に 1 セルが残ります。",
+      "`grid-auto-flow: row dense` を試します。C が 1 行目の空きを埋め、B の前に見えるようになります。文書内の位置は変わりません。手順や操作できるカードの場合は、隙間を埋めるか決める前にキーボードでフォーカスの順序をたどります。"
+    ],
+    "ko": [
+      "작은 항목이 앞의 빈칸으로 돌아갈 수 있을까",
+      "세 열 갤러리에서 A와 B가 각각 두 열을 차지하게 합니다. A가 한 칸을 남기고 B는 새 행을 시작해야 합니다. 일반적인 행 방향 배치는 앞으로 계속 찾습니다. C가 둘째 행 끝에 들어가고 그 위는 빈칸으로 남습니다.",
+      "`grid-auto-flow: row dense`를 시험하세요. 이제 C가 첫 행의 빈칸을 채워 B보다 먼저 보입니다. 문서 안의 위치는 그대로입니다. 순서가 있는 단계나 대화형 카드라면 빈칸을 채울지 결정하기 전에 키보드 초점 순서를 따라가 보세요."
+    ],
+    "th": [
+      "รายการเล็กย้อนกลับไปเติมช่องว่างก่อนหน้าได้ไหม",
+      "ในแกลเลอรีสามคอลัมน์ให้ A กับ B ครอบตัวละสองคอลัมน์ A เหลือหนึ่งช่อง ส่วน B ต้องขึ้นแถวใหม่ การเติมตามแถวแบบปกติจะค้นไปข้างหน้าต่อ C จึงอยู่ท้ายแถวที่สองและยังมีช่องว่างด้านบน",
+      "ลอง `grid-auto-flow: row dense` ตอนนี้ C ย้อนไปเติมช่องว่างในแถวแรกได้จึงดูเหมือนอยู่ก่อน B ตำแหน่งในเอกสารยังเหมือนเดิม ถ้าเป็นขั้นตอนตามลำดับหรือการ์ดที่โต้ตอบได้ ให้ไล่ดูโฟกัสด้วยแป้นพิมพ์ก่อนตัดสินใจว่าจะเติมช่องว่างหรือไม่"
+    ],
+    "css": "section {\n  display: grid;\n  grid-template-columns: repeat(3, 66px);\n  grid-auto-rows: 40px;\n  grid-auto-flow: row;\n  gap: 6px;\n}\n\nb:nth-child(-n+2) { grid-column: span 2; }",
+    "html": "<section><b>A</b><b>B</b><b>C</b></section>",
+    "source": "https://www.w3.org/TR/css-grid-2/#auto-placement-algo"
+  }
+]

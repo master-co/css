@@ -1,0 +1,212 @@
+[
+  {
+    "id": "start-at-the-label",
+    "en": [
+      "Read the condition from each label",
+      "Begin with one candidate `label`. The leading `>` takes you one level down from that label. Look for a child that matches `:checked`. Finding one is enough. The browser applies the outline color to the label where you started. A checked box inside B cannot make A match.",
+      "There are two controls in this experiment. The width switch changes the declaration on both labels. Checking an input changes which labels match the color rule. Keep the width fixed at `4px` and check both boxes. Both outlines turn green. Clear both and the width stays put."
+    ],
+    "tw": [
+      "從每個標籤讀起",
+      "先挑一個候選的 `label`。開頭的 `>` 從這個標籤往下一層，只要找到一個符合 `:checked` 的子元素，條件就成立。瀏覽器會把外框顏色套用在一開始選定的標籤上。B 裡的核取方塊就算打勾，也不會讓 A 符合條件。",
+      "實驗中可以操作兩件事。粗細開關會改變兩個標籤上的宣告，操作核取方塊則影響哪些標籤符合顏色規則。固定在 `4px` 並勾選兩個方框，兩道外框都會變綠。全部取消勾選，粗細依然不變。"
+    ],
+    "cn": [
+      "从每个标签读起",
+      "先挑一个候选的 `label`。开头的 `>` 从这个标签向下一层，只要找到一个匹配 `:checked` 的子元素，条件就成立。浏览器会把轮廓颜色应用到最初选定的标签上。即便勾选了 B 中的复选框，A 也不会因此匹配。",
+      "实验中有两种操作。粗细开关会改变两个标签上的声明，勾选复选框则影响哪些标签符合颜色规则。固定在 `4px` 并勾选两个框，两道轮廓都会变绿。全部取消勾选，粗细依然不变。"
+    ],
+    "ja": [
+      "ラベルを一つずつ起点にする",
+      "候補の `label` を一つ選びます。先頭の `>` でそのラベルから一段下に進み、`:checked` に一致する子を探します。一つあれば条件を満たし、起点のラベルに輪郭線の色が付きます。B のチェックを入れても A は一致しません。",
+      "この例には二つの操作があります。太さの切り替えは両方のラベルに対する宣言を変えます。チェック操作は色の規則に一致するラベルを変えます。`4px` に固定して両方にチェックを入れると、二つとも緑になります。両方外しても太さは変わりません。"
+    ],
+    "ko": [
+      "레이블을 하나씩 기준으로 삼기",
+      "후보 `label` 하나에서 시작합니다. 앞의 `>`를 따라 그 레이블에서 한 단계 아래로 내려가 `:checked`와 일치하는 자식을 찾습니다. 하나만 있어도 조건을 만족합니다. 브라우저는 출발한 레이블에 외곽선 색상을 적용합니다. B의 체크박스를 선택해도 A는 일치하지 않습니다.",
+      "이 예제에는 두 가지 조작이 있습니다. 두께 스위치는 레이블 두 개에 적용할 선언을 바꿉니다. 체크박스는 색상 규칙에 일치하는 레이블을 바꿉니다. `4px`로 두고 두 항목을 모두 선택하면 외곽선이 둘 다 녹색이 됩니다. 두 항목을 모두 해제해도 두께는 그대로입니다."
+    ],
+    "th": [
+      "เริ่มอ่านเงื่อนไขจากป้ายทีละตัว",
+      "เลือก `label` มาหนึ่งตัว เครื่องหมาย `>` ที่ต้นเงื่อนไขพาลงไปหนึ่งระดับจากป้ายนั้น ลองหาลูกที่ตรงกับ `:checked` พบเพียงตัวเดียวก็พอ เบราว์เซอร์จะใช้สีเส้นขอบนอกกับป้ายที่เริ่มต้น การทำเครื่องหมายใน B จึงไม่ทำให้ A ตรงเงื่อนไข",
+      "ตัวอย่างนี้มีสองส่วนที่ปรับได้ สวิตช์ความหนาเปลี่ยนการประกาศที่ใช้กับทั้งสองป้าย ส่วนการทำเครื่องหมายเปลี่ยนว่าป้ายใดตรงกฎสี ลองคงความหนาที่ `4px` แล้วเลือกทั้งสองช่อง เส้นขอบนอกทั้งคู่จะเป็นสีเขียว เมื่อเอาเครื่องหมายออกทั้งคู่ความหนายังคงเดิม"
+    ],
+    "source": "https://www.w3.org/TR/selectors-4/#relational"
+  },
+  {
+    "id": "checked-now",
+    "en": [
+      "Compare the attribute with the current state",
+      "B starts checked because the HTML contains `checked`. After you clear the box, inspect the input. Its `checked` attribute is still there. The current `checked` property is false. The selector `[checked]` continues to match, whereas `:checked` follows the current state. Resetting an enclosing form restores the default.",
+      "Keep a real input and associate its label. Tab to the control and press Space. In Safari on a Mac, try Option plus Tab if Tab skips it. The check mark, the keyboard focus ring and the surrounding outline each communicate something different. A reader who cannot distinguish the outline colors can still see the tick."
+    ],
+    "tw": [
+      "屬性和目前狀態有何不同？",
+      "B 一開始有勾，因為 HTML 寫了 `checked`。取消勾選後檢查輸入框，HTML 的 `checked` 屬性仍在，DOM 的 `checked` 屬性值已是 false。這時 `[checked]` 仍會匹配，`:checked` 則跟著目前狀態改變。若外層有表單，重設表單會還原預設狀態。",
+      "保留原生輸入框並與標籤建立關聯。用 Tab 移到控制項，再按空白鍵。若 Mac 上的 Safari 跳過核取方塊，試試 Option 加 Tab。勾號、鍵盤焦點框和外層輪廓各自傳達不同訊息。即使讀者分辨不出外框顏色，也看得見勾號。"
+    ],
+    "cn": [
+      "属性和当前状态有什么不同？",
+      "B 一开始被选中，因为 HTML 中有 `checked`。取消勾选后检查输入框，HTML 的 `checked` 属性仍在，DOM 的 `checked` 属性值已经是 false。这时 `[checked]` 仍会匹配，`:checked` 则跟随当前状态变化。如果外层有表单，重置表单会恢复默认状态。",
+      "保留原生输入框并关联标签。按 Tab 移到控件，再按空格键。如果 Mac 上的 Safari 跳过复选框，试试 Option 加 Tab。对勾、键盘焦点框和外层轮廓各自传达不同信息。即使读者分辨不出轮廓颜色，也能看见对勾。"
+    ],
+    "ja": [
+      "属性と現在の状態を比べる",
+      "B は HTML に `checked` があるため最初から選択されています。チェックを外して入力欄を調べると、`checked` 属性は残り、現在の `checked` プロパティは false です。`[checked]` は一致したままで、`:checked` は現在の状態に従います。フォーム内ならリセットで初期状態に戻ります。",
+      "ネイティブの入力欄を残し、ラベルと関連付けます。Tab で移動し、スペースキーで切り替えます。Mac の Safari で Tab がチェックボックスを飛ばす場合は Option を押しながら Tab を押してください。チェックマーク、キーボードのフォーカスリング、外側の輪郭線はそれぞれ役割が違います。輪郭線の色を区別できなくても、チェックマークは見えます。"
+    ],
+    "ko": [
+      "속성과 현재 상태 비교하기",
+      "B는 HTML에 `checked`가 있어서 처음부터 선택돼 있습니다. 선택을 해제하고 입력 요소를 살펴보세요. HTML의 `checked` 속성은 남아 있지만 DOM의 `checked` 프로퍼티는 false입니다. `[checked]`는 계속 일치하고 `:checked`는 현재 상태를 따릅니다. 폼 안이라면 폼을 초기화할 때 기본 상태로 돌아갑니다.",
+      "기본 입력 요소를 두고 레이블을 연결하세요. Tab으로 이동한 다음 스페이스바로 전환합니다. Mac의 Safari에서 Tab이 체크박스를 건너뛰면 Option을 누른 채 Tab을 눌러 보세요. 체크 표시, 키보드 포커스 표시, 바깥쪽 외곽선은 각각 역할이 다릅니다. 외곽선 색상을 구분하기 힘든 독자도 체크 표시는 볼 수 있습니다."
+    ],
+    "th": [
+      "เทียบแอตทริบิวต์กับสถานะปัจจุบัน",
+      "B มีเครื่องหมายตั้งแต่แรกเพราะ HTML มี `checked` ลองเอาเครื่องหมายออกแล้วตรวจช่องนี้ แอตทริบิวต์ `checked` ยังอยู่ แต่พร็อพเพอร์ตี `checked` ของ DOM มีค่าเป็น false ซีเล็กเตอร์ `[checked]` ยังตรงอยู่ ส่วน `:checked` จะตามสถานะปัจจุบัน หากอยู่ในฟอร์ม การรีเซ็ตฟอร์มจะคืนสถานะเริ่มต้น",
+      "เก็บช่องรับข้อมูลแบบมาตรฐานไว้และเชื่อมกับป้าย กด Tab ไปที่ช่องแล้วกดแป้นเว้นวรรคเพื่อเปลี่ยนสถานะ หาก Tab ข้ามช่องนั้นใน Safari บน Mac ให้ลองกด Option ค้างไว้แล้วกด Tab เครื่องหมายถูก วงแหวนโฟกัสคีย์บอร์ด และเส้นขอบนอกของป้ายทำหน้าที่ต่างกัน ผู้อ่านที่แยกสีเส้นขอบนอกไม่ได้ยังเห็นเครื่องหมายถูก"
+    ],
+    "source": "https://html.spec.whatwg.org/multipage/input.html#dom-input-checked"
+  },
+  {
+    "id": "let-state-choose-width",
+    "en": [
+      "Let the state choose the thickness",
+      "To move the width change from the switch to the checkbox, put both Master CSS classes on the label. `outline(1)` sets the resting width. `outline(4):has(>input:checked)` increases it only when a direct input is checked. Keep an outline style so the width has a visible effect.",
+      "Try the native and class versions separately. In the class version keep `outline-style: solid` and remove both native width declarations. A leftover unlayered width can beat both utility rules. Toggle the input and read `outline-width` on the label. Expect `1px` and `4px`."
+    ],
+    "tw": [
+      "讓勾選狀態決定粗細",
+      "若想改由核取方塊控制粗細，把兩個 Master CSS class 都放在標籤上。`outline(1)` 設定平常的寬度。`outline(4):has(>input:checked)` 只在直接子層的輸入框已勾選時加粗。記得保留外框樣式，寬度才看得出來。",
+      "原生寫法和 class 寫法請分開試。用 class 時保留 `outline-style: solid`，移除原生的兩條寬度宣告。若有未分層的寬度宣告留下，可能會蓋過兩條 utility 規則。切換勾選狀態，查看標籤的 `outline-width`，應分別讀到 `1px` 與 `4px`。"
+    ],
+    "cn": [
+      "让勾选状态决定粗细",
+      "要改用复选框控制粗细，请把两个 Master CSS 类都放在标签上。`outline(1)` 设置平时的宽度。`outline(4):has(>input:checked)` 只在直接子元素是已选中的输入框时加粗。记得保留轮廓样式，这样才能看出宽度变化。",
+      "请分开尝试原生写法和类写法。用类时保留 `outline-style: solid`，删除原生的两条宽度声明。遗留的未分层宽度声明可能覆盖两条工具类规则。切换勾选状态，查看标签的 `outline-width`，应分别读到 `1px` 和 `4px`。"
+    ],
+    "ja": [
+      "選択状態に応じて太さを変える",
+      "チェックボックスで太さを変えるには、ラベルに二つの Master CSS クラスを付けます。`outline(1)` は通常時の幅です。`outline(4):has(>input:checked)` は直下の入力欄が選択されたときだけ線を太くします。幅の変化が見えるように線の種類も指定します。",
+      "通常の CSS とクラスは別々に試します。クラスを使う場合は `outline-style: solid` を残し、二つの幅の宣言を外します。レイヤー外に幅の宣言が残ると両方のユーティリティより優先されることがあります。チェックを切り替え、ラベルの `outline-width` が `1px` と `4px` になるか確認します。"
+    ],
+    "ko": [
+      "선택 상태에 따라 두께 바꾸기",
+      "체크박스로 두께를 바꾸려면 두 Master CSS 클래스를 레이블에 붙이세요. `outline(1)`은 평소 두께를 정합니다. `outline(4):has(>input:checked)`는 바로 아래 입력 요소를 선택했을 때만 선을 굵게 만듭니다. 두께 차이를 확인할 수 있게 외곽선 스타일은 유지하세요.",
+      "기본 CSS와 클래스 방식은 따로 시험하세요. 클래스를 쓸 때는 `outline-style: solid`를 남기고 두 너비 선언을 지웁니다. 레이어 밖에 너비 선언이 남아 있으면 두 유틸리티 규칙보다 우선할 수 있습니다. 선택을 전환하고 레이블의 `outline-width`가 `1px`과 `4px`로 바뀌는지 확인하세요."
+    ],
+    "th": [
+      "ให้สถานะที่เลือกกำหนดความหนา",
+      "หากต้องการเปลี่ยนความหนาตามการทำเครื่องหมาย ให้ใส่คลาส Master CSS ทั้งสองบนป้าย โดย `outline(1)` กำหนดความหนาปกติ ส่วน `outline(4):has(>input:checked)` ทำให้เส้นหนาขึ้นเฉพาะเมื่อช่องรับข้อมูลที่เป็นลูกโดยตรงมีเครื่องหมายอยู่ คงรูปแบบเส้นขอบนอกไว้เพื่อให้เห็นความหนา",
+      "ทดสอบแบบ CSS มาตรฐานกับแบบคลาสแยกกัน เมื่อใช้คลาสให้เก็บ `outline-style: solid` และลบการประกาศความหนาเดิมทั้งสองจุด หากยังมีการประกาศความหนานอกเลเยอร์อยู่ อาจชนะกฎยูทิลิตีทั้งคู่ ลองสลับสถานะแล้วอ่าน `outline-width` ของป้าย ควรได้ `1px` กับ `4px`"
+    ],
+    "css": "label {\n  outline-style: solid;\n  outline-width: 1px;\n}\n\nlabel:has(> input:checked) {\n  outline-width: 4px;\n}",
+    "html": "<label><input type=\"checkbox\"> A</label>\n<label><input type=\"checkbox\" checked> B</label>",
+    "classes": "outline(1) outline(4):has(>input:checked)"
+  },
+  {
+    "id": "previous-step",
+    "en": [
+      "Mark the previous step",
+      "In a progress list you may want to mark the step just completed. Start at each `li` and use `+` to inspect its next element sibling. A matches because B is current. Move `aria-current=\"step\"` to C and the bold text moves to B. If A is current, there is no previous step.",
+      "Inserting another element between A and B breaks adjacency. A text node or comment there has no effect. Use `~` only when every earlier sibling should qualify."
+    ],
+    "tw": [
+      "標出前一個步驟",
+      "進度清單常要標出剛完成的步驟。從每個 `li` 出發，用 `+` 檢查緊接在後的兄弟元素。目前在 B，所以 A 符合。把 `aria-current=\"step\"` 移到 C，粗體就換到 B。若目前在 A，就沒有上一步。",
+      "在 A、B 之間插入另一個元素會破壞相鄰關係。插入文字節點或註解則沒有影響。只有要讓前面所有同層項目都符合時，才用 `~`。"
+    ],
+    "cn": [
+      "标出上一步",
+      "进度列表常需要标出刚完成的步骤。从每个 `li` 出发，用 `+` 检查紧随其后的兄弟元素。当前步骤是 B，所以 A 匹配。把 `aria-current=\"step\"` 移到 C，加粗的就变成了 B。当前步骤是 A 时没有上一步。",
+      "在 A 和 B 之间插入另一个元素会破坏相邻关系，插入文本节点或注释则没有影响。只有希望前面所有同级项都匹配时才用 `~`。"
+    ],
+    "ja": [
+      "一つ前の手順を示す",
+      "進捗リストで終わったばかりの手順を示したいとします。各 `li` から `+` で直後の兄弟要素を調べます。現在位置が B なので A が一致します。`aria-current=\"step\"` を C に移すと B が太字になります。A が現在位置のとき、前の手順はありません。",
+      "A と B の間に別の要素を入れると隣接関係が崩れます。テキストノードやコメントは影響しません。手前の兄弟要素すべてを対象にする場合に限り `~` を使います。"
+    ],
+    "ko": [
+      "바로 앞 단계 표시하기",
+      "진행 목록에서 방금 마친 단계를 표시하려고 합니다. 각 `li`에서 출발해 `+`로 바로 다음 형제 요소를 검사합니다. 현재 단계가 B이므로 A가 일치합니다. `aria-current=\"step\"`을 C로 옮기면 B가 굵어집니다. A가 현재 단계라면 이전 단계가 없습니다.",
+      "A와 B 사이에 다른 요소를 넣으면 인접 관계가 깨집니다. 텍스트 노드나 주석은 영향을 주지 않습니다. 앞쪽 형제 요소를 모두 선택하려는 경우에만 `~`를 쓰세요."
+    ],
+    "th": [
+      "เน้นขั้นตอนก่อนหน้า",
+      "ในรายการแสดงความคืบหน้า คุณอาจต้องการเน้นขั้นตอนที่เพิ่งเสร็จ เริ่มที่ `li` แต่ละตัวแล้วใช้ `+` ตรวจองค์ประกอบพี่น้องตัวถัดไปที่ติดกัน เมื่อ B เป็นขั้นตอนปัจจุบัน A จะตรงเงื่อนไข ย้าย `aria-current=\"step\"` ไปที่ C แล้ว B จะกลายเป็นตัวหนา หาก A เป็นขั้นตอนปัจจุบันจะไม่มีขั้นตอนก่อนหน้า",
+      "การแทรกองค์ประกอบอื่นระหว่าง A กับ B จะทำให้ทั้งคู่ไม่ติดกันแล้ว แต่โหนดข้อความหรือคอมเมนต์ไม่มีผล ใช้ `~` เฉพาะเมื่อต้องการให้พี่น้องทุกตัวที่อยู่ก่อนหน้าตรงเงื่อนไข"
+    ],
+    "css": "li:has(+ [aria-current=\"step\"]) {\n  font-weight: 700;\n}",
+    "html": "<ol>\n  <li>A</li>\n  <li aria-current=\"step\">B</li>\n  <li>C</li>\n</ol>",
+    "source": "https://www.w3.org/TR/selectors-4/#adjacent-sibling-combinators"
+  },
+  {
+    "id": "either-or-both",
+    "en": [
+      "Require either condition or both",
+      "A comma inside `:has()` offers alternatives. `fieldset:has(input:checked, input:focus-visible)` matches on selection or visible focus. Chain two conditions, `fieldset:has(input:checked):has(input:focus-visible)`, to require both. Different descendants can satisfy them. If one input needs both states, use `fieldset:has(input:checked:focus-visible)`.",
+      "A nested `:has()` makes the selector invalid. To find a checkbox inside a wrapper, write the path once as `label:has(> span > input:checked)`. Inspect the actual tree if a component adds an extra span."
+    ],
+    "tw": [
+      "符合其中一項，還是兩項都要？",
+      "在 `:has()` 裡用逗號列出選項。`fieldset:has(input:checked, input:focus-visible)` 在勾選或顯示焦點時就會匹配。串起 `fieldset:has(input:checked):has(input:focus-visible)` 會要求兩個條件都成立，但可以由不同後代滿足。若要同一個輸入框兼具兩種狀態，請用 `fieldset:has(input:checked:focus-visible)`。",
+      "巢狀的 `:has()` 會讓選擇器失效。要找包在另一層裡的核取方塊，可以把路徑一次寫成 `label:has(> span > input:checked)`。元件可能多產生一層 span，請核對實際的元素樹。"
+    ],
+    "cn": [
+      "满足一项还是两项都要？",
+      "在 `:has()` 中用逗号列出备选条件。`fieldset:has(input:checked, input:focus-visible)` 在选中或显示焦点时就能匹配。串联成 `fieldset:has(input:checked):has(input:focus-visible)` 则要求两个条件都成立，但可以由不同后代满足。若要求同一个输入框兼具两种状态，请用 `fieldset:has(input:checked:focus-visible)`。",
+      "嵌套 `:has()` 会让选择器失效。查找包在另一层里的复选框时，可以把路径一次写成 `label:has(> span > input:checked)`。组件可能多生成一层 span，请核对实际的元素树。"
+    ],
+    "ja": [
+      "どちらか一方か両方か",
+      "`:has()` の中のカンマは選択肢を区切ります。`fieldset:has(input:checked, input:focus-visible)` は選択中かフォーカス表示中であれば一致します。`fieldset:has(input:checked):has(input:focus-visible)` とつなぐと両方が必要ですが、別々の子孫が条件を満たしてもかまいません。同じ入力欄に両方を求める場合は `fieldset:has(input:checked:focus-visible)` とします。",
+      "`:has()` を入れ子にすると無効です。チェックボックスが別の要素に包まれているなら `label:has(> span > input:checked)` のように経路を一度に書きます。コンポーネントが span を追加していないか、実際のツリーで調べます。"
+    ],
+    "ko": [
+      "한 조건만 필요할 때와 둘 다 필요할 때",
+      "`:has()` 안에서 쉼표로 조건을 나눌 수 있습니다. `fieldset:has(input:checked, input:focus-visible)`는 선택되거나 포커스가 표시되면 일치합니다. `fieldset:has(input:checked):has(input:focus-visible)`처럼 연결하면 두 조건이 모두 필요하지만 서로 다른 자손이 충족해도 됩니다. 한 입력 요소가 두 상태를 모두 가져야 한다면 `fieldset:has(input:checked:focus-visible)`를 쓰세요.",
+      "`:has()`를 중첩하면 선택자가 무효가 됩니다. 한 겹 감싼 체크박스를 찾으려면 `label:has(> span > input:checked)`처럼 경로를 한 번에 적으세요. 컴포넌트가 span을 한 겹 더 만드는지 실제 트리를 확인하세요."
+    ],
+    "th": [
+      "ต้องตรงข้อใดข้อหนึ่งหรือทั้งสองข้อ",
+      "จุลภาคใน `:has()` ใช้แยกตัวเลือก `fieldset:has(input:checked, input:focus-visible)` จะตรงเมื่อมีเครื่องหมายหรือแสดงโฟกัส หากต่อกันเป็น `fieldset:has(input:checked):has(input:focus-visible)` ต้องตรงทั้งสองข้อ แต่ลูกหลานคนละตัวอาจตรงคนละข้อได้ ถ้าต้องการให้ช่องเดียวมีทั้งสองสถานะให้ใช้ `fieldset:has(input:checked:focus-visible)`",
+      "การซ้อน `:has()` ทำให้ซีเล็กเตอร์ใช้ไม่ได้ หากช่องทำเครื่องหมายมีองค์ประกอบครอบอยู่ ให้เขียนเส้นทางทีเดียวเป็น `label:has(> span > input:checked)` ตรวจต้นไม้จริงด้วยว่าองค์ประกอบที่ใช้สร้าง span เพิ่มอีกชั้นหรือไม่"
+    ],
+    "html": "<fieldset>\n  <legend>Options</legend>\n  <label><input type=\"checkbox\"> A</label>\n  <label><input type=\"checkbox\" checked> B</label>\n</fieldset>"
+  },
+  {
+    "id": "control-the-weight",
+    "en": [
+      "When an unrelated ID changes the winner",
+      "Compare `label:has(> input:checked, #priority)` with a later `.card` in the same layer. The most specific argument, `#priority`, determines the weight of `:has()` even when the checkbox is the only match. The full selector scores `1-0-1` and beats `0-1-0`.",
+      "For a default that a class should override, wrap the condition in `:where()`. In `label:where(:has(> input:checked, #priority))` only `label` contributes, leaving `0-0-1`. Inspect the computed color again with the checkbox still checked."
+    ],
+    "tw": [
+      "不相干的 ID 為什麼會改變結果？",
+      "比較 `label:has(> input:checked, #priority)` 與同一層稍後的 `.card`。即使只有核取方塊符合條件，`:has()` 的權重也取自權重最高的 `#priority`。完整選擇器的權重為 `1-0-1`，高於 `0-1-0`。",
+      "如果這是要讓 class 覆寫的預設值，可用 `:where()` 包住條件。寫成 `label:where(:has(> input:checked, #priority))` 時，只有 `label` 計入權重，剩下 `0-0-1`。保持勾選，再檢查一次算出的顏色。"
+    ],
+    "cn": [
+      "无关的 ID 为什么会改变结果？",
+      "比较 `label:has(> input:checked, #priority)` 与同一层稍后的 `.card`。即使只有复选框匹配，`:has()` 的优先级也取决于优先级最高的 `#priority`。整个选择器的优先级是 `1-0-1`，高于 `0-1-0`。",
+      "如果这是希望用类覆盖的默认值，可以用 `:where()` 包住条件。写成 `label:where(:has(> input:checked, #priority))` 时，只有 `label` 计入优先级，剩下 `0-0-1`。保持勾选，再检查一次计算后的颜色。"
+    ],
+    "ja": [
+      "無関係な ID が結果を変えるとき",
+      "`label:has(> input:checked, #priority)` と、同じレイヤー内でその後に書いた `.card` を比べます。チェックボックスだけが一致しても、`:has()` の詳細度は引数の中で最も強い `#priority` で決まります。全体では `1-0-1` となり、`0-1-0` に勝ちます。",
+      "クラスで上書きできる既定値にするには条件を `:where()` で囲みます。`label:where(:has(> input:checked, #priority))` なら詳細度に加わるのは `label` だけで `0-0-1` になります。チェックを付けたまま色の計算値を見直します。"
+    ],
+    "ko": [
+      "관련 없는 ID가 결과를 바꿀 때",
+      "`label:has(> input:checked, #priority)`와 같은 레이어에서 뒤에 오는 `.card`를 비교하세요. 체크박스만 일치해도 `:has()`의 명시도는 인수 중 가장 높은 `#priority`가 정합니다. 전체 명시도는 `1-0-1`로 `0-1-0`보다 높습니다.",
+      "클래스로 덮어쓸 수 있는 기본값을 만들려면 조건을 `:where()`로 감싸세요. `label:where(:has(> input:checked, #priority))`는 `label`만 계산해 `0-0-1`이 됩니다. 선택을 유지한 채 계산된 색상을 다시 살펴보세요."
+    ],
+    "th": [
+      "เมื่อ ID ที่ไม่ตรงเงื่อนไขเปลี่ยนผลลัพธ์",
+      "เทียบ `label:has(> input:checked, #priority)` กับ `.card` ที่เขียนทีหลังในคาสเคดเลเยอร์เดียวกัน แม้จะมีเพียงช่องทำเครื่องหมายที่ตรงเงื่อนไข ความเจาะจงของซีเล็กเตอร์ใน `:has()` จะนับจาก `#priority` ซึ่งมีความเจาะจงสูงสุด ค่ารวมจึงเป็น `1-0-1` และชนะ `0-1-0`",
+      "หากต้องการค่าเริ่มต้นที่คลาสเขียนทับได้ ให้ครอบเงื่อนไขด้วย `:where()` เมื่อเขียน `label:where(:has(> input:checked, #priority))` จะนับเพียง `label` จึงเหลือ `0-0-1` คงเครื่องหมายถูกไว้แล้วตรวจค่าสีที่คำนวณได้อีกครั้ง"
+    ],
+    "css": "label:has(> input:checked, #priority) {\n  color: teal;\n}\n\n.card {\n  color: navy;\n}",
+    "html": "<label class=\"card\"><input type=\"checkbox\" checked> A</label>",
+    "source": "https://www.w3.org/TR/selectors-4/#specificity-rules"
+  }
+]

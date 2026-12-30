@@ -1,0 +1,128 @@
+[
+  {
+    "id": "two-centers",
+    "en": [
+      "Find both centers on the SVG grid",
+      "The drawing spans 180 by 100 units, putting the viewport center at `(90, 50)`. The square begins at `(16, 30)` and measures 40 units on each side. Its own center is `(36, 50)`. Both centers sit on the same horizontal line, 54 units apart.",
+      "A half turn around the viewport center puts the blue square 54 units on the other side, with its center at `(144, 50)`. Choosing `fill-box` leaves its center at `(36, 50)`. Keep the angle and origin unchanged while comparing the two reference boxes."
+    ],
+    "tw": [
+      "在 SVG 座標中找出兩個中心",
+      "畫面寬 180、高 100 個單位，檢視區中心在 `(90, 50)`。正方形從 `(16, 30)` 開始，邊長 40 個單位，自己的中心在 `(36, 50)`。這兩個中心位在同一條水平線上，相距 54 個單位。",
+      "繞檢視區中心轉半圈，藍色方塊會移到另一側 54 個單位處，中心落在 `(144, 50)`。選擇 `fill-box` 時，方塊中心則留在 `(36, 50)`。比較兩個參考框時，請維持相同的角度和原點設定。"
+    ],
+    "cn": [
+      "在 SVG 坐标中找出两个中心",
+      "画面宽 180、高 100 个单位，视口中心在 `(90, 50)`。正方形从 `(16, 30)` 开始，边长 40 个单位，自身中心在 `(36, 50)`。两个中心在同一条水平线上，相距 54 个单位。",
+      "绕视口中心转半圈，蓝色方块会移动到另一侧 54 个单位处，中心落在 `(144, 50)`。选择 `fill-box` 时，方块中心仍在 `(36, 50)`。比较两个参考框时，请保持相同的角度和原点设置。"
+    ],
+    "ja": [
+      "SVG の座標で二つの中心を求める",
+      "描画領域は幅 180、高さ 100 なので、ビューポートの中心は `(90, 50)` です。正方形は `(16, 30)` から始まり、一辺が 40 なので自身の中心は `(36, 50)` です。二つの中心は同じ水平線上で 54 離れています。",
+      "ビューポートの中心で半回転させると、青い正方形は反対側に 54 離れた位置に移り、中心は `(144, 50)` になります。`fill-box` なら中心は `(36, 50)` にとどまります。角度と原点の指定を変えずに二つの参照ボックスを比較します。"
+    ],
+    "ko": [
+      "SVG 좌표에서 두 중심 찾기",
+      "그림의 너비는 180, 높이는 100이므로 뷰포트 중심은 `(90, 50)`입니다. 정사각형은 `(16, 30)`에서 시작하고 한 변이 40이므로 자체 중심은 `(36, 50)`입니다. 두 중심은 같은 수평선에서 54만큼 떨어져 있습니다.",
+      "뷰포트 중심을 기준으로 반 바퀴 돌리면 파란 정사각형이 반대편으로 54만큼 떨어진 곳으로 옮겨가 중심이 `(144, 50)`이 됩니다. `fill-box`를 고르면 중심은 `(36, 50)`에 남습니다. 각도와 원점 설정을 유지하고 두 기준 상자를 비교하세요."
+    ],
+    "th": [
+      "หาจุดกึ่งกลางทั้งสองในพิกัด SVG",
+      "ภาพกว้าง 180 หน่วย สูง 100 หน่วย จุดกึ่งกลางวิวพอร์ตจึงอยู่ที่ `(90, 50)` สี่เหลี่ยมจัตุรัสเริ่มที่ `(16, 30)` และมีด้านยาว 40 หน่วย จุดกึ่งกลางของรูปเองอยู่ที่ `(36, 50)` จุดทั้งสองอยู่บนเส้นแนวนอนเดียวกันและห่างกัน 54 หน่วย",
+      "เมื่อหมุนครึ่งรอบโดยใช้กึ่งกลางวิวพอร์ต สี่เหลี่ยมสีน้ำเงินจะไปอยู่อีกฝั่งห่าง 54 หน่วย โดยจุดกึ่งกลางอยู่ที่ `(144, 50)` เมื่อเลือก `fill-box` จุดกึ่งกลางจะอยู่ที่ `(36, 50)` ตามเดิม คงค่ามุมและจุดกำเนิดไว้ขณะเปรียบเทียบกล่องอ้างอิงทั้งสอง"
+    ]
+  },
+  {
+    "id": "reference-boundary",
+    "keys": [
+      "view-box",
+      "fill-box",
+      "stroke-box",
+      "border-box",
+      "content-box"
+    ],
+    "en": [
+      "Choose what the box encloses",
+      "Use a shared SVG coordinate system when several shapes must orbit the same point. On a normal HTML box, this initial value acts like `border-box`.",
+      "Use the bounds of the SVG geometry for an icon rotating in place. Adding a wider stroke leaves these bounds unchanged.",
+      "Include stroke thickness in the reference rectangle. A long miter join can extend beyond the original path.",
+      "On HTML elements with layout boxes, include the padding and border in the dimensions used to resolve percentage translations.",
+      "Base a translation on just the content area. For a regular HTML box, this also describes the behavior of `fill-box`."
+    ],
+    "tw": [
+      "選擇參考框涵蓋的範圍",
+      "若多個 SVG 圖形要繞同一點轉動，可共用一套 SVG 座標。在一般 HTML 盒子上，這個初始值的效果等同 `border-box`。",
+      "圖示原地旋轉時，以 SVG 圖形的幾何邊界為準。加粗描邊不會改變這個範圍。",
+      "把描邊寬度納入參考框。尖角接合處可能延伸到原路徑外很遠。",
+      "對有排版盒的 HTML 元素，計算百分比位移時會將內距和框線納入尺寸。",
+      "以內容區尺寸計算位移。對一般 HTML 盒子，`fill-box` 也採用這個範圍。"
+    ],
+    "cn": [
+      "选择参考框的范围",
+      "多个 SVG 图形要绕同一个点转动时，可以共用一套 SVG 坐标。在普通 HTML 盒子上，这个初始值的效果等同于 `border-box`。",
+      "图标原地旋转时，使用 SVG 图形的几何边界。加粗描边不会改变这个范围。",
+      "将描边宽度计入参考框。尖角连接处可能延伸到原路径外很远。",
+      "对于有布局盒的 HTML 元素，计算百分比位移时会把内边距和边框计入尺寸。",
+      "以内容区域的尺寸计算位移。对普通 HTML 盒子，`fill-box` 也使用这个范围。"
+    ],
+    "ja": [
+      "参照範囲を選ぶ",
+      "複数の図形が同じ点の周りを回る場合に SVG の座標系を共有します。通常の HTML ボックスではこの初期値が `border-box` と同じ働きをします。",
+      "アイコンをその場で回すときに SVG の図形自体を囲む範囲を使います。線を太くしてもこの範囲は変わりません。",
+      "線幅も参照範囲に含めます。鋭角のマイター結合では元のパスから大きくはみ出す場合があります。",
+      "HTML のレイアウトボックスではパディングと枠線を含む寸法を使ってパーセントの移動量を求めます。",
+      "内容領域の寸法で移動量を求めます。通常の HTML ボックスでは `fill-box` もこの範囲を使います。"
+    ],
+    "ko": [
+      "기준 범위 선택하기",
+      "여러 도형이 한 점 주위를 돌아야 한다면 SVG의 공통 좌표계를 사용합니다. 일반 HTML 상자에서는 이 초깃값이 `border-box`와 같은 역할을 합니다.",
+      "아이콘을 제자리에서 돌릴 때는 SVG 도형 자체의 경계를 사용합니다. 선을 굵게 해도 이 경계는 그대로입니다.",
+      "선 두께를 기준 상자에 포함합니다. 뾰족하게 연결된 모서리는 원래 경로 밖까지 길게 뻗을 수 있습니다.",
+      "레이아웃 상자가 있는 HTML 요소에서 백분율 이동 거리를 계산할 때 패딩과 테두리를 포함한 크기를 사용합니다.",
+      "콘텐츠 영역만 기준으로 이동 거리를 계산합니다. 일반 HTML 상자에서는 `fill-box`도 이 범위를 사용합니다."
+    ],
+    "th": [
+      "เลือกขอบเขตของกล่อง",
+      "ใช้ระบบพิกัด SVG ร่วมกันเมื่อหลายรูปต้องหมุนรอบจุดเดียวกัน สำหรับกล่อง HTML ทั่วไป ค่าเริ่มต้นนี้ทำงานเหมือน `border-box`",
+      "ใช้ขอบเขตรูปทรงเรขาคณิตของ SVG เมื่อต้องหมุนไอคอนอยู่กับที่ การเพิ่มความหนาเส้นไม่เปลี่ยนขอบเขตนี้",
+      "รวมความหนาเส้นในกรอบอ้างอิง รอยต่อแบบมุมแหลมอาจยื่นพ้นพาธเดิมไปไกล",
+      "สำหรับองค์ประกอบ HTML ที่มีกล่องเลย์เอาต์ ให้รวมระยะขอบด้านในและเส้นขอบในขนาดที่ใช้คำนวณระยะเลื่อนแบบเปอร์เซ็นต์",
+      "ใช้เฉพาะขนาดพื้นที่เนื้อหาในการคำนวณระยะเลื่อน กล่อง HTML ทั่วไปที่กำหนด `fill-box` ก็ใช้ขอบเขตนี้เช่นกัน"
+    ]
+  },
+  {
+    "id": "padded-label",
+    "en": [
+      "Measure a percentage on a padded label",
+      "An 80px content area with 12px padding and a 2px border on both sides produces a 108px border box. At `translateX(50%)` the label travels 54px using `border-box` and 40px using `content-box`. The border stays the same width in both cases.",
+      "Record the label’s `getBoundingClientRect().left` with the transform disabled. Turn it back on and subtract the first reading. Repeat for each reference box without scrolling. Some browsers report the same computed matrix for both boxes even when the measured movements differ by 14px."
+    ],
+    "tw": [
+      "測量帶內距標籤的百分比位移",
+      "內容寬 80px，左右各加 12px 內距與 2px 框線，邊框盒共寬 108px。套用 `translateX(50%)` 時，使用 `border-box` 會移動 54px，使用 `content-box` 則移動 40px。兩者的框線寬度相同。",
+      "停用變形，記下標籤的 `getBoundingClientRect().left`，恢復變形後再量一次，減去第一次的讀值。保持頁面捲動位置不變，分別測量兩個參考框。即使實際位移差了 14px，有些瀏覽器顯示的計算矩陣仍然相同。"
+    ],
+    "cn": [
+      "测量带内边距标签的百分比位移",
+      "内容宽 80px，左右各加 12px 内边距和 2px 边框，边框盒共宽 108px。应用 `translateX(50%)` 时，使用 `border-box` 会移动 54px，使用 `content-box` 则移动 40px。两者的边框宽度相同。",
+      "禁用变换，记下标签的 `getBoundingClientRect().left`，恢复变换后再量一次，减去第一次的读数。保持页面滚动位置不变，分别测量两个参考框。即使实际位移相差 14px，有些浏览器显示的计算矩阵仍然相同。"
+    ],
+    "ja": [
+      "余白のあるラベルの移動量を測る",
+      "内容幅 80px に左右それぞれ 12px のパディングと 2px の枠線を足すと、ボーダーボックスの幅は 108px です。`translateX(50%)` の移動量は `border-box` で 54px、`content-box` で 40px です。枠線の太さは同じです。",
+      "変形を無効にしてラベルの `getBoundingClientRect().left` を記録します。変形を戻して再度測り、最初の値を引きます。スクロール位置を変えずに両方の参照ボックスで試してください。実測した移動量に 14px の差があっても、同じ計算済み行列を表示するブラウザーがあります。"
+    ],
+    "ko": [
+      "패딩이 있는 레이블의 백분율 이동 측정하기",
+      "콘텐츠 너비 80px에 양쪽 패딩 12px과 테두리 2px을 각각 더하면 테두리 상자 너비는 108px입니다. `translateX(50%)`로 이동하는 거리는 `border-box`에서 54px, `content-box`에서 40px입니다. 테두리 두께는 같습니다.",
+      "변환을 끄고 레이블의 `getBoundingClientRect().left`를 기록합니다. 변환을 다시 켜고 측정한 값에서 첫 값을 뺍니다. 스크롤하지 않고 두 기준 상자에서 각각 확인하세요. 실제 이동 거리가 14px 차이 나도 일부 브라우저는 같은 계산 행렬을 표시합니다."
+    ],
+    "th": [
+      "วัดระยะเลื่อนเป็นเปอร์เซ็นต์บนป้ายที่มีแพดดิง",
+      "พื้นที่เนื้อหากว้าง 80px เมื่อเพิ่มแพดดิงข้างละ 12px และเส้นขอบข้างละ 2px กล่องรวมขอบจะกว้าง 108px ที่ `translateX(50%)` ป้ายจะเลื่อน 54px เมื่อใช้ `border-box` และ 40px เมื่อใช้ `content-box` ความหนาเส้นขอบทั้งสองกรณียังเท่าเดิม",
+      "ปิดการแปลงรูปแล้วจดค่า `getBoundingClientRect().left` ของป้าย เปิดอีกครั้งแล้ววัดใหม่ จากนั้นลบค่าแรกออก ลองกับกล่องอ้างอิงทั้งสองโดยไม่เลื่อนหน้า แม้ระยะที่วัดได้ต่างกัน 14px เบราว์เซอร์บางตัวก็แสดงเมทริกซ์ที่คำนวณได้เหมือนกัน"
+    ],
+    "css": ".label {\n  box-sizing: content-box;\n  width: 80px;\n  padding: 12px;\n  border: 2px solid currentColor;\n  transform-box: content-box;\n  transform: translateX(50%);\n}",
+    "html": "<div class=\"label\">42</div>"
+  }
+]

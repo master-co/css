@@ -1,0 +1,116 @@
+[
+  {
+    "id": "literal-link",
+    "keys": [
+      "https://example.org/",
+      "/guide",
+      "#figure-2"
+    ],
+    "en": [
+      "Predict the printed text",
+      "An absolute destination is already usable outside the page. Apply `(content:attr(href))::after` to the link so the pseudo-element reads the link’s `href` attribute. Inspect the generated box when testing.",
+      "This prints just `/guide`. For a link on `https://example.org/`, JavaScript’s `link.href` resolves to `https://example.org/guide`. CSS reads the original text, as `link.getAttribute(\"href\")` does. Add the public host in the source or supply a separate print label.",
+      "A fragment identifies a target in a document. Most readers cannot follow it on paper. Print a section title or figure number when a cross-reference matters."
+    ],
+    "tw": [
+      "預測紙上會出現什麼",
+      "完整網址離開網頁後也能使用。把 `(content:attr(href))::after` 放在連結上，偽元素就會讀取該連結的 `href` 屬性。測試時請檢查產生的盒子。",
+      "只會印出 `/guide`。如果連結位於 `https://example.org/`，JavaScript 的 `link.href` 會解析成 `https://example.org/guide`。CSS 和 `link.getAttribute(\"href\")` 一樣，讀取的是原始文字。請在來源加上公開主機名稱，或另外提供列印標籤。",
+      "片段指向文件內的位置。紙本讀者多半無法跟著跳轉。重要的交叉參照可印出章節標題或圖號。"
+    ],
+    "cn": [
+      "预测纸上会出现什么",
+      "完整网址离开网页后也能使用。把 `(content:attr(href))::after` 放在链接上，伪元素就会读取该链接的 `href` 属性。测试时请检查生成的盒子。",
+      "只会打印 `/guide`。如果链接位于 `https://example.org/`，JavaScript 的 `link.href` 会解析成 `https://example.org/guide`。CSS 和 `link.getAttribute(\"href\")` 一样，读取的是原始文字。请在源代码中加上公开主机名，或单独提供打印标签。",
+      "片段指向文档内的位置。纸质读者大多无法跟着跳转。重要的交叉引用可打印章节标题或图号。"
+    ],
+    "ja": [
+      "紙に載る文字を予測する",
+      "絶対アドレスならページを離れても使えます。リンクに `(content:attr(href))::after` を付けると疑似要素がそのリンクの `href` 属性を読み取ります。テスト時は生成されたボックスを確認します。",
+      "印刷されるのは `/guide` だけです。`https://example.org/` にあるリンクなら JavaScript の `link.href` は `https://example.org/guide` に解決されます。CSS は `link.getAttribute(\"href\")` と同様に元の文字列を読み取ります。ソースに公開ホスト名を加えるか、印刷用のラベルを別に用意します。",
+      "フラグメントは文書内の位置を示します。紙の上でたどるのは難しいので、重要な参照には節の見出しや図番号を印刷します。"
+    ],
+    "ko": [
+      "인쇄될 글자 예상하기",
+      "절대 주소는 페이지를 벗어나도 사용할 수 있습니다. 링크에 `(content:attr(href))::after`를 붙이면 가상 요소가 해당 링크의 `href` 속성을 읽습니다. 시험할 때 생성된 상자를 확인합니다.",
+      "`/guide`만 인쇄됩니다. `https://example.org/` 페이지의 링크라면 JavaScript의 `link.href`는 `https://example.org/guide`로 해석됩니다. CSS는 `link.getAttribute(\"href\")`처럼 원래 문자열을 읽습니다. 소스에 공개 호스트를 추가하거나 인쇄용 레이블을 따로 제공합니다.",
+      "프래그먼트는 문서 안의 위치를 가리킵니다. 종이에서는 따라가기 어려우므로 중요한 상호 참조라면 절 제목이나 그림 번호를 인쇄합니다."
+    ],
+    "th": [
+      "คาดข้อความที่จะปรากฏบนกระดาษ",
+      "ที่อยู่แบบเต็มใช้นอกหน้าได้อยู่แล้ว เมื่อใส่ `(content:attr(href))::after` ที่ลิงก์ องค์ประกอบเทียมจะอ่านแอตทริบิวต์ `href` ของลิงก์นั้น ตรวจกล่องที่สร้างขึ้นตอนทดสอบ",
+      "พิมพ์เฉพาะ `/guide` ถ้าลิงก์อยู่ในหน้า `https://example.org/` ค่า `link.href` ใน JavaScript จะเป็น `https://example.org/guide` ส่วน CSS อ่านข้อความเดิมเหมือน `link.getAttribute(\"href\")` ให้เติมชื่อโฮสต์สาธารณะในซอร์สหรือเตรียมป้ายสำหรับพิมพ์แยกไว้",
+      "ส่วนระบุปลายทางชี้ไปที่ตำแหน่งหนึ่งในเอกสาร คนอ่านบนกระดาษมักตามไปไม่ได้ ถ้าเป็นการอ้างอิงที่จำเป็น ให้พิมพ์ชื่อหัวข้อหรือหมายเลขภาพ"
+    ],
+    "source": "https://drafts.csswg.org/css-values-5/#attr-notation"
+  },
+  {
+    "id": "opt-in",
+    "en": [
+      "Choose public addresses explicitly",
+      "For a handout, let an editor supply a short public address for each resource worth retyping. In this example only the guide receives a suffix. Links used for navigation keep their regular text. Maintain the print label alongside the destination so updates do not send readers to an obsolete location.",
+      "Start with a dedicated attribute when the actual destination includes account information, temporary signatures or tracking parameters. CSS cannot reliably remove sensitive pieces from an arbitrary address. Hiding a suffix also leaves the original link in the document. Check exported PDF links separately before sharing."
+    ],
+    "tw": [
+      "明確指定可公開的網址",
+      "製作講義時，請編輯替值得讀者手動輸入的資源提供簡短公開網址。這個範例只有指南會加上後綴，導覽連結保留一般文字。更新目的地時一併維護列印標籤，避免把讀者導向過時的位置。",
+      "實際網址含帳戶資訊、臨時簽章或追蹤參數時，請另設專用屬性。CSS 無法可靠地從任意網址移除敏感片段。隱藏後綴仍會留下文件中的原始連結。分享前請另外檢查匯出 PDF 的連結。"
+    ],
+    "cn": [
+      "明确指定可公开的网址",
+      "制作讲义时，让编辑为值得读者手动输入的资源提供简短的公开网址。这个示例只有指南会加上后缀，导航链接保留普通文字。更新目的地时一并维护打印标签，避免把读者导向过时的位置。",
+      "实际网址含账户信息、临时签名或跟踪参数时，请单独设置专用属性。CSS 无法可靠地从任意网址中移除敏感片段。隐藏后缀仍会留下文档中的原始链接。分享前请单独检查导出 PDF 的链接。"
+    ],
+    "ja": [
+      "公開アドレスを明示的に選ぶ",
+      "配布資料では、手入力してでも参照してほしい資料ごとに編集者が短い公開アドレスを指定します。例ではガイドだけに末尾の文字列を足し、ナビゲーションリンクは元のテキストのままにします。移動先と印刷用ラベルを一緒に更新して、読者を古い場所へ案内しないようにします。",
+      "実際の移動先にアカウント情報、一時署名、追跡パラメーターがある場合は専用の属性を用意します。任意のアドレスから機密部分を確実に取り除くのは CSS では困難です。末尾の表示を隠しても元のリンクは文書に残ります。共有前に書き出した PDF のリンクも別に確認します。"
+    ],
+    "ko": [
+      "공개 주소를 명시적으로 고르기",
+      "유인물에서는 직접 입력할 가치가 있는 자료마다 편집자가 짧은 공개 주소를 지정하도록 합니다. 이 예제는 안내서에만 주소를 덧붙이고 탐색 링크는 원래 글자 그대로 둡니다. 목적지와 인쇄용 레이블을 함께 갱신해 독자가 오래된 곳으로 가지 않도록 하세요.",
+      "실제 목적지에 계정 정보, 임시 서명, 추적 매개변수가 들어가면 전용 속성을 따로 둡니다. CSS로 임의의 주소에서 민감한 부분을 확실히 제거하기는 어렵습니다. 뒤에 붙인 글을 숨겨도 원래 링크는 문서에 남습니다. 공유하기 전에 내보낸 PDF의 링크도 따로 확인하세요."
+    ],
+    "th": [
+      "เลือกที่อยู่สาธารณะอย่างชัดเจน",
+      "สำหรับเอกสารแจก ให้บรรณาธิการระบุที่อยู่สาธารณะแบบสั้นสำหรับแต่ละแหล่งที่ควรค่าแก่การพิมพ์ตาม ตัวอย่างนี้เติมข้อความท้ายลิงก์คู่มือเท่านั้น ลิงก์นำทางยังใช้ข้อความปกติ อัปเดตป้ายสำหรับพิมพ์พร้อมกับปลายทางเพื่อไม่ให้ผู้อ่านไปยังที่อยู่เก่า",
+      "ถ้าปลายทางจริงมีข้อมูลบัญชี ลายเซ็นชั่วคราว หรือพารามิเตอร์ติดตาม ให้ใช้แอตทริบิวต์เฉพาะแยกต่างหาก CSS ไม่สามารถลบส่วนอ่อนไหวจากที่อยู่ทุกรูปแบบได้อย่างน่าเชื่อถือ การซ่อนข้อความท้ายลิงก์ยังทิ้งลิงก์เดิมไว้ในเอกสาร ตรวจลิงก์ใน PDF ที่ส่งออกแยกอีกครั้งก่อนแชร์"
+    ],
+    "css": "@media print {\n  .handout a[data-print-url]::after {\n    content: \" (\" attr(data-print-url) \")\";\n    font-size: .9em;\n    overflow-wrap: anywhere;\n  }\n}",
+    "html": "<section class=\"handout\" id=\"start\" lang=\"en\">\n  <a href=\"/guide\" data-print-url=\"example.org/guide\">Guide</a>\n  <a href=\"#start\">Back to start</a>\n</section>"
+  },
+  {
+    "id": "proof-page",
+    "en": [
+      "Verify a narrow printed page",
+      "The preview checkbox changes a screen-only rule. Clear it and switch to print media. The checkbox should disappear and the sample address should return. For a production page, wrapping the entire suffix rule in `@media print` keeps the address off the screen without a checkbox.",
+      "Print one long path near a page boundary. If the line still extends beyond the paper, inspect inherited `white-space: nowrap` and narrow columns with fixed widths. Keep essential references in actual document text when readers need to select, copy or hear them across different output formats."
+    ],
+    "tw": [
+      "檢查窄版紙張",
+      "預覽核取方塊控制的是只用於螢幕的規則。取消勾選後切換到列印媒體，核取方塊應消失，範例網址應再次出現。正式頁面將整條後綴規則寫進 `@media print`，就能在螢幕上隱藏網址，也不需要核取方塊。",
+      "在接近分頁處列印一段長路徑。若整行仍超出紙張，檢查繼承的 `white-space: nowrap` 和固定寬度的窄欄。讀者若需要在不同輸出格式中選取、複製或聆聽重要參照，請把它寫入實際文件文字。"
+    ],
+    "cn": [
+      "检查窄版纸张",
+      "预览复选框控制的是只用于屏幕的规则。取消勾选后切换到打印媒体，复选框应消失，示例网址应再次出现。正式页面把整条后缀规则写进 `@media print`，就能在屏幕上隐藏网址，也不需要复选框。",
+      "在接近分页处打印一段长路径。若整行仍超出纸张，检查继承的 `white-space: nowrap` 和固定宽度的窄列。读者若需要在不同输出格式中选择、复制或收听重要引用，请把它写入实际文档文本。"
+    ],
+    "ja": [
+      "幅の狭い用紙で確認する",
+      "プレビューのチェックボックスは画面専用のルールを切り替えます。チェックを外してから印刷メディアに切り替えると、チェックボックスが消えて例のアドレスが再び現れます。実際のページでは末尾のルール全体を `@media print` に入れると、チェックボックスを用意せずに画面では非表示にできます。",
+      "ページの切れ目付近に長いパスを印刷します。行が用紙からはみ出す場合は、継承した `white-space: nowrap` や固定幅の狭い列を調べます。異なる出力形式で選択、コピー、読み上げが必要な重要な参照は文書本体のテキストに入れます。"
+    ],
+    "ko": [
+      "폭이 좁은 용지 확인하기",
+      "미리보기의 체크박스는 화면 전용 규칙을 바꿉니다. 체크를 풀고 인쇄 미디어로 바꾸면 체크박스가 사라지고 예제 주소가 다시 나타나야 합니다. 실제 페이지는 주소를 추가하는 규칙 전체를 `@media print`로 감싸면 체크박스 없이도 화면에서는 주소를 숨길 수 있습니다.",
+      "페이지가 넘어가는 곳에 긴 경로를 하나 인쇄합니다. 줄이 종이 밖으로 여전히 튀어나오면 상속된 `white-space: nowrap`과 고정 너비의 좁은 열을 확인합니다. 여러 출력 형식에서 선택하거나 복사하거나 소리로 들어야 하는 중요한 참조는 문서의 실제 텍스트로 작성합니다."
+    ],
+    "th": [
+      "ตรวจบนกระดาษหน้าแคบ",
+      "ช่องทำเครื่องหมายในตัวอย่างเปลี่ยนกฎที่ใช้เฉพาะบนจอ ลองเอาเครื่องหมายถูกออกแล้วเปลี่ยนเป็นสื่อสิ่งพิมพ์ ช่องควรหายไปและที่อยู่ตัวอย่างควรกลับมาแสดง บนหน้าจริงให้ครอบกฎที่เติมท้ายลิงก์ทั้งหมดด้วย `@media print` เพื่อไม่ให้แสดงที่อยู่บนจอโดยไม่ต้องมีช่องทำเครื่องหมาย",
+      "พิมพ์เส้นทางยาวใกล้จุดแบ่งหน้า ถ้าบรรทัดยังล้นกระดาษ ให้ตรวจ `white-space: nowrap` ที่สืบทอดมาและคอลัมน์แคบที่กำหนดความกว้างตายตัว หากผู้อ่านต้องเลือก คัดลอก หรือฟังแหล่งอ้างอิงสำคัญในหลายรูปแบบผลลัพธ์ ให้เขียนเป็นข้อความจริงในเอกสาร"
+    ],
+    "source": "https://drafts.csswg.org/mediaqueries-5/#media-types"
+  }
+]

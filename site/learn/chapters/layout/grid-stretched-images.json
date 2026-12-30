@@ -1,0 +1,117 @@
+[
+  {
+    "id": "separate-rectangles",
+    "en": [
+      "Compare the file, the element and the row",
+      "Check the picture’s natural dimensions, then measure the image element and turn on the grid overlay. The preview’s source is `96px` wide and `48px` high. The element is initially `120px` high because the rule explicitly stretches it across the row. The initial `object-fit: fill` scales the drawing to the element’s dimensions, multiplying the vertical scale by `2.5` while leaving the width alone.",
+      "Temporarily switch just the image to `align-self: start`. The image shrinks, the row keeps its height and the neighbor stays stretched. That isolates a sizing issue in the image element."
+    ],
+    "tw": [
+      "比較原圖、圖片元素與網格列",
+      "先查看原圖尺寸，再量圖片元素並開啟網格輔助線。預覽的原圖寬 `96px`、高 `48px`。規則明確讓圖片元素伸展至整列高度，因此一開始高 `120px`。初始的 `object-fit: fill` 會讓圖像配合元素的尺寸，垂直方向放大 `2.5` 倍，寬度不變。",
+      "暫時只對圖片設定 `align-self: start`。圖片縮小，網格列維持原高，旁邊的項目仍然伸展。這樣就能把問題定位在圖片元素的尺寸計算。"
+    ],
+    "cn": [
+      "比较原图、图片元素和网格行",
+      "先查看原图尺寸，再测量图片元素并开启网格辅助线。预览的原图宽 `96px`、高 `48px`。规则显式让图片元素拉伸到整行高度，因此一开始高 `120px`。初始的 `object-fit: fill` 会让图像匹配元素的尺寸，垂直方向放大 `2.5` 倍，宽度不变。",
+      "暂时只给图片设置 `align-self: start`。图片缩小，网格行维持原高，旁边的项仍然拉伸。这样就能把问题定位到图片元素的尺寸计算。"
+    ],
+    "ja": [
+      "元画像と要素と行を比べる",
+      "画像の固有サイズを確認してから、画像要素を測ってグリッドのオーバーレイを有効にします。プレビューの元画像は幅 `96px`、高さ `48px` です。行に合わせて明示的に引き伸ばしているため、最初の画像要素の高さは `120px` です。初期値の `object-fit: fill` で画像が要素の寸法に合わされ、幅はそのままで縦に `2.5` 倍に伸びます。",
+      "画像だけを一時的に `align-self: start` にします。画像は縮み、行の高さは変わらず、隣は伸びたままです。これで原因を画像要素のサイズ計算に絞れます。"
+    ],
+    "ko": [
+      "원본과 요소, 행의 크기 비교하기",
+      "사진의 고유 크기를 확인한 다음 이미지 요소를 측정하고 그리드 오버레이를 켜세요. 미리 보기의 원본 너비는 `96px`이고 높이는 `48px`입니다. 규칙이 행 전체에 맞춰 요소를 늘리도록 지정했기 때문에 처음에는 높이가 `120px`입니다. 초깃값 `object-fit: fill`은 이미지를 요소 크기에 맞춰 너비는 그대로 두고 세로만 `2.5`배로 늘립니다.",
+      "잠시 이미지에만 `align-self: start`를 적용하세요. 이미지는 줄어들고 행 높이는 그대로이며 옆 항목은 계속 늘어나 있습니다. 이로써 원인을 이미지 요소의 크기 계산으로 좁힐 수 있습니다."
+    ],
+    "th": [
+      "เทียบขนาดไฟล์ภาพ องค์ประกอบ และแถว",
+      "ตรวจขนาดตามธรรมชาติของภาพก่อน จากนั้นวัดองค์ประกอบรูปภาพแล้วเปิดเส้นแสดงกริด ต้นฉบับในตัวอย่างกว้าง `96px` สูง `48px` ตอนแรกองค์ประกอบสูง `120px` เพราะกฎระบุให้ยืดเต็มแถว ค่าเริ่มต้น `object-fit: fill` ปรับภาพตามขนาดองค์ประกอบ ทำให้แนวตั้งยืด `2.5` เท่าโดยความกว้างไม่เปลี่ยน",
+      "ลองใส่ `align-self: start` ที่ภาพเท่านั้น ภาพจะเล็กลง แถวยังสูงเท่าเดิม และรายการข้าง ๆ ยังยืดอยู่ จึงระบุได้ว่าปัญหาอยู่ที่การคำนวณขนาดองค์ประกอบรูปภาพ"
+    ],
+    "source": "https://www.w3.org/TR/css-grid-2/#grid-item-sizing"
+  },
+  {
+    "id": "choose-one-constraint",
+    "keys": [
+      "align-self: start",
+      "object-fit: contain",
+      "object-fit: cover"
+    ],
+    "en": [
+      "Which requirement can change?",
+      "Let the image box end after `48px`. Use `self-start` in Master CSS. The space underneath belongs to the grid area, outside the image.",
+      "Keep the full slot and show the whole image. With `object-contain` the picture sits inside the box with `36px` of extra room above and below at the default center position.",
+      "Fill the slot without distortion. With `object-cover` the picture scales to `240px` wide. Centering crops `72px` from each side of that scaled picture, so check whether the subject survives."
+    ],
+    "tw": [
+      "哪個條件可以放寬？",
+      "讓圖片盒的高度回到 `48px`。Master CSS 使用 `self-start`。下方空間屬於網格區域，落在圖片盒之外。",
+      "保留原有的盒子尺寸並顯示完整圖片。用 `object-contain` 時，圖片位於盒內，預設置中後上下各多出 `36px` 空間。",
+      "填滿盒子並保持比例。用 `object-cover` 時，圖片會放大到 `240px` 寬。置中後，放大圖的左右各裁掉 `72px`，請檢查主體是否完整。"
+    ],
+    "cn": [
+      "哪个条件可以放宽？",
+      "让图片盒的高度恢复为 `48px`。Master CSS 使用 `self-start`。下方空间属于网格区域，位于图片盒之外。",
+      "保留原有的盒子尺寸并显示完整图片。用 `object-contain` 时，图片位于盒内，默认居中后上下各多出 `36px` 空间。",
+      "填满盒子并保持比例。用 `object-cover` 时，图片会放大到 `240px` 宽。居中后，放大图的左右各裁掉 `72px`，请检查主体是否完整。"
+    ],
+    "ja": [
+      "どの条件を変えられるか",
+      "画像のボックスを高さ `48px` で終わらせます。Master CSS では `self-start` を使います。下の空間は画像の外にあり、グリッド領域に属します。",
+      "枠を残して画像全体を見せます。`object-contain` を使うと画像が枠内に収まり、既定の中央位置では上下にそれぞれ `36px` 残ります。",
+      "比率を保って枠を埋めます。`object-cover` で画像の幅は `240px` になります。中央に置くと拡大後の画像が左右で `72px` ずつ切れるので、被写体が残るか確認します。"
+    ],
+    "ko": [
+      "어떤 조건을 바꿀 수 있을까?",
+      "이미지 상자의 높이가 `48px`이 되게 합니다. Master CSS에서는 `self-start`를 씁니다. 아래쪽 공간은 이미지 바깥의 그리드 영역에 속합니다.",
+      "칸 전체를 유지하며 사진을 모두 보여 줍니다. `object-contain`을 쓰면 사진이 상자 안에 들어가고 기본 가운데 위치에서 위아래로 `36px`씩 남습니다.",
+      "왜곡 없이 칸을 채웁니다. `object-cover`로 사진 너비가 `240px`까지 커집니다. 가운데에 놓으면 확대된 사진의 양쪽이 `72px`씩 잘리므로 피사체가 보이는지 확인하세요."
+    ],
+    "th": [
+      "เงื่อนไขไหนเปลี่ยนได้บ้าง",
+      "ให้กล่องภาพจบที่ความสูง `48px` ใน Master CSS ใช้ `self-start` พื้นที่ข้างใต้เป็นส่วนของพื้นที่กริดที่อยู่นอกกล่องภาพ",
+      "เก็บช่องไว้เต็มขนาดและแสดงภาพครบ เมื่อใช้ `object-contain` ภาพจะอยู่ในกล่อง โดยตำแหน่งกึ่งกลางเริ่มต้นจะเหลือที่ด้านบนและล่างด้านละ `36px`",
+      "เติมช่องให้เต็มโดยไม่ผิดสัดส่วน เมื่อใช้ `object-cover` ภาพจะขยายกว้าง `240px` การจัดกึ่งกลางตัดภาพที่ขยายแล้วออกซ้ายขวาด้านละ `72px` จึงต้องตรวจว่าส่วนสำคัญยังอยู่ครบหรือไม่"
+    ],
+    "classes": "self-start object-contain object-cover",
+    "source": "https://www.w3.org/TR/css-images-3/#the-object-fit"
+  },
+  {
+    "id": "check-the-link",
+    "en": [
+      "Look for a link around the image",
+      "If the thumbnail is inside a link, the link is the grid item. Put the alignment on that link. Then check for a rule setting `height: 100%` on the picture itself. A definite height can still force the wrong ratio even after the link is aligned correctly.",
+      "The example makes the link only as tall as the image and preserves keyboard focus around that smaller target. If the entire tile should be clickable, keep the link stretched. Test where the pointer activates it, then use Tab to confirm the focus outline covers the same region."
+    ],
+    "tw": [
+      "確認圖片外是否包著連結",
+      "如果縮圖放在連結裡，網格項目就是連結。把對齊設定放在連結上，再檢查圖片本身是否套用了 `height: 100%`。即使連結的位置已經正確，明確的高度仍可能讓圖片比例失準。",
+      "這個範例讓連結只有圖片那麼高，鍵盤焦點外框也會圍住這個較小的範圍。若希望整個格子都能點擊，就讓連結維持伸展。先用指標測試可點擊的範圍，再按 Tab 確認焦點外框圈住相同區域。"
+    ],
+    "cn": [
+      "检查图片外是否包着链接",
+      "如果缩略图放在链接里，网格项就是链接。把对齐设置放在链接上，再检查图片本身是否应用了 `height: 100%`。即使链接的位置已经正确，明确的高度仍可能导致图片比例失真。",
+      "这个示例让链接只有图片那么高，键盘焦点轮廓也会围住这个较小的范围。如果希望整个格子都能点击，就让链接保持拉伸。先用指针测试可点击范围，再按 Tab 确认焦点轮廓圈住相同区域。"
+    ],
+    "ja": [
+      "画像を囲むリンクを調べる",
+      "サムネイルがリンクの中にある場合、グリッドアイテムはリンクです。揃え方はリンクに指定します。次に画像自体に `height: 100%` が付いていないか調べます。リンクの位置が正しくても、高さの指定で画像の比率が崩れることがあります。",
+      "この例ではリンクの高さが画像と同じになり、キーボードフォーカスの輪郭も小さな対象を囲みます。タイル全体をクリック可能にしたい場合はリンクを伸ばしたままにします。ポインターで反応する範囲を調べ、Tab キーで同じ範囲に輪郭が出ることを確認します。"
+    ],
+    "ko": [
+      "이미지를 감싼 링크 확인하기",
+      "썸네일이 링크 안에 있다면 그리드 항목은 링크입니다. 링크에 정렬을 지정합니다. 그다음 이미지 자체에 `height: 100%`가 적용되었는지 살펴보세요. 링크를 올바로 정렬해도 지정한 높이 때문에 이미지 비율이 틀어질 수 있습니다.",
+      "예제는 링크 높이를 이미지 높이에 맞추고 키보드 포커스 윤곽선도 그 작은 대상 주위에 표시합니다. 칸 전체를 클릭할 수 있어야 한다면 링크를 늘린 채로 두세요. 포인터로 활성화되는 범위를 확인하고 Tab 키로 포커스 윤곽선도 그 영역을 감싸는지 확인합니다."
+    ],
+    "th": [
+      "ตรวจลิงก์ที่ครอบภาพ",
+      "หากภาพย่ออยู่ในลิงก์ รายการกริดคือลิงก์ ให้กำหนดการจัดแนวที่ลิงก์แล้วตรวจว่าภาพเองมีกฎ `height: 100%` หรือไม่ ความสูงที่กำหนดไว้อาจบังคับให้ภาพผิดสัดส่วนแม้ลิงก์จะจัดแนวถูกต้องแล้ว",
+      "ตัวอย่างนี้ทำให้ลิงก์สูงเท่าภาพและให้เส้นแสดงโฟกัสจากแป้นพิมพ์ล้อมเป้าหมายที่เล็กลงนั้น ถ้าต้องการให้คลิกได้ทั้งช่อง ให้ลิงก์ยังยืดเต็มช่อง ลองใช้ตัวชี้ทดสอบขอบเขตที่คลิกได้ แล้วกด Tab เพื่อยืนยันว่าเส้นแสดงโฟกัสล้อมพื้นที่เดียวกัน"
+    ],
+    "css": ".result {\n  display: grid;\n  grid-template-columns: 6rem 1fr;\n  grid-template-rows: minmax(7.5rem, auto);\n  gap: 0.75rem;\n}\n.result > a {\n  align-self: start;\n}\n.result > a:focus-visible {\n  outline: 2px solid currentColor;\n  outline-offset: 2px;\n}\n.result > a > img {\n  display: block;\n  width: 100%;\n  height: auto;\n}",
+    "html": "<article class=\"result\">\n  <a href=\"/learn-css/object-fit\" tabindex=\"0\">\n    <img alt=\"CSS object-fit\" width=\"96\" height=\"48\"\n      src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48'%3E%3Crect width='96' height='48' fill='%23c8deff'/%3E%3Ccircle cx='48' cy='24' r='18' fill='%235363a6'/%3E%3C/svg%3E\">\n  </a>\n  <code>object-fit: cover</code>\n</article>"
+  }
+]

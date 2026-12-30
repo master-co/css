@@ -1,0 +1,205 @@
+[
+  {
+    "id": "split-the-remainder",
+    "en": [
+      "Split what remains after sizing",
+      "A starts at the left edge of a `200px` frame. Its width of `96px` includes padding. The remaining space is `104px`. Put `mx-auto` on A to give each inline margin half of that, or `52px`. The first letter and the background move together. The frame and the margins above and below A do not change.",
+      "Double the frame to `400px` and the two margins grow to `152px` each. The label keeps its assigned width. If you need the background to cover the entire row, keep the block wide and center the text inside it with `text-align: center`."
+    ],
+    "tw": [
+      "平分決定尺寸後剩下的空間",
+      "A 一開始靠在 `200px` 外框的左緣。它的寬度 `96px` 已包含內距，剩下 `104px` 的空間。將 `mx-auto` 套用在 A 上，兩側行內外距就會各取得一半，也就是 `52px`。文字和背景會一起移動。外框和 A 的上下外距不變。",
+      "把外框加寬一倍到 `400px`，兩側外距就會各自增至 `152px`。標籤保留指定的寬度。如果希望背景鋪滿整列，請讓區塊維持滿寬，並用 `text-align: center` 將裡面的文字置中。"
+    ],
+    "cn": [
+      "平分确定尺寸后剩下的空间",
+      "A 一开始靠在 `200px` 外框的左缘。它的宽度 `96px` 已包括内边距，剩下 `104px` 的空间。将 `mx-auto` 应用到 A 上，两侧行内外边距就会各取得一半，即 `52px`。文字和背景会一起移动。外框和 A 的上下外边距不变。",
+      "把外框加宽一倍到 `400px`，两侧外边距就会各自增至 `152px`。标签保留指定的宽度。如果希望背景铺满整行，请让块保持满宽，并用 `text-align: center` 将里面的文字居中。"
+    ],
+    "ja": [
+      "サイズを決めた後の余りを分ける",
+      "A は幅 `200px` の枠の左端から始まります。幅 `96px` にはパディングが含まれるので残りは `104px` です。A に `mx-auto` を付けるとインライン方向の両側のマージンに半分の `52px` ずつ入ります。文字と背景が一緒に移動します。枠や A の上下のマージンは変わりません。",
+      "枠を倍の `400px` にすると両マージンは `152px` ずつに増えます。ラベルは指定幅を保ちます。背景を行全体に広げたいなら、ブロックは全幅にして中の文字を `text-align: center` で中央寄せします。"
+    ],
+    "ko": [
+      "크기를 정한 뒤 남는 공간 나누기",
+      "A는 `200px` 틀의 왼쪽 끝에서 시작합니다. 너비 `96px`에는 안쪽 여백이 포함되어 남은 공간은 `104px`입니다. A에 `mx-auto`를 적용하면 인라인 양쪽 바깥 여백에 절반인 `52px`씩 돌아갑니다. 글자와 배경은 함께 이동합니다. 틀과 A의 위아래 바깥 여백은 변하지 않습니다.",
+      "틀을 두 배인 `400px`로 넓히면 양쪽 바깥 여백은 각각 `152px`로 늘어납니다. 레이블은 지정한 너비를 유지합니다. 배경이 한 행을 채워야 한다면 블록은 넓게 두고 `text-align: center`로 안쪽 텍스트를 가운데 정렬합니다."
+    ],
+    "th": [
+      "แบ่งพื้นที่ที่เหลือหลังหาขนาด",
+      "A เริ่มชิดขอบซ้ายของกรอบกว้าง `200px` ความกว้าง `96px` ของ A รวมระยะขอบในแล้ว จึงเหลือพื้นที่ `104px` ใช้ `mx-auto` ที่ A เพื่อให้ระยะขอบนอกตามแกนอินไลน์แต่ละด้านได้ครึ่งหนึ่งหรือ `52px` ตัวอักษรและพื้นหลังเคลื่อนไปด้วยกัน กรอบและระยะขอบนอกบนล่างของ A ไม่เปลี่ยน",
+      "ขยายกรอบเป็นสองเท่าที่ `400px` ระยะขอบนอกทั้งสองจะเพิ่มเป็นด้านละ `152px` ป้ายยังคงความกว้างที่กำหนด หากต้องการให้พื้นหลังเต็มแถว ให้คงบล็อกไว้เต็มความกว้างแล้วใช้ `text-align: center` จัดข้อความข้างในให้อยู่กึ่งกลาง"
+    ]
+  },
+  {
+    "id": "start-then-end",
+    "keys": [
+      "0",
+      "16px",
+      "8px 24px",
+      "auto",
+      "auto 0",
+      "0 auto"
+    ],
+    "en": [
+      "Read the start value first",
+      "Clear both inline margins and leave the block-axis pair alone. Check for a later four-sided shorthand that resets them.",
+      "Set equal margins. A block with automatic width can shrink to fit. In the preview A keeps its `96px` width and starts `16px` from the left, leaving `88px` to its right.",
+      "Leave less room at the start than at the end. The two sides exchange physical positions when text direction reverses.",
+      "Share available space between both sides. On a normal block, supply a width or maximum that leaves room to share.",
+      "Put the spare space at the start to move a narrow block toward the end of the line.",
+      "Put the spare space at the end to keep the block at the start. This can override centering supplied by a component’s base styles."
+    ],
+    "tw": [
+      "先讀起點值，再讀終點值",
+      "清除兩側行內外距，保留區塊軸的外距。請檢查後面是否有重設四邊的簡寫。",
+      "兩側設定相同外距。自動寬度的區塊可以縮小來容納外距。預覽中的 A 固定為 `96px` 寬，距左緣 `16px`，右邊留下 `88px` 的空間。",
+      "起點側比終點側少留一些空間。文字方向反轉時，兩側的實體位置會互換。",
+      "兩側平分可用空間。一般區塊需要有能留下空間的寬度或最大寬度。",
+      "將空間留在起點側，把較窄的區塊推向行末。",
+      "將空間留在終點側，讓區塊靠行首。可用來覆寫元件基礎樣式中的置中設定。"
+    ],
+    "cn": [
+      "先读起点值，再读终点值",
+      "清除两侧行内外边距，保留块轴的外边距。请检查后面是否有重置四边的简写。",
+      "两侧设置相同外边距。自动宽度的块可以缩小来容纳外边距。预览中的 A 固定为 `96px` 宽，距左缘 `16px`，右边留下 `88px` 的空间。",
+      "起点侧比终点侧少留一些空间。文字方向反转时，两侧的物理位置会互换。",
+      "两侧平分可用空间。普通块需要有能留下空间的宽度或最大宽度。",
+      "将空间留在起点侧，把较窄的块推向行尾。",
+      "将空间留在终点侧，让块靠行首。可用来覆盖组件基础样式中的居中设置。"
+    ],
+    "ja": [
+      "始端、終端の順に読む",
+      "インライン方向の両マージンをなくし、ブロック方向のマージンは残します。後に四辺をリセットする一括指定がないか確認します。",
+      "両側に同じマージンを指定します。自動幅のブロックはその分だけ縮みます。プレビューの A は幅 `96px` のまま左端から `16px` の位置に置かれ、右側には `88px` 空きます。",
+      "始端側の空きを終端側より小さくします。文字方向を逆にすると物理的な辺が入れ替わります。",
+      "余りを両側で分けます。通常ブロックでは分ける空間が残る幅か最大幅を指定します。",
+      "始端側に余りを置いて幅の狭いブロックを行末に寄せます。",
+      "終端側に余りを置いてブロックを行頭に寄せます。部品の基本スタイルの中央寄せを上書きできます。"
+    ],
+    "ko": [
+      "시작값부터 읽기",
+      "인라인 양쪽 바깥 여백을 없애고 블록 축의 바깥 여백은 유지합니다. 이후에 네 면을 초기화하는 단축 속성이 있는지 확인하세요.",
+      "양쪽 바깥 여백을 같은 값으로 설정합니다. 너비가 자동인 블록은 그만큼 줄어들 수 있습니다. 미리 보기에서 A는 너비 `96px`을 유지한 채 왼쪽에서 `16px` 떨어진 곳에 놓이고 오른쪽에 `88px`이 남습니다.",
+      "시작 쪽에 끝 쪽보다 적은 공간을 둡니다. 텍스트 방향이 반대가 되면 물리적 위치도 서로 바뀝니다.",
+      "사용 가능한 공간을 양쪽에 나눕니다. 일반 블록에는 나눌 공간이 남는 너비나 최대 너비를 지정합니다.",
+      "시작 쪽에 공간을 남겨 좁은 블록을 줄 끝으로 밉니다.",
+      "끝 쪽에 공간을 남겨 블록을 줄 시작에 둡니다. 컴포넌트 기본 스타일의 가운데 정렬을 덮어쓸 수 있습니다."
+    ],
+    "th": [
+      "อ่านค่าด้านเริ่มก่อนด้านท้าย",
+      "ล้างระยะขอบนอกทั้งสองด้านตามแกนอินไลน์และคงคู่ตามแกนบล็อกไว้ ตรวจว่ามีการเขียนแบบย่อสี่ด้านมากำหนดทับภายหลังหรือไม่",
+      "กำหนดระยะขอบนอกสองด้านให้เท่ากัน บล็อกที่กว้างอัตโนมัติอาจหดเพื่อให้พอดี แต่ในตัวอย่าง A ยังคงกว้าง `96px` และอยู่ห่างจากขอบซ้าย `16px` จึงเหลือพื้นที่ด้านขวา `88px`",
+      "เว้นที่ด้านเริ่มน้อยกว่าด้านท้าย เมื่อกลับทิศข้อความ ตำแหน่งทางกายภาพของทั้งสองด้านจะสลับกัน",
+      "แบ่งพื้นที่ว่างให้ทั้งสองด้าน สำหรับบล็อกทั่วไป ให้กำหนดความกว้างหรือความกว้างสูงสุดที่ยังเหลือพื้นที่ให้แบ่ง",
+      "เว้นพื้นที่ไว้ด้านเริ่มเพื่อดันบล็อกแคบไปทางท้ายบรรทัด",
+      "เว้นพื้นที่ไว้ด้านท้ายเพื่อให้บล็อกอยู่ต้นบรรทัด ใช้กำหนดทับการจัดกึ่งกลางจากสไตล์พื้นฐานของคอมโพเนนต์ได้"
+    ],
+    "source": "https://www.w3.org/TR/css-logical-1/#margin-properties"
+  },
+  {
+    "id": "reading-column",
+    "en": [
+      "Center a reading column with room at the edges",
+      "An automatic margin can become zero on a small screen. If text must always stay away from the edge, reserve that space on the parent. Let the article fill the remaining line until it reaches its preferred maximum. After that point the two margins grow together.",
+      "In this example, the parent supplies at least `1rem` on either side. The text can use up to `65ch`. Change the screen width and watch the gap between the article and the parent’s padding. That gap is the flexible part. Increasing the article’s padding would instead change where its text starts inside its own background."
+    ],
+    "tw": [
+      "讓閱讀欄置中並保留邊緣留白",
+      "在小螢幕上，自動外距可能變成零。如果文字始終需要離開邊緣，請先在父元素保留空間。讓文章填滿可用寬度，直到寬度達到預定的上限。超過這個寬度後，兩側外距才會一起增加。",
+      "範例由父元素在左右各保留至少 `1rem`，文字最多可用 `65ch`。調整螢幕寬度，觀察文章和父元素內距之間的空隙。這一段才是可以伸縮的部分。增加文章本身的內距，則會改變文字在文章背景中的起點。"
+    ],
+    "cn": [
+      "让阅读栏居中并保留边缘留白",
+      "在小屏幕上，自动外边距可能变成零。如果文字始终需要离开边缘，请先在父元素保留空间。让文章占满可用宽度，直到宽度达到预定的上限。超过这个宽度后，两侧外边距才会一起增加。",
+      "示例由父元素在左右各保留至少 `1rem`，文字最多可用 `65ch`。调整屏幕宽度，观察文章和父元素内边距之间的空隙。这一段才是可以伸缩的部分。增加文章自身的内边距，则会改变文字在文章背景中的起点。"
+    ],
+    "ja": [
+      "本文を中央に置き端に余白を残す",
+      "小さい画面では自動マージンがゼロになることがあります。文字と端の間に必ず余白が必要なら親で確保します。本文は上限まで残りの行幅を使い、その後に両マージンが一緒に増えます。",
+      "この例では親が左右に最低 `1rem` ずつ確保し、文字には最大 `65ch` を使えます。画面の幅を変え、本文と親のパディングの間の空きを見ます。そこが伸縮する部分です。本文自体のパディングを増やすと、自身の背景の中で文字の始点が変わります。"
+    ],
+    "ko": [
+      "양 끝에 공간을 남기고 본문을 가운데 놓기",
+      "작은 화면에서는 자동 바깥 여백이 0이 될 수 있습니다. 글자가 가장자리와 항상 떨어져 있어야 한다면 부모에 그 공간을 확보합니다. 본문은 정한 상한까지 남는 줄 너비를 채웁니다. 그다음 양쪽 바깥 여백이 함께 늘어납니다.",
+      "예제에서 부모는 양옆에 최소 `1rem`씩을 제공합니다. 본문은 최대 `65ch`까지 넓어집니다. 화면 너비를 바꾸며 본문과 부모의 안쪽 여백 사이를 관찰하세요. 그 사이가 늘고 줄어드는 부분입니다. 본문 자체의 안쪽 여백을 늘리면 본문 배경 안에서 글자의 시작 위치가 바뀝니다."
+    ],
+    "th": [
+      "จัดคอลัมน์อ่านให้อยู่กลางและเว้นที่ริมจอ",
+      "บนหน้าจอเล็ก ระยะขอบนอกอัตโนมัติอาจเป็นศูนย์ หากต้องการให้ข้อความห่างจากขอบเสมอ ให้จองพื้นที่นั้นที่องค์ประกอบแม่ ให้บทความใช้พื้นที่บรรทัดที่เหลือจนถึงค่าสูงสุดที่ต้องการ จากนั้นระยะขอบนอกสองด้านจะเพิ่มพร้อมกัน",
+      "ตัวอย่างนี้ให้องค์ประกอบแม่เว้นอย่างน้อยด้านละ `1rem` ข้อความใช้ได้ถึง `65ch` ลองเปลี่ยนความกว้างหน้าจอแล้วสังเกตช่องว่างระหว่างบทความกับระยะขอบในขององค์ประกอบแม่ นั่นคือส่วนที่ยืดหดได้ ส่วนการเพิ่มระยะขอบในของบทความเองจะเปลี่ยนจุดเริ่มข้อความภายในพื้นหลังของบทความ"
+    ],
+    "css": ".page { padding-inline: 1rem; }\n.page > article {\n  max-inline-size: 65ch;\n  margin-inline: auto;\n  background: #c8deff;\n  color: #173659;\n}",
+    "html": "<div class=\"page\">\n  <article>Field notes</article>\n</div>"
+  },
+  {
+    "id": "direction-and-writing-mode",
+    "en": [
+      "Turn the line without changing the rule",
+      "With horizontal English text, inline start is on the left. In an Arabic paragraph it is typically on the right. Equal margins give the same visual center in both directions. To see the difference, try `margin-inline: auto 0` on a narrow block and switch the parent between `dir=\"ltr\"` and `dir=\"rtl\"`.",
+      "Restore `margin-inline: auto` on A. Switch the frame to `writing-mode: vertical-rl` and change A’s physical width rule to `inline-size: 96px`. In the `120px` vertical line, two automatic margins now provide `12px` above and below. The physical left and right margins are on the other axis."
+    ],
+    "tw": [
+      "改變文字行的方向，保留同一規則",
+      "橫排英文的行內起點在左邊，阿拉伯文段落通常在右邊。兩側外距相等時，兩種方向的視覺中心相同。要看出差異，可在較窄的區塊上試試 `margin-inline: auto 0`，並將父元素在 `dir=\"ltr\"` 與 `dir=\"rtl\"` 之間切換。",
+      "先將 A 改回 `margin-inline: auto`。再把外框設為 `writing-mode: vertical-rl`，將 A 原本的實體寬度改成 `inline-size: 96px`。在長 `120px` 的直排行內，兩側自動外距會在上下各提供 `12px` 的空間。實體的左右外距則在另一條軸上。"
+    ],
+    "cn": [
+      "改变文本行的方向，保留同一规则",
+      "横排英文的行内起点在左边，阿拉伯文段落通常在右边。两侧外边距相等时，两种方向的视觉中心相同。要看出差异，可在较窄的块上试试 `margin-inline: auto 0`，并将父元素在 `dir=\"ltr\"` 和 `dir=\"rtl\"` 之间切换。",
+      "先将 A 改回 `margin-inline: auto`。再将外框设为 `writing-mode: vertical-rl`，将 A 原本的物理宽度改成 `inline-size: 96px`。在长 `120px` 的竖排行中，两侧自动外边距会在上下各提供 `12px` 的空间。物理上的左右外边距则在另一条轴上。"
+    ],
+    "ja": [
+      "指定を保ったまま行の向きを変える",
+      "横書きの英語ではインライン始端は左、アラビア語の段落では通常右です。両マージンが等しいと、見た目の中心は両方向で一致します。違いを見るには幅の狭いブロックに `margin-inline: auto 0` を指定し、親の `dir=\"ltr\"` と `dir=\"rtl\"` を切り替えます。",
+      "A を `margin-inline: auto` に戻します。次に枠を `writing-mode: vertical-rl` にして A の物理的な幅指定を `inline-size: 96px` に置き換えます。長さ `120px` の縦の行では自動マージン 2 つで上下に `12px` ずつ空きます。物理的な左右のマージンはもう一方の軸です。"
+    ],
+    "ko": [
+      "규칙을 유지하고 줄 방향 바꾸기",
+      "가로쓰기 영어에서 인라인 시작은 왼쪽입니다. 아랍어 문단에서는 보통 오른쪽입니다. 양쪽 바깥 여백이 같으면 두 방향의 시각적 중심은 같습니다. 차이를 보려면 좁은 블록에 `margin-inline: auto 0`을 지정하고 부모의 `dir=\"ltr\"`과 `dir=\"rtl\"`을 전환해 보세요.",
+      "A를 `margin-inline: auto`로 되돌리세요. 다음으로 틀을 `writing-mode: vertical-rl`로 바꾸고 A의 물리적 너비 규칙을 `inline-size: 96px`로 바꿉니다. 길이 `120px`의 세로 줄에서는 두 자동 바깥 여백이 위아래에 `12px`씩을 제공합니다. 물리적인 좌우 바깥 여백은 다른 축에 있습니다."
+    ],
+    "th": [
+      "เปลี่ยนทิศบรรทัดโดยคงกฎเดิม",
+      "ในภาษาอังกฤษแนวนอน ด้านเริ่มอินไลน์อยู่ซ้าย ในย่อหน้าภาษาอาหรับมักอยู่ขวา เมื่อระยะขอบนอกสองด้านเท่ากัน จุดกึ่งกลางที่เห็นจะเหมือนกันทั้งสองทิศ หากต้องการดูความต่าง ลองใช้ `margin-inline: auto 0` ที่บล็อกแคบแล้วสลับองค์ประกอบแม่ระหว่าง `dir=\"ltr\"` กับ `dir=\"rtl\"`",
+      "เปลี่ยน A กลับเป็น `margin-inline: auto` จากนั้นกำหนด `writing-mode: vertical-rl` ที่กรอบ และแทนกฎความกว้างทางกายภาพของ A ด้วย `inline-size: 96px` ในบรรทัดแนวตั้งยาว `120px` ระยะขอบนอกอัตโนมัติสองด้านจะเว้นที่บนล่างด้านละ `12px` ส่วนระยะขอบนอกซ้ายขวาทางกายภาพอยู่บนอีกแกน"
+    ]
+  },
+  {
+    "id": "reach-the-padded-edge",
+    "en": [
+      "Let one child reach a padded edge",
+      "A note can keep text inset while a diagram reaches both edges. Give the note `16px` of inline padding and the diagram matching negative margins. With `240px` available, the note’s text uses `208px`. The diagram is a normal block with automatic width. Its two negative margins let it grow back to `240px` and begin at the note’s outer edge.",
+      "Try adding `width: 100%` to the diagram. Its width now comes from the `208px` content area, so only one edge reaches the boundary. Use a wrapper with automatic width if the actual diagram is an image with its own sizing rules. Keep any focus outline visible at the edges."
+    ],
+    "tw": [
+      "讓單一子元素延伸到內距外緣",
+      "筆記可以讓文字往內縮，圖表卻延伸到兩邊。替筆記加上 `16px` 的行內內距，再給圖表對應的負外距。可用寬度為 `240px` 時，筆記文字使用 `208px`。圖表是自動寬度的一般區塊。兩側的負外距讓它恢復為 `240px` 寬，並從筆記外緣開始。",
+      "試著替圖表加上 `width: 100%`。寬度現在取自 `208px` 的內容區，所以只剩一邊能抵達邊界。若圖表實際上是有自身尺寸規則的圖片，可在外面包一層自動寬度的容器。請確認邊緣的焦點輪廓線仍然看得見。"
+    ],
+    "cn": [
+      "让单个子元素延伸到内边距外缘",
+      "笔记可以让文字向内缩，图表却延伸到两边。给笔记加上 `16px` 的行内内边距，再给图表对应的负外边距。可用宽度为 `240px` 时，笔记文字使用 `208px`。图表是自动宽度的普通块。两侧的负外边距让它恢复为 `240px` 宽，并从笔记外缘开始。",
+      "试着给图表加上 `width: 100%`。宽度现在取自 `208px` 的内容区，所以只剩一边能到达边界。若图表实际上是有自身尺寸规则的图片，可在外面包一层自动宽度的容器。请确认边缘的焦点轮廓线仍然可见。"
+    ],
+    "ja": [
+      "子を 1 つだけパディングの外端まで広げる",
+      "本文を内側に置きつつ図だけを両端まで広げられます。メモのインライン方向に `16px` のパディングを付け、図に同じ大きさの負のマージンを付けます。使える幅が `240px` なら本文は `208px` を使います。図は自動幅の通常ブロックです。両側の負のマージンで幅は `240px` に戻り、メモの外端から始まります。",
+      "図に `width: 100%` を加えてみます。幅の基準が `208px` の内容領域になるので片側しか端に届きません。実際の図が独自のサイズ規則を持つ画像なら、自動幅のラッパーを使います。端でもフォーカスの輪郭が見えるようにします。"
+    ],
+    "ko": [
+      "한 자식만 안쪽 여백의 바깥 경계까지 늘리기",
+      "메모의 텍스트는 안으로 들이고 도표만 양끝까지 늘릴 수 있습니다. 메모에 인라인 방향 안쪽 여백 `16px`을 주고 도표에 같은 크기의 음수 바깥 여백을 줍니다. 전체 너비가 `240px`이면 본문은 `208px`을 씁니다. 도표는 자동 너비인 일반 블록입니다. 양쪽 음수 바깥 여백 덕분에 다시 `240px`로 늘어나고 메모의 바깥 경계에서 시작합니다.",
+      "도표에 `width: 100%`를 추가해 보세요. 너비의 기준이 `208px`인 내용 영역이 되므로 한쪽만 경계에 닿습니다. 실제 도표가 자체 크기 규칙을 가진 이미지라면 자동 너비 요소로 감싸세요. 양끝에서 초점 외곽선이 보이도록 합니다."
+    ],
+    "th": [
+      "ให้ลูกเพียงตัวเดียวขยายถึงขอบนอกของระยะขอบใน",
+      "บันทึกอาจมีข้อความเยื้องเข้ามาแต่ให้แผนภาพจรดทั้งสองขอบ กำหนดระยะขอบในตามแกนอินไลน์ `16px` ที่บันทึก แล้วใช้ระยะขอบนอกติดลบขนาดเท่ากันที่แผนภาพ เมื่อมีความกว้าง `240px` ข้อความจะใช้ `208px` แผนภาพเป็นบล็อกทั่วไปที่กว้างอัตโนมัติ ระยะขอบนอกติดลบสองด้านจึงช่วยให้ขยายกลับไปกว้าง `240px` โดยเริ่มที่ขอบนอกของบันทึก",
+      "ลองเพิ่ม `width: 100%` ที่แผนภาพ ความกว้างจะอิงพื้นที่เนื้อหา `208px` จึงจรดขอบได้เพียงด้านเดียว หากแผนภาพจริงเป็นภาพที่มีกฎกำหนดขนาดของตัวเอง ให้ใช้ตัวครอบกว้างอัตโนมัติ ตรวจว่าเส้นแสดงโฟกัสยังเห็นได้ที่ขอบ"
+    ],
+    "css": ".note {\n  --inset: 16px;\n  padding-inline: var(--inset);\n}\n.diagram {\n  margin-inline: calc(-1 * var(--inset));\n  background: #c8deff;\n  color: #173659;\n}",
+    "html": "<article class=\"note\">\n  Field notes\n  <div class=\"diagram\">A → B → C</div>\n</article>",
+    "source": "https://www.w3.org/TR/CSS22/visudet.html#blockwidth"
+  }
+]

@@ -10,38 +10,38 @@
     "after": "part 3",
     "classes": "(counter-reset:part_3)",
     "html": "<section class=\"sample\"><div>Sketch</div><div>Build</div></section>",
-    "css": "div { counter-increment:part; line-height:2; } div::before { content:counter(part) \". \"; color:#4982c3; }",
+    "css": "div { counter-increment:part; line-height:2; } div::before { content:counter(part) \". \"; color:light-dark(#245f9b,#9dcfff); }",
     "related": [
       "counter-increment",
       "counter-set"
     ],
     "en": [
-      "Reset creates a counter with a starting value for a new scope. Its first use can already include an increment.",
+      "Create a named counter with an initial value. Each entry can advance the counter before its label appears.",
       "Start part at 3. Each entry increments before its label appears, so Sketch begins at 4 and Build follows at 5.",
       "Reset on the section once. Resetting on every entry would restart the sequence each time."
     ],
     "tw": [
-      "重設會在新的作用域建立計數器並指定起始值，第一次顯示時可能已經累加。",
+      "建立具名計數器並指定初值。各項可在顯示標籤前先遞增計數值。",
       "把 part 設為 3。各項在顯示前先加一，因此 Sketch 從 4 開始，Build 接著是 5。",
       "在區段重設一次即可。若每個項目都重設，編號會反覆從頭開始。"
     ],
     "ja": [
-      "新しいスコープでカウンターを作り初期値を決めます。最初の表示値には加算分も含まれます。",
+      "名前を付けたカウンターを作り、初期値を決めます。項目ごとにラベルを表示する前に加算できます。",
       "part を 3 にします。表示前に一つ増えるので Sketch は 4、Build は 5 になります。",
       "セクションで一度だけリセットします。各項目で行うと毎回先頭に戻ります。"
     ],
     "cn": [
-      "重置会在新的作用域中创建计数器并指定初值，首次显示时可能已经递增。",
+      "创建命名计数器并指定初始值。各项可以在显示标签前先递增计数值。",
       "把 part 设为 3。每项显示前先加一，因此 Sketch 从 4 开始，Build 接着是 5。",
       "只需在整个区段重置一次。逐项重置会让编号反复从头开始。"
     ],
     "ko": [
-      "새 범위에서 카운터를 만들고 시작값을 정합니다. 첫 표시에는 이미 증가분이 포함될 수 있습니다.",
+      "이름이 있는 카운터를 만들고 시작값을 지정합니다. 각 항목은 레이블을 표시하기 전에 카운터 값을 늘릴 수 있습니다.",
       "part를 3으로 설정합니다. 표시 전에 하나씩 증가해 Sketch는 4, Build는 5가 됩니다.",
       "구역에서 한 번만 초기화합니다. 항목마다 초기화하면 번호가 매번 다시 시작합니다."
     ],
     "th": [
-      "สร้างตัวนับในขอบเขตใหม่พร้อมค่าเริ่มต้น ค่าที่แสดงครั้งแรกอาจรวมส่วนที่เพิ่มแล้ว",
+      "สร้างตัวนับที่มีชื่อพร้อมค่าเริ่มต้น แต่ละข้อเพิ่มค่าตัวนับได้ก่อนแสดงป้าย",
       "ตั้ง part เป็น 3 แต่ละรายการเพิ่มค่าก่อนแสดง ดังนั้น Sketch เริ่มที่ 4 และ Build เป็น 5",
       "รีเซ็ตครั้งเดียวที่ส่วนรวม หากรีเซ็ตทุกรายการ ลำดับจะเริ่มใหม่ทุกครั้ง"
     ]
@@ -110,12 +110,12 @@
       "counter-reset"
     ],
     "en": [
-      "Set assigns a number to the innermost matching counter. Use it to resume an existing series after a gap.",
+      "The `counter-set` property assigns a number to the innermost matching counter. Use it to resume an existing series after a gap.",
       "Give April the number 10. Assignment happens after that element’s increment, so March stays at 7 and May becomes 11.",
-      "If no matching counter exists, set creates one. Check the spelling when an outer series unexpectedly continues unchanged."
+      "If no matching counter exists, `counter-set` creates one. Check the spelling when an outer series unexpectedly continues unchanged."
     ],
     "tw": [
-      "設定值會指定最內層同名計數器的數字，適合接續中斷的編號。",
+      "`counter-set` 可為最內層的同名計數器指定數值，讓中斷的編號從指定值接續。",
       "將 April 指定為 10。指定發生在該元素遞增後，所以 March 維持 7，May 變成 11。",
       "沒有同名計數器時會建立新的。外層編號沒變時，請檢查名稱拼法。"
     ],
@@ -157,32 +157,32 @@
       "list-style-position"
     ],
     "en": [
-      "Set the marker shape and position together on a list. Its items inherit these settings unless they specify their own.",
+      "Set the marker type, image and position together on a list. The items inherit these settings unless they specify their own.",
       "Change disc outside to square inside. The bullets become squares and move onto each item’s tinted background.",
       "The shorthand also resets an omitted marker image. Place a custom list-style-image declaration after it."
     ],
     "tw": [
-      "在清單一起設定標記形狀與位置，未自行指定的項目會繼承這些設定。",
+      "一次設定清單的標記類型、圖片與位置。未自行指定的清單項目會繼承這些設定。",
       "從 disc outside 切到 square inside。圓點變成方塊，移進各項的淡色背景內。",
       "簡寫會重設省略的標記圖片。自訂 list-style-image 請寫在後面。"
     ],
     "ja": [
-      "リストでマーカーの形と位置をまとめて指定すると、個別の指定がない項目に継承されます。",
+      "リストのマーカーの種類、画像、位置をまとめて指定します。独自の指定がないリスト項目はこれらの設定を継承します。",
       "disc outside を square inside にすると丸が四角に変わり、各項目の色付き背景に入ります。",
       "省略した画像はリセットされます。独自の list-style-image は後に書きます。"
     ],
     "cn": [
-      "在列表上统一设置标记形状和位置，未单独设置的列表项会继承这些值。",
+      "一次设置列表的标记类型、图片和位置。没有自行指定的列表项会继承这些设置。",
       "从 disc outside 切到 square inside。圆点变为方块，移到各项的浅色背景上。",
       "简写会重置省略的标记图片。自定义 list-style-image 请写在后面。"
     ],
     "ko": [
-      "목록에 기호 모양과 위치를 함께 지정하면 별도 설정이 없는 항목이 상속합니다.",
+      "목록의 마커 유형과 이미지, 위치를 한 번에 지정합니다. 항목에 따로 지정하지 않으면 이 설정을 상속합니다.",
       "disc outside를 square inside로 바꾸면 점이 사각형으로 바뀌어 항목 배경 안에 들어갑니다.",
       "생략한 기호 이미지도 초기화됩니다. 별도 list-style-image는 뒤에 지정합니다."
     ],
     "th": [
-      "กำหนดรูปและตำแหน่งเครื่องหมายที่รายการรวม รายการย่อยจะสืบทอดหากไม่ได้กำหนดเอง",
+      "ตั้งชนิด ภาพ และตำแหน่งเครื่องหมายของรายการพร้อมกัน แต่ละข้อจะสืบทอดค่าเหล่านี้หากไม่ได้กำหนดไว้เอง",
       "เปลี่ยน disc outside เป็น square inside จุดกลมกลายเป็นสี่เหลี่ยมและย้ายเข้าพื้นหลังสีอ่อนของแต่ละรายการ",
       "รูปย่อรีเซ็ตรูปภาพเครื่องหมายที่ละไว้ ระบุ list-style-image ที่ต้องการภายหลัง"
     ]
@@ -197,7 +197,7 @@
     "after": "linear-gradient(teal,skyblue)",
     "classes": "(list-style-image:linear-gradient(teal,skyblue))",
     "html": "<ul class=\"sample\"><li>Lagoon</li><li>Reef</li></ul>",
-    "css": "ul { list-style-type:circle; line-height:2; }",
+    "css": "ul { list-style-type:circle; padding-inline-start:2em; line-height:2; }",
     "related": [
       "list-style-type",
       "background-image"
@@ -223,8 +223,8 @@
       "外部图片可能加载失败，请用 list-style-type 设置合适的备用标记。"
     ],
     "ko": [
-      "목록 항목의 기호를 이미지로 바꿀 수 있습니다. CSS 그레이디언트는 파일을 내려받지 않아도 됩니다.",
-      "빈 원을 작은 청록색 그레이디언트로 바꿉니다. 내용과 관계없이 항목마다 한 번씩 표시됩니다.",
+      "목록 항목의 기호를 이미지로 바꿀 수 있습니다. CSS 그라데이션은 파일을 내려받지 않아도 됩니다.",
+      "빈 원을 작은 청록색 그라데이션으로 바꿉니다. 내용과 관계없이 항목마다 한 번씩 표시됩니다.",
       "외부 이미지 로드가 실패할 때를 대비해 list-style-type에 대체 기호를 지정합니다."
     ],
     "th": [
@@ -243,7 +243,7 @@
     "after": "inside",
     "classes": "(list-style-position:inside)",
     "html": "<ul class=\"sample\"><li>Carry a jacket for the evening walk.</li></ul>",
-    "css": "ul { padding-inline-start:24px; width:15ch; } li { border-inline-start:1px dotted #789; line-height:1.5; }",
+    "css": "ul { box-sizing:content-box; list-style-type:disc; padding-inline-start:24px; width:15ch; } li { border-inline-start:1px dotted #789; line-height:1.5; }",
     "related": [
       "list-style",
       "padding-inline-start"
@@ -303,7 +303,7 @@
     ],
     "tw": [
       "替清單選擇不同的編號表示法，起始數字仍由有序清單決定。",
-      "切到 upper-roman。第 4、5 項改為 IV 和 V，順序不變。",
+      "切到 upper-roman。Spring 和 Summer 的編號從 4、5 改為 IV 和 V，順序不變。",
       "可用的標記圖片會優先顯示。測試編號前，先將 list-style-image 設為 none。"
     ],
     "ja": [
@@ -313,7 +313,7 @@
     ],
     "cn": [
       "为列表选择不同的编号表示法，起始数字仍由有序列表决定。",
-      "切换到 upper-roman。第 4、5 项显示为 IV 和 V，顺序不变。",
+      "切换到 upper-roman。Spring 和 Summer 的编号从 4、5 变成 IV 和 V，顺序不变。",
       "可用的标记图片优先显示。测试编号前先将 list-style-image 设为 none。"
     ],
     "ko": [

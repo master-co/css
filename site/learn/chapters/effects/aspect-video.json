@@ -1,0 +1,116 @@
+[
+  {
+    "id": "reserve-frame",
+    "keys": [
+      "16 / 9",
+      "4 / 3",
+      "auto 16 / 9"
+    ],
+    "en": [
+      "Reserve a predictable rectangle",
+      "For a landscape player, multiply the available width by nine and divide by sixteen. A `160px` slot reserves `90px` of height. Put `(aspect-ratio:16/9)` on the wrapper when its width follows the column and its height is automatic.",
+      "Use the source’s proportions when a fixed landscape frame would leave too much space around older footage. At the same width this frame is `120px` tall.",
+      "On a video element, use the supplied ratio until the browser knows a natural one. If those ratios differ, nearby content can move as metadata arrives. A plain wrapper has no natural media ratio to switch to."
+    ],
+    "tw": [
+      "先預留播放器的範圍",
+      "橫式播放器的可用寬度乘以九再除以十六。寬 `160px` 就會保留 `90px` 高度。外框的寬度跟著欄位、高度自動計算時，將 `(aspect-ratio:16/9)` 放在外框。",
+      "若固定的寬螢幕外框讓舊影片周圍留下太多空白，就沿用片源的比例。這個比例在相同寬度下高 `120px`。",
+      "套用在影片元素上時，瀏覽器會先用指定比例，直到取得影片的自然比例。若兩者不同，取得中繼資料後周圍內容可能移動。一般外框沒有媒體的自然比例可以切換。"
+    ],
+    "cn": [
+      "先预留播放器的区域",
+      "横屏播放器的可用宽度乘以九再除以十六。宽 `160px` 就会预留 `90px` 高度。外框宽度跟随所在列、高度自动计算时，将 `(aspect-ratio:16/9)` 放在外框上。",
+      "若固定的宽屏外框让老影片周围留下太多空白，就沿用片源的比例。这个比例在相同宽度下高 `120px`。",
+      "应用在视频元素上时，浏览器会先用指定比例，直到获取视频的自然比例。若两者不同，获取元数据后周围内容可能移动。普通外框没有媒体的自然比例可以切换。"
+    ],
+    "ja": [
+      "プレーヤーの領域を先に確保する",
+      "横長のプレーヤーは使える幅に 9 を掛けて 16 で割ります。幅 `160px` なら高さ `90px` を確保します。列に合わせて幅が決まり、高さが自動のラッパーに `(aspect-ratio:16/9)` を付けます。",
+      "古い映像で横長の枠に余白が多く残る場合は素材の比率に合わせます。同じ幅でもこの枠の高さは `120px` です。",
+      "動画要素に指定すると、本来の比率が分かるまで指定した比率を使います。両者が異なるとメタデータの取得時に周りの内容が動くことがあります。通常のラッパーには切り替え先になるメディアの本来の比率がありません。"
+    ],
+    "ko": [
+      "재생 영역 미리 확보하기",
+      "가로형 플레이어는 사용 가능한 너비에 9를 곱해 16으로 나눕니다. 너비 `160px`이면 높이 `90px`을 확보합니다. 너비는 열을 따르고 높이는 자동인 바깥 요소에 `(aspect-ratio:16/9)`를 붙입니다.",
+      "고정된 와이드 화면에 오래된 영상을 넣었을 때 여백이 너무 많다면 원본의 비율을 씁니다. 같은 너비에서 이 프레임의 높이는 `120px`입니다.",
+      "비디오 요소에서는 브라우저가 원본 비율을 알기 전까지 지정한 비율을 사용합니다. 둘이 다르면 메타데이터가 도착할 때 주변 콘텐츠가 움직일 수 있습니다. 일반적인 바깥 요소에는 전환할 원본 미디어 비율이 없습니다."
+    ],
+    "th": [
+      "จองพื้นที่เครื่องเล่นไว้ล่วงหน้า",
+      "สำหรับเครื่องเล่นแนวนอน ให้นำความกว้างที่ใช้ได้คูณเก้าแล้วหารสิบหก ช่องกว้าง `160px` จะจองความสูง `90px` ใส่ `(aspect-ratio:16/9)` ที่ตัวครอบเมื่อความกว้างขึ้นกับคอลัมน์และความสูงคำนวณอัตโนมัติ",
+      "ใช้สัดส่วนของต้นฉบับเมื่อกรอบจอกว้างคงที่เหลือที่ว่างรอบวิดีโอเก่ามากเกินไป ที่ความกว้างเดียวกันกรอบนี้สูง `120px`",
+      "เมื่อตั้งที่องค์ประกอบวิดีโอ เบราว์เซอร์จะใช้สัดส่วนที่กำหนดก่อนรู้สัดส่วนจริง ถ้าสองค่านี้ต่างกัน เนื้อหารอบข้างอาจขยับเมื่อได้เมทาดาทา ตัวครอบทั่วไปไม่มีสัดส่วนตามธรรมชาติของสื่อให้สลับไปใช้"
+    ]
+  },
+  {
+    "id": "fit-source",
+    "en": [
+      "Fit the picture inside the reserved space",
+      "Size the video to the wrapper and choose how to handle mismatched footage. With `object-fit: contain`, a four-to-three source inside a `320px` by `180px` frame occupies `240px` by `180px`, leaving `40px` on each side. This keeps labels at the edge of a screen recording visible.",
+      "Choosing `cover` fills the frame by cropping part of the picture. For a lesson, review the opening and closing frames, any text at the bottom, and the narrowest preview. Replace the example filenames with your media and captions."
+    ],
+    "tw": [
+      "讓影片符合預留空間",
+      "讓影片尺寸貼合外框，再決定如何處理比例不同的片源。使用 `object-fit: contain`，四比三的片源放進 `320px` 乘 `180px` 的外框時，畫面會占 `240px` 乘 `180px`，兩側各留 `40px`。螢幕錄影邊緣的標籤也能保留。",
+      "選用 `cover` 會裁掉部分畫面來填滿外框。若是教學影片，請檢查開頭、結尾、底部文字和最窄的預覽。將範例檔名換成自己的影片與字幕檔。"
+    ],
+    "cn": [
+      "让视频适合预留的空间",
+      "让视频尺寸贴合外框，再决定如何处理比例不同的片源。使用 `object-fit: contain`，四比三的片源放入 `320px` 乘 `180px` 的外框时，画面会占 `240px` 乘 `180px`，两侧各留 `40px`。屏幕录制边缘的标签也能保留。",
+      "选用 `cover` 会裁掉部分画面来填满外框。若是教学视频，请检查开头、结尾、底部文字和最窄的预览。把示例文件名换成自己的视频和字幕文件。"
+    ],
+    "ja": [
+      "確保した領域に映像を収める",
+      "動画をラッパーの大きさに合わせ、比率が違う素材の扱いを決めます。`object-fit: contain` で 4 対 3 の映像を `320px` × `180px` の枠に収めると、映像は `240px` × `180px` になり、両側に `40px` ずつ余ります。画面収録の端にあるラベルまで見えます。",
+      "`cover` は映像の一部を切って枠を埋めます。教材なら冒頭と末尾の映像、下部の文字、最も狭いプレビューを確認します。例のファイル名は自分の動画と字幕のものに置き換えます。"
+    ],
+    "ko": [
+      "확보한 영역에 영상 맞추기",
+      "비디오 크기를 바깥 요소에 맞추고 원본 비율이 다를 때의 처리 방법을 정합니다. `object-fit: contain`을 쓰면 `320px` × `180px` 프레임 안에서 4 대 3 영상은 `240px` × `180px`을 차지해 양쪽에 `40px`씩 남습니다. 화면 녹화의 가장자리 레이블까지 보입니다.",
+      "`cover`는 영상 일부를 잘라 프레임을 채웁니다. 강의 영상이라면 시작과 끝 장면, 하단 글씨, 가장 좁은 미리보기를 확인합니다. 예제의 파일명은 실제 미디어와 자막 파일명으로 바꾸세요."
+    ],
+    "th": [
+      "จัดภาพให้พอดีกับพื้นที่ที่จองไว้",
+      "ปรับวิดีโอให้มีขนาดเท่าตัวครอบแล้วเลือกวิธีจัดการภาพที่มีสัดส่วนต่างกัน เมื่อใช้ `object-fit: contain` วิดีโอสี่ต่อสามในกรอบ `320px` คูณ `180px` จะใช้พื้นที่ `240px` คูณ `180px` เหลือข้างละ `40px` ทำให้ยังเห็นป้ายตรงขอบของวิดีโอบันทึกหน้าจอ",
+      "เลือก `cover` เพื่อเติมกรอบด้วยการตัดภาพบางส่วน ถ้าเป็นบทเรียน ให้ตรวจภาพต้นเรื่องและท้ายเรื่อง ข้อความด้านล่าง และตัวอย่างที่แคบที่สุด เปลี่ยนชื่อไฟล์ตัวอย่างเป็นไฟล์สื่อและคำบรรยายของคุณ"
+    ],
+    "css": ".player {\n  width: min(100%, 48rem);\n  aspect-ratio: 16 / 9;\n  background: #101722;\n}\n.player video {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: contain;\n}",
+    "html": "<div class=\"player\" lang=\"en\">\n  <video controls playsinline preload=\"none\" aria-label=\"Grid lesson\">\n    <source src=\"lesson.mp4\" type=\"video/mp4\">\n    <track kind=\"captions\" src=\"lesson.vtt\" srclang=\"en\" label=\"English\">\n  </video>\n</div>",
+    "source": "https://drafts.csswg.org/css-images-3/#the-object-fit"
+  },
+  {
+    "id": "layout-check",
+    "en": [
+      "Check the frame before playback",
+      "Load the page with media requests delayed. Inspect the wrapper before and after metadata arrives. If the wrapper grows, look for a minimum height on the player, extra controls in normal flow, or a layout rule that stretches the slot. Place the transcript and description outside the ratio box.",
+      "The sample triangle illustrates alignment. For playback, keep the browser’s controls or provide accessible controls with clear names. Test keyboard access to play, captions and full screen at small sizes. Verify that a poster image with another ratio does not hide the controls."
+    ],
+    "tw": [
+      "播放前檢查外框",
+      "延後媒體請求再載入網頁，檢查中繼資料抵達前後的外框。若外框變高，請找出播放器是否有最小高度、一般排版流程中是否加入其他控制項，或版面規則是否把區域拉伸。將逐字稿和說明放在指定寬高比的外框之外。",
+      "範例的三角形只用來展示對齊。實際播放時，保留瀏覽器的控制項，或提供名稱明確的無障礙控制項。在小尺寸下用鍵盤測試播放、字幕和全螢幕操作。確認不同比例的封面圖不會遮住控制項。"
+    ],
+    "cn": [
+      "播放前检查外框",
+      "延迟媒体请求再加载网页，检查元数据到达前后的外框。若外框变高，检查播放器是否有最小高度、正常文档流中是否加入其他控件，或布局规则是否把区域拉伸。将文字稿和说明放在指定宽高比的外框之外。",
+      "示例的三角形只用于展示对齐。实际播放时，保留浏览器的控件，或提供名称明确的无障碍控件。在小尺寸下用键盘测试播放、字幕和全屏操作。确认不同比例的封面图不会挡住控件。"
+    ],
+    "ja": [
+      "再生前に枠を確認する",
+      "メディアのリクエストを遅らせてページを開きます。メタデータが届く前後で枠を調べます。高くなる場合、プレーヤーの最小高さ、通常フローに加わった操作部品、領域を引き伸ばすレイアウトの指定を確認します。書き起こしと説明は比率を指定した枠の外に置きます。",
+      "例の三角形は位置合わせを示すものです。実際の再生にはブラウザーの操作部品を残すか、名前が明確でアクセシブルな操作部品を用意します。小さいサイズで再生、字幕、全画面表示をキーボードから操作し、比率の違うポスター画像が操作部品を隠さないか確かめます。"
+    ],
+    "ko": [
+      "재생 전에 프레임 확인하기",
+      "미디어 요청을 지연시킨 상태로 페이지를 엽니다. 메타데이터 도착 전후에 바깥 요소를 확인합니다. 높이가 늘어나면 플레이어의 최소 높이, 일반 흐름에 추가한 컨트롤, 영역을 늘리는 레이아웃 규칙을 살펴보세요. 대본과 설명은 비율 상자 바깥에 둡니다.",
+      "예제의 삼각형은 정렬을 보여 줍니다. 실제 재생에는 브라우저 컨트롤을 유지하거나 이름이 분명하고 접근 가능한 컨트롤을 제공합니다. 작은 크기에서 키보드로 재생, 자막, 전체 화면을 조작하고 비율이 다른 포스터 이미지가 컨트롤을 가리지 않는지 확인합니다."
+    ],
+    "th": [
+      "ตรวจกรอบก่อนเล่น",
+      "เปิดหน้าโดยหน่วงคำขอสื่อ ตรวจตัวครอบก่อนและหลังเมทาดาทามาถึง หากตัวครอบสูงขึ้น ให้ดูความสูงต่ำสุดของเครื่องเล่น ตัวควบคุมที่เพิ่มในลำดับการไหลปกติ หรือกฎเลย์เอาต์ที่ยืดช่อง วางบทถอดเสียงและคำอธิบายไว้นอกกล่องที่กำหนดสัดส่วน",
+      "รูปสามเหลี่ยมในตัวอย่างใช้แสดงการจัดแนว เมื่อต้องเล่นจริงให้เก็บตัวควบคุมของเบราว์เซอร์หรือทำตัวควบคุมที่เข้าถึงได้พร้อมชื่อชัดเจน ทดสอบแป้นพิมพ์สำหรับเล่น เปิดคำบรรยาย และเต็มจอที่ขนาดเล็ก ตรวจว่าภาพปกสัดส่วนอื่นไม่บังตัวควบคุม"
+    ],
+    "source": "https://html.spec.whatwg.org/multipage/media.html#the-video-element"
+  }
+]

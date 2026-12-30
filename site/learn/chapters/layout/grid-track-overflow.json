@@ -1,0 +1,105 @@
+[
+  {
+    "id": "measure-both-boxes",
+    "en": [
+      "Find the extra 60 pixels",
+      "The grid is `144px` wide. The badge needs `44px` and the gap uses `8px`, leaving a budget of `92px` for the first column. Inspect the grid before changing it. The first track actually measures `152px`, so the last edge sits `204px` from the start. The grid overflows by `60px`.",
+      "Why does an ellipsis already appear? The text is clipped inside the inner label. Its parent, `article`, is the grid item. The parent can still contribute the label’s preferred width to the automatic minimum of the flexible track."
+    ],
+    "tw": [
+      "找出多出來的 60 像素",
+      "網格寬 `144px`，徽章需要 `44px`，間距占 `8px`，第一欄可用的寬度只剩 `92px`。先檢查未修改的網格。第一條軌道實際寬度為 `152px`，所以尾端離起點 `204px`，超出網格 `60px`。",
+      "為何已經出現省略號？文字是在內層標籤裡被裁掉的。它的父元素 `article` 才是網格項目，仍可能將標籤的偏好寬度計入彈性軌道的自動最小尺寸。"
+    ],
+    "cn": [
+      "找出多出来的 60 像素",
+      "网格宽 `144px`，徽标需要 `44px`，间隙占 `8px`，第一列可用的宽度只剩 `92px`。先检查未修改的网格。第一条轨道实际宽度为 `152px`，所以末端离起点 `204px`，超出网格 `60px`。",
+      "为什么已经出现了省略号？文字是在内层标签中被裁掉的。它的父元素 `article` 才是网格项目，仍可能将标签的首选宽度计入弹性轨道的自动最小尺寸。"
+    ],
+    "ja": [
+      "余分な 60 ピクセルの出どころを探す",
+      "グリッドの幅は `144px` で、バッジに `44px`、溝に `8px` 使うと最初の列に使える幅は `92px` です。変更前のグリッドを調べると、最初のトラックの実際の幅は `152px` あります。末端は始点から `204px` の位置にあり、`60px` はみ出しています。",
+      "すでに省略記号が見えるのはなぜでしょうか。文字が切り取られているのは内側のラベルです。グリッドアイテムに当たる親の `article` を介して、ラベルの推奨幅が伸縮するトラックの自動最小サイズに影響することがあります。"
+    ],
+    "ko": [
+      "60픽셀이 넘치는 이유 찾기",
+      "그리드 너비는 `144px`입니다. 배지에 `44px`, 간격에 `8px`을 쓰면 첫 번째 열에 쓸 너비는 `92px`입니다. 변경 전 그리드를 검사하면 첫 트랙의 실제 너비는 `152px`이고 끝점은 시작점에서 `204px` 떨어져 있습니다. 그리드를 `60px` 벗어납니다.",
+      "왜 이미 말줄임표가 보일까요? 텍스트는 안쪽 레이블에서 잘립니다. 부모인 `article`이 그리드 항목이고, 이 항목을 통해 레이블의 선호 너비가 유연한 트랙의 자동 최소 크기에 반영될 수 있습니다."
+    ],
+    "th": [
+      "หาที่มาของ 60 พิกเซลส่วนเกิน",
+      "กริดกว้าง `144px` ป้ายสถานะใช้ `44px` ช่องคั่นใช้ `8px` จึงเหลือให้คอลัมน์แรก `92px` ตรวจกริดก่อนแก้ไข แทร็กแรกกว้างจริง `152px` ขอบสุดท้ายจึงอยู่ห่างจากจุดเริ่ม `204px` ล้นกริดไป `60px`",
+      "ทำไมจึงเห็นจุดไข่ปลาอยู่แล้ว ข้อความถูกตัดภายในป้ายข้อความชั้นใน ส่วนรายการกริดคือองค์ประกอบแม่ `article` ซึ่งยังอาจนำความกว้างที่ป้ายต้องการมาคิดขนาดขั้นต่ำอัตโนมัติของแทร็กยืดหยุ่นได้"
+    ]
+  },
+  {
+    "id": "item-or-track",
+    "en": [
+      "Release one item or the whole column",
+      "If every cell in this column can shrink, use `minmax(0, 1fr)` on the container. The track has an explicit zero minimum, so even a long identifier in a later row will not make this column wider.",
+      "If just one cell is exceptional, keep `1fr` and give that grid item `min-inline-size: 0`. In Master CSS, try `min-size-x(0)` on `article` in the original `1fr` example. The second column fits again. Other rows can still impose a minimum on the shared first column."
+    ],
+    "tw": [
+      "放寬單一項目或整欄的限制",
+      "如果這一欄的每個儲存格都能縮小，請在容器上使用 `minmax(0, 1fr)`。軌道的最小尺寸明確為零，往後幾列即使有很長的識別碼也不會撐寬這一欄。",
+      "如果只有一格是例外，就保留 `1fr`，在該網格項目設定 `min-inline-size: 0`。使用 Master CSS 時，回到原本的 `1fr` 範例，在 `article` 上試用 `min-size-x(0)`，第二欄也能放回網格內。其餘各列仍能限制共用第一欄的最小寬度。"
+    ],
+    "cn": [
+      "放宽单个项目或整列的限制",
+      "如果这一列的每个单元格都能缩小，请在容器上使用 `minmax(0, 1fr)`。轨道的最小尺寸明确为零，后面几行即使有很长的标识符也不会撑宽这一列。",
+      "如果只有一格例外，就保留 `1fr`，在该网格项目上设置 `min-inline-size: 0`。使用 Master CSS 时，回到原来的 `1fr` 示例，在 `article` 上试用 `min-size-x(0)`，第二列也能放回网格内。其余各行仍能限制共享首列的最小宽度。"
+    ],
+    "ja": [
+      "1 つのアイテムか列全体か",
+      "列内のどのセルも縮んでよい場合は、コンテナーに `minmax(0, 1fr)` を使います。トラックの最小値を明示的にゼロとしたため、後続の行に長い識別子があっても列は広がりません。",
+      "特定のセルだけが例外なら、`1fr` を維持し、該当するグリッドアイテムに `min-inline-size: 0` を指定します。Master CSS では元の `1fr` の例で `article` に `min-size-x(0)` を付けてみます。これでも 2 列目まで収まります。他の行の内容は、共有する 1 列目の最小幅に引き続き影響できます。"
+    ],
+    "ko": [
+      "한 항목만 풀지 열 전체를 풀지 결정하기",
+      "이 열의 모든 셀이 줄어들어도 된다면 컨테이너에 `minmax(0, 1fr)`을 사용합니다. 트랙의 최솟값을 명시적으로 0으로 지정하므로 이후 행의 긴 식별자도 이 열을 넓히지 않습니다.",
+      "특정 셀만 예외라면 `1fr`을 유지하고 해당 그리드 항목에 `min-inline-size: 0`을 지정합니다. Master CSS에서는 원래 `1fr` 예제의 `article`에 `min-size-x(0)`을 붙여 보세요. 이렇게 해도 두 번째 열이 다시 들어갑니다. 다른 행은 여전히 공유하는 첫 열의 최소 너비를 제한할 수 있습니다."
+    ],
+    "th": [
+      "คลายข้อจำกัดทีละรายการหรือทั้งคอลัมน์",
+      "หากทุกเซลล์ในคอลัมน์นี้หดได้ ให้ใช้ `minmax(0, 1fr)` ที่คอนเทนเนอร์ แทร็กมีค่าต่ำสุดเป็นศูนย์โดยตรง รหัสยาวในแถวถัดไปจึงไม่ทำให้คอลัมน์นี้กว้างขึ้น",
+      "ถ้ามีข้อยกเว้นเพียงเซลล์เดียว ให้คง `1fr` แล้วกำหนด `min-inline-size: 0` ที่รายการกริดนั้น ใน Master CSS ลองกลับไปใช้ตัวอย่าง `1fr` เดิมแล้วใส่ `min-size-x(0)` ที่ `article` คอลัมน์ที่สองจะกลับมาอยู่ในกริดได้เช่นกัน แถวอื่นยังมีผลต่อความกว้างขั้นต่ำของคอลัมน์แรกที่ใช้ร่วมกันได้"
+    ],
+    "css": ".sample {\n  display: grid;\n  grid-template-columns: 1fr 44px;\n  gap: 8px;\n}\n.sample > article {\n  min-inline-size: 0;\n}",
+    "classes": "min-size-x(0)",
+    "source": "https://www.w3.org/TR/css-grid-2/#min-size-auto"
+  },
+  {
+    "id": "recover-full-label",
+    "en": [
+      "Check what is still hidden",
+      "After either change, compare `scrollWidth` and `clientWidth` on the grid and then on the label. The grid should fit. The label can still have a larger scroll width, which is expected for single-line truncation. The example’s `max-width: 100%` keeps the label box within the column.",
+      "If users must distinguish two IDs that differ only in the last digits, let the label wrap with `white-space: normal` and `overflow-wrap: anywhere`. For a compact row, offer a keyboard- and touch-accessible way to open or copy the full value."
+    ],
+    "tw": [
+      "確認還有多少文字沒顯示",
+      "採用任一做法後，先在網格上比較 `scrollWidth` 與 `clientWidth`，再檢查標籤。網格應該能放得下。標籤的捲動寬度仍可能較大，這符合單行截斷的預期。範例中的 `max-width: 100%` 讓標籤的盒子留在欄內。",
+      "若使用者必須辨識只有末幾碼不同的兩個編號，可用 `white-space: normal` 和 `overflow-wrap: anywhere` 讓標籤換行。如果每列必須保持精簡，請提供能以鍵盤和觸控操作的方式來開啟或複製完整值。"
+    ],
+    "cn": [
+      "确认还有多少文字没显示",
+      "采用任一做法后，先在网格上比较 `scrollWidth` 和 `clientWidth`，再检查标签。网格应该能放得下。标签的滚动宽度仍可能较大，这符合单行截断的预期。示例中的 `max-width: 100%` 让标签的盒子留在列内。",
+      "若用户必须区分只有末几位不同的两个编号，可用 `white-space: normal` 和 `overflow-wrap: anywhere` 让标签换行。如果每行必须保持紧凑，请提供能用键盘和触控操作的方式来打开或复制完整值。"
+    ],
+    "ja": [
+      "隠れたままの文字を確認する",
+      "どちらの変更でも、まずグリッド、次にラベルで `scrollWidth` と `clientWidth` を比べます。グリッドは収まるはずです。ラベルは 1 行で省略しているため、スクロール幅が大きいままでも問題ありません。例の `max-width: 100%` でラベルのボックスは列内に収まります。",
+      "末尾だけが異なる 2 つの番号を区別する必要があれば、`white-space: normal` と `overflow-wrap: anywhere` で折り返せるようにします。行をコンパクトに保つなら、キーボードやタッチで値全体を表示またはコピーできるようにします。"
+    ],
+    "ko": [
+      "아직 숨겨진 텍스트 확인하기",
+      "어느 쪽을 적용해도 먼저 그리드에서 `scrollWidth`와 `clientWidth`를 비교한 뒤 레이블도 확인하세요. 그리드는 너비 안에 들어갑니다. 레이블의 스크롤 너비는 더 클 수 있습니다. 한 줄로 자를 때는 자연스러운 결과입니다. 예제의 `max-width: 100%` 덕분에 레이블 상자는 열 안에 머뭅니다.",
+      "끝 몇 자리만 다른 두 번호를 구분해야 한다면 `white-space: normal`과 `overflow-wrap: anywhere`로 레이블을 줄바꿈하세요. 행의 높이를 낮게 유지해야 한다면 키보드와 터치로 전체 값을 열거나 복사할 수 있게 하세요."
+    ],
+    "th": [
+      "ตรวจข้อความที่ยังถูกซ่อน",
+      "หลังใช้วิธีใดวิธีหนึ่ง ให้เทียบ `scrollWidth` กับ `clientWidth` ที่กริดแล้วตรวจที่ป้ายข้อความ กริดควรพอดี ส่วนความกว้างที่เลื่อนได้ของป้ายอาจยังมากกว่า ซึ่งเป็นเรื่องปกติเมื่อตัดข้อความให้เหลือบรรทัดเดียว `max-width: 100%` ในตัวอย่างช่วยให้กล่องป้ายอยู่ในคอลัมน์",
+      "หากผู้ใช้ต้องแยกรหัสสองตัวที่ต่างกันเพียงเลขท้าย ให้ข้อความตัดบรรทัดด้วย `white-space: normal` และ `overflow-wrap: anywhere` หากต้องการแถวที่กะทัดรัด ให้มีวิธีเปิดดูหรือคัดลอกค่าเต็มโดยใช้แป้นพิมพ์และการสัมผัส"
+    ],
+    "css": ".sample > article > div {\n  white-space: normal;\n  overflow-wrap: anywhere;\n}"
+  }
+]

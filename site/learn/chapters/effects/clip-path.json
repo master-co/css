@@ -1,0 +1,397 @@
+[
+  {
+    "id": "space-beside-the-disc",
+    "en": [
+      "Where the extra space beside B comes from",
+      "The gradient fills a 140px by 88px rectangle. The flex row leaves an 8px gap before B. Measured from the left of the rectangle, the next item therefore begins at 148px.",
+      "The clip centers a circle at 70px across and 44px down. A radius of 40px puts its rightmost point at 110px. You now see a 38px space before B. The flex gap still accounts for only 8px. The remaining 30px belongs to the invisible part of the first item.",
+      "Toggle the clip while inspecting the flex overlay in developer tools. If you want the items to move closer, change the first item’s width as well. A smaller circle on its own makes the apparent gap larger."
+    ],
+    "tw": [
+      "B 旁邊多出來的空白從哪裡來",
+      "漸層填滿 140px × 88px 的矩形。Flex 這一列在 B 前面留了 8px 間隙，因此從矩形左緣算起，下一個項目從 148px 處開始。",
+      "裁切圓心在向右 70px、向下 44px 處。半徑為 40px，最右端就落在 110px 處。現在 B 前方看起來有 38px 的空白。其中 Flex 間隙仍只有 8px，另外 30px 是第一個項目看不見的部分。",
+      "在開發者工具打開 Flex 輔助線，切換裁切效果。若希望兩個項目靠近，也要改第一個項目的寬度。單獨縮小圓形，視覺上的間隙反而會更大。"
+    ],
+    "cn": [
+      "B 旁边多出来的空白从哪里来",
+      "渐变填满 140px × 88px 的矩形。Flex 这一行在 B 前面留了 8px 间隙，因此从矩形左边缘算起，下一个项目从 148px 处开始。",
+      "裁剪圆心在向右 70px、向下 44px 处。半径为 40px，最右端就落在 110px 处。现在 B 前方看起来有 38px 的空白。其中 Flex 间隙仍只有 8px，另外 30px 是第一个项目看不见的部分。",
+      "在开发者工具中打开 Flex 辅助线，切换裁剪效果。如果希望两个项目靠近，也要改第一个项目的宽度。单独缩小圆形，视觉上的间隙反而会更大。"
+    ],
+    "ja": [
+      "B の前の余白が増える理由",
+      "グラデーションが 140px × 88px の長方形を埋めています。フレックス行で B の前に 8px の間隔を空けているので、次のアイテムは長方形の左から 148px の位置で始まります。",
+      "切り抜く円の中心は右に 70px、下に 44px の位置です。半径が 40px なので右端は 110px です。B の前の空きは 38px に見えます。フレックスの間隔はそのうち 8px のままで、残りの 30px は最初のアイテムの見えない部分です。",
+      "開発者ツールでフレックスのオーバーレイを表示しながら切り抜きを切り替えます。アイテムを近づけたければ、最初のアイテムの幅も変えます。円だけを小さくすると見た目の間隔は広くなります。"
+    ],
+    "ko": [
+      "B 옆의 빈 공간이 늘어나는 이유",
+      "그라데이션이 140px × 88px 직사각형을 채웁니다. 플렉스 행이 B 앞에 8px 간격을 두므로 직사각형 왼쪽에서 재면 다음 항목이 148px에서 시작합니다.",
+      "원을 자르는 중심은 오른쪽으로 70px, 아래로 44px인 지점입니다. 반지름이 40px이므로 오른쪽 끝은 110px입니다. 이제 B 앞에는 38px이 빈 것처럼 보입니다. 그중 플렉스 간격은 여전히 8px입니다. 나머지 30px은 첫 항목의 보이지 않는 부분입니다.",
+      "개발자 도구에서 플렉스 오버레이를 켜고 자르기를 전환하세요. 두 항목을 더 가깝게 하려면 첫 항목의 너비도 바꿔야 합니다. 원만 작게 하면 보이는 간격은 더 커집니다."
+    ],
+    "th": [
+      "ช่องว่างที่เพิ่มข้าง B มาจากไหน",
+      "การไล่สีเต็มสี่เหลี่ยมขนาด 140px × 88px แถวเฟล็กซ์เว้นช่องว่าง 8px ก่อน B เมื่อวัดจากขอบซ้ายของสี่เหลี่ยม รายการถัดไปจึงเริ่มที่ 148px",
+      "วงกลมที่ตัดมีจุดศูนย์กลางไปทางขวา 70px และลงมา 44px รัศมี 40px ทำให้จุดขวาสุดอยู่ที่ 110px ตอนนี้จึงเห็นช่องว่างก่อน B 38px ช่องว่างเฟล็กซ์ยังมีเพียง 8px อีก 30px เป็นส่วนที่มองไม่เห็นของรายการแรก",
+      "เปิดเส้นแสดงโครงเฟล็กซ์ในเครื่องมือสำหรับนักพัฒนาแล้วสลับการตัด หากต้องการให้สองรายการชิดกันขึ้น ให้ปรับความกว้างของรายการแรกด้วย การลดขนาดวงกลมอย่างเดียวจะทำให้ช่องว่างที่เห็นกว้างขึ้น"
+    ],
+    "source": "https://drafts.csswg.org/css-masking-1/#clipping-paths"
+  },
+  {
+    "id": "select-a-shape",
+    "keys": [
+      "none",
+      "circle(40px)",
+      "inset(10%)",
+      "ellipse(45% 30%)",
+      "polygon(0 0, 100% 50%, 0 100%)",
+      "content-box"
+    ],
+    "en": [
+      "Choose the boundary",
+      "Remove this clipping path. An ancestor’s clipping or overflow settings can still limit what shows outside the box.",
+      "Use a fixed radius for a small opening in a larger image. Add `at 35% 50%` inside the function to put the center closer to the left edge.",
+      "Cut in from each side. The top and bottom offsets are 8.8px each, while the left and right offsets are 14px each. This leaves 112px by 70.4px in the center.",
+      "Set the horizontal radius to 45% of the width and the vertical radius to 30% of the height. In the example these are 63px and 26.4px.",
+      "Join a list of coordinate pairs with straight lines. Three points give a triangle. More points can create an angled banner or a notched ticket.",
+      "Use the edges of the content box itself. With padding, this cuts away the padding and border, including any visible paint in those regions."
+    ],
+    "tw": [
+      "選擇邊界",
+      "移除此裁切路徑。祖先元素的裁切或溢位設定仍可能限制盒子外能顯示的內容。",
+      "在大圖上用固定半徑開個小窗。要讓圓心靠左，在函式內加入 `at 35% 50%`。",
+      "從四邊向內裁切。上下各縮進 8.8px，左右各縮進 14px，中央留下 112px × 70.4px。",
+      "水平半徑設為寬度的 45%，垂直半徑設為高度的 30%。在範例中分別為 63px 和 26.4px。",
+      "用直線連接一串座標對。三個點形成三角形，更多點能做出斜切橫幅或帶缺口的票券。",
+      "直接使用內容盒的邊緣。有內距時，會裁掉內距與邊框，連同這些區域裡可見的圖案。"
+    ],
+    "cn": [
+      "选择边界",
+      "移除这条裁剪路径。祖先元素的裁剪或溢出设置仍可能限制盒子外能显示的内容。",
+      "在大图上用固定半径开个小窗。要让圆心靠左，在函数内加入 `at 35% 50%`。",
+      "从四边向内裁剪。上下各缩进 8.8px，左右各缩进 14px，中央留下 112px × 70.4px。",
+      "水平半径设为宽度的 45%，垂直半径设为高度的 30%。在示例中分别为 63px 和 26.4px。",
+      "用直线连接一串坐标对。三个点形成三角形，更多点能做出斜切横幅或带缺口的票券。",
+      "直接使用内容盒的边缘。有内边距时，会裁掉内边距和边框，连同这些区域里可见的图案。"
+    ],
+    "ja": [
+      "境界を選ぶ",
+      "この切り抜きパスを外します。ボックスの外に表示できる範囲は、祖先の切り抜きやオーバーフローの設定で制限される場合があります。",
+      "大きな画像に半径が固定された小さな窓を開けます。中心を左に寄せるには関数内に `at 35% 50%` を加えます。",
+      "各辺から内側に切り込みます。上下は各 8.8px、左右は各 14px なので、中央に 112px × 70.4px が残ります。",
+      "横の半径は幅の 45%、縦の半径は高さの 30% です。例では 63px と 26.4px になります。",
+      "座標の組を順に直線で結びます。3 点で三角形ができます。点を増やすと斜めのバナーや切り欠きのあるチケットを作れます。",
+      "コンテンツボックスの辺をそのまま使います。パディングがあれば、ボーダーも含めてその領域の描画を切り落とします。"
+    ],
+    "ko": [
+      "경계 선택하기",
+      "이 클리핑 경로를 제거합니다. 조상의 클리핑이나 넘침 설정은 여전히 상자 밖에 보이는 범위를 제한할 수 있습니다.",
+      "큰 이미지에 반지름이 고정된 작은 창을 냅니다. 중심을 왼쪽에 가깝게 하려면 함수 안에 `at 35% 50%`를 추가합니다.",
+      "각 변에서 안쪽으로 잘라 냅니다. 위아래에서 각각 8.8px, 좌우에서 각각 14px을 잘라 내면 가운데에 112px × 70.4px이 남습니다.",
+      "가로 반지름은 너비의 45%, 세로 반지름은 높이의 30%입니다. 예제에서는 각각 63px과 26.4px입니다.",
+      "좌표 쌍을 직선으로 연결합니다. 세 점으로 삼각형을 만듭니다. 점을 늘리면 사선 배너나 홈이 파인 티켓을 만들 수 있습니다.",
+      "콘텐츠 상자의 가장자리를 그대로 사용합니다. 안쪽 여백이 있으면 그 영역과 테두리에 그려진 부분까지 잘라 냅니다."
+    ],
+    "th": [
+      "เลือกขอบเขต",
+      "นำเส้นทางตัดนี้ออก การตัดหรือการตั้งค่าเนื้อหาล้นขององค์ประกอบบรรพบุรุษยังจำกัดสิ่งที่แสดงนอกกล่องได้",
+      "ใช้รัศมีคงที่เปิดช่องเล็กในภาพใหญ่ เพิ่ม `at 35% 50%` ภายในฟังก์ชันเพื่อเลื่อนจุดศูนย์กลางไปใกล้ขอบซ้าย",
+      "ตัดเข้ามาจากแต่ละด้าน ด้านบนและล่างข้างละ 8.8px ซ้ายและขวาข้างละ 14px เหลือพื้นที่ตรงกลาง 112px × 70.4px",
+      "กำหนดรัศมีแนวนอนเป็น 45% ของความกว้าง และแนวตั้งเป็น 30% ของความสูง ในตัวอย่างเท่ากับ 63px และ 26.4px",
+      "เชื่อมคู่พิกัดตามลำดับด้วยเส้นตรง สามจุดสร้างสามเหลี่ยม เพิ่มจุดเพื่อทำแบนเนอร์ขอบเฉียงหรือตั๋วที่มีรอยเว้า",
+      "ใช้ขอบของกล่องเนื้อหาโดยตรง เมื่อมีระยะขอบใน ทั้งระยะขอบในและเส้นขอบจะถูกตัดออก รวมถึงสิ่งที่วาดในบริเวณนั้น"
+    ],
+    "source": "https://drafts.csswg.org/css-masking-1/#the-clip-path"
+  },
+  {
+    "id": "percentage-radius",
+    "en": [
+      "Why a 50% circle can lose its top and bottom",
+      "For an HTML box, a basic clipping shape normally uses the border box as its reference. A circle’s percentage radius uses a single measurement derived from both dimensions. Square the width and height, average those squares and take the square root.",
+      "The 140px by 88px rectangle gives a reference length of about 117px. Half of that is 58.5px. But the center is only 44px from the top and bottom. The circle extends beyond the painted rectangle there, so its visible area can have flat edges.",
+      "Choose `circle(closest-side)` for the largest centered circle that fits. In this case its radius is 44px. For a disc as wide as the box, keep `width: 140px`, replace the fixed height with `height: auto`, and set `aspect-ratio: 1`. On the resulting square, `circle(50%)` has a 70px radius."
+    ],
+    "tw": [
+      "為何 50% 的圓上下會被削平",
+      "在 HTML 盒子上，基本裁切形狀通常以邊框盒為參照。圓形半徑的百分比使用一個同時考慮寬與高的長度。將寬高分別平方，取兩者的平均值，再開平方根。",
+      "140px × 88px 的矩形算出約 117px 的參照長度，一半是 58.5px。可是圓心距上下邊緣只有 44px。圓形在這裡超出畫有圖案的矩形，所以可見區域可能出現平邊。",
+      "要放進最大的置中圓形，可以用 `circle(closest-side)`。在這裡半徑是 44px。若希望圓形直徑和盒子一樣寬，保留 `width: 140px`，將固定高度改為 `height: auto`，再設定 `aspect-ratio: 1`。這時盒子是正方形，`circle(50%)` 的半徑就是 70px。"
+    ],
+    "cn": [
+      "为什么 50% 的圆上下会被削平",
+      "在 HTML 盒子上，基本裁剪形状通常以边框盒为参照。圆形半径的百分比使用一个同时考虑宽和高的长度。将宽高分别平方，取两者的平均值，再开平方根。",
+      "140px × 88px 的矩形算出约 117px 的参照长度，一半是 58.5px。可是圆心距上下边缘只有 44px。圆形在这里超出绘有图案的矩形，所以可见区域可能出现平边。",
+      "要放进最大的居中圆形，可以用 `circle(closest-side)`。在这里半径是 44px。如果希望圆的直径和盒子一样宽，保留 `width: 140px`，把固定高度改成 `height: auto`，再设置 `aspect-ratio: 1`。此时盒子是正方形，`circle(50%)` 的半径就是 70px。"
+    ],
+    "ja": [
+      "50% の円で上下が平らになる理由",
+      "HTML のボックスでは基本的な切り抜き形状の基準は通常ボーダーボックスです。円の半径をパーセントで示すと、縦横両方から求めた一つの長さが基準になります。幅と高さをそれぞれ二乗し、平均して平方根を取ります。",
+      "140px × 88px の長方形では基準の長さが約 117px、半分は 58.5px です。しかし中心から上下の辺までは 44px しかありません。円は上下で描画された長方形の外まで広がるため、見える形の端が平らになることがあります。",
+      "中央に収まる最大の円なら `circle(closest-side)` を選びます。ここでは半径 44px です。円の直径をボックスの幅に合わせるなら、`width: 140px` はそのままに、固定の高さを `height: auto` に変えて `aspect-ratio: 1` を指定します。ボックスが正方形になり、`circle(50%)` の半径は 70px になります。"
+    ],
+    "ko": [
+      "50% 원의 위아래가 평평해지는 이유",
+      "HTML 상자에서 기본 클리핑 모양의 기준은 보통 테두리 상자입니다. 원의 백분율 반지름에는 가로와 세로에서 함께 구한 길이 하나를 씁니다. 너비와 높이를 각각 제곱하고 평균한 뒤 제곱근을 구합니다.",
+      "140px × 88px 직사각형의 기준 길이는 약 117px이고 절반은 58.5px입니다. 하지만 중심에서 위아래 변까지는 44px밖에 되지 않습니다. 원이 그려진 직사각형 밖으로 뻗어서 보이는 모양의 위아래가 평평할 수 있습니다.",
+      "가운데에 들어가는 가장 큰 원은 `circle(closest-side)`로 만듭니다. 여기서는 반지름이 44px입니다. 원의 지름을 상자 너비에 맞추려면 `width: 140px`은 그대로 두고 고정 높이를 `height: auto`로 바꾼 뒤 `aspect-ratio: 1`을 지정합니다. 상자가 정사각형이 되어 `circle(50%)`의 반지름은 70px이 됩니다."
+    ],
+    "th": [
+      "ทำไมวงกลม 50% จึงแบนด้านบนและล่างได้",
+      "ในกล่อง HTML รูปทรงพื้นฐานสำหรับตัดมักใช้กล่องขอบเป็นกล่องอ้างอิง รัศมีวงกลมแบบเปอร์เซ็นต์อิงความยาวค่าเดียวที่คำนวณจากทั้งสองมิติ นำความกว้างและความสูงมายกกำลังสองแยกกัน หาค่าเฉลี่ย แล้วถอดรากที่สอง",
+      "สี่เหลี่ยม 140px × 88px ได้ความยาวอ้างอิงประมาณ 117px ครึ่งหนึ่งคือ 58.5px แต่จุดศูนย์กลางห่างจากขอบบนและล่างเพียง 44px วงกลมยื่นออกนอกสี่เหลี่ยมที่วาด จึงอาจเห็นขอบบนและล่างแบน",
+      "ใช้ `circle(closest-side)` เพื่อให้ได้วงกลมใหญ่ที่สุดที่อยู่ตรงกลางและพอดี ในกรณีนี้รัศมี 44px หากต้องการให้เส้นผ่านศูนย์กลางวงกลมเท่ากับความกว้างของกล่อง ให้คง `width: 140px` ไว้ เปลี่ยนความสูงคงที่เป็น `height: auto` แล้วกำหนด `aspect-ratio: 1` เมื่อกล่องเป็นสี่เหลี่ยมจัตุรัส `circle(50%)` จะมีรัศมี 70px"
+    ],
+    "source": "https://drafts.csswg.org/css-shapes/#terminology"
+  },
+  {
+    "id": "move-the-window",
+    "en": [
+      "Move the opening or move the picture",
+      "To place the circle over a subject near the left side, change the center to `35% 50%`. In this example that gives a center at 49px across and 44px down. The leftmost point is still inside the image, 9px from its left edge.",
+      "In Master CSS, replace the original class with `(clip-path:circle(40px_at_35%_50%))` on the artwork. The underscores keep the entire shape inside a single class. If the box becomes narrower than about 115px, check the left edge again. The percentage center moves with the width while the 40px radius stays fixed.",
+      "For a portrait in a centered avatar, keep the circle centered. Instead move the underlying photo with `object-position` on an image fitted with `object-fit: cover`. That adjusts which part of a larger photograph appears inside the same opening."
+    ],
+    "tw": [
+      "移動開口還是移動圖片",
+      "若主體靠左，可將圓心改到 `35% 50%`。在這個範例裡，圓心位於向右 49px、向下 44px 處。最左端還在圖片內，距左緣 9px。",
+      "用 Master CSS 時，將圖案上原來的 class 換成 `(clip-path:circle(40px_at_35%_50%))`。底線讓完整形狀保留在同一個 class 裡。若盒子寬度降到 115px 左右，再檢查一次左緣。百分比圓心會隨寬度移動，40px 的半徑則固定不變。",
+      "若是置中的大頭照，請讓圓形保持置中。在使用 `object-fit: cover` 的圖片上，用 `object-position` 移動底下的照片。這樣可以在同一個開口裡，調整大圖顯示的部分。"
+    ],
+    "cn": [
+      "移动开口还是移动图片",
+      "如果主体靠左，可以将圆心改到 `35% 50%`。在这个示例里，圆心位于向右 49px、向下 44px 处。最左端还在图片内，距左边缘 9px。",
+      "用 Master CSS 时，将图案上原来的类换成 `(clip-path:circle(40px_at_35%_50%))`。下划线让完整形状保留在单个类中。如果盒子变得比约 115px 窄，再检查一次左边缘。百分比圆心会随宽度移动，40px 的半径则固定不变。",
+      "如果是居中的头像，请让圆形保持居中。在使用 `object-fit: cover` 的图片上，用 `object-position` 移动底层照片。这样可以在同一个开口里，调整大图显示的部分。"
+    ],
+    "ja": [
+      "窓を動かすか写真を動かすか",
+      "左寄りの被写体に合わせるなら中心を `35% 50%` に変えます。ここでは右に 49px、下に 44px の位置です。円の左端はまだ画像の内側で、左辺から 9px 離れています。",
+      "Master CSS では絵に付けた元のクラスを `(clip-path:circle(40px_at_35%_50%))` に置き換えます。アンダースコアで形全体を一つのクラスに収めます。ボックスの幅が約 115px を下回ったら左端を再確認します。パーセント指定の中心が幅とともに動いても、半径は 40px のままです。",
+      "中央に置くアバターなら円は中央に保ちます。`object-fit: cover` を指定した画像の `object-position` で下の写真を動かします。同じ窓の中で大きな写真のどの部分を見せるかを調整できます。"
+    ],
+    "ko": [
+      "창을 옮길지 사진을 옮길지 결정하기",
+      "왼쪽에 있는 피사체에 원을 맞추려면 중심을 `35% 50%`로 바꿉니다. 여기서는 오른쪽으로 49px, 아래로 44px인 지점입니다. 원의 가장 왼쪽 점은 이미지 안에 있고 왼쪽 가장자리에서 9px 떨어져 있습니다.",
+      "Master CSS에서는 그림의 기존 클래스를 `(clip-path:circle(40px_at_35%_50%))`로 교체합니다. 밑줄 덕분에 모양 전체가 클래스 하나에 들어갑니다. 상자가 약 115px보다 좁아지면 왼쪽을 다시 확인하세요. 백분율 중심은 너비에 따라 움직이고 반지름은 40px로 고정됩니다.",
+      "가운데 놓는 프로필 사진이라면 원은 가운데로 유지합니다. `object-fit: cover`를 적용한 이미지의 `object-position`으로 아래 사진을 옮깁니다. 같은 창에서 큰 사진의 어느 부분을 보여 줄지 조정할 수 있습니다."
+    ],
+    "th": [
+      "ขยับช่องมองหรือขยับภาพ",
+      "หากวัตถุอยู่ทางซ้าย ให้เปลี่ยนจุดศูนย์กลางเป็น `35% 50%` ในตัวอย่างนี้คือตำแหน่งไปทางขวา 49px และลงมา 44px จุดซ้ายสุดยังอยู่ภายในภาพ ห่างจากขอบซ้าย 9px",
+      "ใน Master CSS เปลี่ยนคลาสเดิมบนภาพเป็น `(clip-path:circle(40px_at_35%_50%))` ขีดล่างช่วยให้รูปทรงทั้งหมดอยู่ในคลาสเดียว หากกล่องแคบกว่าประมาณ 115px ให้ตรวจขอบซ้ายอีกครั้ง จุดศูนย์กลางแบบเปอร์เซ็นต์จะขยับตามความกว้าง ส่วนรัศมีคงที่ 40px",
+      "หากเป็นรูปโปรไฟล์ตรงกลาง ให้คงวงกลมไว้กลางกล่อง แล้วใช้ `object-position` เลื่อนภาพด้านล่างที่กำหนด `object-fit: cover` วิธีนี้ปรับได้ว่าส่วนใดของภาพใหญ่จะปรากฏภายในช่องเดิม"
+    ],
+    "css": ".avatar {\n  width: 96px;\n  height: 96px;\n  object-fit: cover;\n  object-position: 35% center;\n  clip-path: circle(50%);\n}",
+    "classes": "(clip-path:circle(40px_at_35%_50%))"
+  },
+  {
+    "id": "cut-a-corner",
+    "en": [
+      "Cut a corner that survives translation",
+      "Make a label with a 12px diagonal cut at the top right. Start at the top left, travel across the top until 12px before the right edge, then move diagonally to the right edge 12px down. Continue to the bottom right and bottom left. The last point connects back to the first automatically.",
+      "Each coordinate pair uses the horizontal position first, then the vertical one. The two 12px offsets keep the cut at 45 degrees as the label grows. A percentage on each axis would make the cut change angle as the aspect ratio changed.",
+      "Clip the decorative layer and reserve padding around the text. Replace the label with a longer translation or let it wrap onto two lines. The corner stays the same size and the words stay inside the colored area."
+    ],
+    "tw": [
+      "切出不受翻譯長度影響的斜角",
+      "在標籤右上角切出 12px 的斜角。從左上角出發，沿頂邊走到距右緣 12px 處，接著斜向下走到右緣距頂端 12px 處。繼續走到右下角、左下角。最後一點會自動連回起點。",
+      "每對座標先寫水平位置，再寫垂直位置。兩個 12px 的偏移量讓標籤變大時仍維持 45 度的切角。若兩軸都用百分比，長寬比改變時，切角也會跟著變。",
+      "裁切裝飾層，並在文字四周預留內距。把標籤換成較長的翻譯，或讓它換成兩行。切角大小不變，文字也會留在色塊裡。"
+    ],
+    "cn": [
+      "切出不受翻译长度影响的斜角",
+      "在标签右上角切出 12px 的斜角。从左上角出发，沿顶边走到距右边缘 12px 处，接着斜向下走到右边缘距顶端 12px 处。继续走到右下角、左下角。最后一点会自动连回起点。",
+      "每对坐标先写水平位置，再写垂直位置。两个 12px 的偏移量让标签变大时仍保持 45 度的切角。如果两轴都用百分比，宽高比改变时，切角也会跟着变。",
+      "裁剪装饰层，并在文字四周预留内边距。把标签换成较长的翻译，或让它换成两行。切角大小不变，文字也会留在色块里。"
+    ],
+    "ja": [
+      "翻訳しても角度が変わらない切り欠き",
+      "ラベルの右上を 12px 斜めに切ります。左上から上辺を右端の 12px 手前まで進み、右辺の上から 12px の位置まで斜めに下ります。続けて右下、左下へ進みます。最後の点は自動的に最初の点につながります。",
+      "各座標の組は横の位置、縦の位置の順です。両方を 12px ずらすとラベルが伸びても切り口は 45 度のままです。両軸をパーセントにすると縦横比とともに角度も変わります。",
+      "装飾レイヤーを切り抜き、文字の周りにパディングを確保します。長い翻訳に置き換えたり、2 行に折り返したりして試しましょう。切り欠きは同じ大きさで、文字は色の付いた部分に収まります。"
+    ],
+    "ko": [
+      "번역해도 각도가 유지되는 모서리 자르기",
+      "레이블 오른쪽 위를 12px 비스듬히 자릅니다. 왼쪽 위에서 시작해 위쪽 변을 따라 오른쪽 끝에서 12px 앞까지 갑니다. 그다음 대각선으로 내려가 오른쪽 변에서 위로부터 12px인 지점에 닿습니다. 오른쪽 아래, 왼쪽 아래로 이어 갑니다. 마지막 점은 첫 점과 자동으로 연결됩니다.",
+      "각 좌표 쌍은 가로 위치, 세로 위치 순서입니다. 둘 다 12px씩 옮겨서 레이블이 커져도 자른 각도가 45도로 유지됩니다. 두 축 모두 백분율을 쓰면 종횡비에 따라 각도도 바뀝니다.",
+      "장식 레이어를 자르고 글자 주위에 안쪽 여백을 둡니다. 더 긴 번역문으로 바꾸거나 두 줄로 감싸 보세요. 모서리 크기가 유지되고 글자가 색이 칠해진 부분에 남습니다."
+    ],
+    "th": [
+      "ตัดมุมให้คงรูปเมื่อเปลี่ยนภาษา",
+      "ตัดมุมขวาบนของป้ายเฉียง 12px เริ่มที่มุมซ้ายบน ไปตามขอบบนจนก่อนถึงขอบขวา 12px แล้วลงเฉียงไปที่ขอบขวาต่ำจากด้านบน 12px ต่อไปมุมขวาล่างและซ้ายล่าง จุดสุดท้ายจะเชื่อมกลับไปจุดแรกเอง",
+      "พิกัดแต่ละคู่เขียนตำแหน่งแนวนอนก่อนแล้วตามด้วยแนวตั้ง ระยะ 12px ทั้งสองด้านทำให้มุมตัดยังเป็น 45 องศาเมื่อป้ายกว้างขึ้น หากใช้เปอร์เซ็นต์ทั้งสองแกน มุมจะเปลี่ยนตามอัตราส่วนของกล่อง",
+      "ตัดเฉพาะเลเยอร์ตกแต่งและเผื่อระยะด้านในรอบข้อความ ลองเปลี่ยนเป็นคำแปลที่ยาวขึ้นหรือตัดเป็นสองบรรทัด มุมจะยังมีขนาดเท่าเดิมและคำยังอยู่ในส่วนที่มีสีพื้น"
+    ],
+    "css": ".tag {\n  display: inline-block;\n  position: relative;\n  isolation: isolate;\n  color: white;\n  padding: 8px 18px;\n}\n.tag::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  z-index: -1;\n  background: #176458;\n  clip-path: polygon(\n    0 0, calc(100% - 12px) 0, 100% 12px,\n    100% 100%, 0 100%\n  );\n}",
+    "html": "<span class=\"tag\">Early registration</span>",
+    "source": "https://drafts.csswg.org/css-shapes/#supported-basic-shapes"
+  },
+  {
+    "id": "focus-and-clicks",
+    "en": [
+      "Keep the control easy to activate",
+      "Try clicking near the corners of a button clipped to a circle. By default the browser excludes the clipped corners from pointer targeting. A finger landing inside the original rectangle but outside the disc can miss the control. Applying the clip only to the picture inside the button preserves the outer target.",
+      "A clipped element can still receive keyboard focus. Its outline or a focused descendant may be hard to see if the clip hides them. Keep an outline on the unclipped button and test Tab, Space and a click near the edge. Give an icon-only button an accessible name.",
+      "For a decorative crop over a link, make sure any text needed to identify the link remains outside the crop. Increase the text size and verify the full label and focus ring together."
+    ],
+    "tw": [
+      "保留容易操作的控制項",
+      "試著點擊裁成圓形的按鈕四角。瀏覽器預設會將裁掉的角落排除在指標命中範圍外。手指即使落在原本矩形內，只要在圓盤外就可能點不到。只裁切按鈕裡的圖片，可以保留外層的點擊範圍。",
+      "裁切後的元素仍可取得鍵盤焦點。若外框或取得焦點的後代被裁掉，就很難看清楚。將外框留在未裁切的按鈕上，用 Tab、空白鍵及點擊邊緣來測試。只有圖示的按鈕要有無障礙名稱。",
+      "若連結上有裝飾性裁切，請把辨識連結所需的文字留在裁切範圍之外。放大文字，同時確認標籤和焦點環都能完整顯示。"
+    ],
+    "cn": [
+      "保留容易操作的控件",
+      "试着点击裁成圆形的按钮四角。浏览器默认会将裁掉的角落排除在指针命中范围外。手指即使落在原来的矩形内，只要在圆盘外就可能点不到。只裁剪按钮里的图片，可以保留外层的点击范围。",
+      "裁剪后的元素仍可获得键盘焦点。如果轮廓或获得焦点的后代被裁掉，就很难看清楚。将轮廓留在未裁剪的按钮上，用 Tab、空格键和点击边缘来测试。只有图标的按钮要有无障碍名称。",
+      "如果链接上有装饰性裁剪，请把识别链接所需的文字留在裁剪区域之外。放大文字，同时确认标签和焦点环都能完整显示。"
+    ],
+    "ja": [
+      "操作しやすい範囲を残す",
+      "円形に切り抜いたボタンの角をクリックしてみます。既定では切り落とした角はポインターの対象から外れます。元の長方形の内側でも円の外に指が触れると操作できないことがあります。ボタン内の絵だけを切り抜けば外側の操作範囲が残ります。",
+      "切り抜いた要素もキーボードフォーカスを受け取れます。アウトラインやフォーカス中の子孫が隠れると見つけにくくなります。切り抜かないボタンにアウトラインを付け、Tab、スペースキー、端のクリックで試します。アイコンだけのボタンにはアクセシブルな名前を付けます。",
+      "リンクに装飾の切り抜きがある場合は、リンクを識別する文字を切り抜きの外に置きます。文字を拡大し、ラベル全体とフォーカスリングが同時に見えるか確認します。"
+    ],
+    "ko": [
+      "조작하기 쉬운 영역 남기기",
+      "원으로 자른 버튼의 모서리 근처를 클릭해 보세요. 브라우저는 기본적으로 잘려 나간 모서리를 포인터 대상에서 제외합니다. 손가락이 원래 직사각형 안에 닿아도 원 밖이면 버튼을 누르지 못할 수 있습니다. 버튼 안의 그림만 자르면 바깥 클릭 영역을 유지합니다.",
+      "잘린 요소도 키보드 포커스를 받을 수 있습니다. 외곽선이나 포커스된 하위 요소가 가려지면 찾기 어렵습니다. 자르지 않은 버튼에 외곽선을 두고 Tab, 스페이스바, 가장자리 클릭으로 테스트하세요. 아이콘만 있는 버튼에는 접근 가능한 이름을 제공합니다.",
+      "링크에 장식용 자르기를 쓴다면 링크 식별에 필요한 글자는 잘린 부분 바깥에 둡니다. 글자를 키워 전체 레이블과 포커스 링을 함께 확인합니다."
+    ],
+    "th": [
+      "รักษาพื้นที่กดให้ใช้ง่าย",
+      "ลองคลิกใกล้มุมของปุ่มที่ตัดเป็นวงกลม โดยปกติเบราว์เซอร์จะไม่นับมุมที่ถูกตัดเป็นเป้าหมายของตัวชี้ แม้นิ้วจะแตะในสี่เหลี่ยมเดิม หากอยู่นอกวงกลมก็อาจกดไม่ติด ตัดเฉพาะภาพในปุ่มเพื่อรักษาพื้นที่กดด้านนอก",
+      "องค์ประกอบที่ถูกตัดยังรับโฟกัสจากแป้นพิมพ์ได้ หากเส้นรอบนอกหรือองค์ประกอบลูกหลานที่รับโฟกัสถูกซ่อน จะสังเกตได้ยาก ใส่เส้นรอบนอกที่ปุ่มซึ่งไม่ถูกตัด แล้วทดสอบด้วย Tab แป้นเว้นวรรค และคลิกใกล้ขอบ ปุ่มที่มีแต่ไอคอนควรมีชื่อที่เทคโนโลยีช่วยเหลืออ่านได้",
+      "หากมีการตัดเพื่อตกแต่งลิงก์ ให้วางข้อความที่ใช้ระบุลิงก์ไว้นอกส่วนที่ตัด ขยายขนาดตัวอักษรแล้วตรวจว่าทั้งป้ายเต็มและวงโฟกัสมองเห็นได้"
+    ],
+    "css": ".profile {\n  display: inline-grid;\n  padding: 8px;\n}\n.profile:focus-visible {\n  outline: 3px solid #176198;\n  outline-offset: 3px;\n}\n.profile > span {\n  display: grid;\n  place-items: center;\n  width: 36px;\n  height: 36px;\n  color: white;\n  background: #176458;\n  clip-path: circle(50%);\n}",
+    "html": "<button type=\"button\" tabindex=\"0\" class=\"profile\" aria-label=\"Open profile\">\n  <span aria-hidden=\"true\">M</span>\n</button>",
+    "source": "https://drafts.csswg.org/css-masking-1/#clipping"
+  },
+  {
+    "id": "shadow-after-clipping",
+    "en": [
+      "Put a shadow around the cutout",
+      "A box shadow on the clipped element is drawn from the original box and can be cut off by the same clip. To follow the silhouette, apply `filter: drop-shadow(0 4px 4px #1236)` to a transparent wrapper around the clipped child. The filter receives the child’s visible shape.",
+      "Check that the wrapper has no opaque background. If it does, the shadow will follow the wrapper’s filled rectangle as well. Leave enough room outside the cutout, and check any ancestor with `overflow: hidden` if the shadow still ends abruptly.",
+      "Clipping the child also cuts its border. To draw a contrasting rim on a polygon, layer a smaller shape over a larger one or use an SVG path with a stroke for precise thickness."
+    ],
+    "tw": [
+      "讓陰影跟著裁切輪廓",
+      "裁切元素本身的盒陰影來自原來的盒子，也可能被同一個裁切範圍切掉。若希望陰影跟著剪影，可以在裁切元素外包一層透明容器，對容器套用 `filter: drop-shadow(0 4px 4px #1236)`。濾鏡接收到的就是子元素可見的形狀。",
+      "確認外層容器沒有不透明的背景，否則陰影也會跟著容器填滿的矩形。裁切範圍外要留足空間。若陰影仍突然中斷，請檢查是否有祖先設了 `overflow: hidden`。",
+      "裁切子元素也會裁掉它的邊框。若要在多邊形外加上對比色邊緣，可以在大圖形上疊一個小圖形，或用 SVG 路徑的描邊精確控制粗細。"
+    ],
+    "cn": [
+      "让阴影跟随裁剪轮廓",
+      "裁剪元素本身的盒阴影来自原来的盒子，也可能被同一个裁剪区域切掉。如果希望阴影跟随剪影，可以在裁剪元素外包一层透明容器，对容器应用 `filter: drop-shadow(0 4px 4px #1236)`。滤镜接收到的就是子元素可见的形状。",
+      "确认外层容器没有不透明的背景，否则阴影也会跟随容器填满的矩形。裁剪区域外要留足空间。如果阴影仍突然中断，请检查是否有祖先设置了 `overflow: hidden`。",
+      "裁剪子元素也会裁掉它的边框。如果要在多边形外加上对比色边缘，可以在大图形上叠一个小图形，或用 SVG 路径的描边精确控制粗细。"
+    ],
+    "ja": [
+      "切り抜いた形に影を付ける",
+      "切り抜いた要素のボックスシャドウは元のボックスから描かれ、同じパスで切り落とされることがあります。輪郭に合わせるには透明な親で包み、親に `filter: drop-shadow(0 4px 4px #1236)` を指定します。フィルターに渡るのは子要素の見えている形です。",
+      "親の背景が不透明だと塗りつぶされた長方形にも影が付きます。切り抜きの外側に十分な空きを確保し、影が途中で切れるなら祖先の `overflow: hidden` を調べます。",
+      "子要素のボーダーも一緒に切れます。多角形に異なる色の縁を付けるには大きな図形に小さな図形を重ねます。太さを正確に制御するなら SVG のパスに線を引きます。"
+    ],
+    "ko": [
+      "자른 모양에 그림자 넣기",
+      "잘린 요소의 상자 그림자는 원래 상자에서 그려져 같은 경로로 잘릴 수 있습니다. 윤곽을 따르려면 잘린 자식을 투명한 요소로 감싸고 바깥 요소에 `filter: drop-shadow(0 4px 4px #1236)`를 적용합니다. 필터에는 자식의 보이는 모양이 전달됩니다.",
+      "바깥 요소의 배경이 불투명하면 채워진 직사각형도 그림자에 포함됩니다. 자른 부분 밖에 충분히 공간을 두고, 그림자가 여전히 갑자기 끊긴다면 조상의 `overflow: hidden`을 확인합니다.",
+      "자식을 자르면 테두리도 함께 잘립니다. 다각형 둘레에 대비되는 색을 넣으려면 큰 모양 위에 작은 모양을 겹칩니다. 두께를 정확하게 제어하려면 SVG 경로에 선을 그립니다."
+    ],
+    "th": [
+      "ใส่เงาตามรูปที่ตัด",
+      "เงากล่องบนองค์ประกอบที่ตัดอิงกล่องเดิมและอาจถูกตัดออกด้วยเส้นทางเดียวกัน หากต้องการให้เงาตามรูปทรง ให้นำองค์ประกอบลูกที่ตัดแล้วใส่ในกล่องครอบโปร่งใสและกำหนด `filter: drop-shadow(0 4px 4px #1236)` บนกล่องครอบ ฟิลเตอร์จะรับรูปร่างที่มองเห็นขององค์ประกอบลูก",
+      "ตรวจว่ากล่องครอบไม่มีพื้นหลังทึบ มิฉะนั้นเงาจะตามสี่เหลี่ยมที่เติมสีด้วย เผื่อพื้นที่รอบรูปที่ตัด และตรวจ `overflow: hidden` บนองค์ประกอบบรรพบุรุษหากเงายังขาดหายกลางทาง",
+      "การตัดองค์ประกอบลูกจะตัดเส้นขอบด้วย หากต้องการขอบสีตัดกันบนรูปหลายเหลี่ยม ให้ซ้อนรูปเล็กบนรูปใหญ่ หรือใช้เส้นขอบของเส้นทาง SVG เมื่อต้องการความหนาที่แม่นยำ"
+    ],
+    "css": ".seal { filter: drop-shadow(0 4px 4px #1236); }\n.seal > span {\n  display: block;\n  width: 72px;\n  height: 72px;\n  background: #117865;\n  clip-path: polygon(\n    50% 0, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%\n  );\n}",
+    "html": "<div class=\"seal\" aria-hidden=\"true\"><span></span></div>",
+    "source": "https://drafts.csswg.org/filter-effects-1/#FilterProperty"
+  },
+  {
+    "id": "animate-the-edge",
+    "en": [
+      "Move an edge without stretching the image",
+      "To reveal more of a thumbnail, keep both endpoints as `inset()` shapes. At rest, 40% is cut from the right. On hover or keyboard focus the right inset reaches zero. Halfway through a linear transition, 20% remains clipped. The image keeps the same scale throughout.",
+      "Changing from `none` to a polygon gives the browser no matching set of coordinates. Use a polygon at both endpoints with the same number of vertices and the same fill rule. Keep the order consistent, because the first point travels to the first point, the second to the second, and so on.",
+      "The caption stays visible at all times. With reduced motion the clip changes immediately. Touch users can follow the link without first revealing the hidden edge."
+    ],
+    "tw": [
+      "移動邊緣，不拉伸圖片",
+      "想讓縮圖逐漸露出全貌，請在轉場前後都用 `inset()`。靜止時從右側裁掉 40%。游標移入或用鍵盤聚焦時，右側的裁切量會降到零。線性轉場進行到一半時，右側仍有 20% 被裁掉，圖片本身的大小始終不變。",
+      "從 `none` 變成多邊形，瀏覽器找不到可對應的座標。請在兩端都使用頂點數與填充規則相同的多邊形。點的順序也要一致，因為第一點會移到第一點，第二點移到第二點，依此類推。",
+      "圖說始終可見。啟用減少動態效果時，裁切範圍立即變更。觸控使用者不用先揭開隱藏的邊緣就能進入連結。"
+    ],
+    "cn": [
+      "移动边缘，不拉伸图片",
+      "要让缩略图逐渐显示完整，请在过渡前后都用 `inset()`。静止时从右侧裁掉 40%。鼠标移入或通过键盘聚焦时，右侧的裁剪量会降为零。线性过渡进行到一半时，右侧仍有 20% 被裁掉，图片本身的大小始终不变。",
+      "从 `none` 变成多边形，浏览器找不到可对应的坐标。请在两端都使用顶点数和填充规则相同的多边形。点的顺序也要一致，因为第一点会移到第一点，第二点移到第二点，依此类推。",
+      "图注始终可见。启用减少动态效果时，裁剪范围立即改变。触控用户不用先揭开隐藏的边缘就能进入链接。"
+    ],
+    "ja": [
+      "画像を伸ばさずに端を動かす",
+      "サムネイルを広く見せるために両端で `inset()` を使います。通常は右から 40% 切り、ホバーまたはキーボードフォーカスで右の切り込みをゼロにします。線形のトランジションの中間点では 20% がまだ隠れています。画像の倍率は変わりません。",
+      "`none` から多角形に変えると対応する座標がありません。両端の多角形で頂点数と塗りつぶし規則を同じにします。1 点目は 1 点目、2 点目は 2 点目へ動くので、順番もそろえます。",
+      "キャプションは常に見えます。動きを抑える設定では切り抜きがすぐに切り替わります。タッチでも隠れた端を先に表示させずにリンクを開けます。"
+    ],
+    "ko": [
+      "이미지를 늘리지 않고 가장자리 움직이기",
+      "섬네일을 더 많이 보여 주려면 양쪽 상태에 `inset()`을 사용합니다. 평소에는 오른쪽 40%를 자르고 포인터를 올리거나 키보드 포커스를 받으면 오른쪽 값을 0으로 바꿉니다. 선형 전환의 중간에는 20%가 아직 잘려 있습니다. 이미지 배율은 그대로입니다.",
+      "`none`에서 다각형으로 바꾸면 대응하는 좌표가 없습니다. 양 끝에 꼭짓점 수와 채우기 규칙이 같은 다각형을 사용합니다. 첫 점은 첫 점으로, 둘째 점은 둘째 점으로 움직이므로 순서도 유지합니다.",
+      "설명은 항상 보입니다. 동작 줄이기를 설정하면 자르는 영역이 즉시 바뀝니다. 터치 사용자는 숨은 가장자리를 먼저 열지 않아도 링크를 따라갈 수 있습니다."
+    ],
+    "th": [
+      "ขยับขอบโดยไม่ยืดภาพ",
+      "หากต้องการเผยภาพย่อเพิ่ม ให้ใช้ `inset()` ทั้งสองสถานะ ขณะพักจะตัดด้านขวา 40% เมื่อวางตัวชี้หรือรับโฟกัสจากแป้นพิมพ์ ระยะตัดด้านขวาจะเหลือศูนย์ เมื่อผ่านครึ่งเวลาของทรานซิชันแบบเส้นตรง ยังถูกตัดอยู่ 20% ขนาดภาพคงเดิมตลอด",
+      "การเปลี่ยนจาก `none` เป็นรูปหลายเหลี่ยมไม่มีพิกัดให้จับคู่ ใช้รูปหลายเหลี่ยมทั้งสองสถานะที่มีจำนวนจุดยอดและกฎการเติมเดียวกัน รักษาลำดับด้วย เพราะจุดแรกจะไปหาจุดแรก จุดที่สองไปหาจุดที่สองตามลำดับ",
+      "คำบรรยายยังมองเห็นได้ตลอด เมื่อเปิดการลดการเคลื่อนไหว ขอบเขตตัดจะเปลี่ยนทันที ผู้ใช้จอสัมผัสเปิดลิงก์ได้โดยไม่ต้องเผยขอบที่ซ่อนไว้ก่อน"
+    ],
+    "css": ".swatch {\n  display: block;\n  width: 10rem;\n  height: 3rem;\n  background: linear-gradient(90deg, #147564, #ebbc64);\n  clip-path: inset(0 40% 0 0);\n}\n.palette:is(:hover, :focus-visible) .swatch {\n  clip-path: inset(0);\n}\n@media (prefers-reduced-motion: no-preference) {\n  .swatch { transition: clip-path 240ms linear; }\n}",
+    "html": "<a tabindex=\"0\" class=\"palette\" href=\"#colors\">\n  <span class=\"swatch\" aria-hidden=\"true\"></span>\n  Summer palette\n</a>\n<h2 id=\"colors\">Colors</h2>",
+    "source": "https://drafts.csswg.org/css-shapes/#basic-shape-interpolation"
+  },
+  {
+    "id": "reference-box",
+    "en": [
+      "Check the coordinate system before redrawing",
+      "A padded badge can use `inset(0 round 12px) content-box` to follow the inner rectangle. Omitting `content-box` moves the reference out to the border edge. Try assigning a contrasting background to the badge while you compare. You can see exactly how much disappears with the padding.",
+      "A reusable SVG clipping path can also be referenced by ID with `url(#ticket)`. Check that the ID resolves to a `clipPath` element. With `clipPathUnits=\"objectBoundingBox\"`, coordinates from zero to one scale with the target. A point at `.5 .5` maps to its center. The default `userSpaceOnUse` interprets those numbers in the current user coordinate system, which can make the opening unexpectedly tiny.",
+      "For a soft fade across the edge, look at `mask-image`. A clip gives you a definite boundary, and a gradient mask lets pixels become gradually transparent."
+    ],
+    "tw": [
+      "重畫以前先確認座標系統",
+      "有內距的徽章可以用 `inset(0 round 12px) content-box` 沿著內側矩形裁切。省略 `content-box`，參照範圍就會移到邊框外緣。比較時把徽章背景設成對比色，就能看出有多少區域隨著內距一起消失。",
+      "也可以用 `url(#ticket)` 依 ID 參照可重複使用的 SVG 裁切路徑。確認該 ID 指向 `clipPath` 元素。設定 `clipPathUnits=\"objectBoundingBox\"` 時，零到一的座標會隨目標縮放，`.5 .5` 對應中心點。預設的 `userSpaceOnUse` 會依目前的使用者座標系統解讀這些數字，開口可能因此小得出乎意料。",
+      "若要讓邊緣柔和淡出，可以看看 `mask-image`。裁切會形成明確的邊界，漸層遮罩則能讓像素逐漸透明。"
+    ],
+    "cn": [
+      "重画以前先确认坐标系",
+      "有内边距的徽章可以用 `inset(0 round 12px) content-box` 沿内侧矩形裁剪。省略 `content-box`，参照范围就会移到边框外边缘。比较时把徽章背景设成对比色，就能看出多少区域随着内边距一起消失。",
+      "也可以用 `url(#ticket)` 按 ID 引用可重复使用的 SVG 裁剪路径。确认该 ID 指向 `clipPath` 元素。设置 `clipPathUnits=\"objectBoundingBox\"` 时，零到一的坐标会随目标缩放，`.5 .5` 对应中心点。默认的 `userSpaceOnUse` 会按当前的用户坐标系解释这些数字，开口可能因此小得出乎意料。",
+      "如果要让边缘柔和淡出，可以看看 `mask-image`。裁剪会形成明确的边界，渐变蒙版则能让像素逐渐透明。"
+    ],
+    "ja": [
+      "描き直す前に座標系を確かめる",
+      "パディングのあるバッジなら `inset(0 round 12px) content-box` で内側の長方形に沿って切り抜けます。`content-box` を省くと基準はボーダーの外辺に移ります。背景に対照的な色を付けて比べると、パディングとともに消える範囲が分かります。",
+      "SVG の切り抜きパスを再利用するには `url(#ticket)` で ID を参照します。ID が `clipPath` 要素を指すことを確認します。`clipPathUnits=\"objectBoundingBox\"` では 0 から 1 の座標が対象に合わせて伸縮し、`.5 .5` は中心になります。既定の `userSpaceOnUse` は現在のユーザー座標系で数値を解釈するため、窓が想定より小さくなる場合があります。",
+      "端を柔らかくぼかして消すには `mask-image` を調べてください。切り抜きはくっきりした境界を作り、グラデーションのマスクは画素を徐々に透明にできます。"
+    ],
+    "ko": [
+      "다시 그리기 전에 좌표계 확인하기",
+      "안쪽 여백이 있는 배지는 `inset(0 round 12px) content-box`로 안쪽 직사각형을 따라 자를 수 있습니다. `content-box`를 생략하면 기준이 테두리 바깥쪽으로 이동합니다. 배지에 대비되는 배경색을 주고 비교하면 안쪽 여백과 함께 사라지는 부분을 확인할 수 있습니다.",
+      "SVG 클리핑 경로를 재사용하려면 `url(#ticket)`으로 ID를 참조합니다. ID가 `clipPath` 요소를 가리키는지 확인합니다. `clipPathUnits=\"objectBoundingBox\"`에서는 0부터 1까지의 좌표가 대상에 맞춰 조정되어 `.5 .5`가 중심이 됩니다. 기본 `userSpaceOnUse`는 현재 사용자 좌표계에서 수치를 해석하므로 창이 예상보다 작아질 수 있습니다.",
+      "가장자리를 부드럽게 사라지게 하려면 `mask-image`를 살펴보세요. 자르기는 선명한 경계를 만들고 그라데이션 마스크는 픽셀을 서서히 투명하게 만들 수 있습니다."
+    ],
+    "th": [
+      "ตรวจระบบพิกัดก่อนวาดใหม่",
+      "ป้ายที่มีระยะขอบในใช้ `inset(0 round 12px) content-box` เพื่อตัดตามสี่เหลี่ยมด้านในได้ หากละ `content-box` กล่องอ้างอิงจะขยายถึงขอบนอกของเส้นขอบ ลองใช้พื้นหลังสีตัดกันเพื่อดูว่าส่วนใดหายไปพร้อมระยะขอบใน",
+      "อ้างอิงเส้นทางตัด SVG ที่ใช้ซ้ำได้ด้วย ID ผ่าน `url(#ticket)` ตรวจว่า ID ชี้ไปที่องค์ประกอบ `clipPath` เมื่อใช้ `clipPathUnits=\"objectBoundingBox\"` พิกัดจากศูนย์ถึงหนึ่งจะปรับขนาดตามเป้าหมาย จุด `.5 .5` คือจุดกลาง ค่าเริ่มต้น `userSpaceOnUse` จะตีความตัวเลขเหล่านี้ในระบบพิกัดผู้ใช้ปัจจุบัน ช่องมองจึงอาจเล็กกว่าที่คาดมาก",
+      "หากต้องการให้ขอบค่อย ๆ จาง ลองดู `mask-image` การตัดทำให้ได้ขอบเขตชัดเจน ส่วนมาสก์ไล่สีทำให้พิกเซลค่อย ๆ โปร่งใสได้"
+    ],
+    "source": "https://drafts.csswg.org/css-masking-1/#ClipPathElement"
+  }
+]

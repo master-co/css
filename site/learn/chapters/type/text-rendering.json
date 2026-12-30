@@ -1,0 +1,123 @@
+[
+  {
+    "id": "svg-priorities",
+    "keys": [
+      "auto",
+      "optimizeLegibility",
+      "optimizeSpeed",
+      "geometricPrecision"
+    ],
+    "en": [
+      "What should the renderer favor?",
+      "Balance speed, legibility and geometric precision. The default already favors legibility, so the first two choices may look identical.",
+      "Favor readable letterforms. A renderer can adjust smoothing or use font hints to align strokes with the pixel grid.",
+      "Favor speed. Inspect the curved edges and spacing at the intended viewing size before choosing this for a busy diagram. The hint promises no particular speedup.",
+      "Favor exact geometry, useful when labels scale alongside paths. Compare fine strokes at a small size as well as when zoomed in."
+    ],
+    "tw": [
+      "渲染時優先考量什麼？",
+      "平衡速度、易讀性與幾何精度。預設就偏重易讀性，所以前兩個選項可能看起來一樣。",
+      "優先顧及字形的易讀性。渲染器可調整平滑處理，或使用字型提示資訊讓筆畫對齊像素格線。",
+      "優先顧及速度。複雜的圖表若考慮使用這個值，請先在預計的顯示尺寸檢查曲線邊緣與間距。這項提示不保證特定的加速幅度。",
+      "優先顧及幾何精度，適合標籤隨路徑一起縮放的情況。除了放大查看，也要在小尺寸下比較細筆畫。"
+    ],
+    "cn": [
+      "渲染时优先考虑什么？",
+      "平衡速度、可读性和几何精度。默认就偏重可读性，所以前两个选项可能看起来一样。",
+      "优先考虑字形的可读性。渲染器可以调整平滑处理，或使用字体提示信息让笔画对齐像素网格。",
+      "优先考虑速度。复杂的图表如果考虑使用这个值，请先在预期显示尺寸检查曲线边缘和间距。这项提示不保证特定的加速幅度。",
+      "优先考虑几何精度，适合标签随路径一起缩放的情况。除了放大查看，也要在小尺寸下比较细笔画。"
+    ],
+    "ja": [
+      "描画で何を優先するか",
+      "速度、読みやすさ、幾何学的な精度のバランスを取ります。既定でも読みやすさが優先されるので、最初の 2 つは同じに見えることがあります。",
+      "字形の読みやすさを優先します。平滑化を調整したりフォントのヒンティングで線を画素の格子に揃えたりできます。",
+      "速度を優先します。要素の多い図で使う前に実際の表示サイズで曲線の縁や字間を調べます。特定の高速化が保証されるわけではありません。",
+      "幾何学的な精度を優先し、ラベルとパスが一緒に拡大縮小する場合に役立ちます。拡大時だけでなく小さな表示でも細い線を比べます。"
+    ],
+    "ko": [
+      "렌더링에서 무엇을 우선할까요?",
+      "속도와 가독성, 기하학적 정확성의 균형을 맞춥니다. 기본값도 가독성을 중시하므로 첫 두 옵션이 같아 보일 수 있습니다.",
+      "글자 형태의 가독성을 우선합니다. 렌더러가 가장자리를 부드럽게 하거나 글꼴 힌팅으로 획을 픽셀 격자에 맞출 수 있습니다.",
+      "속도를 우선합니다. 복잡한 도표에 쓰기 전에 실제 표시 크기에서 곡선의 가장자리와 간격을 확인합니다. 일정한 속도 향상을 보장하는 힌트는 아닙니다.",
+      "기하학적 정확성을 우선합니다. 라벨이 경로와 함께 확대되거나 축소될 때 유용합니다. 확대했을 때와 작게 표시했을 때 모두 가는 획을 비교합니다."
+    ],
+    "th": [
+      "ควรให้ความสำคัญกับอะไรเมื่อวาด",
+      "สมดุลความเร็ว ความอ่านง่าย และความแม่นยำทางเรขาคณิต ค่าเริ่มต้นเน้นความอ่านง่ายอยู่แล้ว สองตัวเลือกแรกจึงอาจดูเหมือนกัน",
+      "เน้นรูปอักษรที่อ่านง่าย ตัวเรนเดอร์อาจปรับการเกลี่ยขอบหรือใช้ข้อมูลฮินติงของฟอนต์เพื่อให้เส้นตรงกับตารางพิกเซล",
+      "เน้นความเร็ว ตรวจขอบโค้งและระยะห่างที่ขนาดแสดงผลจริงก่อนใช้กับแผนภาพซับซ้อน ค่านี้ไม่รับประกันว่าจะเร็วขึ้นเท่าใด",
+      "เน้นความแม่นยำทางเรขาคณิต เหมาะเมื่อป้ายย่อขยายไปกับพาธ เปรียบเทียบเส้นบางทั้งในขนาดเล็กและเมื่อซูมเข้า"
+    ],
+    "source": "https://www.w3.org/TR/SVG2/painting.html#TextRenderingProperty"
+  },
+  {
+    "id": "measure-label",
+    "en": [
+      "Measure an SVG label in its own coordinates",
+      "The sample uses a 200-unit view box. Select the SVG `text` element in developer tools and call its `getComputedTextLength()` method after the font loads. With the text starting at 8 and the right edge at 200, you have 192 units. Select the new `text` element again after switching values, since the example reloads.",
+      "In our test `auto` and `optimizeLegibility` produced identical pixels in both Chromium and WebKit. Changing to `optimizeSpeed` widened the label in Chromium by about 1.4 units. In WebKit the pixels changed while the length stayed the same. Keep room for font differences when placing the next label."
+    ],
+    "tw": [
+      "用 SVG 自己的座標測量標籤",
+      "範例的檢視框寬 200 單位。在開發者工具中選取 SVG 的 `text` 元素，等字型載入後呼叫它的 `getComputedTextLength()` 方法。起點為 8，右邊界是 200，可用空間為 192 單位。切換設定會重新載入範例，請重新選取新的 `text` 元素再量。",
+      "實測在 Chromium 和 WebKit 中，`auto` 與 `optimizeLegibility` 各自在同一瀏覽器內產生相同的像素。改成 `optimizeSpeed` 後，Chromium 的標籤寬了約 1.4 單位。WebKit 的像素改變，長度仍相同。放置下一個標籤時，請為字型差異保留空間。"
+    ],
+    "cn": [
+      "用 SVG 自身的坐标测量标签",
+      "示例的视框宽 200 单位。在开发者工具中选中 SVG 的 `text` 元素，等字体加载后调用它的 `getComputedTextLength()` 方法。起点为 8，右边界是 200，可用空间为 192 单位。切换设置会重新加载示例，请重新选中新生成的 `text` 元素再测量。",
+      "实测在 Chromium 和 WebKit 中，`auto` 和 `optimizeLegibility` 各自在同一浏览器内生成相同的像素。改为 `optimizeSpeed` 后，Chromium 的标签宽了约 1.4 单位。WebKit 的像素改变，长度仍然相同。放置下一个标签时，请为字体差异留出空间。"
+    ],
+    "ja": [
+      "SVG の座標でラベルを測る",
+      "例のビューボックスの幅は 200 単位です。開発者ツールで SVG の `text` 要素を選び、フォントを読み込んだ後にその `getComputedTextLength()` メソッドを呼びます。開始位置の 8 から右端の 200 までは 192 単位です。値を切り替えると例が再読み込みされるため、新しい `text` 要素を選び直して測ります。",
+      "検証では Chromium と WebKit のどちらも `auto` と `optimizeLegibility` の画素がブラウザー内で一致しました。`optimizeSpeed` に変えると Chromium では約 1.4 単位広がり、WebKit では長さが同じで画素が変わりました。次のラベルを配置するときはフォントの違いに備えて余白を残します。"
+    ],
+    "ko": [
+      "SVG 좌표로 라벨 재기",
+      "예제의 뷰 박스는 너비가 200단위입니다. 개발자 도구에서 SVG의 `text` 요소를 선택하고 글꼴 로드가 끝나면 해당 요소의 `getComputedTextLength()` 메서드를 호출합니다. 시작 위치 8에서 오른쪽 끝 200까지 192단위를 쓸 수 있습니다. 값을 바꾸면 예제가 다시 로드되므로 새 `text` 요소를 선택한 뒤 재세요.",
+      "테스트에서 Chromium과 WebKit 모두 각 브라우저 내에서 `auto`와 `optimizeLegibility`의 픽셀이 일치했습니다. `optimizeSpeed`로 바꾸자 Chromium에서는 라벨이 약 1.4단위 넓어졌습니다. WebKit에서는 길이는 같고 픽셀이 바뀌었습니다. 다음 라벨을 배치할 때 글꼴 차이를 위한 공간을 남깁니다."
+    ],
+    "th": [
+      "วัดป้ายตามพิกัดของ SVG",
+      "ตัวอย่างมีกรอบมุมมองกว้าง 200 หน่วย เลือกองค์ประกอบ `text` ของ SVG ในเครื่องมือนักพัฒนา เมื่อโหลดฟอนต์แล้วให้เรียกเมธอด `getComputedTextLength()` จากจุดเริ่มที่ 8 ถึงขอบขวาที่ 200 มีพื้นที่ 192 หน่วย การเปลี่ยนค่าจะโหลดตัวอย่างใหม่ ให้เลือกองค์ประกอบ `text` ใหม่ก่อนวัดอีกครั้ง",
+      "ในการทดสอบทั้ง Chromium และ WebKit ค่า `auto` กับ `optimizeLegibility` ให้พิกเซลเหมือนกันภายในเบราว์เซอร์เดียวกัน พอเปลี่ยนเป็น `optimizeSpeed` ป้ายใน Chromium กว้างขึ้นประมาณ 1.4 หน่วย ส่วนใน WebKit พิกเซลเปลี่ยนแต่ความยาวเท่าเดิม เผื่อที่สำหรับความต่างของฟอนต์เมื่อวางป้ายถัดไป"
+    ]
+  },
+  {
+    "id": "station-tick",
+    "en": [
+      "Keep a station name under its tick",
+      "Change the SVG width from `200` to `300` in a container at least 300px wide. The tick and the label share `x=100` in the `viewBox`. The point 100 units from the left now sits 150 CSS pixels from that edge. A label 62 units long would span about 93 CSS pixels at this scale.",
+      "Switch `geometricPrecision` to `optimizeSpeed` and measure again. The letter shapes and length can change. With `text-anchor: middle`, the browser keeps the midpoint of the text advance on the tick. Remove that declaration and the label starts at the tick instead. To fix an offset like this, check the anchor first."
+    ],
+    "tw": [
+      "讓站名對準刻度",
+      "在至少 300px 寬的容器裡，把 SVG 寬度從 `200` 改為 `300`。刻度與站名在 `viewBox` 中共用 `x=100` 的位置。距離左緣 100 單位的點現在距左緣 150 個 CSS 像素。若站名長 62 單位，此時就會占約 93 個 CSS 像素。",
+      "把 `geometricPrecision` 換成 `optimizeSpeed` 再測量。字形與文字長度可能改變。設定 `text-anchor: middle` 時，瀏覽器會讓文字起點與終點的中點對齊刻度。移除這個宣告，站名就會從刻度開始。遇到這類偏移時，先檢查錨點。"
+    ],
+    "cn": [
+      "让站名对准刻度",
+      "在至少 300px 宽的容器中，把 SVG 宽度从 `200` 改为 `300`。刻度和站名在 `viewBox` 中共用 `x=100` 的位置。距离左边缘 100 单位的点现在距左边缘 150 个 CSS 像素。如果站名长 62 单位，此时就会占约 93 个 CSS 像素。",
+      "把 `geometricPrecision` 换成 `optimizeSpeed` 再测量。字形和文字长度可能改变。设置 `text-anchor: middle` 时，浏览器会让文字起点与终点的中点对齐刻度。移除这条声明，站名就会从刻度开始。遇到这类偏移时，先检查锚点。"
+    ],
+    "ja": [
+      "駅名を目盛りの真下に置く",
+      "幅が 300px 以上のコンテナーで SVG の幅を `200` から `300` に変えます。目盛りと駅名は `viewBox` 内で `x=100` を共有します。左端から 100 単位の位置は、拡大後は左端から 150 CSS ピクセルです。長さ 62 単位の駅名なら約 93 CSS ピクセルを使います。",
+      "`geometricPrecision` を `optimizeSpeed` に変えて測り直します。字形や長さが変わっても、`text-anchor: middle` があれば文字列の始点と終点の中点が目盛りに揃います。この宣言を外すと駅名が目盛りの位置から始まります。こうしたずれがあれば、まずアンカーを確認します。"
+    ],
+    "ko": [
+      "눈금 바로 아래에 역 이름 맞추기",
+      "너비가 300px 이상인 컨테이너에서 SVG 너비를 `200`에서 `300`으로 바꿉니다. 눈금과 역 이름 모두 `viewBox` 안에서 `x=100`에 놓입니다. 왼쪽 가장자리에서 100단위 떨어진 지점이 이제 CSS 픽셀로는 150픽셀 떨어져 있습니다. 길이가 62단위인 역 이름은 이 배율에서 약 93 CSS 픽셀을 차지합니다.",
+      "`geometricPrecision`을 `optimizeSpeed`로 바꾸고 다시 측정하세요. 글자 모양과 길이는 달라질 수 있습니다. `text-anchor: middle`을 지정하면 문자열 시작점과 끝점의 중간이 눈금에 맞습니다. 이 선언을 지우면 눈금 위치에서 역 이름이 시작됩니다. 이런 어긋남이 생기면 먼저 앵커를 확인하세요."
+    ],
+    "th": [
+      "จัดชื่อสถานีให้ตรงใต้ขีดบอกตำแหน่ง",
+      "ในกล่องที่กว้างอย่างน้อย 300px ให้เปลี่ยนความกว้าง SVG จาก `200` เป็น `300` ขีดบอกตำแหน่งและชื่อสถานีอยู่ที่ `x=100` เหมือนกันใน `viewBox` จุดที่ห่างจากขอบซ้าย 100 หน่วยตอนนี้ห่างจากขอบ 150 พิกเซล CSS ชื่อที่ยาว 62 หน่วยจึงใช้พื้นที่ประมาณ 93 พิกเซล CSS ที่อัตราขยายนี้",
+      "เปลี่ยน `geometricPrecision` เป็น `optimizeSpeed` แล้ววัดอีกครั้ง รูปอักษรและความยาวอาจเปลี่ยน เมื่อใช้ `text-anchor: middle` เบราว์เซอร์จะจัดจุดกึ่งกลางระหว่างจุดเริ่มกับจุดสิ้นสุดของข้อความให้ตรงกับขีด หากลบการประกาศนี้ ชื่อจะเริ่มที่ตำแหน่งขีด เมื่อป้ายเยื้องแบบนี้ให้ตรวจจุดยึดก่อน"
+    ],
+    "css": ".axis text {\n  font: 16px serif;\n  fill: currentColor;\n  text-anchor: middle;\n  text-rendering: geometricPrecision;\n}",
+    "html": "<svg class=\"axis\" width=\"200\" viewBox=\"0 0 200 48\">\n  <path d=\"M100 2 V12\" stroke=\"currentColor\"/>\n  <text x=\"100\" y=\"32\">West End</text>\n</svg>",
+    "source": "https://www.w3.org/TR/SVG2/text.html#TextAnchorProperty"
+  }
+]

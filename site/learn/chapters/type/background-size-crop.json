@@ -1,0 +1,103 @@
+[
+  {
+    "id": "missing-sun",
+    "en": [
+      "Check whether the sun is still in the file",
+      "Open the source image to confirm that it includes the sun. The sun sits between 4px and 22px from the top of the 100px square. The banner is twice as wide as it is tall, so filling it scales the source by 1.8. Even the bottom of the sun reaches only 39.6px from the image’s top.",
+      "Centering hides the first 45px. That removes the whole sun while leaving the mountain visible. A successful download and a valid image URL are consistent with this symptom. Changing the vertical position will confirm whether the loss is just a crop."
+    ],
+    "tw": [
+      "確認原始檔案裡還有太陽",
+      "開啟原圖，確認裡面有太陽。原圖是邊長 100px 的正方形，太陽位於距頂端 4 到 22px 處。橫幅的寬是高的兩倍，填滿橫幅需要將原圖放大 1.8 倍。即使是太陽的底端，距離圖片頂端也只有 39.6px。",
+      "置中會隱藏最上方的 45px，整顆太陽都看不見，山卻還在。即使圖片網址正確、下載成功，也會出現這種情況。改變垂直位置就能確認是否只是被裁掉。"
+    ],
+    "cn": [
+      "确认原始文件里还有太阳",
+      "打开原图，确认里面有太阳。原图是边长 100px 的正方形，太阳位于距顶端 4 到 22px 处。横幅的宽是高的两倍，填满横幅需要将原图放大 1.8 倍。即使是太阳的底端，距离图片顶端也只有 39.6px。",
+      "居中会隐藏最上方的 45px，整颗太阳都看不见，山却还在。即使图片网址正确、下载成功，也会出现这种情况。改变垂直位置就能确认是否只是被裁掉。"
+    ],
+    "ja": [
+      "元の画像に太陽があるか確かめる",
+      "元の画像を開いて太陽が含まれるか調べます。一辺 100px の正方形の上端から 4〜22px に太陽があります。バナーは幅が高さの倍なので、全体を埋めると画像が 1.8 倍になります。太陽の下端でさえ画像上端から 39.6px です。",
+      "中央に置くと上から 45px が隠れます。太陽が完全に消えて山は残ります。画像の URL が正しく、ダウンロードが成功していても起こります。縦の位置を変えれば、切り取りだけが原因か確認できます。"
+    ],
+    "ko": [
+      "원본 파일에 해가 있는지 확인하기",
+      "원본 이미지를 열어 해가 들어 있는지 확인합니다. 한 변이 100px인 정사각형의 위쪽 가장자리에서 4px부터 22px까지가 해의 영역입니다. 배너의 너비가 높이의 두 배라서 가득 채우면 원본이 1.8배로 커집니다. 해의 아래쪽도 이미지 상단에서 39.6px밖에 안 됩니다.",
+      "가운데 놓으면 위에서 45px이 가려집니다. 해는 전부 사라지고 산은 남습니다. 이미지 URL이 맞고 다운로드에 성공해도 이런 결과가 나옵니다. 세로 위치를 바꿔 단지 잘렸기 때문인지 확인합니다."
+    ],
+    "th": [
+      "ตรวจว่าไฟล์เดิมยังมีดวงอาทิตย์",
+      "เปิดภาพต้นฉบับเพื่อตรวจว่ามีดวงอาทิตย์ ภาพเป็นสี่เหลี่ยมจัตุรัสด้านละ 100px ดวงอาทิตย์อยู่ช่วง 4 ถึง 22px จากด้านบน แบนเนอร์กว้างเป็นสองเท่าของความสูง การปูให้เต็มจึงขยายภาพ 1.8 เท่า แม้แต่ขอบล่างของดวงอาทิตย์ก็อยู่ห่างด้านบนของภาพเพียง 39.6px",
+      "เมื่อจัดกลางจะซ่อน 45px แรก ดวงอาทิตย์จึงหายไปทั้งดวงแต่ยังเห็นภูเขา เกิดขึ้นได้แม้ URL ถูกต้องและดาวน์โหลดสำเร็จ เปลี่ยนตำแหน่งแนวตั้งเพื่อยืนยันว่าปัญหามาจากการครอบตัดเท่านั้น"
+    ]
+  },
+  {
+    "id": "keep-sky",
+    "en": [
+      "Keep the sky and fill both sides",
+      "Leave `cover` in place and move the image to `center top`. The banner now shows the first 90px of the scaled image and drops the bottom half. You keep the full sun and the peak. Check the lower slopes before choosing this version.",
+      "A vertical position of `10%` removes 9px from the top here, since the image is 90px taller than its frame. The sun starts at 7.2px, so this small adjustment already cuts into it. For this illustration the top edge is a safer anchor."
+    ],
+    "tw": [
+      "保留天空並填滿左右兩側",
+      "保留 `cover`，將圖片移到 `center top`。橫幅現在顯示縮放後圖片最上方的 90px，捨去下半部。太陽和山頂都能完整保留。採用之前先看看下方山坡的情況。",
+      "圖片比外框高 90px，所以垂直位置設為 `10%` 時，上方會切掉 9px。太陽從 7.2px 處開始，這樣的小調整就會切到它。這幅插圖以頂端對齊比較安全。"
+    ],
+    "cn": [
+      "保留天空并填满左右两侧",
+      "保留 `cover`，将图片移到 `center top`。横幅现在显示缩放后图片最上方的 90px，舍去下半部分。太阳和山顶都能完整保留。采用之前先看看下方山坡的情况。",
+      "图片比外框高 90px，所以垂直位置设为 `10%` 时，上方会裁掉 9px。太阳从 7.2px 处开始，这样的小调整就会裁到它。这幅插图以顶端对齐比较安全。"
+    ],
+    "ja": [
+      "空を残して左右を埋める",
+      "`cover` のまま画像を `center top` に移します。拡大した画像の上から 90px がバナーに見え、下半分が切れます。太陽全体と山頂が残ります。この方法を採用する前に下の斜面も確認します。",
+      "画像は枠より 90px 高いので、縦の位置を `10%` にすると上から 9px が切れます。太陽は 7.2px から始まるため、この小さな調整でも欠けます。この絵では上端にそろえるのが安全です。"
+    ],
+    "ko": [
+      "하늘을 남기면서 양옆 채우기",
+      "`cover`를 유지하고 이미지 위치를 `center top`으로 바꿉니다. 배너에는 확대된 이미지의 위쪽 90px이 보이고 아래 절반은 사라집니다. 해 전체와 산봉우리는 남습니다. 이 방법을 쓰기 전에 아래쪽 산비탈도 살펴봅니다.",
+      "이미지가 프레임보다 90px 높아 세로 위치를 `10%`로 두면 위에서 9px이 잘립니다. 해는 7.2px부터 시작하므로 이렇게 조금만 조절해도 잘립니다. 이 그림은 위에 맞추는 편이 안전합니다."
+    ],
+    "th": [
+      "เก็บท้องฟ้าและเติมพื้นที่ทั้งสองข้าง",
+      "คง `cover` แล้วเลื่อนภาพไปที่ `center top` แบนเนอร์จะแสดง 90px แรกของภาพที่ขยายแล้วและตัดครึ่งล่างออก ยังเห็นดวงอาทิตย์เต็มดวงกับยอดเขา ตรวจไหล่เขาด้านล่างก่อนเลือกวิธีนี้",
+      "ภาพสูงเกินกรอบ 90px ดังนั้นตำแหน่งแนวตั้ง `10%` จะตัดด้านบนออก 9px ดวงอาทิตย์เริ่มที่ 7.2px การปรับเพียงเท่านี้ก็ตัดโดนแล้ว ภาพนี้ยึดขอบบนไว้ปลอดภัยกว่า"
+    ],
+    "css": ".mountain-banner {\n  background-size: cover;\n  background-position: center top;\n  background-repeat: no-repeat;\n}",
+    "source": "https://www.w3.org/TR/css-backgrounds-3/#background-position"
+  },
+  {
+    "id": "side-bands",
+    "en": [
+      "Keep the lower slopes too",
+      "With `contain`, the entire scene fits in a 90px square. The uncovered width is 90px, split between two 45px bands. Pick a background color that works with both edges. Keep `no-repeat` so a second sun cannot appear in a band.",
+      "Try a square frame and then a portrait frame. When the frame becomes narrower than the picture’s proportions, a covering image loses material at the sides. If the missing feature is essential information, put it in the page content with a text alternative."
+    ],
+    "tw": [
+      "連下方山坡也保留",
+      "使用 `contain` 時，完整景色會放入邊長 90px 的正方形。未覆蓋的寬度共 90px，左右各留 45px。選擇能與兩側邊緣搭配的背景色。保留 `no-repeat`，避免色帶裡出現第二顆太陽。",
+      "先試正方形外框，再試直式外框。外框的寬高比小於圖片時，填滿外框的圖片會從左右兩側被裁切。若消失的部分是必要資訊，請放進頁面內容，並提供替代文字。"
+    ],
+    "cn": [
+      "连下方山坡也保留",
+      "使用 `contain` 时，完整景色会放入边长 90px 的正方形。未覆盖的宽度共 90px，左右各留 45px。选择能与两侧边缘搭配的背景色。保留 `no-repeat`，避免色带里出现第二颗太阳。",
+      "先试正方形外框，再试竖向外框。外框的宽高比小于图片时，填满外框的图片会从左右两侧被裁剪。如果消失的部分是必要信息，请放进页面内容，并提供替代文本。"
+    ],
+    "ja": [
+      "下の斜面も残す",
+      "`contain` では景色全体が一辺 90px の正方形に収まります。空いた幅は 90px で左右に 45px ずつ帯が残ります。両端に合う背景色を選びます。帯に二つ目の太陽が見えないよう `no-repeat` を維持します。",
+      "正方形の枠と縦長の枠を順に試します。枠の幅と高さの比が画像より小さくなると、枠を埋めた画像の左右が切れます。欠ける部分が重要な情報なら、代替テキストとともにページの内容に含めます。"
+    ],
+    "ko": [
+      "아래쪽 산비탈도 남기기",
+      "`contain`을 쓰면 전체 풍경이 한 변 90px인 정사각형에 들어갑니다. 남은 너비 90px이 양쪽 45px씩으로 나뉩니다. 양 가장자리에 어울리는 배경색을 고릅니다. 띠에 두 번째 해가 나타나지 않도록 `no-repeat`을 유지합니다.",
+      "정사각형 프레임과 세로로 긴 프레임을 차례로 시험합니다. 프레임의 가로세로비가 그림보다 작아지면 프레임을 채운 그림의 양쪽이 잘립니다. 사라지는 부분이 필수 정보라면 대체 텍스트와 함께 페이지 콘텐츠에 넣습니다."
+    ],
+    "th": [
+      "เก็บไหล่เขาด้านล่างด้วย",
+      "เมื่อใช้ `contain` จะเห็นทิวทัศน์ทั้งหมดในสี่เหลี่ยมด้านละ 90px พื้นที่ว่างกว้างรวม 90px แบ่งเป็นสองแถบข้างละ 45px เลือกสีพื้นหลังที่เข้ากับขอบทั้งสองด้าน คง `no-repeat` เพื่อไม่ให้มีดวงอาทิตย์ดวงที่สองปรากฏในแถบ",
+      "ลองกรอบสี่เหลี่ยมจัตุรัสแล้วเปลี่ยนเป็นกรอบแนวตั้ง เมื่ออัตราส่วนความกว้างต่อความสูงของกรอบน้อยกว่าภาพ ภาพที่ปูเต็มกรอบจะเสียพื้นที่ด้านข้าง ถ้าส่วนที่หายไปเป็นข้อมูลสำคัญ ให้ใส่ไว้ในเนื้อหาหน้าพร้อมข้อความทดแทน"
+    ]
+  }
+]

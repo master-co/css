@@ -1,0 +1,123 @@
+[
+  {
+    "id": "count-the-gaps",
+    "en": [
+      "Count the spaces inside one column",
+      "Three entries make two gaps. The first starts against the top edge and the last has no trailing gap. In the demo the entries occupy `96px` together, leaving `24px` inside a `120px` column. A gap of `12px` fits exactly twice. Try `13px` and the last entry has to move.",
+      "When C starts a new column it returns to the top. A and B remain separated by one row gap. The space between C and the original column is a different measurement, controlled by `column-gap`."
+    ],
+    "tw": [
+      "數一欄裡有幾個間隔",
+      "三筆資料中間有兩個間隔。第一筆貼齊頂端，最後一筆後面不會再多一個間隔。範例的三筆合計高 `96px`，在 `120px` 的欄裡剩下 `24px`。兩個 `12px` 間隔正好放得下。試著改成 `13px`，最後一筆就得換欄。",
+      "C 換到新欄後會回到頂端。A 和 B 之間保留一個列間隔。C 與原本那一欄的距離是另一個尺寸，由 `column-gap` 控制。"
+    ],
+    "cn": [
+      "数一列里有几个间隔",
+      "三条数据中间有两个间隔。第一条贴着顶端，最后一条后面不会再多一个间隔。示例的三条数据合计高 `96px`，在 `120px` 的列里剩下 `24px`。两个 `12px` 间隔正好放得下。试着改成 `13px`，最后一条就得换列。",
+      "C 换到新列后会回到顶端。A 和 B 之间保留一个行间隔。C 与原来那一列的距离是另一个尺寸，由 `column-gap` 控制。"
+    ],
+    "ja": [
+      "一列の隙間を数える",
+      "三件の間には隙間が二つできます。先頭は上端に付き、末尾の後ろに隙間は付きません。例の三件は合計 `96px` で、高さ `120px` の列に `24px` 残ります。間隔 `12px` なら二つがちょうど入ります。`13px` にすると最後の一件は次の列に移ります。",
+      "C は新しい列の上端に戻ります。A と B の間には行間が一つ残ります。C と元の列との間隔は別の寸法で、`column-gap` が決めます。"
+    ],
+    "ko": [
+      "한 열의 간격 수 세기",
+      "항목 세 개 사이에는 간격 두 개가 있습니다. 첫 항목은 위쪽에 붙고 마지막 항목 뒤에는 간격이 없습니다. 예제의 세 항목 높이 합은 `96px`이라 `120px` 열에 `24px`이 남습니다. `12px` 간격 두 개가 딱 들어갑니다. `13px`로 바꾸면 마지막 항목은 다음 열로 넘어갑니다.",
+      "새 열로 간 C는 맨 위로 돌아갑니다. A와 B 사이에는 행 간격 하나가 남습니다. C와 원래 열 사이 거리는 별도의 값인 `column-gap`이 결정합니다."
+    ],
+    "th": [
+      "นับช่องว่างในคอลัมน์เดียว",
+      "สามรายการมีช่องว่างสองช่อง รายการแรกชิดด้านบนและไม่มีช่องว่างต่อท้ายรายการสุดท้าย ในตัวอย่างทั้งสามสูงรวม `96px` จึงเหลือ `24px` ในคอลัมน์สูง `120px` เว้น `12px` ได้สองครั้งพอดี ลองเปลี่ยนเป็น `13px` แล้วรายการสุดท้ายจะต้องย้ายคอลัมน์",
+      "เมื่อ C เริ่มคอลัมน์ใหม่จะกลับไปด้านบน ส่วน A กับ B ยังมีช่องว่างระหว่างแถวหนึ่งช่อง ระยะจาก C ไปคอลัมน์เดิมเป็นอีกค่าที่คุมด้วย `column-gap`"
+    ]
+  },
+  {
+    "id": "choose-the-rhythm",
+    "keys": [
+      "0",
+      "normal",
+      "20px",
+      "10%"
+    ],
+    "en": [
+      "Choose a row interval",
+      "Remove the reserved gap. Child margins or alignment such as `space-between` can still separate the boxes.",
+      "Use the initial behavior. In Grid and Flexbox this leaves no reserved row gap.",
+      "Reserve a fixed distance. Put `row-gap(20)` on the container in Master CSS. In a row with no wrapping there is no second line to separate.",
+      "In a horizontal layout with a definite `120px` content height, this gives `12px`. For a flex column whose height depends on its contents, a percentage without a definite basis can resolve to zero."
+    ],
+    "tw": [
+      "選擇列間距",
+      "取消預留的間隔。子元素外距或 `space-between` 之類的對齊設定仍可能把方塊隔開。",
+      "採用初始行為。在 Grid 和 Flexbox 裡，不會預留列間隔。",
+      "保留固定距離。使用 Master CSS 時，在容器加上 `row-gap(20)`。若是禁止換行的橫列，就沒有第二行可以隔開。",
+      "水平排版且內容高度明確為 `120px` 時，會留出 `12px`。如果直向 Flex 容器的高度取決於內容，百分比沒有明確基準時可能算成零。"
+    ],
+    "cn": [
+      "选择行间距",
+      "取消预留的间隔。子元素外边距或 `space-between` 之类的对齐设置仍可能把盒子隔开。",
+      "采用初始行为。在 Grid 和 Flexbox 中不会预留行间隔。",
+      "保留固定距离。使用 Master CSS 时，在容器上加 `row-gap(20)`。禁止换行的横排里没有第二行可以隔开。",
+      "水平布局且内容高度明确为 `120px` 时，会留出 `12px`。如果纵向 Flex 容器的高度取决于内容，百分比没有明确基准时可能算成零。"
+    ],
+    "ja": [
+      "行の間隔を選ぶ",
+      "確保した隙間をなくします。子のマージンや `space-between` などの配置でボックスの間が空く場合はあります。",
+      "初期の挙動を使います。グリッドとフレックスでは行間を確保しません。",
+      "決まった間隔を取ります。Master CSS ではコンテナーに `row-gap(20)` を付けます。折り返さない横並びには間隔を取る二行目がありません。",
+      "横書きで内容の高さが `120px` に確定していれば `12px` です。縦並びのフレックスで高さが内容次第の場合、基準が確定しない割合はゼロになることがあります。"
+    ],
+    "ko": [
+      "행 간격 고르기",
+      "미리 확보한 간격을 없앱니다. 자식 바깥 여백이나 `space-between` 같은 정렬 때문에 상자가 떨어져 있을 수 있습니다.",
+      "초기 동작을 사용합니다. 그리드와 플렉스에서는 행 간격을 따로 확보하지 않습니다.",
+      "고정 거리를 확보합니다. Master CSS에서는 컨테이너에 `row-gap(20)`을 붙이세요. 줄바꿈을 막은 가로 배치에는 간격을 둘 둘째 줄이 없습니다.",
+      "가로쓰기에서 콘텐츠 높이가 `120px`로 확정되어 있으면 `12px`입니다. 콘텐츠에 따라 높이가 정해지는 세로 플렉스에서 기준이 불확실한 백분율은 0으로 계산될 수 있습니다."
+    ],
+    "th": [
+      "เลือกระยะระหว่างแถว",
+      "เอาช่องว่างที่กันไว้ออก ระยะขอบนอกของลูกหรือการจัดแนวอย่าง `space-between` ยังทำให้กล่องห่างกันได้",
+      "ใช้พฤติกรรมเริ่มต้น ในกริดและเฟล็กซ์จะไม่กันช่องว่างระหว่างแถว",
+      "กันระยะคงที่ ใน Master CSS ใส่ `row-gap(20)` ที่คอนเทนเนอร์ ถ้าแถวแนวนอนไม่ให้ขึ้นแถวใหม่ก็ไม่มีแถวที่สองให้เว้นระยะ",
+      "เมื่อเขียนแนวนอนและกำหนดความสูงเนื้อหาแน่นอนที่ `120px` จะได้ `12px` หากคอลัมน์เฟล็กซ์สูงตามเนื้อหา ค่าเปอร์เซ็นต์ที่ไม่มีฐานแน่นอนอาจคำนวณได้ศูนย์"
+    ],
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/row-gap"
+  },
+  {
+    "id": "percentage-grid",
+    "en": [
+      "Why a percentage gap can escape a grid",
+      "A content-sized grid with two `30px` rows first calculates its intrinsic height without the cyclic percentage gap. That gives `60px`. When laying out the rows it resolves `10%` against that height and places a `6px` gap between them. The second row now extends below the outline.",
+      "Try a fixed `6px` gap instead. Its size is available during the first calculation, so the grid grows to `66px`. For a variable number of form rows, a length in `rem` also gives a predictable contribution while scaling with the root font size."
+    ],
+    "tw": [
+      "百分比間隔為什麼會超出網格？",
+      "一個由內容決定高度的網格有兩列，各高 `30px`。因為百分比間隔和高度互相依賴，計算固有高度時會先略過間隔，得到 `60px`。實際排列各列時，再用該高度算出 `10%` 是 `6px`，放到兩列中間。第二列就會超出下方的外框。",
+      "改用固定的 `6px` 間隔試試。第一次計算時就知道間隔大小，網格因此會長到 `66px`。表單的列數不固定時，也可以使用 `rem` 長度，既能預先計入間隔，也能跟著根元素字級縮放。"
+    ],
+    "cn": [
+      "百分比间隔为什么会超出网格？",
+      "一个由内容决定高度的网格有两行，各高 `30px`。由于百分比间隔和高度相互依赖，计算固有高度时会先忽略间隔，得到 `60px`。实际排列各行时，再按这个高度算出 `10%` 是 `6px`，放到两行中间。第二行就会超出下方的轮廓。",
+      "试着改用固定的 `6px` 间隔。第一次计算时就知道间隔大小，网格因此会增高到 `66px`。表单行数不固定时，也可以使用 `rem` 长度，既能预先计入间隔，也能随根元素字号缩放。"
+    ],
+    "ja": [
+      "グリッドで割合の隙間がはみ出す理由",
+      "内容で高さが決まるグリッドに `30px` の行が二つあります。割合の間隔と高さが互いに依存するので、固有の高さを求める段階では間隔を含めず `60px` になります。行を配置するときにその高さの `10%` を計算し、`6px` の隙間を入れます。二行目は下の輪郭線を越えます。",
+      "代わりに `6px` の固定値を試します。最初の計算から間隔が分かるのでグリッドは `66px` まで伸びます。行数が変わるフォームなら `rem` 単位の長さも最初から計算でき、ルートの文字サイズにも追従します。"
+    ],
+    "ko": [
+      "백분율 간격이 행을 그리드 밖으로 밀어내는 이유",
+      "콘텐츠로 높이가 정해지는 그리드에 `30px`인 행이 두 개 있습니다. 백분율 간격과 높이가 서로 의존하므로 고유 높이를 구할 때는 간격을 빼고 `60px`로 계산합니다. 행을 놓을 때는 이 높이의 `10%`를 계산해 `6px` 간격을 둡니다. 두 번째 행은 아래쪽 윤곽선을 넘어갑니다.",
+      "고정 간격 `6px`로 바꿔 보세요. 처음부터 간격을 계산할 수 있어 그리드가 `66px`까지 늘어납니다. 행 수가 달라지는 폼에서는 `rem` 단위 길이도 처음부터 계산에 들어가며 루트 글자 크기를 따라갑니다."
+    ],
+    "th": [
+      "ทำไมช่องว่างเปอร์เซ็นต์จึงดันแถวพ้นกริด",
+      "กริดที่สูงตามเนื้อหามีสองแถวสูงแถวละ `30px` ความสูงและช่องว่างแบบเปอร์เซ็นต์ต่างขึ้นกับอีกค่าหนึ่ง ตอนหาความสูงจากเนื้อหาจึงยังไม่นับช่องว่างและได้ `60px` จากนั้นตอนจัดแถวจะคำนวณ `10%` จากความสูงนั้นแล้วแทรกช่องว่าง `6px` ระหว่างแถว แถวที่สองจึงเลยกรอบด้านล่างออกไป",
+      "ลองเปลี่ยนเป็นช่องว่างคงที่ `6px` เมื่อรู้ขนาดช่องว่างตั้งแต่การคำนวณแรก กริดจะสูงขึ้นเป็น `66px` ฟอร์มที่มีจำนวนแถวเปลี่ยนได้ยังใช้ความยาวหน่วย `rem` เพื่อให้นับช่องว่างได้ตั้งแต่แรกและปรับตามขนาดตัวอักษรราก"
+    ],
+    "css": ".slots {\n  display: grid;\n  grid-auto-rows: 30px;\n  row-gap: 10%;\n  outline: 1px dashed;\n}\n\n.slots > div { background: #89b4ec66; }",
+    "html": "<div class=\"slots\">\n  <div>09:00</div>\n  <div>10:00</div>\n</div>",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/gap"
+  }
+]

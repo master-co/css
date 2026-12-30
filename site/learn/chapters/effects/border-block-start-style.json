@@ -1,0 +1,117 @@
+[
+  {
+    "id": "identify-the-opening-line",
+    "keys": [
+      "solid",
+      "double",
+      "none"
+    ],
+    "en": [
+      "Find the chapter’s opening rule",
+      "Draw a continuous 6px line along the right side of the vertical chapter heading. The 10px padding keeps the characters away from it.",
+      "Replace the single line with two strokes inside the same 6px. The heading’s horizontal position stays unchanged. Use `bys-double` when the weight and color already come from your heading style.",
+      "Remove the opening rule. The heading takes 6px less horizontal space, and the 10px padding remains."
+    ],
+    "tw": [
+      "找出章節的起始線",
+      "在直排章節標題的右側畫出連續的 6px 實線。10px 內距讓文字和線條保持距離。",
+      "在同樣的 6px 之內，用兩條線取代單線。標題的水平位置保持不變。標題樣式已經指定粗細和顏色時，用 `bys-double` 就可以切換。",
+      "移除起始線。標題少占 6px 的水平空間，10px 內距仍然保留。"
+    ],
+    "cn": [
+      "找出章节的起始线",
+      "在竖排章节标题的右侧画出连续的 6px 实线。10px 内边距让文字和线条保持距离。",
+      "在同样的 6px 内，用两条线替换单线。标题的水平位置保持不变。标题样式已经指定粗细和颜色时，用 `bys-double` 就能切换。",
+      "移除起始线。标题少占 6px 的水平空间，10px 内边距仍然保留。"
+    ],
+    "ja": [
+      "章の始まりの線を見つける",
+      "縦書きの章見出しの右側に 6px の実線を引きます。10px のパディングで文字との間を空けています。",
+      "同じ 6px の中で 1 本の線を 2 本に変えます。見出しの横位置は変わりません。太さと色を見出しのスタイルで指定してあれば `bys-double` で切り替えられます。",
+      "始端の線を取り除きます。見出しが占める横幅が 6px 減り、10px のパディングは残ります。"
+    ],
+    "ko": [
+      "장의 시작을 알리는 선 찾기",
+      "세로로 쓴 장 제목의 오른쪽에 6px 실선을 그립니다. 10px 패딩으로 글자와 선 사이를 띄웁니다.",
+      "같은 6px 안에서 한 선을 두 획으로 바꿉니다. 제목의 가로 위치는 그대로입니다. 두께와 색상이 제목 스타일에 이미 있다면 `bys-double`로 전환하세요.",
+      "시작 선을 제거합니다. 제목이 차지하는 가로 공간은 6px 줄어들고 패딩 10px은 남습니다."
+    ],
+    "th": [
+      "หาเส้นเปิดบท",
+      "วาดเส้นทึบต่อเนื่องหนา 6px ทางขวาของชื่อบทแนวตั้ง ระยะห่างด้านใน 10px ช่วยแยกตัวอักษรออกจากเส้น",
+      "เปลี่ยนเส้นเดียวเป็นสองเส้นในพื้นที่ 6px เดิม ตำแหน่งแนวนอนของหัวข้อยังเท่าเดิม ใช้ `bys-double` เมื่อสไตล์หัวข้อกำหนดความหนากับสีไว้แล้ว",
+      "เอาเส้นเปิดบทออก หัวข้อใช้พื้นที่แนวนอนน้อยลง 6px และยังมีระยะห่างด้านใน 10px"
+    ]
+  },
+  {
+    "id": "different-writing-modes",
+    "en": [
+      "Choose the heading or the chapter",
+      "A vertical chapter can contain a horizontal heading. When `writing-mode: horizontal-tb` is set on that heading, its block-start rule goes above its text. Move the rule to the surrounding vertical chapter if it should mark the right edge of the chapter instead.",
+      "In this example the vertical line runs the full `9rem` height of `.chapter`. Move only `border-block-start` to `.chapter h2`. The line now runs horizontally across the `6em` heading, even when its text wraps."
+    ],
+    "tw": [
+      "選擇把線放在標題或章節",
+      "直排章節可以包含橫排標題。標題設定 `writing-mode: horizontal-tb` 時，區塊起始線會在標題文字上方。若要標示整章的右緣，就把規則移到外層的直排章節。",
+      "範例的垂直線沿著 `.chapter` 的右緣，高度為 `9rem`。只把 `border-block-start` 移到 `.chapter h2`，線條就會改為橫跨 `6em` 寬的標題，即使標題文字換行也一樣。"
+    ],
+    "cn": [
+      "选择把线放在标题还是章节",
+      "竖排章节可以包含横排标题。标题设置 `writing-mode: horizontal-tb` 时，块起始线会在标题文字上方。如果要标记整章的右边缘，就把规则移到外层的竖排章节。",
+      "示例中的竖线沿着 `.chapter` 的右边缘，高度为 `9rem`。只把 `border-block-start` 移到 `.chapter h2`，线条就会改为横跨 `6em` 宽的标题，即使标题文字换行也一样。"
+    ],
+    "ja": [
+      "見出しと章のどちらに線を付けるか",
+      "縦書きの章に横書きの見出しが入ることがあります。見出しに `writing-mode: horizontal-tb` を指定するとブロック始端の線は文字の上に付きます。章の右端を示すなら外側の縦書きの章に指定を移します。",
+      "例の縦線は `.chapter` の高さ `9rem` いっぱいに伸びます。`border-block-start` だけを `.chapter h2` に移します。今度は見出しの文字が折り返しても、幅 `6em` の横線が見出しの上に付きます。"
+    ],
+    "ko": [
+      "제목과 장 중 선을 둘 요소 선택하기",
+      "세로로 쓴 장에 가로 제목이 들어갈 수 있습니다. 제목에 `writing-mode: horizontal-tb`를 지정하면 블록 시작 선은 제목 글자 위에 옵니다. 장 전체의 오른쪽 가장자리를 표시하려면 바깥쪽 세로쓰기 장으로 규칙을 옮기세요.",
+      "예제의 세로선은 `.chapter`의 전체 높이인 `9rem`만큼 이어집니다. `border-block-start`만 `.chapter h2`로 옮겨 보세요. 이제 제목이 줄바꿈되어도 `6em` 너비의 제목 위에 가로선이 그려집니다."
+    ],
+    "th": [
+      "เลือกว่าจะใส่เส้นที่หัวข้อหรือทั้งบท",
+      "บทที่เขียนแนวตั้งอาจมีหัวข้อแนวนอน เมื่อตั้ง `writing-mode: horizontal-tb` ที่หัวข้อ เส้นต้นบล็อกจะอยู่เหนือข้อความ หากต้องการระบุขอบขวาของทั้งบท ให้ย้ายกฎไปยังบทแนวตั้งที่ครอบอยู่",
+      "เส้นแนวตั้งในตัวอย่างยาวเต็มความสูง `9rem` ของ `.chapter` ลองย้ายเฉพาะ `border-block-start` ไปไว้ที่ `.chapter h2` เส้นจะเปลี่ยนเป็นแนวนอนพาดเต็มความกว้าง `6em` ของหัวข้อแม้ข้อความขึ้นบรรทัดใหม่"
+    ],
+    "css": ".chapter {\n  writing-mode: vertical-rl;\n  block-size: 12rem;\n  inline-size: 9rem;\n  border-block-start: 6px double currentColor;\n  padding-block-start: .5rem;\n}\n\n.chapter h2 {\n  writing-mode: horizontal-tb;\n  font-size: 1rem;\n  width: 6em;\n  margin: 0;\n}",
+    "html": "<section class=\"chapter\" lang=\"ja\">\n  <h2>第一章　季節の手紙</h2>\n  <p>春の雨が上がった。</p>\n</section>"
+  },
+  {
+    "id": "leftover-top-border",
+    "en": [
+      "Track down a second line in vertical text",
+      "The two editions share a heading style that still contains an old `border-top`. In horizontal text both sets of declarations target the top, so the later blue double line wins. In `vertical-rl` the blue line goes on the right and the original 3px red line remains at the top.",
+      "Move `border-top` to the end of the rule. Only the horizontal heading changes, turning its blue line red. To keep one blue line in both editions, remove `border-top` altogether. You can now replace the `border-block-start-style` declaration with `bys-double` on each heading."
+    ],
+    "tw": [
+      "找出直排多出來的線",
+      "兩個版本共用標題樣式，裡面還留著舊的 `border-top`。橫排時兩組宣告都指向頂邊，所以後寫的藍色雙線生效。換成 `vertical-rl`，藍線移到右邊，原本 3px 的紅線仍留在頂邊。",
+      "把 `border-top` 移到規則最後。只有橫排標題會變，藍線換成了紅線。若兩個版本都只要藍色雙線，請直接移除 `border-top`。接著就可以在各標題加上 `bys-double`，取代 `border-block-start-style` 宣告。"
+    ],
+    "cn": [
+      "找出竖排多出来的线",
+      "两个版本共用标题样式，里面还留着旧的 `border-top`。横排时两组声明都指向顶边，所以后写的蓝色双线生效。换成 `vertical-rl`，蓝线移到右边，原来 3px 的红线仍留在顶边。",
+      "把 `border-top` 移到规则最后。只有横排标题会变，蓝线换成了红线。如果两个版本都只要蓝色双线，请直接移除 `border-top`。接着就可以在各标题上添加 `bys-double`，替代 `border-block-start-style` 声明。"
+    ],
+    "ja": [
+      "縦書きだけに余分な線が出る原因",
+      "両方の版で共用する見出しのスタイルに、以前の `border-top` が残っています。横書きでは両方の指定が上辺に適用されるので、後に書いた青い二重線が優先されます。`vertical-rl` では青い線が右辺に移り、上辺には元の 3px の赤い線が残ります。",
+      "`border-top` をルールの末尾に移すと、横書きの見出しだけ青い線が赤い線に変わります。どちらの版も青い二重線だけにするには、`border-top` を削除します。その上で各見出しに `bys-double` を付ければ、`border-block-start-style` の宣言を置き換えられます。"
+    ],
+    "ko": [
+      "세로쓰기에서 선이 하나 더 생기는 이유",
+      "두 판본에서 공통으로 쓰는 제목 스타일에 예전 `border-top`이 남아 있습니다. 가로쓰기에서는 두 설정 모두 위쪽에 적용되므로 나중에 쓴 파란 겹선이 우선합니다. `vertical-rl`에서는 파란 선이 오른쪽에 그려지고 기존 3px짜리 빨간 선이 위쪽에 남습니다.",
+      "`border-top`을 규칙 맨 뒤로 옮겨 보세요. 가로쓰기 제목에서만 파란 선이 빨간 선으로 바뀝니다. 두 판본 모두 파란 겹선만 남기려면 `border-top`을 제거하세요. 이제 각 제목에 `bys-double`을 붙여 `border-block-start-style` 선언을 대체할 수 있습니다."
+    ],
+    "th": [
+      "หาสาเหตุของเส้นที่เกินมาในแนวตั้ง",
+      "ทั้งสองฉบับใช้สไตล์หัวเรื่องร่วมกันและยังมี `border-top` เดิมอยู่ ในแนวนอนการประกาศทั้งสองชุดมีผลที่ขอบบนเหมือนกัน เส้นคู่สีน้ำเงินที่เขียนทีหลังจึงมีผล เมื่อใช้ `vertical-rl` เส้นสีน้ำเงินจะไปอยู่ทางขวา ส่วนเส้นสีแดงเดิมขนาด 3px ยังคงอยู่ด้านบน",
+      "ลองย้าย `border-top` ไปท้ายกฎ มีเพียงหัวเรื่องแนวนอนที่เปลี่ยนจากเส้นสีน้ำเงินเป็นสีแดง หากต้องการเฉพาะเส้นคู่สีน้ำเงินในทั้งสองฉบับ ให้เอา `border-top` ออก จากนั้นเพิ่ม `bys-double` ที่หัวเรื่องแต่ละอันแทนการประกาศ `border-block-start-style` ได้"
+    ],
+    "css": ".edition {\n  display: flex;\n  align-items: flex-start;\n  gap: 24px;\n}\n.edition h2 {\n  margin: 0;\n  padding: 8px;\n  font-size: 20px;\n  border-top: 3px solid #963a23;\n  border-block-start-width: 6px;\n  border-block-start-color: #225784;\n  border-block-start-style: double;\n}\n.book {\n  writing-mode: vertical-rl;\n}",
+    "html": "<div class=\"edition\" lang=\"ja\">\n  <h2>春の旅</h2>\n  <h2 class=\"book\">春の旅</h2>\n</div>",
+    "source": "https://drafts.csswg.org/css-logical-1/#box"
+  }
+]

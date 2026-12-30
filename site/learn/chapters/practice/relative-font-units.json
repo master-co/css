@@ -1,0 +1,111 @@
+[
+  {
+    "id": "nested-multipliers",
+    "en": [
+      "Apply the same rule one level deeper",
+      "A has a `24px` font. With `font-size: 1.5em` on each span, B gets `36px`. A second span inside B sees a parent at `36px` and grows to `54px`. The multiplier runs again because both spans match the rule.",
+      "Change only the selector to `article > span`. The inner span now inherits B's computed `36px`. It has no declaration telling it to multiply again. Try this check when a nested list or a caption inside a label gets unexpectedly large."
+    ],
+    "tw": [
+      "往內一層套用同一條規則",
+      "A 的字級是 `24px`。每個 span 都設 `font-size: 1.5em` 時，B 得到 `36px`。B 裡的另一個 span 看到父層已是 `36px`，於是長到 `54px`。兩個 span 都符合規則，因此倍率又套用了一次。",
+      "只把選擇器改為 `article > span`。內層 span 現在繼承 B 算好的 `36px`，沒有宣告要求它再乘一次。遇到巢狀清單或標籤裡的說明文字突然變很大，可以這樣檢查。"
+    ],
+    "cn": [
+      "往里一层应用同一条规则",
+      "A 的字号是 `24px`。每个 span 都设 `font-size: 1.5em` 时，B 得到 `36px`。B 里面另一个 span 的父元素已经是 `36px`，于是它增大到 `54px`。两个 span 都匹配规则，所以倍率又应用了一次。",
+      "只把选择器改为 `article > span`。内层 span 现在继承 B 算出的 `36px`，没有声明要求它再乘一次。遇到嵌套列表或标签里的说明文字突然变得很大，可以这样检查。"
+    ],
+    "ja": [
+      "もう一段内側に同じ規則を適用する",
+      "A の文字サイズは `24px` です。各 span に `font-size: 1.5em` を指定すると B は `36px` になります。B の中の span は親が `36px` なので `54px` まで大きくなります。両方の span が規則に一致するため、もう一度倍率が掛かります。",
+      "セレクターだけを `article > span` に変えます。内側の span は B の計算値 `36px` を継承します。もう一度掛ける宣言はありません。入れ子のリストやラベル内の説明が急に大きくなったときに試してください。"
+    ],
+    "ko": [
+      "한 단계 안쪽에 같은 규칙 적용하기",
+      "A의 글꼴 크기는 `24px`입니다. 각 span에 `font-size: 1.5em`을 지정하면 B는 `36px`이 됩니다. B 안의 span은 부모가 이미 `36px`이므로 `54px`까지 커집니다. 두 span 모두 규칙에 일치해서 배율이 한 번 더 적용됩니다.",
+      "선택자만 `article > span`으로 바꾸세요. 안쪽 span은 B에서 계산한 `36px`을 상속합니다. 한 번 더 곱하라는 선언이 없습니다. 중첩 목록이나 레이블 안의 설명이 갑자기 커질 때 확인해 보세요."
+    ],
+    "th": [
+      "ใช้กฎเดิมกับชั้นที่ซ้อนลึกลงไป",
+      "A มีขนาดฟอนต์ `24px` เมื่อตั้ง `font-size: 1.5em` ให้ทุก span ตัว B จะได้ `36px` ส่วน span ภายใน B มีแม่ขนาด `36px` อยู่แล้ว จึงขยายเป็น `54px` ตัวคูณทำงานอีกรอบเพราะ span ทั้งสองตรงกับกฎ",
+      "ลองเปลี่ยนเฉพาะซีเล็กเตอร์เป็น `article > span` คราวนี้ span ด้านในสืบทอดค่าที่ B คำนวณแล้วคือ `36px` ไม่มีการประกาศให้คูณอีกครั้ง ลองตรวจวิธีนี้เมื่อรายการซ้อนหรือคำอธิบายในป้ายมีขนาดใหญ่ขึ้นผิดคาด"
+    ],
+    "css": "html { font-size: 16px; }\narticle { font-size: 24px; }\nspan {\n  display: block;\n  font-size: 1.5em;\n  padding: .5em;\n}",
+    "html": "<article>A<span>B<span>C</span></span></article>",
+    "source": "https://www.w3.org/TR/css-values-4/#em"
+  },
+  {
+    "id": "padding-at-each-level",
+    "en": [
+      "Which size determines the padding?",
+      "Restore the `span` selector. In the nested example the padding is half of each span's own font size. At `36px` that gives `18px` per side. At `54px` it gives `27px`. Writing the padding declaration before the size declaration produces the same result.",
+      "Give the article `padding: 1em` and set both spans to `padding: inherit`. They now receive the computed `24px` from the article even with their different font sizes. Explicit inheritance passes the resolved length along."
+    ],
+    "tw": [
+      "內距看哪一層的字級",
+      "先把選擇器改回 `span`。巢狀範例裡的內距是每個 span 自己字級的一半。字級 `36px` 時，每邊有 `18px`。字級 `54px` 時，每邊有 `27px`。把內距宣告寫在字級之前也會得到同樣的結果。",
+      "替 article 設 `padding: 1em`，讓兩個 span 都用 `padding: inherit`。雖然字級不同，兩者現在都會得到 article 算好的 `24px`。明確指定繼承時，傳下去的是已經算出的長度。"
+    ],
+    "cn": [
+      "内边距看哪一层的字号",
+      "先把选择器改回 `span`。嵌套示例里的内边距是每个 span 自身字号的一半。字号为 `36px` 时每边有 `18px`，字号为 `54px` 时每边有 `27px`。把内边距声明写在字号之前也会得到相同的结果。",
+      "给 article 设置 `padding: 1em`，两个 span 都用 `padding: inherit`。虽然字号不同，现在两者都会得到 article 算出的 `24px`。显式继承传递的是已经算出的长度。"
+    ],
+    "ja": [
+      "パディングが参照する文字サイズ",
+      "セレクターを `span` に戻します。入れ子の例でパディングは各 span 自身の文字サイズの半分です。`36px` なら各辺が `18px`、`54px` なら `27px` です。パディングの宣言を文字サイズより先に書いても同じ結果です。",
+      "article に `padding: 1em`、両方の span に `padding: inherit` を指定します。文字サイズが違っても両方が article で計算した `24px` を受け取ります。明示的な継承では解決済みの長さが伝わります。"
+    ],
+    "ko": [
+      "패딩의 기준이 되는 글꼴 크기",
+      "선택자를 `span`으로 되돌리세요. 중첩 예제에서 패딩은 각 span 자체 글꼴 크기의 절반입니다. `36px`이면 변마다 `18px`이고, `54px`이면 `27px`입니다. 패딩 선언을 글꼴 크기보다 먼저 써도 결과는 같습니다.",
+      "article에 `padding: 1em`을 지정하고 두 span에 `padding: inherit`을 지정하세요. 글꼴 크기는 달라도 두 요소 모두 article에서 계산한 `24px`을 받습니다. 명시적으로 상속하면 이미 계산된 길이가 전달됩니다."
+    ],
+    "th": [
+      "ขนาดใดกำหนดระยะด้านใน",
+      "เปลี่ยนซีเล็กเตอร์กลับเป็น `span` ในตัวอย่างที่ซ้อนกัน ระยะด้านในเท่ากับครึ่งหนึ่งของขนาดฟอนต์ของ span แต่ละตัว เมื่อฟอนต์มีขนาด `36px` จะได้ด้านละ `18px` ส่วน `54px` จะได้ด้านละ `27px` แม้จะเขียนการประกาศระยะด้านในก่อนขนาดฟอนต์ ผลลัพธ์ก็ยังเหมือนเดิม",
+      "กำหนด `padding: 1em` ที่ article แล้วใช้ `padding: inherit` กับ span ทั้งสอง แม้ฟอนต์มีขนาดต่างกัน ทั้งคู่จะรับค่า `24px` ที่คำนวณจาก article การสั่งให้สืบทอดโดยตรงส่งต่อความยาวที่คำนวณแล้ว"
+    ]
+  },
+  {
+    "id": "test-the-root",
+    "en": [
+      "Change the root independently",
+      "Set the font size of both spans to `1.5rem`. Both now measure `24px`. Change the root size from `16px` to `20px`. Both move to `30px` while the article stays at its fixed `24px`.",
+      "Now try `font-size: 1.5rem` on `html` itself. The root has no parent, so this calculation uses the initial font size. If that is `16px`, the root computes to `24px`. The same `1.5rem` on each span then yields `36px`.",
+      "The explicit root size makes the exercise reproducible. In a product, try leaving the root at the browser default. Increase the preferred font size in the browser settings and check whether headings, line spacing and nearby controls can grow together."
+    ],
+    "tw": [
+      "單獨改變根元素",
+      "將兩個 span 的字級都設為 `1.5rem`。兩個字級現在都是 `24px`。把根元素從 `16px` 改成 `20px`，兩者都會變成 `30px`，article 則保持原本固定的 `24px`。",
+      "接著在 `html` 本身試試 `font-size: 1.5rem`。根元素沒有父元素，這次要用初始字級計算。若初始字級為 `16px`，根元素就會得到 `24px`。兩個 span 同樣設為 `1.5rem`，算出來都是 `36px`。",
+      "這個練習明確設定根字級，方便重現結果。在產品裡可以試著讓根元素沿用瀏覽器預設值。到瀏覽器設定放大偏好的字級，檢查標題、行距和旁邊的控制項能否一起變大。"
+    ],
+    "cn": [
+      "单独改变根元素",
+      "把两个 span 的字号都设为 `1.5rem`。两个字号现在都是 `24px`。把根元素从 `16px` 改为 `20px`，两者都会变成 `30px`，article 则保持原本固定的 `24px`。",
+      "接着在 `html` 自身试试 `font-size: 1.5rem`。根元素没有父元素，这次要用初始字号计算。如果初始字号为 `16px`，根元素就会得到 `24px`。两个 span 同样设为 `1.5rem`，算出来都是 `36px`。",
+      "练习中显式设置根字号，便于复现结果。在产品中可以尝试让根元素沿用浏览器默认值。在浏览器设置中调大首选字号，检查标题、行距和旁边的控件能否一起变大。"
+    ],
+    "ja": [
+      "ルートだけを変える",
+      "両方の span の文字サイズを `1.5rem` にします。どちらも `24px` になります。ルートを `16px` から `20px` に変えると両方が `30px` になり、article は指定した `24px` のままです。",
+      "今度は `html` 自身に `font-size: 1.5rem` を指定します。ルートには親がないため、文字サイズの初期値が基準です。初期値が `16px` ならルートは `24px` になります。各 span に指定した同じ `1.5rem` の計算結果は `36px` です。",
+      "ここでは再現しやすいようルートのサイズを明示しています。製品ではブラウザーの既定値を生かす方法も試しましょう。ブラウザーの設定で標準の文字サイズを大きくし、見出しや行間、隣の操作部品が一緒に大きくなれるかを確認します。"
+    ],
+    "ko": [
+      "루트 크기만 바꾸기",
+      "두 span의 글꼴 크기를 모두 `1.5rem`으로 지정합니다. 둘 다 `24px`이 됩니다. 루트 크기를 `16px`에서 `20px`로 바꾸면 둘 다 `30px`로 커지고 article은 지정된 `24px`을 유지합니다.",
+      "이제 `html` 자체에 `font-size: 1.5rem`을 적용해 보세요. 루트에는 부모가 없으므로 글꼴 크기의 초깃값을 기준으로 계산합니다. 초깃값이 `16px`이면 루트는 `24px`이 됩니다. 각 span에 지정한 같은 `1.5rem`은 `36px`로 계산됩니다.",
+      "이 실습에서는 결과를 재현하기 위해 루트 크기를 명시했습니다. 실제 제품에서는 브라우저 기본값을 그대로 써 보세요. 브라우저 설정에서 기본 글꼴 크기를 키워 제목과 줄 간격, 주변 컨트롤이 함께 커질 수 있는지 확인하세요."
+    ],
+    "th": [
+      "เปลี่ยนเฉพาะขนาดที่ราก",
+      "ตั้งขนาดฟอนต์ของ span ทั้งสองเป็น `1.5rem` ทั้งคู่จะได้ `24px` เมื่อเปลี่ยนขนาดที่รากจาก `16px` เป็น `20px` ทั้งคู่จะขยายเป็น `30px` ส่วน article ยังคงค่า `24px` ที่กำหนดไว้",
+      "ลองใช้ `font-size: 1.5rem` กับ `html` เอง องค์ประกอบรากไม่มีแม่จึงใช้ขนาดฟอนต์เริ่มต้นเป็นฐาน หากค่าเริ่มต้นคือ `16px` รากจะมีขนาด `24px` เมื่อตั้ง `1.5rem` เหมือนกันให้กับ span ทั้งสอง แต่ละตัวจึงได้ `36px`",
+      "แบบฝึกนี้ระบุขนาดที่รากเพื่อให้ทดลองซ้ำได้ ในผลิตภัณฑ์จริงลองคงค่าเริ่มต้นของเบราว์เซอร์ไว้ที่ราก เพิ่มขนาดฟอนต์ที่ต้องการในหน้าตั้งค่าเบราว์เซอร์แล้วตรวจว่าหัวข้อ ระยะบรรทัด และตัวควบคุมข้างเคียงขยายตามกันได้หรือไม่"
+    ],
+    "source": "https://www.w3.org/TR/css-values-4/#rem"
+  }
+]

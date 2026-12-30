@@ -1,0 +1,115 @@
+[
+  {
+    "id": "measure-the-line",
+    "en": [
+      "Measure the direction letters follow",
+      "In the preview, `writing-mode: vertical-rl` on the blue box makes the inline axis vertical. Inspect its top and bottom edges. With `auto`, the box uses the frame’s `120px` height. Setting `inline-size: 80px` gives the content a shorter line. Add `4px` of padding at each end and the blue box measures `88px` from top to bottom.",
+      "Watch where the letters move. In this writing mode the next line forms to the left. The exact number of letters per line depends on the browser and font, so compare the length of the blue box and which letters share a line."
+    ],
+    "tw": [
+      "沿著字母排列的方向量測",
+      "預覽在藍色盒子上設定 `writing-mode: vertical-rl`，讓行內軸轉為垂直。檢查它的上下邊緣。使用 `auto` 時，盒子會用滿外框的 `120px` 高度。設定 `inline-size: 80px` 後，內容可用的行長變短了。兩端再加上各 `4px` 的內距，藍色盒子從上到下共 `88px`。",
+      "觀察字母移動的位置。這種書寫模式的新行會出現在左邊。每行確切能放幾個字母，取決於瀏覽器與字型。請比較藍色盒子的長度，以及哪些字母在同一行。"
+    ],
+    "cn": [
+      "沿字母排列的方向测量",
+      "预览在蓝色盒子上设置 `writing-mode: vertical-rl`，让行内轴转为垂直。检查它的上下边缘。使用 `auto` 时，盒子会用满外框的 `120px` 高度。设置 `inline-size: 80px` 后，内容可用的行长变短了。两端再加上各 `4px` 的内边距，蓝色盒子从上到下共 `88px`。",
+      "观察字母移动的位置。这种书写模式的新行会出现在左边。每行具体能放几个字母取决于浏览器和字体。请比较蓝色盒子的长度，以及哪些字母在同一行。"
+    ],
+    "ja": [
+      "文字の進む方向に測る",
+      "プレビューの青いボックスには `writing-mode: vertical-rl` があり、インライン軸は縦方向です。上下の端を確認します。`auto` のときは枠の高さ `120px` いっぱいに広がります。`inline-size: 80px` を指定すると内容の行長が短くなります。両端に `4px` ずつパディングがあるので、青いボックスの上端から下端までは `88px` です。",
+      "文字の移動に注目します。この書字方向では次の行が左にできます。1 行に入る文字数はブラウザーやフォントによって異なるので、青いボックスの長さと、どの文字が同じ行にあるかを比べます。"
+    ],
+    "ko": [
+      "글자가 진행하는 방향으로 측정하기",
+      "미리보기의 파란 상자에는 `writing-mode: vertical-rl`이 있어 인라인 축이 세로입니다. 위아래 끝을 확인하세요. `auto`일 때는 틀 높이 `120px`을 모두 씁니다. `inline-size: 80px`을 지정하면 내용이 쓸 수 있는 줄 길이가 짧아집니다. 양끝에 안쪽 여백 `4px`씩을 더해 파란 상자의 위에서 아래까지 길이는 `88px`입니다.",
+      "글자가 이동하는 위치를 보세요. 이 쓰기 모드에서 다음 줄은 왼쪽에 생깁니다. 한 줄의 정확한 글자 수는 브라우저와 글꼴마다 다르므로 파란 상자 길이와 같은 줄에 있는 글자를 비교하세요."
+    ],
+    "th": [
+      "วัดตามทิศทางที่ตัวอักษรเรียงกัน",
+      "ในตัวอย่าง `writing-mode: vertical-rl` ที่กล่องสีฟ้าทำให้แกนอินไลน์อยู่ในแนวตั้ง ตรวจขอบบนและล่าง เมื่อใช้ `auto` กล่องจะใช้ความสูงของกรอบเต็ม `120px` การตั้ง `inline-size: 80px` ทำให้บรรทัดเนื้อหาสั้นลง บวกระยะขอบในปลายละ `4px` แล้วกล่องสีฟ้าวัดจากบนลงล่างได้ `88px`",
+      "สังเกตว่าตัวอักษรย้ายไปที่ใด ในโหมดนี้บรรทัดถัดไปจะอยู่ทางซ้าย จำนวนตัวอักษรที่พอดีในหนึ่งบรรทัดขึ้นกับเบราว์เซอร์และแบบอักษร ให้เทียบความยาวกล่องสีฟ้าและดูว่าตัวอักษรใดอยู่บรรทัดเดียวกัน"
+    ]
+  },
+  {
+    "id": "choose-the-axis",
+    "keys": [
+      "auto",
+      "80px",
+      "fit-content"
+    ],
+    "en": [
+      "Choose a length along the text",
+      "Let the layout determine the length. A normal block in the same writing mode as its parent usually fills the available line.",
+      "Give the line a fixed size. The Master CSS class `size-x(80)` follows the inline axis even when that axis points down the page.",
+      "Use the available line length within the intrinsic bounds of the content. It can look like `auto` here. Set `writing-mode: vertical-rl` on `section` too and keep just `A B`. Now `auto` fills the height and `fit-content` hugs the two letters. A long unbreakable token can still overflow."
+    ],
+    "tw": [
+      "沿文字方向選擇長度",
+      "讓排版決定行長。一般區塊的書寫模式和父元素相同時，通常會填滿可用的一行。",
+      "給行長固定尺寸。即使行內軸朝向頁面下方，Master CSS 類別 `size-x(80)` 仍會跟著行內軸。",
+      "在內容固有尺寸的上下限內使用可用行長。在這裡可能與 `auto` 看起來一樣。也替 `section` 設定 `writing-mode: vertical-rl`，文字只留 `A B`。這時 `auto` 會用滿高度，`fit-content` 則縮短到剛好容納兩個字母。無法斷行的長字串仍可能溢出。"
+    ],
+    "cn": [
+      "沿文字方向选择长度",
+      "让布局决定行长。普通块的书写模式和父元素相同时，通常会填满可用的一行。",
+      "给行长固定尺寸。即使行内轴朝向页面下方，Master CSS 类 `size-x(80)` 仍会跟随行内轴。",
+      "在内容固有尺寸的上下限内使用可用行长。在这里看起来可能和 `auto` 一样。也给 `section` 设置 `writing-mode: vertical-rl`，文字只保留 `A B`。这时 `auto` 会占满高度，`fit-content` 则缩短到刚好容纳两个字母。无法断行的长字符串仍可能溢出。"
+    ],
+    "ja": [
+      "文字方向の長さを選ぶ",
+      "行長をレイアウトに任せます。親と同じ書字方向の通常ブロックは、使える行幅を埋めるのが一般的です。",
+      "行長を固定します。Master CSS のクラス `size-x(80)` はインライン軸が下向きの場合もその軸に沿います。",
+      "内容の固有サイズの範囲で、使える行長に合わせます。ここでは `auto` と同じに見えることがあります。`section` にも `writing-mode: vertical-rl` を指定して `A B` だけ残します。すると `auto` は高さを埋め、`fit-content` は 2 文字に合わせて短くなります。長くて分割できない文字列ははみ出すことがあります。"
+    ],
+    "ko": [
+      "텍스트 방향의 길이 선택하기",
+      "레이아웃이 길이를 정합니다. 부모와 쓰기 모드가 같은 일반 블록은 보통 사용 가능한 줄을 채웁니다.",
+      "줄 길이를 고정합니다. Master CSS 클래스 `size-x(80)`은 인라인 축이 페이지 아래를 향할 때도 해당 축을 따릅니다.",
+      "내용의 고유 크기 범위 안에서 가용 줄 길이를 사용합니다. 여기서는 `auto`와 같아 보일 수 있습니다. `section`에도 `writing-mode: vertical-rl`을 주고 `A B`만 남겨 보세요. `auto`는 세로 공간을 채우지만 `fit-content`는 두 글자에 맞춰 짧아집니다. 줄을 나눌 수 없는 긴 문자열은 여전히 넘칠 수 있습니다."
+    ],
+    "th": [
+      "เลือกความยาวตามแนวข้อความ",
+      "ให้เค้าโครงกำหนดความยาว บล็อกทั่วไปที่ใช้โหมดการเขียนเดียวกับองค์ประกอบแม่มักเต็มพื้นที่บรรทัด",
+      "กำหนดความยาวบรรทัดคงที่ คลาส Master CSS `size-x(80)` ทำงานตามแกนอินไลน์แม้แกนชี้ลงด้านล่างของหน้า",
+      "ใช้ความยาวบรรทัดที่มีภายในช่วงขนาดตามธรรมชาติของเนื้อหา ในตัวอย่างนี้อาจดูเหมือน `auto` ลองตั้ง `writing-mode: vertical-rl` ให้ `section` ด้วย แล้วเหลือข้อความแค่ `A B` คราวนี้ `auto` จะใช้ความสูงเต็มกรอบ ส่วน `fit-content` จะหดให้พอดีกับตัวอักษรสองตัว ข้อความยาวที่แบ่งไม่ได้ยังอาจล้น"
+    ]
+  },
+  {
+    "id": "one-physical-dimension",
+    "en": [
+      "When two names control the same dimension",
+      "Compare these two labels. In horizontal writing, the logical declaration sets the width. The height remains `48px`. In the vertical label the same declaration competes with `height`, because both now refer to physical height. The later declaration in the same rule wins, so the vertical label is `80px` tall.",
+      "Reverse the first two declarations and inspect the result. Only the vertical label changes height. When adapting a component to several languages, check that an older physical override does not defeat the new logical rule."
+    ],
+    "tw": [
+      "兩個名稱控制同一尺寸時",
+      "比較這兩個標籤。橫排時，邏輯宣告設定寬度，高度維持 `48px`。直排標籤中，同一項宣告會與 `height` 競爭，因為兩者現在都指向實體高度。同一條規則內，寫在後面的宣告會生效，所以直排標籤高 `80px`。",
+      "將前兩個宣告的順序對調，再檢查結果。只有直排標籤會改變高度。調整元件以支援多種語言時，請確認原有的實體尺寸設定不會蓋過新的邏輯規則。"
+    ],
+    "cn": [
+      "两个名称控制同一尺寸时",
+      "比较这两个标签。横排时，逻辑声明设置宽度，高度保持 `48px`。竖排标签中，同一条声明会与 `height` 竞争，因为两者现在都指向物理高度。同一条规则内，写在后面的声明会生效，所以竖排标签高 `80px`。",
+      "将前两个声明的顺序对调，再检查结果。只有竖排标签会改变高度。调整组件以支持多种语言时，请确认原有的物理尺寸设置不会覆盖新的逻辑规则。"
+    ],
+    "ja": [
+      "2 つの名前が同じ寸法を指定するとき",
+      "2 つのラベルを比べます。横書きでは論理的な指定が幅を決め、高さは `48px` のままです。縦書きでは同じ指定が `height` と競合します。どちらも物理的な高さを指すためです。同じ規則内では後の宣言が優先するので、縦書きのラベルの高さは `80px` になります。",
+      "最初の 2 つの宣言を入れ替えて結果を確認します。高さが変わるのは縦書きのラベルだけです。部品を多言語対応にするときは既存の物理的な指定が新しい論理的な指定に優先しないか確認します。"
+    ],
+    "ko": [
+      "두 이름이 같은 크기를 제어할 때",
+      "두 레이블을 비교합니다. 가로쓰기에서는 논리적 선언이 너비를 정하고 높이는 `48px`로 유지됩니다. 세로쓰기 레이블에서는 같은 선언이 `height`와 경쟁합니다. 두 속성이 물리적 높이를 가리키기 때문입니다. 같은 규칙에서 나중 선언이 우선하므로 세로쓰기 레이블은 높이가 `80px`입니다.",
+      "처음 두 선언의 순서를 바꿔 결과를 확인하세요. 세로쓰기 레이블만 높이가 바뀝니다. 여러 언어에 맞춰 컴포넌트를 바꿀 때 기존의 물리적 크기 지정이 새 논리적 규칙을 덮지 않는지 확인합니다."
+    ],
+    "th": [
+      "เมื่อสองชื่อควบคุมมิติเดียวกัน",
+      "เทียบป้ายสองป้ายนี้ ในการเขียนแนวนอน การประกาศเชิงตรรกะกำหนดความกว้าง ความสูงยังเป็น `48px` ในป้ายแนวตั้ง การประกาศเดียวกันจะแข่งขันกับ `height` เพราะทั้งคู่อ้างถึงความสูงทางกายภาพ ในกฎเดียวกันการประกาศที่อยู่หลังมีผลเหนือกว่า ป้ายแนวตั้งจึงสูง `80px`",
+      "สลับลำดับการประกาศสองรายการแรกแล้วตรวจผล เฉพาะป้ายแนวตั้งจะเปลี่ยนความสูง เมื่อปรับคอมโพเนนต์ให้รองรับหลายภาษา ให้ตรวจว่าการกำหนดขนาดทางกายภาพเดิมไม่ทับกฎเชิงตรรกะใหม่"
+    ],
+    "css": ".label {\n  height: 48px;\n  inline-size: 80px;\n  display: inline-block;\n  outline: 1px solid;\n}\n.vertical { writing-mode: vertical-rl; }",
+    "html": "<span class=\"label\">AB</span>\n<span class=\"label vertical\">AB</span>",
+    "source": "https://www.w3.org/TR/css-logical-1/#dimension-properties"
+  }
+]

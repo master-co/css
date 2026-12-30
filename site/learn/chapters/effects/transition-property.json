@@ -1,0 +1,209 @@
+[
+  {
+    "id": "changed-pair",
+    "en": [
+      "Separate the two changes on B",
+      "Checking B changes both position and opacity in one style update. The tile’s horizontal offset goes from zero to 110px. Its opacity drops from 1 to 0.45. Both changes have a new target value, regardless of the transition list.",
+      "Keep the duration at 900ms and compare the first moment after checking the box. If the tile is already at the far end, its position did not get an intermediate value. If it is still near the start but already pale, its opacity changed immediately. This comparison is easier to see at the beginning than at the end, when both versions look identical.",
+      "In the browser’s animation panel, select the transition on the tile. The property name tells you which change received those 900ms."
+    ],
+    "tw": [
+      "分開觀察 B 的兩個變化",
+      "勾選 B 後，同一次樣式更新會改變位置和不透明度。方塊的水平位移從零變成 110px，不透明度從 1 降到 0.45。無論轉場清單寫了什麼，這兩個屬性都有新的目標值。",
+      "維持 900ms 的時長，比較剛勾選的瞬間。若方塊已經到達另一端，表示位置沒有經過中間值。若仍在起點附近卻已經變淡，則是不透明度立即改變了。從開頭更容易看出差異，因為兩個版本結束時的外觀完全相同。",
+      "在瀏覽器的動畫面板選取方塊上的轉場。查看屬性名稱，就知道哪一項變化分到了這 900ms。"
+    ],
+    "cn": [
+      "分开观察 B 的两种变化",
+      "选中 B 后，同一次样式更新会改变位置和不透明度。方块的水平位移从零变成 110px，不透明度从 1 降到 0.45。无论过渡列表写了什么，这两个属性都有新的目标值。",
+      "保持 900ms 的时长，比较刚选中的瞬间。如果方块已经到达另一端，说明位置没有经过中间值。如果仍在起点附近却已经变淡，则是不透明度立即改变了。从开头更容易看出差异，因为两个版本结束时的外观完全一样。",
+      "在浏览器的动画面板选中方块的过渡。查看属性名，就知道哪一项变化分到了这 900ms。"
+    ],
+    "ja": [
+      "B の二つの変化を見分ける",
+      "B をオンにすると、一度のスタイル更新で位置と不透明度が変わります。横移動はゼロから 110px に、不透明度は 1 から 0.45 になります。トランジションのリストにかかわらず両方に新しい目標値があります。",
+      "所要時間を 900ms に保ち、オンにした直後を比べます。すでに反対側に着いていれば位置には中間値が使われていません。開始位置に近いのにすでに薄ければ不透明度がすぐに変わっています。終点ではどちらも同じ外観になるため、初めに比べるほうが簡単です。",
+      "ブラウザーのアニメーションパネルでタイルのトランジションを選びます。プロパティ名を見れば、どの変化に 900ms が割り当てられたか分かります。"
+    ],
+    "ko": [
+      "B에서 바뀌는 두 값 구분하기",
+      "B를 선택하면 한 번의 스타일 업데이트에서 위치와 불투명도가 바뀝니다. 타일의 가로 이동은 0에서 110px로, 불투명도는 1에서 0.45로 바뀝니다. 전환 목록과 관계없이 두 속성 모두 새 목표값이 있습니다.",
+      "지속 시간을 900ms로 유지하고 선택한 직후를 비교하세요. 타일이 이미 반대쪽 끝에 있다면 위치에는 중간값이 없었습니다. 시작점 근처인데 이미 흐리다면 불투명도가 즉시 바뀐 것입니다. 마지막에는 두 상태가 같아지므로 시작 부분에서 비교하기가 쉽습니다.",
+      "브라우저의 애니메이션 패널에서 타일의 전환을 선택하세요. 속성 이름을 보면 어떤 변화에 900ms가 할당됐는지 알 수 있습니다."
+    ],
+    "th": [
+      "แยกดูสองค่าที่เปลี่ยนบน B",
+      "เมื่อเลือก B ตำแหน่งและความทึบจะเปลี่ยนในการอัปเดตสไตล์ครั้งเดียว ระยะเลื่อนแนวนอนของแผ่นเปลี่ยนจากศูนย์เป็น 110px ความทึบลดจาก 1 เป็น 0.45 ทั้งสองค่ามีเป้าหมายใหม่เสมอไม่ว่าจะระบุรายการทรานซิชันแบบไหน",
+      "คงระยะเวลา 900ms แล้วเทียบช่วงที่เพิ่งเลือก หากแผ่นไปถึงปลายทางทันที แสดงว่าตำแหน่งไม่ได้ผ่านค่าระหว่างทาง หากแผ่นยังอยู่ใกล้จุดเริ่มแต่จางแล้ว แสดงว่าความทึบเปลี่ยนทันที ดูช่วงต้นจะแยกได้ง่ายกว่าช่วงจบที่ทั้งสองแบบดูเหมือนกัน",
+      "เลือกทรานซิชันของแผ่นในแผงแอนิเมชันของเบราว์เซอร์ ชื่อพร็อพเพอร์ตีจะบอกว่าค่าใดได้รับเวลา 900ms"
+    ]
+  },
+  {
+    "id": "property-list",
+    "keys": [
+      "opacity",
+      "translate",
+      "opacity, translate",
+      "all",
+      "none"
+    ],
+    "en": [
+      "Choose a set of properties",
+      "Fade the entire tile, including its text. The independent position change takes effect immediately.",
+      "Slide the tile. An update to a `transform` function list has a different property name and will not match this entry.",
+      "One duration of `900ms` applies to both changes. If you give two durations, the first belongs to the fade and the second to the slide.",
+      "Match all eligible properties whose values change. A duration is still required for visible interpolation.",
+      "Start no transitions. Use this keyword alone. Mixing it with names in a comma-separated list invalidates the declaration."
+    ],
+    "tw": [
+      "選擇一組屬性",
+      "讓整個方塊連同文字一起淡化，獨立的位置變化會立即生效。",
+      "讓方塊滑動。修改 `transform` 函式清單時，因為屬性名稱不同，不會符合這一項。",
+      "只設一個 `900ms` 時，兩個變化都會用這個時長。若設定兩個時長，第一個對應淡化，第二個對應滑動。",
+      "涵蓋所有值有改變且可轉場的屬性。仍需指定時長才能看到中間過程。",
+      "不啟動任何轉場。這個關鍵字要單獨使用，與屬性名稱放在同一份逗號分隔清單中會使宣告失效。"
+    ],
+    "cn": [
+      "选择一组属性",
+      "让整个方块连同文字一起淡化，独立的位置变化会立即生效。",
+      "让方块滑动。修改 `transform` 函数列表时，因为属性名不同，不会匹配这一项。",
+      "只设一个 `900ms` 时，两种变化都会使用这个时长。如果设置两个时长，第一个对应淡化，第二个对应滑动。",
+      "匹配所有值发生改变且可以过渡的属性。仍需指定时长才能看到中间过程。",
+      "不启动任何过渡。这个关键字要单独使用，与属性名放在同一个逗号分隔列表里会导致声明失效。"
+    ],
+    "ja": [
+      "対象のプロパティを選ぶ",
+      "文字を含むタイル全体をフェードさせます。個別の位置の変更はすぐに反映されます。",
+      "タイルを滑らせます。`transform` の関数リストの更新はプロパティ名が違うため一致しません。",
+      "`900ms` だけを指定すると両方に適用されます。時間を二つ指定すると、最初がフェードに、二つ目が移動に対応します。",
+      "値が変わったプロパティのうち、トランジションが可能なものをすべて対象にします。補間を目で見るには時間の指定が必要です。",
+      "トランジションを開始しません。このキーワードは単独で使います。カンマ区切りでプロパティ名と混ぜると宣言は無効になります。"
+    ],
+    "ko": [
+      "대상 속성 선택하기",
+      "글자를 포함한 타일 전체가 서서히 흐려집니다. 별도 위치 변경은 즉시 적용됩니다.",
+      "타일이 미끄러지듯 움직입니다. `transform` 함수 목록은 속성 이름이 달라 이 항목에 해당하지 않습니다.",
+      "지속 시간을 `900ms` 하나만 지정하면 두 변화에 모두 적용됩니다. 두 개를 지정하면 첫 번째는 흐려지는 효과, 두 번째는 이동에 적용됩니다.",
+      "값이 바뀌고 전환할 수 있는 모든 속성이 대상입니다. 중간 과정을 보려면 지속 시간이 필요합니다.",
+      "전환을 시작하지 않습니다. 이 키워드는 단독으로 사용합니다. 쉼표로 구분한 목록에 속성 이름과 섞으면 선언이 무효가 됩니다."
+    ],
+    "th": [
+      "เลือกชุดพร็อพเพอร์ตี",
+      "ค่อย ๆ ทำให้ทั้งแผ่นรวมข้อความจางลง ส่วนตำแหน่งที่เปลี่ยนแยกจะมีผลทันที",
+      "ให้แผ่นเคลื่อนแบบไหล การแก้รายการฟังก์ชันใน `transform` ใช้ชื่อพร็อพเพอร์ตีต่างกัน จึงไม่ตรงกับรายการนี้",
+      "หากกำหนดระยะเวลาเพียงค่าเดียวเป็น `900ms` ทั้งสองเอฟเฟกต์จะใช้ค่านี้ หากกำหนดสองค่า ค่าแรกใช้กับการจาง ส่วนค่าที่สองใช้กับการเลื่อน",
+      "เลือกพร็อพเพอร์ตีที่เปลี่ยนค่าทุกตัวที่รองรับทรานซิชัน ยังต้องกำหนดระยะเวลาเพื่อให้เห็นค่าระหว่างทาง",
+      "ไม่เริ่มทรานซิชันใด ๆ ใช้คีย์เวิร์ดนี้ตัวเดียว การใส่ร่วมกับชื่อพร็อพเพอร์ตีในรายการคั่นด้วยจุลภาคจะทำให้การประกาศใช้ไม่ได้"
+    ]
+  },
+  {
+    "id": "matching-timings",
+    "en": [
+      "Map each name to a duration",
+      "Use the keyboard to focus the file link. When `:focus-visible` matches, the text changes color, the link lifts by 2px and a shadow appears. Its list has three properties but only two durations. When the browser runs out of durations it starts the duration list again. The text and shadow take 100ms each. The lift takes 240ms.",
+      "Swap the first and second property names without moving the durations. The color now takes 240ms and the lift takes 100ms. This is a useful check when a component changes speed after a refactor that merely reordered a list.",
+      "Extra durations beyond the property count have no effect. Repetition and truncation happen when the timings are used. The inspector can still show the original two durations for all three names."
+    ],
+    "tw": [
+      "將名稱與時長配對",
+      "用鍵盤將焦點移到檔案連結。符合 `:focus-visible` 時，文字會變色，連結會上移 2px 並加上陰影。屬性清單有三項，時長只有兩項。瀏覽器用完時長後，會再從清單開頭取值。因此文字和陰影各用 100ms，上移則用 240ms。",
+      "只調換前兩個屬性名稱，時長順序不變。現在變色要 240ms，上移只要 100ms。重構時若只是調整清單順序，元件的變化速度卻跟著改變，可以用這個方法檢查。",
+      "超出屬性數量的多餘時長不會生效。重複或截短清單是在實際套用時發生，因此即使有三個屬性名稱，開發者工具仍可能只顯示原本兩個時長。"
+    ],
+    "cn": [
+      "将名称与时长配对",
+      "用键盘将焦点移到文件链接。匹配 `:focus-visible` 时，文字会变色，链接会上移 2px 并加上阴影。属性列表有三项，时长只有两项。浏览器用完时长后，会重新从列表开头取值。因此文字和阴影各用 100ms，上移则用 240ms。",
+      "只交换前两个属性名，时长顺序不变。现在变色需要 240ms，上移只要 100ms。如果重构时只是调整了列表顺序，组件的变化速度却跟着改变，可以用这个方法检查。",
+      "超出属性数量的多余时长不会生效。重复或截短列表发生在实际应用时，因此即使有三个属性名，开发者工具也可能只显示原来的两个时长。"
+    ],
+    "ja": [
+      "各プロパティ名と時間を対応させる",
+      "キーボードでファイルへのリンクにフォーカスします。`:focus-visible` に一致すると、文字色が変わり、リンクが 2px 浮き上がって影が付きます。プロパティは三つ、時間は二つです。ブラウザーは時間を使い切ると先頭に戻ります。文字色と影は各 100ms、浮き上がりは 240ms です。",
+      "時間は変えず最初の二つのプロパティ名を入れ替えます。今度は色が 240ms、浮き上がりが 100ms になります。整理のためにリストを並べ替えただけで速さが変わったときに確認したい点です。",
+      "プロパティ数を超える時間は使われません。繰り返しや切り捨ては適用時に行うため、プロパティが三つでも開発者ツールには元の二つの時間が表示されることがあります。"
+    ],
+    "ko": [
+      "각 이름에 지속 시간 연결하기",
+      "키보드로 파일 링크에 초점을 옮기세요. `:focus-visible`이 일치하면 글자색이 바뀌고 링크가 2px 위로 올라가며 그림자가 생깁니다. 속성은 세 개인데 지속 시간은 두 개입니다. 브라우저는 지속 시간을 모두 사용하면 목록 처음으로 돌아옵니다. 글자색과 그림자는 각각 100ms, 이동은 240ms가 걸립니다.",
+      "시간은 그대로 두고 첫 번째와 두 번째 속성 이름만 맞바꿉니다. 이제 색은 240ms, 이동은 100ms입니다. 코드를 정리하면서 목록 순서만 바꿨는데 구성 요소의 속도가 달라졌다면 이 부분을 확인하세요.",
+      "속성 개수보다 많은 지속 시간은 쓰이지 않습니다. 반복과 잘라내기는 실제로 적용할 때 일어나므로 속성이 세 개여도 개발자 도구에는 원래의 시간 두 개가 표시될 수 있습니다."
+    ],
+    "th": [
+      "จับคู่ชื่อกับระยะเวลา",
+      "ใช้แป้นพิมพ์ย้ายโฟกัสไปที่ลิงก์ไฟล์ เมื่อตรงกับ `:focus-visible` ข้อความจะเปลี่ยนสี ลิงก์จะขยับขึ้น 2px และมีเงา รายการนี้มีพร็อพเพอร์ตีสามตัวแต่มีระยะเวลาสองค่า เมื่อใช้เวลาครบแล้ว เบราว์เซอร์จะกลับไปเริ่มที่ค่าแรก สีข้อความและเงาจึงใช้เวลาอย่างละ 100ms ส่วนการยกใช้ 240ms",
+      "ลองสลับชื่อพร็อพเพอร์ตีตัวแรกกับตัวที่สองโดยคงระยะเวลาไว้ตามเดิม ตอนนี้สีใช้ 240ms ส่วนการยกใช้ 100ms ถ้าปรับโค้ดเพียงสลับลำดับรายการแล้วความเร็วเปลี่ยน ให้ตรวจจุดนี้",
+      "ระยะเวลาที่เกินจำนวนพร็อพเพอร์ตีจะไม่มีผล การวนซ้ำและตัดรายการเกิดตอนนำไปใช้จริง เครื่องมือนักพัฒนาจึงอาจยังแสดงระยะเวลาเดิมสองค่าแม้มีชื่อสามชื่อ"
+    ],
+    "css": ".file {\n  display: inline-block;\n  padding: .5rem;\n  color: #234b63;\n  background: white;\n  transition-property: color, translate, box-shadow;\n  transition-duration: 100ms, 240ms;\n}\n.file:focus-visible {\n  color: #7c2655;\n  translate: 0 -2px;\n  box-shadow: 0 3px 8px #23384633;\n}\n@media (prefers-reduced-motion: reduce) {\n  .file { transition-property: none; }\n}",
+    "html": "<a class=\"file\" href=\"#report\">Report</a>\n<section id=\"report\">42</section>",
+    "source": "https://drafts.csswg.org/css-transitions/#transitions"
+  },
+  {
+    "id": "last-match",
+    "en": [
+      "Resolve overlapping names",
+      "The browser chooses the last entry that matches each changed longhand. For `all, opacity` paired with `300ms, 80ms`, opacity gets 80ms while the other eligible properties get 300ms. Reverse the names and the final `all` matches opacity too. Every eligible change now takes 80ms.",
+      "A shorthand name also matches its component properties. With `border-color, border-left-color` the second timing overrides the first for just the left border. This is useful for a row whose leading accent should react faster than the other sides. If the accent can move to the right in a translated interface, check which physical edge your rule names."
+    ],
+    "tw": [
+      "處理重疊的名稱",
+      "瀏覽器會為每個改變的個別屬性挑出最後一個符合的項目。`all, opacity` 搭配 `300ms, 80ms`，不透明度會用 80ms，其他可轉場的屬性則用 300ms。調換名稱後，最後的 `all` 也符合不透明度，因此所有可轉場的變化都只用 80ms。",
+      "簡寫名稱也會符合它所包含的屬性。使用 `border-color, border-left-color` 時，第二個時間只會覆寫左框線的設定。若資料列左側的強調色要比其他邊更快回應，這個寫法很實用。若翻譯後的介面可能把強調色移到右側，請確認規則指定的實際邊緣。"
+    ],
+    "cn": [
+      "处理重叠的名称",
+      "浏览器为每个发生改变的单独属性选择最后一个匹配项。`all, opacity` 搭配 `300ms, 80ms`，不透明度用 80ms，其他可以过渡的属性用 300ms。交换名称后，最后的 `all` 也匹配不透明度，因此所有可过渡的变化都只用 80ms。",
+      "简写名称也会匹配它包含的各个属性。使用 `border-color, border-left-color` 时，第二个时间只会覆盖左边框的设置。如果数据行左侧的强调色需要比其他边更快响应，这种写法很实用。如果翻译后的界面可能把强调色移到右侧，请确认规则指定的物理边缘。"
+    ],
+    "ja": [
+      "重複する名前の優先順位",
+      "ブラウザーは変化する個別プロパティごとに最後に一致した項目を選びます。`all, opacity` に `300ms, 80ms` を対応させると不透明度は 80ms、残りの対象は 300ms です。名前を逆にすると末尾の `all` が不透明度にも一致し、どの変化も 80ms になります。",
+      "一括指定の名前はそれを構成する個別プロパティにも一致します。`border-color, border-left-color` なら左枠だけ二つ目の時間が優先されます。行頭のアクセントをほかの辺より速く反応させたいときに便利です。翻訳でアクセントが右側に移る場合は、規則で指定した辺を確認します。"
+    ],
+    "ko": [
+      "겹치는 이름의 우선순위",
+      "브라우저는 변경된 개별 속성마다 마지막으로 일치한 항목을 선택합니다. `all, opacity`에 `300ms, 80ms`를 지정하면 불투명도는 80ms, 나머지 대상은 300ms가 걸립니다. 이름 순서를 바꾸면 마지막 `all`이 불투명도에도 일치하므로 모두 80ms가 걸립니다.",
+      "단축 속성 이름은 해당 개별 속성에도 일치합니다. `border-color, border-left-color`에서는 왼쪽 테두리에만 두 번째 시간이 우선합니다. 행의 맨 앞 강조선이 다른 변보다 빨리 반응해야 할 때 유용합니다. 번역된 화면에서 강조선이 오른쪽으로 옮겨갈 수 있다면 규칙이 지정하는 실제 방향을 확인하세요."
+    ],
+    "th": [
+      "จัดการชื่อที่ตรงกันหลายรายการ",
+      "เบราว์เซอร์ใช้รายการสุดท้ายที่ตรงกับพร็อพเพอร์ตีย่อยแต่ละตัวที่เปลี่ยน เมื่อใช้ `all, opacity` คู่กับ `300ms, 80ms` ความทึบใช้ 80ms ส่วนค่าอื่นที่รองรับใช้ 300ms หากสลับลำดับชื่อ `all` ที่อยู่ท้ายสุดจะตรงกับความทึบด้วย ทุกค่าจึงใช้ 80ms",
+      "ชื่อรูปย่อตรงกับพร็อพเพอร์ตีย่อยภายในด้วย เมื่อใช้ `border-color, border-left-color` ระยะเวลาที่สองจะแทนค่าแรกเฉพาะขอบซ้าย เหมาะกับแถวที่เส้นเน้นด้านหน้าต้องตอบสนองเร็วกว่าอีกสามด้าน หากแปลหน้าเว็บแล้วเส้นเน้นอาจย้ายไปทางขวา ให้ตรวจว่ากฎระบุขอบด้านใด"
+    ],
+    "source": "https://drafts.csswg.org/css-transitions/#starting"
+  },
+  {
+    "id": "combine-targets",
+    "en": [
+      "Add a second target in Master CSS",
+      "To make both changes on B gradual, replace the single-property class with `(transition-property:opacity,translate)`. Keep the existing duration on the tile. The comma creates two entries in the same declaration. Two separate classes setting `transition-property` would compete to supply the whole list.",
+      "After compiling, check that the property list contains both names. If one effect is still immediate, inspect the actual pair of values. For example, a shadow may transition smoothly between two offsets yet switch abruptly when you change an outer shadow into an inset shadow. Naming a property cannot create intermediate values for an incompatible pair."
+    ],
+    "tw": [
+      "在 Master CSS 加入第二個目標",
+      "若要讓 B 的兩個變化都漸進完成，請將單一屬性的類別換成 `(transition-property:opacity,translate)`，保留方塊原有的時長。逗號會在同一個宣告內建立兩個項目。若兩個類別各自設定 `transition-property`，就會互相競爭整份清單。",
+      "編譯後，請確認屬性清單包含兩個名稱。若其中一種效果仍立即切換，請檢查實際的起訖值。例如陰影可以平順地在兩個位移之間移動，但外陰影改為內陰影時可能直接切換。指定屬性名稱無法讓不相容的值產生中間狀態。"
+    ],
+    "cn": [
+      "在 Master CSS 中添加第二个目标",
+      "要让 B 的两种变化都逐渐完成，请将单个属性的类换成 `(transition-property:opacity,translate)`，保留方块原有的时长。逗号会在同一条声明中创建两个项目。如果两个类分别设置 `transition-property`，就会互相竞争整个列表。",
+      "编译后，请确认属性列表包含两个名称。如果其中一种效果仍然立即切换，请检查实际的起始值和结束值。例如阴影可以在两个偏移量之间平滑移动，但外阴影改为内阴影时可能直接切换。指定属性名无法为不兼容的值创建中间状态。"
+    ],
+    "ja": [
+      "Master CSS で対象を二つにする",
+      "B の両方の値を徐々に変えるには、単独のプロパティを指定したクラスを `(transition-property:opacity,translate)` に置き換えます。タイルの時間はそのままにします。カンマで一つの宣言に二項目を入れます。別々のクラスで `transition-property` を指定すると、どちらのリスト全体を使うかで競合します。",
+      "コンパイル後に両方の名前があるか確認します。片方が瞬時に変わる場合は実際の開始値と終了値も確認します。例えば影の位置同士は滑らかに変わっても、外側の影を内側の影にすると急に切り替わる場合があります。名前の指定だけでは互換性のない値の間を補間できません。"
+    ],
+    "ko": [
+      "Master CSS에서 대상 하나 더 추가하기",
+      "B의 두 값을 모두 서서히 바꾸려면 한 속성을 지정한 클래스를 `(transition-property:opacity,translate)`로 교체합니다. 타일의 기존 지속 시간은 유지합니다. 쉼표로 한 선언에 두 항목을 만듭니다. 두 클래스가 각각 `transition-property`를 지정하면 목록 전체를 두고 경쟁합니다.",
+      "컴파일한 다음 두 이름이 모두 있는지 확인합니다. 한쪽이 즉시 바뀐다면 실제 시작값과 끝값을 확인하세요. 그림자의 위치는 부드럽게 바뀌어도 바깥 그림자를 안쪽 그림자로 바꾸면 즉시 전환될 수 있습니다. 속성 이름을 지정해도 호환되지 않는 두 값 사이의 중간값은 만들 수 없습니다."
+    ],
+    "th": [
+      "เพิ่มเป้าหมายที่สองใน Master CSS",
+      "หากต้องการให้ B ค่อย ๆ เปลี่ยนทั้งสองค่า ให้แทนคลาสที่ระบุพร็อพเพอร์ตีเดียวด้วย `(transition-property:opacity,translate)` คงระยะเวลาเดิมของแผ่นไว้ จุลภาคจะสร้างสองรายการในการประกาศเดียว หากใช้สองคลาสต่างกำหนด `transition-property` ทั้งสองจะแข่งขันกันเพื่อกำหนดรายการทั้งชุด",
+      "หลังคอมไพล์ให้ตรวจว่ามีชื่อครบทั้งสอง หากเอฟเฟกต์หนึ่งยังเปลี่ยนทันที ให้ตรวจคู่ค่าเริ่มต้นกับปลายทางจริง ตัวอย่างเช่น เงาอาจเลื่อนระหว่างสองตำแหน่งได้ราบรื่น แต่เปลี่ยนทันทีเมื่อสลับจากเงาภายนอกเป็นเงาภายใน การระบุชื่อพร็อพเพอร์ตีไม่สามารถสร้างค่าระหว่างทางให้คู่ที่เข้ากันไม่ได้"
+    ],
+    "classes": "(transition-property:opacity,translate)"
+  }
+]

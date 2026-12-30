@@ -1,0 +1,116 @@
+[
+  {
+    "id": "target-outset",
+    "en": [
+      "Find the target’s original position",
+      "The previous entry contains 160px of height plus a 2px top border, so Note 7 starts 162px from the top. Following the link with no extra margin scrolls the panel by 162px. With a 24px top scroll margin it moves only 138px, leaving a strip of the preceding entry visible.",
+      "Watch the border between entries. There is no new blank strip in the document. The browser changes the rectangle it tries to bring into view, while the entries keep touching and the panel retains its height."
+    ],
+    "tw": [
+      "找出目標的原始位置",
+      "前一筆內容高 160px，加上 2px 的上邊框，所以 Note 7 從頂端下方 162px 處開始。沒有額外捲動外距時，開啟連結會讓面板捲動 162px。加上 24px 的上方捲動外距後，只移動 138px，前一筆仍會露出一小條。",
+      "觀察兩筆資料間的邊框。文件裡沒有新增空白色帶。瀏覽器改變的是要捲進可視範圍的矩形，兩筆資料仍緊貼著，面板高度也不變。"
+    ],
+    "cn": [
+      "找出目标的原始位置",
+      "前一条内容高 160px，加上 2px 的上边框，所以 Note 7 从顶部下方 162px 处开始。没有额外滚动外边距时，打开链接会让面板滚动 162px。加上 24px 的上方滚动外边距后，只移动 138px，前一条仍会露出一小条。",
+      "观察两条记录之间的边框。文档中没有新增空白条带。浏览器改变的是要滚入可视范围的矩形，两条记录仍然紧贴，面板高度也不变。"
+    ],
+    "ja": [
+      "移動先の元の位置を求める",
+      "前の項目は高さ 160px に上枠 2px が加わるので、Note 7 は上から 162px に始まります。追加のマージンなしでリンクを開くと 162px スクロールします。上のスクロールマージンを 24px にすると 138px だけ動き、前の項目が少し見えます。",
+      "項目間の境界線を見ます。文書に空白の帯は増えていません。ブラウザーが表示範囲に収めようとする長方形が変わり、項目は接したまま、パネルの高さも同じです。"
+    ],
+    "ko": [
+      "대상의 원래 위치 찾기",
+      "이전 항목의 높이는 160px이고 위쪽 테두리는 2px이어서 Note 7은 위에서 162px 지점에 시작합니다. 추가 마진 없이 링크를 열면 패널이 162px 스크롤됩니다. 위쪽 스크롤 마진을 24px로 주면 138px만 움직여 이전 항목이 조금 보입니다.",
+      "두 항목 사이의 테두리를 봅니다. 문서에 빈 띠는 생기지 않습니다. 브라우저가 표시 범위로 가져올 사각형을 바꿔도 두 항목은 계속 붙어 있고 패널 높이도 유지됩니다."
+    ],
+    "th": [
+      "หาตำแหน่งเดิมของเป้าหมาย",
+      "รายการก่อนหน้าสูง 160px บวกเส้นขอบบน 2px ดังนั้น Note 7 เริ่มที่ 162px จากด้านบน เปิดลิงก์โดยไม่มีระยะขอบเลื่อนเพิ่มแล้วแผงจะเลื่อน 162px เมื่อเพิ่มระยะขอบเลื่อนด้านบน 24px จะขยับเพียง 138px และยังเห็นแถบของรายการก่อนหน้า",
+      "สังเกตเส้นขอบระหว่างสองรายการ เอกสารไม่มีแถบว่างเพิ่ม เบราว์เซอร์เปลี่ยนกรอบสี่เหลี่ยมที่พยายามเลื่อนให้เข้ามาในพื้นที่มองเห็น รายการยังชิดกันและแผงยังสูงเท่าเดิม"
+    ]
+  },
+  {
+    "id": "target-lengths",
+    "keys": [
+      "0",
+      "24px",
+      "1rem"
+    ],
+    "en": [
+      "Choose a distance that matches the target",
+      "Align from the target’s own edges. Useful when its internal padding already supplies the desired breathing room.",
+      "Extend the alignment area by 24px on all four sides. The Master CSS class `scroll-m(24)` expresses that same choice.",
+      "Follow the root font size. A 16px root gives 16px of space here. This shorthand accepts lengths. For a percentage of the viewing area, use `scroll-padding` on the container."
+    ],
+    "tw": [
+      "選擇適合目標的距離",
+      "從目標本身的邊緣對齊。內距已提供所需空間時很合適。",
+      "把對齊區域往四周各延伸 24px。Master CSS 的 `scroll-m(24)` 就是這個設定。",
+      "跟隨根元素字級。根元素字級為 16px 時，這裡會留 16px。這個簡寫接受長度值，若需要可視區域的百分比，請在容器上使用 `scroll-padding`。"
+    ],
+    "cn": [
+      "选择适合目标的距离",
+      "从目标本身的边缘对齐。内边距已提供所需空间时很合适。",
+      "将对齐区域向四周各延伸 24px。Master CSS 的 `scroll-m(24)` 就是这个设置。",
+      "跟随根元素字号。根元素字号是 16px 时，这里会留 16px。这个简写接受长度值，如果需要可视区域的百分比，请在容器上使用 `scroll-padding`。"
+    ],
+    "ja": [
+      "対象に合う距離を選ぶ",
+      "対象自身の縁からそろえます。内側のパディングですでに必要な余白がある場合に向きます。",
+      "整列する領域を四辺から各 24px 広げます。Master CSS の `scroll-m(24)` が同じ指定です。",
+      "ルートの文字サイズに従います。ルートが 16px ならここは 16px です。この一括指定は長さを使うので、表示領域に対する割合ならスクロールコンテナーに `scroll-padding` を使います。"
+    ],
+    "ko": [
+      "대상에 맞는 거리 고르기",
+      "대상 자체의 가장자리부터 정렬합니다. 내부 패딩이 필요한 여백을 이미 제공할 때 적합합니다.",
+      "정렬 영역을 네 방향으로 24px씩 늘립니다. Master CSS 클래스 `scroll-m(24)`가 같은 설정입니다.",
+      "루트 글자 크기를 따릅니다. 루트가 16px이면 여기서도 16px을 남깁니다. 이 단축 속성은 길이를 받으므로 보이는 영역의 백분율이 필요하면 컨테이너에 `scroll-padding`을 씁니다."
+    ],
+    "th": [
+      "เลือกระยะให้เหมาะกับเป้าหมาย",
+      "จัดจากขอบของเป้าหมายเอง เหมาะเมื่อแพดดิงด้านในมีพื้นที่ว่างพออยู่แล้ว",
+      "ขยายพื้นที่จัดแนวออกไปด้านละ 24px ทั้งสี่ด้าน คลาส `scroll-m(24)` ใน Master CSS กำหนดแบบเดียวกัน",
+      "อิงขนาดตัวอักษรของราก ถ้ารากเป็น 16px ตรงนี้จะเว้น 16px ค่าย่อนี้รับค่าความยาว หากต้องการเปอร์เซ็นต์ของพื้นที่มองเห็นให้ใช้ `scroll-padding` บนกล่องเลื่อน"
+    ],
+    "source": "https://www.w3.org/TR/css-scroll-snap-1/#scroll-margin"
+  },
+  {
+    "id": "single-heading",
+    "en": [
+      "Leave extra room above one heading",
+      "A reader already reserves 32px for its toolbar. One highlighted heading needs a further 12px above its border. Put that distance on the heading carrying the fragment ID. At the requested start alignment, the two distances add up to 44px. In Master CSS `scroll-mt(12)` changes only the top edge.",
+      "If the heading still touches the toolbar, verify that the link targets the heading itself. An ID on a nearby empty anchor will use that anchor’s box. Also try the first entry and the last. The browser can move only within the available scroll range, even if the requested clearance is larger."
+    ],
+    "tw": [
+      "只替一個標題多留上方空間",
+      "閱讀區已經替工具列預留 32px。有一個重點標題需要在邊框上方再留 12px。將這個距離設在帶有片段 ID 的標題上。按起點對齊時，兩段距離合計 44px。Master CSS 的 `scroll-mt(12)` 只改上緣。",
+      "若標題仍緊貼工具列，確認連結是否直接指向標題。若 ID 放在旁邊的空錨點上，就會採用該錨點的盒子。也試試第一筆與最後一筆。即使要求更大的間距，瀏覽器也只能在可捲動範圍內移動。"
+    ],
+    "cn": [
+      "只给一个标题多留上方空间",
+      "阅读区已经为工具栏预留 32px。有一个重点标题需要在边框上方再留 12px。将这个距离设在带有片段 ID 的标题上。按起点对齐时，两段距离合计 44px。Master CSS 的 `scroll-mt(12)` 只改上边缘。",
+      "如果标题仍紧贴工具栏，确认链接是否直接指向标题。如果 ID 放在旁边的空锚点上，就会采用该锚点的盒子。也试试第一条和最后一条。即使要求更大的间距，浏览器也只能在可滚动范围内移动。"
+    ],
+    "ja": [
+      "一つの見出しだけ上に余裕を足す",
+      "閲覧欄はすでにツールバー用に 32px を確保しています。強調する見出しだけ枠線の上に 12px を足します。フラグメント ID を持つ見出しに距離を指定します。開始位置にそろうと二つの距離は計 44px です。Master CSS の `scroll-mt(12)` は上辺だけを変えます。",
+      "まだ見出しがツールバーに接するならリンクが見出し自体を指しているか調べます。近くの空のアンカーに ID があるとそのボックスが使われます。最初と最後の項目も試します。要求した余白が大きくてもスクロール可能な範囲しか移動できません。"
+    ],
+    "ko": [
+      "제목 하나 위에만 여백 더하기",
+      "읽기 영역이 도구 모음에 이미 32px을 확보했습니다. 강조할 제목 하나만 테두리 위에 12px이 더 필요합니다. 프래그먼트 ID가 있는 제목에 거리를 지정합니다. 시작점에 정렬하면 두 거리는 총 44px입니다. Master CSS의 `scroll-mt(12)`는 위쪽만 바꿉니다.",
+      "제목이 계속 도구 모음에 붙으면 링크가 제목 자체를 가리키는지 확인합니다. 옆에 있는 빈 앵커에 ID가 있으면 그 앵커의 상자를 씁니다. 처음과 마지막 항목도 시험합니다. 더 큰 여백을 요청해도 브라우저는 가능한 스크롤 범위 안에서만 움직입니다."
+    ],
+    "th": [
+      "เพิ่มพื้นที่เหนือหัวข้อเดียว",
+      "ส่วนแสดงเนื้อหาเว้นพื้นที่ให้แถบเครื่องมือไว้แล้ว 32px หัวข้อเด่นหนึ่งหัวข้อต้องการเพิ่มอีก 12px เหนือขอบ กำหนดระยะนี้บนหัวข้อที่มี ID ปลายทาง เมื่อจัดแนวที่จุดเริ่ม ระยะทั้งสองรวมเป็น 44px ใน Master CSS `scroll-mt(12)` เปลี่ยนเฉพาะขอบบน",
+      "หากหัวข้อยังชิดแถบ ให้ตรวจว่าลิงก์ชี้ไปที่หัวข้อเอง หาก ID อยู่บนจุดยึดว่างที่อยู่ใกล้กันจะใช้กล่องของจุดยึดนั้น ลองทั้งรายการแรกและสุดท้ายด้วย แม้ขอพื้นที่ว่างมากกว่า เบราว์เซอร์ก็เคลื่อนได้เพียงในช่วงที่เลื่อนได้"
+    ],
+    "css": ".guide {\n  height: 144px;\n  overflow: auto;\n  scroll-padding-top: 32px;\n}\n\n.guide header {\n  position: sticky;\n  top: 0;\n  line-height: 32px;\n  background: white;\n  color: #123456;\n}\n\n.guide article {\n  min-height: 180px;\n}\n\n#transfer {\n  margin: 0;\n  scroll-margin-top: 12px;\n}",
+    "html": "<a href=\"#transfer\">Transfer details</a>\n<section class=\"guide\">\n  <header>Journey</header>\n  <article>Departure</article>\n  <article><h3 id=\"transfer\">Transfer</h3></article>\n</section>",
+    "classes": "scroll-mt(12)"
+  }
+]

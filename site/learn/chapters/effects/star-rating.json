@@ -1,0 +1,104 @@
+[
+  {
+    "id": "fraction",
+    "en": [
+      "Convert a score to a width",
+      "Divide the score by the maximum before multiplying by one hundred. Three out of five gives `60%`. Three and a half gives `70%`. The preview keeps the target score visible while you compare both widths. In the finished component, generate the score and the fill together so they agree.",
+      "The pale row sets the width with `max-content`. Give its dark copy `(width:70%)`. Keeping all five stars on one line and hiding the copy’s overflow makes the right edge act like a moving cut across an unchanged row."
+    ],
+    "tw": [
+      "把分數換成寬度",
+      "先用得分除以滿分，再乘上一百。滿分五分時，三分是 `60%`，三分半是 `70%`。預覽保留目標分數，方便比較兩種寬度。正式元件要一起產生分數和填色，讓兩者相符。",
+      "淺色那列透過 `max-content` 決定寬度。把 `(width:70%)` 加在深色複本。五顆星都維持在同一行，並隱藏複本溢出的部分，調整寬度時就只會移動右側的裁切邊緣，星星留在原位。"
+    ],
+    "cn": [
+      "把分数换成宽度",
+      "先用得分除以满分，再乘以一百。满分五分时，三分是 `60%`，三分半是 `70%`。预览保留目标分数，方便比较两种宽度。正式组件要一起生成分数和填色，让两者相符。",
+      "浅色那行通过 `max-content` 决定宽度。把 `(width:70%)` 加在深色副本上。五颗星都保持在同一行，并隐藏副本溢出的部分，调整宽度时就只会移动右侧的裁剪边缘，星星留在原位。"
+    ],
+    "ja": [
+      "点数を幅に変換する",
+      "点数を満点で割ってから 100 を掛けます。5 点中 3 点なら `60%`、3.5 点なら `70%` です。プレビューは二つの幅を比べられるように目標の点数を表示したままにします。実際のコンポーネントでは数値と塗りが一致するように一緒に生成します。",
+      "薄い列が `max-content` で幅を決めます。濃い色の複製に `(width:70%)` を付けます。5 個の星を 1 行に保ち、複製からあふれる部分を隠すと、星の位置を保ったまま右端が列を横切るように切り取ります。"
+    ],
+    "ko": [
+      "점수를 너비로 변환하기",
+      "점수를 만점으로 나눈 다음 100을 곱합니다. 5점 중 3점은 `60%`, 3.5점은 `70%`입니다. 미리보기에서는 두 너비를 비교할 수 있도록 목표 점수를 계속 표시합니다. 실제 컴포넌트에서는 점수와 채우는 색을 함께 생성해 둘이 일치하게 합니다.",
+      "연한 줄이 `max-content`로 너비를 정합니다. 짙은 색 복사본에 `(width:70%)`를 붙입니다. 별 다섯 개를 한 줄에 두고 복사본의 넘치는 부분을 숨기면 별의 위치는 그대로인 채 오른쪽 경계가 줄을 가로지르며 자르는 효과가 납니다."
+    ],
+    "th": [
+      "แปลงคะแนนเป็นความกว้าง",
+      "หารคะแนนที่ได้ด้วยคะแนนเต็มแล้วคูณหนึ่งร้อย สามคะแนนจากห้าคือ `60%` สามคะแนนครึ่งคือ `70%` ตัวอย่างคงคะแนนเป้าหมายไว้เพื่อให้เทียบความกว้างทั้งสองแบบ ในคอมโพเนนต์จริงให้สร้างตัวเลขกับส่วนเติมสีพร้อมกันเพื่อให้ตรงกัน",
+      "แถวดาวสีอ่อนกำหนดความกว้างด้วย `max-content` ใส่ `(width:70%)` ที่สำเนาสีเข้ม ให้ดาวห้าดวงอยู่บรรทัดเดียวแล้วซ่อนส่วนที่ล้นของสำเนา ขอบขวาจะเป็นเหมือนแนวตัดที่เคลื่อนผ่านแถวดาวซึ่งอยู่ที่เดิม"
+    ]
+  },
+  {
+    "id": "per-star",
+    "en": [
+      "Keep gaps out of a half star",
+      "Five `20px` slots with four `6px` gaps make a `124px` row. Seventy percent lands at `86.8px`. The center of the fourth slot is at `88px`. The more space you add between slots, the more a single cutoff can drift.",
+      "For half steps, fill each slot independently. The example centers a star in each slot and clips the fourth overlay at its own midpoint. Increasing the gap now leaves the fraction intact. Check the chosen glyph with the actual font, since a fallback font may center the visible shape differently."
+    ],
+    "tw": [
+      "別把間距算進半顆星",
+      "五格各 `20px`，加上四段 `6px` 間距，整列共 `124px`。百分之七十落在 `86.8px`，第四格中心卻在 `88px`。格子間距越大，整列一起裁切的偏差就越明顯。",
+      "需要半顆星時，各格分開填色。範例把星星放在格子中央，第四格的覆蓋層只在自身中點裁切。現在加大間距也能保留原本的比例。用實際字型檢查星星字形，備援字型的可見圖案中心可能不同。"
+    ],
+    "cn": [
+      "别把间距算进半颗星",
+      "五格各 `20px`，加上四段 `6px` 间距，整行共 `124px`。百分之七十落在 `86.8px`，第四格中心却在 `88px`。格子间距越大，整行一起裁剪的偏差就越明显。",
+      "需要半颗星时，各格分开填色。示例把星星放在格子中央，第四格的覆盖层只在自身中点裁剪。现在加大间距也能保留原来的比例。用实际字体检查星星字形，备用字体的可见图案中心可能不同。"
+    ],
+    "ja": [
+      "星の半分に隙間を含めない",
+      "`20px` の枠が 5 個、`6px` の隙間が 4 か所なら幅は `124px` です。70 パーセントの位置は `86.8px`、4 番目の枠の中心は `88px` です。間隔が広がるほど、1 本の線で切る位置がずれることがあります。",
+      "半分刻みの表示では枠ごとに塗ります。例では星を各枠の中央に置き、4 番目の重ねた星を自身の中点で切り取ります。これなら隙間を広げても割合は保たれます。代替フォントでは絵柄の中心が変わることがあるので、実際のフォントで字形を確認します。"
+    ],
+    "ko": [
+      "별 반 개 계산에서 간격 제외하기",
+      "`20px` 칸 다섯 개와 `6px` 간격 네 개를 합치면 너비가 `124px`입니다. 70퍼센트 지점은 `86.8px`이지만 네 번째 칸의 중심은 `88px`입니다. 간격이 커질수록 한 줄로 자르는 위치가 더 어긋날 수 있습니다.",
+      "반 개 단위에는 칸마다 따로 색을 채웁니다. 예제는 각 칸 중앙에 별을 놓고 네 번째 별 위에 겹친 별은 정확히 절반만 보이게 자릅니다. 이제 간격을 늘려도 비율은 유지됩니다. 대체 글꼴에서 보이는 모양의 중심이 달라질 수 있으므로 실제 글꼴로 확인합니다."
+    ],
+    "th": [
+      "ไม่รวมช่องว่างในการคิดดาวครึ่งดวง",
+      "ช่องกว้าง `20px` ห้าช่องและช่องว่าง `6px` สี่ช่วงทำให้แถวกว้าง `124px` ตำแหน่งเจ็ดสิบเปอร์เซ็นต์อยู่ที่ `86.8px` แต่กลางช่องที่สี่อยู่ที่ `88px` ยิ่งเพิ่มช่องว่าง การใช้แนวตัดเดียวก็ยิ่งคลาดได้มาก",
+      "ถ้าให้คะแนนทีละครึ่งดวง ให้เติมสีแยกแต่ละช่อง ตัวอย่างจัดดาวไว้กลางช่องแล้วตัดชั้นบนของดาวดวงที่สี่ที่กึ่งกลางของตัวเอง เมื่อเพิ่มช่องว่าง สัดส่วนก็ยังคงเดิม ตรวจรูปดาวด้วยฟอนต์จริง เพราะฟอนต์สำรองอาจวางศูนย์กลางของรูปที่เห็นต่างกัน"
+    ],
+    "css": ".stars {\n  display: inline-flex;\n  gap: 6px;\n  color: #adbcc8;\n  background: white;\n  font: 20px/1.4 sans-serif;\n}\n.stars span {\n  width: 20px;\n  text-align: center;\n  position: relative;\n}\n.stars .full, .stars .half::before {\n  color: #995300;\n}\n.stars .half::before {\n  content: \"★\";\n  position: absolute;\n  inset: 0;\n  clip-path: inset(0 50% 0 0);\n}",
+    "html": "<span class=\"stars\" dir=\"ltr\" aria-hidden=\"true\">\n  <span class=\"full\">★</span>\n  <span class=\"full\">★</span>\n  <span class=\"full\">★</span>\n  <span class=\"half\">★</span>\n  <span>★</span>\n</span>\n<strong>3.5 / 5</strong>"
+  },
+  {
+    "id": "input-or-output",
+    "en": [
+      "Separate the average from a vote",
+      "The numeric score carries the information. Hide both decorative layers from assistive technology and leave the score visible. For an empty review list, show that there are no ratings yet. Five empty stars can look like a real score of zero.",
+      "To collect a new vote, offer labeled radio buttons in a fieldset with a clear question. Make the user’s selection distinguishable from the published average. Check with the keyboard that each step has a visible focus indicator and that canceling the form leaves the average alone."
+    ],
+    "tw": [
+      "分開顯示平均分數和個人評分",
+      "實際資訊來自數字。讓輔助科技略過兩層裝飾圖案，並保留可見的分數。若沒有評論，請寫明尚無評分。五顆空星看起來可能像真的得了零分。",
+      "要收集新評分，請在有明確提問的欄位群組裡提供附標籤的單選按鈕。讓個人選擇和已公布的平均分數容易區分。用鍵盤逐步操作時，確認每一步都看得到焦點標記，取消表單也不會影響平均分數。"
+    ],
+    "cn": [
+      "分开显示平均分数和个人评分",
+      "实际信息来自数字。让辅助技术忽略两层装饰图案，并保留可见的分数。若没有评论，请写明暂无评分。五颗空星看起来可能像真的得了零分。",
+      "要收集新评分，请在有明确提问的字段组里提供带标签的单选按钮。让个人选择和已公布的平均分数容易区分。用键盘逐步操作时，确认每一步都看得到焦点指示，取消表单也不会影响平均分数。"
+    ],
+    "ja": [
+      "平均点と投票を分ける",
+      "情報を伝えるのは点数です。装飾の 2 層は支援技術から隠し、点数は見えるようにします。レビューがまだなければその旨を表示します。空の星が 5 個あると本当に 0 点を得たように見えることがあります。",
+      "投票を受け付けるには、明確な質問を付けたフィールドセットにラベル付きのラジオボタンを用意します。利用者の選択と公表された平均点を区別できるようにします。キーボードで一つずつ移動してフォーカスが見えるか、取り消したときに平均点が変わらないかを確認します。"
+    ],
+    "ko": [
+      "평균과 개인 평가 구분하기",
+      "정보를 전달하는 것은 숫자 점수입니다. 두 장식 레이어는 보조 기술에서 숨기고 점수는 보이게 둡니다. 리뷰가 없으면 아직 평가가 없다고 표시합니다. 빈 별 다섯 개는 실제로 0점을 받은 것처럼 보일 수 있습니다.",
+      "새 평가를 받으려면 명확한 질문이 있는 필드셋 안에 레이블이 달린 라디오 버튼을 둡니다. 사용자의 선택과 공개된 평균을 구분할 수 있게 하세요. 키보드로 이동하면서 단계마다 포커스가 보이고 폼을 취소해도 평균이 그대로인지 확인합니다."
+    ],
+    "th": [
+      "แยกค่าเฉลี่ยออกจากการให้คะแนน",
+      "ตัวเลขเป็นส่วนที่สื่อคะแนน ซ่อนชั้นตกแต่งทั้งสองจากเทคโนโลยีสิ่งอำนวยความสะดวกและให้คะแนนมองเห็นได้ ถ้ายังไม่มีรีวิวให้ระบุว่ายังไม่มีคะแนน ดาวว่างห้าดวงอาจดูเหมือนได้ศูนย์คะแนนจริง ๆ",
+      "ถ้าจะรับคะแนนใหม่ ให้จัดปุ่มตัวเลือกที่มีป้ายในกลุ่มฟิลด์พร้อมคำถามชัดเจน แสดงให้แยกได้ว่าค่าใดคือสิ่งที่ผู้ใช้เลือกและค่าใดคือคะแนนเฉลี่ยที่เผยแพร่ ตรวจด้วยแป้นพิมพ์ว่าเห็นโฟกัสทุกขั้นและการยกเลิกฟอร์มไม่เปลี่ยนค่าเฉลี่ย"
+    ],
+    "source": "https://www.w3.org/WAI/tutorials/forms/grouping/"
+  }
+]

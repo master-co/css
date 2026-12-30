@@ -1,0 +1,183 @@
+[
+  {
+    "id": "pick-destination",
+    "en": [
+      "Where a skip link should land",
+      "Start a product catalog with the same search box and twelve department links on every page. The first Tab should offer a way past them. Choose the first meaningful part that changes between pages. On a results page that may be the heading and result count, even if the first product link sits farther down.",
+      "Put the shortcut before the repeating controls in source order. Keep its text explicit about the destination. A visible link also works well for people using touch or magnification. If space is tight, reveal it on focus. Reserve a place where the entire phrase fits, including when a translation needs two lines."
+    ],
+    "tw": [
+      "決定要跳到哪裡",
+      "假設商品目錄每一頁開頭都有相同的搜尋欄和十二個商品分類連結。第一次按 Tab 就該能選擇跳過它們。請找出每頁開始出現不同內容、對讀者有意義的第一個位置。搜尋結果頁可以選標題和結果筆數，即使第一個商品連結還在更下面。",
+      "把捷徑放在原始碼中重複控制項之前，文字要說清楚目的地。常駐的連結也方便觸控和放大畫面的人使用。空間有限時，取得焦點再顯示。預留放得下整句的空間，也要考慮翻譯後需要兩行的情形。"
+    ],
+    "cn": [
+      "确定要跳到哪里",
+      "假设商品目录每页开头都有相同的搜索框和十二个分类链接。第一次按 Tab 就该能选择跳过它们。找出每页开始出现不同内容、对读者有意义的第一个位置。搜索结果页可以选标题和结果数量，即使第一个商品链接还在更下方。",
+      "把快捷链接放在源代码中重复控件之前，文字要说清楚目的地。一直显示的链接也方便使用触控和屏幕放大的用户。空间有限时，获得焦点再显示。预留放得下整句话的空间，也要考虑翻译后需要两行的情况。"
+    ],
+    "ja": [
+      "移動先を決める",
+      "どのページも同じ検索欄と 12 個の売り場リンクで始まる商品カタログを考えます。最初の Tab キーでこれらを飛ばせるようにしましょう。ページによって変わる意味のある内容が始まる位置を選びます。検索結果なら、最初の商品リンクがもっと下にあっても、見出しと件数の位置が候補になります。",
+      "ソース順で繰り返しの操作部品より前にショートカットを置き、リンクの文言から移動先が分かるようにします。常に表示するリンクはタッチ操作や拡大表示でも使いやすくなります。場所が限られる場合はフォーカス時に表示します。翻訳で 2 行になっても全文が収まる場所を確保します。"
+    ],
+    "ko": [
+      "건너뛰기 링크의 목적지 정하기",
+      "상품 목록의 모든 페이지가 같은 검색창과 열두 개의 분류 링크로 시작한다고 가정합니다. 처음 Tab을 눌렀을 때 바로 건너뛸 수 있어야 합니다. 페이지마다 달라지는 유의미한 내용이 시작하는 지점을 찾으세요. 검색 결과에서는 첫 상품 링크가 더 아래에 있어도 제목과 결과 수가 있는 곳이 적합할 수 있습니다.",
+      "소스 순서상 반복되는 컨트롤 앞에 바로 가기를 두고 링크 문구에 목적지를 명시합니다. 항상 보이는 링크는 터치나 화면 확대를 쓰는 사람에게도 편리합니다. 공간이 부족하면 포커스를 받을 때 표시합니다. 번역 결과가 두 줄이 되어도 문구 전체가 들어갈 자리를 확보하세요."
+    ],
+    "th": [
+      "เลือกว่าให้ลิงก์พาไปจุดใด",
+      "ลองนึกถึงแค็ตตาล็อกสินค้าที่ทุกหน้าขึ้นต้นด้วยช่องค้นหาและลิงก์แผนกเดิมสิบสองลิงก์ เมื่อกด Tab ครั้งแรกควรมีทางให้ข้ามสิ่งเหล่านี้ เลือกจุดแรกที่มีเนื้อหาสำคัญซึ่งเปลี่ยนไปในแต่ละหน้า หน้าผลการค้นหาอาจเลือกหัวข้อกับจำนวนผลลัพธ์ แม้ลิงก์สินค้าชิ้นแรกจะอยู่ต่ำลงไป",
+      "วางทางลัดก่อนตัวควบคุมที่ซ้ำกันตามลำดับในซอร์ส และเขียนข้อความลิงก์ให้ชัดว่าจะไปที่ใด ลิงก์ที่แสดงตลอดเวลายังสะดวกสำหรับผู้ที่ใช้จอสัมผัสหรือขยายหน้าจอ ถ้าพื้นที่จำกัดให้แสดงเมื่อได้รับโฟกัส เผื่อที่ให้ข้อความแสดงได้ครบแม้คำแปลจะยาวสองบรรทัด"
+    ]
+  },
+  {
+    "id": "focus-route",
+    "keys": [
+      "href=\"#main\"",
+      "tabindex=\"-1\"",
+      "tabindex=\"0\""
+    ],
+    "en": [
+      "Trace the keyboard route",
+      "The link’s fragment identifies an element in this document. Keep the spelling and case identical on both sides. The target can be a main region or a heading. If pages reuse a shared shell, check that the shell and the page have not each created a target with that ID.",
+      "This adds a focus destination to an otherwise noninteractive main region while normally keeping it out of the Tab sequence. Visitors who tab through navigation in full can still reach the first control in the content directly.",
+      "This puts the shortcut into the ordinary sequence. Most browsers already include links with destinations. Avoid positive numbers, which can move other controls ahead of your shortcut. Check the browser’s keyboard navigation preference if Tab skips links throughout the site."
+    ],
+    "tw": [
+      "追蹤鍵盤路徑",
+      "連結的片段識別碼指向同一文件裡的元素。兩端的拼字和大小寫都要相同。目標可以是主要區域或標題。若多頁共用外框，檢查外框和個別頁面是否各自建立了相同 ID 的目標。",
+      "讓原本無互動功能的主要區域能接收焦點，通常又能避開 Tab 的巡覽順序。選擇逐一走完導覽的人仍可直接跳到內容裡的第一個控制項。",
+      "把捷徑納入一般巡覽順序。多數瀏覽器已會納入設有目的地的連結。請避免正數，因為這可能讓其他控制項排到捷徑之前。若整個網站的連結都被 Tab 跳過，請檢查瀏覽器的鍵盤巡覽偏好設定。"
+    ],
+    "cn": [
+      "跟踪键盘路径",
+      "链接的片段标识符指向同一文档里的元素。两端的拼写和大小写都要相同。目标可以是主要区域或标题。若多页共用外层框架，检查框架和具体页面是否各自创建了相同 ID 的目标。",
+      "让原本没有交互功能的主要区域能够接收焦点，通常又不进入 Tab 顺序。选择逐一走完导航的用户仍可直接跳到内容里的第一个控件。",
+      "把快捷链接纳入正常顺序。多数浏览器已会纳入指定了目的地的链接。避免使用正数，因为这可能让其他控件排到快捷链接之前。若整个网站的链接都被 Tab 跳过，请检查浏览器的键盘导航偏好设置。"
+    ],
+    "ja": [
+      "キーボードの移動経路を追う",
+      "リンクのフラグメントは同じ文書の要素を指します。両側の綴りと大文字・小文字を合わせます。メイン領域や見出しを移動先にできます。共通の外枠を使う場合は、外枠と個別ページの双方で同じ ID の移動先を作っていないか確認します。",
+      "通常は操作できないメイン領域でもフォーカスを受け取れるようにしつつ、原則として Tab の順序から外します。ナビゲーションの項目をすべてたどった人も、本文の最初の操作部品に直接進めます。",
+      "ショートカットを通常の順序に加えます。移動先のあるリンクは多くのブラウザーで元から対象です。正の数を使うとほかの操作部品がショートカットより先に来ることがあります。サイト全体で Tab がリンクを飛ばすときはブラウザーのキーボード操作の設定を確認します。"
+    ],
+    "ko": [
+      "키보드 이동 경로 확인하기",
+      "링크의 프래그먼트는 같은 문서 안의 요소를 가리킵니다. 양쪽의 철자와 대소문자를 일치시키세요. 메인 영역이나 제목을 목적지로 쓸 수 있습니다. 공통 틀을 공유하는 페이지에서는 틀과 개별 페이지가 같은 ID를 가진 목적지를 각각 만들지 않았는지 확인합니다.",
+      "평소 상호 작용이 없는 메인 영역이 포커스를 받을 수 있게 하면서 보통 Tab 순서에서는 제외합니다. 탐색 메뉴 전체를 따라간 방문자도 콘텐츠의 첫 번째 컨트롤로 바로 갈 수 있습니다.",
+      "바로 가기를 일반 순서에 넣습니다. 대부분의 브라우저는 목적지가 있는 링크를 이미 포함합니다. 양수를 쓰면 다른 컨트롤이 바로 가기보다 먼저 올 수 있습니다. 사이트 전체에서 Tab이 링크를 건너뛰면 브라우저의 키보드 탐색 설정을 확인하세요."
+    ],
+    "th": [
+      "ตรวจเส้นทางของแป้นพิมพ์",
+      "ส่วนระบุปลายทางท้ายลิงก์ชี้ไปยังองค์ประกอบในเอกสารเดียวกัน ตรวจการสะกดและตัวพิมพ์ใหญ่เล็กให้ตรงกันทั้งสองฝั่ง เป้าหมายอาจเป็นส่วนหลักหรือหัวข้อ ถ้าใช้โครงหน้าร่วมกันหลายหน้า ให้ตรวจว่าทั้งโครงและตัวหน้าไม่ได้สร้างเป้าหมายที่มี ID เดียวกันซ้ำกัน",
+      "ทำให้ส่วนหลักที่ปกติไม่มีการโต้ตอบรับโฟกัสได้ แต่มักจะไม่รวมอยู่ในลำดับ Tab ผู้ที่กดผ่านเมนูทุกข้อยังไปถึงตัวควบคุมแรกในเนื้อหาได้โดยตรง",
+      "นำทางลัดเข้าสู่ลำดับปกติ เบราว์เซอร์ส่วนใหญ่รวมลิงก์ที่มีปลายทางไว้แล้ว หลีกเลี่ยงค่าบวกเพราะอาจทำให้ตัวควบคุมอื่นมาก่อนทางลัด หาก Tab ข้ามลิงก์ทั้งเว็บไซต์ ให้ตรวจการตั้งค่าการนำทางด้วยแป้นพิมพ์ของเบราว์เซอร์"
+    ],
+    "source": "https://html.spec.whatwg.org/multipage/interaction.html#attr-tabindex"
+  },
+  {
+    "id": "reveal-shortcut",
+    "en": [
+      "Reveal the whole control on focus",
+      "Apply `(clip-path:inset(50%)):not(:focus)` to the link. Clipping each edge inward halfway leaves no area to paint. The link still has a layout box, so give it a position outside normal flow. Hiding the link with `display: none` would prevent Tab from reaching the very state that reveals it.",
+      "Use `:focus` for the reveal, even if the rest of the page styles rings with `:focus-visible`. A shortcut focused by script also needs to be visible. Make sure its colored background, text and outline stand out over a busy header. If just the outline gets cut off, look for clipping on an ancestor and check the available room at the window edge."
+    ],
+    "tw": [
+      "取得焦點時顯示完整控制項",
+      "把 `(clip-path:inset(50%)):not(:focus)` 套在連結上。從各邊向內裁去一半，就沒有可繪製的面積。連結仍有佈局盒，請用定位讓它脫離一般排版流程。若改用 `display: none` 隱藏，Tab 就無法帶它進入顯示所需的焦點狀態。",
+      "使用 `:focus` 顯示捷徑，即使頁面其他地方用 `:focus-visible` 設定焦點環也一樣。程式移入焦點時，捷徑也需要可見。背景、文字和外框疊在繁複頁首上仍要清楚。若只有外框被裁切，請檢查祖先元素的裁切和視窗邊緣的預留空間。"
+    ],
+    "cn": [
+      "获得焦点时显示完整控件",
+      "把 `(clip-path:inset(50%)):not(:focus)` 应用在链接上。从各边向内裁掉一半，就没有可绘制的面积。链接仍有布局盒，请用定位让它脱离正常文档流。若用 `display: none` 隐藏，Tab 就无法让它进入显示所需的焦点状态。",
+      "使用 `:focus` 显示快捷链接，即使页面其他地方用 `:focus-visible` 设置焦点环也一样。脚本移入焦点时，快捷链接也需要可见。背景、文字和轮廓叠在复杂的页眉上仍要清楚。若只有轮廓被裁切，检查祖先元素的裁剪和窗口边缘的预留空间。"
+    ],
+    "ja": [
+      "フォーカス時にリンク全体を表示する",
+      "リンクに `(clip-path:inset(50%)):not(:focus)` を付けます。各辺から半分ずつ内側へ切り取ると描画領域がなくなります。レイアウト上のボックスは残るので、位置指定で通常フローから外します。`display: none` で隠すと、表示のきっかけになるフォーカスが Tab で届きません。",
+      "ほかの場所でフォーカス枠に `:focus-visible` を使っていても、リンクの表示には `:focus` を使います。スクリプトでフォーカスが移ったときもリンクを表示する必要があります。複雑なヘッダーの上でも背景、文字、輪郭が見分けられる配色にします。枠だけが切れる場合は祖先のクリッピングとウィンドウ端の余白を調べます。"
+    ],
+    "ko": [
+      "포커스를 받으면 컨트롤 전체 표시하기",
+      "링크에 `(clip-path:inset(50%)):not(:focus)`를 적용합니다. 각 변에서 안쪽으로 절반씩 잘라 내면 그릴 면적이 남지 않습니다. 레이아웃 상자는 남으므로 위치 지정으로 일반 흐름에서 뺍니다. `display: none`으로 숨기면 Tab으로 표시 조건인 포커스에 도달할 수 없습니다.",
+      "다른 곳의 포커스 링을 `:focus-visible`로 꾸미더라도 링크를 표시할 때는 `:focus`를 씁니다. 스크립트로 포커스를 받아도 링크가 보여야 합니다. 복잡한 머리글 위에서 배경과 글씨, 윤곽선이 잘 구별되는지 봅니다. 윤곽선만 잘리면 조상 요소의 클리핑과 창 가장자리의 남은 공간을 확인하세요."
+    ],
+    "th": [
+      "แสดงทั้งลิงก์เมื่อรับโฟกัส",
+      "ใส่ `(clip-path:inset(50%)):not(:focus)` ที่ลิงก์ เมื่อตัดจากแต่ละขอบเข้ามาครึ่งหนึ่งจะไม่เหลือพื้นที่ให้วาด กล่องในเลย์เอาต์ยังอยู่ จึงต้องจัดตำแหน่งให้ออกจากการไหลปกติ ถ้าใช้ `display: none` ซ่อนลิงก์ จะกด Tab ไปยังสถานะโฟกัสที่ทำให้ลิงก์ปรากฏไม่ได้",
+      "ใช้ `:focus` เพื่อแสดงลิงก์ แม้ส่วนอื่นของหน้าจะใช้ `:focus-visible` ตกแต่งเส้นโฟกัส ลิงก์ต้องมองเห็นได้เมื่อสคริปต์ย้ายโฟกัสมาด้วย ตรวจว่าสีพื้น ข้อความ และเส้นขอบนอกเด่นพอเมื่อซ้อนบนส่วนหัวที่มีรายละเอียดมาก ถ้าเฉพาะเส้นขอบนอกถูกตัด ให้ตรวจการตัดขององค์ประกอบบรรพบุรุษและพื้นที่ว่างที่ริมหน้าต่าง"
+    ]
+  },
+  {
+    "id": "below-bar",
+    "en": [
+      "Land below a sticky bar",
+      "This search page has a single `3rem` bar and allows another `.75rem` for the outline and whitespace. The link and the bar are siblings. Placing the shortcut one layer above the bar keeps it readable. A high stacking order inside a lower, isolated header could still leave it obscured.",
+      "The destination requests a `3.75rem` gap when scrolled into view. Near the end of a short page there may be too little range to align it exactly. If the bar wraps on narrow screens, measure its new height and adjust the clearance or stop pinning it. When you already reserve space on the scroller with `scroll-padding`, account for that space before adding a margin."
+    ],
+    "tw": [
+      "讓落點避開黏附的工具列",
+      "搜尋頁只有一列 `3rem` 高的工具列，另留 `.75rem` 給外框和空白。連結與工具列是同層元素。捷徑放在工具列上方一層，就能清楚閱讀。若放在較低且獨立的頁首堆疊上下文裡，即使設很高的堆疊順序也可能被擋住。",
+      "目標捲入畫面時要求保留 `3.75rem` 間距。若短頁面已接近底端，可能缺少足夠的捲動範圍精準對齊。若工具列在窄螢幕換行，量出新高度調整間距，或解除黏附。捲動容器若已用 `scroll-padding` 留出空間，加入邊距前要先算進去。"
+    ],
+    "cn": [
+      "让落点避开粘性工具栏",
+      "搜索页只有一行 `3rem` 高的工具栏，另留 `.75rem` 给轮廓和空白。链接与工具栏是同级元素。把快捷链接放在工具栏上方一层就能清楚阅读。若放在较低且独立的页眉层叠上下文里，即使设置很高的堆叠顺序也可能被挡住。",
+      "目标滚入视图时要求保留 `3.75rem` 间距。若短页面已接近底部，可能缺少足够的滚动范围精确对齐。若工具栏在窄屏幕上换行，量出新高度调整间距，或取消粘性定位。滚动容器若已用 `scroll-padding` 留出空间，添加外边距前要先算进去。"
+    ],
+    "ja": [
+      "追従バーの下に移動する",
+      "この検索ページは 1 行で高さ `3rem` のバーに加え、輪郭と余白のために `.75rem` を確保します。リンクとバーは兄弟要素です。バーより 1 層上にリンクを置くと読みやすくなります。下位の独立した重ね合わせコンテキストを持つヘッダーに入れると、その中で重ね順を上げても隠れることがあります。",
+      "移動先を表示する際に `3.75rem` の間隔を要求します。短いページの末尾近くでは正確に揃えるだけのスクロール範囲がないこともあります。狭い画面でバーが折り返す場合は新しい高さに合わせて間隔を調整するか、追従を解除します。スクロール領域に `scroll-padding` があれば、その分も考慮してマージンを追加します。"
+    ],
+    "ko": [
+      "고정되는 막대 아래에 도착하기",
+      "이 검색 페이지는 한 줄짜리 `3rem` 막대에 더해 윤곽선과 여백으로 `.75rem`을 확보합니다. 링크와 막대는 형제 요소입니다. 바로 가기를 막대보다 한 층 위에 두면 잘 읽힙니다. 더 낮고 독립된 쌓임 맥락의 머리글 안에 두면 그 안에서 쌓임 순서를 높여도 가려질 수 있습니다.",
+      "목적지를 화면에 표시할 때 `3.75rem` 간격을 요청합니다. 짧은 페이지 끝에서는 정확히 맞출 만큼 스크롤 범위가 부족할 수 있습니다. 좁은 화면에서 막대가 줄바꿈되면 새 높이를 측정해 간격을 바꾸거나 고정을 풉니다. 스크롤 영역에 이미 `scroll-padding`으로 공간을 뒀다면 그만큼 고려한 뒤 마진을 추가하세요."
+    ],
+    "th": [
+      "ให้ปลายทางอยู่ใต้แถบที่ติดขอบ",
+      "หน้าค้นหานี้มีแถบหนึ่งบรรทัดสูง `3rem` และเผื่ออีก `.75rem` สำหรับเส้นขอบนอกและที่ว่าง ลิงก์กับแถบเป็นองค์ประกอบพี่น้องกัน วางทางลัดเหนือแถบหนึ่งชั้นเพื่อให้อ่านได้ชัด ถ้าอยู่ในบริบทการซ้อนแยกของส่วนหัวที่อยู่ชั้นต่ำกว่า แม้เพิ่มลำดับการซ้อนภายในก็อาจยังถูกบัง",
+      "ปลายทางขอให้เว้นช่อง `3.75rem` เมื่อเลื่อนเข้ามาในมุมมอง ใกล้ท้ายหน้าสั้น ๆ อาจเหลือระยะเลื่อนไม่พอให้ตรงตำแหน่งพอดี หากแถบตัดบรรทัดบนจอแคบ ให้วัดความสูงใหม่แล้วปรับช่องว่างหรือยกเลิกการติดขอบ ถ้าเผื่อพื้นที่ด้วย `scroll-padding` ที่กล่องเลื่อนอยู่แล้ว ให้นำมาคิดก่อนเพิ่มมาร์จิน"
+    ],
+    "css": ".skip {\n  position: fixed;\n  inset-block-start: .75rem;\n  inset-inline-start: .75rem;\n  z-index: 2;\n  max-inline-size: calc(100% - 1.5rem);\n  box-sizing: border-box;\n  padding: .5rem 1rem;\n  background: Canvas;\n  color: LinkText;\n}\n.skip:not(:focus) {\n  clip-path: inset(50%);\n}\n.bar {\n  position: sticky;\n  inset-block-start: 0;\n  z-index: 1;\n  min-block-size: 3rem;\n  display: flex;\n  align-items: center;\n  background: Canvas;\n}\n#main {\n  scroll-margin-block-start: 3.75rem;\n}\n.skip:focus, #main:focus {\n  outline: 3px solid currentColor;\n  outline-offset: 3px;\n}",
+    "html": "<a lang=\"en\" class=\"skip\" href=\"#main\" tabindex=\"0\">\n  Skip to results\n</a>\n<nav class=\"bar\" lang=\"en\">\n  <a href=\"#filters\">Filters</a>\n</nav>\n<section id=\"filters\" lang=\"en\">\n  <label><input type=\"checkbox\"> In stock</label>\n</section>\n<main id=\"main\" tabindex=\"-1\" lang=\"en\">\n  <h1>Results (12)</h1>\n  <label>\n    Sort by\n    <select tabindex=\"0\">\n      <option>Price</option>\n      <option>Rating</option>\n    </select>\n  </label>\n</main>",
+    "source": "https://drafts.csswg.org/css-scroll-snap-1/#scroll-margin"
+  },
+  {
+    "id": "route-audit",
+    "en": [
+      "Test a second navigation",
+      "Press Tab, Enter, then Tab again. In the catalog example, focus should move to the shortcut, the results region, then the sort menu. Check `document.activeElement` in the document that owns the shortcut. The address can end in `#main` even if focus never moved.",
+      "Repeat the test after following an internal link and returning. A client router may intercept the fragment, or a late update may replace the focused node. Keep same-page fragment handling intact where possible. If navigation rebuilds the page, wait for the destination to exist before moving focus and verify that a later scroll restoration does not cover it again."
+    ],
+    "tw": [
+      "再測一次換頁後的路徑",
+      "依序按 Tab、Enter、Tab。商品目錄範例中的焦點應依序移到捷徑、結果區、排序選單。在擁有捷徑的那份文件中檢查 `document.activeElement`。即使焦點沒動，網址也可能以 `#main` 結尾。",
+      "開啟站內連結再返回，重做一次測試。前端路由器可能攔截片段，稍後的畫面更新也可能替換取得焦點的節點。盡量保留瀏覽器處理頁內片段的行為。若換頁會重建頁面，等目的地存在再移入焦點，並確認稍後還原捲動位置時沒有再次遮住它。"
+    ],
+    "cn": [
+      "再测试一次切换页面后的路径",
+      "依次按 Tab、Enter、Tab。商品目录示例中的焦点应依次移到快捷链接、结果区、排序菜单。在包含快捷链接的那份文档里检查 `document.activeElement`。即使焦点没动，地址也可能以 `#main` 结尾。",
+      "打开站内链接再返回，重新测试。前端路由器可能拦截片段，稍后的渲染也可能替换获得焦点的节点。尽量保留浏览器处理页内片段的行为。若导航会重建页面，等目的地存在再移入焦点，并确认稍后恢复滚动位置时没有再次遮住它。"
+    ],
+    "ja": [
+      "別のページを経由して再確認する",
+      "Tab、Enter、Tab の順に押します。商品カタログの例ではショートカット、結果の領域、並べ替えメニューの順にフォーカスが移るはずです。ショートカットがある文書の `document.activeElement` を確認します。アドレスが `#main` で終わっていてもフォーカスが移っていないことがあります。",
+      "サイト内のリンクを開いて戻り、同じ操作を試します。クライアント側のルーターがフラグメントを横取りしたり、後の更新でフォーカス中のノードが置き換わったりすることがあります。同一ページ内のフラグメントはできる限りブラウザーの処理に任せます。画面を作り直す場合は移動先が存在してからフォーカスを移し、後のスクロール位置の復元で隠れないか確認します。"
+    ],
+    "ko": [
+      "페이지를 이동한 뒤 다시 확인하기",
+      "Tab, Enter, Tab을 차례로 누릅니다. 상품 목록 예제에서는 바로 가기, 결과 영역, 정렬 메뉴 순으로 포커스가 이동해야 합니다. 바로 가기가 속한 문서에서 `document.activeElement`를 확인하세요. 주소가 `#main`으로 끝나도 포커스는 그대로일 수 있습니다.",
+      "사이트 내부 링크를 열고 돌아와서 다시 시험합니다. 클라이언트 라우터가 프래그먼트를 가로채거나 늦게 반영된 업데이트가 포커스를 받은 노드를 교체할 수 있습니다. 같은 페이지 내 프래그먼트는 가급적 브라우저가 처리하도록 둡니다. 이동할 때 페이지를 다시 만들면 목적지가 생긴 뒤 포커스를 옮기고 나중에 스크롤 위치를 복원해도 다시 가려지지 않는지 확인합니다."
+    ],
+    "th": [
+      "ลองอีกครั้งหลังเปลี่ยนหน้า",
+      "กด Tab ตามด้วย Enter แล้วกด Tab อีกครั้ง ในตัวอย่างแค็ตตาล็อก โฟกัสควรย้ายไปที่ทางลัด ส่วนผลลัพธ์ และเมนูเรียงลำดับตามลำดับ ตรวจ `document.activeElement` ในเอกสารที่มีทางลัด แม้ท้ายที่อยู่จะเป็น `#main` โฟกัสก็อาจไม่ได้ย้าย",
+      "ทำซ้ำหลังตามลิงก์ภายในเว็บไซต์แล้วย้อนกลับ เราเตอร์ฝั่งไคลเอนต์อาจดักส่วนระบุปลายทาง หรือการอัปเดตภายหลังอาจแทนที่โหนดที่มีโฟกัส หากทำได้ให้เบราว์เซอร์จัดการลิงก์ภายในหน้าเอง ถ้าการนำทางสร้างหน้าใหม่ ให้รอจนมีปลายทางก่อนย้ายโฟกัส แล้วตรวจว่าการคืนตำแหน่งเลื่อนภายหลังไม่ทำให้ปลายทางถูกบังอีก"
+    ],
+    "source": "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html"
+  }
+]

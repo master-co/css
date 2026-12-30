@@ -19,7 +19,7 @@
     "after": "-12px",
     "classes": "mxs(-12)",
     "html": "<ul><li>AL</li><li class=\"sample\">BK</li><li class=\"sample\">CJ</li><li class=\"sample\">+3</li></ul>",
-    "css": "ul { display:flex; padding:0; list-style:none; } li { width:46px; line-height:46px; border-radius:50%; border:2px solid white; background:#c2e6ff; color:#164467; text-align:center; font-weight:600; } li:nth-child(even) { background:#dfdffc; }",
+    "css": "ul { display:flex; padding:0; list-style:none; } li { box-sizing:content-box; width:46px; line-height:46px; border-radius:50%; border:2px solid white; background:#c2e6ff; color:#164467; text-align:center; font-weight:600; } li:nth-child(even) { background:#dfdffc; }",
     "related": [
       "border-radius",
       "margin-inline-start",
@@ -31,12 +31,12 @@
       "Keep the overlap away from initials and count labels. In an interactive version, check that every avatar still has a usable target."
     ],
     "tw": [
-      "讓第一個頭像留在原位。其餘頭像用負的行首外距往回拉，以邊框區隔相鄰的臉孔。",
+      "讓第一個頭像留在原位。其餘頭像用負的行內起點外距往回拉，以邊框區隔相鄰的臉孔。",
       "選擇 −12px。三處重疊讓整列縮短 36px，後面的項目蓋住前一項的末端。",
       "重疊處要避開姓名縮寫與人數。若頭像可互動，請確認每個頭像都能輕鬆點選。"
     ],
     "cn": [
-      "让第一个头像留在原位。其余头像用负的行首外边距向回拉，用边框区分相邻的脸孔。",
+      "让第一个头像留在原位。其余头像用负的行内起点外边距向回拉，用边框区分相邻的脸孔。",
       "选择 −12px。三处重叠让整行缩短 36px，后面的项目盖住前一项的末端。",
       "重叠处要避开姓名缩写与人数。如果头像可交互，请确认每个头像都能轻松点击。"
     ],
@@ -47,7 +47,7 @@
     ],
     "ko": [
       "첫 아바타를 그대로 두고 다음 아바타부터 인라인 시작 쪽에 음수 여백을 줍니다. 테두리로 얼굴을 구분합니다.",
-      "−12px를 선택하면 세 곳이 겹쳐 전체 너비가 36px 줄어듭니다. 뒤 항목이 앞 항목의 끝을 덮습니다.",
+      "−12px을 선택하면 세 곳이 겹쳐 전체 너비가 36px 줄어듭니다. 뒤 항목이 앞 항목의 끝을 덮습니다.",
       "이니셜과 인원수를 가리지 마세요. 클릭할 수 있다면 각 아바타를 누를 영역이 남는지 확인하세요."
     ],
     "th": [
@@ -76,7 +76,7 @@
     "after": "50% -50%",
     "classes": "(translate:50%_-50%)",
     "html": "<span><b aria-hidden=\"true\">✉</b><i class=\"sample\"></i></span>",
-    "css": "span { display:inline-grid; place-items:center; position:relative; margin:16px; width:56px; height:56px; font-size:28px; background:#dbefff; color:#19476b; border-radius:12px; } i { position:absolute; top:0; right:0; width:12px; height:12px; border-radius:50%; background:#b94267; border:2px solid white; }",
+    "css": "span { display:inline-grid; place-items:center; position:relative; margin:16px; width:56px; height:56px; font-size:28px; background:#dbefff; color:#19476b; border-radius:12px; } i { position:absolute; top:0; right:0; box-sizing:content-box; width:12px; height:12px; border-radius:50%; background:#b94267; border:2px solid white; }",
     "related": [
       "position",
       "translate",
@@ -122,7 +122,7 @@
       "tw": "讓長短不同的狀態標籤呈膠囊形",
       "cn": "让长短不同的状态标签呈胶囊形",
       "ja": "長さの違う状態ラベルの両端を丸める",
-      "ko": "길이가 다른 상태 라벨의 양끝 둥글리기",
+      "ko": "길이가 다른 상태 레이블의 양 끝 둥글리기",
       "th": "ทำป้ายสถานะต่างความยาวให้ปลายมน"
     },
     "values": [
@@ -141,32 +141,32 @@
     ],
     "en": [
       "Size labels from their text and padding. Give all corners a large equal radius so the browser scales the radii down to fit the short side.",
-      "Compare 4px and 999px. Both labels get semicircular ends despite having different widths. Their text stays in place.",
+      "Switch from 4px to 999px. Both labels now have semicircular ends despite their different widths. Their text stays in place.",
       "Keep the checkmark or a written state. Color alone cannot explain what the label means."
     ],
     "tw": [
       "讓文字和內距決定標籤大小。四角都給相同的大半徑，瀏覽器會依短邊縮小半徑。",
-      "比較 4px 和 999px。兩個標籤寬度不同，兩端仍都呈半圓形，文字位置不變。",
+      "從 4px 切換到 999px。兩個標籤寬度不同，兩端都變成半圓形，文字位置不變。",
       "保留勾號或文字狀態。單靠顏色無法說明標籤的意義。"
     ],
     "cn": [
       "让文字和内边距决定标签大小。四角都给相同的大半径，浏览器会根据短边缩小半径。",
-      "比较 4px 和 999px。两个标签宽度不同，两端仍都呈半圆形，文字位置不变。",
+      "从 4px 切换到 999px。两个标签宽度不同，两端都变成半圆形，文字位置不变。",
       "保留对勾或文字状态。仅靠颜色无法说明标签的含义。"
     ],
     "ja": [
       "文字と余白で大きさを決めます。四隅に同じ大きな半径を指定するとブラウザーが短辺に合わせて縮めます。",
-      "4px と 999px を比べます。幅が違う二つのラベルも両端が半円になり、文字は動きません。",
+      "4px から 999px に切り替えます。幅が違う二つのラベルも両端が半円になり、文字は動きません。",
       "チェックや状態を表す言葉を残します。色だけではラベルの意味は伝わりません。"
     ],
     "ko": [
       "텍스트와 안쪽 여백으로 크기를 정합니다. 네 모서리에 같은 큰 반경을 주면 브라우저가 짧은 변에 맞춰 줄입니다.",
-      "4px와 999px를 비교하세요. 너비가 다른 두 라벨의 양끝이 모두 반원이 되고 글자는 움직이지 않습니다.",
-      "체크 표시나 상태 문구를 남기세요. 색만으로는 라벨의 뜻을 전달할 수 없습니다."
+      "4px에서 999px로 바꾸세요. 너비가 다른 두 레이블의 양 끝이 모두 반원이 되고 글자는 움직이지 않습니다.",
+      "체크 표시나 상태 문구를 남기세요. 색만으로는 레이블의 뜻을 전달할 수 없습니다."
     ],
     "th": [
-      "ให้ข้อความและขอบในกำหนดขนาดป้าย ตั้งรัศมีมากเท่ากันทั้งสี่มุมเพื่อให้เบราว์เซอร์ลดรัศมีตามด้านสั้น",
-      "เปรียบเทียบ 4px กับ 999px ป้ายทั้งสองมีปลายครึ่งวงกลมแม้กว้างต่างกัน ข้อความยังอยู่ที่เดิม",
+      "ให้ข้อความและแพดดิงกำหนดขนาดป้าย ตั้งรัศมีมากเท่ากันทั้งสี่มุมเพื่อให้เบราว์เซอร์ลดรัศมีตามด้านสั้น",
+      "เปลี่ยนจาก 4px เป็น 999px ป้ายทั้งสองมีปลายครึ่งวงกลมแม้กว้างต่างกัน ข้อความยังอยู่ที่เดิม",
       "เก็บเครื่องหมายถูกหรือข้อความสถานะไว้ สีอย่างเดียวอธิบายความหมายของป้ายไม่ได้"
     ]
   },
@@ -189,8 +189,8 @@
     "before": "center",
     "after": "left",
     "classes": "(transform-origin:left)",
-    "html": "<span id=\"amount\">60%</span><div role=\"progressbar\" aria-labelledby=\"amount\" aria-valuenow=\"60\"><i class=\"sample\"></i></div>",
-    "css": "div { width:200px; background:#d5eafa; border-radius:8px; overflow:hidden; } i { display:block; height:16px; background:#216899; scale:.6 1; }",
+    "html": "<span aria-hidden=\"true\">60%</span><div role=\"progressbar\" aria-label=\"Upload progress\" aria-valuenow=\"60\"><i class=\"sample\"></i></div>",
+    "css": "div { width:200px; background:#d5eafa; border-radius:8px; overflow:hidden; } i { display:block; height:16px; background:#216899; scale:.6 1; } @media (forced-colors:active) { div { outline:1px solid CanvasText; } i { box-sizing:border-box; border-block-start:16px solid CanvasText; } }",
     "related": [
       "scale",
       "transform-origin",
@@ -199,7 +199,7 @@
     "en": [
       "Scale only the fill inside a full-width track. Move its origin to the starting edge so progress grows in one direction.",
       "Select left. The 120px fill now begins at zero on the 200px track. The 60% label stays outside the scaled layer.",
-      "For a live meter, update the visible number, scale and aria-valuenow from the same value. Mirror the origin in right-to-left layouts."
+      "As progress changes, derive the visible number, scale and aria-valuenow from the same fraction. Mirror the origin in right-to-left layouts."
     ],
     "tw": [
       "在全寬軌道內只縮放填色層。將原點移到起始邊，進度就會朝單一方向增加。",
@@ -218,13 +218,13 @@
     ],
     "ko": [
       "전체 너비 트랙 안에서 채움만 조절합니다. 원점을 시작에 놓으면 한 방향으로 늘어납니다.",
-      "left를 고르면 200px 트랙의 처음부터 120px가 채워집니다. 60% 표시는 변환 영역 밖에 남습니다.",
-      "실시간 갱신 시 표시 숫자와 배율, aria-valuenow에 같은 값을 쓰세요. 오른쪽에서 왼쪽으로 읽는 화면에서는 원점을 뒤집으세요."
+      "left를 고르면 200px 트랙의 처음부터 120px이 채워집니다. 60% 표시는 변환 영역 밖에 남습니다.",
+      "진행률이 바뀔 때 표시 숫자와 배율, aria-valuenow를 같은 비율에서 계산하세요. 오른쪽에서 왼쪽으로 읽는 화면에서는 원점을 뒤집으세요."
     ],
     "th": [
       "ปรับขนาดเฉพาะส่วนเติมสีภายในรางเต็มความกว้าง ย้ายจุดกำเนิดไปด้านเริ่มเพื่อให้แถบยืดไปทางเดียว",
       "เลือก left ส่วนสี 120px จะเริ่มจากศูนย์ในราง 200px ป้าย 60% ยังอยู่นอกชั้นที่ย่อขยาย",
-      "เมื่ออัปเดตจริงให้ตัวเลข อัตราส่วน และ aria-valuenow ใช้ค่าเดียวกัน กลับจุดกำเนิดในผังขวาไปซ้าย"
+      "เมื่อความคืบหน้าเปลี่ยน ให้คำนวณตัวเลขที่แสดง ค่าสเกล และ aria-valuenow จากสัดส่วนเดียวกัน กลับจุดกำเนิดในผังขวาไปซ้าย"
     ]
   },
   {
@@ -261,12 +261,12 @@
     "tw": [
       "疊放兩排相同的星星。以分數除以滿分的比例裁切深色層，另提供可閱讀的數字。",
       "3.5 分除以 5 分是 70%。選擇這個值，裁切邊緣就會從第三顆星後移到第四顆的中央。",
-      "兩層要使用相同的字型和字距。額外的星星間距可能讓切線偏離字形中央。"
+      "兩層要使用相同的字型和字距。星星之間若有額外間距，裁切位置可能偏離字形中央。"
     ],
     "cn": [
       "叠放两排相同的星星。按分数除以满分的比例裁剪深色层，另提供可阅读的数字。",
       "3.5 分除以 5 分是 70%。选择这个值，裁剪边缘会从第三颗星后移到第四颗的中央。",
-      "两层要使用相同的字体和字距。星星之间额外的间距可能让切线偏离字形中央。"
+      "两层要使用相同的字体和字距。星星之间如果有额外间距，裁剪位置可能偏离字形中央。"
     ],
     "ja": [
       "同じ星の列を二つ重ねます。得点を満点で割った幅に濃い色の列を切り抜き、数値も表示します。",
@@ -281,7 +281,7 @@
     "th": [
       "ซ้อนดาวสองแถวที่เหมือนกัน ตัดแถวสีเข้มตามสัดส่วนคะแนนต่อคะแนนเต็ม พร้อมแสดงคะแนนที่อ่านได้",
       "เลือก 70% สำหรับ 3.5 จาก 5 แนวตัดจะย้ายจากท้ายดาวดวงที่สามไปกึ่งกลางดวงที่สี่",
-      "ใช้แบบอักษรและระยะห่างเดียวกันทั้งสองชั้น ช่องว่างเพิ่มเติมระหว่างดาวอาจทำให้แนวตัดคลาดจากกลางรูปดาว"
+      "ใช้ฟอนต์และระยะห่างเดียวกันทั้งสองชั้น ช่องว่างเพิ่มเติมระหว่างดาวอาจทำให้แนวตัดคลาดจากกลางรูปดาว"
     ]
   },
   {
@@ -333,8 +333,8 @@
       "幅と高さを両方固定すると比率より優先されます。埋め込む要素は箱いっぱいに広げ、最小画面で確認します。"
     ],
     "ko": [
-      "영상 컨테이너에 선호 비율을 주고 너비로 미지정 높이를 결정합니다. 미디어 로드 전에 공간을 확보할 수 있습니다.",
-      "정사각형에서 16 / 9로 전환하면 너비 200px에서 높이가 112.5px가 됩니다. 재생 기호는 중앙에 남습니다.",
+      "영상 컨테이너에 선호 비율을 주고 높이를 자동으로 두면 너비에 따라 높이가 정해집니다. 미디어 로드 전에 공간을 확보할 수 있습니다.",
+      "정사각형에서 16 / 9로 전환하면 너비 200px에서 높이는 112.5px이 됩니다. 재생 기호는 중앙에 남습니다.",
       "두 축 크기를 모두 지정하면 비율보다 우선합니다. 삽입한 요소가 컨테이너를 채우게 하고 가장 작은 화면에서 확인하세요."
     ],
     "th": [
@@ -377,12 +377,12 @@
     ],
     "tw": [
       "讓插圖和圖說共用同一個網格儲存格。為圖說加上深色底，讓亮部上的文字仍可閱讀。",
-      "選擇 end。圖說會移到圖像底部，不會增加一列。調整預覽寬度，兩層會一起縮放。",
+      "選擇 end。圖說會移到圖像底部，不會增加一列。縮小預覽時，觀察圖像和圖說是否維持相同寬度。",
       "試用較長的圖說。若遮住主體，請在窄畫面讓文字獨占一列。"
     ],
     "cn": [
       "让插图和图注共用同一个网格单元格。为图注加上深色背景，让亮部上的文字依然可读。",
-      "选择 end。图注移到图像底部，不会增加一行。调整预览宽度，两层会一起缩放。",
+      "选择 end。图注移到图像底部，不会增加一行。缩小预览时，观察图像和图注是否保持相同宽度。",
       "试用较长的图注。若遮住主体，请在窄屏幕上让文字独占一行。"
     ],
     "ja": [
@@ -411,7 +411,7 @@
       "cn": "让标题文字呈现渐变",
       "ja": "見出しの文字にグラデーションを付ける",
       "ko": "제목 글자에 그라데이션 채우기",
-      "th": "เติมไล่สีในตัวอักษรหัวเรื่อง"
+      "th": "ไล่สีตัวอักษรในหัวข้อ"
     },
     "values": [
       "border-box",
@@ -421,7 +421,7 @@
     "after": "text",
     "classes": "(background-clip:text)",
     "html": "<h2 class=\"sample\">CSS</h2>",
-    "css": "h2 { width:fit-content; padding:6px; margin:0; font:900 56px/1 system-ui; color:#2380b6; } @supports (background-clip:text) { h2 { background-color:#33699e; background-image:linear-gradient(90deg,#2786ba,#b15087); color:transparent; } } @media (forced-colors:active) { h2 { color:CanvasText; } }",
+    "css": "h2 { width:fit-content; padding:6px; margin:0; font:900 56px/1 system-ui; color:#2380b6; } @supports (background-clip:text) { h2 { background-color:#33699e; background-image:linear-gradient(90deg,#2786ba,#b15087); color:transparent; } } @media print, (forced-colors:active) { h2 { background-color:transparent; background-image:none; color:CanvasText; } }",
     "related": [
       "background-image",
       "color",
@@ -440,22 +440,22 @@
     "cn": [
       "在标题后方绘制渐变，再沿字形裁剪。只有浏览器支持这种裁剪时才把文字设为透明。",
       "比较 border-box 与 text。彩色矩形会缩到三个字母内。fit-content 让渐变两端靠近文字。",
-      "检查强制颜色和禁用背景的情况。提供纯色备用值，并在颜色被覆盖时恢复可见的文字。"
+      "检查强制颜色和禁用背景的情况。用纯色作为回退方案，并在颜色被覆盖时恢复可见的文字。"
     ],
     "ja": [
       "見出しの背景をグラデーションにして文字の形で切り抜きます。この切り抜きに対応した環境でだけ文字を透明にします。",
       "border-box と text を比べます。色の長方形が三文字の内側に収まります。fit-content なら両端の色が文字に近づきます。",
-      "強制カラーや背景を無効にした状態でも確認します。代替の単色を用意し、色が置き換わるときは文字色を戻します。"
+      "強制カラーや背景を無効にした状態でも確認します。フォールバック用に単色を指定し、色が置き換わるときは文字色を戻します。"
     ],
     "ko": [
       "제목 뒤에 그라데이션을 그리고 글자 모양으로 자릅니다. 해당 기능을 지원할 때만 글자를 투명하게 만드세요.",
       "border-box와 text를 비교하세요. 색 사각형이 세 글자 안으로 줄어듭니다. fit-content로 양끝 색을 글자 가까이 둡니다.",
-      "강제 색상과 배경 비활성화 상태도 확인하세요. 단색 대체 값을 두고 색이 재정의될 때 글자색을 복원하세요."
+      "강제 색상과 배경 비활성화 상태도 확인하세요. 폴백 값으로 단색을 지정하고 색이 재정의될 때 글자색을 복원하세요."
     ],
     "th": [
-      "วาดพื้นไล่สีหลังหัวเรื่องแล้วตัดตามรูปอักษร ตั้งข้อความโปร่งใสเฉพาะเมื่อเบราว์เซอร์รองรับการตัดแบบนี้",
+      "วาดพื้นไล่สีหลังหัวข้อแล้วตัดตามรูปอักษร ตั้งข้อความโปร่งใสเฉพาะเมื่อเบราว์เซอร์รองรับการตัดแบบนี้",
       "เทียบ border-box กับ text สี่เหลี่ยมสีจะหดเหลือเฉพาะในตัวอักษรสามตัว fit-content ช่วยให้สีปลายทั้งสองอยู่ใกล้ข้อความ",
-      "ตรวจโหมดบังคับสีและกรณีปิดพื้นหลัง เตรียมสีพื้นสำรองและคืนสีข้อความเมื่อระบบแทนที่สี"
+      "ตรวจโหมดบังคับสีและกรณีปิดพื้นหลัง กำหนดสีทึบเป็นค่าสำรองและคืนสีข้อความเมื่อระบบแทนที่สี"
     ]
   },
   {

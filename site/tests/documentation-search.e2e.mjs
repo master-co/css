@@ -59,6 +59,42 @@ for (const width of [390, 768, 1440]) for (const locale of ['en', 'tw']) for (co
   })
 }
 
+test(`${browserName}: desktop text zoom keeps all five sections, search and language in reach`, async () => {
+  for (const locale of ['en', 'tw']) {
+    const { context, page, errors } = await open({ locale, width: 1024, route: '/learn-css/flex-shrink' })
+    try {
+      const header = page.locator('header.ui-header')
+      const search = header.getByRole('button', { name: locale === 'tw' ? '搜尋文件' : 'Search documentation', exact: true })
+      const language = header.locator('.ui-header-end select')
+      await page.evaluate(() => document.documentElement.style.setProperty('font-size', '200%', 'important'))
+      for (const width of [1024, 1280, 1440]) {
+        await page.setViewportSize({ width, height: 900 })
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width)
+        const sections = header.locator('.ui-header-nav > a:visible')
+        assert.equal(await sections.count(), 5)
+        assert.ok(await sections.evaluateAll(nodes => nodes.some(a => a.pathname.endsWith('/learn-css'))))
+        const controls = [header.locator('.ui-header-brand'), header.locator('.ui-version'), sections, search, language]
+        let right = 0
+        for (const control of controls) {
+          const rects = await control.evaluateAll(nodes => nodes.map(el => el.getBoundingClientRect().toJSON()))
+          assert.ok(rects.length)
+          for (const box of rects) {
+            assert.ok(box.width > 0 && box.left >= right - 1 && box.right <= width, JSON.stringify(box))
+            right = box.right
+          }
+        }
+      }
+      await page.setViewportSize({ width: 1024, height: 900 })
+      await search.focus()
+      await search.press('Enter')
+      const input = page.getByRole('dialog').getByRole('combobox')
+      await input.press('Escape')
+      await page.waitForFunction(() => document.activeElement?.matches('.ui-header-search'))
+      assert.deepEqual(errors, [])
+    } finally { await context.close() }
+  }
+})
+
 test(`${browserName}: a failed index has an in-place retry and a clear loading state`, { timeout: 60000 }, async () => {
   let attempts = 0
   const data = await readFile(new URL('../public/search/en.json', import.meta.url), 'utf8')

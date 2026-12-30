@@ -1,0 +1,118 @@
+[
+  {
+    "id": "measure-b-before-and-after",
+    "keys": [
+      "dotted",
+      "none",
+      "solid"
+    ],
+    "en": [
+      "Use B to measure the header",
+      "The dots sit after the 8px of padding below A. From the end of A’s line box to B there are 12px in total.",
+      "The last 4px disappear when the line style is removed. The `bye-none` class makes exactly this change. It leaves the specified width and color available if the line is restored.",
+      "Restore the original 12px distance with a continuous stroke. A and B are the same distance apart as they were with dots."
+    ],
+    "tw": [
+      "用 B 量測標頭",
+      "圓點位在 A 下方的 8px 內距之後。從 A 的行盒底端到 B 共 12px。",
+      "拿掉線條樣式，最後的 4px 就會消失。`bye-none` 類別只做這個改變。指定的寬度和顏色都保留著，恢復線條時能再使用。",
+      "用連續的實線恢復原本 12px 的間隔。A 和 B 的距離會和點線時相同。"
+    ],
+    "cn": [
+      "用 B 测量页头",
+      "圆点位于 A 下方的 8px 内边距之后。从 A 的行框底端到 B 共 12px。",
+      "去掉线条样式，最后的 4px 就会消失。`bye-none` 类只做这个改变。指定的宽度和颜色都保留着，恢复线条时能再次使用。",
+      "用连续的实线恢复原来的 12px 间距。A 和 B 的距离会和点线时相同。"
+    ],
+    "ja": [
+      "B を目印にヘッダーを測る",
+      "点は A の下の 8px のパディングの後に並びます。A の行ボックスの下端から B までの距離は合計 12px です。",
+      "線のスタイルを消すと最後の 4px がなくなります。`bye-none` クラスはこの部分だけを変えます。指定済みの太さと色は線を戻すときに再び使われます。",
+      "実線で元の 12px の距離に戻します。A と B の間隔は点線のときと同じです。"
+    ],
+    "ko": [
+      "B를 기준으로 머리글 측정하기",
+      "점은 A 아래 8px 패딩 다음에 놓입니다. A의 줄 상자 끝에서 B까지 총 12px입니다.",
+      "선 스타일을 없애면 마지막 4px이 사라집니다. `bye-none` 클래스가 이 부분만 바꿉니다. 지정한 너비와 색상은 남아 선을 복원할 때 다시 쓰입니다.",
+      "실선으로 원래 간격 12px을 복원합니다. A와 B의 거리가 점선을 썼을 때와 같습니다."
+    ],
+    "th": [
+      "ใช้ B วัดส่วนหัว",
+      "จุดอยู่ถัดจากระยะห่างด้านใน 8px ใต้ A จากปลายกล่องบรรทัดของ A ถึง B รวม 12px",
+      "เมื่อนำรูปแบบเส้นออก พื้นที่ 4px สุดท้ายจะหายไป คลาส `bye-none` เปลี่ยนเฉพาะส่วนนี้ ความกว้างและสีที่กำหนดไว้ยังพร้อมใช้เมื่อนำเส้นกลับมา",
+      "ใช้เส้นทึบเพื่อคืนระยะ 12px เดิม ระยะระหว่าง A กับ B เท่ากับตอนใช้เส้นจุด"
+    ]
+  },
+  {
+    "id": "select-the-last-divider",
+    "en": [
+      "Remove the final divider in a stack",
+      "For a list with equally styled rows, draw the separator at the block end of each item. Set only the final item's `border-block-end-style` to `none`. This avoids an extra line against the surrounding panel’s border. Each row keeps its padding.",
+      "If the list is filtered, `:last-child` can still refer to a hidden item. Inspect the final visible row. For a list that hides rows with the `hidden` attribute, the selector `li:nth-last-child(1 of :not([hidden]))` can select the final remaining item among sibling list items."
+    ],
+    "tw": [
+      "移除清單最後一道分隔線",
+      "各列樣式相同的清單，可以在每個項目的區塊結束邊畫分隔線。只把最後一項的 `border-block-end-style` 設為 `none`。這樣就不會在外層面板的框線旁多出一道線，各列也會保留內距。",
+      "清單經過篩選後，`:last-child` 仍可能指向隱藏的項目。請檢查最後一個看得見的項目。若同層都是清單項目，並使用 `hidden` 屬性隱藏部分列，選擇器 `li:nth-last-child(1 of :not([hidden]))` 可以選出剩下的最後一項。"
+    ],
+    "cn": [
+      "移除列表最后一道分隔线",
+      "各行样式相同的列表，可以在每个列表项的块结束边画分隔线。只把最后一项的 `border-block-end-style` 设为 `none`。这样就不会在外层面板的边框旁多出一道线，各行也会保留内边距。",
+      "列表经过筛选后，`:last-child` 仍可能指向隐藏的列表项。请检查最后一个可见项。如果同层都是列表项，并使用 `hidden` 属性隐藏部分行，选择器 `li:nth-last-child(1 of :not([hidden]))` 可以选出剩下的最后一项。"
+    ],
+    "ja": [
+      "リストの最後の仕切りだけを外す",
+      "同じスタイルの行が並ぶリストでは、各項目のブロック終端に仕切りを付けます。最後の項目だけ `border-block-end-style` を `none` にします。外側のパネルの線のすぐそばに余分な線が付かず、各行のパディングも保たれます。",
+      "絞り込み後も `:last-child` は非表示の項目を指すことがあります。画面に見える最後の行を確認します。兄弟がすべてリスト項目で `hidden` 属性で行を隠す場合、`li:nth-last-child(1 of :not([hidden]))` で残った最後の項目を選べます。"
+    ],
+    "ko": [
+      "목록의 마지막 구분선 없애기",
+      "같은 스타일의 행이 이어지는 목록에서는 각 항목의 블록 끝에 구분선을 그립니다. 마지막 항목의 `border-block-end-style`만 `none`으로 설정하세요. 바깥 패널 테두리 옆에 여분의 선이 생기지 않고 각 행의 패딩은 유지됩니다.",
+      "목록을 필터링하면 `:last-child`가 숨겨진 항목을 가리킬 수 있습니다. 마지막으로 보이는 행을 확인하세요. 형제가 모두 목록 항목이고 `hidden` 속성으로 행을 숨긴다면 `li:nth-last-child(1 of :not([hidden]))` 선택자로 남은 항목 중 마지막을 고를 수 있습니다."
+    ],
+    "th": [
+      "เอาเส้นคั่นสุดท้ายในรายการออก",
+      "เมื่อทุกแถวใช้สไตล์เดียวกัน ให้วาดเส้นคั่นที่ท้ายบล็อกของแต่ละรายการ ตั้ง `border-block-end-style` เป็น `none` เฉพาะรายการสุดท้าย วิธีนี้ไม่เพิ่มเส้นเกินข้างขอบแผงที่ครอบและยังเก็บระยะห่างด้านในของแต่ละแถวไว้",
+      "เมื่อกรองรายการ `:last-child` อาจยังชี้ไปที่รายการที่ซ่อน ให้ตรวจแถวสุดท้ายที่มองเห็น หากองค์ประกอบพี่น้องทั้งหมดเป็นรายการและซ่อนแถวด้วยแอตทริบิวต์ `hidden` ใช้ซีเล็กเตอร์ `li:nth-last-child(1 of :not([hidden]))` เลือกรายการสุดท้ายที่เหลือได้"
+    ],
+    "css": ".rows {\n  list-style: none;\n  padding: 0;\n  border: 1px solid currentColor;\n}\n\n.rows li {\n  padding: .5rem;\n  border-block-end: 1px dotted currentColor;\n}\n\n.rows li:nth-last-child(1 of :not([hidden])) {\n  border-block-end-style: none;\n}",
+    "html": "<ul class=\"rows\">\n  <li>A</li>\n  <li>B</li>\n  <li hidden>C</li>\n</ul>",
+    "source": "https://www.w3.org/TR/selectors-4/#the-nth-last-child-pseudo"
+  },
+  {
+    "id": "full-row-rule",
+    "en": [
+      "Carry the divider across both columns",
+      "A visitor guide pairs each label with its value. Inside `dl`, wrap each `dt` and `dd` pair in a `div`. That gives the entire row one block-end edge. When the guide has its full 240px width, the solid line spans all 240px, including the gap between columns.",
+      "Change the last selector to `.visit > div:first-child dd`. The rule now starts 92px from the left, after the 80px label and 12px gap. Switching to `dashed` still limits it to the remaining 148px. Put the border back on the row to extend the line beneath the label."
+    ],
+    "tw": [
+      "讓分隔線橫跨兩欄",
+      "參觀資訊中每個標籤都對應一個值。在 `dl` 裡用一個 `div` 包住每一對 `dt` 和 `dd`，讓整列共用一條區塊結束邊。當資訊區有完整的 240px 寬時，實線會橫跨整個 240px，連兩欄間的空隙也包括在內。",
+      "把最後一個選擇器改成 `.visit > div:first-child dd`。線條現在從左側 92px 處開始，前面是 80px 的標籤和 12px 的間距。即使改成 `dashed`，線條仍只占剩餘的 148px。把邊框放回整列，線條就會延伸到標籤下方。"
+    ],
+    "cn": [
+      "让分隔线横跨两列",
+      "参观信息中每个标签都对应一个值。在 `dl` 里用一个 `div` 包住每一对 `dt` 和 `dd`，让整行共用一条块结束边。当信息区有完整的 240px 宽时，实线会横跨整个 240px，连两列间的空隙也包括在内。",
+      "把最后一个选择器改为 `.visit > div:first-child dd`。线条现在从左侧 92px 处开始，前面是 80px 的标签和 12px 的间距。即使改为 `dashed`，线条仍只占剩余的 148px。把边框放回整行，线条就会延伸到标签下方。"
+    ],
+    "ja": [
+      "2 列にまたがる区切り線を引く",
+      "利用案内では各項目名と値が対になっています。`dl` 内で `dt` と `dd` の組をそれぞれ `div` で囲み、行全体にブロック終端の辺を作ります。案内の幅が 240px 取れるときは、列間の隙間も含めて 240px 全体に実線が引かれます。",
+      "最後のセレクターを `.visit > div:first-child dd` に変えます。線は左から 92px の位置、つまり幅 80px の項目名と 12px の隙間の後から始まります。`dashed` に変えても線を引ける幅は残りの 148px だけです。行にボーダーを戻すと項目名の下にも線が伸びます。"
+    ],
+    "ko": [
+      "두 열 전체에 구분선 긋기",
+      "관람 안내에서 각 항목의 이름과 값은 한 쌍입니다. `dl` 안에서 `dt`와 `dd` 쌍마다 `div`로 감싸면 행 전체에 블록 끝 변이 하나 생깁니다. 안내 영역의 너비가 240px로 확보되면 열 사이 간격까지 포함해 240px 전체에 실선이 그려집니다.",
+      "마지막 선택자를 `.visit > div:first-child dd`로 바꾸세요. 이제 왼쪽에서 항목 이름 80px과 간격 12px을 지난 92px 지점에서 선이 시작합니다. `dashed`로 바꿔도 선을 그릴 수 있는 너비는 남은 148px뿐입니다. 테두리를 행에 다시 지정하면 항목 이름 아래까지 선이 이어집니다."
+    ],
+    "th": [
+      "ลากเส้นคั่นผ่านทั้งสองคอลัมน์",
+      "ข้อมูลสำหรับผู้เข้าชมจับคู่ชื่อแต่ละรายการกับค่าของรายการนั้น ภายใน `dl` ให้ใช้ `div` ครอบ `dt` และ `dd` ทีละคู่ เพื่อให้ทั้งแถวมีขอบท้ายบล็อกร่วมกัน เมื่อพื้นที่แสดงข้อมูลกว้างเต็ม 240px เส้นทึบจะพาดผ่านทั้ง 240px รวมถึงช่องว่างระหว่างคอลัมน์ด้วย",
+      "เปลี่ยนซีเล็กเตอร์สุดท้ายเป็น `.visit > div:first-child dd` เส้นจะเริ่มห่างจากซ้าย 92px หลังชื่อรายการกว้าง 80px และช่องว่าง 12px แม้เปลี่ยนเป็น `dashed` เส้นก็ยังกว้างได้แค่ 148px ที่เหลือ ย้ายเส้นขอบกลับไปไว้ที่แถวเพื่อให้เส้นยาวไปถึงใต้ชื่อรายการ"
+    ],
+    "css": ".visit {\n  width: 240px;\n  max-width: 100%;\n  margin: 0;\n}\n.visit > div {\n  display: grid;\n  grid-template-columns: 80px 1fr;\n  column-gap: 12px;\n  padding-block: 8px;\n}\n.visit dd {\n  margin: 0;\n}\n.visit > div:first-child {\n  border-block-end-width: 2px;\n  border-block-end-color: #165686;\n  border-block-end-style: solid;\n}",
+    "html": "<dl class=\"visit\">\n  <div>\n    <dt>Hours</dt>\n    <dd>Mon to Fri<br>9:30–17:30</dd>\n  </div>\n  <div>\n    <dt>Entry</dt>\n    <dd>East gate</dd>\n  </div>\n</dl>",
+    "source": "https://html.spec.whatwg.org/multipage/grouping-content.html#the-dl-element"
+  }
+]

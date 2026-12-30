@@ -1,0 +1,220 @@
+[
+  {
+    "id": "paint-and-wrap",
+    "en": [
+      "Why the first line starts farther left",
+      "The blue disc is a 96px square with rounded corners, floated to the left. By default each line beside it starts 96px from the left edge. Rounding the paint leaves unused space in the corners.",
+      "With `circle(50%)` the float has a 48px wrapping radius. The browser considers the whole height of each line when it shortens the space available for text. The first 20px line stays above the widest part of the disc, so it can start roughly 87px from the left.",
+      "The third line spans the center of the circle. It still starts at 96px. Compare the start of each line, even when the number of words per line stays the same. Extra space may be too small to fit another complete word."
+    ],
+    "tw": [
+      "為什麼第一行更靠左",
+      "藍色圓盤是個 96px 的正方形，圓角處理後向左浮動。預設情況下，旁邊每一行都從距左緣 96px 的位置開始。圓角留下的角落空間還沒用上。",
+      "改用 `circle(50%)`，浮動元素的繞排半徑為 48px。瀏覽器縮短可用行寬時，會考慮每一行的完整高度。第一行高 20px，整行都在圓盤最寬處的上方，因此能從距左緣約 87px 的位置開始。",
+      "第三行橫跨圓心，仍從 96px 處開始。即使每行字數沒變，也可以比較各行的起點。多出來的空間可能還放不下另一個完整的詞。"
+    ],
+    "cn": [
+      "为什么第一行更靠左",
+      "蓝色圆盘是个 96px 的正方形，圆角处理后向左浮动。默认情况下，旁边每一行都从距左边缘 96px 的位置开始。圆角留下的角落空间还没用上。",
+      "改用 `circle(50%)`，浮动元素的环绕半径为 48px。浏览器缩短可用行宽时，会考虑每一行的完整高度。第一行高 20px，整行都在圆盘最宽处的上方，因此能从距左边缘约 87px 的位置开始。",
+      "第三行横跨圆心，仍从 96px 处开始。即使每行字数没变，也可以比较各行的起点。多出来的空间可能还放不下另一个完整的词。"
+    ],
+    "ja": [
+      "1 行目が左に寄る理由",
+      "青い円盤は一辺 96px の正方形を角丸にして左にフロートさせたものです。既定では横に並ぶ各行が左端から 96px の位置で始まります。角を丸めて空いた部分はまだ使われません。",
+      "`circle(50%)` で回り込みの半径が 48px になります。ブラウザーはテキストに使える幅を縮めるとき、各行の高さ全体を考慮します。高さ 20px の 1 行目は円盤の一番広い部分より上に収まるため、左から約 87px の位置で始められます。",
+      "3 行目は円の中心をまたぐため、開始位置は 96px のままです。単語数が変わらなくても各行の始まりを比べてください。空きが増えても単語をもう一つ置けるとは限りません。"
+    ],
+    "ko": [
+      "첫 줄이 더 왼쪽에서 시작하는 이유",
+      "파란 원판은 한 변이 96px인 정사각형의 모서리를 둥글게 하고 왼쪽으로 띄운 것입니다. 기본적으로 그 옆의 각 줄은 왼쪽 가장자리에서 96px 떨어진 곳에서 시작합니다. 모서리를 둥글게 그려서 생긴 공간은 아직 쓰이지 않습니다.",
+      "`circle(50%)`를 쓰면 글이 둘러 흐르는 반지름이 48px이 됩니다. 브라우저는 글을 놓을 공간을 줄일 때 줄 높이 전체를 고려합니다. 높이가 20px인 첫 줄은 원판의 가장 넓은 부분 위에 있으므로 왼쪽에서 약 87px 떨어진 곳에서 시작할 수 있습니다.",
+      "셋째 줄은 원의 중심을 지나므로 여전히 96px에서 시작합니다. 줄마다 단어 수가 같더라도 시작 위치를 비교하세요. 늘어난 공간에 단어 하나를 더 넣을 수 없을 때도 있습니다."
+    ],
+    "th": [
+      "ทำไมบรรทัดแรกจึงเริ่มชิดซ้ายมากขึ้น",
+      "วงกลมสีน้ำเงินคือสี่เหลี่ยมจัตุรัสด้านละ 96px ที่ปัดมุมและลอยชิดซ้าย ตามปกติทุกบรรทัดข้าง ๆ จะเริ่มห่างจากขอบซ้าย 96px พื้นที่ว่างที่มุมจากการปัดโค้งยังไม่ถูกใช้",
+      "เมื่อใช้ `circle(50%)` รัศมีที่ข้อความล้อมจะเป็น 48px เบราว์เซอร์คำนึงถึงความสูงทั้งบรรทัดเมื่อลดความกว้างที่วางข้อความได้ บรรทัดแรกสูง 20px อยู่เหนือส่วนที่กว้างที่สุดของวงกลมทั้งหมด จึงเริ่มห่างจากด้านซ้ายประมาณ 87px ได้",
+      "บรรทัดที่สามผ่านจุดศูนย์กลางวงกลม จึงยังเริ่มที่ 96px ลองเทียบจุดเริ่มแต่ละบรรทัดแม้จำนวนคำเท่าเดิม พื้นที่ที่เพิ่มขึ้นอาจยังไม่พอใส่อีกหนึ่งคำเต็ม"
+    ]
+  },
+  {
+    "id": "pick-a-contour",
+    "keys": [
+      "none",
+      "circle(50%)",
+      "ellipse(45% 50%)",
+      "border-box",
+      "url(leaf.png)"
+    ],
+    "en": [
+      "Choose a contour that fits the artwork",
+      "Keep the rectangular float area, including margins. This is suitable when text must stay clear of every corner.",
+      "Use a circular contour. On a square with no margin it matches the round disc. A percentage radius on a rectangle uses the diagonal divided by the square root of two as its basis.",
+      "Set horizontal and vertical radii independently. On this square they are 43.2px and 48px. The ellipse is narrower than the paint, so text can overlap a sliver of blue.",
+      "Follow the actual border box, including its rounded corners. This is convenient when a portrait’s corner radius changes with a theme.",
+      "For a silhouette such as a leaf with transparent edges, use the image’s alpha channel. The image needs to be same-origin or have permission for cross-origin use."
+    ],
+    "tw": [
+      "依圖案選擇輪廓",
+      "保留包含外距在內的矩形浮動區域。文字需要避開每個角落時適用。",
+      "採用圓形輪廓。在沒有外距的正方形上，會跟圓盤吻合。若參照的是長方形，百分比半徑的基準為對角線長度除以二的平方根。",
+      "水平與垂直半徑分開設定。這個正方形上分別為 43.2px 與 48px。橢圓比實際圖案窄，文字可能稍微壓到藍色。",
+      "沿著實際的邊框盒繞排，也會跟隨圓角。若大頭照的圓角會隨佈景主題改變，這樣設定很方便。",
+      "葉片等邊緣透明的剪影可以使用圖片的 Alpha 通道。圖片必須同源，或取得跨來源使用許可。"
+    ],
+    "cn": [
+      "根据图案选择轮廓",
+      "保留包含外边距在内的矩形浮动区域。文字需要避开每个角落时适用。",
+      "采用圆形轮廓。在没有外边距的正方形上，会与圆盘吻合。如果参照的是长方形，百分比半径的基准为对角线长度除以二的平方根。",
+      "分别设置水平与垂直半径。在这个正方形上分别为 43.2px 和 48px。椭圆比实际图案窄，文字可能稍微压到蓝色。",
+      "沿实际边框盒环绕，也会跟随圆角。如果头像的圆角会随主题改变，这样设置很方便。",
+      "叶片等边缘透明的剪影可以使用图片的 Alpha 通道。图片必须同源，或取得跨源使用许可。"
+    ],
+    "ja": [
+      "絵に合った輪郭を選ぶ",
+      "マージンを含む長方形のフロート領域を保ちます。テキストをすべての角から離しておきたい場合に適しています。",
+      "円形の輪郭を使います。マージンのない正方形では円盤と一致します。長方形の場合、パーセントで表した半径の基準は対角線の長さを 2 の平方根で割った値です。",
+      "横と縦の半径を別々に決めます。この正方形ではそれぞれ 43.2px と 48px です。楕円が絵より細いため、文字が青い部分に少し重なることがあります。",
+      "実際のボーダーボックスの丸い角も含めてたどります。テーマで人物写真の角丸が変わる場合に便利です。",
+      "透明な縁のある葉のようなシルエットなら、画像のアルファチャンネルを使います。同一オリジンの画像か、オリジン間の利用が許可された画像が必要です。"
+    ],
+    "ko": [
+      "그림에 맞는 윤곽 선택하기",
+      "바깥 여백을 포함한 직사각형 플로트 영역을 유지합니다. 글자가 모든 모서리를 피해야 할 때 적합합니다.",
+      "원형 윤곽을 사용합니다. 바깥 여백이 없는 정사각형에서는 원판과 일치합니다. 직사각형에서 백분율 반지름의 기준은 대각선 길이를 2의 제곱근으로 나눈 값입니다.",
+      "가로와 세로 반지름을 각각 정합니다. 이 정사각형에서는 43.2px과 48px입니다. 타원이 그림보다 좁아서 글자가 파란 부분과 약간 겹칠 수 있습니다.",
+      "둥근 모서리까지 실제 테두리 상자를 따릅니다. 테마에 따라 인물 사진의 모서리 반지름이 달라질 때 편리합니다.",
+      "가장자리가 투명한 잎사귀 같은 실루엣은 이미지의 알파 채널을 사용합니다. 같은 출처의 이미지이거나 교차 출처 사용이 허용되어야 합니다."
+    ],
+    "th": [
+      "เลือกเส้นรอบรูปให้เข้ากับภาพ",
+      "คงพื้นที่ลอยรูปสี่เหลี่ยมรวมระยะขอบด้านนอก เหมาะเมื่อข้อความต้องเว้นทุกมุม",
+      "ใช้เส้นรอบรูปวงกลม บนสี่เหลี่ยมจัตุรัสที่ไม่มีระยะขอบนอกจะตรงกับวงกลมที่วาด หากเป็นสี่เหลี่ยมผืนผ้า รัศมีแบบเปอร์เซ็นต์จะอิงความยาวเส้นทแยงมุมหารด้วยรากที่สองของสอง",
+      "กำหนดรัศมีแนวนอนและแนวตั้งแยกกัน บนสี่เหลี่ยมนี้ได้ 43.2px และ 48px วงรีแคบกว่าภาพที่วาด ข้อความจึงอาจทับสีน้ำเงินเล็กน้อย",
+      "ตามกล่องขอบจริงรวมถึงมุมโค้ง เหมาะเมื่อรัศมีมุมของภาพบุคคลเปลี่ยนตามธีม",
+      "สำหรับเงารูปทรงที่มีขอบโปร่งใส เช่น ใบไม้ ให้ใช้ช่องแอลฟาของภาพ ภาพต้องมาจากต้นทางเดียวกันหรือได้รับอนุญาตให้ใช้ข้ามต้นทาง"
+    ],
+    "source": "https://drafts.csswg.org/css-shapes/#shapes-from-box-values"
+  },
+  {
+    "id": "portrait-note",
+    "en": [
+      "Wrap the opening paragraph around a portrait",
+      "Place the portrait before the words that should wrap. Give the image a square box, crop its contents to fill it, and round the box. Put `float` and `shape-outside` on the image itself. Leave the paragraph in normal flow.",
+      "Here `border-box` follows the rounded portrait even though ordinary margins add space on two sides. A matching `shape-margin` lets the text follow the curve at a distance. The outer `flow-root` makes the biography tall enough to contain a short paragraph and its float.",
+      "Try changing `border-radius` to `20%`. The photo and the wrapping contour both become rounded rectangles without rewriting any coordinates."
+    ],
+    "tw": [
+      "讓開頭段落繞著大頭照排列",
+      "把大頭照放在要繞排的文字前面。給圖片一個正方形盒子，讓內容裁切填滿，再把盒子做成圓形。將 `float` 與 `shape-outside` 套在圖片本身，段落維持正常流。",
+      "這裡用 `border-box` 跟隨圓形照片，即使一般外距在兩側加了空間也不受影響。相同的 `shape-margin` 讓文字與曲線保持距離。外層的 `flow-root` 能讓簡介即使只有短短一段，也有足夠高度容納浮動圖片。",
+      "把 `border-radius` 改成 `20%` 試試看。照片和繞排輪廓都會變成圓角矩形，不必重寫座標。"
+    ],
+    "cn": [
+      "让开头段落围绕头像排列",
+      "把头像放在要环绕的文字前面。给图片一个正方形盒子，让内容裁剪填满，再把盒子做成圆形。将 `float` 和 `shape-outside` 应用在图片本身，段落保持正常流。",
+      "这里用 `border-box` 跟随圆形照片，即使普通外边距在两侧加了空间也不受影响。相同的 `shape-margin` 让文字与曲线保持距离。外层的 `flow-root` 能让简介即使只有短短一段，也有足够高度容纳浮动图片。",
+      "把 `border-radius` 改成 `20%` 试试看。照片和环绕轮廓都会变成圆角矩形，不必重写坐标。"
+    ],
+    "ja": [
+      "冒頭の段落を人物写真に回り込ませる",
+      "回り込ませる文の前に写真を置きます。画像のボックスを正方形にし、中身をいっぱいに切り抜いてから角を丸めます。`float` と `shape-outside` は画像自身に指定し、段落は通常フローに残します。",
+      "この例の `border-box` は 2 辺に通常のマージンがあっても丸い写真をたどります。同じ大きさの `shape-margin` で文字と曲線の間を空けます。外側の `flow-root` により、短い自己紹介でも写真まで収まる高さになります。",
+      "`border-radius` を `20%` に変えてみます。座標を書き換えずに、写真も回り込みの輪郭も角丸の長方形になります。"
+    ],
+    "ko": [
+      "첫 문단이 인물 사진을 감싸게 하기",
+      "둘러쌀 글 앞에 사진을 놓습니다. 이미지 상자를 정사각형으로 만들고 내용을 잘라 채운 뒤 둥글게 만듭니다. `float`와 `shape-outside`는 이미지 자체에 적용하고 문단은 일반 흐름에 둡니다.",
+      "여기서 `border-box`는 두 면에 일반 바깥 여백을 더해도 둥근 사진을 따릅니다. 같은 크기의 `shape-margin`으로 글자와 곡선 사이를 띄웁니다. 바깥쪽 `flow-root` 덕분에 소개 글이 짧아도 사진까지 담을 높이가 확보됩니다.",
+      "`border-radius`를 `20%`로 바꿔 보세요. 좌표를 다시 쓰지 않아도 사진과 글이 감싸는 윤곽이 모두 둥근 직사각형으로 바뀝니다."
+    ],
+    "th": [
+      "ให้ย่อหน้าแรกล้อมภาพบุคคล",
+      "วางภาพก่อนข้อความที่จะล้อม กำหนดกล่องสี่เหลี่ยมจัตุรัสให้ภาพ ครอบตัดเนื้อหาให้เต็มแล้วปัดมุมจนกลม ใช้ `float` และ `shape-outside` ที่ภาพโดยตรง ให้ย่อหน้าอยู่ในโฟลว์ปกติ",
+      "ในตัวอย่างนี้ `border-box` ตามภาพทรงกลมแม้มีระยะขอบนอกปกติสองด้าน ใช้ `shape-margin` ขนาดเดียวกันเพื่อเว้นข้อความจากเส้นโค้ง ส่วน `flow-root` ด้านนอกทำให้กล่องประวัติสูงพอครอบภาพที่ลอยแม้ย่อหน้าจะสั้น",
+      "ลองเปลี่ยน `border-radius` เป็น `20%` ทั้งภาพและเส้นที่ข้อความล้อมจะเปลี่ยนเป็นสี่เหลี่ยมมุมมนโดยไม่ต้องเขียนพิกัดใหม่"
+    ],
+    "css": ".bio { display: flow-root; }\n.bio > img {\n  float: left;\n  width: 6rem;\n  height: 6rem;\n  object-fit: cover;\n  border-radius: 50%;\n  margin: 0 .75rem .75rem 0;\n  shape-outside: border-box;\n  shape-margin: .75rem;\n}\n.bio > p { margin: 0; }"
+  },
+  {
+    "id": "narrow-columns",
+    "en": [
+      "Protect the text in a narrow column",
+      "At a 16px root font size the portrait is 96px wide and the gap adds 12px. In a 220px column that leaves only 112px beside the widest part of the image. A long surname or technical term can push an entire line below it.",
+      "Measure the biography’s own width. In a narrow sidebar, let the portrait sit above the paragraph. Float it only when the component has enough space. The 24rem threshold here leaves about 17rem beside the photograph. Adjust it using the actual typeface and longest words you expect.",
+      "When the biography appears inside a wide page, a container query still responds to its column. Test the result with larger text and a translated paragraph."
+    ],
+    "tw": [
+      "窄欄要留多少空間給文字",
+      "根字級為 16px 時，照片寬 96px，加上 12px 間隙。在 220px 寬的欄裡，照片最寬處旁邊只剩 112px。較長的姓氏或技術術語可能使整行被推到照片下方。",
+      "先量出簡介本身的寬度。窄側欄裡，讓照片放在段落上方。等元件有足夠空間時再浮動。這裡設定 24rem 的門檻，照片旁約剩 17rem。請依實際字型和可能出現的最長詞彙調整。",
+      "即使簡介放在寬頁面中，容器查詢仍會回應欄寬。試著放大文字，並換上翻譯過的段落測試結果。"
+    ],
+    "cn": [
+      "窄栏要留多少空间给文字",
+      "根字号为 16px 时，照片宽 96px，加上 12px 间隙。在 220px 宽的栏里，照片最宽处旁边只剩 112px。较长的姓氏或技术术语可能使整行被推到照片下方。",
+      "先测量简介本身的宽度。窄侧栏里，让照片放在段落上方。等组件有足够空间时再浮动。这里设置 24rem 的阈值，照片旁约剩 17rem。请根据实际字体和可能出现的最长词汇调整。",
+      "即使简介放在宽页面中，容器查询仍会响应栏宽。试着放大文字，并换上翻译过的段落测试结果。"
+    ],
+    "ja": [
+      "狭い段で本文の幅を確保する",
+      "ルートの文字サイズが 16px なら写真は幅 96px で、間隔は 12px です。幅 220px の段では、写真の一番広い部分の横に 112px しか残りません。長い姓や専門用語で行全体が下に送られることがあります。",
+      "自己紹介自体の幅を測ります。狭いサイドバーなら写真は段落の上に置き、十分広いときだけフロートさせます。ここでは 24rem を境にして写真の横に約 17rem 残します。実際の書体と想定する最長の単語で調整します。",
+      "広いページに置いた場合もコンテナークエリーなら段の幅に反応します。文字を拡大したり、翻訳した段落を入れたりして試します。"
+    ],
+    "ko": [
+      "좁은 열에서 본문 너비 확보하기",
+      "루트 글꼴 크기가 16px이면 사진 너비는 96px이고 간격은 12px입니다. 220px 열에서 사진의 가장 넓은 부분 옆에는 112px만 남습니다. 긴 성이나 전문 용어 때문에 줄 전체가 아래로 밀릴 수도 있습니다.",
+      "소개 영역 자체의 너비를 측정합니다. 좁은 사이드바라면 사진을 문단 위에 놓고 컴포넌트가 충분히 넓을 때만 띄웁니다. 여기서는 24rem을 기준으로 사진 옆에 약 17rem을 남깁니다. 실제 글꼴과 예상되는 가장 긴 단어에 맞게 조정합니다.",
+      "넓은 페이지에 넣더라도 컨테이너 쿼리는 열 너비에 반응합니다. 글자를 키우고 번역된 문단으로도 테스트합니다."
+    ],
+    "th": [
+      "เผื่อที่ให้ข้อความในคอลัมน์แคบ",
+      "เมื่อขนาดตัวอักษรที่รากเป็น 16px ภาพกว้าง 96px และมีช่องว่างอีก 12px ในคอลัมน์กว้าง 220px จะเหลือเพียง 112px ข้างส่วนที่กว้างที่สุดของภาพ นามสกุลยาวหรือศัพท์เทคนิคอาจดันทั้งบรรทัดลงไปใต้ภาพ",
+      "วัดความกว้างของส่วนประวัติเอง หากแถบด้านข้างแคบ ให้วางภาพเหนือย่อหน้า แล้วค่อยให้ลอยเมื่อคอมโพเนนต์มีที่พอ เกณฑ์ 24rem ในที่นี้เหลือข้างภาพประมาณ 17rem ปรับตามแบบตัวอักษรจริงและคำที่ยาวที่สุดที่คาดว่าจะเจอ",
+      "แม้อยู่บนหน้ากว้าง คอนเทนเนอร์คิวรีก็ยังตอบสนองต่อความกว้างของคอลัมน์ ลองขยายข้อความและใส่ย่อหน้าที่แปลแล้วเพื่อทดสอบ"
+    ],
+    "css": ".bio { container-type: inline-size; }\n.bio > img {\n  display: block;\n  float: none;\n  width: 6rem;\n  height: 6rem;\n  margin-bottom: .75rem;\n  border-radius: 50%;\n  object-fit: cover;\n}\n@container (min-width: 24rem) {\n  .bio > img {\n    float: left;\n    margin-right: .75rem;\n    shape-outside: border-box;\n    shape-margin: .75rem;\n  }\n}"
+  },
+  {
+    "id": "missing-curve",
+    "en": [
+      "Why the text still forms a rectangle",
+      "Check the computed `float` first. An image that is itself a flex or grid item cannot float in that layout. Put the image and paragraph together inside one normal block, then use that block as the flex or grid item.",
+      "Inspect the paragraph as well. A separate formatting context on the paragraph, for example `display: flow-root`, makes its box avoid the float. That can leave a straight edge. Put the containment on their shared parent so individual lines can approach the image.",
+      "When using Master CSS, add `(shape-outside:circle(50%))` to the floated element. The class sets only the wrapping shape. If the photo still has square corners, crop it separately and verify that letters stay clear of the visible pixels."
+    ],
+    "tw": [
+      "文字為什麼仍排成矩形",
+      "先檢查 `float` 的計算值。圖片本身若是 Flex 或 Grid 項目，就無法在該排版中浮動。將圖片和段落放進同一個一般區塊，再讓區塊成為 Flex 或 Grid 項目。",
+      "也要檢查段落。若段落另建格式化上下文，例如設了 `display: flow-root`，整個段落盒子會避開浮動元素，因而可能留下直邊。改在共同父元素上建立，讓每一行都能靠近圖片。",
+      "用 Master CSS 時，將 `(shape-outside:circle(50%))` 加在浮動元素上。這個 class 只設定繞排形狀。若照片仍有方角，請另行裁切並確認文字沒有壓到可見像素。"
+    ],
+    "cn": [
+      "文字为什么仍排成矩形",
+      "先检查 `float` 的计算值。图片本身若是 Flex 或 Grid 项，就无法在该布局中浮动。将图片和段落放进同一个普通块，再让块成为 Flex 或 Grid 项。",
+      "也要检查段落。若段落另建格式化上下文，例如设置了 `display: flow-root`，整个段落盒子会避开浮动元素，因而可能留下直边。改在共同父元素上建立，让每一行都能靠近图片。",
+      "用 Master CSS 时，将 `(shape-outside:circle(50%))` 加在浮动元素上。这个类只设置环绕形状。如果照片仍有方角，请单独裁剪并确认文字没有压到可见像素。"
+    ],
+    "ja": [
+      "本文の端が直線のままなら",
+      "まず `float` の算出値を確認します。画像自体がフレックスアイテムやグリッドアイテムなら、そのレイアウトでフロートできません。画像と段落を同じ通常のブロックに入れ、そのブロックをアイテムにします。",
+      "段落も調べます。段落に `display: flow-root` などで独立した整形コンテキストを作ると、ボックス全体がフロートを避け、直線の端が残ることがあります。共通の親に指定すれば各行が画像に近づけます。",
+      "Master CSS ならフロートさせた要素に `(shape-outside:circle(50%))` を追加します。このクラスが決めるのは回り込みの形だけです。写真の角が四角いままなら別途切り抜き、文字が見える画素に重ならないか確認します。"
+    ],
+    "ko": [
+      "글이 여전히 직사각형으로 놓일 때",
+      "먼저 `float`의 계산값을 확인합니다. 이미지 자체가 플렉스나 그리드 항목이면 그 레이아웃에서 띄울 수 없습니다. 이미지와 문단을 같은 일반 블록에 넣고 블록을 플렉스나 그리드 항목으로 만듭니다.",
+      "문단도 확인합니다. 문단에 `display: flow-root` 등으로 별도 서식 맥락을 만들면 상자 전체가 플로트를 피해 곧은 가장자리가 남을 수 있습니다. 공통 부모에 적용하면 각 줄이 이미지에 다가갈 수 있습니다.",
+      "Master CSS에서는 띄운 요소에 `(shape-outside:circle(50%))`를 추가합니다. 이 클래스는 글이 감싸는 모양만 정합니다. 사진의 모서리가 아직 각져 있다면 따로 잘라 내고 글자가 보이는 픽셀과 겹치지 않는지 확인합니다."
+    ],
+    "th": [
+      "เมื่อข้อความยังเรียงเป็นสี่เหลี่ยม",
+      "ตรวจค่าที่คำนวณแล้วของ `float` ก่อน หากภาพเองเป็นรายการเฟล็กซ์หรือกริด จะลอยในเลย์เอาต์นั้นไม่ได้ วางภาพกับย่อหน้าในบล็อกปกติเดียวกัน แล้วใช้บล็อกนั้นเป็นรายการเฟล็กซ์หรือกริด",
+      "ตรวจย่อหน้าด้วย หากย่อหน้าสร้างบริบทการจัดรูปแบบแยก เช่น `display: flow-root` กล่องทั้งกล่องจะหลบองค์ประกอบลอยและอาจเหลือขอบตรง ย้ายการกำหนดนี้ไปไว้ที่องค์ประกอบแม่ร่วมเพื่อให้แต่ละบรรทัดเข้าใกล้ภาพได้",
+      "เมื่อใช้ Master CSS ให้เพิ่ม `(shape-outside:circle(50%))` บนองค์ประกอบที่ลอย คลาสนี้กำหนดเฉพาะรูปร่างที่ข้อความล้อม หากภาพยังมีมุมเหลี่ยม ให้ครอบตัดแยกแล้วตรวจว่าตัวอักษรไม่ทับพิกเซลที่มองเห็น"
+    ],
+    "source": "https://drafts.csswg.org/css-shapes/#relation-to-box-model-and-float-behavior"
+  }
+]

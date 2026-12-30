@@ -1,0 +1,124 @@
+[
+  {
+    "id": "work-back-from-the-edge",
+    "keys": [
+      "0",
+      "16px",
+      "10%",
+      "auto"
+    ],
+    "en": [
+      "Count up from the lower edge",
+      "Subtract the badge height of `32px` from the frame height of `120px`. Its top sits `88px` from the upper edge.",
+      "The `bottom(16)` class lifts the bottom to `104px` from the top. The badge begins at `72px`. A longer label that wraps onto two lines will grow upward.",
+      "The percentage uses the frame’s height. Here it gives `12px` of clearance, putting the top of the badge at `76px`.",
+      "With both vertical offsets automatic, the static position matters. This badge is the first child, so it returns to the top in the preview. The right offset still applies."
+    ],
+    "tw": [
+      "從下緣往上算",
+      "外框高 `120px`，扣掉徽章高度 `32px`，徽章上緣就在距頂端 `88px` 處。",
+      "類別 `bottom(16)` 讓徽章下緣升到距頂端 `104px` 處。徽章從 `72px` 處開始。若文字較長而換成兩行，會往上增高。",
+      "百分比取外框高度為基準。這裡會留 `12px` 空間，徽章上緣距頂端 `76px`。",
+      "兩個垂直偏移量都為自動時，要看靜態位置。預覽中的徽章是第一個子元素，所以會回到頂端。右側偏移量仍然生效。"
+    ],
+    "cn": [
+      "从下边缘往上算",
+      "外框高 `120px`，扣掉徽章高度 `32px`，徽章上边缘就在距顶部 `88px` 处。",
+      "类名 `bottom(16)` 让徽章下边缘升到距顶部 `104px` 处。徽章从 `72px` 处开始。如果文字较长而换成两行，会向上增高。",
+      "百分比以外框高度为基准。这里会留 `12px` 空间，徽章上边缘距顶部 `76px`。",
+      "两个垂直偏移量都为自动时，要看静态位置。预览中的徽章是第一个子元素，因此会回到顶部。右侧偏移量仍然生效。"
+    ],
+    "ja": [
+      "下端から逆算する",
+      "枠の高さ `120px` からバッジの高さ `32px` を引きます。バッジの上端は上から `88px` の位置です。",
+      "`bottom(16)` を付けると下端は上から `104px` の位置に上がります。上端は `72px` です。ラベルが長くて 2 行になった場合は上に伸びます。",
+      "割合の基準は枠の高さです。ここでは `12px` 空くので、バッジの上端は上から `76px` です。",
+      "上下のオフセットが両方自動なら静的位置が関係します。バッジは最初の子なので、プレビューでは一番上に戻ります。右のオフセットは引き続き有効です。"
+    ],
+    "ko": [
+      "아래쪽에서 거꾸로 계산하기",
+      "틀 높이 `120px`에서 배지 높이 `32px`을 뺍니다. 배지 위쪽 끝은 위에서 `88px` 위치입니다.",
+      "`bottom(16)` 클래스로 아래쪽 끝이 위에서 `104px` 위치까지 올라옵니다. 배지는 `72px` 위치에서 시작합니다. 레이블이 길어 두 줄이 되면 위로 커집니다.",
+      "백분율은 틀 높이를 기준으로 합니다. 여기서는 `12px`의 여유가 생겨 배지 위쪽 끝이 위에서 `76px`에 옵니다.",
+      "세로 오프셋 둘 다 자동이면 정적 위치가 영향을 줍니다. 미리 보기에서는 배지가 첫 자식이라 맨 위로 돌아갑니다. 오른쪽 오프셋은 그대로 적용됩니다."
+    ],
+    "th": [
+      "คำนวณย้อนขึ้นจากขอบล่าง",
+      "กรอบสูง `120px` หักความสูงป้าย `32px` ขอบบนของป้ายจึงอยู่ห่างจากด้านบน `88px`",
+      "คลาส `bottom(16)` ยกขอบล่างขึ้นไปที่ระยะ `104px` จากด้านบน ป้ายเริ่มที่ `72px` หากป้ายยาวจนขึ้นสองบรรทัด จะขยายขึ้นด้านบน",
+      "เปอร์เซ็นต์อิงความสูงของกรอบ ในที่นี้จะเว้น `12px` ขอบบนของป้ายจึงอยู่ที่ระยะ `76px` จากด้านบน",
+      "เมื่อระยะเลื่อนแนวตั้งทั้งสองเป็นอัตโนมัติ ตำแหน่งตามการไหลปกติจะมีผล ป้ายนี้เป็นลูกตัวแรกจึงกลับไปอยู่ด้านบนในตัวอย่าง ระยะจากด้านขวายังมีผล"
+    ]
+  },
+  {
+    "id": "clear-the-top",
+    "en": [
+      "Release a top anchor when moving a badge",
+      "An existing `top: 8px` can keep a badge near the top after you add a bottom offset. With a fixed height, normal alignment and horizontal writing, the upper offset takes priority. With automatic height, the badge can stretch between both insets instead.",
+      "Replace the old top offset with `top: auto`. In Master CSS, `top-auto bottom(16)` can override a normal rule in a lower-priority layer. If the old `top` still wins, look for a competing class or an unlayered rule. Remove the competing offset at its source. Reordering the classes in the HTML leaves the rule order unchanged."
+    ],
+    "tw": [
+      "移動徽章時解除上方定位",
+      "若原來有 `top: 8px`，加上下方偏移量後，徽章仍可能停在頂端附近。橫排、高度固定且採一般對齊方式時，上方偏移量優先。若高度為自動，徽章則可能在兩端之間拉長。",
+      "將原本的上方偏移量改成 `top: auto`。在 Master CSS 中，`top-auto bottom(16)` 可覆寫優先順序較低的串接層中的一般規則。若原本的 `top` 仍然生效，請檢查是否有其他 class 或未分層規則也設定了這個值。從來源移除衝突的偏移量。調換 HTML 中 class 的順序不會改變規則順序。"
+    ],
+    "cn": [
+      "移动徽章时解除上方定位",
+      "如果原来有 `top: 8px`，加上下方偏移量后，徽章仍可能停在顶部附近。横排、高度固定且采用普通对齐方式时，上方偏移量优先。若高度为自动，徽章则可能在两端之间拉长。",
+      "将原来的上方偏移量改为 `top: auto`。在 Master CSS 中，`top-auto bottom(16)` 可以覆盖优先级较低的层中的普通规则。如果原来的 `top` 仍然生效，请检查是否有其他类或未分层的规则也设置了这个值。从源头移除冲突的偏移量。调换 HTML 中类的顺序不会改变规则顺序。"
+    ],
+    "ja": [
+      "位置を変えるときは上の指定を外す",
+      "元々 `top: 8px` があると、下のオフセットを追加してもバッジが上に残ることがあります。横書きで高さが固定され、通常の配置なら上の指定が優先されます。高さが自動なら、上下のオフセットの間でバッジが伸びることがあります。",
+      "上の指定を `top: auto` に変えます。Master CSS では `top-auto bottom(16)` で優先順位の低いレイヤーの通常の規則を上書きできます。以前の `top` がまだ有効なら、競合するクラスやレイヤー外の規則を調べ、不要な指定を元の箇所で削除します。HTML のクラスを並べ替えても規則の順序は変わりません。"
+    ],
+    "ko": [
+      "배지를 옮길 때 위쪽 고정 풀기",
+      "기존에 `top: 8px`이 있으면 아래쪽 오프셋을 추가해도 배지가 위에 남을 수 있습니다. 가로쓰기에서 높이가 고정이고 기본 정렬이면 위쪽 오프셋이 우선합니다. 높이가 자동이면 두 오프셋 사이로 배지가 늘어날 수 있습니다.",
+      "기존 위쪽 오프셋을 `top: auto`로 바꾸세요. Master CSS의 `top-auto bottom(16)`은 우선순위가 낮은 레이어의 일반 규칙을 덮어쓸 수 있습니다. 이전 `top`이 계속 적용되면 다른 클래스나 레이어 밖의 규칙에 같은 속성이 있는지 찾아 충돌하는 오프셋을 원래 위치에서 지우세요. HTML의 클래스 순서를 바꿔도 규칙 순서는 그대로입니다."
+    ],
+    "th": [
+      "ยกเลิกการยึดด้านบนเมื่อย้ายป้าย",
+      "ถ้ามี `top: 8px` อยู่แล้ว ป้ายอาจยังอยู่ใกล้ขอบบนแม้จะเพิ่มระยะด้านล่าง ในการเขียนแนวนอนที่กำหนดความสูงตายตัวและจัดแนวตามปกติ ระยะด้านบนจะมีผลก่อน ถ้าความสูงเป็นอัตโนมัติ ป้ายอาจยืดระหว่างระยะทั้งสองแทน",
+      "เปลี่ยนระยะด้านบนเดิมเป็น `top: auto` ใน Master CSS ใช้ `top-auto bottom(16)` กำหนดทับกฎปกติในเลเยอร์ที่มีลำดับความสำคัญต่ำกว่าได้ หาก `top` เดิมยังมีผล ให้ตรวจว่ามีคลาสอื่นหรือกฎนอกเลเยอร์กำหนดค่าไว้หรือไม่ แล้วลบค่าที่ขัดกันจากต้นทาง การสลับลำดับคลาสใน HTML ไม่เปลี่ยนลำดับกฎ"
+    ],
+    "classes": "top-auto bottom(16)",
+    "source": "https://www.w3.org/TR/css-position-3/#abspos-insets"
+  },
+  {
+    "id": "device-inset",
+    "en": [
+      "Allow for the device’s lower safe area",
+      "For a control fixed to the viewport, add the device inset to the desired gap. If the browser reports `20px` for the unsafe strip, this example places the control `36px` from the bottom. The fallback inside `env()` handles a missing variable. It does not replace an inset reported as zero.",
+      "Test with the on-screen keyboard open and with enlarged text. A fixed control does not reserve room for the article’s last line. Make sure users can scroll important content and focusable links clear of the control."
+    ],
+    "tw": [
+      "預留裝置底部安全區域",
+      "若控制項固定在檢視區，可將裝置要求的留白加到預定間隔。若瀏覽器回報底部有 `20px` 需避開，範例中的控制項就會距底部 `36px`。`env()` 內的第二個引數提供變數不存在時的備援方式。若變數的值是零，仍會使用零。",
+      "請在開啟螢幕鍵盤和放大文字後測試。固定控制項不會為文章最後一行預留空間。請確認使用者能捲動重要內容和可聚焦的連結，讓它們離開被控制項擋住的區域。"
+    ],
+    "cn": [
+      "预留设备底部安全区域",
+      "如果控件固定在视口，可以将设备要求的留白加到预定间隔。如果浏览器报告底部有 `20px` 需要避开，示例中的控件就会距底部 `36px`。`env()` 的第二个参数提供变量不存在时的回退方案。如果变量的值为零，仍会使用零。",
+      "请在打开屏幕键盘和放大文字后测试。固定控件不会为文章最后一行预留空间。请确认用户可以滚动重要内容和可聚焦的链接，让它们离开被控件挡住的区域。"
+    ],
+    "ja": [
+      "端末下部の安全領域を考慮する",
+      "ビューポートに固定する操作部では、欲しい間隔に端末側の余白を足します。ブラウザーが下端から `20px` を避けるよう示したら、この例では下から `36px` の位置に置きます。`env()` 内のフォールバック値は変数がない場合に使います。値がゼロならそのままゼロを使います。",
+      "画面キーボードを開いた状態や文字を拡大した状態で試します。固定した操作部は記事の最終行のために場所を取りません。大切な内容やフォーカス可能なリンクをスクロールで操作部の外に出せるか確認します。"
+    ],
+    "ko": [
+      "기기 아래쪽 안전 영역 고려하기",
+      "뷰포트에 고정한 컨트롤은 원하는 간격에 기기 여백을 더합니다. 브라우저가 피해야 할 아래쪽 영역을 `20px`로 보고하면 이 예의 컨트롤은 바닥에서 `36px` 떨어집니다. `env()` 안의 폴백 값은 변수가 없을 때 씁니다. 변수가 0이면 그대로 0을 씁니다.",
+      "화상 키보드를 열고 글을 확대해서도 시험합니다. 고정한 컨트롤은 본문 마지막 줄을 위한 자리를 비워 두지 않습니다. 중요한 내용과 포커스 가능한 링크를 스크롤해 컨트롤 밖으로 꺼낼 수 있는지 확인합니다."
+    ],
+    "th": [
+      "เผื่อพื้นที่ปลอดภัยด้านล่างของอุปกรณ์",
+      "สำหรับลิงก์ที่ตรึงกับวิวพอร์ต ให้บวกระยะที่อุปกรณ์กำหนดเข้ากับช่องว่างที่ต้องการ ถ้าเบราว์เซอร์แจ้งว่าควรหลบพื้นที่ด้านล่าง `20px` ลิงก์ในตัวอย่างนี้จะอยู่ห่างจากด้านล่าง `36px` ค่าสำรองใน `env()` ใช้เมื่อไม่มีตัวแปรดังกล่าว หากตัวแปรมีค่าเป็นศูนย์ก็ยังใช้ศูนย์",
+      "ทดสอบเมื่อเปิดแป้นพิมพ์บนหน้าจอและขยายตัวอักษร ลิงก์แบบตรึงไม่กันที่ให้บรรทัดสุดท้ายของบทความ ตรวจว่าผู้ใช้เลื่อนเนื้อหาสำคัญและลิงก์ที่รับโฟกัสให้พ้นลิงก์แบบตรึงได้"
+    ],
+    "css": "main {\n  padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));\n}\nmain p { min-height: 120vh; }\n.action {\n  padding: 12px;\n  background: #173659;\n  color: white;\n  position: fixed;\n  right: 16px;\n  bottom: calc(16px + env(safe-area-inset-bottom, 0px));\n}",
+    "html": "<main id=\"start\" tabindex=\"-1\">\n  <h1>Guide</h1>\n  <p>Introduction</p>\n  <a href=\"#start\">Review introduction</a>\n</main>\n<a class=\"action\" href=\"#start\">Back to top</a>",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/env"
+  }
+]

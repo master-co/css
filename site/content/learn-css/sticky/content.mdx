@@ -14,7 +14,13 @@ Check that the container actually scrolls. Give a nested panel a height and enou
 
 ## Try it \{#try\}
 
-<Lab client:visible lesson="sticky" title="The same scroll distance" caption="Scroll past B, switch to top zero and scroll back. Compare where B stops." />
+<Lab client:visible lesson="sticky" title="The same scroll distance" caption="Choose 96px. Keep that scroll position and switch between the two top values. B’s number measures its top edge from the top of the panel." />
+
+## Watch B cross the top edge \{#read-offset\}
+
+At the default text size A occupies the first 48px. Choose `0px`. B starts 48px below the top of the panel in both modes. Choose `48px`. B has just reached the edge. If you stop there the two modes still look identical. That makes a short scroll easy to misread as a failure.
+
+Choose `96px` and switch between the two top values. With `auto` the top edge of B has moved to −48px, outside the visible area. With `0` the edge stays at 0px. The first number under the preview is the panel’s scroll offset. The second is B’s measured position. Try an intermediate value by scrolling inside the panel yourself.
 
 ## Native CSS \{#css\}
 
@@ -26,10 +32,136 @@ On a panel use `h(144) overflow-auto`. Put `sticky top(0)` on the heading inside
 
 <Example lesson="sticky" />
 
-For a horizontal scroller, set a horizontal inset instead. Leave room for any fixed navigation so it does not cover the heading.
+To [pin the first column of a table](/learn-css/pinned-table-column) as it scrolls sideways, set a horizontal inset instead. Leave room for any fixed navigation so it does not cover the heading.
+
+## Separate the scrollport from the containing block \{#two-boundaries\}
+
+A section title can respond to a panel’s scrolling and still leave with its section. Two boundaries are involved. The scrollport is the window through which you see the panel’s content. Its top edge supplies the reference for `top: 0`. The title’s containing block is the area within which the title is allowed to move. In the example, that area belongs to the shorter section.
+
+Keep the gray title inside the section and the long footer outside it. Scroll slowly from the introduction to the footer. You should see three stages. The title approaches the panel edge, stays there while its section passes, then slides out with the last part of that section.
+
+```html
+<div class="panel">
+  <section class="entry">
+    <div class="intro">A</div>
+    <header class="head">B</header>
+    <div>C</div>
+  </section>
+  <footer>D</footer>
+</div>
+```
+
+```css
+.panel { height: 144px; overflow: auto; }
+.entry { height: 220px; }
+.intro { height: 48px; }
+.head {
+  position: sticky;
+  top: 0;
+  height: 40px;
+  background: #eee;
+  color: #222;
+}
+.panel > footer { height: 384px; }
+```
+
+## Calculate where the title lets go \{#end-stop\}
+
+In the section example the heading is 40px high and starts 48px into a 220px section. It reaches the top after 48px of scrolling. The last possible resting point is when the section’s bottom reaches the bottom of that title. Subtract 40 from 220 to get a scroll offset of 180px. The title can stay at the top through 132px of travel.
+
+Scroll another 16px, to 196px. The section’s lower edge is now only 24px below the panel top, so the title’s top must be 16px above it. This calculation assumes no margins or border. In a real layout, inspect the heading’s box and the end edge of its containing block together.
+
+## Find the ancestor that catches the title \{#intercepted\}
+
+Set `overflow: hidden` on the short section above and scroll the panel by 96px. The title is now 48px above the panel edge. [The section has become the nearest scroll container](/learn-css/clip-sticky-scroll), but nothing in it is tall enough to scroll. Compare `scrollHeight` with `clientHeight` on that section. Both are 220px in this example. The panel’s scroll offset changes while the section’s stays at zero.
+
+If the section only needs to trim a decorative image, move clipping onto the image wrapper. The heading can remain its sibling. If you replace hidden with `clip` on the whole section, verify any layout that relied on the formatting context created by hidden. You can establish a separate block formatting context with `display: flow-root`.
+
+[Technical source · www.w3.org](https://www.w3.org/TR/css-overflow-3/#overflow-control)
+
+## Why a horizontal fix changes vertical scrolling \{#both-axes\}
+
+A common page wrapper hides a wide illustration with `overflow-x: hidden`. The vertical declaration may be missing entirely. In this combination the initial `visible` on the other axis computes to `auto`. Inspect both axes on the wrapper and check which box actually changes its scroll position. Vertical stickiness can now depend on a wrapper you only meant to adjust horizontally.
+
+For a decorative overhang, try `overflow-x: clip` with the other axis left visible. Test that the heading follows the panel again. Pairing clip with `overflow-y: auto` still leaves a scrolling ancestor. Even if the horizontal value you inspect says clip, the vertical setting matters. Never clip an interactive region just to make the test pass.
+
+## Test the size of a sticky grid item \{#stretched-sidebar\}
+
+Imagine a grid row containing a short table of contents and a long article. A regular grid item with automatic height often stretches to match the row. If the navigation box already fills a 220px row, it has nowhere to move within that row. Its links may occupy only 40px, which can hide the problem until you turn on the grid overlay.
+
+Select the navigation element and toggle `align-self: start`. Its highlighted rectangle should shrink to the height of the links. A second approach is to keep the full-height grid item and make a smaller child sticky inside it. Choose this arrangement when the column needs a background that extends to the bottom.
+
+```html
+<div class="viewport">
+  <section class="reader">
+    <nav><a href="#entry">A</a></nav>
+    <article id="entry">B</article>
+  </section>
+</div>
+```
+
+```css
+.viewport { height: 144px; overflow: auto; }
+
+.reader {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  height: 220px;
+}
+
+.reader > nav {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  line-height: 40px;
+}
+```
+
+## Keep two sticky headings readable \{#layered-headings\}
+
+Two sticky headings with `top: 0` can occupy the same space. Each one reacts to its own threshold, so the next heading does not automatically queue below the first. Increasing `z-index` decides which heading paints in front. The overlap itself remains. Decide whether the second title should replace the first or stay visible beside it.
+
+For a permanent 40px toolbar with a 32px section title below, reserve those offsets explicitly. Give both surfaces a background and check the text at increased zoom. When the toolbar can wrap, keep both parts inside one sticky wrapper if they share the same lifetime. That lets the second part follow the first part’s actual height.
+
+```html
+<div class="pane">
+  <header>View</header>
+  <div class="topic">Index</div>
+  <article>A</article>
+</div>
+```
+
+```css
+.pane { height: 144px; overflow: auto; }
+.pane > header, .topic {
+  position: sticky;
+  background: white;
+  color: #222;
+}
+.pane > header { top: 0; height: 40px; }
+.topic { top: 40px; height: 32px; }
+.pane > article { height: 320px; }
+```
+
+## Leave a landing space for links \{#target-visibility\}
+
+Click a link to a heading near the middle of the panel. If the browser scrolls the target to the top, a sticky toolbar can cover it. With a single 40px toolbar, try `scroll-padding-block-start: 48px` on the panel. A target aligned at the start now has room for the bar and an extra 8px of breathing space. It needs enough remaining scroll range to reach that alignment.
+
+Also move through the controls with Tab and Shift+Tab. A focused control can disappear under a heading when you move back up. Check short windows, enlarged text and long translations. For a site with two persistent bars, include the space used by both when calculating that landing area.
+
+[Technical source · www.w3.org](https://www.w3.org/TR/css-scroll-snap-1/#scroll-padding)
+
+## Choose which element should stick \{#missing-travel\}
+
+Take a wrapper that contains only a 40px heading. Make the heading sticky and put all the body text after the wrapper. There is no room inside the wrapper for its child to travel. Adding more paragraphs outside increases the document’s scroll range while the heading still disappears with the short wrapper.
+
+Try moving `position: sticky` and the inset together onto the wrapper. Its containing block should now include the content you want the heading to accompany. If the title should leave at the end of one chapter, keep that chapter’s text inside the same section. Test the transition to the following section, including a very short chapter between two long ones.
 
 ## Related reading \{#related\}
 
+- [CSS overflow-y](/learn-css/overflow-y)
+- [Keep anchor targets in view](/learn-css/anchor-under-header)
+- [Trace a stacking conflict](/learn-css/z-index)
 - [CSS position — which value should I use?](/learn-css/position)
 - [Learn CSS](/learn-css)
 - [Declarations](/reference/rules/declarations)

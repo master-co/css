@@ -1,0 +1,197 @@
+[
+  {
+    "id": "weight-by-size",
+    "en": [
+      "Where the missing 40px come from",
+      "On a single flex line, add the starting content widths, horizontal padding, borders, margins and gaps. Compare that total with the container’s inner width. In this row the two items have no horizontal padding or gap. Their bases add up to `144px + 96px = 240px`. The frame supplies `200px`, so the items must give up `40px` between them.",
+      "For each item, multiply its shrink factor by its inner flex base size. Both factors start at `1`, so the weights are 144 and 96. A carries three fifths of the deficit and loses `24px`. B loses the other `16px`. Their widths end at `120px` and `80px`, preserving the original proportions."
+    ],
+    "tw": [
+      "少了 40px，由誰分攤？",
+      "先把同一行各項目的起始內容寬度、水平內距、邊框、外距與間隔加總，再跟容器的內部寬度比較。這裡沒有水平內距和間隔。兩項的基準尺寸合計 `144px + 96px = 240px`，框內只有 `200px`，因此兩項合計得縮小 `40px`。",
+      "將每個項目的收縮係數乘以它的內部彈性基準尺寸。兩項的係數起初都是 `1`，所以分配時的權重是 144 和 96。A 分攤五分之三，縮小 `24px`。B 分攤其餘的 `16px`。兩者最後分別寬 `120px` 和 `80px`，保留原有比例。"
+    ],
+    "cn": [
+      "少了 40px，谁来分摊？",
+      "把同一行各项的起始内容宽度、水平内边距、边框、外边距和间隔相加，再与容器的内部宽度比较。这里没有水平内边距和间隔。两项的基准尺寸合计 `144px + 96px = 240px`，框内只有 `200px`，因此两项合计要缩小 `40px`。",
+      "把每一项的收缩系数乘以它的内部弹性基准尺寸。两项的系数起初都是 `1`，所以分配时的权重是 144 和 96。A 分摊五分之三，缩小 `24px`。B 分摊其余的 `16px`。最终宽度分别为 `120px` 和 `80px`，保留了原有比例。"
+    ],
+    "ja": [
+      "不足する 40px の分け方",
+      "同じフレックス行の各項目の開始時のコンテンツ幅に、左右のパディング、境界線、マージン、項目間の隙間を加え、コンテナーの内幅と比べます。この例では左右のパディングと隙間はゼロです。基準サイズの合計は `144px + 96px = 240px` で、枠の内幅は `200px` なので、二つ合わせて `40px` 縮める必要があります。",
+      "各項目の縮小係数に、その項目の内側のフレックス基準サイズを掛けます。最初はどちらの係数も `1` なので、重みは 144 と 96 です。A は不足分の 5 分の 3 に当たる `24px`、B は残りの `16px` だけ縮みます。元の比率を保ったまま幅は `120px` と `80px` になります。"
+    ],
+    "ko": [
+      "부족한 40px 나누기",
+      "같은 플렉스 줄에 있는 항목의 시작 콘텐츠 너비에 가로 안쪽 여백, 테두리, 바깥 여백과 항목 사이 간격을 더한 뒤 컨테이너의 안쪽 너비와 비교합니다. 이 행에는 가로 안쪽 여백과 간격이 없습니다. 두 항목의 기본 크기를 합하면 `144px + 96px = 240px`인데 틀 안에는 `200px`만 들어가므로 두 항목이 합계 `40px` 줄어야 합니다.",
+      "각 항목의 축소 계수에 그 항목의 안쪽 플렉스 기본 크기를 곱합니다. 두 계수가 처음에는 모두 `1`이므로 가중치는 144와 96입니다. A는 부족한 양의 5분의 3인 `24px`만큼 줄고 B는 나머지 `16px`만큼 줄어듭니다. 최종 너비는 `120px`과 `80px`로 원래 비율을 유지합니다."
+    ],
+    "th": [
+      "แบ่งพื้นที่ที่ขาดไป 40px อย่างไร",
+      "รวมความกว้างตั้งต้นของเนื้อหาแต่ละรายการในแถวเดียวกัน บวกระยะขอบในแนวนอน เส้นขอบ ระยะขอบนอก และช่องว่างระหว่างรายการ แล้วเทียบกับความกว้างด้านในของคอนเทนเนอร์ แถวนี้ไม่มีระยะขอบในแนวนอนหรือช่องว่าง ขนาดฐานรวมกันได้ `144px + 96px = 240px` แต่กรอบมีพื้นที่ `200px` ทั้งสองรายการจึงต้องหดรวมกัน `40px`",
+      "นำตัวคูณการหดของแต่ละรายการไปคูณกับขนาดฐานเฟล็กซ์ด้านในของรายการนั้น ตอนแรกทั้งคู่มีตัวคูณ `1` น้ำหนักที่ได้คือ 144 กับ 96 ดังนั้น A รับภาระสามในห้าของส่วนที่ขาดและหดไป `24px` ส่วน B หดอีก `16px` เหลือความกว้าง `120px` กับ `80px` ตามสัดส่วนเดิม"
+    ],
+    "source": "https://www.w3.org/TR/css-flexbox-1/#resolve-flexible-lengths"
+  },
+  {
+    "id": "pick-a-factor",
+    "keys": [
+      "0",
+      "1",
+      "2",
+      "0.25"
+    ],
+    "en": [
+      "Choose how much each item gives up",
+      "Protect a control or a thumbnail whose size matters. In this row `shrink(0)` goes on A. It takes A out of the calculation and leaves B to absorb the shortage. If both items use zero, all `40px` overflow.",
+      "The initial factor lets an item share the reduction in proportion to its base when its neighbors also use `1`. No change is needed for a typical row of flexible labels.",
+      "Set the shrink factors to `2` for A and `1` for B. The weights are now 2 × 144 = 288 and 1 × 96 = 96, so they split the shortage three to one. A ends at `114px` and B at `86px`.",
+      "Try this on both items. The factors add up to only `0.5`. With no size limits intervening, they absorb just `20px` in total and leave another `20px` overflowing. Fractions can leave part of a deficit unresolved."
+    ],
+    "tw": [
+      "每個項目要分攤多少？",
+      "用來保留控制項或縮圖需要的尺寸。這裡把 `shrink(0)` 放在 A 上，讓 A 退出分配，交給 B 承擔不足的空間。如果兩項都設為零，整整 `40px` 都會溢位。",
+      "這是初始係數。相鄰項目也用 `1` 時，各項目依基準尺寸的比例分攤。一般可伸縮的標籤列可以沿用此值。",
+      "把 A 的收縮係數設為 `2`，B 維持 `1`。兩者的權重是 2 × 144 = 288 和 1 × 96 = 96，因此按三比一分攤。最後 A 寬 `114px`，B 寬 `86px`。",
+      "試著兩項都設為這個值，係數合計只有 `0.5`。若沒有其他尺寸限制，兩項合計只縮小 `20px`，另外 `20px` 仍會溢位。使用小數時可能無法補足所有缺口。"
+    ],
+    "cn": [
+      "每一项分摊多少？",
+      "用来保留控件或缩略图需要的尺寸。这里把 `shrink(0)` 放在 A 上，让 A 退出分配，由 B 承担全部缺口。如果两项都设为零，整整 `40px` 都会溢出。",
+      "这是初始系数。相邻项也用 `1` 时，各项按基准尺寸的比例分摊。普通的弹性标签行可以沿用此值。",
+      "将 A 的收缩系数设为 `2`，B 保持 `1`。两者的权重是 2 × 144 = 288 和 1 × 96 = 96，因此按三比一分摊。最终 A 宽 `114px`，B 宽 `86px`。",
+      "尝试两项都用这个值，系数合计只有 `0.5`。若没有其他尺寸限制，两项合计只缩小 `20px`，另外 `20px` 仍会溢出。使用小数时可能无法补足全部缺口。"
+    ],
+    "ja": [
+      "どの項目を縮めるか",
+      "寸法を保ちたい操作部やサムネイルに使います。この行で A に `shrink(0)` を付けると A は配分から外れ、B が不足分を引き受けます。両方をゼロにすると `40px` すべてがはみ出します。",
+      "初期値です。隣の項目も `1` なら基準サイズに比例して縮みます。幅を調整できるラベルが並ぶ場合はそのまま使えます。",
+      "縮小係数を A は `2`、B は `1` にします。重みは 2 × 144 = 288 と 1 × 96 = 96 なので、不足分を 3 対 1 に分け、A の幅は `114px`、B は `86px` になります。",
+      "両方に指定すると係数の合計は `0.5` です。他の寸法制限がなければ合計 `20px` だけ縮み、残る `20px` ははみ出します。小数の指定では不足が残る場合があります。"
+    ],
+    "ko": [
+      "각 항목이 줄어들 비율 정하기",
+      "크기를 유지해야 하는 컨트롤이나 썸네일에 씁니다. 이 행에서 A에 `shrink(0)`을 붙이면 A는 분배에서 빠지고 B가 부족한 양을 떠맡습니다. 둘 다 0으로 설정하면 `40px`이 전부 넘칩니다.",
+      "초깃값입니다. 옆 항목도 `1`이면 기본 크기에 비례해 줄어듭니다. 너비 조절이 가능한 레이블을 한 줄로 나열할 때는 이대로 써도 됩니다.",
+      "축소 계수를 A는 `2`, B는 `1`로 설정하세요. 가중치는 2 × 144 = 288과 1 × 96 = 96이므로 부족한 양을 3 대 1로 나눕니다. 최종 너비는 A가 `114px`, B가 `86px`입니다.",
+      "두 항목에 모두 지정하면 계수 합이 `0.5`뿐입니다. 다른 크기 제한이 없다면 합계 `20px`만 줄어들고 나머지 `20px`은 넘칩니다. 소수 계수를 쓸 때는 부족한 공간이 남을 수 있습니다."
+    ],
+    "th": [
+      "เลือกว่าจะให้รายการไหนหด",
+      "ใช้กับปุ่มหรือภาพย่อที่ต้องรักษาขนาด ในแถวนี้ให้ใส่ `shrink(0)` ที่ A เพื่อให้ B รับส่วนที่ต้องหดทั้งหมด ถ้าทั้งคู่เป็นศูนย์จะล้นเต็ม `40px`",
+      "ค่านี้เป็นค่าเริ่มต้น ถ้ารายการข้างกันใช้ `1` เช่นกัน แต่ละรายการจะหดตามสัดส่วนขนาดฐาน ใช้ค่านี้ต่อได้สำหรับแถวป้ายที่ปรับความกว้างได้",
+      "กำหนดตัวคูณการหดของ A เป็น `2` และของ B เป็น `1` น้ำหนักคือ 2 × 144 = 288 กับ 1 × 96 = 96 จึงแบ่งส่วนที่ขาดแบบสามต่อหนึ่ง เหลือ A กว้าง `114px` และ B กว้าง `86px`",
+      "ลองกำหนดให้ทั้งคู่ ผลรวมตัวคูณจะเป็นเพียง `0.5` หากไม่มีข้อจำกัดขนาดอื่น ทั้งคู่จะหดรวมกันเพียง `20px` และยังล้นอีก `20px` การใช้ทศนิยมจึงอาจทำให้หดไม่พอ"
+    ]
+  },
+  {
+    "id": "minimum-catches",
+    "en": [
+      "When an item reaches its minimum",
+      "Keep both shrink factors at `1` and give A a `132px` minimum. The first calculation would leave A at `120px`. The browser stops it at `132px` and redistributes the outstanding `12px` to B. With enough room to shrink, B finishes at `68px`.",
+      "In a real toolbar the limit may come from a long filename or a child with a fixed width. In a row with visible overflow, the default `min-width: auto` can protect the item’s content. Temporarily set `min-width: 0` on the flex item in DevTools. If the box now fits but letters spill out, set an appropriate wrapping or scrolling policy on the content."
+    ],
+    "tw": [
+      "項目碰到最小寬度時",
+      "兩項的收縮係數都保留 `1`，改把 A 的最小寬度設為 `132px`。第一輪算出的 A 寬度是 `120px`。瀏覽器會把它限制在 `132px`，再把未能縮掉的 `12px` 分給 B。若 B 還有收縮空間，最後寬度就是 `68px`。",
+      "工具列裡的長檔名或固定寬度的子元素也可能形成下限。當橫列項目允許內容溢出並保持可見，預設的 `min-width: auto` 可能會保留內容需要的寬度。在開發者工具暫時替 Flex 項目加上 `min-width: 0`。若方塊放得下，文字卻仍超出邊界，再為內容設定合適的換行或捲動方式。"
+    ],
+    "cn": [
+      "某一项达到最小宽度时",
+      "两项的收缩系数都保持 `1`，把 A 的最小宽度设为 `132px`。第一轮算出的 A 宽度是 `120px`。浏览器会把它限制在 `132px`，再把没能缩掉的 `12px` 分给 B。如果 B 还有收缩空间，最终宽度就是 `68px`。",
+      "工具栏里的长文件名或固定宽度的子元素也可能形成下限。横排时，如果项目的溢出内容保持可见，默认的 `min-width: auto` 可能会保留内容需要的宽度。在开发者工具里暂时给 Flex 项加上 `min-width: 0`。如果盒子放得下，文字却仍超出边界，再为内容设置合适的换行或滚动方式。"
+    ],
+    "ja": [
+      "最小幅に達したら",
+      "両方の縮小係数を `1` に保ち、A に `132px` の最小幅を指定します。最初の計算では A は `120px` になります。ブラウザーは A を `132px` で止め、縮められなかった `12px` を B に振り分けます。B に縮む余地があれば最終幅は `68px` です。",
+      "実際のツールバーでは長いファイル名や幅が固定された子要素も下限を作ります。横並びであふれた内容が見える設定では、既定の `min-width: auto` によって内容に必要な幅が確保される場合があります。開発者ツールでフレックス項目に一時的に `min-width: 0` を指定します。ボックスが収まっても文字がはみ出すなら、内容の折り返しやスクロールの方法を選びます。"
+    ],
+    "ko": [
+      "최소 너비에 도달할 때",
+      "두 축소 계수를 `1`로 유지하고 A의 최소 너비를 `132px`로 정하세요. 처음 계산한 A의 너비는 `120px`입니다. 브라우저는 A를 `132px`에서 멈추고 줄이지 못한 `12px`을 B에 다시 배분합니다. B에 줄어들 여지가 있으면 최종 너비는 `68px`입니다.",
+      "실제 도구 모음에서는 긴 파일 이름이나 너비가 고정된 자식도 하한을 만들 수 있습니다. 가로로 배치하고 넘친 내용이 보이도록 두면 기본값 `min-width: auto`가 콘텐츠에 필요한 너비를 확보하기도 합니다. 개발자 도구에서 플렉스 항목에 잠시 `min-width: 0`을 지정하세요. 상자는 들어가는데 글자가 넘친다면 내용에 맞는 줄바꿈이나 스크롤 방식을 정하세요."
+    ],
+    "th": [
+      "เมื่อรายการถึงความกว้างขั้นต่ำ",
+      "คงตัวคูณการหดทั้งคู่ไว้ที่ `1` แล้วกำหนดความกว้างขั้นต่ำของ A เป็น `132px` รอบแรกคำนวณได้ว่า A ควรกว้าง `120px` แต่เบราว์เซอร์จะหยุดที่ `132px` แล้วส่งส่วนที่หดไม่ได้อีก `12px` ให้ B รับต่อ ถ้า B ยังหดได้จะเหลือความกว้าง `68px`",
+      "ในแถบเครื่องมือจริง ชื่อไฟล์ยาวหรือองค์ประกอบลูกที่กว้างคงที่อาจทำให้เกิดขีดจำกัดนี้ เมื่อเรียงแนวนอนและปล่อยให้เห็นเนื้อหาที่ล้น ค่าเริ่มต้น `min-width: auto` อาจกันที่ไว้ตามเนื้อหา ลองกำหนด `min-width: 0` ชั่วคราวบนรายการเฟล็กซ์ในเครื่องมือนักพัฒนา ถ้ากล่องพอดีแต่ตัวยังล้น ให้เลือกวิธีตัดบรรทัดหรือเลื่อนให้เหมาะกับเนื้อหา"
+    ],
+    "source": "https://www.w3.org/TR/css-flexbox-1/#min-size-auto"
+  },
+  {
+    "id": "download-row",
+    "en": [
+      "Leave room for a file action",
+      "In a download list, keep the action readable and let the filename wrap. Give the name a `16rem` basis. Let the action measure its own text with `flex: none`, which sets its grow and shrink factors to zero and its basis to `auto`.",
+      "Suppose the row has `18rem` inside, the link fits its `5rem` minimum and the gap is `1rem`. The name gets `12rem`. With `overflow-wrap: anywhere` even one long identifier can break across lines. The row needs room to grow taller as the name wraps.",
+      "Try a translated action twice as long. If the action alone can fill the available width, allow the row to wrap at a suitable width or place the action on a second line. Keeping a large control inflexible can otherwise make the whole page scroll sideways."
+    ],
+    "tw": [
+      "替檔案操作留出空間",
+      "在下載清單中，可保留操作文字需要的寬度，讓檔名換行。給檔名 `16rem` 的基準尺寸。連結採用 `flex: none`，讓成長與收縮係數歸零、基準回到 `auto`，寬度就能依照連結文字決定。",
+      "假設列內有 `18rem`，連結能放進最小寬度 `5rem`，間隔是 `1rem`，檔名就能分到 `12rem`。有了 `overflow-wrap: anywhere`，連一整串識別碼也能換行。記得讓整列隨著檔名換行而增高。",
+      "換成長度兩倍的譯文來測試連結。若光是操作文字就可能占滿整列，可在適當的寬度讓這一列換行，或把操作放到第二行。過寬又不能收縮的控制項可能讓整頁出現水平捲軸。"
+    ],
+    "cn": [
+      "给文件操作留出空间",
+      "在下载列表中，保留操作文字需要的宽度，让文件名换行。给文件名 `16rem` 的基准尺寸。链接使用 `flex: none`，让增长与收缩系数归零、基准回到 `auto`，宽度就能由链接文字决定。",
+      "假设行内有 `18rem`，链接能放进最小宽度 `5rem`，间隔是 `1rem`，文件名就能分到 `12rem`。有了 `overflow-wrap: anywhere`，连一整串标识符也能换行。要让整行随着文件名换行而增高。",
+      "换成长一倍的译文来测试链接。如果仅操作文字就可能占满一行，可以在适当的宽度让这一行换行，或把操作放到第二行。过宽又不能收缩的控件可能让整页出现水平滚动条。"
+    ],
+    "ja": [
+      "ファイル操作の幅を確保する",
+      "ダウンロード一覧では操作名を読める幅に保ち、ファイル名を折り返します。ファイル名の基準サイズを `16rem` にします。リンクの `flex: none` は伸長係数と縮小係数をゼロ、基準を `auto` に設定するので、リンクの文字に応じて幅が決まります。",
+      "行の内幅が `18rem`、リンクが最小幅 `5rem` に収まり、隙間が `1rem` なら、ファイル名には `12rem` が残ります。`overflow-wrap: anywhere` を指定すれば長い識別子も途中で折り返せます。折り返しに合わせて行の高さが伸びるようにします。",
+      "翻訳で操作名が倍の長さになった場合も試します。操作名だけで幅を使い切る場合は、適切な幅で行の折り返しを許可するか、操作を次の行に置きます。大きな操作部を縮まない設定にするとページ全体に横スクロールが生じることがあります。"
+    ],
+    "ko": [
+      "파일 작업 링크의 공간 확보하기",
+      "다운로드 목록에서 작업 이름은 읽을 수 있게 유지하고 파일 이름은 줄바꿈을 허용합니다. 파일 이름의 기본 크기는 `16rem`으로 잡습니다. 링크에 `flex: none`을 쓰면 증가와 축소 계수가 0이 되고 기본 크기는 `auto`가 되어 링크 글자에 맞춰 너비가 정해집니다.",
+      "줄 안쪽 너비가 `18rem`이고 링크가 최소 너비 `5rem`에 들어가며 간격이 `1rem`이면 파일 이름에는 `12rem`이 남습니다. `overflow-wrap: anywhere`를 지정하면 긴 식별자 하나도 중간에 줄을 바꿀 수 있습니다. 파일 이름이 여러 줄이 되면 행 높이도 늘어날 수 있어야 합니다.",
+      "작업 이름의 길이가 두 배인 번역문으로도 시험하세요. 작업 이름만으로 너비가 꽉 찰 수 있다면 적절한 너비에서 줄바꿈을 허용하거나 작업 링크를 둘째 줄에 놓으세요. 큰 컨트롤이 줄어들지 않으면 페이지 전체에 가로 스크롤이 생길 수 있습니다."
+    ],
+    "th": [
+      "กันที่ให้ลิงก์จัดการไฟล์",
+      "ในรายการดาวน์โหลด ให้เหลือพื้นที่พออ่านชื่อลิงก์และอนุญาตให้ชื่อไฟล์ตัดบรรทัด กำหนดฐานของชื่อไฟล์เป็น `16rem` ใช้ `flex: none` กับลิงก์เพื่อตั้งตัวคูณการขยายและการหดเป็นศูนย์ พร้อมตั้งฐานเป็น `auto` ลิงก์จึงกำหนดความกว้างตามข้อความได้",
+      "สมมติว่าภายในแถวกว้าง `18rem` ข้อความลิงก์พอดีกับความกว้างขั้นต่ำ `5rem` และช่องว่างใช้ `1rem` จะเหลือให้ชื่อไฟล์ `12rem` เมื่อใช้ `overflow-wrap: anywhere` แม้แต่รหัสยาวติดกันก็ตัดบรรทัดได้ ควรให้แถวสูงขึ้นได้ตามจำนวนบรรทัดของชื่อไฟล์",
+      "ลองใช้คำแปลของลิงก์ที่ยาวขึ้นสองเท่า ถ้าลิงก์เดียวก็กินพื้นที่เต็มแถว ให้แถวขึ้นบรรทัดใหม่ได้เมื่อถึงความกว้างที่เหมาะสมหรือวางลิงก์ไว้บรรทัดที่สอง ปุ่มขนาดใหญ่ที่หดไม่ได้อาจทำให้ทั้งหน้าต้องเลื่อนแนวนอน"
+    ],
+    "css": ".file {\n  display: flex;\n  width: min(100%, 18rem);\n  align-items: baseline;\n  gap: 1rem;\n}\n\n.file-name {\n  flex: 1 1 16rem;\n  min-inline-size: 0;\n  overflow-wrap: anywhere;\n}\n\n.file a {\n  flex: none;\n  min-inline-size: 5rem;\n}",
+    "html": "<div class=\"file\">\n  <span class=\"file-name\">trail-inventory-october-2026.csv</span>\n  <a href=\"data:text/csv,item%2Ccount%0Amap%2C18\"\n     download=\"trail-inventory-october-2026.csv\">Download</a>\n</div>"
+  },
+  {
+    "id": "trace-the-line",
+    "en": [
+      "Verify the line that is shrinking",
+      "Use the Flexbox overlay to identify the items sharing a line. With `flex-wrap: wrap` the browser can move an item to a new line before distributing the deficit. Only items left on the same line can share it. In the Styles panel, check whether a later `flex` shorthand reset your factor.",
+      "For a vertical stack in horizontal writing, measure heights instead. A `240px` panel with a `48px` toolbar and an `8px` gap leaves `184px` for the list. Keep the toolbar at `flex-shrink: 0`. Let the list shrink and scroll, then use the keyboard to confirm its last entry is reachable."
+    ],
+    "tw": [
+      "確認哪一行正在收縮",
+      "打開開發者工具的 Flexbox 覆蓋圖，確認哪些項目排在同一行。使用 `flex-wrap: wrap` 時，瀏覽器可能先把項目移到下一行，剩下仍在同一行的項目才會分攤不足的空間。再查看樣式面板，檢查後面的 `flex` 簡寫是否重設了收縮係數。",
+      "水平書寫的直向排列要改量高度。`240px` 高的面板扣掉 `48px` 工具列和 `8px` 間隔，還有 `184px` 能給清單。讓工具列保留 `flex-shrink: 0`，清單則能收縮並捲動。用鍵盤確認最後一筆項目也能到達。"
+    ],
+    "cn": [
+      "确认哪一行在收缩",
+      "打开开发者工具中的 Flexbox 叠加层，确认哪些项位于同一行。使用 `flex-wrap: wrap` 时，浏览器可能先把某一项移到下一行，剩下仍在同一行的项才会分摊缺口。再查看样式面板，检查后面的 `flex` 简写是否重置了收缩系数。",
+      "水平书写的纵向排列要改量高度。`240px` 高的面板扣掉 `48px` 工具栏和 `8px` 间隔，还剩 `184px` 给列表。让工具栏保留 `flex-shrink: 0`，列表则能收缩并滚动。用键盘确认能到达最后一项。"
+    ],
+    "ja": [
+      "縮む行を特定する",
+      "開発者ツールの Flexbox オーバーレイで同じ行に並ぶ項目を確認します。`flex-wrap: wrap` では不足分を配分する前に項目が次の行に移る場合があります。不足分を分担するのは同じ行に残った項目だけです。スタイル欄で後続の `flex` 一括指定が縮小係数をリセットしていないか確認します。",
+      "横書きの縦並びなら高さを測ります。高さ `240px` のパネルからツールバー `48px` と隙間 `8px` を引くと一覧には `184px` 残ります。ツールバーは `flex-shrink: 0` にし、一覧の縮小とスクロールを許可します。キーボードで末尾まで移動できるか確かめます。"
+    ],
+    "ko": [
+      "어느 줄에서 줄어드는지 확인하기",
+      "개발자 도구의 Flexbox 오버레이로 같은 줄에 놓인 항목을 확인하세요. `flex-wrap: wrap`에서는 부족한 양을 나누기 전에 항목이 다음 줄로 넘어갈 수 있습니다. 같은 줄에 남은 항목들만 그 양을 나눕니다. 스타일 패널에서 나중에 쓴 `flex` 단축 속성이 축소 계수를 초기화했는지도 확인하세요.",
+      "가로쓰기에서 세로로 쌓았다면 높이를 측정합니다. `240px` 높이의 패널에서 `48px` 도구 모음과 `8px` 간격을 빼면 목록에 `184px`이 남습니다. 도구 모음은 `flex-shrink: 0`으로 두고 목록은 줄어들고 스크롤되도록 만드세요. 키보드로 마지막 항목까지 갈 수 있는지도 확인하세요."
+    ],
+    "th": [
+      "ตรวจว่าแถวไหนกำลังหด",
+      "เปิด Flexbox overlay ในเครื่องมือนักพัฒนาเพื่อตรวจว่ารายการใดอยู่แถวเดียวกัน เมื่อใช้ `flex-wrap: wrap` เบราว์เซอร์อาจย้ายรายการขึ้นแถวใหม่ก่อนแบ่งส่วนที่ขาด เหลือเพียงรายการในแถวเดียวกันที่ต้องแบ่งกันหด ดูในแผงสไตล์ด้วยว่ามีรูปย่อ `flex` ที่เขียนทีหลังมาตั้งตัวคูณใหม่หรือไม่",
+      "เมื่อเรียงแนวตั้งในโหมดเขียนแนวนอน ให้เปลี่ยนไปวัดความสูง แผงสูง `240px` หักแถบเครื่องมือ `48px` กับช่องว่าง `8px` แล้วเหลือพื้นที่รายการ `184px` คง `flex-shrink: 0` ที่แถบเครื่องมือ ให้รายการหดและเลื่อนได้ จากนั้นลองใช้แป้นพิมพ์เพื่อให้แน่ใจว่าเข้าถึงรายการสุดท้ายได้"
+    ],
+    "css": ".panel {\n  display: flex;\n  flex-direction: column;\n  height: 240px;\n  gap: 8px;\n}\n\n.panel > header {\n  height: 48px;\n  flex-shrink: 0;\n}\n\n.panel > .list {\n  flex: 1 1 auto;\n  min-height: 0;\n  overflow-y: auto;\n}\n.list a {\n  display: block;\n  min-height: 40px;\n}",
+    "html": "<section class=\"panel\">\n  <header>Flexbox</header>\n  <nav class=\"list\" aria-label=\"Flexbox\">\n    <a href=\"/learn-css/flex\" tabindex=\"0\">flex</a>\n    <a href=\"/learn-css/flex-direction\" tabindex=\"0\">flex-direction</a>\n    <a href=\"/learn-css/flex-basis\" tabindex=\"0\">flex-basis</a>\n    <a href=\"/learn-css/flex-grow\" tabindex=\"0\">flex-grow</a>\n    <a href=\"/learn-css/flex-shrink\" tabindex=\"0\">flex-shrink</a>\n    <a href=\"/learn-css/flex-wrap\" tabindex=\"0\">flex-wrap</a>\n  </nav>\n</section>"
+  }
+]

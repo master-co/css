@@ -1,0 +1,105 @@
+[
+  {
+    "id": "center-grid",
+    "en": [
+      "Center the panel within a grid",
+      "Apply `(place-items:center)` to the grid that contains the panel. One value sets both block and inline alignment. At a preview width of `424px`, the two `12px` margins leave a `400px` grid. The panel stops at `14rem`, or `224px` with a `16px` root size. The leftover space gives `88px` on each side.",
+      "Reduce the preview to `264px` so the grid measures `240px`. The `85%` width now wins and the panel becomes `204px` wide, leaving two `18px` gutters. Keep padding inside that measurement with `box-sizing: border-box`. An item that still fills the whole row has no empty width to distribute."
+    ],
+    "tw": [
+      "將面板置於網格中央",
+      "在包住面板的網格套用 `(place-items:center)`。單一值會同時設定區塊和行內方向的對齊。預覽寬 `424px` 時，扣掉兩側各 `12px` 的外距，網格寬 `400px`。面板上限是 `14rem`，根元素字級 `16px` 時相當於 `224px`。剩餘空間讓兩側各留 `88px`。",
+      "將預覽縮到 `264px`，網格寬 `240px`。這時會採用 `85%` 的寬度，面板寬 `204px`，兩側各留 `18px`。用 `box-sizing: border-box` 把內距算在這個寬度裡。若項目仍占滿整列，就沒有多餘寬度能分配。"
+    ],
+    "cn": [
+      "将面板置于网格中央",
+      "在包裹面板的网格上应用 `(place-items:center)`。单个值会同时设置块方向和行内方向的对齐。预览宽 `424px` 时，扣除两侧各 `12px` 的外边距，网格宽 `400px`。面板上限是 `14rem`，根元素字号为 `16px` 时相当于 `224px`。剩余空间让两侧各留 `88px`。",
+      "把预览缩到 `264px`，网格宽 `240px`。这时会采用 `85%` 的宽度，面板宽 `204px`，两侧各留 `18px`。用 `box-sizing: border-box` 把内边距算在这个宽度里。若项目仍占满整行，就没有多余宽度可供分配。"
+    ],
+    "ja": [
+      "グリッド内でパネルを中央に置く",
+      "パネルを含むグリッドに `(place-items:center)` を付けます。一つの値でブロック方向とインライン方向の両方を揃えます。プレビュー幅が `424px` なら左右のマージンを `12px` ずつ引いてグリッド幅は `400px` です。パネルが上限の `14rem` に達し、ルートの文字サイズが `16px` なら `224px` になります。両側に `88px` ずつ残ります。",
+      "プレビュー幅を `264px` にするとグリッド幅は `240px` です。今度は `85%` が採用され、幅は `204px`、左右の余白は `18px` ずつになります。`box-sizing: border-box` でパディングを幅に含めます。項目が行全体を埋めたままでは配分する空き幅がありません。"
+    ],
+    "ko": [
+      "그리드 안에서 패널 가운데 맞추기",
+      "패널을 감싼 그리드에 `(place-items:center)`를 붙입니다. 값 하나로 블록과 인라인 방향의 정렬을 모두 설정합니다. 미리보기 너비가 `424px`이면 양쪽 여백을 `12px`씩 빼서 그리드 너비는 `400px`입니다. 패널 너비는 상한인 `14rem`으로, 루트 글자 크기 `16px`에서 `224px`입니다. 남은 공간은 양쪽에 `88px`씩 나뉩니다.",
+      "미리보기 너비를 `264px`로 줄이면 그리드 너비는 `240px`입니다. 이때 `85%`가 적용되어 패널은 `204px`이고 양쪽에 `18px`씩 남습니다. `box-sizing: border-box`로 패딩도 이 너비에 포함합니다. 행을 꽉 채우는 항목에는 나눌 빈 너비가 없습니다."
+    ],
+    "th": [
+      "จัดแผงให้อยู่กลางกริด",
+      "ใส่ `(place-items:center)` ที่กริดซึ่งครอบแผง ค่าเดียวกำหนดทั้งการจัดแนวบล็อกและแนวข้อความ เมื่อตัวอย่างกว้าง `424px` หักระยะขอบนอกข้างละ `12px` จะเหลือกริดกว้าง `400px` แผงจะหยุดที่ `14rem` หรือ `224px` เมื่อฟอนต์รากขนาด `16px` เหลือพื้นที่ด้านละ `88px`",
+      "ลดความกว้างตัวอย่างเหลือ `264px` กริดจะกว้าง `240px` คราวนี้ใช้ความกว้าง `85%` แผงจึงกว้าง `204px` เหลือข้างละ `18px` ใช้ `box-sizing: border-box` เพื่อรวมแพดดิงในขนาดนี้ ถ้ารายการยังเต็มแถวอยู่ก็จะไม่มีความกว้างว่างให้แบ่ง"
+    ]
+  },
+  {
+    "id": "modal-behavior",
+    "en": [
+      "Open a real modal dialog",
+      "A centered grid alone leaves the surrounding controls active. For a modal, `showModal()` puts a native `dialog` in the top layer and makes the rest of its document inert. The declarative `command=\"show-modal\"` invokes the same behavior in supporting browsers. Use the method from your button handler when you need to support browsers without that command.",
+      "The native dialog can center itself with automatic margins. Give it an accessible name from the heading, a visible close button and a deliberate initial focus target. Avoid forcing the dialog to display while closed."
+    ],
+    "tw": [
+      "開啟真正的模態對話框",
+      "單靠網格將面板置中時，周圍的控制項仍能操作。需要模態對話框時，`showModal()` 會將原生 `dialog` 放到頂層，讓同一份文件的其餘部分無法互動。支援的瀏覽器可用宣告式 `command=\"show-modal\"` 觸發相同行為。若需支援沒有這個指令的瀏覽器，請在按鈕事件處理函式中呼叫該方法。",
+      "原生對話框能靠自動邊距置中。以標題提供無障礙名稱，加上可見的關閉按鈕，並選定最初取得焦點的目標。對話框關閉時避免強制顯示它。"
+    ],
+    "cn": [
+      "打开真正的模态对话框",
+      "仅用网格将面板居中时，周围控件仍可操作。需要模态对话框时，`showModal()` 会把原生 `dialog` 放到顶层，让同一文档的其余部分无法交互。支持的浏览器可以用声明式 `command=\"show-modal\"` 触发相同行为。若需支持没有这个命令的浏览器，请在按钮事件处理函数中调用该方法。",
+      "原生对话框能靠自动外边距居中。用标题提供无障碍名称，加上可见的关闭按钮，并确定初始焦点。对话框关闭时避免强制显示它。"
+    ],
+    "ja": [
+      "実際のモーダルダイアログを開く",
+      "グリッドで中央に置くだけでは周囲の操作部品が有効なままです。`showModal()` は標準の `dialog` を最上位レイヤーに置き、同じ文書のほかの部分を操作不可にします。対応ブラウザーでは宣言的な `command=\"show-modal\"` でも同じ動作を呼び出せます。対応していないブラウザーにも必要なら、ボタンのイベントハンドラーでメソッドを呼びます。",
+      "標準のダイアログは自動マージンで中央に配置できます。見出しをアクセシブルな名前に使い、見える閉じるボタンを置いて、最初のフォーカス先を選びます。閉じているダイアログを強制的に表示しないようにします。"
+    ],
+    "ko": [
+      "실제 모달 대화 상자 열기",
+      "그리드로 가운데에 놓는 것만으로는 주변 컨트롤이 계속 활성 상태입니다. `showModal()`은 기본 `dialog`를 최상위 레이어에 놓고 같은 문서의 나머지 부분을 비활성화합니다. 지원하는 브라우저에서는 선언형 `command=\"show-modal\"`로도 같은 동작을 실행합니다. 이 명령을 지원하지 않는 브라우저까지 고려한다면 버튼 이벤트 처리기에서 메서드를 호출합니다.",
+      "기본 대화 상자는 자동 마진으로 가운데에 배치할 수 있습니다. 제목으로 접근 가능한 이름을 제공하고 보이는 닫기 버튼을 두며 처음 포커스를 받을 대상을 정합니다. 닫힌 대화 상자가 강제로 표시되지 않게 합니다."
+    ],
+    "th": [
+      "เปิดกล่องโต้ตอบแบบโมดัลจริง",
+      "จัดกริดให้อยู่กลางอย่างเดียวยังทำให้ตัวควบคุมรอบข้างใช้งานได้ เมื่อต้องการโมดัล `showModal()` จะนำ `dialog` ของ HTML ไปไว้ชั้นบนสุดแล้วทำให้ส่วนอื่นของเอกสารเดียวกันโต้ตอบไม่ได้ เบราว์เซอร์ที่รองรับใช้ `command=\"show-modal\"` ในมาร์กอัปเพื่อเรียกพฤติกรรมเดียวกันได้ ถ้าต้องรองรับเบราว์เซอร์ที่ไม่มีคำสั่งนี้ ให้เรียกเมธอดจากตัวจัดการเหตุการณ์ของปุ่ม",
+      "กล่องโต้ตอบของ HTML จัดกึ่งกลางด้วยมาร์จินอัตโนมัติได้ ใช้หัวข้อเป็นชื่อที่เข้าถึงได้ เพิ่มปุ่มปิดที่มองเห็น และเลือกเป้าหมายโฟกัสเริ่มต้น หลีกเลี่ยงการบังคับแสดงกล่องที่ยังปิดอยู่"
+    ],
+    "css": ".panel {\n  margin: auto;\n  box-sizing: border-box;\n  width: min(85%, 28rem);\n  max-height: 85dvh;\n  overflow: auto;\n  padding: 1.25rem;\n  border: 1px solid;\n  border-radius: .75rem;\n}\n.panel::backdrop {\n  background: rgb(0 0 0 / .45);\n}",
+    "html": "<div lang=\"en\">\n  <button type=\"button\" tabindex=\"0\"\n          commandfor=\"size\" command=\"show-modal\">\n    Size guide\n  </button>\n  <dialog class=\"panel\" id=\"size\" aria-labelledby=\"size-title\">\n    <h2 id=\"size-title\">Size guide</h2>\n    <p>Measure your chest over a thin shirt.</p>\n    <form method=\"dialog\">\n      <button tabindex=\"0\" autofocus>Close</button>\n    </form>\n  </dialog>\n</div>",
+    "source": "https://html.spec.whatwg.org/multipage/interactive-elements.html#the-dialog-element"
+  },
+  {
+    "id": "small-height",
+    "en": [
+      "Test a short window and the return path",
+      "Shrink the window height and enlarge the text. Let the panel scroll internally when it reaches its height limit. If the first heading scrolls away as soon as the dialog opens, move initial focus nearer the start. For lengthy instructions, a heading with `tabindex=\"-1\"` can receive programmatic focus without adding another normal Tab stop.",
+      "Open with the keyboard, try moving past the last control and check that the background stays inactive. Close with the button, then try Escape on a second visit. Confirm that focus returns to a useful control."
+    ],
+    "tw": [
+      "測試矮視窗和返回路徑",
+      "縮小視窗高度並放大文字。面板達到高度上限時，讓內容在內部捲動。若對話框一開啟就把第一個標題捲出畫面，將初始焦點移到更靠近開頭的位置。長篇說明的標題可加上 `tabindex=\"-1\"`，讓程式移入焦點，又不增加一般 Tab 停靠點。",
+      "用鍵盤開啟，嘗試移過最後一個控制項，確認背景仍無法互動。先用按鈕關閉，第二次再試 Escape。確認焦點返回有用的控制項。"
+    ],
+    "cn": [
+      "测试较矮的窗口和返回路径",
+      "缩小窗口高度并放大文字。面板达到高度上限时，让内容在内部滚动。若对话框一打开就把第一个标题滚出视图，将初始焦点移到更靠近开头的位置。长篇说明的标题可以加 `tabindex=\"-1\"`，让脚本移入焦点，又不增加普通 Tab 停靠点。",
+      "用键盘打开，尝试越过最后一个控件，确认背景仍无法交互。先用按钮关闭，第二次再试 Escape。确认焦点返回有用的控件。"
+    ],
+    "ja": [
+      "高さが限られる場合と戻り先を試す",
+      "ウィンドウの高さを縮めて文字を拡大します。上限に達したらパネル内でスクロールできるようにします。開いた直後に先頭の見出しがスクロールして消えるなら最初のフォーカスを冒頭に寄せます。長い説明の見出しに `tabindex=\"-1\"` を付けると、通常の Tab 移動先を増やさずスクリプトでフォーカスできます。",
+      "キーボードで開き、最後の操作部品を越えても背景が操作できないことを確認します。ボタンで閉じ、次に開いたときは Escape を試します。適切な操作部品にフォーカスが戻ることを確認します。"
+    ],
+    "ko": [
+      "낮은 창과 돌아오는 경로 시험하기",
+      "창 높이를 줄이고 글자를 키웁니다. 패널이 높이 상한에 닿으면 내부에서 스크롤되게 합니다. 대화 상자가 열리자마자 첫 제목이 화면 밖으로 올라가면 초기 포커스를 시작점에 더 가까이 둡니다. 긴 안내문의 제목에는 `tabindex=\"-1\"`을 붙여 일반 Tab 정지점을 추가하지 않고도 스크립트로 포커스를 옮길 수 있습니다.",
+      "키보드로 열어 마지막 컨트롤을 지나가 보고 배경이 비활성 상태인지 확인합니다. 버튼으로 닫고 두 번째는 Escape를 시험합니다. 유용한 컨트롤로 포커스가 돌아오는지 확인하세요."
+    ],
+    "th": [
+      "ทดสอบหน้าต่างเตี้ยและเส้นทางกลับ",
+      "ลดความสูงหน้าต่างแล้วขยายข้อความ ให้แผงเลื่อนภายในเมื่อสูงถึงขีดจำกัด ถ้าเปิดกล่องแล้วหัวข้อแรกเลื่อนหายไปทันที ให้ย้ายโฟกัสเริ่มต้นมาใกล้ต้นเนื้อหา สำหรับคำแนะนำยาว หัวข้อที่มี `tabindex=\"-1\"` รับโฟกัสจากสคริปต์ได้โดยไม่เพิ่มจุดหยุดในลำดับ Tab ปกติ",
+      "เปิดด้วยแป้นพิมพ์ ลองเคลื่อนผ่านตัวควบคุมสุดท้ายแล้วตรวจว่าพื้นหลังยังโต้ตอบไม่ได้ ปิดด้วยปุ่ม แล้วลอง Escape ในครั้งถัดไป ตรวจว่าโฟกัสกลับไปที่ตัวควบคุมที่มีประโยชน์"
+    ],
+    "source": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/"
+  }
+]

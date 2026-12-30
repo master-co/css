@@ -1,0 +1,117 @@
+[
+  {
+    "id": "stroke-pair",
+    "keys": [
+      "0",
+      "2px navy",
+      "1px currentColor"
+    ],
+    "en": [
+      "Choose an edge for the letters",
+      "Set a zero width to remove the outline without changing the fill. Resetting the stroke on a caption is useful when a large display heading passes its outline down to smaller text.",
+      "The width and color form one shorthand. Look at the triangular opening in A. Part of the navy stroke occupies the opening and part overlaps the letter’s fill.",
+      "Use the element’s `color` for the stroke. With the default fill the edge can look like an increase in weight. Compare the width of the `strong` box with and without the stroke. It stays the same because layout uses the original font measurements."
+    ],
+    "tw": [
+      "選擇字母的邊緣效果",
+      "將寬度設為零，移除描邊並保留填色。當大標題的描邊傳到較小的說明文字時，可在說明文字上重設。",
+      "寬度與顏色組成一個簡寫。觀察 A 中間的三角形空隙。深藍色描邊一部分占用空隙，一部分與字母填色重疊。",
+      "用元素的 `color` 作為描邊色。搭配預設填色時，邊緣可能看起來像增加了字重。比較有無描邊時 `strong` 盒子的寬度。兩者相同，因為排版仍採用原有的字型度量。"
+    ],
+    "cn": [
+      "选择字母的边缘效果",
+      "将宽度设为零，移除描边并保留填充色。当大标题的描边传到较小的说明文字时，可以在说明文字上重置。",
+      "宽度和颜色组成一个简写。观察 A 中间的三角形空隙。深蓝色描边一部分占用空隙，一部分与字母填充色重叠。",
+      "用元素的 `color` 作为描边色。搭配默认填充色时，边缘可能看起来像增加了字重。比较有无描边时 `strong` 盒子的宽度。两者相同，因为布局仍采用原来的字体度量。"
+    ],
+    "ja": [
+      "文字の縁取りを選ぶ",
+      "幅をゼロにして塗りを保ったまま縁取りを消します。大きな見出しの縁取りが小さな説明文に継承される場合に、説明文でリセットできます。",
+      "幅と色の一括指定です。A の内側の三角形に注目します。紺色の線は一部が空白に入り、一部が文字の塗りに重なります。",
+      "要素の `color` を線の色として使います。既定の塗りと組み合わせると文字が太くなったように見えます。縁取りの有無で `strong` のボックス幅を比べます。元のフォントの寸法でレイアウトされるため、幅は変わりません。"
+    ],
+    "ko": [
+      "글자 윤곽선 고르기",
+      "너비를 0으로 설정해 채우기는 그대로 두고 윤곽선을 없앱니다. 큰 제목의 윤곽선이 작은 설명에도 상속될 때 설명에서 초기화할 수 있습니다.",
+      "너비와 색을 한 번에 지정합니다. A 안쪽 삼각형을 봅니다. 남색 선의 일부는 빈 곳을 차지하고 일부는 글자의 채우기와 겹칩니다.",
+      "요소의 `color`를 선 색으로 씁니다. 기본 채우기와 함께 쓰면 글자 굵기가 늘어난 것처럼 보입니다. 윤곽선을 켜고 끄면서 `strong` 상자의 너비를 비교하세요. 레이아웃에는 원래 글꼴의 치수가 쓰여 너비는 그대로입니다."
+    ],
+    "th": [
+      "เลือกขอบตัวอักษร",
+      "กำหนดความกว้างเป็นศูนย์เพื่อลบเส้นขอบโดยคงสีเติมไว้ ใช้รีเซ็ตเส้นที่คำบรรยายเมื่อสืบทอดขอบจากหัวข้อขนาดใหญ่",
+      "ความกว้างกับสีอยู่ในรูปย่อเดียวกัน ดูช่องสามเหลี่ยมใน A เส้นสีน้ำเงินเข้มส่วนหนึ่งกินพื้นที่ช่อง อีกส่วนทับสีเติมของตัวอักษร",
+      "ใช้ `color` ขององค์ประกอบเป็นสีเส้น เมื่อใช้กับสีเติมเริ่มต้นอาจดูเหมือนเพิ่มน้ำหนักตัวอักษร ลองเทียบความกว้างของกล่อง `strong` เมื่อมีเส้นและไม่มีเส้น ความกว้างยังเท่ากันเพราะการจัดวางใช้ขนาดเดิมของฟอนต์"
+    ],
+    "source": "https://compat.spec.whatwg.org/#the-webkit-text-stroke"
+  },
+  {
+    "id": "paint-sequence",
+    "en": [
+      "Put the stroke behind the fill",
+      "A thick outline can swallow narrow parts of a letter. By default the browser paints the fill first, then the stroke. In the second sample, `paint-order: stroke fill` puts the opaque fill on top, covering the inward portion of the stroke.",
+      "Compare the blue areas inside the two eights. The second keeps more of its blue face, though the outline still reaches into the two openings. Switch off the stroke and confirm that the original text remains readable. The Master CSS class `(paint-order:stroke_fill)` can go alongside the stroke on the same element."
+    ],
+    "tw": [
+      "把描邊放到填色後方",
+      "粗描邊可能蓋掉字母狹窄的部分。瀏覽器預設先畫填色，再畫描邊。第二個範例用 `paint-order: stroke fill` 讓不透明填色位於上方，遮住描邊向內延伸的部分。",
+      "比較兩個 8 內部的藍色區域。第二個保留了較多藍色字面，描邊仍會伸進兩個空隙。關掉描邊，確認原本的文字仍可閱讀。在 Master CSS 中，類別 `(paint-order:stroke_fill)` 可與描邊用在同一元素上。"
+    ],
+    "cn": [
+      "把描边放到填充色后方",
+      "粗描边可能盖住字母狭窄的部分。浏览器默认先画填充色，再画描边。第二个示例用 `paint-order: stroke fill` 让不透明的填充色位于上方，遮住描边向内延伸的部分。",
+      "比较两个 8 内部的蓝色区域。第二个保留了较多蓝色字面，描边仍会伸进两个空隙。关掉描边，确认原来的文字仍然可以阅读。在 Master CSS 中，类 `(paint-order:stroke_fill)` 可以与描边用在同一个元素上。"
+    ],
+    "ja": [
+      "塗りの後ろに線を置く",
+      "太い縁取りは文字の細い部分を覆うことがあります。既定では最初に塗り、次に線を描きます。2 つ目は `paint-order: stroke fill` で不透明な塗りを手前にし、線の内側の部分を覆います。",
+      "2 つの 8 の青い領域を比べます。後者は青い部分が多く残りますが、線は 2 つの穴の中にも伸びます。線を外して元の文字が読めることを確認します。Master CSS では `(paint-order:stroke_fill)` を線の指定と同じ要素に使えます。"
+    ],
+    "ko": [
+      "채우기 뒤에 윤곽선 놓기",
+      "두꺼운 윤곽선은 글자의 가는 부분을 덮을 수 있습니다. 기본적으로 브라우저는 먼저 채우고 그 위에 선을 그립니다. 두 번째 예제는 `paint-order: stroke fill`로 불투명한 채우기를 위에 올려 선이 안쪽으로 뻗은 부분을 가립니다.",
+      "두 숫자 8에서 파란 영역을 비교합니다. 두 번째는 파란 부분이 더 넓게 남지만 선은 여전히 두 구멍 안으로 들어갑니다. 윤곽선을 끄고 원래 글자를 읽을 수 있는지 확인합니다. Master CSS의 `(paint-order:stroke_fill)` 클래스는 선과 같은 요소에 지정할 수 있습니다."
+    ],
+    "th": [
+      "วางเส้นไว้หลังสีเติม",
+      "เส้นขอบหนาอาจกลบส่วนแคบของตัวอักษร ปกติเบราว์เซอร์เติมสีก่อนแล้ววาดเส้นทับ ตัวอย่างที่สองใช้ `paint-order: stroke fill` ให้สีเติมทึบอยู่ด้านบนเพื่อปิดส่วนของเส้นที่ยื่นเข้าด้านใน",
+      "เทียบพื้นที่สีน้ำเงินในเลข 8 ทั้งสองตัว ตัวที่สองเหลือพื้นที่สีน้ำเงินมากกว่า แต่เส้นยังยื่นเข้าไปในช่องว่างทั้งสอง ลองปิดเส้นแล้วตรวจว่าข้อความเดิมยังอ่านได้ คลาส `(paint-order:stroke_fill)` ของ Master CSS ใช้ร่วมกับเส้นขอบที่องค์ประกอบเดียวกันได้"
+    ],
+    "css": ".badge {\n  font: 900 54px/1.6 sans-serif;\n  color: #195b75;\n  background: white;\n  -webkit-text-stroke: 3px darkorange;\n}\n\n.badge .behind {\n  paint-order: stroke fill;\n}",
+    "html": "<div class=\"badge\">A8 <span class=\"behind\">A8</span></div>",
+    "classes": "(paint-order:stroke_fill)",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/paint-order"
+  },
+  {
+    "id": "stroke-reset",
+    "en": [
+      "Why changing the color removes the outline",
+      "A second shorthand containing just `navy` resets the omitted width to zero. If only the color needs to change, set `-webkit-text-stroke-color` on the element instead. Inspect `-webkit-text-stroke-width` in computed styles before adjusting the font.",
+      "Both longhands inherit. If a small suffix looks clogged next to a large number, clear its stroke with `-webkit-text-stroke: 0`. Recheck at the smallest size and with the fallback font. An open A in one typeface may close in another."
+    ],
+    "tw": [
+      "為什麼改顏色後描邊消失？",
+      "第二個簡寫若只有 `navy`，會把省略的寬度重設為零。若只需改變顏色，可在元素上設定 `-webkit-text-stroke-color`。調整字型前，請先在計算樣式中檢查 `-webkit-text-stroke-width`。",
+      "兩個個別屬性都會繼承。若大數字旁的小字尾看起來糊成一團，可用 `-webkit-text-stroke: 0` 清除它的描邊。用最小字級與備援字型再次檢查。同樣是 A，換一套字型後，中間的空隙可能會被填滿。"
+    ],
+    "cn": [
+      "为什么改颜色后描边消失了？",
+      "第二个简写如果只有 `navy`，会把省略的宽度重置为零。如果只需要改变颜色，可以在元素上设置 `-webkit-text-stroke-color`。调整字体前，请先在计算样式中检查 `-webkit-text-stroke-width`。",
+      "两个子属性都会继承。如果大数字旁边的小后缀看起来糊成一团，可以用 `-webkit-text-stroke: 0` 清除它的描边。用最小字号和后备字体再次检查。同样是 A，换一款字体后，中间的空隙可能会被填满。"
+    ],
+    "ja": [
+      "色を変えたら線が消える理由",
+      "2 回目の一括指定が `navy` だけだと省略した幅はゼロに戻ります。色だけ変えるなら要素に `-webkit-text-stroke-color` を指定します。フォントを調整する前に計算済みスタイルで `-webkit-text-stroke-width` を確認します。",
+      "両方の個別プロパティが継承されます。大きな数字の横で小さな単位がつぶれたら `-webkit-text-stroke: 0` でその線を消します。最小のサイズと代替フォントでも確認します。ある書体では開いている A の内側が別の書体で埋まることがあります。"
+    ],
+    "ko": [
+      "색을 바꾸면 윤곽선이 사라지는 이유",
+      "두 번째 단축 속성에 `navy`만 쓰면 생략한 너비가 0으로 초기화됩니다. 색만 바꿀 때는 해당 요소에 `-webkit-text-stroke-color`를 지정합니다. 글꼴을 조정하기 전에 계산된 스타일에서 `-webkit-text-stroke-width`를 확인합니다.",
+      "두 개별 속성 모두 상속됩니다. 큰 숫자 옆의 작은 접미사가 뭉쳐 보이면 `-webkit-text-stroke: 0`으로 선을 없앱니다. 가장 작은 크기와 대체 글꼴로도 확인합니다. 한 글꼴에서 열린 A의 구멍이 다른 글꼴에서는 막힐 수 있습니다."
+    ],
+    "th": [
+      "ทำไมเส้นหายเมื่อเปลี่ยนสี",
+      "หากรูปย่อครั้งที่สองมีแค่ `navy` ความกว้างที่ละไว้จะกลับเป็นศูนย์ ถ้าต้องเปลี่ยนเฉพาะสี ให้ตั้ง `-webkit-text-stroke-color` ที่องค์ประกอบ ตรวจ `-webkit-text-stroke-width` ในสไตล์ที่คำนวณแล้วก่อนปรับฟอนต์",
+      "ทั้งสองพร็อพเพอร์ตีแบบเต็มสืบทอดได้ หากข้อความเล็กต่อท้ายตัวเลขใหญ่ดูติดกัน ให้ลบเส้นของข้อความนั้นด้วย `-webkit-text-stroke: 0` ตรวจอีกครั้งที่ขนาดเล็กที่สุดและเมื่อใช้ฟอนต์สำรอง ช่องว่างใน A ที่ยังเปิดในฟอนต์หนึ่งอาจปิดในอีกฟอนต์"
+    ]
+  }
+]

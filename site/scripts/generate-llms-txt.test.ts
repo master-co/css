@@ -1,4 +1,5 @@
 import { introductionContent } from '../utils/introduction-content'
+import { expandLesson } from '../utils/learn-content'
 import { installationGuideContent, installationGuideSlugs } from '../utils/installation-content'
 import { installationGuidesMarkdown } from '../utils/installation-guides'
 import { installationIllustrationMarkdown } from '../content/guide/installation/(main)/illustration'
@@ -252,6 +253,12 @@ test('metadataTitle reads string and absolute metadata titles', () => {
   assert.equal(metadataTitle('Colors'), 'Colors')
   assert.equal(metadataTitle({ absolute: 'Installing Master CSS' }), 'Installing Master CSS')
   assert.equal(metadataTitle({ default: 'Master CSS' }), 'Master CSS')
+})
+
+test('Learn CSS preserves explicit anchors and leaves fenced headings alone', () => {
+  const example = ['```mdx', '## Example \\{#example\\}', '<Example lesson="gap" />', '```'].join('\n')
+  const result = cleanMdx(expandLesson('## 計算寬度 \\{#sizing\\}\n\n' + example, 'tw'))
+  assert.equal(result, '<a id="sizing"></a>\n\n## 計算寬度\n\n' + example)
 })
 
 test('cleanMdx removes MDX-only syntax outside fenced code', () => {

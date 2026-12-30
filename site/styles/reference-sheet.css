@@ -22,7 +22,7 @@
   .ref-table var { color: var(--ui-text-muted); font-style: italic; }
   /* These identifiers stay plain mono; editorial code chips retain their canonical UI styling. */
   .ref-table.ui-table :is(td, tbody th) code:not(.code) { font-size: .8125rem; line-height: 1.6; }
-  .ref-table.ui-table tbody th code { color: var(--ui-text-strong); white-space: nowrap; }
+  .ref-table.ui-table tbody th code { color: var(--ui-text-strong); }
   .ref-table.ui-table td code { color: var(--ui-text-body); font-size: .75rem; white-space: normal; overflow-wrap: anywhere; }
   .ref-table tbody th a:hover code { text-decoration: underline; text-decoration-color: var(--ui-line-mark); text-underline-offset: .2em; }
   .ref-table tbody th a:focus-visible { @apply --ui-focus-ring; outline-offset: 2px; border-radius: var(--ui-radius-xs); }
@@ -34,7 +34,9 @@
 
   /* The class column fits the longest key, so most values stay on one line. Mid-length values
      wrap; only long layered values collapse to one line and open in place. */
-  .ref-value-table tbody th { white-space: nowrap; }
+  @media (width >= 40rem) {
+    .ref-table.ui-table tbody th code, .ref-value-table tbody th { white-space: nowrap; }
+  }
   /* Light/dark pairs keep one line and scroll inside the shared table frame on phones. */
   .ref-value-table[data-modes] table { min-width: 36rem; }
   .ref-table[data-columns="4"] table { min-width: 34rem; }

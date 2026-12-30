@@ -1,0 +1,116 @@
+[
+  {
+    "id": "smoothing-request",
+    "keys": [
+      "auto",
+      "antialiased",
+      "none"
+    ],
+    "en": [
+      "Compare both copies of Signal",
+      "Let the browser choose how to smooth the edges. The two lines start with the same size, weight and font family.",
+      "On supporting macOS configurations this requests grayscale smoothing. The white stems of the second word can look lighter even when the width of the word stays unchanged.",
+      "Request unsmoothed edges. Look for steps on the curves of S and g. Treat this as a diagnostic extreme. Jagged small print can be hard to read."
+    ],
+    "tw": [
+      "比較兩行 Signal",
+      "讓瀏覽器選擇平滑邊緣的方式。兩行文字起初的字級、字重與字型家族都相同。",
+      "在支援的 macOS 環境中，要求使用灰階平滑處理。即使量出的寬度不變，第二行的白色直筆也可能顯得較細。",
+      "要求不做平滑處理。觀察 S 和 g 的曲線是否出現階梯狀邊緣。把它當作診斷用的極端值。帶鋸齒的小字可能很難閱讀。"
+    ],
+    "cn": [
+      "比较两行 Signal",
+      "让浏览器选择平滑边缘的方式。两行文字最初的字号、字重和字体族都相同。",
+      "在支持的 macOS 环境中，请求使用灰度平滑处理。即使测出的宽度不变，第二行的白色竖笔也可能显得较细。",
+      "请求不做平滑处理。观察 S 和 g 的曲线是否出现阶梯状边缘。把它当作诊断用的极端值。带锯齿的小字可能很难阅读。"
+    ],
+    "ja": [
+      "2 行の Signal を比べる",
+      "輪郭の平滑化をブラウザーに任せます。2 行は同じ文字サイズ、ウェイト、フォントファミリーから始まります。",
+      "対応する macOS 環境でグレースケールのアンチエイリアスを要求します。計測幅が変わらなくても 2 行目の白い縦線が細く見える場合があります。",
+      "平滑化しないよう要求します。S と g の曲線に階段状の輪郭が出るか見ます。診断用の極端な設定と考えてください。小さな文字のギザギザは読みづらくなります。"
+    ],
+    "ko": [
+      "두 줄의 Signal 비교하기",
+      "브라우저가 가장자리를 부드럽게 하는 방법을 선택합니다. 두 줄의 글자 크기와 굵기, 글꼴 패밀리는 처음에 같습니다.",
+      "지원하는 macOS 환경에서 회색조 안티앨리어싱을 요청합니다. 측정한 너비가 같아도 두 번째 단어의 흰 세로획이 더 가늘어 보일 수 있습니다.",
+      "가장자리를 부드럽게 처리하지 않도록 요청합니다. S와 g의 곡선에 계단이 보이는지 살펴봅니다. 진단용 극단값으로 사용합니다. 작은 글자에 톱니가 생기면 읽기 어렵습니다."
+    ],
+    "th": [
+      "เทียบ Signal ทั้งสองบรรทัด",
+      "ให้เบราว์เซอร์เลือกวิธีเกลี่ยขอบ ทั้งสองบรรทัดเริ่มด้วยขนาด น้ำหนัก และตระกูลฟอนต์เดียวกัน",
+      "บนระบบ macOS ที่รองรับ ค่านี้ขอการเกลี่ยขอบแบบระดับสีเทา เส้นตั้งสีขาวของคำที่สองอาจดูบางลงแม้ความกว้างที่วัดได้เท่าเดิม",
+      "ขอให้วาดขอบโดยไม่เกลี่ย สังเกตรอยขั้นบันไดที่ส่วนโค้งของ S และ g ใช้เป็นค่าสุดขั้วในการตรวจปัญหา ข้อความเล็กที่มีขอบหยักอาจอ่านยาก"
+    ],
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-smooth"
+  },
+  {
+    "id": "pixel-test",
+    "en": [
+      "Separate rasterization from weight",
+      "Compare the letters on the target display at normal zoom with the same font loaded. Resizing a screenshot introduces another smoothing step. A successful `CSS.supports()` check only tells you that the browser accepts the declaration.",
+      "Inspect the actual font and `font-weight` on both lines. If the second word is wider or wraps earlier, investigate a different font face, size or spacing first. In this test both words kept the same width in Chromium and WebKit on macOS, even when their edge pixels differed."
+    ],
+    "tw": [
+      "分辨點陣化與字重",
+      "在目標螢幕上載入相同字型，用正常縮放比例比較。縮放螢幕截圖會多一次平滑處理。`CSS.supports()` 檢查成功只表示瀏覽器接受這個宣告。",
+      "檢查兩行實際使用的字型與 `font-weight`。若第二個單字較寬或較早換行，先檢查是否使用了不同的字型、字級或間距。這次在 macOS 的 Chromium 與 WebKit 測試時，即使邊緣像素不同，兩個單字仍維持相同寬度。"
+    ],
+    "cn": [
+      "区分栅格化与字重",
+      "在目标屏幕上加载相同字体，用正常缩放比例比较。缩放屏幕截图会多一次平滑处理。`CSS.supports()` 检查成功只表示浏览器接受这个声明。",
+      "检查两行实际使用的字体和 `font-weight`。如果第二个单词更宽或更早换行，先检查是否使用了不同的字形、字号或间距。这次在 macOS 的 Chromium 与 WebKit 测试时，即使边缘像素不同，两个单词仍保持相同宽度。"
+    ],
+    "ja": [
+      "ラスタライズとウェイトを切り分ける",
+      "対象の画面に同じフォントを読み込んで通常の倍率で比べます。スクリーンショットを拡大縮小すると平滑化が再びかかります。`CSS.supports()` が成功しても、宣言が受理されたことしか分かりません。",
+      "両方の行で実際に使われるフォントと `font-weight` を確認します。2 行目の単語が広がったり早く折り返したりしたら、書体、サイズ、字間の違いから調べます。macOS 上の Chromium と WebKit での検証では、輪郭の画素が違っても両方の単語の幅は同じでした。"
+    ],
+    "ko": [
+      "래스터화와 굵기 구분하기",
+      "대상 화면에서 같은 글꼴을 불러오고 기본 배율로 비교합니다. 스크린샷 크기를 바꾸면 다시 한 번 부드럽게 처리됩니다. `CSS.supports()` 검사를 통과해도 브라우저가 선언을 받아들인다는 뜻일 뿐입니다.",
+      "두 줄에 실제 사용한 글꼴과 `font-weight`를 확인합니다. 둘째 단어가 넓어지거나 더 일찍 줄 바꿈된다면 서체와 크기, 자간이 다른지 먼저 확인합니다. macOS에서 Chromium과 WebKit으로 시험했을 때 가장자리 픽셀이 달라도 두 단어의 너비는 같았습니다."
+    ],
+    "th": [
+      "แยกการวาดเป็นพิกเซลออกจากน้ำหนัก",
+      "เทียบตัวอักษรบนจอเป้าหมายที่ระดับซูมปกติเมื่อโหลดฟอนต์เดียวกันแล้ว การย่อขยายภาพหน้าจอจะเพิ่มการเกลี่ยอีกขั้น ผลผ่านจาก `CSS.supports()` บอกเพียงว่าเบราว์เซอร์ยอมรับการประกาศ",
+      "ตรวจฟอนต์ที่ใช้จริงและ `font-weight` ของทั้งสองบรรทัด หากคำที่สองกว้างกว่าหรือตัดบรรทัดเร็วกว่า ให้ตรวจแบบอักษร ขนาด และระยะห่างก่อน ในการทดสอบด้วย Chromium และ WebKit บน macOS ทั้งสองคำยังกว้างเท่ากันแม้พิกเซลขอบต่างกัน"
+    ]
+  },
+  {
+    "id": "ticket-inheritance",
+    "en": [
+      "Trace the setting back to the page",
+      "Both passes have a dark header and a white status strip. The first strip inherits `antialiased` from the pass. Changing its background has no effect on inheritance. The second strip explicitly requests `auto`.",
+      "Remove the smoothing declaration on `.ticket` and inspect the first strip. If you imported `@master/css/base.css`, you can still trace `antialiased` back to `body`. To give just the second strip the browser’s default choice, replace the `.ticket .reset` rule with `(-webkit-font-smoothing:auto)` on that strip. Check the computed value even when the two strips look alike."
+    ],
+    "tw": [
+      "追查票券文字繼承的設定",
+      "兩張票券都有深色標頭和白色狀態列。第一個狀態列從票券繼承 `antialiased`，換成白色背景不影響繼承。第二個狀態列明確指定 `auto`。",
+      "移除 `.ticket` 上的平滑處理宣告，檢查第一個狀態列。如果已匯入 `@master/css/base.css`，仍能追查到 `body` 上的 `antialiased`。若只想讓瀏覽器自行決定第二個狀態列的平滑處理方式，可以移除 `.ticket .reset` 規則，在該狀態列加上 `(-webkit-font-smoothing:auto)`。即使兩者看起來一樣，也請檢查計算值。"
+    ],
+    "cn": [
+      "追踪票券文字继承的设置",
+      "两张票券都有深色标题栏和白色状态栏。第一个状态栏从票券继承 `antialiased`，换成白色背景不影响继承。第二个状态栏明确指定 `auto`。",
+      "移除 `.ticket` 上的平滑处理声明，检查第一个状态栏。如果已导入 `@master/css/base.css`，仍能追踪到 `body` 上的 `antialiased`。若只想让浏览器自行决定第二个状态栏的平滑处理方式，可以移除 `.ticket .reset` 规则，在该状态栏添加 `(-webkit-font-smoothing:auto)`。即使两者看起来相同，也请检查计算值。"
+    ],
+    "ja": [
+      "搭乗券の文字が継承した設定をたどる",
+      "どちらの搭乗券も見出しは暗い背景で、搭乗状況の欄は白地です。最初の欄は搭乗券から `antialiased` を継承します。背景色を変えても継承は変わりません。二つ目の欄は `auto` を明示します。",
+      "`.ticket` の平滑化の宣言を外して最初の欄を調べます。`@master/css/base.css` を読み込んでいれば、`body` までたどると `antialiased` が見つかります。二つ目の欄だけブラウザーに任せたい場合は `.ticket .reset` の規則を削除し、その欄に `(-webkit-font-smoothing:auto)` を付けます。表示が同じでも計算値を確認してください。"
+    ],
+    "ko": [
+      "탑승권에 상속된 설정 추적하기",
+      "두 탑승권 모두 머리글은 어두운 배경이고 상태 표시줄은 흰색입니다. 첫 번째 표시줄은 탑승권에서 `antialiased`를 상속합니다. 배경색이 바뀌어도 상속에는 영향이 없습니다. 두 번째 표시줄은 `auto`를 명시합니다.",
+      "`.ticket`의 가장자리 처리 선언을 지우고 첫 번째 표시줄을 확인하세요. `@master/css/base.css`를 불러왔다면 `body`까지 거슬러 올라가면 `antialiased`를 찾을 수 있습니다. 두 번째 표시줄만 브라우저에 맡기려면 `.ticket .reset` 규칙을 삭제하고 그 표시줄에 `(-webkit-font-smoothing:auto)`를 추가하세요. 똑같이 보여도 계산값을 확인합니다."
+    ],
+    "th": [
+      "ตามหาค่าที่บัตรโดยสารสืบทอดมา",
+      "บัตรโดยสารทั้งสองใบมีหัวบัตรสีเข้มกับแถบสถานะสีขาว แถบแรกสืบทอด `antialiased` จากบัตร การเปลี่ยนสีพื้นหลังไม่มีผลต่อการสืบทอด แถบที่สองระบุ `auto` โดยตรง",
+      "ลบการประกาศการเกลี่ยขอบบน `.ticket` แล้วตรวจแถบแรก หากนำเข้า `@master/css/base.css` จะยังพบว่า `body` กำหนด `antialiased` ไว้ หากต้องการให้เบราว์เซอร์เลือกวิธีเกลี่ยขอบเองเฉพาะแถบที่สอง ให้ลบกฎ `.ticket .reset` แล้วเพิ่ม `(-webkit-font-smoothing:auto)` บนแถบนั้น ตรวจค่าที่คำนวณได้แม้ทั้งสองแถบจะดูเหมือนกัน"
+    ],
+    "css": ".ticket {\n  background: #202e42;\n  color: white;\n  font: 16px/1.5 system-ui;\n  -webkit-font-smoothing: antialiased;\n}\n\n.ticket span {\n  display: block;\n  background: white;\n  color: #202e42;\n}\n\n.ticket .reset {\n  -webkit-font-smoothing: auto;\n}",
+    "html": "<div class=\"ticket\">Gate 4<span>Boarding</span></div>\n<div class=\"ticket\">Gate 4<span class=\"reset\">Boarding</span></div>",
+    "classes": "(-webkit-font-smoothing:auto)"
+  }
+]

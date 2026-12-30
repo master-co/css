@@ -1,0 +1,145 @@
+[
+  {
+    "id": "break-kinds",
+    "en": [
+      "Which lines count as last?",
+      "In a shipping address, a long street name may wrap naturally, followed by a forced break before the city. Only the street’s final fragment and the last line of the city receive the special alignment. Widen the box until the street fits on one line. The entire street now qualifies."
+    ],
+    "tw": [
+      "哪些行算是最後一行？",
+      "配送地址中的街名太長時會自然換行，接著在城市名稱前強制換行。只有街名的最後一段和城市名稱的最後一行會套用特殊對齊方式。把盒子加寬到街名能放進同一行，整個街名就都符合條件。"
+    ],
+    "cn": [
+      "哪些行算是最后一行？",
+      "收货地址中的街名太长时会自然换行，接着在城市名称前强制换行。只有街名的最后一段和城市名称的最后一行会采用特殊对齐方式。把盒子加宽到街名能放进同一行，整个街名就都符合条件。"
+    ],
+    "ja": [
+      "どの行が最終行になるか",
+      "配送先の住所で、長い通りの名前が自然に折り返し、市名の前に強制改行があるとします。特別な揃え方が適用されるのは、通りの名前の最後の部分と市名の最終行だけです。ボックスを広げて通りの名前が一行に収まると、名前全体が対象になります。"
+    ],
+    "ko": [
+      "마지막 줄로 보는 기준",
+      "배송지에서 긴 도로명이 자연스럽게 줄바꿈되고 도시 이름 앞에 강제 줄바꿈이 있다고 해 봅니다. 도로명의 마지막 부분과 도시 이름의 마지막 줄에만 별도의 정렬이 적용됩니다. 상자를 넓혀 도로명이 한 줄에 들어가면 도로명 전체가 대상이 됩니다."
+    ],
+    "th": [
+      "บรรทัดไหนถือเป็นบรรทัดสุดท้าย",
+      "ในที่อยู่สำหรับจัดส่ง ชื่อถนนยาว ๆ อาจตัดบรรทัดเอง แล้วมีการบังคับขึ้นบรรทัดใหม่ก่อนชื่อเมือง เฉพาะส่วนสุดท้ายของชื่อถนนและบรรทัดสุดท้ายของชื่อเมืองจะได้รับการจัดแนวพิเศษ เมื่อขยายกล่องจนชื่อถนนอยู่ในบรรทัดเดียว ชื่อถนนทั้งชื่อจะเข้าเงื่อนไข"
+    ],
+    "source": "https://www.w3.org/TR/css-text-3/#text-align-last-property"
+  },
+  {
+    "id": "last-options",
+    "keys": [
+      "auto",
+      "end",
+      "center",
+      "justify"
+    ],
+    "en": [
+      "Choose how a paragraph ends",
+      "Follow ordinary alignment except when the paragraph is justified. Its final line then starts at the reading edge.",
+      "Move a short ending to the far edge in the paragraph’s reading direction.",
+      "Place the ending midway across the available line. A paragraph of just one line will be centered in full.",
+      "Request justification even for a short line. Two words can end up separated by a very large gap."
+    ],
+    "tw": [
+      "選擇段落的收尾方式",
+      "沿用平常的對齊方式。若段落採左右對齊，最後一行會從閱讀起點開始。",
+      "把短短的結尾移到段落閱讀方向的另一端。",
+      "將結尾放在該行可用空間的中央。如果段落只有一行，整段都會置中。",
+      "即使只有短短一行也要求左右對齊。兩個單字可能因此隔得非常遠。"
+    ],
+    "cn": [
+      "选择段落的收尾方式",
+      "沿用通常的对齐方式。如果段落采用两端对齐，最后一行会从阅读起点开始。",
+      "把简短的结尾移到段落阅读方向的另一端。",
+      "将结尾放在该行可用空间的中央。如果段落只有一行，整段都会居中。",
+      "即使只有短短一行也要求两端对齐。两个单词可能因此隔得非常远。"
+    ],
+    "ja": [
+      "段落の末尾の揃え方",
+      "通常の揃え方に従います。段落が両端揃えの場合、最終行は行頭側に寄せます。",
+      "短い結びを段落の読み進む側の端に寄せます。",
+      "結びを行の中央に配置します。一行だけの段落なら段落全体が中央に揃います。",
+      "短い行にも両端揃えを指定します。二語しかないと間隔が非常に広くなることがあります。"
+    ],
+    "ko": [
+      "문단 마무리 방식 선택하기",
+      "일반적인 정렬을 따릅니다. 문단이 양쪽 정렬일 때는 마지막 줄이 읽기 시작하는 쪽에 붙습니다.",
+      "문단을 읽어 가는 방향을 따라 짧은 끝부분을 줄 끝에 붙입니다.",
+      "마지막 부분을 줄의 가운데에 놓습니다. 한 줄짜리 문단이면 전체가 가운데 정렬됩니다.",
+      "짧은 줄도 양쪽 정렬하도록 요청합니다. 단어가 두 개뿐이면 그 사이가 매우 넓어질 수 있습니다."
+    ],
+    "th": [
+      "เลือกวิธีจัดท้ายย่อหน้า",
+      "จัดตามแนวปกติ ยกเว้นเมื่อย่อหน้าจัดชิดทั้งสองขอบ บรรทัดสุดท้ายจะชิดด้านที่เริ่มอ่าน",
+      "ย้ายส่วนท้ายสั้น ๆ ไปยังขอบปลายทางตามทิศทางการอ่านของย่อหน้า",
+      "วางส่วนท้ายไว้กึ่งกลางพื้นที่ของบรรทัด ถ้าย่อหน้ามีบรรทัดเดียว ทั้งย่อหน้าจะจัดกึ่งกลาง",
+      "ขอให้จัดชิดสองขอบแม้เป็นบรรทัดสั้น ๆ ถ้ามีเพียงสองคำ ช่องว่างระหว่างคำอาจกว้างมาก"
+    ]
+  },
+  {
+    "id": "address-break",
+    "en": [
+      "Check a forced break",
+      "Remove `<br>` and insert a space in its place. If the city still wraps at the same point, compare the street line again. The browser may now wrap it there naturally, so ordinary alignment takes over."
+    ],
+    "tw": [
+      "辨認強制換行",
+      "把 `<br>` 換成一個空格。如果城市名稱仍在相同位置換行，再比較一次街名那一行。瀏覽器現在可能剛好在該處自然換行，街名就會改用一般的對齊方式。"
+    ],
+    "cn": [
+      "辨认强制换行",
+      "把 `<br>` 换成一个空格。如果城市名称仍在相同位置换行，再比较一次街名那一行。浏览器现在可能恰好在该处自然换行，街名就会改用一般的对齐方式。"
+    ],
+    "ja": [
+      "強制改行の効果を確かめる",
+      "`<br>` を空白一つに置き換えます。市名が同じ位置で改行されても、通りの名前の行をもう一度比べてください。今度は自然な折り返しで同じ位置に改行が入った可能性があり、その場合は通常の揃え方に戻ります。"
+    ],
+    "ko": [
+      "강제 줄바꿈의 효과 확인하기",
+      "`<br>`을 공백 하나로 바꿉니다. 도시 이름이 같은 위치에서 줄바꿈되더라도 도로명 줄을 다시 비교합니다. 이제는 브라우저가 같은 위치에서 자연스럽게 줄을 바꿨을 수 있으므로 이 경우 일반 정렬로 돌아갑니다."
+    ],
+    "th": [
+      "ตรวจผลของการบังคับขึ้นบรรทัดใหม่",
+      "แทน `<br>` ด้วยช่องว่างหนึ่งตัว ถ้าชื่อเมืองยังขึ้นบรรทัดใหม่ที่เดิม ให้เทียบบรรทัดชื่อถนนอีกครั้ง ตอนนี้เบราว์เซอร์อาจตัดบรรทัดเองที่จุดนั้น จึงกลับไปใช้การจัดแนวปกติ"
+    ],
+    "css": ".address {\n  inline-size: 16ch;\n  font-family: monospace;\n  text-align: start;\n  text-align-last: end;\n}",
+    "html": "<p class=\"address\">42 Market St<br>Bristol</p>"
+  },
+  {
+    "id": "credit-line",
+    "en": [
+      "Keep a one-line credit at the starting edge",
+      "At `18ch` the last word of the quotation sits on a centered line. Field notes is a separate block with one line. This block inherits centering from the quotation unless you override it, and that single line counts as its last. The rule on `small` restores `auto` and lets the credit follow the ordinary start alignment.",
+      "Remove the rule’s `text-align-last` declaration and watch the credit shift. Eleven characters in an 18-character monospace line leave seven spaces to share, about `3.5ch` on each side. Restore the declaration and widen the quotation to `30ch`. The whole quotation now centers on one line while the credit stays at the start."
+    ],
+    "tw": [
+      "讓單行出處靠齊起點",
+      "寬度為 `18ch` 時，引文的最後一個單字會獨占一行並置中。Field notes 是另一個區塊，只有一行。這一行也是最後一行，原本會沿用引文的置中設定。`small` 上的規則將它重設為 `auto`，讓出處跟著一般文字靠齊起點。",
+      "移除規則中的 `text-align-last` 宣告，觀察出處移動。等寬字型下，一行能排 18 個字元，放入 11 個後還剩 7 格，兩側各約 `3.5ch`。還原宣告，將引文加寬到 `30ch`。整段引文現在會在一行內置中，出處仍靠齊起點。"
+    ],
+    "cn": [
+      "让单行出处靠起点对齐",
+      "宽度为 `18ch` 时，引文的最后一个单词会独占一行并居中。Field notes 是另一个块，只有一行。这一行也是最后一行，原本会继承引文的居中设置。`small` 上的规则将它重置为 `auto`，让出处跟随普通文本靠起点对齐。",
+      "移除规则中的 `text-align-last` 声明，观察出处移动。使用等宽字体时，一行能排 18 个字符，放入 11 个后还剩 7 格，两侧各约 `3.5ch`。恢复声明，将引文加宽到 `30ch`。整段引文现在会在一行内居中，出处仍然靠起点对齐。"
+    ],
+    "ja": [
+      "1 行の出典を行頭に揃える",
+      "幅が `18ch` のとき、引用の最後の単語だけが次の行で中央に揃います。Field notes は別のブロックで、1 行しかありません。この行は最終行でもあるので、そのままでは引用の中央揃えを継承します。`small` の規則で `auto` に戻すと、出典は通常の行頭揃えになります。",
+      "この規則の `text-align-last` 宣言を外し、出典の移動を見ます。等幅で 18 文字の行に 11 文字を置くと 7 文字分余り、両端に約 `3.5ch` ずつ空きます。宣言を戻して幅を `30ch` に広げます。引用全体が 1 行で中央に揃い、出典は行頭に残ります。"
+    ],
+    "ko": [
+      "한 줄짜리 출처를 시작점에 맞추기",
+      "너비가 `18ch`이면 인용문의 마지막 단어만 다음 줄 가운데에 놓입니다. Field notes는 별도의 한 줄짜리 블록입니다. 이 줄은 마지막 줄이기도 하므로 그대로 두면 인용문의 가운데 정렬을 상속받습니다. `small` 규칙에서 `auto`로 되돌리면 출처가 일반 줄처럼 시작점에 맞춰집니다.",
+      "이 규칙의 `text-align-last` 선언을 지우고 출처가 움직이는지 보세요. 고정폭 글꼴로 18자가 들어가는 줄에 11자를 넣으면 7칸이 남아 양쪽에 약 `3.5ch`씩 비게 됩니다. 선언을 복원하고 너비를 `30ch`로 늘려 보세요. 인용문 전체가 한 줄 가운데에 놓이고 출처는 시작점에 남습니다."
+    ],
+    "th": [
+      "ให้ชื่อแหล่งที่มาบรรทัดเดียวชิดจุดเริ่มต้น",
+      "ที่ความกว้าง `18ch` คำสุดท้ายของข้อความอ้างอิงจะอยู่กลางบรรทัดถัดไปเพียงคำเดียว ส่วน Field notes อยู่ในอีกบล็อกที่มีบรรทัดเดียว บรรทัดนี้เป็นบรรทัดสุดท้ายด้วยจึงสืบทอดการจัดกึ่งกลางจากข้อความอ้างอิง กฎบน `small` คืนค่าเป็น `auto` เพื่อให้ชื่อแหล่งที่มาชิดจุดเริ่มต้นเหมือนบรรทัดปกติ",
+      "ลบการประกาศ `text-align-last` ในกฎนี้แล้วดูชื่อแหล่งที่มาขยับ เมื่อใช้ฟอนต์ความกว้างคงที่ บรรทัดที่จุได้ 18 ตัวอักษรมีข้อความ 11 ตัว จึงเหลือช่องว่าง 7 ช่อง แบ่งเป็นข้างละประมาณ `3.5ch` คืนการประกาศแล้วขยายความกว้างเป็น `30ch` ข้อความอ้างอิงทั้งประโยคจะอยู่กลางบรรทัดเดียว ส่วนชื่อแหล่งที่มายังชิดจุดเริ่มต้น"
+    ],
+    "css": ".quote {\n  width: 18ch;\n  font: 16px/1.5 monospace;\n  text-align: start;\n  text-align-last: center;\n}\n\n.quote small {\n  display: block;\n  font: inherit;\n  text-align-last: auto;\n}",
+    "html": "<div class=\"quote\">\n  A light above the door.\n  <small>Field notes</small>\n</div>"
+  }
+]

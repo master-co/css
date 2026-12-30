@@ -1,0 +1,111 @@
+[
+  {
+    "id": "mark-offset",
+    "en": [
+      "Make space before positioning the mark",
+      "The preview reserves `44px` at the inline start of the quotation. The opening mark is absolutely positioned, so it contributes no space to the text lines. Remove just the padding and the letter A can sit under the mark. Remove `position: relative` and the mark can move to a different containing block.",
+      "Apply `(content:open-quote)::before` to the `blockquote` element. The selector targets the generated box. Keep the font and placement rules on that box too, or the enlarged font can affect the entire passage."
+    ],
+    "tw": [
+      "先留位置再放引號",
+      "預覽在引文的行內起側預留 `44px`。開引號採絕對定位，不會替文字行騰出空間。只拿掉內距，字母 A 就可能被引號蓋住。拿掉 `position: relative`，引號則可能改以別的包含區塊定位。",
+      "在 `blockquote` 元素上加 `(content:open-quote)::before`。選擇器會指定產生的盒子。字型和定位規則也要放在這個盒子上，否則可能把整段文字一起放大。"
+    ],
+    "cn": [
+      "先留位置再放引号",
+      "预览在引文的行内起始侧预留 `44px`。前引号采用绝对定位，不会给文字行腾出空间。只去掉内边距，字母 A 就可能被引号盖住。去掉 `position: relative`，引号则可能改用其他包含块定位。",
+      "在 `blockquote` 元素上加 `(content:open-quote)::before`。选择器会指向生成的盒子。字体和定位规则也要放在这个盒子上，否则可能把整段文字一起放大。"
+    ],
+    "ja": [
+      "引用符を置く前に余白を確保する",
+      "例では引用のインライン開始側に `44px` を取ります。開始引用符は絶対配置なので、テキスト行に場所を取りません。パディングだけを外すと文字 A に重なることがあります。`position: relative` を外すと別の包含ブロックを基準に配置されることがあります。",
+      "`blockquote` 要素に `(content:open-quote)::before` を付けます。セレクターは生成されたボックスを指します。フォントと配置の規則もそのボックスに指定しないと引用文全体の文字が大きくなることがあります。"
+    ],
+    "ko": [
+      "인용 부호를 놓기 전에 자리 확보하기",
+      "미리보기는 인용문 인라인 시작 쪽에 `44px`을 둡니다. 여는 부호는 절대 위치라서 본문 줄의 공간을 차지하지 않습니다. 안쪽 여백만 없애면 A가 부호에 가릴 수 있습니다. `position: relative`를 없애면 다른 컨테이닝 블록을 기준으로 움직일 수 있습니다.",
+      "`blockquote` 요소에 `(content:open-quote)::before`를 붙입니다. 선택자가 생성된 상자를 가리킵니다. 글꼴과 위치 규칙도 그 상자에 지정해야 인용문 전체의 글자가 함께 커지지 않습니다."
+    ],
+    "th": [
+      "เผื่อพื้นที่ก่อนวางเครื่องหมาย",
+      "ตัวอย่างเว้น `44px` ที่ด้านเริ่มต้นแนวอินไลน์ของคำพูด เครื่องหมายเปิดวางแบบสัมบูรณ์จึงไม่กันพื้นที่ในบรรทัดข้อความ เอาเฉพาะแพดดิงออกแล้ว A อาจถูกเครื่องหมายทับ เอา `position: relative` ออกแล้วเครื่องหมายอาจย้ายไปอิงบล็อกครอบอื่น",
+      "ใส่ `(content:open-quote)::before` บนองค์ประกอบ `blockquote` ซีเล็กเตอร์ชี้ไปที่กล่องที่สร้างขึ้น ให้กำหนดฟอนต์และการวางตำแหน่งบนกล่องเดียวกันด้วย มิฉะนั้นฟอนต์ที่ขยายอาจมีผลกับข้อความทั้งตอน"
+    ]
+  },
+  {
+    "id": "quote-pairs",
+    "en": [
+      "Balance invisible closing marks",
+      "In the active example, `open-quote` prints the first opening symbol and increases the quote depth. A later `no-close-quote` decreases that depth without printing anything. If you simply omit the closing rule, a later quote can start at the wrong level even when it is in a separate block.",
+      "For visible pairs, the first pair in `quotes` serves the outer level. A nested quotation uses the next pair. This Japanese example sets both explicitly and prints the closing marks. Check the nested phrase and the final mark separately.",
+      "In an empty page, use the example stylesheet and two copies of the `figure`. Set `content: none` on `figure:first-of-type .passage::after`. The second passage now opens with `『` because the first passage left the outer level open. Switch that same declaration to `content: no-close-quote`. The first closing mark stays invisible, and the second passage opens with `「` again."
+    ],
+    "tw": [
+      "讓看不見的結尾也配對",
+      "在啟用狀態下，`open-quote` 印出第一個開引號並增加引號深度。後面的 `no-close-quote` 把深度減回來，畫面上不印任何符號。直接省略結尾規則，後面的引文即使在另一個區塊，也可能從錯誤的層級開始。",
+      "顯示成對引號時，`quotes` 的第一對用於外層。內嵌的引文使用下一對。這個日文範例明確指定兩對，並顯示結尾引號。分別檢查中間引述的片語和最後一個引號。",
+      "在空白頁面套用範例的樣式表並貼上兩份 `figure`，替 `figure:first-of-type .passage::after` 設定 `content: none`。第一段的外層引號沒有結束，第二段就會以 `『` 開頭。把同一條宣告改成 `content: no-close-quote`。第一段仍看不見結尾引號，第二段又會以 `「` 開頭。"
+    ],
+    "cn": [
+      "让看不见的结尾也配对",
+      "启用时，`open-quote` 显示第一个前引号并增加引号深度。后面的 `no-close-quote` 把深度减回来，画面上不显示任何符号。直接省略结尾规则，后面的引文即使位于另一个块中，也可能从错误的层级开始。",
+      "显示成对引号时，`quotes` 的第一对用于外层。嵌套的引文使用下一对。这个日文示例明确指定两对，并显示后引号。分别检查中间引用的短语和最后一个引号。",
+      "在空白页中应用示例的样式表并粘贴两份 `figure`，为 `figure:first-of-type .passage::after` 设置 `content: none`。第一段的外层引号没有结束，第二段就会以 `『` 开头。把同一条声明改成 `content: no-close-quote`。第一段仍看不见后引号，第二段又会以 `「` 开头。"
+    ],
+    "ja": [
+      "非表示の閉じ引用符で深さを戻す",
+      "例を有効にすると `open-quote` が最初の開始引用符を表示し、引用の深さを 1 増やします。後の `no-close-quote` が何も表示せずに深さを 1 戻します。閉じる規則を省くと、後の引用は別のブロックでも誤った深さから始まることがあります。",
+      "対で表示するなら `quotes` の最初の対が外側、次の対が内側の引用に使われます。日本語の例では両方を指定し、閉じ引用符も表示します。内側の引用と最後の閉じかぎ括弧を別々に確認します。",
+      "空のページで例のスタイルシートを使います。`figure` を 2 つ貼り付け、`figure:first-of-type .passage::after` に `content: none` を指定します。最初の外側の引用が閉じていないため、2 番目の引用は `『` で始まります。同じ宣言を `content: no-close-quote` に変えると、最初の閉じかぎ括弧は表示しないまま、2 番目の引用が再び `「` で始まります。"
+    ],
+    "ko": [
+      "보이지 않는 닫는 부호로 깊이 맞추기",
+      "예시를 켜면 `open-quote`가 첫 여는 부호를 표시하고 인용 깊이를 한 단계 늘립니다. 뒤의 `no-close-quote`는 아무것도 표시하지 않고 깊이를 한 단계 줄입니다. 닫는 규칙을 빼면 다음 인용문이 별도 블록에 있어도 잘못된 깊이에서 시작할 수 있습니다.",
+      "양쪽 부호를 모두 표시할 때 `quotes`의 첫 쌍은 바깥 인용문에 쓰입니다. 안에 중첩된 인용문은 다음 쌍을 씁니다. 이 일본어 예시는 두 쌍을 명시하고 닫는 부호도 표시합니다. 안쪽 인용구와 마지막 부호를 각각 확인합니다.",
+      "빈 페이지에 예제의 스타일시트를 적용합니다. `figure`를 두 개 붙여 넣고 `figure:first-of-type .passage::after`에 `content: none`을 지정합니다. 첫 인용문의 바깥쪽 인용이 닫히지 않아 두 번째 인용문은 `『`로 시작합니다. 같은 선언을 `content: no-close-quote`로 바꾸세요. 첫 인용문의 닫는 부호는 여전히 보이지 않지만 두 번째 인용문은 다시 `「`로 시작합니다."
+    ],
+    "th": [
+      "จับคู่แม้ไม่แสดงเครื่องหมายปิด",
+      "เมื่อเปิดใช้ในตัวอย่าง `open-quote` แสดงเครื่องหมายเปิดตัวแรกแล้วเพิ่มระดับความลึกของคำพูด ส่วน `no-close-quote` ที่ตามมาลดระดับลงโดยไม่แสดงอะไร หากละกฎปิดไป คำพูดถัดไปอาจเริ่มผิดระดับแม้อยู่คนละบล็อก",
+      "เมื่อแสดงเครื่องหมายเป็นคู่ คู่แรกใน `quotes` ใช้กับชั้นนอก คำพูดซ้อนใช้คู่ถัดไป ตัวอย่างภาษาญี่ปุ่นนี้กำหนดทั้งสองคู่และแสดงเครื่องหมายปิดด้วย ตรวจวลีข้างในกับเครื่องหมายสุดท้ายแยกกัน",
+      "ใช้สไตล์ชีตจากตัวอย่างในหน้าว่าง วาง `figure` สองชุดแล้วกำหนด `content: none` ให้ `figure:first-of-type .passage::after` ข้อความที่สองจะขึ้นต้นด้วย `『` เพราะระดับนอกของข้อความแรกยังไม่ปิด เปลี่ยนการประกาศเดิมเป็น `content: no-close-quote` อัญประกาศปิดของข้อความแรกจะยังไม่ปรากฏ แต่ข้อความที่สองจะกลับมาขึ้นต้นด้วย `「`"
+    ],
+    "css": ".passage {\n  quotes: \"「\" \"」\" \"『\" \"』\";\n  margin-inline: 0;\n}\n.passage q {\n  quotes: inherit;\n}\n.passage::before, .passage q::before {\n  content: open-quote;\n}\n.passage::after, .passage q::after {\n  content: close-quote;\n}",
+    "html": "<figure lang=\"ja\">\n  <blockquote class=\"passage\">駅で<q>また明日</q>と手を振った。</blockquote>\n  <figcaption>旅の日記より</figcaption>\n</figure>",
+    "source": "https://drafts.csswg.org/css-content-3/#quotes"
+  },
+  {
+    "id": "attribution",
+    "en": [
+      "Separate the source from the passage",
+      "Use `figure` to group a quotation and its attribution. Put the source in `figcaption` outside the `blockquote` so the name is never mistaken for part of the quoted words. Check the result with styles disabled.",
+      "When importing text, look for punctuation already stored in the source. Remove the decorative rule if it would double a real opening mark. Generated marks may be announced inconsistently and may disappear when text is copied. Keep punctuation that is essential to the meaning in the text itself."
+    ],
+    "tw": [
+      "分清引文和出處",
+      "用 `figure` 把引文和出處放在一起。在 `blockquote` 外的 `figcaption` 標出來源，姓名就不會被當成引文的一部分。停用樣式後再看一次結果。",
+      "匯入文字時，檢查原文是否已含標點。若裝飾規則會多出一個開引號，就移除該規則。產生的符號在不同環境可能有不同的朗讀結果，複製文字時也可能消失。影響語意的標點應留在文字本身。"
+    ],
+    "cn": [
+      "分清引文和出处",
+      "用 `figure` 把引文和出处放在一起。在 `blockquote` 外的 `figcaption` 标出来源，姓名就不会被当成引文的一部分。停用样式后再看一次结果。",
+      "导入文字时，检查原文是否已经含有标点。若装饰规则会多出一个前引号，就移除该规则。生成的符号在不同环境可能有不同的朗读结果，复制文字时也可能消失。影响语义的标点应留在文字本身。"
+    ],
+    "ja": [
+      "引用文と出典を分ける",
+      "`figure` で引用文と出典をまとめます。出典は `blockquote` の外の `figcaption` に置き、名前が引用文の一部に見えないようにします。スタイルを無効にして結果を確認します。",
+      "文章を取り込むときは原文に記号があるか調べます。開始引用符が重なるなら装飾の規則を外します。生成した記号は読み上げ方が一定せず、コピー時に消えることもあります。意味に欠かせない記号は本文に残します。"
+    ],
+    "ko": [
+      "인용문과 출처 분리하기",
+      "`figure`로 인용문과 출처를 묶습니다. 출처는 `blockquote` 바깥의 `figcaption`에 적어 이름이 인용문 일부로 보이지 않게 합니다. 스타일을 끈 뒤에도 확인합니다.",
+      "글을 가져올 때 원문에 문장 부호가 이미 있는지 확인합니다. 실제 여는 부호가 두 번 보인다면 장식 규칙을 없앱니다. 생성된 부호는 환경에 따라 다르게 읽히고 텍스트를 복사할 때 사라질 수도 있습니다. 의미에 꼭 필요한 부호는 글 자체에 남깁니다."
+    ],
+    "th": [
+      "แยกที่มาออกจากข้อความที่ยกมา",
+      "ใช้ `figure` จัดกลุ่มข้อความกับที่มา ใส่ที่มาใน `figcaption` นอก `blockquote` เพื่อไม่ให้ชื่อดูเหมือนส่วนหนึ่งของข้อความที่ยกมา ลองตรวจผลเมื่อปิดสไตล์ด้วย",
+      "เมื่อนำเข้าข้อความ ตรวจว่าต้นฉบับมีเครื่องหมายอยู่แล้วหรือไม่ หากกฎตกแต่งทำให้เครื่องหมายเปิดซ้ำ ให้เอากฎนั้นออก เครื่องหมายที่สร้างขึ้นอาจถูกอ่านออกเสียงต่างกันและหายไปเมื่อคัดลอกข้อความ เก็บเครื่องหมายที่จำเป็นต่อความหมายไว้ในเนื้อความโดยตรง"
+    ],
+    "source": "https://html.spec.whatwg.org/multipage/grouping-content.html#the-blockquote-element"
+  }
+]

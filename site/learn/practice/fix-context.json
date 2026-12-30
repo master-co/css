@@ -20,42 +20,42 @@
     "source": "https://drafts.csswg.org/css-cascade-5/#layer-ordering",
     "layer": true,
     "title": {
-      "en": "An earlier layer wins with important",
-      "tw": "加上 important 後反而是前面的層生效",
-      "cn": "加上 important 后反而是前面的层生效",
-      "ja": "important で先のレイヤーが優先される",
-      "ko": "important를 쓰자 앞 레이어가 이길 때",
-      "th": "ทำไมคาสเคดเลเยอร์ก่อนหน้าชนะเมื่อใช้ important"
+      "en": "Why !important reverses the layer order",
+      "tw": "為什麼加了 !important，前面的層反而生效？",
+      "cn": "为什么加了 !important，前面的层反而生效？",
+      "ja": "!important でレイヤーの優先順位が逆転する理由",
+      "ko": "!important를 쓰면 레이어 순서가 뒤집히는 이유",
+      "th": "ทำไม !important จึงกลับลำดับความสำคัญของชั้น"
     },
     "en": [
       "The layer order for important declarations runs in reverse. When both competing declarations are important, the earlier layer can win even with identical selectors.",
       "A stays crimson because the base rule beats navy in utilities. B follows the normal class color. Remove both important flags and inspect the later layer again.",
-      "Removing only one flag changes the comparison to importance first. Inspect both declarations before rearranging layers shared by the entire site."
+      "Remove just one flag and the remaining important declaration wins regardless of layer order. Inspect both declarations before rearranging layers shared by the entire site."
     ],
     "tw": [
       "重要宣告的層級順序會反轉。當兩個宣告都標為重要時，即使選擇器相同，較早的層也會勝出。",
       "A 維持深紅色，因為 base 的規則勝過 utilities 的深藍色。B 跟著一般類別變色。移除兩個重要標記再檢查後面的層。",
-      "只移除其中一個標記會改成先比重要性。調整全站共用的層級前，請檢查雙方宣告。"
+      "若只移除其中一個標記，剩下的重要宣告就會勝出，不受串接層順序影響。調整全站共用的層級前，請檢查雙方宣告。"
     ],
     "cn": [
       "重要声明的层顺序会反转。两个声明都标为重要时，即使选择器相同，较早的层也会胜出。",
       "A 保持深红色，因为 base 的规则胜过 utilities 的深蓝色。B 跟随普通类变色。移除两个重要标记再检查后面的层。",
-      "只移除一个标记会先比较重要性。调整全站共用的层顺序前，先检查双方声明。"
+      "如果只移除一个标记，剩下的重要声明就会胜出，不受层叠层顺序影响。调整全站共用的层顺序前，先检查双方声明。"
     ],
     "ja": [
       "重要宣言ではレイヤーの順序が逆になります。両方が重要宣言なら同じセレクターでも先のレイヤーが勝ちます。",
       "A は base が utilities の紺色に勝つため深紅のままです。B は通常のクラスに従います。両方の重要指定を外して後のレイヤーを調べます。",
-      "片方だけ外すと重要度が先に比較されます。サイト全体のレイヤーを並べ替える前に両方の宣言を確認します。"
+      "片方のフラグだけを外すと、レイヤーの順序にかかわらず重要宣言が勝ちます。サイト全体のレイヤーを並べ替える前に両方の宣言を確認します。"
     ],
     "ko": [
       "중요 선언에서는 레이어 순서가 뒤집힙니다. 두 선언이 모두 중요하면 선택자가 같아도 앞 레이어가 우선합니다.",
       "A는 base가 utilities의 남색보다 우선해 진홍색을 유지합니다. B는 일반 클래스 색을 따릅니다. 두 중요 표시를 모두 지우고 뒤 레이어를 확인하세요.",
-      "한쪽만 지우면 중요도가 먼저 비교됩니다. 사이트 전체 레이어를 바꾸기 전에 양쪽 선언을 확인하세요."
+      "한쪽 표시만 지우면 레이어 순서에 관계없이 남은 중요 선언이 이깁니다. 사이트 전체 레이어를 바꾸기 전에 양쪽 선언을 확인하세요."
     ],
     "th": [
       "ลำดับคาสเคดเลเยอร์ของการประกาศที่สำคัญจะกลับด้าน ถ้าทั้งสองสำคัญเหมือนกัน คาสเคดเลเยอร์ก่อนหน้าจะชนะได้แม้ใช้ซีเล็กเตอร์เดียวกัน",
       "A ยังแดงเข้มเพราะ base ชนะสีน้ำเงินเข้มใน utilities ส่วน B ตามสีคลาสปกติ ลบเครื่องหมายสำคัญทั้งคู่แล้วตรวจคาสเคดเลเยอร์หลังอีกครั้ง",
-      "หากลบเพียงข้างเดียวจะเทียบความสำคัญก่อน ตรวจการประกาศทั้งสองก่อนสลับคาสเคดเลเยอร์ของทั้งเว็บไซต์"
+      "หากลบเครื่องหมายเพียงตัวเดียว การประกาศสำคัญที่เหลือจะชนะไม่ว่าลำดับคาสเคดเลเยอร์จะเป็นอย่างไร ตรวจการประกาศทั้งสองก่อนสลับคาสเคดเลเยอร์ของทั้งเว็บไซต์"
     ]
   },
   {
@@ -125,10 +125,12 @@
     "classes": "(break-inside:avoid)",
     "values": [
       "auto",
-      "avoid"
+      "avoid",
+      "avoid-column",
+      "avoid-page"
     ],
     "html": "<main><div>A</div><section class=\"sample\"><div>B</div><div>C</div></section></main>",
-    "css": "main { columns:2; column-fill:auto; height:90px; width:216px; column-rule:1px dashed #7794b8; } div { height:40px; } section { background:#d3e6fc; color:#153451; } @media print { main { columns:auto; height:auto; } }",
+    "css": "main { columns:2; column-fill:auto; height:90px; width:216px; column-rule:1px dashed #7794b8; } div { height:40px; line-height:40px; text-align:center; } main > div { background:#d2ede5; color:#10493c; } section { background:#d3e6fc; color:#153451; } @media print { main { columns:auto; height:auto; } }",
     "related": [
       "break-before",
       "break-after",
@@ -145,32 +147,32 @@
     },
     "en": [
       "Apply break-inside to the group that must travel together. The browser can move it to the next fragment when it fits there.",
-      "Columns make the split visible on screen. Only B fits below A. Select avoid and B joins C in the next column. Print preview uses page boundaries instead.",
+      "Each column holds two rows. With `auto`, B fits below A and C starts the next column. Switch to `avoid`, then compare `avoid-column` with `avoid-page`.",
       "A group taller than a page can still split. Check print margins and forced breaks inside the group before adding more avoidance rules."
     ],
     "tw": [
       "在必須一起移動的群組設定 break-inside。下一個片段能容納時，瀏覽器便可把整組移過去。",
-      "螢幕上用分欄顯示斷點。A 下方只放得下 B。選 avoid，B 就會和 C 一起到下一欄。列印預覽則以頁面為界。",
+      "每欄放得下兩列。選 `auto` 時，B 接在 A 下方，C 移到下一欄。切換成 `avoid`，再比較 `avoid-column` 和 `avoid-page`。",
       "比整頁還高的群組仍可能被拆開。加入更多避免斷頁的規則前，先檢查列印邊界與內部的強制分頁。"
     ],
     "cn": [
       "给需要一起移动的组设置 break-inside。下一片段能容纳整组时，浏览器可以将它整体移过去。",
-      "屏幕上用分栏显示断点。A 下方只能放下 B。选 avoid 后 B 和 C 一起到下一栏。打印预览则以页面为界。",
+      "每栏能容纳两行。选 `auto` 时，B 紧跟在 A 下方，C 移到下一栏。切换到 `avoid`，再比较 `avoid-column` 和 `avoid-page`。",
       "高于整页的组仍可能被拆开。添加更多避免分页的规则前，先检查打印边距和内部的强制分页。"
     ],
     "ja": [
       "一緒に移動させたいグループに break-inside を指定します。次の断片に収まればブラウザーは全体を移動できます。",
-      "画面では段組みで確認します。A の下には B だけが入ります。avoid にすると B は C と次の段に移ります。印刷プレビューではページが境界です。",
+      "1 段に 2 行入ります。`auto` では A の下に B が入り、C が次の段に移ります。`avoid` に切り替えてから、`avoid-column` と `avoid-page` も比べてください。",
       "一ページより高いグループは分割されることがあります。指定を増やす前に余白と内部の強制改ページを調べます。"
     ],
     "ko": [
       "함께 움직일 묶음에 break-inside를 지정하세요. 다음 영역에 맞으면 브라우저가 통째로 옮길 수 있습니다.",
-      "화면에서는 다단으로 분할을 확인합니다. A 아래에는 B만 들어갑니다. avoid를 선택하면 B가 C와 함께 다음 단으로 갑니다. 인쇄 미리보기에서는 페이지가 경계입니다.",
+      "한 단에 두 행이 들어갑니다. `auto`에서는 A 아래에 B가 들어가고 C는 다음 단에서 시작합니다. `avoid`로 바꾼 다음 `avoid-column`과 `avoid-page`도 비교해 보세요.",
       "한 페이지보다 큰 묶음은 나뉠 수 있습니다. 규칙을 더하기 전에 인쇄 여백과 내부의 강제 페이지 나누기를 확인하세요."
     ],
     "th": [
       "ตั้ง break-inside บนกลุ่มที่ควรย้ายไปด้วยกัน เบราว์เซอร์จะย้ายทั้งกลุ่มได้เมื่อพื้นที่ถัดไปรองรับ",
-      "ใช้คอลัมน์ให้เห็นการแบ่งบนจอ ใต้ A ใส่ได้แค่ B เลือก avoid แล้ว B จะย้ายไปอยู่กับ C ในคอลัมน์ถัดไป ส่วนตัวอย่างก่อนพิมพ์จะใช้ขอบเขตหน้า",
+      "แต่ละคอลัมน์มีที่พอสองแถว เมื่อเลือก `auto` แถว B จะต่อท้าย A ส่วน C จะขึ้นคอลัมน์ใหม่ ลองเปลี่ยนเป็น `avoid` แล้วเทียบ `avoid-column` กับ `avoid-page`",
       "กลุ่มที่สูงกว่าหน้าอาจยังถูกแบ่ง ตรวจระยะขอบพิมพ์และการบังคับขึ้นหน้าใหม่ภายในกลุ่มก่อนเพิ่มกฎป้องกันการแบ่ง"
     ]
   }

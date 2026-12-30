@@ -1,0 +1,218 @@
+[
+  {
+    "id": "natural-ratio",
+    "en": [
+      "Check a circle against the frame",
+      "A circular head makes the distortion easy to spot. The source is 72px wide and 120px tall, a ratio of 3 to 5. The frame is 116px on each side. With `fill`, the browser scales horizontal distances by 116 divided by 72 and vertical distances by 116 divided by 120. The head gets wider while losing a little height.",
+      "With `contain`, both directions use the smaller scale. The picture is 69.6px wide and 116px tall. Centering leaves about 23px of tan on each side. The frame has the same size in both states, so a box measurement alone cannot reveal the problem."
+    ],
+    "tw": [
+      "用圓形對照外框",
+      "圓形的頭部讓變形一目了然。原圖寬 72px、高 120px，比例為 3 比 5。外框邊長為 116px。使用 `fill` 時，瀏覽器將水平方向的距離乘以 116 除以 72 的結果，垂直方向則乘以 116 除以 120 的結果。頭部變寬，高度卻略微縮小。",
+      "使用 `contain` 時，兩個方向都採用較小的倍數。圖片寬 69.6px、高 116px，置中後左右各露出約 23px 的淺褐色底面。兩種狀態的外框一樣大，只量盒子尺寸無法看出問題。"
+    ],
+    "cn": [
+      "用圆形对照外框",
+      "圆形的头部让变形一目了然。原图宽 72px、高 120px，比例为 3 比 5。外框边长是 116px。使用 `fill` 时，浏览器将水平方向的距离乘以 116 除以 72 的结果，垂直方向则乘以 116 除以 120 的结果。头部变宽，高度却略微缩小。",
+      "使用 `contain` 时，两个方向都采用较小的倍数。图片宽 69.6px、高 116px，居中后左右各露出约 23px 的浅褐色底面。两种状态的外框一样大，只量盒子的尺寸无法看出问题。"
+    ],
+    "ja": [
+      "円と枠の比率を見比べる",
+      "頭が円形なので歪みがよく分かります。元の画像は幅 72px、高さ 120px で比率は 3 対 5 です。枠は一辺 116px です。`fill` では横方向を 116 ÷ 72 倍、縦方向を 116 ÷ 120 倍にします。頭は横に広がり、高さはわずかに縮みます。",
+      "`contain` では両方向に小さいほうの倍率を使います。画像は幅 69.6px、高さ 116px になり、中央に置くと左右に約 23px ずつ薄茶色が見えます。どちらも枠のサイズは同じなので、ボックスを測るだけでは問題が分かりません。"
+    ],
+    "ko": [
+      "원과 프레임 비교하기",
+      "둥근 머리 덕분에 왜곡을 알아보기 쉽습니다. 원본은 너비 72px, 높이 120px로 비율이 3 대 5입니다. 프레임은 한 변이 116px입니다. `fill`에서는 브라우저가 가로 거리에 116을 72로 나눈 값을 곱하고 세로 거리에는 116을 120으로 나눈 값을 곱합니다. 머리는 넓어지고 높이는 조금 줄어듭니다.",
+      "`contain`에서는 두 방향 모두 더 작은 배율을 씁니다. 사진은 너비 69.6px, 높이 116px이 됩니다. 가운데에 놓으면 양쪽에 약 23px씩 황갈색 바탕이 보입니다. 두 상태의 프레임 크기가 같아서 상자만 재면 문제를 알 수 없습니다."
+    ],
+    "th": [
+      "เทียบวงกลมกับกรอบ",
+      "ศีรษะทรงกลมช่วยให้เห็นความผิดเพี้ยนได้ง่าย ภาพต้นฉบับกว้าง 72px สูง 120px มีสัดส่วน 3 ต่อ 5 กรอบมีด้านละ 116px เมื่อใช้ `fill` เบราว์เซอร์คูณระยะแนวนอนด้วยผลหารของ 116 กับ 72 และคูณระยะแนวตั้งด้วยผลหารของ 116 กับ 120 ศีรษะจึงกว้างขึ้นแต่เตี้ยลงเล็กน้อย",
+      "`contain` ใช้สเกลที่เล็กกว่ากับทั้งสองทิศ ภาพจะกว้าง 69.6px สูง 116px เมื่อจัดกึ่งกลางจะเห็นพื้นสีน้ำตาลอ่อนข้างละประมาณ 23px กรอบทั้งสองสถานะมีขนาดเท่ากัน การวัดเฉพาะกล่องจึงไม่พบปัญหา"
+    ]
+  },
+  {
+    "id": "inspect-source",
+    "en": [
+      "Locate the first distorted version",
+      "Open the actual resource used by the loaded image. When a responsive picture offers several files, `currentSrc` identifies the selected one. A server-side thumbnail may already contain a stretched face or empty bands. A different fit in CSS cannot recover information missing from that file.",
+      "Compare `naturalWidth` and `naturalHeight` on the loaded image with the content dimensions in the browser’s box model. The natural dimensions use density-corrected CSS pixels. Leave padding and borders out of the comparison. If the ratios differ, inspect the computed fit on the image itself. A declaration on its parent does not pass down."
+    ],
+    "tw": [
+      "找出最早變形的版本",
+      "開啟圖片實際載入的資源。響應式圖片若有多個檔案可選，`currentSrc` 能指出選中的是哪一個。伺服器產生的縮圖可能早已把臉拉寬，或加上空白色帶。調整 CSS 的縮放方式無法還原檔案已遺失的資訊。",
+      "將圖片載入後的 `naturalWidth`、`naturalHeight` 與瀏覽器盒模型裡的內容尺寸比較。自然尺寸以校正像素密度後的 CSS 像素表示。比較時排除內距與邊框。若比例不同，檢查圖片本身的縮放方式計算值。父元素的宣告不會繼承下來。"
+    ],
+    "cn": [
+      "找出最早变形的版本",
+      "打开图片实际加载的资源。响应式图片如果有多个文件可选，`currentSrc` 可以指出选中的是哪一个。服务器生成的缩略图可能早已把脸拉宽，或者加上空白色带。调整 CSS 的缩放方式无法恢复文件已丢失的信息。",
+      "将图片加载后的 `naturalWidth`、`naturalHeight` 与浏览器盒模型中的内容尺寸比较。自然尺寸用校正像素密度后的 CSS 像素表示。比较时排除内边距和边框。如果比例不同，检查图片本身的缩放方式计算值。父元素的声明不会继承下来。"
+    ],
+    "ja": [
+      "どこで歪んだかを特定する",
+      "読み込まれた画像の実際のファイルを開きます。レスポンシブ画像の候補が複数ある場合は `currentSrc` で選択済みのファイルが分かります。サーバー側のサムネイルですでに顔が伸びたり余白が入ったりすることがあります。そのファイルで失われた情報は CSS の調整では戻りません。",
+      "読み込み後の `naturalWidth` と `naturalHeight` を、ブラウザーのボックスモデルにある内容の寸法と比べます。自然な寸法は密度補正済みの CSS ピクセルです。パディングと枠線を除いて比べます。比率が違えば画像自身のフィット方法の計算値を調べます。親の宣言は継承されません。"
+    ],
+    "ko": [
+      "처음 왜곡된 버전 찾기",
+      "로드된 이미지가 실제로 쓰는 파일을 엽니다. 반응형 이미지 후보가 여럿이면 `currentSrc`에서 선택된 파일을 확인합니다. 서버에서 만든 썸네일에 이미 늘어난 얼굴이나 빈 띠가 있을 수 있습니다. 파일에서 사라진 정보는 CSS 맞춤 방식을 바꿔도 복구되지 않습니다.",
+      "로드된 이미지의 `naturalWidth`와 `naturalHeight`를 브라우저 상자 모델의 콘텐츠 크기와 비교합니다. 고유 크기의 단위는 밀도를 보정한 CSS 픽셀입니다. 패딩과 테두리는 제외합니다. 비율이 다르면 이미지 자체에서 맞춤 방식의 계산값을 확인합니다. 부모에 선언한 값은 상속되지 않습니다."
+    ],
+    "th": [
+      "หาว่าภาพเริ่มผิดสัดส่วนที่ขั้นตอนไหน",
+      "เปิดไฟล์จริงที่โหลดมาแสดง เมื่อภาพแบบตอบสนองมีไฟล์ให้เลือกหลายไฟล์ `currentSrc` บอกว่าเลือกไฟล์ใด ภาพย่อที่สร้างจากเซิร์ฟเวอร์อาจมีใบหน้าที่ยืดหรือแถบว่างอยู่แล้ว การเปลี่ยนวิธีปรับภาพใน CSS กู้ข้อมูลที่หายจากไฟล์นั้นไม่ได้",
+      "เทียบ `naturalWidth` และ `naturalHeight` ของภาพที่โหลดแล้วกับขนาดเนื้อหาในแบบจำลองกล่องของเบราว์เซอร์ ขนาดธรรมชาติใช้พิกเซล CSS ที่ปรับตามความหนาแน่นแล้ว ไม่รวมแพดดิงและเส้นขอบในการเปรียบเทียบ หากสัดส่วนต่างกันให้ตรวจค่าวิธีปรับภาพที่คำนวณบนภาพเอง การประกาศบนองค์ประกอบแม่ไม่ถ่ายทอดลงมา"
+    ],
+    "source": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/naturalWidth"
+  },
+  {
+    "id": "thumbnail-policy",
+    "keys": [
+      "contain",
+      "cover",
+      "scale-down"
+    ],
+    "en": [
+      "Decide which part can change",
+      "Keep all four edges of a document, logo or product. Choose a deliberate background for uncovered strips, especially if the files include transparency.",
+      "Fill a grid with equally sized tiles. Let the longer dimension extend beyond the frame, then check that the important subject survives the crop.",
+      "Fit large images and avoid enlarging small ones beyond their natural size. A 48px square icon stays 48px inside a 116px square, leaving 34px of space on each side."
+    ],
+    "tw": [
+      "決定哪個部分可以改變",
+      "保留文件、標誌或商品的四條邊。為露出的空白區域選好背景，尤其是檔案含有透明區域時。",
+      "用等大的縮圖填滿網格。讓較長的一邊超出外框，再確認裁切後主體仍在畫面內。",
+      "讓大圖縮小到放得下，小圖則不超過自然尺寸。邊長 48px 的方形圖示放進邊長 116px 的外框後仍是 48px，每邊留下 34px。"
+    ],
+    "cn": [
+      "决定哪个部分可以改变",
+      "保留文档、标志或商品的四条边。为露出的空白区域选好背景，尤其是文件包含透明区域时。",
+      "用等大的缩略图填满网格。让较长的一边超出外框，再确认裁剪后主体仍在画面内。",
+      "让大图缩小到放得下，小图则不超过自然尺寸。边长 48px 的方形图标放进边长 116px 的外框后仍是 48px，每边留下 34px。"
+    ],
+    "ja": [
+      "何を変えられるか決める",
+      "書類、ロゴ、商品の四辺をすべて残します。特に透明部分のあるファイルでは、空いた帯に見せる背景を選んでおきます。",
+      "同じサイズのタイルでグリッドを埋めます。長いほうを枠からはみ出させ、切り取り後も大切な被写体が見えるか確認します。",
+      "大きな画像を収め、小さな画像は自然なサイズ以上に拡大しません。一辺 48px のアイコンは一辺 116px の枠内でも 48px のままで、各辺に 34px の空きが残ります。"
+    ],
+    "ko": [
+      "바꿔도 되는 부분 결정하기",
+      "문서, 로고, 상품의 네 변을 다 남깁니다. 특히 파일에 투명한 부분이 있다면 빈 띠에 보일 배경을 미리 고릅니다.",
+      "같은 크기의 타일로 그리드를 채웁니다. 더 긴 쪽을 프레임 밖으로 내보내고 잘린 뒤에도 중요한 피사체가 남는지 확인합니다.",
+      "큰 사진은 맞춰 줄이고 작은 사진은 고유 크기 이상으로 키우지 않습니다. 한 변이 48px인 아이콘은 116px 정사각형 안에서도 48px을 유지해 각 변에 34px이 남습니다."
+    ],
+    "th": [
+      "เลือกส่วนที่ยอมให้เปลี่ยนได้",
+      "เก็บครบสี่ด้านของเอกสาร โลโก้ หรือสินค้า เลือกพื้นหลังสำหรับแถบที่เหลือไว้โดยเฉพาะเมื่อไฟล์มีส่วนโปร่งใส",
+      "เติมกริดด้วยภาพย่อขนาดเท่ากัน ปล่อยให้ด้านที่ยาวกว่ายื่นพ้นกรอบ แล้วตรวจว่าจุดสำคัญยังอยู่หลังครอบตัด",
+      "ย่อภาพใหญ่ให้พอดีและไม่ขยายภาพเล็กเกินขนาดธรรมชาติ ไอคอนสี่เหลี่ยมด้านละ 48px ยังมีขนาด 48px ในกรอบด้านละ 116px เหลือที่ด้านละ 34px"
+    ],
+    "source": "https://www.w3.org/TR/css-images-3/#the-object-fit"
+  },
+  {
+    "id": "headroom",
+    "en": [
+      "Move the crop away from the face",
+      "Covering the square with this portrait scales the width to 116px. The height becomes about 193px. That leaves roughly 77px outside the visible area. Centering cuts about 39px off the top. That corresponds to 24px in the source. The circle starts just 20px from the top, so the crop cuts into the head. Top alignment keeps the circle intact but hides the shoulders.",
+      "Use `object-cover object-top` on the image for that crop in Master CSS. To preserve a little room for the shoulders as well, try a vertical position of `20%`. This takes about 15px off the top, one fifth of the excess height. An image with a different composition needs its own check."
+    ],
+    "tw": [
+      "把裁切範圍移開臉部",
+      "用這張人像填滿正方形時，寬度會縮放到 116px，高度則約為 193px，約有 77px 超出可見區域。置中時上方切掉約 39px，換算成原圖是 24px。原圖的頭頂離上緣只有 20px，圓形頂端因此被裁掉一部分。靠上對齊能保留完整的圓形，但看不到肩膀。",
+      "在 Master CSS 中，將 `object-cover object-top` 用在圖片上就能得到這樣的裁切。若也想為肩膀留點空間，可試試將垂直位置設為 `20%`。這樣上方會切掉約 15px，也就是超出高度的五分之一。換了不同構圖的圖片要再檢查。"
+    ],
+    "cn": [
+      "把裁剪范围移开脸部",
+      "用这张人像填满正方形时，宽度会缩放到 116px，高度则约为 193px，约有 77px 超出可见区域。居中时上方会裁掉约 39px，相当于原图中的 24px。原图头顶距上边缘只有 20px，圆形顶部因此被裁掉一部分。靠上对齐能保留完整的圆形，但看不到肩膀。",
+      "在 Master CSS 中，将 `object-cover object-top` 用在图片上就能得到这样的裁剪。如果也想为肩膀留点空间，可以试试将垂直位置设为 `20%`。这样上方会裁掉约 15px，也就是超出高度的五分之一。换了不同构图的图片要重新检查。"
+    ],
+    "ja": [
+      "顔を避けて切り取る",
+      "この人物写真で正方形を埋めると幅が 116px、高さが約 193px になり、約 77px が表示範囲をはみ出します。中央に置くと上から約 39px が切れます。元の画像の 24px 分です。元の画像の上端から頭までの距離は 20px しかないので、円の上が欠けます。上端にそろえると円全体が見えますが、肩は隠れます。",
+      "Master CSS では画像に `object-cover object-top` を指定するとこの切り取りになります。肩も少し残すには縦の位置を `20%` にしてみましょう。はみ出す高さの五分の一、約 15px が上から切れます。構図が違う画像は個別に確認します。"
+    ],
+    "ko": [
+      "얼굴을 피해 잘라내기",
+      "이 인물 사진으로 정사각형을 채우면 너비는 116px, 높이는 약 193px로 바뀝니다. 보이는 영역을 약 77px 벗어납니다. 가운데에 두면 위에서 약 39px이 잘립니다. 원본의 24px에 해당합니다. 원본에서 머리 꼭대기는 위쪽 가장자리에서 20px밖에 떨어져 있지 않으므로 원 윗부분이 잘립니다. 위에 맞추면 원 전체가 보이지만 어깨가 가려집니다.",
+      "Master CSS에서는 이미지에 `object-cover object-top`을 적용해 이렇게 자릅니다. 어깨도 조금 남기려면 세로 위치를 `20%`로 지정해 보세요. 넘치는 높이의 5분의 1인 약 15px이 위에서 잘립니다. 구도가 다른 사진은 따로 확인해야 합니다."
+    ],
+    "th": [
+      "เลื่อนแนวตัดให้พ้นใบหน้า",
+      "เมื่อใช้ภาพบุคคลนี้ปูเต็มสี่เหลี่ยม ความกว้างจะเป็น 116px ความสูงประมาณ 193px จึงเกินพื้นที่ที่เห็นราว 77px เมื่อจัดกึ่งกลาง ด้านบนจะถูกตัดออกราว 39px เท่ากับ 24px ในภาพต้นฉบับ ส่วนบนสุดของศีรษะในต้นฉบับอยู่ห่างจากขอบบนเพียง 20px วงกลมส่วนบนจึงถูกตัดออกไปบางส่วน หากจัดชิดบนจะเห็นวงกลมทั้งวงแต่ไม่เห็นไหล่",
+      "ใน Master CSS ใช้ `object-cover object-top` ที่ตัวภาพเพื่อตัดแบบนี้ ถ้าอยากเหลือที่สำหรับไหล่ด้วย ลองตั้งตำแหน่งแนวตั้งเป็น `20%` จะตัดด้านบนราว 15px หรือหนึ่งในห้าของความสูงส่วนเกิน ภาพที่จัดองค์ประกอบต่างกันต้องตรวจแยก"
+    ],
+    "css": ".staff-photo {\n  display: block;\n  width: 116px;\n  height: 116px;\n  object-fit: cover;\n  object-position: center 20%;\n}",
+    "classes": "object-cover object-top",
+    "source": "https://www.w3.org/TR/css-images-3/#the-object-position"
+  },
+  {
+    "id": "variable-height",
+    "en": [
+      "Let the frame follow the photograph",
+      "A staff directory benefits from a regular grid, but an article illustration may have room to grow vertically. Set only the width and let the height follow the original proportions. At a width of 180px this portrait needs 300px of height. In Master CSS, `w-full h-auto` can follow a 180px parent.",
+      "Inspect the image after it loads. A forced square `aspect-ratio`, a maximum height or stretching in a grid may change the result. Keep the image’s real width and height attributes in the markup so the browser can reserve space before fetching it."
+    ],
+    "tw": [
+      "讓外框配合相片高度",
+      "員工名錄適合規則的網格，文章插圖則可能有空間往下延伸。只設定寬度，讓高度依原始比例決定。這張人像若寬 180px，就需要 300px 高。在 Master CSS 中，`w-full h-auto` 可以配合寬 180px 的父元素。",
+      "等圖片載入後再檢查。強制設為正方形的 `aspect-ratio`、高度上限或網格中的拉伸都可能改變結果。在標記中保留圖片實際寬高的屬性，讓瀏覽器能在讀取前預留空間。"
+    ],
+    "cn": [
+      "让外框适应照片高度",
+      "员工名录适合规则的网格，文章插图则可能有空间向下延伸。只设置宽度，让高度按原始比例决定。这张人像如果宽 180px，就需要 300px 高。在 Master CSS 中，`w-full h-auto` 可以适应宽 180px 的父元素。",
+      "等图片加载后再检查。强制设为正方形的 `aspect-ratio`、高度上限或网格中的拉伸都可能改变结果。在标记中保留图片实际宽高的属性，让浏览器能在读取前预留空间。"
+    ],
+    "ja": [
+      "写真に合わせて枠の高さを変える",
+      "社員一覧には規則的なグリッドが便利ですが、記事の挿絵なら縦に伸ばせる場合があります。幅だけを決め、高さは元の縦横比に任せます。この写真は幅 180px なら高さ 300px が必要です。Master CSS では `w-full h-auto` で幅 180px の親に合わせられます。",
+      "画像の読み込み後に確認します。正方形に固定する `aspect-ratio`、高さの上限、グリッド内の引き伸ばしで結果が変わる場合があります。読み込み前に場所を確保できるよう、画像の実際の幅と高さを表す属性をマークアップに残します。"
+    ],
+    "ko": [
+      "사진에 맞춰 프레임 높이 바꾸기",
+      "직원 목록은 규칙적인 그리드가 편하지만 본문 삽화에는 아래로 늘어날 공간이 있을 수 있습니다. 너비만 정하고 높이는 원본 비율을 따르게 합니다. 이 사진의 너비가 180px라면 높이는 300px이 필요합니다. Master CSS에서는 `w-full h-auto`로 너비가 180px인 부모에 맞출 수 있습니다.",
+      "이미지가 로드된 후 확인합니다. 정사각형으로 고정한 `aspect-ratio`, 최대 높이, 그리드의 늘이기가 결과에 영향을 줄 수 있습니다. 브라우저가 로드 전에 공간을 확보하도록 마크업에 실제 너비와 높이 속성을 남깁니다."
+    ],
+    "th": [
+      "ให้ความสูงกรอบตามภาพถ่าย",
+      "รายชื่อพนักงานเหมาะกับกริดสม่ำเสมอ แต่ภาพประกอบบทความอาจมีที่ให้ยืดลง กำหนดเฉพาะความกว้างแล้วให้ความสูงตามสัดส่วนเดิม ภาพนี้เมื่อกว้าง 180px จะต้องสูง 300px ใน Master CSS ใช้ `w-full h-auto` เพื่อปรับตามองค์ประกอบแม่กว้าง 180px ได้",
+      "ตรวจหลังโหลดภาพแล้ว การบังคับเป็นสี่เหลี่ยมจัตุรัสด้วย `aspect-ratio` การจำกัดความสูง หรือการยืดในกริดอาจเปลี่ยนผลลัพธ์ เก็บแอตทริบิวต์ความกว้างและความสูงจริงของภาพไว้ในมาร์กอัปเพื่อให้เบราว์เซอร์กันที่ก่อนโหลดได้"
+    ],
+    "css": ".profile-article img {\n  display: block;\n  width: 100%;\n  height: auto;\n}",
+    "classes": "w-full h-auto"
+  },
+  {
+    "id": "crop-review",
+    "en": [
+      "Test more than a centered face",
+      "Compare a landscape group shot, a tightly framed portrait and a small logo in the same slot. Check the eyes, hands, captions and logo edges. A single position may work for the portrait while cutting people out of the group.",
+      "If no crop keeps the important details across all breakpoints, provide a separately composed source for the narrow layout with `picture`. Keep the alternative text appropriate for every variant and repeat the check after the browser selects the new file."
+    ],
+    "tw": [
+      "測試不同於置中人像的構圖",
+      "在同一個位置依序放入橫式團照、近距離人像與小型標誌。檢查眼睛、手、圖說與標誌邊緣。某個位置可能適合人像，卻把團照裡的人裁掉。",
+      "如果沒有任何裁切方式能在各個斷點保留重要細節，就用 `picture` 為窄版提供另外構圖的圖片。替代文字要適用於每個版本，瀏覽器選好新檔案後再檢查一次。"
+    ],
+    "cn": [
+      "测试不同于居中人像的构图",
+      "在同一个位置依次放入横向合照、近距离人像和小型标志。检查眼睛、手、图注和标志边缘。某个位置可能适合人像，却把合照里的人裁掉。",
+      "如果没有任何裁剪方式能在各个断点保留重要细节，就用 `picture` 为窄版提供另外构图的图片。替代文字要适用于每个版本，浏览器选好新文件后再检查一次。"
+    ],
+    "ja": [
+      "中央の顔以外も試す",
+      "同じ枠に横長の集合写真、顔のアップ、小さなロゴを順に置きます。目、手、説明文、ロゴの縁を確認します。顔に合った位置でも集合写真では人が切れる場合があります。",
+      "全ブレークポイントで重要な部分を残す切り取りが難しければ、`picture` で狭いレイアウト用に構図を変えた画像を用意します。代替テキストはどの画像にも合うものにして、ブラウザーが新しいファイルを選んでから再確認します。"
+    ],
+    "ko": [
+      "중앙에 놓인 얼굴 외의 구도 시험하기",
+      "같은 자리에 가로 단체 사진, 얼굴을 가까이 찍은 사진, 작은 로고를 넣어 비교합니다. 눈과 손, 설명 문구, 로고 가장자리를 살펴봅니다. 한 사람에게 맞는 위치에서 단체 사진의 인물이 잘릴 수 있습니다.",
+      "모든 중단점에서 중요한 부분을 남기는 구도가 없다면 `picture`로 좁은 레이아웃에 맞게 별도로 구성한 이미지를 제공합니다. 모든 버전에 적합한 대체 텍스트를 두고 브라우저가 새 파일을 고른 후 다시 확인합니다."
+    ],
+    "th": [
+      "ทดสอบภาพอื่นนอกจากใบหน้าที่อยู่กลางภาพ",
+      "ลองภาพหมู่แนวนอน ภาพบุคคลระยะใกล้ และโลโก้เล็กในช่องเดียวกัน ตรวจตา มือ คำบรรยาย และขอบโลโก้ ตำแหน่งที่เหมาะกับภาพบุคคลอาจตัดคนออกจากภาพหมู่",
+      "ถ้าไม่มีแนวตัดที่รักษารายละเอียดสำคัญได้ทุกเบรกพอยต์ ให้ใช้ `picture` เพื่อเตรียมภาพที่จัดองค์ประกอบแยกสำหรับพื้นที่แคบ ใช้ข้อความทดแทนที่เหมาะกับทุกแบบและตรวจอีกครั้งหลังเบราว์เซอร์เลือกไฟล์ใหม่"
+    ]
+  }
+]

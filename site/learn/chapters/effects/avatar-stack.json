@@ -1,0 +1,105 @@
+[
+  {
+    "id": "group-width",
+    "en": [
+      "Work out how many people fit",
+      "The preview sets `box-sizing: content-box` on each avatar. Each avatar has `46px` of content width plus two `2px` borders. Count `50px` for the first one. Every additional avatar contributes just `38px` once `mxs(-12)` pulls it toward the preceding item. When the row has room for full-size avatars, the overlap reduces their combined width from `200px` to `164px`.",
+      "On a toolbar with `130px` free, three circles take `126px`. Show two people and reserve the third circle for a count. Subtract the number of visible people from the total, even when someone leaves the group."
+    ],
+    "tw": [
+      "算出能放幾個人",
+      "預覽中每個頭像都設定 `box-sizing: content-box`，內容寬 `46px`，兩側邊框各 `2px`。第一個占 `50px`。後續每個用 `mxs(-12)` 往前一個靠攏後，只會多占 `38px`。空間夠放完整尺寸時，四個圓合計寬度從 `200px` 變成 `164px`。",
+      "工具列若只剩 `130px`，三個圓會占 `126px`。可顯示兩個人，把第三個圓留給人數。用總人數減掉已顯示的人數，群組有人離開時也要重算。"
+    ],
+    "cn": [
+      "算出能放几个人",
+      "预览中每个头像都设置了 `box-sizing: content-box`，内容宽 `46px`，两侧边框各 `2px`。第一个占 `50px`。后续每个用 `mxs(-12)` 往前一个靠拢后，只会多占 `38px`。空间够放完整尺寸时，四个圆合计宽度从 `200px` 变成 `164px`。",
+      "工具栏若只剩 `130px`，三个圆会占 `126px`。可以显示两个人，把第三个圆留给人数。用总人数减去已显示的人数，群组有人离开时也要重新计算。"
+    ],
+    "ja": [
+      "表示できる人数を計算する",
+      "プレビューの各アバターに `box-sizing: content-box` を指定します。内容の幅が `46px`、両側の境界線が `2px` ずつです。最初の 1 個は `50px` を占めます。以降は `mxs(-12)` で直前の項目に引き寄せるため、1 個につき `38px` ずつ増えます。本来のサイズを保てるとき、4 個の円の幅は `200px` から `164px` になります。",
+      "ツールバーの空きが `130px` なら 3 個で `126px` です。2 人を表示し、3 個目に残りの人数を入れられます。全員から表示中の人数を引き、誰かが抜けたときも計算し直します。"
+    ],
+    "ko": [
+      "몇 명까지 들어갈지 계산하기",
+      "미리보기의 각 아바타에 `box-sizing: content-box`를 지정합니다. 콘텐츠 너비는 `46px`이고 양쪽 테두리는 각각 `2px`입니다. 첫 번째는 `50px`을 차지합니다. 이후에는 `mxs(-12)`로 앞 항목 쪽으로 당겨 하나당 `38px`만 늘어납니다. 원래 크기를 유지할 수 있는 공간에서 원 네 개의 전체 너비는 `200px`에서 `164px`로 줄어듭니다.",
+      "도구 모음에 `130px`이 남으면 원 세 개가 `126px`을 차지합니다. 두 명을 표시하고 세 번째 원에 남은 인원수를 넣으세요. 전체에서 보이는 인원수를 빼고 누가 그룹을 떠나도 다시 계산합니다."
+    ],
+    "th": [
+      "คำนวณว่าจะแสดงได้กี่คน",
+      "ตัวอย่างกำหนด `box-sizing: content-box` ให้แต่ละรูป เนื้อหาจึงกว้าง `46px` และเส้นขอบด้านละ `2px` รูปแรกใช้พื้นที่ `50px` รูปถัด ๆ ไปใช้ `mxs(-12)` ดึงเข้าหารูปก่อนหน้า แต่ละรูปจึงเพิ่มความกว้างเพียง `38px` เมื่อมีที่พอให้รูปคงขนาดเดิม วงกลมสี่วงจะใช้พื้นที่จากเดิม `200px` เหลือ `164px`",
+      "ถ้าแถบเครื่องมือเหลือที่ `130px` วงกลมสามวงจะใช้ `126px` แสดงสองคนแล้วเก็บวงที่สามไว้บอกจำนวนที่เหลือ คำนวณจากจำนวนทั้งหมดลบจำนวนคนที่แสดง และคำนวณใหม่เมื่อมีคนออกจากกลุ่ม"
+    ]
+  },
+  {
+    "id": "focus-layer",
+    "en": [
+      "Bring the current face forward",
+      "These links are flex items. Without an explicit stack level or reordering, a later link paints over its earlier neighbor. In the shared area that can change which profile receives a click. Raising the focused item makes its entire outline visible. Keep the source order predictable so keyboard navigation follows the row.",
+      "Use `border-box` here to make the stated size include the separating ring. Disable shrinking to preserve the circle when space runs out. The inline-start margin also works when the group uses right-to-left text."
+    ],
+    "tw": [
+      "讓取得焦點的頭像移到最上層",
+      "這些連結都是 flex 項目。沒指定堆疊層級也沒重新排序時，後面的連結會蓋住前一個。重疊區域的點擊可能因此落在不同的個人檔案。提高取得焦點項目的層級，就能看清完整外框。保持直覺的原始碼順序，讓鍵盤巡覽沿著這一列前進。",
+      "這裡用 `border-box` 將分隔圓環算進指定尺寸。停用縮小，空間不足時才不會讓圓形變形。群組採用由右至左的文字方向時，行內起點邊距也能運作。"
+    ],
+    "cn": [
+      "让获得焦点的头像移到最上层",
+      "这些链接都是 flex 项。没指定堆叠层级也没重新排序时，后面的链接会盖住前一个。重叠区域的点击可能因此落在不同的个人资料上。提高获得焦点项目的层级，就能看清完整轮廓。保持直观的源代码顺序，让键盘导航沿着这一行前进。",
+      "这里用 `border-box` 将分隔圆环算进指定尺寸。禁用收缩，空间不足时才不会让圆形变形。群组采用从右到左的文本方向时，行内起点外边距也能生效。"
+    ],
+    "ja": [
+      "フォーカス中の顔を手前に出す",
+      "リンクはフレックスアイテムです。重ね順の指定や並べ替えがなければ、後のリンクが直前のリンクの上に描かれます。重なった場所ではクリックされるプロフィールも変わります。フォーカス中の項目を手前に出すと枠全体が見えます。キーボード操作で並びに沿って移動できるようソース順を整えます。",
+      "ここでは `border-box` で区切りの輪も指定サイズに含めます。縮小を無効にすると場所が足りない場合も円形を保てます。インライン始端のマージンは右から左に並べる場合にも使えます。"
+    ],
+    "ko": [
+      "포커스를 받은 얼굴을 앞으로 가져오기",
+      "이 링크들은 플렉스 항목입니다. 쌓임 단계나 순서를 따로 지정하지 않으면 뒤의 링크가 앞의 링크 위에 그려집니다. 겹치는 위치에서는 클릭되는 프로필도 달라집니다. 포커스를 받은 항목을 올리면 윤곽선 전체가 보입니다. 키보드 탐색이 행을 따라가도록 소스 순서를 자연스럽게 유지합니다.",
+      "여기서는 `border-box`를 써서 구분용 테두리까지 지정한 크기에 포함합니다. 축소를 끄면 공간이 부족해도 원형을 유지할 수 있습니다. 인라인 시작 마진은 오른쪽에서 왼쪽으로 쓰는 그룹에도 맞게 적용됩니다."
+    ],
+    "th": [
+      "ยกรูปที่มีโฟกัสขึ้นมาด้านหน้า",
+      "ลิงก์เหล่านี้เป็นรายการเฟล็กซ์ ถ้าไม่ได้กำหนดชั้นหรือสลับลำดับ ลิงก์ที่มาทีหลังจะวาดทับลิงก์ก่อนหน้า ในพื้นที่ที่ซ้อนกันอาจทำให้คลิกไปคนละโปรไฟล์ ยกรายการที่มีโฟกัสขึ้นเพื่อให้เห็นเส้นโฟกัสครบ จัดลำดับในซอร์สให้คาดเดาได้เพื่อให้แป้นพิมพ์เคลื่อนไปตามแถว",
+      "ตัวอย่างนี้ใช้ `border-box` เพื่อนับวงแหวนแบ่งรูปในขนาดที่กำหนด ปิดการหดตัวเพื่อรักษาทรงกลมเมื่อพื้นที่ไม่พอ มาร์จินด้านต้นตามแนวข้อความยังใช้ได้กับกลุ่มที่เขียนจากขวาไปซ้าย"
+    ],
+    "css": ".people {\n  display: flex;\n  isolation: isolate;\n}\n.people a {\n  display: grid;\n  place-items: center;\n  flex: none;\n  box-sizing: border-box;\n  width: 3em;\n  height: 3em;\n  border: 2px solid Canvas;\n  border-radius: 50%;\n  background: #d7eaff;\n  color: #173e67;\n}\n.people a + a {\n  margin-inline-start: -.5em;\n}\n.people a:focus {\n  z-index: 1;\n  outline: 3px solid LinkText;\n  outline-offset: 1px;\n}",
+    "html": "<nav class=\"people\" lang=\"en\" aria-label=\"Reviewers\">\n  <a href=\"/people/al\" aria-label=\"AL, Ada Li\">AL</a>\n  <a href=\"/people/bk\" aria-label=\"BK, Ben Kao\">BK</a>\n  <a href=\"/people/cj\" aria-label=\"CJ, Cam Jin\">CJ</a>\n</nav>",
+    "source": "https://drafts.csswg.org/css-flexbox-1/#painting"
+  },
+  {
+    "id": "hit-test",
+    "en": [
+      "Test the overlap before adding members",
+      "Move the pointer along a seam while watching which link the browser identifies. Test both before and after moving focus there. A large diameter can conceal a narrow active area. Reduce the overlap or use separate controls when a neighboring link intercepts taps intended for the initials.",
+      "When a list item wraps each link, raise the list item with `:focus-within`. If the list needs another line, switch to a normal gap. A negative margin on every later item also pulls back the first item of each wrapped line."
+    ],
+    "tw": [
+      "增加成員前先測重疊區",
+      "沿著接縫移動指標，觀察瀏覽器辨識到哪個連結。移入焦點前後都要測。直徑很大，實際可操作的區域卻可能很窄。若想點姓名縮寫卻常按到旁邊的連結，就減少重疊或分開排列控制項。",
+      "若每個連結外還有清單項目，用 `:focus-within` 提高該項目的層級。若清單需要換行，改用一般間距。所有後續項目都設負邊距時，換行後每列第一個項目也會往回拉。"
+    ],
+    "cn": [
+      "增加成员前先测试重叠区",
+      "沿着接缝移动指针，观察浏览器识别到哪个链接。移入焦点前后都要测试。直径很大，实际可操作的区域却可能很窄。若想点击姓名缩写却常按到旁边的链接，就减少重叠或分开排列控件。",
+      "若每个链接外还有列表项，用 `:focus-within` 提高该项的层级。若列表需要换行，改用普通间距。所有后续项都设负外边距时，换行后每行的第一项也会往回拉。"
+    ],
+    "ja": [
+      "人数を増やす前に重なりを試す",
+      "継ぎ目に沿ってポインターを動かし、ブラウザーがどのリンクを認識するか確認します。そこにフォーカスを移す前後で試します。直径が大きくても操作できる範囲は狭い場合があります。イニシャルをタップして隣が反応するなら、重なりを減らすか操作部品を離します。",
+      "各リンクをリスト項目で囲んだ場合は `:focus-within` で項目を手前に出します。折り返す場合は通常の間隔に切り替えます。後続の全項目に負のマージンを付けると、折り返した各行の先頭まで引き戻されます。"
+    ],
+    "ko": [
+      "구성원을 늘리기 전에 겹침 확인하기",
+      "경계선을 따라 포인터를 움직이며 브라우저가 어떤 링크를 인식하는지 확인합니다. 그곳으로 포커스를 옮기기 전후에 모두 시험하세요. 지름이 커도 실제로 누를 수 있는 곳은 좁을 수 있습니다. 이니셜을 눌렀는데 옆 링크가 반응하면 겹치는 폭을 줄이거나 컨트롤을 따로 배치합니다.",
+      "링크를 목록 항목으로 감쌌다면 `:focus-within`으로 항목을 앞에 올립니다. 목록을 줄바꿈해야 한다면 일반 간격으로 바꿉니다. 뒤따르는 항목 모두에 음수 마진을 주면 줄바꿈된 각 행의 첫 항목도 뒤로 당겨집니다."
+    ],
+    "th": [
+      "ทดสอบส่วนซ้อนก่อนเพิ่มสมาชิก",
+      "เลื่อนตัวชี้ตามรอยต่อแล้วดูว่าเบราว์เซอร์ระบุลิงก์ใด ลองทั้งก่อนและหลังย้ายโฟกัสไปที่นั่น วงที่มีเส้นผ่านศูนย์กลางใหญ่ก็อาจเหลือพื้นที่กดน้อย ถ้าแตะชื่อย่อแล้วลิงก์ข้าง ๆ ทำงาน ให้ลดระยะซ้อนหรือแยกตัวควบคุมออกจากกัน",
+      "ถ้าครอบแต่ละลิงก์ด้วยรายการ ให้ยกรายการนั้นขึ้นด้วย `:focus-within` ถ้ารายการต้องขึ้นบรรทัดใหม่ให้เปลี่ยนเป็นช่องว่างปกติ มาร์จินติดลบที่ทุกรายการถัดไปจะดึงรายการแรกของทุกแถวที่ขึ้นบรรทัดใหม่ไปด้วย"
+    ],
+    "source": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html"
+  }
+]

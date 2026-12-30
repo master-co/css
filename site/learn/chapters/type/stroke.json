@@ -1,0 +1,117 @@
+[
+  {
+    "id": "line-paint",
+    "keys": [
+      "none",
+      "currentColor",
+      "teal"
+    ],
+    "en": [
+      "What paints the line",
+      "This initial value leaves the line unpainted. A positive stroke width alone cannot make the graph appear. A separate fill may still be visible on a closed shape.",
+      "Take the foreground of the element drawing the path. A group can set `color` once for several lines, and individual series can override it.",
+      "Use a fixed stroke independent of the foreground. A second series should also differ by marker or dash pattern so readers can distinguish it without comparing hues."
+    ],
+    "tw": [
+      "線條的顏色從哪裡來",
+      "這個初始值不繪製描邊。光有大於零的描邊寬度，圖表的線仍不會出現。封閉形狀若另有填色，仍能看到填色。",
+      "採用繪製路徑的元素本身的前景色。群組可以設定一次 `color` 供多條線使用，個別資料系列也能覆寫它。",
+      "使用獨立於前景色的固定描邊。第二個資料系列還應搭配不同的標記或虛線樣式，讓讀者無須比較色相也能分辨。"
+    ],
+    "cn": [
+      "线条的颜色从哪里来",
+      "这个初始值不绘制描边。光有大于零的描边宽度，图表的线仍不会出现。闭合形状如果另有填色，仍能看到填色。",
+      "采用绘制路径的元素自身的前景色。组可以设置一次 `color` 供多条线使用，单个数据系列也能覆盖它。",
+      "使用独立于前景色的固定描边。第二个数据系列还应搭配不同的标记或虚线样式，让读者无须比较色相也能分辨。"
+    ],
+    "ja": [
+      "線を何で描くか",
+      "初期値では線を描きません。線幅が正でもそれだけではグラフは現れません。閉じた図形の塗りは別に指定されていれば見えます。",
+      "パスを描く要素自身の前景色を使います。複数の線に対してグループで一度だけ `color` を指定し、系列ごとに上書きすることもできます。",
+      "前景色とは別に固定色で線を引きます。二つ目の系列はマーカーや破線のパターンも変えると、色相を比べずに区別できます。"
+    ],
+    "ko": [
+      "선의 색을 정하는 방법",
+      "초깃값은 획을 그리지 않습니다. 획 너비가 양수여도 그래프 선이 나타나지 않습니다. 닫힌 도형의 별도 채우기는 여전히 보일 수 있습니다.",
+      "경로를 그리는 요소 자체의 전경색을 사용합니다. 그룹에서 여러 선에 공통으로 `color`를 지정하고 각 데이터 계열이 이를 덮어쓸 수 있습니다.",
+      "전경색과 무관한 고정 색으로 획을 그립니다. 두 번째 계열은 표식이나 점선 패턴도 바꿔 색조를 비교하지 않고 구별할 수 있게 합니다."
+    ],
+    "th": [
+      "เลือกสีที่ใช้วาดเส้น",
+      "ค่าเริ่มต้นนี้ไม่วาดเส้น แม้กำหนดความหนามากกว่าศูนย์ก็ยังไม่เห็นกราฟ ส่วนสีเติมของรูปปิดที่กำหนดแยกไว้ยังอาจมองเห็นได้",
+      "ใช้สีพื้นหน้าขององค์ประกอบที่วาดเส้นทาง กำหนด `color` ที่กลุ่มเพียงครั้งเดียวให้หลายเส้นใช้ร่วมกัน แล้วกำหนดทับในข้อมูลแต่ละชุดได้",
+      "ใช้สีเส้นคงที่แยกจากสีพื้นหน้า ข้อมูลชุดที่สองควรใช้เครื่องหมายหรือลายเส้นประต่างกันด้วย เพื่อให้ผู้อ่านแยกชุดข้อมูลได้โดยไม่ต้องเทียบเฉดสี"
+    ],
+    "source": "https://www.w3.org/TR/SVG2/painting.html#StrokeProperty"
+  },
+  {
+    "id": "caps-joins",
+    "en": [
+      "Compare endpoints and corners",
+      "The two paths have the same geometry, shifted down by 32 units. The first uses flat `butt` caps and a sharp `miter` join. The second rounds both features. On an 8-unit stroke, a round cap extends 4 units beyond each endpoint in the direction of the line.",
+      "Check the peak separately. A miter join can project far beyond the path at an acute angle. If its length divided by the stroke width exceeds `stroke-miterlimit`, the join becomes a bevel. When the chart looks clipped at the peak, leave more room above it or try `stroke-linejoin: round`."
+    ],
+    "tw": [
+      "分別比較端點與轉角",
+      "兩條路徑的幾何形狀相同，第二條往下移了 32 個單位。第一條使用平坦的 `butt` 端點和尖銳的 `miter` 接角。第二條把兩者都改成圓形。描邊寬 8 個單位時，圓形端點會順著線條的方向各向外延伸 4 個單位。",
+      "另外檢查頂峰。兩條線交成銳角時，尖端可能遠遠超出路徑。若斜接長度除以描邊寬度的比值超過 `stroke-miterlimit`，接角就會切成斜面。圖表最高點若被裁掉，請在上方多留空間，或試試 `stroke-linejoin: round`。"
+    ],
+    "cn": [
+      "分别比较端点和转角",
+      "两条路径的几何形状相同，第二条向下移了 32 个单位。第一条使用平坦的 `butt` 端点和尖锐的 `miter` 连接处。第二条把两者都改成圆形。描边宽 8 个单位时，圆形端点会顺着线条的方向各向外延伸 4 个单位。",
+      "另外检查顶峰。两条线相交成锐角时，尖端可能远远超出路径。如果斜接长度除以描边宽度的比值超过 `stroke-miterlimit`，连接处就会切成斜面。如果图表最高点被裁掉，请在上方多留空间，或试试 `stroke-linejoin: round`。"
+    ],
+    "ja": [
+      "線端と角を比べる",
+      "二つのパスは同じ形で、二つ目が 32 単位下にずれています。一つ目は平らな `butt` の線端と鋭い `miter` の接合です。二つ目は両方とも丸くします。線幅が 8 単位なら丸い線端はそれぞれの端点から線の方向に 4 単位ずつはみ出します。",
+      "頂点も別に確認します。マイター接合は鋭角でパスから大きく突出することがあります。マイターの長さを線幅で割った値が `stroke-miterlimit` を超えると、先端が面取りされます。グラフの最高点が切れて見えたら、上に余白を取るか `stroke-linejoin: round` を試します。"
+    ],
+    "ko": [
+      "끝점과 모서리 비교하기",
+      "두 경로는 같은 모양이고 두 번째가 32단위 아래로 이동했습니다. 첫 번째는 평평한 `butt` 끝과 뾰족한 `miter` 이음부를 사용합니다. 두 번째는 둘 다 둥글게 만듭니다. 획 너비가 8단위면 둥근 끝은 양쪽 끝점에서 선 방향으로 각각 4단위씩 더 뻗습니다.",
+      "꼭짓점도 따로 확인합니다. 예각에서 마이터 이음부가 경로 바깥으로 길게 튀어나올 수 있습니다. 마이터 길이를 획 너비로 나눈 값이 `stroke-miterlimit`을 넘으면 뾰족한 부분이 빗면으로 잘립니다. 그래프의 가장 높은 점이 잘려 보이면 위에 공간을 더 두거나 `stroke-linejoin: round`를 사용해 봅니다."
+    ],
+    "th": [
+      "เทียบปลายเส้นและมุม",
+      "ทั้งสองเส้นทางมีรูปทรงเหมือนกัน เส้นที่สองเลื่อนลงมา 32 หน่วย เส้นแรกใช้ปลายตัด `butt` และมุมแหลม `miter` เส้นที่สองทำให้ทั้งสองส่วนมน เมื่อเส้นหนา 8 หน่วย ปลายมนจะยื่นไปตามแนวเส้นอีกด้านละ 4 หน่วยจากจุดปลาย",
+      "ตรวจยอดแยกกัน เมื่อมุมแหลม รอยต่อแบบมุมแหลมอาจยื่นออกไปไกลจากเส้นทาง ถ้าความยาวของรอยต่อแบบมุมแหลมหารด้วยความหนาเส้นเกิน `stroke-miterlimit` ปลายจะถูกตัดเป็นมุมปาด หากกราฟดูเหมือนถูกตัดที่จุดสูงสุด ให้เผื่อพื้นที่เหนือยอดหรือลองใช้ `stroke-linejoin: round`"
+    ],
+    "css": ".wave path {\n  stroke: teal;\n  fill: none;\n  stroke-width: 8;\n}\n\n.wave .round {\n  stroke-linecap: round;\n  stroke-linejoin: round;\n}",
+    "html": "<svg class=\"wave\" width=\"128\" height=\"80\">\n  <path d=\"M12 36L64 12L116 36\"/>\n  <path class=\"round\" d=\"M12 68L64 44L116 68\"/>\n</svg>",
+    "source": "https://www.w3.org/TR/SVG2/painting.html#StrokeLinecapProperty"
+  },
+  {
+    "id": "paint-order",
+    "en": [
+      "Find a line hidden by its surroundings",
+      "Start with a contrasting stroke and a positive width. Check the path’s own color, stroke opacity and clipping. Then look at the drawing order. A filled region later in the SVG can cover a line drawn earlier. Put a route line after the region it should cross.",
+      "Master CSS offers `stroke-current` through the preset color token. The example’s `(stroke:currentColor)` sets the paint directly. Neither determines which side of another shape the line is painted on."
+    ],
+    "tw": [
+      "找出被周圍圖形遮住的線",
+      "先設定有對比的描邊顏色和大於零的寬度。檢查路徑自己的顏色、描邊不透明度與裁切範圍，再看繪製順序。SVG 裡較晚出現的填色區域可能蓋住先畫的線。路線若要橫跨一塊區域，請把它排在該區域之後。",
+      "Master CSS 可以透過預設的色彩 token 使用 `stroke-current`。範例中的 `(stroke:currentColor)` 則直接設定描邊。線條位於其他圖形上方或下方，仍取決於繪製順序。"
+    ],
+    "cn": [
+      "找出被周围图形遮住的线",
+      "先设置有对比的描边颜色和大于零的宽度。检查路径自身的颜色、描边不透明度和裁剪范围，再看绘制顺序。SVG 里较晚出现的填色区域可能盖住先画的线。路线如果要横跨一块区域，请把它排在该区域之后。",
+      "Master CSS 的 `stroke-current` 使用预设的颜色令牌。示例中的 `(stroke:currentColor)` 则直接设置描边。线条位于其他图形上方还是下方，仍取决于绘制顺序。"
+    ],
+    "ja": [
+      "ほかの図形に隠れた線を探す",
+      "対比のはっきりした線色と正の線幅から始めます。パス自身の色、線の不透明度、切り取りを確認します。次に描画順を見ます。SVG で後から描く塗りの領域が先に引いた線を覆うことがあります。経路の線は横切る領域の後に置きます。",
+      "Master CSS の `stroke-current` はプリセットのカラートークンを使います。例の `(stroke:currentColor)` は直接線色を指定します。どちらを使ってもほかの図形との前後関係は描画順で決まります。"
+    ],
+    "ko": [
+      "주변 도형에 가린 선 찾기",
+      "대비가 뚜렷한 획 색과 양수 너비로 시작합니다. 경로 자체의 색, 획 불투명도, 잘리는 영역을 확인합니다. 그다음 그리기 순서를 살펴봅니다. SVG에서 나중에 그린 채운 영역이 먼저 그린 선을 가릴 수 있습니다. 노선이 지나는 영역을 먼저 그리고 그 뒤에 노선을 그립니다.",
+      "Master CSS의 `stroke-current`는 프리셋 색상 토큰을 사용합니다. 예제의 `(stroke:currentColor)`는 직접 획 색을 지정합니다. 어느 쪽을 써도 다른 도형과의 앞뒤 관계는 그리기 순서가 결정합니다."
+    ],
+    "th": [
+      "หาเส้นที่ถูกสิ่งรอบข้างบัง",
+      "เริ่มด้วยสีเส้นที่ตัดกันชัดและความหนามากกว่าศูนย์ ตรวจสีของเส้นทางเอง ความทึบเส้น และการตัดขอบ จากนั้นดูลำดับการวาด บริเวณที่เติมสีภายหลังใน SVG อาจบังเส้นที่วาดก่อน วางเส้นบอกเส้นทางไว้หลังพื้นที่ที่เส้นควรพาดผ่าน",
+      "Master CSS มี `stroke-current` ที่ใช้โทเค็นสีจากพรีเซ็ต ส่วน `(stroke:currentColor)` ในตัวอย่างกำหนดสีเส้นโดยตรง ไม่ว่าจะใช้แบบไหน ตำแหน่งหน้าและหลังเมื่อเทียบกับรูปทรงอื่นยังขึ้นอยู่กับลำดับการวาด"
+    ],
+    "classes": "stroke-current (stroke:currentColor)"
+  }
+]

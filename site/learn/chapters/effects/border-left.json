@@ -1,0 +1,121 @@
+[
+  {
+    "id": "locate-the-mark",
+    "keys": [
+      "none",
+      "double",
+      "4px solid teal"
+    ],
+    "en": [
+      "Locate the mark in a right-to-left box",
+      "With `box-sizing: content-box`, allow 132px for content and 14px of padding on each side. The box measures 160px across. The arrow and number are aligned toward the right.",
+      "Add a medium double rule to the physical left. In this example the two strokes share 3px including the space between them. The entire box grows to 163px.",
+      "Add a single teal stripe with a definite width. The box now measures 164px. Switching the element to `dir=\"ltr\"` moves the text toward the stripe but leaves the stripe on the same physical edge."
+    ],
+    "tw": [
+      "在從右向左的盒子中找出標記",
+      "使用 `box-sizing: content-box` 時，內容寬 132px，兩邊各留 14px 內距。整個盒子寬 160px，箭頭和數字靠右對齊。",
+      "在實體左邊加上中等粗細的雙線。範例的兩條線連同中間的空隙共占 3px。整個盒子加寬到 163px。",
+      "加上一道指定寬度的藍綠色實線。盒子現在寬 164px。把元素改成 `dir=\"ltr\"`，文字會移向色帶，色帶仍然在同一條實體邊。"
+    ],
+    "cn": [
+      "在从右向左的盒子中找出标记",
+      "使用 `box-sizing: content-box` 时，内容宽 132px，两边各留 14px 内边距。整个盒子宽 160px，箭头和数字靠右对齐。",
+      "在物理左边加上中等粗细的双线。示例的两条线连同中间的空隙共占 3px。整个盒子加宽到 163px。",
+      "加上一道指定宽度的蓝绿色实线。盒子现在宽 164px。把元素改成 `dir=\"ltr\"`，文字会移向色带，色带仍然在同一条物理边。"
+    ],
+    "ja": [
+      "右から左に書くボックスで印の位置を確かめる",
+      "`box-sizing: content-box` ではコンテンツの幅 132px と左右各 14px のパディングを合わせて、幅 160px になります。矢印と数字は右に揃います。",
+      "物理的な左辺に中程度の二重線を加えます。例の 2 本の線は隙間を含めて 3px を使います。全体の幅は 163px に増えます。",
+      "太さを決めた青緑の実線を 1 本加えます。全体の幅は 164px です。要素を `dir=\"ltr\"` に変えると文字が線に近づきますが、線自体は同じ物理的な辺に残ります。"
+    ],
+    "ko": [
+      "오른쪽에서 왼쪽으로 읽는 상자의 표시 위치 확인하기",
+      "`box-sizing: content-box`에서는 콘텐츠 132px에 양옆 패딩 14px씩을 더해 상자 너비가 160px입니다. 화살표와 숫자는 오른쪽으로 정렬됩니다.",
+      "물리적 왼쪽에 중간 두께의 이중선을 더합니다. 예제에서는 선 두 개와 그 사이 간격을 합해 3px입니다. 상자 전체 너비가 163px로 늘어납니다.",
+      "두께가 정해진 청록색 실선 하나를 더합니다. 상자 너비는 이제 164px입니다. 요소를 `dir=\"ltr\"`로 바꾸면 글자는 선에 가까워지지만 선은 같은 물리적 변에 남습니다."
+    ],
+    "th": [
+      "หาตำแหน่งเครื่องหมายในกล่องที่อ่านจากขวาไปซ้าย",
+      "เมื่อใช้ `box-sizing: content-box` เนื้อหากว้าง 132px และมีระยะห่างด้านในข้างละ 14px กล่องรวมกว้าง 160px ลูกศรและตัวเลขชิดขวา",
+      "เพิ่มเส้นคู่ขนาดกลางทางซ้ายจริง ในตัวอย่างเส้นสองเส้นรวมช่องว่างตรงกลางกินพื้นที่ 3px กล่องทั้งหมดจึงกว้างขึ้นเป็น 163px",
+      "เพิ่มแถบสีเขียวอมฟ้าเส้นเดียวที่กำหนดความกว้างแน่นอน กล่องจะกว้าง 164px เมื่อเปลี่ยนองค์ประกอบเป็น `dir=\"ltr\"` ข้อความจะย้ายเข้าใกล้แถบ แต่แถบยังอยู่ด้านจริงด้านเดิม"
+    ]
+  },
+  {
+    "id": "align-revisions",
+    "en": [
+      "Align revision marks beside a document",
+      "An editor can keep a change bar at the left of the page for every revision, including paragraphs in different languages. Give each paragraph the same transparent left border. Color only the edited paragraphs. Their content areas keep the same coordinates, which makes changes easy to compare.",
+      "Use physical `padding-left` to separate the text from this fixed bar. A logical `padding-inline-start` would switch to the right in an Arabic paragraph, leaving the wrong side padded. When the mark itself should follow the paragraph direction, use `border-inline-start` and `padding-inline-start` on every paragraph. On `.edited`, change the color property to `border-inline-start-color` too.",
+      "The visible label in this example also identifies the revision when the stripe is hard to distinguish."
+    ],
+    "tw": [
+      "讓文件旁的修訂標記對齊",
+      "編輯器可以把所有修訂線固定在頁面左側，即使段落使用不同語言也一樣。替每段保留相同的透明左框線，只讓修改過的段落顯色。各段的內容區位置保持一致，方便比較變更。",
+      "使用實體方向的 `padding-left` 隔開文字和固定的線條。若改用邏輯屬性 `padding-inline-start`，阿拉伯文段落的內距就會跑到右邊，離開標記。若標記本身也該隨著段落方向改變，每段都改用 `border-inline-start` 和 `padding-inline-start`，並將 `.edited` 的顏色屬性一併改為 `border-inline-start-color`。",
+      "範例還有看得見的文字標籤，即使色帶不易辨識也能知道哪段有修訂。"
+    ],
+    "cn": [
+      "让文档旁的修订标记对齐",
+      "编辑器可以把所有修订线固定在页面左侧，即使段落使用不同语言也一样。给每段保留相同的透明左边框，只让修改过的段落显色。各段内容区的位置保持一致，方便比较变更。",
+      "使用物理方向的 `padding-left` 隔开文字和固定的线条。如果改用逻辑属性 `padding-inline-start`，阿拉伯文段落的内边距就会跑到右边，离开标记。如果标记本身也应该随着段落方向改变，每段都改用 `border-inline-start` 和 `padding-inline-start`，并将 `.edited` 的颜色属性一并改为 `border-inline-start-color`。",
+      "示例还带有可见的文字标签，即使色带不易辨认也能知道哪段有修订。"
+    ],
+    "ja": [
+      "文書の左に変更箇所の印を揃える",
+      "エディターでは異なる言語の段落が混ざっていても、変更を示す線をページの左側に揃えることがあります。すべての段落の左に同じ太さの透明な線を付け、変更した段落だけ色を付けます。コンテンツ領域の位置が揃うので変更を比べやすくなります。",
+      "固定した線と文字の間には物理方向の `padding-left` で余白を取ります。論理プロパティの `padding-inline-start` ではアラビア語の段落で余白が右側に移り、線と反対側が空きます。印も段落の向きに追従させるときは、各段落に `border-inline-start` と `padding-inline-start` を使います。`.edited` の色の指定も `border-inline-start-color` に変えます。",
+      "例では線の色が見分けにくいときも文字のラベルで変更箇所が分かります。"
+    ],
+    "ko": [
+      "문서 옆 수정 표시 맞추기",
+      "편집기에서 여러 언어의 문단이 섞여도 페이지 왼쪽에 수정 막대를 고정할 수 있습니다. 모든 문단에 같은 투명 왼쪽 테두리를 주고 수정된 문단만 색칠하세요. 콘텐츠 영역의 좌표가 유지되어 변경 사항을 비교하기 쉽습니다.",
+      "고정된 막대와 텍스트는 물리적 방향의 `padding-left`로 띄웁니다. 논리 속성인 `padding-inline-start`를 쓰면 아랍어 문단에서는 패딩이 오른쪽으로 가서 막대 반대편에 여백이 생깁니다. 표시 자체가 문단 방향을 따라야 한다면 모든 문단에 `border-inline-start`와 `padding-inline-start`를 쓰세요. `.edited`의 색상 속성도 `border-inline-start-color`로 바꾸세요.",
+      "예제는 막대가 잘 보이지 않을 때도 수정 여부를 알 수 있게 눈에 보이는 레이블을 함께 씁니다."
+    ],
+    "th": [
+      "จัดแนวเครื่องหมายแก้ไขข้างเอกสาร",
+      "ตัวแก้ไขเอกสารอาจตรึงแถบแสดงการแก้ไขไว้ทางซ้ายของหน้าสำหรับทุกย่อหน้าแม้ใช้คนละภาษา ใส่ขอบซ้ายโปร่งใสเท่ากันในทุกย่อหน้าแล้วเติมสีเฉพาะย่อหน้าที่แก้ พื้นที่เนื้อหาจึงอยู่ในแนวเดิมและเทียบการเปลี่ยนแปลงได้ง่าย",
+      "ใช้ `padding-left` ที่อิงด้านจริงเว้นระยะข้อความจากแถบคงที่นี้ หากใช้ `padding-inline-start` ที่อิงทิศทางข้อความ ระยะห่างจะย้ายไปขวาในย่อหน้าภาษาอาหรับ ทำให้เว้นที่ผิดด้าน หากต้องการให้แถบย้ายตามทิศย่อหน้าด้วย ให้ใช้ `border-inline-start` กับ `padding-inline-start` ในทุกย่อหน้า และเปลี่ยนพร็อพเพอร์ตีสีของ `.edited` เป็น `border-inline-start-color` ด้วย",
+      "ป้ายข้อความที่มองเห็นได้ในตัวอย่างยังช่วยระบุย่อหน้าที่แก้ไขเมื่อแยกแถบสีได้ยาก"
+    ],
+    "css": ".draft p {\n  border-left: 4px solid transparent;\n  padding-left: 12px;\n}\n\n.draft .edited {\n  border-left-color: teal;\n}",
+    "html": "<article class=\"draft\">\n  <p lang=\"en\">Original text</p>\n  <p lang=\"ar\" dir=\"rtl\" class=\"edited\"><strong>تعديل</strong> · 12 → 14</p>\n</article>"
+  },
+  {
+    "id": "narrow-column",
+    "en": [
+      "Fit the stripe into a narrow column",
+      "Suppose the column must stay 160px wide after adding a 4px stripe. With `box-sizing: border-box` and 14px of padding on each side, the text gets `160 - 28 - 4`, or 128px. Check the new line breaks before reducing the padding.",
+      "In Master CSS, `bl(4)` and `bl-solid` set width and style individually. A later `border-left: solid` shorthand would restore the initial medium width. To change the pattern alone, edit `border-left-style`."
+    ],
+    "tw": [
+      "讓色帶放進窄欄",
+      "假設加上 4px 色帶後，欄寬仍要維持 160px。使用 `box-sizing: border-box`，兩邊內距各 14px，文字可以分到 `160 - 28 - 4`，也就是 128px。先檢查新的換行位置，再決定是否縮小內距。",
+      "在 Master CSS 裡，`bl(4)` 和 `bl-solid` 分別設定寬度與樣式。後面若寫 `border-left: solid` 簡寫，寬度會回到初始的中等粗細。只想改線條圖案時，請用 `border-left-style`。"
+    ],
+    "cn": [
+      "让色带放进窄列",
+      "假设加上 4px 色带后，列宽仍要保持 160px。使用 `box-sizing: border-box`，两边内边距各 14px，文字可以分到 `160 - 28 - 4`，也就是 128px。先检查新的换行位置，再决定是否缩小内边距。",
+      "在 Master CSS 中，`bl(4)` 和 `bl-solid` 分别设置宽度和样式。后面如果写 `border-left: solid` 简写，宽度会恢复到初始的中等粗细。只想改线条图案时，请用 `border-left-style`。"
+    ],
+    "ja": [
+      "狭い列に線を収める",
+      "4px の帯を加えても列の幅を 160px に保つとします。`box-sizing: border-box` と左右各 14px のパディングを使うと、文字に使える幅は `160 - 28 - 4` で 128px です。折り返し位置を確認してからパディングを減らすか決めます。",
+      "Master CSS では `bl(4)` と `bl-solid` が太さとスタイルを個別に設定します。後から `border-left: solid` を一括指定すると太さが初期値の中程度に戻ります。線の種類だけを変えるには `border-left-style` を使います。"
+    ],
+    "ko": [
+      "좁은 열 안에 막대 넣기",
+      "4px 막대를 추가한 뒤에도 열 너비가 160px이어야 한다고 합시다. `box-sizing: border-box`에 양옆 패딩이 14px씩이면 글자 공간은 `160 - 28 - 4`, 즉 128px입니다. 줄바꿈 위치를 확인한 뒤 패딩을 줄일지 정하세요.",
+      "Master CSS에서 `bl(4)`와 `bl-solid`는 너비와 스타일을 따로 설정합니다. 뒤에서 단축 속성 `border-left: solid`를 쓰면 너비가 초깃값인 중간 두께로 돌아갑니다. 무늬만 바꾸려면 `border-left-style`을 사용하세요."
+    ],
+    "th": [
+      "ใส่แถบให้พอดีคอลัมน์แคบ",
+      "สมมติว่าหลังเพิ่มแถบ 4px แล้วคอลัมน์ต้องกว้าง 160px เท่าเดิม เมื่อใช้ `box-sizing: border-box` และระยะห่างด้านในข้างละ 14px จะเหลือพื้นที่ข้อความ `160 - 28 - 4` หรือ 128px ตรวจจุดตัดบรรทัดใหม่ก่อนลดระยะห่างด้านใน",
+      "ใน Master CSS ใช้ `bl(4)` กับ `bl-solid` กำหนดความกว้างและรูปแบบแยกกัน การใช้แบบย่อ `border-left: solid` ภายหลังจะคืนความกว้างเป็นขนาดกลางตามค่าเริ่มต้น หากต้องการเปลี่ยนเฉพาะลายเส้น ให้แก้ `border-left-style`"
+    ],
+    "classes": "bl(4) bl-solid"
+  }
+]

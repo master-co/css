@@ -1,0 +1,204 @@
+[
+  {
+    "id": "find-a-hole",
+    "en": [
+      "Follow the placement cursor",
+      "Imagine a marker that points to the next cell to try. The preview starts with three columns. Once the two `4px` gaps have been reserved, each column gets `64px`. A needs two columns and occupies `132px` with the gutter. The remaining cell is too small for B, which also needs two columns. B therefore starts on the next row.",
+      "The default cursor keeps moving forward. C fits after B, leaving an opening next to A. Under `row dense` the search for C starts again at the beginning. C needs only one column, so the earlier opening is a match. A and B keep their positions in both versions."
+    ],
+    "tw": [
+      "跟著配置游標找空位",
+      "想像有個記號指向下一個要嘗試的格子。預覽一開始有三欄。扣掉兩道 `4px` 的間距後，每欄分到 `64px`。A 需要兩欄，加上中間間距共佔 `132px`。B 也需要兩欄，剩下的一格放不下，所以 B 從下一列開始。",
+      "預設的游標會繼續往前走。C 能排在 B 後面，A 旁邊就留一個空位。使用 `row dense` 時，尋找 C 的位置會改從頭開始。C 只需要一欄，剛好符合先前的空位。兩種版本中，A 和 B 的位置都不變。"
+    ],
+    "cn": [
+      "跟随放置游标寻找空位",
+      "想象有个记号指向下一个要尝试的格子。预览一开始有三列。减去两道 `4px` 间距后，每列分到 `64px`。A 需要两列，加上中间间距共占 `132px`。B 也需要两列，剩下的一格放不下，所以 B 从下一行开始。",
+      "默认的游标会继续向前移动。C 能排在 B 后面，A 旁边就留一个空位。使用 `row dense` 时，寻找 C 的位置会改为从头开始。C 只需要一列，正好符合之前的空位。两种版本中，A 和 B 的位置都不变。"
+    ],
+    "ja": [
+      "配置カーソルに沿って空きを探す",
+      "次に試すセルを指す目印を想像してください。プレビューには 3 列あります。`4px` の溝 2 つを差し引くと列幅は各 `64px` です。A は 2 列分で中の溝を含め `132px` を使います。B も 2 列必要なので残り 1 セルには入らず、次の行から始まります。",
+      "既定ではカーソルは前進し続けます。C は B の後に入り、A の横は空きます。`row dense` では C の位置を先頭から探し直します。C は 1 列だけでよいので先ほどの空きに入ります。どちらの場合も A と B の位置は変わりません。"
+    ],
+    "ko": [
+      "배치 커서를 따라 빈칸 찾기",
+      "다음에 시도할 셀을 가리키는 표시를 떠올려 보세요. 미리 보기는 세 열로 시작합니다. `4px` 간격 두 개를 빼면 각 열은 `64px`을 받습니다. A는 두 열이 필요하고 사이 간격을 포함해 `132px`을 차지합니다. B도 두 열이 필요해 남은 한 칸에 들어가지 못하고 다음 행에서 시작합니다.",
+      "기본 커서는 계속 앞으로 갑니다. C는 B 뒤에 들어가 A 옆에 빈칸이 남습니다. `row dense`에서는 C의 위치를 처음부터 다시 찾습니다. C는 한 열만 필요하므로 앞서 남긴 빈칸에 맞습니다. 두 경우 모두 A와 B 위치는 그대로입니다."
+    ],
+    "th": [
+      "ตามเคอร์เซอร์วางตำแหน่งไปหาช่องว่าง",
+      "ลองนึกถึงเครื่องหมายที่ชี้ไปยังเซลล์ถัดไปที่จะลองวาง ตัวอย่างเริ่มด้วยสามคอลัมน์ เมื่อหักช่องคั่น `4px` สองช่องแล้ว แต่ละคอลัมน์ได้ `64px` A ใช้สองคอลัมน์รวมช่องคั่นด้านในเป็น `132px` เซลล์ที่เหลือไม่พอสำหรับ B ซึ่งต้องใช้สองคอลัมน์เช่นกัน B จึงเริ่มที่แถวถัดไป",
+      "ตามค่าเริ่มต้นเคอร์เซอร์จะเดินหน้าต่อ C พอดีกับช่องหลัง B จึงเหลือช่องว่างข้าง A เมื่อใช้ `row dense` การหาตำแหน่งของ C จะย้อนกลับไปเริ่มจากต้นกริด C ต้องการคอลัมน์เดียวจึงพอดีกับช่องว่างก่อนหน้า ตำแหน่งของ A และ B ยังเหมือนเดิมทั้งสองแบบ"
+    ],
+    "source": "https://www.w3.org/TR/css-grid-2/#auto-placement-algo"
+  },
+  {
+    "id": "choose-direction",
+    "keys": [
+      "row",
+      "column",
+      "dense",
+      "row dense",
+      "column dense"
+    ],
+    "en": [
+      "Pick a direction and a packing rule",
+      "Search across columns before moving to the next row. This suits a reading list with a known column count.",
+      "Fill down the available rows before adding another column. The preview has just one row in this mode. A and B each span two columns, so C lands in the fifth column.",
+      "Look for earlier openings that can accommodate the next item. Used alone, this keyword defaults to row flow.",
+      "Search earlier rows for gaps first. Useful for a collection of unrelated samples of different widths where order carries no meaning.",
+      "Apply the same search column by column. Short items can return to a previous column when tall ones have left space."
+    ],
+    "tw": [
+      "選擇方向與填補規則",
+      "先沿各欄尋找位置，再進入下一列。適用於欄數已知的閱讀清單。",
+      "先往下填滿可用的列，再新增一欄。這時預覽只有一列。A 和 B 各跨兩欄，所以 C 會排在第五欄。",
+      "回頭尋找能容納下一個項目的空位。單獨使用這個關鍵字時，預設依列配置。",
+      "優先回頭尋找前面幾列的空位。適合寬度不同、彼此獨立且順序不影響意義的樣本。",
+      "依欄進行同樣的搜尋。較高的項目留下空間後，較矮的項目可以回到前一欄填補。"
+    ],
+    "cn": [
+      "选择方向和填补规则",
+      "先沿各列寻找位置，再进入下一行。适合列数已知的阅读列表。",
+      "先向下填满可用的行，再新增一列。此时预览只有一行。A 和 B 各跨两列，因此 C 会排在第五列。",
+      "回头寻找能容纳下一项的空位。单独使用这个关键字时，默认按行放置。",
+      "优先回头寻找前面各行的空位。适合宽度不同、彼此独立且顺序不影响含义的样本。",
+      "按列进行同样的搜索。较高的项留下空间后，较矮的项可以回到前一列填补。"
+    ],
+    "ja": [
+      "方向と詰め方を選ぶ",
+      "列を横に探してから次の行に進みます。列数が決まった読書リストに向きます。",
+      "使える行を下に埋めてから次の列を増やします。このときプレビューには 1 行しかありません。A と B が各 2 列を占め、C は 5 列目に入ります。",
+      "次のアイテムが入る空きを前に戻って探します。単独では行方向の配置になります。",
+      "手前の行の空きを優先して探します。幅が異なり、順序に意味のない独立した見本の集まりに向きます。",
+      "同じ探索を列ごとに行います。背の高い項目が残した空きに、低い項目が前の列に戻って入れます。"
+    ],
+    "ko": [
+      "방향과 채우는 방식 선택하기",
+      "열을 따라 위치를 찾은 뒤 다음 행으로 갑니다. 열 수가 정해진 읽기 목록에 적합합니다.",
+      "가능한 행을 아래로 채운 뒤 열을 추가합니다. 이때 미리 보기에는 행이 하나뿐입니다. A와 B가 각각 두 열에 걸치므로 C는 다섯 번째 열에 놓입니다.",
+      "다음 항목이 들어갈 빈칸을 앞쪽에서 다시 찾습니다. 이 키워드만 쓰면 행 방향이 기본입니다.",
+      "앞 행의 빈칸부터 찾습니다. 너비가 다르고 순서에 의미가 없는 독립된 샘플 모음에 유용합니다.",
+      "열을 따라 같은 방식으로 탐색합니다. 높은 항목이 남긴 자리를 낮은 항목이 이전 열로 돌아가 채울 수 있습니다."
+    ],
+    "th": [
+      "เลือกทิศทางและวิธีเติมช่อง",
+      "หาตำแหน่งไปตามคอลัมน์ก่อนขึ้นแถวถัดไป เหมาะกับรายการอ่านที่รู้จำนวนคอลัมน์",
+      "เติมแถวลงมาจนเต็มก่อนเพิ่มคอลัมน์ใหม่ ในโหมดนี้ตัวอย่างมีเพียงแถวเดียว A และ B คร่อมคนละสองคอลัมน์ ดังนั้น C จึงอยู่ในคอลัมน์ที่ห้า",
+      "ย้อนหาช่องก่อนหน้าที่ใส่รายการถัดไปได้ เมื่อใช้คำนี้เดี่ยว ๆ จะวางตามแถวเป็นค่าเริ่มต้น",
+      "ย้อนหาช่องว่างในแถวก่อนหน้าก่อน เหมาะกับกลุ่มตัวอย่างอิสระที่กว้างต่างกันและลำดับไม่มีผลต่อความหมาย",
+      "ค้นหาแบบเดียวกันทีละคอลัมน์ รายการเตี้ยย้อนกลับไปเติมที่ว่างที่รายการสูงทิ้งไว้ในคอลัมน์ก่อนหน้าได้"
+    ],
+    "source": "https://www.w3.org/TR/css-grid-2/#grid-auto-flow-property"
+  },
+  {
+    "id": "two-row-rail",
+    "en": [
+      "Build a strip with exactly two rows",
+      "A strip of material samples should show two rows and grow sideways. Specify the two rows, set flow to columns and decide how wide each new column should be. The first two samples share a column, the third and fourth share the next, and a fifth opens a new column.",
+      "With `96px` columns and `8px` gutters, those five samples need `304px` of width. In a `240px` panel there is `64px` to scroll. Keep the strip scrollable and label it for keyboard users. Try six and seven samples to confirm exactly when another column appears.",
+      "In Master CSS `grid-rows(2)` selects column flow and two flexible rows. The fixed row heights shown here need their own rule."
+    ],
+    "tw": [
+      "建立固定兩列的橫向清單",
+      "若材質樣本要排成兩列，數量增加時往旁邊延伸，請指定兩列、設定依欄配置，再決定新增欄的寬度。前兩個樣本共用一欄，第三個和第四個共用下一欄，第五個就會再開一欄。",
+      "欄寬 `96px`、間距 `8px` 時，這五個樣本共需 `304px` 的寬度。在寬 `240px` 的面板裡，會有 `64px` 可以捲動。請保留清單的捲動功能，並加上標籤讓鍵盤使用者辨識。再試試六個和七個樣本，確認何時多出一欄。",
+      "Master CSS 的 `grid-rows(2)` 會設定依欄配置和兩個彈性列。這裡的固定列高需要另外指定。"
+    ],
+    "cn": [
+      "创建固定两行的横向列表",
+      "如果材质样本要排成两行，数量增加时向旁边延伸，请指定两行、设置按列放置，再决定新增列的宽度。前两个样本共用一列，第三个和第四个共用下一列，第五个就会再开一列。",
+      "列宽 `96px`、间距 `8px` 时，这五个样本共需 `304px` 宽度。在宽 `240px` 的面板中，会有 `64px` 可以滚动。请保留列表的滚动功能，并加上标签让键盘用户识别。再试试六个和七个样本，确认何时多出一列。",
+      "Master CSS 的 `grid-rows(2)` 会设置按列放置和两个弹性行。这里的固定行高需要另外指定。"
+    ],
+    "ja": [
+      "2 行のまま横に伸びる一覧を作る",
+      "素材の見本を 2 行に並べて横に増やします。2 行を定義して列方向の配置にし、追加列の幅を決めます。最初の 2 つは 1 列目、3 つ目と 4 つ目は次の列に入り、5 つ目で新しい列ができます。",
+      "列幅 `96px`、溝 `8px` の場合、5 つの見本に幅 `304px` が必要です。幅 `240px` のパネルでは `64px` スクロールできます。一覧はスクロール可能にし、キーボード利用者向けに名前を付けます。6 つと 7 つでも試し、列が増えるタイミングを確かめましょう。",
+      "Master CSS の `grid-rows(2)` は列方向の配置と伸縮する 2 行を指定します。例の固定の高さは別に指定します。"
+    ],
+    "ko": [
+      "두 행으로 고정된 가로 목록 만들기",
+      "소재 견본을 두 행으로 보여 주고 가로로 늘리려 합니다. 두 행을 지정하고 열 방향으로 배치한 다음 새 열의 너비를 정하세요. 처음 두 견본이 한 열을 쓰고 세 번째와 네 번째가 다음 열을 씁니다. 다섯 번째가 새 열을 만듭니다.",
+      "열 너비 `96px`에 간격 `8px`이면 견본 다섯 개에 너비 `304px`이 필요합니다. 너비 `240px`인 패널에서는 `64px`만큼 스크롤할 수 있습니다. 목록은 스크롤할 수 있게 두고 키보드 사용자를 위해 이름을 붙이세요. 견본 여섯 개와 일곱 개도 시험해 열이 생기는 시점을 확인합니다.",
+      "Master CSS의 `grid-rows(2)`는 열 배치와 유연한 두 행을 지정합니다. 여기처럼 행 높이를 고정하려면 별도의 규칙이 필요합니다."
+    ],
+    "th": [
+      "ทำแถบที่มีสองแถวเสมอ",
+      "ต้องการให้แถบตัวอย่างวัสดุแสดงสองแถวแล้วขยายไปด้านข้าง กำหนดสองแถว เลือกการวางตามคอลัมน์ แล้วกำหนดความกว้างของคอลัมน์ใหม่ ตัวอย่างสองชิ้นแรกใช้คอลัมน์เดียวกัน ชิ้นที่สามและสี่อยู่คอลัมน์ถัดไป ส่วนชิ้นที่ห้าเพิ่มคอลัมน์ใหม่",
+      "เมื่อคอลัมน์กว้าง `96px` ช่องคั่น `8px` ตัวอย่างห้าชิ้นนี้ต้องใช้ความกว้าง `304px` ในแผงกว้าง `240px` จะเลื่อนได้ `64px` ให้แถบยังเลื่อนได้และตั้งชื่อสำหรับผู้ใช้แป้นพิมพ์ ลองเพิ่มเป็นหกและเจ็ดชิ้นเพื่อดูว่าคอลัมน์ใหม่เกิดเมื่อไร",
+      "ใน Master CSS คลาส `grid-rows(2)` กำหนดการวางตามคอลัมน์พร้อมสองแถวที่ยืดหยุ่น หากต้องการความสูงแถวคงที่แบบนี้ต้องใช้กฎแยก"
+    ],
+    "css": ".materials {\n  display: grid;\n  width: 240px;\n  grid-template-rows: 48px 48px;\n  grid-auto-flow: column;\n  grid-auto-columns: 96px;\n  gap: 8px;\n  overflow-x: auto;\n}",
+    "html": "<section class=\"materials\" tabindex=\"0\" aria-label=\"Materials\">\n  <span>Oak</span><span>Pine</span>\n  <span>Maple</span><span>Birch</span>\n  <span>Ash</span>\n</section>",
+    "classes": "grid-rows(2)"
+  },
+  {
+    "id": "placed-first",
+    "en": [
+      "Which items get a position first?",
+      "Items with definite positions in both axes are placed before the browser searches for open cells. Their areas are already occupied for automatic placement. In row flow, items with a definite row and an automatic column also have their own placement step. Items with explicit lines on both axes keep their assigned cells when the flow changes. The tracks themselves can resize.",
+      "To diagnose an unexpected empty cell, look at `grid-row` and `grid-column` on the surrounding items. The next item may need a larger rectangle than the cell offers. Then check `order`. Within a placement step, the browser considers items in order modified by that property, using document order to break ties."
+    ],
+    "tw": [
+      "哪些項目先取得位置？",
+      "兩軸位置都已確定的項目會先排好，瀏覽器才開始找空格。進入自動配置時，它們的區域已經被佔用。依列配置時，列位置已確定、欄位置自動的項目也有自己的配置步驟。改變配置方向後，兩軸都已指定格線的項目仍佔用原來的儲存格，但軌道尺寸可能改變。",
+      "若某格意外留空，請查看周圍項目的 `grid-row` 和 `grid-column`。下一個項目需要的矩形可能比空格還大。再檢查 `order`。在同一配置步驟中，瀏覽器會依這個屬性調整後的順序處理項目，值相同時再依文件順序排列。"
+    ],
+    "cn": [
+      "哪些项先获得位置？",
+      "两轴位置都已确定的项会先排好，浏览器才开始找空格。进入自动放置时，它们的区域已经被占用。按行放置时，行位置已确定、列位置自动的项也有单独的放置步骤。改变放置方向后，两轴都已指定网格线的项目仍占用原来的单元格，但轨道尺寸可能改变。",
+      "如果某格意外留空，请查看周围项的 `grid-row` 和 `grid-column`。下一项需要的矩形可能比空格还大。再检查 `order`。在同一个放置步骤中，浏览器会按这个属性调整后的顺序处理各项，值相同时再按文档顺序排列。"
+    ],
+    "ja": [
+      "どのアイテムから位置が決まるか",
+      "両軸の位置が決まっているアイテムは、空きセルの探索より前に配置されます。自動配置ではその領域はすでに埋まっています。行方向の配置では、行が決まり列が自動のアイテムにも専用の手順があります。配置方向を変えても、両軸の線を指定したアイテムは同じセルを使います。トラック自体のサイズは変わる場合があります。",
+      "予想外の空きがあれば周囲の `grid-row` と `grid-column` を見ます。次のアイテムには空きより大きな長方形が必要かもしれません。次に `order` を調べます。同じ配置手順の中ではこの値で調整した順に処理し、値が等しければ文書順を使います。"
+    ],
+    "ko": [
+      "어떤 항목의 위치가 먼저 정해질까?",
+      "두 축 모두 위치가 정해진 항목은 빈칸을 찾기 전에 배치됩니다. 자동 배치 시 그 영역은 이미 차 있습니다. 행 방향 배치에서는 행은 정해졌고 열은 자동인 항목도 별도의 배치 단계가 있습니다. 두 축의 선이 모두 지정된 항목은 흐름 방향을 바꿔도 같은 셀을 차지합니다. 트랙 자체의 크기는 달라질 수 있습니다.",
+      "예상하지 않은 빈칸이 있다면 주변 항목의 `grid-row`와 `grid-column`을 보세요. 다음 항목에 필요한 직사각형이 빈칸보다 클 수 있습니다. 그다음 `order`를 확인하세요. 같은 배치 단계 안에서는 이 속성으로 조정한 순서에 따르고 값이 같으면 문서 순서로 처리합니다."
+    ],
+    "th": [
+      "รายการไหนได้ตำแหน่งก่อน",
+      "รายการที่มีตำแหน่งแน่นอนทั้งสองแกนจะถูกวางก่อนเบราว์เซอร์เริ่มหาเซลล์ว่าง พื้นที่ของรายการเหล่านั้นจึงถูกใช้ไปแล้วในการวางอัตโนมัติ เมื่อวางตามแถว รายการที่กำหนดแถวแต่ปล่อยคอลัมน์เป็นอัตโนมัติก็มีขั้นตอนแยก เมื่อเปลี่ยนทิศการวาง รายการที่กำหนดเส้นไว้ทั้งสองแกนยังอยู่ในเซลล์เดิม แต่ขนาดของแทร็กอาจเปลี่ยนได้",
+      "หากพบช่องว่างที่ไม่คาดไว้ ให้ดู `grid-row` และ `grid-column` ของรายการรอบ ๆ รายการถัดไปอาจต้องใช้พื้นที่สี่เหลี่ยมใหญ่กว่าช่องนั้น จากนั้นตรวจ `order` ภายในขั้นตอนการวางเดียวกัน เบราว์เซอร์จะใช้ลำดับที่ปรับด้วยค่านี้ หากค่าเท่ากันจึงใช้ลำดับในเอกสาร"
+    ]
+  },
+  {
+    "id": "when-to-backfill",
+    "en": [
+      "Decide whether filling holes is worth a reorder",
+      "Try the preview with the labels replaced by instructions. A reader scanning left to right encounters A, C, B after dense placement. The document still says A, B, C. A keyboard user following the usual focus order can jump down to B and back up to C. Prefer forward placement for ranked results, forms and steps.",
+      "Dense placement can use vacant grid cells. It cannot fill space that is already part of a tall occupied row. If a short photo leaves blank space below it, check whether the grid area itself already extends to the next row boundary. Varying the spans or changing the image proportions may do more than changing the packing rule."
+    ],
+    "tw": [
+      "判斷是否值得為了填滿空格而改變顯示順序",
+      "試著把預覽的標籤換成操作指示。密集配置後，從左到右瀏覽會先後看到 A、C、B，文件順序仍為 A、B、C。沿一般焦點順序使用鍵盤的人可能先向下移到 B，再往上跳回 C。有排名的結果、表單和步驟適合保持向前配置。",
+      "密集配置可以填補空的網格儲存格。如果空間已經屬於較高那一列中被佔用的格子，就不能再放項目。若較矮的照片下方留白，先看它的網格區域是否已經延伸到下一條列格線。調整跨距或圖片比例可能更有效。"
+    ],
+    "cn": [
+      "判断是否值得为了填满空格而改变显示顺序",
+      "试着把预览的标签换成操作说明。密集放置后，从左向右浏览会依次看到 A、C、B，文档顺序仍为 A、B、C。沿普通焦点顺序使用键盘的人可能先向下移到 B，再向上跳回 C。有排名的结果、表单和步骤适合保持向前放置。",
+      "密集放置可以填补空的网格单元格。如果空间已经属于较高行中被占用的格子，就不能再放项。如果较矮的照片下方留白，先看它的网格区域是否已经延伸到下一条行网格线。调整跨度或图片比例可能更有效。"
+    ],
+    "ja": [
+      "順序を変えてまで隙間を埋めるか考える",
+      "プレビューのラベルを操作手順に置き換えてみます。隙間を詰めると左から読む順番は A、C、B になります。文書順は A、B、C のままです。通常のフォーカス順でキーボード操作をすると B に下がってから C に戻ることがあります。順位のある結果やフォーム、手順では前に進む配置を優先しましょう。",
+      "詰められるのは空いているグリッドセルです。高い行の使用済みセル内にある空間は埋められません。低い写真の下が空いていたら、領域が次の行の境界まで伸びていないか確認します。詰め方よりスパンや画像の比率を変えるほうが有効な場合があります。"
+    ],
+    "ko": [
+      "빈칸을 채우기 위해 순서를 바꿔도 될까?",
+      "미리 보기의 레이블을 안내 단계로 바꿔 보세요. 빈칸을 채운 뒤 왼쪽에서 오른쪽으로 보면 A, C, B 순서입니다. 문서 순서는 여전히 A, B, C입니다. 일반적인 포커스 순서로 키보드를 쓰면 아래의 B로 갔다가 위의 C로 돌아올 수 있습니다. 순위가 있는 결과와 양식, 단계는 앞으로만 진행하는 배치를 권합니다.",
+      "촘촘한 배치가 채울 수 있는 것은 비어 있는 그리드 셀입니다. 높이가 큰 행에서 이미 사용 중인 셀 안의 여백은 채울 수 없습니다. 낮은 사진 아래가 비어 있다면 그리드 영역 자체가 다음 행 경계까지 이어지는지 확인하세요. 채우는 규칙보다 걸치는 행 수나 이미지 비율을 바꾸는 것이 더 효과적일 수 있습니다."
+    ],
+    "th": [
+      "การเติมช่องว่างคุ้มกับลำดับที่เปลี่ยนไปไหม",
+      "ลองแทนป้ายในตัวอย่างด้วยขั้นตอนการทำงาน เมื่อจัดแบบหนาแน่น คนที่ไล่จากซ้ายไปขวาจะเห็น A, C, B แต่ลำดับในเอกสารยังเป็น A, B, C ผู้ใช้แป้นพิมพ์ตามลำดับโฟกัสปกติอาจต้องลงไปที่ B แล้วย้อนขึ้นมาที่ C สำหรับผลลัพธ์ที่มีอันดับ แบบฟอร์ม และขั้นตอน ควรใช้การวางที่เดินหน้าอย่างเดียว",
+      "การวางแบบหนาแน่นเติมเซลล์กริดที่ว่างได้ แต่เติมพื้นที่ภายในเซลล์ที่ถูกใช้แล้วในแถวสูงไม่ได้ หากภาพเตี้ยมีที่ว่างใต้ภาพ ให้ตรวจว่าพื้นที่กริดของภาพยาวไปถึงขอบแถวถัดไปแล้วหรือไม่ การปรับจำนวนแถวที่คร่อมหรือสัดส่วนรูปอาจได้ผลกว่าการเปลี่ยนวิธีเติมช่อง"
+    ],
+    "source": "https://www.w3.org/TR/css-grid-2/#placement-a11y"
+  }
+]

@@ -1,0 +1,145 @@
+[
+  {
+    "id": "diagonal-pairs",
+    "en": [
+      "Why AV needs a different gap from AA",
+      "The empty corners beside A and V can line up to form a conspicuous hole. A font designer can supply a small adjustment for that combination. The top of T can also extend over a following lowercase o. Compare AV and To in the sample with the rest of the letters held at the same size.",
+      "The class `(font-kerning:normal)` asks the browser to use the font’s pair adjustments. The whole word can become shorter. A different typeface may adjust other pairs, or leave these pairs alone."
+    ],
+    "tw": [
+      "為什麼 AV 和 AA 需要不同的間隔？",
+      "A 和 V 旁邊的空角湊在一起，可能形成明顯的空洞。字型設計師可以為這個組合提供微調值。T 的上橫畫也可以延伸到後方小寫 o 的上方。維持字級不變，比較範例中的 AV、To 和其他字母。",
+      "類別 `(font-kerning:normal)` 讓瀏覽器使用字型的字偶間距調整資料，整個單字可能因此變短。換一套字型，可能調整的是其他字偶，也可能完全不調整這兩組。"
+    ],
+    "cn": [
+      "为什么 AV 和 AA 需要不同的间距？",
+      "A 和 V 旁边的空角凑在一起，可能形成明显的空洞。字体设计师可以为这个组合提供微调值。T 的上横画也可以延伸到后面小写 o 的上方。保持字号不变，比较示例中的 AV、To 和其他字母。",
+      "类 `(font-kerning:normal)` 让浏览器使用字体的字偶间距调整数据，整个单词可能因此变短。换一套字体，可能调整的是其他字偶，也可能完全不调整这两组。"
+    ],
+    "ja": [
+      "AV と AA で必要な間隔が違う理由",
+      "A と V の余白が隣り合うと、大きな空きに見えることがあります。フォントの設計者はこの組み合わせに微調整のデータを用意できます。T の横棒も次の小文字 o の上に張り出せます。サイズを変えずに例の AV や To とほかの文字を比べます。",
+      "`(font-kerning:normal)` クラスはフォントのペア調整を使うよう求めます。単語全体が短くなる場合もあります。別の書体では違うペアを調整したり、この二つを調整しなかったりします。"
+    ],
+    "ko": [
+      "AV와 AA가 다른 간격을 쓰는 이유",
+      "A와 V 옆의 빈 모서리가 만나면 눈에 띄는 공간이 생길 수 있습니다. 글꼴 디자이너는 이 조합에 작은 조정값을 줄 수 있습니다. T의 가로획도 다음에 오는 소문자 o 위로 뻗을 수 있습니다. 글자 크기를 그대로 두고 예제의 AV와 To를 다른 글자들과 비교합니다.",
+      "`(font-kerning:normal)` 클래스는 글꼴의 글자 쌍 조정값을 사용하도록 요청합니다. 단어 전체가 짧아질 수 있습니다. 다른 서체는 다른 쌍을 조정하거나 이 두 쌍을 그대로 둘 수 있습니다."
+    ],
+    "th": [
+      "ทำไม AV กับ AA จึงต้องการระยะต่างกัน",
+      "มุมว่างข้าง A และ V อาจเรียงชนกันจนเห็นช่องโหว่ชัด ผู้ออกแบบฟอนต์จึงอาจกำหนดค่าปรับเล็กน้อยให้คู่นี้ เส้นบนของ T ยังยื่นเหนือตัว o พิมพ์เล็กที่ตามมาได้ เทียบ AV และ To ในตัวอย่างกับอักษรอื่นโดยคงขนาดไว้",
+      "คลาส `(font-kerning:normal)` ขอให้เบราว์เซอร์ใช้ค่าปรับระยะคู่อักษรในฟอนต์ คำทั้งคำจึงอาจสั้นลง ฟอนต์อื่นอาจปรับคู่อื่นหรือไม่ปรับสองคู่นี้เลย"
+    ]
+  },
+  {
+    "id": "setting",
+    "keys": [
+      "auto",
+      "normal",
+      "none"
+    ],
+    "en": [
+      "Compare the same word twice",
+      "Let the browser decide whether to apply kerning. The decision may depend on the size or script.",
+      "Request kerning for proportional glyphs. Choose this when checking a large title with the final typeface in place.",
+      "Turn off pair adjustments for a comparison. If the word width stays the same, try another proportional face before drawing conclusions."
+    ],
+    "tw": [
+      "用同一個單字比較兩種設定",
+      "讓瀏覽器決定是否調整字偶間距，決策可能取決於字級或書寫系統。",
+      "要求對比例字形套用字偶間距調整。大標題確定字型後，適合用這個值檢查。",
+      "關閉字偶間距調整來比較。若單字寬度不變，請換另一套比例字型再下結論。"
+    ],
+    "cn": [
+      "用同一个词做两次比较",
+      "让浏览器决定是否调整字偶间距，决策可能取决于字号或书写系统。",
+      "请求对比例字形应用字偶间距调整。大标题确定字体后，适合用这个值检查。",
+      "关闭字偶间距调整来比较。如果单词宽度不变，请换另一套比例字体再下结论。"
+    ],
+    "ja": [
+      "同じ単語で比較する",
+      "カーニングの適用をブラウザーに任せます。サイズや文字体系で判断が変わる場合があります。",
+      "プロポーショナルの字形にカーニングを求めます。大見出しで実際に使う書体が決まったらこの値で確認します。",
+      "比較用にペア調整を切ります。単語の幅が同じなら、判断する前にほかのプロポーショナル書体も試します。"
+    ],
+    "ko": [
+      "같은 단어로 두 번 비교하기",
+      "커닝을 적용할지 브라우저가 정합니다. 크기나 문자 체계에 따라 달라질 수 있습니다.",
+      "가변폭 글리프에 커닝을 요청합니다. 큰 제목에서 실제로 사용할 서체를 확인할 때 선택합니다.",
+      "비교를 위해 글자 쌍 조정을 끕니다. 단어 너비가 그대로라면 결론을 내리기 전에 다른 가변폭 서체를 시험하세요."
+    ],
+    "th": [
+      "เปรียบเทียบคำเดียวกันสองครั้ง",
+      "ให้เบราว์เซอร์ตัดสินใจว่าจะใช้การปรับระยะคู่อักษรหรือไม่ อาจขึ้นอยู่กับขนาดหรือระบบการเขียน",
+      "ขอให้ปรับระยะคู่สำหรับรูปอักษรที่กว้างตามสัดส่วน เหมาะเมื่อตรวจหัวข้อใหญ่ด้วยแบบอักษรที่เลือกใช้จริงแล้ว",
+      "ปิดการปรับระยะคู่เพื่อเปรียบเทียบ ถ้าความกว้างคำเท่าเดิม ลองแบบอักษรที่กว้างตามสัดส่วนแบบอื่นก่อนสรุป"
+    ],
+    "source": "https://www.w3.org/TR/css-fonts-4/#font-kerning-prop"
+  },
+  {
+    "id": "tracking",
+    "en": [
+      "Isolate a gap in a wordmark",
+      "The border under each word shows the width of that whole word. Change only the kerning first. Then add `letter-spacing: 0.05em` to both versions. At `40px` this adds `2px` of spacing. Letter spacing is applied after kerning and affects the other letters too. Tightening every gap to fix one pair can make the rest of the word difficult to read."
+    ],
+    "tw": [
+      "找出文字標誌中過寬的字距",
+      "每組 WAVE 下方的框線標出整個單字的寬度。先只改字偶間距設定，再替兩個版本都加上 `letter-spacing: 0.05em`。字級為 `40px` 時，這會增加 `2px` 的字距。字距會在字偶間距調整後套用，其他字母也會受影響。為了修正一組字偶而縮緊所有間隔，可能讓其他部分難以辨認。"
+    ],
+    "cn": [
+      "找出文字标志中过宽的字距",
+      "每个词下方的边框标出整个单词的宽度。先只改字偶间距设置，再给两个版本都加上 `letter-spacing: 0.05em`。字号为 `40px` 时，这会增加 `2px` 的字距。字距会在字偶间距调整后应用，其他字母也会受影响。为了修正一组字偶而缩紧所有间隔，可能让其他部分难以辨认。"
+    ],
+    "ja": [
+      "ロゴの一部分の空きを調べる",
+      "単語の下の線は単語全体の幅を示します。まずカーニングだけを変え、次に両方に `letter-spacing: 0.05em` を加えます。文字サイズが `40px` なら `2px` 分の字間が加わります。字間指定はカーニングのあとに適用され、ほかの文字にも効きます。一つのペアのために全体を詰めると残りの部分が読みにくくなります。"
+    ],
+    "ko": [
+      "글자 로고의 한 간격 따로 확인하기",
+      "단어 아래 테두리는 전체 단어의 너비를 나타냅니다. 먼저 커닝만 바꾼 뒤 두 버전에 `letter-spacing: 0.05em`을 추가합니다. 글자 크기가 `40px`이면 자간이 `2px` 늘어납니다. 자간은 커닝 뒤에 적용되며 다른 글자에도 영향을 줍니다. 한 쌍을 조정하려고 모든 간격을 좁히면 나머지 부분이 읽기 어려워질 수 있습니다."
+    ],
+    "th": [
+      "แยกดูช่องว่างในโลโก้ตัวอักษร",
+      "เส้นใต้แต่ละคำแสดงความกว้างทั้งคำ ลองเปลี่ยนเฉพาะการปรับระยะคู่อักษรก่อน แล้วเพิ่ม `letter-spacing: 0.05em` ทั้งสองแบบ เมื่อขนาดฟอนต์เป็น `40px` จะเพิ่มระยะห่าง `2px` ระยะตัวอักษรจะมีผลหลังการปรับระยะคู่และกระทบอักษรอื่นด้วย การบีบทุกช่องเพื่อแก้คู่เดียวอาจทำให้ส่วนที่เหลือของคำอ่านยาก"
+    ],
+    "css": ".mark {\n  width: max-content;\n  font: 40px serif;\n  border-bottom: 1px solid;\n  font-kerning: normal;\n}\n\n.mark.flat {\n  font-kerning: none;\n}",
+    "html": "<div class=\"mark\">WAVE</div>\n<div class=\"mark flat\">WAVE</div>"
+  },
+  {
+    "id": "inherited-kern",
+    "en": [
+      "Check for a conflicting OpenType setting",
+      "Both lines request `font-kerning: normal`. The first also inherits `\"kern\" 0`, an explicit instruction to turn off pair spacing. The second clears that instruction. CSS applies explicit feature settings after the kerning request, so both properties matter when you inspect the first word.",
+      "We measured AVATAR on macOS. With this serif font, Chromium 156 showed a difference of about 18px between the lines. WebKit 27.2 gave them the same width. Remove `\"kern\" 0` from the parent and compare again. For predictable control, let `font-kerning` handle this feature on its own."
+    ],
+    "tw": [
+      "檢查是否有衝突的 OpenType 設定",
+      "兩行都指定了 `font-kerning: normal`。第一行還繼承了 `\"kern\" 0`，明確要求停用字偶間距調整。第二行會清除這項設定。CSS 會先處理字偶間距，再套用明確指定的字型功能，因此檢查第一行時要同時看這兩個屬性。",
+      "我們在 macOS 量測 AVATAR。使用這款襯線字型時，Chromium 156 兩行的寬度相差約 18px，WebKit 27.2 則是兩行等寬。請從父元素移除 `\"kern\" 0` 再比較。若要讓結果更容易預測，可以只用 `font-kerning` 控制這項功能。"
+    ],
+    "cn": [
+      "检查是否有冲突的 OpenType 设置",
+      "两行都指定了 `font-kerning: normal`。第一行还继承了 `\"kern\" 0`，明确要求停用字偶间距调整。第二行会清除这项设置。CSS 先处理字偶间距，再应用明确指定的字体功能，因此检查第一行时要同时看这两个属性。",
+      "我们在 macOS 上测量了 AVATAR。使用这款衬线字体时，Chromium 156 中两行的宽度相差约 18px，WebKit 27.2 中两行等宽。请从父元素移除 `\"kern\" 0` 再比较。为了让结果更容易预测，可以只用 `font-kerning` 控制这项功能。"
+    ],
+    "ja": [
+      "競合する OpenType の指定を調べる",
+      "どちらの行も `font-kerning: normal` を指定しています。1 行目はさらに、カーニングを明示的に無効にする `\"kern\" 0` を継承しています。2 行目ではこの指定を解除します。CSS はカーニングの指定の後で明示的なフォント機能を適用するので、1 行目を調べるときは両方のプロパティを確認します。",
+      "macOS でこのセリフ書体の AVATAR を測ると、Chromium 156 では 2 行の幅に約 18px の差があり、WebKit 27.2 では同じ幅でした。親から `\"kern\" 0` を外してもう一度比べます。結果を予測しやすくするには `font-kerning` だけで調整します。"
+    ],
+    "ko": [
+      "충돌하는 OpenType 설정 확인하기",
+      "두 줄 모두 `font-kerning: normal`을 요청합니다. 첫째 줄은 커닝을 끄라는 명시적인 설정인 `\"kern\" 0`도 상속합니다. 둘째 줄에서는 이 설정을 지웁니다. CSS는 커닝 요청을 처리한 뒤 명시적인 글꼴 기능 설정을 적용하므로 첫째 줄을 살펴볼 때 두 속성을 모두 확인합니다.",
+      "macOS에서 이 세리프 글꼴로 AVATAR를 측정했을 때 Chromium 156에서는 두 줄의 너비가 약 18px 차이 났지만 WebKit 27.2에서는 같았습니다. 부모에서 `\"kern\" 0`을 지우고 다시 비교해 보세요. 결과를 예측하기 쉽도록 이 기능은 `font-kerning`만으로 조절하세요."
+    ],
+    "th": [
+      "ตรวจการตั้งค่า OpenType ที่ขัดกัน",
+      "ทั้งสองบรรทัดขอ `font-kerning: normal` แต่บรรทัดแรกยังสืบทอด `\"kern\" 0` ซึ่งสั่งปิดการปรับระยะคู่อักษรโดยตรง บรรทัดที่สองล้างค่านี้ CSS ใช้การตั้งค่าฟีเจอร์ฟอนต์ที่ระบุโดยตรงหลังประมวลผลคำขอปรับระยะคู่ จึงต้องดูทั้งสองพร็อพเพอร์ตีเมื่อตรวจคำแรก",
+      "เมื่อวัดคำว่า AVATAR ด้วยฟอนต์มีเชิงนี้บน macOS สองบรรทัดใน Chromium 156 กว้างต่างกันประมาณ 18px ส่วน WebKit 27.2 แสดงความกว้างเท่ากัน ลองลบ `\"kern\" 0` จากองค์ประกอบแม่แล้วเทียบอีกครั้ง หากต้องการผลที่คาดเดาได้ง่าย ให้ควบคุมฟีเจอร์นี้ด้วย `font-kerning` เพียงอย่างเดียว"
+    ],
+    "css": ".label {\n  font: 40px serif;\n  font-feature-settings: \"kern\" 0;\n}\n\n.label span {\n  font-kerning: normal;\n}\n\n.label .clear {\n  font-feature-settings: normal;\n}",
+    "html": "<div class=\"label\">\n  <span>AVATAR</span><br>\n  <span class=\"clear\">AVATAR</span>\n</div>",
+    "source": "https://www.w3.org/TR/css-fonts-4/#font-feature-variation-resolution"
+  }
+]

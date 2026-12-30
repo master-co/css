@@ -1,0 +1,182 @@
+[
+  {
+    "id": "choose-minimum",
+    "en": [
+      "Choose a minimum from the content",
+      "Start with the smallest card people can still use. Put the longest product name, a price with its currency and a translated action in one card. Narrow it until the title wraps too often or the action loses its padding. Measure the full width, including the card’s own border and padding. Use that measurement as a starting minimum for a column.",
+      "In the preview the minimum is only `8rem` because the cards contain a single letter. At a root size of `16px` each minimum track measures `128px`. The two `8px` paddings inside it leave `112px` for content. A store listing will often need more."
+    ],
+    "tw": [
+      "從內容決定最小寬度",
+      "先找出讀者仍能操作的最小卡片。放入最長的商品名稱、帶有幣別的價格和翻譯後的操作文字。逐漸縮窄，直到標題換行過多，或操作按鈕失去應有的內距。量出包含卡片邊框和內距的完整寬度。以這個尺寸作為欄位最小寬度的起點。",
+      "預覽的卡片只有一個字母，所以最小寬度只用 `8rem`。根元素字級為 `16px` 時，每條最小軌道寬 `128px`。內部兩側各有 `8px` 內距，還剩 `112px` 可放內容。實際的商品清單通常需要更多空間。"
+    ],
+    "cn": [
+      "从内容决定最小宽度",
+      "先找出用户仍能操作的最小卡片。放入最长的商品名称、带有币种的价格和翻译后的操作文本。逐渐缩窄，直到标题换行过多，或操作按钮失去应有的内边距。量出包含卡片边框和内边距的完整宽度。以这个尺寸作为列最小宽度的起点。",
+      "预览的卡片只有一个字母，所以最小宽度只用 `8rem`。根元素字号为 `16px` 时，每条最小轨道宽 `128px`。内部两侧各有 `8px` 内边距，还剩 `112px` 可放内容。实际的商品列表通常需要更多空间。"
+    ],
+    "ja": [
+      "内容から最小幅を決める",
+      "利用者が操作できる最小のカードから始めます。一番長い商品名、通貨付きの価格、翻訳した操作名を入れます。タイトルが何度も折り返したりボタンの余白が足りなくなったりするまで狭めます。カードの境界線とパディングを含む幅全体を測り、列の最小幅の出発点にします。",
+      "プレビューの最小幅は 1 文字しかないので `8rem` です。ルートの文字サイズが `16px` なら最小トラック幅は `128px` です。両側のパディングが `8px` ずつなので内容には `112px` 残ります。実際の商品一覧ではもっと幅が必要なことがよくあります。"
+    ],
+    "ko": [
+      "콘텐츠에서 최소 너비 정하기",
+      "사용자가 조작할 수 있는 가장 작은 카드부터 찾습니다. 가장 긴 상품명, 통화가 표시된 가격, 번역된 동작 문구를 한 카드에 넣습니다. 제목이 너무 자주 줄바꿈되거나 버튼의 여백이 부족해질 때까지 좁힙니다. 카드의 테두리와 패딩을 포함한 전체 너비를 재고 열의 최소 너비를 정하는 출발점으로 삼습니다.",
+      "미리보기의 최소 너비는 글자 하나만 담으므로 `8rem`입니다. 루트 글자 크기가 `16px`이면 최소 트랙 너비는 `128px`입니다. 양쪽 패딩이 각각 `8px`이므로 콘텐츠에 `112px`이 남습니다. 실제 상품 목록에는 흔히 더 넓은 공간이 필요합니다."
+    ],
+    "th": [
+      "กำหนดความกว้างต่ำสุดจากเนื้อหา",
+      "เริ่มจากการ์ดเล็กที่สุดที่ยังใช้งานได้ ใส่ชื่อสินค้าที่ยาวที่สุด ราคาพร้อมสกุลเงิน และข้อความบนปุ่มที่แปลแล้วในใบเดียวกัน ค่อย ๆ ลดความกว้างจนหัวข้อตัดบรรทัดบ่อยเกินไปหรือปุ่มเหลือแพดดิงไม่พอ วัดความกว้างทั้งหมดรวมเส้นขอบและแพดดิงของการ์ด ใช้ค่านี้เป็นจุดเริ่มต้นสำหรับความกว้างต่ำสุดของคอลัมน์",
+      "ตัวอย่างใช้ค่าต่ำสุดเพียง `8rem` เพราะการ์ดมีตัวอักษรตัวเดียว เมื่อขนาดฟอนต์รากเป็น `16px` แต่ละแทร็กจะกว้างอย่างน้อย `128px` หักแพดดิงข้างละ `8px` แล้วเหลือ `112px` สำหรับเนื้อหา รายการสินค้าจริงมักต้องใช้พื้นที่มากกว่านี้"
+    ]
+  },
+  {
+    "id": "read-track",
+    "keys": [
+      "min(100%, 8rem)",
+      "minmax(min(100%, 8rem), 1fr)",
+      "repeat(auto-fit, minmax(min(100%, 8rem), 1fr))"
+    ],
+    "en": [
+      "Read the track rule from the inside out",
+      "Use the smaller of one card’s target width and the grid’s entire content width. In a `120px` sidebar this lowers the minimum to `120px`. The grid no longer demands an extra eight pixels just to place the first card.",
+      "Give each track that protected minimum and let it claim one equal share of the remaining room. The maximum is flexible so the cards can fill the row between column changes.",
+      "Create as many tracks as fit with their gaps and collapse empty ones after placement. Apply the class that sets `grid-template-columns` to the container. In Master CSS, `grid` establishes the display mode if your shared styles do not already do so."
+    ],
+    "tw": [
+      "由內向外讀懂軌道規則",
+      "取卡片目標寬度和網格全部內容寬度中較小的值。側欄寬 `120px` 時，最小值就降為 `120px`。網格放入第一張卡片時不會再多要求八個像素。",
+      "每條軌道都以此為最小寬度，平均分配剩餘空間。上限具有彈性，因此在欄數改變前後，卡片都能填滿一列。",
+      "連同間距計算能放幾條軌道，再於放置項目後折疊空軌道。把設定 `grid-template-columns` 的 class 加在容器上。若共用樣式還沒指定顯示模式，Master CSS 可用 `grid` 建立網格。"
+    ],
+    "cn": [
+      "由内向外读懂轨道规则",
+      "取卡片目标宽度和网格全部内容宽度中较小的值。侧栏宽 `120px` 时，最小值就降为 `120px`。网格放入第一张卡片时不会再多要求八个像素。",
+      "每条轨道都以此为最小宽度，平均分配剩余空间。上限具有弹性，因此在列数改变前后，卡片都能填满一行。",
+      "连同间距计算能放几条轨道，放置网格项后再折叠空轨道。把设置 `grid-template-columns` 的类加在容器上。若共用样式还没指定显示模式，Master CSS 可用 `grid` 建立网格。"
+    ],
+    "ja": [
+      "トラックの指定を内側から読む",
+      "カードの目標幅とグリッドの内容幅全体の小さい方を使います。幅 `120px` のサイドバーなら最小値も `120px` です。最初のカードを置くために余分な 8 ピクセルを要求しなくなります。",
+      "各トラックにその最小値を指定し、残りを均等に分けます。上限が伸縮するため列数の変わり目の間もカードが行全体を埋めます。",
+      "間隔を含めて収まる数だけトラックを作り、配置後に空のトラックを折りたたみます。`grid-template-columns` を設定するクラスはコンテナーに付けます。共通スタイルで表示モードを指定していなければ Master CSS の `grid` でグリッドにします。"
+    ],
+    "ko": [
+      "트랙 규칙을 안쪽부터 읽기",
+      "카드의 목표 너비와 그리드 전체 콘텐츠 너비 중 작은 쪽을 씁니다. 너비가 `120px`인 사이드바에서는 최솟값도 `120px`로 줄어듭니다. 첫 카드를 넣기 위해 8픽셀을 더 요구하지 않습니다.",
+      "트랙마다 이 최솟값을 주고 남은 공간을 같은 비율로 나눕니다. 최댓값이 유연하므로 열 수가 바뀌기 전후에도 카드가 행을 채웁니다.",
+      "간격까지 포함해 들어가는 만큼 트랙을 만들고 배치가 끝난 뒤 빈 트랙은 접습니다. `grid-template-columns`를 설정하는 클래스는 컨테이너에 붙입니다. 공통 스타일에 표시 방식이 없다면 Master CSS의 `grid`로 그리드를 설정합니다."
+    ],
+    "th": [
+      "อ่านกฎแทร็กจากในออกนอก",
+      "เลือกค่าที่น้อยกว่าระหว่างความกว้างเป้าหมายของการ์ดกับความกว้างเนื้อหาทั้งกริด เมื่อแถบข้างกว้าง `120px` ค่าต่ำสุดจึงลดเหลือ `120px` กริดไม่ต้องการพื้นที่เพิ่มอีกแปดพิกเซลเพื่อวางการ์ดใบแรก",
+      "ให้แต่ละแทร็กใช้ค่าต่ำสุดนั้นแล้วแบ่งพื้นที่ที่เหลือเท่ากัน ค่าสูงสุดยืดหยุ่นได้จึงทำให้การ์ดเต็มแถวแม้อยู่ระหว่างช่วงที่จำนวนคอลัมน์เปลี่ยน",
+      "สร้างแทร็กเท่าที่วางได้เมื่อรวมช่องว่าง แล้วพับแทร็กว่างหลังจัดวาง ใส่คลาสที่กำหนด `grid-template-columns` บนคอนเทนเนอร์ ใน Master CSS ใช้ `grid` กำหนดโหมดแสดงผลหากสไตล์ร่วมยังไม่ได้กำหนด"
+    ],
+    "classes": "grid (grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr)))",
+    "source": "https://drafts.csswg.org/css-grid-2/#auto-repeat"
+  },
+  {
+    "id": "column-changes",
+    "en": [
+      "Predict the next column change",
+      "At `399px` the grid has two columns. Subtract one `8px` gap and divide by two to get `195.5px` per card. Give the grid one more pixel and three minimum columns plus two gaps fit exactly. Each card shrinks to `128px`. If a title suddenly gains a line when you widen the page, look for this change in track count.",
+      "The next change occurs at `536px`. The grid now holds all four cards on one row. Increase the root font size to `20px` and the same four cards need `664px` because their minima grow while the pixel gaps stay fixed."
+    ],
+    "tw": [
+      "預測下一次欄數變化",
+      "網格寬 `399px` 時有兩欄。扣掉一段 `8px` 間距再除以二，每張卡片寬 `195.5px`。網格只要再多一個像素，就剛好能容納三個最小寬度的欄位和兩段間距。每張卡片縮到 `128px`。若拉寬頁面時標題突然多出一行，請注意軌道數是否改變。",
+      "下一次變化在 `536px`，四張卡片都能排在同一列。將根元素字級提高到 `20px`，相同四張卡片就需要 `664px`。原因是最小寬度跟著增長，像素間距卻維持固定。"
+    ],
+    "cn": [
+      "预测下一次列数变化",
+      "网格宽 `399px` 时有两列。扣掉一段 `8px` 间距再除以二，每张卡片宽 `195.5px`。网格只需再多一个像素，就刚好能容纳三列最小宽度的卡片和两段间距。每张卡片缩到 `128px`。若拉宽页面时标题突然多出一行，请注意轨道数是否改变。",
+      "下一次变化在 `536px`，四张卡片都能排在同一行。把根元素字号提高到 `20px`，相同四张卡片就需要 `664px`。原因是最小宽度跟着增长，像素间距却保持固定。"
+    ],
+    "ja": [
+      "次に列数が変わる幅を予測する",
+      "幅 `399px` では 2 列です。`8px` の間隔を一つ引いて 2 で割ると 1 枚 `195.5px` です。あと 1 ピクセル広がると最小幅の 3 列と二つの間隔がちょうど収まります。1 枚の幅は `128px` に縮みます。ページを広げたのにタイトルの行が突然増えたら、この列数の変化を調べます。",
+      "次に変わるのは `536px` で、4 枚すべてが 1 行に収まります。ルートの文字サイズを `20px` に上げると同じ 4 枚に `664px` 必要です。最小幅が増えてもピクセル指定の間隔は変わらないためです。"
+    ],
+    "ko": [
+      "다음 열 전환 너비 예측하기",
+      "그리드 너비가 `399px`이면 두 열입니다. `8px` 간격 하나를 빼고 2로 나누면 카드 한 장이 `195.5px`입니다. 1픽셀만 더 주면 최소 너비의 세 열과 간격 두 곳이 정확히 들어갑니다. 카드 한 장은 `128px`로 줄어듭니다. 페이지를 넓혔는데 제목이 갑자기 한 줄 늘면 트랙 수가 바뀌었는지 보세요.",
+      "다음 변화는 `536px`에서 일어나 네 장 모두 한 행에 들어갑니다. 루트 글자 크기를 `20px`로 키우면 같은 카드 네 장에 `664px`이 필요합니다. 최소 너비는 커지지만 픽셀 간격은 그대로이기 때문입니다."
+    ],
+    "th": [
+      "คาดจุดที่จำนวนคอลัมน์จะเปลี่ยน",
+      "เมื่อกริดกว้าง `399px` จะมีสองคอลัมน์ หักช่องว่างหนึ่งช่วง `8px` แล้วหารสอง ได้การ์ดใบละ `195.5px` เพิ่มความกว้างอีกหนึ่งพิกเซลจะพอดีสามคอลัมน์ขนาดต่ำสุดกับช่องว่างสองช่วง การ์ดแต่ละใบจึงหดเหลือ `128px` ถ้าขยายหน้าแล้วหัวข้อกลับเพิ่มบรรทัดกะทันหัน ให้ดูว่าจำนวนแทร็กเปลี่ยนหรือไม่",
+      "จุดถัดไปคือ `536px` การ์ดสี่ใบจะอยู่แถวเดียวกัน เมื่อเพิ่มขนาดฟอนต์รากเป็น `20px` การ์ดเดิมสี่ใบต้องใช้ `664px` เพราะความกว้างต่ำสุดเพิ่มขึ้นแต่ช่องว่างที่กำหนดเป็นพิกเซลยังคงที่"
+    ]
+  },
+  {
+    "id": "store-list",
+    "en": [
+      "Reflow a catalog inside a sidebar",
+      "Here the list takes the available width, including when the same component moves from the page into a sidebar. At a `16px` root size, two `14rem` columns and a `1rem` gap fit in `464px`. The list’s own padding is zero, so its outer width is easy to compare with that threshold.",
+      "Try replacing a name with an unbroken product identifier. The track minimum protects the grid’s sizing, but an individual word can still draw outside the card. Allow emergency breaks on the text. Keep images within the track with `max-inline-size: 100%` and let their height follow their natural proportions."
+    ],
+    "tw": [
+      "把商品目錄搬進側欄",
+      "這份清單會使用可用寬度，同一個元件從頁面主區搬到側欄也會重新排列。根元素字級為 `16px` 時，兩欄各 `14rem` 加上 `1rem` 間距，需要 `464px`。清單本身的內距為零，因此很容易直接拿外部寬度和這個門檻比較。",
+      "試著把商品名稱換成一整串沒有斷點的商品編號。軌道最小值處理了網格尺寸，但單一長字串仍可能畫出卡片外。允許文字在必要時斷行。圖片用 `max-inline-size: 100%` 限制在軌道內，高度則依自然比例調整。"
+    ],
+    "cn": [
+      "把商品目录放进侧栏",
+      "这份列表会使用可用宽度，同一个组件从页面主区移到侧栏也会重新排列。根元素字号为 `16px` 时，两列各 `14rem` 加上 `1rem` 间距，需要 `464px`。列表本身的内边距为零，因此很容易直接拿外部宽度和这个阈值比较。",
+      "试着把商品名称换成一整串没有断点的商品编号。轨道最小值处理了网格尺寸，但单个长字符串仍可能绘制到卡片外。允许文字在必要时换行。图片用 `max-inline-size: 100%` 限制在轨道内，高度则按自然比例调整。"
+    ],
+    "ja": [
+      "サイドバーに商品一覧を移す",
+      "このリストは利用できる幅に合わせて並びます。同じコンポーネントをページ本体からサイドバーに移した場合も同じです。ルートの文字サイズが `16px` なら、`14rem` の 2 列と `1rem` の間隔が `464px` に収まります。リスト自体のパディングはゼロなので外寸とこの境目を比較しやすくなります。",
+      "商品名を途中で切れない品番に置き換えてみます。トラックの最小値でグリッドのサイズを調整しても、一つの長い語がカードからはみ出すことがあります。必要なときに文字を折り返せるようにします。画像は `max-inline-size: 100%` でトラック内に収め、高さは元の比率に合わせます。"
+    ],
+    "ko": [
+      "사이드바에 상품 목록 넣기",
+      "목록은 사용할 수 있는 너비에 맞춰 배치되므로 같은 컴포넌트를 페이지 본문에서 사이드바로 옮겨도 다시 정렬됩니다. 루트 글자 크기가 `16px`이면 `14rem` 열 두 개와 `1rem` 간격이 `464px`에 들어갑니다. 목록 자체의 패딩은 0이므로 바깥 너비와 이 기준을 비교하기 쉽습니다.",
+      "이름을 띄어쓰기 없는 상품 식별자로 바꿔 보세요. 트랙 최솟값이 그리드 크기를 조절해도 긴 단어 하나가 카드 밖으로 나갈 수 있습니다. 필요할 때 글이 줄바꿈되도록 합니다. 이미지는 `max-inline-size: 100%`로 트랙 안에 두고 높이는 원본 비율을 따르게 합니다."
+    ],
+    "th": [
+      "จัดแค็ตตาล็อกใหม่ในแถบข้าง",
+      "รายการนี้ใช้ความกว้างที่มีอยู่จึงปรับการจัดวางเมื่อย้ายคอมโพเนนต์เดิมจากพื้นที่หลักไปแถบข้าง เมื่อฟอนต์รากมีขนาด `16px` สองคอลัมน์คอลัมน์ละ `14rem` กับช่องว่าง `1rem` จะพอดี `464px` รายการไม่มีแพดดิงจึงเปรียบเทียบความกว้างภายนอกกับเกณฑ์นี้ได้ง่าย",
+      "ลองแทนชื่อด้วยรหัสสินค้ายาวที่ไม่มีจุดตัดบรรทัด ค่าต่ำสุดของแทร็กช่วยจัดขนาดกริด แต่คำเดียวอาจยังล้นการ์ดได้ ให้ตัดคำได้เมื่อจำเป็น ใช้ `max-inline-size: 100%` จำกัดภาพไว้ในแทร็กแล้วให้ความสูงปรับตามสัดส่วนเดิม"
+    ],
+    "css": ".catalog {\n  display: grid;\n  grid-template-columns: repeat(\n    auto-fit, minmax(min(100%, 14rem), 1fr)\n  );\n  gap: 1rem;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n.catalog li {\n  padding: 1rem;\n  border: 1px solid;\n  overflow-wrap: anywhere;\n}\n.catalog img {\n  max-inline-size: 100%;\n  height: auto;\n}",
+    "html": "<ul class=\"catalog\" lang=\"en\" role=\"list\">\n  <li><a href=\"/pots/sea\">Sea glaze cup</a> · €14</li>\n  <li><a href=\"/pots/stone\">Stoneware jug</a> · €34</li>\n  <li><a href=\"/pots/fern\">Fern serving bowl</a> · €28</li>\n</ul>"
+  },
+  {
+    "id": "sparse-results",
+    "en": [
+      "Check one result and one incomplete row",
+      "Filter a wide catalog down to one product. With `auto-fit`, unused columns collapse and that card can stretch across the entire row. Use `auto-fill` if you want to reserve space for missing neighbors. Another option is to keep the fluid tracks and limit the width of the information inside a card.",
+      "Now show four results in a three-column grid. Every column is occupied in the first row, so the fourth card stays one column wide. An empty cell in the final row does not make its column empty. If the grid still appears to reserve unexpected slots, look for a heading that spans every column. Move it outside the grid and compare the track sizes again."
+    ],
+    "tw": [
+      "檢查單筆結果和未排滿的末列",
+      "將寬版目錄篩到只剩一件商品。使用 `auto-fit` 時，空欄會折疊，這張卡片可能延展到整列寬。若希望為缺少的相鄰卡片保留位置，可用 `auto-fill`。也可以保留彈性軌道，只限制卡片內部資訊的寬度。",
+      "接著在三欄網格顯示四筆結果。第一列已用到每一欄，所以第四張卡片仍只占一欄。末列有空格不代表整欄都空著。若網格似乎還保留不必要的位置，請找出是否有橫跨所有欄位的標題。把它移到網格外再比較軌道尺寸。"
+    ],
+    "cn": [
+      "检查单条结果和没排满的末行",
+      "把宽版目录筛选到只剩一件商品。使用 `auto-fit` 时，空列会折叠，这张卡片可能拉伸到整行宽。若希望为缺少的相邻卡片保留位置，可以用 `auto-fill`。也可以保留弹性轨道，只限制卡片内部信息的宽度。",
+      "接着在三列网格中显示四条结果。第一行已经用到每一列，所以第四张卡片仍只占一列。末行有空格不代表整列都空着。若网格似乎还保留不必要的位置，检查是否有跨越所有列的标题。把它移到网格外再比较轨道尺寸。"
+    ],
+    "ja": [
+      "1 件だけの場合と最終行の余りを調べる",
+      "広い商品一覧を 1 件に絞ります。`auto-fit` なら未使用の列が折りたたまれ、1 枚のカードが行全体に広がることがあります。隣に入るはずの空間を確保したい場合は `auto-fill` を使います。伸縮する列はそのままでカード内の情報の幅だけを制限する方法もあります。",
+      "次に 3 列で 4 件表示します。最初の行で全列が使われるため 4 枚目の幅は 1 列のままです。最終行の空きセルだけでは列全体が空になりません。意図しない場所が確保されたままなら、全列をまたぐ見出しを探します。見出しをグリッドの外に移してトラックの大きさを比べ直します。"
+    ],
+    "ko": [
+      "결과 하나와 덜 찬 마지막 행 확인하기",
+      "넓은 상품 목록을 하나만 남도록 필터링합니다. `auto-fit`이면 쓰지 않는 열이 접혀 그 카드가 전체 너비를 채울 수 있습니다. 이웃 카드가 들어갈 공간을 남기려면 `auto-fill`을 씁니다. 유연한 트랙은 유지하고 카드 내부 정보의 너비만 제한해도 됩니다.",
+      "이제 세 열에 결과 네 개를 표시합니다. 첫 행에서 모든 열을 사용했으므로 네 번째 카드도 한 열 너비를 유지합니다. 마지막 행의 빈 셀이 열 전체를 빈 열로 만들지는 않습니다. 여전히 예상 밖의 공간이 남으면 모든 열을 가로지르는 제목이 있는지 살펴봅니다. 제목을 그리드 밖으로 옮기고 트랙 크기를 다시 비교하세요."
+    ],
+    "th": [
+      "ตรวจเมื่อเหลือผลลัพธ์เดียวและเมื่อแถวสุดท้ายไม่เต็ม",
+      "กรองแค็ตตาล็อกกว้าง ๆ ให้เหลือสินค้าชิ้นเดียว เมื่อใช้ `auto-fit` คอลัมน์ที่ไม่ได้ใช้จะพับ ทำให้การ์ดใบนั้นอาจยืดเต็มแถว ใช้ `auto-fill` ถ้าต้องการจองที่ของการ์ดข้าง ๆ ที่หายไป อีกทางคือคงแทร็กแบบยืดหยุ่นแล้วจำกัดความกว้างของข้อมูลในการ์ดแทน",
+      "จากนั้นแสดงผลลัพธ์สี่รายการในกริดสามคอลัมน์ แถวแรกใช้ครบทุกคอลัมน์แล้ว การ์ดที่สี่จึงยังกว้างหนึ่งคอลัมน์ เซลล์ว่างในแถวสุดท้ายไม่ได้ทำให้ทั้งคอลัมน์ว่าง ถ้ากริดยังจองช่องเกินคาด ให้มองหาหัวข้อที่พาดผ่านทุกคอลัมน์ ลองย้ายออกนอกกริดแล้วเปรียบเทียบขนาดแทร็กอีกครั้ง"
+    ]
+  }
+]

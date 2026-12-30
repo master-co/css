@@ -1,0 +1,187 @@
+[
+  {
+    "id": "moving-edge",
+    "en": [
+      "Keep the starting edge fixed",
+      "A `200px` track at `60%` completion needs `120px` of color. Scaling the fill with `scale: .6 1` reduces its visual width while leaving its layout width and height alone. The default origin stays in the center, so the unused `80px` splits into two gaps of `40px` each.",
+      "Apply `(transform-origin:left)` to the fill. Its left edge stays against the track and all the unused space goes to the right. Shrink the track to `160px` and the same scale paints `96px`. In developer tools, compare the fill’s `offsetWidth` with its `getBoundingClientRect().width` to see layout and painted geometry separately."
+    ],
+    "tw": [
+      "讓進度起點固定",
+      "長 `200px` 的軌道完成 `60%` 時，需要 `120px` 的色條。用 `scale: .6 1` 縮放填色層，只縮小視覺寬度，佈局寬高不變。預設原點在中央，所以未用的 `80px` 會平分成兩段各 `40px` 的空隙。",
+      "把 `(transform-origin:left)` 加在填色層。左邊緣會貼住軌道，所有空隙都留在右邊。將軌道縮到 `160px`，同樣比例就畫出 `96px`。在開發者工具比較填色層的 `offsetWidth` 和 `getBoundingClientRect().width`，就能分辨佈局寬度和畫面上的寬度。"
+    ],
+    "cn": [
+      "让进度起点固定",
+      "长 `200px` 的轨道完成 `60%` 时，需要 `120px` 的色条。用 `scale: .6 1` 缩放填充层，只缩小视觉宽度，布局宽高不变。默认原点在中央，所以未用的 `80px` 会平分成两段各 `40px` 的空隙。",
+      "把 `(transform-origin:left)` 加在填充层。左边缘会贴住轨道，所有空隙都留在右边。将轨道缩到 `160px`，同样比例就画出 `96px`。在开发者工具中比较填充层的 `offsetWidth` 和 `getBoundingClientRect().width`，就能区分布局宽度和画面上的宽度。"
+    ],
+    "ja": [
+      "進捗の始端を固定する",
+      "幅 `200px` のトラックで `60%` 完了なら色の付く部分は `120px` です。塗りの層を `scale: .6 1` で縮小すると見た目の幅だけが変わり、レイアウトの幅と高さは保たれます。既定の原点は中央なので、余った `80px` は両側に `40px` ずつ分かれます。",
+      "塗りの層に `(transform-origin:left)` を付けます。左端がトラックに揃い、余白はすべて右側に移ります。幅を `160px` に縮めると同じ倍率で `96px` が塗られます。開発者ツールで塗りの層の `offsetWidth` と `getBoundingClientRect().width` を比べると、レイアウトと描画の幅を区別できます。"
+    ],
+    "ko": [
+      "진행률 시작점 고정하기",
+      "`200px` 트랙에서 `60%`가 완료되면 `120px`을 채워야 합니다. 채우는 층에 `scale: .6 1`을 적용하면 시각적 너비만 줄어들고 레이아웃 너비와 높이는 유지됩니다. 기본 원점은 가운데이므로 남는 `80px`이 양쪽에 `40px`씩 나뉩니다.",
+      "채우는 층에 `(transform-origin:left)`를 붙입니다. 왼쪽 끝이 트랙에 붙고 남은 공간은 전부 오른쪽으로 갑니다. 트랙을 `160px`로 줄이면 같은 배율로 `96px`이 칠해집니다. 개발자 도구에서 해당 층의 `offsetWidth`와 `getBoundingClientRect().width`를 비교해 레이아웃과 화면에 그려진 너비를 구분하세요."
+    ],
+    "th": [
+      "ตรึงขอบเริ่มของแถบความคืบหน้า",
+      "รางกว้าง `200px` เมื่อเสร็จ `60%` ต้องมีสีเต็ม `120px` การย่อส่วนเติมสีด้วย `scale: .6 1` ลดความกว้างที่เห็นโดยไม่เปลี่ยนความกว้างและความสูงในเลย์เอาต์ จุดกำเนิดเริ่มต้นอยู่ตรงกลาง พื้นที่เหลือ `80px` จึงแบ่งเป็นช่องสองข้างข้างละ `40px`",
+      "ใส่ `(transform-origin:left)` ที่ส่วนเติมสี ขอบซ้ายจะชิดรางและพื้นที่ว่างทั้งหมดอยู่ทางขวา เมื่อลดความกว้างรางเป็น `160px` อัตราเดิมจะเติมสี `96px` ลองเทียบ `offsetWidth` กับ `getBoundingClientRect().width` ของส่วนเติมสีในเครื่องมือนักพัฒนาเพื่อแยกความกว้างในเลย์เอาต์ออกจากขนาดที่วาด"
+    ]
+  },
+  {
+    "id": "choose-element",
+    "keys": [
+      "<progress>",
+      "role=\"progressbar\"",
+      "<meter>"
+    ],
+    "en": [
+      "Choose semantics before styling",
+      "For a transfer with a known total, the native progress element accepts the current amount and maximum directly. Pair it with a label that identifies the task. Omitting `value` indicates an unknown fraction. A value of zero means the fraction is known and nothing has finished yet.",
+      "For a custom track, supply a name and numeric state. The sample’s name identifies an upload. Its value is a percentage on the default range from zero to one hundred. Keep meaningful labels outside the progress bar because its descendants are presentational.",
+      "Use this for a measurement within a range, such as storage occupied. The measurement can go up or down without indicating completion of a task."
+    ],
+    "tw": [
+      "先決定語意再設計外觀",
+      "傳輸總量已知時，原生進度元素可直接接收目前數量和上限。搭配標籤指出任務內容。省略 `value` 表示比例未知。設為零代表比例已知，只是還沒完成任何部分。",
+      "自訂軌道需要名稱和數值。範例的名稱指出上傳任務，數值使用預設零到一百的範圍表示百分比。進度條的後代元素只用於呈現，請把有意義的標籤放在進度條外。",
+      "若要顯示範圍內的量測值，例如已用儲存空間，可選用這個元素。數值可增可減，與任務是否完成無關。"
+    ],
+    "cn": [
+      "先确定语义再设计外观",
+      "传输总量已知时，原生进度元素可以直接接收当前数量和上限。搭配标签指出任务内容。省略 `value` 表示比例未知。设为零表示比例已知，只是还没有完成任何部分。",
+      "自定义轨道需要名称和数值。示例的名称指明上传任务，数值使用默认零到一百的范围表示百分比。进度条的后代元素仅用于呈现，请把有意义的标签放在进度条外。",
+      "若要显示范围内的测量值，例如已用存储空间，可以选用这个元素。数值可增可减，与任务是否完成无关。"
+    ],
+    "ja": [
+      "意味を決めてから装飾する",
+      "転送の総量が分かる場合、標準の進捗要素に現在の量と最大値を直接指定できます。作業を示すラベルを組み合わせます。`value` を省くと割合が不明な状態です。ゼロなら割合が分かっていてまだ何も完了していない状態です。",
+      "独自のトラックには名前と数値を指定します。例の名前はアップロードという作業を示し、値は既定の 0 から 100 の範囲で割合を表します。子孫要素は表示用として扱われるため、意味のあるラベルはバーの外に置きます。",
+      "使用済みの保存容量など、範囲内の測定値を示すときに使います。値は作業の完了とは関係なく増減します。"
+    ],
+    "ko": [
+      "모양을 꾸미기 전에 의미 선택하기",
+      "전체 전송량이 알려진 경우 기본 진행 요소에 현재 수치와 최댓값을 직접 지정할 수 있습니다. 작업을 식별할 레이블을 연결합니다. `value`를 생략하면 비율을 모른다는 뜻입니다. 값이 0이면 비율을 알고 있으며 아직 완료된 부분이 없다는 뜻입니다.",
+      "사용자 정의 트랙에는 이름과 숫자 상태를 제공합니다. 예제에서 이름은 업로드 작업을 나타냅니다. 값은 기본 범위인 0에서 100 사이의 백분율입니다. 진행률 표시줄의 자손은 표현용으로 처리되므로 의미 있는 레이블은 바깥에 둡니다.",
+      "사용 중인 저장 공간처럼 범위 안에서 측정한 값을 나타낼 때 씁니다. 값이 늘거나 줄어도 작업 완료 여부를 나타내지는 않습니다."
+    ],
+    "th": [
+      "เลือกความหมายก่อนตกแต่ง",
+      "เมื่อรู้ปริมาณข้อมูลทั้งหมด องค์ประกอบความคืบหน้าของ HTML รับค่าปัจจุบันและค่าสูงสุดได้โดยตรง จับคู่กับป้ายที่บอกชื่องาน การละ `value` หมายถึงยังไม่รู้สัดส่วน ส่วนค่าศูนย์หมายถึงรู้สัดส่วนและยังไม่มีส่วนใดเสร็จ",
+      "รางที่ทำเองต้องมีชื่อและสถานะเป็นตัวเลข ในตัวอย่างชื่อบอกว่าเป็นงานอัปโหลด ค่าเป็นเปอร์เซ็นต์ในช่วงเริ่มต้นจากศูนย์ถึงหนึ่งร้อย วางป้ายที่มีความหมายไว้นอกแถบ เพราะองค์ประกอบลูกหลานของแถบถือเป็นส่วนแสดงผลเท่านั้น",
+      "ใช้แสดงค่าที่วัดได้ในช่วงหนึ่ง เช่น พื้นที่จัดเก็บที่ใช้ไป ค่าเพิ่มหรือลดได้โดยไม่เกี่ยวกับการเสร็จสิ้นงาน"
+    ],
+    "css": ".upload {\n  display: grid;\n  gap: .5em;\n}\n.upload progress {\n  width: 100%;\n  accent-color: #216899;\n}",
+    "html": "<div class=\"upload\" lang=\"en\">\n  <label for=\"file\">Upload report</label>\n  <progress id=\"file\" value=\"12\" max=\"20\">60%</progress>\n</div>",
+    "source": "https://html.spec.whatwg.org/multipage/form-elements.html#the-progress-element"
+  },
+  {
+    "id": "one-fraction",
+    "en": [
+      "Drive the display from a single fraction",
+      "Suppose six of eight equal batches are done. Divide six by eight once. Send `.75` to the scale, `75` to `aria-valuenow` and a localized `75%` to the visible text. For batches with different file sizes, count bytes instead if the message promises the fraction transferred. Check for an absent or zero total before dividing.",
+      "CSS `clamp()` limits the scale to a range from zero to one. It cannot correct the accessible value. Validate the data before updating all three outputs. Set the origin on the right for a right-to-left upload display. Keep the track and the number unscaled."
+    ],
+    "tw": [
+      "從單一比例產生所有顯示",
+      "假設八批等量資料已完成六批。先算出六除以八的結果。縮放比例用 `.75`，`aria-valuenow` 用 `75`，畫面文字則顯示在地格式的 `75%`。若每批檔案大小不同，訊息又表示傳輸比例，就改算位元組。相除前先排除總量缺漏或為零的情況。",
+      "CSS 的 `clamp()` 會把縮放比例限制在零到一之間，但無法修正無障礙數值。更新三個輸出前先驗證資料。上傳介面若由右至左，將原點設在右側。軌道和數字都不要一起縮放。"
+    ],
+    "cn": [
+      "用一个比例生成所有显示",
+      "假设八批等量数据已完成六批。先算出六除以八的结果。缩放比例用 `.75`，`aria-valuenow` 用 `75`，画面文字显示本地格式的 `75%`。若每批文件大小不同，消息又表示传输比例，就改算字节。相除前先排除总量缺失或为零的情况。",
+      "CSS 的 `clamp()` 会把缩放比例限制在零到一之间，但无法修正无障碍数值。更新三个输出前先验证数据。上传界面若从右到左，将原点设在右侧。轨道和数字都不要一起缩放。"
+    ],
+    "ja": [
+      "一つの割合から表示を作る",
+      "同量の 8 組のうち 6 組が完了したとします。6 を 8 で一度だけ割り、倍率には `.75`、`aria-valuenow` には `75`、表示テキストには地域の形式に合わせた `75%` を渡します。組ごとにファイルサイズが異なり、転送量の割合を示すならバイト数で計算します。割る前に総量が不明またはゼロの場合を確認します。",
+      "CSS の `clamp()` は倍率を 0 から 1 の範囲に収めますが、支援技術に伝わる値までは直せません。三つの出力を更新する前にデータを検証します。右から左に進む表示では原点を右に置きます。トラックと数値には倍率をかけません。"
+    ],
+    "ko": [
+      "비율 하나로 모든 표시 만들기",
+      "크기가 같은 여덟 묶음 중 여섯 개가 완료되었다고 합시다. 6을 8로 한 번만 나눕니다. 배율에는 `.75`, `aria-valuenow`에는 `75`, 보이는 텍스트에는 지역 형식에 맞춘 `75%`를 전달합니다. 묶음마다 파일 크기가 다르고 전송량 비율을 표시한다면 바이트 단위로 계산합니다. 나누기 전에 전체 값이 없거나 0인지 확인합니다.",
+      "CSS의 `clamp()`는 배율을 0과 1 사이로 제한하지만 접근성 값까지 고칠 수는 없습니다. 세 출력을 갱신하기 전에 데이터를 검증합니다. 오른쪽에서 왼쪽으로 진행하는 표시라면 원점을 오른쪽에 둡니다. 트랙과 숫자는 확대하거나 축소하지 않습니다."
+    ],
+    "th": [
+      "ใช้สัดส่วนเดียวกำหนดทุกส่วนที่แสดง",
+      "สมมติว่าข้อมูลแปดชุดขนาดเท่ากันเสร็จไปหกชุด หารหกด้วยแปดครั้งเดียว ส่ง `.75` ให้ค่าสเกล `75` ให้ `aria-valuenow` และแสดง `75%` ตามรูปแบบท้องถิ่น ถ้าไฟล์แต่ละชุดมีขนาดต่างกันและข้อความบอกสัดส่วนที่ส่งแล้ว ให้ใช้จำนวนไบต์แทน ตรวจว่ามียอดรวมและไม่เป็นศูนย์ก่อนหาร",
+      "ฟังก์ชัน `clamp()` ใน CSS จำกัดค่าสเกลให้อยู่ในช่วง 0 ถึง 1 แต่แก้ค่าที่ส่งให้เทคโนโลยีสิ่งอำนวยความสะดวกไม่ได้ ตรวจข้อมูลก่อนอัปเดตทั้งสามส่วน ถ้าแถบอัปโหลดเริ่มจากขวาไปซ้ายให้ตั้งจุดกำเนิดทางขวา อย่าปรับสเกลรางและตัวเลข"
+    ],
+    "css": ".track {\n  background: #d5eafa;\n  border-radius: .5rem;\n  overflow: hidden;\n}\n.fill {\n  height: 1rem;\n  background: #216899;\n  scale: clamp(0, var(--fraction), 1) 1;\n  transform-origin: left;\n}\n.fill:dir(rtl) {\n  transform-origin: right;\n}",
+    "html": "<div lang=\"en\">\n  <span id=\"job\">Upload reports</span>\n  <span aria-hidden=\"true\">75%</span>\n  <div class=\"track\" role=\"progressbar\" aria-labelledby=\"job\"\n       aria-valuenow=\"75\" style=\"--fraction: .75\">\n    <div class=\"fill\"></div>\n  </div>\n</div>",
+    "source": "https://www.w3.org/TR/wai-aria-1.2/#progressbar"
+  },
+  {
+    "id": "unknown-total",
+    "en": [
+      "Handle waiting and retries",
+      "If the server has not supplied a total, omit `aria-valuenow` from a custom progress bar and replace the percentage with an explicit waiting message. A full-width static fill can look complete. Switch to a clearly different presentation until a reliable fraction becomes available.",
+      "Treat transfer and processing as separate stages if the file still needs validation after it arrives. Announce important milestones such as validation beginning, completion or the need to retry through a separate status message. A progress bar does not automatically announce every change. Posting a live message for each byte update can overwhelm a listener."
+    ],
+    "tw": [
+      "處理等待與重試",
+      "若伺服器還沒提供總量，自訂進度條先省略 `aria-valuenow`，用明確的等待訊息取代百分比。靜止的滿版色條看起來像已完成。在取得可信的比例前，請換用明顯不同的呈現方式。",
+      "若檔案送達後仍須驗證，將傳輸和處理視為不同階段。另用狀態訊息告知開始驗證、完成或需要重試等重要進展。進度條不會自動朗讀每次變更。若每次位元組數更新都發出即時訊息，聆聽者可能應接不暇。"
+    ],
+    "cn": [
+      "处理等待与重试",
+      "若服务器尚未提供总量，自定义进度条先省略 `aria-valuenow`，用明确的等待消息替换百分比。静止的满宽色条看起来像已完成。在获得可靠的比例前，请换用明显不同的呈现方式。",
+      "若文件送达后仍须验证，将传输和处理视为不同阶段。单独使用状态消息告知开始验证、完成或需要重试等重要进展。进度条不会自动朗读每次变化。若每次字节数更新都发出实时消息，听众可能应接不暇。"
+    ],
+    "ja": [
+      "待機と再試行を扱う",
+      "サーバーから総量が届く前は独自のバーの `aria-valuenow` を省き、割合の代わりに待機中だと明示します。幅いっぱいに塗った静止状態は完了に見えます。信頼できる割合が分かるまでは明確に異なる表示に切り替えます。",
+      "ファイルの到着後に検証が必要なら、転送と処理を別の段階として扱います。検証開始、完了、再試行が必要な状態など重要な節目は別のステータスメッセージで伝えます。進捗バーの変更は毎回自動で読み上げられるとは限りません。バイト数の更新ごとにライブメッセージを送ると聞き手が追いつけなくなります。"
+    ],
+    "ko": [
+      "대기와 재시도 처리하기",
+      "서버에서 전체 크기를 받기 전에는 사용자 정의 표시줄에서 `aria-valuenow`를 빼고 백분율 대신 명확한 대기 문구를 씁니다. 정지된 색이 전체 너비를 채우면 완료된 것처럼 보입니다. 신뢰할 수 있는 비율이 생길 때까지 확연히 다른 표시로 바꿉니다.",
+      "파일 도착 후에도 검증이 필요하면 전송과 처리를 별도 단계로 취급합니다. 검증 시작, 완료, 재시도 필요 같은 중요한 변화는 별도 상태 메시지로 알립니다. 진행률 표시줄이 모든 변경을 자동으로 읽어 주지는 않습니다. 바이트 수가 갱신될 때마다 실시간 메시지를 보내면 듣는 사람이 따라가기 어렵습니다."
+    ],
+    "th": [
+      "รับมือช่วงรอและการลองใหม่",
+      "ถ้าเซิร์ฟเวอร์ยังไม่ส่งยอดรวมมา ให้ละ `aria-valuenow` ในแถบที่ทำเองและแทนเปอร์เซ็นต์ด้วยข้อความบอกว่ากำลังรอ แถบสีที่นิ่งเต็มความกว้างอาจดูเหมือนเสร็จแล้ว ใช้รูปแบบที่ต่างกันชัดเจนจนกว่าจะคำนวณสัดส่วนได้อย่างน่าเชื่อถือ",
+      "ถ้าต้องตรวจไฟล์หลังส่งถึง ให้แยกขั้นตอนการส่งและการประมวลผล แจ้งเหตุการณ์สำคัญอย่างเริ่มตรวจสอบ เสร็จสิ้น หรือต้องลองใหม่ผ่านข้อความสถานะแยกต่างหาก แถบความคืบหน้าไม่ได้ประกาศทุกการเปลี่ยนแปลงโดยอัตโนมัติ การส่งข้อความสดทุกครั้งที่จำนวนไบต์เปลี่ยนอาจทำให้ผู้ฟังตามไม่ทัน"
+    ],
+    "source": "https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA25"
+  },
+  {
+    "id": "edge-values",
+    "en": [
+      "Test zero, a sliver and a full bar",
+      "Start at zero, then test one percent. On a `200px` track that is just `2px` of paint before corner clipping. Put rounding on the track to avoid flattening the fill’s own curves as it scales. Keep the number readable even if a tiny sliver becomes hard to see. At full completion, inspect both ends for a remaining gap.",
+      "Repeat in forced colors. Background fills may collapse to the same system color. Retain the numeric label, add a visible track outline and inspect the result with the user’s palette. If you animate changes, compare rapid updates with a stalled upload. A long transition can lag far behind the reported number. Respect a preference for reduced motion. This version uses a border as tall as the fill to keep the amount visible."
+    ],
+    "tw": [
+      "測試零、極小值與滿格",
+      "從零開始，再試百分之一。軌道長 `200px` 時，裁切圓角前只有 `2px` 的色條。把圓角設在軌道上，避免填色層縮放時壓扁自己的曲線。即使窄色條很難看見，數字也要能讀。全部完成時，檢查兩端是否仍有空隙。",
+      "在強制色彩模式下重試。不同背景可能都變成相同的系統色。保留數字標籤，加上可見的軌道外框，並用使用者的色盤檢查效果。若加入過場，請比較快速更新和上傳停滯時的表現。過場太長可能遠遠落後於顯示的數字。也請尊重減少動態效果的偏好。這個版本用和填色層一樣高的邊框保留可見的進度。"
+    ],
+    "cn": [
+      "测试零、极小值和满格",
+      "从零开始，再试百分之一。轨道长 `200px` 时，裁剪圆角前只有 `2px` 的色条。把圆角设在轨道上，避免填充层缩放时压扁自身的曲线。即使窄色条很难看见，数字也要能读。全部完成时，检查两端是否仍有空隙。",
+      "在强制颜色模式下重试。不同背景可能都变成相同的系统色。保留数字标签，加上可见的轨道轮廓，并用用户的调色板检查效果。若加入过渡，请比较快速更新和上传停滞时的表现。过渡太长可能远远落后于显示的数字。也请尊重减少动态效果的偏好。这个版本用和填充层一样高的边框保留可见的进度。"
+    ],
+    "ja": [
+      "ゼロ、わずかな進捗、完了を試す",
+      "ゼロから始め、次に 1 パーセントを試します。トラックが `200px` なら角を切り取る前でも `2px` しか塗られません。倍率で塗りの層自身の曲線がつぶれないように角丸はトラックに付けます。細い線が見えにくくても数値を読めるようにします。完了時には両端に隙間がないか調べます。",
+      "強制カラーモードでも試します。複数の背景が同じシステム色になることがあります。数値ラベルを残し、トラックに見える輪郭を付け、利用者の配色で確認します。動きを加える場合は頻繁に更新する場合と転送が止まった場合を比べます。長いトランジションは数値より大きく遅れます。動きを抑える設定にも対応します。この例では塗りの高さと同じ太さの境界線で進み具合を見せます。"
+    ],
+    "ko": [
+      "0, 아주 작은 값, 완료 상태 확인하기",
+      "0에서 시작해 1퍼센트를 시험합니다. `200px` 트랙에서는 모서리를 자르기 전에도 `2px`만 칠해집니다. 채우는 층을 축소할 때 곡선이 찌그러지지 않도록 트랙에 둥근 모서리를 줍니다. 좁은 띠가 잘 안 보여도 숫자는 읽을 수 있게 합니다. 완료 시 양 끝에 여백이 남는지 확인합니다.",
+      "강제 색상 모드에서도 시험합니다. 서로 다른 배경이 같은 시스템 색으로 바뀔 수 있습니다. 숫자 레이블을 남기고 트랙 윤곽선을 표시한 뒤 사용자 색상표에서 확인합니다. 움직임을 추가했다면 빠르게 갱신될 때와 업로드가 멈췄을 때를 비교하세요. 긴 전환은 표시된 숫자보다 한참 늦을 수 있습니다. 동작 줄이기 설정도 따르세요. 이 예제는 채우는 층 높이만큼 두꺼운 테두리로 진행량을 표시합니다."
+    ],
+    "th": [
+      "ทดสอบค่าศูนย์ แถบเล็กมาก และเต็มราง",
+      "เริ่มที่ศูนย์แล้วทดสอบหนึ่งเปอร์เซ็นต์ บนรางกว้าง `200px` จะเห็นสีเพียง `2px` ก่อนตัดมุมมน กำหนดมุมมนที่รางเพื่อไม่ให้สเกลบีบส่วนโค้งของแถบสีเอง แม้แถบเล็กจนเห็นยาก ตัวเลขก็ยังต้องอ่านได้ เมื่อเสร็จให้ตรวจทั้งสองปลายว่ามีช่องว่างเหลือหรือไม่",
+      "ทดสอบซ้ำในโหมดบังคับสี พื้นหลังอาจถูกเปลี่ยนเป็นสีระบบเดียวกัน เก็บป้ายตัวเลขไว้ เพิ่มเส้นขอบนอกที่มองเห็นได้ให้ราง แล้วตรวจด้วยชุดสีของผู้ใช้ ถ้าเพิ่มการเคลื่อนไหว ให้เทียบตอนที่อัปเดตถี่กับตอนที่อัปโหลดค้าง ทรานซิชันยาวอาจตามตัวเลขไม่ทัน และควรเคารพการตั้งค่าการลดการเคลื่อนไหว ตัวอย่างนี้ใช้เส้นขอบหนาเท่าความสูงของแถบสีเพื่อให้เห็นปริมาณที่เสร็จแล้ว"
+    ],
+    "source": "https://drafts.csswg.org/css-color-adjust/#forced",
+    "css": "@media (forced-colors: active) {\n  .track {\n    outline: 1px solid CanvasText;\n  }\n  .fill {\n    box-sizing: border-box;\n    border-block-start: 1rem solid CanvasText;\n  }\n}"
+  }
+]

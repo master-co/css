@@ -1,0 +1,105 @@
+[
+  {
+    "id": "track-the-focus",
+    "en": [
+      "Trace the path in both directions",
+      "The first two links each need two of three columns. Link 2 cannot fit after link 1, so it starts the next row. Dense placement finds room for link 3 in the gap beside link 1. Scanning across the first row now gives 1, 3. The document still lists 1, 2, 3.",
+      "Start on link 1 and watch the focus outline. In this preview focus travels down `52px` to link 2, then back up to link 3. Use Shift and Tab together to reverse the path. Switch to `row` and repeat. The last movement from 2 to 3 now stays on the lower row."
+    ],
+    "tw": [
+      "正反向追蹤焦點路徑",
+      "前兩個連結在三欄中各需要兩欄。連結 1 後面放不下連結 2，所以連結 2 從下一列開始。密集配置找到連結 1 旁的空位，把連結 3 放進去。現在沿第一列閱讀會看到 1、3，文件順序仍為 1、2、3。",
+      "從連結 1 開始觀察焦點外框。在這個預覽裡，焦點先往下 `52px` 移到連結 2，再往上回到連結 3。同時按 Shift 和 Tab 鍵反向走一次。切換到 `row` 後重試。這時從 2 到 3 的最後一步會留在下方那一列。"
+    ],
+    "cn": [
+      "正反向追踪焦点路径",
+      "前两个链接在三列中各需要两列。链接 1 后面放不下链接 2，因此链接 2 从下一行开始。密集放置找到链接 1 旁的空位，把链接 3 放进去。现在沿第一行阅读会看到 1、3，文档顺序仍是 1、2、3。",
+      "从链接 1 开始观察焦点轮廓。在这个预览中，焦点先向下 `52px` 移到链接 2，再向上回到链接 3。同时按 Shift 和 Tab 键反向走一次。切换到 `row` 后重试。这时从 2 到 3 的最后一步会留在下面那一行。"
+    ],
+    "ja": [
+      "フォーカスの経路を往復する",
+      "最初の 2 つのリンクには 3 列のうち各 2 列が必要です。リンク 1 の後にはリンク 2 が入らず、次の行から始まります。隙間を詰めるとリンク 3 がリンク 1 の横に入ります。最初の行を横に読むと 1、3 ですが、文書順は 1、2、3 のままです。",
+      "リンク 1 からフォーカスの輪郭を追います。プレビューではリンク 2 へ `52px` 下がり、リンク 3 へ上がります。Shift と Tab を同時に押して逆にたどります。`row` に変えてもう一度試すと、最後に 2 から 3 へ移るときは下の行にとどまります。"
+    ],
+    "ko": [
+      "포커스 경로를 양방향으로 따라가기",
+      "첫 두 링크는 세 열 중 각각 두 열이 필요합니다. 1번 링크 뒤에 2번이 들어가지 않아 다음 행에서 시작합니다. 촘촘한 배치는 1번 옆의 빈자리에 3번을 넣습니다. 이제 첫 행을 가로로 보면 1, 3이지만 문서 순서는 여전히 1, 2, 3입니다.",
+      "1번 링크에서 시작해 포커스 윤곽선을 보세요. 미리 보기에서는 포커스가 `52px` 아래의 2번으로 갔다가 3번으로 올라옵니다. Shift와 Tab을 함께 눌러 반대로 이동하세요. `row`로 바꾸고 반복하면 마지막으로 2번에서 3번으로 이동할 때 아래 행에 그대로 있습니다."
+    ],
+    "th": [
+      "ตามเส้นทางโฟกัสทั้งสองทิศ",
+      "ลิงก์สองรายการแรกต้องใช้รายการละสองคอลัมน์จากสามคอลัมน์ พื้นที่หลังลิงก์ 1 ไม่พอให้ลิงก์ 2 จึงต้องเริ่มแถวถัดไป การจัดแบบหนาแน่นพบช่องข้างลิงก์ 1 พอดีสำหรับลิงก์ 3 เมื่ออ่านข้ามแถวแรกจึงเห็น 1, 3 แต่ลำดับในเอกสารยังเป็น 1, 2, 3",
+      "เริ่มที่ลิงก์ 1 แล้วดูเส้นแสดงโฟกัส ในตัวอย่างนี้โฟกัสจะลงมา `52px` ที่ลิงก์ 2 แล้วย้อนขึ้นไปลิงก์ 3 กด Shift พร้อม Tab เพื่อย้อนทาง เปลี่ยนเป็น `row` แล้วลองซ้ำ ตอนย้ายจาก 2 ไป 3 ในขั้นสุดท้ายจะยังอยู่แถวล่าง"
+    ],
+    "source": "https://www.w3.org/TR/css-grid-2/#placement-a11y"
+  },
+  {
+    "id": "remove-the-hole",
+    "en": [
+      "Remove the reason for the empty cell",
+      "For sequential steps, keep the markup in task order and let each link use one column. On wide screens, three equal columns fit a complete group. On narrow screens, a single column keeps the next step directly below the previous one. A deliberate empty cell can be easier to follow than a jump to an earlier row.",
+      "Check the placement rules at every breakpoint. Switching a grid to one column while leaving `span 2` on a link can create an implicit second column. Also remove any explicit coordinates or `order` rules that contradict the sequence."
+    ],
+    "tw": [
+      "先消除空格出現的原因",
+      "若步驟需要依序完成，請按操作順序安排標記，並讓每個連結只占一欄。寬螢幕用三個等寬欄排完一組。窄螢幕改成單欄，下一步就會緊接在前一步下方。刻意留一個空格，有時比跳回前一列更容易理解。",
+      "在各個斷點檢查配置規則。若網格改成單欄，連結上卻還有 `span 2`，就可能多出隱含的第二欄。也請移除與步驟順序衝突的明確座標或 `order` 規則。"
+    ],
+    "cn": [
+      "先消除出现空格的原因",
+      "如果步骤需要依次完成，请按操作顺序组织标记，让每个链接只占一列。宽屏用三个等宽列排完一组。窄屏改为单列，下一步就会紧接在上一步下方。刻意留一个空格，有时比跳回上一行更容易理解。",
+      "在各断点检查放置规则。如果网格改成单列，链接上却还保留 `span 2`，就可能多出隐式的第二列。也请移除与步骤顺序冲突的显式坐标或 `order` 规则。"
+    ],
+    "ja": [
+      "空きセルができる原因を取り除く",
+      "順番のある手順では操作順にマークアップし、各リンクに 1 列ずつ使います。広い画面なら均等な 3 列に 1 組を収めます。狭い画面では 1 列にすると次の手順が直前の手順の真下に来ます。前の行に戻るより空きセルを残すほうが分かりやすい場合もあります。",
+      "各ブレークポイントで配置規則を確かめます。グリッドを 1 列にしてもリンクに `span 2` が残っていると暗黙の 2 列目ができることがあります。手順と矛盾する明示的な位置指定や `order` も外します。"
+    ],
+    "ko": [
+      "빈칸이 생기는 원인 없애기",
+      "순서가 있는 단계는 작업 순서대로 마크업하고 각 링크가 한 열씩 쓰게 합니다. 넓은 화면에서는 균등한 세 열에 한 묶음을 놓습니다. 좁은 화면에서는 한 열로 두면 다음 단계가 이전 단계 바로 아래에 놓입니다. 앞 행으로 뛰는 것보다 빈칸을 의도적으로 남기는 편이 더 따라가기 쉬울 때도 있습니다.",
+      "중단점마다 배치 규칙을 확인하세요. 그리드를 한 열로 바꿔도 링크에 `span 2`가 남으면 암시적 두 번째 열이 생길 수 있습니다. 단계 순서와 충돌하는 명시적 좌표나 `order` 규칙도 제거하세요."
+    ],
+    "th": [
+      "แก้สาเหตุที่ทำให้เกิดช่องว่าง",
+      "เมื่อขั้นตอนต้องเรียงตามลำดับ ให้เขียนมาร์กอัปตามลำดับงานและให้แต่ละลิงก์ใช้หนึ่งคอลัมน์ จอกว้างใช้สามคอลัมน์เท่ากันวางได้ครบชุด ส่วนจอแคบใช้คอลัมน์เดียวเพื่อให้ขั้นตอนถัดไปอยู่ใต้ขั้นตอนก่อนหน้า การเว้นเซลล์ว่างไว้อาจทำให้ตามลำดับง่ายกว่าการกระโดดย้อนกลับไปแถวก่อนหน้า",
+      "ตรวจการวางที่ทุกเบรกพอยต์ หากเปลี่ยนกริดเป็นคอลัมน์เดียวแต่ยังมี `span 2` บนลิงก์ อาจเกิดคอลัมน์ที่สองโดยอัตโนมัติ นำพิกัดที่ระบุไว้หรือกฎ `order` ที่ขัดกับลำดับขั้นตอนออกด้วย"
+    ],
+    "css": ".steps {\n  display: grid;\n  grid-auto-flow: row;\n  grid-template-columns: minmax(0, 1fr);\n  gap: 0.75rem;\n}\n.steps > a {\n  grid-area: auto;\n  overflow-wrap: anywhere;\n}\n@media (min-width: 36rem) {\n  .steps {\n    grid-template-columns: repeat(3, minmax(0, 1fr));\n  }\n}",
+    "html": "<nav class=\"steps\" aria-label=\"CSS Grid\">\n  <a href=\"/learn-css/display\" tabindex=\"0\">1 · display</a>\n  <a href=\"/learn-css/grid-template-columns\" tabindex=\"0\">2 · grid-template-columns</a>\n  <a href=\"/learn-css/gap\" tabindex=\"0\">3 · gap</a>\n</nav>"
+  },
+  {
+    "id": "verify-sequence",
+    "en": [
+      "Could a reading-order rule solve it?",
+      "Some browsers support `reading-flow: grid-rows` to follow the rendered rows during sequential navigation. Applied to this dense grid, that can produce 1, 3, 2 for the keyboard too. The order still misrepresents the task. Check that the sequence makes sense before trying to match focus to the pixels.",
+      "Test with the longest labels at narrow widths, with styles disabled and with a screen reader. Listen to the order of the steps, then tab through them. Both paths should make sense without relying on where each link appears."
+    ],
+    "tw": [
+      "能用閱讀順序規則解決嗎？",
+      "部分瀏覽器支援 `reading-flow: grid-rows`，可讓循序導覽依照畫面上的列順序進行。套用在這個密集配置的網格，鍵盤順序也可能變成 1、3、2。這個順序仍與操作步驟不符。讓焦點配合畫面之前，先確認順序是否合理。",
+      "在窄版面使用最長的標籤，另外停用樣式並用螢幕閱讀器測試。先聽步驟的報讀順序，再按 Tab 逐一走過。即使不知道每個連結在畫面上的位置，這兩條路徑也應該容易理解。"
+    ],
+    "cn": [
+      "能用阅读顺序规则解决吗？",
+      "部分浏览器支持 `reading-flow: grid-rows`，可以让顺序导航按照画面上的行顺序进行。应用在这个密集放置的网格中，键盘顺序也可能变成 1、3、2。这个顺序仍与操作步骤不符。让焦点配合画面之前，先确认顺序是否合理。",
+      "在窄布局中使用最长的标签，另外禁用样式并用屏幕阅读器测试。先听步骤的朗读顺序，再按 Tab 逐个经过。即使不知道每个链接在画面上的位置，这两条路径也应该容易理解。"
+    ],
+    "ja": [
+      "読み上げ順の指定で解決できるか",
+      "一部のブラウザーでは `reading-flow: grid-rows` で、順次移動を描画された行の順に合わせられます。この詰めたグリッドに適用するとキーボードの順序も 1、3、2 になる場合があります。これでは手順の意味が崩れたままです。フォーカスを見た目に合わせる前に順序自体が適切か確認します。",
+      "幅を狭くして最も長いラベルで試し、スタイルを外した場合やスクリーンリーダーでも試してください。手順の読み上げ順を聞いた後、Tab キーでたどります。画面上の位置に頼らなくても両方の経路が理解できるようにしましょう。"
+    ],
+    "ko": [
+      "읽기 순서 규칙으로 해결할 수 있을까?",
+      "일부 브라우저는 `reading-flow: grid-rows`로 순차 탐색을 화면에 그려진 행 순서에 맞출 수 있습니다. 이 촘촘한 그리드에 적용하면 키보드 순서도 1, 3, 2가 될 수 있습니다. 여전히 작업 순서와 맞지 않습니다. 포커스를 화면에 맞추기 전에 순서 자체가 적절한지 확인하세요.",
+      "좁은 너비에서 가장 긴 레이블로 시험하고 스타일을 끈 상태와 스크린 리더로도 확인하세요. 단계가 읽히는 순서를 들은 다음 Tab 키로 이동합니다. 두 경로 모두 화면의 링크 위치에 의존하지 않고 이해할 수 있어야 합니다."
+    ],
+    "th": [
+      "กฎลำดับการอ่านช่วยแก้ได้ไหม",
+      "บางเบราว์เซอร์รองรับ `reading-flow: grid-rows` เพื่อให้การนำทางตามลำดับตามแถวที่แสดง เมื่อนำมาใช้กับกริดหนาแน่นนี้ ลำดับแป้นพิมพ์อาจกลายเป็น 1, 3, 2 ด้วย แต่ยังผิดลำดับงานอยู่ ตรวจให้แน่ใจก่อนว่าลำดับสมเหตุผลแล้วจึงค่อยจับคู่โฟกัสกับตำแหน่งที่เห็น",
+      "ทดสอบป้ายที่ยาวที่สุดในพื้นที่แคบ ลองปิดสไตล์และทดสอบด้วยโปรแกรมอ่านหน้าจอ ฟังลำดับขั้นตอนแล้วกด Tab ผ่านแต่ละขั้น ทั้งสองเส้นทางควรเข้าใจได้โดยไม่ต้องอาศัยตำแหน่งลิงก์บนจอ"
+    ],
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/reading-flow"
+  }
+]

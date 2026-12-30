@@ -1,0 +1,398 @@
+[
+  {
+    "id": "outer-and-inner",
+    "en": [
+      "Read display from the outside and the inside",
+      "Take a status label that contains a dot and a word. Should the label sit beside a sentence or begin a new block? That is a decision about its outer display type. Should the dot and the word use ordinary text layout or align together as flex items? That is a decision about its inner display type.",
+      "In the preview both `block` and `flex` give the section a block-level outer box. Its specified width stays `200px`. Switching the inner layout changes how the three children use that space. Each child starts as a block in normal flow, taking a line of its own. In the flex row the three participate side by side and `align-items: center` centers them vertically.",
+      "The single keyword `flex` is short for `block flex`. To keep the same inner behavior while placing the container within a line of text, change the outside to inline with `inline-flex`."
+    ],
+    "tw": [
+      "從外到內讀懂 display",
+      "想像一個狀態標籤，裡面有圓點和文字。整個標籤該放在句子旁邊，還是另起一個區塊？這由外部顯示類型決定。標籤裡的圓點與文字該照一般文字排版，還是當作 Flex 項目一起對齊？這由內部顯示類型決定。",
+      "預覽中的 `block` 和 `flex` 都讓 section 在外層以區塊盒參與排版。指定的寬度維持 `200px`。改變內部排版後，三個子元素使用空間的方式就不同了。起初它們是正常排版中的區塊，各占一行。切到 Flex 橫列後，三者並排，`align-items: center` 讓它們垂直置中。",
+      "單一關鍵字 `flex` 是 `block flex` 的簡寫。若想保留相同的內部排版，又讓容器排進一行文字中，可以用 `inline-flex` 把外部顯示類型改成行內。"
+    ],
+    "cn": [
+      "从外到内读懂 display",
+      "想象一个状态标签，里面有圆点和文字。整个标签应该放在句子旁边，还是另起一个块？这由外部显示类型决定。标签里的圆点和文字应该按普通文本排版，还是作为 Flex 项一起对齐？这由内部显示类型决定。",
+      "预览中的 `block` 和 `flex` 都让 section 在外层以块级盒参与布局。指定宽度保持为 `200px`。改变内部布局后，三个子元素使用空间的方式就不同了。起初它们是常规流中的块，各占一行。切到 Flex 横排后，三者并排，`align-items: center` 让它们垂直居中。",
+      "单个关键字 `flex` 是 `block flex` 的简写。要保留相同的内部布局，又让容器排进一行文字，可以用 `inline-flex` 把外部显示类型改成行内。"
+    ],
+    "ja": [
+      "display を外側と内側から読む",
+      "丸印と文字が入った状態ラベルを考えます。ラベル全体を文の横に置くか、新たなブロックとして始めるかは外側の表示型で決まります。中の丸印と文字を通常のテキストとして並べるか、フレックス項目としてそろえるかは内側の表示型で決まります。",
+      "プレビューの `block` と `flex` はどちらも section を外側ではブロックレベルのボックスにします。指定幅は `200px` のままです。内側の配置を切り替えると、三つの子の空間の使い方が変わります。最初は通常フローのブロックとして一つずつ行を使います。フレックスにすると三つが横に並び、`align-items: center` で縦方向の中央にそろいます。",
+      "一語の `flex` は `block flex` の省略形です。内側の配置を保ってコンテナーを文中に置きたければ、`inline-flex` で外側をインラインにします。"
+    ],
+    "ko": [
+      "display를 바깥과 안쪽에서 읽기",
+      "점과 단어가 들어 있는 상태 레이블을 떠올려 보세요. 레이블 전체를 문장 옆에 놓을지 새 블록으로 시작할지는 바깥 표시 유형이 결정합니다. 안쪽의 점과 단어를 일반 텍스트로 놓을지 플렉스 항목으로 나란히 정렬할지는 안쪽 표시 유형이 결정합니다.",
+      "미리 보기에서 `block`과 `flex`는 모두 section의 바깥 상자를 블록 수준으로 만듭니다. 지정한 너비는 `200px` 그대로입니다. 안쪽 배치를 바꾸면 세 자식이 공간을 쓰는 방식이 달라집니다. 처음에는 일반 흐름의 블록으로 각자 한 줄씩 차지합니다. 플렉스 행에서는 셋이 나란히 놓이고 `align-items: center`가 세로로 가운데 정렬합니다.",
+      "한 단어인 `flex`는 `block flex`를 줄인 표기입니다. 안쪽 배치를 유지하면서 컨테이너를 글줄 안에 놓으려면 `inline-flex`로 바깥을 인라인으로 바꾸세요."
+    ],
+    "th": [
+      "อ่าน display จากด้านนอกและด้านใน",
+      "ลองนึกถึงป้ายสถานะที่มีจุดกับข้อความ จะวางป้ายทั้งอันไว้ข้างประโยคหรือขึ้นบล็อกใหม่ขึ้นกับชนิดการแสดงผลด้านนอก ส่วนจะจัดจุดกับข้อความเหมือนข้อความปกติหรือจัดแนวเป็นรายการเฟล็กซ์ด้วยกันขึ้นกับชนิดการแสดงผลด้านใน",
+      "ในตัวอย่างทั้ง `block` และ `flex` ทำให้กล่องนอกของ section เป็นระดับบล็อก ความกว้างที่กำหนดยังเป็น `200px` เมื่อเปลี่ยนการจัดวางด้านใน ลูกทั้งสามจะใช้พื้นที่ต่างไป ตอนแรกเป็นบล็อกในผังปกติ กินพื้นที่คนละบรรทัด เมื่อเปลี่ยนเป็นแถวเฟล็กซ์ ทั้งสามจะวางข้างกันและ `align-items: center` จัดให้อยู่กึ่งกลางแนวตั้ง",
+      "คีย์เวิร์ด `flex` คำเดียวเขียนย่อจาก `block flex` หากต้องการคงผังด้านในแต่แทรกคอนเทนเนอร์ในบรรทัดข้อความ ให้ใช้ `inline-flex` เพื่อเปลี่ยนด้านนอกเป็นอินไลน์"
+    ],
+    "source": "https://www.w3.org/TR/css-display-3/#the-display-properties"
+  },
+  {
+    "id": "choose-a-box",
+    "keys": [
+      "inline",
+      "block",
+      "inline-block",
+      "flex",
+      "grid",
+      "flow-root",
+      "contents",
+      "none"
+    ],
+    "en": [
+      "Choose a box for the job",
+      "Let a phrase participate in the current line and break across lines with the surrounding text. On an ordinary non-replaced inline box, width and height do not set the dimensions.",
+      "Start a block in normal flow. With automatic width in an ordinary block container, the box generally uses the space available after margins, padding and borders.",
+      "Keep the box together within a text line while accepting width and height. A small counter can use this to reserve space for three digits.",
+      "Lay out the children along one main axis. A toolbar can share leftover width between a title and controls. Use `inline-flex` for the same internal arrangement within text.",
+      "Define rows and columns shared across several items. A form can align labels in one column and fields in another. Use `inline-grid` to keep the grid within an inline run.",
+      "Keep normal flow inside an independent block formatting context. Useful for a paragraph with a floated illustration that must contribute to the parent’s automatic height.",
+      "For a plain wrapper, omit its own box and let its contents participate in the surrounding layout. Check what happens to the wrapper’s role and box styling.",
+      "Omit the element’s box and its subtree from layout. In Master CSS the corresponding class is `hidden`. Other items can occupy the released space."
+    ],
+    "tw": [
+      "依任務選擇盒子類型",
+      "讓片語加入當前這一行，跟著前後文字一起換行。一般非替換行內盒的尺寸不受寬高設定控制。",
+      "在正常排版中另起一個區塊。在一般區塊容器裡，寬度為自動時通常會用完扣除外距、內距與邊框後的可用空間。",
+      "讓整個盒子留在文字行內，並能指定寬高。小型計數器可用它預留三位數的空間。",
+      "沿一條主軸排列子元素。工具列能讓標題和控制項分配剩餘寬度。若要在文字內採用相同排列，可用 `inline-flex`。",
+      "定義多個項目共用的列與欄。表單能把標籤對齊在一欄、欄位放在另一欄。用 `inline-grid` 可將網格排進一行文字中。",
+      "在獨立的區塊格式化上下文中維持正常排版。段落裡的浮動插圖若要計入父元素的自動高度，這個值就很實用。",
+      "一般包裝元素可以略去自己的盒子，讓內容參與外層排版。請確認包裝元素的語意角色與盒子樣式受到什麼影響。",
+      "讓元素與整棵子樹都不產生參與排版的盒子。Master CSS 對應的 class 是 `hidden`。其他項目能使用空出來的空間。"
+    ],
+    "cn": [
+      "按任务选择盒子类型",
+      "让短语加入当前行，跟着前后文字一起换行。普通非替换行内盒的尺寸不受宽高设置控制。",
+      "在常规流中另起一个块。在普通块容器里，宽度为自动时通常会用完扣除外边距、内边距和边框后的可用空间。",
+      "让整个盒子留在文字行内，并能指定宽高。小型计数器可以用它预留三位数的空间。",
+      "沿一条主轴排列子元素。工具栏能让标题和控件分配剩余宽度。如果要在文字内采用相同排列，可以用 `inline-flex`。",
+      "定义多个项目共享的行和列。表单可以把标签对齐在一列，输入框放在另一列。用 `inline-grid` 能把网格放进一行文字中。",
+      "在独立的块格式化上下文中保持常规流。当段落里的浮动插图需要计入父元素的自动高度时，这个值很实用。",
+      "普通包裹元素可以略去自己的盒子，让内容参与外层布局。请确认包裹元素的语义角色和盒子样式受到什么影响。",
+      "让元素和整棵子树都不生成参与布局的盒子。Master CSS 对应的类是 `hidden`。其他项可以使用空出来的空间。"
+    ],
+    "ja": [
+      "目的に合うボックスを選ぶ",
+      "語句を現在の行に入れ、周囲の文字と一緒に折り返します。通常の非置換インラインボックスでは幅と高さの指定で寸法を決められません。",
+      "通常フローで新しいブロックを始めます。通常のブロックコンテナーで幅が自動なら、一般にマージン、パディング、境界線を引いた残りの幅を使います。",
+      "ボックスを一まとまりで行に置き、幅と高さを指定できます。小さなカウンターに三桁分の幅を取るときに使えます。",
+      "子を一つの主軸に沿って並べます。ツールバーならタイトルと操作部に余りを配分できます。文中で同じ配置にするには `inline-flex` を使います。",
+      "複数の項目が共有する行と列を定義します。フォームでラベルと入力欄を別々の列にそろえられます。グリッドを文中に置くには `inline-grid` を使います。",
+      "独立したブロック整形コンテキストの中で通常フローを使います。段落内で浮動させた図を親の自動の高さに含めたいときに役立ちます。",
+      "通常の囲み要素のボックスを省き、中身を周囲の配置に参加させます。囲み要素の役割とボックスのスタイルへの影響を確認します。",
+      "要素とその部分木をレイアウトから外します。Master CSS では `hidden` クラスが対応します。空いた場所はほかの項目が使えます。"
+    ],
+    "ko": [
+      "용도에 맞는 상자 고르기",
+      "어구를 현재 글줄에 넣고 주변 글자와 함께 줄을 바꿉니다. 일반적인 비대체 인라인 상자는 너비와 높이를 지정해도 그 값으로 크기가 정해지지 않습니다.",
+      "일반 흐름에서 새 블록을 시작합니다. 보통 블록 컨테이너에서 너비가 자동이면 바깥 여백과 안쪽 여백, 테두리를 빼고 남은 너비를 씁니다.",
+      "글줄 안에 상자를 한 덩어리로 놓으면서 너비와 높이를 지정할 수 있습니다. 작은 카운터에 세 자리 숫자 공간을 확보할 때 쓸 수 있습니다.",
+      "자식을 한 주축을 따라 놓습니다. 도구 모음의 제목과 컨트롤에 남은 너비를 배분할 수 있습니다. 글줄 안에서 같은 배치를 쓰려면 `inline-flex`를 선택하세요.",
+      "여러 항목이 공유하는 행과 열을 정의합니다. 폼에서 레이블과 입력란을 각각 다른 열에 맞출 수 있습니다. 그리드를 글줄에 놓으려면 `inline-grid`를 쓰세요.",
+      "독립적인 블록 서식 맥락 안에서 일반 흐름을 유지합니다. 문단의 플로팅 그림을 부모의 자동 높이에 포함해야 할 때 유용합니다.",
+      "일반 래퍼의 상자를 생략하고 내용을 주변 배치에 참여시킵니다. 래퍼의 역할과 상자 스타일에 미치는 영향을 확인하세요.",
+      "요소와 하위 트리의 상자를 배치에서 제외합니다. Master CSS에서는 `hidden` 클래스가 해당합니다. 빈자리는 다른 항목이 사용할 수 있습니다."
+    ],
+    "th": [
+      "เลือกกล่องให้เหมาะกับงาน",
+      "ให้วลีอยู่ในบรรทัดปัจจุบันและตัดบรรทัดตามข้อความรอบข้าง การกำหนดความกว้างและความสูงไม่มีผลต่อขนาดกล่องอินไลน์ขององค์ประกอบทั่วไปที่ไม่ได้ถูกแทนที่",
+      "เริ่มบล็อกใหม่ในผังปกติ เมื่อความกว้างเป็นอัตโนมัติในคอนเทนเนอร์บล็อกทั่วไป กล่องมักใช้พื้นที่ที่เหลือหลังหักระยะขอบนอก ระยะขอบใน และเส้นขอบ",
+      "เก็บกล่องเป็นชิ้นเดียวในบรรทัดพร้อมกำหนดความกว้างและความสูงได้ เช่น ตัวนับขนาดเล็กที่ต้องกันพื้นที่ไว้สามหลัก",
+      "เรียงลูกตามแกนหลักเดียว ในแถบเครื่องมือสามารถแบ่งความกว้างที่เหลือให้ชื่อกับส่วนควบคุม ใช้ `inline-flex` หากต้องการจัดด้านในแบบเดียวกันในบรรทัดข้อความ",
+      "กำหนดแถวและคอลัมน์ให้หลายรายการใช้ร่วมกัน ฟอร์มจึงจัดป้ายไว้คอลัมน์หนึ่งและช่องกรอกไว้อีกคอลัมน์ได้ ใช้ `inline-grid` หากต้องการแทรกกริดในบรรทัด",
+      "รักษาผังปกติภายในบริบทการจัดรูปแบบบล็อกแยก เหมาะเมื่ออยากให้ภาพที่ลอยในย่อหน้ามีส่วนกำหนดความสูงอัตโนมัติของแม่",
+      "ละกล่องขององค์ประกอบครอบทั่วไปแล้วให้เนื้อหาเข้าร่วมผังรอบข้าง ตรวจผลต่อบทบาทและสไตล์กล่องขององค์ประกอบครอบด้วย",
+      "นำกล่องขององค์ประกอบและลูกหลานออกจากผัง ใน Master CSS ใช้คลาส `hidden` รายการอื่นใช้พื้นที่ที่ว่างลงได้"
+    ],
+    "classes": "inline block inline-block flex inline-flex grid inline-grid flow-root contents hidden"
+  },
+  {
+    "id": "inline-status",
+    "en": [
+      "Keep a status badge with the sentence",
+      "The label here stays inside a paragraph. The badge participates in the line as a single unit, with room for words before and after it. A flex layout inside aligns the decorative dot with the label, and the gap belongs only between those two parts. In Master CSS, `inline-flex items-center gap(8)` handles that inner alignment with an `8px` gap.",
+      "Try `flex` on the badge instead. It becomes a block-level container in this paragraph, so the surrounding sentence breaks. The dot and word still align with each other. Next try `inline-block`. The badge sits inline again, but the inner arrangement now follows normal flow and the flex gap is gone.",
+      "Keep the status word as real text so the meaning survives if the dot disappears. On a narrow screen, make sure a translated label still fits when the whole badge moves to a new line."
+    ],
+    "tw": [
+      "把狀態標籤放進句子裡",
+      "這裡的標籤留在段落內。標籤在行內占一個完整的位置，前後都能接著文字。內部用 Flex 排版把裝飾圓點和文字對齊，間隔只留在這兩者之間。在 Master CSS 中，`inline-flex items-center gap(8)` 就能完成這種內部對齊，間隔為 `8px`。",
+      "試著把標籤改成 `flex`。它在段落裡成為區塊層級的容器，前後句子因此斷開，圓點與文字仍然彼此對齊。再試 `inline-block`，標籤會回到行內，裡面則改為正常排版，Flex 的間隔也不再生效。",
+      "用真正的文字寫出狀態，即使圓點消失也能保留意思。窄螢幕上，請確認整個標籤移到下一行時，翻譯後的狀態文字仍然放得下。"
+    ],
+    "cn": [
+      "把状态标签放进句子里",
+      "这里的标签留在段落内。标签在行内占一个完整的位置，前后都能接着文字。内部用 Flex 布局把装饰圆点和文字对齐，间隔只留在两者之间。在 Master CSS 中，`inline-flex items-center gap(8)` 能完成这种内部对齐，间隔为 `8px`。",
+      "试着把标签改成 `flex`。它在段落中成为块级容器，前后句子因此断开，圆点与文字依然彼此对齐。再试 `inline-block`，标签会回到行内，里面改用常规流，Flex 间隔也不再生效。",
+      "用真实的文字写出状态，即使圆点消失也能保留含义。在窄屏上，请确认整个标签移到下一行时，翻译后的状态文字依然放得下。"
+    ],
+    "ja": [
+      "文中に状態ラベルを置く",
+      "ラベルを段落内に置きます。行内で 1 つのまとまりとして扱われ、前後に文字が続きます。内側ではフレックスで飾りの丸印と文字をそろえ、二つの間にだけ隙間を取ります。Master CSS では `inline-flex items-center gap(8)` で内側をそろえ、間隔を `8px` にできます。",
+      "ラベルを `flex` に変えると段落内でブロックレベルのコンテナーになり、文が途中で分かれます。丸印と文字は引き続きそろっています。次に `inline-block` にするとラベルは行内に戻りますが、中は通常フローになり、フレックスの隙間は消えます。",
+      "丸印が消えても意味が伝わるように状態を実際の文字で書きます。幅が狭くてラベル全体が次の行に移るとき、翻訳後の文字も収まるか確認します。"
+    ],
+    "ko": [
+      "문장에 상태 배지 넣기",
+      "레이블을 문단 안에 놓습니다. 줄 안에서 하나의 단위로 배치되므로 앞뒤로 글자가 이어집니다. 안쪽에서는 플렉스로 장식 점과 글자를 정렬하고 둘 사이에만 간격을 둡니다. Master CSS에서는 `inline-flex items-center gap(8)`로 안쪽을 정렬하고 간격을 `8px`로 만들 수 있습니다.",
+      "배지에 `flex`를 써 보세요. 문단에서 블록 수준 컨테이너가 되어 문장이 앞뒤로 끊깁니다. 점과 글자는 여전히 나란히 정렬됩니다. 다음으로 `inline-block`을 쓰면 배지는 다시 글줄로 들어가지만 안쪽이 일반 흐름을 따르면서 플렉스 간격이 사라집니다.",
+      "점이 사라져도 의미가 남도록 상태를 실제 텍스트로 쓰세요. 좁은 화면에서 배지 전체가 다음 줄로 넘어갈 때 번역된 레이블도 잘 들어가는지 확인하세요."
+    ],
+    "th": [
+      "วางป้ายสถานะในประโยค",
+      "ป้ายนี้อยู่ในย่อหน้า ป้ายวางในบรรทัดเป็นหน่วยเดียว จึงมีข้อความก่อนและหลังได้ ด้านในใช้เฟล็กซ์จัดจุดตกแต่งกับคำให้ตรงกันและเว้นช่องว่างเฉพาะระหว่างสองส่วนนี้ ใน Master CSS ใช้ `inline-flex items-center gap(8)` เพื่อจัดด้านในและเว้น `8px` ได้",
+      "ลองเปลี่ยนป้ายเป็น `flex` ป้ายจะเป็นคอนเทนเนอร์ระดับบล็อกในย่อหน้านี้ ประโยครอบป้ายจึงแยกบรรทัด แต่จุดกับคำยังตรงกัน ลองเปลี่ยนเป็น `inline-block` ป้ายจะกลับไปอยู่ในบรรทัด ส่วนด้านในเปลี่ยนเป็นผังปกติและช่องว่างเฟล็กซ์หายไป",
+      "เขียนสถานะด้วยข้อความจริงเพื่อให้ยังสื่อความหมายแม้ไม่เห็นจุด บนจอแคบให้ตรวจว่าคำแปลยังพอดีเมื่อย้ายป้ายทั้งอันลงบรรทัดใหม่"
+    ],
+    "css": ".status {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  max-inline-size: 100%;\n}\n\n.status::before {\n  content: \"\";\n  display: inline-block;\n  width: 0.5em;\n  height: 0.5em;\n  flex-shrink: 0;\n  border-radius: 50%;\n  background: currentColor;\n}\n\n.status > span { overflow-wrap: anywhere; }",
+    "html": "<p>The service is <span class=\"status\"><span>online</span></span> today.</p>",
+    "classes": "inline-flex items-center gap(8)"
+  },
+  {
+    "id": "which-children",
+    "en": [
+      "Which children become layout items?",
+      "In the preview the section has three children in normal flow, so it has three flex items. Wrap B and C in one ordinary div and the section has two flex items. B and C follow the internal layout of that div. Setting `display: flex` on the section alone does not arrange every descendant in one row.",
+      "A run of text directly inside a flex container can also become an anonymous item. A stray slash between links can therefore take its own share of the spacing. Whitespace alone between the elements does not produce a visible item. Wrap intentional text in an element if you need to style or position that item independently.",
+      "An absolutely positioned child is outside normal flow. It takes no place in this distribution, even if its element appears between two other children in the markup."
+    ],
+    "tw": [
+      "哪些子元素會成為排版項目？",
+      "預覽中的 section 有三個正常排版的子元素，因此有三個 Flex 項目。若用一般的 div 包住 B 和 C，section 就只剩兩個 Flex 項目。B 和 C 會依照 div 內部的排版方式排列。單在 section 設定 `display: flex`，並不會把所有後代排成同一列。",
+      "Flex 容器裡直接出現的一段文字，也可能成為匿名項目。因此，連結之間多出的一個斜線可能會獨占一個位置，兩邊都有間隔。元素間如果只有空白字元，就不會產生可見項目。若想單獨設定這段文字的樣式或位置，可以把它包在元素裡。",
+      "絕對定位的子元素脫離正常排版。即使原始碼把它寫在其他兩個子元素之間，它也不會占用這次分配的空間。"
+    ],
+    "cn": [
+      "哪些子元素会成为布局项？",
+      "预览里的 section 有三个常规流中的子元素，因此有三个 Flex 项。如果用一个普通 div 包住 B 和 C，section 就只剩两个 Flex 项。B 和 C 按照 div 内部的布局方式排列。仅在 section 上设置 `display: flex`，不会把全部后代排到同一行。",
+      "Flex 容器中的一段直接文本也可能成为匿名项。所以链接之间多出来的一个斜杠可能独占一个位置，两边都有间隔。元素间如果只有空白字符，就不会产生可见项。需要单独设置这段文本的样式或位置时，可以把它包在元素里。",
+      "绝对定位的子元素脱离常规流。即使源码把它写在另外两个子元素之间，它也不会占用这次分配的空间。"
+    ],
+    "ja": [
+      "どの子が配置対象になるか",
+      "プレビューの section には通常フローの子が三つあるので、フレックス項目も三つです。B と C を通常の div で囲むと section の項目は二つになります。B と C はその div の内側の配置に従います。section に `display: flex` を指定しただけで子孫すべてが一行に並ぶわけではありません。",
+      "フレックスコンテナー直下にある一続きの文字も匿名の項目になり得ます。リンク間に残ったスラッシュにも独立した位置と前後の間隔が与えられることがあります。要素間の空白だけなら表示される項目は作られません。文字自体のスタイルや位置を指定したいときは要素で囲みます。",
+      "絶対配置の子は通常フローから外れます。マークアップでほかの子の間に書かれていても、この配分で場所を取りません。"
+    ],
+    "ko": [
+      "어떤 자식이 배치 항목이 될까?",
+      "미리 보기의 section에는 일반 흐름 안에 자식 세 개가 있으므로 플렉스 항목도 세 개입니다. B와 C를 일반 div로 감싸면 section의 플렉스 항목은 두 개가 됩니다. B와 C는 그 div 안의 배치 방식을 따릅니다. section에만 `display: flex`를 지정한다고 모든 자손이 한 줄에 놓이지는 않습니다.",
+      "플렉스 컨테이너 바로 아래의 연속된 텍스트도 익명 항목이 될 수 있습니다. 링크 사이에 남은 빗금 하나가 자리를 차지하고 양쪽에 간격이 생길 수도 있습니다. 요소 사이에 공백만 있다면 보이는 항목을 만들지 않습니다. 글자에 따로 스타일이나 위치를 지정하려면 요소로 감싸세요.",
+      "절대 위치로 지정한 자식은 일반 흐름에서 빠집니다. 마크업에서 다른 두 자식 사이에 놓였어도 이 공간 분배에서 자리를 차지하지 않습니다."
+    ],
+    "th": [
+      "ลูกใดกลายเป็นรายการสำหรับจัดวาง",
+      "ในตัวอย่าง section มีลูกที่อยู่ในผังปกติสามตัวจึงมีรายการเฟล็กซ์สามรายการ ถ้าครอบ B กับ C ใน div ธรรมดา section จะเหลือรายการเฟล็กซ์สองรายการ ส่วน B กับ C จะใช้การจัดวางภายใน div นั้น ตั้ง `display: flex` ที่ section อย่างเดียวจึงไม่ได้ทำให้ลูกหลานทั้งหมดเรียงแถวเดียว",
+      "ข้อความต่อเนื่องที่วางตรงในคอนเทนเนอร์เฟล็กซ์อาจกลายเป็นรายการนิรนาม เครื่องหมายทับที่หลงเหลือระหว่างลิงก์จึงอาจกินตำแหน่งหนึ่งและมีช่องว่างทั้งสองข้าง หากระหว่างองค์ประกอบมีแค่อักขระว่างจะไม่เกิดรายการที่มองเห็น หากต้องจัดสไตล์หรือตำแหน่งข้อความแยก ให้ใส่ไว้ในองค์ประกอบของตัวเอง",
+      "ลูกที่วางตำแหน่งแบบสัมบูรณ์อยู่นอกผังปกติ แม้เขียนคั่นระหว่างลูกอีกสองตัวในมาร์กอัปก็ไม่กินพื้นที่ที่กำลังแบ่งนี้"
+    ],
+    "source": "https://www.w3.org/TR/css-flexbox-1/#flex-items"
+  },
+  {
+    "id": "align-several-rows",
+    "en": [
+      "Align a second row with the first",
+      "A list of prices needs the amounts to line up beside product names of different lengths. A separate flex row for each pair divides the width independently. A single grid can measure every price to determine one common amount column, leaving the balance for names.",
+      "The first track can shrink to zero and allows the names to wrap. The `max-content` track asks for enough room for the widest unwrapped amount. Keep the prices short and test the longest currency format. A value wider than the container can force the grid to overflow.",
+      "Choosing `display: grid` alone creates a grid but leaves its explicit track list empty. Remove `grid-template-columns` in this example and observe the values filling one implicit column instead of the intended pair."
+    ],
+    "tw": [
+      "讓第二列對齊第一列",
+      "價目表要讓金額對齊，旁邊的品名卻長短不一。若每一組都使用獨立的 Flex 橫列，各列就會各自分配寬度。改用同一個網格，就能量測全部價格來決定共用的金額欄寬，剩餘寬度留給品名。",
+      "第一條軌道能縮到零，品名可以換行。`max-content` 軌道會要求足以容納最寬單行金額的空間。請讓價格保持簡短，並測試最長的貨幣格式。若某筆金額比容器寬，網格仍可能溢位。",
+      "單獨指定 `display: grid` 會建立網格，明確指定的軌道清單則是空的。移除範例的 `grid-template-columns`，觀察原本要排成兩欄的資料如何依序填進同一個隱含欄。"
+    ],
+    "cn": [
+      "让第二行对齐第一行",
+      "价目表要让金额对齐，旁边的品名却长短不一。如果每一组都使用独立的 Flex 行，各行就会各自分配宽度。改用同一个网格，就能测量所有价格来决定共享的金额列宽，剩余宽度留给品名。",
+      "第一条轨道能缩到零，品名可以换行。`max-content` 轨道会要求足以容纳最宽单行金额的空间。请让价格保持简短，并测试最长的货币格式。如果某笔金额比容器宽，网格依然可能溢出。",
+      "单独指定 `display: grid` 会创建网格，显式轨道列表仍为空。移除示例中的 `grid-template-columns`，观察原本要排成两列的数据如何依次填进同一个隐式列。"
+    ],
+    "ja": [
+      "二行目を一行目にそろえる",
+      "価格表では長さの違う商品名の横に金額をそろえます。各組を独立したフレックス行にすると行ごとに幅を分配します。一つのグリッドにするとすべての価格を測って共通の列幅を決め、残りを商品名に渡せます。",
+      "最初のトラックはゼロまで縮み、商品名は折り返せます。`max-content` のトラックは折り返さない金額のうち最も幅を取るものに合わせます。価格は短く保ち、最も長い通貨表記でも試します。金額がコンテナーより広ければグリッドがはみ出す場合があります。",
+      "`display: grid` だけでもグリッドはできますが、明示したトラックはありません。例から `grid-template-columns` を外すと、二列の予定だった内容が一つの暗黙の列に順に入るのを確認できます。"
+    ],
+    "ko": [
+      "둘째 행을 첫 행에 맞추기",
+      "가격표에는 길이가 다른 상품 이름 옆에 금액을 가지런히 놓아야 합니다. 각 쌍을 독립적인 플렉스 행으로 만들면 행마다 너비를 따로 분배합니다. 하나의 그리드를 쓰면 모든 가격을 측정해 공통 금액 열의 너비를 정하고 나머지를 상품 이름에 줄 수 있습니다.",
+      "첫 트랙은 0까지 줄어들고 이름은 줄을 바꿀 수 있습니다. `max-content` 트랙은 한 줄로 쓴 금액 중 가장 넓은 값에 필요한 너비를 요청합니다. 가격은 짧게 유지하고 가장 긴 통화 표기로도 시험하세요. 금액이 컨테이너보다 넓으면 그리드가 넘칠 수 있습니다.",
+      "`display: grid`만 지정해도 그리드는 생기지만 명시한 트랙 목록은 비어 있습니다. 예제에서 `grid-template-columns`를 지우면 두 열로 배치하려던 값이 암시적 열 하나에 차례로 들어가는 것을 볼 수 있습니다."
+    ],
+    "th": [
+      "จัดแถวที่สองให้ตรงกับแถวแรก",
+      "รายการราคาต้องจัดยอดเงินให้ตรงกันข้างชื่อสินค้าที่สั้นยาวต่างกัน ถ้าใช้แถวเฟล็กซ์แยกแต่ละคู่จะแบ่งความกว้างแยกกัน การใช้กริดเดียวทำให้วัดราคาทั้งหมดเพื่อกำหนดความกว้างคอลัมน์ยอดเงินร่วมกันแล้วเหลือที่ให้ชื่อสินค้า",
+      "แทร็กแรกหดได้ถึงศูนย์และชื่อสินค้าตัดบรรทัดได้ แทร็ก `max-content` จะขอพื้นที่พอสำหรับยอดเงินที่กว้างที่สุดเมื่อเขียนบรรทัดเดียว ใช้ราคาสั้นและทดสอบรูปแบบสกุลเงินที่ยาวที่สุด ยอดที่กว้างกว่าคอนเทนเนอร์อาจทำให้กริดล้น",
+      "กำหนด `display: grid` อย่างเดียวจะสร้างกริดแต่ยังไม่มีแทร็กที่ระบุไว้ ลองเอา `grid-template-columns` ในตัวอย่างออกแล้วดูค่าที่เดิมตั้งใจแบ่งสองคอลัมน์ไหลลงคอลัมน์โดยปริยายเพียงคอลัมน์เดียว"
+    ],
+    "css": ".prices {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) max-content;\n  gap: 0.5rem 1rem;\n}\n\n.prices dt { overflow-wrap: anywhere; }\n\n.prices dd {\n  margin: 0;\n  text-align: end;\n}",
+    "html": "<dl class=\"prices\">\n  <dt>Notebook</dt><dd>$8</dd>\n  <dt>Set of six refill cartridges</dt><dd>$12.50</dd>\n</dl>",
+    "source": "https://www.w3.org/TR/css-grid-2/#propdef-grid-template-columns"
+  },
+  {
+    "id": "enclose-a-float",
+    "en": [
+      "Keep a float inside an article preview",
+      "A floated thumbnail lets text run beside it. If the text ends after one line, the thumbnail can extend below the parent’s background. Applying `flow-root` to the preview gives its contents their own block formatting context. The automatic height then accounts for the float, while the text still wraps around it.",
+      "Compare the two measurements with an `80px` thumbnail and a single `24px` line. Without other children, padding or margins, a plain block can be only `24px` tall. After the change the preview reaches `80px`. Its following sibling starts below the thumbnail.",
+      "This also stops the preview’s margins from collapsing with its children’s margins. If the space above a heading changes, inspect that heading’s default margins."
+    ],
+    "tw": [
+      "讓浮動縮圖留在文章摘要的框內",
+      "浮動縮圖能讓文字排在旁邊。如果文字只有一行，縮圖可能伸到父元素的背景下方。替摘要設定 `flow-root`，內容就有自己的區塊格式化上下文。自動高度會計入浮動縮圖，文字仍可環繞它。",
+      "假設縮圖高 `80px`，唯一一行文字高 `24px`。沒有其他子元素、內距或外距時，一般區塊可能只有 `24px` 高。切換後摘要會長到 `80px`，下一個兄弟元素就從縮圖下方開始。",
+      "這也會阻止摘要與子元素的外距折疊。若標題上方的空間改變，請檢查標題原有的外距。"
+    ],
+    "cn": [
+      "让浮动缩略图留在文章摘要的框内",
+      "浮动缩略图能让文字排在旁边。如果文字只有一行，缩略图可能伸到父元素的背景下方。给摘要设置 `flow-root`，内容就有自己的块格式化上下文。自动高度会计入浮动缩略图，文字依然可以环绕它。",
+      "假设缩略图高 `80px`，唯一一行文字高 `24px`。没有其他子元素、内边距或外边距时，普通块可能只有 `24px` 高。切换后摘要会增高到 `80px`，下一个兄弟元素就从缩略图下方开始。",
+      "这也会阻止摘要与子元素的外边距折叠。如果标题上方的空间改变，请检查标题原本的外边距。"
+    ],
+    "ja": [
+      "記事の紹介欄に浮動画像を収める",
+      "サムネイルを浮動させると横に文字を流せます。一行で文が終わるとサムネイルが親の背景の下にはみ出す場合があります。紹介欄を `flow-root` にすると内容に独立したブロック整形コンテキストができます。自動の高さに浮動画像が含まれ、文字の回り込みも維持できます。",
+      "高さ `80px` の画像と一行 `24px` の文で比べます。ほかの子やパディング、マージンがなければ通常のブロックは高さ `24px` だけになる場合があります。切り替えると紹介欄は `80px` に伸び、次の兄弟要素が画像より下から始まります。",
+      "紹介欄と子のマージンの相殺も止まります。見出しの上の余白が変わったら、見出しの既定マージンを調べます。"
+    ],
+    "ko": [
+      "글 미리 보기에 부동 이미지 담기",
+      "썸네일을 띄우면 글자가 그 옆으로 흐릅니다. 글이 한 줄로 끝나면 썸네일이 부모 배경 아래로 나올 수 있습니다. 미리 보기에 `flow-root`를 지정하면 내용에 독립적인 블록 서식 맥락이 생깁니다. 자동 높이에 부동 이미지가 포함되고 글자도 계속 이미지 주위를 흐릅니다.",
+      "높이 `80px`인 썸네일과 높이 `24px`인 한 줄로 비교하세요. 다른 자식이나 안쪽 여백, 바깥 여백이 없으면 일반 블록 높이가 `24px`뿐일 수 있습니다. 전환 후에는 미리 보기가 `80px`이 되고 다음 형제는 썸네일 아래에서 시작합니다.",
+      "미리 보기와 자식의 바깥 여백이 겹치는 일도 막습니다. 제목 위의 여백이 달라졌다면 제목의 기본 바깥 여백을 확인하세요."
+    ],
+    "th": [
+      "เก็บภาพลอยไว้ในกรอบตัวอย่างบทความ",
+      "ภาพย่อแบบลอยทำให้ข้อความไหลข้างภาพได้ ถ้าข้อความจบในบรรทัดเดียว ภาพอาจยื่นพ้นพื้นหลังของแม่ลงไปด้านล่าง กำหนด `flow-root` ให้กรอบตัวอย่างเพื่อสร้างบริบทการจัดรูปแบบบล็อกแยก ความสูงอัตโนมัติจะนับภาพลอยด้วยและข้อความยังล้อมภาพได้",
+      "ลองเทียบภาพย่อสูง `80px` กับข้อความบรรทัดเดียวสูง `24px` ถ้าไม่มีลูกอื่น ระยะขอบใน หรือระยะขอบนอก บล็อกปกติอาจสูงเพียง `24px` หลังเปลี่ยนกรอบจะสูง `80px` และองค์ประกอบถัดไปจะเริ่มใต้ภาพ",
+      "ยังป้องกันไม่ให้ระยะขอบนอกของกรอบยุบรวมกับระยะขอบนอกลูกด้วย ถ้าพื้นที่เหนือหัวเรื่องเปลี่ยน ให้ดูระยะขอบนอกเริ่มต้นของหัวเรื่อง"
+    ],
+    "css": ".excerpt {\n  display: flow-root;\n  line-height: 24px;\n  background: #89b4ec44;\n}\n\n.excerpt::before {\n  content: \"\";\n  float: left;\n  width: 80px;\n  height: 80px;\n  background: #719ee5;\n}",
+    "html": "<div class=\"excerpt\">Lake guide</div>\n<div>More places</div>",
+    "source": "https://www.w3.org/TR/CSS22/visudet.html#root-height"
+  },
+  {
+    "id": "contents-and-selectors",
+    "en": [
+      "What remains after display contents?",
+      "Suppose a grid contains a plain wrapper around two controls. Setting `display: contents` on that wrapper lets the two controls become separate grid items. The wrapper has no principal box to paint its own background, border or padding. Its element still exists and can still pass inherited properties such as color to its children.",
+      "Check the selectors in the example. Both buttons participate in the grid, but `.choices > button` matches neither. The parent of each button in the document is still the div. Use a class on the buttons or a selector that follows the actual markup.",
+      "Avoid relying on this technique to preserve the exposed role of a meaningful wrapper without testing the accessibility tree. Special elements have additional rules. A form input with `display: contents` can disappear altogether."
+    ],
+    "tw": [
+      "display 設為 contents 後還剩下什麼？",
+      "假設網格裡有一個一般包裝元素，裡面放兩個控制項。替包裝元素設定 `display: contents`，兩個控制項就能各自成為網格項目。外層不再有自己的主要盒子來呈現背景、邊框和內距。元素仍然存在，也能繼續將顏色等可繼承屬性傳給子元素。",
+      "查看範例的選擇器。兩個按鈕都參與網格排版，`.choices > button` 卻一個也選不到。在文件中，兩個按鈕的父元素仍然是 div。可以在按鈕上加 class，或依照實際標記編寫選擇器。",
+      "若包裝元素帶有重要語意，請檢查無障礙樹，確認輔助技術仍能取得它的角色。特殊元素另有規則。表單輸入欄位套用 `display: contents` 後可能整個消失。"
+    ],
+    "cn": [
+      "display 设为 contents 后还剩什么？",
+      "假设网格里有一个普通包裹元素，里面放两个控件。给包裹元素设置 `display: contents`，两个控件就能各自成为网格项。外层不再有自己的主盒来呈现背景、边框和内边距。元素仍然存在，也能继续将颜色等可继承属性传给子元素。",
+      "查看示例中的选择器。两个按钮都参与网格布局，`.choices > button` 却一个也选不到。在文档中，两个按钮的父元素依然是 div。可以给按钮加类，或按实际标记编写选择器。",
+      "如果包裹元素带有重要语义，请检查无障碍树，确认辅助技术仍能获取它的角色。特殊元素另有规则。表单输入框应用 `display: contents` 后可能完全消失。"
+    ],
+    "ja": [
+      "display を contents にした後に残るもの",
+      "グリッドの中に通常の要素で囲んだ二つの操作部があるとします。囲み要素に `display: contents` を指定すると操作部が個別のグリッド項目になります。囲み要素には背景、境界線、パディングを表示する主ボックスがなくなります。要素自体は残り、色などの継承プロパティを子に渡せます。",
+      "例のセレクターを調べます。両ボタンがグリッドに参加しても `.choices > button` はどちらにも一致しません。文書上の親は依然として div です。ボタンにクラスを付けるか、実際のマークアップに沿うセレクターを使います。",
+      "意味のある囲み要素で使うときはアクセシビリティツリーを調べ、役割が支援技術に伝わるか確認します。特殊な要素には別の規則があります。フォームの入力欄を `display: contents` にすると完全に消える場合があります。"
+    ],
+    "ko": [
+      "display를 contents로 바꾸면 무엇이 남을까?",
+      "그리드 안에 일반 요소로 감싼 두 컨트롤이 있다고 합시다. 감싼 요소에 `display: contents`를 지정하면 두 컨트롤이 개별 그리드 항목이 됩니다. 감싼 요소는 자체 배경과 테두리, 안쪽 여백을 표시할 주 상자가 없어집니다. 요소 자체는 남아서 색상 같은 상속 속성을 자식에게 계속 전달할 수 있습니다.",
+      "예제의 선택자를 확인하세요. 두 버튼 모두 그리드에 참여하지만 `.choices > button`은 어느 쪽에도 일치하지 않습니다. 문서에서 두 버튼의 부모는 여전히 div입니다. 버튼에 클래스를 붙이거나 실제 마크업에 맞는 선택자를 쓰세요.",
+      "의미 있는 요소로 감쌌다면 접근성 트리에서 보조 기술에 역할이 전달되는지 확인하세요. 특수 요소에는 별도 규칙이 있습니다. 폼 입력란에 `display: contents`를 지정하면 통째로 사라질 수 있습니다."
+    ],
+    "th": [
+      "เมื่อ display เป็น contents ยังเหลืออะไร",
+      "สมมติว่าในกริดมีกล่องธรรมดาครอบส่วนควบคุมสองตัว ตั้ง `display: contents` ที่กล่องครอบเพื่อให้ส่วนควบคุมทั้งสองเป็นรายการกริดแยกกัน องค์ประกอบครอบไม่มีกล่องหลักไว้แสดงพื้นหลัง เส้นขอบ หรือระยะขอบในของตัวเอง แต่ตัวยังอยู่และส่งพร็อพเพอร์ตีที่สืบทอดได้อย่างสีให้ลูกได้",
+      "ตรวจซีเล็กเตอร์ในตัวอย่าง ปุ่มทั้งคู่เข้าร่วมกริดแต่ `.choices > button` ไม่ตรงกับปุ่มใดเลย ในเอกสารแม่ของทั้งสองปุ่มยังเป็น div ให้ใส่คลาสบนปุ่มหรือเขียนซีเล็กเตอร์ตามมาร์กอัปจริง",
+      "หากองค์ประกอบครอบมีความหมายสำคัญ ให้ตรวจแผนผังการช่วยการเข้าถึงว่าบทบาทยังส่งถึงเทคโนโลยีช่วยเหลือ องค์ประกอบพิเศษมีกฎเพิ่มเติม ช่องกรอกในฟอร์มที่ใช้ `display: contents` อาจหายไปทั้งช่อง"
+    ],
+    "css": ".choices {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 8px;\n}\n\n.choices > div { display: contents; }\n.choices > button { outline: 2px dashed; }",
+    "html": "<div class=\"choices\">\n  <div>\n    <button type=\"button\">List</button>\n    <button type=\"button\">Map</button>\n  </div>\n</div>",
+    "source": "https://www.w3.org/TR/css-display-3/#unbox"
+  },
+  {
+    "id": "computed-block",
+    "en": [
+      "Why the inspector shows block",
+      "A span inside a sentence normally has an inline outer box. Make its parent a flex container and inspect the span again. You can see `display: block` in computed styles even though no selector on the span asks for it. The browser converts its outer display type as part of making it a flex item. The parent still lays it out along the flex axis.",
+      "Compare the matched rules with the computed value before adding a more specific selector. If you need text to run continuously through several spans, put the whole phrase in one child of the flex container. Its spans can then share a line in normal flow."
+    ],
+    "tw": [
+      "檢查器為什麼顯示 block",
+      "句子裡的 span 通常產生行內層級的盒子。把父元素改為彈性容器，再檢查 span。即使沒有任何選擇器為它設定 `display: block`，計算值也可能顯示這個結果。瀏覽器在將它轉為彈性項目時，會一併轉換外部顯示類型。父元素仍沿著彈性軸排列它。",
+      "先對照套用的規則和計算值，再決定是否需要更高權重的選擇器。如果要讓好幾個 span 連成一句話，可以把整句包在彈性容器的一個子元素裡。內部的 span 就能在一般排版流程中共用一行。"
+    ],
+    "cn": [
+      "为什么检查器显示 block",
+      "句子中的 span 通常生成行内级盒。把父元素改为弹性容器后再检查 span。即便没有任何选择器为它设置 `display: block`，计算值中也可能出现这个结果。浏览器在将它转换为弹性项时，会自动调整外部显示类型。父元素依然沿弹性轴排列它。",
+      "先对照匹配的规则与计算值，再决定是否要提高选择器的优先级。如果需要几个 span 连成一句话，可以把整句话放在弹性容器的一个子元素内。各个 span 就能在常规流中共用一行。"
+    ],
+    "ja": [
+      "開発者ツールで block と表示される理由",
+      "文中の span は通常、インラインレベルのボックスを生成します。親をフレックスコンテナーに変えて span をもう一度調べてください。該当するセレクターに宣言がなくても、計算値に `display: block` と表示されることがあります。フレックスアイテムになるときに、ブラウザーが外側の表示型を変換するためです。配置は引き続き親のフレックス軸に従います。",
+      "セレクターの詳細度を上げる前に、適用された規則と計算値を比べましょう。複数の span をひと続きの文として扱いたい場合は、文全体をフレックスコンテナーの子要素 1 つに収めます。その中では通常フローに従って各 span が同じ行に並びます。"
+    ],
+    "ko": [
+      "개발자 도구에 block이 표시되는 이유",
+      "문장 안의 span은 보통 인라인 수준 상자를 만듭니다. 부모를 플렉스 컨테이너로 바꾸고 span을 다시 확인해 보세요. 해당 선택자에 선언이 없어도 계산된 스타일에 `display: block`이 보일 수 있습니다. 플렉스 항목이 되는 과정에서 브라우저가 외부 표시 유형을 바꾸기 때문입니다. 부모는 여전히 플렉스 축을 따라 항목을 배치합니다.",
+      "선택자 명시도를 높이기 전에 일치하는 규칙과 계산값을 비교하세요. 여러 span을 한 문장으로 이어서 표시하려면 문장 전체를 플렉스 컨테이너의 자식 요소 하나로 감쌉니다. 그 안에서 span은 일반 흐름에 따라 한 줄에 나란히 놓일 수 있습니다."
+    ],
+    "th": [
+      "ทำไมเครื่องมือนักพัฒนาจึงแสดง block",
+      "ตามปกติ span ในประโยคจะสร้างกล่องระดับอินไลน์ ลองเปลี่ยนองค์ประกอบแม่เป็นเฟล็กซ์คอนเทนเนอร์แล้วตรวจ span อีกครั้ง ค่าที่คำนวณได้อาจแสดง `display: block` แม้ไม่มีกฎใดกำหนดไว้ เพราะเบราว์เซอร์ปรับชนิดการแสดงผลด้านนอกเมื่อ span กลายเป็นรายการเฟล็กซ์ องค์ประกอบแม่ยังคงจัดรายการตามแกนเฟล็กซ์",
+      "เปรียบเทียบกฎที่ตรงกับองค์ประกอบกับค่าที่คำนวณได้ก่อนเพิ่มความเจาะจงของซีเล็กเตอร์ หากต้องการให้ข้อความใน span หลายตัวเรียงต่อเป็นประโยคเดียว ให้รวมทั้งประโยคไว้ในองค์ประกอบลูกตัวเดียวของเฟล็กซ์คอนเทนเนอร์ แล้ว span ภายในจะเรียงในบรรทัดเดียวกันได้ตามการไหลปกติ"
+    ],
+    "source": "https://www.w3.org/TR/css-display-3/#transformations"
+  },
+  {
+    "id": "hide-or-reserve",
+    "en": [
+      "Hide a panel or keep its space",
+      "Choose `none` in the preview. Even the dashed frame disappears, because the section itself no longer generates a box. Use `display: none` when closing a panel should also let the following content move up. For a placeholder whose slot must remain in the layout, `visibility: hidden` keeps the box. Both approaches normally remove hidden controls from keyboard navigation and the accessibility tree. Text referenced by an accessible name or description can still be used even when its own element is hidden.",
+      "Try opening a filter panel, focusing its last check box and closing it with the keyboard. If closing would hide the focused control, return focus to the button that opens the panel. Check the next Tab stop and the expanded state announced for the button. Layout changes alone do not communicate that state."
+    ],
+    "tw": [
+      "隱藏面板時是否保留空間",
+      "在預覽中選擇 `none`，連虛線外框也會消失，因為 section 本身不再產生盒子。關閉面板時，若希望後續內容往上移，就用 `display: none`。若要留下空位，`visibility: hidden` 會保留盒子。這兩種做法通常都會讓隱藏的控制項離開鍵盤導覽順序及無障礙樹。若有其他元素引用隱藏文字作為無障礙名稱或說明，仍能用到這段文字。",
+      "開啟篩選面板，將焦點移到最後一個核取方塊，再用鍵盤關閉面板。如果關閉會隱藏目前的焦點所在，請把焦點移回開啟面板的按鈕。接著確認按 Tab 會移到哪裡，也要聽聽螢幕閱讀器如何報讀按鈕的展開狀態。單靠版面變化無法傳達這個狀態。"
+    ],
+    "cn": [
+      "隐藏面板时是否保留空间",
+      "在预览中选择 `none`，连虚线轮廓也会消失，因为 section 本身不再生成盒子。关闭面板后，如果希望后续内容向上移动，就用 `display: none`。如果需要保留空位，`visibility: hidden` 会保留盒子。这两种做法通常都会让隐藏的控件退出键盘导航顺序和无障碍树。其他元素引用隐藏文字来提供无障碍名称或描述时，仍能使用这段文字。",
+      "打开筛选面板，将焦点移到最后一个复选框，再用键盘关闭面板。如果关闭会隐藏当前获得焦点的控件，就把焦点移回打开面板的按钮。检查下一次按 Tab 时焦点的位置，以及屏幕阅读器读出的按钮展开状态。仅靠布局变化无法传达这个状态。"
+    ],
+    "ja": [
+      "パネルを閉じたときの余白を決める",
+      "プレビューで `none` を選ぶと、section 自体のボックスがなくなり、破線の枠も消えます。パネルを閉じたときに後続の内容を上に詰めるには `display: none` を使います。場所だけ確保するには `visibility: hidden` でボックスを残します。どちらも通常、非表示のコントロールをキーボード操作の対象とアクセシビリティツリーから外します。ただし、アクセシブルな名前や説明として参照されたテキストは、要素が非表示でも使われることがあります。",
+      "絞り込みパネルを開いて最後のチェックボックスにフォーカスし、キーボードでパネルを閉じてみてください。フォーカス中の要素が隠れるなら、パネルを開いたボタンにフォーカスを戻します。次に Tab キーを押したときの移動先と、スクリーンリーダーが読み上げるボタンの展開状態を確認しましょう。配置を変えるだけでは状態は伝わりません。"
+    ],
+    "ko": [
+      "패널을 숨길 때 자리를 남길지 결정하기",
+      "미리 보기에서 `none`을 선택하면 section 자체가 상자를 만들지 않아 점선 테두리까지 사라집니다. 패널을 닫을 때 뒤의 내용이 위로 올라와야 한다면 `display: none`을 사용합니다. 자리를 남겨야 한다면 `visibility: hidden`으로 상자를 유지합니다. 두 방법 모두 보통 숨겨진 컨트롤을 키보드 탐색 순서와 접근성 트리에서 제외합니다. 다만 접근 가능한 이름이나 설명으로 참조된 텍스트는 해당 요소가 숨겨져 있어도 쓰일 수 있습니다.",
+      "필터 패널을 열고 마지막 체크박스에 포커스를 둔 뒤 키보드로 패널을 닫아 보세요. 포커스가 있는 컨트롤이 사라진다면 패널을 연 버튼으로 포커스를 돌려주세요. 다음 Tab 키를 누르면 어디로 이동하는지, 스크린 리더가 버튼의 펼침 상태를 어떻게 읽는지 확인하세요. 레이아웃만 바꿔서는 그 상태가 전달되지 않습니다."
+    ],
+    "th": [
+      "ซ่อนแผงแล้วเก็บพื้นที่ไว้หรือไม่",
+      "เลือก `none` ในตัวอย่างแล้วแม้แต่กรอบเส้นประก็จะหายไป เพราะ section เองไม่สร้างกล่องแล้ว ใช้ `display: none` เมื่อปิดแผงแล้วต้องการให้เนื้อหาที่ตามมาเลื่อนขึ้น หากต้องการเว้นที่ไว้ ให้ใช้ `visibility: hidden` เพื่อคงกล่องไว้ โดยทั่วไปทั้งสองวิธีจะนำตัวควบคุมที่ซ่อนอยู่ออกจากลำดับการนำทางด้วยแป้นพิมพ์และโครงสร้างการเข้าถึง แต่ถ้ามีการอ้างถึงข้อความเพื่อใช้เป็นชื่อหรือคำอธิบายสำหรับเทคโนโลยีสิ่งอำนวยความสะดวก ข้อความนั้นอาจยังถูกใช้ได้แม้องค์ประกอบจะถูกซ่อน",
+      "ลองเปิดแผงตัวกรอง เลื่อนโฟกัสไปที่ช่องทำเครื่องหมายสุดท้าย แล้วปิดแผงด้วยแป้นพิมพ์ หากตัวควบคุมที่มีโฟกัสจะถูกซ่อน ให้คืนโฟกัสไปที่ปุ่มเปิดแผง ตรวจว่ากด Tab ครั้งถัดไปแล้วโฟกัสไปที่ไหน และโปรแกรมอ่านหน้าจอแจ้งสถานะการขยายของปุ่มว่าอย่างไร การเปลี่ยนเลย์เอาต์อย่างเดียวสื่อสารสถานะนี้ไม่ได้"
+    ],
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/display#accessibility"
+  }
+]

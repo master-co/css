@@ -1,0 +1,104 @@
+[
+  {
+    "id": "overflow-owner",
+    "en": [
+      "Give the code block a narrower box",
+      "A preserved line of code can be wider than the article. The outer grid uses `minmax(0, 1fr)` so its track can shrink below that line’s intrinsic width. The `pre` then has less space than the full line. Put `overflow-x-auto` on this element so readers can scroll just the code.",
+      "Compare the two preview states. Both can have `scrollWidth` larger than `clientWidth`. With `hidden` the browser clips the line and still allows programmatic scrolling. With `auto` the reader can scroll it directly. A permanently visible scrollbar depends on operating system settings."
+    ],
+    "tw": [
+      "讓程式碼盒比整行文字窄",
+      "保留原樣的一行程式碼可能比文章還寬。外層網格使用 `minmax(0, 1fr)`，讓軌道縮到小於這行文字的固有寬度。這時 `pre` 的空間就比整行窄。在此元素套用 `overflow-x-auto`，讀者就能只捲動程式碼。",
+      "比較兩種預覽狀態。兩者的 `scrollWidth` 都可能大於 `clientWidth`。`hidden` 會裁切這一行，仍允許程式捲動。`auto` 則讓讀者能直接捲動。捲軸是否一直顯示取決於作業系統設定。"
+    ],
+    "cn": [
+      "让代码盒比整行文字窄",
+      "保留原样的一行代码可能比文章还宽。外层网格使用 `minmax(0, 1fr)`，让轨道能收缩到小于这行文字的固有宽度。这时 `pre` 的空间就比整行窄。在此元素上应用 `overflow-x-auto`，读者就能只滚动代码。",
+      "比较两种预览状态。两者的 `scrollWidth` 都可能大于 `clientWidth`。`hidden` 会裁剪这一行，仍允许程序滚动。`auto` 则让读者能直接滚动。滚动条是否一直显示取决于操作系统设置。"
+    ],
+    "ja": [
+      "コードの行より狭いボックスを作る",
+      "改行を保ったコードの 1 行は記事より長いことがあります。外側のグリッドに `minmax(0, 1fr)` を使うと、その行の内在幅よりトラックを狭められます。これで `pre` の幅は 1 行分より狭くなります。この要素に `overflow-x-auto` を付けるとコードだけをスクロールできます。",
+      "プレビューの 2 状態を比べます。どちらも `scrollWidth` が `clientWidth` より大きい場合があります。`hidden` では行が切り取られ、プログラムからのスクロールは可能です。`auto` では読者が直接スクロールできます。スクロールバーの常時表示は OS の設定によります。"
+    ],
+    "ko": [
+      "코드 한 줄보다 좁은 상자 만들기",
+      "원래 줄바꿈을 유지한 코드 한 줄은 글보다 넓을 수 있습니다. 바깥 그리드에 `minmax(0, 1fr)`을 써서 트랙이 그 줄의 고유 너비보다 줄어들게 합니다. 이제 `pre`에 한 줄 전체보다 좁은 공간이 생깁니다. 이 요소에 `overflow-x-auto`를 붙여 독자가 코드만 스크롤할 수 있게 합니다.",
+      "두 미리보기 상태를 비교합니다. 둘 다 `scrollWidth`가 `clientWidth`보다 클 수 있습니다. `hidden`은 줄을 잘라 보여 주며 프로그램을 통한 스크롤은 허용합니다. `auto`는 독자가 직접 스크롤할 수 있습니다. 스크롤 막대가 항상 보이는지는 운영체제 설정에 달렸습니다."
+    ],
+    "th": [
+      "ให้กล่องโค้ดแคบกว่าความยาวบรรทัด",
+      "โค้ดที่คงบรรทัดเดิมไว้อาจกว้างกว่าบทความ กริดด้านนอกใช้ `minmax(0, 1fr)` เพื่อให้แทร็กหดต่ำกว่าความกว้างตามธรรมชาติของบรรทัดนั้นได้ `pre` จึงมีพื้นที่แคบกว่าโค้ดทั้งบรรทัด ใส่ `overflow-x-auto` บนองค์ประกอบนี้เพื่อให้ผู้อ่านเลื่อนเฉพาะโค้ดได้",
+      "เทียบตัวอย่างสองสถานะ ทั้งคู่อาจมี `scrollWidth` มากกว่า `clientWidth` เมื่อใช้ `hidden` เบราว์เซอร์จะตัดบรรทัดส่วนที่ล้นแต่ยังอนุญาตให้เลื่อนผ่านโปรแกรม เมื่อใช้ `auto` ผู้อ่านเลื่อนได้โดยตรง ส่วนแถบเลื่อนจะแสดงตลอดหรือไม่ขึ้นกับการตั้งค่าระบบปฏิบัติการ"
+    ]
+  },
+  {
+    "id": "keyboard-entry",
+    "en": [
+      "Name the example and test the exit",
+      "Use `tabindex=\"0\"` on the scrolling element to include it in sequential keyboard navigation. For a prominent example, label the region with a visible heading using `aria-labelledby`. Use a unique heading ID for each example. Avoid creating a landmark for every small snippet on a long page.",
+      "Tab into the block, hold the right arrow until the end of the line is visible, then press Tab to reach the next link. Repeat in reverse with Shift+Tab. Keep the outline clear of any clipping on the surrounding card."
+    ],
+    "tw": [
+      "替範例命名，測試鍵盤能否離開",
+      "在捲動元素加上 `tabindex=\"0\"`，讓它進入鍵盤的依序導覽。重要範例可用 `aria-labelledby` 引用可見標題，替區域命名。每個範例的標題識別碼都要唯一。長頁面不必替每個小片段都建立地標。",
+      "按 Tab 進入區塊，按住向右鍵直到看見行尾，再按 Tab 到下一個連結。用 Shift+Tab 反向走一次。確認外層卡片的裁切不會遮住焦點外框。"
+    ],
+    "cn": [
+      "给示例命名，测试键盘能否离开",
+      "在滚动元素上加 `tabindex=\"0\"`，将其纳入键盘的顺序导航。重要示例可用 `aria-labelledby` 引用可见标题，给区域命名。每个示例的标题标识符都要唯一。长页面不必给每个小片段都创建地标。",
+      "按 Tab 进入区块，按住向右键直到看见行尾，再按 Tab 到下一个链接。用 Shift+Tab 反向走一次。确认外层卡片的裁剪不会遮住焦点轮廓。"
+    ],
+    "ja": [
+      "例に名前を付けて抜けられるか確かめる",
+      "スクロールする要素に `tabindex=\"0\"` を付けてキーボードの移動順に含めます。主要な例では `aria-labelledby` で表示中の見出しを参照し、領域に名前を付けます。見出しの ID は例ごとに一意にします。長いページの小さな断片すべてにランドマークを作る必要はありません。",
+      "Tab キーでブロックに入り、行末が見えるまで右矢印キーを押し、Tab キーで次のリンクに移ります。Shift+Tab で逆方向も試します。外側のカードが輪郭線を切り取らないようにします。"
+    ],
+    "ko": [
+      "예시에 이름을 붙이고 빠져나갈 수 있는지 확인하기",
+      "스크롤하는 요소에 `tabindex=\"0\"`을 붙여 순차 키보드 탐색에 포함합니다. 주요 예시의 영역은 `aria-labelledby`로 보이는 제목을 참조해 이름을 붙입니다. 예시마다 제목 ID를 고유하게 지정합니다. 긴 페이지의 작은 코드 조각마다 랜드마크를 만들 필요는 없습니다.",
+      "Tab 키로 블록에 들어가 오른쪽 화살표를 줄 끝이 보일 때까지 누르고 Tab 키로 다음 링크에 갑니다. Shift+Tab으로 역방향도 확인합니다. 바깥 카드가 외곽선을 자르지 않게 합니다."
+    ],
+    "th": [
+      "ตั้งชื่อตัวอย่างและทดสอบการออกด้วยแป้นพิมพ์",
+      "ใส่ `tabindex=\"0\"` บนองค์ประกอบที่เลื่อนเพื่อรวมในลำดับการนำทางด้วยแป้นพิมพ์ สำหรับตัวอย่างสำคัญ ให้ตั้งชื่อบริเวณด้วย `aria-labelledby` ที่อ้างถึงหัวเรื่องที่มองเห็น ใช้ ID หัวเรื่องไม่ซ้ำกันในแต่ละตัวอย่าง หลีกเลี่ยงการสร้างแลนด์มาร์กให้โค้ดสั้นทุกชิ้นในหน้ายาว",
+      "กด Tab เข้าไปในบล็อก กดลูกศรขวาค้างจนเห็นปลายบรรทัด แล้วกด Tab ไปยังลิงก์ถัดไป ลองย้อนด้วย Shift+Tab ด้วย ตรวจว่าเส้นกรอบโฟกัสไม่ถูกการ์ดด้านนอกตัด"
+    ],
+    "css": ".listing {\n  min-inline-size: 0;\n}\n.listing pre {\n  overflow-x: auto;\n  white-space: pre;\n  padding: 1rem;\n  border: 1px solid;\n}\n.listing pre:focus-visible {\n  outline: 2px solid currentColor;\n  outline-offset: 2px;\n}",
+    "html": "<div class=\"listing\" lang=\"en\">\n  <h3 id=\"columns\">Gallery columns</h3>\n  <pre tabindex=\"0\" role=\"region\"\n    aria-labelledby=\"columns\"><code>.gallery {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));\n}</code></pre>\n  <a href=\"/gallery\" tabindex=\"0\">See the gallery</a>\n</div>",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow#accessibility"
+  },
+  {
+    "id": "wrap-alternative",
+    "en": [
+      "Offer wrapping for long passages",
+      "For a configuration file with long explanatory comments, try `white-space: pre-wrap` and `overflow-wrap: anywhere`. Indentation and explicit newlines remain, while long tokens can continue on the next visual line. Copy a line back into an editor to check its actual breaks.",
+      "If scrolling still moves the entire page, inspect every flex or grid item between the example and the article. An intermediate wrapper with a content-based minimum may need `min-inline-size: 0` before the code block can shrink."
+    ],
+    "tw": [
+      "長段落提供折行選項",
+      "若設定檔有很長的註解，試試 `white-space: pre-wrap` 和 `overflow-wrap: anywhere`。縮排和明確換行都會保留，長字串可以在畫面上接到下一行。複製一行到編輯器，檢查真正的斷行位置。",
+      "若捲動時整個頁面仍跟著移動，沿著範例到文章檢查每個彈性或網格項目。中間的包裝元素若以內容決定最小尺寸，可能需要先設 `min-inline-size: 0`，程式碼區塊才能縮小。"
+    ],
+    "cn": [
+      "为长段落提供换行选项",
+      "若配置文件有很长的注释，试试 `white-space: pre-wrap` 和 `overflow-wrap: anywhere`。缩进和显式换行都会保留，长字符串可以在屏幕上接到下一行。复制一行到编辑器，检查真正的断行位置。",
+      "若滚动时整个页面仍跟着移动，从示例到文章逐一检查每个弹性项或网格项。中间的包裹元素若按内容决定最小尺寸，可能需要先设 `min-inline-size: 0`，代码块才能缩小。"
+    ],
+    "ja": [
+      "長い記述では折り返しも選べるようにする",
+      "長いコメントを含む設定ファイルには `white-space: pre-wrap` と `overflow-wrap: anywhere` を試します。インデントと明示的な改行は維持され、長いトークンは表示上の次の行に続けられます。1 行をエディターにコピーして実際の改行を確認します。",
+      "まだページ全体が動くなら例から記事までの各フレックスアイテムやグリッドアイテムを調べます。内容に基づく最小サイズを持つ途中のラッパーに `min-inline-size: 0` を指定しないと、コードブロックが縮まないことがあります。"
+    ],
+    "ko": [
+      "긴 내용에는 줄바꿈 선택지 제공하기",
+      "긴 설명 주석이 있는 설정 파일에 `white-space: pre-wrap`과 `overflow-wrap: anywhere`를 시험합니다. 들여쓰기와 명시한 줄바꿈은 유지되고 긴 토큰은 화면의 다음 줄로 이어질 수 있습니다. 한 줄을 편집기에 복사해 실제 줄바꿈을 확인합니다.",
+      "여전히 페이지 전체가 스크롤된다면 예시와 글 사이의 모든 플렉스 항목과 그리드 항목을 살핍니다. 중간에 내용을 기준으로 최소 크기를 정하는 요소가 있으면 `min-inline-size: 0`을 먼저 지정해야 코드 블록이 줄어들 수 있습니다."
+    ],
+    "th": [
+      "ให้เลือกตัดบรรทัดสำหรับเนื้อหายาว",
+      "สำหรับไฟล์การตั้งค่าที่มีหมายเหตุอธิบายยาว ลองใช้ `white-space: pre-wrap` และ `overflow-wrap: anywhere` การเยื้องและจุดขึ้นบรรทัดจริงยังคงอยู่ ส่วนโทเค็นยาวจะต่อในบรรทัดถัดไปบนจอได้ ลองคัดลอกหนึ่งบรรทัดไปวางในเครื่องมือแก้ไขเพื่อตรวจจุดขึ้นบรรทัดจริง",
+      "ถ้ายังเลื่อนทั้งหน้า ให้ตรวจทุกรายการเฟล็กซ์หรือกริดระหว่างตัวอย่างกับบทความ องค์ประกอบครอบระหว่างทางที่มีขนาดต่ำสุดตามเนื้อหาอาจต้องตั้ง `min-inline-size: 0` ก่อนบล็อกโค้ดจึงจะหดได้"
+    ]
+  }
+]

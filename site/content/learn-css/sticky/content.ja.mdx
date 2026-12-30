@@ -18,7 +18,13 @@ import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
 ## 試してみる \{#try\}
 
-<Lab client:visible lesson="sticky" title="同じ距離をスクロールした結果" caption="B を通り過ぎてから top をゼロに切り替え、逆にスクロールします。B が止まる位置を比べてください。" />
+<Lab client:visible lesson="sticky" title="同じ距離をスクロールした結果" caption="96px を選び、スクロール位置を変えずに top を切り替えます。B の数値はパネル上端を基準に測った B の上端の位置です。" />
+
+## B が上端を通過する瞬間を見る \{#read-offset\}
+
+既定の文字サイズでは A が最初の 48px を占めます。`0px` を選ぶとどちらの設定でも B の開始位置はパネル上端から 48px 下です。`48px` を選ぶと B がちょうど上端に届きます。ここで止めるとまだ両者の見た目は同じです。少ししかスクロールしないと、追従が効かないように見えます。
+
+`96px` を選び、top の値を切り替えます。`auto` では B の上端が −48px まで移動し、表示範囲を外れます。`0` では 0px にとどまります。プレビューの下の最初の数値はパネルのスクロール量、次は B の位置の実測値です。パネル内を手でスクロールして途中の値も試しましょう。
 
 ## ネイティブ CSS \{#css\}
 
@@ -30,10 +36,136 @@ import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
 <Example lesson="sticky" />
 
-横にスクロールする場合は水平方向のインセットを指定します。固定ナビゲーションが見出しを隠さないように余白を取ってください。
+[表の先頭列を固定する](/learn-css/pinned-table-column)ときのように、横にスクロールする場合は水平方向のインセットを指定します。固定ナビゲーションが見出しを隠さないように余白を取ってください。
+
+## スクロールポートと包含ブロックを分けて見る \{#two-boundaries\}
+
+パネルのスクロールに応じて位置を変える見出しも、最後は節と一緒に去ります。二つの境界が関わります。スクロールポートはパネルの中身が見える領域で、その上端が `top: 0` の基準です。一方、見出しが動ける範囲は包含ブロックに制限されます。この例では短い節がその範囲を決めます。
+
+灰色の見出しは節の内側に、長いフッターは外側に置きます。導入部からフッターまでゆっくりスクロールすると、動きが三段階に分かれます。見出しはパネル上端に近づき、節の内容が流れる間はそこにとどまり、最後は節の終わりと一緒に出ていきます。
+
+```html
+<div class="panel">
+  <section class="entry">
+    <div class="intro">A</div>
+    <header class="head">B</header>
+    <div>C</div>
+  </section>
+  <footer>D</footer>
+</div>
+```
+
+```css
+.panel { height: 144px; overflow: auto; }
+.entry { height: 220px; }
+.intro { height: 48px; }
+.head {
+  position: sticky;
+  top: 0;
+  height: 40px;
+  background: #eee;
+  color: #222;
+}
+.panel > footer { height: 384px; }
+```
+
+## 見出しが離れる位置を計算する \{#end-stop\}
+
+節の例では、高さ 220px の節の先頭から 48px の位置に高さ 40px の見出しがあります。48px スクロールすると上端に届きます。節の下端が見出しの下端に触れる位置まで、見出しはとどまれます。220 から 40 を引くとスクロール量は 180px です。つまり 132px スクロールする間、上端にとどまります。
+
+さらに 16px スクロールして 196px にします。節の下端はパネル上端から 24px 下にしかありません。見出しの上端はパネルより 16px 上に出る必要があります。ここではマージンと境界線がない前提です。実際の画面では、見出しのボックスと包含ブロックの終端を一緒に調べます。
+
+## 見出しの基準を変えた祖先を探す \{#intercepted\}
+
+先ほどの短い節に `overflow: hidden` を指定してパネルを 96px スクロールすると、見出しはパネル上端より 48px 上に出ます。[節が最も近いスクロールコンテナーになりました](/learn-css/clip-sticky-scroll)が、中身はスクロールできるほど長くありません。節の `scrollHeight` と `clientHeight` を比べると、どちらも 220px です。パネルのスクロール量が変化しても節はゼロのままです。
+
+装飾画像を切り抜くだけなら、画像を包む要素にクリップを移し、見出しはその兄弟要素にできます。節全体の hidden を `clip` に変えるなら、hidden が作っていた整形コンテキストにレイアウトが依存していないか調べます。独立したブロック整形コンテキストが必要なら `display: flow-root` で作れます。
+
+[技術資料 · www.w3.org](https://www.w3.org/TR/css-overflow-3/#overflow-control)
+
+## 横のはみ出し対策が縦に影響する理由 \{#both-axes\}
+
+幅の広い挿絵を隠すため、ページを包む要素に `overflow-x: hidden` だけを指定することがあります。この組み合わせでは、縦方向の初期値 `visible` の計算値が `auto` になります。両軸の計算値を調べ、実際にどのボックスのスクロール位置が変わるか確かめます。横方向の対策をした要素が縦の追従にも関わるようになります。
+
+装飾のはみ出しだけなら `overflow-x: clip` を試し、もう一方は visible のままにします。見出しが再びパネルに追従するか確認しましょう。clip と `overflow-y: auto` を組み合わせると、スクロール可能な祖先が残ります。横の表示が clip でも縦の指定は有効です。テストを通すために操作領域まで切り取らないでください。
+
+## グリッド内のサイドバーの実寸を調べる \{#stretched-sidebar\}
+
+同じグリッド行に短い目次と長い記事があるとします。高さが自動の一般的なグリッドアイテムは、行の高さまで引き伸ばされることがあります。ナビゲーションのボックスが高さ 220px の行を埋めていると、その行の中で動く余地がありません。リンク自体は 40px しか使わない場合もあり、グリッドのオーバーレイを出すまで見落としがちです。
+
+ナビゲーション要素を選び `align-self: start` を切り替えます。強調された矩形がリンクの高さまで縮むか確認します。グリッドアイテムは伸ばしたまま、内側の短い子要素を追従させる方法もあります。列の背景を一番下まで伸ばしたいときに便利です。
+
+```html
+<div class="viewport">
+  <section class="reader">
+    <nav><a href="#entry">A</a></nav>
+    <article id="entry">B</article>
+  </section>
+</div>
+```
+
+```css
+.viewport { height: 144px; overflow: auto; }
+
+.reader {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  height: 220px;
+}
+
+.reader > nav {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  line-height: 40px;
+}
+```
+
+## 二つの見出しを重ねずに読ませる \{#layered-headings\}
+
+どちらにも `top: 0` を指定すると、二つの見出しは同じ場所にとどまることがあります。それぞれにしきい値があり、後の見出しが自動的に先の見出しの下に並ぶことはありません。`z-index` を上げると手前に描画する方を選べますが、重なりは残ります。二つ目で一つ目を置き換えるのか、両方を見せたいのかを決めます。
+
+常に表示する高さ 40px のツールバーの下に高さ 32px の節見出しを置くなら、上からの位置を明示します。両方に背景を付け、拡大時の文字も確認します。ツールバーが折り返す場合、両方を同時に表示して同時に退かせるなら一つの追従要素にまとめます。後半の位置が前半の実際の高さに従います。
+
+```html
+<div class="pane">
+  <header>View</header>
+  <div class="topic">Index</div>
+  <article>A</article>
+</div>
+```
+
+```css
+.pane { height: 144px; overflow: auto; }
+.pane > header, .topic {
+  position: sticky;
+  background: white;
+  color: #222;
+}
+.pane > header { top: 0; height: 40px; }
+.topic { top: 40px; height: 32px; }
+.pane > article { height: 320px; }
+```
+
+## リンク先が隠れない余白を取る \{#target-visibility\}
+
+パネル中ほどの見出しに飛ぶリンクを押します。ブラウザーが対象を上端までスクロールすると、追従ツールバーに隠れることがあります。高さ 40px のバーが 1 本なら、パネルに `scroll-padding-block-start: 48px` を指定してみましょう。開始位置にそろった対象の上に、バーの高さと 8px の余白ができます。その位置まで移動できるだけのスクロール範囲も必要です。
+
+Tab と Shift+Tab でも操作部品を行き来します。上へ戻るときに、フォーカスした部品が見出しの下に潜ることがあります。高さの低いウィンドウ、拡大した文字、長い翻訳文でも確認します。常に表示するバーが 2 本なら、両方の高さを含めて余白を決めます。
+
+[技術資料 · www.w3.org](https://www.w3.org/TR/css-scroll-snap-1/#scroll-padding)
+
+## どの要素を追従させるか決める \{#missing-travel\}
+
+高さ 40px の見出しだけを包む要素を作ります。見出しに追従を指定し、本文をすべてラッパーの後に置くと、見出しがラッパー内で動く余地はありません。外側に段落を増やすと文書のスクロール範囲は広がりますが、見出しは短いラッパーと一緒に消えます。
+
+`position: sticky` とインセットを両方ともラッパーに移してみましょう。その包含ブロックに、見出しと一緒に見せたい内容が入っているか確認します。章の終わりで見出しを退かせるなら、本文も同じ節の中に置きます。長い章の間に短い章を挟む場合も含め、次の章への切り替わりを試します。
 
 ## 関連する資料 \{#related\}
 
+- [CSS の overflow-y プロパティ](/learn-css/overflow-y)
+- [リンク先がヘッダーに隠れるとき](/learn-css/anchor-under-header)
+- [重なり順の問題を調べる](/learn-css/z-index)
 - [CSS の position はどの値を選ぶべきですか？](/learn-css/position)
 - [CSS を学ぶ](/learn-css)
 - [宣言](/reference/rules/declarations)

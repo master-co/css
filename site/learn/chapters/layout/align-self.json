@@ -1,0 +1,213 @@
+[
+  {
+    "id": "follow-parent",
+    "en": [
+      "Why only B moves",
+      "The three items share the row’s width through `flex: 1`. This calculation is already finished when the browser aligns the items vertically. Each label is `32px` tall in a `120px` line. With `auto`, B follows the center alignment requested by its parent, leaving `44px` above and below.",
+      "Selecting `end` puts all `88px` of spare height above B. A and C still share a center and none of the widths change. Inspect the top edge of B to confirm the difference. The Master CSS class `self-end` belongs on B. Putting it on the row aligns the row itself if it also participates in a parent layout."
+    ],
+    "tw": [
+      "為什麼只有 B 移動？",
+      "三個項目透過 `flex: 1` 分配整行寬度。瀏覽器開始垂直對齊時，這項計算已經完成。每個標籤高 `32px`，所在行高 `120px`。使用 `auto` 時，B 依照父元素要求置中，上下各留 `44px`。",
+      "選擇 `end` 後，剩餘的 `88px` 全部留在 B 上方。A 和 C 的中心依舊對齊，三者的寬度都不變。檢查 B 的上緣就能確認差別。Master CSS 的 `self-end` 要放在 B 上。若放在行容器上，調整的是該容器自己參與外層排版時的位置。"
+    ],
+    "cn": [
+      "为什么只有 B 移动？",
+      "三个项通过 `flex: 1` 分配整行宽度。浏览器开始垂直对齐时，这项计算已经完成。每个标签高 `32px`，所在行高 `120px`。使用 `auto` 时，B 遵循父元素的居中设置，上下各留 `44px`。",
+      "选择 `end` 后，剩余的 `88px` 全部留在 B 上方。A 和 C 的中心依旧对齐，三者的宽度都不变。检查 B 的上边缘就能确认区别。Master CSS 的 `self-end` 要放在 B 上。如果放在行容器上，调整的是容器自身参与外层布局时的位置。"
+    ],
+    "ja": [
+      "B だけが動く理由",
+      "3 つのアイテムは `flex: 1` で行の幅を分け合います。ブラウザーが縦位置を揃える時点ではこの計算は済んでいます。各ラベルの高さは `32px` で、行の高さは `120px` です。`auto` のとき B は親の中央揃えに従い、上下に `44px` ずつ残ります。",
+      "`end` を選ぶと余った `88px` がすべて B の上に来ます。A と C の中心は揃ったままで、どの幅も変わりません。B の上端を調べて差を確認しましょう。Master CSS の `self-end` は B に付けます。行のコンテナーに付けると、そのコンテナー自体が親のレイアウトに参加するときの位置に作用します。"
+    ],
+    "ko": [
+      "B만 움직이는 이유",
+      "세 항목은 `flex: 1`로 행 너비를 나눕니다. 브라우저가 세로로 정렬할 때는 이 계산이 끝난 상태입니다. 각 레이블 높이는 `32px`이고 줄 높이는 `120px`입니다. `auto`일 때 B는 부모의 가운데 정렬을 따라 위아래로 `44px`씩 남깁니다.",
+      "`end`를 선택하면 남은 `88px`이 모두 B 위로 갑니다. A와 C의 중심은 그대로 일치하고 너비는 하나도 바뀌지 않습니다. B의 위쪽 가장자리를 검사해 차이를 확인하세요. Master CSS 클래스 `self-end`는 B에 붙입니다. 행 컨테이너에 붙이면 그 컨테이너 자체가 상위 레이아웃에 참여할 때의 위치에 작용합니다."
+    ],
+    "th": [
+      "ทำไมมีแค่ B ที่ย้าย",
+      "รายการทั้งสามแบ่งความกว้างแถวกันด้วย `flex: 1` เมื่อเบราว์เซอร์เริ่มจัดแนวตั้ง การคำนวณนี้เสร็จแล้ว แต่ละป้ายสูง `32px` ในบรรทัดสูง `120px` เมื่อใช้ `auto` รายการ B จะตามการจัดกึ่งกลางขององค์ประกอบแม่ เหลือพื้นที่บนและล่างด้านละ `44px`",
+      "เลือก `end` แล้วพื้นที่ว่างทั้งหมด `88px` จะไปอยู่เหนือ B จุดกึ่งกลางของ A กับ C ยังตรงกันและไม่มีรายการใดเปลี่ยนความกว้าง ลองตรวจขอบบนของ B เพื่อดูความต่าง คลาส `self-end` ของ Master CSS ต้องใส่ที่ B หากใส่ที่คอนเทนเนอร์แถว จะมีผลกับตำแหน่งของคอนเทนเนอร์นั้นเองเมื่ออยู่ในเลย์เอาต์ขององค์ประกอบแม่"
+    ],
+    "source": "https://www.w3.org/TR/css-align-3/#propdef-align-self"
+  },
+  {
+    "id": "auto-or-normal",
+    "keys": [
+      "auto",
+      "normal",
+      "start",
+      "end",
+      "center",
+      "stretch",
+      "baseline"
+    ],
+    "en": [
+      "Choose how the exception should behave",
+      "Follow the parent’s `align-items` value in Flexbox and Grid. Use this to undo an earlier override at a different breakpoint.",
+      "Request the layout mode’s default behavior. For a flex item this behaves like stretch even when the parent asks for centering.",
+      "Anchor a short status badge to the start of the alignment area. The preset class `self-start` emits this value.",
+      "Place a submit button at the end of a row’s cross axis so it lines up with the bottoms of adjacent fields.",
+      "Keep a spinner centered when the rest of a row lines up at the top.",
+      "Extend an automatically sized divider across the line, subject to its minimum and maximum sizes.",
+      "Join a group sharing a text baseline. To see the effect, give another item in the same line a compatible baseline alignment."
+    ],
+    "tw": [
+      "選擇例外項目的對齊方式",
+      "在 Flexbox 和 Grid 中，沿用父元素的 `align-items`。若在另一個斷點要取消先前的覆寫，可選這個值。",
+      "採用該排版模式的預設行為。即使父元素要求置中，彈性項目也會依伸展規則處理。",
+      "把短狀態標籤固定在對齊區域的起點。預設類別 `self-start` 會產生這個值。",
+      "將送出按鈕置於交叉軸終點，對齊同一行相鄰欄位的底部。",
+      "當整行其餘項目都靠上時，讓載入圖示保持置中。",
+      "讓尺寸為自動的分隔線伸展至整行高度，仍受最小和最大尺寸限制。",
+      "加入共用文字基線的群組。要看出效果，請替同一行的另一個項目指定相容的基線對齊方式。"
+    ],
+    "cn": [
+      "选择例外项的对齐方式",
+      "在 Flexbox 和 Grid 中，沿用父元素的 `align-items`。如果在另一个断点要取消之前的覆盖，可以选择这个值。",
+      "采用该布局模式的默认行为。即使父元素要求居中，弹性项也会按拉伸规则处理。",
+      "把短状态标签固定在对齐区域的起点。预设类 `self-start` 会生成这个值。",
+      "将提交按钮放在交叉轴终点，对齐同一行相邻字段的底部。",
+      "当同一行的其他项都靠上时，让加载图标保持居中。",
+      "让自动尺寸的分隔线拉伸到整行高度，仍受最小和最大尺寸限制。",
+      "加入共用文字基线的组。要看出效果，请给同一行的另一个项指定兼容的基线对齐方式。"
+    ],
+    "ja": [
+      "例外の扱いを選ぶ",
+      "フレックスとグリッドで親の `align-items` に従います。別のブレークポイントで以前の上書きを解除するときに使います。",
+      "レイアウト方式の既定の動作を選びます。フレックスアイテムなら親が中央揃えでも伸びる動作になります。",
+      "短いステータス表示を配置領域の始端に置きます。プリセットの `self-start` がこの値を出力します。",
+      "送信ボタンを交差軸の終端に置き、隣の入力欄と下端を揃えます。",
+      "行内の他のアイテムが上揃えでも読み込み表示だけは中央に置きます。",
+      "サイズが自動の区切り線を行の高さまで伸ばします。最小サイズと最大サイズの制約は受けます。",
+      "文字の基準線を共有するグループに参加します。同じ行の別のアイテムにも対応するベースライン揃えを指定して効果を確認します。"
+    ],
+    "ko": [
+      "예외 항목의 정렬 선택하기",
+      "플렉스와 그리드에서 부모의 `align-items`를 따릅니다. 다른 중단점에서 앞서 덮어쓴 값을 되돌릴 때 씁니다.",
+      "레이아웃 방식의 기본 동작을 요청합니다. 플렉스 항목은 부모가 가운데 정렬을 지정해도 늘어나도록 동작합니다.",
+      "짧은 상태 배지를 정렬 영역의 시작에 둡니다. 프리셋 클래스 `self-start`가 이 값을 생성합니다.",
+      "제출 버튼을 행의 교차축 끝에 놓아 옆 입력란 아래쪽과 맞춥니다.",
+      "같은 행의 다른 항목이 위에 있어도 로딩 표시만 가운데에 놓습니다.",
+      "크기가 자동인 구분선을 줄 높이까지 늘립니다. 최소 및 최대 크기 제한은 적용됩니다.",
+      "글자 기준선을 공유하는 그룹에 참여합니다. 같은 줄의 다른 항목에도 호환되는 기준선 정렬을 지정해 효과를 확인하세요."
+    ],
+    "th": [
+      "เลือกวิธีจัดแนวเฉพาะรายการ",
+      "ใช้ค่าตาม `align-items` ขององค์ประกอบแม่ใน Flexbox และ Grid เหมาะกับการยกเลิกค่าที่เคยกำหนดทับไว้เมื่อถึงเบรกพอยต์ถัดไป",
+      "ขอพฤติกรรมเริ่มต้นของเลย์เอาต์นั้น รายการเฟล็กซ์จะทำงานเหมือนสั่งให้ยืดแม้องค์ประกอบแม่จะกำหนดให้จัดกึ่งกลาง",
+      "วางป้ายสถานะสั้นไว้ทางต้นพื้นที่จัดแนว คลาสสำเร็จรูป `self-start` สร้างค่านี้",
+      "วางปุ่มส่งข้อมูลชิดปลายแกนขวางของแถวเพื่อให้ขอบล่างตรงกับช่องที่อยู่ข้างกัน",
+      "วางสัญลักษณ์กำลังโหลดไว้กึ่งกลาง แม้รายการอื่นในแถวจะชิดด้านบน",
+      "ยืดเส้นแบ่งที่มีขนาดอัตโนมัติให้เต็มความสูงบรรทัด โดยยังอยู่ในข้อจำกัดขนาดต่ำสุดและสูงสุด",
+      "เข้าร่วมกลุ่มที่ใช้เส้นฐานข้อความเดียวกัน ลองกำหนดแนวเส้นฐานที่เข้ากันได้ให้อีกรายการในบรรทัดเดียวกันเพื่อดูผล"
+    ],
+    "classes": "self-start"
+  },
+  {
+    "id": "button-and-field",
+    "en": [
+      "Line up a button with a labeled field",
+      "A label and its input form one flex item. The button is its sibling. Keep the row’s default alignment at the start and move just the button to the end. If the label text wraps while both items stay on the same flex line, the field grows taller and the bottom edges still meet without a guessed offset.",
+      "Check what happens when an error message appears. If it is appended inside the label after the input, it becomes the new bottom of that item. The button moves lower too. Put feedback in a separate row below the controls if the button must remain level with the input. Point the input’s `aria-describedby` at the message’s `id` so assistive technology can find it."
+    ],
+    "tw": [
+      "讓按鈕對齊帶標籤的欄位",
+      "把標籤和輸入框包成一個彈性項目，按鈕和它並列。整行預設靠起點對齊，只把按鈕移到終點。標籤文字換行會讓欄位整體變高。只要兩個項目仍在同一個彈性行內，兩者底緣就會對齊，不必猜測位移量。",
+      "再看看出現錯誤訊息時會怎樣。若訊息加在標籤裡、輸入框之後，就會成為項目新的底部，按鈕也會跟著往下移。若按鈕必須和輸入框切齊，讓提示訊息在控制項下方另起一列，再透過輸入框的 `aria-describedby` 指向訊息的 `id`，讓輔助技術找到訊息。"
+    ],
+    "cn": [
+      "让按钮对齐带标签的字段",
+      "把标签和输入框包成一个弹性项，按钮和它并列。整行默认靠起点对齐，只把按钮移到终点。标签文字换行会让字段整体变高。只要两个项仍在同一条弹性行内，二者底边就会对齐，无需猜测偏移量。",
+      "再看看出现错误消息时会怎样。如果消息加在标签里、输入框之后，就会成为这个项新的底部，按钮也会随之下移。如果按钮必须和输入框对齐，请把提示消息放在控件下方单独一行，再通过输入框的 `aria-describedby` 指向消息的 `id`，方便辅助技术找到消息。"
+    ],
+    "ja": [
+      "ラベル付きの入力欄にボタンを揃える",
+      "ラベルと入力欄を 1 つのフレックスアイテムにし、隣にボタンを置きます。行は始端揃えにしてボタンだけを終端に寄せます。両方のアイテムが同じフレックス行にあれば、ラベルの文字が折り返して全体が高くなっても、移動量を見積もらずに下端が揃います。",
+      "エラーが出た場合も確認してください。ラベルの中で入力欄の後にメッセージを追加すると、そこが新しい下端になり、ボタンも下がります。入力欄とボタンの位置を維持するには、メッセージをコントロールの下の別の行に置きます。支援技術のために、入力欄の `aria-describedby` にメッセージの `id` を指定します。"
+    ],
+    "ko": [
+      "레이블이 있는 입력란에 버튼 맞추기",
+      "레이블과 입력란을 한 플렉스 항목으로 묶고 버튼을 형제로 둡니다. 행의 기본 정렬은 시작으로 두고 버튼만 끝에 맞춥니다. 두 항목이 같은 플렉스 줄에 있다면 레이블 텍스트가 줄바꿈되어 항목이 높아져도 이동할 거리를 짐작할 필요 없이 아래쪽이 맞습니다.",
+      "오류 메시지가 표시될 때도 확인하세요. 레이블 안에서 입력란 뒤에 메시지를 붙이면 그곳이 새로운 아래쪽 끝이 되어 버튼도 내려갑니다. 버튼이 입력란과 같은 높이에 있어야 한다면 컨트롤 아래에 별도의 행을 만들어 피드백을 놓으세요. 보조 기술이 메시지를 찾을 수 있도록 입력란의 `aria-describedby`에 메시지의 `id`를 지정하세요."
+    ],
+    "th": [
+      "จัดปุ่มให้ตรงกับช่องที่มีป้ายกำกับ",
+      "รวมป้ายกับช่องกรอกเป็นรายการเฟล็กซ์เดียวและให้ปุ่มเป็นรายการข้างกัน คงการจัดแนวของแถวไว้ทางต้นแล้วเลื่อนเฉพาะปุ่มไปทางท้าย หากข้อความบนป้ายขึ้นบรรทัดใหม่โดยทั้งสองรายการยังอยู่ในบรรทัดเฟล็กซ์เดียวกัน รายการจะสูงขึ้นแต่ขอบล่างยังตรงกันโดยไม่ต้องเดาระยะเลื่อน",
+      "ลองดูตอนมีข้อความผิดพลาดด้วย หากเพิ่มข้อความไว้ในป้ายหลังช่องกรอก จุดนั้นจะกลายเป็นขอบล่างใหม่ของรายการและปุ่มจะเลื่อนลงตาม หากต้องการให้ปุ่มตรงกับช่องเสมอ ให้แยกข้อความไปอยู่แถวถัดไปใต้ตัวควบคุม แล้วตั้ง `aria-describedby` ของช่องให้ชี้ไปที่ `id` ของข้อความเพื่อให้เทคโนโลยีสิ่งอำนวยความสะดวกค้นพบข้อความนั้น"
+    ],
+    "css": ".search {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: start;\n  gap: 0.75rem;\n}\n.search > label {\n  display: grid;\n  gap: 0.25rem;\n  max-inline-size: 10rem;\n}\n.search input {\n  min-inline-size: 0;\n}\n.search > button {\n  align-self: end;\n}",
+    "html": "<form class=\"search\">\n  <label>City or postal code\n    <input type=\"search\" name=\"place\">\n  </label>\n  <button>Search</button>\n</form>"
+  },
+  {
+    "id": "spanning-label",
+    "en": [
+      "Check which grid area the item occupies",
+      "A grid row and a grid area can have different heights. Suppose a label spans two `48px` rows with a `12px` gap. The label’s alignment area is `108px` tall, including the internal gap. A `24px` label aligned to the end starts `84px` from the top.",
+      "If the label should stop at the bottom of the first row, change the placement to span only that row. Its new start position is `24px` from the top. Changing the alignment alone cannot pick a different row. Use the grid overlay to check both the grid lines and the selected element."
+    ],
+    "tw": [
+      "先看項目佔用哪個網格區域",
+      "網格列和項目所佔的網格區域可能高度不同。假設標籤跨過兩個 `48px` 高的列，中間有 `12px` 間距。標籤的對齊區域包含中間的間距，共高 `108px`。高度 `24px` 的標籤靠終點對齊時，上緣會在距頂端 `84px` 處。",
+      "若標籤應該停在第一列底部，就把配置改成只佔第一列。這時上緣距頂端 `24px`。只改對齊方式無法選擇其他列。開啟網格輔助線，同時查看格線和選取的元素。"
+    ],
+    "cn": [
+      "先看项占用哪个网格区域",
+      "网格行和项占用的网格区域可能高度不同。假设标签跨过两个 `48px` 高的行，中间有 `12px` 间距。标签的对齐区域包含中间的间距，共高 `108px`。高度 `24px` 的标签靠终点对齐时，上边缘会在距顶部 `84px` 处。",
+      "如果标签应该停在第一行底部，就把放置规则改为只占第一行。这时上边缘距顶部 `24px`。只改对齐方式无法选择其他行。开启网格辅助线，同时查看网格线和选中的元素。"
+    ],
+    "ja": [
+      "アイテムが占めるグリッド領域を調べる",
+      "グリッドの行と領域では高さが異なることがあります。ラベルが高さ `48px` の 2 行にまたがり、行間は `12px` とします。ラベルの配置領域は中の溝も含めて高さ `108px` です。高さ `24px` のラベルを終端に寄せると、上から `84px` の位置で始まります。",
+      "最初の行の下端に合わせたいなら、1 行目だけを占めるように配置を変えます。開始位置は上から `24px` になります。揃え方を変えるだけでは行は選べません。グリッドのオーバーレイでグリッド線と選択中の要素の両方を確認しましょう。"
+    ],
+    "ko": [
+      "항목이 차지하는 그리드 영역 확인하기",
+      "그리드 행과 그리드 영역은 높이가 다를 수 있습니다. 레이블이 `48px`인 두 행에 걸치고 사이 간격은 `12px`이라고 합시다. 레이블의 정렬 영역은 안쪽 간격을 포함해 높이가 `108px`입니다. 높이가 `24px`인 레이블을 끝에 맞추면 위에서 `84px` 위치에 시작합니다.",
+      "레이블이 첫 행 아래쪽에서 끝나야 한다면 그 행만 차지하도록 배치를 변경합니다. 시작 위치는 위에서 `24px`이 됩니다. 정렬만 바꿔서는 다른 행을 선택할 수 없습니다. 그리드 오버레이로 그리드 선과 선택한 요소를 함께 확인하세요."
+    ],
+    "th": [
+      "ตรวจว่ารายการกินพื้นที่กริดส่วนไหน",
+      "แถวกริดกับพื้นที่กริดอาจสูงต่างกัน สมมติว่าป้ายคร่อมสองแถวสูงแถวละ `48px` โดยมีช่องว่าง `12px` พื้นที่จัดแนวของป้ายสูง `108px` เพราะรวมช่องว่างภายในด้วย ป้ายที่สูง `24px` เมื่อชิดด้านท้ายจะเริ่มห่างจากด้านบน `84px`",
+      "หากป้ายควรจบที่ขอบล่างของแถวแรก ให้เปลี่ยนการวางให้กินพื้นที่แค่แถวนั้น จุดเริ่มใหม่จะห่างจากด้านบน `24px` การเปลี่ยนแนวอย่างเดียวเลือกแถวอื่นไม่ได้ เปิดเส้นแสดงกริดแล้วตรวจทั้งเส้นกริดและองค์ประกอบที่เลือก"
+    ],
+    "css": ".pair {\n  display: grid;\n  grid-template-rows: repeat(2, 48px);\n  row-gap: 12px;\n}\n.pair > .label {\n  grid-row: 1 / 3;\n  align-self: end;\n  line-height: 24px;\n}",
+    "html": "<div class=\"pair\"><span class=\"label\">Total</span></div>"
+  },
+  {
+    "id": "no-motion",
+    "en": [
+      "When the override has no visible effect",
+      "Inspect the size of the item including margins. In a horizontal flex row, disabling an automatic top margin can free space for alignment. If the item’s height already fills the line, try switching off the height temporarily. A wrapped item on a line of its own may have exactly the same height as that line.",
+      "For a column in horizontal writing, check the width. The cross axis now runs horizontally. An item set to `width: 100%` can fill the entire available space, hiding the effect of end alignment. To push the final action down a tall column, use a start margin of `auto` on the main axis instead."
+    ],
+    "tw": [
+      "覆寫後位置沒變時",
+      "查看包含外距在內的項目尺寸。在水平彈性行中，停用自動上外距就能釋出空間供對齊使用。如果項目已經和整行等高，試著暫時取消高度。換行後獨佔一行的項目，也可能剛好與該行等高。",
+      "橫排文字搭配直欄排列時，要檢查寬度。此時交叉軸為水平方向。項目設定 `width: 100%` 可能佔滿所有可用空間，看不出靠終點對齊的效果。若要把最後一個操作按鈕推到高欄位的底部，可以把主軸起始側的外距設為 `auto`。"
+    ],
+    "cn": [
+      "覆盖后位置没变时",
+      "查看包含外边距在内的项尺寸。在水平弹性行中，禁用自动上外边距就能腾出空间供对齐使用。如果项已经和整行等高，试着暂时取消高度。换行后独占一行的项，也可能刚好与该行等高。",
+      "横排文字搭配纵向排列时，要检查宽度。此时交叉轴是水平方向。项设置 `width: 100%` 可能占满所有可用空间，看不出靠终点对齐的效果。要把最后一个操作按钮推到长列底部，可以把主轴起始侧的外边距设为 `auto`。"
+    ],
+    "ja": [
+      "上書きしても動かないとき",
+      "マージンを含むアイテムのサイズを調べます。横向きのフレックス行では、自動の上マージンを無効にすると配置に使える空間ができることがあります。アイテムが行の高さを埋めていれば、高さの指定を一時的に外します。折り返して単独になったアイテムは、行とまったく同じ高さの場合もあります。",
+      "横書きで縦に並べた場合は幅を調べます。交差軸は水平です。`width: 100%` で幅がいっぱいになり、終端揃えの効果が見えなくなることがあります。縦に長い列の下端に最後の操作ボタンを送るには、主軸の始端側マージンに `auto` を使います。"
+    ],
+    "ko": [
+      "덮어써도 위치가 그대로일 때",
+      "바깥 여백까지 포함한 항목 크기를 살펴보세요. 가로 플렉스 행에서는 위쪽 자동 바깥 여백을 해제하면 정렬에 쓸 공간이 생길 수 있습니다. 항목이 줄 높이를 이미 채운다면 높이 지정을 잠시 꺼 보세요. 줄바꿈되어 한 줄을 혼자 쓰는 항목은 줄과 높이가 정확히 같을 수 있습니다.",
+      "가로쓰기에서 세로 열로 배치했다면 너비를 확인하세요. 이제 교차축이 가로 방향입니다. `width: 100%`인 항목이 공간을 모두 채우면 끝 정렬 효과가 보이지 않습니다. 긴 열 아래쪽에 마지막 작업 버튼을 두려면 주축 시작 쪽 바깥 여백을 `auto`로 지정합니다."
+    ],
+    "th": [
+      "เมื่อกำหนดทับแล้วตำแหน่งยังไม่เปลี่ยน",
+      "ตรวจขนาดรายการที่รวมระยะขอบนอก ในแถวเฟล็กซ์แนวนอน ลองปิดระยะขอบนอกด้านบนที่เป็นอัตโนมัติเพื่อคืนพื้นที่ให้จัดแนว หากรายการสูงเต็มบรรทัดอยู่แล้ว ให้ลองปิดการกำหนดความสูงชั่วคราว รายการที่ขึ้นบรรทัดใหม่แล้วอยู่ลำพังอาจสูงเท่าบรรทัดนั้นพอดี",
+      "เมื่อเขียนแนวนอนแต่เรียงเป็นคอลัมน์ให้ตรวจความกว้าง ตอนนี้แกนขวางอยู่ในแนวนอน รายการที่ใช้ `width: 100%` อาจกินพื้นที่หมดจนไม่เห็นผลของการชิดด้านท้าย หากต้องการดันปุ่มสุดท้ายลงไปล่างสุดของคอลัมน์สูง ให้ตั้งระยะขอบนอกทางต้นแกนหลักเป็น `auto`"
+    ],
+    "source": "https://www.w3.org/TR/css-flexbox-1/#auto-margins"
+  }
+]

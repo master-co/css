@@ -1,0 +1,81 @@
+[
+  {
+    "id": "clear-the-symbol",
+    "keys": [
+      "0",
+      "1em",
+      "36px"
+    ],
+    "en": [
+      "Add the offset, symbol and clear space",
+      "The dot sits `8px` from the right edge and measures `20px` across. Because it is absolutely positioned, the text initially extends under it.",
+      "With the preview’s `16px` font this reserves only `16px`. The dot reaches `28px` into the field. A font-relative inset alone cannot guarantee clearance for a fixed-size icon.",
+      "Apply `pxs(36)`. The inset covers the offset and diameter, then adds `8px` between the dot and the text area. The `180px` field has `144px` left for the number."
+    ],
+    "tw": [
+      "加總偏移量、符號和間隔",
+      "圓點距右緣 `8px`，直徑 `20px`。它採用絕對定位，因此一開始文字會延伸到圓點下方。",
+      "預覽字級為 `16px`，這個值只保留 `16px`。圓點最遠卻深入欄位 `28px`。圖示尺寸固定時，單靠字級決定內距無法保證兩者分開。",
+      "套用 `pxs(36)`。內距包含偏移量與直徑，再於圓點和文字區之間保留 `8px`。寬 `180px` 的欄位剩下 `144px` 可顯示數字。"
+    ],
+    "cn": [
+      "加总偏移量、符号和间隔",
+      "圆点距右边缘 `8px`，直径 `20px`。它采用绝对定位，因此一开始文字会延伸到圆点下方。",
+      "预览字号为 `16px`，这个值只保留 `16px`。圆点最远却深入字段 `28px`。图标尺寸固定时，单靠字号决定内边距无法保证两者分开。",
+      "应用 `pxs(36)`。内边距包含偏移量与直径，再在圆点和文字区之间保留 `8px`。宽 `180px` 的字段剩下 `144px` 可以显示数字。"
+    ],
+    "ja": [
+      "位置、記号、間隔を足す",
+      "丸印は右端から `8px` の位置にあり、直径は `20px` です。絶対配置なので、最初は文字が丸印の下まで伸びます。",
+      "プレビューのフォントサイズは `16px` なので、確保できるのは `16px` だけです。丸印は欄の内側 `28px` まで届きます。幅が固定のアイコンに対し、文字サイズに連動する余白だけでは重なりを防ぎきれません。",
+      "`pxs(36)` を付けます。位置のずれと直径を含めたうえで、丸印から文字領域まで `8px` 空きます。幅 `180px` の欄に数字用の幅が `144px` 残ります。"
+    ],
+    "ko": [
+      "위치와 기호 크기, 간격 더하기",
+      "점은 오른쪽 끝에서 `8px` 떨어져 있고 지름은 `20px`입니다. 절대 위치로 배치되어 처음에는 글이 점 아래까지 이어집니다.",
+      "미리 보기의 글꼴 크기가 `16px`이므로 `16px`만 확보됩니다. 점은 필드 안쪽 `28px`까지 차지합니다. 크기가 고정된 아이콘은 글꼴에 비례하는 여백만으로 겹침을 막기 어렵습니다.",
+      "`pxs(36)`을 붙입니다. 위치와 지름을 포함하고 점과 글 영역 사이에 `8px`을 더 둡니다. 너비 `180px`인 필드에서 숫자에 쓸 수 있는 너비는 `144px`입니다."
+    ],
+    "th": [
+      "รวมระยะจากขอบ ขนาดสัญลักษณ์ และช่องว่าง",
+      "จุดอยู่ห่างจากขอบขวา `8px` มีเส้นผ่านศูนย์กลาง `20px` เนื่องจากวางแบบสัมบูรณ์ ตอนแรกข้อความจึงยื่นเข้าไปใต้จุด",
+      "ตัวอย่างใช้ฟอนต์ขนาด `16px` จึงกันที่ได้เพียง `16px` แต่จุดยื่นเข้ามาในช่องถึง `28px` ระยะขอบในที่อิงฟอนต์เพียงอย่างเดียวอาจไม่พอสำหรับไอคอนขนาดคงที่",
+      "ใส่ `pxs(36)` ระยะนี้รวมระยะจากขอบกับเส้นผ่านศูนย์กลาง แล้วยังเหลือ `8px` ระหว่างจุดกับพื้นที่ข้อความ ช่องกว้าง `180px` จึงเหลือพื้นที่ให้ตัวเลข `144px`"
+    ]
+  },
+  {
+    "id": "share-dimensions",
+    "en": [
+      "Let the symbol and text share measurements",
+      "Use the same sizes for the decoration and the inset. Increase `--diameter` to `24px` and the inset grows to `40px`. Switch the direction of the entire field and check both ends. If only the number needs a different text direction, set it on an inner element to keep the dot attached to the correct side.",
+      "Add a line break and an extension after the number. In this horizontal field, `top: 50%` centers the dot across both lines, `48px` from the top. To align it with the first line, keep the transform and set `top` to half the `48px` line height, or `24px`."
+    ],
+    "tw": [
+      "讓符號和文字共用尺寸",
+      "裝飾和內距沿用相同的尺寸。將 `--diameter` 增至 `24px`，內距就會增至 `40px`。切換整個欄位的文字方向並檢查兩端。若只有數字需要其他方向，請設在內層元素，讓圓點留在正確的一側。",
+      "在電話號碼後換行，加上分機號碼。在這個橫排欄位中，`top: 50%` 會讓圓點在兩行之間置中，圓心距頂端 `48px`。若要對齊第一行，保留變形，將 `top` 設為行高 `48px` 的一半，也就是 `24px`。"
+    ],
+    "cn": [
+      "让符号和文字共用尺寸",
+      "装饰和内边距沿用相同的尺寸。将 `--diameter` 增至 `24px`，内边距就会增至 `40px`。切换整个字段的文字方向并检查两端。若只有数字需要其他方向，请设在内层元素上，让圆点留在正确的一侧。",
+      "在电话号码后换行，加上分机号码。在这个横排字段中，`top: 50%` 会让圆点在两行之间居中，圆心距顶部 `48px`。若要对齐第一行，保留变换，将 `top` 设为行高 `48px` 的一半，即 `24px`。"
+    ],
+    "ja": [
+      "記号と文字で寸法を共有する",
+      "装飾とパディングに共通の寸法を使います。`--diameter` を `24px` にすると余白は `40px` に広がります。欄全体の文字の方向を切り替えて両端を確かめます。数字だけ別の方向が必要なら、内側の要素に指定して丸印を正しい側に残します。",
+      "電話番号の後で改行し、内線を加えます。この横書きの欄では `top: 50%` で丸印が 2 行の中央に来るため、中心は上端から `48px` です。最初の行に揃えるには、変形は残し、`top` を行の高さ `48px` の半分の `24px` にします。"
+    ],
+    "ko": [
+      "기호와 글에 같은 치수 쓰기",
+      "장식과 안쪽 여백에 같은 치수를 사용합니다. `--diameter`를 `24px`로 늘리면 여백은 `40px`이 됩니다. 필드 전체의 글 방향을 바꿔 양 끝을 확인합니다. 숫자만 다른 방향이 필요하면 안쪽 요소에 지정해 점을 올바른 쪽에 유지합니다.",
+      "전화번호 다음에 줄을 바꿔 내선 번호를 넣으세요. 이 가로쓰기 필드에서 `top: 50%`는 점을 두 줄의 가운데에 맞추므로 중심은 위에서 `48px` 떨어집니다. 첫 줄과 맞추려면 변환은 유지하고 `top`을 줄 높이 `48px`의 절반인 `24px`로 설정합니다."
+    ],
+    "th": [
+      "ใช้ขนาดร่วมกันระหว่างสัญลักษณ์กับข้อความ",
+      "ใช้ค่าเดียวกันกำหนดขนาดของตกแต่งและระยะขอบใน เมื่อเพิ่ม `--diameter` เป็น `24px` ระยะขอบในจะเพิ่มเป็น `40px` ลองสลับทิศทางทั้งช่องและตรวจทั้งสองด้าน ถ้าต้องการเปลี่ยนทิศทางเฉพาะตัวเลข ให้กำหนดที่องค์ประกอบด้านในเพื่อให้จุดยังอยู่ถูกด้าน",
+      "ขึ้นบรรทัดใหม่หลังหมายเลขโทรศัพท์แล้วใส่เบอร์ต่อ ในช่องแนวนอนนี้ `top: 50%` จะจัดจุดให้อยู่กึ่งกลางสองบรรทัด ศูนย์กลางของจุดจึงห่างจากด้านบน `48px` หากต้องการจัดให้ตรงกับบรรทัดแรก ให้คงการแปลงเดิมแล้วตั้ง `top` เป็นครึ่งหนึ่งของความสูงบรรทัด `48px` นั่นคือ `24px`"
+    ],
+    "css": ".field {\n  --edge: 8px;\n  --diameter: 20px;\n  position: relative;\n  box-sizing: border-box;\n  line-height: 48px;\n  padding-inline-start: calc(2 * var(--edge) + var(--diameter));\n}\n.field::before {\n  content: \"\";\n  position: absolute;\n  inset-inline-start: var(--edge);\n  top: 50%;\n  transform: translateY(-50%);\n  width: var(--diameter);\n  height: var(--diameter);\n  border-radius: 50%;\n  background: currentColor;\n}",
+    "html": "<div class=\"field\" dir=\"rtl\">\n  <span dir=\"ltr\">+1 202 555 0136</span>\n</div>"
+  }
+]

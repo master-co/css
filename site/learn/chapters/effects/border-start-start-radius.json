@@ -1,0 +1,125 @@
+[
+  {
+    "id": "trace-the-two-starts",
+    "keys": [
+      "writing-mode: horizontal-tb; direction: ltr",
+      "writing-mode: horizontal-tb; direction: rtl",
+      "writing-mode: vertical-rl; direction: ltr",
+      "writing-mode: vertical-rl; direction: rtl"
+    ],
+    "en": [
+      "Find where the two starts meet",
+      "In horizontal writing, the first block begins at the top. A left-to-right line starts at the left. Round the top left corner.",
+      "Keep the top edge for block start and move inline start to the right. This is the top right corner in the example.",
+      "With ordinary mixed text orientation and left-to-right direction, the first column begins on the right and the first character at the top. The corner is still top right, but the roles of the edges have switched.",
+      "Keep the right edge as block start. A right-to-left inline direction now starts at the bottom, so the selected corner is bottom right."
+    ],
+    "tw": [
+      "找出兩個起點的交會處",
+      "在水平書寫中，第一個區塊從上方開始。由左向右的文字行從左邊開始，因此會讓左上角變圓。",
+      "區塊起點仍在上方，行內起點移到右邊。這就是範例中的右上角。",
+      "使用一般的混合文字方向和由左向右的行內方向時，第一欄從右邊開始，第一個字在上方。仍然是右上角，但兩條邊的角色交換了。",
+      "區塊起點保持在右邊。由右向左的行內方向在這裡從下方開始，因此選到右下角。"
+    ],
+    "cn": [
+      "找出两个起点的交会处",
+      "在水平书写中，第一个块从上方开始。从左向右的文本行从左边开始，因此会让左上角变圆。",
+      "块起点仍在上方，行内起点移到右边。也就是示例中的右上角。",
+      "使用普通的混合文字朝向和从左向右的行内方向时，第一列从右边开始，第一个字在上方。仍然是右上角，但两条边的角色互换了。",
+      "块起点保持在右边。从右向左的行内方向在这里从下方开始，因此选中右下角。"
+    ],
+    "ja": [
+      "2 つの始端が交わる角を探す",
+      "横書きでは最初のブロックは上から、左から右への行は左から始まります。左上の角が丸くなります。",
+      "ブロック始端は上のままで、インライン始端が右に移ります。例の右上の角です。",
+      "文字の向きが通常の混在設定で行内の方向が左から右なら、最初の列は右、最初の文字は上から始まります。右上のままですが 2 辺の役割は逆になります。",
+      "右辺がブロック始端のままです。右から左の行内方向では下から始まるので、選ばれる角は右下です。"
+    ],
+    "ko": [
+      "두 시작점이 만나는 모서리 찾기",
+      "가로쓰기에서는 첫 블록이 위에서 시작합니다. 왼쪽에서 오른쪽으로 쓰는 줄은 왼쪽에서 시작합니다. 왼쪽 위 모서리가 둥글어집니다.",
+      "블록 시작은 위에 두고 인라인 시작을 오른쪽으로 옮깁니다. 예제의 오른쪽 위 모서리입니다.",
+      "기본 혼합 문자 방향에서 왼쪽에서 오른쪽으로 쓰면 첫 열은 오른쪽에서, 첫 글자는 위에서 시작합니다. 여전히 오른쪽 위지만 두 변의 역할은 바뀌었습니다.",
+      "오른쪽 변이 계속 블록 시작입니다. 오른쪽에서 왼쪽으로 쓰는 인라인 방향은 여기서 아래부터 시작하므로 오른쪽 아래 모서리가 선택됩니다."
+    ],
+    "th": [
+      "หามุมที่จุดเริ่มทั้งสองมาพบกัน",
+      "ในการเขียนแนวนอน บล็อกแรกเริ่มจากด้านบน บรรทัดที่เขียนจากซ้ายไปขวาเริ่มด้านซ้าย จึงทำให้มุมซ้ายบนมน",
+      "ต้นบล็อกยังอยู่ด้านบน แต่ต้นแนวอินไลน์ย้ายไปขวา นี่คือมุมขวาบนในตัวอย่าง",
+      "เมื่อจัดแนวตัวอักษรแบบผสมตามปกติและกำหนดทิศจากซ้ายไปขวา คอลัมน์แรกเริ่มด้านขวาและอักษรตัวแรกอยู่ด้านบน ยังคงเป็นมุมขวาบนแต่สองด้านสลับหน้าที่กัน",
+      "ต้นบล็อกยังอยู่ด้านขวา ทิศทางอินไลน์จากขวาไปซ้ายจะเริ่มจากด้านล่าง จึงเลือกมุมขวาล่าง"
+    ],
+    "source": "https://drafts.csswg.org/css-logical-1/#border-radius-properties"
+  },
+  {
+    "id": "open-one-corner",
+    "en": [
+      "Square one corner of a chat bubble",
+      "Start a chat bubble with `border-radius: 16px`, then set `border-start-start-radius: 0` to square only the leading corner. Put the general rule first. A later shorthand with equal priority would round that corner again.",
+      "For a softer mark, try `32px` or `50%`. With 32px both radii use the same length. With 50% the width and height produce different radii on a rectangular bubble. Check both short and multiline messages, changing the `dir` attribute on the bubble itself."
+    ],
+    "tw": [
+      "讓對話泡泡留一個直角",
+      "先替對話泡泡設定 `border-radius: 16px`，再用 `border-start-start-radius: 0` 只讓起始角變成直角。通用規則要放在前面。若後面再寫同等優先順序的簡寫，就會把這個角改回圓角。",
+      "若希望這個角也帶點弧度，可以試 `32px` 或 `50%`。32px 讓兩個半徑用同一個長度。50% 在長方形泡泡上會依寬高算出不同的半徑。直接改泡泡的 `dir` 屬性，測試短訊息和多行訊息。"
+    ],
+    "cn": [
+      "让聊天气泡留一个直角",
+      "先给聊天气泡设置 `border-radius: 16px`，再用 `border-start-start-radius: 0` 只把起始角变成直角。通用规则要放在前面。后面如果再写相同优先级的简写，就会把这个角改回圆角。",
+      "如果希望这个角也带点弧度，可以试试 `32px` 或 `50%`。32px 让两个半径使用相同长度。50% 在长方形气泡上会根据宽高算出不同的半径。直接改气泡的 `dir` 属性，测试短消息和多行消息。"
+    ],
+    "ja": [
+      "吹き出しの一角だけを直角にする",
+      "吹き出しに `border-radius: 16px` を指定してから、`border-start-start-radius: 0` で始端の角だけを直角にします。全体の指定を先に書きます。優先度の同じ一括指定を後に書くとその角がまた丸くなります。",
+      "少し柔らかく目印を付けるなら `32px` や `50%` を試します。32px は両方の半径が同じ長さです。50% は長方形の幅と高さから異なる半径を求めます。吹き出し自体の `dir` 属性を変えて短文と複数行の文を確認します。"
+    ],
+    "ko": [
+      "말풍선의 한 모서리만 직각으로 만들기",
+      "말풍선에 `border-radius: 16px`을 준 다음 `border-start-start-radius: 0`으로 시작 모서리만 직각으로 바꿉니다. 전체 규칙을 먼저 쓰세요. 우선순위가 같은 단축 속성을 뒤에 쓰면 그 모서리가 다시 둥글어집니다.",
+      "더 부드럽게 표시하려면 `32px`이나 `50%`를 써 보세요. 32px은 두 반지름이 같은 길이입니다. 50%는 직사각형 말풍선의 너비와 높이에 따라 서로 다른 반지름이 됩니다. 말풍선 자체의 `dir` 속성을 바꿔 짧은 메시지와 여러 줄 메시지를 확인하세요."
+    ],
+    "th": [
+      "ให้กล่องข้อความมีมุมฉากเพียงมุมเดียว",
+      "กำหนด `border-radius: 16px` ให้กล่องข้อความก่อน แล้วใช้ `border-start-start-radius: 0` ทำเฉพาะมุมเริ่มต้นให้เป็นมุมฉาก วางกฎรวมไว้ก่อน หากเขียนแบบย่อที่มีลำดับความสำคัญเท่ากันทีหลัง มุมนั้นจะกลับมามนอีกครั้ง",
+      "หากอยากให้มุมเด่นแบบนุ่มนวล ลอง `32px` หรือ `50%` ค่า 32px ใช้ความยาวเดียวกันทั้งสองรัศมี ส่วน 50% จะให้รัศมีต่างกันตามความกว้างและความสูงของกล่องสี่เหลี่ยมผืนผ้า เปลี่ยนแอตทริบิวต์ `dir` ที่กล่องข้อความเองแล้วทดสอบทั้งข้อความสั้นและหลายบรรทัด"
+    ],
+    "css": ".bubble {\n  width: fit-content;\n  max-width: 24ch;\n  background: #e2ebff;\n  color: #163454;\n  border-radius: 16px;\n  border-start-start-radius: 0;\n  padding: .75rem 1rem;\n}",
+    "html": "<div class=\"bubble\" dir=\"rtl\" lang=\"ar\">مرحبا</div>"
+  },
+  {
+    "id": "flush-header",
+    "en": [
+      "Why the header hides the curve",
+      "Remove `border-start-start-radius: inherit` from `.code`. The parcel card still has a 24px top right radius in developer tools, but the dark header covers that corner with its own square background. The card allows visible overflow, so its curve alone does not clip the header.",
+      "Restore `inherit`. Here the two boxes share an outer edge, a writing direction and a radius in pixels. Change `dir` on the card to `ltr` and both curves move to the top left. Keep the tracking code’s separate direction on `bdi` so the header can follow the card."
+    ],
+    "tw": [
+      "為什麼標頭會遮住圓角",
+      "從 `.code` 移除 `border-start-start-radius: inherit`。在開發者工具裡，包裹卡片右上角的半徑仍是 24px，深色標頭卻以自己的直角背景蓋住了這個角。卡片允許溢位內容顯示，只設圓角不會裁切標頭。",
+      "把 `inherit` 加回來。這兩個盒子的外緣貼齊、書寫方向相同，半徑也都用相同的像素值。把卡片的 `dir` 改為 `ltr`，兩個圓角就一起移到左上方。只在 `bdi` 上另設包裹單號的方向，讓標頭跟著卡片調整。"
+    ],
+    "cn": [
+      "为什么标题栏会遮住圆角",
+      "从 `.code` 移除 `border-start-start-radius: inherit`。在开发者工具中，包裹卡片右上角的半径仍是 24px，深色标题栏却用自己的直角背景盖住了这个角。卡片允许溢出内容显示，只设圆角不会裁剪标题栏。",
+      "把 `inherit` 加回来。这两个盒子的外边缘对齐，书写方向相同，半径也都采用相同的像素值。把卡片的 `dir` 改为 `ltr`，两个圆角就一起移到左上方。只在 `bdi` 上单独设置运单号的方向，让标题栏跟随卡片调整。"
+    ],
+    "ja": [
+      "ヘッダーで丸みが隠れる理由",
+      "`.code` から `border-start-start-radius: inherit` を外します。開発者ツールでは配送カードの右上の半径は 24px のままですが、濃い色のヘッダーが四角い背景でその角を覆います。カードははみ出した部分も表示するので、角を丸めるだけではヘッダーは切り抜かれません。",
+      "`inherit` を戻します。ここでは 2 つのボックスの外縁がそろい、書字方向もピクセル単位の半径も同じです。カードの `dir` を `ltr` にすると丸みが両方とも左上に移ります。追跡番号の方向だけを `bdi` で指定すれば、ヘッダーはカードと同じ方向を保てます。"
+    ],
+    "ko": [
+      "머리글이 둥근 모서리를 가리는 이유",
+      "`.code`에서 `border-start-start-radius: inherit`을 제거하세요. 개발자 도구에서 배송 카드의 오른쪽 위 반지름은 여전히 24px이지만 어두운 머리글이 네모난 배경으로 그 모서리를 덮습니다. 카드에서 넘친 부분을 표시하므로 모서리만 둥글게 해서는 머리글이 잘리지 않습니다.",
+      "`inherit`을 다시 넣으세요. 두 상자의 바깥쪽 변이 맞닿아 있고 글 방향과 픽셀 단위의 반지름도 같습니다. 카드의 `dir`을 `ltr`로 바꾸면 두 상자 모두 왼쪽 위가 둥글어집니다. 운송장 번호의 방향만 `bdi`에 따로 지정하면 머리글은 카드의 방향을 그대로 따릅니다."
+    ],
+    "th": [
+      "ทำไมส่วนหัวจึงบังมุมโค้ง",
+      "ลองเอา `border-start-start-radius: inherit` ออกจาก `.code` ในเครื่องมือสำหรับนักพัฒนา มุมขวาบนของการ์ดพัสดุยังมีรัศมี 24px แต่ส่วนหัวสีเข้มทับมุมนั้นด้วยพื้นหลังมุมฉากของตัวเอง การ์ดยอมให้เห็นส่วนที่ล้นออกมา การทำมุมโค้งเพียงอย่างเดียวจึงไม่ตัดส่วนหัวตามแนวโค้ง",
+      "ใส่ `inherit` กลับเข้าไป ในตัวอย่างนี้ขอบนอกของทั้งสองกล่องตรงกัน มีทิศทางการเขียนเดียวกันและรัศมีเท่ากันในหน่วยพิกเซล เปลี่ยน `dir` ของการ์ดเป็น `ltr` มุมโค้งทั้งสองจะย้ายไปอยู่ซ้ายบน กำหนดทิศทางแยกต่างหากให้เลขติดตามพัสดุเฉพาะที่ `bdi` เพื่อให้ส่วนหัวเปลี่ยนทิศทางตามการ์ด"
+    ],
+    "css": ".parcel {\n  max-width: 16rem;\n  background: #e3f1fa;\n  color: #153058;\n  border-start-start-radius: 24px;\n}\n.code {\n  padding: 12px 24px;\n  background: #25527e;\n  color: white;\n  border-start-start-radius: inherit;\n}\n.status {\n  padding: 10px 24px;\n}",
+    "html": "<div class=\"parcel\" dir=\"rtl\">\n  <div class=\"code\"><bdi dir=\"ltr\">AW-58</bdi></div>\n  <div class=\"status\" lang=\"ar\">قيد التوصيل</div>\n</div>",
+    "source": "https://www.w3.org/TR/css-backgrounds-3/#corner-clipping"
+  }
+]

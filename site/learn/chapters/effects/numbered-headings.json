@@ -1,0 +1,111 @@
+[
+  {
+    "id": "first-number",
+    "en": [
+      "Set the value before the first heading",
+      "The article resets `part` to zero. Each heading with `(counter-increment:part)` adds one before its `::before` reads the counter. That is why the first heading shows `01`. To continue a printed guide at chapter seven, start with `counter-reset: part 6` on the article.",
+      "If every heading shows the same number, check whether the reset accidentally moved onto each heading. If numbers jump by two, check whether the heading and its generated marker both increment the same counter. Only one of them should advance it."
+    ],
+    "tw": [
+      "先設定第一個標題之前的數值",
+      "文章把 `part` 重設為零。套用 `(counter-increment:part)` 的每個標題都先加一，`::before` 再讀出計數器，所以第一個標題顯示 `01`。若要接續紙本指南的第七章，就在文章上設定 `counter-reset: part 6`。",
+      "若每個標題都出現相同數字，檢查是否誤把重設放到每個標題上。若編號一次跳兩號，檢查標題和產生的標記是否都對同一個計數器加一。只要其中一處遞增就好。"
+    ],
+    "cn": [
+      "先设置第一个标题之前的数值",
+      "文章把 `part` 重置为零。应用 `(counter-increment:part)` 的每个标题都先加一，`::before` 再读出计数器，所以第一个标题显示 `01`。若要接续纸质指南的第七章，就在文章上设置 `counter-reset: part 6`。",
+      "若每个标题都出现相同数字，检查是否误把重置放到了每个标题上。若编号一次跳两号，检查标题和生成的标记是否都对同一个计数器加一。只要其中一处递增就好。"
+    ],
+    "ja": [
+      "最初の見出しの直前の値を設定する",
+      "記事で `part` をゼロに戻します。`(counter-increment:part)` を付けた見出しはそれぞれ 1 を加算し、その後で `::before` がカウンターを読みます。このため最初の表示は `01` です。冊子の続きとして第 7 章から始めるなら記事に `counter-reset: part 6` を指定します。",
+      "全部の見出しが同じ番号なら、リセットを各見出しに移していないか調べます。番号が 2 ずつ進むなら見出しと生成したマーカーが同じカウンターを加算していないか調べます。加算は片方だけで行います。"
+    ],
+    "ko": [
+      "첫 제목 바로 전 값 설정하기",
+      "글에서 `part`를 0으로 초기화합니다. `(counter-increment:part)`를 붙인 제목마다 1을 더한 뒤 `::before`가 카운터를 읽습니다. 그래서 첫 제목에 `01`이 표시됩니다. 인쇄한 안내서의 7장부터 이어 가려면 글에 `counter-reset: part 6`을 지정합니다.",
+      "모든 제목에 같은 숫자가 나오면 초기화가 각 제목으로 옮겨지지 않았는지 확인합니다. 번호가 두 칸씩 뛰면 제목과 생성된 마커가 같은 카운터를 함께 증가시키는지 확인합니다. 한쪽에서만 증가시키면 됩니다."
+    ],
+    "th": [
+      "ตั้งค่าก่อนหัวเรื่องแรก",
+      "บทความรีเซ็ต `part` เป็นศูนย์ หัวเรื่องแต่ละอันที่ใส่ `(counter-increment:part)` เพิ่มหนึ่งก่อนที่ `::before` จะอ่านตัวนับ หัวเรื่องแรกจึงแสดง `01` หากต้องการต่อคู่มือฉบับพิมพ์จากบทที่เจ็ด ให้ใส่ `counter-reset: part 6` บนบทความ",
+      "ถ้าหัวเรื่องทุกอันแสดงเลขเดียวกัน ให้ดูว่าเผลอย้ายการรีเซ็ตไปไว้บนหัวเรื่องทุกอันหรือไม่ ถ้าตัวเลขกระโดดทีละสอง ให้ตรวจว่าทั้งหัวเรื่องและเครื่องหมายที่สร้างขึ้นเพิ่มตัวนับเดียวกันหรือเปล่า ควรเพิ่มเพียงจุดเดียว"
+    ]
+  },
+  {
+    "id": "two-levels",
+    "en": [
+      "Restart the subsection at each chapter",
+      "Use two counters for sibling headings. Each `h2` increments `chapter` and resets `step`. Each `h3` increments only `step`. Read the two values together to produce `1.1`, `1.2` and `2.1`.",
+      "The function `counters()` joins nested counters with one name. A sequence of sibling headings has no such nesting, even if their heading levels differ.",
+      "The child combinator confines these rules to headings directly inside the guide. Move a group into its own section and the selectors need to follow. Check which heading creates the new counter and which following headings can see it."
+    ],
+    "tw": [
+      "每章重新編排小節",
+      "共用父元素的標題可用兩個計數器。每個 `h2` 遞增 `chapter` 並重設 `step`。每個 `h3` 只遞增 `step`。把兩個值一起讀出來，就能得到 `1.1`、`1.2` 和 `2.1`。",
+      "`counters()` 會把同名且彼此巢狀的計數器串起來。同層排列的標題即使層級不同，也沒有這樣的巢狀關係。",
+      "子結合器把規則限於指南的直接子標題。若把一組標題移到獨立區段裡，選擇器也要跟著調整。確認哪個標題建立新計數器，以及後面哪些標題能讀到它。"
+    ],
+    "cn": [
+      "每章重新编排小节",
+      "父元素相同的标题可用两个计数器。每个 `h2` 递增 `chapter` 并重置 `step`。每个 `h3` 只递增 `step`。把两个值一起读出来，就能得到 `1.1`、`1.2` 和 `2.1`。",
+      "`counters()` 会把同名且彼此嵌套的计数器串起来。同层排列的标题即使级别不同，也没有这样的嵌套关系。",
+      "子组合器把规则限于指南的直接子标题。若把一组标题移到独立区段里，选择器也要跟着调整。确认哪个标题创建新计数器，以及后面哪些标题能读到它。"
+    ],
+    "ja": [
+      "章ごとに節番号を振り直す",
+      "兄弟の見出しにはカウンターを 2 つ用意します。`h2` で `chapter` に加算し、`step` をリセットします。`h3` では `step` だけに加算します。2 つの値を一緒に読み、`1.1`、`1.2`、`2.1` を作ります。",
+      "`counters()` は同じ名前で入れ子になったカウンターをつなぎます。兄弟の見出しには、見出しレベルが違ってもこの入れ子関係がありません。",
+      "子結合子で規則をガイド直下の見出しに限定しています。グループを別のセクションに移したらセレクターも変えます。どの見出しがカウンターを作り、後続のどの見出しから読めるかを確認します。"
+    ],
+    "ko": [
+      "장마다 하위 절 번호 다시 시작하기",
+      "형제 제목에는 카운터 두 개를 둡니다. `h2`는 `chapter`를 증가시키고 `step`을 초기화합니다. `h3`는 `step`만 증가시킵니다. 두 값을 함께 읽어 `1.1`, `1.2`, `2.1`을 만듭니다.",
+      "`counters()`는 이름이 같고 중첩된 카운터를 연결합니다. 형제 제목은 제목 수준이 달라도 이런 중첩 관계가 없습니다.",
+      "자식 결합자로 규칙을 안내서 바로 아래 제목에 한정합니다. 한 그룹을 별도 섹션에 넣는다면 선택자도 바꿔야 합니다. 어떤 제목이 새 카운터를 만들고 뒤따르는 어느 제목까지 그 값을 볼 수 있는지 확인합니다."
+    ],
+    "th": [
+      "เริ่มเลขหัวข้อย่อยใหม่ในแต่ละบท",
+      "ใช้ตัวนับสองตัวกับหัวเรื่องที่เป็นพี่น้องกัน แต่ละ `h2` เพิ่ม `chapter` และรีเซ็ต `step` แต่ละ `h3` เพิ่มเฉพาะ `step` อ่านสองค่าคู่กันจะได้ `1.1`, `1.2` และ `2.1`",
+      "`counters()` เชื่อมตัวนับชื่อเดียวกันที่ซ้อนกันอยู่ หัวเรื่องที่เป็นพี่น้องกันไม่มีการซ้อนแบบนั้นแม้จะใช้ระดับหัวเรื่องต่างกัน",
+      "ตัวเชื่อมลูกโดยตรงจำกัดกฎให้ใช้กับหัวเรื่องที่เป็นลูกโดยตรงของคู่มือ ถ้าย้ายกลุ่มไปไว้ในส่วนแยกต้องปรับซีเล็กเตอร์ตามด้วย ตรวจว่าหัวเรื่องใดสร้างตัวนับใหม่และหัวเรื่องใดที่ตามมาอ่านค่านั้นได้"
+    ],
+    "css": ".guide {\n  counter-reset: chapter;\n}\n.guide > h2 {\n  counter-increment: chapter;\n  counter-reset: step;\n}\n.guide > h3 {\n  counter-increment: step;\n}\n.guide > h2::before {\n  content: counter(chapter) \" \";\n}\n.guide > h3::before {\n  content: counter(chapter) \".\" counter(step) \" \";\n}",
+    "html": "<article class=\"guide\" lang=\"en\">\n  <h2>Prepare</h2>\n  <h3>Choose paper</h3>\n  <h3>Mix ink</h3>\n  <h2>Print</h2>\n  <h3>Align the plate</h3>\n</article>",
+    "source": "https://drafts.csswg.org/css-lists-3/#counter-functions"
+  },
+  {
+    "id": "hidden-parts",
+    "en": [
+      "Plan for omitted sections",
+      "Select `part`, then use developer tools to add `display: none` to heading B. It no longer generates a box, so the last visible heading becomes `02`. With `visibility: hidden` the middle heading still takes space and increments the counter. The last one remains `03`.",
+      "Filtering and print rules can therefore change visible numbering. If a support ticket needs to point to the same section across versions, give the heading a stable `id` and link to it. Use real heading levels to preserve the hierarchy when styles are removed."
+    ],
+    "tw": [
+      "預留省略章節的情況",
+      "先選 `part`，再用開發者工具替標題 B 加上 `display: none`。它不再產生盒子，最後一個可見標題就變成 `02`。換成 `visibility: hidden`，中間的標題仍占空間並遞增計數器，最後一個仍是 `03`。",
+      "篩選和列印規則都可能改變畫面上的編號。若客服單要跨版本指向同一節，請給標題固定的 `id`，直接連到它。使用真正的標題層級，移除樣式後也能保留階層。"
+    ],
+    "cn": [
+      "考虑省略章节的情况",
+      "先选 `part`，再用开发者工具给标题 B 添加 `display: none`。它不再生成盒子，最后一个可见标题就变成 `02`。换成 `visibility: hidden`，中间的标题仍占空间并递增计数器，最后一个仍是 `03`。",
+      "筛选和打印规则都可能改变可见的编号。若支持工单要跨版本指向同一节，请给标题固定的 `id`，直接链接到它。使用真正的标题级别，移除样式后也能保留层次。"
+    ],
+    "ja": [
+      "省略される節を考慮する",
+      "`part` を選び、開発者ツールで見出し B に `display: none` を指定します。ボックスを生成しないため、最後の見出しが `02` になります。`visibility: hidden` なら中央の見出しは場所を取りカウンターも進めるため、最後は `03` のままです。",
+      "フィルターや印刷の規則で表示番号が変わることがあります。問い合わせで版をまたいで同じ節を示す必要があれば、見出しに安定した `id` を付けてリンクします。スタイルを外しても階層が残るよう、見出しのレベルは正しく使います。"
+    ],
+    "ko": [
+      "생략할 절 고려하기",
+      "`part`를 선택한 후 개발자 도구로 제목 B에 `display: none`을 적용합니다. 상자를 생성하지 않으므로 마지막에 보이는 제목은 `02`가 됩니다. `visibility: hidden`이면 가운데 제목이 여전히 공간을 차지하고 카운터를 증가시킵니다. 마지막은 `03`으로 남습니다.",
+      "필터링과 인쇄 규칙이 표시 번호를 바꿀 수 있습니다. 고객 문의에서 버전이 달라도 같은 절을 가리켜야 한다면 제목에 일관된 `id`를 붙여 연결합니다. 스타일을 지워도 계층이 남도록 올바른 제목 수준을 씁니다."
+    ],
+    "th": [
+      "เผื่อกรณีที่ตัดบางส่วนออก",
+      "เลือก `part` แล้วใช้เครื่องมือสำหรับนักพัฒนาเพิ่ม `display: none` ให้หัวเรื่อง B เมื่อไม่สร้างกล่องแล้ว หัวเรื่องสุดท้ายที่มองเห็นจะเป็น `02` แต่เมื่อใช้ `visibility: hidden` หัวเรื่องตรงกลางยังใช้พื้นที่และเพิ่มตัวนับ หัวเรื่องสุดท้ายจึงยังเป็น `03`",
+      "กฎการกรองและการพิมพ์อาจเปลี่ยนเลขที่มองเห็นได้ หากคำร้องขอความช่วยเหลือต้องชี้ไปยังส่วนเดิมข้ามเวอร์ชัน ให้กำหนด `id` คงที่บนหัวเรื่องแล้วลิงก์ไปที่นั่น ใช้ระดับหัวเรื่องจริงเพื่อรักษาลำดับชั้นเมื่อเอาสไตล์ออก"
+    ],
+    "source": "https://drafts.csswg.org/css-lists-3/#counters-without-boxes"
+  }
+]

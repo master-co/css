@@ -1,0 +1,23 @@
+---
+import '@master/internal-site/styles/documentation-index.css'
+import { siteOf } from '@master/internal-site/astro/site-context'
+import { sections } from '~/site/learn/directory'
+import { language } from '~/site/learn/language'
+import Finder from './Finder.svelte'
+
+const { locale, t } = siteOf(Astro)
+const { find, matches, noMatches, showAll } = language(locale)
+---
+
+<div class="documentation-index">
+  <Finder client:idle={{ timeout: 500 }} {find} {matches} {noMatches} {showAll} />
+  <nav class="documentation-index-directory" aria-label={t('Learn CSS')}>
+    {sections(locale).map(({ anchor, title, count }, index) => (
+      <a href={'#' + anchor}>
+        <small aria-hidden="true">{String(index + 1).padStart(2, '0')}</small>
+        <b>{title}</b>
+        <span class="documentation-index-count">{count}</span>
+      </a>
+    ))}
+  </nav>
+</div>

@@ -1,0 +1,104 @@
+[
+  {
+    "id": "find-the-port",
+    "en": [
+      "Which element actually scrolled?",
+      "For each setting, select the preview’s `section` in the browser inspector. Compare `$0.scrollTop` in the console before and after following the link to B. In the preview, a `32px` bar and `160px` of A put B at `192px`. With zero inset the panel scrolls all `192px`. The bar stays pinned over the first line.",
+      "The `32px` inset changes the landing distance. The panel scrolls only `160px`. B starts at the same place in the document and the panel still holds `120px` of content at a time. You can still scroll past the reserved area by hand. If you activate the link with Enter, read the offset before pressing Tab again. Focusing the link can scroll the panel a second time."
+    ],
+    "tw": [
+      "到底是哪個元素在捲動？",
+      "每次切換設定後，在開發者工具選取預覽裡的 `section`。在主控台比較跳到 B 前後的 `$0.scrollTop`。預覽裡有 `32px` 的吸附列和 `160px` 的 A，B 從 `192px` 處開始。若不預留空間，面板會捲完 `192px`，吸附列仍蓋住第一行。",
+      "預留 `32px` 會改變落點。面板只捲動 `160px`。B 在文件裡的起點沒變，面板每次仍能容納 `120px` 高的內容。手動捲動時還是能捲過預留區域。若用 Enter 開啟連結，請先讀取距離再按 Tab。焦點回到連結時，面板可能再次捲動。"
+    ],
+    "cn": [
+      "到底是哪个元素在滚动？",
+      "每次切换设置后，在开发者工具里选中预览中的 `section`。在控制台比较跳到 B 前后的 `$0.scrollTop`。预览里有 `32px` 的吸顶栏和 `160px` 的 A，B 从 `192px` 处开始。如果不预留空间，面板会滚动整整 `192px`，吸顶栏仍盖住第一行。",
+      "预留 `32px` 会改变落点。面板只滚动 `160px`。B 在文档里的起点不变，面板每次仍能容纳 `120px` 高的内容。手动滚动时依然可以滚过预留区域。若用 Enter 打开链接，请先读出距离再按 Tab。焦点回到链接时，面板可能再次滚动。"
+    ],
+    "ja": [
+      "どの要素がスクロールしたか",
+      "設定を切り替えるたびに開発者ツールでプレビュー内の `section` を選択します。コンソールで B への移動前後の `$0.scrollTop` を比べます。プレビューでは `32px` のバーと `160px` の A に続き、B は `192px` の位置から始まります。余白がゼロだと `192px` すべてスクロールし、最初の行にバーが重なります。",
+      "`32px` 確保すると停止位置が変わり、パネルは `160px` だけスクロールします。文書内の B の開始位置もパネルが一度に収める高さ `120px` も変わりません。手動では確保した領域を越えてスクロールできます。Enter キーでリンクを開いたら、次の Tab キーを押す前に距離を確認します。リンクにフォーカスが戻るとパネルが再びスクロールすることがあります。"
+    ],
+    "ko": [
+      "어떤 요소가 스크롤됐는지 확인하기",
+      "설정을 바꿀 때마다 개발자 도구에서 미리보기 안의 `section`을 선택합니다. 콘솔에서 B로 이동하기 전후의 `$0.scrollTop`을 비교하세요. 미리보기에서는 `32px` 막대와 `160px`의 A가 있어 B는 `192px`에서 시작합니다. 여유 공간이 없으면 패널이 `192px` 전부 스크롤되고 막대가 첫 줄을 가립니다.",
+      "`32px`을 확보하면 도착 지점이 달라집니다. 패널은 `160px`만 스크롤됩니다. 문서에서 B가 시작하는 위치는 그대로이고 한 번에 담을 수 있는 높이도 `120px`입니다. 직접 스크롤하면 확보한 영역을 넘어갈 수 있습니다. Enter 키로 링크를 열었다면 다음 Tab 키를 누르기 전에 거리를 확인하세요. 포커스가 링크로 돌아가면 패널이 다시 스크롤될 수 있습니다."
+    ],
+    "th": [
+      "องค์ประกอบไหนเลื่อนจริง",
+      "ทุกครั้งที่เปลี่ยนค่า ให้เลือก `section` ในตัวอย่างด้วยเครื่องมือสำหรับนักพัฒนา แล้วเทียบ `$0.scrollTop` ในคอนโซลก่อนและหลังตามลิงก์ไปยัง B ในตัวอย่างมีแถบสูง `32px` และส่วน A สูง `160px` ดังนั้น B จึงเริ่มที่ `192px` เมื่อไม่กันพื้นที่ แผงจะเลื่อนเต็ม `192px` ทำให้แถบที่ตรึงอยู่บังบรรทัดแรก",
+      "การกันพื้นที่ `32px` เปลี่ยนจุดที่หยุด แผงเลื่อนเพียง `160px` ตำแหน่งเริ่มต้นของ B ในเอกสารยังเท่าเดิม และแผงยังจุเนื้อหาได้สูง `120px` ในแต่ละครั้ง เมื่อเลื่อนเองก็ยังเลื่อนผ่านพื้นที่ที่กันไว้ได้ หากเปิดลิงก์ด้วย Enter ให้อ่านระยะก่อนกด Tab อีกครั้ง เพราะเมื่อโฟกัสกลับไปที่ลิงก์ แผงอาจเลื่อนอีกครั้ง"
+    ]
+  },
+  {
+    "id": "one-bar-one-inset",
+    "en": [
+      "Count the bar once",
+      "For a page-level bar, move the inset to `html`. The viewport takes this setting from the root. Setting it on `body` alone does not reserve space for the viewport. For a nested panel the rule belongs on that panel, as in the preview.",
+      "`scroll-p(32)` reserves all four edges. If only the top is covered, use `scroll-pt(32)` on the scroller instead. For an extra `8px` of breathing room on B alone, add `scroll-mt(8)` to B. The two offsets add to `40px`. Setting both to `32px` would leave an unexpected `32px` gap below the bar."
+    ],
+    "tw": [
+      "同一列的高度只算一次",
+      "若吸附列橫跨整頁，把預留空間設在 `html`。檢視區會採用根元素上的設定，單獨設定 `body` 不會替檢視區預留空間。巢狀面板則和預覽一樣，要設在面板本身。",
+      "`scroll-p(32)` 會替四邊都預留空間。若只有頂端被遮住，改在捲動容器上用 `scroll-pt(32)`。若只想讓 B 多留 `8px`，在 B 加上 `scroll-mt(8)`。兩者相加是 `40px`。若兩邊都寫 `32px`，列下方就會意外多出 `32px` 的空隙。"
+    ],
+    "cn": [
+      "同一栏的高度只算一次",
+      "如果吸顶栏横跨整页，把预留空间设在 `html`。视口会采用根元素上的设置，单独设置 `body` 不会为视口预留空间。嵌套面板则和预览一样，要设在面板本身。",
+      "`scroll-p(32)` 会为四边都预留空间。如果只有顶部被遮住，改在滚动容器上用 `scroll-pt(32)`。如果只想让 B 多留 `8px`，在 B 加上 `scroll-mt(8)`。两者相加是 `40px`。如果两边都写 `32px`，栏下方就会意外多出 `32px` 的空隙。"
+    ],
+    "ja": [
+      "バーの高さは一度だけ数える",
+      "ページ全体のバーなら `html` に余白を指定します。ビューポートはルート要素の設定を使います。`body` だけに指定してもビューポート用の領域は確保されません。入れ子のパネルならプレビューのようにパネル自体に指定します。",
+      "`scroll-p(32)` は四辺に領域を確保します。上端だけが隠れるならスクロールコンテナーに `scroll-pt(32)` を使います。B だけにさらに `8px` の余白を付けるには B に `scroll-mt(8)` を追加します。合計は `40px` です。両方を `32px` にするとバーの下に余計な `32px` が空きます。"
+    ],
+    "ko": [
+      "막대 높이는 한 번만 계산하기",
+      "페이지 전체에 걸친 막대라면 `html`에 여백을 지정하세요. 뷰포트는 루트 요소의 설정을 사용합니다. `body`에만 지정하면 뷰포트에는 공간이 확보되지 않습니다. 중첩된 패널이라면 미리보기처럼 패널 자체에 지정합니다.",
+      "`scroll-p(32)`는 네 변에 모두 공간을 확보합니다. 위쪽만 가려지면 스크롤 컨테이너에 `scroll-pt(32)`를 사용하세요. B에만 `8px`을 더 두려면 B에 `scroll-mt(8)`을 추가합니다. 합하면 `40px`입니다. 둘 다 `32px`로 지정하면 막대 아래에 의도하지 않은 `32px`의 틈이 생깁니다."
+    ],
+    "th": [
+      "นับความสูงของแถบครั้งเดียว",
+      "หากเป็นแถบระดับหน้า ให้กันพื้นที่บน `html` วิวพอร์ตใช้ค่าจากองค์ประกอบราก การกำหนดบน `body` อย่างเดียวจะไม่กันพื้นที่ให้วิวพอร์ต ถ้าเป็นแผงที่ซ้อนอยู่ ให้กำหนดบนแผงนั้นเองเหมือนในตัวอย่าง",
+      "`scroll-p(32)` กันพื้นที่ทั้งสี่ด้าน หากบังแค่ขอบบน ให้ใช้ `scroll-pt(32)` บนกล่องเลื่อนแทน ถ้าต้องการเพิ่มช่องว่าง `8px` เฉพาะ B ให้เพิ่ม `scroll-mt(8)` ที่ B สองค่านี้รวมเป็น `40px` หากกำหนดทั้งคู่เป็น `32px` จะมีช่องว่างเกินมา `32px` ใต้แถบ"
+    ],
+    "classes": "scroll-pt(32) scroll-mt(8)",
+    "source": "https://www.w3.org/TR/css-scroll-snap-1/#scroll-padding"
+  },
+  {
+    "id": "last-target",
+    "en": [
+      "The last heading stops too low",
+      "Shorten B in the complete example to `32px` and follow the link again. Total content height is now `224px`. A `120px` panel can scroll only `104px`, regardless of the requested alignment. B stops `192 − 104 = 88px` from the top.",
+      "Compare `scrollTop` to `scrollHeight - clientHeight`. If they match, the panel is at the end. Leave the remaining space above a readable heading, or provide actual content below it. Increasing B to `88px` allows exactly `160px` of scroll and the heading can land at `32px` again."
+    ],
+    "tw": [
+      "最後一個標題停得太低",
+      "在完整範例把 B 的高度縮到 `32px`，再點一次連結。現在內容總高 `224px`。無論想怎麼對齊，`120px` 高的面板最多只能捲動 `104px`。B 會停在距頂端 `192 − 104 = 88px` 的位置。",
+      "比較 `scrollTop` 和 `scrollHeight - clientHeight`。兩者相等就已經到底。若標題能看清楚，可以保留上方的空間，或在標題下補上實際內容。把 B 加高到 `88px`，就剛好能捲動 `160px`，標題也能再次落在 `32px` 處。"
+    ],
+    "cn": [
+      "最后一个标题停得太低",
+      "在完整示例中把 B 的高度缩到 `32px`，再点一次链接。现在内容总高 `224px`。无论想怎么对齐，`120px` 高的面板最多只能滚动 `104px`。B 会停在距顶端 `192 − 104 = 88px` 的位置。",
+      "比较 `scrollTop` 和 `scrollHeight - clientHeight`。两者相等就已经到底。如果标题能看清楚，可以保留上方的空间，或在标题下补上实际内容。把 B 加高到 `88px`，就刚好能滚动 `160px`，标题也能再次落在 `32px` 处。"
+    ],
+    "ja": [
+      "最後の見出しが下で止まる",
+      "完全な例で B の高さを `32px` に縮め、もう一度リンクをたどります。内容の高さは合計 `224px` です。どのように揃えようとしても高さ `120px` のパネルは `104px` までしかスクロールできません。B は上端から `192 − 104 = 88px` で止まります。",
+      "`scrollTop` を `scrollHeight - clientHeight` と比べます。等しければ末尾です。見出しが読めるなら上の空間を残すか、見出しの後に実際の内容を入れます。B の高さを `88px` にするとちょうど `160px` スクロールでき、見出しは再び `32px` に揃います。"
+    ],
+    "ko": [
+      "마지막 제목이 너무 아래에서 멈출 때",
+      "전체 예제에서 B의 높이를 `32px`로 줄이고 링크를 따라가세요. 이제 콘텐츠 전체 높이는 `224px`입니다. 어떻게 정렬하든 높이가 `120px`인 패널은 최대 `104px`만 스크롤할 수 있습니다. B는 위에서 `192 − 104 = 88px` 떨어진 곳에 멈춥니다.",
+      "`scrollTop`과 `scrollHeight - clientHeight`를 비교하세요. 같으면 끝에 도달한 것입니다. 제목이 잘 보인다면 위쪽 공간을 남겨 두거나 제목 아래에 실제 내용을 넣으세요. B의 높이를 `88px`로 키우면 정확히 `160px`을 스크롤할 수 있어 제목이 다시 `32px`에 맞습니다."
+    ],
+    "th": [
+      "หัวข้อสุดท้ายหยุดต่ำเกินไป",
+      "ลดความสูงของ B ในตัวอย่างฉบับเต็มให้เหลือ `32px` แล้วตามลิงก์อีกครั้ง เนื้อหาทั้งหมดสูง `224px` ไม่ว่าจะขอให้จัดแนวอย่างไร แผงสูง `120px` ก็เลื่อนได้ไกลสุดเพียง `104px` ดังนั้น B จะหยุดห่างจากขอบบน `192 − 104 = 88px`",
+      "เทียบ `scrollTop` กับ `scrollHeight - clientHeight` หากเท่ากันแสดงว่าถึงท้ายแล้ว ถ้ายังอ่านหัวข้อได้ชัดก็เว้นที่ด้านบนไว้ได้ หรือเพิ่มเนื้อหาจริงใต้หัวข้อ เมื่อเพิ่มความสูงของ B เป็น `88px` จะเลื่อนได้พอดี `160px` และหัวข้อจะหยุดที่ `32px` ได้อีกครั้ง"
+    ],
+    "css": "#target { height: 32px; }"
+  }
+]

@@ -1,70 +1,100 @@
 ---
+import '~/site/styles/lesson-links.css'
 import { resolveMetadata } from '@master/internal-site/factories/create-page'
+import Demo from '@master/internal-site/demo/Demo.svelte'
+import DemoViewport from '@master/internal-site/demo/DemoViewport.svelte'
 import categories from '~/site/.categories/learn-css.json'
 import Layout from '~/site/layouts/Doc.astro'
 import dictionaries from '~/site/dictionaries'
 import Link from '@master/internal-site/components/Link.svelte'
 import CodeTabs from '@master/internal-site/components/CodeTabs.astro'
+import DocumentDisclosure from '@master/internal-site/components/DocumentDisclosure.astro'
+import DocumentCodeExample from '@master/internal-site/components/DocumentCodeExample.astro'
 import Class2CSS from '~/site/components/Class2CSS.astro'
 import InlineText from '~/site/reference/InlineText.astro'
 import Compare from './Compare.svelte'
+import ViewportHeights from '~/site/content/learn-css/components/ViewportHeights.svelte'
 import { byId, describe, local, seeAlso } from './catalog'
+import { referenceLinks } from '../reference/lesson-map'
 import { translateSite } from '../utils/translations'
 import { language } from './language'
-import { preview, programs } from './experiment'
+import { comparisonLabels, interactive, programs } from './experiment'
+import Chapter from './Chapter.astro'
+import { chaptersFor, chapterFile } from './chapters'
+import type { ComponentProps } from 'astro/types'
+import type { LessonProps } from './route'
 
-interface Props { params: { locale: string, topic: string } }
+type Props = LessonProps & Pick<ComponentProps<typeof Chapter>, 'Diagram'>
 
-const { locale, topic } = Astro.props.params
+const { Diagram, ...layout } = Astro.props
+const { locale, topic } = layout.params
 const article = byId.get(topic)!
-const { title, description, observation, troubleshooting, spec, extension, property, url, urlSource, sourcePath, category } = describe(article, locale)
+const { title, description, observation, troubleshooting, spec, extension, property, url, urlSource, category } = describe(article, locale)
 const t = language(locale)
-const metadata = { title, description, category, pathname: local(locale, url), sourcePath }
-const links = article.related.map(id => {
+const [first, ...more] = chaptersFor(article, locale)
+const metadata = {
+  title, description, category, locale, pathname: local(locale, url),
+  sourcePath: 'site/learn/' + chapterFile(article)
+}
+const related = article.related.map(id => {
   const link = seeAlso(id, locale)
   const lesson = categories.flatMap(group => group.pages).find(page => page.pathname === link.href)
   if (!lesson) return link
   const { title } = resolveMetadata(locale, lesson)
   return { ...link, title: title.absolute ?? title }
 })
+const links = [...related, ...referenceLinks(article.id, locale)]
 const example = programs(article)
-const options = [article.before, article.after].some(value => value.length > 12)
-  ? [t.start, t.change] : [article.before, article.after]
+const demo = interactive(article)
+const options = comparisonLabels(demo.values, t)
 const toc = [
+  { id: 'try', title: t.try },
   ...article.kind === 'property' ? [{ id: 'values', title: t.values }] : [],
-  { id: 'try', title: t.try }, { id: 'master-example', title: t.code },
+  first, { id: 'master-example', title: t.code },
+  ...more,
   { id: 'check', title: t.check }, { id: 'related', title: t.related }
-].map(item => ({ ...item, level: 2 }))
+].map(({ id, title }) => ({ id, title, level: 2 }))
 ---
 
-<Layout {...Astro.props} {metadata} {dictionaries} {toc} pageCategories={[]} categoryLink="/learn-css">
+<Layout {...layout} {metadata} {dictionaries} {toc} pageCategories={[]}>
+  <h2 id="try">{t.try}</h2>
+  <p><InlineText text={observation} /></p>
+  {article.id === 'animation-restarts' ? (
+    <Demo {title} frame="none" data-experiment={article.id}>
+      <DemoViewport client:idle={{ timeout: 500 }} {title} motion height={180}
+        document={demo.head + demo.rules[1] + demo.tail} />
+    </Demo>
+  ) : article.id === 'mobile-toolbar-height' ? (
+    <ViewportHeights client:idle={{ timeout: 500 }} {title} label={t.compare} {options} unsupported={t.unsupported} />
+  ) : (
+    <Compare client:idle={{ timeout: 500 }} id={article.id} {title} label={t.compare} {options}
+      property={property === 'user-drag' ? '-webkit-user-drag' : property} unsupported={t.unsupported}
+      height={article.height} responsive={article.responsive} {demo} />
+  )}
   {article.kind === 'property' && <>
     <h2 id="values">{t.values}</h2>
-    <p>{article.values.map((value, index) => <>{index > 0 && ' · '}<code class="code">{value}</code></>)}</p>
-    <dl>
-      {spec.initial !== undefined && <><dt>{t.initial}</dt><dd><code class="code">{spec.initial}</code></dd></>}
-      {spec.inherits !== undefined && <><dt>{t.inherits}</dt><dd>{spec.inherits ? t.yes : t.no}</dd></>}
+    <p class="flex flex-wrap gap(8)">{article.values.map(value => <code class="code">{value}</code>)}</p>
+    <dl class="flex flex-wrap gap(24)">
+      {spec.initial !== undefined && <div class="flex items-baseline gap(8)"><dt>{t.initial}</dt><dd class="m(0)"><code class="code">{spec.initial}</code></dd></div>}
+      {spec.inherits !== undefined && <div class="flex items-baseline gap(8)"><dt>{t.inherits}</dt><dd class="m(0)">{spec.inherits ? t.yes : t.no}</dd></div>}
     </dl>
     {extension && <p>{t.special}</p>}
   </>}
-  <h2 id="try">{t.try}</h2>
-  <p><InlineText text={observation} /></p>
-  <figure data-experiment={article.id}>
-    <Compare client:idle={{ timeout: 500 }} {title} label={t.compare} {options}
-      property={property === 'user-drag' ? '-webkit-user-drag' : property} values={[article.before, article.after]} unsupported={t.unsupported}
-      height={article.height} responsive={article.responsive}
-      documents={[preview(example.original), preview(example.native)]} />
-    <figcaption><code class="code">{article.before}</code> → <code class="code">{article.after}</code></figcaption>
-  </figure>
+  <Chapter {Diagram} chapter={first} sourceLabel={t.source} />
   <h2 id="master-example">{t.code}</h2>
-  <p><code class="code">{example.declaration}</code> → <code class="code">{article.classes}</code></p>
-  <p>{t.use}</p>
-  <CodeTabs tabs={[{ name: 'CSS', lang: 'html', code: example.native }, { name: 'Master CSS', lang: 'html', code: example.master }]} />
+  <p><InlineText text={t.use} /></p>
+  <DocumentCodeExample language="css" sourceLabel="CSS" source={example.declaration}
+    resultLabel="Master CSS" resultLanguage="html" result={'class="' + article.classes + '"'} />
   <Class2CSS classes={example.names} />
+  <DocumentDisclosure title={t.complete}>
+    <p><InlineText text={t.base} /></p>
+    <CodeTabs tabs={[{ name: 'CSS', lang: 'html', code: example.native }, { name: 'Master CSS', lang: 'html', code: example.master }]} />
+  </DocumentDisclosure>
+  {more.map(chapter => <Chapter {Diagram} {chapter} sourceLabel={t.source} />)}
   <h2 id="check">{t.check}</h2>
   <p><InlineText text={troubleshooting} /></p>
   <h2 id="related">{t.related}</h2>
-  <ul>
+  <ul data-lesson-links>
     {links.map(({ title, href }) => <li><Link href={href}>{title}</Link></li>)}
     <li><Link href="/learn-css">{translateSite(locale, 'Learn CSS')}</Link></li>
     <li><Link href="/guide/installation">{t.install}</Link></li>

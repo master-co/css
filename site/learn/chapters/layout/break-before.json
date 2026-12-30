@@ -1,0 +1,131 @@
+[
+  {
+    "id": "room-remains",
+    "en": [
+      "What makes B move before a column fills?",
+      "With `column-fill: auto` the first column can use its full `120px` height. The three labels take just `96px` together. Select `column` for B. This forces a break at the boundary after A, leaving `88px` unused. B and C together take `64px` in the next column.",
+      "The label must produce a box in a flow that can break there. If the declaration seems ineffective, check that the parent actually creates columns. A normal block on a scrolling screen has no next column to move into."
+    ],
+    "tw": [
+      "第一欄還有空間，為什麼 B 會移動？",
+      "使用 `column-fill: auto` 時，第一欄可以用滿 `120px` 的高度。三個標籤合計只占 `96px`。為 B 選擇 `column`，就會在 A 結束處強制換欄，留下 `88px` 未使用的空間。B 和 C 在下一欄合計占 `64px`。",
+      "標籤必須產生盒子，且所在的排版流容許在此分割。若宣告看似無效，請確認父元素確實建立了多欄排版。捲動頁面中的一般區塊沒有下一欄可供移動。"
+    ],
+    "cn": [
+      "第一栏还有空间，为什么 B 会移动？",
+      "使用 `column-fill: auto` 时，第一栏可以用满 `120px` 的高度。三个标签合计只占 `96px`。给 B 选择 `column`，就会在 A 结束处强制换栏，留下 `88px` 未使用的空间。B 和 C 在下一栏合计占 `64px`。",
+      "标签必须生成盒子，并且所在的布局流允许在此分割。若声明看似无效，请确认父元素确实建立了多栏布局。滚动页面中的普通块没有下一栏可供移动。"
+    ],
+    "ja": [
+      "最初の段が埋まる前に B が移動する理由",
+      "`column-fill: auto` なら最初の段は高さ `120px` まで使えます。ラベルは 3 つ合わせて `96px` です。B に `column` を指定すると A の直後で強制的に改段し、`88px` が空きます。次の段では B と C が計 `64px` を使います。",
+      "ラベルがボックスを生成し、その位置で分割できるフローにあることが必要です。宣言が効かない場合は親が段組みになっているか確認します。画面をスクロールする通常のブロックには移動先の段がありません。"
+    ],
+    "ko": [
+      "첫 단이 차기 전에 B가 이동하는 이유",
+      "`column-fill: auto`에서는 첫 단이 높이 `120px`을 전부 쓸 수 있습니다. 레이블 세 개를 합치면 `96px`입니다. B에 `column`을 지정하면 A 다음 경계에서 강제로 단을 나눠 `88px`이 빕니다. 다음 단에서는 B와 C가 합쳐서 `64px`을 씁니다.",
+      "레이블이 상자를 만들고 흐름이 그 지점에서 나뉠 수 있어야 합니다. 선언이 효과가 없다면 부모가 실제로 다단 레이아웃을 만드는지 확인합니다. 스크롤하는 화면의 일반 블록에는 이동할 다음 단이 없습니다."
+    ],
+    "th": [
+      "ทำไม B จึงย้ายก่อนคอลัมน์แรกเต็ม",
+      "เมื่อใช้ `column-fill: auto` คอลัมน์แรกใช้ความสูงได้เต็ม `120px` ป้ายทั้งสามรวมกันใช้เพียง `96px` เลือก `column` ที่ B เพื่อบังคับขึ้นคอลัมน์ใหม่หลัง A ทำให้เหลือพื้นที่ว่าง `88px` ส่วน B และ C รวมกันใช้ `64px` ในคอลัมน์ถัดไป",
+      "ป้ายต้องสร้างกล่องและอยู่ในลำดับที่แบ่งตรงจุดนั้นได้ หากกฎดูไม่มีผล ให้ตรวจว่าองค์ประกอบแม่สร้างหลายคอลัมน์จริงหรือไม่ บล็อกปกติในหน้าที่เลื่อนได้ไม่มีคอลัมน์ถัดไปให้ย้ายไป"
+    ]
+  },
+  {
+    "id": "chapter-boundary",
+    "keys": [
+      "auto",
+      "avoid",
+      "column",
+      "page"
+    ],
+    "en": [
+      "Open each printed chapter on a fresh page",
+      "Let available space and the other break rules determine where content continues.",
+      "Discourage a break immediately before this box. A forced break at the same boundary takes precedence.",
+      "Move the upcoming block to the next column. Put the rule on the block that starts the new section.",
+      "Start a new page in paged output. Target chapters that immediately follow a chapter to avoid requesting an extra break at the beginning. Preview several chapters together and check both short and long ones."
+    ],
+    "tw": [
+      "讓列印的每一章另起新頁",
+      "依可用空間與其他分割規則決定內容從何處接續。",
+      "盡量避免在這個盒子前分割。同一邊界有強制分割時，強制規則優先。",
+      "把接下來的區塊移到下一欄。將規則放在新章節開頭的區塊上。",
+      "在分頁輸出中另起一頁。選取緊接在另一章後面的章節，避免在文件開頭多要求一次分頁。一次預覽多章，長短章節都要檢查。"
+    ],
+    "cn": [
+      "让打印的每一章另起新页",
+      "根据可用空间和其他分割规则决定内容从何处接续。",
+      "尽量避免在这个盒子前分割。同一边界有强制分割时，强制规则优先。",
+      "把接下来的块移到下一栏。将规则放在新章节开头的块上。",
+      "在分页输出中另起一页。选取紧接在另一章后面的章节，避免在文档开头多请求一次分页。一次预览多章，长短章节都要检查。"
+    ],
+    "ja": [
+      "印刷する各章を新しいページから始める",
+      "空きと他の分割規則に応じて続きを置く場所を決めます。",
+      "このボックスの直前での分割をできるだけ避けます。同じ境界で強制分割が指定されるとそちらが優先されます。",
+      "次のブロックを次の段に移します。新しい節の先頭に当たるブロックに指定します。",
+      "ページ単位の出力で改ページします。先頭で余分な改ページを要求しないよう、別の章の直後にある章を対象にします。複数の章をまとめてプレビューし、短い章と長い章の両方を確認します。"
+    ],
+    "ko": [
+      "인쇄할 때 각 장을 새 페이지에서 시작하기",
+      "남는 공간과 다른 분할 규칙에 따라 내용이 이어질 위치를 정합니다.",
+      "이 상자 바로 앞에서는 가급적 분할을 피합니다. 같은 경계에 강제 분할이 있으면 그것이 우선합니다.",
+      "이어지는 블록을 다음 단으로 옮깁니다. 새 구역을 시작하는 블록에 규칙을 지정합니다.",
+      "페이지 단위 출력에서 새 페이지를 시작합니다. 문서 시작 부분에서 불필요한 나눔을 요청하지 않도록 다른 장 바로 다음에 오는 장을 선택합니다. 여러 장을 함께 미리 보고 짧은 장과 긴 장을 모두 확인합니다."
+    ],
+    "th": [
+      "ให้แต่ละบทเริ่มหน้าใหม่เมื่อพิมพ์",
+      "ให้พื้นที่ที่มีและกฎแบ่งส่วนอื่นกำหนดว่าเนื้อหาจะไปต่อที่ไหน",
+      "พยายามไม่แบ่งก่อนกล่องนี้ หากมีการบังคับแบ่งที่ขอบเดียวกัน คำสั่งบังคับมีผลก่อน",
+      "ย้ายบล็อกที่ตามมาไปยังคอลัมน์ถัดไป ตั้งกฎบนบล็อกที่เริ่มส่วนใหม่",
+      "ขึ้นหน้าใหม่เมื่อแสดงผลแบบแบ่งหน้า เลือกบทที่ตามหลังอีกบททันทีเพื่อไม่ขอขึ้นหน้าใหม่เกินจำเป็นตอนต้นเอกสาร ดูตัวอย่างหลายบทพร้อมกันและตรวจทั้งบทสั้นกับบทยาว"
+    ],
+    "css": "@media print {\n  .chapter + .chapter {\n    break-before: page;\n  }\n}",
+    "html": "<section class=\"chapter\"><h2>I</h2></section>\n<section class=\"chapter\"><h2>II</h2></section>\n<section class=\"chapter\"><h2>III</h2></section>",
+    "source": "https://www.w3.org/TR/css-break-3/#break-between"
+  },
+  {
+    "id": "keep-the-opening-rule",
+    "en": [
+      "Start the border and heading together",
+      "For a workshop schedule, put `break-before: column` on `.session`. The second column starts with the border, followed by padding. The heading begins `10px` down.",
+      "Try moving that declaration to `.session h3`. The specification passes the break from a first in-flow child to its block parent during layout. In this test Chromium 156 kept the border with the heading, while WebKit 27.2 left it in the first column.",
+      "Now insert a time slot before the heading inside the section. The heading is no longer first. Move the declaration back to `.session` to send the entire opening to the new column."
+    ],
+    "tw": [
+      "讓框線和標題一起換欄",
+      "排工作坊時程表時，將 `break-before: column` 設在 `.session`。第二欄從框線開始，接著是內距。標題從距欄頂 `10px` 處開始。",
+      "試著把這項宣告移到 `.session h3`。依規格，正常流中的第一個子盒會在排版時將換欄要求傳給區塊父層。這個測試中，Chromium 156 讓框線跟著標題走，WebKit 27.2 則把框線留在第一欄。",
+      "接著在這個區段的標題前插入一行時段資訊。標題不再是第一項。把宣告放回 `.session`，就能將開頭的內容一併移到新欄。"
+    ],
+    "cn": [
+      "让边框和标题一起换列",
+      "排版工作坊日程表时，把 `break-before: column` 设在 `.session` 上。第二列从边框开始，接着是内边距。标题从距列顶 `10px` 处开始。",
+      "试着把这条声明移到 `.session h3`。按照规范，正常流中的第一个子盒会在布局时把换列要求传给块级父元素。在这个测试中，Chromium 156 让边框跟着标题移动，WebKit 27.2 则把边框留在第一列。",
+      "接着在这个区段的标题前插入一行时段信息。标题不再是第一项。把声明放回 `.session`，就能让开头的内容一起移到新列。"
+    ],
+    "ja": [
+      "罫線と見出しを一緒に次の段へ送る",
+      "ワークショップの日程表では `.session` に `break-before: column` を指定します。2 段目は罫線とパディングで始まり、見出しは上端から `10px` 下に来ます。",
+      "指定を `.session h3` に移してみます。仕様では、通常フローの最初の子ボックスからブロックの親へ、レイアウト時に改段の指定が伝わります。今回のテストでは Chromium 156 で罫線が見出しと一緒に移り、WebKit 27.2 で罫線が 1 段目に残りました。",
+      "次に同じセクションの見出しの前に時間帯を 1 行追加します。見出しは先頭ではなくなります。指定を `.session` に戻すと、冒頭の内容をまとめて新しい段に送れます。"
+    ],
+    "ko": [
+      "위쪽 테두리와 제목을 함께 다음 단으로 보내기",
+      "워크숍 일정표에서는 `.session`에 `break-before: column`을 지정하세요. 둘째 단은 테두리와 안쪽 여백으로 시작하고 제목은 위에서 `10px` 아래에 놓입니다.",
+      "이 선언을 `.session h3`로 옮겨 보세요. 명세에 따르면 일반 흐름의 첫 자식 상자에 지정한 단 나눔은 레이아웃 단계에서 블록 부모로 전달됩니다. 이 예제를 시험하니 Chromium 156은 테두리와 제목을 함께 옮겼고 WebKit 27.2는 테두리를 첫째 단에 남겼습니다.",
+      "이번에는 같은 구역에서 제목 앞에 시간대를 한 줄 추가하세요. 이제 제목이 첫 항목이 아닙니다. 선언을 `.session`으로 되돌리면 구역의 시작 부분이 한꺼번에 새 단으로 이동합니다."
+    ],
+    "th": [
+      "ให้เส้นขอบและหัวข้อขึ้นคอลัมน์ใหม่พร้อมกัน",
+      "ในกำหนดการเวิร์กช็อป ให้ตั้ง `break-before: column` ที่ `.session` คอลัมน์ที่สองจะเริ่มด้วยเส้นขอบและระยะขอบใน หัวข้อจึงเริ่มต่ำกว่าด้านบน `10px`",
+      "ลองย้ายการประกาศไปที่ `.session h3` ตามข้อกำหนด เมื่อจัดเลย์เอาต์ คำขอขึ้นคอลัมน์ใหม่จากกล่องลูกตัวแรกในโฟลว์ปกติจะส่งต่อไปยังกล่องแม่แบบบล็อก ในการทดสอบนี้ Chromium 156 ย้ายเส้นขอบตามหัวข้อไปด้วย ส่วน WebKit 27.2 ทิ้งเส้นขอบไว้ในคอลัมน์แรก",
+      "จากนั้นลองแทรกช่วงเวลาหนึ่งบรรทัดก่อนหัวข้อในส่วนเดียวกัน หัวข้อจะไม่ใช่รายการแรกแล้ว ย้ายการประกาศกลับไปที่ `.session` เพื่อให้ส่วนต้นทั้งหมดขึ้นคอลัมน์ใหม่พร้อมกัน"
+    ],
+    "css": ".program {\n  width: 300px;\n  height: 120px;\n  columns: 2;\n  column-gap: 20px;\n  column-fill: auto;\n  font: 16px/24px sans-serif;\n}\n.session {\n  break-before: column;\n  padding-block-start: 8px;\n  border-block-start: 2px solid;\n}\n.session h3 {\n  font: inherit;\n  margin: 0;\n}",
+    "html": "<div class=\"program\">\n  <div>09:00 Welcome</div>\n  <section class=\"session\">\n    <h3>10:00 Workshop</h3>\n    Room 3\n  </section>\n</div>",
+    "source": "https://www.w3.org/TR/css-break-3/#break-propagation"
+  }
+]

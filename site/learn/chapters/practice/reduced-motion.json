@@ -1,0 +1,197 @@
+[
+  {
+    "id": "trace-the-preference",
+    "keys": [
+      ".8s",
+      "no-preference",
+      "reduce"
+    ],
+    "en": [
+      "Test the signal before editing CSS",
+      "Choose `.8s`, press Tab until B has focus, then press Space. The check mark changes immediately. The tile has to travel `112px` in either mode. That distance is a useful test of whether a motion override accidentally removed the action itself.",
+      "The browser has no request to reduce motion. Here it can transition `translate`. With the default `ease` timing curve A is already about `90px` along after `400ms`.",
+      "The active media rule sets `transition-property: none`. A reaches `112px` immediately. Seeing `0.8s` in the computed duration is expected. No property is selected to use it."
+    ],
+    "tw": [
+      "先確認偏好是否傳到瀏覽器",
+      "先選 `.8s`，按 Tab 直到焦點移到 B，再按空白鍵切換。勾選標記會立刻改變。兩種模式下，方塊都要移動 `112px`。量這段距離，就能查出停用動態效果時是否連操作結果也一起移除了。",
+      "瀏覽器沒有收到減少動態效果的要求。這裡可以對 `translate` 套用過場。使用預設的 `ease` 曲線，經過 `400ms` 時，A 已經走了約 `90px`。",
+      "生效的媒體規則設定了 `transition-property: none`。A 立刻到達 `112px`。計算時長仍顯示 `0.8s` 很正常，因為沒有屬性會使用這段時間。"
+    ],
+    "cn": [
+      "先确认浏览器是否收到偏好",
+      "先选 `.8s`，按 Tab 直到焦点移到 B，再按空格键切换。选中标记会立刻变化。两种模式下，方块都要移动 `112px`。量一量这段距离，就能检查停用动态效果时是否连操作结果也一起移除了。",
+      "浏览器没有收到减少动态效果的请求。这里可以对 `translate` 应用过渡。使用默认的 `ease` 曲线，经过 `400ms` 时，A 已经走了约 `90px`。",
+      "生效的媒体规则设置了 `transition-property: none`。A 立刻到达 `112px`。计算时长仍显示 `0.8s` 很正常，因为没有属性会使用这段时间。"
+    ],
+    "ja": [
+      "ブラウザーに設定が届いているか調べる",
+      "`.8s` を選び、Tab キーで B にフォーカスを移してスペースキーで切り替えます。チェックはすぐに変わります。どちらの設定でもタイルの移動距離は `112px` です。この距離を測ると、動きを消す際に操作の結果まで消していないか確かめられます。",
+      "ブラウザーは動きを減らす要求を受け取っていません。ここでは `translate` にトランジションがかかります。既定の `ease` 曲線では `400ms` 後に A は既に約 `90px` 進んでいます。",
+      "有効なメディアルールが `transition-property: none` を設定します。A はすぐに `112px` の位置に着きます。計算済みの時間が `0.8s` のままでも正常です。その時間を使うプロパティが選ばれていません。"
+    ],
+    "ko": [
+      "설정이 브라우저에 전달됐는지 확인하기",
+      "먼저 `.8s`를 선택하세요. Tab 키로 B에 포커스를 옮긴 뒤 스페이스바로 전환하세요. 체크 표시는 즉시 바뀝니다. 두 모드 모두 타일이 `112px` 이동해야 합니다. 이 거리를 재면 동작을 줄이면서 조작 결과까지 없애 버렸는지 확인할 수 있습니다.",
+      "브라우저에 동작을 줄여 달라는 요청이 없습니다. 여기서는 `translate`가 전환됩니다. 기본 `ease` 곡선에서는 `400ms`가 지나면 A가 이미 약 `90px` 이동한 상태입니다.",
+      "활성 미디어 규칙이 `transition-property: none`을 설정합니다. A는 곧바로 `112px` 위치에 도달합니다. 계산된 지속 시간이 `0.8s`로 남아 있어도 정상입니다. 그 시간을 쓸 속성이 선택되지 않았습니다."
+    ],
+    "th": [
+      "ตรวจว่าค่ามาถึงเบราว์เซอร์หรือยัง",
+      "เลือก `.8s` กด Tab จนโฟกัสอยู่ที่ B แล้วกดแป้นเว้นวรรคเพื่อสลับสถานะ เครื่องหมายถูกจะเปลี่ยนทันที ทั้งสองโหมดต้องย้ายแผ่นไป `112px` ระยะนี้ใช้ตรวจได้ว่าการปิดการเคลื่อนไหวทำให้ผลของการสั่งงานหายไปด้วยหรือไม่",
+      "เบราว์เซอร์ไม่ได้รับคำขอให้ลดการเคลื่อนไหว ในที่นี้จึงเปลี่ยนผ่านค่า `translate` ได้ เมื่อใช้เส้นโค้ง `ease` ซึ่งเป็นค่าเริ่มต้น หลังผ่านไป `400ms` แผ่น A ก็ขยับไปแล้วประมาณ `90px`",
+      "กฎสื่อที่มีผลกำหนด `transition-property: none` แผ่น A ไปถึง `112px` ทันที หากระยะเวลาที่คำนวณแล้วยังเป็น `0.8s` ก็เป็นเรื่องปกติ เพราะไม่มีพร็อพเพอร์ตีที่ถูกเลือกให้ใช้เวลานี้"
+    ],
+    "source": "https://www.w3.org/TR/mediaqueries-5/#prefers-reduced-motion"
+  },
+  {
+    "id": "duration-and-delay",
+    "en": [
+      "Why zero can still feel slow",
+      "The Master CSS class `(transition-duration:0s)` removes the travel time. In the complete example it works at once because the delay starts at `0s`. The class applies in both preference modes. It does not check the operating system setting.",
+      "Try adding `transition-delay: 250ms` to `div` with `no-preference` active. Even at zero duration the tile waits at the left for a quarter of a second, then jumps. Under `reduce` the same change is immediate because `transition-property: none` excludes the entire transition.",
+      "Inspect the moving tile in the browser. Read property, duration and delay together. If a later `transition` shorthand restores `all`, remove that conflict or scope the shorthand to the permitted mode."
+    ],
+    "tw": [
+      "時長歸零了，為什麼還有停頓？",
+      "Master CSS 的 `(transition-duration:0s)` 會移除移動所需的時間。完整範例中延遲的初始值是 `0s`，因此會立刻到位。這個類別在兩種偏好下都會套用，本身不會偵測系統設定。",
+      "在 `no-preference` 下，試著替 `div` 加上 `transition-delay: 250ms`。即使時長為零，方塊也會在左側等四分之一秒，再跳到右側。換成 `reduce`，同樣的操作會立刻完成，因為 `transition-property: none` 排除了整個過場。",
+      "在瀏覽器中檢查移動的方塊，同時看屬性、時長和延遲。若後面的 `transition` 簡寫把屬性改回 `all`，請移除衝突的設定，或讓簡寫只在允許動態效果的模式下生效。"
+    ],
+    "cn": [
+      "时长归零了，为什么还有停顿？",
+      "Master CSS 的 `(transition-duration:0s)` 会移除移动所需的时间。完整示例中延迟的初始值为 `0s`，因此会立刻到位。这个类在两种偏好下都会应用，本身不会检测系统设置。",
+      "在 `no-preference` 下，试着给 `div` 加上 `transition-delay: 250ms`。即使时长为零，方块也会在左侧等四分之一秒，再跳到右侧。改为 `reduce`，同样的操作会立刻完成，因为 `transition-property: none` 排除了整个过渡。",
+      "在浏览器中检查移动的方块，同时查看属性、时长和延迟。如果后面的 `transition` 简写把属性改回 `all`，请移除冲突的设置，或让简写只在允许动态效果的模式下生效。"
+    ],
+    "ja": [
+      "時間がゼロでも遅れる理由",
+      "Master CSS の `(transition-duration:0s)` で移動時間をなくせます。完全な例では遅延の初期値が `0s` なので即座に切り替わります。このクラスはどちらの設定でも適用されます。クラス自体はシステム設定を調べません。",
+      "`no-preference` の状態で `div` に `transition-delay: 250ms` を追加します。時間がゼロでもタイルは左で 4 分の 1 秒待ってから右に移ります。`reduce` では `transition-property: none` によりトランジション全体が無効になるので、同じ操作ですぐ切り替わります。",
+      "ブラウザーで動くタイルを調べ、対象プロパティ、時間、遅延を一緒に確認します。後の `transition` 一括指定で `all` に戻っていたら、競合を解消するか、動きを付ける場合だけ一括指定を適用します。"
+    ],
+    "ko": [
+      "지속 시간이 0인데도 늦는 이유",
+      "Master CSS의 `(transition-duration:0s)`는 이동 시간을 없앱니다. 전체 예제에서는 지연의 초깃값이 `0s`여서 즉시 바뀝니다. 이 클래스는 두 모드 모두에 적용되며 자체적으로 시스템 설정을 확인하지 않습니다.",
+      "`no-preference` 상태에서 `div`에 `transition-delay: 250ms`를 추가해 보세요. 지속 시간이 0이어도 타일이 왼쪽에서 0.25초를 기다린 뒤 오른쪽으로 건너뜁니다. `reduce`에서는 `transition-property: none`으로 전환 전체를 제외하므로 같은 조작에 즉시 반응합니다.",
+      "브라우저에서 움직이는 타일을 검사하고 대상 속성, 지속 시간, 지연 시간을 함께 확인하세요. 뒤쪽의 `transition` 단축 속성이 `all`을 복원한다면 충돌을 없애거나 동작을 허용한 모드에서만 단축 속성을 사용하세요."
+    ],
+    "th": [
+      "ทำไมยังต้องรอเมื่อระยะเวลาเป็นศูนย์",
+      "คลาส `(transition-duration:0s)` ของ Master CSS ตัดเวลาที่ใช้เคลื่อนที่ออก ในตัวอย่างฉบับเต็มจะเปลี่ยนทันทีเพราะค่าหน่วงเริ่มที่ `0s` คลาสนี้มีผลกับทั้งสองโหมดและไม่ได้ตรวจการตั้งค่าระบบเอง",
+      "ลองเพิ่ม `transition-delay: 250ms` ให้ `div` เมื่อใช้ `no-preference` แม้ระยะเวลาเป็นศูนย์ แผ่นก็จะรออยู่ทางซ้ายหนึ่งในสี่วินาทีแล้วจึงกระโดดไปทางขวา เมื่อใช้ `reduce` จะเปลี่ยนทันทีเพราะ `transition-property: none` ตัดการเปลี่ยนผ่านทั้งหมดออก",
+      "ตรวจแผ่นที่เคลื่อนที่ในเบราว์เซอร์ ดูพร็อพเพอร์ตีเป้าหมาย ระยะเวลา และค่าหน่วงพร้อมกัน หากพร็อพเพอร์ตีแบบย่อ `transition` ที่เขียนทีหลังตั้งค่ากลับเป็น `all` ให้แก้จุดที่ขัดกันหรือใช้แบบย่อเฉพาะในโหมดที่ยอมให้เคลื่อนไหว"
+    ],
+    "source": "https://www.w3.org/TR/css-transitions-1/#starting"
+  },
+  {
+    "id": "static-first",
+    "en": [
+      "Start with a working static control",
+      "On a new switch, put the checked position in the base rules. Add the slide only inside `no-preference`. Browsers that cannot evaluate the media feature will still show the selected state. In this track the end offset is `144px − 32px = 112px`.",
+      "Try the checkbox twice without leaving the keyboard. The focus stays on the input and the thumb returns to its starting edge. Keep a visible label and the real check mark so a person can tell which state is selected without following a moving shape."
+    ],
+    "tw": [
+      "先做好靜態控制項",
+      "做一個新開關時，先在基本規則裡寫好勾選後的位置。只在 `no-preference` 裡加上滑動效果。即使瀏覽器無法判斷這個媒體特徵，也能顯示選取狀態。這條軌道的終點偏移量是 `144px − 32px = 112px`。",
+      "只用鍵盤切換兩次。焦點會留在輸入欄位，滑塊會回到起點。保留看得見的標籤和真正的勾選標記，讀者不用追著滑塊看，也能辨認目前的狀態。"
+    ],
+    "cn": [
+      "先做好静态控件",
+      "做一个新开关时，先在基本规则中写好选中后的位置。只在 `no-preference` 中添加滑动效果。即使浏览器无法判断这个媒体特性，也能显示选中状态。这条轨道的终点偏移量是 `144px − 32px = 112px`。",
+      "只用键盘切换两次。焦点会留在输入框，滑块会回到起点。保留可见的标签和真实的选中标记，让人不用追着滑块看，也能辨认当前状态。"
+    ],
+    "ja": [
+      "動きがなくても使えるようにする",
+      "新しいスイッチを作るときは、まずチェック時の位置を基本ルールに書き、`no-preference` の中だけにスライドを追加します。このメディア特性を評価できないブラウザーでも選択状態を表示できます。レールの終点までの距離は `144px − 32px = 112px` です。",
+      "キーボードだけで 2 回切り替えてみます。フォーカスは入力欄に残り、つまみは元の端に戻ります。ラベルと実際のチェックマークを表示したままにすると、動く形を目で追わなくても状態がわかります。"
+    ],
+    "ko": [
+      "움직임 없이 쓸 수 있는 컨트롤부터 만들기",
+      "새 스위치를 만들 때 체크된 위치를 기본 규칙에 지정하세요. 밀어 움직이는 효과만 `no-preference` 안에서 추가합니다. 이 미디어 특성을 판단할 수 없는 브라우저도 선택 상태를 보여 줍니다. 이 트랙에서 끝까지의 이동 거리는 `144px − 32px = 112px`입니다.",
+      "키보드만 사용해 두 번 전환해 보세요. 포커스는 입력 요소에 남고 손잡이는 출발점으로 돌아옵니다. 레이블과 실제 체크 표시가 보이게 두면 움직이는 모양을 눈으로 따라가지 않아도 선택 상태를 알 수 있습니다."
+    ],
+    "th": [
+      "เริ่มจากตัวควบคุมที่ใช้งานได้โดยไม่ต้องเคลื่อนไหว",
+      "เมื่อสร้างสวิตช์ใหม่ ให้กำหนดตำแหน่งเมื่อเลือกไว้ในกฎพื้นฐาน แล้วเพิ่มการเลื่อนเฉพาะใน `no-preference` เบราว์เซอร์ที่ประเมินคุณลักษณะสื่อนี้ไม่ได้ก็ยังแสดงสถานะที่เลือกได้ ระยะถึงปลายรางนี้คือ `144px − 32px = 112px`",
+      "ลองสลับสองครั้งโดยใช้แป้นพิมพ์เพียงอย่างเดียว โฟกัสจะอยู่ที่ช่องเดิมและปุ่มเลื่อนจะกลับมาที่ขอบเริ่มต้น ให้แสดงป้ายกำกับและเครื่องหมายถูกจริงไว้ ผู้ใช้จะดูสถานะได้โดยไม่ต้องมองตามวัตถุที่เคลื่อนไหว"
+    ],
+    "css": "label { display: block; }\n\n.rail {\n  width: 144px;\n  height: 32px;\n  background: #e1e9f1;\n}\n\n.thumb {\n  display: block;\n  width: 32px;\n  height: 32px;\n  background: #165996;\n}\n\nlabel:has(:checked) + .rail .thumb {\n  translate: 112px;\n}\n\n@media (prefers-reduced-motion: no-preference) {\n  .thumb { transition: translate .8s ease; }\n}",
+    "html": "<label><input type=\"checkbox\" tabindex=\"0\"> B</label>\n<div class=\"rail\"><span class=\"thumb\"></span></div>",
+    "source": "https://www.w3.org/WAI/WCAG22/Techniques/css/C39"
+  },
+  {
+    "id": "missing-end-event",
+    "en": [
+      "When the next action never runs",
+      "Suppose a panel unlocks its Save button only on `transitionend`. It works on the developer’s laptop. With the reduced-motion rule in the preview, checking B starts no transition, so there is no end event to unlock the button. The same problem occurs with both duration and delay at zero.",
+      "There is another path to test. Start the slide with `.8s`, then enable `reduce` while A is moving. Removing `translate` from the transition list cancels the active transition. Listen for `transitioncancel` in this case. A still arrives at the checked position.",
+      "Update selected state, availability and focus from the action that changes the panel. If you clean up a decorative effect with events, handle cancellation and the case where there was no effect to start."
+    ],
+    "tw": [
+      "下一步為什麼沒有執行？",
+      "假設面板只在收到 `transitionend` 後才開放儲存按鈕。在開發者的筆電上操作正常。套用預覽中的減少動態效果規則後，勾選 B 不會啟動過場，自然也沒有結束事件可以開放按鈕。時長和延遲同時為零也會遇到這個問題。",
+      "還要測另一條路徑。選 `.8s` 開始滑動，在 A 移動途中開啟 `reduce`。把 `translate` 移出過場清單會取消進行中的過場。這時可以監聽 `transitioncancel`。A 仍會到達勾選後的位置。",
+      "請在改變面板的操作發生時，一併更新選取狀態、可用性和焦點。若透過事件清除裝飾效果，也要處理效果被取消或一開始就沒啟動的情況。"
+    ],
+    "cn": [
+      "下一步为什么没有执行？",
+      "假设面板只在收到 `transitionend` 后才启用保存按钮。在开发者的笔记本电脑上操作正常。应用预览中的减少动态效果规则后，选中 B 不会启动过渡，自然也没有结束事件可以启用按钮。时长和延迟同时为零也会遇到这个问题。",
+      "还要测试另一条路径。选 `.8s` 开始滑动，在 A 移动途中开启 `reduce`。将 `translate` 移出过渡列表会取消正在进行的过渡。此时可以监听 `transitioncancel`。A 仍会到达选中后的位置。",
+      "请在改变面板的操作发生时，一起更新选中状态、可用性和焦点。如果通过事件清除装饰效果，还要处理效果被取消或一开始就没启动的情况。"
+    ],
+    "ja": [
+      "次の操作に進めないとき",
+      "パネルが `transitionend` を受け取った後にだけ保存ボタンを有効にするとします。開発者のパソコンでは動きます。プレビューで動きを減らすルールが効くと、B をチェックしてもトランジションは始まりません。ボタンを有効にする終了イベントも届きません。時間と遅延が両方ゼロでも同じ問題が起きます。",
+      "もう一つの経路も試します。`.8s` で動かし、A が移動中に `reduce` にします。対象から `translate` が外れると進行中のトランジションがキャンセルされます。この場合は `transitioncancel` を監視できます。A はチェック時の位置に着きます。",
+      "選択状態、操作の可否、フォーカスはパネルを切り替える操作に合わせて更新します。装飾の後処理にイベントを使うなら、途中でのキャンセルと最初から効果が発生しなかった場合も考慮します。"
+    ],
+    "ko": [
+      "다음 동작으로 넘어가지 않을 때",
+      "패널이 `transitionend`를 받은 뒤에만 저장 버튼을 활성화한다고 가정해 보세요. 개발자의 노트북에서는 잘 됩니다. 미리보기의 동작 줄이기 규칙이 적용되면 B를 체크해도 전환이 시작되지 않아 버튼을 활성화할 종료 이벤트도 없습니다. 지속 시간과 지연 시간이 모두 0일 때도 같은 문제가 생깁니다.",
+      "다른 경로도 시험해 보세요. `.8s`로 시작한 뒤 A가 움직이는 동안 `reduce`를 켭니다. 전환 목록에서 `translate`가 빠지면 진행 중인 전환이 취소됩니다. 이때 `transitioncancel`을 감지할 수 있습니다. A는 체크된 위치에 도달합니다.",
+      "패널을 바꾸는 동작에서 선택 상태와 사용 가능 여부, 포커스도 함께 갱신하세요. 이벤트로 장식 효과를 정리한다면 중간에 취소되거나 애초에 시작되지 않은 경우도 처리하세요."
+    ],
+    "th": [
+      "เมื่อขั้นตอนถัดไปไม่ทำงาน",
+      "สมมติว่าแผงเปิดให้ใช้ปุ่มบันทึกเมื่อได้รับ `transitionend` เท่านั้น บนเครื่องนักพัฒนาใช้งานได้ตามปกติ แต่เมื่อกฎลดการเคลื่อนไหวในตัวอย่างมีผล การเลือก B จะไม่เริ่มการเปลี่ยนผ่าน จึงไม่มีเหตุการณ์สิ้นสุดมาเปิดใช้ปุ่ม ปัญหาเดียวกันเกิดขึ้นเมื่อทั้งระยะเวลาและค่าหน่วงเป็นศูนย์",
+      "ลองอีกกรณีด้วย เริ่มเลื่อนด้วย `.8s` แล้วเปิด `reduce` ระหว่างที่ A กำลังเคลื่อนที่ เมื่อนำ `translate` ออกจากรายการ การเปลี่ยนผ่านที่กำลังทำงานจะถูกยกเลิก กรณีนี้ฟังเหตุการณ์ `transitioncancel` ได้ แผ่น A ยังไปถึงตำแหน่งที่เลือก",
+      "ให้อัปเดตสถานะการเลือก ความพร้อมใช้งาน และโฟกัสพร้อมกับการสั่งเปลี่ยนแผง หากใช้เหตุการณ์เพื่อเก็บกวาดเอฟเฟกต์ตกแต่ง ให้รองรับทั้งกรณีที่ถูกยกเลิกและกรณีที่ไม่ได้เริ่มเลย"
+    ],
+    "source": "https://developer.mozilla.org/en-US/docs/Web/API/Element/transitionend_event"
+  },
+  {
+    "id": "isolate-the-source",
+    "en": [
+      "Locate motion that is still visible",
+      "In the console for the affected frame, run `matchMedia('(prefers-reduced-motion: reduce)').matches`. Switch the system setting or browser emulation and run it again. If the value stays false, check for a developer tools override before increasing selector specificity.",
+      "If it is true, inspect `$0.getAnimations()` with the moving element selected. If you selected a button, use `$0.getAnimations({ subtree: true })` to include its descendants. The result might contain a `CSSAnimation` on a child icon. A transition rule on the button leaves that icon alone. Stop the icon’s animation in its own rule and give the resting icon a visible position. Check scrolling and script-driven effects separately."
+    ],
+    "tw": [
+      "找出還在動的來源",
+      "在受影響框架的主控台執行 `matchMedia('(prefers-reduced-motion: reduce)').matches`。切換系統設定或瀏覽器模擬後再執行一次。若一直是 false，請先檢查開發者工具有沒有覆寫偏好，再考慮提高選擇器權重。",
+      "如果是 true，選取還在移動的元素，查看 `$0.getAnimations()`。若選取的是按鈕，改用 `$0.getAnimations({ subtree: true })` 把後代元素也算進來。結果中的 `CSSAnimation` 可能來自按鈕內的圖示。按鈕的過場規則不會停止圖示上的動畫。請在圖示自己的規則中停用動畫，並為靜止時的圖示設定看得見的位置。捲動和腳本控制的效果要另外檢查。"
+    ],
+    "cn": [
+      "找出仍在运动的来源",
+      "在受影响框架的控制台执行 `matchMedia('(prefers-reduced-motion: reduce)').matches`。切换系统设置或浏览器模拟后再执行一次。如果一直是 false，请先检查开发者工具有没有覆盖偏好，再考虑提高选择器优先级。",
+      "如果是 true，选中还在移动的元素，查看 `$0.getAnimations()`。如果选中的是按钮，改用 `$0.getAnimations({ subtree: true })` 将后代元素也包含进来。结果中的 `CSSAnimation` 可能来自按钮内的图标。按钮的过渡规则不会停止图标上的动画。请在图标自己的规则中停用动画，并为静止时的图标设置可见的位置。滚动和脚本控制的效果要另外检查。"
+    ],
+    "ja": [
+      "まだ動く箇所を特定する",
+      "対象フレームのコンソールで `matchMedia('(prefers-reduced-motion: reduce)').matches` を実行します。システム設定かブラウザーのエミュレーションを切り替えて再実行します。false のままなら、詳細度を上げる前に開発者ツールで設定を上書きしていないか調べます。",
+      "true なら、動く要素を選択して `$0.getAnimations()` を確認します。ボタンを選択した場合は `$0.getAnimations({ subtree: true })` で子孫要素も調べます。ボタン内のアイコンに適用された `CSSAnimation` が見つかることがあります。ボタンのトランジションの設定はそのアイコンには効きません。アイコン自身のルールでアニメーションを止め、静止時に見える位置を指定します。スクロールやスクリプトの効果も別に確認します。"
+    ],
+    "ko": [
+      "여전히 움직이는 부분 찾기",
+      "해당 프레임의 콘솔에서 `matchMedia('(prefers-reduced-motion: reduce)').matches`를 실행하세요. 시스템 설정이나 브라우저 에뮬레이션을 바꿔 다시 실행합니다. 계속 false라면 명시도를 높이기 전에 개발자 도구가 설정을 덮어쓰고 있는지 확인하세요.",
+      "true라면 움직이는 요소를 선택하고 `$0.getAnimations()`를 확인합니다. 버튼을 선택했다면 `$0.getAnimations({ subtree: true })`로 자손 요소까지 살펴보세요. 버튼 안의 아이콘에 적용된 `CSSAnimation`이 있을 수 있습니다. 버튼의 전환 규칙은 아이콘에 영향을 주지 않습니다. 아이콘 자체의 규칙에서 애니메이션을 끄고 멈춰 있어도 보이는 위치를 지정하세요. 스크롤과 스크립트 기반 효과도 따로 확인하세요."
+    ],
+    "th": [
+      "หาต้นตอของสิ่งที่ยังเคลื่อนไหว",
+      "ในคอนโซลของเฟรมที่มีปัญหา ให้เรียก `matchMedia('(prefers-reduced-motion: reduce)').matches` เปลี่ยนการตั้งค่าระบบหรือการจำลองในเบราว์เซอร์แล้วเรียกอีกครั้ง หากยังเป็น false ให้ตรวจว่าเครื่องมือนักพัฒนากำลังแทนค่าการตั้งค่าหรือไม่ก่อนเพิ่มความเจาะจงของซีเล็กเตอร์",
+      "ถ้าเป็น true ให้เลือกองค์ประกอบที่กำลังเคลื่อนที่แล้วดู `$0.getAnimations()` หากเลือกปุ่ม ให้ใช้ `$0.getAnimations({ subtree: true })` เพื่อรวมองค์ประกอบลูกหลานด้วย คุณอาจพบ `CSSAnimation` ที่ใช้กับไอคอนในปุ่ม กฎการเปลี่ยนผ่านของปุ่มจะไม่มีผลกับไอคอนนั้น ให้ปิดแอนิเมชันในกฎของไอคอนเองและกำหนดตำแหน่งที่ยังมองเห็นได้เมื่อหยุดนิ่ง ตรวจการเลื่อนหน้าและเอฟเฟกต์ที่สคริปต์ควบคุมแยกกัน"
+    ],
+    "source": "https://developer.mozilla.org/en-US/docs/Web/API/Element/getAnimations"
+  }
+]

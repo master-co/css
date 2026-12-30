@@ -1,0 +1,117 @@
+[
+  {
+    "id": "find-the-strip",
+    "en": [
+      "Identify which box paints the strip",
+      "Inspect the image and its parent separately. The picture fills its own `64px` box, yet the parent can measure about `75px` with this font. Change just the parent’s background. If the strip changes with it, look outside the image file for the cause.",
+      "Even a line containing only an inline picture has metrics from the parent’s font and `40px` line height. On the baseline the picture’s bottom margin edge meets the level where letters sit. The line still has space for the tail of a letter such as g. Its depth depends on font metrics and line height, so a fixed negative margin is fragile."
+    ],
+    "tw": [
+      "找出色帶是哪個盒子畫的",
+      "分別檢查圖片和父元素。圖片填滿自己的 `64px` 高度，使用這個字型時父元素卻可能高約 `75px`。只更換父元素的背景色。若色帶跟著變色，就從圖片檔之外找原因。",
+      "即使一行只有一張行內圖片，父元素的字型和 `40px` 行高仍會影響該行。對齊基線時，圖片的下外距邊緣會落在字母站立的水平線上。該行仍會替 g 這類字母向下延伸的筆畫留出空間。深度取決於字型度量和行高，寫死負外距很容易失準。"
+    ],
+    "cn": [
+      "找出色带是哪个盒子画的",
+      "分别检查图片和父元素。图片填满自身 `64px` 的高度，使用这个字体时父元素却可能高约 `75px`。只更换父元素的背景色。如果色带随之变色，就从图片文件之外找原因。",
+      "即使一行只有一张行内图片，父元素的字体和 `40px` 行高仍会影响这一行。对齐基线时，图片的下外边距边缘会落在字母站立的水平线上。这行仍会给 g 这类字母向下延伸的笔画留出空间。深度取决于字体度量和行高，写死负外边距很容易失准。"
+    ],
+    "ja": [
+      "帯がどのボックスに属するか調べる",
+      "画像と親を別々に調べます。画像は自分の高さ `64px` を埋めていても、このフォントでは親が約 `75px` になることがあります。親の背景色だけを変えてみてください。帯の色も変われば画像ファイルの外に原因があります。",
+      "インライン画像だけの行でも、親のフォントと `40px` の行の高さが影響します。ベースラインにそろえると、画像の下マージンの端が文字の基準線に重なります。行には g のように下に伸びる部分のための空間が残ります。深さはフォントのメトリクスと行の高さで変わるため、固定の負のマージンで埋める方法は不安定です。"
+    ],
+    "ko": [
+      "색 띠가 어느 상자에 있는지 확인하기",
+      "이미지와 부모를 따로 검사하세요. 그림은 자체 높이 `64px`을 채우지만 이 글꼴에서 부모 높이는 약 `75px`이 될 수 있습니다. 부모의 배경색만 바꿔 보세요. 띠 색도 함께 바뀐다면 이미지 파일 바깥에서 원인을 찾으세요.",
+      "인라인 이미지 하나만 있는 줄에도 부모 글꼴과 `40px`의 줄 높이가 영향을 줍니다. 기준선에 정렬하면 이미지의 아래쪽 바깥 여백 끝이 글자가 놓이는 선에 닿습니다. 줄에는 g처럼 아래로 뻗는 획을 위한 공간이 남습니다. 이 깊이는 글꼴 메트릭과 줄 높이에 따라 달라져 고정된 음수 바깥 여백으로 없애면 다시 어긋나기 쉽습니다."
+    ],
+    "th": [
+      "หาว่ากล่องไหนเป็นเจ้าของแถบสี",
+      "ตรวจภาพกับองค์ประกอบแม่แยกกัน ภาพเต็มกล่องสูง `64px` ของตัวเอง แต่ในแบบอักษรนี้กล่องแม่อาจสูงราว `75px` ลองเปลี่ยนแค่สีพื้นหลังของกล่องแม่ ถ้าแถบสีเปลี่ยนตาม ให้หาสาเหตุนอกไฟล์ภาพ",
+      "แม้ในบรรทัดจะมีเพียงภาพอินไลน์ การจัดบรรทัดก็ยังใช้ค่าจากแบบอักษรของกล่องแม่และความสูงบรรทัด `40px` เมื่อจัดชิดเส้นฐาน ขอบนอกด้านล่างของภาพจะอยู่ระดับเดียวกับเส้นที่ตัวอักษรตั้งอยู่ บรรทัดยังกันที่ให้หางของอักษรอย่าง g ความลึกนี้ขึ้นอยู่กับแบบอักษรและความสูงบรรทัด การใช้ระยะขอบนอกติดลบตายตัวจึงคลาดเคลื่อนได้ง่าย"
+    ],
+    "source": "https://www.w3.org/TR/CSS22/visudet.html#line-height"
+  },
+  {
+    "id": "align-or-leave",
+    "keys": [
+      "vertical-align: bottom",
+      "vertical-align: middle",
+      "display: block"
+    ],
+    "en": [
+      "Should text share this line?",
+      "Keep the image inline and align its bottom to the bottom of the line box. Put `vertical-bottom` on the image in Master CSS. Other words can still sit beside it.",
+      "Try `vertical-middle` for a small icon beside a label. It centers the icon on the baseline plus half the parent’s x-height. Check the actual font, especially after a web font loads.",
+      "`@master/css/base.css` already gives images block display. The preview sets `display: inline` to show the gap. Remove that declaration and try `block w-full h-auto` to fill the tile’s width while preserving the photo’s proportions. Inline vertical alignment stops applying."
+    ],
+    "tw": [
+      "圖片要和文字共用一行嗎？",
+      "保持行內圖片，讓底部對齊行盒底緣。使用 Master CSS 時，把 `vertical-bottom` 放在圖片上。其他文字仍可排在旁邊。",
+      "標籤旁的小圖示可以試試 `vertical-middle`。它會讓圖示中心對齊基線往上半個父元素字型的 x 字高處。記得在網頁字型載入後用實際字型確認。",
+      "`@master/css/base.css` 已將圖片設為區塊。預覽為了示範細縫，特別指定了 `display: inline`。移除這條宣告後試試 `block w-full h-auto`，讓照片保持比例並填滿格寬。行內垂直對齊就不再適用。"
+    ],
+    "cn": [
+      "图片要和文字共用一行吗？",
+      "保留行内图片，让底部对齐行盒底边。使用 Master CSS 时，把 `vertical-bottom` 放在图片上。其他文字仍可排在旁边。",
+      "标签旁的小图标可以试试 `vertical-middle`。它会让图标中心对齐基线向上半个父元素字体的 x 字高处。记得在网页字体加载后用实际字体确认。",
+      "`@master/css/base.css` 已将图片设为块级元素。预览为了演示细缝，特意指定了 `display: inline`。移除这条声明后试试 `block w-full h-auto`，让照片保持比例并填满单元格宽度。行内垂直对齐就不再适用。"
+    ],
+    "ja": [
+      "同じ行に文字を置くか",
+      "インラインのまま画像の下端を行ボックスの下端に合わせます。Master CSS では画像に `vertical-bottom` を付けます。文字も隣に置けます。",
+      "ラベル横の小さなアイコンには `vertical-middle` を試します。アイコンの中心がベースラインから親のフォントの x ハイトの半分だけ上に来ます。ウェブフォント読み込み後の実際の表示を確認してください。",
+      "`@master/css/base.css` では画像はすでにブロックです。プレビューでは隙間を示すために `display: inline` を指定しています。この宣言を外して `block w-full h-auto` を試すと、縦横比を保ちながら写真が枠の幅に合います。インラインの縦位置の指定は適用されなくなります。"
+    ],
+    "ko": [
+      "같은 줄에 글자도 넣어야 할까?",
+      "인라인 상태로 이미지 아래쪽을 줄 상자의 아래쪽에 맞춥니다. Master CSS에서는 이미지에 `vertical-bottom`을 붙입니다. 옆에 글자를 계속 놓을 수 있습니다.",
+      "레이블 옆의 작은 아이콘에는 `vertical-middle`을 시험해 보세요. 아이콘의 중심을 기준선에서 부모 글꼴의 x 높이 절반만큼 위에 맞춥니다. 특히 웹 글꼴이 로드된 뒤 실제 표시를 확인하세요.",
+      "`@master/css/base.css`를 불러오면 이미지는 기본적으로 블록으로 표시됩니다. 미리 보기에서는 틈을 보여 주려고 `display: inline`을 지정했습니다. 이 선언을 지우고 `block w-full h-auto`를 적용하면 사진이 비율을 유지하면서 칸 너비를 채웁니다. 이제 인라인 세로 정렬은 적용되지 않습니다."
+    ],
+    "th": [
+      "ต้องมีข้อความในบรรทัดเดียวกับภาพไหม",
+      "คงภาพไว้แบบอินไลน์แล้วจัดขอบล่างให้ตรงกับขอบล่างของกล่องบรรทัด ใน Master CSS ให้ใส่ `vertical-bottom` ที่ภาพ คำอื่นยังวางข้างภาพได้",
+      "ลอง `vertical-middle` กับไอคอนเล็กข้างป้ายข้อความ จุดกึ่งกลางไอคอนจะอยู่เหนือเส้นฐานขึ้นไปครึ่งหนึ่งของความสูงตัว x ในแบบอักษรขององค์ประกอบแม่ ตรวจด้วยแบบอักษรจริงโดยเฉพาะหลังโหลดแบบอักษรเว็บ",
+      "`@master/css/base.css` กำหนดให้ภาพเป็นบล็อกอยู่แล้ว ตัวอย่างระบุ `display: inline` เพื่อให้เห็นช่องว่าง ลบการประกาศนี้แล้วลองใช้ `block w-full h-auto` เพื่อให้ภาพกว้างเต็มช่องโดยยังคงสัดส่วนเดิม การจัดแนวตั้งแบบอินไลน์จะไม่มีผลอีกต่อไป"
+    ],
+    "classes": "vertical-bottom vertical-middle block w-full h-auto",
+    "source": "https://www.w3.org/TR/CSS22/visudet.html#propdef-vertical-align"
+  },
+  {
+    "id": "separate-caption",
+    "en": [
+      "Keep the caption readable",
+      "For a figure with a caption, change the image alone. Setting `line-height: 0` on the entire figure risks passing that line height to the caption. Test a long caption that wraps to two lines and zoom in to check that the lines stay apart.",
+      "If a gap remains after the image becomes a block, inspect margins and padding on the figure and caption. For a picture inside a link, also inspect the link’s own box. A focus outline should still surround the clickable area."
+    ],
+    "tw": [
+      "讓圖說保持好讀",
+      "有圖說的圖片只需調整圖片本身。若替整個 figure 設定 `line-height: 0`，圖說可能繼承這個行高。用一段會換成兩行的長圖說來測試，再放大頁面，確認兩行沒有疊在一起。",
+      "圖片改成區塊後若仍有空隙，檢查 figure 和圖說的內外距。圖片若包在連結裡，也要檢查連結本身的盒子。焦點外框應該仍能圈住可點擊範圍。"
+    ],
+    "cn": [
+      "让图注保持易读",
+      "带图注时只需调整图片本身。如果给整个 figure 设置 `line-height: 0`，图注可能继承这个行高。用一段能换成两行的长图注测试，再放大页面，确认两行没有重叠。",
+      "图片改成块后如果仍有空隙，请检查 figure 和图注的内外边距。如果图片包在链接中，也要检查链接本身的盒子。焦点轮廓应该仍能围住可点击区域。"
+    ],
+    "ja": [
+      "キャプションの読みやすさを保つ",
+      "説明が付いた図では画像だけを変更します。figure 全体に `line-height: 0` を指定すると、説明にもその行の高さが継承されるおそれがあります。2 行に折り返す説明を入れ、拡大しても行が重ならないか確かめましょう。",
+      "画像をブロックにしても隙間が残れば、figure と説明のマージンやパディングを調べます。画像がリンクに入っている場合はリンク自体のボックスも調べます。フォーカスの輪郭線がクリックできる範囲を囲むことも確認してください。"
+    ],
+    "ko": [
+      "캡션을 읽기 쉽게 유지하기",
+      "캡션이 있는 그림은 이미지에만 변경을 적용하세요. figure 전체에 `line-height: 0`을 지정하면 캡션에 그 줄 높이가 상속될 위험이 있습니다. 두 줄로 줄바꿈되는 긴 캡션을 넣고 확대해도 줄이 겹치지 않는지 확인하세요.",
+      "이미지가 블록이 된 뒤에도 틈이 남으면 figure와 캡션의 바깥 여백과 안쪽 여백을 확인하세요. 이미지가 링크 안에 있다면 링크 자체의 상자도 확인합니다. 포커스 윤곽선이 클릭할 수 있는 영역을 여전히 둘러싸야 합니다."
+    ],
+    "th": [
+      "ให้คำบรรยายภาพยังอ่านง่าย",
+      "หากมีคำบรรยาย ให้เปลี่ยนเฉพาะภาพ การใช้ `line-height: 0` กับ figure ทั้งหมดเสี่ยงให้คำบรรยายสืบทอดความสูงบรรทัดนี้ไปด้วย ลองใช้คำบรรยายยาวจนขึ้นสองบรรทัดแล้วซูมดูว่าบรรทัดไม่ซ้อนกัน",
+      "หากเปลี่ยนภาพเป็นบล็อกแล้วยังมีช่องว่าง ให้ตรวจระยะขอบนอกและระยะขอบในของ figure กับคำบรรยาย หากรูปอยู่ในลิงก์ ให้ตรวจกล่องของลิงก์เองด้วย เส้นแสดงโฟกัสควรยังล้อมพื้นที่ที่คลิกได้"
+    ],
+    "css": ".photo > img {\n  display: block;\n  max-width: 100%;\n  height: auto;\n}\n.photo > figcaption {\n  margin-top: 0.5rem;\n  line-height: 1.5;\n}",
+    "html": "<figure class=\"photo\">\n  <img width=\"140\" height=\"64\" alt=\"\"\n    src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='64'%3E%3Crect width='140' height='64' fill='%23c8deff'/%3E%3Ccircle cx='70' cy='32' r='20' fill='%235363a6'/%3E%3C/svg%3E\">\n  <figcaption>\n    <code>display: block</code> · <code>max-width: 100%</code> · <code>height: auto</code>\n  </figcaption>\n</figure>"
+  }
+]

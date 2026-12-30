@@ -1,0 +1,104 @@
+[
+  {
+    "id": "two-layouts",
+    "en": [
+      "Connect two layout decisions",
+      "The grid chooses a common row height based on the tallest card. Let the shorter card stretch into it. Inside the card, `flex-direction: column` puts the description and action on a vertical axis. Apply `mt-auto` to the direct child holding the action so its top margin takes the extra space.",
+      "In the sample the second card has two extra lines. At `16px` text and `1.4` line height that makes a difference of about `45px`. The first footer’s margin absorbs that amount. The second footer has no extra space to take."
+    ],
+    "tw": [
+      "結合網格與彈性排版",
+      "網格依最高的卡片決定共用列高。讓較短的卡片拉伸到這個高度。卡片內部用 `flex-direction: column` 將說明與操作沿垂直軸排列。在容納操作的直接子元素加上 `mt-auto`，讓它的上外距取得額外空間。",
+      "範例第二張卡片多出兩行文字。字級 `16px`、行高 `1.4` 時，相差約 `45px`。第一張卡片的頁尾上外距吸收這段高度。第二張的頁尾沒有多餘空間可分配。"
+    ],
+    "cn": [
+      "结合两层布局",
+      "网格按最高的卡片决定共用行高。让较短的卡片拉伸到这个高度。卡片内部用 `flex-direction: column` 把说明与操作沿垂直轴排列。在容纳操作的直接子元素上加 `mt-auto`，让它的上外边距获得额外空间。",
+      "示例第二张卡片多出两行文字。字号 `16px`、行高 `1.4` 时，相差约 `45px`。第一张卡片的页脚外边距吸收这段高度。第二张的页脚没有多余空间可分配。"
+    ],
+    "ja": [
+      "二つのレイアウトを組み合わせる",
+      "グリッドは一番高いカードを基に行の高さを決めます。短いカードもその高さまで伸ばします。カード内は `flex-direction: column` で説明と操作を縦に並べます。操作を含む直接の子に `mt-auto` を付けると上マージンが余った空間を受け取ります。",
+      "例の 2 枚目は本文が 2 行多くなっています。文字サイズ `16px`、行の高さ `1.4` なら差は約 `45px` です。1 枚目のフッターのマージンがその分を吸収します。2 枚目のフッターには余分な空間がありません。"
+    ],
+    "ko": [
+      "두 레이아웃 연결하기",
+      "그리드는 가장 높은 카드를 기준으로 행 높이를 정합니다. 짧은 카드도 그 높이까지 늘어납니다. 카드 안에서는 `flex-direction: column`으로 설명과 작업 영역을 세로축에 놓습니다. 카드의 직계 자식인 푸터에 `mt-auto`를 붙여 위쪽 마진이 남는 공간을 차지하도록 합니다.",
+      "예제의 두 번째 카드는 글이 두 줄 더 있습니다. 글자 크기 `16px`, 줄 높이 `1.4`에서 약 `45px` 차이입니다. 첫 카드의 푸터 마진이 그만큼 흡수합니다. 두 번째 푸터에는 가져갈 공간이 남지 않습니다."
+    ],
+    "th": [
+      "เชื่อมเลย์เอาต์สองชั้น",
+      "กริดใช้การ์ดที่สูงที่สุดกำหนดความสูงร่วมของแถว ให้การ์ดที่เตี้ยกว่ายืดถึงความสูงนั้น ภายในการ์ดใช้ `flex-direction: column` จัดคำอธิบายกับแถบคำสั่งในแนวตั้ง ใส่ `mt-auto` ที่ลูกโดยตรงซึ่งครอบแถบคำสั่งเพื่อให้มาร์จินบนรับพื้นที่ส่วนเกิน",
+      "การ์ดใบที่สองในตัวอย่างมีข้อความเพิ่มสองบรรทัด เมื่อฟอนต์ขนาด `16px` และความสูงบรรทัด `1.4` จะต่างกันราว `45px` มาร์จินของส่วนท้ายการ์ดแรกจะรับส่วนต่างนี้ ส่วนท้ายการ์ดที่สองไม่มีที่เหลือให้รับ"
+    ],
+    "source": "https://drafts.csswg.org/css-flexbox-1/#auto-margins"
+  },
+  {
+    "id": "keep-gap",
+    "en": [
+      "Keep a minimum gap above every action",
+      "Use `gap` on the flex column to preserve breathing room even in the tallest card. Reset the heading and paragraph margins so you can account for that space once. Leave the action in normal flow. A long translated link can then wrap without covering the description.",
+      "This example grows from one card per row to two when the grid reaches `29rem`. In the single-column arrangement the empty space usually disappears, leaving the ordinary gap between content and action."
+    ],
+    "tw": [
+      "在每個操作上方保留最小間距",
+      "在直向 flex 容器用 `gap` 保留間距，連最高的卡片也有足夠空間。重設標題與段落的外距，避免重複計算。操作留在一般排版流程裡。翻譯後變長的連結就能換行，不會壓住說明。",
+      "這個範例在網格寬度達到 `29rem` 時會從每列一張變成兩張。單欄排列時，多餘空間通常會消失，內容與操作之間仍保留一般間距。"
+    ],
+    "cn": [
+      "在每个操作上方保留最小间距",
+      "在纵向 flex 容器中用 `gap` 保留间距，连最高的卡片也有足够空间。重置标题和段落的外边距，避免重复计算。让操作留在正常文档流里。翻译后变长的链接就能换行，不会盖住说明。",
+      "这个示例在网格宽度达到 `29rem` 时会从每行一张变成两张。单列排列时，多余空间通常会消失，内容与操作之间仍保留普通间距。"
+    ],
+    "ja": [
+      "各操作の上に最小限の間隔を残す",
+      "縦方向のフレックスに `gap` を付けて最も高いカードにも余白を残します。見出しと段落のマージンをリセットし、間隔を二重に数えないようにします。操作を通常フローに残せば、長い翻訳のリンクも説明を隠さずに折り返せます。",
+      "例ではグリッドの幅が `29rem` になると 1 行に 1 枚から 2 枚へ変わります。1 列では通常、余分な空間がなくなり説明と操作の間には指定した間隔だけが残ります。"
+    ],
+    "ko": [
+      "각 작업 영역 위에 최소 간격 두기",
+      "세로 플렉스에 `gap`을 줘서 가장 높은 카드에도 여백을 확보합니다. 제목과 문단 마진을 초기화해 간격을 두 번 계산하지 않게 합니다. 작업 영역을 일반 흐름에 두면 번역한 링크가 길어져도 설명을 가리지 않고 줄바꿈됩니다.",
+      "예제는 그리드 너비가 `29rem`이면 행당 카드 한 장에서 두 장으로 바뀝니다. 한 열에서는 대개 여분의 공간이 사라지고 콘텐츠와 작업 영역 사이에 일반 간격이 남습니다."
+    ],
+    "th": [
+      "เว้นระยะต่ำสุดเหนือลิงก์",
+      "ใช้ `gap` ในเฟล็กซ์แนวตั้งเพื่อให้มีที่ว่างแม้ในการ์ดที่สูงที่สุด รีเซ็ตมาร์จินหัวข้อและย่อหน้าเพื่อไม่นับช่องว่างซ้ำ ปล่อยให้ลิงก์อยู่ในการไหลปกติ ลิงก์ที่ยาวขึ้นหลังแปลจะขึ้นบรรทัดใหม่ได้โดยไม่ทับคำอธิบาย",
+      "ตัวอย่างนี้เปลี่ยนจากแถวละหนึ่งใบเป็นสองใบเมื่อกริดกว้างถึง `29rem` เมื่อเหลือคอลัมน์เดียว พื้นที่ส่วนเกินมักหายไป เหลือช่องว่างปกติระหว่างเนื้อหากับลิงก์"
+    ],
+    "css": ".courses {\n  display: grid;\n  grid-template-columns: repeat(\n    auto-fit, minmax(min(100%, 14rem), 1fr)\n  );\n  gap: 1rem;\n}\n.courses article {\n  display: flex;\n  flex-direction: column;\n  gap: .75em;\n  padding: 1em;\n  border: 1px solid;\n  overflow-wrap: anywhere;\n}\n.courses h3, .courses p {\n  margin: 0;\n}\n.courses footer {\n  margin-top: auto;\n}",
+    "html": "<section class=\"courses\" lang=\"en\" aria-label=\"Courses\">\n  <article>\n    <h3>Ink</h3>\n    <p>Make a print.</p>\n    <footer><a href=\"/ink\">View ink classes</a></footer>\n  </article>\n  <article>\n    <h3>Clay</h3>\n    <p>Throw a cup and return the next week to add a glaze.</p>\n    <footer><a href=\"/clay\">View clay classes</a></footer>\n  </article>\n</section>"
+  },
+  {
+    "id": "different-heights",
+    "en": [
+      "When the links still look uneven",
+      "Compare the bottom edges of both footers. If those edges align but a two-line link starts higher, the margin is working. To align the tops as well, the actions need a common row height. A row subgrid can size that shared area from the tallest action.",
+      "If the bottom edges differ, turn off `align-items: start` on the outer grid and inspect any extra wrapper around the card. The wrapper might be stretching while the inner column stays only as tall as its content."
+    ],
+    "tw": [
+      "連結看起來仍不齊時",
+      "比較兩個頁尾的下緣。若下緣對齊，只是換成兩行的連結起點較高，表示外距正常運作。若頂端也要對齊，操作區就需要共用列高。可用列方向的子網格，依最高的操作內容決定共用區域高度。",
+      "若下緣不同，請停用外層網格的 `align-items: start`，再檢查卡片外是否多了包裝元素。可能只有外框拉伸，內部直向容器仍只和內容一樣高。"
+    ],
+    "cn": [
+      "链接看起来仍不齐时",
+      "比较两个页脚的下边缘。若下边缘对齐，只是换成两行的链接起点较高，说明外边距正常生效。若顶部也要对齐，操作区就需要共用行高。可以用行方向的子网格，根据最高的操作内容决定共用区域高度。",
+      "若下边缘不同，停用外层网格的 `align-items: start`，再检查卡片外是否多了一层包裹元素。可能只有外框拉伸，内部纵向容器仍然只和内容一样高。"
+    ],
+    "ja": [
+      "リンクがまだずれて見えるとき",
+      "両方のフッターの下端を比べます。下端が揃い、2 行のリンクの上端だけが高ければマージンは機能しています。上端も揃えるには操作部分で行の高さを共有します。行方向のサブグリッドで最も高い操作部分に合わせられます。",
+      "下端がずれている場合は外側グリッドの `align-items: start` を無効にし、カードを囲む余分なラッパーを調べます。ラッパーだけが伸びて内側の縦並びの領域が内容の高さのままかもしれません。"
+    ],
+    "ko": [
+      "링크가 여전히 어긋나 보일 때",
+      "두 푸터의 아래쪽 끝을 비교합니다. 아래는 맞는데 두 줄 링크의 시작점만 높으면 마진은 제대로 적용된 것입니다. 위까지 맞추려면 작업 영역에 공통 행 높이가 필요합니다. 행 방향 서브그리드로 가장 높은 작업 영역에 맞출 수 있습니다.",
+      "아래쪽 끝이 다르면 바깥 그리드의 `align-items: start`를 끄고 카드를 감싸는 요소가 더 있는지 확인합니다. 감싸는 요소만 늘어나고 안쪽 열은 콘텐츠 높이 그대로일 수 있습니다."
+    ],
+    "th": [
+      "เมื่อลิงก์ยังดูไม่ตรงกัน",
+      "เทียบขอบล่างของส่วนท้ายทั้งสอง ถ้าขอบล่างตรงกันแต่ลิงก์สองบรรทัดเริ่มสูงกว่า แสดงว่ามาร์จินทำงานแล้ว ถ้าต้องการให้ขอบบนตรงด้วย ต้องให้แถวลิงก์มีความสูงร่วมกัน ซับกริดตามแนวแถวกำหนดขนาดพื้นที่ร่วมตามส่วนที่สูงที่สุดได้",
+      "ถ้าขอบล่างไม่ตรงกัน ให้ปิด `align-items: start` ที่กริดด้านนอกแล้วตรวจว่ามีตัวครอบการ์ดเพิ่มหรือไม่ อาจมีแค่ตัวครอบที่ยืด ส่วนคอลัมน์ด้านในยังสูงเท่าเนื้อหา"
+    ]
+  }
+]

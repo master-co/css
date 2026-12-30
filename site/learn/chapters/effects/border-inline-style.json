@@ -1,0 +1,124 @@
+[
+  {
+    "id": "locate-the-pair",
+    "keys": [
+      "none",
+      "double",
+      "dashed",
+      "solid dotted"
+    ],
+    "en": [
+      "Read the pair along the text",
+      "Both ends of the text are open. The 12px padding at each end remains. The 6px border widths do not occupy space yet.",
+      "Each end gets two strokes within its 6px band. The example grows 12px taller. The width stays the same because these are horizontal lines.",
+      "Break both horizontal bands into dashes. Their length depends on the width of the writing column, including the side padding.",
+      "Use a continuous line before the first character and dots after the last. In the example that puts the solid line on top."
+    ],
+    "tw": [
+      "沿著文字順序讀兩個值",
+      "文字兩端都沒有框線。每端仍有 12px 內距，設定的 6px 框線寬度還不占空間。",
+      "每一端都在 6px 的範圍內畫兩條線。範例增加 12px 的高度。這些線是水平的，因此寬度不變。",
+      "把兩道水平線改成虛線。整條線的長度取決於文字欄的寬度，包含兩側的內距。",
+      "第一個字之前用連續的實線，最後一個字之後用點線。在範例中，實線會出現在上方。"
+    ],
+    "cn": [
+      "沿文字顺序读两个值",
+      "文字两端都没有边框。每端仍有 12px 内边距，设置的 6px 边框宽度还不占空间。",
+      "每一端都在 6px 范围内画两条线。示例增加 12px 的高度。这些线是水平的，因此宽度不变。",
+      "把两道水平线改成虚线。整条线的长度取决于文字列的宽度，包含两侧的内边距。",
+      "第一个字之前用连续实线，最后一个字之后用点线。在示例中，实线会出现在上方。"
+    ],
+    "ja": [
+      "文字の進む順に 2 つの値を読む",
+      "文字の両端に線がない状態です。各端に 12px のパディングが残ります。指定した 6px の線幅はまだ場所を取りません。",
+      "両端にそれぞれ 6px の帯の中で 2 本の線を描きます。例では高さが 12px 増えます。横線なので幅は同じです。",
+      "上下の帯を破線にします。線全体の長さは左右のパディングを含む文字の列の幅で決まります。",
+      "最初の文字の前に実線、最後の文字の後に点線を引きます。例では実線が上に付きます。"
+    ],
+    "ko": [
+      "글자가 진행하는 순서로 두 값 읽기",
+      "텍스트 양 끝에 선이 없습니다. 양 끝 패딩은 12px씩 남습니다. 지정한 6px의 테두리 너비는 아직 공간을 차지하지 않습니다.",
+      "양 끝에서 6px 띠 안에 선을 두 개씩 그립니다. 예제 높이는 12px 늘어납니다. 가로선이므로 너비는 그대로입니다.",
+      "두 가로 띠를 파선으로 만듭니다. 선 전체의 길이는 양옆 패딩을 포함한 글자 열의 너비에 따라 달라집니다.",
+      "첫 글자 앞에는 실선, 마지막 글자 뒤에는 점선을 그립니다. 예제에서는 실선이 위에 옵니다."
+    ],
+    "th": [
+      "อ่านคู่ค่าตามแนวข้อความ",
+      "ปลายข้อความทั้งสองไม่มีเส้นขอบ ระยะห่างด้านในยังคงด้านละ 12px ส่วนความกว้างขอบ 6px ยังไม่กินพื้นที่",
+      "ที่ปลายแต่ละด้านวาดสองเส้นในแถบ 6px ตัวอย่างจะสูงขึ้น 12px ความกว้างยังเท่าเดิมเพราะเส้นเหล่านี้อยู่ในแนวนอน",
+      "เปลี่ยนแถบแนวนอนทั้งสองเป็นเส้นประ ความยาวทั้งเส้นขึ้นกับความกว้างคอลัมน์ข้อความรวมระยะห่างด้านในซ้ายขวา",
+      "ใช้เส้นทึบก่อนอักขระแรกและเส้นจุดหลังอักขระสุดท้าย ในตัวอย่างเส้นทึบจะอยู่ด้านบน"
+    ]
+  },
+  {
+    "id": "switch-column-order",
+    "en": [
+      "Change column order without reversing the pair",
+      "Keep `solid dotted` and switch `vertical-lr` to `vertical-rl`. With the default direction, the first character is still at the top. Add a second column of text to see the order of the columns change. The solid rule stays above both columns.",
+      "To decorate each column separately, put the style on individual column elements. A single box containing several lines draws one pair of borders across the box."
+    ],
+    "tw": [
+      "改變欄序並保留兩端樣式",
+      "保留 `solid dotted`，把 `vertical-lr` 改為 `vertical-rl`。使用預設的方向時，第一個字仍在上面。再加一欄文字就能看見欄序改變，實線依然橫跨兩欄上方。",
+      "若每欄需要獨立的裝飾，把樣式放在各欄自己的元素上。單一盒子即使包含多行文字，也只會在整個盒子兩端畫一組框線。"
+    ],
+    "cn": [
+      "改变列序并保留两端样式",
+      "保留 `solid dotted`，把 `vertical-lr` 改为 `vertical-rl`。使用默认方向时，第一个字仍在上面。再加一列文字就能看见列序改变，实线依然横跨两列上方。",
+      "如果每列需要独立装饰，把样式放在各列自己的元素上。单个盒子即使包含多行文字，也只会在整个盒子两端画一组边框。"
+    ],
+    "ja": [
+      "両端の線を保って列の順を変える",
+      "`solid dotted` を保ち、`vertical-lr` を `vertical-rl` に変えます。既定の方向では最初の文字は上のままです。もう 1 列加えると列の順が変わる様子が分かります。実線は引き続き両方の列の上に渡ります。",
+      "列ごとに別の装飾を付けるなら、それぞれの列を別要素にして指定します。複数行を 1 つのボックスに収めると、ボックス全体に 1 組の線が付きます。"
+    ],
+    "ko": [
+      "두 선은 유지하고 열 순서 바꾸기",
+      "`solid dotted`를 유지하고 `vertical-lr`을 `vertical-rl`로 바꾸세요. 기본 방향에서는 첫 글자가 여전히 위에 있습니다. 텍스트를 한 열 더 추가하면 열 순서가 바뀌는 모습이 보입니다. 실선은 계속 두 열 위에 걸칩니다.",
+      "열마다 따로 꾸미려면 각 열을 별도 요소로 만들고 스타일을 지정하세요. 여러 줄이 들어 있는 상자 하나는 상자 전체에 테두리 한 쌍을 그립니다."
+    ],
+    "th": [
+      "เปลี่ยนลำดับคอลัมน์โดยไม่สลับเส้น",
+      "คง `solid dotted` แล้วเปลี่ยน `vertical-lr` เป็น `vertical-rl` เมื่อใช้ทิศทางเริ่มต้น อักขระแรกยังอยู่ด้านบน ลองเพิ่มข้อความคอลัมน์ที่สองเพื่อดูลำดับคอลัมน์ที่เปลี่ยน เส้นทึบยังพาดเหนือทั้งสองคอลัมน์",
+      "หากต้องการตกแต่งแยกแต่ละคอลัมน์ ให้ใส่สไตล์บนองค์ประกอบของแต่ละคอลัมน์ กล่องเดียวที่มีหลายบรรทัดจะวาดเส้นขอบคู่เดียวครอบทั้งกล่อง"
+    ],
+    "css": ".columns {\n  writing-mode: vertical-rl;\n  border-inline-style: solid dotted;\n  border-inline-width: 4px;\n  padding-inline: .5rem;\n  line-height: 1.8;\n}",
+    "html": "<div class=\"columns\" lang=\"ja\">一二三<br>四五六</div>"
+  },
+  {
+    "id": "cloned-edges",
+    "en": [
+      "Repeat both edges on a wrapped notice",
+      "Here the borders belong to an inline span inside a horizontal paragraph. With `box-decoration-break: clone`, each line of the notice gets a solid start and a dotted end. Each end uses 10px, including the 4px border and 6px padding. Keep the prefixed declaration for browsers that only support `-webkit-box-decoration-break`.",
+      "Change both declarations to `slice`. Only the start of `Weekend` and the end of `changes` retain their borders. For double lines on both ends of every fragment, restore `clone`, remove `border-inline-style` and add `bx-double` to the span. If the two strokes look like one at 4px, try `border-inline-width: 6px`. Each end now takes up 12px with padding."
+    ],
+    "tw": [
+      "讓換行公告每一行都有兩側邊框",
+      "這裡的邊框設在橫排段落中的行內 span 上。使用 `box-decoration-break: clone`，公告的每一行都以實線開頭、點線結尾。每端占 10px，包含 4px 邊框和 6px 內距。請保留帶前綴的宣告，讓只支援 `-webkit-box-decoration-break` 的瀏覽器也能套用。",
+      "把兩條宣告都改成 `slice`。只有 `Weekend` 的起點和 `changes` 的終點仍有邊框。若要在每個片段的兩端都畫雙線，請恢復 `clone`，移除 `border-inline-style`，並在 span 加上 `bx-double`。若 4px 寬的雙線看起來像一條實線，試試 `border-inline-width: 6px`。這時加上內距，每端占 12px。"
+    ],
+    "cn": [
+      "让换行公告的每一行都有两侧边框",
+      "这里的边框设在横排段落中的行内 span 上。使用 `box-decoration-break: clone`，公告的每一行都以实线开头、点线结尾。每端占 10px，包含 4px 边框和 6px 内边距。请保留带前缀的声明，让只支持 `-webkit-box-decoration-break` 的浏览器也能应用。",
+      "把两条声明都改成 `slice`。只有 `Weekend` 的起点和 `changes` 的终点仍有边框。要在每个片段的两端都画双线，请恢复 `clone`，移除 `border-inline-style`，并在 span 上添加 `bx-double`。如果 4px 宽的双线看起来像一条实线，试试 `border-inline-width: 6px`。这时加上内边距，每端占 12px。"
+    ],
+    "ja": [
+      "折り返したお知らせの各行に両端の線を付ける",
+      "ここでは横書きの段落中のインライン要素 span にボーダーを付けます。`box-decoration-break: clone` を使うと、お知らせの各行が実線で始まり、点線で終わります。片側に 4px のボーダーと 6px のパディングを合わせて 10px 使います。`-webkit-box-decoration-break` だけに対応するブラウザー向けに接頭辞付きの宣言も残します。",
+      "両方の宣言を `slice` に変えます。ボーダーが残るのは `Weekend` の先頭と `changes` の末尾だけです。各断片の両端を二重線にするには `clone` に戻して `border-inline-style` を外し、span に `bx-double` を付けます。幅 4px では二重線が 1 本に見える場合、`border-inline-width: 6px` を試してください。パディングと合わせて片側 12px になります。"
+    ],
+    "ko": [
+      "줄 바꿈된 공지의 각 줄에 양쪽 테두리 반복하기",
+      "여기서는 가로쓰기 문단 안의 인라인 span에 테두리를 그립니다. `box-decoration-break: clone`을 쓰면 공지의 각 줄이 실선으로 시작해 점선으로 끝납니다. 한쪽에 테두리 4px과 안쪽 여백 6px을 합해 10px을 사용합니다. `-webkit-box-decoration-break`만 지원하는 브라우저를 위해 접두사가 있는 선언도 남겨 두세요.",
+      "두 선언을 모두 `slice`로 바꾸세요. `Weekend` 시작과 `changes` 끝에만 테두리가 남습니다. 각 조각 양쪽에 겹선을 그리려면 `clone`으로 되돌리고 `border-inline-style`을 제거한 다음 span에 `bx-double`을 붙이세요. 4px에서 겹선이 한 줄로 보이면 `border-inline-width: 6px`을 시도해 보세요. 안쪽 여백을 합하면 한쪽에 12px씩 필요합니다."
+    ],
+    "th": [
+      "วาดเส้นขอบที่ปลายทั้งสองของทุกบรรทัดในประกาศ",
+      "ตัวอย่างนี้กำหนดเส้นขอบให้ span แบบอินไลน์ในย่อหน้าแนวนอน เมื่อใช้ `box-decoration-break: clone` แต่ละบรรทัดของประกาศจะขึ้นต้นด้วยเส้นทึบและลงท้ายด้วยเส้นจุด แต่ละด้านใช้พื้นที่ 10px รวมเส้นขอบ 4px และระยะห่างด้านใน 6px เก็บการประกาศที่มีคำนำหน้าไว้สำหรับเบราว์เซอร์ที่รองรับเฉพาะ `-webkit-box-decoration-break`",
+      "ลองเปลี่ยนการประกาศทั้งคู่เป็น `slice` เส้นขอบจะเหลือเฉพาะหน้า `Weekend` และหลัง `changes` หากต้องการเส้นคู่ที่ปลายทั้งสองของทุกส่วน ให้กลับไปใช้ `clone` เอา `border-inline-style` ออกแล้วเพิ่ม `bx-double` ที่ span ถ้าเส้นคู่ที่ความหนา 4px ดูเหมือนเส้นเดียว ให้ลองใช้ `border-inline-width: 6px` เมื่อรวมระยะห่างด้านในแล้วแต่ละด้านจะใช้พื้นที่ 12px"
+    ],
+    "css": ".alert {\n  width: 18ch;\n  margin: 8px;\n  font: 18px/2 monospace;\n}\n.alert span {\n  border-inline-width: 4px;\n  border-inline-style: solid dotted;\n  border-inline-color: #19547e;\n  padding-inline: 6px;\n  -webkit-box-decoration-break: clone;\n  box-decoration-break: clone;\n}",
+    "html": "<p class=\"alert\"><span>Weekend service changes</span></p>",
+    "source": "https://drafts.csswg.org/css-break-3/#break-decoration"
+  }
+]

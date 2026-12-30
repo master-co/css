@@ -1,8 +1,8 @@
 import define from '@master/internal-site/utils/metadata'
 
 export default define({
-  title: { absolute: 'How do I keep rounded corners without clipping a shadow?' },
-  description: 'Separate the box that paints a shadow from the layer that crops its content, then check every clipping ancestor.',
+  title: { absolute: 'How CSS overflow controls clipping and scrolling' },
+  description: 'Compare visible, hidden, clip, auto and scroll. Keep a card image rounded without cutting off the shadow and check whether keyboard users can reach every control.',
   category: 'Stacking and clipping',
   order: 4,
   fileURL: import.meta.url

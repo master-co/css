@@ -1,0 +1,121 @@
+[
+  {
+    "id": "viewpoint-plane",
+    "en": [
+      "Separate viewpoint from distance",
+      "The panel is parallel to the screen and sits 48px closer to you than its parent. The viewing distance is 300px. The panel therefore appears about 1.19 times as wide, since `300 / (300 - 48)` is approximately 1.19. Its original 132px width becomes about 157px.",
+      "Changing the viewpoint determines where the extra 25px appears. Keep the distance and depth unchanged as you compare the panel with the two dashed lines. You can use the same technique to align the near edge of a projected shelf with the edge of a page."
+    ],
+    "tw": [
+      "分清視點位置和觀看距離",
+      "面板與螢幕平行，比父元素更靠近你 48px。觀看距離是 300px，因為 `300 / (300 - 48)` 約為 1.19，面板看起來會放大到原寬的 1.19 倍。原本的 132px 會變成約 157px。",
+      "視點位置決定多出的 25px 會落在哪一側。保持觀看距離和深度不變，對照面板與兩條虛線的位置。也可以用同樣的方法讓投影後的層架前緣對齊頁面邊界。"
+    ],
+    "cn": [
+      "区分视点位置与观察距离",
+      "面板平行于屏幕，比父元素离你近 48px。观察距离是 300px，因为 `300 / (300 - 48)` 约为 1.19，面板看起来会放大到原宽的 1.19 倍。原来的 132px 会变成约 157px。",
+      "视点位置决定多出的 25px 落在哪一侧。保持观察距离和深度不变，对比面板与两条虚线的位置。也可以用同样的方法让投影后搁板的前沿对齐页面边缘。"
+    ],
+    "ja": [
+      "視点の位置と距離を区別する",
+      "パネルは画面と平行で、親より 48px 手前にあります。視点までの距離は 300px です。`300 / (300 - 48)` は約 1.19 なので、見かけの幅は元の 132px から約 157px になります。",
+      "余分な 25px がどちらに出るかは視点の位置で決まります。距離と奥行きは変えずにパネルと二本の破線を見比べます。投影された棚板の手前の縁をページの端に揃えるときにも同じ方法を使えます。"
+    ],
+    "ko": [
+      "시점의 위치와 거리 구분하기",
+      "패널은 화면과 평행하고 부모보다 48px 더 가까이 있습니다. 시점까지의 거리는 300px입니다. `300 / (300 - 48)`은 약 1.19이므로 패널이 원래 너비의 약 1.19배로 보입니다. 132px이던 너비가 약 157px이 됩니다.",
+      "추가된 25px이 어느 쪽으로 나올지는 시점의 위치에 따라 달라집니다. 거리와 깊이는 그대로 두고 패널과 두 점선을 비교하세요. 투영된 선반 앞쪽을 페이지 가장자리에 맞출 때도 같은 방법을 쓸 수 있습니다."
+    ],
+    "th": [
+      "แยกตำแหน่งจุดมองออกจากระยะมอง",
+      "แผงขนานกับหน้าจอและอยู่ใกล้คุณกว่าองค์ประกอบแม่ 48px ระยะมองคือ 300px เมื่อคำนวณ `300 / (300 - 48)` จะได้ประมาณ 1.19 แผงจึงดูกว้างเป็น 1.19 เท่าของเดิม จาก 132px เป็นประมาณ 157px",
+      "ตำแหน่งจุดมองกำหนดว่า 25px ที่เพิ่มขึ้นจะไปอยู่ด้านไหน คงระยะมองและความลึกไว้ขณะเทียบแผงกับเส้นประสองเส้น ใช้วิธีเดียวกันนี้จัดขอบหน้าของชั้นวางในภาพฉายให้ตรงกับขอบหน้าเว็บได้"
+    ]
+  },
+  {
+    "id": "projection-direction",
+    "keys": [
+      "left center",
+      "right center",
+      "center",
+      "25% 0%"
+    ],
+    "en": [
+      "Predict the expansion",
+      "Look along the left edge. Its horizontal position stays fixed as the enlarged panel extends past the right guide.",
+      "Look along the right edge. The extra width projects to the left of the panel.",
+      "This initial position distributes the extra width evenly, roughly 12.5px per side.",
+      "Place the viewpoint a quarter of the way across the parent and at its top. More width projects to the right, and the extra height extends downward."
+    ],
+    "tw": [
+      "預測放大的方向",
+      "沿著左緣觀看。左緣的水平位置不變，面板放大後會超出右側參考線。",
+      "沿著右緣觀看。多出的寬度會往面板左側延伸。",
+      "這個初始位置會將多出的寬度平均分配，每側約 12.5px。",
+      "將視點放在父元素頂邊從左數四分之一處。右側分到較多寬度，增加的高度則向下延伸。"
+    ],
+    "cn": [
+      "预测放大的方向",
+      "沿着左边缘观察。左边缘的水平位置不变，面板放大后会超出右侧参考线。",
+      "沿着右边缘观察。多出的宽度会向面板左侧延伸。",
+      "这个初始位置会将多出的宽度平均分配，每侧约 12.5px。",
+      "把视点放在父元素顶边从左数四分之一处。右侧分到更多宽度，增加的高度向下延伸。"
+    ],
+    "ja": [
+      "広がる向きを予測する",
+      "左端から見ます。左端の横位置は固定され、拡大したパネルは右の目印を越えます。",
+      "右端から見ます。増えた幅はパネルの左側に出ます。",
+      "初期位置では幅の増加分が左右に約 12.5px ずつ分かれます。",
+      "親の上辺の左から 4 分の 1 の位置に視点を置きます。幅は右側に大きく広がり、高さは下に伸びます。"
+    ],
+    "ko": [
+      "확대 방향 예측하기",
+      "왼쪽 가장자리에서 봅니다. 왼쪽의 가로 위치는 그대로이고 확대된 패널은 오른쪽 안내선을 넘어갑니다.",
+      "오른쪽 가장자리에서 봅니다. 늘어난 너비가 패널의 왼쪽으로 뻗습니다.",
+      "초기 위치에서는 늘어난 너비가 양쪽에 약 12.5px씩 고르게 나뉩니다.",
+      "부모의 위쪽 변에서 왼쪽으로부터 4분의 1 지점에 시점을 둡니다. 너비가 오른쪽으로 더 많이 늘어나고 높이는 아래로 늘어납니다."
+    ],
+    "th": [
+      "คาดทิศทางที่ภาพจะขยาย",
+      "มองจากขอบซ้าย ตำแหน่งแนวนอนของขอบซ้ายคงเดิม ขณะที่แผงขยายเลยเส้นอ้างอิงทางขวา",
+      "มองจากขอบขวา ความกว้างที่เพิ่มขึ้นจะยื่นไปทางซ้ายของแผง",
+      "ตำแหน่งเริ่มต้นนี้แบ่งความกว้างที่เพิ่มขึ้นให้สองฝั่งเท่ากัน ฝั่งละประมาณ 12.5px",
+      "วางจุดมองบนขอบบนขององค์ประกอบแม่ห่างจากด้านซ้ายหนึ่งในสี่ ความกว้างจะเพิ่มไปทางขวามากกว่า ส่วนความสูงที่เพิ่มจะยื่นลงล่าง"
+    ]
+  },
+  {
+    "id": "depth-check",
+    "en": [
+      "Test with a second depth",
+      "Add a second panel at `translateZ(-48px)`. It sits behind the parent’s plane, so it shrinks toward the viewpoint as the first panel grows away from it. With a centered viewpoint the two panels should still share a center.",
+      "If one panel ignores the setting, inspect its transform list. A local `perspective()` function creates its own projection. Remove that function temporarily and compare both panels as direct children of the same parent."
+    ],
+    "tw": [
+      "用另一個深度測試",
+      "加上第二片面板，設定 `translateZ(-48px)`。它位在父元素平面後方，因此會朝視點縮小，第一片面板則會往外放大。視點置中時，兩片面板應該仍共用中心。",
+      "若其中一片面板沒反應，請檢查它的變形函式清單。局部的 `perspective()` 函式會建立自己的投影。暫時移除這個函式，讓兩片面板成為同一父元素的直接子元素再比較。"
+    ],
+    "cn": [
+      "用另一种深度测试",
+      "添加第二块面板，设置 `translateZ(-48px)`。它位于父元素平面后方，因此会朝视点缩小，第一块面板则向外放大。视点居中时，两块面板应该仍共用中心。",
+      "如果其中一块面板没有反应，请检查它的变换函数列表。局部的 `perspective()` 函数会创建自己的投影。暂时移除这个函数，让两块面板成为同一父元素的直接子元素再比较。"
+    ],
+    "ja": [
+      "別の奥行きで試す",
+      "同じ位置にもう一枚パネルを重ねて `translateZ(-48px)` を指定します。親の面より奥にあるので、手前のパネルが広がる一方で奥は視点に向かって縮みます。視点が中央なら両方の中心は揃ったままです。",
+      "片方に効かない場合は変形関数の一覧を確認します。要素自身の `perspective()` 関数には独自の投影があります。一度外して両方を同じ親の直接の子として比較します。"
+    ],
+    "ko": [
+      "다른 깊이에서 시험하기",
+      "같은 위치에 두 번째 패널을 겹치고 `translateZ(-48px)`을 지정합니다. 부모 평면 뒤에 있어 첫 번째 패널이 바깥으로 커지는 동안 두 번째는 시점을 향해 작아집니다. 시점이 가운데라면 두 패널의 중심은 계속 일치해야 합니다.",
+      "한 패널에 효과가 없으면 변환 함수 목록을 살펴봅니다. 요소 자체의 `perspective()` 함수는 별도의 투영을 만듭니다. 잠시 빼고 두 패널을 같은 부모의 직접적인 자식으로 두고 비교하세요."
+    ],
+    "th": [
+      "ทดสอบที่ความลึกอีกระดับ",
+      "ซ้อนแผงที่สองในตำแหน่งเดียวกันแล้วกำหนด `translateZ(-48px)` แผงนี้อยู่หลังระนาบขององค์ประกอบแม่จึงหดเข้าหาจุดมอง ขณะที่แผงแรกขยายออก หากจุดมองอยู่กลางกล่อง ทั้งสองแผงควรยังมีจุดกึ่งกลางตรงกัน",
+      "หากแผงหนึ่งไม่ตอบสนอง ให้ตรวจรายการฟังก์ชันแปลงรูป ฟังก์ชัน `perspective()` ในตัวแผงสร้างการฉายภาพของตัวเอง ลองเอาออกชั่วคราวแล้วเทียบทั้งสองแผงโดยให้เป็นลูกโดยตรงขององค์ประกอบแม่เดียวกัน"
+    ],
+    "css": ".scene {\n  display: grid;\n  width: 132px;\n  perspective: 300px;\n  perspective-origin: center;\n}\n.scene > span {\n  grid-area: 1 / 1;\n  height: 64px;\n  outline: 1px solid currentColor;\n  transform: translateZ(48px);\n}\n.scene > span + span {\n  outline-style: dashed;\n  transform: translateZ(-48px);\n}",
+    "html": "<div class=\"scene\" aria-hidden=\"true\">\n  <span></span>\n  <span></span>\n</div>"
+  }
+]

@@ -1,0 +1,226 @@
+[
+  {
+    "id": "reserved-slot",
+    "en": [
+      "Measure the missing item",
+      "A flex row with A, B and C has two 8px gaps. Hiding B leaves both gaps in place. The distance from the right edge of A to the left edge of C is still the width of B plus 16px. A long translation inside B can still cause the row to wrap when wrapping is enabled.",
+      "Remove B from layout instead and one 8px gap remains. In Master CSS the similar names matter. `invisible` preserves the slot, `visible` restores its visibility, and `hidden` sets `display: none`. Restoring visibility alone cannot bring back a box that no longer participates in layout."
+    ],
+    "tw": [
+      "量出消失項目占用的空間",
+      "排著 A、B、C 的彈性列有兩個 8px 的間隙。隱藏 B 後，兩個間隙都還在。從 A 右緣到 C 左緣的距離仍是 B 的寬度加上 16px。若允許換列，B 裡較長的譯文仍可能把 C 推到下一列。",
+      "若把 B 移出版面，就只剩一個 8px 的間隙。Master CSS 裡幾個相近的名稱要分清楚。`invisible` 保留位置，`visible` 恢復可見性，`hidden` 則設定 `display: none`。若盒子已不參與排版，只恢復可見性也不會讓它出現。"
+    ],
+    "cn": [
+      "量出消失项目占用的空间",
+      "排着 A、B、C 的弹性行有两个 8px 的间隙。隐藏 B 后，两个间隙都还在。从 A 右边缘到 C 左边缘的距离仍是 B 的宽度加上 16px。如果允许换行，B 里较长的译文仍可能把 C 挤到下一行。",
+      "如果把 B 移出布局，就只剩一个 8px 的间隙。Master CSS 中几个相似的名称要分清楚。`invisible` 保留位置，`visible` 恢复可见性，`hidden` 则设置 `display: none`。如果盒子已不参与布局，只恢复可见性也不会让它出现。"
+    ],
+    "ja": [
+      "消えた項目が占める場所を測る",
+      "A、B、C が並ぶフレックス行には 8px の間隔が二つあります。B を隠しても両方残ります。A の右端と C の左端の間は B の幅に 16px を加えたままです。折り返しを許可していると、B の翻訳が長ければ折り返しが起きることもあります。",
+      "B をレイアウトから外すと 8px の間隔が一つだけ残ります。Master CSS では似た名前の違いに注意します。`invisible` は場所を保ち、`visible` は表示を戻し、`hidden` は `display: none` を指定します。レイアウトに参加しなくなったボックスは可視性だけ戻しても現れません。"
+    ],
+    "ko": [
+      "사라진 항목이 차지하는 공간 재기",
+      "A, B, C가 놓인 플렉스 행에는 8px 간격이 두 곳 있습니다. B를 숨겨도 두 간격이 남습니다. A 오른쪽과 C 왼쪽 사이 거리는 여전히 B 너비에 16px을 더한 값입니다. 줄바꿈을 허용하면 B 안의 긴 번역 때문에 줄이 바뀔 수도 있습니다.",
+      "B를 레이아웃에서 빼면 8px 간격 하나만 남습니다. Master CSS에서는 비슷한 이름의 차이를 구분합니다. `invisible`은 자리를 유지하고 `visible`은 가시성을 복원하며 `hidden`은 `display: none`을 지정합니다. 레이아웃에서 빠진 상자는 가시성만 복원해도 나타나지 않습니다."
+    ],
+    "th": [
+      "วัดพื้นที่ของรายการที่หายไป",
+      "แถวเฟล็กซ์ที่มี A B และ C มีช่องห่าง 8px สองช่อง ซ่อน B แล้วยังเหลือทั้งสองช่อง ระยะจากขอบขวาของ A ถึงขอบซ้ายของ C ยังเท่ากับความกว้าง B บวก 16px ถ้าอนุญาตให้ขึ้นแถวใหม่ คำแปลยาวใน B ยังอาจทำให้ต้องขึ้นแถวใหม่ได้",
+      "ถ้าเอา B ออกจากเลย์เอาต์จะเหลือช่อง 8px เดียว ใน Master CSS ต้องแยกชื่อที่คล้ายกันให้ดี `invisible` เก็บพื้นที่ไว้ `visible` ทำให้กลับมามองเห็น และ `hidden` กำหนด `display: none` การคืนการมองเห็นอย่างเดียวทำให้กล่องที่ออกจากเลย์เอาต์แล้วกลับมาไม่ได้"
+    ],
+    "classes": "invisible visible hidden"
+  },
+  {
+    "id": "visibility-options",
+    "keys": [
+      "visible",
+      "hidden",
+      "collapse"
+    ],
+    "en": [
+      "Choose how the box participates",
+      "Paint the box normally. A descendant can set this explicitly to override a hidden ancestor’s inherited value.",
+      "Skip painting and interaction for the box while keeping its layout contribution. A hidden button no longer receives keyboard focus.",
+      "Use the special collapsing rules for the layout context where supported. An ordinary block keeps its space, while a table row can give up its height."
+    ],
+    "tw": [
+      "決定盒子如何參與排版",
+      "正常繪製盒子。後代可以明確指定這個值，覆寫從隱藏祖先繼承的設定。",
+      "略過這個盒子的繪製與互動，保留它在版面中的作用。隱藏的按鈕不再接收鍵盤焦點。",
+      "在支援的排版環境中使用專用的折疊規則。一般區塊保留空間，表格列則可以釋出高度。"
+    ],
+    "cn": [
+      "决定盒子如何参与布局",
+      "正常绘制盒子。后代可以明确指定这个值，覆盖从隐藏祖先继承的设置。",
+      "跳过这个盒子的绘制和交互，保留它在布局中的作用。隐藏的按钮不再接收键盘焦点。",
+      "在支持的布局环境中使用专门的折叠规则。普通块保留空间，表格行则可以释放高度。"
+    ],
+    "ja": [
+      "ボックスの扱いを選ぶ",
+      "通常どおり描画します。子孫で明示すれば、非表示の祖先から継承した値を上書きできます。",
+      "ボックスを描画せず操作対象から外し、レイアウトへの影響は残します。非表示のボタンにはキーボードフォーカスが移りません。",
+      "対応するレイアウトでは専用の折りたたみ規則を使います。通常のブロックは場所を保ち、表の行は高さを解放できます。"
+    ],
+    "ko": [
+      "상자 처리 방식 고르기",
+      "상자를 평소처럼 그립니다. 자손에 직접 지정하면 보이지 않는 조상에서 상속받은 값을 덮어씁니다.",
+      "상자를 그리지 않고 상호작용에서 제외하되 레이아웃에 미치는 영향은 남깁니다. 숨긴 버튼은 키보드 포커스를 받지 않습니다.",
+      "지원하는 레이아웃에서 해당 환경의 접기 규칙을 씁니다. 일반 블록은 자리를 유지하지만 표의 행은 높이를 내줄 수 있습니다."
+    ],
+    "th": [
+      "เลือกบทบาทของกล่อง",
+      "วาดกล่องตามปกติ องค์ประกอบลูกหลานกำหนดค่านี้โดยตรงเพื่อแทนค่าที่สืบทอดจากบรรพบุรุษที่ซ่อนได้",
+      "ไม่วาดและไม่รับการโต้ตอบที่กล่อง แต่คงผลต่อเลย์เอาต์ไว้ ปุ่มที่ซ่อนจะไม่รับโฟกัสแป้นพิมพ์",
+      "ใช้กฎการยุบเฉพาะของเลย์เอาต์ที่รองรับ บล็อกทั่วไปคงพื้นที่ไว้ ส่วนแถวตารางอาจคืนความสูงได้"
+    ],
+    "source": "https://www.w3.org/TR/css-display-3/#visibility"
+  },
+  {
+    "id": "steady-toolbar",
+    "en": [
+      "Hold a place for an occasional action",
+      "An editor shows a retry button only after a failed save. Reserve its width so the Save button stays under the pointer when a failure occurs. In this example the toolbar ends at the right edge. Toggle the `failed` class on the toolbar and compare the position of Save.",
+      "Test with a long translation of Retry and a narrow window. Here a wrapped line still reserves height even while the button is hidden. If that empty line crowds the editor, remove the button from layout at small widths and let the toolbar grow only when needed."
+    ],
+    "tw": [
+      "替偶爾出現的動作保留位置",
+      "編輯器只在儲存失敗後顯示重試按鈕。預留它的寬度，失敗時儲存按鈕就會留在指標下方。這裡的工具列靠右對齊。切換工具列的 `failed` 類別，比較 Save 的位置。",
+      "用較長的 Retry 譯文和窄視窗測試。這裡若按鈕換到下一列，即使隱藏仍會保留列高。若空白列擠壓編輯區，可在窄版將按鈕移出版面，等需要時才讓工具列增高。"
+    ],
+    "cn": [
+      "为偶尔出现的操作预留位置",
+      "编辑器只在保存失败后显示重试按钮。预留它的宽度，失败时保存按钮就会留在指针下方。这里的工具栏靠右对齐。切换工具栏的 `failed` 类名，比较 Save 的位置。",
+      "用较长的 Retry 译文和窄窗口测试。这里如果按钮换到下一行，即使隐藏仍会保留行高。如果空白行挤压编辑区，可以在窄版将按钮移出布局，需要时再让工具栏增高。"
+    ],
+    "ja": [
+      "時々現れる操作の場所を取っておく",
+      "エディターは保存に失敗したときだけ再試行ボタンを表示します。幅を確保しておけば失敗しても保存ボタンはポインターの下に残ります。このツールバーは右寄せです。ツールバーの `failed` クラスを切り替え、Save の位置を比べます。",
+      "Retry の長い翻訳と狭いウィンドウで試します。ここではボタンが折り返すと、非表示でも行の高さが残ります。空行で編集領域が狭くなるなら、狭い画面ではボタンをレイアウトから外し、必要なときだけツールバーを高くします。"
+    ],
+    "ko": [
+      "가끔 나타나는 동작의 자리 남겨 두기",
+      "편집기는 저장에 실패한 뒤에만 재시도 버튼을 표시합니다. 너비를 확보해 두면 실패해도 저장 버튼이 포인터 아래에 남습니다. 이 도구 모음은 오른쪽 정렬입니다. 도구 모음의 `failed` 클래스를 바꾸고 Save 위치를 비교합니다.",
+      "Retry를 길게 번역하고 창을 좁혀 시험합니다. 여기서는 버튼이 다음 줄로 가면 숨겨도 줄 높이가 남습니다. 빈 줄 때문에 편집 공간이 부족하면 좁은 화면에서는 버튼을 레이아웃에서 빼고 필요할 때만 도구 모음을 늘립니다."
+    ],
+    "th": [
+      "กันที่ให้คำสั่งที่ปรากฏเป็นบางครั้ง",
+      "โปรแกรมแก้ไขแสดงปุ่มลองใหม่เมื่อบันทึกล้มเหลวเท่านั้น กันความกว้างปุ่มไว้เพื่อให้ปุ่มบันทึกยังอยู่ใต้ตัวชี้เมื่อเกิดข้อผิดพลาด แถบเครื่องมือตัวอย่างจัดชิดขวา สลับคลาส `failed` บนแถบแล้วเทียบตำแหน่ง Save",
+      "ลองคำแปล Retry ที่ยาวขึ้นกับหน้าต่างแคบ ถ้าปุ่มขึ้นแถวใหม่ ความสูงแถวนั้นจะยังอยู่แม้ปุ่มถูกซ่อน หากแถวว่างเบียดพื้นที่แก้ไข ให้เอาปุ่มออกจากเลย์เอาต์เมื่อพื้นที่แคบและขยายแถบเมื่อจำเป็น"
+    ],
+    "css": ".actions {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: flex-end;\n  gap: 8px;\n}\n\n.actions .retry {\n  visibility: hidden;\n}\n\n.actions.failed .retry {\n  visibility: visible;\n}",
+    "html": "<div class=\"actions\">\n  <button type=\"button\" tabindex=\"0\">Save</button>\n  <button class=\"retry\" type=\"button\" tabindex=\"0\">Retry</button>\n</div>"
+  },
+  {
+    "id": "visible-descendant",
+    "en": [
+      "Trace a child that stays on screen",
+      "The value inherits, but a child with its own declaration can become visible. In this sample only the status survives. The hidden prefix still contributes its width. Remove the rule on the status and it inherits the parent’s hidden state too.",
+      "Inspect each descendant if a menu appears to leave a floating button behind. A visible child may also receive focus. A class that explicitly restores visibility on every button can accidentally reopen part of a closed menu.",
+      "Keep a control and the instructions that explain it together. Restoring a single control inside a hidden group can leave it without the surrounding information that makes it usable. Move any permanently visible status outside that group instead."
+    ],
+    "tw": [
+      "追查仍留在畫面上的子元素",
+      "這個值會繼承，但有自己宣告的子元素仍能顯示。這個範例只剩狀態文字可見，前面隱藏的文字仍占寬度。移除狀態文字上的規則，它也會繼承父元素的隱藏狀態。",
+      "如果關閉選單後還留下一個浮動按鈕，逐一檢查後代。可見的子元素也可能取得焦點。若有類別明確恢復所有按鈕的可見性，就可能意外讓已關閉的選單局部重現。",
+      "將控制項與操作說明放在一起。只在隱藏群組中恢復單一控制項，可能讓使用者看不到理解操作所需的資訊。要一直顯示的狀態應移到群組外。"
+    ],
+    "cn": [
+      "追查仍留在屏幕上的子元素",
+      "这个值会继承，但有自己声明的子元素仍能显示。这个例子只剩状态文字可见，前面隐藏的文字仍占宽度。移除状态文字上的规则，它也会继承父元素的隐藏状态。",
+      "如果关闭菜单后还留下一个浮动按钮，逐一检查后代。可见的子元素也可能获得焦点。如果有类名明确恢复所有按钮的可见性，就可能意外让已关闭的菜单局部重现。",
+      "将控件与操作说明放在一起。只在隐藏组中恢复单个控件，可能让用户看不到理解操作所需的信息。要一直显示的状态应该移到组外。"
+    ],
+    "ja": [
+      "消えずに残る子をたどる",
+      "値は継承されますが、子に独自の宣言があれば表示できます。この例では状態の文字だけが見えます。隠れている前半のテキストも幅を使います。状態の規則を外すと親の非表示状態を継承します。",
+      "メニューを閉じても浮いたボタンが残る場合は子孫を順に調べます。見えている子にはフォーカスが移る場合もあります。すべてのボタンで表示を明示的に戻すクラスが、閉じたメニューの一部を意図せず再表示することがあります。",
+      "操作部品と使い方の説明は一緒に保ちます。非表示のグループ内で操作部品だけを戻すと、操作に必要な周囲の情報が失われることがあります。常に表示する状態はグループの外に移します。"
+    ],
+    "ko": [
+      "화면에 남은 자식 추적하기",
+      "값은 상속되지만 자체 선언이 있는 자식은 보일 수 있습니다. 이 예제에서는 상태만 보입니다. 숨긴 앞부분은 여전히 너비를 차지합니다. 상태의 규칙을 빼면 부모의 숨김 상태를 상속합니다.",
+      "메뉴를 닫았는데 떠 있는 버튼 하나가 남으면 자손을 하나씩 확인합니다. 보이는 자식은 포커스도 받을 수 있습니다. 모든 버튼의 가시성을 명시적으로 복원하는 클래스가 닫힌 메뉴 일부를 의도치 않게 다시 표시할 수 있습니다.",
+      "컨트롤과 사용법 설명을 함께 둡니다. 숨긴 그룹 안의 컨트롤 하나만 복원하면 사용에 필요한 주변 정보가 사라질 수 있습니다. 항상 보여야 하는 상태는 그룹 밖에 둡니다."
+    ],
+    "th": [
+      "ตามหาองค์ประกอบลูกที่ยังอยู่บนจอ",
+      "ค่านี้สืบทอดได้ แต่ลูกที่มีการประกาศของตัวเองอาจกลับมามองเห็น ในตัวอย่างนี้เห็นเฉพาะข้อความสถานะ ส่วนหน้าที่ซ่อนยังใช้ความกว้าง ลบกฎบนสถานะแล้วจะสืบทอดสถานะซ่อนของแม่ด้วย",
+      "หากปิดเมนูแล้วยังเหลือปุ่มลอย ให้ตรวจองค์ประกอบลูกหลานทีละตัว ลูกที่มองเห็นอาจรับโฟกัสได้ด้วย คลาสที่คืนการมองเห็นโดยตรงให้ทุกปุ่มอาจเปิดบางส่วนของเมนูที่ปิดไปแล้วโดยไม่ตั้งใจ",
+      "เก็บตัวควบคุมไว้กับคำอธิบายวิธีใช้ การแสดงเพียงตัวควบคุมหนึ่งตัวในกลุ่มที่ซ่อนอาจทำให้ขาดข้อมูลรอบข้างที่จำเป็น ย้ายสถานะที่ต้องแสดงเสมอออกไปนอกกลุ่ม"
+    ],
+    "css": ".draft {\n  visibility: hidden;\n}\n\n.draft strong {\n  visibility: visible;\n}",
+    "html": "<p class=\"draft\">Editor 4 <strong>Saved</strong></p>"
+  },
+  {
+    "id": "collapsed-row",
+    "en": [
+      "Test table rows separately",
+      "In a timetable, a collapsed row can release its height while its cells still contribute to column sizing. The long station name is a useful test. Compare the start of the time column when you set the middle row to `collapse` and when you remove it with `display: none`. The latter can narrow the first column.",
+      "Try this first with a simple table. Cells spanning several rows and nested tables can produce different results across browsers. Flex layout has separate collapsing rules with uneven support. If a flex row must close a specific gap reliably, remove that item from layout explicitly."
+    ],
+    "tw": [
+      "表格列要另外測試",
+      "在時刻表中，折疊的列可以釋出高度，儲存格仍能參與欄寬計算。較長的站名很適合拿來測試。先把中間那列設為 `collapse`，再用 `display: none` 將它移出版面，比較時間欄從哪裡開始。後者可能讓第一欄變窄。",
+      "先用簡單表格測試。跨列儲存格與巢狀表格在不同瀏覽器可能產生不同結果。彈性排版另有折疊規則，支援程度也不一致。若彈性列必須穩定消除某個間隙，請明確將該項目移出版面。"
+    ],
+    "cn": [
+      "表格行要单独测试",
+      "在时刻表中，折叠的行可以释放高度，单元格仍能参与列宽计算。较长的站名很适合用来测试。先把中间一行设为 `collapse`，再用 `display: none` 将它移出布局，比较时间列从哪里开始。后者可能让第一列变窄。",
+      "先用简单表格测试。跨行单元格与嵌套表格在不同浏览器中可能产生不同结果。弹性布局另有折叠规则，支持程度也不一致。如果弹性行必须稳定消除某个间隙，请明确将该项目移出布局。"
+    ],
+    "ja": [
+      "表の行は別に試す",
+      "時刻表では折りたたんだ行が高さを解放しても、セルが列幅の計算に加わることがあります。長い駅名で試します。中央の行を `collapse` にした場合と `display: none` で外した場合で、時刻列の開始位置を比べます。後者では最初の列が狭くなることがあります。",
+      "まず単純な表で試します。複数の行にまたがるセルや入れ子の表ではブラウザーによって結果が異なることがあります。フレックスには別の折りたたみ規則があり、対応状況に差があります。フレックス行で確実に特定の隙間を詰めるには、その項目を明示的にレイアウトから外します。"
+    ],
+    "ko": [
+      "표의 행은 따로 시험하기",
+      "시간표에서 접힌 행은 높이를 내주면서도 셀이 열 너비 계산에 참여할 수 있습니다. 긴 역 이름으로 시험해 봅니다. 가운데 행을 `collapse`로 둘 때와 `display: none`으로 뺄 때 시간 열의 시작 위치를 비교합니다. 후자에서는 첫 열이 좁아질 수 있습니다.",
+      "먼저 단순한 표로 시험합니다. 여러 행에 걸친 셀이나 중첩된 표는 브라우저마다 결과가 다를 수 있습니다. 플렉스에는 별도 접기 규칙이 있고 지원이 고르지 않습니다. 플렉스 행에서 특정 간격을 확실히 없애려면 해당 항목을 명시적으로 레이아웃에서 뺍니다."
+    ],
+    "th": [
+      "ทดสอบแถวตารางแยกกัน",
+      "ในตารางเวลา แถวที่ยุบอาจคืนความสูงแต่เซลล์ยังมีส่วนกำหนดความกว้างคอลัมน์ ลองใช้ชื่อสถานียาว เทียบตำแหน่งเริ่มของคอลัมน์เวลาเมื่อกำหนดแถวกลางเป็น `collapse` กับเมื่อเอาออกด้วย `display: none` วิธีหลังอาจทำให้คอลัมน์แรกแคบลง",
+      "เริ่มทดสอบด้วยตารางง่าย ๆ เซลล์ที่คร่อมหลายแถวและตารางซ้อนอาจให้ผลต่างกันในแต่ละเบราว์เซอร์ เฟล็กซ์มีกฎการยุบแยกและรองรับไม่เท่ากัน หากต้องปิดช่องว่างเฉพาะในแถวเฟล็กซ์ให้แน่นอน ให้เอารายการนั้นออกจากเลย์เอาต์โดยตรง"
+    ],
+    "css": ".stops .closed {\n  visibility: collapse;\n}",
+    "html": "<table class=\"stops\">\n  <tr><th>Stop</th><th>Time</th></tr>\n  <tr><td>Park</td><td>10:10</td></tr>\n  <tr class=\"closed\">\n    <td>University Gardens</td><td>10:15</td>\n  </tr>\n  <tr><td>Lake</td><td>10:20</td></tr>\n</table>",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/visibility"
+  },
+  {
+    "id": "hidden-dimensions",
+    "en": [
+      "Check more than the paint",
+      "A hidden element can still make a container wider than the viewport. Toggle its display in developer tools while watching the container’s scroll width. If the scrollbar disappears, the element’s geometry still matters. Reducing opacity would preserve that geometry too.",
+      "When hiding a focused action, move focus to a logical visible destination before the change. For a closed panel this is often its opener. Step forward and backward with the keyboard to confirm that nothing inside the panel remains reachable."
+    ],
+    "tw": [
+      "除了繪製效果，也要檢查尺寸",
+      "隱藏的元素仍可能讓容器寬於檢視區。在開發者工具切換它的顯示方式，觀察容器的可捲動寬度。若捲軸消失，表示元素的幾何尺寸仍有影響。降低不透明度也會保留這些尺寸。",
+      "要隱藏已取得焦點的動作時，先把焦點移到合理且可見的位置。若要收合面板，通常可以回到開啟面板的控制項。用鍵盤前後移動，確認面板內沒有任何項目還能取得焦點。"
+    ],
+    "cn": [
+      "除了绘制效果，也要检查尺寸",
+      "隐藏的元素仍可能让容器宽于视口。在开发者工具中切换它的显示方式，观察容器的可滚动宽度。如果滚动条消失，说明元素的几何尺寸仍有影响。降低不透明度也会保留这些尺寸。",
+      "要隐藏已获得焦点的操作时，先把焦点移到合理且可见的位置。如果要收起面板，通常可以回到打开面板的控件。用键盘前后移动，确认面板内没有任何项目还能获得焦点。"
+    ],
+    "ja": [
+      "描画以外の影響も確認する",
+      "非表示の要素でコンテナーがビューポートより広くなることがあります。開発者ツールで要素の表示方法を切り替え、コンテナーのスクロール幅を観察します。スクロールバーが消えたなら要素の寸法がまだ影響しています。不透明度を下げてもその寸法は残ります。",
+      "フォーカス中の操作部品を隠すなら、変更前に適切な見える場所へフォーカスを移します。パネルを閉じるなら通常は開くための部品です。キーボードで前後に移動し、パネル内に移動できる項目が残っていないか確認します。"
+    ],
+    "ko": [
+      "그리기 외의 영향도 확인하기",
+      "숨긴 요소가 컨테이너를 뷰포트보다 넓게 만들 수 있습니다. 개발자 도구에서 표시 방식을 바꾸면서 컨테이너의 스크롤 너비를 관찰합니다. 스크롤 막대가 사라진다면 요소 크기가 여전히 영향을 주는 것입니다. 불투명도를 낮춰도 그 크기는 유지됩니다.",
+      "포커스가 있는 컨트롤을 숨기려면 먼저 화면에 보이는 적절한 위치로 포커스를 옮깁니다. 패널을 닫을 때는 대개 패널을 연 컨트롤입니다. 키보드로 앞뒤로 이동해 패널 안에 닿을 수 있는 항목이 없는지 확인합니다."
+    ],
+    "th": [
+      "ตรวจมากกว่าสิ่งที่วาด",
+      "องค์ประกอบที่ซ่อนยังอาจทำให้กล่องครอบกว้างกว่าวิวพอร์ต ลองสลับวิธีแสดงในเครื่องมือนักพัฒนาพร้อมดูความกว้างส่วนที่เลื่อนได้ หากแถบเลื่อนหายไปแสดงว่าขนาดขององค์ประกอบยังมีผล การลดความทึบก็คงขนาดนี้ไว้เช่นกัน",
+      "ก่อนซ่อนตัวควบคุมที่มีโฟกัส ให้ย้ายโฟกัสไปจุดที่มองเห็นและสมเหตุผลก่อน เมื่อปิดแผงมักเป็นตัวที่เปิดแผงนั้น ลองเคลื่อนไปข้างหน้าและย้อนหลังด้วยแป้นพิมพ์เพื่อยืนยันว่าไม่มีรายการในแผงที่ยังเข้าถึงได้"
+    ]
+  }
+]

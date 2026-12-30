@@ -57,7 +57,7 @@
     "after": "2px navy",
     "classes": "(-webkit-text-stroke:2px_navy)",
     "html": "<strong class=\"sample\">WAVE</strong>",
-    "css": "strong { display:inline-block; font:900 48px sans-serif; color:#7adbf0; background:#eaf6ff; padding:6px; }",
+    "css": "strong { display:inline-block; font:900 48px sans-serif; color:#007794; background:#eaf6ff; padding:6px; }",
     "related": [
       "-webkit-text-fill-color",
       "-webkit-text-stroke-width"
@@ -299,32 +299,32 @@
       "color"
     ],
     "en": [
-      "A text shadow follows the contours of letters, including spaces inside them. The surrounding box keeps its original dimensions.",
+      "A text shadow follows the contours of letters and their decorations. The surrounding box keeps its original dimensions.",
       "Add a crisp coral copy 3px right and 4px down. The frame still has a single border with no shadow.",
       "Blur increases the painted area without reserving space. Check clipping when the text sits near a container edge."
     ],
     "tw": [
-      "文字陰影沿著字形輪廓繪製，也會出現在字母內側。外框尺寸不變。",
+      "文字陰影會沿著字母與裝飾線的輪廓繪製，外圍盒子的尺寸維持不變。",
       "加上向右 3px、向下 4px 的清晰珊瑚色陰影。框線仍只有一條，沒有陰影。",
       "模糊會增加繪製範圍，卻不會預留空間。靠近容器邊界時要檢查裁切。"
     ],
     "ja": [
-      "文字の影は内側も含めた字形の輪郭に沿い、外枠の寸法は変わりません。",
+      "文字と装飾線の輪郭に沿って影を描きます。周囲のボックスの寸法は変わりません。",
       "右に 3px、下に 4px の鮮明なサンゴ色の影を付けます。枠線には影が付きません。",
       "ぼかしは描画範囲だけを広げます。端の近くでは影が切れないか確認します。"
     ],
     "cn": [
-      "文字阴影沿字形轮廓绘制，包括字母内侧，外框尺寸保持不变。",
+      "文字阴影会沿着字母和装饰线的轮廓绘制，外围盒子的尺寸保持不变。",
       "添加向右 3px、向下 4px 的清晰珊瑚色阴影。外框依然只有一条边线，没有阴影。",
       "模糊会扩大绘制范围，却不会预留空间。靠近容器边缘时请检查裁剪。"
     ],
     "ko": [
-      "텍스트 그림자는 안쪽을 포함한 글자 윤곽을 따릅니다. 바깥 상자의 크기는 유지됩니다.",
+      "텍스트 그림자는 글자와 장식선의 윤곽을 따릅니다. 주변 상자의 크기는 그대로입니다.",
       "오른쪽 3px, 아래쪽 4px에 선명한 산호색 그림자를 넣습니다. 테두리에는 그림자가 생기지 않습니다.",
       "흐림 효과는 그리는 범위만 넓힙니다. 가장자리에서 그림자가 잘리지 않는지 확인합니다."
     ],
     "th": [
-      "เงาข้อความตามเส้นรอบตัวอักษรรวมถึงขอบด้านใน ขนาดกล่องยังเท่าเดิม",
+      "เงาข้อความวาดตามรูปตัวอักษรและเส้นตกแต่ง กล่องรอบนอกยังมีขนาดเท่าเดิม",
       "เพิ่มเงาสีปะการังขอบคมไปทางขวา 3px และลง 4px กรอบยังมีเส้นเดียวที่ไม่มีเงา",
       "การเบลอขยายพื้นที่วาดโดยไม่จองพื้นที่ ตรวจดูการตัดเงาเมื่อข้อความอยู่ใกล้ขอบ"
     ]

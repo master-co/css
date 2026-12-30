@@ -1,0 +1,115 @@
+[
+  {
+    "id": "read-the-pair",
+    "keys": [
+      "0",
+      "20px",
+      "8px 16px",
+      "auto"
+    ],
+    "en": [
+      "Read the pair from right to left",
+      "Vertical lines progress from right to left here. With both offsets zero, the label stretches across all `200px` of the frame.",
+      "The `iy(20)` class leaves identical strips on the right and left. The width becomes `160px`. The physical top offset stays at `24px`.",
+      "Measure the right strip first. It is `8px` wide. The left strip is `16px` wide, leaving `176px` for the label.",
+      "Let the label follow its contents across the block axis. With one vertical line it needs only `32px` of width here. Its static position puts it on the right."
+    ],
+    "tw": [
+      "由右往左讀取兩個值",
+      "這裡的直排文字行由右往左排列。兩端偏移量都為零時，標籤會在外框中拉伸至完整的 `200px` 寬度。",
+      "類別 `iy(20)` 在左右兩側留下等寬的色帶。寬度變成 `160px`，實體上方偏移量維持 `24px`。",
+      "先量右側，寬 `8px`。左側寬 `16px`，標籤剩下 `176px` 可用。",
+      "讓標籤在區塊軸上的尺寸跟著內容變化。這裡只有一行直排文字，寬度只需 `32px`。靜態位置讓它靠在右邊。"
+    ],
+    "cn": [
+      "从右向左读取两个值",
+      "这里的竖排文本行从右向左排列。两端偏移量都为零时，标签会在外框中拉伸到完整的 `200px` 宽度。",
+      "类名 `iy(20)` 在左右两侧留下等宽的色带。宽度变为 `160px`，物理上方偏移量保持在 `24px`。",
+      "先量右侧，宽 `8px`。左侧宽 `16px`，标签剩下 `176px` 可用。",
+      "让标签在块轴上的尺寸跟着内容变化。这里只有一行竖排文字，宽度只需 `32px`。静态位置让它靠在右边。"
+    ],
+    "ja": [
+      "右から左へ 2 値を読む",
+      "ここでは縦の行が右から左に進みます。両端のオフセットがゼロなら、ラベルは枠の全幅 `200px` に広がります。",
+      "`iy(20)` で左右に同じ幅の帯が残ります。幅は `160px` になりますが、物理的な上のオフセットは `24px` のままです。",
+      "先に右の帯を測ると幅は `8px` です。左は `16px` で、ラベルに `176px` 残ります。",
+      "ブロック軸の寸法を内容に合わせます。縦書き 1 行のこの例では幅 `32px` で足ります。静的位置により右側に置かれます。"
+    ],
+    "ko": [
+      "오른쪽부터 두 값 읽기",
+      "여기서는 세로로 쓴 줄이 오른쪽에서 왼쪽으로 진행합니다. 두 오프셋이 모두 0이면 레이블이 틀 전체 너비 `200px`을 채웁니다.",
+      "`iy(20)` 클래스는 양옆에 같은 폭의 띠를 남깁니다. 너비는 `160px`이 되고 물리적인 위쪽 오프셋은 `24px`을 유지합니다.",
+      "오른쪽 띠부터 재면 너비가 `8px`입니다. 왼쪽은 `16px`이고 레이블에는 `176px`이 남습니다.",
+      "블록 축 크기를 내용에 맞춥니다. 여기서는 세로쓰기 한 줄이라 너비 `32px`이면 충분합니다. 정적 위치에 따라 오른쪽에 놓입니다."
+    ],
+    "th": [
+      "อ่านสองค่าจากขวาไปซ้าย",
+      "ที่นี่บรรทัดแนวตั้งเรียงจากขวาไปซ้าย เมื่อระยะเยื้องทั้งสองด้านเป็นศูนย์ ป้ายจะยืดเต็มความกว้างกรอบ `200px`",
+      "คลาส `iy(20)` เว้นแถบกว้างเท่ากันทางขวาและซ้าย ความกว้างป้ายเป็น `160px` ระยะจากขอบบนทางกายภาพยังเป็น `24px`",
+      "วัดแถบขวาก่อน จะกว้าง `8px` ส่วนด้านซ้ายกว้าง `16px` เหลือที่ให้ป้าย `176px`",
+      "ให้ขนาดตามแกนบล็อกเปลี่ยนตามเนื้อหา ในตัวอย่างมีบรรทัดแนวตั้งเพียงบรรทัดเดียว จึงต้องการความกว้างแค่ `32px` ตำแหน่งตามการไหลปกติทำให้ป้ายอยู่ทางขวา"
+    ]
+  },
+  {
+    "id": "a-turning-guide",
+    "en": [
+      "Draw a guide parallel to the block axis",
+      "A margin guide in a writing editor can run beside a horizontal paragraph or above a vertical passage. Set the guide’s thickness with `inline-size` and its position with `inset-inline-start`. Leave `block-size` automatic so the two block offsets determine its length.",
+      "Inside a frame `200px` wide and `120px` tall, `inset-block: 10%` takes `12px` from each end in horizontal writing. The guide is `96px` long. Change only the frame’s writing mode to `vertical-rl`. Each end now takes `20px` and the guide becomes `160px` long."
+    ],
+    "tw": [
+      "畫出平行於區塊軸的輔助線",
+      "文字編輯器的邊界輔助線可以沿著橫排段落旁邊延伸，或畫在直排段落上方。用 `inline-size` 設定線條粗細，搭配 `inset-inline-start` 設定位置。讓 `block-size` 維持自動，長度就能由區塊兩端的偏移量決定。",
+      "在寬 `200px`、高 `120px` 的外框中，橫排的 `inset-block: 10%` 會在兩端各留 `12px`，線長 `96px`。只將外框書寫模式改為 `vertical-rl`。這時兩端各留 `20px`，線長增至 `160px`。"
+    ],
+    "cn": [
+      "画出平行于块轴的辅助线",
+      "文本编辑器的边界辅助线可以沿着横排段落旁边延伸，也可以画在竖排段落上方。用 `inline-size` 设置线条粗细，搭配 `inset-inline-start` 设置位置。让 `block-size` 保持自动，长度就能由块轴两端的偏移量决定。",
+      "在宽 `200px`、高 `120px` 的外框中，横排的 `inset-block: 10%` 会在两端各留 `12px`，线长 `96px`。只将外框书写模式改为 `vertical-rl`。这时两端各留 `20px`，线长增至 `160px`。"
+    ],
+    "ja": [
+      "ブロック軸に平行なガイドを引く",
+      "エディターの余白のガイドは横書きなら段落の脇、縦書きなら段落の上に引けます。線の太さを `inline-size`、位置を `inset-inline-start` で指定します。`block-size` は自動にして、ブロック方向の両端のオフセットで長さを決めます。",
+      "幅 `200px`、高さ `120px` の枠で、横書きなら `inset-block: 10%` は両端を `12px` ずつ空け、線は `96px` になります。枠の書字方向だけを `vertical-rl` にします。両端が `20px` ずつ空き、線は `160px` になります。"
+    ],
+    "ko": [
+      "블록 축과 평행한 안내선 그리기",
+      "편집기의 여백 안내선은 가로쓰기 문단 옆이나 세로쓰기 문단 위로 지날 수 있습니다. 두께는 `inline-size`로, 위치는 `inset-inline-start`로 지정합니다. `block-size`는 자동으로 두어 블록 양 끝 오프셋이 길이를 정하게 합니다.",
+      "너비 `200px`, 높이 `120px`인 틀에서 가로쓰기에 `inset-block: 10%`를 주면 양 끝에 `12px`씩 남아 선 길이가 `96px`이 됩니다. 틀의 쓰기 모드만 `vertical-rl`로 바꿉니다. 이제 양 끝에 `20px`씩 남아 선 길이가 `160px`이 됩니다."
+    ],
+    "th": [
+      "วาดเส้นนำขนานกับแกนบล็อก",
+      "เส้นนำระยะขอบในโปรแกรมแก้ไขข้อความอาจอยู่ข้างย่อหน้าแนวนอนหรือเหนือข้อความแนวตั้ง ใช้ `inline-size` กำหนดความหนาและ `inset-inline-start` กำหนดตำแหน่ง ปล่อย `block-size` เป็นอัตโนมัติเพื่อให้ระยะเยื้องทั้งสองปลายตามแกนบล็อกกำหนดความยาว",
+      "ในกรอบกว้าง `200px` สูง `120px` เมื่อเขียนแนวนอน `inset-block: 10%` จะเว้นปลายละ `12px` เส้นจึงยาว `96px` เปลี่ยนเฉพาะโหมดการเขียนของกรอบเป็น `vertical-rl` ตอนนี้เว้นปลายละ `20px` เส้นจึงยาว `160px`"
+    ],
+    "css": ".editor {\n  position: relative;\n  width: 200px;\n  height: 120px;\n}\n.editor::before {\n  content: \"\";\n  position: absolute;\n  inline-size: 2px;\n  inset-inline-start: 12px;\n  inset-block: 10%;\n  background: currentColor;\n  pointer-events: none;\n}"
+  },
+  {
+    "id": "physical-collision",
+    "en": [
+      "Remove competing physical offsets",
+      "Before rotating the preview, clear its explicit `top` and `height`. In vertical writing those two properties size and position A along the inline axis. In horizontal writing they affect the block axis, where the new offsets also apply. A winning `top` declaration can replace the start offset and a fixed height can prevent stretching. Expand the shorthand in the inspector to see which physical edges it controls."
+    ],
+    "tw": [
+      "移除互相衝突的實體偏移量",
+      "切換預覽的書寫模式前，請先清除原本的 `top` 與 `height`。直排時這兩個屬性沿行內軸定位 A 並指定尺寸，橫排時卻會影響區塊軸，與新的偏移量作用在同一條軸。優先順序較高的 `top` 宣告可能覆寫起點偏移量，固定高度也可能阻止拉伸。在檢查器中展開簡寫，查看它控制哪些實體邊。"
+    ],
+    "cn": [
+      "移除相互冲突的物理偏移量",
+      "切换预览的书写模式前，请先清除原来的 `top` 与 `height`。竖排时这两个属性沿行内轴定位 A 并指定尺寸，横排时却会影响块轴，与新的偏移量作用在同一条轴。优先级更高的 `top` 声明可能覆盖起点偏移量，固定高度也可能阻止拉伸。在检查器中展开简写，查看它控制哪些物理边。"
+    ],
+    "ja": [
+      "競合する物理方向の指定を外す",
+      "プレビューの書字方向を変える前に、元の `top` と `height` を外します。縦書きではどちらもインライン軸で A の位置と寸法を決めます。横書きでは新しいオフセットと同じブロック軸に効きます。優先順位が高い `top` の指定が開始位置を上書きしたり、固定した高さが伸長を妨げたりします。開発者ツールで一括指定を展開して対応する物理的な辺を確認します。"
+    ],
+    "ko": [
+      "겹치는 물리 방향 지정 없애기",
+      "미리보기의 쓰기 모드를 바꾸기 전에 기존 `top`과 `height`를 지웁니다. 세로쓰기에서는 이 속성들이 인라인 축에서 A의 위치와 크기를 정합니다. 가로쓰기에서는 새 오프셋과 같은 블록 축에 영향을 줍니다. `top`의 우선순위가 높으면 시작 오프셋을 덮어쓸 수 있고 고정 높이는 늘어나는 것을 막을 수 있습니다. 검사기에서 단축 속성을 펼쳐 어느 물리적 변에 적용되는지 확인합니다."
+    ],
+    "th": [
+      "นำระยะทางกายภาพที่ขัดกันออก",
+      "ก่อนเปลี่ยนโหมดการเขียนของตัวอย่าง ให้ล้าง `top` และ `height` ที่เคยกำหนดไว้ ในแนวตั้งทั้งสองค่านี้ควบคุมตำแหน่งและขนาดของ A ตามแกนอินไลน์ แต่ในแนวนอนจะมีผลกับแกนบล็อกเช่นเดียวกับระยะเยื้องใหม่ ค่า `top` ที่มีลำดับความสำคัญสูงกว่าอาจทับระยะเริ่มต้น และความสูงคงที่อาจขัดขวางการยืด ขยายรูปย่อในเครื่องมือนักพัฒนาเพื่อตรวจว่าควบคุมด้านทางกายภาพใดบ้าง"
+    ],
+    "source": "https://www.w3.org/TR/css-logical-1/#inset-properties"
+  }
+]

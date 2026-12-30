@@ -1,0 +1,362 @@
+[
+  {
+    "id": "three-inputs",
+    "keys": [
+      "var(--ink, teal)",
+      "--ink: ;",
+      "--ink: 12px"
+    ],
+    "en": [
+      "Separate missing, empty and unsuitable values",
+      "An unregistered custom property starts with the guaranteed-invalid value. If no ancestor or local declaration supplies `--ink`, the browser substitutes `teal` into `color`. A cycle can return a custom property to this state too.",
+      "A declaration such as `--ink: ;` can supply just whitespace. Substitution leaves a color with no usable tokens. The fallback is skipped because an empty value and the guaranteed-invalid value are different. The color then follows its normal inheritance behavior.",
+      "An unregistered variable can hold a perfectly valid length. Put `12px` into `color` and the result is invalid. Put the same variable into `padding` and the length is accepted. The consuming property decides what fits."
+    ],
+    "tw": [
+      "分清楚缺值、空值與型別不合",
+      "未註冊的自訂屬性一開始處於「保證無效」的狀態。若本身與祖先都沒有提供 `--ink`，瀏覽器就把 `teal` 代入 `color`。循環引用也可能讓變數回到這個狀態。",
+      "像 `--ink: ;` 這樣的宣告可以只提供空白。代入後沒有能構成顏色的內容。空值和保證無效的值是兩回事，因此不會用到備援值，顏色會依照一般的繼承規則處理。",
+      "未註冊的變數可以存放完全合法的長度。把 `12px` 放進 `color` 會失效，放進 `padding` 就能使用。能不能用，取決於接收這個值的屬性。"
+    ],
+    "cn": [
+      "区分缺值、空值与类型不合",
+      "未注册的自定义属性一开始处于“保证无效”的状态。如果自身和祖先都没有提供 `--ink`，浏览器就把 `teal` 代入 `color`。循环引用也可能让变量回到该状态。",
+      "像 `--ink: ;` 这样的声明可以只提供空白。代入后没有能构成颜色的内容。空值和保证无效的值不同，因此不会用到回退值。颜色会按正常的继承规则处理。",
+      "未注册的变量可以存放完全合法的长度。把 `12px` 放进 `color` 会失效，放进 `padding` 就能使用。能否接受它，取决于接收值的属性。"
+    ],
+    "ja": [
+      "未定義、空、型の不一致を分ける",
+      "未登録のカスタムプロパティの初期値は無効であることが保証された値です。自身にも祖先にも `--ink` がなければ `color` に `teal` が代入されます。循環参照でもこの状態に戻ることがあります。",
+      "`--ink: ;` のような宣言では空白だけを渡せます。代入後に色として使えるトークンは残りません。空の値と無効が保証された値は異なるのでフォールバック値は使われず、色は通常の継承に従います。",
+      "未登録の変数には正しい長さを格納できます。`12px` を `color` に代入すると無効ですが、同じ変数を `padding` に渡すと有効です。使えるかどうかは受け取るプロパティが決めます。"
+    ],
+    "ko": [
+      "누락된 값과 빈 값, 맞지 않는 값 구분하기",
+      "등록하지 않은 사용자 지정 속성은 무효임이 보장된 값으로 시작합니다. 자신이나 조상에 `--ink`가 없으면 브라우저가 `color`에 `teal`을 넣습니다. 순환 참조도 이런 상태를 만들 수 있습니다.",
+      "`--ink: ;` 같은 선언은 공백만 제공할 수 있습니다. 치환 뒤에 색으로 쓸 토큰이 남지 않습니다. 빈 값과 무효임이 보장된 값은 다르므로 폴백 값을 건너뛰고 색은 일반적인 상속 규칙을 따릅니다.",
+      "등록하지 않은 변수에는 올바른 길이를 넣을 수 있습니다. `12px`을 `color`에 넣으면 무효지만 같은 변수를 `padding`에 쓰면 유효합니다. 쓸 수 있는지 여부는 값을 받는 속성이 정합니다."
+    ],
+    "th": [
+      "แยกกรณีไม่มีค่า ค่าว่าง และค่าผิดชนิด",
+      "คัสตอมพร็อพเพอร์ตีที่ไม่ได้ลงทะเบียนเริ่มด้วยค่าที่รับประกันว่าใช้ไม่ได้ หากทั้งตัวเองและบรรพบุรุษไม่ได้กำหนด `--ink` เบราว์เซอร์จะแทน `teal` ใน `color` การอ้างอิงวนรอบก็ทำให้กลับสู่สถานะนี้ได้",
+      "การประกาศอย่าง `--ink: ;` ให้เพียงช่องว่างได้ หลังแทนค่าแล้วจะไม่มีโทเค็นที่สร้างสีได้ ค่าว่างต่างจากค่าที่รับประกันว่าใช้ไม่ได้ จึงข้ามค่าสำรองแล้วใช้กฎการสืบทอดของสีตามปกติ",
+      "ตัวแปรที่ไม่ได้ลงทะเบียนเก็บค่าความยาวที่ถูกต้องได้ เมื่อใส่ `12px` ใน `color` ผลจะใช้ไม่ได้ แต่เมื่อนำตัวแปรเดียวกันไปใส่ `padding` ก็ใช้ได้ พร็อพเพอร์ตีปลายทางเป็นผู้ตัดสินว่าค่านั้นเหมาะสมหรือไม่"
+    ],
+    "source": "https://www.w3.org/TR/css-variables-1/#guaranteed-invalid"
+  },
+  {
+    "id": "fallback-chain",
+    "en": [
+      "Build a fallback chain for a card",
+      "Start with the narrowest decision. Look for a color on the card, then for one supplied by the page, then use a literal color. Each additional lookup needs another `var()`. A second comma alone does not introduce a third candidate.",
+      "The first card below gets purple from the page. The second supplies its own olive value. Remove the page declaration and only the first card falls back to teal. Set `--card-ink: 2px` on the second card and it stops at the very first lookup. Neither of the other colors will be tried. You now know which boundary needs validation."
+    ],
+    "tw": [
+      "為卡片安排多層備援值",
+      "先從最小的範圍做決定。查卡片自己的顏色，再查整頁提供的顏色，最後才用固定色。每多一次查找，都需要另一個 `var()`。單純多寫一個逗號，不會多出第三個候選值。",
+      "下例第一張卡片取用頁面的紫色，第二張有自己的橄欖色。移除頁面的宣告，只有第一張會退回藍綠色。再把第二張設成 `--card-ink: 2px`，查找就停在第一步，後面的兩種顏色都不會試。這也指出了應該在哪裡檢查輸入值。"
+    ],
+    "cn": [
+      "为卡片安排多层回退值",
+      "从最小的范围开始。先找卡片自己的颜色，再找页面提供的颜色，最后使用固定色。每增加一次查找，都要再写一个 `var()`。只多写一个逗号不会增加第三个候选值。",
+      "下例第一张卡片使用页面的紫色，第二张有自己的橄榄色。移除页面声明后，只有第一张会回退到蓝绿色。再给第二张设置 `--card-ink: 2px`，查找就停在第一步，后面两种颜色都不会尝试。这样就知道该在哪一步验证输入。"
+    ],
+    "ja": [
+      "カードのフォールバック値を段階的に用意する",
+      "一番狭い範囲から決めます。カードの色、ページが渡す色の順に探し、最後に固定の色を使います。参照先を増やすたびに `var()` がもう一つ必要です。カンマを増やすだけでは三つ目の候補を指定できません。",
+      "下の一枚目はページの紫、二枚目は自分のオリーブ色になります。ページの宣言を外すと一枚目だけが青緑に変わります。二枚目に `--card-ink: 2px` を指定すると最初の参照で止まり、後の二色は試されません。どの段階で入力を検査すべきか分かります。"
+    ],
+    "ko": [
+      "카드에 단계별 폴백 값 지정하기",
+      "가장 좁은 범위부터 결정합니다. 카드 자체의 색, 페이지가 제공하는 색 순서로 찾고 마지막에 고정 색을 씁니다. 조회를 한 번 더 하려면 `var()`를 하나 더 써야 합니다. 쉼표만 하나 더 쓴다고 세 번째 후보가 생기지는 않습니다.",
+      "아래 첫 카드는 페이지에서 보라색을 받고 두 번째는 자체 올리브색을 씁니다. 페이지 선언을 지우면 첫 카드만 청록색으로 바뀝니다. 둘째 카드에 `--card-ink: 2px`을 주면 첫 번째 조회에서 끝나고 뒤의 두 색은 시도하지 않습니다. 어느 단계에서 입력을 검사할지 알 수 있습니다."
+    ],
+    "th": [
+      "วางลำดับค่าสำรองให้การ์ด",
+      "เริ่มจากขอบเขตที่แคบที่สุด หาสีของการ์ดก่อน ตามด้วยสีที่หน้ากำหนดไว้ แล้วจึงใช้สีคงที่ ทุกครั้งที่ต้องการค้นเพิ่มต้องมี `var()` อีกชั้น การเติมจุลภาคอย่างเดียวไม่ได้เพิ่มตัวเลือกที่สาม",
+      "การ์ดใบแรกด้านล่างได้สีม่วงจากหน้า ใบที่สองมีสีเขียวมะกอกของตัวเอง หากลบการประกาศของหน้า มีเพียงใบแรกที่กลับไปใช้สีเขียวอมฟ้า ลองกำหนด `--card-ink: 2px` ให้ใบที่สอง การค้นจะหยุดตั้งแต่ขั้นแรกโดยไม่ลองอีกสองสี จึงรู้ว่าควรตรวจค่าที่รับเข้ามาตรงขั้นไหน"
+    ],
+    "css": "main { --page-ink: purple; }\n.local { --card-ink: olive; }\np { color: var(--card-ink, var(--page-ink, teal)); }",
+    "html": "<main>\n  <p>Standard</p>\n  <p class=\"local\">Local</p>\n</main>",
+    "source": "https://www.w3.org/TR/css-variables-1/#using-variables"
+  },
+  {
+    "id": "utility-lookup",
+    "en": [
+      "Keep the lookup in the browser",
+      "A native declaration in a Master CSS class can express the same lookup. The generated rule still contains both calls to `var()`. The compiler does not need to know the final color. You can move this paragraph between differently themed containers without rebuilding the class.",
+      "Inspect the `--page-ink` value on the paragraph itself. Then change it on the enclosing `main` in developer tools. The first paragraph reacts as long as no nearer declaration wins. Watch the generated class name stay unchanged. Keep the class token together in HTML. Spaces between arguments would split it into separate tokens before CSS gets a chance to interpret the commas."
+    ],
+    "tw": [
+      "把變數查找留給瀏覽器",
+      "在 Master CSS 的 class 裡寫原生宣告，也能做相同的查找。展開產生的規則，兩層 `var()` 都還在。編譯器不必先知道最後的顏色。把段落移到不同主題的容器裡，也不用重新編譯 class。",
+      "在段落本身檢查 `--page-ink` 的值，再用開發者工具改外層 `main` 上的設定。只要中間沒有其他宣告蓋過它，第一個段落就會跟著變。注意產生的 class 名稱一直沒變。HTML 裡的 class 要連著寫，參數間的空白會讓瀏覽器在解析 CSS 逗號前就先拆開名稱。"
+    ],
+    "cn": [
+      "让浏览器查找变量",
+      "在 Master CSS 的类里写原生声明，也能做相同的查找。展开生成的规则，两层 `var()` 都还在。编译器无须提前知道最终颜色。把段落移到不同主题的容器里，也不用重新编译类。",
+      "先在段落本身检查 `--page-ink` 的值，再用开发者工具改外层 `main` 的设置。只要中间没有其他声明覆盖它，第一个段落就会随之变化。注意生成的类名一直没变。HTML 里的类名要连着写，参数间的空格会在 CSS 解析逗号前就把它拆开。"
+    ],
+    "ja": [
+      "ブラウザーで変数を参照する",
+      "Master CSS のクラスに標準の宣言を書くと同じ参照を表せます。生成されたルールを開くと二つの `var()` が残っています。コンパイラーが最終的な色を知る必要はありません。別のテーマのコンテナーに段落を移してもクラスを再生成せずに済みます。",
+      "段落自身で `--page-ink` の値を調べ、開発者ツールで外側の `main` の値を変えます。途中の宣言で上書きされない限り最初の段落は変化しますが、クラス名は変わりません。HTML のクラス名は続けて書きます。引数の間に空白があると CSS がカンマを解釈する前に別々のクラスに分割されます。"
+    ],
+    "ko": [
+      "브라우저에서 변수 조회하기",
+      "Master CSS 클래스에 기본 CSS 선언을 써도 같은 조회를 표현할 수 있습니다. 생성된 규칙을 펼쳐 보면 `var()`가 두 번 모두 남아 있습니다. 컴파일러는 최종 색을 미리 알 필요가 없습니다. 문단을 테마가 다른 컨테이너로 옮겨도 클래스를 다시 빌드할 필요가 없습니다.",
+      "문단 자체에서 `--page-ink`를 확인하고 개발자 도구에서 바깥 `main`의 값을 바꿔 보세요. 중간에 다른 선언이 덮지 않으면 첫 문단은 따라 바뀌지만 클래스 이름은 그대로입니다. HTML의 클래스 토큰은 붙여 쓰세요. 인수 사이의 공백은 CSS가 쉼표를 해석하기 전에 클래스를 여러 토큰으로 나눕니다."
+    ],
+    "th": [
+      "ให้เบราว์เซอร์เป็นผู้ค้นค่า",
+      "การประกาศ CSS มาตรฐานในคลาส Master CSS ใช้การค้นแบบเดียวกันได้ เปิดดูกฎที่สร้างขึ้นจะเห็น `var()` อยู่ทั้งสองชั้น คอมไพเลอร์ไม่ต้องรู้สีสุดท้ายล่วงหน้า คุณย้ายย่อหน้าไปไว้ในคอนเทนเนอร์ที่ใช้ธีมอื่นได้โดยไม่ต้องคอมไพล์คลาสใหม่",
+      "ตรวจค่า `--page-ink` บนย่อหน้าโดยตรง แล้วใช้เครื่องมือนักพัฒนาเปลี่ยนค่าบน `main` ที่ครอบอยู่ ย่อหน้าแรกจะเปลี่ยนตามหากไม่มีการประกาศที่ใกล้กว่าเขียนทับ สังเกตว่าชื่อคลาสยังเหมือนเดิม ใน HTML ให้เขียนคลาสนี้ติดกัน เพราะช่องว่างระหว่างอาร์กิวเมนต์จะแยกชื่อออกเป็นหลายโทเค็นก่อนที่ CSS จะตีความจุลภาค"
+    ],
+    "html": "<main style=\"--page-ink: purple\">\n  <p class=\"(color:var(--card-ink,var(--page-ink,teal)))\">Standard</p>\n  <p class=\"(--card-ink:olive) (color:var(--card-ink,var(--page-ink,teal)))\">Local</p>\n</main>",
+    "classes": "(--card-ink:olive) (color:var(--card-ink,var(--page-ink,teal)))"
+  },
+  {
+    "id": "commas-and-empty-tails",
+    "en": [
+      "What does the first comma separate?",
+      "After the first comma, the entire remaining token sequence belongs to the fallback. For a font stack that is exactly what you want. With no `--face`, the browser gets both the named family and the generic serif family below. In a color declaration the same shape would usually be a mistake. Two bare colors separated by a comma cannot form one `color` value.",
+      "A trailing comma is useful too. In `var(--sides,)` the fallback is empty. Leave `--sides` undefined and the padding shorthand has just one value, 6px on every side. Define `--sides: 14px` and it has two values, 6px vertically and 14px horizontally. The declaration must still make sense after that part disappears."
+    ],
+    "tw": [
+      "第一個逗號分隔什麼？",
+      "第一個逗號之後的所有內容都屬於備援值。字型清單正好需要這個特性。若沒有 `--face`，下例會同時保留指定的字型家族和通用的襯線字型。顏色宣告若這樣寫通常就錯了。兩個直接用逗號隔開的顏色不能組成單一 `color` 值。",
+      "結尾的逗號也有用途。`var(--sides,)` 的備援值是空的。不定義 `--sides` 時，內距簡寫只剩一個值，四邊都是 6px。設定 `--sides: 14px` 後就有兩個值，上下 6px，左右 14px。要確定省掉這段後，整條宣告依然有意義。"
+    ],
+    "cn": [
+      "第一个逗号分隔什么？",
+      "第一个逗号后面的全部内容都属于回退值。字体列表正好需要这个特性。没有 `--face` 时，下例会同时保留指定字体族和通用衬线字体。在颜色声明里这样写通常就错了。直接用逗号分隔的两个颜色不能组成单个 `color` 值。",
+      "末尾的逗号也有用途。`var(--sides,)` 的回退值是空的。不定义 `--sides` 时，内边距简写只剩一个值，四边都是 6px。设置 `--sides: 14px` 后就有两个值，上下 6px，左右 14px。要确保省略这段后，整条声明依然有意义。"
+    ],
+    "ja": [
+      "最初のカンマが区切るもの",
+      "最初のカンマより後のトークンはすべてフォールバック値です。フォントの候補を並べるときに便利です。`--face` がなければ下の例では指定のフォントファミリーと総称ファミリーの serif の両方が渡ります。色で同じ書き方をすると、カンマで並べた二色は一つの `color` の値にならないため通常は失敗します。",
+      "末尾のカンマも使えます。`var(--sides,)` のフォールバック値は空です。`--sides` が未定義ならパディングは一つの値になり四辺とも 6px です。`--sides: 14px` を定義すると二つの値になり上下が 6px、左右が 14px です。その部分が消えても宣言が成立するか確認してください。"
+    ],
+    "ko": [
+      "첫 번째 쉼표가 나누는 것",
+      "첫 번째 쉼표 뒤에 남는 토큰 전체가 폴백 값입니다. 글꼴 목록에 유용합니다. `--face`가 없으면 아래의 이름 있는 글꼴과 일반 serif 글꼴을 모두 받습니다. 색 선언을 같은 모양으로 쓰면 대개 오류입니다. 두 색을 쉼표로 나열해도 `color`의 값 하나가 되지는 않습니다.",
+      "끝에 둔 쉼표도 쓸모가 있습니다. `var(--sides,)`의 폴백 값은 비어 있습니다. `--sides`를 정의하지 않으면 패딩 단축 속성에 값이 하나만 남아 네 방향이 모두 6px입니다. `--sides: 14px`을 정의하면 값이 두 개가 되어 위아래는 6px, 좌우는 14px입니다. 해당 부분이 빠져도 전체 선언이 유효한지 확인하세요."
+    ],
+    "th": [
+      "จุลภาคตัวแรกคั่นอะไร",
+      "โทเค็นทั้งหมดหลังจุลภาคตัวแรกเป็นค่าสำรอง จึงเหมาะกับรายการฟอนต์ หากไม่มี `--face` เบราว์เซอร์จะได้ทั้งชื่อฟอนต์และตระกูลทั่วไปแบบ serif ด้านล่าง แต่ถ้าเขียนอย่างนี้ในการประกาศสีมักจะผิด เพราะชื่อสีสองชื่อคั่นด้วยจุลภาคไม่ใช่ค่าเดียวของ `color`",
+      "จุลภาคท้ายสุดก็มีประโยชน์ ค่าสำรองใน `var(--sides,)` ว่างเปล่า เมื่อไม่ได้กำหนด `--sides` คำสั่งย่อระยะห่างด้านในจะเหลือค่าเดียวคือ 6px ทั้งสี่ด้าน หากกำหนด `--sides: 14px` จะมีสองค่า ด้านบนล่าง 6px ซ้ายขวา 14px ตรวจให้แน่ใจว่าการประกาศยังใช้ได้เมื่อส่วนนี้หายไป"
+    ],
+    "css": ".caption {\n  font-family: var(--face, \"Source Serif\", serif);\n  padding: 6px var(--sides,);\n}"
+  },
+  {
+    "id": "inherited-alias",
+    "en": [
+      "Why an inherited alias keeps the old color",
+      "In this example `--ink` is defined on the article. The reference to `--tone` is resolved there, where it is purple. The paragraph inherits the resolved value of `--ink`. Changing `--tone` on that paragraph cannot reopen a reference its parent already resolved. The fallback is never needed.",
+      "Move `--ink: var(--tone)` from the article to the paragraph. Now the lookup happens where the tone is olive. This is useful when deciding where to define a theme alias. Put it on the element whose local overrides it should follow. If the alias only has one consumer, referencing the original variable at that point can be clearer."
+    ],
+    "tw": [
+      "繼承來的別名為什麼保留原色？",
+      "下例在 article 定義 `--ink`，所以會在那裡解析 `--tone`，取得紫色。段落繼承的是 `--ink` 已經算好的值。在段落改寫 `--tone`，不會讓瀏覽器重新解析父元素已經算好的值，也用不到備援值。",
+      "把 `--ink: var(--tone)` 從 article 移到段落，瀏覽器就會在段落上取得橄欖色。設定主題別名時，先想想它應該跟著哪個元素上的覆寫值變化，再把別名放在那一層。若只有一處用到，直接在使用處參照原變數也許更清楚。"
+    ],
+    "cn": [
+      "继承的别名为什么保留原色？",
+      "下例在 article 上定义 `--ink`，因此会在那里解析 `--tone`，得到紫色。段落继承的是 `--ink` 已经算好的值。在段落上修改 `--tone`，不会重新执行父元素已经完成的查找，也完全用不到回退值。",
+      "把 `--ink: var(--tone)` 从 article 移到段落，浏览器就会在段落上取得橄榄色。设置主题别名时，想清楚它应该跟随哪个元素的局部设置，再把别名放在那一层。如果只有一处使用，在使用处直接引用原变量可能更清楚。"
+    ],
+    "ja": [
+      "継承した別名が元の色のままになる理由",
+      "下の例で `--ink` は article 上で定義されています。`--tone` の参照はそこで解決され、紫になります。段落が継承するのは解決済みの `--ink` です。段落自身の `--tone` を変えても親で済んだ参照は再実行されず、フォールバック値も使われません。",
+      "`--ink: var(--tone)` を article から段落に移します。今度は色がオリーブの場所で参照が解決されます。テーマの別名は、どの要素での上書きに追従させたいか考えてその場所に定義します。使う場所が一つならそこで元の変数を直接参照するほうが分かりやすいこともあります。"
+    ],
+    "ko": [
+      "상속된 별칭이 원래 색을 유지하는 이유",
+      "아래에서 `--ink`는 article에 정의합니다. 따라서 `--tone`을 그 자리에서 조회하고 보라색을 얻습니다. 문단은 이미 계산된 `--ink` 값을 상속합니다. 문단의 `--tone`을 바꿔도 부모에서 끝난 조회를 다시 하지 않습니다. 폴백 값도 필요하지 않습니다.",
+      "`--ink: var(--tone)`을 article에서 문단으로 옮기세요. 이제 올리브색을 지정한 곳에서 조회합니다. 테마 별칭은 어느 요소에서 덮어쓴 값을 따라야 할지 생각한 뒤 그 요소에 정의하세요. 한 곳에서만 쓴다면 사용하는 곳에서 원래 변수를 직접 참조하는 편이 더 명확할 수 있습니다."
+    ],
+    "th": [
+      "ทำไมชื่อแทนที่สืบทอดมายังให้สีเดิม",
+      "ในตัวอย่างนี้ `--ink` ถูกกำหนดบน article การอ้างอิง `--tone` จึงคำนวณที่นั่นแล้วได้สีม่วง ย่อหน้าสืบทอดค่า `--ink` ที่คำนวณเสร็จแล้ว การเปลี่ยน `--tone` บนย่อหน้าไม่ทำให้การค้นที่แม่ทำเสร็จแล้วเกิดใหม่ และไม่ได้ใช้ค่าสำรองเลย",
+      "ย้าย `--ink: var(--tone)` จาก article มาไว้ที่ย่อหน้า คราวนี้การค้นเกิดในจุดที่กำหนดสีเขียวมะกอก เมื่อตั้งชื่อแทนในธีม ให้วางไว้บนองค์ประกอบที่ต้องการให้ชื่อนั้นเปลี่ยนตามค่าเฉพาะจุด หากใช้เพียงแห่งเดียว การอ้างตัวแปรต้นทางตรงจุดใช้งานอาจชัดเจนกว่า"
+    ],
+    "css": "article {\n  --tone: purple;\n  --ink: var(--tone);\n}\np {\n  --tone: olive;\n  color: var(--ink, teal);\n}",
+    "html": "<article><p>Label</p></article>",
+    "source": "https://www.w3.org/TR/css-variables-1/#defining-variables"
+  },
+  {
+    "id": "reset-one-branch",
+    "en": [
+      "Choose whether a child should inherit",
+      "The ordinary default for an unregistered custom property is inheritance. Use `unset` on the local branch and it still receives its parent’s purple ink. Removing a local override usually has the same effect, though another matching declaration could take its place.",
+      "For an unregistered property, `initial` explicitly chooses the guaranteed-invalid value. The text inside the reset branch therefore uses teal even though a purple default exists higher up. This is a precise way to opt one subtree out of a theme hook. If you explicitly register that name later, check its registered initial value before relying on the same technique."
+    ],
+    "tw": [
+      "決定子元素要不要繼承",
+      "未註冊的自訂屬性預設會繼承。在區域分支使用 `unset`，仍能取得父元素的紫色。移除區域覆寫通常也有相同效果，但另一條符合的宣告可能會接手。",
+      "未註冊的屬性設為 `initial`，會明確選用保證無效的值。所以即使上層提供了紫色，重設分支的文字仍會使用藍綠色。若想讓某個子樹不再沿用這個主題設定，可以這麼做。日後若註冊同名屬性，要重新確認註冊時指定的初始值。"
+    ],
+    "cn": [
+      "决定子元素是否继承",
+      "未注册的自定义属性默认会继承。在局部分支使用 `unset`，仍然会得到父元素的紫色。删除局部覆盖通常效果相同，但也可能有另一条匹配的声明接手。",
+      "对未注册的属性设置 `initial`，会明确选用保证无效的值。因此即使上层提供了紫色，重置分支的文字仍然使用蓝绿色。想让某个子树脱离这项主题设置时可以这样做。以后如果注册了同名属性，要重新检查注册时指定的初始值。"
+    ],
+    "ja": [
+      "子要素で継承するか決める",
+      "未登録のカスタムプロパティは既定で継承されます。対象の枝で `unset` を使っても親の紫を受け取ります。ローカルな上書きを外しても通常は同じですが、他の一致する宣言が代わりに選ばれる場合があります。",
+      "未登録のプロパティに `initial` を指定すると無効が保証された値になります。上位に紫の指定があってもリセットした枝の文字は青緑になります。特定の部分木だけテーマの指定から外す方法です。後で同じ名前を登録したら、登録時の初期値を確かめてから使ってください。"
+    ],
+    "ko": [
+      "자식의 상속 여부 선택하기",
+      "등록되지 않은 사용자 지정 속성은 기본적으로 상속됩니다. 해당 가지에 `unset`을 써도 부모의 보라색을 받습니다. 지역 선언을 지워도 보통 같은 효과가 나지만 다른 일치하는 선언이 대신 적용될 수 있습니다.",
+      "등록되지 않은 속성에 `initial`을 지정하면 무효임이 보장된 값을 명시적으로 선택합니다. 위에서 보라색을 공급해도 초기화한 가지의 텍스트는 청록색이 됩니다. 특정 하위 트리만 테마 설정에서 분리할 수 있습니다. 나중에 같은 이름의 속성을 등록했다면 등록한 초깃값을 다시 확인하세요."
+    ],
+    "th": [
+      "เลือกว่าจะให้ลูกสืบทอดหรือไม่",
+      "คัสตอมพร็อพเพอร์ตีที่ไม่ได้ลงทะเบียนจะสืบทอดโดยปริยาย เมื่อใช้ `unset` กับกิ่งนี้ก็ยังได้สีม่วงจากแม่ การเอาค่าที่เขียนทับเฉพาะจุดออกมักให้ผลเดียวกัน แต่อาจมีการประกาศอื่นที่ตรงกันขึ้นมาแทน",
+      "สำหรับพร็อพเพอร์ตีที่ไม่ได้ลงทะเบียน `initial` เลือกค่าที่รับประกันว่าใช้ไม่ได้โดยตรง ข้อความในกิ่งที่รีเซ็ตจึงเป็นสีเขียวอมฟ้าแม้ด้านบนกำหนดสีม่วงไว้ ใช้วิธีนี้เมื่อต้องการแยกเฉพาะกิ่งหนึ่งออกจากการตั้งค่าธีม หากลงทะเบียนชื่อเดียวกันภายหลังให้ตรวจค่าเริ่มต้นที่ลงทะเบียนไว้ก่อนใช้วิธีเดิม"
+    ],
+    "css": ".theme { --ink: purple; }\n.local { --ink: unset; }\n.reset { --ink: initial; }\np { color: var(--ink, teal); }",
+    "html": "<div class=\"theme\">\n  <p class=\"local\">A</p>\n  <p class=\"reset\">B</p>\n</div>"
+  },
+  {
+    "id": "self-reference",
+    "en": [
+      "Why a variable cannot be its own default",
+      "The first line inside the rule below looks like a request to keep any existing color and supply purple only when missing. It actually asks the element to resolve its own `--ink` in terms of itself. That loop invalidates the unregistered property, so the color at the point of use becomes teal. A reference hidden in the fallback part can also take part in a cycle.",
+      "Draw an arrow for each variable reference on this element. If you can return to the starting name, break the loop. Use separate names for input and result, for example `--ink: var(--brand, purple)`. An inherited value resolved on an ancestor does not add a new edge back to that ancestor."
+    ],
+    "tw": [
+      "變數為什麼不能把自己當預設值？",
+      "下例規則的第一行看起來像是保留現有顏色，缺少時才補紫色。實際上，元素必須用自己的 `--ink` 解出自己的 `--ink`。循環使未註冊的屬性失效，使用處的顏色就會變成藍綠色。藏在備援值裡的參照也可能形成循環。",
+      "把同一元素上每個變數的參照畫成箭頭。若能走回原來的名稱，就要拆開迴圈。輸入與結果可以用兩個名稱，例如 `--ink: var(--brand, purple)`。若值已經在祖先算好再繼承下來，就不會多出一條回到祖先的箭頭。"
+    ],
+    "cn": [
+      "变量为什么不能把自己当默认值？",
+      "下例规则第一行看起来像是保留已有的颜色，缺少时才补紫色。实际上，元素要用自己的 `--ink` 解析自己的 `--ink`。循环使未注册的属性失效，使用处的颜色就变成蓝绿色。藏在回退值里的引用也可能形成循环。",
+      "把同一元素上的每个变量引用画成箭头。如果能走回原来的名称，就需要拆开循环。输入与结果可以使用不同名称，例如 `--ink: var(--brand, purple)`。已经在祖先上算好再继承下来的值不会多出一条回到祖先的箭头。"
+    ],
+    "ja": [
+      "変数を自分自身の既定値にできない理由",
+      "下のルールの一行目は既存の色を残し、なければ紫を補う指定に見えます。実際には要素自身の `--ink` を同じ `--ink` で解決しようとしています。この循環で未登録のプロパティは無効になり、使用箇所では青緑になります。フォールバック値の中の参照も循環に含まれることがあります。",
+      "この要素の変数参照をすべて矢印で描きます。出発点に戻れるなら循環を切ります。`--ink: var(--brand, purple)` のように入力と結果に別の名前を使えます。祖先で解決してから継承した値から祖先へ戻る矢印は生じません。"
+    ],
+    "ko": [
+      "변수 자신을 기본값으로 쓸 수 없는 이유",
+      "아래 규칙의 첫 줄은 기존 색을 두고 없을 때만 보라색을 넣는 코드처럼 보입니다. 실제로는 요소 자체의 `--ink`를 같은 `--ink`로 계산하려 합니다. 순환 때문에 등록되지 않은 속성이 무효가 되어 사용하는 곳에서 청록색이 나옵니다. 폴백 값 부분에 들어 있는 참조도 순환에 참여할 수 있습니다.",
+      "이 요소에 있는 변수 참조마다 화살표를 그려 보세요. 시작한 이름으로 돌아올 수 있다면 순환을 끊으세요. `--ink: var(--brand, purple)`처럼 입력과 결과를 다른 이름으로 두면 됩니다. 조상에서 이미 계산해 상속한 값은 그 조상으로 돌아가는 화살표를 만들지 않습니다."
+    ],
+    "th": [
+      "ทำไมตัวแปรจึงใช้ตัวเองเป็นค่าเริ่มต้นไม่ได้",
+      "บรรทัดแรกในกฎด้านล่างดูเหมือนขอให้เก็บสีเดิมแล้วเติมสีม่วงเมื่อไม่มีค่า แต่จริง ๆ แล้วองค์ประกอบต้องใช้ `--ink` ของตัวเองเพื่อคำนวณ `--ink` เดิม วงจรนี้ทำให้พร็อพเพอร์ตีที่ไม่ได้ลงทะเบียนใช้ไม่ได้ สีปลายทางจึงเป็นเขียวอมฟ้า การอ้างอิงที่ซ่อนในค่าสำรองก็มีส่วนในวงจรได้",
+      "วาดลูกศรสำหรับการอ้างอิงตัวแปรแต่ละครั้งบนองค์ประกอบนี้ ถ้าวนกลับมาชื่อเดิมได้ ให้ตัดวงจร ใช้ชื่อแยกกันสำหรับค่าที่รับเข้าและผลลัพธ์ เช่น `--ink: var(--brand, purple)` ค่าที่คำนวณบนบรรพบุรุษเสร็จแล้วจึงสืบทอดลงมาจะไม่สร้างลูกศรย้อนกลับไปหาบรรพบุรุษ"
+    ],
+    "css": "p {\n  --ink: var(--ink, purple);\n  color: var(--ink, teal);\n}",
+    "source": "https://www.w3.org/TR/css-variables-1/#cycles"
+  },
+  {
+    "id": "registration",
+    "en": [
+      "When the registration supplies a default",
+      "Run this snippet in a separate document. Register `--ink` with the syntax `<color>`, inheritance disabled and an initial value of red. Even if you omit the declaration on the paragraph, the property already has a usable value. The teal fallback in `var()` remains unused. Assigning the length `12px` fails the registered syntax and again gives red in this setup.",
+      "Change `inherits` to `true` and reload the example. Now the invalid value on the paragraph leads to its parent’s valid purple. The registration defines both the allowed input and the recovery behavior. It applies throughout the document, so choose a component-specific name when other parts of the application might use the same spelling differently."
+    ],
+    "tw": [
+      "註冊時已經有預設值",
+      "請在獨立文件裡測試下例。把 `--ink` 的語法註冊為 `<color>`，關閉繼承，初始值設為紅色。就算省略段落上的宣告，屬性也已經有能用的值，不會用到 `var()` 裡的藍綠色。填入長度 `12px` 不符合註冊的語法，在這個設定下同樣得到紅色。",
+      "把 `inherits` 改成 `true` 再載入範例。這次段落上的值無效，會改用父元素提供的合法紫色。註冊同時規範可接受的輸入和出錯時的處理方式。設定會影響整份文件，若其他地方可能用相同名稱表達不同意思，就選一個元件專用的名稱。"
+    ],
+    "cn": [
+      "注册时已经有默认值",
+      "请在单独的文档里运行下面的代码。把 `--ink` 的语法注册为 `<color>`，关闭继承，将初始值设为红色。即使省略段落上的声明，属性也已经有可用值，不会用到 `var()` 中的蓝绿色。填入长度 `12px` 不符合注册语法，在这个设置下同样得到红色。",
+      "把 `inherits` 改成 `true` 并重新加载。现在段落上的值无效，会改用父元素提供的有效紫色。注册同时规定了可接受的输入和出错时的处理方式。设置会影响整个文档，如果其他地方可能用同名变量表达不同含义，建议使用组件专用名称。"
+    ],
+    "ja": [
+      "登録時の初期値が使われる場合",
+      "下の例は別の文書で試します。`--ink` の構文を `<color>`、継承なし、初期値を赤として登録します。段落の宣言を省略しても既に有効な値があるため `var()` 内の青緑は使われません。長さの `12px` を渡すと登録した構文に合わず、この設定ではやはり赤になります。",
+      "`inherits` を `true` にして再読み込みします。今度は段落の値が無効なので親の有効な紫を受け取ります。登録は許可する入力と無効なときの振る舞いの両方を決めます。文書全体に適用されるため、他の場所で同じ名前を別の意味で使う可能性があれば部品固有の名前を選びます。"
+    ],
+    "ko": [
+      "등록할 때 이미 기본값을 준 경우",
+      "아래 코드는 별도 문서에서 실행하세요. `--ink`의 문법을 `<color>`로 등록하고 상속을 끄고 초깃값을 빨간색으로 설정합니다. 문단에 선언을 생략해도 이미 쓸 수 있는 값이 있어 `var()`의 청록색 폴백 값은 사용되지 않습니다. 길이 `12px`을 넣어도 등록한 문법에 맞지 않아 이 설정에서는 다시 빨간색이 됩니다.",
+      "`inherits`를 `true`로 바꿔 예제를 다시 여세요. 이번에는 문단의 값이 유효하지 않아 부모의 유효한 보라색을 받습니다. 등록은 허용할 입력과 잘못된 값에서 복구하는 방식을 함께 정합니다. 문서 전체에 적용되므로 다른 곳에서 같은 이름을 다르게 쓸 수 있다면 컴포넌트에 맞는 고유 이름을 선택하세요."
+    ],
+    "th": [
+      "เมื่อมีค่าเริ่มต้นจากการลงทะเบียน",
+      "ลองโค้ดนี้ในเอกสารแยก ลงทะเบียน `--ink` ด้วยไวยากรณ์ `<color>` ปิดการสืบทอดและกำหนดค่าเริ่มต้นเป็นสีแดง แม้ไม่ประกาศค่าในย่อหน้า พร็อพเพอร์ตีก็มีค่าที่ใช้ได้อยู่แล้ว จึงไม่ใช้สีเขียวอมฟ้าสำรองใน `var()` เมื่อใส่ความยาว `12px` จะไม่ตรงกับไวยากรณ์ที่ลงทะเบียน ในตัวอย่างนี้จึงได้สีแดงเช่นกัน",
+      "เปลี่ยน `inherits` เป็น `true` แล้วโหลดตัวอย่างใหม่ เมื่อค่าในย่อหน้าใช้ไม่ได้ คราวนี้จะได้สีม่วงที่ถูกต้องจากแม่ การลงทะเบียนกำหนดทั้งค่าที่ยอมรับและวิธีรับมือเมื่อค่าผิด ทั้งยังมีผลทั่วเอกสาร หากส่วนอื่นอาจใช้ชื่อเดียวกันคนละความหมาย ให้ตั้งชื่อเฉพาะคอมโพเนนต์"
+    ],
+    "css": "@property --ink {\n  syntax: \"<color>\";\n  inherits: false;\n  initial-value: red;\n}\nsection { --ink: purple; }\np {\n  --ink: 12px;\n  color: var(--ink, teal);\n}",
+    "html": "<section><p>Label</p></section>",
+    "source": "https://www.w3.org/TR/css-properties-values-api-1/#at-property-rule"
+  },
+  {
+    "id": "a-broken-shorthand",
+    "en": [
+      "How an invalid token resets four margins",
+      "A variable in a shorthand can involve properties you never meant to change. The browser needs to substitute `--space` before it can parse the margin list. The shorthand is later in the same rule and wins for all four edges, including the left. Only then does the browser discover that `teal` cannot be a margin.",
+      "The left margin now computes to its initial value, 0. Neither the 8px fallback nor the earlier 7px left edge comes back. Replace the custom property with `12px 4px` and the left margin becomes 4px. If you only intended to adjust the top, narrow the declaration to `margin-top` and pass one length."
+    ],
+    "tw": [
+      "一個無效值為什麼會重設四邊外距？",
+      "把變數用在簡寫裡，可能會連帶修改原本沒打算碰的屬性。瀏覽器要等 `--space` 代入後，才能解析外距清單。簡寫在同一條規則裡排得比較後面，四邊都由它決定，也包括左邊。直到這時，瀏覽器才發現 `teal` 不能作為外距。",
+      "左外距會回到初始值 0。8px 備援值和前面的 7px 都不會回來。若把自訂屬性改成 `12px 4px`，左外距會變成 4px。若原意只想調整上方，請把宣告縮小到 `margin-top`，傳入一個長度。"
+    ],
+    "cn": [
+      "一个无效值为什么会重置四边外边距？",
+      "在简写中使用变量，可能会连带修改原本没打算改动的属性。浏览器要等 `--space` 替换完成才能解析外边距列表。简写在同一条规则里排得更靠后，四边都由它决定，包括左边。直到此时，浏览器才发现 `teal` 不能用作外边距。",
+      "左外边距会回到初始值 0。8px 回退值和前面的 7px 都不会恢复。把自定义属性改成 `12px 4px`，左外边距就变成 4px。如果只想调整上边，把声明改为 `margin-top`，传入一个长度。"
+    ],
+    "ja": [
+      "一つの無効な値で四辺がリセットされる理由",
+      "一括指定に変数を使うと変更するつもりのなかったプロパティにも影響します。ブラウザーは `--space` を代入するまでマージンの並びを解析できません。一括指定は同じルールの後にあり、左を含めた四辺すべてで優先されます。その後に `teal` がマージンに使えないと分かります。",
+      "左マージンは初期値の 0 になります。フォールバック値の 8px も先に書いた 7px も戻りません。カスタムプロパティを `12px 4px` に変えると左は 4px です。上だけ変えたいなら `margin-top` に絞り、長さを一つ渡します。"
+    ],
+    "ko": [
+      "유효하지 않은 값 하나가 네 방향 마진을 초기화하는 이유",
+      "단축 속성에 변수를 쓰면 의도하지 않은 속성까지 바뀔 수 있습니다. 브라우저는 `--space`를 치환해야 마진 목록을 해석할 수 있습니다. 같은 규칙에서 단축 속성이 나중에 나와 왼쪽을 포함한 네 방향에서 모두 우선합니다. 그 후에야 `teal`을 마진에 쓸 수 없다는 사실을 알게 됩니다.",
+      "왼쪽 마진은 초깃값인 0이 됩니다. 8px 폴백 값도 앞서 쓴 7px도 돌아오지 않습니다. 사용자 지정 속성을 `12px 4px`로 바꾸면 왼쪽 마진은 4px입니다. 위쪽만 조정하려면 `margin-top`으로 범위를 좁히고 길이 하나만 전달하세요."
+    ],
+    "th": [
+      "ทำไมค่าที่ใช้ไม่ได้ค่าเดียวจึงรีเซ็ตระยะขอบนอกทั้งสี่ด้าน",
+      "ตัวแปรในคำสั่งย่ออาจกระทบพร็อพเพอร์ตีที่ไม่ได้ตั้งใจเปลี่ยน เบราว์เซอร์ต้องแทนค่า `--space` ก่อนจึงแยกรายการระยะขอบนอกได้ คำสั่งย่ออยู่ทีหลังในกฎเดียวกัน จึงชนะทั้งสี่ด้านรวมถึงด้านซ้าย หลังจากนั้นจึงพบว่า `teal` ใช้เป็นระยะขอบนอกไม่ได้",
+      "ระยะขอบซ้ายกลับเป็นค่าเริ่มต้น 0 ทั้งค่าสำรอง 8px และค่าเดิม 7px ไม่กลับมา เปลี่ยนค่าของคัสตอมพร็อพเพอร์ตีเป็น `12px 4px` แล้วด้านซ้ายจะเป็น 4px หากต้องการปรับเฉพาะด้านบน ใช้ `margin-top` แล้วส่งความยาวเพียงค่าเดียว"
+    ],
+    "css": ".title {\n  --space: 12px teal;\n  margin-left: 7px;\n  margin: var(--space, 8px);\n}",
+    "source": "https://www.w3.org/TR/css-variables-1/#variables-in-shorthands"
+  },
+  {
+    "id": "trace-the-value",
+    "en": [
+      "Follow one value through developer tools",
+      "Select the letter itself, then search its computed properties for the exact name. `--Ink` and `--ink` are different names. In the console, `getComputedStyle($0).getPropertyValue('--ink')` reads the selected element in tools that support `$0`. Use an element reference instead in ordinary JavaScript. Compare that result with the resolved `color` shown in the same panel.",
+      "An empty string alone cannot tell you whether a declaration was absent, was empty or became invalid. Open the matched rules and examine the winning declaration, its source element and any registration. Temporarily replace the input with `purple`, then with `initial`. Those two changes test a known good input and the property’s reset behavior separately. Leave the consuming declaration alone throughout."
+    ],
+    "tw": [
+      "用開發者工具追一個值",
+      "選取字母本身，在計算樣式裡搜尋完整名稱。`--Ink` 和 `--ink` 是不同名稱。若開發者工具支援 `$0`，在主控台輸入 `getComputedStyle($0).getPropertyValue('--ink')` 就能讀取選定元素的值。在一般 JavaScript 請傳入元素參照。接著對照同一面板裡的 `color` 結果。",
+      "只看空字串，無法分辨宣告不存在、內容為空，或計算後變成無效。開啟符合的規則，檢查最後生效的宣告、它所在的元素和註冊資訊。先把輸入暫時換成 `purple`，再改成 `initial`，分別測試可用的輸入與重設行為。整個過程都讓接收值的那條宣告保持原樣。"
+    ],
+    "cn": [
+      "用开发者工具追踪一个值",
+      "选中字母本身，在计算样式中搜索完整名称。`--Ink` 和 `--ink` 是不同的名称。如果工具支持 `$0`，可以在控制台用 `getComputedStyle($0).getPropertyValue('--ink')` 读取所选元素的值。在普通 JavaScript 里要传入元素引用。然后对照同一面板里的 `color` 结果。",
+      "仅凭空字符串不能判断是声明不存在、内容为空，还是计算后变成无效。打开匹配规则，检查胜出的声明、所在元素以及注册信息。暂时将输入换成 `purple`，再改成 `initial`，分别测试有效输入和重置行为。全程保持接收值的声明不变。"
+    ],
+    "ja": [
+      "開発者ツールで一つの値を追う",
+      "文字そのものを選択し、計算済みのスタイルで正確な名前を検索します。`--Ink` と `--ink` は別の名前です。`$0` に対応した開発者ツールならコンソールで `getComputedStyle($0).getPropertyValue('--ink')` を実行すると選択中の要素の値が読めます。通常の JavaScript では要素の参照を渡します。同じパネルに出る `color` の結果と比べます。",
+      "空文字列だけでは宣言がないのか、空なのか、計算時に無効になったのかは分かりません。一致するルールを開き、優先された宣言とその要素、登録の有無を確認します。入力を一時的に `purple`、次に `initial` に変えます。有効な入力とリセット時の動作を別々に試せます。受け取る側の宣言は変えずに進めます。"
+    ],
+    "ko": [
+      "개발자 도구로 값 하나 추적하기",
+      "글자 자체를 선택한 뒤 계산된 스타일에서 정확한 이름을 찾으세요. `--Ink`와 `--ink`는 다른 이름입니다. `$0`을 지원하는 개발자 도구라면 콘솔에서 `getComputedStyle($0).getPropertyValue('--ink')`로 선택한 요소의 값을 읽을 수 있습니다. 일반 JavaScript에서는 요소 참조를 전달하세요. 같은 패널에 표시되는 `color` 결과와 비교합니다.",
+      "빈 문자열만으로는 선언이 없는지, 비어 있는지, 계산할 때 무효가 되었는지 알 수 없습니다. 일치하는 규칙을 열고 우선한 선언과 그 요소, 등록 정보를 살펴보세요. 입력을 잠시 `purple`로 바꾼 다음 `initial`로 바꿔 유효한 입력과 초기화 동작을 따로 시험하세요. 값을 받는 선언은 계속 그대로 둡니다."
+    ],
+    "th": [
+      "ตามค่าหนึ่งค่าด้วยเครื่องมือนักพัฒนา",
+      "เลือกตัวอักษรเองแล้วค้นชื่อที่ตรงกันในสไตล์ที่คำนวณแล้ว `--Ink` กับ `--ink` เป็นคนละชื่อ หากเครื่องมือรองรับ `$0` ให้ใช้ `getComputedStyle($0).getPropertyValue('--ink')` ในคอนโซลเพื่ออ่านค่าขององค์ประกอบที่เลือก ใน JavaScript ทั่วไปให้ส่งตัวอ้างอิงองค์ประกอบ แล้วเทียบกับค่า `color` ในแผงเดียวกัน",
+      "สตริงว่างอย่างเดียวบอกไม่ได้ว่าไม่มีการประกาศ มีค่าว่าง หรือค่าเสียตอนคำนวณ เปิดกฎที่ตรงกันแล้วดูการประกาศที่ชนะ องค์ประกอบต้นทาง และการลงทะเบียน เปลี่ยนค่าที่รับเข้ามาชั่วคราวเป็น `purple` แล้วเป็น `initial` เพื่อแยกการทดสอบค่าที่ใช้ได้กับพฤติกรรมการรีเซ็ต ตลอดการทดลองให้คงการประกาศที่รับค่าไว้เหมือนเดิม"
+    ]
+  }
+]

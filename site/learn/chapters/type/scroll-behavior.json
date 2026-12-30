@@ -1,0 +1,216 @@
+[
+  {
+    "id": "same-destination",
+    "en": [
+      "Compare the journey to the same target",
+      "Each colored block is 260px tall. The link named End points to the second block, so its top edge begins 260px below the panel’s start. Follow the link from the top. An immediate jump and a smooth movement both finish at a scroll offset of 260px. The visible panel remains 80px high.",
+      "The last possible offset is different. Both blocks together measure 520px, so the panel can scroll as far as 440px. The End link names a destination inside the content. To reach the very bottom, continue scrolling another 180px. This distinction is useful when a link lands correctly but the final lines remain out of sight."
+    ],
+    "tw": [
+      "比較前往同一目標的過程",
+      "每個色塊高 260px。End 連結指向第二個色塊，它的上緣位於面板起點下方 260px。從頂端開啟連結，立即跳轉與平滑移動最後都停在捲動偏移量 260px 的位置。面板的可視高度仍為 80px。",
+      "能捲到的最遠位置則不同。兩個色塊總高 520px，所以面板最多能捲動 440px。End 連結指定的是內容裡的一個目的地。要到最底部，還要再捲動 180px。若連結定位正確，最後幾行卻看不見，這個差異就很重要。"
+    ],
+    "cn": [
+      "比较前往同一目标的过程",
+      "每个色块高 260px。End 链接指向第二个色块，它的上边缘位于面板起点下方 260px。从顶部打开链接，立即跳转和平滑移动最后都停在滚动偏移量 260px 的位置。面板的可视高度仍为 80px。",
+      "能滚到的最远位置则不同。两个色块总高 520px，所以面板最多能滚动 440px。End 链接指定的是内容里的一个目的地。要到最底部，还要再滚动 180px。如果链接定位正确，最后几行却看不见，这个差异就很重要。"
+    ],
+    "ja": [
+      "同じ移動先までの動きを比べる",
+      "各色のブロックは高さ 260px です。End リンクは二つ目のブロックを指すので、その上端はパネルの先頭から 260px 下です。先頭からリンクを開きます。瞬時に移動しても滑らかに移動してもスクロール位置は 260px で止まります。表示領域の高さは 80px のままです。",
+      "移動できる一番下の位置は別です。二つのブロックで計 520px なので最大 440px スクロールできます。End は内容の中の移動先を指します。最下部へ行くにはさらに 180px スクロールします。リンク先が正しくても最後の数行が見えない場合に役立つ区別です。"
+    ],
+    "ko": [
+      "같은 목적지까지 이동 과정 비교하기",
+      "각 색 블록은 높이가 260px입니다. End 링크는 두 번째 블록을 가리키므로 위쪽 가장자리가 패널 시작에서 260px 아래에 있습니다. 맨 위에서 링크를 따라갑니다. 즉시 이동하거나 부드럽게 이동해도 최종 스크롤 위치는 260px입니다. 보이는 패널 높이는 80px로 유지됩니다.",
+      "마지막으로 갈 수 있는 위치는 다릅니다. 두 블록 높이가 총 520px이라서 패널은 최대 440px까지 스크롤됩니다. End 링크는 콘텐츠 안의 목적지를 지정합니다. 맨 아래까지는 180px을 더 스크롤해야 합니다. 링크 위치가 맞는데도 마지막 몇 줄이 보이지 않을 때 이 차이를 살펴봅니다."
+    ],
+    "th": [
+      "เทียบการเคลื่อนไปจุดหมายเดียวกัน",
+      "บล็อกสีแต่ละก้อนสูง 260px ลิงก์ End ชี้ไปบล็อกที่สอง ขอบบนจึงอยู่ต่ำกว่าจุดเริ่มแผง 260px เปิดลิงก์จากด้านบน การกระโดดทันทีและการเลื่อนนุ่มนวลจบที่ระยะเลื่อน 260px เหมือนกัน พื้นที่ที่มองเห็นยังสูง 80px",
+      "ระยะเลื่อนสุดท้ายที่เป็นไปได้ต่างออกไป สองบล็อกรวมสูง 520px จึงเลื่อนได้สูงสุด 440px ลิงก์ End ระบุจุดหมายหนึ่งในเนื้อหา ถ้าจะไปล่างสุดต้องเลื่อนต่ออีก 180px ความต่างนี้ช่วยอธิบายกรณีที่ลิงก์ไปถูกตำแหน่งแต่ยังไม่เห็นบรรทัดท้าย ๆ"
+    ]
+  },
+  {
+    "id": "scroll-modes",
+    "keys": [
+      "auto",
+      "smooth"
+    ],
+    "en": [
+      "What the browser controls",
+      "For CSS scrolling behavior, go to the destination immediately. This is the default. A script can explicitly request another behavior for an individual call.",
+      "Ask the browser to animate the movement. It chooses the time and easing, can adapt to platform conventions and may ignore the request. Transition duration does not set the speed of this movement."
+    ],
+    "tw": [
+      "瀏覽器負責哪些部分",
+      "在 CSS 捲動行為中，這是立即前往目的地的預設值。程式可以在個別呼叫中明確要求其他行為。",
+      "請瀏覽器用動畫移動。時間與緩動方式由瀏覽器決定，也能配合平台慣例或略過要求。轉場持續時間無法設定這次移動的速度。"
+    ],
+    "cn": [
+      "浏览器负责哪些部分",
+      "在 CSS 滚动行为中，这是立即前往目的地的默认值。脚本可以在单次调用中明确要求其他行为。",
+      "请浏览器用动画移动。时间和缓动方式由浏览器决定，也能适应平台惯例或忽略请求。过渡持续时间无法设置这次移动的速度。"
+    ],
+    "ja": [
+      "ブラウザーが決めること",
+      "CSS のスクロール動作では移動先に即座に到達する初期値です。スクリプトから個別の呼び出しで別の動作を要求できます。",
+      "移動をアニメーションするようブラウザーに求めます。時間と緩急はブラウザーが決め、環境に合わせたり要求を無視したりできます。トランジションの時間でこの移動の速度は指定できません。"
+    ],
+    "ko": [
+      "브라우저가 결정하는 부분",
+      "CSS 스크롤 동작에서 목적지로 즉시 이동하는 기본값입니다. 스크립트가 개별 호출에서 다른 동작을 명시할 수 있습니다.",
+      "브라우저에 이동 애니메이션을 요청합니다. 브라우저가 시간과 완급을 정하고 플랫폼 관행에 맞추거나 요청을 무시할 수 있습니다. 전환 시간으로 이 이동 속도를 정할 수 없습니다."
+    ],
+    "th": [
+      "ส่วนที่เบราว์เซอร์ควบคุม",
+      "สำหรับพฤติกรรมการเลื่อนของ CSS ค่านี้ไปปลายทางทันทีและเป็นค่าเริ่มต้น สคริปต์อาจขอพฤติกรรมอื่นโดยตรงในการเรียกแต่ละครั้งได้",
+      "ขอให้เบราว์เซอร์ทำภาพเคลื่อนไหวขณะเลื่อน เบราว์เซอร์เลือกเวลาและจังหวะ อาจปรับตามแพลตฟอร์มหรือเพิกเฉยต่อคำขอ ระยะเวลาของการเปลี่ยนผ่านไม่ได้กำหนดความเร็วในการเลื่อนนี้"
+    ],
+    "source": "https://www.w3.org/TR/css-overflow-3/#smooth-scrolling"
+  },
+  {
+    "id": "scroll-owner",
+    "en": [
+      "Place the rule on the moving box",
+      "For a table of contents that navigates the whole page, set the behavior on the document root. In HTML that is `html`. A declaration on `body` does not propagate to the viewport. For links inside a separately scrolling reader, set the property on the reader itself. It does not inherit.",
+      "A fragment can require several containers to move. Picture a long article with a short code panel near the bottom. A link to the last line may scroll the page to reveal the panel and scroll the panel to reveal that line. Observe both positions. Each scrolling box uses its own behavior.",
+      "If nothing moves, check the link fragment against the target’s unique ID and confirm that the target is not already aligned."
+    ],
+    "tw": [
+      "把規則放在實際移動的盒子上",
+      "若目錄連結會導覽整頁，將捲動行為設在文件根元素。HTML 的根元素是 `html`。設在 `body` 上的宣告不會傳到檢視區。若連結位於獨立捲動的閱讀區內，將屬性設在閱讀區本身。這個屬性不會繼承。",
+      "片段連結可能需要移動多個容器。想像一篇長文底部附近有個較矮的程式碼面板。指向最後一行的連結可能讓頁面露出面板，也讓面板捲到那一行。觀察這兩個位置。每個捲動盒子都使用自己的行為設定。",
+      "若完全沒有移動，核對連結片段與目標的唯一 ID，也確認目標是否已經對齊。"
+    ],
+    "cn": [
+      "把规则放在实际移动的盒子上",
+      "如果目录链接会导航整页，将滚动行为设在文档根元素。HTML 的根元素是 `html`。设在 `body` 上的声明不会传递到视口。如果链接位于独立滚动的阅读区内，将属性设在阅读区本身。这个属性不会继承。",
+      "片段链接可能需要移动多个容器。想象一篇长文底部附近有个较矮的代码面板。指向最后一行的链接可能让页面露出面板，也让面板滚到那一行。观察这两个位置。每个滚动盒子都使用自己的行为设置。",
+      "如果完全没有移动，核对链接片段与目标的唯一 ID，也确认目标是否已经对齐。"
+    ],
+    "ja": [
+      "動くボックスに規則を置く",
+      "目次からページ全体を移動するなら文書のルートに動作を設定します。HTML では `html` です。`body` の宣言はビューポートに伝わりません。独立してスクロールする閲覧領域内のリンクなら、その領域自身に指定します。プロパティは継承されません。",
+      "フラグメントへの移動で複数のスクロールコンテナーが動く場合があります。長い記事の下のほうに背の低いコード欄があるとします。最終行へのリンクでページがコード欄を見せるために移動し、欄内もその行を見せるために動くことがあります。両方の位置を観察します。スクロールする各ボックスに独自の動作があります。",
+      "まったく動かない場合はリンクのフラグメントと対象の一意な ID を照合し、すでにその位置にそろっていないか確認します。"
+    ],
+    "ko": [
+      "움직이는 상자에 규칙 두기",
+      "목차가 페이지 전체를 탐색한다면 문서 루트에 동작을 지정합니다. HTML에서는 `html`입니다. `body`에 선언한 값은 뷰포트로 전달되지 않습니다. 별도로 스크롤하는 읽기 영역 안의 링크라면 해당 영역 자체에 속성을 지정합니다. 이 속성은 상속되지 않습니다.",
+      "프래그먼트 이동에 여러 컨테이너가 움직여야 할 수 있습니다. 긴 글 아래쪽에 높이가 낮은 코드 패널이 있다고 합시다. 마지막 줄로 연결된 링크가 패널을 보이도록 페이지를 스크롤하고 그 줄을 보이도록 패널도 스크롤할 수 있습니다. 두 위치 모두 관찰합니다. 각 스크롤 상자는 자신의 동작을 씁니다.",
+      "아무것도 움직이지 않으면 링크 프래그먼트와 대상의 고유 ID를 대조하고 이미 정렬된 상태인지 확인합니다."
+    ],
+    "th": [
+      "ใส่กฎที่กล่องซึ่งเคลื่อนจริง",
+      "ถ้าลิงก์ในสารบัญทำให้เลื่อนทั้งหน้า ให้กำหนดพฤติกรรมที่รากเอกสาร ใน HTML คือ `html` การประกาศบน `body` ไม่ส่งต่อไปยังวิวพอร์ต สำหรับลิงก์ในพื้นที่อ่านที่เลื่อนแยก ให้ตั้งพร็อพเพอร์ตีที่พื้นที่อ่านเอง เพราะค่านี้ไม่สืบทอด",
+      "การไปยังส่วนหนึ่งของเอกสารอาจต้องเลื่อนหลายกล่อง ลองนึกถึงบทความยาวที่มีแผงโค้ดเตี้ยใกล้ท้ายหน้า ลิงก์ไปบรรทัดสุดท้ายอาจเลื่อนหน้าให้เห็นแผงและเลื่อนแผงให้เห็นบรรทัดนั้น ดูตำแหน่งทั้งคู่ กล่องเลื่อนแต่ละใบใช้พฤติกรรมของตัวเอง",
+      "หากไม่มีอะไรเคลื่อน ให้เทียบส่วนระบุตำแหน่งของลิงก์กับ ID ที่ไม่ซ้ำของเป้าหมาย และดูว่าเป้าหมายอยู่ตรงตำแหน่งแล้วหรือไม่"
+    ]
+  },
+  {
+    "id": "motion-preference",
+    "en": [
+      "Make motion optional for fragment links",
+      "Keep the default jump as the baseline. Add smooth movement only when the user has expressed no preference for reducing motion. In Master CSS, place `(scroll-behavior:smooth)@motion-safe` on the scrolling section. The preset wraps the declaration in the same media query as the native version.",
+      "Try the two links, turn on reduced motion and try again. The destinations and the ability to reach them stay the same. Test on a long route as well as a short one. Movement that feels subtle between neighboring headings can become disorienting across a whole chapter."
+    ],
+    "tw": [
+      "讓片段連結的動態效果可選擇",
+      "以預設的立即跳轉為基礎。只有使用者未表示要減少動態效果時，才加入平滑移動。在 Master CSS 中，將 `(scroll-behavior:smooth)@motion-safe` 加在捲動區段上。預設集會用與原生版本相同的媒體查詢包住宣告。",
+      "先試兩個連結，再開啟減少動態效果重試。兩個連結都應能到達原來的目的地。除了短距離，也要測試長距離。相鄰標題間不明顯的移動，跨越整個章節時可能讓人失去方向感。"
+    ],
+    "cn": [
+      "让片段链接的动态效果可选",
+      "以默认的立即跳转为基础。只有用户未表示要减少动态效果时，才加入平滑移动。在 Master CSS 中，将 `(scroll-behavior:smooth)@motion-safe` 加在滚动区块上。预设会用与原生版本相同的媒体查询包住声明。",
+      "先试两个链接，再打开减少动态效果重试。两个链接都应该能到达原来的目的地。除了短距离，也要测试长距离。相邻标题间不明显的移动，跨越整个章节时可能让人失去方向感。"
+    ],
+    "ja": [
+      "フラグメント移動の動きを選べるようにする",
+      "初期状態は即座に移動するままにします。利用者が動きの軽減を希望していない場合だけ滑らかにします。Master CSS なら `(scroll-behavior:smooth)@motion-safe` をスクロールする区画に指定します。プリセットが標準の例と同じメディアクエリーで宣言を囲みます。",
+      "二つのリンクを試し、動きを抑える設定を有効にしてもう一度試します。どちらも元と同じ位置に到達するはずです。短距離だけでなく長距離も試します。隣の見出しまでならわずかに感じる動きでも、一章をまたぐと位置を見失う原因になります。"
+    ],
+    "ko": [
+      "프래그먼트 링크의 움직임을 선택 사항으로 두기",
+      "기본 상태는 즉시 이동으로 둡니다. 사용자가 동작 줄이기를 요청하지 않은 경우에만 부드러운 이동을 추가합니다. Master CSS에서는 스크롤 구역에 `(scroll-behavior:smooth)@motion-safe`를 적용합니다. 프리셋이 일반 CSS 예제와 같은 미디어 쿼리로 선언을 감쌉니다.",
+      "두 링크를 시험하고 동작 줄이기를 켠 뒤 다시 시도합니다. 두 링크 모두 전과 같은 위치로 이동해야 합니다. 짧은 거리뿐 아니라 긴 거리도 시험합니다. 이웃 제목 사이에서는 미세한 움직임도 한 장 전체를 건너면 방향을 잃게 할 수 있습니다."
+    ],
+    "th": [
+      "ทำให้การเคลื่อนไหวของลิงก์ภายในเป็นทางเลือก",
+      "ใช้การกระโดดทันทีตามค่าเริ่มต้นเป็นพื้นฐาน เพิ่มการเลื่อนนุ่มนวลเฉพาะเมื่อผู้ใช้ไม่ได้ขอลดการเคลื่อนไหว ใน Master CSS ใส่ `(scroll-behavior:smooth)@motion-safe` ที่ส่วนเลื่อน พรีเซ็ตจะครอบการประกาศด้วยมีเดียคิวรีเดียวกับแบบ CSS ปกติ",
+      "ลองทั้งสองลิงก์ เปิดค่าลดการเคลื่อนไหวแล้วลองซ้ำ ทั้งสองลิงก์ควรยังพาคุณไปที่เดิมได้ ทดสอบทั้งระยะสั้นและไกล การเคลื่อนที่ดูเล็กน้อยระหว่างหัวข้อข้างกันอาจทำให้หลงตำแหน่งเมื่อข้ามทั้งบท"
+    ],
+    "css": ".reader {\n  height: 6rem;\n  overflow: auto;\n}\n\n.reader div {\n  min-height: 16rem;\n}\n\n@media (prefers-reduced-motion: no-preference) {\n  .reader {\n    scroll-behavior: smooth;\n  }\n}",
+    "html": "<a href=\"#morning\">Morning</a> · <a href=\"#night\">Night</a>\n<section class=\"reader\" tabindex=\"0\" aria-label=\"Schedule\">\n  <div id=\"morning\">Morning departures</div>\n  <div id=\"night\">Night departures</div>\n</section>",
+    "classes": "(scroll-behavior:smooth)@motion-safe"
+  },
+  {
+    "id": "script-option",
+    "en": [
+      "Know when a script overrides CSS",
+      "In a call to `scrollIntoView()`, omitting the behavior option or passing `behavior: \"auto\"` lets the computed CSS behavior guide the scroll. Passing `behavior: \"smooth\"` explicitly requests animation, even if your reduced-motion rule sets CSS to `auto`. Check the script when an interface still moves after a preference change.",
+      "For an immediate jump during state restoration, the API also accepts `behavior: \"instant\"`. That spelling belongs to the script option. The CSS property accepts only its two keywords. Keep the policy in one place when possible so a component and a page script do not disagree."
+    ],
+    "tw": [
+      "確認程式何時覆寫 CSS",
+      "呼叫 `scrollIntoView()` 時，省略行為選項或傳入 `behavior: \"auto\"`，會依 CSS 的計算值決定捲動方式。明確傳入 `behavior: \"smooth\"` 則會要求動畫，即使減少動態效果的規則已將 CSS 設為 `auto`。若變更偏好後介面仍在移動，就要檢查程式。",
+      "恢復狀態時若要立即跳轉，API 也接受 `behavior: \"instant\"`。這個寫法屬於程式選項。CSS 屬性只接受前述兩個關鍵字。盡可能集中設定，避免元件與頁面程式各自決定不同的行為。"
+    ],
+    "cn": [
+      "确认脚本何时覆盖 CSS",
+      "调用 `scrollIntoView()` 时，省略行为选项或传入 `behavior: \"auto\"`，会根据 CSS 的计算值决定滚动方式。明确传入 `behavior: \"smooth\"` 则会请求动画，即使减少动态效果的规则已将 CSS 设为 `auto`。如果更改偏好后界面仍在移动，就要检查脚本。",
+      "恢复状态时如果要立即跳转，API 也接受 `behavior: \"instant\"`。这个写法属于脚本选项。CSS 属性只接受前面两个关键字。尽可能集中设置，避免组件与页面脚本各自决定不同的行为。"
+    ],
+    "ja": [
+      "スクリプトが CSS を上書きする場合",
+      "`scrollIntoView()` の呼び出しで動作の指定を省くか `behavior: \"auto\"` を渡すと、CSS の計算値に従ってスクロールします。`behavior: \"smooth\"` を明示すると、動きを減らす規則で CSS が `auto` でもアニメーションを要求します。設定変更後も画面が動くならスクリプトを調べます。",
+      "状態の復元時に即座に移動するなら、API は `behavior: \"instant\"` も受け付けます。この書き方はスクリプトのオプションです。CSS プロパティには二つのキーワードだけが使えます。部品とページのスクリプトで動作が食い違わないよう、できるだけ設定を一か所にまとめます。"
+    ],
+    "ko": [
+      "스크립트가 CSS를 덮어쓰는 경우",
+      "`scrollIntoView()` 호출에서 동작 옵션을 생략하거나 `behavior: \"auto\"`를 전달하면 CSS 계산값에 따라 스크롤합니다. `behavior: \"smooth\"`를 명시하면 동작 줄이기 규칙이 CSS를 `auto`로 지정해도 애니메이션을 요청합니다. 설정 변경 후에도 인터페이스가 움직이면 스크립트를 확인합니다.",
+      "상태 복원 시 즉시 이동하려면 API에 `behavior: \"instant\"`도 쓸 수 있습니다. 이 표기는 스크립트 옵션입니다. CSS 속성은 두 키워드만 받습니다. 컴포넌트와 페이지 스크립트가 다른 결정을 하지 않도록 가능한 한 설정을 한곳에 둡니다."
+    ],
+    "th": [
+      "รู้ว่าเมื่อใดสคริปต์ควบคุมแทน CSS",
+      "เมื่อเรียก `scrollIntoView()` หากละตัวเลือกพฤติกรรมหรือส่ง `behavior: \"auto\"` จะใช้ค่าที่คำนวณของ CSS กำหนดการเลื่อน การส่ง `behavior: \"smooth\"` โดยตรงจะขอภาพเคลื่อนไหวแม้กฎลดการเคลื่อนไหวกำหนด CSS เป็น `auto` หากหน้าจอยังเคลื่อนหลังเปลี่ยนค่ากำหนดให้ตรวจสคริปต์",
+      "เมื่อต้องการกระโดดทันทีขณะคืนสถานะ API ยังรับ `behavior: \"instant\"` รูปแบบนี้เป็นตัวเลือกของสคริปต์ พร็อพเพอร์ตี CSS รับเพียงสองคำหลักเท่านั้น รวมกฎไว้ที่เดียวเมื่อทำได้เพื่อให้คอมโพเนนต์และสคริปต์ของหน้าใช้พฤติกรรมตรงกัน"
+    ],
+    "source": "https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollIntoView"
+  },
+  {
+    "id": "landing-offset",
+    "en": [
+      "Correct a landing hidden under a header",
+      "If the movement is smooth but a heading settles behind a sticky bar, keep the movement setting and fix the alignment. Reserve the height of a shared bar with `scroll-padding-top` on the scroller. Add `scroll-margin-top` on a particular heading only if it needs extra clearance.",
+      "A 48px shared inset and an 8px target margin can put the heading 56px below the top when the requested position is reachable. Check the last heading as well. If little content follows it, the browser may reach the bottom before the heading can reach that exact position."
+    ],
+    "tw": [
+      "修正被頁首遮住的落點",
+      "若移動很平滑，標題卻停在吸附列後面，保留移動設定，改調整對齊方式。在捲動容器上用 `scroll-padding-top` 預留共用列的高度。只有個別標題需要額外空間時，才在標題上加入 `scroll-margin-top`。",
+      "若能捲到指定位置，共用的 48px 內縮加上目標的 8px 外距，可讓標題停在頂端下方 56px。也檢查最後一個標題。若它後方內容很少，瀏覽器可能在標題抵達指定位置之前就已經到底。"
+    ],
+    "cn": [
+      "修正被页头遮住的落点",
+      "如果移动很平滑，标题却停在吸顶栏后面，保留移动设置，改为调整对齐方式。在滚动容器上用 `scroll-padding-top` 预留共用栏的高度。只有单个标题需要额外空间时，才在标题上加入 `scroll-margin-top`。",
+      "如果能滚动到指定位置，共用的 48px 内缩加上目标的 8px 外边距，可以让标题停在顶部下方 56px。也检查最后一个标题。如果它后面的内容很少，浏览器可能在标题到达指定位置之前就已经到底。"
+    ],
+    "ja": [
+      "ヘッダーに隠れた到着位置を直す",
+      "移動は滑らかでも見出しが追従バーの裏に止まるなら、動きの設定は維持して位置を調整します。スクロールコンテナーの `scroll-padding-top` で共通バーの高さを確保します。特定の見出しにさらに余裕が必要な場合だけ `scroll-margin-top` を加えます。",
+      "その位置へ移動できる場合、共通の 48px と対象のマージン 8px で見出しは上端から 56px 下に止まります。最後の見出しも確認します。後続の内容が少ないと指定位置に届く前に最下部に達する場合があります。"
+    ],
+    "ko": [
+      "머리글에 가려지는 도착 위치 수정하기",
+      "움직임은 부드러운데 제목이 상단에 붙은 막대 뒤에서 멈추면 이동 설정은 유지하고 정렬을 고칩니다. 스크롤 컨테이너의 `scroll-padding-top`으로 공통 막대 높이를 확보합니다. 특정 제목에 더 많은 여백이 필요할 때만 그 제목에 `scroll-margin-top`을 추가합니다.",
+      "지정 위치에 도달할 수 있을 때 공통 여백 48px과 대상 마진 8px을 더하면 제목이 위에서 56px 아래에 놓입니다. 마지막 제목도 확인합니다. 뒤에 내용이 적으면 제목이 지정 위치에 닿기 전에 맨 아래에 도달할 수 있습니다."
+    ],
+    "th": [
+      "แก้จุดหยุดที่ถูกส่วนหัวบัง",
+      "ถ้าเลื่อนนุ่มนวลแต่หัวข้อไปหยุดหลังแถบติดขอบ ให้คงการเคลื่อนไหวไว้แล้วแก้การจัดตำแหน่ง ใช้ `scroll-padding-top` บนกล่องเลื่อนเพื่อกันความสูงแถบที่ใช้ร่วมกัน เพิ่ม `scroll-margin-top` ที่หัวข้อเฉพาะเมื่อต้องการระยะเพิ่ม",
+      "หากเลื่อนไปถึงตำแหน่งที่ขอได้ ระยะร่นร่วม 48px กับระยะขอบเป้าหมาย 8px จะวางหัวข้อใต้ขอบบน 56px ตรวจหัวข้อสุดท้ายด้วย ถ้าเนื้อหาถัดไปมีน้อย เบราว์เซอร์อาจถึงล่างสุดก่อนที่หัวข้อจะถึงตำแหน่งนั้น"
+    ],
+    "css": ".reader-with-bar {\n  height: 16rem;\n  overflow: auto;\n  scroll-padding-top: 48px;\n}\n\n.reader-with-bar .featured {\n  scroll-margin-top: 8px;\n}"
+  }
+]

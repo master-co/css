@@ -1,0 +1,103 @@
+[
+  {
+    "id": "measure-three-boxes",
+    "en": [
+      "Why the border is only four pixels tall",
+      "Inspect the article and each float separately. A has a `20px` line and `6px` of padding above and below, so it occupies `32px`. B has a specified content height of `64px` with the same padding, bringing its total to `76px`. Both fit on one row.",
+      "The ordinary parent has no lines or other children in normal flow to give it height. Its content height is zero. Only the two `2px` borders remain. With `flow-root` the parent includes B’s bottom edge and its border box grows to `80px`."
+    ],
+    "tw": [
+      "為什麼外框只有四像素高？",
+      "分別檢查文章區塊和兩個浮動盒。A 有一行 `20px` 高的文字，上下各加 `6px` 內距，總高 `32px`。B 的內容高度指定為 `64px`，加上相同內距後共 `76px`。兩者能排在同一行。",
+      "在一般區塊中，沒有任何一般流內的文字行或其他子元素撐高父元素。內容高度為零，只剩上下兩條 `2px` 的邊框。改用 `flow-root` 後，父元素會納入 B 的下緣，邊框盒高度增至 `80px`。"
+    ],
+    "cn": [
+      "为什么外框只有四像素高？",
+      "分别检查文章区块和两个浮动盒。A 有一行 `20px` 高的文字，上下各有 `6px` 内边距，总高 `32px`。B 指定的内容高度为 `64px`，加上相同的内边距后共 `76px`。两者能排在同一行。",
+      "普通块中没有常规流里的文本行或其他子元素撑起父元素。内容高度为零，只剩上下两条 `2px` 的边框。使用 `flow-root` 后，父元素会把 B 的下边缘算进去，边框盒高度增至 `80px`。"
+    ],
+    "ja": [
+      "枠の高さが 4 ピクセルしかない理由",
+      "記事と各浮動ボックスを個別に調べます。A は行の高さが `20px` で上下に `6px` ずつのパディングがあり、合計 `32px` です。B は内容の高さが `64px` で、同じパディングを足すと `76px` です。両方が横に並びます。",
+      "通常のブロックでは、親の高さを決める通常フローの行や子要素がありません。内容の高さはゼロで、上下の `2px` の枠線だけが残ります。`flow-root` にすると B の下端までが含まれ、親のボーダーボックスは `80px` になります。"
+    ],
+    "ko": [
+      "테두리까지 높이가 4픽셀뿐인 이유",
+      "본문과 떠 있는 두 상자를 따로 검사하세요. A는 줄 높이 `20px`에 위아래 안쪽 여백이 각각 `6px`이므로 총 `32px`입니다. B는 콘텐츠 높이를 `64px`로 지정했고 같은 안쪽 여백을 더하면 `76px`입니다. 둘은 한 줄에 들어갑니다.",
+      "일반 블록인 부모의 높이를 정할 일반 흐름의 줄이나 다른 자식이 없습니다. 콘텐츠 높이는 0이고 위아래 `2px` 테두리만 남습니다. `flow-root`를 적용하면 B의 아래쪽 끝까지 포함하므로 부모의 테두리 상자 높이가 `80px`이 됩니다."
+    ],
+    "th": [
+      "ทำไมกรอบจึงสูงแค่สี่พิกเซล",
+      "ตรวจกล่องบทความและกล่องลอยแต่ละกล่องแยกกัน A มีบรรทัดสูง `20px` บวกระยะขอบในบนและล่างด้านละ `6px` จึงสูงรวม `32px` ส่วน B กำหนดความสูงเนื้อหาไว้ที่ `64px` เมื่อบวกระยะขอบในเท่ากันจะได้ `76px` ทั้งสองกล่องวางในแถวเดียวกันได้",
+      "เมื่อกล่องแม่เป็นบล็อกธรรมดา จะไม่มีบรรทัดหรือองค์ประกอบลูกอื่นในกระแสปกติมากำหนดความสูง เนื้อหาจึงสูงเป็นศูนย์ เหลือเพียงเส้นขอบบนและล่างด้านละ `2px` เมื่อใช้ `flow-root` กล่องแม่จะนับถึงขอบล่างของ B ทำให้ความสูงรวมเส้นขอบเป็น `80px`"
+    ],
+    "source": "https://www.w3.org/TR/CSS22/visudet.html#root-height"
+  },
+  {
+    "id": "force-another-row",
+    "en": [
+      "Narrow the parent to expose a fixed-height fix",
+      "Each float needs `64px` of width including padding. Temporarily set the article’s content width to `120px`. The pair requires `128px`, so B drops below A. Keep `flow-root` and try `height: 76px` on the parent. B now extends `32px` past the content area. Restore `height: auto` and the content area grows to `108px`, the sum of both rows.",
+      "Try adding a bottom margin to B. The formatting context includes the float’s bottom margin edge. A shadow can still paint outside that edge because it adds no layout space."
+    ],
+    "tw": [
+      "縮窄父元素，驗證固定高度的問題",
+      "每個浮動盒含內距需要 `64px` 寬。暫時將文章的內容寬度改成 `120px`。兩者並排需要 `128px`，因此 B 會移到 A 下方。保留 `flow-root`，試著在父元素設定 `height: 76px`。這時 B 會超出內容區 `32px`。恢復 `height: auto`，內容區會長到兩行合計的 `108px`。",
+      "再替 B 加上底部外距。這個格式化上下文會把浮動盒的下外距邊緣也算進去。陰影不佔排版空間，所以仍可能畫到邊緣之外。"
+    ],
+    "cn": [
+      "缩窄父元素，验证固定高度的问题",
+      "每个浮动盒含内边距需要 `64px` 宽。暂时把文章的内容宽度改成 `120px`。两者并排需要 `128px`，因此 B 会移到 A 下方。保留 `flow-root`，试着给父元素设置 `height: 76px`。此时 B 会超出内容区域 `32px`。恢复 `height: auto`，内容区域就会长到两行合计的 `108px`。",
+      "再给 B 添加下外边距。这个格式化上下文会把浮动盒的下外边距边缘也算进去。阴影不占布局空间，所以仍可能绘制到边缘之外。"
+    ],
+    "ja": [
+      "親を狭くして固定の高さを検証する",
+      "各フロートの幅はパディングを含めて `64px` です。記事の内容幅を一時的に `120px` にします。横に並べるには `128px` 必要なので B は A の下に移ります。`flow-root` のまま親に `height: 76px` を指定すると、B は内容領域から `32px` はみ出します。`height: auto` に戻すと、内容領域は 2 行の合計 `108px` まで伸びます。",
+      "B に下マージンも付けてみてください。この整形コンテキストにはフロートの下マージンの端までが含まれます。影はレイアウト上の場所を取らないため、その端を越えて描かれることがあります。"
+    ],
+    "ko": [
+      "부모를 좁혀 고정 높이의 한계 확인하기",
+      "떠 있는 각 상자는 안쪽 여백을 포함한 너비가 `64px`입니다. 본문의 콘텐츠 너비를 잠시 `120px`로 줄이세요. 두 상자를 나란히 놓으려면 `128px`이 필요하므로 B가 A 아래로 내려갑니다. `flow-root`를 유지한 채 부모에 `height: 76px`을 지정하면 B가 콘텐츠 영역에서 `32px` 벗어납니다. `height: auto`로 되돌리면 콘텐츠 영역이 두 줄의 합인 `108px`까지 늘어납니다.",
+      "B에 아래쪽 바깥 여백도 추가해 보세요. 이 서식 맥락은 플로트의 아래쪽 바깥 여백 끝까지 포함합니다. 그림자는 레이아웃에서 자리를 차지하지 않으므로 바깥으로 그려질 수 있습니다."
+    ],
+    "th": [
+      "ลองลดความกว้างกล่องแม่เพื่อดูข้อเสียของการตรึงความสูง",
+      "กล่องลอยแต่ละใบกว้างรวมระยะขอบใน `64px` ลองปรับความกว้างเนื้อหาบทความชั่วคราวเป็น `120px` สองกล่องต้องการ `128px` เพื่อวางคู่กัน B จึงตกลงไปอยู่ใต้ A คง `flow-root` ไว้แล้วลองตั้ง `height: 76px` ให้กล่องแม่ กล่อง B จะล้นบริเวณเนื้อหาไป `32px` เมื่อเปลี่ยนกลับเป็น `height: auto` พื้นที่เนื้อหาจะขยายเป็น `108px` เท่ากับความสูงรวมสองแถว",
+      "ลองเพิ่มระยะขอบนอกใต้ B บริบทการจัดรูปแบบนี้นับถึงขอบนอกสุดของระยะดังกล่าว แต่เงายังวาดออกไปนอกขอบนั้นได้เพราะไม่กินพื้นที่ในเลย์เอาต์"
+    ]
+  },
+  {
+    "id": "choose-boundary",
+    "en": [
+      "Place the boundary around one story",
+      "Apply `flow-root` to each teaser that owns a thumbnail. Putting it only on a list enclosing several teasers may fix the height of the list while the next headline still wraps beside the previous picture.",
+      "If text inside a teaser should stop wrapping at a particular heading, use `clear: both` on that heading. Test with only one line of text, then with a long summary. The next story should start below whichever ends last, the text or the picture."
+    ],
+    "tw": [
+      "讓每篇報導各自包住縮圖",
+      "把 `flow-root` 放在每個含縮圖的摘要區塊上。若只套用在包住多篇摘要的清單，清單的高度可能正常，下一則標題卻仍會排到前一張圖旁邊。",
+      "若摘要內的文字應該從某個標題開始停止環繞，就替該標題加上 `clear: both`。分別測試只有一行文字和較長的摘要。下一則報導應從文字與圖片之中位置較低的底部開始。"
+    ],
+    "cn": [
+      "让每篇报道单独包住缩略图",
+      "把 `flow-root` 应用到每个含缩略图的摘要块上。如果只应用到包裹多篇摘要的列表上，列表高度可能恢复正常，但下一篇的标题仍会排到前一张图旁边。",
+      "如果摘要中的文字应该从某个标题开始停止环绕，就给该标题加上 `clear: both`。分别测试只有一行文字和较长的摘要。下一篇报道应该从文字与图片两者底部较低的位置开始。"
+    ],
+    "ja": [
+      "記事ごとにフロートを収める",
+      "サムネイルがある記事の概要ごとに `flow-root` を指定します。複数の記事をまとめるリストにだけ指定すると、リストの高さは直っても、次の見出しが前の画像の横に回り込むことがあります。",
+      "記事の途中の見出しで回り込みを止めたいときは、その見出しに `clear: both` を指定します。概要が 1 行のときと長いときの両方を試しましょう。次の記事は文字と画像のうち下まで続くほうの後から始まるはずです。"
+    ],
+    "ko": [
+      "기사마다 썸네일을 감싸는 경계 만들기",
+      "썸네일이 있는 각 기사 요약에 `flow-root`를 적용하세요. 여러 요약을 감싸는 목록에만 적용하면 목록 높이는 정상으로 돌아와도 다음 기사 제목이 이전 이미지 옆에 놓일 수 있습니다.",
+      "요약 중간의 특정 제목부터 옆으로 흐르지 않게 하려면 그 제목에 `clear: both`를 지정하세요. 요약이 한 줄일 때와 길 때를 모두 시험합니다. 다음 기사는 텍스트와 이미지 중 더 아래로 내려간 쪽이 끝난 뒤에 시작해야 합니다."
+    ],
+    "th": [
+      "กำหนดขอบเขตแยกแต่ละข่าว",
+      "ใช้ `flow-root` กับกล่องสรุปข่าวแต่ละกล่องที่มีภาพย่อ หากใส่เฉพาะรายการที่ครอบหลายข่าว ความสูงของรายการอาจถูกต้องแล้ว แต่พาดหัวถัดไปยังไหลไปอยู่ข้างภาพของข่าวก่อนหน้าได้",
+      "หากต้องการให้ข้อความภายในข่าวหยุดล้อมภาพตั้งแต่หัวข้อใด ให้กำหนด `clear: both` ที่หัวข้อนั้น ลองทดสอบทั้งแบบสรุปบรรทัดเดียวและแบบยาว ข่าวถัดไปควรเริ่มหลังจากทั้งข้อความและรูปภาพจบลงแล้ว"
+    ],
+    "css": ".teaser {\n  display: flow-root;\n}\n.teaser > img {\n  float: left;\n  width: min(6rem, 40%);\n  height: auto;\n  margin-right: 0.75rem;\n}"
+  }
+]

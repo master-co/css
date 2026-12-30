@@ -1,0 +1,129 @@
+[
+  {
+    "id": "one-second-sample",
+    "keys": [
+      "2s",
+      "4s",
+      "300ms",
+      "0s",
+      "auto"
+    ],
+    "en": [
+      "How far does the arrow turn in one second?",
+      "One second uses half the cycle. The angle is 180 degrees and the arrow points down.",
+      "Doubling the duration halves the angular speed. At the same point in time the arrow has turned 90 degrees to the right in this left-to-right example.",
+      "The paused sample has already passed the end of this short cycle. With no forward fill the arrow uses its ordinary upright orientation.",
+      "The animation takes effect instantaneously. There are no intermediate angles to inspect. Start and end events can still fire.",
+      "CSS Animations Level 2 sets this as the initial value. On the default document timeline, `getComputedStyle()` still reports `0s` for compatibility with Level 1. On a supported scroll timeline the browser fits the cycles to the available progress range."
+    ],
+    "tw": [
+      "一秒後箭頭轉了多少",
+      "一秒占週期的一半。轉過 180 度，箭頭朝下。",
+      "時長加倍後角速度減半。在這個由左到右的範例中，經過同樣的時間，箭頭向右轉了 90 度。",
+      "暫停的位置已超過這段短週期的終點。由於沒有保留結束狀態，箭頭維持平時朝上的方向。",
+      "動畫瞬間完成，沒有中間角度可觀察。開始與結束事件仍可能觸發。",
+      "CSS Animations Level 2 將此值設為初始值。為了與 Level 1 相容，在預設的文件時間軸上，`getComputedStyle()` 仍會回傳 `0s`。改用捲動時間軸時，支援此功能的瀏覽器會依可用的進度範圍調整每個週期的長度。"
+    ],
+    "cn": [
+      "一秒后箭头转了多少",
+      "一秒占周期的一半。转过 180 度，箭头朝下。",
+      "时长加倍后角速度减半。在这个从左到右的示例中，经过同样的时间，箭头向右转了 90 度。",
+      "暂停的位置已超过这段短周期的终点。由于没有保留结束状态，箭头保持平时朝上的方向。",
+      "动画瞬间完成，没有中间角度可观察。开始和结束事件仍可能触发。",
+      "CSS Animations Level 2 将此值设为初始值。为了与 Level 1 兼容，在默认的文档时间轴上，`getComputedStyle()` 仍返回 `0s`。改用滚动时间轴时，支持此功能的浏览器会根据可用的进度范围调整每个周期的长度。"
+    ],
+    "ja": [
+      "1 秒で矢印はどこまで回るか",
+      "1 秒は周期の半分です。180 度回転して矢印が下を向きます。",
+      "時間を倍にすると角速度が半分になります。左から右に書くこの例では、同じ時点で矢印が右に 90 度回転しています。",
+      "一時停止した時点で短い周期はすでに終わっています。終了時の状態を保持していないので、矢印は通常どおり上を向きます。",
+      "アニメーションが一瞬で終わるため、途中の角度を観察できません。開始と終了のイベントは発生し得ます。",
+      "CSS Animations Level 2 での初期値です。既定の文書タイムラインでは、Level 1 との互換性を保つため `getComputedStyle()` は引き続き `0s` を返します。対応ブラウザーでスクロールタイムラインを使う場合、利用できる進行範囲に合わせて各周期の長さが決まります。"
+    ],
+    "ko": [
+      "1초 동안 화살표가 회전한 각도",
+      "1초는 한 주기의 절반입니다. 180도 돌아 화살표가 아래를 향합니다.",
+      "재생 시간이 두 배가 되면 각속도는 절반이 됩니다. 왼쪽에서 오른쪽으로 쓰는 이 예제에서는 같은 시점에 화살표가 오른쪽으로 90도 돌아 있습니다.",
+      "일시 정지한 시점에 짧은 주기가 이미 끝났습니다. 마지막 상태를 유지하지 않아서 화살표가 원래대로 위를 향합니다.",
+      "애니메이션이 즉시 끝납니다. 관찰할 중간 각도가 없습니다. 시작 및 종료 이벤트는 발생할 수 있습니다.",
+      "CSS Animations Level 2의 초깃값입니다. 기본 문서 타임라인에서는 Level 1과의 호환성을 위해 `getComputedStyle()`이 여전히 `0s`를 반환합니다. 스크롤 타임라인을 지원하는 브라우저에서 해당 타임라인을 쓰면 사용 가능한 진행 범위에 맞춰 각 주기의 길이가 정해집니다."
+    ],
+    "th": [
+      "ในหนึ่งวินาทีลูกศรหมุนไปเท่าไร",
+      "หนึ่งวินาทีเท่ากับครึ่งรอบ ลูกศรหมุนไป 180 องศาและชี้ลง",
+      "เมื่อเพิ่มระยะเวลาเป็นสองเท่า ความเร็วเชิงมุมจะลดลงครึ่งหนึ่ง ในตัวอย่างที่เขียนจากซ้ายไปขวานี้ ลูกศรหมุนไปทางขวา 90 องศาในเวลาเท่ากัน",
+      "จุดที่หยุดไว้เลยเวลาจบรอบสั้นนี้แล้ว เมื่อไม่คงสถานะสุดท้ายไว้ ลูกศรจึงชี้ขึ้นตามปกติ",
+      "แอนิเมชันจบในทันที จึงไม่มีมุมระหว่างทางให้ตรวจดู แต่ยังเกิดเหตุการณ์เริ่มและจบได้",
+      "CSS Animations Level 2 กำหนดค่านี้เป็นค่าเริ่มต้น บนไทม์ไลน์เริ่มต้นของเอกสาร `getComputedStyle()` ยังคงคืนค่า `0s` เพื่อให้เข้ากันได้กับ Level 1 หากใช้ไทม์ไลน์การเลื่อนในเบราว์เซอร์ที่รองรับ ระบบจะจัดความยาวของรอบให้พอดีกับช่วงความคืบหน้าที่ใช้ได้"
+    ]
+  },
+  {
+    "id": "one-deadline",
+    "en": [
+      "Finish two movements at the same time",
+      "A saved indicator should settle in 600ms. Its label fades in once. The underline expands and contracts, so give it two alternating passes of 300ms. Both effects finish together even though their per-cycle durations differ.",
+      "If both effects need a 100ms lead-in and the deadline stays at 600ms, give the fade 500ms and each underline pass 250ms. Set the shared delay once. It applies to both names and runs only before the first pass."
+    ],
+    "tw": [
+      "讓兩個動作同時結束",
+      "希望儲存完成的提示在 600ms 內停穩。標籤淡入一次，底線則先伸長再縮短，因此給底線兩個方向交替、各 300ms 的週期。雖然單次時長不同，兩個效果仍會同時結束。",
+      "若兩個效果都要先等 100ms，仍須在 600ms 內結束，淡入可用 500ms，底線每次用 250ms。共用的延遲只需設定一次，兩個名稱都會套用，且只在第一次播放前等待。"
+    ],
+    "cn": [
+      "让两个动作同时结束",
+      "希望保存完成的提示在 600ms 内停稳。标签淡入一次，下划线则先伸长再缩短，因此给下划线两个方向交替、各 300ms 的周期。虽然单次时长不同，两个效果仍会同时结束。",
+      "如果两个效果都要先等 100ms，仍需在 600ms 内结束，淡入可用 500ms，下划线每次用 250ms。共用的延迟只需设置一次，两个名称都会应用，且只在第一次播放前等待。"
+    ],
+    "ja": [
+      "二つの動きを同時に終える",
+      "保存完了の表示を 600ms で落ち着かせます。ラベルは一度フェードインします。下線は伸びてから縮むので、方向を交互に変えて 300ms ずつ 2 回再生します。1 周の時間が違っても同時に終わります。",
+      "両方とも 100ms 待ってから始め、600ms で終えたい場合は、フェードに 500ms、下線に 1 周 250ms を割り当てます。共通の遅延を一つ指定すれば両方の名前に適用され、最初の再生前だけ待ちます。"
+    ],
+    "ko": [
+      "두 동작을 동시에 끝내기",
+      "저장 완료 표시의 움직임을 600ms 안에 마칩니다. 레이블은 한 번 서서히 나타납니다. 밑줄은 늘어났다가 줄어드므로 방향을 바꿔 가며 300ms씩 두 번 재생합니다. 한 주기의 길이는 달라도 두 효과가 동시에 끝납니다.",
+      "두 효과가 모두 100ms 기다렸다가 시작하고 600ms 안에 끝나야 한다면 레이블에 500ms, 밑줄 한 주기에 250ms를 배정합니다. 공통 지연은 한 번만 지정하면 두 이름에 모두 적용되고 첫 재생 전에만 기다립니다."
+    ],
+    "th": [
+      "ให้สองการเคลื่อนไหวจบพร้อมกัน",
+      "ต้องการให้ตัวบ่งชี้ว่าบันทึกแล้วหยุดนิ่งภายใน 600ms ป้ายค่อย ๆ ปรากฏครั้งเดียว ส่วนเส้นใต้ยืดออกแล้วหดกลับ จึงให้เล่นสลับทิศสองรอบ รอบละ 300ms ทั้งสองเอฟเฟกต์จบพร้อมกันแม้ใช้เวลาต่อรอบต่างกัน",
+      "หากต้องรอ 100ms ทั้งคู่และยังต้องจบภายใน 600ms ให้เวลาป้าย 500ms และให้เส้นใต้รอบละ 250ms กำหนดเวลาหน่วงร่วมกันครั้งเดียว ค่าจะใช้กับทั้งสองชื่อและรอเฉพาะก่อนเล่นรอบแรก"
+    ],
+    "css": ".saved {\n  padding-bottom: 2px;\n  background: linear-gradient(#168361, #168361)\n    center bottom / 0 2px no-repeat;\n}\n@keyframes reveal {\n  from { opacity: .5; }\n  to { opacity: 1; }\n}\n@keyframes underline {\n  from { background-size: 0 2px; }\n  to { background-size: 100% 2px; }\n}\n@media (prefers-reduced-motion: no-preference) {\n  .saved {\n    animation-name: reveal, underline;\n    animation-duration: 600ms, 300ms;\n    animation-iteration-count: 1, 2;\n    animation-direction: normal, alternate;\n  }\n}",
+    "html": "<span class=\"saved\">Saved</span>"
+  },
+  {
+    "id": "changed-speed",
+    "en": [
+      "Why changing the speed can cause a jump",
+      "A running CSS animation keeps its elapsed time when its duration changes. Change the arrow from `2s` to `4s` at one second and the same elapsed time now maps to an earlier angle. The browser recalculates the entire cycle.",
+      "For a smooth speed control, keep the keyframe duration stable. If your application already controls playback through the Web Animations API, use `updatePlaybackRate()` on the existing animation to change how fast its clock advances."
+    ],
+    "tw": [
+      "調整速度時為何會跳動",
+      "執行中的 CSS 動畫改變時長時會保留已經過的時間。在第一秒把箭頭的時長從 `2s` 改成 `4s`，同樣的經過時間就會對應到較早的角度。瀏覽器會重新計算整個週期。",
+      "若要平順調速，請保持關鍵影格的播放時長不變。若應用程式已透過 Web Animations API 控制播放，可以在現有動畫上呼叫 `updatePlaybackRate()` 來改變時鐘前進的速度。"
+    ],
+    "cn": [
+      "调整速度时为何会跳动",
+      "运行中的 CSS 动画改变时长时会保留已经过的时间。在第一秒把箭头的时长从 `2s` 改成 `4s`，相同的时间就会对应更早的角度。浏览器会重新计算整个周期。",
+      "要平滑调速，请保持关键帧的播放时长不变。如果应用已通过 Web Animations API 控制播放，可以在现有动画上调用 `updatePlaybackRate()` 改变时钟前进的速度。"
+    ],
+    "ja": [
+      "速度変更で位置が飛ぶ理由",
+      "実行中の CSS アニメーションで再生時間を変更すると、経過時間は保たれます。1 秒の時点で矢印の指定を `2s` から `4s` に変えると、周期全体が再計算され、同じ経過時間が手前の角度に対応します。",
+      "速度を滑らかに変えるには、キーフレームの再生時間を固定します。すでに Web Animations API で再生を制御している場合は、既存のアニメーションに `updatePlaybackRate()` を使って時計の進む速さを変えます。"
+    ],
+    "ko": [
+      "속도를 바꿀 때 위치가 튀는 이유",
+      "실행 중인 CSS 애니메이션의 재생 시간을 바꿔도 경과 시간은 유지됩니다. 1초 지점에서 화살표의 재생 시간을 `2s`에서 `4s`로 바꾸면 주기 전체가 다시 계산되어 같은 경과 시간이 더 이른 각도에 해당하게 됩니다.",
+      "속도를 부드럽게 조절하려면 키프레임의 재생 시간을 유지합니다. 이미 Web Animations API로 재생을 제어하는 앱이라면 기존 애니메이션에서 `updatePlaybackRate()`를 호출해 시간이 흐르는 속도를 조절하세요."
+    ],
+    "th": [
+      "ทำไมปรับความเร็วแล้วภาพกระโดด",
+      "เมื่อเปลี่ยนระยะเวลาของแอนิเมชัน CSS ที่กำลังเล่น เวลาที่ผ่านไปยังคงเดิม หากเปลี่ยนระยะเวลาของลูกศรจาก `2s` เป็น `4s` เมื่อผ่านไปหนึ่งวินาที เบราว์เซอร์จะคำนวณทั้งรอบใหม่ เวลาเท่าเดิมจึงตรงกับมุมก่อนหน้า",
+      "หากต้องการปรับความเร็วอย่างราบรื่น ให้คงระยะเวลาของคีย์เฟรมไว้ หากแอปควบคุมการเล่นผ่าน Web Animations API อยู่แล้ว ให้ใช้ `updatePlaybackRate()` กับแอนิเมชันเดิมเพื่อปรับความเร็วของนาฬิกา"
+    ],
+    "source": "https://developer.mozilla.org/en-US/docs/Web/API/Animation/updatePlaybackRate"
+  }
+]

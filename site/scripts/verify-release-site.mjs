@@ -289,6 +289,10 @@ if (!process.argv.includes('--static-only')) {
     ...edition, route: edition.prefix + suffix || '/'
   })))
   routes.push(...['/guide/migration', '/guide/language-service'].map(route => ({ ...editions[0], route })))
+  // Include the Learn index, long-form guide and interactive articles in
+  // the same language, overflow, exception and accessibility checks.
+  const learn = { en: '', ja: '/gap', 'zh-TW': '/animation', ko: '/grid-template-columns', 'zh-CN': '/padding', th: '/box-model' }
+  routes.push(...editions.map(edition => ({ ...edition, route: edition.prefix + '/learn-css' + learn[edition.language] })))
   try {
     // Each engine has its own browser process and checks; running them together
     // takes the slowest engine's time instead of the sum of all three.

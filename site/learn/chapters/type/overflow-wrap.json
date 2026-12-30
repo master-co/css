@@ -1,0 +1,217 @@
+[
+  {
+    "id": "fit-a-whole-word",
+    "en": [
+      "When does the browser split a word?",
+      "Read the order code as one long unit. None of the usual break opportunities in English prose can separate this particular string into pieces that fit the box. With `normal` the code stays on one line. The example allows scrolling so you can still reach the end.",
+      "The Master CSS class `wrap-anywhere` permits a break within the code when the line would otherwise overflow. You can see the full order in the same width by using more vertical space. The browser inserts no hyphen into the identifier. If a complete word can fit on a fresh line at an ordinary break, the browser can still move that word intact."
+    ],
+    "tw": [
+      "瀏覽器何時會拆開單字？",
+      "把訂單編號看成一個長單位。這串文字無法靠一般英文句子的斷點拆成放得進框內的片段。使用 `normal` 時，編號會留在同一行。範例允許捲動，讓你仍能看到結尾。",
+      "若一行原本會溢位，Master CSS 的 `wrap-anywhere` 類別允許在編號內斷行。寬度不變，多用一些垂直空間就能看完整筆編號。瀏覽器不會在識別碼中插入連字號。遇到一般斷點時，若下一行放得下整個單字，瀏覽器仍可將它完整移到下一行。"
+    ],
+    "cn": [
+      "浏览器什么时候会拆开单词？",
+      "把订单编号看成一个长单元。这串文字无法靠普通英文句子的断行位置拆成放得进框内的片段。使用 `normal` 时，编号留在同一行。示例允许滚动，让你仍能看到结尾。",
+      "如果一行原本会溢出，Master CSS 的 `wrap-anywhere` 类允许在编号内部断行。宽度不变，多用一些垂直空间就能看到完整编号。浏览器不会在标识符中插入连字符。遇到普通断行位置时，如果下一行放得下整个单词，浏览器仍可将它完整移到下一行。"
+    ],
+    "ja": [
+      "単語の途中で折り返す条件",
+      "注文番号を一つの長いまとまりとして見てください。通常の英文で使える区切りだけでは、この文字列を枠に収まる長さに分けられません。`normal` では番号が 1 行に残ります。例では末尾まで読めるようにスクロールを許可しています。",
+      "Master CSS の `wrap-anywhere` クラスは、そのままでは行からはみ出すときに番号の途中での折り返しを許可します。縦の領域を使うことで同じ幅でも番号の全体が見えます。識別子にハイフンは付きません。通常の区切りで次の行に移せば単語が収まる場合、ブラウザーは引き続き単語を丸ごと移せます。"
+    ],
+    "ko": [
+      "언제 단어 중간에서 줄을 바꿀까?",
+      "주문 코드를 하나의 긴 단위로 보세요. 일반적인 영어 문장의 줄바꿈 지점만으로 이 문자열을 상자 안에 들어갈 길이로 나누기 어렵습니다. `normal`에서는 코드가 한 줄에 남습니다. 예제는 스크롤을 허용하므로 끝까지 읽을 수 있습니다.",
+      "Master CSS의 `wrap-anywhere` 클래스는 그대로 두면 줄이 넘칠 때 코드 중간에서 줄을 나눌 수 있게 합니다. 너비를 그대로 두고 세로 공간을 더 써서 주문 번호 전체를 보여 줍니다. 브라우저는 식별자 중간에 하이픈을 넣지 않습니다. 일반적인 줄바꿈 지점에서 새 줄로 옮겨 단어 전체가 들어가면 여전히 단어를 통째로 옮길 수 있습니다."
+    ],
+    "th": [
+      "เบราว์เซอร์แบ่งคำเมื่อใด",
+      "ลองมองเลขคำสั่งซื้อเป็นหน่วยยาวหน่วยเดียว จุดตัดบรรทัดทั่วไปในประโยคภาษาอังกฤษไม่สามารถแบ่งสตริงนี้ให้สั้นพอใส่ในกรอบได้ เมื่อใช้ `normal` รหัสจะอยู่ในบรรทัดเดียว ตัวอย่างเปิดให้เลื่อนเพื่ออ่านจนจบได้",
+      "คลาส `wrap-anywhere` ของ Master CSS อนุญาตให้ตัดภายในรหัสเมื่อปล่อยไว้แล้วบรรทัดจะล้น คุณจึงเห็นเลขคำสั่งซื้อทั้งหมดในความกว้างเท่าเดิมโดยใช้พื้นที่แนวตั้งเพิ่มขึ้น เบราว์เซอร์จะไม่แทรกยัติภังค์ลงในรหัส หากย้ายทั้งคำไปบรรทัดใหม่ที่จุดตัดปกติแล้วพอดี เบราว์เซอร์ก็ยังย้ายคำนั้นไปทั้งคำได้"
+    ]
+  },
+  {
+    "id": "intrinsic-width",
+    "keys": [
+      "normal",
+      "anywhere",
+      "break-word"
+    ],
+    "en": [
+      "Choose by how the width is calculated",
+      "Keep the usual language and punctuation rules. A long token can exceed the line. Use this if the container can scroll or grow. To prevent even ordinary breaks, set `white-space: nowrap`.",
+      "Permit emergency breaks and count them when calculating the smallest width the text requires. This can let a flexible column shrink around a long code before lines are actually laid out.",
+      "Permit the same emergency breaks once the line has a width. Ignore these extra opportunities when calculating `min-content`. A column sized from its contents may therefore grow too wide for any break to be needed."
+    ],
+    "tw": [
+      "依寬度計算方式選值",
+      "沿用語言和標點的正常斷行規則。一長串字元可能超出行寬。容器可捲動或增寬時可用這個值。若連一般斷行都要避免，請設 `white-space: nowrap`。",
+      "允許在必要時斷行，並在計算文字所需的最小寬度時納入這些斷點。這讓彈性欄位能在實際排出各行之前，先配合長編號縮窄。",
+      "確定行寬後也能在必要時斷行，但計算 `min-content` 時會忽略這些額外斷點。依內容定寬的欄位可能因此寬到不再需要斷行。"
+    ],
+    "cn": [
+      "根据宽度计算方式选值",
+      "沿用语言和标点的正常断行规则。一长串字符可能超出行宽。容器可以滚动或增宽时可用这个值。如果连普通断行都要避免，请设为 `white-space: nowrap`。",
+      "允许在必要时断行，并在计算文字所需的最小宽度时计入这些断行位置。这样弹性列能在实际排出各行之前，先配合长编号缩窄。",
+      "确定行宽后也能在必要时断行，但计算 `min-content` 时会忽略这些额外的断行位置。按内容定宽的列可能因此宽到不再需要断行。"
+    ],
+    "ja": [
+      "幅の決め方に応じて選ぶ",
+      "言語や句読点に応じた通常の規則を使います。長い文字列が行幅を越えることがあります。スクロールや幅の拡張が可能な場合に使います。通常の折り返しも防ぐには `white-space: nowrap` を指定します。",
+      "必要なときの折り返しを許可し、その位置をテキストの最小幅の計算にも含めます。これにより、実際に行を組む前に伸縮する列を長いコードに合わせて縮められます。",
+      "行幅が決まったあとには同じ折り返しを許可しますが、`min-content` の計算では追加の位置を無視します。内容に基づいて幅を決める列では、折り返す必要がないほど列が広くなることがあります。"
+    ],
+    "ko": [
+      "너비 계산 방식에 따라 선택하기",
+      "언어와 문장 부호에 따른 일반 규칙을 유지합니다. 긴 문자열은 줄 너비를 넘을 수 있습니다. 컨테이너가 스크롤되거나 늘어날 수 있을 때 사용합니다. 일반적인 줄바꿈도 막으려면 `white-space: nowrap`을 지정하세요.",
+      "꼭 필요할 때 줄바꿈을 허용하고, 텍스트에 필요한 최소 너비를 계산할 때 그 지점도 포함합니다. 실제 줄을 배치하기 전에 유연한 열이 긴 코드를 담은 채 줄어들 수 있습니다.",
+      "줄 너비가 정해진 뒤에는 똑같이 필요할 때 줄을 바꿉니다. `min-content` 계산에서는 추가 지점을 제외합니다. 콘텐츠를 기준으로 크기를 정한 열이 줄바꿈도 필요 없을 만큼 넓어질 수 있습니다."
+    ],
+    "th": [
+      "เลือกตามวิธีคำนวณความกว้าง",
+      "ใช้กฎปกติของภาษาและเครื่องหมายวรรคตอน รหัสยาวอาจเกินความกว้างบรรทัด เหมาะเมื่อคอนเทนเนอร์เลื่อนหรือขยายได้ หากต้องการป้องกันการตัดบรรทัดตามปกติด้วย ให้กำหนด `white-space: nowrap`",
+      "อนุญาตให้ตัดเมื่อจำเป็นและนำจุดตัดนั้นไปคำนวณความกว้างต่ำสุดที่ข้อความต้องการด้วย คอลัมน์ที่ยืดหดได้จึงอาจหดลงทั้งที่มีรหัสยาวอยู่ก่อนจะจัดบรรทัดจริง",
+      "เมื่อรู้ความกว้างบรรทัดแล้วจะตัดเมื่อจำเป็นได้เช่นกัน แต่ไม่คิดจุดตัดที่เพิ่มมาในการคำนวณ `min-content` คอลัมน์ที่กำหนดขนาดตามเนื้อหาจึงอาจกว้างจนไม่ต้องตัดบรรทัดเลย"
+    ],
+    "source": "https://www.w3.org/TR/css-text-3/#overflow-wrap-property"
+  },
+  {
+    "id": "ten-digits",
+    "en": [
+      "Measure a ten-digit key",
+      "Give two copies of the same ten-digit key an inline size of `min-content`. Use a monospace font and keep padding outside the measurement. With `break-word` the width needed for the key is about ten cells. With `anywhere` it can be just one cell, the width of a single digit. The outline shows how much room the browser requested in each case.",
+      "Now replace `min-content` with `5ch`. Both keys should occupy two lines of five digits. A fixed-width comparison alone can hide the most important difference between the two values."
+    ],
+    "tw": [
+      "量出十位數代碼的寬度",
+      "放兩份相同的十位數代碼，行內尺寸都設成 `min-content`。使用等寬字型，量測時不計內距。使用 `break-word` 時，代碼需要的寬度大約是十格。使用 `anywhere` 時，可能只需一格，剛好一個數字寬。外框會標示瀏覽器各自要求的空間。",
+      "接著把 `min-content` 換成 `5ch`。兩份代碼應該都會排成兩行，每行五個數字。只在固定寬度下比較，很容易漏看兩個值最重要的差別。"
+    ],
+    "cn": [
+      "量出十位数代码的宽度",
+      "放两份相同的十位数代码，行内尺寸都设为 `min-content`。使用等宽字体，测量时不计内边距。使用 `break-word` 时，代码需要的宽度大约是十格。使用 `anywhere` 时，可能只需一格，正好一个数字宽。轮廓会标出浏览器各自要求的空间。",
+      "接着把 `min-content` 换成 `5ch`。两份代码应该都会排成两行，每行五个数字。仅在固定宽度下比较，很容易忽略两个值最重要的区别。"
+    ],
+    "ja": [
+      "10 桁のキーの幅を測る",
+      "同じ 10 桁のキーを二つ置き、どちらもインラインサイズを `min-content` にします。等幅フォントを使い、パディングは測定に含めません。`break-word` ではキーに約 10 文字分の幅が必要です。`anywhere` では数字 1 文字分で済む場合があります。ブラウザーがそれぞれに確保した幅をアウトラインで確認できます。",
+      "次に `min-content` を `5ch` に置き換えます。どちらも 5 桁ずつ 2 行になるはずです。固定幅のまま比べるだけでは二つの値の重要な違いが見えません。"
+    ],
+    "ko": [
+      "열 자리 키의 너비 측정하기",
+      "같은 열 자리 키 두 개에 인라인 크기 `min-content`를 줍니다. 고정폭 글꼴을 사용하고 안쪽 여백은 측정에서 제외하세요. `break-word`를 쓰면 키에 필요한 너비는 약 열 칸입니다. `anywhere`를 쓰면 숫자 하나가 들어갈 한 칸으로 줄어들 수 있습니다. 윤곽선은 브라우저가 각각에 요청한 공간을 보여 줍니다.",
+      "이제 `min-content`를 `5ch`로 바꿉니다. 두 키 모두 한 줄에 숫자 다섯 개씩 두 줄로 표시될 것입니다. 고정 너비로만 비교하면 두 값의 가장 중요한 차이를 놓치기 쉽습니다."
+    ],
+    "th": [
+      "วัดความกว้างของรหัสสิบหลัก",
+      "วางรหัสสิบหลักที่เหมือนกันสองชุด ตั้งขนาดแนวอินไลน์เป็น `min-content` ใช้ฟอนต์ความกว้างคงที่และไม่นับระยะขอบใน เมื่อใช้ `break-word` รหัสจะต้องใช้ความกว้างประมาณสิบช่อง ส่วน `anywhere` อาจใช้เพียงหนึ่งช่องเท่ากับตัวเลขหนึ่งหลัก เส้นรอบนอกแสดงพื้นที่ที่เบราว์เซอร์ขอในแต่ละกรณี",
+      "จากนั้นเปลี่ยน `min-content` เป็น `5ch` รหัสทั้งสองชุดควรแสดงเป็นสองบรรทัด บรรทัดละห้าหลัก การเปรียบเทียบที่ความกว้างคงที่เพียงอย่างเดียวอาจซ่อนความต่างที่สำคัญที่สุดของสองค่านี้"
+    ],
+    "css": ".key {\n  font-family: monospace;\n  inline-size: min-content;\n  outline: 1px solid currentColor;\n  overflow-wrap: break-word;\n}\n\n.compact {\n  overflow-wrap: anywhere;\n}",
+    "html": "<p class=\"key\">1234567890</p>\n<p class=\"key compact\">1234567890</p>"
+  },
+  {
+    "id": "split-or-move",
+    "en": [
+      "Move the word or fill the line?",
+      "In a line 11 monospace cells wide, Via and a space leave seven cells. The ten letters in Manchester can fit together on the next line. With `overflow-wrap: anywhere`, that is the natural place for them. With `word-break: break-all`, the first seven letters can fill the end of the first line, leaving just ter on the next.",
+      "Use the first behavior for an article containing an occasional tracking code. Consider the second only when filling a narrow space is worth splitting familiar words. For a long word that should carry a visible hyphen at a suitable language boundary, investigate `hyphens`."
+    ],
+    "tw": [
+      "把整個字移到下一行，還是填滿這一行？",
+      "等寬字型的一行有 11 格，放入 Via 和一個空格後剩七格。Manchester 的十個字母可以完整放進下一行。使用 `overflow-wrap: anywhere` 時，自然會在這裡換行。使用 `word-break: break-all` 時，前七個字母可填滿第一行的末尾，下一行只剩 ter。",
+      "文章中偶爾出現追蹤碼時，適合前一種方式。如果填滿窄欄比保留常見單字的完整性更要緊，再考慮後一種。若希望長單字依語言規則在合適位置斷開並顯示連字號，請看看 `hyphens`。"
+    ],
+    "cn": [
+      "把整个词移到下一行，还是填满这一行？",
+      "等宽字体的一行有 11 格，放入 Via 和一个空格后还剩七格。Manchester 的十个字母可以完整放进下一行。使用 `overflow-wrap: anywhere` 时，自然会在这里换行。使用 `word-break: break-all` 时，前七个字母可以填满第一行的末尾，下一行只剩 ter。",
+      "文章中偶尔出现跟踪码时，适合前一种方式。如果填满窄栏比保留常见单词的完整性更重要，再考虑后一种。若希望长单词按语言规则在合适位置断开并显示连字符，请看看 `hyphens`。"
+    ],
+    "ja": [
+      "単語を送るか、行を埋めるか",
+      "等幅で 11 文字分の行に Via と空白を置くと、あと 7 文字入ります。Manchester は 10 文字なので、次の行に丸ごと収まります。`overflow-wrap: anywhere` ならここで次の行に送れます。`word-break: break-all` では先頭の 7 文字で 1 行目を埋め、次の行には ter だけを残せます。",
+      "追跡コードがときどき出てくる記事には前者が向いています。日常的な単語を分けても狭い幅を埋めたい場合にだけ後者を検討します。長い単語を言語に適した位置で分けてハイフンを表示したいなら、`hyphens` を調べてください。"
+    ],
+    "ko": [
+      "단어를 넘길까, 줄을 채울까?",
+      "고정폭 열한 칸에서 Via와 공백을 놓으면 일곱 칸이 남습니다. 열 글자인 Manchester는 다음 줄에 통째로 들어갑니다. `overflow-wrap: anywhere`를 쓰면 자연스럽게 다음 줄로 넘어갑니다. `word-break: break-all`을 쓰면 앞 일곱 글자가 첫 줄 끝을 채우고 다음 줄에 ter만 남을 수 있습니다.",
+      "추적 코드가 가끔 나오는 글에는 첫 번째 방식을 쓰세요. 익숙한 단어를 쪼개더라도 좁은 공간을 채우는 편이 나을 때만 두 번째 방식을 고려합니다. 긴 단어를 언어에 맞는 위치에서 나누고 하이픈도 표시하려면 `hyphens`를 살펴보세요."
+    ],
+    "th": [
+      "ย้ายทั้งคำหรือเติมบรรทัดให้เต็ม",
+      "บรรทัดกว้าง 11 ช่องแบบคงที่ เมื่อวาง Via กับช่องว่างหนึ่งช่องจะเหลือเจ็ดช่อง ตัวอักษรสิบตัวของ Manchester ใส่ในบรรทัดใหม่ได้ทั้งคำ เมื่อใช้ `overflow-wrap: anywhere` คำนี้จะย้ายไปบรรทัดใหม่ตามปกติ เมื่อใช้ `word-break: break-all` ตัวอักษรเจ็ดตัวแรกอาจเติมท้ายบรรทัดแรกจนเต็ม เหลือเพียง ter ในบรรทัดถัดไป",
+      "บทความที่มีรหัสติดตามแทรกเป็นครั้งคราวเหมาะกับแบบแรก พิจารณาแบบที่สองเฉพาะเมื่อการเติมพื้นที่แคบให้เต็มคุ้มกับการแบ่งคำที่คุ้นเคย ถ้าต้องการแบ่งคำยาวตามหลักภาษาและแสดงยัติภังค์ ให้ศึกษา `hyphens`"
+    ],
+    "css": ".route {\n  font-family: monospace;\n  inline-size: 11ch;\n  overflow-wrap: anywhere;\n}\n\n.dense {\n  word-break: break-all;\n}",
+    "html": "<p class=\"route\">Via Manchester</p>\n<p class=\"route dense\">Via Manchester</p>"
+  },
+  {
+    "id": "wrapping-permission",
+    "en": [
+      "Why a pasted value still overflows",
+      "Check whether the element inherits `white-space: nowrap` from a button or a table heading. The browser cannot use the extra break opportunities until you allow wrapping. On a child displaying a pasted address, use `white-space: normal` if spaces may collapse. Choose `pre-wrap` if the user’s original line breaks and indentation matter.",
+      "Inspect the box’s width as well. A child as wide as the entire address has enough space on its own line. If its parent is narrower, look for a minimum size on the child or a grid track that grows to accommodate the text."
+    ],
+    "tw": [
+      "貼上的值為何還是溢位？",
+      "檢查元素是否從按鈕或表格標題繼承了 `white-space: nowrap`。你得先允許折行，瀏覽器才能使用額外的斷點。子元素顯示貼上的地址時，若空格可以合併，請用 `white-space: normal`。若需保留使用者原有的換行與縮排，請選 `pre-wrap`。",
+      "也要檢查盒子寬度。如果子元素和整串地址一樣寬，這行本身就有足夠空間。若父層更窄，請檢查子元素的最小尺寸，或網格軌道是否為了容納文字而增寬。"
+    ],
+    "cn": [
+      "粘贴的值为什么还是溢出？",
+      "检查元素是否从按钮或表格标题继承了 `white-space: nowrap`。你得先允许换行，浏览器才能使用额外的断行位置。子元素显示粘贴的地址时，如果空格可以合并，请用 `white-space: normal`。如果需要保留用户原有的换行和缩进，请选 `pre-wrap`。",
+      "还要检查盒子宽度。如果子元素跟整串地址一样宽，这一行本身就有足够空间。若父级更窄，请检查子元素的最小尺寸，或网格轨道是否为了容纳文字而增宽。"
+    ],
+    "ja": [
+      "貼り付けた値がまだはみ出すとき",
+      "ボタンや表の見出しから `white-space: nowrap` を継承していないか確認します。折り返しを許可するまで追加の位置は使えません。貼り付けた住所を表示する子要素で、空白をまとめてよければ `white-space: normal` を使います。利用者が入れた改行や字下げが必要なら `pre-wrap` を選びます。",
+      "ボックスの幅も調べます。子要素が住所全体と同じ幅なら、その行には十分な空きがあります。親のほうが狭い場合は、子の最小サイズやテキストに合わせて広がっているグリッドトラックを調べます。"
+    ],
+    "ko": [
+      "붙여 넣은 값이 계속 넘치는 이유",
+      "버튼이나 표 제목에서 `white-space: nowrap`을 상속받는지 확인합니다. 줄바꿈을 허용해야 브라우저가 추가 지점을 사용할 수 있습니다. 붙여 넣은 주소를 보여 주는 자식에서 공백을 합쳐도 된다면 `white-space: normal`을 사용합니다. 사용자가 입력한 줄바꿈과 들여쓰기가 중요하다면 `pre-wrap`을 선택하세요.",
+      "상자 너비도 검사합니다. 자식이 주소 전체만큼 넓으면 그 줄에는 공간이 충분합니다. 부모가 더 좁다면 자식의 최소 크기나 텍스트에 맞춰 커지는 그리드 트랙을 확인하세요."
+    ],
+    "th": [
+      "ทำไมค่าที่วางยังล้นอยู่",
+      "ตรวจว่าองค์ประกอบสืบทอด `white-space: nowrap` จากปุ่มหรือหัวตารางหรือไม่ ต้องอนุญาตให้ตัดบรรทัดก่อนเบราว์เซอร์จึงจะใช้จุดตัดที่เพิ่มมาได้ ถ้าองค์ประกอบลูกแสดงที่อยู่ที่วางและยุบช่องว่างได้ ให้ใช้ `white-space: normal` หากต้องคงการขึ้นบรรทัดและระยะเยื้องเดิมของผู้ใช้ ให้เลือก `pre-wrap`",
+      "ตรวจความกว้างของกล่องด้วย หากองค์ประกอบลูกกว้างเท่าที่อยู่ทั้งหมด บรรทัดนั้นก็มีพื้นที่พออยู่แล้ว ถ้าองค์ประกอบแม่แคบกว่า ให้ตรวจขนาดต่ำสุดขององค์ประกอบลูกหรือแทร็กกริดที่ขยายตามข้อความ"
+    ]
+  },
+  {
+    "id": "character-unit",
+    "en": [
+      "How small can a piece get?",
+      "An emergency break keeps a typographic character together. A letter followed by a combining accent can be stored as multiple code points and still form one unit. Even `anywhere` cannot guarantee that a single character will fit into a column narrower than that character.",
+      "If a translation breaks the layout only at high zoom, try the widest symbol from that translation in isolation. When that symbol alone overflows, give the text more space or stack adjacent controls. Breaking the surrounding words more aggressively cannot make the symbol smaller."
+    ],
+    "tw": [
+      "最小能拆到什麼程度？",
+      "緊急斷行會讓一個排版字元保持完整。一個字母加上組合用重音符號，可能由多個碼位組成，排版時仍是一個單位。欄位寬度小於單一字元時，即使使用 `anywhere`，也無法保證放得下。",
+      "若某種譯文只在高度放大時超出版面，請單獨測試譯文中最寬的符號。如果光是一個符號就溢位，請多留些文字空間，或把旁邊的控制項改為上下排列。再怎麼拆開周圍的詞，也無法讓符號變小。"
+    ],
+    "cn": [
+      "最小能拆到什么程度？",
+      "紧急断行会让一个排版字符保持完整。一个字母加上组合用重音符号，可能由多个码位组成，排版时仍是一个单元。列宽小于单个字符时，即使使用 `anywhere`，也无法保证放得下。",
+      "如果某种译文只在大幅放大时超出版面，请单独测试译文中最宽的符号。如果仅一个符号就溢出，请给文字多留些空间，或把旁边的控件改为上下排列。再怎么拆开周围的词，也无法让符号变小。"
+    ],
+    "ja": [
+      "どこまで細かく分けられるか",
+      "緊急の折り返しでも組版上の 1 文字はまとまりを保ちます。アルファベットと結合用のアクセント記号は複数のコードポイントで記録されていても、一つの単位になります。列がその文字より狭ければ、`anywhere` でも必ず収まるとは限りません。",
+      "拡大したときだけ訳文のレイアウトが崩れる場合は、訳文で最も幅の広い記号だけを入れて試します。それだけではみ出すなら、文字の領域を広げるか隣の操作部品を縦に並べます。周りの単語を細かく分けても記号は小さくなりません。"
+    ],
+    "ko": [
+      "얼마나 작게 나눌 수 있을까?",
+      "불가피하게 줄을 바꿀 때도 조판상 한 글자는 한 단위로 유지합니다. 문자 뒤에 결합형 악센트가 붙으면 여러 코드 포인트로 저장되어도 한 단위가 될 수 있습니다. 열이 한 글자보다 좁으면 `anywhere`로도 그 글자가 들어간다고 보장할 수 없습니다.",
+      "확대 비율을 크게 할 때만 번역문이 레이아웃을 벗어난다면 가장 넓은 기호 하나만 넣고 시험합니다. 그 기호만으로도 넘치면 텍스트 공간을 늘리거나 옆의 조작 요소를 세로로 쌓으세요. 주변 단어를 더 잘게 쪼개도 기호가 작아지지는 않습니다."
+    ],
+    "th": [
+      "แบ่งได้เล็กแค่ไหน",
+      "แม้จำเป็นต้องตัดบรรทัด อักขระหนึ่งหน่วยทางการเรียงพิมพ์ก็ยังอยู่ด้วยกัน ตัวอักษรตามด้วยเครื่องหมายกำกับเสียงแบบผสมอาจจัดเก็บเป็นหลายจุดรหัส แต่แสดงเป็นหน่วยเดียว ถ้าคอลัมน์แคบกว่าอักขระตัวเดียว แม้ใช้ `anywhere` ก็ไม่รับประกันว่าจะใส่ได้พอดี",
+      "ถ้าคำแปลทำให้เลย์เอาต์เสียเฉพาะเมื่อซูมมาก ให้ลองวางสัญลักษณ์ที่กว้างที่สุดในคำแปลเพียงตัวเดียว หากยังล้นอยู่ ให้เพิ่มที่ว่างสำหรับข้อความหรือจัดตัวควบคุมข้างเคียงให้เรียงแนวตั้ง การแบ่งคำรอบข้างให้ถี่ขึ้นทำให้สัญลักษณ์เล็กลงไม่ได้"
+    ],
+    "source": "https://www.w3.org/TR/css-text-3/#typographic-character-unit"
+  }
+]

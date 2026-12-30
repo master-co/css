@@ -6,7 +6,9 @@ import { locales } from './config.ts'
 import { sectionLocales } from './sections.ts'
 import { searchCopyByLocale } from './search-copy.ts'
 import sharedTranslations from '@master/internal-site/common/translations.js'
-import { articles, articleSource } from '../learn/catalog.ts'
+import { articles } from '../learn/catalog.ts'
+import { terminologySource } from '../learn/terms.ts'
+import { articleSource } from '../learn/chapters.ts'
 import { language, type Language } from '../learn/language.ts'
 import { referenceCopyResources } from '../reference/copy.ts'
 import { componentTexts, translationKeys } from '../scripts/component-text.ts'
@@ -100,6 +102,11 @@ export default async function translationResources(): Promise<TranslationResourc
       id: 'learn-css/labels',
       source: JSON.stringify(language('en')),
       translations: Object.fromEntries(locales.filter(locale => locale !== 'en').map(locale => [locale, JSON.stringify(language(locale))]))
+    },
+    {
+      id: 'learn-css/terms',
+      source: terminologySource('en'),
+      translations: Object.fromEntries(locales.filter(locale => locale !== 'en').map(locale => [locale, terminologySource(locale)]))
     },
     dictionaryResource('ui/product', keys, dictionaries),
     {

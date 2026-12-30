@@ -1,0 +1,136 @@
+[
+  {
+    "id": "room-for-two",
+    "en": [
+      "Where does the second row come from?",
+      "The preview declares two columns but no explicit rows. As soon as A, B and C need positions, automatic placement creates the necessary rows. Each implicit row has a fixed height of `48px`. Initially C sits below A. Once A needs two rows, the space below it is occupied and C goes below B.",
+      "A now covers two tracks plus the internal `8px` gutter, for a total of `104px`. The gap remains visible between B and C. It does not cut a stripe through A. If the image or background inside A looks shorter, inspect whether A itself stretches to fill its assigned area.",
+      "Why does `1 / 3` look the same? A comes first. In a copy of the example, insert two more `b` elements before A. With a span, those two items fill the first row and A starts `56px` down. With `1 / 3`, A still starts at the top. The extra items now stack beside it."
+    ],
+    "tw": [
+      "第二列從哪裡來？",
+      "預覽只明確指定兩欄，沒有指定任何列。當 A、B、C 需要位置時，自動配置會建立必要的列。每個隱含列固定高 `48px`。一開始 C 在 A 下方。當 A 需要跨兩列，原本下方的位置就被佔用，C 會改排在 B 下方。",
+      "現在 A 覆蓋兩條軌道和中間的 `8px` 間距，總高 `104px`。B 和 C 之間仍看得見間距，A 中間卻不會被切出一條空白。若 A 裡的圖片或背景看起來矮了一截，請先檢查 A 本身是否伸展到填滿分配給它的區域。",
+      "為什麼 `1 / 3` 看起來也一樣？因為 A 排在最前面。複製範例，在 A 前面多放兩個 `b` 元素。只指定跨距時，這兩個項目會排滿第一列，A 會從頂端往下 `56px` 處開始。改成 `1 / 3`，A 仍然從頂端開始，新增的項目改在旁邊上下排列。"
+    ],
+    "cn": [
+      "第二行从哪里来？",
+      "预览只显式指定两列，没有指定任何行。当 A、B、C 需要位置时，自动放置会创建必要的行。每个隐式行固定高 `48px`。一开始 C 在 A 下方。当 A 需要跨两行，原本下方的位置就被占用，C 会改为排在 B 下方。",
+      "现在 A 覆盖两条轨道和中间的 `8px` 间距，总高 `104px`。B 和 C 之间仍能看见间距，A 中间却不会被切出一条空白。如果 A 里的图片或背景看起来矮了一截，请先检查 A 本身是否拉伸到填满分配给它的区域。",
+      "为什么 `1 / 3` 看起来也一样？因为 A 在最前面。复制示例，在 A 前面多放两个 `b` 元素。只指定跨度时，这两个项目会排满第一行，A 会从距离顶部 `56px` 的位置开始。改成 `1 / 3`，A 仍从顶部开始，新增的项目改在旁边上下排列。"
+    ],
+    "ja": [
+      "2 行目はどこから来るか",
+      "プレビューでは 2 列だけを明示し、行は定義していません。A、B、C を配置するときに必要な行が作られます。暗黙の行は各 `48px` の固定高です。最初は C が A の下にあります。A が 2 行分を使うようになると、その下はすでに埋まっているので C は B の下に移ります。",
+      "A は 2 つのトラックと間の `8px` の溝を含めて合計 `104px` の高さを占めます。B と C の間の溝は残りますが、A の途中に空白はできません。A の中の画像や背景が短く見える場合、A 自体が領域を埋めるように伸びているか調べましょう。",
+      "`1 / 3` でも同じに見えるのは A が先頭にあるためです。例をコピーして A の前に `b` 要素を 2 つ追加してください。行数だけを指定すると 1 行目がその 2 つで埋まり、A の上端は上から `56px` の位置になります。`1 / 3` に変えると A は先頭の行から始まり、追加した項目が A の隣に縦に並びます。"
+    ],
+    "ko": [
+      "두 번째 행은 어디서 생길까?",
+      "미리 보기에는 열 두 개만 지정했고 명시적 행은 없습니다. A, B, C를 놓을 자리가 필요할 때 자동 배치가 필요한 행을 만듭니다. 각 암시적 행은 높이가 `48px`로 고정됩니다. 처음에는 C가 A 아래에 있습니다. A가 두 행을 쓰면 아래쪽 자리도 차지하므로 C는 B 아래로 갑니다.",
+      "이제 A는 두 트랙과 안쪽 간격 `8px`을 합쳐 높이 `104px`을 차지합니다. B와 C 사이에는 간격이 보이지만 A 중간에 빈 줄이 생기지는 않습니다. A 안의 이미지나 배경이 짧아 보인다면 A 자체가 할당된 영역을 채우도록 늘어나는지 살펴보세요.",
+      "`1 / 3`을 선택해도 같아 보이는 이유는 A가 맨 앞에 있기 때문입니다. 예제를 복사해 A 앞에 `b` 요소 두 개를 넣어 보세요. 차지할 행 수만 지정하면 두 항목이 첫 행을 채우고 A는 위에서 `56px` 떨어져 시작합니다. `1 / 3`을 지정하면 A는 맨 위에서 시작하고 추가한 항목은 그 옆에 위아래로 놓입니다."
+    ],
+    "th": [
+      "แถวที่สองมาจากไหน",
+      "ตัวอย่างกำหนดคอลัมน์ไว้สองคอลัมน์แต่ไม่ได้ระบุแถว เมื่อ A, B และ C ต้องมีตำแหน่ง การวางอัตโนมัติจะสร้างแถวตามจำเป็น แต่ละแถวที่เพิ่มสูงคงที่ `48px` ตอนแรก C อยู่ใต้ A พอ A ใช้สองแถว พื้นที่ใต้ A ก็ถูกใช้แล้ว C จึงย้ายไปอยู่ใต้ B",
+      "ตอนนี้ A ครอบสองแทร็กและช่องคั่นด้านใน `8px` รวมสูง `104px` ช่องคั่นยังเห็นได้ระหว่าง B กับ C แต่ไม่ตัดผ่านกลาง A หากภาพหรือพื้นหลังใน A ดูเตี้ยเกินไป ให้ตรวจว่า A เองยืดเต็มพื้นที่ที่ได้รับหรือไม่",
+      "ที่ `1 / 3` ดูเหมือนกันเพราะ A อยู่ลำดับแรก ลองคัดลอกตัวอย่างแล้วแทรกองค์ประกอบ `b` สองตัวก่อน A เมื่อกำหนดแค่จำนวนแถวที่คร่อม สองรายการนั้นจะเต็มแถวแรกและ A จะเริ่มห่างจากด้านบน `56px` แต่เมื่อใช้ `1 / 3` รายการ A ยังเริ่มที่ด้านบน ส่วนสองรายการที่เพิ่มจะเรียงลงมาข้าง A"
+    ],
+    "source": "https://www.w3.org/TR/css-grid-2/#implicit-grids"
+  },
+  {
+    "id": "row-requests",
+    "keys": [
+      "auto",
+      "2",
+      "span 2",
+      "1 / 3",
+      "2 / span 2"
+    ],
+    "en": [
+      "Choose the right kind of row request",
+      "Leave both lines automatic. A plain tile normally needs one row.",
+      "Ask to start at row line two. The automatic end normally places the tile in the second row alone.",
+      "Request two rows wherever the placement algorithm finds room. The start can change as earlier siblings are added.",
+      "Anchor both edges to the first and third row lines. The tile stays in the first two rows even if other items arrive.",
+      "Anchor the start on the second line and take two rows after it. This reaches line four, creating implicit rows if needed."
+    ],
+    "tw": [
+      "選擇列的配置方式",
+      "兩條格線都自動決定。一般區塊通常只需要一列。",
+      "要求從第二條列格線開始。終點為自動時，項目通常只佔第二列。",
+      "由配置演算法尋找能容納兩列的位置。若前面加入其他項目，起點可能跟著改變。",
+      "把兩端固定在第一條和第三條列格線。即使再加入其他項目，也會留在前兩列。",
+      "固定從第二條格線開始，往後佔兩列。終點是第四條格線，必要時會建立隱含列。"
+    ],
+    "cn": [
+      "选择行的放置方式",
+      "两条网格线都自动确定。普通区块通常只需要一行。",
+      "要求从第二条行网格线开始。终点为自动时，项通常只占第二行。",
+      "由放置算法寻找能容纳两行的位置。若前面加入其他项，起点可能随之改变。",
+      "把两端固定在第一条和第三条行网格线。即使再加入其他项，也会留在前两行。",
+      "固定从第二条网格线开始，往后占两行。终点是第四条网格线，必要时会创建隐式行。"
+    ],
+    "ja": [
+      "行の指定方法を選ぶ",
+      "両端の線を自動にします。通常のタイルはたいてい 1 行を使います。",
+      "行の線 2 から始めます。終端は自動なので通常は 2 行目だけを使います。",
+      "自動配置が空きを見つけた場所で 2 行分を使います。手前にアイテムが増えると始端が変わる場合があります。",
+      "両端を行の線 1 と線 3 に固定します。他のアイテムが増えても最初の 2 行に残ります。",
+      "線 2 から始めて 2 行分を使います。終端は線 4 で、必要なら暗黙の行が作られます。"
+    ],
+    "ko": [
+      "행을 지정하는 방법 고르기",
+      "두 선을 모두 자동으로 둡니다. 일반 타일은 보통 한 행이 필요합니다.",
+      "두 번째 행 선에서 시작하도록 합니다. 끝이 자동이면 보통 둘째 행만 차지합니다.",
+      "배치 알고리즘이 찾은 자리에서 두 행을 차지합니다. 앞에 형제 항목이 추가되면 시작이 바뀔 수 있습니다.",
+      "양 끝을 첫 번째와 세 번째 행 선에 고정합니다. 다른 항목을 추가해도 처음 두 행에 남습니다.",
+      "두 번째 선에서 시작해 두 행을 차지합니다. 끝은 네 번째 선이며 필요하면 암시적 행이 생깁니다."
+    ],
+    "th": [
+      "เลือกวิธีระบุแถว",
+      "ปล่อยให้เลือกเส้นทั้งสองโดยอัตโนมัติ โดยทั่วไปหนึ่งรายการใช้หนึ่งแถว",
+      "ขอเริ่มที่เส้นแถวที่สอง เมื่อให้จุดจบเป็นอัตโนมัติ ปกติรายการจะอยู่แถวที่สองแถวเดียว",
+      "ขอสองแถวในตำแหน่งที่การวางอัตโนมัติหาที่ได้ จุดเริ่มอาจเปลี่ยนเมื่อเพิ่มรายการอื่นไว้ก่อนหน้า",
+      "ตรึงขอบสองด้านไว้ที่เส้นแถวแรกและเส้นที่สาม แม้เพิ่มรายการอื่นก็ยังอยู่ในสองแถวแรก",
+      "ตรึงจุดเริ่มที่เส้นที่สองแล้วใช้สองแถวถัดไป จึงจบที่เส้นที่สี่และสร้างแถวเพิ่มเองหากจำเป็น"
+    ]
+  },
+  {
+    "id": "two-spans",
+    "en": [
+      "Why does the generated rule mention span twice?",
+      "Inspect the CSS generated for `grid-row-span(2)`. It sets `grid-row: span 2/span 2`. CSS resolves two span requests on one axis by dropping the span contributed by the ending edge. The result in the preview is a two-row item with an automatic starting position. The two numbers do not add up to four rows.",
+      "For a feature tile, apply the span to the tile itself and size new rows on its parent. Replace fixed tracks with growing minimums if a translated title needs more room. Compare a short title with one that wraps three times and check the tiles below it."
+    ],
+    "tw": [
+      "為什麼產生的規則寫了兩次 span？",
+      "查看 `grid-row-span(2)` 產生的 CSS。它會設定 `grid-row: span 2/span 2`。同一軸的兩端都指定跨距時，CSS 會略過終點那一側的跨距。因此預覽中是自動決定起點、跨兩列的項目，兩個數字不會加成四列。",
+      "若要放大精選卡片，把跨距設定在卡片本身，新增列的尺寸則在父元素上設定。翻譯後的標題若需要更多空間，可改為只限制最小高度，讓列能長高。比較短標題和換行三次的標題，也要檢查下方的卡片。"
+    ],
+    "cn": [
+      "为什么生成的规则写了两次 span？",
+      "查看 `grid-row-span(2)` 生成的 CSS。它会设置 `grid-row: span 2/span 2`。同一轴的两端都指定跨度时，CSS 会忽略终点一侧的跨度。因此预览中是自动确定起点、跨两行的项，两个数字不会相加成四行。",
+      "要放大精选卡片，把跨度设置在卡片本身，新增行的尺寸则在父元素上设置。翻译后的标题如果需要更多空间，可以改为只限制最小高度，让行可以增高。比较短标题和换行三次的标题，也要检查下方的卡片。"
+    ],
+    "ja": [
+      "生成された規則に span が 2 回ある理由",
+      "`grid-row-span(2)` が生成する CSS を見てください。指定は `grid-row: span 2/span 2` です。同じ軸の両端にスパンがあると、CSS は終端側のスパンを取り除きます。プレビューでは開始位置が自動の 2 行分のアイテムになります。2 つの数字を足して 4 行にはなりません。",
+      "注目のタイルにはタイル自体にスパンを、親に追加行のサイズを指定します。翻訳したタイトルが長い場合は固定高をやめて最小の高さを指定し、行が伸びるようにします。短いタイトルと 3 回折り返すタイトルを比べ、下のタイルも確認しましょう。"
+    ],
+    "ko": [
+      "생성된 규칙에 span이 두 번 나오는 이유",
+      "`grid-row-span(2)`가 생성하는 CSS를 보세요. `grid-row: span 2/span 2`로 설정됩니다. 같은 축의 양 끝에 걸칠 행 수가 지정되면 CSS는 끝 쪽에서 제시한 값을 버립니다. 따라서 미리 보기에서는 시작 위치가 자동인 두 행짜리 항목이 됩니다. 두 숫자를 더해 네 행이 되지는 않습니다.",
+      "추천 타일에는 타일 자체에 행 수를 지정하고 부모에 새 행의 크기를 지정합니다. 번역된 제목에 더 많은 공간이 필요하면 고정 트랙 대신 최소 높이를 두어 행이 커질 수 있게 하세요. 짧은 제목과 세 번 줄바꿈되는 제목을 비교하고 아래 타일도 확인하세요."
+    ],
+    "th": [
+      "ทำไมกฎที่สร้างจึงมี span สองครั้ง",
+      "ตรวจ CSS ที่สร้างจาก `grid-row-span(2)` จะเห็น `grid-row: span 2/span 2` หากทั้งสองขอบในแกนเดียวกันระบุจำนวนที่คร่อม CSS จะละค่าที่มาจากขอบท้าย ผลในตัวอย่างจึงเป็นรายการที่คร่อมสองแถวโดยเลือกจุดเริ่มอัตโนมัติ ตัวเลขสองตัวไม่ได้นำมาบวกเป็นสี่แถว",
+      "สำหรับการ์ดเด่น ให้กำหนดจำนวนแถวที่คร่อมที่ตัวการ์ด และขนาดแถวใหม่ที่องค์ประกอบแม่ หากหัวข้อที่แปลแล้วยาวขึ้น ให้เปลี่ยนแถวขนาดคงที่เป็นกำหนดขั้นต่ำแล้วให้ขยายได้ ลองเทียบหัวข้อสั้นกับหัวข้อที่ตัดบรรทัดสามครั้ง แล้วตรวจการ์ดข้างใต้ด้วย"
+    ],
+    "css": ".tiles {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  grid-auto-rows: minmax(3rem, auto);\n  gap: 0.5rem;\n}\n.tiles > article {\n  padding: 0.5rem;\n  border: 1px solid;\n  overflow-wrap: anywhere;\n}\n.tiles > .featured {\n  grid-row: span 2;\n}",
+    "html": "<div class=\"tiles\" lang=\"en\">\n  <article class=\"featured\">Trail guide</article>\n  <article>Maps</article>\n  <article>Weather</article>\n  <article>Camps</article>\n  <article>Routes</article>\n</div>",
+    "source": "https://www.w3.org/TR/css-grid-2/#grid-placement-errors"
+  }
+]

@@ -1,0 +1,124 @@
+[
+  {
+    "id": "pick-a-reference",
+    "keys": [
+      "baseline",
+      "middle",
+      "top",
+      "bottom"
+    ],
+    "en": [
+      "Pick a reference line",
+      "Both runs share the parent's writing baseline. The tail of g drops below that line. The height of the capital A has no effect on where the two baselines meet.",
+      "Start at the parent's baseline and go up by `0.5ex` measured in the parent font. Put the vertical midpoint of the small inline box there. Changing the small font changes the box around that point.",
+      "Align the top of the aligned subtree with the top of the line box. The blue background can still sit a little below it because the inline box includes leading.",
+      "Align with the bottom of the line box. Here the generous line height makes the space below the baseline easy to see."
+    ],
+    "tw": [
+      "選擇參照線",
+      "兩段文字共用父元素的書寫基線。g 的尾巴伸到這條線下方。大寫 A 的高度不會影響兩條基線的交會位置。",
+      "從父元素的基線向上量 `0.5ex`，以父層字型為準。把小行內盒的垂直中點放在那裡。改變小字的字型，盒子就會繞著這個中點改變。",
+      "把這一組參與對齊的內容頂端貼齊行盒頂端。因為行內盒還包含行間留白，藍色背景可能仍比頂端低一點。",
+      "對齊行盒底端。此例的行高較大，容易看出基線下方留了多少空間。"
+    ],
+    "cn": [
+      "选择参照线",
+      "两段文字共用父元素的书写基线。g 的尾部伸到这条线下方。大写 A 的高度不影响两条基线的交会位置。",
+      "从父元素的基线向上量 `0.5ex`，以父元素的字体为准。把小行内盒的垂直中点放在那里。改变小字的字体，盒子就会围绕这个中点变化。",
+      "让这一组参与对齐的内容顶端与行盒顶端对齐。由于行内盒还包含行间留白，蓝色背景可能仍比顶端低一点。",
+      "与行盒底端对齐。本例行高较大，很容易看出基线下方有多少空间。"
+    ],
+    "ja": [
+      "どの線にそろえるか",
+      "両方の文字列が親のベースラインを共有します。g の下部はその線より下に出ます。大文字 A の高さはベースライン同士がそろう位置に影響しません。",
+      "親のベースラインから、親のフォントで `0.5ex` 上がった位置に小さいインラインボックスの縦の中心を合わせます。小さい文字のフォントを替えると、その中心を軸にボックスが変わります。",
+      "整列対象の部分木の上端を行ボックスの上端に合わせます。インラインボックスは行間の余白を含むので、青い背景が少し下に見えることがあります。",
+      "行ボックスの下端にそろえます。この例では行の高さに余裕があり、ベースラインの下の空間がよく分かります。"
+    ],
+    "ko": [
+      "기준이 되는 선 고르기",
+      "두 텍스트가 부모의 글자 기준선을 공유합니다. g의 꼬리는 그 선 아래로 내려옵니다. 대문자 A의 높이는 두 기준선이 만나는 위치에 영향을 주지 않습니다.",
+      "부모 기준선에서 부모 글꼴 기준으로 `0.5ex` 올라간 곳에 작은 인라인 상자의 세로 중점을 맞춥니다. 작은 글꼴을 바꾸면 이 지점을 기준으로 상자 크기가 달라집니다.",
+      "정렬 대상 하위 트리의 위쪽을 줄 상자 위쪽에 맞춥니다. 인라인 상자에 행간 여백이 포함되므로 파란 배경이 위쪽보다 조금 아래에 보일 수 있습니다.",
+      "줄 상자 아래쪽에 맞춥니다. 이 예제에서는 줄 높이가 넉넉해 기준선 아래의 공간을 쉽게 볼 수 있습니다."
+    ],
+    "th": [
+      "เลือกเส้นอ้างอิง",
+      "ข้อความทั้งสองช่วงใช้เส้นฐานของแม่ร่วมกัน หางของ g ยื่นลงใต้เส้นนี้ ความสูงของ A พิมพ์ใหญ่ไม่มีผลต่อตำแหน่งที่เส้นฐานทั้งสองตรงกัน",
+      "วัดขึ้นจากเส้นฐานของแม่ `0.5ex` โดยใช้ฟอนต์ของแม่ แล้ววางจุดกึ่งกลางแนวตั้งของกล่องอินไลน์เล็กไว้ตรงนั้น เมื่อเปลี่ยนฟอนต์ของข้อความเล็ก กล่องจะเปลี่ยนรอบจุดกึ่งกลางนี้",
+      "จัดด้านบนของกลุ่มเนื้อหาที่ต้องจัดแนวให้ตรงกับด้านบนของกล่องบรรทัด พื้นหลังสีฟ้าอาจยังอยู่ต่ำลงมาเล็กน้อยเพราะกล่องอินไลน์รวมช่องไฟระหว่างบรรทัดด้วย",
+      "จัดให้ชิดด้านล่างของกล่องบรรทัด ตัวอย่างนี้ใช้ความสูงบรรทัดมากพอให้เห็นช่องว่างใต้เส้นฐานได้ชัด"
+    ],
+    "source": "https://www.w3.org/TR/CSS22/visudet.html#propdef-vertical-align"
+  },
+  {
+    "id": "measure-a-dot",
+    "en": [
+      "Use a circle to check the math",
+      "An empty inline-block uses its bottom margin edge as the baseline. With no margins and a `16px` diameter, the center of this dot sits `8px` above the text baseline at the default alignment.",
+      "Suppose the parent has an x-height of `22px`. With `middle` the center must sit `11px` above the baseline. The dot rises by `3px`. Change the parent font and measure `1ex` again before reusing that offset."
+    ],
+    "tw": [
+      "用圓點驗算",
+      "空的行內區塊以下方外距邊緣作為基線。這個圓點沒有外距，直徑 `16px`。用預設對齊方式時，圓心在文字基線上方 `8px`。",
+      "假設父層的小寫 x 高 `22px`，用 `middle` 時圓心要在基線上方 `11px`，因此圓點會往上移 `3px`。換了父層字型，請重新測量 `1ex`，再決定能否沿用這個位移量。"
+    ],
+    "cn": [
+      "用圆点验算",
+      "空的行内块以下外边距的外边缘作为基线。这个圆点没有外边距，直径 `16px`。按默认方式对齐时，圆心在文字基线上方 `8px`。",
+      "假设父元素的小写 x 高 `22px`，使用 `middle` 时圆心要在基线上方 `11px`，因此圆点会向上移动 `3px`。换了父元素的字体，请重新测量 `1ex`，再决定能否沿用这个偏移量。"
+    ],
+    "ja": [
+      "円で検算する",
+      "空のインラインブロックでは下マージンの外端がベースラインになります。この円はマージンなしで直径 `16px` なので、既定の配置で中心は文字のベースラインから `8px` 上にあります。",
+      "親の x ハイトが `22px` なら、`middle` で円の中心はベースラインの `11px` 上に来ます。円は `3px` 上がります。親のフォントを替えたら、この移動量を流用する前に `1ex` を測り直してください。"
+    ],
+    "ko": [
+      "원으로 검산하기",
+      "비어 있는 인라인 블록의 기준선은 아래쪽 마진의 바깥 경계입니다. 이 원은 마진이 없고 지름이 `16px`이므로 기본 정렬에서 중심이 글자 기준선 위 `8px`에 놓입니다.",
+      "부모 글꼴의 x 높이가 `22px`라면 `middle`에서 중심이 기준선 위 `11px`에 놓여야 합니다. 원이 `3px` 올라갑니다. 부모 글꼴을 바꾸면 이 이동량을 다시 쓰기 전에 `1ex`를 새로 측정하세요."
+    ],
+    "th": [
+      "ใช้วงกลมตรวจการคำนวณ",
+      "อินไลน์บล็อกว่างใช้ขอบล่างสุดของระยะขอบนอกเป็นเส้นฐาน จุดนี้ไม่มีระยะขอบนอกและมีเส้นผ่านศูนย์กลาง `16px` เมื่อจัดแนวตามค่าเริ่มต้น จุดศูนย์กลางจึงอยู่เหนือเส้นฐานข้อความ `8px`",
+      "สมมติความสูงของ x ในฟอนต์แม่เป็น `22px` เมื่อใช้ `middle` จุดศูนย์กลางต้องอยู่เหนือเส้นฐาน `11px` วงกลมจึงเลื่อนขึ้น `3px` หากเปลี่ยนฟอนต์แม่ ให้วัด `1ex` อีกครั้งก่อนใช้ระยะเลื่อนเดิม"
+    ],
+    "css": "div { font: 48px/1.6 serif; }\nspan {\n  display: inline-block;\n  width: 16px;\n  height: 16px;\n  border-radius: 50%;\n  background: currentColor;\n  vertical-align: middle;\n}",
+    "html": "<div>Ax<span></span>g</div>",
+    "classes": "inline-block vertical-middle"
+  },
+  {
+    "id": "inside-a-control",
+    "en": [
+      "Center an icon inside a control",
+      "For a `48px` high row with a `16px` icon, use `inline-flex` and `items-center` on the control. With no vertical padding or borders, that leaves `16px` above the icon and `16px` below it. A change of font can move the visible letters while the icon's box stays centered.",
+      "There are two alignments here. The flex container positions its icon and text internally. The entire inline-flex control still takes part in the surrounding line, so apply `vertical-middle` to the control itself if it should align with nearby prose."
+    ],
+    "tw": [
+      "把圖示放在控制項中央",
+      "若整列高 `48px`、圖示高 `16px`，在控制項使用 `inline-flex` 和 `items-center`。沒有上下內距和邊框時，圖示的上方與下方各有 `16px`。換字型可能改變看得見的字母位置，圖示盒仍然置中。",
+      "這裡有兩種對齊關係。Flex 容器負責排列內部的圖示與文字。整個行內 Flex 控制項仍參與周圍文字的行內排版，若想讓它和旁邊的內文對齊，請把 `vertical-middle` 加在控制項本身。"
+    ],
+    "cn": [
+      "将图标放在控件中央",
+      "如果整行高 `48px`、图标高 `16px`，在控件上使用 `inline-flex` 和 `items-center`。没有上下内边距和边框时，图标上下各有 `16px`。换字体可能改变可见字母的位置，图标盒仍然居中。",
+      "这里有两种对齐关系。Flex 容器负责排列内部的图标和文字。整个行内 Flex 控件仍参与周围文字的行内布局，如果需要和旁边的正文对齐，请把 `vertical-middle` 加在控件本身。"
+    ],
+    "ja": [
+      "操作部品の中でアイコンを中央に置く",
+      "高さ `48px` の行に `16px` のアイコンを置く場合、操作部品に `inline-flex` と `items-center` を付けます。上下のパディングや罫線がなければ、アイコンの上下に `16px` ずつ空きます。フォントで文字の見える位置が変わっても、アイコンのボックスは中央に残ります。",
+      "ここでは二つの整列が働きます。内部のアイコンと文字はフレックスコンテナーが配置します。インラインフレックスの部品全体は周囲の行内配置に参加するので、隣の文章に合わせるには部品自身に `vertical-middle` を付けます。"
+    ],
+    "ko": [
+      "컨트롤 안에서 아이콘 가운데 맞추기",
+      "높이가 `48px`인 행에 `16px` 아이콘을 둔다면 컨트롤에 `inline-flex`와 `items-center`를 쓰세요. 위아래 패딩과 테두리가 없으면 아이콘 위와 아래에 각각 `16px`가 남습니다. 글꼴을 바꾸면 눈에 보이는 글자 위치는 달라져도 아이콘 상자는 가운데에 있습니다.",
+      "여기에는 두 가지 정렬이 있습니다. 플렉스 컨테이너는 안쪽 아이콘과 글자를 배치합니다. 인라인 플렉스 컨트롤 전체는 주변 줄 배치에 참여하므로 옆 본문과 맞추려면 컨트롤 자체에 `vertical-middle`을 적용하세요."
+    ],
+    "th": [
+      "จัดไอคอนให้อยู่กลางตัวควบคุม",
+      "สำหรับแถวสูง `48px` ที่มีไอคอนสูง `16px` ให้ใส่ `inline-flex` กับ `items-center` ที่ตัวควบคุม เมื่อไม่มีระยะด้านในหรือเส้นขอบบนล่าง จะเหลือพื้นที่เหนือและใต้ไอคอนด้านละ `16px` การเปลี่ยนฟอนต์อาจขยับตัวอักษรที่เห็น แต่กล่องไอคอนยังอยู่ตรงกลาง",
+      "ที่นี่มีการจัดแนวสองระดับ เฟล็กซ์คอนเทนเนอร์จัดตำแหน่งไอคอนกับข้อความด้านใน ตัวควบคุมแบบอินไลน์เฟล็กซ์ทั้งชิ้นยังอยู่ในบรรทัดของข้อความรอบข้าง ถ้าต้องการจัดให้ตรงกับเนื้อหาข้างเคียง ให้กำหนด `vertical-middle` ที่ตัวควบคุมเอง"
+    ],
+    "classes": "inline-flex items-center vertical-middle"
+  }
+]

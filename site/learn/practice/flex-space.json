@@ -8,7 +8,8 @@
     "classes": "grow(3)",
     "values": [
       "1",
-      "3"
+      "3",
+      "0"
     ],
     "html": "<section><b>A</b><b class=\"sample\">B</b></section>",
     "css": "section { display:flex; width:200px; } b { flex-basis:40px; background:#cbdffa; color:#133352; } b:first-child { flex-grow:1; } b:last-child { background:#dcd2fd; }",
@@ -66,7 +67,8 @@
     "classes": "shrink(0)",
     "values": [
       "1",
-      "0"
+      "0",
+      "2"
     ],
     "html": "<section><b>A</b><i class=\"sample\">B</i></section>",
     "css": "section { display:flex; width:180px; } b,i { min-width:0; color:#153e64; background:#cce5fb; } b { flex-basis:160px; } i { flex-basis:80px; background:#cbecdf; }",
@@ -86,32 +88,32 @@
     },
     "en": [
       "Flexbox weights a shrink factor by the item’s inner flex base size. The larger of two unequal bases can absorb more of a deficit.",
-      "The bases total 240px inside 180px. A loses 40px and B loses 20px. Protect B with zero and A takes the entire 60px reduction.",
+      "The bases total 240px inside 180px. Set B to zero to protect its whole width. Now try 2. Which setting makes the two boxes give up the same number of pixels?",
       "An item reaching its minimum freezes. Test a long label with the default minimum before assuming the same arithmetic will hold."
     ],
     "tw": [
       "Flexbox 會依項目的內部彈性基準尺寸加權收縮係數。基準較大的項目可能承擔更多不足的空間。",
-      "基準合計 240px，容器只有 180px。A 縮掉 40px，B 縮掉 20px。把 B 設為零後，60px 全由 A 承擔。",
+      "兩個基準合計 240px，容器只有 180px。將 B 設為 0 可以保留它的完整寬度。再試試 2。哪種設定能讓兩個盒子各自縮掉相同的像素數？",
       "項目碰到最小尺寸就會停止縮小。先用預設最小尺寸和長標籤測試，再套用相同算法。"
     ],
     "cn": [
       "Flexbox 按项目的内部弹性基准尺寸给收缩系数加权。基准更大的项目可能分摊更多空间缺口。",
-      "基准合计 240px，容器只有 180px。A 缩小 40px，B 缩小 20px。把 B 设为零后，60px 全由 A 承担。",
+      "两个基准总共 240px，容器只有 180px。将 B 设为 0 可以保留它的完整宽度。再试试 2。哪种设置能让两个盒子各自缩掉相同的像素数？",
       "项目达到最小尺寸时会停止收缩。先用默认最小尺寸和长标签测试，再套用同样的算法。"
     ],
     "ja": [
       "Flexbox は各項目の内側のフレックス基準サイズで縮小係数を重み付けします。基準が大きい項目ほど多く縮む場合があります。",
-      "基準の合計は 240px で、枠は 180px です。A が 40px、B が 20px 縮みます。B をゼロにすると A だけが 60px 縮みます。",
+      "基準幅の合計は 240px、コンテナーは 180px です。B を 0 にすると元の幅が保たれます。次に 2 を試します。二つのボックスが同じピクセル数だけ縮む設定はどれでしょうか。",
       "最小サイズに達した項目は固定されます。既定の最小サイズで長いラベルを試し、計算どおりか確認します。"
     ],
     "ko": [
       "플렉스는 안쪽 기본 크기로 축소 비율에 가중치를 줍니다. 기본 크기가 큰 항목이 부족한 공간을 더 많이 부담할 수 있습니다.",
-      "기본 크기의 합은 240px이고 컨테이너는 180px입니다. A가 40px, B가 20px 줄어듭니다. B를 0으로 두면 A만 60px 줄어듭니다.",
+      "기본 크기의 합은 240px이고 컨테이너는 180px입니다. B를 0으로 설정하면 원래 너비가 유지됩니다. 이제 2를 선택하세요. 어느 설정에서 두 상자가 같은 픽셀 수만큼 줄어들까요?",
       "최소 크기에 도달한 항목은 고정됩니다. 긴 레이블에 기본 최소 크기를 적용해 계산이 맞는지 확인하세요."
     ],
     "th": [
       "Flexbox ถ่วงน้ำหนักตัวคูณการหดด้วยขนาดฐานด้านในของรายการ รายการที่มีฐานใหญ่จึงอาจรับส่วนที่ขาดมากกว่า",
-      "ฐานรวม 240px ในกรอบ 180px ทำให้ A หด 40px และ B หด 20px เมื่อตั้ง B เป็นศูนย์ A จะรับส่วนที่ลดทั้งหมด 60px",
+      "ขนาดฐานรวมกันได้ 240px ในกล่องกว้าง 180px ตั้ง B เป็น 0 เพื่อรักษาความกว้างเดิมไว้ จากนั้นลอง 2 ค่าไหนทำให้ทั้งสองกล่องเสียความกว้างเท่ากันเมื่อวัดเป็นพิกเซล",
       "รายการที่ถึงขนาดขั้นต่ำจะหยุดหด ลองใช้ป้ายยาวกับขนาดขั้นต่ำเริ่มต้นก่อนใช้สูตรเดิม"
     ]
   },
@@ -124,7 +126,9 @@
     "classes": "flex-col",
     "values": [
       "row",
-      "column"
+      "column",
+      "row-reverse",
+      "column-reverse"
     ],
     "html": "<section class=\"sample\"><b>A</b><b>B</b></section>",
     "css": "section { display:flex; align-items:flex-end; gap:6px; width:180px; height:112px; outline:1px dashed #698cb6; } b { padding:6px; color:#1c3653; background:#d3e9fc; }",
@@ -136,7 +140,7 @@
     "source": "https://drafts.csswg.org/css-flexbox/#box-model",
     "title": {
       "en": "Tracking the cross axis in Flexbox",
-      "tw": "追蹤 Flexbox 的交錯軸",
+      "tw": "追蹤 Flexbox 的交叉軸",
       "cn": "跟踪 Flexbox 的交叉轴",
       "ja": "Flexbox の交差軸を追う",
       "ko": "플렉스 교차축 따라가기",
@@ -148,8 +152,8 @@
       "Changing justify-content would move the pair along the main axis. Check the direction and writing mode before choosing a control."
     ],
     "tw": [
-      "交錯軸垂直於主軸。調整 flex-direction 也會改變 align-items 放置盒子的方向。",
-      "橫排從左到右時，A 和 B 靠底。切到 column，兩者都會靠右，因為右側變成交錯軸的終點。",
+      "交叉軸垂直於主軸。調整 flex-direction 也會改變 align-items 放置盒子的方向。",
+      "橫排從左到右時，A 和 B 靠底。切到 column，兩者都會靠右，因為右側變成交叉軸的終點。",
       "調整 justify-content 會讓兩項沿主軸移動。選屬性前先看排列方向和書寫模式。"
     ],
     "cn": [

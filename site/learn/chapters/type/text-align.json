@@ -1,0 +1,232 @@
+[
+  {
+    "id": "line-room",
+    "en": [
+      "Where the space comes from",
+      "Imagine a platform sign with 200px of space between the inner edges of its padding. If the first line measures 80px, centering leaves 60px on each side. A 110px destination on the next line gets 45px on each side. Neither calculation needs the width of the station name on any other line.",
+      "The browser lays out the text first. A line alongside a float can be shorter than the sign itself. The center of that line shifts with the available space, which can make a stack of centered lines look uneven beside an image."
+    ],
+    "tw": [
+      "每一行有多少空間可分配",
+      "假設月台指示牌扣除內距後還有 200px 寬。第一行寬 80px，置中後左右各留 60px。下一行的目的地寬 110px，左右各留 45px。這兩次計算都不需要知道其他行的站名有多寬。",
+      "瀏覽器會先排好文字。浮動元素旁的行可能比指示牌本身還窄，該行的中心點就會隨著剩餘空間移動。因此圖片旁的多行文字即使都已置中，看起來也可能參差不齊。"
+    ],
+    "cn": [
+      "每一行有多少空间可以分配",
+      "假设站台指示牌扣除内边距后还有 200px 宽。第一行宽 80px，居中后左右各留 60px。下一行的目的地宽 110px，左右各留 45px。这两次计算都不需要知道其他行的站名有多宽。",
+      "浏览器会先排好文字。浮动元素旁的行可能比指示牌本身还窄，这一行的中心就会随可用空间移动。因此图片旁边的多行文字即使都已居中，看起来也可能参差不齐。"
+    ],
+    "ja": [
+      "各行の余白を計算する",
+      "駅の案内板でパディングを除いた幅が 200px だとします。幅 80px のホーム番号を中央に置くと左右に 60px ずつ残ります。次の行の行き先が 110px なら左右の余白は 45px ずつです。ほかの行の駅名がどれだけ長くても、この計算には影響しません。",
+      "ブラウザーは先にテキストを組みます。フロートの横にある行は案内板の幅を使い切れず、利用できる幅に合わせて行の中心がずれます。画像の隣で行ごとに中央揃えの位置が違って見えるのはこのためです。"
+    ],
+    "ko": [
+      "각 줄의 여백 계산하기",
+      "승강장 안내판에서 안쪽 여백을 뺀 공간이 200px이라고 가정해 봅니다. 첫 줄의 승강장 번호가 80px이면 가운데 정렬했을 때 양쪽에 60px씩 남습니다. 다음 줄의 목적지가 110px이면 양쪽에 45px씩 남습니다. 다른 줄의 역 이름이 얼마나 긴지는 두 계산에 영향을 주지 않습니다.",
+      "브라우저는 먼저 텍스트를 배치합니다. 플로트 옆에 놓인 줄은 안내판보다 좁아질 수 있습니다. 사용 가능한 공간에 따라 그 줄의 중심이 바뀌므로 이미지 옆에서 가운데 정렬한 여러 줄이 어긋나 보일 수 있습니다."
+    ],
+    "th": [
+      "คำนวณพื้นที่ว่างของแต่ละบรรทัด",
+      "สมมติว่าป้ายชานชาลากว้าง 200px เมื่อหักระยะขอบด้านในออกแล้ว ถ้าบรรทัดแรกกว้าง 80px การจัดกึ่งกลางจะเหลือที่ข้างละ 60px ชื่อปลายทางที่กว้าง 110px ในบรรทัดถัดมาจะเหลือที่ข้างละ 45px ทั้งสองกรณีคำนวณได้โดยไม่ต้องรู้ความกว้างของชื่อสถานีในบรรทัดอื่น",
+      "เบราว์เซอร์จัดวางข้อความก่อน บรรทัดที่อยู่ข้างองค์ประกอบแบบลอยอาจแคบกว่าป้าย จุดกึ่งกลางของบรรทัดนั้นจึงเลื่อนไปตามพื้นที่ที่มี ทำให้บรรทัดที่จัดกึ่งกลางข้างรูปภาพดูเหลื่อมกันได้"
+    ],
+    "source": "https://www.w3.org/TR/css-text-3/#text-align-property"
+  },
+  {
+    "id": "edge-choice",
+    "keys": [
+      "start",
+      "end",
+      "center",
+      "left / right",
+      "justify"
+    ],
+    "en": [
+      "Choose a reference edge",
+      "Follow the edge where reading begins. A list of station names keeps a common starting point as readers scan down the page.",
+      "Line up the ends of short values such as fares. An amount can grow toward the start while its final digit stays in the same column.",
+      "Split the remaining space evenly. This works well on short signs where the reader can find the start of the next line easily.",
+      "In horizontal text these edges stay fixed when the paragraph direction changes. Use them when a label must stay next to a particular physical edge of a diagram.",
+      "Ask the browser to adjust spacing to reach both edges. The last line normally returns to the start. Check narrow columns where only one or two gaps have to absorb all the extra room."
+    ],
+    "tw": [
+      "選擇對齊的邊",
+      "沿著閱讀的起點對齊。讀者往下掃視站名清單時，每一行都從同一側開始。",
+      "將票價這類短數值的末端排齊。金額位數增加時會往起點延伸，最後一位仍在同一欄。",
+      "平均分配剩餘空間。適合簡短的指示牌，讀者容易找到下一行的開頭。",
+      "在橫排文字中，段落方向改變也不影響左右兩側。圖表標籤必須貼近指定的一側時就適合這樣設定。",
+      "讓瀏覽器調整間距，將文字撐到兩端。最後一行通常會靠起點對齊。窄欄裡若只有一兩處空隙能分配所有剩餘空間，要檢查間距是否太大。"
+    ],
+    "cn": [
+      "选择对齐的边",
+      "沿着阅读的起点对齐。读者向下浏览站名列表时，每行都从同一侧开始。",
+      "将票价这类短数值的末端对齐。金额位数增加时会向起点延伸，最后一位仍在同一列。",
+      "平均分配剩余空间。适合简短的指示牌，读者容易找到下一行的开头。",
+      "横排文字中，段落方向改变也不影响左右两侧。图表标签必须贴近指定的一侧时就适合这样设置。",
+      "让浏览器调整间距，将文字撑到两端。最后一行通常靠起点对齐。窄栏里如果只有一两处空隙能分配所有剩余空间，要检查间距是否太大。"
+    ],
+    "ja": [
+      "揃える辺を選ぶ",
+      "読み始める側に揃えます。駅名の一覧を上から順に見ていくとき、各行の先頭が同じ位置に来ます。",
+      "運賃のような短い値の末尾を揃えます。桁が増えると行頭側に伸び、最後の桁は同じ列に残ります。",
+      "余った空間を均等に分けます。次の行の先頭を見つけやすい短い案内に向いています。",
+      "横書きの場合、段落の書字方向が変わっても左右は固定です。図のラベルを特定の辺に寄せたいときに使えます。",
+      "ブラウザーが間隔を調整して両端を揃えます。最終行は通常、行頭側に寄ります。狭い段では余白を一、二か所に振り分ける場合があるので、間隔が開きすぎないか確認します。"
+    ],
+    "ko": [
+      "정렬할 기준 선택하기",
+      "읽기 시작하는 쪽에 맞춥니다. 역 이름 목록을 아래로 훑을 때 각 줄의 시작점이 같습니다.",
+      "요금처럼 짧은 값의 끝을 맞춥니다. 금액의 자릿수가 늘어나면 시작 쪽으로 길어지고 마지막 숫자는 같은 열에 남습니다.",
+      "남은 공간을 똑같이 나눕니다. 다음 줄의 시작을 쉽게 찾을 수 있는 짧은 안내판에 적합합니다.",
+      "가로쓰기에서는 문단 방향이 바뀌어도 왼쪽과 오른쪽이 고정됩니다. 도표에서 레이블을 특정 가장자리에 붙여야 할 때 사용합니다.",
+      "브라우저가 간격을 조정해 양쪽 끝을 맞춥니다. 마지막 줄은 보통 시작 쪽에 맞춥니다. 좁은 단에서 한두 군데에만 여유 공간이 몰려 간격이 너무 벌어지지 않는지 확인합니다."
+    ],
+    "th": [
+      "เลือกขอบอ้างอิง",
+      "ชิดด้านที่เริ่มอ่าน เมื่อกวาดตามองรายชื่อสถานีลงมา แต่ละบรรทัดจะมีจุดเริ่มต้นตรงกัน",
+      "จัดส่วนท้ายของค่าสั้น ๆ เช่น ค่าโดยสาร ให้ตรงกัน เมื่อจำนวนหลักเพิ่มขึ้น ตัวเลขจะขยายไปทางต้นบรรทัดโดยที่หลักสุดท้ายยังอยู่คอลัมน์เดิม",
+      "แบ่งพื้นที่ว่างเท่า ๆ กัน เหมาะกับป้ายสั้น ๆ ที่ผู้อ่านหาต้นบรรทัดถัดไปได้ง่าย",
+      "ในข้อความแนวนอน ขอบซ้ายและขวาจะคงเดิมเมื่อเปลี่ยนทิศทางย่อหน้า ใช้เมื่อป้ายกำกับต้องอยู่ชิดขอบด้านที่กำหนดของแผนภาพ",
+      "ให้เบราว์เซอร์ปรับระยะเพื่อจัดชิดทั้งสองขอบ โดยทั่วไปบรรทัดสุดท้ายจะชิดต้นบรรทัด ในคอลัมน์แคบ ลองดูว่าพื้นที่ว่างทั้งหมดไปกองอยู่ในช่องไฟเพียงหนึ่งหรือสองแห่งจนห่างเกินไปหรือไม่"
+    ]
+  },
+  {
+    "id": "local-direction",
+    "en": [
+      "Align translated entries",
+      "Apply `text-align: start` directly to each list item so the browser uses its own direction. In horizontal writing the English entry starts on the left and the Arabic entry on the right. Changing the rule to `left` puts both at the left edge while preserving the reading direction within each entry.",
+      "Text alignment is inherited. When a child changes direction, some browsers can carry over the parent’s resolved edge. Set `text-start` on the item where the change occurs. A nested fare or departure time can opt into `text-end` on its own block. Keep the language and direction in the markup."
+    ],
+    "tw": [
+      "讓譯文決定對齊方向",
+      "在每個清單項目上直接設定 `text-align: start`，讓瀏覽器依照各項目的方向判斷起點。橫排時，英文項目靠左，阿拉伯文項目靠右。把規則改成 `left` 會讓兩者都靠左，各自的閱讀方向仍保持不變。",
+      "文字對齊會繼承。當子元素的方向不同時，部分瀏覽器可能沿用父元素已經決定的那一側。在方向改變的項目上設定 `text-start`，裡面的票價或發車時間可以在自己的區塊使用 `text-end`。在標記中保留語言與方向。"
+    ],
+    "cn": [
+      "让译文决定对齐方向",
+      "在每个列表项上直接设置 `text-align: start`，让浏览器根据各项的方向判断起点。横排时，英语项靠左，阿拉伯语项靠右。把规则改成 `left` 会让两者都靠左，各自的阅读方向仍保持不变。",
+      "文本对齐会继承。当子元素的方向不同时，部分浏览器可能沿用父元素已经确定的那一侧。在方向改变的项上设置 `text-start`，里面的票价或发车时间可以在自己的块上使用 `text-end`。在标记中保留语言和方向。"
+    ],
+    "ja": [
+      "翻訳した項目を揃える",
+      "各リスト項目に直接 `text-align: start` を指定して、それぞれの書字方向に応じて行頭を決めます。横書きなら英語の項目は左、アラビア語の項目は右に揃います。指定を `left` に変えると各項目の読む向きを保ったまま両方とも左に寄ります。",
+      "文字の揃え方は継承されます。子要素で方向が変わると、ブラウザーによっては親要素で決まった辺がそのまま使われることがあります。方向が変わる項目に `text-start` を付けます。中にある運賃や発車時刻は専用のブロックに `text-end` を付ければ行末側に寄せられます。言語と方向はマークアップに残します。"
+    ],
+    "ko": [
+      "번역한 항목 정렬하기",
+      "각 목록 항목에 `text-align: start`를 직접 지정해 브라우저가 각자의 방향을 기준으로 시작점을 결정하도록 합니다. 가로쓰기에서는 영어 항목은 왼쪽, 아랍어 항목은 오른쪽에 맞춰집니다. 규칙을 `left`로 바꾸면 각 항목의 읽는 방향을 유지하면서 둘 다 왼쪽에 붙습니다.",
+      "텍스트 정렬은 상속됩니다. 자식 요소의 방향이 바뀌면 일부 브라우저에서 부모 요소가 이미 정한 가장자리를 그대로 따를 수 있습니다. 방향이 바뀌는 항목에 `text-start`를 붙입니다. 그 안의 요금이나 출발 시각은 별도 블록에 `text-end`를 붙여 끝으로 보낼 수 있습니다. 언어와 방향은 마크업에 지정합니다."
+    ],
+    "th": [
+      "จัดแนวรายการหลายภาษา",
+      "กำหนด `text-align: start` ที่แต่ละข้อโดยตรง เพื่อให้เบราว์เซอร์ใช้ทิศทางของข้อนั้น เมื่อเขียนแนวนอน ข้อภาษาอังกฤษชิดซ้ายและข้อภาษาอาหรับชิดขวา เปลี่ยนกฎเป็น `left` แล้วทั้งคู่จะชิดซ้ายโดยยังคงทิศทางการอ่านของแต่ละภาษาไว้",
+      "การจัดแนวข้อความสืบทอดได้ เมื่อองค์ประกอบลูกเปลี่ยนทิศทาง บางเบราว์เซอร์อาจใช้ขอบที่เลือกไว้แล้วสำหรับองค์ประกอบแม่ ให้ใส่ `text-start` ที่ข้อซึ่งเปลี่ยนทิศทาง หากมีค่าโดยสารหรือเวลาออกเดินทางอยู่ข้างใน สามารถใส่ `text-end` ที่บล็อกของข้อมูลนั้นได้ ระบุภาษาและทิศทางไว้ในมาร์กอัป"
+    ],
+    "css": ".stops {\n  padding-inline: 2rem;\n  max-inline-size: 18rem;\n}\n\n.stops > li {\n  text-align: start;\n}",
+    "html": "<ul class=\"stops\">\n  <li lang=\"en\" dir=\"ltr\">Airport</li>\n  <li lang=\"ar\" dir=\"rtl\">المطار</li>\n</ul>",
+    "classes": "text-start text-end"
+  },
+  {
+    "id": "box-centering",
+    "en": [
+      "Center a ticket inside a wider panel",
+      "Suppose the ticket itself is a block 14rem wide and its panel measures 22rem. Automatic inline margins split the 8rem difference into 4rem on either side. Center alignment inside the ticket then works with just the space inside its border. Remove one declaration at a time to see which gap disappears.",
+      "If the panel becomes narrower than the ticket, a fixed width can make the far edge unreachable. Use a maximum inline size so the ticket can shrink with the panel. The border follows that size because this example uses border-box sizing."
+    ],
+    "tw": [
+      "把票券放在寬面板中央",
+      "假設票券本身是寬 14rem 的區塊，面板寬 22rem。行內軸兩側的自動外距會平分相差的 8rem，左右各得 4rem。票券內的文字則只在框線內側的可用空間置中。試著一次移除一項宣告，觀察哪一處空隙消失。",
+      "面板比票券窄時，固定寬度可能讓遠端的邊緣移到看不到的地方。使用行內尺寸上限，票券就能跟著面板縮小。範例採用邊框盒計算尺寸，因此框線也包含在上限內。"
+    ],
+    "cn": [
+      "把票券放在宽面板中央",
+      "假设票券本身是宽 14rem 的块，面板宽 22rem。行内轴两侧的自动外边距会平分相差的 8rem，左右各得 4rem。票券内的文字则只在边框内侧的可用空间居中。试着一次移除一条声明，观察哪一处空隙消失。",
+      "面板比票券窄时，固定宽度可能让远端的边缘移到看不到的地方。使用行内尺寸上限，票券就能跟着面板缩小。示例按边框盒计算尺寸，因此边框也包含在上限内。"
+    ],
+    "ja": [
+      "広いパネルの中央に切符を置く",
+      "切符が幅 14rem のブロックで、パネルの幅が 22rem だとします。インライン方向の自動マージンで差の 8rem を左右 4rem ずつに分けます。切符の中の文字は枠の内側で中央に揃います。宣言を一つずつ外して、どの余白が消えるか試してみてください。",
+      "パネルが切符より狭くなったときに幅が固定だと、端まで見えないことがあります。インライン方向の最大サイズを指定すると、パネルに合わせて切符も縮みます。この例ではボーダーボックスで寸法を決めるので枠線も上限に含まれます。"
+    ],
+    "ko": [
+      "넓은 패널 가운데에 승차권 놓기",
+      "승차권은 너비가 14rem인 블록이고 패널 너비가 22rem이라고 해 봅니다. 인라인 축 양쪽의 자동 바깥 여백이 차이인 8rem을 4rem씩 나눠 갖습니다. 승차권 안의 텍스트는 테두리 안쪽 공간에서 가운데 정렬됩니다. 선언을 하나씩 빼면서 어떤 여백이 사라지는지 확인합니다.",
+      "패널이 승차권보다 좁아질 때 너비가 고정되어 있으면 반대편 끝이 보이지 않을 수 있습니다. 인라인 크기의 최댓값을 정하면 패널에 따라 승차권도 줄어듭니다. 예제에서는 테두리 상자를 기준으로 크기를 정하므로 테두리도 최댓값에 포함됩니다."
+    ],
+    "th": [
+      "วางตั๋วไว้กลางแผงที่กว้างกว่า",
+      "สมมติว่าตั๋วเป็นบล็อกกว้าง 14rem และแผงกว้าง 22rem ระยะขอบอัตโนมัติตามแกนอินไลน์จะแบ่งส่วนต่าง 8rem ออกเป็นข้างละ 4rem ส่วนข้อความบนตั๋วจะจัดกึ่งกลางภายในเส้นขอบ ลองลบการประกาศทีละรายการแล้วดูว่าช่องว่างตรงไหนหายไป",
+      "ถ้าแผงแคบกว่าตั๋ว การกำหนดความกว้างตายตัวอาจทำให้มองไม่เห็นขอบอีกด้าน ให้จำกัดขนาดสูงสุดตามแกนอินไลน์เพื่อให้ตั๋วหดตามแผงได้ ตัวอย่างนี้ใช้ขนาดกล่องที่รวมเส้นขอบ เส้นขอบจึงอยู่ภายในขนาดสูงสุดด้วย"
+    ],
+    "css": ".panel {\n  max-inline-size: 22rem;\n  background: #edf4fc;\n  color: #123040;\n}\n\n.ticket {\n  box-sizing: border-box;\n  max-inline-size: 14rem;\n  margin-inline: auto;\n  border: 1px dashed;\n  text-align: center;\n}",
+    "html": "<div class=\"panel\">\n  <div class=\"ticket\">Admit one</div>\n</div>"
+  },
+  {
+    "id": "paragraph-gaps",
+    "en": [
+      "Judge the spaces between words",
+      "Try a justified service notice at its widest and narrowest sizes. Mark a line ending with a long station name, then add one more letter. If the name moves to the next line, the space it used to occupy must go somewhere. In English a small number of gaps between words can grow dramatically.",
+      "The browser can use different opportunities between characters in Japanese. Set the content language and review actual translations. If a timetable column often contains just two or three words per line, start alignment keeps the spacing more consistent. Let the last line of a longer notice stay short unless there is a specific reason to stretch it."
+    ],
+    "tw": [
+      "觀察字詞之間的空隙",
+      "把營運公告設為左右對齊，分別查看最寬和最窄的版面。找一行以長站名結尾的文字，在站名多加一個字母。若站名移到下一行，原本占用的空間就得重新分配。英文裡若只有幾處單字間隔，每一處都可能被拉得很開。",
+      "日文裡瀏覽器可以在字元之間的其他位置調整間距。標明內容語言，並用實際譯文檢查。時刻表的欄位若每行往往只放得下兩三個詞，靠起點對齊能讓間距更穩定。除非有特別需要，較長的公告也可以讓最後一行維持原來的長度。"
+    ],
+    "cn": [
+      "观察字词之间的空隙",
+      "把运营公告设为两端对齐，分别查看最宽和最窄的布局。找一行以长站名结尾的文字，给站名多加一个字母。如果站名移到下一行，原来占用的空间就得重新分配。英语里如果只有几处单词间隔，每一处都可能被拉得很开。",
+      "日语里浏览器可以在字符之间的其他位置调整间距。标明内容语言，并用实际译文检查。时刻表的列如果每行往往只能放下两三个词，靠起点对齐能让间距更稳定。除非有特别需要，较长的公告也可以让最后一行保持原来的长度。"
+    ],
+    "ja": [
+      "単語の間隔を見る",
+      "運行案内を両端揃えにして、幅が最も広いときと狭いときを比べます。長い駅名が行末に来るところを探し、駅名に一文字加えてみます。駅名が次の行に移ると、元の行で使っていた分の空間が余ります。英語で単語間の空白がわずかしかないと、そこが極端に広がることがあります。",
+      "日本語ではブラウザーが文字の間でも間隔を調整できます。言語を指定し、実際の訳文で確かめます。時刻表で一行に二、三語しか入らない列では行頭揃えのほうが安定した間隔になります。長い案内も、特別な理由がなければ最終行は短いままにします。"
+    ],
+    "ko": [
+      "단어 사이의 간격 살펴보기",
+      "운행 안내를 양쪽 정렬하고 가장 넓을 때와 가장 좁을 때를 비교해 봅니다. 긴 역 이름으로 끝나는 줄을 찾아 역 이름에 한 글자를 더해 봅니다. 역 이름이 다음 줄로 넘어가면 원래 그 자리를 차지하던 공간이 남습니다. 영어로 쓸 때 단어 사이 공백이 몇 군데 없다면 그 간격이 크게 벌어질 수 있습니다.",
+      "일본어에서는 브라우저가 글자 사이의 다른 지점에서도 간격을 조정할 수 있습니다. 콘텐츠의 언어를 지정하고 실제 번역문으로 확인합니다. 시간표에서 한 줄에 두세 단어만 들어가는 열은 시작 쪽으로 정렬하면 간격이 더 일정합니다. 긴 안내문의 마지막 줄도 특별한 이유가 없다면 짧게 둡니다."
+    ],
+    "th": [
+      "สังเกตช่องไฟระหว่างคำ",
+      "ลองจัดประกาศเดินรถให้ชิดทั้งสองขอบแล้วเปรียบเทียบเมื่อพื้นที่กว้างและแคบที่สุด หาบรรทัดที่ลงท้ายด้วยชื่อสถานียาว ๆ แล้วเพิ่มตัวอักษรในชื่อนั้นอีกหนึ่งตัว ถ้าชื่อย้ายลงไปบรรทัดถัดไป จะต้องกระจายพื้นที่เดิมของชื่อนั้น ในภาษาอังกฤษถ้ามีช่องว่างระหว่างคำเพียงไม่กี่จุด ช่องเหล่านั้นอาจกว้างขึ้นมาก",
+      "ในภาษาญี่ปุ่นเบราว์เซอร์มีตำแหน่งปรับระยะระหว่างตัวอักษรให้เลือกต่างออกไป ระบุภาษาแล้วตรวจด้วยคำแปลจริง หากคอลัมน์ในตารางเวลามักใส่ได้เพียงสองหรือสามคำต่อบรรทัด การจัดชิดต้นบรรทัดจะช่วยให้ช่องไฟสม่ำเสมอกว่า ถ้าไม่มีเหตุผลเฉพาะที่จะยืดข้อความ ให้ปล่อยบรรทัดสุดท้ายของประกาศยาว ๆ ไว้ตามความยาวเดิม"
+    ],
+    "source": "https://www.w3.org/TR/css-text-3/#text-justify-property"
+  },
+  {
+    "id": "inline-owner",
+    "en": [
+      "When the label stays put",
+      "Outline the box carrying `text-center` and locate the text node in the inspector. A plain inline `span` shares a line with its neighbors. Putting the class on that span gives it no separate line in which to center its content. Move the class to the block that creates the lines.",
+      "A flex row has another layer of alignment. Use `justify-content` to distribute the row’s items on the main axis. To center a label inside one item, allow that item to occupy more than the label’s width and put the text alignment there."
+    ],
+    "tw": [
+      "標籤沒有移動時",
+      "替加上 `text-center` 的盒子畫出外框，在檢查器找到文字節點。一般的行內 `span` 會跟旁邊的元素共用一行。把類別放在這個元素上，它並沒有獨立的一行可供內容置中。把類別移到建立這些行的區塊。",
+      "Flex 橫列還有另一層對齊方式。用 `justify-content` 分配主軸上的項目。要在其中一個項目內將標籤置中，先讓該項目比標籤寬，再對它設定文字對齊。"
+    ],
+    "cn": [
+      "标签没有移动时",
+      "给加上 `text-center` 的盒子画出轮廓，在检查器中找到文本节点。一般的行内 `span` 会跟相邻元素共用一行。把类放在这个元素上，它并没有独立的一行可供内容居中。把类移到创建这些行的块上。",
+      "Flex 横排还有另一层对齐方式。用 `justify-content` 分配主轴上的项目。要在其中一个项目内将标签居中，先让该项目比标签宽，再对它设置文本对齐。"
+    ],
+    "ja": [
+      "ラベルが動かないとき",
+      "`text-center` を付けたボックスに輪郭線を引き、インスペクターでテキストノードを探します。普通のインラインの `span` は隣の要素と行を共有します。そこにクラスを付けても中央揃えに使える独立した行がありません。行を作るブロックにクラスを移します。",
+      "Flex の行ではアイテムの配置も調整できます。主軸に沿ってアイテムを並べるには `justify-content` を使います。アイテムの中でラベルを中央に置くには、アイテムにラベルより広い幅を取らせて、そのアイテムに文字の揃え方を指定します。"
+    ],
+    "ko": [
+      "레이블이 움직이지 않을 때",
+      "`text-center`를 붙인 상자에 윤곽선을 그리고 검사기에서 텍스트 노드를 찾습니다. 일반 인라인 `span`은 이웃한 요소와 한 줄을 공유합니다. 여기에 클래스를 붙여도 내용을 가운데에 맞출 별도의 줄이 없습니다. 줄을 만드는 블록으로 클래스를 옮깁니다.",
+      "Flex 행에서는 항목 배치도 조정할 수 있습니다. `justify-content`로 주축을 따라 항목을 배치합니다. 특정 항목 안에서 레이블을 가운데에 맞추려면 그 항목이 레이블보다 넓은 공간을 차지하도록 하고 항목 자체에 텍스트 정렬을 지정합니다."
+    ],
+    "th": [
+      "เมื่อป้ายกำกับไม่ขยับ",
+      "ตีกรอบกล่องที่ใส่ `text-center` แล้วหาโหนดข้อความในเครื่องมือตรวจสอบ องค์ประกอบ `span` แบบอินไลน์ทั่วไปใช้บรรทัดร่วมกับองค์ประกอบข้างเคียง ใส่คลาสที่นี่แล้วจะไม่มีบรรทัดแยกให้จัดเนื้อหากึ่งกลาง ย้ายคลาสไปไว้ที่บล็อกซึ่งสร้างบรรทัดเหล่านี้",
+      "แถว Flex มีการจัดแนวอีกระดับหนึ่ง ใช้ `justify-content` เพื่อกระจายรายการตามแกนหลัก ถ้าต้องการจัดป้ายกำกับให้อยู่กึ่งกลางภายในรายการใดรายการหนึ่ง ให้รายการนั้นกินพื้นที่กว้างกว่าป้ายแล้วกำหนดการจัดแนวข้อความที่รายการนั้น"
+    ]
+  }
+]

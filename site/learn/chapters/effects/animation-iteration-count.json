@@ -1,0 +1,129 @@
+[
+  {
+    "id": "elapsed-turns",
+    "keys": [
+      "1",
+      "1.5",
+      "2",
+      "infinite",
+      "0"
+    ],
+    "en": [
+      "Read the arrow at the four-second mark",
+      "One cycle takes two seconds. The animation has been holding the end of that turn for another two seconds. The arrow points up.",
+      "One turn plus half a turn takes three seconds. The last second is spent holding the arrow upside down.",
+      "Two full turns finish exactly at the sample time. The arrow points up again. A still image cannot tell you how many full turns have passed.",
+      "At four seconds the third turn is just starting. The example is paused. In a copy of the CSS, change the count from `1.5` to `infinite` and set `animation-play-state: running` to let the arrow keep spinning.",
+      "No time is spent playing the cycle. With forward fill the arrow keeps the starting value of the first pass."
+    ],
+    "tw": [
+      "四秒時的箭頭指向哪裡",
+      "一圈要兩秒。動畫已經在這一圈的終點停了另外兩秒，箭頭朝上。",
+      "一圈再加半圈共三秒。最後一秒箭頭保持倒立。",
+      "取樣時剛好轉完兩圈，箭頭又朝上。只看靜態圖片無法判斷轉過幾個整圈。",
+      "四秒時正要開始第三圈。範例已暫停。複製範例的 CSS，把次數從 `1.5` 改成 `infinite`，再設定 `animation-play-state: running`，箭頭就會持續旋轉。",
+      "不花時間播放週期。若保留結束狀態，箭頭會維持第一趟的起始值。"
+    ],
+    "cn": [
+      "四秒时的箭头指向哪里",
+      "一圈要两秒。动画已经在这一圈的终点停了另外两秒，箭头朝上。",
+      "一圈再加半圈共三秒。最后一秒箭头保持倒立。",
+      "采样时刚好转完两圈，箭头又朝上。只看静态图片无法判断转过几个整圈。",
+      "四秒时正要开始第三圈。示例已暂停。复制示例的 CSS，把次数从 `1.5` 改成 `infinite`，再设置 `animation-play-state: running`，箭头就会持续旋转。",
+      "不花时间播放周期。若保留结束状态，箭头会保持第一趟的起始值。"
+    ],
+    "ja": [
+      "4 秒の時点での矢印の向き",
+      "1 周は 2 秒です。その後さらに 2 秒間、終点を保持しています。矢印は上向きです。",
+      "1 周と半周で 3 秒です。最後の 1 秒は矢印を逆さまに保ちます。",
+      "確認した瞬間にちょうど 2 周が終わり、矢印は再び上向きです。静止画だけでは何周したか判断できません。",
+      "4 秒でちょうど 3 周目が始まります。例では一時停止しています。CSS をコピーし、回数を `1.5` から `infinite` に変えて `animation-play-state: running` を指定すると、矢印は回り続けます。",
+      "周期の再生に時間を使いません。終了値を保持すると、矢印には最初の回の開始値が残ります。"
+    ],
+    "ko": [
+      "4초 시점의 화살표 방향",
+      "한 바퀴에 2초가 걸립니다. 그 뒤로 2초 동안 끝 상태를 유지하고 있습니다. 화살표가 위를 향합니다.",
+      "한 바퀴 반에 3초가 걸립니다. 마지막 1초 동안 화살표가 거꾸로 선 채 유지됩니다.",
+      "확인하는 순간 정확히 두 바퀴를 마칩니다. 화살표가 다시 위를 향합니다. 정지 화면만 봐서는 몇 바퀴를 돌았는지 알 수 없습니다.",
+      "4초에 세 번째 바퀴가 막 시작합니다. 예제는 일시 정지 상태입니다. CSS를 복사해 횟수를 `1.5`에서 `infinite`로 바꾸고 `animation-play-state: running`을 지정하면 화살표가 계속 회전합니다.",
+      "주기를 재생하는 데 시간을 쓰지 않습니다. 종료 상태를 유지하면 첫 주기의 시작 값이 화살표에 남습니다."
+    ],
+    "th": [
+      "ทิศของลูกศร ณ วินาทีที่สี่",
+      "หนึ่งรอบใช้สองวินาที แอนิเมชันค้างที่ปลายรอบนั้นมาอีกสองวินาทีแล้ว ลูกศรชี้ขึ้น",
+      "หนึ่งรอบครึ่งใช้สามวินาที วินาทีสุดท้ายลูกศรจึงค้างอยู่ในท่ากลับหัว",
+      "สองรอบจบพอดีเมื่อเก็บภาพ ลูกศรชี้ขึ้นอีกครั้ง ภาพนิ่งอย่างเดียวบอกไม่ได้ว่าหมุนครบไปแล้วกี่รอบ",
+      "เมื่อครบสี่วินาที รอบที่สามเพิ่งเริ่ม ตัวอย่างหยุดไว้ชั่วคราว ลองคัดลอก CSS แล้วเปลี่ยนจำนวนรอบจาก `1.5` เป็น `infinite` และตั้ง `animation-play-state: running` เพื่อให้ลูกศรหมุนต่อเนื่อง",
+      "ไม่มีเวลาที่ใช้เล่นในรอบ เมื่อคงสถานะหลังเล่น ลูกศรจะรักษาค่าเริ่มต้นของรอบแรก"
+    ]
+  },
+  {
+    "id": "quarter-stop",
+    "en": [
+      "Stop a dial at a quarter turn",
+      "A dial should make two full revolutions before settling at 90 degrees. Divide 90 by 360 to get the fraction `.25`, then add the two full turns. At 800ms per turn, the active time is 1800ms. A 200ms delay would make it two seconds from start to finish.",
+      "The underlying rule points to the intended final position. This keeps the result visible if the animation is removed or skipped. Try changing only the count to `2`. The arrow reaches the top and jumps to the underlying quarter turn as playback ends."
+    ],
+    "tw": [
+      "讓指針停在四分之一圈",
+      "指針要先轉兩個整圈再停在 90 度。用 90 除以 360 得到 `.25`，再加上兩圈。每圈 800ms，實際播放共 1800ms。若再加上 200ms 延遲，從開始到結束就是兩秒。",
+      "基礎規則讓指針指向預定終點。即使移除或略過動畫，也能看見結果。試著只把次數改成 `2`。箭頭會轉到頂端，播放結束時跳到基礎樣式的四分之一圈。"
+    ],
+    "cn": [
+      "让指针停在四分之一圈",
+      "指针要先转两个整圈再停在 90 度。用 90 除以 360 得到 `.25`，再加上两圈。每圈 800ms，实际播放共 1800ms。如果再加上 200ms 延迟，从开始到结束就是两秒。",
+      "基础规则让指针指向预定终点。即使移除或跳过动画，也能看到结果。试着只把次数改成 `2`。箭头会转到顶端，播放结束时跳到基础样式的四分之一圈。"
+    ],
+    "ja": [
+      "針を 4 分の 1 回転の位置で止める",
+      "針が 2 周してから 90 度で止まるようにします。90 を 360 で割った `.25` に 2 周を足します。1 周 800ms なら再生は 1800ms です。200ms の遅延を加えると開始から終了まで 2 秒です。",
+      "通常のルールで針を目的の方向に向けています。アニメーションを削除したり省略したりしても結果は表示されます。回数だけ `2` に変えると、矢印が上を向いた後、再生終了時に通常のスタイルの 4 分の 1 回転の位置に飛びます。"
+    ],
+    "ko": [
+      "다이얼을 4분의 1바퀴에서 멈추기",
+      "바늘이 두 바퀴를 완전히 돈 뒤 90도에서 멈추게 합니다. 90을 360으로 나눈 `.25`에 두 바퀴를 더합니다. 한 바퀴에 800ms라면 실제 재생 시간은 1800ms입니다. 지연 200ms를 더하면 시작부터 끝까지 2초가 걸립니다.",
+      "기본 규칙에서 바늘이 최종 위치를 가리키게 합니다. 애니메이션이 제거되거나 생략되어도 결과가 보입니다. 횟수만 `2`로 바꾸면 화살표가 위쪽에 도달한 뒤 재생이 끝나면서 기본 스타일의 4분의 1바퀴 위치로 뜁니다."
+    ],
+    "th": [
+      "หยุดเข็มที่หนึ่งในสี่รอบ",
+      "ต้องการให้เข็มหมุนครบสองรอบก่อนหยุดที่ 90 องศา นำ 90 หารด้วย 360 ได้ `.25` แล้วบวกอีกสองรอบ เมื่อหนึ่งรอบใช้ 800ms จะเล่นจริง 1800ms หากเพิ่มเวลาหน่วง 200ms จะใช้เวลารวมสองวินาทีตั้งแต่ต้นจนจบ",
+      "กฎปกติให้เข็มชี้ที่ตำแหน่งสุดท้ายที่ต้องการ จึงยังเห็นผลแม้ลบหรือข้ามแอนิเมชัน ลองเปลี่ยนเฉพาะจำนวนรอบเป็น `2` ลูกศรจะไปถึงด้านบนแล้วกระโดดไปที่ตำแหน่งหนึ่งในสี่รอบตามสไตล์ปกติเมื่อเล่นจบ"
+    ],
+    "css": ".needle {\n  display: inline-block;\n  rotate: .25turn;\n}\n@keyframes sweep {\n  from { rotate: 0turn; }\n  to { rotate: 1turn; }\n}\n@media (prefers-reduced-motion: no-preference) {\n  .needle { animation: sweep 800ms linear 2.25; }\n}",
+    "html": "<span class=\"needle\" aria-hidden=\"true\">↑</span> 90°"
+  },
+  {
+    "id": "finite-feedback",
+    "en": [
+      "Know when playback will end",
+      "A negative count is invalid. To spin backward, keep the count positive and change `animation-direction`. For an outward and return movement, two alternating passes make one complete trip.",
+      "A repeating wait symbol has no final cycle. Stop it when the request completes, and keep the status in text so users can read it without watching the symbol. Waiting for `animationend` on an infinite loop would leave that status stale."
+    ],
+    "tw": [
+      "判斷播放何時會結束",
+      "次數為負值時宣告無效。要反向旋轉，可以保持正數並調整 `animation-direction`。若動作要一去一回，方向交替播放兩次才是完整的一趟來回。",
+      "無限重複的等待符號沒有最後一圈。請在請求完成時停止動畫，並用文字說明狀態，讓使用者不用盯著符號。若一直等無限循環發出 `animationend`，狀態就無法更新。"
+    ],
+    "cn": [
+      "判断播放何时会结束",
+      "次数为负值时声明无效。要反向旋转，可以保持正数并调整 `animation-direction`。如果动作要一去一回，方向交替播放两次才是完整的一趟往返。",
+      "无限重复的等待符号没有最后一圈。请在请求完成时停止动画，并用文字说明状态，让用户不用盯着符号。如果一直等无限循环发出 `animationend`，状态就无法更新。"
+    ],
+    "ja": [
+      "再生が終わる条件を確かめる",
+      "負の回数は無効です。逆に回すには正の回数のまま `animation-direction` を変えます。往復運動なら方向を交互に変えて 2 回再生すると 1 往復です。",
+      "繰り返し続ける待機マークには最後の回がありません。リクエストが完了したら停止し、マークを見続けなくても済むように状態をテキストで示します。無限ループで `animationend` を待っていると状態が更新されません。"
+    ],
+    "ko": [
+      "재생이 끝나는 조건 확인하기",
+      "음수 횟수는 유효하지 않습니다. 반대로 돌리려면 횟수는 양수로 유지하고 `animation-direction`을 바꿉니다. 왕복 운동은 방향을 바꿔 가며 두 번 재생해야 한 차례 왕복합니다.",
+      "무한 반복하는 대기 기호에는 마지막 주기가 없습니다. 요청이 완료되면 멈추고 사용자가 기호를 지켜보지 않아도 되도록 상태를 글로 표시합니다. 무한 반복에서 `animationend`를 기다리면 상태가 갱신되지 않습니다."
+    ],
+    "th": [
+      "ดูว่าการเล่นจะจบเมื่อใด",
+      "จำนวนรอบติดลบใช้ไม่ได้ หากต้องการหมุนย้อนทาง ให้คงจำนวนรอบเป็นบวกแล้วเปลี่ยน `animation-direction` หากต้องการไปกลับหนึ่งครั้ง ให้เล่นสลับทิศสองรอบ",
+      "สัญลักษณ์รอที่เล่นซ้ำไม่สิ้นสุดไม่มีรอบสุดท้าย ให้หยุดเมื่อคำขอเสร็จสิ้น และแสดงสถานะด้วยข้อความเพื่อให้ผู้ใช้อ่านได้โดยไม่ต้องจ้องสัญลักษณ์ หากรอ `animationend` จากการวนไม่สิ้นสุด สถานะจะไม่ได้รับการอัปเดต"
+    ],
+    "source": "https://drafts.csswg.org/css-animations/#events"
+  }
+]

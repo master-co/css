@@ -1,0 +1,106 @@
+[
+  {
+    "id": "look-at-the-text",
+    "en": [
+      "Find where the four spaces went",
+      "Start by inspecting the text inside the code element. The sample’s HTML contains `&#10;` twice. Each becomes a line feed, and the four spaces after the first one are still in the text node. The initial display collapses those characters, so the braces and the call to `save()` appear on one line.",
+      "Apply `whitespace-pre` directly to the code element. All three lines should now appear. If an editor shows the spaces but the browser’s text node does not, compare the template output with the original string. Check for trimming, collapsed whitespace during formatting, or a transformation that joins the lines."
+    ],
+    "tw": [
+      "找出四個空格消失在哪裡",
+      "先檢查 code 元素裡的文字。範例的 HTML 兩次出現 `&#10;`，每次都會轉成一個換行字元。第一個換行後的四個空格仍在文字節點裡。初始顯示時，這些字元會合併，因此大括號和 `save()` 呼叫都出現在同一行。",
+      "直接將 `whitespace-pre` 套用到 code 元素。現在應該會看到三行。若編輯器裡有空格，瀏覽器的文字節點卻沒有，請比對範本輸出與原始字串。檢查是否有修剪空白、格式化時合併空白，或把各行串在一起的轉換。"
+    ],
+    "cn": [
+      "找出四个空格消失在哪里",
+      "先检查 code 元素里的文字。示例的 HTML 两次出现 `&#10;`，每次都会转成一个换行符。第一个换行后的四个空格仍在文本节点里。初始显示时，这些字符会被合并，所以大括号和 `save()` 调用都出现在同一行。",
+      "直接把 `whitespace-pre` 应用到 code 元素。现在应该能看到三行。如果编辑器里有空格，浏览器的文本节点却没有，请对比模板输出和原始字符串。检查是否有清除首尾空白、格式化时合并空白，或将各行拼在一起的转换。"
+    ],
+    "ja": [
+      "四つの空白が消えた場所を探す",
+      "まず code 要素の中のテキストを調べます。例の HTML に `&#10;` が 2 回あります。それぞれが改行になり、最初の改行のあとには四つの空白がテキストノードに残っています。最初の表示ではこれらがまとめられ、波括弧と `save()` の呼び出しが 1 行に並びます。",
+      "`whitespace-pre` を code 要素に直接指定します。3 行が表示されるはずです。エディターにある空白がブラウザーのテキストノードにない場合は、テンプレートの出力と元の文字列を比べます。前後の空白の除去、整形時の空白のまとめ、行を連結する変換を調べてください。"
+    ],
+    "ko": [
+      "공백 네 개가 사라진 곳 찾기",
+      "먼저 code 요소의 텍스트를 검사합니다. 예제 HTML에는 `&#10;`이 두 번 나오며 각각 줄바꿈 문자로 바뀝니다. 첫 줄바꿈 뒤의 공백 네 개도 텍스트 노드에 남아 있습니다. 처음에는 이 문자들이 합쳐져 중괄호와 `save()` 호출이 한 줄에 나타납니다.",
+      "code 요소에 직접 `whitespace-pre`를 적용하세요. 이제 세 줄이 보여야 합니다. 편집기에는 공백이 있는데 브라우저의 텍스트 노드에는 없다면 템플릿 출력과 원래 문자열을 비교합니다. 앞뒤 공백 제거, 서식 정리 중 공백 합치기, 여러 줄을 잇는 변환이 있는지 확인하세요."
+    ],
+    "th": [
+      "หาว่าช่องว่างสี่ช่องหายไปตรงไหน",
+      "เริ่มจากตรวจข้อความภายในองค์ประกอบ code ตัวอย่าง HTML มี `&#10;` สองแห่ง แต่ละแห่งกลายเป็นอักขระขึ้นบรรทัดใหม่ และช่องว่างสี่ช่องหลังจุดแรกยังอยู่ในโหนดข้อความ การแสดงผลเริ่มต้นยุบอักขระเหล่านี้ ทำให้วงเล็บปีกกาและการเรียก `save()` อยู่บรรทัดเดียวกัน",
+      "ใช้ `whitespace-pre` ที่องค์ประกอบ code โดยตรง คราวนี้ควรเห็นทั้งสามบรรทัด หากโปรแกรมแก้ไขแสดงช่องว่างแต่โหนดข้อความในเบราว์เซอร์ไม่มี ให้เปรียบเทียบผลของเทมเพลตกับสตริงต้นฉบับ ตรวจว่ามีการตัดช่องว่างหัวท้าย การยุบช่องว่างขณะจัดรูปแบบ หรือการแปลงที่นำบรรทัดมาต่อกันหรือไม่"
+    ]
+  },
+  {
+    "id": "html-boundaries",
+    "en": [
+      "Check the first and last lines of a block",
+      "For a block of source code, put the code element inside a `pre` element. Browsers normally preserve whitespace there. In HTML the parser strips one newline immediately following the opening `pre` tag. A newline inside the nested code element is in a different position. It can produce a blank first line.",
+      "Place the first character of the sample immediately after the opening code tag and close it after the final brace. That also keeps your template’s indentation out of the copied text. When displaying markup as source, escape markup characters or insert the sample as text so the browser does not parse it as part of the page."
+    ],
+    "tw": [
+      "檢查區塊的首尾兩行",
+      "要顯示整段原始碼，可把 code 元素放在 `pre` 元素中。瀏覽器通常會保留這裡的空白。在 HTML 中，解析器會移除緊跟在 `pre` 起始標籤後的第一個換行。巢狀 code 元素內的換行位置不同，可能讓第一行變成空白行。",
+      "讓範例的第一個字元緊接在 code 起始標籤後，最後一個大括號後就關閉標籤。這樣也不會把範本的縮排複製進去。若要顯示標記原始碼，請跳脫標記字元或以文字插入範例，避免瀏覽器將它當作頁面的一部分解析。"
+    ],
+    "cn": [
+      "检查代码块的首尾两行",
+      "要显示整段源代码，可以把 code 元素放在 `pre` 元素中。浏览器通常会保留这里的空白。在 HTML 中，解析器会移除紧跟在 `pre` 开始标签后的第一个换行。嵌套的 code 元素内的换行位置不同，可能让第一行变成空白行。",
+      "让示例的第一个字符紧跟在 code 开始标签后，最后一个大括号之后就关闭标签。这样也不会把模板的缩进复制进去。如果要显示标记源代码，请转义标记字符或以文本插入示例，避免浏览器将它当成页面的一部分解析。"
+    ],
+    "ja": [
+      "ブロックの先頭行と最終行を調べる",
+      "まとまったソースコードには `pre` 要素の中に code 要素を置きます。ブラウザーは通常、そこで空白を保持します。HTML パーサーは `pre` 開始タグの直後にある改行を一つ取り除きます。入れ子の code 要素内の改行は位置が異なるため、先頭が空行になることがあります。",
+      "code 開始タグの直後に例の最初の文字を置き、最後の波括弧の直後でタグを閉じます。テンプレートの字下げもコピーする文字列に混ざらずに済みます。マークアップのソースを表示するときは記号をエスケープするかテキストとして挿入し、ページの一部として解析されないようにします。"
+    ],
+    "ko": [
+      "블록의 첫 줄과 마지막 줄 확인하기",
+      "소스 코드 블록은 `pre` 요소 안에 code 요소를 넣습니다. 브라우저는 여기서 대개 공백을 보존합니다. HTML 파서는 `pre` 여는 태그 바로 뒤에 붙은 줄바꿈 하나를 제거합니다. 중첩된 code 요소 안의 줄바꿈은 위치가 달라 첫 줄을 빈 줄로 만들 수 있습니다.",
+      "code 여는 태그 바로 뒤에 예제의 첫 문자를 놓고 마지막 중괄호 직후에 태그를 닫습니다. 이러면 복사한 텍스트에 템플릿 들여쓰기도 섞이지 않습니다. 마크업을 원문으로 표시할 때는 기호를 이스케이프하거나 예제를 텍스트로 삽입해 브라우저가 페이지의 일부로 파싱하지 않도록 합니다."
+    ],
+    "th": [
+      "ตรวจบรรทัดแรกและสุดท้ายของบล็อก",
+      "สำหรับซอร์สโค้ดทั้งบล็อก ให้วางองค์ประกอบ code ภายใน `pre` โดยปกติเบราว์เซอร์จะเก็บช่องว่างไว้ที่นี่ ตัวแยกวิเคราะห์ HTML ลบการขึ้นบรรทัดใหม่หนึ่งครั้งที่อยู่ติดกับแท็กเปิด `pre` ส่วนการขึ้นบรรทัดภายในองค์ประกอบ code ที่ซ้อนอยู่เป็นคนละตำแหน่ง จึงอาจทำให้บรรทัดแรกว่างได้",
+      "วางอักขระแรกของตัวอย่างติดกับแท็กเปิด code และปิดแท็กหลังวงเล็บปีกกาสุดท้ายทันที วิธีนี้ยังป้องกันไม่ให้คัดลอกระยะเยื้องของเทมเพลตติดไปด้วย เมื่อแสดงมาร์กอัปเป็นต้นฉบับ ให้เขียนอักขระพิเศษในรูปแบบเอนทิตี เช่น `&lt;` แทน `<` หรือแทรกตัวอย่างเป็นข้อความ เพื่อไม่ให้เบราว์เซอร์ตีความว่าเป็นส่วนหนึ่งของหน้า"
+    ],
+    "css": ".source {\n  max-inline-size: 20rem;\n  overflow: auto;\n  white-space: pre;\n}",
+    "html": "<pre class=\"source\" tabindex=\"0\"><code>if (ok) {\n    save()\n}</code></pre>",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/pre"
+  },
+  {
+    "id": "tabs-or-spaces",
+    "en": [
+      "If the indentation is the wrong width",
+      "Compare a line that begins with a tab with another that begins with four ordinary spaces. Set `tab-size: 4` and then change it to `2`. Only a preserved tab should move to a different stop. If neither line moves, check whether the source editor has already converted tabs to spaces.",
+      "Use `pre-wrap` for a narrow reading view when extra visual breaks are acceptable. Keep `pre` and local scrolling when the displayed lines must match line numbers from a compiler error."
+    ],
+    "tw": [
+      "縮排寬度不對時",
+      "比較一行以定位字元開頭的文字和另一行以四個一般空格開頭的文字。設定 `tab-size: 4`，再改成 `2`。只有保留下來的定位字元會移到不同的定位點。若兩行都沒動，請檢查原始碼編輯器是否已把定位字元轉成空格。",
+      "狹窄的閱讀區若允許額外折行，可用 `pre-wrap`。若畫面上的行必須對應編譯器錯誤指示的行號，請保留 `pre`，讓區塊本身可捲動。"
+    ],
+    "cn": [
+      "缩进宽度不对时",
+      "比较一行以制表符开头的文字和另一行以四个普通空格开头的文字。设置 `tab-size: 4`，再改为 `2`。只有保留下来的制表符会移到不同的制表位。若两行都没动，请检查源代码编辑器是否已经把制表符转换为空格。",
+      "狭窄的阅读区域如果允许额外换行，可以用 `pre-wrap`。如果屏幕上的行必须对应编译器错误提示的行号，请保留 `pre`，让代码块本身可以滚动。"
+    ],
+    "ja": [
+      "字下げの幅が違う場合",
+      "タブで始まる行と通常の空白四つで始まる行を比べます。`tab-size: 4` を指定し、次に `2` にします。保持されたタブだけが別のタブ位置に移るはずです。どちらも動かなければエディターがタブを空白に変換していないか調べます。",
+      "狭い表示で見た目の折り返しを増やせるなら `pre-wrap` を使います。コンパイラーのエラーにある行番号と表示行を合わせたい場合は `pre` のままにしてブロック内をスクロールできるようにします。"
+    ],
+    "ko": [
+      "들여쓰기 너비가 다를 때",
+      "탭으로 시작하는 줄과 일반 공백 네 개로 시작하는 줄을 비교합니다. `tab-size: 4`를 지정한 다음 `2`로 바꿉니다. 보존된 탭만 다른 탭 위치로 이동해야 합니다. 두 줄 다 움직이지 않으면 소스 편집기가 탭을 공백으로 바꿨는지 확인하세요.",
+      "좁은 화면에서 시각적으로 줄을 더 나눠도 된다면 `pre-wrap`을 씁니다. 컴파일러 오류의 줄 번호와 표시되는 줄이 일치해야 한다면 `pre`를 유지하고 블록 안에서 스크롤되게 합니다."
+    ],
+    "th": [
+      "เมื่อระยะเยื้องกว้างผิดไป",
+      "เปรียบเทียบบรรทัดที่เริ่มด้วยแท็บกับอีกบรรทัดที่เริ่มด้วยช่องว่างปกติสี่ช่อง ตั้ง `tab-size: 4` แล้วเปลี่ยนเป็น `2` เฉพาะแท็บที่เก็บไว้ควรเปลี่ยนตำแหน่ง หากทั้งสองบรรทัดไม่ขยับ ให้ตรวจว่าโปรแกรมแก้ไขโค้ดแปลงแท็บเป็นช่องว่างไปแล้วหรือไม่",
+      "ใช้ `pre-wrap` สำหรับมุมมองแคบที่ยอมให้ตัดบรรทัดเพิ่มบนหน้าจอได้ คง `pre` และให้เลื่อนภายในบล็อกเมื่อบรรทัดที่เห็นต้องตรงกับเลขบรรทัดในข้อผิดพลาดจากคอมไพเลอร์"
+    ],
+    "css": ".indent {\n  display: block;\n  white-space: pre;\n  tab-size: 4;\n  font-family: monospace;\n}",
+    "html": "<code class=\"indent\">&#9;first()&#10;    second()</code>"
+  }
+]

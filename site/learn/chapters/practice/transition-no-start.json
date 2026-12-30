@@ -1,0 +1,104 @@
+[
+  {
+    "id": "read-two-states",
+    "en": [
+      "Check the starting and ending values",
+      "In the browser’s Styles panel, force `:focus` on the button. Its left and right padding should rise by `36px` each. With room to expand, the whole button grows by `72px`. Remove the forced state and confirm it shrinks. If neither size changes, the selector or a competing declaration is the first thing to fix.",
+      "Select `.5s`, focus the button again, and pause at `250ms` in the animation inspector. With the default `ease` curve each side is already about `41px`. A direct jump to `48px` with no running transition deserves a closer look."
+    ],
+    "tw": [
+      "計時前先看起點與終點",
+      "在瀏覽器樣式面板強制按鈕進入 `:focus`。左、右內距各應增加 `36px`。空間足夠時，整顆按鈕會變寬 `72px`。解除強制狀態，確認按鈕縮回去。若兩側尺寸都沒變，先檢查選擇器和互相競爭的宣告。",
+      "選 `.5s`，再讓按鈕取得焦點，於動畫檢查器中暫停在 `250ms`。依預設的 `ease` 曲線，兩側此時各約 `41px`。若直接跳到 `48px`，也沒有進行中的過場，就得接著查原因。"
+    ],
+    "cn": [
+      "计时前先看起点和终点",
+      "在浏览器样式面板强制按钮进入 `:focus`。左右内边距各应增加 `36px`。空间足够时，整个按钮会变宽 `72px`。解除强制状态，确认按钮缩回去。如果两侧尺寸都没变，先检查选择器和互相竞争的声明。",
+      "选择 `.5s`，再次让按钮获得焦点，在动画检查器中暂停在 `250ms`。按默认的 `ease` 曲线，两侧此时各约 `41px`。如果直接跳到 `48px`，也没有正在进行的过渡，就要继续排查。"
+    ],
+    "ja": [
+      "時間を測る前に両端の値を調べる",
+      "ブラウザーのスタイルパネルでボタンの `:focus` を強制します。左右のパディングはそれぞれ `36px` 増えます。広がる余地があればボタン全体の幅は `72px` 増えます。強制を解除して縮むことを確認します。両側の値が変わらなければ、まずセレクターと競合する宣言を調べます。",
+      "`.5s` を選び、もう一度ボタンにフォーカスします。アニメーション検査ツールで `250ms` の位置に止めます。既定の `ease` 曲線では両側とも既に約 `41px` です。すぐに `48px` になり進行中のトランジションがない場合は、原因を探ります。"
+    ],
+    "ko": [
+      "시간을 재기 전에 양 끝값 확인하기",
+      "브라우저 스타일 패널에서 버튼에 `:focus`를 강제로 적용하세요. 왼쪽과 오른쪽 패딩이 각각 `36px` 늘어납니다. 공간이 충분하면 버튼 전체 너비는 `72px` 늘어납니다. 강제 상태를 풀면 줄어드는지 확인하세요. 양쪽 값이 변하지 않는다면 먼저 선택자와 경쟁하는 선언을 확인합니다.",
+      "`.5s`를 선택한 뒤 버튼에 다시 포커스를 두고 애니메이션 검사기에서 `250ms` 지점에 멈추세요. 기본 `ease` 곡선에서는 양쪽이 이미 약 `41px`입니다. 곧바로 `48px`로 바뀌고 실행 중인 전환이 없다면 원인을 살펴보세요."
+    ],
+    "th": [
+      "ตรวจค่าต้นทางและปลายทางก่อนจับเวลา",
+      "ในแผงสไตล์ของเบราว์เซอร์ให้บังคับปุ่มเข้าสู่ `:focus` ระยะห่างด้านในซ้ายและขวาควรเพิ่มข้างละ `36px` หากมีที่พอปุ่มทั้งปุ่มจะกว้างขึ้น `72px` ยกเลิกการบังคับแล้วดูว่าปุ่มหดกลับหรือไม่ ถ้าค่าทั้งสองข้างไม่เปลี่ยน ให้ตรวจซีเล็กเตอร์และการประกาศที่แข่งขันกันก่อน",
+      "เลือก `.5s` โฟกัสปุ่มอีกครั้งแล้วหยุดที่ `250ms` ในเครื่องมือตรวจแอนิเมชัน เมื่อใช้เส้นโค้ง `ease` เริ่มต้น แต่ละข้างจะกว้างประมาณ `41px` แล้ว หากกระโดดไป `48px` ทันทีและไม่มีการเปลี่ยนผ่านทำงานอยู่ ให้ตรวจหาสาเหตุต่อ"
+    ]
+  },
+  {
+    "id": "which-setting",
+    "en": [
+      "Match the property that changed",
+      "Read `transition-property` alongside `transition-duration` on the button. `(transition-duration:.5s)` gives the selected properties time to change. If only `opacity` is selected, padding still jumps. A later `transition: padding` shorthand resets the duration to zero when it wins the cascade.",
+      "The preview uses `padding` as the transition target and changes `padding-inline`. Only the two sides whose values differ start transitions. In our WebKit 27.2 test, naming `padding-inline` directly in the transition list skipped both sides. Chromium 156 animated them. Both engines animated the sides with `padding` or the list `padding-inline-start, padding-inline-end`."
+    ],
+    "tw": [
+      "找出實際改變的屬性",
+      "一起查看按鈕上的 `transition-property` 和 `transition-duration`。`(transition-duration:.5s)` 讓選到的屬性有半秒可以改變。若只選了 `opacity`，內距仍會直接跳到終點。若後面的 `transition: padding` 簡寫在階層串接中勝出，時長又會歸零。",
+      "預覽把 `padding` 設為過場目標，實際改變的是 `padding-inline`。只有值不同的兩側會啟動過場。我們測試 WebKit 27.2 時，在過場清單直接寫 `padding-inline` 會略過兩側，Chromium 156 則會播放。寫 `padding` 或列出 `padding-inline-start, padding-inline-end`，兩個引擎都會播放過場。"
+    ],
+    "cn": [
+      "找出实际改变的属性",
+      "一起查看按钮上的 `transition-property` 和 `transition-duration`。`(transition-duration:.5s)` 让选中的属性有半秒时间改变。若只选了 `opacity`，内边距仍会直接跳到终点。如果后面的 `transition: padding` 简写在层叠中胜出，时长又会归零。",
+      "预览把 `padding` 设为过渡目标，实际改变的是 `padding-inline`。只有值不同的两侧会启动过渡。我们测试 WebKit 27.2 时，在过渡列表里直接写 `padding-inline` 会跳过两侧，Chromium 156 则会播放。写 `padding` 或列出 `padding-inline-start, padding-inline-end`，两个引擎都会播放过渡。"
+    ],
+    "ja": [
+      "変化するプロパティに合わせる",
+      "ボタンの `transition-property` と `transition-duration` を一緒に確認します。`(transition-duration:.5s)` は対象に選んだプロパティに 0.5 秒を与えます。`opacity` だけを選んでいるとパディングは瞬時に切り替わります。後から書いた `transition: padding` がカスケードで勝つと時間もゼロに戻ります。",
+      "プレビューでは対象に `padding` を指定し、`padding-inline` を変更します。値が変わる左右の二辺だけが動きます。WebKit 27.2 で検証したところ、リストに `padding-inline` と直接書くと両辺とも動きませんでした。Chromium 156 では動きます。`padding` または `padding-inline-start, padding-inline-end` を指定すると両方のエンジンで動きました。"
+    ],
+    "ko": [
+      "변한 속성을 대상으로 지정하기",
+      "버튼의 `transition-property`와 `transition-duration`을 함께 보세요. `(transition-duration:.5s)`는 선택된 속성에 0.5초를 줍니다. `opacity`만 선택했다면 패딩은 곧바로 바뀝니다. 뒤에 쓴 `transition: padding` 단축 속성이 캐스케이드에서 이기면 지속 시간도 0으로 돌아갑니다.",
+      "미리보기는 `padding`을 대상으로 삼고 `padding-inline`을 바꿉니다. 값이 달라지는 두 변에만 전환이 생깁니다. WebKit 27.2에서 시험했을 때 전환 목록에 `padding-inline`을 직접 쓰면 양쪽 모두 전환되지 않았습니다. Chromium 156에서는 움직였습니다. `padding` 또는 `padding-inline-start, padding-inline-end`를 지정하면 두 엔진 모두 동작했습니다."
+    ],
+    "th": [
+      "เลือกพร็อพเพอร์ตีที่เปลี่ยนจริง",
+      "ดู `transition-property` คู่กับ `transition-duration` บนปุ่ม คลาส `(transition-duration:.5s)` ให้เวลาครึ่งวินาทีกับพร็อพเพอร์ตีที่เลือก หากเลือกเฉพาะ `opacity` ระยะห่างด้านในจะยังเปลี่ยนทันที หากแบบย่อ `transition: padding` ที่เขียนทีหลังชนะในคาสเคด ระยะเวลาจะกลับเป็นศูนย์",
+      "ตัวอย่างกำหนดเป้าหมายเป็น `padding` แล้วเปลี่ยน `padding-inline` มีเพียงสองด้านที่ค่าต่างไปจึงเริ่มการเปลี่ยนผ่าน ในการทดสอบกับ WebKit 27.2 การระบุ `padding-inline` ในรายการโดยตรงทำให้ข้ามทั้งสองด้าน ส่วน Chromium 156 เล่นได้ เมื่อระบุ `padding` หรือ `padding-inline-start, padding-inline-end` ก็ทำงานได้ทั้งสองเบราว์เซอร์"
+    ],
+    "source": "https://www.w3.org/TR/css-transitions-1/#transition-property-property"
+  },
+  {
+    "id": "one-way-motion",
+    "en": [
+      "Why the button shrinks instantly",
+      "In this example, change the `button` selector inside the media query to `button:focus`. Tab to the first button, let it finish growing, then Tab to C. The destination style for leaving focus no longer includes the half-second duration, so the button snaps back.",
+      "Change the selector back to `button`. The two directions now have equal time. The linear curve makes the midpoint easy to check. Both edges read `30px` at `250ms`. Under reduced motion both directions should remain immediate."
+    ],
+    "tw": [
+      "只有回程會跳到終點",
+      "把這個範例中媒體查詢裡的 `button` 選擇器改為 `button:focus`。按 Tab 移到第一個按鈕，等它展開後再按 Tab 移到 C。移開焦點後的樣式已經沒有半秒的時長，所以按鈕會立刻縮回。",
+      "把選擇器改回 `button`。現在來回的時間一樣。線性曲線方便檢查中點，到了 `250ms`，兩側各是 `30px`。若偏好減少動態效果，兩個方向都應立即完成。"
+    ],
+    "cn": [
+      "只有回程会跳到终点",
+      "把此示例中媒体查询里的 `button` 选择器改为 `button:focus`。按 Tab 移到第一个按钮，等它展开后再按 Tab 移到 C。移开焦点后的样式已经没有半秒的时长，所以按钮会立刻缩回。",
+      "把选择器改回 `button`。现在来回的时间一样。线性曲线方便检查中点，到了 `250ms`，两侧各是 `30px`。如果偏好减少动态效果，两个方向都应立即完成。"
+    ],
+    "ja": [
+      "戻りだけ一瞬で終わるとき",
+      "次の例でメディアクエリー内のセレクターを `button` から `button:focus` に変更します。Tab キーで最初のボタンに移動し、広がりきるのを待ってから Tab キーで C に移動します。フォーカスが外れた後のスタイルには 0.5 秒の指定がないため、即座に縮みます。",
+      "セレクターを `button` に戻します。これで往復とも同じ時間がかかります。線形なので中間点を確認しやすく、`250ms` では両側が `30px` です。動きを抑える設定ではどちらも即座に変わります。"
+    ],
+    "ko": [
+      "돌아올 때만 바로 바뀌는 경우",
+      "이 예제의 미디어 쿼리 안에서 `button` 선택자를 `button:focus`로 바꾸세요. Tab 키로 첫 번째 버튼에 초점을 맞추고 버튼이 다 커지면 다시 Tab 키를 눌러 C로 이동합니다. 초점이 사라진 상태의 스타일에는 0.5초 지정이 없어 버튼이 즉시 줄어듭니다.",
+      "선택자를 다시 `button`으로 바꾸면 양방향에 같은 시간이 걸립니다. 선형 곡선이라 중간값을 확인하기 쉽습니다. `250ms`에서 양쪽 모두 `30px`입니다. 동작 줄이기 설정에서는 양방향 모두 즉시 바뀌어야 합니다."
+    ],
+    "th": [
+      "เมื่อขากลับเปลี่ยนทันที",
+      "ในตัวอย่างนี้ ให้เปลี่ยนซีเล็กเตอร์ `button` ภายในมีเดียคิวรีเป็น `button:focus` กด Tab ไปยังปุ่มแรก รอให้ขยายเสร็จแล้วกด Tab ไปยัง C สไตล์ปลายทางเมื่อเสียโฟกัสไม่มีระยะเวลาครึ่งวินาทีแล้ว ปุ่มจึงหดกลับทันที",
+      "เปลี่ยนซีเล็กเตอร์กลับเป็น `button` ทั้งสองทิศจะใช้เวลาเท่ากัน เส้นตรงช่วยให้ตรวจจุดกึ่งกลางได้ง่าย เมื่อผ่านไป `250ms` ทั้งสองข้างจะมีค่า `30px` หากตั้งค่าให้ลดการเคลื่อนไหว ทั้งสองทิศควรเปลี่ยนทันที"
+    ],
+    "css": "button { padding: 12px; }\nbutton:focus { padding-inline: 48px; }\n\n@media (prefers-reduced-motion: no-preference) {\n  button { transition: padding .5s linear; }\n}",
+    "html": "<button type=\"button\" tabindex=\"0\">A → B</button>\n<button type=\"button\" tabindex=\"0\">C</button>"
+  }
+]

@@ -1,0 +1,105 @@
+[
+  {
+    "id": "read-open",
+    "en": [
+      "Follow the state on details",
+      "Keep a short descriptive `summary` as the first child. Opening and closing changes the `open` attribute of `details`. This is a Boolean attribute. Writing `open=\"false\"` still opens a disclosure. Remove the attribute for an initially collapsed section.",
+      "Put `(rotate:90deg)[open]>summary::before` on the parent. The browser checks that parent’s state and rotates only its own summary’s triangle. A descendant selector without `>` could turn all nested triangles when the outer section opens."
+    ],
+    "tw": [
+      "從 details 讀取展開狀態",
+      "把簡短、明確的 `summary` 放在第一個子元素的位置。展開和收合會改變 `details` 的 `open` 屬性。這是布林屬性，寫成 `open=\"false\"` 仍會展開。希望預設收合時，請移除該屬性。",
+      "把 `(rotate:90deg)[open]>summary::before` 放在父元素。瀏覽器檢查父元素的狀態，只旋轉它自己摘要上的三角形。若用省略 `>` 的後代選擇器，打開外層時可能連內層的三角形都跟著轉。"
+    ],
+    "cn": [
+      "从 details 读取展开状态",
+      "把简短、明确的 `summary` 放在第一个子元素的位置。展开和折叠会改变 `details` 的 `open` 属性。这是布尔属性，写成 `open=\"false\"` 仍会展开。要默认折叠，请移除该属性。",
+      "把 `(rotate:90deg)[open]>summary::before` 放在父元素上。浏览器检查父元素的状态，只旋转它自己摘要上的三角形。若改用省略 `>` 的后代选择器，打开外层时可能连内层的三角形都会跟着转。"
+    ],
+    "ja": [
+      "details から開閉状態を読む",
+      "内容を短く説明する `summary` を最初の子要素にします。開閉すると `details` の `open` 属性が変わります。これは論理属性なので `open=\"false\"` と書いても開きます。最初は閉じるなら属性を外します。",
+      "親に `(rotate:90deg)[open]>summary::before` を付けます。ブラウザーは親の状態を調べ、その直下の要約の三角形だけを回転させます。`>` を省いた子孫セレクターでは、外側を開いたときに内側の三角形まで回ることがあります。"
+    ],
+    "ko": [
+      "details에서 열림 상태 읽기",
+      "내용을 짧게 설명하는 `summary`를 첫 번째 자식으로 둡니다. 열고 닫으면 `details`의 `open` 속성이 바뀝니다. 불리언 속성이므로 `open=\"false\"`라고 적어도 열립니다. 처음에 접어 두려면 속성을 제거합니다.",
+      "부모에 `(rotate:90deg)[open]>summary::before`를 붙입니다. 브라우저는 부모의 상태를 확인하고 직계 자식인 요약의 삼각형만 회전합니다. `>`가 없는 자손 선택자를 쓰면 바깥쪽을 열 때 안쪽 삼각형까지 함께 돌아갈 수 있습니다."
+    ],
+    "th": [
+      "อ่านสถานะเปิดจาก details",
+      "ใช้ `summary` สั้น ๆ ที่บอกเนื้อหาเป็นลูกตัวแรก การเปิดปิดจะเปลี่ยนแอตทริบิวต์ `open` ของ `details` แอตทริบิวต์นี้เป็นบูลีน จึงเปิดอยู่แม้เขียน `open=\"false\"` ถ้าต้องการให้พับไว้ตอนแรก ให้ลบแอตทริบิวต์ออก",
+      "ใส่ `(rotate:90deg)[open]>summary::before` ที่องค์ประกอบแม่ เบราว์เซอร์จะตรวจสถานะของแม่แล้วหมุนเฉพาะสามเหลี่ยมของส่วนสรุปที่เป็นลูกโดยตรง หากใช้ซีเล็กเตอร์ลูกหลานที่ไม่มี `>` สามเหลี่ยมด้านในอาจหมุนตามเมื่อเปิดส่วนด้านนอก"
+    ],
+    "source": "https://html.spec.whatwg.org/multipage/interactive-elements.html#the-summary-element"
+  },
+  {
+    "id": "triangle-box",
+    "en": [
+      "Build an arrow without a font",
+      "On a box with zero content size, the two transparent `6px` borders give the triangle a base of `12px`. The colored left border extends `9px` toward the right. `currentColor` picks up the text color even when a theme changes. Give the pseudo-element an empty content string so it produces a box.",
+      "A quarter turn around its center changes the painted direction. The original width still determines where text begins. Reserve a small gap around the marker, especially when a taller arrow could rotate into the label."
+    ],
+    "tw": [
+      "不用字型也能畫箭頭",
+      "內容尺寸為零的盒子有兩條 `6px` 的透明邊框，合起來形成三角形 `12px` 的底邊。左側有色邊框向右延伸 `9px`。`currentColor` 會隨佈景主題沿用文字顏色。替偽元素的內容指定空字串，讓它產生盒子。",
+      "繞中心轉四分之一圈會改變箭頭方向，文字起點仍由原本的寬度決定。在標記旁留些間距，特別是較高的箭頭轉向後可能壓到標籤時。"
+    ],
+    "cn": [
+      "不用字体也能画箭头",
+      "内容尺寸为零的盒子有两条 `6px` 的透明边框，合起来形成三角形 `12px` 的底边。左侧有色边框向右延伸 `9px`。`currentColor` 会随主题沿用文本颜色。为伪元素的内容指定空字符串，让它生成盒子。",
+      "绕中心转四分之一圈会改变箭头方向，文字起点仍由原来的宽度决定。在标记旁留些间距，尤其是较高的箭头转向后可能压到标签时。"
+    ],
+    "ja": [
+      "フォントを使わずに矢印を描く",
+      "内容の寸法がゼロのボックスに透明な `6px` の境界線を 2 本付けると、三角形の底辺が `12px` になります。色の付いた左の境界線が右に `9px` 伸びます。`currentColor` はテーマが変わっても文字色を反映します。疑似要素の内容に空文字列を指定してボックスを生成します。",
+      "中心を軸に 4 分の 1 回転させると、矢印の向きが変わります。文字の開始位置は元の幅で決まります。特に縦長の矢印は回転すると文字にかかることがあるので、余白を確保します。"
+    ],
+    "ko": [
+      "글꼴 없이 화살표 그리기",
+      "콘텐츠 크기가 0인 상자에서 투명한 테두리 두 개가 각각 `6px`이면 삼각형 밑변은 `12px`입니다. 색이 있는 왼쪽 테두리가 오른쪽으로 `9px` 뻗습니다. `currentColor`는 테마가 바뀌어도 글자색을 따릅니다. 가상 요소의 콘텐츠에 빈 문자열을 지정해 상자를 생성합니다.",
+      "중심을 기준으로 4분의 1바퀴 돌리면 표시 방향만 바뀌고 글자 시작점은 원래 너비로 정해집니다. 특히 세로로 긴 화살표는 회전한 뒤 글자를 덮을 수 있어 옆에 간격을 둡니다."
+    ],
+    "th": [
+      "วาดลูกศรโดยไม่ใช้ฟอนต์",
+      "บนกล่องที่มีขนาดเนื้อหาเป็นศูนย์ ขอบโปร่งใสสองด้านด้านละ `6px` จะทำให้ฐานสามเหลี่ยมยาว `12px` ขอบซ้ายที่มีสีจะยื่นไปทางขวา `9px` ส่วน `currentColor` ใช้สีเดียวกับข้อความแม้เปลี่ยนธีม กำหนดเนื้อหาขององค์ประกอบเทียมเป็นสตริงว่างเพื่อให้เกิดกล่อง",
+      "เมื่อหมุนรอบจุดศูนย์กลางหนึ่งในสี่รอบ ทิศของลูกศรจะเปลี่ยน แต่จุดเริ่มข้อความยังขึ้นกับความกว้างเดิม ควรเว้นระยะข้างสัญลักษณ์ โดยเฉพาะเมื่อลูกศรที่สูงอาจหมุนมาทับข้อความ"
+    ]
+  },
+  {
+    "id": "nested-check",
+    "en": [
+      "Test two levels separately",
+      "Start with the outer shipping section open and the tracking section closed. Only the first arrow should point down. Open tracking, collapse shipping, then reopen shipping. Tracking should still be open. Inspect both attributes if an arrow appears to forget its position.",
+      "This horizontal example uses two grid columns to keep wrapped summary lines aligned. It replaces the default marker only when the browser supports rotation. WebKit’s special marker rule stands alone so a browser that rejects the selector keeps the other rules. Preserve the summary’s focus outline and check the arrow at enlarged text sizes."
+    ],
+    "tw": [
+      "分別測試兩層開關",
+      "一開始展開外層的配送說明，收合內層的查件區段，只有第一支箭頭應朝下。展開查件區，收合配送說明，再次打開配送說明。查件區應維持展開。箭頭若像是忘了原來的方向，請檢查兩層屬性。",
+      "這個橫排範例用兩欄網格讓摘要換行後對齊。只有瀏覽器支援旋轉時才取代預設標記。將 WebKit 專用標記的規則獨立寫，無法辨識它的瀏覽器就能保留其餘規則。保留摘要的焦點外框，並在放大文字後檢查箭頭。"
+    ],
+    "cn": [
+      "分别测试两层开关",
+      "一开始展开外层的配送说明，折叠内层的物流跟踪部分，只有第一支箭头应朝下。展开物流跟踪，折叠配送说明，再次打开配送说明。物流跟踪应保持展开。箭头若像是忘了原来的方向，请检查两层属性。",
+      "这个横排示例用两列网格让摘要换行后对齐。只有浏览器支持旋转时才替换默认标记。将 WebKit 专用标记的规则单独写，无法识别它的浏览器就能保留其余规则。保留摘要的焦点轮廓，并在放大文字后检查箭头。"
+    ],
+    "ja": [
+      "2 階層を別々に試す",
+      "外側の配送案内を開き、内側の追跡情報を閉じた状態で始めます。下向きなのは最初の矢印だけです。追跡情報を開いてから配送案内を閉じ、もう一度配送案内を開きます。追跡情報は開いたままです。矢印が元の向きに戻ってしまう場合は両方の属性を確認します。",
+      "この横書きの例ではグリッドを 2 列にして、要約が折り返しても行頭を揃えます。回転をサポートする環境でだけ既定のマーカーを置き換えます。WebKit 固有のマーカーは独立したルールにして、そのセレクターを認識しないブラウザーでもほかのルールが残るようにします。要約のフォーカス枠を残し、文字を拡大したときの矢印も確認します。"
+    ],
+    "ko": [
+      "두 단계를 따로 시험하기",
+      "바깥 배송 안내를 열고 안쪽 배송 조회를 접은 상태에서 시작합니다. 첫 번째 화살표만 아래를 향해야 합니다. 배송 조회를 연 뒤 배송 안내를 접었다가 다시 엽니다. 배송 조회는 열린 상태여야 합니다. 화살표가 원래 방향을 잊은 것처럼 보이면 양쪽 속성을 확인합니다.",
+      "이 가로쓰기 예제는 그리드를 두 열로 나눠 요약이 줄바꿈돼도 줄 시작을 맞춥니다. 회전을 지원할 때만 기본 마커를 교체합니다. WebKit 전용 마커 규칙은 따로 작성해 해당 선택자를 인식하지 못하는 브라우저에서도 다른 규칙은 유지합니다. 요약의 포커스 윤곽선을 남기고 글자를 키워 화살표도 확인합니다."
+    ],
+    "th": [
+      "ทดสอบสองชั้นแยกกัน",
+      "เริ่มด้วยการเปิดข้อมูลการจัดส่งชั้นนอกไว้และพับส่วนติดตามพัสดุชั้นใน ควรมีแค่ลูกศรแรกที่ชี้ลง ลองเปิดส่วนติดตาม พับข้อมูลการจัดส่ง แล้วเปิดข้อมูลการจัดส่งอีกครั้ง ส่วนติดตามควรยังเปิดอยู่ ถ้าลูกศรดูเหมือนลืมทิศเดิม ให้ตรวจแอตทริบิวต์ทั้งสองชั้น",
+      "ตัวอย่างแนวนอนนี้ใช้กริดสองคอลัมน์เพื่อจัดบรรทัดที่ตัดใหม่ให้ตรงกัน จะแทนที่สัญลักษณ์เดิมเมื่อเบราว์เซอร์รองรับการหมุนเท่านั้น แยกกฎสำหรับสัญลักษณ์เฉพาะ WebKit ไว้ต่างหาก เพื่อให้เบราว์เซอร์ที่ไม่รู้จักซีเล็กเตอร์นี้ยังใช้กฎอื่นได้ เก็บเส้นแสดงโฟกัสของส่วนสรุปไว้แล้วตรวจลูกศรเมื่อขยายข้อความ"
+    ],
+    "css": "@supports (rotate: 90deg) {\n  .ship summary {\n    display: grid;\n    grid-template-columns: 1em 1fr;\n    gap: .25em;\n    line-height: 1.5;\n    list-style: none;\n    cursor: pointer;\n  }\n  .ship summary::-webkit-details-marker {\n    display: none;\n  }\n  .ship summary::before {\n    content: \"\";\n    width: 0;\n    height: 0;\n    margin-top: .375em;\n    border-block: .375em solid transparent;\n    border-left: .5625em solid currentColor;\n  }\n  .ship details[open] > summary::before {\n    rotate: 90deg;\n  }\n}",
+    "html": "<div class=\"ship\" lang=\"en\">\n  <details open>\n    <summary>Shipping</summary>\n    <details>\n      <summary>Tracking an international parcel</summary>\n      <p>Enter the code from your receipt.</p>\n    </details>\n  </details>\n</div>",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/summary"
+  }
+]

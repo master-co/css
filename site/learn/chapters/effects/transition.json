@@ -1,0 +1,382 @@
+[
+  {
+    "id": "state-change",
+    "en": [
+      "Identify the two states first",
+      "The checkbox supplies the trigger and the blue square supplies the changing value. When A is clear, the square has `translate: 0`. Checking A makes a different selector match and changes that value to `120px`. Those positions exist even with transitions turned off.",
+      "With `translate 600ms ease`, the browser compares the square’s previous and new styles. It finds a matching property and two distances it can interpolate. It then supplies the intermediate positions. Only the horizontal position changes. The square’s size and the checkbox state have no transition of their own.",
+      "Leave A checked once the square stops. The square stays at 120px because the checked rule still matches. Clearing A restores the first style and can start a new transition. This is why the declaration alone never makes a square travel back and forth."
+    ],
+    "tw": [
+      "先找出兩個狀態",
+      "核取方塊負責觸發變化，藍色方塊則提供會改變的值。未勾選 A 時，方塊的設定是 `translate: 0`。勾選後，另一個選擇器會符合條件，將值改為 `120px`。即使關閉轉場，這兩個位置仍然存在。",
+      "設定 `translate 600ms ease` 後，瀏覽器會比較方塊變化前後的樣式，找出符合的屬性與可插值的兩段距離，再算出中間位置。只有水平位置漸變。方塊尺寸和核取方塊本身的勾選狀態都沒有設定轉場。",
+      "方塊停止後，讓 A 維持勾選。由於勾選規則依然生效，方塊會留在 120px 的位置。取消勾選會恢復最初的樣式，並可能啟動新的轉場。單獨寫一個轉場宣告不會讓方塊自行來回移動。"
+    ],
+    "cn": [
+      "先找出两个状态",
+      "复选框负责触发变化，蓝色方块则提供会改变的值。未选中 A 时，方块的设置是 `translate: 0`。选中后，另一个选择器匹配，将值改为 `120px`。即使关闭过渡，这两个位置仍然存在。",
+      "设置 `translate 600ms ease` 后，浏览器会比较方块变化前后的样式，找出匹配的属性和可以插值的两段距离，再计算中间位置。只有水平位置渐变。方块尺寸和复选框本身的选中状态都没有设置过渡。",
+      "方块停止后，让 A 保持选中。由于选中规则仍然生效，方块会留在 120px 的位置。取消选中会恢复最初的样式，并可能启动新的过渡。单独写一条过渡声明不会让方块自行来回移动。"
+    ],
+    "ja": [
+      "まず二つの状態を確認する",
+      "きっかけはチェックボックスで、値が変わるのは青い正方形です。A がオフのときは `translate: 0` です。オンにすると別のセレクターが一致し、値が `120px` に変わります。トランジションを無効にしてもこの二つの位置は存在します。",
+      "`translate 600ms ease` を指定すると、ブラウザーは正方形の変更前後のスタイルを比較します。対象のプロパティに補間可能な二つの距離があるので、その間の位置を計算します。徐々に変わるのは横位置だけです。正方形の寸法やチェックの状態にはトランジションを指定していません。",
+      "正方形が止まっても A をオンのままにします。チェック時の規則が一致し続けるため、位置は 120px のままです。オフにすると元のスタイルが戻り、新たなトランジションが始まります。宣言だけで自動的に往復することはありません。"
+    ],
+    "ko": [
+      "두 상태부터 확인하기",
+      "확인란은 변화를 일으키고 파란 정사각형은 바뀌는 값을 갖습니다. A를 선택하지 않았을 때 정사각형은 `translate: 0`입니다. A를 선택하면 다른 선택자가 일치해 값이 `120px`로 바뀝니다. 전환을 꺼도 두 위치는 그대로 존재합니다.",
+      "`translate 600ms ease`를 지정하면 브라우저가 정사각형의 변경 전후 스타일을 비교합니다. 전환 대상인 속성과 보간할 수 있는 두 거리를 찾아 중간 위치를 계산합니다. 가로 위치만 점진적으로 바뀝니다. 정사각형의 크기와 확인란의 선택 상태에는 별도 전환이 없습니다.",
+      "정사각형이 멈춘 뒤에도 A를 선택한 상태로 둡니다. 선택된 상태의 규칙이 계속 일치하므로 정사각형은 120px 위치에 남습니다. 선택을 해제하면 처음 스타일로 돌아가면서 새 전환을 시작할 수 있습니다. 전환 선언만으로 정사각형이 오가지는 않습니다."
+    ],
+    "th": [
+      "ระบุสองสถานะก่อน",
+      "ช่องทำเครื่องหมายเป็นตัวเริ่มการเปลี่ยน ส่วนสี่เหลี่ยมสีน้ำเงินเป็นตัวที่มีค่าเปลี่ยน เมื่อไม่ได้เลือก A สี่เหลี่ยมมีค่า `translate: 0` เมื่อเลือก A ซีเล็กเตอร์อีกตัวจะตรงเงื่อนไขและเปลี่ยนค่าเป็น `120px` ทั้งสองตำแหน่งยังมีอยู่แม้ปิดการเปลี่ยนแบบค่อยเป็นค่อยไป",
+      "เมื่อใช้ `translate 600ms ease` เบราว์เซอร์จะเปรียบเทียบสไตล์ก่อนและหลังของสี่เหลี่ยม เมื่อพบพร็อพเพอร์ตีที่ตรงกันกับระยะสองค่าที่คำนวณค่าระหว่างทางได้ เบราว์เซอร์จึงคำนวณตำแหน่งระหว่างทาง เฉพาะตำแหน่งแนวนอนที่ค่อย ๆ เปลี่ยน ขนาดสี่เหลี่ยมและสถานะของช่องไม่มีการกำหนดให้ค่อย ๆ เปลี่ยน",
+      "เมื่อสี่เหลี่ยมหยุด ให้คงเครื่องหมายที่ A ไว้ สี่เหลี่ยมยังอยู่ที่ 120px เพราะกฎของสถานะที่เลือกยังมีผล การเอาเครื่องหมายออกทำให้กลับไปใช้สไตล์แรกและเริ่มการเปลี่ยนรอบใหม่ได้ การประกาศนี้เพียงอย่างเดียวจึงไม่ทำให้สี่เหลี่ยมวิ่งไปกลับเอง"
+    ],
+    "source": "https://drafts.csswg.org/css-transitions/#starting"
+  },
+  {
+    "id": "shorthand-options",
+    "keys": [
+      "none",
+      "translate 600ms ease",
+      "background-color 120ms",
+      "opacity 200ms linear 80ms",
+      "all 180ms ease-out",
+      "opacity 0s"
+    ],
+    "en": [
+      "Read the shorthand by function",
+      "Stop matching properties for transition. An existing transition on the element can be canceled, and the final state still applies.",
+      "Match the independent translation in the square example. With one time value, the duration is 600ms and the delay defaults to zero.",
+      "Match just the fill color behind a control. The default easing is `ease`. A separate change to the text color takes effect immediately.",
+      "Wait 80ms before starting a 200ms fade. Here the first time gives the duration and the second gives the delay, even with `linear` between them.",
+      "Match every eligible change and apply the same timing. A future change to the component’s width could now animate alongside its colors.",
+      "At zero duration and zero delay no transition starts. Adding a positive delay can still postpone an otherwise instantaneous switch."
+    ],
+    "tw": [
+      "依用途讀懂簡寫",
+      "停止為屬性套用轉場。元素上正在執行的轉場可能被取消，最終狀態仍會生效。",
+      "對應方塊範例的獨立平移屬性。只有一個時間值，代表時長為 600ms，延遲預設為零。",
+      "只讓控制項的背景色漸變。預設緩動方式是 `ease`，另行改變的文字顏色會立即生效。",
+      "先等 80ms，再進行 200ms 的淡入或淡出。這裡的兩個時間值雖然隔著 `linear`，第一個仍是時長，第二個是延遲。",
+      "對所有可轉場的變化套用相同時間設定。以後若修改元件寬度，寬度也可能和顏色一起漸變。",
+      "時長和延遲都是零時，不會啟動轉場。加入正延遲後，仍能讓原本瞬間完成的切換晚一點發生。"
+    ],
+    "cn": [
+      "按用途读懂简写",
+      "停止为属性应用过渡。元素上正在运行的过渡可能被取消，最终状态仍然生效。",
+      "对应方块示例的独立平移属性。只有一个时间值，表示时长为 600ms，延迟默认为零。",
+      "只让控件的背景色过渡。默认缓动方式是 `ease`，另行改变的文字颜色会立即生效。",
+      "先等 80ms，再进行 200ms 的淡入或淡出。这里的两个时间值虽然隔着 `linear`，第一个仍是时长，第二个是延迟。",
+      "对所有可以过渡的变化应用相同时间设置。今后若修改组件宽度，宽度也可能和颜色一起过渡。",
+      "时长和延迟都为零时，不会启动过渡。加入正延迟后，仍能让原本瞬间完成的切换晚一点发生。"
+    ],
+    "ja": [
+      "一括指定の読み方",
+      "対象をなくします。進行中のトランジションが取り消される場合がありますが、最終状態のスタイルは適用されます。",
+      "例の正方形の個別の平行移動が対象です。時間が一つなので所要時間は 600ms、遅延の既定値はゼロです。",
+      "コントロールの背景色だけを対象にします。イージングの既定値は `ease` です。文字色も変える場合は直ちに反映されます。",
+      "80ms 待ってから 200ms かけてフェードします。この例では `linear` を挟んで、最初の時間が所要時間、二つ目が遅延です。",
+      "対象になり得るすべての変化に同じタイミングを適用します。後から幅の変更を加えると、色と一緒に幅も徐々に変わる場合があります。",
+      "所要時間と遅延がともにゼロならトランジションは始まりません。正の遅延を加えると瞬間的な切り替えでも実行を遅らせられます。"
+    ],
+    "ko": [
+      "단축 속성을 용도별로 읽기",
+      "전환 대상을 없앱니다. 요소에서 실행 중인 전환이 취소될 수 있으며 최종 상태는 그대로 적용됩니다.",
+      "정사각형 예제의 개별 이동 속성을 대상으로 합니다. 시간값이 하나이므로 지속 시간은 600ms이고 지연 시간은 기본값인 0입니다.",
+      "컨트롤의 배경색만 전환합니다. 기본 속도 함수는 `ease`입니다. 별도로 바꾼 글자색은 즉시 적용됩니다.",
+      "80ms 기다린 뒤 200ms 동안 서서히 나타나거나 사라집니다. 여기서는 두 시간값 사이에 `linear`가 있어도 첫 번째는 지속 시간, 두 번째는 지연 시간입니다.",
+      "전환 가능한 모든 변화에 같은 시간을 적용합니다. 나중에 구성 요소 너비를 바꾸면 색과 함께 너비도 전환될 수 있습니다.",
+      "지속 시간과 지연 시간이 모두 0이면 전환이 시작되지 않습니다. 양의 지연 시간을 추가하면 즉시 바뀌는 동작도 나중으로 미룰 수 있습니다."
+    ],
+    "th": [
+      "อ่านรูปย่อตามหน้าที่",
+      "ยกเลิกการเลือกพร็อพเพอร์ตีที่จะให้ค่อย ๆ เปลี่ยน การเปลี่ยนที่กำลังดำเนินอยู่อาจถูกยกเลิก แต่สถานะปลายทางยังมีผล",
+      "เลือกการเลื่อนที่กำหนดแยกในตัวอย่างสี่เหลี่ยม เมื่อมีเวลาเดียว ระยะเวลาคือ 600ms ส่วนเวลาหน่วงเริ่มต้นเป็นศูนย์",
+      "เลือกเฉพาะสีพื้นหลังของส่วนควบคุม จังหวะเริ่มต้นคือ `ease` ส่วนสีข้อความที่เปลี่ยนด้วยจะมีผลทันที",
+      "รอ 80ms แล้วค่อย ๆ เปลี่ยนความทึบใน 200ms ในตัวอย่างนี้แม้จะมี `linear` คั่นกลาง เวลาแรกคือระยะเวลา ส่วนเวลาที่สองคือเวลาหน่วง",
+      "ใช้เวลาแบบเดียวกันกับทุกค่าที่เปลี่ยนแบบค่อยเป็นค่อยไปได้ หากภายหลังเปลี่ยนความกว้างของส่วนประกอบ ความกว้างอาจเปลี่ยนไปพร้อมสีด้วย",
+      "เมื่อระยะเวลาและเวลาหน่วงเป็นศูนย์ การเปลี่ยนแบบค่อยเป็นค่อยไปจะไม่เริ่ม แต่การเพิ่มเวลาหน่วงเป็นบวกยังเลื่อนจังหวะสลับค่าออกไปได้แม้สลับทันที"
+    ]
+  },
+  {
+    "id": "control-feedback",
+    "en": [
+      "Give a field two speeds of feedback",
+      "When a search field receives focus, the border should react quickly while a small accent can take a little longer to extend. For multiple properties on one element, give each its own comma-separated entry. Keep both the starting and ending values on the element that will actually change.",
+      "Here the wrapper changes its border color over 120ms. Its pseudo-element has a separate transition for the horizontal scale. That line takes 240ms to move from a point to the full width. The native focus outline on the input remains available immediately.",
+      "Focus the field using Tab, then move focus away. The border and line reverse because both transition declarations remain in force. If the line jumps, inspect the pseudo-element itself. A transition on the wrapper never transfers to its children or its pseudo-elements by inheritance."
+    ],
+    "tw": [
+      "讓輸入欄位提供兩種速度的回饋",
+      "搜尋欄位取得焦點時，框線要快速回應，裝飾線可以稍慢一些展開。同一元素上若有多個屬性要漸變，用逗號分別列出。每個屬性的起始值和結束值都要設在實際發生變化的元素上。",
+      "這裡的外層容器會用 120ms 改變框線顏色。偽元素有自己的水平縮放轉場，線條會用 240ms 從一個點展開到完整寬度。輸入框的原生焦點框仍會立即顯示。",
+      "按 Tab 讓欄位取得焦點，再移開焦點。兩個轉場宣告持續生效，框線和裝飾線都會還原。若線條突然跳動，請檢查偽元素本身。外層容器的轉場不會由子元素或偽元素繼承。"
+    ],
+    "cn": [
+      "让输入框提供两种速度的反馈",
+      "搜索框获得焦点时，边框要快速响应，装饰线可以稍慢一些展开。同一元素上若有多个属性要过渡，用逗号分别列出。每个属性的起始值和结束值都要设在实际发生变化的元素上。",
+      "这里的外层容器用 120ms 改变边框颜色。伪元素有自己的水平缩放过渡，线条用 240ms 从一个点展开到完整宽度。输入框的原生焦点轮廓仍会立即显示。",
+      "按 Tab 让输入框获得焦点，再移开焦点。两条过渡声明持续生效，边框和装饰线都会还原。如果线条突然跳动，请检查伪元素本身。外层容器的过渡不会由子元素或伪元素继承。"
+    ],
+    "ja": [
+      "入力欄の反応に二つの速さを使う",
+      "検索欄にフォーカスしたとき、枠線はすぐに反応させ、アクセントの線は少し時間をかけて伸ばせます。同じ要素で複数のプロパティを変化させる場合はカンマで区切ります。開始値と終了値は実際に変化する要素に指定します。",
+      "ここでは外枠が 120ms かけて色を変えます。疑似要素には横の倍率を変える別のトランジションがあります。線は 240ms かけて一点から幅いっぱいに伸びます。入力欄の標準のフォーカス枠はすぐに表示されます。",
+      "Tab で入力欄にフォーカスし、次にフォーカスを外します。両方の宣言が引き続き有効なので枠線も下線も元に戻ります。線が急に切り替わる場合は疑似要素自体を確認します。外枠のトランジションは子や疑似要素に継承されません。"
+    ],
+    "ko": [
+      "입력란에 두 가지 속도로 반응 주기",
+      "검색란이 초점을 받으면 테두리는 빠르게 반응하고 강조선은 조금 더 천천히 늘어날 수 있습니다. 한 요소에서 여러 속성을 전환할 때는 각 항목을 쉼표로 구분합니다. 시작값과 끝값은 실제로 바뀌는 요소에 지정합니다.",
+      "여기서는 바깥 요소의 테두리 색이 120ms 동안 바뀝니다. 가상 요소에는 가로 배율에 대한 별도 전환이 있습니다. 선은 240ms에 걸쳐 한 점에서 전체 너비로 펼쳐집니다. 입력란의 기본 초점 윤곽선은 즉시 표시됩니다.",
+      "Tab으로 입력란에 초점을 준 다음 다른 곳으로 옮깁니다. 두 전환 선언이 계속 적용되므로 테두리와 선이 모두 돌아옵니다. 선이 갑자기 바뀐다면 가상 요소 자체를 확인하세요. 부모의 전환은 자식이나 가상 요소에 상속되지 않습니다."
+    ],
+    "th": [
+      "ให้ช่องกรอกข้อมูลตอบสนองสองจังหวะ",
+      "เมื่อช่องค้นหาได้รับโฟกัส เส้นขอบควรตอบสนองเร็ว ส่วนเส้นเน้นอาจค่อย ๆ ยืดยาวกว่าเล็กน้อย หากมีหลายพร็อพเพอร์ตีบนองค์ประกอบเดียวกัน ให้คั่นแต่ละรายการด้วยจุลภาค กำหนดค่าเริ่มต้นและปลายทางบนองค์ประกอบที่เปลี่ยนจริง",
+      "ตัวอย่างนี้กล่องนอกเปลี่ยนสีเส้นขอบใน 120ms ส่วนองค์ประกอบเทียมมีการเปลี่ยนอัตราส่วนแนวนอนของตัวเอง เส้นจึงยืดจากจุดเดียวจนเต็มความกว้างใน 240ms กรอบโฟกัสปกติของช่องกรอกยังแสดงทันที",
+      "กด Tab เพื่อให้ช่องรับโฟกัสแล้วย้ายโฟกัสออก ทั้งเส้นขอบและเส้นเน้นจะกลับสภาพเดิมเพราะการประกาศทั้งสองยังมีผล หากเส้นเปลี่ยนทันที ให้ตรวจองค์ประกอบเทียมเอง การเปลี่ยนสถานะของกล่องนอกไม่สืบทอดไปยังองค์ประกอบลูกหรือองค์ประกอบเทียม"
+    ],
+    "css": ".field {\n  display: inline-block;\n  padding: 8px;\n  border: 2px solid #718191;\n  transition: border-color 120ms linear;\n}\n.field::after {\n  content: \"\";\n  display: block;\n  height: 2px;\n  margin-top: 6px;\n  background: #137461;\n  scale: 0 1;\n  transition: scale 240ms ease-out;\n}\n.field:focus-within {\n  border-color: #137461;\n}\n.field:focus-within::after {\n  scale: 1 1;\n}\n@media (prefers-reduced-motion: reduce) {\n  .field, .field::after {\n    transition: none;\n  }\n}",
+    "html": "<label class=\"field\">\n  Search\n  <input type=\"search\">\n</label>"
+  },
+  {
+    "id": "timing-list",
+    "en": [
+      "Match one entry to each changing property",
+      "A status banner can become more opaque while it settles into place. Assign `opacity 150ms linear` and `translate 240ms ease-out` to the same banner, separated by a comma. The first change finishes 90ms earlier. Leaving out the comma would try to name two properties in a single entry and invalidate the declaration.",
+      "The Master CSS class `(transition:opacity_150ms_linear,translate_240ms_ease-out)` keeps that comma inside the native declaration. Underscores separate the words within each entry. Apply the class to the banner itself. A class on the button that shows the banner would only control changes to the button.",
+      "If you also set a delay in another rule, check the order of declarations. A later shorthand that wins in the cascade resets any omitted delays to zero. Write an intentional delay into the entry or apply it afterward."
+    ],
+    "tw": [
+      "為每個變化的屬性配對時間",
+      "狀態橫幅可在移到定位的同時逐漸變得不透明。在同一個橫幅上指定 `opacity 150ms linear` 和 `translate 240ms ease-out`，中間用逗號分開。前者早 90ms 結束。若少了逗號，就會在同一項指定兩個屬性，導致整個宣告失效。",
+      "Master CSS 類別 `(transition:opacity_150ms_linear,translate_240ms_ease-out)` 會把逗號保留在原生宣告內，用底線分隔各項中的單字。請把類別套用在橫幅本身。若套用在顯示橫幅的按鈕上，就只會控制按鈕自身的變化。",
+      "若在另一條規則中設定延遲，請檢查宣告順序。後寫的簡寫若在階層串接中勝出，會將所有省略的延遲重設為零。需要延遲時，可直接寫在該項中，或在簡寫之後另行設定。"
+    ],
+    "cn": [
+      "为每个变化的属性配对时间",
+      "状态横幅可以在移动到位的同时逐渐变得不透明。在同一个横幅上指定 `opacity 150ms linear` 和 `translate 240ms ease-out`，中间用逗号分隔。前者早 90ms 结束。缺少逗号就会在同一项中指定两个属性，导致整条声明失效。",
+      "Master CSS 类 `(transition:opacity_150ms_linear,translate_240ms_ease-out)` 会把逗号保留在原生声明内，用下划线分隔每一项中的单词。请把类应用到横幅本身。若应用在显示横幅的按钮上，就只会控制按钮自身的变化。",
+      "如果在另一条规则中设置延迟，请检查声明顺序。后写的简写如果在层叠中胜出，会把省略的延迟全部重置为零。需要延迟时，可以直接写在该项中，也可以在简写之后另行设置。"
+    ],
+    "ja": [
+      "変化するプロパティごとに時間を割り当てる",
+      "ステータスバナーが所定の位置に移動しながら不透明になる場合、同じバナーに `opacity 150ms linear` と `translate 240ms ease-out` をカンマで区切って指定します。前者は 90ms 早く終わります。カンマを省くと一つの項目で二つのプロパティを指定することになり、宣言が無効になります。",
+      "Master CSS のクラス `(transition:opacity_150ms_linear,translate_240ms_ease-out)` ではネイティブ宣言の中にカンマを残し、各項目の単語をアンダースコアで区切ります。クラスはバナー自体に付けます。バナーを表示するボタンに付けた場合は、ボタン自身の変化だけが対象になります。",
+      "別の規則で遅延も設定した場合は宣言順を確認します。後の一括指定がカスケードで優先されると、省略した遅延はすべてゼロに戻ります。必要な遅延は項目に含めるか、一括指定の後に指定します。"
+    ],
+    "ko": [
+      "변하는 속성마다 시간 지정하기",
+      "상태 배너가 제자리로 이동하면서 불투명해질 수 있습니다. 한 배너에 `opacity 150ms linear`와 `translate 240ms ease-out`을 쉼표로 구분해 지정합니다. 앞의 변화가 90ms 먼저 끝납니다. 쉼표가 없으면 한 항목에 두 속성을 지정하게 되어 선언이 무효가 됩니다.",
+      "Master CSS 클래스 `(transition:opacity_150ms_linear,translate_240ms_ease-out)`은 네이티브 선언 안에 쉼표를 유지하고 각 항목 안의 단어를 밑줄로 구분합니다. 클래스는 배너 자체에 적용합니다. 배너를 표시하는 버튼에 적용하면 버튼의 변화만 제어하게 됩니다.",
+      "다른 규칙에서 지연 시간도 지정했다면 선언 순서를 확인하세요. 뒤의 단축 속성이 캐스케이드에서 우선하면 생략한 모든 지연 시간은 0으로 초기화됩니다. 원하는 지연은 항목에 쓰거나 단축 속성 뒤에 따로 적용합니다."
+    ],
+    "th": [
+      "กำหนดเวลาตามพร็อพเพอร์ตีที่เปลี่ยน",
+      "แบนเนอร์สถานะอาจค่อย ๆ ทึบขึ้นพร้อมเลื่อนเข้าที่ ระบุ `opacity 150ms linear` และ `translate 240ms ease-out` บนแบนเนอร์เดียวกันโดยคั่นด้วยจุลภาค รายการแรกจบก่อน 90ms หากลืมจุลภาค จะกลายเป็นการระบุสองพร็อพเพอร์ตีในรายการเดียว ทำให้การประกาศทั้งชุดใช้ไม่ได้",
+      "คลาส Master CSS `(transition:opacity_150ms_linear,translate_240ms_ease-out)` เก็บจุลภาคไว้ในการประกาศ CSS มาตรฐานและใช้ขีดล่างคั่นคำในแต่ละรายการ ใช้คลาสกับแบนเนอร์โดยตรง หากใช้บนปุ่มที่เปิดแบนเนอร์ จะควบคุมเฉพาะการเปลี่ยนของปุ่ม",
+      "หากกำหนดเวลาหน่วงในกฎอื่นด้วย ให้ตรวจลำดับการประกาศ หากรูปย่อที่อยู่ทีหลังชนะในคาสเคด เวลาหน่วงที่ละไว้จะกลับเป็นศูนย์ทั้งหมด ให้ใส่เวลาหน่วงที่ต้องการลงในรายการหรือกำหนดหลังรูปย่อ"
+    ],
+    "classes": "(transition:opacity_150ms_linear,translate_240ms_ease-out)"
+  },
+  {
+    "id": "interrupted-motion",
+    "en": [
+      "Predict a quick reversal",
+      "The style that applies after a change supplies the timing for the new transition. A tile with a base duration of 300ms and a hover duration of 120ms enters in 120ms. Move the pointer away after it settles and the base rule takes over for a 300ms return.",
+      "Now try a single duration in both directions. Imagine the demo moving 120px over 600ms with `linear` easing and no delay. Reverse it after 150ms. The square has covered 30px, a quarter of the trip. For this first exact reversal the browser shortens the return to about 150ms, starting from that position.",
+      "The actual demo uses `ease`, so the distance covered in a quarter of the time can differ from a quarter of the distance. Check the visible progress before interpreting an unexpectedly fast return."
+    ],
+    "tw": [
+      "預測快速反向時的動作",
+      "狀態改變後套用的樣式會決定新轉場的時間。假設方塊基本時長為 300ms，懸停時長為 120ms。游標移入時會用 120ms 進入新狀態，等它停止後再移開游標，基本規則就會接手，以 300ms 返回。",
+      "接著試想兩個方向都使用同一時長。若範例的方塊以 `linear` 等速移動 120px、時長為 600ms 且沒有延遲，150ms 後反向，此時走了 30px，正好是全程四分之一。第一次直接反向回到原點時，瀏覽器會從目前位置返回，並將回程縮短至約 150ms。",
+      "實際範例使用 `ease`，經過四分之一的時間，移動距離可能不等於全程四分之一。若回程比預期快，請先檢查畫面上的進度。"
+    ],
+    "cn": [
+      "预测快速反向时的动作",
+      "状态改变后应用的样式决定新过渡的时间。假设方块基础时长为 300ms，悬停时长为 120ms。指针移入时用 120ms 进入新状态，等它停止后再移开指针，基础规则就会接手，用 300ms 返回。",
+      "接着假设两个方向都使用相同时长。如果示例中的方块以 `linear` 匀速移动 120px，时长为 600ms 且没有延迟，150ms 后反向，此时走了 30px，正好是全程的四分之一。第一次直接反向回到原点时，浏览器会从当前位置返回，将回程缩短至约 150ms。",
+      "实际示例使用 `ease`，经过四分之一的时间，移动距离可能不等于全程的四分之一。如果回程比预期快，请先检查画面上的进度。"
+    ],
+    "ja": [
+      "途中で引き返す動きを予測する",
+      "新しいトランジションの時間は変更後に適用されるスタイルで決まります。タイルの通常時が 300ms、ホバー時が 120ms なら、ポインターを重ねたときは 120ms です。完了を待ってポインターを外すと通常の規則に戻り、300ms かけて戻ります。",
+      "次に往復で同じ時間を使うとします。例の正方形が遅延なしの `linear` で 120px を 600ms かけて移動し、150ms で反転した場合を考えます。移動済みの 30px は全体の 4 分の 1 です。初めて元の位置へそのまま引き返すとき、ブラウザーは現在位置からの復路を約 150ms に短縮します。",
+      "実際の例は `ease` なので、時間の 4 分の 1 で距離の 4 分の 1 を進むとは限りません。戻りが予想より速いときは画面上の進み具合を確認してください。"
+    ],
+    "ko": [
+      "빠르게 되돌릴 때의 움직임 예측하기",
+      "상태가 바뀐 뒤 적용되는 스타일이 새 전환 시간을 정합니다. 타일의 기본 지속 시간이 300ms이고 호버 때 120ms라면 포인터를 올리면 120ms 동안 바뀝니다. 전환이 끝난 뒤 포인터를 빼면 기본 규칙에 따라 300ms 동안 돌아옵니다.",
+      "이제 양쪽의 지속 시간이 같다고 가정합니다. 예제에서 정사각형이 지연 없이 `linear`로 600ms 동안 120px을 움직이다가 150ms에 방향을 바꿉니다. 이때 전체의 4분의 1인 30px을 이동했습니다. 처음으로 정확히 출발점까지 되돌아갈 때 브라우저는 현재 위치에서 돌아오는 시간을 약 150ms로 줄입니다.",
+      "실제 예제는 `ease`를 쓰므로 시간의 4분의 1이 지났을 때 거리는 4분의 1과 다를 수 있습니다. 예상보다 빨리 돌아오면 화면에서 얼마나 진행했는지 먼저 확인하세요."
+    ],
+    "th": [
+      "คาดการณ์เมื่อย้อนทิศอย่างรวดเร็ว",
+      "สไตล์หลังเปลี่ยนสถานะเป็นตัวกำหนดเวลาของการเปลี่ยนรอบใหม่ สมมติว่าแผ่นหนึ่งใช้เวลา 300ms ในกฎหลักและ 120ms เมื่อชี้ เมื่อเลื่อนตัวชี้เข้าจะใช้ 120ms รอจนจบแล้วเลื่อนออก กฎหลักจะกลับมาควบคุมการคืนสภาพใน 300ms",
+      "คราวนี้ลองใช้ระยะเวลาเดียวกันทั้งสองทิศ หากสี่เหลี่ยมในตัวอย่างเลื่อน 120px ใน 600ms ด้วย `linear` โดยไม่มีเวลาหน่วง แล้วย้อนกลับที่ 150ms สี่เหลี่ยมจะเลื่อนไปแล้ว 30px หรือหนึ่งในสี่ของทาง เมื่อย้อนกลับไปจุดเริ่มต้นเดิมครั้งแรก เบราว์เซอร์จะเริ่มจากตำแหน่งนั้นและลดเวลาขากลับเหลือประมาณ 150ms",
+      "ตัวอย่างจริงใช้ `ease` ระยะที่เดินทางได้เมื่อผ่านไปหนึ่งในสี่ของเวลาจึงอาจไม่เท่ากับหนึ่งในสี่ของทาง หากกลับเร็วเกินคาด ให้ตรวจระยะที่เห็นในภาพก่อน"
+    ],
+    "source": "https://drafts.csswg.org/css-transitions/#reversing"
+  },
+  {
+    "id": "entry-and-exit",
+    "en": [
+      "Fade a panel in and out of layout",
+      "A panel that starts at `display: none` has no previous rendered style to fade from when it first appears. In supporting browsers, `@starting-style` supplies that missing opacity. The starting rule competes in the normal cascade. Here it follows the visible rule with the same selector so the initial opacity can win.",
+      "For the exit, opt the discrete `display` property into transitions with `allow-discrete`. The special behavior of `none` keeps the box present for the fade out and makes it available at the beginning of the fade in. The opacity still supplies the gradual change.",
+      "Try turning the note off. The text should fade before its space collapses. The basic open and closed rules work even if the browser ignores the transition enhancement. An application that removes the node immediately also removes the surface it needs to fade."
+    ],
+    "tw": [
+      "讓面板淡入顯示、淡出後收起",
+      "面板起初設為 `display: none`，首次顯示時就沒有可供淡入的前一個渲染狀態。在支援的瀏覽器中，`@starting-style` 可提供缺少的起始不透明度。起始規則也要遵守一般的階層串接順序。這裡使用相同選擇器，並將起始規則放在顯示規則之後，讓起始不透明度能夠生效。",
+      "淡出時，用 `allow-discrete` 讓離散的 `display` 也參與轉場。`none` 有特殊行為，會在淡出期間保留盒子，並在淡入開始時讓盒子出現。漸變效果仍由不透明度負責。",
+      "試著關閉備註。文字應先淡出，然後才收起空間。即使瀏覽器忽略轉場效果，基本的顯示和隱藏規則依然可用。若應用程式立即移除節點，能用來淡出的內容也會一起消失。"
+    ],
+    "cn": [
+      "让面板淡入显示、淡出后收起",
+      "面板最初设为 `display: none`，首次显示时没有可以用来淡入的上一个渲染状态。在支持的浏览器中，`@starting-style` 能提供缺少的初始不透明度。起始规则也遵循正常的层叠顺序。这里使用相同的选择器，将起始规则放在显示规则后面，让起始不透明度能够生效。",
+      "淡出时，用 `allow-discrete` 让离散的 `display` 也参与过渡。`none` 具有特殊行为，会在淡出期间保留盒子，并让盒子在淡入开始时出现。渐变效果仍由不透明度负责。",
+      "试着关闭备注。文字应该先淡出，然后才收起空间。即使浏览器忽略过渡效果，基本的显示和隐藏规则仍然可用。如果应用立即移除节点，用来淡出的内容也会一起消失。"
+    ],
+    "ja": [
+      "パネルをフェードで表示・非表示にする",
+      "最初が `display: none` のパネルには、初めて表示するときにフェードの起点となる前の描画状態がありません。対応ブラウザーでは `@starting-style` で開始時の不透明度を指定できます。開始規則にも通常のカスケードが適用されます。ここでは同じセレクターで表示時の規則より後に書き、開始値を優先させます。",
+      "消えるときは離散的に変わる `display` も `allow-discrete` でトランジションの対象にします。`none` には特別な扱いがあり、フェードアウト中はボックスが残り、フェードインでは開始時にボックスが現れます。徐々に変わるのは不透明度です。",
+      "メモを閉じると文字が薄くなってから領域がなくなります。ブラウザーがトランジションを無視しても基本の開閉規則は機能します。アプリがすぐにノードを削除するとフェードさせる対象もなくなります。"
+    ],
+    "ko": [
+      "패널을 서서히 표시하고 접기",
+      "처음에 `display: none`인 패널은 처음 표시될 때 전환을 시작할 이전 렌더링 상태가 없습니다. 지원하는 브라우저에서는 `@starting-style`로 시작 불투명도를 제공할 수 있습니다. 시작 규칙에도 일반 캐스케이드가 적용됩니다. 여기서는 같은 선택자로 표시 규칙 뒤에 작성해 시작 불투명도가 우선하도록 합니다.",
+      "숨길 때는 값이 불연속적으로 바뀌는 `display`도 `allow-discrete`로 전환에 포함합니다. `none`은 특별하게 처리되어 사라지는 동안 상자가 남고 나타나기 시작할 때 상자가 생깁니다. 점진적으로 바뀌는 효과는 불투명도가 담당합니다.",
+      "메모를 꺼 보세요. 글자가 사라진 다음 공간이 접혀야 합니다. 브라우저가 전환 효과를 무시해도 기본 열기와 닫기 규칙은 작동합니다. 앱이 노드를 즉시 제거하면 효과를 적용할 대상도 사라집니다."
+    ],
+    "th": [
+      "แสดงและเก็บแผงแบบค่อย ๆ จาง",
+      "แผงที่เริ่มด้วย `display: none` ไม่มีสไตล์ที่เรนเดอร์ก่อนหน้าให้ใช้เริ่มค่อย ๆ ปรากฏในครั้งแรก เบราว์เซอร์ที่รองรับใช้ `@starting-style` กำหนดความทึบเริ่มต้นที่ขาดไปได้ กฎเริ่มต้นยังใช้คาสเคดตามปกติ ตัวอย่างใช้ซีเล็กเตอร์เดียวกันและวางกฎเริ่มต้นหลังกฎแสดงผลเพื่อให้ค่าความทึบเริ่มต้นมีผล",
+      "ตอนปิด ให้ `display` ที่เปลี่ยนแบบไม่ต่อเนื่องเข้าร่วมการเปลี่ยนโดยใช้ `allow-discrete` ค่า `none` มีพฤติกรรมพิเศษที่คงกล่องไว้ขณะจางออกและแสดงกล่องตั้งแต่เริ่มปรากฏ ส่วนที่ค่อย ๆ เปลี่ยนยังคงเป็นความทึบ",
+      "ลองปิดหมายเหตุ ข้อความควรจางก่อนพื้นที่ยุบ แม้เบราว์เซอร์ไม่รองรับส่วนเสริมนี้ กฎพื้นฐานที่เปิดและปิดยังใช้ได้ หากแอปลบโหนดทันที องค์ประกอบที่จะค่อย ๆ จางก็หายไปด้วย"
+    ],
+    "css": ".note {\n  display: none;\n  opacity: 0;\n}\nlabel:has(:checked) + .note {\n  display: block;\n  opacity: 1;\n}\n@media (prefers-reduced-motion: no-preference) {\n  .note {\n    transition: opacity 180ms, display 180ms allow-discrete;\n  }\n  @starting-style {\n    label:has(:checked) + .note {\n      opacity: 0;\n    }\n  }\n}",
+    "html": "<label><input type=\"checkbox\"> Show note</label>\n<p class=\"note\">Ships in two days.</p>\n<p>Total 42</p>",
+    "source": "https://drafts.csswg.org/css-transitions-2/#defining-before-change-style"
+  },
+  {
+    "id": "transition-events",
+    "en": [
+      "Count the properties that finish",
+      "A single visual change can produce several events. In the search field, `border-color` expands to four longhands. When all four sides change color, four transitions can finish at 120ms. The underline can finish later at 240ms. A handler that treats the first `transitionend` as completion of the whole effect may run too early.",
+      "If a script needs to observe the underline, check the event target, `propertyName` and `pseudoElement`. For this line expect `scale` on `::after`. The `elapsedTime` value is in seconds and excludes the delay.",
+      "Handle the case where the user moves focus away during playback. A canceled transition can fire `transitioncancel` in place of its end event. If the style change starts no transition, there is no completion event to await. Keep form submission and focus management independent of these events."
+    ],
+    "tw": [
+      "計算完成轉場的屬性數量",
+      "一次視覺變化可能產生多個事件。搜尋欄位的 `border-color` 會展開成四個個別屬性。若四邊同時變色，就可能有四個轉場在 120ms 結束，底線則到 240ms 才完成。事件處理程式若把第一個 `transitionend` 當成整個效果結束，可能太早執行。",
+      "指令碼若要監聽底線，請檢查事件目標、`propertyName` 和 `pseudoElement`。本例要找的是 `::after` 上的 `scale`。`elapsedTime` 以秒為單位，不含延遲。",
+      "也要處理使用者在轉場中途移開焦點的情況。取消的轉場可能改為觸發 `transitioncancel`。若樣式變化沒有啟動任何轉場，就沒有可等待的完成事件。表單送出和焦點管理應獨立於這些事件。"
+    ],
+    "cn": [
+      "统计完成过渡的属性数量",
+      "一次视觉变化可能产生多个事件。搜索框的 `border-color` 会展开为四个单独的属性。如果四边同时变色，就可能有四个过渡在 120ms 结束，下划线则到 240ms 才完成。事件处理程序如果把第一个 `transitionend` 当成整个效果结束，可能过早执行。",
+      "脚本如果需要监听下划线，请检查事件目标、`propertyName` 和 `pseudoElement`。本例要找的是 `::after` 上的 `scale`。`elapsedTime` 以秒为单位，不含延迟。",
+      "还要处理用户在过渡中途移开焦点的情况。取消的过渡可能改为触发 `transitioncancel`。如果样式变化没有启动任何过渡，就没有可等待的完成事件。表单提交和焦点管理应独立于这些事件。"
+    ],
+    "ja": [
+      "完了するプロパティの数を確認する",
+      "一つの見た目の変化から複数のイベントが発生します。検索欄の `border-color` は四つの個別プロパティに展開されます。四辺すべてが変色すると、120ms で四つのトランジションが終わり、下線は遅れて 240ms で終わります。最初の `transitionend` を全体の完了として扱うと早すぎる場合があります。",
+      "下線を監視するスクリプトでは、イベントの対象と `propertyName`、`pseudoElement` を確認します。ここでの対象は `::after` の `scale` です。`elapsedTime` は秒単位で遅延を含みません。",
+      "途中でフォーカスが外れる場合も考慮します。キャンセル時には終了イベントに代わって `transitioncancel` が発生することがあります。トランジションが始まらなければ待つべき終了イベントもありません。フォーム送信やフォーカスの管理はこれらのイベントに依存させないようにします。"
+    ],
+    "ko": [
+      "완료되는 속성 수 확인하기",
+      "한 번의 시각적 변화로 여러 이벤트가 발생할 수 있습니다. 검색란의 `border-color`는 개별 속성 네 개로 풀립니다. 네 변의 색이 모두 바뀌면 120ms에 네 전환이 끝날 수 있고 밑줄은 240ms에 끝납니다. 첫 `transitionend`를 전체 효과의 완료로 처리하면 너무 일찍 실행될 수 있습니다.",
+      "스크립트에서 밑줄을 감지할 때는 이벤트 대상과 `propertyName`, `pseudoElement`를 확인합니다. 여기서는 `::after`의 `scale`이 대상입니다. `elapsedTime`은 초 단위이며 지연 시간을 제외합니다.",
+      "재생 중 사용자가 초점을 옮기는 경우도 처리합니다. 전환이 취소되면 종료 이벤트 대신 `transitioncancel`이 발생할 수 있습니다. 스타일이 바뀌어도 전환을 시작하지 않으면 기다릴 완료 이벤트가 없습니다. 양식 제출과 초점 관리는 이 이벤트에 의존하지 않게 합니다."
+    ],
+    "th": [
+      "นับพร็อพเพอร์ตีที่เปลี่ยนเสร็จ",
+      "การเปลี่ยนภาพหนึ่งครั้งอาจเกิดหลายเหตุการณ์ ในช่องค้นหา `border-color` แยกเป็นพร็อพเพอร์ตีสี่ตัว เมื่อเส้นขอบทั้งสี่เปลี่ยนสี การเปลี่ยนทั้งสี่อาจจบที่ 120ms ส่วนเส้นใต้อาจจบช้ากว่าที่ 240ms หากถือว่า `transitionend` ครั้งแรกคือจุดจบของเอฟเฟกต์ทั้งหมด ตัวจัดการอาจทำงานเร็วเกินไป",
+      "หากสคริปต์ต้องติดตามเส้นใต้ ให้ตรวจเป้าหมายเหตุการณ์ `propertyName` และ `pseudoElement` สำหรับเส้นนี้ให้ดู `scale` บน `::after` ค่า `elapsedTime` มีหน่วยเป็นวินาทีและไม่รวมเวลาหน่วง",
+      "รองรับกรณีที่ผู้ใช้ย้ายโฟกัสระหว่างการเปลี่ยนด้วย เมื่อยกเลิกอาจเกิด `transitioncancel` แทนเหตุการณ์จบ หากสไตล์เปลี่ยนโดยไม่มีการเริ่มเปลี่ยนแบบค่อยเป็นค่อยไป ก็จะไม่มีเหตุการณ์จบให้รอ ควรให้การส่งฟอร์มและการจัดการโฟกัสทำงานได้โดยไม่ต้องอาศัยเหตุการณ์เหล่านี้"
+    ],
+    "source": "https://drafts.csswg.org/css-transitions/#transition-events"
+  },
+  {
+    "id": "same-frame",
+    "en": [
+      "Diagnose an instant jump",
+      "Disable the transition and check the starting and ending values in the Computed panel. A selector can match correctly yet leave a property unchanged because another declaration wins. If the values differ, confirm that the transition names the property that changed. A change to `translate` will not trigger a transition that only lists `transform`.",
+      "If a script inserts a node and immediately adds a class, the browser can resolve both writes in a single style update. A transition needs a starting value it can compare against. For a new element, try `@starting-style`. For an existing element, check that its earlier state was actually rendered.",
+      "Test the system preference for reduced motion as a separate case. In this demo the preference intentionally makes the square jump straight to its destination."
+    ],
+    "tw": [
+      "排查瞬間跳動",
+      "停用轉場，在開發者工具的計算樣式面板檢查起始值和結束值。選擇器可能正確匹配，但另一個宣告優先，導致屬性沒有改變。若兩個值確實不同，請確認轉場指定的屬性就是實際變化的屬性。改變 `translate` 不會啟動只列出 `transform` 的轉場。",
+      "若指令碼插入節點後立刻加上類別，瀏覽器可能在同一次樣式更新中處理兩個動作。轉場必須有可供比較的起始值。新加入的元素可試用 `@starting-style`，既有元素則要檢查先前狀態是否真的渲染過。",
+      "另外測試系統的減少動態效果偏好。本例會在這項偏好啟用時刻意讓方塊直接跳到終點。"
+    ],
+    "cn": [
+      "排查瞬间跳动",
+      "禁用过渡，在开发者工具的计算样式面板检查起始值和结束值。选择器可能正确匹配，但另一条声明优先，导致属性没有改变。如果两个值确实不同，请确认过渡指定的属性就是实际变化的属性。改变 `translate` 不会触发只列出 `transform` 的过渡。",
+      "如果脚本插入节点后立即添加类，浏览器可能在同一次样式更新中处理两个操作。过渡需要一个可以比较的起始值。新加入的元素可以试用 `@starting-style`，已有元素则要检查先前状态是否实际渲染过。",
+      "另外测试系统的减少动态效果偏好。本例会在该偏好启用时刻意让方块直接跳到终点。"
+    ],
+    "ja": [
+      "瞬時に切り替わる原因を調べる",
+      "トランジションを無効にし、開発者ツールの計算済みスタイルで開始値と終了値を確認します。セレクターが一致しても別の宣言が優先され値が変わらないことがあります。値が違う場合は実際に変化するプロパティ名を確認します。`translate` が変わっても、`transform` だけが対象なら始まりません。",
+      "スクリプトでノードを挿入してすぐクラスを追加すると、一度のスタイル更新で両方が処理される場合があります。トランジションには比較できる開始値が必要です。新しい要素は `@starting-style` を試し、既存の要素なら変更前の状態が実際に描画されていたか確認します。",
+      "OS の動きを抑える設定も別に試します。この例では設定が有効なときに意図的に正方形を終点に直接移動させます。"
+    ],
+    "ko": [
+      "즉시 바뀌는 원인 찾기",
+      "전환을 끄고 개발자 도구의 계산된 스타일에서 시작값과 끝값을 비교합니다. 선택자가 일치해도 다른 선언이 우선해 값이 그대로일 수 있습니다. 값이 다르다면 실제로 바뀌는 속성이 전환 대상인지 확인합니다. `translate`가 바뀌어도 `transform`만 지정한 전환은 시작되지 않습니다.",
+      "스크립트로 노드를 넣은 직후 클래스를 추가하면 브라우저가 두 작업을 한 번의 스타일 업데이트로 처리할 수 있습니다. 전환에는 비교할 시작값이 필요합니다. 새 요소라면 `@starting-style`을 시도하고 기존 요소라면 이전 상태가 실제로 렌더링되었는지 확인하세요.",
+      "시스템의 동작 줄이기 설정도 따로 시험합니다. 이 예제에서는 해당 설정을 켜면 의도적으로 정사각형이 목적지로 바로 이동합니다."
+    ],
+    "th": [
+      "ตรวจหาสาเหตุที่ค่ากระโดดทันที",
+      "ปิดการเปลี่ยนแบบค่อยเป็นค่อยไปแล้วตรวจค่าเริ่มต้นกับปลายทางในแผงสไตล์ที่คำนวณแล้ว แม้ซีเล็กเตอร์จะตรง แต่ค่าอาจคงเดิมเพราะการประกาศอื่นชนะ หากค่าต่างกัน ให้ตรวจว่าชื่อพร็อพเพอร์ตีตรงกับค่าที่เปลี่ยนจริง การเปลี่ยน `translate` ไม่ทำให้เกิดการเปลี่ยนแบบค่อยเป็นค่อยไปที่ระบุเพียง `transform`",
+      "หากสคริปต์แทรกโหนดแล้วเพิ่มคลาสทันที เบราว์เซอร์อาจจัดการทั้งสองอย่างในการอัปเดตสไตล์ครั้งเดียว การเปลี่ยนแบบค่อยเป็นค่อยไปต้องมีค่าเริ่มต้นสำหรับเปรียบเทียบ ลองใช้ `@starting-style` กับองค์ประกอบใหม่ หากเป็นองค์ประกอบเดิม ให้ตรวจว่าสถานะก่อนหน้าเคยถูกเรนเดอร์จริง",
+      "ทดสอบการลดการเคลื่อนไหวของระบบแยกด้วย ในตัวอย่างนี้เมื่อเปิดตัวเลือกดังกล่าว สี่เหลี่ยมจะไปยังปลายทางทันทีตามที่ตั้งใจ"
+    ]
+  },
+  {
+    "id": "motion-choice",
+    "en": [
+      "Choose between a transition and an animation",
+      "Use a transition for a drawer that has open and closed positions. The application owns the state, and changing that state supplies the new destination even if the user reverses direction midway.",
+      "For a loading indicator that should pulse several times after one action, define the intermediate stages in `@keyframes` and use `animation` to control repetition. Keep a text status visible so a reader can still tell whether work is pending when motion is disabled."
+    ],
+    "tw": [
+      "選擇轉場或動畫",
+      "若抽屜有開啟和關閉兩個位置，可使用轉場。應用程式負責管理狀態，即使使用者中途反向，也能透過狀態變更指定新的目的地。",
+      "若載入指示器需要在一次操作後反覆明滅，可用 `@keyframes` 定義中間階段，再用 `animation` 控制重複次數。保留文字狀態，讓讀者停用動態效果後仍能知道工作是否完成。"
+    ],
+    "cn": [
+      "选择过渡还是动画",
+      "如果抽屉有展开和收起两个位置，可以使用过渡。应用负责管理状态，即使用户中途反向，也能通过状态变化指定新的目标位置。",
+      "如果加载指示器需要在一次操作后反复明暗变化，可以用 `@keyframes` 定义中间阶段，再用 `animation` 控制重复次数。保留文字状态，让读者在禁用动态效果后仍能知道任务是否完成。"
+    ],
+    "ja": [
+      "トランジションとアニメーションの選び方",
+      "開閉する引き出しのように二つの位置がある場合はトランジションが使えます。状態はアプリが管理し、途中で操作が逆になっても状態を変えることで新しい行き先を指定できます。",
+      "一度の操作で読み込み表示を何度か明滅させたい場合は `@keyframes` に途中の状態を書き、`animation` で繰り返しを制御します。動きを無効にしても処理中かどうか分かるよう、テキストでも状態を示します。"
+    ],
+    "ko": [
+      "전환과 애니메이션 선택하기",
+      "열린 위치와 닫힌 위치가 있는 서랍에는 전환을 사용할 수 있습니다. 상태는 앱이 관리하며 사용자가 도중에 방향을 바꿔도 상태 변경으로 새 목적지를 지정할 수 있습니다.",
+      "한 번의 조작으로 로딩 표시가 여러 번 밝아졌다 어두워져야 한다면 `@keyframes`로 중간 단계를 정하고 `animation`으로 반복을 제어합니다. 동작을 꺼도 처리 중인지 알 수 있도록 상태를 텍스트로 표시합니다."
+    ],
+    "th": [
+      "เลือกระหว่างทรานซิชันกับแอนิเมชัน",
+      "ใช้ทรานซิชันกับแผงเลื่อนที่มีตำแหน่งเปิดและปิด แอปเป็นผู้กำหนดสถานะ เมื่อสถานะเปลี่ยนก็ได้ปลายทางใหม่แม้ผู้ใช้ย้อนทิศระหว่างทาง",
+      "หากตัวบอกสถานะโหลดต้องค่อย ๆ สว่างขึ้นและจางลงหลายรอบหลังสั่งงานครั้งเดียว ให้กำหนดช่วงกลางด้วย `@keyframes` และใช้ `animation` ควบคุมการทำซ้ำ คงข้อความบอกสถานะไว้เพื่อให้ทราบว่ายังทำงานอยู่หรือไม่แม้ปิดการเคลื่อนไหว"
+    ]
+  }
+]

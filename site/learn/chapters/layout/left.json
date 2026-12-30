@@ -1,0 +1,122 @@
+[
+  {
+    "id": "two-gaps",
+    "keys": [
+      "0",
+      "24px",
+      "-8px",
+      "auto"
+    ],
+    "en": [
+      "Balance the visible gaps",
+      "The row assigns `36px` of space on each side of B. Both neighbors use B’s original position to decide where they belong.",
+      "The `left(24)` class moves B to the right. The visible gap after A grows to `60px`. The gap before C falls to `12px`. The row’s computed gap is unchanged.",
+      "Move B to the left of its original position. The first gap becomes `28px` and the second `44px`.",
+      "Release this offset. With an automatic right offset too, a relatively positioned B returns to its normal place. A value on the right can still shift it."
+    ],
+    "tw": [
+      "比較兩側看得見的間隔",
+      "這一列在 B 兩側各留 `36px`。兩個鄰近項目都依 B 的原始位置排版。",
+      "類別 `left(24)` 將 B 往右移。A 後面的可見間隔增至 `60px`，C 前面的間隔縮至 `12px`。這一列的間距計算值不變。",
+      "讓 B 往原始位置左側移動。第一段間隔變成 `28px`，第二段變成 `44px`。",
+      "解除這一側的偏移。若右側偏移量也是自動，相對定位的 B 會回到正常位置。右側若有指定數值，仍能讓它移動。"
+    ],
+    "cn": [
+      "比较两侧能看到的间隔",
+      "这一行在 B 两侧各留 `36px`。两个相邻项目都按照 B 的原始位置布局。",
+      "类名 `left(24)` 将 B 向右移。A 后面的可见间隔增至 `60px`，C 前面的间隔缩至 `12px`。这一行的间距计算值不变。",
+      "让 B 向原始位置左侧移动。第一段间隔变为 `28px`，第二段变为 `44px`。",
+      "解除这一侧的偏移。如果右侧偏移量也是自动，相对定位的 B 会回到正常位置。右侧如果指定了数值，仍能让它移动。"
+    ],
+    "ja": [
+      "見た目の間隔を左右で比べる",
+      "この行は B の両脇に `36px` ずつ取ります。両隣の項目は B の元の位置に基づいて配置されます。",
+      "`left(24)` は B を右に動かします。A の後の隙間は `60px` に広がり、C の前は `12px` に縮みます。行の間隔の計算値は変わりません。",
+      "元の位置より左へ動かします。最初の隙間は `28px`、次は `44px` になります。",
+      "左の指定を外します。右も自動なら、相対配置の B は通常の位置に戻ります。右側に値があれば引き続き移動することがあります。"
+    ],
+    "ko": [
+      "눈에 보이는 양쪽 간격 비교하기",
+      "이 행은 B 양옆에 `36px`씩 둡니다. 양쪽 항목은 B의 원래 위치를 기준으로 배치됩니다.",
+      "`left(24)` 클래스는 B를 오른쪽으로 옮깁니다. A 뒤의 보이는 간격은 `60px`로 커지고 C 앞은 `12px`로 줄어듭니다. 행의 계산된 간격 값은 그대로입니다.",
+      "B를 원래 위치보다 왼쪽으로 옮깁니다. 첫 간격은 `28px`, 두 번째는 `44px`이 됩니다.",
+      "이쪽 오프셋을 해제합니다. 오른쪽도 자동이면 상대 위치에 있는 B가 원래 자리로 돌아옵니다. 오른쪽에 값이 있으면 여전히 움직일 수 있습니다."
+    ],
+    "th": [
+      "เปรียบเทียบช่องว่างที่เห็นทั้งสองด้าน",
+      "แถวนี้เว้นที่ข้าง B ด้านละ `36px` รายการข้างเคียงทั้งสองจัดวางโดยอิงตำแหน่งเดิมของ B",
+      "คลาส `left(24)` ขยับ B ไปทางขวา ช่องที่เห็นหลัง A เพิ่มเป็น `60px` และช่องก่อน C ลดเหลือ `12px` ค่าช่องว่างที่คำนวณไว้ของแถวยังเท่าเดิม",
+      "เลื่อน B ไปทางซ้ายจากตำแหน่งเดิม ช่องแรกจะเป็น `28px` และช่องที่สองเป็น `44px`",
+      "ปล่อยระยะด้านนี้ให้เป็นอิสระ ถ้าระยะขวาเป็นอัตโนมัติด้วย B ที่วางแบบสัมพัทธ์จะกลับสู่ตำแหน่งปกติ หากมีค่าด้านขวา ค่านั้นยังทำให้ B ขยับได้"
+    ]
+  },
+  {
+    "id": "reserve-the-distance",
+    "en": [
+      "Should C move too?",
+      "If the gap should mark the start of a group, replace the offset with a margin. Try this on an unwrapped toolbar with ample room. B still starts `60px` after A, but C now moves with B. The full `36px` gap remains between B and C.",
+      "For a narrower toolbar the extra margin counts toward the space needed to fit the row and can cause wrapping. A relative offset leaves that space out of line layout and risks covering the next control. Check the whole toolbar with keyboard focus outlines visible."
+    ],
+    "tw": [
+      "C 也應該跟著移動嗎？",
+      "若間隔代表新群組的開頭，可用外距取代偏移量。在空間充足、尚未換行的工具列試試這條規則。B 仍從 A 之後 `60px` 處開始，C 現在也會跟著 B 移動。B 和 C 之間保留完整的 `36px`。",
+      "工具列變窄時，額外外距會計入整列需要的空間，可能讓項目換行。相對定位的偏移量不計入排版所需的空間，可能蓋住下一個控制項。請在鍵盤焦點輪廓線可見時檢查整條工具列。"
+    ],
+    "cn": [
+      "C 也应该跟着移动吗？",
+      "如果间隔表示新分组的开头，可以用外边距替代偏移量。在空间充足、还没换行的工具栏试试这条规则。B 仍从 A 之后 `60px` 处开始，C 现在也会跟着 B 移动。B 和 C 之间保留完整的 `36px`。",
+      "工具栏变窄时，额外外边距会计入整行需要的空间，可能让项目换行。相对定位的偏移量不计入布局所需的空间，可能盖住下一个控件。请在键盘焦点轮廓线可见时检查整个工具栏。"
+    ],
+    "ja": [
+      "C も一緒に動かすには",
+      "グループの区切りを空けたいなら、オフセットをマージンに置き換えます。十分に広く、まだ折り返していないツールバーで試します。B は A の後 `60px` の位置に始まり、C も B と一緒に動きます。B と C の間は `36px` のままです。",
+      "ツールバーを狭めると、追加のマージンは行に必要な幅に含まれるので折り返す場合があります。相対配置のずれは幅の計算に入らず、次の操作部に重なるおそれがあります。キーボードフォーカスの輪郭を表示して全体を調べます。"
+    ],
+    "ko": [
+      "C도 함께 움직여야 한다면",
+      "새 그룹의 시작을 구분하는 간격이라면 오프셋을 바깥 여백으로 바꿉니다. 여유가 있어 아직 줄바꿈되지 않은 도구 모음에서 시험합니다. B는 여전히 A 뒤 `60px` 지점에서 시작하지만 C도 이제 B와 함께 움직입니다. B와 C 사이는 `36px`을 모두 유지합니다.",
+      "도구 모음이 좁아지면 추가 여백이 행에 필요한 공간에 포함되어 줄바꿈이 생길 수 있습니다. 상대 위치의 오프셋은 줄 배치에 필요한 너비에 포함되지 않아 다음 컨트롤을 가릴 수 있습니다. 키보드 포커스 윤곽선이 보이는 상태에서 도구 모음 전체를 확인합니다."
+    ],
+    "th": [
+      "ถ้าต้องการให้ C เลื่อนไปด้วย",
+      "ถ้าช่องว่างใช้แบ่งกลุ่มใหม่ ให้แทนระยะเลื่อนด้วยระยะขอบนอก ลองในแถบเครื่องมือที่กว้างพอและยังไม่ขึ้นแถวใหม่ B ยังเริ่มห่างจาก A `60px` แต่ C จะเลื่อนไปพร้อม B ทำให้ช่องระหว่าง B กับ C ยังคง `36px` เต็ม",
+      "เมื่อแถบเครื่องมือแคบลง ระยะขอบนอกที่เพิ่มจะนับรวมในพื้นที่ที่แถวต้องใช้และอาจทำให้ขึ้นแถวใหม่ ระยะเลื่อนแบบสัมพัทธ์ไม่ถูกนำมาคิดตอนจัดแถว จึงอาจบังปุ่มถัดไป ตรวจทั้งแถบขณะมองเห็นเส้นโฟกัสจากแป้นพิมพ์"
+    ],
+    "css": ".toolbar {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 36px;\n}\n.toolbar > .group-start {\n  margin-inline-start: 24px;\n}",
+    "html": "<div class=\"toolbar\">\n  <button>A</button>\n  <button class=\"group-start\">B</button>\n  <button>C</button>\n</div>"
+  },
+  {
+    "id": "position-percentage",
+    "en": [
+      "What does a percentage move?",
+      "Give B `box-sizing: border-box` and `width: 40px`. Test two offsets separately from the same starting point. `left: 10%` uses the `200px` row and moves B by `20px`. Replace that declaration with `translate: 10%`. The percentage now uses B’s own border box, so the movement is just `4px`.",
+      "A box with `position: static` ignores the left offset altogether. Check that property before debugging a value that appears active but produces no movement."
+    ],
+    "tw": [
+      "百分比會移動多少？",
+      "替 B 設定 `box-sizing: border-box` 和 `width: 40px`，從同一位置分別測試兩種偏移。`left: 10%` 以寬 `200px` 的整列為基準，將 B 移動 `20px`。把這條宣告換成 `translate: 10%`，百分比就改以 B 自己的邊框盒為準，只會移動 `4px`。",
+      "設為 `position: static` 的盒子會完全忽略左側偏移量。若宣告看似生效卻沒有移動，請先檢查這項屬性。"
+    ],
+    "cn": [
+      "百分比会移动多少？",
+      "给 B 设置 `box-sizing: border-box` 和 `width: 40px`，从同一位置分别测试两种偏移。`left: 10%` 以宽 `200px` 的整行为基准，让 B 移动 `20px`。把这条声明换成 `translate: 10%`，百分比就改以 B 自己的边框盒为基准，只移动 `4px`。",
+      "设为 `position: static` 的盒子会完全忽略左侧偏移量。如果声明看似生效却没有移动，请先检查这个属性。"
+    ],
+    "ja": [
+      "パーセントでどれだけ動くか",
+      "B に `box-sizing: border-box` と `width: 40px` を指定し、同じ位置からの移動量を比べます。`left: 10%` の基準は幅 `200px` の行なので、B は `20px` 動きます。この宣言を `translate: 10%` に置き換えると、基準が B 自身のボーダーボックスに変わり、移動量は `4px` になります。",
+      "`position: static` のボックスは左のオフセットを無視します。指定が有効に見えても動かないときは、先にこのプロパティを確認します。"
+    ],
+    "ko": [
+      "백분율이면 얼마나 움직일까?",
+      "B에 `box-sizing: border-box`와 `width: 40px`을 지정하고 같은 위치에서 두 가지 이동 거리를 비교합니다. `left: 10%`는 너비 `200px`인 행을 기준으로 B를 `20px` 옮깁니다. 이 선언을 `translate: 10%`로 바꾸면 B 자체의 테두리 상자가 기준이 되어 `4px`만 움직입니다.",
+      "`position: static`인 상자는 왼쪽 오프셋을 무시합니다. 선언이 유효해 보여도 움직이지 않으면 이 속성부터 확인합니다."
+    ],
+    "th": [
+      "เปอร์เซ็นต์ทำให้ขยับเท่าไร",
+      "กำหนด `box-sizing: border-box` และ `width: 40px` ให้ B แล้วลองเลื่อนจากจุดเดิมทีละวิธี ค่า `left: 10%` อิงแถวที่กว้าง `200px` จึงเลื่อน B ไป `20px` เมื่อแทนการประกาศนี้ด้วย `translate: 10%` เปอร์เซ็นต์จะอิงกล่องที่รวมเส้นขอบของ B เอง จึงเลื่อนเพียง `4px`",
+      "กล่องที่ใช้ `position: static` จะเพิกเฉยต่อระยะด้านซ้าย ตรวจพร็อพเพอร์ตีนี้ก่อนหาสาเหตุเมื่อกฎดูเหมือนมีผลแต่กล่องไม่ขยับ"
+    ],
+    "source": "https://www.w3.org/TR/css-position-3/#relative-position"
+  }
+]

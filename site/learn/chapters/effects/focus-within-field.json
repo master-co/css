@@ -1,0 +1,210 @@
+[
+  {
+    "id": "match-the-right-box",
+    "keys": [
+      "input:focus",
+      "fieldset:focus-within",
+      "input:focus-visible",
+      "fieldset:has(input:focus-visible)"
+    ],
+    "en": [
+      "Decide which box needs focus feedback",
+      "The input that currently accepts typing matches this selector. A fieldset does not gain focus simply because one of its inputs did. There is no reason to add an extra Tab stop to the group.",
+      "The group matches while it or any of its descendants has focus. In the example, moving from R to G keeps the same outer ring. A click that focuses a text field can trigger it too.",
+      "Use this on the individual control to indicate which field will receive the next keystroke when the browser determines that focus needs a visible cue. A text input often matches after a pointer click as well as keyboard navigation.",
+      "Use this if you want the outer ring specifically when a descendant input matches `:focus-visible`. Focusing a button in the same group would make the fieldset match `:focus-within` while leaving this narrower selector unmatched."
+    ],
+    "tw": [
+      "決定哪個盒子要顯示焦點",
+      "目前可以接收輸入的欄位會符合這個選擇器。欄位取得焦點時，fieldset 本身不會因此取得焦點。群組不需要多加一個 Tab 停駐點。",
+      "只要群組本身或任一後代取得焦點，群組就符合條件。範例中，從 R 移到 G 時外圈維持不變。點擊使文字欄位取得焦點時，也會觸發。",
+      "把這個選擇器用在個別控制項上。瀏覽器判斷需要顯示焦點時，就能標出哪一欄會接收下一次按鍵。文字輸入欄通常在點擊後也會符合條件，鍵盤操作時亦然。",
+      "如果只想在後代輸入欄符合 `:focus-visible` 時顯示外圈，就用這個選擇器。同一組的按鈕取得焦點時會讓群組符合 `:focus-within`，卻不會符合這個較窄的條件。"
+    ],
+    "cn": [
+      "决定哪个盒子需要焦点提示",
+      "当前接收输入的字段会匹配这个选择器。字段获得焦点时，fieldset 本身不会因此获得焦点。无需给整个组多加一个 Tab 停留点。",
+      "只要组本身或任意后代获得焦点，组就符合条件。示例中，从 R 移到 G 时外圈保持不变。点击使文本框获得焦点时，也会触发。",
+      "把这个选择器用在单个控件上。浏览器判断需要显示焦点时，就能标出哪个字段会接收下一次按键。文本输入框通常在点击后也会符合条件，键盘操作时同样如此。",
+      "如果只想在后代输入框匹配 `:focus-visible` 时显示外圈，就用这个选择器。同一组内的按钮获得焦点时会让组匹配 `:focus-within`，却不会满足这个更窄的条件。"
+    ],
+    "ja": [
+      "どのボックスにフォーカスを示すか決める",
+      "現在入力を受け付ける欄が一致します。欄がフォーカスを得ても fieldset 自体にフォーカスが移るわけではありません。グループに Tab キーの停止位置を追加する必要はありません。",
+      "グループ自身か、その子孫にフォーカスがある間は一致します。例では R から G に移っても外側の輪郭が残ります。クリックでテキスト欄にフォーカスを移した場合も対象です。",
+      "個々のコントロールに指定し、ブラウザーがフォーカス表示を必要と判断したときに次のキー入力を受け付ける欄を示します。テキスト入力欄はキーボード操作だけでなくクリック後にも一致することがあります。",
+      "子孫の入力欄が `:focus-visible` に一致するときだけ外側を囲みたい場合に使います。同じグループのボタンにフォーカスが移ると `:focus-within` には一致しますが、この限定した条件には一致しません。"
+    ],
+    "ko": [
+      "어느 상자에 포커스를 표시할지 정하기",
+      "현재 입력을 받는 필드가 이 선택자와 일치합니다. 안에 있는 입력란이 포커스를 받아도 fieldset 자체에 포커스가 생기지는 않습니다. 그룹에 별도 Tab 정지 지점을 추가할 필요가 없습니다.",
+      "그룹 자체나 자손 중 하나에 포커스가 있으면 일치합니다. 예제의 R에서 G로 이동해도 그룹의 외곽선은 유지됩니다. 텍스트 입력란을 클릭해 포커스를 줘도 일치할 수 있습니다.",
+      "개별 컨트롤에 써서 브라우저가 포커스 표시가 필요하다고 판단할 때 다음 키 입력을 받을 필드를 표시합니다. 텍스트 입력란은 키보드 탐색뿐 아니라 클릭 후에도 일치하는 경우가 많습니다.",
+      "자손 입력란이 `:focus-visible`과 일치할 때만 그룹에 외곽선을 두려면 이 선택자를 쓰세요. 같은 그룹의 버튼에 포커스가 가면 그룹은 `:focus-within`과 일치하지만 이 좁은 조건은 충족하지 않습니다."
+    ],
+    "th": [
+      "เลือกกล่องที่ควรแสดงโฟกัส",
+      "ช่องที่รับการพิมพ์อยู่จะตรงกับซีเล็กเตอร์นี้ เมื่อช่องภายในมีโฟกัส ตัว fieldset เองไม่ได้รับโฟกัสไปด้วย จึงไม่ต้องเพิ่มจุดหยุด Tab ให้กลุ่ม",
+      "กลุ่มตรงเงื่อนไขเมื่อกลุ่มเองหรือองค์ประกอบที่อยู่ภายในมีโฟกัส ในตัวอย่าง เมื่อย้ายจาก R ไป G วงด้านนอกยังคงเดิม การคลิกที่ทำให้ช่องข้อความได้รับโฟกัสก็กระตุ้นเงื่อนไขนี้ได้",
+      "ใช้กับตัวควบคุมแต่ละตัวเพื่อแสดงว่าช่องใดจะรับการกดปุ่มครั้งถัดไปเมื่อเบราว์เซอร์เห็นว่าควรแสดงโฟกัส ช่องข้อความมักตรงเงื่อนไขทั้งเมื่อใช้คีย์บอร์ดและหลังคลิก",
+      "ใช้เมื่อต้องการวงด้านนอกเฉพาะตอนที่ช่องกรอกภายในตรงกับ `:focus-visible` หากปุ่มในกลุ่มเดียวกันได้รับโฟกัส กลุ่มจะตรงกับ `:focus-within` แต่ไม่ตรงกับเงื่อนไขที่เจาะจงกว่านี้"
+    ],
+    "source": "https://www.w3.org/TR/selectors-4/#the-focus-visible-pseudo"
+  },
+  {
+    "id": "label-a-color-editor",
+    "en": [
+      "Build a three-channel color editor",
+      "Use a `fieldset` for the three inputs that describe one color and a short `legend` to name the group. Give each channel its own visible label. Clicking the label also focuses its input. This keeps the control easy to reach when the input itself is narrow.",
+      "A legend can be announced with each field, once for the group or differently across assistive technologies. The full channel names still make sense when heard individually. The range in the legend is a visible hint. The `min` and `max` attributes also give the numeric inputs validation constraints.",
+      "Let the labels wrap as units. The row can become a column at narrow widths without splitting a label from its field. Keep the inputs in reading order in the HTML, then Tab through them after resizing."
+    ],
+    "tw": [
+      "製作三個色彩通道的編輯器",
+      "用 `fieldset` 把描述同一個顏色的三個輸入欄放在一起，並用簡短的 `legend` 命名群組。每個通道都要有自己的可見標籤。點擊標籤也會讓輸入欄取得焦點，欄位很窄時仍容易操作。",
+      "不同輔助科技有時會在每個欄位朗讀群組標題，有時只讀一次，行為也可能不同。使用完整的通道名稱，單獨聽到時也能理解。標題裡的範圍是可見提示，`min` 和 `max` 屬性也會為數字輸入欄設定驗證條件。",
+      "換行時讓每個標籤連同輸入欄一起移動。窄螢幕可以從橫排變成直排，標籤和欄位仍然成對。HTML 裡的輸入欄依閱讀順序排列，調整寬度後再用 Tab 逐一走過。"
+    ],
+    "cn": [
+      "制作三个颜色通道的编辑器",
+      "用 `fieldset` 把描述同一种颜色的三个输入框放在一起，并用简短的 `legend` 为组命名。每个通道都要有自己的可见标签。点击标签也会让输入框获得焦点，即使输入框很窄也方便操作。",
+      "不同辅助技术有时会在每个字段朗读组标题，有时只读一次，行为也可能不同。使用完整的通道名称，单独听到时也能理解。标题里的范围是可见提示，`min` 和 `max` 属性也会给数字输入框设置验证条件。",
+      "换行时让每个标签和输入框一起移动。窄屏幕可以从横排变为竖排，标签和字段仍然成对。HTML 里的输入框按阅读顺序排列，调整宽度后再用 Tab 逐一走过。"
+    ],
+    "ja": [
+      "3 チャンネルのカラーエディターを作る",
+      "1 色を表す 3 つの入力欄を `fieldset` にまとめ、短い `legend` でグループに名前を付けます。チャンネルごとに見えるラベルも付けます。ラベルをクリックしても入力欄にフォーカスが移るため、狭い欄でも操作しやすくなります。",
+      "支援技術によってはグループ名を各欄で読んだり、まとめて一度だけ読んだりと動作が異なります。チャンネル名を省略せずに書くと、単独で聞いても分かります。見出しの範囲は目で確認できるヒントです。`min` と `max` 属性は数値欄の検証条件にもなります。",
+      "ラベルと入力欄をひとまとまりで折り返します。幅が狭ければ横並びから縦並びになっても、組み合わせは崩れません。HTML では読む順番に入力欄を並べ、幅を変えた後に Tab キーで移動して確認します。"
+    ],
+    "ko": [
+      "세 채널 색상 편집기 만들기",
+      "색상 하나를 나타내는 입력란 세 개를 `fieldset`으로 묶고 짧은 `legend`로 그룹에 이름을 붙입니다. 채널마다 보이는 레이블을 둡니다. 레이블을 클릭해도 입력란에 포커스가 가므로 좁은 필드도 조작하기 쉽습니다.",
+      "보조 기술에 따라 그룹 이름을 필드마다 읽거나 그룹에 한 번만 읽는 등 동작이 다를 수 있습니다. 채널 이름을 줄이지 않으면 따로 들어도 이해하기 쉽습니다. 제목에 적은 범위는 눈으로 확인할 수 있는 힌트입니다. `min`과 `max` 속성은 숫자 입력란의 유효성 검사 조건도 설정합니다.",
+      "레이블과 입력란은 한 단위로 줄바꿈하세요. 좁은 화면에서 가로에서 세로 배치로 바뀌어도 각 필드와 레이블이 붙어 있습니다. HTML에는 읽는 순서대로 입력란을 배치하고 크기를 바꾼 후 Tab 키로 이동해 보세요."
+    ],
+    "th": [
+      "สร้างตัวแก้สีแบบสามช่อง",
+      "ใช้ `fieldset` จัดกลุ่มช่องกรอกสามช่องที่กำหนดสีเดียวกัน และใช้ `legend` สั้น ๆ ตั้งชื่อกลุ่ม ให้แต่ละช่องสีมีป้ายกำกับที่มองเห็นได้ การคลิกป้ายจะย้ายโฟกัสไปช่องกรอกด้วย จึงเข้าถึงได้ง่ายแม้ช่องแคบ",
+      "เทคโนโลยีสิ่งอำนวยความสะดวกอาจอ่านชื่อกลุ่มพร้อมแต่ละช่อง อ่านครั้งเดียว หรือทำงานต่างกัน ชื่อสีเต็มยังสื่อความหมายเมื่อได้ยินแยกกัน ช่วงค่าในชื่อกลุ่มเป็นคำใบ้ที่มองเห็นได้ ส่วนแอตทริบิวต์ `min` และ `max` กำหนดเงื่อนไขตรวจสอบค่าตัวเลขด้วย",
+      "ให้ป้ายกับช่องกรอกขึ้นบรรทัดใหม่ด้วยกัน เมื่อพื้นที่แคบอาจเปลี่ยนจากแถวเป็นคอลัมน์โดยไม่แยกป้ายออกจากช่อง เรียงช่องตามลำดับการอ่านใน HTML แล้วใช้ Tab ไล่ตรวจหลังปรับขนาด"
+    ],
+    "css": ".channels {\n  min-inline-size: 0;\n  margin: .75rem;\n  padding: .75rem;\n}\n\n.channels > div {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 1rem;\n}\n\n.channels label {\n  display: grid;\n  gap: .25rem;\n}\n\n.channels input {\n  inline-size: 6em;\n  font: inherit;\n}\n\n.channels:focus-within {\n  outline: 3px solid #126897;\n  outline-offset: 3px;\n}",
+    "html": "<fieldset class=\"channels\" lang=\"en\">\n  <legend>RGB (0–255)</legend>\n  <div>\n    <label>Red\n      <input name=\"r\" type=\"number\" min=\"0\" max=\"255\" value=\"12\">\n    </label>\n    <label>Green\n      <input name=\"g\" type=\"number\" min=\"0\" max=\"255\" value=\"24\">\n    </label>\n    <label>Blue\n      <input name=\"b\" type=\"number\" min=\"0\" max=\"255\" value=\"36\">\n    </label>\n  </div>\n</fieldset>",
+    "source": "https://www.w3.org/WAI/tutorials/forms/grouping/"
+  },
+  {
+    "id": "apply-the-group-rule",
+    "en": [
+      "Attach the Master CSS classes to the group",
+      "The comparison changes only the width with `outline(3):focus-within`. Its shared stylesheet already supplies a solid style, a color and an offset. Copying just the width to an unstyled fieldset may leave the outline invisible. The initial outline style is `none`.",
+      "Remove the `.channels:focus-within` rule from the color editor. Add `outline(3):focus-within` and `outline-solid:focus-within` to its fieldset for a solid line. Use `(outline-color:#126897):focus-within` and `outline-offset(3):focus-within` on that same fieldset for the color and gap. They use the same condition, so the entire ring disappears on exit. Keep the input focus style independent. If you retain native CSS rules for the same properties, inspect which declarations win in the cascade."
+    ],
+    "tw": [
+      "把 Master CSS 類別加在群組上",
+      "對照範例只用 `outline(3):focus-within` 改變寬度。共用樣式表已經指定實線、顏色和偏移量。若只把寬度複製到還沒設定樣式的 fieldset，外框可能仍看不見。外框樣式的初始值是 `none`。",
+      "移除色彩編輯器的 `.channels:focus-within` 規則。在 fieldset 加上 `outline(3):focus-within` 與 `outline-solid:focus-within` 畫出實線，再加上 `(outline-color:#126897):focus-within` 與 `outline-offset(3):focus-within` 設定顏色和間距。它們共用同一個條件，所以離開時整圈就會消失。輸入欄的焦點樣式要獨立保留。如果相同屬性還有原生 CSS 規則，請在階層串接中檢查哪些宣告生效。"
+    ],
+    "cn": [
+      "把 Master CSS 类加在组上",
+      "对照示例只用 `outline(3):focus-within` 改变宽度。共用样式表已经指定实线、颜色和偏移量。如果只把宽度复制到还没有设置样式的 fieldset，轮廓可能仍看不见。轮廓样式的初始值是 `none`。",
+      "移除颜色编辑器的 `.channels:focus-within` 规则。在 fieldset 上加上 `outline(3):focus-within` 和 `outline-solid:focus-within` 绘制实线，再加上 `(outline-color:#126897):focus-within` 和 `outline-offset(3):focus-within` 设置颜色和间距。它们使用相同的条件，所以离开时整圈都会消失。输入框的焦点样式要单独保留。如果相同属性还有原生 CSS 规则，请在层叠中检查哪些声明生效。"
+    ],
+    "ja": [
+      "Master CSS のクラスをグループに付ける",
+      "比較例では `outline(3):focus-within` で太さだけを変えます。実線、色、オフセットは共通のスタイルシートにあります。まだ装飾のない fieldset に太さだけをコピーしても、輪郭線のスタイルの初期値は `none` なので表示されないことがあります。",
+      "カラーエディターの `.channels:focus-within` ルールを外します。fieldset に `outline(3):focus-within` と `outline-solid:focus-within` を付けて実線を描きます。さらに `(outline-color:#126897):focus-within` と `outline-offset(3):focus-within` を付けて色と間隔を指定します。同じ条件を使うため、グループから出ると輪郭全体が消えます。入力欄のフォーカス表示は別に残します。同じプロパティにネイティブ CSS のルールも残す場合はカスケードで有効になる宣言を確認します。"
+    ],
+    "ko": [
+      "그룹에 Master CSS 클래스 적용하기",
+      "비교 예제에서는 `outline(3):focus-within`으로 두께만 바꿉니다. 실선 스타일, 색상, 간격은 공통 스타일시트에 이미 있습니다. 꾸미지 않은 fieldset에 두께만 복사하면 외곽선이 보이지 않을 수 있습니다. 외곽선 스타일의 초깃값은 `none`입니다.",
+      "색상 편집기에서 `.channels:focus-within` 규칙을 제거합니다. fieldset에 `outline(3):focus-within`과 `outline-solid:focus-within`을 추가해 실선을 그립니다. 같은 fieldset에 `(outline-color:#126897):focus-within`과 `outline-offset(3):focus-within`도 추가해 색상과 간격을 정하세요. 조건이 같아서 그룹을 벗어나면 외곽선 전체가 사라집니다. 입력란의 포커스 표시는 독립적으로 유지하세요. 같은 속성에 네이티브 CSS 규칙도 남긴다면 캐스케이드에서 어떤 선언이 적용되는지 확인하세요."
+    ],
+    "th": [
+      "ใส่คลาส Master CSS บนกลุ่ม",
+      "ตัวอย่างเปรียบเทียบเปลี่ยนเฉพาะความกว้างด้วย `outline(3):focus-within` สไตล์ชีตร่วมกำหนดรูปแบบเส้นทึบ สี และระยะห่างไว้แล้ว หากคัดลอกเฉพาะความกว้างไปยัง fieldset ที่ยังไม่มีสไตล์ อาจไม่เห็นเส้นรอบนอกเพราะค่าเริ่มต้นของรูปแบบเส้นคือ `none`",
+      "นำกฎ `.channels:focus-within` ออกจากตัวแก้สี ใส่ `outline(3):focus-within` กับ `outline-solid:focus-within` บน fieldset เพื่อวาดเส้นทึบ จากนั้นเพิ่ม `(outline-color:#126897):focus-within` กับ `outline-offset(3):focus-within` บน fieldset เดียวกันเพื่อกำหนดสีและระยะห่าง ทั้งหมดใช้เงื่อนไขเดียวกัน เมื่อออกจากกลุ่มวงจึงหายไปทั้งวง คงการแสดงโฟกัสของช่องกรอกแยกไว้ หากยังมีกฎ CSS ปกติที่กำหนดพร็อพเพอร์ตีเดียวกัน ให้ตรวจว่าการประกาศใดชนะในคาสเคด"
+    ],
+    "classes": "outline(3):focus-within outline-solid:focus-within (outline-color:#126897):focus-within outline-offset(3):focus-within"
+  },
+  {
+    "id": "fit-the-outline",
+    "en": [
+      "Leave room for both indicators",
+      "An outline paints outside the border without making the layout wider. With a 3px offset and a 3px stroke the outside edge sits 6px away. The 8px margin in the comparison leaves room for the ring on each side. Try shrinking the margin inside a clipped panel to see where it disappears.",
+      "Inspect the inner ring while typing, especially if your form reset changes outlines. A group containing several inputs can look focused with no indication of which value will change. Keep the browser’s focus styling or add a clear replacement on the control.",
+      "Check the ring against the background outside the fieldset in both themes. In forced colors mode, a shadow used for focus can disappear. Keep an outline that the browser can map to system colors."
+    ],
+    "tw": [
+      "替兩種焦點指示留空間",
+      "外框會畫在邊框之外，不會增加排版寬度。偏移 3px 加上線寬 3px，最外緣距離邊框 6px。對照範例的 8px 外距在各邊都留了足夠空間。試著在會裁切的面板裡縮小外距，觀察外框從哪裡開始消失。",
+      "輸入文字時檢查內圈，尤其是表單的重設樣式有改動外框時。多個欄位的群組即使看起來有焦點，也可能分不清下一個會變動的值。保留瀏覽器的焦點樣式，或在控制項上提供清楚的替代樣式。",
+      "在明暗兩種主題下，對照 fieldset 外側的背景檢查外圈。強制色彩模式可能會移除用來標示焦點的陰影。保留瀏覽器可以對應到系統顏色的外框。"
+    ],
+    "cn": [
+      "给两种焦点指示留出空间",
+      "轮廓会画在边框之外，不会增加布局宽度。偏移 3px 加上线宽 3px，最外缘距离边框 6px。对照示例的 8px 外边距在各边都留了足够空间。试着在会裁剪的面板里缩小外边距，观察轮廓从哪里开始消失。",
+      "输入文字时检查内圈，尤其是表单的重置样式改动了轮廓时。含有多个字段的组即使看起来有焦点，也可能分不清下一个会变动的值。保留浏览器的焦点样式，或在控件上提供清晰的替代样式。",
+      "在明暗两种主题下，对照 fieldset 外侧的背景检查外圈。强制颜色模式可能会移除用来标记焦点的阴影。保留浏览器可以映射到系统颜色的轮廓。"
+    ],
+    "ja": [
+      "2 つの表示のために余白を取る",
+      "輪郭線は境界線の外に描かれ、レイアウトの幅は増えません。オフセットが 3px、太さが 3px なら外端まで 6px です。比較例の各辺のマージン 8px には輪郭線が収まります。はみ出しを切り取るパネルの中でマージンを減らし、どこで欠け始めるか試します。",
+      "入力中の内側の輪郭も確認します。フォームのリセットで輪郭を変えているときは特に注意します。グループにフォーカスがあると分かっても、複数の値のうちどれを変更するのか見えないことがあります。ブラウザーのフォーカス表示を残すか、各欄に明確な代替表示を付けます。",
+      "明暗両方のテーマで fieldset の外側の背景に対して輪郭を確認します。強制カラーモードではフォーカスを示す影が消えることがあります。ブラウザーがシステムカラーに対応付けられる輪郭線を残します。"
+    ],
+    "ko": [
+      "두 표시가 들어갈 공간 확보하기",
+      "외곽선은 테두리 밖에 그려지고 레이아웃 너비는 늘지 않습니다. 간격이 3px이고 선 두께도 3px이면 바깥 가장자리까지 거리는 6px입니다. 비교 예제에서는 각 변의 마진 8px에 외곽선이 들어갑니다. 넘치는 부분을 자르는 패널 안에서 마진을 줄이며 어디서 잘리는지 보세요.",
+      "입력할 때 안쪽 표시도 확인하세요. 특히 폼 초기화 스타일이 외곽선을 바꿀 때 주의합니다. 그룹에 포커스가 있어 보여도 여러 입력란 중 어떤 값이 바뀔지는 모를 수 있습니다. 브라우저의 포커스 스타일을 유지하거나 각 컨트롤에 분명한 대체 표시를 적용하세요.",
+      "밝고 어두운 두 테마에서 fieldset 바깥쪽 배경과 외곽선을 비교하세요. 강제 색상 모드에서는 포커스용 그림자가 사라질 수 있습니다. 브라우저가 시스템 색상에 맞출 수 있는 외곽선을 유지하세요."
+    ],
+    "th": [
+      "เผื่อพื้นที่ให้ตัวบอกโฟกัสทั้งสองวง",
+      "เส้นรอบนอกวาดเลยเส้นขอบโดยไม่เพิ่มความกว้างการจัดวาง เมื่อเว้น 3px และเส้นหนา 3px ขอบนอกสุดจะอยู่ห่าง 6px ระยะขอบนอก 8px ในตัวอย่างเปรียบเทียบมีที่พอทุกด้าน ลองลดระยะขอบนอกเมื่อวางกลุ่มไว้ในแผงที่ตัดส่วนเกินเพื่อดูว่าเส้นเริ่มหายตรงไหน",
+      "ตรวจวงด้านในระหว่างพิมพ์ โดยเฉพาะถ้าสไตล์รีเซ็ตฟอร์มเปลี่ยนเส้นรอบนอก กลุ่มที่มีหลายช่องอาจดูมีโฟกัสแต่บอกไม่ได้ว่าค่าใดกำลังจะเปลี่ยน คงสไตล์โฟกัสของเบราว์เซอร์ไว้หรือให้ตัวควบคุมมีตัวบอกทดแทนที่ชัดเจน",
+      "ตรวจวงเทียบกับพื้นหลังนอก fieldset ทั้งในธีมสว่างและมืด เมื่อบังคับสี เงาที่ใช้บอกโฟกัสอาจหายไป ควรคงเส้นรอบนอกที่เบราว์เซอร์ปรับเป็นสีระบบได้"
+    ],
+    "source": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html"
+  },
+  {
+    "id": "test-the-boundary",
+    "en": [
+      "Verify exactly when the ring turns off",
+      "Click the label R, press Tab, then Shift+Tab. Confirm that the text caret or input outline moves to G and back to R. The fieldset should keep one continuous outline. Move to a control outside the fieldset. Only then should the group lose its outline.",
+      "If the group stays lit, inspect `document.activeElement` in the document containing the form. A help link or reset button nested inside the fieldset can still have focus. Decide whether that control belongs to the group before narrowing the selector.",
+      "A focus highlight describes the current location. Show validation failures with their own message and keep that message available when the user moves on to another field."
+    ],
+    "tw": [
+      "確認外圈何時消失",
+      "點擊 R 標籤，按 Tab，再按 Shift+Tab。確認文字游標或輸入欄外框移到 G，又回到 R。fieldset 外圈應該一直都在。移到 fieldset 之外的控制項時，群組的外圈才會消失。",
+      "若群組仍然亮著，在表單所屬的文件檢查 `document.activeElement`。fieldset 裡的說明連結或重設按鈕可能仍有焦點。先決定這個控制項是否屬於群組，再考慮縮小選擇器的範圍。",
+      "焦點標示描述的是目前所在位置。驗證失敗時請另外提供訊息，使用者移到其他欄位後也要能讀到這則訊息。"
+    ],
+    "cn": [
+      "确认外圈何时消失",
+      "点击 R 标签，按 Tab，再按 Shift+Tab。确认文本光标或输入框轮廓移到 G，又回到 R。fieldset 外圈应该一直都在。移到 fieldset 之外的控件时，组的外圈才会消失。",
+      "如果组仍然高亮，在表单所在的文档中检查 `document.activeElement`。fieldset 内的帮助链接或重置按钮可能仍有焦点。先决定这个控件是否属于组，再考虑缩小选择器的范围。",
+      "焦点指示描述的是当前位置。验证失败时请单独提供消息，用户移到其他字段后也要能读到这条消息。"
+    ],
+    "ja": [
+      "外側の輪郭が消える時点を確認する",
+      "R のラベルをクリックし、Tab、Shift+Tab の順に押します。キャレットか入力欄の輪郭が G に移り、R に戻ることを確認します。fieldset の輪郭はその間ずっと残ります。fieldset の外のコントロールへ移った時点でグループの輪郭が消えます。",
+      "グループの表示が残っていたらフォームのある文書の `document.activeElement` を確認します。fieldset 内のヘルプリンクやリセットボタンにフォーカスが残っていることがあります。セレクターを絞り込む前に、そのコントロールをグループに含めるべきか考えます。",
+      "フォーカス表示が示すのは現在の位置です。検証エラーには別のメッセージを付け、別の欄に移っても読めるようにします。"
+    ],
+    "ko": [
+      "외곽선이 사라지는 시점 확인하기",
+      "R 레이블을 클릭하고 Tab, Shift+Tab 순서로 누르세요. 입력 커서나 입력란 외곽선이 G로 갔다가 R로 돌아오는지 확인하세요. 그동안 fieldset의 외곽선은 계속 유지되어야 합니다. fieldset 밖의 컨트롤로 이동해야 그룹 외곽선이 사라집니다.",
+      "그룹이 계속 강조되면 폼이 있는 문서에서 `document.activeElement`를 확인하세요. fieldset 안의 도움말 링크나 초기화 버튼에 포커스가 남아 있을 수 있습니다. 선택자 범위를 좁히기 전에 이 컨트롤이 그룹에 속해야 하는지 결정하세요.",
+      "포커스 표시는 현재 위치를 나타냅니다. 유효성 검사 오류는 별도 메시지로 보여 주고 사용자가 다른 필드로 옮겨도 읽을 수 있게 하세요."
+    ],
+    "th": [
+      "ตรวจว่าวงนอกหายเมื่อใด",
+      "คลิกป้าย R กด Tab แล้วกด Shift+Tab ตรวจว่าเคอร์เซอร์ข้อความหรือกรอบช่องกรอกย้ายไป G แล้วกลับมา R ระหว่างนี้วงรอบ fieldset ควรอยู่ตลอด จนเมื่อย้ายไปยังตัวควบคุมนอก fieldset วงกลุ่มจึงหายไป",
+      "หากกลุ่มยังถูกเน้น ให้ตรวจ `document.activeElement` ในเอกสารที่มีฟอร์ม ลิงก์ช่วยเหลือหรือปุ่มรีเซ็ตภายใน fieldset อาจยังมีโฟกัส พิจารณาก่อนว่าตัวควบคุมนี้ควรอยู่ในกลุ่มหรือไม่แล้วจึงค่อยจำกัดซีเล็กเตอร์ให้แคบลง",
+      "การเน้นโฟกัสบอกตำแหน่งปัจจุบัน เมื่อข้อมูลไม่ผ่านการตรวจสอบ ให้แสดงข้อความแยกและคงไว้ให้อ่านได้แม้ย้ายไปช่องอื่นแล้ว"
+    ],
+    "source": "https://developer.mozilla.org/en-US/docs/Web/API/Document/activeElement"
+  }
+]

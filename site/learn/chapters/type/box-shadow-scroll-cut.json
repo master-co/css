@@ -1,0 +1,106 @@
+[
+  {
+    "id": "paint-overflow",
+    "en": [
+      "Measure the strip without the shadow",
+      "Three 80px cards and two 20px gaps make a 280px strip. Turning off the shadow does not change that length. The browser treats the blur as paint outside each card, so it creates no extra scrolling distance at either end. The gaps protect only the shadows between neighbors.",
+      "Add 12px of padding all around the strip. Its outer width becomes 304px, with the first and last cards set back from the ends. The inner strip also grows from 60px to 84px tall. The 196px viewing window keeps its width."
+    ],
+    "tw": [
+      "量不含陰影的長條",
+      "三張 80px 寬的卡片與兩個 20px 的間隙組成 280px 寬的長條。關閉陰影不會改變這個長度。瀏覽器把模糊效果視為卡片外的繪製內容，兩端都不會增加可捲動距離。間隙只保護相鄰卡片之間的陰影。",
+      "在長條四周加上 12px 的內距後，外寬變成 304px，首尾兩張卡片都與端點拉開距離。內層長條也從 60px 增高到 84px。可視範圍的寬度仍為 196px。"
+    ],
+    "cn": [
+      "量不含阴影的长条",
+      "三张 80px 宽的卡片与两个 20px 的间隙组成 280px 宽的长条。关闭阴影不会改变这个长度。浏览器把模糊效果视为卡片外的绘制内容，两端都不会增加可滚动距离。间隙只保护相邻卡片之间的阴影。",
+      "在长条四周加上 12px 的内边距后，外宽变成 304px，首尾两张卡片都与端点拉开距离。内层长条也从 60px 增高到 84px。可视范围的宽度仍为 196px。"
+    ],
+    "ja": [
+      "影を含めずに列を測る",
+      "幅 80px のカード三枚と 20px の間隔二つで列の幅は 280px です。影を無効にしてもこの長さは変わりません。ぼかしはカードの外側に描かれる効果で、両端のスクロール距離は増えません。間隔で守れるのは隣り合うカードの間の影だけです。",
+      "列の全周に 12px のパディングを加えると外幅が 304px になり、最初と最後のカードが端から離れます。内側の列の高さも 60px から 84px になります。表示範囲の幅は 196px のままです。"
+    ],
+    "ko": [
+      "그림자를 뺀 띠 길이 재기",
+      "너비 80px 카드 세 장과 20px 간격 두 곳을 더하면 띠 너비는 280px입니다. 그림자를 꺼도 이 길이는 달라지지 않습니다. 브라우저는 흐림 효과를 카드 밖에 그려지는 효과로 처리하므로 양 끝에서 스크롤 거리가 늘어나지 않습니다. 간격은 이웃 카드 사이의 그림자만 보호합니다.",
+      "띠 사방에 패딩 12px을 더하면 바깥 너비가 304px이 되고 처음과 마지막 카드가 양 끝에서 떨어집니다. 안쪽 띠 높이도 60px에서 84px로 늘어납니다. 보이는 영역의 너비는 196px로 유지됩니다."
+    ],
+    "th": [
+      "วัดแถบโดยไม่รวมเงา",
+      "การ์ดกว้าง 80px สามใบบวกช่องห่าง 20px สองช่องได้แถบกว้าง 280px ปิดเงาแล้วความยาวนี้ไม่เปลี่ยน เบราว์เซอร์นับการเบลอเป็นเอฟเฟกต์ที่วาดนอกการ์ด จึงไม่เพิ่มระยะเลื่อนทั้งสองปลาย ช่องห่างป้องกันได้เฉพาะเงาระหว่างการ์ดที่อยู่ติดกัน",
+      "เพิ่มแพดดิง 12px รอบแถบแล้วความกว้างนอกเป็น 304px การ์ดใบแรกและใบสุดท้ายห่างจากปลายทั้งสอง แถบด้านในสูงขึ้นจาก 60px เป็น 84px พื้นที่มองเห็นยังกว้าง 196px"
+    ],
+    "source": "https://www.w3.org/TR/css-overflow-3/#ink"
+  },
+  {
+    "id": "separate-layers",
+    "en": [
+      "Give scrolling and spacing separate boxes",
+      "Let the outer box handle scrolling. Give the inner row `width: max-content` so it wraps all three cards in one long strip, then put `p(12)` on that row. Padding on a single card would move its contents and leave its shadow outside its border.",
+      "The offset here pushes the shadow 3px down, so inspect the bottom edge closely. A heavier shadow on hover may need more room there. Here the buttons have 18px of space below them. To reproduce this in Master CSS, remove the `padding` declaration on `.strip` and use `p(12) pb(18)` on the strip. Blur fades gradually and has no sharp outer boundary to measure."
+    ],
+    "tw": [
+      "用兩個盒子分別處理捲動與間距",
+      "外盒負責捲動。內層那列設為 `width: max-content`，讓整條長度包住三張卡片，再將 `p(12)` 套在這一列。若把內距加在單張卡片上，只會移動裡面的內容，陰影仍在邊框之外。",
+      "這裡的位移讓陰影向下移 3px，要特別查看下緣。游標移入後若陰影變深變大，下方可能需要更多空間。這個按鈕範例在下方留了 18px。要用 Master CSS 重現，請移除 `.strip` 的 `padding` 宣告，改在這一列使用 `p(12) pb(18)`。模糊效果逐漸淡出，沒有明確的外緣可量。"
+    ],
+    "cn": [
+      "用两个盒子分别处理滚动与间距",
+      "外盒负责滚动。内层那一行设为 `width: max-content`，让整条长度包住三张卡片，再将 `p(12)` 用在这一行。如果把内边距加在单张卡片上，只会移动里面的内容，阴影仍在边框之外。",
+      "这里的偏移让阴影向下移 3px，要特别查看下边缘。鼠标悬停后如果阴影变深变大，下方可能需要更多空间。这个按钮示例在下方预留了 18px。要用 Master CSS 重现，请移除 `.strip` 的 `padding` 声明，改在这一行使用 `p(12) pb(18)`。模糊效果逐渐淡出，没有明确的外缘可量。"
+    ],
+    "ja": [
+      "スクロールと余白を別のボックスに任せる",
+      "外側のボックスでスクロールします。内側の行に `width: max-content` を指定してカード三枚を一続きの列に収め、その行に `p(12)` を付けます。個々のカードにパディングを付けると中身が移動し、影は枠線の外に残ります。",
+      "この影は下に 3px ずれているので、下辺をよく確認します。ホバー時に大きな影を出すなら下側にもっと余裕が必要かもしれません。このボタンの例では下側に 18px 取っています。Master CSS では `.strip` の `padding` 宣言を外し、同じ行に `p(12) pb(18)` を指定します。ぼかしは徐々に消えるため、測れる明確な外縁はありません。"
+    ],
+    "ko": [
+      "스크롤과 여백을 다른 상자에 맡기기",
+      "바깥 상자가 스크롤을 담당합니다. 안쪽 행에 `width: max-content`를 지정해 카드 세 장을 긴 띠로 감싸고 그 행에 `p(12)`를 적용합니다. 카드 하나에 패딩을 더하면 카드 내용이 이동하고 그림자는 여전히 테두리 밖에 남습니다.",
+      "이 그림자는 아래로 3px 이동하므로 아래쪽 가장자리를 자세히 봅니다. 호버할 때 더 큰 그림자가 나타나면 아래쪽 공간이 더 필요할 수 있습니다. 이 버튼 예제는 아래에 18px을 둡니다. Master CSS로 재현하려면 `.strip`의 `padding` 선언을 빼고 그 행에 `p(12) pb(18)`을 지정합니다. 흐림 효과는 서서히 사라져 명확하게 측정할 외곽선이 없습니다."
+    ],
+    "th": [
+      "แยกกล่องเลื่อนกับกล่องเว้นระยะ",
+      "ให้กล่องนอกจัดการการเลื่อน กำหนด `width: max-content` ที่แถวในเพื่อให้ครอบการ์ดทั้งสามเป็นแถบยาว แล้วใส่ `p(12)` ที่แถวนั้น หากเพิ่มแพดดิงที่การ์ดแต่ละใบจะขยับเนื้อหาด้านในแต่เงายังอยู่นอกขอบ",
+      "ระยะเยื้องของตัวอย่างดันเงาลง 3px จึงควรดูขอบล่างใกล้ ๆ เงาที่ใหญ่ขึ้นเมื่อวางตัวชี้อาจต้องการพื้นที่ด้านล่างเพิ่ม ตัวอย่างปุ่มนี้เผื่อไว้ด้านล่าง 18px หากใช้ Master CSS ให้ลบการประกาศ `padding` ของ `.strip` แล้วใช้ `p(12) pb(18)` ที่แถวนั้น การเบลอค่อย ๆ จางจึงไม่มีขอบนอกคมชัดให้วัด"
+    ],
+    "css": ".window {\n  width: 196px;\n  overflow: auto;\n  background: #e6eff9;\n}\n\n.strip {\n  display: flex;\n  width: max-content;\n  gap: 20px;\n  padding: 12px 12px 18px;\n}\n\n.strip button {\n  width: 80px;\n  padding: 16px;\n  border: 0;\n  color: #173454;\n  background: white;\n  box-shadow: 0 3px 6px #17345477;\n}",
+    "html": "<div class=\"window\">\n  <div class=\"strip\">\n    <button type=\"button\" tabindex=\"0\">A</button>\n    <button type=\"button\" tabindex=\"0\">B</button>\n    <button type=\"button\" tabindex=\"0\">C</button>\n  </div>\n</div>",
+    "classes": "p(12) pb(18)"
+  },
+  {
+    "id": "axis-pair",
+    "en": [
+      "Avoid an accidental second scroll axis",
+      "With `overflow-x: auto`, a specified `overflow-y: visible` computes to `auto`. The top and bottom can still clip. Inspect these values together and look for a fixed height on the scroller or an ancestor. A taller row needs space to grow.",
+      "Scroll fully to each end and focus the first and last buttons with the keyboard. Check where the browser stops when it reveals a focused card. If the button is visible but the focus outline touches the edge, allow extra scrolling clearance with `scroll-padding` in addition to the physical padding."
+    ],
+    "tw": [
+      "避免意外多出第二個捲動軸",
+      "搭配 `overflow-x: auto` 時，指定的 `overflow-y: visible` 會計算為 `auto`。上下仍可能被裁切。一起檢查這兩個值，並尋找捲動容器或祖先上的固定高度。增高的那列需要空間才能展開。",
+      "分別捲到底，再用鍵盤將焦點移到第一個與最後一個按鈕。看看瀏覽器為了顯示取得焦點的卡片會停在哪裡。如果按鈕已可見，但焦點外框緊貼邊緣，可在實際內距之外搭配 `scroll-padding`，為捲動定位多留空間。"
+    ],
+    "cn": [
+      "避免意外多出第二个滚动轴",
+      "搭配 `overflow-x: auto` 时，指定的 `overflow-y: visible` 会计算为 `auto`。上下仍可能被裁剪。一起检查这两个值，并查找滚动容器或祖先上的固定高度。增高的那一行需要空间才能展开。",
+      "分别滚动到两端，再用键盘将焦点移到第一个和最后一个按钮。看看浏览器为了显示获得焦点的卡片会停在哪里。如果按钮已可见，但焦点轮廓紧贴边缘，可以在实际内边距之外搭配 `scroll-padding`，为滚动定位多留空间。"
+    ],
+    "ja": [
+      "意図しない二つ目のスクロール軸を防ぐ",
+      "`overflow-x: auto` と組み合わせると、`overflow-y: visible` の計算値は `auto` になります。上下は切れる可能性があります。両方の値を調べ、スクロールコンテナーや祖先に高さの固定がないか確認します。高くなった行には広がる場所が必要です。",
+      "両端までスクロールしてから、キーボードで最初と最後のボタンにフォーカスします。フォーカスしたカードを見せるときブラウザーがどこで止まるか確認します。ボタンが見えてもフォーカス枠が端に接するなら、実際のパディングに加えて `scroll-padding` でスクロール位置に余裕を持たせます。"
+    ],
+    "ko": [
+      "의도하지 않은 두 번째 스크롤 축 피하기",
+      "`overflow-x: auto`와 함께 지정한 `overflow-y: visible`은 `auto`로 계산됩니다. 위아래가 여전히 잘릴 수 있습니다. 두 값을 함께 확인하고 스크롤 컨테이너나 조상에 고정 높이가 있는지 살펴봅니다. 높아진 행에는 늘어날 공간이 필요합니다.",
+      "양 끝까지 스크롤하고 키보드로 첫 버튼과 마지막 버튼에 초점을 옮깁니다. 브라우저가 초점을 받은 카드를 보이게 할 때 어디에 멈추는지 확인합니다. 버튼은 보이지만 초점 윤곽선이 가장자리에 닿는다면 실제 패딩에 더해 `scroll-padding`으로 스크롤 위치에 여유를 줍니다."
+    ],
+    "th": [
+      "เลี่ยงแกนเลื่อนที่สองโดยไม่ตั้งใจ",
+      "เมื่อใช้ `overflow-x: auto` ค่าที่ระบุ `overflow-y: visible` จะคำนวณเป็น `auto` ด้านบนและล่างจึงยังถูกตัดได้ ตรวจสองค่านี้พร้อมกันและดูว่ากล่องเลื่อนหรือบรรพบุรุษกำหนดความสูงตายตัวไว้หรือไม่ แถวที่สูงขึ้นต้องมีพื้นที่ให้ขยาย",
+      "เลื่อนไปให้สุดแต่ละด้านแล้วใช้แป้นพิมพ์โฟกัสปุ่มแรกและปุ่มสุดท้าย ดูว่าเบราว์เซอร์หยุดตรงไหนเมื่อเลื่อนการ์ดที่รับโฟกัสเข้ามา ถ้าเห็นปุ่มแต่เส้นโฟกัสแตะขอบ ให้เพิ่มระยะเผื่อการเลื่อนด้วย `scroll-padding` ควบคู่กับแพดดิงจริง"
+    ],
+    "source": "https://www.w3.org/TR/css-overflow-3/#overflow-properties"
+  }
+]

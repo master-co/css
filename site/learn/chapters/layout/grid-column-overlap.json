@@ -1,0 +1,105 @@
+[
+  {
+    "id": "intersect-both-axes",
+    "en": [
+      "Check both axes before touching the stacking order",
+      "Select A and B in the grid inspector. Both rules request the first row. A uses the first column. B starts at the same column line and runs through both columns. Their row ranges and their column ranges intersect, so they share the first cell.",
+      "The grid has two `96px` columns with an `8px` gutter. B initially covers `200px`, including all of A. The later item paints over the earlier one here. Change B’s start to line two. Its left edge moves `104px`, its width drops to `96px` and the first cell becomes visible again."
+    ],
+    "tw": [
+      "調整堆疊順序前先檢查兩軸",
+      "在網格檢查器裡選取 A 和 B。兩者都要求第一列。A 使用第一欄，B 則從同一條欄格線開始，一路跨過兩欄。它們的列範圍和欄範圍都有交集，所以共用第一格。",
+      "網格有兩個寬 `96px` 的欄，中間間距為 `8px`。一開始 B 覆蓋 `200px`，包含整個 A。這裡後出現的項目會畫在前一個項目上方。把 B 的起點改到第二條格線。它的左緣會移動 `104px`，寬度縮到 `96px`，第一格就重新出現了。"
+    ],
+    "cn": [
+      "调整堆叠顺序前先检查两轴",
+      "在网格检查器中选中 A 和 B。两者都要求第一行。A 使用第一列，B 则从同一条列网格线开始，跨过两列。它们的行范围和列范围都有交集，因此共用第一格。",
+      "网格有两个宽 `96px` 的列，中间间距为 `8px`。一开始 B 覆盖 `200px`，包括整个 A。这里后出现的项会绘制在前一项上方。把 B 的起点改成第二条网格线。它的左边缘会移动 `104px`，宽度缩到 `96px`，第一格就重新出现了。"
+    ],
+    "ja": [
+      "重なり順を変える前に両軸を調べる",
+      "グリッドの検査ツールで A と B を選びます。どちらも 1 行目を指定しています。A は 1 列目を使い、B は同じ列の線から 2 列にまたがります。行と列の両方で範囲が重なるため最初のセルを共有しています。",
+      "グリッドには幅 `96px` の 2 列と `8px` の溝があります。最初の B は A 全体を含む `200px` に広がります。ここではソース順で後の B が A の上に描かれます。B の始端を線 2 に変えると、左端が `104px` 動き、幅が `96px` に縮み、最初のセルが再び見えます。"
+    ],
+    "ko": [
+      "쌓임 순서를 바꾸기 전에 두 축 확인하기",
+      "그리드 검사기에서 A와 B를 선택하세요. 두 규칙 모두 첫 행을 요청합니다. A는 첫 열을 쓰고 B는 같은 열 선에서 시작해 두 열에 걸칩니다. 행 범위와 열 범위가 모두 겹치므로 첫 칸을 공유합니다.",
+      "그리드에는 너비 `96px`인 두 열과 `8px` 간격이 있습니다. 처음에 B는 A 전체를 포함한 `200px`을 덮습니다. 여기서는 뒤의 항목이 앞의 항목 위에 그려집니다. B의 시작을 두 번째 선으로 바꾸면 왼쪽 가장자리가 `104px` 이동하고 너비가 `96px`로 줄어 첫 칸이 다시 보입니다."
+    ],
+    "th": [
+      "ตรวจทั้งสองแกนก่อนแก้ลำดับการวาด",
+      "เลือก A และ B ในเครื่องมือตรวจกริด ทั้งสองกฎขอแถวแรก A ใช้คอลัมน์แรก ส่วน B เริ่มที่เส้นคอลัมน์เดียวกันแล้วคร่อมทั้งสองคอลัมน์ ช่วงแถวกับช่วงคอลัมน์ตัดกันทั้งสองแกน จึงใช้เซลล์แรกร่วมกัน",
+      "กริดมีสองคอลัมน์กว้างคอลัมน์ละ `96px` และช่องคั่น `8px` ตอนแรก B ครอบ `200px` รวมพื้นที่ของ A ทั้งหมด ในกรณีนี้รายการหลังจะวาดทับรายการก่อน เปลี่ยนจุดเริ่มของ B เป็นเส้นสอง ขอบซ้ายจะเลื่อน `104px` ความกว้างลดเหลือ `96px` และเซลล์แรกจะกลับมาให้เห็น"
+    ],
+    "source": "https://www.w3.org/TR/css-grid-2/#z-order"
+  },
+  {
+    "id": "choose-placement",
+    "en": [
+      "Pick a rule that can adapt",
+      "When two controls must stay in the same row, assign separate column ranges. When a heading should keep its full width, move the other item to a new row instead. Automatic placement can do this for you if you release the other item’s explicit row and column assignments.",
+      "Inspect narrow layouts carefully. A breakpoint that changes only the parent to a single column leaves old child placements intact. Clear both coordinates on the children that should return to normal placement. Here the buttons share a row once `.actions` reaches `30rem`. Try narrowing only this wrapper. The buttons stack even with a wide viewport."
+    ],
+    "tw": [
+      "選擇能配合版面調整的規則",
+      "兩個控制項必須留在同一列時，分別指定不同的欄範圍。若標題需要保持全寬，則讓另一個項目移到新的一列。只要解除另一個項目明確指定的列與欄，自動配置就能代為處理。",
+      "仔細檢查窄版排版。若斷點只把父元素改成單欄，子元素原有的位置設定仍會保留。應該恢復自動配置的子元素要清除兩軸的座標。範例中 `.actions` 寬度達到 `30rem` 才讓兩個按鈕共用一列。試著只縮窄這個外層元素。即使檢視區很寬，按鈕仍會改為上下排列。"
+    ],
+    "cn": [
+      "选择能随布局调整的规则",
+      "两个控件必须留在同一行时，分别指定不同的列范围。如果标题需要保持全宽，就把另一项移到新的一行。只要解除另一项显式指定的行和列，自动放置就能代为处理。",
+      "仔细检查窄版布局。如果断点只把父元素改成单列，子元素原有的位置设置仍会保留。应该恢复自动放置的子元素要清除两轴的坐标。示例中 `.actions` 的宽度达到 `30rem` 才让两个按钮共用一行。试着只缩窄这个外层元素。即使视口很宽，按钮仍会改为上下排列。"
+    ],
+    "ja": [
+      "変化に対応できる配置を選ぶ",
+      "2 つのコントロールを同じ行に保つ場合は別々の列範囲を指定します。見出しの幅を保つには、もう一方を次の行に送ります。そちらの明示的な行と列の指定を外せば自動配置に任せられます。",
+      "幅が狭いときの配置も確認します。ブレークポイントで親だけを 1 列に変えても子の指定は残ります。自動配置に戻す子は両軸の指定をリセットしましょう。この例では `.actions` の幅が `30rem` に達すると 2 つのボタンが 1 行に並びます。このラッパーだけを狭くすると、ビューポートが広いままでもボタンが縦に並びます。"
+    ],
+    "ko": [
+      "레이아웃에 맞게 바뀌는 규칙 선택하기",
+      "두 컨트롤을 같은 행에 둬야 한다면 서로 다른 열 범위를 지정하세요. 제목의 전체 너비를 유지하려면 다른 항목을 새 행으로 내립니다. 해당 항목의 명시적 행과 열 지정을 모두 해제하면 자동 배치가 처리할 수 있습니다.",
+      "좁은 화면도 자세히 확인하세요. 중단점에서 부모만 한 열로 바꿔도 자식의 기존 위치 설정은 남습니다. 자동 배치로 돌아갈 자식의 두 좌표를 모두 해제하세요. 이 예제에서는 `.actions`의 너비가 `30rem`이 되면 두 버튼이 한 행에 놓입니다. 이 요소만 좁혀 보세요. 뷰포트가 넓어도 버튼이 위아래로 배치됩니다."
+    ],
+    "th": [
+      "เลือกกฎที่ปรับตามเลย์เอาต์ได้",
+      "หากตัวควบคุมสองตัวต้องอยู่แถวเดียวกัน ให้กำหนดช่วงคอลัมน์แยกกัน หากหัวข้อต้องกว้างเต็ม ให้ย้ายอีกรายการลงแถวใหม่ การวางอัตโนมัติทำให้ได้หากยกเลิกการระบุทั้งแถวและคอลัมน์ของอีกรายการ",
+      "ตรวจตอนจอแคบให้ดี หากเบรกพอยต์ปรับเฉพาะองค์ประกอบแม่ให้เหลือคอลัมน์เดียว ตำแหน่งเดิมของลูกจะยังอยู่ ให้ล้างพิกัดทั้งสองแกนของลูกที่ควรกลับไปวางอัตโนมัติ ในตัวอย่างนี้ปุ่มสองปุ่มจะอยู่แถวเดียวกันเมื่อ `.actions` กว้างถึง `30rem` ลองลดความกว้างเฉพาะตัวห่อนี้ ปุ่มจะเรียงในแนวตั้งแม้วิวพอร์ตยังกว้าง"
+    ],
+    "css": ".actions {\n  container: controls / inline-size;\n}\n.pair {\n  display: grid;\n  gap: 0.5rem;\n}\n.pair > button {\n  grid-area: auto;\n  overflow-wrap: anywhere;\n}\n@container controls (min-width: 30rem) {\n  .pair {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n  .pair > button {\n    grid-row: 1;\n  }\n  .pair > .save { grid-column: 1; }\n  .pair > .preview { grid-column: 2; }\n}",
+    "html": "<div class=\"actions\" lang=\"en\">\n  <div class=\"pair\">\n    <button class=\"save\" type=\"button\" tabindex=\"0\">Save</button>\n    <button class=\"preview\" type=\"button\" tabindex=\"0\">Preview</button>\n  </div>\n</div>",
+    "source": "https://www.w3.org/TR/css-conditional-5/#container-shorthand"
+  },
+  {
+    "id": "inspect-content",
+    "en": [
+      "Distinguish an overlapping item from overflowing text",
+      "If the highlighted grid areas are separate but letters still cross the gutter, inspect the text itself. A long identifier, an unbreakable URL or a child with a fixed width can paint beyond its area. Introduce wrapping or limit the inner width, then check the same viewport again.",
+      "For controls, test with a pointer and with Tab. A covered button can remain in the focus sequence even when a different element receives clicks. Both buttons and their focus indicators should remain visible when the labels grow."
+    ],
+    "tw": [
+      "區分項目重疊和文字溢位",
+      "若反白顯示的網格區域彼此分開，字母卻跨過間距，請檢查文字本身。很長的識別碼、無法斷行的網址或固定寬度的子元素，都可能畫到區域之外。允許換行或限制內層寬度，再用相同的檢視區尺寸確認。",
+      "控制項要用指標和 Tab 鍵分別測試。被蓋住的按鈕可能仍在焦點順序裡，點擊時卻由另一個元素接收。即使標籤變長，兩個按鈕和各自的焦點指示也應保持可見。"
+    ],
+    "cn": [
+      "区分项重叠和文字溢出",
+      "如果高亮的网格区域互相分开，字母却跨过间距，请检查文字本身。很长的标识符、无法断行的网址或固定宽度的子元素，都可能绘制到区域之外。允许换行或限制内层宽度，再用相同的视口尺寸确认。",
+      "控件要用指针和 Tab 键分别测试。被盖住的按钮可能仍在焦点顺序里，点击时却由另一个元素接收。即使标签变长，两个按钮和各自的焦点指示也应该保持可见。"
+    ],
+    "ja": [
+      "アイテムの重なりと文字のはみ出しを見分ける",
+      "強調されたグリッド領域が離れているのに文字が溝を越えるなら、テキストを調べます。長い識別子や折り返せない URL、固定幅の子は領域外に描かれることがあります。折り返しを許すか中の幅を制限して、同じビューポートで再確認します。",
+      "操作部品はポインターと Tab キーで試します。覆われたボタンにフォーカスが移っても、クリックは別の要素が受け取ることがあります。ラベルが長くなっても両方のボタンとフォーカス表示が見えるようにしましょう。"
+    ],
+    "ko": [
+      "항목 겹침과 텍스트 넘침 구분하기",
+      "강조된 그리드 영역이 떨어져 있는데 글자가 간격을 넘는다면 텍스트를 검사하세요. 긴 식별자, 줄바꿈할 수 없는 URL, 고정 너비 자식은 영역 밖에 그려질 수 있습니다. 줄바꿈을 허용하거나 내부 너비를 제한한 다음 같은 뷰포트에서 다시 확인합니다.",
+      "컨트롤은 포인터와 Tab 키로 모두 시험하세요. 다른 요소가 클릭을 받는데도 가려진 버튼에 포커스가 갈 수 있습니다. 레이블이 길어져도 두 버튼과 각 포커스 표시가 보여야 합니다."
+    ],
+    "th": [
+      "แยกรายการซ้อนทับออกจากข้อความล้น",
+      "หากพื้นที่กริดที่เน้นไว้แยกกันแต่ตัวอักษรยังข้ามช่องคั่น ให้ตรวจข้อความเอง รหัสยาว URL ที่ไม่มีจุดตัดบรรทัด หรือลูกที่มีความกว้างคงที่อาจวาดออกนอกพื้นที่ เปิดให้ตัดบรรทัดหรือจำกัดความกว้างด้านในแล้วตรวจที่ขนาดวิวพอร์ตเดิมอีกครั้ง",
+      "สำหรับตัวควบคุม ให้ทดสอบทั้งด้วยตัวชี้และปุ่ม Tab ปุ่มที่ถูกบังอาจยังรับโฟกัสตามลำดับได้แม้องค์ประกอบอื่นรับการคลิก ปุ่มทั้งสองและเส้นแสดงโฟกัสควรยังมองเห็นได้เมื่อป้ายยาวขึ้น"
+    ]
+  }
+]

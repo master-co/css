@@ -1,0 +1,115 @@
+[
+  {
+    "id": "two-widths",
+    "en": [
+      "Keep the line length or keep the outer width?",
+      "The note has a `4px` left border and `148px` of content. Its initial outside width is `152px`. Apply `pl(28)` to the note. Each line now starts `32px` from its outside edge, and the whole note occupies `180px`.",
+      "Try `box-sizing: border-box` with the same declared width. Only `116px` remains for the text. The forced breaks still appear, but a longer line may now wrap before the break. Inspect both edges of the background to see which dimension changed."
+    ],
+    "tw": [
+      "保留行長還是保留外框寬度？",
+      "註記左邊框寬 `4px`，內容寬 `148px`，最初總寬為 `152px`。將 `pl(28)` 加在註記上。每行開頭現在距外緣 `32px`，註記區塊的總寬變成 `180px`。",
+      "保留相同的寬度宣告，改用 `box-sizing: border-box`。文字只剩 `116px` 可用。強制換行仍在，較長的文字卻可能提早折行。檢查背景兩端就能看出改變的是哪個尺寸。"
+    ],
+    "cn": [
+      "保留行长还是保留外框宽度？",
+      "注释左边框宽 `4px`，内容宽 `148px`，最初总宽为 `152px`。将 `pl(28)` 加在注释上。每行开头现在距外缘 `32px`，注释块的总宽变成 `180px`。",
+      "保留相同的宽度声明，改用 `box-sizing: border-box`。文字只剩 `116px` 可用。强制换行仍在，较长的文字却可能提前折行。检查背景两端就能看出改变的是哪个尺寸。"
+    ],
+    "ja": [
+      "行の長さと外幅のどちらを保つか",
+      "メモの左の境界線は `4px`、内容の幅は `148px` で、最初の外幅は `152px` です。メモに `pl(28)` を付けると各行は外側から `32px` の位置に始まり、メモ全体は `180px` を使います。",
+      "同じ幅の指定で `box-sizing: border-box` を試します。文字には `116px` しか残りません。強制改行は残りますが、長い行はその手前で折り返すことがあります。背景の両端を見るとどの寸法が変わったかわかります。"
+    ],
+    "ko": [
+      "줄 길이와 바깥 너비 중 무엇을 유지할까?",
+      "메모의 왼쪽 테두리는 `4px`, 콘텐츠 너비는 `148px`로 처음 바깥 너비는 `152px`입니다. 메모에 `pl(28)`을 붙이면 각 줄은 바깥쪽 끝에서 `32px` 떨어진 곳에서 시작하고 메모 전체는 `180px`을 차지합니다.",
+      "지정한 너비를 그대로 두고 `box-sizing: border-box`를 적용해 봅니다. 글에는 `116px`만 남습니다. 강제 줄바꿈은 그대로 있지만 긴 문장은 그 앞에서 줄이 바뀔 수 있습니다. 배경 양쪽 끝을 살펴 어떤 치수가 바뀌었는지 확인합니다."
+    ],
+    "th": [
+      "คงความยาวบรรทัดหรือความกว้างภายนอก",
+      "บันทึกมีเส้นขอบซ้ายกว้าง `4px` และเนื้อหากว้าง `148px` ความกว้างภายนอกเริ่มต้นจึงเป็น `152px` เมื่อใส่ `pl(28)` ที่บันทึก ทุกบรรทัดจะเริ่มห่างจากขอบนอก `32px` และบันทึกทั้งกล่องกว้าง `180px`",
+      "ลองใช้ `box-sizing: border-box` โดยคงค่าความกว้างเดิม จะเหลือที่ให้ข้อความ `116px` จุดบังคับขึ้นบรรทัดใหม่ยังอยู่ แต่ข้อความยาวอาจตัดบรรทัดก่อนถึงจุดนั้น ตรวจขอบพื้นหลังทั้งสองด้านเพื่อดูว่าขนาดใดเปลี่ยนไป"
+    ]
+  },
+  {
+    "id": "move-the-rule",
+    "keys": [
+      "0",
+      "28px",
+      "1em"
+    ],
+    "en": [
+      "Should the rule move with the language?",
+      "Let text sit next to the border. Removing padding does not remove the border itself.",
+      "Allow a fixed physical inset for a left-hand rail. In a right-to-left note, the text can start on the opposite edge.",
+      "Give each line room equal to the note’s font size. To move both the rule and the space to the reading start, pair `border-inline-start` with `padding-inline-start`."
+    ],
+    "tw": [
+      "邊框要跟著語言換邊嗎？",
+      "讓文字緊挨著邊框。清除內距仍會保留邊框。",
+      "在左側固定的豎線旁保留一段距離。註記改為由右至左時，文字可能會從另一邊開始。",
+      "每行保留相當於註記字級的空間。若要讓邊框和內距一起移到閱讀起點，請搭配 `border-inline-start` 與 `padding-inline-start`。"
+    ],
+    "cn": [
+      "边框要跟着语言换边吗？",
+      "让文字紧挨着边框。清除内边距仍会保留边框。",
+      "在左侧固定的竖线旁保留一段距离。注释改为从右向左时，文字可能会从另一边开始。",
+      "每行保留相当于注释字号的空间。若要让边框和内边距一起移到阅读起点，请搭配 `border-inline-start` 与 `padding-inline-start`。"
+    ],
+    "ja": [
+      "言語に合わせて線も移すか",
+      "文字を境界線のすぐ脇に置きます。パディングをなくしても境界線は残ります。",
+      "左の縦線に沿って一定の余白を取ります。右から左へ書くメモでは文字が反対側から始まることがあります。",
+      "各行にメモのフォントサイズ分の余白を取ります。線と余白を両方とも読み始めの側に移すには `border-inline-start` と `padding-inline-start` を組み合わせます。"
+    ],
+    "ko": [
+      "언어에 따라 선도 옮길까?",
+      "글이 테두리 바로 옆에 옵니다. 안쪽 여백을 없애도 테두리는 남습니다.",
+      "왼쪽에 고정된 선 옆에 일정한 거리를 둡니다. 오른쪽에서 왼쪽으로 쓰는 메모라면 글이 반대편에서 시작할 수 있습니다.",
+      "각 줄에 메모의 글꼴 크기만큼 공간을 둡니다. 선과 여백을 모두 읽기 시작하는 쪽으로 옮기려면 `border-inline-start`와 `padding-inline-start`를 함께 씁니다."
+    ],
+    "th": [
+      "เส้นควรย้ายข้างตามภาษาหรือไม่",
+      "ให้ข้อความชิดเส้นขอบ เมื่อล้างระยะขอบใน เส้นขอบยังอยู่",
+      "เว้นระยะคงที่ข้างเส้นแนวตั้งที่อยู่ด้านซ้ายเสมอ ในบันทึกที่อ่านจากขวาไปซ้าย ข้อความอาจเริ่มที่อีกด้าน",
+      "เผื่อที่ให้ทุกบรรทัดเท่ากับขนาดฟอนต์ของบันทึก หากต้องการย้ายทั้งเส้นและที่ว่างไปยังด้านเริ่มอ่าน ให้ใช้ `border-inline-start` กับ `padding-inline-start` ร่วมกัน"
+    ]
+  },
+  {
+    "id": "second-line",
+    "en": [
+      "Why does the second line lose its padding?",
+      "The highlighted phrase spans two lines. An inline `mark` normally gets its left padding only at the start of the phrase in this left-to-right text. Remove both `clone` declarations. The second line starts flush left even though the rule still sets `2ch` of padding.",
+      "Restore the declarations to repeat the border and padding on each fragment. The prefixed version covers WebKit builds that lack the standard spelling. For one continuous bar down the left, remove both declarations again and set `display: block` on the whole note’s `mark`. Both lines now share a single padded box."
+    ],
+    "tw": [
+      "第二行的左內距去哪了？",
+      "醒目標記橫跨兩行。這裡文字由左至右，行內元素 `mark` 通常只在片語開頭留左內距。移除兩項 `clone` 宣告。即使規則仍將內距設為 `2ch`，第二行還是會靠齊左緣。",
+      "恢復這兩項宣告，每個片段都會有框線和內距。加上前綴是為了支援尚未接受標準寫法的 WebKit 版本。若要一條連續的左框線，請再次移除兩項宣告，替包住整段註記的 `mark` 設定 `display: block`。兩行就會共用同一個有內距的盒子。"
+    ],
+    "cn": [
+      "第二行的左内边距去哪了？",
+      "高亮文字横跨两行。这里文字从左向右，行内元素 `mark` 通常只在短语开头留左内边距。移除两条 `clone` 声明。即使规则仍将内边距设为 `2ch`，第二行还是会紧贴左边缘。",
+      "恢复这两条声明，每个片段都会有边框和内边距。加前缀是为了支持尚未接受标准写法的 WebKit 版本。如果需要一条连续的左边框，请再次移除两条声明，给包住整段注释的 `mark` 设置 `display: block`。两行就会共用同一个带内边距的盒子。"
+    ],
+    "ja": [
+      "2 行目の左パディングが消える理由",
+      "強調した語句が 2 行に分かれます。この左から右への文章では、インラインの `mark` の左パディングは通常、語句の先頭にだけ付きます。`clone` の宣言を両方外します。ルールで `2ch` を指定していても、2 行目は左端から始まります。",
+      "二つの宣言を戻すと、断片ごとに罫線とパディングが付きます。接頭辞付きの指定は標準の書き方に未対応の WebKit 向けです。左の罫線を 1 本につなげるには両方の宣言を外し、注記全体を囲む `mark` に `display: block` を指定します。2 行が一つのボックスのパディングを共有します。"
+    ],
+    "ko": [
+      "둘째 줄의 왼쪽 안쪽 여백이 사라지는 이유",
+      "강조한 구절이 두 줄에 걸쳐 있습니다. 왼쪽에서 오른쪽으로 읽는 이 글에서 인라인 `mark`의 왼쪽 안쪽 여백은 보통 구절의 시작에만 붙습니다. `clone` 선언을 둘 다 빼 보세요. 규칙에서 안쪽 여백을 `2ch`로 지정해도 둘째 줄은 왼쪽 끝에서 시작합니다.",
+      "두 선언을 복원하면 조각마다 테두리와 안쪽 여백이 생깁니다. 접두사가 붙은 선언은 표준 표기를 아직 지원하지 않는 WebKit 버전용입니다. 왼쪽 테두리를 한 줄로 이으려면 두 선언을 다시 빼고 안내문 전체를 감싼 `mark`에 `display: block`을 지정하세요. 두 줄이 상자 하나의 안쪽 여백을 공유합니다."
+    ],
+    "th": [
+      "ทำไมระยะขอบในทางซ้ายของบรรทัดที่สองจึงหายไป",
+      "ข้อความที่ไฮไลต์ยาวสองบรรทัด ในข้อความจากซ้ายไปขวานี้ `mark` แบบอินไลน์จะมีระยะขอบในทางซ้ายเฉพาะตอนเริ่มวลีตามปกติ ลองลบการประกาศ `clone` ทั้งสองออก บรรทัดที่สองจะชิดขอบซ้ายแม้กฎยังระบุระยะขอบในไว้ `2ch`",
+      "ใส่การประกาศทั้งสองกลับเข้าไปเพื่อให้แต่ละส่วนมีเส้นขอบและระยะขอบใน แบบที่มีคำนำหน้าใช้กับ WebKit รุ่นที่ยังไม่รองรับรูปมาตรฐาน หากต้องการเส้นขอบซ้ายยาวต่อกัน ให้ลบการประกาศทั้งสองอีกครั้งแล้วตั้ง `display: block` ที่ `mark` ซึ่งครอบข้อความทั้งหมด ทั้งสองบรรทัดจะใช้ระยะขอบในของกล่องเดียวกัน"
+    ],
+    "css": ".memo {\n  width: 15ch;\n  font: 16px/2 monospace;\n}\n.memo mark {\n  border-left: 2px solid;\n  padding-left: 2ch;\n  -webkit-box-decoration-break: clone;\n  box-decoration-break: clone;\n}",
+    "html": "<p class=\"memo\">\n  <mark>Gate changes every hour</mark>\n</p>",
+    "source": "https://www.w3.org/TR/css-break-3/#break-decoration"
+  }
+]

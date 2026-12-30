@@ -1,0 +1,114 @@
+[
+  {
+    "id": "native-control",
+    "en": [
+      "Separate the closed field from its menu",
+      "The month field is still a native selection control after you remove its platform styling. Compare the arrow, focus the field and change June to July. The browser still handles the selection, form value and keyboard behavior. The open picker may remain a system menu even if the closed field looks entirely custom.",
+      "Compare the width as well. When the platform stops drawing its arrow it can also stop reserving room for that arrow. A replacement indicator needs its own space, especially beside long month names."
+    ],
+    "tw": [
+      "分開看收合欄位與選單",
+      "移除平台樣式後，月份欄位仍是原生選取控制項。比較箭頭，讓欄位取得焦點，再將 June 改為 July。選取、表單值與鍵盤行為仍由瀏覽器處理。即使收合時的欄位完全自訂，展開後仍可能是系統選單。",
+      "也比較寬度。平台不再畫箭頭時，可能也不再替箭頭保留空間。替代指示圖案需要自己的位置，尤其旁邊是較長的月份名稱時。"
+    ],
+    "cn": [
+      "分开看收起的字段和菜单",
+      "移除平台样式后，月份字段仍是原生选择控件。比较箭头，让字段获得焦点，再将 June 改为 July。选择、表单值和键盘行为仍由浏览器处理。即使收起时的字段完全自定义，展开后仍可能是系统菜单。",
+      "也比较宽度。平台不再画箭头时，可能也不再给箭头预留空间。替代指示图案需要自己的位置，尤其旁边是较长的月份名称时。"
+    ],
+    "ja": [
+      "閉じた欄と開いたメニューを分けて見る",
+      "プラットフォームの装飾を外しても、月の欄は標準の選択部品です。矢印を比べ、欄にフォーカスして June を July に変えます。選択、フォームの値、キーボード操作は引き続きブラウザーが扱います。閉じた欄が完全に独自の見た目でも、開くとシステムのメニューが出ることがあります。",
+      "幅も比べます。標準の矢印を描かなくなると、その場所も確保されなくなる場合があります。代わりの目印には専用の場所が必要です。特に月名が長い場合に注意します。"
+    ],
+    "ko": [
+      "닫힌 필드와 열린 메뉴 따로 보기",
+      "플랫폼 스타일을 제거해도 월 필드는 기본 선택 컨트롤입니다. 화살표를 비교하고 필드에 포커스를 둔 뒤 June을 July로 바꿉니다. 선택과 폼 값, 키보드 동작은 여전히 브라우저가 처리합니다. 닫힌 필드의 모습은 모두 바꿔도 열면 시스템 메뉴가 나올 수 있습니다.",
+      "너비도 비교합니다. 플랫폼에서 화살표를 그리지 않으면 그 공간도 확보하지 않을 수 있습니다. 대체 표시에는 별도 자리가 필요하며 월 이름이 길 때 특히 중요합니다."
+    ],
+    "th": [
+      "แยกช่องที่ปิดออกจากเมนูที่เปิด",
+      "เมื่อนำสไตล์ของแพลตฟอร์มออก ช่องเดือนยังเป็นตัวเลือกมาตรฐาน ลองเทียบลูกศร โฟกัสช่องแล้วเปลี่ยน June เป็น July เบราว์เซอร์ยังจัดการการเลือก ค่าฟอร์ม และการใช้แป้นพิมพ์ แม้ช่องที่ปิดจะออกแบบเองทั้งหมด ตัวเลือกเมื่อเปิดยังอาจเป็นเมนูระบบ",
+      "เทียบความกว้างด้วย เมื่อระบบไม่วาดลูกศรก็อาจไม่สำรองพื้นที่ไว้ให้ลูกศรอีก ตัวบอกที่นำมาแทนต้องมีพื้นที่ของตัวเอง โดยเฉพาะเมื่ออยู่ข้างชื่อเดือนยาว"
+    ],
+    "source": "https://www.w3.org/TR/css-ui-4/#appearance-semantics"
+  },
+  {
+    "id": "native-options",
+    "keys": [
+      "auto",
+      "none"
+    ],
+    "en": [
+      "How much styling to take over",
+      "Let the browser use the appropriate platform appearance for a widget. The initial value is `none`, but browser stylesheets commonly set `auto` on controls such as `select` and `button`.",
+      "Suppress the widget’s native appearance. Other rules such as borders and padding can remain. A checkbox may lose every visible sign that it can be checked."
+    ],
+    "tw": [
+      "決定要自行處理多少樣式",
+      "讓瀏覽器為控制項採用合適的平台外觀。屬性初始值是 `none`，但瀏覽器的樣式表通常會為 `select`、`button` 等控制項指定 `auto`。",
+      "停用控制項的原生外觀。邊框與內距等其他規則仍可能保留。核取方塊則可能失去所有能讓人看出可以勾選的線索。"
+    ],
+    "cn": [
+      "决定要自行处理多少样式",
+      "让浏览器为控件采用合适的平台外观。属性初始值是 `none`，但浏览器样式表通常会为 `select` 和 `button` 等控件指定 `auto`。",
+      "停用控件的原生外观。边框和内边距等其他规则仍可能保留。复选框则可能失去所有能让人看出可以勾选的线索。"
+    ],
+    "ja": [
+      "どこまで装飾を引き受けるか",
+      "部品に適したプラットフォームの外観をブラウザーに任せます。初期値は `none` ですが、一般的なブラウザーのスタイルシートでは `select` や `button` に `auto` を指定しています。",
+      "部品の標準の外観を抑えます。枠線やパディングなど他の規則は残ることがあります。チェックボックスではチェックできることを示す見た目がすべて消える場合があります。"
+    ],
+    "ko": [
+      "직접 꾸밀 범위 정하기",
+      "브라우저가 컨트롤에 알맞은 플랫폼 모양을 쓰게 합니다. 초깃값은 `none`이지만 브라우저 스타일시트에서는 보통 `select`나 `button`에 `auto`를 지정합니다.",
+      "컨트롤의 기본 모양을 억제합니다. 테두리와 패딩 등 다른 규칙은 남을 수 있습니다. 체크박스는 선택할 수 있음을 보여 주는 단서가 모두 사라질 수도 있습니다."
+    ],
+    "th": [
+      "เลือกขอบเขตการตกแต่งเอง",
+      "ให้เบราว์เซอร์ใช้รูปลักษณ์ของแพลตฟอร์มที่เหมาะกับตัวควบคุม แม้ค่าเริ่มต้นของพร็อพเพอร์ตีคือ `none` แต่สไตล์ชีตของเบราว์เซอร์มักกำหนด `auto` ให้ `select` และ `button`",
+      "ระงับรูปลักษณ์มาตรฐานของตัวควบคุม กฎอื่นเช่นเส้นขอบและแพดดิงอาจยังอยู่ ช่องทำเครื่องหมายอาจเสียตัวบอกทั้งหมดที่ทำให้รู้ว่าเลือกได้"
+    ]
+  },
+  {
+    "id": "replacement-arrow",
+    "en": [
+      "Reserve a place for the new arrow",
+      "Put the arrow on a wrapper around the select. Two angled borders draw a small chevron, and extra padding at the inline end gives the selected text a clear stopping point. Let pointer events reach the select even when a person taps directly on the arrow.",
+      "Try September, enlarge the text, then change the wrapper’s direction to right to left. The arrow and the extra padding should switch sides together. Also open the menu with the keyboard and confirm the focus outline remains visible when it closes.",
+      "If the goal is simply to tint a checkbox, keep its native appearance and try `accent-color`. That retains the browser’s checked indicator and avoids rebuilding the unchecked, checked, mixed and disabled states."
+    ],
+    "tw": [
+      "為新箭頭保留位置",
+      "把箭頭放在選單的外層容器。兩條旋轉過的邊框畫出小箭頭，行內結束側額外的內距讓已選文字有明確的邊界。即使使用者直接輕觸箭頭，也讓指標事件到達選單。",
+      "試選 September，放大文字，再把外層容器的方向改為由右至左。箭頭與額外內距應一起換邊。也用鍵盤打開選單，確認收合後焦點外框仍然可見。",
+      "若只是想改核取方塊的顏色，保留原生外觀並試試 `accent-color`。這樣可以保留瀏覽器的勾選標記，省去重做未勾選、已勾選、部分勾選與停用狀態的工作。"
+    ],
+    "cn": [
+      "给新箭头预留位置",
+      "把箭头放在下拉框的外层容器上。两条旋转过的边框画出小箭头，行内结束侧额外的内边距让已选文字有明确的边界。即使用户直接轻触箭头，也让指针事件到达下拉框。",
+      "试选 September，放大文字，再把外层容器的方向改为从右到左。箭头和额外内边距应一起换边。也用键盘打开菜单，确认收起后焦点轮廓仍然可见。",
+      "如果只是想改复选框的颜色，保留原生外观并试试 `accent-color`。这样可以保留浏览器的勾选标记，省去重做未选、已选、部分选中和禁用状态的工作。"
+    ],
+    "ja": [
+      "新しい矢印の場所を確保する",
+      "選択欄を囲む要素に矢印を置きます。二辺の枠線を回転して小さな山形を描き、インライン終端のパディングを増やして選択中の文字と離します。矢印を直接タップしても選択欄にポインターイベントが届くようにします。",
+      "September を選び、文字を大きくしてから囲んでいる要素の方向を右から左に変えます。矢印と追加の余白が一緒に反対側に移るか確認します。キーボードでもメニューを開き、閉じたときフォーカス枠が残ることを確かめます。",
+      "チェックボックスの色だけ変えるなら標準の外観のまま `accent-color` を試します。ブラウザーのチェック表示を保ち、未選択、選択、中間、無効の各状態を作り直さずに済みます。"
+    ],
+    "ko": [
+      "새 화살표 자리 확보하기",
+      "선택 상자를 감싼 요소에 화살표를 둡니다. 두 변의 테두리를 돌려 작은 꺾쇠를 그리고 인라인 끝에 패딩을 더해 선택된 텍스트와 거리를 둡니다. 화살표를 직접 탭해도 포인터 이벤트가 선택 상자에 도달하게 합니다.",
+      "September를 고르고 글자를 키운 다음 래퍼의 방향을 오른쪽에서 왼쪽으로 바꿉니다. 화살표와 추가 패딩이 함께 반대편으로 옮겨져야 합니다. 키보드로도 메뉴를 열고 닫았을 때 포커스 외곽선이 남는지 확인합니다.",
+      "체크박스 색만 바꾸려면 기본 모양을 유지하고 `accent-color`를 시험합니다. 브라우저의 선택 표시를 유지하면서 선택 안 함, 선택, 혼합, 비활성 상태를 다시 만들지 않아도 됩니다."
+    ],
+    "th": [
+      "เผื่อที่ให้ลูกศรใหม่",
+      "วางลูกศรบนกล่องครอบช่องเลือก หมุนเส้นขอบสองด้านให้เป็นหัวลูกศรเล็ก ๆ เพิ่มแพดดิงที่ปลายแนวอินไลน์เพื่อเว้นระยะจากข้อความที่เลือก ให้เหตุการณ์ตัวชี้ไปถึงช่องเลือกแม้ผู้ใช้แตะตรงลูกศร",
+      "ลองเลือก September ขยายข้อความ แล้วเปลี่ยนทิศทางของกล่องครอบเป็นขวาไปซ้าย ลูกศรกับแพดดิงที่เพิ่มควรย้ายข้างพร้อมกัน ลองเปิดเมนูด้วยแป้นพิมพ์ด้วยและยืนยันว่าเส้นโฟกัสยังเห็นได้เมื่อปิด",
+      "ถ้าต้องการเปลี่ยนสีช่องทำเครื่องหมายอย่างเดียว ให้คงรูปลักษณ์มาตรฐานแล้วลอง `accent-color` วิธีนี้รักษาเครื่องหมายของเบราว์เซอร์ไว้และไม่ต้องสร้างสถานะไม่เลือก เลือก เลือกบางส่วน และปิดใช้งานขึ้นใหม่"
+    ],
+    "css": ".month {\n  position: relative;\n  display: inline-block;\n}\n\n.month select {\n  appearance: none;\n  font: inherit;\n  padding: 0.6em;\n  padding-inline-end: 2.5em;\n  color: #173454;\n  background: white;\n  border: 1px solid #45658a;\n}\n\n.month::after {\n  content: \"\";\n  position: absolute;\n  inset-inline-end: 1em;\n  top: 50%;\n  width: 0.45em;\n  height: 0.45em;\n  border: solid #173454;\n  border-width: 0 2px 2px 0;\n  transform: translateY(-70%) rotate(45deg);\n  pointer-events: none;\n}\n\n.month select:focus-visible {\n  outline: 3px solid #2067bf;\n  outline-offset: 2px;\n}",
+    "html": "<label>Month\n  <span class=\"month\">\n    <select>\n      <option>June</option>\n      <option>September</option>\n    </select>\n  </span>\n</label>"
+  }
+]

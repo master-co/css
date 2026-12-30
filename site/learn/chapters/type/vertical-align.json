@@ -1,0 +1,225 @@
+[
+  {
+    "id": "dot-baseline",
+    "en": [
+      "Why the dot drops",
+      "Imagine the line that the letters in Online sit on. An empty inline block has no line of text inside it, so its bottom margin edge rests on that baseline. The 16px dot has no margin. Its center sits 8px above the baseline.",
+      "Switching to `middle` moves the center to half the height of a lowercase x above the same baseline. If that x is 12px high, the new target is 6px up and the dot drops by 2px. A different typeface can change this distance even if its font size stays at 24px."
+    ],
+    "tw": [
+      "圓點為什麼往下移？",
+      "想像一條托住 Online 字母的基線。空的行內區塊裡沒有文字行，因此外距的下緣會落在這條基線上。16px 的圓點沒有外距，圓心位於基線上方 8px。",
+      "切換到 `middle`，圓心會移到基線上方相當於小寫 x 高度一半的位置。若 x 高 12px，新的目標是基線上方 6px，圓點就會下移 2px。即使字級同樣是 24px，更換字型也可能改變移動距離。"
+    ],
+    "cn": [
+      "圆点为什么向下移？",
+      "想象一条托住 Online 字母的基线。空的行内块里没有文本行，因此外边距的下缘会落在这条基线上。16px 的圆点没有外边距，圆心位于基线上方 8px。",
+      "切换到 `middle`，圆心会移到基线上方相当于小写 x 高度一半的位置。如果 x 高 12px，新的目标是基线上方 6px，圆点就会下移 2px。即使字号同样是 24px，更换字体也可能改变移动距离。"
+    ],
+    "ja": [
+      "丸印が下がる理由",
+      "Online の文字が載っているベースラインを想像してください。空のインラインブロックには文字の行がないため、下側のマージン辺がこのベースラインに揃います。16px の丸印にはマージンがないので、中心はベースラインの 8px 上です。",
+      "`middle` に切り替えると、中心はベースラインから小文字の x の高さの半分だけ上に来ます。x の高さが 12px なら、目標の位置は 6px 上になり、丸印は 2px 下がります。フォントサイズが 24px のままでも、書体を変えるとこの距離が変わることがあります。"
+    ],
+    "ko": [
+      "점이 아래로 내려가는 이유",
+      "Online의 글자들이 올라앉은 기준선을 떠올려 보세요. 빈 인라인 블록 안에는 텍스트 줄이 없으므로 바깥 여백의 아래쪽 가장자리가 이 기준선에 놓입니다. 16px 크기의 점에는 바깥 여백이 없어 중심이 기준선보다 8px 높습니다.",
+      "`middle`로 바꾸면 중심이 기준선에서 소문자 x 높이의 절반만큼 올라간 지점에 놓입니다. x 높이가 12px이면 새 위치는 기준선보다 6px 높으므로 점이 2px 내려갑니다. 글꼴 크기가 24px로 같아도 서체를 바꾸면 이 거리가 달라질 수 있습니다."
+    ],
+    "th": [
+      "ทำไมจุดจึงเลื่อนลง",
+      "ลองนึกถึงเส้นฐานที่ตัวอักษรในคำว่า Online วางอยู่ อินไลน์บล็อกที่ว่างเปล่าไม่มีบรรทัดข้อความภายใน ขอบล่างของกล่องรวมระยะขอบนอกจึงวางบนเส้นฐาน จุดขนาด 16px ไม่มีระยะขอบนอก จุดศูนย์กลางจึงอยู่เหนือเส้นฐาน 8px",
+      "เมื่อเปลี่ยนเป็น `middle` จุดศูนย์กลางจะอยู่เหนือเส้นฐานเท่ากับครึ่งหนึ่งของความสูงตัว x พิมพ์เล็ก ถ้า x สูง 12px ตำแหน่งใหม่จะสูงกว่าเส้นฐาน 6px จุดจึงเลื่อนลง 2px การเปลี่ยนแบบอักษรอาจเปลี่ยนระยะนี้แม้ยังใช้ขนาด 24px"
+    ],
+    "source": "https://www.w3.org/TR/CSS22/visudet.html#propdef-vertical-align"
+  },
+  {
+    "id": "align-target",
+    "keys": [
+      "baseline",
+      "middle",
+      "top / bottom",
+      "text-top / text-bottom",
+      "sub / super"
+    ],
+    "en": [
+      "Choose the alignment reference",
+      "Match the parent’s baseline. A text-filled inline block normally contributes the baseline of its last line in normal flow. An inline image commonly contributes its bottom margin edge.",
+      "Use the parent’s font metrics to align an icon with lowercase text. A line containing much taller artwork can have a different geometric center.",
+      "Align the element and its aligned descendants to the respective edge of the whole line. A tall neighbor can change that edge.",
+      "Use the top or bottom of the parent’s text content area. Try these when a symbol should track the type even beside a taller illustration.",
+      "Move to the position for a subscript or superscript. These values leave the font size unchanged. For a chemical formula or an exponent, preserve the meaning with the appropriate HTML element."
+    ],
+    "tw": [
+      "找出對齊的參考對象",
+      "對齊父元素的基線。含有文字的行內區塊通常採用正常流中最後一行的基線。行內圖片通常採用外距下緣。",
+      "依據父元素的字型度量，讓圖示配合小寫文字對齊。若同一行還有高出許多的圖案，整行的幾何中心可能在別處。",
+      "將元素連同跟著它對齊的後代元素貼齊整行的上緣或下緣。旁邊較高的元素能改變這個位置。",
+      "採用父元素文字內容區的上緣或下緣。符號旁即使有更高的插圖，仍要跟著文字對齊時可試用。",
+      "移到下標或上標的位置。這些值會保留原來的字級。化學式或次方請用對應的 HTML 元素保留語意。"
+    ],
+    "cn": [
+      "找出对齐的参考对象",
+      "对齐父元素的基线。含有文字的行内块通常采用正常流中最后一行的基线。行内图片通常采用外边距下缘。",
+      "依据父元素的字体度量，让图标配合小写文字对齐。如果同一行还有高出许多的图案，整行的几何中心可能在别处。",
+      "将元素连同跟着它对齐的后代元素贴齐整行的上缘或下缘。旁边较高的元素能改变这个位置。",
+      "采用父元素文字内容区的上缘或下缘。符号旁即使有更高的插图，仍要跟着文字对齐时可以试用。",
+      "移到下标或上标的位置。这些值会保留原来的字号。化学式或指数请用对应的 HTML 元素保留语义。"
+    ],
+    "ja": [
+      "揃える基準を選ぶ",
+      "親のベースラインに揃えます。文字が入ったインラインブロックでは多くの場合、通常フローの最終行のベースラインを使います。インライン画像では多くの場合、下のマージン辺です。",
+      "親のフォントメトリクスを使ってアイコンを小文字に合わせます。同じ行に背の高い図があると、行全体の幾何学的な中心とは位置が異なることがあります。",
+      "要素と、それに合わせて揃う子孫を含めて、行全体の上端または下端に揃えます。隣の要素が高くなると基準位置も動きます。",
+      "親のテキスト内容領域の上端または下端を使います。背の高い図の隣でも記号を文字に合わせたいときに試します。",
+      "下付き文字または上付き文字の位置に移動します。フォントサイズは変わりません。化学式や指数の意味は対応する HTML 要素で表します。"
+    ],
+    "ko": [
+      "정렬 기준 고르기",
+      "부모의 기준선에 맞춥니다. 텍스트가 들어 있는 인라인 블록은 보통 일반 흐름에서 마지막 줄의 기준선을 사용합니다. 인라인 이미지는 대개 바깥 여백의 아래쪽 가장자리를 사용합니다.",
+      "부모의 글꼴 메트릭으로 아이콘을 소문자에 맞춥니다. 같은 줄에 훨씬 큰 그림이 있으면 줄 전체의 기하학적 중심과 달라질 수 있습니다.",
+      "요소와 그에 맞춰 정렬되는 하위 요소를 줄 전체의 위쪽 또는 아래쪽 가장자리에 맞춥니다. 옆의 요소가 커지면 이 위치도 바뀝니다.",
+      "부모 텍스트 콘텐츠 영역의 위쪽 또는 아래쪽을 사용합니다. 더 큰 삽화 옆에서도 기호를 글자에 맞추고 싶을 때 시도합니다.",
+      "아래 첨자나 위 첨자 위치로 옮깁니다. 글꼴 크기는 유지됩니다. 화학식이나 지수의 의미는 알맞은 HTML 요소로 나타냅니다."
+    ],
+    "th": [
+      "เลือกสิ่งที่ใช้เป็นแนวอ้างอิง",
+      "จัดตามเส้นฐานขององค์ประกอบแม่ อินไลน์บล็อกที่มีข้อความมักใช้เส้นฐานของบรรทัดสุดท้ายในกระแสปกติ ส่วนรูปภาพอินไลน์มักใช้ขอบล่างที่รวมระยะขอบนอก",
+      "ใช้ค่ามิติฟอนต์ขององค์ประกอบแม่เพื่อจัดไอคอนให้เข้ากับตัวพิมพ์เล็ก ถ้ามีภาพที่สูงกว่ามากอยู่ในบรรทัดเดียวกัน จุดกึ่งกลางทางเรขาคณิตของทั้งบรรทัดอาจอยู่คนละตำแหน่ง",
+      "จัดองค์ประกอบพร้อมกับองค์ประกอบลูกหลานที่อิงแนวของมันให้ชิดขอบบนหรือขอบล่างของทั้งบรรทัด องค์ประกอบที่สูงข้าง ๆ อาจทำให้ขอบนี้เลื่อนได้",
+      "ใช้ขอบบนหรือขอบล่างของพื้นที่เนื้อหาข้อความขององค์ประกอบแม่ ลองใช้เมื่ออยากให้สัญลักษณ์เกาะแนวข้อความแม้มีภาพประกอบสูงกว่าอยู่ข้าง ๆ",
+      "ย้ายไปยังตำแหน่งตัวห้อยหรือตัวยก โดยขนาดฟอนต์ยังเท่าเดิม สำหรับสูตรเคมีหรือเลขชี้กำลัง ให้คงความหมายด้วยองค์ประกอบ HTML ที่เหมาะสม"
+    ]
+  },
+  {
+    "id": "badge-shift",
+    "en": [
+      "Raise a badge by a measured amount",
+      "A positive length raises an inline box. A negative length lowers it. A percentage uses the element’s own line height. The badge has a 12px font and a 16px line height, so `25%` raises its baseline by 4px relative to the surrounding text. Changing just the parent’s line height leaves that offset intact.",
+      "Try a larger percentage while watching the height of the entire paragraph. The browser fits the shifted badge into the line, so the distance to the line above can increase."
+    ],
+    "tw": [
+      "精確上移徽章",
+      "正長度讓行內盒往上，負長度讓它往下。百分比依據元素本身的行高計算。徽章字級為 12px，行高為 16px，因此 `25%` 會讓它的基線比周圍文字高 4px。只改父元素的行高不影響這段位移。",
+      "試著提高百分比，同時觀察整段的高度。瀏覽器要讓這一行容得下移動後的徽章，與上一行之間的距離可能因此增加。"
+    ],
+    "cn": [
+      "精确上移徽章",
+      "正长度让行内盒向上，负长度让它向下。百分比根据元素本身的行高计算。徽章字号为 12px，行高为 16px，因此 `25%` 会让它的基线比周围文字高 4px。只改父元素的行高不影响这段位移。",
+      "试着提高百分比，同时观察整段的高度。浏览器要让这一行容得下移动后的徽章，与上一行之间的距离可能因此增加。"
+    ],
+    "ja": [
+      "バッジを決まった量だけ上げる",
+      "正の長さはインラインボックスを上げ、負の長さは下げます。パーセントの基準は要素自身の行の高さです。バッジのフォントサイズは 12px、行の高さは 16px なので、`25%` でベースラインは周りの文字より 4px 高くなります。親の行の高さだけを変えても移動量は変わりません。",
+      "段落全体の高さを見ながらパーセントを増やしてみてください。ブラウザーが移動後のバッジを行に収めるため、上の行との距離が広がることがあります。"
+    ],
+    "ko": [
+      "배지를 정확한 거리만큼 올리기",
+      "길이가 양수면 인라인 상자를 올리고 음수면 내립니다. 백분율은 요소 자체의 줄 높이를 기준으로 합니다. 배지의 글꼴 크기는 12px, 줄 높이는 16px이므로 `25%`를 지정하면 기준선이 주변 글자보다 4px 높아집니다. 부모의 줄 높이만 바꿔도 이 거리는 그대로입니다.",
+      "문단 전체 높이를 관찰하며 백분율을 늘려 봅니다. 브라우저가 이동한 배지를 줄에 맞춰 넣으므로 윗줄과의 거리가 늘어날 수 있습니다."
+    ],
+    "th": [
+      "ยกป้ายขึ้นตามระยะที่คำนวณได้",
+      "ความยาวบวกยกกล่องอินไลน์ขึ้น ค่าลบเลื่อนลง ส่วนเปอร์เซ็นต์อิงความสูงบรรทัดขององค์ประกอบเอง ป้ายนี้มีฟอนต์ขนาด 12px และความสูงบรรทัด 16px ค่า `25%` จึงยกเส้นฐานของป้ายให้สูงกว่าข้อความรอบ ๆ 4px เปลี่ยนแค่ความสูงบรรทัดขององค์ประกอบแม่แล้วระยะยกจะคงเดิม",
+      "ลองเพิ่มเปอร์เซ็นต์พร้อมดูความสูงของทั้งย่อหน้า เบราว์เซอร์ต้องจัดพื้นที่ในบรรทัดให้พอสำหรับป้ายที่เลื่อนแล้ว ระยะห่างจากบรรทัดด้านบนจึงอาจเพิ่มขึ้น"
+    ],
+    "css": ".product {\n  font: 20px/1.3 sans-serif;\n}\n\n.product span {\n  font: 12px/16px sans-serif;\n  vertical-align: 25%;\n}",
+    "html": "<p class=\"product\">Plans<br>Studio <span>NEW</span></p>"
+  },
+  {
+    "id": "image-strip",
+    "en": [
+      "Identify the strip below an image",
+      "Give the parent a visible background and inspect the bottom of an inline image. A strip may remain even with all margins and padding at zero. The parent reserves room under the baseline for descending letters like g and p. The image stops at the baseline, leaving that part of the line exposed.",
+      "When the image is a standalone illustration, `display: block` removes it from the line. If the image belongs inside a sentence, try `vertical-align: bottom` and check how it lines up with nearby punctuation. Setting the parent’s line height to zero can cause trouble when a caption or other text is added later."
+    ],
+    "tw": [
+      "找出圖片下方細縫的來源",
+      "替父元素加上看得見的背景，檢查行內圖片的底部。即使內距與外距都為零，仍可能留下一條細縫。父元素會在基線下為 g、p 這類向下延伸的字母預留空間。圖片只到基線為止，因此露出了這段背景。",
+      "獨立插圖可用 `display: block` 讓圖片離開文字行。如果圖片屬於句子的一部分，試試 `vertical-align: bottom`，檢查它與附近標點的相對位置。把父元素的行高設為零，之後加上圖說或其他文字時可能會出問題。"
+    ],
+    "cn": [
+      "找出图片下方细缝的来源",
+      "给父元素加上可见的背景，检查行内图片的底部。即使内外边距都为零，仍可能留下一条细缝。父元素会在基线下为 g、p 这类向下延伸的字母预留空间。图片只到基线为止，因此露出了这段背景。",
+      "独立插图可用 `display: block` 让图片离开文本行。如果图片属于句子的一部分，试试 `vertical-align: bottom`，检查它与附近标点的相对位置。把父元素的行高设为零，之后加上图注或其他文字时可能会出问题。"
+    ],
+    "ja": [
+      "画像の下に残る帯の正体",
+      "親に背景色を付けてインライン画像の下を調べます。マージンもパディングもゼロなのに細い帯が残ることがあります。親は g や p のように下に伸びる文字のため、ベースラインの下にも空間を確保します。画像はベースラインまでなので、その分だけ行の背景が見えます。",
+      "単独の挿絵なら `display: block` で画像を文字の行から外せます。文中の画像なら `vertical-align: bottom` を試し、隣の句読点との位置関係を確認します。親の行の高さをゼロにすると、後からキャプションなどの文字を追加したときに支障が出る場合があります。"
+    ],
+    "ko": [
+      "이미지 아래에 남는 띠의 정체",
+      "부모에 눈에 띄는 배경색을 넣고 인라인 이미지의 아래쪽을 살펴봅니다. 안팎 여백이 모두 0인데도 가는 띠가 남을 수 있습니다. 부모는 g나 p처럼 아래로 뻗은 글자를 위해 기준선 아래에도 공간을 둡니다. 이미지는 기준선에서 끝나므로 그만큼 배경이 드러납니다.",
+      "독립된 삽화라면 `display: block`으로 이미지를 텍스트 줄에서 빼냅니다. 문장 속 이미지라면 `vertical-align: bottom`을 적용해 주변 문장 부호와 어떻게 맞는지 확인합니다. 부모의 줄 높이를 0으로 만들면 나중에 설명문 등 텍스트를 추가할 때 문제가 생길 수 있습니다."
+    ],
+    "th": [
+      "หาที่มาของแถบใต้รูปภาพ",
+      "ใส่สีพื้นหลังให้เห็นชัดที่องค์ประกอบแม่แล้วตรวจด้านล่างของภาพอินไลน์ แม้ระยะขอบทั้งด้านในและด้านนอกจะเป็นศูนย์ ก็อาจยังเห็นแถบเล็ก ๆ องค์ประกอบแม่กันที่ใต้เส้นฐานให้ตัวอักษรที่มีส่วนยื่นลงมาอย่าง g และ p เมื่อภาพจบที่เส้นฐานจึงเห็นพื้นหลังของบรรทัดส่วนนั้น",
+      "ถ้าภาพประกอบแยกอยู่ลำพัง ใช้ `display: block` เพื่อเอาภาพออกจากบรรทัดข้อความ ถ้าภาพอยู่ในประโยค ลอง `vertical-align: bottom` แล้วดูแนวเทียบกับเครื่องหมายวรรคตอนใกล้ ๆ การตั้งความสูงบรรทัดขององค์ประกอบแม่เป็นศูนย์อาจสร้างปัญหาเมื่อเพิ่มคำบรรยายภาพหรือข้อความอื่นในภายหลัง"
+    ]
+  },
+  {
+    "id": "table-cells",
+    "en": [
+      "Center content in a table row",
+      "In a table the cell aligns its content within the space supplied by the row. Here the item description needs two lines. The quantity takes one. Set `middle` on the quantity cell to center it across that extra height. Change the value to `top` if the number should track the first line of the description.",
+      "Inspect the cell itself when this has no effect. A percentage offset such as the one used on the badge does not move a table cell’s contents that distance. To shift just one symbol, wrap that symbol in an inline element and adjust it there."
+    ],
+    "tw": [
+      "讓儲存格內容垂直置中",
+      "表格裡的儲存格會在整列提供的空間內對齊內容。這裡的品項說明需要兩行，數量只需一行。在數量儲存格設定 `middle` 就能利用多出來的高度置中。如果數字應該跟著說明的第一行，改用 `top`。",
+      "看不到效果時檢查儲存格本身。像徽章那樣使用百分比位移，無法讓儲存格內容移動該段距離。如果只要移動一個符號，用行內元素包住它，再調整該元素的位置。"
+    ],
+    "cn": [
+      "让单元格内容垂直居中",
+      "表格里的单元格会在整行提供的空间内对齐内容。这里的商品说明需要两行，数量只需一行。在数量单元格设置 `middle` 就能利用多出来的高度居中。如果数字应该跟着说明的第一行，改用 `top`。",
+      "看不到效果时检查单元格本身。像徽章那样使用百分比偏移，无法让单元格内容移动那段距离。如果只要移动一个符号，用行内元素包住它，再调整该元素的位置。"
+    ],
+    "ja": [
+      "表の行でセルの中身を中央に置く",
+      "表では行の高さを使ってセルの中身を揃えます。ここでは商品の説明に二行、数量に一行を使います。数量のセルに `middle` を指定すると余った高さを使って中央に揃えられます。数字を説明の一行目に合わせるなら `top` に変えます。",
+      "効果がなければセル自体を調べます。バッジで使ったパーセント指定では、セルの中身をその距離だけ動かすことはできません。記号一つだけを動かすなら、インライン要素で囲んでその要素で調整します。"
+    ],
+    "ko": [
+      "표의 행 안에서 셀 내용 가운데 맞추기",
+      "표에서는 행이 제공하는 공간 안에서 셀 내용을 정렬합니다. 여기서는 상품 설명이 두 줄이고 수량은 한 줄입니다. 수량 셀에 `middle`을 지정하면 남은 높이를 이용해 가운데에 맞춥니다. 숫자를 설명의 첫 줄에 맞추려면 `top`으로 바꿉니다.",
+      "효과가 없다면 셀 자체를 검사합니다. 배지에서 사용한 백분율로는 셀 내용을 그만큼 이동시킬 수 없습니다. 기호 하나만 옮기려면 인라인 요소로 감싸고 그 요소에서 위치를 조정합니다."
+    ],
+    "th": [
+      "จัดเนื้อหาเซลล์ให้อยู่กลางแถวตาราง",
+      "ในตาราง เซลล์จะจัดเนื้อหาภายในพื้นที่ที่แถวมอบให้ ตัวอย่างนี้ใช้คำอธิบายสินค้าสองบรรทัดและจำนวนเพียงบรรทัดเดียว กำหนด `middle` ที่เซลล์จำนวนเพื่อใช้ความสูงที่เหลือจัดตัวเลขไว้ตรงกลาง เปลี่ยนเป็น `top` ถ้าต้องการให้ตัวเลขตรงกับบรรทัดแรกของคำอธิบาย",
+      "ถ้าไม่เห็นผล ให้ตรวจที่เซลล์เอง การเลื่อนด้วยเปอร์เซ็นต์แบบที่ใช้กับป้ายไม่สามารถย้ายเนื้อหาเซลล์ไปตามระยะนั้นได้ หากต้องการเลื่อนเพียงสัญลักษณ์เดียว ให้ครอบด้วยองค์ประกอบอินไลน์แล้วปรับที่องค์ประกอบนั้น"
+    ],
+    "css": ".order td {\n  padding: 0.5rem;\n  border: 1px solid;\n  vertical-align: top;\n}\n\n.order .quantity {\n  vertical-align: middle;\n}",
+    "html": "<table class=\"order\">\n  <tr>\n    <td>Field notes<br>Paperback</td>\n    <td class=\"quantity\">4</td>\n  </tr>\n</table>",
+    "source": "https://www.w3.org/TR/CSS22/tables.html#height-layout"
+  },
+  {
+    "id": "overflow-baseline",
+    "en": [
+      "Why does clipping move the badge?",
+      "Return to the NEW badge. On `.product span`, set `display: inline-block` and replace `25%` with `baseline`. An inline block with visible overflow can share its last text baseline with surrounding text. Changing its overflow to `hidden` makes the browser align the bottom margin edge instead. A badge can jump even when no ink is clipped. Toggle overflow while watching the neighboring letters. If the bottom edge now touches their baseline, the change came from baseline selection. Choose an explicit alignment for the badge or move the clipping to an inner box."
+    ],
+    "tw": [
+      "裁切徽章後為何位置改變？",
+      "回到 NEW 徽章的例子。在 `.product span` 加上 `display: inline-block`，把 `25%` 改成 `baseline`。溢位可見的行內區塊能讓最後一行文字與周圍文字共用基線。將溢位改為 `hidden` 後，瀏覽器會改用外距下緣對齊。即使沒有筆畫被裁掉，徽章也可能跳動。切換溢位設定時觀察旁邊的字母。若下緣現在貼著它們的基線，就表示差異來自基線的選擇。可以明確指定徽章的對齊方式，或把裁切移到內層盒子。"
+    ],
+    "cn": [
+      "裁剪徽章后为什么位置会变？",
+      "回到 NEW 徽章的例子。在 `.product span` 加上 `display: inline-block`，把 `25%` 改成 `baseline`。溢出可见的行内块能让最后一行文字与周围文字共用基线。将溢出改为 `hidden` 后，浏览器会改用外边距下缘对齐。即使没有笔画被裁掉，徽章也可能跳动。切换溢出设置时观察旁边的字母。如果下缘现在贴着它们的基线，就表示差异来自基线的选择。可以明确指定徽章的对齐方式，或把裁剪移到内层盒子。"
+    ],
+    "ja": [
+      "バッジの切り取りで位置が変わる理由",
+      "NEW のバッジに戻り、`.product span` に `display: inline-block` を追加して `25%` を `baseline` に変えます。はみ出しが可視のインラインブロックでは最終行の文字と周囲の文字がベースラインを共有できます。はみ出しを `hidden` にするとブラウザーは下側のマージン辺を揃えます。文字が少しも欠けなくてもバッジが動くことがあります。隣の文字を見ながらはみ出しの設定を切り替え、下端が文字のベースラインに乗るようなら、基準線の選び方が変わった結果です。バッジの揃え方を明示するか、内側のボックスで切り取ります。"
+    ],
+    "ko": [
+      "배지를 자르면 위치가 바뀌는 이유",
+      "NEW 배지 예제로 돌아가 `.product span`에 `display: inline-block`을 추가하고 `25%`를 `baseline`으로 바꿉니다. 넘치는 내용이 보이는 인라인 블록은 마지막 텍스트 줄과 주변 글자가 기준선을 공유할 수 있습니다. 넘침을 `hidden`으로 바꾸면 브라우저는 바깥 여백의 아래쪽 가장자리를 맞춥니다. 글자 획이 잘리지 않아도 배지가 움직일 수 있습니다. 주변 글자를 보면서 넘침 설정을 전환해 봅니다. 아래쪽 가장자리가 글자 기준선에 닿게 된다면 기준선 선택이 달라진 것입니다. 배지의 정렬을 명시하거나 안쪽 상자가 자르도록 옮깁니다."
+    ],
+    "th": [
+      "ทำไมป้ายจึงขยับเมื่อเปิดการตัดส่วนเกิน",
+      "กลับไปที่ตัวอย่างป้าย NEW ในกฎ `.product span` ให้เพิ่ม `display: inline-block` แล้วเปลี่ยน `25%` เป็น `baseline` อินไลน์บล็อกที่แสดงส่วนล้นสามารถใช้เส้นฐานของบรรทัดสุดท้ายร่วมกับข้อความรอบ ๆ เมื่อเปลี่ยนการจัดการส่วนล้นเป็น `hidden` เบราว์เซอร์จะใช้ขอบล่างที่รวมระยะขอบนอกแทน ป้ายอาจขยับแม้เส้นตัวอักษรจะไม่ถูกตัด ลองสลับค่าโดยดูตัวอักษรข้าง ๆ ถ้าขอบล่างมาชิดเส้นฐานของตัวอักษรเหล่านั้น แสดงว่าเกิดจากการเลือกเส้นฐาน ให้กำหนดการจัดแนวป้ายอย่างชัดเจนหรือย้ายการตัดส่วนเกินไปไว้ที่กล่องด้านใน"
+    ]
+  }
+]

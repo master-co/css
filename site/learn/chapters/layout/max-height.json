@@ -1,0 +1,122 @@
+[
+  {
+    "id": "measure-the-hidden-rows",
+    "en": [
+      "Locate the last visible row",
+      "Each row in the preview takes `32px`, including padding. Four rows require `128px`. After applying `max-h(76)` to their parent, two rows fit and `12px` of the third remain visible at the top scroll position. The last `52px` are still present inside the list.",
+      "Inspect `clientHeight` and `scrollHeight`. In this borderless example, expect `76` and `128` respectively. Scroll to the end. The bottom edge of D should meet the bottom edge of the scrolling region. Remove C and D and the list contracts to `64px`, below the cap."
+    ],
+    "tw": [
+      "找出最後看得到的那一列",
+      "預覽中每列連同內距佔 `32px`，四列需要 `128px`。在父元素套用 `max-h(76)` 後，捲動位置在最上方時，能看到完整兩列和第三列的 `12px`。最後的 `52px` 還在清單裡。",
+      "檢查 `clientHeight` 和 `scrollHeight`。在這個沒有邊框的例子中，預期分別為 `76` 和 `128`。捲到底時，D 的下緣應與捲動區的下緣對齊。移除 C 和 D，清單會縮到 `64px`，低於上限。"
+    ],
+    "cn": [
+      "找出最后看得见的那一行",
+      "预览中每行连同内边距占 `32px`，四行需要 `128px`。在父元素应用 `max-h(76)` 后，滚动位置在最上方时，能看到完整两行和第三行的 `12px`。最后的 `52px` 仍在列表里。",
+      "检查 `clientHeight` 和 `scrollHeight`。在这个没有边框的示例中，预期分别为 `76` 和 `128`。滚动到底部时，D 的下缘应与滚动区的下缘对齐。移除 C 和 D，列表会缩到 `64px`，低于上限。"
+    ],
+    "ja": [
+      "どの行まで見えるか調べる",
+      "プレビューでは各行がパディング込みで `32px` を使い、4 行で `128px` 必要です。親に `max-h(76)` を付けると、先頭までスクロールした状態で 2 行と 3 行目の `12px` が見えます。残りの `52px` もリスト内にあります。",
+      "`clientHeight` と `scrollHeight` を確認します。この例には境界線がないため、順に `76` と `128` です。最後までスクロールすると D の下端とスクロール領域の下端がそろいます。C と D を外すと、リストは上限より低い `64px` に縮みます。"
+    ],
+    "ko": [
+      "마지막으로 보이는 행 확인하기",
+      "미리보기에서 한 행은 안쪽 여백을 포함해 `32px`이고 네 행은 `128px`입니다. 부모에 `max-h(76)`을 적용한 뒤 맨 위로 스크롤하면 두 행 전체와 세 번째 행의 `12px`이 보입니다. 나머지 `52px`도 목록 안에 남아 있습니다.",
+      "`clientHeight`와 `scrollHeight`를 확인합니다. 테두리가 없는 이 예제에서 각각 `76`과 `128`입니다. 끝까지 스크롤하면 D의 아래 끝이 스크롤 영역의 아래 끝과 맞아야 합니다. C와 D를 제거하면 목록은 상한보다 낮은 `64px`로 줄어듭니다."
+    ],
+    "th": [
+      "หาแถวสุดท้ายที่มองเห็น",
+      "แต่ละแถวในตัวอย่างใช้ `32px` รวมระยะขอบใน สี่แถวต้องใช้ `128px` เมื่อใช้ `max-h(76)` ที่องค์ประกอบแม่แล้วเลื่อนขึ้นบนสุด จะเห็นเต็มสองแถวและอีก `12px` ของแถวที่สาม ส่วนที่เหลือ `52px` ยังอยู่ในรายการ",
+      "ตรวจ `clientHeight` และ `scrollHeight` ในตัวอย่างที่ไม่มีเส้นขอบนี้ ควรได้ `76` และ `128` ตามลำดับ เลื่อนลงจนสุด ขอบล่างของ D ควรตรงกับขอบล่างของบริเวณเลื่อน ลบ C และ D แล้วรายการจะหดเหลือ `64px` ซึ่งต่ำกว่าค่าสูงสุด"
+    ]
+  },
+  {
+    "id": "ceiling-source",
+    "keys": [
+      "none",
+      "76px",
+      "100%",
+      "min(20rem, 50svh)"
+    ],
+    "en": [
+      "Choose the reference height",
+      "Remove the upper limit to let a list extend the page. This often works well when the page already scrolls.",
+      "Set a predictable ceiling for a compact preview. Test larger fonts because a fixed number of pixels cannot guarantee a fixed number of complete rows.",
+      "Use the height of a definite containing block. In an ordinary content-sized parent this percentage can leave the list effectively uncapped.",
+      "Stop at the smaller of a font-relative length and part of the small viewport height. Useful for a panel that should leave other controls visible."
+    ],
+    "tw": [
+      "選擇高度的基準",
+      "移除上限，讓清單延長整個頁面。若頁面本來就能捲動，這通常很合用。",
+      "為精簡預覽設定明確上限。請測試放大字級的情況，因為固定的像素數無法保證顯示固定數量的完整列。",
+      "使用包含塊已確定的高度。若一般父元素的高度隨內容而定，這個百分比可能無法有效限制清單高度。",
+      "取相對於字級的長度和小型檢視區部分高度中較小的值。適合需要讓其他控制項保持可見的面板。"
+    ],
+    "cn": [
+      "选择高度的基准",
+      "移除上限，让列表延长整个页面。若页面本来就能滚动，这通常很合用。",
+      "为精简预览设置明确上限。请测试放大字号的情况，因为固定的像素数无法保证显示固定数量的完整行。",
+      "使用包含块已确定的高度。若普通父元素的高度随内容而定，这个百分比可能无法有效限制列表高度。",
+      "取相对于字号的长度和小视口部分高度中较小的值。适合需要让其他控件保持可见的面板。"
+    ],
+    "ja": [
+      "基準の高さを選ぶ",
+      "上限を外してリストに合わせてページを伸ばします。もともとページをスクロールできる場合に適しています。",
+      "小さなプレビューの上限を固定します。固定ピクセル数で一定の行数が完全に見える保証はないので、大きな文字でも試します。",
+      "確定した包含ブロックの高さを使います。通常の親の高さが内容に依存すると、割合では実質的に上限が効かない場合があります。",
+      "文字サイズに応じた長さと小さなビューポートの高さの一部を比べ、小さい方に抑えます。他の操作部品を見えるままにしたいパネルに便利です。"
+    ],
+    "ko": [
+      "높이 기준 선택하기",
+      "상한을 제거해 목록이 페이지를 늘리게 합니다. 페이지가 이미 스크롤될 때 유용합니다.",
+      "작은 미리보기에 예측 가능한 상한을 둡니다. 고정된 픽셀 수가 항상 같은 수의 온전한 행을 보장하지는 않으므로 큰 글자에서도 테스트합니다.",
+      "확정된 컨테이닝 블록의 높이를 사용합니다. 내용에 따라 높이가 정해지는 일반 부모에서는 이 백분율이 사실상 목록 높이를 제한하지 못할 수 있습니다.",
+      "글꼴에 비례하는 길이와 작은 뷰포트 높이의 일부 중 더 작은 값으로 제한합니다. 다른 컨트롤이 계속 보여야 하는 패널에 유용합니다."
+    ],
+    "th": [
+      "เลือกความสูงอ้างอิง",
+      "เอาค่าสูงสุดออกเพื่อให้รายการขยายหน้า เหมาะเมื่อหน้าเว็บเลื่อนได้อยู่แล้ว",
+      "กำหนดขีดจำกัดที่แน่นอนให้ตัวอย่างขนาดกะทัดรัด ทดสอบเมื่อขยายตัวอักษร เพราะจำนวนพิกเซลคงที่ไม่รับประกันว่าจะเห็นแถวเต็มจำนวนเดิม",
+      "ใช้ความสูงของบล็อกอ้างอิงที่มีค่าแน่นอน ในองค์ประกอบแม่ทั่วไปที่สูงตามเนื้อหา เปอร์เซ็นต์นี้อาจไม่จำกัดความสูงรายการจริง",
+      "เลือกค่าน้อยกว่าระหว่างความยาวตามขนาดตัวอักษรกับส่วนหนึ่งของความสูงวิวพอร์ตขนาดเล็ก เหมาะกับแผงที่ยังต้องให้เห็นตัวควบคุมอื่น"
+    ]
+  },
+  {
+    "id": "can-everyone-reach-the-end",
+    "en": [
+      "Can everyone reach the last result?",
+      "Keep the result count outside the capped list so it stays visible. This region has a heading for its accessible name and a tab stop for keyboard scrolling. Move focus there, use Page Down, then Tab again to verify that focus can leave the region. Try a touch gesture inside and outside the list.",
+      "If the panel still expands, inspect `min-height` on the same element. A larger minimum can defeat the limit. If the panel fits but later rows overlap what follows, check which element owns `overflow-y`."
+    ],
+    "tw": [
+      "每個人都能看到最後一筆嗎？",
+      "將結果筆數放在受限清單之外，讓它持續顯示。這個區域以標題作為無障礙名稱，並提供鍵盤捲動用的焦點停留點。移入焦點後按 Page Down，再按 Tab 確認能離開該區。在清單內外都試試觸控捲動。",
+      "若面板仍繼續增高，請檢查同一元素的 `min-height`。更大的下限會使上限失效。若面板尺寸符合預期，但後幾列蓋住下方內容，請確認 `overflow-y` 設在哪個元素上。"
+    ],
+    "cn": [
+      "每个人都能看到最后一条吗？",
+      "将结果数量放在受限列表之外，让它持续显示。这个区域以标题作为无障碍名称，并提供键盘滚动用的焦点停靠点。移入焦点后按 Page Down，再按 Tab 确认能离开该区。在列表内外都试试触控滚动。",
+      "若面板仍继续增高，请检查同一元素的 `min-height`。更大的下限会使上限失效。若面板尺寸符合预期，但后几行盖住下方内容，请确认 `overflow-y` 设置在哪个元素上。"
+    ],
+    "ja": [
+      "誰でも最後の結果にたどり着けるか",
+      "結果の件数を上限のあるリストの外に置き、常に見えるようにします。この領域では見出しをアクセシブルな名前にし、キーボードでスクロールできるようにフォーカス可能にします。フォーカスを移して Page Down を押し、次に Tab で領域から出られるか確認します。リストの内外でタッチ操作も試します。",
+      "まだパネルが伸びるなら同じ要素の `min-height` を確認します。大きな下限は上限に優先します。パネルが収まっても後半の行が次の内容に重なるなら、`overflow-y` の指定先を確認します。"
+    ],
+    "ko": [
+      "누구나 마지막 결과에 도달할 수 있을까?",
+      "결과 개수를 높이가 제한된 목록 밖에 두어 계속 보이게 합니다. 이 영역은 제목을 접근 가능한 이름으로 쓰고 키보드 스크롤을 위해 포커스를 받을 수 있습니다. 포커스를 옮겨 Page Down을 누르고 다시 Tab으로 영역을 나갈 수 있는지 확인하세요. 목록 안팎에서 터치 동작도 시험합니다.",
+      "패널이 계속 커지면 같은 요소의 `min-height`를 확인하세요. 더 큰 하한이 상한에 우선할 수 있습니다. 패널은 들어가지만 뒷부분 행이 다음 내용을 덮으면 `overflow-y`가 어느 요소에 적용되었는지 확인합니다."
+    ],
+    "th": [
+      "ทุกคนเข้าถึงผลลัพธ์สุดท้ายได้หรือไม่",
+      "วางจำนวนผลลัพธ์ไว้นอกรายการที่จำกัดความสูงเพื่อให้เห็นเสมอ บริเวณนี้ใช้หัวข้อเป็นชื่อสำหรับเทคโนโลยีสิ่งอำนวยความสะดวกและรับโฟกัสเพื่อเลื่อนด้วยแป้นพิมพ์ได้ ย้ายโฟกัสเข้าไป กด Page Down แล้วกด Tab อีกครั้งเพื่อตรวจว่าออกจากบริเวณได้ ลองเลื่อนด้วยการสัมผัสทั้งในและนอกรายการ",
+      "หากแผงยังขยาย ให้ตรวจ `min-height` ที่องค์ประกอบเดียวกัน ค่าต่ำสุดที่มากกว่าอาจมีผลเหนือค่าสูงสุด หากแผงพอดีแต่แถวท้ายทับเนื้อหาถัดไป ให้ตรวจว่าใช้ `overflow-y` ที่องค์ประกอบใด"
+    ],
+    "css": ".results {\n  max-height: min(6rem, 50svh);\n  overflow-y: auto;\n}\n.results p { line-height: 2rem; margin: 0; }",
+    "html": "<h2 id=\"title\">Results (5)</h2>\n<section class=\"results\" tabindex=\"0\" aria-labelledby=\"title\">\n  <p>A</p><p>B</p><p>C</p><p>D</p><p>E</p>\n</section>\n<button type=\"button\" tabindex=\"0\">Done</button>",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow#accessibility"
+  }
+]

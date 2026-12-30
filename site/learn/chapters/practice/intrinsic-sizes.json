@@ -1,0 +1,188 @@
+[
+  {
+    "id": "word-widths",
+    "keys": [
+      "min-content",
+      "max-content",
+      "fit-content"
+    ],
+    "en": [
+      "Measure the same phrase three ways",
+      "The longest word is `Apricot`, seven letters. The two shorter words fit on the next line with one space. The box needs about `7ch` in this monospace font. Taking all possible soft breaks establishes the width. The final text layout can still fit several words on one line.",
+      "Ignore the two optional breaks. Seven letters, a space, three letters, another space and three more letters add up to `15ch`. The result extends past the `11ch` section.",
+      "The available width lies between the two intrinsic sizes. This box uses `11ch`. That is enough for `Apricot tea` on the first line, leaving `cup` for the second. The word count on each line now differs from the narrowest layout."
+    ],
+    "tw": [
+      "用三種方式量同一句話",
+      "最長的單字是 `Apricot`，共有七個字母。另外兩個短字加一個空格，剛好可以一起排在下一行。這個等寬字型下，盒子大約需要 `7ch`。量寬度時會考慮所有允許的軟換行位置，最後排版時仍能把幾個單字放在同一行。",
+      "忽略兩個可選的斷行位置。七個字母、一個空格、三個字母、另一個空格，再加三個字母，一共 `15ch`。結果會超出 `11ch` 的區段。",
+      "可用寬度介於兩種固有尺寸之間，這個盒子採用 `11ch`。第一行剛好放得下 `Apricot tea`，`cup` 留到第二行。每行的單字分配和最窄的配置不同。"
+    ],
+    "cn": [
+      "用三种方式测量同一句话",
+      "最长的单词是 `Apricot`，共有七个字母。另外两个短词加一个空格，刚好能一起排在下一行。在这个等宽字体下，盒子大约需要 `7ch`。测量宽度时会考虑所有允许的软换行位置，最终排版时仍能把几个单词放在同一行。",
+      "忽略两个可选的断行位置。七个字母、一个空格、三个字母、另一个空格，再加三个字母，总共 `15ch`。结果会超出 `11ch` 的区块。",
+      "可用宽度介于两种固有尺寸之间，这个盒子采用 `11ch`。第一行正好能放下 `Apricot tea`，`cup` 留到第二行。每行的单词分配和最窄的布局不同。"
+    ],
+    "ja": [
+      "同じ語句を 3 通りで測る",
+      "最長の単語 `Apricot` は 7 文字です。残る短い 2 語は空白 1 つと一緒に次の行に収まります。この等幅フォントで必要な幅は約 `7ch` です。幅の計算ではすべての任意の折り返し位置を考慮しますが、実際の組版では複数の単語が 1 行に入ります。",
+      "2 か所の任意の折り返しを無視します。7 文字、空白、3 文字、空白、3 文字で、合計 `15ch` です。幅 `11ch` のセクションからはみ出ます。",
+      "利用可能な幅が 2 つの内在サイズの間にあるため、幅は `11ch` です。最初の行に `Apricot tea` が収まり、`cup` が次の行に残ります。最も狭い場合とは各行の単語の組み合わせが変わります。"
+    ],
+    "ko": [
+      "같은 문구를 세 가지로 측정하기",
+      "가장 긴 단어 `Apricot`은 일곱 글자입니다. 짧은 두 단어는 공백 하나와 함께 다음 줄에 들어갑니다. 이 고정폭 글꼴에서 상자에 약 `7ch`가 필요합니다. 너비를 잴 때는 가능한 모든 자동 줄바꿈 지점을 고려하지만 실제로 배치할 때는 여러 단어가 한 줄에 들어갈 수 있습니다.",
+      "두 번의 자동 줄바꿈 기회를 무시합니다. 일곱 글자, 공백, 세 글자, 공백, 다시 세 글자를 더하면 `15ch`입니다. 너비 `11ch`인 섹션을 넘습니다.",
+      "쓸 수 있는 너비가 두 고유 크기 사이에 있으므로 이 상자는 `11ch`를 씁니다. 첫 줄에는 `Apricot tea`가 들어가고 `cup`은 둘째 줄에 남습니다. 너비가 가장 좁을 때와 줄마다 들어가는 단어 수가 다릅니다."
+    ],
+    "th": [
+      "วัดวลีเดียวกันสามแบบ",
+      "คำยาวที่สุดคือ `Apricot` มีเจ็ดตัวอักษร อีกสองคำสั้นกับหนึ่งช่องว่างอยู่บรรทัดถัดไปด้วยกันได้ กล่องนี้ต้องใช้ประมาณ `7ch` ในแบบอักษรความกว้างคงที่ การวัดความกว้างจะพิจารณาจุดตัดบรรทัดอัตโนมัติทั้งหมด แต่ตอนจัดข้อความจริงยังวางหลายคำบนบรรทัดเดียวกันได้",
+      "ข้ามจุดตัดบรรทัดอัตโนมัติทั้งสองแห่ง เจ็ดตัวอักษร ช่องว่าง สามตัวอักษร ช่องว่าง และอีกสามตัว รวมเป็น `15ch` ผลจึงล้นส่วนครอบกว้าง `11ch`",
+      "ความกว้างที่ใช้ได้อยู่ระหว่างขนาดตามเนื้อหาสองค่า กล่องนี้จึงใช้ `11ch` บรรทัดแรกพอดีกับ `Apricot tea` เหลือ `cup` ไว้บรรทัดที่สอง จำนวนคำในแต่ละบรรทัดจึงต่างจากตอนแคบที่สุด"
+    ],
+    "source": "https://www.w3.org/TR/css-sizing-3/#fit-content-size"
+  },
+  {
+    "id": "clamp-room",
+    "en": [
+      "Squeeze the parent below the longest word",
+      "For a normal block with a definite amount of available width and no extra spacing, `fit-content` is bounded by the minimum and maximum intrinsic widths. Try the example with the section at `5ch`, `11ch` and `18ch`. Its label uses about `7ch`, `11ch` and `15ch`, respectively. In the first case the label does overflow.",
+      "A compact badge that must stay inside its parent needs another constraint. Apply `max-width: 100%` and allow suitable breaks. With `w-fit max-w-full` in Master CSS, inspect both declarations and decide where the label may wrap. A short unbreakable date may warrant more space in the parent."
+    ],
+    "tw": [
+      "把父元素縮到比最長的單字還窄",
+      "一般區塊的可用寬度明確，且沒有額外間距時，`fit-content` 會受到最小與最大固有寬度限制。試著把區段分別設為 `5ch`、`11ch` 和 `18ch`。標籤約為 `7ch`、`11ch` 和 `15ch`。第一種情況確實會溢位。",
+      "如果小徽章必須待在父元素內，還得加一道限制。設為 `max-width: 100%`，再允許適當的換行。使用 Master CSS 的 `w-fit max-w-full` 時，請檢查兩條宣告，並決定標籤能在哪裡斷行。若是一小段不可拆開的日期，可能更適合替父元素留多一點空間。"
+    ],
+    "cn": [
+      "把父元素缩到比最长的单词还窄",
+      "普通块的可用宽度明确，且没有额外间距时，`fit-content` 会受到最小和最大固有宽度限制。试着把区块分别设为 `5ch`、`11ch` 和 `18ch`。标签约为 `7ch`、`11ch` 和 `15ch`。第一种情况确实会溢出。",
+      "如果小徽章必须留在父元素内，还需要另一道限制。设置 `max-width: 100%`，再允许适当的换行。使用 Master CSS 的 `w-fit max-w-full` 时，检查两条声明，并决定标签可以在哪里断行。如果是一段不能拆开的日期，可能更适合给父元素多留一些空间。"
+    ],
+    "ja": [
+      "親を最長の単語より狭くする",
+      "余分な間隔がなく、利用可能な幅が決まった通常のブロックでは、`fit-content` は内在幅の最小値と最大値に制限されます。例のセクションを `5ch`、`11ch`、`18ch` に変えてみます。ラベルは順に約 `7ch`、`11ch`、`15ch` です。最初のケースでは実際にはみ出ます。",
+      "小さなバッジを親の中に収めるなら別の制約も必要です。`max-width: 100%` を指定し、適切な位置で折り返せるようにします。Master CSS の `w-fit max-w-full` では両方の宣言を確認し、折り返す位置を決めます。短い日付を分けたくない場合は親の場所を広げてもよいでしょう。"
+    ],
+    "ko": [
+      "부모를 가장 긴 단어보다 좁히기",
+      "사용할 너비가 정해져 있고 여분의 간격이 없는 일반 블록에서 `fit-content`는 최소 고유 너비와 최대 고유 너비 사이로 제한됩니다. 섹션을 `5ch`, `11ch`, `18ch`로 바꿔 보세요. 레이블은 각각 약 `7ch`, `11ch`, `15ch`입니다. 첫 경우에는 실제로 넘칩니다.",
+      "작은 배지가 부모 안에 있어야 한다면 제약을 하나 더 줘야 합니다. `max-width: 100%`를 적용하고 적절한 위치에서 줄바꿈을 허용하세요. Master CSS의 `w-fit max-w-full`을 쓸 때 두 선언을 확인하고 레이블을 어디서 줄바꿈할지 정하세요. 짧은 날짜가 갈라지면 안 된다면 부모에 공간을 더 두는 편이 나을 수 있습니다."
+    ],
+    "th": [
+      "ลดความกว้างตัวครอบให้แคบกว่าคำยาวที่สุด",
+      "สำหรับบล็อกปกติที่มีความกว้างให้ใช้แน่นอนและไม่มีระยะเสริม `fit-content` จะอยู่ระหว่างความกว้างต่ำสุดกับสูงสุดตามเนื้อหา ลองตั้งส่วนครอบเป็น `5ch`, `11ch` และ `18ch` จะได้ป้ายกว้างประมาณ `7ch`, `11ch` และ `15ch` ตามลำดับ กรณีแรกป้ายจะล้นจริง",
+      "ถ้าป้ายขนาดเล็กต้องอยู่ในตัวครอบ ให้เพิ่มข้อจำกัดอีกอย่าง ใช้ `max-width: 100%` แล้วอนุญาตให้ตัดบรรทัดในตำแหน่งที่เหมาะสม เมื่อใช้ `w-fit max-w-full` ใน Master CSS ให้ตรวจการประกาศทั้งสองรายการแล้วเลือกว่าจะตัดข้อความตรงไหน ถ้าเป็นวันที่สั้น ๆ ที่ห้ามแยก อาจเหมาะกว่าที่จะเพิ่มพื้นที่ให้ตัวครอบ"
+    ],
+    "css": "section {\n  width: 5ch;\n  font: 20px/1.5 monospace;\n  outline: 1px dashed;\n}\n\nb {\n  display: block;\n  width: fit-content;\n  font-weight: normal;\n}",
+    "html": "<section lang=\"en\"><b>Apricot tea cup</b></section>",
+    "classes": "w-fit max-w-full"
+  },
+  {
+    "id": "spaces",
+    "en": [
+      "Change a break, keep the letters",
+      "Replace the first regular space with a non-breaking space. The first two words now form one unit for wrapping. The minimum width grows to about `11ch`. Restore the normal space and set `white-space: nowrap`. With both optional breaks disabled, the minimum grows to about `15ch`.",
+      "Now restore normal wrapping and force a line break after the first word. Even at `max-content` the text stays on two lines. Each line needs about `7ch`. A price, a unit and a non-breaking space between them can change the minimum width of an entire table column."
+    ],
+    "tw": [
+      "保留文字，只改斷行位置",
+      "把第一個一般空格換成不換行空格。前兩個單字在換行時就視為一組，最小寬度增加到約 `11ch`。還原一般空格，再設 `white-space: nowrap`。兩個可選的斷點都停用後，最小寬度增加到約 `15ch`。",
+      "接著還原正常換行，並在第一個單字後強制斷行。即使用 `max-content`，文字仍會分成兩行，每行約需 `7ch`。價格與單位之間的一個不換行空格，就可能改變表格一整欄的最小寬度。"
+    ],
+    "cn": [
+      "保留文字，只改断行位置",
+      "把第一个普通空格换成不换行空格。前两个单词在换行时就视为一组，最小宽度增至约 `11ch`。还原普通空格，再设置 `white-space: nowrap`。两个可选断点都禁用后，最小宽度增至约 `15ch`。",
+      "接着还原正常换行，并在第一个单词后强制断行。即使使用 `max-content`，文字仍会分成两行，每行约需 `7ch`。价格与单位之间的一个不换行空格就可能改变表格一整列的最小宽度。"
+    ],
+    "ja": [
+      "同じ文字列で改行だけを変える",
+      "最初の通常の空白を改行しない空白に変えます。先頭の 2 語が一緒に折り返され、最小幅が約 `11ch` に増えます。通常の空白に戻して `white-space: nowrap` を指定します。任意の折り返し 2 か所が無効になり、最小幅は約 `15ch` になります。",
+      "通常の折り返しに戻し、最初の単語の後で強制的に改行します。`max-content` でもテキストは 2 行のままです。各行に約 `7ch` 必要です。金額と単位の間に改行しない空白が 1 つあるだけで表の列全体の最小幅が変わることがあります。"
+    ],
+    "ko": [
+      "글자는 두고 줄바꿈만 바꾸기",
+      "첫 번째 일반 공백을 줄바꿈 없는 공백으로 바꾸세요. 첫 두 단어가 줄바꿈할 때 한 덩어리가 되어 최소 너비가 약 `11ch`로 늘어납니다. 일반 공백으로 돌리고 `white-space: nowrap`을 쓰면 두 줄바꿈 지점 모두 비활성화되어 최소 너비가 약 `15ch`가 됩니다.",
+      "일반 줄바꿈을 복원하고 첫 단어 뒤에 강제로 줄바꿈합니다. `max-content`로도 텍스트는 두 줄입니다. 각 줄에는 약 `7ch`가 필요합니다. 금액과 단위 사이의 줄바꿈 없는 공백 하나가 표의 열 전체 최소 너비를 바꿀 수 있습니다."
+    ],
+    "th": [
+      "คงตัวอักษรไว้แล้วเปลี่ยนจุดขึ้นบรรทัด",
+      "เปลี่ยนช่องว่างแรกเป็นช่องว่างที่ไม่ให้ตัดบรรทัด สองคำแรกจึงต้องขึ้นบรรทัดด้วยกัน ความกว้างขั้นต่ำเพิ่มเป็นประมาณ `11ch` เปลี่ยนกลับเป็นช่องว่างปกติแล้วตั้ง `white-space: nowrap` เมื่อใช้จุดตัดทั้งสองไม่ได้ ความกว้างขั้นต่ำจะเพิ่มเป็นประมาณ `15ch`",
+      "เปิดการตัดบรรทัดตามปกติอีกครั้งแล้วบังคับขึ้นบรรทัดใหม่หลังคำแรก แม้ใช้ `max-content` ข้อความยังอยู่สองบรรทัด แต่ละบรรทัดต้องใช้ประมาณ `7ch` ช่องว่างที่ไม่ให้ตัดบรรทัดเพียงจุดเดียวระหว่างราคากับหน่วยอาจเปลี่ยนความกว้างขั้นต่ำของตารางทั้งคอลัมน์"
+    ],
+    "css": "div { font: 20px/1.5 monospace; }\n.together { width: min-content; }\n.forced { width: max-content; }",
+    "html": "<div lang=\"en\" class=\"together\">Apricot&nbsp;tea cup</div>\n<div lang=\"en\" class=\"forced\">Apricot<br>tea cup</div>"
+  },
+  {
+    "id": "emergency",
+    "en": [
+      "Why two emergency breaks give different minimums",
+      "Inside a narrow fixed column, `overflow-wrap: break-word` and `overflow-wrap: anywhere` can both let a long identifier break. Their contributions to intrinsic sizing differ. With `break-word`, the extra breaks do not count toward the minimum. The unbroken `Apricot` still requests about `7ch` in the example.",
+      "With `anywhere`, the browser can count those extra opportunities when measuring. The same word can now request only `1ch`. That is a measurement of what is possible. For a readable label, give the column room for several characters and test it with the actual data."
+    ],
+    "tw": [
+      "兩種緊急斷行方式的最小寬度為何不同",
+      "在狹窄的固定欄位裡，`overflow-wrap: break-word` 和 `overflow-wrap: anywhere` 都能讓很長的識別碼換行。兩者對固有尺寸的影響有別。`break-word` 額外提供的斷點不參與最小寬度計算。例子裡完整的 `Apricot` 仍會要求約 `7ch`。",
+      "使用 `anywhere` 時，瀏覽器量測時可以把額外斷點算進去。相同的單字現在可能只要求 `1ch`。這個數字反映可以縮到多小。為了讓標籤容易閱讀，實際欄寬仍應容納好幾個字元，也要用真實資料測試。"
+    ],
+    "cn": [
+      "两种紧急断行方式的最小宽度为何不同",
+      "在狭窄的固定列里，`overflow-wrap: break-word` 和 `overflow-wrap: anywhere` 都能让很长的标识符换行。两者对固有尺寸的影响不同。`break-word` 额外提供的断点不参与最小宽度计算。例子里完整的 `Apricot` 仍会要求约 `7ch`。",
+      "使用 `anywhere` 时，浏览器测量时可以把额外断点计算在内。相同的单词现在可能只要求 `1ch`。这个数字反映了可以缩到多小。为了让标签易读，实际列宽仍应能容纳好几个字符，还要用真实数据测试。"
+    ],
+    "ja": [
+      "単語の途中で折り返す 2 つの値で最小幅が変わる理由",
+      "狭い固定幅の列では `overflow-wrap: break-word` と `overflow-wrap: anywhere` のどちらも長い識別子を途中で折り返せます。内在サイズへの影響が異なります。`break-word` で増えた改行位置は最小幅の計算には入りません。例の `Apricot` は 1 語で約 `7ch` を要求します。",
+      "`anywhere` は追加の改行位置を測定に含められます。同じ語の要求幅が `1ch` にまで縮みます。これはどこまで縮められるかを示す値です。ラベルを読みやすくするには数文字分の幅を確保して実際のデータで試します。"
+    ],
+    "ko": [
+      "단어를 쪼개는 두 값에서 최소 너비가 다른 이유",
+      "폭이 좁고 고정된 열에서는 `overflow-wrap: break-word`와 `overflow-wrap: anywhere` 모두 긴 식별자를 끊을 수 있습니다. 고유 크기에 미치는 영향은 다릅니다. `break-word`로 생긴 줄바꿈 기회는 최소 너비 계산에 들어가지 않습니다. 예제의 `Apricot`은 여전히 한 단어로 약 `7ch`를 요구합니다.",
+      "`anywhere`를 쓰면 측정할 때 추가 줄바꿈 기회를 포함할 수 있습니다. 같은 단어도 이제 `1ch`만 요구할 수 있습니다. 어디까지 줄일 수 있는지 보여 주는 값입니다. 레이블을 읽기 좋게 하려면 여러 글자가 들어갈 만큼 열 너비를 주고 실제 데이터로 시험하세요."
+    ],
+    "th": [
+      "ทำไมวิธีตัดคำยาวสองแบบจึงให้ความกว้างขั้นต่ำต่างกัน",
+      "ในคอลัมน์แคบที่กำหนดความกว้างตายตัว ทั้ง `overflow-wrap: break-word` และ `overflow-wrap: anywhere` ทำให้ตัดรหัสยาวขึ้นบรรทัดใหม่ได้ แต่มีผลต่อขนาดตามเนื้อหาต่างกัน จุดตัดเพิ่มจาก `break-word` ไม่นับในการคำนวณความกว้างขั้นต่ำ คำเต็ม `Apricot` ในตัวอย่างจึงยังต้องใช้ประมาณ `7ch`",
+      "เมื่อใช้ `anywhere` เบราว์เซอร์นำจุดตัดเพิ่มมาคิดตอนวัดได้ คำเดิมจึงอาจขอเพียง `1ch` ค่านี้บอกว่าหดได้เล็กสุดแค่ไหน ถ้าต้องการให้ป้ายอ่านง่าย ควรเหลือความกว้างคอลัมน์พอสำหรับหลายตัวอักษรและทดสอบกับข้อมูลจริง"
+    ],
+    "css": "div {\n  width: min-content;\n  font: 20px/1.5 monospace;\n}\n\n.word { overflow-wrap: break-word; }\n.any { overflow-wrap: anywhere; }",
+    "html": "<div lang=\"en\" class=\"word\">Apricot</div>\n<div lang=\"en\" class=\"any\">Apricot</div>",
+    "source": "https://www.w3.org/TR/css-text-3/#overflow-wrap-property"
+  },
+  {
+    "id": "compare-fonts",
+    "en": [
+      "Repeat with the production font",
+      "A `ch` measures the advance of the zero glyph in the usual horizontal case. Counting letters works in this example because the sample uses a monospace font and basic Latin text. In a proportional font, `iii` and `WWW` can have very different widths. Switching fonts can change which word is the widest.",
+      "Measure again after the web font loads. Test the actual language and set the correct `lang` attribute before comparing line breaks. Add the padding and borders when comparing a content width to the outside size. Two `8px` paddings and two `2px` borders add `20px` to this content-box measurement."
+    ],
+    "tw": [
+      "換成正式網站的字型再量一次",
+      "一般水平書寫時，`ch` 量的是數字零的字寬。這裡採用等寬字型和基本拉丁文字，才可以用字母數估算。在比例字型裡，`iii` 和 `WWW` 的寬度可能差很多。換個字型，最寬的單字也可能跟著改變。",
+      "等網頁字型載入後再量一次。請使用實際語言的內容，設好 `lang` 屬性再比較斷行。若要拿內容寬度與外寬比較，還要加上內距和邊框。這裡以內容盒計算，兩側各有 `8px` 內距和 `2px` 邊框，就會再多 `20px`。"
+    ],
+    "cn": [
+      "换成正式网站的字体再测一次",
+      "普通水平书写时，`ch` 衡量的是数字零的字符宽度。示例使用等宽字体和基本拉丁文字，因此可以按字母数量估算。在比例字体里，`iii` 和 `WWW` 的宽度可能差很多。换个字体，最宽的单词也可能改变。",
+      "等网页字体加载后再测一次。使用实际语言的内容，设置好 `lang` 属性再比较断行。如果要把内容宽度与外宽比较，还要加上内边距和边框。这里按内容盒计算，两侧各有 `8px` 内边距和 `2px` 边框，就会再增加 `20px`。"
+    ],
+    "ja": [
+      "本番のフォントでもう一度測る",
+      "通常の横書きで `ch` が表すのは数字のゼロの送り幅です。ここで文字数から幅を出せるのは、等幅フォントと基本ラテン文字を使っているためです。プロポーショナルフォントでは `iii` と `WWW` の幅が大きく異なる場合があります。フォントによって最も幅の広い単語も変わります。",
+      "ウェブフォントの読み込み後に再度測ります。実際の言語の文章に正しい `lang` 属性を付けて改行を比べます。内容幅を外幅と比較するときにはパディングと境界線も足します。内容ボックス基準なら両側に `8px` のパディングと `2px` の境界線で `20px` 増えます。"
+    ],
+    "ko": [
+      "실제 서비스 글꼴로 다시 측정하기",
+      "일반적인 가로쓰기에서 `ch`는 숫자 0 글리프의 전진 너비를 나타냅니다. 이 예제에서 글자 수로 너비를 추정할 수 있는 이유는 고정폭 글꼴과 기본 라틴 문자를 쓰기 때문입니다. 가변폭 글꼴에서는 `iii`와 `WWW`의 너비가 크게 다를 수 있습니다. 글꼴에 따라 가장 넓은 단어도 달라집니다.",
+      "웹 글꼴을 불러온 뒤 다시 재세요. 실제 언어의 콘텐츠에 적절한 `lang` 속성을 지정하고 줄바꿈을 비교하세요. 콘텐츠 너비를 바깥 너비와 비교할 때는 패딩과 테두리도 더합니다. 콘텐츠 상자를 기준으로 양쪽 패딩이 `8px`, 테두리가 `2px`씩이면 `20px`이 더해집니다."
+    ],
+    "th": [
+      "วัดซ้ำด้วยแบบอักษรที่ใช้งานจริง",
+      "ในการเขียนแนวนอนตามปกติ `ch` วัดระยะเลื่อนของตัวเลขศูนย์หลังวางตัวอักษร ตัวอย่างนี้ประมาณความกว้างด้วยการนับตัวอักษรได้เพราะใช้แบบอักษรความกว้างคงที่กับอักษรละตินพื้นฐาน ในแบบอักษรที่แต่ละตัวกว้างต่างกัน `iii` กับ `WWW` อาจกว้างต่างกันมาก เมื่อเปลี่ยนแบบอักษร คำที่กว้างที่สุดก็อาจเปลี่ยนไป",
+      "วัดอีกครั้งหลังโหลดแบบอักษรเว็บ ใช้ข้อความในภาษาจริงและตั้งแอตทริบิวต์ `lang` ให้ถูกต้องก่อนเทียบจุดตัดบรรทัด เมื่อนำความกว้างเนื้อหาไปเทียบกับขนาดภายนอกให้บวกระยะขอบด้านในและเส้นขอบด้วย ถ้าคิดจากกล่องเนื้อหา ระยะขอบด้านใน `8px` กับเส้นขอบ `2px` ทั้งสองด้านจะเพิ่ม `20px`"
+    ],
+    "source": "https://www.w3.org/TR/css-values-4/#ch"
+  }
+]

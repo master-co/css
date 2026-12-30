@@ -10,8 +10,8 @@
       "var(--size,teal)",
       "var(--tone,teal)"
     ],
-    "html": "<section>Parent <b class=\"sample\">Child</b></section>",
-    "css": "section { --size:12px; color:#953c68; background:#fcf3f7; padding:16px; } b { border-bottom:3px solid currentColor; }",
+    "html": "<section>A <b class=\"sample\">B</b></section>",
+    "css": "section { --size:12px; color:#953c68; background:#fcf3f7; padding:12px; font-size:22px; } b { border-bottom:3px solid currentColor; }",
     "related": [
       "custom-property-fallback",
       "color",
@@ -20,40 +20,40 @@
     "source": "https://drafts.csswg.org/css-variables-1/#using-variables",
     "title": {
       "en": "A defined variable bypasses my fallback",
-      "tw": "變數已定義，備用顏色卻沒生效",
+      "tw": "變數已定義，備援顏色卻沒生效",
       "cn": "变量已定义，回退颜色却没生效",
-      "ja": "定義済みの変数で代替色が使われない",
-      "ko": "변수가 정의됐는데 대체 색이 나오지 않을 때",
+      "ja": "変数に値があるとフォールバックの色が使われない",
+      "ko": "변수를 정의하니 폴백 색이 나오지 않을 때",
       "th": "กำหนดตัวแปรแล้วแต่สีสำรองไม่ทำงาน"
     },
     "en": [
       "Inspect the tokens substituted into the destination property. A defined length passes the variable lookup but cannot supply a color.",
-      "The child starts with the parent’s color because 12px makes its color declaration invalid at computed-value time. Switch to the missing --tone and teal appears.",
+      "A is text in the parent. B is a child whose underline follows its color. Compare the computed color on B when its variable contains 12px and when the variable is missing.",
       "A preceding color declaration will not be retried. Validate the token at its source or register a custom property with a color syntax and an initial value."
     ],
     "tw": [
       "檢查代入目標屬性的值。已定義的長度能通過變數查找，卻無法當成顏色。",
-      "12px 讓 color 在計算值階段失效，子元素起初繼承父元素的顏色。改用不存在的 --tone 才出現 teal。",
+      "A 是父元素的文字，B 是子元素，底線跟著字色變化。比較變數值為 12px 和變數不存在時，B 的計算色彩有何不同。",
       "瀏覽器不會回頭採用前一條顏色宣告。請在來源驗證值，或註冊有顏色語法及初始值的自訂屬性。"
     ],
     "cn": [
       "检查代入目标属性的值。已定义的长度能通过变量查找，却不能用作颜色。",
-      "12px 让 color 在计算值阶段失效，子元素起初继承父元素的颜色。改用不存在的 --tone 才出现 teal。",
+      "A 是父元素的文字，B 是子元素，下划线跟随文字颜色变化。比较变量值为 12px 和变量不存在时 B 的颜色计算值。",
       "浏览器不会重新尝试前一条颜色声明。请在来源验证值，或注册带有颜色语法和初始值的自定义属性。"
     ],
     "ja": [
       "代入先に渡る値を調べます。長さの変数は検索に成功しても色としては使えません。",
-      "12px で color が計算値の段階で無効になるため子は親の色を継承します。未定義の --tone に変えると teal が現れます。",
+      "A は親のテキスト、B は文字色に下線が連動する子要素です。変数の値が 12px の場合と変数がない場合で、B の色の計算値を比較します。",
       "前の色指定には戻りません。定義元を検証するか、色の構文と初期値を持つカスタムプロパティを登録します。"
     ],
     "ko": [
       "대상 속성에 치환되는 값을 확인하세요. 정의된 길이는 변수 조회를 통과해도 색으로 쓸 수 없습니다.",
-      "12px 때문에 계산값 단계에서 color가 무효가 되어 자식이 부모 색을 물려받습니다. 정의되지 않은 --tone으로 바꾸면 teal이 보입니다.",
+      "A는 부모의 텍스트이고 B는 글자색을 따라 밑줄 색이 바뀌는 자식입니다. 변숫값이 12px일 때와 변수가 없을 때 B의 색상 계산값을 비교하세요.",
       "이전 색상 선언을 다시 시도하지 않습니다. 원본 값을 검사하거나 색상 구문과 초깃값을 가진 사용자 지정 속성을 등록하세요."
     ],
     "th": [
       "ตรวจค่าที่แทนลงในพร็อพเพอร์ตีปลายทาง ตัวแปรที่กำหนดความยาวไว้ค้นหาเจอแต่ใช้เป็นสีไม่ได้",
-      "ค่า 12px ทำให้ color ใช้ไม่ได้ตอนคำนวณค่า ลูกจึงสืบทอดสีแม่ก่อน เปลี่ยนเป็น --tone ที่ยังไม่กำหนดแล้วจะเห็นสี teal",
+      "A คือข้อความขององค์ประกอบแม่ ส่วน B คือองค์ประกอบลูกที่มีเส้นใต้ตามสีตัวอักษร เปรียบเทียบค่าสีที่คำนวณได้ของ B เมื่อค่าตัวแปรเป็น 12px กับเมื่อไม่มีตัวแปร",
       "เบราว์เซอร์จะไม่ย้อนลองการประกาศสีก่อนหน้า ตรวจค่าที่ต้นทางหรือลงทะเบียนคัสตอมพร็อพเพอร์ตีที่กำหนดไวยากรณ์สีและค่าเริ่มต้น"
     ]
   },
@@ -63,7 +63,7 @@
     "property": "display",
     "before": "block",
     "after": "contents",
-    "classes": "(display:contents)",
+    "classes": "contents",
     "values": [
       "block",
       "contents"
@@ -85,32 +85,32 @@
       "th": "ซีเล็กเตอร์ลูกโดยตรงไม่ตรงกับรายการที่มองเห็น"
     },
     "en": [
-      "Check the DOM tree. Removing an intermediate box with display contents does not change the element’s parent for selector matching.",
+      "The child combinator checks the parent in the DOM. A wrapper with `display: contents` loses its own box and keeps its place in the document tree.",
       "The dashed wrapper disappears and B participates in the flex row. Only A stays green. B still has a div parent, so section > b misses it.",
       "Use a descendant selector when depth should not matter. For a reusable component, a dedicated class avoids matching unrelated nested labels."
     ],
     "tw": [
-      "檢查 DOM 樹。用 display 的 contents 移除中間盒子，不會改變選擇器判斷用的父子關係。",
+      "子代組合器 `>` 會檢查 DOM 中的父元素。加了 `display: contents` 的外層元素不再產生自己的盒子，仍然保有在文件樹裡的位置。",
       "虛線外框消失，B 參與 Flex 橫排，卻仍只有 A 是綠色。B 的父元素還是 div，因此 section > b 選不到它。",
       "深度不重要時可用後代選擇器。可重用元件則可用專屬類別，避免選到其他巢狀標籤。"
     ],
     "cn": [
-      "检查 DOM 树。用 display 的 contents 移除中间盒子，不会改变选择器判断用的父子关系。",
+      "子组合器会检查 DOM 中的父元素。设置 `display: contents` 的外层元素不再生成自己的盒子，仍然保留在文档树中原来的位置。",
       "虚线框消失，B 参与弹性布局，但仍然只有 A 是绿色。B 的父元素还是 div，section > b 无法选中它。",
       "深度不重要时可用后代选择器。可复用组件可用专属类，避免选中无关的嵌套标签。"
     ],
     "ja": [
-      "DOM ツリーを確認します。display の contents で中間のボックスを消してもセレクターが見る親子関係は変わりません。",
+      "子結合子は DOM 上の親を調べます。`display: contents` にしたラッパーは自身のボックスを作らなくなっても、文書ツリー内の位置を保ちます。",
       "破線の枠が消え B は横並びに参加しますが、緑は A だけです。B の親は div のままなので section > b には一致しません。",
       "深さを問わないなら子孫セレクターを使います。再利用する部品で無関係なラベルまで選ばないようにするには専用クラスが便利です。"
     ],
     "ko": [
-      "DOM 트리를 확인하세요. display의 contents로 중간 상자를 없애도 선택자가 보는 부모 관계는 바뀌지 않습니다.",
-      "점선 상자가 사라지고 B가 플렉스 줄에 참여하지만 A만 초록색입니다. B의 부모는 여전히 div여서 section > b와 일치하지 않습니다.",
+      "자식 결합자는 DOM에서 부모를 확인합니다. `display: contents`를 설정한 래퍼는 자체 상자를 만들지 않아도 문서 트리에서 원래 자리를 유지합니다.",
+      "파선 상자가 사라지고 B가 플렉스 줄에 참여하지만 A만 초록색입니다. B의 부모는 여전히 div여서 section > b와 일치하지 않습니다.",
       "깊이가 상관없으면 자손 선택자를 쓰세요. 재사용 컴포넌트에서는 전용 클래스로 무관한 중첩 레이블을 피할 수 있습니다."
     ],
     "th": [
-      "ตรวจต้นไม้ DOM การเอากล่องกลางออกด้วยค่า contents ของ display ไม่เปลี่ยนความสัมพันธ์ที่ซีเล็กเตอร์ใช้",
+      "ตัวเชื่อมแบบลูกตรวจองค์ประกอบแม่ใน DOM เมื่อกำหนด `display: contents` องค์ประกอบที่ครอบอยู่จะไม่สร้างกล่องของตัวเอง แต่ยังอยู่ที่เดิมในโครงสร้างเอกสาร",
       "กรอบเส้นประหายไปและ B เข้ามาในแถวเฟล็กซ์ แต่ A ยังเป็นตัวเดียวที่เขียว แม่ของ B ยังเป็น div จึงไม่ตรงกับ section > b",
       "ใช้ซีเล็กเตอร์ลูกหลานถ้าระดับความลึกไม่สำคัญ สำหรับคอมโพเนนต์ที่ใช้ซ้ำให้ใช้คลาสเฉพาะเพื่อลดการเลือกป้ายซ้อนที่ไม่เกี่ยวข้อง"
     ]
@@ -137,7 +137,7 @@
     "layer": true,
     "title": {
       "en": "A utility cannot override an ID rule",
-      "tw": "工具類別蓋不過 ID 規則",
+      "tw": "為什麼 utility 蓋不過 ID 選擇器？",
       "cn": "工具类无法覆盖 ID 规则",
       "ja": "ユーティリティが ID 規則に勝てない",
       "ko": "유틸리티가 ID 규칙을 덮지 못할 때",
@@ -145,7 +145,7 @@
     },
     "en": [
       "Within one layer and importance level, an ID selector outranks a class. Check the selector on the declaration that wins.",
-      "Increase both paddings. Only B grows because A is pinned at 4px. In DevTools change #pin to :where(#pin) and compare again.",
+      "Set the shared class’s padding to 16px. Only B grows because A is pinned at 4px. In DevTools change #pin to :where(#pin) and compare again.",
       "Keep the ID for links or scripting. Lower the specificity of its styling rule or put defaults in an earlier layer before escalating importance."
     ],
     "tw": [
@@ -160,12 +160,12 @@
     ],
     "ja": [
       "同じレイヤーで重要度も同じなら ID セレクターはクラスに勝ちます。採用された宣言のセレクターを調べます。",
-      "両方の余白を増やしても B だけが大きくなります。A は 4px で固定です。開発者ツールで #pin を :where(#pin) にして比べます。",
+      "両方のパディングを増やしても B だけが大きくなります。A は 4px で固定です。開発者ツールで #pin を :where(#pin) にして比べます。",
       "リンクやスクリプトの ID は残せます。重要度を上げる前に規則の詳細度を下げるか、既定値を先のレイヤーへ移します。"
     ],
     "ko": [
       "레이어와 중요도가 같으면 ID 선택자가 클래스보다 우선합니다. 적용된 선언의 선택자를 확인하세요.",
-      "두 항목의 여백을 늘려도 A가 4px로 고정되어 B만 커집니다. 개발자 도구에서 #pin을 :where(#pin)으로 바꾸고 비교하세요.",
+      "두 항목의 패딩을 늘려도 A가 4px로 고정되어 B만 커집니다. 개발자 도구에서 #pin을 :where(#pin)으로 바꾸고 비교하세요.",
       "링크나 스크립트에 쓸 ID는 유지하세요. 중요도를 높이기 전에 규칙 명시도를 낮추거나 기본 스타일을 앞쪽 레이어로 옮기세요."
     ],
     "th": [

@@ -1,0 +1,104 @@
+[
+  {
+    "id": "explicit-lines",
+    "en": [
+      "Read the four grid lines",
+      "The three tracks create four boundary lines. The reading column runs from line two to line three. The band begins on line one. Ending it at line two confines it to the first column, so the next paragraph can sit beside it. Using `(grid-column-end:-1)` reaches line four and pushes that paragraph to a new row.",
+      "In a `300px` article, the middle track takes `210px` and each outer track takes `45px`. At `600px` with a `16px` root, the middle hits its `24rem` cap of `384px`, leaving two `108px` outer tracks."
+    ],
+    "tw": [
+      "讀懂四條網格線",
+      "三條軌道形成四條界線。閱讀欄從第二條線到第三條線。色帶從第一條線開始，若結束於第二條線，就只占第一段留白，下一個段落可以排在旁邊。使用 `(grid-column-end:-1)` 就能到第四條線，讓下一段移到新的一列。",
+      "文章寬 `300px` 時，中間軌道占 `210px`，兩側各留 `45px`。寬度增到 `600px` 且根元素字級為 `16px` 時，中間會達到 `24rem` 也就是 `384px` 的上限，兩側各剩 `108px`。"
+    ],
+    "cn": [
+      "读懂四条网格线",
+      "三条轨道形成四条边界线。阅读列从第二条线到第三条线。色带从第一条线开始，若结束于第二条线，就只占第一段留白，下一段可以排在旁边。使用 `(grid-column-end:-1)` 就能到第四条线，让下一段移到新的一行。",
+      "文章宽 `300px` 时，中间轨道占 `210px`，两侧各留 `45px`。宽度增加到 `600px` 且根元素字号为 `16px` 时，中间会达到 `24rem` 也就是 `384px` 的上限，两侧各剩 `108px`。"
+    ],
+    "ja": [
+      "4 本のグリッド線を読む",
+      "3 本のトラックには境界線が 4 本あります。本文の列は 2 本目から 3 本目です。帯は 1 本目から始まります。2 本目で終えると最初の余白だけを占めるため、次の段落が横に並びます。`(grid-column-end:-1)` で 4 本目まで伸ばすと段落は次の行に送られます。",
+      "記事の幅が `300px` なら中央は `210px` で両側は `45px` ずつです。幅 `600px`、ルートの文字サイズ `16px` なら中央は上限の `24rem`、つまり `384px` で止まり、両側は `108px` ずつです。"
+    ],
+    "ko": [
+      "그리드 선 네 개 읽기",
+      "트랙 세 개에는 경계선이 네 개 있습니다. 본문 열은 두 번째 선부터 세 번째 선까지입니다. 띠는 첫 번째 선에서 시작합니다. 두 번째 선에서 끝내면 첫 여백만 차지해 다음 문단이 옆에 놓일 수 있습니다. `(grid-column-end:-1)`로 네 번째 선까지 늘리면 문단이 다음 행으로 내려갑니다.",
+      "글의 너비가 `300px`이면 가운데는 `210px`이고 양쪽 여백은 각각 `45px`입니다. 너비 `600px`, 루트 글자 크기 `16px`에서는 가운데가 상한인 `24rem`, 즉 `384px`에 멈추고 양쪽에 `108px`씩 남습니다."
+    ],
+    "th": [
+      "อ่านเส้นกริดสี่เส้น",
+      "แทร็กสามแทร็กสร้างเส้นแบ่งสี่เส้น คอลัมน์เนื้อหาอยู่ระหว่างเส้นที่สองกับสาม แถบสีเริ่มที่เส้นแรก ถ้าจบที่เส้นที่สองจะกินเฉพาะช่องว่างแรก ย่อหน้าถัดไปจึงวางข้างกันได้ ใช้ `(grid-column-end:-1)` เพื่อให้ถึงเส้นที่สี่และดันย่อหน้าถัดไปลงแถวใหม่",
+      "เมื่อบทความกว้าง `300px` แทร็กกลางใช้ `210px` และเหลือข้างละ `45px` เมื่อกว้าง `600px` และฟอนต์รากขนาด `16px` ตรงกลางจะถึงเพดาน `24rem` หรือ `384px` เหลือช่องว่างด้านละ `108px`"
+    ]
+  },
+  {
+    "id": "return-to-text",
+    "en": [
+      "Keep the text aligned inside the band",
+      "For a chapter announcement, let the color span the grid but align the sentence to the reading track. The band becomes a grid as well. It shares the parent’s columns with `subgrid` where available. Repeating the same track list gives a fallback for older browsers.",
+      "This version leaves at least `1rem` on each side at ordinary phone widths and caps the reading measure at `40rem`. Keep horizontal padding off the band itself so the repeated tracks and the parent have the same available width."
+    ],
+    "tw": [
+      "讓色帶內文字對齊正文",
+      "章節公告可以讓底色橫跨網格，同時將句子對齊閱讀欄。讓色帶本身也成為網格。支援 `subgrid` 時共用父層欄位，舊版瀏覽器的備援方式則是重複相同的軌道清單。",
+      "一般手機寬度下，這個版本兩側各保留至少 `1rem` 的空間，閱讀欄最寬 `40rem`。色帶本身不要加水平內距，重複的軌道才能和父網格使用相同寬度。"
+    ],
+    "cn": [
+      "让色带内的文字对齐正文",
+      "章节公告可以让底色横跨网格，同时把句子对齐阅读列。让色带本身也成为网格。支持 `subgrid` 时共用父级的列，旧版浏览器则可以重复相同的轨道列表作为回退方案。",
+      "普通手机宽度下，这个版本两侧各保留至少 `1rem` 的空间，阅读列最宽 `40rem`。色带本身不要加水平内边距，这样重复的轨道和父网格才有相同的可用宽度。"
+    ],
+    "ja": [
+      "帯の中の文字を本文に揃える",
+      "章の案内では背景をグリッド全体に広げ、文を本文の列に揃えます。帯もグリッドにします。対応環境では `subgrid` で親の列を共有します。古いブラウザーには同じトラックリストを繰り返す指定を用意します。",
+      "この例では一般的なスマートフォンの幅で両端に少なくとも `1rem` ずつ残し、本文の幅を `40rem` までにします。帯自体に左右のパディングを付けず、繰り返すトラックと親が利用できる幅を一致させます。"
+    ],
+    "ko": [
+      "띠 안의 글을 본문과 맞추기",
+      "장 안내 문구의 배경은 그리드 전체로 늘리고 문장은 본문 열에 맞춥니다. 띠도 그리드로 만듭니다. 지원하는 환경에서는 `subgrid`로 부모의 열을 공유합니다. 구형 브라우저에서는 같은 트랙 목록을 반복해 대체합니다.",
+      "이 예제는 일반적인 휴대폰 너비에서 양쪽에 적어도 `1rem`씩 남기고 본문 너비 상한을 `40rem`으로 둡니다. 띠 자체에는 가로 패딩을 주지 않아야 반복한 트랙과 부모가 같은 너비를 사용할 수 있습니다."
+    ],
+    "th": [
+      "จัดข้อความในแถบให้ตรงกับเนื้อหา",
+      "สำหรับประกาศของบท ให้สีพาดเต็มกริดแต่จัดประโยคตรงกับคอลัมน์เนื้อหา ทำแถบให้เป็นกริดด้วย ในเบราว์เซอร์ที่รองรับให้ใช้ `subgrid` เพื่อใช้คอลัมน์ของแม่ร่วมกัน ส่วนเบราว์เซอร์เก่าใช้รายการแทร็กเดียวกันซ้ำเป็นทางสำรอง",
+      "ตัวอย่างนี้เหลือที่ด้านละอย่างน้อย `1rem` ที่ความกว้างโทรศัพท์ทั่วไป และจำกัดความกว้างเนื้อหาที่ `40rem` อย่าเพิ่มแพดดิงแนวนอนที่แถบเองเพื่อให้แทร็กที่กำหนดซ้ำมีความกว้างใช้งานเท่ากับกริดแม่"
+    ],
+    "css": ".story, .band {\n  display: grid;\n  grid-template-columns: 1fr min(100% - 2rem, 40rem) 1fr;\n}\n.story p {\n  grid-column: 2;\n  overflow-wrap: anywhere;\n}\n.band {\n  grid-column: 1 / -1;\n  grid-template-columns: subgrid;\n  background: #173f5f;\n  color: white;\n}",
+    "html": "<article class=\"story\" lang=\"en\">\n  <p>The ferry docks at noon.</p>\n  <aside class=\"band\">\n    <p>Chapter 2 · The island</p>\n  </aside>\n  <p>A single road crosses the town.</p>\n</article>",
+    "source": "https://drafts.csswg.org/css-grid-2/#subgrids"
+  },
+  {
+    "id": "outside-edge",
+    "en": [
+      "Find the edge the color reaches",
+      "In this grid the band spans all three columns and ends at the grid’s content edge. The preview still has a document margin. If the design calls for color at both window edges, put the grid on the outer page container and move the horizontal whitespace into its tracks.",
+      "Inspect the grid overlay before trying a viewport width. A constrained parent, its padding or an extra implicit column can explain a visible gap. Adding `100vw` inside a narrow container can instead push the right edge beyond the page and introduce horizontal scrolling."
+    ],
+    "tw": [
+      "找出底色能到達的邊界",
+      "在這個網格中，色帶橫跨三欄後停在網格內容邊緣。預覽仍保留文件的外距。若希望底色到達視窗兩側，請將網格設在頁面外層容器，並把水平留白移到軌道中。",
+      "嘗試檢視區寬度前，先開啟網格輔助線。受限的父元素、它的內距或多出的一條隱含欄位，都可能造成看得見的空隙。在窄容器內加上 `100vw` 反而可能把右側推到頁面外，引發水平捲動。"
+    ],
+    "cn": [
+      "找出底色能到达的边界",
+      "在这个网格中，色带跨越三列后停在网格内容边缘。预览仍有文档外边距。若希望底色到达窗口两侧，请把网格设在页面外层容器上，并把水平留白移到轨道中。",
+      "尝试视口宽度前，先打开网格辅助线。受限的父元素、它的内边距或多出的一条隐式列都可能造成看得见的空隙。在窄容器里加上 `100vw` 反而可能把右侧推到页面外，引发水平滚动。"
+    ],
+    "ja": [
+      "色が届く端を特定する",
+      "このグリッドでは 3 列にまたがる帯がグリッドの内容領域の端まで広がります。プレビューには文書のマージンが残っています。ウィンドウの両端まで色を付けたいならページ外側のコンテナーをグリッドにして左右の余白をトラックに移します。",
+      "ビューポート幅を試す前にグリッドのオーバーレイを確認します。親の幅制限、パディング、増えた暗黙の列が見える隙間の原因になります。狭いコンテナー内で `100vw` を指定すると、かえって右端がページからはみ出して横スクロールが生じることがあります。"
+    ],
+    "ko": [
+      "색이 닿는 경계 찾기",
+      "이 예제에서 세 열에 걸친 띠는 그리드 콘텐츠 가장자리에서 끝납니다. 미리보기에는 문서 마진이 남아 있습니다. 창 양쪽 끝까지 색이 닿아야 한다면 페이지 바깥 컨테이너를 그리드로 만들고 가로 여백을 트랙으로 옮깁니다.",
+      "뷰포트 너비를 쓰기 전에 그리드 오버레이를 확인합니다. 부모의 너비 제한이나 패딩, 추가된 암시적 열 때문에 틈이 보일 수 있습니다. 좁은 컨테이너에 `100vw`를 주면 오히려 오른쪽 끝이 페이지를 넘어 가로 스크롤이 생길 수 있습니다."
+    ],
+    "th": [
+      "หาขอบที่สีไปถึง",
+      "ในตัวอย่างนี้แถบที่พาดทั้งสามคอลัมน์จะจบที่ขอบเนื้อหาของกริด ตัวอย่างยังมีมาร์จินของเอกสาร ถ้าต้องการให้สีถึงขอบหน้าต่างทั้งสองด้าน ให้วางกริดที่คอนเทนเนอร์นอกสุดของหน้าแล้วย้ายพื้นที่ว่างแนวนอนไปไว้ในแทร็ก",
+      "เปิดเส้นช่วยดูกริดก่อนลองใช้ความกว้างวิวพอร์ต ช่องว่างที่เห็นอาจมาจากองค์ประกอบแม่ที่จำกัดความกว้าง แพดดิงของแม่ หรือคอลัมน์แฝงที่เพิ่มมา การใส่ `100vw` ในคอนเทนเนอร์แคบอาจดันขอบขวาเลยหน้าและทำให้เกิดการเลื่อนแนวนอน"
+    ]
+  }
+]

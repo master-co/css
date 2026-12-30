@@ -1,0 +1,399 @@
+[
+  {
+    "id": "outside-the-paint",
+    "en": [
+      "Measure from the painted edges",
+      "Start at the top of the frame and read the four values clockwise. The blue box begins `8px` down. The right side leaves `16px` and the left leaves `32px`. A has automatic width, so those two margins reduce its painted width from `200px` to `152px`. The text still has the same padding inside that background.",
+      "B moves from `32px` to `64px` below the frame’s top. The shift includes A’s top margin and its `24px` bottom margin. B’s own width stays unchanged. Select A in the inspector. The margin region beyond its border is transparent, and clicking there generally targets whatever lies underneath."
+    ],
+    "tw": [
+      "從有背景的邊緣量起",
+      "從外框頂端開始，順時針讀四個值。藍色盒子從下方 `8px` 處開始，右邊留 `16px`，左邊留 `32px`。A 採用自動寬度，所以這兩側的外距會讓背景寬度從 `200px` 縮到 `152px`。文字在背景內仍保有相同內距。",
+      "B 的起點從外框頂端下方 `32px` 移到 `64px`。這段位移包含 A 的上外距和 `24px` 下外距。B 自己的寬度不變。在開發者工具選取 A。它的邊框以外是透明的外距區，點擊時通常會選到下方的元素。"
+    ],
+    "cn": [
+      "从有背景的边缘量起",
+      "从外框顶端开始，顺时针读四个值。蓝色盒子从下方 `8px` 处开始，右边留 `16px`，左边留 `32px`。A 采用自动宽度，因此这两侧的外边距会让背景宽度从 `200px` 缩到 `152px`。文字在背景内仍保有相同的内边距。",
+      "B 的起点从外框顶端下方 `32px` 移到 `64px`。这段位移包括 A 的上外边距和 `24px` 下外边距。B 自身的宽度不变。在开发者工具中选中 A。它的边框以外是透明的外边距区域，点击时通常会选中下方的元素。"
+    ],
+    "ja": [
+      "背景が塗られた端から測る",
+      "枠の上から 4 つの値を時計回りに読みます。青いボックスは `8px` 下から始まり、右に `16px`、左に `32px` 残します。A は自動幅なので、両側のマージンで背景の幅が `200px` から `152px` に縮みます。背景の内側で文字を囲むパディングは同じです。",
+      "B の始点は枠の上から `32px` の位置から `64px` の位置に移ります。移動量には A の上マージンと `24px` の下マージンが含まれます。B 自体の幅は変わりません。開発者ツールで A を選びます。境界線の外のマージン領域は透明で、通常クリックすると下にある要素が対象になります。"
+    ],
+    "ko": [
+      "배경이 칠해진 경계부터 측정하기",
+      "틀의 위쪽부터 시계 방향으로 네 값을 읽습니다. 파란 상자는 위쪽 경계에서 `8px` 내려간 곳에서 시작합니다. 오른쪽에는 `16px`, 왼쪽에는 `32px`이 남습니다. A는 자동 너비이므로 양쪽 바깥 여백이 배경 너비를 `200px`에서 `152px`로 줄입니다. 배경 안에서 글자를 둘러싼 안쪽 여백은 그대로입니다.",
+      "B의 시작점은 틀 위쪽에서 `32px` 떨어진 곳에서 `64px` 지점으로 이동합니다. 이동 거리에는 A의 위쪽 바깥 여백과 아래쪽 바깥 여백 `24px`이 포함됩니다. B 자체의 너비는 그대로입니다. 개발자 도구에서 A를 선택하세요. 테두리 바깥 여백은 투명하며 클릭하면 일반적으로 그 아래에 있는 요소가 대상이 됩니다."
+    ],
+    "th": [
+      "วัดจากขอบที่มีสีพื้นหลัง",
+      "เริ่มที่ด้านบนของกรอบแล้วอ่านค่าทั้งสี่ตามเข็มนาฬิกา กล่องสีฟ้าเริ่มต่ำลงมา `8px` ด้านขวาเว้น `16px` และซ้ายเว้น `32px` เนื่องจาก A มีความกว้างอัตโนมัติ ระยะขอบนอกสองด้านจึงลดความกว้างพื้นหลังจาก `200px` เป็น `152px` ระยะขอบในรอบข้อความยังเท่าเดิม",
+      "จุดเริ่มของ B ย้ายจาก `32px` เป็น `64px` ใต้ขอบบนของกรอบ ระยะที่ย้ายรวมระยะขอบนอกบนของ A กับระยะขอบนอกล่าง `24px` ความกว้างของ B เองไม่เปลี่ยน เลือก A ในเครื่องมือนักพัฒนา พื้นที่ขอบนอกเลยเส้นขอบออกไปจะโปร่งใส โดยทั่วไปเมื่อคลิกจะไปที่องค์ประกอบซึ่งอยู่ข้างใต้"
+    ]
+  },
+  {
+    "id": "expand-the-shorthand",
+    "keys": [
+      "0",
+      "12px",
+      "8px 16px",
+      "8px 16px 24px",
+      "8px 16px 24px 32px",
+      "8px auto"
+    ],
+    "en": [
+      "Read one to four values",
+      "Clear the four margins. This can remove space supplied by the browser on a paragraph or heading. A zero length needs no unit.",
+      "Repeat one length on every side. This can be useful around a single panel. Neighboring panels can contribute margins of their own.",
+      "Set top and bottom first, then left and right. The order stays the same in vertical writing.",
+      "Give the top its own value, share the second value between both sides and use the third for the bottom.",
+      "Set top, right, bottom and left independently. In the preview each value is different, so you can follow the four edges without guessing.",
+      "Use fixed space above and below with automatic margins on both sides. In the preview A fills the row, so both sides resolve to zero. Try a narrower box to see centering."
+    ],
+    "tw": [
+      "看懂一到四個值的展開方式",
+      "清除四邊外距。可用來移除瀏覽器替段落或標題加入的間隔。長度為零時不必寫單位。",
+      "四邊重複同一長度，適合用在單一面板周圍。相鄰面板也可能各自提供外距。",
+      "第一個值設定上下，第二個值設定左右。直排時順序也相同。",
+      "第一個值單獨設定上方，第二個值供左右共用，第三個值設定下方。",
+      "依序獨立設定上、右、下、左。預覽中的四個值各不相同，方便逐邊對照。",
+      "上下保留固定距離，左右則使用自動外距。預覽的 A 已佔滿整列，左右外距都是零。縮窄盒子就能看到水平置中的效果。"
+    ],
+    "cn": [
+      "看懂一到四个值的展开方式",
+      "清除四边外边距。可用来移除浏览器给段落或标题添加的间隔。长度为零时无须写单位。",
+      "四边重复相同长度，适合用在单个面板周围。相邻面板也可能各自提供外边距。",
+      "第一个值设置上下，第二个值设置左右。竖排时顺序也相同。",
+      "第一个值单独设置上方，第二个值供左右共用，第三个值设置下方。",
+      "依次独立设置上、右、下、左。预览中的四个值各不相同，方便逐边对照。",
+      "上下保留固定距离，左右则使用自动外边距。预览中的 A 已占满整行，左右外边距都是零。缩窄盒子就能看到水平居中的效果。"
+    ],
+    "ja": [
+      "1 個から 4 個の値を展開する",
+      "四辺のマージンをなくします。ブラウザーが段落や見出しに付ける空きも取り除けます。長さがゼロなら単位は不要です。",
+      "同じ長さを四辺に使います。単独のパネルの周囲などに便利です。隣のパネルにもマージンがある場合があります。",
+      "最初が上下、次が左右です。縦書きでも順序は変わりません。",
+      "最初で上、次で左右両方、最後で下を指定します。",
+      "上、右、下、左を個別に指定します。プレビューでは値がすべて違うので各辺を見分けられます。",
+      "上下に固定の空きを置き、左右には自動マージンを使います。プレビューの A は行幅いっぱいなので左右はゼロです。ボックスの幅を狭めると左右中央に配置されます。"
+    ],
+    "ko": [
+      "한 개부터 네 개까지 값 읽기",
+      "네 면의 바깥 여백을 없앱니다. 브라우저가 문단이나 제목에 더한 공간을 없앨 수 있습니다. 길이가 0이면 단위가 없어도 됩니다.",
+      "네 면 모두 같은 길이를 씁니다. 단일 패널 주위에 유용합니다. 이웃 패널에도 자체 바깥 여백이 있을 수 있습니다.",
+      "첫 값은 위아래, 두 번째는 좌우입니다. 세로쓰기에서도 순서는 같습니다.",
+      "첫 값은 위쪽, 두 번째는 양옆, 세 번째는 아래쪽에 적용합니다.",
+      "위, 오른쪽, 아래, 왼쪽을 따로 지정합니다. 미리 보기에서는 네 값이 달라 면마다 대조하기 쉽습니다.",
+      "위아래에는 고정된 공간, 양옆에는 자동 바깥 여백을 둡니다. 미리 보기의 A는 줄 전체를 채워 양쪽 바깥 여백이 0입니다. 상자 너비를 줄이면 가로로 가운데 정렬됩니다."
+    ],
+    "th": [
+      "อ่านค่าหนึ่งถึงสี่ค่า",
+      "ล้างระยะขอบนอกทั้งสี่ด้าน ใช้เอาช่องว่างที่เบราว์เซอร์เพิ่มให้ย่อหน้าหรือหัวข้อออกได้ ความยาวศูนย์ไม่ต้องใส่หน่วย",
+      "ใช้ความยาวเดียวกันทุกด้าน เหมาะกับพื้นที่รอบแผงเดี่ยว แผงข้างเคียงอาจมีระยะขอบนอกของตัวเองด้วย",
+      "ค่าแรกกำหนดบนล่าง ค่าถัดไปกำหนดซ้ายขวา ลำดับยังเหมือนเดิมในการเขียนแนวตั้ง",
+      "ค่าแรกกำหนดด้านบน ค่าเดียวกันในตำแหน่งที่สองใช้ทั้งซ้ายและขวา ค่าที่สามกำหนดด้านล่าง",
+      "กำหนดบน ขวา ล่าง และซ้ายแยกกัน ตัวอย่างใช้สี่ค่าต่างกัน จึงเทียบแต่ละด้านได้ง่าย",
+      "เว้นระยะคงที่ด้านบนล่างและใช้ระยะขอบนอกอัตโนมัติด้านซ้ายขวา ในตัวอย่าง A เต็มแถวอยู่แล้ว ระยะขอบนอกทั้งสองข้างจึงเป็นศูนย์ ลองลดความกว้างกล่องเพื่อดูการจัดกึ่งกลางแนวนอน"
+    ],
+    "source": "https://www.w3.org/TR/css-box-3/#margin-shorthand"
+  },
+  {
+    "id": "follow-one-side",
+    "en": [
+      "Follow a single side through the cascade",
+      "A shorthand supplies a value for every side. In the first rule, the heading ends up with `16px` on top because the later shorthand supplies that value. In the second, only the top changes to `24px`. Inspect the expanded declarations in the browser if an earlier rule seems to disappear.",
+      "In Master CSS, `m(16)` sets all four sides. To express the second rule, combine it with `mt(24)` on the heading. For a design that follows writing direction, prefer the logical pair `my(8) mx-auto`. That assigns fixed block margins and automatic inline margins, matching `margin: 8px auto` in horizontal writing. The two expressions diverge in vertical text.",
+      "Replace the class `second` on Shipping with `mt(24) m(16)`. Inspect the generated rules. The preset emits the four-side utility before the top-only utility, so the top still gets `24px`. Reversing these class names in HTML leaves the rule order unchanged. Check the computed margin itself before measuring the space next to the paragraph."
+    ],
+    "tw": [
+      "追蹤單一方向的外距如何套用",
+      "簡寫會替每一邊提供值。第一條規則中，標題的上外距最後是 `16px`，因為後面的簡寫也指定了這一邊。第二條規則則只有上方改為 `24px`。若較早的規則看似消失，請在瀏覽器中檢查展開後的宣告。",
+      "在 Master CSS 中，`m(16)` 設定四邊。要表達第二條規則，可在標題上同時加上 `mt(24)`。若設計需要跟隨書寫方向，可用邏輯組合 `my(8) mx-auto`。它會固定區塊軸外距，並讓行內軸外距自動分配。橫排時與 `margin: 8px auto` 相同，直排時兩者會有差異。",
+      "把 Shipping 標題的 `second` 換成 `mt(24) m(16)`，再看產生的規則。預設集會先輸出設定四邊的 utility，再輸出只設定上方的 utility，因此上外距仍是 `24px`。對調 HTML 中兩個類別的順序，輸出順序不變。量測段落和標題的距離前，請先看外距本身的計算值。"
+    ],
+    "cn": [
+      "追踪单个方向的外边距如何应用",
+      "简写会给每一边提供值。第一条规则中，标题的上外边距最终是 `16px`，因为后面的简写也指定了这一边。第二条规则则只有上方改为 `24px`。若较早的规则看似消失，请在浏览器中检查展开后的声明。",
+      "在 Master CSS 中，`m(16)` 设置四边。要表达第二条规则，可以在标题上同时加上 `mt(24)`。若设计需要跟随书写方向，可用逻辑组合 `my(8) mx-auto`。它会固定块轴外边距，并让行内轴外边距自动分配。横排时与 `margin: 8px auto` 相同，竖排时两者会有差异。",
+      "把 Shipping 标题的 `second` 换成 `mt(24) m(16)`，再看生成的规则。预设会先输出设置四边的工具类，再输出只设置上方的工具类，因此上外边距仍是 `24px`。在 HTML 中对调两个类名，输出顺序不变。测量段落和标题的距离前，请先看外边距本身的计算值。"
+    ],
+    "ja": [
+      "カスケードで 1 辺の値を追う",
+      "一括指定はすべての辺に値を与えます。最初の規則では後の一括指定も上辺を設定するため、見出しの上マージンは `16px` になります。次の規則では上だけが `24px` に変わります。前の規則が消えたように見えたらブラウザーで展開した宣言を確認します。",
+      "Master CSS の `m(16)` は四辺を指定します。2 つ目の規則を表すには見出しに `mt(24)` も付けます。書字方向に合わせる設計には論理的な組み合わせ `my(8) mx-auto` が向きます。ブロック方向を固定し、インライン方向を自動にします。横書きでは `margin: 8px auto` と同じで、縦書きでは結果が異なります。",
+      "Shipping 見出しの `second` を `mt(24) m(16)` に置き換え、生成した規則を見ます。プリセットは四辺のユーティリティの後に上辺だけのユーティリティを出力するため、上マージンは `24px` のままです。HTML でクラス名の順序を入れ替えても出力順は同じです。段落との距離を測る前にマージン自体の計算値を確認します。"
+    ],
+    "ko": [
+      "캐스케이드에서 한 면의 값 추적하기",
+      "단축 속성은 모든 면에 값을 제공합니다. 첫 규칙에서는 뒤의 단축 속성도 위쪽을 지정하므로 제목의 위쪽 바깥 여백이 `16px`이 됩니다. 두 번째 규칙에서는 위쪽만 `24px`로 바뀝니다. 앞선 규칙이 사라진 것 같다면 브라우저에서 펼친 선언을 확인하세요.",
+      "Master CSS의 `m(16)`은 네 면을 모두 지정합니다. 두 번째 규칙을 표현하려면 제목에 `mt(24)`를 함께 적용합니다. 쓰기 방향을 따르는 디자인에는 논리적 조합 `my(8) mx-auto`를 사용하세요. 블록 축에 고정 바깥 여백, 인라인 축에 자동 바깥 여백을 지정합니다. 가로쓰기에서는 `margin: 8px auto`와 같지만 세로쓰기에서는 결과가 달라집니다.",
+      "Shipping 제목의 `second`를 `mt(24) m(16)`으로 바꾸고 생성된 규칙을 보세요. 프리셋은 네 면을 지정하는 유틸리티 다음에 위쪽만 지정하는 유틸리티를 출력하므로 위쪽 바깥 여백은 여전히 `24px`입니다. HTML에서 두 클래스 이름의 순서를 바꿔도 출력 순서는 같습니다. 문단과 제목 사이를 재기 전에 바깥 여백 자체의 계산값을 확인하세요."
+    ],
+    "th": [
+      "ติดตามค่าของด้านเดียวในแคสเคด",
+      "การเขียนแบบย่อกำหนดค่าครบทุกด้าน ในกฎแรกระยะขอบนอกบนของหัวข้อจึงเป็น `16px` เพราะแบบย่อที่ตามมากำหนดด้านบนด้วย ในกฎที่สองมีเพียงด้านบนที่เปลี่ยนเป็น `24px` หากดูเหมือนว่ากฎก่อนหน้าหายไป ให้ตรวจการประกาศที่ขยายเป็นรายด้านในเบราว์เซอร์",
+      "ใน Master CSS ใช้ `m(16)` กำหนดทั้งสี่ด้าน หากต้องการผลแบบกฎที่สอง ให้ใส่ `mt(24)` ที่หัวข้อด้วย หากออกแบบตามทิศการเขียน ลองใช้คู่เชิงตรรกะ `my(8) mx-auto` ซึ่งกำหนดระยะขอบนอกตามแกนบล็อกเป็นค่าคงที่และตามแกนอินไลน์เป็นอัตโนมัติ ผลตรงกับ `margin: 8px auto` เมื่อเขียนแนวนอน แต่จะต่างกันเมื่อเขียนแนวตั้ง",
+      "เปลี่ยน `second` ที่หัวข้อ Shipping เป็น `mt(24) m(16)` แล้วดูกฎที่สร้าง พรีเซ็ตสร้างยูทิลิตีสำหรับทั้งสี่ด้านก่อนยูทิลิตีสำหรับด้านบนเพียงด้านเดียว ระยะขอบนอกด้านบนจึงยังเป็น `24px` แม้สลับชื่อคลาสสองตัวใน HTML ลำดับกฎที่สร้างก็ยังเหมือนเดิม ตรวจค่าที่คำนวณได้ของระยะขอบนอกก่อนวัดระยะจากย่อหน้าถึงหัวข้อ"
+    ],
+    "css": ".first {\n  margin-top: 24px;\n  margin: 16px;\n}\n.second {\n  margin: 16px;\n  margin-top: 24px;\n}",
+    "html": "<article lang=\"en\">\n  <h2 class=\"first\">Inventory</h2>\n  <p>Two items in stock</p>\n  <h2 class=\"second\">Shipping</h2>\n  <p>Delivery on Tuesday</p>\n</article>",
+    "classes": "m(16) mt(24) my(8) mx-auto"
+  },
+  {
+    "id": "who-owns-the-space",
+    "en": [
+      "Should the space belong to the button or the group?",
+      "Imagine three buttons with labels that feel crowded. To add room between each label and its border, increase the button’s `padding`. Its background and hit area can grow with it. The margin lies outside the hit area. Pressing in the gap will generally miss a small button.",
+      "For consistent separation between buttons, set `gap` on their flex or grid parent. It creates gutters between neighboring items without extra spacing before the first or after the last. Use a margin for an exception, such as a larger separation before a destructive action. The margin and the gutter both contribute there.",
+      "In this row, measure `8px` between Save and Copy and `20px` between Copy and Delete. Narrow the group until Delete wraps onto a line by itself. The `12px` margin stays attached to Delete even at the start of a line. If every line should start flush, remove the exception and rely on `gap` alone."
+    ],
+    "tw": [
+      "空間該留給按鈕還是群組？",
+      "想像有三個按鈕，文字都離邊框太近。要增加文字與邊框之間的空間，請增加按鈕的 `padding`。背景和可點擊範圍都能跟著擴大。外距在可點擊範圍之外，因此按在間隔內也不會觸發較小的按鈕。",
+      "若按鈕之間需要一致的距離，請在彈性或網格父元素設定 `gap`。它會在相鄰項目間留出間距，首項之前和末項之後都不會多出空間。特殊情況再使用外距，例如在刪除操作前多留一些距離。這時外距和間距都會算進去。",
+      "在同一列時，Save 與 Copy 相隔 `8px`，Copy 與 Delete 相隔 `20px`。把群組縮窄，讓 Delete 單獨換到下一列。即使在列首，Delete 仍保留 `12px` 的外距。若每列都要從同一個位置開始，請移除這個例外，只用 `gap`。"
+    ],
+    "cn": [
+      "空间应该留给按钮还是组？",
+      "想象有三个按钮，文字都离边框太近。要增加文字与边框之间的空间，请增加按钮的 `padding`。背景和可点击范围都能随之扩大。外边距位于可点击范围之外，因此按在间隔内也不会触发较小的按钮。",
+      "若按钮之间需要一致的距离，请在弹性或网格父元素设置 `gap`。它会在相邻项目间留出间隙，首项之前和末项之后都不会多出空间。特殊情况再使用外边距，例如在删除操作前多留一些距离。这时外边距和间隙都会算进去。",
+      "在同一行时，Save 和 Copy 相隔 `8px`，Copy 和 Delete 相隔 `20px`。缩窄整个组，让 Delete 单独换到下一行。即使在行首，Delete 仍保留 `12px` 的外边距。若每行都要从同一位置开始，请移除这个例外，只用 `gap`。"
+    ],
+    "ja": [
+      "ボタンとグループのどちらに空間を設けるか",
+      "3 つのボタンでどれも文字が枠に近すぎるとします。文字と境界線の間を広げるにはボタンの `padding` を増やします。背景や押せる範囲も一緒に広がります。外のマージンは押せる範囲に入らないため、間隔部分を押しても小さなボタンは反応しません。",
+      "ボタン間を均等に離すにはフレックスやグリッドの親に `gap` を指定します。項目の間だけに溝ができ、最初の前や最後の後に空きは増えません。削除操作の前だけ広くしたい場合などにはマージンを使います。そこではマージンと溝の両方が加わります。",
+      "同じ行では Save と Copy の間が `8px`、Copy と Delete の間が `20px` です。グループの幅を狭めて Delete だけを折り返します。行頭でも Delete には `12px` のマージンが残ります。各行の先頭を揃えるならこの例外を外し、`gap` だけで間隔を設けます。"
+    ],
+    "ko": [
+      "버튼과 그룹 중 어디에 공간을 둘까?",
+      "버튼 세 개 모두 글자가 테두리에 너무 가깝다고 가정합니다. 글자와 테두리 사이를 띄우려면 버튼의 `padding`을 늘리세요. 배경과 누를 수 있는 영역도 함께 커질 수 있습니다. 바깥 여백은 누를 수 있는 영역 밖에 있으므로 간격 안쪽을 눌러도 작은 버튼을 누를 수 없습니다.",
+      "버튼 사이를 일정하게 띄우려면 플렉스나 그리드 부모에 `gap`을 지정합니다. 이웃한 항목 사이에만 간격이 생기고 첫 항목 앞이나 마지막 항목 뒤에는 공간이 추가되지 않습니다. 삭제 작업 앞처럼 더 큰 간격이 필요한 예외에 바깥 여백을 사용하세요. 이때 바깥 여백과 간격이 모두 더해집니다.",
+      "한 줄에 놓이면 Save와 Copy 사이는 `8px`, Copy와 Delete 사이는 `20px`입니다. 그룹 너비를 줄여 Delete만 다음 줄로 보내세요. 줄 맨 앞에서도 Delete의 `12px` 바깥 여백은 남습니다. 각 줄의 시작점을 맞추려면 이 예외를 없애고 `gap`만 쓰세요."
+    ],
+    "th": [
+      "ควรเว้นพื้นที่ที่ปุ่มหรือที่กลุ่ม",
+      "ลองนึกถึงปุ่มสามปุ่มที่ข้อความอยู่ชิดเส้นขอบเกินไป หากต้องการเพิ่มพื้นที่ระหว่างข้อความกับเส้นขอบ ให้เพิ่ม `padding` ของปุ่ม พื้นหลังและบริเวณที่กดได้อาจขยายตาม ระยะขอบนอกอยู่นอกบริเวณกด การกดตรงช่องว่างจึงไม่ช่วยให้กดปุ่มเล็กได้ง่ายขึ้น",
+      "หากต้องการเว้นระหว่างปุ่มให้สม่ำเสมอ ใช้ `gap` ที่องค์ประกอบแม่แบบเฟล็กซ์หรือกริด จะมีช่องคั่นระหว่างรายการข้างเคียงโดยไม่เพิ่มพื้นที่ก่อนตัวแรกหรือหลังตัวสุดท้าย ใช้ระยะขอบนอกสำหรับข้อยกเว้น เช่น เว้นที่เพิ่มก่อนปุ่มลบ ตรงนั้นจะได้ทั้งช่องคั่นและระยะขอบนอก",
+      "เมื่ออยู่ในแถวเดียวกัน Save กับ Copy ห่างกัน `8px` ส่วน Copy กับ Delete ห่างกัน `20px` ลองลดความกว้างกลุ่มจน Delete ขึ้นแถวใหม่เพียงปุ่มเดียว แม้อยู่ต้นแถว Delete ยังมีระยะขอบนอก `12px` หากต้องการให้ต้นแถวตรงกัน ให้เอาข้อยกเว้นนี้ออกแล้วใช้ `gap` อย่างเดียว"
+    ],
+    "css": ".actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n.actions button { padding: 8px 12px; }\n.actions .remove { margin-inline-start: 12px; }",
+    "html": "<div class=\"actions\">\n  <button type=\"button\">Save</button>\n  <button type=\"button\">Copy</button>\n  <button type=\"button\" class=\"remove\">Delete</button>\n</div>"
+  },
+  {
+    "id": "collapsing-siblings",
+    "en": [
+      "Why two margins can make one gap",
+      "In normal horizontal block layout, the bottom margin of an in-flow block can adjoin the top margin of its next in-flow sibling. When those margins collapse, the two distances combine. In the example the paragraph requests `16px` below and the heading requests `24px` above. The actual gap is `24px`. Neither declaration has been ignored.",
+      "Try a negative value on the heading. With `-10px` above it and the same paragraph, the gap becomes `6px`. In a group of collapsing margins, take the largest positive value and subtract the largest negative magnitude. If the margins are all negative, keep the most negative one. A pair of `-6px` and `-10px` can therefore overlap by `10px`."
+    ],
+    "tw": [
+      "為什麼兩個外距只形成一段空隙？",
+      "在一般橫排區塊版面中，正常排版流程內某個區塊的下外距，可以和下一個兄弟區塊的上外距相鄰。這些外距發生折疊時，兩個距離會合併。範例中的段落下方要留 `16px`，標題上方要留 `24px`，實際空隙為 `24px`。兩項宣告都有參與計算。",
+      "試著替標題指定負值。若上方為 `-10px`，段落設定不變，空隙就會變為 `6px`。一組折疊的外距要取最大的正值，再減去負值中最大的絕對值。若全部都是負值，就取最小的負數。因此 `-6px` 和 `-10px` 這一對會重疊 `10px`。"
+    ],
+    "cn": [
+      "为什么两个外边距只形成一段空隙？",
+      "在普通横排块布局中，正常布局流内某个块的下外边距可以和下一个兄弟块的上外边距相邻。发生外边距折叠时，两个距离会合并。示例中的段落下方要留 `16px`，标题上方要留 `24px`，实际空隙为 `24px`。两条声明都参与了计算。",
+      "试着给标题指定负值。若上方为 `-10px`，段落设置不变，空隙就会变为 `6px`。一组折叠的外边距要取最大的正值，再减去负值中最大的绝对值。若全部都是负值，就取最小的负数。因此 `-6px` 和 `-10px` 这一对会重叠 `10px`。"
+    ],
+    "ja": [
+      "2 つのマージンが 1 つの間隔になる理由",
+      "通常の横書きのブロックレイアウトでは、フロー内のブロックの下マージンと次の兄弟ブロックの上マージンが隣接できます。これらのマージンが相殺すると 2 つの距離がまとまります。例では段落の下に `16px`、見出しの上に `24px` を指定し、実際の間隔は `24px` です。両方の宣言が計算に参加しています。",
+      "見出しの上を `-10px` に変えて段落をそのままにすると、間隔は `6px` になります。相殺するグループでは最大の正の値から負の値の最大の絶対値を引きます。すべて負なら最も小さい値を使います。したがって `-6px` と `-10px` の組み合わせでは `10px` 重なります。"
+    ],
+    "ko": [
+      "바깥 여백 두 개가 한 간격이 되는 이유",
+      "일반 가로쓰기 블록 레이아웃에서는 일반 흐름의 블록 아래쪽 바깥 여백이 다음 형제 블록의 위쪽 바깥 여백과 맞닿을 수 있습니다. 이 여백들이 상쇄되면 두 거리가 합쳐집니다. 예제에서 문단은 아래에 `16px`을, 제목은 위에 `24px`을 요청합니다. 실제 간격은 `24px`입니다. 두 선언 모두 계산에 참여합니다.",
+      "제목 위쪽에 음수를 써 보세요. 위쪽을 `-10px`로 바꾸고 문단은 그대로 두면 간격이 `6px`이 됩니다. 상쇄되는 여백 그룹에서는 가장 큰 양수에서 음수의 가장 큰 절댓값을 뺍니다. 모두 음수이면 가장 작은 값을 사용합니다. 따라서 `-6px`과 `-10px`은 `10px` 겹칠 수 있습니다."
+    ],
+    "th": [
+      "ทำไมระยะขอบนอกสองค่าจึงเหลือช่องว่างเดียว",
+      "ในเค้าโครงบล็อกแนวนอนปกติ ระยะขอบนอกล่างของบล็อกในกระแสปกติอาจติดกับระยะขอบนอกบนของบล็อกถัดไปที่มีแม่เดียวกัน เมื่อระยะขอบนอกยุบรวมกัน ทั้งสองระยะจะรวมเป็นค่าเดียว ในตัวอย่าง ย่อหน้าขอพื้นที่ด้านล่าง `16px` และหัวข้อขอด้านบน `24px` ช่องว่างจริงคือ `24px` ทั้งสองค่าร่วมในการคำนวณ",
+      "ลองใช้ค่าติดลบที่หัวข้อ เมื่อด้านบนเป็น `-10px` และคงค่าย่อหน้าเดิม ช่องว่างจะเหลือ `6px` ในกลุ่มที่ยุบรวมกัน ให้นำค่าบวกมากที่สุดลบด้วยค่าสัมบูรณ์ที่มากที่สุดของค่าลบ หากทุกค่าติดลบ ให้ใช้ค่าที่ติดลบมากที่สุด ดังนั้น `-6px` กับ `-10px` จึงอาจซ้อนกัน `10px`"
+    ],
+    "css": ".story p { margin: 0 0 16px; }\n.story h2 { margin: 24px 0 0; }",
+    "html": "<article class=\"story\">\n  <p>Introduction</p>\n  <h2>Methods</h2>\n</article>",
+    "source": "https://www.w3.org/TR/CSS22/box.html#collapsing-margins"
+  },
+  {
+    "id": "through-the-parent",
+    "en": [
+      "Why the whole panel seems to move",
+      "Try a panel whose first child starts with a `24px` top margin. Give the panel a background and an outline. With no top border, padding or intervening line to separate them, the first child’s margin can collapse with the parent’s top margin. You see the space above the panel. The outline makes it easier to see the edge without changing layout.",
+      "Add `display: flow-root` to the panel. Its children now participate in a separate block formatting context. The space appears inside the panel’s background, as in the interactive preview. This does not stop neighboring children within the panel from collapsing with each other. For a permanent inset around the whole group, set padding on the panel itself."
+    ],
+    "tw": [
+      "為什麼整個面板好像都移動了？",
+      "讓面板的第一個子元素有 `24px` 上外距，再替面板加上背景和輪廓線。若頂端沒有邊框、內距或文字行隔開，第一個子元素的外距就可能與父元素的上外距折疊。你會看到空間出現在面板上方。輪廓線能讓邊界更清楚，又不會影響排版。",
+      "在面板上加上 `display: flow-root`。子元素現在會在獨立的區塊格式化上下文中排版。空間出現在面板背景內，就像互動預覽一樣。面板內相鄰子元素的外距仍可彼此折疊。若整組始終需要往內縮，請直接在面板上設定內距。"
+    ],
+    "cn": [
+      "为什么整个面板好像都移动了？",
+      "让面板的第一个子元素有 `24px` 上外边距，再给面板加上背景和轮廓线。若顶端没有边框、内边距或文本行隔开，第一个子元素的外边距就可能和父元素的上外边距折叠。你会看到空隙出现在面板上方。轮廓线能让边界更清楚，又不影响布局。",
+      "在面板上加上 `display: flow-root`。子元素现在会在独立的块格式化上下文中布局。空隙出现在面板背景内，就像交互预览一样。面板内相邻子元素的外边距仍可彼此折叠。若整组始终需要向内缩，请直接在面板上设置内边距。"
+    ],
+    "ja": [
+      "パネル全体が動いて見える理由",
+      "最初の子の上マージンが `24px` のパネルに背景と輪郭線を付けます。上端の境界線やパディング、間に入る行がないと、最初の子のマージンが親の上マージンと相殺する場合があります。空きはパネルの上に見えます。輪郭線ならレイアウトを変えずに端を見分けられます。",
+      "パネルに `display: flow-root` を加えます。子は独立したブロック整形コンテキストに参加します。操作できるプレビューと同じく、空きはパネルの背景の中に現れます。パネル内の隣接する子同士ではマージンの相殺は起こり得ます。グループ全体を常に内側に置きたいならパネル自体にパディングを指定します。"
+    ],
+    "ko": [
+      "패널 전체가 움직여 보이는 이유",
+      "첫 자식에 위쪽 바깥 여백 `24px`이 있는 패널에 배경과 외곽선을 넣습니다. 위쪽에 테두리나 안쪽 여백 또는 사이를 나누는 줄이 없으면 첫 자식의 바깥 여백이 부모의 위쪽 바깥 여백과 상쇄될 수 있습니다. 빈 공간이 패널 위에 보입니다. 외곽선을 사용하면 레이아웃을 바꾸지 않고도 경계를 볼 수 있습니다.",
+      "패널에 `display: flow-root`를 추가합니다. 이제 자식은 별도의 블록 서식 맥락에 참여합니다. 조작 가능한 미리 보기처럼 빈 공간이 패널 배경 안에 나타납니다. 패널 안에서 이웃한 자식끼리는 바깥 여백이 여전히 상쇄될 수 있습니다. 그룹 전체에 항상 안쪽 공간이 필요하면 패널 자체에 안쪽 여백을 지정하세요."
+    ],
+    "th": [
+      "ทำไมจึงดูเหมือนทั้งแผงเคลื่อนที่",
+      "ลองให้ลูกตัวแรกของแผงมีระยะขอบนอกบน `24px` แล้วเพิ่มพื้นหลังและเส้นรอบนอกให้แผง เมื่อไม่มีเส้นขอบบน ระยะขอบใน หรือบรรทัดคั่น ระยะขอบนอกของลูกตัวแรกอาจยุบรวมกับระยะขอบนอกบนขององค์ประกอบแม่ ช่องว่างจึงไปอยู่เหนือแผง เส้นรอบนอกช่วยให้เห็นขอบชัดโดยไม่เปลี่ยนเค้าโครง",
+      "เพิ่ม `display: flow-root` ที่แผง องค์ประกอบลูกจะอยู่ในบริบทการจัดรูปแบบบล็อกแยกต่างหาก ช่องว่างปรากฏในพื้นหลังแผงเช่นเดียวกับตัวอย่างแบบโต้ตอบ ลูกที่อยู่ติดกันในแผงยังมีระยะขอบนอกยุบรวมกันได้ หากต้องการให้ทั้งกลุ่มมีที่ว่างด้านในเสมอ ให้กำหนดระยะขอบในที่แผงเอง"
+    ],
+    "css": ".panel {\n  display: flow-root;\n  background: #c8deff;\n  color: #173659;\n  outline: 1px dashed;\n}\n.panel h2 { margin: 24px 0 0; }",
+    "html": "<div class=\"panel\">\n  <h2>Updates</h2>\n</div>",
+    "source": "https://www.w3.org/TR/CSS22/visuren.html#block-formatting"
+  },
+  {
+    "id": "empty-block",
+    "en": [
+      "Can a margin pass through an empty block?",
+      "A common source of surprises is an empty message area between two paragraphs. The empty block has no borders, padding, minimum height or text keeping its top and bottom margins apart. Those edges can join the neighboring margins in the same collapsed group.",
+      "In this example the four adjoining margins are `12px`, `20px`, `8px` and `16px`. The gap between A and B can be just `20px`. Add a line of text to the empty message area and measure again. The two pairs now collapse separately, leaving `20px` before the message and `16px` after it, in addition to its line height."
+    ],
+    "tw": [
+      "外距能穿過空白區塊嗎？",
+      "兩個段落之間的空白訊息區常會產生意外的結果。這個空白區塊沒有邊框、內距、最小高度或文字將上下外距隔開。兩端的外距就可能與相鄰外距一起折疊。",
+      "在這個例子中，四個相鄰外距分別是 `12px`、`20px`、`8px` 和 `16px`。A 與 B 之間的空隙可能只有 `20px`。在空白訊息區加入一行文字再量一次。兩對外距現在會分開折疊。除了訊息本身的行高，前面還會留出 `20px`，後面留出 `16px`。"
+    ],
+    "cn": [
+      "外边距能穿过空白块吗？",
+      "两个段落之间的空白消息区常会产生意外的结果。这个空白块没有边框、内边距、最小高度或文字将上下外边距隔开。两端的外边距就可能和相邻外边距一起折叠。",
+      "在这个示例中，四个相邻外边距分别是 `12px`、`20px`、`8px` 和 `16px`。A 与 B 之间的空隙可能只有 `20px`。在空白消息区加入一行文字再量一次。两对外边距现在会分别折叠。除了消息自身的行高，前面还会留出 `20px`，后面留出 `16px`。"
+    ],
+    "ja": [
+      "空のブロックを通り抜けて相殺するか",
+      "段落の間にある空のメッセージ欄は意外な結果を生むことがあります。このブロックには上下のマージンを隔てる境界線、パディング、最小高さ、文字がありません。両端のマージンが隣のマージンと一緒に相殺する場合があります。",
+      "例の隣接マージンは `12px`、`20px`、`8px`、`16px` の 4 つです。A と B の間は `20px` だけになることがあります。空の欄に文字を 1 行入れて測り直します。今度は 2 組が別々に相殺し、行の高さに加えてメッセージの前に `20px`、後に `16px` 残ります。"
+    ],
+    "ko": [
+      "빈 블록을 지나서도 여백이 상쇄될까?",
+      "두 문단 사이의 빈 메시지 영역에서 예상과 다른 결과가 자주 생깁니다. 빈 블록에는 위아래 바깥 여백을 분리할 테두리, 안쪽 여백, 최소 높이, 텍스트가 없습니다. 양끝의 바깥 여백은 이웃 여백과 같은 그룹으로 상쇄될 수 있습니다.",
+      "예제에서 맞닿은 바깥 여백 네 개는 `12px`, `20px`, `8px`, `16px`입니다. A와 B 사이 간격은 `20px`뿐일 수 있습니다. 빈 메시지 영역에 텍스트 한 줄을 넣고 다시 측정합니다. 이제 두 쌍이 따로 상쇄되어 메시지의 줄 높이 외에 앞에 `20px`, 뒤에 `16px`이 남습니다."
+    ],
+    "th": [
+      "ระยะขอบนอกยุบรวมผ่านบล็อกว่างได้หรือไม่",
+      "พื้นที่ข้อความว่างระหว่างสองย่อหน้ามักให้ผลที่คาดไม่ถึง บล็อกว่างไม่มีเส้นขอบ ระยะขอบใน ความสูงขั้นต่ำ หรือข้อความคั่นระหว่างระยะขอบนอกบนและล่าง ระยะทั้งสองจึงอาจยุบรวมเป็นกลุ่มเดียวกับระยะข้างเคียง",
+      "ในตัวอย่าง ระยะขอบนอกที่ติดกันสี่ค่าคือ `12px`, `20px`, `8px` และ `16px` ช่องว่างระหว่าง A กับ B อาจเหลือเพียง `20px` ลองเพิ่มข้อความหนึ่งบรรทัดในพื้นที่ว่างแล้ววัดอีกครั้ง ตอนนี้จะยุบรวมแยกเป็นสองคู่ เหลือ `20px` ก่อนข้อความและ `16px` หลังข้อความนอกเหนือจากความสูงบรรทัด"
+    ],
+    "css": ".before { margin: 0 0 12px; }\n.message { margin: 20px 0 8px; }\n.after { margin: 16px 0 0; }",
+    "html": "<p class=\"before\">A</p>\n<div class=\"message\"></div>\n<p class=\"after\">B</p>"
+  },
+  {
+    "id": "distribute-spare-room",
+    "en": [
+      "When does auto center a box?",
+      "Start with a normal `120px` block in a `200px` parent with no borders or padding. With `margin: auto`, the two horizontal margins receive `40px` each. The top and bottom margins resolve to zero in this horizontal block flow. If the width is automatic too, the block usually fills the line and no positive width remains to share.",
+      "Change the parent to a flex row with a height of `100px` and the child’s height to `32px`. The child’s automatic margins can now absorb space on both axes. Expect `34px` above and below. Try adding a second item. The automatic margins share the free space left by both items, so the first item may no longer sit at the container’s center."
+    ],
+    "tw": [
+      "什麼時候 auto 能讓盒子置中？",
+      "在寬 `200px` 的父元素中放入寬 `120px` 的一般區塊，兩者都沒有邊框或內距。使用 `margin: auto` 時，左右外距各分到 `40px`。在這個橫排區塊版面中，上下外距都解析為零。若寬度也設為自動，區塊通常會填滿整行，沒有多餘的寬度可分配。",
+      "把父元素改成高 `100px` 的彈性列，子元素的高度設為 `32px`。子元素的自動外距現在能在兩條軸上吸收空間，預期上下各有 `34px`。再加入第二個項目。自動外距分配的是兩個項目用完後剩下的空間，因此第一個項目未必還在容器正中央。"
+    ],
+    "cn": [
+      "什么时候 auto 能让盒子居中？",
+      "在宽 `200px` 的父元素中放入宽 `120px` 的普通块，两者都没有边框或内边距。使用 `margin: auto` 时，左右外边距各分到 `40px`。在这个横排块布局中，上下外边距都解析为零。若宽度也设为自动，块通常会填满整行，没有多余的宽度可分配。",
+      "把父元素改成高 `100px` 的弹性行，子元素的高度设为 `32px`。子元素的自动外边距现在能在两条轴上吸收空间，预计上下各有 `34px`。再加入第二个项目。自动外边距分配的是两个项目用完后剩下的空间，因此第一个项目未必还在容器正中央。"
+    ],
+    "ja": [
+      "auto で中央に置ける条件",
+      "幅 `200px` の親に幅 `120px` の通常ブロックを置き、どちらにも境界線とパディングは付けません。`margin: auto` なら左右のマージンは `40px` ずつです。この横書きのブロックフローでは上下のマージンはゼロです。幅も自動なら通常は行を埋め、分けられる幅は残りません。",
+      "親を高さ `100px` のフレックス行に変え、子の高さを `32px` にします。子の自動マージンが両方の軸で空間を取れるようになり、上下には `34px` ずつ残ります。2 つ目の項目を追加します。自動マージンが分けるのは両方の項目を置いた後の空間なので、最初の項目はコンテナーの中央からずれることがあります。"
+    ],
+    "ko": [
+      "auto로 상자가 가운데 놓이는 조건",
+      "너비 `200px`인 부모에 너비 `120px`인 일반 블록을 놓고 둘 다 테두리와 안쪽 여백을 없앱니다. `margin: auto`이면 가로 바깥 여백에 각각 `40px`이 돌아갑니다. 이 가로쓰기 블록 흐름에서 위아래 바깥 여백은 0입니다. 너비도 자동이면 보통 블록이 줄을 채워 나눌 공간이 남지 않습니다.",
+      "부모를 높이 `100px`인 플렉스 행으로 바꾸고 자식 높이를 `32px`로 지정합니다. 이제 자식의 자동 바깥 여백이 두 축 모두에서 공간을 흡수해 위아래에 각각 `34px`이 남습니다. 두 번째 항목도 넣어 보세요. 자동 바깥 여백이 나누는 것은 두 항목을 배치하고 남은 공간이므로 첫 항목이 컨테이너 중앙에서 벗어날 수 있습니다."
+    ],
+    "th": [
+      "เมื่อใดที่ auto จัดกล่องกึ่งกลางได้",
+      "เริ่มจากบล็อกทั่วไปกว้าง `120px` ในองค์ประกอบแม่กว้าง `200px` ทั้งสองไม่มีเส้นขอบหรือระยะขอบใน เมื่อใช้ `margin: auto` ระยะขอบนอกแนวนอนจะได้ด้านละ `40px` ส่วนด้านบนล่างเป็นศูนย์ในการจัดบล็อกแนวนอนแบบปกตินี้ หากความกว้างเป็นอัตโนมัติด้วย บล็อกมักเต็มบรรทัดจึงไม่มีพื้นที่เหลือให้แบ่ง",
+      "เปลี่ยนองค์ประกอบแม่เป็นแถวเฟล็กซ์สูง `100px` และให้ลูกสูง `32px` ระยะขอบนอกอัตโนมัติของลูกจะรับพื้นที่ได้ทั้งสองแกน ควรเห็นระยะบนล่างด้านละ `34px` ลองเพิ่มรายการที่สอง ระยะขอบนอกอัตโนมัติแบ่งพื้นที่ที่เหลือจากทั้งสองรายการ รายการแรกจึงอาจไม่อยู่ตรงกลางคอนเทนเนอร์แล้ว"
+    ],
+    "source": "https://www.w3.org/TR/css-flexbox-1/#auto-margins"
+  },
+  {
+    "id": "percentage-direction",
+    "en": [
+      "Why a top margin changes with width",
+      "A percentage margin uses the containing block’s inline size, including for space placed above and below a block. In horizontal writing, a panel `320px` wide and `160px` tall gives a child with `margin: 5%` a requested distance of `16px` on every side. Doubling only the panel’s height leaves the distance alone. Doubling its width doubles the distance.",
+      "Now switch the whole panel to vertical writing. The inline size is its physical height. In the original rectangle the same percentage produces `8px`. For spacing that should stay tied to type size as the container changes shape, consider a font-relative length such as `1rem`. Measure the final gap separately because margins may still collapse."
+    ],
+    "tw": [
+      "為什麼上外距會隨寬度改變？",
+      "百分比外距以包含塊的行內尺寸為基準，區塊上下的空間也一樣。橫排時，若面板寬 `320px`、高 `160px`，子元素的 `margin: 5%` 會向每一邊要求 `16px` 的距離。只把面板高度加倍，距離不變。將寬度加倍，距離才會加倍。",
+      "現在將整個面板改為直排，行內尺寸變成實體高度。使用原來的矩形，同樣的百分比會得到 `8px`。若希望間距在容器形狀改變時仍隨字級調整，可考慮 `1rem` 等相對於字級的長度。請另外量測最終間隙，因為外距仍可能折疊。"
+    ],
+    "cn": [
+      "为什么上外边距会随宽度改变？",
+      "百分比外边距以包含块的行内尺寸为基准，块上下的空间也一样。横排时，若面板宽 `320px`、高 `160px`，子元素的 `margin: 5%` 会向每一边请求 `16px` 的距离。只把面板高度加倍，距离不变。将宽度加倍，距离才会加倍。",
+      "现在将整个面板改为竖排，行内尺寸变成物理高度。使用原来的矩形，同样的百分比会得到 `8px`。若希望间距在容器形状改变时仍随字号调整，可以考虑 `1rem` 等相对于字号的长度。请另外测量最终间隙，因为外边距仍可能折叠。"
+    ],
+    "ja": [
+      "上マージンが幅で変わる理由",
+      "マージンの割合は上下の空間も含めて包含ブロックのインラインサイズを基準にします。横書きで幅 `320px`、高さ `160px` のパネルなら、子の `margin: 5%` は四辺に `16px` ずつ求めます。高さだけを倍にしても距離は同じです。幅を倍にすると距離が倍になります。",
+      "今度はパネル全体を縦書きにします。インラインサイズは物理的な高さです。元の矩形なら同じ割合が `8px` になります。コンテナーの形が変わっても文字サイズに合わせたい間隔には `1rem` などのフォント相対長を検討します。マージンが相殺することもあるので最終的な間隔は別に測ります。"
+    ],
+    "ko": [
+      "너비에 따라 위쪽 바깥 여백이 바뀌는 이유",
+      "백분율 바깥 여백은 위아래 공간까지 컨테이닝 블록의 인라인 크기를 기준으로 합니다. 가로쓰기에서 너비 `320px`, 높이 `160px`인 패널의 자식에 `margin: 5%`를 지정하면 네 면에 각각 `16px`을 요청합니다. 패널 높이만 두 배로 바꿔도 거리는 그대로입니다. 너비를 두 배로 바꾸면 거리가 두 배가 됩니다.",
+      "이제 패널 전체를 세로쓰기로 바꿉니다. 인라인 크기는 물리적 높이입니다. 원래 사각형에서 같은 백분율은 `8px`이 됩니다. 컨테이너 모양이 변해도 글자 크기에 맞춰 조절할 간격이라면 `1rem` 같은 글꼴 상대 길이를 고려하세요. 바깥 여백이 여전히 상쇄될 수 있으므로 최종 간격은 별도로 측정합니다."
+    ],
+    "th": [
+      "เหตุใดความกว้างจึงเปลี่ยนระยะขอบนอกบน",
+      "ระยะขอบนอกแบบเปอร์เซ็นต์อิงขนาดอินไลน์ของบล็อกอ้างอิง รวมถึงพื้นที่ด้านบนและล่างด้วย ในการเขียนแนวนอน แผงกว้าง `320px` สูง `160px` จะทำให้ลูกที่ใช้ `margin: 5%` ขอระยะด้านละ `16px` ทั้งสี่ด้าน หากเพิ่มเพียงความสูงแผงเป็นสองเท่า ระยะจะเท่าเดิม ถ้าเพิ่มความกว้างเป็นสองเท่า ระยะจึงเพิ่มเป็นสองเท่า",
+      "เปลี่ยนทั้งแผงเป็นการเขียนแนวตั้ง ขนาดอินไลน์จะเป็นความสูงทางกายภาพ ในสี่เหลี่ยมเดิม เปอร์เซ็นต์เดียวกันจะได้ `8px` หากต้องการให้ระยะปรับตามขนาดตัวอักษรเมื่อคอนเทนเนอร์เปลี่ยนรูปทรง ลองใช้ความยาวอิงแบบอักษรอย่าง `1rem` วัดช่องว่างสุดท้ายแยกด้วยเพราะระยะขอบนอกอาจยังยุบรวมกัน"
+    ],
+    "source": "https://www.w3.org/TR/css-box-3/#margin-physical"
+  },
+  {
+    "id": "inspect-the-context",
+    "en": [
+      "When a margin seems to have no effect",
+      "First identify the box. Top and bottom margins on an ordinary non-replaced inline element do not increase line spacing in horizontal text. Toggle `display: inline-block` for a badge that needs its own margins, then inspect the baseline. To change the distance between lines of an entire paragraph, adjust `line-height` instead.",
+      "Next check the parent. Flex and grid item margins do not collapse with each other. A grid item’s automatic margins use the available space inside its grid area. Moving a centered item into a narrow cell can leave almost no room for either margin.",
+      "Finally, measure from one border edge to the next. A shadow may extend into that interval. Outlining both boxes helps separate painted effects from spacing, and the inspector can reveal browser defaults or a later shorthand replacing one of the margins."
+    ],
+    "tw": [
+      "外距看起來沒有效果時",
+      "先辨認盒子的類型。橫排文字中，一般行內非替換元素的上下外距不會增加行距。若徽章需要自己的外距，可試著切換為 `display: inline-block`，再檢查基線。若要調整整段文字的行距，請改用 `line-height`。",
+      "接著檢查父元素。彈性項目與網格項目的外距都不會在項目之間折疊。網格項目的自動外距使用的是自身網格區域內的可用空間。把置中的項目移入狹窄的儲存格，兩側外距可能就幾乎沒有空間了。",
+      "最後，從一個邊框的外緣量到另一個。陰影可能會延伸到這段距離內。替兩個盒子畫出輪廓線，就能分辨繪製效果和排版間距。開發者工具還能找出瀏覽器的預設樣式，或後面取代某一側外距的簡寫。"
+    ],
+    "cn": [
+      "外边距看起来没有效果时",
+      "先辨认盒子的类型。横排文字中，普通行内非替换元素的上下外边距不会增加行距。若徽标需要自己的外边距，可以试着切换为 `display: inline-block`，再检查基线。若要调整整段文字的行距，请改用 `line-height`。",
+      "接着检查父元素。弹性项目和网格项目的外边距都不会在项目之间折叠。网格项目的自动外边距使用的是自身网格区域内的可用空间。把居中的项目移入狭窄的单元格，两侧外边距可能就几乎没有空间了。",
+      "最后，从一个边框的外缘量到另一个。阴影可能会延伸到这段距离内。给两个盒子画出轮廓线，就能分辨绘制效果和布局间距。开发者工具还能找出浏览器的默认样式，或后面覆盖某一侧外边距的简写。"
+    ],
+    "ja": [
+      "マージンが効かないように見えるとき",
+      "まずボックスの種類を調べます。横書きで通常の非置換インライン要素の上下マージンは行間を広げません。独自のマージンが必要なバッジなら `display: inline-block` に切り替えてベースラインを確認します。段落全体の行間を変えるには `line-height` を調整します。",
+      "次に親を見ます。フレックスやグリッドの項目同士ではマージンは相殺しません。グリッドアイテムの自動マージンが使うのは自身のグリッド領域内の空間です。中央寄せの項目を狭いセルに移すと、両側にほとんど余りがなくなる場合があります。",
+      "最後に境界線の端から隣の端まで測ります。影がこの間隔に入り込むことがあります。両方のボックスに輪郭線を付けると描画効果とレイアウト上の間隔を区別できます。ブラウザーの既定値や、後から 1 辺を上書きした一括指定は開発者ツールで確認します。"
+    ],
+    "ko": [
+      "바깥 여백이 효과 없어 보일 때",
+      "먼저 상자 종류를 확인합니다. 가로쓰기에서 일반 비대체 인라인 요소의 위아래 바깥 여백은 줄 간격을 늘리지 않습니다. 자체 바깥 여백이 필요한 배지는 `display: inline-block`으로 바꾸고 기준선을 확인합니다. 문단 전체의 줄 사이를 바꾸려면 `line-height`를 조절합니다.",
+      "다음은 부모입니다. 플렉스나 그리드 항목 사이에서는 바깥 여백이 상쇄되지 않습니다. 그리드 항목의 자동 바깥 여백은 자체 그리드 영역 안에 남은 공간을 사용합니다. 가운데 놓인 항목을 좁은 셀로 옮기면 양쪽에 남는 공간이 거의 없을 수 있습니다.",
+      "마지막으로 한 테두리 끝에서 다음 테두리까지 측정합니다. 그림자가 이 간격을 침범할 수 있습니다. 두 상자 모두 외곽선을 그리면 시각적 효과와 레이아웃 간격을 구별하는 데 도움이 됩니다. 개발자 도구에서는 브라우저 기본값이나 한쪽 여백을 덮어쓴 뒤의 단축 속성도 확인할 수 있습니다."
+    ],
+    "th": [
+      "เมื่อระยะขอบนอกดูเหมือนไม่มีผล",
+      "เริ่มจากดูชนิดกล่อง ในข้อความแนวนอน ระยะขอบนอกบนล่างขององค์ประกอบอินไลน์ทั่วไปที่ไม่ถูกแทนที่ไม่ทำให้ระยะบรรทัดเพิ่ม สำหรับป้ายที่ต้องมีระยะขอบนอกของตัวเอง ลองใช้ `display: inline-block` แล้วตรวจเส้นฐาน หากต้องการเปลี่ยนระยะบรรทัดของทั้งย่อหน้า ให้ปรับ `line-height`",
+      "จากนั้นตรวจองค์ประกอบแม่ ระยะขอบนอกระหว่างรายการเฟล็กซ์หรือระหว่างรายการกริดไม่ยุบรวมกัน ระยะขอบนอกอัตโนมัติของรายการกริดใช้พื้นที่ว่างภายในพื้นที่กริดของตัวเอง เมื่อย้ายรายการที่จัดกึ่งกลางไปยังเซลล์แคบ อาจแทบไม่มีที่เหลือให้สองด้าน",
+      "สุดท้ายวัดจากริมเส้นขอบหนึ่งถึงอีกเส้นหนึ่ง เงาอาจยื่นเข้ามาในช่องนี้ การวาดเส้นรอบนอกทั้งสองกล่องช่วยแยกผลจากการวาดออกจากระยะในเค้าโครง เครื่องมือนักพัฒนายังช่วยหาค่าเริ่มต้นของเบราว์เซอร์หรือการเขียนแบบย่อภายหลังที่ทับระยะขอบนอกด้านใดด้านหนึ่ง"
+    ],
+    "source": "https://www.w3.org/TR/css-grid-2/#auto-margins"
+  }
+]

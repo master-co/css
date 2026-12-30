@@ -1,0 +1,118 @@
+[
+  {
+    "id": "edge-color",
+    "keys": [
+      "currentColor",
+      "crimson",
+      "transparent"
+    ],
+    "en": [
+      "Compare the edge and the interior",
+      "Both use the dark foreground here. The stroke makes the letters appear heavier, but the font weight has not changed.",
+      "Draw a red edge around the dark shapes. Compare O with the `transparent` setting. The visible red edge extends outward and narrows the opening.",
+      "Keep the 2px width in computed styles and remove the visible pigment. The filled letters remain. This is a useful comparison when adjusting a two-color mark."
+    ],
+    "tw": [
+      "比較邊緣與內部",
+      "這裡兩者都使用深色前景。描邊讓字母看起來較粗，字重仍維持原值。",
+      "在深色字形周圍畫出紅邊。與選擇 `transparent` 時的 O 比較。紅邊向外延伸，也讓內部空隙變窄。",
+      "讓計算樣式保留 2px 的寬度，同時移除可見的描邊顏色。填色的字母仍在。調整雙色標記時，可用這個值來比較。"
+    ],
+    "cn": [
+      "比较边缘与内部",
+      "这里两者都使用深色前景。描边让字母看起来较粗，字重仍保持原值。",
+      "在深色字形周围画出红边。与选择 `transparent` 时的 O 比较。红边向外延伸，也让内部空隙变窄。",
+      "让计算样式保留 2px 的宽度，同时移除可见的描边颜色。填充了颜色的字母仍然可见。调整双色标记时，可以用这个值来比较。"
+    ],
+    "ja": [
+      "縁と内側を比べる",
+      "ここでは両方とも濃い前景色です。縁取りで太く見えてもフォントのウェイトは変わりません。",
+      "濃い字形の周りに赤い縁を描きます。`transparent` のときの O と比べると、赤い縁が外に広がり、内側の空間が狭くなります。",
+      "計算済みスタイルで幅を 2px に保ち、線の色を透明にします。文字の塗りは残ります。2 色のマークを調整するときに比べてみます。"
+    ],
+    "ko": [
+      "가장자리와 안쪽 비교하기",
+      "여기서는 둘 다 진한 전경색을 씁니다. 윤곽선 때문에 글자가 더 굵어 보이지만 글꼴 굵기는 바뀌지 않았습니다.",
+      "진한 글리프 둘레에 빨간 선을 그립니다. `transparent`일 때의 O와 비교하세요. 빨간 선이 바깥으로 뻗고 안쪽 공간은 좁아집니다.",
+      "계산된 스타일에 2px 너비를 유지하고 선 색을 투명하게 합니다. 채운 글자는 남습니다. 두 색을 쓰는 마크를 조정할 때 비교하기 좋습니다."
+    ],
+    "th": [
+      "เทียบขอบกับด้านใน",
+      "ทั้งสองส่วนใช้สีพื้นหน้าเข้ม เส้นขอบทำให้ตัวอักษรดูหนาขึ้นแต่น้ำหนักฟอนต์ยังเท่าเดิม",
+      "วาดขอบแดงรอบรูปอักษรสีเข้ม เทียบกับตัว O เมื่อเลือก `transparent` ขอบแดงยื่นออกด้านนอกและทำให้ช่องว่างด้านในเล็กลง",
+      "คงความกว้าง 2px ในสไตล์ที่คำนวณแล้วและทำสีเส้นให้โปร่งใส ตัวอักษรที่เติมสียังอยู่ ใช้เทียบเมื่อปรับเครื่องหมายสองสีได้"
+    ],
+    "source": "https://compat.spec.whatwg.org/#the-webkit-text-stroke-color"
+  },
+  {
+    "id": "follow-foreground",
+    "en": [
+      "Which color does the stroke follow?",
+      "Set `color` to navy and `-webkit-text-fill-color` to sky blue. With `currentColor` the outline follows the navy foreground, so changing just the fill does not retint the edge.",
+      "The child in this mark sets a new foreground. Compare its outline with the parent’s. Replace `currentColor` on the parent with `navy` to pass a fixed outline color to both letters instead."
+    ],
+    "tw": [
+      "描邊跟隨哪個顏色？",
+      "將 `color` 設為深藍色，`-webkit-text-fill-color` 設為天藍色。使用 `currentColor` 時，描邊跟隨深藍色前景，所以只改填色不會讓邊緣變色。",
+      "標記中的子元素設定了新的前景色。將它的描邊與父元素比較。在父元素上用 `navy` 取代 `currentColor`，就能讓兩個字母都使用固定的描邊顏色。"
+    ],
+    "cn": [
+      "描边跟随哪个颜色？",
+      "将 `color` 设为深蓝色，`-webkit-text-fill-color` 设为天蓝色。使用 `currentColor` 时，描边跟随深蓝色前景，所以只改填充色不会让边缘变色。",
+      "标记中的子元素设置了新的前景色。将它的描边与父元素比较。在父元素上用 `navy` 替换 `currentColor`，就能让两个字母都使用固定的描边颜色。"
+    ],
+    "ja": [
+      "縁取りはどの色に従うか",
+      "`color` を紺、`-webkit-text-fill-color` を空色にします。`currentColor` の線は紺色の前景に従うので、塗りだけを変えても縁の色は変わりません。",
+      "子要素には別の前景色があります。親の縁取りと比べます。親の `currentColor` を `navy` に替えると、両方の文字に同じ固定色の縁取りを指定できます。"
+    ],
+    "ko": [
+      "윤곽선은 어떤 색을 따를까요?",
+      "`color`는 남색, `-webkit-text-fill-color`는 하늘색으로 지정합니다. `currentColor`일 때 윤곽선은 남색 전경을 따르므로 채우기만 바꿔도 선 색은 그대로입니다.",
+      "이 마크의 자식은 다른 전경색을 지정합니다. 부모의 윤곽선과 비교합니다. 부모의 `currentColor`를 `navy`로 바꾸면 두 글자 모두 고정된 선 색을 사용합니다."
+    ],
+    "th": [
+      "เส้นขอบใช้สีใด",
+      "ตั้ง `color` เป็นสีน้ำเงินเข้มและ `-webkit-text-fill-color` เป็นสีฟ้า เมื่อใช้ `currentColor` เส้นขอบจะตามสีพื้นหน้าน้ำเงินเข้ม การเปลี่ยนเฉพาะสีเติมจึงไม่เปลี่ยนสีขอบ",
+      "องค์ประกอบลูกในตัวอย่างนี้กำหนดสีพื้นหน้าใหม่ เทียบขอบกับองค์ประกอบแม่ ลองแทน `currentColor` ที่แม่ด้วย `navy` เพื่อให้ทั้งสองตัวใช้สีขอบคงที่"
+    ],
+    "css": ".pair {\n  font: bold 48px sans-serif;\n  color: navy;\n  background: white;\n  -webkit-text-fill-color: skyblue;\n  -webkit-text-stroke: 2px currentColor;\n}\n\n.pair span {\n  color: #913456;\n}",
+    "html": "<div class=\"pair\">O<span>O</span></div>"
+  },
+  {
+    "id": "split-stroke",
+    "en": [
+      "Why one stroke looks like two bands",
+      "Zoom in on a straight side of the H. A single 8px stroke crosses the edge of the white letter. Half-transparent teal mixes with white on the inside and dark blue on the outside. An eyedropper on the flat parts can show colors near `#7fbfbf` and `#105865` even though the stylesheet specifies just one stroke color.",
+      "Change `rgb(0 128 128 / .5)` to `rgb(0 128 128)`. The two bands merge into solid teal. To soften just the outline, adjust its alpha. Reducing `opacity` on the whole mark also fades the white letter and its background."
+    ],
+    "tw": [
+      "為什麼一道描邊看起來有兩條色帶？",
+      "放大 H 的直邊。8px 的描邊跨過白色字母的邊緣。半透明的藍綠色在內側與白色混合，在外側與深藍色混合。樣式表只指定一個描邊顏色，用滴管在兩側顏色均勻處取樣，卻可能分別得到接近 `#7fbfbf` 和 `#105865` 的顏色。",
+      "把 `rgb(0 128 128 / .5)` 改成 `rgb(0 128 128)`，兩條色帶就會合成單一的藍綠色。若只想淡化描邊，請調整描邊顏色的 Alpha 值。降低整個標誌的 `opacity` 會連白色字母和背景一起淡化。"
+    ],
+    "cn": [
+      "为什么一道描边看起来有两条色带？",
+      "放大 H 的直边。8px 的描边横跨白色字母的边缘。半透明的蓝绿色在内侧与白色混合，在外侧与深蓝色混合。样式表只指定了一个描边颜色，用吸管在两侧颜色均匀的地方取样，却可能分别得到接近 `#7fbfbf` 和 `#105865` 的颜色。",
+      "把 `rgb(0 128 128 / .5)` 改为 `rgb(0 128 128)`，两条色带就会合成单一的蓝绿色。若只想淡化描边，请调整描边颜色的 Alpha 值。降低整个标志的 `opacity` 也会让白色字母和背景一起变淡。"
+    ],
+    "ja": [
+      "一本の縁取りが二色に見える理由",
+      "H の縦線を拡大します。8px の縁取りは白い文字の輪郭をまたぎます。半透明の青緑が内側では白、外側では濃い青と混ざります。縁取りの色は一つしか指定していませんが、色の均一な部分をスポイトで拾うと、内側は `#7fbfbf`、外側は `#105865` に近い色になります。",
+      "`rgb(0 128 128 / .5)` を `rgb(0 128 128)` に変えると二色の帯が一色の青緑になります。縁取りだけを薄くするには色のアルファ値を調整します。マーク全体の `opacity` を下げると白い文字も背景も薄くなります。"
+    ],
+    "ko": [
+      "윤곽선 하나가 두 색 띠로 보이는 이유",
+      "H의 세로획을 확대합니다. 8px 윤곽선이 흰 글자의 가장자리에 걸쳐 있습니다. 반투명한 청록색은 안쪽에서 흰색과, 바깥쪽에서 짙은 파란색과 섞입니다. 스타일시트에 윤곽선 색을 하나만 지정했어도 스포이트로 색이 고른 곳을 찍어 보면 안쪽은 `#7fbfbf`, 바깥쪽은 `#105865`에 가까운 색이 나올 수 있습니다.",
+      "`rgb(0 128 128 / .5)`를 `rgb(0 128 128)`로 바꾸면 두 띠가 한 가지 청록색으로 합쳐집니다. 윤곽선만 연하게 하려면 색상의 알파값을 조절하세요. 마크 전체의 `opacity`를 낮추면 흰 글자와 배경도 함께 흐려집니다."
+    ],
+    "th": [
+      "ทำไมเส้นขอบเดียวจึงดูเหมือนแถบสองสี",
+      "ซูมดูขีดแนวตั้งของ H เส้นขอบกว้าง 8px คร่อมขอบอักษรสีขาว สีเขียวอมฟ้าโปร่งแสงครึ่งหนึ่งผสมกับสีขาวด้านในและสีน้ำเงินเข้มด้านนอก แม้สไตล์ชีตจะระบุสีเส้นขอบเพียงสีเดียว แต่เมื่อใช้เครื่องมือดูดสีตรงบริเวณสีสม่ำเสมอ อาจได้ค่าสีด้านในใกล้ `#7fbfbf` และด้านนอกใกล้ `#105865`",
+      "เปลี่ยน `rgb(0 128 128 / .5)` เป็น `rgb(0 128 128)` แถบทั้งสองจะรวมเป็นสีเขียวอมฟ้าสีเดียว หากต้องการให้จางเฉพาะเส้นขอบ ให้ปรับค่าอัลฟาของสีเส้นขอบ การลด `opacity` ของทั้งเครื่องหมายทำให้ตัวอักษรสีขาวและพื้นหลังจางไปด้วย"
+    ],
+    "css": ".poster {\n  font: bold 84px/1.3 Arial, sans-serif;\n  color: white;\n  background: #20304a;\n  -webkit-text-stroke-width: 8px;\n  -webkit-text-stroke-color: rgb(0 128 128 / .5);\n  padding: 8px;\n}",
+    "html": "<div class=\"poster\">H</div>",
+    "source": "https://www.w3.org/TR/css-color-4/#transparency"
+  }
+]

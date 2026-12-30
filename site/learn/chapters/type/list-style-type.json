@@ -1,0 +1,130 @@
+[
+  {
+    "id": "same-ordinals",
+    "keys": [
+      "decimal",
+      "upper-roman",
+      "lower-alpha",
+      "square"
+    ],
+    "en": [
+      "Four ways to mark entries 4 and 5",
+      "Use 4 and 5 for steps that readers need to cite by number. The initial 4 comes from `start=\"4\"` on the ordered list.",
+      "Write IV and V. Check the longest marker when sizing the indent. VIII takes more room than IX even though it represents the smaller number.",
+      "Use d and e. A longer series continues from z to aa and ab, so a one-letter gap can become too narrow when the counter reaches 27.",
+      "Show the same square on both items. The list retains its order in HTML even though the symbols no longer reveal each position."
+    ],
+    "tw": [
+      "編號 4 和 5 的四種標記",
+      "若讀者需要用編號引用步驟，使用 4 和 5。起始的 4 來自有序清單上的 `start=\"4\"`。",
+      "顯示 IV 和 V。決定縮排時要檢查最長的標記。VIII 代表的數字比較小，卻比 IX 更占空間。",
+      "顯示 d 和 e。清單較長時，z 之後接著是 aa 和 ab，所以只留一個字母的寬度，編號到 27 時就可能不夠。",
+      "兩項都顯示相同的方塊。雖然符號看不出各項的位置，HTML 仍保留清單順序。"
+    ],
+    "cn": [
+      "编号 4 和 5 的四种标记",
+      "如果读者需要用编号引用步骤，使用 4 和 5。起始的 4 来自有序列表上的 `start=\"4\"`。",
+      "显示 IV 和 V。确定缩进时要检查最长的标记。VIII 代表的数字比较小，却比 IX 更占空间。",
+      "显示 d 和 e。列表较长时，z 之后接着是 aa 和 ab，所以只留一个字母的宽度，编号到 27 时就可能不够。",
+      "两项都显示相同的方块。虽然符号看不出各项的位置，HTML 仍保留列表顺序。"
+    ],
+    "ja": [
+      "4 番と 5 番を示す 4 通りの記号",
+      "手順を番号で参照するなら 4 と 5 を使います。最初の 4 は順序付きリストの `start=\"4\"` によるものです。",
+      "IV と V で示します。字下げを決める際は最も長い記号を確認します。VIII は IX より小さな数でも場所を取ります。",
+      "d と e で示します。長いリストでは z の次が aa、ab なので、1 字分の余白では番号が 27 になると足りない場合があります。",
+      "両方に同じ四角を表示します。記号から各項目の位置を読み取れなくても HTML には順序が残ります。"
+    ],
+    "ko": [
+      "4번과 5번을 표시하는 네 가지 방식",
+      "독자가 번호로 단계를 참조해야 한다면 4와 5를 사용합니다. 첫 숫자 4는 순서 있는 목록의 `start=\"4\"`에서 옵니다.",
+      "IV와 V를 표시합니다. 들여쓰기 크기를 정할 때 가장 긴 마커를 확인합니다. VIII은 IX보다 작은 수를 나타내지만 더 넓습니다.",
+      "d와 e를 씁니다. 긴 목록에서 z 다음은 aa와 ab이므로 한 글자 너비의 여백은 번호가 27이 되면 좁아질 수 있습니다.",
+      "두 항목에 같은 사각형을 표시합니다. 기호로 각 위치를 알 수 없어도 HTML에는 목록 순서가 유지됩니다."
+    ],
+    "th": [
+      "สี่วิธีแสดงข้อ 4 และ 5",
+      "ใช้ 4 และ 5 เมื่อต้องอ้างขั้นตอนตามหมายเลข เลขเริ่มต้น 4 มาจาก `start=\"4\"` ที่รายการแบบมีลำดับ",
+      "แสดง IV และ V ตรวจเครื่องหมายที่ยาวที่สุดเมื่อกำหนดระยะเยื้อง VIII ใช้พื้นที่มากกว่า IX แม้ค่าจะน้อยกว่า",
+      "แสดง d และ e รายการยาวจะต่อจาก z ด้วย aa และ ab ช่องว่างกว้างหนึ่งตัวอักษรจึงอาจแคบเกินไปเมื่อเลขลำดับถึง 27",
+      "แสดงสี่เหลี่ยมเหมือนกันทั้งสองข้อ ลำดับใน HTML ยังคงอยู่แม้สัญลักษณ์ไม่บอกตำแหน่งแต่ละข้อแล้ว"
+    ],
+    "source": "https://www.w3.org/TR/css-lists-3/#text-markers"
+  },
+  {
+    "id": "jump-and-reverse",
+    "en": [
+      "Resume a descending sequence",
+      "A trail guide might list checkpoints in reverse on the return trip. Here `reversed` counts down from 6. The middle item sets `value=\"3\"` because checkpoints 5 and 4 are on a different path. The following item automatically continues at 2.",
+      "The markers read VI, III and II. Switch the CSS to `decimal` to verify the underlying values. Keep the HTML attributes as integers even when the printed labels are Roman numerals."
+    ],
+    "tw": [
+      "接續倒序編號",
+      "步道指南的回程可能會倒著列出檢查站。這裡用 `reversed` 從 6 倒數。第 5 和第 4 站在另一條路上，因此中間那項設定 `value=\"3\"`。下一項會自動接著顯示 2。",
+      "標記依序為 VI、III 和 II。將 CSS 改為 `decimal` 可核對原本的數值。即使印出的標籤使用羅馬數字，HTML 屬性仍要填整數。"
+    ],
+    "cn": [
+      "接续倒序编号",
+      "步道指南的返程可能会倒着列出检查站。这里用 `reversed` 从 6 倒数。第 5 和第 4 站在另一条路上，因此中间那项设置 `value=\"3\"`。下一项会自动接着显示 2。",
+      "标记依次为 VI、III 和 II。把 CSS 改为 `decimal` 可以核对原本的数值。即使打印的标签使用罗马数字，HTML 属性仍要填整数。"
+    ],
+    "ja": [
+      "降順の番号を途中から再開する",
+      "遊歩道の案内で帰りの通過地点を逆順に載せるとします。ここでは `reversed` で 6 から減らします。5 と 4 は別の道にあるため、途中の項目に `value=\"3\"` を付けます。次の項目は自動的に 2 になります。",
+      "記号は VI、III、II と続きます。CSS を `decimal` に変えて元の数を確認します。印字がローマ数字でも HTML の属性には整数を指定します。"
+    ],
+    "ko": [
+      "내림차순 번호 이어 가기",
+      "탐방 안내에서 돌아오는 길의 지점을 역순으로 나열할 수 있습니다. 여기서는 `reversed`로 6부터 줄여 갑니다. 5번과 4번 지점은 다른 길에 있어 가운데 항목에 `value=\"3\"`을 지정합니다. 다음 항목은 자동으로 2가 됩니다.",
+      "마커는 VI, III, II로 이어집니다. CSS를 `decimal`로 바꿔 원래 값을 확인합니다. 인쇄할 표기가 로마 숫자여도 HTML 속성에는 정수를 씁니다."
+    ],
+    "th": [
+      "นับถอยหลังต่อจากเลขที่กำหนด",
+      "คู่มือเดินป่าอาจเรียงจุดตรวจย้อนกลับสำหรับขากลับ ตัวอย่างนี้ใช้ `reversed` นับถอยหลังจาก 6 ข้อตรงกลางกำหนด `value=\"3\"` เพราะจุด 5 และ 4 อยู่คนละทาง ข้อถัดไปจึงต่อที่ 2 อัตโนมัติ",
+      "เครื่องหมายเรียงเป็น VI, III และ II เปลี่ยน CSS เป็น `decimal` เพื่อตรวจค่าจริง ใช้จำนวนเต็มในแอตทริบิวต์ HTML แม้ป้ายที่พิมพ์จะใช้เลขโรมัน"
+    ],
+    "css": ".return-trip {\n  list-style-type: upper-roman;\n  padding-inline-start: 3em;\n}",
+    "html": "<ol class=\"return-trip\" reversed start=\"6\">\n  <li>Ridge</li>\n  <li value=\"3\">Forest</li>\n  <li>Port</li>\n</ol>",
+    "source": "https://html.spec.whatwg.org/multipage/grouping-content.html#the-li-element"
+  },
+  {
+    "id": "decimal-fallback",
+    "en": [
+      "Why a decimal number can appear",
+      "The predefined `upper-roman` system covers 1 through 3999. Return to the Spring and Summer list. With this style and `start=\"0\"`, the markers are a decimal 0 followed by I. A value of 4000 also falls back to decimal.",
+      "If every item appears decimal, inspect the computed style for a misspelled counter style. An unrecognized name can parse successfully because authors can define their own counter styles. Without a matching definition the browser uses decimal.",
+      "For example, a typo like `upper-romam` can survive in the computed value. Correcting the name changes the markers without changing the numbers in the document."
+    ],
+    "tw": [
+      "為什麼會出現十進位數字？",
+      "預先定義的 `upper-roman` 涵蓋 1 到 3999。回到 Spring 和 Summer 的清單。套用這種樣式並改成 `start=\"0\"`，第一項會顯示十進位的 0，接著是 I。數值 4000 也會改用十進位。",
+      "若每一項都顯示十進位數字，請檢查計算樣式中的計數器樣式名稱是否拼錯。由於作者可以自行定義計數器樣式，瀏覽器可能成功解析不認識的名稱。找不到對應定義時，就會使用十進位。",
+      "例如，像 `upper-romam` 這種拼字錯誤可能保留在計算值裡。改正名稱就能改變標記，文件中的編號維持不變。"
+    ],
+    "cn": [
+      "为什么会出现十进制数字？",
+      "预定义的 `upper-roman` 覆盖 1 到 3999。回到 Spring 和 Summer 的列表。应用这种样式并改为 `start=\"0\"`，第一项会显示十进制的 0，接着是 I。数值 4000 也会改用十进制。",
+      "如果每一项都显示十进制数字，请检查计算样式中的计数器样式名称是否拼错。由于作者可以自定义计数器样式，浏览器可能成功解析不认识的名称。找不到对应定义时，就会使用十进制。",
+      "例如，像 `upper-romam` 这样的拼写错误可能保留在计算值里。改正名称就能改变标记，文档中的编号保持不变。"
+    ],
+    "ja": [
+      "算用数字が現れる理由",
+      "定義済みの `upper-roman` が表す範囲は 1 から 3999 です。Spring と Summer のリストに戻ります。このスタイルで `start=\"0\"` にすると、最初は算用数字の 0、その次は I になります。4000 も十進表記に戻ります。",
+      "すべてが算用数字になったら、計算済みスタイルでカウンタースタイル名のつづりを確認します。スタイルを独自定義できるため、未知の名前でも構文解析は成功します。対応する定義がなければ十進表記になります。",
+      "たとえば `upper-romam` という誤記が計算値に残ることがあります。名前を直せば文書内の番号を変えずに記号が変わります。"
+    ],
+    "ko": [
+      "십진수가 나타나는 이유",
+      "미리 정의된 `upper-roman`의 범위는 1에서 3999까지입니다. Spring과 Summer 목록으로 돌아갑니다. 이 스타일을 적용하고 `start=\"0\"`으로 바꾸면 첫 항목은 십진수 0으로 표시되고 다음에는 I가 옵니다. 4000도 십진수로 대체됩니다.",
+      "모든 항목이 십진수로 나오면 계산된 스타일에서 카운터 스타일 이름의 철자를 확인합니다. 작성자가 직접 스타일을 정의할 수 있어 알 수 없는 이름이라도 구문 분석을 통과할 수 있습니다. 일치하는 정의가 없으면 브라우저가 십진수를 씁니다.",
+      "예를 들어 `upper-romam` 같은 오타가 계산값에 남을 수 있습니다. 이름을 바로잡으면 문서의 번호는 그대로 두고 마커가 바뀝니다."
+    ],
+    "th": [
+      "ทำไมเลขฐานสิบจึงปรากฏ",
+      "ระบบ `upper-roman` ที่กำหนดไว้ครอบคลุม 1 ถึง 3999 ลองกลับไปที่รายการ Spring และ Summer ใช้สไตล์นี้แล้วเปลี่ยนเป็น `start=\"0\"` รายการจะขึ้นต้นด้วยเลขฐานสิบ 0 ตามด้วย I ค่า 4000 ก็กลับไปใช้ฐานสิบเช่นกัน",
+      "หากทุกข้อแสดงเลขฐานสิบ ให้ตรวจว่าชื่อสไตล์ตัวนับในสไตล์ที่คำนวณแล้วสะกดผิดไหม ผู้เขียนกำหนดสไตล์ตัวนับเองได้ ชื่อที่เบราว์เซอร์ไม่รู้จักจึงอาจผ่านการตรวจไวยากรณ์ เมื่อไม่พบนิยามที่ตรงกันเบราว์เซอร์จะใช้ฐานสิบ",
+      "ตัวอย่างเช่น ชื่อที่สะกดผิดอย่าง `upper-romam` อาจคงอยู่ในค่าที่คำนวณแล้ว แก้ชื่อแล้วเครื่องหมายจะเปลี่ยนโดยเลขในเอกสารยังเหมือนเดิม"
+    ],
+    "source": "https://www.w3.org/TR/css-counter-styles-3/#upper-roman"
+  }
+]

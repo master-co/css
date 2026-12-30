@@ -1,0 +1,180 @@
+[
+  {
+    "id": "two-rows",
+    "en": [
+      "Trace A and B separately",
+      "Select A in the inspector and filter the matching rules to `color`. In the native preview, two layers each contain a `b:first-child` rule. The third candidate comes from `.sample`. Record each layer and its `!important` flags. Switching the preview color changes only the `.sample` declaration.",
+      "Check B next. It has an earlier element sibling, so neither `b:first-child` rule matches. B turns purple when you select `purple`. In a project using Master CSS, put `(color:purple)` on both labels. If B turns purple there too, the utility loaded. Inspect the layers on A before suspecting a build error."
+    ],
+    "tw": [
+      "分開追查 A 和 B",
+      "在開發者工具選取 A，篩出符合它的 `color` 規則。原生預覽中，兩個串接層各有一條 `b:first-child` 規則，第三個候選宣告來自 `.sample`。記下各自的層名稱及 `!important` 標記。切換預覽顏色只會改到 `.sample` 的宣告。",
+      "再選 B。它前面已有一個同層元素，所以兩條 `b:first-child` 規則都不符合。選取 `purple` 時，B 會變成紫色。使用 Master CSS 的專案可以在兩個標籤都加上 `(color:purple)`。如果 B 也變成紫色，就表示 utility 已載入。先檢查 A 的串接層，再考慮是否為建置問題。"
+    ],
+    "cn": [
+      "分别排查 A 和 B",
+      "在开发者工具里选中 A，筛选匹配它的 `color` 规则。原生预览中，两个层叠层各有一条 `b:first-child` 规则，第三个候选声明来自 `.sample`。记下各自的层名及 `!important` 标记。切换预览颜色只会改变 `.sample` 的声明。",
+      "再选中 B。它前面已有一个兄弟元素，两个 `b:first-child` 都不匹配。选择 `purple` 时 B 会变成紫色。在使用 Master CSS 的项目里，给两个标签都加上 `(color:purple)`。如果 B 同样变成紫色，说明工具类已加载。先检查 A 的层叠层，再考虑是否有构建问题。"
+    ],
+    "ja": [
+      "A と B を別々に調べる",
+      "開発者ツールで A を選び、適用候補を `color` に絞ります。標準 CSS のプレビューでは二つのレイヤーにそれぞれ `b:first-child` の規則があります。三つ目の候補は `.sample` の宣言です。各レイヤー名と `!important` の有無を記録します。プレビューの色を切り替えると `.sample` の宣言だけが変わります。",
+      "次に B を選びます。前に兄弟要素があるため、どちらの `b:first-child` にも一致しません。`purple` を選ぶと B は紫になります。Master CSS のプロジェクトでは両方のラベルに `(color:purple)` を付けます。こちらでも B が紫になればユーティリティは読み込まれています。ビルドの失敗を疑う前に A のレイヤーを調べましょう。"
+    ],
+    "ko": [
+      "A와 B를 따로 조사하기",
+      "개발자 도구에서 A를 선택하고 일치하는 규칙 중 `color`만 남깁니다. 기본 CSS 미리보기에서는 두 레이어에 각각 `b:first-child` 규칙이 있습니다. 세 번째 후보는 `.sample`의 선언입니다. 각 레이어 이름과 `!important` 표시 여부를 적으세요. 미리보기 색을 바꾸면 `.sample`의 선언만 달라집니다.",
+      "이제 B를 선택하세요. 앞에 형제 요소가 있어서 두 `b:first-child` 모두 일치하지 않습니다. `purple`을 선택하면 B가 보라색으로 바뀝니다. Master CSS 프로젝트에서는 두 레이블에 모두 `(color:purple)`을 지정하세요. 여기서도 B가 보라색이 되면 유틸리티를 제대로 불러온 것입니다. 빌드 오류를 의심하기 전에 A의 레이어를 확인하세요."
+    ],
+    "th": [
+      "แยกตรวจ A กับ B",
+      "เลือก A ในเครื่องมือสำหรับนักพัฒนาแล้วกรองกฎที่ตรงกับ A ให้เหลือเฉพาะ `color` พรีวิว CSS มาตรฐานมีกฎ `b:first-child` ในสองคาสเคดเลเยอร์ เลเยอร์ละหนึ่งกฎ ค่าที่สามมาจาก `.sample` จดชื่อเลเยอร์ของแต่ละกฎและดูว่าการประกาศมี `!important` หรือไม่ เมื่อสลับสีในพรีวิวจะเปลี่ยนเฉพาะการประกาศของ `.sample`",
+      "จากนั้นเลือก B เนื่องจากมีองค์ประกอบพี่น้องอยู่ก่อนจึงไม่ตรงกับ `b:first-child` ทั้งสองกฎ เมื่อเลือก `purple` ตัว B จะเป็นสีม่วง ในโปรเจกต์ที่ใช้ Master CSS ให้ใส่ `(color:purple)` ที่ป้ายทั้งสอง ถ้า B เปลี่ยนเป็นสีม่วงเช่นกันแสดงว่าโหลดยูทิลิตีได้แล้ว ให้ตรวจเลเยอร์ของ A ก่อนสรุปว่าการบิลด์มีปัญหา"
+    ]
+  },
+  {
+    "id": "remove-flags",
+    "en": [
+      "Remove one flag at a time",
+      "Keep both flags in place. The first declared layer has priority among important author rules in these sheets. A is crimson. Moving the navy rule to the end of the file within `utilities` cannot change that result.",
+      "Keep only the flag on navy. A becomes navy because the important candidate ranks above all the normal rules here. Keep only the flag on crimson and A returns to crimson.",
+      "Remove both flags. The later `utilities` layer now wins. Within it, `b:first-child` beats `.sample` because both have one class or pseudo-class and only the former adds a type selector. A is navy and B can still change color."
+    ],
+    "tw": [
+      "逐一移除標記",
+      "先保留兩個標記。這兩份樣式的作者重要規則中，最早宣告的層優先，所以 A 是深紅色。即使把深藍色規則移到檔尾，只要它還在 `utilities` 層裡，結果就一樣。",
+      "只保留深藍色的標記。A 變成深藍色，因為此處的重要宣告優先於所有一般規則。改成只保留深紅色的標記，A 又變回深紅色。",
+      "兩個標記都移除。現在排在後面的 `utilities` 層勝出。層內 `b:first-child` 和 `.sample` 都有一個類別或偽類別，前者還多了一個型別選擇器，因此勝出。A 是深藍色，B 仍可切換顏色。"
+    ],
+    "cn": [
+      "逐个移除标记",
+      "先保留两个标记。在这里的作者重要规则中，最早声明的层优先，所以 A 为深红色。把深蓝色规则移到文件末尾，只要它还在 `utilities` 层里，结果就一样。",
+      "只保留深蓝色的标记。A 变成深蓝色，因为这里的重要声明优先于所有普通规则。改为只保留深红色的标记，A 又变回深红色。",
+      "移除两个标记。现在靠后的 `utilities` 层胜出。该层内 `b:first-child` 和 `.sample` 都有一个类或伪类，前者还多一个类型选择器，因此胜出。A 为深蓝色，B 仍可切换颜色。"
+    ],
+    "ja": [
+      "片方ずつフラグを外す",
+      "両方にフラグを付けたままにします。この例の作成者スタイルの重要宣言では最初に宣言したレイヤーが優先されます。A は深紅です。紺の規則をファイル末尾に移しても、`utilities` に残る限り結果は同じです。",
+      "紺にだけフラグを残します。ここでは重要宣言がすべての通常宣言に勝つので A は紺になります。深紅にだけ残すと深紅に戻ります。",
+      "両方のフラグを外します。後の `utilities` が優先されます。その中では `b:first-child` と `.sample` にクラスまたは擬似クラスが 1 つずつあり、前者には型セレクターもあるので前者が勝ちます。A は紺で、B の色は引き続き切り替えられます。"
+    ],
+    "ko": [
+      "표시를 하나씩 빼 보기",
+      "둘 다 그대로 둡니다. 여기서 작성자 중요 선언끼리 비교하면 처음에 선언한 레이어가 우선이므로 A는 진홍색입니다. 남색 규칙을 파일 끝으로 옮겨도 `utilities` 안에 있으면 결과는 같습니다.",
+      "남색에만 표시를 둡니다. 여기서는 중요 선언이 모든 일반 규칙에 앞서므로 A가 남색이 됩니다. 진홍색에만 표시를 두면 A는 다시 진홍색입니다.",
+      "표시를 둘 다 뺍니다. 이제 뒤에 있는 `utilities`가 우선합니다. 그 안에서 `b:first-child`와 `.sample`은 클래스나 의사 클래스가 하나씩인데 전자에만 유형 선택자가 더 있어 전자가 이깁니다. A는 남색이고 B는 여전히 색을 바꿀 수 있습니다."
+    ],
+    "th": [
+      "ลองเอาเครื่องหมายออกทีละจุด",
+      "เริ่มจากคงเครื่องหมายทั้งคู่ไว้ ในบรรดากฎสำคัญที่ผู้เขียนกำหนดในตัวอย่างนี้ ชั้นที่ประกาศก่อนมีลำดับสูงกว่า A จึงเป็นสีแดงเข้ม ถึงย้ายกฎสีน้ำเงินเข้มไปท้ายไฟล์ก็ยังได้ผลเดิมตราบใดที่อยู่ใน `utilities`",
+      "เหลือเครื่องหมายไว้เฉพาะสีน้ำเงินเข้ม A เปลี่ยนเป็นสีน้ำเงินเข้มเพราะการประกาศสำคัญอยู่เหนือกฎปกติทั้งหมดในที่นี้ ถ้าเหลือเครื่องหมายไว้เฉพาะสีแดงเข้ม A ก็กลับเป็นสีแดงเข้ม",
+      "เอาเครื่องหมายออกทั้งคู่ ตอนนี้ชั้น `utilities` ที่อยู่ทีหลังมีลำดับสูงกว่า ในชั้นนี้ `b:first-child` กับ `.sample` ต่างมีคลาสหรือคลาสเทียมหนึ่งตัว แต่ตัวแรกมีซีเล็กเตอร์ระบุชนิดเพิ่มอีกหนึ่งตัวจึงชนะ A เป็นสีน้ำเงินเข้ม ส่วน B ยังเปลี่ยนสีได้"
+    ],
+    "source": "https://www.w3.org/TR/css-cascade-5/#layer-ordering"
+  },
+  {
+    "id": "vendor-override",
+    "en": [
+      "Contain an exception for a vendor widget",
+      "If you own the base rule, remove its flag and make the selector as narrow as the actual requirement. For example, a warning inside a checkout does not require a rule that colors every `b` that is the first child of its parent. Leave unrelated labels free to use the ordinary palette.",
+      "When a dependency ships an important ID rule you cannot edit, reserve a small `fixes` layer before the vendor layer at the entry point. Limit the important exception to the affected widget. In this example, A is teal even though the vendor selector includes an ID. Drop the exception when the vendor removes the flag and retest the widget outside checkout."
+    ],
+    "tw": [
+      "把第三方元件的例外限制在局部",
+      "若基礎規則由你維護，先拿掉重要標記，讓選擇器只涵蓋實際需求。例如結帳區的警告只需選到該警告，不必替所有排在同層第一位的 `b` 元素上色。其他標籤就能照常使用自己的色彩。",
+      "若相依套件使用無法修改的 ID 重要規則，可在入口檔的第三方層之前，預留一個小型 `fixes` 層。只替有問題的元件加上重要例外。例子裡即使第三方選擇器含 ID，A 仍是藍綠色。上游拿掉重要標記後，刪除例外，也要重測結帳區外的元件。"
+    ],
+    "cn": [
+      "把第三方组件的例外限制在局部",
+      "如果基础规则由你维护，先去掉重要标记，让选择器只覆盖实际需求。例如结账区的警告只需选中该警告，无需给所有排在同级首位的 `b` 元素着色。其他标签仍能使用自己的颜色。",
+      "如果依赖包使用无法修改的 ID 重要规则，可以在入口文件的第三方层之前预留一个小型 `fixes` 层。只为受影响的组件添加重要例外。例子里即使第三方选择器含 ID，A 仍为蓝绿色。上游去掉重要标记后，删除例外，并重新测试结账区外的组件。"
+    ],
+    "ja": [
+      "外部ウィジェットの例外を限定する",
+      "自分で基本規則を管理しているなら、フラグを外して実際の要件に合わせて対象を絞ります。決済欄の警告に色を付けるなら、その警告を指定すれば十分です。親の最初の子である `b` をすべて指定すると、無関係なラベルの色も変わります。",
+      "変更できない依存先が ID に重要宣言を使っている場合、入口のスタイルシートで外部レイヤーの前に小さな `fixes` レイヤーを確保します。重要宣言の例外は該当ウィジェットに限定します。例では外部セレクターに ID があっても A は青緑です。依存先でフラグが外れたら例外を削除し、決済欄以外でも再度テストします。"
+    ],
+    "ko": [
+      "외부 위젯에만 예외 적용하기",
+      "기본 규칙을 직접 관리한다면 표시를 빼고 실제 요구 사항에 맞춰 선택 범위를 좁히세요. 결제 영역의 경고에 색을 넣으려면 해당 경고만 선택하면 됩니다. 부모의 첫 번째 자식인 모든 `b` 요소에 색을 지정하면 관련 없는 레이블까지 영향을 받습니다.",
+      "수정할 수 없는 외부 패키지가 ID에 중요 선언을 쓴다면 진입점에서 외부 레이어 앞에 작은 `fixes` 레이어를 마련합니다. 해당 위젯에만 중요 선언으로 예외를 둡니다. 예제에서는 외부 선택자에 ID가 있어도 A가 청록색입니다. 외부 패키지가 표시를 빼면 예외를 지우고 결제 영역 밖에서도 다시 테스트하세요."
+    ],
+    "th": [
+      "จำกัดข้อยกเว้นไว้ที่วิดเจ็ตภายนอก",
+      "ถ้าคุณดูแลกฎพื้นฐานเอง ให้เอาเครื่องหมายออกแล้วจำกัดขอบเขตซีเล็กเตอร์ให้ตรงความต้องการจริง เช่น ถ้าต้องการเปลี่ยนสีคำเตือนในส่วนชำระเงินก็เลือกเฉพาะคำเตือนนั้น การกำหนดสีให้ `b` ทุกตัวที่เป็นลูกตัวแรกของแม่จะกระทบป้ายอื่นไปด้วย",
+      "ถ้าแพ็กเกจภายนอกใช้กฎสำคัญกับ ID และคุณแก้ไม่ได้ ให้จองชั้นเล็ก ๆ ชื่อ `fixes` ไว้ก่อนชั้นของแพ็กเกจในไฟล์หลัก ใช้การประกาศสำคัญเป็นข้อยกเว้นเฉพาะวิดเจ็ตที่มีปัญหา ในตัวอย่าง A เป็นสีเขียวอมฟ้าแม้ซีเล็กเตอร์ภายนอกจะมี ID เมื่อแพ็กเกจเลิกใช้เครื่องหมายแล้วให้ลบข้อยกเว้นและทดสอบวิดเจ็ตนอกส่วนชำระเงินซ้ำด้วย"
+    ],
+    "css": "@layer fixes, vendor, app;\n\n@layer vendor {\n  #label { color: navy !important; }\n}\n\n@layer fixes {\n  .checkout .status { color: teal !important; }\n}",
+    "html": "<div class=\"checkout\">\n  <b id=\"label\" class=\"status\">A</b>\n</div>"
+  },
+  {
+    "id": "rollback-range",
+    "en": [
+      "Why revert-layer can skip the color you expected",
+      "A rollback is a poor substitute for deleting one flag. In this example, `base` has higher important priority than `utilities`. The browser reaches `revert-layer` first. To resolve `color`, it sets aside the declarations in `base` and those between the normal and important positions of `base` in the cascade. That range also contains the important navy declaration in `utilities`.",
+      "The earlier layer `seed` still supplies a normal teal declaration. Remove that declaration and the paragraph inherits purple from the body. For a third test, leave `revert-layer` in place and remove only its flag. Now the important navy declaration wins before the rollback can take effect."
+    ],
+    "tw": [
+      "為什麼 revert-layer 會跳過預期的顏色",
+      "若只想拿掉一個重要標記，改用還原層級可能改得太多。這裡 `base` 的重要宣告優先於 `utilities`，所以瀏覽器先遇到 `revert-layer`。決定 `color` 時，它會排除 `base` 這一層的宣告，以及介於這層一般與重要優先順序之間的宣告。`utilities` 的深藍色重要宣告也落在這個範圍裡。",
+      "更早的 `seed` 層還提供一般的藍綠色宣告。移除這條宣告，段落就會繼承 `body` 的紫色。第三次測試保留 `revert-layer`，只拿掉它的重要標記。這時深藍色重要宣告先勝出，還原就沒有機會生效。"
+    ],
+    "cn": [
+      "为什么 revert-layer 会跳过预期的颜色",
+      "如果只想去掉一个重要标记，回退层可能会影响更多声明。这里 `base` 的重要声明优先于 `utilities`，浏览器先遇到 `revert-layer`。确定 `color` 时，会排除 `base` 这一层的声明，以及介于该层普通与重要优先级之间的声明。`utilities` 的深蓝色重要声明也在这个范围内。",
+      "更早的 `seed` 层还提供普通的蓝绿色声明。移除这条声明，段落就会继承 `body` 的紫色。第三次测试保留 `revert-layer`，只去掉它的重要标记。此时深蓝色重要声明先胜出，回退就没有机会生效。"
+    ],
+    "ja": [
+      "revert-layer が期待した色を飛ばす理由",
+      "フラグを 1 つ外す代わりにレイヤーを巻き戻すと、想像以上に影響が広がる場合があります。ここでは `base` の重要宣言が `utilities` より優先されるので、ブラウザーは先に `revert-layer` を採用します。`color` の決定から `base` の宣言と、その通常宣言と重要宣言の優先順位の間にある宣言が外れます。`utilities` の紺の重要宣言もこの範囲に含まれます。",
+      "より早い `seed` に青緑の通常宣言が残ります。これを消すと段落は `body` から紫を継承します。3 回目は `revert-layer` を残してそのフラグだけを外します。今度は巻き戻しが働く前に紺の重要宣言が勝ちます。"
+    ],
+    "ko": [
+      "revert-layer가 예상한 색을 건너뛰는 이유",
+      "표시 하나를 없애려고 레이어를 되돌리면 더 많은 선언에 영향을 줄 수 있습니다. 여기서는 `base`의 중요 선언이 `utilities`보다 우선이므로 브라우저가 먼저 `revert-layer`를 선택합니다. `color` 값을 결정할 때 `base`의 선언과 이 레이어의 일반 선언과 중요 선언 사이의 우선순위에 있는 선언이 빠집니다. `utilities`에 있는 남색 중요 선언도 이 범위에 들어갑니다.",
+      "더 앞선 `seed`에는 일반 청록색 선언이 남습니다. 이를 없애면 문단은 `body`에서 보라색을 상속받습니다. 세 번째로 `revert-layer`는 남기고 표시만 빼 보세요. 이제 되돌리기가 작동하기 전에 남색 중요 선언이 이깁니다."
+    ],
+    "th": [
+      "ทำไม revert-layer จึงข้ามสีที่คาดไว้",
+      "การย้อนชั้นแทนการเอาเครื่องหมายออกเพียงจุดเดียวอาจกระทบการประกาศหลายรายการ ในตัวอย่างนี้การประกาศสำคัญของ `base` มาก่อนของ `utilities` เบราว์เซอร์จึงเลือก `revert-layer` ก่อน เมื่อหาค่าของ `color` จะตัดการประกาศใน `base` และการประกาศที่อยู่ระหว่างลำดับปกติกับลำดับสำคัญของ `base` ออก ช่วงนี้รวมถึงการประกาศสำคัญสีน้ำเงินเข้มใน `utilities` ด้วย",
+      "ชั้น `seed` ที่มาก่อนยังมีการประกาศปกติสีเขียวอมฟ้า เมื่อลบออก ย่อหน้าจะสืบทอดสีม่วงจาก `body` ครั้งที่สามให้คง `revert-layer` ไว้แล้วเอาเฉพาะเครื่องหมายสำคัญของมันออก คราวนี้การประกาศสำคัญสีน้ำเงินเข้มชนะก่อนการย้อนชั้นจะมีผล"
+    ],
+    "css": "@layer seed, base, utilities;\n\nbody { color: purple; }\n\n@layer seed {\n  p { color: teal; }\n}\n\n@layer base {\n  p { color: revert-layer !important; }\n}\n\n@layer utilities {\n  p { color: navy !important; }\n}",
+    "html": "<p>A</p>",
+    "source": "https://www.w3.org/TR/css-cascade-5/#revert-layer"
+  },
+  {
+    "id": "outside-layers",
+    "en": [
+      "Find candidates outside the named layers",
+      "An important rule with no layer has lower priority than any layered important rule from the same author stylesheet context. An important declaration in the element’s `style` attribute has higher priority than both. Inspect that attribute in the live DOM, especially when a script writes styles after startup. An ordinary inline value will still lose to an important rule.",
+      "Next, check whether a user stylesheet sets an important color for readability. User important declarations outrank author important declarations. Preserve that customization. If the value is changing over time, wait for transitions to finish before recording the final computed color. A running transition can temporarily supply the visible value."
+    ],
+    "tw": [
+      "找出具名層之外的候選宣告",
+      "在同一作者樣式環境中，未分層的重要規則優先順序低於任何分層的重要規則。元素 `style` 屬性的行內重要宣告則優先於兩者。請檢查目前 DOM 裡的屬性，特別是啟動後有指令碼寫入樣式時。一般行內值仍會輸給重要規則。",
+      "再確認使用者樣式表是否為了方便閱讀，把某個顏色設為重要。使用者的重要宣告優先於作者的重要宣告，應保留這項自訂設定。若數值隨時間改變，等轉場結束後再記錄最終計算色彩。執行中的轉場可以暫時決定顯示的值。"
+    ],
+    "cn": [
+      "查找具名层以外的候选声明",
+      "在同一作者样式环境中，未分层的重要规则优先级低于任何分层的重要规则。元素 `style` 属性里的行内重要声明则优先于两者。请查看当前 DOM 中的属性，尤其是脚本会在启动后写入样式的情况。普通行内值仍会输给重要规则。",
+      "再确认用户样式表是否为方便阅读而把某种颜色设为重要。用户的重要声明优先于作者的重要声明，应保留这项自定义设置。如果数值随时间变化，等过渡结束再记录最终的计算颜色。运行中的过渡可以暂时决定显示的值。"
+    ],
+    "ja": [
+      "名前付きレイヤー以外の候補を探す",
+      "同じ作成者スタイルの環境では、レイヤーのない重要規則はどのレイヤー内の重要規則よりも優先順位が低くなります。要素の `style` 属性の重要宣言はその両方に勝ちます。起動後にスクリプトがスタイルを書き込む場合は、現在の DOM の属性を確認します。通常のインライン値なら重要規則が優先されます。",
+      "読みやすさのためにユーザースタイルシートで色を重要に指定していないかも確認します。ユーザーの重要宣言は作成者の重要宣言に勝ちます。この設定は尊重しましょう。時間とともに値が変わる場合、最終的な色の計算値はトランジション終了後に記録します。進行中のトランジションが一時的に表示値を決めるためです。"
+    ],
+    "ko": [
+      "이름 있는 레이어 밖의 후보 찾기",
+      "같은 작성자 스타일 환경에서 레이어가 없는 중요 규칙은 레이어 안의 모든 중요 규칙보다 우선순위가 낮습니다. 요소의 `style` 속성에 쓴 중요 선언은 둘 다 이깁니다. 시작 후 스크립트가 스타일을 쓴다면 특히 현재 DOM에서 속성을 확인하세요. 일반 인라인 값은 중요 규칙에 집니다.",
+      "가독성을 위해 사용자 스타일시트에서 색을 중요하게 지정했는지도 확인하세요. 사용자 중요 선언이 작성자 중요 선언보다 앞섭니다. 이 설정을 존중하세요. 시간에 따라 값이 변한다면 전환이 끝난 후에 최종 계산 색상을 기록하세요. 진행 중인 전환이 일시적으로 표시 값을 결정할 수 있습니다."
+    ],
+    "th": [
+      "ค้นหาการประกาศนอกคาสเคดเลเยอร์ที่มีชื่อ",
+      "ในบริบทสไตล์ของผู้เขียนเดียวกัน กฎสำคัญที่ไม่ได้อยู่ในชั้นใดมีลำดับต่ำกว่ากฎสำคัญทั้งหมดในชั้น ส่วนการประกาศสำคัญในแอตทริบิวต์ `style` ขององค์ประกอบมีลำดับสูงกว่าทั้งคู่ ตรวจแอตทริบิวต์ใน DOM ปัจจุบันโดยเฉพาะเมื่อสคริปต์เขียนสไตล์หลังเริ่มทำงาน ค่าอินไลน์ปกติยังแพ้กฎสำคัญอยู่",
+      "ตรวจด้วยว่าผู้ใช้ตั้งสีเป็นการประกาศสำคัญในสไตล์ชีตส่วนตัวเพื่อให้อ่านง่ายหรือไม่ การประกาศสำคัญของผู้ใช้มาก่อนของผู้เขียน ควรรักษาการตั้งค่านี้ไว้ ถ้าค่ากำลังเปลี่ยน ให้รอจนการเปลี่ยนผ่านจบก่อนบันทึกค่าสีสุดท้ายที่คำนวณได้ เพราะการเปลี่ยนผ่านอาจกำหนดสีที่แสดงอยู่ชั่วคราว"
+    ],
+    "source": "https://www.w3.org/TR/css-cascade-5/#cascade-sort"
+  }
+]

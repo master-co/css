@@ -1,0 +1,228 @@
+[
+  {
+    "id": "implicit-edge",
+    "en": [
+      "Find the invisible closing edge",
+      "Follow the blue path from the lower left corner to the peak, then down to the right. Those are the only two segments in the path data. To decide what counts as inside, the browser temporarily connects the last point to the first. The triangle between all three points accepts a fill.",
+      "The original path still has two endpoints. A stroke follows the two drawn segments and stops there. Add `Z` to the end of the path data to give the stroke a real third segment. A single straight line still encloses no area when its endpoints are joined, so a fill cannot turn it into a thick line."
+    ],
+    "tw": [
+      "找出看不見的封閉邊",
+      "沿著藍色路徑從左下角走到頂點，再往右下方走。路徑資料裡只有這兩段。為了判定哪裡算內部，瀏覽器會暫時把最後一點接回第一點。這三個點圍成的三角形就能填色。",
+      "原來的路徑仍有兩個端點。描邊會沿著已畫出的兩段前進，到端點就停止。在路徑資料末尾加上 `Z`，描邊才會多出實際的第三段。單獨一條直線即使接回起點也圍不出面積，所以填色無法讓它變成粗線。"
+    ],
+    "cn": [
+      "找出看不见的闭合边",
+      "沿着蓝色路径从左下角走到顶点，再向右下方走。路径数据里只有这两段。为了判断哪里算内部，浏览器会暂时把最后一点接回第一点。这三个点围成的三角形就能填色。",
+      "原来的路径仍有两个端点。描边会沿着已画出的两段前进，到端点就停止。在路径数据末尾加上 `Z`，描边才会多出实际的第三段。单独一条直线即使接回起点也围不出面积，所以填色无法让它变成粗线。"
+    ],
+    "ja": [
+      "見えない閉じ線を探す",
+      "左下から頂点まで、続いて右下まで青いパスをたどります。パスデータにあるのはこの二本だけです。内側を決めるときに、ブラウザーは一時的に終点と始点を結びます。三点が囲む三角形が塗りの対象になります。",
+      "元のパスには二つの端点が残ります。線は描いた二本に沿って進み、そこで止まります。パスデータの末尾に `Z` を加えると、三本目の線も実際に引かれます。一本の直線だけでは終点と始点を結んでも面積が生まれないので、塗りで太くはできません。"
+    ],
+    "ko": [
+      "보이지 않는 닫힘 선 찾기",
+      "왼쪽 아래 모서리에서 꼭짓점까지 파란 경로를 따라간 뒤 오른쪽 아래로 내려갑니다. 경로 데이터에는 이 두 선분만 있습니다. 내부를 판정할 때 브라우저는 일시적으로 끝점과 시작점을 잇습니다. 세 점이 둘러싼 삼각형에 색을 채울 수 있습니다.",
+      "원래 경로에는 끝점 두 개가 남습니다. 획은 그려진 두 선분을 따라가다가 멈춥니다. 경로 데이터 끝에 `Z`를 더하면 획을 그릴 세 번째 선분이 생깁니다. 직선 하나는 양 끝을 이어도 면적이 생기지 않아 채우기로 두껍게 만들 수 없습니다."
+    ],
+    "th": [
+      "หาเส้นปิดที่มองไม่เห็น",
+      "ไล่ตามเส้นสีน้ำเงินจากมุมซ้ายล่างขึ้นไปที่ยอดแล้วลงมาทางขวา ข้อมูลเส้นทางมีเพียงสองช่วงนี้ เมื่อตัดสินว่าบริเวณไหนคือด้านใน เบราว์เซอร์จะเชื่อมจุดสุดท้ายกลับไปจุดแรกชั่วคราว สามเหลี่ยมที่ล้อมด้วยสามจุดจึงรับสีเติมได้",
+      "เส้นทางเดิมยังมีปลายสองด้าน เส้นขอบจะตามสองช่วงที่วาดไว้แล้วหยุดตรงนั้น เพิ่ม `Z` ท้ายข้อมูลเส้นทางเพื่อสร้างเส้นช่วงที่สามจริง ๆ สำหรับวาดขอบ เส้นตรงเพียงเส้นเดียวแม้เชื่อมปลายกลับไปต้นก็ยังไม่มีพื้นที่ปิด จึงใช้สีเติมทำให้หนาขึ้นไม่ได้"
+    ],
+    "source": "https://www.w3.org/TR/SVG2/painting.html#FillProperty"
+  },
+  {
+    "id": "paint-choice",
+    "keys": [
+      "none",
+      "coral",
+      "currentColor",
+      "url(#wash) teal"
+    ],
+    "en": [
+      "Select the interior paint",
+      "Skip painting the interior. Use this for a line chart where an implied closing edge would introduce a misleading area.",
+      "Assign a fixed color to the region. The fill stays coral even when surrounding text changes color. Without a specified or inherited fill, SVG shapes normally start with black.",
+      "Read the shape’s own text color. Use this for a solid silhouette inside a button whose state changes the foreground.",
+      "Look up an SVG paint server such as a gradient with the ID `wash`. The trailing color supplies a fallback if the reference cannot be resolved."
+    ],
+    "tw": [
+      "選擇內部的填色",
+      "略過內部的繪製。折線圖若因為隱含的封閉邊多出容易誤解的面積，就適合這個值。",
+      "替區域指定固定色彩。周圍文字變色時，填色仍是珊瑚色。若沒有指定或繼承的填色，SVG 形狀通常從黑色開始。",
+      "讀取形狀本身的文字顏色。按鈕狀態會改變前景色時，適合用在裡面的實心剪影。",
+      "尋找 ID 為 `wash` 的 SVG 填色來源，例如漸層。參照無法解析時，會採用後面的顏色作為備援值。"
+    ],
+    "cn": [
+      "选择内部填色",
+      "跳过内部的绘制。折线图如果因为隐含的闭合边多出容易引起误解的面积，就适合这个值。",
+      "给区域指定固定颜色。周围文字变色时，填色仍是珊瑚色。如果没有指定或继承的填色，SVG 形状通常从黑色开始。",
+      "读取形状自身的文字颜色。按钮状态会改变前景色时，适合用在里面的实心剪影。",
+      "查找 ID 为 `wash` 的 SVG 填色来源，例如渐变。引用无法解析时，会采用后面的颜色作为回退值。"
+    ],
+    "ja": [
+      "内側の塗りを選ぶ",
+      "内側を塗りません。暗黙の閉じ線によって意図しない面ができてしまう折れ線グラフに向きます。",
+      "領域に固定色を付けます。周りの文字色が変わっても塗りはコーラルのままです。指定や継承による塗りがなければ SVG 図形の初期の塗りは通常黒です。",
+      "図形自身の文字色を使います。状態によって前景色が変わるボタンの中で、塗りつぶしたシルエットに使えます。",
+      "ID が `wash` のグラデーションなど SVG のペイントサーバーを参照します。参照を解決できなければ後ろの色が代わりになります。"
+    ],
+    "ko": [
+      "내부에 칠할 값 선택하기",
+      "내부를 칠하지 않습니다. 암묵적으로 닫힌 선 때문에 오해를 부를 면적이 생기는 꺾은선 그래프에 적합합니다.",
+      "영역에 고정 색을 지정합니다. 주변 글자색이 바뀌어도 산호색을 유지합니다. 지정하거나 상속한 채우기 값이 없다면 SVG 도형의 기본 채우기는 검정입니다.",
+      "도형 자체의 글자색을 읽습니다. 상태에 따라 전경색이 바뀌는 버튼 안의 실루엣에 사용합니다.",
+      "ID가 `wash`인 그라데이션 같은 SVG 페인트 서버를 찾습니다. 참조를 해결하지 못하면 뒤의 색을 폴백 값으로 사용합니다."
+    ],
+    "th": [
+      "เลือกสีเติมภายใน",
+      "ข้ามการระบายด้านใน เหมาะกับกราฟเส้นที่เส้นปิดโดยนัยอาจทำให้เกิดพื้นที่ชวนเข้าใจผิด",
+      "กำหนดสีตายตัวให้บริเวณนั้น เมื่อข้อความรอบข้างเปลี่ยนสี สีเติมยังเป็นสีปะการัง ถ้าไม่ได้กำหนดหรือสืบทอดค่าเติม รูปทรง SVG โดยทั่วไปเริ่มด้วยสีดำ",
+      "อ่านสีข้อความของรูปทรงเอง ใช้กับไอคอนทึบในปุ่มที่เปลี่ยนสีพื้นหน้าตามสถานะ",
+      "ค้นหาแหล่งสีของ SVG เช่น การไล่สีที่มี ID เป็น `wash` ถ้าหาสิ่งที่อ้างถึงไม่พบ จะใช้สีที่ตามมาเป็นค่าสำรอง"
+    ],
+    "source": "https://www.w3.org/TR/SVG2/painting.html#SpecifyingPaint"
+  },
+  {
+    "id": "nested-outlines",
+    "en": [
+      "Cut a hole in a compound path",
+      "This path traces an outer square and an inner square in the same direction. With `fill-rule: evenodd`, imagine tracing a ray from the very center to the right. It crosses the inner edge, then the outer edge. Two crossings put the center outside the fill. Start instead at `(19, 12)`, just to the right of the inner square. A ray to the right crosses one edge. From `(5, 12)` it crosses three. Both counts are odd, so both points stay painted.",
+      "Switch to `nonzero`, the initial rule. Crossings now have signs. Since both squares follow the same direction, their counts add up and the center fills. Reversing the inner path would make the signs cancel. Keep the two outlines in one path for this test. Two independent shapes determine their interiors separately."
+    ],
+    "tw": [
+      "在複合路徑中挖洞",
+      "這條路徑以相同方向畫出外側和內側的正方形。設定 `fill-rule: evenodd` 後，想像從正中央往右畫一條射線。它先越過內側邊緣，再越過外側邊緣。穿越兩次，中心就落在填色區外。改從內側正方形右方的 `(19, 12)` 往右畫，只會越過一條邊。從 `(5, 12)` 往右畫則會越過三條邊。兩者都是奇數，所以這兩個點都有填色。",
+      "切換成初始規則 `nonzero`。現在穿越次數會依方向帶有正負號。兩個正方形的方向相同，次數相加，中心就會填色。反轉內側路徑的方向，正負號就會抵銷。測試時要讓兩道輪廓留在同一條路徑裡。兩個獨立形狀會各自判斷內部。"
+    ],
+    "cn": [
+      "在复合路径中挖洞",
+      "这条路径以相同方向画出外侧和内侧的正方形。设置 `fill-rule: evenodd` 后，想象从正中央向右画一条射线。它先越过内侧边缘，再越过外侧边缘。穿越两次，中心就落在填色区外。改从内侧正方形右边的 `(19, 12)` 向右画，只会越过一条边。从 `(5, 12)` 向右画则会越过三条边。两者都是奇数，所以这两个点都有填色。",
+      "切换成初始规则 `nonzero`。现在穿越次数会按方向带有正负号。两个正方形的方向相同，次数相加，中心就会填色。反转内侧路径的方向，正负号就会抵消。测试时要让两道轮廓留在同一条路径里。两个独立形状会各自判断内部。"
+    ],
+    "ja": [
+      "複合パスに穴を開ける",
+      "このパスは外側と内側の正方形を同じ向きにたどります。`fill-rule: evenodd` のとき、中心から右へ半直線を引くと、まず内側の辺を通り、次に外側の辺を通ります。二回交差するので中心は塗りの外です。内側の正方形の右にある `(19, 12)` から右へ引くと交差は一回です。`(5, 12)` から右へ引くと三回です。どちらも奇数なので、両方の点が塗られます。",
+      "初期値の `nonzero` に切り替えます。交差の数に向きによる符号が付きます。二つの正方形は同じ向きなので数が加算され、中心も塗られます。内側のパスを逆向きにすると符号が打ち消し合います。テストでは二つの輪郭を一つのパスに入れておきます。別々の図形では内側を個別に判断します。"
+    ],
+    "ko": [
+      "복합 경로에 구멍 뚫기",
+      "이 경로는 바깥 정사각형과 안쪽 정사각형을 같은 방향으로 그립니다. `fill-rule: evenodd`에서 중심부터 오른쪽으로 반직선을 그려 봅니다. 안쪽 변과 바깥 변을 차례로 지납니다. 두 번 교차하므로 중심은 채우기 영역 밖에 놓입니다. 안쪽 정사각형의 오른쪽에 있는 `(19, 12)`에서 오른쪽으로 그으면 변을 한 번 지납니다. `(5, 12)`에서 오른쪽으로 그으면 세 번 지납니다. 둘 다 홀수이므로 두 점 모두 색이 칠해집니다.",
+      "초깃값인 `nonzero`로 전환합니다. 이제 교차 횟수에 방향에 따른 부호가 붙습니다. 두 사각형이 같은 방향이라 수가 더해져 중심도 채워집니다. 안쪽 경로를 뒤집으면 부호가 상쇄됩니다. 실험할 때 두 윤곽을 한 경로 안에 유지합니다. 별개 도형이면 내부를 각각 판정합니다."
+    ],
+    "th": [
+      "เจาะช่องในเส้นทางประกอบ",
+      "เส้นทางนี้วาดสี่เหลี่ยมจัตุรัสนอกและในไปในทิศเดียวกัน เมื่อใช้ `fill-rule: evenodd` ลองนึกว่าลากรังสีจากจุดกึ่งกลางไปทางขวา จะตัดขอบในแล้วตัดขอบนอก เมื่อตัดสองครั้ง จุดกึ่งกลางจึงอยู่นอกพื้นที่เติมสี ลองลากรังสีไปทางขวาจาก `(19, 12)` ที่อยู่ขวาของสี่เหลี่ยมด้านใน รังสีจะตัดขอบครั้งเดียว ส่วนรังสีที่ลากไปทางขวาจาก `(5, 12)` จะตัดขอบสามครั้ง ทั้งสองเป็นจำนวนคี่ จึงเติมสีทั้งสองจุด",
+      "เปลี่ยนเป็นกฎตั้งต้น `nonzero` จำนวนครั้งที่ตัดจะมีเครื่องหมายบวกหรือลบตามทิศทาง เมื่อสี่เหลี่ยมทั้งสองไปในทิศเดียวกัน จำนวนจึงบวกกันและตรงกลางถูกเติมสี กลับทิศเส้นทางด้านในแล้วเครื่องหมายจะหักล้างกัน ในการทดลองให้เก็บเส้นรอบรูปทั้งคู่ในเส้นทางเดียว เพราะรูปทรงแยกกันจะตัดสินพื้นที่ด้านในแยกกัน"
+    ],
+    "css": ".frame path {\n  fill: teal;\n  fill-rule: evenodd;\n}",
+    "html": "<svg class=\"frame\" width=\"96\" height=\"96\" viewBox=\"0 0 24 24\">\n  <path d=\"M2 2H22V22H2Z M8 8H16V16H8Z\"/>\n</svg>",
+    "source": "https://www.w3.org/TR/SVG2/painting.html#FillRuleProperty"
+  },
+  {
+    "id": "fill-alpha",
+    "en": [
+      "Show a grid through a region",
+      "A route map needs to show the streets inside a highlighted district. Set `fill-opacity` on the area and give its outline an opaque stroke. In this square the grid shows through the pale blue region. Inspect the corners to see that the outline still hides the lines underneath.",
+      "Now replace the fill opacity with `opacity: 0.25` on the rectangle. The outline fades too. A marker or label drawn as a separate sibling keeps its color in both cases."
+    ],
+    "tw": [
+      "讓區域裡的格線透出來",
+      "路線圖需要顯示標示區域內的街道。在該區設定 `fill-opacity`，外框則用不透明的描邊。這個正方形的淺藍區域會透出格線。觀察四個角，外框仍能遮住底下的線條。",
+      "把填色不透明度換成長方形上的 `opacity: 0.25`。這次外框也跟著變淡。獨立畫在兄弟元素上的標記或標籤，兩種情況下都能保留自己的顏色。"
+    ],
+    "cn": [
+      "让区域里的网格线透出来",
+      "路线图需要显示标注区域内的街道。在该区域设置 `fill-opacity`，外框则用不透明的描边。这个正方形的浅蓝区域会透出网格线。观察四个角，外框仍能遮住下面的线条。",
+      "把填色不透明度换成长方形上的 `opacity: 0.25`。这次外框也跟着变淡。单独画在兄弟元素上的标记或标签，两种情况下都能保留自己的颜色。"
+    ],
+    "ja": [
+      "領域の下の格子を透かす",
+      "経路図で強調した地区の中にも道路を見せたい場面です。領域に `fill-opacity` を指定し、輪郭には不透明な線を使います。この正方形の淡い青色の部分には格子が透けます。角を見ると、輪郭線はその下の線を隠しています。",
+      "長方形の塗りの不透明度を `opacity: 0.25` に替えます。今度は輪郭線も薄くなります。別の兄弟要素として描いた目印やラベルはどちらでも自身の色を保ちます。"
+    ],
+    "ko": [
+      "영역 아래 격자 보이기",
+      "경로 지도에서 강조한 구역 안의 도로도 보여야 합니다. 영역에는 `fill-opacity`를 지정하고 윤곽은 불투명한 획으로 그립니다. 정사각형의 연한 파란 영역 안으로 격자가 비칩니다. 모서리에서 윤곽선이 여전히 아래 선을 가리는지 확인합니다.",
+      "직사각형의 채우기 불투명도를 `opacity: 0.25`로 바꿉니다. 이번에는 윤곽선도 흐려집니다. 별도 형제 요소로 그린 표식이나 레이블은 두 경우 모두 색을 유지합니다."
+    ],
+    "th": [
+      "ให้เห็นเส้นตารางผ่านบริเวณที่เติมสี",
+      "แผนที่เส้นทางต้องแสดงถนนในเขตที่เน้นไว้ กำหนด `fill-opacity` ให้พื้นที่และวาดขอบด้วยเส้นทึบ ในสี่เหลี่ยมนี้จะเห็นตารางผ่านพื้นสีฟ้าอ่อน ดูที่มุมเพื่อยืนยันว่าเส้นขอบยังบังเส้นที่อยู่ข้างใต้",
+      "เปลี่ยนจากความทึบของสีเติมเป็น `opacity: 0.25` ที่สี่เหลี่ยม คราวนี้เส้นขอบจะจางด้วย ส่วนเครื่องหมายหรือป้ายที่วาดแยกเป็นองค์ประกอบร่วมระดับยังคงสีเดิมทั้งสองกรณี"
+    ],
+    "css": ".map path {\n  stroke: #70839b;\n}\n\n.map rect {\n  fill: #1984df;\n  fill-opacity: 0.25;\n  stroke: #174b88;\n  stroke-width: 4;\n}",
+    "html": "<svg class=\"map\" width=\"96\" height=\"96\">\n  <path d=\"M16 0V96 M48 0V96 M80 0V96 M0 48H96\"/>\n  <rect x=\"16\" y=\"16\" width=\"64\" height=\"64\"/>\n</svg>",
+    "source": "https://www.w3.org/TR/SVG2/painting.html#FillOpacityProperty"
+  },
+  {
+    "id": "transparent-hit",
+    "en": [
+      "A clear center that still catches the pointer",
+      "A transparent color and `none` can leave the same visible hole in a stroked circle. Under the default SVG hit testing for a visible shape, a transparent fill still counts as painted. Pointing at the center can therefore target the circle. With no fill, the stroke alone supplies the painted area.",
+      "Check which element receives a pointer event in the center and at the rim before using hollow shapes in a diagram. For a toolbar action, put the icon inside a labeled button. The button can give the entire area a predictable target and support the keyboard."
+    ],
+    "tw": [
+      "看似空白的中心仍會接收指標",
+      "有描邊的圓形使用透明顏色或 `none`，中心看起來都可能是空的。依照可見 SVG 形狀預設的命中測試，透明填色仍算已繪製。因此指向中心時，目標可以是這個圓形。若沒有填色，已繪製的區域就只剩描邊。",
+      "在圖表使用空心形狀前，分別檢查指標位於中心與邊緣時是哪個元素收到事件。工具列上的操作則可把圖示放進有標籤的按鈕，讓整個區域都能穩定接收操作，也支援鍵盤。"
+    ],
+    "cn": [
+      "看似空白的中心仍会接收指针",
+      "有描边的圆形使用透明颜色或 `none`，中心看起来都可能是空的。按照可见 SVG 形状默认的命中测试，透明填色仍算已绘制。因此指向中心时，目标可以是这个圆形。如果没有填色，已绘制的区域就只剩描边。",
+      "在图表中使用空心形状前，分别检查指针位于中心和边缘时是哪个元素收到事件。工具栏上的操作可以把图标放进有标签的按钮，让整个区域都能稳定接收操作，也支持键盘。"
+    ],
+    "ja": [
+      "透明な中心がポインターに反応する理由",
+      "輪郭のある円では、透明な色でも `none` でも中心が同じように空いて見えます。表示されている SVG 図形の既定のヒットテストでは、透明な塗りも描画済みと判定されます。そのため中心を指しても円が対象になります。塗りがない場合は輪郭線だけが描画領域です。",
+      "図に中空の形を使う前に、中心と縁でどの要素がポインターイベントを受けるか確認します。ツールバーの操作なら、ラベルの付いたボタンの中にアイコンを入れます。ボタン全体を確実な操作対象にでき、キーボードにも対応できます。"
+    ],
+    "ko": [
+      "빈 것처럼 보이는 중심이 포인터를 받는 이유",
+      "획이 있는 원에 투명한 색이나 `none`을 쓰면 가운데가 똑같이 비어 보일 수 있습니다. 보이는 SVG 도형의 기본 적중 검사에서는 투명한 채우기도 그려진 것으로 간주합니다. 따라서 중심을 가리킬 때 원이 대상이 될 수 있습니다. 채우기가 없으면 획만 그려진 영역이 됩니다.",
+      "도표에서 속이 빈 도형을 쓰기 전에 가운데와 테두리에서 어떤 요소가 포인터 이벤트를 받는지 확인합니다. 도구 모음의 동작이라면 레이블이 있는 버튼 안에 아이콘을 넣습니다. 버튼 영역 전체를 일관된 대상으로 만들고 키보드도 지원할 수 있습니다."
+    ],
+    "th": [
+      "ตรงกลางที่ใสแต่ยังรับตัวชี้",
+      "วงกลมที่มีเส้นขอบอาจดูเหมือนมีช่องว่างตรงกลางเหมือนกันเมื่อเติมสีโปร่งใสหรือใช้ `none` ในการตรวจเป้าหมายเริ่มต้นของรูปทรง SVG ที่มองเห็นได้ สีเติมโปร่งใสยังนับว่าระบายแล้ว เมื่อชี้ตรงกลาง วงกลมจึงอาจเป็นเป้าหมาย หากไม่มีสีเติม พื้นที่ที่วาดจะเหลือเฉพาะเส้นขอบ",
+      "ก่อนใช้รูปทรงกลวงในแผนภาพ ให้ตรวจว่าองค์ประกอบไหนรับเหตุการณ์ตัวชี้เมื่ออยู่ตรงกลางและที่ขอบ สำหรับคำสั่งบนแถบเครื่องมือ ให้วางไอคอนในปุ่มที่มีป้ายกำกับ ปุ่มช่วยให้ทั้งพื้นที่เป็นเป้าหมายที่คาดเดาได้และรองรับแป้นพิมพ์"
+    ],
+    "source": "https://www.w3.org/TR/SVG2/interact.html#PointerEventsProperty"
+  },
+  {
+    "id": "shared-ink",
+    "en": [
+      "Make one shape follow a theme",
+      "With Master CSS, `fill-current` reads the preset token `--color-current`. Its default value is `currentColor`. Apply the class to the path that should follow the label and leave the fixed colors on other parts of a multicolor icon. The direct declaration `(fill:currentColor)` also works independently of the token.",
+      "Inspect the final path if it still looks wrong. A fill placed on the outer SVG passes down only when the path has no winning fill of its own."
+    ],
+    "tw": [
+      "讓指定形狀跟著佈景主題變色",
+      "在 Master CSS 中，`fill-current` 讀取預設集的 `--color-current` token，預設值是 `currentColor`。把這個 class 放在應該跟著標籤變色的路徑上，多色圖示的其他部分保留固定色。直接宣告 `(fill:currentColor)` 也能獨立運作，不依賴這個 token。",
+      "若結果仍不符合預期，請檢查最後負責繪製的路徑。路徑本身沒有勝出的填色宣告時，外層 SVG 設定的填色才會傳下來。"
+    ],
+    "cn": [
+      "让指定形状跟随主题变色",
+      "在 Master CSS 中，`fill-current` 读取预设中的颜色令牌 `--color-current`，默认值是 `currentColor`。把这个类放在应该跟着标签变色的路径上，多色图标的其他部分保留固定色。直接声明 `(fill:currentColor)` 也能独立工作，不依赖这个令牌。",
+      "如果结果仍不符合预期，请检查最终负责绘制的路径。路径自身没有胜出的填色声明时，外层 SVG 设置的填色才会传下来。"
+    ],
+    "ja": [
+      "特定の図形だけをテーマに合わせる",
+      "Master CSS の `fill-current` はプリセットのトークン `--color-current` を参照します。既定値は `currentColor` です。ラベルの色に合わせるパスにクラスを付け、多色アイコンのほかの部分には固定色を残します。直接指定の `(fill:currentColor)` はトークンに依存せず使えます。",
+      "まだ想定と違う場合は最終的に描くパスを調べます。外側の SVG で指定した塗りが継承されるのは、パス自身に優先される塗りがない場合です。"
+    ],
+    "ko": [
+      "특정 도형만 테마에 맞추기",
+      "Master CSS의 `fill-current`는 프리셋 토큰 `--color-current`를 참조합니다. 기본값은 `currentColor`입니다. 레이블 색을 따라갈 경로에 클래스를 붙이고 여러 색을 쓰는 아이콘의 다른 부분에는 고정 색을 유지합니다. 직접 선언한 `(fill:currentColor)`도 토큰에 의존하지 않고 동작합니다.",
+      "결과가 여전히 다르다면 실제로 그려지는 경로를 검사합니다. 경로 자체에 우선하는 채우기 값이 없을 때만 바깥 SVG에 지정한 값이 상속됩니다."
+    ],
+    "th": [
+      "ให้เฉพาะรูปทรงที่เลือกใช้สีตามธีม",
+      "ใน Master CSS คลาส `fill-current` อ่านโทเค็น `--color-current` ของพรีเซ็ต ซึ่งมีค่าเริ่มต้นเป็น `currentColor` ใส่คลาสที่เส้นทางซึ่งควรเปลี่ยนสีตามป้าย ส่วนอื่นของไอคอนหลายสียังคงสีตายตัวได้ การประกาศโดยตรง `(fill:currentColor)` ก็ทำงานได้โดยไม่ต้องพึ่งโทเค็น",
+      "ถ้าผลยังไม่ตรงใจ ให้ตรวจเส้นทางที่วาดจริง ค่าเติมสีบน SVG ชั้นนอกจะสืบทอดลงมาเมื่อเส้นทางไม่มีการประกาศสีเติมของตัวเองที่ชนะในคาสเคด"
+    ],
+    "classes": "fill-current (fill:currentColor)"
+  }
+]

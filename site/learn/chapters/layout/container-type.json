@@ -1,0 +1,197 @@
+[
+  {
+    "id": "select-the-container",
+    "en": [
+      "Which box answers the question?",
+      "The same two labels appear in both states. Initially the section has a known width of `200px`, but it is ineligible to answer the size query. With no eligible ancestor, the labels use their ordinary block layout. Two lines occupy `64px`.",
+      "Apply `container-inline` to the section. The width condition can now use the section. Each label switches to an inline block with `76px` of content and `12px` of horizontal padding. The tags have no whitespace between them in the example. The pair takes `176px`, leaving `24px` across the row. The section shrinks to one line of `32px`.",
+      "The rule changes the labels inside the section. Putting the class on the labels themselves would let their descendants query them, leaving the labels still in need of an eligible ancestor."
+    ],
+    "tw": [
+      "哪個盒子負責回應查詢？",
+      "兩個狀態都有相同的標籤。一開始區段的寬度已知是 `200px`，卻不符合尺寸查詢容器的條件。沒有合適的祖先時，標籤維持一般區塊排版，兩行共占 `64px`。",
+      "將 `container-inline` 加在區段上。現在寬度條件可以查詢該區段。每個標籤改為行內區塊，內容寬 `76px`，水平內距共 `12px`。範例的兩個標籤之間沒有空白字元。兩者合計 `176px`，這一列還剩 `24px`。區段縮成一行，高 `32px`。",
+      "規則改變的是區段內的標籤。若將 class 加在標籤本身，能查詢它們的是各自的後代。標籤本身仍然需要一個合適的祖先。"
+    ],
+    "cn": [
+      "哪个盒子负责响应查询？",
+      "两个状态都有相同的标签。起初区域宽度已知为 `200px`，却不符合尺寸查询容器的条件。没有合适的祖先时，标签保持普通块布局，两行共占 `64px`。",
+      "将 `container-inline` 加在该区域上。现在宽度条件可以查询这个区域。每个标签改为行内块，内容宽 `76px`，水平内边距共 `12px`。示例的两个标签之间没有空白字符。两者合计 `176px`，这一行还剩 `24px`。区域缩为一行，高 `32px`。",
+      "规则改变的是区域内的标签。若将类名加在标签自身，能查询它们的是各自的后代。标签本身仍然需要一个合适的祖先。"
+    ],
+    "ja": [
+      "どのボックスがクエリーに答えるか",
+      "どちらの状態にも同じ 2 つのラベルがあります。最初はセクションの幅が `200px` と決まっていてもサイズクエリーの対象にはなりません。条件に合う祖先がないので、ラベルは通常のブロック配置で 2 行を使い、高さは `64px` です。",
+      "セクションに `container-inline` を付けます。幅の条件がセクションを参照できるようになります。各ラベルはインラインブロックになり、内容の幅は `76px`、左右のパディングの合計は `12px` です。例のタグの間には空白文字がありません。2 つで `176px` を使い、行には `24px` 残ります。セクションは 1 行の高さ `32px` に縮みます。",
+      "規則で変わるのはセクション内のラベルです。ラベル自体にクラスを付けると、その子孫がラベルを参照できます。ラベルから参照するには依然として対象の祖先が必要です。"
+    ],
+    "ko": [
+      "어느 상자가 쿼리에 응답할까?",
+      "두 상태에 같은 레이블 두 개가 있습니다. 처음에는 섹션 너비가 `200px`로 정해져 있어도 크기 쿼리에 응답할 수 없습니다. 조건에 맞는 조상이 없어 레이블은 일반 블록 배치로 두 줄을 차지해 높이가 `64px`입니다.",
+      "섹션에 `container-inline`을 붙입니다. 이제 너비 조건에서 섹션을 참조할 수 있습니다. 각 레이블은 콘텐츠 너비 `76px`, 좌우 안쪽 여백 합계 `12px`인 인라인 블록으로 바뀝니다. 예제의 두 태그 사이에는 공백 문자가 없습니다. 둘이 `176px`을 차지하고 행에는 `24px`이 남습니다. 섹션은 한 줄 높이 `32px`로 줄어듭니다.",
+      "규칙이 바꾸는 대상은 섹션 안의 레이블입니다. 레이블 자체에 클래스를 붙이면 해당 레이블의 자손이 이를 쿼리할 수 있습니다. 레이블에는 여전히 조건에 맞는 조상이 필요합니다."
+    ],
+    "th": [
+      "กล่องใดเป็นผู้ตอบคิวรี",
+      "ทั้งสองสถานะมีป้ายสองอันเหมือนกัน ตอนแรกแม้ส่วนนี้จะกว้าง `200px` แต่ยังไม่มีคุณสมบัติที่จะตอบคิวรีขนาด เมื่อไม่มีองค์ประกอบบรรพบุรุษที่เข้าเกณฑ์ ป้ายจะใช้เลย์เอาต์บล็อกตามปกติ สองบรรทัดสูงรวม `64px`",
+      "ใส่ `container-inline` ที่ส่วนนี้ เงื่อนไขความกว้างจึงใช้ส่วนนี้ได้ แต่ละป้ายเปลี่ยนเป็นบล็อกอินไลน์ที่มีเนื้อหากว้าง `76px` และระยะขอบในแนวนอนรวม `12px` ในตัวอย่างไม่มีช่องว่างระหว่างแท็ก ทั้งคู่จึงใช้ `176px` เหลือที่ในแถว `24px` ส่วนนี้จึงหดเหลือหนึ่งบรรทัดสูง `32px`",
+      "กฎเปลี่ยนป้ายที่อยู่ภายใน หากใส่คลาสที่ตัวป้ายเอง ลูกหลานของป้ายจึงจะคิวรีป้ายได้ ส่วนตัวป้ายยังต้องมีองค์ประกอบบรรพบุรุษที่เข้าเกณฑ์"
+    ]
+  },
+  {
+    "id": "eligible-axes",
+    "keys": [
+      "normal",
+      "inline-size",
+      "size",
+      "scroll-state"
+    ],
+    "en": [
+      "Choose the axes to measure",
+      "The default leaves the element out of size and scroll-state queries. It can still be a style query container. A size condition can look farther up the tree for a suitable ancestor.",
+      "Enable queries on the container’s inline axis. Its inline size can be determined independently of the children. This is often enough for a sidebar or a card that needs more columns when space permits.",
+      "Make both axes queryable. Both dimensions become independent of the contents. Use this for a preview pane whose parent already allocates width and height. In Master CSS, `container-size` sets this type.",
+      "Enable queries about scrolling states in supporting browsers. A sticky header can change its children’s appearance when stuck. Keep a usable base style for browsers without that feature. The scroll-state keyword alone does not enable size queries."
+    ],
+    "tw": [
+      "選擇要量測的軸",
+      "預設值讓元素不參與尺寸與捲動狀態查詢，但仍可作為樣式查詢容器。尺寸條件可以繼續往上找合適的祖先。",
+      "開啟容器行內軸的尺寸查詢。行內尺寸可以獨立於子元素決定。側欄或希望在空間充足時增加欄數的卡片，通常只需這個設定。",
+      "兩條軸都可以查詢。兩個尺寸都不再由內容決定。適合已由父元素分配寬高的預覽面板。Master CSS 的 `container-size` 可設定這個類型。",
+      "在支援的瀏覽器中開啟捲動狀態查詢。黏附頁首貼住邊緣時，可以改變子元素外觀。請為尚未支援的瀏覽器保留可用的基礎樣式。單獨使用這個關鍵字不會開啟尺寸查詢。"
+    ],
+    "cn": [
+      "选择要测量的轴",
+      "默认值让元素不参与尺寸与滚动状态查询，但仍可作为样式查询容器。尺寸条件可以继续向上寻找合适的祖先。",
+      "开启容器行内轴的尺寸查询。行内尺寸可以独立于子元素确定。侧栏或希望在空间充足时增加列数的卡片，通常只需这个设置。",
+      "两条轴都可以查询。两个尺寸都不再由内容决定。适合已由父元素分配宽高的预览面板。Master CSS 的 `container-size` 可以设置这个类型。",
+      "在支持的浏览器中开启滚动状态查询。粘性页头贴住边缘时，可以改变子元素的外观。请为尚未支持的浏览器保留可用的基础样式。单独使用这个关键字不会开启尺寸查询。"
+    ],
+    "ja": [
+      "測定する軸を選ぶ",
+      "既定値ではサイズとスクロール状態のクエリーの対象になりません。スタイルクエリーのコンテナーにはなれます。サイズ条件はさらに外側の適切な祖先を探せます。",
+      "コンテナーのインライン軸を照会できます。インラインサイズは子から独立して決まります。サイドバーや、空きがあれば列数を増やすカードなら多くの場合これで十分です。",
+      "両軸を照会できます。どちらの寸法も内容から独立します。親がすでに幅と高さを割り当てているプレビュー領域などに使います。Master CSS では `container-size` がこの種類を設定します。",
+      "対応ブラウザーでスクロール状態を照会します。ヘッダーが端に張り付いたときに子の見た目を変えられます。未対応のブラウザーでも使える基本スタイルを用意します。このキーワード単独ではサイズを照会できません。"
+    ],
+    "ko": [
+      "측정할 축 선택하기",
+      "기본값에서는 크기와 스크롤 상태 쿼리 대상이 되지 않습니다. 스타일 쿼리 컨테이너는 될 수 있습니다. 크기 조건은 더 위에서 적합한 조상을 찾을 수 있습니다.",
+      "컨테이너의 인라인 축 크기를 쿼리합니다. 인라인 크기는 자식과 독립적으로 정해집니다. 사이드바나 폭이 넓어지면 열을 추가하는 카드에는 보통 이 값이면 충분합니다.",
+      "두 축을 모두 쿼리합니다. 두 치수 모두 콘텐츠와 독립적으로 정해집니다. 부모가 이미 너비와 높이를 할당하는 미리보기 패널에 적합합니다. Master CSS에서는 `container-size`로 이 유형을 지정합니다.",
+      "지원하는 브라우저에서 스크롤 상태를 쿼리합니다. 헤더가 가장자리에 붙었을 때 자식의 모양을 바꿀 수 있습니다. 지원하지 않는 브라우저에도 쓸 수 있는 기본 스타일을 남깁니다. 이 키워드만으로 크기 쿼리를 켤 수는 없습니다."
+    ],
+    "th": [
+      "เลือกแกนที่จะวัด",
+      "ค่าเริ่มต้นทำให้องค์ประกอบไม่เข้าร่วมคิวรีขนาดและสถานะการเลื่อน แต่ยังเป็นคอนเทนเนอร์สำหรับคิวรีสไตล์ได้ เงื่อนไขขนาดอาจค้นหาองค์ประกอบบรรพบุรุษที่เหมาะสมในชั้นถัดไป",
+      "เปิดคิวรีขนาดตามแกนอินไลน์ของคอนเทนเนอร์ ขนาดอินไลน์จะกำหนดได้โดยไม่ขึ้นกับลูก มักเพียงพอสำหรับแถบด้านข้างหรือการ์ดที่เพิ่มคอลัมน์เมื่อมีที่",
+      "เปิดคิวรีทั้งสองแกน ขนาดทั้งสองไม่ขึ้นกับเนื้อหา เหมาะกับแผงตัวอย่างที่แม่จัดสรรความกว้างกับความสูงไว้แล้ว ใน Master CSS ใช้ `container-size` กำหนดชนิดนี้",
+      "เปิดคิวรีสถานะการเลื่อนในเบราว์เซอร์ที่รองรับ เมื่อส่วนหัวเลื่อนไปติดขอบ ก็เปลี่ยนสไตล์ของลูกได้ ควรมีสไตล์พื้นฐานที่ใช้งานได้ในเบราว์เซอร์ที่ไม่รองรับด้วย คีย์เวิร์ดนี้อย่างเดียวไม่เปิดคิวรีขนาด"
+    ],
+    "classes": "container-size",
+    "source": "https://www.w3.org/TR/css-conditional-5/#container-type"
+  },
+  {
+    "id": "measure-the-content",
+    "en": [
+      "Why a 200px card can fail a 180px test",
+      "Size queries measure the content box. Give the section `box-sizing: border-box` with `10px` of padding on each side. The content is exactly `180px` wide and the minimum condition still matches. Add a `1px` border all around. The outer width is unchanged, but the content drops to `178px` and the rule stops applying.",
+      "Remove the border or increase the card’s outside width by `2px`. Compare the highlighted content area in developer tools. Reading only the width shown for the outer rectangle can hide a breakpoint that is working correctly."
+    ],
+    "tw": [
+      "為何寬 200px 的卡片沒通過 180px 的條件？",
+      "尺寸查詢量的是內容盒。將區段設為 `box-sizing: border-box`，左右各加 `10px` 內距。內容寬剛好 `180px`，仍符合最小寬度條件。四周再加 `1px` 框線。總寬不變，內容卻降至 `178px`，規則就不再生效。",
+      "移除框線，或將卡片總寬增加 `2px`。在開發者工具中比較反白的內容區域。若只看最外層矩形的寬度，可能會誤以為運作正常的斷點失效了。"
+    ],
+    "cn": [
+      "为何宽 200px 的卡片没通过 180px 的条件？",
+      "尺寸查询测量的是内容盒。将区域设为 `box-sizing: border-box`，左右各加 `10px` 内边距。内容宽刚好 `180px`，仍符合最小宽度条件。四周再加 `1px` 边框。总宽不变，内容却降至 `178px`，规则就不再生效。",
+      "移除边框，或将卡片总宽增加 `2px`。在开发者工具中比较高亮的内容区域。如果只看最外层矩形的宽度，可能会误以为正常工作的断点失效了。"
+    ],
+    "ja": [
+      "幅 200px のカードが 180px の条件を満たさない理由",
+      "サイズクエリーが測るのは内容ボックスです。セクションを `box-sizing: border-box` にして左右に `10px` ずつパディングを取ります。内容の幅はちょうど `180px` で最小幅の条件を満たします。さらに四辺に `1px` の境界線を足すと、外幅が同じでも内容は `178px` に減り、規則が効かなくなります。",
+      "境界線を外すかカードの外幅を `2px` 広げて、開発者ツールで強調表示された内容領域を比べます。外側の長方形の幅だけを見ると、正常に働くブレークポイントを見誤ることがあります。"
+    ],
+    "ko": [
+      "너비 200px인 카드가 180px 조건을 통과하지 못하는 이유",
+      "크기 쿼리는 콘텐츠 상자를 측정합니다. 섹션에 `box-sizing: border-box`와 좌우 안쪽 여백 `10px`씩을 줍니다. 콘텐츠 너비가 정확히 `180px`이어서 최소 너비 조건에 맞습니다. 사방에 테두리 `1px`을 추가합니다. 바깥 너비는 그대로지만 콘텐츠는 `178px`로 줄어 규칙이 적용되지 않습니다.",
+      "테두리를 지우거나 카드 바깥 너비를 `2px` 늘려 개발자 도구에서 강조된 콘텐츠 영역을 비교합니다. 바깥 사각형의 너비만 보면 정상적으로 작동하는 중단점이 잘못된 것처럼 보일 수 있습니다."
+    ],
+    "th": [
+      "ทำไมการ์ดกว้าง 200px ไม่ผ่านเงื่อนไข 180px",
+      "คิวรีขนาดวัดกล่องเนื้อหา ตั้ง `box-sizing: border-box` ที่ส่วนนี้แล้วเว้นระยะขอบในซ้ายขวาด้านละ `10px` เนื้อหากว้างพอดี `180px` จึงยังผ่านเงื่อนไขขั้นต่ำ เพิ่มเส้นขอบ `1px` รอบกล่อง ความกว้างภายนอกยังเท่าเดิม แต่เนื้อหาเหลือ `178px` กฎจึงหยุดทำงาน",
+      "นำเส้นขอบออกหรือเพิ่มความกว้างภายนอกของการ์ด `2px` แล้วเทียบพื้นที่เนื้อหาที่ไฮไลต์ในเครื่องมือนักพัฒนา หากดูเพียงความกว้างของกรอบนอก อาจเข้าใจผิดว่าเบรกพอยต์ที่ทำงานถูกต้องมีปัญหา"
+    ],
+    "css": ".panel {\n  box-sizing: border-box;\n  width: 200px;\n  padding: 10px;\n  border: 1px solid;\n  container-type: inline-size;\n}\n.panel > .labels {\n  display: grid;\n}\n@container (min-width: 180px) {\n  .labels {\n    grid-template-columns: 1fr 1fr;\n  }\n}",
+    "html": "<section class=\"panel\">\n  <div class=\"labels\"><b>A</b><b>B</b></div>\n</section>"
+  },
+  {
+    "id": "vertical-query",
+    "en": [
+      "When a width query is on the wrong axis",
+      "Try `writing-mode: vertical-rl` on a container with `container-type: inline-size`. The inline axis is now vertical. A physical width query cannot use this container. An eligible outer ancestor might answer instead. This can look like the component is measuring an unrelated panel.",
+      "Use `@container (min-inline-size: 180px)` to follow the text direction. In a vertical frame `200px` wide and `120px` tall, it fails because the line length is too short. Increase only the height to `200px`. Now it matches. For a condition that must always test physical width across writing modes, consider enabling both axes and sizing the container explicitly."
+    ],
+    "tw": [
+      "寬度查詢用錯軸時",
+      "在使用 `container-type: inline-size` 的容器上試試 `writing-mode: vertical-rl`。行內軸現在是垂直方向。實體寬度查詢不能使用這個容器，可能改由外層合適的祖先回應。這時看起來就像元件量到了不相關的面板。",
+      "若條件要跟著文字行方向，可用 `@container (min-inline-size: 180px)`。在寬 `200px`、高 `120px` 的直排外框中，因為行長太短，條件不成立。只將高度增至 `200px`，條件就會成立。若不論書寫模式都必須查實體寬度，可考慮開啟兩軸查詢並明確設定容器尺寸。"
+    ],
+    "cn": [
+      "宽度查询用错轴时",
+      "在使用 `container-type: inline-size` 的容器上试试 `writing-mode: vertical-rl`。行内轴现在是垂直方向。物理宽度查询不能使用这个容器，可能改由外层合适的祖先响应。这时看起来就像组件量到了不相关的面板。",
+      "如果条件要跟着文本行方向，可以用 `@container (min-inline-size: 180px)`。在宽 `200px`、高 `120px` 的竖排外框中，因为行长太短，条件不成立。只将高度增至 `200px`，条件就会成立。如果无论书写模式如何都必须查物理宽度，可以考虑开启两轴查询并明确设置容器尺寸。"
+    ],
+    "ja": [
+      "幅のクエリーが軸と合わないとき",
+      "`container-type: inline-size` のコンテナーに `writing-mode: vertical-rl` を設定します。インライン軸は縦になります。物理的な幅のクエリーはこのコンテナーを使えません。代わりに条件に合う外側の祖先を使い、別のパネルを測っているように見えることがあります。",
+      "文字の行に合わせるには `@container (min-inline-size: 180px)` を使います。幅 `200px`、高さ `120px` の縦書きの枠では行が短いため条件を満たしません。高さだけを `200px` にすると一致します。書字方向に関係なく物理的な幅を測る必要があれば、両軸を有効にしてコンテナーの寸法を明示する方法があります。"
+    ],
+    "ko": [
+      "너비 쿼리가 축과 맞지 않을 때",
+      "`container-type: inline-size`인 컨테이너에 `writing-mode: vertical-rl`을 줍니다. 이제 인라인 축은 세로입니다. 물리적 너비 쿼리는 이 컨테이너를 쓸 수 없어 조건에 맞는 더 바깥 조상이 응답할 수 있습니다. 컴포넌트가 엉뚱한 패널을 재는 것처럼 보일 수 있습니다.",
+      "글줄 방향을 따르려면 `@container (min-inline-size: 180px)`를 씁니다. 너비 `200px`, 높이 `120px`인 세로쓰기 틀에서는 줄 길이가 짧아 조건을 만족하지 못합니다. 높이만 `200px`로 늘리면 일치합니다. 쓰기 모드에 관계없이 물리적 너비를 확인해야 한다면 두 축을 모두 켜고 컨테이너 크기를 명시하는 방법을 고려합니다."
+    ],
+    "th": [
+      "เมื่อคิวรีความกว้างไม่ตรงกับแกน",
+      "ลองใส่ `writing-mode: vertical-rl` ที่คอนเทนเนอร์ซึ่งใช้ `container-type: inline-size` แกนอินไลน์จะเป็นแนวตั้ง คิวรีความกว้างทางกายภาพจึงใช้คอนเทนเนอร์นี้ไม่ได้ องค์ประกอบบรรพบุรุษชั้นนอกที่เข้าเกณฑ์อาจตอบแทน ทำให้ดูเหมือนคอมโพเนนต์กำลังวัดแผงอื่น",
+      "ใช้ `@container (min-inline-size: 180px)` เพื่อให้เงื่อนไขตามแนวบรรทัด ในกรอบแนวตั้งกว้าง `200px` สูง `120px` เงื่อนไขไม่ผ่านเพราะบรรทัดสั้นเกินไป เพิ่มเฉพาะความสูงเป็น `200px` แล้วจะผ่าน ถ้าต้องตรวจความกว้างทางกายภาพเสมอไม่ว่าเขียนแนวใด ให้พิจารณาเปิดทั้งสองแกนและกำหนดขนาดคอนเทนเนอร์ให้ชัดเจน"
+    ]
+  },
+  {
+    "id": "lost-height",
+    "en": [
+      "Recover a panel that lost its height",
+      "Changing the preview to `size` can make the frame appear to collapse even while the labels are visible. The section had an automatic height and no padding. With both axes contained, the children no longer contribute their height. The frame can measure zero while descendants paint beyond it. A sibling can move up underneath them.",
+      "Use `inline-size` if the only question is how wide this horizontal component is. If a chart genuinely needs both axes, allocate the chart’s height outside the query. In this example the wrapper gets `240px` before any rule measures it. The chart itself can then change with the space that remains."
+    ],
+    "tw": [
+      "找回消失的面板高度",
+      "將預覽改為 `size`，可能看見標籤仍在，外框卻塌下去。區段原本高度為自動，也沒有內距。兩軸都受尺寸限制後，子元素不再提供高度。外框高度可能變成零，後代仍繪製在框外。相鄰元素可能上移到它們下方。",
+      "若只需要知道橫排元件的寬度，可用 `inline-size`。若圖表確實需要兩條軸，請在查詢外分配圖表高度。這個範例的外框在規則量測前就先取得 `240px` 高度，裡面的圖表再依可用空間調整。"
+    ],
+    "cn": [
+      "找回消失的面板高度",
+      "将预览改为 `size`，可能会看到标签仍在，外框却塌下去。区域原本高度为自动，也没有内边距。两轴都受尺寸包含限制后，子元素不再贡献高度。外框高度可能变为零，后代仍绘制在框外。相邻元素可能上移到它们下方。",
+      "如果只需要知道横排组件的宽度，可以用 `inline-size`。如果图表确实需要两条轴，请在查询外分配图表高度。这个示例的外框在规则测量前就先获得 `240px` 高度，里面的图表再根据可用空间调整。"
+    ],
+    "ja": [
+      "パネルの高さが消えたとき",
+      "プレビューを `size` にすると、ラベルが見えたまま枠がつぶれることがあります。セクションの高さは自動でパディングはありません。両軸にサイズの封じ込めが効くと、子は高さに寄与しません。枠の高さがゼロでも子孫は外に描画され、隣の要素がその下に入り込むことがあります。",
+      "横書きの部品の幅だけなら `inline-size` を使います。グラフで両軸が必要なら、クエリーの外で高さを割り当てます。例ではクエリーで測る前に外枠が高さ `240px` を受け取り、グラフ自体を使える空間に合わせて変えられます。"
+    ],
+    "ko": [
+      "사라진 패널 높이 되찾기",
+      "미리보기를 `size`로 바꾸면 레이블은 보이는데 틀이 무너진 것처럼 보일 수 있습니다. 섹션은 높이가 자동이고 안쪽 여백이 없습니다. 두 축에 크기 격리가 적용되면 자식이 높이에 기여하지 않습니다. 틀 높이가 0으로 측정되어도 하위 요소는 바깥에 그려질 수 있습니다. 이웃 요소가 그 밑으로 올라올 수 있습니다.",
+      "가로쓰기 컴포넌트의 너비만 필요하면 `inline-size`를 씁니다. 차트에 두 축이 모두 필요하다면 쿼리 밖에서 높이를 할당합니다. 이 예에서는 측정 전에 바깥 상자에 높이 `240px`이 주어집니다. 차트 자체는 그 공간에 맞춰 바뀔 수 있습니다."
+    ],
+    "th": [
+      "แก้แผงที่ความสูงหายไป",
+      "การเปลี่ยนตัวอย่างเป็น `size` อาจทำให้กรอบดูเหมือนยุบลงทั้งที่ยังเห็นป้าย ส่วนนี้ใช้ความสูงอัตโนมัติและไม่มีระยะขอบใน เมื่อจำกัดขนาดทั้งสองแกน ลูกจะไม่ร่วมกำหนดความสูง กรอบอาจวัดได้ศูนย์แม้ลูกหลานยังวาดออกมาด้านนอก องค์ประกอบถัดไปอาจเลื่อนขึ้นมาอยู่ใต้ป้าย",
+      "ใช้ `inline-size` หากต้องรู้แค่ความกว้างของคอมโพเนนต์แนวนอนนี้ ถ้ากราฟต้องใช้ทั้งสองแกนจริง ให้จัดสรรความสูงไว้นอกคิวรี ตัวอย่างนี้กรอบมีความสูง `240px` ก่อนกฎใดจะวัด กราฟจึงปรับตามพื้นที่ที่มีได้"
+    ],
+    "css": ".chart-frame {\n  container-type: size;\n  height: 240px;\n}\n.chart {\n  display: grid;\n}\n@container (min-width: 320px) and (min-height: 200px) {\n  .chart {\n    grid-template-columns: 1fr auto;\n  }\n}",
+    "html": "<section class=\"chart-frame\">\n  <div class=\"chart\">\n    <svg viewBox=\"0 0 180 100\" width=\"100%\" height=\"160\" aria-hidden=\"true\">\n      <polyline points=\"10,80 60,60 110,40 160,10\"\n        fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" />\n    </svg>\n    <div>20 → 40 → 60 → 90</div>\n  </div>\n</section>"
+  }
+]

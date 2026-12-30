@@ -1,0 +1,105 @@
+[
+  {
+    "id": "count-the-elements",
+    "en": [
+      "Number the elements in source order",
+      "Start at one and count the children of `section` in document order. Text between tags, indentation and HTML comments do not take a number. With `2n` the first positive matches are 2 and 4. The browser uses the same positions for `even`.",
+      "The Master CSS class `hidden` sets `display: none` on B. Find that element in the Elements panel and delete the node itself. This time C moves to position 2 and takes the highlight from D. Undo the deletion to put the fourth position back."
+    ],
+    "tw": [
+      "依原始碼順序替元素編號",
+      "從 1 開始，依文件順序數 `section` 的子元素。標籤之間的文字、縮排與 HTML 註解都不占編號。`2n` 最先符合的兩個正整數是 2 和 4，寫成 `even` 也會選到相同位置。",
+      "Master CSS 的 `hidden` class 讓 B 套用 `display: none`。到開發者工具的元素面板找到它，直接刪除節點。這次 C 會移到第 2 個位置，底色也從 D 換到 C。復原刪除動作，就會再看到第 4 個位置。"
+    ],
+    "cn": [
+      "按源码顺序给元素编号",
+      "从 1 开始，按文档顺序数 `section` 的子元素。标签之间的文本、缩进和 HTML 注释都不占编号。`2n` 最先匹配的两个正整数是 2 和 4，写成 `even` 也会选中相同位置。",
+      "Master CSS 的 `hidden` 类给 B 应用 `display: none`。在开发者工具的元素面板里找到它，直接删除节点。这次 C 会移到第 2 个位置，底色也从 D 换到 C。撤销删除操作就能恢复第 4 个位置。"
+    ],
+    "ja": [
+      "文書順に要素の番号を付ける",
+      "`section` の子要素を文書順に 1 から数えます。タグの間のテキストや字下げ、HTML コメントに番号は付きません。`2n` に当てはまる最初の二つの正の整数は 2 と 4 です。`even` も同じ位置に一致します。",
+      "Master CSS の `hidden` クラスは B に `display: none` を指定します。開発者ツールの要素パネルで B のノード自体を削除します。今度は C が 2 番目になり、D に付いていた背景色が C に移ります。削除を取り消すと 4 番目が戻ります。"
+    ],
+    "ko": [
+      "문서 순서대로 요소에 번호 매기기",
+      "`section`의 자식 요소를 문서 순서대로 1부터 셉니다. 태그 사이의 텍스트와 들여쓰기, HTML 주석에는 번호를 매기지 않습니다. `2n`에 맞는 첫 두 양의 정수는 2와 4입니다. `even`도 같은 위치에 일치합니다.",
+      "Master CSS의 `hidden` 클래스는 B에 `display: none`을 적용합니다. 개발자 도구의 요소 패널에서 B 노드 자체를 삭제해 보세요. 이번에는 C가 두 번째로 이동하고 D 대신 C에 배경색이 생깁니다. 삭제를 취소하면 네 번째 위치가 다시 생깁니다."
+    ],
+    "th": [
+      "ใส่หมายเลขตามลำดับในเอกสาร",
+      "เริ่มนับลูกของ `section` จาก 1 ตามลำดับในเอกสาร ข้อความระหว่างแท็ก การเยื้อง และคอมเมนต์ใน HTML ไม่ได้รับหมายเลข จำนวนเต็มบวกสองค่าแรกที่ตรงกับ `2n` คือ 2 และ 4 ส่วน `even` ก็เลือกตำแหน่งเดียวกัน",
+      "คลาส `hidden` ของ Master CSS กำหนด `display: none` ให้ B ลองหา B ในแผงองค์ประกอบของเครื่องมือนักพัฒนาแล้วลบโหนดออก คราวนี้ C จะขึ้นมาอยู่ตำแหน่งที่ 2 และได้สีพื้นหลังแทน D เมื่อเลิกทำการลบ ตำแหน่งที่ 4 ก็จะกลับมา"
+    ],
+    "source": "https://www.w3.org/TR/selectors-4/#nth-child-pseudo"
+  },
+  {
+    "id": "filter-before-counting",
+    "en": [
+      "Filter the list before counting",
+      "Suppose a report starts with a status icon and then four entries. The example uses the HTML `hidden` attribute to mark the excluded entry. Read `of b:not([hidden])` first. It keeps A, C and D. The second item in that shorter list is C.",
+      "Remove the attribute from B. Now B and D are even. Adding a CSS class named `hidden` to B has no effect on this filter because `[hidden]` checks for an attribute. Use `of b:not(.hidden)` if that class is the marker your application maintains."
+    ],
+    "tw": [
+      "先篩選再計數",
+      "假設報表開頭有個狀態圖示，後面是四筆資料。這個例子用 HTML 的 `hidden` 屬性標記要排除的項目。先讀 `of b:not([hidden])`，會留下 A、C、D。縮短後的清單中，排第 2 的是 C。",
+      "移除 B 的屬性，現在 B 和 D 是偶數。即使幫 B 加上名稱為 `hidden` 的 CSS class，也不會改變這個篩選結果，因為 `[hidden]` 檢查的是屬性。如果應用程式用該 class 當標記，就改用 `of b:not(.hidden)`。"
+    ],
+    "cn": [
+      "先筛选再计数",
+      "假设报表开头有一个状态图标，后面有四条记录。这个例子用 HTML 的 `hidden` 属性标记要排除的项。先读 `of b:not([hidden])`，会留下 A、C、D。缩短后的列表中，排第 2 的是 C。",
+      "移除 B 的属性，现在 B 和 D 在偶数位。给 B 加上名为 `hidden` 的 CSS 类也不会改变这个筛选结果，因为 `[hidden]` 检查的是属性。如果应用程序用这个类作标记，请改用 `of b:not(.hidden)`。"
+    ],
+    "ja": [
+      "数える前に絞り込む",
+      "報告書の先頭に状態アイコンがあり、その後に 4 件の項目が続くとします。この例では除外する項目に HTML の `hidden` 属性を付けます。先に `of b:not([hidden])` を読むと A、C、D が残ります。この短いリストの 2 番目は C です。",
+      "B の属性を外すと B と D が偶数番目になります。B に `hidden` という CSS クラスを付けても、`[hidden]` は属性の有無で絞り込むので結果は変わりません。アプリがクラスで管理するなら `of b:not(.hidden)` に変えます。"
+    ],
+    "ko": [
+      "세기 전에 목록 걸러 내기",
+      "보고서에 상태 아이콘 하나와 항목 네 개가 차례로 나온다고 가정해 보세요. 여기서는 HTML의 `hidden` 속성으로 제외할 항목을 표시합니다. `of b:not([hidden])`을 먼저 읽으면 A, C, D가 남습니다. 이 목록에서 두 번째는 C입니다.",
+      "B의 속성을 지우면 B와 D가 짝수 번째가 됩니다. B에 `hidden`이라는 CSS 클래스를 추가해도 `[hidden]`은 속성 유무를 검사하므로 필터 결과는 그대로입니다. 앱에서 이 클래스로 관리한다면 `of b:not(.hidden)`을 쓰세요."
+    ],
+    "th": [
+      "กรองรายการก่อนนับ",
+      "สมมติว่ารายงานเริ่มด้วยไอคอนสถานะแล้วตามด้วยข้อมูลสี่รายการ ตัวอย่างนี้ใช้แอตทริบิวต์ `hidden` ของ HTML กำกับรายการที่ต้องตัดออก อ่าน `of b:not([hidden])` ก่อน จะเหลือ A, C และ D รายการที่สองในชุดนี้คือ C",
+      "เมื่อลบแอตทริบิวต์ออกจาก B ตำแหน่งคู่จะเป็น B กับ D แม้จะเพิ่มคลาส CSS ชื่อ `hidden` ให้ B ผลการกรองก็ยังเหมือนเดิมเพราะ `[hidden]` ตรวจว่ามีแอตทริบิวต์หรือไม่ หากแอปใช้คลาสนี้เป็นตัวกำกับให้ใช้ `of b:not(.hidden)`"
+    ],
+    "css": "b:nth-child(even of b:not([hidden])) {\n  background: #bfe2fa;\n  color: #183757;\n}",
+    "html": "<section>\n  <i>!</i>\n  <b>A</b>\n  <b hidden>B</b>\n  <b>C</b>\n  <b>D</b>\n</section>"
+  },
+  {
+    "id": "include-the-icon",
+    "en": [
+      "Check which siblings contribute",
+      "Restore the attribute and keep the icon. Counting every child puts A and C at positions 2 and 4. Adding `:not([hidden])` after `:nth-child(even)` only rejects already selected elements. A and C still qualify.",
+      "Try `b:nth-of-type(even)`. It counts only the four `b` elements, including B, so D has the visible stripe. To mark the last two eligible entries instead, use `:nth-last-child(-n+2 of b:not([hidden]))`. This starts at D and counts back to C."
+    ],
+    "tw": [
+      "哪些兄弟元素算在內？",
+      "還原屬性並留下圖示。如果所有子元素都算，A 和 C 就在第 2 和第 4 個位置。把 `:not([hidden])` 接在 `:nth-child(even)` 後，只會從已選中的元素再排除項目。A 和 C 仍然符合。",
+      "試試 `b:nth-of-type(even)`。這時只計算四個 `b` 元素，B 也在內，所以看得見的底色在 D。若要標示符合條件的最後兩筆，使用 `:nth-last-child(-n+2 of b:not([hidden]))`，會從 D 往前數到 C。"
+    ],
+    "cn": [
+      "哪些兄弟元素算在内？",
+      "恢复属性并保留图标。如果计算所有子元素，A 和 C 就在第 2 和第 4 个位置。把 `:not([hidden])` 接在 `:nth-child(even)` 后面，只会从已经选中的元素中再排除一些。A 和 C 仍然符合条件。",
+      "试试 `b:nth-of-type(even)`。这时只计算四个 `b` 元素，B 也在内，所以能看到底色的是 D。要标记符合条件的最后两项，用 `:nth-last-child(-n+2 of b:not([hidden]))`，从 D 往前数到 C。"
+    ],
+    "ja": [
+      "どの兄弟要素を数えるか",
+      "属性を戻し、アイコンは残します。子要素をすべて数えると 2 番目と 4 番目は A と C です。`:nth-child(even)` の後に `:not([hidden])` を付けると、選んだ要素からさらに除外するだけなので、A と C はそのまま該当します。",
+      "`b:nth-of-type(even)` も試します。数えるのは B を含む 4 個の `b` 要素だけなので、背景色が見えるのは D です。条件を満たす最後の 2 件を示すには `:nth-last-child(-n+2 of b:not([hidden]))` を使います。D から C へと逆に数えます。"
+    ],
+    "ko": [
+      "어떤 형제 요소가 포함될까?",
+      "속성을 되돌리고 아이콘은 남겨 두세요. 모든 자식 요소를 세면 두 번째와 네 번째는 A와 C입니다. `:nth-child(even)` 뒤에 `:not([hidden])`을 붙이면 이미 선택한 요소에서 일부를 걸러 내므로 A와 C는 여전히 조건에 맞습니다.",
+      "`b:nth-of-type(even)`을 써 보세요. B를 포함한 `b` 요소 네 개만 세므로 배경색이 보이는 항목은 D입니다. 조건에 맞는 마지막 두 항목을 표시하려면 `:nth-last-child(-n+2 of b:not([hidden]))`을 쓰세요. D에서 C까지 거꾸로 셉니다."
+    ],
+    "th": [
+      "นับองค์ประกอบพี่น้องตัวไหนบ้าง",
+      "ใส่แอตทริบิวต์กลับและเก็บไอคอนไว้ เมื่อนับลูกทุกตัว ตำแหน่งที่ 2 กับ 4 คือ A และ C การเติม `:not([hidden])` หลัง `:nth-child(even)` จะกรองเฉพาะตัวที่เลือกมาแล้ว A และ C จึงยังตรงเงื่อนไข",
+      "ลองใช้ `b:nth-of-type(even)` คราวนี้นับเฉพาะ `b` สี่ตัวรวม B ด้วย จึงเห็นสีพื้นหลังที่ D หากต้องการเน้นสองรายการสุดท้ายที่ผ่านเงื่อนไข ให้ใช้ `:nth-last-child(-n+2 of b:not([hidden]))` ซึ่งนับย้อนจาก D ไปถึง C"
+    ],
+    "source": "https://www.w3.org/TR/selectors-4/#nth-last-child-pseudo"
+  }
+]

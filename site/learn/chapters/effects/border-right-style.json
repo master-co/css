@@ -1,0 +1,118 @@
+[
+  {
+    "id": "two-axis-check",
+    "keys": [
+      "none",
+      "dashed",
+      "solid"
+    ],
+    "en": [
+      "Which dimension changes in a flex row?",
+      "The first item stretches to the height of B and C with no line beside it. This leaves its full width available for the label and padding.",
+      "The first item grows 2px wider and the neighbor moves 2px to the right when there is enough room. Its height still follows the taller item.",
+      "The divider fills the gaps between the dashes. Its height and thickness are unchanged, making this a useful test for a line that seems to stop short near an endpoint."
+    ],
+    "tw": [
+      "彈性列中哪個尺寸會改變",
+      "第一個項目會伸展到與 B、C 所在的項目一樣高，旁邊沒有線條。整個寬度都能留給標籤和內距。",
+      "空間充足時，第一個項目加寬 2px，隔壁也會往右移 2px。高度仍跟著較高的項目。",
+      "分隔線會填滿原本短線之間的空隙。高度與厚度都不變。若虛線看起來在靠近端點時提早結束，可以切到這個值確認。"
+    ],
+    "cn": [
+      "弹性行中哪个尺寸会改变",
+      "第一个项目会拉伸到与 B、C 所在的项目一样高，旁边没有线条。整个宽度都能留给标签和内边距。",
+      "空间充足时，第一个项目加宽 2px，相邻项目也会向右移 2px。高度仍跟随较高的项目。",
+      "分隔线会填满原来短线之间的空隙。高度和厚度都不变。如果虚线看起来在接近端点时提前结束，可以切到这个值确认。"
+    ],
+    "ja": [
+      "フレックスの行で変わる寸法はどちらか",
+      "最初の項目は B と C が入った項目の高さまで伸び、右辺に線はありません。横幅全体をラベルとパディングに使えます。",
+      "余裕があれば最初の項目は幅が 2px 広がり、隣が右へ 2px 移ります。高さは引き続き背の高い項目に揃います。",
+      "破線の隙間が埋まります。高さも太さも変わらないため、端の手前で線が途切れて見えるときの確認に便利です。"
+    ],
+    "ko": [
+      "플렉스 행에서 바뀌는 치수는 무엇일까",
+      "첫 항목은 B와 C가 들어 있는 항목의 높이까지 늘어나고 옆에 선이 없습니다. 너비 전체를 레이블과 패딩에 쓸 수 있습니다.",
+      "공간이 충분하면 첫 항목의 너비가 2px 늘고 이웃 항목은 오른쪽으로 2px 이동합니다. 높이는 여전히 더 높은 항목에 맞춰집니다.",
+      "파선 사이의 틈이 채워집니다. 높이와 두께는 그대로이므로 선이 끝에 닿기 전에 끊겨 보일 때 확인하기 좋습니다."
+    ],
+    "th": [
+      "มิติใดเปลี่ยนในแถวเฟล็กซ์",
+      "รายการแรกยืดสูงเท่ารายการที่มี B และ C โดยไม่มีเส้นด้านข้าง จึงใช้ความกว้างทั้งหมดกับป้ายและระยะห่างด้านในได้",
+      "เมื่อมีพื้นที่พอ รายการแรกจะกว้างขึ้น 2px และรายการข้างเคียงเลื่อนไปขวา 2px ความสูงยังเท่ารายการที่สูงกว่า",
+      "เส้นคั่นเติมช่องระหว่างขีดประให้เต็ม ความสูงและความหนาไม่เปลี่ยน จึงใช้ตรวจได้ว่าเส้นที่ดูเหมือนสิ้นสุดก่อนถึงปลายมีสาเหตุจากช่องในเส้นประหรือไม่"
+    ]
+  },
+  {
+    "id": "center-the-label",
+    "en": [
+      "Center A and keep the full divider",
+      "Set `display: grid` and `place-items: center` on the item that carries the line. It can still stretch as a flex item while centering its own contents. Leave the outer row at `align-items: stretch`.",
+      "Remove the line break between B and C for a moment. Both items shrink to one line of content plus their vertical padding. The divider ends at the box edges, including that padding. Use a separate decorative element if you need a shorter line centered in the same space."
+    ],
+    "tw": [
+      "讓 A 置中並保留完整分隔線",
+      "在畫線的項目設定 `display: grid` 和 `place-items: center`。它仍可作為彈性項目伸展，同時讓自己的內容置中。外層的列維持 `align-items: stretch`。",
+      "暫時移除 B 和 C 之間的換行。兩個項目會縮到一行內容加上垂直內距的高度。分隔線一路畫到盒子邊緣，包含內距。如果想在同樣的空間中放一條較短的置中線，使用獨立的裝飾元素。"
+    ],
+    "cn": [
+      "让 A 居中并保留完整分隔线",
+      "在画线的项目上设置 `display: grid` 和 `place-items: center`。它仍能作为弹性项目拉伸，同时让自身内容居中。外层的行保持 `align-items: stretch`。",
+      "暂时移除 B 和 C 之间的换行。两个项目会缩到一行内容加上垂直内边距的高度。分隔线一直画到盒子边缘，包含内边距。如果希望在相同的空间中放一条较短的居中线，请使用单独的装饰元素。"
+    ],
+    "ja": [
+      "仕切りの高さを保って A を中央に置く",
+      "線を持つ項目自体に `display: grid` と `place-items: center` を指定します。フレックスアイテムとして伸びながら中の文字を中央に揃えられます。外側の行は `align-items: stretch` のままにします。",
+      "B と C の間の改行を一時的に外します。両方の項目は 1 行のコンテンツと上下のパディングの高さまで縮みます。仕切りはパディングを含むボックスの端まで届きます。同じ空間の中央に短い線を置くには別の装飾要素を使います。"
+    ],
+    "ko": [
+      "구분선 높이를 유지하며 A를 가운데 놓기",
+      "선이 있는 항목에 `display: grid`와 `place-items: center`를 설정하세요. 플렉스 항목으로 늘어나면서 내부 콘텐츠만 가운데 놓을 수 있습니다. 바깥 행은 `align-items: stretch`로 둡니다.",
+      "B와 C 사이의 줄바꿈을 잠시 없애세요. 두 항목이 한 줄의 콘텐츠와 세로 패딩을 더한 높이로 줄어듭니다. 구분선은 패딩을 포함한 상자 끝까지 이어집니다. 같은 공간 한가운데에 더 짧은 선을 넣으려면 별도의 장식 요소를 쓰세요."
+    ],
+    "th": [
+      "จัด A ให้อยู่กลางโดยเส้นคั่นยังเต็มความสูง",
+      "กำหนด `display: grid` และ `place-items: center` บนรายการที่มีเส้น รายการนั้นยังยืดในฐานะรายการเฟล็กซ์และจัดเนื้อหาภายในให้อยู่กลางได้ คง `align-items: stretch` บนแถวนอก",
+      "ลองเอาตัวขึ้นบรรทัดใหม่ระหว่าง B กับ C ออกชั่วคราว ทั้งสองรายการจะหดเหลือความสูงข้อความหนึ่งบรรทัดรวมระยะห่างด้านในแนวตั้ง เส้นคั่นยาวถึงขอบกล่องรวมระยะห่างนั้นด้วย หากต้องการเส้นสั้นลงที่กึ่งกลางพื้นที่เดิม ให้ใช้องค์ประกอบตกแต่งแยกต่างหาก"
+    ],
+    "css": ".pair {\n  display: flex;\n  align-items: stretch;\n}\n\n.pair > * {\n  padding: .5rem 1rem;\n}\n\n.pair > b {\n  display: grid;\n  place-items: center;\n  border-right: 2px dashed currentColor;\n}",
+    "html": "<div class=\"pair\"><b>A</b><span>B<br>C</span></div>"
+  },
+  {
+    "id": "inset-divider",
+    "en": [
+      "Shorten a divider at both ends",
+      "Put the border on a positioned `::after` pseudo-element inside the gate label. Two 20px lines and 8px of padding above and below make the flight row 56px tall. Taking 8px off each end leaves a 40px divider. Replace `<br>` with a space. If the flight now fits on one line, the divider shrinks to 20px.",
+      "For Master CSS, remove the `border-right-style` declaration and put `br-dashed::after` on the gate label. Keep `content: \"\"` and the positioning rules. Without the empty string the pseudo-element has no box here, so even a valid border style produces no line."
+    ],
+    "tw": [
+      "縮短分隔線的兩端",
+      "在登機門標籤裡絕對定位 `::after` 偽元素，並把邊框畫在它上面。兩行各 20px 的文字，加上上下各 8px 的內距，整列航班資訊高 56px。兩端各扣掉 8px，分隔線就有 40px 長。把 `<br>` 換成空格。若航班資訊能排在同一行，分隔線就會縮短到 20px。",
+      "使用 Master CSS 時，請移除 `border-right-style` 宣告，在登機門標籤加上 `br-dashed::after`。保留 `content: \"\"` 和定位規則。少了空字串，這個偽元素就不會產生盒子，邊框樣式即使有效也畫不出線。"
+    ],
+    "cn": [
+      "缩短分隔线的两端",
+      "把边框画在登机口标签内采用绝对定位的 `::after` 伪元素上。两行各 20px 的文字，加上上下各 8px 的内边距，整行航班信息高 56px。两端各扣掉 8px，分隔线就有 40px 长。把 `<br>` 换成空格。如果航班信息能排在同一行，分隔线就会缩短到 20px。",
+      "使用 Master CSS 时，请移除 `border-right-style` 声明，在登机口标签上添加 `br-dashed::after`。保留 `content: \"\"` 和定位规则。少了空字符串，这个伪元素就不会生成盒子，边框样式即使有效也画不出线。"
+    ],
+    "ja": [
+      "区切り線を上下から短くする",
+      "搭乗口のラベル内に絶対配置した `::after` 疑似要素のボーダーを使います。高さ 20px のテキスト 2 行と上下 8px ずつのパディングで、フライト情報の行は高さ 56px です。両端から 8px ずつ引くと、区切り線は 40px になります。`<br>` を空白に変えて 1 行に収まれば、線も 20px に縮みます。",
+      "Master CSS では `border-right-style` の宣言を外し、搭乗口のラベルに `br-dashed::after` を付けます。`content: \"\"` と配置のルールは残します。この例では空文字列を外すと疑似要素のボックスが生成されず、有効な線種を指定しても線が描かれません。"
+    ],
+    "ko": [
+      "구분선의 양 끝 줄이기",
+      "탑승구 레이블 안에 절대 배치한 `::after` 가상 요소에 테두리를 그립니다. 높이 20px인 글 두 줄에 위아래 안쪽 여백 8px씩을 더하면 항공편 행의 높이는 56px입니다. 양 끝에서 8px씩 빼면 구분선 길이는 40px이 됩니다. `<br>`을 공백으로 바꿔 보세요. 항공편 정보가 한 줄에 들어가면 구분선도 20px로 줄어듭니다.",
+      "Master CSS에서는 `border-right-style` 선언을 제거하고 탑승구 레이블에 `br-dashed::after`를 붙이세요. `content: \"\"`와 위치 지정 규칙은 남겨 둡니다. 여기서 빈 문자열을 빼면 가상 요소의 상자가 생기지 않아 유효한 테두리 스타일을 지정해도 선이 그려지지 않습니다."
+    ],
+    "th": [
+      "ย่อเส้นคั่นจากปลายทั้งสองด้าน",
+      "วาดเส้นขอบบนองค์ประกอบเทียม `::after` ที่จัดตำแหน่งแบบสัมบูรณ์ภายในป้ายประตูขึ้นเครื่อง ข้อความสองบรรทัดสูงบรรทัดละ 20px บวกระยะห่างด้านในบนล่างด้านละ 8px ทำให้แถวเที่ยวบินสูง 56px หักปลายออกข้างละ 8px จะเหลือเส้นคั่นยาว 40px ลองแทน `<br>` ด้วยช่องว่าง หากข้อมูลเที่ยวบินพอดีหนึ่งบรรทัด เส้นคั่นจะสั้นลงเหลือ 20px",
+      "ใน Master CSS ให้เอาการประกาศ `border-right-style` ออก แล้วเพิ่ม `br-dashed::after` ที่ป้ายประตูขึ้นเครื่อง เก็บ `content: \"\"` และกฎจัดตำแหน่งไว้ หากขาดสตริงว่างนี้ องค์ประกอบเทียมในตัวอย่างจะไม่สร้างกล่อง จึงไม่มีเส้นแม้ระบุรูปแบบเส้นขอบถูกต้อง"
+    ],
+    "css": ".flight {\n  display: flex;\n  gap: 14px;\n  line-height: 20px;\n}\n.flight > * {\n  padding: 8px 0;\n}\n.gate {\n  position: relative;\n  padding-right: 16px;\n}\n.gate::after {\n  content: \"\";\n  position: absolute;\n  top: 8px;\n  bottom: 8px;\n  right: 0;\n  border-right-width: 2px;\n  border-right-color: #155b81;\n  border-right-style: dashed;\n}",
+    "html": "<div class=\"flight\">\n  <b class=\"gate\">Gate 5</b>\n  <span>Seoul<br>Boarding</span>\n</div>",
+    "classes": "br-dashed::after",
+    "source": "https://drafts.csswg.org/css-pseudo/#generated-content"
+  }
+]

@@ -1,0 +1,189 @@
+[
+  {
+    "id": "one-fraction",
+    "keys": [
+      "1fr 1fr",
+      "1fr 2fr",
+      ".25fr .5fr"
+    ],
+    "en": [
+      "Find the size of one fraction",
+      "There is one `20px` gap between two tracks. Subtract it once from `212px` to get `192px`. Two equal shares make `96px` each. Check the sum by adding the two measured widths and the gap back together.",
+      "The same `192px` now pays for three shares. One share is `64px`. A receives one and B receives two, so B is `128px` wide. The gap is unchanged.",
+      "The requests add to `0.75`. When their total falls below one, the divisor stays at one for this calculation. A gets `48px` and B gets `96px`. The other `48px` stays unused in this grid. The two widths still have a one-to-two ratio."
+    ],
+    "tw": [
+      "算出一份的大小",
+      "兩條軌道之間只有一個 `20px` 間距。從 `212px` 扣掉一次，剩下 `192px`。平均分成兩份，各得 `96px`。把兩把尺的讀數和間距加回去，就能核對總寬。",
+      "同樣的 `192px` 現在分成三份，一份 `64px`。A 取一份，B 取兩份，所以 B 寬 `128px`。間距維持原樣。",
+      "兩個係數加起來是 `0.75`。總和不到一時，這一步的除數仍用一。A 得到 `48px`、B 得到 `96px`。這個網格還剩 `48px` 沒用到。兩欄的寬度比例仍是一比二。"
+    ],
+    "cn": [
+      "算出一份的大小",
+      "两条轨道之间只有一个 `20px` 间距。从 `212px` 扣掉一次，剩余 `192px`。平均分成两份，各得 `96px`。把两把标尺的读数和间距加回去，就能核对总宽。",
+      "同样的 `192px` 现在分成三份，一份 `64px`。A 取一份，B 取两份，因此 B 宽 `128px`。间距保持原样。",
+      "两个系数加起来是 `0.75`。总和不到一时，这一步的除数仍取一。A 得到 `48px`，B 得到 `96px`。这个网格还剩 `48px` 没有用到。两列的宽度比例仍是一比二。"
+    ],
+    "ja": [
+      "1 単位の大きさを求める",
+      "2 本のトラックの間に `20px` の間隔が 1 つあります。`212px` から 1 回引くと `192px` です。2 等分するとそれぞれ `96px` です。両方の実測値と間隔を足して全幅を確認します。",
+      "同じ `192px` を 3 等分すると 1 単位は `64px` です。A に 1 単位、B に 2 単位を割り当て、B の幅は `128px` になります。間隔は同じです。",
+      "係数の合計は `0.75` です。合計が 1 未満なら、この計算の除数は 1 のままです。A が `48px`、B が `96px` になり、このグリッドには `48px` の空きが残ります。2 列の幅の比は 1 対 2 のままです。"
+    ],
+    "ko": [
+      "한 몫의 크기 구하기",
+      "두 트랙 사이에는 `20px` 간격이 하나 있습니다. `212px`에서 한 번 빼면 `192px`이 남습니다. 둘로 똑같이 나누면 각각 `96px`입니다. 두 측정값과 간격을 다시 더해 전체 너비를 확인하세요.",
+      "같은 `192px`을 세 몫으로 나누면 한 몫이 `64px`입니다. A가 한 몫, B가 두 몫을 받아 B는 너비가 `128px`이 됩니다. 간격은 그대로입니다.",
+      "두 계수의 합은 `0.75`입니다. 합이 1보다 작을 때 이 계산에서는 나누는 수를 1로 유지합니다. A가 `48px`, B가 `96px`을 받고 이 그리드에는 `48px`이 남습니다. 두 열의 너비 비율은 여전히 1 대 2입니다."
+    ],
+    "th": [
+      "หาขนาดของหนึ่งส่วน",
+      "ระหว่างสองแทร็กมีช่องว่าง `20px` หนึ่งช่อง หักออกจาก `212px` ครั้งเดียวเหลือ `192px` แบ่งเท่ากันสองส่วนได้ส่วนละ `96px` นำค่าที่วัดได้ทั้งสองมาบวกช่องว่างกลับเข้าไปเพื่อตรวจผลรวม",
+      "คราวนี้แบ่ง `192px` เท่าเดิมเป็นสามส่วน ส่วนละ `64px` ให้ A หนึ่งส่วนและ B สองส่วน ดังนั้น B กว้าง `128px` ช่องว่างเท่าเดิม",
+      "ผลรวมของตัวคูณคือ `0.75` ถ้าผลรวมน้อยกว่าหนึ่ง ตัวหารในขั้นนี้ยังใช้หนึ่ง A ได้ `48px` และ B ได้ `96px` กริดนี้จึงเหลือที่ว่าง `48px` ความกว้างสองคอลัมน์ยังมีอัตราส่วนหนึ่งต่อสอง"
+    ],
+    "source": "https://www.w3.org/TR/css-grid-2/#fr-unit"
+  },
+  {
+    "id": "fixed-rail",
+    "en": [
+      "Allow for a fixed rail and two gutters",
+      "Add a fixed `80px` rail to a `400px` panel. Three columns have two internal gaps. At `16px` each they consume `32px`. That leaves 400 − 80 − 32 = 288 pixels for the flexible tracks. With a total factor of three, the final track widths are `80px`, `96px` and `192px`.",
+      "The classes belong on the panel. Each underscore in the class becomes a space between tracks in the compiled template. Increase the panel width alone by `30px`. With the same short labels, the rail stays fixed while the flexible tracks gain `10px` and `20px` respectively."
+    ],
+    "tw": [
+      "扣掉固定側欄和兩個間距",
+      "在 `400px` 的面板放進 `80px` 固定側欄。三欄之間有兩個間距，各占 `16px`，共用掉 `32px`。留給彈性軌道的是 400 − 80 − 32 = 288 像素。係數總和為三，最後三個欄寬分別是 `80px`、`96px` 和 `192px`。",
+      "把類別加在面板上。類別裡的底線在編譯後成為分隔軌道的空格。只把面板加寬 `30px`。標籤同樣很短時，側欄保持固定，兩個彈性欄分別多得 `10px` 和 `20px`。"
+    ],
+    "cn": [
+      "扣掉固定侧栏和两个间距",
+      "在 `400px` 宽的面板中放入 `80px` 固定侧栏。三列之间有两个间距，各占 `16px`，总计 `32px`。留给弹性轨道的是 400 − 80 − 32 = 288 像素。系数总和为三，最终三列的宽度分别为 `80px`、`96px` 和 `192px`。",
+      "把类加在面板上。类名里的下划线在编译后变成分隔轨道的空格。只把面板加宽 `30px`。标签同样很短时，侧栏保持固定，两个弹性列分别多得 `10px` 和 `20px`。"
+    ],
+    "ja": [
+      "固定のサイドバーと 2 つの間隔を引く",
+      "幅 `400px` のパネルに固定幅 `80px` のサイドバーを加えます。3 列の間には `16px` の間隔が 2 つ、合計 `32px` あります。伸縮トラックには 400 − 80 − 32 = 288 ピクセル残ります。係数の合計は 3 なので、最終的な列幅は `80px`、`96px`、`192px` です。",
+      "クラスはパネルに付けます。クラス内のアンダースコアはコンパイル後にトラックを区切る空白になります。パネルだけを `30px` 広げてみます。ラベルが短いままならサイドバーの幅は変わらず、残る列は `10px` と `20px` ずつ広がります。"
+    ],
+    "ko": [
+      "고정 사이드바와 간격 두 개 빼기",
+      "너비 `400px`인 패널에 `80px` 고정 사이드바를 넣습니다. 세 열 사이에 간격이 두 개이고 각각 `16px`로 합이 `32px`입니다. 유연한 트랙에 남은 공간은 400 − 80 − 32 = 288픽셀입니다. 계수의 합이 3이므로 최종 열 너비는 `80px`, `96px`, `192px`입니다.",
+      "클래스는 패널에 붙입니다. 클래스의 밑줄은 컴파일되면 트랙을 구분하는 공백이 됩니다. 패널만 `30px` 넓혀 보세요. 레이블이 계속 짧다면 사이드바는 고정된 채 나머지 두 열이 각각 `10px`, `20px` 늘어납니다."
+    ],
+    "th": [
+      "หักแถบข้างขนาดคงที่กับช่องว่างสองช่อง",
+      "เพิ่มแถบข้างกว้างคงที่ `80px` ในแผงกว้าง `400px` สามคอลัมน์มีช่องว่างภายในสองช่อง ช่องละ `16px` รวม `32px` พื้นที่ที่เหลือให้แทร็กยืดหยุ่นคือ 400 − 80 − 32 = 288 พิกเซล ผลรวมตัวคูณเป็นสาม ความกว้างสุดท้ายจึงเป็น `80px`, `96px` และ `192px`",
+      "ใส่คลาสบนแผง ขีดล่างในคลาสจะกลายเป็นช่องว่างคั่นแทร็กเมื่อคอมไพล์ ลองเพิ่มเฉพาะความกว้างแผง `30px` ถ้าป้ายยังสั้นเท่าเดิม แถบข้างจะกว้างเท่าเดิม ส่วนสองแทร็กที่เหลือจะได้พื้นที่เพิ่ม `10px` กับ `20px` ตามลำดับ"
+    ],
+    "css": "section {\n  width: 400px;\n  display: grid;\n  grid-template-columns: 80px 1fr 2fr;\n  gap: 16px;\n}",
+    "html": "<section><b>A</b><b>B</b><b>C</b></section>",
+    "classes": "grid gap(16) (grid-template-columns:80px_1fr_2fr)"
+  },
+  {
+    "id": "minimum",
+    "en": [
+      "Recalculate after a minimum wins",
+      "A bare `1fr` track has an automatic minimum. Put a `104px` child inside A in the original `212px` panel. A’s single-track grid item has visible overflow and its content requires `104px`. The first attempt at splitting the available `192px` gives A only `64px`. That is too small.",
+      "The grid holds the first track at its `104px` base and recalculates the space for the other flexible track. B gets `88px`. The second track now measures less than the first despite its larger factor. Examine track sizes in the grid inspector before trying to fix the result by giving B an even larger number."
+    ],
+    "tw": [
+      "下限生效後重新計算",
+      "單獨寫 `1fr` 的軌道有自動下限。在原本 `212px` 的面板中，替 A 加上一個寬 `104px` 的子元素。A 只占一條軌道，允許溢位顯示，內容需要 `104px`。第一次分配可用的 `192px` 時，A 只拿到 `64px`，放不下。",
+      "網格會把第一條軌道固定在 `104px` 的基礎尺寸，再重新算另一條彈性軌道可用的空間。B 得到 `88px`。第二條軌道的係數雖然較大，結果卻比第一條窄。想再加大 B 的係數前，先用網格檢查工具看各軌道的實際尺寸。"
+    ],
+    "cn": [
+      "下限生效后重新计算",
+      "单独写 `1fr` 的轨道有自动下限。在原来的 `212px` 面板中，给 A 添加一个宽 `104px` 的子元素。A 只占一条轨道，允许溢出显示，内容需要 `104px`。第一次分配可用的 `192px` 时，A 只拿到 `64px`，无法容纳。",
+      "网格会把第一条轨道固定在 `104px` 的基础尺寸，再重新计算另一条弹性轨道可用的空间。B 得到 `88px`。第二条轨道的系数虽然较大，结果却比第一条窄。想继续加大 B 的系数前，先在网格检查工具中查看各轨道的实际尺寸。"
+    ],
+    "ja": [
+      "最小値を確保してから計算し直す",
+      "単独の `1fr` には自動の最小値があります。最初の `212px` のパネルで A の中に幅 `104px` の子を置きます。A は 1 トラックを占め、オーバーフローは表示され、内容に `104px` 必要です。利用可能な `192px` を最初に分けると A には `64px` しかなく、足りません。",
+      "グリッドは最初のトラックを基底サイズの `104px` に保ち、残る伸縮トラックに使える分を計算し直します。B は `88px` です。係数が大きい 2 本目の方が狭くなりました。B の係数をさらに増やす前にグリッドインスペクターでトラックサイズを確認します。"
+    ],
+    "ko": [
+      "최솟값을 확보한 뒤 다시 계산하기",
+      "단독으로 쓴 `1fr` 트랙에는 자동 최솟값이 있습니다. 원래 `212px` 패널에서 A 안에 너비 `104px`인 자식을 넣어 보세요. A는 한 트랙을 차지하며 넘친 내용이 보이고 콘텐츠에 `104px`이 필요합니다. 남은 `192px`을 처음 나누면 A에 `64px`만 돌아가므로 부족합니다.",
+      "그리드는 첫 트랙을 기본 크기 `104px`로 유지하고 나머지 유연한 트랙에 쓸 공간을 다시 계산합니다. B는 `88px`을 받습니다. 계수가 더 큰 둘째 트랙이 오히려 첫 트랙보다 좁아집니다. B에 더 큰 수를 주기 전에 그리드 검사기에서 실제 트랙 크기를 확인하세요."
+    ],
+    "th": [
+      "คำนวณใหม่หลังกันพื้นที่ขั้นต่ำ",
+      "แทร็กที่เขียน `1fr` เดี่ยว ๆ มีค่าขั้นต่ำอัตโนมัติ ลองใส่ลูกกว้าง `104px` ไว้ใน A ของแผงเดิมกว้าง `212px` รายการ A ครอบหนึ่งแทร็ก แสดงส่วนเกินและต้องใช้พื้นที่ `104px` สำหรับเนื้อหา ครั้งแรกที่แบ่งพื้นที่ `192px` ให้ A เพียง `64px` จึงไม่พอ",
+      "กริดจะคงแทร็กแรกไว้ที่ขนาดฐาน `104px` แล้วคำนวณพื้นที่ของอีกแทร็กใหม่ B จึงได้ `88px` แม้ตัวคูณแทร็กที่สองสูงกว่าแต่แทร็กกลับแคบกว่าแทร็กแรก ก่อนเพิ่มตัวเลขให้ B อีก ลองดูขนาดแทร็กในเครื่องมือตรวจกริด"
+    ],
+    "css": "section {\n  display: grid;\n  width: 212px;\n  grid-template-columns: 1fr 2fr;\n  gap: 20px;\n}\n\ni {\n  display: block;\n  width: 104px;\n  background: lightblue;\n  color: midnightblue;\n}",
+    "html": "<section><b><i>A</i></b><b>B</b></section>",
+    "source": "https://www.w3.org/TR/css-grid-2/#algo-find-fr-size"
+  },
+  {
+    "id": "shrink-track",
+    "en": [
+      "Shrink the item as well as the track",
+      "Change the template to `minmax(0, 1fr) 2fr`. Now A can reach the intended `64px` and B gets `128px`. The inner box is still `104px` wide. Its excess `40px` covers the gap and reaches `20px` into B’s track. Outlining the tracks makes this easy to see.",
+      "If the inner box is an image, a maximum inline size of `100%` and automatic height let it scale. If it is a long identifier, `overflow-wrap: anywhere` can introduce breaks. Keep a readable minimum for controls or move them to a new row."
+    ],
+    "tw": [
+      "軌道和項目都要能縮小",
+      "把範本改成 `minmax(0, 1fr) 2fr`。現在 A 可以縮到預期的 `64px`，B 分到 `128px`。裡面的盒子仍寬 `104px`。多出的 `40px` 會跨過間距，再伸進 B 的軌道 `20px`。替軌道畫出輪廓就很容易看出來。",
+      "若內層是圖片，可用 `100%` 的行內尺寸上限和自動高度讓它縮放。若是很長的識別碼，可用 `overflow-wrap: anywhere` 增加換行機會。操作元件則要保留足夠的最小尺寸，或移到下一列。"
+    ],
+    "cn": [
+      "让轨道和项目都能缩小",
+      "把模板改成 `minmax(0, 1fr) 2fr`。现在 A 可以缩到预期的 `64px`，B 分到 `128px`。里面的盒子仍宽 `104px`。多出的 `40px` 会跨过间距，再伸进 B 的轨道 `20px`。给轨道画出轮廓就很容易看出来。",
+      "如果内层是图片，可以用 `100%` 的行内尺寸上限和自动高度让它缩放。如果是很长的标识符，可用 `overflow-wrap: anywhere` 增加换行机会。控件应保留足够的最小尺寸，或移到下一行。"
+    ],
+    "ja": [
+      "トラックと中身の両方を縮める",
+      "テンプレートを `minmax(0, 1fr) 2fr` に変えます。A は意図した `64px` に縮み、B は `128px` になります。中のボックスはまだ `104px` です。余った `40px` は間隔を越え、B のトラックに `20px` 入り込みます。トラックの輪郭を表示して確認しましょう。",
+      "中身が画像ならインラインサイズの上限を `100%`、高さを自動にすれば縮小できます。長い識別子なら `overflow-wrap: anywhere` で折り返し位置を増やせます。操作部品には十分な最小サイズを保つか、次の行に移します。"
+    ],
+    "ko": [
+      "트랙과 내용 모두 줄이기",
+      "템플릿을 `minmax(0, 1fr) 2fr`로 변경합니다. A가 의도한 `64px`로 줄고 B가 `128px`을 받습니다. 내부 상자는 여전히 `104px`입니다. 넘친 `40px`이 간격을 지나 B의 트랙 안으로 `20px` 들어갑니다. 트랙 외곽선을 표시하면 확인하기 쉽습니다.",
+      "내부가 이미지라면 최대 인라인 크기 `100%`와 자동 높이로 축소할 수 있습니다. 긴 식별자에는 `overflow-wrap: anywhere`로 줄바꿈 기회를 더할 수 있습니다. 컨트롤에는 충분한 최소 크기를 유지하거나 다음 행으로 옮기세요."
+    ],
+    "th": [
+      "ย่อทั้งแทร็กและเนื้อหาข้างใน",
+      "เปลี่ยนแม่แบบเป็น `minmax(0, 1fr) 2fr` ตอนนี้ A หดเหลือ `64px` ตามต้องการและ B ได้ `128px` แต่กล่องด้านในยังกว้าง `104px` ส่วนเกิน `40px` จะข้ามช่องว่างเข้าไปในแทร็กของ B อีก `20px` ลองเปิดเส้นขอบเขตแทร็กเพื่อดูให้ชัด",
+      "ถ้าเนื้อหาด้านในเป็นภาพ ให้จำกัดขนาดตามแกนอินไลน์ไว้ที่ `100%` แล้วใช้ความสูงอัตโนมัติเพื่อให้ย่อได้ ถ้าเป็นรหัสยาว ใช้ `overflow-wrap: anywhere` เพื่อเพิ่มจุดตัดบรรทัด ส่วนตัวควบคุมควรมีขนาดขั้นต่ำที่ใช้งานได้หรือย้ายไปแถวใหม่"
+    ],
+    "classes": "(grid-template-columns:minmax(0,1fr)_2fr)"
+  },
+  {
+    "id": "open-height",
+    "en": [
+      "What happens with no fixed height?",
+      "The previous divisions start with a definite amount of space. Try two flexible rows in a grid with automatic height. The browser needs a fraction large enough for the contents of each row. In this example, the first child needs `72px` for one share. The second needs `96px` across two shares, or `48px` per share.",
+      "The larger requirement sets one fraction to `72px` here. The rows become `72px` and `144px`. Add the `8px` gap and the grid’s height is `224px`. Inspect the row heights on the section. Its second inner box stays `96px` tall, so measuring just that box would miss the extra room in its track."
+    ],
+    "tw": [
+      "沒有固定高度時怎麼算？",
+      "前面的分配都有明確的可用空間。試試在高度自動的網格放入兩列彈性軌道。瀏覽器要找出每份至少多大，才能容納各列內容。這個例子的第一個子元素需要 `72px`，只分到一份。第二個子元素需要 `96px`，分到兩份，每份需要 `48px`。",
+      "採用較大的需求，這裡的一份就是 `72px`。兩列分別高 `72px` 和 `144px`，加上 `8px` 間距，網格總高 `224px`。請在區段上查看列高。第二個內層盒子仍然只有 `96px` 高，只量它會漏掉軌道多出的空間。"
+    ],
+    "cn": [
+      "没有固定高度时怎么算？",
+      "前面的分配都有明确的可用空间。试着在高度自动的网格中放两行弹性轨道。浏览器要找出每份至少多大，才能容纳各行内容。此例的第一个子元素需要 `72px`，只分到一份。第二个子元素需要 `96px`，分到两份，每份需要 `48px`。",
+      "采用较大的需求，这里的一份就是 `72px`。两行分别高 `72px` 和 `144px`，加上 `8px` 间距，网格总高为 `224px`。请在区块上查看行高。第二个内层盒子仍然只有 `96px` 高，只测它会漏掉轨道多出的空间。"
+    ],
+    "ja": [
+      "高さが決まっていない場合の計算",
+      "ここまでの分配では利用可能な空間が決まっていました。今度は高さが自動のグリッドに 2 行の伸縮トラックを作ります。ブラウザーは各行の内容を収められる 1 単位の大きさを求めます。最初の子は 1 単位で `72px` 必要です。次の子は 2 単位で `96px`、つまり 1 単位で `48px` 必要です。",
+      "大きい方を採用すると 1 単位は `72px` です。行は `72px` と `144px` になり、間隔 `8px` を足すとグリッドの高さは `224px` です。セクションで行の高さを確認してください。2 つ目の内側のボックスは `96px` のままなので、そこだけ測るとトラックの余りを見落とします。"
+    ],
+    "ko": [
+      "높이가 고정되지 않았을 때 계산하기",
+      "앞선 나눗셈에는 쓸 공간이 정해져 있었습니다. 이번에는 높이가 자동인 그리드에 유연한 두 행을 만듭니다. 브라우저는 각 행의 내용을 담을 수 있는 한 몫의 크기를 구합니다. 첫 자식은 한 몫으로 `72px`이 필요합니다. 둘째는 두 몫으로 `96px`이 필요하니 한 몫당 `48px`입니다.",
+      "더 큰 요구량을 택하면 한 몫이 `72px`입니다. 행 높이는 `72px`과 `144px`이 되고 간격 `8px`을 더하면 그리드 높이는 `224px`입니다. 섹션에서 행 높이를 확인하세요. 두 번째 내부 상자 자체는 `96px`로 유지되기 때문에 그것만 재면 트랙에 남은 공간이 보이지 않습니다."
+    ],
+    "th": [
+      "ถ้าไม่ได้กำหนดความสูงจะคำนวณอย่างไร",
+      "การแบ่งก่อนหน้านี้เริ่มจากพื้นที่ที่รู้จำนวนแน่นอน ลองสร้างแทร็กยืดหยุ่นสองแถวในกริดที่ความสูงเป็นอัตโนมัติ เบราว์เซอร์ต้องหาขนาดหนึ่งส่วนที่ใหญ่พอสำหรับเนื้อหาแต่ละแถว ในตัวอย่างนี้ลูกตัวแรกต้องการ `72px` ต่อหนึ่งส่วน ตัวที่สองต้องการ `96px` สำหรับสองส่วน หรือส่วนละ `48px`",
+      "เมื่อใช้ความต้องการที่มากกว่า หนึ่งส่วนจึงเป็น `72px` แถวต่าง ๆ สูง `72px` และ `144px` รวมช่องว่าง `8px` แล้วกริดสูง `224px` ตรวจความสูงของแถวที่ส่วนครอบ กล่องด้านในตัวที่สองยังสูง `96px` ถ้าวัดเฉพาะกล่องนั้นจะพลาดพื้นที่เพิ่มในแทร็ก"
+    ],
+    "css": "section {\n  display: grid;\n  grid-template-rows: 1fr 2fr;\n  gap: 8px;\n}\n\ni {\n  display: block;\n  height: 72px;\n}\n\nb:last-child i { height: 96px; }",
+    "html": "<section>\n  <b><i>A</i></b>\n  <b><i>B</i></b>\n</section>",
+    "source": "https://www.w3.org/TR/css-grid-2/#algo-flex-tracks"
+  }
+]

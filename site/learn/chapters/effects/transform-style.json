@@ -1,0 +1,112 @@
+[
+  {
+    "id": "depth-chain",
+    "en": [
+      "Follow the three levels of the scene",
+      "The outer section provides a viewing distance of 400px. The panel inside it turns 50 degrees around its vertical axis. A third element, the label, moves 40px along the panel’s positive z-axis. That axis points partly right after the panel turns.",
+      "Set `transform-style` on the tilted panel. It controls how that panel carries its children into the surrounding scene. Setting it only on the label cannot change the way the panel renders its children.",
+      "If you add a wrapper between the panel and the label, check that wrapper too. This property does not inherit. Each intermediate box must pass the depth through if its descendants need to stay in the same 3D rendering context."
+    ],
+    "tw": [
+      "追蹤場景中的三層結構",
+      "最外層區段設定 400px 的觀看距離。裡面的面板繞垂直軸旋轉 50 度。第三層的標籤沿面板的正 z 軸移動 40px，面板轉向後，這根軸也會偏向右側。",
+      "將 `transform-style` 設在傾斜的面板上，控制面板如何把子元素帶入周圍的場景。只設定標籤無法改變面板繪製子元素的方式。",
+      "如果在面板和標籤之間多包一層，也要檢查這一層。此屬性不會繼承。若後代必須留在同一個 3D 渲染上下文中，沿途每個中間盒都要保留深度。"
+    ],
+    "cn": [
+      "跟踪场景中的三层结构",
+      "最外层区域设置 400px 的观察距离。里面的面板绕垂直轴旋转 50 度。第三层的标签沿面板的正 z 轴移动 40px，面板转向后，这条轴也会偏向右侧。",
+      "将 `transform-style` 设在倾斜的面板上，控制面板如何把子元素带入周围的场景。只设置标签无法改变面板渲染子元素的方式。",
+      "如果在面板和标签之间多包一层，也要检查这一层。该属性不会继承。若后代必须留在同一个 3D 渲染上下文中，沿途每个中间盒都要保留深度。"
+    ],
+    "ja": [
+      "シーンの三つの階層をたどる",
+      "一番外側のセクションで視点までの距離を 400px に設定します。内側のパネルは縦軸の周りに 50 度回転します。三つ目の要素のラベルはパネルの z 軸の正方向に 40px 移動します。パネルの回転後、この軸は少し右を向いています。",
+      "傾いたパネルに `transform-style` を指定します。パネルの子を周囲のシーンにどう配置するかが決まります。ラベルだけに指定してもパネルが子を描く方法は変わりません。",
+      "パネルとラベルの間に要素を追加したらその要素も確認します。このプロパティは継承されません。子孫が同じ 3D レンダリングコンテキストにとどまるには、中間の各ボックスで奥行きを保つ必要があります。"
+    ],
+    "ko": [
+      "장면의 세 단계 따라가기",
+      "가장 바깥 구역에서 시점까지의 거리를 400px로 지정합니다. 안쪽 패널은 세로축을 따라 50도 회전합니다. 세 번째 요소인 레이블은 패널의 양의 z축 방향으로 40px 이동합니다. 패널이 회전하면 이 축은 오른쪽을 향해 기울어집니다.",
+      "기울어진 패널에 `transform-style`을 지정합니다. 패널의 자식을 주변 장면에 어떻게 배치할지 결정합니다. 레이블에만 지정해도 패널이 자식을 그리는 방식은 바뀌지 않습니다.",
+      "패널과 레이블 사이에 요소를 추가하면 그 요소도 확인하세요. 이 속성은 상속되지 않습니다. 자손이 같은 3D 렌더링 맥락에 남으려면 중간 상자마다 깊이를 유지해야 합니다."
+    ],
+    "th": [
+      "ตามโครงสร้างสามชั้นของฉาก",
+      "ส่วนด้านนอกกำหนดระยะมอง 400px แผงข้างในหมุนรอบแกนตั้ง 50 องศา องค์ประกอบที่สามคือป้ายซึ่งเลื่อนตามแกน z บวกของแผง 40px เมื่อแผงหมุน แกนนี้จะชี้เฉียงไปทางขวา",
+      "กำหนด `transform-style` บนแผงที่เอียงเพื่อควบคุมวิธีที่แผงนำองค์ประกอบลูกเข้าไปในฉากรอบข้าง กำหนดเฉพาะบนป้ายจะไม่เปลี่ยนวิธีวาดลูกของแผง",
+      "หากเพิ่มองค์ประกอบคั่นระหว่างแผงกับป้าย ให้ตรวจชั้นนั้นด้วย พร็อพเพอร์ตีนี้ไม่สืบทอด หากต้องการให้องค์ประกอบด้านในอยู่ในบริบทการเรนเดอร์สามมิติเดียวกัน กล่องทุกชั้นที่คั่นอยู่ต้องรักษาความลึกไว้"
+    ]
+  },
+  {
+    "id": "panel-surface",
+    "keys": [
+      "flat",
+      "preserve-3d"
+    ],
+    "en": [
+      "Decide which parts can protrude",
+      "Draw the contents onto the panel’s plane before turning the panel. Use this for a printed address that must look attached to a parcel.",
+      "Keep depth differences between the contents. A raised seal can now project beyond the address as the parcel turns. Give the seal a z displacement to make the separation visible."
+    ],
+    "tw": [
+      "哪些部分需要凸出",
+      "先將內容繪製在面板的平面上，再旋轉面板。適合包裹上印刷的地址，讓文字看起來貼在表面。",
+      "保留內容之間的深度差。包裹轉動時，凸起的封章就能突出地址平面。替封章加上 z 軸位移來顯示間隔。"
+    ],
+    "cn": [
+      "哪些部分需要凸出",
+      "先把内容绘制在面板的平面上，再旋转面板。适合包裹上印刷的地址，让文字看上去贴在表面。",
+      "保留内容之间的深度差。包裹转动时，凸起的封印就能突出地址平面。给封印加上 z 轴位移以显示间隔。"
+    ],
+    "ja": [
+      "表面から浮かせる部分を選ぶ",
+      "パネルを回転する前に内容をその平面に描きます。荷物に印刷された住所のように表面に密着させたい場合に使えます。",
+      "内容同士の奥行きの差を保ちます。荷物を回すと厚みのある封印が住所よりも手前にせり出します。封印を z 軸方向に動かして差を出します。"
+    ],
+    "ko": [
+      "표면 위로 돌출할 부분 고르기",
+      "패널을 돌리기 전에 내용을 패널 평면에 그립니다. 소포에 인쇄한 주소처럼 표면에 붙어 보여야 할 때 사용합니다.",
+      "내용 사이의 깊이 차이를 유지합니다. 소포가 돌면 두꺼운 봉인이 주소보다 앞으로 튀어나올 수 있습니다. 봉인을 z축으로 이동해 간격을 만듭니다."
+    ],
+    "th": [
+      "เลือกส่วนที่ต้องนูนออกมา",
+      "วาดเนื้อหาลงบนระนาบแผงก่อนหมุน เหมาะกับที่อยู่ที่พิมพ์บนพัสดุและต้องดูแนบติดกับพื้นผิว",
+      "รักษาความต่างของความลึกระหว่างเนื้อหา เมื่อหมุนพัสดุ ตราประทับนูนจึงยื่นออกจากระนาบที่อยู่ได้ เลื่อนตราตามแกน z เพื่อให้เห็นช่องว่าง"
+    ]
+  },
+  {
+    "id": "flattening",
+    "en": [
+      "Isolate effects that flatten the scene",
+      "A panel can still compute to `preserve-3d` while the browser must render its descendants flat. For example, `filter: blur(0)` requests a filter on the combined result even though the blur radius is zero. Test with `filter: none` and watch whether the label projects outward again.",
+      "Keep filtering on a separate background or on a leaf element that has no 3D children. To try a fade, set `opacity: .6` on the tilted panel. A drops back onto the panel. Wrap the entire `section` in an `article` and move that declaration to the `article`. Now the scene fades as a whole and A still projects to the right."
+    ],
+    "tw": [
+      "找出讓場景變平的效果",
+      "即使面板的計算值是 `preserve-3d`，瀏覽器有時仍須將後代壓在同一平面。例如 `filter: blur(0)` 的模糊半徑雖然是零，仍會要求對合成結果套用濾鏡。改用 `filter: none` 測試，看標籤是否重新凸出。",
+      "可把濾鏡移到獨立背景，或沒有 3D 子元素的末端元素。試著在傾斜的面板上設定 `opacity: .6`，A 會貼回面板。用 `article` 包住整個 `section`，把這條宣告移到 `article` 上。現在整個場景一起變淡，A 仍向右突出。"
+    ],
+    "cn": [
+      "找出让场景变平的效果",
+      "即使面板的计算值为 `preserve-3d`，浏览器有时仍须将后代压在同一平面。例如 `filter: blur(0)` 的模糊半径虽然是零，仍会要求对合成结果应用滤镜。用 `filter: none` 测试，看标签是否重新凸出。",
+      "可以把滤镜移到独立背景，或者没有 3D 子元素的末端元素。试着在倾斜的面板上设置 `opacity: .6`，A 会贴回面板。用 `article` 包住整个 `section`，把这条声明移到 `article` 上。现在整个场景一起变淡，A 仍向右突出。"
+    ],
+    "ja": [
+      "奥行きを失わせる効果を切り分ける",
+      "パネルの計算値が `preserve-3d` でも、子孫を平面にまとめて描く必要が生じることがあります。例えば `filter: blur(0)` は半径がゼロでも合成した結果にフィルターをかける指定です。`filter: none` にしてラベルが再び手前に出るか試します。",
+      "フィルターは別の背景か 3D の子を持たない末端の要素に移します。傾いたパネルに `opacity: .6` を指定すると、A がパネルの面に戻ります。`section` 全体を `article` で囲み、この宣言を `article` に移してみましょう。シーン全体が薄くなっても A は右に張り出したままです。"
+    ],
+    "ko": [
+      "깊이를 없애는 효과 분리하기",
+      "패널의 계산값이 `preserve-3d`여도 브라우저가 자손을 한 평면으로 그려야 할 수 있습니다. 예를 들어 `filter: blur(0)`은 반경이 0이어도 합성한 결과에 필터를 적용하도록 합니다. `filter: none`으로 바꿔 레이블이 다시 튀어나오는지 확인하세요.",
+      "필터는 별도 배경이나 3D 자식이 없는 말단 요소에 적용합니다. 기울어진 패널에 `opacity: .6`을 지정하면 A가 패널 표면에 다시 붙습니다. `section` 전체를 `article`로 감싸고 이 선언을 `article`로 옮겨 보세요. 장면 전체가 옅어져도 A는 여전히 오른쪽으로 튀어나옵니다."
+    ],
+    "th": [
+      "แยกเอฟเฟกต์ที่ทำให้ฉากแบน",
+      "แม้ค่าที่คำนวณได้ของแผงจะเป็น `preserve-3d` เบราว์เซอร์อาจยังต้องวาดองค์ประกอบด้านในเป็นภาพแบน ตัวอย่างเช่น `filter: blur(0)` ยังสั่งให้ใช้ฟิลเตอร์กับภาพที่รวมแล้วแม้รัศมีเบลอเป็นศูนย์ ลองเปลี่ยนเป็น `filter: none` แล้วดูว่าป้ายยื่นออกมาอีกหรือไม่",
+      "ย้ายฟิลเตอร์ไปที่พื้นหลังแยกหรือองค์ประกอบปลายทางที่ไม่มีลูกสามมิติ ลองกำหนด `opacity: .6` บนแผงเอียง A จะกลับไปแนบกับแผง จากนั้นใช้ `article` ครอบ `section` ทั้งหมดแล้วย้ายการประกาศนี้ไปที่ `article` ฉากทั้งฉากจะจางลงแต่ A ยังยื่นออกไปทางขวา"
+    ],
+    "source": "https://drafts.csswg.org/css-transforms-2/#grouping-property-values"
+  }
+]

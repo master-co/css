@@ -18,7 +18,13 @@ import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
 ## 动手试一试 \{#try\}
 
-<Lab client:visible lesson="sticky" title="滚动相同的距离" caption="滚动到看不见 B 时，将 top 切换为零，再往回滚动。比较 B 停留的位置。" />
+<Lab client:visible lesson="sticky" title="滚动相同的距离" caption="先选 96px，保持滚动位置，切换两种 top 设置。B 的读数是它的上边缘相对面板顶部的位置。" />
+
+## 观察 B 越过顶部的那一刻 \{#read-offset\}
+
+在默认字号下，A 占据前 48px。先选 `0px`，两种模式下 B 的起点都在面板顶部下方 48px。选 `48px`，B 刚好抵达上边缘。停在这里，两种模式看起来仍然一样。如果只滚动一小段，很容易误以为粘性定位没有生效。
+
+选 `96px`，再切换两种 top 设置。选 `auto` 时，B 的上边缘已移到 −48px，超出可见范围。选 `0` 时，上边缘留在 0px。示例下方第一个数字是面板的滚动量，第二个是实际测得的 B 位置。也可以在面板内手动滚动，试试中间的数值。
 
 ## 原生 CSS \{#css\}
 
@@ -30,10 +36,136 @@ import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
 <Example lesson="sticky" />
 
-横向滚动时要设置水平方向的偏移量。如果存在固定导航栏，记得预留空间，以免标题被挡住。
+横向滚动时要设置水平方向的偏移量，例如用来[固定表格的第一列](/learn-css/pinned-table-column)。如果存在固定导航栏，记得预留空间，以免标题被挡住。
+
+## 分清滚动视口和包含块 \{#two-boundaries\}
+
+章节标题可以随面板滚动调整位置，最后又和章节一起离开。这里有两个边界。滚动视口是能看到面板内容的范围，它的上边缘是 `top: 0` 的定位基准。标题的包含块则限制了标题能移动的范围。在这个示例里，范围由较短的章节决定。
+
+把灰底标题留在章节内，较长的页脚放在章节外。从引言慢慢滚到页脚，可以看到三个阶段。标题先靠近面板上边缘，接着停在那里让章节内容通过，最后随章节末尾一起离开。
+
+```html
+<div class="panel">
+  <section class="entry">
+    <div class="intro">A</div>
+    <header class="head">B</header>
+    <div>C</div>
+  </section>
+  <footer>D</footer>
+</div>
+```
+
+```css
+.panel { height: 144px; overflow: auto; }
+.entry { height: 220px; }
+.intro { height: 48px; }
+.head {
+  position: sticky;
+  top: 0;
+  height: 40px;
+  background: #eee;
+  color: #222;
+}
+.panel > footer { height: 384px; }
+```
+
+## 算出标题何时离开 \{#end-stop\}
+
+章节示例的标题高 40px，起点距离 220px 高的章节顶部 48px。滚动 48px 后，标题到达上边缘。章节底部碰到标题底部时，就是标题能停留的最后一刻。用 220 减去 40，得到滚动量 180px。因此有 132px 的滚动距离，标题都能留在顶部。
+
+再滚动 16px，到达 196px。这时章节下边缘距离面板顶部只剩 24px，所以标题上边缘必须高出面板顶部 16px。这里假设没有外边距和边框。实际排查时，请同时观察标题的盒子和包含块的结束边缘。
+
+## 找到截住标题的祖先元素 \{#intercepted\}
+
+给前面的短章节加上 `overflow: hidden`，再把面板滚动 96px。标题现在会高出面板上边缘 48px。[章节成了最近的滚动容器](/learn-css/clip-sticky-scroll)，但里面的内容高度不足以滚动。比较章节的 `scrollHeight` 和 `clientHeight`，在这个示例里两者都是 220px。面板的滚动量改变了，章节本身却一直为零。
+
+如果章节只需要裁剪装饰图片，可以把裁剪移到图片外层，让标题与这层并列。若打算把整个章节的 hidden 换成 `clip`，先确认布局是否依赖 hidden 建立的格式化上下文。如果需要独立的块级格式化上下文，可以用 `display: flow-root` 建立。
+
+[技术资料 · www.w3.org](https://www.w3.org/TR/css-overflow-3/#overflow-control)
+
+## 只改横向溢出，为什么影响垂直滚动？ \{#both-axes\}
+
+有些页面在外层设置 `overflow-x: hidden` 来隐藏过宽的插图，垂直方向可能根本没写。这组设置下，另一轴初始的 `visible` 会计算为 `auto`。查看外层两个轴的计算值，再确认究竟是哪个盒子的滚动位置在变化。原来只想处理横向问题的外层，现在可能接管了垂直粘性定位。
+
+如果只是装饰图伸出，试试 `overflow-x: clip`，另一轴保持 visible。测试标题是否重新跟随面板移动。若 clip 搭配 `overflow-y: auto`，仍然会有一个滚动祖先。即使检查器的横向值显示 clip，垂直设置也有影响。不要为了通过测试而裁掉可交互的区域。
+
+## 确认粘性侧栏实际有多高 \{#stretched-sidebar\}
+
+假设网格的一行里有一份简短目录和一篇长文。普通网格项目在高度自动时，往往会拉伸到和整行一样高。如果导航盒子已经填满 220px 的行高，它就没有空间在这一行内移动。里面的链接也许只占 40px，打开网格辅助线才会发现问题。
+
+选中导航元素，切换 `align-self: start`。高亮的矩形应该缩到只剩链接需要的高度。另一种做法是让网格项目继续占满整行的高度，改在里面较短的子元素上设置粘性定位。侧栏背景需要一直延伸到底部时，这种安排很合适。
+
+```html
+<div class="viewport">
+  <section class="reader">
+    <nav><a href="#entry">A</a></nav>
+    <article id="entry">B</article>
+  </section>
+</div>
+```
+
+```css
+.viewport { height: 144px; overflow: auto; }
+
+.reader {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  height: 220px;
+}
+
+.reader > nav {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  line-height: 40px;
+}
+```
+
+## 让两个粘性标题都能看清 \{#layered-headings\}
+
+两个标题都用 `top: 0`，可能会停在同一个位置。它们各自判断何时抵达阈值，后面的标题不会自动排到第一个下面。提高 `z-index` 能决定哪个标题绘制在前面，重叠本身依然存在。先决定第二个标题应该取代第一个，还是两者都要看得见。
+
+如果顶部常驻一条 40px 的工具栏，下面还有一个 32px 高的章节标题，可以明确预留这段距离。两层都要有背景，并放大页面检查文字。如果工具栏会换行，且两者需要一起停留和离开，就把它们放进同一个粘性容器。第二部分就会自然跟着第一部分的实际高度排列。
+
+```html
+<div class="pane">
+  <header>View</header>
+  <div class="topic">Index</div>
+  <article>A</article>
+</div>
+```
+
+```css
+.pane { height: 144px; overflow: auto; }
+.pane > header, .topic {
+  position: sticky;
+  background: white;
+  color: #222;
+}
+.pane > header { top: 0; height: 40px; }
+.topic { top: 40px; height: 32px; }
+.pane > article { height: 320px; }
+```
+
+## 给链接目标留出停靠空间 \{#target-visibility\}
+
+点击一个指向面板中段标题的链接。如果浏览器把目标滚动到顶部，粘性工具栏可能会挡住它。只有一条 40px 高的工具栏时，试着在面板上设置 `scroll-padding-block-start: 48px`。目标对齐起始边时会留出工具栏的高度，外加 8px 的空隙。剩余的可滚动距离也要足够，才能到达这个位置。
+
+再用 Tab 和 Shift+Tab 来回移动焦点。往上返回时，获得焦点的控件可能会藏到标题下方。也要测试较矮的窗口、放大的文字和较长的译文。如果网站有两条常驻工具栏，计算停靠空间时要把两者都算进去。
+
+[技术资料 · www.w3.org](https://www.w3.org/TR/css-scroll-snap-1/#scroll-padding)
+
+## 该让哪个元素吸附？ \{#missing-travel\}
+
+做一个只包住 40px 高标题的容器。把标题设为粘性定位，正文全部排在容器之后。标题在这个容器里没有移动空间。即使在外面添加更多段落，整个文档的滚动距离增加了，标题还是会跟着这个很短的容器一起离开。
+
+试着把 `position: sticky` 和偏移设置一起移到外层容器。确认它的包含块涵盖了标题应该跟随的内容。如果标题要在某一章结束时离开，就把这一章的正文和标题放在同一个章节里。实际滚动到下一章，也试试在两个长章节中间夹一个很短的章节。
 
 ## 延伸阅读 \{#related\}
 
+- [CSS overflow-y 属性](/learn-css/overflow-y)
+- [避免页头遮住锚点目标](/learn-css/anchor-under-header)
+- [找出层叠顺序冲突](/learn-css/z-index)
 - [CSS position 的五个值该怎么选？](/learn-css/position)
 - [学习 CSS](/learn-css)
 - [声明](/reference/rules/declarations)

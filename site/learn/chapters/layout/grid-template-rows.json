@@ -1,0 +1,205 @@
+[
+  {
+    "id": "share-or-reserve",
+    "en": [
+      "Share the height or reserve a row first",
+      "Look at the grid’s content height before choosing the row list. The preview fixes that height at `120px` and reserves `8px` for the gutter. With `1fr 1fr` and short labels, both rows can share the remaining `112px` equally. Each receives `56px`.",
+      "Change the first row to `40px`. It now uses a fixed part of the budget and the flexible second row gets `72px`. A gives up exactly the height B gains. Check both rows with the grid overlay and compare the first label’s height with its line height. The background can shrink while the line of text stays the same size."
+    ],
+    "tw": [
+      "平分高度，還是先保留一列？",
+      "選擇列尺寸前，先查看網格的內容高度。預覽將高度固定為 `120px`，並預留 `8px` 的間距。採用 `1fr 1fr` 且標籤較短時，兩列能平分剩餘的 `112px`，各取得 `56px`。",
+      "把第一列改成 `40px`。現在它固定使用一部分高度，第二個彈性列取得 `72px`。A 減少的高度剛好是 B 增加的高度。開啟網格輔助線查看這兩列，並比較第一個標籤的高度與文字行高。背景可以縮小，文字行仍維持原來的大小。"
+    ],
+    "cn": [
+      "平分高度，还是先保留一行？",
+      "选择行尺寸前，先查看网格的内容高度。预览将高度固定为 `120px`，并预留 `8px` 间距。采用 `1fr 1fr` 且标签较短时，两行能平分剩余的 `112px`，各获得 `56px`。",
+      "把第一行改成 `40px`。现在它固定使用一部分高度，第二个弹性行获得 `72px`。A 减少的高度正好是 B 增加的高度。开启网格辅助线查看这两行，并比较第一个标签的高度与文字行高。背景可以缩小，文字行仍保持原来的大小。"
+    ],
+    "ja": [
+      "高さを分けるか 1 行分を先に確保するか",
+      "行のサイズを選ぶ前にグリッドの内容の高さを見ます。プレビューでは高さを `120px` に固定し、溝に `8px` を確保します。ラベルが短ければ `1fr 1fr` で残りの `112px` を均等に分け、各行に `56px` ずつ使えます。",
+      "1 行目を `40px` に変えます。先に高さが固定されるので、伸縮する 2 行目は `72px` になります。A が減った分だけ B が高くなります。グリッドのオーバーレイで両方の行を調べ、最初のラベルの高さと文字の行の高さを比べましょう。背景が縮んでもテキストの行は同じ大きさを保てます。"
+    ],
+    "ko": [
+      "높이를 나눌지 한 행을 먼저 확보할지 정하기",
+      "행 크기를 고르기 전에 그리드의 콘텐츠 높이를 봅니다. 미리 보기에서는 높이가 `120px`로 고정되고 간격에 `8px`을 씁니다. 레이블이 짧으면 `1fr 1fr`로 두 행이 남은 `112px`을 똑같이 나눌 수 있어 각각 `56px`을 받습니다.",
+      "첫 행을 `40px`로 바꾸세요. 높이의 일부가 먼저 고정되고 유연한 둘째 행은 `72px`을 받습니다. A가 줄어든 만큼 B가 커집니다. 그리드 오버레이로 두 행을 보고 첫 레이블 높이와 텍스트 줄 높이를 비교하세요. 배경은 줄어들어도 글줄은 원래 크기를 유지할 수 있습니다."
+    ],
+    "th": [
+      "แบ่งความสูงหรือกันที่ไว้ให้แถวหนึ่งก่อน",
+      "ดูความสูงเนื้อหาของกริดก่อนเลือกขนาดแถว ตัวอย่างกำหนดความสูงคงที่ `120px` และกันไว้ `8px` สำหรับช่องคั่น เมื่อใช้ `1fr 1fr` กับป้ายสั้น ทั้งสองแถวแบ่ง `112px` ที่เหลือเท่ากันได้ จึงได้แถวละ `56px`",
+      "เปลี่ยนแถวแรกเป็น `40px` ตอนนี้แถวแรกใช้ความสูงส่วนหนึ่งคงที่ แถวที่สองซึ่งยืดหยุ่นได้จึงเหลือ `72px` ความสูงที่ A ลดลงเท่ากับที่ B ได้เพิ่ม เปิดเส้นแสดงกริดตรวจทั้งสองแถวแล้วเทียบความสูงของป้ายแรกกับความสูงบรรทัดข้อความ พื้นหลังอาจหดลงแต่บรรทัดข้อความยังสูงเท่าเดิม"
+    ]
+  },
+  {
+    "id": "row-lists",
+    "keys": [
+      "none",
+      "auto auto",
+      "40px 1fr",
+      "auto 1fr",
+      "1fr 1fr",
+      "auto minmax(0, 1fr) auto"
+    ],
+    "en": [
+      "Choose a row list",
+      "Let placement create rows as needed when there is no area map. Give extra rows a common sizing rule with `grid-auto-rows`.",
+      "Declare two rows sized from content. If the grid is taller than necessary, the rows may stretch under normal content alignment.",
+      "Use a known header height only if you can keep its content within that limit, including translated text and larger fonts.",
+      "Let the header grow with its contents. The remaining space in a bounded grid can go to the body.",
+      "Use equal flexible rows when comparable panels should share available height. Check the automatic minimum of each row with real content.",
+      "Allow the middle row to shrink to zero between two content-sized rows. Pair it with an overflow policy for the middle item."
+    ],
+    "tw": [
+      "選擇列尺寸組合",
+      "沒有區域圖時，讓配置過程按需建立列。使用 `grid-auto-rows` 統一設定額外列的尺寸規則。",
+      "明確指定兩列，尺寸配合內容。若網格高度超過所需空間，預設的內容對齊方式可能將兩列拉高。",
+      "確認翻譯後的內容和放大的文字也能放得下，再採用固定標頭高度。",
+      "讓標頭配合內容長高。在高度受限的網格裡，剩下的空間可以留給主內容。",
+      "若兩個面板需要平分可用高度，就用相同的彈性列。請用實際內容檢查各列的自動最小尺寸。",
+      "在兩個配合內容的列之間，允許中間那一列縮到零。請一併決定中間項目的溢位處理方式。"
+    ],
+    "cn": [
+      "选择行尺寸组合",
+      "没有区域图时，让放置过程按需创建行。使用 `grid-auto-rows` 统一设置额外行的尺寸规则。",
+      "显式指定两行，尺寸根据内容而定。如果网格高度超过所需空间，默认的内容对齐方式可能将两行拉高。",
+      "确认翻译后的内容和放大的文字也能放得下，再采用固定标题栏高度。",
+      "让标题栏随内容增高。在高度受限的网格中，剩下的空间可以留给主内容。",
+      "如果两个面板需要平分可用高度，就用相同的弹性行。请用实际内容检查各行的自动最小尺寸。",
+      "在两个按内容定高的行之间，允许中间一行缩到零。请同时决定中间项的溢出处理方式。"
+    ],
+    "ja": [
+      "行のサイズの組み合わせを選ぶ",
+      "領域図がなければ必要な行を配置時に作ります。追加行に共通のサイズ規則は `grid-auto-rows` に指定します。",
+      "内容に合わせる 2 行を明示します。グリッドの高さに余裕がある場合、既定の配置で行が伸びることがあります。",
+      "翻訳後や文字の拡大時にも内容が収まると確認できる場合に、ヘッダーの高さを固定します。",
+      "ヘッダーの高さを内容に合わせます。高さに制約のあるグリッドの残りを本文に使えます。",
+      "同じようなパネルで高さを分ける場合は均等に伸縮する行にします。各行の自動の最小サイズを実際の内容で確認します。",
+      "内容に合わせる上下の行の間で、中段をゼロまで縮められるようにします。中段のはみ出し方も指定しましょう。"
+    ],
+    "ko": [
+      "행 크기 조합 선택하기",
+      "영역 지도가 없다면 배치 과정에서 필요한 행을 만듭니다. 추가 행의 공통 크기 규칙은 `grid-auto-rows`로 지정합니다.",
+      "내용에 맞춘 두 행을 지정합니다. 그리드가 필요보다 높으면 기본 콘텐츠 정렬로 행이 늘어날 수 있습니다.",
+      "번역된 텍스트와 큰 글자까지 제한 안에 들어가는지 확인한 뒤 헤더 높이를 고정하세요.",
+      "헤더가 내용에 맞춰 높아지게 합니다. 높이가 제한된 그리드에서 남은 공간을 본문에 쓸 수 있습니다.",
+      "비슷한 패널이 사용 가능한 높이를 나눠야 할 때 균등한 유연 행을 사용합니다. 실제 내용으로 각 행의 자동 최소 크기를 확인하세요.",
+      "콘텐츠에 맞춘 두 행 사이에서 가운데 행이 0까지 줄어들 수 있게 합니다. 가운데 항목의 넘침 처리 방법도 정하세요."
+    ],
+    "th": [
+      "เลือกชุดขนาดแถว",
+      "เมื่อไม่มีผังพื้นที่ ให้การวางสร้างแถวตามต้องการ กำหนดกฎขนาดร่วมสำหรับแถวที่เพิ่มด้วย `grid-auto-rows`",
+      "ระบุสองแถวที่สูงตามเนื้อหา หากกริดสูงเกินจำเป็น แถวอาจยืดตามการจัดเนื้อหาเริ่มต้น",
+      "ใช้ความสูงส่วนหัวคงที่เมื่อแน่ใจว่าเนื้อหาพอดีแม้แปลหรือเพิ่มขนาดตัวอักษร",
+      "ให้ส่วนหัวสูงตามเนื้อหา ส่วนเนื้อหาหลักใช้พื้นที่ที่เหลือเมื่อกริดมีความสูงจำกัด",
+      "ใช้แถวยืดหยุ่นเท่ากันเมื่อแผงลักษณะใกล้กันควรแบ่งความสูงที่มี ทดสอบขนาดขั้นต่ำอัตโนมัติของแต่ละแถวกับเนื้อหาจริง",
+      "ให้แถวกลางหดได้ถึงศูนย์ระหว่างสองแถวที่สูงตามเนื้อหา และกำหนดวิธีรับมือเนื้อหาล้นของรายการกลางด้วย"
+    ]
+  },
+  {
+    "id": "indefinite-height",
+    "en": [
+      "Why can one line become as tall as three?",
+      "Remove the container height and compare two short paragraphs. With a `24px` line height, the first paragraph needs one line and the second needs three. When both tracks use `auto` and there is no extra height, they take `24px` and `72px` respectively. With the gutter the grid is `104px` tall.",
+      "Now use `1fr 1fr`. There is no predetermined height to divide. The flexible tracks obtain a shared fraction large enough for their contents. In this case both rows reach `72px` and the grid grows to `152px`. Look for this effect when a single long description adds blank space to every row of a list."
+    ],
+    "tw": [
+      "為什麼一行文字能佔到三行高？",
+      "移除容器高度，比較兩個短段落。文字行高為 `24px`，第一段需要一行，第二段需要三行。兩條軌道都使用 `auto` 且沒有多餘高度時，會分別佔 `24px` 和 `72px`。加上間距，網格總高為 `104px`。",
+      "再改用 `1fr 1fr`。這時沒有事先確定的高度可以平分。彈性軌道會依內容算出足以容納它們的共同單位。在這個例子中，兩列都高 `72px`，網格長到 `152px`。若一段較長的說明讓清單裡每一列都多了留白，請留意這個現象。"
+    ],
+    "cn": [
+      "为什么一行文字能占到三行高？",
+      "移除容器高度，比较两个短段落。文字行高为 `24px`，第一段需要一行，第二段需要三行。两条轨道都使用 `auto` 且没有多余高度时，会分别占 `24px` 和 `72px`。加上间距，网格总高为 `104px`。",
+      "再改用 `1fr 1fr`。这时没有预先确定的高度可以平分。弹性轨道会根据内容算出足以容纳它们的共同单位。在这个例子中，两行轨道都高 `72px`，网格增高到 `152px`。如果一段较长的说明让列表中的每一行都多出留白，请留意这个现象。"
+    ],
+    "ja": [
+      "1 行の文章に 3 行分の高さが付く理由",
+      "コンテナーの高さを外して短い段落 2 つを比べます。行の高さは `24px` で、最初の段落は 1 行、次は 3 行です。両トラックが `auto` で余分な高さがなければ、それぞれ `24px` と `72px` を使います。溝を加えたグリッドの高さは `104px` です。",
+      "次に `1fr 1fr` を使います。分割する高さは決まっていません。伸縮するトラックはそれぞれの内容を収められる共通の単位を求めます。この例では 2 行とも `72px`、全体は `152px` になります。説明が 1 つ長いだけで一覧の各行に空白が増えるときは、この動作を疑いましょう。"
+    ],
+    "ko": [
+      "한 줄이 세 줄만큼 높아지는 이유",
+      "컨테이너 높이를 제거하고 짧은 문단 두 개를 비교합니다. 줄 높이는 `24px`이고 첫 문단에는 한 줄, 둘째 문단에는 세 줄이 필요합니다. 두 트랙이 모두 `auto`이고 여유 높이가 없으면 각각 `24px`과 `72px`을 차지합니다. 간격을 포함해 그리드 높이는 `104px`입니다.",
+      "이제 `1fr 1fr`을 씁니다. 나눌 높이가 미리 정해져 있지 않습니다. 유연한 트랙은 각 내용을 담을 수 있는 공통 단위를 구합니다. 이 경우 두 행이 모두 `72px`이 되고 그리드는 `152px`로 커집니다. 긴 설명 하나 때문에 목록 전체 행에 여백이 생기면 이 현상을 확인하세요."
+    ],
+    "th": [
+      "ทำไมข้อความหนึ่งบรรทัดจึงสูงเท่าสามบรรทัด",
+      "เอาความสูงคอนเทนเนอร์ออกแล้วเทียบสองย่อหน้าสั้น แต่ละบรรทัดสูง `24px` ย่อหน้าแรกใช้หนึ่งบรรทัด ย่อหน้าที่สองใช้สามบรรทัด เมื่อทั้งสองแทร็กเป็น `auto` และไม่มีความสูงเหลือ ทั้งคู่จะสูง `24px` และ `72px` ตามลำดับ รวมช่องคั่นแล้วกริดสูง `104px`",
+      "เปลี่ยนเป็น `1fr 1fr` ตอนนี้ไม่มีความสูงที่กำหนดไว้ล่วงหน้าให้แบ่ง แทร็กยืดหยุ่นจะหาขนาดหน่วยร่วมที่ใหญ่พอสำหรับเนื้อหาของแต่ละแถว กรณีนี้ทั้งสองแถวสูง `72px` กริดจึงสูงขึ้นเป็น `152px` สังเกตพฤติกรรมนี้เมื่อคำอธิบายยาวเพียงรายการเดียวทำให้ทุกแถวในรายการมีพื้นที่ว่างเพิ่ม"
+    ],
+    "css": ".notes {\n  display: grid;\n  grid-template-rows: 1fr 1fr;\n  gap: 8px;\n}\n.notes > p {\n  margin: 0;\n  line-height: 24px;\n}",
+    "html": "<div class=\"notes\">\n  <p>Ready</p>\n  <p>Draft<br>In review<br>Published</p>\n</div>",
+    "source": "https://www.w3.org/TR/css-grid-2/#algo-flex-tracks"
+  },
+  {
+    "id": "scroll-middle",
+    "en": [
+      "Keep the title and count in view",
+      "To scroll just the results, give the panel a bounded height. If the header takes `40px` and the footer takes `32px`, two gutters cost another `16px`. That leaves `128px` for results inside a `216px` panel.",
+      "Try a list `300px` tall in a bare `1fr` row with visible overflow. Its automatic minimum can push the footer out of view. The zero minimum in this example lets the track shrink. The body’s `overflow: auto` provides scrolling and can itself remove the item’s automatic content minimum. Press Tab to focus the list region and Page Down to scroll. The title and the result count should stay in place. Give an otherwise unreachable scroll region a tab stop and an accessible name."
+    ],
+    "tw": [
+      "捲動時仍看得到標題和筆數",
+      "若只要讓搜尋結果捲動，請限制面板高度。假設頁首佔 `40px`，頁尾佔 `32px`，兩段間距再用掉 `16px`，高 `216px` 的面板就剩 `128px` 可放結果。",
+      "試著在單寫 `1fr` 且允許內容溢出顯示的列中放入高 `300px` 的清單。自動最小尺寸可能把頁尾推到看不見的地方。這裡把軌道最小尺寸設為零，列就能縮小。內容區的 `overflow: auto` 提供捲動，也能解除項目受內容限制的自動最小尺寸。按 Tab 聚焦清單區，再按 Page Down 捲動。標題和結果筆數應留在原位。若無法移入捲動區，請讓它能以 Tab 聚焦，並加上無障礙名稱。"
+    ],
+    "cn": [
+      "滚动时仍能看到标题和结果总数",
+      "若只想让搜索结果滚动，请限制面板高度。假设页头占 `40px`，页脚占 `32px`，两处间隙再用掉 `16px`，高 `216px` 的面板就剩 `128px` 可放结果。",
+      "试着将高 `300px` 的列表放入只写了 `1fr` 且允许内容溢出显示的行。自动最小尺寸可能把页脚推出视野。这里把轨道最小尺寸设为零，行就能缩小。内容区的 `overflow: auto` 提供滚动，也能解除项目受内容限制的自动最小尺寸。按 Tab 聚焦列表区域，再按 Page Down 滚动。标题和结果总数应保持原位。若无法进入滚动区，请允许 Tab 聚焦，并加上无障碍名称。"
+    ],
+    "ja": [
+      "スクロールしてもタイトルと件数を表示する",
+      "検索結果だけをスクロールさせるには、パネルの高さに制限を設けます。ヘッダーが `40px`、フッターが `32px` で溝 2 本に `16px` 使うと、高さ `216px` のパネルで結果に使えるのは `128px` です。",
+      "単に `1fr` とした行にはみ出しを表示したまま高さ `300px` のリストを置いてみます。自動最小サイズでフッターが見えなくなる場合があります。この例ではトラックの最小値をゼロにして行を縮められるようにします。本文の `overflow: auto` でスクロールでき、項目の自動最小サイズに対する内容の制約も解除できます。Tab キーで一覧の領域にフォーカスし、Page Down キーでスクロールします。タイトルと件数の位置は変わりません。キーボードで入れないスクロール領域には Tab キーでフォーカスできるようにしてアクセシブルな名前を付けます。"
+    ],
+    "ko": [
+      "스크롤해도 제목과 결과 수가 보이게 하기",
+      "검색 결과만 스크롤하려면 패널 높이를 제한합니다. 머리글에 `40px`, 바닥글에 `32px`, 두 간격에 `16px`을 쓰면 높이가 `216px`인 패널에서 결과 영역에 `128px`이 남습니다.",
+      "`1fr`만 지정한 행에 넘치는 내용이 보이도록 두고 높이 `300px`의 목록을 넣어 보세요. 자동 최소 크기가 바닥글을 보이지 않는 곳으로 밀 수 있습니다. 예제는 트랙 최솟값을 0으로 두어 행이 줄어들게 합니다. 본문의 `overflow: auto`는 스크롤을 제공하며 내용에 따른 항목의 자동 최소 크기 제약도 풀 수 있습니다. Tab 키로 목록 영역에 포커스를 옮기고 Page Down 키로 스크롤하세요. 제목과 결과 수는 제자리에 남아야 합니다. 접근할 수 없는 스크롤 영역에는 Tab 키로 포커스를 옮길 수 있게 하고 접근 가능한 이름을 지정하세요."
+    ],
+    "th": [
+      "ให้เห็นหัวข้อและจำนวนผลลัพธ์ขณะเลื่อน",
+      "ถ้าต้องการให้เลื่อนเฉพาะผลการค้นหา ให้จำกัดความสูงของแผง สมมติว่าส่วนหัวใช้ `40px` ส่วนท้ายใช้ `32px` ช่องคั่นสองช่องใช้รวม `16px` แผงที่สูง `216px` จึงมีพื้นที่แสดงผลลัพธ์ `128px`",
+      "ลองวางรายการสูง `300px` ในแถวที่กำหนดเพียง `1fr` และยังแสดงส่วนที่ล้น ขนาดขั้นต่ำอัตโนมัติอาจดันส่วนท้ายออกไปจนมองไม่เห็น ตัวอย่างนี้กำหนดค่าต่ำสุดของแทร็กเป็นศูนย์เพื่อให้แถวหดได้ `overflow: auto` ที่ส่วนเนื้อหาช่วยให้เลื่อนได้และยังอาจปลดข้อจำกัดขนาดขั้นต่ำอัตโนมัติที่มาจากเนื้อหาของรายการด้วย กด Tab เพื่อโฟกัสบริเวณรายการ แล้วกด Page Down เพื่อเลื่อน หัวข้อและจำนวนผลลัพธ์ควรอยู่ที่เดิม หากเข้าสู่บริเวณเลื่อนไม่ได้ ให้กำหนดให้รับโฟกัสด้วย Tab และระบุชื่อที่เทคโนโลยีสิ่งอำนวยความสะดวกอ่านได้"
+    ],
+    "css": ".panel {\n  display: grid;\n  height: 216px;\n  grid-template-rows: auto minmax(0, 1fr) auto;\n  gap: 8px;\n}\n.panel > .body {\n  overflow: auto;\n}\n.panel header { line-height: 40px; }\n.panel footer { line-height: 32px; }\n.panel ul { margin: 0; line-height: 30px; }",
+    "html": "<div class=\"panel\">\n  <header>Results</header>\n  <section class=\"body\" tabindex=\"0\" aria-label=\"Results\">\n    <ul>\n      <li>A</li><li>B</li><li>C</li><li>D</li><li>E</li>\n      <li>F</li><li>G</li><li>H</li><li>I</li><li>J</li>\n    </ul>\n  </section>\n  <footer>10 results</footer>\n</div>"
+  },
+  {
+    "id": "placement-direction",
+    "en": [
+      "Which way does the third item go?",
+      "The preview uses `(grid-template-rows:40px_1fr)` on an existing grid. It changes only the explicit rows. With one column and normal row flow, a third item needs an extra row. Inspect `grid-auto-rows` to see how tall that row can become. Increasing the first row’s size leaves less space for the flexible row.",
+      "For a directory that fills two entries down each column, try `grid-rows(2)`. It creates a grid, sets `grid-auto-flow: column` and assigns `repeat(2, minmax(0, 1fr))` to the rows. The third entry opens a second column. Check the computed placement direction as well as the track sizes if your entries run sideways."
+    ],
+    "tw": [
+      "第三個項目往哪裡排？",
+      "預覽在既有網格上加上 `(grid-template-rows:40px_1fr)`，只改變明確定義的列。若只有一欄，沿用預設的逐列排列，第三個項目就需要額外一列。請查看 `grid-auto-rows`，確認這一列能長多高。第一列越高，彈性列能用的空間就越少。",
+      "要做每欄由上往下排兩筆資料的名錄，可試試 `grid-rows(2)`。它會建立網格，設定 `grid-auto-flow: column`，並將列設為 `repeat(2, minmax(0, 1fr))`。第三筆資料會開啟第二欄。若項目開始往側邊排，除了軌道尺寸，也請檢查運算後的排列方向。"
+    ],
+    "cn": [
+      "第三个项目排到哪里？",
+      "预览在现有网格上添加 `(grid-template-rows:40px_1fr)`，仅更改显式行。若只有一列，采用默认的逐行排列，第三个项目就需要额外一行。请查看 `grid-auto-rows`，确认这行能长多高。第一行越高，弹性行可用的空间就越少。",
+      "要做每列从上到下排列两条记录的名录，可试试 `grid-rows(2)`。它会创建网格，设置 `grid-auto-flow: column`，并将行设为 `repeat(2, minmax(0, 1fr))`。第三条记录会开启第二列。若项目开始向侧面排，除了轨道尺寸，也请检查计算后的排列方向。"
+    ],
+    "ja": [
+      "3 つ目の配置先を確かめる",
+      "プレビューでは既存のグリッドに `(grid-template-rows:40px_1fr)` を付け、明示的な行だけを変更します。1 列で通常の行方向の自動配置なら、3 つ目にはもう 1 行必要です。その行の高さは `grid-auto-rows` で確認します。最初の行を高くするほど伸縮する行の取り分は減ります。",
+      "名簿で 1 列あたり上から 2 件ずつ並べるには `grid-rows(2)` を試します。グリッドを作成し、`grid-auto-flow: column` を設定して、行に `repeat(2, minmax(0, 1fr))` を指定します。3 件目は 2 列目を作ります。横に増えていく場合はトラックサイズと合わせて配置方向の計算値を確認します。"
+    ],
+    "ko": [
+      "세 번째 항목의 위치 확인하기",
+      "미리 보기는 기존 그리드에 `(grid-template-rows:40px_1fr)`을 붙여 명시적 행만 바꿉니다. 열이 하나이고 기본 행 방향 배치라면 세 번째 항목에 행이 하나 더 필요합니다. 이 행의 높이는 `grid-auto-rows`에서 확인하세요. 첫 행이 높아질수록 유연한 행에 돌아갈 공간이 줄어듭니다.",
+      "열마다 위에서 아래로 두 건씩 나열하는 명단이라면 `grid-rows(2)`를 사용해 보세요. 그리드를 만들고 `grid-auto-flow: column`을 설정하며 행에 `repeat(2, minmax(0, 1fr))`을 지정합니다. 세 번째 항목은 두 번째 열을 만듭니다. 항목이 옆으로 늘어나면 트랙 크기와 함께 배치 방향의 계산값도 확인하세요."
+    ],
+    "th": [
+      "รายการที่สามจะไปอยู่ที่ใด",
+      "ตัวอย่างใช้ `(grid-template-rows:40px_1fr)` กับกริดที่มีอยู่เพื่อเปลี่ยนเฉพาะแถวที่กำหนดไว้ชัดเจน หากมีคอลัมน์เดียวและวางตามแถวตามค่าเริ่มต้น รายการที่สามต้องเพิ่มอีกหนึ่งแถว ดู `grid-auto-rows` เพื่อหาความสูงของแถวนี้ ยิ่งแถวแรกสูงขึ้น พื้นที่ที่เหลือให้แถวยืดหยุ่นก็ยิ่งน้อยลง",
+      "หากต้องการจัดรายชื่อจากบนลงล่างคอลัมน์ละสองรายการ ลองใช้ `grid-rows(2)` ซึ่งจะสร้างกริด กำหนด `grid-auto-flow: column` และใช้ `repeat(2, minmax(0, 1fr))` กับแถว รายการที่สามจะเปิดคอลัมน์ที่สอง ถ้ารายการเพิ่มออกทางด้านข้าง ให้ตรวจค่าที่คำนวณแล้วของทิศทางการวางควบคู่กับขนาดแทร็ก"
+    ],
+    "classes": "grid-rows(2)"
+  }
+]

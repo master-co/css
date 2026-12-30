@@ -1,0 +1,104 @@
+[
+  {
+    "id": "marker-space",
+    "en": [
+      "Compare the second line",
+      "Look at where the first word begins in items nine and ten. With `inside`, the number and punctuation occupy space on the first line. The second line starts back at the content edge. The longer number pushes the first word farther over, so one fixed negative text indent would only fit one marker width.",
+      "Apply `(list-style-position:outside)` to the ordered list. The `li` elements inherit this setting. In this example `box-sizing: content-box` leaves `11ch` for text plus a `4ch` gutter. Each number occupies a marker box on the starting side, leaving the text on every line aligned to the same edge."
+    ],
+    "tw": [
+      "比較第二行的起點",
+      "觀察第九、第十項第一個字從哪裡開始。使用 `inside` 時，數字和標點會占用第一行的空間。第二行從內容邊緣重新開始。數字越長，第一個字就越往後移，單一固定的負縮排只能配合一種標記寬度。",
+      "把 `(list-style-position:outside)` 用在有序清單。`li` 元素會繼承這個設定。範例用 `box-sizing: content-box` 留下 `11ch` 的文字空間，另有 `4ch` 的內距。數字放在起始端的標記盒裡，文字每一行都對齊同一條邊。"
+    ],
+    "cn": [
+      "比较第二行的起点",
+      "观察第九、第十项第一个字从哪里开始。使用 `inside` 时，数字和标点会占用第一行的空间。第二行从内容边缘重新开始。数字越长，第一个字就越往后移，单一固定的负缩进只能配合一种标记宽度。",
+      "把 `(list-style-position:outside)` 用在有序列表。`li` 元素会继承这个设置。示例用 `box-sizing: content-box` 留出 `11ch` 的文字空间，另有 `4ch` 的内边距。数字放在起始侧的标记盒里，文字每一行都对齐同一条边。"
+    ],
+    "ja": [
+      "2 行目の開始位置を比べる",
+      "9 番目と 10 番目の最初の語に注目します。`inside` では番号と句読点が 1 行目の幅を使います。2 行目は内容の端から始まります。桁が増えると最初の語がさらに移動するため、固定した負の字下げでは 1 種類のマーカー幅にしか合いません。",
+      "順序付きリストに `(list-style-position:outside)` を付けます。`li` 要素はこの指定を継承します。例では `box-sizing: content-box` により、本文用の `11ch` とは別に `4ch` のパディングを確保します。番号は開始側のマーカーボックスに入り、各行のテキストが同じ端にそろいます。"
+    ],
+    "ko": [
+      "두 번째 줄의 시작 위치 비교하기",
+      "아홉 번째와 열 번째 항목의 첫 단어가 시작하는 곳을 살핍니다. `inside`에서는 숫자와 문장 부호가 첫 줄의 공간을 차지합니다. 둘째 줄은 내용 가장자리에서 다시 시작합니다. 자릿수가 늘면 첫 단어가 더 밀리므로 고정된 음수 들여쓰기는 한 가지 마커 너비에만 맞습니다.",
+      "순서 있는 목록에 `(list-style-position:outside)`를 붙입니다. `li` 요소가 이 설정을 상속합니다. 예제에서는 `box-sizing: content-box`로 본문 너비 `11ch` 외에 패딩 `4ch`를 확보합니다. 숫자는 시작 쪽의 마커 상자에 놓이고 모든 줄의 텍스트가 같은 가장자리에 맞습니다."
+    ],
+    "th": [
+      "เทียบจุดเริ่มต้นของบรรทัดที่สอง",
+      "ดูตำแหน่งเริ่มต้นของคำแรกในข้อเก้าและสิบ เมื่อใช้ `inside` ตัวเลขกับเครื่องหมายวรรคตอนจะกินพื้นที่บรรทัดแรก บรรทัดที่สองกลับมาเริ่มที่ขอบเนื้อหา ตัวเลขที่ยาวขึ้นดันคำแรกไปไกลขึ้น การย่อหน้าด้วยค่าลบคงที่จึงพอดีกับความกว้างของเครื่องหมายเพียงขนาดเดียว",
+      "ใส่ `(list-style-position:outside)` ที่รายการแบบมีลำดับ องค์ประกอบ `li` จะสืบทอดค่านี้ ตัวอย่างใช้ `box-sizing: content-box` เพื่อให้ข้อความกว้าง `11ch` และมีแพดดิงเพิ่มอีก `4ch` ตัวเลขอยู่ในกล่องเครื่องหมายด้านต้น ข้อความทุกบรรทัดจึงเริ่มตรงขอบเดียวกัน"
+    ]
+  },
+  {
+    "id": "marker-gutter",
+    "en": [
+      "Reserve enough room for item one hundred",
+      "In a long procedure, use `start` to preview a change in digit count without writing a hundred steps. Leave the numbering to the list. Give the list a gutter with `padding-inline-start` and use `::marker` only to emphasize the number.",
+      "Try `5ch` for these three digits, the punctuation and the surrounding space. The exact marker position depends on the browser. Verify the widest number in the actual font, including a bold marker, before choosing a smaller gutter."
+    ],
+    "tw": [
+      "替第一百項預留空間",
+      "長流程可以用 `start` 預覽位數變化，無須寫出一百個步驟。讓清單自行編號。用 `padding-inline-start` 替清單留出標記空間，`::marker` 只用來強調數字。",
+      "先試著用 `5ch` 容納三位數、標點和周圍空白。標記的確切位置取決於瀏覽器。縮小預留空間前，先用實際字型檢查最寬的編號，包含粗體的情況。"
+    ],
+    "cn": [
+      "为第一百项预留空间",
+      "长流程可以用 `start` 预览位数变化，无需写出一百个步骤。让列表自行编号。用 `padding-inline-start` 给列表留出标记空间，`::marker` 只用来强调数字。",
+      "先试着用 `5ch` 容纳三位数、标点和周围空白。标记的确切位置取决于浏览器。缩小预留空间前，先用实际字体检查最宽的编号，包括粗体的情况。"
+    ],
+    "ja": [
+      "100 番目のための余白を取る",
+      "長い手順では `start` を使うと、100 項目書かずに桁が増える所を試せます。採番はリストに任せます。`padding-inline-start` でリストに余白を取り、`::marker` は番号の強調だけに使います。",
+      "3 桁の数字と句読点、周囲の空白に `5ch` を試します。マーカーの正確な位置はブラウザーに依存します。余白を狭める前に、太字の場合も含めて実際のフォントで最も幅の広い番号を確認します。"
+    ],
+    "ko": [
+      "백 번째 항목을 위한 공간 확보하기",
+      "긴 절차에서 `start`를 쓰면 백 단계를 쓰지 않고도 자릿수가 늘어나는 지점을 볼 수 있습니다. 번호는 목록이 매기게 둡니다. `padding-inline-start`로 목록의 여백을 확보하고 `::marker`는 숫자 강조에만 씁니다.",
+      "세 자리 숫자와 문장 부호, 주위 공백에 `5ch`를 시험합니다. 마커의 정확한 위치는 브라우저에 따라 달라집니다. 여백을 줄이기 전에 굵은 마커를 포함해 실제 글꼴에서 가장 넓은 번호를 확인합니다."
+    ],
+    "th": [
+      "เผื่อพื้นที่ให้ข้อที่หนึ่งร้อย",
+      "ในขั้นตอนยาว ๆ ใช้ `start` เพื่อดูจุดที่จำนวนหลักเปลี่ยนโดยไม่ต้องเขียนให้ครบหนึ่งร้อยข้อ ให้รายการจัดเลขลำดับเอง เว้นพื้นที่ในรายการด้วย `padding-inline-start` และใช้ `::marker` เน้นตัวเลขเท่านั้น",
+      "ลองใช้ `5ch` สำหรับเลขสามหลัก เครื่องหมายวรรคตอน และช่องว่างรอบ ๆ ตำแหน่งเครื่องหมายที่แน่นอนขึ้นกับเบราว์เซอร์ ก่อนลดช่องว่าง ให้ตรวจหมายเลขที่กว้างที่สุดด้วยฟอนต์จริงรวมถึงตัวหนา"
+    ],
+    "css": ".manual {\n  list-style-position: outside;\n  padding-inline-start: 5ch;\n  line-height: 1.6;\n  max-inline-size: 24ch;\n}\n.manual li::marker {\n  font-weight: bold;\n}",
+    "html": "<ol class=\"manual\" start=\"99\" lang=\"en\">\n  <li>Attach the label to the outside of the case.</li>\n  <li>Enter the tracking number in the form.</li>\n</ol>",
+    "source": "https://html.spec.whatwg.org/multipage/grouping-content.html#attr-ol-start"
+  },
+  {
+    "id": "lost-marker",
+    "en": [
+      "Restore a missing marker",
+      "If the number disappears after adding an icon, inspect the computed `display` of the list item. A switch to `flex` replaces its list-item display. Keep the list item and put the icon and label in a flex wrapper inside it.",
+      "When the number exists but only its last digit shows, temporarily remove clipping on the list and its ancestors. Check both writing directions. An inline-start gutter follows the marker to the right in an ordinary right-to-left list."
+    ],
+    "tw": [
+      "找回消失的標記",
+      "加上圖示後若數字消失，檢查清單項目的 `display` 計算值。改成 `flex` 會取代原本的清單項目顯示方式。保留清單項目，在內部用彈性容器包住圖示和標籤。",
+      "若編號還在卻只看得見最後一位，暫時移除清單和祖先元素的裁切。兩種書寫方向都要檢查。一般從右到左的清單中，行內起側的預留空間會跟著標記移到右邊。"
+    ],
+    "cn": [
+      "找回消失的标记",
+      "加上图标后若数字消失，检查列表项的 `display` 计算值。改成 `flex` 会取代原本的列表项显示方式。保留列表项，在内部用弹性容器包住图标和标签。",
+      "若编号还在却只能看见最后一位，暂时移除列表和祖先元素的裁剪。两种书写方向都要检查。一般从右到左的列表中，行内起始侧的预留空间会随着标记移到右边。"
+    ],
+    "ja": [
+      "消えたマーカーを戻す",
+      "アイコンを加えて番号が消えたら、リスト項目の `display` の計算値を調べます。`flex` に変えるとリスト項目の表示形式が置き換わります。リスト項目はそのままにして、内側でアイコンとラベルをフレックスコンテナーにまとめます。",
+      "番号の最後の桁だけが見えるなら、リストと祖先のクリッピングを一時的に外します。両方の書字方向で確認します。通常の右から左へのリストならインライン開始側の余白もマーカーとともに右に移ります。"
+    ],
+    "ko": [
+      "사라진 마커 되찾기",
+      "아이콘을 추가한 뒤 번호가 사라지면 목록 항목의 `display` 계산값을 확인합니다. `flex`로 바꾸면 목록 항목 표시 방식이 대체됩니다. 목록 항목은 그대로 두고 안쪽에서 아이콘과 레이블을 플렉스 컨테이너로 감쌉니다.",
+      "번호가 있지만 마지막 자리만 보인다면 목록과 조상의 클리핑을 잠시 제거합니다. 양쪽 쓰기 방향을 확인합니다. 일반적인 오른쪽에서 왼쪽으로 쓰는 목록에서는 인라인 시작 여백이 마커와 함께 오른쪽으로 옮겨 갑니다."
+    ],
+    "th": [
+      "นำเครื่องหมายที่หายไปกลับมา",
+      "หากเลขหายเมื่อเพิ่มไอคอน ให้ตรวจค่าที่คำนวณของ `display` ในแต่ละข้อ การเปลี่ยนเป็น `flex` จะแทนที่การแสดงผลแบบรายการ คงรูปแบบของข้อไว้แล้วใช้เฟล็กซ์คอนเทนเนอร์ครอบไอคอนกับป้ายไว้ข้างใน",
+      "เมื่อเลขยังอยู่แต่เห็นเพียงหลักสุดท้าย ให้ลองเอาการตัดส่วนเกินออกจากรายการและบรรพบุรุษชั่วคราว ตรวจทั้งสองทิศทางการเขียน ในรายการที่อ่านจากขวาไปซ้ายตามปกติ ช่องว่างด้านเริ่มต้นแนวอินไลน์จะย้ายตามเครื่องหมายไปทางขวา"
+    ]
+  }
+]

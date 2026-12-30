@@ -1,0 +1,122 @@
+[
+  {
+    "id": "top-guide",
+    "keys": [
+      "0",
+      "12px",
+      "50%",
+      "auto"
+    ],
+    "en": [
+      "Compare the label and the guide",
+      "A touches the frame’s upper edge. Its `32px` height puts its center `16px` below that edge.",
+      "A keeps this distance even when the panel grows taller. A positive top margin on the label adds to the distance from the frame’s upper edge.",
+      "The guide sits at `60px`. With the top of A on the guide, its center is at `76px`. Moving A up `16px` places that center on the guide.",
+      "Release the upper edge. When the bottom is automatic too, the browser uses the static position on this axis. An earlier paragraph in normal flow could change where the label starts."
+    ],
+    "tw": [
+      "比較標籤與輔助線",
+      "A 貼齊外框上緣。它高 `32px`，所以中心距上緣 `16px`。",
+      "面板變高後，A 仍保留這個距離。若標籤另有上外距，從外框上緣量到標籤的距離還會再增加。",
+      "輔助線位於 `60px` 處。A 的上緣落在線上時，中心在 `76px` 處。把 A 上移 `16px`，中心就會落在線上。",
+      "解除上緣限制。若下緣也是自動，瀏覽器會沿這條軸使用靜態位置。前面若有一般流的段落，可能會改變標籤的起點。"
+    ],
+    "cn": [
+      "比较标签与辅助线",
+      "A 贴齐外框上边缘。它高 `32px`，所以中心距上边缘 `16px`。",
+      "面板变高后，A 仍保留这个距离。如果标签另有上外边距，从外框上边缘量到标签的距离还会增加。",
+      "辅助线位于 `60px` 处。A 的上边缘落在线上时，中心在 `76px` 处。把 A 上移 `16px`，中心就会落在线上。",
+      "解除上边缘限制。若下边缘也是自动，浏览器会沿这条轴使用静态位置。前面如果有普通流中的段落，可能会改变标签的起点。"
+    ],
+    "ja": [
+      "ラベルとガイドの位置を比べる",
+      "A は枠の上端に接します。高さが `32px` なので中心は上端から `16px` 下です。",
+      "パネルが高くなってもこの距離を保ちます。ラベルに上マージンがあれば、枠の上端からラベルまでの距離に加わります。",
+      "ガイドは `60px` の位置にあります。A の上端がガイドに重なると中心は `76px` です。A を `16px` 上げると中心がガイドに重なります。",
+      "上端の指定を外します。下端も自動なら、この軸では静的位置を使います。手前に通常フローの段落があればラベルの開始位置が変わることがあります。"
+    ],
+    "ko": [
+      "레이블과 안내선 비교하기",
+      "A가 틀 위쪽 끝에 닿습니다. 높이가 `32px`이라 중심은 위에서 `16px` 아래입니다.",
+      "패널이 높아져도 이 거리는 그대로입니다. 레이블에 위쪽 바깥 여백이 있으면 틀 위쪽 끝에서 레이블까지 거리에 더해집니다.",
+      "안내선은 `60px` 위치에 있습니다. A의 위쪽 가장자리가 선에 닿으면 중심은 `76px`에 옵니다. A를 `16px` 올리면 중심이 선에 맞습니다.",
+      "위쪽 제약을 풉니다. 아래쪽도 자동이면 이 축에서 브라우저는 정적 위치를 사용합니다. 앞에 일반 흐름의 문단이 있다면 레이블이 시작하는 곳이 달라질 수 있습니다."
+    ],
+    "th": [
+      "เทียบป้ายกับเส้นนำ",
+      "A ชิดขอบบนของกรอบ ป้ายสูง `32px` จุดกึ่งกลางจึงอยู่ต่ำจากขอบบน `16px`",
+      "แม้แผงจะสูงขึ้น A ยังรักษาระยะนี้ไว้ หากป้ายมีระยะขอบนอกด้านบน ระยะจากขอบบนของกรอบถึงป้ายจะเพิ่มขึ้นด้วย",
+      "เส้นนำอยู่ที่ `60px` เมื่อขอบบนของ A อยู่บนเส้น จุดกึ่งกลางอยู่ที่ `76px` เลื่อน A ขึ้น `16px` แล้วจุดกึ่งกลางจะตรงเส้น",
+      "ปล่อยขอบบนให้เป็นอิสระ ถ้าด้านล่างเป็นอัตโนมัติด้วย เบราว์เซอร์จะใช้ตำแหน่งตามการไหลปกติในแกนนี้ ย่อหน้าที่อยู่ก่อนหน้าในการไหลปกติจึงอาจเปลี่ยนตำแหน่งเริ่มต้นของป้ายได้"
+    ]
+  },
+  {
+    "id": "padding-edge",
+    "en": [
+      "Measure from inside the border",
+      "A positioned block normally establishes an absolute positioning containing block at its padding edge. In the example, the content height is `120px`. The top and bottom padding add `24px`, making the reference height `144px`. Half of that is `72px`.",
+      "The outside of the border is another `2px` away. The label starts `74px` from the outside edge. To check the reference, remove only the top padding. The offset now uses half of `132px`, moving the label up `6px`."
+    ],
+    "tw": [
+      "從框線內緣開始量",
+      "定位區塊通常以內距外緣建立絕對定位的包含塊。範例的內容高 `120px`。上下內距合計增加 `24px`，基準高度為 `144px`，一半就是 `72px`。",
+      "到框線外緣還有 `2px`，所以標籤起點距外緣 `74px`。若要確認基準，請只移除上內距。此時偏移量改取 `132px` 的一半，標籤會上移 `6px`。"
+    ],
+    "cn": [
+      "从边框内缘开始量",
+      "定位块通常以内边距外缘建立绝对定位的包含块。示例的内容高 `120px`。上下内边距合计增加 `24px`，基准高度为 `144px`，一半就是 `72px`。",
+      "到边框外缘还有 `2px`，所以标签起点距外缘 `74px`。如果要确认基准，请只移除上内边距。此时偏移量改取 `132px` 的一半，标签会上移 `6px`。"
+    ],
+    "ja": [
+      "境界線の内側から測る",
+      "位置指定されたブロックは通常、パディングの外縁に絶対配置の包含ブロックを作ります。例の内容の高さは `120px` です。上下のパディングで計 `24px` 増え、基準の高さは `144px` です。半分は `72px` になります。",
+      "境界線の外側まではさらに `2px` あるので、ラベルは外側から `74px` の位置に始まります。基準を確かめるには上のパディングだけを消します。今度は `132px` の半分がオフセットになり、ラベルは `6px` 上がります。"
+    ],
+    "ko": [
+      "테두리 안쪽부터 재기",
+      "위치를 지정한 블록은 보통 안쪽 여백의 바깥 가장자리에 절대 위치의 컨테이닝 블록을 만듭니다. 예제의 콘텐츠 높이는 `120px`입니다. 위아래 안쪽 여백을 합쳐 `24px`이 더해지면 기준 높이가 `144px`이고 절반은 `72px`입니다.",
+      "테두리 바깥쪽까지는 `2px`이 더 있어 레이블이 바깥쪽에서 `74px` 위치에 시작합니다. 기준을 확인하려면 위쪽 안쪽 여백만 지워 봅니다. 이제 오프셋은 `132px`의 절반이라 레이블이 `6px` 올라갑니다."
+    ],
+    "th": [
+      "วัดจากด้านในของเส้นขอบ",
+      "บล็อกที่กำหนดตำแหน่งมักสร้างบล็อกอ้างอิงสำหรับการวางแบบสัมบูรณ์ที่ขอบนอกของระยะขอบใน ในตัวอย่างเนื้อหาสูง `120px` ระยะขอบในบนล่างเพิ่มรวม `24px` ความสูงอ้างอิงจึงเป็น `144px` ครึ่งหนึ่งคือ `72px`",
+      "ถึงด้านนอกเส้นขอบยังมีอีก `2px` ป้ายจึงเริ่มห่างจากขอบนอก `74px` ลองลบเฉพาะระยะขอบในด้านบนเพื่อตรวจฐานอ้างอิง ระยะเลื่อนจะเปลี่ยนเป็นครึ่งหนึ่งของ `132px` ป้ายจึงเลื่อนขึ้น `6px`"
+    ],
+    "css": ".frame {\n  position: relative;\n  box-sizing: content-box;\n  height: 120px;\n  padding: 12px;\n  border: 2px solid;\n}\n.frame > .label {\n  position: absolute;\n  top: 50%;\n  left: 0;\n  margin: 0;\n  background: #173659;\n  color: white;\n  padding: 6px;\n}",
+    "html": "<div class=\"frame\">\n  <div class=\"label\">Now</div>\n</div>",
+    "source": "https://www.w3.org/TR/css-position-3/#def-cb"
+  },
+  {
+    "id": "the-positioning-scheme",
+    "en": [
+      "When changing the number does nothing",
+      "Check `position` first. An element with `static` ignores the offset. On a relatively positioned element the distance starts at its normal position, leaving neighboring boxes in place. On a heading with `sticky` it sets a threshold at the nearest scrollport’s top edge. Scroll that container before judging the result.",
+      "Check for a zero percentage base. On `.frame`, set `height: auto` and `padding: 0`. The absolutely positioned label contributes no height to the frame, so `top: 50%` now produces a zero offset. The label starts just inside the `2px` border. Set `top: 12px` instead and it begins `14px` from the outside."
+    ],
+    "tw": [
+      "改了數字卻沒有反應",
+      "先檢查 `position`。設為 `static` 的元素會忽略偏移量。相對定位的元素從正常位置開始位移，鄰近盒子留在原位。設為 `sticky` 的標題則以最近捲動區域的上緣設定門檻。請先捲動該容器，再判斷結果。",
+      "檢查百分比的基準是否為零。在 `.frame` 上設定 `height: auto` 和 `padding: 0`。絕對定位的標籤不會撐高外框，這時 `top: 50%` 算出的偏移量就是零。標籤緊貼 `2px` 框線的內緣。改用 `top: 12px`，標籤的起點就會距外緣 `14px`。"
+    ],
+    "cn": [
+      "改了数字却没有反应",
+      "先检查 `position`。设为 `static` 的元素会忽略偏移量。相对定位的元素从正常位置开始位移，相邻盒子留在原位。设为 `sticky` 的标题则以最近滚动区域的上边缘设置阈值。请先滚动该容器，再判断结果。",
+      "检查百分比的基准是否为零。在 `.frame` 上设置 `height: auto` 和 `padding: 0`。绝对定位的标签不会撑高外框，此时 `top: 50%` 算出的偏移量就是零。标签紧贴 `2px` 边框的内缘。改用 `top: 12px`，标签的起点就会距外缘 `14px`。"
+    ],
+    "ja": [
+      "数値を変えても動かないとき",
+      "まず `position` を確認します。`static` ではオフセットは無効です。相対配置では通常の位置から移動し、隣のボックスはそのままです。`sticky` の見出しでは最も近いスクロールポートの上端を基準にしきい値を設定します。そのコンテナーをスクロールしてから判断します。",
+      "パーセントの基準がゼロになっていないか調べます。`.frame` に `height: auto` と `padding: 0` を指定します。絶対配置のラベルは枠の高さに寄与しないため、`top: 50%` のオフセットはゼロになります。ラベルは `2px` の境界線の内側に接します。`top: 12px` に変えると、外端から `14px` の位置に来ます。"
+    ],
+    "ko": [
+      "숫자를 바꿔도 움직이지 않을 때",
+      "먼저 `position`을 확인합니다. `static`인 요소는 오프셋을 무시합니다. 상대 위치에서는 원래 위치를 기준으로 움직이고 이웃 상자는 그대로입니다. `sticky`인 제목에서 이 값은 가장 가까운 스크롤포트 위쪽을 기준으로 임계점을 정합니다. 해당 컨테이너를 스크롤해 결과를 확인합니다.",
+      "백분율의 기준이 0인지 확인하세요. `.frame`에 `height: auto`와 `padding: 0`을 지정합니다. 절대 위치로 배치한 레이블은 틀 높이에 포함되지 않으므로 `top: 50%`의 오프셋은 0이 됩니다. 레이블은 `2px` 테두리 안쪽에 바로 붙습니다. `top: 12px`로 바꾸면 바깥쪽에서 `14px` 떨어진 곳에 놓입니다."
+    ],
+    "th": [
+      "เมื่อเปลี่ยนตัวเลขแล้วไม่เห็นผล",
+      "ตรวจ `position` ก่อน องค์ประกอบที่ใช้ `static` จะเพิกเฉยต่อระยะนี้ แบบสัมพัทธ์จะขยับจากตำแหน่งเดิมโดยกล่องข้างเคียงอยู่ที่เดิม ส่วนหัวข้อแบบ `sticky` จะใช้ระยะนี้เป็นเกณฑ์จากขอบบนของพื้นที่เลื่อนที่ใกล้ที่สุด ลองเลื่อนคอนเทนเนอร์นั้นก่อนดูผล",
+      "ตรวจว่าฐานของเปอร์เซ็นต์เป็นศูนย์หรือไม่ ลองตั้ง `height: auto` และ `padding: 0` ที่ `.frame` ป้ายที่วางแบบสัมบูรณ์ไม่ช่วยเพิ่มความสูงให้กรอบ ระยะเยื้องจาก `top: 50%` จึงเป็นศูนย์ ป้ายจะชิดด้านในเส้นขอบหนา `2px` เปลี่ยนเป็น `top: 12px` แล้วป้ายจะเริ่มห่างจากขอบนอก `14px`"
+    ]
+  }
+]

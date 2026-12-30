@@ -30,28 +30,49 @@ export const examples = {
   },
   'z-index': {
     native: `<style>
-  .front, .back { position: relative; }
-  .front { z-index: 3; }
-  span { position: absolute; top: 1em; left: 0; z-index: 99; background: teal; }
-  .back { z-index: 2; background: silver; }
+  .front, .back { position: relative; height: 84px; }
+  .front { z-index: 3; width: 144px; background: whitesmoke; }
+  .front > span {
+    position: absolute;
+    top: 48px;
+    left: 24px;
+    width: 112px;
+    height: 80px;
+    z-index: 99;
+    background: teal;
+    color: white;
+  }
+  .back {
+    z-index: 2;
+    width: 192px;
+    margin-left: 48px;
+    background: silver;
+    text-align: right;
+  }
 </style>
 <div class="front">A <span>B</span></div>
 <div class="back">C</div>`,
-    markup: `<div class="relative (z-index:3)">
-  A <span class="absolute (top:1em) left(0) (z-index:99) (background:teal)">B</span>
+    markup: `<div class="relative (z-index:3) h(84) w(144) (background:whitesmoke)">
+  A
+  <span class="absolute left(24) top(48) (z-index:99) h(80) w(112) (background:teal) (color:white)">B</span>
 </div>
-<div class="relative (z-index:2) (background:silver)">C</div>`
+<div class="relative (z-index:2) h(84) w(192) ml(48) (background:silver) text-right">C</div>`
   },
   overflow: {
     native: `<style>
-  article { border-radius: 12px; box-shadow: 0 6px 16px #0004; }
+  article {
+    color-scheme: light dark;
+    width: 192px;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px light-dark(#0004, #000b);
+  }
   section { border-radius: inherit; overflow: hidden; }
-  div { background: teal; height: 96px; }
+  div { background: teal; color: white; height: 120px; text-align: center; }
 </style>
 <article><section><div>A</div></section></article>`,
-    markup: `<article class="r(12) (box-shadow:0_6px_16px_#0004)">
+    markup: `<article class="w(192) r(12) (color-scheme:light_dark) (box-shadow:0_6px_16px_light-dark(#0004,#000b))">
   <section class="(border-radius:inherit) overflow-hidden">
-    <div class="(background:teal) h(96)">A</div>
+    <div class="h(120) (background:teal) (color:white) text-center">A</div>
   </section>
 </article>`
   },

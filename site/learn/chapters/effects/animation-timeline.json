@@ -1,0 +1,217 @@
+[
+  {
+    "id": "pick-the-clock",
+    "keys": [
+      "auto",
+      "none",
+      "scroll()",
+      "view()",
+      "--reading"
+    ],
+    "en": [
+      "Pick the source of progress",
+      "Use the document clock. A timed entrance can run while the reader stays still. The sample has an automatic duration, so this option completes immediately on that clock.",
+      "Detach the timeline. Scrolling cannot advance this animation, and the bar shows its normal full width in the example.",
+      "Follow the nearest scrolling ancestor along the block axis. This is the numbered panel in the example. Scrolling upward also moves progress backward.",
+      "Follow the animated element’s passage through the nearest scrollport. This works well for a caption entering view. This sticky bar stays in view throughout the scroll. Compare both ends of the panel. With `view()` the bar is already partly filled at the top and still short of full at the bottom.",
+      "Look up a named timeline declared in scope. This lets several elements explicitly follow the same source."
+    ],
+    "tw": [
+      "選擇進度的來源",
+      "使用文件時鐘。讀者停在原地，計時的進場效果仍可播放。範例採自動時長，所以在這個時鐘上會立刻完成。",
+      "解除與時間軸的連結。捲動無法推進這個動畫，範例中的長條會顯示平時的完整寬度。",
+      "沿區塊軸追蹤最近的捲動祖先。範例裡就是有編號的面板。往上捲動，進度也會倒退。",
+      "追蹤動畫元素通過最近捲動容器可視區域的過程。適合用在進入畫面的圖說。這個範例的長條黏在頂端，全程可見。試著用 `view()` 比較面板兩端。在最上方時長條已有一部分填色，捲到底也還沒全滿。",
+      "在作用範圍內查找具名時間軸，讓多個元素明確跟隨同一個來源。"
+    ],
+    "cn": [
+      "选择进度的来源",
+      "使用文档时钟。读者停在原地，计时的进场效果仍可播放。示例采用自动时长，所以在这个时钟上会立即完成。",
+      "解除与时间轴的关联。滚动无法推进这个动画，示例中的长条会显示平时的完整宽度。",
+      "沿块轴跟踪最近的滚动祖先。示例里就是带编号的面板。向上滚动，进度也会倒退。",
+      "跟踪动画元素经过最近滚动容器可视区域的过程。适合用在进入画面的图注。这个示例的长条吸附在顶部，全程可见。试着用 `view()` 比较面板两端。在最上方时长条已有一部分填色，滚动到底也还没全满。",
+      "在作用域内查找具名时间轴，让多个元素明确跟随同一个来源。"
+    ],
+    "ja": [
+      "進み具合の基準を選ぶ",
+      "文書の時計を使います。読者が止まっていても時間制の登場演出は再生できます。例では再生時間が自動なので、この時計ではすぐに完了します。",
+      "タイムラインを切り離します。スクロールしても進まず、例のバーは通常の幅いっぱいに表示されます。",
+      "最も近いスクロールコンテナーである祖先のブロック軸に沿って進みます。例では番号付きのパネルです。上にスクロールすれば進み具合も戻ります。",
+      "対象の要素が最も近いスクロールポートを通過する過程を追います。画面に入ってくるキャプションに適しています。この例のバーは上端に張り付いて常に見えています。`view()` でパネルの両端を比べると、一番上ですでにバーが少し伸び、一番下でも全幅には届きません。",
+      "スコープ内で名前付きタイムラインを探します。複数の要素が同じ基準を明示的に参照できます。"
+    ],
+    "ko": [
+      "진행률의 기준 선택하기",
+      "문서 시계를 사용합니다. 독자가 가만히 있어도 시간 기반 등장 효과는 재생됩니다. 예제는 재생 시간이 자동이므로 이 시계에서는 즉시 종료됩니다.",
+      "타임라인을 분리합니다. 스크롤해도 애니메이션이 진행되지 않으며 예제의 막대는 원래 너비 전체를 보여 줍니다.",
+      "가장 가까운 스크롤 조상의 블록 축을 따릅니다. 예제에서는 번호가 적힌 패널입니다. 위로 스크롤하면 진행률도 거꾸로 갑니다.",
+      "애니메이션 대상 요소가 가장 가까운 스크롤포트를 통과하는 과정을 추적합니다. 화면에 들어오는 설명 글에 알맞습니다. 예제의 막대는 위쪽에 붙어 스크롤하는 내내 보입니다. `view()`를 선택해 패널 양 끝을 비교하세요. 맨 위에서 이미 막대가 조금 차 있고 맨 아래에서도 가득 차지 않습니다.",
+      "범위 안에서 이름이 지정된 타임라인을 찾습니다. 여러 요소가 같은 기준을 명시적으로 따를 수 있습니다."
+    ],
+    "th": [
+      "เลือกแหล่งความคืบหน้า",
+      "ใช้นาฬิกาของเอกสาร เอฟเฟกต์ปรากฏตามเวลาเล่นได้แม้ผู้อ่านอยู่นิ่ง ตัวอย่างกำหนดระยะเวลาอัตโนมัติจึงจบทันทีบนนาฬิกานี้",
+      "ตัดการเชื่อมโยงกับไทม์ไลน์ การเลื่อนไม่ทำให้แอนิเมชันนี้เดินหน้า และแถบในตัวอย่างแสดงความกว้างเต็มตามปกติ",
+      "ติดตามการเลื่อนตามแกนบล็อกขององค์ประกอบบรรพบุรุษที่เลื่อนได้ซึ่งอยู่ใกล้ที่สุด ในตัวอย่างคือแผงตัวเลข เมื่อเลื่อนขึ้นความคืบหน้าก็จะถอยกลับ",
+      "ติดตามองค์ประกอบที่มีแอนิเมชันขณะผ่านพื้นที่มองเห็นของตัวเลื่อนที่ใกล้ที่สุด เหมาะกับคำบรรยายภาพที่กำลังเข้ามา แถบในตัวอย่างติดขอบบนจึงมองเห็นตลอดการเลื่อน ลองใช้ `view()` แล้วเทียบปลายทั้งสองของแผง ที่ด้านบนสุดแถบมีสีอยู่บางส่วนแล้ว และที่ด้านล่างสุดแถบก็ยังไม่เต็ม",
+      "ค้นหาไทม์ไลน์ที่ตั้งชื่อไว้ในขอบเขต เพื่อให้หลายองค์ประกอบติดตามแหล่งเดียวกันได้อย่างชัดเจน"
+    ],
+    "source": "https://drafts.csswg.org/scroll-animations-1/#scroll-notation"
+  },
+  {
+    "id": "scroll-distance",
+    "en": [
+      "Calculate the midpoint of the panel",
+      "The five numbered lines are 64px tall each. Include the 8px sticky bar and the content measures 328px. The panel shows 104px at once. Subtract that visible height to find the 224px of available travel.",
+      "Scroll down 112px. With `scroll()`, a single iteration, the full range and linear easing, the bar should cover half its width. Part of the second half of the content is already visible. This bar measures the scroll position and cannot tell what someone has read.",
+      "Focus the panel and try the arrow keys. Scrolling the surrounding page should leave this particular bar alone. With reduced motion enabled, the example removes the animation and the bar stays full."
+    ],
+    "tw": [
+      "算出面板的捲動中點",
+      "五行編號各高 64px，連同 8px 的黏性長條，內容共高 328px。面板一次顯示 104px，減去這段可見高度，就得到 224px 的可捲動距離。",
+      "往下捲 112px。使用 `scroll()`、單次播放、完整範圍與線性緩動時，長條應占寬度的一半。後半段內容可能已有一部分可見。這條長條量的是捲動位置，無法判斷讀者究竟讀到哪裡。",
+      "將焦點移到面板上，試試方向鍵。捲動外層頁面應該不會影響這條長條。啟用減少動態效果時，範例會移除動畫，長條維持滿格。"
+    ],
+    "cn": [
+      "算出面板的滚动中点",
+      "五行编号各高 64px，连同 8px 的吸顶长条，内容共高 328px。面板一次显示 104px，减去这段可见高度，就得到 224px 的可滚动距离。",
+      "向下滚动 112px。使用 `scroll()`、单次播放、完整范围和线性缓动时，长条应占宽度的一半。后半段内容可能已有一部分可见。这条长条量的是滚动位置，无法判断读者究竟读到哪里。",
+      "将焦点移到面板上，试试方向键。滚动外层页面应该不会影响这条长条。启用减少动态效果时，示例会移除动画，长条保持满格。"
+    ],
+    "ja": [
+      "パネルのスクロールの中間点を求める",
+      "番号の付いた 5 行は各 64px です。上に張り付く 8px のバーを入れると内容は 328px です。パネルに一度に見える高さ 104px を引くと、スクロールできる距離は 224px です。",
+      "112px 下にスクロールします。`scroll()` で全範囲を使い、線形で 1 回再生すればバーの幅は半分になります。後半の内容も一部はすでに見えています。バーが測るのはスクロール位置で、読者がどこまで読んだかは分かりません。",
+      "パネルにフォーカスして矢印キーを試します。外のページをスクロールしてもこのバーは変わりません。動きを抑える設定ではアニメーションを外すのでバーは全幅のままです。"
+    ],
+    "ko": [
+      "패널의 스크롤 중간 지점 계산하기",
+      "번호가 있는 다섯 줄의 높이는 각각 64px입니다. 상단에 붙은 8px 막대까지 합치면 콘텐츠 높이는 328px입니다. 한 번에 보이는 패널 높이 104px을 빼면 스크롤할 수 있는 거리는 224px입니다.",
+      "아래로 112px 스크롤합니다. `scroll()`과 선형 이징으로 전체 범위를 한 번 재생하면 막대가 너비의 절반을 채웁니다. 뒷부분의 일부가 이미 보일 수도 있습니다. 막대가 측정하는 것은 스크롤 위치이고 실제로 어디까지 읽었는지는 알 수 없습니다.",
+      "패널에 포커스를 두고 방향키를 사용해 보세요. 바깥 페이지를 스크롤해도 이 막대는 변하지 않아야 합니다. 동작 줄이기를 켜면 예제가 애니메이션을 제거해 막대가 가득 찬 상태로 유지됩니다."
+    ],
+    "th": [
+      "คำนวณจุดกึ่งกลางการเลื่อนของแผง",
+      "บรรทัดตัวเลขห้าบรรทัดสูงบรรทัดละ 64px รวมแถบติดด้านบนสูง 8px จะได้เนื้อหาสูง 328px แผงแสดงได้ทีละ 104px หักความสูงที่มองเห็นนี้ออก จะเหลือระยะเลื่อนได้ 224px",
+      "เลื่อนลง 112px เมื่อใช้ `scroll()` เล่นรอบเดียวเต็มช่วงด้วยจังหวะเส้นตรง แถบควรกว้างครึ่งหนึ่ง อาจเห็นเนื้อหาครึ่งหลังบางส่วนแล้ว แถบนี้วัดตำแหน่งการเลื่อน จึงบอกไม่ได้ว่าผู้อ่านอ่านถึงไหนแล้ว",
+      "โฟกัสที่แผงแล้วลองใช้แป้นลูกศร การเลื่อนหน้าด้านนอกไม่ควรเปลี่ยนแถบนี้ เมื่อเปิดการลดการเคลื่อนไหว ตัวอย่างจะนำแอนิเมชันออกและแถบจะเต็มอยู่เสมอ"
+    ],
+    "source": "https://drafts.csswg.org/scroll-animations-1/#scroll-timeline-progress"
+  },
+  {
+    "id": "named-inline-track",
+    "en": [
+      "Follow a horizontal gallery",
+      "Give the scroll container a name and choose its inline axis. This gallery is a left-to-right row of four cards. The decorative line is inside the gallery so it can find `--reading`. It sticks to the left edge, keeping the line in view while the cards move.",
+      "The cards are each 60% of the gallery width, adding up to 240%. The line uses 100% of the visible width. At the end of the horizontal scroll it reaches the opposite edge. Switch the timeline axis to `block` and there is no vertical distance for the line to track.",
+      "Keep the gallery usable on its own. The feature query and motion preference guard both the animation and the extra line. Try reaching the gallery with Tab, then use the left and right arrow keys."
+    ],
+    "tw": [
+      "追蹤橫向圖庫的進度",
+      "替捲動容器的時間軸命名，選用行內軸。圖庫從左到右排列四張卡片。裝飾線放在圖庫裡，才能找到 `--reading`。它會黏在左緣，卡片移動時仍能看到線條。",
+      "每張卡片占圖庫寬度的 60%，合計 240%。線條的寬度是可見區域的 100%，橫向捲到底時會延伸到對側。若把時間軸的方向切到 `block`，就沒有垂直距離可追蹤。",
+      "請讓圖庫本身就能操作。功能查詢和動態效果偏好同時控制動畫與額外的線條。試著按 Tab 移到圖庫，再用左右方向鍵捲動。"
+    ],
+    "cn": [
+      "跟踪横向图库的进度",
+      "为滚动容器的时间轴命名，选用行内轴。图库从左到右排列四张卡片。装饰线放在图库里，才能找到 `--reading`。它会吸附在左边缘，卡片移动时仍能看到线条。",
+      "每张卡片占图库宽度的 60%，合计 240%。线条的宽度是可见区域的 100%，横向滚到底时会延伸到对侧。如果把时间轴的方向切到 `block`，就没有垂直距离可跟踪。",
+      "请让图库本身就能操作。功能查询和动态效果偏好同时控制动画与额外的线条。试着按 Tab 移到图库，再用左右方向键滚动。"
+    ],
+    "ja": [
+      "横長のギャラリーを追う",
+      "スクロールコンテナーのタイムラインに名前を付け、インライン軸を選びます。ここでは 4 枚のカードが左から右に並びます。装飾の線はギャラリー内に置くので `--reading` を参照できます。線は左端に張り付き、カードが移動しても見え続けます。",
+      "各カードはギャラリー幅の 60% で、合計 240% です。線は見えている幅の 100% を使い、横にスクロールし切ると反対側の端に届きます。軸を `block` に変えると追跡する縦方向の距離がありません。",
+      "ギャラリー自体を単独で使えるようにします。機能クエリーと動きの設定でアニメーションと追加の線をまとめて制御します。Tab でギャラリーに移り、左右の矢印キーを試します。"
+    ],
+    "ko": [
+      "가로 갤러리 따라가기",
+      "스크롤 컨테이너의 타임라인에 이름을 붙이고 인라인 축을 선택합니다. 이 갤러리는 카드 네 장을 왼쪽에서 오른쪽으로 나열합니다. 장식선이 갤러리 안에 있어 `--reading`을 찾을 수 있습니다. 왼쪽 끝에 붙어 있어 카드가 움직여도 선은 보입니다.",
+      "카드 한 장은 갤러리 너비의 60%이고 합치면 240%입니다. 선은 보이는 너비의 100%를 사용합니다. 가로 스크롤이 끝나면 선이 반대편 끝까지 닿습니다. 타임라인 축을 `block`으로 바꾸면 추적할 세로 거리가 없습니다.",
+      "갤러리만으로도 조작할 수 있게 합니다. 기능 쿼리와 동작 환경설정이 애니메이션과 추가 선을 함께 제어합니다. Tab 키로 갤러리에 이동한 다음 좌우 방향키를 사용해 보세요."
+    ],
+    "th": [
+      "ติดตามแกลเลอรีแนวนอน",
+      "ตั้งชื่อไทม์ไลน์ของคอนเทนเนอร์เลื่อนและเลือกแกนอินไลน์ แกลเลอรีนี้เรียงการ์ดสี่ใบจากซ้ายไปขวา เส้นตกแต่งอยู่ภายในแกลเลอรีจึงหา `--reading` พบ เส้นติดขอบซ้ายและยังมองเห็นขณะการ์ดเคลื่อนที่",
+      "การ์ดแต่ละใบกว้าง 60% ของแกลเลอรี รวมเป็น 240% เส้นใช้ความกว้าง 100% ของพื้นที่ที่มองเห็น เมื่อเลื่อนแนวนอนจนสุด เส้นจะยาวถึงขอบฝั่งตรงข้าม หากเปลี่ยนแกนไทม์ไลน์เป็น `block` จะไม่มีระยะทางแนวตั้งให้ติดตาม",
+      "ให้แกลเลอรีใช้งานได้ด้วยตัวเอง การตรวจสอบการรองรับและการตั้งค่าการเคลื่อนไหวควบคุมทั้งแอนิเมชันและเส้นที่เพิ่ม ลองกด Tab ไปที่แกลเลอรีแล้วใช้แป้นลูกศรซ้ายและขวา"
+    ],
+    "css": ".gallery {\n  overflow-x: auto;\n  scroll-timeline: --reading inline;\n}\n.gallery > div {\n  display: grid;\n  grid-template-columns: repeat(4, 60%);\n}\n@keyframes fill {\n  from { scale: 0 1; }\n  to { scale: 1 1; }\n}\n@supports (animation-timeline: --reading) {\n  @media (prefers-reduced-motion: no-preference) {\n    .gallery::before {\n      content: \"\";\n      display: block;\n      position: sticky;\n      left: 0;\n      height: 4px;\n      background: #26748e;\n      transform-origin: left;\n      animation: fill auto linear both;\n      animation-timeline: --reading;\n    }\n  }\n}",
+    "html": "<section class=\"gallery\" tabindex=\"0\" aria-label=\"Cities\">\n  <div>\n    <span>Osaka</span><span>Seoul</span>\n    <span>Taipei</span><span>Bangkok</span>\n  </div>\n</section>",
+    "source": "https://drafts.csswg.org/scroll-animations-1/#scroll-timelines-named"
+  },
+  {
+    "id": "caption-entry",
+    "en": [
+      "Limit an effect to the moment a caption enters",
+      "A gallery caption may need to settle into place as it enters the visible area. Use `view()` on the caption itself. The default range also includes the time it takes to leave, so a full-range entrance could still be playing when the caption reaches the top.",
+      "For a caption shorter than the scrollport, `entry 0% entry 100%` runs from its first edge entering until the entire caption is visible. Scrolling back reverses this movement. Keep the base text visible so the caption is readable even if the range does not resolve."
+    ],
+    "tw": [
+      "讓圖說只在進入畫面時移動",
+      "圖庫的圖說可能需要在進入可見區域時滑到定位。在圖說本身套用 `view()`。預設範圍包含離開畫面的時間，所以若用整段範圍播放進場，圖說到達頂端時可能還沒播完。",
+      "若圖說比捲動可視區域矮，`entry 0% entry 100%` 會從第一個邊緣進入開始，到整段圖說可見為止。反向捲動會讓動作倒轉。請保持基礎文字可見，即使無法解析範圍也能讀到圖說。"
+    ],
+    "cn": [
+      "让图注只在进入画面时移动",
+      "图库的图注可能需要在进入可见区域时滑到指定位置。在图注本身应用 `view()`。默认范围包含离开画面的时间，所以若用整段范围播放进场，图注到达顶部时可能还没播完。",
+      "如果图注比滚动可视区域矮，`entry 0% entry 100%` 会从第一个边缘进入开始，到整段图注可见为止。反向滚动会让动作倒转。请保持基础文字可见，即使无法解析范围也能读到图注。"
+    ],
+    "ja": [
+      "キャプションが入る間だけ動かす",
+      "ギャラリーのキャプションが見える範囲に入るとき、所定の位置に落ち着かせたいとします。キャプション自身に `view()` を指定します。既定の範囲には出ていく時間も含まれるので、全範囲で登場させると上端に着いても動いていることがあります。",
+      "スクロールポートより低いキャプションなら、`entry 0% entry 100%` で最初の端が入ってから全体が見えるまでを使えます。戻ると動きも逆になります。範囲を解決できなくても読めるように、通常のテキストは表示したままにします。"
+    ],
+    "ko": [
+      "설명이 들어올 때만 움직이기",
+      "갤러리 설명이 보이는 영역에 들어올 때 제자리에 안착하게 하려면 설명 자체에 `view()`를 적용합니다. 기본 범위는 나가는 시간도 포함합니다. 전체 범위를 사용하면 설명이 위쪽에 닿을 때도 등장 동작이 끝나지 않을 수 있습니다.",
+      "설명이 스크롤포트보다 낮다면 `entry 0% entry 100%`는 첫 가장자리가 들어올 때부터 설명 전체가 보일 때까지를 뜻합니다. 반대로 스크롤하면 동작도 뒤집힙니다. 범위를 결정하지 못해도 읽을 수 있도록 기본 텍스트는 보이게 둡니다."
+    ],
+    "th": [
+      "ให้คำบรรยายเคลื่อนที่เฉพาะตอนเข้ามา",
+      "หากต้องการให้คำบรรยายภาพในแกลเลอรีเลื่อนเข้าที่ตอนเข้ามาในพื้นที่มองเห็น ให้ใช้ `view()` บนคำบรรยายเอง ช่วงเริ่มต้นรวมเวลาที่เลื่อนออกไปด้วย หากใช้ทั้งช่วง เอฟเฟกต์ปรากฏอาจยังไม่จบเมื่อคำบรรยายถึงขอบบน",
+      "หากคำบรรยายเตี้ยกว่าพื้นที่ที่มองเห็นของตัวเลื่อน `entry 0% entry 100%` จะเริ่มตั้งแต่ขอบแรกเข้ามาจนมองเห็นคำบรรยายทั้งหมด เมื่อเลื่อนย้อนกลับ การเคลื่อนไหวจะย้อนด้วย ให้ข้อความปกติยังมองเห็นได้เพื่อให้อ่านได้แม้คำนวณช่วงไม่ได้"
+    ],
+    "css": "@keyframes align-caption {\n  from { translate: 0 6px; }\n  to { translate: 0 0; }\n}\n@supports (animation-range: entry 0% entry 100%) {\n  @media (prefers-reduced-motion: no-preference) {\n    figcaption {\n      animation: align-caption auto linear both;\n      animation-timeline: view();\n      animation-range: entry 0% entry 100%;\n    }\n  }\n}",
+    "source": "https://drafts.csswg.org/scroll-animations-1/#view-timelines-ranges"
+  },
+  {
+    "id": "stuck-progress",
+    "en": [
+      "When the indicator stays still",
+      "Inspect the element that actually scrolls. For a vertical track, compare its `scrollHeight` and `clientHeight`. Equal numbers leave no distance to measure. A panel with `overflow: auto` may simply have grown tall enough to show all of its contents. Give it a maximum height and try again.",
+      "Check for another scrolling ancestor between the indicator and the intended panel. Use `scroll(root)` for document progress, `scroll(self)` when the animated box itself scrolls, or a named timeline to target a specific container. The name must be in scope on the animated element.",
+      "Finally inspect the computed timeline. If it reads `auto`, look for an unsupported declaration or a later shorthand. Place `animation-timeline` and any `animation-range` after `animation`. Test the result by dragging the scrollbar to each end, then stopping halfway."
+    ],
+    "tw": [
+      "指示條停住不動時",
+      "檢查真正發生捲動的元素。垂直軌道可比較它的 `scrollHeight` 與 `clientHeight`。兩者相等，就沒有距離可量。設了 `overflow: auto` 的面板可能只是長到足以顯示全部內容。試著設定最大高度再測一次。",
+      "檢查指示條和預期的面板之間是否還有其他捲動祖先。要量文件進度用 `scroll(root)`，動畫盒子本身就是捲動容器則用 `scroll(self)`，也可以用具名時間軸指定容器。動畫元素必須位於該名稱的作用範圍內。",
+      "最後查看時間軸的計算值。若是 `auto`，請檢查是否有不支援的宣告或後面的簡寫。把 `animation-timeline` 與用到的 `animation-range` 放在 `animation` 之後。將捲軸拖到兩端，再停在中間確認結果。"
+    ],
+    "cn": [
+      "指示条停住不动时",
+      "检查真正发生滚动的元素。垂直轨道可比较它的 `scrollHeight` 和 `clientHeight`。两者相等，就没有距离可量。设置了 `overflow: auto` 的面板可能只是长到足以显示全部内容。试着设置最大高度再测一次。",
+      "检查指示条和预期的面板之间是否还有其他滚动祖先。要量文档进度用 `scroll(root)`，动画盒子本身就是滚动容器则用 `scroll(self)`，也可以用具名时间轴指定容器。动画元素必须位于该名称的作用域内。",
+      "最后查看时间轴的计算值。如果是 `auto`，请检查是否有不支持的声明或后面的简写。把 `animation-timeline` 和用到的 `animation-range` 放在 `animation` 之后。将滚动条拖到两端，再停在中间确认结果。"
+    ],
+    "ja": [
+      "インジケーターが動かないとき",
+      "実際にスクロールする要素を調べます。縦なら `scrollHeight` と `clientHeight` を比較します。同じ値なら測る距離がありません。`overflow: auto` のパネルが内容全体を表示できる高さまで伸びている場合があります。最大の高さを指定して試します。",
+      "インジケーターと対象パネルの間に別のスクロールコンテナーがないか確認します。文書なら `scroll(root)`、動かすボックス自体がスクロールするなら `scroll(self)` を使います。特定のコンテナーを名前で指定する場合は、対象要素で名前がスコープ内にあることを確認します。",
+      "最後にタイムラインの算出値を見ます。`auto` なら未対応の宣言や後の一括指定を探します。`animation-timeline` と必要な `animation-range` を `animation` の後に置きます。スクロールバーを両端まで動かしてから途中で止めて結果を確かめます。"
+    ],
+    "ko": [
+      "표시가 움직이지 않을 때",
+      "실제로 스크롤하는 요소를 확인합니다. 세로라면 `scrollHeight`와 `clientHeight`를 비교합니다. 같으면 측정할 거리가 없습니다. `overflow: auto`가 있는 패널이 내용 전체를 보여 줄 높이까지 늘어났을 수 있습니다. 최대 높이를 지정하고 다시 시도합니다.",
+      "표시와 원하는 패널 사이에 다른 스크롤 조상이 있는지 확인합니다. 문서라면 `scroll(root)`, 애니메이션 대상 상자 자체가 스크롤한다면 `scroll(self)`를 사용합니다. 특정 컨테이너를 이름으로 지정한다면 대상 요소가 이름의 범위 안에 있어야 합니다.",
+      "마지막으로 타임라인의 계산값을 봅니다. `auto`라면 지원되지 않는 선언이나 뒤쪽 단축 속성을 찾습니다. `animation-timeline`과 필요한 `animation-range`를 `animation` 뒤에 둡니다. 스크롤바를 양 끝으로 끌고 중간에 멈춰 결과를 확인하세요."
+    ],
+    "th": [
+      "เมื่อตัวบ่งชี้อยู่นิ่ง",
+      "ตรวจองค์ประกอบที่เลื่อนจริง หากเลื่อนแนวตั้ง ให้เทียบ `scrollHeight` กับ `clientHeight` หากเท่ากันจะไม่มีระยะให้วัด แผงที่ใช้ `overflow: auto` อาจขยายสูงจนแสดงเนื้อหาได้หมด ลองกำหนดความสูงสูงสุดแล้วทดสอบอีกครั้ง",
+      "ตรวจว่ามีตัวเลื่อนอื่นคั่นระหว่างตัวบ่งชี้กับแผงที่ต้องการหรือไม่ ใช้ `scroll(root)` สำหรับความคืบหน้าของเอกสาร ใช้ `scroll(self)` เมื่อกล่องที่มีแอนิเมชันเลื่อนเอง หรือใช้ไทม์ไลน์ที่ตั้งชื่อเพื่อระบุคอนเทนเนอร์เฉพาะ ชื่อต้องอยู่ในขอบเขตที่องค์ประกอบนั้นมองเห็น",
+      "สุดท้ายตรวจค่าไทม์ไลน์ที่คำนวณแล้ว หากเป็น `auto` ให้มองหาการประกาศที่ไม่รองรับหรือพร็อพเพอร์ตีแบบย่อที่ตามมา วาง `animation-timeline` และ `animation-range` ที่ใช้ไว้หลัง `animation` ทดสอบโดยลากแถบเลื่อนไปที่ปลายทั้งสองแล้วหยุดตรงกลาง"
+    ]
+  }
+]

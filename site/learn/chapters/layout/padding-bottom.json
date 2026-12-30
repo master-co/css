@@ -1,0 +1,88 @@
+[
+  {
+    "id": "count-the-scroll",
+    "keys": [
+      "0",
+      "24px",
+      "1em"
+    ],
+    "en": [
+      "Measure from the last row to the bottom",
+      "The three rows are each `32px` tall. Their total height of `96px` exceeds the visible area by `24px`. At the end of the scroll, C meets the panel edge.",
+      "With `pb(24)` on the scrolling panel, `scrollHeight` reaches `120px` and `clientHeight` stays at `72px`. The maximum scroll offset becomes `48px`. A stays where it started when you scroll back to the top.",
+      "Use the panel’s font size for the final inset. At `16px` the maximum offset is `40px`. Changing only the rows’ font size will not change the unit on the panel."
+    ],
+    "tw": [
+      "量最後一列與底部的距離",
+      "三列各高 `32px`，合計 `96px`，比可見區域多 `24px`。捲到底時，C 貼齊面板下緣。",
+      "在捲動面板上加 `pb(24)`，`scrollHeight` 會增至 `120px`，`clientHeight` 仍是 `72px`。最大捲動距離變成 `48px`。捲回頂端時，A 仍在原本的位置。",
+      "用面板的字級決定末端內距。字級為 `16px` 時，最大捲動距離是 `40px`。若只調整各列的字級，不會改變面板上這個單位的基準。"
+    ],
+    "cn": [
+      "测量最后一行与底部的距离",
+      "三行各高 `32px`，合计 `96px`，比可见区域多 `24px`。滚到底时，C 贴齐面板下边缘。",
+      "在滚动面板上加 `pb(24)`，`scrollHeight` 会增至 `120px`，`clientHeight` 仍是 `72px`。最大滚动距离变成 `48px`。滚回顶部时，A 仍在原来的位置。",
+      "用面板的字号决定末尾内边距。字号为 `16px` 时，最大滚动距离是 `40px`。只调整各行的字号，不会改变面板上这个单位的基准。"
+    ],
+    "ja": [
+      "最終行から下端までを測る",
+      "各行の高さは `32px` で、3 行の合計 `96px` は表示領域を `24px` 超えます。最後までスクロールすると C はパネルの下端に接します。",
+      "スクロールするパネルに `pb(24)` を付けると `scrollHeight` は `120px` に増え、`clientHeight` は `72px` のままです。最大スクロール量は `48px` です。先頭に戻ると A は元の位置にあります。",
+      "末尾の余白にパネルのフォントサイズを使います。`16px` なら最大スクロール量は `40px` です。各行の文字サイズだけを変えても、パネルの単位の基準は変わりません。"
+    ],
+    "ko": [
+      "마지막 행에서 바닥까지 재기",
+      "세 행은 각각 높이가 `32px`입니다. 합계 `96px`이 보이는 영역보다 `24px` 큽니다. 끝까지 스크롤하면 C가 패널의 아래쪽 끝에 닿습니다.",
+      "스크롤 패널에 `pb(24)`를 붙이면 `scrollHeight`가 `120px`로 늘고 `clientHeight`는 `72px`을 유지합니다. 최대 스크롤 거리는 `48px`입니다. 맨 위로 돌아가면 A는 처음과 같은 위치에 있습니다.",
+      "패널 글꼴 크기로 끝 여백을 정합니다. 글꼴이 `16px`이면 최대 스크롤 거리는 `40px`입니다. 행의 글꼴 크기만 바꾸어도 패널의 단위 기준은 그대로입니다."
+    ],
+    "th": [
+      "วัดจากแถวสุดท้ายถึงขอบล่าง",
+      "ทั้งสามแถวสูงแถวละ `32px` รวม `96px` เกินพื้นที่ที่มองเห็น `24px` เมื่อเลื่อนจนสุด C จะชิดขอบล่างของแผง",
+      "ใส่ `pb(24)` ที่แผงเลื่อน ค่า `scrollHeight` จะเพิ่มเป็น `120px` ส่วน `clientHeight` ยังอยู่ที่ `72px` ระยะเลื่อนสูงสุดจึงเป็น `48px` เมื่อเลื่อนกลับขึ้นบน A ยังอยู่ที่เดิม",
+      "ใช้ขนาดฟอนต์ของแผงกำหนดระยะท้าย ถ้าฟอนต์มีขนาด `16px` ระยะเลื่อนสูงสุดคือ `40px` การเปลี่ยนขนาดฟอนต์เฉพาะในแถวไม่มีผลต่อฐานของหน่วยที่แผง"
+    ]
+  },
+  {
+    "id": "covered-controls",
+    "en": [
+      "Test the last control under an overlay",
+      "Focus the panel and press End, or scroll it all the way down by touch. After switching values, repeat the scroll. The old position may stop short of the new end.",
+      "If a toolbar overlaps the bottom, reserve actual space with padding so the last control can clear it. Set `scroll-padding-bottom` as well to guide scrolling to focused targets. That property adjusts the preferred viewing area without creating additional space after C. Tab through the controls and check that their focus outlines remain visible.",
+      "In the form, use Tab to reach Delivery and Space to select it. Scroll to the end and check the `8px` gap above the `44px` Reset bar. Remove just `padding-bottom`. The last row now ends behind Reset even at the maximum scroll offset. If the bar needs to grow as its text wraps, give it a separate layout row outside the scroller."
+    ],
+    "tw": [
+      "測試被工具列蓋住的最後一項",
+      "將焦點移到面板並按 End，或用觸控捲到底。切換數值後要再捲一次，舊位置可能還沒抵達新的底端。",
+      "若工具列蓋住底部，先用內距預留實際空間，讓最後一個控制項能捲到工具列上方。再用 `scroll-padding-bottom` 提示瀏覽器將焦點目標捲到適合的位置。這個屬性只調整偏好的可見區域，不會在 C 之後新增空間。用 Tab 逐一走過控制項，確認焦點輪廓線都看得見。",
+      "在表單中按 Tab 移到 Delivery，再按空白鍵勾選。捲到底，確認高 `44px` 的 Reset 按鈕上方留有 `8px`。只移除 `padding-bottom`。即使捲到底，最後一列的下緣仍會被 Reset 擋住。若按鈕文字換行時需要增高，請將按鈕移到捲動區外，獨占一列。"
+    ],
+    "cn": [
+      "测试被工具栏盖住的最后一项",
+      "将焦点移到面板并按 End，或用触控滚到底。切换数值后要再滚一次，旧位置可能还没到达新的底端。",
+      "如果工具栏盖住底部，先用内边距预留实际空间，让最后一个控件能滚到工具栏上方。再用 `scroll-padding-bottom` 提示浏览器将焦点目标滚到合适的位置。这个属性只调整首选可见区域，不会在 C 之后新增空间。用 Tab 逐一访问控件，确认焦点轮廓线都可见。",
+      "在表单中按 Tab 移到 Delivery，再按空格键勾选。滚到底，确认高 `44px` 的 Reset 按钮上方留有 `8px`。只移除 `padding-bottom`。即使滚到底，最后一行的下边缘仍会被 Reset 挡住。如果按钮文字换行时需要增高，请将按钮移到滚动区外，单独占一行。"
+    ],
+    "ja": [
+      "末尾の操作部が隠れないか確かめる",
+      "パネルにフォーカスして End キーを押すか、タッチ操作で最後までスクロールします。値を切り替えたらもう一度スクロールします。前の位置では新しい末尾に届かないことがあります。",
+      "下部にツールバーが重なるなら、最後の操作部がその上まで動けるようにパディングで場所を取ります。`scroll-padding-bottom` も指定し、フォーカス先を見やすい位置までスクロールするよう促します。このプロパティは望ましい表示範囲を調整しますが、C の後に空間は増やしません。Tab キーで移動し、各操作部のフォーカスの輪郭を確認します。",
+      "フォームで Tab キーを押して Delivery に移動し、スペースキーで選択します。末尾までスクロールし、高さ `44px` の Reset ボタンの上に `8px` 空くことを確かめます。`padding-bottom` だけを消すと、最後までスクロールしても最終行の下端が Reset の後ろに隠れます。文字の折り返しに合わせてボタンを高くする場合は、スクロール領域の外に専用の行を設けます。"
+    ],
+    "ko": [
+      "덮인 마지막 컨트롤 확인하기",
+      "패널에 포커스를 두고 End 키를 누르거나 터치로 끝까지 스크롤합니다. 값을 바꿨다면 다시 스크롤합니다. 이전 위치가 새 끝에 미치지 못할 수 있습니다.",
+      "도구 모음이 아래쪽을 덮는다면 마지막 컨트롤을 그 위로 올릴 수 있게 안쪽 여백으로 실제 공간을 확보합니다. `scroll-padding-bottom`도 지정해 포커스 대상이 잘 보이는 위치로 스크롤하도록 유도합니다. 이 속성은 적절한 표시 영역을 조정하지만 C 뒤에 공간을 더 만들지 않습니다. Tab으로 이동하며 각 컨트롤의 포커스 윤곽선이 보이는지 확인합니다.",
+      "양식에서 Tab을 눌러 Delivery로 이동하고 스페이스바로 선택하세요. 끝까지 스크롤해 높이 `44px`인 Reset 버튼 위에 `8px`이 남는지 확인합니다. `padding-bottom`만 지우면 끝까지 스크롤해도 마지막 행 아래쪽이 Reset 뒤에 가립니다. 글자가 줄바꿈될 때 버튼이 높아져야 한다면 스크롤 영역 밖에 별도 행을 두세요."
+    ],
+    "th": [
+      "ตรวจตัวควบคุมสุดท้ายเมื่อมีแถบซ้อนทับ",
+      "ย้ายโฟกัสไปที่แผงแล้วกด End หรือใช้การสัมผัสเลื่อนลงจนสุด เมื่อเปลี่ยนค่าให้เลื่อนอีกครั้ง ตำแหน่งเดิมอาจยังไม่ถึงจุดสิ้นสุดใหม่",
+      "หากแถบเครื่องมือทับด้านล่าง ให้กันพื้นที่จริงด้วยระยะขอบในเพื่อให้เลื่อนตัวควบคุมสุดท้ายพ้นแถบได้ ตั้ง `scroll-padding-bottom` ด้วยเพื่อช่วยให้เบราว์เซอร์เลื่อนไปยังเป้าหมายที่รับโฟกัสในตำแหน่งที่เหมาะสม พร็อพเพอร์ตีนี้ปรับบริเวณที่ควรแสดงโดยไม่เพิ่มพื้นที่หลัง C ลองกด Tab ผ่านตัวควบคุมแต่ละตัวและตรวจว่ายังเห็นเส้นโฟกัส",
+      "ในแบบฟอร์ม กด Tab ไปที่ Delivery แล้วกดแป้นเว้นวรรคเพื่อเลือก เลื่อนจนสุดแล้วตรวจว่ามีช่องว่าง `8px` เหนือปุ่ม Reset ที่สูง `44px` ลองลบแค่ `padding-bottom` ขอบล่างของแถวสุดท้ายจะอยู่หลังปุ่ม Reset แม้เลื่อนจนสุดแล้ว หากปุ่มต้องสูงขึ้นเมื่อข้อความตัดบรรทัด ให้แยกปุ่มไว้อีกแถวนอกพื้นที่เลื่อน"
+    ],
+    "css": ".alerts {\n  --bar: 44px;\n  position: relative;\n  width: min(100%, 240px);\n}\n.choices {\n  box-sizing: border-box;\n  height: 132px;\n  overflow-y: auto;\n  padding-bottom: calc(var(--bar) + 8px);\n  scroll-padding-bottom: calc(var(--bar) + 8px);\n}\n.choices label {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  min-height: 48px;\n  padding-inline: 8px;\n}\n.alerts button {\n  position: absolute;\n  inset: auto 0 0;\n  height: var(--bar);\n}",
+    "html": "<form class=\"alerts\">\n  <div class=\"choices\">\n    <label><input type=\"checkbox\" tabindex=\"0\">Orders</label>\n    <label><input type=\"checkbox\" tabindex=\"0\">Returns</label>\n    <label><input type=\"checkbox\" tabindex=\"0\">Delivery</label>\n  </div>\n  <button type=\"reset\" tabindex=\"0\">Reset</button>\n</form>",
+    "source": "https://www.w3.org/TR/css-scroll-snap-1/#scroll-padding"
+  }
+]

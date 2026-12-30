@@ -1,6 +1,6 @@
 ---
 title: "CSS Grid 該用 auto-fit 還是 auto-fill？"
-description: "在相同寬度下比較空白欄軌，找出兩種重複方式何時看起來一樣。"
+description: "在相同寬度下比較空欄，找出兩種重複方式何時看起來一樣。"
 ---
 import Diagram from '~/site/content/learn-css/components/Diagram.astro'
 import Example from '~/site/content/learn-css/components/Example.astro'
@@ -18,7 +18,13 @@ import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
 ## 動手試試 \{#try\}
 
-<Lab client:visible lesson="auto-fit" title="三個欄位只放兩個項目" caption="根元素字級為 16px 時，先讓網格至少寬 304px。切換兩種模式，再縮窄頁面。" />
+<Lab client:visible lesson="auto-fit" title="第三欄會怎麼變？" countLabel="卡片數量" caption="先放兩張卡片，切換模式比較 A 的寬度。再加到三張、四張。示範區窄於 304px 時會調低欄寬下限，讓三欄都放得下。" />
+
+## 怎麼看預覽區的數字？ \{#narrow-preview\}
+
+方塊下方第一個數字是 Grid 的內部寬度，第二個是 A 的實際渲染寬度。寬 304px、只有兩個項目時，切換重複方式。第一個數字不動，第二個會變。加到三個項目後，兩種模式分到的空間就一樣。加到四個時，D 會換到下一列，寬度仍和 A 相同。
+
+小螢幕上的示範會把欄寬下限調整為 `6rem` 和 `(100% - 16px) / 3` 中較小的值，保留第三個位置讓你比較。寬 240px 時，下限約為 74.7px。下方原生範例採用一般的固定下限，可以再試試放不下第三欄時會發生什麼事。
 
 ## 原生 CSS \{#css\}
 
@@ -26,14 +32,126 @@ import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
 ## Master CSS \{#master-example\}
 
-在父元素加上 `grid` 和 `gap(8)`。原生宣告 class 會保留巢狀的 repeat 和 minmax 函式。只要改變重複方式的關鍵字。
+在父元素加上 `grid` 和 `gap(8)`。原生宣告類別會保留巢狀的 repeat 和 minmax 函式。只要改變重複方式的關鍵字。
 
 <Example lesson="auto-fit" />
 
-若網格可能窄於 6rem，可用 `minmax(min(100%,6rem),1fr)` 讓單欄縮小。另行檢查無法斷行的長內容。
+查看父層產生的規則，確認欄軌範本包含選定的關鍵字。比較兩種寫法時，同一個元素一次只留一個設定欄軌範本的類別。
+
+## 在門檻前一個像素試試 \{#threshold-arithmetic\}
+
+這個範例只重複一種有固定下限的欄軌。把可用寬度加上一個間距，除以欄寬下限加一個間距，再無條件捨去小數。寬 303px 時，就是 `311 / 104`，差一點才到三，只能放兩欄。扣除間距後剩 295px，每欄分到 147.5px。兩種關鍵字的結果相同。
+
+到 304px，商數剛好是三。若採用 `auto-fill`，容器只多 1px，已有項目的每欄卻可能從 147.5px 縮到 96px。這個跳動很像樣式表裡設了斷點。其實這裡沒有媒體查詢，只是 Grid 剛好多放得下一欄。
+
+```html
+<section class="shelf"><div>A</div><div>B</div></section>
+```
+
+```css
+.shelf {
+  display: grid;
+  width: 303px;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+}
+```
+
+[技術資料 · www.w3.org](https://www.w3.org/TR/css-grid-2/#auto-repeat)
+
+## 排完項目再數哪些欄位被占用 \{#occupancy\}
+
+讓第一張卡片在 304px 的 Grid 裡跨兩欄。第二張會排到第三欄。雖然只有兩個元素，三欄卻全都被占用。A 寬 200px，裡面包含跨欄範圍內的 8px 間距。B 寬 96px。改成 `auto-fit` 也不會多出空間。
+
+放在同一個 Grid 裡的滿寬標題，很容易在不經意間造成這個結果。若標題從第 1 條線跨到第 -1 條線，就沒有空的重複欄軌了。若不希望標題影響卡片占用欄位的判斷，就把標題移到卡片的 Grid 外面。
+
+```html
+<div class="shelf"><div>A</div><div>B</div></div>
+```
+
+```css
+.shelf {
+  display: grid;
+  gap: 8px;
+  width: 304px;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+}
+.shelf > :first-child { grid-column: span 2; }
+```
+
+## 篩選掉的卡片還占空間嗎？ \{#hidden-items\}
+
+- `visibility: hidden` · 先放三張卡片。對 C 套用 `visibility: hidden`，它的盒子仍留在 Grid 裡。雖然看不見，第三欄依舊被占用，A 仍寬 96px。
+- `display: none` · 把 C 改成 `display: none`，它的盒子就不再參與排版。這個 `auto-fit` 範例裡，A 會長到 148px。若卡片只是暫時隱藏，請在隱藏裡面正被操作的控制項之前，先想好焦點要移到哪裡。
+- `position: absolute` · 絕對定位的子元素會脫離正常流程。在合適的包含區塊中，它可以依格線定位，卻不會讓重複欄軌保持占用。測量時要把流程內的項目和疊在上面的標章分開看。
+
+## 為什麼 repeat(auto-fit, 1fr) 無效？ \{#fixed-minimum\}
+
+瀏覽器要算出能重複幾次，得先有可以拿來計數的軌道尺寸。單獨的 `1fr` 表示等欄數確定後，再[分配剩餘空間](/learn-css/grid-fr)。把它寫成 `repeat(auto-fit, 1fr)`，整個重複寫法就無效。這裡用 `minmax(auto, 1fr)` 也缺少固定的一端。無效的宣告在排版前就會被排除。
+
+替重複的軌道指定具體下限，上限保留彈性。下限用來算數量，放完項目後再按比例分配空間。每次重複可以包含多條軌道，但一份軌道清單不能有兩組各自計數的自動重複。想保留常駐側欄，可以在一組自動重複旁放一個普通的固定欄。
+
+[技術資料 · www.w3.org](https://www.w3.org/TR/css-grid-2/#repeat-syntax)
+
+## Grid 檢查器裡的零代表什麼？ \{#collapsed-lines\}
+
+在寬 408px 的 Grid 裡放兩張卡片。下限 96px、間距 8px，可以重複四次。`auto-fill` 會列出四條 96px 的欄軌。改成 `auto-fit` 後，解析結果可能是 `200px 200px 0px 0px`。有項目的欄軌之間只剩一道間距。最後兩欄折疊，相鄰的間距也不再占空間。
+
+這些重複欄軌仍屬於明確定義的 Grid。折疊處還是有格線編號，所以好幾條線可能共用同一個座標。看到項目跨到第 `-1` 條線，請從明確定義的 Grid 尾端倒數。只看畫面上有幾張卡片，很難推算最後一條線的位置。
+
+[技術資料 · www.w3.org](https://www.w3.org/TR/css-grid-2/#explicit-grids)
+
+## 外框比最小欄寬還窄怎麼辦？ \{#smallest-host\}
+
+設定固定下限，就表示軌道不能再縮小。若整個清單只有 80px，下限卻是 96px，瀏覽器仍會建立一條軌道。這條 96px 的軌道會超出清單 16px。唯一的軌道已經放了卡片，折疊空軌也幫不上忙。
+
+像下例一樣，讓下限最多只到可用空間。這時會量到 80px。欄位邊界守住了，卡片裡的長商品編號卻仍可能突出。換上真實長度的編號，檢查卡片的自動最小尺寸，再判斷[編號能否在不得已時斷行](/learn-css/overflow-wrap)。
+
+```html
+<div class="shelf"><div class="sku">SKU-8654129731</div></div>
+```
+
+```css
+.shelf {
+  display: grid;
+  width: 80px;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
+}
+.sku { overflow-wrap: anywhere; }
+```
+
+## 少掉的 16px 在哪裡？ \{#inner-width\}
+
+設計稿標示卡片區寬 304px，實際擺了三張卡片，卻只排成兩欄。打開盒模型面板，外框確實是 304px，但卡片區套了 `box-sizing: border-box`，左右還各有 8px 的內距。欄軌和間距只能分到 288px。兩欄各寬 140px，第三張會換行。
+
+暫時把行內方向的內距設成零。若 C 回到第一列，就還原內距，在空間允許時把卡片區加寬到 320px。這樣內容區才有需要的 304px。測試放在面板裡的元件，先量它自己的內容區，直接代入檢視區寬度很容易高估欄數。
+
+```html
+<div class="shelf"><b>A</b><b>B</b><b>C</b></div>
+```
+
+```css
+.shelf {
+  box-sizing: border-box;
+  width: 304px;
+  padding-inline: 8px;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+}
+```
+
+## 搜尋結果陸續出現時怎麼選？ \{#loading-results\}
+
+假設商品區寬 304px，先收到一筆搜尋結果，接著又收到兩筆。用 `auto-fit` 時，第一張卡片起初占滿 304px。三張到齊後，寬度會降到 96px。若希望載入過程中價格、縮圖或按鈕都維持固定的欄寬，`auto-fill` 能從第一筆開始就預留位置。若是想讓兩塊摘要面板填滿空間，這種擴張反而很合適。
+
+也試試沒有結果的狀態。留在正常排版流程中、套用 `grid-column: 1 / -1` 的訊息會跨過每一欄。卡片出現時就移除訊息，或將狀態提示放在 Grid 外。若一直保留橫跨整列的提示，所有欄軌可能都會撐開，連下一列的排法也跟著改變。
 
 ## 延伸閱讀 \{#related\}
 
+- [CSS grid-template-columns 屬性](/learn-css/grid-template-columns)
+- [製作響應式卡片網格](/learn-css/intrinsic-card-grid)
 - [Flexbox 換行後 gap 如何分配？](/learn-css/gap)
 - [學習 CSS](/learn-css)
 - [宣告](/reference/rules/declarations)

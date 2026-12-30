@@ -11,40 +11,40 @@
     "after": "paint",
     "classes": "(contain:paint)",
     "html": "<section class=\"sample\"><b>A</b></section>",
-    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { width: 140px; height: 92px; } b { position: relative; top: 16px; left: 44px; }",
+    "css": "section { width: 140px; height: 92px; background: #8a98ae26; outline: 1px dashed #8493a8; } b { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; position: relative; top: 16px; left: 44px; }",
     "related": [
       "overflow",
       "isolation"
     ],
     "en": [
-      "Paint containment confines descendant painting to the container’s clipping boundary. It also creates a stacking context.",
+      "The contain property limits how a subtree affects the rest of a page. Paint containment clips descendant painting and creates a stacking context.",
       "Enable paint. The rightmost 44px of the shifted band disappear at the dashed edge, although the band retains its width.",
-      "A higher z-index cannot escape that clip. Keep menus that must extend outside in a separate layer."
+      "A higher z-index cannot escape that clip. If a menu must extend beyond the panel, move it outside the panel’s subtree."
     ],
     "tw": [
-      "繪製限制會將後代的繪製範圍限制在容器的裁切邊界內，也會建立堆疊上下文。",
+      "contain 限制元素及其後代影響頁面其他部分的方式。繪製限制會裁切後代繪製的內容，並建立堆疊上下文。",
       "啟用 paint。偏移後的橫條右側 44px 在虛線處消失，橫條寬度仍不變。",
-      "提高 z-index 無法突破裁切。需伸出外框的選單可另放在獨立圖層。"
+      "提高 z-index 無法突破裁切。需伸出外框的選單可移到面板的元素樹之外。"
     ],
     "ja": [
-      "描画の封じ込めは子孫の描画をコンテナーのクリップ境界に制限し、重ね合わせコンテキストも作ります。",
+      "contain は要素とその子孫がページのほかの部分に及ぼす影響を制限します。描画の封じ込めは子孫の描画を切り取り、重ね合わせコンテキストを作ります。",
       "paint にすると移動した帯の右側 44px が破線で切れ、幅自体は変わりません。",
-      "z-index を上げても切り抜きは解除できません。外に出すメニューは別の層に置きます。"
+      "z-index を上げても切り抜きは解除できません。外に開くメニューはパネルの子孫にならない位置に移します。"
     ],
     "cn": [
-      "绘制约束把后代的绘制范围限制在容器的裁剪边界内，也会创建层叠上下文。",
+      "contain 限制元素及其后代影响页面其他部分的方式。绘制包含会裁剪后代绘制的内容，并创建层叠上下文。",
       "启用 paint 后，右移的长条最右侧 44px 在虚线处消失，长条本身宽度不变。",
-      "提高 z-index 无法突破裁剪。要伸出容器的菜单可放在单独的层里。"
+      "提高 z-index 无法突破裁剪。要伸出面板的菜单可以移到面板的元素树之外。"
     ],
     "ko": [
-      "페인트 격리는 하위 요소의 그리기를 컨테이너의 잘림 경계 안으로 제한하고 쌓임 맥락을 만듭니다.",
-      "paint를 켜면 옮긴 띠의 오른쪽 44px가 점선에서 잘리지만 너비는 유지됩니다.",
-      "z-index를 높여도 잘림을 벗어날 수 없습니다. 밖으로 나와야 하는 메뉴는 별도 레이어에 둡니다."
+      "contain은 요소와 그 하위 요소가 페이지의 다른 부분에 미치는 영향을 제한합니다. 페인트 격리는 하위 요소의 그리기를 자르고 쌓임 맥락을 만듭니다.",
+      "paint를 켜면 옮긴 띠의 오른쪽 44px이 점선에서 잘리지만 너비는 유지됩니다.",
+      "z-index를 높여도 잘림을 벗어날 수 없습니다. 밖으로 펼칠 메뉴는 패널의 하위 트리 밖으로 옮깁니다."
     ],
     "th": [
-      "การจำกัดการวาดจะควบคุมการวาดองค์ประกอบลูกหลานให้อยู่ในขอบเขตการตัดของคอนเทนเนอร์และสร้างบริบทการซ้อน",
+      "contain จำกัดผลที่องค์ประกอบและลูกหลานมีต่อส่วนอื่นของหน้า การจำกัดการวาดจะตัดภาพที่ลูกหลานวาดและสร้างบริบทการซ้อน",
       "เปิด paint ส่วนขวาสุด 44px ของแถบที่เลื่อนจะหายไปที่เส้นประ แต่ความกว้างยังเท่าเดิม",
-      "เพิ่ม z-index ก็ไม่พ้นขอบตัด ให้วางเมนูที่ต้องยื่นออกมาในชั้นแยก"
+      "เพิ่ม z-index ก็ไม่พ้นขอบตัด ย้ายเมนูที่ต้องยื่นออกมาไปไว้นอกโครงสร้างย่อยของแผง"
     ]
   },
   {
@@ -58,39 +58,39 @@
     "after": "inline-size",
     "classes": "container-inline",
     "html": "<section class=\"sample\"><b>A</b><i>B</i></section>",
-    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { height: auto; } div { display: block; } @container (min-width: 180px) { b, i { display: inline-block; width: 76px; } }",
+    "css": "section { width: 200px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } @container (min-width: 180px) { b, i { display: inline-block; box-sizing: content-box; width: 76px; } }",
     "related": [
       "container-name",
       "container",
       "inline-size"
     ],
     "en": [
-      "Container-type makes an ancestor eligible for size queries. Inline-size is enough to test width in horizontal writing.",
+      "Container-type selects the kinds of queries an element can answer. Use inline-size to test the width of a horizontal card while letting its content determine the height.",
       "Choose inline-size on the 200px section. The 180px query now matches, arranging A and B side by side without resizing the viewport.",
       "Query a parent to style its children. A box cannot use itself as its own query container."
     ],
     "tw": [
-      "container-type 讓祖先元素可供尺寸查詢。水平書寫時，查寬度只需 inline-size。",
+      "container-type 決定元素可回應哪些容器查詢。若要查詢橫排卡片的寬度，同時讓內容決定高度，可用 inline-size。",
       "在 200px 的區段選擇 inline-size。180px 查詢現在符合條件，A 和 B 並排，無須改變檢視區大小。",
-      "查詢父元素來設定子元素樣式。方塊無法查詢自身作為自己的容器。"
+      "查詢父元素來設定子元素樣式。盒子不能當作自己的查詢容器。"
     ],
     "ja": [
-      "container-type は祖先をサイズクエリーの対象にします。横書きの幅なら inline-size で十分です。",
+      "container-type は要素が応答するコンテナークエリーの種類を決めます。横書きのカードで幅を調べ、高さは内容に任せるなら inline-size を使います。",
       "幅 200px の区画で inline-size を選ぶと 180px の条件が成立し、画面幅を変えずに A と B が並びます。",
       "親を照会して子にスタイルを当てます。自分自身は照会コンテナーにできません。"
     ],
     "cn": [
-      "container-type 让祖先元素可供尺寸查询。横向书写时查询宽度只需 inline-size。",
+      "container-type 决定元素能响应哪些容器查询。如果要查询横排卡片的宽度，同时让内容决定高度，可以用 inline-size。",
       "在 200px 的区块选择 inline-size。180px 的条件生效，A 和 B 并排，无须改变视口大小。",
       "查询父元素来设置子元素样式。盒子不能充当自己的查询容器。"
     ],
     "ko": [
-      "container-type으로 조상을 크기 쿼리 대상으로 만듭니다. 가로쓰기에서 너비를 확인하려면 inline-size면 충분합니다.",
+      "container-type은 요소가 응답할 수 있는 컨테이너 쿼리의 종류를 정합니다. 가로쓰기 카드에서 너비를 확인하고 높이는 내용에 맡기려면 inline-size를 씁니다.",
       "200px 영역에 inline-size를 선택하면 180px 조건이 맞아 화면 너비를 바꾸지 않고도 A와 B가 나란히 놓입니다.",
       "부모를 조회해 자식에 스타일을 적용합니다. 자기 자신은 쿼리 컨테이너로 쓸 수 없습니다."
     ],
     "th": [
-      "container-type ทำให้บรรพบุรุษเป็นเป้าหมายของคิวรีขนาด ในโหมดเขียนแนวนอนใช้ inline-size เพื่อตรวจความกว้างได้",
+      "container-type กำหนดชนิดคิวรีที่องค์ประกอบตอบได้ ใช้ inline-size เมื่อต้องการตรวจความกว้างของการ์ดแนวนอนโดยให้เนื้อหากำหนดความสูง",
       "เลือก inline-size ที่ส่วนกว้าง 200px เงื่อนไข 180px จะตรง ทำให้ A และ B อยู่ข้างกันโดยไม่เปลี่ยนขนาดวิวพอร์ต",
       "ให้ตรวจองค์ประกอบแม่เพื่อกำหนดสไตล์ลูก กล่องใช้ตัวเองเป็นคอนเทนเนอร์ของคิวรีไม่ได้"
     ]
@@ -106,38 +106,38 @@
     "after": "card",
     "classes": "(container-name:card)",
     "html": "<section class=\"sample\"><article><b>A</b></article></section>",
-    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { container-type: inline-size; } article { container-type: inline-size; width: 140px; } @container card (min-width: 180px) { b { padding-block: 24px; } }",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } section { container-type: inline-size; } article { container-type: inline-size; width: 140px; } @container card (min-width: 180px) { b { padding-block: 24px; } }",
     "related": [
       "container-type",
       "container"
     ],
     "en": [
-      "Name a query container when a nested component needs to measure a specific ancestor rather than the nearest eligible box.",
+      "Use container-name to name a query container. A named query selects the nearest ancestor with a matching name and a suitable type before it tests the size condition.",
       "Name the 200px section card. A gains vertical padding because the named query skips the unnamed 140px article.",
       "A name alone does not enable width queries. Keep inline-size on the section."
     ],
     "tw": [
-      "需要量測特定祖先時，可為查詢容器命名，避免選到最近的可用方塊。",
+      "用 container-name 為容器命名。具名查詢會選取名稱相符、類型支援該查詢的最近祖先，再檢查尺寸等條件。",
       "將 200px 區段命名為 card。具名查詢會略過未命名的 140px 文章，因此 A 增加上下內距。",
       "只有名稱無法啟用寬度查詢。請在區段保留 inline-size。"
     ],
     "ja": [
-      "特定の祖先を測りたい場合は、最も近い箱と区別できるようにコンテナーに名前を付けます。",
-      "200px の区画を card と名付けると、名前のない 140px の記事を飛ばして照会し、A の上下の余白が増えます。",
+      "container-name でコンテナーに名前を付けます。名前付きのクエリーは、名前と種類が合う最も近い祖先を選んでからサイズなどの条件を調べます。",
+      "200px の区画を card と名付けると、名前のない 140px の記事を飛ばして照会し、A の上下のパディングが増えます。",
       "名前だけでは幅を照会できません。区画に inline-size を残します。"
     ],
     "cn": [
-      "要测量指定祖先时，可为查询容器命名，避免选中最近的可用盒子。",
+      "用 container-name 给容器命名。具名查询会选择名称匹配、类型支持该查询的最近祖先，再检查尺寸等条件。",
       "把 200px 的区块命名为 card。命名查询跳过未命名的 140px 文章，A 的上下内边距随之增加。",
       "仅有名称无法启用宽度查询。区块上还需保留 inline-size。"
     ],
     "ko": [
-      "특정 조상을 측정하려면 가까운 상자와 구별되도록 쿼리 컨테이너에 이름을 지정합니다.",
-      "200px 영역을 card로 지정합니다. 이름이 없는 140px 글을 건너뛰고 조회하므로 A의 위아래 안쪽 여백이 늘어납니다.",
+      "container-name으로 쿼리 컨테이너에 이름을 붙입니다. 이름을 지정한 쿼리는 이름과 유형이 맞는 가장 가까운 조상을 고른 뒤 크기 등의 조건을 검사합니다.",
+      "200px 영역을 card로 지정합니다. 이름이 없는 140px `article`을 건너뛰고 조회하므로 A의 위아래 안쪽 여백이 늘어납니다.",
       "이름만으로 너비를 조회할 수 없습니다. 영역에 inline-size를 유지합니다."
     ],
     "th": [
-      "ตั้งชื่อคอนเทนเนอร์เมื่อต้องการวัดบรรพบุรุษเฉพาะตัวแทนกล่องที่เข้าเงื่อนไขใกล้ที่สุด",
+      "ใช้ container-name ตั้งชื่อคอนเทนเนอร์ คิวรีที่ระบุชื่อจะเลือกองค์ประกอบบรรพบุรุษที่ใกล้ที่สุดซึ่งมีชื่อและชนิดตรงตามที่ต้องการ แล้วจึงตรวจเงื่อนไข เช่น ขนาด",
       "ตั้งชื่อส่วนกว้าง 200px ว่า card คิวรีที่ระบุชื่อจะข้ามบทความกว้าง 140px ที่ไม่มีชื่อ ทำให้ A มีระยะขอบในแนวตั้งเพิ่มขึ้น",
       "ชื่ออย่างเดียวไม่เปิดใช้คิวรีความกว้าง ให้คง inline-size ไว้ที่ส่วนนี้"
     ]
@@ -169,7 +169,7 @@
       "只寫 card 會將省略的類型重設為 normal。要保留現有尺寸查詢請單獨用 container-name。"
     ],
     "ja": [
-      "container は名前とスラッシュの後のクエリー種別を一つの宣言にまとめます。",
+      "container はコンテナーの名前と種類を一つの宣言にまとめます。名前の後にスラッシュで区切って種類を指定します。",
       "card / inline-size を選ぶと名前付きの幅の条件が成立し、補助ラベル B が隠れます。",
       "card だけを書くと種別が normal に戻ります。既存のサイズ照会を保つには container-name を使います。"
     ],
@@ -200,7 +200,7 @@
     "after": "hidden",
     "classes": "(content-visibility:hidden)",
     "html": "<section class=\"sample\"><b>A</b><i>B</i></section>",
-    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: grid; place-content: center; gap: 8px; border: 2px solid #7088a8; }",
+    "css": "section { box-sizing: content-box; width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: grid; place-content: center; gap: 8px; border: 2px solid #7088a8; }",
     "related": [
       "contain",
       "display",
@@ -242,13 +242,14 @@
     "values": [
       "none",
       "\"+\"",
-      "normal"
+      "normal",
+      "\"\""
     ],
     "before": "none",
     "after": "\"+\"",
     "classes": "(content:'+')::before",
     "html": "<b class=\"sample\">A</b>",
-    "css": "b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } b { width: 100px; } b::before { color: #375b8f; margin-right: 8px; }",
+    "css": "b { display: block; box-sizing: content-box; width: 100px; padding: 6px; font: 600 16px/20px system-ui; background: #c8deff; color: #173659; } b::before { color: #375b8f; margin-right: 8px; }",
     "related": [
       "display",
       "counter-increment"
@@ -260,8 +261,8 @@
       "Keep essential information in the HTML. Generated text may be exposed inconsistently by assistive technology."
     ],
     "tw": [
-      "用 content 在虛擬元素中插入裝飾符號，原標籤的文字節點維持不變。",
-      "選擇加引號的加號。A 左邊多出一個行內方塊，並帶有 8px 外距。",
+      "用 content 在偽元素中插入裝飾符號，原標籤的文字節點維持不變。",
+      "選擇加引號的加號。A 左邊多出一個行內盒子，並帶有 8px 外距。",
       "必要資訊請放在 HTML。輔助技術讀取產生的文字時，結果可能不一致。"
     ],
     "ja": [
@@ -281,7 +282,7 @@
     ],
     "th": [
       "ใช้ content กับองค์ประกอบเทียมเพื่อแทรกสัญลักษณ์ตกแต่งหน้าป้ายโดยไม่เปลี่ยนโหนดข้อความ",
-      "เลือกเครื่องหมายบวกในเครื่องหมายคำพูด กล่องอินไลน์จะปรากฏทางซ้ายของ A พร้อมระยะขอบ 8px",
+      "เลือกเครื่องหมายบวกในเครื่องหมายคำพูด กล่องอินไลน์จะปรากฏทางซ้ายของ A พร้อมระยะขอบนอก 8px",
       "เก็บข้อมูลสำคัญใน HTML เพราะเทคโนโลยีสิ่งอำนวยความสะดวกอาจถ่ายทอดข้อความที่สร้างขึ้นต่างกัน"
     ]
   },
@@ -296,41 +297,41 @@
     "before": "hidden",
     "after": "auto",
     "classes": "overflow-x-auto",
-    "html": "<section class=\"sample\" tabindex=\"0\"><b>A</b><i>B</i><b>C</b></section>",
-    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: flex; height: 72px; } b, i { flex: 0 0 84px; }",
+    "html": "<section class=\"sample\" aria-label=\"A–C\" tabindex=\"0\"><b>A</b><i>B</i><b>C</b></section>",
+    "css": "section { width: 200px; height: 72px; display: flex; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { box-sizing: content-box; flex: 0 0 84px; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }",
     "related": [
       "overflow-y",
-      "overflow",
+      "clip-sticky-scroll",
       "min-width"
     ],
     "en": [
       "Overflow-x controls access to content beyond the left and right edges of a box.",
-      "Choose auto, focus the strip and press the right arrow. C slides into view because three 96px tiles exceed the 200px frame.",
+      "Choose auto and scroll the strip to the right. C slides into view because three 96px tiles exceed the 200px frame.",
       "A hidden scrollbar does not prove the content fits. Compare scrollWidth with clientWidth in developer tools."
     ],
     "tw": [
-      "overflow-x 控制如何存取超出方塊左右邊緣的內容。",
-      "選擇 auto，將焦點移到橫條並按向右鍵。三個 96px 的方塊超過 200px 外框，捲動後就看得到 C。",
+      "overflow-x 控制如何存取超出盒子左右邊緣的內容。",
+      "選擇 auto，向右捲動橫列。三張 96px 的卡片超出 200px 的框，所以捲動時 C 會逐漸露出。",
       "看不到捲軸不代表內容放得下。請在開發者工具比較 scrollWidth 和 clientWidth。"
     ],
     "ja": [
-      "overflow-x は箱の左右を超えた内容へのアクセスを制御します。",
-      "auto を選んで帯にフォーカスし、右矢印を押します。96px のタイル三つが 200px を超えるため、スクロールで C が現れます。",
-      "スクロールバーが見えなくても収まるとは限りません。開発ツールで scrollWidth と clientWidth を比べます。"
+      "overflow-x はボックスの左右を超えた内容へのアクセスを制御します。",
+      "auto を選んで右にスクロールします。幅 96px のタイル 3 枚が 200px の枠を超えるため、C が見えてきます。",
+      "スクロールバーが見えなくても収まるとは限りません。開発者ツールで scrollWidth と clientWidth を比べます。"
     ],
     "cn": [
       "overflow-x 控制如何访问超出盒子左右边缘的内容。",
-      "选择 auto，让横条获得焦点后按向右键。三个 96px 的方块超过 200px 的框宽，滚动后便能看见 C。",
+      "选择 auto，向右滚动横排。三张 96px 的卡片超出 200px 的边框范围，所以滚动时 C 会逐渐露出。",
       "没有可见滚动条并不代表内容放得下。请在开发者工具中比较 scrollWidth 和 clientWidth。"
     ],
     "ko": [
       "overflow-x는 상자의 좌우를 벗어난 내용에 접근하는 방식을 정합니다.",
-      "auto를 선택하고 띠에 초점을 둔 뒤 오른쪽 화살표를 누릅니다. 96px 타일 세 개가 200px 틀보다 넓어 스크롤하면 C가 보입니다.",
-      "스크롤 막대가 보이지 않아도 넘칠 수 있습니다. 개발자 도구에서 scrollWidth와 clientWidth를 비교합니다."
+      "auto를 선택하고 오른쪽으로 스크롤합니다. 너비가 96px인 타일 세 개가 200px 프레임을 넘어가므로 C가 서서히 나타납니다.",
+      "스크롤바가 보이지 않아도 넘칠 수 있습니다. 개발자 도구에서 scrollWidth와 clientWidth를 비교합니다."
     ],
     "th": [
       "overflow-x ควบคุมการเข้าถึงเนื้อหาที่เกินขอบซ้ายขวาของกล่อง",
-      "เลือก auto โฟกัสที่แถบแล้วกดลูกศรขวา ช่องขนาด 96px สามช่องกว้างเกินกรอบ 200px เมื่อเลื่อนจึงเห็น C",
+      "เลือก auto แล้วเลื่อนแถบไปทางขวา จะเห็น C ค่อย ๆ ปรากฏเพราะช่องกว้าง 96px สามช่องรวมกันกว้างกว่ากรอบ 200px",
       "แม้ไม่เห็นแถบเลื่อนเนื้อหาก็อาจล้นได้ เปรียบเทียบ scrollWidth กับ clientWidth ในเครื่องมือสำหรับนักพัฒนา"
     ]
   },
@@ -345,8 +346,8 @@
     "before": "visible",
     "after": "auto",
     "classes": "overflow-y-auto",
-    "html": "<section class=\"sample\" tabindex=\"0\"><b>A</b><i>B</i><b>C</b><i>D</i></section>",
-    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { height: 80px; }",
+    "html": "<section class=\"sample\" aria-label=\"A–D\" tabindex=\"0\"><b>A</b><i>B</i><b>C</b><i>D</i></section>",
+    "css": "section { width: 200px; height: 80px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }",
     "related": [
       "height",
       "max-height",
@@ -374,7 +375,7 @@
     ],
     "ko": [
       "높이가 제한된 목록에서 행이 넘치면 overflow-y로 세로 스크롤 영역을 만듭니다.",
-      "auto를 선택하면 점선 안에서 스크롤해야 D가 보입니다. 틀의 높이는 80px를 유지합니다.",
+      "auto를 선택하면 점선 안에서 스크롤해야 D가 보입니다. 틀의 높이는 80px을 유지합니다.",
       "높이가 자동이고 상한이 없으면 목록 자체가 늘어납니다. 스크롤을 확인하기 전에 높이를 제한합니다."
     ],
     "th": [
@@ -406,12 +407,12 @@
       "If every detail matters, keep contain and accept the empty bands above and below."
     ],
     "tw": [
-      "圖片比例和方塊不同時，object-fit 決定圖片如何填入，方塊尺寸不變。",
+      "圖片比例和盒子不同時，object-fit 決定圖片如何填入，盒子尺寸不變。",
       "從 contain 切到 cover。圓形保持正圓並放大，兩側標記被裁掉。",
       "若每個細節都重要，請保留 contain，並接受上下留白。"
     ],
     "ja": [
-      "画像と箱の縦横比が違う場合、object-fit は箱の寸法を変えずに画像の収め方を決めます。",
+      "画像とボックスの縦横比が違う場合、object-fit はボックスの寸法を変えずに画像の収め方を決めます。",
       "contain を cover にすると円は丸いまま大きくなり、両端の印は切れます。",
       "細部をすべて残したいなら contain を使い、上下の余白を許容します。"
     ],
@@ -451,32 +452,32 @@
     "en": [
       "Use object-position to keep a subject visible when an image is cropped inside its box.",
       "Choose right. The circle near the source image’s right edge enters the frame and the center line slides left. The scale stays constant.",
-      "Position changes are invisible on an axis where the fitted image and the box have exactly the same size."
+      "Percentages have no effect on an axis where the fitted image and the box have exactly the same size. A length can still shift the image."
     ],
     "tw": [
-      "圖片在方塊中被裁切時，可用 object-position 保留主體。",
+      "圖片在盒子中被裁切時，可用 object-position 保留主體。",
       "選擇 right。原圖右緣附近的圓形進入畫面，中線左移，縮放比例不變。",
-      "若圖片調整後在某軸的尺寸與方塊完全相同，沿該軸調整位置就看不出差異。"
+      "圖片縮放後若在某一軸與盒子等長，該軸的百分比就不起作用。指定長度仍能移動圖片。"
     ],
     "ja": [
-      "画像が箱で切り抜かれる場合は object-position で被写体を見える位置に保ちます。",
+      "画像がボックスで切り抜かれる場合は object-position で被写体を見える位置に保ちます。",
       "right にすると原画像の右端近くの円が現れ、中央線が左へ移ります。倍率は変わりません。",
-      "画像と箱の寸法が一致する軸では位置の変化が見えません。"
+      "画像を収めた後にボックスと同じ長さになる軸では、パーセント値を変えても動きません。長さを指定すれば移動できます。"
     ],
     "cn": [
       "图片在盒子里被裁剪时，可用 object-position 保留主体。",
       "选择 right，原图右边附近的圆形进入画面，中线左移，缩放比例不变。",
-      "若调整后的图片和盒子在某一轴上尺寸相同，沿该轴调整位置就看不出变化。"
+      "图片缩放后若在某一轴与盒子等长，该轴的百分比就不起作用。指定长度仍能移动图片。"
     ],
     "ko": [
       "상자 안에서 이미지가 잘릴 때 object-position으로 피사체가 보이도록 합니다.",
       "right를 선택하면 원본 오른쪽의 원이 보이고 중앙선은 왼쪽으로 이동합니다. 배율은 그대로입니다.",
-      "맞춰진 이미지와 상자의 크기가 같은 축에서는 위치 변화가 보이지 않습니다."
+      "크기를 맞춘 이미지와 상자의 길이가 같은 축에서는 백분율을 바꿔도 움직이지 않습니다. 길이를 지정하면 여전히 이동할 수 있습니다."
     ],
     "th": [
       "ใช้ object-position ให้ยังเห็นจุดสำคัญเมื่อภาพถูกตัดในกล่อง",
       "เลือก right วงกลมใกล้ขอบขวาของภาพต้นฉบับจะเข้ามาในกรอบ เส้นกลางเลื่อนไปซ้ายโดยอัตราขยายเท่าเดิม",
-      "หากภาพที่ปรับแล้วมีขนาดเท่ากับกล่องในแกนใด การเปลี่ยนตำแหน่งตามแกนนั้นจะมองไม่เห็น"
+      "หลังปรับขนาด ถ้าภาพกับกล่องยาวเท่ากันในแกนใด เปอร์เซ็นต์จะไม่มีผลในแกนนั้น แต่ยังเลื่อนภาพด้วยค่าความยาวได้"
     ]
   },
   {
@@ -489,14 +490,14 @@
     "after": "fixed",
     "classes": "(table-layout:fixed)",
     "html": "<table class=\"sample\"><tr><td>A</td><td>B</td></tr><tr><td>1234567890123456</td><td>C</td></tr></table>",
-    "css": "table { width: 200px; border-spacing: 4px; } td { padding: 6px; background: #c8deff; color: #173659; overflow-wrap: break-word; }",
+    "css": "table { width: 200px; border-collapse: separate; border-spacing: 4px; } td { padding: 6px; background: #c8deff; color: #173659; overflow-wrap: break-word; }",
     "related": [
       "width",
       "overflow-wrap"
     ],
     "en": [
       "Table-layout controls how a table chooses column widths. Fixed layout uses a known table width and early column information.",
-      "Choose fixed. With no explicit column widths, the two columns share space equally. The later number wraps inside the first cell.",
+      "Choose fixed. With no explicit column widths, the two columns share space equally. The long number wraps in the first column of the second row.",
       "Set the table width explicitly. Leaving it automatic can keep the browser on automatic layout."
     ],
     "tw": [
@@ -520,9 +521,9 @@
       "표 너비를 명시합니다. 자동 너비에서는 자동 배치가 유지될 수 있습니다."
     ],
     "th": [
-      "table-layout ควบคุมการคำนวณความกว้างคอลัมน์ของตาราง เค้าโครงคงที่ใช้ความกว้างตารางที่ทราบและข้อมูลคอลัมน์ช่วงต้น",
+      "table-layout ควบคุมการคำนวณความกว้างคอลัมน์ของตาราง เลย์เอาต์คงที่ใช้ความกว้างตารางที่ทราบและข้อมูลคอลัมน์ช่วงต้น",
       "เลือก fixed เมื่อไม่ได้ระบุความกว้างแต่ละคอลัมน์ ทั้งสองจะแบ่งพื้นที่เท่ากัน ตัวเลขยาวในแถวถัดไปจะขึ้นบรรทัดใหม่ในคอลัมน์แรก",
-      "ระบุความกว้างตารางให้ชัด หากปล่อยเป็นอัตโนมัติเบราว์เซอร์อาจยังใช้เค้าโครงอัตโนมัติ"
+      "ระบุความกว้างตารางให้ชัด หากปล่อยเป็นอัตโนมัติเบราว์เซอร์อาจยังใช้เลย์เอาต์อัตโนมัติ"
     ]
   }
 ]

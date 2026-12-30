@@ -1,0 +1,6 @@
+@layer components.site {
+  /* Keep the shared prose markers and link decorations on narrow screens. */
+  [data-lesson-links] > :is(li, a) { text-wrap: balance; }
+  [data-lesson-links]:lang(ko) { word-break: keep-all; }
+  [data-lesson-links]:lang(ja) { line-break: strict; word-break: auto-phrase; }
+}

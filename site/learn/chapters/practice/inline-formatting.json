@@ -1,0 +1,105 @@
+[
+  {
+    "id": "space-left-after-a",
+    "en": [
+      "How much room remains after A?",
+      "In this monospace sample A and the following space use `2ch`. The four letters in the highlight and their three spaces need `7ch`. The two ends of the highlight add `0.5ch` each. The complete label therefore needs `8ch`, while the `9.25ch` line has only `7.25ch` left.",
+      "An inline span can use that partial space. B, C and D stay on the first line and E continues on the next. With `inline-block` the whole label moves to a fresh line. That leaves too little room for a space and F, so F takes a third line."
+    ],
+    "tw": [
+      "A 後面還剩多少位置",
+      "這個等寬字型範例裡，A 和後面的空格共占 `2ch`。底色裡的四個字母和三個空格需要 `7ch`，兩端還各有 `0.5ch` 的內距。完整標籤共需 `8ch`，但 `9.25ch` 寬的一行只剩下 `7.25ch`。",
+      "行內的 span 可以利用這段餘裕。B、C、D 留在第一行，E 接到下一行。改成 `inline-block`，整個標籤會移到新的一行。餘下的位置放不下空格和 F，於是 F 來到第三行。"
+    ],
+    "cn": [
+      "A 后面还剩多少空间",
+      "这个等宽字体示例里，A 和后面的空格共占 `2ch`。底色里的四个字母和三个空格需要 `7ch`，两端还各有 `0.5ch` 内边距。完整标签共需 `8ch`，但 `9.25ch` 宽的一行只剩 `7.25ch`。",
+      "行内的 span 可以利用这段剩余空间。B、C、D 留在第一行，E 接到下一行。改成 `inline-block`，整个标签会移到新的一行。剩下的位置放不下空格和 F，于是 F 来到第三行。"
+    ],
+    "ja": [
+      "A の後に残る幅",
+      "この等幅フォントでは A と直後の空白で `2ch` を使います。色を付けた部分の英字 4 個と空白 3 個で `7ch`、さらに両端に `0.5ch` ずつパディングがあります。ラベル全体には `8ch` 必要ですが、幅 `9.25ch` の行には `7.25ch` しか残っていません。",
+      "行内の span はこの空きを使えます。B、C、D は 1 行目に残り、E が次の行に続きます。`inline-block` にするとラベルごと次の行に移ります。残りに空白と F が収まらず、F が 3 行目に来ます。"
+    ],
+    "ko": [
+      "A 뒤에 남는 너비",
+      "이 고정폭 글꼴 예제에서 A와 뒤따르는 공백은 `2ch`를 씁니다. 배경색이 있는 글자 네 개와 공백 세 개가 `7ch`를 차지하고 양 끝에 패딩이 `0.5ch`씩 있습니다. 레이블 전체에는 `8ch`가 필요하지만 `9.25ch` 너비의 줄에 남은 공간은 `7.25ch`입니다.",
+      "인라인 span은 그 여백을 쓸 수 있습니다. B, C, D는 첫 줄에 남고 E는 다음 줄에 이어집니다. `inline-block`을 쓰면 레이블 전체가 다음 줄로 옮겨 갑니다. 남는 자리에 공백과 F가 들어가지 않아 F는 셋째 줄에 놓입니다."
+    ],
+    "th": [
+      "เหลือที่เท่าไรหลัง A",
+      "ในตัวอย่างที่ใช้ฟอนต์ความกว้างคงที่นี้ A กับช่องว่างที่ตามมาใช้ `2ch` ตัวอักษรสี่ตัวกับช่องว่างสามตัวในส่วนที่มีสีพื้นต้องการ `7ch` ปลายทั้งสองมีระยะด้านในอีกข้างละ `0.5ch` ป้ายทั้งชิ้นจึงต้องใช้ `8ch` แต่บรรทัดกว้าง `9.25ch` เหลือพื้นที่เพียง `7.25ch`",
+      "องค์ประกอบ span แบบอินไลน์ใช้พื้นที่ส่วนนี้ได้ B, C และ D อยู่บรรทัดแรก ส่วน E ต่อที่บรรทัดถัดไป เมื่อใช้ `inline-block` ป้ายจะย้ายลงไปทั้งชิ้น พื้นที่ที่เหลือไม่พอสำหรับช่องว่างกับ F ดังนั้น F จึงไปอยู่บรรทัดที่สาม"
+    ],
+    "source": "https://www.w3.org/TR/CSS22/visuren.html#inline-formatting"
+  },
+  {
+    "id": "two-counts",
+    "en": [
+      "Count fragments separately from text lines",
+      "Inspect the highlighted span. In a console that binds `$0` to the selected element, read `$0.getClientRects().length`. At the starting width you should see two rectangles for `inline` and one for `inline-block`. The bounding rectangle alone would hide this difference.",
+      "Narrow the container to `7.25ch` in the second mode. The span still gives one rectangle. Inside it, E drops below B, C and D. The box now contains two lines of its own. At `32px` per line the complete section is `128px` tall, including the lines for A and F."
+    ],
+    "tw": [
+      "分別計算片段和文字行數",
+      "選取有底色的 span。如果主控台用 `$0` 代表所選元素，可以讀取 `$0.getClientRects().length`。在起始寬度下，`inline` 有兩個矩形，`inline-block` 有一個。只量包住整體的矩形會看不出這個差別。",
+      "在第二種模式下把容器縮到 `7.25ch`。span 仍只有一個矩形，裡面的 E 卻移到 B、C、D 下方。盒子內部有了自己的兩行文字。每行高 `32px`，連同 A 和 F 各自的一行，整個區段高 `128px`。"
+    ],
+    "cn": [
+      "分别计算片段和文字行数",
+      "选中带底色的 span。如果控制台用 `$0` 表示选中的元素，可以读取 `$0.getClientRects().length`。在起始宽度下，`inline` 有两个矩形，`inline-block` 有一个。只测量整体的包围矩形会看不出这个差别。",
+      "在第二种模式下把容器缩到 `7.25ch`。span 仍然只有一个矩形，里面的 E 却移到了 B、C、D 下方。盒子内部有了自己的两行文字。每行高 `32px`，连同 A 和 F 各自占的一行，整个区段高 `128px`。"
+    ],
+    "ja": [
+      "断片と文字の行数を別々に数える",
+      "背景色の付いた span を選択します。選択した要素を `$0` で参照できるコンソールで `$0.getClientRects().length` を調べます。元の幅では `inline` が矩形二つ、`inline-block` が一つです。全体を囲む矩形だけではこの違いを見落とします。",
+      "後者のままコンテナーを `7.25ch` に狭めます。span の矩形は一つですが、中では E が B、C、D の下に来ます。ボックス内に 2 行できました。1 行が `32px` なので、A と F の行を含めてセクション全体は高さ `128px` になります。"
+    ],
+    "ko": [
+      "조각 수와 텍스트 줄 수 따로 세기",
+      "배경색이 있는 span을 선택합니다. 콘솔에서 선택한 요소를 `$0`으로 참조할 수 있다면 `$0.getClientRects().length`를 확인하세요. 처음 너비에서 `inline`은 사각형이 두 개, `inline-block`은 한 개입니다. 전체를 둘러싼 사각형 하나만 재면 이 차이를 놓칩니다.",
+      "두 번째 모드에서 컨테이너를 `7.25ch`로 줄이세요. span은 여전히 사각형 하나지만 안에서 E가 B, C, D 아래로 내려갑니다. 상자 안에 자체적으로 두 줄이 생깁니다. 줄 높이가 `32px`이므로 A와 F가 차지한 줄까지 포함하면 전체 구역의 높이는 `128px`입니다."
+    ],
+    "th": [
+      "แยกจำนวนชิ้นส่วนจากจำนวนบรรทัด",
+      "เลือก span ที่มีสีพื้น ถ้าคอนโซลใช้ `$0` แทนองค์ประกอบที่เลือกได้ ให้อ่าน `$0.getClientRects().length` ที่ความกว้างเริ่มต้น `inline` ให้สี่เหลี่ยมสองรูป ส่วน `inline-block` ให้รูปเดียว ถ้าวัดเฉพาะกรอบรวมจะมองไม่เห็นความต่างนี้",
+      "ในโหมดที่สอง ลองลดความกว้างคอนเทนเนอร์เหลือ `7.25ch` องค์ประกอบ span ยังมีกรอบเดียว แต่ E ภายในจะลงไปอยู่ใต้ B, C และ D กล่องจึงมีข้อความสองบรรทัดของตัวเอง เมื่อแต่ละบรรทัดสูง `32px` รวมบรรทัดของ A และ F แล้วทั้งส่วนสูง `128px`"
+    ],
+    "css": "section {\n  font: 20px/1.6 monospace;\n  width: 7.25ch;\n}\nspan {\n  display: inline-block;\n  padding-inline: .5ch;\n  background: #d1e9f9;\n  color: #164874;\n}",
+    "html": "<section>A <span>B C D E</span> F</section>",
+    "source": "https://www.w3.org/TR/CSS22/visudet.html#inlineblock-width"
+  },
+  {
+    "id": "choose-a-label",
+    "en": [
+      "A highlighted phrase or a status label?",
+      "An inline highlight lets the sentence fill the available measure. With the default `box-decoration-break: slice`, the inline padding appears at the very start and end of the phrase. Look at the left edge of E on the second line.",
+      "Choose `inline-block` for a short status label that needs its outline kept in one piece. Check translations before adding `white-space: nowrap`. A label wider than the entire column then has nowhere to break."
+    ],
+    "tw": [
+      "重點片語或狀態標籤",
+      "替句中片語加底色時，用行內排版能充分利用行寬。預設的 `box-decoration-break: slice` 只在整段片語的開頭和結尾保留行內方向的內距。觀察第二行 E 的左緣就看得出來。",
+      "短狀態標籤若要保持外框完整，可以用 `inline-block`。加上 `white-space: nowrap` 前先看看各語言的譯文。若標籤比整欄還寬，這時就沒有地方可以斷行了。"
+    ],
+    "cn": [
+      "重点短语还是状态标签",
+      "给句中短语加底色时，用行内布局可以充分利用行宽。默认的 `box-decoration-break: slice` 只在整个短语的开头和结尾保留行内方向的内边距。观察第二行 E 的左边缘就能看出来。",
+      "短状态标签如果需要保持外框完整，可以用 `inline-block`。加上 `white-space: nowrap` 前先检查不同语言的译文。如果标签比整栏还宽，这时就没有地方可以换行了。"
+    ],
+    "ja": [
+      "語句の強調と状態ラベル",
+      "文中の語句を行内で強調すると、行の残り幅を活用できます。既定の `box-decoration-break: slice` では行内方向のパディングが語句全体の先頭と末尾にだけ付きます。2 行目の E の左端を見てください。",
+      "短い状態ラベルの枠を一つに保つなら `inline-block` が使えます。`white-space: nowrap` を加える前に各言語の訳を確認しましょう。列幅より長いラベルは折り返す場所がなくなります。"
+    ],
+    "ko": [
+      "구절 강조와 상태 레이블",
+      "문장 속 구절에 인라인 배경을 넣으면 남은 줄 너비를 활용할 수 있습니다. 기본값 `box-decoration-break: slice`에서는 인라인 방향 패딩이 구절 전체의 시작과 끝에만 생깁니다. 둘째 줄 E의 왼쪽을 보세요.",
+      "짧은 상태 레이블의 윤곽을 하나로 유지해야 한다면 `inline-block`을 쓰세요. `white-space: nowrap`을 추가하기 전에 각 언어의 번역을 확인하세요. 레이블이 열 전체보다 길면 줄을 바꿀 곳이 없어집니다."
+    ],
+    "th": [
+      "วลีเน้นสีหรือป้ายสถานะ",
+      "การเน้นวลีแบบอินไลน์ช่วยให้ประโยคใช้ความกว้างที่เหลือในบรรทัดได้ ค่าเริ่มต้น `box-decoration-break: slice` จะเว้นระยะด้านในตามแนวอินไลน์เฉพาะต้นกับท้ายวลีทั้งหมด สังเกตขอบซ้ายของ E ในบรรทัดที่สอง",
+      "เลือก `inline-block` สำหรับป้ายสถานะสั้นที่ต้องการให้กรอบอยู่ครบชิ้น ตรวจคำแปลแต่ละภาษาก่อนเพิ่ม `white-space: nowrap` เพราะถ้าป้ายกว้างเกินทั้งคอลัมน์ก็จะไม่มีจุดให้ตัดบรรทัด"
+    ]
+  }
+]

@@ -1,0 +1,191 @@
+[
+  {
+    "id": "departure-board",
+    "en": [
+      "Read the departure board one line at a time",
+      "The first line has room for 11 monospace characters. Next takes four positions. With the usual English rules the browser cannot fit the next word in the space left over. It starts departure on line two. That leaves a short first line, but every word is easy to recognize.",
+      "Apply `(word-break:break-all)` to the message. Now the browser can use the space after Next and put depart at the end of that line. The second line begins with ure. The text can fit in fewer lines even though there is no change in type size. Decide whether saving that line is worth making passengers piece the word back together."
+    ],
+    "tw": [
+      "逐行看懂班次看板",
+      "第一行容得下 11 個等寬字元。Next 占了四格。依一般英文斷行規則，剩下的空間放不下下一個單字，瀏覽器會讓 departure 從第二行開始。第一行雖短，每個單字都容易辨認。",
+      "把 `(word-break:break-all)` 套用到訊息上。現在瀏覽器可以利用 Next 後面的空間，把 depart 放在第一行末尾，第二行從 ure 開始。字級不變，文字卻能少占一行。省下這一行，是否值得讓乘客自己拼回單字？"
+    ],
+    "cn": [
+      "逐行看懂班次信息牌",
+      "第一行能放下 11 个等宽字符。Next 占了四格。按照普通英文断行规则，剩下的空间放不下下一个词，浏览器会让 departure 从第二行开始。第一行虽短，每个单词都容易辨认。",
+      "把 `(word-break:break-all)` 应用到消息上。现在浏览器可以利用 Next 后面的空间，把 depart 放在第一行末尾，第二行从 ure 开始。字号不变，文字却能少占一行。省下这一行，是否值得让乘客自己拼回单词？"
+    ],
+    "ja": [
+      "出発案内を 1 行ずつ読む",
+      "1 行目には等幅で 11 文字入ります。Next で 4 文字分使います。通常の英語の規則では次の単語が残りの幅に収まらないので、ブラウザーは departure を 2 行目から始めます。1 行目は短くなりますが、どの単語も読み取りやすいままです。",
+      "案内文に `(word-break:break-all)` を適用します。今度は Next の後ろの空きを使い、1 行目の末尾に depart を置けます。2 行目は ure から始まります。文字サイズを変えずに行数を減らせますが、乗客が頭の中で単語をつなぎ直す必要があります。1 行を節約する価値があるか判断しましょう。"
+    ],
+    "ko": [
+      "출발 안내판을 한 줄씩 읽기",
+      "첫 줄에는 고정폭 글자 열한 개가 들어갑니다. Next가 네 칸을 차지합니다. 일반 영어 줄바꿈 규칙에 따르면 남은 공간에 다음 단어가 들어가지 않아서 브라우저는 departure를 둘째 줄에서 시작합니다. 첫 줄은 짧지만 각 단어를 알아보기 쉽습니다.",
+      "안내문에 `(word-break:break-all)`을 적용합니다. 이제 브라우저는 Next 뒤의 공간을 활용해 첫 줄 끝에 depart를 넣을 수 있습니다. 둘째 줄은 ure로 시작합니다. 글자 크기를 바꾸지 않고도 한 줄을 줄일 수 있습니다. 그만큼 공간을 아끼자고 승객이 단어를 다시 이어 읽게 할지 생각해 보세요."
+    ],
+    "th": [
+      "อ่านป้ายเวลาออกเดินทางทีละบรรทัด",
+      "บรรทัดแรกใส่อักขระแบบความกว้างคงที่ได้ 11 ตัว คำว่า Next ใช้สี่ช่อง ตามกฎภาษาอังกฤษทั่วไปพื้นที่ที่เหลือไม่พอใส่คำถัดไป เบราว์เซอร์จึงเริ่มคำว่า departure ที่บรรทัดสอง บรรทัดแรกสั้นแต่ทุกคำอ่านง่าย",
+      "ใช้ `(word-break:break-all)` กับข้อความ ตอนนี้เบราว์เซอร์ใช้ที่ว่างหลัง Next เพื่อวาง depart ไว้ท้ายบรรทัดแรกได้ บรรทัดที่สองเริ่มด้วย ure ข้อความใช้บรรทัดน้อยลงได้โดยไม่ต้องเปลี่ยนขนาดตัวอักษร ลองประเมินว่าการประหยัดหนึ่งบรรทัดคุ้มกับที่ผู้โดยสารต้องต่อคำเองหรือไม่"
+    ]
+  },
+  {
+    "id": "language-rules",
+    "keys": [
+      "normal",
+      "break-all",
+      "keep-all"
+    ],
+    "en": [
+      "Choose rules for the script",
+      "Use the customary break opportunities for the writing system. English words usually stay together. Chinese and Japanese often allow a break between adjacent characters. Thai can depend on the browser identifying word boundaries within a run of text.",
+      "Allow many more breaks within runs of letters or digits. A Latin word may split even when moving the whole word to the next line would work. The browser does not hyphenate the split. Punctuation rules can still rule out some positions.",
+      "Suppress the usual breaks between adjacent letters, including many breaks between Chinese characters, Japanese characters and Korean syllables. Spaces still offer opportunities. Dictionary-based boundaries can remain available. A phrase without spaces can become too wide for the column."
+    ],
+    "tw": [
+      "依書寫系統選擇規則",
+      "採用該書寫系統慣用的斷點。英文單字通常保持完整，中文和日文常可在相鄰字元間斷行。泰文則可能需要瀏覽器從一串文字中辨識詞界。",
+      "允許在連續字母或數字間的更多位置斷行。即使下一行放得下整個拉丁字母單字，它也可能從中斷開。瀏覽器不會在斷點處加上連字號。標點規則仍可能排除某些位置。",
+      "抑制相鄰文字單位之間的慣常斷點，包含許多中文字元、日文字元與韓文音節之間的斷點。空格仍可斷行，依字典辨識出的詞界也可能保留。不含空格的片語就可能比欄寬還長。"
+    ],
+    "cn": [
+      "根据书写系统选择规则",
+      "采用该书写系统惯用的断行位置。英文单词通常保持完整，中文和日文常可在相邻字符之间断行。泰文则可能需要浏览器从一串文字中识别词界。",
+      "允许在连续字母或数字间的更多位置断行。即使下一行放得下整个拉丁字母单词，它也可能从中断开。浏览器不会在断行处添加连字符。标点规则仍可能排除某些位置。",
+      "抑制相邻文字单元之间的常规断行，包含许多中文字符、日文字符和韩文音节之间的断行。空格仍可断行，按词典识别出的词界也可能保留。不含空格的短语就可能比列宽还长。"
+    ],
+    "ja": [
+      "文字体系に合わせて規則を選ぶ",
+      "文字体系に応じた通常の改行位置を使います。英単語はたいてい一まとまりになります。中国語や日本語では隣り合う文字の間で折り返せることがよくあります。タイ語ではブラウザーが連続する文字の中で単語の境界を認識する必要がある場合もあります。",
+      "連続する文字や数字の間で折り返せる位置を大幅に増やします。次の行に丸ごと入る欧文の単語も分割されます。その位置にはハイフンが付きません。句読点の規則で折り返せない位置は残ります。",
+      "隣り合う文字の通常の改行位置を抑えます。中国語や日本語の文字間、韓国語の音節間にある多くの位置も対象です。空白では引き続き折り返せます。辞書による区切りが残ることもあります。空白のない句は段の幅を越えかねません。"
+    ],
+    "ko": [
+      "문자 체계에 맞는 규칙 고르기",
+      "각 문자 체계에서 일반적인 줄바꿈 지점을 사용합니다. 영어 단어는 대개 함께 유지합니다. 중국어와 일본어는 인접한 문자 사이에서 줄을 바꿀 수 있는 경우가 많습니다. 태국어는 브라우저가 연속된 텍스트에서 단어 경계를 식별해야 할 수 있습니다.",
+      "연속된 문자나 숫자 사이에서 더 많은 줄바꿈을 허용합니다. 다음 줄에 통째로 들어가는 라틴 문자 단어도 나뉠 수 있습니다. 나뉜 위치에 하이픈은 붙지 않습니다. 문장 부호 규칙 때문에 여전히 줄을 바꿀 수 없는 위치도 있습니다.",
+      "인접한 문자 사이의 일반 줄바꿈을 억제합니다. 중국어와 일본어 문자 사이, 한국어 음절 사이의 많은 지점도 포함됩니다. 공백에서는 여전히 줄을 바꿀 수 있고 사전에 기반한 경계가 남을 수도 있습니다. 공백이 없는 구절은 열보다 길어질 수 있습니다."
+    ],
+    "th": [
+      "เลือกกฎตามระบบการเขียน",
+      "ใช้จุดตัดตามธรรมเนียมของระบบการเขียน คำภาษาอังกฤษมักอยู่ด้วยกัน ภาษาจีนและญี่ปุ่นมักตัดระหว่างอักขระที่ติดกันได้ ส่วนภาษาไทยอาจต้องอาศัยเบราว์เซอร์ระบุขอบเขตคำในข้อความที่เขียนติดกัน",
+      "อนุญาตให้ตัดภายในชุดตัวอักษรหรือตัวเลขได้หลายจุดขึ้น คำที่ใช้อักษรละตินอาจถูกแบ่งแม้จะย้ายไปบรรทัดใหม่ได้ทั้งคำ เบราว์เซอร์จะไม่ใส่ยัติภังค์ตรงที่แบ่ง กฎเครื่องหมายวรรคตอนยังอาจห้ามตัดบางตำแหน่ง",
+      "ระงับจุดตัดทั่วไประหว่างตัวอักษรที่ติดกัน รวมถึงหลายจุดระหว่างอักขระภาษาจีน ญี่ปุ่น และพยางค์ภาษาเกาหลี ยังตัดที่ช่องว่างได้ และขอบเขตคำจากพจนานุกรมอาจยังใช้ได้ วลีที่ไม่มีช่องว่างจึงอาจกว้างเกินคอลัมน์"
+    ],
+    "source": "https://www.w3.org/TR/css-text-3/#word-break-property"
+  },
+  {
+    "id": "korean-stops",
+    "en": [
+      "Compare two styles of Korean line breaking",
+      "In the Korean notice, watch what happens to 정류장에서, meaning “at the stop.” With `normal` the final syllable may land on the next line. With `keep-all` the browser can move the whole group past the preceding space to the next line. Depending on font metrics, the last word may need a third line.",
+      "Choose based on the actual space in the component and how your readers expect Korean to be set. A rule suited to a wide article can produce very short lines on a narrow card. Set `lang=\"ko\"` on the Korean text so the language is known independently of the surrounding interface."
+    ],
+    "tw": [
+      "比較韓文的兩種斷行方式",
+      "觀察韓文告示中的 정류장에서，意思是「在車站」。使用 `normal` 時，最後一個音節可能落到下一行。改為 `keep-all`，瀏覽器就能在前面的空格處斷行，把整組文字移到下一行。依字型尺寸而定，最後一個詞可能需要第三行。",
+      "請依元件的實際空間與讀者習慣的韓文排版來選擇。適合寬版文章的規則，套用在窄卡片上可能讓每行都很短。替韓文設置 `lang=\"ko\"`，讓瀏覽器能獨立於周圍介面判斷這段文字的語言。"
+    ],
+    "cn": [
+      "比较韩文的两种断行方式",
+      "观察韩文告示中的 정류장에서，意思是“在车站”。使用 `normal` 时，最后一个音节可能落到下一行。改为 `keep-all`，浏览器就能在前面的空格处断行，把整组文字移到下一行。根据字体尺寸，最后一个词可能需要第三行。",
+      "请根据组件的实际空间和读者习惯的韩文排版来选择。适合宽版文章的规则，用在窄卡片上可能让每行都很短。给韩文设置 `lang=\"ko\"`，让浏览器能独立于周围界面判断这段文字的语言。"
+    ],
+    "ja": [
+      "韓国語の二つの折り返し方を比べる",
+      "韓国語の案内で「停留所で」を意味する 정류장에서 に注目します。`normal` では最後の音節が次の行に送られることがあります。`keep-all` にすると、手前の空白で区切り、このまとまり全体を次の行に送れます。フォントの寸法によっては最後の単語に 3 行目が必要になります。",
+      "コンポーネントの実際の幅と読者が慣れている韓国語組版に応じて選びます。幅の広い記事に向いた規則でも狭いカードでは各行が短くなりがちです。周囲の表示言語と区別して認識できるよう、韓国語の部分に `lang=\"ko\"` を指定します。"
+    ],
+    "ko": [
+      "한국어 줄바꿈 방식 두 가지 비교하기",
+      "안내문에서 ‘정류장에서’가 어떻게 배치되는지 보세요. `normal`에서는 마지막 음절인 ‘서’가 다음 줄로 넘어갈 수 있습니다. `keep-all`을 적용하면 앞쪽 공백에서 줄을 바꿔 ‘정류장에서’를 통째로 다음 줄에 놓을 수 있습니다. 글꼴의 치수에 따라 마지막 어절을 위해 세 번째 줄이 필요할 수도 있습니다.",
+      "컴포넌트에 실제로 있는 공간과 독자가 익숙한 한국어 조판 방식을 기준으로 고르세요. 넓은 글 영역에 맞는 규칙을 좁은 카드에 적용하면 줄이 지나치게 짧아질 수 있습니다. 주변 인터페이스 언어와 따로 식별할 수 있게 한국어 부분에 `lang=\"ko\"`를 지정합니다."
+    ],
+    "th": [
+      "เปรียบเทียบการตัดบรรทัดภาษาเกาหลีสองแบบ",
+      "ดูคำว่า 정류장에서 ในประกาศภาษาเกาหลี ซึ่งหมายถึง “ที่ป้ายรถ” เมื่อใช้ `normal` พยางค์สุดท้ายอาจไปอยู่บรรทัดถัดไป เมื่อใช้ `keep-all` เบราว์เซอร์จะตัดที่ช่องว่างก่อนหน้าแล้วย้ายทั้งกลุ่มไปบรรทัดใหม่ได้ คำสุดท้ายอาจต้องใช้บรรทัดที่สามขึ้นอยู่กับขนาดอักขระของฟอนต์",
+      "เลือกตามพื้นที่จริงของคอมโพเนนต์และรูปแบบการจัดข้อความเกาหลีที่ผู้อ่านคุ้นเคย กฎที่เหมาะกับบทความกว้างอาจทำให้แต่ละบรรทัดสั้นมากในการ์ดแคบ ตั้ง `lang=\"ko\"` ที่ข้อความภาษาเกาหลีเพื่อระบุภาษาแยกจากส่วนติดต่อโดยรอบ"
+    ],
+    "css": ".stop {\n  inline-size: 5.5em;\n  font: 1rem sans-serif;\n  word-break: normal;\n}\n\n.groups {\n  word-break: keep-all;\n}",
+    "html": "<p class=\"stop\" lang=\"ko\">다음 정류장에서 내립니다</p>\n<p class=\"stop groups\" lang=\"ko\">다음 정류장에서 내립니다</p>"
+  },
+  {
+    "id": "preferred-phrase",
+    "en": [
+      "Offer a break between phrases",
+      "The promotion has two short phrases in Traditional Chinese. A line break after the first four characters keeps the time restriction separate from the offer. With ordinary character breaks, a slightly wider box might fit the first character of the second phrase as well.",
+      "Use `keep-all` to suppress those internal breaks and insert a `wbr` element at the chosen boundary. This is an opportunity to wrap. Change `inline-size` from `5em` to `9em` and the two phrases can share a line. Reduce the width below that required by a single phrase and check for overflow. If the phrases are translated separately, ask the translator to confirm where that boundary belongs in each language.",
+      "If the promotion stays on one long line even at the marked break, look for `white-space: nowrap` on the heading. Browsers differ on whether `nowrap` suppresses a `wbr` break. Set `white-space: normal` on `.offer` and compare at `5em`."
+    ],
+    "tw": [
+      "在片語之間提供斷點",
+      "這則繁體中文促銷標題由兩個短語組成。前四字後斷行，可以把時間限制和優惠內容分開。採用一般逐字斷行時，框稍微寬一點，就可能連第二個短語的第一個字也排進第一行。",
+      "用 `keep-all` 抑制短語內的斷行，並在選定的分界插入 `wbr` 元素。這裡可視需要折行，把 `inline-size` 從 `5em` 改為 `9em`，兩個短語就能並排。把寬度縮到連單個短語都放不下，再檢查是否溢位。若分別翻譯這兩個短語，請譯者確認每種語言適合在哪裡斷開。",
+      "即使已標出斷點，標題卻仍維持一整行，請檢查標題是否套用了 `white-space: nowrap`。不同瀏覽器對 `nowrap` 是否阻止 `wbr` 處折行的處理不一。請在 `.offer` 設定 `white-space: normal`，回到 `5em` 比較。"
+    ],
+    "cn": [
+      "在短语之间提供断行位置",
+      "这则繁体中文促销标题由两个短语组成。在前四个字后断行，可以把时间限制和优惠内容分开。采用普通逐字断行时，框稍微宽一点，就可能把第二个短语的第一个字也排到第一行。",
+      "用 `keep-all` 抑制短语内部的断行，并在选定的分界处插入 `wbr` 元素。这样可以按需换行，把 `inline-size` 从 `5em` 改为 `9em`，两个短语就能排在同一行。把宽度缩到连单个短语都放不下，再检查是否溢出。若分别翻译这两个短语，请译者确认每种语言适合在哪里断开。",
+      "即使已标出断行位置，标题却仍保持一整行，请检查标题是否应用了 `white-space: nowrap`。不同浏览器对 `nowrap` 是否阻止 `wbr` 处换行的处理不一。请在 `.offer` 上设置 `white-space: normal`，回到 `5em` 比较。"
+    ],
+    "ja": [
+      "句の間で折り返せるようにする",
+      "繁体字中国語の見出しは二つの短い句からできています。最初の 4 文字のあとで区切ると、期間と特典の部分が分かれます。通常の文字間の改行を許可したままでは、少し幅が広がると次の句の最初の文字まで 1 行目に入ることがあります。",
+      "`keep-all` で句の中の折り返しを抑え、選んだ境界に `wbr` 要素を挿入します。必要に応じて折り返すので、`inline-size` を `5em` から `9em` に広げると二つの句は 1 行に並びます。一つの句も入らない幅まで縮めてはみ出しを確認してください。二つの句を分けて翻訳する場合は言語ごとの区切り位置を翻訳者に確認します。",
+      "区切りを入れても見出しが長い 1 行のままなら、見出しに `white-space: nowrap` が指定されていないか調べます。`nowrap` で `wbr` による折り返しが抑えられるかどうかはブラウザーによって異なります。`.offer` に `white-space: normal` を指定し、`5em` で比べます。"
+    ],
+    "ko": [
+      "구절 사이에 줄바꿈 지점 제공하기",
+      "이 번체 중국어 홍보 제목은 짧은 두 구절로 이루어집니다. 첫 네 글자 뒤에서 줄을 바꾸면 기간 조건과 혜택 내용이 나뉩니다. 일반적인 글자 단위 줄바꿈을 쓰면 상자가 조금 넓어질 때 둘째 구절의 첫 글자까지 첫 줄에 들어갈 수 있습니다.",
+      "`keep-all`로 구절 안의 줄바꿈을 억제하고 원하는 경계에 `wbr` 요소를 넣습니다. 필요할 때 줄을 바꾸는 지점이므로 `inline-size`를 `5em`에서 `9em`으로 늘리면 두 구절이 한 줄에 들어갑니다. 구절 하나도 들어가지 않는 너비까지 줄여서 넘치는지 확인합니다. 두 구절을 따로 번역한다면 언어마다 어디를 나눌지 번역자에게 확인하세요.",
+      "줄바꿈 지점을 표시했는데도 제목이 한 줄로 이어지면 `white-space: nowrap`이 적용됐는지 확인하세요. `nowrap`이 `wbr` 위치의 줄바꿈을 막는지는 브라우저마다 다릅니다. `.offer`에 `white-space: normal`을 지정한 뒤 `5em`에서 비교하세요."
+    ],
+    "th": [
+      "เพิ่มจุดตัดระหว่างวลี",
+      "หัวข้อโปรโมชันภาษาจีนตัวเต็มนี้มีสองวลีสั้น ๆ การตัดหลังสี่ตัวแรกช่วยแยกเงื่อนไขด้านเวลาออกจากข้อเสนอ ถ้าใช้การตัดระหว่างอักขระตามปกติ กล่องที่กว้างขึ้นเล็กน้อยอาจใส่อักขระแรกของวลีที่สองไว้ในบรรทัดแรกด้วย",
+      "ใช้ `keep-all` เพื่อระงับการตัดภายในวลี แล้วแทรกองค์ประกอบ `wbr` ตรงรอยต่อที่เลือก ตำแหน่งนี้เปิดให้ตัดเมื่อต้องการ ลองเปลี่ยน `inline-size` จาก `5em` เป็น `9em` ทั้งสองวลีจะอยู่บรรทัดเดียวกันได้ ลองลดความกว้างจนใส่วลีเดียวไม่พอแล้วตรวจว่าล้นหรือไม่ หากแปลแยกวลี ให้ผู้แปลยืนยันรอยต่อที่เหมาะกับแต่ละภาษา",
+      "หากกำหนดจุดตัดไว้แล้วแต่หัวข้อยังอยู่บรรทัดเดียว ให้ตรวจว่าหัวข้อใช้ `white-space: nowrap` หรือไม่ บางเบราว์เซอร์ยังตัดบรรทัดที่ `wbr` ได้แม้มี `nowrap` ลองตั้ง `white-space: normal` ที่ `.offer` แล้วเปรียบเทียบที่ความกว้าง `5em`"
+    ],
+    "css": ".offer {\n  inline-size: 5em;\n  font: 1rem sans-serif;\n  word-break: keep-all;\n}",
+    "html": "<p class=\"offer\" lang=\"zh-Hant\">週末限定<wbr>優惠活動</p>"
+  },
+  {
+    "id": "older-rules",
+    "en": [
+      "Resolve a confusing break-word declaration",
+      "Search an older stylesheet for `word-break: break-word`. This deprecated spelling behaves like `word-break: normal` together with `overflow-wrap: anywhere`, even if the stylesheet sets another value for the latter. It can explain why a word still breaks after you remove your emergency wrapping rule.",
+      "When replacing it, write the two properties explicitly and check what the element would inherit. If the parent uses `keep-all` for Korean text, simply deleting the old declaration lets the parent’s rule through. Test a Korean sentence and a long identifier in the same box before treating the replacement as equivalent."
+    ],
+    "tw": [
+      "釐清舊版的 break-word 宣告",
+      "在舊樣式表中搜尋 `word-break: break-word`。這個已棄用的寫法相當於合用 `word-break: normal` 與 `overflow-wrap: anywhere`，即使樣式表為後者另設了其他值也一樣。移除緊急斷行規則後單字仍被拆開，有可能就是這個原因。",
+      "替換時請明確寫出兩個屬性，並檢查元素會繼承哪些值。若父層為韓文設定了 `keep-all`，直接刪除舊宣告會讓父層的規則生效。在同一個框裡測試韓文句子和長識別碼，再確認替換後的效果是否一致。"
+    ],
+    "cn": [
+      "弄清旧版的 break-word 声明",
+      "在旧样式表中搜索 `word-break: break-word`。这个已弃用的写法相当于同时使用 `word-break: normal` 和 `overflow-wrap: anywhere`，即使样式表为后者另设了其他值也一样。移除紧急断行规则后单词仍被拆开，可能就是这个原因。",
+      "替换时请明确写出两个属性，并检查元素会继承哪些值。若父级为韩文设置了 `keep-all`，直接删除旧声明会让父级的规则生效。在同一个框内测试韩文句子和长标识符，再确认替换后的效果是否一致。"
+    ],
+    "ja": [
+      "古い break-word の指定を見直す",
+      "古いスタイルシートで `word-break: break-word` を検索します。この非推奨の書き方は `word-break: normal` と `overflow-wrap: anywhere` を組み合わせた動作になります。後者に別の値を指定していても同じです。緊急の折り返し指定を外しても単語が分割される原因になり得ます。",
+      "置き換える際は二つのプロパティを明示し、継承される値を調べます。親が韓国語用に `keep-all` を使っていると、古い宣言を削除するだけで親の規則が効きます。同じ枠に韓国語の文と長い識別子を入れて、置き換え前と同じ動作になるか確認します。"
+    ],
+    "ko": [
+      "기존 break-word 선언 점검하기",
+      "오래된 스타일시트에서 `word-break: break-word`를 검색하세요. 더 이상 권장하지 않는 이 표기는 `word-break: normal`과 `overflow-wrap: anywhere`를 함께 쓴 것처럼 동작합니다. 후자에 다른 값을 줘도 마찬가지입니다. 긴급 줄바꿈 규칙을 지웠는데도 단어가 나뉜다면 이 선언이 원인일 수 있습니다.",
+      "대체할 때는 두 속성을 명시하고 요소가 상속받을 값을 확인합니다. 부모에서 한국어에 `keep-all`을 쓰는 경우 기존 선언만 지우면 부모의 규칙이 적용됩니다. 같은 상자에서 한국어 문장과 긴 식별자를 시험해 결과가 같은지 확인하세요."
+    ],
+    "th": [
+      "ตรวจการประกาศ break-word แบบเก่า",
+      "ค้นหา `word-break: break-word` ในสไตล์ชีตรุ่นเก่า รูปแบบที่เลิกแนะนำนี้ทำงานเหมือนใช้ `word-break: normal` ร่วมกับ `overflow-wrap: anywhere` แม้สไตล์ชีตจะตั้งค่าหลังเป็นค่าอื่น นี่อาจเป็นสาเหตุที่คำยังถูกแบ่งหลังนำกฎการตัดบรรทัดเมื่อจำเป็นออก",
+      "เมื่อเปลี่ยนให้ระบุพร็อพเพอร์ตีทั้งสองอย่างชัดเจนและตรวจค่าที่องค์ประกอบจะสืบทอด หากองค์ประกอบแม่ใช้ `keep-all` กับภาษาเกาหลี การลบการประกาศเก่าอย่างเดียวจะทำให้กฎของแม่มีผล ทดสอบประโยคเกาหลีและรหัสยาวในกล่องเดียวกันก่อนสรุปว่าผลเหมือนเดิม"
+    ],
+    "css": ".reference {\n  word-break: normal;\n  overflow-wrap: anywhere;\n}",
+    "source": "https://www.w3.org/TR/css-text-3/#word-break-property"
+  }
+]

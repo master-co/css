@@ -1,0 +1,118 @@
+[
+  {
+    "id": "edge-thickness",
+    "keys": [
+      "1px",
+      "4px",
+      "0"
+    ],
+    "en": [
+      "How much of a digit remains?",
+      "A fine blue edge follows all three digits. Look at the two small openings in each 8 before increasing the width.",
+      "More of the white face is covered, the openings get smaller and neighboring outlines approach each other. The space the font allocated to each digit stays the same.",
+      "Paint only the white fill. The separate stroke color remains available if you restore a positive width. A negative width is invalid."
+    ],
+    "tw": [
+      "數字還剩多少空間？",
+      "細藍邊沿著三個數字延伸。加寬前先看每個 8 裡的兩個小空隙。",
+      "更多白色字面被蓋住，空隙變小，相鄰的描邊也彼此靠近。字型為各數字分配的空間維持不變。",
+      "只畫白色填色。恢復正寬度時，仍可使用單獨設定的描邊色。負寬度無效。"
+    ],
+    "cn": [
+      "数字还剩多少空间？",
+      "细蓝边沿着三个数字延伸。加宽前先看每个 8 里的两个小空隙。",
+      "更多白色字面被盖住，空隙变小，相邻的描边也彼此靠近。字体为各数字分配的空间保持不变。",
+      "只画白色填充部分。恢复正宽度时，仍然可以使用单独设置的描边色。负宽度无效。"
+    ],
+    "ja": [
+      "数字の内側がどれだけ残るか",
+      "細い青い線が 3 桁の輪郭に沿います。太くする前に 8 の中にある 2 つの小さな空間を見ます。",
+      "白い部分がさらに覆われ、内側が狭くなり、隣同士の線が近づきます。フォントが各数字に割り当てた幅は同じです。",
+      "白い塗りだけを描きます。正の幅に戻せば別に指定した線の色がまた使われます。負の幅は無効です。"
+    ],
+    "ko": [
+      "숫자 안쪽이 얼마나 남을까요?",
+      "가는 파란 선이 세 숫자를 따라갑니다. 너비를 키우기 전에 각 8 안에 작은 구멍 두 개를 봅니다.",
+      "흰 부분이 더 가려지고 구멍이 작아지며 이웃한 윤곽선이 가까워집니다. 글꼴이 각 숫자에 할당한 공간은 그대로입니다.",
+      "흰색 채우기만 그립니다. 양수 너비를 복원하면 따로 지정한 선 색이 다시 사용됩니다. 음수 너비는 유효하지 않습니다."
+    ],
+    "th": [
+      "เหลือพื้นที่ในตัวเลขเท่าไร",
+      "เส้นสีฟ้าบางตามขอบตัวเลขทั้งสาม ดูช่องเล็กสองช่องในเลข 8 แต่ละตัวก่อนเพิ่มความกว้าง",
+      "พื้นที่สีขาวถูกปิดมากขึ้น ช่องเล็กลงและเส้นข้างเคียงเข้าใกล้กัน พื้นที่ที่ฟอนต์จัดสรรให้เลขแต่ละตัวยังเท่าเดิม",
+      "วาดเฉพาะสีเติมขาว สีเส้นที่กำหนดแยกยังใช้ได้เมื่อคืนความกว้างเป็นค่าบวก ค่าติดลบใช้ไม่ได้"
+    ],
+    "source": "https://compat.spec.whatwg.org/#the-webkit-text-stroke-width"
+  },
+  {
+    "id": "nested-size",
+    "en": [
+      "Scale the outline on the unit “km”",
+      "At 60px, `0.05em` is 3px. If only the parent specifies this width, a 20px suffix inherits the computed 3px too. That stroke takes three times the share of the smaller type.",
+      "Set `0.05em` directly on the suffix to resolve it against 20px and get 1px. Compare the small letters after disabling the second width declaration. Changing the parent’s font weight instead would select a different weight for the whole number."
+    ],
+    "tw": [
+      "依單位「km」的字級調整描邊",
+      "字級為 60px 時，`0.05em` 是 3px。若只有父元素指定這個寬度，20px 的單位也會繼承算好的 3px。對小字而言，描邊占字級的比例是原來的三倍。",
+      "在單位上直接指定 `0.05em`，就會依 20px 換算成 1px。停用第二個寬度宣告，比較小字母的變化。若改的是父元素的字重，則會為整個數字選擇不同的字重。"
+    ],
+    "cn": [
+      "按单位“km”的字号调整描边",
+      "字号为 60px 时，`0.05em` 是 3px。如果只有父元素指定这个宽度，20px 的单位也会继承算好的 3px。对小字而言，描边占字号的比例是原来的三倍。",
+      "在单位上直接指定 `0.05em`，就会按 20px 换算成 1px。停用第二个宽度声明，比较小字母的变化。如果改的是父元素的字重，则会为整个数字选择不同的字重。"
+    ],
+    "ja": [
+      "単位「km」の文字サイズに合わせて線を細くする",
+      "文字サイズが 60px なら `0.05em` は 3px です。親だけに幅を指定すると 20px の単位も計算後の 3px を継承します。文字サイズに対する線の割合は 3 倍になります。",
+      "単位に直接 `0.05em` を指定すると 20px から計算されて 1px になります。2 つ目の幅の宣言を無効にして小さな文字を比べます。親のウェイトを変えた場合は数字全体のウェイトが変わります。"
+    ],
+    "ko": [
+      "단위 “km”의 글자 크기에 맞춰 윤곽선 조절하기",
+      "글자 크기가 60px이면 `0.05em`은 3px입니다. 부모만 너비를 지정하면 20px 단위도 계산된 3px을 상속합니다. 글자 크기에서 선이 차지하는 비율이 세 배가 됩니다.",
+      "단위에 직접 `0.05em`을 지정하면 20px을 기준으로 계산되어 1px이 됩니다. 두 번째 너비 선언을 끄고 작은 글자를 비교합니다. 부모의 글꼴 굵기를 바꾸면 숫자 전체에 다른 굵기를 요청합니다."
+    ],
+    "th": [
+      "ปรับเส้นตามขนาดตัวอักษรของหน่วย “km”",
+      "เมื่อตัวอักษรขนาด 60px ค่า `0.05em` เท่ากับ 3px หากกำหนดความกว้างนี้ที่แม่เท่านั้น หน่วยที่ขนาด 20px ก็สืบทอดค่าที่คำนวณแล้ว 3px ด้วย สัดส่วนความหนาต่อขนาดตัวอักษรจึงมากเป็นสามเท่า",
+      "กำหนด `0.05em` โดยตรงที่หน่วยเพื่อให้คำนวณจาก 20px ได้ 1px ลองปิดการประกาศความกว้างครั้งที่สองแล้วเทียบตัวอักษรเล็ก หากเปลี่ยนน้ำหนักฟอนต์ที่แม่จะเป็นการเลือกน้ำหนักใหม่ให้ตัวเลขทั้งชุด"
+    ],
+    "css": ".distance {\n  font: bold 60px/1.4 sans-serif;\n  color: white;\n  background: #20304a;\n  -webkit-text-stroke: 0.05em #79b8ff;\n}\n\n.distance small {\n  font-size: 20px;\n  -webkit-text-stroke-width: 0.05em;\n}",
+    "html": "<div class=\"distance\">808 <small>km</small></div>"
+  },
+  {
+    "id": "clipped-initial",
+    "en": [
+      "Make room for the ends of a letter",
+      "Look at the top of the first T. The box fits the letter’s advance width. An 8px stroke can reach about 4px past a straight edge, so `overflow: hidden` can cut off both ends of the crossbar. The lost pixels depend on the space the font leaves beside the letter.",
+      "The second T has `6px` of padding on each side. That adds 12px to the box while keeping the same stroke. Turn off clipping on the first T to locate the missing edges. If a different font or a sharp corner extends farther, adjust the padding after checking the actual lettering."
+    ],
+    "tw": [
+      "替字母兩端留出空間",
+      "觀察第一個 T 的頂端。盒子寬度剛好等於字型分配給這個字母的寬度。8px 描邊在直邊上可能向外延伸約 4px，所以 `overflow: hidden` 可能裁掉橫畫的兩端。實際裁掉多少取決於字型在字母兩側留下的空間。",
+      "第二個 T 左右各有 `6px` 的內距，盒子因此加寬 12px，描邊粗細不變。先關閉第一個 T 的裁切，找出消失的邊緣。若換字型或遇到尖角時描邊伸得更遠，請依實際字樣調整內距。"
+    ],
+    "cn": [
+      "给字母两端留出空间",
+      "观察第一个 T 的顶端。盒子宽度刚好等于字体分配给这个字母的宽度。8px 描边在直边上可能向外延伸约 4px，因此 `overflow: hidden` 可能裁掉横画的两端。实际裁掉多少取决于字体在字母两侧留下的空间。",
+      "第二个 T 左右各有 `6px` 的内边距，盒子因此加宽 12px，描边粗细不变。先关闭第一个 T 的裁剪，找出消失的边缘。如果换字体或遇到尖角时描边伸得更远，请根据实际字样调整内边距。"
+    ],
+    "ja": [
+      "文字の両端に余裕を持たせる",
+      "最初の T の上部を見ます。ボックスの幅はフォントがこの文字に割り当てた送り幅と同じです。8px の縁取りは直線部分で外に約 4px 広がるため、`overflow: hidden` で横線の両端が切れる場合があります。切れる量はフォントが文字の左右に取った空きによります。",
+      "二つ目の T は左右に `6px` ずつパディングを取ります。縁取りの太さは同じまま、ボックスが 12px 広がります。最初の T のクリップを解除して切れていた部分を確認します。別のフォントや鋭い角で縁取りがさらに張り出す場合は、実際の文字を見てパディングを調整します。"
+    ],
+    "ko": [
+      "글자 양끝에 공간 남기기",
+      "첫 번째 T의 윗부분을 보세요. 상자 너비는 글꼴이 이 글자에 배정한 너비와 같습니다. 8px 윤곽선은 직선 부분에서 바깥으로 약 4px 뻗을 수 있어 `overflow: hidden`이 가로획 양끝을 잘라 낼 수 있습니다. 잘리는 정도는 글꼴이 글자 양옆에 남긴 공간에 따라 다릅니다.",
+      "두 번째 T는 좌우에 패딩이 `6px`씩 있습니다. 윤곽선 굵기는 그대로이고 상자 너비가 12px 늘어납니다. 첫 번째 T에서 클리핑을 해제해 잘린 부분을 찾으세요. 다른 글꼴이나 뾰족한 모서리에서 윤곽선이 더 튀어나온다면 실제 글자를 보고 패딩을 조절합니다."
+    ],
+    "th": [
+      "เผื่อพื้นที่ให้ปลายทั้งสองของตัวอักษร",
+      "ดูด้านบนของ T ตัวแรก กล่องกว้างเท่าระยะที่ฟอนต์จัดให้ตัวอักษรนี้ เส้นขอบ 8px อาจยื่นออกจากส่วนที่เป็นเส้นตรงราว 4px ดังนั้น `overflow: hidden` อาจตัดปลายทั้งสองของขีดแนวนอน ส่วนที่ถูกตัดขึ้นอยู่กับช่องว่างที่ฟอนต์เผื่อไว้ข้างตัวอักษร",
+      "T ตัวที่สองมีแพดดิงซ้ายขวาด้านละ `6px` กล่องจึงกว้างขึ้น 12px โดยที่เส้นขอบยังหนาเท่าเดิม ลองปิดการตัดส่วนเกินของ T ตัวแรกเพื่อดูขอบที่หายไป หากเปลี่ยนฟอนต์หรือพบมุมแหลมที่เส้นขอบยื่นไกลกว่าเดิม ให้ปรับแพดดิงตามตัวอักษรที่ใช้จริง"
+    ],
+    "css": ".initial {\n  font: bold 72px/1.2 Arial, sans-serif;\n  color: #193453;\n  background: white;\n  -webkit-text-stroke: 8px teal;\n  paint-order: stroke fill;\n  width: max-content;\n  margin-inline: 12px;\n  overflow: hidden;\n}\n\n.initial.room {\n  padding-inline: 6px;\n}",
+    "html": "<div class=\"initial\">T</div>\n<div class=\"initial room\">T</div>",
+    "source": "https://www.w3.org/TR/css-overflow-3/#ink"
+  }
+]

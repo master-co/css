@@ -1,0 +1,402 @@
+[
+  {
+    "id": "trace-the-edge",
+    "en": [
+      "Where the hard shadow starts and ends",
+      "With `box-sizing: content-box`, A has a content width of 110px and 18px of padding on each side. With no border, that gives the rounded box an outside width of 146px. The 12px margin sits outside this measurement. It gives the shadow somewhere to show.",
+      "An outer shadow starts with the silhouette of that border box. The first length moves the silhouette 8px to the right and the second moves it 6px down. With zero blur and zero spread its straight right edge ends 154px from the box’s original left edge.",
+      "Inspect the box before and after the change. It still measures 146px. The shadow can overlap the space around a neighbor, so reserve a gap if the pieces need to stay visually separate."
+    ],
+    "tw": [
+      "硬邊陰影從哪裡開始、在哪裡結束",
+      "範例使用 `box-sizing: content-box`，A 的內容寬 110px，左右各有 18px 內距。沒有邊框，所以圓角盒子的外寬是 146px。12px 的外距在這個範圍之外，留了空間讓陰影顯現。",
+      "外陰影以邊框盒的輪廓為起點。第一個長度讓輪廓向右移 8px，第二個讓它向下移 6px。模糊與擴張都為零，陰影右側的直邊就落在距原盒子左緣 154px 處。",
+      "切換陰影前後量測盒子，寬度仍為 146px。陰影可能延伸到相鄰的項目上。若要清楚區隔兩者，請預留間隙。"
+    ],
+    "cn": [
+      "硬边阴影从哪里开始、在哪里结束",
+      "示例使用 `box-sizing: content-box`，A 的内容宽 110px，左右各有 18px 内边距。没有边框，所以圆角盒子的外宽是 146px。12px 的外边距在这个范围之外，留了空间让阴影显现。",
+      "外阴影以边框盒的轮廓为起点。第一个长度让轮廓向右移 8px，第二个让它向下移 6px。模糊与扩张都为零，阴影右侧的直边就落在距原盒子左边缘 154px 处。",
+      "切换前后检查盒子，宽度仍为 146px。阴影可能伸进相邻项目周围的空间。如果视觉上要分开各个项目，请预留间隙。"
+    ],
+    "ja": [
+      "くっきりした影の始まりと終わり",
+      "例の A は `box-sizing: content-box` なので、コンテンツの幅が 110px で左右に 18px ずつパディングがあります。ボーダーがないので角丸のボックスの外幅は 146px です。12px のマージンはその外にあり、影が見える空きを作ります。",
+      "外側の影はボーダーボックスの輪郭から始まります。最初の長さで右に 8px、次の長さで下に 6px 動かします。ぼかしも広がりもゼロなので、右側の直線部分は元のボックスの左端から 154px の位置です。",
+      "切り替えの前後でボックスを調べると幅は 146px のままです。影は隣のアイテムの周囲まで届くことがあるため、視覚的に分けたければ間隔を確保します。"
+    ],
+    "ko": [
+      "선명한 그림자의 시작과 끝",
+      "예제의 A에는 `box-sizing: content-box`가 적용되어 콘텐츠 너비가 110px이고 좌우 패딩은 각각 18px입니다. 테두리가 없으므로 둥근 상자의 바깥 너비는 146px입니다. 12px 바깥 여백은 이 측정 범위 밖에서 그림자가 보일 공간을 만듭니다.",
+      "바깥 그림자는 테두리 상자의 윤곽에서 시작합니다. 첫 길이는 윤곽을 오른쪽으로 8px, 두 번째는 아래로 6px 옮깁니다. 흐림과 확산이 모두 0이므로 그림자의 오른쪽 직선 부분은 원래 상자의 왼쪽에서 154px에 놓입니다.",
+      "변경 전후에 상자를 검사해도 너비는 여전히 146px입니다. 그림자가 이웃 항목 주위까지 겹칠 수 있으므로 시각적으로 분리하려면 간격을 확보하세요."
+    ],
+    "th": [
+      "เงาขอบคมเริ่มและจบที่ใด",
+      "ในตัวอย่าง A ใช้ `box-sizing: content-box` จึงมีเนื้อหากว้าง 110px และระยะห่างด้านในข้างละ 18px เมื่อไม่มีเส้นขอบ กล่องมุมมนจึงกว้างภายนอก 146px ระยะขอบนอก 12px อยู่พ้นจากความกว้างนี้และเผื่อที่ให้เห็นเงา",
+      "เงาด้านนอกเริ่มจากรูปทรงของกล่องขอบ ค่าความยาวแรกเลื่อนไปทางขวา 8px ค่าที่สองเลื่อนลง 6px เมื่อไม่มีการเบลอหรือการแผ่เงา ขอบตรงด้านขวาของเงาจะอยู่ห่างจากขอบซ้ายเดิมของกล่อง 154px",
+      "ตรวจกล่องก่อนและหลังปรับค่า ความกว้างยังเป็น 146px เงาอาจล้ำเข้าไปในพื้นที่รอบรายการข้างเคียง จึงควรเว้นช่องว่างหากต้องการให้ดูแยกจากกัน"
+    ],
+    "source": "https://drafts.csswg.org/css-backgrounds/#shadow-shape"
+  },
+  {
+    "id": "read-the-lengths",
+    "keys": [
+      "none",
+      "8px 6px",
+      "8px 6px 0 #5389ba",
+      "-4px -2px 6px #1236",
+      "0 0 0 3px teal",
+      "inset 0 0 4px teal"
+    ],
+    "en": [
+      "Read the lengths in order",
+      "Remove every shadow in the list. This is useful for isolating a border that still looks like a thin shadow.",
+      "Give just the horizontal and vertical offsets. Blur and spread default to zero. With no color supplied, the shadow uses `currentColor`.",
+      "Add a third length for blur and an explicit color. This example keeps a sharp edge even if the text color changes.",
+      "Use a negative first offset to move left. A negative second offset moves up. Here the 6px blur softens the shifted edge.",
+      "The fourth length adds spread. Zero offsets and zero blur produce a solid 3px outer ring that follows the rounded corners.",
+      "Put the shadow inside. With no offset the teal shading follows all four inner edges and sits behind the text."
+    ],
+    "tw": [
+      "依序判讀各個長度",
+      "移除清單中所有陰影。這樣可以分辨看似細陰影的線條是否其實是邊框。",
+      "只給水平與垂直位移。模糊和擴張預設都是零。省略顏色時，陰影採用 `currentColor`。",
+      "加入第三個長度控制模糊，並明確指定顏色。即使文字變色，這個範例的陰影仍保留原來的顏色與銳利邊緣。",
+      "第一個位移為負會向左，第二個為負會向上。這裡的 6px 模糊讓位移後的邊緣變柔和。",
+      "第四個長度控制擴張。位移和模糊都是零，就會形成一道沿著圓角、寬 3px 的實色外環。",
+      "把陰影放到內側。位移為零，藍綠色的陰影就會沿著四條內緣，畫在文字後方。"
+    ],
+    "cn": [
+      "按顺序读懂各个长度",
+      "移除列表中的所有阴影。这样可以分辨看似细阴影的线条是否其实是边框。",
+      "只给水平和垂直偏移。模糊和扩张默认都是零。省略颜色时，阴影采用 `currentColor`。",
+      "加入第三个长度控制模糊，并明确指定颜色。即使文字变色，这个示例的阴影仍保留原来的颜色与锐利边缘。",
+      "第一个偏移为负会向左，第二个为负会向上。这里的 6px 模糊让偏移后的边缘变柔和。",
+      "第四个长度控制扩张。偏移和模糊都是零，就会形成一道沿着圆角、宽 3px 的实色外环。",
+      "把阴影放到内侧。偏移为零，蓝绿色的阴影就会沿着四条内边缘，画在文字后方。"
+    ],
+    "ja": [
+      "長さを順に読み取る",
+      "リストの影をすべて外します。細い影に見える線がボーダーなのかを切り分けられます。",
+      "横と縦のずれだけを指定します。ぼかしと広がりは既定でゼロです。色を省くと影に `currentColor` が使われます。",
+      "3 番目の長さでぼかしを指定し、色も明示します。文字の色が変わっても影は同じ色でくっきりしたままです。",
+      "最初の値が負なら左へ、2 番目が負なら上へ動きます。ここでは 6px のぼかしがずらした影の端を和らげます。",
+      "4 番目の長さは広がりです。ずれとぼかしをゼロにすると、角丸に沿って 3px の単色のリングが外側にできます。",
+      "影を内側に入れます。ずれがゼロなので青緑色の影が四つの内辺に沿って文字の後ろに描かれます。"
+    ],
+    "ko": [
+      "길이를 순서대로 읽기",
+      "목록의 모든 그림자를 제거합니다. 가느다란 그림자처럼 보이는 선이 실제로 테두리인지 구분할 때 좋습니다.",
+      "가로와 세로 이동량만 지정합니다. 흐림과 확산의 기본값은 0입니다. 색을 생략하면 `currentColor`를 사용합니다.",
+      "세 번째 길이로 흐림을 정하고 색을 명시합니다. 글자색이 달라져도 예제의 그림자는 원래 색과 선명한 가장자리를 유지합니다.",
+      "첫 이동량이 음수이면 왼쪽, 둘째가 음수이면 위로 이동합니다. 여기서는 6px 흐림이 이동한 가장자리를 부드럽게 합니다.",
+      "넷째 길이는 확산입니다. 이동과 흐림이 0이면 둥근 모서리를 따라 바깥에 단색 3px 고리가 생깁니다.",
+      "그림자를 안쪽에 놓습니다. 이동량이 0이면 청록색 그림자가 네 안쪽 가장자리를 따라 글자 뒤에 그려집니다."
+    ],
+    "th": [
+      "อ่านค่าความยาวตามลำดับ",
+      "นำเงาทุกชั้นออกจากรายการ ใช้แยกได้ว่าเส้นบางที่ดูคล้ายเงาเป็นเส้นขอบหรือไม่",
+      "กำหนดเฉพาะระยะเลื่อนแนวนอนและแนวตั้ง การเบลอและการแผ่เริ่มที่ศูนย์ หากไม่ระบุสี เงาใช้ `currentColor`",
+      "เพิ่มความยาวที่สามเพื่อกำหนดการเบลอและระบุสีชัดเจน แม้สีข้อความเปลี่ยน เงาในตัวอย่างยังมีสีเดิมและขอบคม",
+      "ค่าระยะแรกติดลบเลื่อนไปซ้าย ค่าที่สองติดลบเลื่อนขึ้น ในที่นี้การเบลอ 6px ทำให้ขอบที่เลื่อนนุ่มลง",
+      "ความยาวที่สี่กำหนดการแผ่ เมื่อระยะเลื่อนและการเบลอเป็นศูนย์ จะได้วงสีทึบด้านนอกกว้าง 3px ที่ตามมุมโค้ง",
+      "วางเงาด้านใน เมื่อไม่เลื่อน เงาสีเขียวอมฟ้าจะอยู่ตามขอบในทั้งสี่ด้านหลังข้อความ"
+    ]
+  },
+  {
+    "id": "spread-before-blur",
+    "en": [
+      "Separate shadow size from softness",
+      "Start with a 100px by 60px box and a shadow offset 8px down. With zero spread the shape is 100px by 60px before blurring. Its top is 8px below the top of the box. Its bottom sticks out 8px.",
+      "A spread of `-4px` takes 4px off every side, leaving a 92px by 52px shape. Its top is now 12px below the top of the box and its bottom sticks out just 4px. With a soft blur the shadow can look concentrated underneath the card.",
+      "Blur softens the perimeter. The value must be zero or positive. If you want to shrink a crisp shadow, write `0 -4px` for the blur and spread. Omitting that zero puts the negative length in the blur slot and invalidates the declaration."
+    ],
+    "tw": [
+      "分清陰影尺寸與柔和程度",
+      "從 100px × 60px 的盒子開始，陰影向下移 8px。擴張為零時，模糊前的形狀仍是 100px × 60px。頂端在盒子頂部下方 8px，底端向外伸出 8px。",
+      "擴張設為 `-4px`，每側收進 4px，剩下 92px × 52px。頂端現在位於盒子頂部下方 12px，底端只伸出 4px。加上柔和的模糊後，陰影看起來會比較集中在卡片下方。",
+      "模糊柔化輪廓，數值必須為零或正值。若想縮小硬邊陰影，請在模糊和擴張的位置寫 `0 -4px`。省略這個零，負長度就會落在模糊的位置，讓整條宣告無效。"
+    ],
+    "cn": [
+      "分清阴影尺寸与柔和程度",
+      "从 100px × 60px 的盒子开始，阴影向下移 8px。扩张为零时，模糊前的形状仍是 100px × 60px。顶端在盒子顶部下方 8px，底端向外伸出 8px。",
+      "扩张设为 `-4px`，每侧收进 4px，剩下 92px × 52px。顶端现在位于盒子顶部下方 12px，底端只伸出 4px。加上柔和的模糊后，阴影看起来会更集中在卡片下方。",
+      "模糊柔化轮廓，数值必须为零或正值。如果想缩小硬边阴影，请在模糊和扩张的位置写 `0 -4px`。省略这个零，负长度就会落在模糊的位置，让整条声明无效。"
+    ],
+    "ja": [
+      "影の大きさと柔らかさを分ける",
+      "100px × 60px のボックスの影を下に 8px ずらします。広がりがゼロなら、ぼかす前の形は 100px × 60px です。上端はボックスの上辺から 8px 下にあり、下端は 8px はみ出します。",
+      "広がりを `-4px` にすると各辺が 4px 内側に入り、92px × 52px になります。上端は上辺から 12px 下に移り、下端は 4px だけはみ出します。柔らかくぼかすと影がカードの下に集中して見えます。",
+      "ぼかしは輪郭を和らげます。値はゼロ以上です。くっきりした影を縮めるならぼかしと広がりに `0 -4px` と書きます。ゼロを省くと負の長さがぼかしの位置に入り、宣言が無効になります。"
+    ],
+    "ko": [
+      "그림자 크기와 부드러움 구분하기",
+      "100px × 60px 상자에서 그림자를 아래로 8px 옮깁니다. 확산이 0이면 흐리기 전의 모양은 100px × 60px입니다. 위쪽 끝은 상자 위에서 8px 아래에 있고 아래쪽은 8px 튀어나옵니다.",
+      "확산을 `-4px`로 지정하면 각 변에서 4px씩 줄어 92px × 52px이 됩니다. 위쪽 끝은 상자 위에서 12px 아래로 내려가고 아래쪽은 4px만 튀어나옵니다. 부드럽게 흐리면 그림자가 카드 아래에 집중된 것처럼 보입니다.",
+      "흐림은 윤곽을 부드럽게 하며 값은 0 이상이어야 합니다. 선명한 그림자를 줄이려면 흐림과 확산 자리에 `0 -4px`을 씁니다. 0을 생략하면 음수 길이가 흐림 자리에 와서 선언이 무효가 됩니다."
+    ],
+    "th": [
+      "แยกขนาดเงาออกจากความนุ่ม",
+      "เริ่มด้วยกล่อง 100px × 60px เลื่อนเงาลง 8px เมื่อการแผ่เป็นศูนย์ รูปร่างก่อนเบลอคือ 100px × 60px ขอบบนอยู่ต่ำกว่าขอบบนกล่อง 8px และขอบล่างยื่นออกมา 8px",
+      "ตั้งการแผ่เป็น `-4px` จะหดเข้าด้านละ 4px เหลือรูป 92px × 52px ขอบบนอยู่ต่ำกว่าขอบบนกล่อง 12px ส่วนขอบล่างยื่นเพียง 4px เมื่อเบลอนุ่ม ๆ เงาจะดูรวมอยู่ใต้การ์ดมากขึ้น",
+      "การเบลอทำให้เส้นรอบรูปนุ่มลง ค่าต้องเป็นศูนย์หรือบวก หากต้องการหดเงาขอบคม ให้เขียน `0 -4px` ในตำแหน่งการเบลอและการแผ่ หากละศูนย์ ค่าติดลบจะไปอยู่ในตำแหน่งการเบลอและทำให้การประกาศใช้ไม่ได้"
+    ],
+    "css": ".sample-card {\n  width: 100px;\n  height: 60px;\n  background: white;\n  box-shadow: 0 8px 12px -4px rgb(21 55 90 / .35);\n}",
+    "html": "<div class=\"sample-card\"></div>",
+    "source": "https://drafts.csswg.org/css-backgrounds/#shadow-blur"
+  },
+  {
+    "id": "two-shadows",
+    "en": [
+      "Layer a narrow edge over a soft shadow",
+      "For a pale card on a pale page, start with a 1px outline made from an unblurred shadow. It distinguishes the edge at the top as well as the bottom. Add a second shadow, shifted down and blurred, to separate the card from its surroundings.",
+      "A comma outside a function separates two shadows. The first outer shadow sits in front of later outer shadows. To see the order clearly, try two opaque rings with the same center and spreads of 2px and 5px. Put the narrower ring first. It covers the inner 2px of the wider ring, leaving a visible 3px band. Add `rings` to the card to try this.",
+      "Reverse the order and the 5px ring covers the narrower one completely. This is an easy test when a second shadow seems to have disappeared."
+    ],
+    "tw": [
+      "在柔和陰影前疊一圈細邊",
+      "淺色頁面上的淺色卡片，可以先用沒有模糊的陰影畫出 1px 細邊，讓上下緣都容易辨認。再加一層向下位移、帶有模糊的陰影，讓卡片與周圍分開。",
+      "函式外的逗號用來分隔各層陰影。第一層外陰影在後面各層外陰影的前方。要看清楚順序，可以試兩個同心的不透明色環，擴張距離分別為 2px 和 5px。先寫窄環，會蓋住寬環內側的 2px，剩下可見的 3px 色帶。在卡片上加上 `rings` 就能試試看。",
+      "把順序反過來，5px 的環就會完全蓋住較窄的環。若第二層陰影似乎消失了，可以用這個方法檢查。"
+    ],
+    "cn": [
+      "在柔和阴影前叠一圈细边",
+      "浅色页面上的浅色卡片，可以先用没有模糊的阴影画出 1px 细边，让上下边缘都容易辨认。再加一层向下偏移、带有模糊的阴影，让卡片与周围分开。",
+      "函数外的逗号用来分隔各层阴影。第一层外阴影在后面各层外阴影的前方。要看清楚顺序，可以试两个同心的不透明色环，扩张距离分别为 2px 和 5px。先写窄环，会盖住宽环内侧的 2px，剩下可见的 3px 色带。在卡片上加上 `rings` 就能试试看。",
+      "把顺序反过来，5px 的环就会完全盖住较窄的环。如果第二层阴影似乎消失了，可以用这个方法检查。"
+    ],
+    "ja": [
+      "柔らかい影の手前に細い縁を重ねる",
+      "明るいページの明るいカードには、まずぼかしのない影で 1px の縁を付けます。上下の辺をどちらも判別しやすくなります。次に下へずらしてぼかした影を加え、カードを周囲から区別します。",
+      "関数の外にあるカンマで影を区切ります。最初の外側の影が後に続く外側の影より手前です。順番を確認するには、中心が同じで広がりが 2px と 5px の不透明なリングを試します。細い方を先に書くと、太いリングの内側 2px が隠れて 3px の帯が見えます。カードに `rings` を加えて試します。",
+      "順番を逆にすると 5px のリングが細い方を完全に覆います。二つ目の影が消えて見えるときの簡単な確認方法です。"
+    ],
+    "ko": [
+      "부드러운 그림자 앞에 가는 테두리 겹치기",
+      "밝은 페이지 위의 밝은 카드에는 먼저 흐림 없는 그림자로 1px 테두리를 만듭니다. 위아래 가장자리를 모두 구분하기 쉽습니다. 아래로 옮겨 흐리게 만든 두 번째 그림자로 카드와 주변을 분리합니다.",
+      "함수 밖에 있는 쉼표로 각 그림자를 구분합니다. 첫 바깥 그림자는 뒤에 나오는 바깥 그림자보다 앞에 있습니다. 순서를 보려면 중심이 같고 확산이 2px과 5px인 불투명 고리 두 개를 써 보세요. 좁은 고리를 먼저 적으면 넓은 고리의 안쪽 2px을 덮어 3px 띠가 보입니다. 카드에 `rings`를 추가해 보세요.",
+      "순서를 바꾸면 5px 고리가 좁은 고리를 완전히 덮습니다. 두 번째 그림자가 사라진 것 같을 때 쉽게 확인할 수 있습니다."
+    ],
+    "th": [
+      "ซ้อนขอบบางหน้าเงานุ่ม",
+      "สำหรับการ์ดสีอ่อนบนหน้าสีอ่อน เริ่มด้วยเงาที่ไม่เบลอเพื่อทำขอบบาง 1px ช่วยให้แยกขอบได้ทั้งด้านบนและล่าง แล้วเพิ่มเงาชั้นที่สองที่เลื่อนลงและเบลอเพื่อแยกการ์ดจากบริเวณรอบข้าง",
+      "ใช้จุลภาคนอกฟังก์ชันเพื่อคั่นเงาแต่ละชั้น เงาด้านนอกชั้นแรกอยู่หน้าเงาด้านนอกที่ตามมา ลองใช้วงสีทึบสองวงศูนย์กลางเดียวกันและมีระยะแผ่ 2px กับ 5px หากเขียนวงแคบก่อน จะบังด้านในของวงกว้าง 2px เหลือแถบกว้าง 3px ที่มองเห็นได้ เพิ่ม `rings` บนการ์ดเพื่อทดลอง",
+      "เมื่อสลับลำดับ วง 5px จะบังวงแคบทั้งหมด ใช้วิธีนี้ตรวจได้ง่ายเมื่อเงาชั้นที่สองดูเหมือนหายไป"
+    ],
+    "css": ".card {\n  background: white;\n  color: #17324e;\n  padding: 1rem;\n  border-radius: 12px;\n  box-shadow:\n    0 0 0 1px rgb(20 46 82 / .15),\n    0 8px 20px -6px rgb(20 46 82 / .22);\n}\n.rings {\n  box-shadow: 0 0 0 2px #186258, 0 0 0 5px #a0dfd8;\n}",
+    "html": "<article class=\"card\">July 8</article>",
+    "source": "https://drafts.csswg.org/css-backgrounds/#shadow-layers"
+  },
+  {
+    "id": "inner-shadow",
+    "en": [
+      "Make a button look pressed",
+      "A positive vertical offset creates a shadow beneath a box. Give the same offset to an `inset` shadow and the dark band appears along the top inside edge instead. Imagine the opening in a sheet moving down, exposing a strip of the sheet above it.",
+      "An inner shadow is clipped at the padding edge and drawn above the background, underneath the border and content. Keep enough padding for the text to remain legible. A large spread can cover most of a small button’s background.",
+      "Hold the button down, then release it. The outer shadow recedes and an inner one appears without moving the label. Test Space on a focused button too. The momentary `:active` style lasts only during activation. A persistent toggle needs a separate state."
+    ],
+    "tw": [
+      "讓按鈕看起來被按下",
+      "正的垂直位移會讓外陰影出現在盒子下方。將同樣的位移用在 `inset` 陰影上，深色帶就會出現在上緣內側。可以想像一張紙上的開口向下移動，露出上方的一條紙面。",
+      "內陰影被限制在內距邊緣之內，畫在背景上方、邊框和內容下方。請留足內距，讓文字清楚可讀。擴張太大會蓋住小按鈕的大部分背景。",
+      "按住按鈕再放開。外陰影退去，內陰影浮現，標籤並未移動。也請讓按鈕取得焦點後試按空白鍵。`:active` 樣式只在啟動當下短暫出現。要持續表示切換狀態，需要另外記錄。"
+    ],
+    "cn": [
+      "让按钮看起来被按下",
+      "正的垂直偏移会让外阴影出现在盒子下方。将同样的偏移用在 `inset` 阴影上，深色带就会出现在上边缘内侧。可以想象一张纸上的开口向下移动，露出上方的一条纸面。",
+      "内阴影被限制在内边距边缘之内，画在背景上方、边框和内容下方。请留足内边距，让文字清晰可读。扩张太大会盖住小按钮的大部分背景。",
+      "按住按钮再松开。外阴影退去，内阴影浮现，标签并未移动。也请让按钮获得焦点后试按空格键。`:active` 样式只在激活时短暂出现。要持续表示切换状态，需要另外记录。"
+    ],
+    "ja": [
+      "ボタンを押し込んだように見せる",
+      "縦のずれが正なら外側の影はボックスの下に現れます。同じずれを `inset` の影に指定すると上辺の内側に暗い帯が現れます。紙に開けた窓を下にずらすと、上に紙の部分が少し見える様子を想像してください。",
+      "内側の影はパディングの端で切り抜かれ、背景の上、ボーダーと内容の下に描かれます。文字が読めるようにパディングを確保します。広がりが大きいと小さなボタンの背景の大半が隠れます。",
+      "ボタンを押し続けてから離します。ラベルは動かず、外側の影が消えて内側の影が現れます。フォーカスしてスペースキーでも試します。`:active` は操作中だけの一時的な表示です。切り替えを維持するには別の状態が必要です。"
+    ],
+    "ko": [
+      "버튼이 눌려 보이게 만들기",
+      "세로 이동량이 양수이면 바깥 그림자는 상자 아래에 생깁니다. 같은 이동량을 `inset` 그림자에 지정하면 위쪽 가장자리 안에 어두운 띠가 생깁니다. 종이에 뚫린 창이 아래로 내려가 위쪽에 종이 일부가 드러나는 모습을 떠올려 보세요.",
+      "안쪽 그림자는 안쪽 여백의 가장자리에서 잘리고 배경 위, 테두리와 내용 아래에 그려집니다. 글자를 읽기 쉽도록 안쪽 여백을 충분히 둡니다. 확산이 크면 작은 버튼 배경 대부분을 덮을 수 있습니다.",
+      "버튼을 누르고 있다가 놓습니다. 레이블이 움직이지 않고 바깥 그림자가 사라지며 안쪽 그림자가 생깁니다. 버튼에 포커스를 두고 스페이스바도 시험하세요. `:active` 스타일은 활성화하는 동안만 잠시 나타납니다. 토글을 유지하려면 별도 상태가 필요합니다."
+    ],
+    "th": [
+      "ทำให้ปุ่มดูเหมือนถูกกดลง",
+      "ระยะเลื่อนแนวตั้งเป็นบวกทำให้เงานอกอยู่ใต้กล่อง เมื่อใช้ระยะเดียวกันกับเงา `inset` จะเห็นแถบเข้มที่ขอบบนด้านใน ลองนึกถึงการเลื่อนช่องบนแผ่นกระดาษลงจนเห็นกระดาษเป็นแถบด้านบน",
+      "เงาด้านในถูกตัดที่ขอบของพื้นที่รวมระยะห่างด้านใน วาดเหนือพื้นหลังแต่ใต้เส้นขอบและเนื้อหา เผื่อที่ให้อ่านข้อความชัด การแผ่มากอาจบังพื้นหลังเกือบทั้งหมดของปุ่มขนาดเล็ก",
+      "กดปุ่มค้างแล้วปล่อย เงานอกหายไปและเงาในปรากฏโดยป้ายไม่ขยับ ลองใช้แป้นเว้นวรรคเมื่อปุ่มรับโฟกัสด้วย สไตล์ `:active` อยู่ชั่วคราวระหว่างเปิดใช้งานเท่านั้น ปุ่มสลับที่ต้องคงค่าต้องมีสถานะแยก"
+    ],
+    "css": ".key {\n  padding: .625rem 1rem;\n  border: 1px solid #638e98;\n  border-radius: 8px;\n  color: #143740;\n  background: #e3f4f6;\n  box-shadow: 0 3px 0 #638e98;\n}\n.key:active {\n  box-shadow: inset 0 3px 0 #94bfc8;\n}",
+    "html": "<button type=\"button\" class=\"key\">Preview</button>"
+  },
+  {
+    "id": "pair-before-transition",
+    "en": [
+      "Transition from an outer to an inner shadow",
+      "Putting `transition: box-shadow 140ms` on a button with just one outer shadow at rest and one inner shadow when pressed can produce a sudden switch. The browser pairs shadows by list position. An outer and an inner shadow in the same position cannot interpolate smoothly.",
+      "Keep two entries in both states. Place the outer one first and the inner one second. Give the inactive entry a transparent color. On press, fade the first shadow out and the second one in. At the midpoint of a linear transition you can see both at half strength.",
+      "The 140ms transition runs only with `prefers-reduced-motion: no-preference`. With reduced motion the shadows swap immediately. The dimensions stay fixed either way. To soften the pressed edge during activation you can also vary the inner blur within its own pair."
+    ],
+    "tw": [
+      "在外陰影與內陰影之間轉場",
+      "按鈕平時只有一層外陰影，按下時只有一層內陰影，直接加 `transition: box-shadow 140ms` 可能會突然切換。瀏覽器依清單位置將陰影配對。同一個位置若一端是外陰影、另一端是內陰影，就無法平順插值。",
+      "兩種狀態都保留兩項。外陰影放第一項，內陰影放第二項。未使用的那一項先設為透明。按下時讓第一層淡出、第二層淡入。線性轉場到達中點時，兩層都會呈現一半的強度。",
+      "只有符合 `prefers-reduced-motion: no-preference` 時才會播放 140ms 的轉場。若使用者偏好減少動態效果，陰影會立即切換。兩種情況下，陰影尺寸都不變。若希望按下時邊緣逐漸柔和，也可以在內陰影這一對裡調整模糊程度。"
+    ],
+    "cn": [
+      "在外阴影与内阴影之间过渡",
+      "按钮平时只有一层外阴影，按下时只有一层内阴影，直接加 `transition: box-shadow 140ms` 可能会突然切换。浏览器按列表位置给阴影配对。同一个位置如果一端是外阴影、另一端是内阴影，就无法平滑插值。",
+      "两种状态都保留两项。外阴影放第一项，内阴影放第二项。未使用的那一项先设为透明。按下时让第一层淡出、第二层淡入。线性过渡到达中点时，两层都会呈现一半的强度。",
+      "只有匹配 `prefers-reduced-motion: no-preference` 时才会播放 140ms 的过渡。如果用户偏好减少动态效果，阴影会立即切换。两种情况下，阴影尺寸都不变。如果希望按下时边缘逐渐柔和，也可以在内阴影这一对里调整模糊程度。"
+    ],
+    "ja": [
+      "外側から内側の影へ移り変わる",
+      "通常は外側の影が一つ、押したときは内側の影が一つのボタンに `transition: box-shadow 140ms` を付けても、急に切り替わる場合があります。ブラウザーはリストの順で影を対応付けます。同じ位置の外側と内側の影は滑らかに補間できません。",
+      "両方の状態に影を二つ置きます。最初に外側、次に内側を指定し、使わない方を透明にします。押すと最初の影が薄くなり、二つ目が濃くなります。線形のトランジションの中間では両方が半分の濃さで見えます。",
+      "140ms のトランジションは `prefers-reduced-motion: no-preference` に一致するときだけ実行します。動きを抑える設定なら影はすぐに切り替わります。どちらの設定でも影の寸法は変わりません。押しながら端を柔らかくするには、内側の影の組でぼかしも変えられます。"
+    ],
+    "ko": [
+      "바깥 그림자에서 안쪽 그림자로 전환하기",
+      "평소에는 바깥 그림자 하나, 누르면 안쪽 그림자 하나인 버튼에 `transition: box-shadow 140ms`를 추가해도 갑자기 바뀔 수 있습니다. 브라우저는 목록 순서대로 그림자를 짝짓습니다. 같은 자리에 바깥 그림자와 안쪽 그림자가 오면 부드럽게 보간할 수 없습니다.",
+      "두 상태 모두 두 항목을 유지합니다. 첫째는 바깥, 둘째는 안쪽 그림자를 두고 사용하지 않는 쪽은 투명하게 합니다. 누르면 첫 그림자가 흐려지고 둘째 그림자가 나타납니다. 선형 전환의 중간에는 둘 다 절반 강도로 보입니다.",
+      "`prefers-reduced-motion: no-preference`에 해당할 때만 140ms 동안 전환합니다. 동작 줄이기를 설정하면 그림자가 즉시 바뀝니다. 어느 쪽이든 그림자 크기는 고정됩니다. 누를 때 가장자리가 부드러워지게 하려면 안쪽 그림자 쌍에서 흐림도 바꿀 수 있습니다."
+    ],
+    "th": [
+      "เปลี่ยนจากเงานอกเป็นเงาใน",
+      "ปุ่มที่ตอนพักมีเงานอกชั้นเดียวและตอนกดมีเงาในชั้นเดียวอาจเปลี่ยนทันทีแม้ใส่ `transition: box-shadow 140ms` เบราว์เซอร์จับคู่เงาตามตำแหน่งในรายการ เงานอกกับเงาในที่ตำแหน่งเดียวกันไม่สามารถคำนวณค่าระหว่างทางอย่างราบรื่นได้",
+      "เก็บสองรายการไว้ทั้งสองสถานะ ให้เงานอกอยู่ก่อนและเงาในอยู่ถัดไป ตั้งสีของรายการที่ไม่ใช้ให้โปร่งใส เมื่อกด ให้เงาแรกจางลงและเงาที่สองปรากฏขึ้น เมื่อผ่านครึ่งทรานซิชันแบบเส้นตรง จะเห็นทั้งสองที่ความเข้มครึ่งหนึ่ง",
+      "ทรานซิชัน 140ms ทำงานเฉพาะเมื่อเข้าเงื่อนไข `prefers-reduced-motion: no-preference` หากตั้งค่าให้ลดการเคลื่อนไหว เงาจะสลับทันที ขนาดเงาคงเดิมทั้งสองกรณี หากต้องการให้ขอบนุ่มขึ้นขณะกด สามารถเปลี่ยนการเบลอภายในคู่ของเงาในได้ด้วย"
+    ],
+    "css": ".press {\n  padding: 12px 20px;\n  border: 1px solid #638e98;\n  border-radius: 8px;\n  background: #e3f4f6;\n  color: #143740;\n  box-shadow: 0 3px 0 #638e98, inset 0 3px 0 transparent;\n}\n.press:active {\n  box-shadow: 0 3px 0 transparent, inset 0 3px 0 #638e98;\n}\n@media (prefers-reduced-motion: no-preference) {\n  .press { transition: box-shadow 140ms linear; }\n}",
+    "html": "<button type=\"button\" class=\"press\">Preview</button>",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-shadow#interpolation"
+  },
+  {
+    "id": "one-class",
+    "en": [
+      "Keep the full list in one Master CSS class",
+      "The example uses `(box-shadow:8px_6px_0_#5389ba)`. The underscores represent spaces between CSS values. The zero occupies the blur slot. Replace that class with `(box-shadow:inset_0_0_4px_teal)` to move the effect inside and soften it.",
+      "On the card, remove the `box-shadow` declaration from `.card` and leave off `rings`. Keep the comma between the two opaque shadows and put them in one pair of parentheses. The class `(box-shadow:0_0_0_2px_#186258,0_0_0_5px_#a0dfd8)` gives the browser one complete declaration.",
+      "Two separate classes that both set `box-shadow` compete for the same property. When adding a highlight to a card that already has a shadow, inspect the winning declaration. Include both the highlight and the existing shadow in the new list if both should remain visible."
+    ],
+    "tw": [
+      "用一個 Master CSS 類別保留整份清單",
+      "範例使用 `(box-shadow:8px_6px_0_#5389ba)`。底線代表 CSS 值之間的空格，零占了模糊的位置。將類別換成 `(box-shadow:inset_0_0_4px_teal)`，效果就會移到內側並變得柔和。",
+      "要在上面的卡片畫出兩個不透明色環，請移除 `.card` 裡的 `box-shadow` 宣告，並拿掉 `rings` 類別。保留陰影之間的逗號，把兩層陰影一起放在同一對括號裡。類別 `(box-shadow:0_0_0_2px_#186258,0_0_0_5px_#a0dfd8)` 會給瀏覽器一條完整的宣告。",
+      "兩個分別設定 `box-shadow` 的類別會競爭同一個屬性。替已有陰影的卡片加上醒目標示時，請檢查最後生效的宣告。若要兩者都看得見，請在新清單裡保留標示與原本的陰影。"
+    ],
+    "cn": [
+      "用一个 Master CSS 类保留完整列表",
+      "示例使用 `(box-shadow:8px_6px_0_#5389ba)`。下划线代表 CSS 值之间的空格，零占了模糊的位置。将类换成 `(box-shadow:inset_0_0_4px_teal)`，效果就会移到内侧并变得柔和。",
+      "要在上面的卡片中画出两个不透明色环，请移除 `.card` 里的 `box-shadow` 声明，并去掉 `rings` 类。保留阴影之间的逗号，把两层阴影一起放在同一对括号里。类 `(box-shadow:0_0_0_2px_#186258,0_0_0_5px_#a0dfd8)` 会给浏览器一条完整的声明。",
+      "两个分别设置 `box-shadow` 的类会竞争同一个属性。给已有阴影的卡片加上高亮时，请检查最终生效的声明。如果要两者都看得见，请在新列表中保留高亮和原来的阴影。"
+    ],
+    "ja": [
+      "Master CSS の一つのクラスにリストをまとめる",
+      "例では `(box-shadow:8px_6px_0_#5389ba)` を使います。アンダースコアは CSS 値の間の空白を表し、ゼロはぼかしの位置にあります。`(box-shadow:inset_0_0_4px_teal)` に置き換えると内側の柔らかい影になります。",
+      "先ほどのカードで不透明なリングを二つ描くには、`.card` の `box-shadow` 宣言と `rings` クラスを外します。影の間のカンマを残し、一組の括弧に両方を入れます。`(box-shadow:0_0_0_2px_#186258,0_0_0_5px_#a0dfd8)` ならブラウザーに一つの完全な宣言が渡ります。",
+      "`box-shadow` を指定する二つのクラスは同じプロパティを争います。すでに影があるカードを強調するときはどの宣言が有効か確認します。両方を見せたければ新しいリストに強調と元の影を含めます。"
+    ],
+    "ko": [
+      "Master CSS 클래스 하나에 전체 목록 넣기",
+      "예제는 `(box-shadow:8px_6px_0_#5389ba)`를 사용합니다. 밑줄은 CSS 값 사이의 공백을 나타내고 0이 흐림 자리에 옵니다. 이 클래스를 `(box-shadow:inset_0_0_4px_teal)`로 바꾸면 효과가 안쪽으로 옮겨 가면서 부드러워집니다.",
+      "앞의 카드에서 `.card`의 `box-shadow` 선언과 `rings` 클래스를 제거합니다. 불투명한 고리 두 개를 그리려면 그림자 사이의 쉼표를 유지하고 한 쌍의 괄호 안에 두 그림자를 넣습니다. `(box-shadow:0_0_0_2px_#186258,0_0_0_5px_#a0dfd8)` 클래스는 브라우저에 완전한 선언 하나를 전달합니다.",
+      "`box-shadow`를 각각 지정하는 두 클래스는 같은 속성을 두고 경쟁합니다. 이미 그림자가 있는 카드에 강조를 추가할 때는 최종적으로 적용된 선언을 확인합니다. 둘 다 보여야 한다면 새 목록에 강조와 기존 그림자를 함께 넣습니다."
+    ],
+    "th": [
+      "เก็บทั้งรายการในคลาส Master CSS เดียว",
+      "ตัวอย่างใช้ `(box-shadow:8px_6px_0_#5389ba)` ขีดล่างแทนช่องว่างระหว่างค่า CSS ศูนย์อยู่ในตำแหน่งการเบลอ เปลี่ยนเป็น `(box-shadow:inset_0_0_4px_teal)` เพื่อย้ายเงาเข้าด้านในและทำให้นุ่มขึ้น",
+      "หากต้องการวาดวงสีทึบสองวงบนการ์ดตัวอย่าง ให้ลบการประกาศ `box-shadow` ออกจาก `.card` และเอาคลาส `rings` ออก คงจุลภาคระหว่างเงาและใส่ทั้งสองไว้ในวงเล็บคู่เดียว คลาส `(box-shadow:0_0_0_2px_#186258,0_0_0_5px_#a0dfd8)` ส่งการประกาศที่ครบถ้วนรายการเดียวให้เบราว์เซอร์",
+      "คลาสสองคลาสที่กำหนด `box-shadow` ทั้งคู่จะแข่งกันกำหนดพร็อพเพอร์ตีเดียวกัน เมื่อเพิ่มการเน้นให้การ์ดที่มีเงาอยู่แล้ว ให้ตรวจการประกาศที่ชนะ หากต้องการเห็นทั้งสองอย่าง ให้ใส่ทั้งส่วนเน้นและเงาเดิมในรายการใหม่"
+    ],
+    "classes": "(box-shadow:inset_0_0_4px_teal) (box-shadow:0_0_0_2px_#186258,0_0_0_5px_#a0dfd8)"
+  },
+  {
+    "id": "focus-in-high-contrast",
+    "en": [
+      "Keep keyboard focus visible without shadows",
+      "A spread shadow makes a convenient halo around a button, but forced colors mode can remove box shadows completely. If the halo is the only focus indicator, a keyboard user may lose track of the active control. Keep a real outline for focus, with the shadow as optional decoration.",
+      "Here a white spread fills a 3px band around the button, and a blue outline begins at its outer edge. The contrast between these two colors helps the ring stand out when the button crosses a patterned background. In forced colors, allow the browser to adapt the outline to the user’s palette.",
+      "The buttons have an explicit border and background because `appearance: none` removes their platform styling. This also avoids native button painting that can suppress a custom shadow.",
+      "Press Tab to move between the buttons. Check the result with shadows disabled and again with forced colors enabled. Make sure the outline is visible on every side, including the edge nearest the other button."
+    ],
+    "tw": [
+      "沒有陰影時也看得到鍵盤焦點",
+      "用擴張的陰影可以在按鈕周圍畫光環，但強制色彩模式可能完全移除盒陰影。若光環是唯一的焦點標示，鍵盤使用者可能不知道目前在哪個控制項。請保留真正的焦點外框，陰影作為額外裝飾。",
+      "這裡用白色陰影在按鈕周圍填出 3px 寬的色帶，再從色帶外緣開始畫藍色外框。兩種顏色之間的對比，能讓焦點環在有圖案的背景上更明顯。使用強制色彩時，請讓瀏覽器依使用者的配色調整外框。",
+      "按鈕明確指定了邊框與背景，因為 `appearance: none` 會移除平台原有的樣式。這也能避免某些平台繪製原生按鈕時隱藏自訂陰影。",
+      "按 Tab 在兩個按鈕間移動。停用陰影看一次，再開啟強制色彩看一次。確認每一側的外框都看得見，包括靠近另一個按鈕的那一側。"
+    ],
+    "cn": [
+      "没有阴影时也看得到键盘焦点",
+      "用扩张的阴影可以在按钮周围画光环，但强制颜色模式可能完全移除盒阴影。如果光环是唯一的焦点指示，键盘用户可能不知道当前在哪个控件。请保留真正的焦点轮廓，阴影作为额外装饰。",
+      "这里用白色阴影在按钮周围填出 3px 宽的色带，再从色带外边缘开始画蓝色轮廓。两种颜色之间的对比，能让焦点环在有图案的背景上更明显。使用强制颜色时，请让浏览器根据用户的配色调整轮廓。",
+      "按钮明确指定了边框和背景，因为 `appearance: none` 会移除平台原有的样式。这也能避免某些平台绘制原生按钮时隐藏自定义阴影。",
+      "按 Tab 在两个按钮间移动。停用阴影看一次，再开启强制颜色看一次。确认每一侧的轮廓都能看到，包括靠近另一个按钮的那一侧。"
+    ],
+    "ja": [
+      "影がなくてもフォーカスが分かるようにする",
+      "広がりのある影でボタンの周りに光彩を付けられますが、強制カラーモードでは影が完全に消えることがあります。唯一のフォーカス表示が光彩だと、キーボードの操作位置を見失います。フォーカスにはアウトラインを残し、影は装飾として添えます。",
+      "ここでは白い影がボタンの周囲 3px を埋め、その外側から青いアウトラインが始まります。二色のコントラストで模様のある背景でもリングが見やすくなります。強制カラーでは利用者の配色に合わせてブラウザーがアウトラインを調整できるようにします。",
+      "`appearance: none` でプラットフォームの外観を外すため、ボタンにはボーダーと背景を明示しています。これで標準のボタン描画によって独自の影が消えるケースも避けられます。",
+      "Tab で二つのボタンを移動します。影を外した状態と強制カラーを有効にした状態で確認します。隣のボタンに近い辺を含めてすべての辺でアウトラインが見えるようにします。"
+    ],
+    "ko": [
+      "그림자 없이도 키보드 포커스 보이기",
+      "확산 그림자로 버튼 둘레에 후광을 만들 수 있지만 강제 색상 모드에서는 상자 그림자가 완전히 사라질 수 있습니다. 후광만으로 포커스를 나타내면 키보드 사용자가 현재 조작 위치를 놓칠 수 있습니다. 포커스에는 실제 외곽선을 유지하고 그림자는 장식으로 더합니다.",
+      "여기서는 흰색 그림자가 버튼 주변 3px 띠를 채우고 그 바깥부터 파란 외곽선을 그립니다. 두 색의 대비 덕분에 무늬가 있는 배경에서도 포커스 링이 잘 보입니다. 강제 색상에서는 브라우저가 사용자 색 구성에 맞게 외곽선을 조정하도록 둡니다.",
+      "`appearance: none`이 플랫폼의 기본 스타일을 제거하므로 버튼에 테두리와 배경을 명시합니다. 기본 버튼 렌더링 때문에 사용자 지정 그림자가 사라지는 경우도 피할 수 있습니다.",
+      "Tab 키로 두 버튼 사이를 이동합니다. 그림자를 끈 상태와 강제 색상을 켠 상태를 각각 확인합니다. 옆 버튼에 가까운 쪽을 포함해 모든 변에 외곽선이 보이는지 확인하세요."
+    ],
+    "th": [
+      "ให้เห็นโฟกัสจากแป้นพิมพ์แม้ไม่มีเงา",
+      "เงาที่แผ่ออกใช้ทำวงรอบปุ่มได้ แต่โหมดบังคับสีอาจนำเงากล่องออกทั้งหมด หากใช้วงนี้บอกโฟกัสเพียงอย่างเดียว ผู้ใช้แป้นพิมพ์อาจไม่รู้ว่ากำลังอยู่ที่ตัวควบคุมใด ให้คงเส้นรอบนอกจริงไว้สำหรับโฟกัสและใช้เงาเป็นส่วนตกแต่ง",
+      "ที่นี่เงาสีขาวเติมพื้นที่ 3px รอบปุ่ม แล้วเส้นรอบนอกสีน้ำเงินเริ่มที่ขอบด้านนอกของแถบขาว ความต่างของสองสีช่วยให้วงโดดเด่นบนพื้นลาย ในโหมดบังคับสี ให้เบราว์เซอร์ปรับเส้นรอบนอกตามชุดสีของผู้ใช้",
+      "ปุ่มกำหนดเส้นขอบและพื้นหลังไว้ชัดเจนเพราะ `appearance: none` นำสไตล์ของแพลตฟอร์มออก วิธีนี้ยังเลี่ยงกรณีที่การวาดปุ่มแบบดั้งเดิมซ่อนเงาที่กำหนดเอง",
+      "กด Tab เพื่อย้ายระหว่างปุ่ม ตรวจเมื่อปิดเงาและเมื่อเปิดโหมดบังคับสี ให้แน่ใจว่าเห็นเส้นรอบนอกทุกด้าน รวมถึงด้านที่อยู่ใกล้อีกปุ่ม"
+    ],
+    "css": ".actions {\n  display: flex;\n  gap: 16px;\n  padding: 12px;\n}\n.actions button {\n  appearance: none;\n  background: #e9f2fb;\n  color: #113e69;\n  padding: 8px 14px;\n  border: 1px solid #42759d;\n  border-radius: 6px;\n}\n.actions button:focus-visible {\n  box-shadow: 0 0 0 3px white;\n  outline: 3px solid #0754a2;\n  outline-offset: 3px;\n}",
+    "html": "<div class=\"actions\">\n  <button type=\"button\" tabindex=\"0\">Edit</button>\n  <button type=\"button\" tabindex=\"0\">Save</button>\n</div>",
+    "source": "https://drafts.csswg.org/css-color-adjust/#forced-colors-mode"
+  },
+  {
+    "id": "clipped-or-covered",
+    "en": [
+      "Find a missing edge",
+      "Start with a solid color and zero blur. If the shadow stops exactly at the scroll container’s edge, check the ancestor’s `overflow`. Shadows do not enlarge the scrollable area. A card at the very end of a horizontal gallery may need padding inside the scroller so the last shadow has somewhere to paint.",
+      "If only one side disappears next to another card, temporarily hide that neighbor. A later box may cover the shadow. Increase the gap before changing the stacking order. Raising a whole card can also move its text and controls above nearby content.",
+      "For a transparent logo, compare the rectangular outline in developer tools with the visible artwork. If you need a shadow that follows the alpha channel, apply `filter: drop-shadow(0 4px 3px #1236)` to the image. That third length is a standard deviation. A box shadow with a 6px blur has approximately the same softness along a straight edge."
+    ],
+    "tw": [
+      "找回消失的邊緣",
+      "先用實色和零模糊測試。若陰影剛好在捲動容器邊緣中斷，請檢查祖先的 `overflow`。陰影不會擴大可捲動區域。橫向圖庫最末端的卡片可能需要捲動容器內側的內距，讓最後一層陰影有地方畫出來。",
+      "若只有靠近另一張卡片的那一側消失，暫時隱藏旁邊的卡片。較晚繪製的盒子可能蓋住了陰影。改變堆疊順序前先加大間隙。若把整張卡片往上疊，文字與控制項也會一起移到附近內容上方。",
+      "若是背景透明的標誌，可以比較開發者工具裡的矩形外框和可見圖案。需要陰影跟著 Alpha 通道時，請在圖片上使用 `filter: drop-shadow(0 4px 3px #1236)`。第三個長度是標準差。盒陰影若用 6px 的模糊半徑，沿著直邊的柔和程度會大致相同。"
+    ],
+    "cn": [
+      "找回消失的边缘",
+      "先用实色和零模糊测试。如果阴影刚好在滚动容器边缘中断，请检查祖先的 `overflow`。阴影不会扩大可滚动区域。横向图库末端的卡片可能需要滚动容器内侧的内边距，让最后一层阴影有地方画出来。",
+      "如果只有靠近另一张卡片的那一侧消失，暂时隐藏旁边的卡片。较晚绘制的盒子可能盖住了阴影。改变堆叠顺序前先加大间隙。如果把整张卡片往上叠，文字和控件也会一起移到附近内容上方。",
+      "如果是背景透明的标志，可以比较开发者工具中的矩形轮廓和可见图案。需要阴影跟随 Alpha 通道时，请在图片上使用 `filter: drop-shadow(0 4px 3px #1236)`。第三个长度是标准差。盒阴影如果用 6px 的模糊半径，沿直边的柔和程度会大致相同。"
+    ],
+    "ja": [
+      "欠けた辺を探す",
+      "まず単色でぼかしをゼロにします。スクロールコンテナーの端で影がぴったり切れる場合は祖先の `overflow` を確認します。影はスクロール領域を広げません。横長のギャラリーの最後のカードには、影を描くためにスクロールコンテナーの内側にパディングが必要な場合があります。",
+      "隣のカードに接した側だけが消えるなら、一度そのカードを隠します。後から描かれるボックスが影を覆っている場合があります。重ね順を変える前に間隔を広げます。カード全体を手前に出すと文字や操作部も周囲のコンテンツの上に移ります。",
+      "透明なロゴでは開発者ツールの長方形の輪郭と見えている絵を比べます。アルファチャンネルに沿わせるなら画像に `filter: drop-shadow(0 4px 3px #1236)` を指定します。3 番目の長さは標準偏差です。ボックスシャドウのぼかし半径が 6px の場合と直線部分でほぼ同じ柔らかさになります。"
+    ],
+    "ko": [
+      "사라진 가장자리 찾기",
+      "단색에 흐림 0으로 시작합니다. 스크롤 컨테이너의 가장자리에서 정확히 끊기면 조상의 `overflow`를 확인합니다. 그림자는 스크롤할 수 있는 영역을 늘리지 않습니다. 가로 갤러리 맨 끝의 카드 그림자를 그리려면 스크롤 컨테이너 안쪽에 여백이 필요할 수 있습니다.",
+      "옆 카드에 가까운 면만 사라지면 그 카드를 잠시 숨겨 보세요. 나중에 그린 상자가 그림자를 덮을 수 있습니다. 쌓임 순서를 바꾸기 전에 간격을 늘립니다. 카드 전체를 앞으로 올리면 글자와 컨트롤도 주변 콘텐츠 위로 올라갑니다.",
+      "투명한 로고는 개발자 도구의 직사각형 윤곽과 보이는 그림을 비교합니다. 알파 채널을 따르는 그림자가 필요하면 이미지에 `filter: drop-shadow(0 4px 3px #1236)`를 적용하세요. 셋째 길이는 표준 편차입니다. 상자 그림자의 흐림 반지름을 6px로 했을 때 직선 가장자리의 부드러움이 대략 비슷합니다."
+    ],
+    "th": [
+      "ตามหาขอบที่หายไป",
+      "เริ่มด้วยสีทึบและการเบลอเป็นศูนย์ หากเงาขาดตรงขอบคอนเทนเนอร์เลื่อนพอดี ให้ตรวจ `overflow` ขององค์ประกอบบรรพบุรุษ เงาไม่ขยายพื้นที่เลื่อนได้ หากเป็นการ์ดใบสุดท้ายในแกลเลอรีแนวนอน อาจต้องเผื่อระยะห่างด้านในของกล่องเลื่อนเพื่อให้มีพื้นที่วาดเงา",
+      "หากหายเฉพาะด้านที่ติดการ์ดอีกใบ ลองซ่อนการ์ดข้าง ๆ ชั่วคราว กล่องที่วาดทีหลังอาจบังเงา ลองเพิ่มช่องว่างก่อนเปลี่ยนลำดับการซ้อน การยกการ์ดทั้งใบอาจทำให้ข้อความและตัวควบคุมอยู่เหนือเนื้อหาใกล้เคียงด้วย",
+      "สำหรับโลโก้โปร่งใส ให้เทียบกรอบสี่เหลี่ยมในเครื่องมือสำหรับนักพัฒนากับภาพที่เห็น หากต้องการให้เงาตามช่องแอลฟา ให้ใช้ `filter: drop-shadow(0 4px 3px #1236)` ที่ภาพ ค่าความยาวที่สามคือส่วนเบี่ยงเบนมาตรฐาน เงากล่องที่มีรัศมีเบลอ 6px จะนุ่มใกล้เคียงกันตามขอบตรง"
+    ],
+    "source": "https://drafts.csswg.org/filter-effects-1/#supported-filter-functions"
+  }
+]

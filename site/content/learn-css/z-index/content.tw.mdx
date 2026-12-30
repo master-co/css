@@ -20,7 +20,13 @@ import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
 ## 動手試試 \{#try\}
 
-<Lab client:visible lesson="z-index" title="兩層堆疊順序" caption="將 A 從 1 改為 3，讓 B 維持 99。觀察哪個面板的邊緣蓋住另一個。" />
+<Lab client:visible lesson="z-index" title="兩層堆疊順序" caption="先把 A 設為 1，將 B 從 99 提高到 9999。接著把 A 提高到 3，觀察 B 和 C 的重疊處。" />
+
+## 觀察重疊處，判斷堆疊順序 \{#test-overlap\}
+
+每個字母旁的數字代表它的堆疊層級。先只看藍色 B 和紫色 C 重疊的那一小塊。把 A 設為 1，將 B 從 99 切到 9999。標籤變了，C 依然蓋住 B 的右下方。這兩個數值都只在 A 裡面參與比較，而 A 和 C 在共同的層級上比較時，A 排在下方。
+
+接著把 A 改成 3。同一塊區域轉成藍色。把 B 調回 99，那裡仍是藍色。這樣就能找出決定結果的是哪一次比較。程式碼範例採用最後這組設定，執行時可以直接看到前面的邊緣。
 
 ## 原生 CSS \{#css\}
 
@@ -32,11 +38,117 @@ import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
 <Example lesson="z-index" />
 
-若選單剛好在邊界消失，請檢查裁切。調高堆疊順序無法解除 overflow 裁切，也無法蓋過瀏覽器的頂層。
+若[選單剛好在邊界消失](/learn-css/dropdown-clipped)，請檢查裁切。調高堆疊順序無法解除 overflow 裁切，也無法蓋過瀏覽器的頂層。
+
+## 用 auto 和零找出堆疊上下文 \{#auto-or-zero\}
+
+沿用原生範例，讓 A 維持相對定位，將它的 `z-index` 設為 `auto`。C 保持 2。這時 B 的 99 可以參與外層的比較，因此會出現在 C 前面。A 仍然是 B 絕對定位的偏移基準。要把角標放在哪裡，以及要不要把繪製順序分成一組，是兩件可以分開決定的事。
+
+把 `auto` 換成 `0`。A 現在會建立自己的堆疊上下文。瀏覽器比較 A 的 0 和 C 的 2，B 又回到下方。若兩個值切換起來沒差別，先看看 A 是否還有其他屬性已經建立了上下文，再決定要不要調高數字。
+
+[技術資料 · www.w3.org](https://www.w3.org/TR/css-position-3/#stacking)
+
+## 找出視覺效果建立的堆疊上下文 \{#context-triggers\}
+
+範例中的 A 保持 `z-index: auto`，試著加上 `transform: translateY(0)`。A 沒有明顯移動，B 卻可能掉到 C 後面。移除變形，再試 `opacity: 0.99`。這個幾乎看不出來的變化，也會讓卡片和內容形成一組。若動畫結束後還保留控制動態效果的類別，就可能解釋為什麼選單只在操作之後出問題。
+
+在問題發生當下查看計算樣式，也檢查 `isolation` 和 `position`。隔離群組會刻意建立上下文。固定定位和黏性定位的盒子，即使層級設為 `auto` 也會建立上下文。一次停用一個可能的原因，記下哪個改變能讓 B 原地露出來。
+
+## 讓 Grid 項目疊放，不必改定位方式 \{#grid-siblings\}
+
+把兩個直接子元素放在同一個網格區域。沿用預設順序，兩者層級都是 `auto` 時，範例裡後面的項目會蓋住前面的。替第一個項目設 `z-index: 1`。即使定位方式仍是 static，它也會來到前面。Flex 或 Grid 項目的層級只要不是 auto，就會建立堆疊上下文。
+
+把相同宣告用在一般靜態區塊上，讓它既不是 Grid 項目也不是 Flex 項目。光靠這個整數就無法讓它往前。
+
+若[兩個網格項目意外重疊](/learn-css/grid-column-overlap)，先比對各自在兩軸上的網格線號範圍。若是刻意重疊，請替競爭的 Grid 項目指定不同層級。相同整數搭配 `order` 的變更，在不同引擎上曾出現不一致的結果，而且重新排序也可能影響項目的排版。
+
+```html
+<div class="layers"><b>A</b><i>B</i></div>
+```
+
+```css
+.layers {
+  display: grid;
+  width: 140px;
+}
+
+.layers > * {
+  grid-area: 1 / 1;
+  height: 72px;
+  background: silver;
+  color: #222;
+}
+
+.layers > b {
+  z-index: 1;
+  background: teal;
+  color: white;
+}
+```
+
+[技術資料 · www.w3.org](https://www.w3.org/TR/css-grid-2/#z-order)
+
+## 讓負層級的裝飾留在卡片背景上方 \{#negative-level\}
+
+絕對定位的虛擬元素設成 `z-index: -1` 後，父層一加上不透明背景，裝飾就可能消失。如果父層沒有自己的堆疊上下文，裝飾可能會在祖先的上下文裡，以負層級先畫出來，接著又被父層背景覆蓋。把數字改得更小也無法讓裝飾回來。
+
+在範例裡切換卡片的 `isolation: isolate`。隔離之後，卡片先畫自己的背景。負層級的子元素就可以留在背景上方、文字下方。卡片的其他後代也會一起歸到這個群組。採用這個局部修正前，先確認卡片裡的浮動面板是否受到影響。
+
+```html
+<article class="card">A</article>
+```
+
+```css
+.card {
+  position: relative;
+  isolation: isolate;
+  background: white;
+  color: #222;
+  width: 144px;
+  height: 84px;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  background: #bde4ef;
+  z-index: -1;
+}
+```
+
+## 看出邊緣被裁切的跡象 \{#cut-off\}
+
+把 A 調回 3，讓 B 蓋住 C。接著在原生範例裡替 A 設 `overflow: hidden`。現在 B 的下半部會沿著 A 的底邊整齊消失。B 從上方 48px 開始，高 80px，A 卻只有 84px 高，所以 B 最後的 44px 都在裁切邊界之外。無論怎麼調 A 內部的堆疊層級，都無法顯示那一段。
+
+先把 overflow 切回 `visible`，暫時不動層級。如果消失的部分回來了，可把卡片拆成負責裁切媒體的外層，以及不裁切的同層控制區。沿著祖先一路往上檢查，選單只搬出一層，仍有可能遇到另一道裁切邊界。
+
+## 畫面最上層和點擊目標可能不同 \{#hit-testing\}
+
+透明的覆蓋層仍可能攔住點擊，看得見的覆蓋層也可能讓點擊穿過去。在測試頁讓 B 明顯蓋住 C，再替 A 設 `pointer-events: none`。如果 B 沒有另行覆寫，那塊重疊區域雖然仍顯示 B，點擊卻可能落在 C。
+
+排查實際選單時，可用元素選取工具，或在開發者工具裡用檢視區座標呼叫 `document.elementFromPoint(x, y)`。把命中的元素和預期看見的元素比對。這項檢查告訴你指標會指向誰。鍵盤導覽要另外測，指標略過的控制項仍可能排在 Tab 順序裡。
+
+## 辨認瀏覽器的最上層 \{#dialog-plane\}
+
+用 `showModal()` 開啟原生對話框。瀏覽器會把它放進最上層，讓同一份文件裡其餘的內容暫時無法互動。一般工具列即使設 `z-index: 9999`，也跳不到對話框前面。改用 `show()` 開啟同一個對話框，它會以非模態方式顯示，仍可參與文件裡一般的堆疊順序。
+
+只有當使用者必須完成或關閉這段操作才能回到頁面時，才使用模態對話框。提供清楚的關閉方式，並測試開啟時和返回時的焦點。小型非模態選單可以考慮 Popover API。先選符合控制項需求的互動方式，再決定如何處理顯示層級。
+
+[技術資料 · www.w3.org](https://www.w3.org/TR/css-position-4/#top-layer)
+
+## 只修正打開的選單 \{#menu-scope\}
+
+在商品卡片網格裡，若選單需要蓋過隔壁的縮圖，可以提高目前操作的卡片層級。只在選單開啟時套用較高的值。關掉後，再開啟旁邊卡片的選單，確認它能顯示在第一張卡片上方。除了指標操作，也要試鍵盤開啟。若只靠觸發按鈕的懸停狀態，指標一移開就失效了。
+
+若選單必須跨過好幾層裁切或堆疊邊界，可以重新考慮它要放在哪裡。搬進共用的浮層容器，會改變定位、樣式繼承和焦點導覽所經過的祖先。搬完要重新檢查捲動、文字方向、佈景主題變數，以及焦點如何回到觸發按鈕。
 
 ## 延伸閱讀 \{#related\}
 
-- [如何保留圓角又不裁掉陰影？](/learn-css/overflow)
+- [CSS 定位](/learn-css/position)
+- [CSS isolation 屬性](/learn-css/isolation)
+- [CSS pointer-events 屬性](/learn-css/pointer-events)
+- [CSS overflow 如何控制裁切與捲動？](/learn-css/overflow)
 - [學習 CSS](/learn-css)
 - [宣告](/reference/rules/declarations)
 - [安裝 Master CSS](/guide/installation)

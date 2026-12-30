@@ -1,0 +1,134 @@
+[
+  {
+    "id": "same-disclosure",
+    "en": [
+      "Check the action behind the shape",
+      "Point at the words Delivery window and then at the padding beside them. Both are inside the summary. With `help` the platform may show a question mark across that whole region. The sentence below the open summary belongs to a different box, so the same rule need not apply there.",
+      "Use Enter on the focused summary, then try tapping it. The disclosure works because of its HTML structure. A visible label and the disclosure marker still explain the interaction when a cursor is unavailable."
+    ],
+    "tw": [
+      "檢查游標形狀背後的動作",
+      "先指向 Delivery window 文字，再指向旁邊的內距。兩者都在摘要範圍內。使用 `help` 時，平台可能在整個區域顯示問號。展開後摘要下方的句子屬於另一個盒子，因此不一定適用同一條規則。",
+      "讓摘要取得焦點後按 Enter，再試試輕觸。展開操作由 HTML 結構提供。即使沒有游標，可見的標籤與展開標記仍能說明如何操作。"
+    ],
+    "cn": [
+      "检查指针形状背后的操作",
+      "先指向 Delivery window 文字，再指向旁边的内边距。两者都在摘要范围内。使用 `help` 时，平台可能在整个区域显示问号。展开后摘要下方的句子属于另一个盒子，因此不一定适用同一条规则。",
+      "让摘要获得焦点后按 Enter，再试试轻触。展开操作由 HTML 结构提供。即使没有指针，可见的标签和展开标记仍能说明如何操作。"
+    ],
+    "ja": [
+      "形に対応する操作を確かめる",
+      "Delivery window の文字と横のパディングを順に指します。どちらも見出しの中です。`help` ではこの範囲全体で疑問符が表示される場合があります。開いた見出しの下にある文は別のボックスなので、同じ規則が適用されるとは限りません。",
+      "フォーカス中の見出しで Enter を押し、タップでも試します。開閉は HTML の構造によるものです。カーソルがない場合も、見えるラベルと開閉マーカーが操作を示します。"
+    ],
+    "ko": [
+      "모양에 대응하는 동작 확인하기",
+      "Delivery window 글자와 옆의 패딩을 차례로 가리킵니다. 둘 다 요약 영역 안입니다. `help`를 쓰면 플랫폼이 이 영역 전체에 물음표를 표시할 수 있습니다. 펼친 요약 아래 문장은 다른 상자에 속하기 때문에 같은 규칙이 적용되지 않을 수 있습니다.",
+      "요약에 포커스를 두고 Enter를 누른 뒤 터치스크린에서도 탭해 봅니다. 펼침 동작은 HTML 구조가 제공합니다. 커서가 없어도 보이는 레이블과 펼침 마커가 사용법을 알려 줍니다."
+    ],
+    "th": [
+      "ตรวจการทำงานที่อยู่เบื้องหลังรูปเคอร์เซอร์",
+      "ชี้คำว่า Delivery window แล้วชี้แพดดิงด้านข้าง ทั้งสองอยู่ในส่วนสรุป เมื่อใช้ `help` แพลตฟอร์มอาจแสดงเครื่องหมายคำถามทั่วบริเวณนั้น ประโยคใต้ส่วนสรุปเมื่อเปิดอยู่เป็นของอีกกล่อง จึงอาจไม่ได้ใช้กฎเดียวกัน",
+      "กด Enter เมื่อโฟกัสส่วนสรุปแล้วลองแตะด้วย การเปิดปิดทำงานจากโครงสร้าง HTML ป้ายที่มองเห็นกับเครื่องหมายเปิดปิดยังอธิบายการโต้ตอบได้เมื่อไม่มีเคอร์เซอร์"
+    ]
+  },
+  {
+    "id": "pointer-cues",
+    "keys": [
+      "auto",
+      "default",
+      "help",
+      "pointer",
+      "grab",
+      "not-allowed"
+    ],
+    "en": [
+      "Match the cue to the interaction",
+      "Let the browser choose based on context, including whether text can be selected.",
+      "Request the platform’s ordinary cursor, often an arrow, even over text.",
+      "Signal that more information is available. Supply a real way to open it.",
+      "Indicate a link or a familiar clickable target. Giving a `span` this shape does not add link behavior.",
+      "Suggest a draggable surface. Switch to `grabbing` during a real drag and offer a way to move the item without dragging.",
+      "Signal an unavailable action. The control still needs its own disabled state."
+    ],
+    "tw": [
+      "讓提示符合互動方式",
+      "由瀏覽器依情境選擇，包含文字能否選取。",
+      "即使在文字上也要求平台的一般游標，通常是箭頭。",
+      "提示有更多資訊。要提供實際能開啟資訊的方式。",
+      "指示連結或熟悉的可點擊目標。替 `span` 元素加上這個形狀不會產生連結行為。",
+      "提示表面可以拖曳。實際拖曳時切換成 `grabbing`，也提供不必拖曳就能移動項目的方式。",
+      "提示動作無法使用。控制項本身仍需要停用狀態。"
+    ],
+    "cn": [
+      "让提示符合交互方式",
+      "由浏览器根据上下文选择，包括文字能否选中。",
+      "即使在文字上也要求平台的普通指针，通常是箭头。",
+      "提示有更多信息。要提供实际能打开信息的方式。",
+      "指示链接或熟悉的可点击目标。给 `span` 元素加上这个形状不会产生链接行为。",
+      "提示表面可以拖动。实际拖动时切换成 `grabbing`，也提供无须拖动就能移动项目的方式。",
+      "提示操作无法使用。控件本身仍需要禁用状态。"
+    ],
+    "ja": [
+      "操作に合う目印を選ぶ",
+      "文字を選択できるかなど状況に応じてブラウザーに任せます。",
+      "文字の上でも通常は矢印であるプラットフォーム標準のカーソルを使います。",
+      "詳しい情報があることを示します。実際に開く手段も用意します。",
+      "リンクやクリックできる対象を示します。`span` 要素にこの形を付けてもリンク機能は加わりません。",
+      "ドラッグできる面を示します。ドラッグ中は `grabbing` に替え、ドラッグなしで項目を動かす方法も用意します。",
+      "操作が使えないと知らせます。部品自体の無効状態も必要です。"
+    ],
+    "ko": [
+      "상호작용에 맞는 단서 고르기",
+      "텍스트 선택 가능 여부 등 상황에 따라 브라우저가 고릅니다.",
+      "텍스트 위에서도 대개 화살표인 플랫폼의 일반 커서를 요청합니다.",
+      "추가 정보가 있음을 알립니다. 실제로 열 수단도 제공합니다.",
+      "링크나 익숙한 클릭 대상을 나타냅니다. `span` 요소에 이 모양을 줘도 링크 동작이 생기지 않습니다.",
+      "드래그할 수 있는 표면임을 알립니다. 실제 드래그 중에는 `grabbing`으로 바꾸고 드래그 없이 항목을 옮길 방법도 제공합니다.",
+      "사용할 수 없는 동작임을 알립니다. 컨트롤 자체에도 비활성 상태가 필요합니다."
+    ],
+    "th": [
+      "เลือกรูปให้ตรงกับการโต้ตอบ",
+      "ให้เบราว์เซอร์เลือกตามบริบทรวมถึงเลือกข้อความได้หรือไม่",
+      "ขอเคอร์เซอร์ปกติของแพลตฟอร์มซึ่งมักเป็นลูกศรแม้ชี้เหนือข้อความ",
+      "บอกว่ามีข้อมูลเพิ่มเติม ควรมีทางให้เปิดข้อมูลได้จริง",
+      "แสดงลิงก์หรือเป้าหมายที่คลิกได้ตามความคุ้นเคย การใช้รูปนี้กับ `span` ไม่ทำให้องค์ประกอบนั้นเป็นลิงก์",
+      "สื่อว่าลากได้ เปลี่ยนเป็น `grabbing` ระหว่างลากจริงและมีทางย้ายรายการโดยไม่ต้องลากด้วย",
+      "สื่อว่าคำสั่งไม่พร้อมใช้ ตัวควบคุมยังต้องมีสถานะปิดใช้งานจริง"
+    ],
+    "source": "https://www.w3.org/TR/css-ui-4/#cursor"
+  },
+  {
+    "id": "target-mismatch",
+    "en": [
+      "Investigate a cursor that changes halfway across",
+      "The property inherits. A child can request another cursor, and a transparent overlay can become the target instead. Inspect the element directly beneath the pointer tip at the place where the shape changes. Native scrollbars and resize handles can use their own platform cursors.",
+      "For a custom image, align the hotspot with the actual point. In `url(\"pin.png\") 12 22, crosshair`, the active point lies 12 units from the left and 22 from the top. Each coordinate is clamped to the image bounds. Without those coordinates a file with no built-in hotspot uses its upper left corner. The final keyword is required and covers an unavailable image."
+    ],
+    "tw": [
+      "游標移到一半就變形時",
+      "這個屬性會繼承。子元素可以要求不同的游標，透明覆蓋層也可能成為目標。形狀改變時，檢查指標尖端正下方的元素。原生捲軸與調整尺寸的把手可以使用平台自己的游標。",
+      "使用自訂圖片時，把熱點對準實際尖端。`url(\"pin.png\") 12 22, crosshair` 的作用點距左側 12 個單位，距頂端 22 個單位。超出圖片範圍的座標會分別調整到最近的邊界。省略座標時，沒有內建熱點的檔案會使用左上角。最後的關鍵字是必要的，圖片無法使用時會採用它。"
+    ],
+    "cn": [
+      "指针移到一半就改变形状时",
+      "这个属性会继承。子元素可以要求不同的指针，透明覆盖层也可能成为目标。形状改变时，检查指针尖端正下方的元素。原生滚动条和调整大小的手柄可以使用平台自己的指针。",
+      "使用自定义图片时，把热点对准实际尖端。`url(\"pin.png\") 12 22, crosshair` 的作用点距左侧 12 个单位，距顶端 22 个单位。超出图片范围的坐标会分别调整到最近的边界。省略坐标时，没有内置热点的文件会使用左上角。最后的关键字是必需的，图片无法使用时会采用它。"
+    ],
+    "ja": [
+      "途中でカーソルが変わる原因を調べる",
+      "このプロパティは継承されます。子が別のカーソルを指定したり、透明な層が対象になったりします。形が変わる場所でポインターの先端直下の要素を調べます。標準のスクロールバーやリサイズハンドルは独自のカーソルを使う場合があります。",
+      "独自の画像ではホットスポットを実際の先端に合わせます。`url(\"pin.png\") 12 22, crosshair` の作用点は左から 12、上から 22 の位置です。画像の外に出る座標は、それぞれ最も近い端までに制限されます。座標を省くとホットスポットを持たないファイルでは左上隅が使われます。末尾のキーワードは必須で、画像を使えない場合に適用されます。"
+    ],
+    "ko": [
+      "중간에 커서 모양이 바뀌는 원인 찾기",
+      "이 속성은 상속됩니다. 자식이 다른 커서를 지정하거나 투명한 오버레이가 대상이 될 수 있습니다. 모양이 바뀌는 곳에서 포인터 끝 바로 아래 요소를 조사합니다. 기본 스크롤 막대와 크기 조절 핸들은 자체 플랫폼 커서를 쓸 수 있습니다.",
+      "사용자 지정 이미지라면 핫스폿을 실제 끝에 맞춥니다. `url(\"pin.png\") 12 22, crosshair`의 작동 지점은 왼쪽에서 12, 위에서 22만큼 떨어져 있습니다. 이미지 밖으로 벗어난 좌표는 각각 가장 가까운 경계로 조정됩니다. 좌표를 생략한 파일에 내장 핫스폿이 없으면 왼쪽 위 모서리를 씁니다. 마지막 키워드는 필수이며 이미지를 쓸 수 없을 때 적용됩니다."
+    ],
+    "th": [
+      "หาสาเหตุที่เคอร์เซอร์เปลี่ยนรูประหว่างทาง",
+      "พร็อพเพอร์ตีนี้สืบทอดได้ ลูกอาจขอเคอร์เซอร์อื่นหรือมีชั้นโปร่งใสกลายเป็นเป้าหมาย ตรวจองค์ประกอบใต้ปลายตัวชี้ตรงที่รูปเปลี่ยน แถบเลื่อนและจุดปรับขนาดมาตรฐานอาจใช้เคอร์เซอร์ของแพลตฟอร์มเอง",
+      "หากใช้ภาพกำหนดเองให้จัดจุดทำงานตรงกับปลายจริง ใน `url(\"pin.png\") 12 22, crosshair` จุดทำงานอยู่ห่างจากซ้าย 12 หน่วยและด้านบน 22 หน่วย ถ้าพิกัดเกินขอบภาพ เบราว์เซอร์จะปรับแต่ละแกนให้อยู่ที่ขอบที่ใกล้ที่สุด ถ้าละพิกัด ไฟล์ที่ไม่มีจุดทำงานในตัวจะใช้มุมซ้ายบน คำหลักท้ายสุดจำเป็นและใช้เมื่อโหลดภาพไม่ได้"
+    ]
+  }
+]

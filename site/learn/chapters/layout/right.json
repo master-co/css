@@ -1,0 +1,116 @@
+[
+  {
+    "id": "available-span",
+    "keys": [
+      "0",
+      "32px",
+      "auto"
+    ],
+    "en": [
+      "Check the space between offsets",
+      "The frame is `200px` wide. With the bar starting `12px` from the left, the remaining `188px` reaches the right edge.",
+      "Apply `right(32)` to the bar. Its right edge ends at `168px` from the left. Subtract the starting offset and the total bar width is `156px`. Its vertical position stays unchanged.",
+      "Remove the right constraint. With automatic width and the left offset still present, the bar can shrink to fit its content. Try a longer label to see it grow."
+    ],
+    "tw": [
+      "量兩側偏移量之間的空間",
+      "外框寬 `200px`。橫條從距左緣 `12px` 處開始，剩餘的 `188px` 剛好延伸到右緣。",
+      "在橫條上套用 `right(32)`。它的右緣距左側 `168px`。扣掉起點的偏移量，橫條總寬為 `156px`。垂直位置不變。",
+      "解除右側限制。寬度自動且仍有左側偏移量時，橫條可縮到符合內容的寬度。試著加長標籤，觀察橫條變寬。"
+    ],
+    "cn": [
+      "测量两侧偏移量之间的空间",
+      "外框宽 `200px`。横条从距左边缘 `12px` 处开始，剩余的 `188px` 刚好延伸到右边缘。",
+      "在横条上应用 `right(32)`。它的右边缘距左侧 `168px`。扣掉起点的偏移量，横条总宽为 `156px`。垂直位置不变。",
+      "解除右侧限制。宽度自动且仍有左侧偏移量时，横条可收缩到适合内容的宽度。试着加长标签，观察横条变宽。"
+    ],
+    "ja": [
+      "左右のオフセットの間を測る",
+      "枠の幅は `200px`。帯は左端から `12px` の位置に始まり、残りの `188px` で右端に届きます。",
+      "帯に `right(32)` を付けます。右端の位置は左から `168px` です。開始位置を引くと帯の全幅は `156px` です。縦の位置は変わりません。",
+      "右の制約を外します。幅が自動で左の指定が残っていると、帯は内容に合わせて縮むことができます。長いラベルに変えて帯が伸びる様子を見ます。"
+    ],
+    "ko": [
+      "양쪽 오프셋 사이 공간 재기",
+      "틀 너비는 `200px`입니다. 막대가 왼쪽에서 `12px` 위치에 시작해 남은 `188px`로 오른쪽 끝에 닿습니다.",
+      "막대에 `right(32)`를 붙입니다. 오른쪽 끝은 왼쪽에서 `168px` 위치에 옵니다. 시작 오프셋을 빼면 막대 전체 너비는 `156px`입니다. 세로 위치는 바뀌지 않습니다.",
+      "오른쪽 제약을 풉니다. 너비가 자동이고 왼쪽 오프셋이 남으면 막대가 내용에 맞게 줄어들 수 있습니다. 레이블을 늘려 막대가 커지는지 확인합니다."
+    ],
+    "th": [
+      "วัดช่องระหว่างระยะสองข้าง",
+      "กรอบกว้าง `200px` แถบเริ่มห่างจากด้านซ้าย `12px` และใช้พื้นที่ที่เหลือ `188px` ไปจนชิดขอบขวา",
+      "ใส่ `right(32)` ที่แถบ ขอบขวาอยู่ห่างจากด้านซ้าย `168px` หักระยะเริ่มต้นแล้วความกว้างรวมของแถบคือ `156px` ตำแหน่งแนวตั้งไม่เปลี่ยน",
+      "ยกเลิกข้อจำกัดด้านขวา เมื่อความกว้างเป็นอัตโนมัติและยังมีระยะด้านซ้าย แถบอาจหดพอดีกับเนื้อหา ลองเปลี่ยนเป็นป้ายยาวขึ้นเพื่อดูแถบขยาย"
+    ]
+  },
+  {
+    "id": "conflicting-width",
+    "en": [
+      "Which edge wins with a fixed width?",
+      "Add a width of `80px` and remove padding and margins. The two offsets and the width now add up to `124px`. That leaves `76px` unaccounted for in the frame. With normal alignment, the writing direction of the containing block determines which offset adjusts.",
+      "Set the frame to `ltr`. The left offset stays at `12px` and the actual right gap becomes `108px`. Change the frame to `rtl`. The right gap stays at `32px` and the left gap becomes `88px`. These results depend on the frame’s direction. Changing only the direction of the text inside the bar does not switch the winning edge."
+    ],
+    "tw": [
+      "寬度固定時哪一邊優先？",
+      "將寬度設為 `80px`，移除內距和外距。兩個偏移量加上寬度合計 `124px`，外框還有 `76px` 未分配。在一般對齊方式下，包含塊的文字方向決定調整哪一側的偏移量。",
+      "將外框設為 `ltr`。左側偏移量維持 `12px`，實際右側間隔變成 `108px`。將外框改為 `rtl`，右側間隔維持 `32px`，左側間隔變成 `88px`。這些結果取決於外框的方向。只改橫條內文字的方向不會改變優先的一側。"
+    ],
+    "cn": [
+      "宽度固定时哪一边优先？",
+      "将宽度设为 `80px`，移除内边距和外边距。两个偏移量加上宽度合计 `124px`，外框还有 `76px` 未分配。采用普通对齐方式时，包含块的文字方向决定调整哪一侧的偏移量。",
+      "将外框设为 `ltr`。左侧偏移量保持 `12px`，实际右侧间隔变为 `108px`。将外框改为 `rtl`，右侧间隔保持 `32px`，左侧间隔变为 `88px`。这些结果取决于外框的方向。只改横条内文字的方向不会改变优先的一侧。"
+    ],
+    "ja": [
+      "幅を固定するとどちらが優先か",
+      "幅を `80px` にしてパディングとマージンをなくします。左右のオフセットと幅の合計は `124px`。枠の幅に対して `76px` 余ります。通常の配置では包含ブロックの文字の方向によって調整する側が決まります。",
+      "枠を `ltr` にします。左は `12px` のままで、実際の右の隙間は `108px` です。枠を `rtl` にすると、右は `32px` のままで左の隙間が `88px` になります。これは枠の方向で決まります。帯の中の文字の方向だけを変えても優先される側は変わりません。"
+    ],
+    "ko": [
+      "너비가 고정이면 어느 쪽이 우선할까?",
+      "너비를 `80px`로 정하고 안팎 여백을 없앱니다. 양쪽 오프셋과 너비를 더하면 `124px`이 되어 틀에 `76px`이 남습니다. 기본 정렬에서는 컨테이닝 블록의 글 방향이 어느 쪽 오프셋을 조정할지 결정합니다.",
+      "틀에 `ltr`을 지정합니다. 왼쪽은 `12px`로 유지되고 실제 오른쪽 간격은 `108px`이 됩니다. 틀을 `rtl`로 바꾸면 오른쪽은 `32px`로 유지되고 왼쪽 간격은 `88px`이 됩니다. 이 결과는 틀의 글 방향을 따릅니다. 막대 안의 글 방향만 바꿔도 우선하는 쪽은 바뀌지 않습니다."
+    ],
+    "th": [
+      "เมื่อความกว้างคงที่ ด้านใดจะมีผลก่อน",
+      "กำหนดความกว้าง `80px` แล้วล้างระยะขอบในและนอก ระยะทั้งสองด้านรวมกับความกว้างเป็น `124px` จึงเหลือพื้นที่ในกรอบอีก `76px` เมื่อจัดแนวตามปกติ ทิศทางข้อความของบล็อกอ้างอิงจะกำหนดว่าระยะด้านใดต้องปรับ",
+      "ตั้งกรอบเป็น `ltr` ระยะซ้ายยังเป็น `12px` ช่องว่างจริงทางขวาเป็น `108px` เปลี่ยนกรอบเป็น `rtl` ระยะขวายังเป็น `32px` ช่องว่างทางซ้ายเป็น `88px` ผลนี้ขึ้นกับทิศทางของกรอบ การเปลี่ยนเฉพาะทิศทางข้อความภายในแถบไม่เปลี่ยนด้านที่มีผลก่อน"
+    ],
+    "css": ".frame {\n  position: relative;\n  width: 200px;\n  height: 120px;\n}\n.bar {\n  position: absolute;\n  top: 28px;\n  left: 12px;\n  right: 32px;\n  width: 80px;\n  margin: 0;\n  padding: 0;\n}",
+    "html": "<div class=\"frame\" dir=\"rtl\">\n  <div class=\"bar\">A</div>\n</div>",
+    "source": "https://www.w3.org/TR/css-position-3/#abspos-insets"
+  },
+  {
+    "id": "choose-one-edge",
+    "en": [
+      "Keep an action against the right edge",
+      "For an action pinned to the physical right, replace `left: 12px` with `left: auto`. The bar now starts at `88px` in either direction. To use Master CSS here, remove the two horizontal offsets from `.bar` and apply `left-auto right(32)` to the element. Leaving the original unlayered `left` declaration in place would override the utility.",
+      "For a button at the end of a line, use `inset-inline-end: 32px` in place of both physical offsets. The gap switches to the left in RTL. Check a longer label in both directions for overlap."
+    ],
+    "tw": [
+      "將操作項目留在右緣",
+      "若按鈕要固定在實體右側，將 `left: 12px` 換成 `left: auto`。兩種文字方向下，橫條左緣都在 `88px` 處。改用 Master CSS 時，請從 `.bar` 移除左右偏移量，再將 `left-auto right(32)` 套用到元素上。若保留原本不在串接層內的 `left` 宣告，就會覆寫 utility 的設定。",
+      "若按鈕要放在行末，改用 `inset-inline-end: 32px` 取代左右兩側的實體偏移量。文字由右至左時，間隔切到左邊。試著加長按鈕文字，檢查兩個方向是否都不會重疊。"
+    ],
+    "cn": [
+      "将操作项留在右边缘",
+      "若按钮要固定在物理右侧，将 `left: 12px` 换成 `left: auto`。在两种文本方向下，横条左边缘都在 `88px` 处。改用 Master CSS 时，请从 `.bar` 移除左右偏移量，再将 `left-auto right(32)` 应用到元素上。若保留原本不在层叠层内的 `left` 声明，它会覆盖工具类的设置。",
+      "若按钮要放在行尾，改用 `inset-inline-end: 32px` 取代左右两侧的物理偏移量。文本从右向左时，间隔切到左侧。试着加长按钮文字，检查两个方向是否都不会重叠。"
+    ],
+    "ja": [
+      "操作部を右端に寄せる",
+      "操作ボタンを物理的な右側に固定するには `left: 12px` を `left: auto` に置き換えます。文字の方向にかかわらず帯の左端は `88px` の位置になります。Master CSS では `.bar` から左右の指定を外し、要素に `left-auto right(32)` を付けます。レイヤー外の元の `left` 宣言を残すと、そちらがユーティリティより優先されます。",
+      "行末にボタンを置くなら、左右の指定を両方とも外して `inset-inline-end: 32px` を使います。右から左に書く場合は左側に隙間が移ります。ボタンのラベルを長くして、どちらの方向でも重ならないか確かめます。"
+    ],
+    "ko": [
+      "동작 버튼을 오른쪽에 두기",
+      "버튼을 물리적으로 오른쪽에 고정하려면 `left: 12px`을 `left: auto`로 바꿉니다. 두 글 방향 모두에서 막대 왼쪽 끝은 `88px` 지점이 됩니다. Master CSS를 쓸 때는 `.bar`에서 양쪽 오프셋을 지우고 요소에 `left-auto right(32)`를 붙입니다. 레이어 밖에 있는 원래 `left` 선언을 남겨 두면 유틸리티보다 우선합니다.",
+      "버튼을 줄 끝에 두려면 왼쪽과 오른쪽 지정을 모두 빼고 `inset-inline-end: 32px`을 씁니다. 오른쪽에서 왼쪽으로 쓰면 간격도 왼쪽에 생깁니다. 버튼 이름을 길게 바꿔 두 글 방향에서 겹치지 않는지 확인합니다."
+    ],
+    "th": [
+      "ให้ปุ่มอยู่ด้านขวาเสมอ",
+      "หากต้องการตรึงปุ่มทางด้านขวาเสมอ ให้แทน `left: 12px` ด้วย `left: auto` ขอบซ้ายของแถบจะอยู่ที่ `88px` ไม่ว่าข้อความจะไปทางใด เมื่อใช้ Master CSS ให้ลบระยะเยื้องซ้ายและขวาออกจาก `.bar` แล้วใส่ `left-auto right(32)` ที่องค์ประกอบ หากเก็บการประกาศ `left` เดิมที่อยู่นอกเลเยอร์ไว้ ค่านั้นจะมีผลเหนือคลาสยูทิลิตี",
+      "หากปุ่มควรอยู่ท้ายบรรทัด ให้ใช้ `inset-inline-end: 32px` แทนระยะเยื้องทั้งสองด้าน ช่องว่างจะย้ายไปทางซ้ายเมื่อเขียนจากขวาไปซ้าย ลองเพิ่มความยาวชื่อปุ่มแล้วตรวจการซ้อนทับทั้งสองทิศทาง"
+    ],
+    "classes": "left-auto right(32)"
+  }
+]

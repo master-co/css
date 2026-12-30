@@ -1,0 +1,105 @@
+[
+  {
+    "id": "trace-the-strip",
+    "en": [
+      "Inspect the element doing the painting",
+      "Select the `i` beside A. Start with its `color`. It inherits `#176a67` from the article, equivalent to `rgb(23, 106, 103)`. At first its `background-color` is silver. Choose `currentColor` and the background reads the strip’s local text color even though the strip is empty.",
+      "The same Master CSS class `(background-color:currentColor)` goes on both strips. The strip beside B inherits `#795293` from the `aside`, so its background reads `rgb(121, 82, 147)`. If the two results are identical, check which rule sets `color` directly on the strips."
+    ],
+    "tw": [
+      "先找出負責上色的元素",
+      "選取 A 旁邊的 `i`。先看它的 `color`。它從 article 繼承 `#176a67`，也就是 `rgb(23, 106, 103)`。起初它的 `background-color` 是銀色。選擇 `currentColor` 後，即使色帶裡沒有文字，背景也會取用色帶自己的文字顏色。",
+      "兩條色帶都加上同一個 Master CSS class `(background-color:currentColor)`。B 旁的色帶從 `aside` 繼承 `#795293`，因此背景讀到 `rgb(121, 82, 147)`。若兩個結果相同，請檢查哪條規則直接在色帶上設定了 `color`。"
+    ],
+    "cn": [
+      "先找到负责着色的元素",
+      "选中 A 旁边的 `i`，先看它的 `color`。它从 article 继承 `#176a67`，也就是 `rgb(23, 106, 103)`。最初它的 `background-color` 是银色。选中 `currentColor` 后，即使色带中没有文字，背景也会使用色带自身的文字颜色。",
+      "两条色带都加上同一个 Master CSS 类 `(background-color:currentColor)`。B 旁的色带从 `aside` 继承 `#795293`，所以背景读到 `rgb(121, 82, 147)`。如果两个结果相同，请检查哪条规则直接在色带上设置了 `color`。"
+    ],
+    "ja": [
+      "色を塗る要素を調べる",
+      "A の隣の `i` を選び、まず `color` を見ます。article から継承した `#176a67` は `rgb(23, 106, 103)` と同じ色です。最初の `background-color` は銀色です。`currentColor` を選ぶと、帯の中に文字がなくても帯自身の文字色が背景に使われます。",
+      "両方の帯に同じ Master CSS クラス `(background-color:currentColor)` を付けます。B の隣の帯が `aside` から継承するのは `#795293` なので背景は `rgb(121, 82, 147)` です。二つが同じ色なら帯に直接 `color` を指定している規則がないか調べます。"
+    ],
+    "ko": [
+      "색을 칠하는 요소 살펴보기",
+      "A 옆의 `i`를 선택하고 `color`부터 보세요. article에서 상속한 `#176a67`은 `rgb(23, 106, 103)`과 같습니다. 처음 `background-color`는 은색입니다. `currentColor`를 고르면 막대에 글자가 하나도 없어도 막대 자체의 글자색을 배경에 씁니다.",
+      "두 막대에 같은 Master CSS 클래스 `(background-color:currentColor)`를 붙이세요. B 옆 막대는 `aside`에서 `#795293`을 상속하므로 배경은 `rgb(121, 82, 147)`입니다. 두 결과가 같다면 막대에 직접 `color`를 지정하는 규칙이 있는지 확인하세요."
+    ],
+    "th": [
+      "ตรวจองค์ประกอบที่ใช้วาดสี",
+      "เลือก `i` ข้าง A แล้วดู `color` ก่อน ค่าที่สืบทอดจาก article คือ `#176a67` ซึ่งตรงกับ `rgb(23, 106, 103)` ตอนแรก `background-color` เป็นสีเงิน เมื่อเลือก `currentColor` พื้นหลังจะใช้สีข้อความของแถบเองแม้แถบนั้นไม่มีข้อความ",
+      "ใส่คลาส Master CSS เดียวกันคือ `(background-color:currentColor)` ให้ทั้งสองแถบ แถบข้าง B สืบทอด `#795293` จาก `aside` จึงได้พื้นหลัง `rgb(121, 82, 147)` หากผลเหมือนกัน ให้ตรวจว่ามีกฎใดกำหนด `color` บนแถบโดยตรงหรือไม่"
+    ],
+    "source": "https://www.w3.org/TR/css-color-4/#currentcolor-color"
+  },
+  {
+    "id": "inherit-the-keyword",
+    "en": [
+      "Two teal borders can behave differently",
+      "The section has a teal border. On B, `border-color: inherit` explicitly takes the parent’s computed border color. Here that value is the keyword `currentColor`. B resolves it against its own purple text. Its border is purple too.",
+      "In the section’s border shorthand replace `currentColor` with `teal`. The outer border looks exactly the same. B now inherits a specific color and gets a teal border around purple text. Compare the child in both cases when deciding whether a badge should follow local text or a fixed brand color."
+    ],
+    "tw": [
+      "同樣的藍綠色框線，繼承結果為什麼不同？",
+      "區段的框線是藍綠色。B 設定 `border-color: inherit`，明確繼承父層框線顏色的計算值。這裡繼承到的是 `currentColor` 關鍵字。B 會從自己的紫色文字取得顏色，因此框線也是紫色。",
+      "在區段的框線簡寫裡把 `currentColor` 改成 `teal`。外框看起來完全一樣。這次 B 繼承到的是指定色，紫色文字外圍會有藍綠色框線。設計徽章時，比較這兩個結果，再決定讓框線跟隨局部文字，或是固定使用品牌色。"
+    ],
+    "cn": [
+      "同样的蓝绿色边框，继承结果为什么不同？",
+      "区块的边框是蓝绿色。B 设置 `border-color: inherit`，显式继承父元素边框颜色的计算值。这里继承的是 `currentColor` 关键字。B 根据自身的紫色文字确定颜色，因此边框也是紫色。",
+      "在区块的边框简写中把 `currentColor` 改为 `teal`。外框看上去完全一样。这次 B 继承了具体颜色，紫色文字外围出现蓝绿色边框。设计徽章时，可以比较这两种结果，再决定让边框跟随局部文字还是固定使用品牌色。"
+    ],
+    "ja": [
+      "同じ青緑の境界線でも継承の結果が変わる",
+      "セクションの境界線は青緑色です。B には `border-color: inherit` を指定し、親の境界線の色の算出値を明示的に継承させます。ここではキーワード `currentColor` が渡ります。B 自身の文字色は紫なので境界線も紫です。",
+      "セクションの境界線の一括指定で `currentColor` を `teal` に替えます。外側の線の見た目は変わりません。今回は B に具体的な色が渡り、紫の文字に青緑の境界線が付きます。バッジの線をその場の文字色に合わせるかブランド色に固定するか、子要素を比べて選べます。"
+    ],
+    "ko": [
+      "같은 청록색 테두리인데 상속 결과가 다른 이유",
+      "구역의 테두리는 청록색입니다. B는 `border-color: inherit`로 부모 테두리 색상의 계산값을 명시적으로 상속합니다. 여기서 물려받는 값은 `currentColor` 키워드입니다. B 자체의 글자색이 보라색이므로 테두리도 보라색입니다.",
+      "구역의 테두리 단축 속성에서 `currentColor`를 `teal`로 바꿔 보세요. 바깥 테두리는 똑같아 보입니다. 이번에는 B가 구체적인 색상을 상속해 보라색 글자 주위에 청록색 테두리가 생깁니다. 두 경우의 자식 요소를 비교해 배지 테두리가 글자색을 따를지 브랜드 색상으로 고정할지 결정하세요."
+    ],
+    "th": [
+      "เส้นขอบสีเดียวกันแต่สืบทอดต่างกัน",
+      "ส่วนครอบมีเส้นขอบสีเขียวอมฟ้า ที่ B ใช้ `border-color: inherit` เพื่อสืบทอดค่าสีเส้นขอบที่คำนวณแล้วของแม่โดยตรง ค่าที่ส่งมาคือคีย์เวิร์ด `currentColor` เมื่อ B ใช้สีข้อความของตัวเองซึ่งเป็นสีม่วง เส้นขอบจึงเป็นสีม่วงด้วย",
+      "เปลี่ยน `currentColor` เป็น `teal` ในพร็อพเพอร์ตีเส้นขอบแบบย่อของส่วนครอบ เส้นด้านนอกยังดูเหมือนเดิม คราวนี้ B สืบทอดค่าสีที่เจาะจงจึงเห็นเส้นสีเขียวอมฟ้ารอบข้อความสีม่วง เทียบผลทั้งสองแบบที่ลูกเพื่อตัดสินใจว่าเส้นขอบป้ายควรตามสีข้อความในจุดนั้นหรือใช้สีประจำแบรนด์คงที่"
+    ],
+    "css": "section {\n  padding: 16px;\n  background: white;\n  color: teal;\n  border: 2px solid currentColor;\n}\n\nb {\n  color: purple;\n  padding: 4px;\n  border: 2px solid;\n  border-color: inherit;\n}",
+    "html": "<section>A <b>B</b></section>",
+    "source": "https://www.w3.org/TR/css-color-4/#resolving-color-values"
+  },
+  {
+    "id": "resolve-on-color",
+    "en": [
+      "Can color refer to itself?",
+      "Restore `currentColor` in the section’s border and replace `color: purple` on B with `color: currentColor`. On the `color` property itself the keyword takes the inherited color. Both B’s text and its border turn teal. The browser has a definite starting point.",
+      "That same link can hide text. On an element containing a message, `background-color: currentColor` gives text and background the same color. Put that background on a separate, empty decoration as in the opening example. Toggle a dark theme and inspect the text against the surface behind it."
+    ],
+    "tw": [
+      "文字顏色可以參照自己嗎？",
+      "把區段的框線顏色改回 `currentColor`，再把 B 的 `color: purple` 改為 `color: currentColor`。在 `color` 屬性本身使用這個關鍵字時，會採用繼承的顏色。B 的文字和框線都變成藍綠色。瀏覽器有明確的取色起點。",
+      "這種關聯也可能讓文字消失。若直接對放訊息的元素套用 `background-color: currentColor`，文字和背景就會同色。可以像開頭範例一樣，把這個背景放到獨立的空白裝飾元素上。再切到深色佈景，檢查文字與背後底色的對比。"
+    ],
+    "cn": [
+      "文字颜色可以引用自身吗？",
+      "把区块的边框颜色改回 `currentColor`，再把 B 的 `color: purple` 改成 `color: currentColor`。在 `color` 属性本身使用这个关键字时，会采用继承的颜色。B 的文字和边框都会变为蓝绿色，浏览器有明确的取色起点。",
+      "这种关联也可能让文字消失。如果直接给包含消息的元素设置 `background-color: currentColor`，文字和背景就会同色。可以像开头的示例那样，给单独的空装饰元素设置这个背景。再切换到深色主题，检查文字和底色的对比度。"
+    ],
+    "ja": [
+      "文字色から自分自身を参照できるか",
+      "セクションの境界線の色を `currentColor` に戻し、B の `color: purple` を `color: currentColor` に替えます。`color` 自体に指定したときは、継承した色が使われます。B の文字と境界線が両方とも青緑色になります。これで色を決める起点が定まります。",
+      "この関係で文字が見えなくなることもあります。メッセージが入った要素に `background-color: currentColor` を指定すると、文字と背景が同じ色になります。冒頭の例のように、空の装飾用要素を別に用意して背景を指定します。ダークテーマに切り替えて文字と下地のコントラストも確認してください。"
+    ],
+    "ko": [
+      "글자색이 자기 자신을 참조할 수 있을까?",
+      "구역의 테두리 색을 `currentColor`로 되돌리고 B의 `color: purple`을 `color: currentColor`로 바꾸세요. `color` 자체에 이 키워드를 쓰면 상속한 색상을 사용합니다. B의 글자와 테두리 모두 청록색이 됩니다. 이렇게 색상을 결정할 출발점이 정해집니다.",
+      "이 관계 때문에 글자가 안 보일 수도 있습니다. 메시지를 담은 요소에 `background-color: currentColor`를 쓰면 글자색과 배경색이 같아집니다. 첫 예제처럼 비어 있는 별도의 장식 요소에 이 배경을 지정하세요. 어두운 테마로 전환해 글자와 바탕색의 대비도 확인하세요."
+    ],
+    "th": [
+      "สีข้อความอ้างถึงตัวเองได้ไหม",
+      "เปลี่ยนสีเส้นขอบของส่วนครอบกลับเป็น `currentColor` แล้วเปลี่ยน `color: purple` ของ B เป็น `color: currentColor` เมื่อใช้คีย์เวิร์ดนี้กับพร็อพเพอร์ตี `color` เอง เบราว์เซอร์จะเริ่มจากสีที่สืบทอดมา ข้อความและเส้นขอบของ B จึงกลายเป็นสีเขียวอมฟ้าทั้งคู่",
+      "ความสัมพันธ์นี้อาจทำให้มองไม่เห็นข้อความ หากตั้ง `background-color: currentColor` บนองค์ประกอบที่มีข้อความ สีข้อความกับพื้นหลังจะเหมือนกัน ให้แยกพื้นหลังนี้ไปไว้ที่องค์ประกอบตกแต่งว่าง ๆ เช่นเดียวกับตัวอย่างแรก แล้วเปลี่ยนเป็นธีมมืดเพื่อตรวจความต่างระหว่างข้อความกับพื้นหลัง"
+    ]
+  }
+]

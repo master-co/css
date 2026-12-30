@@ -1,0 +1,106 @@
+[
+  {
+    "id": "create-or-suppress",
+    "en": [
+      "Three values, two widths",
+      "On `::before` the initial `normal` computes to `none`. There is no generated box, so even a background and explicit dimensions leave the line untouched. With `content: ''` the browser creates an empty box. It contributes `12px + 8px` before the text.",
+      "Inspect `strong` in the element tree. The browser may display a `::before` entry there. Read `$0.childElementCount` in a console that exposes the selected element as `$0`. You still get zero. The only child node is the text, so selectors like `:first-child` keep their original matches."
+    ],
+    "tw": [
+      "三種值，兩種寬度",
+      "在 `::before` 上，初始值 `normal` 會算成 `none`。沒有產生盒子，設了背景和尺寸也不會影響這一行。改成 `content: ''`，瀏覽器就會建立空盒子，在文字前面占用 `12px + 8px`。",
+      "在元素樹裡檢查 `strong`。瀏覽器可能列出一行 `::before`。若主控台以 `$0` 表示選取的元素，讀取 `$0.childElementCount`，結果仍是零。唯一的子節點是文字，`:first-child` 等選擇器的匹配結果也不會因此改變。"
+    ],
+    "cn": [
+      "三种值，两种宽度",
+      "在 `::before` 上，初始值 `normal` 的计算值为 `none`。没有生成盒子，设置背景和尺寸也不会影响这一行。改成 `content: ''`，浏览器就会创建空盒子，在文字前面占用 `12px + 8px`。",
+      "在元素树中检查 `strong`。浏览器可能列出一行 `::before`。如果控制台用 `$0` 表示选中的元素，读取 `$0.childElementCount`，结果仍是零。唯一的子节点是文本，`:first-child` 等选择器的匹配结果也不会因此改变。"
+    ],
+    "ja": [
+      "三つの値と二通りの幅",
+      "`::before` では初期値 `normal` の算出値は `none` です。ボックスが生成されず、背景や寸法を指定しても行に影響しません。`content: ''` にすると空のボックスが作られ、テキストの手前に `12px + 8px` の幅を取ります。",
+      "要素ツリーで `strong` を調べます。ブラウザーによっては `::before` という行が見えます。選択した要素を `$0` で参照できるコンソールで `$0.childElementCount` を読むと、やはりゼロです。子ノードはテキスト一つで、`:first-child` などの一致も変わりません。"
+    ],
+    "ko": [
+      "값은 세 가지, 너비는 두 가지",
+      "`::before`에서 초깃값 `normal`은 `none`으로 계산됩니다. 상자가 생기지 않아 배경과 크기를 지정해도 줄에 영향을 주지 않습니다. `content: ''`로 바꾸면 빈 상자가 생겨 텍스트 앞에서 `12px + 8px`을 차지합니다.",
+      "요소 트리에서 `strong`을 살펴보세요. 브라우저에 따라 `::before` 항목이 보일 수 있습니다. 선택한 요소를 `$0`으로 참조하는 콘솔에서 `$0.childElementCount`를 읽어도 결과는 여전히 0입니다. 자식 노드는 텍스트 하나뿐이라 `:first-child` 같은 선택자가 일치하는 대상도 그대로입니다."
+    ],
+    "th": [
+      "สามค่าให้ความกว้างสองแบบ",
+      "สำหรับ `::before` ค่าเริ่มต้น `normal` จะคำนวณเป็น `none` จึงไม่เกิดกล่อง แม้กำหนดพื้นหลังและขนาดก็ไม่มีผลต่อบรรทัด เมื่อเปลี่ยนเป็น `content: ''` เบราว์เซอร์จะสร้างกล่องว่างที่กินพื้นที่ `12px + 8px` ก่อนข้อความ",
+      "ตรวจ `strong` ในต้นไม้องค์ประกอบ เบราว์เซอร์อาจแสดงรายการ `::before` ในคอนโซลที่ใช้ `$0` อ้างถึงองค์ประกอบที่เลือก ลองอ่าน `$0.childElementCount` จะยังได้ศูนย์ โหนดลูกมีเพียงข้อความเดียว องค์ประกอบที่ตรงกับซีเล็กเตอร์อย่าง `:first-child` จึงไม่เปลี่ยน"
+    ],
+    "source": "https://www.w3.org/TR/css-content-3/#valdef-content-normal"
+  },
+  {
+    "id": "size-the-dot",
+    "en": [
+      "The margin remains but the dot is gone",
+      "In the original example remove `display: inline-block` from the pseudo-element. A normal non-replaced inline box ignores those width and height declarations. The empty string has no glyphs, so the dot vanishes while the `8px` margin stays. Restore the display value to make the dimensions take effect.",
+      "Here is another approach. Make the whole label an inline flex container. The dot becomes a flex item and the text forms an anonymous item. A single `gap` separates them in either text direction. `flex: none` keeps the dot round when the available width shrinks."
+    ],
+    "tw": [
+      "外距還在，圓點卻消失了",
+      "在原始範例裡，移除偽元素上的 `display: inline-block`。一般的行內非替換元素不採用這兩項寬高宣告。空字串沒有字形，因此圓點消失，`8px` 外距卻留著。還原顯示方式，尺寸就會生效。",
+      "另一種做法是讓整個標籤成為行內彈性容器。圓點會成為彈性項目，文字則形成匿名項目。無論書寫方向，單一 `gap` 就能隔開兩者。可用寬度縮小時，`flex: none` 能讓圓點保持圓形。"
+    ],
+    "cn": [
+      "外边距还在，圆点却消失了",
+      "在原始示例中移除伪元素上的 `display: inline-block`。普通的非替换行内盒不会采用这两条宽高声明。空字符串没有字形，所以圆点消失了，`8px` 外边距却还在。恢复显示方式，尺寸就会生效。",
+      "另一种做法是让整个标签成为行内弹性容器。圆点成为弹性项目，文本则形成匿名项目。无论书写方向如何，一个 `gap` 就能隔开两者。可用宽度变小时，`flex: none` 能让圆点保持圆形。"
+    ],
+    "ja": [
+      "余白だけ残って丸印が消える場合",
+      "最初の例で擬似要素から `display: inline-block` を外します。通常の非置換インラインボックスには幅と高さの指定が効きません。空文字列には字形がないので丸印が消え、`8px` のマージンだけが残ります。表示方法を戻すと寸法が効きます。",
+      "ラベル全体をインラインのフレックスコンテナーにする方法もあります。丸印はフレックスアイテムに、テキストは匿名のアイテムになります。書字方向にかかわらず `gap` で間隔を取れます。`flex: none` を指定すれば空きが減っても丸い形を保てます。"
+    ],
+    "ko": [
+      "여백만 남고 점이 사라질 때",
+      "처음 예제의 가상 요소에서 `display: inline-block`을 지워 보세요. 일반적인 비대체 인라인 상자에는 이 너비와 높이 선언이 적용되지 않습니다. 빈 문자열에는 글리프가 없어 점은 사라지고 `8px` 바깥 여백은 남습니다. 표시 방식을 되돌리면 크기가 적용됩니다.",
+      "레이블 전체를 인라인 플렉스 컨테이너로 만들어도 됩니다. 점은 플렉스 항목이 되고 텍스트는 익명 항목을 이룹니다. 쓰기 방향에 관계없이 `gap` 하나로 둘 사이를 띄웁니다. 가용 너비가 줄어도 `flex: none`을 쓰면 점이 둥글게 유지됩니다."
+    ],
+    "th": [
+      "เหลือระยะขอบแต่จุดหายไป",
+      "ลองลบ `display: inline-block` จากองค์ประกอบเทียมในตัวอย่างแรก กล่องอินไลน์ทั่วไปที่ไม่ใช่องค์ประกอบแทนที่ไม่รับค่าความกว้างและความสูงทั้งสองค่านี้ สตริงว่างไม่มีรูปอักษร จุดจึงหายไปแต่ระยะขอบด้านนอก `8px` ยังอยู่ เมื่อนำรูปแบบการแสดงผลเดิมกลับมาขนาดก็มีผลอีกครั้ง",
+      "อีกวิธีคือทำให้ป้ายทั้งป้ายเป็นเฟล็กซ์คอนเทนเนอร์แบบอินไลน์ จุดจะเป็นรายการเฟล็กซ์ ส่วนข้อความจะเป็นรายการนิรนาม ใช้ `gap` ค่าเดียวเว้นระยะระหว่างทั้งสองได้ทั้งเมื่อเขียนจากซ้ายและจากขวา ส่วน `flex: none` ช่วยให้จุดยังกลมเมื่อพื้นที่แคบลง"
+    ],
+    "css": ".status {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.status::before {\n  content: \"\";\n  width: 12px;\n  height: 12px;\n  flex: none;\n  border-radius: 50%;\n  background: teal;\n}",
+    "html": "<strong class=\"status\">Online</strong>",
+    "source": "https://www.w3.org/TR/css-flexbox-1/#flex-items"
+  },
+  {
+    "id": "place-the-class",
+    "en": [
+      "Choose an element that can host the decoration",
+      "Put `(content:'')::before` on the element that wraps the status. The class creates the empty content and the shared styles paint it. If a profile picture is the only element, add a wrapper first. A loaded `img` is a replaced element and cannot reliably host this generated child.",
+      "If people need to activate the dot for more information, give that action a real button with a name. There is no separate HTML control to focus inside `::before`."
+    ],
+    "tw": [
+      "裝飾要掛在哪個元素？",
+      "把 `(content:'')::before` 放在包住狀態文字的元素上。這個 class 產生空內容，其餘共用樣式負責繪製。若頁面只有頭像，先加一層包裝。載入成功的 `img` 是替換元素，不能靠它產生這個子盒子。",
+      "如果讀者需要點擊圓點取得更多資訊，請提供有名稱的實際按鈕。`::before` 裡沒有可獨立取得焦點的 HTML 控制項。"
+    ],
+    "cn": [
+      "装饰要放在哪个元素上？",
+      "把 `(content:'')::before` 放在包裹状态文字的元素上。这个类生成空内容，其他共用样式负责绘制。如果页面上只有头像，先加一个包装元素。加载成功的 `img` 是替换元素，不能靠它生成这个子盒子。",
+      "如果读者需要点击圆点获取更多信息，请提供带名称的实际按钮。`::before` 中没有可单独获得焦点的 HTML 控件。"
+    ],
+    "ja": [
+      "装飾を付ける要素を選ぶ",
+      "状態を示すテキストを包む要素に `(content:'')::before` を付けます。クラスが空の内容を生成し、共通のスタイルが描画します。プロフィール画像しかない場合は、まず要素で囲みます。読み込みに成功した `img` は置換要素なので、この子ボックスは生成できません。",
+      "丸印を押して詳細を表示するなら、名前のあるボタンを置いてください。`::before` の中に単独でフォーカスできる HTML の操作部品はありません。"
+    ],
+    "ko": [
+      "장식을 붙일 요소 고르기",
+      "상태 텍스트를 감싸는 요소에 `(content:'')::before`를 붙이세요. 클래스가 빈 콘텐츠를 만들고 공통 스타일이 그립니다. 프로필 사진만 있다면 감싸는 요소를 먼저 추가합니다. 불러온 `img`는 대체 요소이므로 이 자식 상자를 만들 수 없습니다.",
+      "점을 눌러 정보를 더 확인해야 한다면 이름이 있는 실제 버튼을 제공하세요. `::before` 안에는 따로 포커스를 받을 수 있는 HTML 컨트롤이 없습니다."
+    ],
+    "th": [
+      "เลือกองค์ประกอบที่รับส่วนตกแต่งได้",
+      "ใส่ `(content:'')::before` บนองค์ประกอบที่ครอบข้อความสถานะ คลาสจะสร้างเนื้อหาว่างแล้วสไตล์ร่วมจะวาดจุด หากมีเพียงรูปโปรไฟล์ให้เพิ่มตัวครอบก่อน เพราะ `img` ที่โหลดรูปสำเร็จเป็นองค์ประกอบแทนที่ซึ่งสร้างกล่องลูกนี้ไม่ได้",
+      "หากผู้อ่านต้องกดจุดเพื่อดูข้อมูลเพิ่ม ให้ใช้ปุ่มจริงที่มีชื่อ ภายใน `::before` ไม่มีตัวควบคุม HTML ที่รับโฟกัสแยกได้"
+    ],
+    "source": "https://www.w3.org/TR/css-pseudo-4/#generated-content"
+  }
+]

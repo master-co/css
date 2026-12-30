@@ -1,0 +1,123 @@
+[
+  {
+    "id": "rtl-width",
+    "keys": [
+      "0",
+      "16px 40px",
+      "12px",
+      "auto"
+    ],
+    "en": [
+      "Start at the right edge",
+      "Both offsets are zero. The absolutely positioned banner stretches across the whole `200px` frame. Its top edge remains `36px` down.",
+      "The first value is the right inset in this frame. Subtract it and the `40px` left inset. The banner spans `144px`, starting `40px` from the left and finishing at `184px`.",
+      "One length applies twice, leaving `176px`. In Master CSS, `ix(12)` expresses this symmetric pair.",
+      "Release both ends. An ordinary absolute box with automatic width can shrink to its text. Its horizontal placement then depends on the static position. Here the short label returns to the right edge."
+    ],
+    "tw": [
+      "從右緣開始量",
+      "兩個偏移量都為零。絕對定位的橫幅會拉伸到整個 `200px` 寬的外框。上緣維持在距頂端 `36px` 處。",
+      "在這個外框中，第一個值代表右側偏移量。扣掉這個值與左側的 `40px`，橫幅寬 `144px`，從距左緣 `40px` 處開始，在 `184px` 處結束。",
+      "一個長度會套用兩次，剩下 `176px`。Master CSS 的 `ix(12)` 可表達這一對對稱偏移量。",
+      "解除兩端限制。一般絕對定位盒子若寬度為自動，可以縮到符合文字的寬度。水平位置就取決於靜態位置。範例中的短標籤會回到右緣。"
+    ],
+    "cn": [
+      "从右边缘开始量",
+      "两个偏移量都为零。绝对定位的横幅会拉伸到整个 `200px` 宽的外框。上边缘保持在距顶部 `36px` 处。",
+      "在这个外框中，第一个值代表右侧偏移量。扣掉这个值与左侧的 `40px`，横幅宽 `144px`，从距左边缘 `40px` 处开始，在 `184px` 处结束。",
+      "一个长度会应用两次，剩下 `176px`。Master CSS 的 `ix(12)` 可以表达这对对称偏移量。",
+      "解除两端限制。普通绝对定位盒子如果宽度为自动，可以收缩到适合文字的宽度。水平位置就取决于静态位置。示例中的短标签会回到右边缘。"
+    ],
+    "ja": [
+      "右端から測る",
+      "両端のオフセットはゼロです。絶対配置のバナーは枠の全幅 `200px` に広がり、上端は上から `36px` の位置に残ります。",
+      "この枠では最初の値が右のオフセットです。その値と左の `40px` を引くと、バナーの幅は `144px` です。左から `40px` に始まり `184px` で終わります。",
+      "1 つの長さを両側に適用して `176px` 残します。Master CSS では `ix(12)` でこの対称な指定ができます。",
+      "両端を解除します。通常の絶対配置のボックスで幅が自動なら文字に合わせて縮むことができます。横の配置は静的位置に従います。この例の短いラベルは右端に戻ります。"
+    ],
+    "ko": [
+      "오른쪽 끝부터 재기",
+      "두 오프셋이 모두 0입니다. 절대 위치의 배너는 틀 전체 너비 `200px`을 채웁니다. 위쪽 가장자리는 위에서 `36px`인 위치에 남습니다.",
+      "이 틀에서는 첫 값이 오른쪽 오프셋입니다. 이 값과 왼쪽 `40px`을 빼면 배너 너비는 `144px`입니다. 왼쪽에서 `40px`인 위치에서 시작해 `184px`에서 끝납니다.",
+      "한 길이가 두 번 적용돼 `176px`이 남습니다. Master CSS에서는 `ix(12)`로 이 대칭 오프셋을 지정합니다.",
+      "양 끝을 풉니다. 너비가 자동인 일반 절대 위치 상자는 글에 맞게 줄어들 수 있습니다. 그때 가로 위치는 정적 위치에 따릅니다. 여기서는 짧은 레이블이 오른쪽 끝으로 돌아갑니다."
+    ],
+    "th": [
+      "เริ่มวัดจากขอบขวา",
+      "ระยะเยื้องทั้งสองเป็นศูนย์ แถบที่วางแบบสัมบูรณ์ขยายเต็มกรอบกว้าง `200px` ขอบบนยังห่างจากด้านบน `36px`",
+      "ในกรอบนี้ค่าแรกคือระยะจากด้านขวา หักค่านั้นกับระยะซ้าย `40px` แถบจะกว้าง `144px` เริ่มที่ `40px` จากด้านซ้ายและสิ้นสุดที่ `184px`",
+      "ความยาวค่าเดียวใช้ทั้งสองด้านจึงเหลือ `176px` ใน Master CSS ใช้ `ix(12)` เพื่อกำหนดระยะสมมาตรคู่นี้",
+      "ปล่อยข้อจำกัดทั้งสองปลาย กล่องปกติที่วางแบบสัมบูรณ์และมีความกว้างอัตโนมัติอาจหดพอดีกับข้อความ ตำแหน่งแนวนอนจึงขึ้นกับตำแหน่งตามการไหลปกติ ในตัวอย่างนี้ป้ายสั้นจะกลับไปชิดขอบขวา"
+    ],
+    "classes": "ix(12)"
+  },
+  {
+    "id": "two-captions",
+    "en": [
+      "Reserve one end for a status symbol",
+      "Put the same caption in cards marked `dir=\"ltr\"` and `dir=\"rtl\"`. Keep `16px` free at the start for a text gutter. Reserve `40px` at the end for a `24px` symbol and two `8px` gaps. Use the same logical end to position the symbol.",
+      "The mirrored caption has the same width. If a translation wraps, only the caption grows taller. An absolute caption cannot make the card taller by itself. Test the narrowest card and reserve a separate row in normal flow if the caption can cover the image’s subject."
+    ],
+    "tw": [
+      "在一端預留狀態符號的位置",
+      "將相同圖說分別放進設為 `dir=\"ltr\"` 和 `dir=\"rtl\"` 的卡片。在起點留 `16px` 給文字邊界，終點留 `40px`，放入 `24px` 的符號並在兩側各留 `8px`。用同一個邏輯終點定位符號。",
+      "換邊後的圖說寬度相同。如果譯文換行，只有圖說會增高。絕對定位的圖說無法自己撐高卡片。請測試最窄的卡片。若圖說可能遮住圖片主體，可改在一般流中另留一列。"
+    ],
+    "cn": [
+      "在一端预留状态符号的位置",
+      "将相同图注分别放进设为 `dir=\"ltr\"` 和 `dir=\"rtl\"` 的卡片。在起点留 `16px` 给文字边界，终点留 `40px`，放入 `24px` 的符号并在两侧各留 `8px`。用同一个逻辑终点定位符号。",
+      "换边后的图注宽度相同。如果译文换行，只有图注会增高。绝对定位的图注无法自己撑高卡片。请测试最窄的卡片。如果图注可能挡住图片主体，可以改在普通流中另留一行。"
+    ],
+    "ja": [
+      "片側に状態記号の場所を取る",
+      "同じキャプションを `dir=\"ltr\"` と `dir=\"rtl\"` のカードに入れます。開始側に文字の余白として `16px`、終了側に `40px` を確保し、幅 `24px` の記号と両脇に `8px` ずつの間隔を取ります。記号も同じ論理的な終了側から配置します。",
+      "左右を反転してもキャプションの幅は同じです。翻訳で折り返すとキャプションだけが高くなります。絶対配置のキャプションはカードの高さを増やせません。一番狭いカードで試し、写真の被写体に重なるようなら通常フローに別の行を用意します。"
+    ],
+    "ko": [
+      "한쪽에 상태 기호 자리 남기기",
+      "같은 설명을 `dir=\"ltr\"`과 `dir=\"rtl\"`인 카드에 넣습니다. 글 시작 쪽에 `16px`을 두고 끝 쪽에는 `40px`을 확보해 기호 `24px`과 양쪽 간격 `8px`씩을 둡니다. 기호도 같은 논리적 끝 쪽에서 배치합니다.",
+      "좌우가 바뀌어도 설명 너비는 같습니다. 번역이 줄바꿈되면 설명만 높아집니다. 절대 위치의 설명은 카드 자체를 높일 수 없습니다. 가장 좁은 카드에서 시험하고 사진의 피사체를 가릴 수 있다면 일반 흐름에 별도 행을 마련합니다."
+    ],
+    "th": [
+      "กันที่ด้านหนึ่งไว้ให้สัญลักษณ์สถานะ",
+      "ใส่คำบรรยายเดียวกันในการ์ดที่กำหนด `dir=\"ltr\"` และ `dir=\"rtl\"` ด้านเริ่มต้นเว้นขอบข้อความ `16px` ด้านสิ้นสุดกันไว้ `40px` สำหรับสัญลักษณ์กว้าง `24px` และช่องว่างด้านละ `8px` วางสัญลักษณ์โดยอิงด้านสิ้นสุดเชิงตรรกะเดียวกัน",
+      "เมื่อสลับข้าง ความกว้างของคำบรรยายยังเท่าเดิม ถ้าคำแปลขึ้นบรรทัดใหม่ เฉพาะคำบรรยายจะสูงขึ้น คำบรรยายที่วางแบบสัมบูรณ์ไม่ดันให้การ์ดสูงขึ้นเอง ทดสอบการ์ดที่แคบที่สุด หากคำบรรยายอาจบังส่วนสำคัญของภาพ ให้เว้นแถวแยกในการไหลปกติ"
+    ],
+    "css": ".photo {\n  position: relative;\n  inline-size: min(100%, 200px);\n  min-block-size: 120px;\n  margin-block-end: 8px;\n  background: linear-gradient(#c8deff 40%, #173659 76%);\n  font: 16px/24px system-ui;\n  color: white;\n}\n.caption {\n  position: absolute;\n  inset-inline: 16px 40px;\n  background: #315f91;\n  inset-block-end: 8px;\n}\n.status {\n  position: absolute;\n  inset-inline-end: 8px;\n  inset-block-end: 8px;\n  inline-size: 24px;\n  text-align: center;\n  background: #c8deff;\n  color: #173659;\n}",
+    "html": "<article class=\"photo\" dir=\"ltr\">\n  <div class=\"caption\"><span dir=\"auto\">Lake Yuna</span></div>\n  <span class=\"status\" role=\"img\" aria-label=\"Saved\">✓</span>\n</article>\n<article class=\"photo\" dir=\"rtl\">\n  <div class=\"caption\"><span dir=\"auto\">Lake Yuna</span></div>\n  <span class=\"status\" role=\"img\" aria-label=\"Saved\">✓</span>\n</article>"
+  },
+  {
+    "id": "direction-override",
+    "en": [
+      "When only the caption flips",
+      "Inspect the computed direction on the caption itself. The logical offsets use that box’s writing mode and direction. If an inner name needs independent bidirectional handling, set `dir=\"auto\"` on a span around the name. Keep the outer caption and symbol in the card’s direction. Otherwise a different language in the caption could move the reserved space away from the symbol.",
+      "On the right-to-left card, force `dir=\"ltr\"` on `.caption` alone. Its left offset falls from `40px` to `16px`, but the check mark still occupies the strip from `8px` to `32px`. The boxes now overlap by `16px`. Remove the attribute from `.caption` and leave the direction on its inner `span`."
+    ],
+    "tw": [
+      "只有圖說換邊時",
+      "檢查圖說本身的文字方向計算值。邏輯偏移量會依該盒子的書寫模式與文字方向對應。若內層名稱需要獨立判定文字方向，請用行內元素包住名稱，在該元素上設 `dir=\"auto\"`。讓外層圖說與符號沿用卡片的方向，避免圖說切換語言後，預留空間移到符號的另一側。",
+      "在由右至左的卡片中，只替 `.caption` 加上 `dir=\"ltr\"`。左側偏移量就會從 `40px` 降到 `16px`，但勾號仍占據距左緣 `8px` 到 `32px` 的範圍。兩個盒子因此重疊 `16px`。移除 `.caption` 上的方向屬性，只保留內層 `span` 的設定。"
+    ],
+    "cn": [
+      "只有图注换边时",
+      "检查图注本身的文字方向计算值。逻辑偏移量会根据该盒子的书写模式与文字方向映射。如果内层名称需要独立判断文字方向，请用行内元素包住名称，在该元素上设置 `dir=\"auto\"`。让外层图注与符号沿用卡片的方向，避免图注切换语言后预留空间移到符号的另一侧。",
+      "在从右向左的卡片中，只给 `.caption` 加上 `dir=\"ltr\"`。左侧偏移量就会从 `40px` 降至 `16px`，但对勾仍占据距左边缘 `8px` 到 `32px` 的范围。两个盒子因此重叠 `16px`。移除 `.caption` 上的方向属性，只保留内层 `span` 的设置。"
+    ],
+    "ja": [
+      "キャプションだけ反転するとき",
+      "キャプション自体の文字の方向の計算値を調べます。論理オフセットはそのボックスの書字モードと文字の方向に従います。中の名前だけ方向を自動判定するなら、その名前を囲む span に `dir=\"auto\"` を付けます。外側のキャプションと記号はカードの方向に合わせます。言語が変わっても記号用の余白が反対側に移らずに済みます。",
+      "右から左へ読むカードの `.caption` だけに `dir=\"ltr\"` を付けます。左のオフセットは `40px` から `16px` に減りますが、チェックマークは左端からの距離が `8px` から `32px` の範囲に残ります。2 つのボックスが `16px` 重なります。`.caption` の方向指定を外し、内側の `span` の指定だけを残します。"
+    ],
+    "ko": [
+      "설명만 뒤집힐 때",
+      "설명 자체에 계산된 글 방향을 확인합니다. 논리 오프셋은 그 상자의 쓰기 모드와 글 방향을 따릅니다. 안쪽 이름만 글 방향을 따로 판단해야 한다면 이름을 감싼 span에 `dir=\"auto\"`를 줍니다. 바깥 설명과 기호는 카드와 같은 방향을 유지합니다. 그래야 설명의 언어가 달라져도 기호 자리가 반대편으로 옮겨가지 않습니다.",
+      "오른쪽에서 왼쪽으로 읽는 카드의 `.caption`에만 `dir=\"ltr\"`을 지정하세요. 왼쪽 오프셋은 `40px`에서 `16px`로 줄지만 체크 표시는 여전히 왼쪽에서 `8px`부터 `32px`까지 차지합니다. 두 상자가 `16px` 겹칩니다. `.caption`의 방향 속성을 지우고 안쪽 `span`의 방향 설정은 그대로 두세요."
+    ],
+    "th": [
+      "เมื่อมีเพียงคำบรรยายที่สลับข้าง",
+      "ตรวจค่าทิศทางที่คำนวณได้ของคำบรรยายเอง ระยะเยื้องเชิงตรรกะอิงโหมดการเขียนและทิศทางของกล่องนั้น หากชื่อด้านในต้องตรวจทิศทางแยกต่างหาก ให้ตั้ง `dir=\"auto\"` ที่ span ที่ครอบชื่อ คงคำบรรยายชั้นนอกและสัญลักษณ์ไว้ในทิศทางเดียวกับการ์ด เพื่อให้ช่องที่กันไว้ยังอยู่ตรงสัญลักษณ์แม้เปลี่ยนภาษาของคำบรรยาย",
+      "ในการ์ดที่อ่านจากขวาไปซ้าย ให้เพิ่ม `dir=\"ltr\"` เฉพาะที่ `.caption` ระยะเยื้องด้านซ้ายจะลดจาก `40px` เป็น `16px` แต่เครื่องหมายถูกยังอยู่ในช่วง `8px` ถึง `32px` จากขอบซ้าย กล่องทั้งสองจึงซ้อนกัน `16px` ลบแอตทริบิวต์ทิศทางออกจาก `.caption` แล้วคงไว้เฉพาะที่ `span` ด้านใน"
+    ],
+    "source": "https://www.w3.org/TR/css-position-3/#inset-properties"
+  }
+]

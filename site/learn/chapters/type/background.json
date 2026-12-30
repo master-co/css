@@ -1,0 +1,408 @@
+[
+  {
+    "id": "pass-layers",
+    "en": [
+      "Read the pass from front to back",
+      "There are three visible roles in the pass. White text sits in the foreground. A blue-to-green gradient supplies the artwork. A solid navy color provides a base behind the entire image. The shorthand describes the last two roles. Switching it leaves the text color, border radius and padding alone.",
+      "The gradient covers the base completely. To prove the navy is still there, temporarily set `background-image: none` on the same element. The text should remain legible against the navy. Undo the change and replace one gradient endpoint with `transparent`. The base now contributes to the visible result even with the image present."
+    ],
+    "tw": [
+      "從前到後讀懂票券的圖層",
+      "這張票券的畫面有三個部分。白色文字在前景，從藍到綠的漸層負責圖案，整張圖片後方還有一層深藍底色。簡寫負責描述後兩者。切換簡寫時，文字顏色、圓角和內距都保持不變。",
+      "漸層把底色完全蓋住。要證明深藍色還在，可以在同一個元素暫時設定 `background-image: none`。文字在深藍色上仍應清晰。還原變更後，把漸層其中一端換成 `transparent`。這時即使圖片還在，底色也會參與顯色。"
+    ],
+    "cn": [
+      "从前到后读懂票券的图层",
+      "这张票券的画面有三个部分。白色文字在前景，从蓝到绿的渐变负责图案，整张图片后方还有一层深蓝底色。简写负责描述后两者。切换简写时，文字颜色、圆角和内边距都保持不变。",
+      "渐变把底色完全盖住。要证明深蓝色还在，可以在同一个元素上临时设置 `background-image: none`。文字在深蓝色上仍应清晰。还原更改后，把渐变其中一端换成 `transparent`。这时即使图片还在，底色也会参与显色。"
+    ],
+    "ja": [
+      "パスの重なりを手前から読む",
+      "このパスの表示には三つの役割があります。前景に白い文字があり、青から緑へのグラデーションが絵柄を作り、画像全体の下に紺の下地があります。一括指定で設定するのは後ろの二つです。切り替えても文字色、角丸、パディングは変わりません。",
+      "グラデーションは下地を完全に覆います。紺が残っているか確かめるには、同じ要素に一時的に `background-image: none` を指定します。紺の上でも文字が読めるはずです。元に戻してグラデーションの片方の端を `transparent` にすると、画像があっても下地の色が見え方に影響します。"
+    ],
+    "ko": [
+      "이용권의 레이어를 앞에서 뒤로 읽기",
+      "이용권의 화면에는 세 부분이 있습니다. 흰 글자가 전경에 놓입니다. 파랑에서 초록으로 이어지는 그라데이션이 그림을 만들고 이미지 전체 뒤에는 남색 바탕이 있습니다. 단축 속성은 뒤의 두 부분을 지정합니다. 값을 바꿔도 글자색, 모서리 반경, 안쪽 여백은 그대로입니다.",
+      "그라데이션은 바탕을 완전히 덮습니다. 남색이 남아 있는지 확인하려면 같은 요소에 일시적으로 `background-image: none`을 지정합니다. 남색 위에서도 글자가 잘 읽혀야 합니다. 원래대로 돌리고 그라데이션 한쪽 끝을 `transparent`로 바꿉니다. 이미지가 있어도 바탕색이 화면에 반영됩니다."
+    ],
+    "th": [
+      "อ่านชั้นของบัตรจากหน้าไปหลัง",
+      "ภาพบัตรนี้มีสามส่วน ข้อความสีขาวอยู่ด้านหน้า ภาพไล่สีจากน้ำเงินไปเขียวเป็นลวดลาย ส่วนสีน้ำเงินเข้มเป็นพื้นใต้ภาพทั้งหมด พร็อพเพอร์ตีแบบย่อกำหนดสองส่วนหลัง เมื่อสลับค่า สีข้อความ มุมมน และระยะขอบด้านในจะคงเดิม",
+      "ภาพไล่สีบังสีพื้นทั้งหมด หากต้องการพิสูจน์ว่าสีน้ำเงินเข้มยังอยู่ ลองกำหนด `background-image: none` ชั่วคราวที่องค์ประกอบเดิม ยังควรอ่านข้อความบนพื้นน้ำเงินเข้มได้ คืนค่าแล้วเปลี่ยนปลายด้านหนึ่งของการไล่สีเป็น `transparent` ตอนนี้สีพื้นจะมีผลต่อภาพที่เห็นแม้ยังมีภาพพื้นหลังอยู่"
+    ]
+  },
+  {
+    "id": "shorthand-forms",
+    "keys": [
+      "#173452",
+      "linear-gradient(120deg, #14436c, #18534f) #173452",
+      "none",
+      "transparent"
+    ],
+    "en": [
+      "What each declaration replaces",
+      "Fill with a single color and clear existing background images. This also resets positioning and sizing, even though no image is visible yet.",
+      "Paint a generated image over navy. Commas inside the function separate arguments. A space separates the finished function from the color.",
+      "Remove the image and leave the background color at its initial transparent value. Use `background-image: none` to remove images while keeping a color.",
+      "Explicitly request a transparent base. As a complete shorthand it clears the images as well. Use `background-color: transparent` if they should remain."
+    ],
+    "tw": [
+      "每項宣告會取代哪些設定",
+      "填入單一顏色並清除原有的背景圖片。即使目前看不到圖片，位置與尺寸也會重設。",
+      "在深藍色上繪製產生的圖片。函式裡的逗號分隔引數，函式結束後用空格分隔顏色。",
+      "移除圖片，讓背景顏色回到初始的透明值。若要移除圖片並保留顏色，使用 `background-image: none`。",
+      "明確指定透明底色。用作完整簡寫時也會清除圖片。若要保留圖片，使用 `background-color: transparent`。"
+    ],
+    "cn": [
+      "每条声明会替换哪些设置",
+      "填入单一颜色并清除原有的背景图片。即使目前看不到图片，位置和尺寸也会重置。",
+      "在深蓝色上绘制生成的图片。函数里的逗号分隔参数，函数结束后用空格分隔颜色。",
+      "移除图片，让背景颜色回到初始的透明值。如果要移除图片并保留颜色，使用 `background-image: none`。",
+      "明确指定透明底色。用作完整简写时也会清除图片。如果要保留图片，使用 `background-color: transparent`。"
+    ],
+    "ja": [
+      "各宣言で何が置き換わるか",
+      "単色で塗り、既存の背景画像を消します。画像が見えていなくても位置やサイズがリセットされます。",
+      "紺の上に生成した画像を描きます。関数内のコンマは引数を区切り、関数の後の空白は色との区切りです。",
+      "画像を消し、背景色は初期値の透明に戻します。色を保って画像だけ消すには `background-image: none` を使います。",
+      "透明な下地を明示します。一括指定として書くと画像も消えます。画像を残すなら `background-color: transparent` を使います。"
+    ],
+    "ko": [
+      "각 선언이 대체하는 값",
+      "단색을 칠하고 기존 배경 이미지를 지웁니다. 당장 이미지가 보이지 않아도 위치와 크기가 초기화됩니다.",
+      "남색 위에 생성한 이미지를 그립니다. 함수 안의 쉼표는 인수를 구분합니다. 함수가 끝난 뒤 공백으로 색을 구분합니다.",
+      "이미지를 제거하고 배경색을 초깃값인 투명으로 돌립니다. 색을 남기고 이미지만 제거하려면 `background-image: none`을 사용합니다.",
+      "투명한 바탕색을 명시합니다. 전체 단축 속성으로 지정하면 이미지도 제거됩니다. 이미지를 유지하려면 `background-color: transparent`를 사용합니다."
+    ],
+    "th": [
+      "แต่ละการประกาศแทนค่าอะไรบ้าง",
+      "เติมสีเดียวแล้วล้างภาพพื้นหลังเดิม ตำแหน่งและขนาดจะถูกรีเซ็ตด้วยแม้ยังไม่เห็นภาพ",
+      "วาดภาพที่สร้างขึ้นบนสีน้ำเงินเข้ม จุลภาคในฟังก์ชันใช้แยกอาร์กิวเมนต์ ส่วนช่องว่างหลังฟังก์ชันแยกฟังก์ชันออกจากสี",
+      "เอาภาพออกแล้วให้สีพื้นหลังกลับเป็นค่าโปร่งใสเริ่มต้น ถ้าต้องการลบภาพแต่เก็บสีไว้ ใช้ `background-image: none`",
+      "ขอสีพื้นโปร่งใสอย่างชัดเจน เมื่อใช้เป็นพร็อพเพอร์ตีแบบย่อจะล้างภาพด้วย ถ้าต้องการเก็บภาพไว้ ใช้ `background-color: transparent`"
+    ],
+    "source": "https://www.w3.org/TR/css-backgrounds-3/#the-background"
+  },
+  {
+    "id": "position-slash",
+    "en": [
+      "Read a slash as position followed by size",
+      "The ticket has a gold tab in the upper right. Read `right 12px top 8px` as two edge offsets. The slash introduces `24px 8px`, the width and height of the tab. With a positioning area 240px wide, its left edge is 240 minus 12 minus 24, or 204px from the left.",
+      "The gradient has identical endpoints, so it draws a solid rectangle. Remove `no-repeat` and the rectangle tiles across the ticket. Remove the position, slash and size as well. Now a single gradient covers the whole ticket. A complete shorthand needs a position before the slash even if the desired position is just the default `0 0`."
+    ],
+    "tw": [
+      "斜線前是位置，後是尺寸",
+      "票券右上角有一個金色標記。`right 12px top 8px` 描述距離兩側邊緣的位移，斜線後的 `24px 8px` 是標記的寬與高。定位區域若寬 240px，標記左緣距離左側就是 240 減 12 再減 24，等於 204px。",
+      "漸層兩端顏色相同，因此會畫出純色長方形。移除 `no-repeat`，長方形就會鋪滿票券。再把位置、斜線和尺寸一起移除，這時一張漸層就能蓋住整張票券。完整簡寫的斜線前需要位置，即使想用的只是預設的 `0 0`。"
+    ],
+    "cn": [
+      "斜杠前是位置，后是尺寸",
+      "票券右上角有一个金色标记。`right 12px top 8px` 描述距离两侧边缘的偏移，斜杠后的 `24px 8px` 是标记的宽和高。定位区域如果宽 240px，标记左缘距离左侧就是 240 减 12 再减 24，等于 204px。",
+      "渐变两端颜色相同，因此会画出纯色长方形。移除 `no-repeat`，长方形就会平铺在整张票券上。再把位置、斜杠和尺寸一起移除，这时一张渐变就能覆盖整张票券。完整简写的斜杠前需要位置，即使想用的只是默认的 `0 0`。"
+    ],
+    "ja": [
+      "スラッシュの前は位置、後はサイズ",
+      "切符の右上に金色の印があります。`right 12px top 8px` は二つの辺からの距離です。スラッシュの後の `24px 8px` は印の幅と高さです。配置領域が幅 240px なら、印の左端は左から 240 引く 12 引く 24 で 204px の位置です。",
+      "グラデーションの両端が同じ色なので単色の長方形が描かれます。`no-repeat` を外すと切符いっぱいに長方形が並びます。さらに位置、スラッシュ、サイズも外すと一枚のグラデーションで切符全体を覆えます。一括指定でスラッシュを使うには、既定の `0 0` でよい場合でもその前に位置が必要です。"
+    ],
+    "ko": [
+      "슬래시 앞은 위치, 뒤는 크기",
+      "표의 오른쪽 위에는 금색 표시가 있습니다. `right 12px top 8px`은 두 가장자리에서의 거리입니다. 슬래시 뒤의 `24px 8px`은 표시의 너비와 높이입니다. 위치 지정 영역이 240px 너비라면 표시 왼쪽 끝은 왼쪽에서 240 빼기 12 빼기 24, 즉 204px 지점에 놓입니다.",
+      "그라데이션 양 끝이 같은 색이라 단색 직사각형이 그려집니다. `no-repeat`을 제거하면 표 전체에 직사각형이 반복됩니다. 위치와 슬래시, 크기도 함께 제거하면 그라데이션 하나가 표 전체를 덮습니다. 단축 속성에서는 기본 위치인 `0 0`을 원해도 슬래시 앞에 위치를 써야 합니다."
+    ],
+    "th": [
+      "ก่อนเครื่องหมายทับคือตำแหน่ง หลังคือขนาด",
+      "บัตรมีแถบสีทองที่มุมขวาบน `right 12px top 8px` บอกระยะจากขอบสองด้าน หลังเครื่องหมายทับ `24px 8px` คือความกว้างและความสูงของแถบ ถ้าพื้นที่จัดตำแหน่งกว้าง 240px ขอบซ้ายของแถบจะอยู่ห่างจากซ้าย 240 ลบ 12 ลบ 24 เท่ากับ 204px",
+      "ปลายภาพไล่สีทั้งสองเป็นสีเดียวกันจึงได้สี่เหลี่ยมสีพื้น ลองเอา `no-repeat` ออกแล้วสี่เหลี่ยมจะเรียงซ้ำเต็มบัตร ลองลบตำแหน่ง เครื่องหมายทับ และขนาดออกด้วย ภาพไล่สีเพียงภาพเดียวก็จะคลุมเต็มบัตร ไวยากรณ์แบบย่อต้องมีตำแหน่งก่อนเครื่องหมายทับแม้ต้องการใช้ค่าเริ่มต้น `0 0`"
+    ],
+    "css": ".ticket {\n  box-sizing: border-box;\n  width: 240px;\n  padding: 24px 12px 12px;\n  color: white;\n  background: linear-gradient(gold, gold)\n    right 12px top 8px / 24px 8px no-repeat #173452;\n}",
+    "html": "<div class=\"ticket\">North pier</div>",
+    "source": "https://www.w3.org/TR/css-backgrounds-3/#background-position"
+  },
+  {
+    "id": "window-layers",
+    "en": [
+      "Build a two-layer ticket",
+      "Start with the bottom layer. A dark gradient stretches across the ticket over a solid base. The top layer uses a radial gradient to draw a gold dot inside a 16px square tile. Repeating it only along the top edge produces a row of dots. The rest of each tile is transparent, so the lower image shows through.",
+      "The comma after `repeat-x` separates the two layers. The first one in the list is closest to the reader. Reverse their order while keeping the solid color in the final layer and the full-size opaque gradient will hide every dot. A color placed in any earlier layer makes the shorthand invalid."
+    ],
+    "tw": [
+      "用兩個圖層組合票券",
+      "先看底層。深色漸層在純色底上鋪滿整張票券。上層用放射狀漸層，在邊長 16px 的正方形圖塊內畫出金色圓點。只沿著上緣重複，就會排成一列圓點。圖塊的其他部分透明，底下的圖片會透出來。",
+      "`repeat-x` 後的逗號分隔這兩層。清單的第一層最靠近讀者。把圖層對調，純色仍放在最後一層，鋪滿票券的不透明漸層就會蓋住所有圓點。在最後一層以前的任一層指定底色，整個簡寫都會無效。"
+    ],
+    "cn": [
+      "用两个图层组合票券",
+      "先看底层。深色渐变在纯色底上铺满整张票券。上层用径向渐变，在边长 16px 的正方形图块内画出金色圆点。只沿着上缘重复，就会排成一行圆点。图块的其他部分透明，下面的图片会透出来。",
+      "`repeat-x` 后的逗号分隔这两层。列表的第一层最靠近读者。把图层对调，纯色仍放在最后一层，铺满票券的不透明渐变就会盖住所有圆点。在最后一层之前的任一层指定底色，整个简写都会无效。"
+    ],
+    "ja": [
+      "二層で切符の背景を作る",
+      "下の層から見ます。単色の下地の上に暗いグラデーションが切符全体を覆います。上の層は放射グラデーションを使い、一辺 16px のタイルの中に金色の点を描きます。上端に沿って横だけに繰り返して点を一列に並べます。タイルの残りは透明なので下の画像が透けます。",
+      "`repeat-x` の後のコンマが二つの層を区切ります。リストの最初が最も手前です。単色を最後の層に残したまま順番を逆にすると、全面を覆う不透明なグラデーションが点をすべて隠します。最後の層以外に背景色を指定すると一括指定全体が無効です。"
+    ],
+    "ko": [
+      "두 레이어로 표 만들기",
+      "아래 레이어부터 봅니다. 단색 바탕 위에 어두운 그라데이션이 표 전체를 덮습니다. 위 레이어는 방사형 그라데이션으로 한 변이 16px인 정사각형 타일 안에 금색 점을 그립니다. 위쪽 가장자리에서 가로로만 반복하면 점이 한 줄로 이어집니다. 타일의 나머지가 투명해 아래 이미지가 비칩니다.",
+      "`repeat-x` 뒤의 쉼표가 두 레이어를 구분합니다. 목록에서 첫 번째가 독자에게 가장 가깝습니다. 단색을 마지막 레이어에 두고 순서만 바꾸면 전체 크기의 불투명한 그라데이션이 모든 점을 가립니다. 마지막 레이어 이외의 곳에 바탕색을 지정하면 단축 속성 전체가 무효가 됩니다."
+    ],
+    "th": [
+      "สร้างบัตรด้วยพื้นหลังสองชั้น",
+      "เริ่มจากชั้นล่าง ภาพไล่สีเข้มคลุมบัตรทั้งหมดเหนือสีพื้นเรียบ ชั้นบนใช้ภาพไล่สีแนวรัศมีวาดจุดสีทองในกระเบื้องสี่เหลี่ยมจัตุรัสขนาด 16px ทำซ้ำตามขอบบนในแนวนอนเท่านั้นจะได้จุดเรียงหนึ่งแถว พื้นที่ที่เหลือของแต่ละแผ่นโปร่งใสจึงเห็นภาพล่าง",
+      "จุลภาคหลัง `repeat-x` แยกชั้นทั้งสอง ชั้นแรกในรายการอยู่ใกล้ผู้อ่านที่สุด ถ้าสลับลำดับโดยเก็บสีพื้นไว้ในชั้นสุดท้าย ภาพไล่สีทึบเต็มพื้นที่จะบังทุกจุด การใส่สีพื้นในชั้นอื่นก่อนชั้นสุดท้ายทำให้การประกาศแบบย่อทั้งหมดใช้ไม่ได้"
+    ],
+    "css": ".pass {\n  color: white;\n  padding: 24px 16px 16px;\n  background:\n    radial-gradient(circle, gold 2px, transparent 3px)\n      left top / 16px 16px repeat-x,\n    linear-gradient(120deg, #14436c, #18534f) #173452;\n}",
+    "html": "<div class=\"pass\">Island pass</div>",
+    "source": "https://www.w3.org/TR/css-backgrounds-3/#layering"
+  },
+  {
+    "id": "frame-pair",
+    "en": [
+      "Read two box names in order",
+      "The first box name supplies the origin for image positioning and sizing. The second supplies the clipping area. With `content-box padding-box`, a tab at the top left starts at the content edge, while the base color reaches across the padding. The border area remains free of background paint.",
+      "In this example an 8px border and 16px of padding put the tab 24px from the outside corner on both axes. Keep only `content-box` and it sets both the origin and clip. The tab stays put while the base retreats. With no box names, the defaults are a padding-box origin and a border-box clip."
+    ],
+    "tw": [
+      "依序讀取兩個盒子名稱",
+      "第一個盒子名稱提供圖片定位與尺寸計算的起點，第二個指定裁切區域。使用 `content-box padding-box` 時，左上角的標記從內容邊緣開始，底色則涵蓋內距。框線區域不會畫上背景。",
+      "範例有 8px 的框線和 16px 的內距，因此標記在兩個軸上都距離外角 24px。只保留 `content-box`，它就會同時設定定位與裁切。標記留在原處，底色往內縮。完全省略盒子名稱時，預設以內距盒定位、以邊框盒裁切。"
+    ],
+    "cn": [
+      "依次读取两个盒子名称",
+      "第一个盒子名称提供图片定位和尺寸计算的起点，第二个指定裁剪区域。使用 `content-box padding-box` 时，左上角的标记从内容边缘开始，底色则覆盖内边距。边框区域不会绘制背景。",
+      "示例有 8px 的边框和 16px 的内边距，因此标记在两个轴上都距离外角 24px。只保留 `content-box`，它就会同时设置定位和裁剪。标记留在原处，底色向内缩。完全省略盒子名称时，默认以内边距盒定位、以边框盒裁剪。"
+    ],
+    "ja": [
+      "二つのボックス名を順番に読む",
+      "最初のボックス名は画像の位置とサイズの基準、二つ目は切り取り領域を指定します。`content-box padding-box` なら左上の印は内容領域の端から始まり、下地はパディングまで塗られます。枠線の領域には背景を描きません。",
+      "この例では枠線が 8px、パディングが 16px なので、印は外側の角から両方向に 24px 離れます。`content-box` だけを残すと、位置と切り取りの両方に指定されます。印は動かず、下地は内側に引っ込みます。ボックス名を省略すると位置はパディングボックス、切り取りはボーダーボックスが基準です。"
+    ],
+    "ko": [
+      "두 상자 이름을 순서대로 읽기",
+      "첫 번째 상자 이름은 이미지 위치와 크기 계산의 기준을 지정하고 두 번째는 자르는 영역을 지정합니다. `content-box padding-box`에서는 왼쪽 위 표시가 콘텐츠 가장자리에서 시작하고 바탕색은 안쪽 여백까지 칠합니다. 테두리 영역에는 배경을 그리지 않습니다.",
+      "예제의 테두리는 8px이고 안쪽 여백은 16px이므로 표시는 두 축 모두 바깥 모서리에서 24px 떨어집니다. `content-box`만 남기면 위치와 자르는 영역에 모두 적용됩니다. 표시가 그대로인 채 바탕색이 안쪽으로 물러납니다. 상자 이름을 생략하면 위치 기준은 패딩 상자이고 자르는 기준은 테두리 상자입니다."
+    ],
+    "th": [
+      "อ่านชื่อกล่องสองชื่อตามลำดับ",
+      "ชื่อกล่องแรกเป็นจุดอ้างอิงตำแหน่งและขนาดของภาพ ชื่อที่สองกำหนดพื้นที่ตัด เมื่อใช้ `content-box padding-box` แถบที่มุมซ้ายบนเริ่มจากขอบเนื้อหา ขณะที่สีพื้นระบายคลุมระยะขอบด้านใน พื้นที่เส้นขอบจะไม่มีสีพื้นหลัง",
+      "ตัวอย่างมีเส้นขอบ 8px และระยะขอบด้านใน 16px แถบจึงห่างจากมุมนอก 24px ทั้งสองแกน หากเหลือเพียง `content-box` จะใช้ทั้งกำหนดตำแหน่งและตัดภาพ แถบยังอยู่ที่เดิมแต่สีพื้นถอยเข้ามา หากไม่ระบุชื่อกล่องเลย ค่าเริ่มต้นจะอิงกล่องแพดดิงสำหรับจัดตำแหน่งและกล่องเส้นขอบสำหรับตัด"
+    ],
+    "css": ".stub {\n  box-sizing: content-box;\n  height: 40px;\n  padding: 16px;\n  border: 8px dashed #d28c32;\n  background: linear-gradient(teal, teal)\n    left top / 24px 12px no-repeat\n    content-box padding-box #ccebe6;\n}",
+    "html": "<div class=\"stub\"></div>"
+  },
+  {
+    "id": "later-color",
+    "en": [
+      "Preserve the ornament across states",
+      "These tickets start with the same 6px edge stripe. A reserved state needs a different base. The first variation changes only `background-color`, so the stripe survives. The second variation uses `background` with just a color. That declaration also clears the image and restores the size to `auto`, the repeat to `repeat` and the position to `0% 0%`.",
+      "Inspect the second ticket and turn off its last declaration. If the stripe returns, the gradient was valid all along. A component can use the shorthand for its initial design, then change just the individual values that belong to a state."
+    ],
+    "tw": [
+      "切換狀態時保留裝飾",
+      "兩張票一開始都有相同的 6px 寬邊條。已預約的狀態需要另一個底色。第一種寫法只改 `background-color`，因此邊條會保留。第二種寫法用 `background` 指定單一顏色。這項宣告也會清除圖片，把尺寸還原為 `auto`、重複方式還原為 `repeat`、位置還原為 `0% 0%`。",
+      "在檢查器選取第二張票，停用最後一項宣告。若邊條重新出現，表示漸層原本就有效。元件可以用簡寫建立最初的設計，之後只改變個別狀態需要調整的值。"
+    ],
+    "cn": [
+      "切换状态时保留装饰",
+      "两张票一开始都有相同的 6px 宽边条。已预订的状态需要另一个底色。第一种写法只改 `background-color`，因此边条会保留。第二种写法用 `background` 指定单一颜色。这条声明也会清除图片，把尺寸还原为 `auto`、重复方式还原为 `repeat`、位置还原为 `0% 0%`。",
+      "在检查器里选中第二张票，停用最后一条声明。如果边条重新出现，说明渐变原来就有效。组件可以用简写建立最初的设计，之后只改变各个状态需要调整的值。"
+    ],
+    "ja": [
+      "状態が変わっても飾りを保つ",
+      "二枚の切符はどちらも幅 6px の帯から始まります。予約済みの状態で下地を変えます。一つ目は `background-color` だけを変えるので帯が残ります。二つ目は `background` に色だけを指定します。この宣言は画像も消し、サイズを `auto`、繰り返しを `repeat`、位置を `0% 0%` に戻します。",
+      "二枚目を調べ、最後の宣言を無効にします。帯が戻ればグラデーションは初めから有効でした。部品の初期デザインで一括指定を使い、状態ごとに必要な値だけを変える書き方ができます。"
+    ],
+    "ko": [
+      "상태가 바뀌어도 장식 유지하기",
+      "두 표는 처음에 같은 6px 너비의 가장자리 띠를 가집니다. 예약된 상태에서는 다른 바탕색이 필요합니다. 첫 번째 방식은 `background-color`만 바꿔 띠가 남습니다. 두 번째는 `background`로 색만 지정합니다. 이 선언은 이미지도 지우고 크기를 `auto`, 반복 방식을 `repeat`, 위치를 `0% 0%`로 되돌립니다.",
+      "검사기에서 두 번째 표를 선택하고 마지막 선언을 끕니다. 띠가 돌아오면 그라데이션은 처음부터 유효했습니다. 구성 요소의 초기 디자인에 단축 속성을 쓰고 상태마다 필요한 개별 값만 바꿀 수 있습니다."
+    ],
+    "th": [
+      "เก็บลวดลายไว้เมื่อเปลี่ยนสถานะ",
+      "บัตรทั้งสองเริ่มด้วยแถบขอบกว้าง 6px เหมือนกัน สถานะจองแล้วต้องเปลี่ยนสีพื้น แบบแรกเปลี่ยนเฉพาะ `background-color` จึงเก็บแถบไว้ได้ แบบที่สองกำหนดเพียงสีใน `background` การประกาศนี้ล้างภาพด้วยและคืนขนาดเป็น `auto` การทำซ้ำเป็น `repeat` และตำแหน่งเป็น `0% 0%`",
+      "ตรวจบัตรที่สองแล้วปิดการประกาศสุดท้าย ถ้าแถบกลับมาแสดงว่าภาพไล่สีถูกต้องตั้งแต่แรก คอมโพเนนต์จึงใช้แบบย่อกำหนดหน้าตั้งต้นแล้วเปลี่ยนเฉพาะค่าที่แต่ละสถานะต้องปรับได้"
+    ],
+    "css": ".seat {\n  padding: 12px 18px;\n  color: #173452;\n  background: linear-gradient(teal, teal)\n    right center / 6px 100% no-repeat #dcecff;\n}\n\n.seat.keep {\n  background-color: #fff0b8;\n}\n\n.seat.reset {\n  background: #fff0b8;\n}",
+    "html": "<div class=\"seat keep\">Reserved A</div>\n<div class=\"seat reset\">Reserved B</div>"
+  },
+  {
+    "id": "master-layer",
+    "en": [
+      "Choose what a class should own",
+      "The pass example puts the entire painting instruction inside one native declaration class. The underscore between the closing parenthesis of the gradient and the navy color stands for the space that separates those two values in CSS. Compare that part of the class with the generated declaration. The commas still belong to the gradient.",
+      "When the artwork and base have separate controls, split the declaration. Use `(background-image:linear-gradient(120deg,#14436c,#18534f))` for the picture and `(background-color:#173452)` for the exact navy. Both belong on the same element. This lets a state replace one longhand without having to reconstruct the other.",
+      "For a theme-controlled base, `bg-blue-90` supplies a background color through the preset. Replace the literal color class when using it. Turn off the opaque image to inspect the new base and verify the contrast again."
+    ],
+    "tw": [
+      "決定一個類別負責哪些設定",
+      "票券範例把完整的繪製指示放進一個原生宣告類別。漸層右括號與深藍色之間的底線，代表 CSS 裡用來分隔這兩個值的空格。對照類別的這一段與產生的宣告，逗號仍屬於漸層函式。",
+      "圖案和底色需要分開控制時，可以拆開宣告。圖片用 `(background-image:linear-gradient(120deg,#14436c,#18534f))`，精確的深藍色用 `(background-color:#173452)`。兩者都放在同一個元素上。這樣一個狀態就能單獨替換某項屬性，不必重新寫出另一項。",
+      "若底色由佈景主題控制，`bg-blue-90` 會透過預設集提供背景色。使用時請換掉原本寫死色值的類別。停用不透明的圖片，查看新的底色並重新確認對比度。"
+    ],
+    "cn": [
+      "确定一个类负责哪些设置",
+      "票券示例把完整的绘制指示放进一个原生声明类。渐变右括号和深蓝色之间的下划线，代表 CSS 里用来分隔这两个值的空格。对照类的这一段与生成的声明，逗号仍属于渐变函数。",
+      "图案和底色需要分开控制时，可以拆开声明。图片用 `(background-image:linear-gradient(120deg,#14436c,#18534f))`，精确的深蓝色用 `(background-color:#173452)`。两者都放在同一个元素上。这样一个状态就能单独替换某个属性，不必重新写出另一个。",
+      "如果底色由主题控制，`bg-blue-90` 会通过预设提供背景色。使用时请换掉原来写死色值的类。停用不透明的图片，查看新的底色并重新确认对比度。"
+    ],
+    "ja": [
+      "一つのクラスにまとめる範囲を決める",
+      "パスの例では描画の指定全体を一つのネイティブ宣言クラスに入れています。グラデーションの閉じ括弧と紺色の間のアンダースコアは、CSS で二つの値を区切る空白を表します。この部分を生成された宣言と比べてください。コンマはグラデーション関数の中に残ります。",
+      "絵柄と下地を別々に制御するなら宣言を分けます。画像には `(background-image:linear-gradient(120deg,#14436c,#18534f))`、紺色の指定には `(background-color:#173452)` を使います。両方を同じ要素に付けます。状態によって片方の個別指定を替えても、もう片方を書き直さずに済みます。",
+      "テーマで下地を管理するなら `bg-blue-90` がプリセットから背景色を提供します。固定色のクラスと入れ替えて使います。不透明な画像を無効にして新しい下地を調べ、コントラストを確認し直します。"
+    ],
+    "ko": [
+      "클래스 하나가 담당할 범위 정하기",
+      "이용권 예제는 그리기 지시 전체를 네이티브 선언 클래스 하나에 넣습니다. 그라데이션을 닫는 괄호와 남색 사이의 밑줄 문자는 CSS에서 두 값을 구분하는 공백을 나타냅니다. 이 부분을 생성된 선언과 비교해 봅니다. 쉼표는 여전히 그라데이션 함수에 속합니다.",
+      "그림과 바탕을 따로 제어할 때는 선언을 나눕니다. 이미지에 `(background-image:linear-gradient(120deg,#14436c,#18534f))`, 정확한 남색에 `(background-color:#173452)`를 사용합니다. 둘을 같은 요소에 붙입니다. 그러면 상태에 따라 개별 속성 하나만 바꾸면서 다른 하나를 다시 작성할 필요가 없습니다.",
+      "테마로 바탕을 관리하려면 `bg-blue-90`이 프리셋을 통해 배경색을 제공합니다. 고정 색상 클래스와 교체해서 사용합니다. 불투명한 이미지를 끄고 새 바탕색을 살펴본 다음 명암비를 다시 확인합니다."
+    ],
+    "th": [
+      "กำหนดขอบเขตงานของคลาส",
+      "ตัวอย่างบัตรใส่คำสั่งวาดทั้งหมดไว้ในคลาสการประกาศแบบเนทีฟคลาสเดียว ขีดล่างระหว่างวงเล็บปิดของการไล่สีกับสีน้ำเงินเข้มแทนช่องว่างที่แยกสองค่านี้ใน CSS เทียบส่วนนั้นของคลาสกับการประกาศที่สร้างออกมา จุลภาคยังเป็นส่วนของฟังก์ชันไล่สี",
+      "เมื่อต้องควบคุมลวดลายและสีพื้นแยกกัน ให้แยกการประกาศ ใช้ `(background-image:linear-gradient(120deg,#14436c,#18534f))` สำหรับภาพและ `(background-color:#173452)` สำหรับสีน้ำเงินเข้มที่ระบุไว้ ใส่ทั้งคู่ที่องค์ประกอบเดียวกัน แต่ละสถานะจึงเปลี่ยนพร็อพเพอร์ตีเดี่ยวโดยไม่ต้องเขียนอีกค่าขึ้นใหม่",
+      "ถ้าให้ธีมควบคุมสีพื้น `bg-blue-90` จะให้สีพื้นหลังผ่านพรีเซ็ต ใช้แทนคลาสที่ระบุค่าสีตายตัว ปิดภาพทึบเพื่อตรวจสีพื้นใหม่แล้วตรวจคอนทราสต์อีกครั้ง"
+    ],
+    "classes": "(background-image:linear-gradient(120deg,#14436c,#18534f)) (background-color:#173452) bg-blue-90"
+  },
+  {
+    "id": "attachment-choice",
+    "en": [
+      "Keep a mark at the edge of a scrolling pass",
+      "Suppose the ticket expands into a scrollable itinerary. A stripe that marks the top edge of the panel should stay there while stops move underneath. The default `scroll` attachment gives that behavior inside a scrolling element. The name is easier to understand when you scroll the whole page. Then the stripe travels with the panel.",
+      "For a highlight that belongs to the first stop, use `local`. Its position tracks the scrolling contents, so it disappears with the first stop. The two images here share an element but have separate attachments. Scroll a full row and check that only the narrow stripe remains. When the content itself determines the row height, consider putting a background on the row instead of matching that height in two rules."
+    ],
+    "tw": [
+      "讓標記留在可捲動票券的邊緣",
+      "假設票券展開成可捲動的行程表。標示面板上緣的色帶應該留在原處，讓各站從下方移過。捲動元素內部時，預設的 `scroll` 就有這個效果。捲動整個頁面就比較容易理解這個名稱，這時色帶會跟著面板移動。",
+      "第一站專屬的醒目底色則適合用 `local`。位置會跟著捲動內容改變，因此會和第一站一起消失。這兩張圖片位於同一個元素，卻分別指定了附著方式。捲動一整列，確認只剩下細色帶。若列高由內容決定，可以直接替該列設定背景，省去在兩處維護相同高度的麻煩。"
+    ],
+    "cn": [
+      "让标记留在可滚动票券的边缘",
+      "假设票券展开成可滚动的行程表。标示面板上缘的色带应该留在原处，让各站从下方移过。滚动元素内部时，默认的 `scroll` 就有这个效果。滚动整个页面就比较容易理解这个名称，这时色带会跟着面板移动。",
+      "第一站专属的醒目底色则适合用 `local`。位置会跟着滚动内容改变，因此会和第一站一起消失。这两张图片位于同一个元素，却分别指定了附着方式。滚动一整行，确认只剩下细色带。如果行高由内容决定，可以直接给该行设置背景，省去在两处维护相同高度的麻烦。"
+    ],
+    "ja": [
+      "スクロールする切符の縁に印を残す",
+      "切符を展開するとスクロールできる行程表になるとします。パネルの上端を示す帯はそこに残し、その下を停留所が移動するようにします。要素の中をスクロールしたときは既定の `scroll` がその動きになります。ページ全体をスクロールすると帯もパネルと一緒に移動するので、名前の意味が分かりやすくなります。",
+      "最初の停留所の背景だけを強調するなら `local` を使います。位置がスクロール内容に連動し、最初の停留所と一緒に消えます。ここでは一つの要素に二枚の画像を置き、それぞれ別の固定方法を指定しています。一行分スクロールして細い帯だけ残ることを確認します。内容によって行の高さが決まる場合は、二か所で高さを合わせずにその行自体に背景を付ける方法もあります。"
+    ],
+    "ko": [
+      "스크롤하는 이용권 가장자리에 표시 남기기",
+      "이용권을 펼치면 스크롤 가능한 일정표가 된다고 가정합니다. 패널 위쪽을 표시하는 띠는 제자리에 두고 그 아래로 정류장이 이동해야 합니다. 요소 내부를 스크롤할 때는 기본 부착 방식인 `scroll`이 이 동작을 만듭니다. 페이지 전체를 스크롤하면 띠도 패널과 함께 움직여 이름을 이해하기 쉽습니다.",
+      "첫 정류장에 속하는 강조 배경에는 `local`을 사용합니다. 위치가 스크롤되는 콘텐츠를 따라가므로 첫 정류장과 함께 사라집니다. 여기서는 한 요소의 이미지 두 개에 서로 다른 부착 방식을 지정했습니다. 한 줄을 스크롤해 가는 띠만 남는지 확인합니다. 콘텐츠가 행 높이를 결정한다면 두 규칙에서 높이를 맞추는 대신 행 자체에 배경을 지정할 수 있습니다."
+    ],
+    "th": [
+      "เก็บแถบไว้ที่ขอบบัตรที่เลื่อนได้",
+      "สมมติว่าบัตรขยายเป็นกำหนดการที่เลื่อนได้ แถบบอกขอบบนของแผงควรอยู่กับที่ขณะที่รายชื่อป้ายเลื่อนผ่าน ค่าการยึดพื้นหลังเริ่มต้น `scroll` ให้ผลแบบนั้นเมื่อเลื่อนในองค์ประกอบ ลองเลื่อนทั้งหน้าแล้วจะเข้าใจชื่อได้ง่ายขึ้น เพราะตอนนั้นแถบจะเคลื่อนไปพร้อมแผง",
+      "ถ้าต้องการพื้นเน้นที่เป็นของป้ายแรก ให้ใช้ `local` ตำแหน่งจะตามเนื้อหาที่เลื่อนจึงหายไปพร้อมป้ายแรก ภาพทั้งสองอยู่บนองค์ประกอบเดียวกันแต่ยึดคนละแบบ ลองเลื่อนหนึ่งแถวเต็มแล้วตรวจว่าเหลือเพียงแถบแคบ หากเนื้อหากำหนดความสูงของแถวเอง ลองใส่พื้นหลังที่แถวนั้นโดยตรงเพื่อลดการกำหนดความสูงซ้ำสองที่"
+    ],
+    "css": ".stops {\n  height: 72px;\n  overflow: auto;\n  color: #173452;\n  line-height: 36px;\n  padding-inline: 12px;\n  background:\n    linear-gradient(teal, teal)\n      left top / 100% 3px no-repeat scroll,\n    linear-gradient(#ccebe6, #ccebe6)\n      left top / 100% 36px no-repeat local white;\n}",
+    "html": "<div class=\"stops\" tabindex=\"0\">\n  Pier<br>Market<br>Garden<br>Marina\n</div>",
+    "source": "https://www.w3.org/TR/css-backgrounds-3/#background-attachment"
+  },
+  {
+    "id": "failed-layer",
+    "en": [
+      "Distinguish a rejected value from a missing image",
+      "A syntax error such as a size after a slash with no position can invalidate the entire shorthand. Even the valid color written at the end of that declaration is then unavailable. Start by checking whether the rule appears as accepted in developer tools. Add back one complete layer at a time, keeping the base color in the last one.",
+      "An image request that fails is a different case. A valid declaration can still provide its color and other image layers. Check the resolved resource address and response in the network panel. A relative URL in an external style sheet resolves against that sheet’s URL. Moving the sheet can change the address even when the HTML has stayed in the same directory."
+    ],
+    "tw": [
+      "區分無效宣告與圖片載入失敗",
+      "斜線後有尺寸、前面卻沒有位置，這類語法錯誤可能讓整個簡寫無效。即使宣告末尾的顏色本身有效，也無法使用。先在開發者工具中確認瀏覽器是否接受這項宣告。一次加回一個完整圖層，讓底色留在最後一層。",
+      "圖片請求失敗則是另一回事。有效的宣告仍能提供底色與其他圖片圖層。查看網路面板中解析後的資源網址和回應。外部樣式表的相對網址是依照該樣式表的網址解析。即使 HTML 仍在原來的目錄，搬動樣式表也可能改變圖片網址。"
+    ],
+    "cn": [
+      "区分无效声明和图片加载失败",
+      "斜杠后有尺寸、前面却没有位置，这类语法错误可能让整个简写无效。即使声明末尾的颜色本身有效，也无法使用。先在开发者工具中确认浏览器是否接受这条声明。一次加回一个完整图层，让底色留在最后一层。",
+      "图片请求失败则是另一回事。有效的声明仍能提供底色和其他图片图层。查看网络面板中解析后的资源地址和响应。外部样式表里的相对网址根据该样式表的网址解析。即使 HTML 仍在原来的目录，移动样式表也可能改变图片地址。"
+    ],
+    "ja": [
+      "無効な指定と画像の読み込み失敗を分ける",
+      "位置を書かずにスラッシュとサイズを置くような構文エラーは、一括指定全体を無効にすることがあります。同じ宣言の末尾の色も、色自体は正しくても使えなくなります。まず開発者ツールで宣言が受理されたかを調べます。下地を最後の層に残して、一層ずつ完全な形で戻します。",
+      "画像の取得に失敗した場合は別です。宣言が有効なら下地やほかの画像は使えます。ネットワークパネルで解決後のリソースのアドレスと応答を確認します。外部スタイルシート内の相対 URL はそのシートの URL が基準です。HTML が同じディレクトリーにあってもシートを移動すると画像のアドレスが変わることがあります。"
+    ],
+    "ko": [
+      "잘못된 값과 이미지 로드 실패 구분하기",
+      "위치 없이 슬래시와 크기를 쓰는 등의 문법 오류가 단축 속성 전체를 무효로 만들 수 있습니다. 선언 끝의 색 자체가 유효해도 사용할 수 없습니다. 먼저 개발자 도구에서 브라우저가 해당 선언을 받아들였는지 확인합니다. 바탕색을 마지막 레이어에 남겨 두고 완전한 레이어를 하나씩 복원합니다.",
+      "이미지 요청이 실패하는 경우는 다릅니다. 선언이 유효하면 바탕색과 다른 이미지 레이어는 남습니다. 네트워크 패널에서 해석된 리소스 주소와 응답을 확인합니다. 외부 스타일시트의 상대 URL은 해당 시트의 URL을 기준으로 해석합니다. HTML이 같은 디렉터리에 남아 있어도 시트를 옮기면 이미지 주소가 달라질 수 있습니다."
+    ],
+    "th": [
+      "แยกการประกาศที่ใช้ไม่ได้ออกจากภาพที่โหลดไม่สำเร็จ",
+      "ข้อผิดพลาดทางไวยากรณ์อย่างใส่ขนาดหลังเครื่องหมายทับโดยไม่ระบุตำแหน่งก่อนหน้า อาจทำให้การประกาศแบบย่อทั้งหมดใช้ไม่ได้ แม้สีที่เขียนท้ายการประกาศจะถูกต้องก็ไม่ถูกนำไปใช้ เริ่มจากตรวจในเครื่องมือนักพัฒนาว่าเบราว์เซอร์รับการประกาศหรือไม่ เพิ่มกลับทีละชั้นให้ครบโดยเก็บสีพื้นไว้ในชั้นสุดท้าย",
+      "ถ้าคำขอภาพล้มเหลวเป็นอีกกรณี การประกาศที่ถูกต้องยังให้สีพื้นและภาพชั้นอื่นได้ ตรวจที่อยู่ทรัพยากรที่แปลงแล้วกับการตอบกลับในแผงเครือข่าย URL สัมพัทธ์ในสไตล์ชีตภายนอกอิง URL ของสไตล์ชีตนั้น การย้ายสไตล์ชีตอาจเปลี่ยนที่อยู่ภาพได้แม้ HTML ยังอยู่ในไดเรกทอรีเดิม"
+    ],
+    "source": "https://www.w3.org/TR/css-backgrounds-3/#background-image"
+  },
+  {
+    "id": "blend-replacement",
+    "en": [
+      "Retire the previous blend",
+      "A redesign can replace a textured ticket with a clean, full-color illustration. If the new image looks darker than the source, inspect `background-blend-mode` alongside the image and base color. Some browsers preserve an earlier blend setting across a shorthand change. Specify `normal` explicitly when you want to keep the artwork’s own colors.",
+      "For two layers, check the mode assigned to each one. A short list may repeat across the entire stack. Temporarily remove the upper image and use normal blending on the remaining one to compare its colors with the original artwork."
+    ],
+    "tw": [
+      "移除舊的混色效果",
+      "改版時可能會把帶有紋理的票券換成乾淨的全彩插圖。新圖片若比原圖暗，請連同圖片和底色一起檢查 `background-blend-mode`。有些瀏覽器在簡寫改變後仍會保留先前的混色設定。若希望保留圖案自己的顏色，請明確指定 `normal`。",
+      "若有兩個圖層，逐一檢查各自的模式。較短的清單可能會重複套用到所有圖層。暫時移除上層圖片，讓剩下的圖片以一般模式混色，再跟原圖比較顏色。"
+    ],
+    "cn": [
+      "移除旧的混色效果",
+      "改版时可能会把带有纹理的票券换成干净的全彩插图。新图片如果比原图暗，请连同图片和底色一起检查 `background-blend-mode`。有些浏览器在简写改变后仍会保留先前的混色设置。如果希望保留图案自身的颜色，请明确指定 `normal`。",
+      "如果有两个图层，逐一检查各自的模式。较短的列表可能会重复应用到所有图层。临时移除上层图片，让剩下的图片以普通模式混色，再跟原图比较颜色。"
+    ],
+    "ja": [
+      "以前の混合モードを解除する",
+      "デザインの変更で、質感のある切符から鮮明なカラーイラストに替えることがあります。新しい画像が原画より暗く見えたら、画像や下地とともに `background-blend-mode` を確認します。一括指定を変えても以前の混合モードが残るブラウザーがあります。原画の色を保つには `normal` を明示します。",
+      "二層あるときはそれぞれに割り当てられたモードを調べます。短いリストは全体に繰り返されることがあります。上の画像を一時的に外し、残った画像を通常の混合モードにして原画と色を比べます。"
+    ],
+    "ko": [
+      "이전 혼합 효과 없애기",
+      "디자인을 바꾸면서 질감 있는 표를 선명한 컬러 삽화로 교체할 수 있습니다. 새 이미지가 원본보다 어둡다면 이미지와 바탕색뿐 아니라 `background-blend-mode`도 확인합니다. 단축 속성을 바꿔도 이전 혼합 설정을 유지하는 브라우저가 있습니다. 그림의 원래 색을 유지하려면 `normal`을 명시합니다.",
+      "레이어가 두 개면 각각에 배정된 모드를 확인합니다. 짧은 목록이 전체 레이어에 반복될 수 있습니다. 위쪽 이미지를 잠시 제거하고 남은 이미지에는 일반 혼합을 적용해 원본과 색을 비교합니다."
+    ],
+    "th": [
+      "ยกเลิกการผสมสีแบบเดิม",
+      "เมื่อออกแบบใหม่อาจเปลี่ยนบัตรที่มีพื้นผิวเป็นภาพประกอบสีสด หากภาพใหม่ดูเข้มกว่าต้นฉบับ ให้ตรวจ `background-blend-mode` พร้อมภาพและสีพื้น บางเบราว์เซอร์ยังคงค่าโหมดผสมเดิมไว้หลังเปลี่ยนพร็อพเพอร์ตีแบบย่อ ระบุ `normal` โดยตรงเมื่อต้องการเก็บสีของภาพเอง",
+      "หากมีสองชั้น ให้ตรวจโหมดของแต่ละชั้น รายการสั้นอาจถูกใช้ซ้ำจนครบทุกชั้น ลองเอาภาพบนออกชั่วคราวแล้วใช้การผสมปกติกับภาพที่เหลือเพื่อเทียบสีกับภาพต้นฉบับ"
+    ],
+    "source": "https://www.w3.org/TR/compositing-1/#background-blend-mode"
+  },
+  {
+    "id": "ticket-content",
+    "en": [
+      "Test a pass with its artwork removed",
+      "Open print preview with background graphics disabled. The ticket still needs a destination, time, seat number and a readable way to identify its validity. Put that information in the document. A colored stripe can reinforce the distinction between two routes, but a route name or code should remain when the stripe is missing.",
+      "For a pass with light lettering, add a print rule that explicitly pairs dark ink with a white surface. Check the preview again at the intended paper width, including a long destination. The ticket can grow to two lines when needed, with a border that still identifies its edges after the color is gone."
+    ],
+    "tw": [
+      "移除圖案後再測試票券",
+      "開啟列印預覽並停用背景圖形。票券仍需要顯示目的地、時間、座位號碼，以及能讀懂的有效狀態。請把這些資訊寫在文件裡。彩色條帶可以加強兩條路線的區別，但條帶消失時仍應看得到路線名稱或代碼。",
+      "若票券採用淺色文字，請加入列印規則，明確搭配深色文字與白色背景。以預計使用的紙張寬度再次查看預覽，也要試試很長的目的地。票券可以視需要長成兩行，顏色消失後仍有框線標明邊界。"
+    ],
+    "cn": [
+      "移除图案后再测试票券",
+      "打开打印预览并停用背景图形。票券仍需要显示目的地、时间、座位号和能读懂的有效状态。请把这些信息写在文档里。彩色条带可以加强两条路线的区别，但条带消失时仍应看得到路线名称或代码。",
+      "如果票券采用浅色文字，请加入打印规则，明确搭配深色文字和白色背景。按预期使用的纸张宽度再次查看预览，也要试试很长的目的地。票券可以按需扩展到两行，颜色消失后仍有边框标明边界。"
+    ],
+    "ja": [
+      "絵柄を外した状態で切符を試す",
+      "背景の印刷を無効にして印刷プレビューを開きます。行き先、時刻、座席番号、切符が有効かどうかはそれでも読める必要があります。これらは文書の中に入れます。色付きの帯で二つの路線を見分けやすくする場合も、帯がなくても路線名や記号が残るようにします。",
+      "文字が明るい色なら、濃い文字と白地を明示した印刷用の規則を加えます。予定する紙幅で長い行き先も含めてもう一度確認します。必要に応じて二行に伸び、色がなくなっても枠線で切符の端が分かります。"
+    ],
+    "ko": [
+      "그림을 제거한 표 테스트하기",
+      "배경 그래픽을 끈 상태로 인쇄 미리 보기를 엽니다. 표에는 목적지, 시각, 좌석 번호, 유효 여부를 알아볼 수 있는 표시가 남아야 합니다. 이 정보는 문서에 넣습니다. 색 띠로 두 노선을 구분하기 쉽게 만들 수 있지만 띠가 사라져도 노선명이나 코드가 남아야 합니다.",
+      "밝은 글자색의 표에는 어두운 글자와 흰 바탕을 명시한 인쇄 규칙을 추가합니다. 실제 용지 너비에서 긴 목적지도 넣어 다시 미리 봅니다. 필요하면 표가 두 줄로 늘어나고 색이 사라져도 테두리로 가장자리를 구분할 수 있습니다."
+    ],
+    "th": [
+      "ทดสอบบัตรเมื่อเอาลวดลายออก",
+      "เปิดตัวอย่างก่อนพิมพ์โดยปิดการพิมพ์กราฟิกพื้นหลัง บัตรยังต้องแสดงจุดหมาย เวลา เลขที่นั่ง และสถานะว่ายังใช้ได้หรือไม่ให้อ่านได้ ใส่ข้อมูลเหล่านี้ในเอกสาร แถบสีช่วยแยกสองเส้นทางได้ แต่ควรเหลือชื่อหรือรหัสเส้นทางไว้แม้แถบจะหายไป",
+      "ถ้าบัตรใช้ตัวอักษรสีอ่อน ให้เพิ่มกฎสำหรับการพิมพ์ที่ระบุสีหมึกเข้มคู่กับพื้นขาวชัดเจน ตรวจตัวอย่างอีกครั้งที่ความกว้างกระดาษจริง รวมทั้งลองชื่อปลายทางยาว ๆ บัตรสามารถขยายเป็นสองบรรทัดเมื่อจำเป็นและยังเห็นแนวขอบแม้ไม่มีสี"
+    ],
+    "css": ".fare {\n  padding: 1rem;\n  color: white;\n  background: #173452;\n}\n\n@media print {\n  .fare {\n    color: black;\n    background: white;\n    border: 1px solid;\n  }\n}",
+    "html": "<div class=\"fare\">R7 · North pier · 09:30 · Seat 6 · Valid</div>"
+  }
+]

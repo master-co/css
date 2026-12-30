@@ -1,0 +1,136 @@
+[
+  {
+    "id": "read-bounds",
+    "en": [
+      "Find B’s two starting coordinates",
+      "The grid has two columns, each `100px` wide, in a `200px` container. The second area starts halfway across the grid. Its block size is `120px`. B has one `20px` line with `6px` of padding at the top and bottom, so it occupies `32px` vertically.",
+      "Choosing `end start` leaves `88px` above the label and no space before it inside the second area. Its left edge is still `100px` from the grid’s left edge. To move B over A, change its placement first. Alignment cannot move an item into the neighboring area."
+    ],
+    "tw": [
+      "找出 B 的兩個起始座標",
+      "網格容器寬 `200px`，分成兩欄各 `100px`。第二個區域從網格中線開始，區塊尺寸為 `120px`。B 有一行 `20px` 高的文字，上下內距各 `6px`，因此垂直方向共佔 `32px`。",
+      "選擇 `end start` 後，標籤上方會留 `88px`，在第二個區域內，標籤前方沒有留白。它的左緣距網格左緣仍有 `100px`。若要讓 B 疊在 A 上，得先改變網格配置。對齊方式無法把項目移到相鄰區域。"
+    ],
+    "cn": [
+      "找出 B 的两个起始坐标",
+      "网格容器宽 `200px`，分成两列各 `100px`。第二个区域从网格中线开始，块尺寸为 `120px`。B 有一行 `20px` 高的文字，上下内边距各 `6px`，因此垂直方向共占 `32px`。",
+      "选择 `end start` 后，标签上方会留 `88px`，在第二个区域内，标签前面没有留白。它的左边缘距网格左边缘仍有 `100px`。要让 B 叠在 A 上，得先改变网格放置规则。对齐方式无法把项移到相邻区域。"
+    ],
+    "ja": [
+      "B の開始位置を 2 軸で求める",
+      "幅 `200px` のコンテナーに幅 `100px` の列が 2 つあります。2 番目の領域はグリッドの中央から始まり、ブロックサイズは `120px` です。B は高さ `20px` の行が 1 つで上下のパディングは各 `6px`、縦に合計 `32px` 使います。",
+      "`end start` を選ぶとラベルの上に `88px` 残り、2 番目の領域内ではラベルの手前に余白がありません。左端はグリッドの左端から `100px` 離れたままです。B を A に重ねるならまずグリッド上の配置を変えます。揃え方だけでは隣の領域に移せません。"
+    ],
+    "ko": [
+      "B의 두 시작 좌표 찾기",
+      "너비가 `200px`인 그리드 컨테이너에 `100px` 열 두 개가 있습니다. 두 번째 영역은 그리드 중간에서 시작하며 블록 크기는 `120px`입니다. B는 높이 `20px`인 한 줄에 위아래 안쪽 여백이 각각 `6px`이므로 세로로 `32px`을 차지합니다.",
+      "`end start`를 선택하면 레이블 위에 `88px`이 남고 둘째 영역 안에서는 레이블 앞에 공간이 없습니다. 왼쪽 가장자리는 그리드 왼쪽에서 여전히 `100px` 떨어져 있습니다. B를 A에 겹치려면 먼저 그리드 배치를 바꾸세요. 정렬만으로는 이웃 영역에 항목을 옮길 수 없습니다."
+    ],
+    "th": [
+      "หาพิกัดเริ่มต้นทั้งสองแกนของ B",
+      "คอนเทนเนอร์กริดกว้าง `200px` แบ่งเป็นสองคอลัมน์กว้างคอลัมน์ละ `100px` พื้นที่ที่สองเริ่มที่กึ่งกลางกริด มีขนาดตามแกนบล็อก `120px` ส่วน B มีบรรทัดเดียวสูง `20px` และระยะขอบในบนล่างด้านละ `6px` จึงใช้ความสูงรวม `32px`",
+      "เมื่อเลือก `end start` จะเหลือ `88px` เหนือป้ายและไม่มีที่ว่างหน้าป้ายภายในพื้นที่ที่สอง ขอบซ้ายยังอยู่ห่างจากขอบซ้ายของกริด `100px` ถ้าต้องการให้ B ทับ A ต้องเปลี่ยนตำแหน่งในกริดก่อน การจัดแนวอย่างเดียวย้ายรายการไปยังพื้นที่ข้างเคียงไม่ได้"
+    ]
+  },
+  {
+    "id": "override-one-axis",
+    "keys": [
+      "auto",
+      "center",
+      "auto end",
+      "end start",
+      "start",
+      "stretch"
+    ],
+    "en": [
+      "Keep one of the container’s defaults",
+      "Follow the parent’s two defaults again, unless another rule such as an automatic margin takes priority.",
+      "Center this item along both axes. The single value is copied to both `align-self` and `justify-self`.",
+      "Keep the parent’s block-axis alignment but use the inline end. A right-to-left page can move the label to the left.",
+      "Move to the block end and inline start, as in the preview. Master CSS writes the space as an underscore in `(place-self:end_start)`.",
+      "Return B to the top left of its own cell. Compared with `end start`, only its vertical position changes here.",
+      "Stretch in both directions where sizing is automatic. Check for a fixed size before assuming the override lost the cascade."
+    ],
+    "tw": [
+      "保留容器在其中一軸的預設值",
+      "重新沿用父元素的兩個預設值。若有自動外距等優先處理的規則，位置仍可能改變。",
+      "單獨讓這個項目在兩軸置中。這個單值同時套用到 `align-self` 和 `justify-self`。",
+      "沿用父元素的區塊軸對齊方式，行內軸改靠終點。由右至左的頁面可以讓標籤靠左。",
+      "移到區塊終點和行內起點，與預覽相同。Master CSS 的 `(place-self:end_start)` 以底線代替空格。",
+      "把 B 移到自己格子的左上角。與 `end start` 相比，這裡只有垂直位置改變。",
+      "在尺寸為自動的方向上伸展。先檢查有沒有固定尺寸，再判斷覆寫是否被其他宣告蓋過。"
+    ],
+    "cn": [
+      "保留容器在其中一轴的默认值",
+      "重新沿用父元素的两个默认值。如果有自动外边距等优先处理的规则，位置仍可能变化。",
+      "单独让这个项在两轴居中。这个单值同时应用到 `align-self` 和 `justify-self`。",
+      "沿用父元素的块轴对齐方式，行内轴改靠终点。从右向左的页面可以让标签靠左。",
+      "移到块终点和行内起点，和预览相同。Master CSS 的 `(place-self:end_start)` 以下划线代替空格。",
+      "把 B 移到自己格子的左上角。与 `end start` 相比，这里只有垂直位置发生变化。",
+      "在尺寸为自动的方向上拉伸。先检查有没有固定尺寸，再判断设置是否被其他声明覆盖。"
+    ],
+    "ja": [
+      "片方の軸だけ親の設定を保つ",
+      "親の 2 つの既定値に戻します。自動マージンのように優先される指定があれば位置は変わります。",
+      "このアイテムだけを両軸の中央に置きます。1 つの値が `align-self` と `justify-self` に適用されます。",
+      "ブロック軸では親に従い、インライン軸では終端に寄せます。右から左へ読むページでは左に移ります。",
+      "プレビューのようにブロック終端とインライン始端に寄せます。Master CSS の `(place-self:end_start)` では空白をアンダースコアで表します。",
+      "B を自分のセルの左上に置きます。この例では `end start` と比べて縦位置だけが変わります。",
+      "サイズが自動の方向に伸ばします。カスケードで他の宣言に負けたと考える前に、固定サイズがないか確認してください。"
+    ],
+    "ko": [
+      "한 축에서 컨테이너의 기본값 유지하기",
+      "부모의 두 기본값을 다시 따릅니다. 자동 바깥 여백처럼 우선하는 규칙이 있다면 위치가 달라질 수 있습니다.",
+      "이 항목만 두 축의 가운데에 놓습니다. 값 하나를 `align-self`와 `justify-self`에 모두 적용합니다.",
+      "부모의 블록 축 정렬은 유지하고 인라인 끝에 맞춥니다. 오른쪽에서 왼쪽으로 읽는 페이지에서는 레이블이 왼쪽으로 갑니다.",
+      "미리 보기처럼 블록 끝과 인라인 시작에 놓습니다. Master CSS의 `(place-self:end_start)`는 공백 자리에 밑줄을 씁니다.",
+      "B를 자기 칸의 왼쪽 위에 놓습니다. 이 예제에서 `end start`와 비교하면 세로 위치만 달라집니다.",
+      "크기가 자동인 방향으로 늘립니다. 다른 선언에 덮였다고 판단하기 전에 고정 크기가 없는지 확인하세요."
+    ],
+    "th": [
+      "คงค่าเริ่มต้นของคอนเทนเนอร์ไว้หนึ่งแกน",
+      "กลับไปตามค่าเริ่มต้นทั้งสองขององค์ประกอบแม่ เว้นแต่มีกฎที่มีผลก่อนอย่างระยะขอบนอกอัตโนมัติ",
+      "จัดเฉพาะรายการนี้ไว้กึ่งกลางทั้งสองแกน ค่าเดียวจะใช้กับทั้ง `align-self` และ `justify-self`",
+      "คงแนวแกนบล็อกตามองค์ประกอบแม่ แต่ชิดท้ายแกนอินไลน์ หน้าเว็บที่อ่านจากขวาไปซ้ายจะย้ายป้ายไปด้านซ้าย",
+      "ย้ายไปท้ายแกนบล็อกและต้นแกนอินไลน์เหมือนตัวอย่าง ใน Master CSS เขียน `(place-self:end_start)` โดยใช้ขีดล่างแทนช่องว่าง",
+      "ย้าย B ไปมุมซ้ายบนของช่องตัวเอง เมื่อเทียบกับ `end start` ในตัวอย่างนี้จะเปลี่ยนเฉพาะตำแหน่งแนวตั้ง",
+      "ยืดในทิศที่มีขนาดอัตโนมัติ ตรวจว่ามีขนาดคงที่หรือไม่ก่อนสรุปว่ากฎอื่นกำหนดค่าทับ"
+    ],
+    "source": "https://www.w3.org/TR/css-align-3/#propdef-place-self"
+  },
+  {
+    "id": "corner-label",
+    "en": [
+      "Put a duration on one corner of a video poster",
+      "Give the picture and duration the same grid area. The later label can paint over the picture, and `place-self` pins it to the block and inline ends of that area. A small margin insets the badge without changing the picture’s dimensions.",
+      "Use a solid background behind the duration to keep it legible over light and dark footage. Test a longer duration with hours. If the picture already includes captions in that corner, move the badge to another edge or put the duration outside the image."
+    ],
+    "tw": [
+      "在影片封面的一角標出片長",
+      "讓圖片和片長共用同一個網格區域。後面的標籤可以疊在圖片上，`place-self` 將它放在該區域的區塊終點和行內終點。加一點外距，就能讓標籤往內縮，無須改變圖片尺寸。",
+      "替片長加上不透明的背景，讓深淺不同的畫面上都能清楚辨識。用包含小時的較長片長測試。若封面那個角落已有字幕，請把標籤移到另一側，或將片長放在圖片外。"
+    ],
+    "cn": [
+      "在视频封面的一角标出时长",
+      "让图片和时长共用同一个网格区域。后面的标签可以叠在图片上，`place-self` 将它放在该区域的块终点和行内终点。加一点外边距，就能让标签向内缩，无需改变图片尺寸。",
+      "给时长加上不透明的背景，让深浅不同的画面上都能清楚辨认。用包含小时的较长时长测试。如果封面那个角落已有字幕，请把标签移到另一侧，或将时长放在图片外。"
+    ],
+    "ja": [
+      "動画のサムネイルの隅に再生時間を置く",
+      "画像と再生時間に同じグリッド領域を指定します。後に書いたラベルが画像の上に重なり、`place-self` で領域のブロック終端とインライン終端に寄せられます。小さなマージンを加えると、画像の寸法を変えずに表示を内側に寄せられます。",
+      "時間の背景は不透明な色にして明るい映像でも暗い映像でも読めるようにします。時間の桁が増えた場合も試します。同じ隅に字幕がある場合は、別の端に寄せるか画像の外に再生時間を置きましょう。"
+    ],
+    "ko": [
+      "동영상 포스터 모서리에 재생 시간 놓기",
+      "이미지와 재생 시간을 같은 그리드 영역에 놓습니다. 뒤에 있는 레이블이 이미지 위에 그려지고 `place-self`는 해당 영역의 블록 끝과 인라인 끝에 맞춥니다. 약간의 바깥 여백으로 이미지 크기를 바꾸지 않고 배지를 안쪽에 놓을 수 있습니다.",
+      "재생 시간 뒤에 불투명한 배경을 넣어 밝거나 어두운 영상에서 모두 읽기 쉽게 만드세요. 시간이 한 시간 이상인 긴 표시도 시험하세요. 해당 모서리에 이미 자막이 있다면 배지를 다른 쪽으로 옮기거나 재생 시간을 이미지 밖에 놓으세요."
+    ],
+    "th": [
+      "วางระยะเวลาไว้มุมภาพปกวิดีโอ",
+      "ให้ภาพและระยะเวลาใช้พื้นที่กริดเดียวกัน ป้ายที่เขียนตามหลังจึงวาดทับภาพได้ แล้วใช้ `place-self` วางไว้ทางท้ายแกนบล็อกและท้ายแกนอินไลน์ของพื้นที่นั้น เพิ่มระยะขอบนอกเล็กน้อยเพื่อให้ป้ายขยับเข้ามาโดยไม่เปลี่ยนขนาดภาพ",
+      "ใช้พื้นหลังสีทึบหลังระยะเวลาให้อ่านได้ทั้งบนภาพสว่างและมืด ลองแสดงเวลาที่ยาวจนมีหลักชั่วโมง หากมุมนั้นมีคำบรรยายในภาพอยู่แล้ว ให้ย้ายป้ายไปอีกขอบหรือวางระยะเวลาไว้นอกภาพ"
+    ],
+    "css": ".poster {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n}\n.poster > .cover,\n.poster > time {\n  grid-area: 1 / 1;\n}\n.poster > .cover {\n  width: 100%;\n  height: auto;\n}\n.poster > time {\n  place-self: end;\n  margin: 0.5rem;\n  padding: 0.2em 0.5em;\n  background: #101828;\n  color: white;\n}",
+    "html": "<div class=\"poster\" lang=\"en\">\n  <svg class=\"cover\" viewBox=\"0 0 160 90\" role=\"img\"\n       aria-label=\"A sailboat in the bay\">\n    <rect width=\"160\" height=\"90\" fill=\"#d6eaff\"/>\n    <rect y=\"52\" width=\"160\" height=\"38\" fill=\"#4b86aa\"/>\n    <path d=\"M20 50H43V18Z\" fill=\"#df7b4a\"/>\n    <path d=\"M15 52H61L53 60H23Z\" fill=\"#243955\"/>\n  </svg>\n  <time datetime=\"PT4M31S\">4:31</time>\n</div>"
+  }
+]

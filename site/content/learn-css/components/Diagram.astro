@@ -1,14 +1,90 @@
 ---
+import IconZoom from '@master/icons-astro/native/16/soft/zoom-in'
+import IconClose from '@master/icons-astro/native/16/soft/x'
+import { siteOf } from '@master/internal-site/astro/site-context'
 import DocumentIllustration from '@master/internal-site/components/DocumentIllustration.astro'
+import Image from '@master/internal-site/components/Image.svelte'
+import '@master/internal-site/styles/system/buttons.ts'
+import '@master/ui/components/dialog.css'
+import { language } from '~/site/learn/language'
 import type { ImageMetadata } from 'astro'
-import type { Lesson } from '../examples'
 
-interface Props { lesson: Lesson | 'index', title: string, alt: string, caption: string }
+interface Props { lesson: string, title: string, alt: string, caption: string }
 const { lesson, title, alt, caption } = Astro.props
+const t = language(siteOf(Astro).locale)
+const id = 'diagram-' + lesson
 const files = import.meta.glob<ImageMetadata>('../../../assets/images/learn-css/*.png', { eager: true, import: 'default' })
-const image = (theme: string) => files[`../../../assets/images/learn-css/${lesson}-${theme}.png`]
+const image = (theme: string) => {
+  const file = files[`../../../assets/images/learn-css/${lesson}-${theme}.png`]
+  if (!file) throw new Error('Missing Learn CSS illustration: ' + lesson + '-' + theme)
+  return file
+}
+const images = { light: image('light'), dark: image('dark') }
 ---
 
-<DocumentIllustration {title} {alt} {caption} images={{ light: image('light'), dark: image('dark') }}>
-  <p>{alt} {caption}</p>
-</DocumentIllustration>
+<div data-diagram={lesson}>
+  <DocumentIllustration {title} {alt} {caption} {images}>
+    <p>{alt} {caption}</p>
+  </DocumentIllustration>
+  <button type="button" tabindex="0" class="btn btn-quiet btn-sm btn-square" data-variant="quiet" data-shape="icon" data-size="sm"
+    aria-label={t.zoom} title={t.zoom} aria-haspopup="dialog" commandfor={id} command="show-modal">
+    <IconZoom class="icon" aria-hidden="true" />
+  </button>
+  <dialog class="dialog" {id} closedby="any" aria-labelledby={id + '-title'}>
+    <form method="dialog" class="dialog-header">
+      <div class="dialog-title" id={id + '-title'}>{title}</div>
+      <div class="ui-tray-description">{t.pan}</div>
+      <button type="submit" tabindex="0" class="btn btn-quiet btn-sm btn-square dialog-close" data-variant="quiet" data-shape="icon" data-size="sm"
+        aria-label={t.close} title={t.close}>
+        <IconClose class="icon" aria-hidden="true" />
+      </button>
+    </form>
+    <div class="dialog-body" role="region" tabindex="0" aria-label={t.zoom}>
+      <div class="document-illustration" role="img" aria-label={alt}>
+        {(['light', 'dark'] as const).map(scheme => <Image
+          src={images[scheme]} data-scheme={scheme} sizes="clamp(720px, 100vw, 1080px)" alt="" aria-hidden="true"
+        />)}
+      </div>
+    </div>
+  </dialog>
+</div>
+
+<style>
+  @layer components.site {
+    /* Keep the wrapper classless so the tray shares the article's wide column. */
+    [data-diagram] { position: relative; }
+    [data-diagram] :global(.ui-tray-head) { padding-inline-end: var(--ui-space-2xl); }
+    button[commandfor] {
+      position: absolute;
+      top: calc(var(--ui-inset) + var(--ui-space-2xs));
+      inset-inline-end: calc(var(--ui-inset) + var(--ui-space-xs) - var(--prose-bleed));
+    }
+    .dialog {
+      --dialog-padding: var(--ui-space-md);
+      --dialog-width: clamp(720px, 145dvh - 10rem, 1080px);
+      max-height: calc(100dvh - 2rem);
+      padding-bottom: 0;
+      gap: var(--ui-space-md);
+    }
+    .dialog-body { margin: 0; padding: 0; overflow: auto; }
+    /* Keep the 720px artwork readable without doubling its width on text-only zoom. */
+    .document-illustration { min-width: 720px; }
+    @container dialog (width >= 720px) {
+      .ui-tray-description { display: none; }
+    }
+    /* In landscape, a wrapped title can leave only a few pixels for
+       the scrollable image. Keep its accessible name and the pan hint. */
+    @container dialog (width < 15rem) or (100dvh < width < 720px) {
+      .dialog-title { display: none; }
+      .ui-tray-description { padding-inline-end: var(--ui-space-xl); }
+    }
+    /* In very short windows the shared dialog scrolls as one surface.
+       A wheel over the image must still reach that outer scrollport. */
+    @media (height < 20rem) {
+      .dialog-body { overscroll-behavior-y: auto; }
+    }
+    @media print {
+      button[commandfor], .dialog { display: none; }
+    }
+  }
+</style>

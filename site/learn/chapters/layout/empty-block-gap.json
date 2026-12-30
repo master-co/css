@@ -1,0 +1,104 @@
+[
+  {
+    "id": "count-tracks",
+    "en": [
+      "Count occupied rows, including zero-height ones",
+      "Enable the grid overlay and inspect the resolved rows. The preview starts with `32px 0px 32px`. The middle article has no content, padding or border, yet auto-placement still gives it a row. With two gutters of `16px`, B starts `64px` below the top of A.",
+      "Toggle `display: none` on that article. The grid now needs only two rows, so B starts `48px` below the same point. Merely setting the article’s height to zero cannot change the row count. Lowering the gap would also tighten every other pair of rows."
+    ],
+    "tw": [
+      "計算列數，連高度為零的也算",
+      "開啟網格輔助線，查看實際列高。預覽一開始是 `32px 0px 32px`。中間的 article 沒有內容、內距或邊框，自動配置仍會為它保留一列。加上兩道 `16px` 的間距，B 就從 A 頂端往下 `64px` 處開始。",
+      "替 article 切換 `display: none`。網格只需要兩列，B 就從相同起點往下 `48px` 處開始。只把 article 的高度設為零無法改變列數。若直接減少間距，其他列之間也會變得更擠。"
+    ],
+    "cn": [
+      "计算行数，高度为零的也算",
+      "开启网格辅助线，查看实际行高。预览一开始是 `32px 0px 32px`。中间的 article 没有内容、内边距或边框，自动放置仍会给它留一行。加上两道 `16px` 的间距，B 从 A 顶端往下 `64px` 处开始。",
+      "给 article 切换 `display: none`。网格只需要两行，B 就从同一起点往下 `48px` 处开始。只把 article 的高度设为零无法改变行数。如果直接减少间距，其他行之间也会变得更挤。"
+    ],
+    "ja": [
+      "高さゼロの行も数える",
+      "グリッドのオーバーレイを有効にして、各行の実際の高さを調べます。プレビューの初期状態は `32px 0px 32px` です。中央の article に内容もパディングも枠線もありませんが、自動配置で 1 行が割り当てられます。`16px` の溝が 2 つあり、B は A の上端から `64px` 下に始まります。",
+      "article に `display: none` を付けると、必要なのは 2 行になり、B の開始位置は同じ起点から `48px` 下になります。article の高さをゼロにするだけでは行数は変わりません。溝を狭くすると、他の行の間隔まで狭くなります。"
+    ],
+    "ko": [
+      "높이가 0인 행까지 세기",
+      "그리드 오버레이를 켜서 실제 행 높이를 확인하세요. 미리 보기의 처음 상태는 `32px 0px 32px`입니다. 가운데 article에는 콘텐츠나 안쪽 여백, 테두리가 없지만 자동 배치로 행 하나가 할당됩니다. `16px` 간격이 두 번 들어가 B는 A 위쪽에서 `64px` 아래에 시작합니다.",
+      "article에 `display: none`을 적용해 보세요. 이제 두 행만 필요하므로 B는 같은 지점에서 `48px` 아래에 시작합니다. article의 높이만 0으로 만들어서는 행 수가 달라지지 않습니다. 간격을 줄이면 다른 행 사이까지 좁아집니다."
+    ],
+    "th": [
+      "นับแถวที่สูงเป็นศูนย์ด้วย",
+      "เปิดเส้นกริดในเครื่องมือนักพัฒนาแล้วดูความสูงจริงของแต่ละแถว ตัวอย่างเริ่มที่ `32px 0px 32px` แม้ article ตรงกลางไม่มีเนื้อหา ระยะขอบใน หรือเส้นขอบ การจัดวางอัตโนมัติก็ยังให้แถวหนึ่งแก่กล่องนี้ เมื่อมีช่องว่าง `16px` สองช่อง B จึงเริ่มต่ำกว่าขอบบนของ A `64px`",
+      "ลองเปิด `display: none` ที่ article นั้น กริดต้องการเพียงสองแถว B จึงเริ่มต่ำกว่าจุดเดิม `48px` การปรับแค่ความสูงของ article เป็นศูนย์ไม่เปลี่ยนจำนวนแถว ส่วนการลดช่องว่างจะทำให้ทุกคู่อื่น ๆ อยู่ชิดกันขึ้นด้วย"
+    ]
+  },
+  {
+    "id": "empty-selector",
+    "en": [
+      "Check the actual child nodes",
+      "Compare the two optional summaries. Only the first is truly empty. The second contains a space. In browsers that count whitespace for `:empty` the second still creates a row. A comment alone does not prevent a match, but even a hidden child element does.",
+      "Use this selector only when the markup is under your control. If a template inserts newlines or reserves a wrapper for data, leave out the optional element when there is nothing to show. If it has to remain in the document, toggle its hidden state from the same data that determines its content."
+    ],
+    "tw": [
+      "檢查實際的子節點",
+      "比較這兩個選填的摘要。只有第一個真的空白，第二個含有一個空格。瀏覽器若在判斷 `:empty` 時把空白字元算進去，第二個就仍會占一列。只有註解不會影響符合結果，但即使是隱藏的子元素也會。",
+      "只有能掌握標記內容時才建議用這個選擇器。若範本自動加入換行，或預先產生包住資料的元素，沒有內容時可以直接省略該元素。若必須留在文件裡，就根據同一份資料決定內容與隱藏狀態。"
+    ],
+    "cn": [
+      "检查实际的子节点",
+      "比较这两个可选的摘要。只有第一个真正为空，第二个含有一个空格。浏览器如果在判断 `:empty` 时把空白字符算进去，第二个仍会占一行。只有注释不会影响匹配结果，但即使是隐藏的子元素也会。",
+      "只有能控制标记内容时才建议用这个选择器。如果模板自动插入换行，或预先生成包裹数据的元素，没有内容时可以直接省略该元素。如果必须留在文档里，就根据同一份数据决定内容和隐藏状态。"
+    ],
+    "ja": [
+      "実際の子ノードを調べる",
+      "省略可能な概要を 2 つ比べます。本当に空なのは最初の要素だけで、次の要素には空白が 1 つあります。`:empty` の判定で空白も数えるブラウザーでは、後者が引き続き 1 行を使います。コメントだけなら一致しますが、子要素は非表示でも一致を妨げます。",
+      "このセレクターはマークアップを管理できる場合に使いましょう。テンプレートが改行を挿入したりデータ用の枠を用意したりする場合は、表示内容がなければ要素自体を省きます。文書内に残す必要がある場合は、内容を決めるデータと同じデータで表示状態を切り替えます。"
+    ],
+    "ko": [
+      "실제 자식 노드 확인하기",
+      "선택 사항인 요약 두 개를 비교하세요. 첫 번째만 완전히 비어 있고 두 번째에는 공백 하나가 있습니다. `:empty` 판정에 공백을 포함하는 브라우저에서는 두 번째 요약이 여전히 한 행을 차지합니다. 주석만 있으면 일치하지만 자식 요소는 숨겨져 있어도 일치를 막습니다.",
+      "마크업을 제어할 수 있을 때만 이 선택자를 쓰세요. 템플릿이 줄바꿈을 넣거나 데이터용 래퍼를 미리 만든다면 표시할 내용이 없을 때는 요소 자체를 생략하세요. 문서에 남겨야 한다면 내용을 결정하는 데이터에 따라 숨김 상태도 전환하세요."
+    ],
+    "th": [
+      "ตรวจโหนดลูกจริง",
+      "เปรียบเทียบกล่องสรุปที่อาจไม่มีข้อมูลสองกล่องนี้ กล่องแรกเท่านั้นที่ว่างจริง กล่องที่สองมีช่องว่างหนึ่งตัว ในเบราว์เซอร์ที่นับอักขระช่องว่างเมื่อตรวจ `:empty` กล่องที่สองจะยังใช้หนึ่งแถว หากมีเพียงคอมเมนต์ในโค้ดก็ยังตรงกับซีเล็กเตอร์ แต่ถ้ามีองค์ประกอบลูกแม้จะซ่อนอยู่ก็ไม่ตรง",
+      "ใช้ซีเล็กเตอร์นี้เมื่อควบคุมมาร์กอัปได้ หากเทมเพลตแทรกบรรทัดใหม่หรือสร้างกล่องรอข้อมูลไว้ล่วงหน้า ให้ละองค์ประกอบนั้นเมื่อไม่มีอะไรจะแสดง หากต้องเก็บไว้ในเอกสาร ให้ใช้ข้อมูลเดียวกับที่กำหนดเนื้อหาเพื่อสลับสถานะซ่อน"
+    ],
+    "css": ".report {\n  display: grid;\n  gap: 1rem;\n}\n.summary:empty {\n  display: none;\n}",
+    "html": "<div class=\"report\">\n  <div>Total</div>\n  <div class=\"summary\"></div>\n  <div class=\"summary\"> </div>\n  <div>Payment</div>\n</div>",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:empty"
+  },
+  {
+    "id": "explicit-slot",
+    "en": [
+      "When the extra gutter survives",
+      "Hide the middle item and check where the empty track remains. With `grid-template-rows: auto auto auto` alone, B moves up to row 2 and leaves the last row empty. Remove the spare row from the template. If B has `grid-row: 3`, the empty row stays between A and B. Restore automatic placement on B to close that gap.",
+      "A summary that arrives after loading presents a different decision. If removing its slot would shift a payment button under someone’s pointer, reserve the intended space during loading. Collapse the row only after you know there is no summary."
+    ],
+    "tw": [
+      "多出來的間距還在怎麼辦？",
+      "隱藏中間的項目後，看看空軌道留在哪裡。若只設定 `grid-template-rows: auto auto auto`，B 會往上移到第二列，空的是最後一列。此時可以從範本移除多出來的列。若 B 設有 `grid-row: 3`，空列就會留在 A 與 B 之間。讓 B 恢復自動配置，就能消除這段多出來的間距。",
+      "載入後才出現的摘要需要另外考量。若拿掉空位會讓付款按鈕突然移到使用者的指標下方，載入期間就先預留所需空間。確定沒有摘要後再收起這一列。"
+    ],
+    "cn": [
+      "多出来的间距还在怎么办？",
+      "隐藏中间的项后，看看空轨道留在哪里。如果只设置了 `grid-template-rows: auto auto auto`，B 会上移到第二行，空的是最后一行。此时可以从模板中移除多余的行。如果 B 设有 `grid-row: 3`，空行就会留在 A 和 B 之间。让 B 恢复自动放置，就能消除这段多余的间距。",
+      "加载后才出现的摘要需要另外考虑。如果去掉空位会让支付按钮突然移到用户的指针下方，加载期间就先预留所需空间。确定没有摘要后再收起这一行。"
+    ],
+    "ja": [
+      "余分な溝が残るとき",
+      "中央のアイテムを隠して、空のトラックがどこに残るか調べます。`grid-template-rows: auto auto auto` だけなら B は 2 行目に上がり、最後の行が空きます。テンプレートから余分な行を削除しましょう。B に `grid-row: 3` が付いていると、A と B の間に空の行が残ります。B を自動配置に戻すと、余分な隙間が埋まります。",
+      "読み込み後に表示される概要では別の判断も必要です。枠を消すと支払いボタンが突然ポインターの下に来る場合、読み込み中は必要な空間を確保します。概要がないと分かった時点で行を畳みます。"
+    ],
+    "ko": [
+      "여분의 간격이 남아 있을 때",
+      "가운데 항목을 숨기고 빈 트랙이 어디에 남는지 확인하세요. `grid-template-rows: auto auto auto`만 지정했다면 B는 두 번째 행으로 올라가고 마지막 행이 비게 됩니다. 템플릿에서 여분의 행을 제거하세요. B에 `grid-row: 3`이 지정되어 있다면 빈 행이 A와 B 사이에 남습니다. B를 다시 자동으로 배치하면 여분의 간격이 사라집니다.",
+      "로딩 후에 나타나는 요약은 별도로 생각해야 합니다. 자리를 없앴을 때 결제 버튼이 갑자기 사용자의 포인터 아래로 옮겨 온다면 로딩 중에는 필요한 공간을 확보합니다. 요약이 없다고 확인된 뒤에만 행을 접으세요."
+    ],
+    "th": [
+      "หากช่องว่างส่วนเกินยังอยู่",
+      "ซ่อนรายการตรงกลางแล้วตรวจว่าแทร็กว่างอยู่ที่ไหน หากกำหนดเพียง `grid-template-rows: auto auto auto` รายการ B จะเลื่อนขึ้นแถวที่สองและเหลือแถวสุดท้ายว่าง ให้ลบแถวที่เกินออกจากเทมเพลต แต่ถ้า B มี `grid-row: 3` แถวว่างจะอยู่ระหว่าง A กับ B ให้กลับไปวาง B โดยอัตโนมัติเพื่อเอาช่องว่างส่วนเกินออก",
+      "หากข้อมูลสรุปจะมาหลังโหลด ต้องพิจารณาอีกเรื่องหนึ่ง หากยุบช่องแล้วปุ่มชำระเงินจะเลื่อนไปอยู่ใต้ตัวชี้ของผู้ใช้ทันที ให้กันพื้นที่ตามต้องการไว้ระหว่างโหลด ค่อยยุบแถวเมื่อแน่ใจว่าไม่มีข้อมูลสรุป"
+    ]
+  }
+]

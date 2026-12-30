@@ -11,7 +11,7 @@
       "paused"
     ],
     "html": "<section><b class=\"sample\">A</b></section>",
-    "css": "@keyframes travel { to { translate:148px; } } b { display:block; width:32px; background:#cfe9fa; color:#173557; text-align:center; animation-name:travel; animation-duration:6s; animation-delay:-2s; animation-timing-function:linear; animation-fill-mode:both; } @media (prefers-reduced-motion:reduce) { b { animation-name:none; } }",
+    "css": "@keyframes travel { to { translate:148px; } } b { display:block; width:32px; background:#cfe9fa; color:#173557; text-align:center; animation-name:travel; animation-duration:6s; animation-delay:-2s; animation-timing-function:linear; animation-fill-mode:both; }",
     "related": [
       "animation-name",
       "animation-play-state",
@@ -19,41 +19,41 @@
     ],
     "source": "https://drafts.csswg.org/css-animations-1/#animation-play-state",
     "title": {
-      "en": "An animation restarts instead of resuming",
+      "en": "Why a paused CSS animation starts over",
       "tw": "動畫重新開始，無法接續播放",
       "cn": "动画重新开始，无法接着播放",
       "ja": "アニメーションが途中から再開しない",
       "ko": "애니메이션이 이어지지 않고 처음부터 시작할 때",
-      "th": "แอนิเมชันเริ่มใหม่แทนที่จะเล่นต่อ"
+      "th": "ทำไมแอนิเมชันที่หยุดไว้จึงเริ่มใหม่"
     },
     "en": [
-      "Removing the animation name cancels its timeline. To preserve progress, keep the animation attached and switch its play state on the same element.",
-      "Compare the running example with the paused sample two seconds into the path. The preview reloads for each choice. In DevTools change paused to running directly to watch it resume.",
+      "To resume a CSS animation, keep its name and its element in place. Toggle `animation-play-state`. Removing the name cancels the animation and loses the saved position.",
+      "The two CSS states are `running` and `paused`. Start from the paused sample. Play for a second, pause and note the percentage. Play resumes there. Try Replay before the end to return to the initial 33%.",
       "Remounting a component also replaces the animated element. Check its identity before debugging keyframe percentages."
     ],
     "tw": [
-      "移除動畫名稱會取消時間軸。要保留進度，請讓動畫繼續掛在同一個元素上，只切換播放狀態。",
-      "比較播放中的範例與停在兩秒處的畫面。每次選擇都會重載預覽。要看接續播放，請在開發者工具直接把 paused 改成 running。",
+      "要讓 CSS 動畫接著播放，請保留動畫名稱和同一個元素，只切換 `animation-play-state`。移除名稱會取消動畫，原本停下的位置也會消失。",
+      "兩種 CSS 狀態是 `running` 和 `paused`。範例從暫停開始。播放一秒後暫停，記下百分比。再按播放會從這裡繼續。結束前按重新播放，看看進度回到最初的 33%。",
       "重新掛載元件也會換掉動畫元素。檢查關鍵影格的百分比前，先確認元素還是同一個。"
     ],
     "cn": [
-      "移除动画名称会取消时间轴。要保留进度，让动画保留在同一元素上，只切换播放状态。",
-      "对比播放中的示例和停在两秒处的画面。每次选择都会重新加载预览。要看续播，请在开发者工具里直接把 paused 改为 running。",
+      "要让 CSS 动画继续播放，请保留动画名称和原来的元素，只切换 `animation-play-state`。移除名称会取消动画，原本暂停的位置也会丢失。",
+      "两种 CSS 状态是 `running` 和 `paused`。示例从暂停开始。播放一秒后暂停，记下百分比。再按播放会从这里继续。结束前按重新播放，看看进度回到最初的 33%。",
       "重新挂载组件也会替换动画元素。检查关键帧百分比前，先确认是否还是同一个元素。"
     ],
     "ja": [
-      "アニメーション名を外すと再生が取り消されます。同じ要素にアニメーションを残し、再生状態だけを変えると進捗を保てます。",
-      "再生中と 2 秒で停止した例を比べます。切り替えるとプレビューを読み直すため、開発者ツールで paused を直接 running に変えて再開を確認します。",
+      "CSS アニメーションを途中から再開するには、名前と要素を保ったまま `animation-play-state` を切り替えます。名前を外すとアニメーションが取り消され、停止位置も失われます。",
+      "CSS の状態は `running` と `paused` の二つです。例は一時停止から始まります。1 秒ほど再生して止め、進捗率を覚えてください。再生するとそこから続きます。終了前に最初から再生すると当初の 33% に戻ります。",
       "部品の再マウントでも要素が置き換わります。キーフレームの割合を調べる前に同じ要素か確認してください。"
     ],
     "ko": [
-      "애니메이션 이름을 지우면 재생이 취소됩니다. 진행 상태를 유지하려면 같은 요소에 애니메이션을 두고 재생 상태만 바꾸세요.",
-      "재생 중인 예제와 2초에서 정지한 예제를 비교하세요. 선택할 때마다 미리보기가 다시 로드되므로 개발자 도구에서 paused를 직접 running으로 바꿔 재개를 확인하세요.",
+      "CSS 애니메이션을 이어서 재생하려면 이름과 요소를 유지한 채 `animation-play-state`를 전환하세요. 이름을 지우면 애니메이션이 취소되면서 멈춘 위치가 사라집니다.",
+      "CSS 상태는 `running`과 `paused` 두 가지입니다. 예제는 일시 정지된 상태로 시작합니다. 1초쯤 재생하고 멈춰서 비율을 확인하세요. 재생을 누르면 거기서 이어집니다. 끝나기 전에 처음부터 재생하면 원래의 33%로 돌아갑니다.",
       "컴포넌트를 다시 마운트해도 요소가 교체됩니다. 키프레임 비율을 확인하기 전에 같은 요소인지 확인하세요."
     ],
     "th": [
-      "การลบชื่อแอนิเมชันจะยกเลิกการเล่น ถ้าจะเก็บความคืบหน้าไว้ให้คงแอนิเมชันบนองค์ประกอบเดิมและเปลี่ยนเฉพาะสถานะการเล่น",
-      "เทียบตัวอย่างที่กำลังเล่นกับภาพที่หยุดตรงสองวินาที แต่ละตัวเลือกโหลดตัวอย่างใหม่ หากต้องการดูการเล่นต่อให้เปลี่ยน paused เป็น running โดยตรงในเครื่องมือนักพัฒนา",
+      "หากต้องการเล่นแอนิเมชัน CSS ต่อจากจุดเดิม ให้เก็บชื่อและองค์ประกอบเดิมไว้แล้วสลับ `animation-play-state` เมื่อลบชื่อ แอนิเมชันจะถูกยกเลิกและเสียตำแหน่งที่หยุดไว้",
+      "สถานะ CSS สองแบบคือ `running` และ `paused` ตัวอย่างเริ่มในสถานะหยุดชั่วคราว เล่นประมาณหนึ่งวินาทีแล้วหยุดและจดเปอร์เซ็นต์ กดเล่นเพื่อเล่นต่อจากจุดเดิม ลองกดปุ่มเล่นซ้ำก่อนจบเพื่อกลับไปที่ 33%",
       "การเมานต์คอมโพเนนต์ใหม่ก็เปลี่ยนองค์ประกอบเช่นกัน ตรวจว่าเป็นตัวเดิมก่อนตรวจเปอร์เซ็นต์ของคีย์เฟรม"
     ]
   },
@@ -69,7 +69,7 @@
       "30deg"
     ],
     "html": "<div class=\"sample\">A</div>",
-    "css": "div { width:48px; line-height:48px; margin-top:24px; text-align:center; transform:translateX(60px); background:#c4dff9; color:#183558; }",
+    "css": "div { width:48px; line-height:48px; text-align:center; transform:translateX(60px); background:#c4dff9; color:#183558; }",
     "related": [
       "transform",
       "transform-order",
@@ -86,32 +86,32 @@
     },
     "en": [
       "Two transform declarations on one element compete as complete lists. Use the independent rotate property when a separate rule already owns transform.",
-      "Start with a 60px horizontal translation. Add the 30-degree rotation. Both now apply, so the translation also follows the rotated axis.",
+      "Use the cross as the original center of A. With `none` its center moves `60px` to the right. Select `30deg`. The center now moves about `52px` right and `30px` down. The distance is still `60px`.",
       "To keep the center fixed while turning, put the translation on an outer wrapper and rotate the inner label. The two elements then have separate origins."
     ],
     "tw": [
       "同一元素的兩個 transform 宣告會整組競爭。若已有另一條規則設定 transform，可以使用獨立的 rotate。",
-      "先沿水平方向平移 60px，再加上 30 度旋轉。兩者同時生效，平移也會跟著旋轉後的軸走。",
+      "十字標記是 A 原來的中心。選 `none` 時，中心向右移動 `60px`。切到 `30deg`，中心改為向右約 `52px`、向下 `30px`。移動的距離仍是 `60px`。",
       "要讓轉動時的中心保持不變，可把平移放在外層，旋轉內層標籤。兩個元素各有自己的原點。"
     ],
     "cn": [
       "同一元素上的两个 transform 声明会整组竞争。若已有另一条规则设置 transform，可以使用独立的 rotate。",
-      "先水平平移 60px，再加 30 度旋转。两者同时生效，平移也会沿旋转后的轴进行。",
+      "十字标记是 A 原来的中心。选 `none` 时，中心向右移动 `60px`。切换到 `30deg`，中心改为向右约 `52px`、向下 `30px`。移动距离仍为 `60px`。",
       "要在旋转时保持中心不动，可把平移放在外层，旋转内层标签。两个元素各有自己的原点。"
     ],
     "ja": [
       "同じ要素の二つの transform 宣言はリスト全体で競合します。別の規則が transform を使っていれば独立した rotate を使えます。",
-      "横に 60px 動かした状態に 30 度の回転を加えます。両方が効き、回転した軸に沿って移動します。",
+      "十字は A の元の中心です。`none` では中心が右へ `60px` 移動します。`30deg` に切り替えると、右へ約 `52px`、下へ `30px` 移動します。移動距離は `60px` のままです。",
       "回転中に中心を固定するには外側を移動して内側のラベルを回します。要素ごとに原点を持てます。"
     ],
     "ko": [
       "같은 요소의 transform 선언 두 개는 목록 전체가 경쟁합니다. 다른 규칙이 transform을 쓰고 있다면 독립 속성 rotate를 쓰세요.",
-      "가로로 60px 옮긴 상태에서 30도 회전을 추가하세요. 둘 다 적용되어 회전한 축을 따라 이동합니다.",
+      "십자 표시는 A의 원래 중심입니다. `none`에서는 중심이 오른쪽으로 `60px` 움직입니다. `30deg`를 선택하면 오른쪽으로 약 `52px`, 아래로 `30px` 이동합니다. 이동 거리는 여전히 `60px`입니다.",
       "회전 중에 중심을 고정하려면 바깥 요소를 이동하고 안쪽 레이블을 회전하세요. 두 요소는 각자의 원점을 갖습니다."
     ],
     "th": [
       "การประกาศ transform สองชุดบนองค์ประกอบเดียวกันแข่งขันกันทั้งรายการ ใช้ rotate แยกเมื่อกฎอื่นใช้ transform อยู่แล้ว",
-      "เริ่มจากเลื่อนแนวนอน 60px แล้วเพิ่มการหมุน 30 องศา ทั้งสองมีผลพร้อมกันจึงเลื่อนตามแกนที่หมุนไปด้วย",
+      "เครื่องหมายบวกแสดงจุดกึ่งกลางเดิมของ A เมื่อเลือก `none` จุดกึ่งกลางจะเลื่อนไปทางขวา `60px` เปลี่ยนเป็น `30deg` แล้วจุดกึ่งกลางจะเลื่อนไปทางขวาประมาณ `52px` และลง `30px` ระยะทางยังคงเป็น `60px`",
       "ถ้าต้องการให้จุดกลางอยู่นิ่งขณะหมุน ให้เลื่อนกล่องนอกแล้วหมุนป้ายด้านใน ทั้งสององค์ประกอบจะมีจุดกำเนิดแยกกัน"
     ]
   },
@@ -126,7 +126,7 @@
       ".8s",
       "0s"
     ],
-    "html": "<label><input type=\"checkbox\"> B</label><div class=\"sample\">A</div>",
+    "html": "<label><input type=\"checkbox\" tabindex=\"0\"> B</label><div class=\"sample\">A</div>",
     "css": "div { width:32px; background:#bcdff8; color:#193455; text-align:center; transition-property:translate; } label:has(:checked) + div { translate:112px; } @media (prefers-reduced-motion:reduce) { div { transition-property:none; } }",
     "related": [
       "transition-property",
@@ -143,33 +143,33 @@
       "th": "ตั้งค่าลดการเคลื่อนไหวแล้วแต่ยังขยับ"
     },
     "en": [
-      "Match the system preference with prefers-reduced-motion and disable the transition on the moving element. Keep its final state reachable.",
-      "Check B and watch A move. With zero duration the state changes immediately. Emulate reduce and test the longer duration again. Both should now jump.",
+      "A reduced-motion preference tells your CSS when to remove nonessential movement. Match `prefers-reduced-motion` and disable the transition on the element that moves. Keep the final state available.",
+      "Check B to move A. The line below the track shows the current preference and the computed `transition-property`. With `no-preference` try both durations. With `reduce` both should move instantly, even when the selected duration is `.8s`.",
       "The preference does not cancel scripts or every animation automatically. Check JavaScript playback and CSS keyframes separately."
     ],
     "tw": [
-      "用 prefers-reduced-motion 偵測系統偏好，在移動的元素上停用過場。仍要讓讀者能到達最終狀態。",
-      "勾選 B 觀察 A。時長為零時會立刻切換。模擬 reduce 再試較長的時長，兩種設定現在都應瞬間完成。",
+      "系統的減少動態效果偏好能告訴 CSS 何時該移除不必要的動作。用 `prefers-reduced-motion` 偵測，在移動的元素上停用過場，同時保留最終狀態。",
+      "勾選 B 讓 A 移動。軌道下方會顯示目前的偏好和 `transition-property` 的計算值。看到 `no-preference` 時，試試兩種時長。看到 `reduce` 時，即使選 `.8s`，兩種設定都應立即到位。",
       "系統偏好不會自動取消腳本或所有動畫。請分別檢查 JavaScript 播放控制與 CSS 關鍵影格。"
     ],
     "cn": [
-      "用 prefers-reduced-motion 检测系统偏好，在移动的元素上停用过渡。保留到达最终状态的操作。",
-      "勾选 B 观察 A。时长为零时会立即切换。模拟 reduce 后再试较长时长，现在两种设置都应该瞬间完成。",
+      "系统的减少动态效果偏好能告诉 CSS 何时该移除不必要的动作。用 `prefers-reduced-motion` 检测，在移动的元素上停用过渡，同时保留最终状态。",
+      "选中 B 让 A 移动。轨道下方会显示当前的偏好和 `transition-property` 的计算值。显示 `no-preference` 时，试试两种时长。显示 `reduce` 时，即使选 `.8s`，两种设置都应立即到位。",
       "系统偏好不会自动取消脚本或所有动画。分别检查 JavaScript 播放控制与 CSS 关键帧。"
     ],
     "ja": [
-      "prefers-reduced-motion でシステム設定を調べ、動く要素のトランジションを無効にします。操作後の状態には移れるようにします。",
-      "B をチェックして A を見ます。時間がゼロなら即座に移ります。reduce を再現し、長い時間でも瞬時に変わるか確認します。",
+      "動きを減らす設定は、不要な動きを省くタイミングを CSS に伝えます。`prefers-reduced-motion` で検出して動く要素のトランジションを無効にし、最終状態には切り替えられるようにします。",
+      "B をチェックすると A が動きます。レールの下に現在の設定と `transition-property` の計算値が表示されます。`no-preference` では両方の時間を試します。`reduce` では `.8s` を選んでも、どちらも即座に切り替わります。",
       "設定だけではスクリプトやすべての動きが自動停止しません。JavaScript の再生と CSS のキーフレームを別々に確認します。"
     ],
     "ko": [
-      "prefers-reduced-motion으로 시스템 설정을 확인하고 움직이는 요소의 전환을 끄세요. 최종 상태에는 도달할 수 있어야 합니다.",
-      "B를 체크하고 A를 보세요. 지속 시간이 0이면 즉시 바뀝니다. reduce를 모의하고 긴 시간도 다시 시험하세요. 둘 다 즉시 바뀌어야 합니다.",
+      "동작 줄이기 설정은 불필요한 움직임을 언제 없앨지 CSS에 알려 줍니다. `prefers-reduced-motion`으로 감지해 움직이는 요소의 전환을 끄고 최종 상태에는 도달할 수 있게 하세요.",
+      "B를 체크하면 A가 움직입니다. 트랙 아래에 현재 설정과 `transition-property`의 계산값이 표시됩니다. `no-preference`에서는 두 가지 시간을 모두 시험하세요. `reduce`에서는 `.8s`를 선택해도 두 설정 모두 즉시 전환됩니다.",
       "설정만으로 스크립트와 모든 애니메이션이 자동 취소되지는 않습니다. JavaScript 재생과 CSS 키프레임을 따로 확인하세요."
     ],
     "th": [
-      "ตรวจการตั้งค่าระบบด้วย prefers-reduced-motion แล้วปิดทรานซิชันบนองค์ประกอบที่เคลื่อนที่ โดยยังให้ไปถึงสถานะสุดท้ายได้",
-      "เลือก B แล้วดู A หากระยะเวลาเป็นศูนย์จะเปลี่ยนทันที ลองจำลอง reduce แล้วเลือกช่วงเวลานานอีกครั้ง ทั้งสองแบบควรเปลี่ยนทันที",
+      "การตั้งค่าลดการเคลื่อนไหวบอก CSS ว่าเมื่อใดควรตัดการเคลื่อนไหวที่ไม่จำเป็น ใช้ `prefers-reduced-motion` เพื่อตรวจค่า แล้วปิดการเปลี่ยนผ่านที่องค์ประกอบที่เคลื่อนที่ โดยยังให้เข้าถึงสถานะปลายทางได้",
+      "เลือก B เพื่อย้าย A บรรทัดใต้รางแสดงค่าที่ผู้ใช้ตั้งไว้และค่าที่คำนวณได้ของ `transition-property` เมื่อเห็น `no-preference` ให้ลองทั้งสองระยะเวลา เมื่อเห็น `reduce` ทั้งสองแบบควรย้ายไปถึงทันทีแม้เลือก `.8s`",
       "การตั้งค่านี้ไม่หยุดสคริปต์หรือแอนิเมชันทั้งหมดโดยอัตโนมัติ ตรวจการเล่นผ่าน JavaScript และคีย์เฟรม CSS แยกกัน"
     ]
   }

@@ -1,0 +1,116 @@
+[
+  {
+    "id": "offset-units",
+    "keys": [
+      "auto",
+      "0.3em",
+      "4px"
+    ],
+    "en": [
+      "Measure from the underline’s reference",
+      "The browser chooses a suitable distance for the typeface and underline position. Setting zero can move the line closer to the letters than this default.",
+      "At the sample’s 28px size the requested distance is 8.4px. It is measured from the reference position. Switching from `auto` therefore need not move the visible line by a full 8.4px.",
+      "Keep a fixed CSS length when a title and a caption need the same offset. At 28px this puts the rule closer to the text than the proportional option here."
+    ],
+    "tw": [
+      "從底線的參考位置測量",
+      "瀏覽器會依字型與底線位置選擇合適的距離。設為零時，底線可能比預設值更靠近字母。",
+      "範例字級為 28px，算出的偏移量是 8.4px。這個距離從參考位置起算。因此，從 `auto` 切換過來時，畫面上的線條未必移動整整 8.4px。",
+      "標題與圖說需要相同偏移量時，可維持固定的 CSS 長度。在 28px 的字級下，線條比這裡的等比例選項更靠近文字。"
+    ],
+    "cn": [
+      "从下划线的参考位置测量",
+      "浏览器会根据字体和下划线位置选择合适的距离。设为零时，下划线可能比默认值更靠近字母。",
+      "示例字号为 28px，算出的偏移量是 8.4px。这个距离从参考位置起算。因此，从 `auto` 切换过来时，画面上的线条未必移动整整 8.4px。",
+      "标题和图片说明需要相同偏移量时，可以使用固定的 CSS 长度。在 28px 的字号下，线条比这里的等比例选项更靠近文字。"
+    ],
+    "ja": [
+      "下線の基準位置から測る",
+      "書体や下線の位置に合わせてブラウザーが適切な距離を選びます。ゼロにすると既定より文字に近づくことがあります。",
+      "例の文字サイズは 28px なので指定した距離は 8.4px です。基準位置から測るため、`auto` から切り替えたときに見た目の線が丸々 8.4px 動くとは限りません。",
+      "見出しとキャプションで同じオフセットにするには CSS の固定長を使います。文字が 28px の場合は、この例の比率指定よりも文字に近づきます。"
+    ],
+    "ko": [
+      "밑줄 기준 위치에서 재기",
+      "글꼴과 밑줄 위치에 따라 브라우저가 적당한 거리를 정합니다. 0을 지정하면 기본값보다 글자에 가까워질 수 있습니다.",
+      "예제의 글자 크기가 28px이므로 지정한 거리는 8.4px입니다. 기준 위치에서 재므로 `auto`에서 전환해도 보이는 선이 꼭 8.4px만큼 움직이지는 않습니다.",
+      "제목과 설명에 같은 오프셋이 필요하면 고정된 CSS 길이를 씁니다. 28px 글자에서는 이 예제의 비례값보다 글자에 가까워집니다."
+    ],
+    "th": [
+      "วัดจากตำแหน่งอ้างอิงของเส้นใต้",
+      "เบราว์เซอร์เลือกระยะที่เหมาะกับแบบอักษรและตำแหน่งเส้นใต้ การตั้งเป็นศูนย์อาจทำให้เส้นใกล้ตัวอักษรกว่าค่าเริ่มต้น",
+      "ที่ขนาดตัวอักษร 28px ในตัวอย่าง ระยะที่คำนวณได้คือ 8.4px วัดจากตำแหน่งอ้างอิง ดังนั้นเมื่อเปลี่ยนจาก `auto` เส้นที่เห็นอาจไม่ได้ขยับเต็ม 8.4px",
+      "ใช้ความยาว CSS คงที่เมื่อหัวข้อกับคำบรรยายต้องการระยะเยื้องเท่ากัน สำหรับตัวอักษร 28px เส้นจะอยู่ใกล้ข้อความกว่าตัวเลือกแบบสัดส่วนในตัวอย่าง"
+    ],
+    "source": "https://www.w3.org/TR/css-text-decor-4/#line-offset-zero"
+  },
+  {
+    "id": "inherited-offset",
+    "en": [
+      "Compare an inherited length and percentage",
+      "Each label starts its own underline. Their parent has a font size of 32px and sets `text-underline-offset: 0.2em`. The parent computes the distance as 6.4px. Both labels inherit that fixed distance, including the one with a font size of only 16px.",
+      "Change the parent to `20%`. The percentage remains relative as it passes to the children. The larger label still uses a 6.4px offset and the smaller one now uses 3.2px. Turn off both child underlines and set `text-decoration: underline` on the parent. Its 6.4px offset now applies across both words."
+    ],
+    "tw": [
+      "比較繼承的長度與百分比",
+      "兩個標籤各自產生底線。父元素字級為 32px，指定 `text-underline-offset: 0.2em`。在父元素上算出 6.4px，兩個標籤都繼承這個固定距離，即使其中一個字級只有 16px。",
+      "把父元素改為 `20%`。百分比傳給子元素時仍是相對值。較大標籤的偏移量仍為 6.4px，較小標籤的偏移量則變成 3.2px。移除兩個子元素的底線，改在父元素設定 `text-decoration: underline`，兩個單字下方的底線就都會偏移 6.4px。"
+    ],
+    "cn": [
+      "比较继承的长度与百分比",
+      "两个标签各自生成下划线。父元素字号为 32px，指定 `text-underline-offset: 0.2em`。在父元素上算出 6.4px，两个标签都继承这个固定距离，即使其中一个字号只有 16px。",
+      "把父元素改为 `20%`。百分比传给子元素时仍是相对值。较大标签的偏移量仍为 6.4px，较小标签的偏移量则变为 3.2px。移除两个子元素的下划线，改在父元素上设置 `text-decoration: underline`，两个单词下方的线就都会偏移 6.4px。"
+    ],
+    "ja": [
+      "継承した長さとパーセントを比べる",
+      "各ラベルが自分で下線を引きます。親の文字サイズは 32px で `text-underline-offset: 0.2em` を指定します。親で 6.4px に計算され、一方の文字サイズが 16px でも両方のラベルがこの固定長を継承します。",
+      "親を `20%` に変えます。パーセントは相対値のまま子に渡ります。大きいラベルは 6.4px のままで、小さいラベルは 3.2px になります。両方の子の下線を消して親に `text-decoration: underline` を指定すると、どちらの単語でもオフセットは 6.4px になります。"
+    ],
+    "ko": [
+      "상속된 길이와 백분율 비교하기",
+      "두 레이블이 각자 밑줄을 만듭니다. 부모의 글자 크기는 32px이고 `text-underline-offset: 0.2em`을 지정합니다. 부모에서 6.4px로 계산되어 한쪽 글자 크기가 16px이어도 두 레이블 모두 이 고정 거리를 상속합니다.",
+      "부모 값을 `20%`로 바꿉니다. 백분율은 자식에게 상대값으로 전달됩니다. 큰 레이블의 오프셋은 여전히 6.4px이고 작은 레이블에서는 3.2px로 바뀝니다. 두 자식의 밑줄을 없애고 부모에 `text-decoration: underline`을 지정하면 두 단어 모두 오프셋이 6.4px이 됩니다."
+    ],
+    "th": [
+      "เทียบความยาวกับเปอร์เซ็นต์ที่สืบทอด",
+      "ป้ายทั้งสองเริ่มเส้นใต้ของตัวเอง แม่ใช้ตัวอักษร 32px และกำหนด `text-underline-offset: 0.2em` จึงคำนวณได้ 6.4px ที่แม่ ป้ายทั้งสองสืบทอดระยะคงที่นี้แม้ป้ายหนึ่งใช้ตัวอักษรเพียง 16px",
+      "เปลี่ยนค่าที่แม่เป็น `20%` เปอร์เซ็นต์ยังเป็นค่าสัมพัทธ์เมื่อส่งต่อไปที่ลูก ป้ายใหญ่ยังมีระยะเยื้อง 6.4px แต่ป้ายเล็กเปลี่ยนเป็น 3.2px ลองเอาเส้นใต้ของลูกทั้งสองออกแล้วกำหนด `text-decoration: underline` ที่แม่ เส้นใต้ของทั้งสองคำจะมีระยะเยื้อง 6.4px เท่ากัน"
+    ],
+    "css": ".labels {\n  font-size: 32px;\n  line-height: 1.6;\n  text-underline-offset: 0.2em;\n}\n\n.labels > * {\n  text-decoration: underline;\n}\n\n.labels small {\n  font-size: 16px;\n}",
+    "html": "<div class=\"labels\">\n  <span>Large</span> <small>small</small>\n</div>",
+    "source": "https://www.w3.org/TR/css-text-decor-4/#underline-offset"
+  },
+  {
+    "id": "sign-and-side",
+    "en": [
+      "Check the sign and the side",
+      "A positive offset moves outward, a negative one inward. With a conventional horizontal underline, `-2px` can pull the stroke into the letters. With a vertical underline on the right, a positive offset moves it to the right.",
+      "Select the element that actually starts the underline. If changing the value on a child does nothing, the parent may be drawing the line. Check `text-underline-position` there too. Switching to `under` changes the point from which the browser measures your offset."
+    ],
+    "tw": [
+      "確認正負號和方向",
+      "正偏移量往外移，負偏移量往內移。一般橫排底線設為 `-2px` 可能會拉進字母裡。直排時，若底線在右側，正偏移量就會讓它向右移。",
+      "選取實際產生底線的元素。若改動子元素的值沒有效果，可能是父元素在畫線。也要檢查該元素的 `text-underline-position`。切換成 `under` 會改變瀏覽器測量偏移量的起點。"
+    ],
+    "cn": [
+      "确认正负号和方向",
+      "正偏移量向外移，负偏移量向内移。普通横排下划线设为 `-2px` 可能会拉进字母里。竖排时，如果下划线在右侧，正偏移量就会让它向右移。",
+      "选中实际生成下划线的元素。如果改动子元素的值没有效果，可能是父元素在画线。也要检查该元素的 `text-underline-position`。切换为 `under` 会改变浏览器测量偏移量的起点。"
+    ],
+    "ja": [
+      "符号と線の側を確認する",
+      "正の値では外側、負の値では内側に動きます。通常の横書きで `-2px` にすると文字に線が重なる場合があります。縦書きで右側に線があるなら正の値で右に動きます。",
+      "実際に下線を引いた要素を選びます。子の値を変えても反応がないなら親が引いている可能性があります。その要素の `text-underline-position` も確認します。`under` に切り替えるとオフセットを測る起点が変わります。"
+    ],
+    "ko": [
+      "부호와 방향 확인하기",
+      "양수 오프셋은 바깥으로, 음수는 안쪽으로 옮깁니다. 보통 가로쓰기 밑줄에 `-2px`을 지정하면 선이 글자 안으로 들어갈 수 있습니다. 세로쓰기에서 밑줄이 오른쪽에 있다면 양수일 때 오른쪽으로 이동합니다.",
+      "실제로 밑줄을 만든 요소를 선택합니다. 자식의 값을 바꿔도 반응이 없다면 부모가 그은 선일 수 있습니다. 그 요소의 `text-underline-position`도 확인합니다. `under`로 바꾸면 브라우저가 오프셋을 재는 시작점이 달라집니다."
+    ],
+    "th": [
+      "ตรวจเครื่องหมายบวกหรือลบและด้านที่วางเส้น",
+      "ค่าบวกเลื่อนออก ค่าลบเลื่อนเข้า เส้นใต้แนวนอนทั่วไปที่ใช้ `-2px` อาจเลื่อนขึ้นมาทับตัวอักษร หากเขียนแนวตั้งและเส้นอยู่ขวา ค่าบวกจะเลื่อนไปทางขวา",
+      "เลือกองค์ประกอบที่เริ่มวาดเส้นใต้จริง หากเปลี่ยนค่าที่ลูกแล้วไม่เกิดผล แม่อาจเป็นตัววาดเส้น ตรวจ `text-underline-position` ที่องค์ประกอบนั้นด้วย การเปลี่ยนเป็น `under` จะเปลี่ยนจุดเริ่มวัดระยะเยื้อง"
+    ]
+  }
+]

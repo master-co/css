@@ -1,0 +1,136 @@
+[
+  {
+    "id": "small-and-large",
+    "en": [
+      "Look at the small word first",
+      "Compare the word “edition” at 12 pixels before and after the change. A design for small sizes might open up the space inside the e, thicken fine strokes or give neighboring letters more room. Repeat the comparison on the 40-pixel word. The designer can make different choices for display text.",
+      "The class `(font-optical-sizing:auto)` leaves the two CSS font sizes in place. Which details change depends on the font. The sample uses fonts available to your browser, so seeing no difference is a useful reason to check the active face."
+    ],
+    "tw": [
+      "先看小字",
+      "先比較切換前後 12 像素的 edition。為小字設計的版本可能加大 e 裡面的空間、加粗細筆畫，或讓相鄰字母多留些空間。再用 40 像素的字做相同比較。設計師可以為展示用的大字做不同的選擇。",
+      "類別 `(font-optical-sizing:auto)` 會保留兩個 CSS 字級。哪些細節有變化，取決於字型。範例使用瀏覽器可取得的字型，若看不出差異，請檢查實際使用的字型。"
+    ],
+    "cn": [
+      "先看小字",
+      "先比较切换前后 12 像素的 edition。为小字设计的版本可能扩大 e 内部的空间、加粗细笔画，或给相邻字母多留些空间。再用 40 像素的字做相同比较。设计师可以为展示用的大字做不同的选择。",
+      "类 `(font-optical-sizing:auto)` 会保留两个 CSS 字号。哪些细节有变化，取决于字体。示例使用浏览器可以获取的字体，如果看不出差异，请检查实际使用的字体。"
+    ],
+    "ja": [
+      "小さい文字から見る",
+      "まず 12 ピクセルの edition を切り替えの前後で比べます。小さいサイズ用のデザインでは e の内側を広げたり、細い線を太くしたり、隣の文字との空きを増やしたりすることがあります。40 ピクセルでも同じ比較をします。大きな見出し向けには別の調整ができます。",
+      "`(font-optical-sizing:auto)` クラスは二つの CSS の文字サイズを保ちます。どの部分が変わるかはフォント次第です。例ではブラウザーが使えるフォントを使うため、違いが見えなければ実際の書体を確認します。"
+    ],
+    "ko": [
+      "작은 글자부터 보기",
+      "먼저 12픽셀 edition을 전환 전후로 비교합니다. 작은 크기에 맞춘 디자인은 e 안쪽을 넓히거나 가는 획을 두껍게 하거나 이웃 글자 사이에 공간을 더 둘 수 있습니다. 40픽셀에서도 똑같이 비교합니다. 큰 제목에서는 디자이너가 다른 조정을 택할 수 있습니다.",
+      "`(font-optical-sizing:auto)` 클래스는 두 CSS 글자 크기를 그대로 둡니다. 어떤 세부 모양이 바뀌는지는 글꼴에 달려 있습니다. 예제는 브라우저가 사용할 수 있는 글꼴을 쓰므로 차이가 보이지 않으면 실제 서체를 확인하세요."
+    ],
+    "th": [
+      "เริ่มดูคำขนาดเล็ก",
+      "เทียบคำว่า edition ขนาด 12 พิกเซลก่อนและหลังเปลี่ยนค่า แบบสำหรับขนาดเล็กอาจเปิดช่องด้านใน e ให้กว้างขึ้น เพิ่มความหนาของเส้นบาง หรือเว้นพื้นที่ระหว่างอักษรมากขึ้น ทำซ้ำกับคำขนาด 40 พิกเซล ผู้ออกแบบอาจเลือกปรับต่างกันสำหรับข้อความขนาดใหญ่",
+      "คลาส `(font-optical-sizing:auto)` คงขนาดฟอนต์ CSS ทั้งสองไว้ รายละเอียดที่เปลี่ยนขึ้นอยู่กับฟอนต์ ตัวอย่างใช้ฟอนต์ที่เบราว์เซอร์มี หากไม่เห็นความต่างให้ตรวจแบบอักษรที่ใช้งานจริง"
+    ]
+  },
+  {
+    "id": "optical-axis",
+    "keys": [
+      "auto",
+      "none"
+    ],
+    "en": [
+      "Let size guide the design",
+      "Allow the browser to choose an optical size within the supported range. The browser considers font size and may also take screen pixel density into account. Avoid assuming a particular pixel size always selects an identical axis number.",
+      "Disable automatic optical adjustments. This is useful when comparing a font at several sizes or checking a manually chosen variation."
+    ],
+    "tw": [
+      "讓字級引導設計",
+      "允許瀏覽器在支援的範圍內選用光學尺寸。除了字級，瀏覽器還可能考慮螢幕的像素密度。請別假設指定的像素數永遠會對應相同的軸值。",
+      "停用自動光學調整。比較字型在幾種字級下的效果，或檢查手動選定的變化時很有用。"
+    ],
+    "cn": [
+      "让字号引导设计",
+      "允许浏览器在支持的范围内选择光学尺寸。除了字号，浏览器还可能考虑屏幕的像素密度。请别假设指定的像素数总会对应相同的轴值。",
+      "禁用自动光学调整。比较字体在几种字号下的效果，或检查手动选择的变化时很有用。"
+    ],
+    "ja": [
+      "サイズに応じてデザインを選ぶ",
+      "対応範囲内でブラウザーがオプティカルサイズを選べるようにします。文字サイズに加え、画面のピクセル密度も考慮されることがあります。ピクセル数と軸の値が常に同じとは限りません。",
+      "オプティカルサイズの自動調整を無効にします。複数のサイズで書体を比べたり、手動で選んだバリエーションを確認したりするときに使えます。"
+    ],
+    "ko": [
+      "크기에 따라 디자인 선택하기",
+      "브라우저가 지원 범위 안에서 광학 크기를 선택할 수 있게 합니다. 브라우저는 글자 크기 외에 화면의 픽셀 밀도도 고려할 수 있습니다. 픽셀 수와 축의 값이 항상 같다고 가정하지 마세요.",
+      "자동 광학 조정을 끕니다. 여러 크기에서 서체를 비교하거나 수동으로 고른 변형을 확인할 때 유용합니다."
+    ],
+    "th": [
+      "เลือกแบบตามขนาด",
+      "ให้เบราว์เซอร์เลือกขนาดเชิงทัศนศาสตร์ในช่วงที่รองรับ นอกจากขนาดฟอนต์ เบราว์เซอร์อาจคำนึงถึงความหนาแน่นของพิกเซลบนหน้าจอด้วย อย่าสันนิษฐานว่าจำนวนพิกเซลต้องตรงกับตัวเลขบนแกนเสมอ",
+      "ปิดการปรับเชิงทัศนศาสตร์อัตโนมัติ เหมาะเมื่อต้องเทียบฟอนต์หลายขนาดหรือตรวจรูปแบบที่เลือกเอง"
+    ],
+    "source": "https://www.w3.org/TR/css-fonts-4/#font-optical-sizing-def"
+  },
+  {
+    "id": "manual-axis",
+    "en": [
+      "Find an override that freezes the result",
+      "Search the applied styles for an explicit `\"opsz\"` value in `font-variation-settings`. That low-level setting can hold the axis at one position across all sizes. Remove just that entry and compare again. Leave any unrelated axes in place. A weight axis alone does not mean the font also supports optical sizing."
+    ],
+    "tw": [
+      "找出固定光學尺寸的設定",
+      "在已套用的樣式中，檢查 `font-variation-settings` 是否明確指定 `\"opsz\"`。這項底層設定可能讓所有字級都固定使用同一個軸值。只移除這一項，保留其他軸，再比較一次。字型有字重軸，也不一定支援光學尺寸調整。"
+    ],
+    "cn": [
+      "找出固定光学尺寸的设置",
+      "在已应用的样式中，检查 `font-variation-settings` 是否明确指定 `\"opsz\"`。这项底层设置可能让所有字号都固定使用同一个轴值。只移除这一项，保留其他轴，再比较一次。字体有字重轴，也不一定支持光学尺寸调整。"
+    ],
+    "ja": [
+      "オプティカルサイズを固定する指定を探す",
+      "適用されたスタイルの `font-variation-settings` で `\"opsz\"` を明示していないか調べます。この低水準の指定は文字サイズによらず軸を同じ位置に固定できます。ほかの軸は残してこの項目だけを外し、再び比べます。太さの軸があってもオプティカルサイズに対応するとは限りません。"
+    ],
+    "ko": [
+      "결과를 고정하는 설정 찾기",
+      "적용된 스타일의 `font-variation-settings`에서 `\"opsz\"` 값을 명시했는지 확인합니다. 이 저수준 설정은 모든 글자 크기에서 축을 한 위치로 고정할 수 있습니다. 해당 항목만 지우고 다른 축은 남긴 채 다시 비교하세요. 굵기 축이 있어도 광학 크기를 지원한다는 보장은 없습니다."
+    ],
+    "th": [
+      "หาค่าที่ตรึงผลลัพธ์ไว้",
+      "ตรวจสไตล์ที่ใช้ว่ามีการระบุค่า `\"opsz\"` ใน `font-variation-settings` หรือไม่ การตั้งค่าระดับล่างนี้อาจตรึงแกนไว้ตำแหน่งเดียวทุกขนาด ลบเฉพาะรายการนี้แล้วเทียบอีกครั้ง คงแกนอื่นที่ไม่เกี่ยวข้องไว้ การมีแกนน้ำหนักอย่างเดียวไม่ได้หมายความว่าฟอนต์รองรับการปรับขนาดเชิงทัศนศาสตร์ด้วย"
+    ],
+    "source": "https://www.w3.org/TR/css-fonts-4/#font-feature-variation-resolution"
+  },
+  {
+    "id": "cover-credit",
+    "en": [
+      "Give the issue date its own optical size",
+      "Both dates use `14px` type and `auto` optical sizing. Inspect the first one. It inherits `\"opsz\" 48` from the cover, so a font with that axis may draw it with the title’s fine strokes. The second clears the inherited list with `font-variation-settings: normal`. That is safe here because the list contains only one axis.",
+      "Temporarily disable the variation on `.cover`. The two dates should now match. In our macOS test the first line widened from about 75px to 86px. Check the space reserved for the date with your own font."
+    ],
+    "tw": [
+      "讓封面的期別與日期使用小字設計",
+      "兩行日期的字級都是 `14px`，光學尺寸都設為 `auto`。檢查第一行，會發現它從封面繼承了 `\"opsz\" 48`。若字型有這個軸，日期也可能沿用標題的纖細筆畫。第二行用 `font-variation-settings: normal` 清除繼承的清單，因為清單只有一個軸，不會連帶清除其他設定。",
+      "暫時停用 `.cover` 上的變化設定，兩行日期應該就會相同。在我們的 macOS 測試中，第一行從約 75px 變寬到 86px。請用你的字型檢查預留給日期的空間是否足夠。"
+    ],
+    "cn": [
+      "让封面的期号和日期使用小字设计",
+      "两行日期的字号都是 `14px`，光学尺寸都设为 `auto`。检查第一行，会发现它从封面继承了 `\"opsz\" 48`。如果字体有这个轴，日期也可能沿用标题的纤细笔画。第二行用 `font-variation-settings: normal` 清除继承的列表，因为列表里只有一个轴，不会影响其他设置。",
+      "暂时停用 `.cover` 上的变体设置，两行日期应该就会相同。在我们的 macOS 测试中，第一行从约 75px 加宽到 86px。请用你的字体检查为日期预留的空间是否足够。"
+    ],
+    "ja": [
+      "表紙の発行日に小さい文字用のデザインを使う",
+      "発行日はどちらも `14px` で、オプティカルサイズは `auto` です。1 行目を調べると、表紙から `\"opsz\" 48` を継承しています。この軸があれば日付にも表題と同じ細い線が使われることがあります。2 行目では `font-variation-settings: normal` で継承したリストを解除します。ここでは軸が一つだけなので、ほかの軸の設定を失う心配はありません。",
+      "`.cover` のバリエーション指定を一時的に無効にすると、両方の日付が同じ表示になります。macOS で試すと 1 行目の幅は約 75px から 86px に広がりました。実際に使うフォントで日付の欄に収まるか確認してください。"
+    ],
+    "ko": [
+      "표지의 발행일에 작은 글자용 디자인 적용하기",
+      "두 날짜 모두 글자 크기는 `14px`이고 광학 크기는 `auto`입니다. 첫째 줄을 살펴보면 표지에서 `\"opsz\" 48`을 상속합니다. 글꼴에 이 축이 있으면 날짜에도 제목과 같은 가는 획이 쓰일 수 있습니다. 둘째 줄은 `font-variation-settings: normal`로 상속한 목록을 지웁니다. 여기서는 축이 하나뿐이라 다른 축 설정을 잃을 걱정이 없습니다.",
+      "`.cover`에서 변형 설정을 잠시 끄면 두 날짜가 같아집니다. macOS에서 시험했을 때 첫째 줄 너비가 약 75px에서 86px로 늘었습니다. 실제 사용할 글꼴에서 날짜를 넣을 자리가 충분한지 확인하세요."
+    ],
+    "th": [
+      "ใช้แบบอักษรขนาดเล็กกับวันที่บนปก",
+      "วันที่ทั้งสองบรรทัดมีขนาดฟอนต์ `14px` และใช้ขนาดเชิงทัศนศาสตร์แบบ `auto` ลองตรวจบรรทัดแรก จะเห็นว่าสืบทอด `\"opsz\" 48` จากปก หากฟอนต์มีแกนนี้ วันที่อาจใช้เส้นบางแบบเดียวกับชื่อเรื่อง บรรทัดที่สองใช้ `font-variation-settings: normal` ล้างรายการที่สืบทอดมา ตัวอย่างนี้มีแกนเดียวจึงไม่กระทบการตั้งค่าแกนอื่น",
+      "ลองปิดการตั้งค่าแกนบน `.cover` ชั่วคราว วันที่ทั้งสองบรรทัดควรเหมือนกัน เมื่อทดสอบบน macOS บรรทัดแรกกว้างขึ้นจากประมาณ 75px เป็น 86px ตรวจว่าพื้นที่สำหรับวันที่เพียงพอเมื่อใช้ฟอนต์จริงหรือไม่"
+    ],
+    "css": ".cover {\n  font-family: system-ui;\n  font-size: 48px;\n  font-variation-settings: \"opsz\" 48;\n}\n\n.cover small {\n  display: block;\n  width: max-content;\n  font-size: 14px;\n  font-optical-sizing: auto;\n}\n\n.cover .credit {\n  font-variation-settings: normal;\n}",
+    "html": "<div class=\"cover\">\n  North\n  <small>Ed. 124 · May</small>\n  <small class=\"credit\">Ed. 124 · May</small>\n</div>"
+  }
+]

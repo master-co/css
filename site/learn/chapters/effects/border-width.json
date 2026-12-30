@@ -1,0 +1,121 @@
+[
+  {
+    "id": "pick-a-thickness",
+    "keys": [
+      "2px",
+      "medium",
+      ".125em",
+      "0"
+    ],
+    "en": [
+      "Pick a thickness and a unit",
+      "A length sets the thickness directly. In the example the 2px line leaves 132px for text inside the 160px box. With a 6px line it leaves 124px. The 12px padding on each side stays constant.",
+      "The current specification maps `thin`, `medium` and `thick` to 1px, 3px and 5px respectively. The initial choice is `medium`. A visible line style is still required.",
+      "A font-relative length scales with the element’s text. At a 16px font size, this produces 2px before any pixel adjustment. A percentage such as `10%` is invalid for border thickness.",
+      "Keep the line style and color, but reserve no width. This is useful when a component occasionally drops a divider and must reclaim the space."
+    ],
+    "tw": [
+      "選擇粗細與單位",
+      "長度直接指定粗細。範例的盒子寬 160px，框線為 2px 時，留給文字的是 132px。改為 6px 後剩下 124px。兩邊各 12px 的內距維持不變。",
+      "依照目前的規格，`thin`、`medium` 和 `thick` 依序對應 1px、3px 和 5px。初始值是 `medium`。還需要看得見的線條樣式。",
+      "以字型為基準的長度會隨元素文字縮放。字級 16px 時，在對齊像素前會得到 2px。框線粗細不能用 `10%` 這類百分比。",
+      "保留線條樣式和顏色，不預留寬度。元件偶爾要拿掉分隔線並收回空間時就很適合。"
+    ],
+    "cn": [
+      "选择粗细和单位",
+      "长度直接指定粗细。示例的盒子宽 160px，边框为 2px 时，留给文字的是 132px。改为 6px 后剩下 124px。两边各 12px 的内边距保持不变。",
+      "按照当前规范，`thin`、`medium` 和 `thick` 依次对应 1px、3px 和 5px。初始值是 `medium`。还需要可见的线条样式。",
+      "相对字体的长度会随元素文字缩放。字号 16px 时，在对齐像素前会得到 2px。边框粗细不能用 `10%` 这样的百分比。",
+      "保留线条样式和颜色，不预留宽度。适合组件偶尔需要去掉分隔线并收回空间的情况。"
+    ],
+    "ja": [
+      "太さと単位を選ぶ",
+      "長さで太さを直接決めます。例の幅 160px のボックスでは、線が 2px のとき文字用に残る幅は 132px です。6px にすると 124px になります。左右 12px ずつのパディングは一定です。",
+      "現行の仕様では `thin`、`medium`、`thick` が順に 1px、3px、5px に対応します。初期値は `medium` です。線が見えるスタイルも必要です。",
+      "フォントに対する相対長はその要素の文字とともに伸縮します。文字サイズが 16px ならピクセル調整の前に 2px になります。線の太さに `10%` のような割合は使えません。",
+      "線のスタイルと色を残し、幅を取らないようにします。部品から仕切り線を一時的に外して、場所を空けたいときに向いています。"
+    ],
+    "ko": [
+      "두께와 단위 고르기",
+      "길이로 두께를 직접 정합니다. 너비가 160px인 예제 상자에서 2px 선은 글자 공간을 132px 남기고 6px 선은 124px 남깁니다. 양쪽 패딩은 12px씩 그대로입니다.",
+      "현재 명세에서 `thin`, `medium`, `thick`은 각각 1px, 3px, 5px에 해당합니다. 초깃값은 `medium`입니다. 선이 보이는 스타일도 필요합니다.",
+      "글꼴에 상대적인 길이는 요소의 글자 크기에 맞춰 변합니다. 글자 크기가 16px이면 픽셀에 맞추기 전에 2px이 됩니다. 테두리 두께에는 `10%` 같은 백분율을 쓸 수 없습니다.",
+      "선 스타일과 색상은 유지하되 너비를 차지하지 않습니다. 구성 요소에서 구분선을 가끔 빼고 그 공간을 다시 써야 할 때 유용합니다."
+    ],
+    "th": [
+      "เลือกความหนาและหน่วย",
+      "ค่าความยาวกำหนดความหนาโดยตรง ในกล่องตัวอย่างกว้าง 160px เส้นหนา 2px เหลือพื้นที่ข้อความ 132px เมื่อเปลี่ยนเป็น 6px จะเหลือ 124px ระยะห่างด้านในข้างละ 12px เท่าเดิม",
+      "ตามข้อกำหนดปัจจุบัน `thin`, `medium` และ `thick` ตรงกับ 1px, 3px และ 5px ตามลำดับ ค่าเริ่มต้นคือ `medium` และยังต้องใช้รูปแบบเส้นที่มองเห็นได้",
+      "ความยาวที่อิงแบบอักษรจะปรับตามขนาดข้อความขององค์ประกอบ เมื่อขนาดตัวอักษรเป็น 16px จะได้ 2px ก่อนปรับให้ตรงพิกเซล ใช้เปอร์เซ็นต์อย่าง `10%` กำหนดความหนาขอบไม่ได้",
+      "เก็บรูปแบบและสีเส้นไว้แต่ไม่กันพื้นที่ความกว้าง เหมาะเมื่อบางครั้งต้องเอาเส้นคั่นของส่วนประกอบออกแล้วนำพื้นที่กลับมาใช้"
+    ]
+  },
+  {
+    "id": "clockwise-widths",
+    "en": [
+      "Assign widths clockwise",
+      "For a receipt with a fine top line and a heavier foot, use `border-width: 1px 0 4px`. Three values cover top, both sides and bottom. The zero removes both verticals. Set `border-style: solid` to make the other two visible.",
+      "With four lengths, read clockwise from the top. For example, `1px 2px 3px 4px` puts the thickest line on the physical left, even in a right-to-left document. Master CSS’s `b(6)` gives all four sides one width. Use `(border-width:1px_0_4px)` for the receipt."
+    ],
+    "tw": [
+      "順時針分配寬度",
+      "收據上方用細線、底部用粗線時，設定 `border-width: 1px 0 4px`。三個值依序指定上方、左右兩側和底部。零會移除兩條直邊。設定 `border-style: solid` 讓另外兩邊顯示出來。",
+      "四個長度從頂端開始順時針讀。例如 `1px 2px 3px 4px` 把最粗的線放在實體左邊，即使文件由右向左書寫也一樣。Master CSS 的 `b(6)` 把四邊設為同一寬度。收據則用 `(border-width:1px_0_4px)`。"
+    ],
+    "cn": [
+      "顺时针分配宽度",
+      "收据上方用细线、底部用粗线时，设置 `border-width: 1px 0 4px`。三个值依次指定上方、左右两侧和底部。零会移除两条竖边。设置 `border-style: solid` 让另外两边显示出来。",
+      "四个长度从顶端开始顺时针读。例如 `1px 2px 3px 4px` 把最粗的线放在物理左边，即使文档从右向左书写也一样。Master CSS 的 `b(6)` 把四边设为同一宽度。收据则用 `(border-width:1px_0_4px)`。"
+    ],
+    "ja": [
+      "上から時計回りに割り当てる",
+      "レシートの上に細い線、下に太い線を引くには `border-width: 1px 0 4px` を使います。3 つの値は上、左右、下の順で、ゼロにより両側の線が消えます。`border-style: solid` を指定して残る 2 辺を表示します。",
+      "4 つの長さは上から時計回りに読みます。`1px 2px 3px 4px` なら、右から左に書く文書でも物理的な左辺が最も太くなります。Master CSS の `b(6)` は四辺を同じ太さにします。レシートには `(border-width:1px_0_4px)` を使います。"
+    ],
+    "ko": [
+      "시계 방향으로 너비 지정하기",
+      "영수증의 윗선은 얇고 아랫선은 굵게 그리려면 `border-width: 1px 0 4px`을 사용하세요. 세 값은 위쪽, 양옆, 아래쪽 순서입니다. 0은 양쪽 세로선을 없앱니다. `border-style: solid`를 지정하면 나머지 두 변이 보입니다.",
+      "길이가 네 개라면 위에서 시계 방향으로 읽습니다. 예를 들어 `1px 2px 3px 4px`은 오른쪽에서 왼쪽으로 쓰는 문서에서도 물리적 왼쪽 변이 가장 굵습니다. Master CSS의 `b(6)`은 네 변을 같은 너비로 만듭니다. 영수증에는 `(border-width:1px_0_4px)`을 쓰세요."
+    ],
+    "th": [
+      "กำหนดความกว้างตามเข็มนาฬิกา",
+      "สำหรับใบเสร็จที่เส้นบนบางและเส้นล่างหนา ใช้ `border-width: 1px 0 4px` ค่าสามตัวกำหนดด้านบน ซ้ายขวา และล่างตามลำดับ ศูนย์เอาเส้นแนวตั้งออกทั้งคู่ กำหนด `border-style: solid` ให้เห็นอีกสองด้าน",
+      "ถ้าใช้ความยาวสี่ค่า ให้อ่านตามเข็มนาฬิกาจากด้านบน เช่น `1px 2px 3px 4px` ทำให้เส้นด้านซ้ายจริงหนาที่สุดแม้เอกสารเขียนจากขวาไปซ้าย ใน Master CSS คลาส `b(6)` กำหนดทุกด้านให้กว้างเท่ากัน ส่วนใบเสร็จใช้ `(border-width:1px_0_4px)`"
+    ],
+    "classes": "(border-width:1px_0_4px)"
+  },
+  {
+    "id": "fractional-borders",
+    "en": [
+      "Why a half-pixel rule can look full size",
+      "Border widths snap to device pixels. At one device pixel per CSS pixel, a positive width of `.5px` is raised to one device pixel. A width of `1.5px` rounds down to one as well. A width of zero stays zero.",
+      "Zoom and pixel density can change what you see. Compare the resolved width and a close-up of the line at the zoom levels you support. For a quieter divider on a light surface, a lighter 1px line can be easier to control than a fractional thickness."
+    ],
+    "tw": [
+      "半像素為何看起來仍有一像素",
+      "框線寬度會對齊裝置像素。每個 CSS 像素對應一個裝置像素時，`.5px` 這樣的正值會提高到一個裝置像素。`1.5px` 則向下取整，也是一個裝置像素。零寬度仍是零。",
+      "縮放比例和像素密度都可能影響外觀。在需要支援的縮放比例下，比較讀到的寬度和放大檢視的線條。如果只想降低淺色表面上分隔線的存在感，把 1px 的線調淡往往比指定小數寬度更容易控制。"
+    ],
+    "cn": [
+      "半像素为什么看起来仍有一像素",
+      "边框宽度会对齐设备像素。每个 CSS 像素对应一个设备像素时，`.5px` 这样的正值会提高到一个设备像素。`1.5px` 则向下取整，也是一个设备像素。零宽度仍为零。",
+      "缩放比例和像素密度都可能影响外观。在需要支持的缩放比例下，比较读取到的宽度和放大后的线条。如果只想让浅色表面上的分隔线更淡，把 1px 的线调浅通常比指定小数宽度更容易控制。"
+    ],
+    "ja": [
+      "半ピクセルが 1 ピクセルに見える理由",
+      "境界線の太さはデバイスピクセルに揃えられます。1 CSS ピクセルが 1 デバイスピクセルに対応するとき、`.5px` のような正の値は 1 デバイスピクセルに引き上げられます。`1.5px` は切り捨てで同じく 1 になります。ゼロはゼロのままです。",
+      "ズームやピクセル密度で見え方が変わります。想定するズーム倍率で取得した太さと線の拡大表示を比べます。明るい面の仕切りを控えめにするには、小数で太さを指定するより 1px の線の色を薄くするほうが調整しやすい場合があります。"
+    ],
+    "ko": [
+      "반 픽셀 선이 한 픽셀로 보이는 이유",
+      "테두리 너비는 기기 픽셀에 맞춰집니다. CSS 픽셀 하나가 기기 픽셀 하나에 대응하면 `.5px`처럼 0보다 큰 작은 값은 기기 픽셀 하나로 올라갑니다. `1.5px`은 소수점 이하가 버려져 역시 한 픽셀입니다. 0은 그대로 0입니다.",
+      "확대 배율과 픽셀 밀도에 따라 다르게 보일 수 있습니다. 지원할 확대 배율에서 읽은 너비와 선을 확대해 본 모습을 비교하세요. 밝은 배경에서 구분선을 은은하게 만들려면 소수점 두께보다 1px 선의 색상을 연하게 하는 편이 조절하기 쉬울 수 있습니다."
+    ],
+    "th": [
+      "ทำไมเส้นครึ่งพิกเซลจึงดูเต็มพิกเซล",
+      "ความกว้างเส้นขอบจะปรับให้ตรงกับพิกเซลของอุปกรณ์ เมื่อหนึ่งพิกเซล CSS เท่ากับหนึ่งพิกเซลอุปกรณ์ ค่าบวกอย่าง `.5px` จะปัดขึ้นเป็นหนึ่งพิกเซลอุปกรณ์ ส่วน `1.5px` จะปัดลงเหลือหนึ่งเช่นกัน ค่าศูนย์ยังเป็นศูนย์",
+      "ระดับซูมและความหนาแน่นพิกเซลมีผลต่อสิ่งที่เห็น ลองเทียบค่าความกว้างที่อ่านได้กับภาพขยายของเส้นในระดับซูมที่ต้องรองรับ หากต้องการเส้นคั่นที่ไม่เด่นบนพื้นสีอ่อน การใช้เส้น 1px สีจางลงอาจควบคุมได้ง่ายกว่าความหนาที่เป็นเศษพิกเซล"
+    ],
+    "source": "https://drafts.csswg.org/css-values-4/#snap-as-a-line-width"
+  }
+]

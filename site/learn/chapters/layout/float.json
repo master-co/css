@@ -1,0 +1,204 @@
+[
+  {
+    "id": "measure-line-length",
+    "en": [
+      "How much room is left for text?",
+      "Think of a photograph inserted before the first words of a profile. A float sits to one side and shortens nearby lines of text. Once a line begins below the float, it can use the full measure again. This is useful when the image takes up only part of a paragraph’s height.",
+      "In the preview, A takes `50px` for content, `12px` for horizontal padding and `8px` for its right margin. The first lines get `120px` of the available `190px`. The float is `44px` tall, so two `22px` lines fit beside it. A third line gets the full width. The words that fit on each line depend on the font."
+    ],
+    "tw": [
+      "文字還剩多少空間？",
+      "想像在人物介紹的開頭插入一張照片。照片浮到一側後，旁邊幾行文字會縮短。只要一行從浮動盒下方開始，就能恢復完整行寬。當圖片只佔段落高度的一部分時，這種排法很適合。",
+      "預覽裡 A 的內容寬 `50px`，水平內距合計 `12px`，右外距 `8px`。最前面幾行在 `190px` 中還能使用 `120px`。浮動盒高 `44px`，旁邊剛好排得下兩行 `22px` 高的文字。第三行可以用滿整個寬度。每行實際能放幾個字則取決於字型。"
+    ],
+    "cn": [
+      "文字还能用多宽？",
+      "试想在人物介绍的开头插入一张照片。照片浮到一侧后，旁边几行文字会缩短。只要一行从浮动盒下方开始，就能恢复完整行宽。图片只占段落高度的一部分时，这种排法很合适。",
+      "预览中 A 的内容宽 `50px`，水平内边距合计 `12px`，右外边距 `8px`。开头几行在 `190px` 中还能使用 `120px`。浮动盒高 `44px`，旁边刚好排得下两行 `22px` 高的文字。第三行可以用满整个宽度。每行实际能放几个字则取决于字体。"
+    ],
+    "ja": [
+      "文字に使える幅を計算する",
+      "人物紹介の冒頭に写真を入れる場面を考えます。写真を片側に浮かせると、隣り合う行が短くなります。フロートより下で始まる行は、再び幅いっぱいに使えます。写真の高さが段落の一部にしか及ばないときに便利です。",
+      "プレビューの A は内容の幅が `50px`、左右のパディングが合計 `12px`、右マージンが `8px` です。冒頭の数行には全幅 `190px` のうち `120px` が残ります。フロートの高さは `44px` で、隣に高さ `22px` の行が 2 行入ります。3 行目は全幅を使えます。各行に何文字入るかはフォント次第です。"
+    ],
+    "ko": [
+      "텍스트에 남는 너비 계산하기",
+      "인물 소개의 첫 단어 앞에 사진을 넣는다고 생각해 보세요. 사진을 한쪽으로 띄우면 그 옆에 놓이는 텍스트 줄이 짧아집니다. 사진 아래에서 시작하는 줄은 다시 전체 너비를 쓸 수 있습니다. 사진이 문단 높이의 일부만 차지할 때 유용합니다.",
+      "미리보기에서 A는 콘텐츠 너비 `50px`, 좌우 안쪽 여백 합계 `12px`, 오른쪽 바깥 여백 `8px`을 차지합니다. 처음 몇 줄은 전체 `190px` 중 `120px`을 쓸 수 있습니다. 떠 있는 상자의 높이가 `44px`이므로 옆에 높이가 `22px`인 줄이 두 개 들어갑니다. 세 번째 줄은 전체 너비를 씁니다. 각 줄에 들어가는 글자 수는 글꼴에 따라 다릅니다."
+    ],
+    "th": [
+      "ข้อความเหลือพื้นที่เท่าไร",
+      "ลองนึกถึงภาพถ่ายที่แทรกก่อนคำแรกของประวัติบุคคล เมื่อภาพลอยไปด้านหนึ่ง บรรทัดข้างภาพจะสั้นลง พอบรรทัดเริ่มใต้ภาพก็ใช้ความกว้างเต็มได้อีกครั้ง วิธีนี้เหมาะเมื่อภาพสูงแค่ส่วนหนึ่งของย่อหน้า",
+      "ในตัวอย่าง A มีเนื้อหากว้าง `50px` ระยะขอบในซ้ายขวารวม `12px` และระยะขอบนอกขวา `8px` บรรทัดแรก ๆ จึงเหลือพื้นที่ `120px` จากทั้งหมด `190px` กล่องลอยสูง `44px` จึงวางข้อความสูงบรรทัดละ `22px` ไว้ข้าง ๆ ได้สองบรรทัด บรรทัดที่สามใช้ความกว้างเต็มได้ จำนวนคำที่พอดีในแต่ละบรรทัดขึ้นอยู่กับแบบอักษร"
+    ],
+    "source": "https://www.w3.org/TR/CSS22/visuren.html#floats"
+  },
+  {
+    "id": "physical-or-logical",
+    "keys": [
+      "none",
+      "left",
+      "right",
+      "inline-start",
+      "inline-end"
+    ],
+    "en": [
+      "Keep the image on one side or follow the text",
+      "Disable floating. The preview’s A stays a block. A plain `img` is normally inline, but `@master/css/base.css` sets images to `display: block`. In a narrow column this lets the text start below the picture.",
+      "Keep the picture on the left in a horizontal article. Allow space on its right for the text. Master CSS accepts `(float:left)` on the picture.",
+      "Keep a pull quote on the right. Put its separating margin on the left. Earlier floats can push it down if there is too little room.",
+      "Follow the start of the line. In horizontal right-to-left text the image moves to the right. Pair `(float:inline-start)` with a margin on the inline end.",
+      "Use the end of the line for a sidenote. If its contents change direction, put the direction change on an inner element so the outer alignment and spacing stay consistent."
+    ],
+    "tw": [
+      "圖片固定在一側，還是跟著文字方向？",
+      "取消浮動。預覽裡的 A 仍是區塊。一般的 `img` 預設為行內元素，`@master/css/base.css` 則會將圖片設為 `display: block`。這樣在窄欄中，文字就從圖片下方開始。",
+      "橫排文章中的照片固定靠左，右側留白隔開文字。Master CSS 的 `(float:left)` 可直接放在照片上。",
+      "讓引文靠右，分隔用的外距放在左側。如果空間不夠，前面的浮動盒可能讓引文往下移。",
+      "跟隨行首。由右至左的橫排文字會讓圖片靠右。使用 `(float:inline-start)` 時，配上行內結尾側的外距。",
+      "把旁註放在行尾側。若旁註本身需要改變文字方向，可改在內層元素設定，維持外層對齊和間距一致。"
+    ],
+    "cn": [
+      "图片固定在一侧还是跟随文字方向？",
+      "取消浮动。预览中的 A 仍是块。普通的 `img` 默认为行内元素，`@master/css/base.css` 则会给图片设置 `display: block`。这样在窄栏中，文字就从图片下方开始。",
+      "横排文章中的照片固定靠左，右侧留出间隔。可以把 Master CSS 的 `(float:left)` 直接放在照片上。",
+      "让引文靠右，分隔用的外边距放在左侧。如果空间不够，前面的浮动盒可能让引文下移。",
+      "跟随行首。从右向左横排时图片靠右。使用 `(float:inline-start)` 时，在行内末端一侧配上外边距。",
+      "把旁注放在行尾一侧。如果旁注内容需要改变文字方向，可在内层元素设置，保持外层对齐和间距一致。"
+    ],
+    "ja": [
+      "片側に固定するか文字の向きに合わせるか",
+      "浮動を解除します。プレビューの A はブロックのままです。`img` は通常インラインですが、`@master/css/base.css` は画像に `display: block` を指定します。狭い段でも本文を画像の下から始められます。",
+      "横書きの記事で写真を左に固定します。右に文字との間隔を取りましょう。Master CSS では写真に `(float:left)` を付けます。",
+      "抜粋を右に寄せ、左マージンで間隔を取ります。幅が足りないと前のフロートに押されて下に移ります。",
+      "行頭側に寄せます。横書きで右から左に読む場合、画像は右に移ります。`(float:inline-start)` と行末側のマージンを組み合わせましょう。",
+      "欄外注を行末側に置きます。注の文字方向を変える場合は内側の要素で変えると、外側の配置と間隔を一定に保てます。"
+    ],
+    "ko": [
+      "한쪽에 고정할지 글 방향을 따를지 선택하기",
+      "플로트를 해제합니다. 미리보기의 A는 블록으로 남습니다. 일반적인 `img`는 인라인이지만 `@master/css/base.css`에서는 이미지에 `display: block`을 지정합니다. 이렇게 하면 좁은 단에서 글이 이미지 아래부터 시작합니다.",
+      "가로쓰기 본문에서 사진을 왼쪽에 고정합니다. 텍스트와의 간격은 오른쪽에 둡니다. Master CSS에서는 사진에 `(float:left)`를 붙입니다.",
+      "인용문을 오른쪽에 두고 왼쪽 바깥 여백으로 간격을 줍니다. 공간이 부족하면 앞의 플로트 때문에 아래로 내려갈 수 있습니다.",
+      "줄 시작 쪽을 따릅니다. 가로쓰기로 오른쪽에서 왼쪽으로 읽을 때 이미지는 오른쪽으로 이동합니다. `(float:inline-start)`와 인라인 끝 쪽 바깥 여백을 함께 쓰세요.",
+      "곁주를 줄 끝 쪽에 둡니다. 주석의 글 방향이 다르면 안쪽 요소에서 방향을 바꿔 바깥 정렬과 간격을 일정하게 유지하세요."
+    ],
+    "th": [
+      "ตรึงภาพไว้ด้านเดิมหรือตามทิศทางข้อความ",
+      "ยกเลิกการลอย ในตัวอย่าง A ยังคงเป็นบล็อก ปกติ `img` เป็นอินไลน์ แต่ `@master/css/base.css` ตั้ง `display: block` ให้รูปภาพ ข้อความจึงเริ่มใต้ภาพเมื่อจัดในคอลัมน์แคบ",
+      "วางรูปไว้ด้านซ้ายของบทความแนวนอนเสมอ เว้นช่องด้านขวาก่อนถึงข้อความ ใน Master CSS ใส่ `(float:left)` ที่รูปได้เลย",
+      "วางข้อความอ้างอิงไว้ด้านขวาแล้วเว้นระยะขอบนอกทางซ้าย หากมีพื้นที่ไม่พอ กล่องลอยก่อนหน้าอาจดันข้อความลงมา",
+      "ชิดด้านต้นบรรทัด เมื่อเขียนแนวนอนจากขวาไปซ้าย ภาพจะย้ายไปทางขวา ใช้ `(float:inline-start)` คู่กับระยะขอบนอกทางท้ายบรรทัด",
+      "วางหมายเหตุไว้ทางท้ายบรรทัด หากต้องเปลี่ยนทิศทางการอ่านของหมายเหตุ ให้เปลี่ยนที่องค์ประกอบชั้นในเพื่อให้แนวจัดวางและระยะห่างด้านนอกคงเดิม"
+    ],
+    "classes": "(float:left) (float:inline-start)",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/float"
+  },
+  {
+    "id": "portrait-and-caption",
+    "en": [
+      "Wrap a biography around a portrait and caption",
+      "Float the figure so its caption travels with the photograph. Reset the figure’s default margins, then leave a gap on the side facing the paragraph. Set the image to fill the figure and let its height follow its aspect ratio. The caption can take several lines without changing the width of the float.",
+      "The figure gets the smaller of `10rem` and `35%`. In a `400px` column with `1rem` equal to `16px`, that is `140px`. After the gap there is `244px` for text. Check a narrow version too. If a long name barely fits beside the picture, disable floating for that size and place the figure above the text."
+    ],
+    "tw": [
+      "讓人物介紹環繞照片與圖說",
+      "讓整個 figure 浮動，圖說就能跟著照片一起移動。先重設 figure 的預設外距，再於靠近段落的一側留白。讓圖片填滿 figure 的寬度，高度依長寬比調整。圖說即使換成好幾行，也不會改變浮動盒的寬度。",
+      "figure 取 `10rem` 和 `35%` 中較小的值。若欄寬 `400px`、`1rem` 等於 `16px`，結果就是 `140px`。再扣掉間距，文字還有 `244px` 可用。也試試更窄的版本。若長姓名勉強才塞得進照片旁邊，就在該尺寸下取消浮動，把 figure 放到文字上方。"
+    ],
+    "cn": [
+      "让人物介绍环绕照片与图注",
+      "让整个 figure 浮动，图注就能和照片一起移动。先重置 figure 的默认外边距，再在靠近段落的一侧留白。让图片填满 figure 的宽度，高度根据宽高比调整。图注即使换成多行，也不会改变浮动盒的宽度。",
+      "figure 取 `10rem` 和 `35%` 中较小的值。若栏宽 `400px`、`1rem` 等于 `16px`，结果就是 `140px`。再扣掉间距，文字还有 `244px` 可用。也试试更窄的版本。如果长姓名勉强才能放在照片旁，就在该尺寸下取消浮动，把 figure 放到文字上面。"
+    ],
+    "ja": [
+      "写真と説明をまとめて本文を回り込ませる",
+      "figure を丸ごと浮かせると写真とキャプションを一緒に動かせます。figure の既定のマージンをリセットし、段落に面する側に間隔を取ります。画像は figure の幅に合わせ、高さは縦横比に任せます。キャプションが複数行になってもフロートの幅は変わりません。",
+      "figure の幅は `10rem` と `35%` の小さいほうです。段幅が `400px` で `1rem` が `16px` なら `140px` になります。間隔を引くと文字に使えるのは `244px` です。狭い場合も試しましょう。長い名前が写真の横にぎりぎり入るようなら、そのサイズで浮動を解除して figure を本文の上に置きます。"
+    ],
+    "ko": [
+      "인물 사진과 설명 옆으로 소개 글 흐르게 하기",
+      "figure 전체를 띄우면 사진과 캡션이 함께 이동합니다. figure의 기본 바깥 여백을 초기화하고 문단을 향한 쪽에 간격을 둡니다. 이미지는 figure의 너비를 채우고 높이는 종횡비에 맞게 조절합니다. 캡션이 여러 줄이어도 플로트 너비는 바뀌지 않습니다.",
+      "figure의 너비는 `10rem`과 `35%` 중 작은 값입니다. 단 너비가 `400px`이고 `1rem`이 `16px`이면 `140px`입니다. 간격까지 빼면 텍스트에 `244px`이 남습니다. 더 좁을 때도 확인하세요. 긴 이름이 사진 옆에 겨우 들어간다면 그 크기에서는 플로트를 해제하고 figure를 본문 위에 두세요."
+    ],
+    "th": [
+      "ให้ประวัติไหลรอบรูปถ่ายและคำบรรยาย",
+      "ให้ figure ลอยทั้งกล่องเพื่อให้คำบรรยายย้ายไปพร้อมรูปถ่าย ล้างระยะขอบนอกเริ่มต้นของ figure แล้วเว้นช่องทางด้านที่ติดกับย่อหน้า ให้รูปกว้างเต็ม figure และปรับความสูงตามอัตราส่วน แม้คำบรรยายจะขึ้นหลายบรรทัดก็ไม่ทำให้ความกว้างกล่องลอยเปลี่ยนไป",
+      "figure เลือกค่าที่น้อยกว่าระหว่าง `10rem` กับ `35%` ถ้าคอลัมน์กว้าง `400px` และ `1rem` เท่ากับ `16px` จะได้ `140px` หักช่องว่างแล้วเหลือ `244px` ให้ข้อความ ลองย่อคอลัมน์ให้แคบลงด้วย หากชื่อยาวแทบวางข้างรูปไม่ได้ ให้ยกเลิกการลอยที่ขนาดนั้นแล้ววาง figure เหนือข้อความ"
+    ],
+    "css": ".bio {\n  display: flow-root;\n}\n.bio > figure {\n  float: inline-start;\n  width: min(10rem, 35%);\n  margin: 0;\n  margin-inline-end: 1rem;\n}\n.bio > figure > img {\n  display: block;\n  width: 100%;\n  height: auto;\n}"
+  },
+  {
+    "id": "round-profile",
+    "en": [
+      "Let the lines follow a circle",
+      "Rounding a square avatar with `border-radius` changes what you see. Text still follows the float’s rectangular margin box by default. Add `shape-outside` to the floated avatar to give the lines their own contour. In this example the lines can extend farther across the top and bottom of the circle than across the middle.",
+      "The example keeps a right margin on the left float so there is room for the shape’s extra clearance. Turn off the shape and compare the starts of several lines. If the image must have a caption below it, use a rectangular figure instead so text does not cross the caption."
+    ],
+    "tw": [
+      "讓文字沿圓形排列",
+      "用 `border-radius` 把正方形頭像裁成圓形，預設的文字環繞範圍仍是浮動盒的矩形外距盒。替浮動頭像加上 `shape-outside`，就能另外指定文字遵循的輪廓。範例中，圓形頂部和底部旁的文字行比中央的行更長。",
+      "範例在靠左的浮動盒右側保留外距，讓輪廓周圍有額外的留白空間。關掉輪廓設定，比較幾行文字的起點。若圖片底下需要圖說，改用矩形的 figure，避免文字蓋住圖說。"
+    ],
+    "cn": [
+      "让文字沿着圆形排列",
+      "用 `border-radius` 把正方形头像裁成圆形，默认的文字环绕范围仍是浮动盒的矩形外边距盒。给浮动头像加上 `shape-outside`，就能另外指定文字遵循的轮廓。示例中，圆形顶部和底部旁的文本行比中间的行更长。",
+      "示例在靠左的浮动盒右侧保留外边距，给轮廓周围的额外留白腾出空间。关闭轮廓设置，比较几行文字的起点。若图片下方需要图注，改用矩形的 figure，避免文字遮住图注。"
+    ],
+    "ja": [
+      "円に沿って文字を回り込ませる",
+      "正方形のアバターを `border-radius` で丸くしても、文字は既定でフロートの長方形のマージンボックスに沿って並びます。浮かせたアバターに `shape-outside` を加えて、文字が沿う輪郭を指定しましょう。この例では円の上下に接する行が中央付近の行より長くなります。",
+      "左フロートには右マージンを残して、輪郭の外側に間隔を取る余地を確保します。形状の指定を外して数行の開始位置を比べてください。画像の下に説明を入れる場合は長方形の figure を使い、文字が説明に重ならないようにします。"
+    ],
+    "ko": [
+      "원을 따라 글자 흐르게 하기",
+      "정사각형 아바타를 `border-radius`로 둥글게 만들어도 텍스트는 기본적으로 플로트의 직사각형 바깥 여백 상자를 따라 흐릅니다. 떠 있는 아바타에 `shape-outside`를 추가해 글자가 따라갈 윤곽을 지정합니다. 이 예제에서는 원의 위아래에 있는 줄이 가운데 줄보다 길어질 수 있습니다.",
+      "왼쪽에 띄운 상자의 오른쪽 바깥 여백을 남겨 윤곽 주위에 여백을 더할 공간을 확보합니다. 모양 설정을 끄고 여러 줄의 시작 위치를 비교해 보세요. 사진 아래에 캡션이 필요하다면 직사각형 figure를 써서 글자가 캡션에 겹치지 않게 하세요."
+    ],
+    "th": [
+      "ให้บรรทัดโค้งตามวงกลม",
+      "เมื่อใช้ `border-radius` ภาพประจำตัวสี่เหลี่ยมจัตุรัสจะดูเป็นวงกลม แต่โดยปกติข้อความยังล้อมกรอบสี่เหลี่ยมที่รวมระยะขอบนอกของกล่องลอยอยู่ เพิ่ม `shape-outside` ที่ภาพลอยเพื่อกำหนดแนวที่ข้อความจะไหลตาม ในตัวอย่างนี้บรรทัดใกล้ด้านบนและล่างของวงกลมจะยาวกว่าบรรทัดตรงกลางได้",
+      "ตัวอย่างเว้นระยะขอบนอกทางขวาของกล่องที่ลอยชิดซ้าย เผื่อพื้นที่ให้ช่องว่างรอบรูปทรง ลองปิดการกำหนดรูปทรงแล้วเทียบจุดเริ่มของหลายบรรทัด หากต้องมีคำบรรยายใต้ภาพ ให้ใช้ figure ทรงสี่เหลี่ยมเพื่อกันข้อความไม่ให้ทับคำบรรยาย"
+    ],
+    "css": ".avatar {\n  float: left;\n  width: 8rem;\n  height: 8rem;\n  margin-right: 0.5rem;\n  border-radius: 50%;\n  object-fit: cover;\n  shape-outside: circle(50%) border-box;\n  shape-margin: 0.5rem;\n}",
+    "source": "https://www.w3.org/TR/css-shapes-1/#shape-outside-property"
+  },
+  {
+    "id": "follow-the-flow",
+    "en": [
+      "Find the box that should wrap",
+      "When a float has no visible effect, start with its parent. A direct grid or flex item follows that layout system. To combine a grid of profiles with wrapping text, make each profile a grid item and float the portrait inside its normal text flow.",
+      "If the entire paragraph sits beside the image in one narrow strip, check whether the paragraph itself establishes a block formatting context. A paragraph with `overflow: hidden` can avoid the float as a whole. Remove that declaration if clipping is unnecessary. Use `display: flow-root` on the common parent to enclose the picture and the text together.",
+      "Set `clear: both` on a following heading if a new section must start below all preceding floats within the same formatting context."
+    ],
+    "tw": [
+      "找出哪個盒子需要環繞",
+      "浮動沒有作用時，先看父元素。直接參與網格或彈性排版的項目會遵循該排版方式。要讓人物介紹以網格排列，內文又能環繞照片，就把每篇介紹當成網格項目，再把照片放到裡面的正常文字流中浮動。",
+      "若整段文字都擠在圖片旁的窄條內，檢查段落本身是否建立了區塊格式化上下文。帶有 `overflow: hidden` 的段落可能會整塊避開浮動盒。若不需要裁切，就移除這條宣告。改把 `display: flow-root` 放在共同的父元素上，一起包住圖片與文字。",
+      "若下一節必須從同一格式化上下文中所有在前浮動盒的下方開始，就在該節標題加上 `clear: both`。"
+    ],
+    "cn": [
+      "找出需要环绕的盒子",
+      "浮动没有效果时，先看父元素。直接参与网格或弹性布局的项会遵循相应的布局方式。要把人物介绍排成网格，又让正文环绕照片，可以把每篇介绍当作网格项，再让照片在内部的常规文本流中浮动。",
+      "如果整段文字都挤在图片旁的窄条中，检查段落本身是否建立了块格式化上下文。带有 `overflow: hidden` 的段落可能会整体避开浮动盒。不需要裁剪时就移除这条声明。把 `display: flow-root` 放到共同的父元素上，一起包住图片和文字。",
+      "如果下一节必须从同一格式化上下文中所有在前浮动盒的下方开始，就在该节标题上添加 `clear: both`。"
+    ],
+    "ja": [
+      "回り込ませるボックスを探す",
+      "浮動の効果が見えないときは、まず親を確認します。グリッドやフレックスのアイテムはそのレイアウトに従います。人物紹介をグリッドに並べ、本文を写真に回り込ませるなら、各紹介をグリッドアイテムにして、その通常フローの中で写真を浮かせます。",
+      "段落全体が画像の横の狭い帯に収まる場合は、段落自身がブロック整形コンテキストを作っていないか調べます。`overflow: hidden` があると段落全体でフロートを避けることがあります。切り取りが不要ならその宣言を外します。共通の親に `display: flow-root` を付けて写真と本文をまとめて収めましょう。",
+      "次の節を同じ整形コンテキスト内の先行する全フロートより下から始めるには、見出しに `clear: both` を指定します。"
+    ],
+    "ko": [
+      "어떤 상자가 사진을 감싸야 할까?",
+      "플로트에 변화가 없다면 부모부터 확인하세요. 그리드나 플렉스의 직접적인 항목은 해당 레이아웃의 규칙을 따릅니다. 인물 소개를 그리드로 나열하고 글이 사진 주위를 흐르게 하려면 각 소개를 그리드 항목으로 두고 그 안의 일반 텍스트 흐름에서 사진을 띄우세요.",
+      "문단 전체가 이미지 옆의 좁은 띠에 갇히면 문단 자체가 블록 서식 맥락을 만드는지 확인하세요. `overflow: hidden`이 있는 문단은 통째로 플로트를 피할 수 있습니다. 잘라낼 필요가 없다면 해당 선언을 제거합니다. 공통 부모에 `display: flow-root`를 적용해 사진과 글을 함께 감싸세요.",
+      "같은 서식 맥락 안에서 앞선 모든 플로트 아래로 다음 절을 내리려면 해당 제목에 `clear: both`를 지정합니다."
+    ],
+    "th": [
+      "หากล่องที่ควรไหลล้อมภาพ",
+      "หากการลอยไม่มีผล ให้เริ่มดูที่องค์ประกอบแม่ รายการกริดหรือเฟล็กซ์จะทำตามกฎของเลย์เอาต์นั้น ถ้าต้องการวางประวัติเป็นกริดและให้ข้อความไหลล้อมรูป ให้ประวัติแต่ละคนเป็นรายการกริด แล้วลอยรูปไว้ในกระแสข้อความปกติภายในประวัตินั้น",
+      "ถ้าทั้งย่อหน้าเบียดอยู่ในแถบแคบข้างภาพ ให้ตรวจว่าย่อหน้าสร้างบริบทการจัดรูปแบบบล็อกของตัวเองหรือไม่ ย่อหน้าที่ใช้ `overflow: hidden` อาจหลบกล่องลอยทั้งย่อหน้า ถ้าไม่จำเป็นต้องตัดส่วนเกินให้เอาค่านี้ออก แล้วใช้ `display: flow-root` ที่องค์ประกอบแม่ร่วมเพื่อครอบทั้งภาพและข้อความ",
+      "หากหัวข้อใหม่ต้องเริ่มใต้กล่องลอยก่อนหน้าทั้งหมดในบริบทการจัดรูปแบบเดียวกัน ให้ใส่ `clear: both` ที่หัวข้อนั้น"
+    ]
+  }
+]

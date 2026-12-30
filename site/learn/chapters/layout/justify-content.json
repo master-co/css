@@ -1,0 +1,402 @@
+[
+  {
+    "id": "account-for-space",
+    "en": [
+      "Find out what space is left",
+      "A row of three controls looks sparse on a desktop and crowded on a phone. Before choosing an alignment, measure the row’s content width. Subtract the final widths of the controls including their padding, borders and nonautomatic margins. Then subtract any gaps between them. Only the remaining space is available for distribution if no automatic margins have claimed it.",
+      "In the preview, each label has a declared width of `28px` and horizontal padding of `6px` on each side. The visible boxes therefore occupy `40px` each. Three boxes take `120px` out of `200px`. There are no margins or gaps, so the browser can distribute `80px`.",
+      "Check that calculation in the inspector. If a box appears wider than its width declaration, inspect `box-sizing` before adding more spacing."
+    ],
+    "tw": [
+      "先算出還剩多少空間",
+      "一排三個控制項，在桌面上顯得稀疏，在手機上卻很擁擠。選擇對齊方式前，先量出整行的內容寬度。扣掉各控制項的最終寬度，包含內距、邊框和非自動外距。接著扣掉項目之間的間距。若沒有自動外距先拿走空間，剩下的部分才可供分配。",
+      "預覽中每個標籤宣告的寬度是 `28px`，左右內距各 `6px`，所以看得到的盒子各佔 `40px`。三個盒子合計佔了 `200px` 中的 `120px`。範例沒有外距或間距，瀏覽器可分配 `80px`。",
+      "在檢查器裡驗算。如果盒子看起來比宣告的寬度還寬，加大間隔前先檢查 `box-sizing`。"
+    ],
+    "cn": [
+      "先算出还剩多少空间",
+      "一排三个控件，在桌面上显得稀疏，在手机上却很拥挤。选择对齐方式前，先测量整行的内容宽度。减去各控件的最终宽度，包括内边距、边框和非自动外边距。接着减去项之间的间距。如果没有自动外边距先拿走空间，剩下的部分才可供分配。",
+      "预览中每个标签声明的宽度是 `28px`，左右内边距各 `6px`，所以可见的盒子各占 `40px`。三个盒子合计占了 `200px` 中的 `120px`。示例没有外边距或间距，浏览器可分配 `80px`。",
+      "在检查器中验算。如果盒子看起来比声明的宽度还宽，加大间隔前先检查 `box-sizing`。"
+    ],
+    "ja": [
+      "配分できる空間を調べる",
+      "3 つの操作ボタンを並べると、デスクトップでは隙間が大きく、スマートフォンでは窮屈に見えることがあります。揃え方を選ぶ前に行の内容幅を測ります。各ボタンの最終的な幅にパディング、枠線、自動以外のマージンを含めて差し引き、さらにアイテム間の溝を引きます。自動マージンが受け取らなければ、残りを配分できます。",
+      "プレビューでは各ラベルの指定幅が `28px`、左右のパディングがそれぞれ `6px` なので、見えるボックスは各 `40px` を使います。3 つで幅 `200px` のうち `120px` を使います。マージンも溝もないので残りは `80px` です。",
+      "開発者ツールで計算を確かめましょう。ボックスが指定幅より広く見える場合は、間隔を増やす前に `box-sizing` を調べます。"
+    ],
+    "ko": [
+      "분배할 공간이 얼마나 남는지 확인하기",
+      "컨트롤 세 개를 한 줄에 놓으면 데스크톱에서는 성기고 휴대폰에서는 빽빽해 보일 수 있습니다. 정렬을 고르기 전에 행의 콘텐츠 너비를 재세요. 안쪽 여백과 테두리, 자동이 아닌 바깥 여백을 포함한 각 컨트롤의 최종 너비를 뺍니다. 다음으로 항목 사이의 간격도 뺍니다. 자동 바깥 여백이 먼저 가져가지 않았다면 남은 공간을 분배할 수 있습니다.",
+      "미리 보기의 각 레이블은 너비를 `28px`로 선언했고 좌우 안쪽 여백이 각각 `6px`입니다. 따라서 보이는 상자의 너비는 각 `40px`입니다. 세 상자는 전체 `200px`에서 `120px`을 차지합니다. 바깥 여백과 간격이 없으므로 브라우저는 `80px`을 분배할 수 있습니다.",
+      "개발자 도구에서 계산을 확인하세요. 상자가 선언한 너비보다 넓어 보인다면 간격을 늘리기 전에 `box-sizing`을 살펴보세요."
+    ],
+    "th": [
+      "หาว่าเหลือพื้นที่ให้กระจายเท่าไร",
+      "ตัวควบคุมสามตัวในแถวเดียวอาจดูห่างมากบนเดสก์ท็อปแต่เบียดกันบนโทรศัพท์ ก่อนเลือกแนวจัดวาง ให้วัดความกว้างเนื้อหาของแถว หักความกว้างสุดท้ายของตัวควบคุมแต่ละตัวโดยรวมระยะขอบใน เส้นขอบ และระยะขอบนอกที่ไม่ได้ตั้งเป็นอัตโนมัติ แล้วหักช่องระหว่างรายการ หากระยะขอบนอกอัตโนมัติไม่ได้ดึงพื้นที่ไปก่อน ส่วนที่เหลือจึงนำมากระจายได้",
+      "ในตัวอย่างแต่ละป้ายกำหนดความกว้าง `28px` และระยะขอบในซ้ายขวาด้านละ `6px` กล่องที่เห็นจึงกว้างใบละ `40px` สามกล่องใช้ `120px` จาก `200px` ไม่มีระยะขอบนอกหรือช่องว่าง จึงเหลือ `80px` ให้เบราว์เซอร์กระจาย",
+      "ตรวจตัวเลขในเครื่องมือนักพัฒนา ถ้ากล่องดูกว้างกว่าที่กำหนด ให้ตรวจ `box-sizing` ก่อนเพิ่มระยะห่าง"
+    ],
+    "source": "https://www.w3.org/TR/css-flexbox-1/#justify-content-property"
+  },
+  {
+    "id": "distribute-eighty",
+    "keys": [
+      "start",
+      "end",
+      "center",
+      "space-between",
+      "space-around",
+      "space-evenly",
+      "stretch"
+    ],
+    "en": [
+      "Compare the positions of the three labels",
+      "Keep the boxes together at the start. In this left-to-right row, A begins at the left edge and all `80px` follow C.",
+      "Keep them together at the end. The same amount precedes A. Try `justify-end` in Master CSS.",
+      "Put half the surplus at each edge. A begins `40px` from the left and there is no added space between labels.",
+      "Keep the outer labels flush with the edges and divide the surplus by two. Each inner interval becomes `40px`. The class is `justify-between`.",
+      "Assign equal space around each label. Neighboring shares meet, producing about `26.67px` inside and `13.33px` at the outer edges. Use `justify-around`.",
+      "Count the two outer spaces as well as the two inner ones. All four get `20px` each. Use `justify-evenly`.",
+      "For flex items this falls back to the flex start. Use a growth factor to widen the items themselves. In Grid this value can widen eligible tracks."
+    ],
+    "tw": [
+      "比較三個標籤的位置",
+      "整組靠起點排列。在這個由左至右的行中，A 貼齊左緣，`80px` 全部留在 C 之後。",
+      "整組靠終點排列。相同的空間留在 A 前面。Master CSS 可試用 `justify-end`。",
+      "剩餘空間兩端各半。A 距左側 `40px`，標籤之間沒有額外空間。",
+      "最外側的標籤貼齊兩端，把剩餘空間除以二。內側兩個間隔各為 `40px`。類別是 `justify-between`。",
+      "每個標籤周圍分到相同空間。相鄰的兩份合併，內側約 `26.67px`，外緣各約 `13.33px`。使用 `justify-around`。",
+      "把外側兩個空間和內側兩個間隔一起算，四處各分到 `20px`。使用 `justify-evenly`。",
+      "在 Flex 中會退回彈性主軸起點。若要加寬項目本身，請使用成長係數。在 Grid 中，這個值可以加寬符合條件的軌道。"
+    ],
+    "cn": [
+      "比较三个标签的位置",
+      "整组靠起点排列。在这个从左向右的行中，A 贴齐左边缘，`80px` 全部留在 C 之后。",
+      "整组靠终点排列。相同的空间留在 A 前面。Master CSS 可以试试 `justify-end`。",
+      "剩余空间两端各一半。A 距左侧 `40px`，标签之间没有额外空间。",
+      "最外侧的标签贴齐两端，剩余空间除以二。内侧两个间隔各为 `40px`。类名是 `justify-between`。",
+      "每个标签周围分到相同空间。相邻的两份合并，内侧约 `26.67px`，外边缘各约 `13.33px`。使用 `justify-around`。",
+      "把外侧两个空间和内侧两个间隔一起算，四处各分到 `20px`。使用 `justify-evenly`。",
+      "在弹性布局中会回退到主轴起点。要加宽项本身，请使用增长因子。在网格中，这个值可以加宽符合条件的轨道。"
+    ],
+    "ja": [
+      "3 つのラベルの位置を比べる",
+      "全体を始端に寄せます。この左から右に読む行では A が左端から始まり、`80px` はすべて C の後に残ります。",
+      "全体を終端に寄せます。同じ空間が A の前に来ます。Master CSS では `justify-end` を試してみましょう。",
+      "余白を両端に半分ずつ取ります。A は左から `40px` の位置にあり、ラベル間には空間を追加しません。",
+      "両端のラベルを端に付け、余白を 2 等分します。内側の間隔は各 `40px` です。クラスは `justify-between` です。",
+      "各ラベルの周囲に同じ空間を取ります。隣り合う分が合わさり内側は約 `26.67px`、両端は約 `13.33px` です。`justify-around` を使います。",
+      "外側 2 か所も内側 2 か所と一緒に数え、4 か所に `20px` ずつ配分します。`justify-evenly` を使います。",
+      "フレックスでは主軸の始端揃えになります。アイテム自体を広げるには伸長係数を使います。グリッドではこの値で対象となるトラックを広げられます。"
+    ],
+    "ko": [
+      "세 레이블의 위치 비교하기",
+      "묶어서 시작에 놓습니다. 왼쪽에서 오른쪽으로 읽는 이 행에서는 A가 왼쪽 끝에 있고 `80px`이 모두 C 뒤에 남습니다.",
+      "묶어서 끝에 놓습니다. 같은 공간이 A 앞으로 갑니다. Master CSS에서 `justify-end`를 써 보세요.",
+      "여유 공간을 양 끝에 반씩 둡니다. A는 왼쪽에서 `40px` 떨어져 있고 레이블 사이에는 공간이 추가되지 않습니다.",
+      "바깥 레이블을 양 끝에 붙이고 여유 공간을 둘로 나눕니다. 안쪽 간격은 각각 `40px`이 됩니다. 클래스는 `justify-between`입니다.",
+      "각 레이블 주변에 같은 공간을 줍니다. 이웃한 몫이 합쳐져 안쪽은 약 `26.67px`, 양 끝은 약 `13.33px`이 됩니다. `justify-around`를 씁니다.",
+      "바깥 두 공간과 안쪽 두 공간을 함께 셉니다. 네 곳에 각각 `20px`을 배분합니다. `justify-evenly`를 씁니다.",
+      "플렉스에서는 주축 시작에 정렬됩니다. 항목 자체를 넓히려면 증가 계수를 사용하세요. 그리드에서는 이 값으로 조건에 맞는 트랙을 넓힐 수 있습니다."
+    ],
+    "th": [
+      "เทียบตำแหน่งของป้ายทั้งสาม",
+      "รวมกล่องไว้ทางต้น ในแถวที่อ่านจากซ้ายไปขวานี้ A เริ่มที่ขอบซ้ายและ `80px` ทั้งหมดอยู่หลัง C",
+      "รวมกล่องไว้ทางท้าย พื้นที่เท่าเดิมจะอยู่ก่อน A ลองใช้ `justify-end` ใน Master CSS",
+      "แบ่งพื้นที่ส่วนเกินให้สองขอบเท่ากัน A เริ่มห่างจากซ้าย `40px` และไม่มีพื้นที่เพิ่มระหว่างป้าย",
+      "ให้ป้ายนอกสุดชิดขอบแล้วแบ่งพื้นที่ที่เหลือเป็นสองส่วน ช่องด้านในแต่ละช่องกว้าง `40px` คลาสคือ `justify-between`",
+      "ให้พื้นที่รอบป้ายแต่ละอันเท่ากัน ส่วนของป้ายที่ติดกันจะรวมเป็นช่องด้านในกว้างราว `26.67px` และที่ขอบนอกเหลือด้านละราว `13.33px` ใช้ `justify-around`",
+      "นับพื้นที่นอกสองด้านรวมกับช่องด้านในสองช่อง ทั้งสี่ส่วนได้ส่วนละ `20px` ใช้ `justify-evenly`",
+      "ในเฟล็กซ์จะกลับไปจัดชิดต้นแกนหลัก หากต้องการขยายรายการเองให้ใช้ตัวคูณการขยาย ในกริดค่านี้ขยายแทร็กที่เข้าเงื่อนไขได้"
+    ],
+    "classes": "justify-end justify-between justify-around justify-evenly",
+    "source": "https://www.w3.org/TR/css-align-3/#distribution-values"
+  },
+  {
+    "id": "fixed-gap",
+    "en": [
+      "Can the outer and inner spaces all match?",
+      "Add `gap: 8px` to the preview. The two gutters account for `16px` before alignment begins. Distributing the remaining `64px` with `space-evenly` adds `16px` at each of four positions. The outer spaces now measure `16px` each. The inner spaces include a gutter too, so they measure `24px` each.",
+      "For a group of actions with an exact interval, use `flex flex-wrap justify-center gap(8) px(8)` on the group in Master CSS. As the row widens, the extra space goes to the edges. Here `px(8)` gives both inline edges the same minimum spacing as the gap.",
+      "Check the layout when one action disappears. A gap exists only between adjacent items, so no empty gutter follows the final action."
+    ],
+    "tw": [
+      "外側和內側能一樣寬嗎？",
+      "在預覽裡加上 `gap: 8px`。兩道間距在對齊前已經佔了 `16px`。把剩下的 `64px` 用 `space-evenly` 分配，四個位置各加 `16px`。現在兩端各留 `16px`。內側還要加上原本的間距，所以各為 `24px`。",
+      "若一組操作按鈕之間需要精確的間隔，Master CSS 可在整組上使用 `flex flex-wrap justify-center gap(8) px(8)`。行變寬時，額外空間會留在兩端。其中 `px(8)` 讓行內軸兩端的最小留白與按鈕間距相同。",
+      "再看看少掉一個操作按鈕時的排版。間距只存在於相鄰項目之間，最後一個按鈕之後不會多出一道間距。"
+    ],
+    "cn": [
+      "外侧和内侧能一样宽吗？",
+      "在预览中加上 `gap: 8px`。两道间距在对齐前已经占了 `16px`。把剩下的 `64px` 用 `space-evenly` 分配，四个位置各加 `16px`。现在两端各留 `16px`。内侧还要加上原本的间距，所以各为 `24px`。",
+      "如果一组操作按钮之间需要精确的间隔，Master CSS 可以在整组上使用 `flex flex-wrap justify-center gap(8) px(8)`。行变宽时，额外空间会留在两端。其中 `px(8)` 让行内轴两端的最小留白与按钮间距相同。",
+      "再看看少掉一个操作按钮时的布局。间距只存在于相邻项之间，最后一个按钮之后不会多出间距。"
+    ],
+    "ja": [
+      "外側と内側の間隔は同じになるか",
+      "プレビューに `gap: 8px` を追加します。配置の前に 2 つの溝が合計 `16px` を使います。残った `64px` を `space-evenly` で配分すると 4 か所に `16px` ずつ加わります。両端の空間は各 `16px` です。内側には溝もあるため各 `24px` です。",
+      "操作ボタンの間隔を一定にするには、Master CSS でグループに `flex flex-wrap justify-center gap(8) px(8)` を使います。行が広がった分は両端に回ります。`px(8)` でインライン軸の両端にもボタン間と同じ最小の間隔を確保します。",
+      "操作が 1 つ減ったときも確認しましょう。溝は隣り合うアイテムの間だけにできるので、最後の操作の後に余分な溝は残りません。"
+    ],
+    "ko": [
+      "바깥과 안쪽 간격을 같게 할 수 있을까?",
+      "미리 보기에 `gap: 8px`을 추가합니다. 정렬 전에 두 간격이 `16px`을 차지합니다. 남은 `64px`을 `space-evenly`로 나누면 네 곳마다 `16px`이 추가됩니다. 바깥에는 각각 `16px`이 남습니다. 안쪽에는 기존 간격까지 더해져 각각 `24px`이 됩니다.",
+      "작업 버튼 사이에 정확한 간격이 필요하면 Master CSS에서 그룹에 `flex flex-wrap justify-center gap(8) px(8)`을 씁니다. 행이 넓어질 때 여분의 공간은 양 끝으로 갑니다. `px(8)`은 인라인 축 양 끝에도 버튼 사이와 같은 최소 간격을 확보합니다.",
+      "작업 하나가 사라지는 경우도 확인하세요. 간격은 이웃한 항목 사이에만 생기므로 마지막 작업 뒤에는 여분의 간격이 남지 않습니다."
+    ],
+    "th": [
+      "ช่องด้านนอกและด้านในเท่ากันได้ไหม",
+      "เพิ่ม `gap: 8px` ในตัวอย่าง ช่องว่างสองช่องใช้พื้นที่ไป `16px` ก่อนจัดแนว เมื่อแบ่ง `64px` ที่เหลือด้วย `space-evenly` จะเพิ่ม `16px` ให้ทั้งสี่ตำแหน่ง พื้นที่นอกจึงกว้างด้านละ `16px` ส่วนด้านในรวมช่องเดิมด้วยจึงกว้างช่องละ `24px`",
+      "หากกลุ่มปุ่มคำสั่งต้องมีระยะห่างแน่นอน ใน Master CSS ใช้ `flex flex-wrap justify-center gap(8) px(8)` กับกลุ่มนั้น เมื่อแถวกว้างขึ้นพื้นที่เพิ่มจะไปอยู่ที่ขอบทั้งสอง ค่า `px(8)` เว้นระยะขั้นต่ำที่ปลายทั้งสองของแกนอินไลน์เท่ากับช่องระหว่างปุ่ม",
+      "ลองดูเมื่อคำสั่งหนึ่งหายไปด้วย ช่องว่างจะเกิดระหว่างรายการที่ติดกันเท่านั้นจึงไม่มีช่องเกินหลังคำสั่งสุดท้าย"
+    ],
+    "css": ".actions {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: center;\n  gap: 8px;\n  padding-inline: 8px;\n}",
+    "html": "<div class=\"actions\">\n  <button type=\"button\">Copy</button>\n  <button type=\"button\">Paste</button>\n  <button type=\"button\">Cut</button>\n</div>",
+    "classes": "flex flex-wrap justify-center gap(8) px(8)"
+  },
+  {
+    "id": "when-controls-grow",
+    "en": [
+      "Why centering seems to stop working",
+      "A search field often has permission to grow. In a `320px` toolbar, three controls with a basis of `64px` and two gaps of `12px` use `216px` to start. Let the first control grow freely and it takes the remaining `104px`. Selecting center has no effect because the row is full.",
+      "Cap the first control at `96px`. It can now take only `32px` more than its basis. The remaining `72px` reach the alignment step. With center alignment, the first and last controls now sit `36px` away from their edges.",
+      "In Master CSS, replace `flex-grow: 1` with `grow(1)` on the input. Remove the class and the first control starts `52px` from the edge. If the group moves, decide whether the field should consume the space or share it with the outer insets."
+    ],
+    "tw": [
+      "為什麼置中看起來失效了？",
+      "搜尋欄位通常可以伸展。假設工具列寬 `320px`，三個控制項的基準尺寸各為 `64px`，兩個間距各為 `12px`，一開始就用了 `216px`。若第一個控制項能自由成長，它會用完剩餘的 `104px`。整行已滿，選擇置中就看不出變化。",
+      "把第一個控制項的上限設為 `96px`。現在它只能比基準尺寸多取 `32px`，還有 `72px` 留到對齊階段。置中後，最外側兩個控制項各距邊緣 `36px`。",
+      "改用 Master CSS 時，移除 `flex-grow: 1`，在輸入框加上 `grow(1)`。再移除這個類別，第一個控制項就會距邊緣 `52px`。若整組開始移動，再決定要讓欄位用完空間，還是留一部分給兩端。"
+    ],
+    "cn": [
+      "为什么居中看起来失效了？",
+      "搜索框通常可以增长。假设工具栏宽 `320px`，三个控件的基准尺寸各为 `64px`，两个间距各为 `12px`，一开始就用了 `216px`。如果第一个控件能自由增长，它会用完剩余的 `104px`。整行已满，选择居中就看不出变化。",
+      "把第一个控件的上限设为 `96px`。现在它只能比基准尺寸多取 `32px`，还有 `72px` 留到对齐阶段。居中后，最外侧两个控件各距边缘 `36px`。",
+      "使用 Master CSS 时，移除 `flex-grow: 1`，在输入框上添加 `grow(1)`。再移除这个类，第一个控件就会距边缘 `52px`。如果整组开始移动，再决定要让字段用完空间，还是留一部分给两端。"
+    ],
+    "ja": [
+      "中央揃えが効かなくなる理由",
+      "検索欄は余白に合わせて広がることがよくあります。幅 `320px` のツールバーで基準サイズが各 `64px` の 3 つのコントロールと `12px` の溝 2 つは、最初に `216px` を使います。最初の欄が自由に伸びると残り `104px` をすべて取ります。行がいっぱいなので中央揃えにしても変化が見えません。",
+      "最初の欄の上限を `96px` にすると、基準サイズより `32px` だけ広がります。配置の段階で `72px` 残るため、中央揃えにすると最初と最後のコントロールが両端から `36px` ずつ離れます。",
+      "Master CSS では `flex-grow: 1` を削除して入力欄に `grow(1)` を付けます。次にそのクラスを外すと、最初の欄は端から `52px` の位置に来ます。全体が動くようなら、欄が空間を使い切るべきか、両端に少し残すべきかを考えましょう。"
+    ],
+    "ko": [
+      "가운데 정렬이 동작하지 않는 것처럼 보이는 이유",
+      "검색창은 여유 공간에 맞춰 늘어날 수 있는 경우가 많습니다. 너비가 `320px`인 도구 모음에서 기준 크기가 각각 `64px`인 컨트롤 세 개와 `12px` 간격 두 개는 처음에 `216px`을 차지합니다. 첫 컨트롤이 자유롭게 늘어나면 남은 `104px`을 모두 씁니다. 행이 가득 차서 가운데 정렬을 선택해도 효과가 없습니다.",
+      "첫 컨트롤의 상한을 `96px`로 정하세요. 이제 기준 크기보다 `32px`만 더 차지합니다. 정렬 단계에 `72px`이 남아 가운데 정렬을 하면 첫 컨트롤과 마지막 컨트롤은 가장자리에서 `36px`씩 떨어집니다.",
+      "Master CSS에서는 `flex-grow: 1`을 지우고 입력란에 `grow(1)`을 붙입니다. 이 클래스를 다시 빼면 첫 컨트롤이 가장자리에서 `52px` 떨어집니다. 그룹이 움직인다면 입력란이 공간을 다 쓸지 양 끝에 일부를 남길지 결정합니다."
+    ],
+    "th": [
+      "ทำไมจัดกึ่งกลางแล้วดูเหมือนไม่มีผล",
+      "ช่องค้นหามักขยายได้ ในแถบเครื่องมือกว้าง `320px` ตัวควบคุมสามตัวที่มีขนาดตั้งต้นตัวละ `64px` และช่องว่างสองช่องกว้างช่องละ `12px` จะใช้ `216px` ตั้งแต่แรก หากตัวแรกขยายได้อิสระก็จะใช้ `104px` ที่เหลือจนหมด เมื่อแถวเต็มแล้วการจัดกึ่งกลางจึงไม่เปลี่ยนอะไร",
+      "จำกัดตัวแรกไว้ที่ `96px` คราวนี้ขยายเกินขนาดตั้งต้นได้แค่ `32px` จึงเหลือ `72px` มาถึงขั้นจัดแนว เมื่อจัดกึ่งกลาง ตัวแรกและตัวสุดท้ายจะอยู่ห่างจากขอบด้านละ `36px`",
+      "ใน Master CSS ลบ `flex-grow: 1` แล้วใส่ `grow(1)` ที่ช่องค้นหา เมื่อนำคลาสนี้ออก ตัวควบคุมแรกจะห่างจากขอบ `52px` หากกลุ่มย้ายตำแหน่ง ให้ตัดสินใจว่าจะให้ช่องใช้พื้นที่ทั้งหมดหรือเหลือส่วนหนึ่งไว้ที่ขอบ"
+    ],
+    "css": ".tools {\n  display: flex;\n  width: 320px;\n  gap: 12px;\n  justify-content: center;\n}\n.tools > * {\n  box-sizing: border-box;\n  flex-basis: 64px;\n  min-width: 0;\n}\n.tools > :first-child {\n  flex-grow: 1;\n  max-width: 96px;\n}",
+    "html": "<div class=\"tools\">\n  <input type=\"search\" aria-label=\"Search\">\n  <button type=\"button\">Find</button>\n  <button type=\"button\">Clear</button>\n</div>",
+    "classes": "grow(1)"
+  },
+  {
+    "id": "split-group",
+    "en": [
+      "Keep two controls together and push away the third",
+      "A document toolbar might keep Undo and Redo together, with Publish at the far end. Equal spacing between all three would separate two related actions. Give Publish an automatic margin at its inline start on a standard flex row. It takes all remaining space before alignment runs. In Master CSS put `mxs-auto` on Publish and `flex gap(12)` on the toolbar.",
+      "With three fixed `64px` controls in the same `320px` row, the automatic margin takes `104px`. The first pair stays `12px` apart. The visible interval before Publish becomes `116px` because the gutter still applies.",
+      "If you also give Redo an automatic start margin, the two margins share the spare space. Inspect all siblings when a button stops moving as far as expected."
+    ],
+    "tw": [
+      "前兩個控制項靠在一起，第三個推到另一端",
+      "文件工具列可以讓「復原」和「重做」靠在一起，把「發布」放在另一端。三者等距會拆開相關操作。在一般水平彈性行中，替「發布」設定自動的行內起始外距，它就會在對齊前吸收所有剩餘空間。Master CSS 把 `mxs-auto` 放在「發布」上，`flex gap(12)` 放在工具列上。",
+      "同樣是 `320px` 的行，三個控制項各固定為 `64px` 時，自動外距會分到 `104px`。前兩者相隔 `12px`。「發布」之前還要算進原有間距，所以看得到的間隔為 `116px`。",
+      "如果也替「重做」設定自動起始外距，兩個外距會平分剩餘空間。按鈕移得沒有預期那麼遠時，請檢查同層的所有項目。"
+    ],
+    "cn": [
+      "让前两个控件靠在一起，把第三个推到另一端",
+      "文档工具栏可以让“撤销”和“重做”靠在一起，把“发布”放在另一端。三者等距会拆开相关操作。在普通水平弹性行中，给“发布”设置自动的行内起始外边距，它就会在对齐前吸收所有剩余空间。Master CSS 把 `mxs-auto` 放在“发布”上，`flex gap(12)` 放在工具栏上。",
+      "同样是 `320px` 的行，三个控件各固定为 `64px` 时，自动外边距会分到 `104px`。前两者相隔 `12px`。“发布”之前还要计入原有间距，所以可见间隔为 `116px`。",
+      "如果也给“重做”设置自动起始外边距，两个外边距会平分剩余空间。按钮移动的距离小于预期时，请检查同级的所有项。"
+    ],
+    "ja": [
+      "2 つをまとめて 3 つ目を反対側に送る",
+      "文書のツールバーで「元に戻す」と「やり直す」をまとめ、「公開」を反対側に置きます。等間隔では関連する操作が離れます。通常の横向きのフレックス行で「公開」のインライン始端側のマージンを自動にすると、配置の前に余白をすべて受け取ります。Master CSS では「公開」に `mxs-auto`、ツールバーに `flex gap(12)` を付けます。",
+      "同じ幅 `320px` の行で 3 つのコントロールを各 `64px` に固定すると、自動マージンは `104px` になります。最初の 2 つは `12px` 離れたままです。「公開」の手前は溝も含めて `116px` 空きます。",
+      "「やり直す」にも同じ自動マージンを付けると、2 つのマージンが余白を分け合います。ボタンが予想ほど移動しないときは兄弟要素をすべて調べましょう。"
+    ],
+    "ko": [
+      "두 컨트롤은 묶고 세 번째는 반대편으로 보내기",
+      "문서 도구 모음에서 실행 취소와 다시 실행은 묶고 게시는 반대쪽에 둘 수 있습니다. 모두 같은 간격으로 두면 관련된 두 작업이 떨어집니다. 기본 가로 플렉스 행에서 게시 버튼의 인라인 시작 쪽 바깥 여백을 자동으로 두면 정렬 전에 모든 여유 공간을 차지합니다. Master CSS에서는 게시 버튼에 `mxs-auto`를, 도구 모음에 `flex gap(12)`을 붙입니다.",
+      "같은 `320px` 행에 각 `64px`로 고정된 컨트롤 세 개를 두면 자동 바깥 여백은 `104px`을 차지합니다. 처음 두 개의 간격은 `12px`입니다. 게시 앞에는 원래 간격까지 합쳐 `116px`이 보입니다.",
+      "다시 실행에도 시작 쪽 자동 바깥 여백을 주면 두 바깥 여백이 공간을 나눕니다. 버튼이 예상보다 덜 움직이면 모든 형제 항목을 검사하세요."
+    ],
+    "th": [
+      "จัดสองปุ่มไว้ด้วยกันแล้วดันปุ่มที่สามไปอีกด้าน",
+      "แถบเครื่องมือเอกสารอาจวางปุ่มเลิกทำและทำซ้ำไว้ด้วยกัน แล้วให้ปุ่มเผยแพร่อยู่ปลายอีกด้าน การเว้นระยะเท่ากันทั้งสามปุ่มจะแยกสองคำสั่งที่เกี่ยวข้องออกจากกัน ในแถวเฟล็กซ์ปกติให้ตั้งระยะขอบนอกทางต้นแกนอินไลน์ของปุ่มเผยแพร่เป็นอัตโนมัติ ระยะนี้จะรับพื้นที่ว่างทั้งหมดก่อนจัดแนว ใน Master CSS ใส่ `mxs-auto` ที่ปุ่มเผยแพร่และ `flex gap(12)` ที่แถบเครื่องมือ",
+      "ในแถวกว้าง `320px` เดิม ถ้าตรึงตัวควบคุมสามตัวไว้ตัวละ `64px` ระยะขอบนอกอัตโนมัติจะได้ `104px` คู่แรกยังห่างกัน `12px` ระยะก่อนปุ่มเผยแพร่ที่เห็นจะเป็น `116px` เพราะรวมช่องว่างเดิมด้วย",
+      "ถ้าให้ปุ่มทำซ้ำมีระยะขอบนอกอัตโนมัติทางต้นด้วย ทั้งสองระยะจะแบ่งพื้นที่ว่างกัน ตรวจรายการพี่น้องทั้งหมดเมื่อปุ่มย้ายได้ไม่ไกลเท่าที่คาด"
+    ],
+    "css": ".editor {\n  display: flex;\n  width: 320px;\n  gap: 12px;\n}\n.editor > button {\n  box-sizing: border-box;\n  flex: 0 0 64px;\n  padding-inline: 0;\n}\n.editor > .publish {\n  margin-inline-start: auto;\n}",
+    "html": "<div class=\"editor\">\n  <button type=\"button\">Undo</button>\n  <button type=\"button\">Redo</button>\n  <button class=\"publish\" type=\"button\">Publish</button>\n</div>",
+    "classes": "mxs-auto flex gap(12)",
+    "source": "https://www.w3.org/TR/css-flexbox-1/#auto-margins"
+  },
+  {
+    "id": "short-final-line",
+    "en": [
+      "What happens to the last line?",
+      "Every wrapped flex line distributes its own remaining space. Suppose a catalogue has five `100px` cards, a `340px` container and a `12px` gap. Three cards fit on the first line. After both gaps it has `16px` to spare. With `space-between` the visible intervals become `20px` each.",
+      "The last two cards take opposite edges on their own line. Their interval is now `140px`. Remove one card and the single remaining item sits at the start because there is no second item to separate. Under `space-evenly` a lone item would be centered.",
+      "If the second line should align to fixed column positions from the first, give the container a grid. A grid can share track positions across rows even when the last row is incomplete."
+    ],
+    "tw": [
+      "最後一行會怎麼排？",
+      "換行後，每個彈性行各自分配剩餘空間。假設目錄有五張寬 `100px` 的卡片，容器寬 `340px`，間距為 `12px`。第一行放得下三張卡片，扣掉兩個間距後還剩 `16px`。使用 `space-between` 時，兩個可見間隔各為 `20px`。",
+      "最後兩張卡片分別靠在自己那一行的兩端，中間相隔 `140px`。再拿掉一張，只剩一個項目，沒有其他項目可分隔，就會留在起點。若採用 `space-evenly`，單一項目則會置中。",
+      "如果第二行也要沿用第一行的欄位位置，可以把容器改成網格。即使最後一列沒有排滿，網格仍能讓各列共用軌道位置。"
+    ],
+    "cn": [
+      "最后一行怎么排？",
+      "换行后，每条弹性行各自分配剩余空间。假设目录中有五张宽 `100px` 的卡片，容器宽 `340px`，间距为 `12px`。第一行放得下三张卡片，扣掉两个间距后还剩 `16px`。使用 `space-between` 时，两个可见间隔各为 `20px`。",
+      "最后两张卡片分别靠在自己那一行的两端，中间相隔 `140px`。再拿掉一张，只剩一个项，没有其他项可分隔，就会留在起点。如果使用 `space-evenly`，单个项则会居中。",
+      "如果第二行也要沿用第一行的列位置，可以把容器改成网格。即使最后一行没有排满，网格仍能让各行共用轨道位置。"
+    ],
+    "ja": [
+      "最終行の配置はどうなるか",
+      "折り返したフレックス行は行ごとに余白を配分します。商品一覧に幅 `100px` のカードが 5 枚あり、コンテナーの幅は `340px`、溝は `12px` とします。最初の行には 3 枚入り、2 つの溝を引いて `16px` 残ります。`space-between` なら見た目の間隔は各 `20px` です。",
+      "最後の 2 枚はその行の両端に並び、間隔は `140px` になります。1 枚を外すと残りは 1 枚だけなので、間隔を取る相手がなく始端に置かれます。`space-evenly` なら 1 枚のカードは中央に置かれます。",
+      "2 行目の列位置を 1 行目と合わせるならグリッドを使いましょう。最終行が埋まらなくても、行をまたいでトラックの位置を共有できます。"
+    ],
+    "ko": [
+      "마지막 줄은 어떻게 배치될까?",
+      "줄바꿈된 플렉스 줄은 남는 공간을 줄마다 따로 나눕니다. 목록에 너비 `100px`인 카드가 다섯 개 있고 컨테이너 너비가 `340px`, 간격이 `12px`이라고 합시다. 첫 줄에 카드 세 개가 들어가고 두 간격을 빼면 `16px`이 남습니다. `space-between`을 쓰면 보이는 간격은 각각 `20px`이 됩니다.",
+      "마지막 두 카드는 둘째 줄 양 끝에 놓입니다. 이제 간격은 `140px`입니다. 한 장을 빼면 남은 카드 하나는 간격을 벌릴 상대가 없어 시작 쪽에 놓입니다. `space-evenly`를 썼다면 카드 하나가 가운데에 놓입니다.",
+      "둘째 줄도 첫 줄의 열 위치를 따라야 한다면 그리드를 쓰세요. 마지막 줄이 다 차지 않아도 여러 행이 트랙 위치를 공유할 수 있습니다."
+    ],
+    "th": [
+      "บรรทัดสุดท้ายจะจัดอย่างไร",
+      "เมื่อเฟล็กซ์ขึ้นบรรทัดใหม่ แต่ละบรรทัดจะกระจายพื้นที่ของตัวเอง สมมติว่ามีการ์ดสินค้าห้าใบกว้างใบละ `100px` ในคอนเทนเนอร์กว้าง `340px` และมีช่องระหว่างรายการ `12px` บรรทัดแรกวางได้สามใบ หักสองช่องแล้วเหลือ `16px` เมื่อใช้ `space-between` ระยะห่างที่เห็นจึงเป็นช่องละ `20px`",
+      "การ์ดสองใบสุดท้ายจะอยู่คนละขอบของบรรทัดตัวเอง ห่างกัน `140px` หากเอาออกหนึ่งใบ การ์ดที่เหลือจะอยู่ทางต้นเพราะไม่มีอีกใบให้เว้นระยะ แต่ถ้าใช้ `space-evenly` รายการเดียวจะอยู่กึ่งกลาง",
+      "ถ้าอยากให้คอลัมน์ของบรรทัดที่สองตรงกับบรรทัดแรก ให้เปลี่ยนคอนเทนเนอร์เป็นกริด กริดใช้ตำแหน่งแทร็กร่วมกันข้ามแถวได้แม้แถวสุดท้ายจะไม่เต็ม"
+    ],
+    "css": ".catalogue {\n  display: flex;\n  flex-wrap: wrap;\n  width: 340px;\n  gap: 12px;\n  justify-content: space-between;\n}\n.catalogue > * {\n  box-sizing: border-box;\n  flex: 0 0 100px;\n}",
+    "html": "<div class=\"catalogue\">\n  <span>A</span>\n  <span>B</span>\n  <span>C</span>\n  <span>D</span>\n  <span>E</span>\n</div>"
+  },
+  {
+    "id": "logical-start",
+    "en": [
+      "Choose between start and flex-start",
+      "In a standard row the two values usually look identical. To see the difference, use `row-reverse` in the left-to-right preview. With `start` the group stays on the left because that is the inline start. Within the group the order is now C, B, A from left to right. With `flex-start` the group moves to the right because the reversal changed the main start. In Master CSS compare `justify-start` with `(justify-content:flex-start)`.",
+      "A column changes the axis itself. In horizontal writing, `justify-content` now controls the vertical placement of the group. A column only as tall as its contents has no extra height to distribute. Try giving it a minimum height.",
+      "Avoid reversing the visual order to fix a misplaced action. Check the order in the markup and test keyboard navigation, especially when the controls represent successive steps."
+    ],
+    "tw": [
+      "區分 start 與 flex-start",
+      "一般彈性行中，兩者看起來通常相同。在由左至右的預覽中改用 `row-reverse` 就能看出差別。`start` 讓整組留在左側，因為那是行內起點。組內從左到右的順序變成 C、B、A。`flex-start` 則讓整組移到右側，因為反轉改變了主軸起點。Master CSS 可比較 `justify-start` 與 `(justify-content:flex-start)`。",
+      "改成直欄會改變軸向本身。橫排文字下，`justify-content` 現在控制整組的垂直位置。若欄位剛好只有內容那麼高，就沒有多餘高度可分配。試著替它設定最小高度。",
+      "若操作按鈕放錯位置，請避免直接反轉顯示順序。先確認標記裡的順序，再測試鍵盤導覽。控制項代表連續步驟時尤其重要。"
+    ],
+    "cn": [
+      "区分 start 和 flex-start",
+      "普通弹性行中，二者看起来通常相同。在从左向右的预览中改用 `row-reverse` 就能看出区别。`start` 让整组留在左侧，因为那是行内起点。组内从左到右的顺序变成 C、B、A。`flex-start` 则让整组移到右侧，因为反转改变了主轴起点。Master CSS 可以比较 `justify-start` 和 `(justify-content:flex-start)`。",
+      "改为纵向排列会改变轴向本身。横排文字下，`justify-content` 现在控制整组的垂直位置。如果列刚好只有内容那么高，就没有多余高度可供分配。可以试着设置最小高度。",
+      "如果操作按钮放错位置，请避免直接反转显示顺序。先确认标记中的顺序，再测试键盘导航。控件代表连续步骤时尤其重要。"
+    ],
+    "ja": [
+      "start と flex-start を使い分ける",
+      "通常の横並びでは同じに見えることが多いので、左から右に読むプレビューを `row-reverse` に変えて比べます。`start` はインライン始端である左に全体を置きます。グループ内は左から C、B、A の順です。`flex-start` では反転によって主軸の始端が変わるので、全体が右に移動します。Master CSS では `justify-start` と `(justify-content:flex-start)` を比べてください。",
+      "縦並びにすると軸自体が変わります。横書きなら `justify-content` はグループの縦位置に作用します。内容と同じ高さしかない列には配分する余白がありません。最小の高さを指定してみましょう。",
+      "操作ボタンの位置を直すために表示順を反転するのは避けます。マークアップの順序を確認してキーボードでたどってください。連続する手順を表すコントロールでは特に重要です。"
+    ],
+    "ko": [
+      "start와 flex-start 구분하기",
+      "기본 행에서는 두 값이 대개 같아 보입니다. 차이를 보려면 왼쪽에서 오른쪽으로 읽는 미리 보기에 `row-reverse`를 적용하세요. `start`에서는 인라인 시작이 왼쪽이므로 그룹이 왼쪽에 남습니다. 그룹 안에서는 왼쪽부터 C, B, A 순서가 됩니다. `flex-start`에서는 반전으로 주축 시작이 바뀌므로 그룹이 오른쪽으로 갑니다. Master CSS에서 `justify-start`와 `(justify-content:flex-start)`를 비교하세요.",
+      "세로 열로 바꾸면 축 자체가 달라집니다. 가로쓰기에서는 이제 `justify-content`가 그룹의 세로 위치를 정합니다. 콘텐츠만큼만 높은 열에는 분배할 여유 높이가 없습니다. 최소 높이를 지정해 보세요.",
+      "작업 버튼 위치를 고치려고 표시 순서를 뒤집는 일은 피하세요. 마크업 순서를 확인하고 키보드 탐색을 시험하세요. 특히 컨트롤이 연속된 단계를 나타낼 때 중요합니다."
+    ],
+    "th": [
+      "แยก start กับ flex-start",
+      "เมื่อเรียงแถวตามปกติทั้งสองค่ามักดูเหมือนกัน ลองใช้ `row-reverse` ในตัวอย่างที่อ่านจากซ้ายไปขวา เมื่อใช้ `start` กลุ่มยังอยู่ซ้ายเพราะเป็นต้นแกนอินไลน์ ลำดับในกลุ่มจากซ้ายไปขวากลายเป็น C, B, A ส่วน `flex-start` จะย้ายกลุ่มไปทางขวาเพราะการกลับทิศเปลี่ยนจุดต้นแกนหลัก ใน Master CSS ลองเทียบ `justify-start` กับ `(justify-content:flex-start)`",
+      "เมื่อเปลี่ยนเป็นคอลัมน์ แกนเองก็เปลี่ยนไป ในการเขียนแนวนอน `justify-content` จะควบคุมตำแหน่งแนวตั้งของกลุ่ม หากคอลัมน์สูงเท่าเนื้อหาพอดีก็ไม่มีความสูงเหลือให้กระจาย ลองกำหนดความสูงขั้นต่ำ",
+      "หลีกเลี่ยงการกลับลำดับที่แสดงเพื่อแก้ปุ่มที่อยู่ผิดที่ ตรวจลำดับในมาร์กอัปและทดสอบการใช้แป้นพิมพ์ โดยเฉพาะเมื่อตัวควบคุมแสดงขั้นตอนที่ต่อกัน"
+    ],
+    "classes": "justify-start (justify-content:flex-start)",
+    "source": "https://www.w3.org/TR/css-align-3/#positional-values"
+  },
+  {
+    "id": "grid-track-group",
+    "en": [
+      "Center a pair of grid tracks",
+      "In Grid, the alignment subject is the set of columns along the inline axis. This photo strip reserves two `96px` columns and one `16px` gutter. A `320px` container has `112px` left, so centering starts the first column `56px` from the edge. To align a small caption inside that column, use `justify-items` on the grid or `justify-self` on the caption.",
+      "Change both columns to `1fr`. For small contents, each column now gets `152px` during track sizing. There is no room left to center the tracks. If you want leftover space to widen columns, `normal` behaves like stretch for the grid’s alignment, and tracks with an automatic maximum can expand. Fixed tracks keep their size."
+    ],
+    "tw": [
+      "將兩條網格軌道整組置中",
+      "在 Grid 中，沿行內軸對齊的是整組欄軌道。這個相片列保留兩欄各 `96px` 和一道 `16px` 的間距。容器寬 `320px`，還剩 `112px`，所以置中後第一欄距邊緣 `56px`。若要對齊欄內的小圖說，可以在網格上用 `justify-items`，或在圖說上用 `justify-self`。",
+      "把兩欄都改成 `1fr`。內容較少時，計算軌道尺寸就會讓每欄分到 `152px`，不再有空間移動整組軌道。如果希望用剩餘空間加寬各欄，網格對齊的 `normal` 和伸展行為相同，最大尺寸為自動的軌道可以擴張。固定軌道則維持原有尺寸。"
+    ],
+    "cn": [
+      "将两条网格轨道整体居中",
+      "在网格中，沿行内轴对齐的是整组列轨道。这排照片保留两列各 `96px` 和一道 `16px` 的间距。容器宽 `320px`，还剩 `112px`，所以居中后第一列距边缘 `56px`。要对齐列内的小图注，可以在网格上用 `justify-items`，或在图注上用 `justify-self`。",
+      "把两列都改成 `1fr`。内容较少时，计算轨道尺寸就会让每列分到 `152px`，不再有空间移动整组轨道。如果希望用剩余空间加宽各列，网格对齐的 `normal` 和拉伸行为相同，最大尺寸为自动的轨道可以扩张。固定轨道则保持原有尺寸。"
+    ],
+    "ja": [
+      "グリッドの 2 列をまとめて中央に置く",
+      "グリッドではインライン軸に沿って列全体を配置します。この写真の並びでは幅 `96px` の列を 2 つと `16px` の溝を 1 つ確保します。幅 `320px` のコンテナーには `112px` 残るので、中央揃えにすると最初の列は端から `56px` の位置で始まります。列内の短い説明を揃えるにはグリッドの `justify-items` または説明の `justify-self` を使います。",
+      "両列を `1fr` に変えましょう。内容が小さければサイズ計算で各列は `152px` になり、トラック全体を動かす余白は残りません。余白で列を広げたい場合、グリッドの配置では `normal` が伸縮の動作になり、最大サイズが自動のトラックが伸びます。固定サイズのトラックは幅を保ちます。"
+    ],
+    "ko": [
+      "그리드 두 열을 묶어 가운데 놓기",
+      "그리드에서는 인라인 축을 따라 열 전체를 정렬합니다. 이 사진 묶음은 너비가 `96px`인 열 두 개와 `16px` 간격 하나를 확보합니다. 너비 `320px`인 컨테이너에는 `112px`이 남아서 가운데 정렬 시 첫 열은 가장자리에서 `56px` 떨어져 시작합니다. 해당 열 안의 작은 캡션을 정렬하려면 그리드에 `justify-items`를 쓰거나 캡션에 `justify-self`를 쓰세요.",
+      "두 열을 모두 `1fr`로 바꾸세요. 콘텐츠가 작으면 트랙 크기 계산 중 각 열이 `152px`을 차지해 트랙을 가운데로 움직일 여유가 없습니다. 남는 공간으로 열을 넓히려면 그리드 정렬의 `normal`은 늘리기로 동작하므로 최대 크기가 자동인 트랙이 늘어날 수 있습니다. 고정 트랙은 크기를 유지합니다."
+    ],
+    "th": [
+      "จัดสองคอลัมน์ของกริดไว้กึ่งกลางเป็นกลุ่ม",
+      "ในกริด สิ่งที่จัดตามแกนอินไลน์คือคอลัมน์ทั้งกลุ่ม แถบภาพนี้กันไว้สองคอลัมน์กว้างคอลัมน์ละ `96px` และช่องว่างหนึ่งช่อง `16px` ในคอนเทนเนอร์กว้าง `320px` จะเหลือ `112px` เมื่อจัดกึ่งกลาง คอลัมน์แรกจึงเริ่มห่างจากขอบ `56px` หากต้องการจัดคำบรรยายสั้นภายในคอลัมน์นั้น ให้ใช้ `justify-items` ที่กริดหรือ `justify-self` ที่คำบรรยาย",
+      "เปลี่ยนทั้งสองคอลัมน์เป็น `1fr` ถ้าเนื้อหามีขนาดเล็ก แต่ละคอลัมน์จะได้ `152px` ในขั้นคำนวณขนาดแทร็ก จึงไม่เหลือพื้นที่ให้จัดกลุ่มแทร็กเข้ากลาง ถ้าต้องการใช้พื้นที่ที่เหลือขยายคอลัมน์ ค่า `normal` ในการจัดแนวกริดทำงานเหมือนการยืด แทร็กที่มีขนาดสูงสุดเป็นอัตโนมัติจึงขยายได้ ส่วนแทร็กขนาดคงที่จะคงขนาดเดิม"
+    ],
+    "css": ".photos {\n  display: grid;\n  width: 320px;\n  grid-template-columns: repeat(2, 96px);\n  column-gap: 16px;\n  justify-content: center;\n}",
+    "html": "<div class=\"photos\">\n  <span>Sunrise</span>\n  <span>Sunset</span>\n</div>",
+    "source": "https://www.w3.org/TR/css-grid-2/#grid-align"
+  },
+  {
+    "id": "overflow-fallback",
+    "en": [
+      "Keep the first control reachable",
+      "Set `flex: none` on all three preview labels and reduce the row width to `96px`. They still require `120px`. In an ordinary non-scrolling row, forcing them to center can place the first label `12px` before the start edge. Clipping that edge could hide the beginning of the first label.",
+      "Request `safe center` to center when there is enough space and fall back to start when the items overflow. In Master CSS the class is `(justify-content:safe_center)`. This moves the excess to the end, so you still need to decide how to handle it. Allow wrapping where possible or provide accessible scrolling for controls that must stay in one row.",
+      "Test the longest translation at enlarged text sizes. Navigate with Tab in both directions and check each focused control, including its full label and the focus indicator."
+    ],
+    "tw": [
+      "確保第一個控制項仍可操作",
+      "在預覽的三個標籤都設定 `flex: none`，再將整行寬度縮到 `96px`。它們仍需要 `120px`。在一般不可捲動的行內，強制置中可能讓第一個標籤超出起始邊緣 `12px`。若該側被裁切，第一個標籤的開頭就看不到了。",
+      "使用 `safe center`，空間足夠時置中，項目溢位時改為靠起點。Master CSS 的類別是 `(justify-content:safe_center)`。這只會把超出的部分移到末端，仍需決定如何處理。若可行就允許換行，必須保持一行的控制項則要提供方便操作的捲動方式。",
+      "放大文字，測試最長的翻譯。用 Tab 鍵正向和反向走過控制項，確認每個取得焦點的控制項都能看見完整標籤與焦點指示。"
+    ],
+    "cn": [
+      "确保第一个控件仍可操作",
+      "给预览中的三个标签都设置 `flex: none`，再将整行宽度缩到 `96px`。它们仍需要 `120px`。在普通不可滚动的行中，强制居中可能让第一个标签超出起始边缘 `12px`。如果该侧被裁剪，第一个标签的开头就看不到了。",
+      "使用 `safe center`，空间足够时居中，项溢出时改为靠起点。Master CSS 的类名是 `(justify-content:safe_center)`。这只会把超出的部分移到末端，仍需决定如何处理。如果可行就允许换行，必须保持一行的控件则要提供便于操作的滚动方式。",
+      "放大文字，测试最长的翻译。用 Tab 键正向和反向走过控件，确认每个获得焦点的控件都能看见完整的标签和焦点指示。"
+    ],
+    "ja": [
+      "最初のコントロールを操作できるようにする",
+      "プレビューの 3 つのラベルに `flex: none` を指定して行の幅を `96px` にします。必要な幅は `120px` です。スクロールしない通常の行で中央揃えを強制すると、最初のラベルが始端より `12px` 手前に出ることがあります。そこで切り取ると最初の文字が見えなくなります。",
+      "`safe center` なら空間があるときに中央揃え、はみ出すときに始端揃えになります。Master CSS のクラスは `(justify-content:safe_center)` です。終端側のはみ出しは残るので対処が必要です。可能なら折り返しを許し、1 行を維持したい場合は操作しやすいスクロールを用意します。",
+      "最も長い翻訳で文字を大きくして試します。Tab キーで前後にたどり、フォーカス中の各コントロールのラベル全体とフォーカス表示を確認しましょう。"
+    ],
+    "ko": [
+      "첫 컨트롤에 접근할 수 있게 하기",
+      "미리 보기의 세 레이블에 `flex: none`을 지정하고 행 너비를 `96px`로 줄이세요. 여전히 `120px`이 필요합니다. 스크롤되지 않는 일반 행에서 무조건 가운데 정렬하면 첫 레이블이 시작 가장자리보다 `12px` 앞에 놓일 수 있습니다. 그곳을 잘라내면 첫 레이블의 앞부분이 가려집니다.",
+      "`safe center`로 공간이 충분할 때는 가운데에 놓고 넘치면 시작 쪽에 맞춥니다. Master CSS 클래스는 `(justify-content:safe_center)`입니다. 넘친 부분은 끝으로 옮겨질 뿐이므로 처리 방법도 정해야 합니다. 가능하면 줄바꿈을 허용하고 한 줄을 유지해야 한다면 접근 가능한 스크롤을 제공하세요.",
+      "가장 긴 번역문을 큰 글자로 시험하세요. Tab 키로 양방향을 이동하며 포커스가 있는 각 컨트롤의 레이블 전체와 포커스 표시를 확인하세요."
+    ],
+    "th": [
+      "ให้ยังใช้งานตัวควบคุมแรกได้",
+      "ตั้ง `flex: none` ให้ป้ายทั้งสามในตัวอย่าง แล้วลดความกว้างแถวเหลือ `96px` ป้ายยังต้องใช้ `120px` ในแถวธรรมดาที่เลื่อนไม่ได้ การบังคับให้อยู่กึ่งกลางอาจทำให้ป้ายแรกยื่นเลยขอบต้นไป `12px` หากตัดส่วนนี้ออก ต้นข้อความในป้ายแรกอาจหายไป",
+      "ใช้ `safe center` เพื่อจัดกึ่งกลางเมื่อมีพื้นที่พอและกลับไปชิดด้านต้นเมื่อรายการล้น คลาสใน Master CSS คือ `(justify-content:safe_center)` วิธีนี้เพียงย้ายส่วนเกินไปด้านท้ายจึงยังต้องตัดสินใจว่าจะจัดการอย่างไร หากทำได้ให้ขึ้นบรรทัดใหม่ หรือจัดให้เลื่อนดูได้อย่างเข้าถึงได้เมื่อตัวควบคุมต้องอยู่ในแถวเดียว",
+      "ทดสอบคำแปลที่ยาวที่สุดเมื่อขยายข้อความ ใช้ Tab เลื่อนไปทั้งสองทิศทาง ตรวจป้ายทั้งหมดและเส้นแสดงโฟกัสของตัวควบคุมแต่ละตัวที่ได้รับโฟกัส"
+    ],
+    "classes": "(justify-content:safe_center)",
+    "source": "https://www.w3.org/TR/css-align-3/#overflow-values"
+  }
+]

@@ -1,0 +1,127 @@
+[
+  {
+    "id": "slide-clock",
+    "en": [
+      "Read the clock from the click",
+      "The tile D moves 120px per second while its transition is active. A delay shifts the part of this timeline you can watch. Compare each setting 250ms after checking the box, starting from rest and allowing each trial to finish.",
+      "With a positive half-second delay D has yet to move. With no delay it has traveled 30px. With a negative half-second delay it has already traveled 90px. The last value follows from 750ms of effective progress at a constant speed.",
+      "A negative delay skips time. If you change the easing from `linear` to `ease-in`, the same skipped time covers less distance near the beginning."
+    ],
+    "tw": [
+      "從點擊時刻開始計時",
+      "方塊 D 在轉場進行時每秒移動 120px。延遲會改變你能看到的時間片段。從靜止開始，分別比較勾選後 250ms 的位置，每次都等轉場結束再測下一次。",
+      "正延遲半秒時，D 還沒移動。沒有延遲時，D 已移動 30px。負延遲半秒時，D 已走了 90px，因為等速移動的有效時間已達 750ms。",
+      "負延遲跳過的是時間。若將緩動方式從 `linear` 改成 `ease-in`，起步時跳過相同的時間，涵蓋的距離就會較短。"
+    ],
+    "cn": [
+      "从点击时刻开始计时",
+      "方块 D 在过渡进行时每秒移动 120px。延迟会改变你能看到的时间片段。请从静止开始，分别比较选中后 250ms 的位置，每次都等过渡结束再测下一次。",
+      "正延迟半秒时，D 还没移动。没有延迟时，D 已经移动 30px。负延迟半秒时，D 已经走了 90px，因为匀速移动的有效时间已达到 750ms。",
+      "负延迟跳过的是时间。如果把缓动方式从 `linear` 改为 `ease-in`，起步时跳过相同的时间，覆盖的距离就会更短。"
+    ],
+    "ja": [
+      "クリックからの時間を測る",
+      "D は移動中に毎秒 120px 進みます。遅延によって、この時間軸のどこから動きが見えるかが変わります。毎回静止状態から始め、チェックしてから 250ms 後の位置を比べます。次の試行は動きが終わってから始めてください。",
+      "正の遅延が 0.5 秒なら D はまだ動きません。遅延なしでは 30px、負の遅延が 0.5 秒なら 90px 進んでいます。最後の例では等速で 750ms 進んだことになるためです。",
+      "負の遅延が飛ばすのは時間です。`linear` から `ease-in` に変えると、最初に同じ時間を飛ばしても進む距離は短くなります。"
+    ],
+    "ko": [
+      "클릭 시점부터 시간 재기",
+      "타일 D는 전환이 진행되는 동안 초당 120px 이동합니다. 지연 시간은 이 시간축에서 볼 수 있는 구간을 바꿉니다. 정지 상태에서 시작해 선택 후 250ms 시점의 위치를 비교하고, 한 번의 전환이 끝나면 다음 설정을 시험합니다.",
+      "지연 시간이 `500ms`라면 D는 아직 움직이지 않았습니다. 지연이 없으면 30px, 지연 시간이 `-500ms`라면 이미 90px 이동한 상태입니다. 마지막 경우는 일정한 속도로 750ms 진행한 결과입니다.",
+      "음의 지연은 시간을 건너뜁니다. 속도 함수를 `linear`에서 `ease-in`으로 바꾸면 초반에 같은 시간을 건너뛰어도 이동한 거리가 짧아집니다."
+    ],
+    "th": [
+      "เริ่มจับเวลาตั้งแต่คลิก",
+      "แผ่น D เลื่อน 120px ต่อวินาทีในช่วงที่กำลังเคลื่อน เวลาหน่วงเปลี่ยนช่วงของเส้นเวลาที่มองเห็น เริ่มจากหยุดนิ่งแล้วเปรียบเทียบตำแหน่งหลังเลือก 250ms ในแต่ละค่า รอให้จบก่อนทดสอบครั้งต่อไป",
+      "เมื่อหน่วงครึ่งวินาที D ยังไม่ขยับ หากไม่หน่วงจะเลื่อนไป 30px หากหน่วงติดลบครึ่งวินาทีจะเลื่อนไปแล้ว 90px เพราะเท่ากับเคลื่อนที่ด้วยความเร็วคงที่มา 750ms",
+      "เวลาหน่วงติดลบข้ามช่วงเวลา หากเปลี่ยนจังหวะจาก `linear` เป็น `ease-in` การข้ามเวลาเท่ากันในช่วงเริ่มต้นจะครอบคลุมระยะทางน้อยลง"
+    ]
+  },
+  {
+    "id": "finish-times",
+    "keys": [
+      "500ms",
+      "0s",
+      "-500ms",
+      "-1s"
+    ],
+    "en": [
+      "Predict when D will finish",
+      "Wait for half a second and then complete the full slide. The destination is reached 1.5 seconds after the click.",
+      "Begin immediately and use the whole second.",
+      "Start halfway through and finish 500ms after the click. The first visible position is already near the center.",
+      "The skipped second equals the entire duration. No transition starts, so the destination appears immediately."
+    ],
+    "tw": [
+      "預測 D 何時抵達終點",
+      "等待半秒，再完成整段滑動。從點擊到抵達終點共 1.5 秒。",
+      "立刻開始，使用完整的一秒。",
+      "從中途開始，點擊後 500ms 抵達終點。一開始看到的位置已接近中央。",
+      "跳過的一秒等於全部時長。轉場不會啟動，直接顯示終點狀態。"
+    ],
+    "cn": [
+      "预测 D 何时抵达终点",
+      "等待半秒，再完成整段滑动。从点击到抵达终点共 1.5 秒。",
+      "立即开始，使用完整的一秒。",
+      "从中途开始，点击后 500ms 抵达终点。一开始看到的位置已接近中央。",
+      "跳过的一秒等于全部时长。过渡不会启动，直接显示终点状态。"
+    ],
+    "ja": [
+      "D が終点に着く時刻を予測する",
+      "0.5 秒待ってから全区間を移動します。クリックから到着まで 1.5 秒です。",
+      "すぐに始めて 1 秒全体を使います。",
+      "途中から始め、クリックから 500ms 後に到着します。最初に見える位置はすでに中央付近です。",
+      "飛ばす 1 秒が所要時間と等しいのでトランジションは始まらず、すぐ終点に移ります。"
+    ],
+    "ko": [
+      "D가 도착하는 시점 예측하기",
+      "0.5초를 기다린 뒤 전 구간을 이동합니다. 클릭 후 1.5초에 도착합니다.",
+      "즉시 시작하고 1초를 온전히 사용합니다.",
+      "중간부터 시작해 클릭 후 500ms에 도착합니다. 처음 보이는 위치가 이미 중앙 부근입니다.",
+      "건너뛴 1초가 전체 지속 시간과 같습니다. 전환이 시작되지 않아 끝 상태가 즉시 나타납니다."
+    ],
+    "th": [
+      "คาดเวลาไปถึงปลายทางของ D",
+      "รอครึ่งวินาทีแล้วเลื่อนจนครบระยะ ถึงปลายทางหลังคลิก 1.5 วินาที",
+      "เริ่มทันทีและใช้เวลาหนึ่งวินาทีเต็ม",
+      "เริ่มจากครึ่งทางและจบหลังคลิก 500ms ตำแหน่งแรกที่เห็นอยู่ใกล้กึ่งกลางแล้ว",
+      "หนึ่งวินาทีที่ข้ามเท่ากับระยะเวลาทั้งหมด จึงไม่เกิดทรานซิชันและเห็นสถานะปลายทางทันที"
+    ]
+  },
+  {
+    "id": "one-way-wait",
+    "en": [
+      "Delay only the decoration",
+      "A row of links can show an extra underline after the pointer rests for 180ms. Putting the delay on the hover rule makes that wait apply only on entry. If the pointer moves away before the wait expires, the line never expands. Leaving a fully highlighted link starts its return immediately.",
+      "Give keyboard focus the same line without the wait. Keep the ordinary focus indicator visible and the link usable throughout. A delay on the decoration should never delay clicking or reading the link."
+    ],
+    "tw": [
+      "只讓裝飾效果等待",
+      "一排連結可在游標停留 180ms 後額外顯示一條底線。將延遲設在懸停規則上，只有移入時才需要等待。若游標提早離開，線條就不會展開。等連結完全醒目後再移開游標，底線會立即開始收回。",
+      "鍵盤聚焦時也顯示這條線，但省去等待。保留原本的焦點指示框，讓連結全程都能操作。裝飾效果的延遲不應妨礙點擊或閱讀連結。"
+    ],
+    "cn": [
+      "只延迟装饰效果",
+      "一排链接可以在指针停留 180ms 后额外显示一条下划线。把延迟设在悬停规则上，只有移入时才需要等待。如果指针提前离开，线条就不会展开。等链接完全突出显示后再移开指针，下划线会立即开始收回。",
+      "键盘聚焦时也显示同一条线，但省去等待。保留原本的焦点指示框，确保链接始终可用。装饰效果的延迟不应该妨碍点击或阅读链接。"
+    ],
+    "ja": [
+      "装飾だけを遅らせる",
+      "リンクの一覧で、ポインターが 180ms とどまったときに追加の下線を出せます。ホバー時の規則に遅延を書くと入るときだけ待ちます。待ち時間中にポインターを外せば線は伸びません。完全に伸びてから外すとすぐに縮み始めます。",
+      "キーボードのフォーカスでは同じ線を待ち時間なしで表示します。通常のフォーカス表示を残し、常にリンクを操作できるようにします。装飾の遅延でクリックや読み取りを遅らせないようにします。"
+    ],
+    "ko": [
+      "장식만 늦추기",
+      "링크가 나열되어 있다면 포인터가 180ms 머문 뒤 밑줄을 하나 더 표시할 수 있습니다. 호버 규칙에 지연을 지정하면 들어올 때만 기다립니다. 지연이 끝나기 전에 포인터를 빼면 선은 늘어나지 않습니다. 선이 다 늘어난 뒤 포인터를 빼면 즉시 줄어들기 시작합니다.",
+      "키보드로 초점을 주면 기다리지 않고 같은 선을 표시합니다. 기존 초점 표시를 유지하고 링크를 언제든 쓸 수 있게 합니다. 장식을 늦추더라도 클릭하거나 읽는 데 지장이 없어야 합니다."
+    ],
+    "th": [
+      "หน่วงเฉพาะส่วนตกแต่ง",
+      "ในแถวลิงก์อาจแสดงเส้นใต้เพิ่มเมื่อตัวชี้ค้าง 180ms การใส่เวลาหน่วงในกฎเมื่อชี้ทำให้รอเฉพาะตอนเข้า หากเลื่อนตัวชี้ออกก่อนครบเวลา เส้นจะไม่ยืด หากเลื่อนออกหลังเส้นยืดเต็มที่แล้ว เส้นจะเริ่มหดกลับทันที",
+      "เมื่อรับโฟกัสผ่านแป้นพิมพ์ ให้แสดงเส้นเดียวกันโดยไม่ต้องรอ คงกรอบโฟกัสปกติไว้และให้ลิงก์ใช้งานได้ตลอด การหน่วงส่วนตกแต่งไม่ควรทำให้ต้องรอคลิกหรืออ่านข้อความ"
+    ],
+    "css": ".item {\n  display: inline-block;\n}\n.item::after {\n  content: \"\";\n  display: block;\n  height: 2px;\n  background: currentColor;\n  scale: 0 1;\n  transition: scale 120ms ease-out;\n}\n.item:hover::after {\n  scale: 1;\n  transition-delay: 180ms;\n}\n.item:focus-visible::after {\n  scale: 1;\n  transition-delay: 0s;\n}\n@media (prefers-reduced-motion: reduce) {\n  .item::after { transition-property: none; }\n}",
+    "html": "<a class=\"item\" href=\"#details\">Details</a>\n<section id=\"details\">42</section>"
+  }
+]

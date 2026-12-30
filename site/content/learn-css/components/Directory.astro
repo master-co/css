@@ -2,11 +2,25 @@
 import Link from '@master/internal-site/components/Link.svelte'
 import { siteOf } from '@master/internal-site/astro/site-context'
 import { articles, describe } from '~/site/learn/catalog'
+import { supplement } from '~/site/learn/directory'
+import { searchPhrases } from '~/site/learn/queries'
+import { chapterClasses, utilityNames } from '~/site/utils/learn-identifiers'
 
-interface Props { kind: 'principle' | 'diagnostic' | 'recipe' }
+interface Props { kind: 'principle' | 'diagnostic' | 'recipe', title?: string }
 const { locale } = siteOf(Astro)
-const items = articles.filter(article => article.kind === Astro.props.kind).map(article => describe(article, locale))
+const { kind, title: featured } = Astro.props
+const items = articles.filter(article => article.kind === kind).map(article => {
+  const { id, title, url, property } = describe(article, locale)
+  const queries = [property, article.classes, ...searchPhrases(id, locale), ...chapterClasses(article)]
+  return { id, title, url, aliases: [...new Set(queries)].join('\n') }
+})
+const [id] = supplement(kind)
+if (id && featured) items.unshift({ id, title: featured, url: '/learn-css/' + id, aliases: searchPhrases(id, locale).join('\n') })
 ---
-<ul>
-  {items.map(({ url, title }) => <li><Link href={url}>{title}</Link></li>)}
-</ul>
+<div class="documentation-index">
+  <ul class="documentation-index-links" data-columns>
+    {items.map(({ id, url, title, aliases }) => (
+      <li data-lesson={id} data-aliases={aliases} data-utilities={utilityNames(id).join('\n') || undefined}><Link href={url}><b>{title}</b></Link></li>
+    ))}
+  </ul>
+</div>

@@ -1,0 +1,395 @@
+[
+  {
+    "id": "read-the-box-diagram",
+    "en": [
+      "Compare the text with its background",
+      "A has one line of text with a `20px` line height and `6px` of padding at the top and bottom. With `height: auto` that adds up to `32px`. Its parent has a definite content height of `120px`. Select `100%` and the blue strip now reaches the bottom of the parent.",
+      "The class `h-full` sets the height on A. It does not enlarge the letter or move the line to the middle. Because A uses `border-box`, the content area is now `108px` tall. Try `50%`. The whole strip becomes `60px` tall while its line height stays the same. For vertical centering, choose how to align the content inside those bounds."
+    ],
+    "tw": [
+      "比較文字和背景的高度",
+      "A 有一行文字，行高 `20px`，上下內距各 `6px`。使用 `height: auto` 時，合計為 `32px`。父元素的內容高度已確定為 `120px`。選擇 `100%` 後，藍色長條就會延伸到父元素底部。",
+      "類別 `h-full` 在 A 上設定高度，不會放大字母或把文字行移到中間。因為 A 採用 `border-box`，現在的內容區高 `108px`。試試 `50%`，整個長條會變成 `60px` 高，行高則維持不變。若要垂直置中，請另外決定內容在這個範圍內的對齊方式。"
+    ],
+    "cn": [
+      "比较文字和背景的高度",
+      "A 有一行文字，行高 `20px`，上下内边距各 `6px`。使用 `height: auto` 时，合计为 `32px`。父元素的内容高度已确定为 `120px`。选择 `100%` 后，蓝色长条就会延伸到父元素底部。",
+      "类 `h-full` 在 A 上设置高度，不会放大字母或把文本行移到中间。因为 A 采用 `border-box`，现在的内容区高 `108px`。试试 `50%`，整个长条会变成 `60px` 高，行高则保持不变。若要垂直居中，请另外决定内容在这个范围内的对齐方式。"
+    ],
+    "ja": [
+      "文字と背景の高さを比べる",
+      "A には行の高さが `20px` のテキストが 1 行あり、上下のパディングは各 `6px` です。`height: auto` では合計 `32px` です。親の内容の高さは `120px` に確定しています。`100%` を選ぶと青い帯は親の下端まで伸びます。",
+      "`h-full` は A の高さを設定します。文字が大きくなったり行が中央に移ったりはしません。A は `border-box` なので内容領域の高さは `108px` です。`50%` を試すと帯全体は `60px` になり、行の高さは変わりません。上下中央に寄せるには、この範囲内での内容の配置を別に指定します。"
+    ],
+    "ko": [
+      "글자와 배경의 높이 비교하기",
+      "A에는 줄 높이가 `20px`인 텍스트 한 줄과 위아래 각각 `6px`의 안쪽 여백이 있습니다. `height: auto`이면 합계 `32px`입니다. 부모의 내용 높이는 `120px`로 확정되어 있습니다. `100%`를 선택하면 파란 띠가 부모 아래쪽까지 닿습니다.",
+      "`h-full` 클래스는 A에 높이를 설정합니다. 글자가 커지거나 줄이 가운데로 움직이지는 않습니다. A가 `border-box`를 사용하므로 이제 내용 영역 높이는 `108px`입니다. `50%`를 사용해 보세요. 띠 전체 높이는 `60px`이 되고 줄 높이는 그대로입니다. 세로 가운데 정렬을 하려면 이 공간 안의 내용 정렬 방법을 따로 선택하세요."
+    ],
+    "th": [
+      "เทียบความสูงของข้อความกับพื้นหลัง",
+      "A มีข้อความหนึ่งบรรทัดสูง `20px` และระยะขอบในด้านบนและล่างด้านละ `6px` เมื่อใช้ `height: auto` รวมเป็น `32px` องค์ประกอบแม่มีความสูงเนื้อหาแน่นอน `120px` เมื่อเลือก `100%` แถบสีฟ้าจะยาวถึงด้านล่างขององค์ประกอบแม่",
+      "คลาส `h-full` กำหนดความสูงที่ A โดยไม่ขยายตัวอักษรหรือย้ายบรรทัดไปกึ่งกลาง เนื่องจาก A ใช้ `border-box` พื้นที่เนื้อหาจึงสูง `108px` ลองใช้ `50%` ทั้งแถบจะสูง `60px` ส่วนความสูงบรรทัดคงเดิม หากต้องการให้อยู่กึ่งกลางแนวตั้ง ให้เลือกวิธีจัดแนวเนื้อหาภายในพื้นที่นี้แยกต่างหาก"
+    ]
+  },
+  {
+    "id": "pick-a-reference",
+    "keys": [
+      "height: auto",
+      "height: 80px",
+      "height: 50%",
+      "height: 100%",
+      "height: 12rem",
+      "height: 100dvh",
+      "min-height: 100svh"
+    ],
+    "en": [
+      "What should determine the height?",
+      "Let the layout and content determine the box. Use for ordinary paragraphs, translated headings and images whose width changes.",
+      "Reserve a fixed vertical dimension. This suits a controlled graphic or a row of known size. Check what happens when text wraps.",
+      "Take half the containing block’s height when that reference is definite. Two such sections fill it only if their outer sizes and spacing fit.",
+      "Request the entire reference height. A preceding toolbar does not reduce that percentage automatically.",
+      "Scale with the root font. A user’s text settings can change this length, but the number of lines that fit also depends on padding and line height.",
+      "Keep a panel at the current dynamic viewport height. Decide how the user will reach content that extends beyond it.",
+      "Allow a section to start tall and expand with content. This is often a better fit for a page introduction than a fixed height."
+    ],
+    "tw": [
+      "高度應該由什麼決定？",
+      "交給排版與內容決定。適合一般段落、需要翻譯的標題和寬度會改變的圖片。",
+      "保留固定的垂直尺寸。適合尺寸可掌握的圖形或高度已知的列。請確認文字換行後會發生什麼事。",
+      "若包含塊的高度已確定，取它的一半。兩個這樣的區段必須連同外部尺寸與間距都放得下，才能剛好填滿。",
+      "要求完整的參考高度。前面的工具列不會自動從百分比裡扣掉。",
+      "隨根元素字級調整。使用者的文字設定可能改變這個長度，但可放的行數還取決於內距和行高。",
+      "讓面板維持在目前的動態檢視區高度。請決定使用者如何讀到超出面板的內容。",
+      "預留區段的起始高度，並允許它隨內容增高。頁面介紹通常需要這種彈性。"
+    ],
+    "cn": [
+      "高度应该由什么决定？",
+      "交给布局和内容决定。适合普通段落、需要翻译的标题和宽度会变化的图片。",
+      "保留固定的垂直尺寸。适合尺寸可控的图形或高度已知的行。请检查文字换行后会发生什么。",
+      "若包含块的高度已确定，取它的一半。两个这样的区段必须连同外部尺寸和间距都放得下，才能刚好填满。",
+      "请求完整的参考高度。前面的工具栏不会自动从百分比里扣掉。",
+      "随根元素字号调整。用户的文字设置可能改变这个长度，但可放的行数还取决于内边距和行高。",
+      "让面板维持在当前动态视口高度。请决定用户如何读到超出面板的内容。",
+      "预留区段的起始高度，并允许它随内容增高。页面介绍通常需要这种灵活性。"
+    ],
+    "ja": [
+      "何を基準に高さを決めるか",
+      "レイアウトと内容に任せます。通常の段落、翻訳する見出し、幅が変わる画像に向きます。",
+      "縦の寸法を固定します。寸法を管理できる図形や既知の高さの行に向きます。文字が折り返すときの表示を確認します。",
+      "包含ブロックの高さが確定していれば半分を使います。これを 2 つ並べてちょうど埋まるには、外寸や間隔も含めて収まる必要があります。",
+      "基準の高さ全体を求めます。前にツールバーがあっても自動的には差し引かれません。",
+      "ルートの文字サイズに合わせます。読者の文字設定で長さが変わりますが、収まる行数はパディングと行の高さにも依存します。",
+      "現在の動的ビューポートの高さにパネルを保ちます。はみ出す内容にどうアクセスするか決めます。",
+      "最初から高さを確保し、内容に応じて伸ばします。ページの導入にはこの柔軟さが適しています。"
+    ],
+    "ko": [
+      "높이의 기준 선택하기",
+      "레이아웃과 내용에 맡깁니다. 일반 문단, 번역할 제목, 너비가 바뀌는 이미지에 적합합니다.",
+      "고정된 세로 크기를 확보합니다. 크기를 제어할 수 있는 그래픽이나 높이를 아는 행에 적합합니다. 텍스트가 줄바꿈될 때도 확인합니다.",
+      "컨테이닝 블록 높이가 확정되어 있다면 절반을 사용합니다. 구역 두 개가 꼭 맞으려면 바깥 크기와 간격까지 들어가야 합니다.",
+      "기준 높이 전체를 요청합니다. 앞에 도구 모음이 있어도 그 높이가 자동으로 차감되지는 않습니다.",
+      "루트 글꼴 크기에 맞춥니다. 사용자 글자 설정에 따라 길이가 달라지지만 들어가는 줄 수는 안쪽 여백과 줄 높이에도 영향을 받습니다.",
+      "패널을 현재 동적 뷰포트 높이로 유지합니다. 사용자가 넘친 내용에 어떻게 접근할지 정합니다.",
+      "시작 높이를 확보하고 내용에 따라 늘어날 수 있게 합니다. 페이지 소개 영역에는 이런 유연성이 유용합니다."
+    ],
+    "th": [
+      "อะไรควรเป็นตัวกำหนดความสูง",
+      "ให้เค้าโครงและเนื้อหากำหนด เหมาะกับย่อหน้าทั่วไป หัวข้อที่ต้องแปล และภาพที่ความกว้างเปลี่ยนได้",
+      "จองขนาดแนวตั้งคงที่ เหมาะกับกราฟิกที่ควบคุมขนาดได้หรือแถวที่ทราบความสูง ตรวจผลเมื่อข้อความตัดบรรทัด",
+      "ใช้ครึ่งหนึ่งของความสูงบล็อกอ้างอิงเมื่อมีค่าแน่นอน สองส่วนที่ใช้ค่านี้จะพอดีก็ต่อเมื่อรวมขนาดภายนอกและระยะห่างแล้วลงตัว",
+      "ขอความสูงอ้างอิงทั้งหมด แถบเครื่องมือที่อยู่ก่อนหน้าจะไม่ถูกหักจากเปอร์เซ็นต์โดยอัตโนมัติ",
+      "ปรับตามขนาดตัวอักษรของราก การตั้งค่าข้อความของผู้ใช้อาจเปลี่ยนความยาวนี้ แต่จำนวนบรรทัดที่ใส่ได้ยังขึ้นกับระยะขอบในและความสูงบรรทัด",
+      "รักษาแผงไว้ที่ความสูงวิวพอร์ตแบบไดนามิกปัจจุบัน กำหนดวิธีให้ผู้ใช้เข้าถึงเนื้อหาที่ล้น",
+      "จองความสูงเริ่มต้นให้ส่วนนี้แล้วให้ขยายตามเนื้อหา ความยืดหยุ่นนี้มักเหมาะกับส่วนแนะนำของหน้า"
+    ]
+  },
+  {
+    "id": "percentage-chain",
+    "en": [
+      "Trace a percentage through the wrappers",
+      "Suppose an empty graph should fill half of a panel. The panel has a `240px` content height, but an intermediate wrapper has automatic height. In normal block flow the graph’s percentage depends on that wrapper. The wrapper is waiting for its children to size it. The graph’s height behaves like `auto` and its empty box can collapse to zero.",
+      "Set the wrapper’s height to `100%` and the graph now has a definite reference. Half is `120px`. Remove the panel’s height and the chain breaks again. Replacing that height with just `min-height: 240px` can leave the panel visibly tall but the graph empty.",
+      "Try the same test on a standards-mode page. Include a modern doctype in small reproductions to avoid legacy percentage sizing behavior."
+    ],
+    "tw": [
+      "沿著外層容器追查百分比",
+      "假設空的圖表要佔面板高度的一半。面板的內容高度為 `240px`，但中間還有一層自動高度的容器。在一般區塊排版流程中，圖表的百分比取決於中間層。中間層卻要等子元素才能決定高度。圖表的高度行為就像 `auto`，空盒子可能縮到零。",
+      "將中間層高度設為 `100%`，圖表就有確定的基準，一半是 `120px`。移除面板的高度，計算又會中斷。若只改用 `min-height: 240px`，面板看起來可能仍有高度，圖表卻是空的。",
+      "請在標準模式的頁面上做相同測試。製作最小重現範例時加入現代文件類型宣告，避免舊式的百分比尺寸計算行為。"
+    ],
+    "cn": [
+      "沿外层容器追查百分比",
+      "假设空的图表要占面板高度的一半。面板的内容高度为 `240px`，但中间还有一层自动高度的容器。在普通块布局流中，图表的百分比取决于中间层。中间层却要等子元素才能决定高度。图表的高度行为就像 `auto`，空盒子可能缩到零。",
+      "将中间层高度设为 `100%`，图表就有确定的基准，一半是 `120px`。移除面板的高度，计算又会中断。若只改用 `min-height: 240px`，面板看起来可能仍有高度，图表却是空的。",
+      "请在标准模式的页面上做相同测试。制作最小复现示例时加入现代文档类型声明，避免旧式的百分比尺寸计算行为。"
+    ],
+    "ja": [
+      "ラッパーをたどって割合の基準を探す",
+      "空のグラフをパネルの半分の高さにするとします。パネルの内容の高さは `240px` ですが、途中に高さが自動のラッパーがあります。通常のブロックフローでグラフの割合はラッパーに依存し、そのラッパーは子のサイズを待っています。グラフの高さは `auto` のように振る舞い、空ならゼロになることがあります。",
+      "ラッパーの高さを `100%` にすると基準が確定します。半分は `120px` です。パネルの高さを外すと再び基準が途切れます。`min-height: 240px` だけに変えると、パネルは高く見えてもグラフは空のままになることがあります。",
+      "標準モードのページでも試してください。小さな再現用ページにも現在の文書型宣言を入れ、旧来の割合計算を避けます。"
+    ],
+    "ko": [
+      "여러 요소를 거쳐 백분율 기준 추적하기",
+      "빈 그래프가 패널 높이의 절반을 차지해야 한다고 가정합니다. 패널의 내용 높이는 `240px`이지만 중간에 높이가 자동인 요소가 있습니다. 일반 블록 흐름에서 그래프의 백분율은 이 요소에 의존합니다. 중간 요소는 다시 자식 크기에 따라 높이가 정해집니다. 그래프 높이는 `auto`처럼 작동해 빈 상자가 0으로 줄어들 수 있습니다.",
+      "중간 요소의 높이를 `100%`로 설정하면 그래프에 확정된 기준이 생깁니다. 절반은 `120px`입니다. 패널 높이를 제거하면 연결이 다시 끊깁니다. `min-height: 240px`만 두면 패널은 높아 보여도 그래프는 비어 있을 수 있습니다.",
+      "표준 모드 페이지에서 같은 테스트를 해 보세요. 작은 재현 예제에도 현대적인 문서 형식 선언을 넣어 이전 방식의 백분율 크기 계산을 피합니다."
+    ],
+    "th": [
+      "ไล่หาฐานเปอร์เซ็นต์ผ่านตัวครอบแต่ละชั้น",
+      "สมมติว่ากราฟว่างควรสูงครึ่งหนึ่งของแผง แผงมีความสูงเนื้อหา `240px` แต่มีตัวครอบชั้นกลางที่สูงอัตโนมัติ ในโฟลว์บล็อกปกติ เปอร์เซ็นต์ของกราฟขึ้นกับตัวครอบนั้น ขณะที่ตัวครอบรอขนาดของลูก ความสูงกราฟจึงทำงานเหมือน `auto` และกล่องว่างอาจหดเหลือศูนย์",
+      "กำหนดความสูงของตัวครอบเป็น `100%` กราฟจะมีขนาดอ้างอิงที่แน่นอน ครึ่งหนึ่งคือ `120px` เมื่อเอาความสูงแผงออก การอ้างอิงจะขาดอีกครั้ง หากใช้เพียง `min-height: 240px` แผงอาจยังดูสูงแต่กราฟว่างอยู่",
+      "ลองทดสอบบนหน้าที่ใช้โหมดมาตรฐานด้วย ในหน้าตัวอย่างเล็ก ๆ ให้ใส่การประกาศชนิดเอกสารแบบปัจจุบันเพื่อเลี่ยงวิธีคิดขนาดเปอร์เซ็นต์แบบเก่า"
+    ],
+    "css": ".panel {\n  height: 240px;\n  outline: 1px dashed;\n}\n.wrapper { height: auto; }\n.graph {\n  height: 50%;\n  background: #8ab3ee;\n}",
+    "html": "<div class=\"panel\">\n  <div class=\"wrapper\">\n    <div class=\"graph\"></div>\n  </div>\n</div>",
+    "source": "https://www.w3.org/TR/CSS22/visudet.html#the-height-property"
+  },
+  {
+    "id": "remaining-height",
+    "en": [
+      "Fill the space below a toolbar",
+      "A toolbar uses `60px` at the top of a `180px` panel. Giving its sibling `height: 100%` in normal block flow asks for another `180px`. The two boxes extend `60px` past the panel. A percentage alone does not perform the subtraction.",
+      "Let a grid reserve the toolbar’s natural height and give its second row the remainder. With a single line in the toolbar, that row gets `120px`. If the title wraps and needs another line, the row gets less. An inner indicator can now take `75%` of the available result area, or `90px` in the original state. The indicator does not need to know the toolbar’s height."
+    ],
+    "tw": [
+      "填滿工具列下方的空間",
+      "高 `180px` 的面板頂端有一條 `60px` 的工具列。在一般區塊排版流程中，替它的兄弟元素設定 `height: 100%`，等於再要求 `180px`。兩個盒子加起來會超出面板 `60px`。百分比本身不會做這個減法。",
+      "讓網格為工具列保留自然高度，第二列取得剩餘空間。工具列只有一行時，第二列可分到 `120px`。若標題換行又多佔一行，第二列就會變小。內層指示條現在可以取結果區的 `75%`，在原始狀態下即為 `90px`。指示條無須知道工具列的高度。"
+    ],
+    "cn": [
+      "填满工具栏下方的空间",
+      "高 `180px` 的面板顶端有一条 `60px` 的工具栏。在普通块布局流中，给它的兄弟元素设置 `height: 100%`，等于再请求 `180px`。两个盒子加起来会超出面板 `60px`。百分比本身不会做这个减法。",
+      "让网格为工具栏保留自然高度，第二行取得剩余空间。工具栏只有一行时，第二行可分到 `120px`。若标题换行又多占一行，第二行就会变小。内层指示条现在可以取结果区的 `75%`，在初始状态下即为 `90px`。指示条无须知道工具栏的高度。"
+    ],
+    "ja": [
+      "ツールバーの下の空間を埋める",
+      "高さ `180px` のパネルの上端に `60px` のツールバーがあります。通常のブロックフローでその兄弟に `height: 100%` を指定すると、さらに `180px` 要求します。合わせるとパネルから `60px` はみ出します。割合だけでは引き算は行われません。",
+      "グリッドでツールバーの自然な高さを確保し、残りを 2 行目に渡します。ツールバーが 1 行なら残りは `120px` です。タイトルが折り返して 1 行増えると取り分は減ります。内側のインジケーターは結果領域の `75%` を取れるので、元の状態で `90px` になります。ツールバーの高さを知る必要はありません。"
+    ],
+    "ko": [
+      "도구 모음 아래의 공간 채우기",
+      "높이 `180px`인 패널 맨 위에 도구 모음이 `60px`을 씁니다. 일반 블록 흐름에서 형제 요소에 `height: 100%`를 지정하면 `180px`을 더 요청합니다. 두 상자를 합치면 패널을 `60px` 벗어납니다. 백분율만으로는 이 뺄셈을 하지 않습니다.",
+      "그리드로 도구 모음의 자연 높이를 확보하고 나머지를 두 번째 행에 줍니다. 도구 모음이 한 줄이면 `120px`이 남습니다. 제목이 줄바꿈되어 한 줄이 늘면 두 번째 행은 줄어듭니다. 안쪽 표시 막대는 결과 영역의 `75%`를 사용할 수 있으므로 원래 상태에서는 `90px`입니다. 표시 막대는 도구 모음의 높이를 알 필요가 없습니다."
+    ],
+    "th": [
+      "เติมพื้นที่ใต้แถบเครื่องมือ",
+      "แถบเครื่องมือใช้ `60px` ที่ด้านบนของแผงสูง `180px` ในโฟลว์บล็อกปกติ การกำหนด `height: 100%` ให้องค์ประกอบถัดไปจะขออีก `180px` ทั้งสองกล่องรวมกันจึงล้นแผง `60px` เปอร์เซ็นต์อย่างเดียวไม่หักส่วนนี้ให้",
+      "ให้กริดกันความสูงตามธรรมชาติของแถบเครื่องมือแล้วมอบส่วนที่เหลือให้แถวที่สอง เมื่อแถบเครื่องมือมีหนึ่งบรรทัด แถวนี้จะได้ `120px` หากชื่อเรื่องขึ้นอีกบรรทัด แถวก็จะเล็กลง ตัวบ่งชี้ด้านในใช้ `75%` ของพื้นที่แสดงผลที่มีได้ หรือ `90px` ในสถานะเดิม ตัวบ่งชี้จึงไม่จำเป็นต้องรู้ความสูงแถบเครื่องมือ"
+    ],
+    "css": ".chart {\n  display: grid;\n  height: 180px;\n  grid-template-rows: auto minmax(0, 1fr);\n}\n.chart header {\n  padding-block: 18px;\n  line-height: 24px;\n}\n.indicator {\n  height: 75%;\n  background: #8ab3ee;\n}",
+    "html": "<div class=\"chart\">\n  <header>Activity</header>\n  <div><div class=\"indicator\"></div></div>\n</div>"
+  },
+  {
+    "id": "flex-sizing",
+    "en": [
+      "A flexible item can provide a reference too",
+      "You may see a percentage work inside a flex item with no declared height. In a column flex container with a definite height, the final heights assigned to its items after flexing count as definite. A percentage inside the item can resolve against that result. A stretched item in a horizontal flex row can also receive a usable height from its line.",
+      "For example, change the chart to `display: flex` and `flex-direction: column`. Set `flex: 1` on the wrapper around the indicator. With the short header, the indicator again measures `90px`. Remove the chart height and inspect the wrapper. There may be no remaining height to divide."
+    ],
+    "tw": [
+      "彈性項目也能提供基準",
+      "有時彈性項目並未宣告高度，裡面的百分比卻能生效。在高度確定、沿垂直方向排列的彈性容器中，項目經過彈性分配後得到的最終高度也會視為確定值。項目裡的百分比能以這個結果為基準。水平彈性列中被拉伸的項目也可以從所在的行取得可用高度。",
+      "例如將圖表改用 `display: flex` 和 `flex-direction: column`，並在包住指示條的元素上設定 `flex: 1`。標題較短時，指示條仍會量到 `90px`。移除圖表的高度後再檢查外層，這時可能沒有剩餘高度可供分配。"
+    ],
+    "cn": [
+      "弹性项目也能提供基准",
+      "有时弹性项目并未声明高度，里面的百分比却能生效。在高度确定、沿垂直方向排列的弹性容器中，项目经过弹性分配后得到的最终高度也会视为确定值。项目里的百分比能以这个结果为基准。水平弹性行中被拉伸的项目也可以从所在的行取得可用高度。",
+      "例如将图表改用 `display: flex` 和 `flex-direction: column`，并在包住指示条的元素上设置 `flex: 1`。标题较短时，指示条仍会测得 `90px`。移除图表的高度后再检查外层，这时可能没有剩余高度可供分配。"
+    ],
+    "ja": [
+      "フレックスアイテムも基準になれる",
+      "高さの指定がないフレックスアイテムの中でも割合が効くことがあります。高さが確定した縦方向のフレックスコンテナーでは、伸縮後に各項目に割り当てた高さを確定値として扱います。その中の割合は結果を基準に計算できます。横方向のフレックス行でも伸長された項目が行から高さを得る場合があります。",
+      "例えばグラフを `display: flex` と `flex-direction: column` に変え、インジケーターを包む要素に `flex: 1` を指定します。短い見出しならインジケーターは再び `90px` です。グラフの高さを外してラッパーを確認すると、分ける高さが残らない場合があります。"
+    ],
+    "ko": [
+      "플렉스 항목도 기준이 될 수 있는 경우",
+      "높이를 선언하지 않은 플렉스 항목 안에서도 백분율이 작동할 수 있습니다. 높이가 확정된 세로 방향 플렉스 컨테이너에서는 늘고 줄어든 뒤 각 항목에 할당된 높이도 확정된 것으로 봅니다. 항목 안의 백분율은 그 결과를 기준으로 계산할 수 있습니다. 가로 플렉스 행에서 늘어난 항목도 줄에서 사용 가능한 높이를 받을 수 있습니다.",
+      "예를 들어 차트를 `display: flex`와 `flex-direction: column`으로 바꾸고 표시 막대를 감싼 요소에 `flex: 1`을 지정합니다. 제목이 짧으면 표시 막대 높이가 다시 `90px`이 됩니다. 차트 높이를 제거하고 감싼 요소를 확인하세요. 나눌 높이가 남지 않을 수 있습니다."
+    ],
+    "th": [
+      "รายการเฟล็กซ์ก็เป็นฐานอ้างอิงได้",
+      "บางครั้งเปอร์เซ็นต์ใช้ได้ในรายการเฟล็กซ์ที่ไม่ได้ประกาศความสูง ในคอนเทนเนอร์เฟล็กซ์แนวตั้งที่มีความสูงแน่นอน ความสูงสุดท้ายที่จัดให้รายการหลังยืดหดจะถือว่าแน่นอนด้วย เปอร์เซ็นต์ภายในรายการจึงคำนวณจากผลนั้นได้ รายการที่ยืดในแถวเฟล็กซ์แนวนอนก็อาจได้ความสูงที่ใช้อ้างอิงจากบรรทัดเช่นกัน",
+      "ตัวอย่างเช่น เปลี่ยนกราฟไปใช้ `display: flex` และ `flex-direction: column` กำหนด `flex: 1` ที่ตัวครอบแถบแสดงผล หากหัวข้อสั้น แถบจะสูง `90px` เช่นเดิม ลองเอาความสูงของกราฟออกแล้วตรวจตัวครอบ อาจไม่มีความสูงเหลือให้แบ่ง"
+    ],
+    "source": "https://www.w3.org/TR/css-flexbox-1/#definite-sizes"
+  },
+  {
+    "id": "padding-and-borders",
+    "en": [
+      "Count the padding on both boxes",
+      "Suppose a card declares `height: 200px` with border-box sizing, `16px` of padding above and below, and a `2px` border. Its content height is `164px`. In normal block flow that is the basis for a direct child with `height: 100%`.",
+      "Give that child `12px` padding on the top and bottom. With content-box sizing it wants `188px` overall and reaches beyond the card’s content area. Set `box-sizing: border-box` on the child too. It now fits inside the available `164px`, leaving `140px` for its own contents. Outer margins still come on top of that measurement."
+    ],
+    "tw": [
+      "把兩層盒子的內距都算進去",
+      "假設卡片宣告 `height: 200px`，採用邊框盒計算，上下各有 `16px` 內距和 `2px` 邊框。內容高度為 `164px`。在一般區塊排版流程中，直接子元素若設為 `height: 100%`，就會以此為基準。",
+      "再替這個子元素上下各加 `12px` 內距。採用內容盒計算時，總共需要 `188px`，會超出卡片的內容區。子元素也設定 `box-sizing: border-box` 後，就能放進可用的 `164px`，留下 `140px` 給自己的內容。外距仍需另外計算。"
+    ],
+    "cn": [
+      "把两层盒子的内边距都算进去",
+      "假设卡片声明 `height: 200px`，采用边框盒计算，上下各有 `16px` 内边距和 `2px` 边框。内容高度为 `164px`。在普通块布局流中，直接子元素若设置为 `height: 100%`，就会以此为基准。",
+      "再给这个子元素上下各加 `12px` 内边距。采用内容盒计算时，总共需要 `188px`，会超出卡片的内容区。子元素也设置 `box-sizing: border-box` 后，就能放进可用的 `164px`，留下 `140px` 给自身内容。外边距仍需另外计算。"
+    ],
+    "ja": [
+      "親と子のパディングを両方数える",
+      "境界ボックス基準で `height: 200px` のカードに、上下各 `16px` のパディングと `2px` の境界線があるとします。内容の高さは `164px` です。通常のブロックフローで直下の子に `height: 100%` を指定すると、この値が基準になります。",
+      "子の上下に `12px` ずつパディングを加えます。内容ボックス基準だと全体で `188px` 必要でカードの内容領域からはみ出します。子にも `box-sizing: border-box` を指定すると `164px` に収まり、子の内容には `140px` 残ります。外側のマージンは別に計算します。"
+    ],
+    "ko": [
+      "부모와 자식의 안쪽 여백 모두 계산하기",
+      "카드에 테두리 상자 기준으로 `height: 200px`을 지정하고 위아래에 각각 안쪽 여백 `16px`과 테두리 `2px`이 있다고 가정합니다. 내용 높이는 `164px`입니다. 일반 블록 흐름에서 바로 아래 자식의 `height: 100%`는 이 높이를 기준으로 합니다.",
+      "자식의 위아래에 안쪽 여백 `12px`씩을 줍니다. 내용 상자 기준에서는 전체 높이 `188px`이 필요해 카드 내용 영역을 벗어납니다. 자식에도 `box-sizing: border-box`를 지정하면 가용 높이 `164px`에 맞고 자체 내용에 `140px`이 남습니다. 바깥 여백은 별도로 계산합니다."
+    ],
+    "th": [
+      "นับระยะขอบในทั้งกล่องแม่และลูก",
+      "สมมติว่าการ์ดกำหนด `height: 200px` โดยคิดขนาดถึงเส้นขอบ มีระยะขอบในบนล่างด้านละ `16px` และเส้นขอบหนา `2px` ความสูงเนื้อหาคือ `164px` ในโฟลว์บล็อกปกติ ค่านี้เป็นฐานให้ลูกโดยตรงที่มี `height: 100%`",
+      "เพิ่มระยะขอบในบนล่างด้านละ `12px` ให้ลูก หากคิดขนาดแบบกล่องเนื้อหาจะต้องใช้รวม `188px` จึงเลยพื้นที่เนื้อหาของการ์ด กำหนด `box-sizing: border-box` ที่ลูกด้วย ลูกจะพอดีในพื้นที่ `164px` และเหลือ `140px` สำหรับเนื้อหาของตัวเอง ระยะขอบนอกยังต้องคิดเพิ่มต่างหาก"
+    ],
+    "source": "https://www.w3.org/TR/css-sizing-3/#propdef-box-sizing"
+  },
+  {
+    "id": "allow-the-message-to-grow",
+    "en": [
+      "Reserve space without clipping the message",
+      "An empty notification can reserve space before text arrives. A fixed height creates a problem when one notification wraps to three lines. Visible overflow can overlap what follows, while clipping hides part of the message. Instead, use a minimum on an automatically sized box. If the message grows, it pushes the next element down.",
+      "Give a list a maximum and permit scrolling if only a limited area is available. Test the last entry with a keyboard and touch. A scrollable list needs enough room to reveal its contents at larger text sizes. When a list refuses to become shorter, compare its minimum and maximum heights. The larger minimum wins when the limits conflict."
+    ],
+    "tw": [
+      "預留空間並保留完整訊息",
+      "空的通知區可以在文字出現前預留空間。若高度固定，某則通知換成三行時就可能出問題。允許溢出顯示可能蓋住後面的內容，裁切則會隱藏部分訊息。請改為在自動高度的盒子上設定下限。訊息增多時，後面的元素會被往下推。",
+      "若可用區域有限，可以替清單設定上限並允許捲動。請用鍵盤和觸控測試最後一筆。在大字級下，可捲動的清單也要有足夠空間顯示內容。如果清單無法變矮，請比較最小與最大高度。兩者衝突時，較大的最小高度會優先。"
+    ],
+    "cn": [
+      "预留空间并保留完整消息",
+      "空的通知区可以在文字出现前预留空间。若高度固定，某条通知换成三行时就可能出问题。允许溢出显示可能盖住后面的内容，裁剪则会隐藏部分消息。请改为在自动高度的盒子上设置下限。消息增多时，后面的元素会被向下推。",
+      "若可用区域有限，可以给列表设置上限并允许滚动。请用键盘和触控测试最后一项。在大字号下，可滚动的列表也要有足够空间显示内容。如果列表无法变矮，请比较最小和最大高度。两者冲突时，较大的最小高度会优先。"
+    ],
+    "ja": [
+      "メッセージを切らずに場所を確保する",
+      "空の通知欄は文字が届く前に場所を確保できます。高さを固定すると、通知が 3 行に折り返したときに困ります。はみ出しを表示すると次の内容に重なり、切り取るとメッセージの一部が隠れます。高さが自動のボックスに下限を設けておくと、内容が増えたときに次の要素を押し下げられます。",
+      "使える領域が限られるリストには上限を付けてスクロールを許可します。キーボードとタッチ操作で最後の項目まで試します。文字を大きくしても内容を表示できるだけの高さが必要です。リストが低くならない場合は最小高さと最大高さを比べます。矛盾した場合は大きな最小高さが優先します。"
+    ],
+    "ko": [
+      "메시지를 자르지 않고 공간 확보하기",
+      "빈 알림 영역은 텍스트가 오기 전에 자리를 확보할 수 있습니다. 높이를 고정하면 알림이 세 줄로 바뀔 때 문제가 생깁니다. 넘친 부분을 표시하면 뒤의 내용과 겹칠 수 있고 자르면 메시지 일부가 가려집니다. 높이가 자동인 상자에 하한을 두세요. 메시지가 늘어나면 다음 요소를 아래로 밉니다.",
+      "공간이 제한된 목록에는 상한을 두고 스크롤을 허용합니다. 키보드와 터치로 마지막 항목을 테스트하세요. 글자를 키웠을 때도 내용을 볼 수 있는 높이가 필요합니다. 목록이 줄어들지 않으면 최소 높이와 최대 높이를 비교하세요. 한계가 충돌하면 더 큰 최소 높이가 우선합니다."
+    ],
+    "th": [
+      "จองพื้นที่โดยไม่ตัดข้อความ",
+      "บริเวณแจ้งเตือนว่างสามารถจองพื้นที่ก่อนข้อความมาถึง การกำหนดความสูงคงที่จะมีปัญหาเมื่อข้อความหนึ่งขึ้นเป็นสามบรรทัด การแสดงส่วนล้นอาจทับสิ่งที่ตามมา ส่วนการตัดจะซ่อนข้อความบางส่วน กำหนดค่าต่ำสุดให้กล่องที่สูงอัตโนมัติ เมื่อข้อความเพิ่มก็จะดันองค์ประกอบถัดไปลง",
+      "หากพื้นที่จำกัด ให้กำหนดค่าสูงสุดให้รายการและอนุญาตให้เลื่อน ทดสอบรายการสุดท้ายด้วยแป้นพิมพ์และการสัมผัส รายการเลื่อนได้ยังต้องมีพื้นที่พอให้เห็นเนื้อหาเมื่อขยายตัวอักษร หากรายการไม่ยอมเตี้ยลง ให้เทียบความสูงต่ำสุดกับสูงสุด เมื่อขัดกันค่าต่ำสุดที่มากกว่าจะมีผลเหนือกว่า"
+    ],
+    "css": ".notice {\n  box-sizing: border-box;\n  min-height: 4rem;\n  padding: 0.75rem 1rem;\n}\n.history {\n  max-height: min(10rem, 50svh);\n  overflow-y: auto;\n}\n.history p {\n  margin: 0;\n  line-height: 2.5rem;\n}",
+    "html": "<div class=\"notice\" role=\"status\">Upload complete</div>\n<section class=\"history\" aria-label=\"History\" tabindex=\"0\">\n  <p>January</p><p>February</p><p>March</p>\n  <p>April</p><p>May</p><p>June</p>\n  <p>July</p><p>August</p>\n  <p>September</p><p>October</p>\n</section>"
+  },
+  {
+    "id": "mobile-viewport",
+    "en": [
+      "Which viewport fills the screen?",
+      "On a phone, imagine a browser with `640px` of available height while its controls are expanded and `712px` when retracted. In this situation `100svh` stays at the smaller height. It fits with the controls open but can leave unused space when they close. Both `100lvh` and the default `100vh` use the larger height. Part of that area can sit behind visible controls.",
+      "The dynamic length `100dvh` can follow those changes. A panel based on it may resize during scrolling. Try expanding the address bar with a button near the bottom of the panel and check whether the button moves unexpectedly. Test the on-screen keyboard separately. An overlay keyboard need not change any of these units."
+    ],
+    "tw": [
+      "哪一種檢視區高度能填滿螢幕？",
+      "假設手機瀏覽器的工具列展開時，可用高度為 `640px`，收合時為 `712px`。在這種情況下，`100svh` 會維持較小的高度。工具列展開時剛好放得下，收合後可能會留下空間。`100lvh` 與預設的 `100vh` 都會使用較大的高度，其中一部分可能被顯示中的工具列遮住。",
+      "動態長度 `100dvh` 可以跟著改變。用它決定高度的面板可能在捲動時改變尺寸。試著在面板底部附近放一個按鈕，展開網址列，確認按鈕是否意外移動。螢幕鍵盤請另外測試。覆蓋在頁面上的鍵盤未必會改變這些單位。"
+    ],
+    "cn": [
+      "哪一种视口高度能填满屏幕？",
+      "假设手机浏览器的工具栏展开时，可用高度为 `640px`，收起时为 `712px`。在这种情况下，`100svh` 会保持较小的高度。工具栏展开时刚好放得下，收起后可能会留下空间。`100lvh` 和默认的 `100vh` 都会使用较大的高度，其中一部分可能被显示中的工具栏遮住。",
+      "动态长度 `100dvh` 可以跟着改变。用它决定高度的面板可能在滚动时改变尺寸。试着在面板底部附近放一个按钮，展开地址栏，检查按钮是否意外移动。屏幕键盘请另外测试。覆盖在页面上的键盘未必会改变这些单位。"
+    ],
+    "ja": [
+      "どのビューポートが画面を埋めるか",
+      "スマートフォンでブラウザーの操作部が開くと使える高さは `640px`、閉じると `712px` になるとします。この場合 `100svh` は小さい方に固定されます。開いた状態で収まりますが閉じると空きが出ることがあります。`100lvh` と既定の `100vh` はどちらも大きい方の高さを使います。その一部は操作部の下に隠れ得ます。",
+      "動的な長さの `100dvh` は変化に追従できます。これを基準にしたパネルはスクロール中にサイズが変わることがあります。パネル下端付近にボタンを置き、アドレスバーを開いて予想外に移動しないか確認します。画面キーボードも別に試します。重ねて表示されるキーボードではどの単位も変わらない場合があります。"
+    ],
+    "ko": [
+      "화면을 채우는 뷰포트 선택하기",
+      "휴대전화에서 브라우저 조작부가 펼쳐지면 사용 가능한 높이가 `640px`이고 접히면 `712px`이라고 가정합니다. 이때 `100svh`는 작은 쪽 높이를 유지합니다. 조작부가 열려 있을 때 맞지만 닫히면 빈 공간이 생길 수 있습니다. `100lvh`와 기본 `100vh`는 모두 큰 높이를 사용합니다. 이 영역 일부는 표시된 조작부 뒤에 가려질 수 있습니다.",
+      "동적 길이 `100dvh`는 이 변화에 맞출 수 있습니다. 이를 기준으로 한 패널은 스크롤 중 크기가 바뀔 수 있습니다. 패널 아래쪽 가까이에 버튼을 두고 주소 표시줄을 펼쳐 예상치 못하게 움직이지 않는지 확인합니다. 화면 키보드도 따로 테스트하세요. 겹쳐서 표시되는 키보드는 이 단위들을 바꾸지 않을 수 있습니다."
+    ],
+    "th": [
+      "วิวพอร์ตแบบใดจึงเต็มหน้าจอ",
+      "สมมติว่าเบราว์เซอร์บนโทรศัพท์มีความสูงให้ใช้ `640px` เมื่อส่วนควบคุมขยาย และ `712px` เมื่อยุบ ในกรณีนี้ `100svh` จะคงอยู่ที่ความสูงน้อยกว่า จึงพอดีเมื่อขยายส่วนควบคุมแต่อาจเหลือที่ว่างเมื่อยุบ ทั้ง `100lvh` และค่าเริ่มต้น `100vh` ใช้ความสูงมากกว่า พื้นที่บางส่วนจึงอาจอยู่หลังส่วนควบคุมที่ปรากฏ",
+      "ความยาวแบบไดนามิก `100dvh` ปรับตามการเปลี่ยนแปลงนี้ได้ แผงที่ใช้ค่านี้อาจเปลี่ยนขนาดระหว่างเลื่อน ลองวางปุ่มใกล้ด้านล่างแผงแล้วขยายแถบที่อยู่เพื่อดูว่าปุ่มเลื่อนโดยไม่คาดคิดหรือไม่ ทดสอบแป้นพิมพ์บนหน้าจอแยกต่างหาก แป้นพิมพ์แบบวางทับอาจไม่เปลี่ยนหน่วยใดเลย"
+    ],
+    "source": "https://www.w3.org/TR/css-values-4/#viewport-variants"
+  },
+  {
+    "id": "inline-and-replaced",
+    "en": [
+      "Why an image and a word behave differently",
+      "An ordinary inline span participates in a text line. A height declaration does not give that span a taller layout box. To open more space between lines, adjust `line-height`. For an inline badge with a controlled height, use `inline-block` or `inline-flex` and check how its baseline aligns with the text around it.",
+      "An inline image can accept a height. Give a natural `4 / 3` image a width of `160px` and leave the height automatic. It will normally occupy `120px` vertically. The line that contains it can still be taller because of the space below the baseline. Inspect the image rectangle separately from the height of the surrounding paragraph."
+    ],
+    "tw": [
+      "為什麼圖片和文字的行為不同？",
+      "一般行內 span 參與文字行排版。宣告高度不會讓這個 span 在排版中取得更高的盒子。若要拉開行與行之間的距離，請調整 `line-height`。若要控制行內徽章的高度，可用 `inline-block` 或 `inline-flex`，並檢查基線如何與周圍文字對齊。",
+      "行內圖片可以指定高度。若圖片的自然比例為 `4 / 3`，將寬度設為 `160px` 並讓高度維持自動，通常會在垂直方向佔用 `120px`。由於基線下方還有空間，容納圖片的文字行仍可能更高。請分開檢查圖片矩形和周圍段落的高度。"
+    ],
+    "cn": [
+      "为什么图片和文字的行为不同？",
+      "普通行内 span 参与文本行布局。声明高度不会让这个 span 在布局中获得更高的盒子。若要拉开行与行之间的距离，请调整 `line-height`。若要控制行内徽标的高度，可用 `inline-block` 或 `inline-flex`，并检查基线如何与周围文字对齐。",
+      "行内图片可以指定高度。若图片的自然比例为 `4 / 3`，将宽度设为 `160px` 并让高度保持自动，通常会在垂直方向占用 `120px`。由于基线下方还有空间，容纳图片的文本行仍可能更高。请分别检查图片矩形和周围段落的高度。"
+    ],
+    "ja": [
+      "画像と単語で動作が違う理由",
+      "通常のインライン span は文字の行に参加します。高さを指定してもレイアウト上のボックスは高くなりません。行間を広げるには `line-height` を調整します。行内のバッジの高さを制御するなら `inline-block` や `inline-flex` を使い、周囲の文字とのベースラインのそろい方を確認します。",
+      "行内の画像には高さを指定できます。自然な比率が `4 / 3` の画像に幅 `160px` を指定して高さを自動にすると、通常は縦に `120px` を使います。ベースライン下にも空間があるので、画像を含む行はさらに高い場合があります。画像の矩形と周囲の段落の高さは別々に調べます。"
+    ],
+    "ko": [
+      "이미지와 단어가 다르게 작동하는 이유",
+      "일반 인라인 span은 텍스트 줄에 참여합니다. 높이를 선언해도 레이아웃에서 이 span의 상자가 더 높아지지는 않습니다. 줄 사이를 더 띄우려면 `line-height`를 조절합니다. 인라인 배지의 높이를 제어하려면 `inline-block`이나 `inline-flex`를 쓰고 주변 글자와 기준선이 어떻게 맞는지 확인합니다.",
+      "인라인 이미지는 높이를 지정할 수 있습니다. 자연 비율이 `4 / 3`인 이미지의 너비를 `160px`로 지정하고 높이를 자동으로 두면 보통 세로로 `120px`을 차지합니다. 기준선 아래 공간 때문에 이미지를 담은 줄은 더 높을 수 있습니다. 이미지 사각형과 주변 문단 높이를 따로 검사하세요."
+    ],
+    "th": [
+      "ทำไมภาพกับคำจึงทำงานต่างกัน",
+      "span แบบอินไลน์ทั่วไปอยู่ในบรรทัดข้อความ การประกาศความสูงไม่ได้ทำให้กล่องของ span ในเค้าโครงสูงขึ้น หากต้องการเพิ่มระยะระหว่างบรรทัด ให้ปรับ `line-height` หากต้องควบคุมความสูงป้ายในบรรทัด ให้ใช้ `inline-block` หรือ `inline-flex` แล้วตรวจเส้นฐานเทียบกับข้อความรอบข้าง",
+      "ภาพอินไลน์กำหนดความสูงได้ เมื่อให้ภาพที่มีอัตราส่วนธรรมชาติ `4 / 3` กว้าง `160px` และคงความสูงอัตโนมัติ โดยทั่วไปจะใช้พื้นที่แนวตั้ง `120px` บรรทัดที่มีภาพยังอาจสูงกว่าเพราะมีพื้นที่ใต้เส้นฐาน ตรวจกรอบภาพแยกจากความสูงย่อหน้ารอบภาพ"
+    ],
+    "source": "https://www.w3.org/TR/CSS22/visudet.html#line-height"
+  },
+  {
+    "id": "compare-measurements",
+    "en": [
+      "Measure the box that actually scrolls",
+      "Inspect `.history` in the notification example. For an ordinary block, `clientHeight` includes padding but excludes borders and a horizontal scrollbar. Compare it with `scrollHeight` to estimate how far you can scroll.",
+      "With a `16px` root font and a small viewport height of at least `320px`, the list stops at `10rem` or `160px`. Ten single-line entries at `2.5rem` each need `400px`. Focus the list and scroll to the end. Its `scrollTop` should reach about `240px`.",
+      "If the readings match and text is still cut off, walk up to the next ancestor with a height or clipping rule. Also compare the result at enlarged text sizes and in vertical writing. Physical height always measures top to bottom. To limit growth as lines accumulate in any writing mode, use `max-block-size`."
+    ],
+    "tw": [
+      "量測真正捲動的盒子",
+      "檢查通知範例裡的 `.history`。對一般區塊而言，`clientHeight` 包含內距，但不含邊框和水平捲軸。與 `scrollHeight` 比較，就能估計可捲動的距離。",
+      "若根元素的字級為 `16px`，小型檢視區高度至少為 `320px`，清單的高度上限就是 `10rem`，也就是 `160px`。十筆單行資料各高 `2.5rem`，共需要 `400px`。將焦點移到清單並捲到底部，`scrollTop` 應該會到達約 `240px`。",
+      "如果兩個數字相同，文字卻仍被裁掉，請往上找到下一個設定高度或裁切規則的祖先元素。也請放大文字並改用直排，對照結果。實體高度始終從上往下量測。若要在各種書寫模式下限制行數增加時的擴展範圍，可以用 `max-block-size`。"
+    ],
+    "cn": [
+      "测量真正滚动的盒子",
+      "检查通知示例里的 `.history`。对普通块而言，`clientHeight` 包含内边距，但不含边框和水平滚动条。与 `scrollHeight` 比较，就能估算可滚动的距离。",
+      "若根元素字号为 `16px`，小视口高度至少为 `320px`，列表的高度上限就是 `10rem`，也就是 `160px`。十条单行记录各高 `2.5rem`，共需要 `400px`。将焦点移到列表并滚到底部，`scrollTop` 应该会达到约 `240px`。",
+      "如果两个数字相同，文字却仍被裁掉，请向上找到下一个设置了高度或裁剪规则的祖先元素。也请放大文字并改用竖排，对照结果。物理高度始终从上向下测量。若要在各种书写模式下限制行数增加时的扩展范围，可以用 `max-block-size`。"
+    ],
+    "ja": [
+      "実際にスクロールするボックスを測る",
+      "通知の例の `.history` を調べます。通常のブロックでは `clientHeight` はパディングを含み、境界線と横スクロールバーは含みません。`scrollHeight` と比べるとスクロールできる距離が分かります。",
+      "ルートの文字サイズが `16px` で、小ビューポートの高さが `320px` 以上なら、リストの高さの上限は `10rem`、つまり `160px` です。各項目が 1 行なら、`2.5rem` の 10 行に `400px` 必要です。リストにフォーカスして最後までスクロールすると `scrollTop` は約 `240px` になります。",
+      "両方が同じなのに文字が切れる場合は、高さや切り取りを指定した祖先を探します。文字を大きくしたり縦書きにしたりして結果を比べます。物理的な高さは常に上から下までです。書字方向を問わず行が増える方向の伸びを制限したい場合は `max-block-size` を使います。"
+    ],
+    "ko": [
+      "실제로 스크롤되는 상자 측정하기",
+      "알림 예제의 `.history`를 살펴봅니다. 일반 블록의 `clientHeight`에는 안쪽 여백이 포함되지만 테두리와 가로 스크롤 막대는 포함되지 않습니다. `scrollHeight`와 비교하면 스크롤 가능 거리를 추정할 수 있습니다.",
+      "루트 글꼴 크기가 `16px`이고 작은 뷰포트 높이가 `320px` 이상이면 목록 높이는 `10rem`, 즉 `160px`로 제한됩니다. 한 줄짜리 항목 열 개는 각각 `2.5rem`이므로 총 `400px`이 필요합니다. 목록에 포커스를 두고 끝까지 스크롤하면 `scrollTop`이 약 `240px`에 도달합니다.",
+      "두 값이 같은데도 텍스트가 잘리면 높이나 자르기 규칙을 지정한 조상을 찾습니다. 글자를 키우거나 세로쓰기로 바꿔 결과를 비교하세요. 물리적 높이는 항상 위에서 아래까지입니다. 쓰기 모드에 관계없이 줄이 쌓이는 방향으로 성장을 제한하려면 `max-block-size`를 사용합니다."
+    ],
+    "th": [
+      "วัดกล่องที่เลื่อนจริง",
+      "ตรวจ `.history` ในตัวอย่างการแจ้งเตือน สำหรับบล็อกทั่วไป `clientHeight` รวมระยะขอบใน แต่ไม่รวมเส้นขอบและแถบเลื่อนแนวนอน เทียบกับ `scrollHeight` เพื่อประมาณระยะที่เลื่อนได้",
+      "หากขนาดตัวอักษรที่รากเป็น `16px` และความสูงวิวพอร์ตขนาดเล็กอย่างน้อย `320px` รายการจะสูงได้ไม่เกิน `10rem` หรือ `160px` เมื่อแต่ละรายการใช้หนึ่งบรรทัดสูง `2.5rem` ทั้งสิบรายการจะต้องใช้ `400px` ให้โฟกัสที่รายการแล้วเลื่อนไปจนสุด ค่า `scrollTop` ควรอยู่ที่ประมาณ `240px`",
+      "หากสองค่าเท่ากันแต่ข้อความยังถูกตัด ให้ไล่ขึ้นไปหาองค์ประกอบบรรพบุรุษที่กำหนดความสูงหรือกฎตัดเนื้อหา ลองเพิ่มขนาดตัวอักษรและเปลี่ยนเป็นการเขียนแนวตั้งเพื่อเทียบผล ความสูงทางกายภาพวัดจากบนลงล่างเสมอ หากต้องการจำกัดการขยายตามการเพิ่มบรรทัดในทุกโหมดการเขียน ให้ใช้ `max-block-size`"
+    ],
+    "source": "https://developer.mozilla.org/en-US/docs/Web/API/Element/clientHeight"
+  }
+]

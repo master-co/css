@@ -1,0 +1,129 @@
+[
+  {
+    "id": "fit-four",
+    "en": [
+      "Where the three gaps come from",
+      "The first image occupies the leftmost 40px. Switching to `space` fits four complete images into 190px. They occupy 160px together. The first and last touch the ends, so the remaining 30px goes into three equal gaps. You see the pale blue background through each gap. Compare `round` and `repeat-x` at the right edge. With `round` the fifth tile still shows its dark stripe. With `repeat-x` only 30px of the fifth tile fits and its last 10px are clipped.",
+      "Try setting the width to 200px. A fifth tile now fits exactly and every gap disappears. If the design requires a minimum gap, include transparent margins inside the tile or lay out separate elements with `gap`."
+    ],
+    "tw": [
+      "三個間隙怎麼來的",
+      "第一張圖片占據最左側的 40px。換成 `space` 後，190px 內可以完整放入四張圖片，總共占 160px。首尾兩張貼齊兩端，因此剩下的 30px 平均分給三個間隙，露出下層的淺藍色背景。比較 `round` 和 `repeat-x` 的右緣。使用 `round`，第五塊仍看得到深色條紋。改用 `repeat-x`，第五塊只放得下 30px，最後 10px 會被裁掉。",
+      "試著把寬度調成 200px。第五張剛好放得下，所有間隙都消失了。若設計上需要最小間距，可以在圖塊內保留透明邊緣，或改用獨立元素搭配 `gap` 排版。"
+    ],
+    "cn": [
+      "三个间隙是怎么来的",
+      "第一张图片占据最左侧的 40px。改成 `space` 后，190px 内可以放下四张完整图片，共占 160px。首尾两张贴齐两端，剩下的 30px 平均分给三个间隙，露出下层的浅蓝色背景。比较 `round` 和 `repeat-x` 的右边缘。使用 `round`，第五块仍能看到深色条纹。改用 `repeat-x`，第五块只能放下 30px，最后 10px 会被裁掉。",
+      "试着把宽度调成 200px。第五张刚好放得下，所有间隙都消失了。如果设计需要最小间距，可以在图块内保留透明边缘，或者用独立元素搭配 `gap` 布局。"
+    ],
+    "ja": [
+      "三つの隙間ができる仕組み",
+      "最初は左端の 40px を画像一枚が占めます。`space` にすると 190px に四枚が丸ごと収まり、計 160px を使います。最初と最後の画像が両端に付くため、残りの 30px は三つの隙間に等分されます。各隙間から水色の下地が見えます。`round` と `repeat-x` の右端を比べます。`round` では五枚目の濃い帯が見えます。`repeat-x` では五枚目が 30px しか入らず、最後の 10px が切れます。",
+      "幅を 200px に変えてみましょう。五枚目がぴったり収まり隙間が消えます。最低限の間隔が必要なら、タイルの内側に透明な余白を設けるか、別々の要素を `gap` で並べます。"
+    ],
+    "ko": [
+      "간격 세 곳이 생기는 원리",
+      "처음에는 이미지 한 장이 맨 왼쪽 40px을 차지합니다. `space`로 바꾸면 190px에 이미지 네 장이 온전히 들어가 총 160px을 차지합니다. 첫 장과 마지막 장이 양 끝에 붙어서 남은 30px은 세 곳에 균등하게 나뉩니다. 그 사이로 하늘색 배경이 보입니다. `round`와 `repeat-x`의 오른쪽 끝을 비교합니다. `round`에서는 다섯 번째 타일의 진한 줄무늬가 보입니다. `repeat-x`에서는 다섯 번째 타일이 30px만 들어가고 마지막 10px은 잘립니다.",
+      "너비를 200px로 바꿔 보세요. 다섯 번째 타일이 딱 맞아 간격이 모두 사라집니다. 최소 간격이 필요하면 타일 안에 투명한 여백을 넣거나 개별 요소를 `gap`으로 배치합니다."
+    ],
+    "th": [
+      "ที่มาของช่องว่างสามช่อง",
+      "ภาพแรกกินพื้นที่ 40px ทางซ้ายสุด เปลี่ยนเป็น `space` แล้วพื้นที่ 190px จะวางภาพเต็มได้สี่ภาพ รวมเป็น 160px ภาพแรกและภาพสุดท้ายชิดขอบทั้งสองด้าน จึงแบ่ง 30px ที่เหลือเป็นสามช่องเท่า ๆ กัน มองเห็นพื้นสีฟ้าอ่อนผ่านแต่ละช่อง เปรียบเทียบขอบขวาเมื่อใช้ `round` และ `repeat-x` เมื่อใช้ `round` จะยังเห็นแถบสีเข้มของภาพที่ห้า แต่เมื่อใช้ `repeat-x` จะวางภาพที่ห้าได้เพียง 30px ส่วน 10px สุดท้ายจะถูกตัดออก",
+      "ลองเปลี่ยนความกว้างเป็น 200px ภาพที่ห้าจะพอดีและช่องว่างหายไปทั้งหมด ถ้าต้องมีระยะห่างขั้นต่ำ ให้เว้นขอบโปร่งใสในภาพแต่ละแผ่นหรือใช้หลายองค์ประกอบจัดวางด้วย `gap`"
+    ]
+  },
+  {
+    "id": "tile-options",
+    "keys": [
+      "repeat",
+      "no-repeat",
+      "repeat-x",
+      "space",
+      "round"
+    ],
+    "en": [
+      "What happens at the edges",
+      "Continue the pattern in both directions from the positioned tile. Partial tiles can appear at either edge.",
+      "Draw a single image. If it extends past the painting area, only the part inside remains visible.",
+      "Repeat horizontally and draw one row. Use `repeat-y` for one vertical column.",
+      "Keep the size and distribute complete tiles evenly. Once two fit on an axis, their distribution determines placement on that axis.",
+      "Resize tiles so a whole number fills the span. At 190px divided by 40px, the nearest count to 4.75 is five. Each tile becomes 38px wide."
+    ],
+    "tw": [
+      "邊緣如何處理",
+      "從已定位的圖塊往兩個方向延伸圖案。兩端都可能出現不完整的圖塊。",
+      "只畫一張圖。若超出繪製區域，只看得到裡面的部分。",
+      "水平方向重複，只畫一列。要畫垂直的一欄，使用 `repeat-y`。",
+      "保留尺寸，平均分配完整圖塊。某個軸只要放得下兩張，該軸上的位置就由分配方式決定。",
+      "調整圖塊尺寸，讓整數個圖塊填滿空間。190px 除以 40px 得到 4.75，最接近的整數是五，每張就變成 38px 寬。"
+    ],
+    "cn": [
+      "边缘如何处理",
+      "从已定位的图块向两个方向延伸图案。两端都可能出现不完整的图块。",
+      "只画一张图。如果超出绘制区域，只能看到里面的部分。",
+      "水平方向重复，只画一行。要画竖直的一列，使用 `repeat-y`。",
+      "保留尺寸，均匀分配完整图块。某个轴只要能放下两张，该轴上的位置就由分配方式决定。",
+      "调整图块尺寸，让整数个图块填满空间。190px 除以 40px 得到 4.75，最接近的整数是五，每张就变成 38px 宽。"
+    ],
+    "ja": [
+      "両端の扱いを選ぶ",
+      "位置を決めたタイルから両方向に模様を続けます。両端でタイルの一部だけ見えることがあります。",
+      "一枚だけ描きます。描画領域をはみ出すと内側の部分だけ見えます。",
+      "水平方向に繰り返し、一行だけ描きます。縦一列は `repeat-y` です。",
+      "サイズを保ち、完全なタイルを等間隔で並べます。ある軸に二枚収まれば、その軸の位置は分配方法で決まります。",
+      "整数枚で埋まるようサイズを変えます。190px を 40px で割った 4.75 に最も近い整数は五なので、一枚の幅は 38px になります。"
+    ],
+    "ko": [
+      "가장자리 처리 방식",
+      "위치를 지정한 타일을 기준으로 양쪽에 패턴을 이어 갑니다. 양 끝에 타일 일부만 보일 수 있습니다.",
+      "이미지를 한 장 그립니다. 칠하는 영역 밖으로 나가면 안쪽 부분만 보입니다.",
+      "가로로 반복해 한 줄만 그립니다. 세로 한 열은 `repeat-y`를 씁니다.",
+      "크기를 유지하며 온전한 타일을 고르게 배분합니다. 한 축에 두 장이 들어가면 그 축에서는 배분 방식에 따라 위치가 정해집니다.",
+      "정수 개로 채우도록 타일 크기를 바꿉니다. 190px을 40px로 나눈 4.75에 가장 가까운 정수는 5라서 각 타일이 38px로 바뀝니다."
+    ],
+    "th": [
+      "เลือกวิธีจัดการขอบ",
+      "ต่อรูปแบบไปทั้งสองทางจากแผ่นที่จัดตำแหน่งไว้ อาจเห็นแผ่นเพียงบางส่วนที่ขอบทั้งสอง",
+      "วาดภาพเดียว ถ้าเกินพื้นที่วาดจะเห็นเฉพาะส่วนที่อยู่ข้างใน",
+      "ทำซ้ำในแนวนอนเพียงแถวเดียว ถ้าต้องการหนึ่งคอลัมน์ในแนวตั้งให้ใช้ `repeat-y`",
+      "คงขนาดและกระจายแผ่นเต็มให้ห่างเท่ากัน เมื่อวางได้สองแผ่นในแกนใด การกระจายจะกำหนดตำแหน่งในแกนนั้น",
+      "ปรับขนาดให้จำนวนแผ่นเต็มพอดีพื้นที่ 190px หารด้วย 40px ได้ 4.75 จำนวนเต็มที่ใกล้ที่สุดคือห้า แต่ละแผ่นจึงกว้าง 38px"
+    ],
+    "source": "https://www.w3.org/TR/css-backgrounds-3/#background-repeat"
+  },
+  {
+    "id": "one-axis",
+    "en": [
+      "Tile a perforated edge",
+      "Use two keywords to control the axes independently. The first rounds the horizontal count. The second stops a second row from appearing when the ticket grows taller. Each tile has a clear edge so you can see the individual dots even with no space between tiles.",
+      "Try `space no-repeat` and narrow the ticket below 40px. Two 20px tiles no longer fit. The remaining dot sits in the center because `background-position` takes effect horizontally again. Change the position to `left bottom` to see it move."
+    ],
+    "tw": [
+      "在邊緣排一列打孔圖案",
+      "用兩個關鍵字分別控制兩個軸。第一個讓水平方向的數量取整數。第二個讓票券變高時也不會多出第二列。圖塊外緣是透明的，即使圖塊緊貼也能看出一個個圓點。",
+      "換成 `space no-repeat`，將票券縮到比 40px 窄。此時放不下兩個 20px 的圖塊，剩下的圓點會置中，因為 `background-position` 在水平方向又生效了。改成 `left bottom` 就能看到它移動。"
+    ],
+    "cn": [
+      "在边缘排一行打孔图案",
+      "用两个关键字分别控制两个轴。第一个让水平方向的数量取整数。第二个让票券变高时也不会多出第二行。图块外缘是透明的，即使图块紧贴也能看出一个个圆点。",
+      "改成 `space no-repeat`，将票券缩到比 40px 窄。此时放不下两个 20px 的图块，剩下的圆点会居中，因为 `background-position` 在水平方向又生效了。改成 `left bottom` 就能看到它移动。"
+    ],
+    "ja": [
+      "縁にミシン目を並べる",
+      "二つのキーワードで軸を別々に指定します。一つ目で横の枚数を整数に丸めます。二つ目でチケットが高くなっても二行目が出ないようにします。タイルの縁は透明なので隙間なく並んでも点が一つずつ見えます。",
+      "`space no-repeat` に替えてチケットの幅を 40px 未満にします。20px のタイルが二枚入らなくなると、水平方向に `background-position` が再び効き、残った点が中央に来ます。`left bottom` に変えると点が動きます。"
+    ],
+    "ko": [
+      "가장자리에 절취선 넣기",
+      "키워드 두 개로 각 축을 따로 제어합니다. 첫 번째로 가로 개수를 반올림합니다. 두 번째는 티켓이 높아져도 두 번째 줄이 생기지 않게 합니다. 타일 가장자리가 투명해서 사이에 빈틈이 없어도 점이 하나씩 보입니다.",
+      "`space no-repeat`으로 바꾸고 티켓을 40px보다 좁게 만듭니다. 20px 타일 두 개가 들어가지 않으면 가로 방향으로 `background-position`이 다시 적용되어 남은 점이 가운데 옵니다. `left bottom`으로 바꾸면 점이 이동합니다."
+    ],
+    "th": [
+      "เรียงลายปรุตามขอบ",
+      "ใช้คำหลักสองคำเพื่อควบคุมแยกแกน คำแรกปัดจำนวนแผ่นแนวนอนเป็นจำนวนเต็ม คำที่สองป้องกันแถวที่สองโผล่เมื่อตั๋วสูงขึ้น ขอบแต่ละแผ่นโปร่งใส จึงแยกจุดได้แม้ไม่มีช่องว่างระหว่างแผ่น",
+      "ลอง `space no-repeat` แล้วลดความกว้างตั๋วให้ต่ำกว่า 40px จะใส่แผ่น 20px ไม่ได้สองแผ่นแล้ว จุดที่เหลืออยู่ตรงกลางเพราะ `background-position` มีผลในแนวนอนอีกครั้ง เปลี่ยนเป็น `left bottom` เพื่อดูจุดขยับ"
+    ],
+    "css": ".perforation {\n  width: 174px;\n  height: 48px;\n  background-color: #d3e5f0;\n  background-image: radial-gradient(circle, #385781 3px, transparent 4px);\n  background-size: 20px 16px;\n  background-position: center bottom;\n  background-repeat: round no-repeat;\n}",
+    "html": "<div class=\"perforation\"></div>"
+  }
+]

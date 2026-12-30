@@ -1,0 +1,123 @@
+[
+  {
+    "id": "review-step",
+    "keys": [
+      "step",
+      "step 2",
+      "none"
+    ],
+    "en": [
+      "What does Review add?",
+      "The default increment is 1. Plan leaves `step` at 1, Review raises it to 2 and Ship takes it to 3.",
+      "Add 2 at Review only. Insert another regular step before Review and the Review label changes from 3 to 4. Use `counter-set` when that label must always have a particular number.",
+      "Skip the addition at Review. The label still reads the current value, producing 1, 1, 2. To remove just the label, look at `content` on the pseudo-element that displays it."
+    ],
+    "tw": [
+      "Review 要加多少？",
+      "預設增量是 1。Plan 讓 `step` 變為 1，Review 加到 2，Ship 再加到 3。",
+      "只有 Review 加 2。如果在 Review 前再插入一個一般步驟，Review 的編號就會從 3 變成 4。若標籤必須固定為某個數字，請用 `counter-set`。",
+      "略過 Review 的加法。標籤仍會讀取目前的值，所以顯示 1、1、2。若只想移除標籤，請檢查顯示標籤的偽元素上的 `content`。"
+    ],
+    "cn": [
+      "Review 要加多少？",
+      "默认增量是 1。Plan 让 `step` 变为 1，Review 加到 2，Ship 再加到 3。",
+      "只有 Review 加 2。如果在 Review 之前再插入一个普通步骤，Review 的编号就会从 3 变成 4。如果标签必须固定为某个数字，请用 `counter-set`。",
+      "跳过 Review 的加法。标签仍会读取当前值，所以显示 1、1、2。如果只想移除标签，请检查显示标签的伪元素上的 `content`。"
+    ],
+    "ja": [
+      "Review でいくつ足すか",
+      "既定の増分は 1 です。Plan で `step` が 1、Review で 2、Ship で 3 になります。",
+      "Review だけ 2 を加えます。Review の前に普通の手順を 1 つ挿入すれば、Review の番号は 3 から 4 に変わります。決まった番号に固定するには `counter-set` を使います。",
+      "Review で加算を飛ばします。ラベルは現在値を読むので 1、1、2 と表示されます。ラベルだけを消すなら表示する擬似要素の `content` を確認します。"
+    ],
+    "ko": [
+      "Review에서 얼마나 더할까요?",
+      "기본 증가량은 1입니다. Plan에서 `step`이 1이 되고 Review가 2로, Ship이 3으로 올립니다.",
+      "Review에서만 2를 더합니다. Review 앞에 일반 단계를 하나 더 넣으면 Review의 번호는 3에서 4로 바뀝니다. 정해진 번호를 유지해야 한다면 `counter-set`을 사용합니다.",
+      "Review에서 더하지 않습니다. 레이블은 여전히 현재 값을 읽으므로 1, 1, 2가 표시됩니다. 레이블만 지우려면 표시를 맡은 가상 요소의 `content`를 확인합니다."
+    ],
+    "th": [
+      "Review เพิ่มเท่าไร",
+      "ตามปกติจะเพิ่ม 1 เมื่อผ่าน Plan ค่า `step` เป็น 1 จากนั้น Review เพิ่มเป็น 2 และ Ship เพิ่มเป็น 3",
+      "เพิ่ม 2 เฉพาะที่ Review หากแทรกขั้นตอนปกติอีกข้อก่อน Review เลขของ Review จะเปลี่ยนจาก 3 เป็น 4 หากป้ายต้องแสดงเลขที่กำหนดเสมอให้ใช้ `counter-set`",
+      "ข้ามการบวกที่ Review ป้ายยังอ่านค่าปัจจุบันจึงแสดง 1, 1, 2 หากต้องการลบเฉพาะป้าย ให้ดู `content` ขององค์ประกอบเทียมที่แสดงป้ายนั้น"
+    ],
+    "source": "https://www.w3.org/TR/css-lists-3/#increment-set"
+  },
+  {
+    "id": "count-down",
+    "en": [
+      "Count backward and test a hidden row",
+      "Start at 4 and subtract 1 on every checkpoint. North, East and West display 3, 2 and 1. Put the increment on each checkpoint and let `::before` read it. Incrementing on both the checkpoint and its label would subtract twice.",
+      "Now give East `display: none`. It generates no box, so it cannot change the counter. West moves up to 2. Switch East to `visibility: hidden` and the invisible row still takes its turn, leaving West at 1 and a gap above it.",
+      "Restore East. Set `display: flex` on `.route` and `order: 1` on the North entry. You now see 2 East, 1 West and 3 North. Each label moves with its item. The counter still follows the document tree."
+    ],
+    "tw": [
+      "倒數並測試隱藏列",
+      "從 4 開始，每個檢查站減 1。North、East 和 West 分別顯示 3、2、1。把增量設在每個檢查站上，讓 `::before` 讀取它。若檢查站和標籤都設定增量，就會減兩次。",
+      "現在為 East 設定 `display: none`。它不產生盒子，無法改變計數器，West 會改為 2。將 East 改成 `visibility: hidden`，看不見的那一列仍會參與計數，West 會維持 1，上方也留有空位。",
+      "讓 East 恢復顯示。在 `.route` 設定 `display: flex`，在 North 項目設定 `order: 1`。畫面依序顯示 2 East、1 West、3 North。標籤會跟著項目移動，計數仍依照文件樹的順序。"
+    ],
+    "cn": [
+      "倒数并测试隐藏行",
+      "从 4 开始，每个检查站减 1。North、East 和 West 分别显示 3、2、1。把增量设在每个检查站上，让 `::before` 读取它。如果检查站和标签都设置增量，就会减两次。",
+      "现在给 East 设置 `display: none`。它不生成盒子，无法改变计数器，West 会改为 2。将 East 改成 `visibility: hidden`，看不见的那一行仍会参与计数，West 会保持 1，上方也留有空位。",
+      "让 East 恢复显示。给 `.route` 设置 `display: flex`，给 North 项设置 `order: 1`。屏幕上依次显示 2 East、1 West、3 North。标签随项目移动，计数仍按文档树的顺序。"
+    ],
+    "ja": [
+      "逆順に数えて非表示の行を試す",
+      "4 から始め、各地点で 1 を引きます。North、East、West は 3、2、1 です。地点ごとに増分を指定し、`::before` で読みます。地点とラベルの両方に指定すると 2 回引いてしまいます。",
+      "East に `display: none` を指定します。ボックスを作らないためカウンターを変更できず、West は 2 になります。East を `visibility: hidden` に変えると見えない行も計算に入り、West は 1 でその上に空きが残ります。",
+      "East を元に戻し、`.route` に `display: flex`、North の項目に `order: 1` を指定します。画面には 2 East、1 West、3 North の順で並びます。ラベルは項目と一緒に移動しますが、数える順序は文書ツリーのままです。"
+    ],
+    "ko": [
+      "거꾸로 세고 숨은 행 시험하기",
+      "4에서 시작해 지점마다 1씩 뺍니다. North, East, West는 3, 2, 1을 표시합니다. 각 지점에 증가량을 지정하고 `::before`에서 읽습니다. 지점과 레이블 양쪽에 지정하면 두 번 빼게 됩니다.",
+      "East에 `display: none`을 지정합니다. 상자가 생성되지 않아 카운터를 바꿀 수 없으므로 West는 2가 됩니다. East를 `visibility: hidden`으로 바꾸면 보이지 않는 행도 계산에 들어가 West는 1이 되고 그 위에 빈자리가 남습니다.",
+      "East를 다시 표시합니다. `.route`에 `display: flex`를, North 항목에 `order: 1`을 지정합니다. 화면에 2 East, 1 West, 3 North 순서로 나옵니다. 레이블은 항목과 함께 이동하고 계산 순서는 여전히 문서 트리를 따릅니다."
+    ],
+    "th": [
+      "นับถอยหลังแล้วทดสอบแถวที่ซ่อน",
+      "เริ่มจาก 4 แล้วลบ 1 ที่แต่ละจุดตรวจ North, East และ West จะแสดง 3, 2 และ 1 ตั้งค่าการเพิ่มที่แต่ละจุดแล้วให้ `::before` อ่านค่า หากกำหนดทั้งที่จุดตรวจและป้ายจะลบสองครั้ง",
+      "ลองตั้ง `display: none` ที่ East แถวนี้ไม่สร้างกล่องจึงเปลี่ยนตัวนับไม่ได้ West จะเป็น 2 เมื่อตั้ง East เป็น `visibility: hidden` แถวที่มองไม่เห็นยังถูกนับ West จึงเป็น 1 และมีช่องว่างด้านบน",
+      "ให้ East กลับมาแสดงตามเดิม ตั้ง `display: flex` ที่ `.route` และ `order: 1` ที่รายการ North บนจอจะแสดง 2 East, 1 West และ 3 North ตามลำดับ ป้ายย้ายไปพร้อมกับรายการ ส่วนตัวนับยังทำงานตามลำดับในโครงสร้างเอกสาร"
+    ],
+    "css": ".route {\n  counter-reset: remaining 4;\n}\n\n.route > div {\n  counter-increment: remaining -1;\n}\n\n.route > div::before {\n  content: counter(remaining) \" \";\n}",
+    "html": "<section class=\"route\">\n  <div>North</div>\n  <div>East</div>\n  <div>West</div>\n</section>",
+    "source": "https://www.w3.org/TR/css-lists-3/#counters-without-boxes"
+  },
+  {
+    "id": "automatic-numbers",
+    "en": [
+      "Why an ordered list keeps counting",
+      "An ordinary list item advances a built-in counter called `list-item`. An unrelated custom counter can count alongside it. Even `counter-increment: none` leaves the built-in increment in place.",
+      "Give an `ol` with three items `padding-inline-start: 2em` so the outside markers have room. Try `counter-increment: list-item 0` on the middle item. Its native number repeats the first, so you see 1, 1, 2. If the sequence is part of the document’s meaning, set the item’s HTML `value` so the order is clear without CSS too."
+    ],
+    "tw": [
+      "有序清單為什麼還在計數？",
+      "一般清單項目會推進名為 `list-item` 的內建計數器。另一個自訂計數器可同時計數。即使設定 `counter-increment: none`，內建的遞增仍會保留。",
+      "建立含三個項目的 `ol`，加上 `padding-inline-start: 2em` 為外側編號留空間。為中間項目試用 `counter-increment: list-item 0`。它的原生編號會重複第一項，顯示 1、1、2。若序列本身具有文件語意，請設定項目的 HTML `value`，讓沒有 CSS 時順序也很清楚。"
+    ],
+    "cn": [
+      "有序列表为什么还在计数？",
+      "普通列表项会推进名为 `list-item` 的内置计数器。另一个自定义计数器可以同时计数。即使设置 `counter-increment: none`，内置的递增仍会保留。",
+      "创建含三项的 `ol`，加上 `padding-inline-start: 2em` 为外侧编号留出空间。给中间项试用 `counter-increment: list-item 0`。它的原生编号会重复第一项，显示 1、1、2。如果序列本身具有文档语义，请设置列表项的 HTML `value`，让没有 CSS 时顺序也很清楚。"
+    ],
+    "ja": [
+      "順序付きリストが数え続ける理由",
+      "通常のリスト項目は組み込みの `list-item` カウンターを進めます。別の独自カウンターを同時に使えます。`counter-increment: none` でも組み込みの加算は残ります。",
+      "3 項目の `ol` に `padding-inline-start: 2em` を指定し、外側の番号のために空きを確保します。中央の項目に `counter-increment: list-item 0` を指定します。元の番号が最初と同じになり、1、1、2 と表示されます。連番自体が文書の意味を持つなら、HTML で項目の `value` を指定し、CSS がなくても順序を伝えます。"
+    ],
+    "ko": [
+      "순서 있는 목록이 계속 세는 이유",
+      "일반 목록 항목은 `list-item`이라는 내장 카운터를 증가시킵니다. 별도의 사용자 지정 카운터를 함께 쓸 수 있습니다. `counter-increment: none`을 써도 내장 증가 동작은 남습니다.",
+      "항목이 세 개인 `ol`에 `padding-inline-start: 2em`을 지정해 바깥쪽 번호를 위한 공간을 둡니다. 가운데 항목에 `counter-increment: list-item 0`을 적용합니다. 기본 번호가 첫 항목과 같아져 1, 1, 2로 보입니다. 순서 자체가 문서의 의미라면 HTML에서 항목의 `value`를 지정해 CSS 없이도 순서가 명확하게 합니다."
+    ],
+    "th": [
+      "ทำไมรายการแบบมีลำดับยังนับต่อ",
+      "ข้อปกติในรายการเพิ่มตัวนับในตัวชื่อ `list-item` และนับพร้อมกับตัวนับอื่นที่กำหนดเองได้ แม้ใช้ `counter-increment: none` ก็ยังคงการเพิ่มของตัวนับในตัว",
+      "กำหนด `padding-inline-start: 2em` ที่ `ol` ซึ่งมีสามข้อเพื่อเว้นที่ให้หมายเลขด้านนอก ลองตั้ง `counter-increment: list-item 0` ให้ข้อกลาง หมายเลขปกติจะซ้ำกับข้อแรก จึงเห็น 1, 1, 2 ถ้าลำดับเป็นส่วนหนึ่งของความหมายเอกสาร ให้ตั้ง `value` ที่ข้อใน HTML เพื่อให้ลำดับชัดเจนแม้ไม่มี CSS"
+    ],
+    "source": "https://www.w3.org/TR/css-lists-3/#list-item-counter"
+  }
+]

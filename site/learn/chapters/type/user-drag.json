@@ -1,0 +1,116 @@
+[
+  {
+    "id": "native-drag",
+    "keys": [
+      "auto",
+      "none"
+    ],
+    "en": [
+      "Distinguish a link drag from a drop",
+      "Let the browser use its usual drag behavior. A link with a destination can start a drag, often showing a small preview that follows the pointer.",
+      "Ask supporting browsers to suppress dragging this element. The link can still receive a click and navigate to its destination."
+    ],
+    "tw": [
+      "區分拖曳連結與放下操作",
+      "讓瀏覽器採用一般的拖曳行為。有目的地的連結可以開始拖曳，通常會有小型預覽跟著指標移動。",
+      "要求支援的瀏覽器禁止拖曳這個元素。連結仍能接收點擊並前往目的地。"
+    ],
+    "cn": [
+      "区分拖动链接与放下操作",
+      "让浏览器采用常规的拖动行为。有目标地址的链接可以开始拖动，通常会有小型预览跟着指针移动。",
+      "要求支持的浏览器禁止拖动这个元素。链接仍能接收点击并前往目标地址。"
+    ],
+    "ja": [
+      "リンクのドラッグとドロップを区別する",
+      "ブラウザーの通常のドラッグ動作を使います。移動先のあるリンクはドラッグでき、ポインターに小さなプレビューが付いてくることがあります。",
+      "対応ブラウザーにこの要素のドラッグを抑えるよう求めます。リンクをクリックして移動先を開くことはできます。"
+    ],
+    "ko": [
+      "링크 드래그와 드롭 구분하기",
+      "브라우저의 일반 드래그 동작을 사용합니다. 목적지가 있는 링크는 드래그를 시작할 수 있고 작은 미리보기가 포인터를 따라다니는 경우가 많습니다.",
+      "지원하는 브라우저에 요소 드래그를 막도록 요청합니다. 링크는 여전히 클릭을 받아 목적지로 이동할 수 있습니다."
+    ],
+    "th": [
+      "แยกการลากลิงก์ออกจากการวาง",
+      "ให้เบราว์เซอร์ใช้พฤติกรรมการลากปกติ ลิงก์ที่มีปลายทางเริ่มการลากได้ มักมีภาพตัวอย่างเล็ก ๆ ตามตัวชี้",
+      "ขอให้เบราว์เซอร์ที่รองรับระงับการลากองค์ประกอบนี้ ลิงก์ยังรับคลิกและนำไปปลายทางได้"
+    ]
+  },
+  {
+    "id": "html-drag",
+    "en": [
+      "Specify the behavior in HTML",
+      "The dashed Dock is just a visual destination. It has no drop handling. To test the drag source, watch for the preview or observe `dragstart` on the link. Whether the destination accepts a drop is a separate question.",
+      "For a link that should open normally without starting its own drag, set `draggable=\"false\"`. The attribute takes an explicit value. Omitting the attribute keeps the browser’s usual behavior. Text already selected inside the link can still be a different drag source, so clear any selection before comparing.",
+      "Master CSS emits both `-webkit-user-drag` and `user-drag` for this example. Support for the prefixed CSS behavior varies. Keep the HTML attribute when suppressing native dragging is important."
+    ],
+    "tw": [
+      "在 HTML 指定拖曳行為",
+      "虛線框 Dock 只用來標示目的地，沒有處理放下操作。測試拖曳來源時，觀察預覽或連結上的 `dragstart` 事件。目的地是否接受放下是另一件事。",
+      "若連結要能正常開啟，但不希望連結本身開始拖曳，請設定 `draggable=\"false\"`。這個屬性需要明確的值。省略屬性時會保留瀏覽器的一般行為。連結內已選取的文字仍可能是另一個拖曳來源，比較前先取消選取。",
+      "這個範例的 Master CSS 會同時產生 `-webkit-user-drag` 與 `user-drag`。各瀏覽器對前綴 CSS 行為的支援程度不同。若必須停用原生拖曳，請保留 HTML 屬性。"
+    ],
+    "cn": [
+      "在 HTML 中指定拖动行为",
+      "虚线框 Dock 只用来标示目的地，没有处理放下操作。测试拖动源时，观察预览或链接上的 `dragstart` 事件。目的地是否接受放下是另一件事。",
+      "如果链接要能正常打开，但不希望链接本身开始拖动，请设置 `draggable=\"false\"`。这个属性需要明确的值。省略属性时会保留浏览器的常规行为。链接里已选中的文字仍可能是另一个拖动源，比较前先取消选择。",
+      "这个例子的 Master CSS 会同时生成 `-webkit-user-drag` 和 `user-drag`。各浏览器对带前缀的 CSS 行为支持程度不同。如果必须禁用原生拖动，请保留 HTML 属性。"
+    ],
+    "ja": [
+      "HTML で動作を指定する",
+      "破線の Dock は行き先の目印だけで、ドロップ処理はありません。ドラッグ元を試すにはプレビューかリンクの `dragstart` を観察します。行き先がドロップを受け取るかどうかは別の問題です。",
+      "通常どおり開けてリンク自体のドラッグを開始しないようにするには `draggable=\"false\"` を指定します。この属性には明示的な値が必要です。属性を省くとブラウザーの通常の動作になります。リンク内で選択済みの文字が別のドラッグ元になる場合もあるため、比較の前に選択を解除します。",
+      "この例で Master CSS は `-webkit-user-drag` と `user-drag` の両方を出力します。接頭辞付きの CSS の対応には差があります。標準のドラッグを抑えることが重要なら HTML 属性を残します。"
+    ],
+    "ko": [
+      "HTML에서 동작 지정하기",
+      "점선으로 둘러싼 Dock은 목적지만 보여 주고 드롭을 처리하지는 않습니다. 드래그 시작을 확인하려면 미리보기나 링크의 `dragstart`를 관찰합니다. 목적지가 드롭을 허용하는지는 별개입니다.",
+      "링크가 정상적으로 열리면서 자체 드래그를 시작하지 않게 하려면 `draggable=\"false\"`를 지정합니다. 이 속성에는 명시적인 값이 필요합니다. 속성을 생략하면 브라우저의 평소 동작이 유지됩니다. 링크 안에서 이미 선택한 텍스트는 별도의 드래그 원본이 될 수 있으니 비교 전에 선택을 해제합니다.",
+      "이 예제에서 Master CSS는 `-webkit-user-drag`와 `user-drag`를 모두 생성합니다. 접두사가 붙은 CSS 동작은 브라우저마다 지원이 다릅니다. 기본 드래그를 막는 것이 중요하다면 HTML 속성을 유지합니다."
+    ],
+    "th": [
+      "กำหนดพฤติกรรมใน HTML",
+      "กรอบประ Dock เป็นเพียงจุดหมายที่มองเห็น ไม่มีการจัดการเมื่อวาง ทดสอบต้นทางการลากด้วยการสังเกตภาพตัวอย่างหรือเหตุการณ์ `dragstart` ที่ลิงก์ การที่ปลายทางจะรับการวางหรือไม่เป็นอีกเรื่องหนึ่ง",
+      "ถ้าต้องการให้ลิงก์เปิดได้ปกติแต่ไม่เริ่มการลากของตัวเอง ให้ตั้ง `draggable=\"false\"` แอตทริบิวต์นี้ต้องระบุค่าชัดเจน ถ้าละทั้งแอตทริบิวต์จะใช้พฤติกรรมปกติของเบราว์เซอร์ ข้อความที่เลือกไว้ในลิงก์อาจเป็นต้นทางการลากอีกแบบ จึงควรล้างการเลือกก่อนเทียบ",
+      "Master CSS สร้างทั้ง `-webkit-user-drag` และ `user-drag` ในตัวอย่างนี้ การรองรับ CSS ที่มีคำนำหน้าต่างกันไป หากการป้องกันการลากมาตรฐานเป็นเรื่องสำคัญ ให้คงแอตทริบิวต์ HTML ไว้"
+    ],
+    "html": "<a href=\"#boarding\" draggable=\"false\">Boarding time</a>\n<p id=\"boarding\">Boarding starts at 09:15.</p>",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/draggable"
+  },
+  {
+    "id": "linked-image",
+    "en": [
+      "Find the drag source inside a link",
+      "A link and its image can each start a drag. Copy the HTML and CSS to a test page. This example sets `draggable=\"false\"` on both elements. To see which one starts a drag, run `document.addEventListener('dragstart', e => console.log(e.target))` once in that page’s console. Drag from the teal dot. Neither element should be logged yet.",
+      "In the element inspector, remove the attribute from just the `img`. The image can now start its own drag. Restore it there, then remove the attribute from the `a`. Drag from the same spot. Our Chromium and WebKit tests reported the link this time. Restore both attributes. Use `Tab` until Pier 2 has focus. Press `Enter` and check that the address ends in `#pier`."
+    ],
+    "tw": [
+      "找出連結內的拖曳來源",
+      "連結和裡面的圖片都可以開始拖曳。將 HTML 和 CSS 複製到測試頁。範例在兩個元素上都設定了 `draggable=\"false\"`。想知道是哪個元素開始拖曳，可以在測試頁的主控台執行一次 `document.addEventListener('dragstart', e => console.log(e.target))`。從藍綠色圓點往外拖曳，這時主控台應該不會列出任何元素。",
+      "在開發者工具的元素面板中只移除 `img` 上的屬性，圖片現在可以自行開始拖曳。還原圖片的設定，再移除 `a` 上的屬性。從同一個位置拖曳，這次我們在 Chromium 和 WebKit 都看到主控台列出連結。還原兩個屬性。用 `Tab` 將焦點移到 Pier 2，按下 `Enter`，確認網址結尾變成 `#pier`。"
+    ],
+    "cn": [
+      "找出链接内的拖动源",
+      "链接和里面的图片都可以开始拖动。将 HTML 和 CSS 复制到测试页。示例在两个元素上都设置了 `draggable=\"false\"`。想知道是哪个元素开始拖动，可以在测试页的控制台执行一次 `document.addEventListener('dragstart', e => console.log(e.target))`。从蓝绿色圆点向外拖动，此时控制台应该不会输出任何元素。",
+      "在开发者工具的元素面板中只移除 `img` 上的属性，图片现在可以自行开始拖动。恢复图片的设置，再移除 `a` 上的属性。从同一个位置拖动，这次我们在 Chromium 和 WebKit 中都看到控制台输出了链接。恢复两个属性。用 `Tab` 将焦点移到 Pier 2，按下 `Enter`，确认网址末尾变成 `#pier`。"
+    ],
+    "ja": [
+      "リンクの中のドラッグ元を調べる",
+      "リンクも中の画像もドラッグ元になれます。HTML と CSS をテスト用のページにコピーします。例では両方に `draggable=\"false\"` を指定しています。どちらがドラッグ元か調べるには、そのページのコンソールで `document.addEventListener('dragstart', e => console.log(e.target))` を一度実行します。青緑の丸からドラッグしても、この時点ではどちらの要素も出力されません。",
+      "開発者ツールの要素パネルで `img` だけから属性を外すと画像からドラッグが始まります。画像の指定を元に戻し、今度は `a` の属性を外します。同じ場所からドラッグすると、Chromium と WebKit で試した結果、リンクが出力されました。両方の属性を元に戻し、`Tab` で Pier 2 にフォーカスします。`Enter` を押すと URL の末尾に `#pier` が付くことを確認します。"
+    ],
+    "ko": [
+      "링크 안의 드래그 시작 요소 찾기",
+      "링크와 그 안의 이미지 모두 드래그를 시작할 수 있습니다. HTML과 CSS를 테스트 페이지에 복사합니다. 예제는 두 요소에 모두 `draggable=\"false\"`를 지정했습니다. 어느 쪽에서 드래그가 시작되는지 보려면 해당 페이지의 콘솔에서 `document.addEventListener('dragstart', e => console.log(e.target))`를 한 번 실행하세요. 청록색 점에서 드래그해도 아직은 어느 요소도 출력되지 않습니다.",
+      "개발자 도구의 요소 패널을 열고 `img`에서만 속성을 지우면 이미지 자체에서 드래그가 시작될 수 있습니다. 이미지 설정을 복원한 뒤 `a`에서 속성을 지우고 같은 곳에서 드래그합니다. Chromium과 WebKit에서 시험했을 때 이번에는 링크가 출력됐습니다. 두 속성을 복원하고 `Tab`으로 Pier 2에 포커스를 둡니다. `Enter`를 누르면 주소 끝에 `#pier`가 붙는지 확인하세요."
+    ],
+    "th": [
+      "หาต้นทางการลากภายในลิงก์",
+      "ทั้งลิงก์และรูปภาพข้างในเป็นต้นทางการลากได้ คัดลอก HTML และ CSS ไปยังหน้าทดสอบ ตัวอย่างนี้กำหนด `draggable=\"false\"` ไว้ทั้งสององค์ประกอบ หากต้องการดูว่าการลากเริ่มจากองค์ประกอบใด ให้เรียก `document.addEventListener('dragstart', e => console.log(e.target))` ในคอนโซลของหน้านั้นหนึ่งครั้ง ลองลากจากจุดสีเขียวอมฟ้า ตอนนี้คอนโซลไม่ควรแสดงองค์ประกอบใดเลย",
+      "ในแผงองค์ประกอบของเครื่องมือนักพัฒนา ให้ลบแอตทริบิวต์เฉพาะบน `img` ตอนนี้รูปภาพจะเริ่มการลากเองได้ คืนค่าบนรูปภาพแล้วลบแอตทริบิวต์บน `a` แทน ลากจากตำแหน่งเดิม ในการทดสอบทั้ง Chromium และ WebKit ครั้งนี้คอนโซลแสดงลิงก์ คืนค่าแอตทริบิวต์ทั้งสอง ใช้ `Tab` จนโฟกัสอยู่ที่ Pier 2 แล้วกด `Enter` ตรวจว่าที่อยู่ลงท้ายด้วย `#pier`"
+    ],
+    "css": ".stop {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  text-decoration: underline;\n}",
+    "html": "<a href=\"#pier\" tabindex=\"0\" class=\"stop\" draggable=\"false\">\n  <img alt=\"\" width=\"48\" height=\"32\" draggable=\"false\"\n    src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'\n      width='48' height='32'%3E%3Ccircle fill='teal'\n      cx='24' cy='16' r='14'/%3E%3C/svg%3E\">\n  Pier 2\n</a>\n<p id=\"pier\">Last ferry at 8.</p>",
+    "source": "https://html.spec.whatwg.org/multipage/dnd.html#the-draggable-attribute"
+  }
+]

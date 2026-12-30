@@ -1,0 +1,135 @@
+[
+  {
+    "id": "price-updates",
+    "en": [
+      "Which part of a price moves?",
+      "Both prices in the example have three digits before the decimal point and two after it. A font with narrow ones and wide eights can still move the separator several pixels. That motion is easy to spot when a dashboard refreshes often.",
+      "Apply `(font-variant-numeric:tabular-nums)` to the display. In a supporting font each digit now advances by the same distance. Compare the positions of the decimal points. The glyph for one can still look much narrower inside its allotted space."
+    ],
+    "tw": [
+      "價格變動時，哪裡會跟著移動？",
+      "範例中的兩個價格，小數點前都有三位數，後面都有兩位數。若字型中的 1 較窄、8 較寬，小數點仍可能移動好幾個像素。儀表板頻繁更新時，這種移動尤其明顯。",
+      "將 `(font-variant-numeric:tabular-nums)` 套用到價格顯示區。支援此功能的字型現在每個數字都會前進相同距離。請比較小數點的位置。數字 1 的字形在分配到的空間內看起來仍可能很窄。"
+    ],
+    "cn": [
+      "价格变化时，哪里会跟着移动？",
+      "示例中的两个价格，小数点前都有三位数，后面都有两位数。如果字体中的 1 较窄、8 较宽，小数点仍可能移动好几个像素。仪表盘频繁刷新时，这种移动尤其明显。",
+      "将 `(font-variant-numeric:tabular-nums)` 应用到价格显示区域。支持此功能的字体现在每个数字都会前进相同距离。请比较小数点的位置。数字 1 的字形在分配到的空间内看起来仍可能很窄。"
+    ],
+    "ja": [
+      "価格のどこが動くか",
+      "例の二つの価格はどちらも整数部分が 3 桁、小数部分が 2 桁です。それでも 1 が細く 8 が広いフォントでは小数点が数ピクセル動くことがあります。頻繁に更新するダッシュボードでは特に目立ちます。",
+      "表示欄に `(font-variant-numeric:tabular-nums)` を指定します。対応するフォントなら各数字の送り幅が同じになります。小数点の位置を比べてください。数字の 1 は割り当てられた幅の中で細く見えるままでもかまいません。"
+    ],
+    "ko": [
+      "가격에서 움직이는 부분 찾기",
+      "예제의 두 가격 모두 소수점 앞에 숫자가 세 개, 뒤에 두 개 있습니다. 그래도 1이 좁고 8이 넓은 글꼴이면 소수점이 몇 픽셀 이동할 수 있습니다. 자주 갱신하는 대시보드에서 특히 눈에 띕니다.",
+      "표시 영역에 `(font-variant-numeric:tabular-nums)`를 적용합니다. 지원하는 글꼴에서는 각 숫자가 같은 거리만큼 전진합니다. 소수점의 위치를 비교하세요. 숫자 1의 모양은 배정된 공간 안에서 여전히 훨씬 가늘어 보일 수 있습니다."
+    ],
+    "th": [
+      "ส่วนไหนของราคาที่ขยับ",
+      "ราคาทั้งสองในตัวอย่างมีตัวเลขหน้าจุดทศนิยมสามหลักและหลังจุดทศนิยมสองหลักเหมือนกัน แต่ฟอนต์ที่เลขหนึ่งแคบและเลขแปดกว้างอาจทำให้จุดทศนิยมเลื่อนหลายพิกเซล สังเกตได้ง่ายเมื่อแดชบอร์ดอัปเดตบ่อย",
+      "ใช้ `(font-variant-numeric:tabular-nums)` กับบริเวณแสดงราคา ในฟอนต์ที่รองรับ ตัวเลขแต่ละตัวจะใช้ระยะเลื่อนเท่ากัน เปรียบเทียบตำแหน่งจุดทศนิยม รูปเลขหนึ่งยังอาจดูแคบมากภายในพื้นที่ที่ได้รับ"
+    ]
+  },
+  {
+    "id": "number-shapes",
+    "keys": [
+      "proportional-nums",
+      "tabular-nums",
+      "lining-nums",
+      "oldstyle-nums",
+      "normal"
+    ],
+    "en": [
+      "Choose width and shape separately",
+      "Allow each digit its designed proportional width. This can produce a comfortable rhythm within a sentence.",
+      "Request a common advance for the digits. Useful for clocks, timers and changing quantities.",
+      "Request figures that stand on a common baseline at a more uniform height. These usually fit well beside capital letters.",
+      "Request figures with varying heights. Some digits may dip below the baseline, making the sequence blend with lowercase text.",
+      "Leave the choice to the font’s defaults. Some families already default to tabular figures. A switch to that option then produces no visible change."
+    ],
+    "tw": [
+      "分開選擇寬度和形狀",
+      "讓每個數字使用設計好的比例寬度，放在句子裡可以有自然的節奏。",
+      "要求數字有相同的前進寬度，適合時鐘、計時器和變動的數量。",
+      "要求數字沿共用基線排列，高度較一致，通常適合搭配大寫字母。",
+      "要求高度不一的數字。部分數字可能延伸到基線下方，讓整串數字與小寫文字更協調。",
+      "交給字型預設值決定。有些家族預設就是等寬數字，這時切換到等寬選項看不出變化。"
+    ],
+    "cn": [
+      "分别选择宽度和形状",
+      "让每个数字使用设计好的比例宽度，放在句子里可以有自然的节奏。",
+      "请求数字具有相同的前进宽度，适合时钟、计时器和变动的数量。",
+      "请求数字沿共用基线排列，高度较一致，通常适合搭配大写字母。",
+      "请求高度不一的数字。部分数字可能延伸到基线下方，让整串数字与小写文字更协调。",
+      "交给字体默认值决定。有些字体族默认就是等宽数字，这时切换到等宽选项看不出变化。"
+    ],
+    "ja": [
+      "幅と形を別々に選ぶ",
+      "数字ごとにデザインされた比例幅を使います。文章の中で自然なリズムになります。",
+      "数字の送り幅を統一します。時計やタイマー、変動する数量に便利です。",
+      "同じベースライン上で高さが比較的揃った数字を求めます。大文字の横に収まりやすい形です。",
+      "高さに変化のある数字を使います。一部の数字がベースラインより下に伸び、小文字の文章になじみます。",
+      "フォントの既定値に任せます。最初から等幅数字を使うファミリーでは、等幅を指定しても見た目は変わりません。"
+    ],
+    "ko": [
+      "너비와 모양을 따로 고르기",
+      "각 숫자를 고유한 비례 너비로 표시합니다. 문장 안에서 자연스러운 리듬을 만들 수 있습니다.",
+      "숫자의 이동 폭을 통일합니다. 시계, 타이머, 바뀌는 수량에 유용합니다.",
+      "같은 기준선 위에 비슷한 높이로 정렬된 숫자를 요청합니다. 대문자 옆에 잘 어울립니다.",
+      "높낮이가 다른 숫자를 요청합니다. 일부 숫자는 기준선 아래로 내려가 소문자 텍스트와 잘 어울립니다.",
+      "글꼴의 기본 선택을 따릅니다. 처음부터 고정폭 숫자를 쓰는 패밀리에서는 고정폭으로 바꿔도 겉모습이 달라지지 않습니다."
+    ],
+    "th": [
+      "เลือกความกว้างและรูปทรงแยกกัน",
+      "ใช้ความกว้างตามสัดส่วนที่ออกแบบให้แต่ละตัวเลข เหมาะกับจังหวะการอ่านในประโยค",
+      "ขอให้ตัวเลขใช้ระยะเลื่อนเท่ากัน เหมาะกับนาฬิกา ตัวจับเวลา และจำนวนที่เปลี่ยนแปลง",
+      "ขอตัวเลขที่อยู่บนเส้นฐานเดียวกันและสูงใกล้เคียงกัน มักเข้ากับตัวพิมพ์ใหญ่ได้ดี",
+      "ขอตัวเลขที่สูงต่างกัน บางตัวอาจยื่นลงใต้เส้นฐาน ทำให้ทั้งชุดดูกลมกลืนกับตัวพิมพ์เล็ก",
+      "ใช้ค่าเริ่มต้นของฟอนต์ บางตระกูลใช้ตัวเลขกว้างเท่ากันอยู่แล้ว การเปลี่ยนเป็นตัวเลือกนั้นจึงอาจไม่เห็นความต่าง"
+    ],
+    "source": "https://www.w3.org/TR/css-fonts-4/#font-variant-numeric-prop"
+  },
+  {
+    "id": "decimal-column",
+    "en": [
+      "Align decimal points in an amount column",
+      "The width and shape choices can be combined. A price column can request `lining-nums tabular-nums` in one declaration. Selecting both width choices together would make the declaration invalid because they describe incompatible alternatives.",
+      "Compare 9.50 with 125.00. They have different counts of digits before the separator. Give the amounts a shared right edge and the same number of decimal places. This puts two equal-width digits to the right of each point. A trailing currency code or minus sign on just one row can disturb that alignment. Give such suffixes their own column.",
+      "If the digits still vary in width, inspect the rendered font and look for a later `font` declaration that resets numeric variants."
+    ],
+    "tw": [
+      "對齊金額欄的小數點",
+      "寬度和形狀可以合用。價格欄能在同一項宣告要求 `lining-nums tabular-nums`。若同時選用兩種寬度，它們彼此衝突，整項宣告會失效。",
+      "比較 9.50 和 125.00。小數點前面的位數不同。請讓金額靠同一個右緣對齊，並保留相同的小數位數，讓每個小數點右邊都有兩個等寬數字。若只有某列尾端有幣別代碼或負號，對齊就可能被打亂。可以替這類字尾另外留一欄。",
+      "若數字寬度仍不同，請檢查實際渲染的字型，並找找後面是否有 `font` 宣告重設了數字變體。"
+    ],
+    "cn": [
+      "对齐金额列的小数点",
+      "宽度和形状可以合用。价格列能在同一条声明中请求 `lining-nums tabular-nums`。如果同时选择两种宽度，它们彼此冲突，整条声明会失效。",
+      "比较 9.50 和 125.00。小数点前的位数不同。请让金额靠同一个右边缘对齐，并保留相同的小数位数，让每个小数点右边都有两个等宽数字。若只有某行末尾有币种代码或负号，对齐就可能被打乱。可以给这类后缀单独留一列。",
+      "如果数字宽度仍然不同，请检查实际渲染的字体，并查找后面是否有 `font` 声明重置了数字变体。"
+    ],
+    "ja": [
+      "金額の列で小数点を揃える",
+      "幅と形の選択は組み合わせられます。価格の列では一つの宣言で `lining-nums tabular-nums` を指定できます。幅の選択肢を両方とも指定すると互いに矛盾するため宣言は無効です。",
+      "9.50 と 125.00 は小数点の前の桁数が違います。金額を同じ右端に揃え、小数桁数を同じにします。各小数点の右には 2 桁の等幅数字が並びます。1 行だけ末尾に通貨コードやマイナス記号があるとずれるため、そのような接尾辞は別の列に置きます。",
+      "まだ数字の幅が違う場合は、実際のフォントと、あとの `font` 宣言が数字のバリアントをリセットしていないかを確認します。"
+    ],
+    "ko": [
+      "금액 열의 소수점 맞추기",
+      "너비와 모양을 함께 선택할 수 있습니다. 가격 열에 `lining-nums tabular-nums`를 한 선언으로 요청할 수 있습니다. 두 너비 옵션을 동시에 지정하면 서로 모순되므로 선언이 무효가 됩니다.",
+      "9.50과 125.00은 소수점 앞의 자릿수가 다릅니다. 오른쪽 끝을 맞추고 소수 자릿수를 통일하세요. 각 소수점 오른쪽에 고정폭 숫자 두 개가 놓입니다. 한 행의 끝에만 통화 코드나 음수 기호가 있으면 정렬이 어긋날 수 있습니다. 이런 접미사는 별도 열에 놓습니다.",
+      "숫자 너비가 여전히 다르다면 실제 렌더링된 글꼴과 뒤의 `font` 선언이 숫자 변형을 초기화하는지 확인합니다."
+    ],
+    "th": [
+      "จัดจุดทศนิยมในคอลัมน์ยอดเงิน",
+      "ตัวเลือกความกว้างกับรูปทรงใช้ร่วมกันได้ คอลัมน์ราคาขอ `lining-nums tabular-nums` ในการประกาศเดียวได้ การเลือกทั้งสองตัวเลือกของความกว้างพร้อมกันจะทำให้การประกาศใช้ไม่ได้เพราะขัดกัน",
+      "เทียบ 9.50 กับ 125.00 จำนวนหลักหน้าจุดทศนิยมต่างกัน ให้ยอดเงินชิดขอบขวาเดียวกันและมีจำนวนตำแหน่งทศนิยมเท่ากัน ด้านขวาของแต่ละจุดจึงมีตัวเลขกว้างเท่ากันสองหลัก รหัสสกุลเงินหรือเครื่องหมายลบที่ต่อท้ายเพียงแถวเดียวอาจทำให้ไม่ตรงแนว ให้แยกส่วนท้ายเหล่านั้นไว้อีกคอลัมน์",
+      "หากตัวเลขยังกว้างต่างกัน ให้ตรวจฟอนต์ที่เรนเดอร์และหาการประกาศ `font` ที่ตามมาซึ่งอาจคืนค่ารูปแบบตัวเลข"
+    ],
+    "css": ".prices {\n  width: 8rem;\n  font: 1.25rem/1.5 system-ui;\n  font-variant-numeric: lining-nums tabular-nums;\n  text-align: right;\n}",
+    "html": "<div class=\"prices\">9.50<br>125.00<br>881.11</div>"
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "measure-the-overlap",
+    "en": [
+      "Measure the overlap at the center",
+      "Each circle has a `44px` content width and `6px` of padding on both sides. Its diameter is `56px`. Initially B starts one diameter from the left. Apply `mr(-12)` to A. B now begins at `44px`, and the pair occupies just `100px` from the first edge to the last.",
+      "The two rectangles intersect across a `12px` strip. The round corners leave some of that strip unpainted. Check the shared area near the horizontal centerline to see which circle covers the other."
+    ],
+    "tw": [
+      "從圓心位置量測重疊",
+      "每個圓形的內容寬 `44px`，兩側各有 `6px` 內距，直徑因此為 `56px`。一開始 B 的起點離左邊一個直徑。將 `mr(-12)` 套用在 A 上，B 就會從 `44px` 處開始，兩個圓形從最左緣到最右緣合計只佔 `100px`。",
+      "兩個矩形的交集是一條寬 `12px` 的區域。由於有圓角，這個區域有些地方不會上色。請在通過圓心的水平線附近檢查重疊處，確認哪個圓形蓋住另一個。"
+    ],
+    "cn": [
+      "从圆心位置测量重叠",
+      "每个圆的内容宽 `44px`，两侧各有 `6px` 内边距，直径因此为 `56px`。起初 B 的起点离左边一个直径。将 `mr(-12)` 应用到 A 上，B 就会从 `44px` 处开始，两个圆从最左缘到最右缘合计只占 `100px`。",
+      "两个矩形的交集是一条宽 `12px` 的区域。由于有圆角，这个区域有些地方不会着色。请在通过圆心的水平线附近检查重叠处，确认哪个圆盖住另一个。"
+    ],
+    "ja": [
+      "中心線で重なりを測る",
+      "各円の内容幅は `44px`、左右のパディングは各 `6px` で直径は `56px` です。最初は左端から直径 1 つ分の位置に B が始まります。A に `mr(-12)` を付けると B は `44px` の位置から始まり、両端間の全幅は `100px` だけです。",
+      "2 つの矩形が重なるのは幅 `12px` の帯です。角が丸いのでこの帯の一部は塗られません。中心を通る水平線付近で、どちらの円が上に重なるか確認します。"
+    ],
+    "ko": [
+      "중심선에서 겹친 너비 측정하기",
+      "각 원의 내용 너비는 `44px`이고 양쪽 안쪽 여백이 `6px`씩 있어 지름은 `56px`입니다. 처음 B의 시작은 왼쪽 끝에서 지름 하나만큼 떨어져 있습니다. A에 `mr(-12)` 클래스를 적용하면 B가 `44px` 지점에서 시작하고 양끝 사이 전체 너비는 `100px`이 됩니다.",
+      "두 사각형은 `12px` 너비의 띠에서 겹칩니다. 모서리가 둥글어 이 띠 일부는 칠해지지 않습니다. 원의 중심을 지나는 가로선 부근을 살펴 어느 원이 위에 놓이는지 확인합니다."
+    ],
+    "th": [
+      "วัดส่วนที่ซ้อนตรงแนวศูนย์กลาง",
+      "วงกลมแต่ละวงมีเนื้อหากว้าง `44px` และระยะขอบในด้านละ `6px` จึงมีเส้นผ่านศูนย์กลาง `56px` ตอนแรก B เริ่มห่างขอบซ้ายหนึ่งเส้นผ่านศูนย์กลาง ใช้ `mr(-12)` ที่ A แล้ว B จะเริ่มที่ `44px` ทั้งคู่กินความกว้างจากขอบแรกถึงขอบสุดท้ายเพียง `100px`",
+      "กรอบสี่เหลี่ยมทั้งสองซ้อนกันเป็นแถบกว้าง `12px` มุมโค้งทำให้บางส่วนของแถบไม่มีสี ตรวจบริเวณที่ซ้อนกันใกล้เส้นแนวนอนผ่านศูนย์กลางเพื่อดูว่าวงใดทับอีกวง"
+    ]
+  },
+  {
+    "id": "budget-the-gutter",
+    "keys": [
+      "0",
+      "-12px",
+      "12px",
+      "auto"
+    ],
+    "en": [
+      "What else contributes to the gap?",
+      "Remove A’s contribution. A gap on the row or a margin on B can still separate them.",
+      "Pull B closer. If the row already has a `12px` gutter, this margin cancels it and the circles just touch.",
+      "Add space after A. With the same gutter the total separation becomes `24px`.",
+      "Take any positive remainder on A’s right. With the original two circles and no gutter, the remainder is `88px`. For a control that should follow reading direction, consider `margin-inline-end`."
+    ],
+    "tw": [
+      "還有哪些設定會影響間距？",
+      "移除 A 提供的距離。整列的間距或 B 的外距仍可能將兩者分開。",
+      "將 B 拉近。若整列已有 `12px` 間距，這個外距會抵銷它，兩個圓形剛好相切。",
+      "在 A 後方加上空間。若保留相同的間距，兩者總共會隔開 `24px`。",
+      "讓 A 的右側取得正的剩餘空間。原本兩個圓形在沒有間距時，會剩下 `88px`。若控制項需要跟隨閱讀方向，可考慮 `margin-inline-end`。"
+    ],
+    "cn": [
+      "还有哪些设置会影响间距？",
+      "移除 A 提供的距离。整行的间隙或 B 的外边距仍可能将两者分开。",
+      "将 B 拉近。若整行已有 `12px` 间隙，这个外边距会抵消它，两个圆刚好相切。",
+      "在 A 后方加上空间。若保留相同的间隙，两者总共会隔开 `24px`。",
+      "让 A 的右侧取得正的剩余空间。原来的两个圆在没有间隙时，会剩下 `88px`。若控件需要跟随阅读方向，可以考虑 `margin-inline-end`。"
+    ],
+    "ja": [
+      "間隔に影響する他の指定",
+      "A が設ける空きを外します。行の溝や B のマージンがあれば間隔は残ります。",
+      "B を近づけます。行に `12px` の溝があればこのマージンと相殺し、円はちょうど接します。",
+      "A の後ろに空きを加えます。同じ溝があれば合計で `24px` 離れます。",
+      "A の右に余った正の空間を入れます。元の 2 つの円に溝がなければ余りは `88px` です。読む方向に合わせる操作部品には `margin-inline-end` も検討します。"
+    ],
+    "ko": [
+      "간격에 영향을 주는 다른 설정",
+      "A가 만드는 공간을 없앱니다. 행의 간격이나 B의 바깥 여백에 따라 여전히 떨어질 수 있습니다.",
+      "B를 더 가까이 당깁니다. 이미 행에 `12px` 간격이 있으면 이 바깥 여백이 상쇄해 원이 딱 맞닿습니다.",
+      "A 뒤에 공간을 더합니다. 같은 간격이 있으면 총 `24px` 떨어집니다.",
+      "남는 양의 공간을 A 오른쪽에 둡니다. 원래 두 원에 간격이 없으면 `88px`이 남습니다. 읽기 방향을 따라야 하는 컨트롤에는 `margin-inline-end`를 고려하세요."
+    ],
+    "th": [
+      "อะไรมีผลต่อระยะห่างอีกบ้าง",
+      "เอาระยะที่ A สร้างออก ช่องคั่นของแถวหรือระยะขอบนอกของ B ยังอาจแยกสองวงได้",
+      "ดึง B เข้ามาใกล้ หากแถวมีช่องคั่น `12px` อยู่แล้ว ระยะขอบนอกนี้จะหักล้างจนวงกลมแตะกันพอดี",
+      "เพิ่มระยะหลัง A เมื่อใช้ช่องคั่นเท่าเดิมจะห่างกันรวม `24px`",
+      "ให้ด้านขวาของ A รับพื้นที่ส่วนเกินที่เป็นบวก เมื่อใช้วงกลมเดิมสองวงโดยไม่มีช่องคั่นจะเหลือ `88px` สำหรับตัวควบคุมที่ควรตามทิศการอ่าน ลองใช้ `margin-inline-end`"
+    ]
+  },
+  {
+    "id": "old-physical-margin",
+    "en": [
+      "Where did the extra space on the right come from?",
+      "When switching a flight list to logical spacing, check for a remaining `margin-right`. Set `dir=\"ltr\"` on the row. Both declarations target the same edge and the later `margin-inline-end` wins. Measure `8px` from the blue edge of the airport code’s box to the `time` element. The centered letters have extra space inside the blue box.",
+      "Restore `dir=\"rtl\"`. The two declarations now address different edges. The `8px` gap moves to the left of the code, leaving the old `12px` on its right. Remove the physical declaration. The time and code move right together while the gap between them stays the same."
+    ],
+    "tw": [
+      "右邊怎麼多了一段空白？",
+      "將航班清單改用邏輯屬性設定間距時，請檢查是否還留著舊的 `margin-right`。先在這列設定 `dir=\"ltr\"`。兩項宣告都指向右緣，後寫的 `margin-inline-end` 生效。從機場代碼的藍色背景邊緣量到 `time` 元素，相隔 `8px`。置中的字母在藍色盒子裡還有額外的留白。",
+      "改回 `dir=\"rtl\"`。兩項宣告現在分別指向不同邊緣。`8px` 的間隔移到代碼左側，右側卻還留著原本的 `12px`。移除實體屬性的宣告，時間和代碼就會一起右移，彼此間距不變。"
+    ],
+    "cn": [
+      "右边怎么多了一段空白？",
+      "给航班列表改用逻辑属性设置间距时，请检查是否还留着原来的 `margin-right`。先在这一行设置 `dir=\"ltr\"`。两条声明都指向右边缘，后写的 `margin-inline-end` 生效。从机场代码的蓝色背景边缘量到 `time` 元素，相隔 `8px`。居中的字母在蓝色盒子内还有额外的留白。",
+      "改回 `dir=\"rtl\"`。两条声明现在分别指向不同的边。`8px` 的间隔移到代码左侧，右侧还留着原来的 `12px`。移除物理属性声明，时间和代码就会一起右移，彼此的间距不变。"
+    ],
+    "ja": [
+      "右側に余分な空きができる理由",
+      "フライト一覧の間隔を論理プロパティに移行するときは、以前の `margin-right` が残っていないか確認します。まず行に `dir=\"ltr\"` を指定します。どちらの宣言も右端を対象とするため、後に書いた `margin-inline-end` が優先されます。空港コードの青い背景の端から `time` 要素までの距離は `8px` です。中央にそろえた文字の両側には青いボックスの中にも余白があります。",
+      "`dir=\"rtl\"` に戻すと二つの宣言は別々の辺に適用されます。`8px` の間隔がコードの左に移り、右には以前の `12px` が残ります。物理プロパティの宣言を外すと、時刻とコードは間隔を保ったまま一緒に右へ移ります。"
+    ],
+    "ko": [
+      "오른쪽에 여백이 더 생기는 이유",
+      "항공편 목록의 간격을 논리 속성으로 바꿀 때는 예전 `margin-right`가 남아 있는지 확인하세요. 먼저 행에 `dir=\"ltr\"`을 지정합니다. 두 선언이 모두 오른쪽에 적용되므로 나중에 쓴 `margin-inline-end`가 우선합니다. 공항 코드의 파란 배경 끝에서 `time` 요소까지 거리는 `8px`입니다. 가운데 정렬한 글자 양옆에는 파란 상자 안에도 여유 공간이 있습니다.",
+      "`dir=\"rtl\"`로 되돌리면 두 선언이 서로 다른 쪽에 적용됩니다. `8px` 간격은 코드 왼쪽으로 이동하고 오른쪽에는 예전의 `12px`이 남습니다. 물리 속성 선언을 빼면 시각과 코드가 서로 간격을 유지하면서 함께 오른쪽으로 이동합니다."
+    ],
+    "th": [
+      "ช่องว่างที่เพิ่มทางขวามาจากไหน",
+      "เมื่อเปลี่ยนรายการเที่ยวบินมาใช้พร็อพเพอร์ตีเชิงตรรกะกำหนดระยะห่าง ให้ตรวจว่ายังมี `margin-right` เดิมอยู่หรือไม่ ลองตั้ง `dir=\"ltr\"` ที่แถวก่อน การประกาศทั้งสองใช้กับขอบขวาเหมือนกัน จึงใช้ `margin-inline-end` ที่เขียนทีหลัง วัดจากขอบพื้นหลังสีฟ้าของรหัสสนามบินถึงองค์ประกอบ `time` จะได้ `8px` ตัวอักษรที่จัดกึ่งกลางยังมีช่องว่างด้านข้างภายในกล่องสีฟ้า",
+      "เปลี่ยนกลับเป็น `dir=\"rtl\"` คราวนี้การประกาศทั้งสองใช้กับคนละขอบ ช่องว่าง `8px` ย้ายไปทางซ้ายของรหัส แต่ทางขวายังเหลือ `12px` เดิม เมื่อลบการประกาศที่ระบุด้านขวาโดยตรง เวลาและรหัสจะเลื่อนไปทางขวาพร้อมกันโดยยังห่างกันเท่าเดิม"
+    ],
+    "css": ".flight {\n  display: flex;\n  width: 200px;\n  outline: 1px solid currentColor;\n}\n.flight .code {\n  width: 48px;\n  margin-right: 12px;\n  margin-inline-end: 8px;\n  text-align: center;\n  background: #c8deff;\n  color: #173659;\n}",
+    "html": "<div class=\"flight\" dir=\"rtl\">\n  <b class=\"code\">SFO</b>\n  <time>08:15</time>\n</div>",
+    "source": "https://www.w3.org/TR/css-logical-1/#mapping-logic"
+  }
+]

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "inspect-the-tail",
+    "en": [
+      "Find where the collision begins",
+      "Start with the 40px letters in the experiment. A 3px stroke begins close to the baseline, with only 2px of requested offset. Look at the curved bottom of `g` and the descending stem of `p`. The uninterrupted line passes through both on many serif faces.",
+      "Switch to `auto` without moving the line. Thin gaps should appear around some of the letter strokes. If the whole underline is missing, first check which element supplies `text-decoration-line`. A gap around a letter and a missing underline have different causes."
+    ],
+    "tw": [
+      "找出相交的位置",
+      "先看實驗中 40px 的字母。3px 粗的底線從基線附近開始，指定的偏移量只有 2px。觀察 `g` 下方的弧線與 `p` 往下延伸的直筆。許多襯線字型的這兩處都會與連續底線相交。",
+      "不移動底線，直接切換成 `auto`。部分筆畫周圍應該會出現細小的空隙。若整條底線都不見，請先檢查是哪個元素設定 `text-decoration-line`。字母周圍的缺口與整條底線消失的原因不同。"
+    ],
+    "cn": [
+      "找出相交的位置",
+      "先看实验中 40px 的字母。3px 粗的下划线从基线附近开始，指定的偏移量只有 2px。观察 `g` 下方的弧线和 `p` 向下延伸的直笔。许多衬线字体的这两处都会与连续下划线相交。",
+      "不移动下划线，直接切换为 `auto`。部分笔画周围应该会出现细小的空隙。如果整条下划线都不见了，请先检查是哪个元素设置了 `text-decoration-line`。字母周围的缺口和整条下划线消失的原因不同。"
+    ],
+    "ja": [
+      "重なる場所を見つける",
+      "実験の 40px の文字から始めます。太さ 3px の下線は指定した距離がわずか 2px で、ベースラインの近くにあります。`g` の下部の曲線と `p` の下に伸びる縦線を見ます。多くのセリフ体で連続した下線は両方に重なります。",
+      "線を動かさずに `auto` に変えます。文字の線の周りに小さな隙間が見えるはずです。下線全体が消えた場合はまず `text-decoration-line` を指定した要素を確認します。文字の周りの隙間と下線全体の消失は原因が異なります。"
+    ],
+    "ko": [
+      "겹치기 시작하는 곳 찾기",
+      "실험의 40px 글자를 살펴봅니다. 3px 두께의 선에 지정한 오프셋이 2px뿐이라 기준선 가까이에서 시작합니다. `g` 아래의 곡선과 `p`에서 아래로 뻗은 세로획을 봅니다. 많은 세리프 글꼴에서 연속된 선이 두 획을 가로지릅니다.",
+      "선을 옮기지 않고 `auto`로 바꿉니다. 일부 획 주위에 작은 틈이 보여야 합니다. 밑줄 전체가 사라졌다면 먼저 어느 요소에 `text-decoration-line`을 지정했는지 확인합니다. 글자 주위의 틈과 밑줄 전체가 사라지는 현상은 원인이 다릅니다."
+    ],
+    "th": [
+      "หาตำแหน่งที่เริ่มทับกัน",
+      "เริ่มจากตัวอักษร 40px ในตัวอย่าง เส้นหนา 3px อยู่ใกล้เส้นฐานเพราะกำหนดระยะเยื้องแค่ 2px ดูส่วนโค้งด้านล่างของ `g` และก้านที่ยื่นลงมาของ `p` ในฟอนต์มีเชิงหลายแบบ เส้นใต้ต่อเนื่องจะตัดทั้งสองจุด",
+      "เปลี่ยนเป็น `auto` โดยไม่ขยับตำแหน่งเส้น จะเห็นช่องว่างเล็ก ๆ รอบเส้นตัวอักษรบางส่วน หากเส้นใต้หายทั้งเส้น ให้ตรวจว่าองค์ประกอบใดกำหนด `text-decoration-line` ก่อน ช่องว่างรอบตัวอักษรกับเส้นที่หายทั้งเส้นมีสาเหตุต่างกัน"
+    ],
+    "source": "https://www.w3.org/TR/css-text-decor-4/#text-decoration-skip-ink-property"
+  },
+  {
+    "id": "keep-the-stroke",
+    "en": [
+      "When the line must stay continuous",
+      "A short link with several descending letters can lose most of its underline to those gaps. Keep `text-decoration-skip-ink: none` and try `text-underline-position: under`. This asks for a lower reference point that often clears the tails.",
+      "For direct control, return the position to `auto` and try `text-underline-offset: 0.33em`. In this 28px title that requests just over 9px. Increase the offset only until the letters clear. A large gap can make the line look like it belongs to the next sentence."
+    ],
+    "tw": [
+      "需要保留整條線時",
+      "短連結若有多個下伸的字母，底線可能大半都變成缺口。保留 `text-decoration-skip-ink: none`，再試試 `text-underline-position: under`。它會要求較低的參考位置，通常就能避開下伸筆畫。",
+      "若要直接控制距離，請把位置改回 `auto`，再試 `text-underline-offset: 0.33em`。這個標題字級為 28px，換算後略大於 9px。只需增加到能避開字母即可。距離太大，線條看起來可能會像是下一句的裝飾。"
+    ],
+    "cn": [
+      "需要保留整条线时",
+      "短链接如果有多个下伸的字母，下划线可能大半都变成缺口。保留 `text-decoration-skip-ink: none`，再试试 `text-underline-position: under`。它会请求较低的参考位置，通常就能避开下伸笔画。",
+      "如果想直接控制距离，请把位置改回 `auto`，再试 `text-underline-offset: 0.33em`。这个标题字号为 28px，换算后略大于 9px。只需增加到能避开字母即可。距离太大，线条看起来可能像是下一句的装饰。"
+    ],
+    "ja": [
+      "連続した線を残したい場合",
+      "下に伸びる文字が多い短いリンクでは隙間で下線の大半が消えることがあります。`text-decoration-skip-ink: none` のまま `text-underline-position: under` を試します。より低い基準位置を指定すると文字の下部を避けやすくなります。",
+      "距離を直接調整するには位置を `auto` に戻して `text-underline-offset: 0.33em` を試します。28px の見出しでは 9px 強です。文字を避けられるところまでだけ離します。離しすぎると次の文の装飾に見えることがあります。"
+    ],
+    "ko": [
+      "선을 연속으로 유지해야 할 때",
+      "아래로 뻗는 글자가 많은 짧은 링크는 틈 때문에 밑줄 대부분이 사라질 수 있습니다. `text-decoration-skip-ink: none`을 유지하고 `text-underline-position: under`를 시험합니다. 더 낮은 기준 위치를 요청해 글자 꼬리를 피하기 쉽습니다.",
+      "직접 거리를 조절하려면 위치를 `auto`로 되돌리고 `text-underline-offset: 0.33em`을 시험합니다. 28px 제목에서는 9px이 조금 넘습니다. 글자와 겹치지 않을 때까지만 늘립니다. 너무 멀면 다음 문장의 장식처럼 보일 수 있습니다."
+    ],
+    "th": [
+      "เมื่อต้องการเส้นต่อเนื่อง",
+      "ลิงก์สั้นที่มีอักษรหางยาวหลายตัวอาจเหลือเส้นใต้น้อยมากเพราะช่องว่างเหล่านี้ คง `text-decoration-skip-ink: none` ไว้แล้วลอง `text-underline-position: under` เพื่อขอตำแหน่งอ้างอิงที่ต่ำลงซึ่งมักหลบส่วนหางได้",
+      "หากต้องการปรับระยะโดยตรง ให้คืนตำแหน่งเป็น `auto` แล้วลอง `text-underline-offset: 0.33em` สำหรับหัวข้อ 28px นี้จะได้ระยะมากกว่า 9px เล็กน้อย เพิ่มเท่าที่พอหลบตัวอักษรได้ ถ้าห่างเกินไปอาจดูเหมือนเส้นเป็นของประโยคถัดไป"
+    ],
+    "css": ".title {\n  max-width: 10ch;\n  font: 28px/1.6 serif;\n  text-decoration: underline 3px teal;\n  text-underline-offset: 0.33em;\n  text-decoration-skip-ink: none;\n}",
+    "html": "<p class=\"title\">Typography for all</p>"
+  },
+  {
+    "id": "line-below",
+    "en": [
+      "Test the line below as well",
+      "Reduce the title’s `line-height` from 1.6 to 1.05. The line spacing shrinks from 44.8px to 29.4px. The underline can now hit the top of the `f` in the next line even if it clears the entire first word.",
+      "Restore the taller line spacing and repeat the test with the production font, the fallback font and larger text. A good result leaves room around the descenders and keeps each underline visually attached to its own row.",
+      "Also check the bottom of a clipped card. A low underline can disappear outside the card even when the last line of text is fully visible."
+    ],
+    "tw": [
+      "也要檢查下一行",
+      "將標題的 `line-height` 從 1.6 降到 1.05。行距從 44.8px 縮到 29.4px。即使底線已經避開第一個單字的所有字母，也可能碰到下一行 `f` 的頂端。",
+      "恢復較大的行距，再分別用正式字型、備援字型與較大的文字測試。合適的結果會在下伸筆畫周圍留出空間，每條底線也能讓人一眼辨認屬於哪一行。",
+      "也要檢查設有裁切的卡片底部。即使最後一行文字完整可見，位置較低的底線仍可能落到卡片外而消失。"
+    ],
+    "cn": [
+      "也要检查下一行",
+      "将标题的 `line-height` 从 1.6 降到 1.05。行距从 44.8px 缩到 29.4px。即使下划线已经避开第一个单词的所有字母，也可能碰到下一行 `f` 的顶端。",
+      "恢复较大的行距，再分别用正式字体、备用字体和较大的文字测试。合适的结果会在下伸笔画周围留出空间，每条下划线也能让人一眼辨认属于哪一行。",
+      "也要检查设有裁剪的卡片底部。即使最后一行文字完整可见，位置较低的下划线仍可能落到卡片外而消失。"
+    ],
+    "ja": [
+      "次の行も確認する",
+      "見出しの `line-height` を 1.6 から 1.05 に下げます。行の間隔が 44.8px から 29.4px に縮みます。最初の単語に重ならなくても、次の行の `f` の上端に下線が当たる場合があります。",
+      "行間を広い設定に戻し、本番のフォント、代替フォント、大きな文字で試します。下に伸びた画の周りに余裕があり、各下線がどの行に属すか分かることを確認します。",
+      "切り抜きのあるカードでは下端も確認します。最後の行の文字が全部見えていても、低い位置の下線がカードの外に出て消える場合があります。"
+    ],
+    "ko": [
+      "다음 줄도 확인하기",
+      "제목의 `line-height`를 1.6에서 1.05로 낮춥니다. 줄 간격이 44.8px에서 29.4px로 줄어듭니다. 첫 단어 전체를 피한 밑줄도 다음 줄 `f`의 윗부분에 닿을 수 있습니다.",
+      "넓은 줄 간격으로 되돌리고 실제 서비스 글꼴, 대체 글꼴, 더 큰 글자로 각각 시험합니다. 아래로 뻗은 획 주위에 여유가 있고 각 밑줄이 어느 줄에 속하는지 한눈에 알아볼 수 있어야 합니다.",
+      "내용을 자르는 카드라면 아래쪽 끝도 확인합니다. 마지막 줄의 텍스트 전체가 보여도 낮게 놓인 밑줄은 카드 밖으로 나가 사라질 수 있습니다."
+    ],
+    "th": [
+      "ตรวจบรรทัดถัดไปด้วย",
+      "ลด `line-height` ของหัวข้อจาก 1.6 เป็น 1.05 ระยะบรรทัดลดจาก 44.8px เหลือ 29.4px แม้เส้นใต้จะพ้นคำแรกทั้งคำแล้ว ก็อาจไปชนยอด `f` ในบรรทัดถัดไป",
+      "คืนระยะบรรทัดที่กว้างกว่าแล้วทดสอบซ้ำด้วยฟอนต์ที่ใช้จริง ฟอนต์สำรอง และตัวอักษรขนาดใหญ่ขึ้น ผลที่ดีควรเหลือที่รอบส่วนห้อยและยังมองออกว่าเส้นใต้แต่ละเส้นเป็นของบรรทัดใด",
+      "ตรวจขอบล่างของการ์ดที่ตัดส่วนเกินด้วย เส้นใต้ที่วางต่ำอาจหายไปนอกการ์ดแม้ยังเห็นข้อความบรรทัดสุดท้ายครบ"
+    ]
+  }
+]

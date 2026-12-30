@@ -1,0 +1,125 @@
+[
+  {
+    "id": "select-a-gutter",
+    "keys": [
+      "0",
+      "20px",
+      "normal",
+      "5%"
+    ],
+    "en": [
+      "How much space does the gap reserve?",
+      "Give neighboring columns a shared edge. If the tiles still look separated, compare their margins and the alignment of the content inside each tile.",
+      "Reserve this length once for two columns and twice for three. Use `col-gap(20)` on the grid in Master CSS. The grid’s outside edges receive no extra space.",
+      "The initial value uses no gutter in Grid or Flexbox. A multi-column text container uses `1em`, so switching the layout can change the spacing even when the declaration stays the same.",
+      "Calculate the gutter from the content box’s inline size. In the demo’s `200px` grid this reserves `10px`, leaving `95px` per column. Both track widths and gutter now scale as the container resizes."
+    ],
+    "tw": [
+      "該預留多少欄間距？",
+      "讓相鄰欄位共用一條邊。若兩塊看起來仍有距離，請比較它們的外距以及各自內部的內容對齊方式。",
+      "兩欄預留一次這個長度，三欄則要兩次。使用 Master CSS 時，在網格加上 `col-gap(20)`。網格外側不會多留空間。",
+      "初始值在 Grid 和 Flexbox 中不留間隔。分欄文字容器則使用 `1em`。即使宣告不變，切換排版方式也可能改變間距。",
+      "用內容盒的行內尺寸計算間隔。範例的網格寬 `200px`，會預留 `10px`，每欄剩下 `95px`。此時軌道寬度與間隔都會跟著容器縮放。"
+    ],
+    "cn": [
+      "要预留多少列间距？",
+      "让相邻列共用一条边。如果两块看起来仍有距离，请比较它们的外边距和各自内部的内容对齐方式。",
+      "两列预留一次这个长度，三列则要两次。使用 Master CSS 时，在网格上加 `col-gap(20)`。网格外侧不会多留空间。",
+      "初始值在 Grid 和 Flexbox 中不留间隔。多栏文本容器则使用 `1em`。即使声明不变，切换布局方式也可能改变间距。",
+      "根据内容盒的行内尺寸计算间隔。示例中的网格宽 `200px`，会预留 `10px`，每列剩余 `95px`。这时轨道宽度和间隔都会随容器缩放。"
+    ],
+    "ja": [
+      "列間にどれだけ空間を取るか",
+      "隣り合う列の辺を合わせます。まだ離れて見えるなら、タイルのマージンと内部の内容の配置を比べます。",
+      "二列なら一か所、三列なら二か所にこの長さを確保します。Master CSS ではグリッドに `col-gap(20)` を付けます。グリッドの外側に余白は増えません。",
+      "初期値ではグリッドとフレックスに間隔は付きません。文章の段組みでは `1em` です。宣言を変えなくてもレイアウトを切り替えると間隔が変わる場合があります。",
+      "内容ボックスのインラインサイズから間隔を求めます。例の幅 `200px` のグリッドでは `10px` を取り、各列には `95px` 残ります。コンテナーの寸法に合わせて列幅も間隔も伸縮します。"
+    ],
+    "ko": [
+      "열 사이에 얼마나 공간을 둘까?",
+      "이웃한 두 열의 가장자리를 붙입니다. 타일이 여전히 떨어져 보이면 바깥 여백과 각 타일 안쪽의 콘텐츠 정렬을 비교하세요.",
+      "두 열이면 한 번, 세 열이면 두 번 이 길이를 확보합니다. Master CSS에서는 그리드에 `col-gap(20)`을 지정하세요. 그리드 바깥쪽에 여백이 생기지는 않습니다.",
+      "초깃값은 그리드와 플렉스에서 간격을 만들지 않습니다. 다단 텍스트 컨테이너에서는 `1em`입니다. 선언이 같아도 배치를 바꾸면 간격이 달라질 수 있습니다.",
+      "콘텐츠 상자의 인라인 크기에서 간격을 계산합니다. 예제의 `200px` 그리드에서는 `10px`을 확보해 열마다 `95px`씩 남습니다. 컨테이너 크기가 바뀌면 열 너비와 간격이 함께 변합니다."
+    ],
+    "th": [
+      "ช่องว่างกินพื้นที่เท่าไร",
+      "ให้คอลัมน์ติดกันใช้ขอบร่วมกัน หากกล่องยังดูห่าง ให้เทียบระยะขอบนอกและการจัดแนวเนื้อหาภายในแต่ละกล่อง",
+      "สองคอลัมน์กันความยาวนี้หนึ่งครั้ง สามคอลัมน์กันสองครั้ง ใน Master CSS ให้ใส่ `col-gap(20)` ที่กริด ขอบนอกกริดจะไม่มีระยะเพิ่ม",
+      "ค่าเริ่มต้นไม่เว้นช่องในกริดและเฟล็กซ์ ส่วนคอนเทนเนอร์ข้อความหลายคอลัมน์ใช้ `1em` การเปลี่ยนรูปแบบจัดวางจึงอาจเปลี่ยนระยะแม้ใช้การประกาศเดิม",
+      "คำนวณช่องว่างจากขนาดอินไลน์ของกล่องเนื้อหา ในกริดตัวอย่างกว้าง `200px` จะกันไว้ `10px` และเหลือคอลัมน์ละ `95px` ทั้งความกว้างแทร็กและช่องว่างจะเปลี่ยนตามขนาดคอนเทนเนอร์"
+    ],
+    "source": "https://www.w3.org/TR/css-multicol-1/#column-gap"
+  },
+  {
+    "id": "spanning-label",
+    "en": [
+      "A spanning label covers the gutter",
+      "Consider three equal columns in a `340px` grid. Two `20px` gutters leave `300px` for the tracks, or `100px` each. A label spanning the first two tracks also spans the gutter between them, so its background covers `220px`. The third track starts another `20px` farther along.",
+      "If a background should leave the gutter visible, apply it to the individual cells. A background on one spanning item can cover the space that appears empty in the next row."
+    ],
+    "tw": [
+      "跨欄標籤也會蓋住間隔",
+      "假設一個寬 `340px` 的網格有三個等寬欄。扣掉兩個 `20px` 間隔，軌道共用 `300px`，每欄 `100px`。橫跨前兩欄的標籤也會跨過中間的間隔，所以背景寬 `220px`。再隔 `20px` 才是第三欄的起點。",
+      "若想讓底色之間保留空白，可把背景分別設在各格。跨欄項目的單一背景，可能會蓋住下一列看起來空白的那段位置。"
+    ],
+    "cn": [
+      "跨列标签也会盖住间隔",
+      "假设一个宽 `340px` 的网格有三个等宽列。扣掉两个 `20px` 间隔，轨道共用 `300px`，每列 `100px`。横跨前两列的标签也会跨过中间的间隔，所以背景宽 `220px`。再隔 `20px` 才是第三列的起点。",
+      "如果想让底色之间保留空白，可以把背景分别设在各单元格。跨列项的单一背景可能会盖住下一行看起来空白的那段位置。"
+    ],
+    "ja": [
+      "列をまたぐラベルは隙間も覆う",
+      "幅 `340px` のグリッドを等幅の三列にします。`20px` の間隔を二つ引くとトラック全体で `300px`、一列 `100px` です。先頭二列をまたぐラベルは途中の隙間もまたぐため背景幅は `220px` です。さらに `20px` 離れた位置から三列目が始まります。",
+      "隙間を見せたいときは各セルに個別に背景を付けます。列をまたぐ一つの項目に背景を付けると、次の行では空いて見える箇所も覆えます。"
+    ],
+    "ko": [
+      "열을 걸친 레이블이 간격까지 덮는 이유",
+      "너비 `340px`인 그리드를 같은 너비의 세 열로 나눕니다. `20px` 간격 두 개를 빼면 트랙 전체에 `300px`, 열마다 `100px`이 남습니다. 첫 두 열에 걸친 레이블은 가운데 간격도 덮어 배경이 `220px`입니다. 거기서 다시 `20px` 떨어진 곳에 세 번째 열이 시작합니다.",
+      "배경 사이로 간격이 보이게 하려면 셀마다 배경을 따로 주면 됩니다. 여러 열에 걸친 항목에 한 번에 배경을 주면 다음 행에서 비어 보이는 자리도 덮을 수 있습니다."
+    ],
+    "th": [
+      "ป้ายคร่อมคอลัมน์จะคลุมช่องว่างด้วย",
+      "ลองแบ่งกริดกว้าง `340px` เป็นสามคอลัมน์เท่ากัน หักช่องว่าง `20px` สองช่องแล้วเหลือแทร็กรวม `300px` หรือคอลัมน์ละ `100px` ป้ายที่คร่อมสองคอลัมน์แรกจะคร่อมช่องว่างตรงกลางด้วย พื้นหลังจึงกว้าง `220px` จากนั้นเว้นอีก `20px` จึงเริ่มคอลัมน์ที่สาม",
+      "หากต้องการให้เห็นช่องว่างระหว่างพื้นหลัง ให้ใส่พื้นหลังแยกแต่ละเซลล์ พื้นหลังเดียวบนกล่องคร่อมคอลัมน์อาจคลุมตำแหน่งที่ดูว่างในแถวถัดไป"
+    ],
+    "css": ".totals {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  column-gap: 20px;\n  row-gap: 8px;\n  max-width: 340px;\n}\n\n.totals > span {\n  background: #87b5ee66;\n  overflow-wrap: anywhere;\n}\n\n.totals .group { grid-column: span 2; }",
+    "html": "<div class=\"totals\">\n  <span class=\"group\">Travel</span><span>Other</span>\n  <span>Train</span><span>Taxi</span><span>Lunch</span>\n</div>",
+    "source": "https://www.w3.org/TR/css-grid-2/#gutters"
+  },
+  {
+    "id": "column-rule",
+    "en": [
+      "Leave room for a rule in flowing text",
+      "In a two-column article, the separator is drawn in the middle of the gap. A `2px` rule in a `26px` gap leaves `12px` clear on each side. The rule does not make the gap wider. Increase the gap itself if the text feels too close to the line.",
+      "Set the root font size to `16px` and give the article `538px` of content width. Two `16rem` columns and the `26px` gap just fit. At `537px` only one column remains, so the separator disappears too. For space at the article’s outer edges, use padding."
+    ],
+    "tw": [
+      "分欄文章要為分隔線留多少空間？",
+      "在兩欄文章裡，分隔線畫在欄間距的正中央。`26px` 的間隔放入 `2px` 的分隔線，左右就各剩 `12px` 空白。分隔線不會讓間隔變寬。若文字離分隔線太近，請加大間隔本身。",
+      "把根元素字級設為 `16px`，讓文章的內容寬度為 `538px`。兩個 `16rem` 的欄和 `26px` 的間隔正好放得下。縮到 `537px` 時只剩一欄，分隔線也會消失。要在文章外側留白，請用內距。"
+    ],
+    "cn": [
+      "多栏文章要为分隔线留多少空间？",
+      "两栏文章的分隔线画在栏间距的正中间。`26px` 的间隔放入 `2px` 的分隔线，左右就各剩 `12px` 空白。分隔线不会让间隔变宽。如果文字离分隔线太近，请增大间隔本身。",
+      "把根元素字号设为 `16px`，让文章的内容宽度为 `538px`。两个 `16rem` 的栏和 `26px` 的间隔正好放得下。缩到 `537px` 时只剩一栏，分隔线也会消失。要在文章外侧留白，请用内边距。"
+    ],
+    "ja": [
+      "段組みの罫線に必要な余白",
+      "二段組みの記事では段間の中央に罫線が引かれます。間隔 `26px` に太さ `2px` の線を引くと左右の空きは各 `12px` です。線を引いても間隔は広がりません。文字が線に近ければ間隔を広げます。",
+      "ルートの文字サイズを `16px`、記事の内容幅を `538px` にすると、幅 `16rem` の段が 2 つと `26px` の段間がちょうど収まります。`537px` にすると 1 段になり、罫線も消えます。記事の外縁に余白が必要ならパディングを使います。"
+    ],
+    "ko": [
+      "다단 글의 구분선에 필요한 공간",
+      "두 단으로 나눈 글에서는 간격 한가운데 구분선이 그려집니다. `26px` 간격에 `2px` 선을 그리면 양쪽에 `12px`씩 남습니다. 선을 그려도 간격은 넓어지지 않습니다. 글자가 선에 너무 가까우면 간격을 키우세요.",
+      "루트 글자 크기를 `16px`로 두고 글의 콘텐츠 너비를 `538px`로 지정하세요. `16rem` 너비의 단 두 개와 `26px` 간격이 딱 들어갑니다. `537px`로 줄이면 한 단만 남아 구분선도 사라집니다. 글의 바깥 가장자리에 여백이 필요하면 안쪽 여백을 쓰세요."
+    ],
+    "th": [
+      "กันที่ให้เส้นคั่นในบทความหลายคอลัมน์",
+      "ในบทความสองคอลัมน์ เส้นคั่นจะอยู่กึ่งกลางช่องว่าง ถ้าช่องกว้าง `26px` และเส้นหนา `2px` จะเหลือที่ว่างข้างละ `12px` เส้นไม่ทำให้ช่องกว้างขึ้น ถ้าข้อความชิดเส้นเกินไปให้เพิ่มความกว้างช่องเอง",
+      "ตั้งขนาดตัวอักษรรากเป็น `16px` และความกว้างเนื้อหาบทความเป็น `538px` จะใส่คอลัมน์กว้าง `16rem` ได้สองคอลัมน์พร้อมช่องว่าง `26px` พอดี เมื่อลดเหลือ `537px` จะเหลือคอลัมน์เดียวและเส้นคั่นจะหายไป หากต้องการเว้นที่ริมขอบบทความให้ใช้ระยะขอบใน"
+    ],
+    "css": ".story {\n  columns: 16rem 2;\n  column-gap: 26px;\n  column-rule: 2px solid currentColor;\n}",
+    "html": "<article class=\"story\" lang=\"en\">\n  The morning train follows the river through a narrow valley.\n  At the last stop a footpath leads up to the old lighthouse.\n  Take the ferry back before the tide comes in.\n</article>"
+  }
+]

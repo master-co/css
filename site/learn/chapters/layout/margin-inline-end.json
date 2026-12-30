@@ -1,0 +1,122 @@
+[
+  {
+    "id": "follow-the-line",
+    "en": [
+      "Follow the line to its end",
+      "This flex row follows the inline axis of `vertical-rl`. The letters run down the page, so the inline end of A is at the bottom. Its vertical extent depends on the font. Compare the bottom of the blue background and the top of the purple one to measure the gap separately.",
+      "The class `mxe(16)` adds `16px` between those edges without changing either background. Switch the group to horizontal left-to-right writing. The same distance moves to A’s right.",
+      "Set `dir=\"rtl\"` on the horizontal row. A now sits on the right with the gap on its left. Add `dir=\"ltr\"` to A alone and the gap moves outside the pair. If A contains a label in another language, put the direction change on a `span` inside A to keep the space between the items."
+    ],
+    "tw": [
+      "沿著文字行找到終點",
+      "這個彈性列沿著 `vertical-rl` 的行內軸排列。字母從上往下排，因此 A 的行內終點在底部。A 的垂直長度取決於字型。若只想量間距，請比較藍色背景的下緣和紫色背景的上緣。",
+      "類別 `mxe(16)` 在兩個邊緣之間加入 `16px`，兩邊的背景尺寸都不變。將整組改為由左至右的橫排，同樣的間距就會移到 A 的右邊。",
+      "在橫排的列上設定 `dir=\"rtl\"`。此時 A 在右邊，間距在 A 的左側。若只替 A 加上 `dir=\"ltr\"`，間距會跑到這對項目的外側。如果 A 的標籤使用另一種語言，可改在 A 內的 `span` 上設定文字方向，讓間距留在兩個項目之間。"
+    ],
+    "cn": [
+      "沿文本行找到终点",
+      "这个弹性行沿着 `vertical-rl` 的行内轴排列。字母从上向下排，因此 A 的行内终点在底部。A 的垂直长度取决于字体。若只想测量间距，请比较蓝色背景的下缘和紫色背景的上缘。",
+      "类 `mxe(16)` 在两个边缘之间添加 `16px`，两边的背景尺寸都不变。将整组改为从左到右的横排，同样的间距就会移到 A 的右边。",
+      "在横排的行上设置 `dir=\"rtl\"`。此时 A 在右边，间距在 A 的左侧。如果只给 A 加上 `dir=\"ltr\"`，间距就会移到这对项目的外侧。如果 A 的标签使用另一种语言，可以改在 A 内的 `span` 上设置文本方向，让间距留在两个项目之间。"
+    ],
+    "ja": [
+      "行に沿って終端を探す",
+      "このフレックス行は `vertical-rl` のインライン軸に沿います。文字は下に進むので A のインライン終端は下端です。縦の長さはフォントによって変わります。青い背景の下端と紫の背景の上端を比べて間隔だけを測ります。",
+      "クラス `mxe(16)` は両方の背景の寸法を変えずに辺の間に `16px` を加えます。グループ全体を左から右の横書きにすると同じ間隔が A の右側に移ります。",
+      "横書きの行に `dir=\"rtl\"` を付けると A は右に来て左側に隙間ができます。A だけに `dir=\"ltr\"` を付けると隙間が 2 項目の外側に移ります。A のラベルが別の言語なら、A の中の `span` で文字方向を変えると、項目間の隙間を保てます。"
+    ],
+    "ko": [
+      "줄을 따라 끝 찾기",
+      "이 플렉스 행은 `vertical-rl`의 인라인 축을 따릅니다. 글자가 아래로 진행하므로 A의 인라인 끝은 아래쪽입니다. 세로 길이는 글꼴에 따라 달라집니다. 파란 배경 아래 끝과 보라색 배경 위 끝을 비교해 간격만 측정하세요.",
+      "`mxe(16)` 클래스는 두 배경의 크기를 바꾸지 않고 두 경계 사이에 `16px`을 추가합니다. 그룹을 왼쪽에서 오른쪽으로 쓰는 가로쓰기로 바꾸면 같은 간격이 A 오른쪽으로 이동합니다.",
+      "가로쓰기 행에 `dir=\"rtl\"`을 지정하면 A는 오른쪽에 놓이고 그 왼쪽에 간격이 생깁니다. A에만 `dir=\"ltr\"`을 추가하면 간격이 두 항목 바깥으로 이동합니다. A의 레이블이 다른 언어라면 A 안의 `span`에서 텍스트 방향을 바꿔 두 항목 사이의 간격을 유지하세요."
+    ],
+    "th": [
+      "ตามบรรทัดไปยังปลายทาง",
+      "แถวเฟล็กซ์นี้วางตามแกนอินไลน์ของ `vertical-rl` ตัวอักษรเรียงลงด้านล่าง ด้านท้ายอินไลน์ของ A จึงอยู่ด้านล่าง ความยาวแนวตั้งขึ้นกับแบบอักษร ให้เทียบขอบล่างของพื้นหลังสีฟ้ากับขอบบนของพื้นหลังสีม่วงเพื่อวัดเฉพาะช่องว่าง",
+      "คลาส `mxe(16)` เพิ่ม `16px` ระหว่างขอบทั้งสองโดยไม่เปลี่ยนขนาดพื้นหลัง ลองเปลี่ยนทั้งกลุ่มเป็นการเขียนแนวนอนจากซ้ายไปขวา ระยะเดิมจะย้ายไปด้านขวาของ A",
+      "กำหนด `dir=\"rtl\"` ที่แถวแนวนอน A จะอยู่ด้านขวาและมีช่องว่างทางซ้าย หากเพิ่ม `dir=\"ltr\"` เฉพาะที่ A ช่องว่างจะย้ายไปอยู่ด้านนอกของคู่นี้ ถ้าป้ายใน A ใช้อีกภาษา ให้เปลี่ยนทิศข้อความที่ `span` ภายใน A เพื่อคงช่องว่างไว้ระหว่างสองรายการ"
+    ]
+  },
+  {
+    "id": "space-one-pair",
+    "keys": [
+      "0",
+      "16px",
+      "auto"
+    ],
+    "en": [
+      "Separate one pair or the whole group",
+      "Clear a trailing margin when the symbol appears without a label. A container’s `gap` can still separate the remaining items.",
+      "Reserve a fixed interval after this particular symbol. If you apply the rule to every item, the last item keeps a margin too. A parent gutter avoids that extra end space.",
+      "In this row, let the symbol absorb the remaining space after it. B moves toward the far end. On an ordinary inline symbol outside flex layout, the automatic margin would resolve to zero."
+    ],
+    "tw": [
+      "只分開一對，或讓整組等距？",
+      "符號單獨出現、沒有標籤時，可清除尾端外距。容器的 `gap` 仍能分隔其餘項目。",
+      "在這個符號後方保留固定距離。若每個項目都套用這條規則，最後一個也會保留外距。改由父元素提供間距可以避免末端多出空間。",
+      "在這個彈性列中，讓符號吸收後方的剩餘空間，B 就會移向另一端。若只是彈性版面以外的一般行內符號，自動外距會解析為零。"
+    ],
+    "cn": [
+      "只分开一对，还是让整组等距？",
+      "符号单独出现、没有标签时，可以清除末端外边距。容器的 `gap` 仍能分隔其余项目。",
+      "在这个符号后方保留固定距离。若每个项目都应用这条规则，最后一个也会保留外边距。改由父元素提供间距可以避免末端多出空间。",
+      "在这个弹性行中，让符号吸收后方的剩余空间，B 就会移向另一端。若只是弹性布局以外的普通行内符号，自动外边距会解析为零。"
+    ],
+    "ja": [
+      "一組だけ離すか全体に間隔を付けるか",
+      "ラベルなしで記号だけを出すときに終端のマージンを外します。コンテナーの `gap` は他の項目間に残ります。",
+      "この記号の後に一定の間隔を確保します。全項目に付けると末尾にもマージンが残ります。親で間隔を設けるとこの余分な空きを避けられます。",
+      "この行では記号の後ろに余った空間を入れます。B は反対の端に寄ります。フレックスの外の通常のインライン記号なら自動マージンはゼロになります。"
+    ],
+    "ko": [
+      "한 쌍만 띄울지 그룹 전체를 띄울지 선택하기",
+      "기호만 있고 레이블이 없을 때 끝의 바깥 여백을 없앱니다. 컨테이너의 `gap`은 나머지 항목 사이에 계속 적용됩니다.",
+      "이 기호 다음에 일정한 간격을 확보합니다. 모든 항목에 적용하면 마지막 항목에도 바깥 여백이 남습니다. 부모에서 간격을 지정하면 끝의 불필요한 공간을 피할 수 있습니다.",
+      "이 행에서는 기호 다음에 남은 공간을 흡수합니다. B는 반대쪽 끝으로 이동합니다. 플렉스 밖에 있는 일반 인라인 기호라면 자동 바깥 여백이 0으로 계산됩니다."
+    ],
+    "th": [
+      "เว้นระยะแค่คู่เดียวหรือทั้งกลุ่ม",
+      "ล้างระยะขอบนอกด้านท้ายเมื่อสัญลักษณ์อยู่เดี่ยวโดยไม่มีป้าย `gap` ของคอนเทนเนอร์ยังแยกรายการที่เหลือได้",
+      "เว้นระยะคงที่หลังสัญลักษณ์นี้ หากใช้กฎกับทุกรายการ รายการสุดท้ายจะยังมีระยะขอบนอกด้วย การกำหนดช่องคั่นที่องค์ประกอบแม่ช่วยเลี่ยงพื้นที่ส่วนเกินท้ายกลุ่ม",
+      "ในแถวนี้ ให้สัญลักษณ์รับพื้นที่ที่เหลือด้านหลัง B จะย้ายไปทางปลายอีกด้าน หากเป็นสัญลักษณ์อินไลน์ทั่วไปนอกเค้าโครงเฟล็กซ์ ระยะขอบนอกอัตโนมัติจะเป็นศูนย์"
+    ]
+  },
+  {
+    "id": "wrap-the-file-details",
+    "en": [
+      "What happens when the file details wrap?",
+      "At `248px` the name, gap and details use `224px`. The name’s end margin absorbs `24px`, pushing the file details to the far edge. Reduce `.file` to `180px`. The details move to a new line and return to the start. An automatic margin distributes space only on its own flex line.",
+      "To keep the details at the end on both widths, remove the margin from `strong` and set `margin-inline-start: auto` on `.info`. The new line has `52px` to spare. In Master CSS, `mxs-auto` on the details takes that space even when the reading direction changes."
+    ],
+    "tw": [
+      "檔案資訊換行後為什麼又靠左？",
+      "寬 `248px` 時，名稱、間隔和檔案資訊共占 `224px`。名稱的終點外距吸收 `24px`，把資訊推到行尾。將 `.file` 縮到 `180px`。資訊會換到下一行，回到行首。自動外距只能分配所在彈性行的空間。",
+      "若要在兩種寬度都讓資訊靠行尾，請移除 `strong` 的外距，在 `.info` 設定 `margin-inline-start: auto`。新的一行還剩 `52px`。使用 Master CSS 時，給資訊加上 `mxs-auto`，改變閱讀方向也能吸收這段空間。"
+    ],
+    "cn": [
+      "文件信息换行后为什么又靠左了？",
+      "宽 `248px` 时，名称、间隔和文件信息共占 `224px`。名称末端的外边距吸收 `24px`，把文件信息推到行尾。将 `.file` 缩到 `180px`。文件信息换到下一行，回到行首。自动外边距只能分配所在弹性行的空间。",
+      "要让文件信息在两种宽度下都靠行尾，请移除 `strong` 的外边距，在 `.info` 上设置 `margin-inline-start: auto`。新的一行还剩 `52px`。使用 Master CSS 时，给文件信息加上 `mxs-auto`，改变阅读方向后也能占据这段空间。"
+    ],
+    "ja": [
+      "折り返すとファイル情報が行頭に戻る理由",
+      "幅が `248px` のとき、ファイル名、間隔、ファイル情報の合計は `224px` です。名前の終端マージンが `24px` を吸収し、情報を行末に寄せます。`.file` を `180px` に狭めると、情報は次の行の先頭に来ます。自動マージンが使えるのは同じフレックス行の空きだけです。",
+      "どちらの幅でも行末に寄せるには `strong` のマージンを外し、`.info` に `margin-inline-start: auto` を指定します。新しい行の空きは `52px` です。Master CSS では情報に `mxs-auto` を付けると、読む方向が変わってもこの空きを使えます。"
+    ],
+    "ko": [
+      "파일 정보가 줄바꿈 뒤에 줄 맨 앞으로 가는 이유",
+      "너비가 `248px`일 때 파일 이름과 간격, 파일 정보가 합쳐서 `224px`을 차지합니다. 이름의 끝 바깥 여백이 `24px`을 가져가면서 정보를 줄 끝으로 밉니다. `.file`을 `180px`로 줄이면 정보가 다음 줄 맨 앞으로 갑니다. 자동 바깥 여백은 같은 플렉스 줄의 공간만 나눠 가집니다.",
+      "두 너비에서 모두 정보를 줄 끝에 두려면 `strong`의 바깥 여백을 빼고 `.info`에 `margin-inline-start: auto`를 지정하세요. 새 줄에는 `52px`이 남습니다. Master CSS에서는 정보에 `mxs-auto`를 붙이면 읽는 방향을 바꿔도 이 공간을 차지합니다."
+    ],
+    "th": [
+      "ทำไมข้อมูลไฟล์จึงกลับไปชิดต้นบรรทัดเมื่อขึ้นบรรทัดใหม่",
+      "ที่ความกว้าง `248px` ชื่อไฟล์ ช่องว่าง และข้อมูลไฟล์ใช้พื้นที่รวม `224px` ระยะขอบนอกด้านท้ายของชื่อรับพื้นที่ที่เหลือ `24px` จึงดันข้อมูลไปท้ายบรรทัด ลองลดความกว้างของ `.file` เหลือ `180px` ข้อมูลจะย้ายไปอยู่ต้นบรรทัดถัดไป เพราะระยะขอบนอกอัตโนมัติแบ่งพื้นที่ได้เฉพาะในบรรทัดเฟล็กซ์ของตัวเอง",
+      "หากต้องการให้ข้อมูลชิดท้ายที่ทั้งสองความกว้าง ให้เอาระยะขอบนอกของ `strong` ออกแล้วตั้ง `margin-inline-start: auto` ที่ `.info` บรรทัดใหม่มีพื้นที่เหลือ `52px` ใน Master CSS การใส่ `mxs-auto` ที่ข้อมูลไฟล์จะรับพื้นที่ส่วนนี้ได้แม้เปลี่ยนทิศทางการอ่าน"
+    ],
+    "css": ".file {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  inline-size: 248px;\n  line-height: 24px;\n}\n.file strong {\n  inline-size: 88px;\n  margin-inline-end: auto;\n}\n.file .info {\n  display: flex;\n  justify-content: space-between;\n  inline-size: 128px;\n}",
+    "html": "<div class=\"file\">\n  <strong>Report</strong>\n  <span class=\"info\">\n    <span>PDF</span>\n    <span>2 MB</span>\n  </span>\n</div>",
+    "classes": "mxs-auto",
+    "source": "https://www.w3.org/TR/css-flexbox-1/#algo-main-align"
+  }
+]

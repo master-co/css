@@ -1,30 +1,34 @@
 ---
 title: "CSS 학습"
-description: "CSS로 레이아웃 문제를 해결하고 같은 결과를 내는 Master CSS 마크업과 컴파일된 선언을 비교합니다."
+description: "CSS 속성 260개를 찾아보고 예제로 레이아웃 문제를 해결해 보세요. 기본 CSS와 Master CSS 클래스, 컴파일 결과를 나란히 비교할 수 있습니다."
 ---
+import Contents from '~/site/content/learn-css/components/Contents.astro'
 import Directory from '~/site/content/learn-css/components/Directory.astro'
 import Diagram from '~/site/content/learn-css/components/Diagram.astro'
 import PropertyTable from '~/site/content/learn-css/components/PropertyTable.astro'
 
-겪고 있는 문제를 고르거나 속성을 바로 찾아보세요. 각 실습에서 한 번에 한 조건만 바꿉니다. 무엇이 움직일지 예상한 다음 설정을 바꾸고 자신의 페이지에서도 같은 방법을 시도해 보세요.
+<Contents />
 
-[CSS 속성](#properties) · [CSS 작동 원리](#principle) · [문제 해결](#diagnostic) · [실전 예제](#recipe)
+## 겪고 있는 문제부터 살펴보기 \{#paths\}
 
-- **위치 지정** · [CSS position 값은 어떻게 선택하나요?](/learn-css/position) · [position sticky가 작동하지 않는 이유는 무엇인가요?](/learn-css/sticky)
-- **쌓임과 잘림** · [z-index를 높여도 가려지는 이유는 무엇인가요?](/learn-css/z-index) · [둥근 모서리를 유지하면서 그림자가 잘리지 않게 하려면?](/learn-css/overflow)
-- **Grid와 Flexbox** · [CSS Grid에서 auto-fit과 auto-fill은 어떻게 다른가요?](/learn-css/auto-fit) · [Flexbox에서 줄이 바뀌면 gap은 어떻게 적용되나요?](/learn-css/gap)
+- **스타일을 바꿔도 적용되지 않아요.** [어떤 선언이 우선하는지](/learn-css/cascade-order) 확인한 다음 [선택자 명시도](/learn-css/specificity)를 비교하세요. 규칙 하나를 다른 [캐스케이드 레이어](/learn-css/cascade-layers)로 옮기면 결과가 달라질까요?
+- **카드가 열보다 넓어요.** [박스 모델](/learn-css/box-model)에서 테두리까지 포함한 너비를 재고 항목의 [최소 너비](/learn-css/min-width)를 확인하세요. [반응형 카드 그리드](/learn-css/intrinsic-card-grid)에서 두 단계를 실습해 보세요.
+- **모서리의 배지가 사라져요.** [배치의 기준이 되는 박스](/learn-css/position)를 찾으세요. [다른 요소에 가린 건지](/learn-css/z-index), [카드 가장자리에서 잘린 건지](/learn-css/overflow) 확인하세요. 스크롤할 때 제목이 사라진다면 [sticky의 기준이 되는 스크롤 컨테이너](/learn-css/sticky)를 살펴보세요.
+- **공간이 남는데도 줄이 바뀌어요.** Flexbox에서는 항목 사이의 [gap](/learn-css/gap)도 계산에 넣고 [어느 항목부터 다음 줄로 넘어가는지](/learn-css/flex-wrap-early) 확인하세요. Grid에서는 카드를 한 장 빼고 [auto-fit과 auto-fill](/learn-css/auto-fit)을 비교한 뒤 [컨테이너 너비](/learn-css/container-queries)를 바꿔 보세요.
 
 <Diagram lesson="index" title="간격을 24px로 만드는 두 가지 방법" alt="A와 B 사이의 간격은 24픽셀입니다. 아래 두 방식 모두 컨테이너를 Flex로 만들고 같은 간격을 지정합니다." caption="컨테이너에 간격을 지정합니다. 각 자식에 바깥 여백을 주면 가장자리 여백까지 달라집니다." />
 
 ## CSS 속성 찾기 \{#properties\}
 
-브라우저의 페이지 내 검색을 사용하거나 분류를 선택하세요. 각 행은 기본 프리셋이 생성하는 선언 하나를 보여 줍니다. 선언을 선택하면 속성 설명을 읽고 여러 값을 직접 비교할 수 있습니다. var()가 있는 값에는 해당 테마 토큰이 필요합니다. fade 같은 애니메이션 이름을 쓰려면 같은 이름의 키프레임 규칙을 정의해야 합니다.
+CSS 선언을 선택하면 다른 값도 시험할 수 있습니다. 기본 프리셋에서 같은 행의 클래스를 사용하면 해당 선언이 생성됩니다. 이 표에서 `var()`는 테마 토큰을 참조합니다. 예를 들어 `fg-blue-60`은 `var(--color-blue-60)`을 사용합니다. `fade` 같은 애니메이션 이름에는 같은 이름의 키프레임이 필요합니다.
 
 [위치 지정](#positioning) · [레이아웃](#layout) · [크기와 간격](#size) · [타이포그래피](#type) · [색상과 배경](#paint) · [테두리와 효과](#effects) · [모션](#motion) · [상호 작용과 접근성](#interaction)
 
 ## 프리셋 사용하기 \{#preset\}
 
 왼쪽에서 오른쪽으로 읽으면 클래스를 찾을 수 있습니다. 반대로 읽으면 출력값과 단위를 확인할 수 있습니다. `(cursor:pointer)` 같은 클래스에서는 괄호를 유지합니다. 등록된 이름 바로 뒤에 콜론을 쓰면 선택자가 시작됩니다.
+
+클래스 하나가 표에 나온 선언 외에 다른 선언도 생성할 수 있습니다. 예를 들어 `grid-cols(3)`은 `display: grid`와 `grid-template-columns`를 함께 설정합니다. [두 열 예제](/learn-css/grid-template-columns)에서도 두 선언을 확인할 수 있습니다. 일부 클래스는 `-webkit-user-select`처럼 접두사가 붙은 선언도 생성합니다.
 
 [Master CSS 설치](/guide/installation) · [선언](/reference/rules/declarations) · [MCP](/reference/tools/mcp)
 
@@ -62,11 +66,11 @@ import PropertyTable from '~/site/content/learn-css/components/PropertyTable.ast
 
 ## CSS 작동 원리 \{#principle\}
 
-<Directory kind="principle" />
+<Directory kind="principle" title="CSS Grid에서 auto-fit과 auto-fill은 어떻게 다른가요?" />
 
 ## 문제 해결 \{#diagnostic\}
 
-<Directory kind="diagnostic" />
+<Directory kind="diagnostic" title="position sticky가 작동하지 않는 이유는 무엇인가요?" />
 
 ## 실전 예제 \{#recipe\}
 

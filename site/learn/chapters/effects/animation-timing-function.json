@@ -1,0 +1,216 @@
+[
+  {
+    "id": "same-clock",
+    "keys": [
+      "linear",
+      "steps(4, end)",
+      "ease",
+      "ease-in-out"
+    ],
+    "en": [
+      "Compare four widths at the same time",
+      "At 1.5 seconds of a four-second cycle, 37.5% of the time is gone. Multiply 160px by 0.375 to get the visible 60px.",
+      "Each whole second completes one step. Only the first step has landed. The width stays at 40px until the two-second mark.",
+      "The curve is already moving quickly at this point. The bar reaches approximately 103px even though the clock still reads 1.5 seconds.",
+      "The slow start leaves the width at about 47px. The curve catches up with the linear sample at two seconds, then slows down near the end."
+    ],
+    "tw": [
+      "同一時刻比較四種寬度",
+      "四秒週期經過 1.5 秒，就是時間走了 37.5%。用 160px 乘以 0.375，得到可見寬度 60px。",
+      "每過一整秒就完成一階。目前只完成第一階，寬度會保持 40px，直到滿兩秒。",
+      "此時曲線已進入快速變化的階段。雖然時鐘一樣顯示 1.5 秒，長條已達約 103px。",
+      "起步較慢，寬度約 47px。到兩秒時會追上線性範例，接近終點時再減速。"
+    ],
+    "cn": [
+      "同一时刻比较四种宽度",
+      "四秒周期经过 1.5 秒，就是时间走了 37.5%。用 160px 乘以 0.375，得到可见宽度 60px。",
+      "每过一整秒就完成一级。目前只完成第一级，宽度会保持 40px，直到满两秒。",
+      "此时曲线已进入快速变化的阶段。虽然时钟同样显示 1.5 秒，长条已达约 103px。",
+      "起步较慢，宽度约 47px。到两秒时会追上线性示例，接近终点时再减速。"
+    ],
+    "ja": [
+      "同じ時点で四つの幅を比較する",
+      "4 秒の周期のうち 1.5 秒なら、時間は 37.5% 経過しています。160px に 0.375 を掛けると表示幅は 60px です。",
+      "1 秒ごとに 1 段進みます。まだ 1 段しか進んでいないので、2 秒になるまで幅は 40px のままです。",
+      "この時点では曲線がすでに速く進んでいます。同じ 1.5 秒でもバーは約 103px に達します。",
+      "出だしが遅いため幅は約 47px です。2 秒で線形の例に追いつき、終点近くでまた減速します。"
+    ],
+    "ko": [
+      "같은 시점의 네 가지 너비 비교하기",
+      "4초 주기 중 1.5초가 지나면 시간의 37.5%가 흐른 셈입니다. 160px에 0.375를 곱하면 보이는 너비는 60px입니다.",
+      "1초가 지날 때마다 한 단계씩 진행합니다. 첫 단계만 완료했으므로 2초가 될 때까지 너비가 40px로 유지됩니다.",
+      "이 시점에는 곡선이 이미 빠르게 진행합니다. 같은 1.5초여도 막대가 약 103px에 이릅니다.",
+      "시작이 느려서 너비는 약 47px입니다. 2초가 되면 선형 예제를 따라잡고 끝에 가까워지면 다시 느려집니다."
+    ],
+    "th": [
+      "เปรียบเทียบความกว้างสี่ค่า ณ เวลาเดียวกัน",
+      "เมื่อผ่านไป 1.5 วินาทีจากรอบสี่วินาที เวลาผ่านไป 37.5% นำ 160px คูณ 0.375 จะเห็นความกว้าง 60px",
+      "ทุกหนึ่งวินาทีเต็มจะขยับหนึ่งขั้น ตอนนี้ผ่านเพียงขั้นแรก ความกว้างจึงค้างที่ 40px จนถึงวินาทีที่สอง",
+      "ช่วงนี้เส้นโค้งกำลังเคลื่อนที่เร็ว แถบจึงกว้างประมาณ 103px แม้นาฬิกาแสดง 1.5 วินาทีเท่ากัน",
+      "การเริ่มช้าทำให้กว้างประมาณ 47px เส้นโค้งจะตามทันตัวอย่างเส้นตรงที่สองวินาที แล้วช้าลงอีกครั้งใกล้จบ"
+    ]
+  },
+  {
+    "id": "first-or-last",
+    "en": [
+      "Decide when a step changes",
+      "Try `steps(4, start)` on the same bar. The first jump occurs as the active interval begins. The second jump lands at one second, so the width at 1.5 seconds is already 80px. The bar reaches its full 160px for the entire final second.",
+      "With `steps(4, end)` the bar spends the first second empty. It reaches 160px only at the end. If the animation loops, the next cycle immediately starts at zero again. A design that needs a visible hold at full width must reserve time for it.",
+      "Use `step-end` to hold just one picture until the next keyframe. It is the short form of `steps(1, end)`. The corresponding `step-start` jumps to the next picture as the interval starts."
+    ],
+    "tw": [
+      "決定階梯在哪裡跳動",
+      "在同一條長條試用 `steps(4, start)`。播放區間一開始就跳第一階，滿一秒跳第二階，所以 1.5 秒時已經有 80px 寬。最後一整秒都會維持完整的 160px。",
+      "若用 `steps(4, end)`，第一秒長條是空的，要到結束時才達到 160px。若動畫循環，下一個週期會立即從零開始。設計上若需要看見滿格停留，就得另外預留時間。",
+      "要保持一張圖直到下一個關鍵影格，可以用 `step-end`，它是 `steps(1, end)` 的簡寫。相對的 `step-start` 會在區間開始時就跳到下一張圖。"
+    ],
+    "cn": [
+      "决定阶梯在哪里跳动",
+      "在同一条长条试用 `steps(4, start)`。播放区间一开始就跳第一级，满一秒跳第二级，所以 1.5 秒时已经有 80px 宽。最后一整秒都会保持完整的 160px。",
+      "若用 `steps(4, end)`，第一秒长条是空的，要到结束时才达到 160px。若动画循环，下一个周期会立即从零开始。设计上如果需要看到满格停留，就得另外预留时间。",
+      "要保持一张图直到下一个关键帧，可以用 `step-end`，它是 `steps(1, end)` 的简写。相对的 `step-start` 会在区间开始时就跳到下一张图。"
+    ],
+    "ja": [
+      "段が変わるタイミングを決める",
+      "同じバーで `steps(4, start)` を試します。再生が始まると同時に 1 段、1 秒で 2 段進むので、1.5 秒の幅はもう 80px です。最後の 1 秒間は幅いっぱいの 160px が続きます。",
+      "`steps(4, end)` では最初の 1 秒間は空で、最後に 160px に達します。繰り返すとすぐに次の周期がゼロから始まります。満杯のバーを見せたいなら、そのための時間を確保します。",
+      "次のキーフレームまで 1 枚の絵を保つには `step-end` を使います。これは `steps(1, end)` の短い書き方です。対応する `step-start` は区間が始まると同時に次の絵に切り替えます。"
+    ],
+    "ko": [
+      "단계가 바뀌는 시점 정하기",
+      "같은 막대에 `steps(4, start)`를 적용해 보세요. 재생 구간이 시작되는 순간 첫 단계로 뛰고 1초에 두 번째 단계로 뜁니다. 1.5초일 때 이미 너비가 80px입니다. 마지막 1초 동안은 160px 전체를 채웁니다.",
+      "`steps(4, end)`에서는 첫 1초가 비어 있고 끝나는 순간에 160px에 도달합니다. 반복하면 다음 주기가 곧바로 0부터 시작합니다. 막대가 가득 찬 모습을 보여 주려면 그만큼의 시간을 따로 확보해야 합니다.",
+      "다음 키프레임까지 한 장면을 유지하려면 `step-end`를 사용합니다. `steps(1, end)`의 짧은 표기입니다. 반대인 `step-start`는 구간이 시작될 때 다음 장면으로 넘어갑니다."
+    ],
+    "th": [
+      "เลือกจังหวะที่เปลี่ยนขั้น",
+      "ลองใช้ `steps(4, start)` กับแถบเดิม การกระโดดครั้งแรกเกิดทันทีที่เริ่มเล่น ครั้งที่สองเกิดเมื่อครบหนึ่งวินาที ที่ 1.5 วินาทีจึงกว้าง 80px แล้ว ตลอดวินาทีสุดท้ายแถบจะกว้างเต็ม 160px",
+      "เมื่อใช้ `steps(4, end)` วินาทีแรกแถบจะว่าง และเพิ่งเต็ม 160px เมื่อจบ หากเล่นวน รอบใหม่จะเริ่มที่ศูนย์ทันที ถ้าต้องการให้เห็นแถบเต็มค้างไว้ ต้องเผื่อเวลาสำหรับช่วงนั้น",
+      "หากต้องการค้างภาพเดียวจนถึงคีย์เฟรมถัดไป ให้ใช้ `step-end` ซึ่งย่อมาจาก `steps(1, end)` ส่วน `step-start` จะกระโดดไปภาพถัดไปตั้งแต่เริ่มช่วง"
+    ],
+    "source": "https://drafts.csswg.org/css-easing-1/#step-easing-functions"
+  },
+  {
+    "id": "four-frames",
+    "en": [
+      "Show four symbols without a blank frame",
+      "Make a window exactly 24px wide and arrange four 24px cells in one row. The first cell starts at zero, the next at 24px, then 48px and 72px. Slide the row left in jumps of one cell, keeping every symbol centered for 200ms.",
+      "Use `steps(4, jump-none)` to include both ends as visible holds. Four equal time intervals require only three jumps. The final translation is therefore −72px. The last symbol remains visible when playback ends because the ordinary rule uses the same offset.",
+      "Compare this with ending at −96px using `steps(4, end)` and holding the final frame. The fourth jump would move the entire strip out of the window, leaving it empty."
+    ],
+    "tw": [
+      "輪播四個符號，不留下空白格",
+      "做一個正好 24px 寬的視窗，把四個 24px 的格子排成一列。第一格從零開始，接著依序是 24px、48px 與 72px。整列每次向左跳一格，每個符號都會置中停留 200ms。",
+      "用 `steps(4, jump-none)` 讓兩端都能停留。四段等長的時間只需跳三次，所以最後的位移是 −72px。一般規則採用相同位移，播放完仍會看到最後一個符號。",
+      "比較另一種做法，讓終點落在 −96px，使用 `steps(4, end)` 並保留最後影格。第四次跳動會把整列移出視窗，留下空白。"
+    ],
+    "cn": [
+      "轮播四个符号，不留下空白帧",
+      "做一个正好 24px 宽的窗口，把四个 24px 的格子排成一行。第一格从零开始，接着依次是 24px、48px 和 72px。整行每次向左跳一格，每个符号都会居中停留 200ms。",
+      "用 `steps(4, jump-none)` 让两端都能停留。四段等长的时间只需跳三次，所以最后的位移是 −72px。普通规则采用相同位移，播放完仍会看到最后一个符号。",
+      "比较另一种做法，让终点落在 −96px，使用 `steps(4, end)` 并保留最后一帧。第四次跳动会把整行移出窗口，留下空白。"
+    ],
+    "ja": [
+      "空白を挟まず四つの記号を見せる",
+      "幅 24px の窓を作り、24px のセルを横に四つ並べます。最初は 0、その次は 24px、48px、72px から始まります。列を左に 1 セルずつ動かし、各記号を 200ms ずつ中央に表示します。",
+      "`steps(4, jump-none)` を使うと両端にも表示時間を割り当てられます。時間を 4 等分するのに必要な移動は 3 回なので、最終位置は −72px です。通常のルールでも同じ移動量を指定しているため、終了後も最後の記号が残ります。",
+      "終点を −96px にして `steps(4, end)` で最後のフレームを保持する場合と比べます。4 回目の移動で列全体が窓の外に出て、空白が残ります。"
+    ],
+    "ko": [
+      "빈 프레임 없이 기호 네 개 보여 주기",
+      "너비가 정확히 24px인 창을 만들고 24px 셀 네 개를 한 줄에 배치합니다. 첫 셀은 0에서, 다음 셀들은 24px, 48px, 72px에서 시작합니다. 줄을 왼쪽으로 한 칸씩 옮겨 각 기호를 200ms씩 중앙에 표시합니다.",
+      "`steps(4, jump-none)`을 쓰면 양쪽 끝에도 표시 시간을 배정합니다. 같은 길이의 네 구간에 세 번만 뛰면 되므로 마지막 이동량은 −72px입니다. 일반 규칙에도 같은 이동량을 지정하므로 재생이 끝나도 마지막 기호가 보입니다.",
+      "끝점을 −96px로 두고 `steps(4, end)`를 사용해 마지막 프레임을 유지할 때와 비교하세요. 네 번째 이동으로 줄 전체가 창 밖으로 나가 빈칸이 남습니다."
+    ],
+    "th": [
+      "แสดงสี่สัญลักษณ์โดยไม่มีเฟรมว่าง",
+      "ทำช่องมองกว้าง 24px พอดี แล้วเรียงสี่ช่องขนาด 24px เป็นแถวเดียว ช่องแรกเริ่มที่ศูนย์ ถัดไปเริ่มที่ 24px, 48px และ 72px เลื่อนทั้งแถวไปทางซ้ายทีละช่อง ให้แต่ละสัญลักษณ์อยู่กึ่งกลางนาน 200ms",
+      "ใช้ `steps(4, jump-none)` เพื่อให้ค้างที่ปลายทั้งสองด้วย เวลาแบ่งเท่ากันสี่ช่วงต้องกระโดดเพียงสามครั้ง ระยะเลื่อนสุดท้ายจึงเป็น −72px กฎปกติใช้ระยะเดียวกันจึงยังเห็นสัญลักษณ์สุดท้ายเมื่อเล่นจบ",
+      "ลองเทียบกับการจบที่ −96px ใช้ `steps(4, end)` และคงเฟรมสุดท้าย การกระโดดครั้งที่สี่จะพาทั้งแถวออกจากช่องมองจนว่างเปล่า"
+    ],
+    "css": ".window { width: 24px; overflow: hidden; }\n.strip {\n  display: grid;\n  grid-template-columns: repeat(4, 24px);\n  text-align: center;\n  translate: -72px;\n}\n@keyframes symbols {\n  from { translate: 0; }\n  to { translate: -72px; }\n}\n@media (prefers-reduced-motion: no-preference) {\n  .strip { animation: symbols 800ms steps(4, jump-none); }\n}",
+    "html": "<div class=\"window\" aria-hidden=\"true\">\n  <div class=\"strip\">\n    <span>○</span><span>◔</span><span>◑</span><span>●</span>\n  </div>\n</div>"
+  },
+  {
+    "id": "two-segments",
+    "en": [
+      "Set a different curve for each segment",
+      "A pin drops, touches the map, then rebounds slightly. Start the fall slowly with `ease-in` on the first keyframe. Use `ease-out` at the point of contact so the pin rebounds quickly and then slows. A timing function placed only on the last keyframe has no following segment to control.",
+      "Here the contact occurs at 70% of a 500ms cycle, exactly 350ms. The rebound gets the remaining 150ms. Applying the same curve to both segments would still put the contact at 350ms. To move it earlier, change the keyframe percentage.",
+      "Add an opacity change at the start and end only. Since the middle keyframe has no opacity value, the opacity uses one segment, while the position follows two."
+    ],
+    "tw": [
+      "為各段設定不同曲線",
+      "圖釘落下，碰到地圖，再略微回彈。在第一個關鍵影格設 `ease-in` 讓掉落由慢開始。在接觸點設 `ease-out`，圖釘就會快速彈起再減速。只把緩動函式放在最後一個關鍵影格，後面已經沒有區段可控制。",
+      "這裡的接觸點在 500ms 週期的 70%，剛好是 350ms。回彈使用剩下的 150ms。即使兩段採用相同曲線，接觸時間還是 350ms。要提前接觸，請改關鍵影格的百分比。",
+      "只在開頭與結尾加入不透明度變化。由於中間的關鍵影格沒有不透明度的值，不透明度只走一段，位置則分兩段。"
+    ],
+    "cn": [
+      "为各段设置不同曲线",
+      "图钉落下，碰到地图，再略微回弹。在第一个关键帧设 `ease-in` 让下落由慢开始。在接触点设 `ease-out`，图钉就会快速弹起再减速。只把缓动函数放在最后一个关键帧，后面已经没有区间可控制。",
+      "这里的接触点在 500ms 周期的 70%，刚好是 350ms。回弹使用剩下的 150ms。即使两段采用相同曲线，接触时间还是 350ms。要提前接触，请改关键帧的百分比。",
+      "只在开头与结尾加入不透明度变化。由于中间的关键帧没有不透明度的值，不透明度只走一段，位置则分两段。"
+    ],
+    "ja": [
+      "区間ごとに曲線を変える",
+      "ピンが落ちて地図に当たり、少し跳ね返ります。最初のキーフレームの `ease-in` でゆっくり落ち始めます。接触点に `ease-out` を指定すると、勢いよく跳ねてから減速します。最後のキーフレームだけに指定しても、その先に制御する区間はありません。",
+      "接触点は 500ms の周期の 70% なので、ちょうど 350ms です。残りの 150ms で跳ね返ります。両区間に同じ曲線を指定しても接触は 350ms のままです。早めるにはキーフレームのパーセントを変えます。",
+      "開始と終了だけに不透明度の変化を加えます。中間のキーフレームに不透明度の指定がないため、不透明度は 1 区間、位置は 2 区間で変化します。"
+    ],
+    "ko": [
+      "구간별로 곡선 바꾸기",
+      "핀이 떨어져 지도에 닿은 뒤 살짝 튀어 오릅니다. 첫 키프레임에 `ease-in`을 써서 천천히 떨어지기 시작합니다. 닿는 지점에 `ease-out`을 쓰면 빠르게 튀어 오른 뒤 느려집니다. 마지막 키프레임에만 이징을 지정하면 뒤에 제어할 구간이 없습니다.",
+      "접촉 지점은 500ms 주기의 70%로 정확히 350ms입니다. 남은 150ms 동안 튀어 오릅니다. 두 구간에 같은 곡선을 적용해도 접촉은 여전히 350ms입니다. 더 일찍 닿게 하려면 키프레임의 백분율을 바꿉니다.",
+      "시작과 끝에만 불투명도 변화를 추가합니다. 중간 키프레임에 불투명도 값이 없으므로 불투명도는 한 구간, 위치는 두 구간으로 변합니다."
+    ],
+    "th": [
+      "กำหนดเส้นโค้งต่างกันในแต่ละช่วง",
+      "หมุดหล่นกระทบแผนที่แล้วเด้งขึ้นเล็กน้อย เริ่มตกช้า ๆ ด้วย `ease-in` ที่คีย์เฟรมแรก ใช้ `ease-out` ที่จุดกระทบเพื่อให้เด้งเร็วแล้วค่อยช้าลง หากใส่ฟังก์ชันกำหนดจังหวะเฉพาะคีย์เฟรมสุดท้าย จะไม่มีช่วงถัดไปให้ควบคุม",
+      "จุดกระทบอยู่ที่ 70% ของรอบ 500ms หรือ 350ms พอดี เหลือ 150ms สำหรับการเด้ง แม้ใช้เส้นโค้งเดียวกันทั้งสองช่วงก็ยังกระทบที่ 350ms หากต้องการให้เร็วขึ้น ให้เปลี่ยนเปอร์เซ็นต์ของคีย์เฟรม",
+      "เพิ่มการเปลี่ยนความทึบเฉพาะตอนเริ่มและจบ เนื่องจากคีย์เฟรมกลางไม่ได้ระบุค่าความทึบ ความทึบจึงเปลี่ยนในช่วงเดียว ส่วนตำแหน่งแบ่งเป็นสองช่วง"
+    ],
+    "css": "@keyframes drop {\n  from {\n    translate: 0 -28px;\n    animation-timing-function: ease-in;\n  }\n  70% {\n    translate: 0 4px;\n    animation-timing-function: ease-out;\n  }\n  to { translate: 0 0; }\n}\n@media (prefers-reduced-motion: no-preference) {\n  .pin {\n    display: inline-block;\n    animation: drop 500ms;\n  }\n}",
+    "html": "<span class=\"pin\" aria-hidden=\"true\">▼</span> Tokyo",
+    "source": "https://drafts.csswg.org/css-animations-2/#animation-timing-function"
+  },
+  {
+    "id": "custom-curve",
+    "en": [
+      "Read a custom curve by its axes",
+      "For `cubic-bezier(.2, .8, .4, 1)`, each pair describes a control point. Horizontal coordinates represent time and must lie between 0 and 1. Vertical coordinates describe output progress and can go beyond that range. The curve still starts at zero and ends at one.",
+      "The two control points guide the curve. They do not promise that the bar is 80% full at 20% of the time. To guarantee that particular measurement, specify `width: 128px` at a `20%` keyframe in this 160px example.",
+      "Use a curve for the feel of a decorative entrance. If a meter represents real work, bind its width to measured progress. An animated guess can show completion well before the operation finishes."
+    ],
+    "tw": [
+      "從座標軸讀懂自訂曲線",
+      "在 `cubic-bezier(.2, .8, .4, 1)` 中，每對數字描述一個控制點。橫座標代表時間，必須介於 0 到 1。縱座標代表輸出進度，可以超出這個範圍。曲線本身仍從 0 開始，到 1 結束。",
+      "兩個控制點引導曲線走向，無法保證時間過了 20% 時長條就填滿 80%。要確保這個量測結果，在這個 160px 的範例中，請在 `20%` 關鍵影格指定 `width: 128px`。",
+      "裝飾性的進場效果可以用曲線調整節奏。若進度條代表實際工作，請讓寬度跟著量測到的進度變化。用動畫估算可能在作業完成前就顯示滿格。"
+    ],
+    "cn": [
+      "从坐标轴读懂自定义曲线",
+      "在 `cubic-bezier(.2, .8, .4, 1)` 中，每对数字描述一个控制点。横坐标代表时间，必须介于 0 到 1。纵坐标代表输出进度，可以超出这个范围。曲线本身仍从 0 开始，到 1 结束。",
+      "两个控制点引导曲线走向，无法保证时间过了 20% 时长条就填满 80%。要确保这个测量结果，在这个 160px 的示例中，请在 `20%` 关键帧指定 `width: 128px`。",
+      "装饰性的进场效果可以用曲线调整节奏。如果进度条代表实际工作，请让宽度跟随测量到的进度变化。用动画估算可能在任务完成前就显示满格。"
+    ],
+    "ja": [
+      "座標軸から独自の曲線を読む",
+      "`cubic-bezier(.2, .8, .4, 1)` では数値の組がそれぞれ制御点を示します。横座標は時間で、0 から 1 の範囲に収めます。縦座標は出力の進み具合で、この範囲を超えても構いません。曲線自体は 0 で始まり 1 で終わります。",
+      "二つの制御点は曲線を導きます。時間が 20% 過ぎた時点で幅が 80% になる保証はありません。その幅を確実に得るには、160px の例なら `20%` のキーフレームに `width: 128px` を指定します。",
+      "装飾の登場演出では曲線で動きの印象を調整できます。実際の作業を示すバーは測定した進捗に幅を連動させます。アニメーションで予測すると処理が終わる前に完了して見えることがあります。"
+    ],
+    "ko": [
+      "좌표축으로 사용자 지정 곡선 읽기",
+      "`cubic-bezier(.2, .8, .4, 1)`에서 숫자 두 개씩이 제어점 하나를 나타냅니다. 가로 좌표는 시간이며 0과 1 사이여야 합니다. 세로 좌표는 출력 진행률이며 이 범위를 벗어날 수 있습니다. 곡선 자체는 여전히 0에서 시작해 1에서 끝납니다.",
+      "두 제어점은 곡선의 형태를 잡습니다. 시간이 20% 지났을 때 막대가 80% 찬다는 보장은 없습니다. 그 너비를 보장하려면 이 160px 예제에서 `20%` 키프레임에 `width: 128px`을 지정합니다.",
+      "장식용 등장 효과의 느낌을 곡선으로 조절합니다. 실제 작업을 나타내는 막대라면 측정한 진행률에 너비를 연결합니다. 애니메이션으로 추측하면 작업이 끝나기 전에 완료된 것처럼 보일 수 있습니다."
+    ],
+    "th": [
+      "อ่านเส้นโค้งที่กำหนดเองจากแกน",
+      "ใน `cubic-bezier(.2, .8, .4, 1)` ตัวเลขแต่ละคู่กำหนดจุดควบคุมหนึ่งจุด พิกัดแนวนอนแทนเวลาและต้องอยู่ระหว่าง 0 ถึง 1 พิกัดแนวตั้งแทนความคืบหน้าขาออกและออกนอกช่วงนี้ได้ เส้นโค้งยังคงเริ่มที่ศูนย์และจบที่หนึ่ง",
+      "จุดควบคุมทั้งสองกำหนดรูปร่างเส้นโค้ง แต่ไม่ได้รับประกันว่าแถบจะเต็ม 80% เมื่อเวลาผ่านไป 20% หากต้องการให้ได้ค่านี้แน่นอน ในตัวอย่างที่กว้าง 160px ให้ระบุ `width: 128px` ที่คีย์เฟรม `20%`",
+      "ใช้เส้นโค้งปรับจังหวะการปรากฏเพื่อการตกแต่ง หากแถบแสดงงานจริง ให้ผูกความกว้างกับความคืบหน้าที่วัดได้ การใช้แอนิเมชันคาดเดาอาจทำให้ดูเหมือนเสร็จก่อนงานจบ"
+    ],
+    "source": "https://drafts.csswg.org/css-easing-1/#cubic-bezier-easing-functions"
+  }
+]

@@ -1,0 +1,351 @@
+[
+  {
+    "id": "find-the-main-size",
+    "en": [
+      "Follow the container’s main axis",
+      "Inspect the parent first. With `flex-direction: row` the basis measures along the inline axis. In horizontal text, `auto` looks for a width on the item. In a column it looks for a height instead. If that dimension is also `auto`, the browser uses the item’s content to find a starting size.",
+      "A definite basis such as `108px` takes the place of that lookup. Changing the item’s `width` may now appear to do nothing. Keep the width if this component also appears in ordinary block layout. Its width declaration can still be useful there, and it may also influence the automatic minimum in a flex row.",
+      "The basis describes a starting point on the main axis. To make an item taller inside a horizontal row, check its height and cross-axis alignment. Raising the basis there asks for more width."
+    ],
+    "tw": [
+      "先找出容器的主軸",
+      "先檢查父元素。當 `flex-direction: row` 時，基準尺寸沿行內軸量測。水平書寫時，`auto` 會查看項目的寬度。若改為直向排列，就會查看高度。如果該尺寸也是 `auto`，瀏覽器就依照內容找出起始尺寸。",
+      "指定 `108px` 這樣的明確基準後，就會用這個值起算。此時修改項目的 `width` 可能看不出變化。如果元件也會出現在一般區塊排版中，仍可保留寬度宣告。該宣告在區塊排版裡仍有用途，在 Flex 橫列裡也可能影響自動最小寬度。",
+      "基準尺寸描述的是主軸上的起點。若要讓橫列中的項目變高，請查看它的高度與交叉軸對齊設定。在這裡調高基準尺寸，要求的是更多寬度。"
+    ],
+    "cn": [
+      "先找出容器的主轴",
+      "先检查父元素。设置 `flex-direction: row` 时，基准尺寸沿行内轴测量。水平书写时，`auto` 会查看这一项的宽度。如果改为纵向排列，就会查看高度。如果该尺寸也是 `auto`，浏览器就根据内容找出起始尺寸。",
+      "指定 `108px` 这样的明确基准后，就会用这个值起算。此时修改项目的 `width` 可能看不出变化。如果组件也会出现在普通块布局中，仍可保留宽度声明。它在块布局中依然有用，在 Flex 横排中也可能影响自动最小宽度。",
+      "基准尺寸描述的是主轴上的起点。要让横排的项目变高，请检查它的高度和交叉轴对齐设置。在这里调大基准尺寸，要求的是更多宽度。"
+    ],
+    "ja": [
+      "コンテナーの主軸をたどる",
+      "まず親要素を調べます。`flex-direction: row` なら基準サイズはインライン軸に沿って測ります。横書きでは `auto` が項目の幅を参照します。縦並びにすると高さを参照します。その寸法も `auto` なら、ブラウザーが内容から開始サイズを求めます。",
+      "`108px` のような確定した基準サイズを指定すると、その値が計算の出発点になります。項目の `width` を変えても違いが見えないことがあります。同じ部品を通常のブロックレイアウトでも使うなら幅の宣言を残せます。そこでは依然として有効で、フレックスの横並びでも自動最小幅に影響する場合があります。",
+      "基準サイズは主軸上の開始サイズです。横並びの項目を高くしたいときは、高さと交差軸の配置を調べます。ここで基準サイズを大きくすると幅の要求が増えます。"
+    ],
+    "ko": [
+      "컨테이너의 주축 따라가기",
+      "먼저 부모를 살펴보세요. `flex-direction: row`라면 기준 크기는 인라인 축을 따라 측정합니다. 가로쓰기에서는 `auto`가 항목의 너비를 참조합니다. 세로 배치로 바꾸면 높이를 참조합니다. 해당 크기 역시 `auto`라면 브라우저가 콘텐츠를 바탕으로 시작 크기를 정합니다.",
+      "`108px`처럼 확정된 기준 크기를 지정하면 이 값으로 계산을 시작합니다. 항목의 `width`를 바꿔도 차이가 없는 것처럼 보일 수 있습니다. 같은 컴포넌트를 일반 블록 배치에도 쓴다면 너비 선언을 유지해도 됩니다. 블록 배치에서는 여전히 유용하며 플렉스 행에서도 자동 최소 너비에 영향을 줄 수 있습니다.",
+      "기준 크기는 주축의 시작 크기를 나타냅니다. 가로로 놓인 항목을 더 높게 만들려면 높이와 교차축 정렬을 확인하세요. 여기서 기준 크기를 키우면 더 넓은 너비를 요청하게 됩니다."
+    ],
+    "th": [
+      "ดูแกนหลักของคอนเทนเนอร์",
+      "ตรวจองค์ประกอบแม่ก่อน เมื่อใช้ `flex-direction: row` จะวัดขนาดฐานตามแกนอินไลน์ ในโหมดเขียนแนวนอน `auto` จะดูความกว้างของรายการ เมื่อเปลี่ยนเป็นคอลัมน์จะดูความสูงแทน หากมิตินั้นเป็น `auto` ด้วย เบราว์เซอร์จะใช้เนื้อหาหาขนาดตั้งต้น",
+      "เมื่อระบุฐานแน่นอนอย่าง `108px` การคำนวณจะเริ่มจากค่านี้ การเปลี่ยน `width` ของรายการอาจดูเหมือนไม่มีผล ถ้าใช้คอมโพเนนต์นี้ในการจัดวางบล็อกปกติด้วยก็เก็บการประกาศความกว้างไว้ได้ ค่านี้ยังใช้ได้ในผังบล็อกและอาจมีผลต่อความกว้างขั้นต่ำอัตโนมัติของรายการในแถวเฟล็กซ์",
+      "ฐานคือจุดเริ่มต้นบนแกนหลัก หากต้องการให้รายการในแถวแนวนอนสูงขึ้น ให้ดูความสูงและการจัดแนวแกนขวาง การเพิ่มขนาดฐานในแถวนี้คือการขอความกว้างเพิ่ม"
+    ],
+    "source": "https://www.w3.org/TR/css-flexbox-1/#flex-basis-property"
+  },
+  {
+    "id": "basis-options",
+    "keys": [
+      "auto",
+      "108px",
+      "0px",
+      "0%",
+      "content",
+      "max-content"
+    ],
+    "en": [
+      "Which value suits the content?",
+      "Use the familiar size of a component as its starting point. A badge with a declared width stays predictable, while a sibling without a width can start from its text.",
+      "Give multiple items a common starting length. They can still finish at different widths if their grow factors or minimum sizes differ. In the demo, the Master CSS class `basis(108)` supplies this length on A.",
+      "Begin without reserving any main-axis space for the content. With equal grow factors, this can equalize the share given to short and long titles. Padding, borders and minimum sizes still count.",
+      "Use a fraction of the container’s inner main size. This zero percentage behaves like a zero length when that size is definite. Otherwise the basis falls back to content.",
+      "Ask the browser to measure the content even if the item has an explicit width. A definite height and a preferred aspect ratio can also enter that measurement.",
+      "For ordinary horizontal text in a row, begin at the width needed without taking optional line breaks. Long labels may then be the first reason a row needs more space."
+    ],
+    "tw": [
+      "依內容選擇基準值",
+      "從元件原本的尺寸起算。指定寬度的徽章能有穩定的起點，沒有設定寬度的相鄰項目則能依文字決定。",
+      "讓多個項目從相同長度起算。成長係數或最小尺寸不同時，最後的寬度仍可能有別。範例中的 Master CSS 類別 `basis(108)` 就是替 A 提供這個長度。",
+      "起算時不在主軸上替內容預留空間。成長係數相同時，可以讓短標題和長標題分到相等的空間。內距、邊框與最小尺寸仍會影響結果。",
+      "以容器的主軸內部尺寸為基準計算百分比。若該尺寸明確，百分之零與長度零效果相同。否則就會改依內容決定基準。",
+      "即使項目已指定寬度，仍請瀏覽器依內容量測。明確的高度與偏好的長寬比也可能參與計算。",
+      "橫列中的一般橫排文字，會先按略過可選換行點所需的寬度起算。較長的標籤可能因此讓整列需要更多空間。"
+    ],
+    "cn": [
+      "根据内容选择基准值",
+      "从组件原本的尺寸起算。指定宽度的徽章能有稳定的起点，没有设置宽度的相邻项则能根据文字决定。",
+      "让多项从相同长度起算。增长系数或最小尺寸不同时，最终宽度仍可能不同。示例中的 Master CSS 类 `basis(108)` 就是给 A 提供这个长度。",
+      "起算时不在主轴上为内容预留空间。增长系数相同时，可以让短标题和长标题分到相等的空间。内边距、边框和最小尺寸仍会影响结果。",
+      "以容器的主轴内部尺寸为基准计算百分比。如果该尺寸明确，百分之零与长度零效果相同。否则就会改为根据内容确定基准。",
+      "即使这一项已指定宽度，仍让浏览器根据内容测量。明确的高度与首选宽高比也可能参与计算。",
+      "横排中的普通水平文字，先按跳过可选换行点所需的宽度起算。较长的标签可能因此让整行需要更多空间。"
+    ],
+    "ja": [
+      "内容に合う値を選ぶ",
+      "部品本来の寸法から始めます。幅を明示したバッジは決まった幅から、幅を指定しない隣の項目は文字に応じた幅から始められます。",
+      "複数の項目に共通の開始サイズを指定します。伸長係数や最小サイズが違えば最終幅は異なる場合があります。例では Master CSS の `basis(108)` クラスで A にこの長さを指定します。",
+      "主軸方向に内容のための幅を取らずに始めます。伸長係数が同じなら長い見出しと短い見出しに同じ幅を配分できます。パディング、境界線、最小サイズは引き続き考慮されます。",
+      "コンテナーの主軸方向の内寸を基準にする割合です。内寸が確定していればゼロの割合は長さのゼロと同じです。未確定なら内容から基準を求めます。",
+      "項目に幅を明示していてもブラウザーに内容を測らせます。確定した高さと優先アスペクト比も計算に関わる場合があります。",
+      "横並びの通常の横書きテキストでは、任意の位置で折り返さずに必要な幅から始めます。長いラベルがあると行に必要な幅が増えます。"
+    ],
+    "ko": [
+      "콘텐츠에 맞는 값 고르기",
+      "컴포넌트 본래 크기에서 시작합니다. 너비를 지정한 배지는 일정한 크기에서, 너비를 정하지 않은 옆 항목은 글자에 맞는 크기에서 시작할 수 있습니다.",
+      "여러 항목에 같은 시작 길이를 줍니다. 증가 계수나 최소 크기가 다르면 최종 너비는 달라질 수 있습니다. 예제에서는 Master CSS의 `basis(108)` 클래스가 A에 이 길이를 줍니다.",
+      "주축에서 콘텐츠에 자리를 미리 할당하지 않고 시작합니다. 증가 계수가 같다면 긴 제목과 짧은 제목에 같은 공간을 배분할 수 있습니다. 안쪽 여백, 테두리, 최소 크기는 여전히 계산에 들어갑니다.",
+      "컨테이너 안쪽의 주축 크기를 기준으로 백분율을 계산합니다. 크기가 확정되어 있으면 0퍼센트는 길이 0과 효과가 같습니다. 그렇지 않으면 콘텐츠를 기준으로 삼습니다.",
+      "항목에 명시적인 너비가 있어도 브라우저가 콘텐츠를 측정합니다. 확정된 높이와 선호 종횡비 역시 측정에 영향을 줄 수 있습니다.",
+      "가로로 배치한 일반 가로쓰기 텍스트라면 선택적으로 줄을 바꿀 수 있는 지점에서도 한 줄을 유지하는 데 필요한 너비에서 시작합니다. 긴 레이블 때문에 행에 더 많은 공간이 필요해질 수 있습니다."
+    ],
+    "th": [
+      "ค่าไหนเหมาะกับเนื้อหา",
+      "เริ่มจากขนาดเดิมของคอมโพเนนต์ ป้ายที่ระบุความกว้างไว้จะมีขนาดตั้งต้นแน่นอน ส่วนรายการข้างกันที่ไม่ได้ระบุความกว้างอาจเริ่มตามข้อความ",
+      "ให้หลายรายการเริ่มที่ความยาวเดียวกัน ความกว้างสุดท้ายอาจต่างกันเมื่อค่าตัวคูณการขยายหรือขนาดขั้นต่ำต่างกัน ในตัวอย่างคลาส `basis(108)` ของ Master CSS กำหนดความยาวนี้ให้ A",
+      "เริ่มโดยไม่กันพื้นที่แกนหลักไว้ให้เนื้อหา เมื่อตัวคูณการขยายเท่ากัน ชื่อเรื่องสั้นกับยาวจึงอาจได้ส่วนแบ่งเท่ากัน ยังต้องนับระยะขอบใน เส้นขอบ และขนาดขั้นต่ำด้วย",
+      "คิดเป็นสัดส่วนของขนาดด้านในตามแกนหลักของคอนเทนเนอร์ หากขนาดนั้นแน่นอน ศูนย์เปอร์เซ็นต์จะให้ผลเท่าความยาวศูนย์ หากไม่แน่นอนจะใช้เนื้อหาหาขนาดฐาน",
+      "ให้เบราว์เซอร์วัดเนื้อหาแม้ว่ารายการมีความกว้างระบุไว้แล้ว ความสูงที่แน่นอนและอัตราส่วนภาพที่ต้องการอาจมีส่วนในการคำนวณด้วย",
+      "สำหรับข้อความแนวนอนทั่วไปในแถว ให้เริ่มจากความกว้างที่ต้องใช้เมื่อไม่ตัดบรรทัดตามจุดที่เลือกตัดได้ ป้ายยาวจึงอาจทำให้แถวต้องการพื้นที่เพิ่ม"
+    ]
+  },
+  {
+    "id": "count-the-padding",
+    "en": [
+      "Why a 108px basis paints a 120px tile",
+      "Each tile has `6px` of padding on either side. With the default `content-box` sizing, A starts with `48px` for the content and `12px` around it. Its outer width is `60px`. B is the only item that grows, so it takes the remaining `140px` of the `200px` frame.",
+      "Set A’s basis to `108px`. The outside measurement becomes `120px` and B gets `80px`. This assumes the two short labels still fit, as they do in the example. Adding a long unbreakable label to B can put pressure on A to shrink.",
+      "Change just A to `box-sizing: border-box` to include the padding inside its basis. With the same `108px` starting length, A now has `96px` for its content, and B has `92px` overall. Inspect the content and border boxes separately when comparing a design measurement with a basis."
+    ],
+    "tw": [
+      "基準是 108px，為何看起來有 120px？",
+      "每塊左右各有 `6px` 內距。採用預設的 `content-box` 時，A 的內容從 `48px` 起算，兩側內距合計 `12px`，外框寬 `60px`。只有 B 會成長，因此能占用 `200px` 框內剩下的 `140px`。",
+      "將 A 的基準改成 `108px`，外框就會變成 `120px`，B 則分到 `80px`。這裡假設範例中的短標籤都放得下。若 B 換成不能斷行的長標籤，A 也可能被迫縮小。",
+      "只把 A 改成 `box-sizing: border-box`，讓內距算進基準裡。起始長度同為 `108px`，此時 A 的內容寬 `96px`，B 整體寬 `92px`。要拿設計稿上的尺寸與基準比較，請分開查看內容盒與邊框盒。"
+    ],
+    "cn": [
+      "基准是 108px，为什么看上去有 120px？",
+      "每块左右各有 `6px` 内边距。使用默认的 `content-box` 时，A 的内容从 `48px` 起算，两侧内边距合计 `12px`，外框宽 `60px`。只有 B 会增长，因此能占用 `200px` 框内剩余的 `140px`。",
+      "将 A 的基准改为 `108px`，外框就会变成 `120px`，B 则分到 `80px`。这里假设示例中的短标签都放得下。如果 B 换成不能换行的长标签，A 也可能被迫缩小。",
+      "只把 A 改成 `box-sizing: border-box`，让内边距算进基准。起始长度同为 `108px`，此时 A 的内容宽 `96px`，B 整体宽 `92px`。拿设计稿上的尺寸与基准比较时，分开查看内容盒和边框盒。"
+    ],
+    "ja": [
+      "基準が 108px でも表示幅が 120px になる理由",
+      "各タイルは左右に `6px` ずつパディングを持ちます。既定の `content-box` では A は内容 `48px` とパディング合計 `12px` から始まります。外枠の幅は `60px` です。伸びるのは B だけなので `200px` の枠の残り `140px` を使います。",
+      "A の基準を `108px` にすると外枠は `120px` になり、B は `80px` を受け取ります。例の短いラベルがどちらも収まることが前提です。B に折り返せない長いラベルを入れると A が縮む場合もあります。",
+      "A だけ `box-sizing: border-box` にしてパディングを基準に含めます。同じ `108px` から始めても今度は A の内容が `96px` で、B 全体は `92px` です。デザイン上の寸法と基準を照合するときは、内容ボックスと境界ボックスを別々に調べます。"
+    ],
+    "ko": [
+      "기준 크기 108px이 120px로 보이는 이유",
+      "각 타일의 좌우 안쪽 여백은 `6px`씩입니다. 기본값 `content-box`에서는 A가 콘텐츠 `48px`과 양쪽 안쪽 여백 합계 `12px`에서 시작합니다. 바깥 너비는 `60px`입니다. B만 늘어날 수 있으므로 `200px` 틀에 남은 `140px`을 차지합니다.",
+      "A의 기준 크기를 `108px`로 바꾸면 바깥 너비는 `120px`이 되고 B는 `80px`을 받습니다. 예제처럼 짧은 레이블이 양쪽에 들어가는 경우입니다. B에 줄을 바꿀 수 없는 긴 레이블을 넣으면 A도 줄어들어야 할 수 있습니다.",
+      "A만 `box-sizing: border-box`로 바꿔 안쪽 여백을 기준 크기에 포함하세요. 같은 `108px`에서 시작해도 이제 A의 콘텐츠는 `96px`이고 B의 전체 너비는 `92px`입니다. 디자인상의 치수와 기준 크기를 비교할 때는 콘텐츠 상자와 테두리 상자를 따로 확인하세요."
+    ],
+    "th": [
+      "ทำไมฐาน 108px จึงเห็นเป็นกล่องกว้าง 120px",
+      "แต่ละกล่องมีระยะขอบในซ้ายขวาด้านละ `6px` เมื่อใช้ค่าเริ่มต้น `content-box` เนื้อหา A เริ่มที่ `48px` มีระยะขอบในรวม `12px` จึงกว้างด้านนอก `60px` มีเพียง B ที่ขยายได้ จึงกินพื้นที่ `140px` ที่เหลือในกรอบ `200px`",
+      "ตั้งฐาน A เป็น `108px` ความกว้างด้านนอกจะเป็น `120px` และ B จะได้ `80px` การคำนวณนี้อาศัยว่าป้ายสั้นทั้งสองยังใส่ได้พอดีเหมือนในตัวอย่าง ถ้าเปลี่ยน B เป็นป้ายยาวที่ตัดบรรทัดไม่ได้ A ก็อาจต้องหด",
+      "เปลี่ยนเฉพาะ A เป็น `box-sizing: border-box` เพื่อนับระยะขอบในรวมในฐาน ความยาวตั้งต้นยังเท่าเดิมที่ `108px` แต่เนื้อหา A จะเหลือ `96px` และ B จะกว้างรวม `92px` เมื่อเทียบขนาดในแบบกับขนาดฐาน ให้ดูกล่องเนื้อหาและกล่องเส้นขอบแยกกัน"
+    ]
+  },
+  {
+    "id": "percentage-or-length",
+    "en": [
+      "When 0% and 0px diverge",
+      "A percentage basis needs a definite size on the container’s main axis. The stack here has no specified height. Its first child starts at `0%`, so the browser must fall back to measuring the content. With one line at `24px`, the first box is `24px` tall. The second child has an absolute zero basis, so its box is zero pixels tall.",
+      "The second letter may still be visible. Text can paint beyond a zero-height box. Compare the backgrounds or use the element inspector instead of judging by the letter alone. Both items have a zero minimum and cannot grow or shrink, which isolates the basis.",
+      "Set `height: 100px` on the stack and inspect again. Both bases now resolve to zero. This experiment explains why explicitly setting the unit can matter in a nested column, even when both declarations look equivalent in a fixed-height demo."
+    ],
+    "tw": [
+      "0% 與 0px 何時有差別？",
+      "百分比基準需要容器有明確的主軸尺寸。這個直向容器沒有指定高度。第一個子元素從 `0%` 起算，瀏覽器得改依內容量測。一行的行高是 `24px`，第一個方塊就高 `24px`。第二個子元素的基準是長度零，所以方塊高度為零。",
+      "第二個字母可能還看得見。文字可以畫到零高度方塊之外。請比較背景或用元素檢查器量測，別只看字母。兩項的最小尺寸都設為零，也都無法成長或收縮，才能單獨觀察基準的影響。",
+      "在容器設定 `height: 100px` 再檢查，兩個基準都會算成零。即使在固定高度的範例中看起來相同，放進巢狀直向排版後，明確寫出單位就可能改變結果。"
+    ],
+    "cn": [
+      "0% 与 0px 何时有差别？",
+      "百分比基准需要容器有明确的主轴尺寸。这个纵向容器没有指定高度。第一个子元素从 `0%` 起算，浏览器得改用内容来测量。一行的行高是 `24px`，第一个盒子就高 `24px`。第二个子元素的基准是长度零，所以盒子高度为零。",
+      "第二个字母可能依然可见。文字可以绘制在零高度的盒子之外。比较背景或用元素检查器测量，别只看字母。两项的最小尺寸都设为零，也都无法增长或收缩，这样才能单独观察基准的影响。",
+      "在容器上设置 `height: 100px` 再检查，两个基准都会算成零。即使在固定高度的示例中看起来相同，放到嵌套的纵向布局中，明确写出单位就可能改变结果。"
+    ],
+    "ja": [
+      "0% と 0px で差が出る条件",
+      "割合の基準サイズにはコンテナーの確定した主軸サイズが必要です。この縦並びのコンテナーには高さの指定がありません。最初の子の基準が `0%` なので、ブラウザーは内容を測ります。行の高さが `24px` で一行なので最初のボックスは高さ `24px` です。二つ目は長さのゼロを基準にするためボックスの高さはゼロです。",
+      "二つ目の文字は見える場合があります。文字は高さゼロのボックスの外にも描画できます。文字だけで判断せず、背景を比べるか要素の検査機能を使います。ここでは両方の最小サイズをゼロにして伸縮を止め、基準の影響だけを見ています。",
+      "コンテナーに `height: 100px` を指定して再度調べると、両方の基準がゼロになります。高さを固定した例で同じように見えても、縦並びが入れ子になると指定した単位で結果が変わる理由が分かります。"
+    ],
+    "ko": [
+      "0%와 0px이 달라질 때",
+      "백분율 기준 크기는 컨테이너의 주축 크기가 확정되어야 계산할 수 있습니다. 여기서는 세로 컨테이너에 높이를 지정하지 않았습니다. 첫 자식은 `0%`에서 시작하므로 브라우저가 콘텐츠를 측정합니다. 줄 높이가 `24px`인 한 줄이므로 첫 상자의 높이는 `24px`입니다. 둘째 자식은 기준 크기가 절대 길이 0이라 상자 높이도 0입니다.",
+      "두 번째 글자는 여전히 보일 수 있습니다. 글자가 높이 0인 상자 바깥에도 그려질 수 있기 때문입니다. 글자만 보지 말고 배경을 비교하거나 요소 검사기를 쓰세요. 기준 크기의 영향만 볼 수 있게 두 항목 모두 최소 크기를 0으로 지정하고 증가와 축소를 막았습니다.",
+      "컨테이너에 `height: 100px`을 지정하고 다시 검사하세요. 두 기준 크기가 모두 0으로 계산됩니다. 고정 높이 예제에서는 같은 결과를 내는 선언도 세로 배치가 중첩되면 단위에 따라 달라질 수 있습니다."
+    ],
+    "th": [
+      "0% ต่างจาก 0px เมื่อใด",
+      "ฐานแบบเปอร์เซ็นต์ต้องอาศัยขนาดแกนหลักที่แน่นอนของคอนเทนเนอร์ กล่องแนวตั้งนี้ไม่ระบุความสูง ลูกตัวแรกเริ่มที่ `0%` เบราว์เซอร์จึงต้องวัดจากเนื้อหา มีข้อความหนึ่งบรรทัดสูง `24px` กล่องแรกจึงสูง `24px` ส่วนลูกตัวที่สองมีฐานเป็นความยาวศูนย์ กล่องจึงสูงศูนย์พิกเซล",
+      "ยังอาจเห็นตัวอักษรตัวที่สองได้ เพราะข้อความวาดออกนอกกล่องที่สูงศูนย์ได้ ให้เทียบพื้นหลังหรือตรวจด้วยเครื่องมือดูองค์ประกอบแทนการดูตัวอักษรอย่างเดียว ทั้งสองรายการมีขนาดขั้นต่ำเป็นศูนย์และห้ามยืดหด เพื่อแยกดูผลของฐานอย่างเดียว",
+      "ตั้ง `height: 100px` ที่คอนเทนเนอร์แล้วตรวจอีกครั้ง ทั้งสองฐานจะคำนวณได้ศูนย์ ตัวอย่างนี้ช่วยให้เห็นว่าแม้สองค่าให้ผลเหมือนกันเมื่อความสูงคงที่ การระบุหน่วยก็อาจมีผลในผังคอลัมน์ซ้อนกัน"
+    ],
+    "css": ".stack {\n  display: flex;\n  flex-direction: column;\n}\n\n.stack > div {\n  flex: 0 0 0%;\n  min-block-size: 0;\n  line-height: 24px;\n  background: #95b9f755;\n}\n\n.stack > div + div {\n  flex-basis: 0px;\n}",
+    "html": "<div class=\"stack\">\n  <div>A</div>\n  <div>B</div>\n</div>",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex-basis"
+  },
+  {
+    "id": "ratio-or-width",
+    "en": [
+      "Decide whether width or ratio leads",
+      "Two media placeholders have the same specified width of `160px`, height of `72px` and preferred ratio of `4 / 3`. The first uses `content` as its basis. Its definite height lets the browser derive a width from the ratio. Multiply 72 by four and divide by three to get `96px`.",
+      "The second placeholder uses `auto`. It picks up the explicit `160px` width. Its height is also explicit, so the preferred ratio does not force that width to change. Remove `width: 160px`. Both placeholders now use the ratio and end up `96px` wide.",
+      "This distinction is useful when a single thumbnail component appears in both a compact list and a large gallery. Decide whether the list should preserve the gallery’s specified width or derive a new width from the row height."
+    ],
+    "tw": [
+      "該讓寬度還是長寬比決定起點？",
+      "兩個媒體預留框都指定了寬 `160px`、高 `72px`，偏好的長寬比也都是 `4 / 3`。第一個用 `content` 當基準。高度明確，瀏覽器可以從比例推算寬度。將 72 乘以四再除以三，就得到 `96px`。",
+      "第二個預留框採用 `auto`，會取用已指定的 `160px` 寬度。因為高度也已明確指定，偏好的長寬比不會強制改變這個寬度。移除 `width: 160px` 後，兩個預留框都會依比例算出 `96px` 的寬度。",
+      "同一個縮圖元件同時出現在精簡清單和大型圖庫時，這個差異就派得上用場。請決定清單要保留圖庫指定的寬度，還是根據列高算出新的寬度。"
+    ],
+    "cn": [
+      "该让宽度还是宽高比决定起点？",
+      "两个媒体占位框都指定了宽 `160px`、高 `72px`，首选宽高比也都是 `4 / 3`。第一个用 `content` 作为基准。高度明确，浏览器能从比例推算宽度。将 72 乘以四再除以三，就得到 `96px`。",
+      "第二个占位框采用 `auto`，会取用已指定的 `160px` 宽度。高度也已经明确指定，因此首选宽高比不会强制改变这个宽度。移除 `width: 160px` 后，两个占位框都会根据比例算出 `96px` 的宽度。",
+      "同一个缩略图组件同时出现在紧凑列表和大型图库时，这个差别就派得上用场。决定列表是要保留图库指定的宽度，还是根据行高算出新的宽度。"
+    ],
+    "ja": [
+      "幅と縦横比のどちらを起点にするか",
+      "二つのメディア用の枠に同じ幅 `160px`、高さ `72px`、優先アスペクト比 `4 / 3` を指定します。一つ目は `content` を基準にします。高さが確定しているので、ブラウザーは比率から幅を求められます。72 に 4 を掛けて 3 で割ると `96px` です。",
+      "二つ目の枠は `auto` なので、明示した幅 `160px` を使います。高さも明示されているため優先アスペクト比で幅が変わることはありません。`width: 160px` を外すと、どちらの枠も比率から幅が `96px` に決まります。",
+      "同じサムネイル部品をコンパクトな一覧と大きなギャラリーの両方で使うときにこの違いが役立ちます。一覧でもギャラリーの指定幅を保つか、行の高さから新しい幅を求めるかを決めます。"
+    ],
+    "ko": [
+      "너비와 비율 중 어느 쪽에서 시작할까?",
+      "두 미디어 자리표시자 모두 너비 `160px`, 높이 `72px`, 선호 종횡비 `4 / 3`을 지정합니다. 첫 번째는 기준 크기로 `content`를 씁니다. 높이가 확정되어 있으므로 브라우저가 비율에서 너비를 계산할 수 있습니다. 72에 4를 곱해 3으로 나누면 `96px`이 됩니다.",
+      "두 번째는 `auto`를 사용해 명시한 너비 `160px`을 가져옵니다. 높이도 명시되어 있어 선호 종횡비가 이 너비를 강제로 바꾸지 않습니다. `width: 160px`을 지우면 두 상자 모두 비율에 따라 너비가 `96px`이 됩니다.",
+      "같은 썸네일 컴포넌트를 작은 목록과 큰 갤러리에 모두 쓸 때 유용한 차이입니다. 목록에서도 갤러리에 지정한 너비를 유지할지, 행 높이에서 새 너비를 구할지 결정하세요."
+    ],
+    "th": [
+      "เริ่มจากความกว้างหรืออัตราส่วน",
+      "กรอบเตรียมไว้แสดงสื่อสองกรอบระบุความกว้าง `160px` ความสูง `72px` และอัตราส่วนที่ต้องการ `4 / 3` เท่ากัน กรอบแรกใช้ฐาน `content` เมื่อความสูงแน่นอน เบราว์เซอร์จึงหาความกว้างจากอัตราส่วนได้ นำ 72 คูณสี่แล้วหารสามจะได้ `96px`",
+      "กรอบที่สองใช้ `auto` จึงนำความกว้างที่ระบุไว้ `160px` มาใช้ เมื่อระบุความสูงชัดเจนแล้วด้วย อัตราส่วนที่ต้องการจะไม่บังคับให้ความกว้างเปลี่ยน เมื่อลบ `width: 160px` ทั้งสองกรอบจะใช้ค่าอัตราส่วนและกว้าง `96px` เท่ากัน",
+      "ความต่างนี้มีประโยชน์เมื่อใช้คอมโพเนนต์ภาพย่อตัวเดียวในรายการขนาดเล็กและแกลเลอรีใหญ่ เลือกว่าจะให้รายการคงความกว้างที่กำหนดในแกลเลอรีไว้หรือคำนวณความกว้างใหม่จากความสูงของแถว"
+    ],
+    "css": ".media {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.media > span {\n  flex: 0 0 content;\n  width: 160px;\n  height: 72px;\n  min-width: 0;\n  aspect-ratio: 4 / 3;\n  background: #96bdf9;\n}\n\n.media > span + span {\n  flex-basis: auto;\n  background: #b6e6d6;\n}",
+    "html": "<div class=\"media\">\n  <span></span>\n  <span></span>\n</div>",
+    "source": "https://www.w3.org/TR/css-flexbox-1/#algo-main-item"
+  },
+  {
+    "id": "field-pair",
+    "en": [
+      "Design a field pair around reading space",
+      "A shipping form asks for a city and a postal code. Choose the smallest comfortable side-by-side widths for their labels and fields. Here the city starts at `16rem`, the postal code at `8rem` and their gap costs `1rem`. The pair needs `25rem` of inner width. This threshold follows the form wherever you place it, including a narrow sidebar on a large screen.",
+      "At `31rem`, the two controls have `6rem` extra. The city’s grow factor is two, the postal code’s is one, so the city receives `4rem` and the postal code `2rem`. The widths become `20rem` and `10rem`. At less than `25rem`, each label can grow across its own line.",
+      "Keep each input with its visible label and set the basis on the label. Otherwise the line break can separate the two. Test with long local place names, browser zoom and an address format that uses a longer postal code."
+    ],
+    "tw": [
+      "依閱讀需要安排兩個欄位",
+      "配送表單要填城市和郵遞區號。先選出兩者並排時，標籤和欄位仍方便閱讀的起始寬度。城市從 `16rem` 起算，郵遞區號從 `8rem` 起算，加上 `1rem` 間隔，表單內部需要 `25rem` 的寬度。即使把表單放進大螢幕的窄側欄，這個門檻仍然適用。",
+      "內部寬度為 `31rem` 時，兩個欄位多出 `6rem`。城市的成長係數是二，郵遞區號是一，所以城市多分到 `4rem`，郵遞區號多分到 `2rem`。最後寬度是 `20rem` 與 `10rem`。低於 `25rem` 時，兩個標籤就能各自占滿一行。",
+      "把輸入欄位包在可見標籤內，基準尺寸則設在標籤上，以免換行時兩者分開。請試著輸入較長的本地地名、放大瀏覽器畫面，也測試郵遞區號較長的地址格式。"
+    ],
+    "cn": [
+      "根据阅读需要安排两个字段",
+      "配送表单要填写城市和邮政编码。先选出两者并排时标签和输入框仍方便阅读的起始宽度。城市从 `16rem` 起算，邮政编码从 `8rem` 起算，加上 `1rem` 间隔，表单内部需要 `25rem` 的宽度。即使把表单放进大屏幕的窄侧栏，这个门槛依然适用。",
+      "内部宽度为 `31rem` 时，两个字段多出 `6rem`。城市的增长系数是二，邮政编码是一，所以城市多分到 `4rem`，邮政编码多分到 `2rem`。最终宽度是 `20rem` 和 `10rem`。低于 `25rem` 时，两个标签就能各自占满一行。",
+      "把输入框包在可见标签内，基准尺寸则设在标签上，避免换行时两者分开。试着输入较长的本地地名、放大浏览器页面，也测试邮政编码较长的地址格式。"
+    ],
+    "ja": [
+      "読みやすさから二つの入力欄の幅を決める",
+      "配送先のフォームで市区町村と郵便番号を入力します。ラベルと入力欄を横に並べても読みやすい開始幅を選びます。市区町村を `16rem`、郵便番号を `8rem`、間隔を `1rem` とすると内幅が `25rem` 必要です。大きな画面の狭いサイドバーにフォームを移しても、同じ幅を境に切り替わります。",
+      "内幅が `31rem` なら余りは `6rem` です。伸長係数は市区町村が 2、郵便番号が 1 なので、市区町村には `4rem`、郵便番号には `2rem` 加わり、幅は `20rem` と `10rem` になります。`25rem` を下回ると各ラベルは自分の行を埋めるまで伸びられます。",
+      "入力欄を見えるラベルで囲み、ラベルに基準サイズを指定します。これで折り返す際も両者が離れません。長い地名、ブラウザーで拡大した表示、郵便番号の長い住所形式でも試します。"
+    ],
+    "ko": [
+      "읽기 편한 폭으로 두 입력란 배치하기",
+      "배송지 폼에서 도시와 우편번호를 받습니다. 레이블과 입력란을 나란히 둬도 읽기 편한 시작 너비를 선택합니다. 도시는 `16rem`, 우편번호는 `8rem`에서 시작하고 간격은 `1rem`으로 두면 안쪽 너비가 `25rem` 필요합니다. 큰 화면의 좁은 사이드바로 폼을 옮겨도 같은 너비에서 배치가 바뀝니다.",
+      "안쪽 너비가 `31rem`이면 `6rem`이 남습니다. 도시의 증가 계수는 2, 우편번호는 1이므로 도시에는 `4rem`, 우편번호에는 `2rem`이 더해집니다. 최종 너비는 `20rem`과 `10rem`이 됩니다. `25rem`보다 좁아지면 각 레이블이 한 줄씩 채울 수 있습니다.",
+      "입력란을 화면에 보이는 레이블로 감싸고 레이블에 기준 크기를 지정하세요. 이렇게 하면 줄이 바뀌어도 둘이 떨어지지 않습니다. 긴 지역 이름과 브라우저 확대 상태, 우편번호가 더 긴 주소 형식으로도 시험하세요."
+    ],
+    "th": [
+      "จัดช่องกรอกคู่ให้มีพื้นที่พออ่าน",
+      "ฟอร์มที่อยู่จัดส่งมีช่องเมืองและรหัสไปรษณีย์ เลือกความกว้างตั้งต้นน้อยที่สุดที่ยังอ่านป้ายและช่องได้สะดวกเมื่อวางข้างกัน เริ่มที่ `16rem` สำหรับเมืองและ `8rem` สำหรับรหัสไปรษณีย์ เผื่อช่องว่าง `1rem` รวมแล้วต้องการความกว้างด้านใน `25rem` เกณฑ์นี้ยังใช้ได้แม้ย้ายฟอร์มไปแถบด้านข้างแคบ ๆ บนจอใหญ่",
+      "ที่ความกว้าง `31rem` จะเหลือพื้นที่เพิ่ม `6rem` ตัวคูณการขยายของช่องเมืองเป็นสอง ส่วนรหัสไปรษณีย์เป็นหนึ่ง เมืองจึงได้เพิ่ม `4rem` และรหัสไปรษณีย์ได้เพิ่ม `2rem` กลายเป็นความกว้าง `20rem` กับ `10rem` เมื่อแคบกว่า `25rem` แต่ละป้ายจะขยายเต็มแถวของตัวเองได้",
+      "ใส่ช่องกรอกไว้ในป้ายที่มองเห็นได้แล้วตั้งขนาดฐานที่ป้าย เพื่อไม่ให้ป้ายกับช่องแยกกันเวลาขึ้นแถวใหม่ ลองใช้ชื่อท้องที่ยาว ๆ ซูมเบราว์เซอร์ และทดสอบรูปแบบที่อยู่ที่ใช้รหัสไปรษณีย์ยาวขึ้น"
+    ],
+    "css": ".address {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 1rem;\n}\n\n.address label {\n  min-inline-size: 0;\n  overflow-wrap: anywhere;\n}\n\n.city { flex: 2 1 16rem; }\n.postal { flex: 1 1 8rem; }\n\n.address input {\n  display: block;\n  box-sizing: border-box;\n  inline-size: 100%;\n}",
+    "html": "<div class=\"address\">\n  <label class=\"city\">\n    City\n    <input autocomplete=\"address-level2\">\n  </label>\n  <label class=\"postal\">\n    Postal code\n    <input autocomplete=\"postal-code\">\n  </label>\n</div>"
+  },
+  {
+    "id": "gaps-and-percentages",
+    "en": [
+      "Budget gaps before choosing a percentage",
+      "In a `480px` row, a basis of `33.333%` requests nearly `160px` per item. Three such requests use the row before you add any gaps. With two `12px` gaps, the total is nearly `504px`. In a wrapping row the last item can move to the next line even though all three have permission to shrink.",
+      "If the layout calls for three equal slots, subtract both gaps first. Divide `456px` by three to get `152px` per slot. Use `border-box` to include padding and borders in that number. Margins still sit outside. A gap on the container keeps the arithmetic independent of which item ends each line.",
+      "When rows must stay aligned and the number of columns changes by design, use a grid track definition. It keeps the gutter and column count in one place and makes the last row predictable."
+    ],
+    "tw": [
+      "先扣掉間隔再算百分比",
+      "在 `480px` 寬的列裡，`33.333%` 的基準讓每個項目需要近 `160px`。三項加起來已幾乎用完整列。再留兩個 `12px` 間隔，總長就接近 `504px`。如果容器允許換行，即使三項都能收縮，最後一項也可能先換到下一行。",
+      "要放三個等寬項目，先扣掉兩個間隔。將 `456px` 除以三，每個位置就有 `152px`。用 `border-box` 把內距和邊框算進去，外距仍在外面。將間隔設在容器上，就不必依照每列最後一個項目是誰來調整計算。",
+      "若各列都要對齊，而且欄數會依設計切換，可改由 Grid 定義軌道。間距和欄數都在同一處指定，最後一列的排列也容易預測。"
+    ],
+    "cn": [
+      "先扣掉间隔再算百分比",
+      "在 `480px` 宽的行里，`33.333%` 的基准让每一项需要近 `160px`。三项加起来已经几乎用完整行。再留两个 `12px` 间隔，总长就接近 `504px`。如果容器允许换行，即使三项都能收缩，最后一项也可能先移到下一行。",
+      "要放三个等宽项，先扣掉两个间隔。将 `456px` 除以三，每个位置就有 `152px`。用 `border-box` 把内边距和边框算进去，外边距仍在外面。把间隔设在容器上，就不必根据每行最后一项是谁来调整计算。",
+      "如果各行都要对齐，而且列数会按设计切换，可以改由 Grid 定义轨道。间距和列数都在同一处指定，最后一行的排列也容易预测。"
+    ],
+    "ja": [
+      "割合を決める前に間隔を引く",
+      "幅 `480px` の行で基準を `33.333%` にすると各項目が約 `160px` を要求します。三つでほぼ一行を使い切ります。さらに `12px` の隙間が二つあれば合計は約 `504px` です。折り返しを許可した行では三つとも縮小可能でも最後の項目が次の行に移ることがあります。",
+      "同じ幅の区画を三つ作るには先に二つの隙間を引きます。`456px` を 3 で割ると一区画は `152px` です。`border-box` でパディングと境界線をその寸法に含めます。マージンは外側に残ります。親で間隔を指定すれば、どの項目が行末になるかによって計算を変える必要がありません。",
+      "行をまたいで位置をそろえ、列数も設計に応じて変えるときはグリッドのトラックを定義します。間隔と列数を一か所で指定でき、最終行の配置も予測しやすくなります。"
+    ],
+    "ko": [
+      "백분율을 정하기 전에 간격 빼기",
+      "너비 `480px`인 줄에서 기준 크기가 `33.333%`라면 각 항목이 약 `160px`을 요청합니다. 세 항목만으로 한 줄을 거의 다 씁니다. 여기에 `12px` 간격 두 개를 더하면 합계가 약 `504px`이 됩니다. 줄바꿈을 허용한 경우 세 항목 모두 줄어들 수 있어도 마지막 항목이 다음 줄로 갈 수 있습니다.",
+      "같은 너비의 칸이 세 개 필요하다면 두 간격을 먼저 빼세요. `456px`을 3으로 나누면 한 칸에 `152px`이 됩니다. `border-box`로 안쪽 여백과 테두리를 이 값에 포함하세요. 바깥 여백은 여기에 포함되지 않습니다. 간격을 컨테이너에 지정하면 어떤 항목이 줄 끝에 오는지에 따라 계산을 바꿀 필요가 없습니다.",
+      "줄마다 열 위치가 맞아야 하고 설계에 따라 열 수가 바뀐다면 그리드 트랙을 정의하세요. 간격과 열 수를 한 곳에 두고 마지막 줄의 배치도 쉽게 예측할 수 있습니다."
+    ],
+    "th": [
+      "หักช่องว่างก่อนเลือกเปอร์เซ็นต์",
+      "ในแถวกว้าง `480px` ฐาน `33.333%` จะขอพื้นที่เกือบ `160px` ต่อรายการ สามรายการก็ใช้เกือบเต็มแถวแล้ว เมื่อรวมช่องว่าง `12px` อีกสองช่อง ความยาวจะเกือบ `504px` ถ้าขึ้นแถวใหม่ได้ รายการสุดท้ายอาจย้ายลงไปก่อนแม้ทั้งสามรายการหดได้",
+      "ถ้าต้องการสามช่องกว้างเท่ากัน ให้หักช่องว่างสองช่องก่อน นำ `456px` หารสามจะได้ช่องละ `152px` ใช้ `border-box` เพื่อรวมระยะขอบในกับเส้นขอบไว้ในค่านี้ ค่านี้ไม่รวมระยะขอบนอก การตั้งช่องว่างที่คอนเทนเนอร์ช่วยให้ไม่ต้องปรับการคำนวณตามรายการที่อยู่ท้ายแถว",
+      "หากต้องการให้คอลัมน์ตรงกันทุกแถวและเปลี่ยนจำนวนคอลัมน์ตามแบบ ให้กำหนดแทร็กกริด วิธีนี้เก็บช่องว่างและจำนวนคอลัมน์ไว้ที่เดียวและคาดการณ์แถวสุดท้ายได้ง่าย"
+    ],
+    "css": ".offers {\n  display: flex;\n  max-inline-size: 480px;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n\n.offers > article {\n  box-sizing: border-box;\n  flex: 0 0 calc((100% - 24px) / 3);\n  min-inline-size: 0;\n  overflow-wrap: anywhere;\n}",
+    "html": "<div class=\"offers\">\n  <article>A</article>\n  <article>B</article>\n  <article>C</article>\n</div>"
+  },
+  {
+    "id": "isolate-the-base",
+    "en": [
+      "Find what changed the final size",
+      "First inspect the computed `flex-basis` on the item. If it says `auto` where you expected a length, inspect every matching `flex` declaration. A shorthand can supply a new basis even when its author only intended to adjust growth.",
+      "When the computed basis is correct, temporarily set both `flex-grow` and `flex-shrink` to zero in DevTools. Leave the basis untouched. If the item returns to the predicted size, distribution accounts for the difference. Restore the factors and resize the parent to see which one takes effect.",
+      "If the measurement still differs, check the minimum and maximum in the main direction, the box model, and the width of the longest unbroken content. A declared basis is compatible with a larger minimum. Decide whether that minimum protects something the reader needs before you lower it."
+    ],
+    "tw": [
+      "找出最終尺寸改變的原因",
+      "先查看項目上 `flex-basis` 的計算值。若預期是長度卻看到 `auto`，逐一檢查符合的 `flex` 宣告。即使原本只想調整成長係數，簡寫也可能重新指定基準。",
+      "若計算出的基準正確，在開發者工具暫時把 `flex-grow` 和 `flex-shrink` 都改成零，基準保持不變。項目若回到預期尺寸，差異就來自空間分配。還原兩個係數，再調整父元素尺寸，看看哪個係數在起作用。",
+      "量到的數字若仍不同，請檢查主軸上的最小與最大尺寸、盒模型，以及內容中最長的不可斷行片段有多寬。已指定的基準和較大的下限可以同時成立。降低下限前，先確認它是否保護了讀者需要的內容。"
+    ],
+    "cn": [
+      "找出最终尺寸变化的原因",
+      "先查看项目上 `flex-basis` 的计算值。如果预期是长度却看到 `auto`，逐一检查匹配的 `flex` 声明。即使原本只想调整增长系数，简写也可能重新指定基准。",
+      "如果计算出的基准正确，在开发者工具中暂时把 `flex-grow` 和 `flex-shrink` 都改成零，基准保持不变。如果项目回到预期尺寸，差异就来自空间分配。还原两个系数，再调整父元素尺寸，看看哪个系数在起作用。",
+      "测量值如果仍然不同，请检查主轴上的最小和最大尺寸、盒模型，以及内容中最长的不可换行片段有多宽。已指定的基准和更大的下限可以同时成立。降低下限前，先确认它是否保护了读者需要的内容。"
+    ],
+    "ja": [
+      "最終サイズが変わった原因を探す",
+      "最初に項目の `flex-basis` の計算値を調べます。長さを指定したつもりで `auto` と表示されたら、一致する `flex` 宣言をすべて確認します。伸長係数だけを変えるつもりでも、一括指定は基準を設定し直すことがあります。",
+      "基準の計算値が合っていれば、開発者ツールで `flex-grow` と `flex-shrink` を一時的にどちらもゼロにします。基準自体は保ちます。想定の寸法に戻れば空間の配分による差です。係数を戻して親を伸縮させ、どちらの係数が効くか確かめます。",
+      "差が残る場合は主軸方向の最小・最大サイズ、ボックスモデル、折り返せない最長の内容の幅を調べます。指定した基準より大きな最小サイズも有効です。下限を小さくする前に読み手に必要な内容が守られていないか確認します。"
+    ],
+    "ko": [
+      "최종 크기를 바꾼 원인 찾기",
+      "먼저 항목의 `flex-basis` 계산값을 확인합니다. 길이를 기대했는데 `auto`라면 일치하는 `flex` 선언을 모두 살펴보세요. 증가 계수만 바꾸려던 단축 속성도 기준 크기를 다시 지정할 수 있습니다.",
+      "기준 크기의 계산값이 맞다면 개발자 도구에서 `flex-grow`와 `flex-shrink`를 잠시 모두 0으로 바꾸고 기준 크기는 그대로 두세요. 예상한 크기로 돌아가면 공간 분배 때문에 생긴 차이입니다. 두 계수를 복원한 뒤 부모 크기를 바꿔 어느 계수가 작용하는지 확인하세요.",
+      "측정값이 여전히 다르면 주축 방향의 최소·최대 크기와 상자 모델, 줄을 바꿀 수 없는 가장 긴 내용의 너비를 확인하세요. 지정한 기준 크기보다 더 큰 최솟값을 함께 둘 수도 있습니다. 최솟값을 낮추기 전에 독자에게 필요한 내용을 보호하고 있는지 확인하세요."
+    ],
+    "th": [
+      "หาสาเหตุที่ทำให้ขนาดสุดท้ายเปลี่ยน",
+      "ตรวจค่าที่คำนวณแล้วของ `flex-basis` บนรายการก่อน หากคาดว่าจะเห็นความยาวแต่พบ `auto` ให้ตรวจการประกาศ `flex` ทุกชุดที่ตรงกัน รูปย่ออาจกำหนดฐานใหม่แม้ผู้เขียนตั้งใจเปลี่ยนเฉพาะการขยาย",
+      "ถ้าฐานที่คำนวณได้ถูกต้อง ให้ใช้เครื่องมือนักพัฒนาตั้ง `flex-grow` กับ `flex-shrink` เป็นศูนย์ชั่วคราวโดยคงฐานเดิมไว้ ถ้ารายการกลับไปมีขนาดตามคาด ความต่างมาจากการแบ่งพื้นที่ คืนตัวคูณทั้งคู่แล้วปรับขนาดแม่เพื่อดูว่าตัวใดมีผล",
+      "หากยังวัดได้ต่างจากที่คาด ให้ตรวจขนาดขั้นต่ำและสูงสุดตามแกนหลัก โมเดลกล่อง และความกว้างของเนื้อหาช่วงยาวที่สุดที่ตัดบรรทัดไม่ได้ ฐานที่ระบุไว้ใช้ร่วมกับขนาดขั้นต่ำที่ใหญ่กว่าได้ ก่อนลดค่าขั้นต่ำให้พิจารณาว่าขอบเขตนั้นช่วยรักษาเนื้อหาที่ผู้อ่านต้องการอยู่หรือไม่"
+    ]
+  }
+]

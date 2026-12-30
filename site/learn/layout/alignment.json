@@ -11,39 +11,39 @@
     "after": "space-between",
     "classes": "content-between",
     "html": "<section class=\"sample\"><b>A</b><i>B</i><b>C</b></section>",
-    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: flex; flex-wrap: wrap; } b, i { width: 76px; } i { margin-left: 4px; }",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: flex; flex-wrap: wrap; } b, i { box-sizing: content-box; width: 76px; } i { margin-left: 4px; }",
     "related": [
       "align-items",
       "flex-wrap",
       "row-gap"
     ],
     "en": [
-      "Align-content distributes spare cross-axis space between flex lines in a wrapping container.",
+      "Align-content positions flex lines across a wrapping flex container, grid rows along the block axis, or the contents of a block as a group.",
       "Choose space-between. A and B stay on the first line while C reaches the bottom. The whole 56px surplus separates the lines.",
       "A single-line nowrap container ignores this setting. Use align-items for alignment within that line."
     ],
     "tw": [
-      "align-content 在可換行的 Flex 容器中分配各行之間的交叉軸剩餘空間。",
+      "align-content 可沿交叉軸排列可換行的 Flex 容器中的各行、沿區塊軸排列 Grid 的各列，或將一般區塊的內容整組對齊。",
       "選擇 space-between，A 和 B 留在首行，C 貼到底部。多出的 56px 全留在兩行之間。",
       "單行 nowrap 容器會忽略這項設定。行內對齊請用 align-items。"
     ],
     "ja": [
-      "align-content は折り返せるフレックスコンテナーで交差軸の余白を行間に配分します。",
+      "align-content は折り返せるフレックスコンテナーの行を交差軸に沿って、グリッドの行をブロック軸に沿って配置します。通常のブロック内でも内容をまとめて揃えられます。",
       "space-between にすると A と B は先頭行に残り、C は下端に移ります。余った 56px が行間に入ります。",
       "nowrap の単一行では効きません。行内の整列には align-items を使います。"
     ],
     "cn": [
-      "align-content 在可换行的 Flex 容器里分配各行之间的交叉轴剩余空间。",
+      "align-content 可以沿交叉轴排列可换行的弹性容器中的各行，沿块轴排列网格行，或整体对齐普通块中的内容。",
       "选择 space-between，A 和 B 留在首行，C 靠底。多出的 56px 全部分配到两行之间。",
       "单行 nowrap 容器会忽略这个设置。行内对齐请用 align-items。"
     ],
     "ko": [
-      "align-content는 줄바꿈이 가능한 플렉스 컨테이너에서 교차축의 여유 공간을 줄 사이에 배분합니다.",
-      "space-between을 선택하면 A와 B는 첫 줄에 남고 C는 바닥에 붙습니다. 남은 56px가 두 줄 사이에 들어갑니다.",
+      "align-content는 줄바꿈이 가능한 플렉스 컨테이너에서 줄을 교차축으로, 그리드에서 행을 블록 축으로 배치합니다. 일반 블록의 내용도 한 묶음으로 정렬할 수 있습니다.",
+      "space-between을 선택하면 A와 B는 첫 줄에 남고 C는 바닥에 붙습니다. 남은 56px이 두 줄 사이에 들어갑니다.",
       "한 줄짜리 nowrap 컨테이너에서는 동작하지 않습니다. 줄 안에서는 align-items를 사용합니다."
     ],
     "th": [
-      "align-content กระจายพื้นที่ว่างในแกนขวางระหว่างบรรทัดของคอนเทนเนอร์ Flex ที่ขึ้นบรรทัดใหม่ได้",
+      "align-content จัดบรรทัดตามแกนขวางในคอนเทนเนอร์ Flex ที่ขึ้นบรรทัดใหม่ได้ จัดแถวของ Grid ตามแกนบล็อก หรือจัดเนื้อหาภายในบล็อกเป็นกลุ่มเดียว",
       "เลือก space-between แล้ว A และ B อยู่บรรทัดแรก ส่วน C ชิดล่าง พื้นที่ที่เหลือ 56px อยู่ระหว่างบรรทัดทั้งหมด",
       "คอนเทนเนอร์บรรทัดเดียวแบบ nowrap จะละเว้นค่านี้ ใช้ align-items เพื่อจัดแนวภายในบรรทัด"
     ]
@@ -66,32 +66,32 @@
       "align-content"
     ],
     "en": [
-      "Align-items sets the default alignment of children across a flex line. Baseline alignment helps mix type sizes.",
+      "Align-items sets how items line up by default across each flex line or along the block axis of each grid area. Baseline alignment helps when text sizes differ.",
       "Switch from center to baseline. The large A and small B now sit on the same writing line even though their backgrounds start at different heights.",
       "Compare the letters themselves. Matching box bottoms can leave text uneven when padding differs."
     ],
     "tw": [
-      "align-items 設定 Flex 行內各項目的預設交叉軸對齊方式。混用字級時適合用基線對齊。",
+      "align-items 設定每個 Flex 行內沿交叉軸，或各 Grid 區域內沿區塊軸的預設項目對齊方式。混用字級時適合用基線對齊。",
       "從 center 切到 baseline。較大的 A 和較小的 B 落在同一條基線上，背景頂緣高度則不同。",
       "請比較字母本身。內距不同時，即使方塊底部對齊，文字仍可能錯開。"
     ],
     "ja": [
-      "align-items はフレックス行内で交差軸の既定の揃え方を決めます。文字サイズが混在するときはベースラインが便利です。",
+      "align-items はフレックス行の交差軸やグリッド領域のブロック軸に沿って、各アイテムの既定の揃え方を決めます。文字サイズが混在するときはベースラインが便利です。",
       "center から baseline にすると、大きな A と小さな B が同じ基線に並び、背景の上端はずれます。",
       "文字自体を比べます。パディングが違うと箱の下端を揃えても文字はずれます。"
     ],
     "cn": [
-      "align-items 设置 Flex 行内项目在交叉轴上的默认对齐方式。字号不同时可按基线对齐。",
+      "align-items 设置每条弹性行内沿交叉轴或各网格区域内沿块轴的默认项目对齐方式。字号不同时可按基线对齐。",
       "从 center 切到 baseline，大号 A 和小号 B 落在同一条基线上，背景上沿却有高低差。",
       "观察字母本身。内边距不同时，盒子底边对齐也可能使文字错位。"
     ],
     "ko": [
-      "align-items는 플렉스 줄 안의 기본 교차축 정렬을 지정합니다. 글자 크기가 다르면 기준선 정렬이 유용합니다.",
+      "align-items는 각 플렉스 줄의 교차축이나 각 그리드 영역의 블록 축을 따라 항목의 기본 정렬을 정합니다. 글자 크기가 다르면 기준선 정렬이 유용합니다.",
       "center에서 baseline으로 바꾸면 큰 A와 작은 B가 같은 기준선에 놓입니다. 배경의 위쪽은 서로 다릅니다.",
       "글자 자체를 비교합니다. 안쪽 여백이 다르면 상자 아래를 맞춰도 글자가 어긋납니다."
     ],
     "th": [
-      "align-items กำหนดการจัดแนวเริ่มต้นตามแกนขวางในบรรทัด Flex การจัดตามเส้นฐานช่วยเมื่อใช้ตัวอักษรหลายขนาด",
+      "align-items กำหนดแนวเริ่มต้นของรายการตามแกนขวางในแต่ละบรรทัดของ Flex หรือตามแกนบล็อกในแต่ละพื้นที่ของ Grid การจัดตามเส้นฐานช่วยเมื่อใช้ตัวอักษรหลายขนาด",
       "เปลี่ยน center เป็น baseline แล้ว A ใหญ่กับ B เล็กจะอยู่บนเส้นฐานเดียวกันแม้พื้นหลังเริ่มต่างระดับ",
       "ให้ดูที่ตัวอักษร หากระยะขอบในต่างกัน แม้ขอบล่างของกล่องตรงกันข้อความก็อาจเหลื่อมกัน"
     ]
@@ -114,34 +114,34 @@
       "margin-block-start"
     ],
     "en": [
-      "Override a flex row’s shared alignment for one item with align-self.",
+      "Align-self sets one item’s alignment across a flex line or along the block axis of its grid area, overriding the container’s default.",
       "Move B from auto to end. B leaves the center and touches the bottom. Its neighbors still use the parent’s center setting.",
       "Automatic cross-axis margins take the spare room first. Clear those margins if the override seems ineffective."
     ],
     "tw": [
-      "用 align-self 為單一 Flex 項目覆寫整行的對齊設定。",
+      "align-self 可覆寫容器的預設對齊方式，調整單一項目在 Flex 行內沿交叉軸或在 Grid 區域內沿區塊軸的位置。",
       "將 B 從 auto 改為 end。B 從中央移到底部，兩旁仍沿用父元素的置中設定。",
-      "交叉軸上的自動外距會先占用剩餘空間。若設定無效，請先移除這些外距。"
+      "交叉軸上的自動外距會先佔用剩餘空間。若設定無效，請先移除這些外距。"
     ],
     "ja": [
-      "align-self で一つの項目だけフレックス行の揃え方を変えられます。",
+      "align-self はフレックス行の交差軸やグリッド領域のブロック軸に沿って、1 つのアイテムだけコンテナーの既定の揃え方を上書きします。",
       "B を auto から end にすると中央から下端へ移り、両隣は親の中央揃えを保ちます。",
       "交差軸の自動マージンが先に余白を取ります。変化がなければ解除してください。"
     ],
     "cn": [
-      "用 align-self 单独覆盖某个 Flex 项目的行内对齐设置。",
+      "align-self 可以覆盖容器的默认对齐方式，调整单个项在弹性行内沿交叉轴或在网格区域内沿块轴的位置。",
       "把 B 从 auto 改为 end，它从中央移到底边。两侧项目仍沿用父元素的居中设置。",
       "交叉轴上的自动外边距优先占用剩余空间。设置无效时先移除这些外边距。"
     ],
     "ko": [
-      "align-self로 플렉스 줄에서 한 항목의 정렬만 바꿉니다.",
+      "align-self는 컨테이너의 기본 정렬을 덮어써서 플렉스 줄의 교차축이나 그리드 영역의 블록 축을 따라 한 항목의 정렬을 정합니다.",
       "B를 auto에서 end로 바꾸면 가운데에서 아래로 이동합니다. 양옆은 부모의 가운데 정렬을 유지합니다.",
       "교차축의 자동 바깥 여백이 먼저 남는 공간을 차지합니다. 정렬이 안 되면 이 여백을 제거합니다."
     ],
     "th": [
-      "ใช้ align-self เปลี่ยนการจัดแนวเฉพาะรายการเดียวในบรรทัด Flex",
+      "align-self ใช้กำหนดแนวเฉพาะรายการหนึ่งแทนค่าเริ่มต้นของคอนเทนเนอร์ ตามแกนขวางในบรรทัด Flex หรือตามแกนบล็อกในพื้นที่ Grid ของรายการนั้น",
       "เปลี่ยน B จาก auto เป็น end แล้ว B จะเลื่อนจากกึ่งกลางไปชิดล่าง ส่วนรายการข้างเคียงยังอยู่กลางตามองค์ประกอบแม่",
-      "ระยะขอบอัตโนมัติในแกนขวางจะใช้พื้นที่ว่างก่อน หากปรับแล้วไม่เห็นผลให้เอาระยะขอบนั้นออก"
+      "ระยะขอบนอกอัตโนมัติในแกนขวางจะใช้พื้นที่ว่างก่อน หากปรับแล้วไม่เห็นผลให้เอาระยะขอบนอกนั้นออก"
     ]
   },
   {
@@ -156,39 +156,39 @@
     "after": "space-evenly",
     "classes": "justify-evenly",
     "html": "<section class=\"sample\"><b>A</b><i>B</i><b>C</b></section>",
-    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: flex; align-items: center; } b, i { width: 28px; }",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: flex; align-items: center; } b, i { box-sizing: content-box; width: 28px; }",
     "related": [
       "flex-grow",
       "gap",
       "justify-items"
     ],
     "en": [
-      "Justify-content distributes leftover space along a flex container’s main axis after item sizing.",
+      "Justify-content distributes leftover space along each flex line’s main axis or along a grid’s inline axis after sizing the items or tracks.",
       "Choose space-evenly. Three 40px boxes leave 80px. Each outer edge and each inner gap gets 20px.",
       "Growing items can consume all available space. Check flex-grow before changing the alignment again."
     ],
     "tw": [
-      "justify-content 在 Flex 項目尺寸確定後，沿容器主軸分配剩餘空間。",
+      "justify-content 在項目或軌道尺寸確定後，沿各 Flex 行的主軸或 Grid 的行內軸分配剩餘空間。",
       "選擇 space-evenly。三個 40px 的方塊留下 80px，外側兩端和內側兩處各分到 20px。",
       "可成長的項目可能用盡剩餘空間。再次調整對齊前請檢查 flex-grow。"
     ],
     "ja": [
-      "justify-content は項目のサイズ確定後にフレックスの主軸の余白を配分します。",
+      "justify-content はアイテムやトラックのサイズが決まった後に、各フレックス行の主軸やグリッドのインライン軸に沿って余白を配分します。",
       "space-evenly を選びます。40px の箱三つで余る 80px が両端と二つの隙間に 20px ずつ入ります。",
       "項目の伸長で余白がなくなることがあります。再調整の前に flex-grow を確認します。"
     ],
     "cn": [
-      "justify-content 在 Flex 项目尺寸确定后沿容器主轴分配剩余空间。",
+      "justify-content 在项或轨道尺寸确定后，沿每条弹性行的主轴或网格的行内轴分配剩余空间。",
       "选择 space-evenly。三个 40px 的盒子留下 80px，两端和两处间隙各分到 20px。",
       "可伸展的项目可能用尽剩余空间。再次调整对齐前先检查 flex-grow。"
     ],
     "ko": [
-      "justify-content는 플렉스 항목의 크기가 정해진 뒤 주축의 남는 공간을 분배합니다.",
-      "space-evenly를 선택합니다. 40px짜리 상자 세 개가 남긴 80px를 양끝과 두 틈에 20px씩 배분합니다.",
+      "justify-content는 항목이나 트랙 크기가 정해진 뒤 각 플렉스 줄의 주축이나 그리드의 인라인 축을 따라 여유 공간을 나눕니다.",
+      "space-evenly를 선택합니다. 40px짜리 상자 세 개가 남긴 80px을 양끝과 두 틈에 20px씩 배분합니다.",
       "항목이 늘어나 여유 공간이 사라질 수 있습니다. 정렬을 다시 바꾸기 전에 flex-grow를 확인합니다."
     ],
     "th": [
-      "justify-content กระจายพื้นที่ที่เหลือตามแกนหลักหลังคำนวณขนาดรายการ Flex",
+      "justify-content กระจายพื้นที่ที่เหลือตามแกนหลักของแต่ละบรรทัด Flex หรือตามแกนอินไลน์ของ Grid หลังคำนวณขนาดรายการหรือแทร็ก",
       "เลือก space-evenly กล่องสามกล่องขนาด 40px เหลือพื้นที่ 80px จึงแบ่งให้ขอบนอกสองด้านและช่องว่างสองช่องอย่างละ 20px",
       "รายการที่ขยายได้อาจใช้พื้นที่จนหมด ตรวจสอบ flex-grow ก่อนปรับการจัดแนวอีกครั้ง"
     ]
@@ -260,32 +260,32 @@
       "text-align"
     ],
     "en": [
-      "Use justify-self to move one grid item to the reading end of its cell without realigning its siblings.",
+      "Justify-self sets one grid item’s alignment along the inline axis of its own area. You can move a label to the reading end without realigning its siblings.",
       "Choose end for B. The box travels to the right edge of the second row. A stays left.",
       "A full-width item has nowhere to move. To shift only the letters inside it, set text-align."
     ],
     "tw": [
-      "用 justify-self 讓單一 Grid 項目移到儲存格的行尾，其他項目保持原位。",
+      "justify-self 設定單一 Grid 項目在自己區域內沿行內軸的對齊方式。可把標籤移到行尾，其他項目保持原位。",
       "替 B 選擇 end，方塊移到第二列右緣，A 留在左側。",
-      "項目占滿寬度時沒有移動空間。若只要移動內部文字，請設 text-align。"
+      "項目佔滿寬度時沒有移動空間。若只要移動內部文字，請設 text-align。"
     ],
     "ja": [
-      "justify-self は一つのグリッド項目だけをセルの行末に移せます。",
+      "justify-self は 1 つのグリッドアイテムを領域内のインライン軸に沿って揃えます。他のアイテムを動かさずにラベルを行末へ移せます。",
       "B に end を選ぶと二行目の右端へ移り、A は左に残ります。",
       "幅いっぱいの項目には移動する余地がありません。中の文字だけを動かすなら text-align を使います。"
     ],
     "cn": [
-      "用 justify-self 将单个网格项移到单元格的行尾，其他项目保持不动。",
+      "justify-self 设置单个网格项在自身区域内沿行内轴的对齐方式。可以把标签移到行尾，其他项保持原位。",
       "给 B 选择 end，盒子移到第二行右边，A 留在左边。",
       "占满宽度的项目没有移动余地。只移动内部文字时用 text-align。"
     ],
     "ko": [
-      "justify-self로 다른 항목은 그대로 두고 한 그리드 항목만 셀의 줄 끝에 놓습니다.",
+      "justify-self는 한 그리드 항목을 자기 영역의 인라인 축을 따라 정렬합니다. 다른 항목은 그대로 두고 레이블을 줄 끝에 놓을 수 있습니다.",
       "B에 end를 선택하면 두 번째 행의 오른쪽 끝으로 이동합니다. A는 왼쪽에 남습니다.",
       "너비를 가득 채우면 움직일 공간이 없습니다. 글자만 옮기려면 text-align을 씁니다."
     ],
     "th": [
-      "ใช้ justify-self เลื่อนรายการ Grid หนึ่งรายการไปท้ายบรรทัดของเซลล์โดยไม่ย้ายรายการอื่น",
+      "justify-self กำหนดแนวของรายการกริดหนึ่งรายการตามแกนอินไลน์ในพื้นที่ของตัวเอง จึงเลื่อนป้ายไปท้ายบรรทัดได้โดยไม่ต้องจัดรายการอื่นใหม่",
       "เลือก end ให้ B กล่องจะไปชิดขวาของแถวที่สอง ส่วน A ยังอยู่ซ้าย",
       "ถ้ารายการกว้างเต็มพื้นที่จะไม่มีที่ให้เลื่อน หากต้องการย้ายเฉพาะตัวอักษรให้ใช้ text-align"
     ]
@@ -308,32 +308,32 @@
       "place-items"
     ],
     "en": [
-      "Place-content packs a grid’s tracks along both axes. One center value centers the entire grid inside its container.",
+      "Place-content sets align-content and justify-content together. In Grid, one center value centers the entire set of tracks in its container.",
       "Compare start with center. The three tiles travel together, preserving the empty fourth cell and both 4px gutters.",
       "Flexible tracks that fill the container leave no room for the group to shift."
     ],
     "tw": [
-      "place-content 沿兩軸排列 Grid 軌道。一個 center 就能讓整組軌道在容器內置中。",
+      "place-content 同時設定 align-content 和 justify-content。在 Grid 中，一個 center 就能讓整組軌道在容器內置中。",
       "比較 start 和 center。三塊一起移動，第四格仍空著，兩個方向的間隔維持 4px。",
       "若彈性軌道填滿容器，整組就沒有移動空間。"
     ],
     "ja": [
-      "place-content はグリッドのトラックを両軸で配置します。center 一つで全体が中央に揃います。",
+      "place-content は align-content と justify-content をまとめて指定します。グリッドでは center 一つでトラック全体が中央に揃います。",
       "start と比べると三つのタイルが一緒に動き、四つ目の空きセルと縦横 4px の間隔が残ります。",
       "伸縮するトラックでコンテナーが埋まると全体を動かす余地がありません。"
     ],
     "cn": [
-      "place-content 沿两个轴排列网格轨道。一个 center 就能让整组轨道在容器内居中。",
+      "place-content 同时设置 align-content 和 justify-content。在网格中，一个 center 就能让整组轨道在容器内居中。",
       "对比 start 和 center。三块一起移动，第四格仍为空，两轴的间隙均保持 4px。",
       "弹性轨道若填满容器，整组就没有移动空间。"
     ],
     "ko": [
-      "place-content는 그리드 트랙을 두 축에서 배치합니다. center 하나로 그리드 전체가 가운데에 옵니다.",
+      "place-content는 align-content와 justify-content를 함께 지정합니다. 그리드에서는 center 하나로 트랙 전체가 컨테이너 가운데에 옵니다.",
       "start와 비교하면 타일 세 개가 함께 움직이고 빈 네 번째 셀과 양방향 4px 간격이 유지됩니다.",
       "유연한 트랙이 컨테이너를 채우면 전체를 옮길 여유가 없습니다."
     ],
     "th": [
-      "place-content จัดแทร็กของ Grid ทั้งสองแกน ค่า center ค่าเดียวจัดทั้งตารางไว้กึ่งกลางคอนเทนเนอร์",
+      "place-content กำหนด align-content และ justify-content พร้อมกัน ใน Grid ใช้ center ค่าเดียวจัดแทร็กทั้งหมดไว้กึ่งกลางคอนเทนเนอร์",
       "เทียบ start กับ center ทั้งสามช่องเลื่อนพร้อมกันโดยช่องที่สี่ยังว่างและระยะห่างทั้งสองแนวยังคง 4px",
       "หากแทร็กยืดจนเต็มคอนเทนเนอร์จะไม่มีพื้นที่ให้เลื่อนทั้งกลุ่ม"
     ]

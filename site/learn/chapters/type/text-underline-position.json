@@ -1,0 +1,118 @@
+[
+  {
+    "id": "choose-reference",
+    "keys": [
+      "auto",
+      "under",
+      "from-font"
+    ],
+    "en": [
+      "Pick a reference for the underline",
+      "Let the browser choose a suitable position. It may favor a location near the alphabetic baseline or a lower one for some scripts.",
+      "Place the line beneath the text. This is useful when a long tail crosses the default rule or a label combines Latin and East Asian characters. Check the next line for collisions.",
+      "Use the preferred underline position from the first available font when it provides one. Otherwise the browser falls back to `auto`. Recheck after a web font replaces its fallback."
+    ],
+    "tw": [
+      "選擇底線的參考位置",
+      "讓瀏覽器選擇合適的位置。它可能選擇靠近字母基線的位置，也可能為某些文字系統選用較低的位置。",
+      "將線條放在文字下緣。若長尾筆畫穿過預設底線，或標籤混用拉丁字母與東亞文字，可以試試這個值。也要檢查是否碰到下一行。",
+      "若第一個可用字型提供偏好的底線位置，就採用該位置。否則瀏覽器會退回 `auto`。網頁字型取代備援字型後，請再檢查一次。"
+    ],
+    "cn": [
+      "选择下划线的参考位置",
+      "让浏览器选择合适的位置。它可能选择靠近字母基线的位置，也可能为某些文字系统选用较低的位置。",
+      "将线条放在文字下缘。如果长尾笔画穿过默认下划线，或者标签混用拉丁字母和东亚文字，可以试试这个值。也要检查是否碰到下一行。",
+      "如果第一个可用字体提供首选的下划线位置，就采用该位置。否则浏览器会回退到 `auto`。网页字体替换后备字体后，请再检查一次。"
+    ],
+    "ja": [
+      "下線の基準位置を選ぶ",
+      "ブラウザーに適切な位置を選ばせます。欧文のベースライン近くを選ぶことも、文字体系によって低い位置を選ぶこともあります。",
+      "文字の下端より下に引きます。長く下に伸びた画が既定の線と重なる場合や欧文と東アジアの文字を混ぜたラベルに便利です。次の行に重ならないかも確認します。",
+      "最初に使えるフォントに推奨位置があればそれを使い、なければ `auto` に戻ります。ウェブフォントが代替フォントと入れ替わった後も確認します。"
+    ],
+    "ko": [
+      "밑줄의 기준 위치 고르기",
+      "브라우저가 적절한 위치를 선택합니다. 알파벳 기준선 근처를 고르거나 문자 체계에 따라 더 낮은 곳을 고를 수 있습니다.",
+      "텍스트 아래에 선을 둡니다. 긴 꼬리가 기본 선과 겹치거나 라틴 문자와 동아시아 문자가 섞인 레이블에 유용합니다. 다음 줄과 겹치지 않는지도 확인합니다.",
+      "처음 사용 가능한 글꼴에서 권장 밑줄 위치를 제공하면 사용합니다. 없으면 `auto`로 돌아갑니다. 웹 글꼴이 로드된 뒤에도 다시 확인합니다."
+    ],
+    "th": [
+      "เลือกตำแหน่งอ้างอิงของเส้นใต้",
+      "ให้เบราว์เซอร์เลือกตำแหน่งที่เหมาะสม อาจอยู่ใกล้เส้นฐานอักษรละตินหรือต่ำลงสำหรับบางระบบอักษร",
+      "วางเส้นต่ำกว่าตัวอักษร เหมาะเมื่อหางยาวทับเส้นปกติหรือป้ายผสมอักษรละตินกับอักษรเอเชียตะวันออก ตรวจว่าเส้นไม่ชนบรรทัดถัดไปด้วย",
+      "ใช้ตำแหน่งแนะนำจากฟอนต์แรกที่ใช้ได้หากมีข้อมูล ถ้าไม่มีจะกลับไปใช้ `auto` ตรวจอีกครั้งเมื่อเว็บฟอนต์โหลดมาแทนฟอนต์สำรอง"
+    ],
+    "source": "https://www.w3.org/TR/css-text-decor-4/#text-underline-position-property"
+  },
+  {
+    "id": "vertical-side",
+    "en": [
+      "Put a line beside vertical text",
+      "Underlining vertical text can place the line on either side. In this Japanese caption the underline is on the `right`. Try `left`. The line changes sides and the reading direction stays the same.",
+      "Add `text-underline-offset: 8px` to the element drawing the line. A positive distance moves it farther away on the chosen side. Switch to horizontal writing and check again. The side keywords alone behave like `auto` in horizontal text."
+    ],
+    "tw": [
+      "在直排文字側邊畫線",
+      "直排文字的底線可以在任一側。這個日文圖說用 `right` 把底線放在右邊。改試 `left`，底線會換邊，閱讀方向不變。",
+      "在畫線的元素上加入 `text-underline-offset: 8px`。正值會讓線條在選定的一側向外移。切回橫排再檢查一次。單獨使用的左右關鍵字在橫排時效果和 `auto` 相同。"
+    ],
+    "cn": [
+      "在竖排文字侧边画线",
+      "竖排文字的下划线可以在任意一侧。这段日文说明用 `right` 把下划线放在右边。改试 `left`，下划线会换边，阅读方向不变。",
+      "在画线的元素上添加 `text-underline-offset: 8px`。正值会让线条在选定的一侧向外移。切回横排再检查一次。单独使用的左右关键字在横排时效果和 `auto` 相同。"
+    ],
+    "ja": [
+      "縦書きの文字の横に線を引く",
+      "縦書きでは左右どちらにも線を引けます。この日本語のキャプションでは `right` で右側に引きます。`left` を試すと、読む方向は変わらず線が反対側に移ります。",
+      "線を引く要素に `text-underline-offset: 8px` を加えます。正の値で選んだ側の外へ離れます。横書きに戻して再確認します。左右のキーワードを単独で使うと横書きでは `auto` と同じ動作です。"
+    ],
+    "ko": [
+      "세로로 쓴 글자 옆에 선 긋기",
+      "세로쓰기에서는 양쪽 중 하나에 밑줄을 그을 수 있습니다. 이 일본어 설명은 `right`로 오른쪽에 표시합니다. `left`를 시도하면 읽는 방향은 그대로이고 선의 위치만 반대로 바뀝니다.",
+      "선을 그리는 요소에 `text-underline-offset: 8px`을 추가합니다. 양수이면 선택한 쪽 바깥으로 더 멀어집니다. 가로쓰기로 바꾸고 다시 확인합니다. 방향 키워드를 단독으로 쓰면 가로쓰기에서는 `auto`처럼 동작합니다."
+    ],
+    "th": [
+      "วาดเส้นข้างข้อความแนวตั้ง",
+      "เส้นใต้ข้อความแนวตั้งวางได้ทั้งสองด้าน คำบรรยายภาษาญี่ปุ่นนี้ใช้ `right` วางเส้นด้านขวา ลองใช้ `left` เส้นจะย้ายด้านโดยทิศทางการอ่านคงเดิม",
+      "เพิ่ม `text-underline-offset: 8px` ที่องค์ประกอบซึ่งวาดเส้น ค่าบวกจะเลื่อนเส้นออกไปทางด้านที่เลือก ลองเปลี่ยนเป็นการเขียนแนวนอนแล้วตรวจอีกครั้ง คำหลักระบุด้านที่ใช้เดี่ยว ๆ ทำงานเหมือน `auto` เมื่อเขียนแนวนอน"
+    ],
+    "css": ".coast {\n  writing-mode: vertical-rl;\n  font: 28px/2 serif;\n  text-decoration: underline 2px teal;\n  text-underline-position: right;\n}",
+    "html": "<p class=\"coast\" lang=\"ja\">海辺</p>"
+  },
+  {
+    "id": "formula-line",
+    "en": [
+      "Move the underline below a subscript",
+      "Set `text-underline-position: auto` on `.formula` and watch the bottom of the `2`. If the line cuts through the digit, try `under` on `sub` alone. The line stays put because the surrounding element draws it.",
+      "Restore `under` on the whole formula. With Master CSS you can remove the `text-underline-position` declaration from that rule and add `(text-underline-position:under)` to the outer element. The other declarations still matter. Here `vertical-align: sub` lowers the digit and `position: static` keeps relative positioning in a base stylesheet from lowering it a second time."
+    ],
+    "tw": [
+      "讓化學式的底線避開下標",
+      "在 `.formula` 上改用 `text-underline-position: auto`，觀察數字 `2` 的下緣。若底線穿過數字，試著只在 `sub` 上設定 `under`。底線仍在原處，因為畫線的是外層元素。",
+      "將整個化學式的底線位置改回 `under`。使用 Master CSS 時，可以從這條規則移除 `text-underline-position` 宣告，並在外層元素加上 `(text-underline-position:under)`。其他宣告仍有作用。這裡用 `vertical-align: sub` 降低數字，再用 `position: static` 避免基礎樣式表的相對定位讓數字再往下移一次。"
+    ],
+    "cn": [
+      "让化学式的下划线避开下标",
+      "在 `.formula` 上改用 `text-underline-position: auto`，观察数字 `2` 的下边缘。如果下划线穿过数字，试着只给 `sub` 设置 `under`。下划线仍在原处，因为画线的是外层元素。",
+      "把整个化学式的下划线位置改回 `under`。使用 Master CSS 时，可以从这条规则中移除 `text-underline-position` 声明，给外层元素加上 `(text-underline-position:under)`。其他声明仍有作用。这里用 `vertical-align: sub` 降低数字，再用 `position: static` 避免基础样式表中的相对定位让数字再次下移。"
+    ],
+    "ja": [
+      "化学式の下付き文字を避けて線を引く",
+      "`.formula` に `text-underline-position: auto` を指定し、数字の `2` の下端を見ます。下線が数字を横切ったら、`sub` だけに `under` を指定してみます。線を引いているのは外側の要素なので、下線の位置は変わりません。",
+      "式全体の下線を `under` に戻します。Master CSS では、このルールから `text-underline-position` の宣言を外し、外側の要素に `(text-underline-position:under)` を追加できます。ほかの宣言にも役割があります。`vertical-align: sub` で数字を下げ、基本のスタイルシートの相対配置でさらに下がるのを `position: static` で防いでいます。"
+    ],
+    "ko": [
+      "화학식의 아래 첨자와 밑줄이 겹치지 않게 하기",
+      "`.formula`에 `text-underline-position: auto`를 지정하고 숫자 `2`의 아래쪽을 살펴봅니다. 밑줄이 숫자를 가로지른다면 `sub`에만 `under`를 지정해 봅니다. 바깥 요소가 밑줄을 그리므로 선은 제자리에 있습니다.",
+      "화학식 전체의 밑줄 위치를 `under`로 되돌립니다. Master CSS를 사용한다면 해당 규칙에서 `text-underline-position` 선언을 빼고 바깥 요소에 `(text-underline-position:under)`를 추가할 수 있습니다. 다른 선언에도 역할이 있습니다. `vertical-align: sub`로 숫자를 내리고 기본 스타일시트의 상대 위치 지정으로 숫자가 한 번 더 내려가지 않도록 `position: static`을 사용합니다."
+    ],
+    "th": [
+      "ขีดเส้นใต้ให้พ้นตัวห้อยในสูตรเคมี",
+      "กำหนด `text-underline-position: auto` ที่ `.formula` แล้วดูส่วนล่างของเลข `2` ถ้าเส้นใต้พาดผ่านตัวเลข ลองตั้ง `under` เฉพาะที่ `sub` เส้นจะยังอยู่ที่เดิมเพราะองค์ประกอบด้านนอกเป็นตัววาดเส้น",
+      "เปลี่ยนตำแหน่งเส้นใต้ของสูตรทั้งสูตรกลับเป็น `under` หากใช้ Master CSS ให้เอาการประกาศ `text-underline-position` ออกจากกฎนี้แล้วเพิ่ม `(text-underline-position:under)` ที่องค์ประกอบด้านนอก การประกาศอื่นก็ยังมีผลอยู่ ในตัวอย่างนี้ `vertical-align: sub` เลื่อนตัวเลขลง ส่วน `position: static` ป้องกันการจัดตำแหน่งแบบสัมพัทธ์จากสไตล์ชีตพื้นฐานไม่ให้เลื่อนตัวเลขลงอีกครั้ง"
+    ],
+    "css": ".formula {\n  font: 36px/2 serif;\n  text-decoration: underline 2px teal;\n  text-decoration-skip-ink: none;\n  text-underline-position: under;\n}\n\n.formula sub {\n  font-size: 70%;\n  position: static;\n  vertical-align: sub;\n}",
+    "html": "<div class=\"formula\">H<sub>2</sub>O</div>",
+    "source": "https://www.w3.org/TR/css-text-decor-3/#text-underline-position-property"
+  }
+]

@@ -1,0 +1,121 @@
+[
+  {
+    "id": "border-and-first-child",
+    "en": [
+      "Measure from the rule to the first label",
+      "The leading rule is `3px` thick. A and B each take `32px`. With the rule alone, A begins at `3px` and the panel ends at `67px`. The rule already keeps a first child’s margin from collapsing through that edge.",
+      "Apply `pys(20)` to the panel. A now begins at `23px` and the panel ends at `87px`. Add a `12px` start margin to A as a test. The gap from the inside of the rule to A becomes `32px` because A’s margin sits next to the panel’s padding.",
+      "Keep A’s `12px` margin and remove the panel’s border. Set the panel’s `padding-block-start` to `0`. A’s margin now collapses with the panel’s own start margin. The panel’s background begins right at A. Try just `1px` of start padding. The background now extends `13px` above A."
+    ],
+    "tw": [
+      "從框線量到第一個標籤",
+      "起點框線厚 `3px`，A 和 B 各占 `32px`。只有框線時，A 從 `3px` 處開始，面板在 `67px` 處結束。這條框線本身就能阻止第一個子元素的外距從這一側折疊出去。",
+      "將 `pys(20)` 加在面板上。現在 A 從 `23px` 處開始，面板在 `87px` 處結束。試著再給 A 加上 `12px` 的起點外距。A 的外距與面板內距相鄰，因此從框線內緣到 A 的距離會變成 `32px`。",
+      "保留 A 的 `12px` 外距，移除面板的框線，並將面板的 `padding-block-start` 設為 `0`。此時 A 的外距會與面板的起點外距折疊，面板背景從 A 的上緣才開始。試著在起點加上 `1px` 內距，面板背景就會延伸到 A 上方 `13px` 處。"
+    ],
+    "cn": [
+      "从边框量到第一个标签",
+      "起始边框厚 `3px`，A 和 B 各占 `32px`。只有边框时，A 从 `3px` 处开始，面板在 `67px` 处结束。这条边框本身就能阻止第一个子元素的外边距从这一侧折叠出去。",
+      "将 `pys(20)` 加在面板上。现在 A 从 `23px` 处开始，面板在 `87px` 处结束。试着再给 A 加上 `12px` 的起始外边距。A 的外边距与面板内边距相邻，因此从边框内缘到 A 的距离会变为 `32px`。",
+      "保留 A 的 `12px` 外边距，移除面板的边框，并将面板的 `padding-block-start` 设为 `0`。此时 A 的外边距会与面板的起始外边距折叠，面板背景从 A 的上边缘开始。试着在起始侧加上 `1px` 内边距，面板背景就会延伸到 A 上方 `13px` 处。"
+    ],
+    "ja": [
+      "境界線から最初のラベルまでを測る",
+      "開始側の線は太さ `3px` で、A と B は各 `32px` を使います。線だけの状態では A が `3px` の位置に始まり、パネルは `67px` で終わります。この線だけでも最初の子と親の開始マージンは相殺されません。",
+      "パネルに `pys(20)` を付けます。A は `23px` の位置に始まり、パネルは `87px` で終わります。試しに A の開始側に `12px` のマージンを加えます。パネルのパディングに A のマージンが続くので、線の内側から A までは `32px` になります。",
+      "A の `12px` のマージンは残し、パネルの境界線を消して `padding-block-start` を `0` にします。A のマージンとパネルの始端マージンが相殺され、パネルの背景は A の上端から始まります。始端に `1px` だけパディングを付けると背景は A の `13px` 上まで広がります。"
+    ],
+    "ko": [
+      "테두리에서 첫 레이블까지 재기",
+      "시작 쪽 선의 두께는 `3px`, A와 B의 높이는 각각 `32px`입니다. 선만 있으면 A는 `3px` 위치에서 시작하고 패널은 `67px`에서 끝납니다. 이 선만으로도 첫 자식과 부모의 시작 여백이 상쇄되지 않습니다.",
+      "패널에 `pys(20)`을 붙입니다. 이제 A는 `23px`에서 시작하고 패널은 `87px`에서 끝납니다. A의 시작 쪽 바깥 여백에 `12px`을 더해 봅니다. 패널의 안쪽 여백에 A의 바깥 여백이 이어져 선 안쪽에서 A까지의 거리가 `32px`이 됩니다.",
+      "A의 `12px` 바깥 여백은 그대로 두고 패널의 테두리를 없앤 뒤 `padding-block-start`를 `0`으로 설정하세요. A의 바깥 여백과 패널 시작 쪽 바깥 여백이 상쇄되어 패널 배경은 A의 위쪽 가장자리부터 시작합니다. 시작 쪽 안쪽 여백을 `1px`만 주면 배경이 A보다 `13px` 위까지 늘어납니다."
+    ],
+    "th": [
+      "วัดจากเส้นขอบถึงป้ายแรก",
+      "เส้นขอบด้านเริ่มต้นหนา `3px` ส่วน A และ B ใช้พื้นที่อย่างละ `32px` เมื่อมีเพียงเส้นขอบ A เริ่มที่ `3px` และแผงสิ้นสุดที่ `67px` เส้นนี้เองก็ป้องกันไม่ให้ระยะขอบนอกด้านเริ่มต้นของลูกตัวแรกยุบรวมกับของแม่แล้ว",
+      "ใส่ `pys(20)` ที่แผง ตอนนี้ A เริ่มที่ `23px` และแผงสิ้นสุดที่ `87px` ลองเพิ่มระยะขอบนอกด้านเริ่มต้น `12px` ให้ A ระยะจากด้านในของเส้นถึง A จะเป็น `32px` เพราะระยะขอบนอกของ A ต่อจากระยะขอบในของแผง",
+      "คงระยะขอบนอก `12px` ของ A ไว้ เอาเส้นขอบแผงออกแล้วตั้ง `padding-block-start` ของแผงเป็น `0` ระยะขอบนอกของ A จะยุบรวมกับระยะขอบนอกด้านเริ่มต้นของแผง พื้นหลังแผงจึงเริ่มที่ขอบบนของ A ลองเพิ่มระยะขอบในด้านเริ่มต้นเพียง `1px` พื้นหลังจะขยายขึ้นไปเหนือ A ถึง `13px`"
+    ]
+  },
+  {
+    "id": "size-the-inset",
+    "keys": [
+      "0",
+      "20px",
+      "10%"
+    ],
+    "en": [
+      "Choose the reference for the gap",
+      "Keep the border directly against the first label. Check the label’s own margins before changing the panel.",
+      "Reserve the same physical distance after the leading rule in horizontal and vertical writing. The inset follows the rule to the right in `vertical-rl`.",
+      "Link the distance to the containing block’s inline size. A panel `172px` wide inside a `300px` content column gets `30px` of top padding in horizontal writing."
+    ],
+    "tw": [
+      "選擇間距的計算基準",
+      "讓框線緊貼第一個標籤。調整面板前，先檢查標籤本身的外距。",
+      "橫排與直排都在起點框線之後保留相同距離。在 `vertical-rl` 中，內距會跟著框線移到右側。",
+      "讓距離隨包含塊的行內尺寸變化。橫排時，寬 `172px` 的面板放在寬 `300px` 的內容欄中，會取得 `30px` 上內距。"
+    ],
+    "cn": [
+      "选择间距的计算基准",
+      "让边框紧贴第一个标签。调整面板前，先检查标签自身的外边距。",
+      "横排与竖排都在起始边框之后保留相同距离。在 `vertical-rl` 中，内边距会跟着边框移到右侧。",
+      "让距离随包含块的行内尺寸变化。横排时，宽 `172px` 的面板放在宽 `300px` 的内容列中，会获得 `30px` 上内边距。"
+    ],
+    "ja": [
+      "余白の基準を選ぶ",
+      "最初のラベルを線に接する位置に置きます。パネルを変える前にラベル自体のマージンを確認します。",
+      "横書きでも縦書きでも線の後ろに同じ長さの余白を取ります。`vertical-rl` では線とともに余白も右に移ります。",
+      "包含ブロックのインラインサイズに連動させます。横書きで幅 `172px` のパネルを幅 `300px` の内容欄に置くと上のパディングは `30px` です。"
+    ],
+    "ko": [
+      "간격의 기준 고르기",
+      "첫 레이블이 테두리에 닿게 합니다. 패널을 바꾸기 전에 레이블 자체의 바깥 여백을 확인합니다.",
+      "가로쓰기와 세로쓰기에서 시작 선 뒤에 같은 거리를 둡니다. `vertical-rl`에서는 선과 함께 여백도 오른쪽으로 옮겨갑니다.",
+      "컨테이닝 블록의 인라인 크기에 맞춥니다. 가로쓰기에서 너비 `172px`인 패널을 너비 `300px`인 콘텐츠 열에 놓으면 위쪽 안쪽 여백은 `30px`입니다."
+    ],
+    "th": [
+      "เลือกฐานของระยะห่าง",
+      "ให้เส้นขอบชิดป้ายแรก ก่อนปรับแผงให้ตรวจระยะขอบนอกของป้ายเอง",
+      "เว้นระยะหลังเส้นด้านเริ่มต้นเท่ากันทั้งแนวนอนและแนวตั้ง ใน `vertical-rl` ระยะขอบในจะย้ายไปทางขวาพร้อมเส้น",
+      "ให้ระยะเปลี่ยนตามขนาดอินไลน์ของบล็อกอ้างอิง ในโหมดเขียนแนวนอน แผงกว้าง `172px` ที่อยู่ในคอลัมน์เนื้อหากว้าง `300px` จะได้ระยะขอบในด้านบน `30px`"
+    ]
+  },
+  {
+    "id": "size-the-book-spine",
+    "en": [
+      "Which writing mode sets the percentage?",
+      "A book spine can use vertical text inside a horizontal cover. The spine’s own writing mode puts the padding on the right. Its containing block supplies the measurement. Here the cover has a horizontal inline size of `300px`, so `10%` gives the spine `30px` of padding.",
+      "Apply `writing-mode: vertical-rl` to `.cover` too. Inspect `padding-right` on `.spine` again. The side stays the same, but the cover’s inline size is now its `180px` height. The inset falls to `18px` without any change to the spine’s outer dimensions."
+    ],
+    "tw": [
+      "百分比要看誰的書寫模式？",
+      "橫排的封面可以配直排書背。書背本身的書寫模式決定內距在右側，包含塊則提供計算基準。這裡封面水平方向的行內尺寸為 `300px`，所以 `10%` 換算成書背內距是 `30px`。",
+      "也替 `.cover` 設定 `writing-mode: vertical-rl`。再檢查 `.spine` 的 `padding-right`。內距還在右側，但封面現在以 `180px` 的高度作為行內尺寸。書背外框大小不變，內距縮到 `18px`。"
+    ],
+    "cn": [
+      "百分比要看谁的书写模式？",
+      "横排的封面可以配竖排书脊。书脊自身的书写模式决定内边距在右侧，包含块则提供计算基准。这里封面水平方向的行内尺寸为 `300px`，所以 `10%` 换算成书脊的内边距是 `30px`。",
+      "再给 `.cover` 设置 `writing-mode: vertical-rl`。重新检查 `.spine` 的 `padding-right`。内边距仍在右侧，但封面现在以 `180px` 的高度作为行内尺寸。书脊外部尺寸不变，内边距缩到 `18px`。"
+    ],
+    "ja": [
+      "割合の基準はどちらの書字方向か",
+      "横書きの表紙の中に縦書きの背表紙を置きます。背表紙の書字方向に従ってパディングは右側に付きます。割合の基準は包含ブロックです。ここでは表紙のインラインサイズが幅の `300px` なので、`10%` は `30px` です。",
+      "`.cover` にも `writing-mode: vertical-rl` を指定し、`.spine` の `padding-right` をもう一度調べます。パディングは右側のままですが、今度は表紙の高さ `180px` がインラインサイズです。背表紙の外寸は変わらず、パディングが `18px` に縮みます。"
+    ],
+    "ko": [
+      "백분율은 어느 쪽 쓰기 모드를 따를까?",
+      "가로쓰기 표지 안에 세로쓰기 책등을 배치할 수 있습니다. 안쪽 여백이 오른쪽에 생기는 것은 책등 자체의 쓰기 모드로 결정됩니다. 백분율의 기준은 컨테이닝 블록입니다. 여기서는 표지의 가로 너비 `300px`이 인라인 크기이므로 `10%`는 `30px`입니다.",
+      "`.cover`에도 `writing-mode: vertical-rl`을 지정하고 `.spine`의 `padding-right`를 다시 확인하세요. 여백은 여전히 오른쪽에 있지만 표지의 인라인 크기는 이제 높이인 `180px`입니다. 책등의 바깥 크기는 그대로인데 안쪽 여백은 `18px`로 줄어듭니다."
+    ],
+    "th": [
+      "ใช้โหมดการเขียนของใครคำนวณเปอร์เซ็นต์",
+      "ปกหนังสือที่เขียนแนวนอนอาจมีสันหนังสือวางข้อความแนวตั้ง โหมดการเขียนของสันหนังสือกำหนดให้ระยะขอบในอยู่ทางขวา ส่วนฐานคำนวณมาจากบล็อกอ้างอิง ในที่นี้ขนาดแนวอินไลน์ของปกคือความกว้าง `300px` ดังนั้น `10%` จึงเท่ากับ `30px`",
+      "ลองกำหนด `writing-mode: vertical-rl` ที่ `.cover` ด้วย แล้วตรวจ `padding-right` ของ `.spine` อีกครั้ง ระยะขอบในยังอยู่ทางขวา แต่ตอนนี้ขนาดแนวอินไลน์ของปกคือความสูง `180px` ระยะขอบในจึงลดเหลือ `18px` โดยขนาดภายนอกของสันหนังสือคงเดิม"
+    ],
+    "css": ".cover {\n  width: 300px;\n  height: 180px;\n}\n.spine {\n  writing-mode: vertical-rl;\n  width: 72px;\n  height: 120px;\n  box-sizing: border-box;\n  padding-block-start: 10%;\n  outline: 1px solid currentColor;\n  font: 16px/24px sans-serif;\n  background: #c8deff;\n  color: #173659;\n}",
+    "html": "<div class=\"cover\">\n  <div class=\"spine\">Volume 3</div>\n</div>",
+    "source": "https://www.w3.org/TR/css-box-3/#padding-physical"
+  }
+]

@@ -1,0 +1,108 @@
+[
+  {
+    "id": "gate-announcement",
+    "en": [
+      "What happened to the spaces after Gate?",
+      "The box has room for 13 monospace characters. The notice contains four spaces after Gate, yet only one occupies space on the line. In the first view the word boarding can start a new line. Switch to `(text-wrap-mode:nowrap)` and the browser must keep the words together. Scroll to the end to find now.",
+      "Count the gap after Gate in both views. It stays one cell wide. The browser handles those four spaces according to `white-space-collapse`, which the wrapping mode leaves untouched. If the gate number should sit in a specific column, change the way spaces are handled too."
+    ],
+    "tw": [
+      "Gate 後面的空格去哪了？",
+      "框內放得下 13 個等寬字元。告示中 Gate 後面有四個空格，排在畫面上卻只占一格。第一種狀態下，boarding 可以另起一行。切換到 `(text-wrap-mode:nowrap)`，瀏覽器就得讓這些字留在同一行。捲到末尾可以看到 now。",
+      "比較兩種狀態下 Gate 後面的間隔，都是一格寬。瀏覽器依 `white-space-collapse` 處理那四個空格，切換折行模式不會改動這項設定。若要讓登機門號碼對齊特定欄位，還得調整空格的處理方式。"
+    ],
+    "cn": [
+      "Gate 后面的空格去哪了？",
+      "框里能放下 13 个等宽字符。告示中 Gate 后面有四个空格，显示时却只占一格。第一种状态下，boarding 可以另起一行。切换到 `(text-wrap-mode:nowrap)`，浏览器就得让这些词留在同一行。滚动到末尾可以看到 now。",
+      "比较两种状态下 Gate 后面的间隔，都是一格宽。浏览器按 `white-space-collapse` 处理这四个空格，切换换行模式不会改动这项设置。若要让登机口编号对齐特定列，还得调整空格的处理方式。"
+    ],
+    "ja": [
+      "Gate の後ろの空白はどこへ行くか",
+      "枠の幅は等幅で 13 文字分です。案内文の Gate の後ろには空白が四つありますが、行では 1 文字分しか占めません。最初の表示では boarding を次の行に送れます。`(text-wrap-mode:nowrap)` に切り替えると、単語は同じ行に並びます。最後までスクロールして now を探してください。",
+      "両方の表示で Gate の後ろの間隔を数えると、どちらも 1 文字分です。ブラウザーは `white-space-collapse` に従って四つの空白を処理し、折り返しモードを切り替えてもこの設定は変わりません。搭乗口の番号を特定の桁に揃えたい場合は空白の処理方法も変えます。"
+    ],
+    "ko": [
+      "Gate 뒤의 공백은 어디로 갔을까?",
+      "상자는 고정폭 글자 열세 개가 들어갈 너비입니다. 안내문에서 Gate 뒤에는 공백이 네 개 있지만 화면에서는 한 칸만 차지합니다. 처음에는 boarding이 다음 줄에서 시작할 수 있습니다. `(text-wrap-mode:nowrap)`으로 바꾸면 브라우저는 단어를 한 줄에 둡니다. 끝까지 스크롤해 now를 찾아보세요.",
+      "두 상태에서 Gate 뒤의 간격을 비교하면 모두 한 칸입니다. 브라우저는 `white-space-collapse`에 따라 네 공백을 처리하고 줄바꿈 모드는 이 설정을 건드리지 않습니다. 탑승구 번호를 특정 칸에 맞추고 싶다면 공백 처리 방식도 바꿔야 합니다."
+    ],
+    "th": [
+      "ช่องว่างหลัง Gate หายไปไหน",
+      "กล่องใส่อักขระความกว้างคงที่ได้ 13 ตัว ในประกาศมีช่องว่างสี่ช่องหลัง Gate แต่แสดงผลโดยกินที่เพียงช่องเดียว ในมุมมองแรกคำว่า boarding ขึ้นบรรทัดใหม่ได้ เมื่อสลับเป็น `(text-wrap-mode:nowrap)` เบราว์เซอร์ต้องเก็บคำไว้ในบรรทัดเดียวกัน เลื่อนไปจนสุดเพื่อหาคำว่า now",
+      "ลองนับระยะหลัง Gate ในทั้งสองมุมมอง จะกว้างหนึ่งช่องเหมือนกัน เบราว์เซอร์จัดการช่องว่างสี่ช่องนั้นตาม `white-space-collapse` ซึ่งการเปลี่ยนโหมดตัดบรรทัดไม่กระทบ ถ้าต้องจัดหมายเลขประตูให้ตรงคอลัมน์ ต้องเปลี่ยนวิธีจัดการช่องว่างด้วย"
+    ]
+  },
+  {
+    "id": "allowed-breaks",
+    "keys": [
+      "wrap",
+      "nowrap"
+    ],
+    "en": [
+      "Which breaks can still happen?",
+      "Allow soft breaks where language, punctuation or the wrapping properties permit them. A narrow label with no such places can still overflow. The initial mode does not itself split a long code.",
+      "Prevent soft breaks even at ordinary spaces. An explicit HTML line break or a newline preserved by CSS can still start another line. Count those breaks before assuming that content will fit in a one-line toolbar."
+    ],
+    "tw": [
+      "哪些斷點還能用？",
+      "依語言、標點或折行屬性允許的位置自動折行。狹窄的標籤若沒有這類位置，仍可能溢位。這個初始模式本身不會拆開長代碼。",
+      "即使在一般空格處也禁止自動折行。HTML 明確指定的換行或 CSS 保留的換行字元仍能另起一行。要把內容放進單行工具列，請先數一下這些換行。"
+    ],
+    "cn": [
+      "哪些位置还能断行？",
+      "根据语言、标点或换行属性允许的位置自动换行。狭窄的标签如果没有这类位置，仍可能溢出。这个初始模式本身不会拆开长代码。",
+      "即使在普通空格处也禁止自动换行。HTML 明确指定的换行或 CSS 保留的换行符仍能另起一行。要把内容放进单行工具栏，请先数一下这些换行。"
+    ],
+    "ja": [
+      "残る改行の種類",
+      "言語、句読点、折り返し関連のプロパティが許す位置で折り返せます。そのような位置がない短いラベルは枠を越えることがあります。この初期モードだけで長いコードが分割されることはありません。",
+      "通常の空白でも自動折り返しを抑えます。HTML の明示的な改行や CSS が保持した改行は新しい行を始められます。1 行のツールバーに入れる前にこれらの改行を数えます。"
+    ],
+    "ko": [
+      "여전히 가능한 줄바꿈",
+      "언어, 문장 부호, 줄바꿈 속성이 허용하는 위치에서 자동 줄바꿈을 허용합니다. 그런 위치가 없는 좁은 레이블은 여전히 넘칠 수 있습니다. 초기 모드 자체가 긴 코드를 나누지는 않습니다.",
+      "일반 공백에서도 자동 줄바꿈을 막습니다. HTML의 명시적 줄바꿈이나 CSS가 보존한 줄바꿈 문자는 여전히 새 줄을 시작할 수 있습니다. 한 줄 도구 모음에 들어간다고 가정하기 전에 이런 줄바꿈을 세어 보세요."
+    ],
+    "th": [
+      "ยังตัดบรรทัดได้ที่ไหน",
+      "อนุญาตให้ตัดบรรทัดอัตโนมัติตามตำแหน่งที่ภาษา เครื่องหมายวรรคตอน หรือพร็อพเพอร์ตีการตัดบรรทัดกำหนด ป้ายที่แคบและไม่มีจุดดังกล่าวยังอาจล้น โหมดเริ่มต้นเองไม่ได้แบ่งรหัสยาว",
+      "ป้องกันการตัดบรรทัดอัตโนมัติแม้ที่ช่องว่างปกติ การบังคับขึ้นบรรทัดใน HTML หรืออักขระขึ้นบรรทัดที่ CSS เก็บไว้ยังเริ่มบรรทัดใหม่ได้ นับจุดเหล่านี้ก่อนสรุปว่าเนื้อหาจะพอดีกับแถบเครื่องมือบรรทัดเดียว"
+    ],
+    "source": "https://www.w3.org/TR/css-text-4/#text-wrap-mode"
+  },
+  {
+    "id": "source-lines",
+    "en": [
+      "Keep two source lines in a log",
+      "In this log, `&#10;` represents a newline. The four spaces after it indent the second line. Remove `raw` to start with `white-space: pre-wrap`. A narrow display can add breaks to the long second line. Add the `raw` class to switch off only those extra breaks. The indentation and the two original lines remain, with horizontal scrolling for the long entry.",
+      "Change the order of the declarations in developer tools by placing a new `white-space: pre-wrap` after the mode in the same rule. Soft wrapping returns because the shorthand resets the mode. Inspect the winning declaration when a viewer toggle seems to do nothing."
+    ],
+    "tw": [
+      "保留紀錄中的兩行原文",
+      "這筆紀錄用 `&#10;` 換行，後面有四個空格作為縮排。先移除 `raw` 類別，觀察 `white-space: pre-wrap` 的效果。顯示區較窄時，較長的第二行可自動折行。加上 `raw` 類別，單獨關閉這些額外折行。原有的兩行與縮排都會保留，長紀錄可水平捲動查看。",
+      "在開發者工具中調整宣告順序，在同一規則的模式宣告之後再加 `white-space: pre-wrap`。自動折行會回來，因為簡寫重設了模式。檢視器的切換開關看似無效時，請檢查最後生效的宣告。"
+    ],
+    "cn": [
+      "保留日志中的两行原文",
+      "这条日志用 `&#10;` 换行，后面有四个空格作为缩进。先移除 `raw` 类，观察 `white-space: pre-wrap` 的效果。显示区域较窄时，较长的第二行可自动换行。加上 `raw` 类，单独关闭这些额外的换行。原有的两行和缩进都会保留，长记录可水平滚动查看。",
+      "在开发者工具中调整声明顺序，在同一规则的模式声明之后再加 `white-space: pre-wrap`。自动换行会恢复，因为简写重置了模式。查看器的切换开关似乎无效时，请检查最终生效的声明。"
+    ],
+    "ja": [
+      "ログの元の 2 行を保つ",
+      "このログは `&#10;` で改行し、続く四つの空白で字下げしています。まず `raw` クラスを外して `white-space: pre-wrap` にすると表示幅が狭いときに長い 2 行目を折り返せます。`raw` クラスを付けると追加の折り返しだけが無効になります。字下げと元の 2 行は保たれ、長い行は横にスクロールできます。",
+      "開発者ツールで同じ規則のモード指定のあとに `white-space: pre-wrap` をもう一度加え、宣言の順序を変えます。一括指定がモードを設定し直すため自動折り返しが戻ります。ビューアの切り替えが効かないときはどの宣言が優先されているか調べます。"
+    ],
+    "ko": [
+      "로그의 원래 두 줄 유지하기",
+      "이 로그에서 `&#10;`은 줄바꿈을 나타내며 그 뒤에 공백 네 개로 들여쓴 부분이 있습니다. 먼저 `raw` 클래스를 빼고 `white-space: pre-wrap`을 적용하면 좁은 영역에서 긴 두 번째 줄을 더 나눌 수 있습니다. `raw` 클래스를 추가해 이렇게 늘어난 줄만 없앱니다. 들여쓰기와 원래 두 줄은 남고 긴 항목은 가로로 스크롤할 수 있습니다.",
+      "개발자 도구에서 같은 규칙의 모드 선언 뒤에 `white-space: pre-wrap`을 다시 넣어 순서를 바꿔 보세요. 단축 속성이 모드를 재설정해 자동 줄바꿈이 돌아옵니다. 뷰어의 전환 스위치가 작동하지 않는 것 같으면 어느 선언이 적용되었는지 확인합니다."
+    ],
+    "th": [
+      "คงสองบรรทัดต้นฉบับในบันทึก",
+      "บันทึกนี้ใช้ `&#10;` ขึ้นบรรทัดใหม่แล้วเว้นวรรคสี่ช่องเพื่อเยื้องข้อความ ลองเอาคลาส `raw` ออกเพื่อเริ่มด้วย `white-space: pre-wrap` จอแคบจะตัดบรรทัดที่สองซึ่งยาวได้อีก เพิ่มคลาส `raw` เพื่อปิดเฉพาะการตัดบรรทัดที่เพิ่มนั้น ระยะเยื้องและสองบรรทัดเดิมยังอยู่ เลื่อนแนวนอนเพื่ออ่านรายการยาวได้",
+      "เปลี่ยนลำดับการประกาศในเครื่องมือสำหรับนักพัฒนาโดยเพิ่ม `white-space: pre-wrap` หลังการตั้งโหมดในกฎเดียวกัน การตัดบรรทัดอัตโนมัติจะกลับมาเพราะพร็อพเพอร์ตีแบบย่อกำหนดโหมดใหม่ เมื่อสวิตช์ของโปรแกรมดูบันทึกดูเหมือนไม่ทำงาน ให้ตรวจว่าการประกาศใดมีผล"
+    ],
+    "css": ".entry {\n  inline-size: 18ch;\n  font-family: monospace;\n  white-space: pre-wrap;\n  overflow: auto;\n}\n\n.entry.raw {\n  text-wrap-mode: nowrap;\n}",
+    "html": "<div class=\"entry raw\" tabindex=\"0\">08:53 Upload&#10;    Waiting for a network connection</div>"
+  }
+]

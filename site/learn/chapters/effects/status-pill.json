@@ -1,0 +1,116 @@
+[
+  {
+    "id": "caps",
+    "keys": [
+      "4px",
+      "999px",
+      "50%"
+    ],
+    "en": [
+      "Choose the end shape",
+      "A small length keeps a fixed corner as the label grows. Use it for tags that can wrap to several lines in a compact table.",
+      "Equal oversized lengths shrink together until the shortest side can hold two radii. A `96px` by `32px` box gets `16px` semicircular ends with a straight middle. The preview uses `r(999)`. The preset also offers `pill` when only the full rounding matters.",
+      "Percentage radii resolve separately against width and height. On the same box, horizontal radii reach `48px` while vertical radii reach `16px`. The outline is an ellipse, with no straight middle."
+    ],
+    "tw": [
+      "選擇兩端的形狀",
+      "較小的長度讓標籤變大時仍保有固定圓角。緊湊表格中可能換成多行的標籤適合這種形狀。",
+      "四角相同的超大長度會一起縮小，直到短邊放得下兩個半徑。寬 `96px`、高 `32px` 的盒子兩端是半徑 `16px` 的半圓，中間是直線。預覽使用 `r(999)`。若只想讓兩端呈半圓形，也可以用 Master CSS 內建的 `pill`。",
+      "百分比半徑分別依寬度和高度計算。同一盒子的水平半徑達 `48px`，垂直半徑為 `16px`。輪廓呈橢圓形，中間沒有直線。"
+    ],
+    "cn": [
+      "选择两端的形状",
+      "较小的长度让标签变大时仍保留固定圆角。紧凑表格中可能换成多行的标签适合这种形状。",
+      "四角相同的超大长度会一起缩小，直到短边放得下两个半径。宽 `96px`、高 `32px` 的盒子两端是半径 `16px` 的半圆，中间是直线。预览使用 `r(999)`。如果只想让两端呈半圆形，也可以用 Master CSS 内置的 `pill`。",
+      "百分比半径分别按宽度和高度计算。同一盒子的水平半径达到 `48px`，垂直半径为 `16px`。轮廓呈椭圆形，中间没有直线。"
+    ],
+    "ja": [
+      "両端の形を選ぶ",
+      "小さな長さを指定すると、ラベルが広がっても角の丸みが一定です。小さな表で複数行に折り返すことのあるタグに向きます。",
+      "四隅に同じ大きな長さを指定すると、短辺に半径が二つ収まるまで一緒に縮みます。幅 `96px`、高さ `32px` では両端が半径 `16px` の半円で中心は直線です。プレビューでは `r(999)` を使います。両端を完全に丸めたいだけならプリセットの `pill` も使えます。",
+      "割合の半径は幅と高さを基準に別々に計算します。同じボックスなら水平半径は `48px`、垂直半径は `16px` です。輪郭は楕円になり中央の直線が消えます。"
+    ],
+    "ko": [
+      "양 끝의 모양 선택하기",
+      "작은 길이를 지정하면 레이블이 커져도 모서리의 둥글기가 일정합니다. 좁은 표에서 여러 줄로 바뀔 수 있는 태그에 어울립니다.",
+      "네 모서리에 같은 큰 길이를 주면 짧은 변에 반지름 두 개가 들어갈 때까지 함께 줄어듭니다. 너비 `96px`, 높이 `32px` 상자는 양 끝이 반지름 `16px`인 반원이고 가운데는 직선입니다. 미리보기에서는 `r(999)`를 씁니다. 양 끝을 완전히 둥글게 만드는 게 목적이면 프리셋의 `pill`도 쓸 수 있습니다.",
+      "백분율 반지름은 너비와 높이를 기준으로 따로 계산합니다. 같은 상자에서 가로 반지름은 `48px`, 세로 반지름은 `16px`입니다. 윤곽은 가운데 직선이 없는 타원이 됩니다."
+    ],
+    "th": [
+      "เลือกทรงปลายป้าย",
+      "ความยาวน้อย ๆ รักษามุมโค้งคงที่เมื่อป้ายกว้างขึ้น เหมาะกับป้ายที่อาจตัดหลายบรรทัดในตารางพื้นที่จำกัด",
+      "ความยาวที่มากเกินขนาดและเท่ากันทุกมุมจะถูกลดลงพร้อมกันจนด้านสั้นวางรัศมีสองอันได้ กล่องกว้าง `96px` สูง `32px` จึงมีปลายครึ่งวงกลมรัศมี `16px` และตรงกลางเป็นเส้นตรง ตัวอย่างใช้ `r(999)` พรีเซ็ตยังมี `pill` ถ้าต้องการเพียงให้ปลายมนเต็มที่",
+      "รัศมีแบบเปอร์เซ็นต์ใช้ความกว้างและความสูงคำนวณแยกกัน บนกล่องเดิมรัศมีแนวนอนเป็น `48px` ส่วนแนวตั้งเป็น `16px` เส้นรอบรูปเป็นวงรีไม่มีช่วงตรงกลาง"
+    ],
+    "classes": "pill",
+    "source": "https://drafts.csswg.org/css-backgrounds/#corner-overlap"
+  },
+  {
+    "id": "language-length",
+    "en": [
+      "Fit a translated status",
+      "Let the surrounding group wrap between badges before splitting any words. Relative padding grows with the font. Keep a small symbol on its own track and allow the status phrase to wrap if one translation exceeds the entire available width.",
+      "Test the longest real phrase with increased text size. When a pill becomes taller than it is wide, the curves can intersect letters near the corners. Give multi-line messages a smaller radius or place the explanation beside a short status."
+    ],
+    "tw": [
+      "容納不同長度的譯文",
+      "讓整組徽章先在徽章之間換行，再考慮拆開文字。相對單位的內距能隨字型放大。讓小符號獨占一欄，某個語言的狀態文字若超過整個可用寬度，就允許它換行。",
+      "放大文字並測試實際最長的詞句。當膠囊標籤變得比寬度還高時，兩側弧線就可能碰到角落的文字。多行訊息可改用較小半徑，或將說明放在短狀態的旁邊。"
+    ],
+    "cn": [
+      "容纳不同长度的译文",
+      "让整组徽章先在徽章之间换行，再考虑拆开文字。相对单位的内边距能随字体放大。让小符号独占一列，某种语言的状态文字若超出整个可用宽度，就允许它换行。",
+      "放大文字并测试实际最长的短语。当胶囊标签变得比宽度还高时，两侧弧线就可能碰到角落的文字。多行消息可以改用较小半径，或把说明放在简短状态旁边。"
+    ],
+    "ja": [
+      "翻訳したステータスを収める",
+      "単語を分割する前に、バッジ同士の間で折り返せるようにします。相対単位のパディングは文字と一緒に広がります。小さな記号には専用の列を用意し、翻訳が領域の幅を超えた場合はステータスの文言を折り返します。",
+      "実際に最も長い文言で文字を拡大して試します。幅より高さが大きくなると、両側の曲線が隅の文字にかかることがあります。複数行になる場合は半径を小さくするか、短いステータスの隣に説明を置きます。"
+    ],
+    "ko": [
+      "번역된 상태 문구 맞추기",
+      "단어를 나누기 전에 배지 그룹이 배지 사이에서 먼저 줄바꿈하도록 둡니다. 상대 단위의 패딩은 글꼴과 함께 커집니다. 작은 기호에는 별도 열을 주고 번역한 문구 하나가 전체 너비를 넘으면 줄바꿈할 수 있게 합니다.",
+      "글자를 키운 뒤 실제로 가장 긴 문구로 시험합니다. 캡슐 모양 레이블의 높이가 너비보다 커지면 양쪽 곡선이 모서리 글자를 침범할 수 있습니다. 여러 줄 메시지는 반지름을 줄이거나 짧은 상태 옆에 설명을 따로 둡니다."
+    ],
+    "th": [
+      "รองรับข้อความสถานะที่แปลแล้ว",
+      "ให้กลุ่มป้ายขึ้นบรรทัดใหม่ระหว่างป้ายก่อนแยกคำ แพดดิงที่ใช้หน่วยสัมพัทธ์จะโตตามฟอนต์ แบ่งคอลัมน์ให้สัญลักษณ์เล็ก ๆ โดยเฉพาะ และปล่อยให้ข้อความสถานะตัดบรรทัดได้หากคำแปลหนึ่งยาวเกินความกว้างทั้งหมด",
+      "ทดสอบด้วยวลีจริงที่ยาวที่สุดเมื่อขยายข้อความ ถ้าป้ายแคปซูลสูงกว่าความกว้าง เส้นโค้งด้านข้างอาจเบียดข้อความที่มุม ใช้รัศมีเล็กลงกับข้อความหลายบรรทัด หรือวางคำอธิบายข้างสถานะสั้น ๆ"
+    ],
+    "css": ".states {\n  display: flex;\n  flex-wrap: wrap;\n  gap: .5em;\n}\n.state {\n  display: inline-grid;\n  grid-template-columns: auto minmax(0, 1fr);\n  align-items: center;\n  gap: .4em;\n  max-inline-size: 100%;\n  box-sizing: border-box;\n  padding: .35em .9em;\n  border-radius: 999px;\n  color: #114f41;\n  background: #c9efe4;\n  overflow-wrap: anywhere;\n}",
+    "html": "<div class=\"states\" lang=\"en\">\n  <span class=\"state\">\n    <span aria-hidden=\"true\">✓</span>Paid\n  </span>\n  <span class=\"state\">\n    <span aria-hidden=\"true\">✓</span>Dispatched\n  </span>\n</div>"
+  },
+  {
+    "id": "state-check",
+    "en": [
+      "Separate the state from its action",
+      "The check mark repeats what the word says, so the example excludes just that symbol from assistive technology. If the status changes from pending to paid, change the word as well as its color. Check that each state is distinguishable when printed without backgrounds.",
+      "A status that opens a history panel needs a real button with room for a focus indicator. Keep a purely descriptive status outside the Tab order. Verify which element receives focus before adding a pointer cursor."
+    ],
+    "tw": [
+      "區分狀態與操作",
+      "勾號重複了文字的意思，範例只讓輔助科技略過這個符號。狀態從待付款變成已付款時，文字和顏色都要改變。列印時關閉背景，確認各狀態仍可區分。",
+      "若狀態能開啟歷程面板，請使用真正的按鈕，並替焦點標記留空間。純描述的狀態不需要加入 Tab 順序。加上手形游標前，請先確認哪個元素會取得焦點。"
+    ],
+    "cn": [
+      "区分状态和操作",
+      "对勾重复了文字的意思，示例只让辅助技术忽略这个符号。状态从待付款变成已付款时，文字和颜色都要改变。打印时关闭背景，确认各状态仍可区分。",
+      "若状态能打开历史面板，请使用真正的按钮，并为焦点指示留出空间。纯描述的状态不需要加入 Tab 顺序。添加手形光标前，请先确认哪个元素会获得焦点。"
+    ],
+    "ja": [
+      "状態と操作を分ける",
+      "チェックマークは文字と同じ意味なので、例では記号だけを支援技術から隠しています。支払い待ちから支払い済みに変わったら、色とともに文言も更新します。背景なしで印刷しても各状態を区別できるか確かめます。",
+      "履歴を開けるステータスには実際のボタンを使い、フォーカス表示の余地を取ります。説明だけのステータスは Tab の順序に加えません。ポインターカーソルを付ける前にどの要素にフォーカスが当たるか調べます。"
+    ],
+    "ko": [
+      "상태와 동작 구분하기",
+      "체크 표시는 낱말과 뜻이 같으므로 예제에서는 기호만 보조 기술에서 숨깁니다. 결제 대기에서 결제 완료로 바뀌면 색과 함께 문구도 바꿉니다. 배경 없이 인쇄해도 각 상태가 구분되는지 확인하세요.",
+      "기록 패널을 열 수 있는 상태라면 실제 버튼을 쓰고 포커스 표시 공간을 둡니다. 설명만 하는 상태는 Tab 순서에서 뺍니다. 손 모양 커서를 추가하기 전에 어느 요소가 포커스를 받는지 확인합니다."
+    ],
+    "th": [
+      "แยกสถานะออกจากการกระทำ",
+      "เครื่องหมายถูกสื่อความหมายซ้ำกับคำ ตัวอย่างจึงซ่อนเฉพาะสัญลักษณ์จากเทคโนโลยีสิ่งอำนวยความสะดวก เมื่อสถานะเปลี่ยนจากรอชำระเป็นชำระแล้ว ให้เปลี่ยนทั้งคำและสี ลองพิมพ์โดยไม่แสดงพื้นหลังแล้วตรวจว่ายังแยกแต่ละสถานะได้",
+      "สถานะที่กดเปิดแผงประวัติได้ควรใช้ปุ่มจริงและเผื่อพื้นที่สำหรับเส้นโฟกัส ถ้าทำหน้าที่บอกสถานะอย่างเดียวไม่ควรอยู่ในลำดับ Tab ตรวจว่าองค์ประกอบใดรับโฟกัสก่อนเพิ่มเคอร์เซอร์รูปมือ"
+    ]
+  }
+]

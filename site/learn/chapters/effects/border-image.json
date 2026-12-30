@@ -1,0 +1,211 @@
+[
+  {
+    "id": "four-corners",
+    "en": [
+      "Take apart the gradient frame",
+      "The box already has an 8px solid border. With `none` the ordinary gray border is visible. Add the gradient and the browser uses it in place of that gray line. With `box-sizing: content-box` the total width stays at 168px, including 120px of content, 32px of padding and 16px of border.",
+      "Imagine two horizontal cuts and two vertical cuts in the gradient. They produce four corner pieces, four edge strips and a center. The corners fit the corner areas. The edges stretch between them. The center is discarded, so A still sits on the ordinary background.",
+      "The `1` after the gradient sets the cuts in the source. It does not limit the finished frame to one pixel. The default image width multiplies each existing border width by one, giving the 8px strips you see."
+    ],
+    "tw": [
+      "拆開漸層邊框",
+      "盒子原本已有 8px 的實線邊框。設為 `none` 時，看得見一般的灰色邊框。加上漸層後，瀏覽器會用漸層取代灰線。範例採用 `box-sizing: content-box`，總寬仍是 168px，包括 120px 的內容、32px 的內距與 16px 的邊框。",
+      "想像在漸層上橫切兩刀、直切兩刀，得到四個角、四條邊和一塊中央區域。四個角放進各自的角落，四條邊拉伸填滿中間的距離。中央區域會捨棄，因此 A 仍顯示在一般背景上。",
+      "漸層後面的 `1` 指定來源圖片的切割位置，並未把成品限制在一個像素。圖片邊框的預設寬度會將各側現有的邊框寬度乘以一，所以看見的是 8px 的色帶。"
+    ],
+    "cn": [
+      "拆开渐变边框",
+      "盒子原本已有 8px 的实线边框。设为 `none` 时，能看到普通的灰色边框。加上渐变后，浏览器会用渐变替代灰线。示例采用 `box-sizing: content-box`，总宽度仍是 168px，包括 120px 的内容、32px 的内边距和 16px 的边框。",
+      "想象在渐变上横切两刀、竖切两刀，得到四个角、四条边和一块中央区域。四个角放入各自的角落，四条边拉伸填满中间的距离。中央区域会丢弃，因此 A 仍显示在普通背景上。",
+      "渐变后面的 `1` 指定源图片的切割位置，并未把成品限制在一个像素。图片边框的默认宽度会将各侧现有的边框宽度乘以一，所以看到的是 8px 的色带。"
+    ],
+    "ja": [
+      "グラデーションの枠を分解する",
+      "ボックスにはすでに 8px の実線のボーダーがあります。`none` なら通常の灰色の線が見えます。グラデーションを加えるとブラウザーは灰色の線に代えてグラデーションを描きます。この例の `box-sizing: content-box` では、全体の幅は内容 120px、パディング 32px、ボーダー 16px の合計 168px のままです。",
+      "グラデーションを横に 2 回、縦に 2 回切ると考えます。四つの角、四つの辺、中央の一枚に分かれます。角の画像は各隅に収まり、辺はその間を埋めるように伸びます。中央は破棄されるので A は通常の背景の上に残ります。",
+      "グラデーションの後の `1` は元画像の切り位置を決めます。完成した枠の幅が 1px になるわけではありません。画像の既定の描画幅は各辺のボーダー幅の 1 倍なので 8px の帯になります。"
+    ],
+    "ko": [
+      "그라데이션 테두리 분해하기",
+      "상자에는 이미 8px 실선 테두리가 있습니다. `none`이면 일반 회색 테두리가 보입니다. 그라데이션을 추가하면 브라우저가 회색 선을 그라데이션으로 대체합니다. 예제처럼 `box-sizing: content-box`일 때 전체 너비는 콘텐츠 120px, 패딩 32px, 테두리 16px을 합친 168px로 유지됩니다.",
+      "그라데이션을 가로로 두 번, 세로로 두 번 자른다고 생각하세요. 모서리 네 개와 변 네 개, 가운데 한 조각이 생깁니다. 모서리는 각 귀퉁이에 들어가고 변은 그사이를 채우도록 늘어납니다. 가운데는 버리므로 A는 여전히 일반 배경 위에 있습니다.",
+      "그라데이션 뒤의 `1`은 원본 이미지를 자를 위치입니다. 완성된 테두리 너비를 1px로 제한하지 않습니다. 기본 이미지 너비는 각 변의 기존 테두리 너비에 1을 곱하므로 8px 띠가 보입니다."
+    ],
+    "th": [
+      "แยกส่วนกรอบไล่สี",
+      "กล่องมีเส้นขอบทึบ 8px อยู่แล้ว เมื่อใช้ `none` จะเห็นเส้นขอบสีเทาปกติ พอเพิ่มการไล่สี เบราว์เซอร์จะวาดภาพนั้นแทนเส้นสีเทา เมื่อใช้ `box-sizing: content-box` ตามตัวอย่าง ความกว้างรวมยังเป็น 168px คิดจากเนื้อหา 120px ระยะห่างด้านใน 32px และเส้นขอบ 16px",
+      "ลองนึกถึงการตัดภาพไล่สีแนวนอนสองครั้งและแนวตั้งสองครั้ง จะได้สี่มุม สี่แถบขอบ และส่วนกลาง มุมทั้งสี่ปรับให้พอดีพื้นที่มุม ส่วนแถบขอบยืดเติมระหว่างมุม ส่วนกลางถูกทิ้ง จึงยังเห็น A บนพื้นหลังปกติ",
+      "ค่า `1` หลังการไล่สีกำหนดตำแหน่งตัดในภาพต้นฉบับ ไม่ได้จำกัดกรอบสุดท้ายให้หนาหนึ่งพิกเซล ความกว้างภาพเริ่มต้นคูณความหนาเส้นขอบแต่ละด้านด้วยหนึ่ง จึงเห็นแถบ 8px"
+    ],
+    "source": "https://drafts.csswg.org/css-backgrounds/#border-image-process"
+  },
+  {
+    "id": "read-the-slashes",
+    "keys": [
+      "none",
+      "linear-gradient(90deg, teal, indigo) 1",
+      "url(frame.png) 25% fill / 12px",
+      "url(frame.png) 25% / 1 / 4px round"
+    ],
+    "en": [
+      "Read the shorthand around the slashes",
+      "Remove the image and reset its slicing, drawing width, outward extension and tiling. The ordinary border can reappear.",
+      "Use the gradient as the source, cut one unit in from each side and stretch the strips. This is the example’s complete value.",
+      "Take a quarter of the source from each side. Keep the center as well, then draw the edge strips 12px wide. The center paints over the background and underneath the content.",
+      "Use the border widths as the drawing widths, extend the image area 4px outward and adjust the repeats to fit whole tiles. The first slash introduces the width, the second the outward extension."
+    ],
+    "tw": [
+      "看懂簡寫裡的斜線",
+      "移除圖片，重設切割位置、繪製寬度、向外延伸量與平鋪方式。一般邊框就能重新顯示。",
+      "用漸層當來源，從每邊向內切一個單位，再拉伸各條邊。這就是範例完整的值。",
+      "從每邊向內切來源尺寸的四分之一。保留中央區域，將各條邊畫成 12px 寬。中央畫在背景之上、內容之下。",
+      "用邊框寬度作為繪製寬度，讓圖片區域向外延伸 4px，調整重複圖塊以容納整數個。第一條斜線後是寬度，第二條後是外伸量。"
+    ],
+    "cn": [
+      "读懂简写里的斜线",
+      "移除图片，重置切割位置、绘制宽度、向外延伸量和平铺方式。普通边框就能重新显示。",
+      "用渐变当来源，从每边向内切一个单位，再拉伸各条边。这就是示例完整的值。",
+      "从每边向内切源图尺寸的四分之一。保留中央区域，将各条边画成 12px 宽。中央画在背景之上、内容之下。",
+      "用边框宽度作为绘制宽度，让图片区域向外延伸 4px，调整重复图块以容纳整数个。第一条斜线后是宽度，第二条后是外伸量。"
+    ],
+    "ja": [
+      "一括指定のスラッシュを読む",
+      "画像を外し、切り位置、描画幅、外への張り出し、反復をリセットします。通常のボーダーが再び見えるようになります。",
+      "グラデーションを使い、各辺から 1 単位内側で切り、帯を伸ばします。これが例の値全体です。",
+      "各辺から元画像の 4 分の 1 を切り取ります。中央も残して辺を 12px 幅で描きます。中央は背景の上、内容の下に描かれます。",
+      "ボーダー幅を描画幅に使い、画像の領域を 4px 外へ広げ、タイルが整数枚入るように調整します。最初のスラッシュの後が幅、次が張り出しです。"
+    ],
+    "ko": [
+      "단축 속성의 빗금 읽기",
+      "이미지를 제거하고 자르는 위치, 그릴 너비, 바깥으로 뻗는 거리, 반복 방식을 초기화합니다. 일반 테두리가 다시 보일 수 있습니다.",
+      "그라데이션을 원본으로 사용하고 각 변에서 한 단위 안쪽을 잘라 띠를 늘립니다. 예제의 전체 값입니다.",
+      "각 변에서 원본 크기의 4분의 1을 자릅니다. 가운데도 유지하고 변을 12px 너비로 그립니다. 가운데는 배경 위, 내용 아래에 그려집니다.",
+      "테두리 너비를 그릴 너비로 쓰고 이미지 영역을 바깥으로 4px 늘려 정수 개의 타일이 들어가게 조정합니다. 첫 빗금 뒤는 너비, 둘째 뒤는 바깥으로 뻗는 거리입니다."
+    ],
+    "th": [
+      "อ่านเครื่องหมายทับในพร็อพเพอร์ตีแบบย่อ",
+      "นำภาพออกและรีเซ็ตตำแหน่งตัด ความกว้างที่วาด ระยะยื่นออก และการปูซ้ำ เส้นขอบปกติอาจกลับมาแสดง",
+      "ใช้การไล่สีเป็นต้นฉบับ ตัดเข้าจากแต่ละด้านหนึ่งหน่วยแล้วยืดแถบ นี่คือค่าเต็มในตัวอย่าง",
+      "ตัดเข้าจากแต่ละด้านหนึ่งในสี่ของขนาดภาพ เก็บส่วนกลางและวาดแถบขอบกว้าง 12px ส่วนกลางวาดเหนือพื้นหลังและใต้เนื้อหา",
+      "ใช้ความหนาเส้นขอบเป็นความกว้างที่วาด ขยายพื้นที่ภาพออก 4px และปรับการปูซ้ำให้พอดีกับจำนวนแผ่นเต็ม หลังเครื่องหมายทับแรกคือความกว้าง หลังเครื่องหมายที่สองคือระยะยื่นออก"
+    ],
+    "source": "https://drafts.csswg.org/css-backgrounds/#border-image"
+  },
+  {
+    "id": "resizable-strip",
+    "en": [
+      "Turn a striped gradient into a frame",
+      "Use a gradient with an abrupt color stop halfway across. Cutting in 25% on every side leaves the central half of the top strip with both colors. The left corner is dark, the right corner light. The edge has a repeatable pattern.",
+      "Set `round stretch` to repeat the horizontal strip a whole number of times while stretching the side strips vertically. Resize the card. The number or width of horizontal tiles can change, while the frame remains 10px thick.",
+      "Switch the slice to `50%`. The left and right cuts now meet. No top strip remains between the corners, so changing the repeat mode cannot restore the pattern. Reduce the slice first."
+    ],
+    "tw": [
+      "把條紋漸層做成邊框",
+      "讓漸層在正中間突然換色。每邊向內切 25%，頂邊中央剩下的一半就同時包含兩種顏色。左上角是深色，右上角是淺色，邊緣有了可以重複的圖案。",
+      "設為 `round stretch`，讓水平色帶重複整數次，左右兩側則沿垂直方向拉伸。調整卡片尺寸，水平圖塊的數量或寬度可能會變，框的厚度仍是 10px。",
+      "將切割位置改成 `50%`。左右切線現在相遇了，兩個角落之間沒有可用的頂邊色帶，改變重複方式也無法恢復圖案。請先縮小切割值。"
+    ],
+    "cn": [
+      "把条纹渐变做成边框",
+      "让渐变在正中间突然换色。每边向内切 25%，顶边中央剩下的一半就同时包含两种颜色。左上角是深色，右上角是浅色，边缘有了可以重复的图案。",
+      "设为 `round stretch`，让水平色带重复整数次，左右两侧则沿垂直方向拉伸。调整卡片尺寸，水平图块的数量或宽度可能变化，框的厚度仍是 10px。",
+      "将切割位置改成 `50%`。左右切线现在相遇了，两个角落之间没有可用的顶边色带，改变重复方式也无法恢复图案。请先减小切割值。"
+    ],
+    "ja": [
+      "縞のグラデーションで枠を作る",
+      "グラデーションの中央で色を急に変えます。各辺から 25% 入った位置で切ると、上辺中央に残る半分には両方の色が含まれます。左上の角は濃く、右上は薄く、辺には繰り返せる模様ができます。",
+      "`round stretch` で横の帯を整数回繰り返し、左右の帯は縦に伸ばします。カードの寸法を変えると横のタイルの数や幅は変わっても枠の太さは 10px のままです。",
+      "切り位置を `50%` に変えると左右の切り線がぶつかります。角の間に上辺の帯が残らないので、反復方法を変えても模様は戻りません。まず切り位置の値を小さくします。"
+    ],
+    "ko": [
+      "줄무늬 그라데이션으로 틀 만들기",
+      "가운데에서 갑자기 색이 바뀌는 그라데이션을 사용합니다. 각 변에서 25%씩 자르면 위쪽 띠의 중앙 절반에 두 색이 모두 남습니다. 왼쪽 모서리는 어둡고 오른쪽은 밝으며 변에는 반복할 무늬가 생깁니다.",
+      "`round stretch`로 가로 띠를 정수 횟수만큼 반복하고 양옆 띠는 세로로 늘립니다. 카드 크기를 조정해 보세요. 가로 타일 수나 너비가 달라져도 틀 두께는 10px로 유지됩니다.",
+      "자르는 위치를 `50%`로 바꾸면 좌우 절단선이 만납니다. 모서리 사이에 위쪽 띠가 남지 않으므로 반복 방식으로는 무늬를 복구할 수 없습니다. 먼저 자르는 값을 줄입니다."
+    ],
+    "th": [
+      "ทำกรอบจากการไล่สีเป็นแถบ",
+      "ใช้การไล่สีที่เปลี่ยนสีทันทีตรงกลาง ตัดเข้าจากแต่ละด้าน 25% ส่วนครึ่งกลางของแถบบนที่เหลือจึงมีทั้งสองสี มุมซ้ายเข้ม มุมขวาอ่อน ขอบมีลายที่ปูซ้ำได้",
+      "ใช้ `round stretch` เพื่อให้แถบแนวนอนซ้ำเป็นจำนวนเต็มและยืดแถบด้านข้างตามแนวตั้ง ลองปรับขนาดการ์ด จำนวนหรือความกว้างแผ่นแนวนอนอาจเปลี่ยน แต่กรอบยังหนา 10px",
+      "เปลี่ยนตำแหน่งตัดเป็น `50%` เส้นตัดซ้ายขวาจะชนกัน ไม่เหลือแถบบนระหว่างมุม การเปลี่ยนวิธีปูซ้ำจึงไม่ทำให้ลายกลับมา ต้องลดค่าการตัดก่อน"
+    ],
+    "css": ".ticket {\n  border: 10px solid #447385;\n  padding: 1rem;\n  border-image: linear-gradient(\n    90deg, #24576a 50%, #b7dce5 50%\n  ) 25% round stretch;\n}",
+    "html": "<div class=\"ticket\">Section C</div>"
+  },
+  {
+    "id": "rounded-gradient",
+    "en": [
+      "Use two backgrounds for rounded corners",
+      "Adding `border-radius` can round the box background while the border image continues to paint square corners. A badge with a solid interior and a rounded gradient rim can use two background layers instead.",
+      "Reserve 4px with a transparent solid border. The first layer is an opaque fill clipped to the padding box. It covers the middle of the second gradient, which extends to the border box. The gradient shows through the transparent border. Both backgrounds follow the rounded edges.",
+      "This technique relies on the first layer hiding the center. Giving it partial transparency also reveals the lower gradient behind the text. For a genuinely clear center over a changing page, use a separate decorative layer with a cutout."
+    ],
+    "tw": [
+      "用兩層背景做圓角漸層",
+      "加入 `border-radius` 可以讓盒子的背景變圓，但邊框圖片仍可能畫出方角。若徽章要有實色內部與圓角漸層邊緣，可以改用兩層背景。",
+      "以透明實線邊框預留 4px。第一層用不透明底色填滿，裁切到內距盒。這一層蓋住第二層漸層的中央，而漸層會延伸到邊框盒。透過透明邊框就能看到漸層。兩層背景都會跟隨圓角。",
+      "這種方法靠第一層遮住中央。若把它設成半透明，文字背後也會透出下層漸層。若頁面背景會變動，又希望中央完全透空，可以另做一層中間挖空的裝飾。"
+    ],
+    "cn": [
+      "用两层背景做圆角渐变",
+      "添加 `border-radius` 可以让盒子的背景变圆，但边框图片仍可能画出方角。如果徽章需要实色内部和圆角渐变边缘，可以改用两层背景。",
+      "用透明实线边框预留 4px。第一层用不透明底色填满，裁剪到内边距盒。这一层盖住第二层渐变的中央，而渐变会延伸到边框盒。透过透明边框就能看到渐变。两层背景都会跟随圆角。",
+      "这种方法靠第一层遮住中央。如果把它设为半透明，文字背后也会透出下层渐变。如果页面背景会变化，又希望中央完全透空，可以单独做一层中间挖空的装饰。"
+    ],
+    "ja": [
+      "二つの背景で角を丸くする",
+      "`border-radius` でボックスの背景が丸くなっても、ボーダー画像の角は四角いままのことがあります。内側が単色で角丸のグラデーションの縁を持つバッジなら背景二層で作れます。",
+      "透明な実線のボーダーで 4px 確保します。最初の層は不透明な塗りをパディングボックスで切り抜きます。その下のグラデーションはボーダーボックスまで広がり、中央は最初の層が覆います。透明なボーダーを通してグラデーションが見えます。両方の背景が角丸に沿います。",
+      "最初の層で中央を隠す方法なので、半透明にすると文字の後ろにも下のグラデーションが見えます。背後が変わっても中央を完全に透かしたいなら中央をくり抜いた装飾を別の層に置きます。"
+    ],
+    "ko": [
+      "두 배경으로 둥근 그라데이션 만들기",
+      "`border-radius`를 추가하면 상자 배경이 둥글어져도 테두리 이미지는 모서리가 각진 채로 남을 수 있습니다. 안은 단색이고 가장자리는 둥근 그라데이션인 배지는 두 배경 레이어로 만들 수 있습니다.",
+      "투명 실선 테두리로 4px을 확보합니다. 첫 레이어는 불투명한 색을 안쪽 여백 상자까지 자릅니다. 이 레이어가 테두리 상자까지 뻗는 두 번째 그라데이션의 가운데를 가립니다. 투명 테두리 너머로 그라데이션이 보이고 두 배경 모두 둥근 모서리를 따릅니다.",
+      "첫 레이어가 가운데를 가리는 방식입니다. 반투명하게 하면 글자 뒤에도 아래 그라데이션이 드러납니다. 배경이 바뀌는 페이지 위에서 가운데를 완전히 비우려면 중앙을 뚫은 장식 레이어를 별도로 사용합니다."
+    ],
+    "th": [
+      "ใช้พื้นหลังสองชั้นทำมุมโค้ง",
+      "การเพิ่ม `border-radius` ทำให้พื้นหลังกล่องโค้งได้แม้ภาพขอบยังเป็นมุมเหลี่ยม สำหรับป้ายที่ด้านในเป็นสีทึบและมีขอบไล่สีมุมโค้ง ใช้พื้นหลังสองชั้นได้",
+      "เผื่อที่ 4px ด้วยเส้นขอบทึบสีโปร่งใส ชั้นแรกเติมสีทึบและตัดไว้ที่กล่องรวมระยะขอบใน ชั้นนี้บังส่วนกลางของการไล่สีชั้นที่สองที่ยื่นถึงกล่องขอบ จึงเห็นการไล่สีผ่านเส้นขอบโปร่งใส พื้นหลังทั้งสองตามมุมโค้ง",
+      "วิธีนี้อาศัยชั้นแรกบังตรงกลาง หากทำให้โปร่งแสงจะเห็นการไล่สีด้านหลังข้อความด้วย หากต้องการให้ตรงกลางใสจริงบนหน้าที่พื้นหลังเปลี่ยน ให้ใช้เลเยอร์ตกแต่งแยกที่เจาะตรงกลาง"
+    ],
+    "css": ".badge {\n  display: inline-block;\n  border: 4px solid transparent;\n  border-radius: 2rem;\n  padding: .5rem 1rem;\n  color: #142849;\n  background:\n    linear-gradient(white, white) padding-box,\n    linear-gradient(90deg, teal, indigo) border-box;\n}",
+    "html": "<span class=\"badge\">Member</span>",
+    "source": "https://drafts.csswg.org/css-backgrounds/#corner-clipping"
+  },
+  {
+    "id": "missing-frame",
+    "en": [
+      "Recover a missing frame",
+      "Temporarily disable `border-image-source` in developer tools by setting it to `none`. You should see the ordinary border. If that line is missing too, inspect the computed border widths. A style of `none` or `hidden` makes them zero. An image width of `1` then has nothing to multiply.",
+      "Check the winning declarations for `border-image-source` after all the styles load. A later `border` shorthand can reset it to `none`. Set the ordinary border first, then apply the image, or change a single longhand such as `border-color`. Give the ordinary border a visible color in case the image fails to load."
+    ],
+    "tw": [
+      "找回消失的圖框",
+      "在開發者工具裡暫時把 `border-image-source` 設為 `none`，應該會看到一般框線。連這條線也不見時，請查看框線寬度的計算值。樣式若為 `none` 或 `hidden`，寬度就會歸零，影像寬度設為 `1` 乘起來仍是零。",
+      "樣式載入完畢後，確認哪一條 `border-image-source` 宣告生效。後面的 `border` 簡寫可能把它重設為 `none`。先設定一般框線再指定影像，或只改 `border-color` 這類單一屬性。為一般框線選用看得見的顏色，圖片載入失敗時仍有框線。"
+    ],
+    "cn": [
+      "找回消失的图框",
+      "在开发者工具里暂时把 `border-image-source` 设为 `none`，应该能看到普通边框。如果连这条线也看不到，请检查边框宽度的计算值。样式为 `none` 或 `hidden` 时宽度归零，图像宽度设为 `1` 乘起来仍是零。",
+      "样式全部加载后，确认哪条 `border-image-source` 声明生效。后面的 `border` 简写可能把它重置为 `none`。先设置普通边框再指定图像，或者只改 `border-color` 这样的单个属性。保留可见的基础边框颜色，让图片加载失败时仍有边框。"
+    ],
+    "ja": [
+      "枠が消えたときの確認手順",
+      "開発者ツールで一時的に `border-image-source` を `none` にして、通常の境界線が見えるか確認します。これも見えない場合は境界線の太さの計算値を調べます。スタイルが `none` または `hidden` だと太さはゼロになり、画像の幅に `1` を指定してもゼロのままです。",
+      "スタイルをすべて読み込んだ状態で、どの `border-image-source` の宣言が有効かを確認します。後から書いた `border` 一括指定が `none` に戻していることがあります。通常の境界線を先に指定してから画像を適用するか、`border-color` などの個別プロパティだけを変更します。画像を取得できないときのために、通常の線にも見える色を選びます。"
+    ],
+    "ko": [
+      "사라진 테두리 복구하기",
+      "개발자 도구에서 `border-image-source`를 잠시 `none`으로 바꾸면 일반 테두리가 보여야 합니다. 이 선도 안 보인다면 테두리 너비의 계산값을 확인하세요. 스타일이 `none`이나 `hidden`이면 너비가 0이 되므로 이미지 너비에 `1`을 곱해도 여전히 0입니다.",
+      "스타일을 모두 불러온 뒤 어느 `border-image-source` 선언이 적용되는지 확인하세요. 뒤에 쓴 `border` 단축 속성이 이 값을 `none`으로 초기화할 수 있습니다. 일반 테두리를 먼저 지정한 뒤 이미지를 적용하거나 `border-color` 같은 개별 속성만 변경하세요. 이미지가 로드되지 않을 때를 대비해 일반 선에도 눈에 띄는 색상을 지정합니다."
+    ],
+    "th": [
+      "ตรวจหาสาเหตุที่กรอบหายไป",
+      "ลองตั้ง `border-image-source` เป็น `none` ชั่วคราวในเครื่องมือสำหรับนักพัฒนา ควรเห็นเส้นขอบปกติ ถ้าเส้นนี้หายไปด้วย ให้ตรวจค่าความกว้างขอบที่คำนวณแล้ว สไตล์ `none` หรือ `hidden` จะทำให้ความกว้างเป็นศูนย์ เมื่อตั้งความกว้างภาพเป็นตัวคูณ `1` ผลลัพธ์จึงยังเป็นศูนย์",
+      "เมื่อโหลดสไตล์ครบแล้ว ให้ดูว่าการประกาศ `border-image-source` ตัวใดมีผล การใช้ `border` แบบย่อในลำดับหลังอาจรีเซ็ตค่านี้เป็น `none` ให้กำหนดขอบปกติก่อนแล้วค่อยใส่ภาพ หรือแก้เฉพาะพร็อพเพอร์ตีอย่าง `border-color` เลือกสีเส้นขอบปกติที่มองเห็นได้เผื่อโหลดภาพไม่สำเร็จ"
+    ],
+    "source": "https://drafts.csswg.org/css-backgrounds/#border-shorthands"
+  }
+]

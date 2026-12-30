@@ -12,13 +12,19 @@ import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
 일반 흐름에는 `static`을 사용합니다. 인셋은 적용되지 않습니다. `relative`는 인셋으로 상자를 이동해도 원래 공간을 남깁니다. `sticky`도 공간을 유지하며 스크롤이 기준점에 도달하면 위치가 달라집니다.
 
-흐름에서 공간을 차지하지 않고 겹쳐야 할 때는 `absolute`를 씁니다. 절대 위치 지정의 컨테이닝 블록을 만드는 가장 가까운 조상이 기준이 됩니다. 뷰포트에 고정할 컨트롤에는 `fixed`를 사용합니다. 변형을 적용한 조상이 컨테이닝 블록이 될 수 있으므로 함께 스크롤된다면 조상을 확인하세요.
+흐름에서 공간을 차지하지 않고 겹쳐야 할 때는 `absolute`를 씁니다. 절대 위치 지정의 컨테이닝 블록을 만드는 가장 가까운 조상이 기준이 됩니다. 뷰포트에 고정할 컨트롤에는 `fixed`를 사용합니다. [변환을 적용한 조상이 컨테이닝 블록이 될 수 있으므로](/learn-css/fixed-inside-transform) 함께 스크롤된다면 조상을 확인하세요.
 
 <Diagram lesson="position" title="B의 위치는 어느 상자가 결정하나요?" alt="A가 static이면 B는 바깥 프레임 오른쪽 위에 놓입니다. A를 relative로 바꾸면 B가 A의 오른쪽 위로 이동합니다." caption="두 오프셋은 8px로 유지되고 컨테이닝 블록만 바뀝니다." />
 
 ## 직접 해 보기 \{#try\}
 
 <Lab client:visible lesson="position" title="B의 위치는 어느 상자가 결정하나요?" caption="A를 relative로 바꿔 보세요. 바깥 프레임이 그대로인 동안 B가 움직입니다." />
+
+## 인셋을 그대로 두고 너비 바꾸기 \{#move-anchor\}
+
+A를 `static`으로 두고 128px과 208px을 차례로 선택하세요. A는 가운데에서 양옆으로 넓어집니다. B는 `relative`라고 표시된 바깥 프레임의 모서리에 머뭅니다. 마크업에서 B는 A의 자식이지만 이 상태의 A는 B의 위치 기준을 만들지 않습니다.
+
+A를 `relative`로 바꾸고 다시 너비를 조절하세요. 이제 B가 A의 오른쪽 위 모서리를 따라 움직입니다. A는 가운데 정렬 상태라서 너비가 80px 늘면 오른쪽 끝이 40px 이동합니다. 그 끝과 B의 간격은 여전히 8px입니다. 실제 앱에서 다른 상자가 움직인다면 조상 요소를 따라 올라가며 살펴보세요.
 
 ## 네이티브 CSS \{#css\}
 
@@ -32,8 +38,179 @@ import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
 긴 제목으로 시험합니다. 배지가 글자를 가리면 공간을 확보하거나 Flexbox로 두 항목을 모두 흐름에 남겨 둡니다.
 
+## 일반 흐름에서 상자 세 개 비교하기 \{#reserved-space\}
+
+A, B, C를 높이 32px씩 마진 없이 세로로 쌓고 B에 `top: 12px`을 지정합니다. 정적 위치에서는 B가 여전히 32px에서 시작합니다. B를 `relative`로 바꾸면 화면의 윗변은 44px로 이동하지만 C는 전처럼 64px에서 시작합니다. 부모 높이도 96px 그대로입니다. B의 아래쪽 12px이 C의 시작 부분과 겹칩니다.
+
+위치 지정 방식만 `absolute`로 바꿔 보세요. B가 일반 흐름을 벗어나 위치 기준이 된 부모의 윗변에서 12px 아래에 놓입니다. C는 32px로 올라가고 부모 높이는 64px이 됩니다. 배지 글자에 맞춰 자리를 확보해야 한다면 부모 높이의 변화를 단서로 삼아 배지를 흐름 안에 두는 방식도 고려하세요.
+
+```html
+<div class="stack"><div>A</div><div class="pin">B</div><div>C</div></div>
+```
+
+```css
+.stack { position: relative; }
+.stack > div { height: 32px; }
+.stack > .pin {
+  position: relative;
+  top: 12px;
+  background: rgb(80 144 224 / 25%);
+}
+```
+
+## 테두리 안쪽부터 측정하기 \{#padding-reference\}
+
+위치가 지정된 일반 블록은 보통 패딩 상자를 절대 위치 지정의 컨테이닝 블록으로 제공합니다. 카드의 전체 너비를 240px, 테두리를 4px, 패딩을 16px로 맞추세요. 마진이 없는 배지에 `right: 8px`을 주면 배지 오른쪽 끝은 카드 바깥쪽에서 12px 떨어집니다. 테두리 4px에 인셋 8px을 더한 값입니다. 배지는 패딩 영역과 겹칠 수 있습니다.
+
+`right: 10%`로 바꿔 보세요. 패딩 상자 너비가 232px이므로 인셋은 약 23.2px입니다. 카드 바깥쪽까지는 약 27.2px이 됩니다. 디자인에서 본문 열을 기준으로 잰 거리라면 패딩을 계산에 넣거나 안쪽에 별도 기준 요소를 두세요.
+
+```html
+<article class="card">A <span class="badge">B</span></article>
+```
+
+```css
+.card {
+  box-sizing: border-box;
+  position: relative;
+  width: 240px;
+  border: 4px solid;
+  padding: 16px;
+}
+
+.badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+}
+```
+
+[기술 자료 · www.w3.org](https://www.w3.org/TR/css-position-3/#def-cb)
+
+## 절대 위치를 지정해도 그대로인 것처럼 보일 때 \{#auto-insets\}
+
+두 형제 블록 사이의 B를 절대 위치로 지정하고 인셋을 모두 제거해 보세요. 이 단순한 블록 레이아웃에서 브라우저는 B가 일반 흐름에 있었다면 놓였을 자리를 바탕으로 정적 위치를 정합니다. B가 여전히 A 바로 아래에 보일 수 있습니다. 단서는 C입니다. C의 윗변은 위로 이동했으므로 B가 그대로처럼 보여도 C를 덮을 수 있습니다.
+
+`top: 0`을 명시해 B가 부모 상단으로 이동하는지 보세요. 다시 선언을 없애고 부모를 그리드나 플렉스 컨테이너로 바꾸세요. 배치 방식과 정렬이 정적 위치에 영향을 줄 수 있습니다. 기본 위치에 기대 아이콘을 모서리에 놓으면 나중에 레이아웃이 바뀔 때 어긋나기 쉽습니다.
+
+## 양쪽 끝으로 너비 정하기 \{#opposing-edges\}
+
+이미지 위에 설명을 가로로 펼치려면 일반 비대체 블록에 `left: 16px`과 `right: 24px`을 주고 너비는 자동으로 둡니다. 마진이나 추가 제약이 없는 240px 컨테이닝 블록에서 설명 상자의 바깥 너비는 200px입니다. 이미지 래퍼가 넓어지면 상자도 넓어지고 양쪽 간격은 그대로 유지됩니다.
+
+설명에 패딩과 테두리가 없는 상태로 `width: 48px`을 더하세요. 세 가지 조건을 동시에 만족할 수 없습니다. 가로쓰기에서 왼쪽에서 오른쪽으로 흐르는 컨테이너의 기본 정렬은 왼쪽을 우선해 상자가 16px에서 시작합니다. 컨테이닝 블록이 오른쪽에서 왼쪽으로 흐르면 오른쪽이 우선되어 상자의 왼쪽 끝은 왼쪽에서 168px 떨어집니다.
+
+```html
+<div class="photo"><span>A</span></div>
+```
+
+```css
+.photo {
+  position: relative;
+  width: 240px;
+  height: 120px;
+}
+
+.photo > span {
+  position: absolute;
+  left: 16px;
+  right: 24px;
+  bottom: 8px;
+  background: silver;
+  color: #222;
+}
+```
+
+[기술 자료 · www.w3.org](https://www.w3.org/TR/css-position-3/#abspos-layout)
+
+## 물리적인 모서리와 줄 끝 중에서 선택하기 \{#direction-aware\}
+
+제목 끝에 붙는 알림 수는 문서 방향에 따라 반대쪽으로 옮겨야 할 수 있습니다. 물리적인 인셋을 `inset-block-start: 8px`과 `inset-inline-end: 8px`으로 교체하고 카드에 `dir="rtl"`을 지정하세요. 가로쓰기에서는 배지가 왼쪽 위에 놓입니다. 방향을 `ltr`로 돌리면 오른쪽 위로 돌아옵니다.
+
+사진 오른쪽 끝을 가리키는 표시라면 모든 언어에서 같은 자리에 있어야 할 수 있습니다. 이 디자인에는 `right`를 유지하세요. 논리 방향으로 교체하는 실험을 할 때는 기존 물리 방향 선언을 먼저 제거하세요. 양쪽 끝을 동시에 지정하거나 같은 변에 선언 두 개가 경쟁하는 상황을 막을 수 있습니다.
+
+## 고정한 버튼이 패널과 함께 스크롤되는 이유 \{#fixed-descendant\}
+
+일반 카드 안에 고정 위치 버튼을 넣고 문서를 스크롤해 보세요. 카드가 `relative`인 것만으로는 버튼의 기준이 달라지지 않습니다. `top: 8px`이면 뷰포트 상단 근처에 남습니다. 이제 카드에 `transform: translateY(0)`을 추가하세요. 움직이는 픽셀은 없지만 이 값은 고정 위치 자손을 위한 컨테이닝 블록을 만듭니다. 카드가 화면 위로 스크롤되면 버튼도 같이 사라질 수 있습니다.
+
+개발자 도구에서 변환을 잠시 꺼 보세요. 버튼이 원위치로 돌아오면 어떤 영역의 동작인지 정하세요. 페이지 전체에 쓰는 동작은 변환이 적용된 하위 트리 밖으로 옮깁니다. 카드 안에 있어야 하는 동작이라면 자식을 절대 위치로 지정하는 쪽이 관계를 더 분명히 보여 줍니다.
+
+```html
+<article class="story">A <button type="button">B</button></article>
+```
+
+```css
+.story {
+  position: relative;
+  transform: translateY(0);
+  width: 240px;
+  min-height: 150vh;
+}
+
+.story > button {
+  position: fixed;
+  top: 8px;
+  right: 8px;
+}
+```
+
+[기술 자료 · www.w3.org](https://www.w3.org/TR/css-transforms-1/#transform-rendering)
+
+## 가운데 정렬에 쓰는 두 백분율의 기준 \{#two-percentages\}
+
+너비 240px, 높이 120px인 카드에서 배지의 마진이 없다면 `left: 50%`와 `top: 50%`가 배지의 왼쪽 위 모서리를 가로 120px, 세로 60px에 놓습니다. [배지 중심은 아직 카드 중심보다 오른쪽 아래에 있습니다](/learn-css/absolute-lost-center). 이 인셋의 백분율은 컨테이닝 블록 크기를 기준으로 합니다.
+
+일반 HTML 배지가 48px × 32px이라면 `translate(-50%, -50%)`로 왼쪽으로 24px, 위로 16px 움직입니다. 이 백분율은 배지 자체의 변환 기준 상자를 사용합니다. 이제 왼쪽 위 모서리는 가로 96px, 세로 44px입니다. 애니메이션도 transform을 쓴다면 최종 스타일에 두 변환이 모두 남는지 확인하세요.
+
+```html
+<div class="cover"><span>B</span></div>
+```
+
+```css
+.cover {
+  position: relative;
+  width: 240px;
+  height: 120px;
+}
+
+.cover > span {
+  position: absolute;
+  width: 48px;
+  height: 32px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+```
+
+## 배지가 내용을 덮어도 되는지 판단하기 \{#long-labels\}
+
+한 자리 숫자 배지를 ‘확인을 기다리는 중입니다’처럼 긴 상태 문구로 바꿔 보세요. 두 줄로 넘어가는 제목을 넣고 글자 크기도 키워 보세요. 양쪽 다 정보를 전달한다면 동시에 읽을 수 있어야 합니다. 고정 패딩으로 공간을 비워 두는 방법은 배지가 얼마나 넓어질지 알 때만 적합합니다.
+
+제목과 상태 문구가 모두 길어질 수 있다면 아래처럼 줄을 바꿀 수 있게 배치하세요. 둘 다 일반 흐름에 남아 상태 문구가 다음 줄로 이동할 수 있고 긴 식별자도 상자 안에서 줄을 나눌 수 있습니다. 지도 마커처럼 실제로 겹쳐야 할 때 절대 위치를 활용하세요. 마커가 컨트롤이기도 하다면 키보드 포커스가 잘 보이는지도 확인하세요.
+
+```html
+<div class="summary">
+  <strong>Order 1634</strong>
+  <span>Waiting for confirmation</span>
+</div>
+```
+
+```css
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+```
+
 ## 관련 자료 \{#related\}
 
+- [CSS inset 속성](/learn-css/inset)
+- [CSS inset-inline-end 속성](/learn-css/inset-inline-end)
+- [쌓임 맥락이 z-index에 미치는 영향](/learn-css/z-index)
 - [position sticky가 작동하지 않는 이유는 무엇인가요?](/learn-css/sticky)
 - [CSS 학습](/learn-css)
 - [선언](/reference/rules/declarations)

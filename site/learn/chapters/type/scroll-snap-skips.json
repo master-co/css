@@ -1,0 +1,133 @@
+[
+  {
+    "id": "probe-the-middle",
+    "en": [
+      "Test the middle of the list",
+      "Each hour in this list takes up 70px. Pause just short of the next row. If the list returns to 08:00 or jumps to 10:00 even when you move slowly, check which rows supply snap positions.",
+      "The selector `div:nth-child(odd)` catches the first and third rows. With `none` on the second, only 0 and 140px are available. Applying `(scroll-snap-align:start)` to the 09:00 row adds the missing 70px stop. The total scroll distance is still 140px."
+    ],
+    "tw": [
+      "測試清單中段",
+      "清單中每個小時占 70px。在快要到達下一列時放手。如果慢慢捲動也會回到 08:00 或跳到 10:00，請檢查有哪些列提供吸附點。",
+      "選擇器 `div:nth-child(odd)` 會選到第一列和第三列。第二列設為 `none` 時，只能停在 0 和 140px。把 `(scroll-snap-align:start)` 套用到 09:00 那列，便能補上 70px 的吸附點。可捲動的總距離仍是 140px。"
+    ],
+    "cn": [
+      "测试列表中段",
+      "列表中每个小时占 70px。在快要到达下一行时松手。如果慢慢滚动也会回到 08:00 或跳到 10:00，请检查哪些行提供了吸附点。",
+      "选择器 `div:nth-child(odd)` 会选中第一行和第三行。第二行设为 `none` 时，只能停在 0 和 140px。把 `(scroll-snap-align:start)` 应用到 09:00 那一行，就能补上 70px 的吸附点。可滚动的总距离仍是 140px。"
+    ],
+    "ja": [
+      "リストの途中で試す",
+      "一覧で各時刻の行は 70px あります。次の行に届く少し手前で指を離します。ゆっくり移動しても 08:00 に戻ったり 10:00 に飛んだりしたら、どの行にスナップ位置があるか調べます。",
+      "セレクター `div:nth-child(odd)` は 1 行目と 3 行目に一致します。2 行目が `none` なら候補は 0 と 140px だけです。09:00 の行に `(scroll-snap-align:start)` を指定すると 70px の位置が加わります。移動できる総距離は 140px のままです。"
+    ],
+    "ko": [
+      "목록 중간에서 시험하기",
+      "이 목록에서 한 시간은 70px을 차지합니다. 다음 행에 닿기 조금 전에 손을 뗍니다. 천천히 움직여도 08:00로 돌아가거나 10:00로 넘어가면 어느 행에 스냅 위치가 있는지 살펴봅니다.",
+      "`div:nth-child(odd)` 선택자는 첫째 행과 셋째 행을 선택합니다. 둘째 행이 `none`이면 0과 140px에만 멈출 수 있습니다. 09:00 행에 `(scroll-snap-align:start)`를 적용하면 빠졌던 70px 지점이 생깁니다. 전체 스크롤 거리는 여전히 140px입니다."
+    ],
+    "th": [
+      "ทดสอบตรงกลางรายการ",
+      "แต่ละชั่วโมงในรายการนี้ใช้พื้นที่ 70px ลองปล่อยมือก่อนถึงแถวถัดไปเล็กน้อย หากค่อย ๆ เลื่อนแล้วยังกลับไปที่ 08:00 หรือข้ามไป 10:00 ให้ตรวจว่าแถวใดบ้างที่มีจุดสแนป",
+      "ซีเล็กเตอร์ `div:nth-child(odd)` เลือกแถวแรกกับแถวที่สาม ถ้าแถวที่สองใช้ `none` จะหยุดได้เฉพาะที่ 0 กับ 140px ใช้ `(scroll-snap-align:start)` ที่แถว 09:00 เพื่อเพิ่มจุดที่ขาดไปตรง 70px ระยะเลื่อนรวมยังคงเป็น 140px"
+    ]
+  },
+  {
+    "id": "wrong-axis",
+    "en": [
+      "Match the two axes",
+      "In the computed styles for the missing row, look for a pair of values. In horizontal writing the first controls vertical snapping, the second horizontal snapping. A row with `none start` can't stop a list that snaps along `y`.",
+      "For a vertical timetable choose `start none`. Use a selector that includes all the time slots, even if alternating backgrounds use a narrower selector. Resize the text and check again. A fixed scroll step of 70px will drift once an appointment breaks onto another line."
+    ],
+    "tw": [
+      "讓兩條軸對上",
+      "查看缺少吸附點那列的計算樣式，找出成對的值。在橫排文字中，第一個控制垂直吸附，第二個控制水平吸附。設為 `none start` 的列無法讓沿 `y` 軸吸附的清單在此停下。",
+      "直向捲動的時刻表可選 `start none`。讓選擇器涵蓋所有時段，即使交錯背景只選取部分時段。放大文字後再檢查一次。只要行程名稱多換一行，固定每次捲動 70px 就會偏離。"
+    ],
+    "cn": [
+      "对齐两个轴",
+      "查看缺少吸附点那一行的计算样式，找出成对的值。在横排文字中，第一个控制垂直吸附，第二个控制水平吸附。设为 `none start` 的行无法让沿 `y` 轴吸附的列表在这里停下。",
+      "纵向滚动的时间表可选 `start none`。让选择器覆盖所有时段，即使交替背景只选取部分时段。放大文字后再检查一次。只要日程名称多换一行，固定每次滚动 70px 就会偏离。"
+    ],
+    "ja": [
+      "軸の指定を合わせる",
+      "止まらない行の計算済みスタイルで値が 2 つないか確認します。横書きなら最初の値が縦方向、次の値が横方向のスナップを制御します。`none start` の行には `y` 軸でスナップするリストを止められません。",
+      "縦に移動する時刻表なら `start none` を選びます。背景の色分けで一部だけを選んでも、スナップ用のセレクターは全時間帯に一致させます。文字を拡大して再確認します。予定が折り返すと、毎回 70px ずつ移動する仕組みでは位置がずれてきます。"
+    ],
+    "ko": [
+      "두 축 맞추기",
+      "빠진 행의 계산된 스타일에 값이 두 개 있는지 살펴봅니다. 가로쓰기에서는 첫 값이 세로 스냅, 둘째 값이 가로 스냅을 제어합니다. `none start`가 지정된 행에는 `y`축으로 스냅하는 목록을 멈출 수 없습니다.",
+      "세로로 스크롤하는 시간표라면 `start none`을 고릅니다. 배경색은 일부만 골라 교대로 칠하더라도 스냅 선택자에는 모든 시간대를 포함합니다. 글자를 키워 다시 확인합니다. 일정이 다음 줄로 넘어가면 매번 70px씩 이동하는 방식은 행과 어긋나기 시작합니다."
+    ],
+    "th": [
+      "ตั้งค่าให้ตรงแกน",
+      "ดูว่ารูปแบบที่คำนวณแล้วของแถวที่หายไปมีค่าสองค่าหรือไม่ ในโหมดเขียนแนวนอน ค่าแรกควบคุมการสแนปแนวตั้ง ค่าที่สองควบคุมแนวนอน แถวที่ใช้ `none start` จึงไม่ทำให้รายการที่สแนปตามแกน `y` หยุดได้",
+      "ตารางเวลาที่เลื่อนแนวตั้งใช้ `start none` เลือกให้ครบทุกช่วงเวลาแม้ซีเล็กเตอร์สำหรับลงสีพื้นสลับแถวจะเลือกเพียงบางแถว ขยายข้อความแล้วตรวจอีกครั้ง เมื่อข้อความนัดหมายตัดขึ้นบรรทัดใหม่ ตำแหน่งที่เลื่อนครั้งละ 70px จะเริ่มคลาดเคลื่อน"
+    ],
+    "css": ".agenda {\n  height: 70px;\n  overflow-y: auto;\n  scroll-snap-type: y mandatory;\n}\n\n.agenda div {\n  min-height: 70px;\n  scroll-snap-align: start none;\n}\n\n.agenda > div:nth-child(odd) {\n  background: #dff6ea;\n  color: #173d36;\n}",
+    "html": "<section class=\"agenda\" tabindex=\"0\" aria-label=\"Agenda\">\n  <div>08:00 Check in</div>\n  <div>09:00 Studio tour</div>\n  <div>10:00 Coffee</div>\n</section>",
+    "source": "https://www.w3.org/TR/css-scroll-snap-1/#scroll-snap-align"
+  },
+  {
+    "id": "missing-room",
+    "en": [
+      "Check how far the list can move",
+      "If the last few rows all seem to stop together, compare `scrollHeight` with `clientHeight`. For a 210px list in a 120px window the maximum offset is 90px. Aligning 10:00 at 140px is impossible even with a valid snap point. The browser moves to the limit instead.",
+      "For a picker that must place the last hour at the top, add the missing 50px of actual space after that row. For an ordinary schedule it may be enough to show the whole 10:00 row and the last 50px of the 09:00 row."
+    ],
+    "tw": [
+      "確認清單能捲多遠",
+      "如果最後幾列似乎全停在同一處，請比較 `scrollHeight` 和 `clientHeight`。210px 的清單放進 120px 的可視範圍，最大偏移量為 90px。即使吸附點有效，也無法在 140px 處對齊 10:00，瀏覽器會捲到極限。",
+      "若時間選擇器必須把最後一個時段放在頂端，就在該列後方補上缺少的 50px 實際空間。一般行程表能看見完整的 10:00 那列和 09:00 那列的最後 50px，可能就夠了。"
+    ],
+    "cn": [
+      "确认列表能滚多远",
+      "如果最后几行似乎全停在同一处，请比较 `scrollHeight` 和 `clientHeight`。210px 的列表放进 120px 的可视范围，最大偏移量为 90px。即使吸附点有效，也无法在 140px 处对齐 10:00，浏览器会滚到极限。",
+      "如果时间选择器必须把最后一个时段放在顶部，就在该行后方补上缺少的 50px 实际空间。普通日程表能看到完整的 10:00 那一行和 09:00 那一行的最后 50px，可能就足够了。"
+    ],
+    "ja": [
+      "リストの移動範囲を確認する",
+      "最後の数行が同じ位置に止まるように見えたら、`scrollHeight` と `clientHeight` を比べます。210px のリストを 120px の枠に収めた場合、移動の上限は 90px です。スナップ位置が有効でも 140px まで進んで 10:00 を上端に置けないので、ブラウザーは上限で止まります。",
+      "最後の時間帯を上端に置く必要がある時刻選択欄なら、その行の後ろに不足する 50px の空間を足します。普通の予定表なら 10:00 の行全体と 09:00 の行の下 50px が見えれば十分なこともあります。"
+    ],
+    "ko": [
+      "목록의 이동 범위 확인하기",
+      "마지막 몇 행이 모두 같은 곳에서 멈추는 것 같다면 `scrollHeight`와 `clientHeight`를 비교합니다. 120px 창에 210px 목록을 표시하면 최대 스크롤 거리는 90px입니다. 유효한 스냅 지점이 있어도 140px에서 10:00를 맞출 수 없어 브라우저는 끝까지만 이동합니다.",
+      "마지막 시간대를 위에 맞춰야 하는 시간 선택기라면 해당 행 뒤에 모자란 50px만큼 실제 공간을 더합니다. 일반 일정표라면 10:00 행 전체와 09:00 행의 마지막 50px이 보이는 것으로 충분할 수 있습니다."
+    ],
+    "th": [
+      "ตรวจระยะที่เลื่อนได้",
+      "ถ้าแถวท้าย ๆ ดูเหมือนหยุดที่เดียวกัน ให้เทียบ `scrollHeight` กับ `clientHeight` รายการสูง 210px ในช่องสูง 120px เลื่อนได้มากสุด 90px จึงไปถึง 140px เพื่อจัด 10:00 ชิดบนไม่ได้แม้มีจุดสแนปที่ถูกต้อง เบราว์เซอร์จะเลื่อนไปจนสุดระยะที่ทำได้",
+      "หากช่องเลือกเวลาต้องแสดงช่วงสุดท้ายชิดบน ให้เพิ่มพื้นที่จริงอีก 50px หลังแถวนั้น สำหรับตารางทั่วไป การแสดงแถว 10:00 เต็มแถวกับ 50px สุดท้ายของแถว 09:00 อาจเพียงพอแล้ว"
+    ],
+    "source": "https://www.w3.org/TR/css-scroll-snap-1/#unreachable"
+  },
+  {
+    "id": "nested-row",
+    "en": [
+      "Inspect the wrapper around one row",
+      "Suppose only the studio tour gets an `article` wrapper with `overflow: hidden` to trim a cover image. That wrapper becomes a nearer scroll container. An alignment on the tour inside it can no longer supply a stop to the timetable. Try moving the alignment to the wrapper and repeating the same slow scroll."
+    ],
+    "tw": [
+      "檢查單列的外層容器",
+      "假設只有工作室導覽為了裁切封面圖，多包了一層設有 `overflow: hidden` 的 `article`。這層會成為更近的捲動容器，裡面導覽項目的對齊設定就無法再為時刻表提供吸附點。試著把對齊設定移到這層容器上，再用同樣的速度慢慢捲動。"
+    ],
+    "cn": [
+      "检查单行的外层容器",
+      "假设只有工作室参观活动为了裁剪封面图，多包了一层设有 `overflow: hidden` 的 `article`。这一层会成为更近的滚动容器，里面参观活动的对齐设置就无法再为时间表提供吸附点。试着把对齐设置移到这层容器上，再用同样的速度慢慢滚动。"
+    ],
+    "ja": [
+      "1 行だけを囲む要素を調べる",
+      "スタジオ見学だけ画像を切り抜くために `overflow: hidden` の `article` 要素で囲んだとします。この要素がより近いスクロールコンテナーになり、中の見学項目の整列指定は時刻表にスナップ位置を提供しなくなります。整列指定を囲み要素に移し、同じようにゆっくり動かします。"
+    ],
+    "ko": [
+      "한 행만 감싸는 요소 확인하기",
+      "스튜디오 견학만 표지 이미지를 자르려고 `overflow: hidden`이 지정된 `article` 요소로 감쌌다고 가정합니다. 이 요소가 더 가까운 스크롤 컨테이너가 되어 안쪽 견학 항목의 정렬 지정이 시간표에 스냅 지점을 제공할 수 없게 됩니다. 정렬 지정을 감싸는 요소로 옮기고 천천히 다시 스크롤합니다."
+    ],
+    "th": [
+      "ตรวจองค์ประกอบที่ครอบเฉพาะแถว",
+      "สมมติว่าเฉพาะรายการเยี่ยมชมสตูดิโอมี `article` ครอบอยู่และใช้ `overflow: hidden` เพื่อตัดภาพปก องค์ประกอบนี้กลายเป็นคอนเทนเนอร์เลื่อนที่ใกล้กว่า การจัดแนวรายการด้านในจึงไม่สร้างจุดสแนปให้ตารางเวลา ลองย้ายการจัดแนวไปไว้ที่องค์ประกอบครอบแล้วค่อย ๆ เลื่อนซ้ำ"
+    ],
+    "source": "https://www.w3.org/TR/css-scroll-snap-1/#captures-snap-positions"
+  }
+]

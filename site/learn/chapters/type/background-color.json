@@ -1,0 +1,230 @@
+[
+  {
+    "id": "through-glass",
+    "en": [
+      "Trace the gold through the panel",
+      "Inspect the panel before switching its color. The parent paints gold across the whole region behind the panel, including the strip visible outside the panel’s border. The panel’s own background starts fully transparent. The gold in the middle and the gold around the edge come from a single box.",
+      "Now make the panel opaque. Its border, text and dimensions stay put. Only the region the panel paints covers the gold. If the parent carried a stripe pattern, you would see the same uninterrupted stripes through the transparent version. Copying the parent’s solid color onto the child would hide those stripes."
+    ],
+    "tw": [
+      "追蹤透過面板看見的金色",
+      "在切換顏色前檢查面板。父元素在面板後方整片區域塗上金色，也包含面板框線外露出的那一圈。面板自己的背景起初完全透明。中間和邊緣的金色都是同一個盒子畫出來的。",
+      "現在讓面板變成不透明。框線、文字與尺寸都維持原狀，只有面板繪製的區域會蓋住金色。如果父元素有條紋圖案，透明版本會透出連續的條紋。把父元素的純色複製到子元素，反而會遮住那些條紋。"
+    ],
+    "cn": [
+      "追踪透过面板看到的金色",
+      "在切换颜色前检查面板。父元素在面板后方整片区域涂上金色，也包含面板边框外露出的那一圈。面板自己的背景起初完全透明。中间和边缘的金色都由同一个盒子绘制。",
+      "现在让面板变成不透明。边框、文字和尺寸都保持原状，只有面板绘制的区域会盖住金色。如果父元素有条纹图案，透明版本会透出连续的条纹。把父元素的纯色复制到子元素，反而会遮住那些条纹。"
+    ],
+    "ja": [
+      "パネルから透ける金色をたどる",
+      "色を切り替える前にパネルを調べます。親要素はパネルの背後全体を金色で塗り、枠の外に見える帯も含んでいます。パネル自身の背景は初め完全に透明です。中央の金色も端の金色も一つのボックスから来ています。",
+      "パネルを不透明にします。枠線も文字も寸法もそのままで、パネルが塗る領域だけが金色を覆います。親にしま模様があれば、透明なパネル越しに連続したしまが見えます。親の単色の背景色を子にコピーすると、そのしまは隠れます。"
+    ],
+    "ko": [
+      "패널을 통해 보이는 금색 추적하기",
+      "색을 바꾸기 전에 패널을 살펴봅니다. 부모는 패널의 테두리 바깥에 보이는 띠까지 포함해 패널 뒤 영역 전체를 금색으로 칠합니다. 패널 자체의 배경은 처음에 완전히 투명합니다. 가운데 금색과 가장자리의 금색은 하나의 상자에서 나옵니다.",
+      "이제 패널을 불투명하게 만듭니다. 테두리, 텍스트, 크기는 그대로이고 패널이 칠하는 영역만 금색을 덮습니다. 부모에 줄무늬가 있었다면 투명한 패널을 통해 줄무늬가 끊김 없이 보입니다. 부모의 단색 배경을 자식에 복사하면 그 줄무늬가 가려집니다."
+    ],
+    "th": [
+      "ไล่ดูสีทองที่มองผ่านแผง",
+      "ตรวจแผงก่อนเปลี่ยนสี องค์ประกอบแม่ระบายสีทองทั่วพื้นที่หลังแผง รวมถึงแถบที่มองเห็นนอกเส้นขอบแผง พื้นหลังของแผงเองโปร่งใสทั้งหมดในตอนแรก สีทองตรงกลางและสีทองรอบขอบมาจากกล่องเดียวกัน",
+      "จากนั้นทำให้แผงทึบ เส้นขอบ ข้อความ และขนาดยังคงเดิม เฉพาะบริเวณที่แผงระบายเท่านั้นที่บังสีทอง ถ้าองค์ประกอบแม่มีลายทาง จะเห็นแถบต่อเนื่องผ่านแผงโปร่งใส หากคัดลอกสีพื้นเรียบขององค์ประกอบแม่มาใส่องค์ประกอบลูก ลายทางเหล่านั้นจะถูกบัง"
+    ]
+  },
+  {
+    "id": "base-options",
+    "keys": [
+      "transparent",
+      "#beefed",
+      "rgb(190 239 237 / 70%)",
+      "currentColor",
+      "inherit"
+    ],
+    "en": [
+      "Choose the source of the fill",
+      "Let the backdrop show through. This initial value still allows the box to receive pointer input and participate in layout.",
+      "Supply an opaque base. In this example it covers the gold and provides a predictable surface for the dark lettering.",
+      "Keep the pale turquoise at 70% opacity. The backing color still contributes 30% where the panel covers it, while the foreground can remain opaque.",
+      "Reuse the element’s foreground color. Good for an empty swatch or a small rule. Text on the same box could disappear into its own background.",
+      "Copy the parent’s computed background color. This excludes its images, so a solid fallback color may suddenly become visible on the child."
+    ],
+    "tw": [
+      "選擇填色來源",
+      "讓後方的內容透出來。使用這個初始值時，盒子仍然可以接收指標輸入，也仍參與排版。",
+      "提供不透明的底色。範例中它會蓋住金色，替深色文字提供穩定的背景。",
+      "讓淺藍綠色保有 70% 的不透明度。面板覆蓋處的底色仍貢獻 30%，前景則可以完全不透明。",
+      "重用元素的前景色，適合空白色票或小分隔線。同一盒子裡的文字可能跟自己的背景融為一體。",
+      "複製父元素算出的背景顏色。這不包含背景圖片，因此原本用於備援的純色可能突然出現在子元素上。"
+    ],
+    "cn": [
+      "选择填色来源",
+      "让后面的内容透出来。使用这个初始值时，盒子仍然可以接收指针输入，也仍参与布局。",
+      "提供不透明的底色。示例中它会盖住金色，为深色文字提供稳定的背景。",
+      "让浅蓝绿色保持 70% 的不透明度。面板覆盖处的底色仍贡献 30%，前景则可以完全不透明。",
+      "复用元素的前景色，适合空白色样或小分隔线。同一个盒子里的文字可能跟自己的背景融为一体。",
+      "复制父元素计算出的背景颜色。这不包含背景图片，因此原本作为回退值的纯色可能突然出现在子元素上。"
+    ],
+    "ja": [
+      "塗りの元を選ぶ",
+      "背後を透かします。この初期値でもボックスはポインター入力を受け取ることができ、レイアウトにも参加します。",
+      "不透明な下地を指定します。例では金色を覆い、濃い色の文字の背景を一定に保ちます。",
+      "淡い青緑の不透明度を 70% にします。パネルが覆う部分でも下地の色が 30% 残り、前景は不透明に保てます。",
+      "要素自身の前景色を使います。空の色見本や小さな罫線に向いています。同じボックスの文字は背景に溶け込むおそれがあります。",
+      "親の背景色の計算値をコピーします。画像は含まれないので、下地用の単色が子要素では表に出ることがあります。"
+    ],
+    "ko": [
+      "채울 색의 출처 선택하기",
+      "뒤쪽이 비치게 합니다. 이 초깃값을 사용해도 상자는 포인터 입력을 받을 수 있고 레이아웃에도 참여합니다.",
+      "불투명한 바탕색을 지정합니다. 예제에서는 금색을 덮고 어두운 글자에 일정한 배경을 제공합니다.",
+      "연한 청록색의 불투명도를 70%로 둡니다. 패널이 덮는 부분에도 바탕색이 30% 반영되며 전경은 불투명하게 유지할 수 있습니다.",
+      "요소 자신의 전경색을 재사용합니다. 빈 색상 견본이나 작은 구분선에 적합합니다. 같은 상자의 글자는 배경에 묻힐 수 있습니다.",
+      "부모 배경색의 계산값을 복사합니다. 이미지는 빠지므로 폴백으로 지정한 단색이 자식에서 갑자기 보일 수 있습니다."
+    ],
+    "th": [
+      "เลือกที่มาของสีพื้น",
+      "ให้มองทะลุเห็นฉากหลัง ค่าตั้งต้นนี้ยังให้กล่องรับอินพุตจากตัวชี้และร่วมจัดเลย์เอาต์ได้",
+      "ใส่สีพื้นทึบ ในตัวอย่างนี้สีจะบังสีทองและให้พื้นหลังคงที่แก่ตัวอักษรสีเข้ม",
+      "คงความทึบของสีเขียวอมฟ้าอ่อนไว้ที่ 70% สีด้านหลังยังมีส่วน 30% ในพื้นที่ใต้แผง ขณะที่สีพื้นหน้ายังคงทึบได้",
+      "ใช้สีพื้นหน้าขององค์ประกอบเอง เหมาะกับช่องตัวอย่างสีว่างหรือเส้นแบ่งเล็ก ๆ ข้อความในกล่องเดียวกันอาจกลืนไปกับพื้นหลัง",
+      "คัดลอกค่าสีพื้นหลังที่คำนวณแล้วขององค์ประกอบแม่ โดยไม่รวมภาพ สีพื้นเรียบที่ใช้สำรองจึงอาจปรากฏบนองค์ประกอบลูก"
+    ],
+    "source": "https://www.w3.org/TR/css-backgrounds-3/#background-color"
+  },
+  {
+    "id": "surface-edge",
+    "en": [
+      "Choose what shows under a transparent border",
+      "A 6px transparent border can look solid because the default background painting area extends under it. Both passes have the same base color and dimensions. The first paints that color all the way to the outer border edge. The second stops at the padding edge, so the gold shows through the border.",
+      "Try setting a rounded corner on both passes. The background follows the corresponding curve at each edge. Moving the clip inward does not change the space reserved by the border. If you expected a wider label, inspect the box model independently of its painted area."
+    ],
+    "tw": [
+      "決定透明框線底下露出什麼",
+      "6px 的透明框線可能看起來像實心，因為預設的背景繪製區域延伸到框線下方。兩張票的底色與尺寸相同。第一張一路填色到框線外緣，第二張停在內距外緣，因此框線會透出金色。",
+      "試著在兩張票上都設定圓角。背景會沿著各自邊緣的曲線繪製。把裁切範圍往內移，框線保留的空間不會改變。若原本預期標籤會變寬，請分開檢查盒模型與實際繪製的區域。"
+    ],
+    "cn": [
+      "决定透明边框下方露出什么",
+      "6px 的透明边框可能看起来像实心，因为默认的背景绘制区域延伸到边框下方。两张票的底色和尺寸相同。第一张一直填色到边框外缘，第二张停在内边距外缘，因此边框会透出金色。",
+      "试着在两张票上都设置圆角。背景会沿着各自边缘的曲线绘制。把裁剪范围向内移，边框保留的空间不会改变。如果原来预期标签会变宽，请分开检查盒模型和实际绘制的区域。"
+    ],
+    "ja": [
+      "透明な枠線の下に何を見せるか",
+      "6px の透明な枠線でも、既定の背景描画領域が枠の下まで延びるので塗りつぶしたように見えることがあります。二枚のパスは同じ背景色と寸法です。一枚目は枠の外縁まで塗ります。二枚目はパディングの外縁で止まるので、枠の部分に金色が透けます。",
+      "両方のパスの角を丸くしてみてください。背景は各辺の曲線に沿って描画されます。切り取り位置を内側に移しても枠線の占める空間は変わりません。ラベルが広がると思った場合はボックスモデルと描画領域を別々に調べます。"
+    ],
+    "ko": [
+      "투명한 테두리 밑에 보일 색 정하기",
+      "기본 배경 그리기 영역은 테두리 아래까지 이어지므로 6px의 투명한 테두리가 꽉 찬 것처럼 보일 수 있습니다. 두 승차권은 바탕색과 크기가 같습니다. 첫 번째는 테두리 바깥쪽 끝까지 칠하고 두 번째는 안쪽 여백의 바깥 가장자리에서 멈춰 테두리 부분에 금색이 비칩니다.",
+      "두 승차권의 모서리를 둥글게 바꿔 봅니다. 배경은 각 가장자리의 곡선을 따릅니다. 자르는 위치를 안쪽으로 옮겨도 테두리가 확보한 공간은 달라지지 않습니다. 레이블이 넓어질 것으로 기대했다면 상자 모델과 그리기 영역을 따로 검사합니다."
+    ],
+    "th": [
+      "เลือกสิ่งที่เห็นใต้เส้นขอบโปร่งใส",
+      "เส้นขอบโปร่งใสกว้าง 6px อาจดูเหมือนทึบเพราะพื้นที่ระบายพื้นหลังเริ่มต้นขยายไปใต้เส้นขอบ บัตรทั้งสองมีสีพื้นและขนาดเท่ากัน ใบแรกระบายไปถึงขอบนอกสุดของเส้นขอบ ใบที่สองหยุดที่ขอบนอกของระยะขอบด้านใน จึงเห็นสีทองผ่านเส้นขอบ",
+      "ลองทำมุมมนให้บัตรทั้งสอง พื้นหลังจะโค้งตามขอบแต่ละด้าน การขยับแนวตัดเข้ามาไม่เปลี่ยนพื้นที่ที่เส้นขอบกันไว้ หากคาดว่าป้ายจะกว้างขึ้น ให้ตรวจโมเดลกล่องแยกจากพื้นที่ที่ระบายสี"
+    ],
+    "css": ".passes {\n  background-color: #f5ddac;\n  color: #153453;\n}\n\n.passes div {\n  background-color: #beefed;\n  border: 6px solid transparent;\n  padding: 8px;\n}\n\n.passes .inset {\n  background-clip: padding-box;\n}",
+    "html": "<section class=\"passes\">\n  <div>Outbound</div>\n  <div class=\"inset\">Inbound</div>\n</section>",
+    "source": "https://www.w3.org/TR/css-backgrounds-3/#background-clip"
+  },
+  {
+    "id": "opaque-cover",
+    "en": [
+      "A color hidden by a gradient",
+      "The notice uses one solid color with a gradient on top. Only the first quarter of the gradient is opaque. Swap the base from warm yellow to pale turquoise and look at the right edge first. The left edge is still covered. A fully opaque gradient would conceal the entire change.",
+      "Disable just `background-image` in the inspector to test what happens if a photo fails to load or a gradient is unavailable. Keep the text readable on that base. Replacing a color declaration with the `background` shorthand would also reset the image and could hide the original cause of the problem."
+    ],
+    "tw": [
+      "被漸層蓋住的顏色",
+      "通知以純色打底，上方疊一層漸層。只有漸層前四分之一完全不透明。把底色從暖黃色換成淺藍綠色，先看右側邊緣。左側仍然被蓋住。完全不透明的漸層會讓整個變化都看不見。",
+      "在檢查器中只停用 `background-image`，測試相片載入失敗或無法顯示漸層時的效果。確保純色背景上的文字仍清楚。若把顏色宣告換成 `background` 簡寫，圖片也會被重設，可能讓原本的問題難以追查。"
+    ],
+    "cn": [
+      "被渐变盖住的颜色",
+      "通知以纯色打底，上方叠一层渐变。只有渐变前四分之一完全不透明。把底色从暖黄色换成浅蓝绿色，先看右侧边缘。左侧仍然被盖住。完全不透明的渐变会让整个变化都看不见。",
+      "在检查器中只停用 `background-image`，测试照片加载失败或无法显示渐变时的效果。确保纯色背景下文字仍然清晰。如果把颜色声明换成 `background` 简写，图片也会被重置，可能让原来的问题难以追查。"
+    ],
+    "ja": [
+      "グラデーションに隠れた色",
+      "通知は単色の上にグラデーションを重ねています。完全に不透明なのは最初の四分の一だけです。下地を温かみのある黄色から淡い青緑に変え、先に右端を見ます。左端は覆われたままです。グラデーション全体が不透明なら変化はどこにも見えません。",
+      "インスペクターで `background-image` だけを無効にし、写真の読み込みに失敗したときやグラデーションが使えないときの表示を確かめます。下地だけでも文字が読めるようにします。色の宣言を `background` 一括指定に替えると画像もリセットされ、元の問題の原因が分かりにくくなります。"
+    ],
+    "ko": [
+      "그라데이션에 가려진 색",
+      "알림은 단색 위에 그라데이션 한 겹을 올립니다. 그라데이션의 첫 4분의 1만 완전히 불투명합니다. 바탕색을 따뜻한 노란색에서 연한 청록색으로 바꾸고 오른쪽 끝부터 봅니다. 왼쪽 끝은 여전히 가려져 있습니다. 완전히 불투명한 그라데이션이라면 변화가 전혀 보이지 않습니다.",
+      "검사기에서 `background-image`만 비활성화해 사진을 불러오지 못하거나 그라데이션을 표시하지 못할 때를 시험합니다. 바탕색만 있을 때도 글자가 잘 읽혀야 합니다. 색상 선언을 `background` 단축 속성으로 대체하면 이미지까지 초기화돼 원래 문제의 원인을 숨길 수 있습니다."
+    ],
+    "th": [
+      "สีที่ไล่ระดับทับจนมองไม่เห็น",
+      "ประกาศนี้ใช้สีพื้นเรียบแล้ววางภาพไล่สีทับ เฉพาะหนึ่งในสี่ส่วนแรกของภาพที่ทึบทั้งหมด ลองเปลี่ยนสีพื้นจากเหลืองอุ่นเป็นเขียวอมฟ้าอ่อนแล้วดูขอบขวาก่อน ขอบซ้ายยังถูกบังอยู่ ถ้าภาพไล่สีทึบตลอดทั้งภาพจะไม่เห็นการเปลี่ยนสีเลย",
+      "ปิดเฉพาะ `background-image` ในเครื่องมือตรวจสอบเพื่อดูผลเมื่อโหลดภาพไม่ได้หรือแสดงภาพไล่สีไม่ได้ ให้ข้อความยังอ่านได้บนสีพื้นนั้น หากเปลี่ยนการประกาศสีเป็นพร็อพเพอร์ตีแบบย่อ `background` ภาพจะถูกรีเซ็ตด้วย ซึ่งอาจซ่อนสาเหตุเดิมของปัญหา"
+    ],
+    "css": ".notice {\n  padding: 1rem;\n  color: #153453;\n  background-color: #f5ddac;\n  background-image: linear-gradient(90deg, white 25%, transparent 75%);\n}",
+    "html": "<p class=\"notice\">Platform change</p>"
+  },
+  {
+    "id": "canvas-fill",
+    "en": [
+      "Why a short body can color the whole page",
+      "An ordinary block stops painting at its own background edge. The page canvas has special rules. In a typical HTML document, when the root element has a transparent background color and no background image, the browser can use the body’s background for the canvas. This can fill the screen even if the body contains just one sentence.",
+      "Outline the body and then give the `html` element a separate opaque color. The color outside the outline now comes from the root. For a color that should stop at the bottom of a short card or article, put it on that component directly."
+    ],
+    "tw": [
+      "為何很短的頁面內容也能塗滿整頁",
+      "一般區塊只畫到自己的背景邊緣，頁面畫布則有特殊規則。在一般 HTML 文件中，根元素的背景顏色透明而且沒有背景圖片時，瀏覽器可以把文件主體的背景用在整個畫布上。因此主體裡即使只有一句話，背景也能填滿螢幕。",
+      "替文件主體畫上外框，再給 `html` 元素另一個不透明的顏色。這時外框以外的顏色就來自根元素。如果顏色應該停在短卡片或文章的底部，請直接設在那個元件上。"
+    ],
+    "cn": [
+      "为什么很短的页面内容也能涂满整页",
+      "一般的块只画到自己的背景边缘，页面画布则有特殊规则。在一般 HTML 文档中，根元素的背景颜色透明而且没有背景图片时，浏览器可以把文档主体的背景用在整个画布上。因此主体里即使只有一句话，背景也能填满屏幕。",
+      "给文档主体画上轮廓，再给 `html` 元素另一个不透明的颜色。这时轮廓以外的颜色就来自根元素。如果颜色应该停在短卡片或文章的底部，请直接设在那个组件上。"
+    ],
+    "ja": [
+      "本文が短くても画面全体に色が付く理由",
+      "通常のブロックは自身の背景の端までを塗ります。ページのキャンバスには特別な規則があります。一般的な HTML 文書でルート要素の背景色が透明で背景画像がない場合、ブラウザーは文書本体の背景をキャンバス全体に使えます。本体が一文だけでも画面が埋まることがあります。",
+      "文書本体に輪郭線を引き、`html` 要素に別の不透明な色を付けます。輪郭線の外側はルートの色になります。短いカードや記事の下端で色を止めたいなら、その部品に直接指定します。"
+    ],
+    "ko": [
+      "본문이 짧아도 페이지 전체에 색이 칠해지는 이유",
+      "일반 블록은 자체 배경 가장자리까지만 칠합니다. 페이지 캔버스에는 특별한 규칙이 있습니다. 일반적인 HTML 문서에서 루트 요소의 배경색이 투명하고 배경 이미지가 없으면 브라우저가 문서 본문의 배경을 캔버스 전체에 사용할 수 있습니다. 본문이 한 문장뿐이어도 화면을 채울 수 있습니다.",
+      "본문에 윤곽선을 넣고 `html` 요소에 별도의 불투명한 색을 지정합니다. 이제 윤곽선 바깥은 루트의 색입니다. 짧은 카드나 글의 맨 아래에서 색이 끝나야 한다면 그 구성 요소에 직접 지정합니다."
+    ],
+    "th": [
+      "ทำไมเนื้อหาสั้น ๆ จึงทำให้ทั้งหน้ามีสีได้",
+      "บล็อกทั่วไปหยุดระบายที่ขอบพื้นหลังของตัวเอง แต่ผืนผ้าใบของหน้ามีกฎพิเศษ ในเอกสาร HTML ทั่วไป ถ้าองค์ประกอบรากมีสีพื้นหลังโปร่งใสและไม่มีภาพพื้นหลัง เบราว์เซอร์สามารถใช้พื้นหลังของส่วนเนื้อหาเอกสารกับผืนผ้าใบทั้งหน้าได้ จึงอาจเต็มจอแม้เนื้อหามีเพียงประโยคเดียว",
+      "ใส่เส้นรอบส่วนเนื้อหาเอกสารแล้วกำหนดสีทึบอีกสีให้ `html` ตอนนี้สีที่อยู่นอกเส้นรอบมาจากองค์ประกอบราก หากต้องการให้สีจบที่ด้านล่างของการ์ดสั้นหรือบทความ ให้กำหนดสีที่คอมโพเนนต์นั้นโดยตรง"
+    ],
+    "css": "body {\n  background-color: #beefed;\n  color: #153453;\n  outline: 1px dashed;\n}",
+    "html": "<p>One short notice.</p>",
+    "source": "https://www.w3.org/TR/css-backgrounds-3/#body-background"
+  },
+  {
+    "id": "empty-fill",
+    "en": [
+      "When an empty swatch has no area",
+      "An empty inline span can have a valid background color and still have zero width. Inspect the highlighted box. For a swatch beside a product name, use an inline block with explicit inline and block sizes. Include the color name in the text so someone choosing a finish can distinguish similar samples without relying on the painted square alone."
+    ],
+    "tw": [
+      "空白色票沒有面積時",
+      "空的行內元素即使背景顏色有效，寬度也可能為零。在檢查器裡查看標示出的盒子。產品名稱旁的色票可以使用行內區塊，並明確設定行內與區塊尺寸。文字中也要包含顏色名稱，讓挑選表面塗裝的人能辨認相近的樣本，無須只靠色塊判斷。"
+    ],
+    "cn": [
+      "空白色样没有面积时",
+      "空的行内元素即使背景颜色有效，宽度也可能为零。在检查器里查看高亮的盒子。产品名称旁的色样可以使用行内块，并明确设置行内与块尺寸。文字中也要包含颜色名称，让挑选表面涂装的人能辨认相近的样本，无须只靠色块判断。"
+    ],
+    "ja": [
+      "空の色見本に面積がないとき",
+      "空のインライン要素は背景色が有効でも幅がゼロになることがあります。インスペクターで強調表示したボックスを調べます。商品名の隣の色見本にはインラインブロックを使い、インラインとブロックの両方向のサイズを指定します。近い色の仕上げを四角い色見本だけに頼らず見分けられるよう、色名も文字で添えます。"
+    ],
+    "ko": [
+      "빈 색상 견본에 면적이 없을 때",
+      "빈 인라인 요소는 배경색이 유효해도 너비가 0일 수 있습니다. 검사기에서 강조된 상자를 확인합니다. 상품명 옆의 색상 견본에는 인라인 블록을 쓰고 인라인 크기와 블록 크기를 명시합니다. 마감 색상을 고를 때 색상 칸에만 의존하지 않고 비슷한 견본을 구분할 수 있도록 글로 색 이름도 표시합니다."
+    ],
+    "th": [
+      "เมื่อช่องตัวอย่างสีว่างไม่มีพื้นที่",
+      "องค์ประกอบอินไลน์ว่างอาจมีสีพื้นหลังที่ใช้ได้แต่ความกว้างเป็นศูนย์ ตรวจกล่องที่ไฮไลต์ในเครื่องมือตรวจสอบ สำหรับช่องตัวอย่างสีข้างชื่อสินค้า ให้ใช้อินไลน์บล็อกที่กำหนดขนาดตามแกนอินไลน์และบล็อกชัดเจน ใส่ชื่อสีในข้อความด้วยเพื่อให้คนที่เลือกสีพื้นผิวแยกตัวอย่างคล้ายกันได้โดยไม่ต้องอาศัยช่องสีเพียงอย่างเดียว"
+    ],
+    "css": ".chip {\n  display: inline-block;\n  inline-size: 1em;\n  block-size: 1em;\n  vertical-align: middle;\n  background-color: #00645e;\n}",
+    "html": "<span class=\"chip\"></span> Lagoon green"
+  }
+]

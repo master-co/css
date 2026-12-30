@@ -1,0 +1,129 @@
+[
+  {
+    "id": "pair-the-styles",
+    "keys": [
+      "dotted",
+      "solid",
+      "solid dashed",
+      "none double"
+    ],
+    "en": [
+      "Pair patterns with unequal widths",
+      "Both edges receive dots. Compare the 2px top dots with the heavier 6px dots below. A matching keyword does not guarantee the same number of marks.",
+      "Fill both edges with their existing color. The bottom rule remains three times as thick as the top one because the widths are assigned separately.",
+      "Use a continuous line at block start and broken segments at block end. Reverse the order to move the dashes to the thinner 2px edge.",
+      "Skip the opening edge and draw a pair of lines at the end. The box loses the 2px previously used by the opening edge."
+    ],
+    "tw": [
+      "搭配不同寬度的線條圖案",
+      "兩邊都畫點線。比較上方 2px 的圓點和下方較粗的 6px 圓點。相同的關鍵字不保證兩邊有相同數量的點。",
+      "兩邊都以原來的顏色畫滿。寬度是另外設定的，因此底邊仍有上邊的三倍粗。",
+      "區塊起始邊畫連續的線，結束邊畫一段一段的短線。對調兩個值，虛線就會移到較細的 2px 邊上。",
+      "省略起始邊，在結束邊畫兩條線。盒子會少掉起始邊原來占用的 2px。"
+    ],
+    "cn": [
+      "搭配不同宽度的线条图案",
+      "两边都画点线。比较上方 2px 的圆点和下方更粗的 6px 圆点。相同的关键字不能保证两边有相同数量的点。",
+      "两边都以原来的颜色画满。宽度是单独设置的，因此底边仍有上边的三倍粗。",
+      "块起始边画连续的线，结束边画一段一段的短线。对调两个值，虚线就会移到更细的 2px 边上。",
+      "省略起始边，在结束边画两条线。盒子会减少起始边原来占用的 2px。"
+    ],
+    "ja": [
+      "太さの異なる線に模様を割り当てる",
+      "両辺を点線にします。上の 2px の点と下の太い 6px の点を比べます。同じキーワードでも点の数が同じになるとは限りません。",
+      "両辺を元の色で塗りつぶします。太さは別に指定されているため、下の線は上の 3 倍のままです。",
+      "ブロック始端に実線、終端に破線を引きます。順序を逆にすれば破線は細い 2px の辺に移ります。",
+      "始端の線を省き、終端を二重線にします。ボックスは始端が使っていた 2px 分だけ小さくなります。"
+    ],
+    "ko": [
+      "너비가 다른 선에 무늬 짝짓기",
+      "두 변 모두 점선을 그립니다. 위 2px 점과 아래의 굵은 6px 점을 비교하세요. 같은 키워드를 써도 점 개수까지 같아지지는 않습니다.",
+      "두 변을 기존 색상으로 채웁니다. 너비를 따로 설정했으므로 아래 선의 두께는 여전히 위 선의 세 배입니다.",
+      "블록 시작에 실선을, 끝에 파선을 그립니다. 순서를 바꾸면 파선이 얇은 2px 변으로 이동합니다.",
+      "시작 변은 생략하고 끝 변에 이중선을 그립니다. 상자에서 시작 변이 차지하던 2px이 줄어듭니다."
+    ],
+    "th": [
+      "จับคู่ลายเส้นกับความกว้างที่ต่างกัน",
+      "ใช้เส้นจุดทั้งสองด้าน เทียบจุด 2px ด้านบนกับจุดหนา 6px ด้านล่าง การใช้คำเดียวกันไม่ได้รับประกันว่าจะมีจำนวนจุดเท่ากัน",
+      "เติมเต็มขอบทั้งคู่ด้วยสีเดิม เส้นล่างยังหนาเป็นสามเท่าเพราะกำหนดความกว้างแยกไว้",
+      "ใช้เส้นต่อเนื่องที่ต้นบล็อกและเส้นประที่ท้ายบล็อก สลับลำดับเพื่อย้ายเส้นประไปยังขอบบาง 2px",
+      "ข้ามเส้นต้นบล็อกและวาดเส้นคู่ที่ท้ายบล็อก กล่องจะเล็กลง 2px เท่ากับที่เส้นด้านต้นเคยใช้"
+    ]
+  },
+  {
+    "id": "change-the-flow",
+    "en": [
+      "Turn the card sideways",
+      "Set `writing-mode: vertical-rl` on the card with `solid dashed`. Read the pattern and width pairs together. The right edge takes the first style and first width, a 2px solid line. The left takes the second entries, a 6px dashed line.",
+      "If only one edge loses its pattern, expand `border-block-start-style` and `border-block-end-style` in developer tools. A physical declaration such as `border-right-style: none` now competes with the opening style. That conflict was on another axis in horizontal writing."
+    ],
+    "tw": [
+      "把卡片改成直排",
+      "在使用 `solid dashed` 的卡片上設定 `writing-mode: vertical-rl`。把樣式和寬度這兩組值配對來看。右邊取第一個樣式和第一個寬度，畫出 2px 實線。左邊取第二組，畫出 6px 虛線。",
+      "若只有一邊失去圖案，在開發者工具展開 `border-block-start-style` 和 `border-block-end-style`。這時 `border-right-style: none` 這類實體方向的宣告會和起始邊樣式競爭。橫排時，右邊原本在另一條軸上。"
+    ],
+    "cn": [
+      "把卡片改成竖排",
+      "在使用 `solid dashed` 的卡片上设置 `writing-mode: vertical-rl`。把样式和宽度这两组值配对来看。右边取第一个样式和第一个宽度，画出 2px 实线。左边取第二组，画出 6px 虚线。",
+      "如果只有一边失去图案，在开发者工具中展开 `border-block-start-style` 和 `border-block-end-style`。这时 `border-right-style: none` 这样的物理方向声明会和起始边样式竞争。横排时，右边原本在另一条轴上。"
+    ],
+    "ja": [
+      "カードを縦書きに変える",
+      "`solid dashed` のカードに `writing-mode: vertical-rl` を指定します。スタイルと太さを組み合わせて読みます。右辺は最初のスタイルと最初の太さで 2px の実線、左辺は 2 番目の値同士で 6px の破線になります。",
+      "片側だけ模様が消えるなら、開発者ツールで `border-block-start-style` と `border-block-end-style` を展開します。`border-right-style: none` のような物理方向の宣言が今度は始端と競合します。横書きでは右辺は別の軸にありました。"
+    ],
+    "ko": [
+      "카드를 세로쓰기로 바꾸기",
+      "`solid dashed`를 쓴 카드에 `writing-mode: vertical-rl`을 지정하고 스타일과 너비를 짝지어 읽으세요. 오른쪽 변은 첫 스타일과 첫 너비를 받아 2px 실선이 됩니다. 왼쪽은 두 번째 값끼리 짝을 이뤄 6px 파선이 됩니다.",
+      "한쪽만 무늬가 사라진다면 개발자 도구에서 `border-block-start-style`과 `border-block-end-style`을 펼치세요. `border-right-style: none` 같은 물리 방향 선언이 이제 시작 스타일과 경쟁합니다. 가로쓰기에서는 오른쪽이 다른 축에 있었습니다."
+    ],
+    "th": [
+      "เปลี่ยนการ์ดเป็นการเขียนแนวตั้ง",
+      "ตั้ง `writing-mode: vertical-rl` บนการ์ดที่ใช้ `solid dashed` แล้วอ่านคู่รูปแบบกับความกว้างด้วยกัน ขอบขวาใช้รูปแบบแรกกับความกว้างแรก ได้เส้นทึบ 2px ด้านซ้ายใช้ค่าที่สองทั้งคู่ ได้เส้นประ 6px",
+      "หากลายเส้นหายเพียงด้านเดียว ให้ขยาย `border-block-start-style` กับ `border-block-end-style` ในเครื่องมือสำหรับนักพัฒนา การประกาศตามด้านจริงอย่าง `border-right-style: none` จะแข่งกับรูปแบบด้านต้นแล้ว ขณะที่ตอนเขียนแนวนอน ขอบขวาอยู่คนละแกน"
+    ]
+  },
+  {
+    "id": "ticket-stub",
+    "en": [
+      "Put a tear line between two parts of a ticket",
+      "The seat section owns the dashed line. The stub draws only the closing solid line, so the two parts share a single `3px` seam. Change `.ticket` to `writing-mode: vertical-rl`. The stub moves left and the seam stays between the two parts.",
+      "The pair `solid dashed` works in `border-block-style`. The shorter property `border-block` takes just one style. A declaration containing two styles there is invalid. If only the width survives, check the reset. A plain `div` starts with no border style, while `@master/css/base.css` supplies `solid` at zero width. Setting a width alone can therefore draw two solid lines on the seat section in a project with that reset.",
+      "To keep the two patterns in Master CSS, replace the style declaration with `(border-block-style:solid_dashed)` on `.seat`. Leave the width in place."
+    ],
+    "tw": [
+      "讓撕取線留在票面與票根之間",
+      "虛線由座位資訊區繪製。票根只畫末端的實線，兩部分之間就只有一條 `3px` 的接縫。將 `.ticket` 改成 `writing-mode: vertical-rl`，票根會移到左側，接縫仍在兩者之間。",
+      "`border-block-style` 可以使用 `solid dashed` 這組值。較短的 `border-block` 只接受一種線型，寫兩種會讓整條宣告失效。若只剩寬度生效，請檢查重設樣式。一般 `div` 預設沒有邊框線型，`@master/css/base.css` 則將線型設為 `solid`、寬度設為零。因此在套用這份重設樣式的專案中，單獨指定寬度就可能在座位資訊區畫出兩條實線。",
+      "若要在 Master CSS 中保留兩種線型，請移除線型宣告，改在 `.seat` 上加 `(border-block-style:solid_dashed)`，並保留寬度設定。"
+    ],
+    "cn": [
+      "让易撕线留在票面与票根之间",
+      "虚线由座位信息区绘制。票根只画末端的实线，两个部分之间就只有一条 `3px` 的接缝。把 `.ticket` 改为 `writing-mode: vertical-rl`，票根会移到左侧，接缝仍在两者之间。",
+      "`border-block-style` 可以使用 `solid dashed` 这组值。较短的 `border-block` 只接受一种线型，写两种会让整条声明失效。如果只剩宽度生效，请检查重置样式。普通 `div` 默认没有边框线型，`@master/css/base.css` 则将线型设为 `solid`、宽度设为零。因此在应用这份重置样式的项目中，单独指定宽度就可能在座位信息区画出两条实线。",
+      "若要在 Master CSS 中保留两种线型，请移除线型声明，改在 `.seat` 上加 `(border-block-style:solid_dashed)`，并保留宽度设置。"
+    ],
+    "ja": [
+      "チケットの半券との境目に切り取り線を引く",
+      "破線は座席欄に引きます。半券は終端の実線だけを描くので、境目には `3px` の線が 1 本だけ残ります。`.ticket` に `writing-mode: vertical-rl` を指定すると、半券が左に移り、境目の線も一緒に移ります。",
+      "`border-block-style` では `solid dashed` の組み合わせを使えます。名前の短い `border-block` の方はスタイルを 1 つしか取らず、2 つ書くと宣言全体が無効です。太さだけが有効ならリセットを確認します。通常の `div` は初期状態で線を描きませんが、`@master/css/base.css` では太さゼロの `solid` を指定します。このリセットがあると太さだけの指定でも座席欄に実線が 2 本現れることがあります。",
+      "Master CSS で 2 種類の線を保つには、スタイルの宣言を外して `.seat` に `(border-block-style:solid_dashed)` を付けます。太さの指定は残します。"
+    ],
+    "ko": [
+      "입장권에 절취선 긋기",
+      "좌석 정보 영역이 파선을 그립니다. 확인용 부분은 끝쪽 실선만 그리므로 두 부분의 경계에는 `3px` 선 하나만 남습니다. `.ticket`에 `writing-mode: vertical-rl`을 지정하면 확인용 부분이 왼쪽으로 이동해도 절취선은 두 부분 사이에 있습니다.",
+      "`border-block-style`에는 `solid dashed` 두 값을 쓸 수 있습니다. 더 짧은 `border-block`에는 스타일을 하나만 쓸 수 있어 두 개를 쓰면 선언 전체가 무효입니다. 두께만 적용될 때는 초기화 스타일을 확인하세요. 일반 `div`에는 원래 테두리 스타일이 없지만 `@master/css/base.css`는 두께가 0인 `solid`를 지정합니다. 이 초기화 스타일을 쓰는 프로젝트에서는 두께만 지정해도 좌석 정보 영역에 실선 두 개가 나타날 수 있습니다.",
+      "Master CSS에서 두 패턴을 유지하려면 스타일 선언을 지우고 `.seat`에 `(border-block-style:solid_dashed)`를 붙입니다. 두께 지정은 남겨 둡니다."
+    ],
+    "th": [
+      "วางเส้นปรุระหว่างตั๋วกับต้นขั้ว",
+      "ส่วนที่แสดงที่นั่งเป็นตัววาดเส้นประ ต้นขั้ววาดเฉพาะเส้นทึบที่ขอบท้าย จึงมีเส้นคั่นเพียงเส้นเดียวหนา `3px` เมื่อกำหนด `writing-mode: vertical-rl` ที่ `.ticket` ต้นขั้วจะย้ายไปทางซ้ายและเส้นปรุยังอยู่ระหว่างทั้งสองส่วน",
+      "ใช้ `solid dashed` เป็นคู่ได้ใน `border-block-style` ส่วน `border-block` รับรูปแบบเส้นได้รูปแบบเดียว หากใส่สองรูปแบบการประกาศนั้นจะไม่ถูกต้องทั้งชุด ถ้ามีผลเฉพาะความหนา ให้ตรวจสไตล์รีเซ็ต ปกติ `div` ไม่มีรูปแบบเส้นขอบ แต่ `@master/css/base.css` กำหนด `solid` ที่ความหนาศูนย์ เมื่อใช้รีเซ็ตนี้ การระบุเพียงความหนาจึงอาจทำให้เห็นเส้นทึบสองเส้นที่ส่วนแสดงที่นั่ง",
+      "หากต้องการคงทั้งสองรูปแบบใน Master CSS ให้ลบการประกาศรูปแบบเส้นแล้วใส่ `(border-block-style:solid_dashed)` ที่ `.seat` โดยคงการกำหนดความหนาไว้"
+    ],
+    "css": ".ticket {\n  inline-size: 12rem;\n}\n.ticket > div {\n  padding: 12px;\n}\n.ticket .seat {\n  border-block-width: 3px;\n  border-block-style: solid dashed;\n}\n.ticket .stub {\n  border-block-end: 3px solid;\n}",
+    "html": "<div class=\"ticket\">\n  <div class=\"seat\">Seat 16A</div>\n  <div class=\"stub\">No. 482</div>\n</div>",
+    "classes": "(border-block-style:solid_dashed)",
+    "source": "https://drafts.csswg.org/css-logical-1/#propdef-border-block-style"
+  }
+]

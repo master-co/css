@@ -1,0 +1,198 @@
+[
+  {
+    "id": "line-break",
+    "en": [
+      "Predict the first line break",
+      "The browser collects items for a line before growing or shrinking them. For this decision it uses each item’s hypothetical outer size. Start with its basis, account for minimum and maximum sizes and include any space taken by the box edges and margins. Add a gap only between two items that stay together.",
+      "Here each item needs `72px` before flexing. Two items plus one `8px` gap need `152px`. A third item would need another gap and another `72px`, bringing the minimum for all three to `232px`. At `200px`, C starts a new line as soon as wrapping is enabled.",
+      "With wrapping disabled the row has to fit all three or overflow. The two gaps leave `184px`, and the equally flexible short labels can shrink to about `61.3px` each."
+    ],
+    "tw": [
+      "預測第一次換行的位置",
+      "瀏覽器先決定一行放哪些項目，再讓它們伸縮。判斷時會用到各項目的假設外部尺寸。從基準尺寸起算，考慮最小與最大尺寸限制，並計入內距、邊框和外距。同一行的兩個相鄰項目之間才加上間隔。",
+      "這裡每項伸縮前需要 `72px`。兩項加一個 `8px` 間隔共需 `152px`。第三項還要一個間隔和 `72px`，所以三項同列至少要 `232px`。目前寬度只有 `200px`，允許換行後 C 就會另起一行。",
+      "停用換行時，三項都得擠進同一列，放不下就會溢位。扣掉兩個間隔後留下 `184px`，三個伸縮條件相同的短標籤就能各縮到約 `61.3px`。"
+    ],
+    "cn": [
+      "预测第一次换行的位置",
+      "浏览器先决定一行放哪些项，再让它们伸缩。判断时会用到每一项的假设外部尺寸。从基准尺寸起算，考虑最小和最大尺寸限制，并计入内边距、边框及外边距。只有相邻两项留在同一行，才在它们之间加上间隔。",
+      "这里每项伸缩前需要 `72px`。两项加一个 `8px` 间隔共需 `152px`。第三项还需要一个间隔和 `72px`，所以三项同行至少需要 `232px`。目前宽度只有 `200px`，允许换行后 C 就会另起一行。",
+      "禁用换行时，三项都得挤进同一行，放不下就会溢出。扣掉两个间隔后留下 `184px`，三个伸缩条件相同的短标签就能各缩到约 `61.3px`。"
+    ],
+    "ja": [
+      "最初に折り返す位置を予測する",
+      "ブラウザーは項目を伸縮させる前に、一行に入れる項目を決めます。判断に使うのは各項目の仮の外寸です。基準サイズに最小・最大サイズの制約を適用し、パディング、境界線、マージンの分も含めます。隙間は同じ行に残る隣り合う項目の間にだけ加えます。",
+      "例では各項目が伸縮前に `72px` を使います。二つと間隔 `8px` で `152px` 必要です。三つ目にはさらに隙間と `72px` が必要なので、三つ並ぶ最小幅は `232px` です。幅 `200px` では折り返しを許可すると C が次の行に移ります。",
+      "折り返しを止めると三つとも同じ行に入り、収まらなければはみ出します。二つの隙間を引くと `184px` なので、伸縮の条件が等しい短いラベルは各約 `61.3px` に縮みます。"
+    ],
+    "ko": [
+      "처음 줄이 바뀌는 지점 예측하기",
+      "브라우저는 항목을 늘리거나 줄이기 전에 한 줄에 넣을 항목을 정합니다. 기준은 각 항목의 가상 바깥 크기입니다. 기본 크기에 최소·최대 크기 제한을 적용하고 안쪽 여백, 테두리, 바깥 여백을 포함합니다. 같은 줄에 남는 두 항목 사이에만 간격을 더합니다.",
+      "이 예제에서는 항목마다 늘고 줄기 전에 `72px`이 필요합니다. 두 항목과 `8px` 간격 하나를 합하면 `152px`입니다. 셋째 항목은 간격 하나와 `72px`이 더 필요하므로 세 항목을 함께 놓으려면 최소 `232px`이 필요합니다. 지금은 `200px`이므로 줄바꿈을 허용하면 C가 다음 줄로 넘어갑니다.",
+      "줄바꿈을 막으면 셋이 한 줄에 들어가거나 넘쳐야 합니다. 두 간격을 빼면 `184px`이 남아서 증감 조건이 같은 짧은 레이블 세 개가 약 `61.3px`씩으로 줄어듭니다."
+    ],
+    "th": [
+      "คาดตำแหน่งขึ้นแถวใหม่ครั้งแรก",
+      "เบราว์เซอร์เลือกรายการที่จะอยู่ในแถวก่อนให้รายการขยายหรือหด โดยพิจารณาขนาดด้านนอกที่คาดไว้ เริ่มจากขนาดฐาน ใช้ข้อจำกัดขนาดขั้นต่ำและสูงสุด แล้วนับระยะขอบใน เส้นขอบ และระยะขอบนอกด้วย บวกช่องว่างเฉพาะระหว่างรายการที่อยู่ติดกันในแถวเดียวกัน",
+      "แต่ละรายการในตัวอย่างใช้ `72px` ก่อนยืดหด สองรายการบวกช่องว่าง `8px` หนึ่งช่องใช้ `152px` รายการที่สามต้องมีช่องว่างเพิ่มและอีก `72px` ทั้งสามจึงต้องการอย่างน้อย `232px` เมื่อแถวกว้าง `200px` พอเปิดให้ขึ้นแถวใหม่ C จึงย้ายลงไป",
+      "เมื่อปิดการขึ้นแถวใหม่ ทั้งสามต้องอยู่ในแถวเดียวกัน ถ้าไม่พอก็ล้น หักช่องว่างสองช่องแล้วเหลือ `184px` ป้ายสั้นที่ยืดหดได้เท่ากันจึงหดเหลือประมาณป้ายละ `61.3px`"
+    ],
+    "source": "https://www.w3.org/TR/css-flexbox-1/#algo-line-break"
+  },
+  {
+    "id": "wrap-modes",
+    "keys": [
+      "nowrap",
+      "wrap",
+      "wrap-reverse"
+    ],
+    "en": [
+      "Choose how new lines form",
+      "The initial mode keeps every item on one flex line. A label can still wrap internally. To control breaks within a label, inspect `white-space` on the text.",
+      "Allow a new line when the next item will not fit. Add the `flex-wrap` class to the same element as `flex` in Master CSS. A single item wider than the container can still overflow on a line of its own.",
+      "Reverse the stacking direction of the lines. In an ordinary horizontal row the second line appears above the first, while A still precedes B along their row. To reverse the direction inside each line, inspect `flex-direction` instead."
+    ],
+    "tw": [
+      "選擇換行方式",
+      "初始模式會把所有項目留在同一條 Flex 行裡。標籤內部的文字仍能換行。若要控制文字本身的斷行，請查看文字上的 `white-space`。",
+      "下一項放不下時允許另起一行。使用 Master CSS 時，把 `flex-wrap` 與 `flex` 加在同一個元素上。若單一項目比容器寬，即使獨占一行也可能溢位。",
+      "反轉各行堆疊的方向。在一般橫列裡，第二行會出現在第一行上方，A 在同一行裡仍排在 B 前面。若要反轉每一行內部的方向，請查看 `flex-direction`。"
+    ],
+    "cn": [
+      "选择换行方式",
+      "初始模式把所有项留在同一条 Flex 行里。标签内部的文字依然可以换行。要控制文字本身的断行，请查看文字上的 `white-space`。",
+      "下一项放不下时允许另起一行。使用 Master CSS 时，把 `flex-wrap` 和 `flex` 类加在同一个元素上。如果单项比容器宽，即使独占一行也可能溢出。",
+      "反转各行堆叠的方向。在普通横排中，第二行会出现在第一行上方，A 在同一行里仍排在 B 前面。要反转每行内部的方向，请查看 `flex-direction`。"
+    ],
+    "ja": [
+      "行の作り方を選ぶ",
+      "初期状態ではすべての項目を一つのフレックス行に置きます。ラベル内の文字は折り返せます。文字自体の改行を制御するにはテキストの `white-space` を調べます。",
+      "次の項目が入らないときに新しい行を作れます。Master CSS では `flex-wrap` と `flex` のクラスを同じ要素に付けます。コンテナーより幅の広い項目は一行を独占してもはみ出す場合があります。",
+      "行を積む方向を逆にします。通常の横並びでは二行目が一行目の上に現れます。同じ行では引き続き A が B に先行します。行内の向きを逆にするには `flex-direction` を調べます。"
+    ],
+    "ko": [
+      "줄을 만드는 방식 고르기",
+      "초기 설정은 모든 항목을 하나의 플렉스 줄에 놓습니다. 레이블 안의 글자는 줄바꿈할 수 있습니다. 글자 자체의 줄바꿈은 텍스트의 `white-space`를 확인하세요.",
+      "다음 항목이 들어가지 않으면 새 줄을 만듭니다. Master CSS에서는 `flex-wrap`과 `flex` 클래스를 같은 요소에 붙이세요. 컨테이너보다 넓은 항목은 한 줄을 혼자 써도 넘칠 수 있습니다.",
+      "줄을 쌓는 방향을 뒤집습니다. 일반적인 가로 배치에서는 둘째 줄이 첫 줄 위에 나타나며 같은 줄에서는 여전히 A가 B 앞에 옵니다. 각 줄 안의 방향을 뒤집으려면 `flex-direction`을 확인하세요."
+    ],
+    "th": [
+      "เลือกวิธีขึ้นแถวใหม่",
+      "ค่าเริ่มต้นให้ทุกรายการอยู่ในแถวเฟล็กซ์เดียว ข้อความภายในป้ายยังตัดบรรทัดได้ หากต้องการควบคุมการตัดข้อความให้ตรวจ `white-space` ที่ข้อความ",
+      "อนุญาตให้ขึ้นแถวใหม่เมื่อรายการถัดไปใส่ไม่พอ ใน Master CSS ให้ใส่คลาส `flex-wrap` และ `flex` ที่องค์ประกอบเดียวกัน รายการที่กว้างกว่าคอนเทนเนอร์ยังอาจล้นแม้อยู่เดี่ยวเต็มแถว",
+      "กลับทิศที่ใช้เรียงแถว ในแถวแนวนอนปกติ แถวที่สองจะอยู่เหนือแถวแรก ส่วน A ยังอยู่ก่อน B ในแถวเดียวกัน หากต้องการกลับทิศภายในแต่ละแถว ให้ดู `flex-direction`"
+    ],
+    "classes": "flex flex-wrap",
+    "source": "https://www.w3.org/TR/css-flexbox-1/#flex-wrap-property"
+  },
+  {
+    "id": "filter-controls",
+    "en": [
+      "Wrap filters without stretching the last one",
+      "Filter buttons often have different lengths. Let their text determine the starting widths, keep growth at zero and allow shrinking. When the remaining space cannot hold another button, the button moves intact to the next line. One long label can break inside its button if it needs the entire row.",
+      "A two-value `gap` controls different spaces here. The first value leaves `8px` between lines of filters. The second leaves `12px` between buttons on the same line. The button padding stays inside the clickable area.",
+      "Test with a localized label long enough to wrap onto two lines. Keep the group in document order and Tab through it at both narrow and wide sizes. A fixed height combined with clipped overflow can hide the last row of controls."
+    ],
+    "tw": [
+      "讓篩選按鈕換行後不再伸長",
+      "篩選按鈕的文字通常長短不一。讓文字決定起始寬度，成長係數保持為零，並允許收縮。當一列剩下的空間放不下下一個按鈕，按鈕會整個移到下一列。若單一標籤很長，需要獨占整列，文字還能在按鈕內換行。",
+      "在這裡，`gap` 的兩個值各自控制一種間隔。第一個值在按鈕列之間留下 `8px`，第二個值在同一列的按鈕之間留下 `12px`。按鈕的內距仍屬於可點擊區域。",
+      "換成長到會分兩行的在地化標籤。讓整組按鈕依文件順序排列，在寬窄兩種尺寸下分別用 Tab 走過一遍。若把整組高度固定並裁切溢位內容，可能會遮住最後一列控制項。"
+    ],
+    "cn": [
+      "让筛选按钮换行后不再拉伸",
+      "筛选按钮的文字通常长短不一。用文字决定起始宽度，增长系数保持为零，并允许收缩。如果一行剩下的空间放不下下一个按钮，按钮会整体移到下一行。单个标签长到需要独占整行时，文字还能在按钮里换行。",
+      "这里 `gap` 的两个值分别控制两种间隔。第一个值在各行按钮之间留下 `8px`，第二个值在同一行的按钮之间留下 `12px`。按钮的内边距仍属于可点击区域。",
+      "换成长到要分两行的本地化标签。让整组按钮按文档顺序排列，在宽窄两种尺寸下分别用 Tab 走一遍。如果固定整组的高度并裁剪溢出内容，可能会遮住最后一行控件。"
+    ],
+    "ja": [
+      "最終行のフィルターを伸ばさずに折り返す",
+      "絞り込みボタンの文言は長さがさまざまです。文字から開始幅を決め、伸長係数をゼロに保って縮小は許可します。残りの幅に次のボタンが入らなければボタン全体が次の行に移ります。長い文言のボタンが行全体を使う場合はボタン内でも文字を折り返せます。",
+      "ここでの `gap` の二つの値は別の隙間を調整します。最初の値でボタンの行間を `8px`、次の値で同じ行のボタン間を `12px` 空けます。ボタンのパディングはクリック範囲に含まれます。",
+      "二行になる長さの翻訳を試します。ボタンを文書順に保ち、幅が狭い場合と広い場合の両方で Tab で順に移動します。グループの高さを固定してはみ出しを切り取ると末尾の行が隠れる場合があります。"
+    ],
+    "ko": [
+      "마지막 필터가 늘어나지 않게 줄바꿈하기",
+      "필터 버튼의 문구는 길이가 제각각입니다. 글자에 따라 시작 너비를 정하고 증가 계수는 0으로 두고 축소는 허용합니다. 남은 공간에 다음 버튼이 들어가지 않으면 버튼 전체가 다음 줄로 갑니다. 긴 레이블이 한 줄을 전부 차지해야 한다면 버튼 안에서도 줄을 바꿀 수 있습니다.",
+      "여기서 `gap`의 두 값은 다른 간격을 제어합니다. 첫 값은 버튼 줄 사이에 `8px`을, 다음 값은 같은 줄의 버튼 사이에 `12px`을 둡니다. 버튼 안쪽 여백은 클릭할 수 있는 영역에 포함됩니다.",
+      "두 줄이 될 만큼 긴 번역 문구를 시험하세요. 버튼을 문서 순서대로 두고 좁고 넓은 너비에서 모두 Tab으로 차례로 이동하세요. 그룹 높이를 고정하고 넘친 부분을 자르면 마지막 버튼 줄이 가려질 수 있습니다."
+    ],
+    "th": [
+      "ขึ้นแถวใหม่โดยไม่ยืดปุ่มกรองตัวสุดท้าย",
+      "ปุ่มกรองมักมีข้อความยาวไม่เท่ากัน ให้ข้อความกำหนดความกว้างตั้งต้น คงตัวคูณการขยายเป็นศูนย์และอนุญาตให้หด เมื่อพื้นที่เหลือวางปุ่มถัดไปไม่ได้ ปุ่มจะย้ายทั้งปุ่มไปแถวใหม่ หากป้ายยาวจนต้องใช้ทั้งแถว ข้อความยังตัดบรรทัดในปุ่มได้",
+      "ค่า `gap` สองค่าในตัวอย่างนี้คุมระยะคนละส่วน ค่าแรกเว้น `8px` ระหว่างแถวปุ่ม ค่าที่สองเว้น `12px` ระหว่างปุ่มในแถวเดียวกัน ส่วนระยะขอบในของปุ่มยังอยู่ในพื้นที่คลิก",
+      "ทดสอบด้วยคำแปลยาวจนขึ้นสองบรรทัด เก็บปุ่มไว้ตามลำดับเอกสารแล้วใช้ Tab ไล่ทั้งกลุ่มทั้งที่ความกว้างน้อยและมาก หากกำหนดความสูงกลุ่มตายตัวและตัดส่วนที่ล้น ปุ่มแถวสุดท้ายอาจถูกบัง"
+    ],
+    "css": ".filters {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: start;\n  gap: 8px 12px;\n}\n\n.filters > button {\n  flex: 0 1 auto;\n  max-inline-size: 100%;\n  padding: 0.5rem 0.75rem;\n  border: 1px solid currentColor;\n  border-radius: 0.375rem;\n  font: inherit;\n  white-space: normal;\n  overflow-wrap: anywhere;\n}",
+    "html": "<div class=\"filters\">\n  <button type=\"button\" tabindex=\"0\">Today</button>\n  <button type=\"button\" tabindex=\"0\">Next weekend</button>\n  <button type=\"button\" tabindex=\"0\">Choose a date range</button>\n</div>"
+  },
+  {
+    "id": "fit-a-column",
+    "en": [
+      "Wrap down a column",
+      "With `flex-direction: column` in horizontal writing, items need a limit on height before they have a reason to start a new column. A container that simply grows with its children can keep adding them below the existing ones.",
+      "For a list of locations, let each entry take `36px` of height and allow a vertical gap of `6px`. Three entries use `120px` together. A fourth needs `162px`, so it moves to the next column in a container limited to `120px`. The new column uses additional horizontal space. Check that space separately when labels become longer or more entries arrive."
+    ],
+    "tw": [
+      "直向排列如何換欄？",
+      "水平書寫搭配 `flex-direction: column` 時，需要限制容器高度，項目才有理由換到新欄。若容器只會隨子元素長高，新增的項目就能一直往下排。",
+      "假設地點清單的每筆資料高 `36px`，垂直間隔是 `6px`。三筆合計占 `120px`，放入第四筆需要 `162px`。容器若限制在 `120px`，第四筆就會移到下一欄。新欄會多占水平空間。標籤變長或資料筆數增加時，也要另外檢查水平方向是否放得下。"
+    ],
+    "cn": [
+      "纵向排列怎样换列？",
+      "水平书写搭配 `flex-direction: column` 时，需要限制容器高度，各项才有理由换到新列。如果容器一直随子元素增高，新增的项就能不断往下排。",
+      "假设地点列表的每条数据高 `36px`，垂直间隔是 `6px`。三条合计占 `120px`，加入第四条需要 `162px`。容器如果限制在 `120px`，第四条就会移到下一列。新列会多占水平空间。标签变长或数据条数增加时，也要单独检查水平方向能否放得下。"
+    ],
+    "ja": [
+      "縦に並べて次の列へ送る",
+      "横書きで `flex-direction: column` を使うときは、高さに制限があると次の列に移る必要が生じます。子に合わせてコンテナーの高さが伸び続ければ、項目をいつまでも下に追加できます。",
+      "場所の一覧で一項目の高さを `36px`、縦の間隔を `6px` にします。三件で `120px`、四件なら `162px` 必要なので、高さ `120px` のコンテナーでは四件目が次の列に移ります。新しい列は横幅を使います。文言が長くなったり件数が増えたりしたら横にも収まるか調べます。"
+    ],
+    "ko": [
+      "세로로 쌓다가 다음 열로 넘기기",
+      "가로쓰기에서 `flex-direction: column`을 쓰면 높이에 제한이 있어야 다음 열이 필요해집니다. 자식에 따라 컨테이너가 계속 높아지면 항목을 아래로 계속 추가할 수 있습니다.",
+      "장소 목록에서 항목 하나의 높이를 `36px`, 세로 간격을 `6px`로 둡니다. 세 항목이면 `120px`, 네 항목이면 `162px`이 필요합니다. 컨테이너 높이를 `120px`로 제한하면 넷째 항목은 다음 열로 갑니다. 새 열은 가로 공간을 더 씁니다. 레이블이 길어지거나 항목이 늘면 가로로도 잘 들어가는지 따로 확인하세요."
+    ],
+    "th": [
+      "เรียงลงแล้วขึ้นคอลัมน์ใหม่",
+      "เมื่อเขียนแนวนอนแล้วใช้ `flex-direction: column` ต้องมีขีดจำกัดความสูงจึงจะต้องขึ้นคอลัมน์ใหม่ หากคอนเทนเนอร์สูงขึ้นตามลูกได้ตลอด ก็เพิ่มรายการต่อด้านล่างได้เรื่อย ๆ",
+      "สมมติว่ารายชื่อสถานที่แต่ละแห่งสูง `36px` และเว้นแนวตั้ง `6px` สามรายการใช้รวม `120px` ถ้ามีสี่รายการต้องใช้ `162px` ดังนั้นเมื่อจำกัดคอนเทนเนอร์ไว้ที่ `120px` รายการที่สี่จะย้ายไปคอลัมน์ถัดไป คอลัมน์ใหม่ใช้พื้นที่แนวนอนเพิ่ม เมื่อชื่อยาวขึ้นหรือมีรายการมากขึ้นให้ตรวจพื้นที่แนวนอนด้วย"
+    ],
+    "css": ".places {\n  display: flex;\n  flex-flow: column wrap;\n  align-content: start;\n  height: 120px;\n  gap: 6px 16px;\n  overflow: auto;\n}\n\n.places > span {\n  flex: 0 0 36px;\n}",
+    "html": "<div class=\"places\" tabindex=\"0\">\n  <span>Bath</span>\n  <span>Leeds</span>\n  <span>York</span>\n  <span>Oxford</span>\n</div>"
+  },
+  {
+    "id": "one-visible-line",
+    "en": [
+      "When one visible line still responds to alignment",
+      "A container with `wrap` is capable of multiple lines even when all items happen to fit on one. In a tall row, `align-content: center` can center that one line as a group. With `nowrap`, the sole line already occupies the container’s inner height, so `align-content` has no space to distribute.",
+      "Widen the demo to `240px`, keep `align-items: start` and set `align-content: center`. With `nowrap` the items stay at the top. With `wrap` the `32px` line starts `44px` down inside the `120px` frame. To center the items inside the line even with `nowrap`, use `align-items: center`."
+    ],
+    "tw": [
+      "只有一行，為何仍受行對齊影響？",
+      "設定 `wrap` 的容器即使剛好把全部項目放進同一行，仍然允許多行。在較高的橫列裡，`align-content: center` 能把僅有的這行整體置中。使用 `nowrap` 時，唯一的一行已經占滿容器內部高度，`align-content` 就沒有空間可分配。",
+      "把範例加寬到 `240px`，保留 `align-items: start`，再設定 `align-content: center`。使用 `nowrap` 時項目會留在頂端。切到 `wrap` 後，這行高 `32px`，在 `120px` 高的框內距頂端 `44px`。若在 `nowrap` 下也要讓項目在行內置中，請用 `align-items: center`。"
+    ],
+    "cn": [
+      "只有一行，为什么仍受行对齐影响？",
+      "设置 `wrap` 的容器即使刚好把全部项目放进同一行，仍然允许多行。在较高的横排里，`align-content: center` 能把仅有的这一行整体居中。使用 `nowrap` 时，唯一的一行已经占满容器内部高度，`align-content` 就没有空间可分配。",
+      "把示例加宽到 `240px`，保留 `align-items: start`，再设置 `align-content: center`。使用 `nowrap` 时各项会留在顶部。切到 `wrap` 后，这行高 `32px`，在 `120px` 高的框内距顶部 `44px`。如果在 `nowrap` 下也要让各项在行内居中，请用 `align-items: center`。"
+    ],
+    "ja": [
+      "一行だけでも行の配置が効く場合",
+      "`wrap` のコンテナーはすべての項目が一行に収まっても複数行を作れる状態です。高さに余裕のある横並びでは `align-content: center` でその一行をまとめて中央に置けます。`nowrap` では唯一の行がコンテナーの内側の高さを使い切るため、`align-content` で配分する空間がありません。",
+      "例の幅を `240px` に広げ、`align-items: start` のまま `align-content: center` を指定します。`nowrap` では各項目が上端に残ります。`wrap` にすると、高さ `120px` の枠内で高さ `32px` の行が上から `44px` の位置に来ます。`nowrap` でも項目を行の中央に置くには `align-items: center` を使います。"
+    ],
+    "ko": [
+      "한 줄인데도 줄 정렬이 작동하는 경우",
+      "`wrap` 컨테이너는 항목이 한 줄에 다 들어가도 여러 줄을 만들 수 있는 상태입니다. 높이가 넉넉한 가로 배치에서는 `align-content: center`가 그 한 줄을 통째로 가운데 놓을 수 있습니다. `nowrap`에서는 한 줄이 이미 컨테이너의 안쪽 높이를 다 차지해 `align-content`가 분배할 공간이 없습니다.",
+      "예제 너비를 `240px`로 늘리고 `align-items: start`를 둔 채 `align-content: center`를 지정하세요. `nowrap`이면 항목은 위쪽 끝에 남습니다. `wrap`으로 바꾸면 높이 `120px`인 틀에서 높이 `32px`인 줄은 위에서 `44px` 떨어진 곳에 놓입니다. `nowrap`일 때도 항목을 줄 안에서 가운데에 두려면 `align-items: center`를 쓰세요."
+    ],
+    "th": [
+      "ทำไมมีแถวเดียวแต่ยังจัดแนวแถวได้",
+      "คอนเทนเนอร์ที่ใช้ `wrap` ยังสร้างหลายแถวได้แม้ทุกรายการพอดีแถวเดียว ในกรอบแนวนอนที่มีความสูงเหลือ `align-content: center` สามารถจัดทั้งแถวนั้นไว้กลางกรอบ เมื่อใช้ `nowrap` แถวเดียวจะสูงเต็มความสูงด้านในอยู่แล้ว `align-content` จึงไม่มีพื้นที่ให้แบ่ง",
+      "ขยายตัวอย่างให้กว้าง `240px` คง `align-items: start` ไว้แล้วกำหนด `align-content: center` เมื่อใช้ `nowrap` รายการจะยังชิดด้านบน เมื่อเปลี่ยนเป็น `wrap` แถวสูง `32px` จะอยู่ห่างจากขอบบน `44px` ในกรอบสูง `120px` หากต้องการให้รายการอยู่กลางแถวแม้ใช้ `nowrap` ให้ใช้ `align-items: center`"
+    ],
+    "source": "https://www.w3.org/TR/css-flexbox-1/#flex-lines"
+  }
+]

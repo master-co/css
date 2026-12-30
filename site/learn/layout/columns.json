@@ -11,13 +11,13 @@
     "after": "2",
     "classes": "(columns:2)",
     "html": "<section class=\"sample\"><b>A</b><i>B</i><b>C</b><i>D</i></section>",
-    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { height: auto; column-gap: 12px; } b, i { break-inside: avoid; }",
+    "css": "section { width: 200px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { column-gap: 12px; } b, i { break-inside: avoid; }",
     "related": [
       "column-gap",
       "column-span"
     ],
     "en": [
-      "Columns splits a single stream of content into newspaper-style columns. An integer requests a count, while a length suggests a width.",
+      "Use columns to split a single stream of content into newspaper-style columns. An integer requests a count, while a length suggests a width.",
       "Change 1 to 2. The browser balances the four labels, reading down from A to B before continuing at C.",
       "For items that must align across each row, use a grid."
     ],
@@ -63,32 +63,32 @@
       "break-before"
     ],
     "en": [
-      "Use column-span to let an in-flow heading cross all columns in a multicolumn article.",
+      "Use column-span to let an in-flow block-level heading cross all columns in a multicolumn article.",
       "Choose all. C forms a full-width band between A and B above and D and E below. Each group balances separately.",
       "A nested formatting context can prevent spanning. Try placing the heading directly inside the multicolumn container."
     ],
     "tw": [
-      "用 column-span 讓多欄文章中位於正常排版流的標題橫跨所有欄。",
+      "用 column-span 讓多欄文章中位於正常排版流的區塊層級標題橫跨所有欄。",
       "選擇 all。C 變成全寬橫條，上方 A 和 B、下方 D 和 E 分別平衡欄高。",
       "巢狀格式化上下文可能阻礙跨欄。可將標題直接放在多欄容器內。"
     ],
     "ja": [
-      "column-span で段組み記事の通常フロー内の見出しを全段に渡せます。",
+      "column-span で段組み記事の通常フロー内のブロックレベルの見出しを全段に渡せます。",
       "all にすると C が全幅の帯になります。上の A と B、下の D と E は別々に段の高さが揃います。",
       "入れ子の整形コンテキストが妨げる場合は見出しを段組みの直下に置きます。"
     ],
     "cn": [
-      "用 column-span 让多栏文章中处于正常流的标题横跨所有栏。",
+      "用 column-span 让多栏文章中处于正常流的块级标题横跨所有栏。",
       "选择 all，C 成为通栏标题。上方的 A 和 B 与下方的 D 和 E 分别均衡栏高。",
       "嵌套的格式化上下文可能阻止跨栏。可将标题直接放进多栏容器。"
     ],
     "ko": [
-      "column-span으로 다단 글의 일반 흐름에 있는 제목이 모든 단에 걸치게 합니다.",
+      "column-span으로 다단 글의 일반 흐름에 있는 블록 수준의 제목이 모든 단에 걸치게 합니다.",
       "all을 선택하면 C가 전체 너비를 차지합니다. 위의 A와 B, 아래의 D와 E는 따로 균형을 맞춥니다.",
       "중첩된 서식 맥락이 방해한다면 제목을 다단 컨테이너 바로 아래에 놓습니다."
     ],
     "th": [
-      "ใช้ column-span ให้หัวเรื่องในลำดับปกติของบทความหลายคอลัมน์พาดเต็มทุกคอลัมน์",
+      "ใช้ column-span ให้หัวเรื่องระดับบล็อกในลำดับปกติของบทความหลายคอลัมน์พาดเต็มทุกคอลัมน์",
       "เลือก all แล้ว C จะเป็นแถบเต็มความกว้าง กลุ่ม A กับ B ด้านบนและ D กับ E ด้านล่างจะปรับสมดุลแยกกัน",
       "บริบทการจัดรูปแบบที่ซ้อนกันอาจขัดขวางการพาดข้าม ลองวางหัวเรื่องเป็นลูกโดยตรงของกรอบหลายคอลัมน์"
     ]
@@ -108,84 +108,85 @@
     "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { columns: 2; column-fill: auto; column-gap: 8px; }",
     "related": [
       "break-after",
-      "columns"
+      "columns",
+      "print-page-split"
     ],
     "en": [
       "Break-before lets a heading request a fresh column or page in a fragmented flow.",
       "Select column on B. A stays alone in the first column even though there is room below it. C follows B into the second.",
-      "A page break targets paged output. Check print preview when testing a chapter opener."
+      "Selecting `page` in this screen example leaves B under A. Use print preview on the chapter example to check that II and III each start a new page."
     ],
     "tw": [
       "break-before 可讓標題在分段排版中另起一欄或一頁。",
       "替 B 選擇 column。儘管 A 下方仍有空間，它獨占第一欄。C 跟著 B 進入第二欄。",
-      "分頁針對分頁式輸出。測試章節開頭時請看列印預覽。"
+      "在畫面上選擇 `page`，B 仍在 A 下方。開啟章節範例的列印預覽，確認第二章和第三章是否各自另起一頁。"
     ],
     "ja": [
       "break-before で段やページを分け、見出しを次の先頭に置けます。",
       "B に column を指定すると下に余白があっても最初の段には A だけが残り、C は B と同じ二段目に続きます。",
-      "改ページはページ単位の出力向けです。章の冒頭は印刷プレビューで確認します。"
+      "画面の例で `page` を選んでも B は A の下に残ります。章の例を印刷プレビューで開き、II と III がそれぞれ新しいページから始まるか確認します。"
     ],
     "cn": [
       "break-before 可以让分段布局中的标题另起一栏或一页。",
       "给 B 选择 column。即使 A 下方还有空间，第一栏也只留下 A。C 跟着 B 进入第二栏。",
-      "分页针对分页式输出。测试章节开头时请看打印预览。"
+      "在屏幕上选择 `page`，B 仍在 A 下方。打开章节示例的打印预览，确认第二章和第三章是否各自另起一页。"
     ],
     "ko": [
       "break-before로 제목 앞에서 새 단이나 페이지를 시작할 수 있습니다.",
       "B에 column을 선택합니다. 아래에 공간이 남아도 첫 단에는 A만 남고 C는 B를 따라 두 번째 단으로 갑니다.",
-      "페이지 나누기는 페이지 단위 출력에 쓰입니다. 장의 시작은 인쇄 미리보기에서 확인합니다."
+      "화면에서 `page`를 선택해도 B는 A 아래에 남습니다. 각 장을 나눈 예제의 인쇄 미리보기에서 II와 III가 각각 새 페이지에서 시작하는지 확인합니다."
     ],
     "th": [
       "break-before ให้หัวเรื่องเริ่มคอลัมน์ใหม่หรือหน้าใหม่ในเนื้อหาที่แบ่งส่วน",
       "เลือก column ที่ B แม้ด้านล่างมีที่ว่าง A จะอยู่ลำพังในคอลัมน์แรก ส่วน C ตาม B ไปคอลัมน์ที่สอง",
-      "การขึ้นหน้าใหม่ใช้กับผลลัพธ์แบบแบ่งหน้า ให้ตรวจสอบต้นบทในตัวอย่างก่อนพิมพ์"
+      "เมื่อเลือก `page` ในตัวอย่างบนหน้าจอ B จะยังอยู่ใต้ A ลองเปิดตัวอย่างก่อนพิมพ์ของเอกสารสามบท แล้วตรวจว่าบทที่ II และ III เริ่มหน้าใหม่คนละหน้าหรือไม่"
     ]
   },
   {
     "id": "break-after",
     "values": [
       "auto",
-      "avoid-column",
       "column",
+      "avoid-column",
       "avoid-page"
     ],
     "before": "auto",
-    "after": "avoid-column",
-    "classes": "(break-after:avoid-column)",
+    "after": "column",
+    "classes": "(break-after:column)",
     "html": "<section><b>A</b><i class=\"sample\">B</i><b>C</b></section>",
-    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { columns: 2; column-fill: auto; column-gap: 8px; height: 84px; } b, i { break-inside: avoid; }",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { columns: 2; column-fill: auto; column-gap: 8px; } b, i { break-inside: avoid; }",
     "related": [
       "break-before",
       "break-inside"
     ],
     "en": [
-      "Use break-after on a short heading to discourage a break between it and the following block.",
-      "Choose avoid-column. B would fit below A alone. Instead it moves to the second column with C so the pair stays together.",
+      "Break-after controls whether a new column or page should start after a block.",
+      "Select column on B. A and B stay in the first column. C moves to the top of the next column even though it would fit below B.",
       "A forced break before C takes precedence over B’s request to stay together."
     ],
     "tw": [
-      "用 break-after 降低短標題和下一個區塊被分開的機會。",
-      "選擇 avoid-column。B 單獨放得進 A 下方，現在卻移到第二欄與 C 排在一起。",
+      "break-after 控制一個區塊結束後是否換欄或換頁。",
+      "在 B 上選擇 column。A 和 B 留在第一欄。即使 B 下方還放得下 C，C 也會移到下一欄頂端。",
       "若 C 前方強制換欄，會優先於 B 希望保持相連的設定。"
     ],
     "ja": [
-      "短い見出しと次のブロックの間で分割を避けたいときは break-after を使います。",
-      "avoid-column にすると A の下に B だけなら入りますが、C と一緒に二段目へ移ります。",
+      "break-after はブロックの後で改段や改ページを行うかを制御します。",
+      "B に column を指定すると、A と B は最初の段に残ります。C は B の下に収まる場合でも次の段の先頭に移ります。",
       "C の前で強制的に改段すると、B の分割回避より優先されます。"
     ],
     "cn": [
-      "用 break-after 尽量避免短标题和后续块分开。",
-      "选择 avoid-column。A 下方本来能单独放下 B，现在 B 会移到第二栏与 C 排在一起。",
+      "break-after 控制一个块结束后是否换栏或换页。",
+      "在 B 上选择 column。A 和 B 留在第一栏。即使 B 下方还放得下 C，C 也会移到下一栏顶部。",
       "若 C 前强制换栏，会优先于 B 的避免分栏请求。"
     ],
     "ko": [
-      "짧은 제목과 다음 블록이 갈라지지 않도록 break-after를 사용합니다.",
-      "avoid-column을 선택하면 A 아래에 B만 들어갈 수 있어도 C와 함께 두 번째 단으로 이동합니다.",
+      "break-after는 블록 뒤에서 새 단이나 페이지를 시작할지 지정합니다.",
+      "B에 column을 지정합니다. A와 B는 첫 단에 남습니다. C는 B 아래에 들어갈 공간이 있어도 다음 단 맨 위로 이동합니다.",
       "C 앞의 강제 단 나누기가 B의 분할 회피 요청보다 우선합니다."
     ],
     "th": [
-      "ใช้ break-after ที่หัวเรื่องสั้นเพื่อลดโอกาสแยกหัวเรื่องจากบล็อกถัดไป",
-      "เลือก avoid-column แม้ B จะวางใต้ A ได้ตามลำพัง แต่จะเลื่อนไปอยู่คอลัมน์ที่สองพร้อม C",
+      "break-after ควบคุมว่าจะขึ้นคอลัมน์หรือหน้าใหม่หลังจบบล็อกหรือไม่",
+      "เลือก column ที่ B แล้ว A กับ B จะอยู่คอลัมน์แรก ส่วน C จะย้ายไปบนสุดของคอลัมน์ถัดไปแม้ยังมีที่พอใต้ B",
       "หากบังคับขึ้นคอลัมน์ใหม่ก่อน C คำสั่งนี้จะมีผลเหนือคำขอของ B ที่ให้ทั้งคู่อยู่ด้วยกัน"
     ]
   },
@@ -200,10 +201,11 @@
     "after": "avoid",
     "classes": "(break-inside:avoid)",
     "html": "<section><b>A</b><article class=\"sample\"><i>B</i><i>C</i></article></section>",
-    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { columns: 2; column-fill: auto; column-gap: 8px; height: 84px; } b, i { break-inside: avoid; }",
+    "css": "section { width: 200px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { columns: 2; column-fill: auto; column-gap: 8px; height: 84px; } b, i { break-inside: avoid; }",
     "related": [
       "break-before",
-      "columns"
+      "columns",
+      "print-page-split"
     ],
     "en": [
       "Break-inside asks the browser to preserve a card as one unit during pagination or column layout.",

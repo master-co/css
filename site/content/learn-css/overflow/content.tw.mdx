@@ -1,26 +1,32 @@
 ---
-title: "如何保留圓角又不裁掉陰影？"
-description: "把繪製陰影的方塊和裁切內容的圖層分開，再檢查每一層可能裁切的祖先。"
+title: "CSS overflow 如何控制裁切與捲動？"
+description: "比較 visible、hidden、clip、auto 和 scroll。用圓角卡片示範如何裁切圖片、保留陰影，再用鍵盤檢查每個控制項是否都能操作。"
 ---
 import Diagram from '~/site/content/learn-css/components/Diagram.astro'
 import Example from '~/site/content/learn-css/components/Example.astro'
 import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
-在外層卡片設定圓角與陰影。在內層包裝元素繼承圓角，並加上 `overflow: hidden`。陰影就能延伸到卡片外，圖片則在卡片內裁切。
-
 區塊盒的 `overflow` 決定超出內距盒的內容如何顯示。兩軸都是 `visible` 時，內容可以畫到外面。`hidden` 和 `clip` 都會裁切，只有前者允許用程式捲動。需要時才顯示捲軸可用 `auto`，內容放得下也要求捲軸則用 `scroll`。
+
+在外層卡片設定圓角與陰影。讓包住圖片的內層元素繼承圓角，並加上 `overflow: hidden`。陰影就能延伸到卡片外，圖片則在卡片內裁切。
 
 ## 找出第一個裁切邊界 \{#mechanism\}
 
-暫時逐一切換祖先的 overflow。當消失的邊緣重新出現時，檢查那個方塊。也要檢查 `clip-path` 和繪製限制。調高 z-index 會改變繪製順序，無法擴大裁切範圍。
+暫時逐一切換祖先的 overflow。當消失的邊緣重新出現時，檢查那個盒子。也要檢查 `clip-path` 和繪製限制。調高 z-index 會改變繪製順序，無法擴大裁切範圍。
 
-若祖先是必須捲動的輪播容器，請保留其 overflow。在可捲動範圍內為模糊和偏移預留空間。除了中間的卡片，也要測試第一張和最後一張。
+若祖先是必須捲動的輪播容器，請保留其 overflow。[在捲動區裡為陰影的模糊和偏移預留空間](/learn-css/box-shadow-scroll-cut)。除了中間的卡片，也要測試第一張和最後一張。
 
-<Diagram lesson="overflow" title="該在哪一層裁切？" alt="左側緊貼卡片的祖先在邊緣裁掉陰影。右側的裁切範圍在陰影內側。" caption="方塊裁切子元素時仍能繪製自己的外陰影。祖先仍可能裁掉這道陰影。" />
+<Diagram lesson="overflow" title="該在哪一層裁切？" alt="左側緊貼卡片的祖先在邊緣裁掉陰影。右側的裁切範圍在陰影內側。" caption="盒子裁切子元素時仍能繪製自己的外陰影。祖先仍可能裁掉這道陰影。" />
 
 ## 動手試試 \{#try\}
 
 <Lab client:visible lesson="overflow" title="該在哪一層裁切？" caption="將緊貼卡片的外層切換為 visible。圖片仍有圓角，陰影則延伸到邊緣之外。" />
+
+## 分開改變輪廓和陰影 \{#two-switches\}
+
+先選 `32px`，讓弧線明顯一點。看著山景圖下方的兩個角，再從 `hidden` 切換成 `visible`。山景仍然留在原本的弧線內，圖片下方的陰影則延伸到點狀背景上。這個開關控制的是緊貼整張卡片、額外包在外面的一層。
+
+讓外層保持可見，再選 `0px`。插圖現在變成直角，陰影也會跟著新的輪廓改變。接著試 `12px`，這就是程式碼範例裡的半徑。插圖是為了讓裁切效果容易辨認。程式碼裡使用單色色塊，不需要圖片檔也能重現。
 
 ## 原生 CSS \{#css\}
 
@@ -32,10 +38,168 @@ import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
 <Example lesson="overflow" />
 
-用 Tab 鍵逐一移動焦點。如果焦點外框或浮動控制項被裁掉，請將它們放到裁切圖層外。
+如果卡片內有連結或按鈕，請用 Tab 鍵逐一移動焦點。如果焦點外框或浮動控制項被裁掉，請將它們放到裁切圖層外。
+
+## 分辨繪製溢位和可捲動溢位 \{#ink-or-content\}
+
+做一張 160px 寬、80px 高的卡片，加上水平偏移 12px、垂直偏移 8px 的無模糊陰影。陰影會伸出右緣和下緣。檢查緊貼卡片的外層，`clientWidth` 與 `scrollWidth` 都可能是 160px，兩個高度也都可能是 80px。這段多畫出去的範圍稱為繪製溢位，並不會增加 12px 的捲動行程。
+
+讓外層維持 160px，改把卡片本身加寬到 172px。現在裡面真的有一個較寬的後代盒子。使用 `overflow: auto` 時，外層就可以水平捲動。遇到陰影被裁掉，先把這兩個寬度分開檢查，再判斷需不需要捲軸。
+
+```html
+<section class="window"><article>A</article></section>
+```
+
+```css
+.window {
+  width: 160px;
+  overflow: visible;
+}
+
+.window > article {
+  width: 160px;
+  height: 80px;
+  background: #def;
+  color: #234;
+  box-shadow: 12px 8px 0 #345;
+}
+```
+
+[技術資料 · www.w3.org](https://www.w3.org/TR/css-overflow-3/#ink-overflow)
+
+## 先找出陰影畫在哪個盒子上 \{#own-shadow\}
+
+盒子可以裁切子元素，同時畫出自己的外陰影。試著把陰影、`border-radius: 12px` 和 `overflow: hidden` 放在同一張卡片上。如果裡面只有圖片，這樣可能就夠了。接著用一層緊貼卡片的容器包住它，在容器設定 hidden。陰影現在屬於新容器的後代，因此可能被這層容器裁掉。
+
+只有圖片需要裁切時，就用兩層的版本。需要露在邊緣外的控制項，可以和裁切區放在同一層。再次調整半徑之前，先看看輪播、連結或動畫元件有沒有額外包上一層。
+
+## 用捲動指令比較 hidden 和 clip \{#script-scroll\}
+
+把高 180px 的內容放進 80px 高的面板。在開發者工具裡將面板的 `scrollTop` 設為 48，再讀回數值。使用 `overflow: hidden` 時，即使看不見捲軸，面板仍能回報 48。換成 `clip`，面板本身就會停在零。也可以把焦點移到後代元素，找出光用滑鼠滾輪測不到的移動。
+
+讀者需要看完所有內容時，選 `auto`。長清單若藏起捲軸，只靠移動焦點來瀏覽，很難操作。若[直向 Flex 容器裡的清單仍無法捲動](/learn-css/flex-scroll-child)，請檢查包住清單的元素能否縮小高度。
+
+能放心隱藏的裝飾才適合直接裁掉。若連結會跳到裁切範圍外，請調整結構或提供能讓內容出現的操作方式。
+
+```html
+<div class="crop"><div>A</div></div>
+```
+
+```css
+.crop {
+  height: 80px;
+  overflow: hidden;
+}
+
+.crop > div {
+  height: 180px;
+  background: linear-gradient(#ade, #ace);
+  color: #123;
+}
+```
+
+[技術資料 · www.w3.org](https://www.w3.org/TR/css-overflow-3/#overflow-control)
+
+## 讓兩種背景都能看清楚模糊邊緣 \{#tone\}
+
+範例裡的卡片寬 192px。陰影向下偏移 6px，模糊半徑是 16px，水平方向沒有偏移。半透明黑色在白底上很容易看見，換成深灰底就可能很難辨認。範例在卡片上設定 `color-scheme: light dark`，用 `light-dark()` 依目前採用的配色選擇較淡或較濃的陰影。
+
+排查時可以暫時換成不透明的紫色，將模糊設為零。邊緣清楚就更容易追查。找到裁切的位置後，還原模糊和兩組顏色。也請用頁面實際的主題切換功能測試，特別是網頁允許覆寫系統偏好時。
+
+## 替捲動清單的首尾卡片保留空間 \{#rail-ends\}
+
+在這條 252px 寬的清單裡，三張 112px 的卡片和兩道 16px 間距共占 368px。沒有內距時，捲到底，最後一張會緊貼右緣。陰影還需要往右多畫 4px。調大間距會拉開卡片，最後一張依然貼邊。在捲動容器外面加外距也幫不上忙。
+
+把 12px 內距加在清單本身。捲到最右邊時，右側和下方都應該容得下這個硬邊陰影。可視內寬為 252px、捲軸沒有另外占位時，捲動寬度會變成 392px，最大水平捲動量為 140px。若把硬邊換成模糊陰影，記得回頭檢查首尾兩端。
+
+```html
+<div class="rail" tabindex="0">
+  <b>A</b><b>B</b><b>C</b>
+</div>
+```
+
+```css
+.rail {
+  display: flex;
+  box-sizing: border-box;
+  width: 252px;
+  overflow: auto;
+  gap: 16px;
+  padding: 12px;
+}
+
+.rail > b {
+  flex: 0 0 112px;
+  height: 72px;
+  background: #def;
+  color: #123;
+  box-shadow: 4px 6px 0 #669;
+}
+```
+
+## 檢查 hidden 是否也在包住浮動元素 \{#float-containment\}
+
+把 `overflow: hidden` 換成 `clip` 之後，父層高度可能會縮掉。想像一個一般區塊，裡面只有一張高 64px 的浮動圖片。用 hidden 時，區塊建立新的格式化上下文，計算自動高度會把圖片算進去。單用 clip 時，浮動圖片可能伸出一個高度為零的父層，接著整張被縮到零高的裁切區藏起來。
+
+若需要父層獨立包住浮動元素，可替它設 `display: flow-root`。接著就能分開決定是否裁切。如果當初寫 overflow 只是想讓父層高度包含浮動元素，使用 flow-root 並讓內容可見可能就夠了。
+
+```html
+<div class="frame"><div class="thumbnail">A</div></div>
+```
+
+```css
+.frame {
+  display: flow-root;
+  overflow: clip;
+}
+
+.thumbnail {
+  float: left;
+  width: 96px;
+  height: 64px;
+  background: #def;
+  color: #123;
+}
+```
+
+## 讓刻意保留的裁切邊界往外移 \{#extend-clip\}
+
+若確實需要裁切，支援 `overflow-clip-margin` 的瀏覽器可以把裁切邊界往外推。讓祖先使用 `overflow: clip`，子元素有一道向右延伸 12px 的硬邊陰影。試著把裁切邊界擴大 8px。此時在祖先外側 6px 的位置可以看見陰影，外側 10px 的位置仍然在裁切範圍之外。
+
+這個實驗要配合 `clip`。若祖先使用 `overflow: hidden`，這個屬性不會替它擴大裁切範圍。先檢查預計採用的值是否受支援，再觀察實際畫出的邊緣。即使用預設的裁切邊界，版面也要能正常使用。一定要留出的空間請用內距處理。
+
+```html
+<div class="edge"><div>A</div></div>
+```
+
+```css
+.edge {
+  width: 160px;
+  overflow: clip;
+  overflow-clip-margin: 8px;
+}
+
+.edge > div {
+  height: 80px;
+  background: #def;
+  color: #123;
+  box-shadow: 12px 0 0 #345;
+}
+```
+
+[技術資料 · www.w3.org](https://www.w3.org/TR/css-overflow-3/#overflow-clip-margin)
+
+## 用鍵盤走過整張卡片 \{#reachable-controls\}
+
+縮圖需要裁切，焦點外框若被裁掉，處理方式就不同了。用 Tab 移到第一個控制項，再從下一張卡片往回走。檢查四周的焦點外框是否完整，按鈕的角落有沒有被遮住。即使鍵盤焦點很難看清，滑鼠仍可能點得到控制項露出來的部分。
+
+把控制項放在媒體裁切區外。包住卡片的連結可以自己畫出外框，再由裡面的元素負責裁切圖片。如果整張卡片還在另一個捲動容器裡，也要看那一層的邊界。在取得焦點的卡片周圍預留足夠空間，或把它捲到能清楚看見焦點指示的位置。
 
 ## 延伸閱讀 \{#related\}
 
+- [CSS box-shadow 屬性](/learn-css/box-shadow)
+- [計算內外層圓角半徑](/learn-css/border-radius)
+- [區塊格式化上下文](/learn-css/formatting-context)
 - [為什麼提高 z-index 仍被遮住？](/learn-css/z-index)
 - [學習 CSS](/learn-css)
 - [宣告](/reference/rules/declarations)

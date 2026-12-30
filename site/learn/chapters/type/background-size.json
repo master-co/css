@@ -1,0 +1,245 @@
+[
+  {
+    "id": "tile-count",
+    "en": [
+      "Size one tile before counting dots",
+      "The image in this pattern is a square containing a dot and the clear area around it. A 200px by 80px strip fits ten 20px tiles across and four down, for 40 dots. Doubling both tile dimensions leaves five across and two down, for ten dots. The strip still occupies the same amount of space on the page.",
+      "The dot also grows because the gradient’s color stops use percentages of its radius. To change the number of dots without changing their diameter, keep the radius in pixels and vary only the tile size."
+    ],
+    "tw": [
+      "先量一個圖塊，再數圓點",
+      "這個圖案的單張圖片是正方形，包含一個圓點與周圍的透明區域。寬 200px、高 80px 的長條能橫向排十個、縱向排四個邊長 20px 的圖塊，共 40 個圓點。圖塊的寬高都加倍後，橫向剩五個、縱向剩兩個，共十個圓點。長條在頁面上占用的空間不變。",
+      "圓點也會變大，因為漸層色標使用的是半徑的百分比。要改變數量又保留直徑，可以用像素固定圓點半徑，只調整圖塊尺寸。"
+    ],
+    "cn": [
+      "先量一个图块，再数圆点",
+      "这个图案的单张图片是正方形，包含一个圆点和周围的透明区域。宽 200px、高 80px 的长条能横向排十个、纵向排四个边长 20px 的图块，共 40 个圆点。图块的宽高都翻倍后，横向剩五个、纵向剩两个，共十个圆点。长条在页面上占用的空间不变。",
+      "圆点也会变大，因为渐变色标使用的是半径的百分比。要改变数量又保留直径，可以用像素固定圆点半径，只调整图块尺寸。"
+    ],
+    "ja": [
+      "タイルの大きさから点の数を求める",
+      "この模様の画像一枚は、点とその周りの透明部分を含む正方形です。幅 200px、高さ 80px の帯には一辺 20px のタイルが横に十枚、縦に四枚で、点が 40 個入ります。タイルの縦横を倍にすると横五枚、縦二枚で点は十個になります。帯がページ上で占める空間は変わりません。",
+      "点も大きくなるのは、グラデーションの色経由点を半径に対する割合で指定しているからです。直径を変えずに点の数だけ変えるなら、点の半径をピクセルで固定し、タイルのサイズだけを変えます。"
+    ],
+    "ko": [
+      "타일 하나의 크기로 점 개수 구하기",
+      "이 패턴의 이미지 한 장은 점 하나와 주변 투명 영역을 포함한 정사각형입니다. 너비 200px, 높이 80px인 띠에 한 변 20px인 타일이 가로로 열 개, 세로로 네 개 들어가 점이 40개입니다. 타일 너비와 높이를 두 배로 늘리면 가로 다섯 개와 세로 두 개로 점이 열 개 남습니다. 페이지에서 띠가 차지하는 공간은 같습니다.",
+      "그라데이션 색상 지점을 반지름의 백분율로 지정했기 때문에 점도 커집니다. 지름은 유지하고 점 개수만 바꾸려면 점 반지름을 픽셀로 고정하고 타일 크기만 바꿉니다."
+    ],
+    "th": [
+      "วัดหนึ่งแผ่นก่อนนับจุด",
+      "ภาพหนึ่งแผ่นของลายนี้เป็นสี่เหลี่ยมจัตุรัสที่มีจุดหนึ่งจุดและพื้นที่โปร่งใสรอบ ๆ แถบกว้าง 200px สูง 80px จุแผ่นขนาด 20px ได้แนวนอนสิบแผ่นและแนวตั้งสี่แผ่น รวม 40 จุด เพิ่มทั้งความกว้างและความสูงของแผ่นเป็นสองเท่าแล้วจะเหลือแนวนอนห้าแผ่น แนวตั้งสองแผ่น รวมสิบจุด พื้นที่ของแถบบนหน้ายังเท่าเดิม",
+      "จุดใหญ่ขึ้นด้วยเพราะตำแหน่งหยุดสีของการไล่สีระบุเป็นเปอร์เซ็นต์ของรัศมี ถ้าต้องการเปลี่ยนจำนวนจุดโดยคงเส้นผ่านศูนย์กลางไว้ ให้กำหนดรัศมีจุดเป็นพิกเซลแล้วปรับเฉพาะขนาดแผ่น"
+    ]
+  },
+  {
+    "id": "size-options",
+    "keys": [
+      "auto",
+      "20px 20px",
+      "50% 100%",
+      "50% auto",
+      "contain",
+      "cover"
+    ],
+    "en": [
+      "Which dimension can change",
+      "Use the image’s natural dimensions when available. A gradient without natural dimensions or an intrinsic ratio fills the positioning area.",
+      "Set both dimensions of a single tile explicitly. In each pair the first length sets width and the second sets height.",
+      "Give the image half the positioning width and the full height. A bitmap may stretch if that rectangle has a different ratio.",
+      "Fix only the width. A photograph can use its own aspect ratio for the height. Writing just `50%` has the same meaning.",
+      "Fit the entire image inside, preserving its natural proportions. There may be unused space on one axis.",
+      "Fill the area on both axes, preserving natural proportions. Part of a photograph can extend beyond the visible edges."
+    ],
+    "tw": [
+      "哪些尺寸可以改變",
+      "圖片有自然尺寸時就採用自然尺寸。沒有自然尺寸與固有比例的漸層會填滿定位區域。",
+      "明確指定單一圖塊的兩個尺寸。每一組的第一個長度設定寬度，第二個設定高度。",
+      "圖片寬度為定位區域的一半，高度則占滿。如果這個長方形的比例不同，點陣圖可能會變形。",
+      "只固定寬度。相片可以依照自身的長寬比決定高度。只寫 `50%` 也是相同的意思。",
+      "保留自然比例，將整張圖片放進區域內。其中一個軸可能留有空間。",
+      "保留自然比例，兩個軸都填滿。相片有一部分可能會超出可見邊緣。"
+    ],
+    "cn": [
+      "哪些尺寸可以改变",
+      "图片有自然尺寸时就采用自然尺寸。没有自然尺寸和固有比例的渐变会填满定位区域。",
+      "明确指定单个图块的两个尺寸。每一组的第一个长度设置宽度，第二个设置高度。",
+      "图片宽度为定位区域的一半，高度则占满。如果这个长方形的比例不同，位图可能变形。",
+      "只固定宽度。照片可以根据自身的宽高比决定高度。只写 `50%` 也是相同的意思。",
+      "保持自然比例，将整张图片放进区域内。其中一个轴可能留有空间。",
+      "保持自然比例，两个轴都填满。照片有一部分可能会超出可见边缘。"
+    ],
+    "ja": [
+      "どの寸法を変えられるか",
+      "画像に自然な寸法があれば使います。自然な寸法も縦横比もないグラデーションは配置領域を埋めます。",
+      "タイル一枚の縦横を明示します。各組の一つ目が幅、二つ目が高さです。",
+      "幅を配置領域の半分、高さを全体にします。元と異なる比率の長方形ではビットマップが伸びることがあります。",
+      "幅だけを決めます。写真の高さは元の縦横比から決まります。`50%` だけでも同じ指定です。",
+      "自然な比率を保って画像全体を収めます。一方の軸に空きが残る場合があります。",
+      "自然な比率を保ちつつ縦横とも埋めます。写真の一部が表示範囲の外に出ることがあります。"
+    ],
+    "ko": [
+      "어떤 크기를 바꿀 수 있을까",
+      "이미지의 고유 크기가 있으면 사용합니다. 고유 크기나 비율이 없는 그라데이션은 위치 지정 영역을 채웁니다.",
+      "한 타일의 두 치수를 모두 지정합니다. 각 쌍의 첫 번째 길이는 너비이고 두 번째는 높이입니다.",
+      "위치 지정 영역 너비의 절반과 높이 전체를 이미지에 할당합니다. 해당 사각형의 비율이 다르면 비트맵이 늘어날 수 있습니다.",
+      "너비만 정합니다. 사진은 자체 가로세로비로 높이를 계산할 수 있습니다. `50%`만 써도 같습니다.",
+      "고유 비율을 유지해 이미지 전체가 들어가게 합니다. 한 축에 빈 공간이 남을 수 있습니다.",
+      "고유 비율을 유지하며 두 축 모두 채웁니다. 사진 일부가 보이는 가장자리를 넘어갈 수 있습니다."
+    ],
+    "th": [
+      "มิติใดเปลี่ยนได้บ้าง",
+      "ใช้ขนาดตามธรรมชาติของภาพถ้ามี ภาพไล่สีที่ไม่มีทั้งขนาดและสัดส่วนในตัวจะเต็มพื้นที่จัดตำแหน่ง",
+      "กำหนดสองมิติของภาพหนึ่งแผ่นชัดเจน ในแต่ละคู่ ค่าแรกกำหนดความกว้าง ค่าที่สองกำหนดความสูง",
+      "ให้ภาพกว้างครึ่งหนึ่งของพื้นที่จัดตำแหน่งและสูงเต็มพื้นที่ หากสัดส่วนสี่เหลี่ยมต่างจากเดิม ภาพบิตแมปอาจยืด",
+      "กำหนดความกว้างเท่านั้น ภาพถ่ายจะใช้สัดส่วนเดิมหาความสูง เขียนเพียง `50%` ก็ได้ผลเดียวกัน",
+      "ย่อหรือขยายให้เห็นทั้งภาพโดยรักษาสัดส่วนเดิม อาจมีพื้นที่ว่างในแกนหนึ่ง",
+      "เติมพื้นที่ทั้งสองแกนโดยรักษาสัดส่วนเดิม ส่วนหนึ่งของภาพถ่ายอาจยื่นพ้นขอบที่เห็น"
+    ],
+    "source": "https://www.w3.org/TR/css-backgrounds-3/#background-size"
+  },
+  {
+    "id": "fixed-radius",
+    "en": [
+      "Separate dot radius from dot spacing",
+      "In the first row the centers are 20px apart. In the second they are 40px apart. Both use a solid radius of 3px with a short transition to transparency at 4px. Compare the centers as well as the edges. The first dot sits at the center of its tile, so the first column shifts when you enlarge the tile.",
+      "If you want both first dots to stay 10px from the left and top, specify `circle at 10px 10px` in the radial gradient. That sets the center inside each tile. The distance from one center to the next is still determined by the tile size."
+    ],
+    "tw": [
+      "分開設定圓點半徑與間距",
+      "第一列的圓心相距 20px，第二列相距 40px。兩列的實心半徑都是 3px，接著在 4px 處變成透明。比較邊緣時也看看圓心。第一個圓點位於圖塊中央，所以放大圖塊時，第一欄的位置也會移動。",
+      "若要讓兩列第一個圓點的圓心都距離左側和頂部 10px，在放射狀漸層中指定 `circle at 10px 10px`。這會設定每個圖塊內的圓心位置。相鄰圓心的距離仍由圖塊尺寸決定。"
+    ],
+    "cn": [
+      "分开设置圆点半径和间距",
+      "第一行的圆心相距 20px，第二行相距 40px。两行的实心半径都是 3px，接着在 4px 处变成透明。比较边缘时也看看圆心。第一个圆点位于图块中央，所以放大图块时，第一列的位置也会移动。",
+      "如果要让两行第一个圆点的圆心都距离左侧和顶部 10px，在径向渐变中指定 `circle at 10px 10px`。这会设置每个图块内的圆心位置。相邻圆心的距离仍由图块尺寸决定。"
+    ],
+    "ja": [
+      "点の半径と間隔を別々に決める",
+      "一段目は中心どうしが 20px、二段目は 40px 離れています。どちらも半径 3px まで単色で、4px までに透明になります。縁と一緒に中心も比べてください。最初の点はタイルの中央にあるので、タイルを大きくすると最初の列の位置も変わります。",
+      "最初の点を両方とも左と上から 10px に置くには、放射グラデーションに `circle at 10px 10px` を指定します。これで各タイル内の中心が決まります。隣り合う中心の距離は引き続きタイルの大きさで決まります。"
+    ],
+    "ko": [
+      "점의 반지름과 간격 따로 정하기",
+      "첫 번째 줄의 중심 사이는 20px, 두 번째 줄은 40px입니다. 두 줄 모두 반지름 3px까지 단색이고 4px에서 투명해집니다. 가장자리와 함께 중심도 비교합니다. 첫 번째 점은 타일 가운데에 있어 타일이 커지면 첫 열의 위치도 움직입니다.",
+      "두 줄의 첫 점이 모두 왼쪽과 위에서 10px 거리에 오려면 방사형 그라데이션에 `circle at 10px 10px`을 지정합니다. 각 타일 안의 중심이 정해집니다. 이웃한 중심 사이는 여전히 타일 크기로 결정됩니다."
+    ],
+    "th": [
+      "แยกรัศมีจุดออกจากระยะห่าง",
+      "แถวแรกมีศูนย์กลางห่างกัน 20px แถวที่สอง 40px ทั้งสองแถวมีรัศมีส่วนทึบ 3px แล้วเปลี่ยนเป็นโปร่งใสที่ 4px เปรียบเทียบทั้งขอบและศูนย์กลาง จุดแรกอยู่กลางแผ่น เมื่อขยายแผ่น ตำแหน่งคอลัมน์แรกจึงเลื่อนด้วย",
+      "ถ้าต้องการให้จุดแรกของทั้งสองแถวอยู่ห่างจากซ้ายและบน 10px เท่ากัน ให้ระบุ `circle at 10px 10px` ในภาพไล่สีแนวรัศมี เพื่อกำหนดศูนย์กลางภายในแต่ละแผ่น ระยะจากศูนย์กลางหนึ่งถึงอีกจุดยังขึ้นกับขนาดแผ่น"
+    ],
+    "css": ".dots {\n  width: 200px;\n  height: 40px;\n  background-image: radial-gradient(\n    circle, #325882 3px, transparent 4px\n  );\n  background-size: 20px 20px;\n  background-repeat: repeat-x;\n}\n\n.dots.wide {\n  background-size: 40px 40px;\n}",
+    "html": "<div class=\"dots\"></div>\n<div class=\"dots wide\"></div>",
+    "source": "https://www.w3.org/TR/css-images-3/#radial-gradients"
+  },
+  {
+    "id": "photo-math",
+    "en": [
+      "Predict how much of a photo fits",
+      "Suppose a landscape photo measures 1200px by 800px. The card gives it 240px by 120px. Scaling to match the width takes a factor of 0.2, while matching the height takes 0.15. Set `background-repeat: no-repeat` and center the photo to see what happens at either scale.",
+      "With `cover`, the larger factor wins. The rendered image measures 240px by 160px. The card hides 20px at the top and another 20px at the bottom. With `contain`, the smaller factor wins and you get 180px by 120px. A 30px strip of the underlying background shows on each side.",
+      "Compare those results with a gradient. It has no natural proportions to preserve, so both keywords give it the full 240px by 120px. Use a photograph to test cropping."
+    ],
+    "tw": [
+      "預測相片能顯示多少",
+      "假設橫式相片的尺寸是 1200px × 800px，卡片提供 240px × 120px 的空間。配合寬度要縮為 0.2 倍，配合高度則是 0.15 倍。設定 `background-repeat: no-repeat` 並將相片置中，看看兩種縮放比例的差異。",
+      "用 `cover` 時採用較大的倍數，渲染尺寸為 240px × 160px。卡片會在上下各遮掉 20px。用 `contain` 則採用較小的倍數，尺寸為 180px × 120px，左右各露出 30px 寬的底層背景。",
+      "再換成漸層比較。漸層沒有要保留的自然比例，兩個關鍵字都讓它填滿整個 240px × 120px 的區域。要測試裁切效果，請用相片。"
+    ],
+    "cn": [
+      "预测照片能显示多少",
+      "假设横向照片的尺寸是 1200px × 800px，卡片提供 240px × 120px 的空间。适应宽度要缩为 0.2 倍，适应高度则是 0.15 倍。设置 `background-repeat: no-repeat` 并将照片居中，观察两种缩放比例的区别。",
+      "使用 `cover` 时采用较大的倍数，渲染尺寸是 240px × 160px。卡片会在上下各遮掉 20px。使用 `contain` 时采用较小的倍数，尺寸是 180px × 120px，左右各露出 30px 宽的底层背景。",
+      "再换成渐变比较。渐变没有要保留的自然比例，两个关键字都会让它填满整个 240px × 120px 的区域。要测试裁剪效果，请用照片。"
+    ],
+    "ja": [
+      "写真の表示範囲を予測する",
+      "1200px × 800px の横長写真を 240px × 120px のカードに置くとします。幅に合わせるには 0.2 倍、高さに合わせるには 0.15 倍にします。`background-repeat: no-repeat` を指定して写真を中央に置き、両方の倍率を試します。",
+      "`cover` は大きいほうの倍率を使います。描画サイズは 240px × 160px で、カードの上下でそれぞれ 20px ずつ隠れます。`contain` は小さいほうを使い、180px × 120px になります。左右に 30px ずつ下地が見えます。",
+      "グラデーションに替えて比べてみましょう。維持する縦横比がないため、どちらのキーワードでも 240px × 120px 全体に広がります。切り取りを試すには写真を使います。"
+    ],
+    "ko": [
+      "사진이 얼마나 보일지 예측하기",
+      "1200px × 800px 가로 사진을 240px × 120px 카드에 넣는다고 합시다. 너비에 맞추려면 0.2배, 높이에 맞추려면 0.15배로 줄여야 합니다. `background-repeat: no-repeat`을 설정하고 사진을 가운데 놓아 두 배율을 비교합니다.",
+      "`cover`는 더 큰 배율을 씁니다. 렌더링 크기가 240px × 160px이 되어 카드 위아래에서 각각 20px씩 가려집니다. `contain`은 작은 배율로 180px × 120px이 됩니다. 양옆에 30px씩 아래 배경이 드러납니다.",
+      "그라데이션으로 바꿔 비교합니다. 유지할 고유 비율이 없어 두 키워드 모두 240px × 120px 전체를 채웁니다. 잘리는 부분을 확인하려면 사진을 사용합니다."
+    ],
+    "th": [
+      "คำนวณส่วนของภาพถ่ายที่จะมองเห็น",
+      "สมมติว่าภาพแนวนอนมีขนาด 1200px × 800px และการ์ดมีพื้นที่ให้ 240px × 120px ถ้าย่อตามความกว้างจะได้สเกล 0.2 เท่า ถ้าย่อตามความสูงจะได้ 0.15 เท่า ตั้ง `background-repeat: no-repeat` แล้วจัดภาพไว้ตรงกลางเพื่อเทียบทั้งสองแบบ",
+      "`cover` เลือกสเกลที่ใหญ่กว่า ได้ภาพขนาด 240px × 160px การ์ดบังด้านบนและล่างด้านละ 20px ส่วน `contain` เลือกสเกลที่เล็กกว่า ได้ภาพ 180px × 120px เห็นแถบพื้นหลังชั้นล่างทางซ้ายและขวาข้างละ 30px",
+      "ลองเปลี่ยนเป็นภาพไล่สี ภาพชนิดนี้ไม่มีสัดส่วนเดิมที่ต้องรักษา คำหลักทั้งสองจึงให้ภาพเต็มพื้นที่ 240px × 120px ถ้าต้องการทดสอบการครอบตัด ให้ใช้ภาพถ่าย"
+    ]
+  },
+  {
+    "id": "independent-sizes",
+    "en": [
+      "Keep the corner mark small",
+      "On a pass, a 24px square contains the round mark at the top right. A separate gradient spans the whole pass. The comma between sizes starts the entry for the second image. Remove `, 100% 100%` and the remaining size repeats across the list. Both images then occupy small squares.",
+      "The first layer stays 24px wide as the pass grows. The second follows the width of the positioning area, which normally includes padding. To keep the second image out of the padding, add `background-origin: padding-box, content-box` and keep repetition off."
+    ],
+    "tw": [
+      "讓角落的標記維持小尺寸",
+      "通行證右上角的圓形標記位於邊長 24px 的正方形內。另一層漸層鋪滿整張通行證。尺寸之間的逗號表示第二張圖片的設定從這裡開始。移除 `, 100% 100%` 後，清單會重複使用剩下的尺寸，兩張圖片都只占一小塊正方形。",
+      "放大通行證時，第一層仍然是 24px 寬。第二層則跟著定位區域的寬度改變，這個區域通常包含內距。若不想讓第二張圖片延伸到內距，請加上 `background-origin: padding-box, content-box`，並維持不重複。"
+    ],
+    "cn": [
+      "让角落的标记保持小尺寸",
+      "通行证右上角的圆形标记位于边长 24px 的正方形内。另一层渐变铺满整张通行证。尺寸之间的逗号表示第二张图片的设置从这里开始。移除 `, 100% 100%` 后，列表会重复使用剩下的尺寸，两张图片都只占一小块正方形。",
+      "放大通行证时，第一层仍然是 24px 宽。第二层则跟着定位区域的宽度改变，这个区域通常包含内边距。如果不想让第二张图片延伸到内边距，添加 `background-origin: padding-box, content-box`，并保持不重复。"
+    ],
+    "ja": [
+      "隅のマークだけ小さく保つ",
+      "パス右上の丸いマークは一辺 24px の正方形に収まります。別のグラデーションがパス全体を覆います。サイズの間のコンマから二枚目の指定が始まります。`, 100% 100%` を取り除くと残ったサイズを繰り返し使うため、両方の画像が小さな正方形になります。",
+      "パスを広げても一層目の幅は 24px のままです。二層目は配置領域の幅に従い、通常ここにはパディングも含まれます。二枚目の画像がパディングにかからないようにするには、`background-origin: padding-box, content-box` を加え、繰り返しを無効のままにします。"
+    ],
+    "ko": [
+      "모서리 표시를 작게 유지하기",
+      "출입증 오른쪽 위의 원형 표시는 한 변이 24px인 정사각형 안에 있습니다. 별도의 그라데이션이 출입증 전체를 덮습니다. 크기 사이의 쉼표에서 두 번째 이미지 설정이 시작됩니다. `, 100% 100%`를 빼면 남은 크기가 목록에서 반복되어 두 이미지 모두 작은 정사각형에만 표시됩니다.",
+      "출입증을 늘려도 첫 번째 레이어는 너비 24px을 유지합니다. 두 번째는 보통 패딩을 포함하는 위치 지정 영역의 너비를 따릅니다. 두 번째 이미지가 패딩까지 확장되지 않도록 `background-origin: padding-box, content-box`를 추가하고 반복은 꺼 둡니다."
+    ],
+    "th": [
+      "คงขนาดเครื่องหมายเล็กที่มุม",
+      "เครื่องหมายวงกลมที่มุมขวาบนของบัตรอยู่ในสี่เหลี่ยมจัตุรัสด้านละ 24px ส่วนภาพไล่สีอีกชั้นหนึ่งปูเต็มบัตร เครื่องหมายจุลภาคระหว่างขนาดเริ่มรายการของภาพที่สอง เมื่อลบ `, 100% 100%` ออก ขนาดที่เหลือจะใช้ซ้ำทั้งรายการ ภาพทั้งสองจึงอยู่ในสี่เหลี่ยมเล็ก ๆ",
+      "เมื่อขยายบัตร ชั้นแรกยังกว้าง 24px ชั้นที่สองเปลี่ยนตามความกว้างของพื้นที่จัดตำแหน่งซึ่งปกติรวมแพดดิง ถ้าไม่ต้องการให้ภาพที่สองขยายเข้าไปในแพดดิง ให้เพิ่ม `background-origin: padding-box, content-box` และปิดการทำซ้ำไว้ตามเดิม"
+    ],
+    "css": ".pass {\n  width: 176px;\n  padding: 16px;\n  color: #123456;\n  background-image: radial-gradient(circle, teal 60%, transparent 62%),\n    linear-gradient(110deg, #e0edfd, #cdf4ea);\n  background-size: 24px 24px, 100% 100%;\n  background-position: right 8px top 8px, left top;\n  background-repeat: no-repeat;\n}",
+    "html": "<div class=\"pass\">Hall A<br>09:30</div>",
+    "source": "https://www.w3.org/TR/css-backgrounds-3/#layering"
+  },
+  {
+    "id": "size-overrides",
+    "en": [
+      "Why the painted width differs",
+      "A zero width or height prevents the tile from painting. Check any custom properties used in the size calculation and the dimensions of the positioning area. A background cannot give an empty box height.",
+      "If the image appears but seems slightly wider or narrower than requested, look for `background-repeat: round`. It can adjust the tile width to fit a whole number of copies across the row. Temporarily use `no-repeat` to inspect a single image at the specified size."
+    ],
+    "tw": [
+      "為什麼繪製寬度不同",
+      "寬度或高度為零時，圖塊不會繪製。檢查計算尺寸用到的自訂屬性，以及定位區域的尺寸。背景無法替空盒子撐出高度。",
+      "如果圖片有出現，但比指定的稍寬或稍窄，找找看有沒有 `background-repeat: round`。它能調整圖塊寬度，讓一列剛好排入整數張圖片。暫時換成 `no-repeat`，檢查單張圖片的指定尺寸。"
+    ],
+    "cn": [
+      "为什么绘制宽度不同",
+      "宽度或高度为零时，图块不会绘制。检查计算尺寸用到的自定义属性和定位区域的尺寸。背景无法为空盒子撑出高度。",
+      "如果图片出现了，但比指定的稍宽或稍窄，看看有没有 `background-repeat: round`。它能调整图块宽度，让一行刚好放入整数张图片。暂时换成 `no-repeat`，检查单张图片的指定尺寸。"
+    ],
+    "ja": [
+      "描画幅が指定と違う理由",
+      "幅か高さがゼロだとタイルは描画されません。サイズ計算で使うカスタムプロパティと配置領域の寸法を調べます。空のボックスに背景だけで高さを与えることはできません。",
+      "画像が指定より少し広い、あるいは狭い場合は `background-repeat: round` の有無を調べます。一行に整数枚収まるようタイル幅が調整される場合があります。一時的に `no-repeat` にして一枚の指定サイズを確認します。"
+    ],
+    "ko": [
+      "그려진 너비가 다른 이유",
+      "너비나 높이가 0이면 타일을 그리지 않습니다. 크기 계산에 쓰인 사용자 지정 속성과 위치 지정 영역의 크기를 확인합니다. 배경으로 빈 상자에 높이를 줄 수는 없습니다.",
+      "이미지가 보이지만 지정한 것보다 조금 넓거나 좁다면 `background-repeat: round`가 있는지 살펴봅니다. 한 줄에 정수 개가 맞도록 타일 너비가 조절될 수 있습니다. 잠시 `no-repeat`으로 바꾸고 지정한 크기로 한 장을 확인합니다."
+    ],
+    "th": [
+      "เหตุที่ความกว้างที่วาดต่างจากค่าที่ระบุ",
+      "ถ้าความกว้างหรือความสูงเป็นศูนย์ ระบบจะไม่วาดภาพ ตรวจสอบคัสตอมพร็อพเพอร์ตีที่ใช้คำนวณขนาดและขนาดของพื้นที่จัดตำแหน่ง พื้นหลังเพิ่มความสูงให้กล่องเปล่าไม่ได้",
+      "ถ้าเห็นภาพแต่กว้างหรือแคบกว่าที่ระบุเล็กน้อย ให้หา `background-repeat: round` ซึ่งอาจปรับความกว้างของแผ่นให้วางได้เต็มแถวพอดีเป็นจำนวนเต็ม ลองใช้ `no-repeat` ชั่วคราวเพื่อตรวจภาพเดียวตามขนาดที่กำหนด"
+    ]
+  }
+]

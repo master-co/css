@@ -1,0 +1,209 @@
+[
+  {
+    "id": "read-gap",
+    "en": [
+      "Read the distance below B",
+      "Imagine a phone with `780px` available when the toolbar retracts and `692px` when it expands. With the toolbar visible, a page starting at the top and using `100vh` can extend `88px` below the current edge. Even a short form can then require a scroll to reach B.",
+      "Choose `100svh` with the toolbar hidden. A reading of `−88px` means the minimum ends that far above the dynamic edge. The spare space can be deliberate on a welcome screen that should stay still. Choose `100dvh` when filling that space matters more than keeping B stationary."
+    ],
+    "tw": [
+      "看懂 B 下方的距離",
+      "假設手機工具列收起時可用高度是 `780px`，展開時是 `692px`。工具列顯示時，從頂端開始、採用 `100vh` 的頁面可能比目前的下緣多出 `88px`。即使表單很短，也可能要捲動才碰得到 B。",
+      "工具列收起時選 `100svh`。若讀到 `−88px`，表示最小高度的終點比動態下緣高出這段距離。若歡迎畫面需要保持穩定，這塊留白可以刻意保留。若填滿空間比固定 B 的位置更重要，就選 `100dvh`。"
+    ],
+    "cn": [
+      "读懂 B 下方的距离",
+      "假设手机工具栏收起时可用高度为 `780px`，展开时为 `692px`。工具栏显示时，从顶部开始、使用 `100vh` 的页面可能比当前下边缘多出 `88px`。即使表单很短，也可能要滚动才能碰到 B。",
+      "工具栏收起时选择 `100svh`。如果读到 `−88px`，说明最小高度的终点比动态下边缘高出这段距离。如果欢迎页需要保持稳定，可以有意保留这块空白。如果填满空间比固定 B 的位置更重要，就选 `100dvh`。"
+    ],
+    "ja": [
+      "B と下端の距離を読む",
+      "ツールバーが隠れたときに `780px`、表示時に `692px` 使える端末を考えます。ツールバーが見えているとき、最上部から始まる `100vh` のページは現在の下端を `88px` 越えることがあります。短いフォームでも B に届くにはスクロールが必要です。",
+      "ツールバーを隠して `100svh` を選びます。`−88px` は最小の高さの終点が動的な下端よりその分だけ上にあるという意味です。動かしたくないウェルカム画面なら意図的に空間を残せます。B の位置を保つより空間を埋めることが重要なら `100dvh` を選びます。"
+    ],
+    "ko": [
+      "B와 하단 사이 거리 읽기",
+      "도구 모음이 접히면 `780px`, 펼쳐지면 `692px`을 쓸 수 있는 휴대폰을 가정해 보세요. 도구 모음이 보일 때 맨 위에서 시작하는 `100vh` 페이지는 현재 하단을 `88px` 넘을 수 있습니다. 짧은 양식에서도 B에 닿으려면 스크롤해야 할 수 있습니다.",
+      "도구 모음을 숨기고 `100svh`를 선택하세요. `−88px`은 최소 높이의 끝이 동적 하단보다 그만큼 위에 있다는 뜻입니다. 움직이지 않아야 하는 환영 화면이라면 의도적으로 여백을 둘 수 있습니다. B의 위치를 유지하는 것보다 공간을 채우는 게 중요하면 `100dvh`를 고르세요."
+    ],
+    "th": [
+      "อ่านระยะระหว่าง B กับขอบล่าง",
+      "สมมติว่าโทรศัพท์มีพื้นที่สูง `780px` เมื่อแถบเครื่องมือหดกลับ และ `692px` เมื่อแสดงแถบ หน้าที่เริ่มจากด้านบนและใช้ `100vh` อาจเลยขอบล่างปัจจุบันไป `88px` ขณะแสดงแถบ แม้แบบฟอร์มสั้นก็อาจต้องเลื่อนถึงจะกด B ได้",
+      "ตอนแถบซ่อนอยู่ให้เลือก `100svh` ถ้าอ่านได้ `−88px` แสดงว่าจุดสิ้นสุดของความสูงขั้นต่ำอยู่เหนือขอบล่างแบบไดนามิก `88px` หน้าต้อนรับที่ต้องอยู่นิ่งอาจตั้งใจเว้นที่นี้ไว้ ถ้าการเติมพื้นที่สำคัญกว่าการตรึงตำแหน่ง B ให้เลือก `100dvh`"
+    ],
+    "source": "https://www.w3.org/TR/css-values-4/#viewport-variants"
+  },
+  {
+    "id": "one-screen",
+    "en": [
+      "Give one wrapper the full height",
+      "Look for a header before the full-height element. On an `804px` viewport a separate `56px` header plus a main area with a minimum of `100dvh` puts the bottom at `860px`. The units can be working perfectly even while the action is out of view.",
+      "Make the outer wrapper account for both parts. In this two-row grid the header can wrap when the user increases the text size. With a `56px` header and short content, the second row gets `748px`. No hard-coded header subtraction is necessary. Also check for a default `body` margin."
+    ],
+    "tw": [
+      "讓一個外層負責整頁高度",
+      "找找看滿高元素前面是否還有頁首。檢視區高 `804px` 時，獨立的 `56px` 頁首加上最小高度為 `100dvh` 的主內容，底端會落在 `860px`。即使單位計算完全正確，操作區還是可能跑到畫面外。",
+      "用最外層一起容納這兩部分。這個兩列網格允許頁首在使用者放大文字後換行。若頁首高 `56px` 且內容很短，第二列可用 `748px`，不必寫死要扣掉的頁首高度。也要檢查 `body` 是否有預設外距。"
+    ],
+    "cn": [
+      "让一个外层负责整页高度",
+      "检查满高元素前面是否还有页头。视口高 `804px` 时，独立的 `56px` 页头加上最小高度为 `100dvh` 的主内容，底部会落在 `860px`。即使单位计算完全正确，操作区仍可能跑到屏幕外。",
+      "用最外层一起容纳这两部分。这个两行网格允许页头在用户放大文字后换行。如果页头高 `56px` 且内容很短，第二行可用 `748px`，不必写死要减去的页头高度。也要检查 `body` 是否有默认外边距。"
+    ],
+    "ja": [
+      "外側の要素で画面全体の高さを受け持つ",
+      "画面いっぱいの要素の前にヘッダーがないか調べます。ビューポートの高さが `804px` のとき、別の `56px` のヘッダーに最小の高さが `100dvh` の本文を足すと下端は `860px` です。単位の計算が正しくても操作欄は画面外に出ます。",
+      "外側の要素で両方をまとめます。この 2 行のグリッドなら利用者が文字を拡大したときにヘッダーが折り返せます。ヘッダーが `56px` で内容が短ければ、2 行目は `748px` です。差し引くヘッダーの高さを固定する必要はありません。`body` の既定マージンも調べましょう。"
+    ],
+    "ko": [
+      "바깥 요소 하나에 화면 높이 지정하기",
+      "화면 전체를 채우는 요소 앞에 헤더가 있는지 살펴보세요. 뷰포트 높이가 `804px`일 때 별도의 `56px` 헤더와 최소 높이가 `100dvh`인 본문을 더하면 하단이 `860px`에 옵니다. 단위 계산이 정확해도 버튼이 화면에서 벗어납니다.",
+      "바깥 요소가 두 부분을 함께 담도록 하세요. 이 두 행 그리드에서는 사용자가 글자를 키워도 헤더가 줄바꿈될 수 있습니다. 헤더가 `56px`이고 내용이 짧으면 둘째 행이 `748px`을 차지합니다. 뺄 헤더 높이를 고정할 필요가 없습니다. `body`의 기본 마진도 확인하세요."
+    ],
+    "th": [
+      "ให้ตัวครอบเดียวดูแลความสูงเต็มจอ",
+      "ตรวจว่ามีส่วนหัวอยู่ก่อนองค์ประกอบเต็มความสูงหรือไม่ ถ้าวิวพอร์ตสูง `804px` มีส่วนหัวแยกสูง `56px` แล้วตามด้วยเนื้อหาที่สูงอย่างน้อย `100dvh` ขอบล่างจะอยู่ที่ `860px` แม้คำนวณหน่วยถูกต้อง ปุ่มก็อาจอยู่นอกจอได้",
+      "ให้ตัวครอบด้านนอกดูแลทั้งสองส่วน กริดสองแถวนี้ยอมให้ส่วนหัวขึ้นบรรทัดใหม่เมื่อผู้ใช้ขยายตัวอักษร ถ้าส่วนหัวสูง `56px` และเนื้อหาสั้น แถวที่สองจะได้ `748px` ไม่ต้องกำหนดความสูงตายตัวมาหักออก ตรวจระยะขอบด้านนอกที่เป็นค่าเริ่มต้นของ `body` ด้วย"
+    ],
+    "css": "body {\n  margin: 0;\n  min-height: 100vh;\n  min-height: 100dvh;\n  display: grid;\n  grid-template-rows: auto 1fr;\n}",
+    "html": "<header>A</header>\n<main>B</main>"
+  },
+  {
+    "id": "long-form",
+    "en": [
+      "Keep a long form scrollable",
+      "A short form has spare space. In a column flex container `margin-top: auto` on the footer absorbs it, pushing B toward the bottom. Add several lines of error text. Once there is no space left, the automatic margin falls to zero and the footer follows the last field. The extra padding maintains a gap.",
+      "Use `min-height` so the form can grow beyond the screen. Leave scrolling on the page unless an inner region genuinely needs to move independently. Try navigating to B with the keyboard after enlarging the text. A fixed height together with clipped overflow can leave the focused button outside the visible area."
+    ],
+    "tw": [
+      "讓長表單仍可捲動",
+      "短表單有多餘空間。在直向彈性容器裡，頁尾的 `margin-top: auto` 會吸收這段空間，把 B 推向底部。試著加入幾行錯誤訊息。當空間用完，自動外距就會歸零，頁尾跟在最後一個欄位後面。額外的內距會留出間隔。",
+      "採用 `min-height`，表單就能長到超過畫面。除非內部區域確實需要獨立捲動，否則讓頁面負責捲動。放大文字後用鍵盤移到 B。固定高度再裁切溢位，可能讓已取得焦點的按鈕留在可見範圍之外。"
+    ],
+    "cn": [
+      "让长表单仍能滚动",
+      "短表单有剩余空间。在纵向弹性容器里，页脚的 `margin-top: auto` 会吸收这段空间，把 B 推向底部。试着加入几行错误信息。空间用完时，自动外边距就会归零，页脚跟在最后一个字段后面。额外的内边距会保留间隔。",
+      "使用 `min-height`，表单就能增长到超过屏幕。除非内部区域确实需要独立滚动，否则让页面负责滚动。放大文字后用键盘移到 B。固定高度再裁剪溢出，可能让已获得焦点的按钮留在可见范围之外。"
+    ],
+    "ja": [
+      "長いフォームをスクロール可能に保つ",
+      "短いフォームには余白があります。縦のフレックスコンテナーでフッターに `margin-top: auto` を付けると、その余白を吸収して B を下端に寄せます。エラー文を数行加えてみます。余白がなくなると自動マージンはゼロになり、最後の欄にフッターが続きます。追加したパディングで間隔を保ちます。",
+      "`min-height` ならフォームが画面を超えて伸びられます。内側を独立して動かす必要がなければページ全体でスクロールします。文字を拡大してからキーボードで B に移動してみましょう。高さの固定とオーバーフローの切り取りを組み合わせると、フォーカスしたボタンが画面外に残ることがあります。"
+    ],
+    "ko": [
+      "긴 양식을 스크롤할 수 있게 유지하기",
+      "짧은 양식에는 남는 공간이 있습니다. 세로 플렉스 컨테이너에서 푸터의 `margin-top: auto`가 그 공간을 흡수해 B를 하단으로 밀어냅니다. 오류 메시지를 여러 줄 추가해 보세요. 공간이 다 차면 자동 마진이 0이 되고 마지막 필드 뒤에 푸터가 옵니다. 더한 패딩으로 간격이 유지됩니다.",
+      "`min-height`를 쓰면 양식이 화면보다 길어질 수 있습니다. 내부 영역을 따로 움직여야 할 때 외에는 페이지가 스크롤되도록 두세요. 글자를 키운 뒤 키보드로 B까지 이동해 보세요. 높이를 고정하고 넘치는 부분을 자르면 초점을 받은 버튼이 화면 밖에 남을 수 있습니다."
+    ],
+    "th": [
+      "ให้ฟอร์มยาวยังเลื่อนได้",
+      "ฟอร์มสั้นมีพื้นที่เหลือ ในเฟล็กซ์แนวตั้ง `margin-top: auto` ที่ส่วนท้ายจะรับพื้นที่นั้นไปแล้วดัน B ลงด้านล่าง ลองเพิ่มข้อความผิดพลาดหลายบรรทัด เมื่อพื้นที่หมด ระยะขอบอัตโนมัติจะเหลือศูนย์และส่วนท้ายจะตามหลังช่องสุดท้าย ระยะขอบด้านในที่เพิ่มไว้จะรักษาช่องว่าง",
+      "ใช้ `min-height` เพื่อให้ฟอร์มยาวเกินหน้าจอได้ ปล่อยให้เลื่อนทั้งหน้ายกเว้นมีส่วนที่ต้องเลื่อนแยกจริง ๆ ลองขยายตัวอักษรแล้วไปยัง B ด้วยแป้นพิมพ์ การตรึงความสูงแล้วตัดส่วนเกินอาจทำให้ปุ่มที่ได้รับโฟกัสยังอยู่นอกพื้นที่ที่มองเห็น"
+    ],
+    "css": "body { margin: 0; }\n\nmain {\n  display: flex;\n  flex-direction: column;\n  box-sizing: border-box;\n  min-height: 100vh;\n  min-height: 100dvh;\n  padding: 16px;\n  padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));\n}\n\nfooter {\n  margin-top: auto;\n  padding-top: 16px;\n}\n\nbutton { min-height: 44px; }",
+    "html": "<main>\n  <header>A</header>\n  <section>…</section>\n  <footer><button>B</button></footer>\n</main>"
+  },
+  {
+    "id": "safe-inset",
+    "en": [
+      "Reserve room for the bottom inset",
+      "On an edge-to-edge page a gesture area or rounded screen corner can leave less usable room near the bottom. The padding expression adds the device’s reported inset to the ordinary `16px` gap. An inset of `28px` moves the action `44px` above the bottom. Where the reported inset is zero, there is still `16px` of space.",
+      "The inset may already be handled by the host application or by an outer wrapper. Inspect the computed bottom padding before adding it again. Use `border-box` on the screen-sized wrapper so this padding fits inside its minimum height when content is short. The inset does not tell you how tall the browser toolbar is."
+    ],
+    "tw": [
+      "替底部安全區保留空間",
+      "頁面延伸到螢幕邊緣時，手勢操作區或螢幕圓角可能讓底部可用空間變少。內距算式會把裝置回報的安全距離加在原本的 `16px` 間隔上。若回報 `28px`，操作區就會離底部 `44px`。若為零，仍會保留 `16px`。",
+      "外層應用程式或包裝元素可能已經處理過這段距離。重複加入前，先看底部內距的計算值。讓滿高外層使用 `border-box`，內容很短時，內距就能算在最小高度裡。這個安全距離無法告訴你瀏覽器工具列有多高。"
+    ],
+    "cn": [
+      "为底部安全区域留出空间",
+      "页面延伸到屏幕边缘时，手势区或屏幕圆角可能让底部可用空间变少。内边距表达式会把设备报告的安全距离加到原来的 `16px` 间隔上。如果报告 `28px`，操作区就会离底部 `44px`。如果为零，仍会保留 `16px`。",
+      "宿主应用或外层元素可能已经处理了这段距离。重复添加前，先看底部内边距的计算值。让满高外层使用 `border-box`，内容很短时内边距就能算在最小高度里。这个安全距离无法告诉你浏览器工具栏有多高。"
+    ],
+    "ja": [
+      "下端に安全な余白を設ける",
+      "画面端まで広がるページでは、ジェスチャー領域や画面の丸い角のために下部の使える範囲が狭くなることがあります。パディングの式では端末が返す安全領域のインセットを通常の `16px` に加えます。`28px` なら操作欄は下端から `44px` 離れ、ゼロでも `16px` 残ります。",
+      "ホストアプリや外側の要素がすでに対応していることもあります。重ねて加える前に下パディングの計算値を確認します。画面大の要素に `border-box` を使うと、内容が短い場合に余白が最小の高さに収まります。インセットからブラウザーのツールバーの高さは分かりません。"
+    ],
+    "ko": [
+      "하단 안전 여백 확보하기",
+      "화면 끝까지 펼쳐지는 페이지에서는 제스처 영역이나 화면 모서리의 곡선 때문에 아래쪽 공간을 전부 쓰지 못할 수 있습니다. 패딩 식은 기기가 알려 주는 안전 여백을 기본 `16px`에 더합니다. 여백이 `28px`이면 버튼이 하단에서 `44px` 떨어집니다. 0이어도 `16px`이 남습니다.",
+      "호스트 앱이나 바깥 요소에서 이미 안전 여백을 처리했을 수 있습니다. 다시 더하기 전에 아래쪽 패딩의 계산값을 확인하세요. 화면 크기 래퍼에 `border-box`를 쓰면 내용이 짧을 때 이 패딩이 최소 높이에 포함됩니다. 안전 여백으로 브라우저 도구 모음의 높이를 알 수는 없습니다."
+    ],
+    "th": [
+      "เผื่อพื้นที่ปลอดภัยที่ขอบล่าง",
+      "ในหน้าที่เต็มถึงขอบจอ พื้นที่สำหรับท่าทางสัมผัสหรือมุมจอที่โค้งอาจทำให้ใช้พื้นที่ด้านล่างได้ไม่หมด สูตรระยะขอบด้านในจะบวกระยะปลอดภัยที่อุปกรณ์แจ้งเข้ากับช่องว่างปกติ `16px` ถ้าระยะเป็น `28px` ปุ่มจะห่างขอบล่าง `44px` ถ้าเป็นศูนย์ก็ยังเหลือ `16px`",
+      "แอปที่ครอบหน้าเว็บหรือตัวครอบด้านนอกอาจจัดการระยะนี้แล้ว ตรวจค่าระยะขอบด้านในด้านล่างที่คำนวณได้ก่อนเพิ่มซ้ำ ใช้ `border-box` กับตัวครอบขนาดเต็มจอเพื่อรวมระยะนี้ไว้ในความสูงขั้นต่ำเมื่อเนื้อหาสั้น ระยะปลอดภัยไม่ได้บอกความสูงของแถบเครื่องมือเบราว์เซอร์"
+    ],
+    "source": "https://www.w3.org/TR/css-env-1/#safe-area-insets"
+  },
+  {
+    "id": "full-height-classes",
+    "en": [
+      "Move the sizing to Master CSS",
+      "Keep the `body` margin reset and the button size. Replace the main and footer declarations with the classes shown here. The compiled CSS still contains `env()`, so the browser evaluates the inset on the device. Inspect the bottom padding separately from the other three sides.",
+      "For browsers with `@layer` support but no `dvh`, keep a `100vh` fallback in the earlier `base` layer. An unlayered author rule can outrank the normal `utilities` declaration even when the browser supports `dvh`. Check which value won before blaming the device."
+    ],
+    "tw": [
+      "改用 Master CSS 設定尺寸",
+      "保留 `body` 的外距重設和按鈕尺寸，把主區與頁尾的宣告換成這裡的類別。編譯結果會留下 `env()`，由裝置上的瀏覽器計算安全距離。把底部內距和另外三邊分開檢查。",
+      "若要替支援 `@layer` 但不支援 `dvh` 的瀏覽器保留 `100vh`，請把備援規則放在較早的 `base` 層。即使瀏覽器支援 `dvh`，未分層的作者規則仍可能勝過 `utilities` 層的一般宣告。先確認哪個值勝出，再判斷是否與裝置有關。"
+    ],
+    "cn": [
+      "改用 Master CSS 设置尺寸",
+      "保留 `body` 的外边距重置和按钮尺寸，把主区域与页脚的声明换成这里的类名。编译结果会保留 `env()`，由设备上的浏览器计算安全距离。把底部内边距和另外三边分开检查。",
+      "如果要为支持 `@layer` 但不支持 `dvh` 的浏览器保留 `100vh`，请把回退规则放在较早的 `base` 层。即使浏览器支持 `dvh`，未分层的作者规则仍可能胜过 `utilities` 层的普通声明。先确认哪个值胜出，再判断是否与设备有关。"
+    ],
+    "ja": [
+      "サイズ指定を Master CSS に移す",
+      "`body` のマージンのリセットとボタンのサイズを残し、本文領域とフッターの宣言を例のクラスに置き換えます。コンパイル後も `env()` が残り、端末のブラウザーがインセットを求めます。下パディングはほかの 3 辺と分けて調べます。",
+      "`@layer` に対応し `dvh` には未対応のブラウザー向けに `100vh` を残す場合、フォールバックの規則を先の `base` レイヤーに置きます。`dvh` に対応していてもレイヤーのない作成者規則が `utilities` の通常宣言に勝つ場合があります。端末の問題と判断する前に、採用された値を確認します。"
+    ],
+    "ko": [
+      "Master CSS로 크기 지정 옮기기",
+      "`body` 마진 초기화와 버튼 크기는 유지하고 본문 영역과 푸터의 선언을 예제의 클래스로 바꿉니다. 컴파일 결과에 `env()`가 남아 기기의 브라우저에서 여백을 계산합니다. 아래쪽 패딩은 나머지 세 변과 따로 확인하세요.",
+      "`@layer`를 지원하지만 `dvh`는 지원하지 않는 브라우저를 위해 `100vh`를 폴백으로 유지한다면 앞선 `base` 레이어에 넣으세요. 브라우저가 `dvh`를 지원해도 레이어가 없는 작성자 규칙이 `utilities`의 일반 선언에 앞설 수 있습니다. 기기 문제로 판단하기 전에 어떤 값이 이겼는지 확인하세요."
+    ],
+    "th": [
+      "ย้ายการกำหนดขนาดไปที่ Master CSS",
+      "คงการรีเซ็ตระยะขอบของ `body` และขนาดปุ่มไว้ แล้วแทนการประกาศของส่วนหลักกับส่วนท้ายด้วยคลาสในตัวอย่าง ผลคอมไพล์ยังมี `env()` ให้เบราว์เซอร์บนอุปกรณ์คำนวณระยะปลอดภัย ตรวจระยะขอบด้านในด้านล่างแยกจากอีกสามด้าน",
+      "ถ้าเก็บ `100vh` ไว้สำหรับเบราว์เซอร์ที่รองรับ `@layer` แต่ไม่รองรับ `dvh` ให้วางกฎสำรองในคาสเคดเลเยอร์ `base` ที่มาก่อน กฎที่ผู้เขียนวางไว้นอกเลเยอร์อาจชนะการประกาศปกติใน `utilities` แม้เบราว์เซอร์รองรับ `dvh` แล้ว ตรวจว่าค่าใดชนะก่อนสรุปว่าเป็นปัญหาของอุปกรณ์"
+    ],
+    "css": "body { margin: 0; }\nbutton { min-height: 44px; }\n\n@layer base {\n  main { min-height: 100vh; }\n}",
+    "html": "<main class=\"flex flex-col box-border (min-height:100dvh) p(16)\n  (padding-bottom:calc(16px+env(safe-area-inset-bottom,0px)))\">\n  <header>A</header>\n  <section>…</section>\n  <footer class=\"mt-auto pt(16)\"><button>B</button></footer>\n</main>",
+    "classes": "flex flex-col box-border (min-height:100dvh) p(16) (padding-bottom:calc(16px+env(safe-area-inset-bottom,0px))) mt-auto pt(16)"
+  },
+  {
+    "id": "keyboard",
+    "en": [
+      "Test the keyboard as a separate case",
+      "Record the three heights before focusing an input near B, then open the software keyboard. Some browsers can cover part of the page without changing any viewport units. If all three readings stay put while B disappears, swapping one unit for another cannot solve that overlap. Check whether you can scroll to the focused field and then to the action.",
+      "Repeat in portrait and landscape with the browser bars open and closed. Wait for each animation to settle. A browser need not update `dvh` at every intermediate frame. A full-page test matters because an embedded document can report just the fixed height of its frame for all three units."
+    ],
+    "tw": [
+      "分開測試螢幕鍵盤",
+      "在 B 附近的輸入欄位取得焦點前先記下三個高度，再打開螢幕鍵盤。有些瀏覽器會讓鍵盤蓋住部分頁面，所有檢視區單位卻維持原值。如果三個讀數都沒動而 B 消失，光是互換單位就無法解決遮擋。請檢查能否捲到取得焦點的欄位，再捲到操作區。",
+      "直向和橫向各測一次，工具列展開和收起也都要測。等每次動畫穩定後再讀值。瀏覽器不必在每一個中間畫格更新 `dvh`。需要用完整頁面測試，因為內嵌文件的三種單位可能都只量到框架固定的高度。"
+    ],
+    "cn": [
+      "单独测试屏幕键盘",
+      "在 B 附近的输入框获得焦点前记下三个高度，再打开屏幕键盘。有些浏览器会让键盘盖住部分页面，所有视口单位却保持原值。如果三个读数都没动而 B 消失，仅靠更换单位就无法解决遮挡。检查能否滚动到获得焦点的输入框，再滚动到操作区。",
+      "竖屏和横屏各测一次，工具栏展开和收起也都要测。等每次动画稳定后再读数。浏览器不必在每一个中间帧更新 `dvh`。需要用完整页面测试，因为嵌入文档的三种单位可能都只量到框架固定的高度。"
+    ],
+    "ja": [
+      "画面キーボードを別に試す",
+      "B の近くの入力欄にフォーカスする前に 3 つの高さを記録し、画面キーボードを開きます。ブラウザーによってはページの一部を覆ってもビューポート単位が変わりません。すべての値が同じまま B が隠れたら、単位の変更だけでは解決できません。フォーカスのある欄、次に操作欄までスクロールできるか確かめます。",
+      "縦向きと横向きで、ブラウザーのバーを出し入れして繰り返します。毎回アニメーションが落ち着くまで待ちます。ブラウザーは途中の全フレームで `dvh` を更新する必要はありません。埋め込み文書ではどの単位もフレームの固定の高さになり得るため、ページ全体でのテストが大切です。"
+    ],
+    "ko": [
+      "화면 키보드 따로 테스트하기",
+      "B 근처 입력란에 초점을 주기 전에 세 높이를 기록한 다음 화면 키보드를 여세요. 일부 브라우저는 뷰포트 단위를 바꾸지 않고 화면 일부를 가립니다. 세 값이 그대로인데 B가 사라진다면 단위만 바꿔서는 해결할 수 없습니다. 초점을 받은 필드까지 스크롤한 다음 버튼까지 이동할 수 있는지 확인하세요.",
+      "세로와 가로 모드에서 브라우저 도구 모음을 열고 닫으며 반복하세요. 매번 애니메이션이 끝날 때까지 기다리세요. 브라우저가 모든 중간 프레임에서 `dvh`를 갱신할 필요는 없습니다. 삽입된 문서에서는 세 단위 모두 프레임의 고정 높이를 나타낼 수 있어 전체 페이지로 테스트하는 게 중요합니다."
+    ],
+    "th": [
+      "ทดสอบแป้นพิมพ์บนจอแยกต่างหาก",
+      "จดความสูงทั้งสามก่อนโฟกัสช่องกรอกใกล้ B แล้วเปิดแป้นพิมพ์บนจอ เบราว์เซอร์บางตัวอาจให้แป้นพิมพ์บังส่วนหนึ่งของหน้าโดยหน่วยวิวพอร์ตทุกหน่วยยังเท่าเดิม ถ้าค่าทั้งสามไม่เปลี่ยนแต่ B หายไป การสลับหน่วยอย่างเดียวแก้การบังนี้ไม่ได้ ตรวจว่าเลื่อนไปยังช่องที่ได้รับโฟกัสแล้วเลื่อนต่อไปถึงปุ่มได้หรือไม่",
+      "ทำซ้ำในแนวตั้งและแนวนอนทั้งตอนแถบเบราว์เซอร์แสดงและซ่อน รอให้ภาพเคลื่อนไหวจบทุกครั้ง เบราว์เซอร์ไม่จำเป็นต้องอัปเดต `dvh` ทุกเฟรมระหว่างทาง ควรทดสอบแบบเต็มหน้าเพราะเอกสารฝังอาจรายงานแค่ความสูงคงที่ของเฟรมสำหรับทั้งสามหน่วย"
+    ]
+  }
+]

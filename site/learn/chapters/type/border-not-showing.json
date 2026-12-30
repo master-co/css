@@ -1,0 +1,111 @@
+[
+  {
+    "id": "inspect-used-width",
+    "en": [
+      "Compare the declaration and the computed edge",
+      "Select the ticket in developer tools. Its rule says `border-width: 4px`. Check `border-top-style` and `border-top-width` in the computed panel. With the style set to `none`, you should see a width of zero. Switching to `solid` makes the same width declaration effective.",
+      "This example uses content-box sizing. The 110px content width plus two 12px paddings gives an outer width of 134px. Adding two visible 4px borders brings it to 142px. Try `box-sizing: border-box`. The ticket stays 110px wide, while the content shrinks from 86px to 78px."
+    ],
+    "tw": [
+      "比較宣告與邊緣的計算值",
+      "在開發者工具中選取票券。規則裡寫了 `border-width: 4px`。到計算值面板檢查 `border-top-style` 與 `border-top-width`。樣式為 `none` 時，寬度應為零。切換成 `solid`，同一條寬度宣告就會生效。",
+      "這個範例以內容盒計算尺寸。內容寬 110px，加上左右各 12px 的內距，外寬為 134px。再加上左右兩條可見的 4px 邊框就變成 142px。試著改成 `box-sizing: border-box`，票券外寬就會固定在 110px，內容寬度則從 86px 縮到 78px。"
+    ],
+    "cn": [
+      "比较声明与边缘的计算值",
+      "在开发者工具中选中票券。规则里写了 `border-width: 4px`。到计算值面板检查 `border-top-style` 和 `border-top-width`。样式为 `none` 时，宽度应为零。切换成 `solid`，同一条宽度声明就会生效。",
+      "这个例子按内容盒计算尺寸。内容宽 110px，加上左右各 12px 的内边距，外宽为 134px。再加上左右两条可见的 4px 边框就变成 142px。试着改为 `box-sizing: border-box`，票券外宽就会固定在 110px，内容宽度则从 86px 缩至 78px。"
+    ],
+    "ja": [
+      "宣言と辺の計算値を比べる",
+      "開発者ツールでチケットを選びます。規則には `border-width: 4px` とあります。計算値のパネルで `border-top-style` と `border-top-width` を調べます。スタイルが `none` なら幅はゼロです。`solid` にすると同じ幅の宣言が効きます。",
+      "この例は内容ボックス基準です。内容幅 110px に左右各 12px のパディングを足すと外幅は 134px です。さらに左右に見える枠線が各 4px 加わり 142px になります。`box-sizing: border-box` に変えてみます。チケットの外幅は 110px のままで、内容幅は 86px から 78px に減ります。"
+    ],
+    "ko": [
+      "선언과 테두리 계산값 비교하기",
+      "개발자 도구에서 티켓을 선택합니다. 규칙에 `border-width: 4px`이 있습니다. 계산값 패널에서 `border-top-style`과 `border-top-width`를 확인합니다. 스타일이 `none`이면 너비가 0으로 나옵니다. `solid`로 바꾸면 같은 너비 선언이 적용됩니다.",
+      "이 예제는 콘텐츠 상자 기준입니다. 콘텐츠 너비 110px에 양쪽 패딩 12px씩을 더하면 바깥 너비는 134px입니다. 양쪽에 4px 테두리가 보이면 142px이 됩니다. `box-sizing: border-box`로 바꾸면 티켓의 바깥 너비는 110px로 유지되고 콘텐츠 너비가 86px에서 78px로 줄어듭니다."
+    ],
+    "th": [
+      "เทียบการประกาศกับค่าขอบที่คำนวณ",
+      "เลือกตั๋วในเครื่องมือนักพัฒนา กฎระบุ `border-width: 4px` ตรวจ `border-top-style` และ `border-top-width` ในแผงค่าที่คำนวณ เมื่อรูปแบบเป็น `none` ความกว้างควรเป็นศูนย์ เปลี่ยนเป็น `solid` แล้วการประกาศความกว้างเดิมจึงมีผล",
+      "ตัวอย่างนี้วัดขนาดตามกล่องเนื้อหา ความกว้างเนื้อหา 110px บวกแพดดิงข้างละ 12px ได้ความกว้างนอก 134px เพิ่มเส้นขอบที่มองเห็นสองข้างข้างละ 4px จะได้ 142px ลองเปลี่ยนเป็น `box-sizing: border-box` ความกว้างภายนอกของตั๋วจะคงที่ 110px ขณะที่ความกว้างเนื้อหาลดจาก 86px เหลือ 78px"
+    ],
+    "source": "https://www.w3.org/TR/css-backgrounds-3/#border-width"
+  },
+  {
+    "id": "reset-side",
+    "en": [
+      "Find the rule that cleared one side",
+      "A later `border-bottom: 4px teal` supplies width and color for the bottom edge but resets its omitted style to `none`. If three sides still work, expand the winning shorthand for the fourth side. Also check the logical side that maps to it in the current writing mode.",
+      "To recolor a divider, change only `border-bottom-color`. The existing width and style remain in force. If the divider belongs to a collapsed table, inspect the neighboring cell too. An adjoining `hidden` style can suppress the shared line."
+    ],
+    "tw": [
+      "找出清除單側邊框的規則",
+      "較後面的 `border-bottom: 4px teal` 提供下邊框的寬度與顏色，但省略的樣式會重設為 `none`。如果另外三邊都正常，展開第四邊生效的簡寫。也檢查目前書寫模式下對應到這一側的邏輯屬性。",
+      "要替分隔線換色，只改 `border-bottom-color` 就好。原本的寬度與樣式都會保留。如果分隔線位於邊框合併的表格裡，也要看相鄰儲存格。相鄰邊緣的 `hidden` 樣式可以讓共用線條消失。"
+    ],
+    "cn": [
+      "找出清除单侧边框的规则",
+      "后面的 `border-bottom: 4px teal` 提供下边框的宽度和颜色，但省略的样式会重置为 `none`。如果另外三边都正常，展开第四边生效的简写。也要检查当前书写模式下对应到这一侧的逻辑属性。",
+      "要给分隔线换色，只改 `border-bottom-color` 就好。原来的宽度和样式都会保留。如果分隔线位于边框合并的表格中，也要看相邻单元格。相邻边缘的 `hidden` 样式可以让共用线条消失。"
+    ],
+    "ja": [
+      "一辺だけ消した規則を探す",
+      "後の `border-bottom: 4px teal` は下辺の幅と色を指定し、省略したスタイルを `none` に戻します。三辺が正常なら残る一辺で勝った一括指定を展開します。現在の書字方向でその辺に対応する論理プロパティも調べます。",
+      "区切り線の色だけ変えるなら `border-bottom-color` を使います。元の幅とスタイルが保たれます。枠線を結合した表では隣のセルも確認します。隣接する辺のスタイルが `hidden` だと共有する線が消えることがあります。"
+    ],
+    "ko": [
+      "한쪽만 지운 규칙 찾기",
+      "나중의 `border-bottom: 4px teal`은 아래쪽 너비와 색을 지정하지만 생략한 스타일을 `none`으로 초기화합니다. 세 변은 정상이라면 나머지 한쪽에 적용된 단축 속성을 펼칩니다. 현재 쓰기 모드에서 그 변에 대응하는 논리 속성도 확인합니다.",
+      "구분선 색만 바꾸려면 `border-bottom-color`만 바꿉니다. 기존 너비와 스타일이 유지됩니다. 테두리를 합친 표의 구분선이라면 이웃 셀도 살펴봅니다. 맞닿은 테두리 스타일이 `hidden`이면 공유하는 선이 사라질 수 있습니다."
+    ],
+    "th": [
+      "หากฎที่ล้างขอบด้านเดียว",
+      "`border-bottom: 4px teal` ที่มาทีหลังกำหนดความกว้างและสีขอบล่าง แต่รีเซ็ตรูปแบบที่ละไว้เป็น `none` ถ้าอีกสามด้านยังปกติให้ขยายพร็อพเพอร์ตีแบบย่อที่มีผลกับด้านที่สี่ และตรวจพร็อพเพอร์ตีเชิงตรรกะที่ตรงกับด้านนั้นในโหมดการเขียนปัจจุบันด้วย",
+      "หากต้องการเปลี่ยนสีเส้นแบ่ง ให้เปลี่ยนเฉพาะ `border-bottom-color` ความกว้างและรูปแบบเดิมจะคงอยู่ ถ้าเป็นเส้นแบ่งในตารางที่รวมขอบ ให้ดูเซลล์ติดกันด้วย รูปแบบ `hidden` ของขอบที่ชนกันอาจทำให้เส้นร่วมไม่ปรากฏ"
+    ],
+    "source": "https://www.w3.org/TR/CSS22/tables.html#border-conflict-resolution"
+  },
+  {
+    "id": "stable-width",
+    "en": [
+      "Reserve the line before selection",
+      "If the computed width is positive, try a contrasting color. A transparent border occupies space even when it is invisible. Use that deliberately in a seat picker by reserving 2px on every option and changing only the selected border color.",
+      "Compare both button widths and heights, then move through them with Tab. Selection and keyboard focus serve different purposes. Leave the browser’s focus outline available and expose the selected state in the button text or accessibility state.",
+      "These buttons show two static states. Both use a 20px line height to keep the check mark from changing the row height. In a working picker, update the visible mark and `aria-pressed` together on activation."
+    ],
+    "tw": [
+      "選取前就保留線條空間",
+      "如果計算寬度大於零，試試對比明顯的顏色。透明邊框即使看不見也會占空間。可以在選位介面刻意利用這個特性，讓每個選項都預留 2px，選取時只改邊框顏色。",
+      "比較兩個按鈕的寬高，再按 Tab 依序移動。選取與鍵盤焦點各有用途。保留瀏覽器的焦點外框，並用按鈕文字或無障礙狀態傳達選取結果。",
+      "這兩個按鈕展示靜態的兩種狀態。行高都設為 20px，避免勾號改變列高。實際的選位介面要在啟用按鈕時一併更新可見的勾號與 `aria-pressed`。"
+    ],
+    "cn": [
+      "选中前就预留线条空间",
+      "如果计算宽度大于零，试试对比明显的颜色。透明边框即使看不见也会占空间。可以在选座界面有意利用这个特性，让每个选项都预留 2px，选中时只改边框颜色。",
+      "比较两个按钮的宽高，再按 Tab 依次移动。选中和键盘焦点各有用途。保留浏览器的焦点轮廓，并用按钮文字或无障碍状态传达选中结果。",
+      "这两个按钮展示两种静态状态。行高都设为 20px，避免对勾改变行高。实际的选座界面要在激活按钮时一并更新可见的对勾和 `aria-pressed`。"
+    ],
+    "ja": [
+      "選択前から線の場所を確保する",
+      "計算した幅が正なら対照的な色を試します。透明な枠線は見えなくても場所を取ります。座席選択ではこの性質を生かし、全選択肢に 2px を確保して選択時に枠線の色だけ変えます。",
+      "両ボタンの幅と高さを比べ、Tab で順に移動します。選択とキーボードフォーカスは役割が異なります。ブラウザーのフォーカス枠を残し、ボタンの文字やアクセシビリティの状態で選択を伝えます。",
+      "二つのボタンは静的な状態の見本です。どちらも行の高さを 20px にして、チェックマークで行の高さが変わるのを防ぎます。実際の座席選択では操作時にマークと `aria-pressed` を一緒に更新します。"
+    ],
+    "ko": [
+      "선택 전에 선 자리 확보하기",
+      "계산된 너비가 양수라면 대비되는 색을 시험합니다. 투명한 테두리는 안 보여도 공간을 차지합니다. 좌석 선택 화면에서 이를 활용해 모든 선택지에 2px을 확보하고 선택되면 테두리 색만 바꿉니다.",
+      "두 버튼의 너비와 높이를 비교한 다음 Tab으로 차례로 이동합니다. 선택과 키보드 초점은 역할이 다릅니다. 브라우저의 초점 윤곽선을 유지하고 버튼 텍스트나 접근성 상태로 선택을 알립니다.",
+      "두 버튼은 두 상태를 정적으로 보여 줍니다. 체크 표시 때문에 행 높이가 달라지지 않도록 둘 다 줄 높이를 20px로 정합니다. 실제 선택 화면에서는 버튼을 작동할 때 보이는 표시와 `aria-pressed`를 함께 갱신합니다."
+    ],
+    "th": [
+      "เผื่อพื้นที่เส้นไว้ก่อนเลือก",
+      "ถ้าความกว้างที่คำนวณเป็นบวก ให้ลองสีที่ตัดกัน เส้นขอบโปร่งใสยังใช้พื้นที่แม้มองไม่เห็น ใช้คุณสมบัตินี้ในหน้าจอเลือกที่นั่งโดยเผื่อ 2px ให้ทุกตัวเลือกและเปลี่ยนเฉพาะสีขอบของตัวที่เลือก",
+      "เทียบความกว้างและความสูงของสองปุ่ม แล้วเลื่อนไปทีละปุ่มด้วย Tab การเลือกกับโฟกัสแป้นพิมพ์มีหน้าที่ต่างกัน คงเส้นโฟกัสของเบราว์เซอร์ไว้และแจ้งการเลือกด้วยข้อความบนปุ่มหรือสถานะสำหรับเทคโนโลยีสิ่งอำนวยความสะดวก",
+      "สองปุ่มนี้แสดงสถานะคงที่สองแบบ ทั้งคู่กำหนดความสูงบรรทัด 20px เพื่อไม่ให้เครื่องหมายถูกเปลี่ยนความสูงของแถว ในตัวเลือกที่ใช้งานจริง ให้อัปเดตเครื่องหมายที่เห็นกับ `aria-pressed` พร้อมกันเมื่อกดปุ่ม"
+    ],
+    "css": ".seat {\n  width: 72px;\n  line-height: 20px;\n  padding: 10px;\n  border: 2px solid transparent;\n  color: #173454;\n  background: #e3f0fa;\n}\n\n.seat[aria-pressed=\"true\"] {\n  border-color: #23588a;\n}",
+    "html": "<button class=\"seat\" type=\"button\" tabindex=\"0\"\n  aria-pressed=\"false\">B11</button>\n<button class=\"seat\" type=\"button\" tabindex=\"0\"\n  aria-pressed=\"true\">B12 ✓</button>"
+  }
+]

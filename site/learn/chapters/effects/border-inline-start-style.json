@@ -1,0 +1,116 @@
+[
+  {
+    "id": "measure-the-quotation",
+    "keys": [
+      "none",
+      "solid",
+      "dotted"
+    ],
+    "en": [
+      "Measure the space before a quotation",
+      "Leave only the 14px of start padding between the Arabic text area and the right edge. The 5px border width is unused.",
+      "Draw the 5px line on the right. The text area begins 19px in from that edge. The `bxs-solid` class sets the style while keeping the width and color from the quotation rule.",
+      "Replace the continuous rule with dots. The text retains the same inset, making it possible to distinguish quotations from comments without shifting the text."
+    ],
+    "tw": [
+      "量出引文前方的留白",
+      "阿拉伯文的文字區和右緣之間只剩起始端的 14px 內距。指定的 5px 框線寬度沒有用到。",
+      "在右邊畫出 5px 線條。文字區從這一側往內 19px 處開始。`bxs-solid` 類別只改樣式，寬度與顏色仍沿用引文的規則。",
+      "用點線取代連續的線條。文字的縮排保持不變，可以在不移動文字的情況下區分引文和評論。"
+    ],
+    "cn": [
+      "测量引文前面的留白",
+      "阿拉伯语文字区和右边缘之间只剩起始端的 14px 内边距。指定的 5px 边框宽度没有用到。",
+      "在右边画出 5px 线条。文字区从这一侧向内 19px 处开始。`bxs-solid` 类只改样式，宽度和颜色仍沿用引文的规则。",
+      "用点线替换连续的线条。文字缩进保持不变，可以在不移动文字的情况下区分引文和评论。"
+    ],
+    "ja": [
+      "引用の前の空きを測る",
+      "アラビア語の文字領域と右端の間には始端のパディング 14px だけが残ります。指定した 5px の線幅は使いません。",
+      "右に 5px の線を引きます。文字領域はその端から 19px 内側で始まります。`bxs-solid` クラスでスタイルを指定しても、太さと色は引用のルールのままです。",
+      "連続した線を点に変えます。文字の位置が変わらないので字下げを保ったまま引用とコメントを区別できます。"
+    ],
+    "ko": [
+      "인용문 앞 공간 측정하기",
+      "아랍어 텍스트 영역과 오른쪽 가장자리 사이에 시작 패딩 14px만 남습니다. 지정한 테두리 너비 5px은 쓰이지 않습니다.",
+      "오른쪽에 5px 선을 그립니다. 텍스트 영역은 그 변에서 19px 안쪽에서 시작합니다. `bxs-solid` 클래스는 인용문 규칙의 너비와 색상을 유지하며 스타일을 설정합니다.",
+      "실선을 점선으로 바꿉니다. 들여쓰기가 그대로이므로 글자 위치를 바꾸지 않고 인용문과 의견을 구분할 수 있습니다."
+    ],
+    "th": [
+      "วัดระยะก่อนข้อความอ้างอิง",
+      "เหลือเพียงระยะห่างด้านในฝั่งต้น 14px ระหว่างพื้นที่ข้อความอาหรับกับขอบขวา ยังไม่ได้ใช้ความกว้างเส้นขอบ 5px",
+      "วาดเส้น 5px ทางขวา พื้นที่ข้อความเริ่มจากขอบนั้นเข้ามา 19px คลาส `bxs-solid` กำหนดรูปแบบโดยคงความกว้างกับสีจากกฎข้อความอ้างอิง",
+      "แทนเส้นต่อเนื่องด้วยจุด ระยะเยื้องข้อความคงเดิม จึงแยกข้อความอ้างอิงจากความคิดเห็นได้โดยไม่ขยับข้อความ"
+    ]
+  },
+  {
+    "id": "detect-reading-direction",
+    "en": [
+      "Choose a direction for imported text",
+      "Set `dir=\"rtl\"` or `dir=\"ltr\"` on the quotation when its base direction is known. The `lang` attribute identifies the language for readers and tools. It does not set this direction by itself.",
+      "For plain messages whose direction is unknown, `dir=\"auto\"` can use the first character with strong directionality. A Latin author name before Arabic text can change the result. Keep metadata outside the quotation and test messages that begin with numbers, punctuation or a product name."
+    ],
+    "tw": [
+      "為匯入的文字選擇方向",
+      "已知引文的基本方向時，在引文上設定 `dir=\"rtl\"` 或 `dir=\"ltr\"`。`lang` 屬性會向讀者和工具標明語言，本身不會設定方向。",
+      "純文字訊息若無法預知方向，`dir=\"auto\"` 可依第一個有強方向性的字元判斷。阿拉伯文前面若先出現拉丁字母的作者姓名，結果就可能改變。把作者等資訊放在引文外，並測試以數字、標點或產品名稱開頭的訊息。"
+    ],
+    "cn": [
+      "为导入的文字选择方向",
+      "已知引文的基本方向时，在引文上设置 `dir=\"rtl\"` 或 `dir=\"ltr\"`。`lang` 属性会向读者和工具标明语言，本身不会设置方向。",
+      "纯文本消息如果无法预知方向，`dir=\"auto\"` 可以根据第一个有强方向性的字符判断。阿拉伯语文字前如果先出现拉丁字母的作者姓名，结果就可能改变。把作者等信息放在引文外，并测试以数字、标点或产品名称开头的消息。"
+    ],
+    "ja": [
+      "取り込んだ文章の方向を選ぶ",
+      "引用の基本方向が分かる場合は引用自体に `dir=\"rtl\"` か `dir=\"ltr\"` を付けます。`lang` 属性は読者やツールに言語を伝えますが、それだけで方向は設定されません。",
+      "方向の分からないプレーンテキストのメッセージには、強い方向性を持つ最初の文字を参照する `dir=\"auto\"` が使えます。アラビア語の本文より先にラテン文字の著者名があると結果が変わります。著者情報などは引用の外に置き、数字や句読点、製品名で始まる文も試します。"
+    ],
+    "ko": [
+      "가져온 텍스트의 방향 정하기",
+      "인용문의 기본 방향을 알면 인용문에 `dir=\"rtl\"` 또는 `dir=\"ltr\"`을 지정하세요. `lang` 속성은 독자와 도구에 언어를 알리지만 그 자체로 방향을 정하지 않습니다.",
+      "방향을 알 수 없는 일반 텍스트 메시지에서는 `dir=\"auto\"`로 강한 방향성을 가진 첫 문자를 기준으로 삼을 수 있습니다. 아랍어 본문 앞에 라틴 문자로 쓴 작성자 이름이 있으면 결과가 달라질 수 있습니다. 작성자 정보는 인용문 바깥에 두고 숫자, 문장 부호, 제품명으로 시작하는 메시지도 확인하세요."
+    ],
+    "th": [
+      "เลือกทิศทางให้ข้อความที่นำเข้า",
+      "เมื่อรู้ทิศทางพื้นฐานของข้อความอ้างอิง ให้กำหนด `dir=\"rtl\"` หรือ `dir=\"ltr\"` บนข้อความนั้น แอตทริบิวต์ `lang` ระบุภาษาให้ผู้อ่านและเครื่องมือ แต่ไม่ได้กำหนดทิศทางด้วยตัวเอง",
+      "สำหรับข้อความธรรมดาที่ไม่ทราบทิศทาง `dir=\"auto\"` ใช้อักขระตัวแรกที่มีทิศทางชัดเจนได้ หากชื่อผู้เขียนเป็นอักษรละตินอยู่ก่อนข้อความอาหรับ ผลอาจเปลี่ยนไป ควรวางข้อมูลผู้เขียนไว้นอกข้อความอ้างอิงและทดสอบข้อความที่ขึ้นต้นด้วยตัวเลข เครื่องหมายวรรคตอน หรือชื่อผลิตภัณฑ์"
+    ],
+    "source": "https://html.spec.whatwg.org/multipage/dom.html#the-dir-attribute"
+  },
+  {
+    "id": "ticket-number",
+    "en": [
+      "Keep a reference code from choosing the edge",
+      "A support inbox adds a reference code to each incoming reply. If the code must appear inside the paragraph, wrap it in `bdi`. When `dir=\"auto\"` examines the paragraph, it skips that isolated text. The Arabic reply gets its line on the right and the English reply on the left.",
+      "Remove just the `bdi` tags around `SR-42`, leaving the code in place. The leading S now makes the paragraph left-to-right. Both the `4px` border and the `12px` padding switch to the left. Restoring the isolation fixes this case. When the direction is known in advance, set it explicitly on the paragraph."
+    ],
+    "tw": [
+      "別讓案件編號決定邊框位置",
+      "客服信箱會在每則回覆前加上案件編號。若編號必須放在段落內，可用 `bdi` 包住。`dir=\"auto\"` 判斷段落方向時會略過這段隔離的文字。阿拉伯文回覆的線在右側，英文回覆的線在左側。",
+      "試著只移除 `SR-42` 兩側的 `bdi` 標籤，保留編號。開頭的 S 會讓段落改成由左至右，`4px` 邊框與 `12px` 內距都會換到左邊。將編號重新隔離即可修正這個例子。若事先知道方向，請直接在段落上指定。"
+    ],
+    "cn": [
+      "别让工单编号决定边框位置",
+      "客服收件箱会在每条回复前加上工单编号。若编号必须放在段落内，可以用 `bdi` 包起来。`dir=\"auto\"` 判断段落方向时会跳过这段隔离的文字。阿拉伯语回复的线在右侧，英语回复的线在左侧。",
+      "试着只移除 `SR-42` 两侧的 `bdi` 标签，保留编号。开头的 S 会让段落改为从左向右，`4px` 边框与 `12px` 内边距都会换到左边。重新隔离编号即可修正这个示例。若事先知道方向，请直接在段落上指定。"
+    ],
+    "ja": [
+      "受付番号に左右されずに線を引く",
+      "問い合わせへの返信に受付番号を添えます。段落の中に番号を置く必要がある場合は `bdi` で囲みます。`dir=\"auto\"` が段落の方向を判定するとき、この隔離された文字列は対象外です。アラビア語の返信は右側、英語の返信は左側に線が出ます。",
+      "`SR-42` を残して前後の `bdi` タグだけを外します。先頭の S によって段落が左から右に変わり、`4px` の線と `12px` のパディングが両方とも左に移ります。この例では番号を再び隔離すれば元に戻ります。方向が分かっているときは段落に明示します。"
+    ],
+    "ko": [
+      "접수 번호 때문에 테두리 위치가 바뀔 때",
+      "고객 지원 시스템에서 각 답변 앞에 접수 번호를 붙입니다. 번호를 문단 안에 넣어야 한다면 `bdi`로 감쌉니다. `dir=\"auto\"`로 문단의 글 방향을 판단할 때 이렇게 분리한 텍스트는 건너뜁니다. 아랍어 답변은 오른쪽에, 영어 답변은 왼쪽에 선이 생깁니다.",
+      "`SR-42`는 그대로 두고 양옆의 `bdi` 태그만 지워 보세요. 첫 글자 S 때문에 문단의 글 방향이 왼쪽에서 오른쪽으로 바뀝니다. `4px` 테두리와 `12px` 안쪽 여백도 모두 왼쪽으로 이동합니다. 이 예제에서는 번호를 다시 분리하면 해결됩니다. 글 방향을 미리 안다면 문단에 직접 지정하세요."
+    ],
+    "th": [
+      "ไม่ให้รหัสอ้างอิงกำหนดด้านของเส้นขอบ",
+      "ระบบรับเรื่องเพิ่มรหัสอ้างอิงหน้าทุกข้อความตอบกลับ หากต้องวางรหัสไว้ในย่อหน้า ให้ครอบด้วย `bdi` เมื่อ `dir=\"auto\"` ตรวจทิศของย่อหน้า ระบบจะข้ามข้อความที่แยกไว้นี้ ข้อความภาษาอาหรับจึงมีเส้นด้านขวา ส่วนภาษาอังกฤษมีเส้นด้านซ้าย",
+      "ลองลบเฉพาะแท็ก `bdi` ที่ครอบ `SR-42` แล้วคงรหัสไว้ ตัว S ที่ขึ้นต้นทำให้ย่อหน้าเปลี่ยนเป็นซ้ายไปขวา ทั้งเส้นขอบ `4px` และระยะห่างด้านใน `12px` ย้ายไปทางซ้าย ในกรณีนี้ให้แยกรหัสอีกครั้งเพื่อแก้ไข หากรู้ทิศล่วงหน้าให้กำหนดโดยตรงที่ย่อหน้า"
+    ],
+    "css": ".reply {\n  margin: 0 0 1rem;\n  padding-inline-start: 12px;\n  border-inline-start-width: 4px;\n  border-inline-start-style: solid;\n}",
+    "html": "<p class=\"reply\" dir=\"auto\" lang=\"ar\">\n  <bdi>SR-42</bdi> — تم استلام طلبك\n</p>\n<p class=\"reply\" dir=\"auto\" lang=\"en\">\n  <bdi>SR-43</bdi> — Your order is ready\n</p>",
+    "source": "https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-bdi-element"
+  }
+]

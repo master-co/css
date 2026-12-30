@@ -1,0 +1,26 @@
+import { ink, label, path, plate, rect, tint } from './plate'
+
+// Both stacks share a scale. The two markers on the right point to the same edge.
+export default plate('flex-basis',
+  label(360, 48, 'flex-direction: column', 21, ink.muted)
+  + label(195, 109, 'height: auto', 23)
+  + label(525, 109, 'height: 100px', 23)
+  + rect(65, 160, 132, 60, tint(ink.blue, 16), tint(ink.blue, 55), 2)
+  + label(131, 190, 'A', 22)
+  + path('M65 220H197', ink.violet, '', 3)
+  + path('M197 190H215', ink.blue)
+  + label(226, 190, '0% → 24px', 20, ink.text, 'start')
+  + path('M197 220l15 37h9', ink.violet)
+  + label(230, 257, '0px → 0px', 20, ink.text, 'start')
+  + rect(395, 160, 132, 250, tint(ink.line, 9), ink.line, 2)
+  + path('M395 160H461', ink.blue, '', 3)
+  + path('M461 160H527', ink.violet, '', 3)
+  + path('M430 160l27 48h87', ink.blue)
+  + path('M527 160l14 114h6', ink.violet)
+  + label(553, 208, '0% → 0px', 20, ink.text, 'start')
+  + label(556, 274, '0px → 0px', 20, ink.text, 'start')
+  + path('M359 90V419', ink.line, '5 5')
+  + path('M66 365h25', ink.blue, '', 3)
+  + label(104, 365, 'A · 0 0 0%', 19, ink.muted, 'start')
+  + path('M66 407h25', ink.violet, '', 3)
+  + label(104, 407, 'B · 0 0 0px', 19, ink.muted, 'start'))

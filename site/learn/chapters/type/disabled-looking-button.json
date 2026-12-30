@@ -1,0 +1,105 @@
+[
+  {
+    "id": "unexpected-action",
+    "en": [
+      "Test activation without a cursor",
+      "Info and Off share the same gray surface. Point at Info while the forbidden cursor is selected, click and watch the popover open. Dismiss it and use the keyboard to activate Info again. A touch user sees no cursor at all and can still tap it.",
+      "Inspect both elements. Info has a popover target, while Off has a native `disabled` attribute and no target. To isolate the difference, add that attribute to Info in developer tools without changing its popover target. Repeat the click and Tab tests. The browser now blocks activation and skips the button."
+    ],
+    "tw": [
+      "不用游標也測試啟用行為",
+      "Info 與 Off 使用相同的灰色底面。選擇禁止游標後指向 Info，點擊就能看到彈出內容。關閉後，用鍵盤再次啟用 Info。觸控使用者完全看不到游標，仍然可以輕觸操作。",
+      "檢查兩個元素。Info 有彈出目標，Off 有原生 `disabled` 屬性且沒有目標。要單獨確認差異，在開發者工具替 Info 加上這個屬性，保留原本的彈出目標。再試點擊與 Tab。瀏覽器現在會阻止啟用並跳過按鈕。"
+    ],
+    "cn": [
+      "不用鼠标指针也能测试按钮",
+      "Info 和 Off 使用相同的灰色底面。把指针设为禁止符号后指向 Info，点击就能看到弹出内容。关闭后，用键盘再次激活 Info。触屏用户看不到指针，仍然可以轻触操作。",
+      "检查两个元素。Info 有弹出目标，Off 有原生 `disabled` 属性且没有目标。要单独确认差异，在开发者工具中给 Info 加上这个属性，保留原来的弹出目标。再试点击和 Tab。浏览器现在会阻止激活并跳过按钮。"
+    ],
+    "ja": [
+      "カーソルなしでも操作を試す",
+      "Info と Off は同じ灰色です。禁止カーソルを選んだ状態で Info にポインターを置き、クリックしてポップオーバーが開くのを確認します。閉じてからキーボードでもう一度 Info を操作します。タッチ操作ではカーソルが見えなくてもタップできます。",
+      "両方の要素を調べます。Info にはポップオーバーの対象があり、Off には標準の `disabled` 属性があって対象はありません。違いを切り分けるため、対象を変えずに開発者ツールで Info にこの属性を付けます。クリックと Tab をもう一度試します。今度はブラウザーが操作を止め、ボタンを飛ばします。"
+    ],
+    "ko": [
+      "커서 없이도 작동 시험하기",
+      "Info와 Off의 회색 바탕은 같습니다. 금지 커서를 선택하고 Info를 가리킨 다음 클릭해 팝오버가 열리는지 확인합니다. 닫고 키보드로 Info를 다시 작동합니다. 터치 사용자는 커서를 전혀 못 봐도 탭할 수 있습니다.",
+      "두 요소를 살펴봅니다. Info에는 팝오버 대상이 있고 Off에는 기본 `disabled` 속성이 있으며 대상은 없습니다. 차이를 분리하려면 개발자 도구에서 Info의 팝오버 대상을 유지하고 이 속성을 추가합니다. 클릭과 Tab을 다시 시험합니다. 이제 브라우저가 작동을 막고 버튼을 건너뜁니다."
+    ],
+    "th": [
+      "ทดสอบการสั่งงานโดยไม่ใช้เคอร์เซอร์",
+      "Info และ Off มีพื้นสีเทาเหมือนกัน เลือกเคอร์เซอร์ห้ามแล้วชี้ที่ Info คลิกดูป๊อปโอเวอร์เปิดขึ้น ปิดแล้วใช้แป้นพิมพ์สั่งงาน Info อีกครั้ง ผู้ใช้จอสัมผัสไม่เห็นเคอร์เซอร์เลยแต่ยังแตะได้",
+      "ตรวจทั้งสององค์ประกอบ Info มีเป้าหมายป๊อปโอเวอร์ ส่วน Off มีแอตทริบิวต์ `disabled` ของ HTML และไม่มีเป้าหมาย เพื่อแยกเหตุให้เพิ่มแอตทริบิวต์นี้บน Info ในเครื่องมือนักพัฒนาโดยคงเป้าหมายเดิมไว้ ลองคลิกและกด Tab อีกครั้ง ตอนนี้เบราว์เซอร์จะป้องกันการสั่งงานและข้ามปุ่ม"
+    ]
+  },
+  {
+    "id": "native-state",
+    "en": [
+      "Let availability drive the styling",
+      "Use `:disabled` so the visual treatment follows the actual form control state. A `fieldset` with `disabled` disables its buttons except those in its first `legend` child. A button disabled this way matches `button:disabled` even when it lacks the attribute that `button[disabled]` checks for.",
+      "Keep the reason in ordinary visible text. A tooltip that needs focus cannot explain a button that keyboard navigation skips. In this sample, remove the attribute after selecting a departure in the real booking flow and update the message at the same time."
+    ],
+    "tw": [
+      "讓樣式跟著可用狀態改變",
+      "使用 `:disabled` 讓外觀跟著表單控制項的實際狀態改變。在 `fieldset` 加上 `disabled`，會停用裡面的按鈕，第一個 `legend` 子元素裡的按鈕除外。若按鈕因此停用，本身卻沒有 `disabled` 屬性，就會符合 `button:disabled`，但不符合 `button[disabled]`。",
+      "用一般可見文字說明原因。若提示需要取得焦點才出現，就無法解釋鍵盤導覽會跳過的按鈕。在實際訂票流程中，選好班次後移除範例按鈕上的停用屬性，並同步更新訊息。"
+    ],
+    "cn": [
+      "让样式跟着可用状态改变",
+      "使用 `:disabled` 让外观跟着表单控件的实际状态改变。给 `fieldset` 添加 `disabled` 会禁用其中的按钮，第一个 `legend` 子元素里的按钮除外。如果按钮因此被禁用，但自身没有 `disabled` 属性，就会匹配 `button:disabled`，却不匹配 `button[disabled]`。",
+      "用普通可见文字说明原因。如果提示需要获得焦点才出现，就无法解释键盘导航会跳过的按钮。在实际订票流程中，选好班次后移除示例按钮上的禁用属性，并同步更新消息。"
+    ],
+    "ja": [
+      "利用可否に見た目を合わせる",
+      "`:disabled` でフォーム部品の実際の状態に見た目を合わせます。`fieldset` に `disabled` を付けると、最初の `legend` 子要素内を除き、内部のボタンが無効になります。この場合、ボタン自体に `disabled` 属性がなければ、`button:disabled` に一致しても `button[disabled]` には一致しません。",
+      "理由は通常の見える文字で示します。フォーカスでしか出ないヒントは、キーボードが飛ばすボタンの説明には使えません。実際の予約手順では便を選んだら例のボタンから無効化の属性を外し、同時にメッセージを更新します。"
+    ],
+    "ko": [
+      "사용 가능 상태로 스타일 정하기",
+      "`:disabled`를 쓰면 실제 폼 컨트롤 상태에 따라 모습이 바뀝니다. `fieldset`에 `disabled`를 지정하면 첫 번째 `legend` 자식 요소 안에 있는 버튼을 제외한 나머지 버튼이 비활성화됩니다. 이때 버튼 자체에 `disabled` 속성이 없다면 `button:disabled`와는 일치하지만 `button[disabled]`와는 일치하지 않습니다.",
+      "이유는 항상 보이는 텍스트로 설명합니다. 초점이 있어야 나오는 도움말은 키보드 탐색이 건너뛰는 버튼을 설명할 수 없습니다. 실제 예약 과정에서는 출발편을 고르면 예제 버튼의 비활성 속성을 제거하고 메시지도 함께 바꿉니다."
+    ],
+    "th": [
+      "ให้สถานะพร้อมใช้กำหนดสไตล์",
+      "ใช้ `:disabled` ให้รูปแบบตรงกับสถานะจริงของตัวควบคุมฟอร์ม เมื่อใส่ `disabled` ที่ `fieldset` ปุ่มภายในจะถูกปิดใช้งาน ยกเว้นปุ่มที่อยู่ในองค์ประกอบลูก `legend` ตัวแรก ถ้าปุ่มที่ถูกปิดใช้งานด้วยวิธีนี้ไม่มีแอตทริบิวต์ `disabled` ของตัวเอง ปุ่มจะตรงกับ `button:disabled` แต่ไม่ตรงกับ `button[disabled]`",
+      "แสดงเหตุผลเป็นข้อความธรรมดาที่มองเห็น คำแนะนำที่ต้องโฟกัสก่อนจึงจะปรากฏไม่อาจอธิบายปุ่มที่แป้นพิมพ์ข้าม ในขั้นตอนจองจริง เมื่อตัดสินใจเลือกเที่ยวเดินทางแล้วให้ลบแอตทริบิวต์ปิดใช้งานบนปุ่มตัวอย่างและอัปเดตข้อความพร้อมกัน"
+    ],
+    "css": ".book {\n  color: white;\n  background: #175189;\n  border: 1px solid currentColor;\n  padding: 10px 18px;\n}\n\n.book:disabled {\n  color: #475970;\n  background: #e0e5eb;\n  cursor: not-allowed;\n}",
+    "html": "<p>Choose a departure to reserve a seat.</p>\n<button class=\"book\" type=\"button\" disabled>Reserve</button>",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/disabled"
+  },
+  {
+    "id": "retained-focus",
+    "en": [
+      "When a control must stay discoverable",
+      "Some interfaces keep a temporarily unavailable command in the focus sequence so its explanation remains discoverable. Setting `aria-disabled=\"true\"` communicates that state but leaves activation behavior to the application. Guard the command itself, including keyboard and pointer paths, and style the state explicitly.",
+      "Disabled form controls also stay out of the submitted data. If a text field must remain readable, focusable and included in the form while editing is blocked, check whether the field supports `readonly`. That attribute does not disable a button."
+    ],
+    "tw": [
+      "控制項仍需讓人找到時",
+      "有些介面會把暫時無法使用的命令留在焦點順序裡，讓人能找到它的說明。`aria-disabled=\"true\"` 能傳達這個狀態，啟用行為仍由應用程式負責。請在命令本身阻止執行，涵蓋鍵盤與指標操作，並明確設定對應樣式。",
+      "停用的表單控制項也不會包含在送出的資料中。若文字欄位需要禁止編輯，同時保留閱讀、取得焦點與送出資料的能力，檢查它是否支援 `readonly`。這個屬性無法停用按鈕。"
+    ],
+    "cn": [
+      "控件仍需让人找到时",
+      "有些界面会把暂时无法使用的命令留在焦点顺序里，让人能找到它的说明。`aria-disabled=\"true\"` 能传达这个状态，激活行为仍由应用负责。请在命令本身阻止执行，覆盖键盘和指针操作，并明确设置对应样式。",
+      "禁用的表单控件也不会包含在提交的数据中。如果文本字段需要禁止编辑，同时保留阅读、获得焦点和提交数据的能力，检查它是否支持 `readonly`。这个属性无法禁用按钮。"
+    ],
+    "ja": [
+      "操作の存在を知らせたい場合",
+      "一時的に使えないコマンドでも、説明にたどり着けるようフォーカス順に残す場合があります。`aria-disabled=\"true\"` は状態を伝えますが、操作時の挙動はアプリケーションが担います。キーボードとポインターの両方を含め、コマンド自体の実行を防ぎ、状態に応じたスタイルを明示します。",
+      "無効なフォーム部品は送信データにも含まれません。テキスト欄を編集できなくしつつ読み取り、フォーカス、送信を可能にしたい場合は `readonly` に対応するか調べます。この属性でボタンは無効になりません。"
+    ],
+    "ko": [
+      "컨트롤을 계속 찾을 수 있어야 할 때",
+      "일부 인터페이스에서는 설명을 찾을 수 있도록 잠시 사용할 수 없는 명령도 초점 순서에 남깁니다. `aria-disabled=\"true\"`는 상태를 전달하지만 작동 방식은 애플리케이션이 처리합니다. 키보드와 포인터 경로를 모두 포함해 명령 자체의 실행을 막고 상태에 맞는 스타일을 직접 지정합니다.",
+      "비활성 폼 컨트롤은 제출 데이터에도 포함되지 않습니다. 텍스트 필드를 편집하지 못하게 하되 읽고 초점을 주고 폼과 함께 제출해야 한다면 `readonly` 지원 여부를 확인합니다. 이 속성은 버튼을 비활성화하지 않습니다."
+    ],
+    "th": [
+      "เมื่อต้องให้ผู้ใช้ยังพบตัวควบคุม",
+      "บางหน้าจอเก็บคำสั่งที่ใช้ไม่ได้ชั่วคราวไว้ในลำดับโฟกัสเพื่อให้พบคำอธิบาย `aria-disabled=\"true\"` สื่อสถานะนี้ แต่แอปยังต้องจัดการการสั่งงานเอง ป้องกันที่คำสั่งโดยตรงทั้งจากแป้นพิมพ์และตัวชี้ พร้อมกำหนดสไตล์ของสถานะให้ชัดเจน",
+      "ตัวควบคุมฟอร์มที่ปิดใช้งานจะไม่รวมในข้อมูลที่ส่ง หากช่องข้อความต้องอ่านได้ รับโฟกัสได้ และส่งไปกับฟอร์มได้แต่ห้ามแก้ไข ให้ตรวจว่าช่องนั้นรองรับ `readonly` หรือไม่ แอตทริบิวต์นี้ปิดการใช้งานปุ่มไม่ได้"
+    ],
+    "source": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-disabled"
+  }
+]

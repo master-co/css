@@ -1,0 +1,108 @@
+[
+  {
+    "id": "trace-the-outline",
+    "en": [
+      "What the dashed outline tells you",
+      "The float occupies `64px` plus an `8px` right margin. Initially the outlined section spans the entire row. The browser shortens individual lines beside the float, so B and C begin `72px` from the left. Each line is `22px` tall. D starts `44px` down, just past the `42px` float, and uses the full width.",
+      "With `flow-root` the section forms a block formatting context. The section's own border box avoids the float's margin box. The outline shifts with it, and D starts directly under C."
+    ],
+    "tw": [
+      "從虛線框看出差別",
+      "浮動元素寬 `64px`，右外距 `8px`。一開始虛線框圍住的區段占滿整列，瀏覽器會縮短浮動元素旁邊各行的寬度。B 和 C 從左側算起 `72px` 的位置開始。每行高 `22px`，因此 D 這一行的起點比 B 低 `44px`，剛好越過高 `42px` 的浮動元素，能用整行的寬度。",
+      "改成 `flow-root` 後，區段建立區塊格式化上下文。區段本身的邊框盒會避開浮動元素的外距盒。虛線框跟著移動，D 就排在 C 的正下方。"
+    ],
+    "cn": [
+      "从虚线框看出差别",
+      "浮动元素宽 `64px`，右外边距为 `8px`。一开始虚线框围住的区段占满整行，浏览器会缩短浮动元素旁边各行的宽度。B 和 C 从距离左侧 `72px` 的位置开始。每行高 `22px`，因此 D 这一行的起点比 B 低 `44px`，刚好越过高 `42px` 的浮动元素，可以使用整行的宽度。",
+      "改成 `flow-root` 后，区段建立块格式化上下文。区段自身的边框盒会避开浮动元素的外边距盒。虚线框随之移动，D 就排在 C 的正下方。"
+    ],
+    "ja": [
+      "破線から読み取れること",
+      "フロートの幅は `64px`、右マージンは `8px` です。最初は破線で囲んだセクションが行幅いっぱいに広がり、フロートの横だけ各行が短くなります。B と C は左から `72px` の位置で始まります。各行の高さは `22px` です。D は `44px` 下で始まり、高さ `42px` のフロートを過ぎたため幅全体を使えます。",
+      "`flow-root` にするとセクションがブロック整形コンテキストを作ります。自身の境界ボックスがフロートのマージンボックスを避けます。破線も一緒に動き、D は C の真下に来ます。"
+    ],
+    "ko": [
+      "점선으로 확인하는 차이",
+      "플로트의 너비는 `64px`이고 오른쪽 마진은 `8px`입니다. 처음에는 점선 안의 구역이 전체 너비를 채우고 브라우저가 플로트 옆의 각 줄을 짧게 만듭니다. B와 C는 왼쪽에서 `72px` 떨어진 곳에서 시작합니다. 줄 높이는 `22px`입니다. D가 시작하는 `44px` 아래 지점은 높이 `42px`인 플로트를 지났으므로 전체 너비를 쓸 수 있습니다.",
+      "`flow-root`를 적용하면 구역이 블록 서식 맥락을 만듭니다. 구역 자체의 테두리 상자가 플로트의 마진 상자를 피합니다. 점선도 함께 움직이고 D는 C 바로 아래에 옵니다."
+    ],
+    "th": [
+      "อ่านความต่างจากเส้นประ",
+      "กล่องลอยกว้าง `64px` มีระยะขอบนอกขวา `8px` ตอนแรกส่วนในกรอบเส้นประกินความกว้างเต็มแถว เบราว์เซอร์ลดความยาวของแต่ละบรรทัดข้างกล่องลอย B กับ C จึงเริ่มห่างจากซ้าย `72px` แต่ละบรรทัดสูง `22px` ดังนั้น D เริ่มต่ำลงมา `44px` พ้นกล่องลอยที่สูง `42px` พอดี และใช้ความกว้างได้เต็มที่",
+      "เมื่อใช้ `flow-root` ส่วนนี้จะสร้างบริบทการจัดรูปแบบบล็อก ตัวกล่องของส่วนนี้รวมถึงเส้นขอบจะหลบพื้นที่ของกล่องลอยและระยะขอบนอก เส้นประจึงขยับตามไปด้วย และ D จะอยู่ตรงใต้ C"
+    ],
+    "source": "https://www.w3.org/TR/CSS22/visuren.html#bfc-next-to-float"
+  },
+  {
+    "id": "one-pixel-short",
+    "en": [
+      "When there is no room alongside",
+      "Give the section a fixed width of `140px`. The float and its margin still occupy `72px`. Set the parent to `212px` to fit the two exactly. Reduce it to `211px` and the section drops below the float in this layout. Its top edge moves down by `42px`.",
+      "If the next section should always begin below the illustration, apply `clear: left` to that section. This expresses the placement directly without depending on the width threshold."
+    ],
+    "tw": [
+      "並排只差一個像素",
+      "把區段固定為 `140px` 寬。浮動元素和外距仍占 `72px`。父層寬 `212px` 時兩者剛好並排。縮到 `211px`，這個版面裡的區段就會落到浮動元素下方，上緣往下移 `42px`。",
+      "如果下一個區段始終要從插圖下方開始，可以在該區段設定 `clear: left`。這樣能直接指定位置，不用依賴寬度門檻。"
+    ],
+    "cn": [
+      "并排只差一个像素",
+      "把区段固定为 `140px` 宽。浮动元素和外边距仍占 `72px`。父元素宽 `212px` 时两者正好并排。缩到 `211px`，这个布局中的区段就会落到浮动元素下方，上边缘向下移动 `42px`。",
+      "如果下一个区段始终要从插图下方开始，可以给它设置 `clear: left`。这样能直接指定位置，无需依赖宽度阈值。"
+    ],
+    "ja": [
+      "横に並べる幅が 1px 足りない場合",
+      "セクションの幅を `140px` に固定します。フロートとマージンは引き続き `72px` を占めます。親の幅が `212px` ならぴったり並びます。`211px` に縮めると、この例ではセクションがフロートの下に回り、上端が `42px` 下がります。",
+      "次のセクションを必ず挿絵の下から始めるなら、そのセクションに `clear: left` を指定します。幅の境目に頼らず位置を直接指定できます。"
+    ],
+    "ko": [
+      "나란히 놓기에 1px이 모자란 경우",
+      "구역 너비를 `140px`로 고정하세요. 플로트와 마진은 여전히 `72px`을 차지합니다. 부모 너비를 `212px`로 설정하면 두 상자가 꼭 맞게 나란히 놓입니다. `211px`로 줄이면 이 예제에서는 구역이 플로트 아래로 내려가 위쪽 가장자리가 `42px` 이동합니다.",
+      "다음 구역이 항상 그림 아래에서 시작해야 한다면 그 구역에 `clear: left`를 지정하세요. 너비의 경곗값에 의존하지 않고 위치를 바로 지정할 수 있습니다."
+    ],
+    "th": [
+      "เมื่อพื้นที่ข้างกันขาดไปหนึ่งพิกเซล",
+      "กำหนดความกว้างของส่วนนี้ไว้ที่ `140px` กล่องลอยกับระยะขอบยังใช้ `72px` เมื่อกำหนดความกว้างแม่เป็น `212px` ทั้งคู่จะวางข้างกันได้พอดี หากลดเหลือ `211px` ส่วนนี้จะย้ายไปใต้กล่องลอยในตัวอย่างนี้ ขอบบนเลื่อนลง `42px`",
+      "หากต้องการให้ส่วนถัดไปเริ่มใต้ภาพเสมอ ให้ตั้ง `clear: left` ที่ส่วนนั้น วิธีกำหนดตำแหน่งโดยตรงนี้ไม่ต้องอาศัยเกณฑ์ความกว้าง"
+    ],
+    "css": "main { width: 212px; }\naside {\n  float: left;\n  width: 64px;\n  height: 42px;\n  margin-right: 8px;\n}\nsection {\n  display: flow-root;\n  width: 140px;\n}",
+    "html": "<main><aside>A</aside><section>B</section></main>"
+  },
+  {
+    "id": "float-inside",
+    "en": [
+      "Move the float inside the section",
+      "An avatar often floats inside a profile summary. In the example below, the single line contributes `20px` to the section's automatic height. The avatar extends another `36px` below the background. On the section, set `display: flow-root`. The height now reaches the bottom of the float at `56px`.",
+      "In this example `overflow: hidden` also encloses the float, but it clips protruding decoration. `overflow: clip` alone leaves the section at `20px`. To request both clipping and a new context explicitly, combine `clip` with `flow-root`."
+    ],
+    "tw": [
+      "把浮動元素移到區段裡",
+      "個人簡介常讓頭像浮在內文旁。下例只有一行文字，提供 `20px` 的自動高度，頭像有 `36px` 伸出背景下方。在區段設定 `display: flow-root` 後，高度就會延伸到浮動元素底部，達到 `56px`。",
+      "這個例子用 `overflow: hidden` 也能包住浮動元素，但會裁掉伸出去的裝飾。單用 `overflow: clip`，區段高度仍是 `20px`。如果要明確指定裁切並建立新的上下文，可以搭配 `clip` 和 `flow-root`。"
+    ],
+    "cn": [
+      "把浮动元素移到区段里面",
+      "个人简介常让头像浮在正文旁边。下例只有一行文字，提供 `20px` 的自动高度，头像有 `36px` 伸出背景下方。给区段设置 `display: flow-root` 后，高度就会延伸到浮动元素底部，达到 `56px`。",
+      "在这个例子里，`overflow: hidden` 也能包住浮动元素，但会裁掉伸出去的装饰。单用 `overflow: clip`，区段高度仍是 `20px`。如果要明确指定裁剪并建立新的上下文，可以搭配 `clip` 和 `flow-root`。"
+    ],
+    "ja": [
+      "フロートをセクションの中へ移す",
+      "プロフィール欄では文章の横に顔写真を浮かせることがあります。次の例ではテキスト 1 行がセクションの自動の高さ `20px` を決め、画像は背景の下に `36px` はみ出します。セクションに `display: flow-root` を指定すると高さはフロート下端の `56px` に届きます。",
+      "この例では `overflow: hidden` でもフロートを囲めますが、外に出る装飾は切れます。`overflow: clip` だけでは高さは `20px` のままです。切り抜きと新しいコンテキストの両方が必要なら `clip` と `flow-root` を組み合わせます。"
+    ],
+    "ko": [
+      "플로트를 구역 안으로 옮기기",
+      "프로필 소개 글 옆에 아바타를 띄우는 경우가 있습니다. 아래 예제에서는 텍스트 한 줄이 구역의 자동 높이 `20px`을 결정하고 아바타는 배경 아래로 `36px` 튀어나옵니다. 구역에 `display: flow-root`를 지정하면 높이가 플로트 아래쪽인 `56px`까지 늘어납니다.",
+      "이 예제에서는 `overflow: hidden`도 플로트를 감싸지만 밖으로 나온 장식을 잘라 냅니다. `overflow: clip`만 쓰면 높이는 `20px`로 남습니다. 잘라 내기와 새 서식 맥락이 모두 필요하면 `clip`과 `flow-root`를 함께 쓰세요."
+    ],
+    "th": [
+      "ย้ายกล่องลอยเข้ามาในส่วนเนื้อหา",
+      "ส่วนแนะนำตัวมักวางรูปโปรไฟล์ลอยข้างข้อความ ในตัวอย่างด้านล่าง ข้อความหนึ่งบรรทัดกำหนดความสูงอัตโนมัติของส่วนนี้เป็น `20px` รูปจึงยื่นลงไปใต้พื้นหลัง `36px` เมื่อตั้ง `display: flow-root` ที่ส่วนนี้ ความสูงจะเพิ่มไปถึงด้านล่างของกล่องลอยที่ `56px`",
+      "ในตัวอย่างนี้ `overflow: hidden` ก็ครอบกล่องลอยได้ แต่จะตัดส่วนตกแต่งที่ยื่นออกมา หากใช้ `overflow: clip` อย่างเดียว ความสูงยังอยู่ที่ `20px` ถ้าต้องการทั้งการตัดส่วนเกินและบริบทใหม่ ให้ใช้ `clip` คู่กับ `flow-root`"
+    ],
+    "css": "section {\n  width: 180px;\n  line-height: 20px;\n  background: #e3f1fc;\n  color: #143456;\n}\naside {\n  float: left;\n  width: 72px;\n  height: 56px;\n  background: #91c9fc;\n}",
+    "html": "<section><aside>A</aside>B</section>",
+    "classes": "flow-root",
+    "source": "https://www.w3.org/TR/CSS22/visuren.html#block-formatting"
+  }
+]

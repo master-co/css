@@ -1,0 +1,116 @@
+[
+  {
+    "id": "three-tens",
+    "keys": [
+      "padding-top: 10%",
+      "top: 10%",
+      "translateY(10%)"
+    ],
+    "en": [
+      "Three uses of 10%",
+      "Read the inline size of the containing block. In the horizontal example with a `200px` width and a `120px` height, the top padding is `20px`. The child has a `40px` content height, so it occupies `60px` vertically.",
+      "For this relatively positioned child, use the containing block's height. Ten percent moves the box down `12px`. Its original place in the flow remains reserved.",
+      "Use the height of the element's transform reference box. For this HTML box the default includes the padding. Ten percent of `60px` is `6px`. After both movements the top edge is `18px` below its original position."
+    ],
+    "tw": [
+      "三個 10% 各自看哪裡",
+      "先找包含塊的行內尺寸。在橫排、寬 `200px`、高 `120px` 的例子裡，上內距是 `20px`。子元素的內容高 `40px`，所以垂直方向共占 `60px`。",
+      "這個子元素使用相對定位，這裡看的是包含塊的高度。百分之十會讓盒子往下移 `12px`。原本在排版流程裡的位置仍然保留。",
+      "看元素本身的變形參照盒高度。這個 HTML 盒子的預設參照範圍包含內距。`60px` 的百分之十就是 `6px`。兩次位移合計，上緣落在原本位置下方 `18px`。"
+    ],
+    "cn": [
+      "三个 10% 分别看哪里",
+      "先找包含块的行内尺寸。在横排、宽 `200px`、高 `120px` 的例子中，上内边距为 `20px`。子元素的内容高 `40px`，所以垂直方向一共占 `60px`。",
+      "这个子元素使用相对定位，这里看的是包含块的高度。百分之十让盒子向下移动 `12px`。它在常规流中的原位置仍然保留。",
+      "看元素自身的变换参考盒高度。这个 HTML 盒子的默认参考范围包含内边距。`60px` 的百分之十就是 `6px`。两次位移合计，上边缘位于原位置下方 `18px`。"
+    ],
+    "ja": [
+      "三つの 10% の基準",
+      "包含ブロックの行内サイズを見ます。横書きで幅 `200px`、高さ `120px` の例では上パディングは `20px` です。子の内容の高さは `40px` なので、縦に `60px` を占めます。",
+      "相対配置したこの子では包含ブロックの高さが基準です。10% でボックスが `12px` 下がります。通常フローでの元の場所は確保されたままです。",
+      "要素自身の変形の参照ボックスの高さを使います。この HTML ボックスでは既定でパディングも含みます。`60px` の 10% は `6px` です。二つの移動を合わせると上端は元の位置から `18px` 下になります。"
+    ],
+    "ko": [
+      "세 가지 10%의 기준",
+      "컨테이닝 블록의 인라인 크기를 봅니다. 가로쓰기에서 너비가 `200px`, 높이가 `120px`인 예제의 위쪽 패딩은 `20px`입니다. 자식 콘텐츠 높이가 `40px`이므로 세로로 `60px`을 차지합니다.",
+      "상대 위치가 지정된 이 자식은 컨테이닝 블록의 높이를 기준으로 합니다. 10%는 상자를 아래로 `12px` 옮깁니다. 일반 흐름에서 원래 자리는 그대로 확보됩니다.",
+      "요소 자체의 변형 참조 상자 높이를 씁니다. 이 HTML 상자는 기본적으로 패딩을 포함합니다. `60px`의 10%는 `6px`입니다. 두 이동을 합치면 위쪽 가장자리는 원래 위치보다 `18px` 아래에 놓입니다."
+    ],
+    "th": [
+      "ฐานของ 10% ทั้งสามค่า",
+      "ดูขนาดตามแนวอินไลน์ของบล็อกที่ครอบอยู่ ในตัวอย่างแนวนอนที่กว้าง `200px` และสูง `120px` ระยะด้านในบนจึงเป็น `20px` เนื้อหาของลูกสูง `40px` รวมแล้วกินพื้นที่แนวตั้ง `60px`",
+      "สำหรับลูกที่ใช้การกำหนดตำแหน่งแบบสัมพัทธ์นี้ ให้ใช้ความสูงของบล็อกที่ครอบอยู่ สิบเปอร์เซ็นต์เลื่อนกล่องลง `12px` โดยตำแหน่งเดิมในโฟลว์ยังถูกกันไว้",
+      "ใช้ความสูงของกล่องอ้างอิงการแปลงขององค์ประกอบเอง สำหรับกล่อง HTML นี้ค่าเริ่มต้นรวมระยะด้านในด้วย สิบเปอร์เซ็นต์ของ `60px` คือ `6px` หลังเลื่อนทั้งสองครั้ง ขอบบนอยู่ต่ำกว่าตำแหน่งเดิม `18px`"
+    ],
+    "source": "https://www.w3.org/TR/css-transforms-1/#transform-box"
+  },
+  {
+    "id": "change-one-dimension",
+    "en": [
+      "Hold the width steady",
+      "Run the example with a fixed `200px` width. Change only the section's height from `120px` to `260px`. The relative offset jumps from `12px` to `26px`. The top padding stays at `20px` and the extra translation stays at `6px`.",
+      "Inspect the computed `top` and the element's bounding rectangle separately. The rectangle includes the translation. Measuring its top edge against the section therefore gives `32px` after the resize, even though the inset is `26px`."
+    ],
+    "tw": [
+      "先固定寬度",
+      "執行下例，寬度固定在 `200px`，只把區段高度從 `120px` 改成 `260px`。相對定位的位移從 `12px` 跳到 `26px`。上內距保持 `20px`，變形額外移動的距離仍是 `6px`。",
+      "分開檢查 `top` 的計算樣式和元素的邊界矩形。矩形已經算進變形的位移。改變尺寸後，雖然定位的偏移量是 `26px`，從區段量到元素上緣卻會得到 `32px`。"
+    ],
+    "cn": [
+      "先固定宽度",
+      "运行下例，宽度固定为 `200px`，只把区段高度从 `120px` 改为 `260px`。相对定位的偏移从 `12px` 变为 `26px`。上内边距保持 `20px`，变换额外移动的距离仍为 `6px`。",
+      "分别检查 `top` 的计算样式和元素的边界矩形。矩形已经计入变换带来的位移。因此改变尺寸后，虽然定位偏移量为 `26px`，从区段量到元素上边缘却会得到 `32px`。"
+    ],
+    "ja": [
+      "幅を変えずに試す",
+      "次の例では幅を `200px` に固定します。セクションの高さだけを `120px` から `260px` に変えます。相対配置のオフセットは `12px` から `26px` に変わります。上パディングは `20px` のままで、変形で追加される移動も `6px` のままです。",
+      "`top` の計算済みスタイルと要素の境界矩形を別々に調べます。矩形には変形による移動も含まれます。サイズ変更後のオフセットは `26px` でも、セクションから要素の上端までを測ると `32px` になります。"
+    ],
+    "ko": [
+      "너비를 고정하고 확인하기",
+      "아래 예제에서 너비를 `200px`로 유지한 채 구역 높이만 `120px`에서 `260px`로 바꿉니다. 상대 위치 오프셋은 `12px`에서 `26px`로 커집니다. 위쪽 패딩은 `20px`이고 변형에 따른 추가 이동도 `6px`로 그대로입니다.",
+      "`top`의 계산된 스타일과 요소의 경계 사각형을 따로 확인하세요. 사각형에는 변형에 따른 이동이 포함됩니다. 크기를 바꾼 뒤 위치 오프셋은 `26px`이어도 구역에서 요소 위쪽까지 재면 `32px`이 됩니다."
+    ],
+    "th": [
+      "ลองคงความกว้างไว้",
+      "รันตัวอย่างโดยคงความกว้างที่ `200px` เปลี่ยนเฉพาะความสูงของส่วนนี้จาก `120px` เป็น `260px` ระยะเลื่อนจากการกำหนดตำแหน่งจะเพิ่มจาก `12px` เป็น `26px` ระยะด้านในบนยังเป็น `20px` และการแปลงยังเลื่อนเพิ่มอีก `6px` เท่าเดิม",
+      "ตรวจสไตล์ที่คำนวณได้ของ `top` แยกจากกรอบสี่เหลี่ยมขององค์ประกอบ กรอบนั้นรวมการเลื่อนจากการแปลงด้วย หลังปรับขนาดจึงวัดจากส่วนที่ครอบถึงขอบบนได้ `32px` แม้ค่าระยะเลื่อนจากการกำหนดตำแหน่งจะเป็น `26px`"
+    ],
+    "css": "section {\n  width: 200px;\n  height: 120px;\n  outline: 1px solid;\n}\ndiv {\n  position: relative;\n  top: 10%;\n  box-sizing: content-box;\n  width: 40px;\n  height: 40px;\n  padding-top: 10%;\n  transform: translateY(10%);\n  background: #c9e2fa;\n  color: #13324a;\n}",
+    "html": "<section><div>A</div></section>"
+  },
+  {
+    "id": "turn-the-basis",
+    "en": [
+      "Keep physical top, turn the writing mode",
+      "Restore the `120px` height and set `writing-mode: vertical-rl` on the section. Its inline size now runs vertically. The physical top padding resolves to `12px`, even though the section remains `200px` wide.",
+      "The child's border box is now `52px` high. The translation follows it down to `5.2px`. A fractional result can be correct, so compare the unrounded numbers before chasing a one-pixel difference in a screenshot."
+    ],
+    "tw": [
+      "保留上方內距，改變書寫模式",
+      "把高度改回 `120px`，在區段上設定 `writing-mode: vertical-rl`。這時行內尺寸沿著垂直方向。區段雖然還是 `200px` 寬，實體上方的內距卻會算成 `12px`。",
+      "子元素的邊框盒現在高 `52px`。變形的位移也跟著降到 `5.2px`。小數結果可能完全正確。若截圖相差一個像素，先比較未經四捨五入的數值。"
+    ],
+    "cn": [
+      "保留顶部内边距，改变书写模式",
+      "将高度改回 `120px`，在区段上设置 `writing-mode: vertical-rl`。此时行内尺寸沿着垂直方向。区段虽然仍宽 `200px`，物理顶部的内边距却会算成 `12px`。",
+      "子元素的边框盒现在高 `52px`。变换的位移也随之降到 `5.2px`。小数结果可能完全正确。如果截图相差一个像素，先比较未经舍入的数值。"
+    ],
+    "ja": [
+      "上パディングを保ち書字方向を変える",
+      "高さを `120px` に戻し、セクションに `writing-mode: vertical-rl` を指定します。行内サイズは縦に沿って測るようになります。セクションの幅は `200px` のままでも、物理的な上パディングは `12px` になります。",
+      "子の境界ボックスの高さは `52px` です。変形の移動量も `5.2px` に減ります。小数の結果も正しい場合があります。画面で 1 ピクセルの差が見えたら、まず丸める前の数値を比べましょう。"
+    ],
+    "ko": [
+      "물리적인 위쪽은 그대로 두고 쓰기 모드 바꾸기",
+      "높이를 `120px`로 되돌리고 구역에 `writing-mode: vertical-rl`을 지정합니다. 이제 인라인 크기를 세로 방향으로 잽니다. 구역 너비는 여전히 `200px`이지만 물리적인 위쪽 패딩은 `12px`로 계산됩니다.",
+      "자식 테두리 상자의 높이는 `52px`이 됩니다. 변형에 의한 이동량도 `5.2px`로 줄어듭니다. 소수 결과도 정확할 수 있습니다. 화면에서 한 픽셀 차이가 난다면 반올림하기 전의 수치부터 비교하세요."
+    ],
+    "th": [
+      "คงด้านบนไว้แล้วเปลี่ยนโหมดการเขียน",
+      "เปลี่ยนความสูงกลับเป็น `120px` แล้วตั้ง `writing-mode: vertical-rl` ที่ส่วนนี้ ตอนนี้ขนาดอินไลน์วัดตามแนวตั้ง แม้ส่วนนี้ยังกว้าง `200px` ระยะด้านในบนตามตำแหน่งจริงก็จะเป็น `12px`",
+      "กล่องลูกเมื่อวัดรวมเส้นขอบมีความสูง `52px` ระยะเลื่อนจากการแปลงจึงลดลงเหลือ `5.2px` ค่าทศนิยมอาจเป็นผลที่ถูกต้อง หากภาพหน้าจอต่างกันหนึ่งพิกเซล ให้เริ่มจากการเปรียบเทียบค่าที่ยังไม่ปัดเศษ"
+    ],
+    "source": "https://www.w3.org/TR/css-box-3/#paddings"
+  }
+]

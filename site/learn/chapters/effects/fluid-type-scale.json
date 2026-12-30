@@ -1,0 +1,220 @@
+[
+  {
+    "id": "size-intervals",
+    "en": [
+      "Read the scale in three intervals",
+      "Start with the preview’s `16px` root font and measure the width of the preview viewport in CSS pixels. Its heading has a lower limit of `20px` and an upper limit of `32px`. The preferred value adds two percent of the viewport width to the root size. Only the middle interval grows continuously.",
+      "To check widths below the preview slider’s range, copy the demo and use a `180px` viewport in developer tools. The preferred size is `19.6px`. The heading stays at `20px` until the preferred value catches up at `200px`.",
+      "At `500px` the viewport term adds `10px`. Increasing the width by another `100px` moves the heading from `26px` to `28px`.",
+      "At `800px` the preferred size reaches `32px`. A wider screen gives the headline more room without enlarging its letters any further."
+    ],
+    "tw": [
+      "分三段讀懂字級變化",
+      "從預覽的根元素字級 `16px` 開始，以 CSS 像素量預覽檢視區寬度。標題下限為 `20px`，上限為 `32px`。偏好值是根元素字級加上檢視區寬度的百分之二。只有中間一段會持續放大。",
+      "要在比預覽滑桿下限更窄的寬度測試，請複製範例，在開發者工具中將檢視區調成 `180px`。此時偏好值為 `19.6px`。標題維持 `20px`，直到寬 `200px` 時偏好值才追上。",
+      "寬 `500px` 時，`2vw` 會額外加上 `10px`。寬度再增加 `100px`，標題就從 `26px` 增至 `28px`。",
+      "寬 `800px` 時，偏好字級達到 `32px`。螢幕再寬只會讓標題有更多空間，字不會繼續變大。"
+    ],
+    "cn": [
+      "分三段读懂字号变化",
+      "从预览的根元素字号 `16px` 开始，以 CSS 像素测量预览视口宽度。标题下限为 `20px`，上限为 `32px`。首选值是根元素字号加上视口宽度的百分之二。只有中间一段会持续放大。",
+      "要在比预览滑块下限更窄的宽度测试，请复制示例，在开发者工具中将视口调到 `180px`。此时首选值为 `19.6px`。标题保持 `20px`，直到宽 `200px` 时首选值才追上。",
+      "宽 `500px` 时，`2vw` 会额外加上 `10px`。宽度再增加 `100px`，标题就从 `26px` 增至 `28px`。",
+      "宽 `800px` 时，首选字号达到 `32px`。屏幕再宽只会让标题有更多空间，字不会继续变大。"
+    ],
+    "ja": [
+      "文字サイズを 3 区間で読む",
+      "例のルートの文字サイズ `16px` を基準に、プレビューのビューポート幅を CSS ピクセルで測ります。見出しの下限は `20px`、上限は `32px` です。希望値はルートの文字サイズにビューポート幅の 2 パーセントを加えた値です。連続的に大きくなるのは中央の区間だけです。",
+      "プレビューのスライダーで選べる幅より狭い場合は、例をコピーして開発者ツールでビューポート幅を `180px` にします。希望値は `19.6px` です。幅 `200px` で希望値が追い付くまで見出しは `20px` のままです。",
+      "幅 `500px` ではビューポートに比例する部分が `10px` 加わります。幅をさらに `100px` 増やすと見出しは `26px` から `28px` になります。",
+      "幅 `800px` で希望値が `32px` に達します。それ以上画面が広がっても見出しの空間が増えるだけで文字は大きくなりません。"
+    ],
+    "ko": [
+      "글자 크기 변화를 세 구간으로 읽기",
+      "미리보기 루트 글자 크기 `16px`에서 시작해 미리보기 뷰포트의 너비를 CSS 픽셀로 잽니다. 제목의 하한은 `20px`, 상한은 `32px`입니다. 선호 값은 루트 글자 크기에 뷰포트 너비의 2퍼센트를 더한 값입니다. 가운데 구간에서만 계속 커집니다.",
+      "미리보기 슬라이더의 최솟값보다 좁은 너비를 확인하려면 예제를 복사하고 개발자 도구에서 뷰포트 너비를 `180px`로 맞춥니다. 선호 값은 `19.6px`입니다. 너비 `200px`에서 선호 값이 따라잡을 때까지 제목은 `20px`입니다.",
+      "너비 `500px`에서는 뷰포트에 비례하는 부분이 `10px`을 더합니다. 너비를 `100px` 더 늘리면 제목이 `26px`에서 `28px`로 커집니다.",
+      "너비 `800px`에서 선호 값이 `32px`에 도달합니다. 화면이 더 넓어져도 제목에 공간만 늘고 글자가 더 커지지는 않습니다."
+    ],
+    "th": [
+      "อ่านขนาดตัวอักษรเป็นสามช่วง",
+      "เริ่มจากฟอนต์รากขนาด `16px` ในตัวอย่าง วัดความกว้างวิวพอร์ตของตัวอย่างเป็นพิกเซล CSS หัวเรื่องมีขนาดต่ำสุด `20px` และสูงสุด `32px` ค่าที่ต้องการคือขนาดฟอนต์รากบวกสองเปอร์เซ็นต์ของความกว้างวิวพอร์ต มีเพียงช่วงกลางที่ขนาดโตอย่างต่อเนื่อง",
+      "ถ้าต้องการทดสอบที่ความกว้างน้อยกว่าค่าต่ำสุดของแถบเลื่อน ให้คัดลอกตัวอย่างแล้วใช้เครื่องมือสำหรับนักพัฒนาปรับวิวพอร์ตเป็น `180px` ค่าที่ต้องการจะเท่ากับ `19.6px` หัวเรื่องจึงยังอยู่ที่ `20px` จนค่าที่ต้องการตามทันเมื่อกว้าง `200px`",
+      "ที่ความกว้าง `500px` ส่วนที่อิงวิวพอร์ตเพิ่ม `10px` ถ้าขยายความกว้างอีก `100px` หัวเรื่องจะโตจาก `26px` เป็น `28px`",
+      "ที่ความกว้าง `800px` ค่าที่ต้องการถึง `32px` จอที่กว้างกว่านี้ทำให้หัวเรื่องมีที่มากขึ้นโดยตัวอักษรไม่โตอีก"
+    ],
+    "source": "https://drafts.csswg.org/css-values-4/#comp-func"
+  },
+  {
+    "id": "two-sizes",
+    "en": [
+      "Derive a scale from two widths",
+      "Suppose a story title should measure `24px` at a width of `400px` and `36px` at `1000px`. That is a rise of `12px` over `600px`, or two pixels of type for every hundred pixels of width. Use `2vw` as the moving part.",
+      "At the smaller width, `2vw` contributes `8px`. Subtract it from `24px` to get the constant term of `16px`. With the same reference root this gives `1rem + 2vw`. Convert the two endpoints to `1.5rem` and `2.25rem`. A unitless line height lets each line of a long title grow with its text."
+    ],
+    "tw": [
+      "從兩個寬度推算字級",
+      "假設文章標題在寬 `400px` 時要 `24px`，寬 `1000px` 時要 `36px`。也就是寬度增加 `600px`，字級增加 `12px`，每增加一百像素的寬度，字級就增加兩像素。用 `2vw` 表示這個變動量。",
+      "在較窄的寬度，`2vw` 占 `8px`。從 `24px` 扣掉它，得到固定的 `16px`。以相同根元素字級換算就是 `1rem + 2vw`。兩個端點換成 `1.5rem` 和 `2.25rem`。行高用無單位數值，長標題的每一行就會跟著字級增高。"
+    ],
+    "cn": [
+      "从两个宽度推算字号",
+      "假设文章标题在宽 `400px` 时要 `24px`，宽 `1000px` 时要 `36px`。也就是宽度增加 `600px`，字号增加 `12px`，每增加一百像素的宽度，字号就增加两像素。用 `2vw` 表示这个变动量。",
+      "在较窄的宽度，`2vw` 占 `8px`。从 `24px` 中减去它，得到固定的 `16px`。按相同根元素字号换算就是 `1rem + 2vw`。两个端点换成 `1.5rem` 和 `2.25rem`。行高用无单位数值，长标题的每一行就会随字号增高。"
+    ],
+    "ja": [
+      "2 つの幅から式を求める",
+      "記事の見出しを幅 `400px` で `24px`、幅 `1000px` で `36px` にします。幅が `600px` 増えると文字が `12px` 大きくなるので、幅 100 ピクセルにつき文字が 2 ピクセル大きくなります。変化する部分には `2vw` を使います。",
+      "狭い方の幅では `2vw` は `8px` です。`24px` から引くと定数項は `16px` です。同じルートの文字サイズで換算すれば `1rem + 2vw` になります。両端は `1.5rem` と `2.25rem` に換算します。行の高さに単位のない数値を使うと、長い見出しでも各行が文字に合わせて高くなります。"
+    ],
+    "ko": [
+      "두 너비에서 공식 구하기",
+      "글 제목을 너비 `400px`에서 `24px`, 너비 `1000px`에서 `36px`로 정합니다. 너비가 `600px` 늘 때 글자가 `12px` 커지므로 너비 백 픽셀마다 글자 크기가 두 픽셀 커집니다. 변하는 부분은 `2vw`로 둡니다.",
+      "좁은 쪽 너비에서 `2vw`는 `8px`입니다. `24px`에서 빼면 상수 항이 `16px`입니다. 같은 루트 글자 크기로 환산하면 `1rem + 2vw`입니다. 양 끝은 `1.5rem`과 `2.25rem`으로 바꿉니다. 줄 높이에 단위 없는 수를 쓰면 긴 제목의 줄마다 글자와 함께 높아집니다."
+    ],
+    "th": [
+      "หาสูตรจากความกว้างสองค่า",
+      "สมมติชื่อบทความควรมีขนาด `24px` เมื่อกว้าง `400px` และ `36px` เมื่อกว้าง `1000px` เท่ากับขนาดเพิ่ม `12px` ในช่วงความกว้าง `600px` หรืออักษรโตสองพิกเซลทุกครั้งที่ความกว้างเพิ่มหนึ่งร้อยพิกเซล จึงใช้ `2vw` เป็นส่วนที่แปรผัน",
+      "ที่ความกว้างด้านเล็ก `2vw` คิดเป็น `8px` ลบออกจาก `24px` จะได้ส่วนคงที่ `16px` เมื่ออิงฟอนต์รากเดิมจะได้ `1rem + 2vw` แปลงขนาดปลายทั้งสองเป็น `1.5rem` และ `2.25rem` ใช้ความสูงบรรทัดแบบไม่มีหน่วยเพื่อให้แต่ละบรรทัดของหัวเรื่องยาวสูงตามตัวอักษร"
+    ],
+    "css": ".story-title {\n  margin-block: 0 .5em;\n  font-size: clamp(1.5rem, 1rem + 2vw, 2.25rem);\n  line-height: 1.25;\n  overflow-wrap: anywhere;\n}",
+    "html": "<h1 class=\"story-title\" lang=\"en\">\n  A winter walk from the station to the harbor\n</h1>"
+  },
+  {
+    "id": "class-syntax",
+    "en": [
+      "Preserve the spaces around the sum",
+      "In a native declaration, `clamp()` accepts calculations in any of its three positions. Keep a space on each side of the `+` operator. Without those spaces the browser may read a signed dimension and discard the whole declaration.",
+      "Remove `font-size` from `.story-title` and put the Master CSS class `(font-size:clamp(1.5rem,1rem_+_2vw,2.25rem))` directly on the heading. The underscores preserve the spaces without splitting the class name. Inspect the generated rule first, then compare the computed `font-size` as the viewport changes."
+    ],
+    "tw": [
+      "保留加號兩側的空白",
+      "原生宣告的 `clamp()` 三個位置都能放計算式。`+` 運算子兩側各留一個空白。少了這些空白，瀏覽器可能把後半段讀成帶正負號的尺寸值，整條宣告就會失效。",
+      "移除 `.story-title` 的 `font-size` 宣告後，請在標題加上 Master CSS 的  `(font-size:clamp(1.5rem,1rem_+_2vw,2.25rem))`。底線能保留空白，又不會把 class 名稱拆開。先看產生的規則，再比較檢視區變化時 `font-size` 的計算值。"
+    ],
+    "cn": [
+      "保留加号两侧的空格",
+      "原生声明的 `clamp()` 三个位置都能放计算式。`+` 运算符两侧各留一个空格。少了这些空格，浏览器可能把后半段读成带正负号的尺寸值，整条声明就会失效。",
+      "移除 `.story-title` 的 `font-size` 声明，再给标题加上 Master CSS 的  `(font-size:clamp(1.5rem,1rem_+_2vw,2.25rem))`。下划线能保留空格，又不会把类名拆开。先看生成的规则，再比较视口变化时 `font-size` 的计算值。"
+    ],
+    "ja": [
+      "加算記号の両側に空白を残す",
+      "ネイティブの宣言では `clamp()` の 3 か所すべてで計算式を使えます。演算子 `+` の両側に空白を 1 つずつ入れます。空白がないとブラウザーが符号付きの寸法として読み、宣言全体を無視することがあります。",
+      "`.story-title` の `font-size` 宣言を外し、記事の見出しに Master CSS の `(font-size:clamp(1.5rem,1rem_+_2vw,2.25rem))` を直接付けます。アンダースコアならクラス名を分割せずに空白を保てます。生成された規則を確認してから、ビューポートを変えて `font-size` の計算値を比べます。"
+    ],
+    "ko": [
+      "덧셈 기호 양옆에 공백 두기",
+      "네이티브 선언에서 `clamp()`의 세 자리 모두 계산식을 받습니다. `+` 연산자 양옆에 공백을 하나씩 둡니다. 공백이 없으면 브라우저가 부호가 붙은 크기로 읽고 선언 전체를 무시할 수 있습니다.",
+      "`.story-title`에서 `font-size` 선언을 빼고 제목에 Master CSS의 `(font-size:clamp(1.5rem,1rem_+_2vw,2.25rem))`를 직접 붙입니다. 밑줄로 클래스 이름을 나누지 않고 공백을 보존할 수 있습니다. 생성된 규칙을 먼저 확인하고 뷰포트를 바꾸며 `font-size`의 계산값을 비교합니다."
+    ],
+    "th": [
+      "คงช่องว่างสองข้างเครื่องหมายบวก",
+      "ในการประกาศแบบเนทีฟ `clamp()` รับนิพจน์คำนวณได้ทั้งสามตำแหน่ง เว้นวรรคสองข้างของตัวดำเนินการ `+` หากไม่มีช่องว่าง เบราว์เซอร์อาจอ่านเป็นค่าขนาดที่มีเครื่องหมายกำกับและทิ้งการประกาศทั้งหมด",
+      "ลบการประกาศ `font-size` ออกจาก `.story-title` แล้วใส่คลาส Master CSS `(font-size:clamp(1.5rem,1rem_+_2vw,2.25rem))` บนหัวเรื่องโดยตรง ขีดล่างรักษาช่องว่างโดยไม่แยกชื่อคลาส ตรวจดูกฎที่สร้างก่อน แล้วเปรียบเทียบค่าที่คำนวณของ `font-size` เมื่อปรับวิวพอร์ต"
+    ],
+    "classes": "(font-size:clamp(1.5rem,1rem_+_2vw,2.25rem))"
+  },
+  {
+    "id": "root-font",
+    "en": [
+      "Move the limits with reader settings",
+      "The widths you calculated assume one root size. Return to the preview formula and change the root to `20px` in developer tools. The lower limit is now `25px` and the upper one is `40px`. The growing part starts at `250px` and ends at `1000px`.",
+      "At `500px` wide the heading now computes to `30px`. The paragraph also grows to `20px`. Avoid forcing the document root back to a pixel size to recover the original numbers. They are reference measurements, and a reader can have different font preferences."
+    ],
+    "tw": [
+      "讓上下限隨讀者設定移動",
+      "算出來的寬度以某個根元素字級為前提。回到預覽的公式，在開發者工具把根元素字級改為 `20px`。下限變成 `25px`，上限變成 `40px`，開始放大的寬度是 `250px`，到 `1000px` 停止。",
+      "寬 `500px` 時，標題現在算出 `30px`。段落也放大到 `20px`。別為了還原原本的數字，強制把文件根元素字級鎖回像素值。這些數字是量測參考，讀者可能有不同的字級偏好。"
+    ],
+    "cn": [
+      "让上下限随读者设置变化",
+      "算出来的宽度以某个根元素字号为前提。回到预览的公式，在开发者工具中把根元素字号改为 `20px`。下限变成 `25px`，上限变成 `40px`，开始放大的宽度是 `250px`，到 `1000px` 停止。",
+      "宽 `500px` 时，标题现在算出 `30px`。段落也放大到 `20px`。不要为了还原原来的数字，强制把文档根元素字号锁回像素值。这些数字是测量参考，读者可能有不同的字号偏好。"
+    ],
+    "ja": [
+      "読者の設定に応じて上下限を変える",
+      "計算した幅は特定のルートの文字サイズを前提とします。プレビューの式に戻り、開発者ツールでルートを `20px` に変えます。下限は `25px`、上限は `40px` になり、幅 `250px` から文字が大きくなり始めて `1000px` で止まります。",
+      "幅 `500px` では見出しが `30px` になります。段落も `20px` に大きくなります。元の数字に戻すために文書のルートをピクセルで固定するのは避けます。数値は測定の目安であり、読者の文字サイズの好みは異なります。"
+    ],
+    "ko": [
+      "독자 설정에 맞춰 상하한 옮기기",
+      "계산한 너비는 특정 루트 글자 크기를 가정합니다. 미리보기의 공식으로 돌아가 개발자 도구에서 루트 글자 크기를 `20px`로 바꿉니다. 이제 하한은 `25px`, 상한은 `40px`입니다. 너비 `250px`에서 커지기 시작해 `1000px`에서 멈춥니다.",
+      "너비 `500px`에서 제목 크기는 이제 `30px`로 계산됩니다. 문단도 `20px`로 커집니다. 처음 수치를 되찾으려고 문서의 루트 글자 크기를 픽셀로 고정하지 않습니다. 수치는 측정용 기준이고 독자마다 선호하는 글자 크기는 다를 수 있습니다."
+    ],
+    "th": [
+      "ให้ขีดจำกัดเปลี่ยนตามการตั้งค่าของผู้อ่าน",
+      "ความกว้างที่คำนวณไว้ตั้งอยู่บนสมมติฐานเรื่องขนาดฟอนต์ราก กลับไปที่สูตรในตัวอย่างแล้วใช้เครื่องมือสำหรับนักพัฒนาเปลี่ยนฟอนต์รากเป็น `20px` ตอนนี้ค่าต่ำสุดคือ `25px` และสูงสุดคือ `40px` ช่วงที่ขนาดโตเริ่มที่ความกว้าง `250px` และสิ้นสุดที่ `1000px`",
+      "เมื่อกว้าง `500px` หัวเรื่องจะคำนวณได้ `30px` ย่อหน้าก็โตเป็น `20px` ด้วย หลีกเลี่ยงการตรึงฟอนต์รากของเอกสารเป็นพิกเซลเพื่อให้ได้ตัวเลขเดิม ตัวเลขเหล่านี้เป็นค่าอ้างอิงในการวัด และผู้อ่านอาจตั้งค่าฟอนต์ต่างกัน"
+    ]
+  },
+  {
+    "id": "card-width",
+    "en": [
+      "Scale a card title inside a sidebar",
+      "A `320px` card can appear inside a `1200px` viewport. The story formula would reach its maximum there, even if the card has very little room. When the title should follow its card, establish an inline-size query container on the card and use `cqi` inside the title.",
+      "At a `16px` root, this version gives the same card a `24px` title. Widen just the card to `700px` and the title reaches `30px`. If the size follows the window instead, check for the nearest eligible ancestor. Without one, the unit falls back to the small viewport size on that axis."
+    ],
+    "tw": [
+      "讓側欄卡片的標題依卡片縮放",
+      "`320px` 的卡片可能放在 `1200px` 的檢視區中。即使卡片空間很小，文章標題的公式也會達到上限。若標題應跟著卡片變化，就在卡片建立行內尺寸查詢容器，標題改用 `cqi`。",
+      "根元素字級為 `16px` 時，這個版本會給同一張卡片 `24px` 的標題。只把卡片放寬到 `700px`，標題就達到 `30px`。若字級跟著視窗變動，檢查最近符合條件的祖先。找不到時，單位會改以該軸的小型檢視區尺寸為準。"
+    ],
+    "cn": [
+      "让侧栏卡片的标题随卡片缩放",
+      "`320px` 的卡片可能放在 `1200px` 的视口中。即使卡片空间很小，文章标题的公式也会达到上限。如果标题应随卡片变化，就在卡片上建立行内尺寸查询容器，标题改用 `cqi`。",
+      "根元素字号为 `16px` 时，这个版本会给同一张卡片 `24px` 的标题。只把卡片放宽到 `700px`，标题就达到 `30px`。如果字号随窗口变动，检查最近符合条件的祖先。找不到时，单位会回退到该轴的小视口尺寸。"
+    ],
+    "ja": [
+      "サイドバーではカード幅に合わせる",
+      "`1200px` のビューポート内に `320px` のカードを置くことがあります。カードに余裕がなくても記事の式は上限に達します。カードに合わせるならカードをインラインサイズのクエリーコンテナーにして、見出しで `cqi` を使います。",
+      "ルートの文字サイズが `16px` なら同じカードで見出しは `24px` です。カードだけを `700px` に広げると見出しは `30px` になります。ウィンドウに合わせて変化するなら条件を満たす最も近い祖先を確認します。該当するものがなければその軸の小ビューポートのサイズが基準になります。"
+    ],
+    "ko": [
+      "사이드바 카드의 너비에 따라 제목 조절하기",
+      "`1200px` 뷰포트 안에 `320px` 카드가 있을 수 있습니다. 카드에 공간이 부족해도 글 제목의 공식은 상한에 도달합니다. 카드에 맞추려면 카드에 인라인 크기 쿼리 컨테이너를 설정하고 제목에는 `cqi`를 씁니다.",
+      "루트 글자 크기가 `16px`이면 같은 카드에서 제목은 `24px`입니다. 카드만 `700px`로 넓히면 제목은 `30px`이 됩니다. 크기가 창을 따라간다면 조건에 맞는 가장 가까운 조상을 확인합니다. 없다면 해당 축의 작은 뷰포트 크기를 기준으로 씁니다."
+    ],
+    "th": [
+      "ให้หัวเรื่องในแถบข้างปรับตามการ์ด",
+      "การ์ดกว้าง `320px` อาจอยู่ในวิวพอร์ตกว้าง `1200px` สูตรชื่อบทความจะถึงค่าสูงสุดแม้การ์ดมีที่น้อยมาก ถ้าต้องการให้หัวเรื่องปรับตามการ์ด ให้การ์ดเป็นคอนเทนเนอร์สำหรับคิวรีขนาดแนวอินไลน์แล้วใช้ `cqi` ในหัวเรื่อง",
+      "เมื่อฟอนต์รากขนาด `16px` สูตรนี้จะให้หัวเรื่องขนาด `24px` ในการ์ดเดิม ขยายเฉพาะการ์ดเป็น `700px` แล้วหัวเรื่องจะมีขนาด `30px` ถ้าขนาดเปลี่ยนตามหน้าต่าง ให้ตรวจองค์ประกอบบรรพบุรุษที่เข้าเงื่อนไขและอยู่ใกล้ที่สุด หากไม่มี หน่วยนี้จะอิงขนาดวิวพอร์ตเล็กในแกนนั้น"
+    ],
+    "css": ".story-card {\n  container-type: inline-size;\n}\n.story-card h2 {\n  font-size: 1.5rem;\n  font-size: clamp(1.5rem, 1rem + 2cqi, 2.25rem);\n  line-height: 1.25;\n}",
+    "html": "<article class=\"story-card\" lang=\"en\">\n  <h2>Harbor walks</h2>\n</article>",
+    "source": "https://drafts.csswg.org/css-conditional-5/#container-lengths"
+  },
+  {
+    "id": "zoom-test",
+    "en": [
+      "Check actual enlargement under zoom",
+      "A viewport term can counteract zoom. For instance, at `800px` the preview heading is `32px`. If page zoom doubles and the CSS viewport halves to `400px`, the heading recomputes to `24px`. At double magnification it appears as large as `48px` did originally. That is only one and a half times the starting size.",
+      "Test the finished page with browser zoom and text resizing. Verify readers can enlarge text to twice its original size without losing words, controls or functionality along the way. Check intermediate settings too. If the title grows too slowly, reduce the viewport contribution or use a root-relative size alone. Leave enough room for translated titles to wrap."
+    ],
+    "tw": [
+      "檢查縮放後實際放大多少",
+      "依檢視區變動的部分可能抵銷縮放效果。例如寬 `800px` 時，預覽標題為 `32px`。如果頁面縮放為兩倍，CSS 檢視區寬度減半至 `400px`，標題會重新算成 `24px`。放大兩倍後看起來相當於原本的 `48px`，只到起始大小的一倍半。",
+      "在完成的頁面測試瀏覽器縮放和文字大小調整。確認讀者能把文字放大至原本的兩倍，過程中不會丟失文字、控制項或功能。中間各級也要檢查。若標題放大太慢，降低檢視區占比或單用相對根元素的字級。預留譯文標題折行的空間。"
+    ],
+    "cn": [
+      "检查缩放后实际放大多少",
+      "随视口变化的部分可能抵消缩放效果。例如宽 `800px` 时，预览标题为 `32px`。如果页面缩放为两倍，CSS 视口宽度减半至 `400px`，标题会重新算成 `24px`。放大两倍后看起来相当于原来的 `48px`，只有起始大小的一倍半。",
+      "在完成的页面测试浏览器缩放和文字大小调整。确认读者能把文字放大到原来的两倍，过程中不会丢失文字、控件或功能。中间各级也要检查。若标题放大太慢，降低视口所占比例或只用相对根元素的字号。为翻译后的标题预留换行空间。"
+    ],
+    "ja": [
+      "ズームで実際にどれだけ大きくなるか調べる",
+      "ビューポートに比例する部分がズームの効果を打ち消すことがあります。例の見出しは幅 `800px` で `32px` です。ページを 2 倍に拡大して CSS のビューポート幅が半分の `400px` になると、見出しは `24px` に変わります。2 倍表示では元の `48px` 相当に見え、開始時の 1.5 倍にとどまります。",
+      "完成したページでブラウザーのズームと文字サイズ変更を試します。読者が途中で文字や操作部品、機能を失うことなく文字を元の 2 倍に拡大できるか、中間の段階も含めて確認します。見出しが十分に大きくならなければビューポートの寄与を減らすか、ルートに対する相対サイズだけを使います。翻訳した見出しを折り返す空間も残します。"
+    ],
+    "ko": [
+      "확대했을 때 실제 글자 크기 확인하기",
+      "뷰포트에 비례하는 부분이 확대 효과를 상쇄할 수 있습니다. 미리보기 제목은 너비 `800px`에서 `32px`입니다. 페이지를 두 배로 확대해 CSS 뷰포트가 절반인 `400px`이 되면 제목은 `24px`로 다시 계산됩니다. 두 배로 확대한 뒤에는 원래 `48px`처럼 보여 시작 크기의 1.5배에 그칩니다.",
+      "완성한 페이지에서 브라우저 확대와 글자 크기 조절을 시험합니다. 중간 단계도 확인해 독자가 글자와 컨트롤, 기능을 잃지 않고 원래 크기의 두 배까지 확대할 수 있는지 살핍니다. 제목이 너무 느리게 커지면 뷰포트 비중을 낮추거나 루트에 상대적인 크기만 씁니다. 번역한 제목이 줄바꿈할 공간도 남깁니다."
+    ],
+    "th": [
+      "ตรวจขนาดที่โตขึ้นจริงเมื่อซูม",
+      "ส่วนที่อิงวิวพอร์ตอาจหักล้างการซูม เช่น เมื่อกว้าง `800px` หัวเรื่องในตัวอย่างมีขนาด `32px` หากซูมหน้าสองเท่าแล้ววิวพอร์ต CSS แคบลงครึ่งหนึ่งเหลือ `400px` หัวเรื่องจะคำนวณใหม่เป็น `24px` เมื่อขยายสองเท่าจึงดูเท่ากับ `48px` ในสเกลเดิม ซึ่งเป็นเพียงหนึ่งเท่าครึ่งของขนาดตั้งต้น",
+      "ทดสอบหน้าที่เสร็จแล้วด้วยการซูมเบราว์เซอร์และการปรับขนาดข้อความ ตรวจว่าผู้อ่านขยายข้อความได้ถึงสองเท่าโดยไม่สูญเสียคำ ส่วนควบคุม หรือการทำงานระหว่างทาง ตรวจค่าระหว่างขั้นด้วย ถ้าหัวเรื่องโตช้าเกินไป ให้ลดสัดส่วนที่อิงวิวพอร์ตหรือใช้เฉพาะขนาดที่อิงฟอนต์ราก เผื่อพื้นที่ให้ชื่อเรื่องที่แปลตัดบรรทัดได้"
+    ],
+    "source": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html"
+  }
+]

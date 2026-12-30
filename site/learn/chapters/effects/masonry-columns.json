@@ -1,0 +1,106 @@
+[
+  {
+    "id": "column-flow",
+    "en": [
+      "Follow the cards down the column",
+      "This masonry-style arrangement uses text columns. The browser flows a single sequence down one column before starting the next, trying to balance the heights. It can change the break point when a photo loads or a translated caption gains a line. There is no decision to put each incoming card into the shortest column.",
+      "The preview gives card B four lines of `18px` plus `4px` padding at each end. It needs `80px` to stay whole. Put `(break-inside:avoid)` on each article whose content should travel together. The parent sets the column count and the space between columns."
+    ],
+    "tw": [
+      "沿著欄位往下讀卡片",
+      "這種瀑布流外觀靠多欄文字排版達成。瀏覽器沿著一欄往下排同一串內容，再換到下一欄，並嘗試平衡欄高。相片載入或翻譯後的圖說多出一行，都可能改變分欄點。每張新卡片並不會自動放進最短的一欄。",
+      "預覽中的卡片 B 有四行，各高 `18px`，上下內距各 `4px`，要 `80px` 才能完整放下。把 `(break-inside:avoid)` 加在要維持內容完整的每一篇文章上。父元素負責欄數與欄間距。"
+    ],
+    "cn": [
+      "沿着列向下读卡片",
+      "这种瀑布流外观靠多列文本排版实现。浏览器沿着一列向下排同一串内容，再换到下一列，并尝试平衡列高。照片加载或翻译后的图注多出一行，都可能改变分列位置。每张新卡片并不会自动放到最短的一列。",
+      "预览中的卡片 B 有四行，各高 `18px`，上下内边距各 `4px`，要 `80px` 才能完整放下。把 `(break-inside:avoid)` 加在需要保持内容完整的每篇文章上。父元素负责列数与列间距。"
+    ],
+    "ja": [
+      "段に沿って下へ読み進める",
+      "この石積み風の配置には段組みを使います。ブラウザーは一続きの内容を段の下まで流してから次の段に移し、高さをそろえようとします。写真の読み込みや翻訳による説明の 1 行増加で段の切れ目が変わります。新しいカードが毎回最も低い段に入るわけではありません。",
+      "例のカード B は `18px` の行が 4 本、上下に `4px` ずつパディングがあり、全体で `80px` 必要です。まとめて表示したい各記事に `(break-inside:avoid)` を付けます。段数と間隔は親で決めます。"
+    ],
+    "ko": [
+      "단을 따라 아래로 카드 읽기",
+      "이 벽돌 쌓기 모양은 다단 텍스트 배치로 만듭니다. 브라우저는 한 흐름의 내용을 한 단 아래까지 채운 뒤 다음 단으로 넘기며 높이를 맞춥니다. 사진이 로드되거나 번역한 설명이 한 줄 늘면 단이 바뀌는 지점도 달라질 수 있습니다. 새 카드마다 가장 낮은 단을 찾지는 않습니다.",
+      "미리보기의 카드 B는 `18px` 네 줄에 위아래 안쪽 여백이 각각 `4px`이라서 온전히 놓으려면 `80px`이 필요합니다. 한 덩어리로 유지할 각 글에 `(break-inside:avoid)`를 붙입니다. 단 수와 단 사이 간격은 부모가 정합니다."
+    ],
+    "th": [
+      "อ่านการ์ดลงมาตามคอลัมน์",
+      "เลย์เอาต์แบบก่ออิฐนี้ใช้การแบ่งข้อความเป็นหลายคอลัมน์ เบราว์เซอร์จัดเนื้อหาชุดเดียวลงมาตามคอลัมน์ก่อนขึ้นคอลัมน์ใหม่และพยายามปรับความสูงให้สมดุล จุดตัดอาจเปลี่ยนเมื่อโหลดภาพเสร็จหรือคำบรรยายที่แปลยาวขึ้นหนึ่งบรรทัด การ์ดใหม่จึงไม่ได้ลงคอลัมน์ที่เตี้ยที่สุดเสมอ",
+      "การ์ด B ในตัวอย่างมีสี่บรรทัดสูงบรรทัดละ `18px` กับแพดดิงบนล่างด้านละ `4px` รวมแล้วต้องใช้ `80px` เพื่อให้อยู่ครบ ใส่ `(break-inside:avoid)` บนบทความแต่ละชิ้นที่ควรอยู่ด้วยกัน องค์ประกอบแม่กำหนดจำนวนคอลัมน์และช่องว่างระหว่างคอลัมน์"
+    ],
+    "source": "https://drafts.csswg.org/css-multicol-1/#propdef-column-fill"
+  },
+  {
+    "id": "width-and-count",
+    "en": [
+      "Limit the number of note columns",
+      "For a notice board, request `14rem` per column and cap the count at three. With a `1rem` gap, two columns need `29rem` and three need `44rem`. Below `14rem` the single column shrinks to fit. At `48rem` the two gaps leave `46rem` for three columns of about `15.33rem` each. Count the occupied columns separately. A few short notices may leave the last one empty.",
+      "Keep the board’s height automatic. With a fixed height, long content can spill into additional columns beyond the board’s inline edge. Add a few notices and check whether the page starts scrolling sideways."
+    ],
+    "tw": [
+      "限制公告欄的欄數",
+      "公告欄每欄希望有 `14rem`，最多三欄。欄間距 `1rem` 時，兩欄需要 `29rem`，三欄需要 `44rem`。寬度不到 `14rem` 時，唯一的一欄會跟著縮小。總寬 `48rem` 時，扣掉兩段間距，剩 `46rem` 由三欄平分，每欄約 `15.33rem`。另外觀察有內容的欄數。若只有幾則短公告，最後一欄可能留白。",
+      "讓公告欄高度維持自動。固定高度時，過長的內容可能流進超出行內邊界的新欄。多加幾則公告，檢查頁面是否開始左右捲動。"
+    ],
+    "cn": [
+      "限制公告板的列数",
+      "公告板每列希望有 `14rem`，最多三列。列间距 `1rem` 时，两列需要 `29rem`，三列需要 `44rem`。宽度不到 `14rem` 时，唯一的一列会跟着缩小。总宽 `48rem` 时，扣除两段间距，剩下 `46rem` 由三列平分，每列约 `15.33rem`。再观察实际有内容的列数。若只有几条短公告，最后一列可能留白。",
+      "让公告板高度保持自动。固定高度时，过长的内容可能流入超出行内边界的新列。多加几条公告，检查页面是否开始左右滚动。"
+    ],
+    "ja": [
+      "掲示板の段数に上限を設ける",
+      "掲示板の段幅の目安を `14rem` とし、最大 3 段にします。間隔が `1rem` なら 2 段で `29rem`、3 段で `44rem` 必要です。`14rem` 未満なら 1 段が幅に合わせて縮みます。`48rem` なら間隔を 2 か所引いた `46rem` を 3 等分し、各段の幅は約 `15.33rem` です。実際に内容が入る段の数も確認します。短いお知らせが少ししかないと最後の段が空のままになることもあります。",
+      "掲示板の高さは自動にします。高さを固定すると、長い内容がインライン方向の端を越えて余分な段に流れることがあります。お知らせを数件追加し、ページに横スクロールが発生しないか調べます。"
+    ],
+    "ko": [
+      "게시판의 단 수 제한하기",
+      "한 단의 권장 너비를 `14rem`으로 하고 최대 세 단으로 제한합니다. 간격이 `1rem`이면 두 단에 `29rem`, 세 단에 `44rem`이 필요합니다. `14rem` 미만이면 한 단이 너비에 맞게 줄어듭니다. 너비가 `48rem`이면 간격 두 개를 빼고 `46rem`을 세 단에 똑같이 나눠 각 단의 너비가 약 `15.33rem`이 됩니다. 내용이 실제로 들어간 단 수도 확인하세요. 짧은 공지 몇 개만 있다면 마지막 단이 비어 있을 수 있습니다.",
+      "게시판 높이는 자동으로 둡니다. 높이를 고정하면 긴 내용이 인라인 방향 끝을 벗어난 추가 단으로 흐를 수 있습니다. 공지 몇 개를 추가하고 페이지에 가로 스크롤이 생기는지 확인합니다."
+    ],
+    "th": [
+      "จำกัดจำนวนคอลัมน์ของกระดานข่าว",
+      "กำหนดความกว้างที่ต้องการคอลัมน์ละ `14rem` และจำกัดไว้ไม่เกินสามคอลัมน์ ถ้าช่องว่างกว้าง `1rem` สองคอลัมน์ต้องใช้ `29rem` และสามคอลัมน์ต้องใช้ `44rem` หากแคบกว่า `14rem` คอลัมน์เดียวจะหดให้พอดี เมื่อกว้าง `48rem` หักช่องว่างสองช่วงแล้วเหลือ `46rem` แบ่งสามคอลัมน์ได้คอลัมน์ละประมาณ `15.33rem` ลองนับว่ามีเนื้อหาจริงกี่คอลัมน์ ถ้ามีประกาศสั้น ๆ เพียงไม่กี่รายการ คอลัมน์สุดท้ายอาจว่างอยู่",
+      "ปล่อยให้ความสูงกระดานปรับอัตโนมัติ เมื่อกำหนดความสูงตายตัว เนื้อหายาวอาจไหลไปยังคอลัมน์เพิ่มที่เลยขอบกระดานในแนวอินไลน์ ลองเพิ่มประกาศอีกสองสามรายการแล้วดูว่าหน้าเริ่มเลื่อนด้านข้างหรือไม่"
+    ],
+    "css": ".board {\n  columns: 14rem 3;\n  column-gap: 1rem;\n}\n.board > article {\n  break-inside: avoid;\n  padding: .75rem;\n  margin-block-end: 1rem;\n  border: 1px solid;\n  overflow-wrap: anywhere;\n}",
+    "html": "<div class=\"board\" lang=\"en\">\n  <article>\n    <a href=\"/hours\" tabindex=\"0\">Library closes at noon.</a>\n  </article>\n  <article>\n    <a href=\"/repairs\" tabindex=\"0\">The repair desk has moved upstairs.</a>\n    Bring your receipt.\n  </article>\n  <article>\n    <a href=\"/concert\" tabindex=\"0\">Concert on Friday.</a>\n  </article>\n  <article>\n    <a href=\"/lost\" tabindex=\"0\">Lost keys at reception.</a>\n  </article>\n</div>",
+    "source": "https://drafts.csswg.org/css-multicol-1/#pseudo-algorithm"
+  },
+  {
+    "id": "forced-breaks",
+    "en": [
+      "Know when a card can still split",
+      "Treat `avoid` as a preference. A forced column break on a child takes priority. A browser can also relax break restrictions to fit unusually tall content. If a notice can run for pages, keep its heading with the first paragraph and let the rest break naturally.",
+      "Tab through the links after narrowing and widening the board. If following the sequence means scrolling down one long column and back to the top repeatedly, use shorter groups or one column for that screen."
+    ],
+    "tw": [
+      "卡片仍可能在哪裡分開",
+      "`avoid` 表示偏好。子元素強制換欄時會優先處理。遇到特別高的內容，瀏覽器也能放寬分割限制來容納它。一則公告若能長達數頁，讓標題跟著第一段，其餘部分自然分欄。",
+      "縮窄再放寬公告欄，按 Tab 逐一走過連結。如果依序閱讀時一直得捲到長欄底部再回到頂端，這種螢幕就適合改用較短的群組或單欄。"
+    ],
+    "cn": [
+      "卡片仍可能在哪里分开",
+      "`avoid` 表达一种偏好。子元素强制换列时会优先处理。遇到特别高的内容，浏览器也能放宽分割限制来容纳它。一条公告若能长达数页，让标题和第一段放在一起，其余部分自然分列。",
+      "缩窄再放宽公告板，按 Tab 逐一走过链接。如果依次阅读时一直要滚到长列底部再回到顶端，这种屏幕就适合改用较短的分组或单列。"
+    ],
+    "ja": [
+      "カードが分割される条件",
+      "`avoid` は分割を避けたいという指定です。子の強制改段が優先され、非常に長い内容を収めるためにブラウザーが制約を緩めることもあります。数ページにわたるお知らせなら見出しと最初の段落をまとめ、続きは自然に分割できるようにします。",
+      "掲示板を狭めたり広げたりして Tab キーでリンクをたどります。長い段の下までスクロールしては上に戻る操作を繰り返すなら、その画面では短いグループに分けるか 1 段にします。"
+    ],
+    "ko": [
+      "카드가 나뉠 수 있는 경우",
+      "`avoid`는 가급적 나누지 말라는 뜻입니다. 자식에 지정한 강제 단 나누기가 우선합니다. 브라우저는 유난히 긴 내용을 넣기 위해 분할 제약을 완화할 수도 있습니다. 공지가 여러 페이지라면 제목과 첫 문단을 묶고 나머지는 자연스럽게 나뉘도록 둡니다.",
+      "게시판을 좁혔다가 넓히면서 Tab 키로 링크를 따라갑니다. 긴 단 아래로 스크롤했다가 위로 돌아가는 일을 반복해야 한다면 그 화면에서는 짧은 그룹으로 나누거나 한 단을 씁니다."
+    ],
+    "th": [
+      "เมื่อใดที่การ์ดยังถูกแบ่งได้",
+      "`avoid` คือคำขอให้หลีกเลี่ยงการแบ่ง คำสั่งบังคับขึ้นคอลัมน์ใหม่บนองค์ประกอบลูกมีผลก่อน และเบราว์เซอร์อาจผ่อนข้อจำกัดเพื่อให้ใส่เนื้อหาที่สูงมากได้ ถ้าประกาศยาวหลายหน้า ให้หัวเรื่องอยู่กับย่อหน้าแรกแล้วปล่อยให้ส่วนที่เหลือแบ่งตามธรรมชาติ",
+      "กด Tab ตามลิงก์หลังจากย่อและขยายกระดาน ถ้าอ่านตามลำดับแล้วต้องเลื่อนลงไปสุดคอลัมน์ยาว ๆ แล้วย้อนขึ้นไปด้านบนซ้ำ ๆ ให้แบ่งกลุ่มสั้นลงหรือใช้คอลัมน์เดียวสำหรับหน้าจอนั้น"
+    ],
+    "source": "https://drafts.csswg.org/css-break-4/#unforced-breaks"
+  }
+]

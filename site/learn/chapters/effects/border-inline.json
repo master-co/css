@@ -1,0 +1,121 @@
+[
+  {
+    "id": "follow-the-text",
+    "keys": [
+      "none",
+      "dotted",
+      "2px solid"
+    ],
+    "en": [
+      "Follow the start and end of B",
+      "The span has 12px of inline padding before and after its letter. Turning both edges off leaves those 24px intact.",
+      "Add two medium dotted borders. In the example the span takes 6px more horizontal space, so C moves farther from A. The letter B has the same font and advance width.",
+      "Set both lines to 2px each. This adds 4px to the span’s original width. The declaration supplies no color, so the lines follow B’s text color."
+    ],
+    "tw": [
+      "跟著 B 的文字方向找兩端",
+      "行內元素在字母前後各有 12px 內距。關閉兩邊框線，仍會保留這 24px。",
+      "加上兩條中等粗細的點線。範例中的行內元素多占 6px 水平空間，因此 C 離 A 更遠。字母 B 的字型和字寬都沒變。",
+      "兩條線各設為 2px。行內元素比原本多占 4px 寬度。宣告沒有指定顏色，所以線條會跟著 B 的文字顏色變化。"
+    ],
+    "cn": [
+      "沿 B 的文字方向找两端",
+      "行内元素在字母前后各有 12px 内边距。关闭两边边框，仍会保留这 24px。",
+      "加上两条中等粗细的点线。示例中的行内元素多占 6px 水平空间，因此 C 离 A 更远。字母 B 的字体和字宽都没变。",
+      "两条线各设为 2px。行内元素比原来多占 4px 宽度。声明没有指定颜色，所以线条会跟着 B 的文字颜色变化。"
+    ],
+    "ja": [
+      "B の文字の前後をたどる",
+      "インライン要素には文字の前後に 12px ずつパディングがあります。両側の線を消しても合計 24px は残ります。",
+      "中程度の点線を 2 本加えます。例ではインライン要素が横に 6px 広がるため、C が A から離れます。B のフォントと文字の送り幅は同じです。",
+      "両方の線を 2px ずつにします。インライン要素の元の幅に 4px 加わります。色を省いているため線は B の文字色に従います。"
+    ],
+    "ko": [
+      "B의 글자 방향을 따라 양 끝 찾기",
+      "인라인 요소에는 글자 앞뒤로 패딩이 12px씩 있습니다. 두 변의 선을 없애도 이 24px은 남습니다.",
+      "중간 두께의 점선 두 개를 넣습니다. 예제에서 인라인 요소가 가로로 6px 더 차지해 C가 A에서 멀어집니다. B의 글꼴과 글자 너비는 그대로입니다.",
+      "두 선을 2px씩 지정합니다. 인라인 요소 너비가 원래보다 4px 늘어납니다. 색상은 지정하지 않았으므로 두 선이 B의 글자색을 따릅니다."
+    ],
+    "th": [
+      "หาด้านต้นและปลายตามทิศของ B",
+      "องค์ประกอบอินไลน์มีระยะห่างด้านในก่อนและหลังตัวอักษรข้างละ 12px เมื่อปิดเส้นทั้งสองข้างยังเหลือระยะรวม 24px",
+      "เพิ่มเส้นจุดขนาดกลางสองเส้น ในตัวอย่างองค์ประกอบอินไลน์ใช้พื้นที่แนวนอนเพิ่ม 6px จึงดัน C ห่างจาก A มากขึ้น แบบอักษรและความกว้างของ B ยังเท่าเดิม",
+      "กำหนดเส้นทั้งคู่หนาเส้นละ 2px องค์ประกอบอินไลน์จึงกว้างขึ้นจากเดิม 4px การประกาศไม่ได้ระบุสี เส้นทั้งสองจึงใช้สีข้อความของ B"
+    ]
+  },
+  {
+    "id": "keep-a-phrase-together",
+    "en": [
+      "Bracket a short reference in a sentence",
+      "Apply the two borders to the reference itself. Use `padding-inline` to give the text breathing room at both ends. In Master CSS, `bx(2)` and `bx-dotted` provide two 2px dotted edges that follow the reference’s writing mode.",
+      "Narrow the paragraph until the reference wraps. With the default `box-decoration-break: slice`, the first line can carry just the opening border and the final line the closing one. To repeat both edges on every fragment, try `box-decoration-break: clone`.",
+      "If a short identifier must stay intact, use `white-space: nowrap` on that identifier. Leave the sentence free to wrap and check the narrowest container. A long identifier with no break opportunity can overflow the whole paragraph."
+    ],
+    "tw": [
+      "在句中替短參照文字加上兩邊框線",
+      "把兩條框線加在參照文字本身，再用 `padding-inline` 讓文字和兩邊保持距離。使用 Master CSS 時，`bx(2)` 和 `bx-dotted` 會依照參照文字的書寫模式，產生兩條 2px 的點線。",
+      "把段落縮窄到參照文字換行。在預設的 `box-decoration-break: slice` 下，第一行可能只有起始線，最後一行則有結束線。若每個片段都需要兩條線，試試 `box-decoration-break: clone`。",
+      "如果短識別碼必須保持完整，就只在識別碼上設定 `white-space: nowrap`。讓句子其餘部分自由換行，也要測試最窄的容器。長識別碼若完全不能斷行，可能會超出整個段落。"
+    ],
+    "cn": [
+      "在句子中给简短的引用加上两边边框",
+      "把两条边框加在引用文字本身，再用 `padding-inline` 让文字和两边保持距离。使用 Master CSS 时，`bx(2)` 和 `bx-dotted` 会根据引用文字的书写模式，生成两条 2px 的点线。",
+      "把段落缩窄到引用文字换行。在默认的 `box-decoration-break: slice` 下，第一行可能只有起始线，最后一行则有结束线。如果每个片段都需要两条线，试试 `box-decoration-break: clone`。",
+      "如果短标识符必须保持完整，就只在标识符上设置 `white-space: nowrap`。让句子其余部分自由换行，也要测试最窄的容器。长标识符如果完全不能断行，可能会超出整个段落。"
+    ],
+    "ja": [
+      "文中の短い参照箇所を両側から挟む",
+      "参照箇所そのものに線を 2 本付けます。`padding-inline` で両端の文字と線の間に余白を取ります。Master CSS の `bx(2)` と `bx-dotted` なら参照箇所の書字モードに沿って両辺に 2px の点線が付きます。",
+      "参照箇所が折り返すまで段落を狭めます。既定の `box-decoration-break: slice` では最初の行には始端の線だけ、最後の行には終端の線だけが付くことがあります。断片ごとに両辺を繰り返したいなら `box-decoration-break: clone` を試します。",
+      "短い識別子を分割したくないときはその部分だけ `white-space: nowrap` を指定します。文の残りは折り返せるようにして、一番狭いコンテナーで確認します。改行できない長い識別子は段落の幅を超えることがあります。"
+    ],
+    "ko": [
+      "문장 속 짧은 참조 구절 양옆에 선 긋기",
+      "참조 구절 자체에 두 선을 지정합니다. `padding-inline`으로 양쪽 선과 글자 사이에 여백을 두세요. Master CSS의 `bx(2)`와 `bx-dotted`를 쓰면 구절의 쓰기 모드를 따라 두 변에 2px 점선이 생깁니다.",
+      "참조 구절이 줄바꿈될 때까지 문단을 좁혀 보세요. 기본값 `box-decoration-break: slice`에서는 첫 줄에 시작 선만 있고 마지막 줄에 끝 선만 있을 수 있습니다. 각 조각에 두 변을 모두 반복하려면 `box-decoration-break: clone`을 써 보세요.",
+      "짧은 식별자를 나누면 안 된다면 해당 부분에만 `white-space: nowrap`을 쓰세요. 문장의 나머지는 줄바꿈을 허용하고 가장 좁은 컨테이너에서 확인하세요. 줄바꿈 기회가 없는 긴 식별자는 문단 너비를 넘을 수 있습니다."
+    ],
+    "th": [
+      "ขนาบข้อความอ้างอิงสั้น ๆ ในประโยค",
+      "ใส่เส้นทั้งสองบนข้อความอ้างอิงเอง ใช้ `padding-inline` เว้นระยะจากตัวอักษรถึงเส้นทั้งสองข้าง ใน Master CSS ใช้ `bx(2)` กับ `bx-dotted` เพื่อให้ได้เส้นจุด 2px สองด้านตามโหมดการเขียนของข้อความอ้างอิง",
+      "ลดความกว้างย่อหน้าจนข้อความอ้างอิงขึ้นบรรทัดใหม่ เมื่อใช้ค่าเริ่มต้น `box-decoration-break: slice` บรรทัดแรกอาจมีเฉพาะเส้นเปิดและบรรทัดสุดท้ายมีเส้นปิด หากต้องการทั้งสองเส้นในทุกชิ้นให้ลอง `box-decoration-break: clone`",
+      "ถ้าต้องการให้รหัสสั้น ๆ อยู่ด้วยกัน ให้ใช้ `white-space: nowrap` เฉพาะที่รหัส ปล่อยให้ส่วนที่เหลือของประโยคขึ้นบรรทัดใหม่ได้และตรวจในกล่องที่แคบที่สุด รหัสยาวที่ไม่มีจุดตัดบรรทัดอาจล้นย่อหน้า"
+    ],
+    "css": ".reference {\n  border-inline: 2px dotted currentColor;\n  padding-inline: .4em;\n}\n\np {\n  max-width: 18ch;\n  line-height: 1.8;\n}",
+    "html": "<p>ABC <span class=\"reference\">AB 1234 CD 5678</span> XYZ</p>",
+    "classes": "bx(2) bx-dotted"
+  },
+  {
+    "id": "test-direction",
+    "en": [
+      "Make the two ends distinguishable",
+      "Two identical edges hide which side is the start. Keep the common width and add `border-inline-style: solid dotted`. The solid line marks the start and the dots the end. Change the paragraph’s `dir` from `ltr` to `rtl` and look for the solid line on the right.",
+      "If the pair stays on the same sides, inspect whether the reference has its own direction. Its computed direction determines the edges. If both turn solid, check for a later `border-inline` shorthand replacing the two styles together."
+    ],
+    "tw": [
+      "分辨起始邊和結束邊",
+      "兩邊相同時，看不出哪一邊是起點。保留共同寬度，再加上 `border-inline-style: solid dotted`。實線標出起點，點線標出終點。把段落的 `dir` 從 `ltr` 改成 `rtl`，看看實線是否移到右側。",
+      "如果兩邊都沒有移動，檢查參照文字是否有獨立的方向設定。這個元素的方向計算值決定兩邊的位置。若兩邊都變成實線，確認後面是否有 `border-inline` 簡寫同時取代兩個樣式。"
+    ],
+    "cn": [
+      "区分起始边和结束边",
+      "两边相同时，看不出哪边是起点。保留共同宽度，再加上 `border-inline-style: solid dotted`。实线标出起点，点线标出终点。把段落的 `dir` 从 `ltr` 改为 `rtl`，看看实线是否移到右侧。",
+      "如果两边都没有移动，检查引用文字是否有独立的方向设置。这个元素的方向计算值决定两边的位置。如果两边都变成实线，确认后面是否有 `border-inline` 简写同时替换了两个样式。"
+    ],
+    "ja": [
+      "始端と終端を見分ける",
+      "同じ線が 2 本あるだけではどちらが始端か分かりません。太さを保ったまま `border-inline-style: solid dotted` を加えます。実線が始端、点線が終端です。段落の `dir` を `ltr` から `rtl` に変え、実線が右に移るか確認します。",
+      "両辺が入れ替わらないときは参照箇所自体に方向の指定がないか調べます。この要素の方向の計算値が辺を決めます。両方が実線になるなら後から指定した `border-inline` で両方のスタイルが上書きされていないか確認します。"
+    ],
+    "ko": [
+      "시작과 끝 구별하기",
+      "두 선이 같으면 어느 쪽이 시작인지 드러나지 않습니다. 두께는 유지하고 `border-inline-style: solid dotted`를 추가하세요. 실선이 시작이고 점선이 끝입니다. 문단의 `dir`을 `ltr`에서 `rtl`로 바꾸고 실선이 오른쪽으로 옮겨 가는지 확인하세요.",
+      "양쪽 위치가 바뀌지 않으면 참조 구절에 별도 방향이 있는지 확인하세요. 해당 요소의 방향 계산값이 두 변을 결정합니다. 둘 다 실선이 되었다면 뒤에 쓴 `border-inline` 단축 속성이 두 스타일을 함께 덮어썼는지 확인하세요."
+    ],
+    "th": [
+      "แยกด้านต้นกับด้านปลาย",
+      "เมื่อเส้นทั้งสองเหมือนกันจะดูไม่ออกว่าด้านไหนเป็นต้น ให้คงความกว้างเดิมแล้วเพิ่ม `border-inline-style: solid dotted` เส้นทึบแสดงด้านต้น ส่วนเส้นจุดแสดงด้านปลาย เปลี่ยน `dir` ของย่อหน้าจาก `ltr` เป็น `rtl` แล้วดูว่าเส้นทึบย้ายไปขวาหรือไม่",
+      "หากเส้นทั้งคู่ยังอยู่ด้านเดิม ให้ตรวจว่าข้อความอ้างอิงกำหนดทิศทางเองหรือเปล่า ค่าทิศทางที่คำนวณแล้วขององค์ประกอบนี้เป็นตัวกำหนดด้าน หากทั้งสองกลายเป็นเส้นทึบ ให้ตรวจว่าแบบย่อ `border-inline` ที่กำหนดภายหลังมาแทนรูปแบบทั้งคู่หรือไม่"
+    ]
+  }
+]

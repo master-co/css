@@ -1,0 +1,110 @@
+[
+  {
+    "id": "which-box-overflows",
+    "en": [
+      "Find the box that actually overflows",
+      "Inspect the section, the article and the list separately. The section is `96px` tall. The header A uses `32px`. Rows B, C and D each need another `32px`. At first the article keeps all `96px` required by those rows and the whole stack reaches `128px`.",
+      "The list’s `height: 100%` follows the article. At `96px` it can show all three rows, so it has nothing to scroll. The extra height belongs to the outer section. Repeating `overflow-y: auto` on the list cannot change its parent’s minimum.",
+      "Set `min-h(0)` on the article in Master CSS. Now the article can take the `64px` left below the header. The list follows it down to that height, leaving `32px` of content to reach by scrolling."
+    ],
+    "tw": [
+      "先找出實際溢位的盒子",
+      "分別檢查 section、article 和清單。section 高 `96px`，標頭 A 占 `32px`。B、C、D 三列各需要 `32px`。起初 article 保留了這三列需要的全部 `96px`，整組疊起來就有 `128px`。",
+      "清單的 `height: 100%` 跟著 article 決定。在 `96px` 高度內，三列全部放得下，清單本身無處可捲。多出來的高度落在外層 section。重複替清單設定 `overflow-y: auto` 無法改變父元素的最小高度。",
+      "使用 Master CSS 時，把 `min-h(0)` 放在 article 上。它現在能縮到標頭下方剩下的 `64px`。清單跟著降到這個高度，另外 `32px` 的內容就可以透過捲動看到。"
+    ],
+    "cn": [
+      "先找出实际溢出的盒子",
+      "分别检查 section、article 和列表。section 高 `96px`，标题栏 A 占 `32px`。B、C、D 三行各需要 `32px`。起初 article 保留这三行需要的全部 `96px`，整组叠起来就有 `128px`。",
+      "列表的 `height: 100%` 由 article 决定。在 `96px` 的高度内，三行全都放得下，列表本身没什么可滚动的。多出来的高度落在外层 section。反复给列表设置 `overflow-y: auto` 无法改变父元素的最小高度。",
+      "使用 Master CSS 时，把 `min-h(0)` 放在 article 上。它现在能缩到标题栏下方剩下的 `64px`。列表跟着降到这个高度，另外 `32px` 的内容就能通过滚动看到。"
+    ],
+    "ja": [
+      "実際にはみ出すボックスを探す",
+      "section、article、一覧を別々に調べます。section の高さは `96px`、ヘッダー A は `32px` です。B、C、D は一行に `32px` 必要です。最初は article が三行分の `96px` をすべて確保するので全体は `128px` に達します。",
+      "一覧の `height: 100%` は article に従います。高さ `96px` で三行とも見えるので一覧にはスクロールする余地がありません。はみ出しているのは外側の section です。一覧に `overflow-y: auto` を繰り返し指定しても親の最小高さは変わりません。",
+      "Master CSS では article に `min-h(0)` を付けます。ヘッダーの下に残る `64px` まで縮められるようになります。一覧も同じ高さになり、残る `32px` の内容をスクロールして読めます。"
+    ],
+    "ko": [
+      "실제로 넘치는 상자 찾기",
+      "section과 article, 목록을 따로 살펴보세요. section의 높이는 `96px`이고 머리글 A가 `32px`을 씁니다. B, C, D 세 행은 각각 `32px`이 필요합니다. 처음에는 article이 세 행에 필요한 `96px`을 모두 유지하므로 전체 높이가 `128px`에 이릅니다.",
+      "목록의 `height: 100%`는 article을 따릅니다. `96px` 안에 세 행이 모두 들어가므로 목록 자체에는 스크롤할 내용이 없습니다. 넘치는 쪽은 바깥 section입니다. 목록에 `overflow-y: auto`를 반복해서 지정해도 부모의 최소 높이는 바뀌지 않습니다.",
+      "Master CSS에서는 article에 `min-h(0)`을 붙이세요. 그러면 머리글 아래에 남은 `64px`까지 줄어들 수 있습니다. 목록도 그 높이로 줄어들어 나머지 `32px`의 내용은 스크롤해서 볼 수 있습니다."
+    ],
+    "th": [
+      "หากล่องที่ล้นจริง",
+      "แยกตรวจ section, article และรายการ ส่วน section สูง `96px` ส่วนหัว A ใช้ `32px` ส่วนแถว B, C และ D ต้องใช้แถวละ `32px` ตอนแรก article เก็บความสูง `96px` ของทั้งสามแถวไว้เต็มที่ รวมแล้วสูงถึง `128px`",
+      "รายการใช้ `height: 100%` ตาม article เมื่อสูง `96px` ก็แสดงได้ครบสามแถว จึงไม่มีอะไรให้เลื่อนภายในรายการ ส่วนที่ล้นอยู่ที่ section ด้านนอก การตั้ง `overflow-y: auto` ซ้ำให้รายการไม่เปลี่ยนความสูงขั้นต่ำของแม่",
+      "ใน Master CSS ให้ใส่ `min-h(0)` ที่ article เพื่อให้หดเหลือ `64px` ที่ว่างใต้ส่วนหัว รายการจะเตี้ยลงตาม เหลือเนื้อหาอีก `32px` ให้เลื่อนดู"
+    ],
+    "source": "https://www.w3.org/TR/css-flexbox-1/#min-size-auto"
+  },
+  {
+    "id": "one-scroll-region",
+    "en": [
+      "Give one element the scrolling job",
+      "If the extra wrapper has no layout work to do, the list can be the flexible item itself. Let it use the remaining height and set scrolling there. A scrollable overflow value on that item normally gives it a zero automatic minimum on the main axis. An explicit zero makes the intended constraint clear. In this ledger, six single-line entries use `15rem`. They scroll through the `10.5rem` left below the month.",
+      "Keep the wrapper when it also carries a toolbar or a status line. Make that wrapper another flex column, allow it to shrink, then give the scrollable child the space left after the toolbar. A list set to `height: 100%` alongside a toolbar would ask for the entire height before accounting for the toolbar."
+    ],
+    "tw": [
+      "讓一個元素負責捲動",
+      "如果多出來的包裝元素沒有其他排版用途，可直接讓清單成為 Flex 項目。讓它使用剩餘高度，捲動也設在這一層。若該項目的溢位設定允許捲動，主軸的自動最小尺寸通常就是零。明確指定為零也能讓限制條件更好懂。這份帳本的六筆單行紀錄共高 `15rem`，可在月份下方剩餘的 `10.5rem` 內捲動。",
+      "若外層還要放工具列或狀態列，就保留這一層。讓它也採用直向 Flex 排版並允許收縮，再讓可捲動的子元素使用扣除工具列後的空間。如果清單與工具列並存，清單卻設成 `height: 100%`，就會在尚未計入工具列之前先要求整層高度。"
+    ],
+    "cn": [
+      "让一个元素负责滚动",
+      "如果额外的包裹元素没有其他布局用途，可以直接让列表成为 Flex 项。让它使用剩余高度，滚动也设在这一层。如果该项的溢出设置允许滚动，主轴的自动最小尺寸通常就是零。明确指定为零也能让限制条件更直观。这个账本的六条单行记录共高 `15rem`，可以在月份下方剩余的 `10.5rem` 内滚动。",
+      "如果外层还要放工具栏或状态栏，就保留这一层。让它也使用纵向 Flex 布局并允许收缩，再让可滚动的子元素使用扣除工具栏后的空间。如果列表和工具栏并存，列表却设成 `height: 100%`，就会在还没计入工具栏时先要求整个容器的高度。"
+    ],
+    "ja": [
+      "スクロールを一つの要素に任せる",
+      "囲む要素にほかの役割がなければ一覧自体をフレックス項目にできます。残った高さを一覧に割り当て、そこでスクロールさせます。その項目のオーバーフローがスクロール可能な値なら主軸の自動最小サイズは通常ゼロです。明示的にゼロを指定すると制約の意図も伝わります。この帳簿では 1 行ずつの明細 6 件で高さは `15rem` です。年月の下に残る `10.5rem` の中でスクロールできます。",
+      "ツールバーやステータス行も含むなら囲む要素を残します。その要素も縦並びのフレックスにして縮小を許可し、ツールバーの残りをスクロールする子に渡します。ツールバーと並ぶ一覧に `height: 100%` を指定すると、ツールバーの分を引く前の高さを要求してしまいます。"
+    ],
+    "ko": [
+      "한 요소에 스크롤 맡기기",
+      "감싼 요소가 배치에서 따로 할 일이 없다면 목록 자체를 플렉스 항목으로 만들 수 있습니다. 남은 높이를 목록에 주고 그곳에 스크롤을 지정하세요. 해당 항목에 스크롤 가능한 오버플로 값을 쓰면 주축의 자동 최소 크기는 보통 0이 됩니다. 0을 명시하면 의도한 제약도 분명해집니다. 이 장부의 한 줄짜리 항목 여섯 개는 총 `15rem`을 차지합니다. 연월 아래에 남은 `10.5rem` 안에서 목록을 스크롤할 수 있습니다.",
+      "감싼 요소가 도구 모음이나 상태 표시줄도 담고 있다면 그대로 두세요. 이 요소도 세로 플렉스로 만들고 줄어들게 한 뒤 도구 모음을 뺀 나머지를 스크롤할 자식에게 줍니다. 도구 모음과 함께 있는 목록에 `height: 100%`를 쓰면 도구 모음을 빼기 전의 높이를 전부 요청합니다."
+    ],
+    "th": [
+      "ให้ส่วนเดียวรับหน้าที่เลื่อน",
+      "ถ้ากล่องครอบไม่มีหน้าที่จัดวางอย่างอื่น ใช้รายการเป็นลูกเฟล็กซ์โดยตรงได้ ให้ใช้ความสูงที่เหลือและตั้งการเลื่อนบนรายการนั้น เมื่อค่าโอเวอร์โฟลว์ของรายการเปิดให้เลื่อน ขนาดขั้นต่ำอัตโนมัติบนแกนหลักมักเป็นศูนย์ ระบุศูนย์ไว้ชัด ๆ ได้เพื่อให้เห็นข้อจำกัดที่ต้องการ ในตัวอย่างบัญชีนี้หกรายการใช้รายการละหนึ่งบรรทัด รวมสูง `15rem` จึงเลื่อนในพื้นที่ `10.5rem` ที่เหลือใต้หัวเดือน",
+      "เก็บกล่องครอบไว้หากมีแถบเครื่องมือหรือแถวสถานะด้วย ตั้งกล่องนั้นเป็นคอลัมน์เฟล็กซ์ที่หดได้ แล้วให้ลูกที่เลื่อนได้ใช้พื้นที่หลังหักแถบเครื่องมือ หากตั้งรายการที่อยู่ร่วมกับแถบเครื่องมือเป็น `height: 100%` จะเป็นการขอความสูงทั้งหมดก่อนหักพื้นที่แถบเครื่องมือ"
+    ],
+    "css": ".ledger {\n  display: flex;\n  flex-direction: column;\n  height: 12rem;\n  font-size: 1rem;\n  line-height: 1.5;\n}\n\n.ledger > header { flex: none; }\n\n.ledger > .entries {\n  flex: 1 1 auto;\n  min-height: 0;\n  overflow-y: auto;\n}\n\n.entries > p {\n  margin: 0;\n  padding-block: 0.5rem;\n}",
+    "html": "<section class=\"ledger\">\n  <header id=\"month\">2026-03</header>\n  <div class=\"entries\" role=\"region\"\n       tabindex=\"0\" aria-labelledby=\"month\">\n    <p>#705 · €39</p>\n    <p>#706 · €26</p>\n    <p>#707 · €71</p>\n    <p>#708 · €44</p>\n    <p>#709 · €62</p>\n    <p>#710 · €10</p>\n  </div>\n</section>"
+  },
+  {
+    "id": "measure-scroll-range",
+    "en": [
+      "Verify the scroll range",
+      "Select the inner list in the element inspector and compare `scrollHeight` with `clientHeight`. In the first state both are 96. In the second, the content still needs 96 while the visible area is 64. Their difference gives the available vertical travel in this example.",
+      "Focus the list and use the arrow keys to reach D, then move focus out of it. Check that A remains visible. Repeat with larger text and a taller header. When even the controls cannot fit, let the panel itself grow or scroll so that the controls remain reachable."
+    ],
+    "tw": [
+      "驗證可捲動範圍",
+      "在元素檢查器選取內層清單，比較 `scrollHeight` 和 `clientHeight`。第一種狀態下兩者都是 96。第二種狀態下，內容仍需要 96，可見區域則是 64。兩者相減就是範例裡能垂直捲動的距離。",
+      "讓清單取得焦點，使用方向鍵捲到 D，再移出焦點。確認 A 一直看得見。放大文字、加高標頭後再測一次。若連控制項都放不下，就讓面板本身也能長高或捲動，保留操作這些控制項的途徑。"
+    ],
+    "cn": [
+      "验证可滚动范围",
+      "在元素检查器中选中内层列表，比较 `scrollHeight` 和 `clientHeight`。第一种状态下两者都是 96。第二种状态下，内容仍需要 96，可见区域则是 64。两者之差就是示例中能垂直滚动的距离。",
+      "让列表获得焦点，用方向键滚动到 D，再把焦点移出。确认 A 始终可见。放大文字、加高标题栏后再测一次。如果连控件都放不下，就允许面板本身增高或滚动，让这些控件仍然可以操作。"
+    ],
+    "ja": [
+      "スクロールできる範囲を確認する",
+      "開発者ツールで内側の一覧を選び、`scrollHeight` と `clientHeight` を比べます。最初はどちらも 96 です。切り替えると内容には引き続き 96 必要ですが、表示範囲は 64 です。例ではこの差が縦にスクロールできる距離です。",
+      "一覧にフォーカスし、矢印キーで D まで移動してからフォーカスを外します。A が見えたままか確認します。文字を大きくしてヘッダーを高くした状態でも試します。操作部さえ収まらない場合はパネル自体の伸長やスクロールを許可し、操作部に届くようにします。"
+    ],
+    "ko": [
+      "스크롤 범위 확인하기",
+      "요소 검사기에서 안쪽 목록을 선택해 `scrollHeight`와 `clientHeight`를 비교하세요. 첫 상태에서는 둘 다 96입니다. 다음 상태에서는 콘텐츠에 여전히 96이 필요하지만 보이는 영역은 64입니다. 이 예제에서는 두 값의 차이가 세로로 스크롤할 수 있는 거리입니다.",
+      "목록에 포커스를 주고 화살표 키로 D까지 이동한 뒤 포커스를 밖으로 옮기세요. A가 계속 보이는지 확인하세요. 글자를 키우고 머리글 높이도 늘려서 다시 시험하세요. 컨트롤마저 들어가지 않는다면 패널 자체가 커지거나 스크롤되도록 해 컨트롤에 접근할 수 있게 하세요."
+    ],
+    "th": [
+      "ตรวจช่วงที่เลื่อนได้",
+      "เลือกรายการด้านในด้วยเครื่องมือตรวจองค์ประกอบแล้วเทียบ `scrollHeight` กับ `clientHeight` สถานะแรกทั้งสองค่าเป็น 96 ส่วนสถานะที่สองเนื้อหายังต้องใช้ 96 แต่พื้นที่ที่เห็นเหลือ 64 ผลต่างคือระยะที่เลื่อนแนวตั้งได้ในตัวอย่างนี้",
+      "ให้โฟกัสที่รายการแล้วใช้ปุ่มลูกศรเลื่อนไปถึง D จากนั้นย้ายโฟกัสออก ตรวจว่า A ยังมองเห็นอยู่ ลองใหม่โดยขยายตัวอักษรและเพิ่มความสูงส่วนหัว หากแม้แต่ส่วนควบคุมก็วางไม่พอ ให้แผงเองสูงขึ้นหรือเลื่อนได้เพื่อให้ยังเข้าถึงส่วนควบคุม"
+    ]
+  }
+]

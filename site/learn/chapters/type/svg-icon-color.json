@@ -1,0 +1,104 @@
+[
+  {
+    "id": "inspect-path",
+    "en": [
+      "Read the computed paint on the path",
+      "Select the bookmark’s `path` in the inspector and compare its `color` and `fill` while forcing hover on the surrounding label. If the foreground changes but the fill stays gray, the failure is local to the paint. If both stay gray, look for a foreground declaration on the path, the SVG or an intermediate group.",
+      "A hollow icon may correctly report `fill: none`. Follow the visible line to its stroke declaration. Recoloring the interior of an outline icon can accidentally close up the spaces that make it recognizable."
+    ],
+    "tw": [
+      "檢查路徑實際使用的顏色",
+      "在檢查器選取書籤的 `path`，強制外層標籤套用 `:hover` 狀態，同時比較路徑的 `color` 與 `fill`。前景色有變、填色仍是灰色，問題就在填色設定。若兩者都維持灰色，請在路徑、SVG 或中間群組尋找前景色宣告。",
+      "空心圖示算出 `fill: none` 可能完全正確。沿著看得見的線條找到描邊宣告。替輪廓式圖示填色，可能意外填掉幫助辨識圖示的留白。"
+    ],
+    "cn": [
+      "检查路径实际使用的颜色",
+      "在检查器里选中书签的 `path`，强制外层标签进入悬停状态，同时比较路径的 `color` 和 `fill`。前景色有变、填色仍是灰色，问题就在填色设置。如果两者都保持灰色，请在路径、SVG 或中间组里寻找前景色声明。",
+      "空心图标算出 `fill: none` 可能完全正确。沿着看得见的线条找到描边声明。给轮廓图标填色，可能意外填掉帮助辨认图标的留白。"
+    ],
+    "ja": [
+      "パスの描画色の計算値を調べる",
+      "インスペクターでブックマークの `path` を選択し、外側のラベルを強制的にホバー状態にして `color` と `fill` を比べます。前景色が変わっても塗りがグレーのままなら、原因は塗りの指定です。両方ともグレーのままなら、パス、SVG、途中のグループに前景色の宣言がないか調べます。",
+      "中空のアイコンなら `fill: none` で正しい場合があります。見えている線をたどって線色の宣言を探します。輪郭アイコンの内側に色を付けると、形を見分けるための空白を埋めてしまうことがあります。"
+    ],
+    "ko": [
+      "경로의 실제 칠 색 확인하기",
+      "검사기에서 책갈피의 `path`를 선택하고 바깥 레이블에 호버 상태를 강제한 채 `color`와 `fill`을 비교합니다. 전경색이 바뀌는데 채우기가 회색 그대로라면 채우기 설정이 원인입니다. 둘 다 회색이면 경로, SVG, 중간 그룹에서 전경색 선언을 찾습니다.",
+      "속이 빈 아이콘이라면 `fill: none`이 올바른 값일 수 있습니다. 보이는 선을 따라 획 선언을 찾습니다. 윤곽 아이콘의 내부를 다시 칠하면 모양을 알아보는 데 필요한 빈 공간을 메울 수 있습니다."
+    ],
+    "th": [
+      "อ่านค่าสีที่คำนวณแล้วบนพาธ",
+      "เลือก `path` ของไอคอนที่คั่นหน้าในเครื่องมือตรวจสอบ บังคับสถานะชี้ที่ป้ายซึ่งครอบอยู่แล้วเปรียบเทียบ `color` กับ `fill` ถ้าสีพื้นหน้าเปลี่ยนแต่สีเติมยังเป็นเทา ปัญหาอยู่ที่การกำหนดสีเติม ถ้าทั้งคู่ยังเป็นเทา ให้หาการประกาศสีพื้นหน้าที่พาธ SVG หรือกลุ่มระหว่างกลาง",
+      "ไอคอนกลวงอาจมีค่า `fill: none` ถูกต้องอยู่แล้ว ไล่จากเส้นที่เห็นไปหาการประกาศสีเส้น การเปลี่ยนสีด้านในของไอคอนแบบเส้นอาจกลบช่องว่างที่ช่วยให้จำรูปทรงได้"
+    ]
+  },
+  {
+    "id": "direct-paint",
+    "en": [
+      "Override just the part that should change",
+      "An SVG presentation attribute such as `fill=\"gray\"` specifies a value directly on the shape. A fill on a parent group can only be inherited. Here the matching CSS rule on the path overrides the presentation attribute. The circle keeps its own gold fill. Remove the rule and compare both parts.",
+      "Check for a `style` attribute left by an export tool. A normal inline declaration there usually wins over a normal stylesheet selector. Edit that declaration at the source if possible. A blanket rule for every path can erase intentionally different colors."
+    ],
+    "tw": [
+      "只覆寫應該改變的部分",
+      "`fill=\"gray\"` 這類 SVG 呈現屬性直接在形狀上指定值。父群組上的填色只能透過繼承傳下來。這裡直接選取路徑的 CSS 規則會覆寫呈現屬性，圓形仍保有自己的金色。移除規則後比較兩個部分。",
+      "也要看看匯出工具是否留下 `style` 屬性。裡面的一般行內宣告通常優先於樣式表中的一般選擇器。可以的話，直接修改原始檔裡的宣告。統一套到所有路徑的規則，可能抹掉原本刻意區分的顏色。"
+    ],
+    "cn": [
+      "只覆盖应该改变的部分",
+      "`fill=\"gray\"` 这类 SVG 表现属性直接在形状上指定值。父组上的填色只能通过继承传下来。这里直接选中路径的 CSS 规则会覆盖表现属性，圆形仍保留自己的金色。移除规则后比较两个部分。",
+      "也要看看导出工具是否留下 `style` 属性。里面的普通行内声明通常优先于样式表中的普通选择器。可以的话，直接修改源文件里的声明。统一应用到所有路径的规则，可能抹掉原来刻意区分的颜色。"
+    ],
+    "ja": [
+      "変える部分だけを上書きする",
+      "`fill=\"gray\"` のような SVG のプレゼンテーション属性は図形に直接値を指定します。親グループの塗りが届くのは継承を通じてだけです。この例ではパスに一致する CSS 規則がプレゼンテーション属性を上書きします。円は固有の金色を保ちます。規則を外して両方を比べます。",
+      "書き出しツールが `style` 属性を残していないかも調べます。その中の通常のインライン宣言は、多くの場合スタイルシートの通常のセレクターより優先されます。できれば元のファイルでその宣言を編集します。全パスへの一括指定は意図的な配色の違いを消すことがあります。"
+    ],
+    "ko": [
+      "바뀌어야 할 부분만 덮어쓰기",
+      "`fill=\"gray\"` 같은 SVG 표현 속성은 도형에 직접 값을 지정합니다. 부모 그룹의 채우기는 상속으로만 내려옵니다. 여기서는 경로와 일치하는 CSS 규칙이 표현 속성을 덮어씁니다. 원은 자체 금색을 유지합니다. 규칙을 제거하고 두 부분을 비교합니다.",
+      "내보내기 도구가 남긴 `style` 속성도 확인합니다. 그 안의 일반 인라인 선언이 보통 스타일시트의 일반 선택자보다 우선합니다. 가능하면 원본 파일에서 해당 선언을 수정합니다. 모든 경로에 일괄 적용하는 규칙은 의도적인 색상 차이를 지울 수 있습니다."
+    ],
+    "th": [
+      "กำหนดทับเฉพาะส่วนที่ควรเปลี่ยน",
+      "แอตทริบิวต์การแสดงผลของ SVG อย่าง `fill=\"gray\"` ระบุค่าบนรูปทรงโดยตรง สีเติมของกลุ่มแม่ส่งลงมาได้ผ่านการสืบทอดเท่านั้น ในตัวอย่างนี้กฎ CSS ที่ตรงกับพาธจะกำหนดทับแอตทริบิวต์นั้น ส่วนวงกลมยังเก็บสีทองของตัวเองไว้ ลองเอากฎออกแล้วเทียบทั้งสองส่วน",
+      "ตรวจว่ามีแอตทริบิวต์ `style` ที่เครื่องมือส่งออกทิ้งไว้หรือไม่ การประกาศอินไลน์แบบปกติในนั้นมักชนะกฎปกติในสไตล์ชีต หากทำได้ให้แก้การประกาศที่ต้นฉบับ การใช้กฎเดียวกับทุกพาธอาจลบความต่างของสีที่ตั้งใจออกแบบไว้"
+    ],
+    "css": ".saved {\n  color: #13675d;\n}\n\n.saved .bookmark {\n  fill: currentColor;\n}",
+    "html": "<span class=\"saved\">\n  <svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <path class=\"bookmark\" fill=\"gray\" d=\"M4 2H20V22L12 17L4 22Z\"/>\n    <circle cx=\"12\" cy=\"8\" r=\"3\" fill=\"gold\"/>\n  </svg>\n  Saved\n</span>",
+    "source": "https://www.w3.org/TR/SVG2/styling.html#PresentationAttributes"
+  },
+  {
+    "id": "external-resource",
+    "en": [
+      "Check how the SVG enters the page",
+      "An `img` element that loads an SVG has no descendant paths in the page DOM. A selector aimed at those paths cannot match. Use inline SVG when individual parts must respond to the surrounding label. If a separate image file is required, prepare the appropriate color in the file itself or use the silhouette as a mask for a single-color icon.",
+      "If you use the icon inside a button or link, check the keyboard state too. If the label changes color only on hover, the icon can faithfully follow it and still give no cue when focus arrives."
+    ],
+    "tw": [
+      "確認 SVG 如何放進頁面",
+      "用 `img` 元素載入 SVG 時，頁面 DOM 裡沒有隸屬該元素的路徑，針對那些路徑的選擇器無法匹配。個別部分需要跟著周圍標籤變化時，請使用行內 SVG。若必須保留獨立圖檔，可在檔案裡準備合適的顏色，單色圖示也能用剪影當作遮罩。",
+      "把圖示放在按鈕或連結裡時，也要檢查鍵盤操作的狀態。標籤若只在指標停留時變色，圖示即使確實跟著變色，在焦點移入時也可能沒有任何提示。"
+    ],
+    "cn": [
+      "确认 SVG 如何放进页面",
+      "用 `img` 元素加载 SVG 时，页面 DOM 里没有隶属该元素的路径，针对那些路径的选择器无法匹配。各个部分需要跟着周围标签变化时，请使用内联 SVG。如果必须保留独立图片文件，可在文件里准备合适的颜色，单色图标也能用剪影作为遮罩。",
+      "将图标放在按钮或链接中时，也要检查键盘操作的状态。标签如果只在指针悬停时变色，图标即使准确跟着变色，在焦点移入时也可能没有任何提示。"
+    ],
+    "ja": [
+      "SVG の読み込み方を確認する",
+      "`img` 要素で SVG を読み込んでも、ページの DOM にその子孫のパスは存在しません。パスを狙ったセレクターは一致しません。個々の部分を周りのラベルに連動させるならインライン SVG を使います。別の画像ファイルが必要ならファイル側で色を用意するか、単色アイコンならシルエットをマスクに使います。",
+      "ボタンやリンクの中でアイコンを使うならキーボード操作時も確認します。ラベルがホバー時しか変色しないなら、アイコンが忠実に色を追ってもフォーカス時の手掛かりがない場合があります。"
+    ],
+    "ko": [
+      "페이지에 SVG를 넣은 방식 확인하기",
+      "`img` 요소로 SVG를 불러오면 페이지 DOM에 그 요소의 하위 경로가 없습니다. 해당 경로를 겨냥한 선택자는 일치할 수 없습니다. 개별 부분이 주변 레이블에 반응해야 한다면 인라인 SVG를 사용합니다. 별도 이미지 파일이 필요하면 파일 자체에 적합한 색을 지정하거나 단색 아이콘의 경우 실루엣을 마스크로 사용합니다.",
+      "버튼이나 링크 안에 아이콘을 넣을 때는 키보드 조작도 확인합니다. 포인터를 올릴 때만 레이블 색이 바뀐다면 아이콘이 레이블을 정확히 따라가더라도 포커스가 왔을 때 단서가 없을 수 있습니다."
+    ],
+    "th": [
+      "ตรวจวิธีนำ SVG มาใช้ในหน้า",
+      "เมื่อโหลด SVG ผ่านองค์ประกอบ `img` จะไม่มีพาธที่เป็นองค์ประกอบลูกหลานอยู่ใน DOM ของหน้า ซีเล็กเตอร์ที่เจาะจงพาธเหล่านั้นจึงจับคู่ไม่ได้ ใช้ SVG แบบอินไลน์เมื่อต้องการให้แต่ละส่วนตอบสนองต่อป้ายรอบข้าง หากต้องแยกเป็นไฟล์ภาพ ให้เตรียมสีในไฟล์นั้น หรือใช้เงารูปทรงเป็นมาสก์สำหรับไอคอนสีเดียว",
+      "หากใช้ไอคอนในปุ่มหรือลิงก์ ให้ตรวจตอนใช้แป้นพิมพ์ด้วย หากป้ายเปลี่ยนสีเฉพาะตอนวางตัวชี้ แม้ไอคอนจะเปลี่ยนตามป้ายอย่างถูกต้อง เมื่อได้รับโฟกัสก็อาจยังไม่มีสัญญาณให้เห็น"
+    ]
+  }
+]

@@ -1,0 +1,116 @@
+[
+  {
+    "id": "decide-what-moves",
+    "keys": [
+      "0",
+      "16px",
+      "auto"
+    ],
+    "en": [
+      "Choose the last item in the leading group",
+      "Let B follow A directly. Any `gap` on the container still separates them.",
+      "Keep a fixed break after A. With no other spacing, B starts `48px` down, leaving `40px` below it in the preview.",
+      "Apply `mye-auto` to A. Its end margin takes all the free space. B starts `88px` down and finishes at the bottom. If there were a third item, both B and the third item would move together."
+    ],
+    "tw": [
+      "選出前一組的最後一項",
+      "讓 B 緊接在 A 之後。容器上的 `gap` 仍能隔開兩者。",
+      "在 A 之後保留固定間隔。沒有其他間距時，B 從距頂端 `48px` 的位置開始，下方還剩 `40px`。",
+      "將 `mye-auto` 套用在 A 上。它的終點外距吸收所有剩餘空間。B 從 `88px` 處開始，底部貼齊外框。若後面還有第三項，B 和第三項會一起移動。"
+    ],
+    "cn": [
+      "选出前一组的最后一项",
+      "让 B 紧接在 A 之后。容器上的 `gap` 仍能隔开两者。",
+      "在 A 之后保留固定间隔。没有其他间距时，B 从距顶部 `48px` 的位置开始，下方还剩 `40px`。",
+      "把 `mye-auto` 用在 A 上。它的结束外边距吸收所有剩余空间。B 从 `88px` 处开始，底部贴齐外框。若后面还有第三项，B 和第三项会一起移动。"
+    ],
+    "ja": [
+      "手前のグループの末尾を選ぶ",
+      "B が A のすぐ後に続きます。コンテナーに `gap` があればその間隔は残ります。",
+      "A の後に固定の間隔を取ります。他に余白がなければ、プレビューでは B が上から `48px` に始まり、下に `40px` 残ります。",
+      "A に `mye-auto` を付けます。終了マージンが空きをすべて引き受け、B は `88px` の位置から下端までを占めます。3 番目の項目が続く場合は B と一緒に移動します。"
+    ],
+    "ko": [
+      "앞 그룹의 마지막 항목 고르기",
+      "A 바로 뒤에 B가 옵니다. 컨테이너에 `gap`이 있으면 그 간격은 남습니다.",
+      "A 뒤에 고정 간격을 둡니다. 다른 간격이 없다면 미리 보기에서 B는 위에서 `48px` 위치에 시작하고 아래에 `40px`이 남습니다.",
+      "A에 `mye-auto`를 붙입니다. 끝 여백이 남은 공간을 모두 차지합니다. B는 `88px` 위치에서 시작해 아래쪽 끝에 닿습니다. 세 번째 항목이 있다면 B와 함께 이동합니다."
+    ],
+    "th": [
+      "เลือกรายการสุดท้ายของกลุ่มแรก",
+      "ให้ B ตามหลัง A ทันที หากคอนเทนเนอร์มี `gap` ค่านั้นยังคงแยกทั้งสองรายการ",
+      "เว้นช่องคงที่หลัง A ถ้าไม่มีระยะอื่น ในตัวอย่าง B จะเริ่มห่างจากด้านบน `48px` และเหลือที่ด้านล่าง `40px`",
+      "ใส่ `mye-auto` ที่ A ระยะขอบนอกท้ายจะรับพื้นที่ว่างทั้งหมด B เริ่มที่ `88px` และสิ้นสุดชิดขอบล่าง หากมีรายการที่สามต่อท้าย รายการนั้นจะเลื่อนไปพร้อม B"
+    ]
+  },
+  {
+    "id": "minimum-footer-space",
+    "en": [
+      "Guarantee room before a footer",
+      "An automatic margin can shrink to zero as the description grows. Put a minimum separation on the card with `gap`. A card with `160px` of inner height, an `80px` description and a `32px` footer has `48px` available. A `12px` gutter leaves `36px` for the automatic margin.",
+      "Raise the description’s `min-block-size` to `128px`. The margin drops to zero, the gutter stays, and this card can grow to `172px`. Now add `block-size: 160px` to the card. Its two children keep their minimum heights, so the footer extends `12px` beyond the card."
+    ],
+    "tw": [
+      "保留頁尾前的基本間距",
+      "說明文字變長時，自動外距可以縮到零。用卡片的 `gap` 保留基本間距。卡片內部高度為 `160px`，說明佔 `80px`，頁尾佔 `32px`，還有 `48px` 可用。扣掉 `12px` 的間距，自動外距還能取得 `36px`。",
+      "將說明的 `min-block-size` 提高至 `128px`。自動外距會縮到零，間距仍保留，這張卡片就能長到 `172px`。再替卡片加上 `block-size: 160px`。兩個子元素都會保留最小高度，因此頁尾會超出卡片 `12px`。"
+    ],
+    "cn": [
+      "保留页脚前的基本间距",
+      "说明文字变长时，自动外边距可以缩到零。用卡片的 `gap` 保留基本间距。卡片内部高度为 `160px`，说明占 `80px`，页脚占 `32px`，还有 `48px` 可用。扣掉 `12px` 的间距，自动外边距还能获得 `36px`。",
+      "将说明的 `min-block-size` 增至 `128px`。自动外边距会缩到零，间距仍然保留，这张卡片就能增长到 `172px`。再给卡片加上 `block-size: 160px`。两个子元素都会保留最小高度，因此页脚会超出卡片 `12px`。"
+    ],
+    "ja": [
+      "フッターの前に最低限の間隔を確保する",
+      "説明が長くなると自動マージンはゼロまで縮みます。カードの `gap` で最低限の間隔を取ります。内側の高さが `160px`、説明が `80px`、フッターが `32px` なら、空きは `48px` です。間隔の `12px` を引くと自動マージンに `36px` 残ります。",
+      "説明の `min-block-size` を `128px` に増やすとマージンはゼロになります。間隔は残り、このカードは `172px` に伸びます。さらにカードに `block-size: 160px` を加えます。子要素がどちらも最小の高さを保つため、フッターはカードから `12px` はみ出します。"
+    ],
+    "ko": [
+      "바닥글 앞에 최소 간격 남기기",
+      "설명이 길어지면 자동 여백은 0까지 줄어듭니다. 카드의 `gap`으로 최소 간격을 확보합니다. 카드 안 높이가 `160px`, 설명이 `80px`, 바닥글이 `32px`이면 `48px`이 남습니다. 여기서 간격 `12px`을 빼면 자동 여백에는 `36px`이 돌아갑니다.",
+      "설명의 `min-block-size`를 `128px`로 늘려 봅니다. 여백은 0이 되고 간격은 유지되어 이 카드는 `172px`까지 커집니다. 여기에 카드의 `block-size: 160px`을 추가하세요. 두 자식이 최소 높이를 유지하므로 바닥글이 카드 밖으로 `12px` 넘칩니다."
+    ],
+    "th": [
+      "กันระยะขั้นต่ำก่อนส่วนท้าย",
+      "เมื่อคำอธิบายยาวขึ้น ระยะขอบนอกอัตโนมัติอาจลดเหลือศูนย์ ใช้ `gap` ที่การ์ดเพื่อกันระยะขั้นต่ำ หากด้านในการ์ดสูง `160px` คำอธิบายสูง `80px` และส่วนท้ายสูง `32px` จะมีพื้นที่เหลือ `48px` เมื่อหักช่องว่าง `12px` จะเหลือ `36px` ให้ระยะขอบนอกอัตโนมัติ",
+      "ลองเพิ่ม `min-block-size` ของคำอธิบายเป็น `128px` ระยะขอบนอกจะลดเหลือศูนย์ ช่องว่างยังอยู่ และการ์ดนี้ขยายเป็น `172px` ได้ ลองเพิ่ม `block-size: 160px` ที่การ์ด องค์ประกอบลูกทั้งสองยังรักษาความสูงขั้นต่ำไว้ ส่วนท้ายจึงล้นออกจากการ์ด `12px`"
+    ],
+    "css": ".card {\n  display: flex;\n  flex-direction: column;\n  min-block-size: 160px;\n  gap: 12px;\n}\n.card > .description {\n  min-block-size: 80px;\n  margin-block-end: auto;\n}\n.card > footer {\n  min-block-size: 32px;\n}",
+    "html": "<article class=\"card\" lang=\"en\">\n  <div class=\"description\">Field notebook</div>\n  <footer>12 in stock</footer>\n</article>",
+    "source": "https://www.w3.org/TR/css-flexbox-1/#auto-margins"
+  },
+  {
+    "id": "split-the-surplus",
+    "en": [
+      "Why is a new line stranded in the middle?",
+      "Start with the original card. Change the minimum on `.card` to `200px`. Between the description and the footer, insert a `div` containing “Gift wrap” with `line-height: 24px`. After two gutters, `40px` remains. The description’s end margin takes all of it, keeping the new line with the stock count.",
+      "Add `margin-block-start: auto` to the footer. Each automatic margin now gets `20px`. Add the `12px` gap and the new line sits `32px` from each neighboring box. To keep it beside the description, remove the automatic margin from the description and keep the one on the footer."
+    ],
+    "tw": [
+      "新增的一行怎麼卡在中間？",
+      "回到原本的卡片，把 `.card` 的最小區塊尺寸改為 `200px`。在說明與頁尾之間插入一個寫著「Gift wrap」的 `div`，設定 `line-height: 24px`。扣除兩處間隔後還剩 `40px`。說明的終點外距全部吸收這些空間，讓新的一行緊鄰庫存數量。",
+      "再替頁尾加上 `margin-block-start: auto`。兩處自動外距各分得 `20px`。再加上原有的 `12px` 間隔，新增的一行和上下兩個盒子各相隔 `32px`。若要讓它靠近說明，請移除說明的自動外距，只保留頁尾的。"
+    ],
+    "cn": [
+      "新增的一行怎么卡在中间了？",
+      "回到原来的卡片，把 `.card` 的最小块尺寸改为 `200px`。在说明与页脚之间插入一个写着“Gift wrap”的 `div`，设置 `line-height: 24px`。扣除两处间隔后还剩 `40px`。说明末端的外边距占用这些剩余空间，让新增的一行紧挨库存数量。",
+      "再给页脚加上 `margin-block-start: auto`。两处自动外边距各分得 `20px`。再加上原有的 `12px` 间隔，新增的一行和上下两个盒子各相隔 `32px`。要让它靠近说明，请移除说明的自动外边距，只保留页脚的。"
+    ],
+    "ja": [
+      "追加した 1 行が中間に浮く理由",
+      "元のカードに戻り、`.card` の最小ブロックサイズを `200px` にします。説明とフッターの間に「Gift wrap」と書いた `div` を挿入し、`line-height: 24px` を指定します。2 か所の間隔を引くと `40px` 残ります。説明の終端マージンがすべて使うため、追加した行は在庫数の近くに来ます。",
+      "フッターにも `margin-block-start: auto` を指定します。2 つの自動マージンはそれぞれ `20px` になります。元の `12px` の間隔と合わせると、追加した行から上下のボックスまでの距離はどちらも `32px` です。説明に寄せたいときは説明の自動マージンを外し、フッターのほうだけ残します。"
+    ],
+    "ko": [
+      "새로 넣은 줄이 중간에 뜨는 이유",
+      "원래 카드에서 `.card`의 최소 블록 크기를 `200px`로 바꾸세요. 설명과 바닥글 사이에 “Gift wrap”이라는 내용의 `div`를 넣고 `line-height: 24px`을 지정하세요. 두 군데 간격을 빼면 `40px`이 남습니다. 설명의 끝 바깥 여백이 전부 가져가므로 새 줄은 재고 수량과 가까워집니다.",
+      "바닥글에 `margin-block-start: auto`도 지정하세요. 두 자동 바깥 여백에 각각 `20px`이 배분됩니다. 원래 간격 `12px`을 더하면 새 줄과 위아래 상자가 각각 `32px`씩 떨어집니다. 설명에 붙이고 싶다면 설명의 자동 바깥 여백을 빼고 바닥글에만 남기세요."
+    ],
+    "th": [
+      "ทำไมบรรทัดที่เพิ่มจึงลอยอยู่ตรงกลาง",
+      "เริ่มจากการ์ดเดิม เปลี่ยนขนาดต่ำสุดในแกนบล็อกของ `.card` เป็น `200px` แทรก `div` ที่มีข้อความ “Gift wrap” ระหว่างคำอธิบายกับส่วนท้าย แล้วกำหนด `line-height: 24px` หลังหักช่องว่างสองช่วงจะเหลือ `40px` ระยะขอบนอกด้านท้ายของคำอธิบายใช้พื้นที่นี้ทั้งหมด บรรทัดใหม่จึงอยู่ใกล้จำนวนสินค้าในสต็อก",
+      "ลองเพิ่ม `margin-block-start: auto` ที่ส่วนท้าย ระยะขอบนอกอัตโนมัติทั้งสองด้านจะได้ด้านละ `20px` เมื่อรวมกับช่องว่างเดิม `12px` บรรทัดใหม่จะอยู่ห่างจากกล่องด้านบนและด้านล่างด้านละ `32px` หากต้องการให้อยู่ใกล้คำอธิบาย ให้เอาระยะขอบนอกอัตโนมัติของคำอธิบายออกแล้วคงไว้เฉพาะที่ส่วนท้าย"
+    ],
+    "source": "https://www.w3.org/TR/css-flexbox-1/#algo-main-align"
+  }
+]

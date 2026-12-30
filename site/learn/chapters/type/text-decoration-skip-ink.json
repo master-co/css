@@ -1,0 +1,117 @@
+[
+  {
+    "id": "skip-options",
+    "keys": [
+      "auto",
+      "none",
+      "all"
+    ],
+    "en": [
+      "How much interruption to allow",
+      "Let the browser decide where to leave small gaps around glyphs. It can treat Latin letters and East Asian characters differently, even on a single line.",
+      "Request a continuous stroke. Parts can still be hard to see where dark letters cover the line. Look just to the left and right of the descending strokes.",
+      "Request gaps at every collision. For the word `glyph`, the result can resemble `auto`. Check support and actual rendering before relying on this value with mixed scripts."
+    ],
+    "tw": [
+      "決定哪些筆畫要留缺口",
+      "讓瀏覽器決定在哪些字形周圍留出小缺口。即使在同一行，也可能分別處理拉丁字母與東亞文字。",
+      "畫出連續的線條。深色字母蓋在線條上的部分仍可能不易看清。觀察下伸筆畫的左右兩側。",
+      "要求每個相交處都留缺口。套用在 `glyph` 上時，結果可能和 `auto` 類似。混用不同文字系統時，先檢查支援度與實際渲染結果。"
+    ],
+    "cn": [
+      "决定哪些笔画要留缺口",
+      "让浏览器决定在哪些字形周围留出小缺口。即使在同一行，也可能分别处理拉丁字母和东亚文字。",
+      "画出连续的线条。深色字母盖在线条上的部分仍可能不易看清。观察下伸笔画的左右两侧。",
+      "在所有相交处留出空隙。应用在 `glyph` 上时，结果可能和 `auto` 类似。混用不同文字系统时，先检查支持情况与实际渲染结果。"
+    ],
+    "ja": [
+      "線をどこまで途切れさせるか",
+      "字形の周りに小さな隙間を入れる場所をブラウザーに任せます。同じ行でも欧文と東アジアの文字を別々に扱う場合があります。",
+      "連続した線を指定します。濃い文字に覆われた部分は見えにくいことがあります。下に伸びた線の左右に注目します。",
+      "交差するすべての箇所に隙間を入れるよう指定します。`glyph` では `auto` と似た結果になることがあります。異なる文字体系を混ぜるときは対応状況と実際の描画を確認します。"
+    ],
+    "ko": [
+      "선을 어디까지 끊을까요?",
+      "글리프 주위에 작은 틈을 둘 위치를 브라우저에 맡깁니다. 같은 줄에서도 라틴 문자와 동아시아 문자를 다르게 처리할 수 있습니다.",
+      "연속된 선을 요청합니다. 진한 글자가 선을 덮는 부분은 여전히 잘 보이지 않을 수 있습니다. 아래로 뻗은 획의 양옆을 살펴봅니다.",
+      "모든 교차점에 틈을 요청합니다. `glyph`에서는 `auto`와 비슷할 수 있습니다. 여러 문자 체계가 섞인 경우에는 지원 여부와 실제 렌더링을 확인합니다."
+    ],
+    "th": [
+      "ให้เส้นขาดช่วงแค่ไหน",
+      "ให้เบราว์เซอร์ตัดสินใจว่าจะเว้นช่องเล็ก ๆ รอบรูปอักษรตรงไหน อาจจัดการอักษรละตินกับอักษรเอเชียตะวันออกต่างกันแม้ในบรรทัดเดียว",
+      "ขอเส้นต่อเนื่อง ส่วนที่ตัวอักษรสีเข้มบังเส้นอาจยังมองยาก ให้ดูสองข้างของเส้นอักษรที่ห้อยลงมา",
+      "ขอให้เว้นช่องทุกจุดที่ตัดกัน คำว่า `glyph` อาจได้ผลคล้าย `auto` ตรวจการรองรับและผลที่วาดจริงก่อนใช้กับข้อความที่มีหลายระบบอักษร"
+    ],
+    "source": "https://www.w3.org/TR/css-text-decor-4/#text-decoration-skip-ink-property"
+  },
+  {
+    "id": "mixed-scripts",
+    "en": [
+      "Test two scripts on one line",
+      "Compare the line under `glyph` with the one under `字形`. If the underline sits near the alphabetic baseline, it can cut through the lower strokes of both Chinese characters. With `all` you may see short fragments, or little change if the browser treats both modes alike.",
+      "Try `text-underline-position: under` to put the rule below both parts. Ink skipping affects underlines and overlines. A strike through an old price still runs across the digits."
+    ],
+    "tw": [
+      "在同一行測試兩種文字",
+      "比較 `glyph` 與 `字形` 下方的線。底線若靠近拉丁字母的基線，可能穿過兩個漢字下方的筆畫。設為 `all` 後，線條可能只剩下短短幾段。若瀏覽器對兩種模式的處理相同，變化也可能很小。",
+      "試著用 `text-underline-position: under` 把線移到兩段文字下方。筆畫避讓適用於底線與頂線。舊價格的刪除線仍會穿過數字。"
+    ],
+    "cn": [
+      "在同一行测试两种文字",
+      "比较 `glyph` 和 `字形` 下方的线。下划线如果靠近拉丁字母的基线，可能穿过两个汉字下方的笔画。设为 `all` 后，线条可能只剩下短短几段。如果浏览器对两种模式的处理相同，变化也可能很小。",
+      "试着用 `text-underline-position: under` 把线移到两段文字下方。笔画避让适用于下划线和上划线。旧价格的删除线仍然会穿过数字。"
+    ],
+    "ja": [
+      "1 行で 2 つの文字体系を試す",
+      "`glyph` と `字形` の下を比べます。欧文のベースライン近くに下線を引くと、両方の漢字の下部の画に重なることがあります。`all` では短い線だけが残る場合も、両モードが同様に処理されて変化が少ない場合もあります。",
+      "`text-underline-position: under` で両方の文字の下に線を移してみます。字形を避ける処理は下線と上線に効きます。旧価格の取り消し線は数字の上を通ります。"
+    ],
+    "ko": [
+      "한 줄에 두 문자 체계 시험하기",
+      "`glyph`와 `字形` 아래의 선을 비교합니다. 밑줄이 라틴 문자 기준선에 가까우면 두 한자 모두 아래쪽 획과 겹칠 수 있습니다. `all`을 지정하면 짧은 선 조각만 남거나 브라우저가 두 모드를 비슷하게 처리해 거의 달라지지 않을 수 있습니다.",
+      "`text-underline-position: under`로 두 부분 모두의 아래로 선을 옮겨 봅니다. 획 피하기는 밑줄과 윗줄에 영향을 줍니다. 예전 가격의 취소선은 여전히 숫자를 가로지릅니다."
+    ],
+    "th": [
+      "ทดสอบสองระบบอักษรในบรรทัดเดียว",
+      "เปรียบเทียบเส้นใต้ `glyph` กับเส้นใต้ `字形` หากเส้นใต้อยู่ใกล้เส้นฐานอักษรละติน อาจตัดผ่านขีดด้านล่างของอักษรจีนทั้งสองตัว เมื่อใช้ `all` เส้นอาจเหลือเพียงช่วงสั้น ๆ หรือแทบไม่ต่างกันหากเบราว์เซอร์จัดการทั้งสองโหมดเหมือนกัน",
+      "ลองใช้ `text-underline-position: under` เพื่อย้ายเส้นไปใต้ข้อความทั้งสองส่วน การหลบเส้นอักษรมีผลกับเส้นใต้และเส้นเหนือ เส้นขีดฆ่าราคาเดิมยังคงพาดผ่านตัวเลข"
+    ],
+    "css": ".mixed {\n  font: 28px/2 sans-serif;\n  text-decoration: underline 2px teal;\n  text-decoration-skip-ink: all;\n}",
+    "html": "<p class=\"mixed\">glyph <span lang=\"zh\">字形</span></p>"
+  },
+  {
+    "id": "signature-gaps",
+    "en": [
+      "Why one name has gaps in the underline",
+      "A component can override the setting a name badge would inherit from its list. Here both copies of `Poppy` share one orange underline. Look at the narrow spaces around each lowercase `p`. In the second name the line runs right up to each stem.",
+      "Inspect the inner `span`. It draws no line of its own, yet `none` changes where the parent’s line breaks. Disable that declaration to inherit `auto`. Both names now follow the same rule. If the difference is hard to see, zoom in and check whether this font reaches the line."
+    ],
+    "tw": [
+      "為何只有一個名字的底線有缺口？",
+      "姓名標籤可以從清單繼承一項設定，又在元件內被改寫。兩個 `Poppy` 共用一條橘色底線。觀察兩個小寫 `p` 兩側的細小空隙。第二個名字底下的線條直接碰到每一筆豎畫。",
+      "檢查內層的 `span`。它本身沒有畫線，但設為 `none` 仍會改變父元素底線中斷的位置。停用這項宣告，讓它繼承 `auto`，兩個名字就會套用相同的規則。如果差異不明顯，請放大檢查這款字型的筆畫是否延伸到底線。"
+    ],
+    "cn": [
+      "为什么只有一个名字的下划线有缺口？",
+      "姓名标签可以从列表继承一项设置，又被组件内的规则覆盖。两个 `Poppy` 共用一条橙色下划线。观察两个小写 `p` 两侧的细小空隙。第二个名字下方的线条直接碰到每一笔竖画。",
+      "检查内层的 `span`。它本身没有画线，但设为 `none` 仍会改变父元素下划线断开的位置。停用这条声明，让它继承 `auto`，两个名字就会采用相同的规则。如果差异不明显，请放大页面，看看这款字体的笔画是否延伸到了下划线。"
+    ],
+    "ja": [
+      "片方の名前だけ下線が途切れる理由",
+      "名前のラベルが一覧から引き継いだ設定を、コンポーネント内のルールで上書きすることがあります。ここでは 2 つの `Poppy` に 1 本のオレンジ色の下線が引かれています。小文字の `p` が 2 つ並ぶところで縦線の両側に注目します。後の名前では下線が縦線まで届いています。",
+      "内側の `span` は自分では線を引きません。それでも `none` を指定すると、親要素の下線が途切れる位置が変わります。この宣言を無効にして `auto` を継承させると、どちらの名前にも同じルールが適用されます。違いが見えにくければ、拡大して使用中のフォントで文字が下線に届くかを確認します。"
+    ],
+    "ko": [
+      "한쪽 이름에서만 밑줄이 끊기는 이유",
+      "이름표가 목록에서 상속받은 설정을 컴포넌트 안의 규칙이 덮어쓸 수 있습니다. 여기서는 `Poppy` 두 개에 주황색 밑줄 하나를 긋습니다. 나란히 놓인 소문자 `p` 두 개의 세로획 양옆을 살펴봅니다. 두 번째 이름에서는 밑줄이 세로획에 바로 닿습니다.",
+      "안쪽 `span`을 검사합니다. 직접 선을 긋지 않아도 `none`을 지정하면 부모 요소의 밑줄이 끊기는 위치가 달라집니다. 이 선언을 꺼서 `auto`를 상속받으면 두 이름에 같은 규칙이 적용됩니다. 차이가 잘 보이지 않으면 화면을 확대해 현재 글꼴에서 획이 밑줄에 닿는지 확인합니다."
+    ],
+    "th": [
+      "ทำไมเส้นใต้จึงขาดช่วงที่ชื่อเดียว",
+      "ป้ายชื่ออาจสืบทอดค่าจากรายการแล้วถูกกฎในคอมโพเนนต์เขียนทับ ในตัวอย่างนี้ชื่อ `Poppy` ทั้งสองตำแหน่งใช้เส้นใต้สีส้มเส้นเดียวกัน ลองสังเกตช่องว่างเล็ก ๆ สองข้างขีดแนวตั้งของ `p` ตัวพิมพ์เล็กทั้งสองตัว ที่ชื่อหลังเส้นใต้จะลากไปจนชิดขีดแนวตั้ง",
+      "ตรวจดู `span` ด้านใน แม้จะไม่ได้วาดเส้นเอง แต่การตั้งค่าเป็น `none` ก็เปลี่ยนจุดที่เส้นใต้ขององค์ประกอบแม่ขาดช่วงได้ ปิดการประกาศนี้เพื่อให้สืบทอด `auto` แล้วทั้งสองชื่อจะใช้กฎเดียวกัน ถ้าไม่เห็นความต่างชัดเจน ให้ขยายดูว่าในแบบอักษรนี้ส่วนล่างของตัวอักษรยื่นลงมาถึงเส้นใต้หรือไม่"
+    ],
+    "css": ".names {\n  font: 40px/1.7 Arial, sans-serif;\n  text-decoration: underline 3px #d55b38;\n  text-underline-offset: 2px;\n  text-decoration-skip-ink: auto;\n}\n\n.names span {\n  text-decoration-skip-ink: none;\n}",
+    "html": "<div class=\"names\">Poppy <span>Poppy</span></div>"
+  }
+]

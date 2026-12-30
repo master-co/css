@@ -1,0 +1,131 @@
+[
+  {
+    "id": "compare-patterns",
+    "keys": [
+      "solid",
+      "double",
+      "dotted",
+      "dashed",
+      "wavy"
+    ],
+    "en": [
+      "What each pattern does",
+      "Draw one continuous stroke, subject to gaps where letters cross the line. Start here to check the line position.",
+      "Draw two parallel strokes under the same text. The separation between them is picked by the browser.",
+      "Use a row of dots for a short annotation. At a small font size, check that the dots don't disappear into the background.",
+      "Use longer segments. Try a one-digit amount and a five-digit amount. A short run may fit very few dashes.",
+      "Draw a wave. The exact curve can differ between browsers, and some readers associate this shape with spelling errors."
+    ],
+    "tw": [
+      "各種線條圖案的效果",
+      "畫出一條實線，與字母相交處仍可能有缺口。可先用它確認線條位置。",
+      "在同一段文字下方畫兩條平行線。兩線的間隔由瀏覽器決定。",
+      "用一排點來標示簡短註記。字級較小時，確認點狀線不會融入背景。",
+      "使用較長的線段。比較一位數與五位數的金額。很短的文字可能只能容納幾段虛線。",
+      "畫出波浪線。曲線細節因瀏覽器而異，有些讀者會把這種線條和拼字錯誤聯想在一起。"
+    ],
+    "cn": [
+      "各种线条图案的效果",
+      "画出一条实线，与字母相交处仍可能有缺口。可以先用它确认线条位置。",
+      "在同一段文字下方画两条平行线。两线间隔由浏览器决定。",
+      "用一排点来标记简短注释。字号较小时，确认点状线不会融入背景。",
+      "使用较长的线段。比较一位数和五位数的金额。很短的文字可能只能容纳几段虚线。",
+      "画出波浪线。曲线细节因浏览器而异，有些读者会把这种线条和拼写错误联系起来。"
+    ],
+    "ja": [
+      "模様による違い",
+      "実線を 1 本引きます。文字と交わるところには隙間が入る場合があります。まずこの値で線の位置を確認します。",
+      "同じ文字列の下に平行な 2 本の線を引きます。線と線の間隔はブラウザーが決めます。",
+      "短い注釈に点を並べます。小さな文字で点が背景に埋もれないか確認します。",
+      "長めの線分を使います。1 桁の金額と 5 桁の金額を比べます。短い文字列には線分がわずかしか入りません。",
+      "波線を描きます。曲線の形はブラウザーによって異なり、つづりの誤りを連想する読者もいます。"
+    ],
+    "ko": [
+      "무늬에 따른 차이",
+      "실선 하나를 긋습니다. 글자와 겹치는 곳에서는 끊길 수 있습니다. 먼저 이 값으로 선의 위치를 확인합니다.",
+      "같은 텍스트 아래에 평행한 두 선을 긋습니다. 두 선의 간격은 브라우저가 정합니다.",
+      "짧은 주석에 점을 나란히 표시합니다. 작은 글자에서도 점이 배경에 묻히지 않는지 확인합니다.",
+      "더 긴 선분을 사용합니다. 한 자리 금액과 다섯 자리 금액을 비교합니다. 짧은 텍스트에는 선분이 몇 개 들어가지 않을 수 있습니다.",
+      "물결선을 그립니다. 곡선 모양은 브라우저마다 다를 수 있으며 맞춤법 오류를 떠올리는 독자도 있습니다."
+    ],
+    "th": [
+      "ผลของลวดลายแต่ละแบบ",
+      "วาดเส้นทึบหนึ่งเส้น อาจมีช่องว่างตรงจุดที่ตัดกับตัวอักษร เริ่มด้วยค่านี้เพื่อตรวจตำแหน่งเส้น",
+      "วาดเส้นขนานสองเส้นใต้ข้อความเดียวกัน เบราว์เซอร์กำหนดระยะระหว่างเส้น",
+      "ใช้จุดเรียงกันเพื่อกำกับหมายเหตุสั้น ๆ เมื่อฟอนต์เล็กให้ตรวจว่าจุดไม่กลืนไปกับพื้นหลัง",
+      "ใช้เส้นช่วงยาวขึ้น ลองเทียบจำนวนเงินหนึ่งหลักกับห้าหลัก ข้อความสั้นอาจมีที่ให้ขีดได้เพียงไม่กี่ช่วง",
+      "วาดเส้นคลื่น รูปร่างอาจต่างกันตามเบราว์เซอร์ และผู้อ่านบางคนเชื่อมโยงรูปแบบนี้กับคำสะกดผิด"
+    ],
+    "source": "https://www.w3.org/TR/css-text-decor-3/#text-decoration-style-property"
+  },
+  {
+    "id": "receipt",
+    "en": [
+      "Mark the final amount on a receipt",
+      "Both amounts have the same 1px underline and a 4px offset. Only the total changes to `double`. The visible labels still distinguish the amounts when printed on a device that cannot reproduce both strokes.",
+      "In developer tools, add `text-decoration-line: none` to `.receipt .total`. The subtotal keeps its underline. The total still computes to `double` but has no line to paint. If the pattern appears on both amounts, look for a decoration applied to the whole receipt."
+    ],
+    "tw": [
+      "標示收據上的最後金額",
+      "兩筆金額的底線都是 1px 粗、偏移 4px。只有總額改成 `double`。即使印表機無法印出兩條線，文字標籤仍能區分這兩筆金額。",
+      "在開發者工具的 `.receipt .total` 規則中加入 `text-decoration-line: none`。小計仍有底線。總額的線條樣式仍是 `double`，卻沒有線條可以繪製。若兩筆金額都有相同的雙線，請檢查整張收據是否套用了文字裝飾。"
+    ],
+    "cn": [
+      "标记收据上的最终金额",
+      "两笔金额的下划线都是 1px 粗、偏移 4px。只有总额改为 `double`。即使打印机无法打印出两条线，文字标签仍然能区分这两笔金额。",
+      "在开发者工具的 `.receipt .total` 规则里加上 `text-decoration-line: none`。小计仍有下划线。总额的线条样式仍为 `double`，却没有线条可以绘制。如果两笔金额都有相同的双线，请检查整张收据是否应用了文字装饰。"
+    ],
+    "ja": [
+      "レシートの合計を示す",
+      "両方の金額に太さ 1px、オフセット 4px の下線があります。合計だけを `double` に変えます。2 本の線を印刷できない機器でも文字のラベルで金額を区別できます。",
+      "開発者ツールで `.receipt .total` に `text-decoration-line: none` を加えます。小計には下線が残ります。合計の線のスタイルは `double` のままですが、描く線がありません。両方の金額に二重線が付いたらレシート全体の装飾を確認します。"
+    ],
+    "ko": [
+      "영수증에서 최종 금액 표시하기",
+      "두 금액의 밑줄 두께는 1px, 오프셋은 4px로 같습니다. 합계만 `double`로 바꿉니다. 두 선을 모두 인쇄할 수 없는 장치에서도 레이블로 금액을 구별합니다.",
+      "개발자 도구에서 `.receipt .total`에 `text-decoration-line: none`을 추가합니다. 소계의 밑줄은 남습니다. 합계의 선 스타일은 `double`이지만 그릴 선이 없습니다. 두 금액에 모두 이중선이 생기면 영수증 전체에 적용한 장식을 확인합니다."
+    ],
+    "th": [
+      "ทำเครื่องหมายยอดสุทธิในใบเสร็จ",
+      "จำนวนเงินทั้งคู่มีเส้นใต้หนา 1px และระยะเยื้อง 4px เท่ากัน เปลี่ยนเฉพาะยอดรวมเป็น `double` ข้อความกำกับยังแยกสองยอดออกจากกันได้แม้เครื่องพิมพ์พิมพ์เส้นคู่ไม่ได้",
+      "ในเครื่องมือนักพัฒนาให้เพิ่ม `text-decoration-line: none` ในกฎ `.receipt .total` ยอดย่อยยังมีเส้นใต้ ส่วนยอดรวมยังมีรูปแบบ `double` แต่ไม่มีเส้นให้วาด หากเห็นเส้นคู่ทั้งสองยอดให้ตรวจการตกแต่งที่ใช้กับใบเสร็จทั้งใบ"
+    ],
+    "css": ".receipt {\n  line-height: 2;\n}\n\n.receipt span {\n  text-decoration-line: underline;\n  text-decoration-thickness: 1px;\n  text-underline-offset: 4px;\n}\n\n.receipt .total {\n  text-decoration-style: double;\n}",
+    "html": "<div class=\"receipt\">\n  Subtotal <span>$24</span><br>\n  Total <span class=\"total\">$26</span>\n</div>"
+  },
+  {
+    "id": "repeating-decimal",
+    "en": [
+      "Draw a solid bar over a repeating digit",
+      "The bar over `3` shows which digit repeats. The dashed underline marks a link to the explanation. One `text-decoration-style` governs all the lines an element creates, so the link draws the underline and the inner `span` draws the solid bar.",
+      "Try removing the `span` tags and setting `text-decoration-line: underline overline` on the link. Both lines now run across `0.3` in dashes. Restore the original HTML and CSS, then press `Tab` and `Enter` to follow the link. The written explanation still gives the value if a reader misses the bar."
+    ],
+    "tw": [
+      "用實線標出循環節",
+      "`3` 上方的實線標示這個數字會重複出現。下方的虛線則表示可以點選連結查看說明。同一元素畫出的所有線條共用一個 `text-decoration-style`，因此讓連結畫底線，內層的 `span` 負責畫上方的實線。",
+      "試著移除 `span` 的起始與結束標籤，在連結上設定 `text-decoration-line: underline overline`。上下兩條虛線現在都橫跨整個 `0.3`。還原 HTML 和 CSS，依序按 `Tab` 和 `Enter` 開啟連結。即使讀者沒注意到上方的實線，也能從文字說明得知數值。"
+    ],
+    "cn": [
+      "用实线标出循环节",
+      "`3` 上方的实线表示这个数字会重复出现。下方的虚线提示读者可以点击链接查看说明。同一元素画出的所有线条共用一个 `text-decoration-style`，所以让链接画下划线，内层的 `span` 负责画上方的实线。",
+      "试着去掉 `span` 的开始和结束标签，在链接上设置 `text-decoration-line: underline overline`。上下两条虚线现在都横跨整个 `0.3`。恢复原来的 HTML 和 CSS，依次按 `Tab` 和 `Enter` 打开链接。即使读者没注意到上方的实线，也能从文字说明中得知数值。"
+    ],
+    "ja": [
+      "繰り返す数字の上に実線を引く",
+      "`3` の上の実線はこの数字が繰り返すことを示します。破線の下線は解説へのリンクの目印です。同じ要素が引く線にはすべて同じ `text-decoration-style` が適用されるので、下線はリンクで、上の実線は内側の `span` で引きます。",
+      "`span` の開始タグと終了タグを外し、リンクに `text-decoration-line: underline overline` を指定してみます。上下の線がどちらも破線になり、`0.3` 全体にかかります。HTML と CSS を元に戻し、`Tab`、`Enter` の順に押してリンク先に移動します。上の実線を見落としても、解説を読めば値がわかります。"
+    ],
+    "ko": [
+      "반복되는 숫자 위에 실선 긋기",
+      "`3` 위의 실선은 이 숫자가 반복된다는 뜻입니다. 파선으로 그은 밑줄은 설명으로 연결되는 링크를 표시합니다. 한 요소에서 그리는 모든 선에 같은 `text-decoration-style`이 적용되므로 링크에서 밑줄을 긋고 내부 `span`에서 위쪽 실선을 긋습니다.",
+      "`span`의 시작 태그와 끝 태그를 빼고 링크에 `text-decoration-line: underline overline`을 지정해 봅니다. 위아래 모두 `0.3` 전체에 파선이 그어집니다. HTML과 CSS를 원래대로 되돌리고 `Tab`과 `Enter`를 차례로 눌러 링크를 따라가 봅니다. 위쪽 실선을 놓쳐도 설명을 읽으면 값을 알 수 있습니다."
+    ],
+    "th": [
+      "ขีดเส้นทึบเหนือเลขทศนิยมที่ซ้ำ",
+      "เส้นทึบเหนือ `3` บอกว่าเลขตัวนี้ซ้ำ ส่วนเส้นประด้านล่างบอกว่าเป็นลิงก์ไปยังคำอธิบาย เส้นทั้งหมดที่องค์ประกอบเดียวกันวาดใช้ `text-decoration-style` ค่าเดียวกัน จึงให้ลิงก์วาดเส้นใต้แล้วให้ `span` ด้านในวาดเส้นทึบด้านบน",
+      "ลองเอาแท็กเปิดและปิดของ `span` ออกแล้วกำหนด `text-decoration-line: underline overline` ที่ลิงก์ จะได้เส้นประทั้งด้านบนและด้านล่างยาวตลอด `0.3` คืน HTML และ CSS เป็นแบบเดิมแล้วกด `Tab` ตามด้วย `Enter` เพื่อไปยังคำอธิบาย แม้ผู้อ่านจะมองข้ามเส้นด้านบนก็ยังอ่านค่าได้จากข้อความ"
+    ],
+    "css": ".decimal {\n  font: 36px/2 monospace;\n  margin: 12px;\n  outline-offset: 6px;\n  text-decoration-line: underline;\n  text-decoration-style: dashed;\n  text-underline-offset: 4px;\n}\n\n.decimal span {\n  text-decoration-line: overline;\n  text-decoration-style: solid;\n}",
+    "html": "<a class=\"decimal\" href=\"#third\" tabindex=\"0\"\n   aria-label=\"0.3 repeating, one third\">0.<span>3</span></a>\n<p id=\"third\">One third is 0.333…</p>"
+  }
+]

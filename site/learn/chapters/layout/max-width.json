@@ -1,0 +1,211 @@
+[
+  {
+    "id": "where-the-limit-binds",
+    "en": [
+      "Find the point where the limit takes effect",
+      "In the preview, A requests `200px`. Its containing block offers `140px`. The class `max-w-full` assigns a percentage ceiling to A using the parent’s content width. That takes `60px` off the requested size. With `6px` of padding on each side inside the border box, A has `128px` left for its text.",
+      "Widen the parent to `260px`. The ceiling rises with it, but A returns only to `200px`. Try reducing the request to `96px` in the original frame. The strip stays at `96px` with or without the cap. A maximum only acts when the preferred width exceeds it, subject to any minimum."
+    ],
+    "tw": [
+      "找出上限開始生效的時機",
+      "預覽中，A 想要 `200px` 的寬度，包含塊提供 `140px`。類別 `max-w-full` 以父元素的內容寬度為基準，替 A 設定百分比上限。指定的寬度因此減少 `60px`。邊框盒內的兩側各有 `6px` 內距，留下 `128px` 給文字。",
+      "把父元素加寬到 `260px`。上限也跟著提高，但 A 只會恢復到 `200px`。回到原本的外框，試著將指定寬度降到 `96px`。無論有沒有上限，長條都維持在 `96px`。只有偏好寬度超過上限時，上限才會限制寬度，並且仍受最小寬度約束。"
+    ],
+    "cn": [
+      "找出上限开始生效的时机",
+      "预览中，A 想要 `200px` 的宽度，包含块提供 `140px`。类 `max-w-full` 以父元素的内容宽度为基准，给 A 设置百分比上限。指定的宽度因此减少 `60px`。边框盒内的两侧各有 `6px` 内边距，留下 `128px` 给文字。",
+      "把父元素加宽到 `260px`。上限也跟着提高，但 A 只会恢复到 `200px`。回到原来的外框，试着将指定宽度降到 `96px`。无论有没有上限，长条都维持在 `96px`。只有首选宽度超过上限时，上限才会限制宽度，并且仍受最小宽度约束。"
+    ],
+    "ja": [
+      "上限が効き始める位置を探す",
+      "プレビューで A の指定幅は `200px`、包含ブロックは `140px` です。`max-w-full` は親の内容幅を基準にパーセントで A の上限を設けます。指定した幅から `60px` 減ります。境界ボックス内で左右に `6px` ずつパディングを取るため、文字に使える幅は `128px` です。",
+      "親を `260px` に広げると上限も上がりますが、A が戻るのは `200px` までです。元の枠で A の指定幅を `96px` に下げると、上限の有無にかかわらず `96px` のままです。上限は推奨幅がそれを超えるときだけ幅を抑えます。最小幅の制約も受けます。"
+    ],
+    "ko": [
+      "상한이 적용되기 시작하는 지점 찾기",
+      "미리보기에서 A가 요청한 너비는 `200px`이고 컨테이닝 블록이 제공하는 너비는 `140px`입니다. `max-w-full` 클래스는 부모의 내용 너비를 기준으로 A에 백분율 상한을 둡니다. 요청한 너비에서 `60px`이 줄어듭니다. 테두리 상자 안쪽 여백이 양쪽에 `6px`씩 있어 텍스트에 `128px`이 남습니다.",
+      "부모를 `260px`로 넓히면 상한도 올라가지만 A는 `200px`까지만 돌아갑니다. 원래 틀에서 A가 요청하는 너비를 `96px`로 줄이면 상한 유무와 관계없이 `96px`을 유지합니다. 선호 너비가 상한을 넘을 때만 제한되며 최소 너비의 제약도 받습니다."
+    ],
+    "th": [
+      "หาจุดที่ขีดจำกัดเริ่มมีผล",
+      "ในตัวอย่าง A ขอความกว้าง `200px` บล็อกอ้างอิงมีพื้นที่ `140px` คลาส `max-w-full` กำหนดค่าสูงสุดให้ A เป็นเปอร์เซ็นต์ของความกว้างเนื้อหาขององค์ประกอบแม่ จึงลดขนาดที่ขอไป `60px` เมื่อหักระยะขอบในด้านละ `6px` ภายในกล่องถึงเส้นขอบ A จะเหลือ `128px` สำหรับข้อความ",
+      "ขยายองค์ประกอบแม่เป็น `260px` ขีดจำกัดเพิ่มตาม แต่ A กลับมากว้างเพียง `200px` ลองลดขนาดที่ขอเหลือ `96px` ในกรอบเดิม แถบจะยังกว้าง `96px` ไม่ว่าจะใช้ค่าสูงสุดหรือไม่ ค่าสูงสุดจำกัดความกว้างเมื่อขนาดที่ต้องการเกินค่านั้น และยังขึ้นกับความกว้างขั้นต่ำด้วย"
+    ]
+  },
+  {
+    "id": "choose-a-ceiling",
+    "keys": [
+      "none",
+      "100%",
+      "160px",
+      "32rem",
+      "65ch",
+      "max-content"
+    ],
+    "en": [
+      "Choose a ceiling",
+      "Remove the upper limit. An existing `width`, the layout algorithm and any minimum still apply.",
+      "Fit within a varying containing block. This is useful for a chart or image with a large natural width.",
+      "Stop a preview thumbnail growing beyond a fixed size. It still needs a way to shrink inside a narrower slot.",
+      "Use the root font to scale a panel’s limit as readers increase their default text size.",
+      "Limit lines relative to the advance of the zero glyph. Check the actual character count with your font and language.",
+      "Keep an ordinary block from growing past its unwrapped content. This can suit short captions with automatic width."
+    ],
+    "tw": [
+      "選擇上限",
+      "移除上限。既有的 `width`、排版演算法和最小尺寸仍會生效。",
+      "配合寬度會改變的包含塊。適合自然寬度較大的圖表或圖片。",
+      "限制預覽縮圖的最大尺寸。若放進更窄的位置，仍要讓它能縮小。",
+      "以根元素字級調整面板上限，讓讀者提高預設字級時，上限也能跟著放大。",
+      "依數字零的字寬限制行長。請以實際字型與語言確認每行的字元數。",
+      "讓一般區塊的寬度不超過內容不換行時的寬度，適合使用自動寬度的短圖說。"
+    ],
+    "cn": [
+      "选择上限",
+      "移除上限。已有的 `width`、布局算法和最小尺寸仍会生效。",
+      "适应宽度会变化的包含块。适合自然宽度较大的图表或图片。",
+      "限制预览缩略图的最大尺寸。若放进更窄的位置，仍要让它能缩小。",
+      "根据根元素字号调整面板上限，让读者提高默认字号时，上限也能跟着放大。",
+      "根据数字零的字宽限制行长。请用实际字体和语言确认每行的字符数。",
+      "让普通块的宽度不超过内容不换行时的宽度，适合使用自动宽度的简短图注。"
+    ],
+    "ja": [
+      "上限を選ぶ",
+      "上限を外します。既存の `width`、レイアウトの計算、最小サイズは引き続き適用されます。",
+      "幅の変わる包含ブロックに収めます。自然な幅が大きいグラフや画像に便利です。",
+      "サムネイルが一定以上に広がるのを防ぎます。さらに狭い枠に合わせて縮む手段も必要です。",
+      "ルートの文字サイズに合わせ、読者が既定の文字を大きくするとパネルの上限も広がるようにします。",
+      "数字のゼロの送り幅を基準に行長を抑えます。実際の文字数は使用するフォントと言語で確かめます。",
+      "通常のブロックが内容を折り返さない幅を超えないようにします。自動幅の短い説明文に向きます。"
+    ],
+    "ko": [
+      "상한 선택하기",
+      "상한을 제거합니다. 기존 `width`, 레이아웃 계산 방식, 최소 크기는 여전히 적용됩니다.",
+      "너비가 바뀌는 컨테이닝 블록에 맞춥니다. 자연 너비가 큰 차트나 이미지에 유용합니다.",
+      "미리 보기 이미지가 고정된 크기보다 커지지 않게 합니다. 더 좁은 자리에서는 줄어들 방법도 필요합니다.",
+      "독자가 기본 글자 크기를 늘릴 때 패널의 상한도 커지도록 루트 글꼴 크기에 맞춥니다.",
+      "숫자 0의 전진 폭을 기준으로 줄 길이를 제한합니다. 실제 글자 수는 사용하는 글꼴과 언어로 확인합니다.",
+      "일반 블록이 줄바꿈 없는 내용 너비보다 커지지 않게 합니다. 너비가 자동인 짧은 설명에 적합합니다."
+    ],
+    "th": [
+      "เลือกค่าสูงสุด",
+      "ยกเลิกขอบเขตบน โดย `width` ที่กำหนดไว้ วิธีคำนวณเค้าโครง และขนาดขั้นต่ำยังมีผล",
+      "ให้พอดีกับบล็อกอ้างอิงที่ความกว้างเปลี่ยนได้ เหมาะกับกราฟหรือรูปภาพที่กว้างตามธรรมชาติมาก",
+      "หยุดภาพขนาดย่อไม่ให้ใหญ่เกินขนาดคงที่ แต่ยังต้องมีวิธีให้หดเมื่ออยู่ในช่องที่แคบกว่า",
+      "ใช้ขนาดตัวอักษรของรากเพื่อเพิ่มขีดจำกัดของแผงเมื่อผู้อ่านเพิ่มขนาดข้อความเริ่มต้น",
+      "จำกัดความยาวบรรทัดตามความกว้างที่เลขศูนย์ใช้ ตรวจจำนวนตัวอักษรจริงกับแบบอักษรและภาษาที่ใช้",
+      "ไม่ให้บล็อกทั่วไปกว้างเกินเนื้อหาเมื่อไม่ตัดบรรทัด เหมาะกับคำบรรยายสั้นที่มีความกว้างอัตโนมัติ"
+    ],
+    "source": "https://www.w3.org/TR/css-sizing-3/#max-size-properties"
+  },
+  {
+    "id": "center-the-content",
+    "en": [
+      "Center the capped box and keep side gutters",
+      "A maximum alone does not align a box. A normal block with automatic width and zero margins will use the available line until it hits its maximum. Extra space then remains at the end of the line. Set both inline margins to `auto` to share it.",
+      "In this layout the wrapper reserves `16px` on both sides. Inside a `960px` space it offers `928px` to the article. The article stops at `720px` and splits the surplus into two `104px` margins. Its text starts `120px` from the outer edge. At `360px` the wrapper offers just `328px`. The article takes that width and the original gutters remain."
+    ],
+    "tw": [
+      "讓受限的盒子置中並保留兩側間距",
+      "單靠上限不會讓盒子置中。自動寬度、外距為零的一般區塊會利用整行空間，直到達到最大寬度。多出的空間會留在行末。將行內兩側的外距都設為 `auto` 就能平分這些空間。",
+      "這個版面的外層元素會在兩側各保留 `16px`。當外部空間寬 `960px`，它會提供 `928px` 給文章。文章在 `720px` 停下，剩餘的空間分成兩側各 `104px` 的外距。文字起點距離外緣 `120px`。當外部寬度降到 `360px`，外層只提供 `328px`。文章就佔用這個寬度，原本的兩側間距仍會保留。"
+    ],
+    "cn": [
+      "让受限的盒子居中并保留两侧间距",
+      "单靠上限不会让盒子居中。自动宽度、外边距为零的普通块会利用整行空间，直到达到最大宽度。多出的空间会留在行尾。将行内两侧的外边距都设为 `auto` 就能平分这些空间。",
+      "这个布局的外层元素会在两侧各保留 `16px`。当外部空间宽 `960px`，它会提供 `928px` 给文章。文章在 `720px` 停下，剩余空间分成两侧各 `104px` 的外边距。文字起点距离外缘 `120px`。当外部宽度降到 `360px`，外层只提供 `328px`。文章就占用这个宽度，原本的两侧间距仍会保留。"
+    ],
+    "ja": [
+      "上限のあるボックスを中央に置き余白を残す",
+      "上限だけではボックスは中央に来ません。自動幅でマージンがゼロの通常ブロックは、最大幅に達するまで行を使います。余った空間は行末側に残ります。インライン方向の両マージンに `auto` を指定すると均等に分けられます。",
+      "このレイアウトでは外側の要素が左右に `16px` ずつ確保します。幅 `960px` なら記事に使えるのは `928px` です。記事は `720px` で止まり、余りが左右各 `104px` のマージンになります。文字は外端から `120px` の位置から始まります。幅 `360px` では内側は `328px` だけです。記事はその幅を使い、元の両端の間隔は残ります。"
+    ],
+    "ko": [
+      "제한된 상자를 가운데 놓고 양옆 간격 남기기",
+      "상한만으로는 상자가 가운데 정렬되지 않습니다. 너비가 자동이고 바깥 여백이 0인 일반 블록은 최대 너비에 이를 때까지 한 줄을 씁니다. 남는 공간은 줄 끝에 생깁니다. 인라인 양쪽 바깥 여백을 `auto`로 설정해 나눌 수 있습니다.",
+      "이 레이아웃의 바깥 요소는 양쪽에 각각 `16px`을 남깁니다. 전체 공간이 `960px`이면 본문에 `928px`을 제공합니다. 본문은 `720px`에서 멈추고 남은 공간은 양쪽에 각각 `104px`의 바깥 여백으로 나뉩니다. 글자는 바깥 경계에서 `120px` 떨어진 곳에서 시작합니다. 전체가 `360px`이면 제공하는 공간은 `328px`뿐입니다. 본문은 그 너비를 채우고 원래의 양옆 간격은 남습니다."
+    ],
+    "th": [
+      "จัดกล่องที่จำกัดความกว้างไว้กลางและเว้นที่ด้านข้าง",
+      "ค่าสูงสุดอย่างเดียวไม่จัดกล่องให้อยู่กึ่งกลาง บล็อกทั่วไปที่กว้างอัตโนมัติและมีระยะขอบนอกเป็นศูนย์จะใช้พื้นที่บรรทัดจนถึงความกว้างสูงสุด ส่วนเกินจะอยู่ท้ายบรรทัด กำหนดระยะขอบนอกทั้งสองด้านตามแกนอินไลน์เป็น `auto` เพื่อแบ่งพื้นที่นี้",
+      "ตัวครอบในเค้าโครงนี้เว้นที่ด้านละ `16px` เมื่อมีพื้นที่กว้าง `960px` จึงเหลือให้บทความ `928px` บทความหยุดที่ `720px` แล้วแบ่งส่วนเกินเป็นระยะขอบนอกด้านละ `104px` ข้อความเริ่มห่างขอบนอก `120px` เมื่อกว้าง `360px` ตัวครอบเหลือพื้นที่เพียง `328px` บทความใช้ความกว้างนั้นและยังมีระยะเว้นด้านข้างเดิม"
+    ],
+    "css": ".page {\n  padding-inline: 16px;\n}\n.page > article {\n  max-width: 720px;\n  margin-inline: auto;\n}",
+    "html": "<div class=\"page\">\n  <article>Field notes</article>\n</div>"
+  },
+  {
+    "id": "property-or-query",
+    "en": [
+      "A width limit or a condition?",
+      "The phrase `max-width` also appears in media queries. A declaration limits the selected box. A condition such as `@media (max-width: 40rem)` tests the viewport and decides whether the declarations inside apply. It never imposes that width on its own.",
+      "Put a small signup form inside a narrow sidebar on a wide desktop. The panel’s percentage limit can adjust to the sidebar even while that viewport condition is false. If the form should also switch from two columns to one according to the sidebar’s width, make the sidebar a query container. The following rule keeps the form bounded at either column count.",
+      "Leave the browser window wide and edit only `.sidebar`. With a root font size of `16px`, try a width of `383px` and then `384px`. That extra pixel reaches `24rem`, moving the button beside the input. Widen the sidebar to `512px` and the form stops growing at its requested `30rem`, or `480px`."
+    ],
+    "tw": [
+      "寬度上限或判斷條件？",
+      "媒體查詢裡也會出現 `max-width`。宣告會限制選取的盒子。像 `@media (max-width: 40rem)` 這類條件則會測試檢視區，決定是否套用裡面的宣告。條件本身不會強制盒子採用該寬度。",
+      "在寬螢幕桌面上，將小型註冊表單放進狹窄的側欄。即使檢視區條件不成立，面板的百分比上限仍可配合側欄調整。若表單也要依側欄寬度在兩欄與單欄間切換，可將側欄設為查詢容器。以下規則讓兩種欄數的表單都維持寬度上限。",
+      "保持瀏覽器視窗的寬度，只改 `.sidebar`。根元素字級為 `16px` 時，先將側欄寬度設為 `383px`，再改成 `384px`。多出的一個像素讓側欄達到 `24rem`，按鈕會移到輸入欄位旁。繼續加寬到 `512px`，表單會在指定的 `30rem` 停下，也就是 `480px`。"
+    ],
+    "cn": [
+      "宽度上限还是判断条件？",
+      "媒体查询里也会出现 `max-width`。声明会限制选中的盒子。像 `@media (max-width: 40rem)` 这样的条件则会测试视口，决定是否应用里面的声明。条件本身不会强制盒子采用该宽度。",
+      "在宽屏桌面上，将小型注册表单放进狭窄的侧栏。即使视口条件不成立，面板的百分比上限仍可适应侧栏调整。若表单也要根据侧栏宽度在两列与单列间切换，可将侧栏设为查询容器。以下规则让两种列数的表单都保持宽度上限。",
+      "保持浏览器窗口的宽度，只改 `.sidebar`。根元素字号为 `16px` 时，先将侧栏宽度设为 `383px`，再改成 `384px`。多出的一个像素让侧栏达到 `24rem`，按钮会移到输入框旁。继续加宽到 `512px`，表单会在指定的 `30rem` 停下，也就是 `480px`。"
+    ],
+    "ja": [
+      "幅の制限と条件の違い",
+      "`max-width` はメディアクエリーにも出てきます。宣言は対象のボックスを制限します。`@media (max-width: 40rem)` などの条件はビューポートを調べ、中の宣言を適用するか決めます。条件自体がその幅を強制することはありません。",
+      "広いデスクトップ画面の狭いサイドバーに小さな登録フォームを置きます。ビューポートの条件が偽でも、パーセント指定の上限はサイドバーに合わせて変化できます。フォームをサイドバーの幅に応じて 2 列と 1 列で切り替えるなら、サイドバーをクエリーコンテナーにします。次の規則はどちらの列数でもフォームの幅を制限します。",
+      "ブラウザーのウィンドウは広いまま、`.sidebar` だけを変えます。ルートの文字サイズが `16px` なら、幅を `383px` から `384px` にすると、ちょうど `24rem` に達してボタンが入力欄の横に移ります。サイドバーを `512px` に広げてもフォームは指定幅の `30rem`、つまり `480px` で止まります。"
+    ],
+    "ko": [
+      "너비 상한과 조건의 차이",
+      "`max-width`는 미디어 쿼리에도 등장합니다. 선언은 선택한 상자를 제한합니다. `@media (max-width: 40rem)` 같은 조건은 뷰포트를 검사해 안쪽 선언의 적용 여부를 정합니다. 조건 자체로 해당 너비를 강제하지는 않습니다.",
+      "넓은 데스크톱 화면에서 좁은 사이드바에 작은 가입 폼을 넣습니다. 뷰포트 조건이 거짓이어도 패널의 백분율 상한은 사이드바에 맞춰 달라질 수 있습니다. 사이드바 너비에 따라 폼을 두 열과 한 열 사이에서 전환하려면 사이드바를 쿼리 컨테이너로 만듭니다. 다음 규칙은 어느 열 개수에서나 폼 너비를 제한합니다.",
+      "브라우저 창은 넓게 두고 `.sidebar`만 조정합니다. 루트 글꼴 크기가 `16px`일 때 너비를 `383px`에서 `384px`로 늘리면 딱 `24rem`에 도달해 버튼이 입력란 옆으로 옮겨집니다. 사이드바를 `512px`로 넓혀도 폼은 지정한 너비인 `30rem`, 즉 `480px`에서 멈춥니다."
+    ],
+    "th": [
+      "ขีดจำกัดความกว้างหรือเงื่อนไข",
+      "`max-width` ยังพบได้ในมีเดียคิวรี เมื่อเป็นการประกาศจะจำกัดกล่องที่เลือก ส่วนเงื่อนไขอย่าง `@media (max-width: 40rem)` จะตรวจวิวพอร์ตเพื่อตัดสินว่าจะใช้การประกาศภายในหรือไม่ ตัวเงื่อนไขเองไม่บังคับให้กล่องกว้างเท่านั้น",
+      "ลองวางฟอร์มลงทะเบียนขนาดเล็กในแถบด้านข้างแคบบนจอเดสก์ท็อปกว้าง ขีดจำกัดแบบเปอร์เซ็นต์ของแผงยังปรับตามแถบได้แม้เงื่อนไขวิวพอร์ตเป็นเท็จ หากต้องการให้ฟอร์มสลับระหว่างสองคอลัมน์กับคอลัมน์เดียวตามความกว้างของแถบ ให้กำหนดแถบเป็นคอนเทนเนอร์สำหรับคิวรี กฎนี้จำกัดความกว้างฟอร์มไว้ทั้งสองกรณี",
+      "คงหน้าต่างเบราว์เซอร์ให้กว้างแล้วปรับเฉพาะ `.sidebar` เมื่อขนาดตัวอักษรที่รากเป็น `16px` ลองตั้งความกว้างเป็น `383px` แล้วเปลี่ยนเป็น `384px` อีกหนึ่งพิกเซลนี้ทำให้ถึง `24rem` พอดี ปุ่มจึงย้ายไปข้างช่องกรอก เมื่อขยายแถบเป็น `512px` ฟอร์มจะหยุดที่ความกว้างที่ระบุไว้คือ `30rem` หรือ `480px`"
+    ],
+    "css": ".sidebar { container-type: inline-size; }\n.signup {\n  display: grid;\n  width: 30rem;\n  max-width: 100%;\n  gap: 0.75rem;\n}\n.signup > input { min-width: 0; }\n@container (min-width: 24rem) {\n  .signup { grid-template-columns: minmax(0, 1fr) auto; }\n}",
+    "html": "<aside class=\"sidebar\">\n  <form class=\"signup\">\n    <input type=\"email\" aria-label=\"Email\">\n    <button type=\"button\">Join</button>\n  </form>\n</aside>",
+    "source": "https://www.w3.org/TR/mediaqueries-4/#width"
+  },
+  {
+    "id": "still-too-wide",
+    "en": [
+      "When the box still looks too wide",
+      "First compare the selected element’s border box with its parent’s content box. If the border is wider, check `box-sizing`. In the preview, restoring `content-box` makes the limit apply before padding. The border box grows to `152px`. Try an explicit `min-width: 160px` under the original border-box rule. This time the minimum outweighs the `140px` maximum.",
+      "If both edges fit, look inside. A descendant with a fixed width, a wide table or an unbroken identifier can still overflow a capped wrapper. Apply a separate constraint to the offending child or allow wrapping. For a table that needs all its columns, keep horizontal scrolling local and check the last column with the keyboard."
+    ],
+    "tw": [
+      "看起來還是太寬時",
+      "先比較選取元素的邊框盒和父元素的內容盒。若邊框較寬，請檢查 `box-sizing`。在預覽中恢復 `content-box`，就會先套用上限再加內距，邊框盒會增至 `152px`。切回原本的邊框盒規則，再試著加上 `min-width: 160px`。這次最小寬度會優先於 `140px` 的上限。",
+      "如果兩側邊緣都放得下，請往內檢查。固定寬度的子孫元素、寬表格或不能斷行的識別碼都可能溢出已限制寬度的外層。請對造成問題的子元素另外設定限制，或允許換行。若表格需要保留所有欄位，讓橫向捲動只發生在表格區域，並用鍵盤確認能看到最後一欄。"
+    ],
+    "cn": [
+      "看起来还是太宽时",
+      "先比较所选元素的边框盒和父元素的内容盒。若边框较宽，请检查 `box-sizing`。在预览中恢复 `content-box`，就会先应用上限再加内边距，边框盒会增至 `152px`。切回原来的边框盒规则，再试着加上 `min-width: 160px`。这次最小宽度会优先于 `140px` 的上限。",
+      "如果两侧边缘都放得下，请向内检查。固定宽度的后代元素、宽表格或无法断行的标识符都可能溢出已限制宽度的外层。请对造成问题的子元素另外设置限制，或允许换行。若表格需要保留所有列，让横向滚动只发生在表格区域，并用键盘确认能看到最后一列。"
+    ],
+    "ja": [
+      "まだ広すぎるときの確認",
+      "選択した要素の境界ボックスと親の内容ボックスを比べます。境界ボックスの方が広ければ `box-sizing` を確認します。プレビューで `content-box` に戻すと上限の適用後にパディングが加わり、境界ボックスは `152px` に広がります。元の境界ボックス基準で `min-width: 160px` を指定すると、今度は最小幅が上限の `140px` より優先します。",
+      "両端が収まる場合は中を見ます。固定幅の子孫、広い表、折り返せない識別子は上限を設けた親からはみ出すことがあります。原因の子に別途制限を設けるか折り返しを許可します。全列が必要な表では横スクロールを表の領域に限り、最後の列をキーボードで表示できるか確認します。"
+    ],
+    "ko": [
+      "상자가 여전히 넓어 보일 때",
+      "선택한 요소의 테두리 상자와 부모의 내용 상자를 비교하세요. 테두리 상자가 더 넓으면 `box-sizing`을 확인합니다. 미리보기에서 `content-box`로 되돌리면 상한을 적용한 뒤 안쪽 여백을 더하므로 테두리 상자가 `152px`로 늘어납니다. 원래 테두리 상자 규칙에서 `min-width: 160px`을 지정하면 이번에는 최소 너비가 `140px` 상한에 우선합니다.",
+      "양쪽 끝이 모두 들어가면 안을 보세요. 고정 너비의 자손, 넓은 표, 끊기지 않는 식별자가 제한된 부모를 벗어날 수 있습니다. 원인이 되는 자식에 별도 제한을 주거나 줄바꿈을 허용하세요. 모든 열이 필요한 표라면 표 영역만 가로로 스크롤되게 하고 키보드로 마지막 열을 확인합니다."
+    ],
+    "th": [
+      "เมื่อกล่องยังดูกว้างเกินไป",
+      "เทียบกล่องถึงเส้นขอบขององค์ประกอบที่เลือกกับกล่องเนื้อหาขององค์ประกอบแม่ หากกว้างกว่า ให้ตรวจ `box-sizing` เมื่อคืนค่า `content-box` ในตัวอย่าง ระบบจะบวกระยะขอบในหลังใช้ค่าสูงสุด กล่องถึงเส้นขอบจึงกว้างขึ้นเป็น `152px` ลองใช้ `min-width: 160px` กับกฎกล่องถึงเส้นขอบเดิม คราวนี้ค่าต่ำสุดมีผลเหนือค่าสูงสุด `140px`",
+      "ถ้าขอบทั้งสองด้านอยู่ในกรอบ ให้ดูด้านใน องค์ประกอบลูกหลานที่กว้างคงที่ ตารางกว้าง หรือรหัสที่ตัดบรรทัดไม่ได้อาจล้นตัวครอบที่จำกัดขนาดแล้ว จำกัดขนาดองค์ประกอบลูกที่เป็นต้นเหตุแยกต่างหากหรืออนุญาตให้ตัดบรรทัด หากตารางต้องมีทุกคอลัมน์ ให้เลื่อนแนวนอนเฉพาะบริเวณตารางและตรวจคอลัมน์สุดท้ายด้วยแป้นพิมพ์"
+    ]
+  }
+]

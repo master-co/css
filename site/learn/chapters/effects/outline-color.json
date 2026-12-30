@@ -1,0 +1,118 @@
+[
+  {
+    "id": "follow-or-separate",
+    "keys": [
+      "currentColor",
+      "teal",
+      "revert"
+    ],
+    "en": [
+      "Connect the ring to the text or give it its own color",
+      "The ring uses the arrow’s `color`. Change the arrow from purple to blue and the ring follows it, even if that text color came from a parent. For this solid line the initial `auto` in CSS UI Level 4 resolves to `currentColor`. Some browsers reject an explicit `outline-color: auto`, so use `currentColor` directly.",
+      "An explicit named color keeps the ring independent of the arrow. Change the text again and inspect the outside edge to see the difference.",
+      "Roll back the author’s color choice to the winning user or browser value. On this plain span that can look just like `currentColor`. A control with its own browser focus styling may give a different result."
+    ],
+    "tw": [
+      "讓外框跟隨文字或獨立配色",
+      "外框採用箭頭的 `color`。將箭頭從紫色改為藍色，外框會跟著變。即使文字顏色繼承自父元素也一樣。依照 CSS UI Level 4，實線的初始顏色 `auto` 會算成 `currentColor`。部分瀏覽器不接受直接寫 `outline-color: auto`，建議明確指定 `currentColor`。",
+      "明確指定具名顏色，外框就能獨立於箭頭。再改一次文字顏色，觀察外緣的差別。",
+      "撤回作者指定的顏色，採用生效的使用者或瀏覽器值。在這個一般 span 上，看起來可能與 `currentColor` 相同。若控制項有瀏覽器自己的焦點樣式，結果可能不同。"
+    ],
+    "cn": [
+      "让轮廓跟随文字或独立配色",
+      "轮廓采用箭头的 `color`。将箭头从紫色改为蓝色，轮廓会跟着变。即使文字颜色继承自父元素也一样。根据 CSS UI Level 4，实线的初始颜色 `auto` 会计算为 `currentColor`。部分浏览器不接受直接写 `outline-color: auto`，建议明确指定 `currentColor`。",
+      "明确指定命名颜色，轮廓就能独立于箭头。再改一次文字颜色，观察外边缘的差别。",
+      "撤销作者指定的颜色，采用生效的用户或浏览器值。在这个普通 span 上，看起来可能与 `currentColor` 相同。如果控件有浏览器自己的焦点样式，结果可能不同。"
+    ],
+    "ja": [
+      "文字に合わせるか独立した色にするか",
+      "リングは矢印の `color` を使います。矢印を紫から青に変えるとリングも変わります。文字色を親から継承した場合も同じです。CSS UI Level 4 では、実線のとき初期値 `auto` の計算値は `currentColor` です。`outline-color: auto` を受け付けないブラウザーもあるので、`currentColor` を直接指定します。",
+      "名前付きの色を明示すると矢印とは独立してリングの色を保てます。文字色をもう一度変えて外側の辺を比べます。",
+      "制作者の色指定を戻し、利用者やブラウザーの有効な値を使います。例の通常の span では `currentColor` と同じに見えます。ブラウザー独自のフォーカス表示を持つ操作部では結果が異なることがあります。"
+    ],
+    "ko": [
+      "글자색을 따를지 별도로 정할지 선택하기",
+      "고리는 화살표의 `color`를 사용합니다. 화살표를 보라색에서 파란색으로 바꾸면 고리도 바뀝니다. 부모 요소에서 상속한 글자색도 마찬가지입니다. CSS UI Level 4에 따르면 실선일 때 초깃값 `auto`는 `currentColor`로 계산됩니다. `outline-color: auto`를 지원하지 않는 브라우저도 있으므로 `currentColor`를 직접 지정하세요.",
+      "이름 있는 색을 명시하면 고리 색은 화살표와 독립적입니다. 글자색을 다시 바꾸고 바깥 가장자리를 비교하세요.",
+      "작성자의 색 지정을 되돌려 적용 가능한 사용자 또는 브라우저 값을 사용합니다. 이 일반 span에서는 `currentColor`와 같아 보일 수 있습니다. 브라우저 고유의 포커스 스타일이 있는 컨트롤은 결과가 다를 수 있습니다."
+    ],
+    "th": [
+      "เลือกให้วงตามสีข้อความหรือใช้สีแยก",
+      "วงใช้ `color` ของลูกศร เปลี่ยนลูกศรจากสีม่วงเป็นสีน้ำเงิน วงจะเปลี่ยนตามแม้สีข้อความจะสืบทอดจากองค์ประกอบแม่ ตาม CSS UI Level 4 เมื่อใช้เส้นทึบ ค่าเริ่มต้น `auto` จะคำนวณเป็น `currentColor` บางเบราว์เซอร์ไม่รองรับการระบุ `outline-color: auto` จึงควรใช้ `currentColor` โดยตรง",
+      "การระบุชื่อสีโดยตรงทำให้สีวงเป็นอิสระจากลูกศร เปลี่ยนสีข้อความอีกครั้งแล้วตรวจขอบด้านนอกเพื่อดูความต่าง",
+      "ย้อนการเลือกสีของผู้เขียนกลับไปใช้ค่าของผู้ใช้หรือเบราว์เซอร์ที่มีผล สำหรับ span ธรรมดานี้อาจดูเหมือน `currentColor` ตัวควบคุมที่มีสไตล์โฟกัสเฉพาะของเบราว์เซอร์อาจให้ผลต่างออกไป"
+    ]
+  },
+  {
+    "id": "two-surfaces",
+    "en": [
+      "Test both sides of a dark button",
+      "A dark button with white text makes the risk of `currentColor` easy to see. A white ring drawn on the white page around it disappears. Set a blue outline for this surface while keeping the white label.",
+      "If the new color seems to have no effect, inspect `outline-style`. With `none` no line is drawn. With `auto` the browser can choose its own appearance. Use a solid line to isolate the color, then verify keyboard focus with forced colors enabled where available."
+    ],
+    "tw": [
+      "比較深色按鈕內外的底色",
+      "用深色按鈕搭配白字，很容易看出 `currentColor` 的風險。白色外框畫在周圍的白色頁面上就會消失。在這個底色上可以改用藍色外框，保留白色標籤。",
+      "若新顏色似乎沒有作用，請檢查 `outline-style`。`none` 不會畫線，`auto` 則允許瀏覽器決定外觀。先用實線單獨測試顏色。若環境支援，再開啟強制色彩檢查鍵盤焦點。"
+    ],
+    "cn": [
+      "比较深色按钮内外的底色",
+      "用深色按钮搭配白字，很容易看出 `currentColor` 的风险。白色轮廓画在周围的白色页面上就会消失。在这个底色上可以改用蓝色轮廓，保留白色标签。",
+      "如果新颜色似乎没有作用，请检查 `outline-style`。`none` 不会画线，`auto` 则允许浏览器决定外观。先用实线单独测试颜色。如果环境支持，再开启强制颜色检查键盘焦点。"
+    ],
+    "ja": [
+      "暗いボタンの内外で色を確認する",
+      "暗いボタンに白い文字を置くと `currentColor` の注意点が分かります。白いリングを周囲の白いページ上に描くと見えません。この面では文字を白に保ち、アウトラインを青にします。",
+      "色が変わらなければ `outline-style` を確認します。`none` は線を描かず、`auto` はブラウザーが外観を選べます。まず実線で色だけを試し、利用できれば強制カラーでもキーボードフォーカスを確認します。"
+    ],
+    "ko": [
+      "어두운 버튼의 안팎 색 확인하기",
+      "어두운 버튼에 흰 글자를 쓰면 `currentColor`의 위험이 쉽게 드러납니다. 흰 페이지 위에 그리는 흰 고리는 보이지 않습니다. 이 배경에는 글자색을 흰색으로 유지하고 파란 외곽선을 지정합니다.",
+      "새 색이 적용되지 않는 것 같다면 `outline-style`을 확인합니다. `none`은 선을 그리지 않고 `auto`는 브라우저가 모양을 선택할 수 있습니다. 실선으로 색만 확인하고 가능하다면 강제 색상에서 키보드 포커스도 확인합니다."
+    ],
+    "th": [
+      "ตรวจสีทั้งด้านในและด้านนอกปุ่มสีเข้ม",
+      "ปุ่มสีเข้มที่มีข้อความสีขาวทำให้เห็นข้อควรระวังของ `currentColor` ได้ง่าย วงสีขาวที่วาดบนหน้าสีขาวรอบปุ่มจะมองไม่เห็น ใช้เส้นรอบนอกสีน้ำเงินสำหรับพื้นนี้แล้วคงข้อความสีขาวไว้",
+      "หากสีใหม่ดูเหมือนไม่มีผล ให้ตรวจ `outline-style` เมื่อใช้ `none` จะไม่มีเส้น ส่วน `auto` ให้เบราว์เซอร์เลือกรูปลักษณ์ได้ ใช้เส้นทึบเพื่อทดสอบสีแยก แล้วตรวจโฟกัสจากแป้นพิมพ์ในโหมดบังคับสีหากมี"
+    ],
+    "css": ".page { background: white; padding: 12px; }\n.buy {\n  background: #153453;\n  color: white;\n  border: 1px solid currentColor;\n  padding: 8px 16px;\n}\n.buy:focus-visible {\n  outline: 3px solid;\n  outline-color: #0754a2;\n  outline-offset: 3px;\n}",
+    "html": "<div class=\"page\"><button type=\"button\" class=\"buy\">Reserve</button></div>",
+    "source": "https://drafts.csswg.org/css-ui-3/#outline-style"
+  },
+  {
+    "id": "two-tone-ring",
+    "en": [
+      "Reuse one focus ring on two toolbars",
+      "Press Tab to move between the zoom buttons. Against white, the black outline stands out. Against black, look for the white edge growing from 1px to 4px. A white `box-shadow` extends the border by 3px to meet the outline. The solid backgrounds make it easy to see which part of the ring appears on focus.",
+      "Keep both layers. In forced colors mode the browser can suppress shadows and replace `outline-color` with a system color. Check that you can still follow focus without the shadow. On photos, inspect the ring over several crops because contrast can vary along the edge."
+    ],
+    "tw": [
+      "在兩種工具列共用雙色焦點框",
+      "按 Tab 在兩個縮放按鈕間移動。白底上能清楚看見黑色外框。換成黑底，注意白邊會從 1px 加粗到 4px。白色 `box-shadow` 讓邊框向外延伸 3px，剛好接上外框。透過純色背景，很容易看出取得焦點時哪一段特別醒目。",
+      "兩層都要保留。在強制色彩模式下，瀏覽器可能移除陰影，把 `outline-color` 換成系統色。確認沒有陰影時仍看得出焦點在哪裡。若底圖是照片，請換幾種裁切方式檢查，因為外框各處的對比可能不同。"
+    ],
+    "cn": [
+      "在两种工具栏上共用双色焦点框",
+      "按 Tab 在两个缩放按钮之间移动。白底上能清楚看见黑色轮廓。换成黑底，注意白边会从 1px 加粗到 4px。白色 `box-shadow` 让边框向外延伸 3px，刚好接上轮廓。通过纯色背景，很容易看出获得焦点时哪一部分特别醒目。",
+      "两层都要保留。在强制颜色模式下，浏览器可能移除阴影，把 `outline-color` 换成系统颜色。确认没有阴影时仍看得出焦点在哪里。如果背景是照片，请换几种裁剪方式检查，因为轮廓各处的对比度可能不同。"
+    ],
+    "ja": [
+      "背景の違うツールバーで同じフォーカスリングを使う",
+      "Tab キーで 2 つのズームボタンの間を移動します。白い背景では黒いアウトラインが目立ちます。黒い背景では白い縁が 1px から 4px に太くなるのを確認してください。白い `box-shadow` がボーダーの外に 3px 広がり、アウトラインに接します。単色の背景ならフォーカス時にどの部分が目立つかを見分けやすくなります。",
+      "両方を残します。強制カラーモードではブラウザーが影を消し、`outline-color` をシステムカラーに置き換えることがあります。影がなくてもフォーカスを追えるか確認します。写真の上では縁に沿ってコントラストが変わるため、切り抜く位置を変えて試してください。"
+    ],
+    "ko": [
+      "두 도구 모음에서 같은 포커스 표시 쓰기",
+      "Tab 키로 두 확대·축소 버튼 사이를 이동하세요. 흰 배경에서는 검은 외곽선이 눈에 띕니다. 검은 배경에서는 흰 선이 1px에서 4px로 굵어집니다. 흰색 `box-shadow`가 테두리 밖으로 3px 뻗어 외곽선에 닿습니다. 단색 배경에서는 포커스를 받을 때 어느 부분이 도드라지는지 보기 쉽습니다.",
+      "두 부분을 모두 유지하세요. 강제 색상 모드에서는 브라우저가 그림자를 없애고 `outline-color`를 시스템 색으로 바꿀 수 있습니다. 그림자 없이도 포커스를 따라갈 수 있는지 확인하세요. 사진 위에서는 가장자리를 따라 대비가 달라질 수 있으므로 잘라 내는 위치를 바꿔 가며 확인하세요."
+    ],
+    "th": [
+      "ใช้วงโฟกัสเดียวกันกับแถบเครื่องมือสองสี",
+      "กด Tab เพื่อเลื่อนระหว่างปุ่มซูมทั้งสอง บนพื้นขาวจะเห็นเส้นรอบนอกสีดำเด่นชัด บนพื้นดำให้สังเกตขอบขาวที่หนาขึ้นจาก 1px เป็น 4px เงาสีขาวจาก `box-shadow` ยื่นออกจากเส้นขอบ 3px จนชิดเส้นรอบนอก พื้นสีเดียวช่วยให้เห็นง่ายว่าส่วนใดเด่นขึ้นเมื่อได้รับโฟกัส",
+      "เก็บไว้ทั้งสองชั้น ในโหมดบังคับสี เบราว์เซอร์อาจปิดเงาและเปลี่ยน `outline-color` เป็นสีของระบบ ลองตรวจว่ายังมองตามโฟกัสได้เมื่อไม่มีเงา หากพื้นหลังเป็นภาพถ่าย ให้ลองครอบภาพหลายแบบเพราะความต่างของสีอาจเปลี่ยนไปตามแนวขอบ"
+    ],
+    "css": ".toolbar {\n  padding: 14px;\n  background: white;\n}\n.toolbar.dark {\n  background: black;\n}\n.tool {\n  appearance: none;\n  padding: 8px 16px;\n  background: #215996;\n  color: white;\n  border: 1px solid currentColor;\n}\n.tool:focus-visible {\n  box-shadow: 0 0 0 3px white;\n  outline: 3px solid;\n  outline-color: black;\n  outline-offset: 3px;\n}",
+    "html": "<div class=\"toolbar\">\n  <button class=\"tool\" type=\"button\" tabindex=\"0\">Zoom in</button>\n</div>\n<div class=\"toolbar dark\">\n  <button class=\"tool\" type=\"button\" tabindex=\"0\">Zoom out</button>\n</div>",
+    "source": "https://www.w3.org/WAI/WCAG22/Techniques/css/C40"
+  }
+]

@@ -1,0 +1,114 @@
+[
+  {
+    "id": "ring-geometry",
+    "keys": [
+      "-4px",
+      "6px",
+      "0"
+    ],
+    "en": [
+      "Locate both edges of the ring",
+      "Move the ring toward the content. On a straight section of this 3px line, the inner edge sits about 4px inside the tile and the outer edge about 1px inside. All of the blue shading behind the ring now belongs to the tile.",
+      "Leave a 6px strip of the page between the tile and the line. The far edge of a 3px outline is about 9px outside the tile. With `box-sizing: content-box`, the tile stays 122px wide including the padding.",
+      "Bring the line next to the border edge. The line still has its full thickness. Set `outline-width` to change that thickness separately."
+    ],
+    "tw": [
+      "找出外框內外兩道邊緣",
+      "讓外框往內容移動。看這條 3px 線的直線部分，內緣約在色塊內側 4px，外緣約在內側 1px。整道外框後面的藍色都來自色塊本身。",
+      "在色塊與線條間留出 6px 的頁面底色。3px 外框的最外緣約在色塊外側 9px 處。範例採用 `box-sizing: content-box`，色塊含內距仍寬 122px。",
+      "讓線條貼近邊框邊緣。線條仍保有完整粗細。要單獨改粗細，請設定 `outline-width`。"
+    ],
+    "cn": [
+      "找出轮廓内外两道边缘",
+      "让轮廓向内容移动。看这条 3px 线的直线部分，内边缘约在色块内侧 4px，外边缘约在内侧 1px。整道轮廓后面的蓝色都来自色块本身。",
+      "在色块与线条间留出 6px 的页面底色。3px 轮廓的最外边缘约在色块外侧 9px 处。示例采用 `box-sizing: content-box`，色块含内边距仍宽 122px。",
+      "让线条贴近边框边缘。线条仍保有完整粗细。要单独改粗细，请设置 `outline-width`。"
+    ],
+    "ja": [
+      "リングの内側と外側の位置を求める",
+      "内容の方へリングを移動します。この 3px の線の直線部分では内側の端がタイルの約 4px 内側、外側の端が約 1px 内側です。リングの下の青い面はすべてタイルの一部です。",
+      "タイルと線の間に 6px のページの色を見せます。3px のアウトラインの外端はタイルの約 9px 外です。`box-sizing: content-box` の場合、タイルの幅はパディング込みで 122px のままです。",
+      "線をボーダーの端に隣接させます。線の太さは変わりません。太さだけを変えるには `outline-width` を指定します。"
+    ],
+    "ko": [
+      "고리 안팎의 위치 찾기",
+      "고리를 내용 쪽으로 옮깁니다. 이 3px 선의 직선 부분에서 안쪽 가장자리는 타일 안으로 약 4px, 바깥쪽 가장자리는 약 1px 들어옵니다. 고리 뒤에 있는 파란색은 전부 타일 자체의 색입니다.",
+      "타일과 선 사이에 페이지 바탕이 6px 보이도록 합니다. 3px 외곽선의 먼 쪽은 타일 밖으로 약 9px 나갑니다. 예제처럼 `box-sizing: content-box`를 쓰면 타일 너비는 패딩을 포함해 여전히 122px입니다.",
+      "선을 테두리 가장자리에 붙입니다. 선 두께는 유지됩니다. 두께만 바꾸려면 `outline-width`를 지정합니다."
+    ],
+    "th": [
+      "หาตำแหน่งขอบทั้งสองของวง",
+      "เลื่อนวงเข้าหาเนื้อหา ตามแนวตรงของเส้นหนา 3px ขอบในอยู่ลึกเข้าไปในแผ่นสีฟ้าประมาณ 4px และขอบนอกอยู่ลึกเข้าไปประมาณ 1px พื้นสีฟ้าใต้เส้นทั้งวงจึงมาจากแผ่นนั้นเอง",
+      "เว้นให้เห็นพื้นหลังของหน้า 6px ระหว่างแผ่นสีฟ้ากับเส้น ขอบนอกของเส้นหนา 3px อยู่พ้นแผ่นสีฟ้าประมาณ 9px เมื่อใช้ `box-sizing: content-box` แผ่นสีฟ้ายังกว้าง 122px รวมระยะห่างด้านใน",
+      "นำเส้นมาอยู่ชิดขอบของกล่อง เส้นยังหนาเท่าเดิม หากต้องการเปลี่ยนเฉพาะความหนา ให้กำหนด `outline-width`"
+    ]
+  },
+  {
+    "id": "inset-photo-control",
+    "en": [
+      "Keep a focus ring inside a thumbnail",
+      "A thumbnail button can sit flush against the edge of a cropped image strip. A positive offset may put the line outside the visible area. Try a 3px outline with a −6px offset. That leaves about 3px of the thumbnail visible beyond the line.",
+      "An inward ring now crosses the image. Choose its color against the parts of the image that sit under it. If photographs vary widely, put the ring on a solid frame instead and leave room for it inside the crop."
+    ],
+    "tw": [
+      "讓焦點環留在縮圖內",
+      "縮圖按鈕可能緊貼被裁切的圖片列邊緣。正的偏移距離可能讓線條落在可見區域之外。試著用 3px 外框搭配 −6px 偏移，線條外側還會露出約 3px 的縮圖。",
+      "往內移的外框會跨過圖片。請根據線條所在區域的圖片顏色選擇外框顏色。若各張照片差異很大，可以把外框畫在實色框架上，在裁切範圍內為它留空間。"
+    ],
+    "cn": [
+      "让焦点环留在缩略图内",
+      "缩略图按钮可能紧贴被裁剪的图片行边缘。正的偏移距离可能让线条落在可见区域之外。试着用 3px 轮廓搭配 −6px 偏移，线条外侧还会露出约 3px 的缩略图。",
+      "向内移动的轮廓会跨过图片。请根据线条所在区域的图片颜色选择轮廓颜色。如果各张照片差异很大，可以把轮廓画在实色框架上，在裁剪区域内为它留空间。"
+    ],
+    "ja": [
+      "サムネイルの内側にリングを収める",
+      "画像の帯を切り抜いた端にサムネイルボタンをぴったり置くと、正のオフセットでは線が外に出て見えないことがあります。3px の線に −6px のオフセットを試します。線の外側に約 3px のサムネイルが見えます。",
+      "内側に移すと線は画像に重なります。線の下に来る部分に合わせて色を選びます。写真ごとに大きく異なるなら単色の枠に線を置き、切り抜きの内側にその分の余地を残します。"
+    ],
+    "ko": [
+      "섬네일 안에 포커스 링 유지하기",
+      "섬네일 버튼이 잘린 이미지 띠의 가장자리에 붙을 수 있습니다. 오프셋이 양수이면 선이 보이는 영역 밖으로 나갈 수 있습니다. 3px 외곽선에 −6px 오프셋을 사용해 보세요. 선 바깥에 섬네일이 약 3px 보입니다.",
+      "안으로 옮긴 선은 이미지 위를 지나갑니다. 선 아래에 놓이는 부분에 맞춰 색을 고릅니다. 사진마다 크게 다르다면 단색 프레임에 고리를 그리고 잘린 영역 안에 그만큼의 공간을 남깁니다."
+    ],
+    "th": [
+      "เก็บวงโฟกัสไว้ในภาพย่อ",
+      "ปุ่มภาพย่ออาจชิดขอบแถบภาพที่ถูกตัดพอดี ระยะเลื่อนเป็นบวกอาจทำให้เส้นออกนอกพื้นที่มองเห็น ลองใช้เส้นรอบนอก 3px กับระยะเลื่อน −6px จะยังเห็นภาพย่อนอกเส้นประมาณ 3px",
+      "วงที่เลื่อนเข้าด้านในพาดผ่านภาพ เลือกสีให้ตัดกับบริเวณของภาพใต้เส้น หากแต่ละภาพต่างกันมาก ให้ใส่วงบนกรอบสีทึบและเผื่อพื้นที่ในขอบเขตที่ตัดไว้"
+    ],
+    "css": ".thumb {\n  width: 96px;\n  height: 64px;\n  background: linear-gradient(135deg, #0f3851, #285f61);\n  border: 0;\n}\n.thumb:focus-visible {\n  outline: 3px solid white;\n  outline-offset: -6px;\n}",
+    "html": "<button type=\"button\" class=\"thumb\" aria-label=\"Open dusk palette\"></button>"
+  },
+  {
+    "id": "budget-per-side",
+    "en": [
+      "Decide whether the gap is large enough",
+      "The offset is one length shared by every side. If a right neighbor is just 8px away, the example’s 6px gap plus a 3px ring would extend 1px into that neighbor. Reducing the offset to 3px leaves 2px clear.",
+      "Keep the size of the control in mind when using negative values. Pulling the line too far inward can cross the label. Test the smallest button at large text sizes and leave enough padding around its name."
+    ],
+    "tw": [
+      "算出各邊的間隙夠不夠",
+      "四邊共用同一個偏移長度。若右側相鄰項目只距離 8px，範例的 6px 間隙加上 3px 外框，會伸進旁邊的項目 1px。將偏移減至 3px，就能留下 2px 空白。",
+      "使用負值時要考慮控制項的大小。線條拉得太往內可能穿過標籤。請在放大文字後測試最小的按鈕，並在名稱周圍留足內距。"
+    ],
+    "cn": [
+      "算出各边的间隙够不够",
+      "四边共用同一个偏移长度。如果右侧相邻项目只相距 8px，示例的 6px 间隙加上 3px 轮廓，会伸进旁边的项目 1px。将偏移减至 3px，就能留下 2px 空白。",
+      "使用负值时要考虑控件的大小。线条拉得太靠内可能穿过标签。请在放大文字后测试最小的按钮，并在名称周围留足内边距。"
+    ],
+    "ja": [
+      "各辺の間隔が足りるか計算する",
+      "オフセットは四辺共通の長さ一つです。右隣のアイテムまで 8px なら、例の 6px の隙間と 3px のリングで隣に 1px 入り込みます。オフセットを 3px にすると 2px 空きます。",
+      "負の値では操作部の大きさにも注意します。内側に寄せすぎると線がラベルに重なります。最小のボタンで文字を拡大して試し、名前の周りに十分なパディングを確保します。"
+    ],
+    "ko": [
+      "각 변에 필요한 간격 계산하기",
+      "네 변의 오프셋은 모두 같습니다. 오른쪽 이웃까지 거리가 8px이면 예제의 간격 6px과 고리 두께 3px을 합쳐 이웃과 1px이 겹칩니다. 오프셋을 3px로 줄이면 2px이 남습니다.",
+      "음수를 쓸 때는 컨트롤 크기를 고려합니다. 너무 안으로 당기면 선이 레이블과 겹칩니다. 가장 작은 버튼에서 글자를 키워 시험하고 이름 주위에 안쪽 여백을 충분히 둡니다."
+    ],
+    "th": [
+      "คำนวณช่องว่างที่ต้องใช้ในแต่ละด้าน",
+      "ระยะเลื่อนใช้ความยาวเดียวกันทุกด้าน หากรายการด้านขวาห่างเพียง 8px ช่องว่าง 6px บวกเส้น 3px ในตัวอย่างจะล้ำเข้าไป 1px ลดระยะเลื่อนเป็น 3px จะเหลือช่องว่าง 2px",
+      "เมื่อใช้ค่าติดลบให้คำนึงถึงขนาดตัวควบคุม หากดึงเส้นเข้าด้านในมากไปอาจพาดทับป้าย ทดสอบปุ่มเล็กที่สุดเมื่อขยายตัวอักษร และเผื่อระยะห่างด้านในรอบชื่อให้พอ"
+    ]
+  }
+]

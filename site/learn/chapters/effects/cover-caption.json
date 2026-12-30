@@ -1,0 +1,106 @@
+[
+  {
+    "id": "shared-area",
+    "en": [
+      "Put both layers on the same grid lines",
+      "Keep the image and `figcaption` inside one `figure`. With `grid-area: 1 / 1` they start on the same row and column. In horizontal writing, `self-end` aligns the caption to the bottom of that row. Its normal inline stretch still gives the text a full-width backing.",
+      "When the artwork is `270px` wide, its `180 / 88` proportions give it a height of `132px`. A caption about `34px` tall can move roughly `98px` between the two edges. If the text is taller than the picture, the shared row can grow to fit the text."
+    ],
+    "tw": [
+      "讓兩層共用網格線",
+      "把圖片和 `figcaption` 放在同一個 `figure` 裡。指定 `grid-area: 1 / 1`，兩者就從同一列、同一欄開始。橫排時 `self-end` 將圖說對齊該列底部。行內方向仍會自然拉伸，讓文字底色鋪滿整個寬度。",
+      "圖寬 `270px` 時，依 `180 / 88` 的比例會高 `132px`。圖說若高約 `34px`，從頂端到下緣能移動約 `98px`。若文字比圖片還高，共用的列也可能增高以容納文字。"
+    ],
+    "cn": [
+      "让两层共用网格线",
+      "把图片和 `figcaption` 放在同一个 `figure` 里。指定 `grid-area: 1 / 1` 后，两者从同一行、同一列开始。横排时 `self-end` 将图注对齐该行底部。行内方向仍会自然拉伸，让文字底色铺满整个宽度。",
+      "图宽 `270px` 时，按 `180 / 88` 的比例会高 `132px`。图注若高约 `34px`，从顶部到底部能移动约 `98px`。若文字比图片还高，共用的行也可能增高以容纳文字。"
+    ],
+    "ja": [
+      "二つの層を同じグリッド線に置く",
+      "画像と `figcaption` を一つの `figure` に入れます。`grid-area: 1 / 1` を指定すると行と列の開始位置が揃います。横書きでは `self-end` がキャプションを行の下端に寄せます。インライン方向は通常どおり伸びるので背景は幅いっぱいになります。",
+      "絵の幅が `270px` で比率が `180 / 88` なら高さは `132px` です。高さ約 `34px` のキャプションは上下の端の間を約 `98px` 移動できます。文字が画像より高い場合は共有する行が文字に合わせて伸びることがあります。"
+    ],
+    "ko": [
+      "두 층을 같은 그리드 선에 놓기",
+      "이미지와 `figcaption`을 하나의 `figure` 안에 둡니다. `grid-area: 1 / 1`을 지정하면 같은 행과 열에서 시작합니다. 가로쓰기에서는 `self-end`가 캡션을 행의 아래쪽에 맞춥니다. 인라인 방향으로는 기본대로 늘어나 배경이 너비를 채웁니다.",
+      "그림 너비가 `270px`이고 비율이 `180 / 88`이면 높이는 `132px`입니다. 높이가 약 `34px`인 캡션은 위아래 끝 사이에서 약 `98px` 움직일 수 있습니다. 글이 이미지보다 높으면 공유하는 행이 글에 맞춰 커질 수 있습니다."
+    ],
+    "th": [
+      "ให้ทั้งสองชั้นใช้เส้นกริดเดียวกัน",
+      "วางภาพกับ `figcaption` ใน `figure` เดียวกัน เมื่อกำหนด `grid-area: 1 / 1` ทั้งคู่จะเริ่มที่แถวและคอลัมน์เดียวกัน ในการเขียนแนวนอน `self-end` จัดคำบรรยายชิดขอบล่างของแถว แนวข้อความยังยืดตามปกติจึงมีพื้นหลังเต็มความกว้าง",
+      "เมื่อภาพกว้าง `270px` สัดส่วน `180 / 88` ทำให้สูง `132px` คำบรรยายที่สูงประมาณ `34px` จะขยับจากขอบหนึ่งไปอีกขอบได้ราว `98px` ถ้าข้อความสูงกว่าภาพ แถวที่ใช้ร่วมกันอาจขยายตามข้อความ"
+    ],
+    "source": "https://drafts.csswg.org/css-grid-2/#z-order"
+  },
+  {
+    "id": "move-caption",
+    "en": [
+      "Move the caption below a narrow picture",
+      "Start with an ordinary second row. Only overlay the text when the containing figure has at least `20rem` available. A wide viewport might still have a narrow sidebar, so query the figure’s inline size. In a browser without container queries the two rows remain readable.",
+      "Use `z-index` on the caption to keep it above the art. A grid item accepts that stacking order without absolute positioning. If you add a corner control, check that the caption does not cover it when translated text wraps."
+    ],
+    "tw": [
+      "圖片變窄時讓圖說移到下方",
+      "先將圖說放在一般的第二列。只有外層圖框至少有 `20rem` 可用時才疊上文字。即使檢視區很寬，側欄仍可能很窄，因此查詢圖框的行內尺寸。不支援容器查詢的瀏覽器仍可閱讀兩列內容。",
+      "在圖說設定 `z-index`，讓它留在圖案上方。網格項目不用絕對定位就能套用堆疊順序。若在角落加入控制項，請確認譯文換行時圖說不會遮住它。"
+    ],
+    "cn": [
+      "图片变窄时让图注移到下方",
+      "先将图注放在普通的第二行。只有外层图框至少有 `20rem` 可用时才叠上文字。即使视口很宽，侧栏仍可能很窄，因此查询图框的行内尺寸。不支持容器查询的浏览器仍可阅读两行内容。",
+      "在图注上设置 `z-index`，让它留在图案上方。网格项无需绝对定位就能应用堆叠顺序。若在角落添加控件，请确认译文换行时图注不会遮住它。"
+    ],
+    "ja": [
+      "画像が狭いときは下に移す",
+      "最初は通常の 2 行目に置きます。図の領域が `20rem` 以上のときだけ文字を重ねます。ビューポートが広くてもサイドバーは狭いことがあるので、図のインラインサイズを問い合わせます。コンテナークエリーを使えないブラウザーでも 2 行で読めます。",
+      "キャプションの `z-index` で絵より手前に置きます。グリッドアイテムは絶対配置にしなくても重ね順を指定できます。隅に操作部品を加えたら翻訳したテキストが折り返しても隠れないか確認します。"
+    ],
+    "ko": [
+      "이미지가 좁을 때 캡션을 아래로 옮기기",
+      "처음에는 일반적인 두 번째 행에 놓습니다. 그림을 담은 영역이 `20rem` 이상일 때만 글을 겹칩니다. 뷰포트가 넓어도 사이드바는 좁을 수 있으므로 그림 영역의 인라인 크기를 조회합니다. 컨테이너 쿼리를 지원하지 않는 브라우저에서도 두 행을 읽을 수 있습니다.",
+      "캡션에 `z-index`를 지정해 그림보다 위에 둡니다. 그리드 항목은 절대 위치를 사용하지 않아도 쌓임 순서를 지정할 수 있습니다. 모서리에 컨트롤을 추가한다면 번역한 문구가 줄바꿈될 때 캡션이 가리지 않는지 확인합니다."
+    ],
+    "th": [
+      "ย้ายคำบรรยายไว้ใต้ภาพเมื่อพื้นที่แคบ",
+      "เริ่มด้วยแถวที่สองตามปกติ วางข้อความซ้อนเมื่อกรอบภาพมีพื้นที่อย่างน้อย `20rem` เท่านั้น แม้วิวพอร์ตจะกว้าง แถบข้างก็อาจแคบ จึงตรวจขนาดตามแนวข้อความของกรอบภาพ เบราว์เซอร์ที่ไม่รองรับคอนเทนเนอร์คิวรียังอ่านได้ทั้งสองแถว",
+      "ใส่ `z-index` ที่คำบรรยายเพื่อให้วางเหนือภาพ รายการกริดรับลำดับการซ้อนได้โดยไม่ต้องจัดตำแหน่งแบบสัมบูรณ์ หากเพิ่มตัวควบคุมตรงมุม ให้ตรวจว่าคำบรรยายไม่บังเมื่อคำแปลขึ้นบรรทัดใหม่"
+    ],
+    "css": ".cover {\n  display: grid;\n  margin: 0;\n  container-type: inline-size;\n}\n.cover svg {\n  grid-area: 1 / 1;\n  width: 100%;\n}\n.cover figcaption {\n  grid-area: 2 / 1;\n  z-index: 1;\n  padding: .6em;\n  background: #102a43;\n  color: white;\n  overflow-wrap: anywhere;\n}\n@container (min-width: 20rem) {\n  .cover figcaption {\n    grid-row: 1;\n    align-self: end;\n  }\n}",
+    "html": "<figure class=\"cover\" lang=\"en\">\n  <svg viewBox=\"0 0 200 100\" role=\"img\" aria-label=\"Sun over the ridge\">\n    <rect width=\"200\" height=\"100\" fill=\"#bee3fa\"/>\n    <circle cx=\"148\" cy=\"23\" r=\"12\" fill=\"#ffcb67\"/>\n    <path d=\"M0 100 L66 16 L158 100Z\" fill=\"#4981ab\"/>\n  </svg>\n  <figcaption>Day 3 · Ridge trail</figcaption>\n</figure>",
+    "source": "https://drafts.csswg.org/css-contain-3/#container-type"
+  },
+  {
+    "id": "test-contrast",
+    "en": [
+      "Check the brightest frame",
+      "With a translucent backing, the color behind each letter depends on that exact part of the image. Test both bright skies and dark textures. A solid caption background keeps contrast predictable when the artwork changes. Apply transparency to the background color alone. Lowering `opacity` on the caption would fade the letters too.",
+      "Temporarily remove the image and enlarge the text. Keep a meaningful caption readable on its own. Give an informative image a text alternative that adds the relevant visual information without repeating the caption word for word."
+    ],
+    "tw": [
+      "檢查畫面最亮的地方",
+      "使用半透明底色時，每個字後方的顏色取決於圖片的那一小塊。明亮天空和深色紋理都要測。若圖像常換，不透明的單色背景能讓圖說對比更穩定。只調整背景色的透明度。若降低整個圖說的不透明度，文字也會一起變淡。",
+      "暫時移除圖片並放大文字，讓圖說單獨閱讀仍有意義。圖片若提供資訊，請用替代文字補充相關視覺內容，避免逐字重複圖說。"
+    ],
+    "cn": [
+      "检查画面最亮的地方",
+      "使用半透明底色时，每个字后方的颜色取决于图片的那一小块。明亮天空和深色纹理都要测试。若图像经常更换，不透明的纯色背景能让图注对比更稳定。只调整背景色的透明度。若降低整个图注的不透明度，文字也会一起变淡。",
+      "暂时移除图片并放大文字，让图注单独阅读仍有意义。图片若提供信息，请用替代文本补充相关视觉内容，避免逐字重复图注。"
+    ],
+    "ja": [
+      "最も明るい場面を確認する",
+      "半透明の背景では各文字の後ろの色が画像の該当箇所によって変わります。明るい空と暗い模様の両方で試します。画像が入れ替わる場合は、単色の不透明な背景ならコントラストが安定します。透過させるのは背景色だけにします。キャプション全体の不透明度を下げると文字まで薄くなります。",
+      "画像を一時的に外して文字を拡大し、キャプションだけでも意味が分かるようにします。情報を伝える画像には、キャプションをそのまま繰り返さず、必要な視覚情報を補う代替テキストを付けます。"
+    ],
+    "ko": [
+      "가장 밝은 부분 확인하기",
+      "반투명한 배경에서는 글자마다 뒤쪽 색이 이미지의 해당 부분에 따라 달라집니다. 밝은 하늘과 어두운 질감에서 모두 시험합니다. 이미지가 바뀔 때 단색의 불투명한 배경은 대비를 일정하게 유지합니다. 투명도는 배경색에만 줍니다. 캡션 전체의 불투명도를 낮추면 글자도 흐려집니다.",
+      "이미지를 잠시 빼고 글자를 키워 캡션만 읽어도 의미가 통하는지 봅니다. 정보를 전달하는 이미지에는 캡션을 그대로 반복하지 않고 필요한 시각 정보를 보충하는 대체 텍스트를 제공합니다."
+    ],
+    "th": [
+      "ตรวจส่วนที่สว่างที่สุดของภาพ",
+      "เมื่อใช้พื้นหลังโปร่งแสง สีหลังตัวอักษรแต่ละตัวขึ้นกับภาพตรงตำแหน่งนั้น ทดสอบทั้งท้องฟ้าสว่างและพื้นผิวมืด ถ้าเปลี่ยนรูปบ่อย พื้นหลังสีทึบช่วยให้คาดความต่างสีได้ง่าย ปรับความโปร่งใสเฉพาะสีพื้นหลัง การลดความทึบของคำบรรยายทั้งกล่องจะทำให้ตัวอักษรจางไปด้วย",
+      "ลองนำรูปออกชั่วคราวแล้วขยายข้อความ คำบรรยายควรอ่านรู้เรื่องได้โดยลำพัง ถ้ารูปสื่อข้อมูล ให้เขียนข้อความทดแทนเสริมรายละเอียดที่สำคัญจากภาพโดยไม่ต้องซ้ำคำบรรยายทุกคำ"
+    ],
+    "source": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+  }
+]

@@ -84,7 +84,7 @@
     ],
     "en": [
       "Use `background-size: contain` when the entire illustration matters. Centering a `cover` image can crop both its top and bottom.",
-      "Watch the sun above the mountain. Covering a 180px by 90px banner scales the square to 180px on each side, hiding 45px at each end. Containing it restores the sun.",
+      "Watch the sun above the mountain. Covering a 180px by 90px banner scales the square to 180px on each side, hiding 45px at each end. Switching to `contain` restores the sun.",
       "To keep full coverage, move the background toward the top and check what disappears below."
     ],
     "tw": [
@@ -165,7 +165,7 @@
       "경계가 남아 있다면 아래쪽 배경 이미지를 하나씩 끄세요. 보이는 모든 레이어가 최종 색에 영향을 줍니다."
     ],
     "th": [
-      "ตรวจสีใต้จุดโปร่งใสของการไล่ระดับ พื้นหลังทึบสีขององค์ประกอบเดียวกันอาจบังพื้นผิวรอบข้าง",
+      "ตรวจสีใต้ปลายโปร่งใสของภาพไล่สี สีพื้นหลังทึบขององค์ประกอบเดียวกันอาจบังพื้นผิวรอบข้าง",
       "สีเขียวอมฟ้าไล่จางจนจบก่อนถึงขอบแผงสีเข้ม 50px เปลี่ยนสีพื้นขาวเป็นโปร่งใสแล้วขอบจะกลืนกับแผง",
       "หากยังเห็นรอยต่อ ให้ปิดภาพพื้นหลังชั้นล่างทีละภาพ ทุกชั้นที่มองเห็นล้วนส่งผลต่อสีสุดท้าย"
     ]
@@ -190,7 +190,7 @@
     "after": "solid",
     "classes": "b-solid",
     "html": "<div class=\"sample\">B12</div>",
-    "css": "div { width:110px; padding:12px; text-align:center; border-color:#4378aa; border-width:4px; background:#e3f0fa; color:#173454; }",
+    "css": "div { box-sizing:content-box; width:110px; padding:12px; text-align:center; border-color:#4378aa; border-width:4px; background:#e3f0fa; color:#173454; }",
     "related": [
       "border-width",
       "border-color",
@@ -198,32 +198,32 @@
     ],
     "en": [
       "Set a border style as well as a width and color. With `none` the border width computes to zero.",
-      "The ticket already specifies a 4px blue border width and color. Choose `solid` to reveal the line and watch the outer box grow.",
+      "The ticket’s border is already set to 4px wide and blue. Choose `solid` to reveal the line and watch the outer box grow.",
       "If the line disappears again, inspect later `border` shorthands. Omitting the style resets it to `none`."
     ],
     "tw": [
       "邊框除了寬度和顏色，也要設定樣式。樣式為 `none` 時，邊框寬度的計算值是零。",
-      "票券已指定 4px 的寬度和藍色邊框。選擇 `solid`，就會看到線條出現，票券的外框也變大了。",
+      "票券的邊框寬度已設為 4px，顏色也已設為藍色。選擇 `solid`，就會看到線條出現，票券的外框也變大了。",
       "若線條又消失，請檢查後面的 `border` 簡寫。省略樣式會將其重設為 `none`。"
     ],
     "ja": [
       "枠線は幅と色に加えてスタイルも指定します。`none` の場合、枠線の幅の計算値はゼロです。",
-      "チケットには幅 4px と青色が指定済みです。`solid` を選ぶと線が現れ、外寸が大きくなります。",
+      "チケットの枠線には幅 4px と青色が指定済みです。`solid` を選ぶと線が現れ、外寸が大きくなります。",
       "また線が消える場合は、後から指定した `border` を確認します。一括指定でスタイルを省くと `none` に戻ります。"
     ],
     "cn": [
       "边框除了宽度和颜色，还要设置样式。样式为 `none` 时，边框宽度的计算值为零。",
-      "票券已经指定了 4px 的宽度和蓝色边框。选择 `solid` 就会看到线条出现，票券的外框也变大了。",
+      "票券的边框宽度已设为 4px，颜色也已设为蓝色。选择 `solid` 就会看到线条出现，票券的外框也变大了。",
       "如果线条又消失，请检查后面的 `border` 简写。省略样式会将其重置为 `none`。"
     ],
     "ko": [
       "테두리는 너비와 색에 더해 스타일도 지정하세요. `none`이면 테두리 너비의 계산값이 0입니다.",
-      "표에는 이미 너비 4px과 파란색이 지정되어 있습니다. `solid`를 선택하면 선이 나타나고 바깥 크기가 커집니다.",
+      "티켓 테두리는 이미 너비가 4px이고 색은 파란색입니다. `solid`를 선택하면 선이 나타나고 바깥 크기가 커집니다.",
       "선이 또 사라진다면 뒤에 나온 `border` 단축 속성을 확인하세요. 스타일을 생략하면 `none`으로 초기화됩니다."
     ],
     "th": [
       "กำหนดรูปแบบเส้นขอบพร้อมกับสีและความกว้าง หากเป็น `none` ความกว้างของขอบจะคำนวณได้ศูนย์",
-      "ตั๋วกำหนดความกว้าง 4px และสีฟ้าไว้แล้ว เลือก `solid` เพื่อให้เห็นเส้นและสังเกตว่ากรอบด้านนอกใหญ่ขึ้น",
+      "เส้นขอบตั๋วมีการกำหนดความกว้าง 4px และสีฟ้าไว้แล้ว เลือก `solid` เพื่อให้เห็นเส้นและสังเกตว่ากรอบด้านนอกใหญ่ขึ้น",
       "หากเส้นหายอีก ให้ตรวจการใช้ `border` แบบย่อที่ตามมา การละรูปแบบเส้นไว้จะคืนค่าเป็น `none`"
     ]
   },
@@ -368,32 +368,32 @@
       "alpha-compositing"
     ],
     "en": [
-      "Keep the panel at full opacity and put the transparency in its background color. The panel’s opacity applies to the entire group.",
-      "The time already has an opacity of 1. Restore the panel from `0.4` to `1`. The digits darken while the stripes remain visible through the white background.",
+      "Keep the panel at full opacity and put the transparency in its background color. The panel’s `opacity` setting affects the entire group, including the digits.",
+      "The time already has an `opacity` of 1. Restore the panel from `0.4` to `1`. The digits darken while the stripes remain visible through the white background.",
       "Check contrast against both stripe colors. A translucent surface can make the same text easier to read in one spot than another."
     ],
     "tw": [
-      "面板本身保持不透明，只調整背景色的透明度。面板的 `opacity` 會影響整組內容。",
+      "面板本身保持不透明，只調整背景色的透明度。面板的 `opacity` 會影響整組內容，連數字也不例外。",
       "時間文字的 `opacity` 已是 1。將面板從 `0.4` 調回 `1`，數字變深，白色背景下仍看得到條紋。",
       "分別檢查文字與兩種條紋的對比。半透明底色會讓同一段文字在不同位置的可讀性有所差異。"
     ],
     "ja": [
-      "パネルは不透明のまま、背景色に透明度を指定します。パネルの `opacity` は内容全体にかかります。",
+      "パネルは不透明のまま、背景色に透明度を指定します。パネルの `opacity` は時刻の数字を含む内容全体にかかります。",
       "時刻の `opacity` はすでに 1 です。パネルを `0.4` から `1` に戻すと数字は濃くなり、白い背景の下の縞は透けたままです。",
       "縞の両方の色に対してコントラストを確認します。半透明の面では同じ文字でも位置によって読みやすさが変わります。"
     ],
     "cn": [
-      "面板本身保持不透明，只调整背景色的透明度。面板的 `opacity` 会影响整组内容。",
+      "面板本身保持不透明，只调整背景色的透明度。面板的 `opacity` 会影响整组内容，包括显示时间的数字。",
       "时间文字的 `opacity` 已经是 1。把面板从 `0.4` 调回 `1`，数字变深，白色背景下仍能看到条纹。",
       "分别检查文字与两种条纹的对比度。半透明底色会让同一段文字在不同位置的可读性有所差异。"
     ],
     "ko": [
-      "패널은 불투명하게 유지하고 배경색에 투명도를 지정하세요. 패널의 `opacity`는 전체 그룹에 적용됩니다.",
+      "패널은 불투명하게 유지하고 배경색에 투명도를 지정하세요. 패널의 `opacity`는 시각을 나타내는 숫자를 포함한 전체 그룹에 적용됩니다.",
       "시각을 나타내는 숫자의 `opacity`는 이미 1입니다. 패널을 `0.4`에서 `1`로 되돌리면 숫자가 진해지고 흰 배경 아래 줄무늬는 여전히 비칩니다.",
       "두 줄무늬 색 위에서 각각 대비를 확인하세요. 반투명한 표면에서는 같은 글자도 위치에 따라 읽기 쉬운 정도가 다릅니다."
     ],
     "th": [
-      "ให้แผงทึบตามเดิมแล้วกำหนดความโปร่งใสในสีพื้นหลัง ค่า `opacity` ของแผงจะมีผลกับเนื้อหาทั้งกลุ่ม",
+      "ให้แผงทึบตามเดิมแล้วกำหนดความโปร่งใสในสีพื้นหลัง ค่า `opacity` ของแผงจะมีผลกับเนื้อหาทั้งกลุ่มรวมถึงตัวเลขเวลา",
       "ตัวเลขเวลามี `opacity` เป็น 1 อยู่แล้ว เปลี่ยนแผงจาก `0.4` กลับเป็น `1` ตัวเลขจะเข้มขึ้นแต่ยังเห็นลายทางผ่านพื้นขาว",
       "ตรวจความต่างระดับสีของข้อความกับลายทางทั้งสองสี พื้นผิวโปร่งแสงอาจทำให้ข้อความเดียวกันอ่านง่ายต่างกันตามตำแหน่ง"
     ]

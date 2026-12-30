@@ -1,0 +1,137 @@
+[
+  {
+    "id": "where-the-space-is",
+    "en": [
+      "Find the space inside each track",
+      "Turn on the grid overlay before switching the preview. Each of the two columns stays `100px` wide. The alignment changes the box that contains the letter. With `stretch` the background spans the column. With `center` the box takes the width of the character plus its padding and leaves space on both sides.",
+      "To calculate an exact example, give each label a `40px` border box and no margins. Each column then has `60px` left. Center alignment leaves `30px` on each side of each label. The distance between the labels is twice that, even without a column gap."
+    ],
+    "tw": [
+      "找出每條軌道內的空間",
+      "切換預覽前先開啟網格輔助線。兩欄的寬度都維持 `100px`。對齊方式改變的是包住字母的盒子。使用 `stretch` 時，背景會橫跨整欄。改成 `center` 後，盒子只佔字母和內距的寬度，左右都會留白。",
+      "若要精確驗算，讓每個標籤的邊框盒寬 `40px` 且沒有外距。每欄就剩 `60px`，置中後每個標籤兩側各留 `30px`。即使沒有欄間距，兩個標籤之間的距離仍是這個數字的兩倍。"
+    ],
+    "cn": [
+      "找出每条轨道内的空间",
+      "切换预览前先开启网格辅助线。两列的宽度都保持 `100px`。对齐方式改变的是包裹字母的盒子。使用 `stretch` 时，背景会横跨整列。改成 `center` 后，盒子只占字母和内边距的宽度，左右都会留白。",
+      "为了精确验算，让每个标签的边框盒宽 `40px` 且没有外边距。每列就剩 `60px`，居中后每个标签两侧各留 `30px`。即使没有列间距，两个标签之间的距离仍是这个数字的两倍。"
+    ],
+    "ja": [
+      "各トラックの内側の余白を探す",
+      "プレビューを切り替える前にグリッドのオーバーレイを有効にします。2 列とも幅は `100px` のままです。揃え方で変わるのは文字を囲むボックスです。`stretch` なら背景が列全体に広がります。`center` では文字とパディングの幅だけを使い、両側に空間が残ります。",
+      "計算を確かめるには各ラベルのボーダーボックスの幅を `40px` にし、マージンをなくします。各列に `60px` 残るので、中央揃えでは各ラベルの左右に `30px` ずつ空きます。列間に溝がなくても、ラベル同士の距離はその 2 倍です。"
+    ],
+    "ko": [
+      "각 트랙 안의 여유 공간 찾기",
+      "미리 보기를 전환하기 전에 그리드 오버레이를 켜세요. 두 열 모두 너비는 `100px`로 유지됩니다. 정렬로 달라지는 것은 글자를 감싼 상자입니다. `stretch`에서는 배경이 열 전체를 채웁니다. `center`에서는 글자와 안쪽 여백을 합한 너비만 차지하고 양쪽에 공간이 남습니다.",
+      "정확한 계산을 해 보려면 각 레이블의 테두리 상자 너비를 `40px`로 두고 바깥 여백을 없애세요. 열마다 `60px`이 남아 가운데 정렬하면 각 레이블 양쪽에 `30px`씩 생깁니다. 열 간격이 없어도 레이블 사이 거리는 그 두 배입니다."
+    ],
+    "th": [
+      "หาพื้นที่ว่างภายในแต่ละแทร็ก",
+      "เปิดเส้นกริดก่อนสลับตัวอย่าง ทั้งสองคอลัมน์ยังกว้างคอลัมน์ละ `100px` สิ่งที่เปลี่ยนเมื่อจัดแนวคือกล่องที่ครอบตัวอักษร เมื่อใช้ `stretch` พื้นหลังจะกว้างเต็มคอลัมน์ เมื่อใช้ `center` กล่องจะกว้างเท่าตัวอักษรบวกระยะขอบในและเหลือพื้นที่ทั้งสองข้าง",
+      "ลองคำนวณให้ชัดด้วยการกำหนดให้กล่องป้ายแต่ละใบกว้างรวมเส้นขอบ `40px` และไม่มีระยะขอบนอก แต่ละคอลัมน์จะเหลือ `60px` เมื่อจัดกึ่งกลางจะเหลือข้างป้ายแต่ละด้าน `30px` แม้ไม่มีช่องระหว่างคอลัมน์ ระยะห่างระหว่างป้ายก็เป็นสองเท่าของค่านี้"
+    ]
+  },
+  {
+    "id": "defaults",
+    "keys": [
+      "legacy",
+      "normal",
+      "stretch",
+      "start",
+      "center",
+      "end"
+    ],
+    "en": [
+      "Pick a position within each area",
+      "The initial keyword supports older HTML alignment behavior. Without a legacy alignment from the parent it resolves to `normal`.",
+      "An ordinary grid item with automatic width can fill its area. An image with intrinsic dimensions may keep its natural width.",
+      "Ask automatically sized items to fill the inline space, respecting their minimum and maximum sizes.",
+      "Place short labels at the reading start. In horizontal right-to-left text that is the right edge.",
+      "Center each box separately. Wider content still gets a wider box if space permits.",
+      "Line up prices or status badges along the reading end. In horizontal right-to-left text that is the left edge."
+    ],
+    "tw": [
+      "選擇區域內的位置",
+      "初始關鍵字用來支援舊式 HTML 的對齊行為。若父元素沒有傳來舊式對齊設定，會解析為 `normal`。",
+      "自動寬度的一般網格項目可以填滿區域。有固有尺寸的圖片則可能保留自然寬度。",
+      "讓尺寸為自動的項目填滿行內空間，仍受最小和最大尺寸限制。",
+      "短標籤靠閱讀起點排列。由右至左橫排時，起點是右緣。",
+      "各個盒子分別置中。只要空間足夠，較寬的內容仍能取得較寬的盒子。",
+      "沿閱讀終點對齊價格或狀態標籤。由右至左橫排時，終點是左緣。"
+    ],
+    "cn": [
+      "选择区域内的位置",
+      "初始关键字用于支持旧式 HTML 的对齐行为。如果父元素没有传来旧式对齐设置，就会解析为 `normal`。",
+      "自动宽度的普通网格项可以填满区域。有固有尺寸的图片则可能保留自然宽度。",
+      "让自动尺寸的项填满行内空间，仍受最小和最大尺寸限制。",
+      "短标签靠阅读起点排列。从右向左横排时，起点是右边缘。",
+      "各个盒子分别居中。只要空间足够，较宽的内容仍能得到较宽的盒子。",
+      "沿阅读终点对齐价格或状态标签。从右向左横排时，终点是左边缘。"
+    ],
+    "ja": [
+      "各領域内の位置を選ぶ",
+      "旧来の HTML の配置を支える初期値です。親から従来の揃え方を引き継がない場合は `normal` になります。",
+      "幅が自動の通常のグリッドアイテムは領域を埋められます。固有の寸法を持つ画像は自然な幅を保つ場合があります。",
+      "自動サイズのアイテムをインライン方向に広げます。最小サイズと最大サイズの制約は受けます。",
+      "短いラベルを読み始める側に置きます。右から左への横書きでは右端です。",
+      "ボックスごとに中央に置きます。空間があれば、内容が広いボックスは広いままです。",
+      "価格やステータス表示を行末に揃えます。右から左への横書きでは左端です。"
+    ],
+    "ko": [
+      "각 영역 안의 위치 선택하기",
+      "기존 HTML 정렬 동작을 지원하는 초깃값입니다. 부모로부터 이전 방식의 정렬을 물려받지 않으면 `normal`로 계산됩니다.",
+      "너비가 자동인 일반 그리드 항목은 영역을 채울 수 있습니다. 고유 크기가 있는 이미지는 자연 너비를 유지할 수 있습니다.",
+      "크기가 자동인 항목으로 인라인 공간을 채웁니다. 최소 및 최대 크기 제한을 따릅니다.",
+      "짧은 레이블을 읽기 시작 쪽에 둡니다. 가로쓰기로 오른쪽에서 왼쪽으로 읽으면 오른쪽 끝입니다.",
+      "각 상자를 개별적으로 가운데에 둡니다. 공간이 허락하면 넓은 콘텐츠에 더 넓은 상자를 씁니다.",
+      "가격이나 상태 배지를 읽기 끝 쪽에 맞춥니다. 가로쓰기로 오른쪽에서 왼쪽으로 읽으면 왼쪽 끝입니다."
+    ],
+    "th": [
+      "เลือกตำแหน่งภายในแต่ละพื้นที่",
+      "ค่าเริ่มต้นนี้รองรับการจัดแนว HTML แบบเก่า หากไม่ได้รับค่าแนวแบบเก่าจากองค์ประกอบแม่ จะคำนวณได้เป็น `normal`",
+      "รายการกริดทั่วไปที่มีความกว้างอัตโนมัติอาจกว้างเต็มพื้นที่ ส่วนภาพที่มีขนาดในตัวอาจคงความกว้างตามธรรมชาติ",
+      "ให้รายการขนาดอัตโนมัติขยายเต็มพื้นที่แกนอินไลน์โดยยังเคารพข้อจำกัดขนาดต่ำสุดและสูงสุด",
+      "วางป้ายสั้นไว้ทางต้นบรรทัด หากเขียนแนวนอนจากขวาไปซ้ายจะเป็นขอบขวา",
+      "จัดกล่องแต่ละใบไว้กึ่งกลางแยกกัน หากพื้นที่พอ เนื้อหากว้างก็ยังได้กล่องที่กว้างกว่า",
+      "จัดราคาหรือป้ายสถานะไว้ทางท้ายบรรทัด หากเขียนแนวนอนจากขวาไปซ้ายจะเป็นขอบซ้าย"
+    ],
+    "source": "https://www.w3.org/TR/css-align-3/#propdef-justify-items"
+  },
+  {
+    "id": "label-or-control",
+    "en": [
+      "Center a label or the whole button?",
+      "In this menu, `normal` lets each button fill its grid cell. Center only the text inside the button. In Master CSS, `text-center` belongs on the buttons. Test the space near each cell edge with a pointer. The button should still respond there.",
+      "For a dashboard with compact controls, move the centering to the grid with `(justify-items:center)`. The clickable area may now be much narrower. If one primary action must span its cell, give it `justify-self: stretch` and ensure its inline size is automatic. A declared full width on every button would hide the difference between the two arrangements."
+    ],
+    "tw": [
+      "置中的是文字還是整顆按鈕？",
+      "在這個選單裡，`normal` 會讓按鈕填滿各自的格子。只要讓按鈕裡的文字置中即可。Master CSS 的 `text-center` 要放在按鈕上。用指標測試靠近格子邊緣的地方，按鈕應該仍能回應。",
+      "若儀表板只需要精簡的控制項，把 `(justify-items:center)` 放在網格上。可點擊範圍可能會窄很多。若其中一個主要操作仍需填滿格子，單獨替它設定 `justify-self: stretch`，並確認行內尺寸為自動。若每顆按鈕都指定全寬，就看不出兩種排法的差別。"
+    ],
+    "cn": [
+      "居中的是文字还是整个按钮？",
+      "在这个菜单里，`normal` 会让按钮填满各自的格子。只需让按钮里的文字居中。Master CSS 的 `text-center` 要放在按钮上。用指针测试靠近格子边缘的地方，按钮应该仍能响应。",
+      "如果仪表板需要紧凑的控件，把 `(justify-items:center)` 放在网格上。可点击区域可能会窄很多。若其中一个主要操作仍需填满格子，单独给它设置 `justify-self: stretch`，并确认行内尺寸为自动。如果给每个按钮都指定全宽，就看不出两种排法的区别。"
+    ],
+    "ja": [
+      "文字とボタンのどちらを中央に置くか",
+      "このメニューでは `normal` でボタンがセルを埋めます。ボタン内の文字だけを中央に揃えます。Master CSS の `text-center` はボタンに付けます。セルの端に近い場所でもポインターに反応するか確かめます。",
+      "小さな操作ボタンを並べるダッシュボードならグリッドに `(justify-items:center)` を付けます。クリックできる範囲がかなり狭くなる場合があります。主要な操作だけセルの幅を埋めたいなら `justify-self: stretch` を付け、インラインサイズが自動か確認します。全ボタンに幅いっぱいのサイズを指定していると、両者の差は見えません。"
+    ],
+    "ko": [
+      "글자와 버튼 중 무엇을 가운데에 놓을까?",
+      "이 메뉴에서는 `normal`일 때 버튼이 각 칸을 채웁니다. 버튼 안의 글자만 가운데에 놓습니다. Master CSS의 `text-center`는 버튼에 붙입니다. 칸 가장자리 근처에서도 포인터에 반응하는지 시험하세요.",
+      "작은 컨트롤이 필요한 대시보드라면 그리드에 `(justify-items:center)`를 둡니다. 클릭할 수 있는 영역이 크게 좁아질 수 있습니다. 주요 작업 하나만 칸을 채워야 한다면 `justify-self: stretch`를 지정하고 인라인 크기가 자동인지 확인하세요. 모든 버튼에 전체 너비를 지정해 두면 두 배치의 차이가 보이지 않습니다."
+    ],
+    "th": [
+      "จัดข้อความหรือทั้งปุ่มไว้กึ่งกลาง",
+      "ในเมนูนี้ `normal` ทำให้แต่ละปุ่มเต็มช่อง จัดเฉพาะข้อความในปุ่มไว้กึ่งกลาง ใน Master CSS ใส่ `text-center` ที่ปุ่ม ลองใช้ตัวชี้ใกล้ขอบแต่ละช่อง ปุ่มควรตอบสนองตรงนั้นด้วย",
+      "สำหรับแดชบอร์ดที่ต้องการตัวควบคุมขนาดกะทัดรัด ให้ใส่ `(justify-items:center)` ที่กริด พื้นที่คลิกอาจแคบลงมาก ถ้าปุ่มหลักปุ่มหนึ่งต้องเต็มช่อง ให้ใส่ `justify-self: stretch` ที่ปุ่มนั้นและตรวจว่าขนาดในแกนอินไลน์เป็นอัตโนมัติ หากกำหนดให้ทุกปุ่มกว้างเต็มช่องอยู่แล้วจะมองไม่เห็นความต่าง"
+    ],
+    "css": ".menu {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 0.5rem;\n}\n.menu > button {\n  text-align: center;\n}",
+    "html": "<div class=\"menu\">\n  <button type=\"button\">Edit</button>\n  <button type=\"button\">Duplicate</button>\n</div>",
+    "classes": "text-center (justify-items:center)"
+  }
+]

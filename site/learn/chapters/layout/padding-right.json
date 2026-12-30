@@ -1,0 +1,82 @@
+[
+  {
+    "id": "last-character",
+    "keys": [
+      "0",
+      "24px",
+      "10%"
+    ],
+    "en": [
+      "Locate the last character",
+      "The two fields end at `180px`. Their right borders each use `3px`, so the text initially aligns at `177px`. Compare the ends of the text runs. A glyph’s visible ink may stop a little before that line.",
+      "Apply `pr(24)` to the upper field. Its text now aligns at `153px`. Only the space available to that row changes.",
+      "A percentage depends on the containing block. Put these fields in a `320px` column and the inset becomes `32px` even though the field itself is narrower."
+    ],
+    "tw": [
+      "找出最後一個字元的位置",
+      "兩個欄位都在 `180px` 處結束。右框線各占 `3px`，所以文字一開始在 `177px` 處對齊。請比較整段文字的尾端。字形的實際筆畫可能在這條線前就結束。",
+      "將 `pr(24)` 加在上方欄位。文字現在對齊 `153px` 處，只有這一列的可用空間改變。",
+      "百分比取決於包含塊。將兩個欄位放入 `320px` 寬的欄中，內距就變成 `32px`，即使欄位本身更窄也是如此。"
+    ],
+    "cn": [
+      "找出最后一个字符的位置",
+      "两个字段都在 `180px` 处结束。右边框各占 `3px`，所以文字一开始在 `177px` 处对齐。请比较整段文字的末端。字形的实际笔画可能在这条线前就结束。",
+      "将 `pr(24)` 加在上方字段。文字现在对齐 `153px` 处，只有这一行的可用空间改变。",
+      "百分比取决于包含块。将两个字段放入 `320px` 宽的列中，内边距就变为 `32px`，即使字段本身更窄也是如此。"
+    ],
+    "ja": [
+      "末尾の文字の位置を調べる",
+      "2 つの欄の右端は `180px` です。右の境界線がそれぞれ `3px` を使うため、文字は最初 `177px` の位置に揃います。文字列の末尾を比べます。字形自体の線はその少し手前で終わることがあります。",
+      "上の欄に `pr(24)` を付けると、文字は `153px` に揃います。この行に使える空間だけが変わります。",
+      "パーセントは包含ブロックを基準にします。幅 `320px` の列にこの 2 つの欄を入れると、欄自体はもっと狭くても余白は `32px` になります。"
+    ],
+    "ko": [
+      "마지막 글자의 위치 찾기",
+      "두 필드는 `180px` 위치에서 끝납니다. 오른쪽 테두리가 각각 `3px`을 써서 처음에는 글이 `177px` 위치에 맞춰집니다. 문자열의 끝을 비교합니다. 실제 글자 획은 그 선보다 조금 앞에서 끝날 수 있습니다.",
+      "위쪽 필드에 `pr(24)`를 붙입니다. 글이 `153px` 위치에 맞춰집니다. 이 행에 쓸 수 있는 공간만 달라집니다.",
+      "백분율은 컨테이닝 블록을 따릅니다. 필드 둘을 너비 `320px`인 열에 넣으면 필드 자체는 더 좁아도 안쪽 여백이 `32px`이 됩니다."
+    ],
+    "th": [
+      "หาตำแหน่งตัวอักษรสุดท้าย",
+      "ทั้งสองช่องสิ้นสุดที่ `180px` เส้นขอบขวาแต่ละช่องใช้ `3px` ข้อความจึงชิดแนว `177px` ในตอนแรก ให้เปรียบเทียบปลายข้อความ รอยเส้นจริงของตัวอักษรอาจสิ้นสุดก่อนแนวนั้นเล็กน้อย",
+      "ใส่ `pr(24)` ที่ช่องบน ข้อความจะชิดแนว `153px` พื้นที่ที่ใช้ได้เปลี่ยนเฉพาะแถวนี้",
+      "เปอร์เซ็นต์อิงบล็อกอ้างอิง เมื่อนำทั้งสองช่องไปไว้ในคอลัมน์กว้าง `320px` ระยะขอบในจะเป็น `32px` แม้ตัวช่องจะแคบกว่า"
+    ]
+  },
+  {
+    "id": "decimal-places",
+    "en": [
+      "Why the decimal separators still drift",
+      "Matching padding aligns the ends of two amounts. In `19.5` and `4.25`, the separator is a different number of digits from the end. Format the amounts with equal decimal places where the data allows it. Use `tabular-nums` in a font that provides equal-width digits, or a monospace font. Keep currency labels in their own column if they vary in length.",
+      "Change `19.5` to `19.50` in the table. With equal-width digits, the decimal points now line up. Set `padding-right: 0` only on the first amount. Its decimal point moves about `24px` to the right. If the points still differ with matching insets, inspect the font actually used for each row."
+    ],
+    "tw": [
+      "為什麼小數點還是沒對齊？",
+      "一致的內距能對齊兩筆金額的尾端。在 `19.5` 和 `4.25` 中，小數點距離尾端的位數不同。若資料允許，請將金額格式化為相同的小數位數。若字型提供等寬數字，可使用 `tabular-nums`，也可選用等寬字型。幣別標示若長度不同，可另放一欄。",
+      "把表格中的 `19.5` 改為 `19.50`。若數字等寬，兩個小數點就會對齊。只將第一筆金額設為 `padding-right: 0`，它的小數點會向右移約 `24px`。若兩筆金額的內距相同，小數點卻沒對齊，請檢查各列實際使用的字型。"
+    ],
+    "cn": [
+      "为什么小数点还是没对齐？",
+      "一致的内边距能对齐两笔金额的末端。在 `19.5` 和 `4.25` 中，小数点距离末端的位数不同。如果数据允许，请将金额格式化为相同的小数位数。如果字体提供等宽数字，可以使用 `tabular-nums`，也可以选用等宽字体。币种标记如果长度不同，可以单独放一列。",
+      "把表格中的 `19.5` 改为 `19.50`。若数字等宽，两个小数点就会对齐。只给第一笔金额设置 `padding-right: 0`，它的小数点会向右移动约 `24px`。若两笔金额的内边距相同，小数点却没对齐，请检查各行实际使用的字体。"
+    ],
+    "ja": [
+      "小数点がまだ揃わない理由",
+      "パディングを揃えると金額の末尾は揃います。`19.5` と `4.25` では小数点から末尾までの桁数が異なります。データの意味が変わらなければ小数部の桁数を揃えます。等幅数字のあるフォントで `tabular-nums` を使うか、等幅フォントを選びます。通貨の表記の長さが異なるなら、別の列に分けます。",
+      "表の `19.5` を `19.50` に変えます。数字が等幅なら小数点が揃います。最初の金額だけ `padding-right: 0` にすると小数点が約 `24px` 右に移ります。パディングを揃えてもずれる場合は、各行で実際に使われたフォントを確認します。"
+    ],
+    "ko": [
+      "소수점이 여전히 어긋나는 이유",
+      "안쪽 여백을 맞추면 두 금액의 끝이 맞습니다. `19.5`와 `4.25`는 소수점 뒤의 자릿수가 다릅니다. 데이터의 의미를 유지할 수 있다면 소수 자릿수를 맞춰 표시합니다. 같은 너비의 숫자를 제공하는 글꼴에서 `tabular-nums`를 쓰거나 고정폭 글꼴을 사용합니다. 통화 기호의 길이가 다르면 별도 열에 둡니다.",
+      "표에서 `19.5`를 `19.50`으로 바꾸세요. 숫자 너비가 같다면 소수점이 나란히 맞습니다. 첫 금액에만 `padding-right: 0`을 지정하면 소수점이 오른쪽으로 약 `24px` 이동합니다. 안쪽 여백이 같아도 소수점이 다르게 보인다면 각 행에 실제로 쓰인 글꼴을 확인하세요."
+    ],
+    "th": [
+      "ทำไมจุดทศนิยมยังไม่ตรงกัน",
+      "ระยะขอบในที่เท่ากันทำให้ปลายจำนวนเงินตรงกัน แต่ `19.5` กับ `4.25` มีจำนวนหลักหลังจุดทศนิยมต่างกัน ถ้าข้อมูลเอื้อ ให้จัดรูปแบบจำนวนเงินให้มีตำแหน่งทศนิยมเท่ากัน ใช้ `tabular-nums` กับฟอนต์ที่มีตัวเลขกว้างเท่ากัน หรือใช้ฟอนต์ความกว้างคงที่ หากชื่อสกุลเงินยาวต่างกันให้แยกไปอีกคอลัมน์",
+      "เปลี่ยน `19.5` ในตารางเป็น `19.50` ถ้าตัวเลขกว้างเท่ากัน จุดทศนิยมจะตรงกัน ลองตั้ง `padding-right: 0` เฉพาะยอดแรก จุดทศนิยมจะเลื่อนไปทางขวาประมาณ `24px` หากระยะขอบในเท่ากันแต่จุดยังไม่ตรงกัน ให้ตรวจฟอนต์ที่ใช้จริงในแต่ละแถว"
+    ],
+    "css": "table {\n  width: min(100%, 240px);\n  font: 16px/1.5 system-ui;\n}\nth { text-align: left; }\n.amount {\n  padding-right: 24px;\n  text-align: right;\n  font-variant-numeric: tabular-nums;\n}",
+    "html": "<table>\n  <caption>Order total (USD)</caption>\n  <tr><th scope=\"row\">Items</th><td class=\"amount\">19.5</td></tr>\n  <tr><th scope=\"row\">Shipping</th><td class=\"amount\">4.25</td></tr>\n</table>",
+    "source": "https://www.w3.org/TR/css-fonts-4/#font-variant-numeric-prop"
+  }
+]

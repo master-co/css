@@ -1,0 +1,199 @@
+[
+  {
+    "id": "two-scales",
+    "en": [
+      "Calculate the fit from two scale factors",
+      "The image is `200px` wide and `100px` high. The frame measures `120px` in both directions. Fitting the width requires a scale of `120 / 200 = 0.6`. Fitting the height requires `120 / 100 = 1.2`. To keep the circle round, use the same factor in both directions.",
+      "Choose the smaller factor with `contain`. The image becomes `120px` by `60px`, leaving `30px` above and below it when centered. Choose the larger factor with `cover`. The image becomes `240px` by `120px`. Each side loses `60px` from view, which explains why both marks disappear. The size you see in the inspector for the element remains the same in both cases."
+    ],
+    "tw": [
+      "用兩個縮放倍率算出圖片尺寸",
+      "圖片寬 `200px`、高 `100px`，外框寬高都是 `120px`。要讓寬度剛好填滿，倍率為 `120 / 200 = 0.6`。要讓高度剛好填滿，倍率為 `120 / 100 = 1.2`。若要維持正圓，兩個方向得用同一個倍率。",
+      "`contain` 選較小的倍率，圖片變成寬 `120px`、高 `60px`，置中時上下各留 `30px`。`cover` 選較大的倍率，圖片變成寬 `240px`、高 `120px`。左右各有 `60px` 看不見，所以兩個標記都消失了。這兩種情況下，在開發者工具看到的元素尺寸都一樣。"
+    ],
+    "cn": [
+      "用两个缩放倍数算出图片尺寸",
+      "图片宽 `200px`、高 `100px`，外框宽高都是 `120px`。要让宽度刚好填满，倍数为 `120 / 200 = 0.6`。要让高度刚好填满，倍数为 `120 / 100 = 1.2`。要保持正圆，两个方向得用相同的倍数。",
+      "`contain` 选较小的倍数，图片变为宽 `120px`、高 `60px`，居中时上下各留 `30px`。`cover` 选较大的倍数，图片变为宽 `240px`、高 `120px`。左右各有 `60px` 看不见，所以两个标记都消失了。这两种情况下，开发者工具显示的元素尺寸都一样。"
+    ],
+    "ja": [
+      "2 つの倍率から画像のサイズを求める",
+      "画像は幅 `200px`、高さ `100px`、枠は縦横ともに `120px` です。幅を合わせる倍率は `120 / 200 = 0.6`、高さを合わせる倍率は `120 / 100 = 1.2` です。円を丸く保つには縦横で同じ倍率を使います。",
+      "`contain` は小さい方の倍率を選びます。画像は幅 `120px`、高さ `60px` になり、中央に置くと上下に `30px` ずつ残ります。`cover` は大きい方を選ぶので、幅 `240px`、高さ `120px` になります。左右が `60px` ずつ切れるため、両端の印が消えます。開発者ツールで確認できる要素のサイズはどちらも同じです。"
+    ],
+    "ko": [
+      "두 배율로 이미지 크기 계산하기",
+      "이미지 너비는 `200px`, 높이는 `100px`이고 프레임의 너비와 높이는 각각 `120px`입니다. 너비를 맞추는 배율은 `120 / 200 = 0.6`이고 높이를 맞추는 배율은 `120 / 100 = 1.2`입니다. 원을 둥글게 유지하려면 두 방향에 같은 배율을 사용합니다.",
+      "`contain`은 작은 배율을 선택합니다. 이미지 너비는 `120px`, 높이는 `60px`이 되고 가운데 놓으면 위아래에 각각 `30px`이 남습니다. `cover`는 큰 배율을 선택하므로 너비 `240px`, 높이 `120px`이 됩니다. 양옆이 각각 `60px`씩 잘려 두 표시가 사라집니다. 개발자 도구에서 확인하는 요소의 크기는 두 경우 모두 같습니다."
+    ],
+    "th": [
+      "คำนวณขนาดภาพจากอัตราขยายสองค่า",
+      "ภาพกว้าง `200px` สูง `100px` กรอบกว้างและสูงด้านละ `120px` การปรับให้พอดีความกว้างต้องใช้สัดส่วน `120 / 200 = 0.6` ส่วนความสูงต้องใช้ `120 / 100 = 1.2` หากต้องการให้วงกลมยังกลมอยู่ ให้ใช้สัดส่วนเดียวกันทั้งสองทิศ",
+      "`contain` เลือกค่าน้อยกว่า ภาพจึงกว้าง `120px` สูง `60px` เมื่อจัดกึ่งกลางจะเหลือที่ด้านบนและล่างด้านละ `30px` ส่วน `cover` เลือกค่ามากกว่า ภาพจึงกว้าง `240px` สูง `120px` ส่วนที่มองไม่เห็นทางซ้ายขวาด้านละ `60px` ทำให้เครื่องหมายทั้งสองหายไป ขนาดองค์ประกอบที่เห็นในเครื่องมือสำหรับนักพัฒนายังคงเท่าเดิมทั้งสองกรณี"
+    ]
+  },
+  {
+    "id": "image-policies",
+    "keys": [
+      "contain",
+      "cover",
+      "fill",
+      "none",
+      "scale-down"
+    ],
+    "en": [
+      "Which constraint can you relax?",
+      "Show the entire image at its natural aspect ratio. Empty space reveals the element’s background. Useful for diagrams, receipts and product labels.",
+      "Cover the whole content box at the natural ratio. Allow cropping and check the subject at the narrowest and widest sizes.",
+      "The initial value sizes the object to match both dimensions independently. In the example, the circle becomes a tall oval. Use only when stretching is acceptable.",
+      "Use the default sizing algorithm without a specified object size. For this image, that gives its natural `200px` by `100px`. Parts can still be clipped.",
+      "Compare `none` with `contain` and take the smaller result. A tiny icon can stay small while a large photo shrinks to fit."
+    ],
+    "tw": [
+      "哪些限制可以放寬？",
+      "保留圖片的自然比例，顯示完整內容。空白處會露出元素背景，適合圖表、收據和商品標籤。",
+      "維持自然比例並填滿整個內容盒。容許裁切，請在最窄和最寬時確認主體都還在畫面內。",
+      "初始值讓寬高分別配合盒子。範例裡的圓變成直立橢圓，適合容許拉伸的場合。",
+      "依預設尺寸演算法處理未指定尺寸的物件。這裡得到圖片的自然尺寸，寬 `200px`、高 `100px`。部分內容仍可能被裁掉。",
+      "比較 `none` 和 `contain`，選結果較小的一個。小圖示能保持原來大小，大照片則可縮小到放得下。"
+    ],
+    "cn": [
+      "哪些限制可以放宽？",
+      "保留图片的自然比例，显示完整内容。空白处会露出元素背景，适合图表、收据和商品标签。",
+      "保持自然比例并填满整个内容盒。允许裁剪，请在最窄和最宽时确认主体都还在画面内。",
+      "初始值让宽高分别匹配盒子。示例里的圆变成竖直椭圆，适合允许拉伸的场合。",
+      "按默认尺寸算法处理未指定尺寸的对象。这里得到图片的自然尺寸，宽 `200px`、高 `100px`。部分内容仍可能被裁掉。",
+      "比较 `none` 和 `contain`，选结果较小的一个。小图标能保持原来大小，大照片则可缩小到放得下。"
+    ],
+    "ja": [
+      "どの制約を緩められるか",
+      "元の縦横比で画像全体を表示します。余白には要素の背景が見えます。図表やレシート、商品ラベルに向きます。",
+      "元の比率でコンテンツボックス全体を覆います。切り抜かれるため、最小幅と最大幅で被写体が見えるか確認します。",
+      "初期値は幅と高さを別々に合わせます。この例の円は縦長の楕円になります。引き伸ばしてもよい場合に使います。",
+      "サイズ指定がない場合の既定のサイジングアルゴリズムを使います。この画像では元の幅 `200px`、高さ `100px` になります。一部が切れることもあります。",
+      "`none` と `contain` の結果を比べ、小さい方を選びます。小さなアイコンはそのまま、大きな写真は収まるまで縮小できます。"
+    ],
+    "ko": [
+      "어떤 제약을 완화할 수 있을까?",
+      "원본 비율로 이미지 전체를 표시합니다. 빈 곳에는 요소의 배경이 드러납니다. 도표, 영수증, 제품 레이블에 적합합니다.",
+      "원본 비율로 콘텐츠 상자 전체를 채웁니다. 일부가 잘리므로 가장 좁을 때와 넓을 때 피사체가 보이는지 확인합니다.",
+      "초깃값은 너비와 높이를 따로 맞춥니다. 예제의 원이 세로로 긴 타원이 됩니다. 늘려도 괜찮을 때 사용합니다.",
+      "객체 크기를 지정하지 않았을 때의 기본 크기 결정 알고리즘을 사용합니다. 이 이미지는 원래 너비 `200px`, 높이 `100px`이 됩니다. 일부는 잘릴 수 있습니다.",
+      "`none`과 `contain` 중 더 작은 결과를 선택합니다. 작은 아이콘은 그대로 두고 큰 사진은 들어갈 때까지 줄일 수 있습니다."
+    ],
+    "th": [
+      "เลือกว่าจะผ่อนเงื่อนไขใด",
+      "แสดงภาพครบโดยรักษาสัดส่วนเดิม พื้นที่ว่างจะเห็นพื้นหลังขององค์ประกอบ เหมาะกับแผนภาพ ใบเสร็จ และฉลากสินค้า",
+      "เติมเต็มกล่องเนื้อหาโดยรักษาสัดส่วนเดิม ยอมให้ตัดบางส่วน ตรวจว่ายังเห็นตัวแบบทั้งตอนแคบสุดและกว้างสุด",
+      "ค่าเริ่มต้นปรับความกว้างกับความสูงแยกกัน ในตัวอย่างวงกลมจึงกลายเป็นวงรีแนวตั้ง ใช้เมื่อยอมให้ภาพยืดได้",
+      "ใช้วิธีคำนวณขนาดเริ่มต้นเมื่อไม่ได้ระบุขนาดวัตถุ ภาพนี้จึงได้ขนาดเดิมกว้าง `200px` สูง `100px` และอาจถูกตัดบางส่วน",
+      "เปรียบเทียบ `none` กับ `contain` แล้วเลือกผลลัพธ์ที่เล็กกว่า ไอคอนเล็กจึงคงขนาดเดิมได้ ส่วนภาพใหญ่จะย่อลงให้พอดี"
+    ],
+    "source": "https://www.w3.org/TR/css-images-3/#the-object-fit"
+  },
+  {
+    "id": "frame-and-photo",
+    "en": [
+      "Build consistent photo cards",
+      "Decide on the card shape before fitting the photograph. Here a wrapper with a `4 / 3` ratio reserves `240px` of height at a width of `320px`. Its image uses the full width and height. For a square photo, `cover` makes a `320px` square and hides `40px` at the top and bottom when centered. The card title can start at the same height in each column.",
+      "For Master CSS, keep `.photo`, remove the `.photo > img` rule and put `block w-full h-full object-cover` on the image itself. For a catalog that must show the whole product, replace the last class with `object-contain` and choose a background for the empty area. Keep meaningful alternative text on the image."
+    ],
+    "tw": [
+      "讓不同照片的卡片對齊",
+      "先決定卡片形狀，再處理照片怎麼放。這裡的外層比例為 `4 / 3`，寬 `320px` 時會預留 `240px` 的高度。圖片使用全部寬高。放入正方形照片時，`cover` 會產生邊長 `320px` 的正方形，置中時上下各裁掉 `40px`。各欄的卡片標題就能從同一高度開始。",
+      "改用 Master CSS 時，保留 `.photo`，移除 `.photo > img` 規則，將 `block w-full h-full object-cover` 放在圖片本身。如果商品目錄需要完整呈現商品，可將最後一個 class 換成 `object-contain`，並為空白處選擇背景。請為圖片保留有意義的替代文字。"
+    ],
+    "cn": [
+      "让不同照片的卡片对齐",
+      "先决定卡片形状，再处理照片怎么放。这里的外层比例为 `4 / 3`，宽 `320px` 时会预留 `240px` 的高度。图片使用全部宽高。放入正方形照片时，`cover` 会生成边长 `320px` 的正方形，居中时上下各裁掉 `40px`。各列的卡片标题就能从同一高度开始。",
+      "改用 Master CSS 时，保留 `.photo`，移除 `.photo > img` 规则，将 `block w-full h-full object-cover` 放在图片本身。如果商品目录需要完整展示商品，可将最后一个类名换成 `object-contain`，并为空白处选择背景。请为图片保留有意义的替代文本。"
+    ],
+    "ja": [
+      "写真の違うカードを揃える",
+      "先にカードの形を決めてから写真を収めます。ここでは比率 `4 / 3` のラッパーが幅 `320px` のとき高さ `240px` を確保します。画像は縦横ともに枠いっぱいにします。正方形の写真なら `cover` で一辺 `320px` になり、中央配置では上下が `40px` ずつ切れます。各列のカードの見出しを同じ高さから始められます。",
+      "Master CSS を使う場合は `.photo` を残して `.photo > img` の規則を外し、画像自体に `block w-full h-full object-cover` を付けます。商品全体を見せるカタログなら最後のクラスを `object-contain` に替え、空いた部分の背景を選びます。画像には内容の伝わる代替テキストを付けます。"
+    ],
+    "ko": [
+      "사진이 다른 카드 정렬하기",
+      "먼저 카드 모양을 정하고 사진을 맞춥니다. 여기서는 비율이 `4 / 3`인 래퍼가 너비 `320px`일 때 높이 `240px`을 확보합니다. 이미지는 너비와 높이를 모두 채웁니다. 정사각형 사진이면 `cover`로 한 변이 `320px`이 되고 가운데 배치할 때 위아래가 각각 `40px`씩 잘립니다. 각 열의 카드 제목을 같은 높이에서 시작할 수 있습니다.",
+      "Master CSS에서는 `.photo`는 유지하고 `.photo > img` 규칙을 제거한 뒤 이미지 자체에 `block w-full h-full object-cover`를 붙입니다. 제품 전체를 보여야 하는 카탈로그라면 마지막 클래스를 `object-contain`으로 바꾸고 빈 곳에 쓸 배경을 선택합니다. 이미지에는 내용을 잘 나타내는 대체 텍스트를 제공합니다."
+    ],
+    "th": [
+      "จัดการ์ดที่ใช้ภาพต่างกันให้ตรงกัน",
+      "กำหนดสัดส่วนการ์ดก่อนแล้วค่อยจัดภาพ ตัวห่อสัดส่วน `4 / 3` ในตัวอย่างจะกันความสูงไว้ `240px` เมื่อกว้าง `320px` ภาพใช้ทั้งความกว้างและความสูงเต็มกรอบ ถ้าเป็นภาพจัตุรัส `cover` จะทำให้มีด้านยาว `320px` เมื่อจัดกึ่งกลางจะตัดด้านบนและล่างออกด้านละ `40px` ชื่อการ์ดในแต่ละคอลัมน์จึงเริ่มที่ระดับเดียวกันได้",
+      "เมื่อใช้ Master CSS ให้คง `.photo` ไว้ นำกฎ `.photo > img` ออก แล้วใส่ `block w-full h-full object-cover` บนภาพโดยตรง ถ้าเป็นแค็ตตาล็อกที่ต้องแสดงสินค้าให้ครบ ให้แทนคลาสสุดท้ายด้วย `object-contain` แล้วเลือกพื้นหลังสำหรับพื้นที่ว่าง ใส่ข้อความทดแทนภาพที่สื่อความหมายด้วย"
+    ],
+    "css": ".photo {\n  aspect-ratio: 4 / 3;\n}\n.photo > img {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}",
+    "html": "<div class=\"photo\">\n  <img alt=\"T-200\"\n    src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Crect width='320' height='320' fill='%23d9e8ff'/%3E%3Cpath d='M0 20H320M0 300H320' stroke='%23365e97' stroke-width='10'/%3E%3Ctext x='160' y='180' text-anchor='middle' font-size='56' fill='%231b3d67'%3ET-200%3C/text%3E%3C/svg%3E\">\n</div>",
+    "classes": "block w-full h-full object-cover object-contain"
+  },
+  {
+    "id": "tiny-source",
+    "en": [
+      "Should a small original be enlarged?",
+      "Try an `80px` by `40px` icon in the same `120px` square. With `contain`, both dimensions are multiplied by `1.5` to reach `120px` by `60px`. With `scale-down` (`object-scale-down` in Master CSS), it stays at the smaller natural size. The difference only becomes clear when the original already fits. The large image in the demo looks identical with both settings.",
+      "For a blurry raster photo, check the dimensions of the file selected by the browser and the screen’s pixel density. CSS fitting chooses a display size. Delivering enough detail at that size requires a sufficiently detailed source, often selected with `srcset` and `sizes`."
+    ],
+    "tw": [
+      "小圖應該放大嗎？",
+      "將寬 `80px`、高 `40px` 的圖示放入同一個邊長 `120px` 的正方形。使用 `contain` 時，寬高都會乘以 `1.5`，變成寬 `120px`、高 `60px`。使用 `scale-down`（Master CSS 的 `object-scale-down`）則會保留較小的自然尺寸。原圖已經放得下時才看得出差別，示範中的大圖用這兩個設定看起來一樣。",
+      "點陣照片模糊時，請檢查瀏覽器選用的圖片檔尺寸與螢幕像素密度。CSS 控制顯示尺寸。若要在該尺寸呈現足夠細節，還得提供解析度夠高的圖檔，通常可用 `srcset` 和 `sizes` 協助瀏覽器選擇。"
+    ],
+    "cn": [
+      "小图应该放大吗？",
+      "把宽 `80px`、高 `40px` 的图标放进同一个边长 `120px` 的正方形。使用 `contain` 时，宽高都乘以 `1.5`，变为宽 `120px`、高 `60px`。使用 `scale-down`（Master CSS 的 `object-scale-down`）则会保留较小的自然尺寸。原图已经放得下时才看得出区别，示例中的大图用这两种设置看起来一样。",
+      "位图照片模糊时，请检查浏览器选用的图片文件尺寸和屏幕像素密度。CSS 控制显示尺寸。要在该尺寸下呈现足够的细节，还得提供分辨率足够高的图片，通常可用 `srcset` 和 `sizes` 帮助浏览器选择。"
+    ],
+    "ja": [
+      "小さな画像を拡大するか",
+      "幅 `80px`、高さ `40px` のアイコンを同じ一辺 `120px` の枠に入れてみます。`contain` は縦横を `1.5` 倍にし、幅 `120px`、高さ `60px` にします。`scale-down`（Master CSS の `object-scale-down`）なら小さい元のサイズを保ちます。違いが見えるのは元の画像がすでに収まる場合です。デモの大きい画像ではどちらも同じに見えます。",
+      "ラスター画像の写真がぼやける場合は、ブラウザーが選んだファイルの寸法と画面のピクセル密度を調べます。CSS が決めるのは表示サイズです。そのサイズで細部を表現できる解像度の画像を用意し、`srcset` と `sizes` などで選べるようにします。"
+    ],
+    "ko": [
+      "작은 원본을 확대할지 결정하기",
+      "너비 `80px`, 높이 `40px`인 아이콘을 앞에서 쓴 한 변 `120px`의 정사각형 안에 넣어 봅니다. `contain`은 두 치수를 `1.5`배로 늘려 너비 `120px`, 높이 `60px`로 만듭니다. `scale-down`(Master CSS의 `object-scale-down`)은 더 작은 원래 크기를 유지합니다. 원본이 이미 들어갈 때 차이가 납니다. 예제의 큰 이미지는 두 설정에서 똑같이 보입니다.",
+      "래스터 사진이 흐리다면 브라우저가 선택한 파일의 크기와 화면의 픽셀 밀도를 확인합니다. CSS는 표시할 크기를 정합니다. 그 크기에서 세부 묘사를 살리려면 충분한 해상도의 원본을 제공하고 `srcset`과 `sizes` 등으로 선택할 수 있게 합니다."
+    ],
+    "th": [
+      "ควรขยายภาพต้นฉบับขนาดเล็กไหม",
+      "ลองใส่ไอคอนกว้าง `80px` สูง `40px` ในกรอบจัตุรัสเดิมที่กว้าง `120px` เมื่อใช้ `contain` ทั้งสองมิติจะคูณด้วย `1.5` ได้ความกว้าง `120px` และความสูง `60px` ส่วน `scale-down` หรือ `object-scale-down` ใน Master CSS จะเก็บขนาดเดิมที่เล็กกว่าไว้ จะเห็นความต่างเมื่อภาพเดิมใส่ได้อยู่แล้ว ภาพใหญ่ในตัวอย่างจึงดูเหมือนกันทั้งสองค่า",
+      "ถ้าภาพถ่ายแบบราสเตอร์เบลอ ให้ตรวจขนาดภาพจากไฟล์ที่เบราว์เซอร์เลือกและความหนาแน่นพิกเซลของจอ CSS กำหนดขนาดที่แสดง ส่วนรายละเอียดต้องมาจากไฟล์ต้นฉบับที่มีความละเอียดเพียงพอ ซึ่งมักเลือกได้ด้วย `srcset` และ `sizes`"
+    ],
+    "css": ".badge {\n  width: 120px;\n  height: 120px;\n  background: #8796ac33;\n  object-fit: scale-down;\n}",
+    "html": "<img class=\"badge\" alt=\"A+\"\n  src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40'%3E%3Crect width='80' height='40' fill='%23d9e8ff'/%3E%3Ctext x='40' y='28' font-size='24' text-anchor='middle' fill='%231b3d67'%3EA+%3C/text%3E%3C/svg%3E\">",
+    "classes": "object-scale-down"
+  },
+  {
+    "id": "same-picture",
+    "en": [
+      "When every option looks alike",
+      "Inspect the actual `img` or `video` element. A width of `100%` and an automatic height often produce a box that already has the original ratio. In that case, `contain` and `cover` agree. Temporarily set a conflicting height to expose the difference. If the photograph is a CSS background on a block, change `background-size` instead.",
+      "When the crop is correct but it cuts off a face, adjust `object-position` to keep more of one side. Test portrait and landscape images separately. If even the best position cuts off important information, change the frame’s ratio or use a different crop for that screen size."
+    ],
+    "tw": [
+      "每種選項看起來都一樣時",
+      "檢查實際的 `img` 或 `video` 元素。寬度 `100%` 搭配自動高度，常會得到與原圖等比例的盒子。這種情況下 `contain` 和 `cover` 結果相同。暫時指定不同於這個比例的高度，就能看出差別。若照片是區塊的 CSS 背景，請改用 `background-size`。",
+      "裁切範圍符合需求卻切到人臉時，可調整 `object-position`，多保留一側的畫面。請分別測試直式與橫式圖片。若調到最佳位置仍會切掉重要資訊，請改變外框比例，或為該螢幕尺寸準備不同的裁圖。"
+    ],
+    "cn": [
+      "每种选项看起来都一样时",
+      "检查实际的 `img` 或 `video` 元素。宽度 `100%` 搭配自动高度，常会得到与原图等比例的盒子。这种情况下 `contain` 和 `cover` 结果相同。临时指定不符合原比例的高度，就能看出差别。若照片是块元素的 CSS 背景，请改用 `background-size`。",
+      "裁剪范围符合需求却切到人脸时，可调整 `object-position`，多保留一侧的画面。请分别测试竖图和横图。若调到最佳位置仍会裁掉重要信息，请改变外框比例，或为该屏幕尺寸准备不同的裁图。"
+    ],
+    "ja": [
+      "どの指定でも同じに見えるとき",
+      "実際の `img` や `video` 要素を調べます。幅 `100%` と自動の高さを組み合わせると、元画像と同じ比率のボックスになることがよくあります。その場合、`contain` と `cover` の結果は同じです。一時的に比率の違う高さを指定して差を確かめます。ブロックの CSS 背景に使った写真なら `background-size` を変更します。",
+      "切り抜く量が適切でも顔が切れるときは、`object-position` で片側を多く残します。縦長と横長の画像でそれぞれ試します。どの位置でも大切な部分が切れるなら、枠の比率を変えるか、その画面サイズ用に別の切り抜きを用意します。"
+    ],
+    "ko": [
+      "어떤 값을 써도 같아 보일 때",
+      "실제 `img` 또는 `video` 요소를 확인합니다. 너비 `100%`에 자동 높이를 쓰면 이미 원본과 같은 비율의 상자가 자주 만들어집니다. 이때는 `contain`과 `cover`의 결과가 같습니다. 다른 비율이 되도록 높이를 임시로 지정해 차이를 확인합니다. 블록의 CSS 배경으로 넣은 사진이라면 `background-size`를 바꿉니다.",
+      "잘리는 양은 적당한데 얼굴이 잘리면 `object-position`으로 한쪽을 더 남깁니다. 세로 사진과 가로 사진을 따로 시험합니다. 어느 위치에서도 중요한 정보가 잘린다면 프레임 비율을 바꾸거나 해당 화면 크기에 맞게 따로 자른 이미지를 사용합니다."
+    ],
+    "th": [
+      "เมื่อทุกค่าดูเหมือนกัน",
+      "ตรวจองค์ประกอบ `img` หรือ `video` ที่แสดงจริง ความกว้าง `100%` กับความสูงอัตโนมัติมักได้กล่องที่มีสัดส่วนตรงกับต้นฉบับอยู่แล้ว กรณีนี้ `contain` กับ `cover` จะให้ผลเหมือนกัน ลองกำหนดความสูงที่ทำให้สัดส่วนต่างไปชั่วคราวเพื่อดูความต่าง ถ้าภาพเป็นพื้นหลัง CSS ของบล็อก ให้เปลี่ยน `background-size` แทน",
+      "หากปริมาณที่ตัดพอดีแต่ใบหน้าถูกตัด ให้ปรับ `object-position` เพื่อเก็บภาพด้านหนึ่งไว้มากขึ้น ลองแยกทั้งภาพแนวตั้งและแนวนอน ถ้าจัดอย่างไรก็เสียข้อมูลสำคัญ ให้เปลี่ยนสัดส่วนกรอบหรือเตรียมภาพที่ตัดมาเฉพาะสำหรับจอขนาดนั้น"
+    ]
+  }
+]

@@ -1,0 +1,111 @@
+[
+  {
+    "id": "wrapped-lines",
+    "keys": [
+      "outside",
+      "inside"
+    ],
+    "en": [
+      "Follow the first two lines",
+      "The bullet hangs before the dotted edge. In this 15ch list, the first and second lines both get the available width inside that edge. Use this for directions where each item may run to several lines.",
+      "The bullet consumes part of the first line. The next line can start at the edge, directly under the bullet. Try narrowing the list until one more word wraps. The exact break depends on the font."
+    ],
+    "tw": [
+      "對照前兩行的起點",
+      "圓點懸在虛線前。這份 15ch 寬的清單中，第一行與第二行都能使用虛線內側的可用寬度。每個步驟可能有好幾行時，這種排法容易閱讀。",
+      "圓點會占用第一行的一部分。下一行可以從邊緣開始，正好在圓點下方。試著縮窄清單，直到又有一個字換行。實際斷行位置取決於字型。"
+    ],
+    "cn": [
+      "对照前两行的起点",
+      "圆点悬在虚线前。这份 15ch 宽的列表中，第一行与第二行都能使用虚线内侧的可用宽度。每个步骤可能有好几行时，这种排法容易阅读。",
+      "圆点会占用第一行的一部分。下一行可以从边缘开始，正好在圆点下方。试着缩窄列表，直到又有一个词换行。实际断行位置取决于字体。"
+    ],
+    "ja": [
+      "最初の 2 行の始まりを比べる",
+      "丸印は点線の手前に出ます。この幅 15ch のリストでは 1 行目も 2 行目も点線の内側の幅を使えます。複数行にわたる手順の説明に向いています。",
+      "丸印が 1 行目の一部を使います。次の行は丸印の真下の端から始められます。もう 1 語が折り返すまで幅を狭めてみます。実際の改行位置はフォントによります。"
+    ],
+    "ko": [
+      "첫 두 줄이 시작하는 위치 비교하기",
+      "점선 앞에 글머리 기호가 달립니다. 너비가 15ch인 이 목록에서는 첫째 줄과 둘째 줄이 모두 점선 안쪽 너비를 쓸 수 있습니다. 여러 줄에 걸친 안내에 적합합니다.",
+      "글머리 기호가 첫 줄 일부를 차지합니다. 다음 줄은 기호 바로 밑의 가장자리에서 시작할 수 있습니다. 단어 하나가 더 넘어갈 때까지 목록을 좁혀 봅니다. 정확한 줄 바꿈 위치는 글꼴에 따라 달라집니다."
+    ],
+    "th": [
+      "เทียบจุดเริ่มสองบรรทัดแรก",
+      "จุดนำหน้าอยู่นอกเส้นประ ในรายการกว้าง 15ch นี้ ทั้งสองบรรทัดใช้ความกว้างด้านในเส้นประได้เต็มที่ เหมาะกับคำแนะนำที่แต่ละข้ออาจยาวหลายบรรทัด",
+      "จุดนำหน้าใช้พื้นที่ส่วนหนึ่งของบรรทัดแรก บรรทัดถัดไปเริ่มตรงขอบใต้จุดได้ ลองลดความกว้างจนมีอีกคำตัดขึ้นบรรทัดใหม่ ตำแหน่งที่ตัดจริงขึ้นอยู่กับฟอนต์"
+    ],
+    "source": "https://www.w3.org/TR/css-lists-3/#list-style-position-property"
+  },
+  {
+    "id": "room-for-numbers",
+    "en": [
+      "Leave room for item 100",
+      "For outside numbers, start an ordered list at 98 and inspect the third item. A gutter that holds two digits can clip the third one. The necessary space includes the punctuation and depends on the actual font. On `.packing`, try `overflow: hidden` and reduce the start padding from `3em` to `1.4em`. Check the right edge of 100, then restore the padding.",
+      "Set `padding-inline-start` on the whole list to reserve the gutter. Padding on an item moves its text away from its own edge. In a right-to-left list, check the right side of the box. A fixed left padding would leave room on the wrong side."
+    ],
+    "tw": [
+      "為第 100 項留出空間",
+      "編號放在外側時，可讓有序清單從 98 開始，觀察第三項。容得下兩位數的空間可能裁掉第三個數字。所需寬度要包含標點，並視實際字型而定。試著在 `.packing` 上設定 `overflow: hidden`，並把起始側內距從 `3em` 減到 `1.4em`。看看 100 的右側是否被裁掉，再把內距改回去。",
+      "在整份清單上設定 `padding-inline-start` 來預留編號空間。項目本身的內距會把文字推離自己的邊緣。清單由右至左排列時，請檢查盒子右側。固定使用左內距會把空間留在錯的那側。"
+    ],
+    "cn": [
+      "给第 100 项留出空间",
+      "编号放在外侧时，可以让有序列表从 98 开始，观察第三项。容得下两位数的空间可能裁掉第三个数字。所需宽度要包含标点，并取决于实际字体。试着给 `.packing` 设置 `overflow: hidden`，把起始侧内边距从 `3em` 减至 `1.4em`。检查 100 右侧是否被裁掉，再把内边距改回去。",
+      "在整个列表上设置 `padding-inline-start` 来预留编号空间。列表项本身的内边距会把文字推离自己的边缘。列表从右向左排列时，请检查盒子右侧。固定使用左内边距会把空间留在错误的一侧。"
+    ],
+    "ja": [
+      "100 番目の幅を確保する",
+      "外側に番号を置くなら順序付きリストを 98 から始め、3 項目目を調べます。2 桁分の余白だと 3 桁目が切れる場合があります。必要な幅は句読点を含め、実際のフォントで決まります。`.packing` に `overflow: hidden` を指定し、開始側のパディングを `3em` から `1.4em` に減らします。100 の右端が切れるか確認してからパディングを戻します。",
+      "リスト全体の `padding-inline-start` で番号の場所を確保します。項目自体のパディングは文字をその項目の端から離します。右から左へ書くリストではボックスの右側を確認します。左に固定したパディングでは反対側に余白ができます。"
+    ],
+    "ko": [
+      "100번 항목을 위한 공간 두기",
+      "바깥에 번호를 붙인다면 순서 있는 목록을 98에서 시작해 세 번째 항목을 확인합니다. 두 자리에 맞춘 공간은 세 자리가 되면 잘릴 수 있습니다. 문장 부호까지 포함한 너비가 실제 글꼴에 따라 달라집니다. `.packing`에 `overflow: hidden`을 지정하고 시작 쪽 패딩을 `3em`에서 `1.4em`으로 줄입니다. 100의 오른쪽 끝이 잘리는지 확인한 다음 패딩을 원래대로 되돌립니다.",
+      "목록 전체에 `padding-inline-start`를 지정해 번호 공간을 확보합니다. 항목 자체에 주는 패딩은 텍스트를 해당 항목의 가장자리에서 떨어뜨립니다. 오른쪽에서 왼쪽으로 쓰는 목록은 상자의 오른쪽을 확인합니다. 왼쪽으로 고정한 패딩은 반대편에 공간을 만듭니다."
+    ],
+    "th": [
+      "เผื่อที่ให้ข้อ 100",
+      "ถ้าวางหมายเลขด้านนอก ให้เริ่มรายการที่ 98 แล้วดูข้อที่สาม ช่องที่พอสำหรับเลขสองหลักอาจตัดเลขสามหลัก พื้นที่ที่ต้องใช้รวมเครื่องหมายวรรคตอนด้วยและขึ้นกับฟอนต์จริง ลองกำหนด `overflow: hidden` ที่ `.packing` แล้วลดแพดดิงด้านเริ่มต้นจาก `3em` เหลือ `1.4em` ดูว่าเลข 100 ทางขวาถูกตัดหรือไม่แล้วคืนค่าแพดดิงเดิม",
+      "กำหนด `padding-inline-start` ที่รายการทั้งชุดเพื่อกันที่สำหรับหมายเลข แพดดิงที่แต่ละข้อจะดันข้อความออกจากขอบของข้อนั้นเอง ถ้ารายการเขียนจากขวาไปซ้ายให้ดูด้านขวาของกล่อง การกำหนดแพดดิงตายตัวทางซ้ายจะเว้นที่ผิดด้าน"
+    ],
+    "css": ".packing {\n  list-style: decimal outside;\n  padding-inline-start: 3em;\n}\n\n.packing > li {\n  border-inline-start: 1px dotted #789;\n  padding-inline-start: 0.5em;\n}",
+    "html": "<ol class=\"packing\" start=\"98\" dir=\"rtl\" lang=\"ar\">\n  <li>ماء</li>\n  <li>خريطة</li>\n  <li>معطف</li>\n</ol>"
+  },
+  {
+    "id": "orphan-marker",
+    "en": [
+      "When the bullet sits on its own line",
+      "With `inside`, a block at the start of an item can push all the text to the next line. Give the first paragraph zero margins and the break can still remain. At a 24px line height, one short item now takes 48px.",
+      "If the paragraph grouping matters, try moving the marker outside. If the text is just a short label, plain text or an inline `span` can share the line with the bullet. Try replacing the first paragraph in this example with a span."
+    ],
+    "tw": [
+      "圓點單獨占了一行",
+      "使用 `inside` 時，項目開頭的區塊可能把所有文字推到下一行。即使第一段的外距為零，也可能保留斷行。行高 24px 時，一個短項目就占了 48px。",
+      "若需要保留段落結構，試著將標記移到外側。若只有短標籤，純文字或行內的 `span` 可與圓點共用同一行。試著把範例的第一段改成 span。"
+    ],
+    "cn": [
+      "圆点单独占了一行",
+      "使用 `inside` 时，列表项开头的块可能把所有文字推到下一行。即使第一段的外边距为零，也可能保留换行。行高 24px 时，一个短列表项就占了 48px。",
+      "如果需要保留段落结构，试着把标记移到外侧。如果只有短标签，纯文本或行内的 `span` 可以和圆点共用同一行。试着把示例的第一段改成 span。"
+    ],
+    "ja": [
+      "丸印だけの行ができるとき",
+      "`inside` で項目の先頭にブロックがあると、文字がすべて次の行に移ることがあります。先頭の段落のマージンをゼロにしても改行が残ります。行の高さが 24px なら短い項目に 48px 必要になります。",
+      "段落構造が必要ならマーカーを外に移してみます。短いラベルならテキストやインラインの `span` を丸印と同じ行に置けます。例の最初の段落を span に変えてみます。"
+    ],
+    "ko": [
+      "기호만 한 줄을 차지할 때",
+      "`inside`일 때 항목 처음에 블록이 오면 텍스트 전체가 다음 줄로 밀릴 수 있습니다. 첫 단락의 마진을 0으로 해도 줄 바꿈은 남습니다. 줄 높이가 24px이면 짧은 한 항목이 48px을 차지합니다.",
+      "단락 구분이 중요하면 마커를 바깥으로 옮겨 봅니다. 짧은 이름이라면 일반 텍스트나 인라인 `span`으로 기호와 한 줄에 둘 수 있습니다. 이 예제의 첫 단락을 span으로 바꿔 봅니다."
+    ],
+    "th": [
+      "เมื่อจุดนำหน้าอยู่ลำพังหนึ่งบรรทัด",
+      "เมื่อใช้ `inside` บล็อกที่ต้นข้ออาจดันข้อความทั้งหมดไปบรรทัดถัดไป แม้ตั้งมาร์จินย่อหน้าแรกเป็นศูนย์ก็ยังขึ้นบรรทัดใหม่ได้ ที่ความสูงบรรทัด 24px ข้อสั้น ๆ จึงกินพื้นที่ 48px",
+      "หากต้องเก็บโครงสร้างย่อหน้า ลองย้ายเครื่องหมายออกด้านนอก ถ้าเป็นเพียงป้ายสั้น ๆ ใช้ข้อความธรรมดาหรือ `span` แบบอินไลน์เพื่อให้อยู่บรรทัดเดียวกับจุด ลองเปลี่ยนย่อหน้าแรกในตัวอย่างเป็น span"
+    ],
+    "css": ".gear {\n  list-style: disc inside;\n  padding-inline-start: 2em;\n}\n\n.gear li {\n  line-height: 24px;\n}\n\n.gear p {\n  margin: 0;\n}",
+    "html": "<ul class=\"gear\">\n  <li><p>Bring a map</p></li>\n  <li><span>Bring a jacket</span></li>\n</ul>",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/list-style-position#description"
+  }
+]

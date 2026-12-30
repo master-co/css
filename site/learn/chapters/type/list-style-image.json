@@ -1,0 +1,112 @@
+[
+  {
+    "id": "image-fallback",
+    "keys": [
+      "none",
+      "linear-gradient(teal, skyblue)"
+    ],
+    "en": [
+      "One image per list item",
+      "Let `list-style-type` decide what to show. In this list the value is `circle`, so each place has a hollow bullet. This is also what the reader should see if an external marker image fails to load.",
+      "Use a generated image in place of the circle. The gradient runs from top to bottom in each small marker. Changing the height of the whole list will not stretch the gradient between Lagoon and Reef."
+    ],
+    "tw": [
+      "每個項目各有一張圖片",
+      "由 `list-style-type` 決定顯示的內容。這份清單使用 `circle`，每個地點前都有一個空心圓。外部標記圖片載入失敗時，讀者也應該看到這個符號。",
+      "用產生的圖片取代空心圓。每個小標記的漸層各自從上到下延伸。改變整份清單的高度，漸層也不會拉長到橫跨 Lagoon 和 Reef。"
+    ],
+    "cn": [
+      "每个列表项各有一张图片",
+      "由 `list-style-type` 决定显示的内容。这份列表使用 `circle`，每个地点前都有一个空心圆。外部标记图片加载失败时，读者也应该看到这个符号。",
+      "用生成的图片替换空心圆。每个小标记的渐变各自从上到下延伸。改变整个列表的高度，渐变也不会拉长到横跨 Lagoon 和 Reef。"
+    ],
+    "ja": [
+      "項目ごとに画像を 1 つ使う",
+      "表示する内容を `list-style-type` に任せます。ここでは `circle` を指定しているので各地名の前に白丸が付きます。外部画像を読み込めなかった場合もこの記号が表示されます。",
+      "白丸を生成画像で置き換えます。小さなマーカーごとに上から下へグラデーションがかかります。リスト全体の高さを変えても Lagoon と Reef にまたがるグラデーションにはなりません。"
+    ],
+    "ko": [
+      "목록 항목마다 이미지 하나 사용하기",
+      "`list-style-type`이 표시할 내용을 결정합니다. 이 목록은 `circle`이어서 장소마다 빈 원이 붙습니다. 외부 마커 이미지 로딩에 실패해도 독자는 이 기호를 볼 수 있어야 합니다.",
+      "생성한 이미지로 원을 대체합니다. 작은 마커마다 위에서 아래로 그라데이션이 나타납니다. 전체 목록 높이를 바꿔도 그라데이션이 Lagoon에서 Reef까지 늘어나지 않습니다."
+    ],
+    "th": [
+      "ภาพหนึ่งภาพต่อหนึ่งข้อ",
+      "ให้ `list-style-type` กำหนดสิ่งที่จะแสดง รายการนี้ใช้ `circle` แต่ละสถานที่จึงมีวงกลมโปร่งด้านหน้า และควรแสดงวงกลมนี้เมื่อโหลดภาพเครื่องหมายภายนอกไม่สำเร็จด้วย",
+      "ใช้ภาพที่สร้างขึ้นแทนวงกลม แต่ละเครื่องหมายเล็ก ๆ ไล่สีจากบนลงล่างแยกกัน การเปลี่ยนความสูงทั้งรายการจะไม่ยืดการไล่สีให้พาดจาก Lagoon ไปยัง Reef"
+    ],
+    "source": "https://www.w3.org/TR/css-lists-3/#image-markers"
+  },
+  {
+    "id": "marker-dimensions",
+    "en": [
+      "Control the size at the source",
+      "A gradient has no natural width or height. A 64px bitmap can arrive with dimensions large enough to crowd the first line. Check its natural size first. Setting `width` or `height` on `::marker` does not provide a reliable sizing control.",
+      "For a predictable small mark, export a suitably sized asset. If an icon conveys information such as a closed trail, include that status in the list text. Try temporarily setting `list-style-image: none` and confirm that readers still know which trail is closed."
+    ],
+    "tw": [
+      "從圖片來源控制尺寸",
+      "漸層沒有自然寬高。64px 點陣圖的尺寸卻可能大到擠壓第一行。先檢查圖片的自然尺寸。在 `::marker` 上設定 `width` 或 `height` 無法可靠地控制大小。",
+      "若要穩定顯示小標記，請匯出合適尺寸的素材。若圖示傳達步道封閉等資訊，也要把狀態寫進清單文字。暫時設為 `list-style-image: none`，確認讀者仍知道哪條步道已封閉。"
+    ],
+    "cn": [
+      "从图片来源控制尺寸",
+      "渐变没有自然宽高。64px 位图的尺寸却可能大到挤压第一行。先检查图片的自然尺寸。在 `::marker` 上设置 `width` 或 `height` 无法可靠地控制大小。",
+      "如果想稳定显示小标记，请导出尺寸合适的素材。如果图标传达步道关闭等信息，也要把状态写进列表文字。暂时设为 `list-style-image: none`，确认读者仍知道哪条步道已关闭。"
+    ],
+    "ja": [
+      "元の画像で大きさを決める",
+      "グラデーションには固有の幅や高さがありません。64px のビットマップなら固有の大きさで 1 行目を圧迫することがあります。まず画像の固有サイズを確認します。`::marker` に `width` や `height` を指定しても確実には調整できません。",
+      "小さな印を安定して表示するには適切な大きさの素材を書き出します。遊歩道の閉鎖などをアイコンで伝えるなら項目の文にも書きます。一時的に `list-style-image: none` を指定しても、どの道が閉鎖中か伝わるか確認します。"
+    ],
+    "ko": [
+      "원본에서 크기 조절하기",
+      "그라데이션은 고유한 너비와 높이가 없습니다. 64px 비트맵은 원래 크기 때문에 첫 줄을 비좁게 만들 수 있습니다. 먼저 이미지의 고유 크기를 확인합니다. `::marker`의 `width`나 `height`로는 크기를 안정적으로 제어할 수 없습니다.",
+      "작은 마커를 일정하게 표시하려면 적당한 크기로 이미지를 내보냅니다. 산책로 폐쇄처럼 아이콘이 정보를 전달한다면 목록 텍스트에도 상태를 씁니다. 잠시 `list-style-image: none`을 지정해 어느 길이 닫혔는지 여전히 알 수 있는지 확인합니다."
+    ],
+    "th": [
+      "ควบคุมขนาดจากภาพต้นฉบับ",
+      "ภาพไล่สีไม่มีความกว้างหรือความสูงในตัว แต่ภาพบิตแมป 64px อาจมีขนาดใหญ่จนเบียดบรรทัดแรก ตรวจขนาดดั้งเดิมของภาพก่อน การตั้ง `width` หรือ `height` ที่ `::marker` ใช้ควบคุมขนาดได้ไม่แน่นอน",
+      "หากต้องการเครื่องหมายขนาดเล็กที่สม่ำเสมอ ให้ส่งออกไฟล์ขนาดพอดี ถ้าไอคอนสื่อข้อมูล เช่น เส้นทางเดินปิด ให้เขียนสถานะในข้อความของรายการด้วย ลองตั้ง `list-style-image: none` ชั่วคราวแล้วตรวจว่าผู้อ่านยังรู้ว่าเส้นทางใดปิดอยู่"
+    ],
+    "css": ".trails {\n  list-style: circle outside;\n  list-style-image: linear-gradient(teal, skyblue);\n  padding-inline-start: 2em;\n}",
+    "html": "<ul class=\"trails\">\n  <li>Lagoon (closed)</li>\n  <li>Reef (open)</li>\n</ul>",
+    "source": "https://www.w3.org/TR/css-lists-3/#marker-properties"
+  },
+  {
+    "id": "packing-levels",
+    "en": [
+      "Keep the image on the outer list",
+      "Bag and Jacket use the gradient. Water and Map use squares. In a page with just this snippet, remove `list-style-image: none` from the inner list. The squares give way to inherited gradients even though `list-style-type` still computes to `square`.",
+      "If the squares stay, inspect the inner `ul`. For example, `@master/css/base.css` sets `list-style: none` on every unordered list, which clears the inherited image here. To test inheritance in that project, change the inner image declaration to `list-style-image: inherit`. For an explicit reset, replace the inner image declaration with `(list-style-image:none)` on the nested list."
+    ],
+    "tw": [
+      "只在外層清單使用圖片",
+      "Bag 和 Jacket 使用漸層，Water 和 Map 使用方形標記。在只有這段範例的頁面上，移除內層清單的 `list-style-image: none`。雖然 `list-style-type` 的計算值仍是 `square`，方形卻會被繼承的漸層取代。",
+      "如果仍看到方形，請檢查內層的 `ul`。例如 `@master/css/base.css` 會在所有無序清單上設定 `list-style: none`，連帶清除這裡的繼承圖片。在這類專案中測試繼承時，可把內層圖片宣告改成 `list-style-image: inherit`。若要明確重設，可以移除內層的圖片宣告，再將 `(list-style-image:none)` 加在巢狀清單上。"
+    ],
+    "cn": [
+      "只在外层列表使用图片",
+      "Bag 和 Jacket 使用渐变，Water 和 Map 使用方形标记。在只有这段示例的页面中，移除内层列表的 `list-style-image: none`。虽然 `list-style-type` 的计算值仍是 `square`，方形却会被继承的渐变取代。",
+      "如果仍然看到方形，请检查内层的 `ul`。例如 `@master/css/base.css` 会在所有无序列表上设置 `list-style: none`，同时清除这里继承的图片。在这类项目中测试继承时，可以把内层的图片声明改为 `list-style-image: inherit`。若要显式重置，可以移除内层的图片声明，再把 `(list-style-image:none)` 加到嵌套列表上。"
+    ],
+    "ja": [
+      "外側のリストだけに画像を使う",
+      "Bag と Jacket はグラデーション、Water と Map は四角いマーカーです。この例だけを置いたページで内側のリストの `list-style-image: none` を外します。`list-style-type` の計算値が `square` のままでも、四角の代わりに継承したグラデーションが現れます。",
+      "四角のままなら内側の `ul` を調べます。例えば `@master/css/base.css` はすべての順序なしリストに `list-style: none` を指定するため、ここでは画像を継承しません。この環境で継承を試すには内側の画像の宣言を `list-style-image: inherit` に変えます。明示的に解除するには、内側の画像の宣言を外して入れ子のリストに `(list-style-image:none)` を付けます。"
+    ],
+    "ko": [
+      "바깥 목록에만 이미지 사용하기",
+      "Bag과 Jacket에는 그라데이션이, Water와 Map에는 사각형 마커가 보입니다. 이 예제만 있는 페이지에서 안쪽 목록의 `list-style-image: none`을 지워 보세요. `list-style-type`의 계산값이 `square`여도 사각형 대신 상속한 그라데이션이 나타납니다.",
+      "사각형이 그대로라면 안쪽 `ul`을 확인하세요. 예를 들어 `@master/css/base.css`는 순서 없는 모든 목록에 `list-style: none`을 지정해 이곳에서는 이미지를 상속받지 않습니다. 이 환경에서 상속을 시험하려면 안쪽 이미지 선언을 `list-style-image: inherit`으로 바꾸세요. 명시적으로 초기화하려면 안쪽 이미지 선언을 지우고 중첩된 목록에 `(list-style-image:none)`을 추가합니다."
+    ],
+    "th": [
+      "ใช้รูปภาพเฉพาะรายการชั้นนอก",
+      "Bag กับ Jacket ใช้ภาพไล่ระดับสี ส่วน Water กับ Map ใช้สี่เหลี่ยม ในหน้าที่มีเฉพาะตัวอย่างนี้ ลองลบ `list-style-image: none` ออกจากรายการชั้นใน ภาพไล่ระดับสีที่สืบทอดมาจะแทนที่สี่เหลี่ยม แม้ `list-style-type` ยังคำนวณได้ `square`",
+      "หากยังเห็นสี่เหลี่ยม ให้ตรวจ `ul` ชั้นใน ตัวอย่างเช่น `@master/css/base.css` กำหนด `list-style: none` ให้รายการแบบไม่เรียงลำดับทั้งหมด จึงไม่สืบทอดรูปภาพในจุดนี้ หากต้องการทดสอบการสืบทอดในโปรเจกต์ดังกล่าว ให้เปลี่ยนการประกาศรูปชั้นในเป็น `list-style-image: inherit` หากต้องการรีเซ็ตโดยตรง ให้ลบการประกาศรูปชั้นในแล้วเพิ่ม `(list-style-image:none)` บนรายการที่ซ้อนอยู่"
+    ],
+    "css": ".packing {\n  padding-inline-start: 2em;\n  list-style: disc outside;\n  list-style-image: linear-gradient(teal,skyblue);\n}\n\n.packing ul {\n  padding-inline-start: 2em;\n  list-style-type: square;\n  list-style-image: none;\n}",
+    "html": "<ul class=\"packing\">\n  <li>Bag\n    <ul>\n      <li>Water</li>\n      <li>Map</li>\n    </ul>\n  </li>\n  <li>Jacket</li>\n</ul>",
+    "classes": "(list-style-image:none)"
+  }
+]

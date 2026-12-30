@@ -1,0 +1,9 @@
+---
+import Article from '~/site/learn/Article.astro'
+import Diagram from '~/site/content/learn-css/components/Diagram.astro'
+import { lessonMetadata, type LessonProps } from '~/site/learn/route'
+
+type Props = LessonProps
+export const generateMetadata = lessonMetadata
+---
+<Article {...Astro.props} Diagram={Diagram} />

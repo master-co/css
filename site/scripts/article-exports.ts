@@ -3,16 +3,22 @@ import path from 'node:path'
 import { languageOf } from '@master/internal-site/common/locales.js'
 import { defaultStableUrl } from '../utils/public-env.js'
 import type { Page } from './generate-llms-txt'
+import { language } from '../learn/language'
 
 /** Namespaces of generated article Markdown. */
 const namespaces = ['guide', 'learn-css', 'blog']
 /** The pages above and beside them that have Markdown of their own. */
 const sectionFiles = ['guide.md', 'learn-css.md', 'benchmarks.md']
 
-/** What a post states above its text: when, by whom, and where it is published. */
-const publication = ({ url, post }: Page, locale: string, siteUrl: string) => post
-  ? `- Published: ${post.date.slice(0, 10)}\n- Authors: ${post.authors.join(', ')}\n- Canonical: ${siteUrl}${url}\n- Language: ${languageOf(locale)}\n\n`
-  : ''
+/** The interactive controls live on the HTML page. Use the complete URL
+ * so a downloaded Markdown file can still open its own experiment. */
+function publication({ url, post, section }: Page, locale: string, siteUrl: string) {
+  if (section === 'learn-css' && url.includes('/learn-css/')) {
+    return `[${language(locale).openExample}](${siteUrl}${url}#try)\n\n`
+  }
+  if (post) return `- Published: ${post.date.slice(0, 10)}\n- Authors: ${post.authors.join(', ')}\n- Canonical: ${siteUrl}${url}\n- Language: ${languageOf(locale)}\n\n`
+  return ''
+}
 
 /** These namespaces contain generated article Markdown; assets remain untouched. */
 export async function writeArticleMarkdownExports(publicDir: string, pages: Page[], locale: string, siteUrl = defaultStableUrl) {

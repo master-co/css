@@ -1,0 +1,103 @@
+[
+  {
+    "id": "track-space",
+    "en": [
+      "Budget for an avatar and a message",
+      "At a row width of `300px`, the first `44px` belongs to the avatar and the next `12px` to the gap. The message has `244px` left, including its own padding. The zero in `minmax(0, 1fr)` lets that track use a narrow remainder even when a long address would prefer more width.",
+      "The four-line preview message is about `106px` tall. Centering places the avatar about `31px` below the message’s top. Shorten the message to one line in your copy. At about `38px` tall it is now the shorter item, so centering moves the message down about `3px`. Apply `items-start` to the grid to align the top edges in either case."
+    ],
+    "tw": [
+      "分配頭像和訊息的空間",
+      "整列寬 `300px` 時，前 `44px` 分給頭像，接著 `12px` 留作間距。訊息還剩 `244px`，包含自身內距。`minmax(0, 1fr)` 中的零讓軌道能使用狹窄的剩餘空間，即使很長的網址需要更大寬度也一樣。",
+      "預覽的四行訊息約高 `106px`。置中時頭像頂端比訊息頂端低約 `31px`。複製範例後，把訊息縮短為一行。這時訊息高度約 `38px`，比頭像矮，置中後反而是訊息往下移約 `3px`。把 `items-start` 套在網格上，兩種情況都能對齊頂端。"
+    ],
+    "cn": [
+      "分配头像和消息的空间",
+      "整行宽 `300px` 时，前 `44px` 分给头像，接着 `12px` 留作间距。消息还剩 `244px`，包含自身内边距。`minmax(0, 1fr)` 中的零让轨道能使用狭窄的剩余空间，即使很长的网址需要更大宽度也一样。",
+      "预览的四行消息约高 `106px`。居中时头像顶部比消息顶部低约 `31px`。复制示例后，把消息缩短为一行。这时消息高度约 `38px`，比头像矮，居中后反而是消息向下移约 `3px`。给网格加上 `items-start`，两种情况都能对齐顶部。"
+    ],
+    "ja": [
+      "アバターとメッセージの幅を配分する",
+      "行の幅が `300px` なら、最初の `44px` はアバター、続く `12px` は間隔です。メッセージにはパディングを含め `244px` 残ります。`minmax(0, 1fr)` のゼロにより、長いアドレスがもっと幅を必要としてもトラックは狭い残り幅を使えます。",
+      "プレビューの 4 行のメッセージは高さ約 `106px` です。中央揃えではアバターの上端がメッセージより約 `31px` 下になります。例をコピーして本文を 1 行にすると、高さが約 `38px` になり、アバターよりも低くなります。中央揃えでは今度は本文が約 `3px` 下がります。グリッドに `items-start` を付けると、どちらでも上端が揃います。"
+    ],
+    "ko": [
+      "아바타와 메시지에 공간 배분하기",
+      "행의 너비가 `300px`이면 앞쪽 `44px`은 아바타, 다음 `12px`은 간격입니다. 메시지에는 자체 패딩을 포함해 `244px`이 남습니다. `minmax(0, 1fr)`의 0 덕분에 긴 주소가 더 많은 너비를 요구해도 트랙은 좁은 나머지 공간을 쓸 수 있습니다.",
+      "미리보기의 네 줄 메시지는 높이가 약 `106px`입니다. 가운데 맞추면 아바타가 메시지 위쪽보다 약 `31px` 아래에 놓입니다. 예제를 복사하고 메시지를 한 줄로 줄여 보세요. 높이가 약 `38px`로 아바타보다 낮아져서 가운데 맞추면 이번에는 메시지가 약 `3px` 내려갑니다. 그리드에 `items-start`를 붙이면 두 경우 모두 위쪽이 맞습니다."
+    ],
+    "th": [
+      "จัดสรรพื้นที่ให้รูปประจำตัวกับข้อความ",
+      "เมื่อแถวกว้าง `300px` พื้นที่ `44px` แรกเป็นของรูปประจำตัวและอีก `12px` เป็นช่องว่าง เหลือ `244px` ให้ข้อความรวมแพดดิงของตัวเอง ศูนย์ใน `minmax(0, 1fr)` ทำให้แทร็กใช้พื้นที่แคบที่เหลือได้แม้ที่อยู่ยาวต้องการความกว้างมากกว่า",
+      "ข้อความสี่บรรทัดในตัวอย่างสูงราว `106px` เมื่อจัดกึ่งกลาง รูปประจำตัวจะเริ่มต่ำกว่าขอบบนข้อความราว `31px` ลองคัดลอกตัวอย่างแล้วย่อข้อความเหลือบรรทัดเดียว กล่องข้อความจะสูงราว `38px` ซึ่งเตี้ยกว่ารูป คราวนี้การจัดกึ่งกลางจึงเลื่อนกล่องข้อความลงประมาณ `3px` ใส่ `items-start` ที่กริดเพื่อให้ขอบบนตรงกันทั้งสองกรณี"
+    ]
+  },
+  {
+    "id": "one-text-child",
+    "en": [
+      "Keep the author and reply together",
+      "Wrap the author, time and message in one grid item. Otherwise a third direct child can land in the next row under the avatar. The initials here repeat the adjacent name, so they are decorative. A real profile photo can occupy the same square with `object-fit: cover`.",
+      "Remove the first paragraph’s default top margin if the boxes line up but the text still starts too low. Use a small block-start margin between the author and the reply to preserve their grouping."
+    ],
+    "tw": [
+      "將作者和回覆排在一起",
+      "把作者、時間和訊息包成同一個網格項目。否則第三個直接子元素可能排到下一列的頭像下方。這裡的姓名縮寫重複旁邊的名字，因此只作裝飾。若有實際大頭照，可用 `object-fit: cover` 放進同一個方框。",
+      "若盒子已對齊，文字起點卻仍太低，請移除第一段預設的上外距。在回覆段落的區塊起點保留少許外距，讓人看得出作者與回覆是一組。"
+    ],
+    "cn": [
+      "把作者和回复排在一起",
+      "把作者、时间和消息包成同一个网格项。否则第三个直接子元素可能排到下一行的头像下方。这里的姓名缩写重复了旁边的名字，所以只作装饰。若有实际头像照片，可用 `object-fit: cover` 放进同一个方框。",
+      "若盒子已经对齐，文字起点却仍然太低，请移除第一段默认的上外边距。在作者和回复之间保留一小段块起点外边距，让两者仍看得出是一组。"
+    ],
+    "ja": [
+      "投稿者と返信をまとめる",
+      "投稿者、時刻、本文を一つのグリッドアイテムで囲みます。そうしないと 3 番目の直接の子が次の行のアバターの下に来ることがあります。イニシャルは隣の名前と重複するので装飾にします。プロフィール写真を使うときは `object-fit: cover` で同じ正方形に収められます。",
+      "ボックスが揃っても文字が下から始まる場合は最初の段落の既定の上マージンを外します。投稿者と返信の間にはブロック始端に小さなマージンを取り、まとまりを保ちます。"
+    ],
+    "ko": [
+      "작성자와 답글을 함께 배치하기",
+      "작성자와 시각, 메시지를 그리드 항목 하나로 묶습니다. 그렇지 않으면 세 번째 직계 자식이 다음 행의 아바타 아래에 배치될 수 있습니다. 여기서 이니셜은 옆의 이름과 중복되므로 장식입니다. 실제 프로필 사진은 `object-fit: cover`로 같은 정사각형에 담을 수 있습니다.",
+      "상자를 맞췄는데 글이 여전히 아래에서 시작하면 첫 문단의 기본 위 마진을 없앱니다. 작성자와 답글 사이에는 블록 시작 마진을 조금만 넣어 한 묶음으로 보이게 합니다."
+    ],
+    "th": [
+      "จัดผู้เขียนกับคำตอบไว้ด้วยกัน",
+      "ครอบชื่อผู้เขียน เวลา และข้อความให้เป็นรายการกริดเดียว ไม่เช่นนั้นลูกโดยตรงตัวที่สามอาจไปอยู่แถวถัดไปใต้รูปประจำตัว ชื่อย่อในตัวอย่างซ้ำกับชื่อข้าง ๆ จึงเป็นเพียงส่วนตกแต่ง ถ้าใช้รูปโปรไฟล์จริงให้ใส่ในกรอบจัตุรัสเดียวกันด้วย `object-fit: cover`",
+      "ถ้ากล่องตรงกันแล้วแต่ข้อความยังเริ่มต่ำเกินไป ให้ลบมาร์จินบนเริ่มต้นของย่อหน้าแรก ใช้มาร์จินเล็กน้อยด้านต้นตามแนวบล็อกระหว่างชื่อกับคำตอบเพื่อรักษาความเป็นกลุ่ม"
+    ],
+    "css": ".reply {\n  display: grid;\n  grid-template-columns: 44px minmax(0, 1fr);\n  align-items: start;\n  gap: 12px;\n  overflow-wrap: anywhere;\n}\n.initials {\n  display: grid;\n  place-items: center;\n  aspect-ratio: 1;\n  width: 44px;\n  border-radius: 50%;\n  background: #c5e4fc;\n  color: #13416a;\n}\n.reply p {\n  margin: .35em 0 0;\n}",
+    "html": "<article class=\"reply\" lang=\"en\">\n  <span aria-hidden=\"true\" class=\"initials\">AL</span>\n  <div>\n    <strong>Ada Li</strong>\n    <time datetime=\"14:05\">14:05</time>\n    <p>Can we move the appointment to Friday?</p>\n  </div>\n</article>"
+  },
+  {
+    "id": "dense-replies",
+    "en": [
+      "Stress-test a narrow thread",
+      "Try a one-word reply, an unbroken address and three nested replies. Every extra level that reserves a new avatar and gap costs another `56px`. At `260px` wide, three such levels leave only `92px` for the innermost message before any padding.",
+      "Flatten deep threads by placing later replies below the first message with a short reference to the person being answered. At larger text sizes, check whether the initials still fit their circle. Enlarge the avatar and its track together, or keep only the name when space is tight."
+    ],
+    "tw": [
+      "測試狹窄的討論串",
+      "試試單字回覆、沒有斷點的網址和三層巢狀回覆。每層若再保留一個頭像和間距，都會多占 `56px`。寬 `260px` 時，三層下來最內側訊息只剩 `92px`，還沒扣掉內距。",
+      "討論串太深時，將後續回覆排在第一則訊息下方，簡短註明回覆對象。放大文字後檢查姓名縮寫是否仍放得進圓圈。需要時一起加大頭像和軌道，或在空間不足時只保留名字。"
+    ],
+    "cn": [
+      "测试狭窄的讨论串",
+      "试试单字回复、没有断点的网址和三层嵌套回复。每层若再保留一个头像和间距，都要多占 `56px`。宽 `260px` 时，三层下来最内侧消息只剩 `92px`，还没扣掉内边距。",
+      "讨论串太深时，把后续回复排在第一条消息下方，简短注明回复对象。放大文字后检查姓名缩写是否仍放得进圆圈。需要时同时加大头像和轨道，或在空间不足时只保留名字。"
+    ],
+    "ja": [
+      "狭いスレッドで表示を確認する",
+      "一言の返信、切れ目のないアドレス、3 階層の返信を試します。各階層で新たにアバターと間隔を取ると `56px` ずつ減ります。幅 `260px` で 3 階層なら、パディングを引く前でも一番内側の本文には `92px` しか残りません。",
+      "深いスレッドは後の返信を最初のメッセージの下に並べ、誰への返信かを短く示します。文字を拡大してイニシャルが円に収まるか確認します。アバターとトラックを一緒に広げるか、場所が足りなければ名前だけを残します。"
+    ],
+    "ko": [
+      "좁은 대화 목록에서 시험하기",
+      "한 단어 답글과 끊기지 않는 주소, 세 단계로 중첩된 답글을 시험합니다. 단계마다 아바타와 간격을 새로 확보하면 `56px`씩 더 필요합니다. `260px` 너비에서 세 단계면 패딩을 빼기 전에도 가장 안쪽 메시지에 `92px`만 남습니다.",
+      "깊이 중첩된 답글은 첫 메시지 아래에 나란히 두고 누구에게 답했는지 짧게 표시합니다. 글자를 키워도 이니셜이 원 안에 들어가는지 확인하세요. 아바타와 트랙을 함께 키우거나 공간이 부족하면 이름만 남깁니다."
+    ],
+    "th": [
+      "ทดสอบบทสนทนาในพื้นที่แคบ",
+      "ลองทั้งคำตอบคำเดียว ที่อยู่ยาวที่ไม่มีจุดตัดบรรทัด และคำตอบซ้อนสามระดับ แต่ละระดับที่จองรูปประจำตัวใหม่กับช่องว่างจะใช้เพิ่ม `56px` ที่ความกว้าง `260px` เมื่อซ้อนสามระดับจะเหลือเพียง `92px` ให้ข้อความชั้นในสุดก่อนหักแพดดิง",
+      "เมื่อบทสนทนาซ้อนลึก ให้วางคำตอบถัด ๆ ไปใต้ข้อความแรกและระบุสั้น ๆ ว่าตอบใคร เมื่อขยายข้อความให้ตรวจว่าชื่อย่อยังพอดีวงกลมหรือไม่ เพิ่มขนาดรูปพร้อมกับแทร็ก หรือเหลือเฉพาะชื่อเมื่อพื้นที่จำกัด"
+    ]
+  }
+]

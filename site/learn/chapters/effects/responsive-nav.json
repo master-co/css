@@ -1,0 +1,105 @@
+[
+  {
+    "id": "line-budget",
+    "en": [
+      "Predict when a link wraps",
+      "Add `flex-wrap` to the flex container, then set the basis on its links. The browser chooses line breaks from the sizes each link would need before distributing the spare space. For these short labels at a `16px` root, `6rem` means `96px` per link. Include each `8px` gap in the budget.",
+      "The preview has `12px` body margins on each side. Set its width to `432px` to give the navigation exactly `408px` for four links. At `328px` the row has `304px`, enough for three links with the fourth on a new line. At `264px` the row has `240px`. Two links fit per line and grow to `116px` each."
+    ],
+    "tw": [
+      "算出連結何時換列",
+      "把 `flex-wrap` 加在彈性容器上，再為連結設定基準尺寸。瀏覽器依分配剩餘空間前各連結需要的尺寸決定換列位置。這些短標籤在根元素字級 `16px` 時，每個連結的 `6rem` 就是 `96px`。每段 `8px` 間距也要算進去。",
+      "預覽中的 `body` 左右外距各為 `12px`。預覽寬 `432px` 時，導覽列正好有 `408px` 放四個連結。調成 `328px` 時，導覽列寬 `304px`，剛好放三個連結，第四個到下一列。調成 `264px` 時，導覽列寬 `240px`，每列兩個連結，各自長到 `116px`。"
+    ],
+    "cn": [
+      "算出链接何时换行",
+      "把 `flex-wrap` 加在弹性容器上，再给链接设置基准尺寸。浏览器根据分配剩余空间前各链接需要的尺寸决定换行位置。这些短标签在根元素字号 `16px` 时，每个链接的 `6rem` 就是 `96px`。每段 `8px` 间距也要算进去。",
+      "预览中的 `body` 左右外边距各为 `12px`。预览宽 `432px` 时，导航栏正好有 `408px` 放四个链接。调到 `328px` 时，导航栏宽 `304px`，刚好放三个链接，第四个到下一行。调到 `264px` 时，导航栏宽 `240px`，每行两个链接，分别增长到 `116px`。"
+    ],
+    "ja": [
+      "リンクが折り返す幅を予測する",
+      "フレックスコンテナーに `flex-wrap` を付け、リンクに基準サイズを指定します。ブラウザーは余白を分ける前の各リンクに必要なサイズから改行位置を決めます。例の短いラベルならルートの文字サイズが `16px` のとき 1 個の `6rem` は `96px` です。間隔の `8px` もすべて数えます。",
+      "プレビュー内の `body` には左右に `12px` ずつマージンがあります。プレビュー幅を `432px` にするとナビゲーションには `408px` 残り、リンクが 4 個ちょうど収まります。`328px` なら残りは `304px` で、3 個が並び 4 個目が次の行に移ります。`264px` なら残りは `240px` で、各行に 2 個ずつ入り、それぞれ `116px` に伸びます。"
+    ],
+    "ko": [
+      "링크가 다음 줄로 넘어갈 너비 계산하기",
+      "플렉스 컨테이너에 `flex-wrap`을 붙이고 링크마다 기준 크기를 정합니다. 브라우저는 여유 공간을 나누기 전 각 링크에 필요한 크기를 바탕으로 줄을 나눕니다. 예시의 짧은 레이블은 루트 글자 크기가 `16px`일 때 링크 하나의 `6rem`이 `96px`입니다. 간격 `8px`도 매번 더합니다.",
+      "미리보기 안의 `body`에는 좌우에 각각 `12px`의 마진이 있습니다. 미리보기 너비를 `432px`로 맞추면 탐색 메뉴에 `408px`이 남아 링크 네 개가 정확히 들어갑니다. `328px`로 줄이면 `304px`이 남아 세 개가 들어가고 네 번째는 다음 줄로 갑니다. `264px`로 줄이면 `240px`이 남아 한 줄에 두 개씩 들어가 각각 `116px`로 늘어납니다."
+    ],
+    "th": [
+      "คำนวณว่าลิงก์จะขึ้นแถวใหม่เมื่อใด",
+      "ใส่ `flex-wrap` ที่เฟล็กซ์คอนเทนเนอร์ แล้วกำหนดขนาดตั้งต้นบนลิงก์ เบราว์เซอร์เลือกจุดขึ้นแถวจากขนาดที่แต่ละลิงก์ต้องการก่อนแบ่งพื้นที่ว่าง สำหรับป้ายสั้น ๆ ในตัวอย่าง เมื่อฟอนต์รากขนาด `16px` ฐาน `6rem` จะเท่ากับ `96px` ต่อลิงก์ นับช่องว่างช่วงละ `8px` ด้วย",
+      "ในตัวอย่าง `body` มีมาร์จินซ้ายขวาด้านละ `12px` ตั้งความกว้างตัวอย่างเป็น `432px` จะเหลือ `408px` ให้แถบนำทาง วางลิงก์สี่รายการได้พอดี เมื่อลดเหลือ `328px` แถบนำทางจะกว้าง `304px` พอสำหรับสามรายการ ส่วนรายการที่สี่ขึ้นแถวใหม่ เมื่อลดเหลือ `264px` จะเหลือ `240px` ได้แถวละสองลิงก์ แต่ละลิงก์กว้างขึ้นเป็น `116px`"
+    ],
+    "source": "https://drafts.csswg.org/css-flexbox/#algo-line-break"
+  },
+  {
+    "id": "translated-labels",
+    "en": [
+      "Allow a label to take two lines",
+      "In a booking header, a translated destination may need more space than a number. Give each link a border box so inline padding fits within its preferred size. Let a long word break when necessary. Keep the height open for a second line and cap the width of a lone item at `12rem`.",
+      "Use the available whitespace inside each link for padding. Empty space created by `gap` belongs to the container and does not extend a link’s clickable area. Try clicking near the edges of the label, then between two links."
+    ],
+    "tw": [
+      "容許標籤分成兩行",
+      "預訂頁的頁首中，翻譯後的目的地可能比數字需要更多空間。讓每個連結以邊框盒計算尺寸，把行內方向的內距納入偏好的尺寸。必要時容許長字折行。讓高度能容納第二行，並將落單項目的寬度限制在 `12rem` 以內。",
+      "需要加大點擊範圍時，把空白留在連結的內距。`gap` 產生的空間屬於容器，無法擴大連結的點擊範圍。試著點標籤邊緣，再點兩個連結之間。"
+    ],
+    "cn": [
+      "允许标签分成两行",
+      "预订页的页眉中，翻译后的目的地可能比数字需要更多空间。让每个链接按边框盒计算尺寸，把行内方向的内边距纳入首选尺寸。必要时允许长单词换行。让高度能容纳第二行，并把落单项的宽度限制在 `12rem` 以内。",
+      "需要增大点击范围时，把空白留在链接的内边距。`gap` 产生的空间属于容器，无法扩大链接的点击范围。试着点击标签边缘，再点两个链接之间。"
+    ],
+    "ja": [
+      "ラベルの 2 行表示を許可する",
+      "予約ページのヘッダーで行き先を翻訳すると、番号より幅が必要なことがあります。各リンクをボーダーボックスにして、インライン方向のパディングを希望幅に含めます。必要なら長い単語も折り返します。2 行目が入るよう高さは固定せず、1 個だけ残った項目の幅も最大 `12rem` にします。",
+      "リンク内の余白をパディングで取ります。`gap` の空間はコンテナーに属するため、リンクのクリック範囲は広がりません。ラベルの端付近とリンク同士の間を順にクリックしてみます。"
+    ],
+    "ko": [
+      "레이블 두 줄 허용하기",
+      "예약 화면의 헤더에 번역한 목적지를 넣으면 숫자보다 공간이 많이 필요할 수 있습니다. 각 링크에 테두리 상자를 적용해 인라인 방향의 안쪽 여백을 선호 크기에 포함합니다. 필요할 때 긴 단어도 줄바꿈되게 합니다. 두 번째 줄이 들어가도록 높이를 고정하지 않고 혼자 남는 항목의 너비는 `12rem`으로 제한합니다.",
+      "링크 내부의 여유 공간은 안쪽 여백으로 둡니다. `gap`으로 생긴 공간은 컨테이너에 속하므로 링크의 클릭 영역을 넓히지 않습니다. 레이블 가장자리 근처와 두 링크 사이를 각각 클릭해 봅니다."
+    ],
+    "th": [
+      "ให้ป้ายใช้ได้สองบรรทัด",
+      "ในส่วนหัวของหน้าจอง ชื่อจุดหมายที่แปลอาจต้องใช้ที่มากกว่าตัวเลข กำหนดขนาดลิงก์จากกล่องขอบเพื่อรวมแพดดิงแนวอินไลน์ไว้ในขนาดที่ต้องการ ให้คำยาวตัดบรรทัดได้เมื่อจำเป็น ปล่อยให้ความสูงขยายรับบรรทัดที่สองและจำกัดรายการที่เหลือลำพังให้กว้างไม่เกิน `12rem`",
+      "ใช้แพดดิงให้มีพื้นที่ว่างภายในลิงก์ ช่องว่างจาก `gap` เป็นของคอนเทนเนอร์จึงไม่ได้ขยายพื้นที่คลิกของลิงก์ ลองคลิกใกล้ขอบป้ายแล้วคลิกระหว่างสองลิงก์"
+    ],
+    "css": ".booking {\n  display: flex;\n  flex-wrap: wrap;\n  gap: .5rem;\n}\n.booking a {\n  box-sizing: border-box;\n  flex: 1 1 8rem;\n  max-inline-size: 12rem;\n  padding: .75rem;\n  overflow-wrap: anywhere;\n  text-align: center;\n  border: 1px solid;\n}\n.booking a:focus-visible {\n  outline: 2px solid currentColor;\n  outline-offset: 2px;\n}",
+    "html": "<nav class=\"booking\" lang=\"en\" aria-label=\"Booking\">\n  <a href=\"/routes\" tabindex=\"0\">Routes</a>\n  <a href=\"/times\" tabindex=\"0\">Timetables</a>\n  <a href=\"/transfers\" tabindex=\"0\">Airport transfers</a>\n</nav>"
+  },
+  {
+    "id": "link-order",
+    "en": [
+      "Follow the last link with the keyboard",
+      "Increase text size until a link wraps, then press Tab through the row break and Shift+Tab back across it. Check that focus stays visible on both lines and the header grows with them. A fixed header height combined with clipped overflow can hide the second line while its links still receive focus.",
+      "Keep the most useful order in the document. If a link must come first on every screen, move it in the markup. Changing only `order` can make focus jump back across the row."
+    ],
+    "tw": [
+      "用鍵盤走到最後一個連結",
+      "放大文字直到有連結換列，按 Tab 跨到下一列，再按 Shift+Tab 返回。檢查兩列都看得見焦點，頁首也跟著增高。固定頁首高度再裁切溢位，可能讓第二列消失，裡面的連結卻仍能接收焦點。",
+      "在文件中保留最方便使用的順序。若某個連結在所有螢幕都該排第一，就在標記裡移動它。只改 `order` 可能讓焦點沿著這一列往回跳。"
+    ],
+    "cn": [
+      "用键盘走到最后一个链接",
+      "放大文字直到有链接换行，按 Tab 跨到下一行，再按 Shift+Tab 返回。检查两行都看得见焦点，页眉也随之增高。固定页眉高度再裁剪溢出，可能让第二行消失，里面的链接却仍能接收焦点。",
+      "在文档中保留最方便使用的顺序。若某个链接在所有屏幕都该排第一，就在标记里移动它。只改 `order` 可能让焦点沿着这一行往回跳。"
+    ],
+    "ja": [
+      "キーボードで最後のリンクまでたどる",
+      "文字を拡大してリンクを折り返し、Tab キーで次の行に進んでから Shift+Tab で戻ります。両方の行でフォーカスが見え、ヘッダーも高くなるか確認します。ヘッダーの高さを固定し、はみ出しを切ると、2 行目のリンクは見えないままフォーカスを受けることがあります。",
+      "使いやすい順序で文書に並べます。どの画面でも先頭に必要なリンクはマークアップで移動します。`order` だけを変えるとフォーカスが行内を逆方向に飛ぶことがあります。"
+    ],
+    "ko": [
+      "키보드로 마지막 링크까지 가 보기",
+      "링크가 다음 줄로 넘어갈 때까지 글자를 확대하고 Tab 키로 다음 줄에 갔다가 Shift+Tab으로 돌아옵니다. 두 줄 모두 초점이 보이고 헤더도 높아지는지 확인합니다. 헤더 높이를 고정하고 넘친 부분을 자르면 두 번째 줄이 보이지 않아도 링크에 초점이 갈 수 있습니다.",
+      "문서에서 사용하기 편한 순서를 유지합니다. 모든 화면에서 맨 앞에 있어야 하는 링크는 마크업에서 옮깁니다. `order`만 바꾸면 한 줄에서 초점이 뒤로 뛸 수 있습니다."
+    ],
+    "th": [
+      "ใช้แป้นพิมพ์ไปถึงลิงก์สุดท้าย",
+      "ขยายตัวอักษรจนลิงก์ขึ้นแถวใหม่ แล้วกด Tab ข้ามแถวและ Shift+Tab ย้อนกลับ ดูว่าเห็นโฟกัสทั้งสองแถวและส่วนหัวสูงตาม การตรึงความสูงส่วนหัวพร้อมตัดส่วนล้นอาจซ่อนแถวที่สองแม้ลิงก์ในแถวนั้นยังรับโฟกัสได้",
+      "เรียงเอกสารตามลำดับที่ใช้งานสะดวก หากลิงก์ใดต้องมาก่อนทุกขนาดหน้าจอ ให้ย้ายในมาร์กอัป การเปลี่ยนเฉพาะ `order` อาจทำให้โฟกัสกระโดดย้อนในแถว"
+    ],
+    "source": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html"
+  }
+]

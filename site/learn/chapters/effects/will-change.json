@@ -1,0 +1,207 @@
+[
+  {
+    "id": "stacking-test",
+    "en": [
+      "Why A drops behind B before anything moves",
+      "With `auto`, the positioned parent of A has no explicit stacking level. In this example A and B can be compared in the same stacking context. Where the boxes overlap, A at level 5 paints over B at level 1.",
+      "Apply the hint to the parent of A. A transform would establish a stacking context, so `will-change: transform` establishes one in advance. The parent now participates in the outer comparison at level zero. B at level 1 covers that group, including A. Raising the child to level 500 would still leave it inside that group.",
+      "Try giving the parent `z-index: 2`. A should move in front again. This tests the stacking explanation independently of whether the browser allocates a separate compositing layer."
+    ],
+    "tw": [
+      "為什麼還沒移動，A 就被 B 蓋住",
+      "使用 `auto` 時，A 的父元素雖然有定位，卻沒有明確指定堆疊層級。本例中的 A 和 B 可在同一個堆疊上下文比較。兩個方塊重疊的地方，層級 5 的 A 會蓋過層級 1 的 B。",
+      "把提示設在 A 的父元素上。由於變形會建立堆疊上下文，`will-change: transform` 會預先建立一個。父元素在外層以層級零參與比較。層級 1 的 B 會蓋住包含 A 的整組內容。即使把子元素提高到層級 500，仍會留在這一組內。",
+      "試著給父元素設定 `z-index: 2`，A 應該會回到前面。無論瀏覽器是否分配獨立的合成圖層，都能透過這個測試確認堆疊關係。"
+    ],
+    "cn": [
+      "为什么还没移动，A 就被 B 盖住",
+      "使用 `auto` 时，A 的父元素虽然有定位，却没有明确指定层叠级别。本例中的 A 和 B 可以在同一个层叠上下文中比较。两个方块重叠的地方，级别 5 的 A 会盖过级别 1 的 B。",
+      "把提示设在 A 的父元素上。由于变换会创建层叠上下文，`will-change: transform` 会预先创建一个。父元素在外层以级别零参与比较。级别 1 的 B 会盖住包含 A 的整组内容。即使把子元素提高到级别 500，它仍会留在这一组内。",
+      "试着给父元素设置 `z-index: 2`，A 应该会回到前面。无论浏览器是否分配独立的合成图层，都能通过这个测试确认层叠关系。"
+    ],
+    "ja": [
+      "動く前に A が B の後ろに回る理由",
+      "`auto` のとき、A の親は位置指定されていますが重なりのレベルは明示されていません。この例では A と B を同じ重ね合わせコンテキストで比較できます。重なる部分ではレベル 5 の A がレベル 1 の B を覆います。",
+      "A の親にヒントを指定します。変形で重ね合わせコンテキストができるため、`will-change: transform` はそれを前もって作ります。親は外側でレベル 0 として比較されます。レベル 1 の B は A を含むグループ全体を覆います。子をレベル 500 にしても同じグループ内にとどまります。",
+      "親に `z-index: 2` を指定してみると A が手前に戻るはずです。ブラウザーが合成用レイヤーを別に割り当てるかにかかわらず、重なり順を確かめられます。"
+    ],
+    "ko": [
+      "움직이기도 전에 A가 B 뒤로 가는 이유",
+      "`auto`일 때 A의 부모는 위치가 지정되어 있지만 쌓임 단계는 명시되지 않았습니다. 이 예제에서는 A와 B를 같은 쌓임 맥락에서 비교할 수 있습니다. 겹친 부분에서는 5단계인 A가 1단계인 B를 덮습니다.",
+      "A의 부모에 힌트를 지정합니다. 변환은 쌓임 맥락을 만들기 때문에 `will-change: transform`도 미리 쌓임 맥락을 만듭니다. 이제 부모는 바깥에서 0단계로 비교됩니다. 1단계인 B가 A를 포함한 그룹 전체를 덮습니다. 자식을 500단계로 올려도 그룹 안에 남습니다.",
+      "부모에 `z-index: 2`를 지정해 보세요. A가 다시 앞으로 나옵니다. 브라우저가 별도의 합성 레이어를 할당하는지와 관계없이 쌓임 순서를 검증할 수 있습니다."
+    ],
+    "th": [
+      "ทำไม A จึงอยู่หลัง B ก่อนเริ่มขยับ",
+      "เมื่อใช้ `auto` องค์ประกอบแม่ของ A มีการระบุตำแหน่งแต่ไม่ได้ระบุระดับการซ้อน ในตัวอย่างนี้จึงเปรียบเทียบ A กับ B ในบริบทการซ้อนเดียวกันได้ ตรงที่กล่องซ้อนกัน A ระดับ 5 จะทับ B ระดับ 1",
+      "ลองกำหนดคำใบ้บนองค์ประกอบแม่ของ A การแปลงรูปจะสร้างบริบทการซ้อน ดังนั้น `will-change: transform` จึงสร้างบริบทนั้นไว้ล่วงหน้า ตอนนี้องค์ประกอบแม่อยู่ระดับศูนย์เมื่อเทียบกับด้านนอก B ที่ระดับ 1 จึงทับทั้งกลุ่มรวมถึง A แม้ยกระดับลูกเป็น 500 ก็ยังอยู่ในกลุ่มเดิม",
+      "ลองตั้ง `z-index: 2` บนองค์ประกอบแม่ A ควรกลับมาอยู่ด้านหน้า วิธีนี้ตรวจลำดับการซ้อนได้โดยไม่ขึ้นกับว่าเบราว์เซอร์จะแยกชั้นสำหรับประกอบภาพหรือไม่"
+    ]
+  },
+  {
+    "id": "hint-scope",
+    "keys": [
+      "auto",
+      "transform",
+      "opacity",
+      "scroll-position",
+      "contents"
+    ],
+    "en": [
+      "Name the expected change",
+      "Let the browser use its ordinary heuristics. Start here when measuring a component and return to this value when the change ends.",
+      "Signal upcoming movement or rotation. In addition to the stacking effect, this can make the element the containing block for a fixed descendant, such as a floating toolbar.",
+      "Prepare for a fade. This also creates a stacking context, even if the element is fully opaque. Check any overlapping badges.",
+      "Indicate an expected change to the scroll position. A browser may prepare content beyond the visible region. The hint itself never scrolls the container.",
+      "Signal frequent changes to the contents. This can discourage caching, which may be expensive if the contents actually remain static."
+    ],
+    "tw": [
+      "指定預期的變化",
+      "讓瀏覽器依平常的方式判斷。測量元件時先用這個值，變化結束後也恢復為這個值。",
+      "提示即將移動或旋轉。除了影響堆疊，還可能讓元素成為固定定位後代的包含區塊，例如浮動工具列。",
+      "為淡入淡出預作準備。即使元素完全不透明，也會建立堆疊上下文。請檢查重疊的徽章。",
+      "指示捲動位置即將改變。瀏覽器可能預先準備可見區域外的內容。提示本身不會讓容器捲動。",
+      "提示內容會頻繁更新。瀏覽器可能因此減少快取，若內容其實保持靜止，反而可能增加成本。"
+    ],
+    "cn": [
+      "指定预期的变化",
+      "让浏览器按平常的方式判断。测量组件时先用这个值，变化结束后也恢复为这个值。",
+      "提示即将移动或旋转。除了影响层叠，还可能让元素成为固定定位后代的包含块，例如浮动工具栏。",
+      "为淡入淡出做准备。即使元素完全不透明，也会创建层叠上下文。请检查重叠的徽章。",
+      "表明滚动位置即将改变。浏览器可能预先准备可见区域外的内容。提示本身不会让容器滚动。",
+      "提示内容会频繁更新。浏览器可能因此减少缓存，如果内容其实保持静止，反而可能增加开销。"
+    ],
+    "ja": [
+      "予想される変化を指定する",
+      "ブラウザーに通常の判断を任せます。コンポーネントを測るときはこの値から始め、変化が終わったら戻します。",
+      "移動や回転に備えます。重なり順のほか、固定配置したツールバーなどの子孫に対する包含ブロックにも影響します。",
+      "フェードに備えます。完全に不透明な状態でも重ね合わせコンテキストを作ります。重なるバッジを確認してください。",
+      "スクロール位置が変わる予定を伝えます。ブラウザーが表示範囲の外まで準備する場合があります。ヒントだけでスクロールすることはありません。",
+      "内容が頻繁に変わることを伝えます。キャッシュを控える場合があるため、実際には変化のない内容では負荷が増えかねません。"
+    ],
+    "ko": [
+      "예상하는 변화 지정하기",
+      "브라우저가 평소 방식으로 판단합니다. 구성 요소를 측정할 때 이 값에서 시작하고 변화가 끝나면 이 값으로 돌립니다.",
+      "이동이나 회전을 예고합니다. 쌓임 순서에 영향을 줄 뿐 아니라 요소가 떠 있는 도구 모음 같은 고정 위치 자손의 컨테이닝 블록이 될 수 있습니다.",
+      "서서히 나타나거나 사라질 때 사용합니다. 완전히 불투명할 때도 쌓임 맥락이 생기므로 겹쳐진 배지를 확인하세요.",
+      "스크롤 위치의 변화를 예고합니다. 브라우저는 보이는 영역 바깥까지 콘텐츠를 준비할 수 있습니다. 힌트 자체는 컨테이너를 스크롤하지 않습니다.",
+      "내용이 자주 바뀐다고 알립니다. 캐시 사용이 줄어들 수 있으므로 실제로 내용이 그대로라면 비용이 늘어날 수 있습니다."
+    ],
+    "th": [
+      "ระบุสิ่งที่จะเปลี่ยน",
+      "ให้เบราว์เซอร์ตัดสินใจตามปกติ เริ่มวัดส่วนประกอบด้วยค่านี้และคืนค่าเดิมเมื่อการเปลี่ยนแปลงจบลง",
+      "แจ้งว่าจะมีการเลื่อนหรือหมุน นอกจากมีผลต่อลำดับการซ้อนแล้ว ยังอาจทำให้องค์ประกอบเป็นบล็อกอ้างอิงของลูกหลานที่ตรึงตำแหน่ง เช่น แถบเครื่องมือลอย",
+      "เตรียมให้ภาพค่อย ๆ จางหรือปรากฏ แม้องค์ประกอบจะทึบทั้งหมดก็สร้างบริบทการซ้อนด้วย ตรวจป้ายที่ซ้อนกัน",
+      "แจ้งว่าตำแหน่งเลื่อนจะเปลี่ยน เบราว์เซอร์อาจเตรียมเนื้อหานอกพื้นที่ที่เห็นไว้ก่อน คำใบ้นี้ไม่ทำให้กล่องเลื่อนเอง",
+      "แจ้งว่าเนื้อหาจะเปลี่ยนบ่อย เบราว์เซอร์อาจลดการใช้แคช ซึ่งอาจเพิ่มภาระหากเนื้อหาแทบไม่เปลี่ยน"
+    ]
+  },
+  {
+    "id": "interaction-window",
+    "en": [
+      "Prepare one card before a drag",
+      "In a sortable board, the application can mark the card a user has picked up before its first movement. Give only that card a `data-moving` attribute. Use the same state for keyboard reordering. The rule prepares the card while its eventual movement comes from the board’s transform logic.",
+      "Adding a hint and starting the movement in the same rendering update leaves little time for preparation. If the first movement follows immediately, measure whether the hint helps at all. Avoid making a user wait to create preparation time.",
+      "Remove the attribute after the card settles. Include cancellation paths such as pressing Escape or losing pointer capture. Returning to `auto` lets the browser decide when to release resources. It does not guarantee immediate cleanup."
+    ],
+    "tw": [
+      "拖曳前只準備一張卡片",
+      "在可排序的看板中，應用程式可以在第一次移動前標記使用者拿起的卡片。只替這一張加上 `data-moving` 屬性。透過鍵盤排序時也沿用相同狀態。規則會為卡片預作準備，實際的移動仍由看板的變形邏輯控制。",
+      "如果在同一次渲染更新中加入提示並開始移動，瀏覽器幾乎沒有準備時間。若使用者拿起後就會馬上移動，請實測提示有沒有幫助。避免為了準備而讓使用者等待。",
+      "卡片歸位後移除屬性。也要處理按下 Escape 或失去指標捕捉等取消情況。恢復 `auto` 後，瀏覽器可自行決定何時釋放資源，無法保證立即清理。"
+    ],
+    "cn": [
+      "拖动前只准备一张卡片",
+      "在可排序的看板中，应用可以在第一次移动前标记用户拿起的卡片。只给这一张加上 `data-moving` 属性。通过键盘排序时也沿用相同状态。这条规则为卡片做准备，实际移动仍由看板的变换逻辑控制。",
+      "如果在同一次渲染更新中添加提示并开始移动，浏览器几乎没有准备时间。如果拿起后马上就会移动，请实际测量提示有没有帮助。避免为了预留准备时间而让用户等待。",
+      "卡片归位后移除属性。还要处理按下 Escape 或失去指针捕获等取消情况。恢复 `auto` 后，浏览器可以自行决定何时释放资源，无法保证立即清理。"
+    ],
+    "ja": [
+      "ドラッグ前にカード一枚だけを準備する",
+      "並べ替えができるボードでは、ユーザーがカードを選んでから動かし始めるまでに、対象の一枚だけに `data-moving` 属性を付けられます。キーボードでの並べ替えにも同じ状態を使います。規則は準備を促し、実際の移動はボードの変形処理が担当します。",
+      "同じレンダリング更新でヒントを指定して移動を始めると、準備の時間がほぼありません。すぐ移動が始まる場合はヒントが役立つか実測してください。準備のために利用者を待たせるのは避けます。",
+      "カードの位置が決まったら属性を外します。Escape キーやポインターキャプチャの解除によるキャンセルにも対応します。`auto` に戻すとリソースを解放する時期をブラウザーが判断できます。すぐに解放される保証はありません。"
+    ],
+    "ko": [
+      "드래그 전에 카드 한 장만 준비하기",
+      "순서를 바꿀 수 있는 보드에서는 사용자가 집은 카드를 처음 이동하기 전에 표시할 수 있습니다. 해당 카드에만 `data-moving` 속성을 추가합니다. 키보드로 순서를 바꿀 때도 같은 상태를 사용합니다. 규칙은 카드를 준비하고 실제 이동은 보드의 변환 로직이 담당합니다.",
+      "같은 렌더링 업데이트에서 힌트를 추가하고 이동을 시작하면 준비 시간이 거의 없습니다. 집은 직후 이동을 시작한다면 힌트가 실제로 도움이 되는지 측정합니다. 준비 시간을 벌기 위해 사용자를 기다리게 하지 마세요.",
+      "카드가 자리를 잡으면 속성을 제거합니다. Escape 키를 누르거나 포인터 캡처를 잃어서 취소되는 경우도 처리합니다. `auto`로 되돌리면 브라우저가 리소스 해제 시점을 결정할 수 있습니다. 즉시 해제된다는 보장은 없습니다."
+    ],
+    "th": [
+      "เตรียมการ์ดใบเดียวก่อนลาก",
+      "ในกระดานที่เรียงลำดับได้ แอปอาจทำเครื่องหมายการ์ดที่ผู้ใช้หยิบก่อนเริ่มขยับ เพิ่มแอตทริบิวต์ `data-moving` เฉพาะใบนั้น ใช้สถานะเดียวกันเมื่อเรียงด้วยแป้นพิมพ์ กฎนี้ช่วยเตรียมการ์ด ส่วนการเคลื่อนที่จริงควบคุมด้วยการแปลงรูปของกระดาน",
+      "หากเพิ่มคำใบ้และเริ่มขยับในการอัปเดตการเรนเดอร์ครั้งเดียวกัน เบราว์เซอร์จะมีเวลาเตรียมน้อย หากหยิบแล้วขยับทันที ให้วัดว่าคำใบ้ช่วยจริงหรือไม่ หลีกเลี่ยงการทำให้ผู้ใช้ต้องรอเพื่อเผื่อเวลาเตรียม",
+      "ลบแอตทริบิวต์หลังการ์ดเข้าที่ รวมถึงกรณียกเลิกด้วยปุ่ม Escape หรือเสียการจับตัวชี้ เมื่อกลับเป็น `auto` เบราว์เซอร์จะตัดสินใจได้ว่าจะคืนทรัพยากรเมื่อใด แต่ไม่ได้รับประกันว่าจะคืนทันที"
+    ],
+    "css": ".board > .card {\n  will-change: auto;\n}\n.board > .card[data-moving] {\n  will-change: transform;\n}",
+    "html": "<ol class=\"board\">\n  <li class=\"card\">01</li>\n  <li class=\"card\" data-moving>02</li>\n  <li class=\"card\">03</li>\n</ol>"
+  },
+  {
+    "id": "performance-recording",
+    "en": [
+      "Compare two recordings",
+      "Record the same drag twice in the browser’s performance tools, first with the normal styling and then with the hint. Keep the number of cards, viewport, device and drag path as close as possible. Repeat both runs. A first visit that also loads fonts and images is a poor comparison for a warmed page.",
+      "Inspect the frames at pickup separately from the frames during movement. Does an expensive paint step move earlier? Do long frames now appear when the pointer merely passes over the board? Check the cost after releasing the card too. An improvement during movement can be offset by setup work elsewhere.",
+      "If long tasks come from a reorder handler measuring and rewriting every card on each pointer event, fix that work first. A rendering hint cannot reduce the number of script calls."
+    ],
+    "tw": [
+      "比較兩次效能記錄",
+      "用瀏覽器的效能工具記錄兩次相同的拖曳，先用原本的樣式，再加上提示。盡量維持相同的卡片數量、檢視區、裝置與拖曳路徑，兩種情況都要重複測量。第一次造訪還在載入字型和圖片，難以和資源已載入的頁面公平比較。",
+      "分開查看拿起卡片和移動過程中的影格。耗時的繪製步驟是否提早發生？現在游標只是經過看板，是否就出現耗時較長的影格？放開卡片後也要檢查成本。移動時省下的時間可能花在其他準備工作上。",
+      "若耗時的工作來自排序程式在每次指標事件中測量並改寫全部卡片，請先修正那段程式。渲染提示無法減少指令碼的呼叫次數。"
+    ],
+    "cn": [
+      "比较两次性能记录",
+      "用浏览器的性能工具记录两次相同的拖动，先用原来的样式，再加上提示。尽量保持相同的卡片数量、视口、设备和拖动路径，两种情况都要重复测量。首次访问还在加载字体和图片，很难和资源已加载的页面公平比较。",
+      "分开查看拿起卡片和移动过程中的帧。耗时的绘制步骤是否提前发生？现在指针只是经过看板，是否就会出现耗时较长的帧？松开卡片后也要检查开销。移动时省下的时间可能花在其他准备工作上。",
+      "如果长任务来自排序程序在每次指针事件中测量并改写全部卡片，请先修正那段程序。渲染提示无法减少脚本的调用次数。"
+    ],
+    "ja": [
+      "二つの記録を比較する",
+      "ブラウザーのパフォーマンスツールで同じドラッグを通常のスタイルとヒントありの状態で記録します。カードの枚数、ビューポート、端末、ドラッグの経路をできるだけ揃え、両方を繰り返します。フォントや画像を読み込む初回訪問と読み込み済みのページでは比較しにくくなります。",
+      "つかんだ瞬間と移動中のフレームを分けて見ます。負荷の高い描画処理が前倒しになったでしょうか。ポインターがボードを通過するだけで時間のかかるフレームが現れないか、手を離した後の負荷はどうかも確認します。移動中の改善分が別の準備処理に費やされることがあります。",
+      "ポインターイベントのたびに並べ替え処理が全カードを測って書き換えることが長いタスクの原因なら、まずその処理を直します。レンダリングのヒントでスクリプトの呼び出し回数は減りません。"
+    ],
+    "ko": [
+      "두 기록 비교하기",
+      "브라우저 성능 도구로 같은 드래그를 기본 스타일과 힌트를 추가한 상태에서 각각 기록합니다. 카드 수, 뷰포트, 기기, 드래그 경로를 최대한 같게 유지하고 두 경우를 반복합니다. 글꼴과 이미지를 처음 불러오는 페이지는 이미 로드된 페이지와 비교하기 어렵습니다.",
+      "카드를 집는 순간의 프레임과 이동 중의 프레임을 나누어 봅니다. 비용이 큰 그리기 작업이 앞당겨졌나요? 포인터가 보드를 스쳐 지나갈 때도 오래 걸리는 프레임이 생기나요? 카드를 놓은 뒤의 비용도 확인합니다. 이동 중에 줄어든 시간이 다른 준비 작업에 들어갈 수 있습니다.",
+      "포인터 이벤트마다 순서 변경 핸들러가 모든 카드를 측정하고 다시 쓰느라 긴 작업이 발생한다면 그 작업부터 수정합니다. 렌더링 힌트는 스크립트 호출 횟수를 줄일 수 없습니다."
+    ],
+    "th": [
+      "เปรียบเทียบผลบันทึกสองครั้ง",
+      "บันทึกการลากแบบเดียวกันในเครื่องมือวัดประสิทธิภาพของเบราว์เซอร์ ครั้งแรกใช้สไตล์ปกติแล้วจึงเพิ่มคำใบ้ พยายามให้จำนวนการ์ด วิวพอร์ต อุปกรณ์ และเส้นทางลากใกล้เคียงกัน แล้วทดสอบซ้ำทั้งสองแบบ การเปิดหน้าครั้งแรกที่ยังโหลดฟอนต์และรูปภาพเทียบกับหน้าที่โหลดแล้วได้ยาก",
+      "แยกดูเฟรมตอนหยิบการ์ดกับเฟรมระหว่างเคลื่อนที่ งานวาดที่ใช้เวลามากย้ายมาเกิดก่อนหน้านี้หรือไม่ มีเฟรมที่ใช้เวลานานแม้เพียงเลื่อนตัวชี้ผ่านกระดานหรือไม่ ตรวจภาระหลังปล่อยการ์ดด้วย เวลาที่ประหยัดระหว่างขยับอาจถูกใช้ไปกับงานเตรียมส่วนอื่น",
+      "หากงานที่กินเวลานานเกิดจากตัวจัดการเรียงลำดับวัดและเขียนการ์ดทุกใบใหม่ทุกครั้งที่เกิดเหตุการณ์ตัวชี้ ให้แก้งานนั้นก่อน คำใบ้การเรนเดอร์ลดจำนวนครั้งที่เรียกสคริปต์ไม่ได้"
+    ]
+  },
+  {
+    "id": "remove-hint",
+    "en": [
+      "Remove a persistent hint",
+      "Inspect a card after a canceled interaction. If its computed value still lists `transform`, look for a class left on the card or a parent selector that still matches it. If you switch to Master CSS, remove both `.board` rules first so they cannot override the classes. Add `(will-change:transform)` only to the active card and remove it when the interaction ends. Use `(will-change:auto)` only if an explicit reset is needed. Keeping both classes and reordering them in the markup is unreliable because the cascade follows stylesheet order."
+    ],
+    "tw": [
+      "移除一直生效的提示",
+      "取消操作後檢查卡片。若計算值仍列出 `transform`，請找出卡片上殘留的類別，或仍會選取卡片的祖先選擇器。改用 Master CSS 時，先移除範例中兩條以 `.board` 開頭的規則，避免蓋過 class 的樣式。只在操作中的卡片加上 `(will-change:transform)`，操作結束後就移除。需要明確重設時才使用 `(will-change:auto)`。階層串接會依樣式表順序判斷，保留兩個類別再調換它們在標記中的位置並不可靠。"
+    ],
+    "cn": [
+      "移除持续生效的提示",
+      "取消操作后检查卡片。如果计算值仍列出 `transform`，请查找卡片上残留的类，或仍会选中卡片的祖先选择器。改用 Master CSS 时，先移除示例中两条以 `.board` 开头的规则，以免覆盖类的样式。只在操作中的卡片上添加 `(will-change:transform)`，操作结束后就将它移除。需要显式重置时才使用 `(will-change:auto)`。层叠会按样式表顺序判断，保留两个类再调换它们在标记中的位置并不可靠。"
+    ],
+    "ja": [
+      "残ったヒントを外す",
+      "操作をキャンセルした後のカードを確認します。計算値に `transform` が残っていたら、外し忘れたクラスや祖先を条件にしてまだ一致しているセレクターを探します。Master CSS に切り替えるときは、クラスのスタイルが上書きされないよう、例の `.board` で始まる二つの規則を先に削除します。操作中のカードだけに `(will-change:transform)` を付け、操作が終わったら外します。明示的に戻す必要がある場合だけ `(will-change:auto)` を使います。カスケードはスタイルシートの順序を使うため、両方のクラスを残してマークアップで並べ替えても確実に切り替わりません。"
+    ],
+    "ko": [
+      "남아 있는 힌트 제거하기",
+      "작업을 취소한 뒤 카드의 계산값에 `transform`이 남아 있다면 지우지 않은 클래스나 조상 조건 때문에 여전히 일치하는 선택자를 찾으세요. Master CSS로 바꿀 때는 클래스 스타일이 덮어쓰이지 않도록 예제에서 `.board`로 시작하는 두 규칙을 먼저 삭제하세요. 조작 중인 카드에만 `(will-change:transform)`을 추가하고 작업이 끝나면 제거합니다. 명시적 초기화가 필요할 때만 `(will-change:auto)`를 사용합니다. 캐스케이드는 스타일시트 순서를 따르므로 두 클래스를 남기고 마크업에서 순서만 바꾸는 방식은 신뢰할 수 없습니다."
+    ],
+    "th": [
+      "เอาคำใบ้ที่ค้างอยู่ออก",
+      "ตรวจการ์ดหลังยกเลิกการทำงาน หากค่าที่คำนวณได้ยังมี `transform` ให้หาคลาสที่ค้างบนการ์ดหรือซีเล็กเตอร์ที่ยังตรงกับการ์ดเพราะเงื่อนไขขององค์ประกอบชั้นนอก หากเปลี่ยนมาใช้ Master CSS ให้ลบกฎทั้งสองที่ขึ้นต้นด้วย `.board` ในตัวอย่างก่อน เพื่อไม่ให้กฎเหล่านี้เขียนทับสไตล์ของคลาส เพิ่ม `(will-change:transform)` เฉพาะการ์ดที่กำลังย้ายแล้วเอาออกเมื่อจบการทำงาน ใช้ `(will-change:auto)` เฉพาะเมื่อต้องรีเซ็ตโดยตรง การคงทั้งสองคลาสแล้วสลับลำดับในมาร์กอัปอาจไม่ให้ผลที่ต้องการเพราะคาสเคดใช้ลำดับในสไตล์ชีต"
+    ],
+    "classes": "(will-change:auto)"
+  }
+]

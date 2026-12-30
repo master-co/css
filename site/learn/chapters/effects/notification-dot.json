@@ -1,0 +1,105 @@
+[
+  {
+    "id": "two-anchors",
+    "en": [
+      "Separate the corner from the center",
+      "The positioned wrapper supplies the corner. With `top: 0` and `right: 0`, the dot starts entirely inside that corner, with its top and right edges aligned to the wrapper’s padding edge. The center is still half a diameter away on both axes.",
+      "The percentages in `(translate:50%_-50%)` use the dot’s own reference box. Increase the colored area to `24px` square and retain the two `2px` borders. A `28px` dot shifts by `14px` per axis and lands on the same corner. A fixed offset chosen for the small dot would miss."
+    ],
+    "tw": [
+      "分開定位角落和圓心",
+      "定位的外框提供角落。設定 `top: 0` 和 `right: 0` 時，圓點還完全在角落內，上邊和右邊對齊外框的內距邊緣。圓心在兩個軸向都還差半個直徑。",
+      "`(translate:50%_-50%)` 的百分比以圓點自己的參考盒為準。將有色區域改成邊長 `24px` 的正方形，兩側各保留 `2px` 邊框。直徑 `28px` 的圓點會沿兩軸各移動 `14px`，圓心仍落在同一個角。若用小圓點算出的固定位移量就會偏掉。"
+    ],
+    "cn": [
+      "分别定位角落和圆心",
+      "定位的外框提供角落。设置 `top: 0` 和 `right: 0` 时，圆点还完全在角落内，上边和右边对齐外框的内边距边缘。圆心在两个轴向都还差半个直径。",
+      "`(translate:50%_-50%)` 的百分比以圆点自身的参考盒为准。把有色区域改成边长 `24px` 的正方形，两侧各保留 `2px` 边框。直径 `28px` 的圆点会沿两轴各移动 `14px`，圆心仍落在同一个角。若用小圆点算出的固定位移量就会偏掉。"
+    ],
+    "ja": [
+      "角と中心を分けて配置する",
+      "位置指定したラッパーが基準の角を決めます。`top: 0` と `right: 0` では点の上辺と右辺がラッパーのパディング辺に揃い、点全体が角の内側にあります。中心は両軸でまだ直径の半分ずつ離れています。",
+      "`(translate:50%_-50%)` の割合は点自身の参照ボックスが基準です。色の付いた部分を一辺 `24px` に広げ、両側の `2px` の境界線を残します。直径 `28px` の点は各軸で `14px` ずつ動き、中心が同じ角に来ます。小さい点に合わせた固定の移動量ではずれてしまいます。"
+    ],
+    "ko": [
+      "모서리와 중심 따로 배치하기",
+      "위치가 지정된 바깥 요소가 모서리를 정합니다. `top: 0`과 `right: 0`을 주면 점의 위쪽과 오른쪽 변이 바깥 요소의 패딩 가장자리에 맞아 점 전체가 모서리 안에 있습니다. 중심은 두 축에서 아직 지름의 절반씩 떨어져 있습니다.",
+      "`(translate:50%_-50%)`의 백분율은 점 자체의 참조 상자를 기준으로 삼습니다. 색칠된 부분을 한 변이 `24px`인 정사각형으로 늘리고 양쪽에 `2px` 테두리를 남깁니다. 지름 `28px`인 점은 각 축으로 `14px`씩 이동해 같은 모서리에 중심이 놓입니다. 작은 점에 맞춘 고정 거리는 위치가 어긋납니다."
+    ],
+    "th": [
+      "วางมุมกับจุดศูนย์กลางแยกกัน",
+      "ตัวครอบที่กำหนดตำแหน่งไว้เป็นตัวระบุมุม เมื่อตั้ง `top: 0` กับ `right: 0` จุดจะอยู่ภายในมุมทั้งหมด โดยขอบบนและขวาตรงกับขอบแพดดิงของตัวครอบ ศูนย์กลางยังห่างออกไปครึ่งเส้นผ่านศูนย์กลางทั้งสองแกน",
+      "เปอร์เซ็นต์ใน `(translate:50%_-50%)` อิงกล่องอ้างอิงของจุดเอง ลองขยายพื้นที่สีเป็นสี่เหลี่ยมจัตุรัสด้านละ `24px` และคงเส้นขอบด้านละ `2px` จุดขนาด `28px` จะเลื่อนแกนละ `14px` ให้ศูนย์กลางอยู่ที่มุมเดิม ถ้าใช้ระยะคงที่จากจุดเล็กจะคลาดตำแหน่ง"
+    ]
+  },
+  {
+    "id": "mirror-dot",
+    "en": [
+      "Mirror the dot with the language",
+      "For horizontal writing, anchor the dot at `inset-inline-end: 0`. Set `dir=\"rtl\"` on the document or a surrounding region to move the anchor to the left. Translation still uses physical axes, so reverse the horizontal sign as well. For Master CSS, remove both `translate` declarations below. Put `(translate:50%_-50%)` and `(translate:-50%_-50%):dir(rtl)` on the `.unread` span.",
+      "The `:dir()` selector follows the direction determined by HTML, including inherited direction. Setting only CSS `direction` can move the logical anchor without activating the selector. Test both edges using the page’s real language switch."
+    ],
+    "tw": [
+      "依語言方向鏡射圓點",
+      "橫排時用 `inset-inline-end: 0` 定位圓點。在文件或外層區域設定 `dir=\"rtl\"` 就會將定位點移到左側。平移仍沿實體軸向進行，所以也要反轉水平位移的正負號。改用 Master CSS 時，移除下方兩個 `translate` 宣告，並在 `.unread` 的 span 上加上 `(translate:50%_-50%)` 和 `(translate:-50%_-50%):dir(rtl)`。",
+      "`:dir()` 選擇器依 HTML 決定的方向比對，也包含繼承的方向。若只設定 CSS 的 `direction`，邏輯定位點可能移動，選擇器卻不會生效。用網頁實際的語言切換功能測試兩側。"
+    ],
+    "cn": [
+      "按语言方向镜像圆点",
+      "横排时用 `inset-inline-end: 0` 定位圆点。在文档或外层区域设置 `dir=\"rtl\"` 就会将定位点移到左侧。平移仍沿物理轴向进行，所以也要反转水平位移的正负号。改用 Master CSS 时，移除下方两条 `translate` 声明，并在 `.unread` 的 span 上加上 `(translate:50%_-50%)` 和 `(translate:-50%_-50%):dir(rtl)`。",
+      "`:dir()` 选择器按 HTML 确定的方向匹配，也包含继承的方向。若只设置 CSS 的 `direction`，逻辑定位点可能移动，选择器却不会生效。用网页实际的语言切换功能测试两侧。"
+    ],
+    "ja": [
+      "言語の方向に合わせて点を反転する",
+      "横書きでは `inset-inline-end: 0` に点を置きます。文書または周囲の領域に `dir=\"rtl\"` を指定すると基準が左に移ります。移動は引き続き物理軸を使うので水平の符号も反転します。Master CSS では次の `translate` 宣言を二つとも外し、`.unread` の span に `(translate:50%_-50%)` と `(translate:-50%_-50%):dir(rtl)` を付けます。",
+      "`:dir()` セレクターは継承を含め HTML が決める方向に従います。CSS の `direction` だけを変えると論理的な位置が動いてもセレクターが一致しない場合があります。実際の言語切り替えで両端を試します。"
+    ],
+    "ko": [
+      "언어 방향에 맞춰 점 뒤집기",
+      "가로쓰기에서는 `inset-inline-end: 0`으로 점을 배치합니다. 문서나 바깥 영역에 `dir=\"rtl\"`을 설정하면 기준점이 왼쪽으로 갑니다. 이동은 여전히 물리적 축을 쓰므로 가로 부호도 바꿉니다. Master CSS를 쓰려면 아래의 `translate` 선언을 둘 다 지우고 `.unread`가 붙은 span에 `(translate:50%_-50%)`와 `(translate:-50%_-50%):dir(rtl)`을 추가합니다.",
+      "`:dir()` 선택자는 상속된 방향을 포함해 HTML이 정한 방향을 따릅니다. CSS의 `direction`만 설정하면 논리적 기준점만 바뀌고 선택자는 일치하지 않을 수 있습니다. 페이지의 실제 언어 전환으로 양쪽을 시험하세요."
+    ],
+    "th": [
+      "สะท้อนตำแหน่งจุดตามทิศทางภาษา",
+      "สำหรับการเขียนแนวนอน ให้ยึดจุดด้วย `inset-inline-end: 0` ตั้ง `dir=\"rtl\"` ที่เอกสารหรือพื้นที่รอบนอกเพื่อย้ายจุดยึดไปทางซ้าย การเลื่อนตำแหน่งยังอิงแกนกายภาพ จึงต้องกลับเครื่องหมายแนวนอนด้วย หากใช้ Master CSS ให้ลบการประกาศ `translate` ทั้งสองจุดด้านล่าง แล้วใส่ `(translate:50%_-50%)` และ `(translate:-50%_-50%):dir(rtl)` ที่ span ซึ่งมีคลาส `.unread`",
+      "ซีเล็กเตอร์ `:dir()` อิงทิศที่ HTML กำหนดรวมถึงทิศที่สืบทอดมา ถ้าตั้งแค่ `direction` ใน CSS ตำแหน่งยึดตามแนวข้อความอาจย้ายแต่ซีเล็กเตอร์ไม่ทำงาน ทดสอบทั้งสองด้านด้วยตัวสลับภาษาจริงของหน้า"
+    ],
+    "css": ".mail {\n  position: relative;\n  display: inline-grid;\n  place-items: center;\n  margin: 1em;\n  width: 3em;\n  height: 3em;\n  background: #dbefff;\n  color: #19476b;\n}\n.unread {\n  position: absolute;\n  inset-block-start: 0;\n  inset-inline-end: 0;\n  translate: 50% -50%;\n  width: .75em;\n  height: .75em;\n  border: 2px solid Canvas;\n  border-radius: 50%;\n  background: #b94267;\n  pointer-events: none;\n}\n.unread:dir(rtl) {\n  translate: -50% -50%;\n}",
+    "html": "<a class=\"mail\" lang=\"en\" href=\"/inbox\" aria-label=\"Inbox, unread mail\">\n  <span aria-hidden=\"true\">✉</span>\n  <span class=\"unread\" aria-hidden=\"true\"></span>\n</a>",
+    "classes": "(translate:50%_-50%) (translate:-50%_-50%):dir(rtl)",
+    "source": "https://www.w3.org/TR/selectors-4/#the-dir-pseudo"
+  },
+  {
+    "id": "semantic-status",
+    "en": [
+      "Keep the icon usable",
+      "The dot describes the inbox, so the inbox link owns the action. Keep the decorative spans out of the accessible name and supply a concise label on the link. When the last message is read, remove the dot and the unread wording together. Include a visible count or text when the distinction matters to a decision.",
+      "If the dot gets clipped, inspect the avatar or icon mask. Crop the artwork in a separate child and let the badge sit beside that child inside an unclipped wrapper."
+    ],
+    "tw": [
+      "保留圖示的操作功能",
+      "圓點描述的是收件匣，操作由收件匣連結負責。讓裝飾用的 span 不參與無障礙名稱，在連結提供簡潔標籤。讀完最後一封訊息時，同時移除圓點和未讀字樣。若這項區別影響使用者的決定，請加上可見的數量或文字。",
+      "若圓點遭到裁切，檢查頭像或圖示上的遮罩。將圖案放進獨立子元素裁切，讓徽章與這個子元素並列，外框則不裁切。"
+    ],
+    "cn": [
+      "保留图标的操作功能",
+      "圆点描述的是收件箱，操作由收件箱链接负责。让装饰用的 span 不参与无障碍名称，在链接上提供简洁标签。读完最后一条消息时，同时移除圆点和未读字样。若这项区别影响用户的决定，请加上可见的数量或文字。",
+      "若圆点被裁剪，检查头像或图标上的蒙版。把图案放进单独的子元素裁剪，让徽章与这个子元素并列，外框则不裁剪。"
+    ],
+    "ja": [
+      "アイコンを操作しやすく保つ",
+      "点が示すのは受信トレイの状態なので、操作は受信トレイのリンクに持たせます。装飾用の span をアクセシブルな名前から外し、リンクに短いラベルを付けます。最後のメッセージを読んだら点と未読の文言を一緒に取り除きます。判断に必要な情報なら、見える件数やテキストも加えます。",
+      "点が切れて見える場合はアバターやアイコンのマスクを調べます。絵柄を別の子要素で切り抜き、切り取りのない親の中でその子とバッジを兄弟にします。"
+    ],
+    "ko": [
+      "아이콘을 조작할 수 있게 유지하기",
+      "점은 받은편지함 상태를 나타내므로 동작은 받은편지함 링크가 담당합니다. 장식용 span을 접근 가능한 이름에서 제외하고 링크에 짧은 레이블을 제공합니다. 마지막 메시지를 읽으면 점과 읽지 않았다는 문구를 함께 제거합니다. 판단에 필요한 차이라면 보이는 숫자나 글도 추가합니다.",
+      "점의 일부가 잘리면 아바타나 아이콘의 마스크를 확인합니다. 그림은 별도 자식에서 자르고 배지는 잘리지 않는 부모 안에서 그 자식의 형제 요소로 둡니다."
+    ],
+    "th": [
+      "รักษาการใช้งานไอคอน",
+      "จุดบอกสถานะกล่องจดหมาย จึงให้ลิงก์กล่องจดหมายเป็นตัวรับการกระทำ แยก span ตกแต่งออกจากชื่อที่เข้าถึงได้และตั้งป้ายสั้น ๆ ที่ลิงก์ เมื่ออ่านข้อความสุดท้ายแล้วให้นำทั้งจุดและคำว่ายังไม่อ่านออกพร้อมกัน ถ้าความแตกต่างนี้มีผลต่อการตัดสินใจ ให้ใส่จำนวนหรือข้อความที่มองเห็นได้ด้วย",
+      "ถ้าจุดถูกตัดบางส่วน ให้ตรวจมาสก์ของรูปประจำตัวหรือไอคอน ตัดรูปในองค์ประกอบลูกแยกต่างหากแล้ววางป้ายแจ้งเตือนเป็นพี่น้องกับลูกตัวนั้นในตัวครอบที่ไม่ตัดส่วนเกิน"
+    ]
+  }
+]

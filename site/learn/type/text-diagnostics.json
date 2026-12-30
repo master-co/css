@@ -5,7 +5,7 @@
     "property": "scroll-snap-align",
     "title": {
       "en": "Why scrolling skips a snap point",
-      "tw": "為什麼捲動時會跳過一個停靠點？",
+      "tw": "為什麼捲動時會跳過一個吸附點？",
       "ja": "スクロールが途中の項目を飛ばすのはなぜ？",
       "cn": "为什么滚动时会跳过一个吸附点？",
       "ko": "스크롤이 중간 항목을 건너뛰는 이유",
@@ -30,9 +30,9 @@
       "If only fast swipes skip a valid point, try `scroll-snap-stop: always` on that item."
     ],
     "tw": [
-      "先檢查被跳過的項目。即使容器強制停靠，每個預定停靠的項目仍需設定對齊方式。",
+      "先檢查被跳過的項目。即使容器強制吸附，每個預定要停下的項目仍需設定對齊方式。",
       "慢慢捲到 09:00 再放開。設為 `none` 時，清單會停在相鄰的整點。改成 `start`，就能停在 09:00。",
-      "如果只有快速滑動才會跳過有效的停靠點，試著在該項目設定 `scroll-snap-stop: always`。"
+      "如果只有快速滑動才會跳過有效的吸附點，試著在該項目設定 `scroll-snap-stop: always`。"
     ],
     "ja": [
       "飛ばされる項目の設定を確認します。コンテナーでスナップを必須にしても、止めたい項目ごとに位置合わせが必要です。",
@@ -40,7 +40,7 @@
       "速くスワイプしたときだけ飛ばされるなら、その項目に `scroll-snap-stop: always` を試してください。"
     ],
     "cn": [
-      "先检查被跳过的项目。即使容器强制吸附，每个预定的停靠项仍需设置对齐方式。",
+      "先检查被跳过的项目。即使容器强制吸附，每个需要停下的项目仍需设置对齐方式。",
       "慢慢滚到 09:00 再松手。设为 `none` 时，列表会停在相邻的整点。改为 `start` 后，就能停在 09:00。",
       "如果只有快速滑动才会跳过有效的吸附点，可以在该项上试用 `scroll-snap-stop: always`。"
     ],
@@ -83,32 +83,32 @@
     ],
     "en": [
       "Use `overflow-wrap: anywhere` on a long URL when a grid track takes its minimum width from the text.",
-      "The address ends with an unbroken key. With `break-word` that key sets a wide minimum. With `anywhere` the grid counts extra break opportunities and the key fits on multiple lines.",
+      "With `break-word`, the grid can request enough space for the whole address. Switch to `anywhere`. The second column narrows and the address wraps inside the outline.",
       "Check inherited `white-space` too. A `nowrap` rule prevents these breaks."
     ],
     "tw": [
       "網格欄位的最小寬度由文字決定時，可在長網址上設定 `overflow-wrap: anywhere`。",
-      "網址末尾是一串連續字元。使用 `break-word` 時，最小寬度得容納整串字元。換成 `anywhere`，網格計算寬度時會考慮額外的斷行位置，讓字串分行顯示。",
+      "用 `break-word` 時，網格可能要求足以容納整串網址的空間。改成 `anywhere`，第二欄會縮窄，網址在外框內折行。",
       "也要檢查繼承的 `white-space`。若設為 `nowrap`，這些位置都無法斷行。"
     ],
     "ja": [
       "グリッドの列の最小幅がテキストで決まる場合は、長い URL に `overflow-wrap: anywhere` を指定します。",
-      "URL 末尾のキーには区切りがありません。`break-word` ではキー全体の幅が必要です。`anywhere` なら途中での折り返しも最小幅の計算に含まれ、キーが複数行に収まります。",
+      "`break-word` ではグリッドがアドレス全体を置ける幅を要求する場合があります。`anywhere` に変えると 2 列目が狭くなり、アドレスが枠内で折り返します。",
       "継承した `white-space` も確認しましょう。`nowrap` では折り返せません。"
     ],
     "cn": [
       "网格列的最小宽度由文本决定时，可以给长网址设置 `overflow-wrap: anywhere`。",
-      "网址末尾是一串连续字符。使用 `break-word` 时，最小宽度得容纳整串字符。改为 `anywhere` 后，网格计算宽度时会考虑额外的换行位置，字符串就能分行显示。",
+      "用 `break-word` 时，网格可能要求足以容纳整串网址的空间。改成 `anywhere`，第二列会缩窄，网址在轮廓内换行。",
       "也要检查继承的 `white-space`。如果设为 `nowrap`，这些位置都无法换行。"
     ],
     "ko": [
       "텍스트가 그리드 열의 최소 너비를 결정한다면 긴 URL에 `overflow-wrap: anywhere`를 적용하세요.",
-      "주소 끝의 키에는 구분자가 없습니다. `break-word`에서는 키 전체 너비가 필요합니다. `anywhere`로 바꾸면 중간에 줄을 바꿀 수 있는 위치도 최소 너비 계산에 반영되어 키가 여러 줄에 들어갑니다.",
+      "`break-word`를 쓰면 그리드가 주소 전체를 넣을 공간을 요구할 수 있습니다. `anywhere`로 바꾸면 둘째 열이 좁아지고 주소가 윤곽선 안에서 줄바꿈됩니다.",
       "상속된 `white-space`도 확인하세요. `nowrap`이면 줄을 바꿀 수 없습니다."
     ],
     "th": [
       "หากข้อความเป็นตัวกำหนดความกว้างขั้นต่ำของคอลัมน์กริด ให้ใช้ `overflow-wrap: anywhere` กับ URL ยาว",
-      "ท้ายที่อยู่มีคีย์ที่ไม่มีตัวคั่น เมื่อใช้ `break-word` ความกว้างขั้นต่ำต้องพอดีกับคีย์ทั้งชุด ส่วน `anywhere` จะนับจุดตัดบรรทัดเพิ่มเติมตอนคำนวณความกว้าง จึงแบ่งคีย์ได้หลายบรรทัด",
+      "เมื่อใช้ `break-word` กริดอาจขอพื้นที่พอใส่ที่อยู่ทั้งหมด เปลี่ยนเป็น `anywhere` คอลัมน์ที่สองจะแคบลงและที่อยู่ตัดบรรทัดในกรอบ",
       "ตรวจค่า `white-space` ที่สืบทอดมาด้วย หากเป็น `nowrap` จะตัดบรรทัดไม่ได้"
     ]
   },
@@ -132,7 +132,7 @@
     "after": "0",
     "classes": "min-w(0)",
     "html": "<div><section class=\"sample\"><span>September field observations</span></section><b>PDF</b></div>",
-    "css": "div { display:flex; width:192px; gap:8px; overflow:auto; border:1px dashed #789; } span { display:block; white-space:nowrap; text-overflow:ellipsis; overflow:hidden; } b { background:#d9edfa; color:#14345b; }",
+    "css": "div { display:flex; box-sizing:content-box; width:192px; gap:8px; overflow:auto; border:1px dashed #789; } span { display:block; white-space:nowrap; text-overflow:ellipsis; overflow:hidden; } b { background:#d9edfa; color:#14345b; }",
     "related": [
       "text-overflow",
       "flex-overflow",
@@ -145,7 +145,7 @@
     ],
     "tw": [
       "在 Flex 項目設定 `min-width: 0`，讓它能縮小。裡面的標籤要等到自己的空間不足才會顯示省略號。",
-      "標籤已經會裁切溢出的文字。改變外層項目的最小寬度，PDF 標記就會出現，標籤尾端也會加上省略號。",
+      "標籤已經會裁切溢出的文字。改變外層項目的最小寬度，PDF 徽章就會出現，標籤尾端也會加上省略號。",
       "逐層檢查外面的 Flex 項目。更外層的自動最小寬度仍可能把整列撐開。"
     ],
     "ja": [
@@ -155,7 +155,7 @@
     ],
     "cn": [
       "给弹性项设置 `min-width: 0`，允许它收缩。内部标签只有在自身空间不足时才会显示省略号。",
-      "标签已经会裁剪溢出的文字。改变外层弹性项的最小宽度，PDF 标记就会出现，标签末尾也会加上省略号。",
+      "标签已经会裁剪溢出的文字。改变外层弹性项的最小宽度，PDF 徽标就会出现，标签末尾也会加上省略号。",
       "逐层检查外面的弹性项。更外层的自动最小宽度仍可能把整行撑开。"
     ],
     "ko": [
@@ -189,7 +189,7 @@
     "after": "auto",
     "classes": "h-auto",
     "html": "<article class=\"sample\">North Pier<br>Gate B<br>Board by 16:40</article>",
-    "css": "article { width:170px; overflow:hidden; line-height:1.4; padding-inline:8px; background:#dce8fc; color:#173454; }",
+    "css": "article { box-sizing:content-box; width:170px; overflow:hidden; line-height:1.4; padding-inline:8px; background:#dce8fc; color:#173454; }",
     "related": [
       "line-height",
       "overflow",
@@ -201,7 +201,7 @@
       "If cards should match when short, set a minimum height. Test longer translations at increased text size before limiting the content."
     ],
     "tw": [
-      "卡片必須顯示完整訊息時，請移除固定高度。隱藏溢出內容可能整行裁掉文字，畫面上卻沒有提示。",
+      "卡片必須顯示完整訊息時，請移除固定高度。隱藏溢位內容可能裁掉整行文字，畫面上卻沒有提示。",
       "行高為 `1.4` 時，`2.8em` 的高度正好容納兩行。切換成 `auto` 就能看到登船截止時間。",
       "若希望短卡片等高，可設定最小高度。限制內容前，先放大文字測試較長的譯文。"
     ],
@@ -360,7 +360,7 @@
     "after": "pre",
     "classes": "whitespace-pre",
     "html": "<code class=\"sample\">if (ok) {&#10;    save()&#10;}</code>",
-    "css": "code { display:block; width:180px; overflow:auto; padding:8px; background:#deecfa; color:#173454; font:16px/1.5 monospace; }",
+    "css": "code { display:block; box-sizing:content-box; width:180px; overflow:auto; padding:8px; background:#deecfa; color:#173454; font:16px/1.5 monospace; }",
     "related": [
       "white-space",
       "word-spacing"
@@ -405,7 +405,7 @@
       "tw": "阿拉伯文的標點跑到另一端",
       "ja": "アラビア語の句読点が逆側に出る",
       "cn": "阿拉伯文的标点跑到另一端",
-      "ko": "아랍어 문장의 문장 부호가 반대쪽에 표시될 때",
+      "ko": "아랍어 문장 부호가 반대쪽에 표시될 때",
       "th": "เครื่องหมายวรรคตอนภาษาอาหรับอยู่ผิดด้าน"
     },
     "values": [
@@ -442,7 +442,7 @@
       "实际内容请使用 HTML 的 `dir` 属性。用户输入的文本可用 `dir=\"auto\"`，根据首个具有明确方向的字符判断方向。"
     ],
     "ko": [
-      "언어에 맞게 단락의 기본 방향을 설정하세요. 문장 끝 느낌표의 위치는 주변 글자의 방향에 영향을 받습니다.",
+      "언어에 맞게 문단의 기본 방향을 설정하세요. 문장 끝 느낌표의 위치는 주변 글자의 방향에 영향을 받습니다.",
       "`rtl`로 바꾸세요. 줄은 가운데 정렬된 채 느낌표가 인사말 왼쪽 끝으로 이동합니다.",
       "실제 콘텐츠에는 HTML `dir` 속성을 사용하세요. 사용자가 입력한 문장은 `dir=\"auto\"`로 방향성이 뚜렷한 첫 글자에서 방향을 판단할 수 있습니다."
     ],
@@ -471,7 +471,7 @@
     "before": "none",
     "after": "auto",
     "classes": "(text-decoration-skip-ink:auto)",
-    "html": "<span class=\"sample\">gyp jq</span>",
+    "html": "<span class=\"sample\">Typography</span>",
     "css": "span { font:40px/1.6 serif; text-decoration:underline 3px #d75c31; text-underline-offset:2px; }",
     "related": [
       "text-underline-offset",

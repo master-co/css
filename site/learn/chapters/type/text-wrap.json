@@ -1,0 +1,198 @@
+[
+  {
+    "id": "balance-a-title",
+    "en": [
+      "Follow the word that changes lines",
+      "The heading has room for 18 monospace cells. At the usual break after “the”, the first line fills about 14 cells and the second fills eight. Moving “the” down gives the first line ten cells of text and the second twelve. Both versions use two lines, but the second leaves a more even amount of space at their ends.",
+      "That is the kind of decision `balance` asks the browser to make. Apply `(text-wrap:balance)` to the heading and watch “the” cross the break. The dashed edge stays in place. If you shrink the box until each word barely fits on a line, there may be no better break to choose."
+    ],
+    "tw": [
+      "哪一個單字換了行？",
+      "標題一行容得下 18 個等寬字元。照平常在 the 後斷行，第一行約占 14 格，第二行占八格。把 the 移到下一行，第一行文字占十格，第二行占十二格。兩種排法都用兩行，後一種的行尾留白更平均。",
+      "這就是 `balance` 請瀏覽器做的選擇。在標題套用 `(text-wrap:balance)`，觀察 the 如何移到另一行。右側虛線仍在原位。若把框縮到每行勉強只放得下一個單字，瀏覽器可能就找不到更好的斷點。"
+    ],
+    "cn": [
+      "哪个词换了行？",
+      "标题一行能放下 18 个等宽字符。照常在 the 后断行，第一行约占 14 格，第二行占八格。把 the 移到下一行，第一行文字占十格，第二行占十二格。两种排法都用两行，后一种的行尾留白更均匀。",
+      "这就是 `balance` 请浏览器做的选择。在标题上应用 `(text-wrap:balance)`，观察 the 如何移到另一行。右侧虚线仍在原位。如果把框缩到每行勉强只放得下一个词，浏览器可能就找不到更好的断行位置。"
+    ],
+    "ja": [
+      "どの単語が次の行に移るか",
+      "見出しの幅は等幅で 18 文字分です。通常どおり the のあとで区切ると、1 行目の文字は約 14 文字分、2 行目は 8 文字分を占めます。the を次の行に送ると 1 行目は 10 文字分、2 行目は 12 文字分です。どちらも 2 行で、後者のほうが行末の空きが均等です。",
+      "`balance` はこのような判断をブラウザーに求めます。見出しに `(text-wrap:balance)` を指定し、the が行を移る様子を見てください。破線の位置は変わりません。各行に 1 語がやっと入る幅まで縮めると、ほかに良い区切りがない場合もあります。"
+    ],
+    "ko": [
+      "어떤 단어가 줄을 옮길까?",
+      "제목은 고정폭 열여덟 칸 너비입니다. 보통처럼 the 뒤에서 줄을 바꾸면 첫 줄은 열네 칸 정도, 둘째 줄은 여덟 칸을 채웁니다. the를 아래로 옮기면 첫 줄에 열 칸, 둘째 줄에 열두 칸의 글이 놓입니다. 둘 다 두 줄이지만 뒤의 경우 줄 끝에 남는 공간이 더 고릅니다.",
+      "`balance`는 브라우저에 이런 선택을 요청합니다. 제목에 `(text-wrap:balance)`를 적용하고 the가 다음 줄로 넘어가는지 보세요. 점선 가장자리는 그대로입니다. 각 줄에 단어 하나가 겨우 들어가도록 좁히면 더 나은 위치가 없을 수도 있습니다."
+    ],
+    "th": [
+      "ดูคำที่ย้ายบรรทัด",
+      "หัวข้อมีที่สำหรับอักขระความกว้างคงที่ 18 ช่อง เมื่อตัดตามปกติหลัง the บรรทัดแรกใช้ประมาณ 14 ช่อง บรรทัดที่สองใช้แปดช่อง ย้าย the ลงมาแล้วบรรทัดแรกใช้สิบช่อง บรรทัดที่สองใช้สิบสองช่อง ทั้งสองแบบใช้สองบรรทัด แต่แบบหลังเหลือพื้นที่ท้ายบรรทัดใกล้เคียงกันกว่า",
+      "`balance` ขอให้เบราว์เซอร์ตัดสินใจในลักษณะนี้ ใช้ `(text-wrap:balance)` กับหัวข้อแล้วดูคำว่า the ย้ายบรรทัด เส้นประยังอยู่ที่เดิม หากย่อกล่องจนแต่ละบรรทัดใส่ได้เพียงคำเดียวพอดี อาจไม่มีจุดตัดที่ดีกว่าให้เลือก"
+    ]
+  },
+  {
+    "id": "wrap-decisions",
+    "keys": [
+      "wrap",
+      "nowrap",
+      "balance",
+      "pretty",
+      "stable"
+    ],
+    "en": [
+      "Match the rule to the text",
+      "Allow wrapping using the browser’s usual strategy. This is the initial shorthand value. It is also useful for restoring ordinary paragraphs inside an area that balances its headings.",
+      "Suppress automatic wrapping. Keep a short date together, with a plan for the narrowest translated version of the interface. Explicit line breaks still apply.",
+      "Ask for similar amounts of unused space on the lines of a short title, pull quote or caption. A browser may leave longer passages alone.",
+      "Let the browser spend more effort on paragraph composition. One possible improvement is avoiding a final word stranded on its own. The result depends on the browser and the available breaks.",
+      "Favor decisions that do not depend on later lines. This can reduce movement in earlier text as a person edits a paragraph. Earlier content can still move if the available width changes."
+    ],
+    "tw": [
+      "依文字用途選值",
+      "允許瀏覽器依慣用策略折行。這是簡寫的初始值。若某區域的標題採用平衡折行，也可用它讓其中的段落恢復一般排法。",
+      "禁止自動折行。用來讓簡短日期保持完整時，請一併規劃翻譯後介面最窄時的排法。明確指定的換行仍有效。",
+      "讓短標題、引言或圖說各行的剩餘空間盡量接近。碰到較長的段落，瀏覽器可能維持原本的排法。",
+      "讓瀏覽器花更多心力編排段落。例如避免最後一個單字孤零零占一行。結果取決於瀏覽器和可用的斷點。",
+      "優先採用不依賴後面幾行的斷行決策。編輯段落時，前面文字比較不會跟著移動。可用寬度改變時，前文仍可能移動。"
+    ],
+    "cn": [
+      "根据文字用途选值",
+      "允许浏览器按惯用策略换行。这是简写的初始值。如果某个区域的标题使用平衡换行，也可用它让其中的段落恢复普通排法。",
+      "禁止自动换行。用来让简短日期保持完整时，还要考虑翻译后界面最窄时的排法。明确指定的换行仍然有效。",
+      "让短标题、引文或图注各行的剩余空间尽量接近。碰到较长的段落，浏览器可能保持原来的排法。",
+      "让浏览器花更多精力编排段落。例如避免最后一个单词单独占一行。结果取决于浏览器和可用的断行位置。",
+      "优先采用不依赖后续各行的断行决策。编辑段落时，前面的文字不容易跟着移动。可用宽度改变时，前文仍可能移动。"
+    ],
+    "ja": [
+      "文章の用途に合わせて選ぶ",
+      "ブラウザーの通常の方法で折り返しを許可します。一括指定の初期値です。見出しを均等に組む領域の中で、段落を通常の組み方に戻す場合にも使えます。",
+      "自動折り返しを抑えます。短い日付を一つにまとめるときは、翻訳した画面で幅が最も狭い場合の配置も考えておきます。明示した改行は残ります。",
+      "短いタイトル、抜き書き、キャプションの各行に残る空きが近くなるようにします。長い文章では通常のままになることもあります。",
+      "段落の組み方により多くの処理を使えるようにします。最後の単語だけが残るのを防ぐのも改善の一例です。結果はブラウザーと利用可能な改行位置によって変わります。",
+      "後続の行に依存しない判断を優先します。段落を編集中に手前の文章が動くのを抑えられます。幅が変われば手前の文章も動きます。"
+    ],
+    "ko": [
+      "글의 용도에 맞춰 고르기",
+      "브라우저의 일반적인 방식으로 줄바꿈을 허용합니다. 단축 속성의 초깃값입니다. 제목의 줄 길이를 고르게 맞춘 영역에서 문단을 평소 방식으로 돌릴 때도 쓸 수 있습니다.",
+      "자동 줄바꿈을 막습니다. 짧은 날짜를 함께 표시할 때 번역한 화면이 가장 좁아졌을 때의 배치도 고려하세요. 명시적인 줄바꿈은 남습니다.",
+      "짧은 제목, 인용문, 캡션의 각 줄에 남는 공간이 비슷해지도록 요청합니다. 긴 글은 그대로 둘 수 있습니다.",
+      "브라우저가 문단 조판에 더 많은 노력을 들이도록 합니다. 마지막 단어 하나만 따로 남지 않게 하는 것이 한 가지 예입니다. 결과는 브라우저와 가능한 줄바꿈 지점에 따라 달라집니다.",
+      "뒤의 줄에 의존하지 않는 결정을 우선합니다. 문단을 편집할 때 앞부분이 움직이는 일을 줄일 수 있습니다. 사용 가능한 너비가 달라지면 앞부분도 움직일 수 있습니다."
+    ],
+    "th": [
+      "เลือกกฎให้เหมาะกับข้อความ",
+      "อนุญาตให้ตัดบรรทัดตามวิธีปกติของเบราว์เซอร์ เป็นค่าเริ่มต้นของพร็อพเพอร์ตีแบบย่อ และใช้คืนการจัดย่อหน้าปกติในบริเวณที่จัดสมดุลบรรทัดของหัวข้อได้",
+      "ระงับการตัดบรรทัดอัตโนมัติ ใช้เก็บวันที่สั้น ๆ ไว้ด้วยกันและวางแผนรองรับพื้นที่แคบที่สุดของหน้าจอที่แปลแล้ว การบังคับขึ้นบรรทัดใหม่ยังมีผล",
+      "ขอให้แต่ละบรรทัดของหัวข้อสั้น ข้อความอ้างอิงเด่น หรือคำบรรยายเหลือพื้นที่ใกล้เคียงกัน เบราว์เซอร์อาจคงการจัดข้อความยาวไว้ตามเดิม",
+      "ให้เบราว์เซอร์ใช้ความพยายามเพิ่มในการจัดย่อหน้า เช่น หลีกเลี่ยงการเหลือคำเดียวในบรรทัดสุดท้าย ผลขึ้นอยู่กับเบราว์เซอร์และจุดตัดที่มีอยู่",
+      "ให้ความสำคัญกับการตัดสินใจที่ไม่อาศัยเนื้อหาในบรรทัดถัดไป จึงอาจลดการเคลื่อนของข้อความก่อนหน้าขณะแก้ไขย่อหน้า หากความกว้างเปลี่ยน ส่วนก่อนหน้าก็ยังขยับได้"
+    ],
+    "source": "https://www.w3.org/TR/css-text-4/#text-wrap-style"
+  },
+  {
+    "id": "responsive-title",
+    "en": [
+      "Balance a title that changes width",
+      "The title in this card fits on two lines at `24ch`. In ordinary wrapping, the first line can end with “for”, leaving “a friend” on the second. The balanced version can end the first line after “last”, giving both lines more similar lengths. The exact words change with the font and available space.",
+      "Let the title use the card’s width. An explicit break chosen for one language can put just a few letters on a third line in a translation. A forced break also divides the text into groups the browser balances separately. Keep one only when it expresses a real division, such as separate lines in a poem."
+    ],
+    "tw": [
+      "平衡寬度會變動的標題",
+      "這張卡片的標題在 `24ch` 寬時可排成兩行。一般折行的第一行可能以 for 結尾，第二行只剩 a friend。平衡後，第一行可能在 last 後結束，兩行長度更接近。實際斷在哪個字，取決於字型與可用空間。",
+      "讓標題運用卡片寬度。針對一種語言手動加的換行，在譯文中可能讓第三行只剩幾個字。強制換行也會把文字分組，瀏覽器會分別平衡各組。需要表達實際分界時才保留，例如詩裡的分行。"
+    ],
+    "cn": [
+      "平衡宽度会变动的标题",
+      "这张卡片的标题在 `24ch` 宽时可排成两行。普通换行的第一行可能以 for 结尾，第二行只剩 a friend。平衡后，第一行可能在 last 后结束，两行长度更接近。实际断在哪个词，取决于字体和可用空间。",
+      "让标题利用卡片宽度。针对一种语言手动加的换行，在译文中可能让第三行只剩几个字母。强制换行也会把文字分组，浏览器会分别平衡各组。需要表达实际分界时才保留，例如诗中的分行。"
+    ],
+    "ja": [
+      "幅が変わる見出しを整える",
+      "このカードの見出しは幅が `24ch` なら 2 行に収まります。通常は 1 行目が for で終わり、2 行目には a friend が残ります。均等にすると 1 行目が last で終わり、両方の行の長さが近くなります。実際に区切る単語はフォントや空きによって変わります。",
+      "カードの幅を使って見出しを組みます。ある言語に合わせて改行を入れると、翻訳後に 3 行目に数文字だけ残ることがあります。強制改行で文章が分かれると、ブラウザーはそれぞれを別に調整します。詩の各行のように区切りに意味がある場合だけ残します。"
+    ],
+    "ko": [
+      "너비가 바뀌는 제목 균형 맞추기",
+      "카드 제목은 너비가 `24ch`일 때 두 줄에 들어갑니다. 보통은 첫 줄이 for로 끝나고 둘째 줄에 a friend가 남습니다. 균형을 맞추면 첫 줄이 last에서 끝나서 두 줄의 길이가 더 비슷해질 수 있습니다. 실제 어느 단어에서 나뉘는지는 글꼴과 사용 가능한 공간에 따라 다릅니다.",
+      "제목이 카드 너비를 활용하게 두세요. 한 언어에 맞춰 넣은 강제 줄바꿈 때문에 번역문은 셋째 줄에 몇 글자만 남을 수 있습니다. 강제 줄바꿈은 텍스트를 여러 묶음으로 나누며 브라우저는 각 묶음 안에서 균형을 맞춥니다. 시의 행처럼 실제로 구분하는 의미가 있을 때만 남기세요."
+    ],
+    "th": [
+      "จัดสมดุลหัวข้อที่เปลี่ยนความกว้าง",
+      "หัวข้อในการ์ดนี้พอดีสองบรรทัดที่ความกว้าง `24ch` เมื่อตัดตามปกติ บรรทัดแรกอาจจบที่ for เหลือ a friend ในบรรทัดสอง เมื่อจัดสมดุล บรรทัดแรกอาจจบที่ last ทำให้ความยาวทั้งสองบรรทัดใกล้กันขึ้น คำที่ตัดจริงขึ้นอยู่กับฟอนต์และพื้นที่",
+      "ปล่อยให้หัวข้อใช้ความกว้างของการ์ด การบังคับขึ้นบรรทัดเพื่อภาษาหนึ่งอาจทำให้คำแปลเหลือตัวอักษรไม่กี่ตัวในบรรทัดที่สาม การบังคับขึ้นบรรทัดยังแบ่งข้อความเป็นกลุ่มที่เบราว์เซอร์จัดสมดุลแยกกัน เก็บไว้เฉพาะเมื่อการแบ่งนั้นมีความหมาย เช่น แต่ละบรรทัดของบทกวี"
+    ],
+    "css": ".ticket-title {\n  max-inline-size: 24ch;\n  font: 1rem monospace;\n  text-wrap: balance;\n}",
+    "html": "<h2 class=\"ticket-title\">Save the last ticket for a friend</h2>"
+  },
+  {
+    "id": "shorthand-order",
+    "en": [
+      "Why balancing can re-enable wrapping",
+      "The shorthand sets both `text-wrap-mode` and `text-wrap-style`. A value that names just one of them resets the other to its initial value. For example, `text-wrap: balance` allows wrapping even if a previous rule disabled it. Conversely, `text-wrap: wrap` returns the style to `auto` and can undo a carefully balanced heading.",
+      "In the compact variant, change just the mode. The heading keeps its chosen strategy while it stays on one line, and removing the variant lets the strategy take effect again. Long titles in the compact view can scroll. Check the computed values of both longhands if a utility elsewhere sets `white-space`, which also controls the wrapping mode."
+    ],
+    "tw": [
+      "為什麼設定 balance 會重新允許折行？",
+      "這項簡寫會同時設定 `text-wrap-mode` 和 `text-wrap-style`。若值只指明其中一項，另一項會重設為初始值。例如先前規則禁止折行，後來的 `text-wrap: balance` 仍會允許折行。反過來，`text-wrap: wrap` 會讓樣式回到 `auto`，可能抵銷原本細心調整的標題平衡效果。",
+      "在精簡版只改模式。標題維持單行時仍保留選定的策略，移除精簡版設定後，策略就能再次生效。精簡版允許捲動查看長標題。如果其他 utility 設了 `white-space`，記得檢查兩個個別屬性的計算值，因為它也控制折行模式。"
+    ],
+    "cn": [
+      "为什么设置 balance 会重新允许换行？",
+      "这项简写会同时设置 `text-wrap-mode` 和 `text-wrap-style`。如果值只指明其中一项，另一项会重置为初始值。例如先前规则禁止换行，后来的 `text-wrap: balance` 仍会允许换行。反过来，`text-wrap: wrap` 会让样式回到 `auto`，可能抵消原本精心调整的标题平衡效果。",
+      "在紧凑版只改模式。标题保持单行时仍保留选定的策略，移除紧凑版设置后，策略就能再次生效。紧凑版允许滚动查看长标题。如果其他工具类设置了 `white-space`，记得检查两个长写属性的计算值，因为它也控制换行模式。"
+    ],
+    "ja": [
+      "均等化で折り返しが有効になる理由",
+      "この一括指定は `text-wrap-mode` と `text-wrap-style` を同時に設定します。片方だけを指定するともう一方は初期値に戻ります。たとえば先に折り返しを無効にしていても `text-wrap: balance` で再び有効になります。逆に `text-wrap: wrap` はスタイルを `auto` に戻すため、整えた見出しの効果が消える場合があります。",
+      "コンパクト表示ではモードだけを変えます。見出しは 1 行でも選んだ方式を保持し、コンパクト表示を解除すると再びその方式が有効になります。コンパクト表示の長い見出しはスクロールして読めます。別のユーティリティが `white-space` を指定しているなら、これも折り返しモードを決めるため、両方の個別プロパティの計算値を確認します。"
+    ],
+    "ko": [
+      "균형을 맞추면 줄바꿈이 켜지는 이유",
+      "단축 속성은 `text-wrap-mode`와 `text-wrap-style`을 함께 설정합니다. 한쪽 값만 주면 다른 쪽은 초깃값으로 돌아갑니다. 예를 들어 앞에서 줄바꿈을 비활성화해도 `text-wrap: balance`는 줄바꿈을 허용합니다. 반대로 `text-wrap: wrap`은 스타일을 `auto`로 돌려 제목의 균형 맞춤을 없앨 수 있습니다.",
+      "간결한 보기에서는 모드만 바꿉니다. 한 줄인 동안에도 제목은 선택한 전략을 유지하고 간결한 보기를 해제하면 그 전략이 다시 적용됩니다. 긴 제목은 간결한 보기에서 스크롤할 수 있습니다. 다른 유틸리티에서 `white-space`를 설정한다면 이 속성도 줄바꿈 모드를 제어하므로 두 개별 속성의 계산값을 확인하세요."
+    ],
+    "th": [
+      "ทำไมการจัดสมดุลจึงเปิดการตัดบรรทัดอีกครั้ง",
+      "พร็อพเพอร์ตีแบบย่อกำหนดทั้ง `text-wrap-mode` และ `text-wrap-style` เมื่อระบุเพียงค่าเดียว อีกค่าจะกลับเป็นค่าเริ่มต้น เช่น `text-wrap: balance` อนุญาตให้ตัดบรรทัดแม้ว่ากฎก่อนหน้าจะปิดไว้ ในทางกลับกัน `text-wrap: wrap` ทำให้รูปแบบกลับเป็น `auto` และอาจยกเลิกการจัดสมดุลหัวข้อที่ตั้งใจปรับไว้",
+      "ในแบบกะทัดรัด ให้เปลี่ยนเฉพาะโหมด หัวข้อยังเก็บวิธีจัดบรรทัดที่เลือกไว้ระหว่างแสดงบรรทัดเดียว เมื่อนำแบบกะทัดรัดออก วิธีนั้นจะกลับมามีผลอีกครั้ง หัวข้อยาวในแบบกะทัดรัดเลื่อนอ่านได้ หากยูทิลิตีอื่นตั้ง `white-space` ให้ตรวจค่าที่คำนวณแล้วของพร็อพเพอร์ตีทั้งสอง เพราะค่านี้ก็ควบคุมโหมดการตัดบรรทัด"
+    ],
+    "css": ".panel-title {\n  max-inline-size: 20ch;\n  text-wrap: balance;\n}\n\n.panel-title.compact {\n  text-wrap-mode: nowrap;\n  overflow: auto;\n}",
+    "html": "<h2 class=\"panel-title compact\" tabindex=\"0\">\n  Receipts from last summer’s trip\n</h2>",
+    "source": "https://www.w3.org/TR/css-text-4/#text-wrap-shorthand"
+  },
+  {
+    "id": "line-limits",
+    "en": [
+      "Check a real heading at several widths",
+      "Start with a width that fits the title on one line. There is no second line to improve. Narrow the container until a single word drops onto a new line, then compare the same width with balancing on and off. Let the intended font load before comparing. A fallback font can put a different word at the break.",
+      "If a title still overflows, isolate the longest unbroken part. A strategy can choose only among available positions. Give a long identifier a place to break with `overflow-wrap: anywhere`. For a headline with ordinary words, inspect inherited `white-space` and look for nonbreaking spaces in the text itself."
+    ],
+    "tw": [
+      "用幾種寬度檢查實際標題",
+      "先用能讓標題排成一行的寬度。此時沒有第二行需要調整。縮窄容器，直到有一個單字掉到下一行，再保持寬度不變，比較開啟和關閉平衡折行的結果。等指定字型載入後再比較，備援字型可能讓斷點落在別的單字。",
+      "若標題仍溢位，先找出最長且無法斷開的部分。折行策略只能從已有的位置挑選。長識別碼可用 `overflow-wrap: anywhere` 增加斷點。若標題只有普通單字，請檢查繼承的 `white-space`，也看看文字本身是否含有不換行空格。"
+    ],
+    "cn": [
+      "用几种宽度检查实际标题",
+      "先用能让标题排成一行的宽度。此时没有第二行需要调整。缩窄容器，直到有一个单词落到下一行，再保持宽度不变，比较开启和关闭平衡换行的结果。等指定字体加载后再比较，备用字体可能让断行位置落在别的单词。",
+      "如果标题仍溢出，先找出最长且无法断开的部分。换行策略只能从已有的位置挑选。长标识符可用 `overflow-wrap: anywhere` 增加断行位置。如果标题只有普通单词，请检查继承的 `white-space`，也看看文字本身是否含有不换行空格。"
+    ],
+    "ja": [
+      "実際の見出しを複数の幅で確認する",
+      "まず見出しが 1 行に収まる幅から始めます。まだ調整する 2 行目がありません。単語が一つだけ次の行に落ちるまで狭め、幅を変えずに均等化の有無を比べます。代替フォントでは別の単語で区切られる場合があるので、指定したフォントの読み込み後に比較します。",
+      "まだはみ出す場合は最も長く続く部分を特定します。折り返しの方式は利用可能な位置の中からしか選べません。長い識別子には `overflow-wrap: anywhere` で位置を追加します。普通の単語からなる見出しなら、継承した `white-space` や、テキストに改行しないスペースが含まれていないかを確認します。"
+    ],
+    "ko": [
+      "여러 너비에서 실제 제목 확인하기",
+      "먼저 제목이 한 줄에 들어가는 너비에서 시작합니다. 개선할 둘째 줄이 아직 없습니다. 단어 하나만 다음 줄로 넘어갈 때까지 컨테이너를 좁히고 같은 너비에서 균형 맞춤을 켜고 끄며 비교합니다. 대체 글꼴에서는 다른 단어가 넘어갈 수 있으니 지정한 글꼴이 로드될 때까지 기다립니다.",
+      "제목이 여전히 넘치면 나뉘지 않는 부분 중 가장 긴 것을 찾습니다. 줄바꿈 전략은 가능한 위치 중에서만 고를 수 있습니다. 긴 식별자에는 `overflow-wrap: anywhere`로 지점을 추가하세요. 일반 단어로 된 제목은 상속한 `white-space`와 텍스트 안의 줄바꿈 방지 공백을 확인합니다."
+    ],
+    "th": [
+      "ตรวจหัวข้อจริงหลายความกว้าง",
+      "เริ่มจากความกว้างที่ใส่หัวข้อได้ในบรรทัดเดียว ยังไม่มีบรรทัดที่สองให้ปรับ ลดความกว้างคอนเทนเนอร์จนเหลือคำเดียวตกไปบรรทัดถัดไป แล้วเปรียบเทียบเมื่อเปิดและปิดการจัดสมดุลโดยใช้ความกว้างเท่าเดิม รอให้ฟอนต์ที่ต้องการโหลดก่อนเพราะฟอนต์สำรองอาจตัดที่คำอื่น",
+      "หากหัวข้อยังล้น ให้หาส่วนที่ยาวที่สุดที่ไม่ถูกแบ่ง วิธีจัดบรรทัดเลือกได้เฉพาะตำแหน่งที่ตัดได้อยู่แล้ว ให้รหัสยาวมีจุดตัดด้วย `overflow-wrap: anywhere` หากหัวข้อมีแต่คำทั่วไป ให้ตรวจ `white-space` ที่สืบทอดมาและค้นหาช่องว่างที่ไม่ให้ตัดบรรทัดในข้อความ"
+    ]
+  }
+]

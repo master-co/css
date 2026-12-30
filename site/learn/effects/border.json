@@ -10,39 +10,39 @@
     "after": "solid",
     "classes": "(border:solid)",
     "html": "<article class=\"sample\">12 / 24</article>",
-    "css": "article { width:120px; padding:12px; background:#e1f1f8; color:#12436a; }",
+    "css": "article { box-sizing:content-box; width:120px; padding:12px; background:#e1f1f8; color:#12436a; }",
     "related": [
       "border-style",
       "border-width",
       "border-image"
     ],
     "en": [
-      "The border shorthand sets width, style and color on all four sides at once.",
+      "Use `border` to set the same line width, style and color on all four edges. Omitted parts return to their initial values. To draw an ordinary border, give it a visible style and a nonzero width.",
       "Select solid. The frame takes its color from the text. The 120px content keeps its width, so the card grows outward.",
       "A later border shorthand also resets border-image. Declare the image after setting the frame."
     ],
     "tw": [
-      "border 簡寫可同時設定四邊的寬度、樣式與顏色。",
+      "用 `border` 一次設定四邊相同的框線寬度、樣式和顏色。省略的項目會回到初始值。要畫出一般框線，必須有可見的線條樣式，寬度也要大於零。",
       "選擇 solid，外框會沿用文字顏色。內容仍寬 120px，因此卡片向外擴張。",
       "後寫的 border 也會重設 border-image。先設外框，再指定圖片。"
     ],
     "cn": [
-      "border 简写可以同时设置四边的宽度、样式和颜色。",
+      "用 `border` 一次设置四边相同的边框宽度、样式和颜色。省略的部分会回到初始值。要绘制普通边框，必须有可见的线条样式，宽度也要大于零。",
       "选择 solid，边框会沿用文字颜色。内容仍宽 120px，因此卡片向外扩展。",
       "后写的 border 也会重置 border-image。先设置边框，再指定图片。"
     ],
     "ja": [
-      "border は四辺の幅、スタイル、色をまとめて指定する一括指定プロパティです。",
+      "`border` は四辺の線の太さ、スタイル、色をまとめて同じ値にします。省いた項目は初期値に戻ります。通常の境界線を表示するには、線が見えるスタイルとゼロより大きな太さが必要です。",
       "solid を選ぶと文字と同じ色の枠が付きます。内容の幅は 120px のままなので、カードが外側に広がります。",
       "後から border を指定すると border-image もリセットされます。枠を決めてから画像を指定します。"
     ],
     "ko": [
-      "border 단축 속성은 네 변의 너비와 스타일, 색을 한꺼번에 정합니다.",
+      "`border`는 네 변의 선 두께, 스타일, 색상을 한 번에 같은 값으로 지정합니다. 생략한 항목은 초깃값으로 돌아갑니다. 일반 테두리를 그리려면 보이는 선 스타일과 0보다 큰 너비가 필요합니다.",
       "solid를 선택하면 글자색으로 테두리가 생깁니다. 콘텐츠 너비가 120px로 유지되므로 카드가 바깥으로 커집니다.",
       "나중에 border를 쓰면 border-image도 초기화됩니다. 테두리를 먼저 정하고 이미지를 지정하세요."
     ],
     "th": [
-      "border เป็นคำสั่งย่อที่กำหนดความกว้าง รูปแบบ และสีของขอบทั้งสี่ด้านพร้อมกัน",
+      "ใช้ `border` กำหนดความหนา รูปแบบ และสีเดียวกันให้เส้นขอบทั้งสี่ด้าน ส่วนที่ละไว้จะกลับไปใช้ค่าเริ่มต้น หากต้องการให้เห็นขอบปกติ ให้เลือกรูปแบบเส้นที่มองเห็นได้และกำหนดความกว้างมากกว่าศูนย์",
       "เลือก solid ขอบจะใช้สีเดียวกับข้อความ เนื้อหายังกว้าง 120px การ์ดจึงขยายออกด้านนอก",
       "การเขียน border ทีหลังจะรีเซ็ต border-image ด้วย ให้ระบุภาพหลังจากตั้งค่าขอบแล้ว"
     ]
@@ -110,7 +110,7 @@
     "after": "dashed",
     "classes": "b-dashed",
     "html": "<div class=\"sample\">＋</div>",
-    "css": "div { width:112px; text-align:center; font-size:28px; padding:16px; border-width:3px; border-color:#4484bb; border-radius:12px; }",
+    "css": "div { box-sizing:content-box; width:112px; text-align:center; font-size:28px; padding:16px; border-width:3px; border-color:#4484bb; border-radius:12px; }",
     "related": [
       "border-width",
       "border-color",
@@ -214,32 +214,32 @@
       "border-start-start-radius"
     ],
     "en": [
-      "Border-radius rounds each corner. Percentage radii use the box width horizontally and its height vertically.",
+      "Use `border-radius` to round the corners of a box, even if it has no visible border. Each corner has two radii. A percentage uses the border box’s width for the horizontal radius and its height for the vertical radius.",
       "At 50%, the 160 × 80 box becomes an ellipse. Switch to 24px for equal horizontal and vertical radii and straight sections between corners.",
       "A child image may still cover the curve. Clip overflowing content or give the image matching corners."
     ],
     "tw": [
-      "border-radius 可讓各角變圓。百分比半徑在水平方向依框寬計算，在垂直方向依框高計算。",
+      "使用 `border-radius` 讓盒子呈現圓角，即使沒有可見的框線也有效。每個角有兩個半徑。使用百分比時，水平半徑以邊框盒的寬度為基準，垂直半徑則以高度為基準。",
       "50% 讓 160 × 80 的框變成橢圓。改成 24px 後，水平和垂直半徑相等，圓角間留有直線。",
       "子圖片仍可能蓋住圓角。裁切溢出內容或讓圖片也有相符的圓角。"
     ],
     "cn": [
-      "border-radius 可以让各角变圆。百分比半径在水平方向按框宽计算，在垂直方向按框高计算。",
+      "使用 `border-radius` 让盒子呈现圆角，即使没有可见的边框也有效。每个角有两个半径。使用百分比时，水平半径以边框盒的宽度为基准，垂直半径则以高度为基准。",
       "50% 让 160 × 80 的框变成椭圆。改成 24px 后，水平和垂直半径相等，圆角间留有直线。",
       "子图片仍可能盖住圆角。裁剪溢出内容或给图片设置相应的圆角。"
     ],
     "ja": [
-      "border-radius は角を丸めます。割合で指定すると横の半径は幅、縦の半径は高さが基準です。",
+      "`border-radius` は線が見えないボックスでも角を丸めます。各角には半径が 2 つあります。割合で指定すると、横の半径はボーダーボックスの幅、縦の半径は高さが基準です。",
       "50% では 160 × 80 の箱が楕円になります。24px に変えると縦横の半径が等しくなり、角の間に直線が残ります。",
       "子の画像が角を覆う場合は、はみ出しを切り取るか画像の角も合わせて丸めます。"
     ],
     "ko": [
-      "border-radius는 모서리를 둥글게 합니다. 백분율은 가로 반경에 너비를, 세로 반경에 높이를 기준으로 삼습니다.",
-      "50%에서는 160 × 80 상자가 타원이 됩니다. 24px로 바꾸면 두 반경이 같아지고 모서리 사이에 직선이 남습니다.",
+      "`border-radius`는 보이는 테두리가 없어도 상자의 모서리를 둥글게 만듭니다. 각 모서리에는 반지름이 두 개 있습니다. 백분율을 쓰면 가로 반지름은 테두리 상자의 너비, 세로 반지름은 높이를 기준으로 합니다.",
+      "50%에서는 160 × 80 상자가 타원이 됩니다. 24px로 바꾸면 가로와 세로 반지름이 같아지고 모서리 사이에 직선이 남습니다.",
       "자식 이미지가 곡선을 덮는다면 넘친 부분을 자르거나 이미지 모서리도 맞춰 둥글게 하세요."
     ],
     "th": [
-      "border-radius ทำให้มุมมน ค่าร้อยละอิงความกว้างของกล่องสำหรับรัศมีแนวนอนและความสูงสำหรับรัศมีแนวตั้ง",
+      "ใช้ `border-radius` ทำมุมกล่องให้มนได้แม้ไม่มีเส้นขอบที่มองเห็น แต่ละมุมมีรัศมีสองค่า เมื่อใช้เปอร์เซ็นต์ รัศมีแนวนอนอิงความกว้างของกล่องรวมขอบ ส่วนรัศมีแนวตั้งอิงความสูง",
       "ที่ 50% กล่อง 160 × 80 เป็นวงรี เปลี่ยนเป็น 24px แล้วรัศมีทั้งสองแนวจะเท่ากันและมีส่วนตรงระหว่างมุม",
       "รูปภาพภายในอาจทับมุมโค้ง ให้ตัดส่วนที่ล้นหรือปรับมุมภาพให้เข้ากับกรอบ"
     ]
@@ -262,7 +262,7 @@
       "direction"
     ],
     "en": [
-      "Border-start-start-radius rounds the corner where the block and inline axes begin. Text direction can move that corner.",
+      "Use border-start-start-radius to round the corner where the block and inline axes begin. Text direction can move that corner.",
       "In this horizontal right-to-left box, choose 32px. The top right curves because lines start on the right.",
       "When testing vertical text, inspect both writing-mode and direction. A hard-coded top-left radius cannot follow both axes."
     ],
@@ -283,7 +283,7 @@
     ],
     "ko": [
       "border-start-start-radius는 블록 축과 인라인 축이 시작하는 모서리를 둥글게 합니다. 글 방향에 따라 위치가 바뀝니다.",
-      "오른쪽에서 왼쪽으로 가로쓰기를 하는 상자에서 32px를 고르세요. 줄이 오른쪽에서 시작하므로 오른쪽 위가 둥글어집니다.",
+      "오른쪽에서 왼쪽으로 가로쓰기를 하는 상자에서 32px을 고르세요. 줄이 오른쪽에서 시작하므로 오른쪽 위가 둥글어집니다.",
       "세로쓰기에서는 writing-mode와 direction을 모두 확인하세요. 왼쪽 위로 고정하면 두 축의 변화를 따를 수 없습니다."
     ],
     "th": [
@@ -309,7 +309,7 @@
       "table-layout"
     ],
     "en": [
-      "Border-collapse decides whether adjacent table cells paint independent edges or share one border.",
+      "Use border-collapse to choose whether adjacent table cells paint independent edges or share one border.",
       "With separate, the blue 3px and purple 5px edges touch. Select collapse. The wider purple edge wins and occupies the seam alone.",
       "Setting border-spacing to zero only closes the gap. Both borders still paint in separate mode."
     ],
@@ -378,7 +378,7 @@
     ],
     "ko": [
       "테두리를 분리한 표에서 border-spacing으로 셀 간격을 지정합니다. 길이를 두 개 쓰면 가로, 세로 순입니다.",
-      "10px를 고르면 셀 사이와 행과 열의 바깥쪽에 표의 파란 배경이 드러납니다.",
+      "10px을 고르면 셀 사이와 행과 열의 바깥쪽에 표의 파란 배경이 드러납니다.",
       "셀의 padding은 셀 안에서 글자를 옮기므로 셀 사이의 파란 틈을 만들 수 없습니다."
     ],
     "th": [
@@ -404,8 +404,8 @@
       "box-shadow"
     ],
     "en": [
-      "Box-decoration-break controls how decorations continue when an inline box wraps onto another line.",
-      "Compare the ends of each highlighted line. Clone gives every fragment its own padding and rounded corners. Slice cuts through a single decorated strip.",
+      "The box-decoration-break property controls how decorations continue when an inline box wraps onto another line.",
+      "Compare the ends of each highlighted line. With clone, every fragment gets its own padding and rounded corners. With slice, the browser cuts through a single decorated strip.",
       "Extra padding can change the line breaks. Leave room for both ends of every cloned fragment."
     ],
     "tw": [
@@ -430,8 +430,8 @@
     ],
     "th": [
       "box-decoration-break กำหนดวิธีแบ่งส่วนตกแต่งเมื่อกล่องอินไลน์ขึ้นบรรทัดใหม่",
-      "สังเกตปลายแถบสีแต่ละบรรทัด clone ให้ระยะขอบในและมุมมนกับแต่ละส่วน ส่วน slice เหมือนตัดแถบยาวเส้นเดียว",
-      "ระยะขอบในที่เพิ่มขึ้นอาจเปลี่ยนจุดตัดบรรทัด เมื่อใช้ clone ให้เผื่อพื้นที่ที่ปลายทั้งสองของแต่ละส่วน"
+      "สังเกตปลายแถบสีแต่ละบรรทัด clone ให้ระยะห่างด้านในและมุมมนกับแต่ละส่วน ส่วน slice เหมือนตัดแถบยาวเส้นเดียว",
+      "ระยะห่างด้านในที่เพิ่มขึ้นอาจเปลี่ยนจุดตัดบรรทัด เมื่อใช้ clone ให้เผื่อพื้นที่ที่ปลายทั้งสองของแต่ละส่วน"
     ]
   }
 ]

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "map-the-edges",
+    "keys": [
+      "none",
+      "solid",
+      "2px dashed"
+    ],
+    "en": [
+      "Trace the first and last columns",
+      "Hide both block edges. The 12px vertical and 18px horizontal padding in the example still surround the text.",
+      "In `vertical-rl`, the first column is on the right and subsequent columns extend to the left. The two medium lines therefore add 6px to the width of the box. The height stays the same.",
+      "Limit each of those sides to 2px and break the stroke into dashes. The first and last edges get the same pattern. In Master CSS you can control the two parts independently with `by(2)` and `by-dashed`."
+    ],
+    "tw": [
+      "沿著首欄和末欄找出兩條邊",
+      "隱藏區塊軸的兩條框線。範例中上下 12px、左右 18px 的內距仍然圍著文字。",
+      "在 `vertical-rl` 中，第一欄在右邊，後續各欄往左排。因此兩條中等粗細的線會讓盒子寬度增加 6px，高度則維持不變。",
+      "將這兩邊各限定為 2px，並改畫虛線。起始邊和結束邊使用相同圖案。在 Master CSS 裡，可以用 `by(2)` 和 `by-dashed` 分別控制粗細與樣式。"
+    ],
+    "cn": [
+      "沿首列和末列找出两条边",
+      "隐藏块轴的两条边框。示例中上下 12px、左右 18px 的内边距仍然围着文字。",
+      "在 `vertical-rl` 中，第一列在右边，后续各列向左排。因此两条中等粗细的线让盒子宽度增加 6px，高度则保持不变。",
+      "将这两边各限定为 2px，并改画虚线。起始边和结束边使用相同图案。在 Master CSS 中，可以用 `by(2)` 和 `by-dashed` 分别控制粗细和样式。"
+    ],
+    "ja": [
+      "最初と最後の列から辺をたどる",
+      "ブロック軸の両方の線を消します。例の上下 12px、左右 18px のパディングは文字の周りに残ります。",
+      "`vertical-rl` では最初の列は右にあり、次の列は左に続きます。そのため中程度の線 2 本がボックスの幅を合計 6px 広げます。高さは変わりません。",
+      "その両辺を 2px ずつにして破線にします。始端と終端は同じ模様です。Master CSS なら `by(2)` と `by-dashed` で太さとスタイルを別々に変えられます。"
+    ],
+    "ko": [
+      "첫 열과 마지막 열에서 두 변 찾기",
+      "블록 축 양쪽의 선을 숨깁니다. 예제에서 글자 주위의 세로 12px, 가로 18px 패딩은 남습니다.",
+      "`vertical-rl`에서는 첫 열이 오른쪽에 있고 다음 열이 왼쪽으로 이어집니다. 따라서 중간 두께의 선 두 개가 상자 너비를 총 6px 늘립니다. 높이는 그대로입니다.",
+      "두 변을 각각 2px로 제한하고 파선을 그립니다. 시작과 끝 변의 무늬가 같습니다. Master CSS에서는 `by(2)`와 `by-dashed`로 두께와 스타일을 따로 설정할 수 있습니다."
+    ],
+    "th": [
+      "ไล่ขอบจากคอลัมน์แรกถึงคอลัมน์สุดท้าย",
+      "ซ่อนเส้นขอบทั้งสองด้านตามแกนบล็อก ระยะห่างด้านในแนวตั้ง 12px และแนวนอน 18px ในตัวอย่างยังล้อมข้อความอยู่",
+      "เมื่อใช้ `vertical-rl` คอลัมน์แรกอยู่ขวาและคอลัมน์ถัดไปเรียงไปทางซ้าย เส้นขนาดกลางสองเส้นจึงเพิ่มความกว้างกล่องรวม 6px ส่วนความสูงคงเดิม",
+      "กำหนดขอบทั้งสองให้หนาด้านละ 2px แล้วใช้เส้นประ ด้านต้นและปลายได้รูปแบบเดียวกัน ใน Master CSS ควบคุมความหนากับรูปแบบแยกกันได้ด้วย `by(2)` และ `by-dashed`"
+    ],
+    "classes": "by(2) by-dashed"
+  },
+  {
+    "id": "frame-a-poem",
+    "en": [
+      "Frame the same verse in two writing modes",
+      "Place the border on the verse as a whole and keep the gap to the text in `padding-block`. The horizontal version gets a line above the first line of text and below the last. The vertical version gets a line outside the rightmost and leftmost columns. The gap follows the same axis as the border.",
+      "A line break creates another line of text inside the verse. It does not make another border. If you need a divider between stanzas, wrap each stanza in a separate element and put `border-block-start` on the later ones.",
+      "When the page is horizontal but the verse is vertical, read `writing-mode` on the verse itself. The element that owns the border supplies its axes."
+    ],
+    "tw": [
+      "同一首詩的橫排與直排框線",
+      "把框線加在整首詩上，用 `padding-block` 保留文字和線條的間隔。橫排時，線條在第一行上方和最後一行下方。直排時，線條在最右欄和最左欄的外側。間隔會跟著框線使用相同的軸。",
+      "換行只會在詩裡多排一行文字，不會增加框線。如果要在詩節之間加分隔線，用獨立元素包住每一節，再對第二節以後的元素設定 `border-block-start`。",
+      "網頁橫排、詩句直排時，請查看詩句元素自身的 `writing-mode`。框線的軸向取決於設定框線的那個元素。"
+    ],
+    "cn": [
+      "同一首诗的横排和竖排边框",
+      "把边框加在整首诗上，用 `padding-block` 保留文字和线条的间隔。横排时，线条在第一行上方和最后一行下方。竖排时，线条在最右列和最左列的外侧。间隔会随着边框使用相同的轴。",
+      "换行只会在诗里多排一行文字，不会增加边框。如果要在诗节之间加分隔线，用独立元素包住每一节，再对第二节以后的元素设置 `border-block-start`。",
+      "网页横排、诗句竖排时，请查看诗句元素自身的 `writing-mode`。边框的轴向取决于设置边框的那个元素。"
+    ],
+    "ja": [
+      "同じ詩を横書きと縦書きで囲む",
+      "詩全体に線を付け、`padding-block` で文字との間に余白を取ります。横書きでは最初の行の上と最後の行の下、縦書きでは一番右の列と一番左の列の外側に線が付きます。間隔も線と同じ軸に沿います。",
+      "改行で詩の中の文字の行が増えても、境界線は増えません。連と連の間を区切るには各連を別の要素で囲み、2 番目以降に `border-block-start` を付けます。",
+      "ページが横書きでも詩が縦書きなら、詩の要素自身の `writing-mode` を確認します。線を持つ要素がその軸を決めます。"
+    ],
+    "ko": [
+      "같은 시를 두 가지 쓰기 모드로 감싸기",
+      "시 전체에 테두리를 두고 `padding-block`으로 글자와 선 사이를 띄웁니다. 가로쓰기에서는 첫 줄 위와 마지막 줄 아래에 선이 생깁니다. 세로쓰기에서는 맨 오른쪽 열과 맨 왼쪽 열의 바깥에 선이 생깁니다. 간격도 테두리와 같은 축을 따릅니다.",
+      "줄바꿈으로 시 안에 한 줄이 늘어나도 테두리가 추가되지는 않습니다. 연 사이를 구분하려면 각 연을 별도 요소로 감싸고 두 번째 연부터 `border-block-start`를 적용하세요.",
+      "페이지는 가로쓰기이고 시는 세로쓰기라면 시 요소 자체의 `writing-mode`를 확인하세요. 테두리가 있는 요소가 기준 축을 정합니다."
+    ],
+    "th": [
+      "ล้อมบทกลอนเดียวกันในสองโหมดการเขียน",
+      "ใส่เส้นขอบที่บทกลอนทั้งบทแล้วใช้ `padding-block` เว้นช่องระหว่างข้อความกับเส้น ฉบับแนวนอนมีเส้นเหนือบรรทัดแรกและใต้บรรทัดสุดท้าย ฉบับแนวตั้งมีเส้นนอกคอลัมน์ขวาสุดและซ้ายสุด ช่องว่างตามแกนเดียวกับเส้นขอบ",
+      "การขึ้นบรรทัดใหม่เพิ่มบรรทัดข้อความในบทกลอนโดยไม่เพิ่มขอบ หากต้องการเส้นคั่นระหว่างบท ให้ครอบแต่ละบทด้วยองค์ประกอบแยกกันแล้วใช้ `border-block-start` ตั้งแต่บทที่สอง",
+      "เมื่อหน้าเว็บเขียนแนวนอนแต่บทกลอนเขียนแนวตั้ง ให้ตรวจ `writing-mode` บนองค์ประกอบบทกลอนเอง องค์ประกอบที่มีเส้นขอบเป็นตัวกำหนดแกนของเส้นนั้น"
+    ],
+    "css": ".verse {\n  inline-size: fit-content;\n  border-block: 2px solid currentColor;\n  padding-block: .75rem;\n  line-height: 1.8;\n}\n\n.vertical {\n  writing-mode: vertical-rl;\n}",
+    "html": "<p class=\"verse\" lang=\"ja\">朝の窓<br>海の色</p>\n<p class=\"verse vertical\" lang=\"ja\">朝の窓<br>海の色</p>",
+    "source": "https://drafts.csswg.org/css-logical-1/#border-shorthands"
+  },
+  {
+    "id": "unequal-lines",
+    "en": [
+      "Make the opening rule stronger",
+      "A single `border-block` shorthand sets both edges to the same width, style and color. To distinguish them, set the shared frame first and then add `border-block-width: 4px 1px`. The first value goes to block start, the second to block end.",
+      "Switch the vertical verse from `vertical-rl` to `vertical-lr`. The 4px line should move from right to left. If both still measure 2px, check whether the original `border-block` shorthand comes after the new width pair."
+    ],
+    "tw": [
+      "加粗起始邊",
+      "一條 `border-block` 簡寫會為兩邊設定同樣的寬度、樣式和顏色。要讓兩邊不同，先設定共用框線，再加上 `border-block-width: 4px 1px`。第一個值用在區塊起始邊，第二個用在區塊結束邊。",
+      "把直排詩句從 `vertical-rl` 改成 `vertical-lr`。4px 的線應該會從右邊移到左邊。若兩邊仍然都是 2px，檢查原來的 `border-block` 簡寫是否寫在新增的寬度設定之後。"
+    ],
+    "cn": [
+      "加粗起始边",
+      "一条 `border-block` 简写会为两边设置相同的宽度、样式和颜色。要让两边不同，先设置共用边框，再加上 `border-block-width: 4px 1px`。第一个值用在块起始边，第二个用在块结束边。",
+      "把竖排诗句从 `vertical-rl` 改为 `vertical-lr`。4px 的线应该会从右边移到左边。如果两边仍然都是 2px，检查原来的 `border-block` 简写是否写在新增的宽度设置之后。"
+    ],
+    "ja": [
+      "始端の線を太くする",
+      "`border-block` は両辺を同じ太さ、スタイル、色にする一括指定です。違いを付けるには共通の線を指定してから `border-block-width: 4px 1px` を追加します。最初の値はブロック始端、次の値はブロック終端です。",
+      "縦書きの詩を `vertical-rl` から `vertical-lr` に変えます。4px の線が右から左に動きます。両側とも 2px のままなら、元の `border-block` が新しい太さの指定より後に書かれていないか確認します。"
+    ],
+    "ko": [
+      "시작 변을 더 굵게 만들기",
+      "`border-block` 단축 속성 하나는 양쪽을 같은 너비, 스타일, 색상으로 설정합니다. 두 변에 차이를 주려면 공통 테두리를 먼저 설정한 뒤 `border-block-width: 4px 1px`을 추가하세요. 첫 값은 블록 시작, 두 번째 값은 블록 끝에 적용됩니다.",
+      "세로로 쓴 시를 `vertical-rl`에서 `vertical-lr`로 바꿉니다. 4px 선이 오른쪽에서 왼쪽으로 이동해야 합니다. 양쪽 모두 2px이라면 기존 `border-block` 단축 속성이 새 너비 선언보다 뒤에 있는지 확인하세요."
+    ],
+    "th": [
+      "เน้นเส้นด้านต้นให้หนาขึ้น",
+      "แบบย่อ `border-block` กำหนดความกว้าง รูปแบบ และสีเดียวกันให้ทั้งสองด้าน หากต้องการให้ต่างกัน ให้กำหนดกรอบร่วมก่อนแล้วเพิ่ม `border-block-width: 4px 1px` ค่าแรกใช้กับต้นบล็อก ค่าที่สองใช้กับท้ายบล็อก",
+      "เปลี่ยนบทกลอนแนวตั้งจาก `vertical-rl` เป็น `vertical-lr` เส้น 4px ควรย้ายจากขวาไปซ้าย หากทั้งสองข้างยังหนา 2px ให้ตรวจว่าเขียน `border-block` แบบย่อเดิมไว้หลังการประกาศความกว้างคู่ใหม่หรือไม่"
+    ]
+  }
+]

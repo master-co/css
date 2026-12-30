@@ -1,0 +1,126 @@
+[
+  {
+    "id": "assign-after-increment",
+    "keys": [
+      "none",
+      "issue 10",
+      "issue 0"
+    ],
+    "en": [
+      "Read the final value on April",
+      "March advances the initial 6 to 7. April adds 1 as usual, so the three labels are 7, 8 and 9.",
+      "April adds 1, then replaces 8 with 10. May continues from the assigned value and prints 11. Rearranging the two property declarations does not change this sequence.",
+      "Assign zero after the increment. April reads 0 and May reads 1. Omitting the integer in `counter-set: issue` also assigns zero."
+    ],
+    "tw": [
+      "讀取 April 的最終數字",
+      "March 把起始值 6 加到 7。April 照常加 1，所以三個標籤是 7、8、9。",
+      "April 加 1 後再把 8 改為 10。May 從指定值繼續計數，顯示 11。調換這兩個屬性的宣告順序並不會改變這個過程。",
+      "遞增後指定為零。April 顯示 0，May 顯示 1。在 `counter-set: issue` 中省略整數也會指定為零。"
+    ],
+    "cn": [
+      "读取 April 的最终数字",
+      "March 把初始值 6 加到 7。April 照常加 1，所以三个标签是 7、8、9。",
+      "April 加 1 后再把 8 改为 10。May 从指定值继续计数，显示 11。调换这两个属性的声明顺序并不会改变这个过程。",
+      "递增后指定为零。April 显示 0，May 显示 1。在 `counter-set: issue` 中省略整数也会指定为零。"
+    ],
+    "ja": [
+      "April の最終値を読む",
+      "March で初期値の 6 が 7 に増えます。April も通常どおり 1 を足し、3 つのラベルは 7、8、9 です。",
+      "April で 1 を加えた後に 8 を 10 に置き換えます。May は指定値から数えて 11 になります。2 つのプロパティの宣言順を入れ替えてもこの処理順は変わりません。",
+      "加算後にゼロを代入します。April は 0、May は 1 です。`counter-set: issue` で整数を省略してもゼロが代入されます。"
+    ],
+    "ko": [
+      "April의 최종값 읽기",
+      "March가 시작값 6을 7로 올립니다. April은 평소처럼 1을 더해 레이블이 7, 8, 9가 됩니다.",
+      "April이 1을 더한 뒤 8을 10으로 바꿉니다. May는 지정한 값에서 이어 가므로 11입니다. 두 속성의 선언 순서를 바꿔도 이 처리 순서는 같습니다.",
+      "증가 후 0을 지정합니다. April은 0이고 May는 1입니다. `counter-set: issue`에서 정수를 생략해도 0을 지정합니다."
+    ],
+    "th": [
+      "อ่านค่าสุดท้ายของ April",
+      "March เพิ่มค่าเริ่มต้นจาก 6 เป็น 7 จากนั้น April บวก 1 ตามปกติ ป้ายทั้งสามจึงเป็น 7, 8 และ 9",
+      "April บวก 1 แล้วแทน 8 ด้วย 10 ส่วน May นับต่อจากค่าที่กำหนด จึงแสดง 11 การสลับลำดับการประกาศสองพร็อพเพอร์ตีนี้ไม่เปลี่ยนลำดับการทำงาน",
+      "กำหนดเป็นศูนย์หลังเพิ่มค่า April จะแสดง 0 และ May แสดง 1 หากละจำนวนเต็มใน `counter-set: issue` ก็กำหนดเป็นศูนย์เช่นกัน"
+    ],
+    "source": "https://www.w3.org/TR/css-lists-3/#increment-set"
+  },
+  {
+    "id": "shared-counter",
+    "en": [
+      "Change a counter from inside a group",
+      "The inner Sprint paragraph can change the lap count for the entire run. The warm-up reaches 4, Sprint sets the shared count to 8, and the final lap reads 9.",
+      "Replace `counter-set: lap 8` with `counter-reset: lap 8`. Sprint now creates a local counter before adding 1, so it shows 9. The outer count stays at 4 while the inner group runs. Cool down resumes at 5. Look at that final label to tell whether you updated the original series."
+    ],
+    "tw": [
+      "從群組內改變共用計數器",
+      "內層的 Sprint 段落可以改變全程的圈數。暖身時到達第 4 圈，Sprint 把共用計數設為 8，最後一圈顯示 9。",
+      "把 `counter-set: lap 8` 換成 `counter-reset: lap 8`。Sprint 會先建立區域計數器，再加 1，因此顯示 9。內層群組計數時，外層維持在 4。Cool down 從 5 接續。看最後一個標籤，就知道改到的是不是原來的序列。"
+    ],
+    "cn": [
+      "从组内改变共享计数器",
+      "内层的 Sprint 段落可以改变全程的圈数。热身时到达第 4 圈，Sprint 把共享计数设为 8，最后一圈显示 9。",
+      "把 `counter-set: lap 8` 换成 `counter-reset: lap 8`。Sprint 会先创建局部计数器，再加 1，因此显示 9。内层分组计数时，外层保持在 4。Cool down 从 5 接续。看最后一个标签，就知道改的是不是原来的序列。"
+    ],
+    "ja": [
+      "グループ内から共通のカウンターを変更する",
+      "内側の Sprint の段落で全体の周回数を変えられます。ウォームアップで 4、Sprint で共通の値を 8 に設定し、最後は 9 と表示されます。",
+      "`counter-set: lap 8` を `counter-reset: lap 8` に替えます。Sprint でローカルなカウンターを作ってから 1 を足すため、表示は 9 です。内側で数える間、外側は 4 のままです。Cool down は 5 から再開します。最後の表示で元の連番を更新したかどうかが分かります。"
+    ],
+    "ko": [
+      "그룹 안에서 공유 카운터 바꾸기",
+      "안쪽 Sprint 단락에서 전체 바퀴 수를 바꿀 수 있습니다. 준비 운동에서 4가 되고 Sprint가 공유 값을 8로 설정해 마지막은 9가 됩니다.",
+      "`counter-set: lap 8`을 `counter-reset: lap 8`로 바꿉니다. Sprint에서 지역 카운터를 만든 뒤 1을 더하므로 9가 표시됩니다. 안쪽 그룹을 세는 동안 바깥 값은 4로 유지됩니다. Cool down은 5부터 이어집니다. 마지막 레이블을 보면 원래 순서를 갱신했는지 알 수 있습니다."
+    ],
+    "th": [
+      "เปลี่ยนตัวนับร่วมจากในกลุ่ม",
+      "ย่อหน้า Sprint ด้านในเปลี่ยนจำนวนรอบของการวิ่งทั้งชุดได้ ช่วงอบอุ่นร่างกายนับถึง 4 จากนั้น Sprint ตั้งค่าร่วมเป็น 8 รอบสุดท้ายจึงแสดง 9",
+      "เปลี่ยน `counter-set: lap 8` เป็น `counter-reset: lap 8` ตอนนี้ Sprint สร้างตัวนับเฉพาะที่ก่อนบวก 1 จึงแสดง 9 ระหว่างที่กลุ่มด้านในนับอยู่ ค่าด้านนอกยังเป็น 4 ส่วน Cool down นับต่อที่ 5 ดูป้ายสุดท้ายเพื่อแยกว่าสิ่งที่เปลี่ยนคือชุดเดิมหรือไม่"
+    ],
+    "css": ".run {\n  counter-reset: lap 3;\n}\n\n.run p {\n  counter-increment: lap;\n}\n\n.run .split {\n  counter-set: lap 8;\n}\n\n.run p::before {\n  content: counter(lap) \" \";\n}",
+    "html": "<section class=\"run\">\n  <p>Warm up</p>\n  <div><p class=\"split\">Sprint</p></div>\n  <p>Cool down</p>\n</section>",
+    "source": "https://www.w3.org/TR/css-lists-3/#nested-counters"
+  },
+  {
+    "id": "page-offset",
+    "en": [
+      "Start a page of results at 41",
+      "Each row increments the counter before showing the number. Set the counter on the results panel to one less than the first number you want. With `--first: 41`, the panel sets 40, and the rows show 41, 42 and 43. Replace `calc(var(--first) - 1)` with `var(--first)` and the first row jumps to 42.",
+      "To keep the arithmetic in Master CSS, move the assignment to the panel with `(counter-set:result_calc(var(--first)_-_1))` and remove the original `counter-set` declaration. Keep the increment on the rows.",
+      "If the order matters even without CSS, put the results in `li` elements inside an `ol` with `start=\"41\"`. With a reset such as `@master/css/base.css`, the outside numbers can fall off the page. Try `padding-inline-start: 3em` on the list to bring them back into view."
+    ],
+    "tw": [
+      "讓結果頁從第 41 筆開始",
+      "每一列都會先將計數器加一，再顯示編號。因此請在結果面板上將計數器設為起始編號減一。指定 `--first: 41` 時，面板設為 40，各列依序顯示 41、42、43。把 `calc(var(--first) - 1)` 換成 `var(--first)`，第一筆就會跳到 42。",
+      "改用 Master CSS 時，在面板加上 `(counter-set:result_calc(var(--first)_-_1))` 來保留計算式，再移除原本的 `counter-set` 宣告。各列仍負責遞增。",
+      "若沒有 CSS 也要保留順序，請將結果分別放進 `li`，並在外層 `ol` 指定 `start=\"41\"`。載入 `@master/css/base.css` 等重設樣式表後，外側編號可能會跑到頁面外。試著在清單上加 `padding-inline-start: 3em`，讓編號回到可見範圍。"
+    ],
+    "cn": [
+      "让结果页从第 41 条开始",
+      "每一行都会先将计数器加一，再显示编号。因此请在结果面板上将计数器设为起始编号减一。指定 `--first: 41` 时，面板设为 40，各行依次显示 41、42、43。把 `calc(var(--first) - 1)` 换成 `var(--first)`，第一条就会跳到 42。",
+      "改用 Master CSS 时，在面板上添加 `(counter-set:result_calc(var(--first)_-_1))` 来保留计算式，再移除原来的 `counter-set` 声明。各行仍然负责递增。",
+      "如果没有 CSS 也要保留顺序，请将结果分别放进 `li`，并在外层 `ol` 设置 `start=\"41\"`。使用 `@master/css/base.css` 等样式表重置默认样式后，外侧编号可能跑到页面外。试着在列表上加 `padding-inline-start: 3em`，让编号回到可见区域。"
+    ],
+    "ja": [
+      "検索結果を 41 件目から表示する",
+      "各行は表示する前にカウンターを 1 増やします。そこで結果パネルでは、先頭に表示したい番号から 1 を引いた値を設定します。`--first: 41` ならパネルが 40 を設定し、各行は 41、42、43 になります。`calc(var(--first) - 1)` を `var(--first)` に変えると先頭は 42 です。",
+      "Master CSS で計算式を保つにはパネルに `(counter-set:result_calc(var(--first)_-_1))` を付け、元の `counter-set` 宣言を外します。加算は各行に残します。",
+      "CSS がなくても順序を伝えたい場合は、結果を一つずつ `li` に入れ、親の `ol` に `start=\"41\"` を指定します。`@master/css/base.css` などでスタイルをリセットすると、外側の番号がページからはみ出すことがあります。リストに `padding-inline-start: 3em` を指定して、番号が見えるか試します。"
+    ],
+    "ko": [
+      "결과 페이지를 41번부터 시작하기",
+      "각 행은 표시하기 전에 카운터에 1을 더합니다. 그래서 결과 패널에는 첫 번호에서 1을 뺀 값을 설정합니다. `--first: 41`이면 패널이 40을 지정하므로 각 행에 41, 42, 43이 표시됩니다. `calc(var(--first) - 1)`을 `var(--first)`로 바꾸면 첫 행이 42번으로 바뀝니다.",
+      "Master CSS에서 계산식을 유지하려면 패널에 `(counter-set:result_calc(var(--first)_-_1))`을 추가하고 기존 `counter-set` 선언을 지우세요. 각 행의 증가 설정은 그대로 둡니다.",
+      "CSS가 없어도 순서를 전달하려면 결과를 각각 `li`에 넣고 부모 `ol`에 `start=\"41\"`을 지정하세요. `@master/css/base.css` 등으로 스타일을 초기화하면 바깥쪽 번호가 페이지 밖으로 밀릴 수 있습니다. 목록에 `padding-inline-start: 3em`을 지정해 번호가 보이는지 확인하세요."
+    ],
+    "th": [
+      "เริ่มหน้าผลลัพธ์ที่ลำดับ 41",
+      "แต่ละแถวเพิ่มตัวนับหนึ่งก่อนแสดงผล จึงต้องตั้งตัวนับที่แผงผลลัพธ์ให้ต่ำกว่าเลขแรกที่ต้องการหนึ่งหน่วย เมื่อใช้ `--first: 41` แผงจะตั้งค่า 40 แล้วแต่ละแถวแสดง 41, 42 และ 43 หากเปลี่ยน `calc(var(--first) - 1)` เป็น `var(--first)` แถวแรกจะข้ามไปที่ 42",
+      "หากต้องการเก็บสูตรไว้ใน Master CSS ให้เพิ่ม `(counter-set:result_calc(var(--first)_-_1))` บนแผงแล้วลบการประกาศ `counter-set` เดิม คงการเพิ่มตัวนับไว้ที่แต่ละแถว",
+      "หากต้องการสื่อถึงลำดับแม้ไม่มี CSS ให้ใส่ผลลัพธ์แต่ละรายการใน `li` แล้วกำหนด `start=\"41\"` ที่ `ol` ซึ่งครอบอยู่ เมื่อรีเซ็ตสไตล์ด้วย `@master/css/base.css` หรือไฟล์ลักษณะเดียวกัน ตัวเลขด้านนอกอาจเลยขอบหน้า ลองกำหนด `padding-inline-start: 3em` ที่รายการเพื่อให้เห็นตัวเลขอีกครั้ง"
+    ],
+    "css": ".results {\n  --first: 41;\n  counter-set: result calc(var(--first) - 1);\n}\n\n.results div {\n  counter-increment: result;\n}\n\n.results div::before {\n  content: counter(result) \". \";\n}",
+    "html": "<section class=\"results\">\n  <div>Pier</div>\n  <div>Port</div>\n  <div>Park</div>\n</section>",
+    "classes": "(counter-set:result_calc(var(--first)_-_1))",
+    "source": "https://html.spec.whatwg.org/multipage/grouping-content.html#the-ol-element"
+  }
+]

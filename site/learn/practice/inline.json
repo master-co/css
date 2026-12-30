@@ -69,7 +69,7 @@
       "inline-block"
     ],
     "html": "<section>A <span class=\"sample\">B C D E</span> F</section>",
-    "css": "section { width:110px; font:20px/1.6 monospace; } span { padding-inline:6px; background:#d1e9f9; color:#164874; }",
+    "css": "section { width:9.25ch; font:20px/1.6 monospace; } span { padding-inline:.5ch; background:#d1e9f9; color:#164874; }",
     "related": [
       "display",
       "vertical-align",
@@ -124,7 +124,9 @@
     "classes": "vertical-middle",
     "values": [
       "baseline",
-      "middle"
+      "middle",
+      "top",
+      "bottom"
     ],
     "html": "<div>Ax<span class=\"sample\">x</span>g</div>",
     "css": "div { font:48px/1.6 serif; } span { font-size:14px; background:#c4def6; padding-inline:8px; color:#164874; }",
@@ -144,32 +146,32 @@
     },
     "en": [
       "Baseline aligns the writing baselines of these differently sized letters. Middle uses the parent’s baseline plus half its x-height.",
-      "The small x initially rests on the same baseline as A. Choose middle and compare its center with the center of the large lowercase x.",
+      "The solid guide marks the baseline. Select middle and watch the small x rise toward the dashed guide halfway up the large lowercase x. Try top and bottom against the same line.",
       "Using the capital A as a ruler suggests a different center. Use flex alignment to center whole boxes independently of font metrics."
     ],
     "tw": [
       "baseline 讓大小不同的字母共用基線。middle 的參照點是父元素的基線往上半個小寫 x 的高度。",
-      "小 x 起初和 A 對齊基線。改選 middle，比較小 x 盒子的中心與大字級的 x 中心。",
+      "實線標出基線。選 middle，看看小字級的 x 如何上移，靠近大字級小寫 x 半高處的虛線。再用同一行試試 top 和 bottom。",
       "拿大寫 A 當尺會得到不同的中心。要讓整個盒子置中且不受字型度量影響，可用 Flex 排列。"
     ],
     "cn": [
       "baseline 让大小不同的字母共用基线。middle 的参照点是父元素的基线向上半个小写 x 的高度。",
-      "小 x 起初与 A 对齐基线。选择 middle，比较小 x 所在盒子的中心和大号小写 x 的中心。",
+      "实线标出基线。选择 middle，看看小字号的 x 如何上移，靠近大字号小写 x 半高处的虚线。再在同一行试试 top 和 bottom。",
       "拿大写 A 当尺会得到不同的中心。若要让整个盒子居中而不受字体度量影响，可用弹性布局。"
     ],
     "ja": [
       "baseline は大きさの違う文字のベースラインをそろえます。middle は親のベースラインから小文字 x の高さの半分だけ上を基準にします。",
-      "小さい x は最初 A と基線がそろいます。middle にして、小さい文字のボックスの中心と大きい小文字 x の中心を比べます。",
+      "実線がベースラインです。middle を選ぶと小さい x が上がり、大きい小文字 x の高さの半分を示す破線に近づきます。同じ行で top と bottom も試します。",
       "大文字 A を基準にすると中心が違って見えます。フォントの寸法に依存せずボックスを中央に置くには Flexbox を使います。"
     ],
     "ko": [
       "baseline은 크기가 다른 글자의 기준선을 맞춥니다. middle은 부모 기준선에서 소문자 x 높이의 절반만큼 위를 기준으로 삼습니다.",
-      "작은 x는 처음에 A와 기준선이 같습니다. middle을 선택하고 작은 글자 상자 중심을 큰 소문자 x의 중심과 비교하세요.",
+      "실선이 기준선입니다. middle을 선택하면 작은 x가 올라가서 큰 소문자 x 높이의 절반을 표시하는 파선에 가까워집니다. 같은 줄에서 top과 bottom도 확인하세요.",
       "대문자 A를 기준으로 재면 중심이 다르게 보입니다. 글꼴 수치와 상관없이 상자 전체를 가운데 두려면 플렉스 정렬을 쓰세요."
     ],
     "th": [
       "baseline จัดเส้นฐานของตัวอักษรต่างขนาดให้ตรงกัน ส่วน middle อ้างอิงจุดเหนือเส้นฐานของแม่ขึ้นไปครึ่งหนึ่งของความสูงตัว x พิมพ์เล็ก",
-      "ตอนแรก x ตัวเล็กอยู่บนเส้นฐานเดียวกับ A เลือก middle แล้วเทียบจุดกึ่งกลางกล่องของตัวเล็กกับกึ่งกลาง x พิมพ์เล็กขนาดใหญ่",
+      "เส้นทึบแสดงเส้นฐาน เลือก middle แล้วดู x ตัวเล็กขยับขึ้นหาเส้นประที่กึ่งกลางความสูงของ x พิมพ์เล็กตัวใหญ่ ลอง top และ bottom ในบรรทัดเดียวกัน",
       "หากวัดด้วย A ตัวพิมพ์ใหญ่จะเห็นจุดกึ่งกลางต่างกัน ถ้าต้องการจัดทั้งกล่องให้อยู่กลางโดยไม่อิงขนาดตัวอักษรให้ใช้การจัดแนวของ Flexbox"
     ]
   }

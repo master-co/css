@@ -1,0 +1,182 @@
+[
+  {
+    "id": "line-break",
+    "en": [
+      "Find the width where the pair splits",
+      "The browser groups flex items into lines before it distributes positive or negative space within a line. With the Master CSS class `flex-wrap` on the section, the sidebar and article start on the same line only if their preferred outer sizes, adjusted for minimum and maximum constraints, fit alongside the gap.",
+      "Here the simple labels do not impose a larger minimum. At `364px` both items fit exactly. At `363px` the second item moves to a new line, and each item can grow across its own line. The page can stay wide while a surrounding panel narrows. Measure the section’s content box to predict this switch."
+    ],
+    "tw": [
+      "找出兩欄分開的寬度",
+      "瀏覽器先將 flex 項目分配到各列，再於列內分配多餘空間或處理空間不足。把 Master CSS 的 `flex-wrap` 加在區段後，側欄和文章各自偏好的外部尺寸會先套用最小和最大限制。加上間距後能放得下，兩者才會同列。",
+      "這裡的簡短標籤不會撐出更大的最小寬度。區段寬 `364px` 時兩個項目剛好放得下。寬 `363px` 時第二個項目另起一列，各自在自己的列上伸展。即使頁面很寬，外層面板也可能變窄。請量區段的內容盒，預測何時換列。"
+    ],
+    "cn": [
+      "找出两栏分开的宽度",
+      "浏览器先将 flex 项分配到各行，再在行内分配多余空间或处理空间不足。把 Master CSS 的 `flex-wrap` 加在区段上后，侧栏和文章各自的首选外部尺寸会先应用最小和最大限制。加上间距后放得下，两者才会同处一行。",
+      "这里的简短标签不会撑出更大的最小宽度。区段宽 `364px` 时两项刚好放得下。宽 `363px` 时第二项另起一行，各自在自己的行上伸展。即使页面很宽，外层面板也可能变窄。请测量区段的内容盒，预测何时换行。"
+    ],
+    "ja": [
+      "2 列が分かれる幅を見つける",
+      "ブラウザーはまずフレックスアイテムを行に分けてから、行内の空きや不足分を配分します。セクションに Master CSS の `flex-wrap` クラスを付けると、サイドバーと記事の希望する外寸に最小・最大サイズの制約が適用され、間隔を合わせて収まる場合だけ同じ行に並びます。",
+      "ここでは短いラベルが最小幅を押し広げることはありません。`364px` で両方がぴったり収まります。`363px` では後ろの項目が次の行に移り、それぞれが自分の行いっぱいに広がります。ページが広いままでも周囲のパネルは狭くなることがあります。セクションの内容ボックスを測って切り替えを予測します。"
+    ],
+    "ko": [
+      "두 열이 나뉘는 너비 찾기",
+      "브라우저는 플렉스 항목을 먼저 행으로 나눈 다음 각 행에서 남거나 부족한 공간을 배분합니다. 섹션에 Master CSS의 `flex-wrap` 클래스를 붙이면 사이드바와 본문의 선호 외부 크기에 최솟값과 최댓값을 적용한 뒤 간격까지 들어갈 때만 같은 행에 놓입니다.",
+      "예제의 짧은 레이블은 더 큰 최소 너비를 요구하지 않습니다. `364px`이면 두 항목이 정확히 들어갑니다. `363px`이면 두 번째 항목이 새 행으로 이동하고 각 항목이 자기 행을 채울 수 있습니다. 페이지는 넓은 채로 주변 패널만 좁아질 수도 있습니다. 섹션의 콘텐츠 상자를 측정해 줄바꿈을 예측하세요."
+    ],
+    "th": [
+      "หาความกว้างที่สองคอลัมน์แยกกัน",
+      "เบราว์เซอร์แบ่งรายการเฟล็กซ์เป็นแถวก่อนจัดสรรพื้นที่ที่เหลือหรือขาดในแต่ละแถว เมื่อใส่คลาส `flex-wrap` ของ Master CSS ที่ส่วนครอบ แถบข้างและบทความจะอยู่แถวเดียวกันก็ต่อเมื่อขนาดภายนอกที่ต้องการหลังใช้ข้อจำกัดต่ำสุดและสูงสุดแล้วรวมกับช่องว่างยังใส่ได้พอดี",
+      "ป้ายสั้น ๆ ในตัวอย่างไม่ได้บังคับให้ความกว้างต่ำสุดเพิ่มขึ้น ที่ `364px` ทั้งคู่พอดี ที่ `363px` รายการที่สองย้ายลงแถวใหม่ และแต่ละรายการขยายเต็มแถวของตัวเองได้ แม้หน้ายังกว้างแผงที่ครอบอยู่อาจแคบลง ให้วัดกล่องเนื้อหาของส่วนครอบเพื่อคาดจุดเปลี่ยนนี้"
+    ],
+    "source": "https://drafts.csswg.org/css-flexbox-1/#algo-line-break"
+  },
+  {
+    "id": "share-room",
+    "keys": [
+      "flex: 1 1 8rem",
+      "flex: 3 1 14rem",
+      "box-sizing: border-box"
+    ],
+    "en": [
+      "Divide the spare width",
+      "The sidebar starts from `128px` and takes one share of free space. On a `464px` line, subtract the two bases and the gap. The extra `100px` divides into four shares. This item gains `25px` and ends at `153px`.",
+      "The article starts from `224px` and gets the other three shares, growing by `75px` to `299px`. The three-to-one relationship describes the added width. The complete article is still less than twice the sidebar’s width here.",
+      "The preview includes padding in each basis. If you switch both children to content-box sizing, their four `14px` side paddings add another `56px`. The pair then needs `420px` under the same assumptions."
+    ],
+    "tw": [
+      "分配多餘的寬度",
+      "側欄從 `128px` 起算，分得一份剩餘空間。整列寬 `464px` 時，扣掉兩個基準尺寸和間距，還多 `100px`，分成四份。這個項目拿到 `25px`，最後寬 `153px`。",
+      "文章從 `224px` 起算，拿到另外三份，增加 `75px` 後寬 `299px`。三比一描述的是新增的寬度。這裡整篇文章的寬度仍不到側欄的兩倍。",
+      "預覽將內距算進各自的基準尺寸。若兩個子元素都改用內容盒計算，兩側共四段 `14px` 內距會多占 `56px`。其他條件不變時，兩欄就需要 `420px`。"
+    ],
+    "cn": [
+      "分配多余的宽度",
+      "侧栏从 `128px` 起算，分得一份剩余空间。整行宽 `464px` 时，扣掉两个基准尺寸和间距，还多 `100px`，分成四份。这一项拿到 `25px`，最后宽 `153px`。",
+      "文章从 `224px` 起算，拿到另外三份，增加 `75px` 后宽 `299px`。三比一描述的是新增的宽度。这里整篇文章的宽度仍不到侧栏的两倍。",
+      "预览将内边距算进各自的基准尺寸。若两个子元素都改用内容盒计算，左右共四段 `14px` 内边距会多占 `56px`。其他条件不变时，两栏就需要 `420px`。"
+    ],
+    "ja": [
+      "余った幅を分ける",
+      "サイドバーは `128px` から始まり空きの 4 分の 1 を受け取ります。幅 `464px` の行から二つの基準サイズと間隔を引くと `100px` 残ります。4 等分したうちの `25px` が加わり、幅は `153px` になります。",
+      "記事は `224px` から始まり空きの 4 分の 3 を受け取り、`75px` 増えて `299px` になります。3 対 1 は増加分の比率です。ここでの記事の幅全体はサイドバーの 2 倍未満です。",
+      "プレビューは各基準サイズにパディングを含めます。両方の子をコンテンツボックス基準に変えると左右合わせて 4 か所の `14px` のパディングが `56px` 追加されます。ほかの条件が同じなら両方を並べるには `420px` 必要です。"
+    ],
+    "ko": [
+      "남은 너비 나누기",
+      "사이드바는 `128px`에서 시작해 남은 공간 한 몫을 받습니다. `464px` 행에서 두 기준 크기와 간격을 빼면 `100px`이 남아 네 몫으로 나뉩니다. 이 항목은 `25px`을 더해 `153px`이 됩니다.",
+      "본문은 `224px`에서 시작해 나머지 세 몫을 받습니다. `75px` 늘어 `299px`이 됩니다. 3 대 1은 늘어난 너비의 비율입니다. 여기서 본문의 전체 너비는 여전히 사이드바의 두 배 미만입니다.",
+      "미리보기에서는 각 기준 크기에 패딩이 포함됩니다. 두 자식 모두 콘텐츠 상자로 바꾸면 양쪽 패딩 네 곳에 각각 `14px`씩 총 `56px`이 더 필요합니다. 다른 조건이 같으면 두 열에 `420px`이 필요합니다."
+    ],
+    "th": [
+      "แบ่งความกว้างที่เหลือ",
+      "แถบข้างเริ่มที่ `128px` และได้พื้นที่เหลือหนึ่งส่วน เมื่อแถวกว้าง `464px` หักขนาดตั้งต้นทั้งสองกับช่องว่างแล้วเหลือ `100px` แบ่งเป็นสี่ส่วน รายการนี้ได้เพิ่ม `25px` จึงกว้าง `153px`",
+      "บทความเริ่มที่ `224px` และได้อีกสามส่วน เพิ่มขึ้น `75px` เป็น `299px` อัตราสามต่อหนึ่งใช้กับความกว้างที่เพิ่มขึ้น ความกว้างทั้งหมดของบทความในที่นี้ยังไม่ถึงสองเท่าของแถบข้าง",
+      "ตัวอย่างรวมแพดดิงในขนาดตั้งต้นแต่ละส่วน ถ้าเปลี่ยนลูกทั้งสองเป็นแบบคิดเฉพาะกล่องเนื้อหา แพดดิงด้านข้างสี่แห่งแห่งละ `14px` จะเพิ่มอีก `56px` ภายใต้เงื่อนไขเดิมจึงต้องใช้ `420px` เพื่อวางทั้งสองส่วน"
+    ]
+  },
+  {
+    "id": "chapter-navigation",
+    "en": [
+      "Pair a short contents list with an article",
+      "Give a chapter list a modest starting width and reserve a wider basis for the reading area. In this version a `12rem` navigation, `26rem` article and `1rem` gap need `39rem` together. Both direct children can shrink on very small screens. Wrapping lets the article reclaim the full width below the list.",
+      "Use the component inside a full page and inside a narrower preview pane. Follow the links with the keyboard in both places. A reader should encounter the chapter list before the first section in either arrangement. Keep the list concise or offer a shortcut past a lengthy introduction."
+    ],
+    "tw": [
+      "為文章加上簡短目錄",
+      "給章節清單適中的起始寬度，替閱讀區保留更寬的基準尺寸。這個版本中，`12rem` 的導覽、`26rem` 的文章和 `1rem` 的間距合計需要 `39rem`。螢幕非常窄時，兩個直接子元素都能縮小。換列後，文章可以在目錄下方使用完整寬度。",
+      "把元件分別放進完整頁面和較窄的預覽面板，兩種情境都用鍵盤走過連結。讀者在兩種排列下都應先遇到章節清單，再讀到第一節。讓目錄簡短，或提供跳過冗長開場的捷徑。"
+    ],
+    "cn": [
+      "简短目录搭配文章",
+      "给章节列表适中的起始宽度，为阅读区预留更宽的基准尺寸。这个版本里，`12rem` 的导航、`26rem` 的文章和 `1rem` 的间距合计需要 `39rem`。屏幕很窄时，两个直接子元素都可以收缩。换行后文章可以在目录下方使用完整宽度。",
+      "把组件分别放进完整页面和较窄的预览面板，两种情况下都用键盘走过链接。读者在两种排列下都应该先遇到章节列表，再读到第一节。让目录简短，或提供跳过冗长开场的快捷链接。"
+    ],
+    "ja": [
+      "短い目次と記事を並べる",
+      "章の一覧は控えめな開始幅にして、本文に広めの基準サイズを確保します。この例のナビゲーション `12rem`、記事 `26rem`、間隔 `1rem` は合計 `39rem` です。非常に狭い画面では直接の子がどちらも縮みます。折り返せば目次の下で本文が幅全体を使えます。",
+      "ページ全体と狭いプレビュー枠の両方に置いて、キーボードでリンクをたどります。どちらの配置でも読者は章の一覧から最初の節へ進みます。目次は簡潔にするか、長い導入部を飛ばせるショートカットを用意します。"
+    ],
+    "ko": [
+      "짧은 목차와 본문 나란히 놓기",
+      "장 목록은 적당한 너비에서 시작하고 읽기 영역에는 더 넓은 기준 크기를 둡니다. 이 예제는 `12rem` 탐색 메뉴와 `26rem` 본문, `1rem` 간격에 총 `39rem`이 필요합니다. 화면이 아주 작으면 두 직계 자식 모두 줄어들 수 있습니다. 줄바꿈하면 본문이 목록 아래에서 전체 너비를 사용합니다.",
+      "컴포넌트를 전체 페이지와 좁은 미리보기 패널에 각각 넣고 키보드로 링크를 이동해 보세요. 어느 배치에서도 독자는 장 목록 다음에 첫 절을 만나야 합니다. 목차를 짧게 유지하거나 긴 도입부를 건너뛸 바로 가기를 제공합니다."
+    ],
+    "th": [
+      "วางสารบัญสั้นคู่กับบทความ",
+      "ให้รายการบทเริ่มด้วยความกว้างพอประมาณและจองขนาดตั้งต้นที่กว้างกว่าให้พื้นที่อ่าน ตัวอย่างนี้มีเมนู `12rem` บทความ `26rem` และช่องว่าง `1rem` รวม `39rem` ลูกโดยตรงทั้งสองหดได้บนจอเล็กมาก เมื่อขึ้นแถวใหม่บทความใช้ความกว้างเต็มใต้รายการได้",
+      "ลองใช้คอมโพเนนต์ทั้งในหน้าเต็มและแผงตัวอย่างที่แคบกว่า ใช้แป้นพิมพ์ตามลิงก์ในทั้งสองแบบ ผู้อ่านควรพบรายการบทก่อนส่วนแรกเสมอ ทำสารบัญให้กระชับหรือเพิ่มทางลัดข้ามส่วนนำที่ยาว"
+    ],
+    "css": ".chapter {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: start;\n  gap: 1rem;\n}\n.chapter > * {\n  min-inline-size: 0;\n  overflow-wrap: anywhere;\n}\n.chapter nav {\n  flex: 1 1 12rem;\n  display: grid;\n  gap: .5rem;\n}\n.chapter article {\n  flex: 3 1 26rem;\n}",
+    "html": "<div class=\"chapter\" lang=\"en\">\n  <nav aria-label=\"Contents\">\n    <a href=\"#route\" tabindex=\"0\">Route</a>\n    <a href=\"#hours\" tabindex=\"0\">Hours</a>\n  </nav>\n  <article>\n    <h2 id=\"route\">Route</h2>\n    <p>Take the north entrance.</p>\n    <h2 id=\"hours\">Hours</h2>\n    <p>Open daily from nine to six.</p>\n  </article>\n</div>"
+  },
+  {
+    "id": "early-wrap",
+    "en": [
+      "When the article drops too early",
+      "Replace a long code token, table or image with one short word. If the two columns return, inspect the direct flex item’s automatic minimum width. It can be larger than the basis used to estimate the break. The chapter example sets `min-inline-size: 0` on both children so they can shrink. Check the contents separately for overflow.",
+      "Give ordinary text an opportunity to wrap and constrain large images to the available width. Keep source code or tables that require their columns in a separate scrolling region. Check that horizontal scrolling happens there, and that the sidebar and page remain stationary."
+    ],
+    "tw": [
+      "文章太早換列時",
+      "把過長的程式碼片段、表格或圖片暫時換成一個短詞。若兩欄恢復並排，請檢查直接 flex 項目的自動最小寬度。它可能超過用來估算換列點的基準尺寸。章節範例已為兩個子元素設定 `min-inline-size: 0`，讓它們能縮小。還要另外檢查裡面的內容是否溢出。",
+      "讓一般文字有機會換行，並把大圖限制在可用寬度內。原始碼或需要保留欄位的表格可放在獨立的捲動區域。確認水平捲動只發生在該處，側欄和整頁都保持不動。"
+    ],
+    "cn": [
+      "文章过早换行时",
+      "把过长的代码片段、表格或图片暂时换成一个短词。若两栏恢复并排，检查直接 flex 项的自动最小宽度。它可能超过用来估算换行点的基准尺寸。章节示例已为两个子元素设置 `min-inline-size: 0`，让它们能够收缩。还要另外检查里面的内容是否溢出。",
+      "让普通文本能够换行，并把大图限制在可用宽度内。源代码或需要保留列的表格可放在单独的滚动区域。确认水平滚动只发生在那里，侧栏和整页都保持不动。"
+    ],
+    "ja": [
+      "記事が早く折り返すとき",
+      "長いコード、表、画像を一つの短い語に置き換えます。2 列に戻ったら、直接のフレックスアイテムの自動最小幅を調べます。折り返しの予想に使った基準サイズより大きいことがあります。目次の例では両方の子要素に `min-inline-size: 0` を指定して縮められるようにしています。中身がはみ出さないかも確認します。",
+      "普通のテキストは折り返せるようにし、大きな画像は利用できる幅に収めます。ソースコードや列を保つ必要のある表は独立したスクロール領域に入れます。その領域だけが横にスクロールし、サイドバーやページ全体が動かないことを確認します。"
+    ],
+    "ko": [
+      "본문이 너무 일찍 다음 행으로 내려갈 때",
+      "긴 코드 조각이나 표, 이미지를 짧은 단어 하나로 바꿔 봅니다. 두 열이 다시 나란히 놓이면 직계 플렉스 항목의 자동 최소 너비를 확인합니다. 줄바꿈을 예상할 때 쓴 기준 크기보다 클 수 있습니다. 목차 예제는 두 자식에 `min-inline-size: 0`을 지정해 줄어들 수 있게 했습니다. 내부 콘텐츠가 넘치는지도 따로 확인하세요.",
+      "일반 텍스트는 줄바꿈하고 큰 이미지는 사용 가능한 너비 안에 둡니다. 소스 코드나 열을 유지해야 하는 표는 별도 스크롤 영역에 넣습니다. 그곳에서만 가로 스크롤이 일어나고 사이드바와 페이지는 움직이지 않는지 확인합니다."
+    ],
+    "th": [
+      "เมื่อบทความลงแถวใหม่เร็วเกินไป",
+      "ลองแทนโค้ดยาว ตาราง หรือรูปภาพด้วยคำสั้น ๆ คำเดียว ถ้าสองคอลัมน์กลับมาอยู่ด้วยกัน ให้ตรวจความกว้างต่ำสุดอัตโนมัติของรายการเฟล็กซ์ที่เป็นลูกโดยตรง ค่านี้อาจเกินขนาดตั้งต้นที่ใช้คาดจุดขึ้นแถวใหม่ ตัวอย่างสารบัญกำหนด `min-inline-size: 0` ที่ลูกทั้งสองเพื่อให้หดได้ ตรวจแยกด้วยว่าเนื้อหาภายในล้นหรือไม่",
+      "ให้ข้อความปกติตัดบรรทัดได้และจำกัดรูปใหญ่ให้อยู่ในความกว้างที่มี แยกซอร์สโค้ดหรือตารางที่ต้องรักษาคอลัมน์ไว้ในพื้นที่เลื่อนเฉพาะ ตรวจว่าเลื่อนแนวนอนได้เฉพาะที่นั่นโดยแถบข้างและหน้าไม่เคลื่อน"
+    ],
+    "source": "https://drafts.csswg.org/css-flexbox-1/#min-size-auto"
+  },
+  {
+    "id": "stack-width",
+    "en": [
+      "Decide what happens after wrapping",
+      "A sidebar with a maximum width stays capped even on a line of its own. Try `max-inline-size: 16rem` on the chapter navigation. At a `500px` section width and a `16px` root size, the article takes a full line but the list stops at `256px`. If both should fill their own lines, cap an inner list or remove the cap when the component stacks.",
+      "Use a container query when the switch also needs to change the component’s design, for example to turn the vertical chapter list into compact rows of links. Base that query on the space available to the pair. The widths of a browser window and an embedded component can differ substantially."
+    ],
+    "tw": [
+      "決定換列後的寬度",
+      "側欄若有最大寬度，即使獨占一列也會受限。試著在章節導覽設定 `max-inline-size: 16rem`。區段寬 `500px`、根元素字級 `16px` 時，文章占滿一列，清單卻只到 `256px`。若希望兩者各自填滿整列，可改為限制內層清單，或在改成上下排列時取消上限。",
+      "若切換時還要改變元件設計，例如將直式章節清單改成幾列緊湊的連結，就使用容器查詢。請依兩欄實際能用的空間設定查詢。瀏覽器視窗和內嵌元件的寬度可能相差很大。"
+    ],
+    "cn": [
+      "确定换行后的宽度",
+      "侧栏若有最大宽度，即使独占一行也会受限。试着在章节导航上设置 `max-inline-size: 16rem`。区段宽 `500px`、根元素字号 `16px` 时，文章占满一行，列表却只到 `256px`。若希望两者各自填满整行，可以改为限制内层列表，或在改成上下排列时取消上限。",
+      "若切换时还需要改变组件设计，例如将纵向章节列表改成几行紧凑的链接，就使用容器查询。请按两栏实际能用的空间设置查询。浏览器窗口和嵌入组件的宽度可能相差很大。"
+    ],
+    "ja": [
+      "折り返した後の幅を決める",
+      "サイドバーに最大幅があると 1 行を占めても上限が残ります。章のナビゲーションに `max-inline-size: 16rem` を試します。セクション幅 `500px`、ルートの文字サイズ `16px` なら記事は行全体に広がりますが目次は `256px` で止まります。両方を行いっぱいにしたいなら内側のリストに上限を付けるか、縦並びで上限を外します。",
+      "縦の目次をリンクが詰まった何行かに変えるなど、切り替えと同時にデザインも変えるならコンテナークエリーを使います。2 列に使える領域を基準にします。ブラウザーのウィンドウと埋め込んだコンポーネントの幅は大きく違うことがあります。"
+    ],
+    "ko": [
+      "줄바꿈 뒤의 너비 정하기",
+      "최대 너비가 있는 사이드바는 한 행을 혼자 차지해도 상한이 적용됩니다. 장 탐색 메뉴에 `max-inline-size: 16rem`을 줘 보세요. 섹션 너비가 `500px`이고 루트 글자 크기가 `16px`이면 본문은 행을 채우지만 목록은 `256px`에서 멈춥니다. 둘 다 자기 행을 채워야 한다면 안쪽 목록에 상한을 주거나 세로로 쌓일 때 상한을 없앱니다.",
+      "세로 목차를 링크가 촘촘한 여러 줄로 바꾸는 등 배치와 함께 디자인도 바뀌어야 한다면 컨테이너 쿼리를 씁니다. 두 열이 사용할 수 있는 공간을 기준으로 삼습니다. 브라우저 창과 삽입된 컴포넌트의 너비는 크게 다를 수 있습니다."
+    ],
+    "th": [
+      "เลือกความกว้างหลังขึ้นแถวใหม่",
+      "แถบข้างที่กำหนดความกว้างสูงสุดยังถูกจำกัดเมื่ออยู่แถวเดียวตามลำพัง ลองตั้ง `max-inline-size: 16rem` ที่เมนูบท เมื่อส่วนครอบกว้าง `500px` และฟอนต์รากขนาด `16px` บทความใช้เต็มแถว แต่รายการหยุดที่ `256px` ถ้าต้องการให้ทั้งคู่เต็มแถวของตัวเอง ให้จำกัดแค่รายการด้านในหรือเอาขีดจำกัดออกเมื่อวางซ้อนแนวตั้ง",
+      "ใช้คอนเทนเนอร์คิวรีเมื่อเปลี่ยนการจัดวางแล้วต้องเปลี่ยนรูปแบบด้วย เช่น เปลี่ยนรายการบทแนวตั้งเป็นแถวลิงก์กระชับหลายแถว กำหนดเงื่อนไขตามพื้นที่ที่สองส่วนใช้ได้จริง ความกว้างหน้าต่างเบราว์เซอร์กับคอมโพเนนต์ที่ฝังไว้อาจต่างกันมาก"
+    ]
+  }
+]

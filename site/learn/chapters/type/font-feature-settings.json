@@ -1,0 +1,129 @@
+[
+  {
+    "id": "ligature",
+    "en": [
+      "Count the letters in office",
+      "The middle of office contains the three letters ffi. Some fonts can draw that sequence as a single joined shape, called a ligature. Compare the tops of the two f letters and the dot over the i. Then apply `(font-feature-settings:'liga'_0)` to request that standard ligatures be turned off.",
+      "The text still contains six letters. You can search for office or copy it as usual. The font may have a separate ff pair, an ffi ligature, both, or neither. Try affinity too before deciding that the declaration had no effect."
+    ],
+    "tw": [
+      "數一數 office 有幾個字母",
+      "office 中間有 ffi 三個字母。有些字型能把這串字母畫成一個相連的形狀，稱為連字。先比較兩個 f 的頂端與 i 上方的點，再套用 `(font-feature-settings:'liga'_0)`，要求關閉標準連字。",
+      "文字仍包含六個字母，可以照常搜尋或複製 office。字型可能只有 ff 連字、只有 ffi 連字、兩者都有，或都沒有。判定宣告無效之前，也試試 affinity。"
+    ],
+    "cn": [
+      "数一数 office 有几个字母",
+      "office 中间有 ffi 三个字母。有些字体能把这串字母画成一个相连的形状，称为连字。先比较两个 f 的顶端和 i 上方的点，再应用 `(font-feature-settings:'liga'_0)`，请求关闭标准连字。",
+      "文字仍然包含六个字母，可以照常搜索或复制 office。字体可能只有 ff 连字、只有 ffi 连字、两者都有，或者都没有。判定声明无效之前，也试试 affinity。"
+    ],
+    "ja": [
+      "office の文字数を数える",
+      "office の中央にある 3 文字は ffi です。これを一つにつないだ形で描けるフォントがあります。これを合字と呼びます。二つの f の上端と i の点を比べ、`(font-feature-settings:'liga'_0)` で標準合字を無効にします。",
+      "テキストは 6 文字のままです。office を普通に検索したりコピーしたりできます。フォントによって ff の合字だけ、ffi の合字だけ、両方、あるいはどちらもない場合があります。宣言の効果を判断する前に affinity も試します。"
+    ],
+    "ko": [
+      "office의 글자 수 세기",
+      "office 가운데에 ffi 세 글자가 있습니다. 어떤 글꼴은 이 글자들을 하나로 이은 모양인 합자로 그릴 수 있습니다. 두 f의 윗부분과 i 위의 점을 비교하세요. 이어서 `(font-feature-settings:'liga'_0)`을 적용해 표준 합자를 끄도록 요청합니다.",
+      "텍스트 자체는 여전히 여섯 글자입니다. 평소처럼 office를 검색하고 복사할 수 있습니다. 글꼴에 따라 ff 합자와 ffi 합자 중 하나만 지원하거나 둘 다 지원할 수 있습니다. 둘 다 없는 경우도 있습니다. 선언이 효과가 없다고 판단하기 전에 affinity도 시험합니다."
+    ],
+    "th": [
+      "นับตัวอักษรใน office",
+      "ตรงกลางคำว่า office มีตัวอักษร ffi สามตัว บางฟอนต์วาดชุดนี้เป็นรูปเชื่อมเดียวที่เรียกว่าอักษรควบ ลองเทียบด้านบนของ f ทั้งสองและจุดเหนือ i แล้วใช้ `(font-feature-settings:'liga'_0)` เพื่อขอปิดอักษรควบมาตรฐาน",
+      "ข้อความยังมีหกตัวอักษร ค้นหาหรือคัดลอก office ได้ตามปกติ ฟอนต์อาจมีอักษรควบ ff หรือ ffi อย่างเดียว มีทั้งสองแบบ หรือไม่มีเลย ลองคำว่า affinity ด้วยก่อนสรุปว่าการประกาศไม่มีผล"
+    ]
+  },
+  {
+    "id": "feature-switches",
+    "keys": [
+      "normal",
+      "'liga' 0",
+      "'liga' 1",
+      "'tnum' 1",
+      "'ss01'"
+    ],
+    "en": [
+      "Read the tag and its setting",
+      "Leave feature choices to the usual text rules and the font’s defaults. Returning to normal can bring standard ligatures back.",
+      "Disable the standard ligature feature. The word `off` has the same effect as zero.",
+      "Enable it when the face supports it. The word `on` and an omitted value both mean one.",
+      "Request tabular numbers. The dedicated `font-variant-numeric: tabular-nums` is easier to recognize when reading a price component.",
+      "Request stylistic set one. Its meaning depends on the font. Inspect the type designer’s specimen to find a letter affected by this set."
+    ],
+    "tw": [
+      "讀懂標籤和設定值",
+      "讓一般文字規則與字型預設值決定功能。恢復一般值後，標準連字可能重新出現。",
+      "關閉標準連字功能。寫成 `off` 和零的效果相同。",
+      "若字型支援就開啟。寫成 `on` 或省略設定值都代表一。",
+      "要求等寬數字。閱讀價格元件時，專用的 `font-variant-numeric: tabular-nums` 比較好辨認。",
+      "要求第一組風格變體。實際意義依字型而異，請從設計師提供的字型樣張找出受影響的字母。"
+    ],
+    "cn": [
+      "读懂标签和设置值",
+      "让常规文字规则和字体默认值决定功能。恢复常规值后，标准连字可能重新出现。",
+      "关闭标准连字功能。写成 `off` 和零的效果相同。",
+      "如果字体支持就开启。写成 `on` 或省略设置值都代表一。",
+      "请求等宽数字。阅读价格组件时，专用的 `font-variant-numeric: tabular-nums` 更容易辨认。",
+      "请求第一组风格变体。实际含义因字体而异，请从设计师提供的字体样张中找出受影响的字母。"
+    ],
+    "ja": [
+      "タグと設定値を読む",
+      "通常のテキスト規則とフォントの既定値に任せます。通常に戻すと標準合字が再び現れることがあります。",
+      "標準合字を無効にします。`off` とゼロは同じ効果です。",
+      "対応する書体で有効にします。`on` と値の省略はどちらも 1 を意味します。",
+      "等幅数字を求めます。価格コンポーネントでは専用の `font-variant-numeric: tabular-nums` のほうが意図を読み取りやすくなります。",
+      "スタイルセット 1 を求めます。内容はフォント次第です。デザイナーの書体見本でこのセットが影響する文字を探します。"
+    ],
+    "ko": [
+      "태그와 설정값 읽기",
+      "일반 텍스트 규칙과 글꼴 기본값에 선택을 맡깁니다. 보통값으로 돌아가면 표준 합자가 다시 나타날 수 있습니다.",
+      "표준 합자를 끕니다. `off`는 0과 같습니다.",
+      "서체가 지원하면 켭니다. `on`과 값 생략은 모두 1을 뜻합니다.",
+      "고정폭 숫자를 요청합니다. 가격 컴포넌트에서는 전용 설정인 `font-variant-numeric: tabular-nums`가 의도를 파악하기 쉽습니다.",
+      "첫 번째 스타일 세트를 요청합니다. 의미는 글꼴에 따라 다릅니다. 디자이너가 제공한 서체 견본으로 이 세트가 바꾸는 글자를 찾습니다."
+    ],
+    "th": [
+      "อ่านแท็กและค่าที่ตั้ง",
+      "ให้กฎข้อความทั่วไปและค่าเริ่มต้นของฟอนต์เป็นตัวเลือก การคืนค่าปกติอาจทำให้อักษรควบมาตรฐานกลับมา",
+      "ปิดอักษรควบมาตรฐาน คำว่า `off` ให้ผลเหมือนศูนย์",
+      "เปิดเมื่อแบบอักษรรองรับ คำว่า `on` และการละค่าต่างหมายถึงหนึ่ง",
+      "ขอตัวเลขความกว้างเท่ากัน การใช้ `font-variant-numeric: tabular-nums` โดยตรงสื่อความหมายชัดกว่าเมื่ออ่านคอมโพเนนต์ราคา",
+      "ขอชุดรูปแบบที่หนึ่ง ความหมายขึ้นอยู่กับฟอนต์ ดูตัวอย่างของผู้ออกแบบว่าชุดนี้เปลี่ยนตัวอักษรใด"
+    ],
+    "source": "https://www.w3.org/TR/css-fonts-4/#font-feature-settings-prop"
+  },
+  {
+    "id": "tag-list",
+    "en": [
+      "Keep multiple changes in the same list",
+      "Write each tag as a quoted string of four printable ASCII characters. Case matters. A five-character tag makes the declaration invalid. A valid tag absent from the selected face usually has no visible effect. Check the rendered font for the affected text, especially if it includes symbols from a fallback.",
+      "Separate the settings with commas. A second `font-feature-settings` declaration replaces the list selected by the first. To keep standard ligatures disabled while enabling a stylistic set, include both entries in the winning declaration. If a tag occurs twice in one list, the last value for that tag wins. Try `'liga' 1, 'liga' 0` in the example. The final zero disables standard ligatures."
+    ],
+    "tw": [
+      "把多項變更放在同一份清單",
+      "每個標籤都寫成含四個可列印 ASCII 字元的引號字串。大小寫有別。五個字元的標籤會讓宣告失效。標籤若有效，但選用的字型沒有這項功能，通常看不出效果。請檢查實際渲染該段文字的字型，尤其是裡面有備援字型提供的符號時。",
+      "各項設定之間用逗號分隔。第二項 `font-feature-settings` 宣告生效時，會替換第一項的整份清單。若要關閉標準連字並開啟一組風格變體，請在生效的宣告中同時列出兩項。若同一標籤出現兩次，以最後的值為準。在範例中選擇 `'liga' 1, 'liga' 0`，最後的零會關閉標準連字。"
+    ],
+    "cn": [
+      "把多项更改放进同一份列表",
+      "每个标签都写成带引号的字符串，包含四个可打印的 ASCII 字符。大小写有别。五个字符的标签会让声明失效。标签有效但所选字体没有这项功能时，通常看不出效果。请检查实际渲染这段文字的字体，尤其是其中有后备字体提供的符号时。",
+      "各项设置之间用逗号分隔。第二条 `font-feature-settings` 声明生效时，会替换第一条的整个列表。如果要关闭标准连字并开启一组风格变体，请在生效的声明中同时列出两项。如果同一标签出现两次，以最后的值为准。在示例中选择 `'liga' 1, 'liga' 0`，最后的零会关闭标准连字。"
+    ],
+    "ja": [
+      "複数の変更を一つのリストにまとめる",
+      "各タグは印字可能な ASCII 文字 4 個を引用符で囲みます。大文字と小文字は区別されます。5 文字のタグは宣言を無効にします。有効なタグでも選んだ書体になければ普通は見た目に変化がありません。代替フォントの記号がある場合は特に、実際の描画に使ったフォントを確認します。",
+      "設定をコンマで区切ります。2 番目の `font-feature-settings` 宣言が適用されると最初のリスト全体を置き換えます。標準合字を切ったままスタイルセットを有効にするには、両方を同じ宣言に含めます。同じタグが一つのリストに 2 回出てきたら最後の値が優先されます。例で `'liga' 1, 'liga' 0` を選ぶと、最後の 0 が標準合字を無効にします。"
+    ],
+    "ko": [
+      "여러 변경을 같은 목록에 넣기",
+      "각 태그는 출력 가능한 ASCII 문자 네 개를 따옴표로 묶어 적습니다. 대소문자를 구분합니다. 다섯 글자 태그는 선언을 무효로 만듭니다. 유효한 태그여도 선택한 서체에 없다면 보통 변화가 보이지 않습니다. 특히 대체 글꼴의 기호가 섞인 경우 해당 텍스트에 실제 쓰인 글꼴을 확인하세요.",
+      "설정을 쉼표로 구분합니다. 두 번째 `font-feature-settings` 선언이 적용되면 첫 번째 목록 전체를 교체합니다. 표준 합자를 끄고 스타일 세트를 켜려면 적용될 선언에 두 항목을 모두 넣습니다. 한 목록에 같은 태그가 두 번 있으면 마지막 값이 우선합니다. 예제에서 `'liga' 1, 'liga' 0`을 선택하면 끝의 0이 표준 합자를 끕니다."
+    ],
+    "th": [
+      "รวมการเปลี่ยนหลายค่าไว้ในรายการเดียว",
+      "เขียนแต่ละแท็กเป็นสตริงในอัญประกาศที่มีอักขระ ASCII ที่พิมพ์ได้สี่ตัว แยกตัวพิมพ์เล็กใหญ่ แท็กที่มีห้าอักขระทำให้การประกาศใช้ไม่ได้ ส่วนแท็กที่ถูกต้องแต่ไม่มีในแบบที่เลือกมักไม่ทำให้ภาพเปลี่ยน ตรวจฟอนต์ที่ใช้เรนเดอร์ข้อความนั้น โดยเฉพาะเมื่อมีสัญลักษณ์จากฟอนต์สำรอง",
+      "คั่นการตั้งค่าด้วยจุลภาค เมื่อการประกาศ `font-feature-settings` ที่สองมีผลจะมาแทนทั้งรายการแรก หากต้องการปิดอักษรควบมาตรฐานพร้อมเปิดชุดรูปแบบ ให้ใส่ทั้งสองรายการในการประกาศที่มีผล หากแท็กเดียวกันปรากฏสองครั้งในรายการเดียวจะใช้ค่าสุดท้ายของแท็กนั้น ลองเลือก `'liga' 1, 'liga' 0` ในตัวอย่าง เลขศูนย์ตัวสุดท้ายจะปิดอักษรควบมาตรฐาน"
+    ],
+    "css": ".masthead {\n  font: 2rem \"Hoefler Text\", serif;\n  font-feature-settings: \"liga\" off, \"ss01\" on;\n}",
+    "html": "<div class=\"masthead\">Official guide</div>"
+  }
+]

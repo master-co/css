@@ -1,0 +1,121 @@
+[
+  {
+    "id": "measure-the-cell",
+    "keys": [
+      "none",
+      "dashed",
+      "1px solid"
+    ],
+    "en": [
+      "Trace the divider inside the first track",
+      "Each track is 80px wide. With no side padding or border, the center of 01 sits 40px from the left edge of its track.",
+      "The medium 3px border occupies the last 3px of the first cell. The remaining text area is 77px wide, so its center moves 1.5px to the left. The second cell still starts at 80px.",
+      "A fine divider leaves 79px for the text. Look closely at the centers when setting a dense row of numbers. Even a small difference can be visible against a grid line."
+    ],
+    "tw": [
+      "追蹤第一條軌道內的分隔線",
+      "每條軌道寬 80px。沒有側邊內距或框線時，01 的中心距離軌道左緣 40px。",
+      "中等粗細的 3px 框線占用第一格最後的 3px。文字區剩下 77px 寬，因此中心向左移 1.5px。第二格仍然從 80px 的位置開始。",
+      "細分隔線留給文字 79px。排列密集的數字時，仔細比對各格的中心。即使差距很小，對照格線也可能看得出來。"
+    ],
+    "cn": [
+      "追踪第一条轨道内的分隔线",
+      "每条轨道宽 80px。没有侧边内边距或边框时，01 的中心距轨道左边缘 40px。",
+      "中等粗细的 3px 边框占用第一格最后的 3px。文字区还剩 77px 宽，因此中心向左移 1.5px。第二格仍然从 80px 的位置开始。",
+      "细分隔线给文字留下 79px。排列密集的数字时，仔细比较各格的中心。即使差距很小，对照网格线也可能看得出来。"
+    ],
+    "ja": [
+      "最初のトラック内の仕切りを追う",
+      "各トラックは幅 80px です。左右のパディングと線がなければ 01 の中心は左端から 40px の位置です。",
+      "中程度の 3px の線が最初のセルの最後の 3px を使います。文字領域が幅 77px になるため、中心が左へ 1.5px 動きます。次のセルは変わらず 80px の位置から始まります。",
+      "細い仕切りなら文字用に 79px 残ります。数字を詰めて並べるときは各中心をよく比べます。わずかな差でも罫線に照らすと目立つことがあります。"
+    ],
+    "ko": [
+      "첫 트랙 안의 구분선 위치 추적하기",
+      "각 트랙은 너비가 80px입니다. 양옆 패딩과 테두리가 없으면 01의 중심은 트랙 왼쪽에서 40px 떨어져 있습니다.",
+      "중간 두께인 3px 테두리가 첫 셀의 마지막 3px을 차지합니다. 텍스트 영역의 너비가 77px로 줄어들어 중심이 왼쪽으로 1.5px 이동합니다. 두 번째 셀은 여전히 80px에서 시작합니다.",
+      "가는 구분선을 쓰면 텍스트에 79px이 남습니다. 숫자를 촘촘히 배치할 때는 중심을 자세히 비교하세요. 작은 차이도 격자선을 기준으로 보면 눈에 띌 수 있습니다."
+    ],
+    "th": [
+      "ติดตามเส้นคั่นในแทร็กแรก",
+      "แต่ละแทร็กกว้าง 80px เมื่อไม่มีระยะห่างด้านในหรือเส้นขอบซ้ายขวา กึ่งกลางของ 01 อยู่ห่างขอบซ้ายของแทร็ก 40px",
+      "เส้นขนาดกลาง 3px กินพื้นที่ 3px สุดท้ายของเซลล์แรก พื้นที่ข้อความเหลือกว้าง 77px จุดกึ่งกลางจึงเลื่อนไปซ้าย 1.5px เซลล์ที่สองยังเริ่มที่ 80px",
+      "เส้นคั่นบางเหลือพื้นที่ข้อความ 79px เมื่อจัดแถวตัวเลขชิดกัน ให้เทียบจุดกึ่งกลางอย่างละเอียด แม้ต่างกันเล็กน้อยก็อาจเห็นชัดเมื่อเทียบกับเส้นกริด"
+    ]
+  },
+  {
+    "id": "balance-a-single-edge",
+    "en": [
+      "Center the number in its whole track",
+      "Compensate for a 3px right rule with 3px of padding on the left. The central area runs from 3px to 77px, with its midpoint back at 40px. Keep the compensating padding and the line on the same selector, so neither affects the last cell.",
+      "A custom property lets you try a different thickness while keeping both distances equal. Change `--rule` to `1px`. The text area gets wider and its midpoint stays put. Check this by toggling the padding in developer tools.",
+      "If the design already uses equal 8px insets, add the line thickness to the left inset with `calc(8px + var(--rule))`. The right padding stays at 8px."
+    ],
+    "tw": [
+      "讓數字對準整條軌道的中心",
+      "右框線寬 3px，就在左側補 3px 內距。中央區域從 3px 延伸到 77px，中點回到 40px。把補償用的內距和線條放在同一個選擇器上，最後一格就不會受到其中任何一項影響。",
+      "用自訂屬性就能試不同粗細，並讓兩邊的距離保持相等。把 `--rule` 改成 `1px`。文字區變寬，中點仍在原位。可以在開發者工具切換內距來確認。",
+      "若設計原本在兩側各留 8px 內距，左側改用 `calc(8px + var(--rule))` 加上線條厚度，右側內距維持 8px。"
+    ],
+    "cn": [
+      "让数字对准整条轨道的中心",
+      "右边框宽 3px，就在左侧补 3px 内边距。中央区域从 3px 延伸到 77px，中点回到 40px。把补偿用的内边距和线条放在同一个选择器上，最后一格就不会受到其中任何一项影响。",
+      "用自定义属性就能试不同粗细，并让两边的距离保持相等。把 `--rule` 改成 `1px`。文字区变宽，中点仍在原位。可以在开发者工具中切换内边距来确认。",
+      "如果设计原本在两侧各留 8px 内边距，左侧改用 `calc(8px + var(--rule))` 加上线条厚度，右侧内边距保持 8px。"
+    ],
+    "ja": [
+      "トラック全体の中央に数字を揃える",
+      "右の線 3px を左のパディング 3px で補います。中央の領域は 3px から 77px までで、中点は 40px に戻ります。補正用の余白と線は同じセレクターに指定し、最後のセルにはどちらも付けないようにします。",
+      "カスタムプロパティなら左右の距離を同じに保って太さを試せます。`--rule` を `1px` にすると文字領域が広がっても中点は動きません。開発者ツールでパディングを切り替えて確認します。",
+      "もともと左右に 8px ずつ余白を取るデザインなら、左だけ `calc(8px + var(--rule))` で線の太さを足します。右のパディングは 8px のままです。"
+    ],
+    "ko": [
+      "트랙 전체의 중앙에 숫자 맞추기",
+      "오른쪽 선이 3px이면 왼쪽 패딩을 3px 추가해 균형을 맞춥니다. 가운데 영역이 3px부터 77px까지여서 중심은 다시 40px입니다. 보정용 패딩과 선을 같은 선택자에 두면 마지막 셀에는 둘 다 적용되지 않습니다.",
+      "사용자 지정 속성으로 양쪽 거리를 같게 유지하며 다른 두께를 시험할 수 있습니다. `--rule`을 `1px`로 바꿔 보세요. 글자 영역이 넓어져도 중심은 그대로입니다. 개발자 도구에서 패딩을 켜고 끄며 확인하세요.",
+      "기존 디자인에 양쪽 패딩이 8px씩 있다면 왼쪽에만 `calc(8px + var(--rule))`로 선 두께를 더하세요. 오른쪽 패딩은 8px로 둡니다."
+    ],
+    "th": [
+      "จัดตัวเลขให้ตรงกลางทั้งแทร็ก",
+      "ชดเชยเส้นขวาหนา 3px ด้วยระยะห่างด้านในซ้าย 3px พื้นที่กลางจึงเริ่มที่ 3px ถึง 77px และจุดกึ่งกลางกลับมาอยู่ที่ 40px กำหนดระยะชดเชยและเส้นในซีเล็กเตอร์เดียวกัน เพื่อไม่ให้ทั้งคู่มีผลกับเซลล์สุดท้าย",
+      "คัสตอมพร็อพเพอร์ตีช่วยให้ลองความหนาอื่นได้โดยคงระยะสองด้านเท่ากัน เปลี่ยน `--rule` เป็น `1px` พื้นที่ข้อความจะกว้างขึ้นแต่จุดกึ่งกลางไม่เปลี่ยน ลองเปิดปิดระยะห่างด้านในในเครื่องมือสำหรับนักพัฒนาเพื่อยืนยัน",
+      "ถ้าเดิมออกแบบให้มีระยะห่างด้านในข้างละ 8px อยู่แล้ว ให้เพิ่มความหนาเส้นทางซ้ายด้วย `calc(8px + var(--rule))` ส่วนด้านขวาคงไว้ที่ 8px"
+    ],
+    "css": ".counts {\n  --rule: 3px;\n  display: grid;\n  grid-template-columns: repeat(3, 80px);\n  text-align: center;\n  font-variant-numeric: tabular-nums;\n}\n\n.counts > :not(:last-child) {\n  border-right: var(--rule) solid currentColor;\n  padding-left: var(--rule);\n}",
+    "html": "<div class=\"counts\" dir=\"ltr\">\n  <span>01</span><span>02</span><span>03</span>\n</div>"
+  },
+  {
+    "id": "identify-the-end-cell",
+    "en": [
+      "Identify the last cell in each row",
+      "The selector `:not(:last-child)` assumes one row in document order. Add a fourth number to this three-column grid. The third cell gets a divider even though it ends a visual row. The selector checks for a following sibling, even one on the next row.",
+      "For a fixed three-column grid with ordinary placement, replace the earlier divider selector with one that also excludes every third child. If the column count changes at a breakpoint, update the selector at the same breakpoint. For a right-to-left sequence, pair `border-inline-end` with `padding-inline-start` so the divider and its compensation move together."
+    ],
+    "tw": [
+      "找出每列的最後一格",
+      "選擇器 `:not(:last-child)` 假設內容依文件順序排成一列。替這個三欄網格加上第四個數字。第三格雖然位在視覺上的列尾，仍會出現分隔線。選擇器會判斷兄弟元素的順序，無法從中得知網格的軌道位置。",
+      "固定三欄且依序排列的網格，請替換原本的分隔線選擇器，讓它也排除序號為三的倍數的子元素。如果在中斷點改變欄數，選擇器也要一起更新。順序由右向左時，搭配 `border-inline-end` 和 `padding-inline-start`，讓分隔線與補償內距一起換邊。"
+    ],
+    "cn": [
+      "找出每行的最后一格",
+      "选择器 `:not(:last-child)` 假定内容按文档顺序排成一行。给这个三列网格加上第四个数字。第三格虽然位于视觉上的行尾，仍然会出现分隔线。选择器会判断兄弟元素的顺序，无法从中得知网格的轨道位置。",
+      "固定三列且依次排列的网格，请替换原来的分隔线选择器，让它也排除序号为三的倍数的子元素。如果在断点改变列数，选择器也要一起更新。顺序从右向左时，配合 `border-inline-end` 和 `padding-inline-start`，让分隔线和补偿内边距一起换边。"
+    ],
+    "ja": [
+      "各行の最後のセルを見分ける",
+      "`:not(:last-child)` は文書順に 1 行で並ぶことを前提にしています。3 列のグリッドに 4 番目の数字を加えると、見た目では行末の 3 番目のセルにも仕切りが付きます。セレクターが判定するのは兄弟要素の順番で、トラックの位置は分かりません。",
+      "通常の順で配置する固定 3 列なら、元の仕切りのセレクターを 3 の倍数の子も除外するものに換えます。ブレークポイントで列数を変えるときはセレクターも同時に変えます。右から左への並びには `border-inline-end` と `padding-inline-start` を組み合わせて、仕切りと補正が一緒に移るようにします。"
+    ],
+    "ko": [
+      "각 행의 마지막 셀 찾기",
+      "`:not(:last-child)` 선택자는 문서 순서대로 한 행에 놓인 경우를 가정합니다. 세 열 그리드에 네 번째 숫자를 추가하세요. 세 번째 셀이 화면에서 행 끝에 있어도 구분선이 생깁니다. 선택자는 형제 순서를 판단할 뿐 그리드 트랙 위치는 알 수 없습니다.",
+      "일반 순서로 배치하는 고정 세 열 그리드라면 기존 구분선 선택자를 순번이 3의 배수인 자식도 제외하는 선택자로 바꾸세요. 중단점에서 열 수를 바꾼다면 선택자도 함께 바꿉니다. 오른쪽에서 왼쪽으로 나열할 때는 `border-inline-end`와 `padding-inline-start`를 함께 써서 구분선과 보정 여백이 같이 움직이게 하세요."
+    ],
+    "th": [
+      "หาเซลล์สุดท้ายของแต่ละแถว",
+      "ซีเล็กเตอร์ `:not(:last-child)` สมมติว่าองค์ประกอบเรียงตามเอกสารในแถวเดียว ลองเพิ่มตัวเลขชุดที่สี่ในกริดสามคอลัมน์นี้ เซลล์ที่สามยังได้เส้นคั่นแม้อยู่ท้ายแถวที่เห็น ซีเล็กเตอร์ตรวจลำดับองค์ประกอบพี่น้องแต่ไม่ทราบตำแหน่งแทร็ก",
+      "สำหรับกริดสามคอลัมน์คงที่ที่วางตามลำดับปกติ ให้แทนซีเล็กเตอร์เดิมด้วยซีเล็กเตอร์ที่ยกเว้นองค์ประกอบลูกลำดับที่ 3, 6, 9 และต่อไปทุก ๆ 3 ตัวด้วย หากจำนวนคอลัมน์เปลี่ยนที่เบรกพอยต์ ให้ปรับซีเล็กเตอร์ที่จุดเดียวกัน เมื่อเรียงจากขวาไปซ้าย ใช้ `border-inline-end` คู่กับ `padding-inline-start` เพื่อให้เส้นคั่นกับระยะชดเชยสลับด้านพร้อมกัน"
+    ],
+    "css": ".counts > :not(:last-child):not(:nth-child(3n)) {\n  border-right: var(--rule, 3px) solid currentColor;\n  padding-left: var(--rule, 3px);\n}"
+  }
+]

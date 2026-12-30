@@ -1,0 +1,123 @@
+[
+  {
+    "id": "multiply-channels",
+    "en": [
+      "Why one semicircle changes",
+      "Look at the blue channel. The circle supplies 221 out of 255. The left side of the background supplies 138, so multiplying the two normalized channel values gives about 120 out of 255. On the right, white supplies 255, leaving the original 221 unchanged.",
+      "The calculation repeats for red and green. Sample pixels well inside the circle to avoid the softened edge. Both halves belong to one element, so the inspector still reports a single background color even when the sampled pixels differ."
+    ],
+    "tw": [
+      "為什麼只有半圓變色",
+      "先看藍色通道。圓形的值是 255 中的 221，背景左半部是 138。先把兩個值換成比例再相乘，得到的結果約為 255 中的 120。右側白色的值是 255，所以原來的 221 保持不變。",
+      "紅色與綠色通道也會重複這個計算。取樣時選圓形內部，避開柔化的邊緣。左右兩半屬於同一個元素，因此即使取樣結果不同，檢查器仍只會顯示一個背景顏色。"
+    ],
+    "cn": [
+      "为什么只有半圆变色",
+      "先看蓝色通道。圆形的值是 255 中的 221，背景左半边是 138。先把两个值换成比例再相乘，得到的结果约为 255 中的 120。右侧白色的值是 255，所以原来的 221 保持不变。",
+      "红色和绿色通道也会重复这个计算。取样时选圆形内部，避开柔化的边缘。左右两半属于同一个元素，因此即使取样结果不同，检查器仍只会显示一个背景颜色。"
+    ],
+    "ja": [
+      "半円だけ色が変わる理由",
+      "青のチャンネルに注目します。円は 255 のうち 221、背景の左側は 138 です。二つの値を比率に直して掛けると、結果は 255 のうち約 120 になります。右側の白は 255 なので、元の 221 がそのまま残ります。",
+      "赤と緑でも同じ計算をします。滑らかに処理された輪郭を避け、円の十分内側で画素を調べます。左右は同じ要素なので、画素の色が違ってもインスペクターの背景色は一つです。"
+    ],
+    "ko": [
+      "반원 하나만 색이 변하는 이유",
+      "파랑 채널을 살펴봅니다. 원은 255 중 221이고 배경 왼쪽은 138입니다. 두 값을 비율로 바꿔 곱하면 결과는 255 중 약 120입니다. 오른쪽의 흰색은 255이므로 원래의 221이 유지됩니다.",
+      "빨강과 초록에서도 같은 계산을 반복합니다. 부드럽게 처리된 가장자리를 피해 원 안쪽 깊숙한 픽셀을 측정합니다. 양쪽 모두 한 요소이므로 픽셀 색이 달라도 검사기에는 배경색이 하나만 표시됩니다."
+    ],
+    "th": [
+      "ทำไมสีเปลี่ยนเพียงครึ่งวง",
+      "ดูช่องสีน้ำเงิน วงกลมให้ค่า 221 จาก 255 พื้นหลังฝั่งซ้ายให้ค่า 138 เมื่อนำทั้งสองค่ามาแปลงเป็นสัดส่วนแล้วคูณกัน จะได้ประมาณ 120 จาก 255 ส่วนฝั่งขวาที่เป็นสีขาวให้ค่า 255 จึงคงค่าเดิม 221 ไว้",
+      "ทำซ้ำกับช่องสีแดงและเขียว เก็บค่าสีจากจุดที่อยู่ลึกเข้าไปในวงกลมเพื่อเลี่ยงขอบที่เกลี่ยให้เรียบ ทั้งสองซีกเป็นองค์ประกอบเดียวกัน เครื่องมือตรวจสอบจึงยังรายงานสีพื้นหลังเพียงสีเดียวแม้พิกเซลที่วัดจะต่างกัน"
+    ],
+    "source": "https://www.w3.org/TR/compositing-1/#blendingmultiply"
+  },
+  {
+    "id": "mode-outcomes",
+    "keys": [
+      "normal",
+      "multiply",
+      "screen",
+      "difference"
+    ],
+    "en": [
+      "Predict what black and white do",
+      "Paint the source over the backdrop with ordinary alpha compositing. An opaque source covers the backdrop completely.",
+      "White leaves the other color intact. Black makes the result black. Useful for a dark printed mark on colored paper.",
+      "Black leaves the other color intact. White makes the result white. Try it for light spots on a dark stage.",
+      "Take the absolute difference per channel. White inverts the backdrop, black preserves it and two identical opaque colors yield black."
+    ],
+    "tw": [
+      "預測黑白兩色的作用",
+      "使用一般的 Alpha 合成把來源畫在背景上。不透明的來源會完全蓋住背景。",
+      "白色保留另一個顏色，黑色讓結果變黑。適合表現彩色紙上的深色印記。",
+      "黑色保留另一個顏色，白色讓結果變白。可以用在深色舞台上的光點。",
+      "計算每個通道差值的絕對值。白色會反轉背景色，黑色保留背景色，兩個相同的不透明顏色則得到黑色。"
+    ],
+    "cn": [
+      "预测黑白两色的作用",
+      "使用一般的 Alpha 合成把源图层画在背景上。不透明的源图层会完全盖住背景。",
+      "白色保留另一个颜色，黑色让结果变黑。适合表现彩色纸上的深色印记。",
+      "黑色保留另一个颜色，白色让结果变白。可以用在深色舞台上的光点。",
+      "计算每个通道差值的绝对值。白色会反转背景色，黑色保留背景色，两个相同的不透明颜色则得到黑色。"
+    ],
+    "ja": [
+      "白と黒の効果を予測する",
+      "通常のアルファ合成で手前の色を重ねます。不透明なら背後を完全に覆います。",
+      "白はもう一方の色を保ち、黒は結果を黒にします。色紙に濃い印を刷るような表現に向きます。",
+      "黒はもう一方の色を保ち、白は結果を白にします。暗い舞台の光に試してみてください。",
+      "チャンネルごとに差の絶対値を取ります。白は背景を反転し、黒は背景を保ち、同じ不透明な色を二つ重ねると黒になります。"
+    ],
+    "ko": [
+      "검정과 흰색의 효과 예측하기",
+      "표준 알파 합성으로 바탕 위에 원본을 그립니다. 불투명한 원본은 바탕을 완전히 덮습니다.",
+      "흰색은 다른 색을 유지하고 검정은 결과를 검게 만듭니다. 색지 위에 진한 자국을 인쇄한 듯한 효과에 적합합니다.",
+      "검정은 다른 색을 유지하고 흰색은 결과를 하얗게 만듭니다. 어두운 무대의 조명에 시도해 봅니다.",
+      "채널마다 차이의 절댓값을 구합니다. 흰색은 바탕색을 반전하고 검정은 그대로 보존합니다. 동일한 불투명 색 두 개를 겹치면 검정이 됩니다."
+    ],
+    "th": [
+      "คาดผลของสีดำและสีขาว",
+      "วาดต้นฉบับทับฉากหลังด้วยการซ้อนค่าแอลฟาปกติ ถ้าต้นฉบับทึบจะบังฉากหลังทั้งหมด",
+      "สีขาวคงอีกสีไว้ ส่วนสีดำทำให้ผลเป็นสีดำ เหมาะกับตราพิมพ์สีเข้มบนกระดาษสี",
+      "สีดำคงอีกสีไว้ ส่วนสีขาวทำให้ผลเป็นสีขาว ลองใช้กับจุดแสงบนเวทีมืด",
+      "หาค่าสัมบูรณ์ของผลต่างในแต่ละช่อง สีขาวกลับสีฉากหลัง สีดำคงสีเดิม และสีทึบที่เหมือนกันสองสีให้ผลเป็นสีดำ"
+    ]
+  },
+  {
+    "id": "isolate-card",
+    "en": [
+      "Keep the paper out of the blend",
+      "The card has a white stripe on one half and a transparent half over the yellow paper. With `isolation: isolate` the stamp blends only with the card’s own contents. Its color remains blue across both halves. Remove isolation and the transparent half can now pick up the yellow underneath.",
+      "If nothing changes, check for other declarations that make the card a stacking context. Try `transform: translateX(0)` on `.card` with `isolation: auto`. Both halves turn blue again even though the card has not moved. For important text on changing backgrounds, choose an explicit surface and test contrast. Even an inverted color can be almost indistinguishable from a middle gray."
+    ],
+    "tw": [
+      "讓底紙不參與混色",
+      "卡片一半有白色條帶，另一半透明，底下是黃紙。設定 `isolation: isolate` 後，印記只會跟卡片本身的內容混色，兩半都維持藍色。移除隔離，透明那一半就能混入底下的黃色。",
+      "若結果沒有變化，請檢查卡片是否因為其他宣告建立了堆疊上下文。將 `.card` 設為 `isolation: auto`，再試著加上 `transform: translateX(0)`。卡片雖然沒有位移，印記兩半卻都會恢復為藍色。背景會變動時，替重要文字指定明確的底色並測試對比度。即使把顏色反轉，遇到中灰色也可能幾乎無法辨識。"
+    ],
+    "cn": [
+      "让底纸不参与混色",
+      "卡片一半有白色条带，另一半透明，下面是黄纸。设置 `isolation: isolate` 后，印记只会跟卡片自身的内容混色，两半都保持蓝色。移除隔离，透明那一半就能混入下方的黄色。",
+      "如果结果没有变化，请检查卡片是否因其他声明创建了层叠上下文。将 `.card` 设为 `isolation: auto`，再试着加上 `transform: translateX(0)`。卡片虽然没有移动，印记的两半却都会恢复为蓝色。背景会变化时，给重要文字指定明确的底色并测试对比度。即使把颜色反转，遇到中灰色也可能几乎无法辨认。"
+    ],
+    "ja": [
+      "下の紙を混色から外す",
+      "黄色い紙の上にあるカードは半分が白い帯で、残り半分は透明です。`isolation: isolate` を指定するとスタンプはカード内の色だけと混ざります。左右とも青いままです。分離を解除すると透明な側では下の黄色も混ざります。",
+      "変化がなければ、カードがほかの宣言で重ね合わせコンテキストを作っていないか確認します。`.card` を `isolation: auto` にして `transform: translateX(0)` を加えます。カードは移動しませんが、スタンプは左右とも青に戻ります。背景が変わる場所の重要な文字には明示的な下地を用意し、コントラストを測ります。中間のグレーは反転しても見分けがつかないほど近い色になることがあります。"
+    ],
+    "ko": [
+      "바탕 종이를 혼합에서 제외하기",
+      "노란 종이 위 카드의 절반은 흰 띠이고 나머지는 투명합니다. `isolation: isolate`를 지정하면 도장은 카드 내부의 색과만 섞입니다. 양쪽 모두 파란색을 유지합니다. 격리를 없애면 투명한 쪽에 아래의 노란색이 섞일 수 있습니다.",
+      "변화가 없으면 카드가 다른 선언으로 쌓임 맥락을 만드는지 확인합니다. `.card`에 `isolation: auto`를 지정하고 `transform: translateX(0)`을 추가합니다. 카드는 움직이지 않아도 도장 양쪽이 다시 파란색으로 돌아옵니다. 배경이 바뀌는 곳의 중요한 텍스트에는 바탕색을 명시하고 명암비를 검사합니다. 중간 회색은 반전시켜도 거의 구분되지 않을 수 있습니다."
+    ],
+    "th": [
+      "กันกระดาษออกจากการผสมสี",
+      "การ์ดครึ่งหนึ่งเป็นแถบขาว อีกครึ่งโปร่งใสบนกระดาษสีเหลือง เมื่อกำหนด `isolation: isolate` ตราประทับจะผสมสีกับเนื้อหาในการ์ดเท่านั้น ทั้งสองฝั่งจึงยังเป็นสีฟ้า นำการแยกออกแล้วครึ่งโปร่งใสจะผสมกับสีเหลืองข้างใต้ได้",
+      "ถ้าผลยังเหมือนเดิม ให้ตรวจว่ามีการประกาศอื่นที่ทำให้การ์ดสร้างบริบทการซ้อนหรือไม่ ลองกำหนด `isolation: auto` ที่ `.card` แล้วเพิ่ม `transform: translateX(0)` แม้การ์ดไม่ขยับ ตราประทับทั้งสองซีกก็กลับเป็นสีฟ้า สำหรับข้อความสำคัญบนพื้นหลังที่เปลี่ยนได้ ให้ระบุสีพื้นชัดเจนแล้วตรวจคอนทราสต์ แม้กลับสีแล้วก็ยังอาจแยกจากสีเทาระดับกลางแทบไม่ออก"
+    ],
+    "css": ".paper {\n  background: #ffd38a;\n}\n\n.card {\n  isolation: isolate;\n  background: linear-gradient(90deg, white 50%, transparent 50%);\n  padding: 12px;\n}\n\n.stamp {\n  mix-blend-mode: multiply;\n  background: #61bfdd;\n  height: 48px;\n}",
+    "html": "<div class=\"paper\">\n  <div class=\"card\"><div class=\"stamp\"></div></div>\n</div>",
+    "source": "https://www.w3.org/TR/compositing-1/#isolation"
+  }
+]

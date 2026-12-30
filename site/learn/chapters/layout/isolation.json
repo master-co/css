@@ -1,0 +1,189 @@
+[
+  {
+    "id": "find-the-overlap",
+    "en": [
+      "Identify the two boxes at the crossing",
+      "Start with the geometry. Both labels are `104px` wide and `52px` tall including padding. B starts `38px` to the right and `20px` below A. That makes a shared rectangle `66px` wide and `32px` tall. Switch the wrapper’s isolation and watch only that rectangle. Neither label changes position or size.",
+      "In the first state, A’s wrapper has relative positioning but an automatic stack level. It does not form a separate stacking context here. A at level `9` and B at level `1` compete in the same context. A covers the crossing.",
+      "Apply `isolate` to the wrapper. A still wins any local comparison with lower levels inside it. The entire group now sits below B in the surrounding context. This is why the crossing switches color."
+    ],
+    "tw": [
+      "找出相交的兩個盒子",
+      "先看尺寸。兩個標籤連同內距都寬 `104px`、高 `52px`。B 的起點比 A 往右 `38px`、往下 `20px`。重疊的矩形寬 `66px`、高 `32px`。切換外層的隔離設定時，請只看這個矩形。兩個標籤的位置和尺寸都不變。",
+      "最初，A 的外層採相對定位，堆疊層級是自動，在這裡不會形成獨立的堆疊上下文。層級 `9` 的 A 與層級 `1` 的 B 在同一個上下文比較，A 蓋住交界。",
+      "在外層加上 `isolate`。A 在內部仍高於較低層級的項目，但整組在外面的上下文中排在 B 下方。這就是交界變色的原因。"
+    ],
+    "cn": [
+      "找出相交的两个盒子",
+      "先看尺寸。两个标签连同内边距都宽 `104px`、高 `52px`。B 的起点比 A 向右 `38px`、向下 `20px`。重叠的矩形宽 `66px`、高 `32px`。切换外层的隔离设置时，请只看这个矩形。两个标签的位置和尺寸都不变。",
+      "最初，A 的外层采用相对定位，层叠级别为自动，在这里不会形成独立的层叠上下文。级别 `9` 的 A 与级别 `1` 的 B 在同一个上下文中比较，A 盖住交界。",
+      "在外层加上 `isolate`。A 在内部仍高于较低级别的项目，但整组在外面的上下文中排在 B 下方。这就是交界变色的原因。"
+    ],
+    "ja": [
+      "交差する 2 つのボックスを見分ける",
+      "まず寸法を見ます。ラベルはどちらもパディング込みで幅 `104px`、高さ `52px` です。B は A より右に `38px`、下に `20px` ずれて始まります。重なる長方形は幅 `66px`、高さ `32px` です。親の分離設定を切り替え、この長方形だけを見ます。ラベルの位置も寸法も変わりません。",
+      "最初の状態では A の親は相対配置で、重なりレベルが自動のため、ここでは別の重ね合わせコンテキストを作りません。レベル `9` の A とレベル `1` の B は同じコンテキストで比較され、A が交差部分を覆います。",
+      "親に `isolate` を付けます。A は内部では引き続き低いレベルの項目より前にあります。外側のコンテキストではグループ全体が B の後ろに来ます。これで交差部分の色が変わります。"
+    ],
+    "ko": [
+      "겹치는 두 상자 확인하기",
+      "먼저 크기를 봅니다. 두 레이블은 안쪽 여백을 포함해 너비 `104px`, 높이 `52px`입니다. B는 A보다 오른쪽으로 `38px`, 아래로 `20px` 떨어져 시작합니다. 겹치는 직사각형은 너비 `66px`, 높이 `32px`입니다. 부모의 격리 설정을 바꾸며 이 영역만 봅니다. 두 레이블의 위치와 크기는 그대로입니다.",
+      "처음에는 A의 부모가 상대 위치이고 쌓임 수준이 자동이라 여기서는 별도의 쌓임 맥락을 만들지 않습니다. 수준 `9`인 A와 수준 `1`인 B를 같은 맥락에서 비교하므로 A가 겹친 곳을 덮습니다.",
+      "부모에 `isolate`를 붙입니다. A는 내부에서 여전히 더 낮은 수준의 항목보다 앞섭니다. 바깥 맥락에서는 그룹 전체가 B 아래 놓입니다. 그래서 겹친 곳의 색이 달라집니다."
+    ],
+    "th": [
+      "หาบริเวณที่สองกล่องทับกัน",
+      "ดูขนาดก่อน ป้ายทั้งสองรวมระยะขอบในกว้าง `104px` สูง `52px` จุดเริ่มของ B อยู่ขวาของ A `38px` และต่ำลง `20px` จึงเกิดพื้นที่ทับกันกว้าง `66px` สูง `32px` ลองสลับการแยกกลุ่มของกล่องครอบแล้วดูเฉพาะพื้นที่นี้ ป้ายทั้งสองไม่เปลี่ยนตำแหน่งหรือขนาด",
+      "ตอนแรกกล่องครอบ A วางแบบสัมพัทธ์แต่มีระดับการซ้อนอัตโนมัติ จึงไม่สร้างบริบทการซ้อนแยกในตัวอย่างนี้ A ที่ระดับ `9` กับ B ที่ระดับ `1` อยู่ในบริบทเดียวกัน A จึงบังส่วนที่ทับกัน",
+      "ใส่ `isolate` ที่กล่องครอบ A ยังอยู่เหนือรายการระดับต่ำกว่าภายในกลุ่ม แต่ในบริบทภายนอก กลุ่มทั้งกลุ่มอยู่ใต้ B บริเวณที่ทับกันจึงเปลี่ยนสี"
+    ]
+  },
+  {
+    "id": "the-two-modes",
+    "keys": [
+      "auto",
+      "isolate"
+    ],
+    "en": [
+      "When does the wrapper form a group?",
+      "The initial value leaves grouping to the other styles. Try `z-index: 0` on the relatively positioned wrapper without changing isolation. It now creates a stacking context of its own. You can get the same visible overlap as in the isolated state. A transform or an opacity less than one can also create a context.",
+      "Explicitly create a stacking context. Use this when a card owns layers such as a decorative underlay, an image and a caption that should stay together relative to neighboring cards. It gives the children a local order without requiring a numeric level on the card."
+    ],
+    "tw": [
+      "外層何時會自成一組？",
+      "初始值讓其他樣式決定是否分組。保留這個設定，在相對定位的外層試試 `z-index: 0`。外層現在會自成堆疊上下文，重疊處可能與主動隔離時相同。變形或小於一的不透明度也可能建立上下文。",
+      "明確建立堆疊上下文。卡片若有底部裝飾、圖片和圖說等多層內容，而且這些內容相對於旁邊的卡片應該保持整體，就適合使用。子元素可在內部排序，卡片本身無須指定數字層級。"
+    ],
+    "cn": [
+      "外层何时会自成一组？",
+      "初始值让其他样式决定是否分组。保留这个设置，在相对定位的外层试试 `z-index: 0`。外层现在会自成层叠上下文，重叠处可能与主动隔离时相同。变换或小于一的不透明度也可能创建上下文。",
+      "明确创建层叠上下文。卡片如果有底部装饰、图片和图注等多层内容，而且这些内容相对于旁边的卡片应该保持整体，就适合使用。子元素可以在内部排序，卡片本身无须指定数字级别。"
+    ],
+    "ja": [
+      "親がグループを作る条件",
+      "初期値ではほかのスタイルによって決まります。この設定のまま、相対配置の親に `z-index: 0` を試します。親自体が重ね合わせコンテキストを作り、分離したときと同じ重なり方になります。変形や 1 未満の不透明度でもコンテキストができます。",
+      "明示的に重ね合わせコンテキストを作ります。カードの下地の装飾、画像、キャプションなどをほかのカードに対してひとまとまりに保つときに使います。カードに数値のレベルを付けずに子の重なり順を内部で決められます。"
+    ],
+    "ko": [
+      "부모가 그룹을 만드는 조건",
+      "초깃값에서는 다른 스타일이 그룹 생성 여부를 정합니다. 이 설정을 유지한 채 상대 위치의 부모에 `z-index: 0`을 줍니다. 부모가 자체 쌓임 맥락을 만들어 격리했을 때와 같은 모습으로 겹칠 수 있습니다. 변환이나 1보다 작은 불투명도도 맥락을 만들 수 있습니다.",
+      "쌓임 맥락을 명시적으로 만듭니다. 카드 안의 배경 장식, 이미지, 설명 같은 여러 층이 다른 카드에 대해 한 그룹으로 유지되어야 할 때 씁니다. 카드에 숫자 수준을 지정하지 않아도 자식의 쌓임 순서를 내부에서 정할 수 있습니다."
+    ],
+    "th": [
+      "กล่องครอบรวมรายการเป็นกลุ่มเมื่อใด",
+      "ค่าเริ่มต้นให้สไตล์อื่นเป็นตัวกำหนด ลองใส่ `z-index: 0` ที่กล่องครอบซึ่งวางแบบสัมพัทธ์โดยไม่เปลี่ยนการแยกกลุ่ม กล่องนี้จะสร้างบริบทการซ้อนของตัวเอง ภาพที่ทับกันอาจเหมือนตอนแยกกลุ่ม การแปลงหรือความทึบน้อยกว่าหนึ่งก็สร้างบริบทได้",
+      "สร้างบริบทการซ้อนโดยตรง เหมาะกับการ์ดที่มีหลายชั้น เช่น ของตกแต่งด้านหลัง รูปภาพ และคำบรรยาย ซึ่งควรอยู่เป็นกลุ่มเดียวเมื่อเทียบกับการ์ดข้างเคียง ลูกจึงเรียงชั้นกันเองได้โดยไม่ต้องระบุระดับตัวเลขที่การ์ด"
+    ],
+    "source": "https://www.w3.org/TR/compositing-1/#isolation"
+  },
+  {
+    "id": "raise-the-group",
+    "en": [
+      "Raise the right ancestor",
+      "To bring A above B while keeping the group, give A’s positioned wrapper `z-index: 2`. Compare that value with B’s `1`. A could now use a much smaller local value and still appear above B. A negative child can also stay inside the group, behind ordinary text but above the group’s background.",
+      "Before raising a whole card, consider which elements should move together. A hovered card might need to cover a neighboring thumbnail. Its tooltip might need to sit above the entire toolbar. Those requirements can call for different ancestors. Inspect both branches up to the first shared stacking context."
+    ],
+    "tw": [
+      "提高正確的祖先層級",
+      "若要保留分組並讓 A 蓋住 B，請在 A 已定位的外層設定 `z-index: 2`。將這個值和 B 的 `1` 比較。此時就算 A 使用小得多的內部層級，也能出現在 B 上方。負層級的子元素也能留在群組中，位於一般文字後方與群組背景上方。",
+      "提高整張卡片的層級前，先想想哪些元素應該一起移動。滑鼠游標停留的卡片可能要蓋住相鄰縮圖。它的工具提示則可能要出現在整條工具列上方。兩種需求可能需要不同的祖先元素。請沿著兩邊往上檢查，直到找到第一個共用的堆疊上下文。"
+    ],
+    "cn": [
+      "提高正确的祖先层级",
+      "如果要保留分组并让 A 盖住 B，请在 A 已定位的外层设置 `z-index: 2`。将这个值和 B 的 `1` 比较。此时即使 A 使用小得多的内部级别，也能出现在 B 上方。负级别的子元素也能留在组中，位于普通文字后方和组背景上方。",
+      "提高整张卡片的级别前，先想想哪些元素应该一起移动。鼠标悬停的卡片可能要盖住相邻缩略图。它的工具提示则可能要出现在整个工具栏上方。两种需求可能需要不同的祖先元素。请沿着两边向上检查，直到找到第一个共用的层叠上下文。"
+    ],
+    "ja": [
+      "前に出す祖先を選ぶ",
+      "グループを保ちながら A を B の前に出すには、位置指定した A の親に `z-index: 2` を付けます。これを B の `1` と比べます。これなら A の内部レベルがずっと小さくても B の前に出ます。負のレベルの子もグループ内に残り、通常の文字の後ろ、グループの背景の前に置けます。",
+      "カード全体を前に出す前に、どこまで一緒に動くべきかを考えます。ホバー中のカードは隣のサムネイルに重ねたい一方で、ツールチップはツールバー全体の前に出したいかもしれません。両者では必要な祖先が異なることがあります。両方の枝をさかのぼり、最初に共有する重ね合わせコンテキストを探します。"
+    ],
+    "ko": [
+      "올려야 할 조상 찾기",
+      "그룹을 유지하며 A를 B 위로 올리려면 위치가 지정된 A의 부모에 `z-index: 2`를 줍니다. 이 값과 B의 `1`을 비교합니다. 이제 A는 내부 수준을 훨씬 작게 잡아도 B 위에 놓입니다. 음수 수준의 자식도 그룹 안에서 일반 글자 뒤, 그룹 배경 위에 놓일 수 있습니다.",
+      "카드 전체를 올리기 전에 무엇이 함께 움직여야 할지 생각합니다. 포인터를 올린 카드가 이웃 썸네일을 덮어야 할 수 있습니다. 카드의 도구 설명은 도구 모음 전체보다 위에 있어야 할 수 있습니다. 두 상황에서 필요한 조상이 다를 수 있습니다. 양쪽을 따라 올라가 처음 공유하는 쌓임 맥락을 찾습니다."
+    ],
+    "th": [
+      "ยกระดับองค์ประกอบบรรพบุรุษให้ถูกตัว",
+      "หากต้องการให้ A อยู่เหนือ B โดยคงกลุ่มไว้ ให้ตั้ง `z-index: 2` ที่กล่องครอบ A ซึ่งกำหนดตำแหน่งไว้ แล้วเทียบค่านี้กับ `1` ของ B ตอนนี้ A ใช้ระดับภายในที่น้อยลงมากก็ยังอยู่เหนือ B ได้ ลูกที่มีระดับติดลบก็อยู่ในกลุ่มได้ โดยอยู่หลังข้อความปกติแต่อยู่เหนือพื้นหลังของกลุ่ม",
+      "ก่อนยกการ์ดทั้งใบ ลองดูว่าองค์ประกอบใดควรขยับพร้อมกัน การ์ดที่เมาส์ชี้อยู่อาจต้องบังภาพย่อข้างเคียง ส่วนคำแนะนำเครื่องมืออาจต้องอยู่เหนือแถบเครื่องมือทั้งหมด สองกรณีนี้อาจต้องใช้องค์ประกอบบรรพบุรุษต่างกัน ไล่ขึ้นจากทั้งสองฝั่งจนเจอบริบทการซ้อนแรกที่ใช้ร่วมกัน"
+    ],
+    "css": ".card {\n  position: relative;\n  isolation: isolate;\n  z-index: 2;\n}\n.badge, .neighbor {\n  display: block;\n  width: 104px;\n  height: 52px;\n  color: #173659;\n  background: #c8deff;\n}\n.card > .badge {\n  position: relative;\n  z-index: 9;\n}\n.neighbor {\n  position: relative;\n  margin: -32px 0 0 38px;\n  background: #e7dffc;\n  text-align: right;\n  z-index: 1;\n}",
+    "html": "<div class=\"card\">\n  <b class=\"badge\">A</b>\n</div>\n<div class=\"neighbor\">B</div>"
+  },
+  {
+    "id": "blend-backdrop",
+    "en": [
+      "Limit which colors a child can blend with",
+      "Try a magenta square using `mix-blend-mode: multiply` inside a transparent group, over a cyan surface. Change `.group` to `isolation: auto` first. Without any other grouping styles, the square blends with the surface. Only the blue channel survives multiplication at full strength, so the result is blue.",
+      "Isolate the transparent group. The square now blends against the group’s own transparent backdrop, and the magenta color survives when the group is painted onto the page. Give the group an opaque cyan background of its own. The square turns blue again. The child can still see colors painted inside its group.",
+      "This is useful for image treatments that must look the same over different page backgrounds. Check both light and dark themes with the group’s own background enabled and disabled."
+    ],
+    "tw": [
+      "限制子元素可混合的顏色",
+      "在透明群組中放入洋紅色方塊，使用 `mix-blend-mode: multiply`，下層是青色底面。先將 `.group` 改為 `isolation: auto`。沒有其他分組樣式時，方塊會與底面混合。相乘後只有藍色通道保留完整強度，所以結果為藍色。",
+      "將透明群組隔離。方塊現在會與群組內部的透明底色混合，整組繪製到頁面時保留洋紅色。再替群組本身加上不透明的青色背景。方塊會再次變成藍色，因為子元素仍能與群組內繪製的顏色混合。",
+      "若圖片效果在不同頁面背景上都應保持一致，可用這個方法。請在淺色和深色主題中分別開關群組自己的背景，確認結果。"
+    ],
+    "cn": [
+      "限制子元素能混合的颜色",
+      "在透明组中放入品红色方块，使用 `mix-blend-mode: multiply`，下层是青色底面。先将 `.group` 改为 `isolation: auto`。没有其他分组样式时，方块会与底面混合。相乘后只有蓝色通道保留完整强度，所以结果为蓝色。",
+      "将透明组隔离。方块现在会与组内部的透明底色混合，整组绘制到页面时保留品红色。再给组本身加上不透明的青色背景。方块会再次变成蓝色，因为子元素仍能与组内绘制的颜色混合。",
+      "如果图片效果在不同页面背景上都应保持一致，可以用这个方法。请在浅色和深色主题中分别开关组自身的背景，确认结果。"
+    ],
+    "ja": [
+      "子が混合できる色を制限する",
+      "シアンの面の上に透明なグループを置き、中に `mix-blend-mode: multiply` を指定したマゼンタの正方形を置きます。まず `.group` を `isolation: auto` に変えます。ほかにグループを作るスタイルがなければ、正方形はシアンの面と混ざります。乗算で青の成分だけが最大のまま残るので結果は青です。",
+      "透明なグループを分離します。正方形はグループ内の透明な背景と混ざるため、グループをページに描画してもマゼンタが残ります。次にグループ自体に不透明なシアンの背景を付けます。正方形は再び青になります。子はグループ内部に描画された色とは引き続き混合できます。",
+      "ページの背景が変わっても画像の効果を一定にしたいときに使えます。ライトとダークの両テーマで、グループ自体の背景を付け外しして確認します。"
+    ],
+    "ko": [
+      "자식이 혼합할 수 있는 색 제한하기",
+      "청록색 바탕 위에 투명한 그룹을 두고 그 안에 `mix-blend-mode: multiply`를 적용한 자홍색 정사각형을 놓습니다. 먼저 `.group`에 `isolation: auto`를 적용합니다. 다른 그룹화 스타일이 없으면 정사각형이 바탕과 섞입니다. 곱셈 후 파란색 채널만 최댓값으로 남아 결과는 파란색입니다.",
+      "투명한 그룹을 격리합니다. 정사각형은 이제 그룹 안의 투명한 배경과 섞여, 그룹을 페이지 위에 그릴 때 자홍색으로 남습니다. 그룹 자체에 불투명한 청록색 배경을 주면 다시 파란색이 됩니다. 자식은 여전히 그룹 안에서 그린 색과 섞일 수 있습니다.",
+      "페이지 배경이 달라도 이미지 효과를 일정하게 유지할 때 유용합니다. 밝은 테마와 어두운 테마에서 그룹 자체의 배경을 켜고 끄며 확인합니다."
+    ],
+    "th": [
+      "จำกัดสีที่ลูกนำมาผสมได้",
+      "ลองวางสี่เหลี่ยมสีม่วงแดงที่ใช้ `mix-blend-mode: multiply` ในกลุ่มโปร่งใสเหนือพื้นสีฟ้าอมเขียว เริ่มจากเปลี่ยน `.group` เป็น `isolation: auto` ถ้าไม่มีสไตล์อื่นสร้างกลุ่ม สี่เหลี่ยมจะผสมกับพื้นด้านล่าง หลังคูณค่าสีจะเหลือเฉพาะช่องสีน้ำเงินที่มีค่าเต็ม ผลจึงเป็นสีน้ำเงิน",
+      "แยกกลุ่มโปร่งใสออกมา สี่เหลี่ยมจะผสมกับพื้นโปร่งใสภายในกลุ่มเอง จึงยังเป็นสีม่วงแดงเมื่อวาดทั้งกลุ่มลงบนหน้า หากใส่พื้นหลังสีฟ้าอมเขียวทึบให้กลุ่มเอง สี่เหลี่ยมจะกลับเป็นสีน้ำเงิน เพราะลูกยังผสมกับสีที่วาดภายในกลุ่มได้",
+      "ใช้วิธีนี้เมื่อต้องการให้เอฟเฟกต์ภาพเหมือนเดิมแม้พื้นหลังหน้าเปลี่ยน ลองเปิดและปิดพื้นหลังของกลุ่มเองทั้งในธีมสว่างและมืด"
+    ],
+    "css": ".surface {\n  background: #00ffff;\n}\n.group {\n  isolation: isolate;\n}\n.swatch {\n  width: 64px;\n  height: 64px;\n  background: #ff00ff;\n  mix-blend-mode: multiply;\n}",
+    "html": "<div class=\"surface\">\n  <div class=\"group\">\n    <div class=\"swatch\"></div>\n  </div>\n</div>",
+    "source": "https://www.w3.org/TR/compositing-1/#mix-blend-mode"
+  },
+  {
+    "id": "clipping-and-position",
+    "en": [
+      "Separate stacking from clipping and positioning",
+      "A menu that vanishes exactly at the card’s edge may be clipped. Temporarily remove `overflow: hidden` or a clipping path from the card and its ancestors. Isolation alone does not cut paint to the card’s rectangle. A higher stack level cannot recover clipped pixels.",
+      "If an absolute badge appears in the wrong corner, inspect its containing block. Creating a stacking context with isolation does not by itself make the card the positioning reference. Set `position: relative` on the card when the badge belongs there. Finally, test a click and keyboard focus on controls in the overlap to catch a transparent layer intercepting input."
+    ],
+    "tw": [
+      "分開檢查堆疊、裁切和定位",
+      "若選單正好在卡片邊緣消失，可能是受到了裁切。暫時移除卡片和祖先元素上的 `overflow: hidden` 或裁切路徑。單靠隔離不會將繪製範圍裁成卡片的矩形。提高堆疊層級也無法找回被裁掉的像素。",
+      "若絕對定位的徽章出現在錯誤的角落，請檢查它的包含塊。用隔離建立堆疊上下文，本身不會讓卡片變成定位基準。若徽章應定位在卡片上，請在卡片設定 `position: relative`。最後，請在重疊區的控制項上測試點擊和鍵盤焦點，確認沒有透明圖層擋住操作。"
+    ],
+    "cn": [
+      "分开检查层叠、裁剪和定位",
+      "如果菜单正好在卡片边缘消失，可能是受到了裁剪。暂时移除卡片和祖先元素上的 `overflow: hidden` 或裁剪路径。单靠隔离不会将绘制范围裁成卡片的矩形。提高层叠级别也无法找回被裁掉的像素。",
+      "如果绝对定位的徽章出现在错误的角落，请检查它的包含块。用隔离创建层叠上下文本身不会让卡片变成定位基准。如果徽章应该定位在卡片上，请在卡片设置 `position: relative`。最后，请在重叠区的控件上测试点击和键盘焦点，确认没有透明图层挡住操作。"
+    ],
+    "ja": [
+      "重なり、切り抜き、位置を別々に調べる",
+      "メニューがカードの端でぴったり消えるなら、切り抜きが原因かもしれません。カードと祖先の `overflow: hidden` やクリッピングパスを一時的に外します。分離だけでカードの長方形に切り抜かれることはありません。重なりレベルを上げても切り取られた部分は戻りません。",
+      "絶対配置のバッジが違う角にあれば包含ブロックを調べます。分離で重ね合わせコンテキストを作るだけでは、カードは位置の基準になりません。カードが基準ならカードに `position: relative` を付けます。最後に重なる操作部でクリックとキーボードフォーカスを試し、透明な層に操作を遮られていないか確かめます。"
+    ],
+    "ko": [
+      "쌓임, 잘림, 위치를 따로 확인하기",
+      "메뉴가 카드 끝에서 정확히 사라지면 잘렸을 수 있습니다. 카드와 조상 요소의 `overflow: hidden`이나 클리핑 경로를 잠시 없앱니다. 격리만으로 카드 사각형에 맞춰 자르지는 않습니다. 쌓임 수준을 높여도 잘린 픽셀은 돌아오지 않습니다.",
+      "절대 위치의 배지가 엉뚱한 모서리에 있다면 컨테이닝 블록을 확인합니다. 격리로 쌓임 맥락을 만드는 것만으로 카드를 위치 기준으로 삼을 수는 없습니다. 카드가 기준이라면 카드에 `position: relative`를 줍니다. 마지막으로 겹친 컨트롤의 클릭과 키보드 포커스를 시험해 투명한 레이어가 조작을 막는지 확인합니다."
+    ],
+    "th": [
+      "ตรวจการซ้อน การตัด และตำแหน่งแยกกัน",
+      "หากเมนูหายไปพอดีที่ขอบการ์ด อาจเกิดจากการตัด ลองเอา `overflow: hidden` หรือเส้นทางตัดออกชั่วคราวจากการ์ดและองค์ประกอบบรรพบุรุษ การแยกกลุ่มเพียงอย่างเดียวไม่ตัดภาพตามกรอบการ์ด และการเพิ่มระดับการซ้อนก็นำพิกเซลที่ถูกตัดกลับมาไม่ได้",
+      "ถ้าป้ายที่วางแบบสัมบูรณ์ไปอยู่ผิดมุม ให้ตรวจบล็อกอ้างอิง การสร้างบริบทการซ้อนด้วยการแยกกลุ่มเพียงอย่างเดียวไม่ได้ทำให้การ์ดเป็นจุดอ้างอิงตำแหน่ง หากป้ายต้องอิงการ์ด ให้ใส่ `position: relative` ที่การ์ด สุดท้ายให้ลองคลิกและย้ายโฟกัสด้วยแป้นพิมพ์ในบริเวณที่ทับกัน เพื่อตรวจว่ามีชั้นโปร่งใสขวางการใช้งานหรือไม่"
+    ]
+  }
+]

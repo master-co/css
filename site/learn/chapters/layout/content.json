@@ -1,0 +1,122 @@
+[
+  {
+    "id": "generated-box",
+    "en": [
+      "Compare a missing box with an empty one",
+      "Select `none` and inspect the label. The rule for `b::before` still contains a color and a margin, but no box contributes that margin. The text in the element remains `A` regardless of the generated content.",
+      "With `\"+\"`, the pseudo-element behaves like the first child of the label. By default it participates in the same line as the letter. The text moves by the width of the plus sign plus `8px`. The outer width of the label stays at `112px` because its content width is fixed at `100px` with `6px` of padding on each side."
+    ],
+    "tw": [
+      "比較沒有盒子和空盒子",
+      "選擇 `none`，檢查標籤。`b::before` 的規則仍有顏色和外距，但沒有產生盒子，外距就不占空間。不論產生什麼內容，元素內的文字都還是 `A`。",
+      "改成 `\"+\"` 後，偽元素就像標籤的第一個子元素，預設與字母排在同一行。文字位移量等於加號的寬度加上 `8px`。標籤的內容寬固定為 `100px`，左右內距各 `6px`，所以外框寬度維持 `112px`。"
+    ],
+    "cn": [
+      "比较没有盒子和空盒子",
+      "选择 `none` 并检查标签。`b::before` 的规则里仍有颜色和外边距，但没有生成盒子，外边距也就不占空间。无论生成什么内容，元素内的文字都是 `A`。",
+      "改为 `\"+\"` 后，伪元素就像标签的第一个子元素，默认和字母排在同一行。文字移动的距离等于加号的宽度加上 `8px`。标签的内容宽度固定为 `100px`，左右内边距各 `6px`，所以外框宽度保持 `112px`。"
+    ],
+    "ja": [
+      "ボックスがない場合と空の場合を比べる",
+      "`none` を選んでラベルを調べます。`b::before` のルールに色とマージンが残っていても、ボックスが生成されないのでマージンは場所を取りません。どの指定でも要素内のテキストは `A` のままです。",
+      "`\"+\"` にすると、擬似要素はラベルの最初の子のように扱われ、既定では文字と同じ行に並びます。文字の移動量はプラス記号の幅に `8px` を加えた値です。ラベルのコンテンツ幅は `100px` で固定され、左右のパディングが各 `6px` なので、外幅は `112px` のままです。"
+    ],
+    "ko": [
+      "상자가 없을 때와 비어 있을 때 비교하기",
+      "`none`을 선택하고 레이블을 검사합니다. `b::before` 규칙에 색과 바깥 여백이 남아 있지만 상자가 생기지 않아 여백이 공간을 차지하지 않습니다. 어떤 내용을 만들어도 요소 안의 텍스트는 `A` 그대로입니다.",
+      "`\"+\"`를 지정하면 가상 요소가 레이블의 첫 번째 자식처럼 동작해 기본적으로 글자와 같은 줄에 놓입니다. 글자는 더하기 기호의 너비에 `8px`을 더한 만큼 이동합니다. 레이블의 콘텐츠 너비가 `100px`로 고정되어 있고 좌우 안쪽 여백이 각각 `6px`이므로 전체 너비는 `112px`로 유지됩니다."
+    ],
+    "th": [
+      "เปรียบเทียบกรณีไม่มีกล่องกับกล่องว่าง",
+      "เลือก `none` แล้วตรวจป้าย แม้กฎของ `b::before` ยังมีสีและระยะขอบนอกอยู่ แต่เมื่อไม่สร้างกล่อง ระยะขอบนั้นก็ไม่กินพื้นที่ ไม่ว่าจะสร้างเนื้อหาใด ข้อความในองค์ประกอบก็ยังเป็น `A`",
+      "เมื่อใช้ `\"+\"` องค์ประกอบเทียมจะทำตัวเหมือนลูกตัวแรกของป้าย โดยปกติจะอยู่บรรทัดเดียวกับตัวอักษร ข้อความเลื่อนไปเท่ากับความกว้างของเครื่องหมายบวกและระยะอีก `8px` ป้ายมีความกว้างเนื้อหาคงที่ `100px` และระยะขอบในด้านละ `6px` ความกว้างรวมจึงยังเป็น `112px`"
+    ],
+    "source": "https://www.w3.org/TR/css-pseudo-4/#generated-content"
+  },
+  {
+    "id": "pseudo-content",
+    "keys": [
+      "none",
+      "normal",
+      "\"\"",
+      "\"+\""
+    ],
+    "en": [
+      "Choose what to generate",
+      "Suppress the pseudo-element along with its margins, background and border.",
+      "On `::before` and `::after`, the initial value computes to `none`. Use this to restore their default behavior.",
+      "Generate a box with no characters. In the label, the letter still moves by `8px`. Use `inline-block` and explicit dimensions to make an empty shape.",
+      "Generate the quoted character. An unquoted plus sign alone is invalid, so an earlier valid declaration can keep winning."
+    ],
+    "tw": [
+      "選擇產生的內容",
+      "不產生偽元素，外距、背景和邊框也一併消失。",
+      "在 `::before` 和 `::after` 上，這個初始值會計算為 `none`。用它恢復預設行為。",
+      "產生沒有字元的盒子。標籤內的字母仍會移動 `8px`。若要畫空白圖形，可搭配 `inline-block` 並明確設定尺寸。",
+      "產生引號內的字元。單獨寫一個沒有引號的加號是無效的，先前有效的宣告可能會繼續生效。"
+    ],
+    "cn": [
+      "选择要生成的内容",
+      "不生成伪元素，外边距、背景和边框也一并消失。",
+      "在 `::before` 和 `::after` 上，这个初始值会计算为 `none`。可用它恢复默认行为。",
+      "生成一个不含字符的盒子。标签内的字母仍会移动 `8px`。要画一个空形状，可搭配 `inline-block` 并明确设置尺寸。",
+      "生成引号内的字符。单独写一个没有引号的加号无效，之前的有效声明可能会继续生效。"
+    ],
+    "ja": [
+      "生成する内容を選ぶ",
+      "擬似要素を生成しません。マージン、背景、境界線もなくなります。",
+      "`::before` と `::after` では、この初期値の計算値は `none` です。既定の動作に戻せます。",
+      "文字を含まないボックスを生成します。ラベルの文字はそれでも `8px` 移動します。空の図形を作るには `inline-block` にしてサイズを指定します。",
+      "引用符内の文字を生成します。プラス記号だけを引用符なしで書いた宣言は無効なので、先に書いた有効な宣言が残ることがあります。"
+    ],
+    "ko": [
+      "생성할 내용 선택하기",
+      "가상 요소를 만들지 않으므로 바깥 여백, 배경, 테두리도 사라집니다.",
+      "`::before`와 `::after`에서 이 초깃값의 계산값은 `none`입니다. 기본 동작으로 되돌릴 때 사용합니다.",
+      "글자가 없는 상자를 만듭니다. 그래도 레이블의 글자는 `8px` 이동합니다. 빈 도형을 그리려면 `inline-block`과 명시적인 크기를 지정합니다.",
+      "따옴표 안의 문자를 만듭니다. 따옴표 없이 더하기 기호만 쓰면 유효하지 않아 앞서 쓴 유효한 선언이 계속 적용될 수 있습니다."
+    ],
+    "th": [
+      "เลือกสิ่งที่จะสร้าง",
+      "ไม่สร้างองค์ประกอบเทียม ระยะขอบนอก พื้นหลัง และเส้นขอบจึงหายไปด้วย",
+      "บน `::before` และ `::after` ค่าเริ่มต้นนี้คำนวณได้เป็น `none` ใช้เมื่อต้องการคืนพฤติกรรมเริ่มต้น",
+      "สร้างกล่องที่ไม่มีอักขระ ตัวอักษรในป้ายยังเลื่อนไป `8px` ถ้าต้องการวาดรูปทรงว่าง ให้ใช้ `inline-block` และกำหนดขนาดให้ชัดเจน",
+      "สร้างอักขระที่อยู่ในเครื่องหมายคำพูด หากเขียนเครื่องหมายบวกเพียงอย่างเดียวโดยไม่ใส่เครื่องหมายคำพูด ค่าจะใช้ไม่ได้และกฎเดิมที่ถูกต้องอาจยังมีผล"
+    ]
+  },
+  {
+    "id": "decorative-dot",
+    "en": [
+      "Put a dot beside an existing status",
+      "A small dot can emphasize a status already written in HTML. Give the empty pseudo-element a diameter of `0.5em` and a gap of `0.4em` on its inline end so the spacing follows the direction of the text. At a font size of `20px`, the dot and gap use `18px` together. Turn off the rule and check whether every status still makes sense.",
+      "If you want a similar mark over a photo, place the pseudo-element on a wrapper around the image. A loaded `img` is a replaced element and normally suppresses `::before` and `::after`."
+    ],
+    "tw": [
+      "在狀態文字旁加圓點",
+      "用小圓點強調 HTML 裡已經寫明的狀態。將空白偽元素的直徑設為 `0.5em`，行內結尾留 `0.4em`，間距就會跟著文字方向調整。字級為 `20px` 時，圓點和間距合計占 `18px`。停用這條規則，確認每個狀態仍能清楚辨識。",
+      "如果要在照片上加上類似標記，請把偽元素設在包住圖片的元素上。載入成功的 `img` 是替換元素，通常不會產生 `::before` 和 `::after`。"
+    ],
+    "cn": [
+      "在状态文字旁加圆点",
+      "用小圆点突出 HTML 里已经写明的状态。将空伪元素的直径设为 `0.5em`，行内末端留 `0.4em`，间距就会跟随文字方向调整。字号为 `20px` 时，圆点和间距合计占 `18px`。禁用这条规则，确认每个状态依然清晰可辨。",
+      "如果要在照片上加类似标记，请把伪元素设在包裹图片的元素上。加载成功的 `img` 是替换元素，通常不会生成 `::before` 和 `::after`。"
+    ],
+    "ja": [
+      "状態を表す文字に点を添える",
+      "HTML に書いた状態を小さな点で強調します。空の擬似要素の直径を `0.5em` にし、インライン方向の末尾に `0.4em` の余白を置くと、文字の向きに合わせて間隔が取れます。フォントサイズが `20px` なら点と余白で計 `18px` です。ルールを無効にしてもすべての状態が伝わるか確認します。",
+      "写真の上に同じような印を付けるには、画像を囲む要素に擬似要素を設定します。読み込み済みの `img` は置換要素で、通常は `::before` と `::after` が生成されません。"
+    ],
+    "ko": [
+      "상태 텍스트 옆에 점 붙이기",
+      "HTML에 표시한 상태를 작은 점으로 강조합니다. 빈 가상 요소의 지름을 `0.5em`으로 하고 인라인 끝에 `0.4em`을 비우면 글 방향에 맞게 간격이 생깁니다. 글꼴 크기가 `20px`이면 점과 간격이 합쳐서 `18px`을 차지합니다. 이 규칙을 끄고도 각 상태를 구분할 수 있는지 확인합니다.",
+      "사진 위에 비슷한 표시를 넣으려면 이미지를 감싼 요소에 가상 요소를 지정합니다. 로드된 `img`는 대체 요소이므로 일반적으로 `::before`와 `::after`가 생기지 않습니다."
+    ],
+    "th": [
+      "ใส่จุดข้างข้อความบอกสถานะ",
+      "ใช้จุดเล็ก ๆ เน้นสถานะที่เขียนไว้แล้วใน HTML กำหนดเส้นผ่านศูนย์กลางขององค์ประกอบเทียมว่างเป็น `0.5em` และเว้นที่ปลายแกนอินไลน์ `0.4em` เพื่อให้ช่องว่างเปลี่ยนด้านตามทิศทางข้อความ เมื่อขนาดตัวอักษรเป็น `20px` จุดกับช่องว่างจะใช้พื้นที่รวม `18px` ลองปิดกฎนี้แล้วตรวจว่ายังเข้าใจทุกสถานะได้หรือไม่",
+      "หากต้องการใส่เครื่องหมายคล้ายกันบนภาพ ให้สร้างองค์ประกอบเทียมบนตัวห่อภาพ เมื่อโหลดแล้ว `img` เป็นองค์ประกอบที่ถูกแทนที่ ซึ่งปกติจะไม่สร้าง `::before` และ `::after`"
+    ],
+    "css": ".status::before {\n  content: \"\";\n  display: inline-block;\n  inline-size: 0.5em;\n  block-size: 0.5em;\n  margin-inline-end: 0.4em;\n  border-radius: 50%;\n  background: currentColor;\n}",
+    "html": "<span class=\"status\">200 OK</span>"
+  }
+]

@@ -1,0 +1,115 @@
+[
+  {
+    "id": "measure-across-the-lines",
+    "en": [
+      "Measure across the lines",
+      "Each vertical strip has a `24px` content width in this writing mode. Two `6px` padding edges bring the total to `36px`. With five strips the article uses `180px`. Apply `max-size-y(92)` and it contracts horizontally. Two complete strips and `20px` of the third are visible at the start.",
+      "Look at `scrollWidth` and `clientWidth` on the article. The difference is about `88px`. That is how much farther you can travel toward the last strip. A comparison of the two heights would miss this overflow."
+    ],
+    "tw": [
+      "跨行量測尺寸",
+      "在這種書寫模式下，每條直排色帶的內容寬度為 `24px`，再加上兩側各 `6px` 內距，合計 `36px`。五條色帶會讓文章區塊佔 `180px`。套用 `max-size-y(92)` 後，區塊會沿水平方向縮小。一開始能看到兩條完整色帶和第三條的 `20px`。",
+      "查看文章區塊的 `scrollWidth` 和 `clientWidth`，相差約 `88px`。這就是還能朝最後一條色帶捲動的距離。若只比較兩個高度，就會漏掉這個溢位。"
+    ],
+    "cn": [
+      "跨行测量尺寸",
+      "在这种书写模式下，每条竖排色带的内容宽度为 `24px`，再加上两侧各 `6px` 内边距，合计 `36px`。五条色带会让文章区块占 `180px`。应用 `max-size-y(92)` 后，区块会沿水平方向缩小。一开始能看到两条完整色带和第三条的 `20px`。",
+      "查看文章区块的 `scrollWidth` 和 `clientWidth`，相差约 `88px`。这就是还能向最后一条色带滚动的距离。若只比较两个高度，就会漏掉这个溢出。"
+    ],
+    "ja": [
+      "行をまたぐ方向に測る",
+      "この書字方向では各帯の内容幅は `24px` です。両側のパディング各 `6px` を加えると `36px` です。5 本で記事の幅は `180px` です。`max-size-y(92)` を付けると横に縮み、最初は 2 本と 3 本目の `20px` が見えます。",
+      "記事の `scrollWidth` と `clientWidth` を比べます。差は約 `88px` です。これが最後の帯に向かってスクロールできる距離です。高さ同士を比べてもこのはみ出しには気付きません。"
+    ],
+    "ko": [
+      "줄을 가로지르는 방향으로 측정하기",
+      "이 쓰기 모드에서 세로 띠 하나의 내용 너비는 `24px`입니다. 양옆에 안쪽 여백 `6px`씩을 더하면 `36px`입니다. 다섯 띠를 담은 본문 너비는 `180px`입니다. `max-size-y(92)`를 적용하면 가로로 줄어들어 처음에 두 띠 전체와 세 번째 띠의 `20px`이 보입니다.",
+      "본문의 `scrollWidth`와 `clientWidth`를 비교하세요. 차이는 약 `88px`입니다. 마지막 띠를 향해 더 스크롤할 수 있는 거리입니다. 높이끼리 비교하면 이 넘침을 놓치게 됩니다."
+    ],
+    "th": [
+      "วัดในแนวที่ข้ามบรรทัด",
+      "ในโหมดการเขียนนี้แถบแนวตั้งแต่ละแถบมีเนื้อหากว้าง `24px` บวกระยะขอบในสองด้านด้านละ `6px` รวมเป็น `36px` ห้าแถบจึงใช้ความกว้างบทความ `180px` เมื่อใช้ `max-size-y(92)` บทความจะหดในแนวนอน ตอนแรกจะเห็นเต็มสองแถบและอีก `20px` ของแถบที่สาม",
+      "ดู `scrollWidth` และ `clientWidth` ของบทความ ผลต่างประมาณ `88px` คือระยะที่ยังเลื่อนไปทางแถบสุดท้ายได้ หากเทียบเฉพาะความสูงจะไม่พบส่วนล้นนี้"
+    ]
+  },
+  {
+    "id": "cap-and-reach",
+    "keys": [
+      "none",
+      "92px",
+      "50%"
+    ],
+    "en": [
+      "Choose a cap and reach the end",
+      "Let all five strips appear together. A longer passage could then make the page itself scroll horizontally.",
+      "Hold the article to a fixed width in this orientation. The example also uses `overflow: auto` and allows keyboard focus. Focus the article and try the End key. Check whether E comes into view.",
+      "Take half the parent’s definite block size. Its `200px` width gives a `100px` cap here. Set `writing-mode: horizontal-tb` on the section. The percentage now uses the parent’s `120px` height, so the list is capped at `60px` and scrolls vertically."
+    ],
+    "tw": [
+      "選擇上限並確認能到達末端",
+      "讓五條色帶同時顯示。段落更長時，可能會讓整個頁面出現水平捲動。",
+      "在這個書寫方向下，將文章限制在固定寬度內。範例也使用 `overflow: auto` 並允許鍵盤聚焦。將焦點移到文章上，試著按 End 鍵，檢查是否看得到 E。",
+      "取父元素已確定的區塊尺寸的一半。此處父元素寬 `200px`，所以上限為 `100px`。將 `section` 改為 `writing-mode: horizontal-tb`，百分比就以父元素的 `120px` 高度為準，清單的高度上限變成 `60px`，改為垂直捲動。"
+    ],
+    "cn": [
+      "选择上限并确认能到达末端",
+      "让五条色带同时显示。段落更长时，可能会让整个页面出现水平滚动。",
+      "在这个书写方向下，将文章限制在固定宽度内。示例也使用 `overflow: auto` 并允许键盘聚焦。将焦点移到文章上，试着按 End 键，检查是否看得到 E。",
+      "取父元素已确定的块尺寸的一半。此处父元素宽 `200px`，所以上限为 `100px`。把 `section` 改为 `writing-mode: horizontal-tb`，百分比就以父元素的 `120px` 高度为准，列表的高度上限变为 `60px`，改成纵向滚动。"
+    ],
+    "ja": [
+      "上限を決めて終端まで確認する",
+      "5 本の帯をすべて表示します。文章が長いとページ全体に横スクロールが発生する可能性があります。",
+      "この書字方向では記事を一定の幅に抑えます。例では `overflow: auto` も使い、キーボードでフォーカスできます。記事にフォーカスし、End キーを押して E が見えるか確認します。",
+      "親の確定したブロックサイズの半分に抑えます。ここでは親の幅が `200px` なので上限は `100px` です。`section` に `writing-mode: horizontal-tb` を指定すると、今度は親の高さ `120px` が基準になります。一覧の高さは `60px` に制限され、縦方向にスクロールできます。"
+    ],
+    "ko": [
+      "상한을 정하고 끝까지 확인하기",
+      "다섯 띠를 모두 표시합니다. 글이 길어지면 페이지 자체가 가로로 스크롤될 수 있습니다.",
+      "이 쓰기 방향에서 본문을 일정 너비로 제한합니다. 예제는 `overflow: auto`도 사용하며 키보드 포커스를 허용합니다. 본문에 포커스를 두고 End 키를 눌러 E가 보이는지 확인하세요.",
+      "부모의 확정된 블록 크기 절반으로 제한합니다. 여기서는 부모 너비가 `200px`이므로 상한은 `100px`입니다. `section`에 `writing-mode: horizontal-tb`를 지정하면 부모 높이 `120px`을 기준으로 바뀝니다. 목록 높이는 `60px`로 제한되고 세로로 스크롤됩니다."
+    ],
+    "th": [
+      "เลือกขีดจำกัดแล้วตรวจว่าเลื่อนไปถึงท้ายได้",
+      "ให้เห็นทั้งห้าแถบพร้อมกัน หากข้อความยาวกว่านี้อาจทำให้หน้าเว็บทั้งหน้าเลื่อนแนวนอนได้",
+      "จำกัดบทความไว้ที่ความกว้างคงที่ในทิศการเขียนนี้ ตัวอย่างยังใช้ `overflow: auto` และรับโฟกัสจากแป้นพิมพ์ได้ ย้ายโฟกัสไปที่บทความแล้วลองกดปุ่ม End เพื่อตรวจว่ามองเห็น E หรือไม่",
+      "ใช้ครึ่งหนึ่งของขนาดบล็อกที่แน่นอนขององค์ประกอบแม่ ในที่นี้องค์ประกอบแม่กว้าง `200px` จึงได้ค่าสูงสุด `100px` หากกำหนด `writing-mode: horizontal-tb` ที่ `section` เปอร์เซ็นต์จะอิงความสูง `120px` ขององค์ประกอบแม่แทน รายการจึงสูงได้ไม่เกิน `60px` และเลื่อนในแนวตั้ง"
+    ]
+  },
+  {
+    "id": "when-the-minimum-wins",
+    "en": [
+      "Why does the export log exceed its limit?",
+      "Suppose you want to reserve six lines for an export log when space allows. Try setting `min-block-size: 6lh` on `.activity`. Each line is `20px` tall, so the minimum is `120px`. That wins over `max-block-size: 100%` inside the `80px` slot. The bottom of the log is `40px` below the bottom of the slot.",
+      "Restore `min(6lh, 100%)` to keep the minimum within the available space. Four lines fit. Focus the log and press End to see the fifth. Increase the slot’s block size to `160px`. The log now reserves six lines even though it contains only five. If you don’t need that blank line, remove the minimum."
+    ],
+    "tw": [
+      "匯出紀錄為何超出上限？",
+      "假設空間足夠時，想為匯出紀錄預留六行。試著在 `.activity` 設定 `min-block-size: 6lh`。每行高 `20px`，下限就是 `120px`。就算放進高 `80px` 的區域並設定 `max-block-size: 100%`，仍以下限為準。紀錄底部比外層區域的底部低 `40px`。",
+      "改回 `min(6lh, 100%)`，讓下限不超過可用空間。現在放得下四行，將焦點移到紀錄上按 End 就能看到第五行。把外層區塊尺寸增至 `160px`。此時即使只有五行紀錄，仍會預留六行的空間。若不需要那一行留白，可以移除下限。"
+    ],
+    "cn": [
+      "导出日志为什么超出上限？",
+      "假设空间足够时，想为导出日志预留六行。试着在 `.activity` 上设置 `min-block-size: 6lh`。每行高 `20px`，下限就是 `120px`。即使放进高 `80px` 的区域并设置 `max-block-size: 100%`，仍以下限为准。日志底部比外层区域的底部低 `40px`。",
+      "改回 `min(6lh, 100%)`，让下限不超过可用空间。现在放得下四行，将焦点移到日志上按 End 就能看到第五行。把外层的块尺寸增至 `160px`。此时即使只有五行日志，仍会预留六行的空间。如果不需要那一行留白，可以移除下限。"
+    ],
+    "ja": [
+      "エクスポートのログが上限を超える理由",
+      "余裕があるときだけログに 6 行分を確保するとします。`.activity` に `min-block-size: 6lh` を指定してみます。1 行が `20px` なので下限は `120px` です。高さ `80px` の枠内で `max-block-size: 100%` を指定しても下限が優先され、ログの下端は枠の下端より `40px` 下に来ます。",
+      "`min(6lh, 100%)` に戻すと下限が使える空間に収まり、4 行が見えます。ログにフォーカスして End キーを押すと 5 行目が読めます。枠のブロックサイズを `160px` に広げます。今度はログが 5 行でも 6 行分の場所を取ります。空きが 1 行分も必要なければ下限を外します。"
+    ],
+    "ko": [
+      "내보내기 로그가 상한을 넘는 이유",
+      "공간이 충분할 때 로그에 여섯 줄을 확보하려고 합니다. `.activity`에 `min-block-size: 6lh`를 지정해 보세요. 한 줄의 높이가 `20px`이므로 하한은 `120px`입니다. 높이 `80px`인 칸에서 `max-block-size: 100%`를 지정해도 하한이 우선하므로 로그의 아래쪽 끝은 칸의 아래쪽 끝보다 `40px` 낮아집니다.",
+      "`min(6lh, 100%)`로 돌려놓으면 하한이 사용 가능한 공간을 넘지 않아 네 줄이 보입니다. 로그에 포커스를 두고 End 키를 누르면 다섯째 줄이 보입니다. 바깥 칸의 블록 크기를 `160px`로 늘려 보세요. 이제 로그가 다섯 줄이어도 여섯 줄을 확보합니다. 빈 줄이 필요 없다면 하한을 없애세요."
+    ],
+    "th": [
+      "ทำไมบันทึกการส่งออกจึงเกินขีดจำกัด",
+      "สมมติว่าต้องการเผื่อไว้หกบรรทัดสำหรับบันทึกการส่งออกเมื่อมีพื้นที่พอ ลองตั้ง `min-block-size: 6lh` ที่ `.activity` แต่ละบรรทัดสูง `20px` จึงได้ขนาดขั้นต่ำ `120px` แม้จะกำหนด `max-block-size: 100%` ในช่องสูง `80px` ขนาดขั้นต่ำก็ยังมีผลเหนือกว่า ขอบล่างของบันทึกจึงอยู่ต่ำกว่าขอบล่างของช่อง `40px`",
+      "กลับไปใช้ `min(6lh, 100%)` เพื่อให้ขนาดขั้นต่ำไม่เกินพื้นที่ที่มี คราวนี้เห็นสี่บรรทัด ย้ายโฟกัสไปที่บันทึกแล้วกด End เพื่อดูบรรทัดที่ห้า ลองเพิ่มขนาดบล็อกของช่องเป็น `160px` บันทึกจะจองพื้นที่หกบรรทัดแม้มีเพียงห้าบรรทัด หากไม่ต้องการบรรทัดว่างนี้ ให้ลบขนาดขั้นต่ำออก"
+    ],
+    "css": ".slot {\n  block-size: 80px;\n  inline-size: 160px;\n  outline: 1px dashed;\n}\n.activity {\n  font: 16px/20px monospace;\n  min-block-size: min(6lh, 100%);\n  max-block-size: 100%;\n  overflow: auto;\n  background: #e7dffc;\n  color: #173659;\n}",
+    "html": "<div class=\"slot\">\n  <section class=\"activity\" tabindex=\"0\" aria-label=\"Export log\">\n    <div>Read</div>\n    <div>Sort</div>\n    <div>Merge</div>\n    <div>Write</div>\n    <div>Done</div>\n  </section>\n</div>",
+    "source": "https://www.w3.org/TR/css-values-4/#comp-func"
+  }
+]

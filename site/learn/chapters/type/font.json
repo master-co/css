@@ -1,0 +1,217 @@
+[
+  {
+    "id": "read-the-shorthand",
+    "en": [
+      "Read the title from the size outwards",
+      "Locate `20px` in the selected value. Everything before it describes the requested face, here an italic style at weight 700. The slash immediately after the size introduces a line height. Multiplying 20 by 1.5 gives a 30-pixel line for Field Notes. The final `serif` tells the browser which family to use.",
+      "Switch back to `16px serif` and check the style and weight too. Both return to normal, even though the shorter declaration never mentions them. Issue 12 keeps its original appearance because the shorthand belongs to the title alone.",
+      "Master CSS writes this value as `(font:italic_700_20px/1.5_serif)`. The underscores stand for spaces in the declaration, and the slash keeps its CSS meaning."
+    ],
+    "tw": [
+      "從字級讀懂標題的簡寫",
+      "在選定的值裡找出 `20px`。前面的部分描述要使用的字型，這裡是字重 700 的斜體。字級後面緊接的斜線引出行高。20 乘以 1.5，讓 Field Notes 得到 30 像素的行高。最後的 `serif` 指定要用的字型家族。",
+      "切回 `16px serif`，也檢查樣式與字重。簡寫雖沒提到這兩項，它們還是會恢復一般值。Issue 12 的外觀不變，因為簡寫只套用在標題。",
+      "Master CSS 將這個值寫成 `(font:italic_700_20px/1.5_serif)`。底線代表宣告中的空格，斜線保留 CSS 的原意。"
+    ],
+    "cn": [
+      "从字号读懂标题的简写",
+      "在选定的值中找到 `20px`。前面的部分描述要使用的字体，这里是字重 700 的斜体。字号后紧接的斜线引出行高。20 乘以 1.5，让 Field Notes 得到 30 像素的行高。最后的 `serif` 指定要用的字体族。",
+      "切回 `16px serif`，也检查样式和字重。简写虽然没有提到这两项，它们还是会恢复常规值。Issue 12 的外观不变，因为简写只应用在标题上。",
+      "Master CSS 将这个值写成 `(font:italic_700_20px/1.5_serif)`。下划线代表声明中的空格，斜线保留 CSS 的原意。"
+    ],
+    "ja": [
+      "サイズを起点に見出しの指定を読む",
+      "選択中の値で `20px` を探します。手前の部分は求める書体の指定で、この例では太さ 700 のイタリックです。サイズの直後のスラッシュに続くのが行の高さです。20 に 1.5 を掛け、Field Notes の行は 30 ピクセルになります。最後の `serif` はファミリーです。",
+      "`16px serif` に戻し、スタイルと太さも確認します。短い宣言にはどちらも書いていませんが、通常の値に戻ります。指定はタイトルだけにあるため、Issue 12 は変わりません。",
+      "Master CSS ではこの値を `(font:italic_700_20px/1.5_serif)` と書きます。アンダースコアは宣言内の空白を表し、スラッシュは CSS と同じ意味を保ちます。"
+    ],
+    "ko": [
+      "크기를 중심으로 제목의 단축 속성 읽기",
+      "선택한 값에서 `20px`을 찾습니다. 앞부분은 요청한 서체의 특징으로 여기서는 굵기 700인 이탤릭입니다. 크기 바로 뒤의 슬래시 다음이 줄 높이입니다. 20에 1.5를 곱하면 Field Notes의 줄 높이는 30픽셀입니다. 마지막 `serif`는 사용할 패밀리를 정합니다.",
+      "`16px serif`로 되돌려 스타일과 굵기도 확인합니다. 짧은 선언에서 둘 다 언급하지 않았지만 보통값으로 돌아갑니다. 단축 속성을 제목에만 적용했으므로 Issue 12는 그대로입니다.",
+      "Master CSS에서는 이 값을 `(font:italic_700_20px/1.5_serif)`로 씁니다. 밑줄 문자 `_`는 선언의 공백을 나타내고 슬래시는 CSS와 같은 의미를 유지합니다."
+    ],
+    "th": [
+      "อ่านรูปย่อของหัวข้อโดยเริ่มที่ขนาด",
+      "หา `20px` ในค่าที่เลือก ส่วนก่อนหน้าบอกลักษณะแบบอักษรที่ขอ ในที่นี้คือตัวเอียงน้ำหนัก 700 เครื่องหมายทับที่ต่อจากขนาดนำหน้าความสูงบรรทัด เมื่อคูณ 20 ด้วย 1.5 บรรทัด Field Notes จะสูง 30 พิกเซล ส่วน `serif` ที่ท้ายสุดระบุตระกูลที่ใช้",
+      "เปลี่ยนกลับเป็น `16px serif` แล้วตรวจรูปแบบกับน้ำหนักด้วย ทั้งสองกลับสู่ค่าปกติแม้การประกาศที่สั้นกว่าจะไม่ได้กล่าวถึง Issue 12 ยังเหมือนเดิมเพราะรูปย่อมีผลกับหัวข้อเท่านั้น",
+      "Master CSS เขียนค่านี้เป็น `(font:italic_700_20px/1.5_serif)` ขีดล่างแทนช่องว่างในการประกาศ ส่วนเครื่องหมายทับคงความหมายตาม CSS"
+    ]
+  },
+  {
+    "id": "different-forms",
+    "keys": [
+      "16px serif",
+      "italic 700 20px/1.5 serif",
+      "small-caps 1rem/1.4 Georgia, serif",
+      "caption",
+      "inherit"
+    ],
+    "en": [
+      "Recognize the different forms",
+      "Use the shortest explicit form when you want the size and family along with initial values for the remaining font settings. A previously chosen line height returns to `normal`.",
+      "Use this for a display title. Placing the slant and weight before the size lets the browser distinguish them from words that belong to the family name.",
+      "Ask for small capitals before the size. After the size and line height, list families in preference order. Only the older small-capitals form of the variant syntax fits here.",
+      "Ask for the platform’s set of caption font settings as a unit. This is a complete system-font value. Actual metrics vary with the platform.",
+      "Take the parent’s font settings together. This can help a form control match surrounding text. Follow it with a more specific rule if the control needs a different weight."
+    ],
+    "tw": [
+      "辨認幾種寫法",
+      "想指定字級和字型家族，並讓其他字型設定回到初始值時，使用最短的明確寫法。先前選定的行高會回到 `normal`。",
+      "適合醒目的大標題。把斜體和字重放在字級之前，瀏覽器才能區分這些設定與家族名稱裡的單字。",
+      "在字級前要求小型大寫字母。字級和行高後面，依偏好順序列出家族。變體語法中，這裡只容許早期的小型大寫寫法。",
+      "一次要求平台為標題列等處提供的字型設定。這是一個完整的系統字型值，實際尺寸依平台而異。",
+      "一起沿用父層的字型設定，可讓表單控制項符合周圍文字。若控制項需要不同的字重，請在後面另外設定。"
+    ],
+    "cn": [
+      "辨认几种写法",
+      "想指定字号和字体族，并让其他字体设置回到初始值时，使用最短的显式写法。先前选定的行高会回到 `normal`。",
+      "适合醒目的大标题。把斜体和字重放在字号之前，浏览器才能区分这些设置和字体族名称中的单词。",
+      "在字号前请求小型大写字母。字号和行高后面，按优先顺序列出字体族。变体语法中，这里只允许早期的小型大写写法。",
+      "一次请求平台为标题栏等位置提供的字体设置。这是一个完整的系统字体值，实际尺寸因平台而异。",
+      "一起沿用父级的字体设置，可让表单控件匹配周围文字。如果控件需要不同的字重，请在后面单独设置。"
+    ],
+    "ja": [
+      "書式の違いを見分ける",
+      "サイズとファミリーを与え、ほかのフォント設定を初期値にする最短の明示指定です。以前の行の高さは `normal` に戻ります。",
+      "目立たせたい見出しに使います。傾きと太さをサイズの前に置くと、ファミリー名の一部になる単語と区別できます。",
+      "サイズの前でスモールキャップを指定します。サイズと行の高さのあとにファミリーを優先順で並べます。異体字の構文でここに使えるのは従来のスモールキャップの形式です。",
+      "タイトルバーなどのキャプション用にシステムが使うフォント設定をまとめて要求します。これだけでシステムフォントを指定する値になり、実際の寸法は環境によって異なります。",
+      "親のフォント設定をまとめて引き継ぎます。フォーム部品の文字を周囲と揃えるのに便利です。太さだけ変えたい場合はあとに個別の指定を加えます。"
+    ],
+    "ko": [
+      "여러 표기 방식 구분하기",
+      "크기와 패밀리를 정하고 나머지 글꼴 설정은 초기값으로 되돌리는 가장 짧은 명시적 형식입니다. 앞에서 정한 줄 높이는 `normal`로 돌아갑니다.",
+      "눈에 띄는 제목에 사용합니다. 기울기와 굵기를 크기 앞에 두면 브라우저가 패밀리 이름에 들어가는 단어와 구분할 수 있습니다.",
+      "크기 앞에서 작은 대문자를 요청합니다. 크기와 줄 높이 뒤에 패밀리를 선호하는 순서로 나열합니다. 변형 구문 중에서는 기존의 작은 대문자 형식만 여기 들어갑니다.",
+      "제목 표시줄 등에서 쓰는 플랫폼의 캡션 글꼴 설정을 한꺼번에 요청합니다. 이 자체가 완전한 시스템 글꼴 값이며 실제 치수는 플랫폼에 따라 달라집니다.",
+      "부모 글꼴 설정을 함께 가져옵니다. 양식 컨트롤을 주변 텍스트와 맞출 때 유용합니다. 다른 굵기가 필요하다면 뒤에 개별 규칙을 더합니다."
+    ],
+    "th": [
+      "แยกรูปแบบต่าง ๆ",
+      "ใช้รูปแบบระบุค่าเองที่สั้นที่สุดเมื่อต้องการขนาดกับตระกูลและให้การตั้งค่าฟอนต์อื่นกลับเป็นค่าเริ่มต้น ความสูงบรรทัดที่เลือกไว้ก่อนหน้าจะกลับเป็น `normal`",
+      "ใช้กับหัวข้อเด่น วางความเอียงและน้ำหนักไว้ก่อนขนาดเพื่อให้เบราว์เซอร์แยกออกจากคำที่เป็นส่วนหนึ่งของชื่อตระกูล",
+      "ขอตัวพิมพ์ใหญ่ขนาดเล็กก่อนระบุขนาด ระบุตระกูลตามลำดับที่ต้องการหลังขนาดและความสูงบรรทัด ในส่วนรูปแบบตัวอักษรใช้ได้เฉพาะรูปแบบเดิมสำหรับตัวพิมพ์ใหญ่ขนาดเล็ก",
+      "ขอชุดการตั้งค่าฟอนต์ที่แพลตฟอร์มใช้กับข้อความกำกับ เช่น แถบชื่อหน้าต่าง เป็นค่าฟอนต์ระบบที่ใช้ได้ครบในตัว ขนาดจริงแตกต่างตามแพลตฟอร์ม",
+      "รับค่าฟอนต์จากแม่ทั้งชุด เหมาะสำหรับให้ตัวควบคุมฟอร์มตรงกับข้อความรอบข้าง ถ้าต้องการน้ำหนักต่างออกไปให้เพิ่มกฎเฉพาะต่อท้าย"
+    ],
+    "source": "https://www.w3.org/TR/css-fonts-4/#font-prop"
+  },
+  {
+    "id": "order-of-declarations",
+    "en": [
+      "Why a price loses its aligned digits",
+      "A receipt can request equal-width digits with `font-variant-numeric: tabular-nums`. If a later rule sets a complete font on that same cell, the shorthand resets numeric variants to normal. You can lose the alignment without a single change to the text or the table columns.",
+      "Place shared font settings first. Then request tabular digits on the amount. In the example, reverse the declarations and compare the computed numeric variant. Check the setting even if the appearance stays the same. The chosen font may already use equal-width digits by default, or it may lack the feature.",
+      "The shorthand can also reset `font-kerning` and `font-variation-settings`. Keep any deliberate overrides with the component that needs them."
+    ],
+    "tw": [
+      "價格的數字為何不再對齊？",
+      "收據可以用 `font-variant-numeric: tabular-nums` 要求等寬數字。若後面的規則在同一個儲存格設定完整字型，簡寫會把數字變體重設為一般值。即使文字和表格欄位都沒改，數字也可能不再對齊。",
+      "請先放共用的字型設定，再對金額要求等寬數字。試著將範例中的宣告順序對調，比較數字變體的計算值。即使外觀相同，也要檢查設定。選用的字型可能本來就使用等寬數字，也可能沒提供這項功能。",
+      "簡寫還會重設 `font-kerning` 和 `font-variation-settings`。若有刻意覆寫的設定，請留在需要它的元件中。"
+    ],
+    "cn": [
+      "价格中的数字为什么不再对齐？",
+      "收据可以用 `font-variant-numeric: tabular-nums` 请求等宽数字。如果后面的规则在同一个单元格设置完整字体，简写会将数字变体重置为常规值。即使文字和表格列都没改，数字也可能不再对齐。",
+      "先放共用的字体设置，再对金额请求等宽数字。试着把示例中的声明顺序对调，比较数字变体的计算值。即使外观相同，也要检查设置。所选字体可能本来就使用等宽数字，也可能没有这项功能。",
+      "简写还会重置 `font-kerning` 和 `font-variation-settings`。如果特意覆盖了某些设置，请将它们留在需要它们的组件中。"
+    ],
+    "ja": [
+      "価格の桁が揃わなくなる理由",
+      "レシートでは `font-variant-numeric: tabular-nums` で等幅数字を指定できます。あとで同じセルにフォントの一括指定をすると、数字のバリアントが通常の設定に戻ります。テキストや表の列をまったく変えなくても桁がずれることがあります。",
+      "共通のフォント設定を先に置き、金額に等幅数字を指定します。例の宣言を逆にして数字のバリアントの計算値を比べます。見た目が変わらなくても設定を確認します。選んだフォントが最初から等幅数字を使っていたり、機能を備えていなかったりするためです。",
+      "一括指定は `font-kerning` や `font-variation-settings` もリセットします。意図的な上書きは必要なコンポーネントにまとめておきます。"
+    ],
+    "ko": [
+      "가격의 자릿수가 어긋나는 이유",
+      "영수증은 `font-variant-numeric: tabular-nums`로 고정폭 숫자를 요청할 수 있습니다. 뒤의 규칙이 같은 셀에 글꼴을 한꺼번에 설정하면 단축 속성이 숫자 변형을 보통값으로 되돌립니다. 텍스트나 표의 열을 전혀 바꾸지 않아도 정렬이 흐트러질 수 있습니다.",
+      "공통 글꼴 설정을 먼저 두고 금액에 고정폭 숫자를 요청합니다. 예제의 선언 순서를 바꿔 숫자 변형의 계산값을 비교합니다. 겉모습이 같아도 설정을 확인하세요. 선택한 글꼴이 이미 고정폭 숫자를 기본으로 쓰거나 이 기능이 없을 수 있습니다.",
+      "단축 속성은 `font-kerning`과 `font-variation-settings`도 초기화합니다. 의도적으로 덮어쓰는 값은 필요한 컴포넌트에 함께 두세요."
+    ],
+    "th": [
+      "ทำไมตัวเลขราคาจึงไม่ตรงแนว",
+      "ใบเสร็จขอให้ตัวเลขกว้างเท่ากันได้ด้วย `font-variant-numeric: tabular-nums` หากกฎที่ตามมากำหนดฟอนต์ทั้งชุดให้เซลล์เดิม รูปย่อจะคืนค่ารูปแบบตัวเลขเป็นปกติ ตัวเลขอาจไม่ตรงแนวแม้ไม่ได้เปลี่ยนข้อความหรือคอลัมน์ตารางเลย",
+      "วางการตั้งค่าฟอนต์ร่วมก่อนแล้วค่อยขอตัวเลขความกว้างเท่ากันที่ยอดเงิน ลองสลับลำดับการประกาศในตัวอย่างแล้วเทียบค่าที่คำนวณแล้วของรูปแบบตัวเลข ตรวจค่าแม้หน้าตาเหมือนเดิม เพราะฟอนต์อาจใช้ตัวเลขกว้างเท่ากันเป็นค่าเริ่มต้นอยู่แล้วหรืออาจไม่มีคุณสมบัตินี้",
+      "รูปย่อยังคืนค่า `font-kerning` และ `font-variation-settings` ด้วย เก็บการตั้งค่าที่ต้องการกำหนดทับไว้กับคอมโพเนนต์ที่ต้องใช้"
+    ],
+    "css": ".amounts {\n  font: 600 1rem/1.5 system-ui;\n  font-variant-numeric: tabular-nums;\n}",
+    "html": "<div class=\"amounts\">111.11<br>888.88</div>"
+  },
+  {
+    "id": "invalid-or-different",
+    "en": [
+      "Spot a declaration the browser cannot use",
+      "The explicit form needs both size and family. A declaration like `font: italic 700` is incomplete. The browser discards the declaration as a whole. If you need to adjust just those two characteristics, use `font-style` and `font-weight`. That preserves the size, line height, family and other choices already in effect.",
+      "A different mistake can produce valid CSS. In `font: 18px bold serif`, the browser can read “bold serif” as a family name. The weight stays normal. Move `bold` before the size and watch the computed weight change. When a declaration seems accepted but the wrong font appears, compare the parsed family and weight separately."
+    ],
+    "tw": [
+      "看出瀏覽器無法使用的宣告",
+      "明確寫出字型時，必須同時有字級和家族。像 `font: italic 700` 這種宣告並不完整，瀏覽器會略過整項宣告。若只需調整這兩個特徵，請用 `font-style` 與 `font-weight`，讓現有字級、行高、字型家族和其他選擇維持原樣。",
+      "另一種錯誤卻可能產生有效的 CSS。寫成 `font: 18px bold serif`，瀏覽器可能將「bold serif」讀成字型家族名稱，字重仍是一般值。請把 `bold` 移到字級前，觀察字重的計算值如何改變。當宣告看似有效，顯示的字型卻不對時，請分開比對解析後的家族與字重。"
+    ],
+    "cn": [
+      "识别浏览器无法使用的声明",
+      "显式写出字体时，必须同时有字号和字体族。像 `font: italic 700` 这样的声明并不完整，浏览器会忽略整条声明。如果只需调整这两个特征，请用 `font-style` 和 `font-weight`，让现有字号、行高、字体族和其他设置保持原样。",
+      "另一种错误却可能产生有效的 CSS。写成 `font: 18px bold serif`，浏览器可能将“bold serif”读成字体族名称，字重仍为常规值。请把 `bold` 移到字号之前，观察字重的计算值如何变化。当声明看似有效，显示的字体却不对时，请分别对比解析后的字体族和字重。"
+    ],
+    "ja": [
+      "ブラウザーが使えない宣言を見分ける",
+      "明示指定にはサイズとファミリーの両方が必要です。`font: italic 700` のような不完全な宣言は全体が無視されます。この二つの特徴だけを変えるなら `font-style` と `font-weight` を使います。すでに指定された文字サイズ、行の高さ、ファミリーなどは保たれます。",
+      "誤りがあっても有効な CSS になることがあります。`font: 18px bold serif` は「bold serif」がファミリー名として読まれ、太さは通常のままになります。`bold` をサイズの前に移し、太さの計算値が変わることを確認します。宣言が受け付けられても違うフォントが表示されるときは、解析後のファミリーと太さを別々に調べます。"
+    ],
+    "ko": [
+      "브라우저가 쓸 수 없는 선언 찾기",
+      "명시적 형식은 크기와 패밀리가 모두 필요합니다. `font: italic 700` 같은 불완전한 선언은 전체가 무시됩니다. 두 특징만 바꾸고 싶다면 `font-style`과 `font-weight`를 사용합니다. 이미 적용된 크기, 줄 높이, 패밀리와 기타 설정을 보존할 수 있습니다.",
+      "실수해도 유효한 CSS가 될 때가 있습니다. `font: 18px bold serif`에서는 “bold serif”를 패밀리 이름으로 읽을 수 있습니다. 굵기는 보통값으로 남습니다. `bold`를 크기 앞으로 옮기고 굵기의 계산값 변화를 보세요. 선언이 유효해 보이지만 엉뚱한 글꼴이 나오면 파싱된 패밀리와 굵기를 따로 비교합니다."
+    ],
+    "th": [
+      "สังเกตการประกาศที่เบราว์เซอร์ใช้ไม่ได้",
+      "รูปแบบระบุค่าเองต้องมีทั้งขนาดและตระกูล การประกาศอย่าง `font: italic 700` ไม่ครบ เบราว์เซอร์จึงละทิ้งทั้งการประกาศ หากต้องการเปลี่ยนเพียงสองลักษณะนี้ ให้ใช้ `font-style` กับ `font-weight` เพื่อคงขนาด ความสูงบรรทัด ตระกูล และค่าอื่นที่มีผลอยู่",
+      "ความผิดพลาดอีกแบบอาจยังเป็น CSS ที่ถูกต้อง เมื่อใช้ `font: 18px bold serif` เบราว์เซอร์อาจอ่าน “bold serif” เป็นชื่อตระกูล น้ำหนักจึงยังปกติ ย้าย `bold` ไปก่อนขนาดแล้วดูค่าที่คำนวณแล้วของน้ำหนักเปลี่ยน หากการประกาศดูถูกต้องแต่แสดงผิดฟอนต์ ให้เทียบตระกูลกับน้ำหนักที่แยกวิเคราะห์ได้ทีละค่า"
+    ],
+    "css": ".issue-title {\n  font: bold 18px serif;\n}",
+    "html": "<h2 class=\"issue-title\">Issue 12</h2>"
+  },
+  {
+    "id": "platform-settings",
+    "en": [
+      "Choose what a form control should inherit",
+      "A button can carry font settings from the browser’s own stylesheet. To make its text match the adjacent sentence, declare `font: inherit` on the button itself. Enlarge the surrounding sentence and compare both the size and line spacing of a long button label.",
+      "For a control that should look like a platform menu, `font: menu` requests the complete menu font settings available on that platform. You can still change the size afterwards. If only the family should look familiar and the project already controls the rest, set `font-family: system-ui`. Inspect a second device before relying on a specific menu size.",
+      "With a 16-pixel root, the sample button inherits an 18-pixel size and a line height of 28.8 pixels. The final declaration changes only the button’s weight to 600."
+    ],
+    "tw": [
+      "表單控制項該繼承哪些設定？",
+      "按鈕可能帶有瀏覽器樣式表指定的字型設定。若想讓按鈕文字和旁邊的句子一致，請在按鈕本身宣告 `font: inherit`。放大周圍的句子，比較長按鈕標籤的字級與行距。",
+      "若控制項應該像平台選單，`font: menu` 會要求該平台提供的完整選單字型設定。之後仍可另外調整字級。若只想採用熟悉的字型家族，其他設定已由專案控制，請用 `font-family: system-ui`。依賴特定選單字級之前，先在另一台裝置檢查。",
+      "根元素字級為 16 像素時，範例按鈕繼承 18 像素的字級，行高為 28.8 像素。最後一項宣告只將按鈕字重改成 600。"
+    ],
+    "cn": [
+      "表单控件该继承哪些设置？",
+      "按钮可能带有浏览器样式表指定的字体设置。若想让按钮文字和旁边的句子一致，请在按钮本身声明 `font: inherit`。放大周围的句子，比较较长按钮标签的字号和行距。",
+      "若控件应该像平台菜单，`font: menu` 会请求该平台提供的完整菜单字体设置。之后仍可单独调整字号。如果只想使用熟悉的字体族，其他设置已由项目控制，请用 `font-family: system-ui`。依赖特定菜单字号之前，先在另一台设备上检查。",
+      "根元素字号为 16 像素时，示例按钮继承 18 像素的字号，行高为 28.8 像素。最后一条声明仅将按钮字重改为 600。"
+    ],
+    "ja": [
+      "フォーム部品が継承する設定を選ぶ",
+      "ボタンにはブラウザーのスタイルシートによるフォント指定があることがあります。隣の文と文字を揃えるなら、ボタン自体に `font: inherit` を指定します。周囲の文を大きくし、長いボタンラベルのサイズと行間を比べます。",
+      "システムのメニューに近づける場合は `font: menu` でその環境のメニュー用設定をまとめて要求します。あとからサイズだけ変えることもできます。プロジェクトですでにほかの設定が決まっていて、ファミリーだけを見慣れたものにするなら `font-family: system-ui` を使います。特定のメニューサイズを前提にする前に別の端末でも確認します。",
+      "ルートが 16 ピクセルなら、例のボタンは 18 ピクセルのサイズを継承し、行の高さは 28.8 ピクセルになります。最後の宣言でボタンの太さだけを 600 にします。"
+    ],
+    "ko": [
+      "양식 컨트롤이 상속받을 설정 고르기",
+      "버튼에는 브라우저 스타일시트의 글꼴 설정이 있을 수 있습니다. 옆 문장과 모양을 맞추려면 버튼 자체에 `font: inherit`을 선언합니다. 주위 문장의 글자를 키우고 긴 버튼 레이블의 크기와 줄 간격을 비교합니다.",
+      "플랫폼 메뉴처럼 보여야 하는 컨트롤에는 `font: menu`로 환경에서 제공하는 메뉴 글꼴 설정 전체를 요청합니다. 나중에 크기만 바꿀 수도 있습니다. 나머지는 이미 프로젝트에서 정해 두고 패밀리만 익숙하게 만들려면 `font-family: system-ui`를 사용합니다. 특정 메뉴 크기를 가정하기 전에 다른 기기에서도 확인하세요.",
+      "루트가 16픽셀이면 예제 버튼은 18픽셀 크기를 상속받고 줄 높이는 28.8픽셀이 됩니다. 마지막 선언은 버튼의 굵기만 600으로 바꿉니다."
+    ],
+    "th": [
+      "เลือกค่าที่ตัวควบคุมฟอร์มควรสืบทอด",
+      "ปุ่มอาจมีค่าฟอนต์จากสไตล์ชีตของเบราว์เซอร์เอง หากต้องการให้ข้อความตรงกับประโยคข้าง ๆ ให้ประกาศ `font: inherit` บนปุ่ม ขยายประโยครอบข้างแล้วเปรียบเทียบทั้งขนาดและระยะบรรทัดของป้ายปุ่มยาว",
+      "หากต้องการให้ตัวควบคุมคล้ายเมนูแพลตฟอร์ม `font: menu` จะขอชุดการตั้งค่าฟอนต์เมนูของแพลตฟอร์มนั้นทั้งหมด ยังปรับขนาดภายหลังได้ หากต้องการเพียงตระกูลที่ดูคุ้นเคยและโครงการกำหนดค่าอื่นอยู่แล้ว ให้ใช้ `font-family: system-ui` ตรวจบนอุปกรณ์อีกเครื่องก่อนอิงขนาดเมนูที่ตายตัว",
+      "ถ้ารากใช้ 16 พิกเซล ปุ่มตัวอย่างจะสืบทอดขนาด 18 พิกเซลและมีความสูงบรรทัด 28.8 พิกเซล การประกาศสุดท้ายเปลี่ยนเฉพาะน้ำหนักของปุ่มเป็น 600"
+    ],
+    "css": ".notice {\n  font: 1.125rem/1.6 system-ui;\n}\n\n.notice button {\n  font: inherit;\n  font-weight: 600;\n}",
+    "html": "<p class=\"notice\">\n  Your report is ready.\n  <button type=\"button\">Download the complete report</button>\n</p>"
+  }
+]

@@ -1,0 +1,130 @@
+[
+  {
+    "id": "tile-center",
+    "en": [
+      "Predict where B will land",
+      "A 104px tile and a 12px gap put B’s left edge at 116px. For start alignment in this left-to-right strip, the container scrolls that full distance. To center B in 184px, it needs 40px on each side. The new scroll offset is 116 minus 40, or 76px.",
+      "Each neighboring preview uses 28px of those 40px. The other 12px belongs to the gap. Change the gap and you change how much of each neighbor peeks through, even when B stays perfectly centered."
+    ],
+    "tw": [
+      "預測 B 會停在哪裡",
+      "一張 104px 的圖塊加上 12px 的間隙，讓 B 的左緣位於 116px 處。在這條由左至右的長條中，起點對齊時容器會捲動完整的 116px。若要在 184px 的寬度裡把 B 置中，兩側各需要 40px。新的捲動偏移量就是 116 減 40，得到 76px。",
+      "相鄰圖塊在兩側各露出 28px，另外 12px 是間隙。即使 B 一直保持置中，只要改變間隙，相鄰圖塊露出的寬度也會改變。"
+    ],
+    "cn": [
+      "预测 B 会停在哪里",
+      "一个 104px 的图块加上 12px 的间隙，让 B 的左边缘位于 116px 处。在这条从左到右的条带中，起点对齐时容器会滚动完整的 116px。如果要在 184px 的宽度里把 B 居中，两侧各需要 40px。新的滚动偏移量就是 116 减 40，得到 76px。",
+      "相邻图块在两侧各露出 28px，另外 12px 是间隙。即使 B 一直保持居中，只要改变间隙，相邻图块露出的宽度也会改变。"
+    ],
+    "ja": [
+      "B の停止位置を予測する",
+      "幅 104px のタイルと 12px の間隔で、B の左端は 116px にあります。この左から右へ並ぶ列で開始位置にそろえると 116px 全体を移動します。幅 184px の中央に B を置くには両側に 40px ずつ必要です。新しいスクロール量は 116 から 40 を引いた 76px です。",
+      "両隣のタイルがそれぞれ 28px ずつ見え、残りの 12px は間隔です。B を正確に中央に置いていても、間隔を変えると隣の見える幅が変わります。"
+    ],
+    "ko": [
+      "B가 멈출 위치 예측하기",
+      "너비 104px인 타일과 12px 간격을 더하면 B의 왼쪽은 116px 지점입니다. 왼쪽에서 오른쪽으로 이어진 이 띠에서 시작점 정렬은 116px 전체를 이동합니다. 너비 184px 가운데에 B를 놓으려면 양옆에 40px씩 필요합니다. 새 스크롤 위치는 116에서 40을 뺀 76px입니다.",
+      "양쪽의 이웃 타일이 28px씩 보이고 나머지 12px은 간격입니다. B는 정확히 가운데에 있어도 간격을 바꾸면 이웃 타일이 보이는 너비가 달라집니다."
+    ],
+    "th": [
+      "คำนวณว่า B จะหยุดตรงไหน",
+      "แผ่นกว้าง 104px กับช่อง 12px ทำให้ขอบซ้ายของ B อยู่ที่ 116px เมื่อจัดต้นในแถบซ้ายไปขวานี้ กล่องจะเลื่อนครบ 116px หากจัด B ตรงกลางพื้นที่ 184px ต้องเหลือข้างละ 40px ระยะเลื่อนใหม่จึงเป็น 116 ลบ 40 ได้ 76px",
+      "แต่ละข้างเห็นแผ่นที่อยู่ติดกัน 28px จากพื้นที่ 40px ส่วนอีก 12px เป็นช่องว่าง เปลี่ยนช่องแล้วส่วนของแผ่นข้างเคียงที่โผล่จะเปลี่ยนแม้ B ยังอยู่กลางพอดี"
+    ]
+  },
+  {
+    "id": "matching-points",
+    "keys": [
+      "start",
+      "center",
+      "end",
+      "none",
+      "none center"
+    ],
+    "en": [
+      "Pick the matching points",
+      "Align the start edges. In a right-to-left horizontal row, the starting side is normally the right.",
+      "Align the centers of the tile’s snap area and the container’s viewing region. Asymmetric scroll padding can shift that region.",
+      "Align the end edges. Here B ends at 220px, so the container needs to scroll 36px.",
+      "Offer no snap point for this tile. It stays in the row and can remain visible beside a neighbor.",
+      "With two values, the block axis comes first and the inline axis second. This pair centers only on the inline axis."
+    ],
+    "tw": [
+      "選擇要對齊的點",
+      "對齊起始邊緣。由右至左的水平列通常從右側開始。",
+      "對齊圖塊吸附區域與容器可視區域的中心。不對稱的捲動內距能讓這個區域偏移。",
+      "對齊結束邊緣。這裡 B 的右緣在 220px 處，所以容器需要捲動 36px。",
+      "這個圖塊不提供吸附點。它仍留在列裡，可能在相鄰圖塊旁露出。",
+      "兩個值分別對應區塊軸與行內軸。這一組只在行內軸置中。"
+    ],
+    "cn": [
+      "选择要对齐的点",
+      "对齐起始边缘。从右到左的水平行通常从右侧开始。",
+      "对齐图块吸附区域与容器可视区域的中心。不对称的滚动内边距能让这个区域偏移。",
+      "对齐结束边缘。这里 B 的右边缘在 220px 处，所以容器需要滚动 36px。",
+      "这个图块不提供吸附点。它仍留在行里，可能在相邻图块旁露出。",
+      "两个值分别对应块轴和行内轴。这一组只在行内轴居中。"
+    ],
+    "ja": [
+      "そろえる点を選ぶ",
+      "開始辺をそろえます。右から左へ並ぶ横の列では通常右側が開始辺です。",
+      "タイルのスナップ領域とスクロールコンテナーの表示領域の中心をそろえます。非対称のスクロールパディングでこの領域はずれます。",
+      "終了辺をそろえます。ここでは B の終端が 220px なので移動量は 36px です。",
+      "このタイルはスナップ位置を提供しません。列には残り、隣のタイルの横に見える場合があります。",
+      "二値ならブロック軸、インライン軸の順です。この組み合わせはインライン軸だけ中央にそろえます。"
+    ],
+    "ko": [
+      "맞출 지점 고르기",
+      "시작 가장자리를 맞춥니다. 오른쪽에서 왼쪽으로 가는 가로 행에서는 보통 오른쪽이 시작입니다.",
+      "타일의 스냅 영역 중심과 컨테이너의 표시 영역 중심을 맞춥니다. 비대칭 스크롤 패딩이 있으면 이 영역이 이동합니다.",
+      "끝 가장자리를 맞춥니다. 여기서 B는 220px에서 끝나므로 컨테이너가 36px 이동해야 합니다.",
+      "이 타일은 스냅 지점을 제공하지 않습니다. 행에는 남아 이웃 타일 옆에 보일 수 있습니다.",
+      "두 값은 블록 축, 인라인 축 순서입니다. 이 조합은 인라인 축에서만 가운데로 맞춥니다."
+    ],
+    "th": [
+      "เลือกจุดที่จะจับคู่",
+      "จัดขอบเริ่มให้ตรงกัน แถวแนวนอนจากขวาไปซ้ายมักเริ่มทางขวา",
+      "จัดศูนย์กลางพื้นที่สแนปของแผ่นให้ตรงกับศูนย์กลางพื้นที่มองเห็นของกล่อง แพดดิงการเลื่อนที่ไม่สมมาตรอาจขยับพื้นที่นี้",
+      "จัดขอบสิ้นสุดให้ตรงกัน B จบที่ 220px กล่องจึงต้องเลื่อน 36px",
+      "ไม่กำหนดจุดสแนปให้แผ่นนี้ แผ่นยังอยู่ในแถวและอาจโผล่ข้างแผ่นอื่น",
+      "เมื่อมีสองค่า ค่าแรกใช้กับแกนบล็อก ค่าที่สองกับแกนอินไลน์ คู่นี้จัดกลางเฉพาะแกนอินไลน์"
+    ],
+    "source": "https://www.w3.org/TR/css-scroll-snap-1/#scroll-snap-align"
+  },
+  {
+    "id": "edge-room",
+    "en": [
+      "Make room to center the outer tiles",
+      "With no space before A, centering it would require a negative offset in this row. At the other end D would need another 40px of travel. The browser can go only as far as the scroll range allows.",
+      "For a fixed 184px opening and 104px tiles, add 40px of real padding at each end of an inner strip. The tiles at both ends can then sit in the center. Scroll padding alone can move the alignment region but cannot add the missing travel."
+    ],
+    "tw": [
+      "為首尾圖塊預留置中空間",
+      "A 前面沒有空間，這一列若要把它置中就需要負偏移量。另一端的 D 還需要多移動 40px。瀏覽器只能捲到可捲動範圍的邊界。",
+      "若可視寬度固定為 184px，圖塊寬 104px，就在內層長條兩端各加 40px 的實際內距。首尾的圖塊就都能停在中央。單靠捲動內距能移動對齊區域，卻無法增加缺少的移動距離。"
+    ],
+    "cn": [
+      "给首尾图块预留居中空间",
+      "A 前面没有空间，这一行如果要把它居中就需要负偏移量。另一端的 D 还需要多移动 40px。浏览器只能滚动到可滚动范围的边界。",
+      "如果可视宽度固定为 184px，图块宽 104px，就在内层条带两端各加 40px 的实际内边距。首尾的图块就都能停在中央。只靠滚动内边距可以移动对齐区域，却无法增加缺少的移动距离。"
+    ],
+    "ja": [
+      "両端のタイルを中央に置く場所を作る",
+      "A の前に余白がないので、この列では中央に置くために負の移動量が必要です。反対側の D はさらに 40px の移動が必要です。ブラウザーはスクロール可能な範囲までしか移動できません。",
+      "表示幅が 184px、タイル幅が 104px で固定なら、内側の列の両端に実際のパディングを 40px ずつ加えます。これで両端のタイルも中央に置けます。スクロールパディングだけでは整列領域を移せても不足する移動距離は増やせません。"
+    ],
+    "ko": [
+      "양 끝 타일이 가운데에 올 자리 만들기",
+      "A 앞에 공간이 없어 이 행에서 가운데에 놓으려면 음수 위치가 필요합니다. 반대쪽 D는 이동 거리가 40px 더 필요합니다. 브라우저는 스크롤 범위 끝까지만 움직일 수 있습니다.",
+      "표시 너비가 184px, 타일 너비가 104px로 고정이라면 안쪽 띠 양 끝에 실제 패딩을 40px씩 더합니다. 양 끝 타일도 가운데에 놓일 수 있습니다. 스크롤 패딩만으로 정렬 영역은 옮길 수 있지만 부족한 이동 거리를 추가할 수는 없습니다."
+    ],
+    "th": [
+      "เผื่อที่จัดแผ่นปลายทั้งสองให้อยู่กลาง",
+      "เมื่อไม่มีที่ว่างก่อน A การจัดกลางในแถวนี้ต้องใช้ตำแหน่งติดลบ อีกด้าน D ต้องมีระยะเลื่อนเพิ่ม 40px เบราว์เซอร์ไปได้เพียงสุดช่วงเลื่อน",
+      "หากช่องกว้างคงที่ 184px และแผ่นกว้าง 104px ให้เพิ่มแพดดิงจริงที่แถบในปลายละ 40px แผ่นทั้งสองปลายจะอยู่ตรงกลางได้ แพดดิงการเลื่อนอย่างเดียวปรับพื้นที่จัดแนวได้แต่เพิ่มระยะเลื่อนที่ขาดไม่ได้"
+    ],
+    "css": ".window {\n  width: 184px;\n  overflow-x: auto;\n  scroll-snap-type: x mandatory;\n}\n\n.tiles {\n  display: flex;\n  width: max-content;\n  gap: 12px;\n  padding-inline: 40px;\n}\n\n.tiles b {\n  width: 104px;\n  line-height: 64px;\n  text-align: center;\n  background: #dbeafc;\n  color: #163453;\n  scroll-snap-align: center;\n}",
+    "html": "<section class=\"window\" tabindex=\"0\" aria-label=\"Tiles\">\n  <div class=\"tiles\">\n    <b>A</b><b>B</b><b>C</b><b>D</b>\n  </div>\n</section>",
+    "source": "https://www.w3.org/TR/css-scroll-snap-1/#unreachable"
+  }
+]

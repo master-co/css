@@ -1,0 +1,363 @@
+[
+  {
+    "id": "same-length",
+    "en": [
+      "Why do nine characters end in different places?",
+      "The sample puts four lowercase i letters, one space and four digits on the first line. The second line has the same count, with uppercase W and the digit 8. In a typical proportional face, an i needs less space than a W. The distance the pen advances after each letter differs, so the right ends of the two lines do not line up.",
+      "Switch to `(font-family:monospace)`. For the plain Latin letters, digits and spaces here, a typical monospace face advances by the same amount at every position. The two lines finish together. Compare the width of the ink inside the cells too. The i is still a narrow shape.",
+      "The example holds both size and line height constant. If you want aligned prices without changing the style of the surrounding letters, investigate tabular digits in your existing family."
+    ],
+    "tw": [
+      "同樣九個字元，為什麼結尾對不齊？",
+      "範例第一行有四個小寫 i、一個空格和四個數字。第二行的字元數相同，改用大寫 W 和數字 8。常見的比例字型裡，i 需要的空間比 W 小。每個字母排完之後前進的距離不同，兩行的右端自然對不齊。",
+      "切換到 `(font-family:monospace)`。對範例中的基本拉丁字母、數字和空格，常見的等寬字型在每個位置都會前進相同距離，兩行便能在同一處結束。也請比較格子裡實際畫出的筆畫寬度。i 的外形仍然很窄。",
+      "範例固定字級和行高。若希望價格對齊，又想保留周圍字母的風格，可以看看目前的字型家族是否提供等寬數字。"
+    ],
+    "cn": [
+      "同样九个字符，为什么结尾对不齐？",
+      "示例第一行有四个小写 i、一个空格和四个数字。第二行的字符数相同，改用大写 W 和数字 8。常见的比例字体里，i 需要的空间比 W 小。每个字母排完之后前进的距离不同，两行的右端自然对不齐。",
+      "切换到 `(font-family:monospace)`。对于示例中的基本拉丁字母、数字和空格，常见的等宽字体在每个位置都会前进相同的距离，两行便能在同一处结束。也请比较格子里实际画出的笔画宽度。i 的外形仍然很窄。",
+      "示例固定了字号和行高。如果希望价格对齐，又想保留周围字母的风格，可以看看当前字体族是否提供等宽数字。"
+    ],
+    "ja": [
+      "同じ 9 文字で末尾が揃わない理由",
+      "例の 1 行目には小文字の i が四つ、空白が一つ、数字が四つあります。2 行目は同じ文字数で大文字の W と数字の 8 を使っています。一般的なプロポーショナルフォントでは i に必要な幅は W より小さくなります。文字ごとに次の文字までの送り幅が違うため、2 行の右端は揃いません。",
+      "`(font-family:monospace)` に切り替えます。この例の基本的なラテン文字、数字、空白では、一般的な等幅フォントはどの位置でも同じ幅だけ進みます。2 行の終わりが揃います。各マスの中で実際に描かれた部分の幅も比べてみてください。i 自体は細いままです。",
+      "例では文字サイズと行の高さを一定にしています。周囲の文字のデザインを保ったまま価格を揃えたい場合は、使っているファミリーに等幅数字があるか調べます。"
+    ],
+    "ko": [
+      "같은 아홉 글자인데 끝이 다른 이유",
+      "첫 줄에는 소문자 i 네 개, 공백 하나, 숫자 네 개가 있습니다. 둘째 줄은 같은 글자 수로 대문자 W와 숫자 8을 씁니다. 일반적인 가변폭 서체에서 i는 W보다 좁은 공간을 차지합니다. 한 글자를 그린 뒤 다음 글자까지 이동하는 거리가 달라 두 줄의 오른쪽 끝이 맞지 않습니다.",
+      "`(font-family:monospace)`로 바꿔 보세요. 일반적인 고정폭 글꼴은 예제의 기본 라틴 문자, 숫자, 공백에 대해 매번 같은 거리만큼 이동합니다. 두 줄의 끝이 맞습니다. 각 칸 안에 실제로 그려진 획의 너비도 비교해 보세요. i의 모양은 여전히 가늘죠.",
+      "예제에서는 글자 크기와 줄 높이가 일정합니다. 주변 글자의 모양을 유지하면서 가격을 정렬하려면 지금 쓰는 글꼴 패밀리가 고정폭 숫자를 제공하는지 확인하세요."
+    ],
+    "th": [
+      "ทำไมเก้าอักขระเท่ากันจึงจบคนละตำแหน่ง",
+      "บรรทัดแรกมี i พิมพ์เล็กสี่ตัว ช่องว่างหนึ่งช่อง และตัวเลขสี่หลัก บรรทัดที่สองมีจำนวนเท่ากันแต่ใช้ W พิมพ์ใหญ่กับเลข 8 ฟอนต์ที่ความกว้างแปรตามรูปอักษรทั่วไปใช้พื้นที่สำหรับ i น้อยกว่า W ระยะที่ขยับหลังเขียนแต่ละตัวจึงต่างกัน ทำให้ขอบขวาของสองบรรทัดไม่ตรงกัน",
+      "เปลี่ยนเป็น `(font-family:monospace)` ฟอนต์ความกว้างคงที่ทั่วไปจะขยับระยะเท่ากันทุกตำแหน่งสำหรับอักษรละตินพื้นฐาน ตัวเลข และช่องว่างในตัวอย่าง ทั้งสองบรรทัดจึงจบตรงกัน ลองเทียบความกว้างของเส้นที่วาดจริงภายในช่องด้วย รูปของ i ยังแคบเหมือนเดิม",
+      "ตัวอย่างคงขนาดและความสูงบรรทัดไว้ หากต้องการจัดราคาให้ตรงกันโดยไม่เปลี่ยนรูปแบบตัวอักษรรอบข้าง ลองตรวจว่าตระกูลฟอนต์ที่ใช้อยู่มีตัวเลขความกว้างเท่ากันหรือไม่"
+    ]
+  },
+  {
+    "id": "generic-family",
+    "keys": [
+      "serif",
+      "sans-serif",
+      "system-ui",
+      "monospace",
+      "ui-monospace, monospace"
+    ],
+    "en": [
+      "Choose a generic family",
+      "Request a design with finishing strokes on letters in scripts where that distinction is meaningful. For a reading view, compare the shapes of punctuation, accents and numerals as well as the main body of the letters.",
+      "Request a design without those finishing strokes. This is a common last choice in a stack for a dashboard or catalog. Its actual typeface depends on the browser, platform and language.",
+      "Request the platform’s user interface font. This can make a control feel familiar. Verify the metrics in every operating system you support before depending on a short label fitting a fixed width.",
+      "Ask for equal character advances. This helps with source code, fixed-width exports and ASCII diagrams. A fallback for an emoji or a different script may occupy a different amount of space.",
+      "Try the system’s fixed-width interface family first, then a generic monospace family. Keep both options for platforms where the specialized generic has no matching face."
+    ],
+    "tw": [
+      "挑選通用字型家族",
+      "在有這種區別的書寫系統中，要求字母筆畫末端帶有襯線的設計。閱讀介面除了要比較字母主體，也要看標點、重音符號與數字的形狀。",
+      "要求筆畫末端沒有襯線的設計。儀表板或型錄的字型清單常以此作為最後選擇。實際字型取決於瀏覽器、平台和語言。",
+      "要求平台的使用者介面字型，可讓控制項更有熟悉感。若要依賴固定寬度容納短標籤，請先在各個支援的作業系統上確認字型尺寸。",
+      "要求相同的字元前進寬度，方便排版原始碼、定寬匯出檔和 ASCII 圖。表情符號或其他文字系統的備援字型，仍可能占用不同的空間。",
+      "先試用系統的等寬介面字型，再試通用等寬字型。有些平台沒有對應 `ui-monospace` 的字型，因此兩個選項都要保留。"
+    ],
+    "cn": [
+      "选择通用字体族",
+      "在有这种区别的书写系统中，请求字母笔画末端带有衬线的设计。阅读界面除了要比较字母主体，也要看标点、重音符号和数字的形状。",
+      "请求笔画末端没有衬线的设计。仪表盘或目录的字体列表常以此作为最后选择。实际字体取决于浏览器、平台和语言。",
+      "请求平台的用户界面字体，可以让控件更有熟悉感。若要依赖固定宽度容纳短标签，请先在各个支持的操作系统上确认字体尺寸。",
+      "请求相同的字符前进宽度，方便排版源代码、定宽导出文件和 ASCII 图。表情符号或其他书写系统的后备字体，仍可能占用不同的空间。",
+      "先尝试系统的等宽界面字体，再尝试通用等宽字体。某些平台没有对应 `ui-monospace` 的字体，因此两个选项都要保留。"
+    ],
+    "ja": [
+      "総称ファミリーを選ぶ",
+      "区別がある文字体系で、線の端にセリフのある書体を求めます。読書用の画面では文字の本体だけでなく、句読点やアクセント記号、数字の形も比べます。",
+      "線の端にセリフのない書体を求めます。ダッシュボードやカタログで最後の候補によく使います。実際の書体はブラウザー、プラットフォーム、言語で変わります。",
+      "システムのユーザーインターフェース用フォントを求めます。操作部品が見慣れた印象になります。短いラベルを固定幅に収める場合は対応する各 OS で寸法を確認します。",
+      "文字の送り幅を揃えます。ソースコード、固定幅の書き出し、ASCII 図に役立ちます。絵文字や別の文字体系に使う代替フォントは異なる幅を占める場合があります。",
+      "システムの等幅 UI フォントを先に試し、次に一般的な等幅ファミリーを試します。専用の総称ファミリーに対応する書体がない環境もあるため、両方を残します。"
+    ],
+    "ko": [
+      "일반 글꼴 패밀리 고르기",
+      "구분이 있는 문자 체계에서 획 끝에 세리프가 붙는 디자인을 요청합니다. 읽기 화면에서는 글자 본체와 함께 문장 부호, 악센트, 숫자의 모양도 비교하세요.",
+      "획 끝에 세리프가 없는 디자인을 요청합니다. 대시보드나 카탈로그의 글꼴 목록에서 흔히 마지막 후보로 둡니다. 실제 서체는 브라우저, 플랫폼, 언어에 따라 다릅니다.",
+      "플랫폼의 사용자 인터페이스 글꼴을 요청합니다. 조작 요소가 익숙하게 느껴질 수 있습니다. 짧은 레이블이 고정 너비에 들어간다고 가정하기 전에 지원하는 운영체제마다 치수를 확인하세요.",
+      "글자마다 같은 이동 폭을 요청합니다. 소스 코드, 고정폭 데이터 내보내기, ASCII 그림에 유용합니다. 이모지나 다른 문자 체계의 대체 글꼴은 차지하는 공간이 다를 수 있습니다.",
+      "시스템의 고정폭 인터페이스 글꼴을 먼저 시도한 다음 일반 고정폭 글꼴을 시도합니다. `ui-monospace`에 대응하는 서체가 없는 플랫폼도 있으므로 둘 다 남겨 두세요."
+    ],
+    "th": [
+      "เลือกตระกูลฟอนต์ทั่วไป",
+      "ขอแบบที่มีเชิงตรงปลายเส้นอักษรสำหรับระบบการเขียนที่แยกความต่างนี้ ในมุมมองสำหรับอ่าน ให้เทียบรูปเครื่องหมายวรรคตอน เครื่องหมายกำกับเสียง และตัวเลขด้วยนอกเหนือจากตัวอักษรหลัก",
+      "ขอแบบที่ไม่มีเชิงตรงปลายเส้น มักเป็นตัวเลือกสุดท้ายในรายการฟอนต์ของแดชบอร์ดหรือแค็ตตาล็อก แบบที่ได้จริงขึ้นอยู่กับเบราว์เซอร์ แพลตฟอร์ม และภาษา",
+      "ขอฟอนต์อินเทอร์เฟซผู้ใช้ของแพลตฟอร์ม ตัวควบคุมจึงอาจดูคุ้นเคย ตรวจขนาดในทุกระบบปฏิบัติการที่รองรับก่อนคาดว่าป้ายสั้นจะพอดีกับความกว้างคงที่",
+      "ขอระยะเลื่อนที่เท่ากันสำหรับแต่ละอักขระ ช่วยในการแสดงซอร์สโค้ด ข้อมูลส่งออกแบบความกว้างคงที่ และภาพ ASCII ฟอนต์สำรองสำหรับอีโมจิหรืออักษรอื่นอาจใช้พื้นที่ต่างออกไป",
+      "ลองฟอนต์ความกว้างคงที่ของอินเทอร์เฟซระบบก่อน แล้วจึงใช้ฟอนต์ความกว้างคงที่ทั่วไป เก็บไว้ทั้งสองตัวเลือกเพราะบางแพลตฟอร์มไม่มีฟอนต์ตรงกับตระกูลเฉพาะนี้"
+    ],
+    "source": "https://www.w3.org/TR/css-fonts-4/#generic-font-families"
+  },
+  {
+    "id": "commas-and-quotes",
+    "en": [
+      "Make each name a separate choice",
+      "A comma starts the next alternative. Without one between Georgia and Times, an unquoted sequence can be read as one family named Georgia Times. A browser that has both individual families can still skip that nonexistent combined name. Put names containing spaces or punctuation in quotes so that the intended boundary is easy to read.",
+      "Keep the generic at the end unquoted. The keyword `serif` asks the browser for its generic choice. The string `\"serif\"` asks for a family literally called serif. Quoting the whole list also changes it into a single name, commas included.",
+      "In the byline example, remove Georgia in developer tools. If Times New Roman is available, the browser can try it next. Remove that name too and compare the remaining generic with the first rendering."
+    ],
+    "tw": [
+      "用逗號與引號分清每個選擇",
+      "逗號表示下一個選項開始。Georgia 和 Times 之間若少了逗號，沒加引號的文字可能被讀成名為 Georgia Times 的單一字型家族。即使瀏覽器有這兩套字型，也可能略過這個不存在的合併名稱。名稱含有空格或標點時加上引號，界線會更清楚。",
+      "最後的通用字型家族別加引號。關鍵字 `serif` 要求瀏覽器提供通用選擇。字串 `\"serif\"` 要求的是名稱就叫 serif 的字型家族。若把整份清單一起加上引號，也會變成一個名稱，連逗號都包含在內。",
+      "在開發者工具中移除署名範例的 Georgia。若系統有 Times New Roman，瀏覽器接著可以嘗試它。再移除這個名稱，比較剩下的通用字型和最初的渲染結果。"
+    ],
+    "cn": [
+      "用逗号和引号分清各个选项",
+      "逗号表示下一个选项开始。Georgia 和 Times 之间如果少了逗号，没加引号的文字可能被读成一个名为 Georgia Times 的字体族。即使浏览器有这两套字体，也可能跳过这个不存在的合并名称。名称包含空格或标点时加上引号，界限会更清楚。",
+      "最后的通用字体族不要加引号。关键字 `serif` 请求浏览器提供通用选择。字符串 `\"serif\"` 请求的是名称就叫 serif 的字体族。如果把整份列表一起加上引号，也会变成一个名称，连逗号都包含在内。",
+      "在开发者工具中移除署名示例的 Georgia。如果系统有 Times New Roman，浏览器接着可以尝试它。再移除这个名称，比较剩下的通用字体和最初的渲染结果。"
+    ],
+    "ja": [
+      "コンマと引用符で候補を区別する",
+      "コンマで次の候補が始まります。Georgia と Times の間のコンマを省き、引用符も付けなければ、Georgia Times という一つのファミリーとして読まれることがあります。個別のフォントが両方あっても、この名前は見つからずに飛ばされます。空白や記号を含む名前は引用符で囲むと区切りが分かりやすくなります。",
+      "最後の総称ファミリーは引用符で囲みません。キーワードの `serif` はブラウザーに総称ファミリーの選択を求めます。文字列の `\"serif\"` は serif という名前のファミリーを求めます。リスト全体を引用符で囲むとコンマも含めて一つの名前になります。",
+      "署名の例で開発者ツールから Georgia を外します。Times New Roman があれば次に使えます。その名前も外して、残った総称ファミリーと最初の表示を比べます。"
+    ],
+    "ko": [
+      "쉼표와 따옴표로 후보 구분하기",
+      "쉼표는 다음 후보를 시작합니다. Georgia와 Times 사이에 쉼표가 없고 따옴표도 없으면 Georgia Times라는 하나의 패밀리로 읽힐 수 있습니다. 개별 글꼴이 둘 다 있어도 이렇게 합친 이름은 찾지 못해 건너뜁니다. 공백이나 문장 부호가 들어간 이름은 따옴표로 묶으면 경계가 분명해집니다.",
+      "마지막 일반 패밀리에는 따옴표를 붙이지 않습니다. 키워드 `serif`는 브라우저의 일반 패밀리 선택을 요청합니다. 문자열 `\"serif\"`는 이름이 실제로 serif인 패밀리를 요청합니다. 전체 목록을 따옴표로 묶어도 쉼표까지 포함한 이름 하나가 됩니다.",
+      "작성자 표시 예제에서 개발자 도구로 Georgia를 뺍니다. Times New Roman이 있다면 다음으로 시도할 수 있습니다. 이 이름도 뺀 뒤 남은 일반 글꼴과 처음 표시를 비교합니다."
+    ],
+    "th": [
+      "แยกแต่ละตัวเลือกด้วยจุลภาคและอัญประกาศ",
+      "จุลภาคเริ่มตัวเลือกถัดไป หากขาดจุลภาคระหว่าง Georgia กับ Times และไม่ได้ใส่อัญประกาศ เบราว์เซอร์อาจอ่านเป็นตระกูลเดียวชื่อ Georgia Times แม้มีทั้งสองฟอนต์แยกกันก็ยังอาจข้ามชื่อรวมที่ไม่มีอยู่ ใส่อัญประกาศครอบชื่อที่มีช่องว่างหรือเครื่องหมายวรรคตอนเพื่อให้เห็นขอบเขตชัดเจน",
+      "อย่าใส่อัญประกาศรอบตระกูลทั่วไปท้ายรายการ คีย์เวิร์ด `serif` ให้เบราว์เซอร์เลือกตระกูลทั่วไป ส่วนสตริง `\"serif\"` ขอฟอนต์ที่มีชื่อว่า serif จริง ๆ การใส่อัญประกาศครอบทั้งรายการก็ทำให้เป็นชื่อเดียวที่รวมจุลภาคด้วย",
+      "ในตัวอย่างชื่อผู้เขียน ลองนำ Georgia ออกผ่านเครื่องมือสำหรับนักพัฒนา หากมี Times New Roman เบราว์เซอร์จะลองเป็นลำดับถัดไปได้ นำชื่อนี้ออกด้วยแล้วเทียบตระกูลทั่วไปที่เหลือกับผลแรก"
+    ],
+    "css": ".byline {\n  font-family: Georgia, \"Times New Roman\", serif;\n}",
+    "html": "<p class=\"byline\">Field notes by Ada Chen</p>",
+    "source": "https://www.w3.org/TR/css-fonts-4/#font-family-name-syntax"
+  },
+  {
+    "id": "mixed-scripts",
+    "en": [
+      "How one line can use several fonts",
+      "Consider a train sign with an English station name, Japanese text and a platform number. The first family may have all the Latin letters and digits but none of the Japanese characters. The browser can draw the supported parts with that family and search later choices for the rest. It tries to keep a base letter and its combining marks together where possible.",
+      "Look at the computed value of `font-family` on each span in the example. Both inherit exactly the same list. The fonts actually drawing the English and Japanese portions can differ. Depending on the machine, neither of the named fonts may be available.",
+      "Mark the language of each phrase correctly. Language can influence the glyphs chosen for characters shared by multiple writing systems. Test real names, accents and punctuation, including a station whose name is long enough to wrap."
+    ],
+    "tw": [
+      "為什麼一行字會用到好幾套字型？",
+      "想像車站指示牌上有英文站名、日文和月台號碼。第一個字型家族可能有全部拉丁字母和數字，卻沒有日文字元。瀏覽器可以用這個家族畫出支援的部分，再從後面的選項找出其他字元。遇到基本字母與組合標記時，瀏覽器也會盡量讓兩者使用同一套字型。",
+      "看看範例中兩個 span 的 `font-family` 計算值。它們繼承了完全相同的清單，實際渲染英文與日文的字型卻可能不同。視裝置而定，兩套具名字型也可能都不存在。",
+      "正確標示每個片語的語言。多種書寫系統共用某個字元時，語言可能影響選用的字形。請用真實名稱、重音符號和標點測試，也要試試站名長到需要折行的情況。"
+    ],
+    "cn": [
+      "为什么一行字会用到好几套字体？",
+      "想象车站指示牌上有英文站名、日文和站台号。第一个字体族可能有全部拉丁字母和数字，却没有日文字符。浏览器可以用这个字体族绘制支持的部分，再从后面的选项中寻找其他字符。遇到基本字母和组合标记时，浏览器也会尽量让两者使用同一套字体。",
+      "看看示例中两个 span 的 `font-family` 计算值。它们继承了完全相同的列表，实际渲染英文和日文的字体却可能不同。视设备而定，两套具名字体也可能都不存在。",
+      "正确标记每个短语的语言。多种书写系统共用某个字符时，语言可能影响选用的字形。请用真实名称、重音符号和标点测试，也要试试站名长到需要换行的情况。"
+    ],
+    "ja": [
+      "1 行に複数のフォントが使われる仕組み",
+      "英語の駅名、日本語、ホームの番号がある案内板を考えます。最初のファミリーにラテン文字と数字がすべてあっても日本語の文字はないかもしれません。ブラウザーは対応する部分をそのファミリーで描き、残りを次の候補から探せます。基底文字と結合記号にはできる限り同じフォントを使います。",
+      "例の二つの span で `font-family` の計算値を確認してください。どちらもまったく同じリストを継承しますが、実際に英語と日本語を描くフォントは異なる場合があります。端末によっては名前で指定したフォントが両方ともないこともあります。",
+      "各部分の言語を正しく指定します。複数の文字体系で共有する文字は言語によって選ばれる字形が変わることがあります。実際の名前、アクセント記号、句読点に加え、折り返すほど長い駅名も試します。"
+    ],
+    "ko": [
+      "한 줄에 여러 글꼴이 쓰이는 과정",
+      "영어 역 이름과 일본어, 승강장 번호가 있는 안내판을 생각해 보세요. 첫 번째 패밀리에 라틴 문자와 숫자가 모두 있지만 일본어 문자는 없을 수 있습니다. 브라우저는 지원하는 부분을 그 패밀리로 그리고 나머지는 다음 후보에서 찾습니다. 기본 문자와 결합 기호는 가능하면 같은 글꼴을 사용합니다.",
+      "예제에서 두 span의 `font-family` 계산값을 확인해 보세요. 둘 다 정확히 같은 목록을 상속받지만 실제로 영어와 일본어를 그리는 글꼴은 다를 수 있습니다. 기기에 따라 이름으로 지정한 두 글꼴 모두 없을 수도 있습니다.",
+      "각 구절에 올바른 언어를 표시합니다. 여러 문자 체계가 공유하는 문자는 언어에 따라 선택되는 글리프가 달라질 수 있습니다. 실제 이름과 악센트, 문장 부호, 줄이 바뀔 만큼 긴 역 이름까지 시험하세요."
+    ],
+    "th": [
+      "หนึ่งบรรทัดใช้หลายฟอนต์ได้อย่างไร",
+      "ลองนึกถึงป้ายรถไฟที่มีชื่อสถานีภาษาอังกฤษ ข้อความญี่ปุ่น และเลขชานชาลา ตระกูลแรกอาจมีอักษรละตินกับตัวเลขครบแต่ไม่มีอักษรญี่ปุ่น เบราว์เซอร์ใช้ตระกูลนั้นวาดส่วนที่รองรับแล้วค้นหาตัวเลือกถัดไปสำหรับส่วนที่เหลือได้ เมื่อทำได้จะใช้ฟอนต์เดียวกันสำหรับตัวอักษรฐานและเครื่องหมายแบบผสม",
+      "ดูค่าที่คำนวณแล้วของ `font-family` ใน span ทั้งสองของตัวอย่าง ทั้งคู่สืบทอดรายการเดียวกันทุกประการ แต่ฟอนต์ที่ใช้วาดภาษาอังกฤษกับญี่ปุ่นจริงอาจต่างกัน บางเครื่องอาจไม่มีฟอนต์ที่ระบุชื่อไว้เลยทั้งคู่",
+      "ระบุภาษาของแต่ละวลีให้ถูกต้อง ภาษาอาจมีผลต่อการเลือกรูปอักษรสำหรับอักขระที่ใช้ร่วมกันหลายระบบการเขียน ทดสอบชื่อจริง เครื่องหมายกำกับเสียง เครื่องหมายวรรคตอน และชื่อสถานีที่ยาวจนต้องตัดบรรทัด"
+    ],
+    "css": ".station-sign {\n  font-family: Arial, \"Yu Gothic\", sans-serif;\n  font-size: 1.25rem;\n}",
+    "html": "<p class=\"station-sign\">\n  <span lang=\"en\">Tokyo Station</span>\n  <span lang=\"ja\">東京駅</span> · 12\n</p>",
+    "source": "https://www.w3.org/TR/css-fonts-4/#cluster-matching"
+  },
+  {
+    "id": "font-source",
+    "en": [
+      "Naming a font and making it available",
+      "A name in the list can match a locally available family or a family registered with `@font-face`. Simply typing the name of a commercial font cannot make the browser download it. For a web font, the registration needs a source that the browser can load, and the family name used on the element must match the name you registered.",
+      "Try a local registration first. The example creates an alias named Ledger Digits for a local copy of Courier New, if available. Its `unicode-range` covers only the ten ASCII digits. In a successful match the numbers can use that face while the letters and colon still use the next family. Count the digits in `09` and `11:48`. If the inspector shows a glyph count for each rendered font, look for six glyphs in Courier New. Remove the range to see whether the letters change too.",
+      "If the local source cannot be used, the whole line can fall back. A range limits which characters are eligible. It cannot add a glyph missing from the font file."
+    ],
+    "tw": [
+      "指定名稱後，瀏覽器去哪找字型？",
+      "清單中的名稱可以對應到本機可用的字型家族，或透過 `@font-face` 註冊的家族。光是輸入商用字型的名稱，瀏覽器不會自動去下載。使用網頁字型時，註冊規則必須提供瀏覽器可載入的來源，元素使用的家族名稱也要和註冊的名稱相符。",
+      "先試試本機註冊。若本機有 Courier New，範例會為它建立名為 Ledger Digits 的別名。`unicode-range` 只涵蓋十個 ASCII 數字。比對成功時，數字可用這套字型，字母和冒號仍交給下一個家族。數數 `09` 和 `11:48` 中的數字。若檢查器能列出各個字型實際渲染的字形數，請看看 Courier New 是否繪製了六個字形。再移除這個範圍，看看字母會不會一起改變。",
+      "若不能使用本機來源，整行都可能改用備援字型。範圍只能限制哪些字元有資格使用這套字型，無法補上字型檔裡缺少的字形。"
+    ],
+    "cn": [
+      "指定名称后，浏览器去哪找字体？",
+      "列表中的名称可以对应本地可用的字体族，或通过 `@font-face` 注册的字体族。仅仅输入商业字体的名称，浏览器不会自动去下载。使用网页字体时，注册规则必须提供浏览器可以加载的来源，元素使用的字体族名称也要与注册的名称一致。",
+      "先尝试本地注册。如果本地有 Courier New，示例会为它创建名为 Ledger Digits 的别名。`unicode-range` 只涵盖十个 ASCII 数字。匹配成功时，数字可以使用这套字体，字母和冒号仍交给下一个字体族。数一数 `09` 和 `11:48` 中的数字。如果检查器能列出各个字体实际渲染的字形数，请看看 Courier New 是否绘制了六个字形。再移除这个范围，看看字母会不会一起改变。",
+      "若不能使用本地来源，整行都可能改用后备字体。范围只能限制哪些字符有资格使用这套字体，无法补上字体文件里缺少的字形。"
+    ],
+    "ja": [
+      "名前を指定したフォントを用意する",
+      "リストの名前は端末で利用できるファミリーや `@font-face` で登録したファミリーに対応します。市販フォントの名前を入力するだけでブラウザーがダウンロードすることはありません。ウェブフォントの登録には読み込み可能なソースが必要で、要素には登録したファミリー名を指定します。",
+      "まずローカルで登録してみます。この例は端末の Courier New が利用できれば Ledger Digits という別名で使えるようにします。`unicode-range` が対象にするのは ASCII 数字 10 個だけです。対応すれば数字にはこの書体、英字とコロンには次のファミリーを使えます。`09` と `11:48` の数字を数えてみましょう。インスペクターにフォントごとのグリフ数が表示されるなら、Courier New で描いたグリフが 6 個あるか調べます。次に範囲指定を外して英字も変わるか確認します。",
+      "ローカルのソースが使えない場合は行全体が代替フォントになることもあります。範囲は対象文字を制限するもので、ファイルにないグリフを追加することはできません。"
+    ],
+    "ko": [
+      "글꼴 이름과 실제 사용 가능 여부",
+      "목록의 이름은 로컬에서 쓸 수 있는 패밀리나 `@font-face`로 등록한 패밀리와 일치할 수 있습니다. 상용 글꼴 이름을 적기만 해서는 브라우저가 다운로드하지 않습니다. 웹 글꼴은 등록할 때 브라우저가 로드할 수 있는 소스가 필요하며 요소에 쓰는 패밀리 이름이 등록한 이름과 일치해야 합니다.",
+      "먼저 로컬 등록을 시도해 보세요. 이 예제는 로컬에 Courier New가 있다면 Ledger Digits라는 별칭으로 사용합니다. `unicode-range`는 ASCII 숫자 열 개만 포함합니다. 일치하면 숫자에는 이 서체를 쓰고 영문자와 콜론에는 다음 패밀리를 쓸 수 있습니다. `09`와 `11:48`에 있는 숫자를 세어 보세요. 검사기에서 글꼴별로 렌더링한 글리프 수를 볼 수 있다면 Courier New로 그린 글리프가 여섯 개인지 확인하세요. 그다음 범위를 제거하고 영문자도 바뀌는지 보세요.",
+      "로컬 소스를 사용할 수 없으면 줄 전체에 대체 글꼴이 쓰일 수 있습니다. 범위는 대상 문자만 제한합니다. 글꼴 파일에 없는 글리프를 추가할 수는 없습니다."
+    ],
+    "th": [
+      "ตั้งชื่อฟอนต์และทำให้ใช้งานได้",
+      "ชื่อในรายการอาจตรงกับตระกูลที่มีในเครื่องหรือลงทะเบียนผ่าน `@font-face` การพิมพ์ชื่อฟอนต์เชิงพาณิชย์อย่างเดียวไม่ได้ทำให้เบราว์เซอร์ดาวน์โหลดฟอนต์ สำหรับเว็บฟอนต์ กฎลงทะเบียนต้องมีแหล่งที่เบราว์เซอร์โหลดได้ และชื่อตระกูลบนองค์ประกอบต้องตรงกับชื่อที่ลงทะเบียน",
+      "ลองลงทะเบียนจากเครื่องก่อน ตัวอย่างตั้งชื่อแทนว่า Ledger Digits ให้ Courier New ในเครื่องหากมีอยู่ ช่วง `unicode-range` ครอบคลุมเฉพาะตัวเลข ASCII สิบตัว หากพบฟอนต์ ตัวเลขจะใช้แบบนั้นได้ ส่วนตัวอักษรและทวิภาคยังใช้ตระกูลถัดไป ลองนับตัวเลขใน `09` กับ `11:48` หากเครื่องมือตรวจสอบแสดงจำนวนรูปอักษรที่แต่ละฟอนต์เรนเดอร์ ให้ดูว่า Courier New วาดรูปอักษรหกตัวหรือไม่ จากนั้นเอาช่วงออกแล้วดูว่าตัวอักษรเปลี่ยนด้วยหรือไม่",
+      "หากใช้แหล่งในเครื่องไม่ได้ ทั้งบรรทัดอาจใช้ฟอนต์สำรอง ช่วงอักขระเพียงจำกัดว่าอักขระใดมีสิทธิ์ใช้ฟอนต์นี้ ไม่สามารถเพิ่มรูปอักษรที่ไม่มีในไฟล์ได้"
+    ],
+    "css": "@font-face {\n  font-family: \"Ledger Digits\";\n  src: local(\"Courier New\");\n  unicode-range: U+0030-0039;\n}\n\n.departure {\n  font-family: \"Ledger Digits\", system-ui, sans-serif;\n}",
+    "html": "<p class=\"departure\">Gate 09 · 11:48</p>",
+    "source": "https://www.w3.org/TR/css-fonts-4/#unicode-range-desc"
+  },
+  {
+    "id": "weight-and-style",
+    "en": [
+      "Why a bold request can stay in one family",
+      "Suppose you list two families. The first supplies a regular face with the letters you need. The second supplies a bold face. Asking for `font-weight: 700` does not normally send the browser straight to the second family. It first looks for a suitable face within the first family. A nearby weight or a synthesized bold treatment can appear instead.",
+      "If the same paragraph looks right until you emphasize a phrase, inspect the registered weights and styles of the first family. A separate italic file should be registered under that same family with `font-style: italic` when it is intended to serve italic requests. Giving each face an unrelated family name makes it harder for the matching algorithm to find the intended variation."
+    ],
+    "tw": [
+      "要求粗體時，為何仍用第一個家族？",
+      "假設清單有兩個字型家族。第一個提供一般字重，包含你需要的字母。第二個提供粗體。要求 `font-weight: 700` 時，瀏覽器通常不會直接跳到第二個家族，而會先在第一個家族裡找合適的字型。結果可能是接近的字重，也可能是合成的粗體。",
+      "若同一段文字直到強調某個片語才顯得不對，請檢查第一個家族註冊的字重和樣式。獨立的斜體檔若用來回應斜體要求，就應該在相同家族下以 `font-style: italic` 註冊。若每個字型都另取無關的家族名稱，比對演算法較難找到預期的變化。"
+    ],
+    "cn": [
+      "请求粗体时，为什么仍用第一个字体族？",
+      "假设列表有两个字体族。第一个提供常规字重，包含你需要的字母。第二个提供粗体。请求 `font-weight: 700` 时，浏览器通常不会直接跳到第二个字体族，而会先在第一个字体族中寻找合适的字体。结果可能是接近的字重，也可能是合成的粗体。",
+      "若同一段文字直到强调某个短语才显得不对，请检查第一个字体族注册的字重和样式。独立的斜体文件如果用来响应斜体请求，就应该在相同字体族下以 `font-style: italic` 注册。如果每个字体都另取无关的字体族名称，匹配算法就较难找到预期的变化。"
+    ],
+    "ja": [
+      "太字でも同じファミリーを使う理由",
+      "二つのファミリーを並べたとします。最初のファミリーには必要な文字を含む通常の太さの書体があり、次のファミリーには太字があります。`font-weight: 700` を指定しても、ブラウザーは通常すぐに 2 番目には移りません。まず最初のファミリーの中で適切な書体を探します。近い太さや合成された太字になることがあります。",
+      "段落の中で強調した部分だけに違和感があれば、最初のファミリーに登録した太さとスタイルを確認します。別ファイルのイタリックを斜体の指定に使うなら、同じファミリーに `font-style: italic` で登録します。各書体に別々のファミリー名を付けると、意図した書体を選びにくくなります。"
+    ],
+    "ko": [
+      "굵은 글씨가 같은 패밀리에 남는 이유",
+      "두 패밀리를 나열했다고 가정합니다. 첫 번째 패밀리에 필요한 문자를 가진 보통 굵기의 서체가 있고 둘째 패밀리에 굵은 서체가 있습니다. `font-weight: 700`을 요청해도 브라우저는 보통 곧바로 두 번째 패밀리로 넘어가지 않습니다. 첫 번째 패밀리 안에서 먼저 알맞은 서체를 찾습니다. 가까운 굵기나 합성한 굵은 글씨가 나올 수 있습니다.",
+      "같은 문단에서 특정 구절을 강조할 때만 어색하다면 첫 번째 패밀리에 등록한 굵기와 스타일을 확인하세요. 별도의 이탤릭 파일을 이탤릭 요청에 사용하려면 같은 패밀리에 `font-style: italic`으로 등록합니다. 각 서체에 무관한 패밀리 이름을 붙이면 원하는 변형을 찾기 어려워집니다."
+    ],
+    "th": [
+      "ทำไมเมื่อขอตัวหนาจึงยังใช้ตระกูลเดิม",
+      "สมมติว่าระบุสองตระกูล ตระกูลแรกมีแบบปกติที่มีตัวอักษรครบ ส่วนตระกูลที่สองมีตัวหนา เมื่อขอ `font-weight: 700` เบราว์เซอร์มักไม่ข้ามไปตระกูลที่สองทันที แต่จะหาแบบอักษรที่เหมาะในตระกูลแรกก่อน จึงอาจเห็นน้ำหนักใกล้เคียงหรือตัวหนาที่เบราว์เซอร์สังเคราะห์ขึ้น",
+      "ถ้าย่อหน้าดูปกติจนกระทั่งเน้นบางวลี ให้ตรวจน้ำหนักและรูปแบบที่ลงทะเบียนในตระกูลแรก ไฟล์ตัวเอียงที่แยกออกมาสำหรับใช้เมื่อขอตัวเอียงควรลงทะเบียนในตระกูลเดียวกันด้วย `font-style: italic` การแยกทุกแบบอักษรไปใช้ชื่อตระกูลที่ไม่เกี่ยวกันทำให้หาแบบที่ต้องการได้ยากขึ้น"
+    ],
+    "source": "https://www.w3.org/TR/css-fonts-4/#font-matching-algorithm"
+  },
+  {
+    "id": "preset-families",
+    "en": [
+      "Decide who maintains the fallback list",
+      "For a product screen that follows the project theme, put `font-sans` on the surrounding panel and `font-mono` only on the sample code. The preset uses the theme values `--font-family-sans` and `--font-family-mono`. These provide ordered family lists, so a project can replace the choices in one place without editing every label.",
+      "Compare the computed lists with the single generic in the experiment. If you want to demonstrate the browser’s own generic mapping, keep the direct declaration used there. If you are testing the product, use the same theme values that will reach readers. A sample viewed with one generic family can conceal a missing character in the team’s preferred font."
+    ],
+    "tw": [
+      "決定由誰維護備援清單",
+      "產品畫面若跟隨專案主題，可在外層面板使用 `font-sans`，只對範例程式碼使用 `font-mono`。預設集採用主題值 `--font-family-sans` 和 `--font-family-mono`。它們提供依序排列的字型清單，專案可集中修改選項，無須逐一編輯每個標籤。",
+      "將計算後的清單與實驗中的單一通用字型家族比較。若要示範瀏覽器本身如何對應通用字型，請保留實驗中的直接宣告。若測試的是產品，請採用讀者實際會用到的主題值。只用通用字型看範例，可能發現不了團隊首選字型缺少某個字元。"
+    ],
+    "cn": [
+      "决定由谁维护后备列表",
+      "产品界面如果跟随项目主题，可在外层面板使用 `font-sans`，只对示例代码使用 `font-mono`。预设采用主题值 `--font-family-sans` 和 `--font-family-mono`。它们提供按顺序排列的字体列表，项目可以集中修改选项，无需逐一编辑每个标签。",
+      "将计算后的列表与实验中的单个通用字体族对比。若要演示浏览器本身如何映射通用字体，请保留实验中的直接声明。如果测试的是产品，请采用读者实际会用到的主题值。只用通用字体查看示例，可能发现不了团队首选字体缺少某个字符。"
+    ],
+    "ja": [
+      "代替フォントのリストをどこで管理するか",
+      "プロジェクトのテーマに従う画面では、外側のパネルに `font-sans`、サンプルコードにだけ `font-mono` を使います。プリセットが参照するテーマの値は `--font-family-sans` と `--font-family-mono` です。優先順に並べたリストを一か所で変更できるため、個々のラベルを編集する必要がありません。",
+      "計算後のリストと実験で使った単独の総称ファミリーを比べます。ブラウザーがどのフォントを割り当てるかを示す場合は実験の直接指定を残します。製品を検証するなら読者に届くテーマの値を使います。総称ファミリーだけでサンプルを見ると、チームが第一候補にしたフォントの文字不足を見落とすことがあります。"
+    ],
+    "ko": [
+      "대체 글꼴 목록을 관리할 곳 정하기",
+      "프로젝트 테마를 따르는 제품 화면에서는 바깥 패널에 `font-sans`를 쓰고 예제 코드에만 `font-mono`를 적용합니다. 프리셋은 테마 값 `--font-family-sans`와 `--font-family-mono`를 사용합니다. 순서대로 정해진 글꼴 목록을 제공하므로 프로젝트에서 모든 레이블을 고치지 않고 한곳에서 후보를 바꿀 수 있습니다.",
+      "계산된 목록을 실험의 단일 일반 패밀리와 비교합니다. 브라우저가 일반 패밀리에 어떤 글꼴을 대응시키는지 보여 주려면 실험의 직접 선언을 유지합니다. 제품을 시험할 때는 실제로 독자에게 전달할 테마 값을 씁니다. 일반 패밀리 하나로만 예제를 보면 팀이 우선 선택한 글꼴에 없는 문자를 놓칠 수 있습니다."
+    ],
+    "th": [
+      "กำหนดว่าจะดูแลรายการฟอนต์สำรองที่ใด",
+      "หน้าจอที่ใช้ธีมของโครงการอาจกำหนด `font-sans` ที่แผงด้านนอกและ `font-mono` เฉพาะโค้ดตัวอย่าง พรีเซ็ตใช้ค่าธีม `--font-family-sans` และ `--font-family-mono` ซึ่งเก็บรายชื่อตระกูลตามลำดับ โครงการจึงเปลี่ยนตัวเลือกได้จากจุดเดียวโดยไม่ต้องแก้ทุกป้าย",
+      "เปรียบเทียบรายการที่คำนวณแล้วกับตระกูลทั่วไปเพียงตัวเดียวในตัวอย่าง หากต้องการสาธิตว่าเบราว์เซอร์เลือกฟอนต์ใดสำหรับตระกูลทั่วไป ให้ใช้การประกาศตรงแบบในตัวอย่าง หากกำลังทดสอบผลิตภัณฑ์ ให้ใช้ค่าธีมที่ผู้อ่านจะได้รับจริง การดูตัวอย่างด้วยตระกูลทั่วไปอย่างเดียวอาจทำให้ไม่พบว่าฟอนต์ตัวเลือกแรกของทีมขาดอักขระบางตัว"
+    ],
+    "classes": "font-sans font-mono"
+  },
+  {
+    "id": "loading-window",
+    "en": [
+      "Check the first visit as well as the second",
+      "A fast reload can hide a font problem because the preferred file is already cached. Disable the cache in developer tools and load a page with a web font on a slower connection. Take note of the last word on a heading’s first line and the position of the control immediately below it. Compare both again when the download finishes.",
+      "A face registered with `font-display: swap` permits a fallback to appear after a very short block period and can replace it when the requested face loads. Different character widths may change the line count. Choose a fallback with similar metrics and leave room for the extra line in the layout. A fixed height can turn that temporary difference into missing text."
+    ],
+    "tw": [
+      "首訪和再次載入都要檢查",
+      "快速重新載入可能掩蓋字型問題，因為首選檔案已在快取裡。在開發者工具停用快取，模擬較慢的連線，載入使用網頁字型的頁面。記下標題第一行的最後一個字，以及緊接在下方的控制項位置。下載完成後再比對一次。",
+      "以 `font-display: swap` 註冊字型，經過很短的阻擋期後可先顯示備援字型，待指定字型載入再替換。字寬差異可能改變行數。請選擇尺寸特性相近的備援字型，並替可能增加的一行預留空間。固定高度可能讓暫時的差異變成看不到的文字。"
+    ],
+    "cn": [
+      "首次访问和再次加载都要检查",
+      "快速重新加载可能掩盖字体问题，因为首选文件已经在缓存里。在开发者工具中禁用缓存，模拟较慢的连接，加载使用网页字体的页面。记下标题第一行的最后一个词，以及紧接在下方的控件位置。下载完成后再对比一次。",
+      "用 `font-display: swap` 注册字体，经过很短的阻塞期后可以先显示后备字体，等指定字体加载再替换。字宽差异可能改变行数。请选择度量特征相近的后备字体，并给可能增加的一行留出空间。固定高度可能让暂时的差异变成文字缺失。"
+    ],
+    "ja": [
+      "初回の表示と再読み込みを両方確認する",
+      "素早く再読み込みすると第一候補のファイルがキャッシュにあるため、問題を見落とすことがあります。開発者ツールでキャッシュを無効にし、低速回線でウェブフォントを使うページを読み込みます。見出しの 1 行目の最後の単語と、そのすぐ下の操作部品の位置を記録します。ダウンロード完了後に両方を比べます。",
+      "`font-display: swap` で登録した書体は、ごく短いブロック期間のあとに代替フォントを表示し、指定した書体が読み込まれたときに置き換えられます。文字幅の違いで行数が変わる場合があります。寸法の近い代替フォントを選び、もう 1 行分の余裕を持たせます。高さを固定すると一時的な違いで文字が隠れることがあります。"
+    ],
+    "ko": [
+      "첫 방문과 재방문 모두 확인하기",
+      "빠르게 새로고침하면 우선순위가 높은 파일이 이미 캐시되어 있어 글꼴 문제를 놓칠 수 있습니다. 개발자 도구에서 캐시를 끄고 느린 연결로 웹 글꼴 페이지를 로드합니다. 제목 첫 줄의 마지막 단어와 그 바로 아래 조작 요소의 위치를 기록합니다. 다운로드가 끝난 뒤 둘 다 다시 비교합니다.",
+      "`font-display: swap`으로 등록한 서체는 아주 짧은 차단 기간이 지나면 대체 글꼴을 보여 주다가 요청한 서체가 로드될 때 바꿀 수 있습니다. 글자 너비가 달라지면 줄 수도 바뀔 수 있습니다. 치수가 비슷한 대체 글꼴을 고르고 한 줄이 늘어날 여유를 두세요. 높이를 고정하면 일시적인 차이 때문에 텍스트가 가려질 수 있습니다."
+    ],
+    "th": [
+      "ตรวจทั้งการเข้าครั้งแรกและครั้งถัดไป",
+      "การโหลดซ้ำอย่างรวดเร็วอาจซ่อนปัญหาฟอนต์เพราะไฟล์ตัวเลือกแรกอยู่ในแคชแล้ว ปิดแคชในเครื่องมือสำหรับนักพัฒนาและโหลดหน้าที่ใช้เว็บฟอนต์ด้วยการเชื่อมต่อช้า จดคำสุดท้ายของบรรทัดแรกในหัวข้อกับตำแหน่งตัวควบคุมที่อยู่ถัดลงไป เปรียบเทียบทั้งสองอย่างอีกครั้งเมื่อดาวน์โหลดเสร็จ",
+      "ฟอนต์ที่ลงทะเบียนด้วย `font-display: swap` อนุญาตให้แสดงฟอนต์สำรองหลังช่วงบล็อกสั้นมาก แล้วเปลี่ยนเมื่อโหลดฟอนต์ที่ขอเสร็จ ความกว้างตัวอักษรที่ต่างกันอาจทำให้จำนวนบรรทัดเปลี่ยน เลือกฟอนต์สำรองที่มีค่าวัดใกล้กันและเผื่อพื้นที่สำหรับบรรทัดที่อาจเพิ่มมา ความสูงคงที่อาจทำให้ความต่างชั่วคราวนี้ซ่อนข้อความบางส่วน"
+    ],
+    "source": "https://www.w3.org/TR/css-fonts-4/#font-display-desc"
+  },
+  {
+    "id": "find-the-face",
+    "en": [
+      "Trace an unexpected typeface",
+      "Start with the smallest element that contains the unexpected character. In a browser that lists rendered fonts, compare that report with the computed family list. If most letters use the intended face but a currency symbol uses another, look at the font’s character coverage and any range on its registration. If every letter uses a fallback, check the family name and the font request in the network panel.",
+      "Next inspect declarations directly on the element. A later `font` shorthand can replace the entire list. A button can also have a font rule of its own. Try `font-family: inherit` on the button and compare its text with the adjacent label before deciding to change a page-wide rule."
+    ],
+    "tw": [
+      "追查出乎預期的字型",
+      "先找出包含異常字元的最小元素。若瀏覽器能列出實際渲染的字型，請和計算後的家族清單比較。若多數字母都用指定字型，只有貨幣符號不同，請檢查字型包含的字元以及註冊時設定的範圍。若全部字母都用備援字型，請檢查家族名稱和網路面板中的字型請求。",
+      "接著檢查元素本身的宣告。後面的 `font` 簡寫可能替換整份清單。按鈕也可能有自己的字型規則。先在按鈕試用 `font-family: inherit`，比較它和旁邊標籤的文字，再決定是否修改整頁的規則。"
+    ],
+    "cn": [
+      "排查不符合预期的字体",
+      "先找出包含异常字符的最小元素。如果浏览器能列出实际渲染的字体，请与计算后的字体族列表对比。若大部分字母都用指定字体，只有货币符号不同，请检查字体包含的字符以及注册时设置的范围。若全部字母都用后备字体，请检查字体族名称和网络面板中的字体请求。",
+      "接着检查元素本身的声明。后面的 `font` 简写可能替换整个列表。按钮也可能有自己的字体规则。先在按钮上试用 `font-family: inherit`，比较它和旁边标签的文字，再决定是否修改整页的规则。"
+    ],
+    "ja": [
+      "意図しない書体の原因をたどる",
+      "問題の文字を含む最小の要素から始めます。実際に描画したフォントを一覧にできるブラウザーなら、計算後のファミリーリストと比べます。大部分の文字は意図した書体で通貨記号だけが違うなら、フォントの収録文字や登録時の範囲を確認します。すべて代替フォントならファミリー名とネットワークパネルのフォント要求を調べます。",
+      "次に要素自体の宣言を調べます。あとの `font` 一括指定がリスト全体を置き換える場合があります。ボタンにも独自のフォント指定があることがあります。ページ全体の規則を変える前にボタンで `font-family: inherit` を試し、隣のラベルと文字を比べます。"
+    ],
+    "ko": [
+      "예상과 다른 서체 추적하기",
+      "문제의 문자가 들어 있는 가장 작은 요소부터 시작합니다. 실제 렌더링한 글꼴을 보여 주는 브라우저라면 그 목록과 계산된 패밀리 목록을 비교합니다. 대부분의 글자는 원하는 서체인데 통화 기호만 다르다면 글꼴이 지원하는 문자와 등록할 때 제한한 범위를 확인합니다. 모두 대체 글꼴이라면 패밀리 이름과 네트워크 패널의 글꼴 요청을 확인합니다.",
+      "이어서 요소 자체에 적용된 선언을 살펴봅니다. 뒤의 `font` 단축 속성이 목록 전체를 바꿀 수 있습니다. 버튼에도 자체 글꼴 규칙이 있을 수 있습니다. 페이지 전체 규칙을 바꾸기 전에 버튼에 `font-family: inherit`을 적용해 옆 레이블과 비교합니다."
+    ],
+    "th": [
+      "ตามหาสาเหตุของแบบอักษรที่ไม่คาดคิด",
+      "เริ่มจากองค์ประกอบเล็กที่สุดที่มีอักขระนั้น หากเบราว์เซอร์แสดงรายการฟอนต์ที่เรนเดอร์จริง ให้เทียบกับรายการตระกูลที่คำนวณแล้ว ถ้าตัวอักษรส่วนใหญ่ใช้แบบที่ต้องการแต่สัญลักษณ์สกุลเงินใช้แบบอื่น ให้ตรวจอักขระที่ฟอนต์รองรับและช่วงที่จำกัดตอนลงทะเบียน หากทุกตัวใช้ฟอนต์สำรอง ให้ตรวจชื่อตระกูลและคำขอฟอนต์ในแผงเครือข่าย",
+      "ต่อมาตรวจการประกาศบนองค์ประกอบนั้นโดยตรง รูปย่อ `font` ที่ตามมาอาจแทนที่รายการทั้งหมด ปุ่มก็อาจมีกฎฟอนต์ของตัวเอง ลองใช้ `font-family: inherit` กับปุ่มแล้วเทียบข้อความกับป้ายข้าง ๆ ก่อนตัดสินใจเปลี่ยนกฎทั้งหน้า"
+    ],
+    "css": ".upload {\n  font-family: Georgia, serif;\n}\n\n.upload button {\n  font-family: inherit;\n}",
+    "html": "<div class=\"upload\">\n  Selected file <button type=\"button\">Change file</button>\n</div>"
+  }
+]

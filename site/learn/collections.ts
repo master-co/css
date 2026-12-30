@@ -53,7 +53,7 @@ import batch51 from './type/text-diagnostics.json' with { type: 'json' }
 import batch52 from './type/wrapping.json' with { type: 'json' }
 
 // A static list works in Astro's SSR bundle and in the Node export scripts.
-// The filename is also the source link for each article in the collection.
+// The collection path also identifies the subject area of each chapter file.
 export const collections: [string, unknown[]][] = [
   ['effects/animation.json', batch0],
   ['effects/border.json', batch1],

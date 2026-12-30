@@ -1,0 +1,221 @@
+[
+  {
+    "id": "count-lines",
+    "en": [
+      "How many lines do three columns have?",
+      "Three columns have four boundary lines. In a left-to-right row the first line is at the left edge and the fourth is at the right edge. A range from line two to line four covers the second and third columns. Subtract the starting number from the ending number to get the count when both are positive and increasing.",
+      "In the preview the two `4px` gaps leave `192px` for the three columns. Each is `64px` wide. A two-column item would occupy `132px` including the internal gutter. A spans all three with `1 / -1`, so its area covers the full `200px` and B can no longer fit beside it.",
+      "Select `2 / 4` and look at the empty first cell. B still starts on the next row. The default placement cursor already moved past that opening when it placed A. In the shared styles try `grid-auto-flow: row dense` on the container. B can now fill the opening, so it appears before A when you scan the row."
+    ],
+    "tw": [
+      "三欄有幾條格線？",
+      "三欄有四條邊界格線。在由左至右排列的網格中，第一條在左緣，第四條在右緣。從第二條到第四條的範圍會覆蓋第二欄和第三欄。當兩個編號都是正數，且終點大於起點時，用終點減去起點就能算出欄數。",
+      "預覽中的兩道 `4px` 間距扣除後，三欄可分配 `192px`，每欄寬 `64px`。跨兩欄的項目包含中間的間距，會佔 `132px`。A 採用 `1 / -1` 跨滿三欄，區域覆蓋完整的 `200px`，B 就無法再排在旁邊。",
+      "選擇 `2 / 4`，留意空著的第一格。B 依然從下一列開始，因為預設的配置游標放好 A 時，已經越過那個空位。試著在共用樣式替容器加上 `grid-auto-flow: row dense`。B 就能補進第一格，沿著這一列閱讀時會先看到 B。"
+    ],
+    "cn": [
+      "三列有几条网格线？",
+      "三列有四条边界线。在从左向右排列的网格中，第一条在左边缘，第四条在右边缘。从第二条到第四条的范围覆盖第二列和第三列。当两个编号都是正数且终点大于起点时，用终点减去起点就能算出列数。",
+      "预览中减去两道 `4px` 间距后，三列可分配 `192px`，每列宽 `64px`。跨两列的项包含中间的间距，会占 `132px`。A 使用 `1 / -1` 跨满三列，区域覆盖完整的 `200px`，B 就无法再排在旁边。",
+      "选择 `2 / 4`，留意空着的第一格。B 仍从下一行开始，因为默认的放置游标排好 A 时，已经越过那个空位。试着在共用样式中为容器添加 `grid-auto-flow: row dense`。B 就能补进第一格，沿着这一行阅读时会先看到 B。"
+    ],
+    "ja": [
+      "3 列のグリッド線は何本か",
+      "3 列の境界には 4 本の線があります。左から右に並ぶグリッドでは最初の線が左端、4 本目が右端です。線 2 から線 4 までの範囲は 2 列目と 3 列目を覆います。どちらも正の番号で終端のほうが大きい場合、終端から始端の番号を引くと列数が分かります。",
+      "プレビューでは `4px` の溝 2 つを引くと 3 列に `192px` 残り、各列は `64px` です。2 列分のアイテムは中の溝も含めて `132px` になります。A は `1 / -1` で 3 列にまたがり、領域が全幅 `200px` を占めるので、B が隣に入る余地はありません。",
+      "`2 / 4` にして最初の空きセルを見ます。B はやはり次の行から始まります。既定の配置カーソルは A を置いた時点でその空きを通り過ぎています。共通スタイルでコンテナーに `grid-auto-flow: row dense` を追加してみましょう。B がそのセルに入るので、行を順に読むと B が先に見えます。"
+    ],
+    "ko": [
+      "열 세 개에는 선이 몇 개일까?",
+      "세 열의 경계선은 네 개입니다. 왼쪽에서 오른쪽으로 읽는 행에서는 첫 선이 왼쪽 가장자리이고 네 번째 선은 오른쪽 가장자리입니다. 두 번째 선에서 네 번째 선까지의 범위는 둘째 열과 셋째 열을 덮습니다. 두 번호가 양수이고 끝 번호가 더 크면 끝 번호에서 시작 번호를 빼 열 수를 구할 수 있습니다.",
+      "미리 보기에서는 `4px` 간격 두 개를 빼면 세 열에 `192px`이 남습니다. 각 열의 너비는 `64px`입니다. 두 열에 걸친 항목은 안쪽 간격을 합쳐 `132px`을 차지합니다. A는 `1 / -1`로 세 열에 걸쳐 전체 `200px`을 차지하므로 B는 옆에 들어갈 수 없습니다.",
+      "`2 / 4`를 선택하고 비어 있는 첫 셀을 보세요. B는 여전히 다음 행에서 시작합니다. 기본 배치 커서가 A를 놓을 때 이미 그 빈자리를 지났기 때문입니다. 공통 스타일에서 컨테이너에 `grid-auto-flow: row dense`를 추가해 보세요. 이제 B가 첫 셀을 채워 행을 따라 읽으면 B가 먼저 보입니다."
+    ],
+    "th": [
+      "สามคอลัมน์มีเส้นกริดกี่เส้น",
+      "สามคอลัมน์มีเส้นขอบเขตสี่เส้น ในแถวที่อ่านจากซ้ายไปขวา เส้นแรกอยู่ขอบซ้ายและเส้นที่สี่อยู่ขอบขวา ช่วงเส้นสองถึงเส้นสี่ครอบคอลัมน์ที่สองและสาม เมื่อทั้งสองหมายเลขเป็นบวกและเลขท้ายมากกว่า ให้นำเลขท้ายลบเลขต้นเพื่อหาจำนวนคอลัมน์",
+      "ในตัวอย่าง หักช่องคั่นสองช่องกว้างช่องละ `4px` แล้วเหลือ `192px` ให้สามคอลัมน์ แต่ละคอลัมน์กว้าง `64px` รายการที่คร่อมสองคอลัมน์จะใช้ `132px` รวมช่องคั่นด้านใน A ใช้ `1 / -1` คร่อมทั้งสามคอลัมน์จึงกว้างเต็ม `200px` และ B ไม่สามารถอยู่ข้างกันได้",
+      "เลือก `2 / 4` แล้วดูเซลล์แรกที่ว่างอยู่ B ยังขึ้นแถวใหม่เพราะตอนวาง A เคอร์เซอร์ตามค่าเริ่มต้นผ่านช่องว่างนั้นไปแล้ว ลองเพิ่ม `grid-auto-flow: row dense` ให้คอนเทนเนอร์ในสไตล์ที่ใช้ร่วมกัน B จะเข้าไปอยู่ในเซลล์แรก เมื่ออ่านตามแถวจึงเห็น B ก่อน A"
+    ],
+    "source": "https://www.w3.org/TR/css-grid-2/#grid-line-concept"
+  },
+  {
+    "id": "edge-or-count",
+    "keys": [
+      "auto",
+      "2",
+      "span 2",
+      "2 / span 2",
+      "span 2 / -1",
+      "1 / -1"
+    ],
+    "en": [
+      "Specify a boundary, a span or both",
+      "Leave both column edges to placement. The usual span is one column.",
+      "Start on line two with an automatic end. This normally produces a single-column item in column two.",
+      "Request a width of two columns wherever space is available. In Master CSS `grid-col-span(2)` leaves the starting column open.",
+      "Anchor the start at line two and use the next two columns. A narrow template may have to add a column to meet this request.",
+      "Anchor the end at the last explicit line and cover the two columns before it. Useful for a subtotal that stays against the trailing edge.",
+      "Cover the explicit grid from the first line to the last, even if the number of columns changes."
+    ],
+    "tw": [
+      "指定邊界、跨距或兩者",
+      "兩條欄格線都交給配置演算法決定，通常佔一欄。",
+      "從第二條格線開始，終點自動決定。通常會在第二欄佔一欄。",
+      "在放得下的地方佔兩欄。Master CSS 的 `grid-col-span(2)` 讓起始欄保持自動。",
+      "固定從第二條格線開始，接著佔兩欄。較窄的範本可能得新增一欄才能滿足這個要求。",
+      "固定在最後一條明確格線結束，往前佔兩欄。適合需要靠終點排列的小計。",
+      "從明確網格的第一條格線跨到最後一條，欄數改變時仍能跨滿。"
+    ],
+    "cn": [
+      "指定边界、跨度或两者",
+      "两条列网格线都交给放置算法决定，通常占一列。",
+      "从第二条网格线开始，终点自动决定。通常会在第二列占一列。",
+      "在能放下的位置占两列。Master CSS 的 `grid-col-span(2)` 让起始列保持自动。",
+      "固定从第二条网格线开始，接着占两列。较窄的模板可能要新增一列才能满足这个要求。",
+      "固定在最后一条显式网格线结束，往前占两列。适合需要靠终点排列的小计。",
+      "从显式网格的第一条网格线跨到最后一条，列数变化时仍能跨满。"
+    ],
+    "ja": [
+      "境界と列数の指定を選ぶ",
+      "列の両端を自動配置に任せます。通常は 1 列を使います。",
+      "線 2 から始まり終端は自動です。通常は 2 列目の 1 列分を使います。",
+      "入る場所で 2 列分を確保します。Master CSS の `grid-col-span(2)` は開始列を自動にします。",
+      "線 2 から始めて 2 列分を使います。狭いテンプレートでは必要な列が追加されることがあります。",
+      "最後の明示的な線で終わり、手前の 2 列を使います。終端側に揃える小計に便利です。",
+      "明示的なグリッドの最初から最後の線までに広げます。列数が変わっても全列にまたがります。"
+    ],
+    "ko": [
+      "경계나 열 개수 또는 둘 다 지정하기",
+      "두 열 경계를 배치 알고리즘에 맡깁니다. 보통 한 열을 차지합니다.",
+      "두 번째 선에서 시작하고 끝은 자동입니다. 보통 두 번째 열 한 칸을 차지합니다.",
+      "공간이 있는 곳에서 두 열을 요청합니다. Master CSS의 `grid-col-span(2)`는 시작 열을 자동으로 둡니다.",
+      "두 번째 선에서 시작해 두 열에 걸칩니다. 좁은 템플릿이라면 이 요청을 처리하려고 열을 추가할 수 있습니다.",
+      "마지막 명시적 선에 끝을 고정하고 그 앞 두 열을 씁니다. 끝에 붙이는 소계에 유용합니다.",
+      "명시적 그리드의 첫 선에서 마지막 선까지 차지합니다. 열 개수가 바뀌어도 전체에 걸칩니다."
+    ],
+    "th": [
+      "ระบุขอบเขต จำนวนคอลัมน์ หรือทั้งคู่",
+      "ให้การวางอัตโนมัติกำหนดขอบคอลัมน์ทั้งสองด้าน โดยปกติจะใช้หนึ่งคอลัมน์",
+      "เริ่มที่เส้นสองแล้วให้จุดจบเป็นอัตโนมัติ ปกติจะใช้คอลัมน์ที่สองเพียงคอลัมน์เดียว",
+      "ขอสองคอลัมน์ในตำแหน่งที่มีที่พอ ใน Master CSS ใช้ `grid-col-span(2)` เพื่อให้เลือกคอลัมน์เริ่มต้นอัตโนมัติ",
+      "ตรึงจุดเริ่มที่เส้นสองแล้วใช้สองคอลัมน์ถัดไป เทมเพลตแคบอาจต้องสร้างคอลัมน์เพิ่มตามคำขอนี้",
+      "ตรึงจุดจบที่เส้นสุดท้ายของกริดที่กำหนดไว้ แล้วใช้สองคอลัมน์ก่อนหน้า เหมาะกับยอดย่อยที่ต้องอยู่ชิดด้านท้าย",
+      "คร่อมตั้งแต่เส้นแรกถึงเส้นสุดท้ายของกริดที่กำหนดไว้ แม้จำนวนคอลัมน์จะเปลี่ยน"
+    ],
+    "classes": "grid-col-span(2)",
+    "source": "https://www.w3.org/TR/css-grid-2/#placement-shorthands"
+  },
+  {
+    "id": "span-at-narrow-width",
+    "en": [
+      "Keep a street address on its own row",
+      "In a delivery form, the city and postal code can share a row when space allows. The street address needs a full row at both sizes. Give the address `1 / -1` once. The narrow template has one column, so it uses one. The wide template has two, so it uses two.",
+      "Replace that range temporarily with `span 2` and look at the narrow form. The item still requests two columns even when the template declares just one. The browser can create an extra implicit column, squeezing or displacing the fields below.",
+      "Keep the placement on the label that is the direct grid child. Applying it to the input inside that label leaves the label’s column unchanged."
+    ],
+    "tw": [
+      "讓街道地址獨佔一列",
+      "寄送表單在空間足夠時，可以讓城市和郵遞區號共用一列。街道地址在兩種尺寸下都需要完整的一列。只要替地址設定一次 `1 / -1`。窄版範本只有一欄，就佔一欄。寬版有兩欄，就佔兩欄。",
+      "暫時把範圍改為 `span 2`，看看窄版表單。即使範本只明確指定一欄，項目仍然要求兩欄。瀏覽器可能建立額外的隱含欄，把下面的欄位擠窄或移到別處。",
+      "把配置規則放在網格的直接子元素 label 上。若放在 label 裡的 input，label 本身的欄位配置不會改變。"
+    ],
+    "cn": [
+      "让街道地址独占一行",
+      "配送表单在空间足够时，可以让城市和邮政编码共用一行。街道地址在两种尺寸下都需要完整的一行。只要给地址设置一次 `1 / -1`。窄版模板只有一列，就占一列。宽版有两列，就占两列。",
+      "暂时把范围改为 `span 2`，看看窄版表单。即使模板只显式指定一列，项仍然要求两列。浏览器可能创建额外的隐式列，把下面的字段挤窄或移到别处。",
+      "把放置规则放在网格的直接子元素 label 上。如果放在 label 内部的 input，label 自身的列位置不会改变。"
+    ],
+    "ja": [
+      "住所欄を常に 1 行分に広げる",
+      "配送先フォームでは余裕があれば市区町村と郵便番号を横に並べられます。番地の欄はどの幅でも 1 行全体を使います。番地に一度だけ `1 / -1` を指定しましょう。狭いテンプレートが 1 列なら 1 列分、広いテンプレートが 2 列なら 2 列分を使います。",
+      "一時的に `span 2` に変えて狭いフォームを見てください。1 列しか明示していなくても 2 列を要求します。暗黙の列が追加され、後の入力欄が狭くなったり位置がずれたりすることがあります。",
+      "配置の指定はグリッドの直接の子である label に付けます。中の input に指定しても label の列は変わりません。"
+    ],
+    "ko": [
+      "상세 주소가 한 행을 차지하게 하기",
+      "배송지 양식에서 공간이 충분하면 도시와 우편번호가 한 행을 공유할 수 있습니다. 상세 주소는 두 크기에서 모두 전체 행을 써야 합니다. 주소에 `1 / -1`을 한 번만 지정하세요. 좁은 템플릿이 한 열이면 한 열을 쓰고 넓은 템플릿이 두 열이면 두 열을 씁니다.",
+      "잠시 범위를 `span 2`로 바꾸고 좁은 양식을 보세요. 템플릿에 한 열만 있어도 항목은 계속 두 열을 요청합니다. 브라우저가 암시적 열을 더 만들어 아래 필드가 좁아지거나 위치가 달라질 수 있습니다.",
+      "배치 규칙은 그리드의 직접 자식인 label에 지정하세요. 그 안의 input에 적용하면 label 자체의 열은 달라지지 않습니다."
+    ],
+    "th": [
+      "ให้ช่องที่อยู่ใช้เต็มแถวเสมอ",
+      "ในแบบฟอร์มจัดส่ง เมืองกับรหัสไปรษณีย์อยู่แถวเดียวกันได้เมื่อมีที่พอ แต่ช่องที่อยู่ต้องใช้เต็มแถวทั้งสองขนาด กำหนด `1 / -1` ที่ช่องที่อยู่ครั้งเดียว เทมเพลตแคบมีคอลัมน์เดียวก็ใช้หนึ่งคอลัมน์ เทมเพลตกว้างมีสองคอลัมน์ก็ใช้ทั้งสอง",
+      "ลองเปลี่ยนเป็น `span 2` ชั่วคราวแล้วดูแบบฟอร์มแคบ แม้เทมเพลตจะระบุเพียงคอลัมน์เดียว รายการก็ยังขอสองคอลัมน์ เบราว์เซอร์อาจสร้างคอลัมน์เพิ่มเองจนช่องด้านล่างถูกบีบหรือย้ายตำแหน่ง",
+      "ใส่กฎตำแหน่งที่ label ซึ่งเป็นลูกโดยตรงของกริด หากใส่ที่ input ภายใน label คอลัมน์ของ label จะไม่เปลี่ยนตาม"
+    ],
+    "css": ".delivery {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  gap: 1rem;\n}\n.delivery > .street {\n  grid-column: 1 / -1;\n}\n.delivery input {\n  display: block;\n  box-sizing: border-box;\n  width: 100%;\n}\n@media (min-width: 36rem) {\n  .delivery {\n    grid-template-columns: 2fr 1fr;\n  }\n}",
+    "html": "<form class=\"delivery\">\n  <label class=\"street\">Street<input name=\"street\"></label>\n  <label>City<input name=\"city\"></label>\n  <label>Postal code<input name=\"postcode\"></label>\n</form>",
+    "source": "https://www.w3.org/TR/css-grid-2/#implicit-grids"
+  },
+  {
+    "id": "name-the-lines",
+    "en": [
+      "Line up figures with the reading column",
+      "Give the article’s central column two named lines, `copy-start` and `copy-end`. Leave flexible margins on both sides. Ordinary paragraphs occupy the space between those lines, and a wide figure spans from the first to the last line. A later change to the measure of the text can leave the placement rules intact.",
+      "Names in square brackets belong to the lines between tracks. They do not add columns. In this example the smaller side tracks can shrink to zero, and the center column can shrink below its preferred reading width. Keep a little padding on the article itself for narrow screens."
+    ],
+    "tw": [
+      "讓圖文對齊閱讀欄",
+      "替文章中央的欄位設定兩條具名格線 `copy-start` 和 `copy-end`。兩側留出彈性空間。一般段落放在兩條格線之間，寬圖則從第一條格線跨到最後一條。日後改變文章的行寬，也能保留原本的配置規則。",
+      "方括號裡的名稱屬於軌道之間的格線，不會增加欄數。這個範例兩側的軌道可以縮到零，中央欄也能縮到比理想行寬更窄。請在文章本身保留一點內距，讓窄螢幕也有留白。"
+    ],
+    "cn": [
+      "让图文对齐阅读栏",
+      "给文章中间的列设置两条命名网格线 `copy-start` 和 `copy-end`。两侧留出弹性空间。普通段落放在这两条网格线之间，宽图从第一条网格线跨到最后一条。以后改变文章的行宽，也能保留原来的放置规则。",
+      "方括号里的名称属于轨道之间的网格线，不会增加列数。这个示例中两侧的轨道可以缩到零，中间列也能缩到比理想行宽更窄。请给文章本身保留一点内边距，让窄屏也有留白。"
+    ],
+    "ja": [
+      "図を本文の列に合わせる",
+      "記事の中央の列に `copy-start` と `copy-end` の 2 本の線名を付けます。左右には伸縮する余白を残します。通常の段落はこの 2 本の線の間、幅の広い図は最初の線から最後の線まで使います。本文の行長を変えるときも配置規則はそのまま使えます。",
+      "角括弧内の名前はトラック間の線に付き、列を増やしません。例では両側のトラックをゼロまで縮められ、中央列も理想の行長より狭くなれます。狭い画面のために記事自体に少しパディングを残します。"
+    ],
+    "ko": [
+      "그림을 본문 열에 맞추기",
+      "글의 가운데 열 양쪽에 `copy-start`와 `copy-end`라는 선 이름을 붙입니다. 두 바깥쪽에는 유연한 여백을 둡니다. 일반 문단은 두 선 사이를 차지하고 넓은 그림은 첫 선부터 마지막 선까지 걸칩니다. 나중에 본문 줄 길이를 바꾸더라도 배치 규칙을 그대로 유지할 수 있습니다.",
+      "대괄호 안의 이름은 트랙 사이의 선에 붙으며 열을 추가하지 않습니다. 여기서는 양 옆 트랙이 0까지 줄고 가운데 열도 원하는 줄 길이보다 더 좁아질 수 있습니다. 좁은 화면을 위해 글 자체에 안쪽 여백을 약간 남겨 두세요."
+    ],
+    "th": [
+      "จัดรูปให้ตรงกับคอลัมน์เนื้อหา",
+      "ตั้งชื่อเส้นสองข้างของคอลัมน์กลางบทความว่า `copy-start` และ `copy-end` เว้นพื้นที่ยืดหยุ่นทั้งสองด้าน ย่อหน้าปกติอยู่ระหว่างเส้นทั้งสอง ส่วนรูปกว้างคร่อมตั้งแต่เส้นแรกถึงเส้นสุดท้าย เมื่อปรับความยาวบรรทัดภายหลังก็ใช้กฎตำแหน่งเดิมได้",
+      "ชื่อในวงเล็บเหลี่ยมเป็นของเส้นระหว่างแทร็กและไม่ได้เพิ่มคอลัมน์ ตัวอย่างนี้ให้แทร็กสองข้างหดได้ถึงศูนย์ ส่วนคอลัมน์กลางหดให้แคบกว่าความยาวบรรทัดที่ต้องการได้ คงระยะขอบในเล็กน้อยไว้ที่ตัวบทความสำหรับจอแคบ"
+    ],
+    "css": ".story {\n  display: grid;\n  padding-inline: 1rem;\n  grid-template-columns:\n    1fr [copy-start] minmax(0, 64ch) [copy-end] 1fr;\n}\n.story > p {\n  grid-column: copy-start / copy-end;\n  overflow-wrap: anywhere;\n}\n.story > figure {\n  grid-column: 1 / -1;\n  margin-inline: 0;\n}\n.story img {\n  display: block;\n  width: 100%;\n  height: auto;\n}",
+    "html": "<article class=\"story\" lang=\"en\">\n  <p>Our trail follows a ridge with two peaks.</p>\n  <figure>\n    <img alt=\"Two peaks with the higher one on the right\"\n      src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='180'%3E%3Cpath fill='%23357697' d='M0 180L330 28 495 110 710 15 960 180Z'/%3E%3C/svg%3E\">\n  </figure>\n  <p>We reached the higher peak at noon.</p>\n</article>",
+    "source": "https://www.w3.org/TR/css-grid-2/#named-lines"
+  },
+  {
+    "id": "read-the-direction",
+    "en": [
+      "Check the reading direction and implicit lines",
+      "Turn on grid line numbers, then switch the container to right-to-left text. In horizontal writing the first column now starts on the right. Line numbers follow the grid container’s inline direction, so the same placement can appear mirrored. Changing only the text direction of a child does not renumber its parent’s lines.",
+      "If a heading stops one column short, compare the explicit column count with the visible tracks. A child requesting a line beyond the template can generate another column. The endpoint `-1` still marks the last explicit line. Resolve the extra placement or include the additional column in the template."
+    ],
+    "tw": [
+      "檢查閱讀方向與隱含格線",
+      "開啟格線編號，再把容器改成由右至左的文字。橫排時，第一欄現在從右側開始。格線編號跟隨網格容器的行內方向，相同的配置可能看起來左右對調。若只改子元素的文字方向，父元素的格線編號不會改變。",
+      "若標題還差一欄才跨滿，對照明確指定的欄數與畫面上的軌道數。子元素若指定範本之外的格線，可能會多出一欄。終點 `-1` 仍代表最後一條明確格線。請修正額外的配置，或把多出來的欄納入範本。"
+    ],
+    "cn": [
+      "检查阅读方向和隐式网格线",
+      "开启网格线编号，再把容器改为从右向左的文字。横排时，第一列现在从右侧开始。网格线编号跟随网格容器的行内方向，相同的布局可能看起来左右对调。只改子元素的文字方向，不会改变父元素的网格线编号。",
+      "如果标题还差一列才跨满，请对比显式指定的列数和画面上的轨道数。子元素如果指定模板之外的网格线，可能会多出一列。终点 `-1` 仍代表最后一条显式网格线。请修正额外的放置规则，或把多出来的列纳入模板。"
+    ],
+    "ja": [
+      "文字方向と暗黙の線を調べる",
+      "グリッド線の番号を表示して、コンテナーを右から左へ読む設定にします。横書きなら 1 列目は右側から始まります。線番号はグリッドコンテナーのインライン方向に従うので、同じ指定でも左右が反転して見えます。子の文字方向だけを変えても親の線番号は変わりません。",
+      "見出しが最後の 1 列に届かない場合は、明示した列数と見えているトラック数を比べます。子がテンプレートの外の線を指定して列が増えることがあります。`-1` は明示的な最後の線のままです。余分な配置を修正するか追加列をテンプレートに含めましょう。"
+    ],
+    "ko": [
+      "글 방향과 암시적 선 확인하기",
+      "그리드 선 번호를 켜고 컨테이너를 오른쪽에서 왼쪽으로 읽도록 바꾸세요. 가로쓰기에서는 이제 첫 열이 오른쪽에서 시작합니다. 선 번호는 그리드 컨테이너의 인라인 방향을 따르므로 같은 배치가 좌우로 뒤집혀 보일 수 있습니다. 자식의 글 방향만 바꿔도 부모의 선 번호는 바뀌지 않습니다.",
+      "제목이 마지막 한 열을 덮지 못한다면 명시적 열 개수와 보이는 트랙을 비교하세요. 자식이 템플릿 바깥의 선을 요청하면 열이 추가될 수 있습니다. 끝 번호 `-1`은 여전히 마지막 명시적 선을 뜻합니다. 추가 배치를 수정하거나 새 열을 템플릿에 포함하세요."
+    ],
+    "th": [
+      "ตรวจทิศทางการอ่านและเส้นที่เพิ่มอัตโนมัติ",
+      "เปิดหมายเลขเส้นกริดแล้วเปลี่ยนคอนเทนเนอร์ให้อ่านจากขวาไปซ้าย หากเขียนแนวนอน คอลัมน์แรกจะเริ่มด้านขวา หมายเลขเส้นตามทิศแกนอินไลน์ของกริดคอนเทนเนอร์ ดังนั้นตำแหน่งเดิมอาจดูกลับด้าน การเปลี่ยนเฉพาะทิศข้อความขององค์ประกอบลูกไม่เปลี่ยนเลขเส้นขององค์ประกอบแม่",
+      "หากหัวข้อคร่อมขาดไปหนึ่งคอลัมน์ ให้เทียบจำนวนคอลัมน์ที่ระบุไว้กับแทร็กที่เห็น รายการลูกที่ขอเส้นเกินเทมเพลตอาจสร้างคอลัมน์ใหม่ จุดจบ `-1` ยังหมายถึงเส้นสุดท้ายที่ระบุไว้ แก้กฎวางตำแหน่งส่วนเกินหรือรวมคอลัมน์เพิ่มเติมไว้ในเทมเพลต"
+    ],
+    "source": "https://www.w3.org/TR/css-grid-2/#line-placement"
+  }
+]

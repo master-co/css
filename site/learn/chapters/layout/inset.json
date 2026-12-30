@@ -1,0 +1,236 @@
+[
+  {
+    "id": "four-constraints",
+    "en": [
+      "Read all four edges of the frame",
+      "The outer section establishes the containing block. The absolutely positioned label has automatic dimensions and zero margins. With its four offsets set to zero, it fills the entire `200px` by `120px` frame. Its own padding leaves room between the background edge and the letter A.",
+      "Apply `inset(16)` to the positioned label. The left and right offsets leave `168px` between them. The top and bottom leave `88px`. Those are the new outer dimensions of the label. The frame itself does not grow, and other content in the frame would still occupy its normal position.",
+      "Remove `position: absolute` from the label. In normal static layout the offsets stop applying. If you need a surrounding band inside ordinary content, put padding on its parent."
+    ],
+    "tw": [
+      "從外框四邊讀取限制",
+      "外層區段建立包含塊。絕對定位的標籤尺寸為自動，外距為零。四邊偏移量都設為零時，標籤會填滿 `200px` × `120px` 的外框。它本身的內距將字母 A 和背景邊緣隔開。",
+      "將 `inset(16)` 加在已定位的標籤上。左右偏移量之間剩 `168px`，上下之間剩 `88px`。這就是標籤新的外框尺寸。外層區段不會隨之增大，框內其他一般流的內容仍會占據原本的位置。",
+      "移除標籤上的 `position: absolute`。回到一般靜態排版後，偏移量就不再生效。若是一般內容需要四周留白，可在父元素設定內距。"
+    ],
+    "cn": [
+      "从外框四边读取限制",
+      "外层区域建立包含块。绝对定位的标签尺寸为自动，外边距为零。四边偏移量都设为零时，标签会填满 `200px` × `120px` 的外框。它自身的内边距将字母 A 和背景边缘隔开。",
+      "将 `inset(16)` 加在已定位的标签上。左右偏移量之间剩余 `168px`，上下之间剩余 `88px`。这就是标签新的外框尺寸。外层区域不会随之增大，框内其他普通流中的内容仍会占据原来的位置。",
+      "移除标签上的 `position: absolute`。回到普通静态布局后，偏移量就不再生效。如果普通内容需要四周留白，可以在父元素上设置内边距。"
+    ],
+    "ja": [
+      "枠の四辺から制約を読む",
+      "外側のセクションが包含ブロックを作ります。絶対配置のラベルは幅と高さが自動で、マージンはゼロです。四辺のオフセットをすべてゼロにすると `200px` × `120px` の枠全体を埋めます。ラベル自体のパディングによって文字 A と背景の端が離れます。",
+      "位置指定したラベルに `inset(16)` を付けます。左右のオフセットの間は `168px`、上下は `88px` 残ります。これがラベルの新しい外寸です。枠自体は広がらず、枠内の通常フローの内容は元の位置を占めます。",
+      "ラベルの `position: absolute` を外します。通常の静的配置に戻るとオフセットは効きません。通常フローの内容の周りを空けるなら親にパディングを指定します。"
+    ],
+    "ko": [
+      "틀의 네 변에서 제약 읽기",
+      "바깥 섹션이 컨테이닝 블록을 만듭니다. 절대 위치의 레이블은 크기가 자동이고 바깥 여백은 0입니다. 네 변의 오프셋을 모두 0으로 두면 `200px` × `120px` 틀을 채웁니다. 레이블 자체의 안쪽 여백이 글자 A와 배경 가장자리를 띄웁니다.",
+      "위치를 지정한 레이블에 `inset(16)`을 붙입니다. 좌우 오프셋 사이에 `168px`, 위아래에 `88px`이 남습니다. 이것이 레이블의 새 바깥 크기입니다. 틀 자체는 커지지 않고 틀 안의 일반 흐름에 있는 다른 콘텐츠는 원래 위치를 차지합니다.",
+      "레이블의 `position: absolute`를 지웁니다. 정적 배치로 돌아가면 오프셋이 적용되지 않습니다. 일반 흐름의 콘텐츠 주위를 띄워야 한다면 부모에 안쪽 여백을 둡니다."
+    ],
+    "th": [
+      "อ่านข้อจำกัดจากกรอบทั้งสี่ด้าน",
+      "ส่วนด้านนอกสร้างบล็อกอ้างอิง ป้ายที่วางแบบสัมบูรณ์มีขนาดอัตโนมัติและระยะขอบนอกเป็นศูนย์ เมื่อระยะเยื้องทั้งสี่เป็นศูนย์ ป้ายจะเติมเต็มกรอบ `200px` × `120px` ระยะขอบในของป้ายเองเว้นที่ระหว่างขอบพื้นหลังกับตัว A",
+      "ใส่ `inset(16)` ที่ป้ายที่กำหนดตำแหน่ง ระหว่างระยะเยื้องซ้ายขวาเหลือ `168px` และบนล่างเหลือ `88px` นี่คือขนาดภายนอกใหม่ของป้าย ตัวกรอบไม่ขยาย เนื้อหาอื่นในการไหลปกติภายในกรอบยังอยู่ที่เดิม",
+      "นำ `position: absolute` ออกจากป้าย เมื่อกลับไปจัดวางแบบ static ระยะเยื้องจะไม่มีผล ถ้าต้องการเว้นที่รอบเนื้อหาในการไหลปกติ ให้กำหนดระยะขอบในที่แม่"
+    ]
+  },
+  {
+    "id": "expand-clockwise",
+    "keys": [
+      "0",
+      "16px",
+      "8px 12px",
+      "8px 12px 24px",
+      "8px 12px 24px 32px",
+      "auto"
+    ],
+    "en": [
+      "Choose the offsets in physical order",
+      "Pin all four edges. A decorative layer can follow its card as the card grows.",
+      "Reserve the same distance at each edge. With a fixed length, the exposed strip stays constant as the parent changes size.",
+      "Supply top and bottom first, then left and right. The sample frame would leave `176px` by `104px`.",
+      "Use a larger bottom offset. Both horizontal sides still share the middle value. The layer’s height drops to `88px`.",
+      "Start at the top and go clockwise through right, bottom and left. The wider left strip narrows the layer to `156px`.",
+      "Release all four constraints. With its automatic dimensions, A can now size to its contents and use its static position."
+    ],
+    "tw": [
+      "依實體方向指定偏移量",
+      "固定四邊。卡片變大時，裝飾圖層可以跟著擴展。",
+      "每一邊留出相同距離。使用固定長度，父元素尺寸改變時露出的色帶仍是一樣寬。",
+      "先指定上下，再指定左右。範例外框會留下 `176px` × `104px`。",
+      "加大底部偏移量。左右兩邊仍共用中間的值，圖層高度降至 `88px`。",
+      "從上方開始，順時針依序指定右、下、左。左側留白加寬，圖層就會縮窄至 `156px`。",
+      "解除四邊限制。A 的尺寸為自動，可以依內容決定大小，並使用靜態位置。"
+    ],
+    "cn": [
+      "按物理方向指定偏移量",
+      "固定四边。卡片变大时，装饰图层可以跟着扩展。",
+      "每一边留出相同距离。使用固定长度，父元素尺寸改变时露出的色带仍然一样宽。",
+      "先指定上下，再指定左右。示例外框会留下 `176px` × `104px`。",
+      "增大底部偏移量。左右两边仍共用中间的值，图层高度降至 `88px`。",
+      "从上方开始，顺时针依次指定右、下、左。左侧留白加宽，图层就会缩窄至 `156px`。",
+      "解除四边限制。A 的尺寸为自动，可以根据内容决定大小，并使用静态位置。"
+    ],
+    "ja": [
+      "物理方向の順にオフセットを選ぶ",
+      "四辺を固定します。カードが広がると装飾のレイヤーも追従できます。",
+      "各辺を同じ距離だけ空けます。長さが固定なら、親のサイズが変わっても外に見える帯の幅は一定です。",
+      "上下、左右の順に指定します。例の枠には `176px` × `104px` 残ります。",
+      "下のオフセットを大きくします。左右は中央の値を共有したまま、レイヤーの高さは `88px` に減ります。",
+      "上から時計回りに右、下、左と指定します。左を広く空けるのでレイヤーの幅は `156px` に縮みます。",
+      "四辺の制約を外します。幅と高さが自動の A は内容に合わせてサイズを決め、静的位置に置けます。"
+    ],
+    "ko": [
+      "물리 방향 순서로 오프셋 고르기",
+      "네 변을 모두 고정합니다. 카드가 커지면 장식 레이어도 따라 커질 수 있습니다.",
+      "각 변에 같은 거리를 둡니다. 고정 길이를 쓰면 부모 크기가 바뀌어도 드러난 띠의 폭이 일정합니다.",
+      "위아래, 좌우 순서로 지정합니다. 예제 틀에는 `176px` × `104px`이 남습니다.",
+      "아래 오프셋을 늘립니다. 양옆은 가운데 값을 공유하고 레이어 높이는 `88px`로 줄어듭니다.",
+      "위에서 출발해 시계 방향으로 오른쪽, 아래, 왼쪽을 지정합니다. 왼쪽 띠가 넓어져 레이어 너비가 `156px`로 줄어듭니다.",
+      "네 변의 제약을 풉니다. 크기가 자동인 A는 내용에 맞게 크기를 정하고 정적 위치를 쓸 수 있습니다."
+    ],
+    "th": [
+      "เลือกระยะเยื้องตามลำดับด้านทางกายภาพ",
+      "ยึดครบทั้งสี่ด้าน ชั้นตกแต่งจึงขยายตามการ์ดเมื่อการ์ดใหญ่ขึ้นได้",
+      "เว้นระยะเท่ากันทุกด้าน ถ้าใช้ความยาวคงที่ แถบที่เผยออกมาจะกว้างเท่าเดิมเมื่อแม่เปลี่ยนขนาด",
+      "กำหนดบนล่างก่อนแล้วจึงซ้ายขวา กรอบตัวอย่างจะเหลือพื้นที่ `176px` × `104px`",
+      "เพิ่มระยะด้านล่าง ซ้ายและขวายังใช้ค่ากลางร่วมกัน ความสูงของชั้นซ้อนลดเหลือ `88px`",
+      "เริ่มจากบนแล้วตามเข็มนาฬิกาไปขวา ล่าง และซ้าย แถบด้านซ้ายที่กว้างขึ้นทำให้ชั้นซ้อนแคบลงเหลือ `156px`",
+      "ปล่อยข้อจำกัดทั้งสี่ด้าน A มีขนาดอัตโนมัติจึงปรับตามเนื้อหาและใช้ตำแหน่งตามการไหลปกติได้"
+    ],
+    "source": "https://www.w3.org/TR/css-position-3/#inset-shorthands"
+  },
+  {
+    "id": "center-a-bounded-box",
+    "en": [
+      "Center a smaller box within the insets",
+      "Start without `margin: auto`. Give the label a fixed width of `96px` and a height of `48px`, including padding. With normal alignment in left-to-right horizontal writing it starts at the top left of the available rectangle. The excess space falls on the right and bottom.",
+      "Add `margin: auto`. There is now `72px` of spare width inside the rectangle. The two horizontal margins get `36px` each. The vertical pair gets `20px` each. Including the insets, the box starts `52px` from the left and `36px` from the top.",
+      "Replace the fixed height with `height: auto`. The two offsets stretch the label to `88px`. Try `height: fit-content` to keep it centered around the text. One `18px` line and `6px` of padding above and below it make it `30px` tall. Add a second line and the label returns to `48px`. If your frame can shrink, check that there is still room for both the text and the offsets."
+    ],
+    "tw": [
+      "讓較小的盒子在內縮範圍內置中",
+      "先移除 `margin: auto`。將標籤固定為寬 `96px`、高 `48px`，包含內距。在由左至右的橫排中採一般對齊方式，標籤會從可用矩形的左上角開始，剩餘空間落在右邊與底部。",
+      "加上 `margin: auto`。矩形內還有 `72px` 的可用寬度，左右外距各分得 `36px`，上下外距各分得 `20px`。加上四邊偏移量，盒子的起點距左側 `52px`、距頂端 `36px`。",
+      "將固定高度改為 `height: auto`，上下兩個偏移量會讓標籤拉伸到 `88px` 高。若希望標籤依文字調整高度並保持置中，請試試 `height: fit-content`。一行 `18px` 加上兩端各 `6px` 的內距，合計高 `30px`。再加一行，標籤就會回到 `48px` 高。若外框會縮小，請確認仍容得下文字與兩端的偏移量。"
+    ],
+    "cn": [
+      "让较小的盒子在内缩范围内居中",
+      "先移除 `margin: auto`。将标签固定为宽 `96px`、高 `48px`，包含内边距。在从左到右的横排中采用普通对齐方式，标签会从可用矩形的左上角开始，剩余空间落在右边和底部。",
+      "加上 `margin: auto`。矩形内还有 `72px` 的可用宽度，左右外边距各分得 `36px`，上下外边距各分得 `20px`。加上四边偏移量，盒子的起点距左侧 `52px`、距顶部 `36px`。",
+      "将固定高度改为 `height: auto`，上下两个偏移量会让标签拉伸到 `88px` 高。若希望标签按文本调整高度并保持居中，请试试 `height: fit-content`。一行 `18px` 加上两端各 `6px` 的内边距，合计高 `30px`。再加一行，标签就会回到 `48px` 高。如果外框会缩小，请确认仍容得下文本与两端的偏移量。"
+    ],
+    "ja": [
+      "狭めた範囲の中央に小さな箱を置く",
+      "まず `margin: auto` を外します。ラベルをパディング込みで幅 `96px`、高さ `48px` に固定します。左から右への横書きで通常の配置なら、ラベルは使える長方形の左上に置かれ、余りは右と下に残ります。",
+      "`margin: auto` を追加します。長方形の余った幅は `72px` で、左右のマージンは各 `36px`、上下は各 `20px` です。オフセットも含めると、ボックスは左から `52px`、上から `36px` の位置に始まります。",
+      "固定した高さを `height: auto` に変えると、上下のオフセットでラベルは高さ `88px` まで伸びます。文字に合わせて高さを決め、中央に保つには `height: fit-content` を試します。高さ `18px` の 1 行に上下 `6px` ずつのパディングを足して `30px` です。2 行にすると `48px` に戻ります。枠が縮む場合は、文字と両端のオフセットが収まるか確かめます。"
+    ],
+    "ko": [
+      "안쪽 영역 중앙에 작은 상자 놓기",
+      "먼저 `margin: auto`를 지우세요. 안쪽 여백을 포함해 레이블 너비를 `96px`, 높이를 `48px`로 고정합니다. 왼쪽에서 오른쪽으로 가로쓰기를 하고 기본 정렬을 쓰면 레이블이 사용 가능한 직사각형 왼쪽 위에 놓이고 남는 공간은 오른쪽과 아래에 생깁니다.",
+      "`margin: auto`를 추가합니다. 직사각형 안에 너비가 `72px` 남아 좌우 바깥 여백이 각각 `36px`, 위아래는 각각 `20px`이 됩니다. 오프셋을 포함한 상자 시작점은 왼쪽에서 `52px`, 위에서 `36px`입니다.",
+      "고정 높이를 `height: auto`로 바꾸면 위아래 오프셋 때문에 레이블이 `88px`까지 늘어납니다. 글에 맞춰 높이를 정하고 가운데에 두려면 `height: fit-content`를 써 보세요. 높이 `18px`인 한 줄에 위아래 안쪽 여백 `6px`씩을 더하면 `30px`입니다. 두 줄이면 `48px`로 돌아갑니다. 틀이 줄어들 수 있다면 글과 양쪽 오프셋이 모두 들어가는지 확인하세요."
+    ],
+    "th": [
+      "จัดกล่องเล็กไว้กลางพื้นที่ที่เหลือ",
+      "นำ `margin: auto` ออกก่อน กำหนดป้ายกว้าง `96px` สูง `48px` รวมระยะขอบใน เมื่อเขียนแนวนอนจากซ้ายไปขวาและจัดแนวตามปกติ ป้ายจะเริ่มที่มุมซ้ายบนของสี่เหลี่ยมที่ใช้ได้ พื้นที่ส่วนเกินอยู่ด้านขวาและด้านล่าง",
+      "เพิ่ม `margin: auto` ภายในสี่เหลี่ยมมีความกว้างเหลือ `72px` ระยะขอบนอกซ้ายและขวาจึงได้ด้านละ `36px` ส่วนบนและล่างได้ด้านละ `20px` เมื่อรวมระยะเยื้อง กล่องจะเริ่มห่างจากซ้าย `52px` และด้านบน `36px`",
+      "เปลี่ยนความสูงคงที่เป็น `height: auto` ระยะเยื้องบนล่างจะยืดป้ายจนสูง `88px` ลองใช้ `height: fit-content` เพื่อให้ความสูงพอดีกับข้อความและป้ายยังอยู่กึ่งกลาง เมื่อมีหนึ่งบรรทัดสูง `18px` บวกระยะขอบในบนล่างด้านละ `6px` จะได้ความสูง `30px` ถ้าเพิ่มอีกบรรทัด ป้ายจะกลับมาสูง `48px` หากกรอบหดได้ ให้ตรวจว่ายังมีพื้นที่พอสำหรับทั้งข้อความและระยะเยื้องสองด้าน"
+    ],
+    "css": ".frame {\n  position: relative;\n  width: 200px;\n  height: 120px;\n  background: #e7dffc;\n}\n.frame > .label {\n  position: absolute;\n  inset: 16px;\n  box-sizing: border-box;\n  width: 96px;\n  height: 48px;\n  margin: auto;\n  padding: 6px;\n  font: 16px/18px system-ui;\n  background: #173659;\n  color: white;\n}",
+    "html": "<div class=\"frame\">\n  <div class=\"label\">Saved</div>\n</div>",
+    "source": "https://www.w3.org/TR/css-position-3/#abspos-margins"
+  },
+  {
+    "id": "outside-the-card",
+    "en": [
+      "Expose a fraction or extend outside",
+      "Try `inset: 10%` on the original label. Each horizontal offset uses the frame’s width, so the sides expose `20px` each. The top and bottom use its height, exposing `12px` each. Choose a length for a visually even strip on a rectangle.",
+      "A negative value moves the edge outward. In the same frame a decorative outline with `inset: -4px` surrounds a box `208px` wide and `128px` tall. Check whether an ancestor clips the extension. Keep pointer events off a purely decorative overlay so it cannot intercept a click on the card."
+    ],
+    "tw": [
+      "依比例內縮或向卡片外延伸",
+      "在原本的標籤上試試 `inset: 10%`。水平方向取外框寬度，所以左右各露出 `20px`。上下取外框高度，各露出 `12px`。若要讓長方形四周露出等寬的色帶，請選擇長度值。",
+      "負值會將邊緣向外推。相同外框中，裝飾輪廓線若使用 `inset: -4px`，圍住的盒子就會寬 `208px`、高 `128px`。請檢查祖先元素是否裁切了延伸的部分。純裝飾覆蓋層應關閉指標事件，讓卡片仍能接收點擊。"
+    ],
+    "cn": [
+      "按比例内缩或向卡片外延伸",
+      "在原来的标签上试试 `inset: 10%`。水平方向取外框宽度，所以左右各露出 `20px`。上下取外框高度，各露出 `12px`。如果要让长方形四周露出等宽的色带，请选择长度值。",
+      "负值会将边缘向外推。相同外框中，装饰轮廓线如果使用 `inset: -4px`，围住的盒子就会宽 `208px`、高 `128px`。请检查祖先元素是否裁剪了延伸的部分。纯装饰覆盖层应关闭指针事件，让卡片仍能接收点击。"
+    ],
+    "ja": [
+      "割合で内側に寄せるかカードの外に広げるか",
+      "元のラベルに `inset: 10%` を試します。横のオフセットは枠の幅を使い、左右は `20px` ずつ空きます。上下は高さが基準なので各 `12px` です。長方形の四辺を同じ幅で見せるなら長さを指定します。",
+      "負の値では端が外に動きます。同じ枠で `inset: -4px` を使うと、装飾の輪郭線は幅 `208px`、高さ `128px` のボックスを囲みます。外に出た部分が祖先に切り取られないか調べます。装飾専用のレイヤーはカードのクリックを遮らないようにポインターイベントの対象から外します。"
+    ],
+    "ko": [
+      "비율로 안쪽에 두거나 카드 밖으로 넓히기",
+      "원래 레이블에 `inset: 10%`를 줍니다. 가로 오프셋은 틀 너비를 기준으로 하므로 양옆에 `20px`씩 드러납니다. 위아래는 높이가 기준이라 `12px`씩 드러납니다. 직사각형 둘레에 같은 폭의 띠가 필요하면 길이 값을 씁니다.",
+      "음수는 가장자리를 밖으로 옮깁니다. 같은 틀에서 `inset: -4px`을 쓰면 장식용 윤곽선이 너비 `208px`, 높이 `128px`인 상자를 감쌉니다. 조상 요소가 밖으로 나온 부분을 자르는지 확인합니다. 순수 장식용 레이어는 카드 클릭을 가로채지 않게 포인터 이벤트 대상에서 뺍니다."
+    ],
+    "th": [
+      "เว้นตามสัดส่วนหรือขยายออกนอกการ์ด",
+      "ลอง `inset: 10%` บนป้ายเดิม ระยะเยื้องแนวนอนอ้างอิงความกว้างกรอบ จึงเห็นช่องซ้ายขวาด้านละ `20px` ส่วนบนล่างอ้างอิงความสูง จึงเห็นด้านละ `12px` เลือกค่าความยาวหากต้องการแถบกว้างเท่ากันรอบสี่เหลี่ยมผืนผ้า",
+      "ค่าลบดันขอบออกด้านนอก ในกรอบเดิม เส้นรอบรูปตกแต่งที่ใช้ `inset: -4px` จะล้อมกล่องกว้าง `208px` สูง `128px` ตรวจว่าองค์ประกอบบรรพบุรุษตัดส่วนที่ยื่นออกมาหรือไม่ ปิดการรับเหตุการณ์ตัวชี้ที่ชั้นตกแต่งล้วนเพื่อไม่ให้ขวางการคลิกการ์ด"
+    ],
+    "css": ".card {\n  position: relative;\n  width: 200px;\n  height: 120px;\n}\n.card::after {\n  content: \"\";\n  position: absolute;\n  inset: -4px;\n  outline: 1px solid currentColor;\n  pointer-events: none;\n}",
+    "html": "<div class=\"card\">\n  <details>\n    <summary tabindex=\"0\">Trip details</summary>\n    Return on Friday\n  </details>\n</div>"
+  },
+  {
+    "id": "position-type",
+    "keys": [
+      "position: absolute",
+      "position: relative",
+      "position: fixed",
+      "position: sticky"
+    ],
+    "en": [
+      "Check what the offsets are relative to",
+      "The frame in the preview is a good use case. Opposing offsets can stretch an ordinary box with automatic dimensions. Images have intrinsic sizing rules. If an image keeps its original dimensions, stretch a wrapper and size the image inside it.",
+      "The box keeps its normal size and layout space. In horizontal left-to-right writing, `inset: 12px` shifts it right and down by that amount. The opposing end offsets yield to the start offsets.",
+      "The offsets usually refer to the viewport. An ancestor with a transform can supply a nearer frame. Scroll the page and check whether the layer travels with that ancestor.",
+      "Each offset establishes a threshold relative to the nearest scrollport. To keep only the top edge sticky, use `inset: 0 auto auto`. Setting all edges to zero also constrains the sides and bottom."
+    ],
+    "tw": [
+      "依定位方式找出偏移基準",
+      "預覽外框是個典型例子。兩端偏移量可以拉伸尺寸為自動的一般盒子。圖片有自己的固有尺寸規則。若圖片仍維持原始尺寸，可先拉伸外層容器，再設定裡面圖片的尺寸。",
+      "盒子保留正常尺寸和原本的排版空間。在由左至右的橫排中，`inset: 12px` 會讓它往右、往下各移動這段距離。終點側的偏移量讓位給起點側。",
+      "偏移量通常以檢視區為基準。若祖先元素有變形效果，可能改由較近的外框定位。捲動頁面，確認圖層是否跟著該祖先元素移動。",
+      "每一側的偏移量都以最近的捲動區域為基準設定門檻。若只要上緣黏附，可用 `inset: 0 auto auto`。四邊都設為零也會限制左右與底部。"
+    ],
+    "cn": [
+      "按定位方式找出偏移基准",
+      "预览外框就是一个典型例子。两端偏移量可以拉伸尺寸为自动的普通盒子。图片有自己的固有尺寸规则。如果图片仍保持原始尺寸，可以先拉伸外层容器，再设置里面图片的尺寸。",
+      "盒子保留正常尺寸和原来的布局空间。在从左到右的横排中，`inset: 12px` 会让它向右、向下各移动这段距离。结束侧的偏移量让位给起始侧。",
+      "偏移量通常以视口为基准。如果祖先元素有变换效果，可能改由较近的外框定位。滚动页面，确认图层是否跟着该祖先元素移动。",
+      "每一侧的偏移量都以最近的滚动区域为基准设置阈值。如果只要顶部粘住，可以用 `inset: 0 auto auto`。四边都设为零还会限制左右与底部。"
+    ],
+    "ja": [
+      "配置方法ごとに基準を確かめる",
+      "プレビューの枠が典型例です。通常のボックスなら自動の寸法を両端のオフセットで伸ばせます。画像には固有のサイズ規則があります。元の寸法が残るなら、外枠を伸ばしてから中の画像の寸法を指定します。",
+      "通常のサイズとレイアウト上の場所を保ちます。左から右への横書きで `inset: 12px` とすると、右と下にその分だけ動きます。終了側より開始側のオフセットが優先されます。",
+      "通常はビューポートを基準にします。変形がある祖先がより近い基準になることがあります。ページをスクロールし、その祖先と一緒に動くかを調べます。",
+      "各辺のオフセットは最も近いスクロールポートを基準にしきい値を設定します。上端だけを張り付かせるなら `inset: 0 auto auto` を使います。四辺をゼロにすると左右と下も制約を受けます。"
+    ],
+    "ko": [
+      "위치 유형별로 오프셋 기준 확인하기",
+      "미리 보기 틀이 대표적인 예입니다. 크기가 자동인 일반 상자는 양쪽 오프셋으로 늘릴 수 있습니다. 이미지에는 고유 크기 규칙이 있습니다. 원래 크기가 유지된다면 바깥 상자를 늘리고 그 안에서 이미지 크기를 정합니다.",
+      "상자는 원래 크기와 배치 공간을 유지합니다. 왼쪽에서 오른쪽으로 가로쓰기를 할 때 `inset: 12px`은 오른쪽과 아래로 그만큼 옮깁니다. 끝 쪽보다 시작 쪽 오프셋이 우선합니다.",
+      "보통 뷰포트가 기준입니다. 변환을 적용한 조상 요소가 더 가까운 기준이 될 수 있습니다. 페이지를 스크롤해 레이어가 그 조상을 따라 움직이는지 확인합니다.",
+      "각 변의 오프셋은 가장 가까운 스크롤포트를 기준으로 임계점을 정합니다. 위에만 붙이려면 `inset: 0 auto auto`를 씁니다. 네 변을 다 0으로 두면 양옆과 아래도 제약을 받습니다."
+    ],
+    "th": [
+      "ตรวจฐานอ้างอิงของระยะเยื้องตามวิธีวางตำแหน่ง",
+      "กรอบในตัวอย่างเป็นกรณีที่พบบ่อย ระยะเยื้องสองด้านตรงข้ามกันยืดกล่องปกติที่มีขนาดอัตโนมัติได้ รูปภาพมีกฎขนาดตามธรรมชาติ หากภาพยังคงขนาดเดิม ให้ยืดกรอบหุ้มแล้วกำหนดขนาดภาพด้านใน",
+      "กล่องรักษาขนาดปกติและพื้นที่เดิมในการจัดวาง เมื่อเขียนแนวนอนจากซ้ายไปขวา `inset: 12px` จะขยับกล่องไปทางขวาและลงด้านล่างตามระยะนี้ ระยะด้านเริ่มต้นมีผลก่อนด้านสิ้นสุด",
+      "โดยทั่วไประยะเยื้องอิงวิวพอร์ต องค์ประกอบบรรพบุรุษที่มีการแปลงอาจกลายเป็นกรอบอ้างอิงที่ใกล้กว่า ลองเลื่อนหน้าและตรวจว่าชั้นซ้อนเลื่อนตามองค์ประกอบนั้นหรือไม่",
+      "ระยะเยื้องแต่ละด้านกำหนดเกณฑ์จากพื้นที่เลื่อนที่ใกล้ที่สุด หากต้องการให้ติดเฉพาะขอบบน ให้ใช้ `inset: 0 auto auto` การตั้งศูนย์ทั้งสี่ด้านจะกำหนดข้อจำกัดด้านซ้าย ขวา และล่างด้วย"
+    ],
+    "source": "https://www.w3.org/TR/css-position-3/#inset-properties"
+  }
+]

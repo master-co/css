@@ -1,0 +1,115 @@
+[
+  {
+    "id": "blend-base",
+    "keys": [
+      "normal",
+      "multiply",
+      "screen"
+    ],
+    "en": [
+      "Use the base as a reference",
+      "An opaque gradient hides the peach underneath. The white end of the gradient stays white.",
+      "Each channel of the image scales the channel beneath it. White leaves every channel unchanged, so the peach shows at that end. Blue reduces the red contribution at the opposite end.",
+      "The result is at least as light as each input in every channel. White stays white. Replace the blue stop with black to see the unmodified peach there."
+    ],
+    "tw": [
+      "以底色為基準觀察",
+      "不透明的漸層會蓋住下方的蜜桃色，漸層白色的那一端仍是白色。",
+      "圖片的每個色彩通道都會縮放下方對應的通道。白色讓各通道維持原值，所以那一端會顯出蜜桃色。另一端的藍色會減少紅色分量。",
+      "每個通道的結果都不會比任一輸入更暗。白色仍是白色。試著把藍色色標換成黑色，就能在那裡看到原來的蜜桃色。"
+    ],
+    "cn": [
+      "以底色为基准观察",
+      "不透明的渐变会盖住下方的蜜桃色，渐变白色的那一端仍是白色。",
+      "图片的每个颜色通道都会缩放下方对应的通道。白色让各通道保持原值，所以那一端会显出蜜桃色。另一端的蓝色会减少红色分量。",
+      "每个通道的结果都不会比任一输入更暗。白色仍是白色。试着把蓝色色标换成黑色，就能在那里看到原来的蜜桃色。"
+    ],
+    "ja": [
+      "下地の色を基準に見る",
+      "不透明なグラデーションが下の桃色を覆います。グラデーションの白い端は白のままです。",
+      "画像の各チャンネルの比率を下の対応するチャンネルに掛けます。白ではどの値も変わらないので桃色が見えます。反対側の青は赤の成分を減らします。",
+      "各チャンネルの結果はどちらの入力よりも暗くなりません。白は白のままです。青の色経由点を黒に変えると、そこで元の桃色を確認できます。"
+    ],
+    "ko": [
+      "바탕색을 기준으로 비교하기",
+      "불투명한 그라데이션이 밑의 복숭아색을 가립니다. 그라데이션의 흰색 끝은 흰색으로 남습니다.",
+      "이미지의 각 채널이 하단의 같은 채널 값을 비례 조정합니다. 흰색은 모든 채널을 그대로 두므로 그 끝에 복숭아색이 보입니다. 반대편의 파란색은 빨강 성분을 줄입니다.",
+      "채널별 결과는 어느 입력보다도 어두워지지 않습니다. 흰색은 흰색으로 남습니다. 파란색 지점을 검정으로 바꾸면 그곳에서 원래 복숭아색을 볼 수 있습니다."
+    ],
+    "th": [
+      "เปรียบเทียบโดยใช้สีพื้นเป็นหลัก",
+      "ภาพไล่สีทึบบังสีพีชด้านล่าง ปลายสีขาวของภาพยังเป็นสีขาว",
+      "แต่ละช่องสีในภาพปรับค่าช่องเดียวกันที่อยู่ข้างใต้ตามสัดส่วน สีขาวคงทุกช่องไว้เท่าเดิมจึงเห็นสีพีชที่ปลายนั้น ส่วนสีน้ำเงินอีกด้านลดสัดส่วนของสีแดง",
+      "ผลลัพธ์ในแต่ละช่องจะไม่เข้มกว่าสีใดสีหนึ่งที่นำมาผสม สีขาวยังเป็นสีขาว ลองแทนจุดหยุดสีน้ำเงินด้วยสีดำเพื่อดูสีพีชเดิมที่ตำแหน่งนั้น"
+    ]
+  },
+  {
+    "id": "layer-pairing",
+    "en": [
+      "Read the list from the top, paint from the bottom",
+      "The first gradient divides the card into a blue left half and a white right half. The second provides a pink top and a yellow bottom. Read the blend modes in that same order. The browser first paints the lower gradient normally, then multiplies the upper gradient against it.",
+      "Compare the right half with the left. On the right, white in the upper layer lets the two lower colors appear unchanged. On the left, blue tints both. Reverse the two blend modes and the upper image becomes opaque under normal painting, hiding the horizontal split.",
+      "A shorter list of modes repeats until every image has a mode. A single `multiply` would also multiply the lower image with the green base in this example. Supply `multiply, normal` to keep the lower image intact."
+    ],
+    "tw": [
+      "從上往下讀清單，從下往上畫",
+      "第一層漸層把卡片分成左藍右白兩半。第二層則是上粉紅、下黃色。混色模式也依照相同的順序讀取。瀏覽器先正常繪製下層的漸層，再把上層漸層與它相乘。",
+      "比較左右兩半。右側上層的白色讓下方兩種顏色原樣顯現，左側的藍色則替兩者染色。把兩個混色模式對調，上層圖片就會以一般的不透明方式繪製，遮住水平分界。",
+      "模式清單較短時會重複使用，直到每張圖片都有對應的模式。這裡若只寫 `multiply`，下層圖片還會與綠色底色相乘。使用 `multiply, normal` 就能保留下層圖片原來的顏色。"
+    ],
+    "cn": [
+      "从上往下读列表，从下往上画",
+      "第一层渐变把卡片分成左蓝右白两半。第二层则是上粉红、下黄色。混色模式也按照相同的顺序读取。浏览器先正常绘制下层的渐变，再把上层渐变与它相乘。",
+      "比较左右两半。右侧上层的白色让下方两种颜色原样显现，左侧的蓝色则给两者染色。把两个混色模式对调，上层图片就会以一般的不透明方式绘制，遮住水平分界。",
+      "模式列表较短时会重复使用，直到每张图片都有对应的模式。这里如果只写 `multiply`，下层图片还会与绿色底色相乘。使用 `multiply, normal` 就能保留下层图片原来的颜色。"
+    ],
+    "ja": [
+      "リストは上から読み、下から塗る",
+      "一つ目のグラデーションはカードを左の青と右の白に分けます。二つ目は上がピンク、下が黄色です。混合モードもこの順に読みます。ブラウザーはまず下のグラデーションを通常どおり描き、その上に上層のグラデーションを乗算します。",
+      "左右を比べます。右側は上層が白なので下の二色がそのまま現れ、左側はどちらにも青が掛かります。二つの混合モードを逆にすると、上の画像が通常の不透明な描画になり、上下の境界を隠します。",
+      "モードのリストが短ければ、すべての画像に行き渡るまで繰り返されます。この例で `multiply` だけを指定すると、下の画像も緑の下地と乗算されます。`multiply, normal` なら下の画像の色を保てます。"
+    ],
+    "ko": [
+      "목록은 위에서 읽고 아래부터 그리기",
+      "첫 번째 그라데이션은 카드를 왼쪽 파랑과 오른쪽 흰색으로 나눕니다. 두 번째는 위가 분홍이고 아래가 노랑입니다. 혼합 모드도 같은 순서로 읽습니다. 브라우저는 아래 그라데이션을 일반 방식으로 그린 뒤 그 위에 위쪽 그라데이션을 곱합니다.",
+      "왼쪽과 오른쪽을 비교합니다. 오른쪽에서는 위 레이어가 흰색이므로 아래의 두 색이 그대로 보이고 왼쪽은 두 색에 파랑이 섞입니다. 두 혼합 모드 순서를 바꾸면 위 이미지가 일반 방식으로 불투명하게 그려져 위아래를 가르는 선이 사라집니다.",
+      "모드 목록이 짧으면 모든 이미지에 모드가 배정될 때까지 반복됩니다. 여기서 `multiply`만 쓰면 아래 이미지도 초록색 바탕과 곱해집니다. 아래 이미지의 원래 색을 유지하려면 `multiply, normal`을 지정합니다."
+    ],
+    "th": [
+      "อ่านรายการจากบนลงล่าง แต่วาดจากล่างขึ้นบน",
+      "ภาพไล่สีแรกแบ่งการ์ดเป็นครึ่งซ้ายสีน้ำเงินและครึ่งขวาสีขาว ภาพที่สองแบ่งเป็นด้านบนสีชมพูและด้านล่างสีเหลือง อ่านโหมดผสมสีตามลำดับเดียวกัน เบราว์เซอร์วาดภาพล่างตามปกติก่อนแล้วคูณภาพบนกับภาพล่าง",
+      "เปรียบเทียบสองฝั่ง ด้านขวาที่ชั้นบนเป็นสีขาวจะเห็นสีเดิมทั้งสองสีด้านล่าง ด้านซ้ายมีสีน้ำเงินเจือทั้งสองสี ลองสลับโหมดทั้งสองแล้วภาพบนจะถูกวาดแบบทึบตามปกติ ทำให้มองไม่เห็นเส้นแบ่งแนวนอน",
+      "ถ้ารายการโหมดสั้นกว่า เบราว์เซอร์จะวนซ้ำจนทุกภาพมีโหมด ในที่นี้ถ้าใส่เพียง `multiply` ภาพล่างจะถูกคูณกับพื้นสีเขียวด้วย ระบุ `multiply, normal` เพื่อเก็บสีเดิมของภาพล่าง"
+    ],
+    "css": ".print {\n  height: 96px;\n  background-color: #85d9af;\n  background-image:\n    linear-gradient(90deg, #6da9ef 50%, white 50%),\n    linear-gradient(#ffcbd6 50%, #ffda82 50%);\n  background-blend-mode: multiply, normal;\n}",
+    "html": "<div class=\"print\"></div>",
+    "source": "https://www.w3.org/TR/compositing-1/#background-blend-mode"
+  },
+  {
+    "id": "clear-mode",
+    "en": [
+      "Clear the blend when replacing artwork",
+      "A new banner might replace both gradients with a photograph. Set `background-blend-mode: normal` explicitly when the new image should keep its original colors. The specification calls for the `background` shorthand to reset the mode to `normal`. Check the computed value in your browser. If it still reads `multiply`, the new photo can look darker against a colored base."
+    ],
+    "tw": [
+      "更換圖片時清除混色設定",
+      "新的橫幅可能會把兩層漸層換成一張相片。要保留新圖片的原色，請明確設定 `background-blend-mode: normal`。依照規格，使用 `background` 簡寫應將混色模式重設為 `normal`。請在瀏覽器檢查計算值。如果仍是 `multiply`，有底色時新相片就可能變暗。"
+    ],
+    "cn": [
+      "更换图片时清除混色设置",
+      "新的横幅可能会把两层渐变换成一张照片。要保留新图片的原色，请明确设置 `background-blend-mode: normal`。按规范，使用 `background` 简写应将混色模式重置为 `normal`。请在浏览器中检查计算值。如果仍是 `multiply`，有底色时新照片就可能变暗。"
+    ],
+    "ja": [
+      "画像の差し替え時に混合を解除する",
+      "新しいバナーでは二つのグラデーションを一枚の写真に差し替えるかもしれません。新しい画像の色を保ちたいなら `background-blend-mode: normal` を明示します。仕様では `background` 一括指定で混合モードが `normal` に戻ります。ブラウザーで計算値を確認してください。`multiply` のままだと下地の色によって新しい写真が暗く見えることがあります。"
+    ],
+    "ko": [
+      "이미지를 교체할 때 혼합 해제하기",
+      "새 배너에서는 그라데이션 두 개를 사진 한 장으로 바꿀 수 있습니다. 새 이미지의 색을 유지하려면 `background-blend-mode: normal`을 명시합니다. 명세에 따르면 `background` 단축 속성을 사용하면 혼합 모드가 `normal`로 초기화됩니다. 브라우저에서 계산값을 확인합니다. 여전히 `multiply`라면 바탕색에 따라 새 사진이 어두워 보일 수 있습니다."
+    ],
+    "th": [
+      "ล้างโหมดผสมเมื่อเปลี่ยนภาพ",
+      "แบนเนอร์ใหม่อาจแทนภาพไล่สีสองชั้นด้วยภาพถ่ายหนึ่งภาพ ถ้าต้องการเก็บสีเดิมของภาพใหม่ ให้กำหนด `background-blend-mode: normal` ชัดเจน ตามข้อกำหนด พร็อพเพอร์ตีแบบย่อ `background` ควรรีเซ็ตโหมดผสมเป็น `normal` ลองตรวจค่าที่คำนวณแล้วในเบราว์เซอร์ หากยังเป็น `multiply` สีพื้นอาจทำให้ภาพใหม่ดูมืดลง"
+    ]
+  }
+]

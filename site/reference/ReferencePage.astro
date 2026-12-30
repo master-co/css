@@ -1,4 +1,6 @@
 ---
+import '~/site/styles/lesson-links.css'
+import '~/site/styles/reference-sheet.css'
 import Link from '@master/internal-site/components/Link.svelte'
 import { learnLinks } from './learn-links'
 import Layout from '~/site/layouts/Doc.astro'
@@ -16,13 +18,16 @@ interface Props {
  * A structured sheet view, passed as the default slot, replaces the Markdown renderer.
  */
 const { document: doc, ...props } = Astro.props
-const lessons = learnLinks(doc.id, props.params.locale)
+const [directory, ...lessons] = learnLinks(doc.id, props.params.locale)
 const toc = doc.headings.filter(heading => doc.kind !== 'package' || heading.depth === 2).map(heading => ({ ...heading, level: heading.depth }))
 ---
 
-<Layout {...props} metadata={{ title: doc.title, description: doc.description, category: doc.category, pathname: doc.locale === 'en' ? doc.url : `/${doc.locale}${doc.url}`, sourcePath: doc.source }} dictionaries={dictionaries} toc={toc} pageCategories={[]}>
+<Layout {...props} metadata={{ title: doc.title, description: doc.description, category: doc.category, locale: props.params.locale, pathname: doc.locale === 'en' ? doc.url : `/${doc.locale}${doc.url}`, sourcePath: doc.source }} dictionaries={dictionaries} toc={toc} pageCategories={[]}>
   {Astro.slots.has('default') ? <slot /> : <ReferenceBody tree={doc.tree} headings={doc.headings} />}
-  {lessons.length > 0 && <p>{lessons.map(({ title, href }, i) => (
-    <>{i > 0 && ' · '}<Link href={href}>{title}</Link></>
-  ))}</p>}
+  {directory && <>
+    <p><strong><Link href={directory.href}>{directory.title}</Link></strong></p>
+    <ul data-lesson-links>
+      {lessons.map(({ title, href }) => <li><Link href={href}>{title}</Link></li>)}
+    </ul>
+  </>}
 </Layout>

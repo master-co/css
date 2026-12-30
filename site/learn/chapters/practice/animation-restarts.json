@@ -1,0 +1,111 @@
+[
+  {
+    "id": "two-clocks",
+    "en": [
+      "Why does the tile start at 33%?",
+      "The tile has a `6s` duration and a `-2s` delay. When the animation’s `currentTime` reads `0ms`, the active interval is already two seconds along. That is one third of the `148px` path, about `49.3px`. At `1000ms` the tile has covered `3 ÷ 6` of the path, exactly `74px`.",
+      "The preview uses the browser’s animation controls to hold the same animation. Replay resets `currentTime` to zero and starts playback. A new run also includes the negative delay. Change the delay to `0s` in a copy if you need A to start at the left edge.",
+      "Let the preview reach `finished · 4000ms · 100%`. Play now starts another run from 33% on the same animation object. Compare that with Play while paused, which resumes the remaining part of the path."
+    ],
+    "tw": [
+      "為什麼計時一開始就是 33%？",
+      "方塊的時長是 `6s`，延遲是 `-2s`。動畫的 `currentTime` 為 `0ms` 時，有效播放區間已經過兩秒。這是 `148px` 路徑的三分之一，約 `49.3px`。到了 `1000ms`，方塊走完路徑的 `3 ÷ 6`，正好是 `74px`。",
+      "預覽透過瀏覽器的動畫控制功能，讓同一個動畫停在原處。按「重新播放」會將 `currentTime` 歸零並開始播放。新的一輪也會套用負延遲。若希望 A 從左緣出發，可以複製範例，把延遲改為 `0s`。",
+      "讓預覽跑到 `finished · 4000ms · 100%`。此時按「播放」，同一個動畫物件會從 33% 再跑一輪。對照暫停時按「播放」的結果，後者只會接著走完剩下的路徑。"
+    ],
+    "cn": [
+      "为什么刚开始计时就是 33%？",
+      "方块的时长是 `6s`，延迟是 `-2s`。动画的 `currentTime` 为 `0ms` 时，有效播放区间已经过了两秒。这是 `148px` 路径的三分之一，约 `49.3px`。到了 `1000ms`，方块走完路径的 `3 ÷ 6`，正好是 `74px`。",
+      "预览通过浏览器的动画控制功能让同一个动画停在原处。按“重新播放”会将 `currentTime` 归零并开始播放。新一轮也会应用负延迟。如果希望 A 从左边缘出发，可以复制示例，把延迟改为 `0s`。",
+      "让预览运行到 `finished · 4000ms · 100%`。此时按“播放”，同一个动画对象会从 33% 再运行一轮。对比暂停时按“播放”的结果，后者只会接着走完剩下的路径。"
+    ],
+    "ja": [
+      "なぜ開始時点で 33% なのか",
+      "タイルの再生時間は `6s`、遅延は `-2s` です。アニメーションの `currentTime` が `0ms` のとき、再生区間は既に 2 秒進んでいます。経路 `148px` の 3 分の 1 で約 `49.3px` です。`1000ms` では `3 ÷ 6` まで進み、ちょうど `74px` になります。",
+      "プレビューはブラウザーのアニメーション制御機能で同じアニメーションを一時停止します。「最初から再生」を押すと `currentTime` がゼロに戻り、再生が始まります。負の遅延はそのまま効きます。A を左端から動かすには例をコピーして遅延を `0s` にします。",
+      "プレビューが `finished · 4000ms · 100%` になるまで待ちます。ここで「再生」を押すと、同じアニメーションオブジェクトで 33% からもう一度動き始めます。一時停止中に「再生」を押すと、そこから残りの距離だけ進みます。"
+    ],
+    "ko": [
+      "시작할 때 이미 33%인 이유",
+      "타일의 지속 시간은 `6s`이고 지연 시간은 `-2s`입니다. 애니메이션의 `currentTime`이 `0ms`일 때 이미 활성 구간의 2초가 지났습니다. `148px` 경로의 3분의 1인 약 `49.3px`입니다. `1000ms`에는 경로의 `3 ÷ 6`만큼 이동해 정확히 `74px`입니다.",
+      "미리보기에서는 브라우저의 애니메이션 제어 기능으로 같은 애니메이션을 멈춥니다. ‘처음부터 재생’을 누르면 `currentTime`이 0으로 돌아가고 재생이 시작됩니다. 음의 지연 시간은 다시 적용됩니다. A가 왼쪽 끝에서 출발해야 한다면 예제를 복사하고 지연 시간을 `0s`로 바꾸세요.",
+      "미리보기에 `finished · 4000ms · 100%`가 나타날 때까지 기다리세요. 여기서 ‘재생’을 누르면 같은 애니메이션 객체로 33%부터 다시 시작합니다. 일시 정지 중에 ‘재생’을 누르면 그 지점부터 남은 거리만 이동합니다."
+    ],
+    "th": [
+      "ทำไมเริ่มจับเวลาที่ 33%",
+      "แผ่นใช้เวลา `6s` และหน่วง `-2s` เมื่อ `currentTime` ของแอนิเมชันเป็น `0ms` ช่วงที่เคลื่อนไหวก็ผ่านไปแล้วสองวินาที คิดเป็นหนึ่งในสามของเส้นทางยาว `148px` หรือประมาณ `49.3px` ที่ `1000ms` แผ่นจะผ่านไป `3 ÷ 6` ของเส้นทางหรือ `74px` พอดี",
+      "ตัวอย่างใช้ตัวควบคุมแอนิเมชันของเบราว์เซอร์เพื่อหยุดแอนิเมชันเดิมไว้ชั่วคราว เมื่อกดเล่นซ้ำ ค่า `currentTime` จะกลับเป็นศูนย์แล้วเริ่มเล่นโดยยังใช้เวลาหน่วงติดลบเหมือนเดิม หากต้องการให้ A เริ่มจากขอบซ้ายให้คัดลอกตัวอย่างแล้วเปลี่ยนเวลาหน่วงเป็น `0s`",
+      "รอจนตัวอย่างแสดง `finished · 4000ms · 100%` เมื่อกดเล่นตอนนี้ แอนิเมชันจะเริ่มอีกครั้งจาก 33% โดยใช้ออบเจ็กต์เดิม หากกดเล่นขณะหยุดชั่วคราว แผ่นจะเคลื่อนต่อจากจุดนั้นจนครบระยะที่เหลือ"
+    ],
+    "source": "https://www.w3.org/TR/css-animations-1/#animation-delay"
+  },
+  {
+    "id": "pause-in-place",
+    "en": [
+      "Keep the animation attached",
+      "In this version the checkbox controls only the play state. Check it, wait a moment and clear it again. The rule on `b` still supplies the name `travel` while the box is paused. A second check continues the same trip.",
+      "In the complete Master CSS example, remove `(animation-play-state:paused)` from `b` to run it and put the class back to pause. Leave the name in the shared CSS. An unlayered `animation` shorthand on that same element would also set the play state and could override the utility."
+    ],
+    "tw": [
+      "讓動畫留在元素上",
+      "這個版本的核取方塊只控制播放狀態。勾選後稍等一下，再取消勾選。暫停時，`b` 的規則仍保有動畫名稱 `travel`。再次勾選就會從原處繼續。",
+      "在完整的 Master CSS 範例中，移除 `b` 上的 `(animation-play-state:paused)` 就會開始播放，加回類別即可暫停。請把動畫名稱留在共用 CSS 裡。若對同一個元素寫了未分層的 `animation` 簡寫，它也會設定播放狀態，可能蓋過 utility。"
+    ],
+    "cn": [
+      "让动画留在元素上",
+      "这个版本中的复选框只控制播放状态。选中后稍等片刻，再取消选中。暂停时，`b` 的规则仍保留动画名称 `travel`。再次选中就会从原处继续。",
+      "在完整的 Master CSS 示例中，移除 `b` 上的 `(animation-play-state:paused)` 就会开始播放，加回该类即可暂停。把动画名称留在共用 CSS 中。如果对同一个元素写了未分层的 `animation` 简写，它也会设置播放状态，可能覆盖工具类。"
+    ],
+    "ja": [
+      "同じ要素にアニメーションを残す",
+      "この例ではチェックボックスで再生状態だけを切り替えます。チェックを入れ、少し待ってから外してください。停止中も `b` のルールに `travel` という名前が残ります。再びチェックを入れると同じ位置から動き出します。",
+      "Master CSS の完全な例では、`b` の `(animation-play-state:paused)` を外すと再生し、クラスを戻すと一時停止します。名前は共通の CSS に残します。同じ要素にレイヤー外で `animation` 一括指定を書くと、再生状態も設定されてユーティリティより優先されることがあります。"
+    ],
+    "ko": [
+      "같은 요소에 애니메이션 유지하기",
+      "이 예제에서 체크박스는 재생 상태만 바꿉니다. 체크한 뒤 잠시 기다렸다가 체크를 해제하세요. 일시 정지 중에도 `b` 규칙에 `travel`이라는 이름이 남아 있습니다. 다시 체크하면 그 위치에서 이어집니다.",
+      "Master CSS 전체 예제에서는 `b`에서 `(animation-play-state:paused)`를 빼면 재생되고 클래스를 다시 추가하면 멈춥니다. 이름은 공통 CSS에 남겨 두세요. 같은 요소에 레이어 밖에서 `animation` 단축 속성을 쓰면 재생 상태도 설정되어 유틸리티보다 우선할 수 있습니다."
+    ],
+    "th": [
+      "คงแอนิเมชันไว้กับองค์ประกอบเดิม",
+      "ช่องทำเครื่องหมายในตัวอย่างนี้ควบคุมเฉพาะสถานะการเล่น ลองเลือก รอสักครู่แล้วเอาเครื่องหมายออก ระหว่างหยุดชั่วคราวกฎของ `b` ยังมีชื่อ `travel` อยู่ เมื่อเลือกอีกครั้งแผ่นจะเคลื่อนที่ต่อจากจุดเดิม",
+      "ในตัวอย่าง Master CSS ฉบับเต็ม ให้เอา `(animation-play-state:paused)` ออกจาก `b` เพื่อเล่น แล้วใส่คลาสกลับเพื่อหยุดชั่วคราว เก็บชื่อไว้ใน CSS ส่วนกลาง หากใช้พร็อพเพอร์ตีแบบย่อ `animation` นอกเลเยอร์กับองค์ประกอบเดียวกัน ก็จะกำหนดสถานะการเล่นด้วยและอาจมีผลเหนือยูทิลิตี"
+    ],
+    "css": "@keyframes travel {\n  to { translate: 148px; }\n}\n\nb {\n  display: block;\n  width: 32px;\n  animation: travel 6s linear -2s both paused;\n}\n\nlabel:has(input:checked) + b {\n  animation-play-state: running;\n}",
+    "html": "<label><input type=\"checkbox\"> running</label>\n<b>A</b>"
+  },
+  {
+    "id": "cancel-and-restore",
+    "en": [
+      "Reproduce a genuine restart",
+      "Pause the checkbox example halfway through. In the browser’s Styles panel set `animation-name: none` on `b`. Wait for A to return to the left edge. Remove that declaration and inspect the result. A new animation is paused at `49.3px`. The old position is gone.",
+      "For an intermittent restart, select the tile in the Elements panel and store `$0.getAnimations()[0]` in a variable in the console. Select the tile again after the update and compare the objects with `===`. In this single-animation example a different object tells you that playback was replaced."
+    ],
+    "tw": [
+      "重現真正的重新播放",
+      "在核取方塊範例中途暫停。在瀏覽器的樣式面板替 `b` 設定 `animation-name: none`。等 A 回到左邊緣，再移除這個宣告。新的動畫會暫停在 `49.3px`，先前的進度已經消失。",
+      "如果偶爾才重新播放，在元素面板選取方塊，把 `$0.getAnimations()[0]` 存入主控台的變數。更新後再選一次方塊，用 `===` 比對物件。這個範例只有一個動畫，物件不同，就表示原本播放的動畫被換掉了。"
+    ],
+    "cn": [
+      "重现真正的重新播放",
+      "在复选框示例中途暂停。在浏览器的样式面板给 `b` 设置 `animation-name: none`。等 A 回到左边缘，再移除这条声明。新的动画会暂停在 `49.3px`，先前的进度已经丢失。",
+      "如果只是偶尔重新播放，在元素面板选中方块，将 `$0.getAnimations()[0]` 存入控制台的变量。更新后重新选中方块，用 `===` 比较对象。这个示例只有一个动画，对象不同就说明原先播放的动画已被替换。"
+    ],
+    "ja": [
+      "最初に戻る動作を再現する",
+      "チェックボックスの例を途中で止めます。ブラウザーのスタイルパネルで `b` に `animation-name: none` を指定します。A が左端に戻るのを待ち、その宣言を削除してください。新しいアニメーションは `49.3px` で一時停止します。以前の位置は失われています。",
+      "時々先頭に戻る場合は、要素パネルでタイルを選択し、コンソールで `$0.getAnimations()[0]` を変数に保存します。更新後にタイルを選び直し、`===` でオブジェクトを比較します。アニメーションが一つだけのこの例では、別のオブジェクトになったらアニメーションが作り直されています。"
+    ],
+    "ko": [
+      "처음으로 돌아가는 현상 재현하기",
+      "체크박스 예제를 중간에 멈추세요. 브라우저 스타일 패널에서 `b`에 `animation-name: none`을 지정합니다. A가 왼쪽 끝에 돌아간 뒤 이 선언을 지우세요. 새 애니메이션은 `49.3px`에서 멈춰 있습니다. 이전 진행 위치는 사라졌습니다.",
+      "가끔 처음으로 돌아간다면 요소 패널에서 타일을 선택하고 콘솔에서 `$0.getAnimations()[0]`을 변수에 저장하세요. 업데이트한 뒤 타일을 다시 선택해 `===`로 객체를 비교합니다. 애니메이션이 하나인 이 예제에서 객체가 달라졌다면 재생 중이던 애니메이션이 교체된 것입니다."
+    ],
+    "th": [
+      "ลองทำให้เริ่มใหม่จริง ๆ",
+      "หยุดตัวอย่างที่มีช่องทำเครื่องหมายไว้กลางทาง ในแผงสไตล์ของเบราว์เซอร์กำหนด `animation-name: none` ให้ `b` รอให้ A กลับไปที่ขอบซ้าย แล้วลบการประกาศนี้ แอนิเมชันใหม่จะหยุดที่ `49.3px` ตำแหน่งเดิมหายไปแล้ว",
+      "หากบางครั้งแอนิเมชันเริ่มใหม่ ให้เลือกแผ่นในแผงองค์ประกอบแล้วเก็บ `$0.getAnimations()[0]` ไว้ในตัวแปรในคอนโซล หลังอัปเดตให้เลือกแผ่นอีกครั้งแล้วเปรียบเทียบออบเจ็กต์ด้วย `===` ตัวอย่างนี้มีแอนิเมชันเดียว ถ้าได้คนละออบเจ็กต์แสดงว่าแอนิเมชันเดิมถูกแทนที่แล้ว"
+    ],
+    "source": "https://www.w3.org/TR/css-animations-1/#animation-name"
+  }
+]

@@ -8,7 +8,7 @@
       "tw": "為什麼網格縮圖看起來太高？",
       "ja": "グリッドのサムネイルが縦に伸びる原因",
       "cn": "为什么网格缩略图看起来太高？",
-      "ko": "그리드 미리보기 이미지가 세로로 늘어나는 이유",
+      "ko": "그리드의 미리 보기 이미지가 세로로 늘어나는 이유",
       "th": "ทำไมภาพย่อใน Grid จึงสูงเกินไป"
     },
     "values": [
@@ -33,12 +33,12 @@
     "tw": [
       "檢查圖片是否被明確設為沿區塊軸拉伸。起點對齊讓自動高度依照固有比例決定。",
       "切到 start。96px 寬的縮圖恢復原本的 48px 高度，橢圓變回正圓。B 仍填滿整列高度。",
-      "若每格必須等高，可保留方塊尺寸，用 object-fit 選擇裁切方式。"
+      "若每格必須等高，可保留盒子尺寸，用 object-fit 選擇裁切方式。"
     ],
     "ja": [
       "画像をブロック軸に明示的に引き伸ばしていないか確認します。始端揃えなら自動高が固有比率に従います。",
       "start にすると幅 96px の画像は元の高さ 48px に戻り、楕円が円になります。B は行の高さを保ちます。",
-      "全タイルを同じ高さにするなら箱を保ち、object-fit で切り抜き方を選びます。"
+      "全タイルを同じ高さにするならボックスのサイズを保ち、object-fit で切り抜き方を選びます。"
     ],
     "cn": [
       "检查图片是否被明确设为沿块轴拉伸。起始对齐使自动高度遵循固有比例。",
@@ -83,7 +83,7 @@
       "justify-content"
     ],
     "en": [
-      "Inspect track distribution as well as gap. Space-between adds unused inline space between tracks after the gutter is reserved.",
+      "Inspect track distribution as well as gap. The grid reserves each gutter, then space-between distributes the remaining inline space between tracks.",
       "Choose start. The 40px gaps return to 8px and the remaining 64px collects after C.",
       "Use the grid overlay to distinguish space between tracks from unused room inside a wide cell."
     ],
@@ -104,7 +104,7 @@
     ],
     "ko": [
       "gap과 함께 트랙 배분을 확인합니다. space-between은 간격을 확보한 뒤 남는 인라인 공간을 트랙 사이에 더합니다.",
-      "start를 선택하면 40px 간격이 8px로 돌아가고 남은 64px는 C 뒤에 모입니다.",
+      "start를 선택하면 40px 간격이 8px로 돌아가고 남은 64px은 C 뒤에 모입니다.",
       "그리드 보조선으로 트랙 사이의 공간과 넓은 셀 내부 여백을 구별합니다."
     ],
     "th": [
@@ -133,7 +133,7 @@
     "after": "inline-block",
     "classes": "inline-block",
     "html": "<p>A <span class=\"sample\">12</span> B</p>",
-    "css": "p { line-height: 36px; } span { width: 96px; background: #c8deff; color: #173659; text-align: center; }",
+    "css": "p { margin: 0; line-height: 36px; } span { width: 96px; background: #c8deff; color: #173659; text-align: center; }",
     "related": [
       "inline-formatting",
       "width",
@@ -161,7 +161,7 @@
     ],
     "ko": [
       "일반 텍스트 span은 지정한 너비 없이 줄 안에 배치됩니다. 문장 안에서 길이를 확보하려면 inline-block을 사용합니다.",
-      "표시 방식을 바꾸면 숫자가 96px를 차지하고 A와 같은 줄에서 B가 오른쪽으로 이동합니다.",
+      "표시 방식을 바꾸면 숫자가 96px을 차지하고 A와 같은 줄에서 B가 오른쪽으로 이동합니다.",
       "인라인 이미지는 별도의 크기 규칙을 따릅니다. 먼저 대체 요소인지 확인합니다."
     ],
     "th": [
@@ -203,27 +203,27 @@
     ],
     "tw": [
       "請檢查網格內是否有空項目。即使列高為零，兩側仍可能各有一段間隔。",
-      "隱藏空的文章元素。只剩兩個網格項目，A 與 B 之間的間距從 32px 降至 16px。",
+      "隱藏空的 article 元素。只剩兩個網格項目，A 與 B 之間的間距從 32px 降至 16px。",
       "只有空白的文字節點也可能使 :empty 選擇器無法符合。使用前請先檢查標記。"
     ],
     "ja": [
       "グリッドに空の項目がないか調べます。高さゼロの行でも前後に間隔ができます。",
-      "空の記事を隠すと項目が二つだけになり、A と B の間は 32px から 16px に縮みます。",
+      "空の article 要素を隠すと項目が二つだけになり、A と B の間は 32px から 16px に縮みます。",
       "空白だけのテキストノードがあると :empty が一致しない場合があります。マークアップを確認します。"
     ],
     "cn": [
       "检查网格里是否有空项目。即使行高为零，两边仍可能各占一道间隙。",
-      "隐藏空的文章元素。只剩两个网格项，A 和 B 之间的间隙从 32px 降至 16px。",
+      "隐藏空的 article 元素。只剩两个网格项，A 和 B 之间的间隙从 32px 降至 16px。",
       "只含空白的文本节点也可能导致 :empty 选择器不匹配。使用前请检查标记。"
     ],
     "ko": [
       "그리드에 빈 항목이 있는지 확인합니다. 높이가 0인 행에도 양쪽에 간격이 생길 수 있습니다.",
-      "빈 글 요소를 숨기면 항목이 두 개만 남아 A와 B 사이 간격이 32px에서 16px로 줄어듭니다.",
+      "비어 있는 article 요소를 숨기면 항목이 두 개만 남아 A와 B 사이 간격이 32px에서 16px로 줄어듭니다.",
       "공백뿐인 텍스트 노드로 :empty 선택자가 맞지 않을 수 있습니다. 마크업을 먼저 확인합니다."
     ],
     "th": [
       "ตรวจว่ามีรายการว่างใน Grid หรือไม่ แม้แถวสูงศูนย์ก็มีช่องว่างทั้งสองด้านได้",
-      "ซ่อนบทความว่าง เมื่อเหลือเพียงสองรายการ ช่องว่างระหว่าง A กับ B จะลดจาก 32px เหลือ 16px",
+      "ซ่อนองค์ประกอบ article ที่ว่างอยู่ เมื่อเหลือเพียงสองรายการ ช่องว่างระหว่าง A กับ B จะลดจาก 32px เหลือ 16px",
       "โหนดข้อความที่มีแต่ช่องว่างอาจทำให้ซีเล็กเตอร์ :empty ไม่ตรง ให้ตรวจมาร์กอัปก่อนใช้"
     ]
   },
@@ -247,7 +247,7 @@
     "after": "bottom",
     "classes": "vertical-bottom",
     "html": "<article><img class=\"sample\" width=\"140\" height=\"64\" alt=\"\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='64'%3E%3Crect width='140' height='64' fill='%23c8deff'/%3E%3Ccircle cx='70' cy='32' r='20' fill='%235363a6'/%3E%3C/svg%3E\"></article>",
-    "css": "article { width: 140px; background: #a17bc0; font: 24px/40px system-ui; }",
+    "css": "article { width: 140px; background: #a17bc0; font: 24px/40px system-ui; } img { display: inline; }",
     "related": [
       "baseline-alignment",
       "inline-formatting",
@@ -259,17 +259,17 @@
       "For a standalone picture, block display removes the inline alignment issue entirely."
     ],
     "tw": [
-      "行內圖片通常對齊文字基線，底下會替下伸的字母留空。若須維持行內排列，可讓圖片底部對齊行框底部。",
+      "行內圖片通常對齊文字基線，底下會替下伸的字母留空。若須維持行內排列，可讓圖片底部對齊行盒底部。",
       "從 baseline 改為 bottom。紫色細縫消失，圖片高度仍是 64px。",
       "若圖片獨自成行，改用區塊顯示就能避開行內對齊問題。"
     ],
     "ja": [
-      "インライン画像は通常文字の基線に揃い、下に伸びる文字のための空きが残ります。行内に置くなら下端を行ボックスの下端に揃えます。",
+      "インライン画像は通常、文字のベースラインに揃い、下に伸びる文字のための空きが残ります。行内に置くなら下端を行ボックスの下端に揃えます。",
       "baseline から bottom にすると画像の高さは 64px のまま紫の帯が消えます。",
       "単独の画像ならブロック表示にすると行内の整列を避けられます。"
     ],
     "cn": [
-      "行内图片通常对齐文字基线，下面会给下伸的字母留空。若需保留行内排列，可将图片底边对齐行框底边。",
+      "行内图片通常对齐文字基线，下面会给下伸的字母留空。若需保留行内排列，可将图片底边对齐行盒底边。",
       "把 baseline 换成 bottom。紫色细带消失，图片高度仍为 64px。",
       "若图片单独成行，改成块级显示即可避开行内对齐问题。"
     ],
@@ -304,7 +304,7 @@
     "after": "flow-root",
     "classes": "flow-root",
     "html": "<article class=\"sample\"><b>A</b><i>B</i></article>",
-    "css": "b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } article { width: 180px; background: #8c98ac3d; border: 2px dashed #8291a8; } b, i { float: left; width: 52px; } i { height: 64px; }",
+    "css": "article, b, i { box-sizing: content-box; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } article { width: 180px; background: #8c98ac3d; border: 2px dashed #8291a8; } b, i { float: left; width: 52px; } i { height: 64px; }",
     "related": [
       "float",
       "clear",
@@ -361,7 +361,7 @@
     "after": "none",
     "classes": "(transform:none)",
     "html": "<section class=\"sample\"><b>A</b><i>B</i></section>",
-    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { width: 140px; height: 84px; margin-top: 36px; } i { position: fixed; top: 4px; right: 4px; }",
+    "css": "section { background: #8a98ae26; outline: 1px dashed #8493a8; width: 140px; height: 84px; margin-top: 36px; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } i { position: fixed; top: 4px; right: 4px; }",
     "related": [
       "position",
       "transform",
@@ -389,7 +389,7 @@
     ],
     "ko": [
       "변환이 적용된 조상을 찾습니다. 겉보기 변화가 없는 변환도 고정 배치된 하위 요소의 컨테이닝 블록을 만들 수 있습니다.",
-      "translateX(0)을 제거하면 B가 점선 카드에서 미리보기 화면 오른쪽 위로 이동합니다. A는 그대로입니다.",
+      "translateX(0)을 제거하면 B가 점선 카드에서 미리 보기 화면 오른쪽 위로 이동합니다. A는 그대로입니다.",
       "변환이 필요하면 조상 밖에 배지를 놓고 다른 컨테이닝 블록 형성 조건도 확인합니다."
     ],
     "th": [
@@ -418,39 +418,39 @@
     "after": "translate(-50%, -50%)",
     "classes": "(transform:translate(-50%,_-50%))",
     "html": "<section><b class=\"sample\">A</b></section>",
-    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { position: relative; background: linear-gradient(90deg,transparent 49.5%,#8197b0 49.5% 50.5%,transparent 50.5%),linear-gradient(transparent 49%,#8197b0 49% 51%,transparent 51%); } b { position: absolute; top: 50%; left: 50%; width: 60px; }",
+    "css": "section { width: 200px; height: 120px; position: relative; outline: 1px dashed #8493a8; background: linear-gradient(90deg,transparent 49.5%,#8197b0 49.5% 50.5%,transparent 50.5%),linear-gradient(transparent 49%,#8197b0 49% 51%,transparent 51%); } b { position: absolute; top: 50%; left: 50%; box-sizing: content-box; width: 60px; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; }",
     "related": [
       "position",
       "percentage-bases",
       "transform"
     ],
     "en": [
-      "Offsets of 50% place the label’s starting corner on the center guides. Translate the box back by half its own size on each axis.",
+      "Setting top and left to 50% puts the label’s top left corner on the center guides. Translate the box back by half its own size on each axis.",
       "Enable the translation. This 72px by 32px label moves 36px left and 16px up, aligning its center with the crossing.",
       "A later transform declaration can replace the translation. Combine required functions in one transform."
     ],
     "tw": [
-      "50% 的偏移量會把標籤起始角放在中心線交點。沿兩軸各往回移動自身尺寸的一半。",
+      "將 top 和 left 設為 50%，標籤左上角就會落在中心線交點。沿兩軸各往回移動自身尺寸的一半。",
       "啟用平移。這個 72px 寬、32px 高的標籤會左移 36px、上移 16px，中心對齊交點。",
       "後寫的 transform 宣告可能覆寫平移。請將需要的函式寫在同一個 transform 中。"
     ],
     "ja": [
-      "50% のオフセットではラベルの始点の角が中央の交点に来ます。両軸で自身の半分だけ戻します。",
+      "top と left を 50% にするとラベルの左上が中心線の交点に来ます。両軸で自身の半分だけ戻します。",
       "移動を有効にすると幅 72px、高さ 32px のラベルが左に 36px、上に 16px 移り、中心が交点に重なります。",
       "後の transform が移動を上書きする場合は必要な関数を一つの transform にまとめます。"
     ],
     "cn": [
-      "50% 的偏移量把标签的起始角放在中心线交点。沿两轴各往回移动自身尺寸的一半。",
+      "把 top 和 left 设为 50%，标签左上角就会落在中心线交点。沿两轴各往回移动自身尺寸的一半。",
       "启用平移。这个宽 72px、高 32px 的标签左移 36px、上移 16px，中心对准交点。",
       "后写的 transform 声明可能覆盖平移。把需要的函数合在一个 transform 中。"
     ],
     "ko": [
-      "50% 오프셋은 레이블의 시작 모서리를 중앙선 교점에 놓습니다. 두 축에서 자체 크기의 절반만큼 되돌립니다.",
+      "top과 left를 50%로 지정하면 레이블의 왼쪽 위 모서리가 중앙선의 교점에 놓입니다. 두 축에서 자체 크기의 절반만큼 되돌립니다.",
       "이동을 켜면 72px 너비와 32px 높이인 레이블이 왼쪽으로 36px, 위로 16px 이동해 중심이 교점에 맞습니다.",
       "나중에 쓴 transform이 이동을 덮어쓸 수 있습니다. 필요한 함수를 하나의 transform에 묶습니다."
     ],
     "th": [
-      "ระยะเยื้อง 50% วางมุมเริ่มต้นของป้ายไว้ที่จุดตัดเส้นกลาง ให้เลื่อนกลับตามแต่ละแกนครึ่งหนึ่งของขนาดป้ายเอง",
+      "เมื่อตั้ง top และ left เป็น 50% มุมซ้ายบนของป้ายจะอยู่ที่จุดตัดเส้นกลาง ให้เลื่อนกลับตามแต่ละแกนครึ่งหนึ่งของขนาดป้ายเอง",
       "เปิดการเลื่อน ป้ายกว้าง 72px สูง 32px จะเลื่อนซ้าย 36px และขึ้น 16px จนกึ่งกลางตรงจุดตัด",
       "การประกาศ transform ภายหลังอาจทับการเลื่อน ให้รวมฟังก์ชันที่ต้องใช้ไว้ใน transform เดียว"
     ]
@@ -475,7 +475,7 @@
     "after": "clip",
     "classes": "overflow-clip",
     "html": "<section tabindex=\"0\"><article class=\"sample\"><b>A</b><i>B</i><i>C</i><i>D</i><i>E</i></article></section>",
-    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { overflow: auto; height: 92px; } b { position: sticky; top: 0; } i { margin-top: 4px; }",
+    "css": "section { width: 200px; height: 92px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { overflow: auto; } b { position: sticky; top: 0; } i { margin-top: 4px; }",
     "related": [
       "sticky",
       "overflow-y",
@@ -483,32 +483,32 @@
     ],
     "en": [
       "Look for an ancestor with `overflow: hidden` between the heading and the scrolling panel. Use clip on both axes if the wrapper only needs to trim excess paint.",
-      "Scroll down two rows, then compare clip. A now follows the outer panel’s scrollport because the wrapper no longer supplies one.",
+      "Scroll down two rows. Switch to clip and scroll again. A now follows the outer panel’s scrollport because the wrapper no longer supplies one.",
       "Clip prevents programmatic scrolling of the wrapper too. Keep auto when the wrapper itself must scroll."
     ],
     "tw": [
-      "檢查標題與捲動面板之間是否有設為 `overflow: hidden` 的祖先。若包裝層只需裁切畫面，可在兩軸用 clip。",
-      "往下捲兩列，再切到 clip 比較。包裝層不再提供捲動視區，A 改以外層面板為準。",
-      "clip 也會阻止程式捲動包裝層。若它本身須捲動，請保留 auto。"
+      "檢查標題與捲動面板之間是否有設為 `overflow: hidden` 的祖先。若包裝元素只需裁切畫面，可在兩軸用 clip。",
+      "往下捲兩列，切到 clip 後再捲一次。包裝元素不再提供捲動視區，A 改以外層面板為準。",
+      "clip 也會阻止程式捲動包裝元素。若它本身須捲動，請保留 auto。"
     ],
     "ja": [
       "見出しとスクロールパネルの間に `overflow: hidden` の祖先がないか確認します。切り抜くだけなら両軸に clip を使います。",
-      "二行分下へスクロールし、clip に変えて比べます。内側にスクロール領域がなくなり A は外側の表示領域に従います。",
+      "2 行分下へスクロールし、clip に変えてもう一度スクロールします。内側にスクロール領域がなくなり A は外側の表示領域に従います。",
       "clip ではプログラムからもスクロールできません。内側自体を動かすなら auto を残します。"
     ],
     "cn": [
-      "检查标题和滚动面板之间是否有设为 `overflow: hidden` 的祖先。如果包装层只需裁剪画面，可在两轴使用 clip。",
-      "向下滚两行，再切到 clip 对比。包装层不再提供滚动视口，A 改为跟随外层面板。",
-      "clip 也会阻止程序滚动包装层。若它本身需要滚动，请保留 auto。"
+      "检查标题和滚动面板之间是否有设为 `overflow: hidden` 的祖先。如果包裹元素只需裁剪画面，可在两轴使用 clip。",
+      "向下滚动两行，切到 clip 后再滚一次。包裹元素不再提供滚动视口，A 改为跟随外层面板。",
+      "clip 也会阻止程序滚动包裹元素。若它本身需要滚动，请保留 auto。"
     ],
     "ko": [
       "제목과 스크롤 패널 사이에 `overflow: hidden`인 조상이 있는지 확인합니다. 자르기만 필요하면 양쪽 축에 clip을 씁니다.",
-      "두 줄 내린 뒤 clip으로 바꿔 비교합니다. 안쪽에 스크롤 영역이 없어져 A는 바깥 패널을 기준으로 삼습니다.",
+      "두 행을 아래로 스크롤한 뒤 clip으로 바꾸고 다시 스크롤합니다. 안쪽에 스크롤 영역이 없어져 A는 바깥 패널을 기준으로 삼습니다.",
       "clip은 프로그램으로 스크롤하는 것도 막습니다. 안쪽이 직접 스크롤되어야 한다면 auto를 유지합니다."
     ],
     "th": [
       "ตรวจว่ามีบรรพบุรุษที่ใช้ `overflow: hidden` ระหว่างหัวเรื่องกับแผงเลื่อนหรือไม่ หากกล่องครอบมีไว้ตัดส่วนเกินเท่านั้นให้ใช้ clip ทั้งสองแกน",
-      "เลื่อนลงสองแถวแล้วเทียบกับ clip ตอนนี้ A อิงพื้นที่เลื่อนของแผงนอกเพราะกล่องครอบไม่มีพื้นที่เลื่อนของตัวเองแล้ว",
+      "เลื่อนลงสองแถว เปลี่ยนเป็น clip แล้วเลื่อนอีกครั้ง ตอนนี้ A อิงพื้นที่เลื่อนของแผงนอกเพราะกล่องครอบไม่มีพื้นที่เลื่อนของตัวเองแล้ว",
       "clip ปิดการเลื่อนกล่องครอบด้วยโปรแกรมเช่นกัน คง auto ไว้หากกล่องครอบต้องเลื่อนเอง"
     ]
   },
@@ -540,7 +540,7 @@
     ],
     "en": [
       "Inspect the ancestor that clips the menu before increasing z-index. If the outer card needs no clipping, move the rounded treatment to its inner surface.",
-      "Choose visible. Both menu rows extend below the 48px card even though the menu’s layer number stays at 999.",
+      "Choose visible. Both menu rows extend below the 48px card even though the menu’s z-index stays at 999.",
       "If the card must scroll, keep its overflow and place the menu outside the clipping ancestor."
     ],
     "tw": [

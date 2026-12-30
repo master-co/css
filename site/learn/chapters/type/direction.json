@@ -1,0 +1,115 @@
+[
+  {
+    "id": "inline-start",
+    "keys": [
+      "ltr",
+      "rtl"
+    ],
+    "en": [
+      "Locate the start of a row",
+      "In horizontal writing the inline axis runs from left to right. A regular flex row starts on the left and the first grid column begins there too.",
+      "The same row starts on the right. A logical start border moves with it. A physical left border remains on the left. Digits within a number such as 123 still read in their usual order."
+    ],
+    "tw": [
+      "判斷一列從哪裡開始",
+      "橫排時行內軸由左往右。一般的 Flex 橫列從左側開始，Grid 第一個直欄也從左側開始。",
+      "同一列改從右側開始。以邏輯起點設定的框線會跟著移動，以實體左側設定的框線仍留在左邊。123 這類數字的各個數位仍按原來的順序閱讀。"
+    ],
+    "cn": [
+      "判断一行从哪里开始",
+      "横排时行内轴从左向右。一般的 Flex 横排从左侧开始，Grid 第一列也从左侧开始。",
+      "同一行改从右侧开始。以逻辑起点设置的边框会跟着移动，以物理左侧设置的边框仍留在左边。123 这类数字的各个数位仍按原来的顺序阅读。"
+    ],
+    "ja": [
+      "行の始点を見つける",
+      "横書きのインライン軸は左から右に進みます。通常の Flex の行は左から始まり、Grid の最初の列も左から始まります。",
+      "同じ行が右から始まります。論理的な始点側に指定した罫線も移動します。物理的な左側に指定した罫線は左に残ります。123 のような数字の桁は通常どおりの順序で読みます。"
+    ],
+    "ko": [
+      "행의 시작점 찾기",
+      "가로쓰기에서 인라인 축은 왼쪽에서 오른쪽으로 향합니다. 일반적인 Flex 행은 왼쪽에서 시작하며 Grid의 첫 번째 열도 왼쪽에서 시작합니다.",
+      "같은 행이 오른쪽에서 시작합니다. 논리적 시작 쪽에 지정한 테두리도 함께 움직입니다. 물리적으로 왼쪽에 지정한 테두리는 왼쪽에 남습니다. 123과 같은 숫자의 자릿수는 평소 순서대로 읽습니다."
+    ],
+    "th": [
+      "หาจุดเริ่มต้นของแถว",
+      "ในแนวนอน แกนอินไลน์วิ่งจากซ้ายไปขวา แถว Flex ปกติเริ่มที่ซ้าย คอลัมน์แรกของ Grid ก็เริ่มที่นั่นเช่นกัน",
+      "แถวเดิมเริ่มจากขวา เส้นขอบที่ระบุด้วยด้านเริ่มต้นเชิงตรรกะจะย้ายตาม ส่วนเส้นขอบที่ระบุด้านซ้ายทางกายภาพยังอยู่ซ้าย ตัวเลขแต่ละหลักในจำนวนอย่าง 123 ยังคงอ่านตามลำดับเดิม"
+    ],
+    "source": "https://www.w3.org/TR/css-writing-modes-4/#direction"
+  },
+  {
+    "id": "html-language",
+    "en": [
+      "Declare direction with the content",
+      "The language and direction carry different information. `lang=\"ar\"` identifies Arabic for language-sensitive processing. Add `dir=\"rtl\"` where the Arabic section begins to establish its base direction. For a whole right-to-left document, that can be the `html` element. A child inherits the direction until something changes it.",
+      "In this menu, compare the colored edge and the position of the first link with and without the direction attribute in a left-to-right document. The CSS only needs to describe one row. Tab through both links to check that the reading order still makes sense.",
+      "For a short phrase inside a sentence, setting CSS direction alone on an inline `span` with `unicode-bidi: normal` leaves bidirectional reordering unchanged. Wrap the phrase tightly and add the appropriate `dir` attribute to that wrapper."
+    ],
+    "tw": [
+      "在內容上標明方向",
+      "語言和方向傳達的資訊不同。`lang=\"ar\"` 讓需要辨識語言的處理程序知道內容是阿拉伯文。在阿拉伯文區段開頭加上 `dir=\"rtl\"` 指定基底方向。若整份文件都由右往左讀，就可以設在 `html` 元素上。子元素會繼承方向，直到另有設定為止。",
+      "在由左往右的文件中，試著替這份選單加上和移除方向屬性，比較有顏色的那一側與第一個連結的位置。CSS 只需要描述一種橫列。用 Tab 鍵走過兩個連結，確認閱讀順序仍然合理。",
+      "句中的短語若包在 `unicode-bidi: normal` 的行內 `span` 裡，單獨設定 CSS 方向不會改變雙向文字的重新排序。讓包裝元素只包含該短語，並在上面加上合適的 `dir` 屬性。"
+    ],
+    "cn": [
+      "在内容上标明方向",
+      "语言和方向传达的信息不同。`lang=\"ar\"` 让需要识别语言的处理程序知道内容是阿拉伯语。在阿拉伯语区段开头加上 `dir=\"rtl\"` 指定基础方向。如果整份文档都从右向左读，就可以设在 `html` 元素上。子元素会继承方向，直到另有设置为止。",
+      "在从左向右的文档中，试着给这份菜单加上和移除方向属性，比较有颜色的那一侧和第一个链接的位置。CSS 只需要描述一种横排。用 Tab 键逐个访问两个链接，确认阅读顺序仍然合理。",
+      "句中的短语如果包在 `unicode-bidi: normal` 的行内 `span` 里，单独设置 CSS 方向不会改变双向文本的重新排序。让包裹元素只包含该短语，并在上面加上合适的 `dir` 属性。"
+    ],
+    "ja": [
+      "内容と一緒に方向を指定する",
+      "言語と方向は別の情報を伝えます。`lang=\"ar\"` は言語に応じた処理のためにアラビア語と示します。アラビア語の区間の先頭に `dir=\"rtl\"` を付けて基本方向を指定します。文書全体が右から左に進むなら `html` 要素に指定できます。別に指定するまで子要素に継承されます。",
+      "左から右に進む文書で、メニューに方向属性を付けたときと外したときの色の付いた辺と最初のリンクの位置を比べます。CSS は一種類の行の指定で済みます。Tab キーで二つのリンクを移動して読む順序が自然か確認します。",
+      "文中の短い語句を `unicode-bidi: normal` のインラインの `span` で囲んでも、CSS の方向だけでは双方向テキストの並べ替えは変わりません。語句だけを囲み、その要素に適切な `dir` 属性を付けます。"
+    ],
+    "ko": [
+      "콘텐츠에 방향 지정하기",
+      "언어와 방향은 서로 다른 정보를 전달합니다. `lang=\"ar\"`는 언어에 따른 처리를 위해 아랍어임을 표시합니다. 아랍어 구간이 시작되는 곳에 `dir=\"rtl\"`을 추가해 기본 방향을 설정합니다. 문서 전체가 오른쪽에서 왼쪽으로 진행한다면 `html` 요소에 지정할 수 있습니다. 자식은 따로 지정할 때까지 방향을 상속합니다.",
+      "왼쪽에서 오른쪽으로 진행하는 문서에서 이 메뉴의 방향 속성을 붙였다 떼면서 색이 있는 가장자리와 첫 링크의 위치를 비교합니다. CSS에는 한 가지 행만 정의하면 됩니다. Tab 키로 두 링크를 차례로 이동하며 읽는 순서가 자연스러운지 확인합니다.",
+      "문장 속 짧은 문구를 `unicode-bidi: normal`인 인라인 `span`으로 감싸고 CSS 방향만 지정해도 양방향 텍스트의 재배열은 달라지지 않습니다. 해당 문구만 감싼 요소에 알맞은 `dir` 속성을 추가합니다."
+    ],
+    "th": [
+      "กำหนดทิศทางพร้อมเนื้อหา",
+      "ภาษาและทิศทางให้ข้อมูลคนละอย่าง `lang=\"ar\"` ระบุภาษาอาหรับสำหรับการประมวลผลที่อิงภาษา เพิ่ม `dir=\"rtl\"` ตรงจุดเริ่มส่วนภาษาอาหรับเพื่อกำหนดทิศทางพื้นฐาน หากทั้งเอกสารอ่านจากขวาไปซ้าย กำหนดที่องค์ประกอบ `html` ได้ องค์ประกอบลูกจะสืบทอดทิศทางนี้จนกว่าจะมีการกำหนดใหม่",
+      "ในเอกสารที่อ่านจากซ้ายไปขวา ลองใส่และเอาแอตทริบิวต์ทิศทางออกจากเมนูนี้แล้วเทียบตำแหน่งของขอบสีและลิงก์แรก CSS ต้องกำหนดแถวเพียงรูปแบบเดียว กด Tab ผ่านทั้งสองลิงก์เพื่อตรวจว่าลำดับการอ่านยังสมเหตุสมผล",
+      "สำหรับวลีสั้น ๆ ในประโยค การตั้งทิศทางด้วย CSS เพียงอย่างเดียวบน `span` แบบอินไลน์ที่มี `unicode-bidi: normal` ไม่เปลี่ยนการจัดลำดับข้อความสองทิศทาง ครอบเฉพาะวลีนั้นแล้วใส่แอตทริบิวต์ `dir` ที่เหมาะสมบนองค์ประกอบที่ครอบ"
+    ],
+    "css": ".menu {\n  display: flex;\n  gap: 1rem;\n  padding-inline-start: 0.75rem;\n  border-inline-start: 3px solid #2075af;\n}",
+    "html": "<nav class=\"menu\" lang=\"ar\" dir=\"rtl\">\n  <a tabindex=\"0\" href=\"#departures\">المغادرة</a>\n  <a tabindex=\"0\" href=\"#arrivals\">الوصول</a>\n</nav>\n<h2 id=\"departures\">Departures</h2>\n<h2 id=\"arrivals\">Arrivals</h2>",
+    "source": "https://www.w3.org/International/questions/qa-html-dir"
+  },
+  {
+    "id": "double-reversal",
+    "en": [
+      "A row that flips twice",
+      "A component may already use `row-reverse` to put a particular action on the right. Inside an RTL page, the reversed row now starts on the left. Inspect both `direction` and `flex-direction` on the flex container before changing either one.",
+      "To push a single action to the far end, restore `flex-direction: row` and apply `margin-inline-start: auto` to the last item. The margin absorbs free space on the left in `ltr` and on the right in `rtl`. Keep the markup in the order someone should read and operate the controls."
+    ],
+    "tw": [
+      "橫列翻轉兩次",
+      "元件原本可能用 `row-reverse` 把某個操作放在右邊。放到由右往左讀的頁面裡，反向排列的橫列就變成從左邊開始。調整前先檢查 Flex 容器上的 `direction` 和 `flex-direction`。",
+      "如果只想把一個操作推到末端，先改回 `flex-direction: row`，再為最後一個項目設定 `margin-inline-start: auto`。這個外距會吸收剩餘空間。`ltr` 時空間在項目左側，`rtl` 時則在右側。標記順序應該符合讀者閱讀和操作控制項的順序。"
+    ],
+    "cn": [
+      "横排翻转两次",
+      "组件原来可能用 `row-reverse` 把某个操作放在右边。放到从右向左读的页面里，反向排列的行就变成从左边开始。调整前先检查 Flex 容器上的 `direction` 和 `flex-direction`。",
+      "如果只想把一个操作推到末端，先改回 `flex-direction: row`，再给最后一项设置 `margin-inline-start: auto`。这个外边距会吸收剩余空间。`ltr` 时空间在项目左侧，`rtl` 时则在右侧。标记顺序应该符合读者阅读和操作控件的顺序。"
+    ],
+    "ja": [
+      "行の反転が重なったら",
+      "ある操作を右側に置くために、部品ですでに `row-reverse` を指定している場合があります。右から左に進むページでは、この反転した行は左から始まります。変更の前に Flex コンテナーの `direction` と `flex-direction` を両方調べます。",
+      "一つの操作だけを行末に寄せるなら、`flex-direction: row` に戻して最後のアイテムに `margin-inline-start: auto` を指定します。`ltr` ではアイテムの左側、`rtl` では右側のマージンが余った空間を吸収します。マークアップは利用者が操作部品を読んで使用する順に保ちます。"
+    ],
+    "ko": [
+      "행이 두 번 뒤집힐 때",
+      "특정 동작을 오른쪽에 두려고 구성 요소에 이미 `row-reverse`를 사용했을 수 있습니다. 오른쪽에서 왼쪽으로 읽는 페이지에서는 뒤집힌 행이 왼쪽에서 시작합니다. 값을 바꾸기 전에 Flex 컨테이너의 `direction`과 `flex-direction`을 모두 검사합니다.",
+      "동작 하나만 끝으로 보내려면 `flex-direction: row`로 되돌린 다음 마지막 항목에 `margin-inline-start: auto`를 지정합니다. `ltr`에서는 항목 왼쪽의 바깥 여백이, `rtl`에서는 오른쪽의 바깥 여백이 남은 공간을 채웁니다. 마크업은 사용자가 컨트롤을 읽고 조작할 순서로 유지합니다."
+    ],
+    "th": [
+      "เมื่อแถวถูกกลับทิศสองครั้ง",
+      "คอมโพเนนต์อาจใช้ `row-reverse` อยู่แล้วเพื่อวางปุ่มคำสั่งหนึ่งไว้ขวา พอนำไปใช้ในหน้าที่อ่านจากขวาไปซ้าย แถวที่กลับทิศไว้จะเริ่มทางซ้าย ตรวจทั้ง `direction` และ `flex-direction` ที่คอนเทนเนอร์ Flex ก่อนเปลี่ยนค่าใดค่าหนึ่ง",
+      "ถ้าต้องการให้ปุ่มคำสั่งเดียวอยู่ปลายแถว ให้เปลี่ยนกลับเป็น `flex-direction: row` แล้วกำหนด `margin-inline-start: auto` ที่รายการสุดท้าย ระยะขอบนอกจะกินพื้นที่ว่างที่เหลือทางซ้ายของรายการเมื่อใช้ `ltr` และทางขวาเมื่อใช้ `rtl` รักษาลำดับมาร์กอัปให้ตรงกับลำดับที่ผู้ใช้ควรอ่านและใช้งานตัวควบคุม"
+    ]
+  }
+]

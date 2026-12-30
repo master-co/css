@@ -1,0 +1,105 @@
+[
+  {
+    "id": "read-clock",
+    "en": [
+      "Calculate when each dot fades",
+      "All dots use one `1.2s` cycle and fade to one quarter opacity at its midpoint. With zero delay, they reach the first low point together at `600ms`. Apply `(animation-delay:var(--lag))` to every dot to spread those points across `600ms`, `800ms` and `1000ms`.",
+      "Each delay runs once before the first cycle. All three iterations then run back to back. The final dot finishes at `4s`, including its `400ms` lead-in. To keep the same relative timing at another speed, set each delay step to one sixth of the new cycle."
+    ],
+    "tw": [
+      "讀懂三個圓點的時間",
+      "每個圓點共用 `1.2s` 的週期，到中點時不透明度降到四分之一。延遲為零時，第一次最淡的時刻都在 `600ms`。把 `(animation-delay:var(--lag))` 加到每個圓點，最淡的時刻就分散到 `600ms`、`800ms`、`1000ms`。",
+      "每段延遲只在第一次循環前套用一次，接著三輪連續播放。最後一點加上開頭的 `400ms`，在 `4s` 時結束。若想改變速度又維持相同的時間比例，讓每一步延遲等於新週期的六分之一。"
+    ],
+    "cn": [
+      "读懂三个圆点的时间",
+      "每个圆点共用 `1.2s` 的周期，到中点时不透明度降到四分之一。延迟为零时，第一次最淡的时刻都在 `600ms`。把 `(animation-delay:var(--lag))` 加到每个圆点，最淡的时刻就分散到 `600ms`、`800ms`、`1000ms`。",
+      "每段延迟只在第一次循环前应用一次，接着三轮连续播放。最后一点加上开头的 `400ms`，在 `4s` 时结束。若想改变速度又维持相同的时间比例，让每一步延迟等于新周期的六分之一。"
+    ],
+    "ja": [
+      "3 つの点のタイミングを読む",
+      "どの点も `1.2s` の周期を使い、中間で不透明度が 4 分の 1 に下がります。遅延がゼロなら最初の谷は一斉に `600ms` で訪れます。各点に `(animation-delay:var(--lag))` を付けると `600ms`、`800ms`、`1000ms` に分かれます。",
+      "遅延は最初の周期の前に一度だけ入ります。その後の 3 回は連続です。最後の点は最初の `400ms` を含めて `4s` で終了します。周期に対する遅延の比率を保ったまま速さを変えるには、遅延の刻みを新しい周期の 6 分の 1 にします。"
+    ],
+    "ko": [
+      "세 점의 시간 읽기",
+      "모든 점에 `1.2s` 주기를 쓰고 중간에 불투명도를 4분의 1까지 낮춥니다. 지연이 0이면 모두 `600ms`에 처음으로 가장 흐려집니다. 각 점에 `(animation-delay:var(--lag))`를 붙이면 이 시점이 `600ms`, `800ms`, `1000ms`로 나뉩니다.",
+      "각 지연은 첫 주기 전에 한 번만 적용됩니다. 세 번의 반복은 바로 이어집니다. 마지막 점은 처음 `400ms`를 포함해 `4s`에 끝납니다. 주기 대비 지연 비율을 유지하면서 속도를 바꾸려면 지연 단계를 새 주기의 6분의 1로 정하세요."
+    ],
+    "th": [
+      "อ่านจังหวะของจุดทั้งสาม",
+      "ทุกจุดใช้รอบเดียวกันยาว `1.2s` และลดความทึบเหลือหนึ่งในสี่ที่กึ่งกลางรอบ เมื่อไม่มีการหน่วง ทุกจุดจะจางที่สุดครั้งแรกพร้อมกันที่ `600ms` ใส่ `(animation-delay:var(--lag))` ที่แต่ละจุดเพื่อกระจายจังหวะนี้ไปที่ `600ms` `800ms` และ `1000ms`",
+      "การหน่วงแต่ละค่าเกิดครั้งเดียวก่อนเริ่มรอบแรก จากนั้นทั้งสามรอบเล่นต่อเนื่องกัน จุดสุดท้ายจบที่ `4s` เมื่อนับรวมช่วงรอ `400ms` แรก หากต้องการเปลี่ยนความเร็วโดยรักษาสัดส่วนเวลาหน่วงต่อรอบ ให้ใช้ระยะหน่วงแต่ละขั้นเท่ากับหนึ่งในหกของรอบใหม่"
+    ]
+  },
+  {
+    "id": "live-text",
+    "en": [
+      "Announce the request in words",
+      "Keep a `role=\"status\"` region in the document before starting a search. Update its text to say what is loading. Put the dots outside it or hide their wrapper from assistive technology. Avoid appending a fresh period to the live message every few hundred milliseconds.",
+      "On success, replace the message with the number of results. On failure, explain what happened and offer a retry control nearby. If an older response arrives after a newer one, let only the current request update the status. Leave keyboard focus where the search began."
+    ],
+    "tw": [
+      "用文字說明請求狀態",
+      "開始搜尋前，先在文件裡放好 `role=\"status\"` 區域。更新文字說明正在載入什麼。把圓點放在區域外，或讓輔助科技略過圓點的外層。避免每隔幾百毫秒就在即時訊息後加一個句點。",
+      "成功後將訊息換成結果筆數。失敗時說明情況，並在附近提供重試控制項。若較早的請求比新的更晚回來，只讓目前的請求更新狀態。鍵盤焦點留在開始搜尋的位置。"
+    ],
+    "cn": [
+      "用文字说明请求状态",
+      "开始搜索前，先在文档里放好 `role=\"status\"` 区域。更新文字说明正在加载什么。把圆点放在区域外，或让辅助技术忽略圆点的外层。避免每隔几百毫秒就在实时消息后加一个句点。",
+      "成功后将消息换成结果数量。失败时说明情况，并在附近提供重试控件。若较早的请求比新的更晚返回，只让当前请求更新状态。键盘焦点留在开始搜索的位置。"
+    ],
+    "ja": [
+      "処理の状況を言葉で知らせる",
+      "検索を始める前に文書内に `role=\"status\"` の領域を用意します。何を読み込んでいるかテキストで更新します。点は領域の外に置くか、そのラッパーを支援技術から隠します。数百ミリ秒ごとにライブメッセージにピリオドを追加するのは避けます。",
+      "成功したら結果の件数に差し替えます。失敗したら状況を説明し、近くに再試行できる操作部品を置きます。古いリクエストの応答が後から届いた場合でも、状態を更新するのは現在のリクエストだけにします。キーボードフォーカスは検索を始めた場所に残します。"
+    ],
+    "ko": [
+      "요청 상태를 글로 알리기",
+      "검색을 시작하기 전에 문서에 `role=\"status\"` 영역을 둡니다. 무엇을 불러오는지 텍스트로 업데이트합니다. 점은 영역 밖에 두거나 감싸는 요소를 보조 기술에서 숨깁니다. 몇백 밀리초마다 실시간 메시지 뒤에 마침표를 추가하지 마세요.",
+      "성공하면 결과 수로 바꿉니다. 실패하면 상황을 설명하고 근처에 다시 시도할 수 있는 컨트롤을 둡니다. 이전 응답이 나중에 도착해도 현재 요청만 상태를 갱신하도록 합니다. 키보드 포커스는 검색을 시작한 곳에 둡니다."
+    ],
+    "th": [
+      "แจ้งสถานะคำขอด้วยข้อความ",
+      "เตรียมพื้นที่ `role=\"status\"` ไว้ในเอกสารก่อนเริ่มค้นหา อัปเดตข้อความเพื่อบอกว่ากำลังโหลดอะไร วางจุดไว้ข้างนอกหรือซ่อนตัวครอบจุดจากเทคโนโลยีสิ่งอำนวยความสะดวก หลีกเลี่ยงการเพิ่มจุดท้ายข้อความที่ประกาศสดทุกสองสามร้อยมิลลิวินาที",
+      "เมื่อสำเร็จให้เปลี่ยนข้อความเป็นจำนวนผลลัพธ์ หากล้มเหลวให้อธิบายเหตุการณ์และวางตัวควบคุมสำหรับลองใหม่ไว้ใกล้ ๆ ถ้าคำตอบเก่ากลับมาหลังคำตอบใหม่ ให้เฉพาะคำขอปัจจุบันอัปเดตสถานะ เก็บโฟกัสแป้นพิมพ์ไว้ตรงที่เริ่มค้นหา"
+    ],
+    "source": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"
+  },
+  {
+    "id": "stop-motion",
+    "en": [
+      "Stop the animation when results arrive",
+      "This variant starts with static dots and only enables motion when the preference allows it. The snippet shows an active request. When the response arrives, remove `data-pending` and update the status text. Start a second search by setting the attribute again.",
+      "Test a fast response before the second dot starts, a slow response after all cycles finish and a failed request with reduced motion enabled. Waiting for `animationend` to unlock the page can strand people whenever the animation is canceled or never starts. Avoid extending a short attention cue into an endless distraction."
+    ],
+    "tw": [
+      "收到結果就停止動畫",
+      "這個版本預設顯示靜止圓點，只在偏好設定允許時啟用動態效果。程式碼呈現請求進行中的狀態。收到回應後，移除 `data-pending` 並更新狀態文字。再次搜尋時重新加上屬性。",
+      "測試三種情況，包括第二點開始前就收到回應、所有循環結束後才收到回應，以及啟用減少動態效果時請求失敗。若等 `animationend` 才解除操作限制，動畫取消或根本沒開始時就可能把人困住。短暫的提醒也別變成持續干擾。"
+    ],
+    "cn": [
+      "收到结果就停止动画",
+      "这个版本默认显示静止圆点，只在偏好设置允许时启用动效。代码展示请求进行中的状态。收到响应后，移除 `data-pending` 并更新状态文字。再次搜索时重新加上属性。",
+      "测试三种情况，包括第二点开始前就收到响应、所有循环结束后才收到响应，以及启用减少动态效果时请求失败。若等 `animationend` 才解除操作限制，动画取消或根本没开始时就可能把人困住。短暂的提醒也别变成持续干扰。"
+    ],
+    "ja": [
+      "結果が届いたら動きを止める",
+      "この例では静止した点を基本にして、利用者の設定が許す場合だけ動きを有効にします。コードは処理中の状態です。応答が届いたら `data-pending` を外し、状態を示すテキストを更新します。もう一度検索を始めたら属性を戻します。",
+      "2 番目の点が動き始める前に応答が来る場合、すべての繰り返しが終わってから届く場合、動きを抑える設定で失敗する場合を試します。`animationend` を待って操作を許可すると、アニメーションが中断されたり開始しなかったりしたときに操作できなくなります。短い合図が長く続いて気を散らさないようにします。"
+    ],
+    "ko": [
+      "결과가 도착하면 애니메이션 멈추기",
+      "이 예제는 정지된 점을 기본으로 하고 사용자 설정이 허용할 때만 동작을 켭니다. 코드는 요청이 진행 중인 상태입니다. 응답이 오면 `data-pending`을 제거하고 상태 문구를 바꿉니다. 다시 검색할 때는 속성을 추가합니다.",
+      "두 번째 점이 움직이기 전에 오는 빠른 응답, 모든 반복이 끝난 뒤 오는 느린 응답, 동작 줄이기를 켠 상태에서 실패한 요청을 시험합니다. `animationend`를 기다렸다가 조작을 허용하면 애니메이션이 취소되거나 시작하지 않을 때 사용자가 갇힐 수 있습니다. 짧은 알림이 끝없이 주의를 흩뜨리지 않게 합니다."
+    ],
+    "th": [
+      "หยุดแอนิเมชันเมื่อได้ผลลัพธ์",
+      "รูปแบบนี้เริ่มจากจุดนิ่งและเปิดการเคลื่อนไหวเมื่อการตั้งค่าอนุญาตเท่านั้น โค้ดแสดงขณะที่กำลังส่งคำขอ เมื่อได้คำตอบให้ลบ `data-pending` และอัปเดตข้อความสถานะ เมื่อค้นหาอีกครั้งให้เพิ่มแอตทริบิวต์กลับเข้าไป",
+      "ลองทั้งกรณีที่ตอบกลับก่อนจุดที่สองเริ่ม กรณีช้าจนจบทุกวงรอบ และกรณีล้มเหลวขณะเปิดการลดการเคลื่อนไหว หากรอ `animationend` เพื่อปลดล็อกหน้า ผู้ใช้อาจติดอยู่เมื่อแอนิเมชันถูกยกเลิกหรือไม่ได้เริ่มเลย อย่าให้สัญญาณสั้น ๆ กลายเป็นสิ่งรบกวนไม่รู้จบ"
+    ],
+    "css": ".dots {\n  display: none;\n}\n[data-pending] .dots {\n  display: inline-flex;\n  gap: .2em;\n}\n.dots i {\n  width: .4em;\n  height: .4em;\n  border-radius: 50%;\n  background: currentColor;\n}\n@media (prefers-reduced-motion: no-preference) {\n  @keyframes wait {\n    50% { opacity: .25; }\n  }\n  [data-pending] .dots i {\n    animation: wait 1.2s 3;\n  }\n  [data-pending] .dots i:nth-child(2) { animation-delay: .2s; }\n  [data-pending] .dots i:nth-child(3) { animation-delay: .4s; }\n}",
+    "html": "<div data-pending lang=\"en\">\n  <span role=\"status\">Searching orders</span>\n  <span aria-hidden=\"true\" class=\"dots\">\n    <i></i><i></i><i></i>\n  </span>\n</div>",
+    "source": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html"
+  }
+]

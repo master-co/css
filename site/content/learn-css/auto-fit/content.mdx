@@ -14,7 +14,13 @@ A track is empty only if no in-flow item occupies or spans it anywhere in the gr
 
 ## Try it \{#try\}
 
-<Lab client:visible lesson="auto-fit" title="Two items in three possible tracks" caption="Give the grid at least 304px at a 16px root. Switch between the two modes, then narrow the page." />
+<Lab client:visible lesson="auto-fit" title="What happens to the third track?" countLabel="Number of cards" caption="Start with two cards and compare the width of A. Add a third, then a fourth. Below 304px this preview reduces the minimum so three columns still fit." />
+
+## What to watch in the preview \{#narrow-preview\}
+
+Read the two numbers underneath the tiles. The first is the grid’s inner width. The second is A’s rendered width. At 304px with two items, switch the repeat keyword and watch the first number hold steady while the second changes. Switch to three items. Both modes now give each card the same space. With four, D starts another row and keeps the width of A.
+
+On a smaller screen this teaching example lowers the track minimum to the smaller of `6rem` and `(100% - 16px) / 3`. That keeps a third slot available for the experiment. For example, at 240px it yields about 74.7px. The native example below uses the ordinary fixed minimum so you can also try what happens when the third slot no longer fits.
 
 ## Native CSS \{#css\}
 
@@ -26,10 +32,122 @@ Put `grid` and `gap(8)` on the parent. The native declaration class preserves th
 
 <Example lesson="auto-fit" />
 
-If the grid can be narrower than 6rem, use `minmax(min(100%,6rem),1fr)` to let a single track shrink. Check long unbroken content separately.
+Check the generated rule for the parent. You should see one grid template with the chosen keyword. Keep only one template class on the same element when comparing the two versions.
+
+## Check one pixel below the threshold \{#threshold-arithmetic\}
+
+For this single repeated track with a fixed minimum, add one gap to the available width, divide by the minimum plus one gap and round down. At 303px that is `311 / 104`, just under three. Only two tracks fit. Each gets half of the remaining 295px, or 147.5px. Both keywords produce the same widths.
+
+At 304px the quotient reaches three. With `auto-fill` a one-pixel increase in the container can shrink each occupied column from 147.5px to 96px. That jump is often mistaken for a breakpoint in a stylesheet. No media query is involved. The grid simply has room for another repetition.
+
+```html
+<section class="shelf"><div>A</div><div>B</div></section>
+```
+
+```css
+.shelf {
+  display: grid;
+  width: 303px;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+}
+```
+
+[Technical source · www.w3.org](https://www.w3.org/TR/css-grid-2/#auto-repeat)
+
+## Count occupied columns after placement \{#occupancy\}
+
+Let the first card span two columns in the 304px grid. The second card lands in the third column. All three columns now count as occupied even though there are only two elements. A covers 200px, including the 8px gap inside its span. B gets 96px. Switching to `auto-fit` cannot give either one more room.
+
+A full-width heading placed inside the same grid is an easy way to trigger this behavior accidentally. If it spans every column from line 1 to line -1, no repeated column is empty. Move the heading outside the grid of cards when the heading should not influence their track occupancy.
+
+```html
+<div class="shelf"><div>A</div><div>B</div></div>
+```
+
+```css
+.shelf {
+  display: grid;
+  gap: 8px;
+  width: 304px;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+}
+.shelf > :first-child { grid-column: span 2; }
+```
+
+## A filtered card may still reserve space \{#hidden-items\}
+
+- `visibility: hidden` · Start with three cards. Hiding C with `visibility: hidden` keeps its box in the grid. It is invisible but the third column still has an occupant, so A remains 96px wide.
+- `display: none` · Use `display: none` on C to remove its box from placement. In this experiment with `auto-fit`, A grows to 148px. If removing a card is a temporary state, consider where focus should move before hiding an active control inside it.
+- `position: absolute` · An absolutely positioned child is out of flow. It can be positioned against grid lines under the appropriate containing block, but it does not keep a repeated track occupied. Measure the in-flow children separately from any badges layered over them.
+
+## Why repeat(auto-fit, 1fr) fails \{#fixed-minimum\}
+
+To decide how many repetitions fit, the browser needs a track size it can use for counting. A bare `1fr` describes [a share of space left over](/learn-css/grid-fr) after the track count is known. Combining the two in `repeat(auto-fit, 1fr)` leaves the repeat invalid. `minmax(auto, 1fr)` also lacks a fixed side here. An invalid declaration drops out before layout.
+
+Give each repeated track a concrete minimum and let the maximum stay flexible. The minimum supplies a number for the count. After placement, the fraction takes over for distribution. The pattern can contain several tracks, but a track list cannot contain two independent auto-repeat groups. Use an ordinary fixed column next to a single automatic group for a persistent sidebar.
+
+[Technical source · www.w3.org](https://www.w3.org/TR/css-grid-2/#repeat-syntax)
+
+## What the zero in the grid inspector means \{#collapsed-lines\}
+
+Inspect a 408px grid with two cards. A 96px minimum and an 8px gap allow four repetitions. `auto-fill` reports four tracks of 96px. With `auto-fit` the resolved list can read `200px 200px 0px 0px`. Only one gap remains between the occupied tracks. The last two tracks have collapsed, and their neighboring gutters no longer take up space.
+
+Those repeated tracks are part of the explicit grid. Line numbers still exist at the collapsed positions, so several lines can share a coordinate. When a team member says an item spans to line `-1`, count from the end of that explicit grid. Do not infer the last line from the number of visible cards.
+
+[Technical source · www.w3.org](https://www.w3.org/TR/css-grid-2/#explicit-grids)
+
+## Fit a card inside an even narrower slot \{#smallest-host\}
+
+A fixed minimum is a promise that the track will not become smaller. When the entire shelf has just 80px available and the minimum is 96px, the browser still creates one repetition. The resulting 96px track extends 16px beyond the shelf. Empty-track collapse cannot help when that one track contains a card.
+
+Cap the minimum at the size of the available space as shown below. The track now measures 80px. That protects the track boundary, but a long product code inside the card may still escape. Try a realistic identifier, inspect the card’s automatic minimum, and [allow an emergency text break](/learn-css/overflow-wrap) where the identifier can safely wrap.
+
+```html
+<div class="shelf"><div class="sku">SKU-8654129731</div></div>
+```
+
+```css
+.shelf {
+  display: grid;
+  width: 80px;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
+}
+.sku { overflow-wrap: anywhere; }
+```
+
+## Find the missing 16 pixels \{#inner-width\}
+
+A designer specifies a 304px shelf and sees only two columns even with three real cards. In the box model panel the shelf measures 304px at its outer edge, with `box-sizing: border-box` and 8px of padding on each side. The grid can spend only 288px on tracks and gaps. Two tracks take 140px apiece and the third item wraps.
+
+Temporarily set the inline padding to zero. If C moves up, restore the padding and make the shelf 320px wide where space permits. That recovers the required 304px inside. When testing a component inside a panel, measure its own content area before using the viewport width in that calculation.
+
+```html
+<div class="shelf"><b>A</b><b>B</b><b>C</b></div>
+```
+
+```css
+.shelf {
+  box-sizing: border-box;
+  width: 304px;
+  padding-inline: 8px;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+}
+```
+
+## Choose a rule for changing search results \{#loading-results\}
+
+Imagine a 304px product shelf that receives one result first, then two more. With `auto-fit` a lone card initially fills 304px. Its width drops to 96px when all three have arrived. If a price, thumbnail or button must stay in a consistent column while data arrives, `auto-fill` can reserve that column width from the first result. For a pair of summary panels that should use all the space, the expansion may be exactly what you want.
+
+Try the empty state too. An in-flow message with `grid-column: 1 / -1` touches every track. Remove the message when the cards appear, or put the status outside the grid. Leaving a full-width status row inside can keep all the tracks open and change how the next row behaves.
 
 ## Related reading \{#related\}
 
+- [CSS grid-template-columns](/learn-css/grid-template-columns)
+- [Build a responsive card grid](/learn-css/intrinsic-card-grid)
 - [How does gap work when Flexbox wraps?](/learn-css/gap)
 - [Learn CSS](/learn-css)
 - [Declarations](/reference/rules/declarations)

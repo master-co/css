@@ -11,6 +11,7 @@ import { extractSearchNodesFromMarkdown } from '@master/internal-site/utils/sear
 import resources, { missingUIKeys } from '../i18n/resources'
 import { buildReferenceCatalog, renderDocumentMarkdown, referencePath } from '../reference/build'
 import { loadPages, localizedMarkdownLinks } from './generate-llms-txt'
+import { byId, type Article } from '../learn/catalog.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const read = (file: string) => readFile(path.join(root, file), 'utf8')
@@ -28,6 +29,41 @@ test('all published editions have complete source anchors, metadata and local UI
     }
   }
 })
+
+// Chapter lessons ship a compact search index. Reconstruct its expected
+// vocabulary from the exported Markdown independently of the indexer.
+// This checks every entry, including its localized text and destination.
+function portableLessonNodes(body: string, article: Article) {
+  const sections = [...body.matchAll(/^<a id="([^"]+)"><\/a>\n\n## ([^\n]+)\n+([\s\S]*?)(?=^<a id="|(?![\s\S]))/gm)]
+  const content = (id: string) => {
+    const section = sections.find(match => match[1] === id)
+    assert.ok(section, article.id + '#' + id)
+    return section[3].trim()
+  }
+  const property = article.property ?? article.id
+  const declaration = property + ': ' + article.after
+  const example = content('master-example')
+  assert.ok(example.includes(declaration) && example.includes('`' + article.classes + '`'), article.id)
+  const result = [{ id: 'master-example', tag: 'code', text: declaration + ' → ' + article.classes }]
+  if (article.kind === 'property') {
+    result.push({ id: 'values', tag: 'code', text: content('values').split('\n')[0].replaceAll('`', '') })
+  }
+  const seen = new Set([property, article.classes, declaration, ...article.values])
+  for (const [, id, title, markdown] of sections) {
+    if (['try', 'values', 'master-example', 'check', 'related'].includes(id)) continue
+    result.push({ id, tag: 'h2', text: title })
+    const prose = markdown.split(/^(?:```|\*\*)/m)[0]
+    const choices = Array.from(prose.matchAll(/^- `([^`]+)` — /gm), match => match[1])
+    const examples = markdown.match(/^\*\*Master CSS\*\* · (.+)$/m)?.[1] ?? ''
+    const sample = Array.from(examples.matchAll(/`([^`]+)`/g), match => match[1])
+    const inline = Array.from(prose.matchAll(/`([^`]+)`/g), match => match[1])
+    const words = [...new Set([...choices, ...sample, ...inline])].filter(word => !seen.has(word))
+    if (words.length) result.push({ id, tag: 'code', text: words.join(' · ') })
+    for (const word of words) seen.add(word)
+  }
+  result.push({ id: 'check', tag: 'p', text: content('check').replaceAll('`', '') })
+  return result
+}
 
 test('all editions agree across Markdown, llms, search and structured Reference payloads', async () => {
   const published = new Set<string>(JSON.parse(await read('.pages.json')).map((page: { pathname: string }) => page.pathname))
@@ -51,7 +87,10 @@ test('all editions agree across Markdown, llms, search and structured Reference 
       const entry = search.find((item: { url: string }) => item.url === page.url)
       assert.ok(entry, `${page.url}: searchable`)
       assert.equal(entry.title, page.title)
-      assert.deepEqual(entry.nodes, extractSearchNodesFromMarkdown(page.body), `${page.url}: same language and explanation in search`)
+      const lesson = page.section === 'learn-css' && byId.get(page.url.split('/').at(-1)!)
+      const expected = lesson ? portableLessonNodes(page.body, lesson) : extractSearchNodesFromMarkdown(page.body)
+      if (lesson) assert.equal(entry.description, page.description, page.url)
+      assert.deepEqual(entry.nodes, expected, `${page.url}: same language and explanation in search`)
     }
     const catalog = await buildReferenceCatalog(root, locale)
     assert.equal(catalog.locale, locale)

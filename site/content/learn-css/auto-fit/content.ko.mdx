@@ -18,7 +18,13 @@ import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
 ## 직접 해 보기 \{#try\}
 
-<Lab client:visible lesson="auto-fit" title="세 열에 항목 두 개" caption="루트가 16px이면 그리드 너비를 304px 이상으로 설정합니다. 두 모드를 바꾸고 페이지를 좁혀 봅니다." />
+<Lab client:visible lesson="auto-fit" title="세 번째 열은 어떻게 될까?" countLabel="카드 수" caption="카드 두 장으로 A의 너비를 비교한 뒤 세 장, 네 장으로 늘려 보세요. 이 예제는 너비가 304px 미만이면 세 열이 들어가도록 최소 너비를 줄입니다." />
+
+## 미리 보기 수치 읽기 \{#narrow-preview\}
+
+타일 아래 첫 번째 수치는 그리드 안쪽 너비이고 두 번째는 실제로 그린 A의 너비입니다. 304px에 카드 두 장을 놓고 키워드를 바꾸면 첫 수치는 그대로이고 두 번째만 변합니다. 세 장일 때는 두 방식이 같은 공간을 나눕니다. 네 장이면 D는 다음 행에 놓이며 너비는 A와 같습니다.
+
+작은 화면에서도 비교할 수 있게 이 예제는 `6rem`과 `(100% - 16px) / 3` 중 작은 쪽을 최소 너비로 삼아 세 번째 자리를 확보합니다. 240px이면 약 74.7px입니다. 아래 네이티브 CSS 예제는 일반적인 고정 최솟값을 사용하므로 세 번째 열이 들어가지 않을 때도 시험할 수 있습니다.
 
 ## 네이티브 CSS \{#css\}
 
@@ -30,10 +36,122 @@ import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
 <Example lesson="auto-fit" />
 
-너비가 6rem보다 작아질 수 있으면 `minmax(min(100%,6rem),1fr)`로 한 열이 줄어들게 합니다. 줄을 바꿀 수 없는 긴 내용은 따로 확인합니다.
+부모에 생성된 규칙을 열어 열 템플릿에 선택한 키워드가 들어 있는지 확인하세요. 두 방식을 비교할 때는 같은 요소에 열 템플릿을 지정하는 클래스를 하나만 남기세요.
+
+## 경계 바로 전 1픽셀 확인하기 \{#threshold-arithmetic\}
+
+이 예제는 최솟값이 고정된 트랙 한 종류를 반복합니다. 사용 가능한 너비에 간격 하나를 더하고 최소 너비에 간격 하나를 더한 수로 나눈 뒤 내림하세요. 303px에서는 `311 / 104`로 3에 조금 못 미쳐 두 열만 들어갑니다. 간격을 뺀 295px을 절반씩 나누면 각각 147.5px입니다. 두 키워드의 결과가 같습니다.
+
+304px에서 몫이 정확히 3이 됩니다. `auto-fill`을 쓰면 컨테이너 너비가 1px 늘었을 뿐인데 항목이 있는 열이 각각 147.5px에서 96px로 줄 수 있습니다. 스타일시트에 중단점이 있는 듯 보이지만 이 예제에는 미디어 쿼리가 없습니다. 그리드에 트랙이 하나 더 들어갈 수 있게 된 것입니다.
+
+```html
+<section class="shelf"><div>A</div><div>B</div></section>
+```
+
+```css
+.shelf {
+  display: grid;
+  width: 303px;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+}
+```
+
+[기술 자료 · www.w3.org](https://www.w3.org/TR/css-grid-2/#auto-repeat)
+
+## 배치 후 사용 중인 열 세기 \{#occupancy\}
+
+304px 그리드에서 첫 카드가 두 열을 차지하도록 합니다. 두 번째 카드는 세 번째 열에 놓입니다. 요소는 두 개지만 세 열을 모두 사용합니다. A는 안쪽 간격 8px을 포함해 200px이고 B는 96px입니다. `auto-fit`으로 바꿔도 더 넓어지지 않습니다.
+
+같은 그리드에 전체 너비의 제목을 넣어 뜻하지 않게 이런 결과가 생기기 쉽습니다. 제목이 1번 선에서 -1번 선까지 걸치면 비어 있는 반복 열이 없습니다. 제목이 카드의 열 점유에 영향을 주지 않게 하려면 카드 그리드 밖으로 옮기세요.
+
+```html
+<div class="shelf"><div>A</div><div>B</div></div>
+```
+
+```css
+.shelf {
+  display: grid;
+  gap: 8px;
+  width: 304px;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+}
+.shelf > :first-child { grid-column: span 2; }
+```
+
+## 필터로 숨긴 카드가 공간을 차지할 때 \{#hidden-items\}
+
+- `visibility: hidden` · 카드 세 장으로 시작합니다. `visibility: hidden`으로 C를 숨겨도 상자는 그리드에 남습니다. 보이지 않아도 세 번째 열을 사용하므로 A는 96px 그대로입니다.
+- `display: none` · C에 `display: none`을 쓰면 상자가 배치에서 빠집니다. 이 `auto-fit` 예제에서는 A가 148px로 늘어납니다. 잠시 카드를 숨길 때 안에 초점을 받은 컨트롤이 있다면 숨기기 전에 초점을 옮길 곳을 생각하세요.
+- `position: absolute` · 절대 배치한 자식은 흐름에서 빠집니다. 적절한 컨테이닝 블록에서는 그리드 선에 맞춰 배치할 수 있지만 반복 트랙을 차지하지는 않습니다. 흐름 안의 항목과 위에 얹은 배지를 따로 측정하세요.
+
+## repeat(auto-fit, 1fr)이 유효하지 않은 이유 \{#fixed-minimum\}
+
+몇 번 반복할 수 있는지 세려면 브라우저에 기준 트랙 크기가 필요합니다. 단독 `1fr`은 열 수를 정한 뒤 [남은 공간의 몫](/learn-css/grid-fr)을 나타냅니다. `repeat(auto-fit, 1fr)`로 결합하면 반복이 무효가 됩니다. 여기서 `minmax(auto, 1fr)`도 한쪽에 고정 크기가 없습니다. 유효하지 않은 선언은 배치 전에 제외됩니다.
+
+반복 트랙에 구체적인 최솟값을 주고 최댓값은 유연하게 둡니다. 최솟값으로 개수를 세고 배치 후에는 비율로 공간을 나눕니다. 한 번에 여러 트랙을 반복할 수 있지만 한 트랙 목록에 독립적인 자동 반복 그룹을 두 개 넣을 수는 없습니다. 고정 사이드바가 필요하면 자동 반복 그룹 하나 옆에 고정 열을 두세요.
+
+[기술 자료 · www.w3.org](https://www.w3.org/TR/css-grid-2/#repeat-syntax)
+
+## 그리드 검사기의 0이 의미하는 것 \{#collapsed-lines\}
+
+너비 408px인 그리드에 카드 두 장을 놓습니다. 최소 96px과 간격 8px이면 네 번 반복할 수 있습니다. `auto-fill`은 96px짜리 트랙 네 개를 표시합니다. `auto-fit`은 `200px 200px 0px 0px`로 표시될 수 있습니다. 항목이 있는 두 열 사이 간격 하나만 남습니다. 마지막 두 열이 접히며 이웃한 간격도 공간을 차지하지 않습니다.
+
+반복된 트랙은 명시적 그리드에 속합니다. 접힌 위치에도 선 번호가 남아 여러 선이 같은 좌표에 있을 수 있습니다. `-1`번 선까지 걸치는 항목은 명시적 그리드의 끝에서부터 세세요. 눈에 보이는 카드 수만으로 마지막 선을 추정할 수 없습니다.
+
+[기술 자료 · www.w3.org](https://www.w3.org/TR/css-grid-2/#explicit-grids)
+
+## 최소 열 너비보다 좁은 자리에 넣기 \{#smallest-host\}
+
+최솟값을 고정하면 트랙이 그보다 작아질 수 없습니다. 전체 목록의 너비가 80px뿐이고 최솟값이 96px이어도 브라우저는 한 번은 반복합니다. 96px 트랙이 바깥으로 16px 튀어나옵니다. 유일한 트랙에 카드가 있으므로 빈 트랙을 접어도 해결되지 않습니다.
+
+아래처럼 최솟값이 사용 가능한 공간을 넘지 않게 하면 트랙이 80px로 측정됩니다. 트랙은 들어맞아도 카드의 긴 상품 코드는 여전히 넘칠 수 있습니다. 실제 길이의 식별자로 시험하고 카드의 자동 최소 크기를 확인한 뒤 [식별자를 필요할 때 줄바꿈해도 될지](/learn-css/overflow-wrap) 판단하세요.
+
+```html
+<div class="shelf"><div class="sku">SKU-8654129731</div></div>
+```
+
+```css
+.shelf {
+  display: grid;
+  width: 80px;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
+}
+.sku { overflow-wrap: anywhere; }
+```
+
+## 사라진 16px 찾기 \{#inner-width\}
+
+디자인에 맞춰 진열대를 304px로 만들고 카드를 세 장 넣었는데 두 열만 보입니다. 박스 모델 패널에서 바깥 너비는 정확히 304px입니다. 하지만 `box-sizing: border-box`에 좌우 패딩이 8px씩 있어 트랙과 간격에 쓸 수 있는 공간은 288px입니다. 두 열이 140px씩 차지하고 세 번째 카드는 다음 줄로 내려갑니다.
+
+인라인 방향 패딩을 잠시 0으로 바꿔 보세요. C가 첫 줄로 돌아오면 패딩을 복원하고 여유가 있는 곳에서 진열대 너비를 320px로 늘리세요. 안쪽에 필요한 304px이 확보됩니다. 패널 안에 들어가는 컴포넌트라면 뷰포트 너비로 열 수를 계산하기 전에 컴포넌트의 콘텐츠 영역부터 측정하세요.
+
+```html
+<div class="shelf"><b>A</b><b>B</b><b>C</b></div>
+```
+
+```css
+.shelf {
+  box-sizing: border-box;
+  width: 304px;
+  padding-inline: 8px;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+}
+```
+
+## 검색 결과가 차례로 들어올 때 선택하기 \{#loading-results\}
+
+304px짜리 상품 진열대에 검색 결과가 한 건 도착하고 잠시 후 두 건이 더 들어온다고 해 보세요. `auto-fit`이면 처음에 카드 하나가 304px을 전부 쓰다가 세 장이 모이면 96px로 줄어듭니다. 로딩 중에도 가격, 미리보기 이미지, 버튼이 일정한 열 너비 안에 있어야 한다면 `auto-fill`로 첫 결과부터 자리를 확보할 수 있습니다. 요약 패널 두 개로 영역을 가득 채우고 싶을 때는 늘어나는 동작이 어울립니다.
+
+결과가 없을 때도 확인하세요. 일반 흐름에 있는 안내문에 `grid-column: 1 / -1`을 주면 모든 열에 걸칩니다. 카드가 나타날 때 안내문을 제거하거나 상태 표시를 그리드 밖에 두세요. 한 행 전체를 차지하는 안내문이 남으면 모든 트랙이 계속 열려 다음 행의 배치도 달라질 수 있습니다.
 
 ## 관련 자료 \{#related\}
 
+- [CSS grid-template-columns 속성](/learn-css/grid-template-columns)
+- [반응형 카드 그리드 만들기](/learn-css/intrinsic-card-grid)
 - [Flexbox에서 줄이 바뀌면 gap은 어떻게 적용되나요?](/learn-css/gap)
 - [CSS 학습](/learn-css)
 - [선언](/reference/rules/declarations)

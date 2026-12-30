@@ -1,0 +1,214 @@
+[
+  {
+    "id": "before-after",
+    "keys": [
+      "none",
+      "forwards",
+      "backwards",
+      "both"
+    ],
+    "en": [
+      "Choose styles for two gaps in time",
+      "The underlying styles apply before the active interval and after it. The example’s gray background returns as soon as the cycle ends.",
+      "Keep the sampled end value after playback. Here that is green. During a positive delay you would still see gray.",
+      "Apply the starting value during the delay. With the example’s forward direction that would be purple. After playback you get gray again.",
+      "Cover both periods. In a forward run with a positive delay the sequence is purple during the wait, a blend during playback, then green for as long as the animation remains applied."
+    ],
+    "tw": [
+      "決定播放前後的樣式",
+      "播放區間前後都套用基礎樣式。範例的灰色背景會在週期結束時立刻恢復。",
+      "播放結束後保留終點的取樣值，此處為綠色。若設定正延遲，等待期間仍會看見灰色。",
+      "等待期間套用起點的值。依範例的正向播放方向，這時會呈現紫色。播放結束後又會變回灰色。",
+      "兩段時間都套用。若正向播放且有正延遲，等待時是紫色，播放時兩色混合，結束後只要還套用這個動畫，就會保持綠色。"
+    ],
+    "cn": [
+      "决定播放前后的样式",
+      "播放区间前后都应用基础样式。示例的灰色背景会在周期结束时立即恢复。",
+      "播放结束后保留终点的采样值，此处为绿色。如果设置正延迟，等待期间仍会看到灰色。",
+      "等待期间应用起点的值。按示例的正向播放方向，此时会呈现紫色。播放结束后又会变回灰色。",
+      "两个时段都应用。如果正向播放且有正延迟，等待时是紫色，播放时两种颜色混合，结束后只要还应用这个动画，就会保持绿色。"
+    ],
+    "ja": [
+      "再生前後のスタイルを選ぶ",
+      "再生区間の前後には通常のスタイルを使います。例では周期が終わるとすぐに灰色の背景に戻ります。",
+      "再生終了時の値を保持します。ここでは緑です。正の遅延を指定した場合、待つ間は灰色のままです。",
+      "待つ間は開始時の値を使います。例と同じ順方向なら紫になります。再生後は灰色に戻ります。",
+      "両方の期間を埋めます。正の遅延を設けて順方向に再生すると、待つ間は紫、再生中は混色、終了後はアニメーションの指定が残る限り緑になります。"
+    ],
+    "ko": [
+      "재생 전후의 스타일 선택하기",
+      "재생 구간 앞뒤에 원래 스타일을 적용합니다. 예제에서는 주기가 끝나는 즉시 회색 배경으로 돌아옵니다.",
+      "재생 종료 시점의 값을 유지합니다. 여기서는 녹색입니다. 지연이 양수라면 기다리는 동안은 여전히 회색입니다.",
+      "기다리는 동안 시작 값을 적용합니다. 예제처럼 정방향이라면 보라색입니다. 재생 후에는 회색으로 돌아갑니다.",
+      "앞뒤 두 구간에 모두 적용합니다. 양수 지연 후 정방향으로 재생하면 기다릴 때는 보라색, 재생 중에는 두 색이 섞여 보이고 재생 후에는 애니메이션이 적용된 동안 녹색이 유지됩니다."
+    ],
+    "th": [
+      "เลือกสไตล์สำหรับช่วงก่อนและหลังเล่น",
+      "ใช้สไตล์ปกติทั้งก่อนและหลังช่วงเล่น พื้นหลังสีเทาในตัวอย่างจะกลับมาทันทีที่จบรอบ",
+      "คงค่าที่จุดสิ้นสุดไว้หลังเล่น ในที่นี้คือสีเขียว หากมีเวลาหน่วงเป็นบวก ระหว่างรอยังเห็นสีเทา",
+      "ใช้ค่าเริ่มต้นของการเล่นระหว่างรอ หากเล่นไปข้างหน้าอย่างในตัวอย่างจะเห็นสีม่วง หลังเล่นกลับเป็นสีเทา",
+      "ครอบคลุมทั้งสองช่วง เมื่อเล่นไปข้างหน้าและมีเวลาหน่วงเป็นบวก จะเห็นสีม่วงระหว่างรอ สองสีผสมกันระหว่างเล่น แล้วเป็นสีเขียวตราบที่ยังใช้แอนิเมชันนั้นอยู่"
+    ]
+  },
+  {
+    "id": "sample-both-gaps",
+    "en": [
+      "Inspect each gap without waiting",
+      "The check mark’s negative two-second delay places the paused animation a full second past its end. That makes it a good test of `forwards`. Changing to `backwards` at that time has the same visible result as `none`, because the wait has already passed.",
+      "To inspect the other gap, change the delay to a positive two seconds and leave playback paused. The clock stays inside the delay. Now `backwards` and `both` show purple, while `none` and `forwards` show gray.",
+      "Inspect `background-color` in developer tools. The underlying gray rule can still be present while the keyframes supply a different computed color. Turn off the animation name to reveal the underlying color at either sample time."
+    ],
+    "tw": [
+      "不用等待就能檢查兩個時段",
+      "勾號設了負兩秒延遲，暫停的位置已經超過終點整整一秒，很適合測試 `forwards`。此時改用 `backwards` 看起來和 `none` 一樣，因為等待期早已結束。",
+      "要看另一個時段，請把延遲改成正兩秒，並維持暫停。時鐘就會停在等待期內。此時 `backwards` 和 `both` 呈現紫色，`none` 和 `forwards` 則是灰色。",
+      "在開發者工具查看 `background-color`。底下的灰色規則可能還在，但關鍵影格提供了另一個計算色彩。無論在哪個時點取樣，停用動畫名稱就會露出基礎顏色。"
+    ],
+    "cn": [
+      "无需等待就能检查两个时段",
+      "对勾设置了负两秒延迟，暂停的位置已经超过终点整整一秒，很适合测试 `forwards`。此时改用 `backwards` 看起来和 `none` 一样，因为等待期早已结束。",
+      "要看另一个时段，请把延迟改为正两秒，并保持暂停。时钟就会停在等待期内。此时 `backwards` 和 `both` 呈现紫色，`none` 和 `forwards` 则是灰色。",
+      "在开发者工具中查看 `background-color`。底层的灰色规则可能还在，但关键帧提供了另一个计算颜色。无论在哪个时刻采样，停用动画名称就能看到基础颜色。"
+    ],
+    "ja": [
+      "待たずに両方の期間を確認する",
+      "チェックマークの遅延はマイナス 2 秒なので、一時停止の時点ですでに終了から 1 秒が過ぎています。`forwards` の確認に適しています。ここで `backwards` に変えても、待ち時間が過ぎているので `none` と同じ表示です。",
+      "もう一方を調べるには、一時停止のまま遅延を正の 2 秒にします。時計は待ち時間の中で止まります。今度は `backwards` と `both` が紫、`none` と `forwards` が灰色になります。",
+      "開発者ツールで `background-color` を確認します。元の灰色のルールが残っていても、キーフレームが別の算出色を与えます。どちらの時点でもアニメーション名を無効にすれば元の色を確認できます。"
+    ],
+    "ko": [
+      "기다리지 않고 두 구간 확인하기",
+      "체크 표시의 지연이 마이너스 2초이므로 일시 정지한 시점에 이미 끝난 지 1초가 지났습니다. `forwards`를 확인하기에 좋습니다. 이때 `backwards`로 바꾸면 대기 시간이 이미 지나 `none`과 똑같이 보입니다.",
+      "다른 구간을 확인하려면 일시 정지를 유지한 채 지연을 양수 2초로 바꿉니다. 시계가 대기 구간 안에 멈춰 있습니다. 이제 `backwards`와 `both`는 보라색이고 `none`과 `forwards`는 회색입니다.",
+      "개발자 도구에서 `background-color`를 살펴보세요. 원래 회색 규칙이 남아 있어도 키프레임에서 다른 색상 계산값을 제공할 수 있습니다. 두 시점 모두 애니메이션 이름을 비활성화하면 원래 색이 드러납니다."
+    ],
+    "th": [
+      "ตรวจทั้งสองช่วงโดยไม่ต้องรอ",
+      "เวลาหน่วงลบสองวินาทีของเครื่องหมายถูกทำให้จุดที่หยุดอยู่เลยตอนจบมาหนึ่งวินาทีเต็ม จึงเหมาะกับการทดสอบ `forwards` หากเปลี่ยนเป็น `backwards` ตอนนี้จะเห็นเหมือน `none` เพราะพ้นช่วงรอไปแล้ว",
+      "หากต้องการดูอีกช่วง ให้เปลี่ยนเวลาหน่วงเป็นบวกสองวินาทีแล้วยังหยุดไว้ นาฬิกาจะค้างอยู่ในช่วงรอ คราวนี้ `backwards` กับ `both` จะแสดงสีม่วง ส่วน `none` กับ `forwards` แสดงสีเทา",
+      "ตรวจ `background-color` ในเครื่องมือสำหรับนักพัฒนา กฎที่กำหนดสีเทาเดิมอาจยังอยู่แม้คีย์เฟรมให้ค่าสีที่คำนวณแล้วต่างออกไป ปิดการใช้ชื่อแอนิเมชันเพื่อดูสีปกติได้ทั้งสองจุดเวลา"
+    ]
+  },
+  {
+    "id": "last-visited-frame",
+    "en": [
+      "Which endpoint does the browser keep?",
+      "Read `forwards` as “hold the result when playback finishes.” A single `reverse` cycle begins at the green `to` keyframe and finishes at the purple `from` keyframe. The held result is therefore purple, even though green comes last in the stylesheet.",
+      "For `alternate` count the passes. After one pass the check is green. After two it has returned to purple. With three it finishes green again. Switching to `alternate-reverse` exchanges those results.",
+      "A fractional count can finish between endpoints. On a path from 0 to 100px with linear easing, `1.25` alternating cycles finish 25px into the return trip. With forward fill the element stays at 75px."
+    ],
+    "tw": [
+      "瀏覽器會保留哪一端",
+      "可以把 `forwards` 理解成「保留播放結束時的結果」。播放一次 `reverse`，會從綠色的 `to` 開始，在紫色的 `from` 結束。雖然樣式表最後寫的是綠色，保留的結果仍是紫色。",
+      "用 `alternate` 時要數播放次數。第一趟結束是綠色，第二趟回到紫色，第三趟又是綠色。換成 `alternate-reverse` 就會對調。",
+      "重複次數有小數時，可能停在兩端之間。沿著 0 到 100px 的路徑做線性移動，方向交替播放 `1.25` 次時，回程已走了 25px。保留結束狀態就會停在 75px。"
+    ],
+    "cn": [
+      "浏览器会保留哪一端",
+      "可以把 `forwards` 理解成「保留播放结束时的结果」。播放一次 `reverse`，会从绿色的 `to` 开始，在紫色的 `from` 结束。虽然样式表最后写的是绿色，保留的结果仍是紫色。",
+      "用 `alternate` 时要数播放次数。第一趟结束是绿色，第二趟回到紫色，第三趟又是绿色。换成 `alternate-reverse` 就会对调。",
+      "重复次数有小数时，可能停在两端之间。沿着 0 到 100px 的路径做线性移动，方向交替播放 `1.25` 次时，返程已走了 25px。保留结束状态就会停在 75px。"
+    ],
+    "ja": [
+      "どちらの端を保持するか",
+      "`forwards` は再生が終わったときの結果を保持します。`reverse` で 1 回再生すると、緑の `to` から始まり、紫の `from` で終わります。スタイルシートで最後に書いたのは緑でも、残るのは紫です。",
+      "`alternate` では回数を数えます。1 回なら緑、2 回なら紫に戻り、3 回ならまた緑で終わります。`alternate-reverse` に変えると結果が入れ替わります。",
+      "回数に小数部があると途中で終わることがあります。0 から 100px まで線形に移動し、方向を交互に変えて `1.25` 回再生すると、帰り道を 25px 進んでいます。終了時の値を保持すると 75px に残ります。"
+    ],
+    "ko": [
+      "어느 쪽 끝을 유지할까",
+      "`forwards`는 재생이 끝날 때의 결과를 유지합니다. `reverse`로 한 번 재생하면 녹색 `to`에서 시작해 보라색 `from`에서 끝납니다. 스타일시트에 녹색을 마지막으로 썼어도 남는 색은 보라색입니다.",
+      "`alternate`에서는 횟수를 셉니다. 한 번이면 녹색, 두 번이면 다시 보라색, 세 번이면 녹색으로 끝납니다. `alternate-reverse`로 바꾸면 결과가 뒤바뀝니다.",
+      "횟수에 소수 부분이 있으면 중간에 끝날 수 있습니다. 0에서 100px까지 선형으로 움직이며 방향을 바꿔 `1.25`번 재생하면 돌아오는 길에 25px을 이동한 상태입니다. 종료 값을 유지하면 75px에 남습니다."
+    ],
+    "th": [
+      "เบราว์เซอร์คงค่าที่ปลายด้านไหน",
+      "ลองอ่าน `forwards` ว่าให้คงผลเมื่อเล่นจบ เมื่อเล่น `reverse` หนึ่งรอบ จะเริ่มที่ `to` สีเขียวและจบที่ `from` สีม่วง จึงค้างที่สีม่วงแม้สีเขียวจะอยู่ท้ายสุดในสไตล์ชีต",
+      "หากใช้ `alternate` ให้นับจำนวนรอบ หลังรอบแรกเครื่องหมายถูกเป็นสีเขียว หลังรอบที่สองจะกลับเป็นสีม่วง รอบที่สามจบที่สีเขียวอีกครั้ง เมื่อใช้ `alternate-reverse` ผลจะสลับกัน",
+      "จำนวนรอบที่มีทศนิยมอาจจบระหว่างปลายทั้งสอง หากเคลื่อนที่แบบเส้นตรงจาก 0 ไป 100px และสลับทิศเล่น `1.25` รอบ จะจบเมื่อกลับมาแล้ว 25px หากคงค่าสุดท้ายไว้ องค์ประกอบจะอยู่ที่ 75px"
+    ],
+    "source": "https://drafts.csswg.org/css-animations/#animation-direction"
+  },
+  {
+    "id": "flash-free-badge",
+    "en": [
+      "Show a confirmation without a flash",
+      "A saved badge should settle into its permanent green state. The interface should already say “Saved” when the operation succeeds. Give the badge its final background and text in the ordinary page. Animate just the small decorative check after a brief wait.",
+      "Here `backwards` keeps the check small and transparent during the 150ms delay. Remove that keyword to see the problem. A full-size check appears first, disappears after the delay, then grows into view again.",
+      "With no explicit ending keyframe the browser takes the finishing values from the usual styles. At the end of the 250ms entrance the symbol is fully visible. When reduced motion is requested, the check appears immediately beside the text."
+    ],
+    "tw": [
+      "讓確認標記進場時不閃爍",
+      "儲存成功後，徽章應維持綠色，介面也應立即顯示「已儲存」。把最終背景與文字放在一般頁面中，只讓裝飾用的小勾號稍候再動。",
+      "這裡用 `backwards` 讓勾號在 150ms 等待期間保持縮小且透明。拿掉這個關鍵字，就會先看到完整大小的勾號，等延遲結束才消失，然後再逐漸放大顯現。",
+      "省略結尾的關鍵影格，瀏覽器會採用平時的樣式作為終點。250ms 的進場結束時，符號就完全可見。若啟用減少動態效果，勾號會立即出現在文字旁。"
+    ],
+    "cn": [
+      "让确认标记进场时不闪烁",
+      "保存成功后，徽章应保持绿色，界面也应立即显示「已保存」。把最终背景和文字放在普通页面中，只让装饰用的小对勾稍后再动。",
+      "这里用 `backwards` 让对勾在 150ms 等待期间保持缩小且透明。去掉这个关键字，就会先看到完整大小的对勾，等延迟结束才消失，然后再逐渐放大显现。",
+      "省略结尾的关键帧，浏览器会采用平时的样式作为终点。250ms 的进场结束时，符号就完全可见。若启用减少动态效果，对勾会立即出现在文字旁。"
+    ],
+    "ja": [
+      "確認マークのちらつきを防ぐ",
+      "保存成功のバッジは緑のままにし、操作が成功した時点で「保存済み」と伝えます。背景とテキストは通常のページに用意して、少し待ってから装飾用の小さなチェックだけを動かします。",
+      "ここでは `backwards` で 150ms の待ち時間中もチェックを小さく透明に保ちます。このキーワードを外すと、実寸のチェックが先に現れ、待ち時間が終わると消え、そこからまた大きくなって現れます。",
+      "終了のキーフレームを省くと、通常のスタイルが終了値になります。250ms の登場が終わると記号が完全に見えます。動きを抑える設定ではテキストの隣にすぐチェックが表示されます。"
+    ],
+    "ko": [
+      "확인 표시의 깜박임 방지하기",
+      "저장 완료 배지는 녹색으로 유지하고 작업에 성공하면 즉시 ‘저장됨’이라고 표시합니다. 최종 배경과 문구는 일반 페이지에 두고 잠시 후 장식용 체크 표시만 움직입니다.",
+      "여기서는 `backwards`로 150ms 동안 기다릴 때도 체크 표시를 작고 투명하게 유지합니다. 이 키워드를 지워 보세요. 원래 크기의 체크 표시가 먼저 나타나고 지연이 끝나면 사라졌다가 다시 커지며 나타납니다.",
+      "끝 키프레임을 생략하면 브라우저는 일반 스타일에서 최종 값을 가져옵니다. 250ms의 등장 효과가 끝나면 기호가 완전히 보입니다. 동작 줄이기를 설정하면 문구 옆에 체크 표시가 즉시 나타납니다."
+    ],
+    "th": [
+      "แสดงเครื่องหมายยืนยันโดยไม่กะพริบ",
+      "ป้ายบันทึกสำเร็จควรคงสีเขียวไว้และแสดงข้อความว่าบันทึกแล้วทันทีที่สำเร็จ วางพื้นหลังสุดท้ายและข้อความไว้ในหน้าตามปกติ ให้เฉพาะเครื่องหมายถูกเล็ก ๆ ที่เป็นส่วนตกแต่งเคลื่อนไหวหลังรอสักครู่",
+      "ตัวอย่างนี้ใช้ `backwards` เพื่อให้เครื่องหมายถูกเล็กและโปร่งใสตลอดเวลารอ 150ms ลองลบคีย์เวิร์ดนี้ออก จะเห็นเครื่องหมายถูกขนาดเต็มก่อน จากนั้นหายไปเมื่อครบเวลาหน่วง แล้วค่อย ๆ ขยายขึ้นมาอีกครั้ง",
+      "เมื่อละคีย์เฟรมสุดท้าย เบราว์เซอร์จะใช้ค่าสไตล์ปกติเป็นค่าปลายทาง หลังแสดงเอฟเฟกต์ 250ms สัญลักษณ์จะปรากฏเต็มที่ หากเปิดการลดการเคลื่อนไหว เครื่องหมายถูกจะปรากฏข้างข้อความทันที"
+    ],
+    "css": ".saved {\n  color: white;\n  background: #166651;\n  padding: .25em .5em;\n}\n.saved > b { display: inline-block; }\n@keyframes mark {\n  from { scale: .6; opacity: 0; }\n}\n@media (prefers-reduced-motion: no-preference) {\n  .saved > b {\n    animation: mark 250ms ease-out 150ms backwards;\n  }\n}",
+    "html": "<span class=\"saved\"><b aria-hidden=\"true\">✓</b> Saved</span>",
+    "source": "https://drafts.csswg.org/css-animations/#keyframes"
+  },
+  {
+    "id": "after-playback",
+    "en": [
+      "When later styles seem to stop working",
+      "A finished animation with `forwards` or `both` still contributes animated values. Suppose a card enters by fading to `opacity: 1`. A normal hover rule that tries to set `opacity: .8` on that card can lose to the retained frame even minutes later. Temporarily set `animation-fill-mode: none` and hover again to confirm.",
+      "After an animation finishes with forward fill, the browser also continues to treat its animated properties as if they were listed in `will-change`. An opacity animation can therefore leave a stacking context behind even at full opacity. If a menu inside the card starts appearing under neighboring cards, test that same change.",
+      "For a simple entrance, keep the final state in the card’s usual rule. Use `backwards` if the entrance has a wait, or `none` if it starts straight away."
+    ],
+    "tw": [
+      "後來的樣式為什麼不生效",
+      "動畫播放完畢後，`forwards` 或 `both` 仍會提供動畫值。假設卡片淡入至 `opacity: 1`，即使幾分鐘後，游標懸停時想設為 `opacity: .8` 的一般規則也可能被保留的影格蓋過。暫時設為 `animation-fill-mode: none`，再將游標移上卡片就能確認。",
+      "保留結束狀態時，瀏覽器仍會把動畫涉及的屬性視為已列入 `will-change`。因此，不透明度動畫即使最後完全不透明，也可能留下堆疊上下文。若卡片內的選單開始被鄰近卡片遮住，可以做同樣的測試。",
+      "單純的進場效果可以把最後狀態放在卡片的一般規則裡。進場前要等候就用 `backwards`，立即開始則用 `none`。"
+    ],
+    "cn": [
+      "后来的样式为什么不生效",
+      "动画播放完毕后，`forwards` 或 `both` 仍会提供动画值。假设卡片淡入至 `opacity: 1`，即使几分钟后，鼠标悬停时想设为 `opacity: .8` 的普通规则也可能被保留的帧覆盖。暂时设为 `animation-fill-mode: none`，再把鼠标移到卡片上就能确认。",
+      "保留结束状态时，浏览器仍会把动画涉及的属性视为已列入 `will-change`。因此，不透明度动画即使最后完全不透明，也可能留下层叠上下文。如果卡片内的菜单开始被相邻卡片遮住，可以做同样的测试。",
+      "简单的进场效果可以把最终状态放在卡片的普通规则里。进场前要等待就用 `backwards`，立即开始则用 `none`。"
+    ],
+    "ja": [
+      "後から指定したスタイルが効かないとき",
+      "再生終了後も `forwards` や `both` ではアニメーションの値が適用されます。たとえばカードを `opacity: 1` までフェードインすると、数分後にホバーしても、通常のルールの `opacity: .8` より保持されたフレームが優先されることがあります。一時的に `animation-fill-mode: none` に変更して、もう一度ホバーして確かめます。",
+      "終了値を保持すると、ブラウザーはアニメーションの対象プロパティを引き続き `will-change` に指定したものとして扱います。不透明度のアニメーションでは、完全に不透明な状態でも重ね合わせコンテキストが残ることがあります。カード内のメニューが隣のカードに隠れたら同じ確認をします。",
+      "単純な登場演出なら、終了状態をカードの通常のルールに置きます。待ち時間があれば `backwards`、すぐ始めるなら `none` を使います。"
+    ],
+    "ko": [
+      "나중에 지정한 스타일이 적용되지 않을 때",
+      "재생이 끝나도 `forwards`나 `both`는 애니메이션 값을 계속 제공합니다. 카드가 `opacity: 1`까지 서서히 나타난다면 몇 분 후에 포인터를 올려도 `opacity: .8`을 적용하려는 일반 규칙보다 유지된 프레임이 우선할 수 있습니다. 잠시 `animation-fill-mode: none`으로 바꾸고 포인터를 다시 올려 확인하세요.",
+      "종료 상태를 유지하면 브라우저는 애니메이션 대상 속성을 계속 `will-change`에 나열한 것처럼 취급합니다. 불투명도 애니메이션은 완전히 불투명해져도 쌓임 맥락을 남길 수 있습니다. 카드 안의 메뉴가 이웃한 카드에 가려지면 같은 방법으로 확인합니다.",
+      "단순한 등장 효과라면 최종 상태를 카드의 일반 규칙에 둡니다. 기다렸다가 등장하면 `backwards`, 바로 시작하면 `none`을 사용합니다."
+    ],
+    "th": [
+      "เมื่อสไตล์ที่กำหนดทีหลังดูเหมือนไม่ทำงาน",
+      "หลังเล่นจบ `forwards` หรือ `both` ยังส่งค่าจากแอนิเมชันอยู่ สมมติว่าการ์ดค่อย ๆ ปรากฏจนถึง `opacity: 1` แม้ผ่านไปหลายนาที กฎปกติที่กำหนด `opacity: .8` เมื่อวางตัวชี้บนการ์ดก็อาจแพ้ค่าที่คงไว้ ลองเปลี่ยนเป็น `animation-fill-mode: none` ชั่วคราวแล้ววางตัวชี้อีกครั้งเพื่อยืนยัน",
+      "เมื่อคงสถานะหลังเล่น เบราว์เซอร์ยังถือว่าพร็อพเพอร์ตีที่ใช้ในแอนิเมชันอยู่ใน `will-change` ด้วย แอนิเมชันความทึบจึงอาจทิ้งบริบทการซ้อนเอาไว้แม้ทึบเต็มที่แล้ว หากเมนูในการ์ดเริ่มถูกการ์ดข้าง ๆ บัง ให้ลองทดสอบแบบเดียวกัน",
+      "หากเป็นเพียงเอฟเฟกต์ปรากฏ ให้วางสถานะสุดท้ายในกฎปกติของการ์ด ใช้ `backwards` เมื่อต้องรอ หรือ `none` เมื่อเริ่มทันที"
+    ],
+    "source": "https://drafts.csswg.org/css-animations/#animations"
+  }
+]

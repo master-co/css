@@ -1,0 +1,215 @@
+[
+  {
+    "id": "line-and-intent",
+    "keys": [
+      "none",
+      "underline wavy crimson",
+      "line-through"
+    ],
+    "en": [
+      "Read the line before choosing its style",
+      "The marked word starts with no decoration of its own. If a line is still visible, look for an ancestor drawing across the whole phrase.",
+      "The three parts choose the line, its pattern and its color. The missing thickness defaults to `auto`. The browser draws a wave below chek without moving the surrounding words.",
+      "A stroke through the word suggests removal or replacement. The shorthand resets the pattern to `solid` and the line color to `currentColor`, so the crimson wave disappears."
+    ],
+    "tw": [
+      "先看線條的用途，再選樣式",
+      "標示的單字起初沒有自己的裝飾線。若仍看得到線，請找出是否有祖先元素在整個片語上畫線。",
+      "這三個部分分別決定線條、圖案與顏色。省略的粗細預設為 `auto`。瀏覽器會在 chek 下方畫出波浪線，周圍的字不會移動。",
+      "穿過單字的線讓人聯想到移除或替換。簡寫會將圖案重設為 `solid`、線條顏色重設為 `currentColor`，原來的深紅色波浪線就會消失。"
+    ],
+    "cn": [
+      "先看线条的用途，再选样式",
+      "标出的单词起初没有自己的装饰线。如果仍能看到线，请检查是否有祖先元素在整个短语上画线。",
+      "这三个部分分别决定线条、图案和颜色。省略的粗细默认为 `auto`。浏览器会在 chek 下方画出波浪线，周围的字不会移动。",
+      "穿过单词的线让人联想到移除或替换。简写会将图案重置为 `solid`、线条颜色重置为 `currentColor`，原来的深红色波浪线就会消失。"
+    ],
+    "ja": [
+      "線の役割からスタイルを選ぶ",
+      "最初は対象の単語自体に装飾線がありません。線がまだ見えるなら、句全体に線を引いている祖先を探します。",
+      "3 つの部分が線の種類、模様、色を指定します。省略した太さは `auto` です。ブラウザーは周囲の単語を動かさずに chek の下に波線を描きます。",
+      "単語を横切る線は削除や差し替えを連想させます。一括指定で模様は `solid`、線の色は `currentColor` に戻り、深紅の波線は消えます。"
+    ],
+    "ko": [
+      "선의 역할에 따라 스타일 고르기",
+      "처음에 표시한 단어 자체에는 장식선이 없습니다. 선이 여전히 보인다면 구절 전체에 선을 그은 조상을 찾습니다.",
+      "세 부분이 선의 종류, 무늬, 색을 정합니다. 생략한 두께의 기본값은 `auto`입니다. 브라우저는 주위 단어를 옮기지 않고 chek 밑에 물결선을 그립니다.",
+      "단어를 가로지르는 선은 삭제나 교체를 암시합니다. 단축 속성이 무늬를 `solid`로, 선 색을 `currentColor`로 초기화해 진홍색 물결선은 사라집니다."
+    ],
+    "th": [
+      "ดูหน้าที่ของเส้นก่อนเลือกรูปแบบ",
+      "ตอนแรกคำที่ทำเครื่องหมายไว้ไม่มีเส้นตกแต่งของตัวเอง หากยังเห็นเส้น ให้มองหาองค์ประกอบบรรพบุรุษที่ขีดเส้นตลอดวลี",
+      "สามส่วนนี้กำหนดชนิดเส้น ลวดลาย และสี ความหนาที่ละไว้ใช้ค่า `auto` เบราว์เซอร์วาดเส้นคลื่นใต้ chek โดยไม่ขยับคำรอบข้าง",
+      "เส้นขีดทับคำสื่อว่าควรลบหรือแทนที่ รูปย่อคืนค่าลวดลายเป็น `solid` และสีเส้นเป็น `currentColor` เส้นคลื่นสีแดงเข้มจึงหายไป"
+    ],
+    "source": "https://www.w3.org/TR/css-text-decor-4/#text-decoration-property"
+  },
+  {
+    "id": "shorthand-effects",
+    "en": [
+      "Keep an offset through a style change",
+      "The shorthand sets four properties together. Try a 4px dashed red underline with a 5px offset, then change the decoration to just `underline`. The line returns to the text color and a browser-chosen thickness. It keeps the 5px offset.",
+      "In developer tools expand the second shorthand. It supplies new values for `text-decoration-line`, `text-decoration-style`, `text-decoration-color` and `text-decoration-thickness`. The distance, underline position and treatment of letter strokes have separate properties.",
+      "If you only want to smooth out the dashes, replace the last declaration with `text-decoration-style: solid`. The 4px red rule remains. This is also useful on hover, where repeating the shorthand can reset the color or thickness of a link’s underline."
+    ],
+    "tw": [
+      "樣式改變時保留偏移量",
+      "簡寫會同時設定四個屬性。先試一條粗 4px、偏移 5px 的紅色虛線底線，再將裝飾改成只有 `underline`。底線會回到文字顏色，由瀏覽器決定粗細。偏移量仍是 5px。",
+      "在開發者工具展開第二個簡寫。它為 `text-decoration-line`、`text-decoration-style`、`text-decoration-color` 和 `text-decoration-thickness` 提供新值。距離、底線位置以及如何避開字形筆畫各有獨立的屬性。",
+      "若只想將虛線改成實線，請把最後一個宣告換成 `text-decoration-style: solid`。紅線仍有 4px 粗。這個方式也適合指標停留時使用，以免重寫簡寫後遺失連結原有的裝飾線顏色或粗細。"
+    ],
+    "cn": [
+      "样式改变时保留偏移量",
+      "简写会同时设置四个属性。先试一条粗 4px、偏移 5px 的红色虚线下划线，再将装饰改成只有 `underline`。下划线会恢复为文字颜色，由浏览器决定粗细。偏移量仍是 5px。",
+      "在开发者工具中展开第二个简写。它为 `text-decoration-line`、`text-decoration-style`、`text-decoration-color` 和 `text-decoration-thickness` 提供新值。距离、下划线位置以及如何避开字形笔画各有独立的属性。",
+      "如果只想把虚线改成实线，请把最后一个声明换成 `text-decoration-style: solid`。红线仍有 4px 粗。这种方式也适合指针悬停时使用，以免重写简写后丢失链接原有的装饰线颜色或粗细。"
+    ],
+    "ja": [
+      "スタイルを変えても距離を保つ",
+      "一括指定で 4 つのプロパティが決まります。太さ 4px の赤い破線に 5px のオフセットを付け、装飾を `underline` だけに変えます。線の色は文字色に戻り、太さはブラウザーが決めます。オフセットは 5px のままです。",
+      "開発者ツールで 2 つ目の一括指定を展開します。`text-decoration-line`、`text-decoration-style`、`text-decoration-color`、`text-decoration-thickness` に新しい値が入ります。距離、下線の位置、文字の線を避ける処理には別のプロパティがあります。",
+      "破線を実線に変えたいだけなら、最後の宣言を `text-decoration-style: solid` に置き換えます。赤い線は 4px のままです。ホバー時に一括指定でリンクの線の色や太さを消してしまう問題も防げます。"
+    ],
+    "ko": [
+      "스타일이 바뀌어도 간격 유지하기",
+      "단축 속성은 네 속성을 함께 설정합니다. 두께 4px의 빨간 파선 밑줄에 오프셋 5px을 주고 장식을 `underline`으로만 바꿔 봅니다. 선이 글자색으로 돌아가고 브라우저가 두께를 고릅니다. 오프셋은 5px로 남습니다.",
+      "개발자 도구에서 두 번째 단축 속성을 펼칩니다. `text-decoration-line`, `text-decoration-style`, `text-decoration-color`, `text-decoration-thickness`에 새 값이 들어갑니다. 간격, 밑줄 위치, 글자 획을 피하는 방식에는 별도의 속성이 있습니다.",
+      "파선만 실선으로 바꾸려면 마지막 선언을 `text-decoration-style: solid`로 바꿉니다. 빨간 선은 4px 두께를 유지합니다. 포인터를 올릴 때도 단축 속성을 반복해 링크 장식선의 기존 색이나 두께를 잃는 일을 피할 수 있습니다."
+    ],
+    "th": [
+      "คงระยะเมื่อเปลี่ยนรูปแบบ",
+      "รูปย่อกำหนดสี่พร็อพเพอร์ตีพร้อมกัน ลองใช้เส้นใต้สีแดงแบบเส้นประหนา 4px มีระยะเยื้อง 5px แล้วเปลี่ยนการตกแต่งเป็น `underline` อย่างเดียว เส้นจะกลับเป็นสีข้อความและเบราว์เซอร์เลือกความหนา แต่ยังคงระยะเยื้อง 5px",
+      "ขยายรูปย่อตัวที่สองในเครื่องมือนักพัฒนา จะเห็นค่าใหม่ของ `text-decoration-line`, `text-decoration-style`, `text-decoration-color` และ `text-decoration-thickness` ส่วนระยะ ตำแหน่งเส้นใต้ และวิธีหลบเส้นตัวอักษรมีพร็อพเพอร์ตีแยกกัน",
+      "หากต้องการเปลี่ยนเฉพาะเส้นประเป็นเส้นทึบ ให้แทนการประกาศสุดท้ายด้วย `text-decoration-style: solid` เส้นสีแดงยังหนา 4px วิธีนี้เหมาะกับตอนวางตัวชี้ด้วย เพราะเขียนรูปย่อซ้ำอาจล้างสีหรือความหนาเดิมของเส้นลิงก์"
+    ],
+    "css": ".revision {\n  text-decoration: underline dashed red 4px;\n  text-underline-offset: 5px;\n  text-decoration: underline;\n}",
+    "html": "<span class=\"revision\">Changes</span>"
+  },
+  {
+    "id": "propagated-lines",
+    "en": [
+      "Trace a line back to its source",
+      "An underline on a phrase continues under an ordinary inline child. The child can show `text-decoration-line: none` in computed styles and still have a line under it. The parent draws that line across the child’s text.",
+      "Inspect the word June in this sentence. Its letters are brown and the line under them is teal. Temporarily disable the decoration on the parent. The entire line disappears. To leave a particular word clear, decorate only the runs on either side.",
+      "An `inline-block` creates a separate box whose contents do not receive the surrounding line in the usual way. Changing display just to interrupt a line can introduce unwanted wrapping boundaries. Start by choosing the smallest phrase that should carry the decoration."
+    ],
+    "tw": [
+      "追蹤線條的來源",
+      "片語上的底線會延伸到一般的行內子元素下方。子元素的計算樣式可能顯示 `text-decoration-line: none`，下方卻仍有一條線。這條線是父元素畫在子元素文字下方的。",
+      "檢查句子中的 June。字母是棕色，底線是藍綠色。暫時停用父元素的裝飾，整條線就會消失。若想讓某個字下方留白，只在兩側的文字加上裝飾。",
+      "`inline-block` 會建立獨立的盒子，內容不會像一般行內文字一樣接續外層的底線。單為了中斷線條就改變顯示類型，可能產生意料之外的換行位置。先選出真正需要裝飾的最短片語。"
+    ],
+    "cn": [
+      "追踪线条的来源",
+      "短语上的下划线会延伸到普通的行内子元素下方。子元素的计算样式可能显示 `text-decoration-line: none`，下方却仍有一条线。这条线是父元素画在子元素文字下方的。",
+      "检查句子中的 June。字母是棕色，下划线是蓝绿色。暂时停用父元素的装饰，整条线就会消失。如果想让某个词下方留白，只在两侧的文字加上装饰。",
+      "`inline-block` 会创建单独的盒子，内容不会像普通行内文字一样接续外层的下划线。单为中断线条就改变显示类型，可能产生意外的换行位置。先选出真正需要装饰的最短短语。"
+    ],
+    "ja": [
+      "線の出どころをたどる",
+      "句に引いた下線は通常のインラインの子にも続きます。子の計算済みスタイルが `text-decoration-line: none` でも線が見えることがあります。親が子の文字の下にも線を描くためです。",
+      "この文の June を調べます。文字は茶色で下線は青緑です。親の装飾を一時的に無効にすると線全体が消えます。特定の単語を除くにはその両側の文字だけに装飾を付けます。",
+      "`inline-block` は独立したボックスを作り、その中身には周囲の線が通常のように伝わりません。線を切るためだけに表示型を変えると意図しない折り返しが生じます。まず装飾が必要な最小の句を選びます。"
+    ],
+    "ko": [
+      "선의 출처 추적하기",
+      "구절의 밑줄은 일반 인라인 자식 아래에도 이어집니다. 자식의 계산된 스타일이 `text-decoration-line: none`이어도 선이 보일 수 있습니다. 부모가 자식 텍스트 아래까지 선을 그리기 때문입니다.",
+      "이 문장의 June을 살펴봅니다. 글자는 갈색이고 밑줄은 청록색입니다. 부모의 장식을 잠시 끄면 선 전체가 사라집니다. 특정 단어만 비우려면 양쪽 텍스트에만 장식을 지정합니다.",
+      "`inline-block`은 별도 상자를 만들기 때문에 내용에 주변의 선이 보통과 같이 전파되지 않습니다. 선을 끊으려고 표시 유형을 바꾸면 원치 않는 줄 바꿈 지점이 생길 수 있습니다. 먼저 장식해야 할 가장 작은 구절을 고릅니다."
+    ],
+    "th": [
+      "ตามหาแหล่งที่มาของเส้น",
+      "เส้นใต้ของวลีลากต่อไปใต้องค์ประกอบลูกแบบอินไลน์ทั่วไป ลูกอาจมีสไตล์ที่คำนวณแล้วเป็น `text-decoration-line: none` แต่ยังเห็นเส้นใต้ เพราะองค์ประกอบแม่วาดเส้นผ่านใต้ข้อความของลูกด้วย",
+      "ตรวจคำว่า June ในประโยคนี้ ตัวอักษรเป็นสีน้ำตาลแต่เส้นใต้เป็นสีเขียวอมฟ้า ปิดการตกแต่งที่แม่ชั่วคราวแล้วเส้นทั้งเส้นจะหาย หากต้องการเว้นคำใดคำหนึ่งไว้ ให้ตกแต่งเฉพาะข้อความสองข้าง",
+      "`inline-block` สร้างกล่องแยกที่เนื้อหาด้านในไม่ได้รับเส้นจากรอบข้างแบบปกติ การเปลี่ยนชนิดการแสดงผลเพียงเพื่อตัดเส้นอาจทำให้เกิดจุดตัดบรรทัดที่ไม่ต้องการ เริ่มจากเลือกวลีสั้นที่สุดที่ควรมีเส้น"
+    ],
+    "css": ".date {\n  text-decoration: underline 2px teal;\n}\n\n.date em {\n  color: #874600;\n  text-decoration: none;\n}",
+    "html": "<span class=\"date\">In <em>June</em> only</span>",
+    "source": "https://www.w3.org/TR/css-text-decor-3/#line-decoration"
+  },
+  {
+    "id": "article-links",
+    "en": [
+      "Make links visible before interaction",
+      "A reader scanning prose should be able to pick out a link before hovering. Give the link an underline at rest, then increase its thickness on hover and keyboard focus. The underline follows the link across a line break. A border on the whole paragraph would follow the box instead.",
+      "Wrap this link by narrowing the paragraph. Check that both pieces of the title stay underlined and that the ordinary text on each side stays clear. Press `Tab` to reach the link. The thicker line should appear alongside the browser’s focus indicator.",
+      "When you load `@master/css/base.css`, anchors start with inherited color and no decoration. Use `underline` and `(text-underline-offset:0.2em)` on this link, then add `(text-decoration-thickness:0.12em):hover` and `(text-decoration-thickness:0.12em):focus-visible`. The preset’s `underline` sets just the line, so it can share the element with a separate thickness.",
+      "With a 16px link, the requested gap is 3.2px and the active stroke is 1.92px thick. Increase the font size to 25px and compare the new requests of 5px and 3px. The painted line may round to a device pixel."
+    ],
+    "tw": [
+      "讓連結在互動前就看得出來",
+      "讀者掃讀內文時，指標還沒移到連結上就應該能辨認它。平常保留底線，指標停留或鍵盤移入焦點時加粗。換行後，底線會跟著連結延續。若為整段加上邊框，線條會沿著盒子延伸。",
+      "縮窄段落，讓連結換行。檢查分成兩段的標題是否都保有底線，且兩側的一般文字沒有畫線。按 `Tab` 移到連結，應該能同時看到加粗的底線和瀏覽器的焦點指示。",
+      "載入 `@master/css/base.css` 後，連結預設繼承顏色且沒有裝飾。在這個連結上使用 `underline` 和 `(text-underline-offset:0.2em)`，再加上 `(text-decoration-thickness:0.12em):hover` 和 `(text-decoration-thickness:0.12em):focus-visible`。預設集的 `underline` 只設定線條類型，可搭配獨立的粗細設定。",
+      "連結字級為 16px 時，指定的偏移量是 3.2px，互動時線條粗 1.92px。將字級放大到 25px，再比較新的 5px 和 3px。實際繪製可能會按裝置像素取整。"
+    ],
+    "cn": [
+      "让链接在交互前就能辨认",
+      "读者浏览正文时，指针还没移到链接上就应该能认出它。平时保留下划线，指针悬停或键盘移入焦点时加粗。换行后，下划线会跟着链接延续。如果给整段加上边框，线条会沿着盒子延伸。",
+      "缩窄段落，让链接换行。检查分成两段的标题是否都保留下划线，且两侧的普通文字没有画线。按 `Tab` 移到链接，应该能同时看到加粗的下划线和浏览器的焦点指示。",
+      "加载 `@master/css/base.css` 后，链接默认继承颜色且没有装饰。在这个链接上使用 `underline` 和 `(text-underline-offset:0.2em)`，再加上 `(text-decoration-thickness:0.12em):hover` 和 `(text-decoration-thickness:0.12em):focus-visible`。预设中的 `underline` 只设置线条类型，可以搭配单独的粗细设置。",
+      "链接字号为 16px 时，指定的偏移量是 3.2px，交互时线条粗 1.92px。把字号放大到 25px，再比较新的 5px 和 3px。实际绘制可能会按设备像素取整。"
+    ],
+    "ja": [
+      "操作する前からリンクを見分けられるようにする",
+      "本文を流し読みする段階で、ポインターを合わせる前にリンクを見分けられるようにします。普段から下線を引き、ホバー時とキーボードフォーカス時に太くします。下線はリンクの折り返しに沿って続きます。段落全体に境界線を付けるとボックスに沿って引かれます。",
+      "段落を狭めてリンクを折り返します。タイトルの両方の部分に下線が残り、前後の普通の文字に線が付かないことを確かめます。`Tab` でリンクに移動すると、太い下線とブラウザーのフォーカス表示が両方見えるはずです。",
+      "`@master/css/base.css` を読み込むと、リンクは色を継承し装飾がない状態から始まります。このリンクに `underline` と `(text-underline-offset:0.2em)` を使い、`(text-decoration-thickness:0.12em):hover` と `(text-decoration-thickness:0.12em):focus-visible` を加えます。プリセットの `underline` は線の種類だけを指定するので、太さの指定と併用できます。",
+      "リンクが 16px なら指定した距離は 3.2px、操作中の太さは 1.92px です。文字を 25px にして新しい値の 5px、3px と比べます。描画時にデバイスピクセル単位で丸められる場合があります。"
+    ],
+    "ko": [
+      "조작하기 전부터 링크가 보이게 하기",
+      "본문을 훑을 때 포인터를 올리기 전부터 링크를 알아볼 수 있어야 합니다. 평소에도 링크에 밑줄을 표시하고 포인터를 올리거나 키보드 포커스가 오면 두껍게 합니다. 밑줄은 줄 바꿈된 링크를 따라 이어집니다. 단락 전체에 테두리를 주면 선은 상자를 따라갑니다.",
+      "단락을 좁혀 링크를 줄 바꿈합니다. 제목의 두 부분 모두 밑줄이 남고 양쪽 일반 텍스트에는 선이 없는지 확인합니다. `Tab`을 눌러 링크로 이동할 때 두꺼운 밑줄과 브라우저의 포커스 표시가 함께 보여야 합니다.",
+      "`@master/css/base.css`를 불러오면 링크는 색을 상속하고 장식은 없는 상태에서 시작합니다. 이 링크에 `underline`과 `(text-underline-offset:0.2em)`을 쓰고 `(text-decoration-thickness:0.12em):hover`와 `(text-decoration-thickness:0.12em):focus-visible`을 추가합니다. 프리셋의 `underline`은 선의 종류만 지정하므로 별도의 두께 설정과 함께 쓸 수 있습니다.",
+      "링크 글자 크기가 16px이면 지정한 오프셋은 3.2px이고 조작할 때의 두께는 1.92px입니다. 글자 크기를 25px로 키우고 새 값 5px과 3px을 비교합니다. 그릴 때 기기 픽셀 단위로 반올림될 수 있습니다."
+    ],
+    "th": [
+      "ให้เห็นลิงก์ตั้งแต่ก่อนโต้ตอบ",
+      "ผู้อ่านที่กวาดตาอ่านเนื้อหาควรแยกลิงก์ออกก่อนวางตัวชี้ ใส่เส้นใต้ไว้ตั้งแต่ต้นแล้วเพิ่มความหนาเมื่อวางตัวชี้หรือโฟกัสด้วยแป้นพิมพ์ เส้นใต้จะตามลิงก์เมื่อขึ้นบรรทัดใหม่ ส่วนเส้นขอบทั้งย่อหน้าจะตามกล่อง",
+      "ลดความกว้างย่อหน้าจนลิงก์ตัดบรรทัด ตรวจว่าชื่อเรื่องทั้งสองส่วนยังมีเส้นใต้และข้อความทั่วไปสองข้างไม่มีเส้น กด `Tab` ไปที่ลิงก์ ควรเห็นทั้งเส้นที่หนาขึ้นและตัวบอกโฟกัสของเบราว์เซอร์",
+      "เมื่อโหลด `@master/css/base.css` ลิงก์จะเริ่มด้วยสีที่สืบทอดมาและไม่มีการตกแต่ง ใช้ `underline` และ `(text-underline-offset:0.2em)` ที่ลิงก์นี้ แล้วเพิ่ม `(text-decoration-thickness:0.12em):hover` และ `(text-decoration-thickness:0.12em):focus-visible` คลาส `underline` ของพรีเซ็ตกำหนดเฉพาะชนิดเส้น จึงใช้ร่วมกับการกำหนดความหนาแยกได้",
+      "เมื่อลิงก์ใช้ตัวอักษร 16px ระยะเยื้องที่กำหนดคือ 3.2px และเส้นขณะโต้ตอบหนา 1.92px เพิ่มตัวอักษรเป็น 25px แล้วเทียบค่าใหม่ 5px และ 3px เบราว์เซอร์อาจปัดเศษตามพิกเซลอุปกรณ์ตอนวาด"
+    ],
+    "css": ".reading {\n  max-width: 24ch;\n  line-height: 1.7;\n}\n\n.reading a {\n  color: inherit;\n  text-decoration-line: underline;\n  text-underline-offset: 0.2em;\n}\n\n.reading a:hover, .reading a:focus-visible {\n  text-decoration-thickness: 0.12em;\n}",
+    "html": "<p class=\"reading\">Read the\n  <a href=\"#notes\" tabindex=\"0\">notes on cloud formation</a>\n  before class.</p>\n<p id=\"notes\">Clouds form as moist air cools.</p>",
+    "classes": "underline (text-underline-offset:0.2em) (text-decoration-thickness:0.12em):hover (text-decoration-thickness:0.12em):focus-visible",
+    "source": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html"
+  },
+  {
+    "id": "annotation",
+    "en": [
+      "Explain a spelling correction",
+      "The crimson wave marks a word you have already identified. CSS alone does not inspect the spelling or tell someone how to correct it. For a proofreading exercise, a `u` element can mark the annotation. Include the intended spelling in the sentence so the answer remains available if the line is hard to see.",
+      "Keep the pattern distinct from the nearby links. Try the sentence without color, then make the type larger and check whether the wave crosses letters on the following line. If the lines are crowded, adjust the paragraph’s `line-height`. Extra decoration thickness does not reserve extra layout space."
+    ],
+    "tw": [
+      "說明拼字修正",
+      "深紅色波浪線標示已經找出的單字。單靠 CSS 無法檢查拼字或告訴讀者如何改正。校對練習可以用 `u` 元素標出註記。在句子中寫出正確拼法，讓不易看清線條的人也能讀到答案。",
+      "讓線條圖案與附近的連結有所區別。試著移除顏色，再放大文字，檢查波浪線會不會穿過下一行的字母。若行距太擠，請調整段落的 `line-height`。加粗裝飾線不會預留更多排版空間。"
+    ],
+    "cn": [
+      "说明拼写修正",
+      "深红色波浪线标出已经找到的单词。单靠 CSS 无法检查拼写或告诉读者如何改正。校对练习可以用 `u` 元素标记注释。在句子中写出正确拼法，让不易看清线条的人也能读到答案。",
+      "让线条图案与附近的链接有所区别。试着移除颜色，再放大文字，检查波浪线是否会穿过下一行的字母。如果行距太挤，请调整段落的 `line-height`。加粗装饰线不会预留更多排版空间。"
+    ],
+    "ja": [
+      "つづりの訂正を伝える",
+      "深紅の波線はすでに見つけた単語を示します。CSS だけではつづりを調べたり直し方を伝えたりできません。校正の練習なら `u` 要素で注釈を付けられます。線が見えにくくても答えが読めるように、正しいつづりを文中に書きます。",
+      "近くのリンクと区別できる模様にします。色を外してから文字を拡大し、波線が次の行の文字に重ならないか確認します。行が詰まっていたら段落の `line-height` を調整します。装飾線を太くしてもレイアウトに余分な場所は確保されません。"
+    ],
+    "ko": [
+      "철자 수정 방법 전달하기",
+      "진홍색 물결선은 이미 찾아낸 단어를 표시합니다. CSS만으로는 철자를 검사하거나 고치는 법을 알려 줄 수 없습니다. 교정 연습에는 `u` 요소로 주석 대상을 표시할 수 있습니다. 선이 잘 보이지 않아도 정답을 읽을 수 있게 문장에 올바른 철자를 씁니다.",
+      "근처 링크와 구별되는 무늬를 사용합니다. 색을 빼 본 뒤 글자를 키워 물결선이 다음 줄의 글자와 겹치는지 확인합니다. 줄이 빽빽하다면 단락의 `line-height`를 조정합니다. 장식선을 두껍게 해도 레이아웃에 공간이 더 생기지는 않습니다."
+    ],
+    "th": [
+      "อธิบายวิธีแก้คำสะกด",
+      "เส้นคลื่นสีแดงเข้มทำเครื่องหมายคำที่พบไว้แล้ว CSS อย่างเดียวตรวจการสะกดหรือบอกวิธีแก้ไม่ได้ ในแบบฝึกตรวจคำผิดใช้ `u` เพื่อทำเครื่องหมายคำที่ต้องการอธิบาย เขียนคำที่สะกดถูกไว้ในประโยคด้วยเพื่อให้ดูคำตอบได้แม้มองเส้นไม่ชัด",
+      "ใช้ลวดลายที่ต่างจากลิงก์ใกล้กัน ลองดูแบบไม่มีสี จากนั้นขยายข้อความแล้วตรวจว่าเส้นคลื่นทับตัวอักษรในบรรทัดถัดไปไหม ถ้าบรรทัดแน่นเกินไปให้ปรับ `line-height` ของย่อหน้า แม้เส้นตกแต่งจะหนาขึ้น เลย์เอาต์ก็ไม่เว้นที่เพิ่มให้"
+    ],
+    "css": ".proof {\n  text-decoration: underline wavy crimson;\n  text-underline-offset: 0.15em;\n}",
+    "html": "<p>Change <u class=\"proof\">chek</u> to check.</p>",
+    "source": "https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-u-element"
+  }
+]

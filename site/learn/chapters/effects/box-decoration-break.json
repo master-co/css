@@ -1,0 +1,108 @@
+[
+  {
+    "id": "follow-the-inline-box",
+    "keys": [
+      "slice",
+      "clone"
+    ],
+    "en": [
+      "Follow the highlight across a line break",
+      "Imagine the inline text laid out on one strip, decorated, then cut to fit the lines. Only the original start and end get the horizontal padding and rounded ends. At a wrap the background continues to the cut. A gradient can progress across several lines.",
+      "Decorate each fragment independently. A continuation line starts with its own 8px of padding in this example, and each line ends with another 8px. Every fragment has its own rounded ends. A background gradient starts again on each piece, even with `background-repeat: no-repeat`."
+    ],
+    "tw": [
+      "沿著換行處觀察標記",
+      "想像行內文字先排成一條長帶，加上裝飾後再依行切開。只有原本的起點和終點有水平內距與圓角。換行處的背景會一路延伸到切口，漸層可以跨越好幾行。",
+      "每個片段各自裝飾。範例中續行會從自己的 8px 內距開始，每行結尾也會多出 8px。每個片段的兩端都有圓角。即使設定 `background-repeat: no-repeat`，背景漸層仍會在每段重新開始。"
+    ],
+    "cn": [
+      "沿换行处观察高亮标记",
+      "想象行内文字先排成一条长带，加上装饰后再按行切开。只有原来的起点和终点有水平内边距和圆角。换行处的背景会一直延伸到切口，渐变可以跨越多行。",
+      "每个片段单独装饰。示例中续行会从自己的 8px 内边距开始，每行结尾也会多出 8px。每个片段两端都有圆角。即使设置 `background-repeat: no-repeat`，背景渐变也会在每段重新开始。"
+    ],
+    "ja": [
+      "改行をまたぐハイライトを追う",
+      "インラインの文字を長い 1 本の帯に並べ、装飾してから行ごとに切り分けると考えます。左右のパディングと丸い端が付くのは元の始端と終端だけです。折り返しでは背景が切り口まで続き、グラデーションが数行にまたがることもあります。",
+      "断片ごとに装飾します。例では折り返した先にも 8px のパディングが付き、各行の終わりにも 8px 付きます。どの断片も両端が丸くなります。`background-repeat: no-repeat` でも背景のグラデーションは断片ごとに始まります。"
+    ],
+    "ko": [
+      "줄바꿈을 따라 강조 표시 살펴보기",
+      "인라인 텍스트를 긴 띠 하나에 놓고 꾸민 다음 줄에 맞춰 자른다고 생각하세요. 원래 시작과 끝에만 가로 패딩과 둥근 모서리가 생깁니다. 줄이 바뀌는 곳에서는 배경이 잘린 지점까지 이어집니다. 그라데이션도 여러 줄에 걸쳐 이어질 수 있습니다.",
+      "각 조각을 독립적으로 꾸밉니다. 예제에서 다음 줄은 자체 패딩 8px로 시작하고 각 줄 끝에도 8px이 붙습니다. 조각마다 양 끝이 둥글어집니다. `background-repeat: no-repeat`을 써도 배경 그라데이션은 각 조각에서 다시 시작합니다."
+    ],
+    "th": [
+      "ดูแถบเน้นข้อความข้ามบรรทัด",
+      "ลองนึกว่าข้อความอินไลน์เรียงเป็นแถบเดียวยาว ๆ ตกแต่งแล้วค่อยตัดให้พอดีกับแต่ละบรรทัด เฉพาะจุดเริ่มและจุดจบเดิมเท่านั้นที่มีระยะห่างด้านในแนวนอนกับปลายมน เมื่อขึ้นบรรทัดใหม่ พื้นหลังจะต่อถึงรอยตัดและการไล่สีอาจต่อเนื่องหลายบรรทัด",
+      "ตกแต่งแต่ละชิ้นแยกกัน ในตัวอย่าง บรรทัดต่อไปเริ่มด้วยระยะห่างด้านในของตัวเอง 8px และท้ายทุกบรรทัดก็มีอีก 8px แต่ละชิ้นมีปลายมนทั้งสองด้าน การไล่สีพื้นหลังเริ่มใหม่ทุกชิ้นแม้ใช้ `background-repeat: no-repeat`"
+    ]
+  },
+  {
+    "id": "measure-the-break",
+    "en": [
+      "Count the padding before predicting a wrap",
+      "The paragraph is `9ch` wide. With a monospace digit about 12px across, that gives roughly 108px. Three two-digit groups with two spaces occupy about 96px. Add 8px at one end and the fragment fits. Add padding at both ends and the total becomes 112px.",
+      "Switching to `clone` can therefore add a third line. Depending on the font and browser, `03` may move to the second line or stay on the first, where the right padding can extend about 4px past the paragraph. Increase the paragraph to `10ch` and compare the ends again. With a little more room, the decorations can differ even when both states use the same number of lines."
+    ],
+    "tw": [
+      "預測換行前先算入內距",
+      "段落寬 `9ch`。等寬字型的一個數字若約寬 12px，可用寬度約為 108px。三組兩位數加上兩個空格約占 96px。只在一端加 8px 放得下，兩端都加內距就變成 112px。",
+      "因此切到 `clone` 可能會多出第三行。依字型與瀏覽器而定，`03` 可能移到第二行，也可能留在第一行，讓右側內距超出段落約 4px。把段落加寬到 `10ch`，再比較兩端。空間多一點後，即使兩種狀態的行數相同，也能看見裝飾的差異。"
+    ],
+    "cn": [
+      "预测换行前先算入内边距",
+      "段落宽 `9ch`。等宽字体的一个数字如果约宽 12px，可用宽度约为 108px。三组两位数加上两个空格约占 96px。只在一端加 8px 能放下，两端都加内边距就变成 112px。",
+      "因此切换到 `clone` 可能会多出第三行。根据字体和浏览器的不同，`03` 可能移到第二行，也可能留在第一行，让右侧内边距超出段落约 4px。把段落加宽到 `10ch`，再比较两端。空间多一点后，即使两种状态的行数相同，也能看出装饰的差异。"
+    ],
+    "ja": [
+      "折り返しを予測する前に余白を数える",
+      "段落の幅は `9ch` です。等幅フォントの数字が 1 字約 12px なら使える幅は約 108px です。2 桁の数字 3 組と空白 2 つで約 96px になります。片端に 8px 足しても収まりますが、両端に足すと 112px になります。",
+      "そのため `clone` に切り替えると 3 行目ができることがあります。フォントやブラウザーによって、`03` が 2 行目に移る場合と、1 行目に残って右のパディングが段落から約 4px はみ出す場合があります。段落を `10ch` に広げて両端を比べます。少し余裕ができると両方の状態で行数が同じでも装飾の差が見えます。"
+    ],
+    "ko": [
+      "줄바꿈을 예측할 때 패딩 더하기",
+      "문단의 너비는 `9ch`입니다. 고정폭 글꼴의 숫자 하나가 약 12px이라면 쓸 수 있는 너비는 약 108px입니다. 두 자리 숫자 세 묶음과 공백 두 개가 약 96px을 차지합니다. 한쪽에만 8px을 더하면 들어가지만 양쪽 모두 패딩을 주면 총 112px입니다.",
+      "따라서 `clone`으로 바꾸면 세 번째 줄이 생길 수 있습니다. 글꼴과 브라우저에 따라 `03`이 둘째 줄로 넘어가거나 첫 줄에 남아 오른쪽 패딩이 문단 밖으로 약 4px 튀어나올 수 있습니다. 문단을 `10ch`로 늘려 양 끝을 다시 비교하세요. 공간이 조금 늘면 두 상태의 줄 수가 같아도 장식은 다르게 보입니다."
+    ],
+    "th": [
+      "นับระยะห่างด้านในก่อนคาดจุดตัดบรรทัด",
+      "ย่อหน้ากว้าง `9ch` ถ้าตัวเลขในแบบอักษรความกว้างคงที่กว้างตัวละประมาณ 12px จะมีพื้นที่ราว 108px ตัวเลขสองหลักสามชุดพร้อมช่องว่างสองช่องกินพื้นที่ประมาณ 96px เพิ่ม 8px ที่ปลายเดียวยังพอดี แต่ถ้าเพิ่มทั้งสองปลายจะรวมเป็น 112px",
+      "การเปลี่ยนเป็น `clone` จึงอาจทำให้เกิดบรรทัดที่สาม เลข `03` อาจย้ายไปบรรทัดที่สองหรืออยู่บรรทัดแรกโดยมีระยะห่างด้านในทางขวาล้นออกจากย่อหน้าประมาณ 4px ทั้งนี้ขึ้นกับแบบอักษรและเบราว์เซอร์ ลองขยายย่อหน้าเป็น `10ch` แล้วเทียบปลายทั้งสองอีกครั้ง เมื่อมีที่เพิ่มเล็กน้อย แม้จำนวนบรรทัดเท่ากันในสองสถานะ แต่การตกแต่งยังต่างกันได้"
+    ]
+  },
+  {
+    "id": "highlight-a-phrase",
+    "en": [
+      "Highlight a phrase that can wrap",
+      "Keep the marked phrase inline. If you set `display: inline-block`, the entire box moves as one unit and wrapping inside it does not split its outer decoration. Give the paragraph enough line height for the vertical padding and shadow. Inline padding can overlap the next line without pushing it down.",
+      "Some browsers need `-webkit-box-decoration-break` for this effect. Put it before the standard property in native CSS. Master CSS emits both declarations for `(box-decoration-break:clone)`. When checking support, narrow the paragraph until the marked text actually spans several lines."
+    ],
+    "tw": [
+      "標記會換行的片語",
+      "讓標記的片語保持行內顯示。若設為 `display: inline-block`，整個盒子就會一起移動，內部文字換行也不會切開外層裝飾。段落行高要能容納垂直內距和陰影，行內元素的內距可能蓋到下一行，卻不會把下一行往下推。",
+      "部分瀏覽器需要 `-webkit-box-decoration-break` 才能呈現這個效果。在原生 CSS 裡，先寫帶前綴的屬性，再寫標準屬性。Master CSS 會為 `(box-decoration-break:clone)` 輸出兩項宣告。測試支援度時，把段落縮窄到標記文字確實跨越好幾行。"
+    ],
+    "cn": [
+      "标记会换行的短语",
+      "让标记的短语保持行内显示。如果设为 `display: inline-block`，整个盒子会一起移动，内部文字换行也不会切开外层装饰。段落行高要能容纳垂直内边距和阴影，行内元素的内边距可能盖到下一行，却不会把下一行往下推。",
+      "部分浏览器需要 `-webkit-box-decoration-break` 才能呈现这个效果。在原生 CSS 中，先写带前缀的属性，再写标准属性。Master CSS 会为 `(box-decoration-break:clone)` 输出两条声明。测试支持情况时，把段落缩窄到标记文字确实跨越多行。"
+    ],
+    "ja": [
+      "折り返せる語句を強調する",
+      "強調する語句はインラインのままにします。`display: inline-block` にするとボックス全体が一体として移動し、内部の文字が折り返しても外側の装飾は分割されません。段落の行の高さには縦のパディングと影の分も確保します。インラインのパディングは次の行を押し下げずに重なることがあります。",
+      "この効果に `-webkit-box-decoration-break` が必要なブラウザーもあります。ネイティブ CSS では標準プロパティの前に書きます。Master CSS は `(box-decoration-break:clone)` に対して両方の宣言を出力します。動作を調べるときは強調部分が複数行にまたがるまで段落を狭めます。"
+    ],
+    "ko": [
+      "줄이 바뀔 수 있는 구절 강조하기",
+      "강조한 구절을 인라인으로 유지하세요. `display: inline-block`을 설정하면 상자가 한 덩어리로 이동하고 내부 텍스트가 줄바꿈되어도 바깥 장식이 나뉘지 않습니다. 세로 패딩과 그림자가 들어가도록 문단의 줄 높이를 충분히 주세요. 인라인 패딩은 다음 줄을 밀지 않고 겹칠 수 있습니다.",
+      "일부 브라우저는 이 효과에 `-webkit-box-decoration-break`가 필요합니다. 네이티브 CSS에서는 표준 속성 앞에 쓰세요. Master CSS는 `(box-decoration-break:clone)`에 대해 두 선언을 모두 출력합니다. 지원 여부를 확인할 때는 강조한 텍스트가 실제로 여러 줄에 걸치도록 문단을 좁히세요."
+    ],
+    "th": [
+      "เน้นวลีที่ขึ้นบรรทัดใหม่ได้",
+      "คงวลีที่เน้นให้เป็นอินไลน์ หากตั้ง `display: inline-block` กล่องทั้งกล่องจะย้ายเป็นหน่วยเดียว การขึ้นบรรทัดใหม่ภายในจะไม่แบ่งการตกแต่งภายนอก กำหนดความสูงบรรทัดในย่อหน้าให้พอสำหรับระยะห่างด้านในแนวตั้งและเงา ระยะห่างด้านในของอินไลน์อาจซ้อนบรรทัดถัดไปโดยไม่ดันบรรทัดนั้นลง",
+      "บางเบราว์เซอร์ต้องใช้ `-webkit-box-decoration-break` เพื่อให้เกิดผลนี้ ใน CSS มาตรฐานให้เขียนพร็อพเพอร์ตีที่มีคำนำหน้าก่อนพร็อพเพอร์ตีมาตรฐาน Master CSS สร้างการประกาศทั้งสองให้กับ `(box-decoration-break:clone)` เมื่อทดสอบการรองรับ ให้ลดความกว้างย่อหน้าจนข้อความที่เน้นกินพื้นที่หลายบรรทัดจริง ๆ"
+    ],
+    "css": ".sequence {\n  max-width: 12ch;\n  font: 1.25rem/2 monospace;\n}\n\n.sequence mark {\n  -webkit-box-decoration-break: clone;\n  box-decoration-break: clone;\n  border-radius: .4em;\n  padding: .1em .4em;\n  background: linear-gradient(90deg, #bde9ff, #d5f8ea);\n  color: #173952;\n  box-shadow: 0 2px 0 #91bcce;\n}",
+    "html": "<p class=\"sequence\">\n  <mark>01 02 03 04 05 06 07 08</mark>\n</p>",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-decoration-break"
+  }
+]

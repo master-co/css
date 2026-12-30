@@ -1,0 +1,122 @@
+[
+  {
+    "id": "separate-the-distances",
+    "en": [
+      "Reconstruct the measured gap",
+      "Start with the three `40px` tracks. They consume `120px` of the `200px` grid. Two reserved gutters add `16px`, leaving `64px`. The current distribution puts half of that remainder in each gutter. That is why an inspector can report `gap: 8px` while the tiles sit `40px` apart.",
+      "In DevTools, narrow the grid to `168px` without changing any declaration on the tiles. The remaining space falls to `32px` and the two visible intervals become `24px`. A changing distance with a constant computed gap is a good reason to inspect track alignment."
+    ],
+    "tw": [
+      "還原實際量到的間距",
+      "先看三條各寬 `40px` 的軌道，合計占掉 `200px` 網格中的 `120px`。兩個預留間隔再占 `16px`，留下 `64px`。目前的對齊方式把剩餘空間各分一半給兩個間隔。所以檢查器顯示 `gap: 8px`，兩塊之間量到的距離卻是 `40px`。",
+      "在開發者工具把網格縮窄到 `168px`，不要改動項目本身的宣告。剩餘空間減為 `32px`，兩個看得見的間距就各變成 `24px`。若計算出的間隔固定，實際距離卻會變動，值得先查看軌道對齊方式。"
+    ],
+    "cn": [
+      "还原实际测到的间距",
+      "先看三条各宽 `40px` 的轨道，合计占掉 `200px` 网格中的 `120px`。两个预留间隔再占 `16px`，剩下 `64px`。当前的对齐方式把剩余空间各分一半给两个间隔。因此检查器显示 `gap: 8px`，两块之间测到的距离却是 `40px`。",
+      "在开发者工具中把网格缩窄到 `168px`，不要改动项目本身的声明。剩余空间减为 `32px`，两个可见间距就各变成 `24px`。如果计算出的间隔固定，实际距离却会变化，值得先检查轨道对齐方式。"
+    ],
+    "ja": [
+      "実測した隙間を計算で確かめる",
+      "`40px` のトラック三つで幅 `200px` のうち `120px` を使います。二つの隙間に `16px` を取り、`64px` 残ります。現在の配置はこの余りを半分ずつ二つの隙間に加えます。そのため検査画面で `gap: 8px` と表示されてもタイル間は `40px` あります。",
+      "タイルの宣言はそのままにして開発者ツールでグリッドを `168px` に狭めます。余りは `32px` に減り、二つの隙間はそれぞれ `24px` に見えます。間隔の計算値が同じでも距離が変わる場合はトラックの配置を調べます。"
+    ],
+    "ko": [
+      "측정한 간격 계산하기",
+      "`40px`짜리 트랙 세 개가 `200px` 그리드에서 `120px`을 차지합니다. 미리 둔 간격 두 개가 `16px`을 더 쓰면 `64px`이 남습니다. 지금의 정렬은 이 나머지를 두 간격에 절반씩 더합니다. 검사기에 `gap: 8px`이라고 나와도 타일 사이가 `40px`인 이유입니다.",
+      "타일의 선언은 그대로 두고 개발자 도구에서 그리드를 `168px`로 좁혀 보세요. 남는 공간이 `32px`로 줄어 눈에 보이는 두 간격은 각각 `24px`이 됩니다. 간격 계산값은 고정인데 거리가 바뀐다면 트랙 정렬을 확인하세요."
+    ],
+    "th": [
+      "คำนวณย้อนจากช่องว่างที่วัดได้",
+      "สามแทร็กกว้างแทร็กละ `40px` ใช้ `120px` ในกริดกว้าง `200px` กันช่องว่างสองช่องรวม `16px` แล้วเหลือ `64px` การจัดแนวปัจจุบันแบ่งส่วนที่เหลือครึ่งหนึ่งเพิ่มในแต่ละช่อง จึงเห็น `gap: 8px` ในเครื่องมือตรวจแต่กล่องจริงห่างกัน `40px`",
+      "ในเครื่องมือนักพัฒนาลดความกว้างกริดเหลือ `168px` โดยไม่เปลี่ยนการประกาศบนกล่อง พื้นที่เหลือจะลดเป็น `32px` และเห็นช่องว่างช่องละ `24px` หากระยะที่เห็นเปลี่ยนแต่ค่าช่องว่างที่คำนวณได้คงเดิม ควรตรวจการจัดแนวแทร็ก"
+    ]
+  },
+  {
+    "id": "place-the-surplus",
+    "keys": [
+      "justify-content: space-between",
+      "justify-content: start",
+      "justify-content: center",
+      "grid-template-columns: repeat(3, minmax(0, 1fr))"
+    ],
+    "en": [
+      "Decide where unused space should go",
+      "Use this on a row of fixed-size swatches when the first and last swatch must touch opposite edges. The inner intervals expand together.",
+      "Keep the swatches packed against the inline start. The `justify-start` class in the demo belongs on the grid container.",
+      "Keep the original gaps and move the whole group to the middle. In the original frame this puts `32px` on each outside edge.",
+      "Let each track grow instead. The three tiles can become wider, while the gaps stay fixed, if the items stretch across their cells."
+    ],
+    "tw": [
+      "決定剩餘空間要放在哪裡",
+      "一列固定尺寸的色票若要讓首尾兩張貼齊左右邊緣，可用這個值。內部的間隔會一起加寬。",
+      "讓色票集中在行內起點。請把範例中的 `justify-start` 加在網格容器上。",
+      "維持原本的間隔，將整組移到中央。在原本的框裡，兩端會各留 `32px`。",
+      "讓每條軌道伸展。若項目也跟著填滿各格，三塊就能加寬，間隔則維持固定。"
+    ],
+    "cn": [
+      "决定剩余空间放在哪里",
+      "一行固定尺寸的色样如果要让首尾两块贴齐左右边缘，可以用这个值。内部间隔会一起加宽。",
+      "让色样集中在行内起点。示例中的 `justify-start` 类要放在网格容器上。",
+      "保持原有间隔，把整组移到中间。在原来的框里，两端会各留 `32px`。",
+      "让每条轨道伸展。如果项目也跟着填满各单元格，三块就能加宽，间隔则保持固定。"
+    ],
+    "ja": [
+      "余りをどこに置くか決める",
+      "一定幅の色見本を並べて両端の見本を枠の端に合わせるときに使います。内側の間隔は一緒に広がります。",
+      "色見本をインライン始端にまとめます。例の `justify-start` クラスはグリッドコンテナーに付けます。",
+      "元の間隔を保って全体を中央に置きます。元の枠では両端に `32px` ずつ空きます。",
+      "各トラックを伸ばします。項目がセルを埋めるように伸びれば、間隔が固定されたまま三つのタイルが広がります。"
+    ],
+    "ko": [
+      "남는 공간을 둘 곳 정하기",
+      "고정 크기의 색상 견본을 나열할 때 양 끝 견본을 틀 가장자리에 붙이려면 이 값을 쓰세요. 안쪽 간격은 함께 늘어납니다.",
+      "색상 견본을 인라인 시작에 모읍니다. 예제의 `justify-start` 클래스는 그리드 컨테이너에 붙입니다.",
+      "원래 간격을 유지하고 묶음 전체를 가운데로 옮깁니다. 원래 틀에서는 양쪽 끝에 `32px`씩 남습니다.",
+      "각 트랙을 늘립니다. 항목이 셀을 채우도록 늘어나면 간격은 그대로 두고 타일 세 개가 넓어질 수 있습니다."
+    ],
+    "th": [
+      "เลือกว่าจะวางพื้นที่เหลือไว้ที่ไหน",
+      "ใช้กับแถวตัวอย่างสีขนาดคงที่เมื่อต้องการให้ชิ้นแรกกับชิ้นสุดท้ายชิดขอบทั้งสองด้าน ระยะด้านในจะเพิ่มขึ้นพร้อมกัน",
+      "จัดกลุ่มตัวอย่างสีชิดต้นแกนอินไลน์ ใส่คลาส `justify-start` ในตัวอย่างที่คอนเทนเนอร์กริด",
+      "เก็บช่องว่างเดิมและย้ายทั้งกลุ่มไว้ตรงกลาง กรอบเดิมจะเหลือที่ริมขอบข้างละ `32px`",
+      "ให้แต่ละแทร็กขยาย หากรายการยืดเต็มเซลล์ กล่องทั้งสามจะกว้างขึ้นโดยที่ช่องว่างยังเท่าเดิม"
+    ]
+  },
+  {
+    "id": "paint-the-cells",
+    "en": [
+      "Separate a track gap from a label gap",
+      "Put a temporary background on each grid item and switch on the grid overlay. If a label is centered in a wide item, the apparent gap between labels includes empty space on both sides of each word. Decreasing the gutter does little to close that distance.",
+      "Compare the colored edges, then check the items for margins, padding and an explicit width. For extra space between rows, make the same comparison in the other axis with `row-gap` and `align-content`."
+    ],
+    "tw": [
+      "分清軌道間隔與文字間距",
+      "暫時替每個網格項目加上底色，並開啟網格輔助線。若文字在很寬的項目裡置中，標籤之間看起來的距離就包含了文字兩側的空白。這時縮小欄間隔，文字可能仍然相距很遠。",
+      "比較底色邊緣，再檢查項目的外距、內距與指定寬度。若是列之間太遠，可改在另一條軸上比較 `row-gap` 和 `align-content`。"
+    ],
+    "cn": [
+      "分清轨道间隔和文字间距",
+      "暂时给每个网格项加上背景色，并开启网格辅助线。如果文字在很宽的项里居中，标签之间看起来的距离就包含了文字两侧的空白。这时减小列间隔，文字可能仍然相距很远。",
+      "比较背景色边缘，再检查各项的外边距、内边距和显式宽度。如果行之间太远，可以在另一个轴上比较 `row-gap` 和 `align-content`。"
+    ],
+    "ja": [
+      "トラック間と文字間の余白を分ける",
+      "各グリッド項目に一時的に背景色を付け、グリッドのオーバーレイを表示します。幅の広い項目の中央に文字がある場合、文字同士の距離には各単語の両側の空きも含まれます。列間を狭めても文字はあまり近づきません。",
+      "背景色の端を比べ、項目のマージン、パディング、幅の指定を確認します。行間が広い場合はもう一方の軸で `row-gap` と `align-content` を同様に比べます。"
+    ],
+    "ko": [
+      "트랙 간격과 레이블 간격 구별하기",
+      "각 그리드 항목에 잠시 배경을 넣고 그리드 오버레이를 켜세요. 넓은 항목 가운데에 레이블이 있다면 레이블 사이에서 눈에 보이는 거리에는 단어 양쪽의 빈 공간도 포함됩니다. 이때 열 간격을 줄여도 글자 사이 거리는 별로 줄지 않습니다.",
+      "배경색 가장자리를 비교하고 항목의 바깥 여백, 안쪽 여백, 명시한 너비를 확인하세요. 행 사이가 너무 멀면 다른 축에서 `row-gap`과 `align-content`를 같은 방법으로 비교하세요."
+    ],
+    "th": [
+      "แยกช่องว่างระหว่างแทร็กกับระหว่างป้าย",
+      "ใส่สีพื้นชั่วคราวให้แต่ละรายการแล้วเปิดกริดโอเวอร์เลย์ หากป้ายอยู่กลางรายการที่กว้าง ระยะที่เห็นระหว่างป้ายจะรวมพื้นที่ว่างสองข้างของแต่ละคำด้วย การลดช่องว่างคอลัมน์จึงอาจทำให้ข้อความใกล้กันขึ้นเพียงเล็กน้อย",
+      "เทียบขอบสีพื้นแล้วตรวจระยะขอบนอก ระยะขอบใน และความกว้างที่ระบุบนรายการ หากระหว่างแถวห่างเกิน ให้เทียบอีกแกนด้วย `row-gap` กับ `align-content` ในลักษณะเดียวกัน"
+    ],
+    "css": ".palette {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 8px;\n  width: min(100%, 30rem);\n  text-align: center;\n}\n.palette > * {\n  background-color: #89b4ec55;\n  outline: 1px dashed currentColor;\n}",
+    "html": "<div class=\"palette\">\n  <code>#123</code>\n  <code>#789</code>\n  <code>#abc</code>\n</div>",
+    "source": "https://www.w3.org/TR/css-grid-2/#gutters"
+  }
+]

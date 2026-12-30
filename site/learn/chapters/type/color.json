@@ -1,0 +1,395 @@
+[
+  {
+    "id": "same-element",
+    "en": [
+      "Trace the label and the dot separately",
+      "The box with the word Active supplies the text color. The empty `span` has no color declaration, so it inherits that value. When the browser paints the dot’s background, `currentColor` asks for the foreground of the span itself. That is why changing the label moves two pieces of paint together.",
+      "Try adding `color: purple` to the span. The word still switches from slate to teal. The dot stays purple because it now has a local foreground. Remove the declaration to reconnect it. This is a useful test for any small shape, border or inline icon that has stopped following a label."
+    ],
+    "tw": [
+      "分開追蹤標籤與圓點的顏色",
+      "寫著 Active 的盒子提供文字顏色。空的 `span` 沒有自己的顏色宣告，因此會繼承這個值。瀏覽器繪製圓點背景時，`currentColor` 讀取的是這個元素本身的前景色。所以只要改變標籤的顏色，兩處就會一起變色。",
+      "試著在這個元素加上 `color: purple`。文字仍然從灰藍色變成藍綠色，圓點則固定為紫色，因為它現在有自己的前景色。移除該宣告，兩者就會重新連動。小圖形、框線或行內圖示不再跟著標籤變色時，都可以這樣測試。"
+    ],
+    "cn": [
+      "分别追踪标签和圆点的颜色",
+      "写着 Active 的盒子提供文字颜色。空的 `span` 没有自己的颜色声明，因此会继承这个值。浏览器绘制圆点背景时，`currentColor` 读取的是这个元素本身的前景色。所以只要改变标签的颜色，两处就会一起变色。",
+      "试着在这个元素上加上 `color: purple`。文字仍然从灰蓝色变成蓝绿色，圆点则固定为紫色，因为它现在有自己的前景色。移除该声明，两者就会重新联动。小图形、边框或行内图标不再跟着标签变色时，都可以这样测试。"
+    ],
+    "ja": [
+      "ラベルと丸印の色を別々にたどる",
+      "Active という文字が入ったボックスが文字色を指定しています。空の `span` には色の宣言がないので、その値を継承します。ブラウザーが丸印の背景を塗るとき、`currentColor` が参照するのはその要素自身の前景色です。ラベルの色を変えると二か所が一緒に変わるのはこのためです。",
+      "この要素に `color: purple` を加えてみます。文字は引き続き青みのあるグレーから青緑に変わりますが、丸印には固有の前景色があるので紫のままです。宣言を外すとまた連動します。小さな図形や罫線、インラインアイコンがラベルの色に追随しなくなったときに使えるテストです。"
+    ],
+    "ko": [
+      "레이블과 점의 색을 따로 추적하기",
+      "Active가 들어 있는 상자가 글자색을 제공합니다. 빈 `span`에는 별도 색상 선언이 없으므로 그 값을 상속합니다. 브라우저가 점의 배경을 칠할 때 `currentColor`가 참조하는 것은 해당 요소 자체의 전경색입니다. 그래서 레이블의 색을 바꾸면 두 곳이 함께 바뀝니다.",
+      "해당 요소에 `color: purple`을 추가해 봅니다. 글자는 여전히 푸른 회색에서 청록색으로 바뀝니다. 점은 자체 전경색이 생겨 보라색으로 남습니다. 선언을 지우면 다시 함께 바뀝니다. 작은 도형이나 테두리, 인라인 아이콘이 레이블 색을 따르지 않을 때 유용한 검사입니다."
+    ],
+    "th": [
+      "ไล่ดูสีของป้ายกับจุดแยกกัน",
+      "กล่องที่มีคำว่า Active กำหนดสีข้อความ ส่วน `span` ว่างไม่มีการประกาศสีของตัวเองจึงสืบทอดค่านั้น เมื่อเบราว์เซอร์ระบายพื้นหลังของจุด `currentColor` จะอ้างถึงสีพื้นหน้าขององค์ประกอบนั้นเอง นี่คือเหตุผลที่เปลี่ยนสีป้ายแล้วทั้งข้อความและจุดเปลี่ยนสีพร้อมกัน",
+      "ลองเพิ่ม `color: purple` ที่องค์ประกอบนั้น คำบนป้ายยังเปลี่ยนจากสีเทาอมฟ้าเป็นสีเขียวอมฟ้า แต่จุดจะคงสีม่วงเพราะมีสีพื้นหน้าของตัวเองแล้ว ลบการประกาศนี้เพื่อให้กลับมาเปลี่ยนพร้อมกัน วิธีนี้ใช้ตรวจรูปทรงเล็ก ๆ เส้นขอบ หรือไอคอนอินไลน์ที่ไม่เปลี่ยนสีตามป้ายได้"
+    ],
+    "source": "https://www.w3.org/TR/css-color-4/#currentcolor-color"
+  },
+  {
+    "id": "color-input",
+    "keys": [
+      "#283e58",
+      "#00645e",
+      "rgb(0 100 94 / 50%)",
+      "inherit",
+      "currentColor",
+      "CanvasText"
+    ],
+    "en": [
+      "Read a color value",
+      "An opaque sRGB color in hexadecimal notation. Each pair of digits represents one channel in red, green, blue order. Here the decimal values are 40, 62 and 88.",
+      "Another opaque sRGB color. Its green channel is hexadecimal 64, or 100 in decimal. The equivalent functional form is `rgb(0 100 94)`.",
+      "Reuse the same three components at half opacity. In modern space-separated syntax the slash introduces alpha. The final appearance depends on the background.",
+      "Take the parent’s computed foreground explicitly. Useful when an element has a competing default color, as links and some controls often do.",
+      "Reuse the element’s own foreground in another property. On `color` itself this keyword resolves to the inherited color, so it cannot introduce a new hue there.",
+      "Ask for the system text color intended for a canvas. Pair it with `Canvas` when the surface should follow a user or browser palette."
+    ],
+    "tw": [
+      "讀懂色彩值",
+      "以十六進位表示的不透明 sRGB 顏色。每兩位數字代表一個色彩通道，依序是紅、綠、藍。這裡換成十進位就是 40、62、88。",
+      "另一個不透明的 sRGB 顏色。綠色通道的十六進位 64 換成十進位就是 100。等價的函式寫法是 `rgb(0 100 94)`。",
+      "沿用相同的三個分量，將不透明度設為一半。現代的空格分隔語法用斜線引出 Alpha 值，實際顯色取決於背景。",
+      "明確採用父元素算出的前景色。連結與部分控制項常有自己的預設顏色，這時就派得上用場。",
+      "在其他屬性重用元素自身的前景色。用在 `color` 本身時會解析為繼承的顏色，因此無法藉此指定新的色相。",
+      "使用系統為畫布提供的文字顏色。表面需要跟著使用者或瀏覽器的配色時，可搭配 `Canvas`。"
+    ],
+    "cn": [
+      "读懂颜色值",
+      "以十六进制表示的不透明 sRGB 颜色。每两位数字代表一个颜色通道，依次是红、绿、蓝。这里换成十进制就是 40、62、88。",
+      "另一个不透明的 sRGB 颜色。绿色通道的十六进制 64 换成十进制就是 100。等价的函数写法是 `rgb(0 100 94)`。",
+      "沿用相同的三个分量，将不透明度设为一半。现代的空格分隔语法用斜杠引出 Alpha 值，实际显色取决于背景。",
+      "明确采用父元素计算出的前景色。链接和部分控件常有自己的默认颜色，这时就派得上用场。",
+      "在其他属性中复用元素自身的前景色。用在 `color` 本身时会解析为继承的颜色，因此无法借此指定新的色相。",
+      "使用系统为画布提供的文字颜色。表面需要跟随用户或浏览器的配色时，可搭配 `Canvas`。"
+    ],
+    "ja": [
+      "色の値を読み解く",
+      "16 進数で指定した不透明な sRGB の色です。二桁ずつ赤、緑、青のチャンネルを表します。10 進数なら順に 40、62、88 です。",
+      "これも不透明な sRGB の色です。緑のチャンネルの 16 進数 64 は 10 進数の 100 です。関数では `rgb(0 100 94)` と書けます。",
+      "同じ三成分で不透明度を半分にします。空白区切りの新しい構文ではスラッシュの後がアルファ値です。実際の見え方は背景によって変わります。",
+      "親の前景色の計算値を明示的に引き継ぎます。リンクや一部のフォーム部品に独自の既定色があるときに役立ちます。",
+      "別のプロパティで要素自身の前景色を使います。`color` 自体に指定すると継承した色になるので、ここで新しい色相を指定することはできません。",
+      "キャンバス用のシステム文字色を使います。利用者やブラウザーの配色に合わせる面には `Canvas` を組み合わせます。"
+    ],
+    "ko": [
+      "색상 값 읽기",
+      "16진수로 나타낸 불투명한 sRGB 색입니다. 두 자리씩 빨강, 초록, 파랑 채널을 나타냅니다. 10진수로는 각각 40, 62, 88입니다.",
+      "또 다른 불투명한 sRGB 색입니다. 초록 채널의 16진수 64는 10진수 100입니다. 함수로는 `rgb(0 100 94)`와 같습니다.",
+      "같은 세 성분에 절반의 불투명도를 적용합니다. 공백으로 구분하는 현대 문법에서 슬래시 다음이 알파 값입니다. 최종 모습은 배경에 따라 달라집니다.",
+      "부모 전경색의 계산값을 명시적으로 가져옵니다. 링크나 일부 컨트롤처럼 자체 기본 색상이 있는 요소에 유용합니다.",
+      "다른 속성에서 요소 자신의 전경색을 재사용합니다. `color` 자체에 지정하면 상속한 색으로 해석되므로 여기서는 새로운 색조를 만들 수 없습니다.",
+      "캔버스에 쓰는 시스템 글자색을 사용합니다. 사용자나 브라우저의 색상표를 따르려면 바탕에 `Canvas`를 함께 지정합니다."
+    ],
+    "th": [
+      "อ่านค่าสี",
+      "สี sRGB ทึบที่เขียนเป็นเลขฐานสิบหก ตัวเลขแต่ละคู่แทนหนึ่งช่องสีตามลำดับแดง เขียว น้ำเงิน เมื่อแปลงเป็นฐานสิบจะได้ 40, 62 และ 88",
+      "สี sRGB ทึบอีกสีหนึ่ง ช่องสีเขียวมีค่าฐานสิบหกเป็น 64 หรือ 100 ในฐานสิบ เขียนเป็นฟังก์ชันได้ว่า `rgb(0 100 94)`",
+      "ใช้สามองค์ประกอบเดิมโดยมีความทึบครึ่งหนึ่ง ในไวยากรณ์แบบใหม่ที่คั่นด้วยช่องว่าง เครื่องหมายทับนำหน้าค่าแอลฟา สีที่เห็นขึ้นกับพื้นหลัง",
+      "ระบุให้ใช้ค่าสีพื้นหน้าที่คำนวณแล้วขององค์ประกอบแม่ เหมาะกับองค์ประกอบที่มีสีเริ่มต้นของตัวเอง เช่น ลิงก์และตัวควบคุมบางชนิด",
+      "ใช้สีพื้นหน้าขององค์ประกอบเองกับพร็อพเพอร์ตีอื่น ถ้าใช้กับ `color` เองจะได้สีที่สืบทอดมา จึงใช้ตั้งเฉดสีใหม่ตรงนี้ไม่ได้",
+      "ใช้สีข้อความของระบบสำหรับพื้นหน้ากระดาษ จับคู่กับ `Canvas` เมื่อต้องการให้พื้นผิวใช้ชุดสีของผู้ใช้หรือเบราว์เซอร์"
+    ],
+    "source": "https://www.w3.org/TR/css-color-4/#numeric-srgb"
+  },
+  {
+    "id": "local-link",
+    "en": [
+      "Why the link stays blue",
+      "Inheritance supplies a value when the element has no winning declaration of its own. A browser can supply a link color in its default stylesheet. A highly specific selector on the surrounding paragraph still applies only to the paragraph. Check which rule wins on the link before adding more selectors to its ancestors.",
+      "In this account notice the link takes its color from the paragraph and keeps a visible underline. Remove only `color: inherit` from `.notice a`. If you load `@master/css/base.css`, the link still inherits because that stylesheet also sets `color: inherit` on links. Then change the paragraph color while watching both the link and the surrounding words. Test the keyboard focus indicator as well, especially if you have customized it to use the text color."
+    ],
+    "tw": [
+      "連結為何還是藍色",
+      "當元素本身沒有勝出的宣告時，繼承才會提供值。瀏覽器可以在預設樣式表中指定連結顏色。就算外層段落的選擇器有很高的權重，作用對象仍然只有段落。替祖先元素加上更多選擇器以前，先查看哪一條規則在連結上勝出。",
+      "這則帳號通知的連結採用段落顏色，並保留清楚可見的底線。只移除 `.notice a` 的 `color: inherit`。若有載入 `@master/css/base.css`，連結仍會繼承顏色，因為這份樣式表也替連結設定了 `color: inherit`。再改變段落顏色，同時觀察連結與周圍文字。也要測試鍵盤焦點指示，尤其是曾經把它改成使用文字顏色的情況。"
+    ],
+    "cn": [
+      "链接为什么还是蓝色",
+      "当元素自身没有胜出的声明时，继承才会提供值。浏览器可以在默认样式表中指定链接颜色。即使外层段落的选择器优先级很高，作用对象仍然只有段落。给祖先元素添加更多选择器以前，先查看哪条规则在链接上胜出。",
+      "这则账号通知的链接采用段落颜色，并保留清晰可见的下划线。只移除 `.notice a` 中的 `color: inherit`。如果加载了 `@master/css/base.css`，链接仍会继承颜色，因为这份样式表也为链接设置了 `color: inherit`。再改变段落颜色，同时观察链接和周围文字。也要测试键盘焦点指示，尤其是曾经把它改成使用文字颜色的情况。"
+    ],
+    "ja": [
+      "リンクだけ青い理由",
+      "要素自身に優先される宣言がないときに継承で値が決まります。ブラウザーの既定スタイルシートでリンク色が指定されている場合があります。周囲の段落にどれほど詳細度の高いセレクターを使っても、適用先は段落だけです。祖先要素のセレクターを増やす前にリンク側で優先される規則を調べます。",
+      "このアカウント通知ではリンクが段落の色を引き継ぎ、はっきりした下線を残します。`.notice a` の `color: inherit` だけを外します。`@master/css/base.css` を読み込んでいる場合は、このスタイルシートでもリンクに `color: inherit` を指定しているため、引き続き色を継承します。次に段落の色を変え、リンクと周りの文字を一緒に観察します。キーボードのフォーカス表示も、特に文字色を使うよう変更した場合は確認します。"
+    ],
+    "ko": [
+      "링크만 파란색인 이유",
+      "요소 자체에 우선하는 선언이 없을 때 상속으로 값이 결정됩니다. 브라우저의 기본 스타일시트가 링크 색을 지정할 수 있습니다. 바깥 문단을 가리키는 선택자의 명시도가 아무리 높아도 그 선택자는 문단에만 적용됩니다. 조상에 선택자를 더 붙이기 전에 링크에서 어떤 규칙이 우선하는지 확인합니다.",
+      "이 계정 알림의 링크는 문단의 색을 따르고 눈에 띄는 밑줄을 유지합니다. `.notice a`의 `color: inherit`만 지워 봅니다. `@master/css/base.css`를 불러오면 이 스타일시트도 링크에 `color: inherit`을 설정하므로 색이 계속 상속됩니다. 이제 문단의 색을 바꾸면서 링크와 주변 글자를 함께 살펴봅니다. 특히 글자색을 쓰도록 맞춤 설정했다면 키보드 초점 표시도 검사합니다."
+    ],
+    "th": [
+      "ทำไมลิงก์ยังเป็นสีน้ำเงิน",
+      "การสืบทอดจะให้ค่าเมื่อองค์ประกอบไม่มีการประกาศของตัวเองที่ชนะในคาสเคด เบราว์เซอร์อาจกำหนดสีลิงก์ในสไตล์ชีตเริ่มต้น ต่อให้ความเจาะจงของซีเล็กเตอร์ที่เลือกย่อหน้าสูงเพียงใด กฎนั้นก็ยังมีผลแค่กับย่อหน้า ดูว่ากฎใดชนะที่ลิงก์ก่อนเพิ่มซีเล็กเตอร์ให้บรรพบุรุษ",
+      "ลิงก์ในประกาศบัญชีนี้รับสีจากย่อหน้าและยังมีเส้นใต้ให้เห็นชัด ลองลบเฉพาะ `color: inherit` ใน `.notice a` ถ้าโหลด `@master/css/base.css` ลิงก์ยังสืบทอดสีเพราะสไตล์ชีตนี้กำหนด `color: inherit` ให้ลิงก์ด้วย จากนั้นเปลี่ยนสีย่อหน้าพร้อมดูทั้งลิงก์และคำรอบข้าง ทดสอบตัวบ่งชี้โฟกัสจากแป้นพิมพ์ด้วย โดยเฉพาะถ้าเคยปรับให้ใช้สีข้อความ"
+    ],
+    "css": ".notice {\n  color: #00645e;\n  background-color: #e0f6f2;\n}\n\n.notice a {\n  color: inherit;\n  text-decoration: underline;\n}",
+    "html": "<p class=\"notice\">Signed in. <a href=\"#devices\">Review devices</a></p>\n<h2 id=\"devices\">Your devices</h2>"
+  },
+  {
+    "id": "theme-foreground",
+    "en": [
+      "Choose a literal or a theme token",
+      "The Master CSS class `(color:#00645e)` preserves the exact sRGB color used for Active. Use it when the shade is part of a fixed specification. If the product defines its colors through a theme, `fg-blue-70` reads `var(--color-blue-70)`. Changing that token can update every label using the same reference. Choosing a blue token also changes the example’s hue.",
+      "Apply one of those foreground choices to the label. Replace the dot’s `background: currentColor` with `bg-current` on the `span`. Its background follows the foreground it inherits. Replacing the label’s pale background with that class would make the letters and their background the same color.",
+      "For an interactive link, try `fg-blue-70` with `fg-blue-90:hover` and `fg-blue-90:focus-visible`. Keep a separate focus outline. Tab to the link before moving the pointer over it and check that the two states give equally clear cues on the actual surface."
+    ],
+    "tw": [
+      "選擇固定色值或主題 token",
+      "Master CSS 的 `(color:#00645e)` 會保留 Active 使用的精確 sRGB 色值。當色彩來自固定規格時可直接使用。若產品透過佈景主題定義色彩，`fg-blue-70` 會讀取 `var(--color-blue-70)`。調整這個 token 可以一併更新所有引用它的標籤。改用藍色 token 也會改變範例的色相。",
+      "選擇其中一種前景色放在標籤上。移除圓點原有的 `background: currentColor`，在 `span` 加上 `bg-current`，背景就會跟著繼承的前景色變化。如果拿這個 class 取代標籤的淺色背景，文字就會和背景同色。",
+      "可互動的連結可以試試 `fg-blue-70` 搭配 `fg-blue-90:hover` 與 `fg-blue-90:focus-visible`。另行保留焦點外框。先用 Tab 鍵移到連結，再把指標移上去，檢查兩種狀態在實際背景上是否同樣清楚。"
+    ],
+    "cn": [
+      "选择固定色值或主题令牌",
+      "Master CSS 的 `(color:#00645e)` 会保留 Active 使用的精确 sRGB 色值。当色彩来自固定规范时可直接使用。如果产品通过主题定义色彩，`fg-blue-70` 会读取 `var(--color-blue-70)`。调整这个令牌可以一并更新所有引用它的标签。改用蓝色令牌也会改变示例的色相。",
+      "选择其中一种前景色放在标签上。移除圆点原有的 `background: currentColor`，在 `span` 上添加 `bg-current`，背景就会跟着继承的前景色变化。如果用这个类替换标签的浅色背景，文字就会和背景同色。",
+      "可交互的链接可以试试 `fg-blue-70` 搭配 `fg-blue-90:hover` 和 `fg-blue-90:focus-visible`。单独保留焦点轮廓。先用 Tab 键移到链接，再把指针移上去，检查两种状态在实际背景上是否同样清楚。"
+    ],
+    "ja": [
+      "固定の色とテーマトークンの使い分け",
+      "Master CSS の `(color:#00645e)` は Active の例と同じ sRGB の色をそのまま指定します。色が仕様で決まっている場合に適しています。製品でテーマを使うなら `fg-blue-70` は `var(--color-blue-70)` を参照します。このトークンを変えると、同じ参照を使うラベルをまとめて更新できます。青のトークンを選ぶと例の色相も変わります。",
+      "前景色の指定はどちらか一つをラベルに付けます。丸印の `background: currentColor` を外して `span` に `bg-current` を付けると、継承した前景色で背景を塗ります。このクラスでラベルの淡い背景を置き換えると、文字と背景が同じ色になります。",
+      "リンクでは `fg-blue-70` に `fg-blue-90:hover` と `fg-blue-90:focus-visible` を組み合わせてみます。フォーカスの輪郭線は別に残します。先に Tab キーでリンクに移動してからポインターを重ね、実際の背景でどちらの状態もはっきり分かるか確認します。"
+    ],
+    "ko": [
+      "고정 색상과 테마 토큰 선택하기",
+      "Master CSS의 `(color:#00645e)`는 Active 예제의 정확한 sRGB 색을 유지합니다. 색상이 사양에 명시됐다면 이 방식을 씁니다. 제품에서 테마로 색상을 정한다면 `fg-blue-70`은 `var(--color-blue-70)`을 참조합니다. 이 토큰을 바꾸면 같은 참조를 쓰는 모든 레이블을 함께 갱신할 수 있습니다. 파란색 토큰을 고르면 예제의 색조도 달라집니다.",
+      "전경색 지정 방식 중 하나를 골라 레이블에 붙입니다. 점의 `background: currentColor`를 지우고 `span`에 `bg-current`를 붙이면 상속한 전경색으로 배경을 칠합니다. 레이블의 연한 배경을 이 클래스로 대체하면 글자와 배경이 같은 색이 됩니다.",
+      "링크에는 `fg-blue-70`과 함께 `fg-blue-90:hover`, `fg-blue-90:focus-visible`을 사용해 봅니다. 별도의 초점 윤곽선도 남깁니다. 먼저 Tab 키로 링크에 이동한 뒤 포인터를 올려 실제 배경 위에서 두 상태가 모두 뚜렷하게 드러나는지 확인합니다."
+    ],
+    "th": [
+      "เลือกค่าสีคงที่หรือโทเค็นธีม",
+      "คลาส `(color:#00645e)` ของ Master CSS เก็บค่าสี sRGB ตรงกับตัวอย่าง Active เหมาะเมื่อข้อกำหนดระบุสีไว้แน่นอน ถ้าผลิตภัณฑ์กำหนดสีผ่านธีม `fg-blue-70` จะอ่าน `var(--color-blue-70)` เมื่อเปลี่ยนโทเค็นนี้ ป้ายทุกอันที่อ้างถึงค่าเดียวกันสามารถเปลี่ยนตามได้ การเลือกโทเค็นสีน้ำเงินยังเปลี่ยนเฉดสีของตัวอย่างด้วย",
+      "เลือกสีพื้นหน้าวิธีใดวิธีหนึ่งแล้วใช้ที่ป้าย ลบ `background: currentColor` ของจุดแล้วใส่ `bg-current` ที่ `span` เพื่อระบายพื้นหลังด้วยสีพื้นหน้าที่สืบทอดมา ถ้าใช้คลาสนี้แทนพื้นหลังสีอ่อนของป้าย ตัวอักษรและพื้นหลังจะกลายเป็นสีเดียวกัน",
+      "สำหรับลิงก์ที่โต้ตอบได้ ลองใช้ `fg-blue-70` ร่วมกับ `fg-blue-90:hover` และ `fg-blue-90:focus-visible` คงเส้นรอบโฟกัสแยกไว้ กด Tab ไปที่ลิงก์ก่อนเลื่อนตัวชี้มาวาง แล้วดูว่าทั้งสองสถานะให้สัญญาณชัดพอกันบนพื้นหลังจริงหรือไม่"
+    ],
+    "classes": "(color:#00645e) fg-blue-70 bg-current fg-blue-90:hover fg-blue-90:focus-visible"
+  },
+  {
+    "id": "alpha-ink",
+    "en": [
+      "Predict the color behind translucent ink",
+      "Imagine fully covered pixels inside a thick letter. A half-opaque foreground of `rgb(0 100 94 / 50%)` over white contributes half the final color. On an ordinary sRGB surface, averaging the red channels gives roughly 128, the green channels 178 and the blue channels 175. Put the same letter on a dark panel and the effective color changes again.",
+      "This also affects a border painted with `currentColor`. The border reuses the translucent color and blends with whatever is underneath its own pixels. To keep a strong label with a softer border, give the border its own alpha value. Fading the entire element with `opacity` would also fade the label and all its children."
+    ],
+    "tw": [
+      "預測半透明文字的顯色",
+      "想像粗筆畫內完全被字形覆蓋的像素。將不透明度一半的 `rgb(0 100 94 / 50%)` 放在白底上，前景色對最後的顏色貢獻一半。在一般的 sRGB 表面，紅色通道平均後約為 128，綠色約為 178，藍色約為 175。把同一個字放到深色面板，實際顯色又會改變。",
+      "用 `currentColor` 繪製的框線也會受到影響。框線重用半透明顏色，與它自己的像素底下的顏色混合。若要讓標籤醒目、框線柔和，可以只替框線設定 Alpha 值。用 `opacity` 淡化整個元素，標籤與所有子元素都會跟著變淡。"
+    ],
+    "cn": [
+      "预测半透明文字的显色",
+      "想象粗笔画内完全被字形覆盖的像素。将不透明度一半的 `rgb(0 100 94 / 50%)` 放在白底上，前景色对最终颜色贡献一半。在一般的 sRGB 表面，红色通道平均后约为 128，绿色约为 178，蓝色约为 175。把同一个字放到深色面板，实际显色又会改变。",
+      "用 `currentColor` 绘制的边框也会受到影响。边框复用半透明颜色，与其下方像素的颜色混合。如果要让标签醒目、边框柔和，可以只给边框设置 Alpha 值。用 `opacity` 淡化整个元素，标签和所有子元素都会跟着变淡。"
+    ],
+    "ja": [
+      "半透明の文字の見え方を予測する",
+      "太い文字の線で完全に覆われた画素を考えます。白地に不透明度が半分の `rgb(0 100 94 / 50%)` を重ねると、最終的な色の半分を前景色が占めます。一般的な sRGB の面でチャンネルごとに平均すると、赤は約 128、緑は約 178、青は約 175 です。同じ文字でも暗いパネルに載せると色はまた変わります。",
+      "`currentColor` で塗る罫線も影響を受けます。罫線は半透明の色を使い、自分の画素の下にある色と混ざります。ラベルをくっきり見せたまま罫線を薄くするなら、罫線だけにアルファ値を付けます。要素全体を `opacity` で薄くすると、ラベルも子要素もすべて薄くなります。"
+    ],
+    "ko": [
+      "반투명한 글자의 색 예측하기",
+      "두꺼운 글자 획이 완전히 덮는 픽셀을 생각해 봅니다. 흰색 위에 불투명도가 절반인 `rgb(0 100 94 / 50%)`를 놓으면 최종 색의 절반은 전경색에서 옵니다. 일반적인 sRGB 표면에서 채널별로 평균을 내면 빨강은 약 128, 초록은 약 178, 파랑은 약 175입니다. 같은 글자를 어두운 패널 위에 놓으면 실제 색이 다시 바뀝니다.",
+      "`currentColor`로 칠한 테두리도 영향을 받습니다. 테두리는 같은 반투명 색을 사용해 자신이 덮는 픽셀 아래의 색과 섞입니다. 레이블은 선명하게 두고 테두리만 연하게 만들려면 테두리에 별도 알파 값을 지정합니다. `opacity`로 요소 전체를 흐리면 레이블과 모든 자식도 함께 흐려집니다."
+    ],
+    "th": [
+      "คาดสีของข้อความโปร่งแสง",
+      "นึกถึงพิกเซลด้านในเส้นตัวอักษรหนาที่ถูกปิดเต็มพื้นที่ เมื่อวาง `rgb(0 100 94 / 50%)` ที่มีความทึบครึ่งหนึ่งบนสีขาว สีพื้นหน้าจะมีส่วนครึ่งหนึ่งในสีสุดท้าย บนพื้นผิว sRGB ทั่วไป เมื่อเฉลี่ยทีละช่องจะได้สีแดงประมาณ 128 สีเขียวประมาณ 178 และสีน้ำเงินประมาณ 175 วางตัวอักษรเดิมบนแผงสีเข้มแล้วสีที่เห็นจะเปลี่ยนอีกครั้ง",
+      "เส้นขอบที่ใช้ `currentColor` ก็ได้รับผลด้วย เส้นขอบนำสีโปร่งแสงเดิมมาผสมกับสิ่งที่อยู่ใต้พิกเซลของตัวเอง หากต้องการป้ายชัดแต่เส้นขอบบางเบา ให้กำหนดค่าแอลฟาเฉพาะกับเส้นขอบ การใช้ `opacity` ทำให้ทั้งองค์ประกอบจางลงรวมถึงป้ายและองค์ประกอบลูกทั้งหมด"
+    ],
+    "css": ".paid {\n  color: #00645e;\n  background-color: white;\n  border: 2px solid rgb(0 100 94 / 50%);\n  padding: 0.25em 0.5em;\n}",
+    "html": "<strong class=\"paid\">Paid</strong>",
+    "source": "https://www.w3.org/TR/compositing-1/#simplealphacompositing"
+  },
+  {
+    "id": "mix-shade",
+    "en": [
+      "Derive a hover color from one reference",
+      "A map key needs a darker shade on hover and keyboard focus, and each route has its own starting color. The custom property `--route` stores the starting value. The second rule mixes 80% of that color with 20% black. In sRGB, multiplying the original channels by 0.8 gives 0, 80 and about 75. The result remains opaque even over a patterned background.",
+      "Try replacing `in srgb` with `in oklab`. The mixing space changes how the intermediate color is calculated. Compare actual swatches, since equal percentages in different spaces need not look alike. Keep the plain color declaration for browsers that cannot parse the mix. An underline and the native focus indicator still identify the link.",
+      "The link keeps its normal place in the focus order with `tabindex=\"0\"`. Some browser and operating system combinations require a setting to include links when tabbing."
+    ],
+    "tw": [
+      "從一個基準色推算滑入時的顏色",
+      "地圖圖例在指標滑入和鍵盤聚焦時需要更深的顏色，而每條路線都有自己的起始色。自訂屬性 `--route` 儲存這個起始值。第二條規則將 80% 的起始色與 20% 的黑色混合。在 sRGB 中，原本的通道值乘以 0.8，依序得到 0、80、約 75。即使背景帶有圖案，混合結果仍然不透明。",
+      "試著把 `in srgb` 換成 `in oklab`。混色空間會改變中間色的計算方式。不同空間使用相同比例，顯色也可能不同，請比較實際色票。保留原來的顏色宣告，讓無法解析混色函式的瀏覽器仍有顏色可用。底線與原生焦點指示仍能辨識連結。",
+      "連結使用 `tabindex=\"0\"`，保留在正常的焦點順序中。有些瀏覽器與作業系統的組合，需要調整設定才能用 Tab 鍵走訪連結。"
+    ],
+    "cn": [
+      "从一个基准色推算悬停时的颜色",
+      "地图图例在指针悬停和键盘聚焦时需要更深的颜色，而每条路线都有自己的起始色。自定义属性 `--route` 保存这个起始值。第二条规则将 80% 的起始色与 20% 的黑色混合。在 sRGB 中，原来的通道值乘以 0.8，依次得到 0、80、约 75。即使背景带有图案，混合结果仍然不透明。",
+      "试着把 `in srgb` 换成 `in oklab`。混色空间会改变中间色的计算方式。不同空间使用相同比例，显色也可能不同，请比较实际色样。保留原来的颜色声明，让无法解析混色函数的浏览器仍有颜色可用。下划线和原生焦点指示仍能标出链接。",
+      "链接使用 `tabindex=\"0\"`，保留在正常的焦点顺序中。有些浏览器与操作系统的组合，需要调整设置才能用 Tab 键访问链接。"
+    ],
+    "ja": [
+      "基準色からホバー時の色を作る",
+      "地図の凡例ではホバー時やキーボードフォーカス時に色を濃くしたい一方で、路線ごとに元の色が違います。カスタムプロパティ `--route` に元の色を格納します。二つ目の規則はその色 80% と黒 20% を混ぜます。sRGB では元のチャンネル値に 0.8 を掛けて 0、80、約 75 になります。背景に模様があっても結果は不透明です。",
+      "`in srgb` を `in oklab` に替えてみます。混ぜる色空間によって中間色の計算が変わります。同じ割合でも色空間が違えば見え方が異なるので、実際の色見本を比べます。混色関数を解釈できないブラウザーのため、元の色の宣言も残します。下線や標準のフォーカス表示でもリンクを見分けられます。",
+      "リンクは `tabindex=\"0\"` で通常のフォーカス順に入ります。ブラウザーと OS の組み合わせによっては、Tab キーでリンクに移動するための設定が必要です。"
+    ],
+    "ko": [
+      "기준색에서 호버 색 만들기",
+      "지도 범례에서 포인터를 올리거나 키보드 초점을 받으면 더 어두운 색이 필요하지만 노선마다 기준색이 다릅니다. 사용자 지정 속성 `--route`에 기준색을 저장합니다. 두 번째 규칙에서는 기준색 80%와 검정 20%를 섞습니다. sRGB에서 원래 채널 값에 0.8을 곱하면 0, 80, 약 75가 됩니다. 무늬가 있는 배경에서도 결과는 불투명합니다.",
+      "`in srgb`를 `in oklab`으로 바꿔 봅니다. 혼합할 색 공간에 따라 중간색을 계산하는 방법이 달라집니다. 비율이 같아도 색 공간에 따라 다르게 보일 수 있어 실제 견본을 비교합니다. 혼합 함수를 해석하지 못하는 브라우저를 위해 기본 색상 선언을 남깁니다. 밑줄과 기본 초점 표시로도 링크를 알아볼 수 있습니다.",
+      "링크는 `tabindex=\"0\"`으로 일반 초점 순서에 들어갑니다. 브라우저와 운영체제 조합에 따라 Tab 키 이동 대상에 링크가 포함되도록 설정해야 할 수 있습니다."
+    ],
+    "th": [
+      "สร้างสีเมื่อชี้จากสีอ้างอิงเดียว",
+      "คำอธิบายสัญลักษณ์แผนที่ต้องใช้สีเข้มขึ้นเมื่อชี้หรือโฟกัสด้วยแป้นพิมพ์ และแต่ละเส้นทางมีสีตั้งต้นของตัวเอง คัสตอมพร็อพเพอร์ตี `--route` เก็บค่าสีตั้งต้น กฎที่สองผสมสีนี้ 80% กับสีดำ 20% ใน sRGB เมื่อนำค่าช่องสีเดิมคูณ 0.8 จะได้ 0, 80 และประมาณ 75 สีที่ได้ยังทึบแม้พื้นหลังมีลวดลาย",
+      "ลองแทน `in srgb` ด้วย `in oklab` ปริภูมิสีที่ใช้ผสมจะเปลี่ยนวิธีคำนวณสีระหว่างทาง เปรียบเทียบตัวอย่างสีจริงเพราะสัดส่วนเท่ากันในปริภูมิต่างกันอาจให้สีไม่เหมือนกัน เก็บการประกาศสีพื้นฐานไว้สำหรับเบราว์เซอร์ที่อ่านฟังก์ชันผสมสีไม่ได้ เส้นใต้และตัวบ่งชี้โฟกัสมาตรฐานยังช่วยให้รู้ว่าเป็นลิงก์",
+      "ลิงก์ใช้ `tabindex=\"0\"` เพื่ออยู่ในลำดับโฟกัสปกติ บางเบราว์เซอร์และระบบปฏิบัติการอาจต้องตั้งค่าให้รวมลิงก์เมื่อกด Tab"
+    ],
+    "css": ".route {\n  --route: #00645e;\n  color: var(--route);\n  text-decoration: underline;\n}\n\n@supports (color: color-mix(in srgb, white, black)) {\n  .route:is(:hover, :focus-visible) {\n    color: color-mix(in srgb, var(--route) 80%, black);\n  }\n}",
+    "html": "<a class=\"route\" href=\"#river\" tabindex=\"0\">River walk</a>\n<p id=\"river\">Start at the ferry.</p>",
+    "source": "https://www.w3.org/TR/css-color-5/#color-mix"
+  },
+  {
+    "id": "variable-type",
+    "en": [
+      "A fallback that never appears",
+      "The first tag has no value for `--ink`, so the fallback supplies teal. The second tag defines `--ink` as a length. An ordinary unregistered custom property can store that length. Substitution succeeds, but the resulting `color: 12px` is invalid. At that point the browser uses inheritance for the color, giving the second tag the parent’s slate.",
+      "Move through the inspector in substitution order. Read the winning color declaration, expand the referenced custom property and check whether the substituted text makes a valid color. Adding an earlier color declaration to the same selector will not rescue this case. The cascade has already chosen the declaration before the browser discovers the invalid value."
+    ],
+    "tw": [
+      "為什麼沒有用到備援值",
+      "第一個標籤沒有 `--ink` 的值，因此用備援值 `#00645e` 顯示藍綠色。第二個標籤把 `--ink` 定義為長度。一般未註冊的自訂屬性可以儲存長度。代換成功後，得到的 `color: 12px` 卻無效。這時瀏覽器會讓顏色回到繼承的結果，第二個標籤因此採用父元素的灰藍色。",
+      "在檢查器裡沿著代換順序查看。先讀取勝出的顏色宣告，再展開引用的自訂屬性，檢查代換後的文字是不是有效的顏色。在同一個選擇器較前面多加一項顏色宣告，無法補救這個情況。瀏覽器發現值無效時，階層串接早已選好要用的宣告。"
+    ],
+    "cn": [
+      "为什么没有用到回退值",
+      "第一个标签没有 `--ink` 的值，因此用回退值 `#00645e` 显示蓝绿色。第二个标签把 `--ink` 定义为长度。一般未注册的自定义属性可以保存长度。替换成功后，得到的 `color: 12px` 却无效。这时浏览器会让颜色回到继承的结果，第二个标签因此采用父元素的灰蓝色。",
+      "在检查器里沿着替换顺序查看。先读取胜出的颜色声明，再展开引用的自定义属性，检查替换后的文本是不是有效的颜色。在同一个选择器前面多加一条颜色声明，无法补救这个情况。浏览器发现值无效时，层叠早已选好要用的声明。"
+    ],
+    "ja": [
+      "フォールバックが使われない理由",
+      "最初のタグでは `--ink` が未指定なのでフォールバックの青緑になります。二つ目では `--ink` を長さとして定義しています。未登録の通常のカスタムプロパティには長さを格納できます。置換には成功しますが、結果の `color: 12px` は無効です。この段階では文字色に継承が使われ、二つ目は親と同じ青みのあるグレーになります。",
+      "インスペクターで置換の順に追います。優先された色の宣言を読み、参照先のカスタムプロパティを展開し、置換後の文字列が有効な色かを確認します。同じセレクターで先に別の色を宣言してもこの場合は使われません。値が無効だと分かる前にカスケードで宣言が決まっているためです。"
+    ],
+    "ko": [
+      "폴백 값이 나오지 않는 이유",
+      "첫 번째 태그에는 `--ink` 값이 없어서 폴백 값인 청록색을 씁니다. 두 번째는 `--ink`를 길이로 정의합니다. 등록하지 않은 일반 사용자 지정 속성에는 길이도 저장할 수 있습니다. 대입은 성공하지만 결과인 `color: 12px`이 유효하지 않습니다. 이 단계에서는 색상에 상속이 적용돼 두 번째 태그가 부모의 푸른 회색을 따릅니다.",
+      "검사기에서 대입 순서를 따라갑니다. 우선하는 색상 선언을 읽고 참조한 사용자 지정 속성을 펼쳐 대입 결과가 유효한 색인지 확인합니다. 같은 선택자에 색상 선언을 앞쪽에 하나 더 넣어도 이 경우는 해결되지 않습니다. 값이 유효하지 않다는 사실을 발견할 때는 이미 캐스케이드에서 선언을 골랐기 때문입니다."
+    ],
+    "th": [
+      "ทำไมค่าสำรองจึงไม่ปรากฏ",
+      "ป้ายแรกไม่มีค่าสำหรับ `--ink` จึงใช้สีเขียวอมฟ้าจากค่าสำรอง ป้ายที่สองกำหนด `--ink` เป็นความยาว คัสตอมพร็อพเพอร์ตีที่ไม่ได้ลงทะเบียนสามารถเก็บความยาวได้ การแทนค่าจึงสำเร็จแต่ผลลัพธ์ `color: 12px` ใช้ไม่ได้ เมื่อถึงขั้นนี้เบราว์เซอร์จึงใช้การสืบทอดสี ทำให้ป้ายที่สองเป็นสีเทาอมฟ้าตามองค์ประกอบแม่",
+      "ในเครื่องมือตรวจสอบให้ไล่ตามลำดับการแทนค่า อ่านการประกาศสีที่ชนะ ขยายคัสตอมพร็อพเพอร์ตีที่อ้างถึง แล้วตรวจว่าข้อความหลังแทนค่าเป็นสีที่ถูกต้องหรือไม่ การเพิ่มการประกาศสีไว้ก่อนหน้าในซีเล็กเตอร์เดียวกันไม่ช่วยในกรณีนี้ เพราะคาสเคดเลือกการประกาศไปแล้วก่อนพบว่าค่าใช้ไม่ได้"
+    ],
+    "css": ".tags {\n  color: #283e58;\n  background: white;\n}\n\n.tags span {\n  color: var(--ink, #00645e);\n}\n\n.tags .mistake {\n  --ink: 12px;\n}",
+    "html": "<div class=\"tags\">\n  <span>Published</span>\n  <span class=\"mistake\">Draft</span>\n</div>",
+    "source": "https://www.w3.org/TR/css-variables-1/#invalid-variables"
+  },
+  {
+    "id": "contrast-pair",
+    "en": [
+      "Measure the pair that readers see",
+      "On the example surface `#e0f6f2`, slate `#283e58` has a contrast ratio of about 9.70 to 1 and teal `#00645e` about 6.24 to 1. For ordinary body text the WCAG 2.2 AA minimum is 4.5 to 1. The threshold for qualifying large text is 3 to 1. Compare the unrounded measurement with the relevant threshold.",
+      "Now halve the teal’s alpha on that pale surface. The resulting color is close to `#70ada8`, with a contrast ratio around 2.26 to 1. A color that worked well when opaque can fail on the very same background. Repeat the measurement for focus, hover and selected states, including any image or translucent layer under the words."
+    ],
+    "tw": [
+      "量測讀者實際看到的配色",
+      "在範例的 `#e0f6f2` 背景上，灰藍色 `#283e58` 的對比度約為 9.70 比 1，藍綠色 `#00645e` 約為 6.24 比 1。WCAG 2.2 AA 對一般內文的最低要求為 4.5 比 1，符合大字條件的文字則為 3 比 1。判斷時請用未經四捨五入的量測值與適用的門檻比較。",
+      "現在把淺色背景上的藍綠色 Alpha 值減半。得到的顏色接近 `#70ada8`，對比度約為 2.26 比 1。原本不透明時很清楚的顏色，在相同背景上也可能無法達標。聚焦、滑入和選取狀態都要重新量測，並計入文字底下的圖片或半透明圖層。"
+    ],
+    "cn": [
+      "测量读者实际看到的配色",
+      "在示例的 `#e0f6f2` 背景上，灰蓝色 `#283e58` 的对比度约为 9.70 比 1，蓝绿色 `#00645e` 约为 6.24 比 1。WCAG 2.2 AA 对一般正文的最低要求为 4.5 比 1，符合大号文本条件的文字则为 3 比 1。判断时请用未经四舍五入的测量值与适用的门槛比较。",
+      "现在把浅色背景上的蓝绿色 Alpha 值减半。得到的颜色接近 `#70ada8`，对比度约为 2.26 比 1。原来不透明时很清晰的颜色，在相同背景上也可能无法达标。聚焦、悬停和选中状态都要重新测量，并计入文字下方的图片或半透明图层。"
+    ],
+    "ja": [
+      "読み手が見る配色で測る",
+      "例の背景 `#e0f6f2` に対し、青みのあるグレー `#283e58` のコントラスト比は約 9.70 対 1、青緑 `#00645e` は約 6.24 対 1 です。WCAG 2.2 の AA では通常の本文で最低 4.5 対 1、大きな文字の条件を満たす場合は 3 対 1 が必要です。判定では測定値を丸めずに該当する基準値と比べます。",
+      "同じ淡い色の背景で青緑のアルファ値を半分にします。結果は `#70ada8` に近い色になり、コントラスト比は約 2.26 対 1 です。不透明なら十分に読めた色が同じ背景でも基準を下回ります。フォーカス、ホバー、選択時にも文字の下の画像や半透明の層を含めて測り直します。"
+    ],
+    "ko": [
+      "독자가 보는 색 조합 측정하기",
+      "예제의 배경 `#e0f6f2`에서 푸른 회색 `#283e58`의 명암비는 약 9.70 대 1이고 청록색 `#00645e`는 약 6.24 대 1입니다. WCAG 2.2 AA에서 일반 본문은 최소 4.5 대 1이 필요하며 큰 텍스트 기준에 해당하면 3 대 1입니다. 판정할 때는 반올림하지 않은 측정값을 해당 기준과 비교합니다.",
+      "같은 연한 배경에서 청록색의 알파 값을 절반으로 줄입니다. 결과는 `#70ada8`에 가까운 색이며 명암비는 약 2.26 대 1입니다. 불투명할 때 충분히 선명한 색도 같은 배경에서 기준에 미달할 수 있습니다. 초점, 호버, 선택 상태에서 글자 아래 이미지나 반투명 레이어까지 포함해 다시 측정합니다."
+    ],
+    "th": [
+      "วัดคู่สีที่ผู้อ่านเห็นจริง",
+      "บนพื้นหลัง `#e0f6f2` ของตัวอย่าง สีเทาอมฟ้า `#283e58` มีอัตราส่วนคอนทราสต์ประมาณ 9.70 ต่อ 1 และสีเขียวอมฟ้า `#00645e` ประมาณ 6.24 ต่อ 1 สำหรับเนื้อหาขนาดทั่วไป WCAG 2.2 ระดับ AA กำหนดขั้นต่ำไว้ที่ 4.5 ต่อ 1 ส่วนข้อความที่เข้าเกณฑ์ขนาดใหญ่ใช้ 3 ต่อ 1 ให้เทียบค่าที่วัดได้โดยไม่ปัดเศษกับเกณฑ์ที่เกี่ยวข้อง",
+      "ลองลดค่าแอลฟาของสีเขียวอมฟ้าลงครึ่งหนึ่งบนพื้นสีอ่อนเดิม สีที่ได้จะใกล้กับ `#70ada8` มีอัตราส่วนคอนทราสต์ประมาณ 2.26 ต่อ 1 สีที่อ่านได้ดีเมื่อทึบอาจไม่ผ่านเกณฑ์บนพื้นหลังเดิม วัดซ้ำเมื่อโฟกัส ชี้ และเลือก โดยรวมภาพหรือชั้นโปร่งแสงที่อยู่หลังข้อความด้วย"
+    ],
+    "source": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+  },
+  {
+    "id": "state-meaning",
+    "en": [
+      "Keep the status readable without hue",
+      "In a list of accounts, a teal dot next to every active account might seem sufficient. Imagine the list printed with all dots in the same gray. A visible word such as Active or Paused still distinguishes the rows, and a reader can search for the status in the page. If the dot merely repeats the word, an empty decorative span needs no extra announcement.",
+      "Try the same test with a form error. Name the field and describe the correction in text. A red border can then draw attention to the relevant field even if the particular shade does not carry any information for the reader."
+    ],
+    "tw": [
+      "讓狀態在無法辨色時仍然清楚",
+      "帳號清單中，每個啟用的帳號旁或許只放一顆藍綠色圓點就很醒目。想像列印後所有圓點都變成同一種灰色。畫面上若有「啟用」或「暫停」這類文字，讀者仍能區分各列，也能在頁面搜尋狀態。圓點若只是重複文字的意思，裝飾用的空元素就不必額外報讀。",
+      "表單錯誤也可以這樣測試。用文字指出欄位名稱與修正方式。紅色框線能進一步將注意力引到該欄位，即使讀者無法從特定色調取得資訊也能理解。"
+    ],
+    "cn": [
+      "让状态在无法辨色时仍然清晰",
+      "账号列表中，每个启用的账号旁也许只放一颗蓝绿色圆点就很醒目。想象打印后所有圆点都变成同一种灰色。页面上如果有“启用”或“暂停”这类文字，读者仍能区分各行，也能在页面搜索状态。圆点如果只是重复文字的意思，装饰用的空元素就不必额外朗读。",
+      "表单错误也可以这样测试。用文字指出字段名称和修正方法。红色边框能进一步将注意力引到该字段，即使读者无法从特定色调获取信息也能理解。"
+    ],
+    "ja": [
+      "色相に頼らず状態を伝える",
+      "アカウント一覧で、有効なものに青緑の丸印を付ければ十分に見えるかもしれません。印刷したら丸印がすべて同じグレーになったと想像してください。「有効」「一時停止」などの文字も見えていれば各行を区別でき、ページ内検索もできます。丸印が文字の意味を繰り返すだけなら、装飾用の空要素を別に読み上げる必要はありません。",
+      "フォームのエラーでも同じテストをしてみます。項目名と修正方法を文字で伝えます。赤い枠で該当項目に注意を引けば、その色合いから情報を得られない人にも意味が伝わります。"
+    ],
+    "ko": [
+      "색조 없이도 상태 알아보기",
+      "계정 목록에서 활성 계정 옆에 청록색 점만 붙여도 충분해 보일 수 있습니다. 인쇄했을 때 모든 점이 같은 회색으로 나온다고 생각해 보세요. 활성 또는 일시 중지 같은 문구가 보이면 여전히 행을 구별할 수 있고 페이지에서 상태를 검색할 수도 있습니다. 점이 문구의 의미만 반복한다면 장식용 빈 요소를 따로 읽어 줄 필요가 없습니다.",
+      "양식 오류에도 같은 검사를 해 봅니다. 필드 이름과 수정 방법을 글로 적습니다. 빨간 테두리로 해당 필드에 주의를 끌면 색조에서 정보를 얻지 못하는 사람도 설명을 이해할 수 있습니다."
+    ],
+    "th": [
+      "สื่อสถานะได้แม้แยกเฉดสีไม่ออก",
+      "ในรายชื่อบัญชี การใส่จุดสีเขียวอมฟ้าข้างบัญชีที่ใช้งานอยู่อาจดูเพียงพอ ลองนึกว่าพิมพ์ออกมาแล้วทุกจุดเป็นสีเทาเดียวกัน ถ้ามีคำอย่าง ใช้งานอยู่ หรือ หยุดชั่วคราว ให้เห็น ผู้อ่านยังแยกแต่ละแถวและค้นหาสถานะในหน้าได้ ถ้าจุดเพียงย้ำความหมายของคำ ก็ไม่จำเป็นต้องให้โปรแกรมอ่านหน้าจอประกาศองค์ประกอบว่างที่ใช้ตกแต่งเพิ่ม",
+      "ลองทดสอบแบบเดียวกันกับข้อผิดพลาดในฟอร์ม ระบุชื่อช่องและวิธีแก้เป็นข้อความ แล้วใช้เส้นขอบสีแดงช่วยดึงสายตาไปยังช่องนั้น แม้เฉดสีจะไม่สื่อข้อมูลใด ๆ สำหรับผู้อ่านบางคนก็ยังเข้าใจได้"
+    ],
+    "source": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html"
+  },
+  {
+    "id": "system-palette",
+    "en": [
+      "Inspect the result in forced colors",
+      "Some readers choose a system palette that replaces author colors. In forced colors mode, a browser can change text, borders and backgrounds at paint time. A well-chosen pair of brand colors may no longer be the pair on screen. Test the notice in that mode and check the underline, focus outline and status words independently.",
+      "If a boundary disappears because it was drawn with a shadow, give it a real border. This example keeps the border transparent in ordinary rendering to reserve space, then uses the system text color when forced colors are active. Check controls using their actual semantic HTML, since the browser can choose colors based on their role in the document."
+    ],
+    "tw": [
+      "檢查強制色彩模式下的結果",
+      "有些讀者會選用系統配色來取代作者指定的顏色。在強制色彩模式下，瀏覽器能在繪製時改變文字、框線與背景。原本仔細搭配的品牌色可能跟螢幕上看到的不同。請在這個模式下測試通知，分別檢查底線、焦點外框與狀態文字。",
+      "如果原本用陰影畫出的邊界消失了，就加上真正的框線。範例在一般模式下以透明框線預留空間，強制色彩模式生效時則採用系統文字顏色。請以實際有語意的 HTML 控制項測試，因為瀏覽器可能根據元素在文件中的用途選擇顏色。"
+    ],
+    "cn": [
+      "检查强制颜色模式下的结果",
+      "有些读者会选用系统配色来取代作者指定的颜色。在强制颜色模式下，浏览器可以在绘制时改变文字、边框和背景。原来仔细搭配的品牌色可能跟屏幕上看到的不同。请在这个模式下测试通知，分别检查下划线、焦点轮廓和状态文字。",
+      "如果原来用阴影画出的边界消失了，就加上真正的边框。示例在一般模式下用透明边框预留空间，强制颜色模式生效时则采用系统文字颜色。请用实际有语义的 HTML 控件测试，因为浏览器可能根据元素在文档中的用途选择颜色。"
+    ],
+    "ja": [
+      "強制カラーモードで確認する",
+      "システムの配色でページの指定色を置き換える利用者もいます。強制カラーモードではブラウザーが描画時に文字や罫線、背景の色を変えることがあります。慎重に組み合わせたブランドカラーがそのまま画面に現れるとは限りません。このモードで通知を表示し、下線、フォーカスの輪郭線、状態を示す言葉を個別に確認します。",
+      "影で表した境界が見えなくなるときは実際の罫線を追加します。この例では通常時に透明な罫線で場所を確保し、強制カラーが有効なときにシステムの文字色を使います。文書内での用途に応じてブラウザーが色を選ぶことがあるため、操作部品は意味の合った本来の HTML 要素で試します。"
+    ],
+    "ko": [
+      "강제 색상 모드 확인하기",
+      "일부 독자는 제작자가 지정한 색을 시스템 색상표로 대체합니다. 강제 색상 모드에서 브라우저는 그리는 시점에 글자와 테두리, 배경의 색을 바꿀 수 있습니다. 공들여 고른 브랜드 색상 조합과 실제 화면의 색상이 달라질 수 있습니다. 이 모드에서 알림을 테스트하고 밑줄, 초점 윤곽선, 상태 문구를 따로 확인합니다.",
+      "그림자로 그린 경계가 사라진다면 실제 테두리를 추가합니다. 이 예제는 일반 모드에서 투명 테두리로 공간을 확보하고 강제 색상이 켜지면 시스템 글자색을 사용합니다. 브라우저가 문서에서 요소의 용도에 따라 색을 고를 수 있으므로 실제 의미에 맞는 HTML 컨트롤로 테스트합니다."
+    ],
+    "th": [
+      "ตรวจผลในโหมดบังคับใช้สี",
+      "ผู้อ่านบางคนเลือกชุดสีระบบที่แทนสีซึ่งผู้เขียนกำหนด ในโหมดบังคับใช้สี เบราว์เซอร์อาจเปลี่ยนสีข้อความ เส้นขอบ และพื้นหลังตอนวาด คู่สีแบรนด์ที่เลือกมาอย่างดีจึงอาจต่างจากสีบนจอ ทดสอบประกาศในโหมดนี้แล้วตรวจเส้นใต้ เส้นรอบโฟกัส และคำบอกสถานะแยกกัน",
+      "ถ้าเส้นแบ่งที่วาดด้วยเงาหายไป ให้เพิ่มเส้นขอบจริง ตัวอย่างนี้กันที่ไว้ด้วยเส้นขอบโปร่งใสในโหมดปกติ แล้วใช้สีข้อความของระบบเมื่อเปิดโหมดบังคับใช้สี ทดสอบตัวควบคุมด้วยองค์ประกอบ HTML ที่สื่อความหมายตรงกับงานจริง เพราะเบราว์เซอร์อาจเลือกสีตามหน้าที่ขององค์ประกอบในเอกสาร"
+    ],
+    "css": ".status {\n  color: #00645e;\n  background: #e0f6f2;\n  border: 1px solid transparent;\n  box-shadow: 0 1px 4px #0003;\n}\n\n@media (forced-colors: active) {\n  .status {\n    border-color: CanvasText;\n  }\n}",
+    "html": "<div class=\"status\">Active</div>",
+    "source": "https://www.w3.org/TR/css-color-adjust-1/#forced-colors-properties"
+  }
+]

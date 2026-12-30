@@ -1,0 +1,391 @@
+[
+  {
+    "id": "measure-two-boxes",
+    "en": [
+      "Measure the blue label and its wrapper",
+      "Select the blue label. Its content is `72px` wide. It has `6px` of its own padding on every side and a line height of `20px`. That gives A a painted rectangle of `84px` by `32px`. The outer wrapper initially adds only a `2px` border on each side, bringing the total to `88px` by `36px`.",
+      "Now select the wrapper. Its new padding adds `48px` across and `24px` vertically. The result is `136px` by `60px`. A still has the same size because the wrapper can grow around it. Apply `(padding:12px_24px)` to that wrapper. To enlarge the blue area itself, change the `padding: 6px` on `b`. This unlayered declaration takes precedence over a class in the `utilities` layer."
+    ],
+    "tw": [
+      "分別量藍色標籤與外框",
+      "先選取藍色標籤。內容寬 `72px`，四邊各有 `6px` 內距，行高為 `20px`。所以 A 的底色範圍是 `84px` × `32px`。外框一開始只在每邊多出 `2px` 的邊框，合計 `88px` × `36px`。",
+      "再選取外框。新內距在水平方向合計增加 `48px`，垂直方向增加 `24px`。結果是 `136px` × `60px`。外框能隨之增大，A 的尺寸就能保持不變。請將 `(padding:12px_24px)` 加在外框。若要放大藍色區域，請調整 `b` 的 `padding: 6px`。這筆未分層的宣告會優先於 `utilities` 層中的 class。"
+    ],
+    "cn": [
+      "分别测量蓝色标签和外框",
+      "先选中蓝色标签。内容宽 `72px`，四边各有 `6px` 内边距，行高为 `20px`。所以 A 的底色范围为 `84px` × `32px`。外框一开始只在每边多出 `2px` 的边框，合计 `88px` × `36px`。",
+      "再选中外框。新内边距在水平方向合计增加 `48px`，垂直方向增加 `24px`。结果是 `136px` × `60px`。外框能随之增大，A 的尺寸就能保持不变。请将 `(padding:12px_24px)` 加在外框上。要放大蓝色区域，请调整 `b` 的 `padding: 6px`。这条未分层的声明优先于 `utilities` 层中的类。"
+    ],
+    "ja": [
+      "青いラベルと外枠を別々に測る",
+      "青いラベルを選びます。内容の幅は `72px`、四辺にそれぞれ `6px` のパディングがあり、行の高さは `20px` です。A の背景が塗られる範囲は `84px` × `32px` になります。外枠は最初、各辺に `2px` の境界線だけを足すので、全体で `88px` × `36px` です。",
+      "次に外枠を選びます。新しいパディングで横に計 `48px`、縦に計 `24px` 増え、全体は `136px` × `60px` になります。外枠が広がれるので A の寸法はそのままです。`(padding:12px_24px)` はこの外枠に付けます。青い部分を広げるには `b` の `padding: 6px` を調整します。レイヤー外にあるこの宣言は `utilities` レイヤーのクラスより優先されます。"
+    ],
+    "ko": [
+      "파란 레이블과 바깥 상자를 따로 재기",
+      "파란 레이블을 선택합니다. 콘텐츠 너비는 `72px`이고 사방에 자체 안쪽 여백이 `6px`씩 있으며 줄 높이는 `20px`입니다. 따라서 A의 배경 크기는 `84px` × `32px`입니다. 바깥 상자에는 처음에 사방으로 `2px` 테두리만 더해져 전체 크기가 `88px` × `36px`입니다.",
+      "이제 바깥 상자를 선택합니다. 새 안쪽 여백이 가로로 총 `48px`, 세로로 `24px`을 더합니다. 결과는 `136px` × `60px`입니다. 바깥 상자가 커질 수 있어 A의 크기는 그대로입니다. `(padding:12px_24px)` 클래스는 바깥 상자에 붙입니다. 파란 영역 자체를 넓히려면 `b`의 `padding: 6px`을 조절합니다. 레이어 밖에 있는 이 선언이 `utilities` 레이어의 클래스보다 우선합니다."
+    ],
+    "th": [
+      "วัดป้ายสีน้ำเงินกับกรอบแยกกัน",
+      "เลือกป้ายสีน้ำเงิน เนื้อหากว้าง `72px` มีระยะขอบในของตัวเองด้านละ `6px` และความสูงบรรทัด `20px` พื้นที่สีของ A จึงมีขนาด `84px` × `32px` ในตอนแรกกรอบรอบนอกเพิ่มเพียงเส้นขอบด้านละ `2px` รวมเป็น `88px` × `36px`",
+      "จากนั้นเลือกกรอบ ระยะขอบในใหม่เพิ่มความกว้างรวม `48px` และความสูง `24px` ได้ขนาด `136px` × `60px` ขนาดของ A ยังเท่าเดิมเพราะกรอบขยายรอบป้ายได้ ใส่ `(padding:12px_24px)` ที่กรอบนี้ ถ้าต้องการขยายพื้นที่สีน้ำเงิน ให้ปรับ `padding: 6px` ของ `b` การประกาศนี้อยู่นอกเลเยอร์ จึงมีลำดับความสำคัญสูงกว่าคลาสในเลเยอร์ `utilities`"
+    ]
+  },
+  {
+    "id": "expand-sides",
+    "keys": [
+      "0",
+      "16px",
+      "12px 24px",
+      "8px 16px 24px",
+      "8px 12px 16px 32px"
+    ],
+    "en": [
+      "Read one to four values clockwise",
+      "Remove padding from every edge. Native buttons and lists can have browser defaults that return when you delete this declaration.",
+      "Repeat the same length all around. In Master CSS, `p(16)` adds this inset to every side of a square thumbnail.",
+      "The first value applies to the top and bottom. The second applies to both sides. This suits short labels that need more room beside the letters.",
+      "The middle value still serves both sides. The last one gives the bottom extra room, useful for a caption under an illustration.",
+      "Start at the top, then read right, bottom and left. Use a distinct fourth value when a fixed decoration on the left takes more space than the one on the right."
+    ],
+    "tw": [
+      "順時針讀懂一至四個值",
+      "清除四邊的內距。原生按鈕和清單可能有瀏覽器預設的內距，刪掉這筆宣告就會再次出現。",
+      "四邊重複同一個長度。在 Master CSS 中，用 `p(16)` 就能替正方形縮圖的每邊加入這段內距。",
+      "第一個值套用在上下，第二個套用在左右。適合文字兩旁需要多留空間的短標籤。",
+      "中間的值仍由左右兩邊共用。最後一個值可在下方留出較多空間，適合插圖下的圖說。",
+      "從上方開始，接著讀右、下、左。若固定在左邊的裝飾比右邊的占用更多空間，可為第四個值指定不同長度。"
+    ],
+    "cn": [
+      "顺时针读懂一至四个值",
+      "清除四边的内边距。原生按钮和列表可能有浏览器默认的内边距，删掉这条声明就会再次出现。",
+      "四边重复同一个长度。在 Master CSS 中，用 `p(16)` 就能给正方形缩略图的每边加上这段内边距。",
+      "第一个值应用在上下，第二个应用在左右。适合文字两旁需要多留空间的短标签。",
+      "中间的值仍由左右两边共用。最后一个值可在下方留出较多空间，适合插图下的图注。",
+      "从上方开始，接着读右、下、左。如果固定在左边的装饰比右边的占用更多空间，可以给第四个值指定不同长度。"
+    ],
+    "ja": [
+      "1〜4 個の値を時計回りに読む",
+      "四辺のパディングをなくします。ブラウザーがボタンやリストに既定のパディングを設定している場合、この宣言を削除すると元に戻ります。",
+      "四辺で同じ長さを繰り返します。Master CSS では `p(16)` で正方形のサムネイルの各辺にこの余白を取れます。",
+      "最初の値は上下、次の値は左右に適用します。文字の両脇を広めに空けたい短いラベルに合います。",
+      "中央の値は引き続き左右で共有します。最後の値で下側を広く取れるので、挿絵の下のキャプションなどに使えます。",
+      "上から始めて右、下、左の順に読みます。左に固定した装飾が右より広い場合は 4 番目だけ別の長さにできます。"
+    ],
+    "ko": [
+      "값 한 개부터 네 개까지 시계 방향으로 읽기",
+      "사방의 안쪽 여백을 없앱니다. 버튼이나 목록에 브라우저 기본 여백이 있다면 이 선언을 지웠을 때 다시 나타납니다.",
+      "모든 변에 같은 길이를 반복합니다. Master CSS에서는 `p(16)`으로 정사각형 썸네일의 사방에 이만큼 여백을 줍니다.",
+      "첫 값은 위아래, 다음 값은 양옆에 적용합니다. 글자 양옆에 여유가 필요한 짧은 레이블에 알맞습니다.",
+      "가운데 값은 여전히 양옆에서 함께 씁니다. 마지막 값으로 아래쪽만 넉넉하게 둘 수 있어 그림 아래 설명에 유용합니다.",
+      "위에서 출발해 오른쪽, 아래, 왼쪽 순으로 읽습니다. 왼쪽에 고정한 장식이 오른쪽보다 넓다면 네 번째 값만 다른 길이로 지정합니다."
+    ],
+    "th": [
+      "อ่านค่าหนึ่งถึงสี่ค่าตามเข็มนาฬิกา",
+      "ล้างระยะขอบในทุกด้าน ปุ่มและรายการแบบมาตรฐานอาจมีระยะขอบในเริ่มต้นของเบราว์เซอร์ที่จะกลับมาเมื่อลบการประกาศนี้",
+      "ใช้ความยาวเท่ากันทุกด้าน ใน Master CSS ใช้ `p(16)` เพื่อเพิ่มระยะนี้รอบภาพย่อสี่เหลี่ยมจัตุรัส",
+      "ค่าแรกใช้กับด้านบนและล่าง ค่าที่สองใช้กับด้านซ้ายและขวา เหมาะกับป้ายสั้นที่ต้องการพื้นที่ข้างตัวอักษรมากขึ้น",
+      "ค่ากลางยังใช้ร่วมกันทางซ้ายและขวา ค่าสุดท้ายเพิ่มที่ว่างด้านล่างได้ เหมาะกับคำบรรยายใต้ภาพประกอบ",
+      "เริ่มจากด้านบนแล้วอ่านต่อไปทางขวา ล่าง และซ้าย ใช้ค่าที่สี่ต่างออกไปเมื่อของตกแต่งที่ตรึงทางซ้ายกินพื้นที่มากกว่าทางขวา"
+    ],
+    "classes": "p(16)",
+    "source": "https://www.w3.org/TR/css-box-3/#padding-shorthand"
+  },
+  {
+    "id": "size-budget",
+    "en": [
+      "Will the box grow or will the text wrap?",
+      "A panel with `width: 100%` inside a `240px` container has a width budget of `240px`. With `box-sizing: content-box` that entire width goes to the content. Add `16px` of padding and a `2px` border to both sides. The outer width becomes `276px`. The panel extends past its container by `36px`.",
+      "Switch to `border-box`. Now the padding and borders come out of the specified width. The panel fits, but the text has `204px` left and may need another line. Let the height grow. Try a longer translation before fixing the height of every card in the row."
+    ],
+    "tw": [
+      "外框會變大，還是文字會換行？",
+      "在寬 `240px` 的容器中，面板設為 `width: 100%`，指定的寬度就是 `240px`。使用 `box-sizing: content-box` 時，內容會取得全部寬度。左右再各加 `16px` 的內距和 `2px` 的邊框，外框就會變成 `276px` 寬，超出容器 `36px`。",
+      "改用 `border-box`，內距與邊框都從指定寬度中扣除。面板放得下了，文字卻只剩 `204px`，可能需要多一行。讓高度隨內容增加。若打算固定同一列各張卡片的高度，請先用較長的譯文測試。"
+    ],
+    "cn": [
+      "外框会变大，还是文字会换行？",
+      "在宽 `240px` 的容器中，面板设为 `width: 100%`，指定的宽度就是 `240px`。使用 `box-sizing: content-box` 时，内容会获得全部宽度。左右再各加 `16px` 内边距和 `2px` 边框，外框就会变成 `276px` 宽，超出容器 `36px`。",
+      "改用 `border-box`，内边距与边框都从指定宽度中扣除。面板放得下了，文字却只剩 `204px`，可能需要多一行。让高度随内容增加。如果打算固定同一行各张卡片的高度，请先用较长的译文测试。"
+    ],
+    "ja": [
+      "外枠が広がるか、文字が折り返すか",
+      "幅 `240px` のコンテナー内でパネルを `width: 100%` にすると、幅の指定は `240px` に相当します。`box-sizing: content-box` ではこれをすべて内容に使います。左右それぞれに `16px` のパディングと `2px` の境界線を足すと外幅は `276px` になり、コンテナーから `36px` はみ出します。",
+      "`border-box` に切り替えると、指定した幅からパディングと境界線を引きます。パネルは収まりますが、文字には `204px` しか残らず、行が増えるかもしれません。高さは伸ばせるようにします。同じ行のカードの高さを固定する前に、長い訳文を試します。"
+    ],
+    "ko": [
+      "상자가 커질까, 글이 줄바꿈될까?",
+      "너비가 `240px`인 컨테이너 안에서 패널에 `width: 100%`를 주면 지정한 너비는 `240px`입니다. `box-sizing: content-box`일 때는 이 너비 전부를 콘텐츠가 씁니다. 양쪽에 안쪽 여백 `16px`과 테두리 `2px`을 각각 더하면 바깥 너비가 `276px`이 되어 컨테이너를 `36px` 벗어납니다.",
+      "`border-box`로 바꾸면 지정한 너비에서 안쪽 여백과 테두리를 뺍니다. 패널은 맞지만 글에는 `204px`만 남아 한 줄이 더 필요할 수 있습니다. 높이가 늘어날 수 있게 합니다. 같은 행의 카드 높이를 고정하기 전에 더 긴 번역으로 확인합니다."
+    ],
+    "th": [
+      "กล่องจะขยายหรือข้อความจะขึ้นบรรทัดใหม่",
+      "เมื่อแผงในคอนเทนเนอร์กว้าง `240px` ใช้ `width: 100%` ความกว้างที่กำหนดคือ `240px` หากใช้ `box-sizing: content-box` เนื้อหาจะได้ความกว้างทั้งหมด เมื่อเพิ่มระยะขอบใน `16px` กับเส้นขอบ `2px` ต่อด้านทั้งซ้ายขวา ความกว้างภายนอกจะเป็น `276px` เกินคอนเทนเนอร์ `36px`",
+      "เปลี่ยนเป็น `border-box` แล้วระยะขอบในและเส้นขอบจะถูกหักจากความกว้างที่กำหนด แผงจึงพอดีแต่ข้อความเหลือที่ `204px` และอาจต้องใช้เพิ่มอีกบรรทัด ปล่อยให้ความสูงเพิ่มได้ ลองคำแปลที่ยาวขึ้นก่อนกำหนดความสูงตายตัวให้ทุกการ์ดในแถว"
+    ],
+    "css": ".slot {\n  width: 240px;\n}\n.panel {\n  box-sizing: border-box;\n  width: 100%;\n  padding: 16px;\n  border: 2px solid;\n}",
+    "html": "<div class=\"slot\">\n  <section class=\"panel\">A</section>\n</div>",
+    "source": "https://www.w3.org/TR/css-sizing-3/#box-sizing"
+  },
+  {
+    "id": "percent-of-what",
+    "en": [
+      "Which width controls a percentage?",
+      "For a child in normal horizontal block flow, start with the width of its parent’s content box. This parent’s overall width is `320px`. Subtract `40px` of padding at each side and the child’s containing block is `240px` wide. The child asks for `10%` padding. It gets `24px` on all four sides, even with a content width of just `120px`.",
+      "Reduce only the child’s width. The four insets stay the same. Now reduce the parent’s width by `40px`. Each inset falls to `20px`. In a vertical writing mode, check the containing block’s inline size, which runs along the physical height."
+    ],
+    "tw": [
+      "百分比取哪個寬度？",
+      "一般橫排區塊流中的子元素，以父元素的內容區寬度為基準。這個父元素的總寬為 `320px`。左右各扣掉 `40px` 內距後，子元素的包含塊寬 `240px`。子元素指定 `10%` 內距，即使自己的內容寬僅 `120px`，四邊仍各有 `24px`。",
+      "只縮小子元素的寬度，四邊內距維持不變。再把父元素的寬度減少 `40px`，每一邊的內距就會降到 `20px`。若改為直排，請檢查包含塊的行內尺寸，這時對應的是實體高度。"
+    ],
+    "cn": [
+      "百分比取哪个宽度？",
+      "普通横排块流中的子元素，以父元素的内容区宽度为基准。这个父元素的总宽为 `320px`。左右各扣掉 `40px` 内边距后，子元素的包含块宽 `240px`。子元素指定 `10%` 内边距，即使自己的内容宽仅 `120px`，四边仍各有 `24px`。",
+      "只缩小子元素的宽度，四边内边距保持不变。再把父元素的宽度减少 `40px`，每一边的内边距就会降到 `20px`。改为竖排时，请检查包含块的行内尺寸，这时对应的是物理高度。"
+    ],
+    "ja": [
+      "パーセントの基準はどの幅か",
+      "通常の横書きのブロックフローでは、親の内容ボックスの幅から計算します。親の全幅は `320px`。左右のパディングを `40px` ずつ引くと、子の包含ブロックの幅は `240px` です。子に `10%` のパディングを指定すると、子自身の内容の幅が `120px` でも四辺にそれぞれ `24px` 取ります。",
+      "子の幅だけを狭めても四辺の余白は変わりません。今度は親の幅を `40px` 狭めると、各辺の余白は `20px` に減ります。縦書きでは包含ブロックのインラインサイズ、つまり物理的な高さを確認します。"
+    ],
+    "ko": [
+      "백분율의 기준은 어느 너비일까?",
+      "가로쓰기의 일반 블록 흐름에서는 부모 콘텐츠 상자의 너비에서 시작합니다. 이 부모의 전체 너비는 `320px`입니다. 양쪽 안쪽 여백을 `40px`씩 빼면 자식의 컨테이닝 블록 너비가 `240px`입니다. 자식에 안쪽 여백을 `10%`로 지정하면 자체 콘텐츠 너비가 `120px`에 불과해도 사방에 `24px`씩 생깁니다.",
+      "자식의 너비만 줄이면 사방의 여백은 그대로입니다. 이제 부모 너비를 `40px` 줄이면 각 여백이 `20px`이 됩니다. 세로쓰기에서는 컨테이닝 블록의 인라인 크기인 물리적 높이를 확인합니다."
+    ],
+    "th": [
+      "เปอร์เซ็นต์อิงความกว้างใด",
+      "สำหรับลูกในบล็อกปกติที่เขียนแนวนอน ให้เริ่มจากความกว้างของกล่องเนื้อหาของแม่ ตัวอย่างนี้แม่กว้างรวม `320px` หักระยะขอบในซ้ายขวาด้านละ `40px` เหลือบล็อกอ้างอิงของลูกกว้าง `240px` ลูกกำหนดระยะขอบใน `10%` จึงได้ด้านละ `24px` แม้เนื้อหาของลูกเองจะกว้างเพียง `120px`",
+      "ลองลดเฉพาะความกว้างของลูก ระยะทั้งสี่ด้านจะเท่าเดิม จากนั้นลดความกว้างของแม่ลง `40px` ระยะแต่ละด้านจะเหลือ `20px` ในโหมดเขียนแนวตั้งให้ตรวจขนาดตามแกนอินไลน์ของบล็อกอ้างอิง ซึ่งตรงกับความสูงทางกายภาพ"
+    ],
+    "css": ".frame {\n  box-sizing: border-box;\n  width: 320px;\n  padding: 40px;\n}\n.frame > .tile {\n  box-sizing: content-box;\n  width: 120px;\n  padding: 10%;\n}",
+    "html": "<div class=\"frame\">\n  <div class=\"tile\">A</div>\n</div>",
+    "source": "https://www.w3.org/TR/css-box-3/#padding-physical"
+  },
+  {
+    "id": "choose-the-axis",
+    "en": [
+      "Keep the inset with the text",
+      "A horizontal navigation link may need `24px` on either side of the text and `12px` above and below. The shorthand in the preview works for that case. When the label turns vertical, the long sides of the text change direction, but the physical shorthand still puts the wider bands on the left and right.",
+      "Use `padding-inline` to keep the wider space before and after the text along its line. Use `padding-block` for the other pair. In Master CSS, `py(12) px(24)` follows these two logical axes. Switch the writing mode on the link itself and the wider insets now appear at its top and bottom.",
+      "If one side needs more room for an icon, give the inline pair separate start and end values. The larger start value changes sides when a horizontal link switches to right-to-left text."
+    ],
+    "tw": [
+      "讓內距跟著文字方向走",
+      "橫排導覽連結可能需要在文字兩側各留 `24px`，上下各留 `12px`。預覽中的簡寫適合這個情況。標籤改成直排時，文字長邊的方向改變了，實體方向的簡寫仍將較寬的留白放在左右。",
+      "用 `padding-inline` 把較寬的留白放在文字行的前後。另一對邊用 `padding-block`。Master CSS 的 `py(12) px(24)` 會跟著這兩條邏輯軸。切換連結本身的書寫模式，較寬的內距就會改到上下。",
+      "若一側需要多留空間給圖示，可為行內起點與終點指定不同的值。橫排連結改為由右至左時，起點側較大的值也會跟著換邊。"
+    ],
+    "cn": [
+      "让内边距跟着文字方向走",
+      "横排导航链接可能需要在文字两侧各留 `24px`，上下各留 `12px`。预览中的简写适合这种情况。标签改为竖排时，文字长边的方向变了，物理方向的简写仍将较宽的留白放在左右。",
+      "用 `padding-inline` 把较宽的留白放在文本行的前后。另一对边用 `padding-block`。Master CSS 的 `py(12) px(24)` 会跟着这两条逻辑轴。切换链接本身的书写模式，较宽的内边距就会改到上下。",
+      "如果一侧需要多留空间给图标，可以给行内起点和终点指定不同的值。横排链接改为从右到左时，起始侧较大的值也会跟着换边。"
+    ],
+    "ja": [
+      "文字の向きに余白を合わせる",
+      "横書きのナビゲーションリンクで文字の両脇に `24px`、上下に `12px` 取りたいときは、プレビューの一括指定が使えます。縦書きにすると文字列の長い辺の向きが変わりますが、物理方向の一括指定では左右が広いままです。",
+      "文字列の前後を広く保つには `padding-inline` を使います。もう一組には `padding-block` を使います。Master CSS の `py(12) px(24)` はこの 2 本の論理軸に従います。リンク自体の書字方向を縦にすると、広い余白が上下に移ります。",
+      "片側にアイコンの場所が必要なら、インラインの開始側と終了側に別の値を指定します。横書きのリンクで文字の方向を右から左に変えると、開始側に指定した広い余白も移動します。"
+    ],
+    "ko": [
+      "글자 방향에 맞춰 여백 두기",
+      "가로쓰기 탐색 링크에서 글 양옆에 `24px`, 위아래에 `12px`이 필요하면 미리보기의 단축 속성을 쓰면 됩니다. 세로로 쓰면 글의 긴 변 방향이 달라지지만 물리 방향 단축 속성은 계속 왼쪽과 오른쪽을 넓게 둡니다.",
+      "글줄의 앞뒤를 넓게 유지하려면 `padding-inline`을 사용합니다. 나머지 두 변에는 `padding-block`을 씁니다. Master CSS의 `py(12) px(24)` 클래스는 이 두 논리 축을 따릅니다. 링크 자체의 쓰기 모드를 세로로 바꾸면 넓은 여백이 위아래로 옮겨갑니다.",
+      "한쪽에 아이콘 공간이 필요하다면 인라인 시작과 끝을 서로 다른 값으로 둡니다. 가로쓰기 링크의 글 방향이 오른쪽에서 왼쪽으로 바뀌면 시작 쪽의 큰 값도 반대쪽으로 갑니다."
+    ],
+    "th": [
+      "ให้ระยะขอบในเปลี่ยนตามแนวข้อความ",
+      "ลิงก์นำทางแนวนอนอาจต้องเว้นข้างข้อความด้านละ `24px` และบนล่างด้านละ `12px` รูปย่อในตัวอย่างใช้ได้กับกรณีนี้ เมื่อเปลี่ยนป้ายเป็นแนวตั้ง ด้านยาวของข้อความจะเปลี่ยนทิศ แต่รูปย่อที่อิงด้านทางกายภาพยังคงให้ช่องกว้างอยู่ทางซ้ายและขวา",
+      "ใช้ `padding-inline` เพื่อรักษาช่องกว้างที่ต้นและท้ายตามแนวบรรทัด ใช้ `padding-block` กับอีกคู่หนึ่ง ใน Master CSS คลาส `py(12) px(24)` อิงแกนเชิงตรรกะทั้งสองนี้ เมื่อเปลี่ยนโหมดการเขียนของลิงก์เป็นแนวตั้ง ช่องกว้างจะย้ายไปอยู่ด้านบนและล่าง",
+      "หากด้านใดด้านหนึ่งต้องเผื่อที่สำหรับไอคอน ให้กำหนดด้านเริ่มต้นกับสิ้นสุดของแกนอินไลน์ต่างกัน ค่าที่มากกว่าด้านเริ่มต้นจะย้ายข้างเมื่อลิงก์แนวนอนเปลี่ยนไปอ่านจากขวาไปซ้าย"
+    ],
+    "css": "nav a {\n  display: inline-block;\n  padding-block: 12px;\n  padding-inline: 24px;\n}\nnav a.vertical {\n  writing-mode: vertical-rl;\n}",
+    "classes": "py(12) px(24)",
+    "source": "https://www.w3.org/TR/css-logical-1/#padding-properties"
+  },
+  {
+    "id": "button-target",
+    "en": [
+      "Make the control easier to press",
+      "Put the padding on the button itself. A plus sign in a `20px` line with `12px` above and below makes this borderless button `44px` tall. The glyph may be narrower than it is tall. Set a minimum inline size to keep the button at least as wide as it is tall in this single-line example. The control can still grow if the text gets longer.",
+      "Try pointing just beside the plus sign, then just outside the background. The padded strip is part of the button. Spacing supplied by a surrounding toolbar’s `gap` or the button’s margin separates targets without enlarging them. Keep a visible keyboard focus indicator around the entire button. Give the symbol an accessible name that describes what it adds."
+    ],
+    "tw": [
+      "讓按鈕更容易按到",
+      "將內距設在按鈕本身。加號所在的行高為 `20px`，上下各留 `12px`，這個沒有邊框的按鈕就高 `44px`。字形可能較窄，可設定最小行內尺寸，讓這個單行按鈕的寬度至少等於高度。文字變長時，按鈕仍能繼續變寬。",
+      "先試著點在加號旁邊，再點到背景外側。內距仍是按鈕的一部分。外層工具列的 `gap` 或按鈕的外距只會分隔操作目標，不會擴大按鈕。請保留環繞整個按鈕的鍵盤焦點指示，並為符號提供能說明新增對象的無障礙名稱。"
+    ],
+    "cn": [
+      "让按钮更容易点到",
+      "将内边距设在按钮本身。加号所在的行高为 `20px`，上下各留 `12px`，这个没有边框的按钮就高 `44px`。字形可能较窄，可以设置最小行内尺寸，让这个单行按钮的宽度至少等于高度。文字变长时，按钮仍能继续变宽。",
+      "先试着点在加号旁边，再点到背景外侧。内边距仍是按钮的一部分。外层工具栏的 `gap` 或按钮的外边距只会分隔操作目标，不会扩大按钮。请保留环绕整个按钮的键盘焦点指示，并为符号提供能说明新增对象的无障碍名称。"
+    ],
+    "ja": [
+      "ボタンを押しやすくする",
+      "パディングをボタン自体に指定します。高さ `20px` の行にプラス記号を置き、上下に `12px` ずつ取ると、境界線のないボタンの高さは `44px` になります。文字の幅は高さより小さい場合があります。この 1 行の例ではインライン方向に最小サイズを設定し、高さ以上の幅を確保します。文字が長くなってもボタンは広がれます。",
+      "プラス記号の脇と背景のすぐ外を押し比べます。パディングもボタンの一部です。ツールバーの `gap` やボタンのマージンは操作対象同士を離しますが、対象の面積は増えません。キーボードフォーカスがボタン全体を囲んで見えるようにし、記号には何を追加するのかが伝わるアクセシブルな名前を付けます。"
+    ],
+    "ko": [
+      "버튼을 누르기 쉽게 만들기",
+      "버튼 자체에 안쪽 여백을 줍니다. 높이 `20px`인 줄에 더하기 기호를 넣고 위아래에 `12px`씩 두면 테두리 없는 버튼의 높이는 `44px`이 됩니다. 글자 너비가 높이보다 작을 수 있습니다. 이 한 줄 예에서는 최소 인라인 크기로 높이 이상의 너비를 확보합니다. 글이 길어져도 버튼은 더 넓어질 수 있습니다.",
+      "더하기 기호 바로 옆과 배경 바깥쪽을 차례로 눌러 봅니다. 안쪽 여백도 버튼에 포함됩니다. 도구 모음의 `gap`이나 버튼의 바깥 여백은 대상을 서로 떼어 놓아도 대상 자체를 넓히지는 않습니다. 버튼 전체를 둘러싼 키보드 포커스 표시를 유지하고 기호에 무엇을 추가하는지 설명하는 접근 가능한 이름을 붙입니다."
+    ],
+    "th": [
+      "เพิ่มพื้นที่ให้กดปุ่มได้สะดวก",
+      "ใส่ระยะขอบในที่ตัวปุ่ม เครื่องหมายบวกในบรรทัดสูง `20px` ที่เว้นบนล่างด้านละ `12px` ทำให้ปุ่มไม่มีเส้นขอบนี้สูง `44px` ตัวอักษรอาจกว้างน้อยกว่าความสูง กำหนดขนาดอินไลน์ขั้นต่ำเพื่อให้ปุ่มบรรทัดเดียวในตัวอย่างกว้างอย่างน้อยเท่ากับความสูง เมื่อข้อความยาวขึ้นปุ่มยังขยายได้",
+      "ลองกดข้างเครื่องหมายบวกแล้วกดนอกพื้นหลังเล็กน้อย ระยะขอบในเป็นส่วนหนึ่งของปุ่ม ส่วน `gap` ที่แถบเครื่องมือหรือระยะขอบนอกของปุ่มช่วยแยกเป้าหมายโดยไม่เพิ่มพื้นที่กด คงตัวบ่งชี้โฟกัสจากแป้นพิมพ์รอบทั้งปุ่มให้มองเห็นชัด และตั้งชื่อที่เทคโนโลยีสิ่งอำนวยความสะดวกอ่านได้เพื่อบอกว่าปุ่มนี้เพิ่มอะไร"
+    ],
+    "css": "button.add {\n  display: inline-grid;\n  place-items: center;\n  box-sizing: border-box;\n  min-inline-size: 44px;\n  border: 0;\n  background: #d9ecff;\n  color: #173659;\n  padding: 12px;\n  font: 16px/20px monospace;\n}",
+    "html": "<button class=\"add\" type=\"button\" aria-label=\"Add a row\">+</button>",
+    "source": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html"
+  },
+  {
+    "id": "inside-a-line",
+    "en": [
+      "Why a highlight can paint over the next line",
+      "A span inside a paragraph can paint its vertical padding beyond the line in horizontal text. The line box uses the span’s line height. In this example three lines at `24px` make a paragraph `72px` tall even after the middle word receives `12px` of padding all around. Its background can overlap neighboring lines. Horizontal padding still occupies space and may affect wrapping.",
+      "Try `display: inline-block` on the span. Its vertical padding now participates in sizing the line. In this isolated example the middle line occupies `48px` and the paragraph reaches `96px`. The whole badge now moves to the next line as a unit if it cannot fit in the space left after other words."
+    ],
+    "tw": [
+      "標示底色為什麼會蓋到下一行？",
+      "在橫排段落中，行內元素的垂直內距可能畫到文字行外。行框計算時會使用該元素的行高。範例有三行，行高為 `24px`。即使中間的字四周都加了 `12px` 內距，段落仍高 `72px`，背景卻可能蓋到相鄰的行。水平內距仍會占空間，可能影響換行。",
+      "試著將這個元素改成 `display: inline-block`。它的垂直內距會參與文字行的尺寸計算。這個獨立範例的中間行高 `48px`，整段增至 `96px`。若前面還有其他文字，剩餘空間放不下標籤時，標籤就會整個移到下一行。"
+    ],
+    "cn": [
+      "标记底色为什么会盖到下一行？",
+      "在横排段落中，行内元素的垂直内边距可能画到文本行外。行框计算时会使用该元素的行高。示例有三行，行高为 `24px`。即使中间的字四周都加了 `12px` 内边距，段落仍高 `72px`，背景却可能盖到相邻的行。水平内边距仍会占空间，可能影响换行。",
+      "试着将这个元素改成 `display: inline-block`。它的垂直内边距会参与文本行的尺寸计算。这个独立示例的中间行高 `48px`，整段增至 `96px`。如果前面还有其他文字，剩余空间放不下标签时，标签就会整体移到下一行。"
+    ],
+    "ja": [
+      "強調表示が次の行に重なる理由",
+      "横書きの段落中にあるインラインの span は、上下のパディングを行の外まで描画できます。行ボックスの計算には span の行の高さを使います。例では `24px` の行が 3 本あります。中央の文字の四辺に `12px` のパディングを足しても段落の高さは `72px` で、背景が隣の行に重なることがあります。左右のパディングは幅を取り、折り返しに影響します。",
+      "span を `display: inline-block` にします。上下のパディングが行の高さの計算に入ります。この例では中央の行が `48px` を使い、段落は `96px` になります。手前の語に続く空間にバッジが収まらなければ、まとまって次の行に移ります。"
+    ],
+    "ko": [
+      "강조 배경이 다음 줄을 덮는 이유",
+      "가로쓰기 문단 안의 인라인 span은 위아래 안쪽 여백을 줄 밖에 그릴 수 있습니다. 줄 상자 계산에는 span의 줄 높이가 쓰입니다. 이 예에는 높이 `24px`인 줄이 세 개 있습니다. 가운데 글자 둘레에 안쪽 여백을 `12px`씩 주어도 문단 높이는 `72px`이며 배경이 이웃한 줄을 덮을 수 있습니다. 양옆의 안쪽 여백은 너비를 차지해 줄바꿈에 영향을 줍니다.",
+      "span에 `display: inline-block`을 줍니다. 이제 위아래 안쪽 여백이 줄 높이 계산에 들어갑니다. 이 예의 가운데 줄은 `48px`, 문단은 `96px`이 됩니다. 앞 단어 뒤에 남은 공간에 배지가 들어가지 않으면 배지 전체가 다음 줄로 넘어갑니다."
+    ],
+    "th": [
+      "ทำไมพื้นหลังที่เน้นข้อความจึงทับบรรทัดถัดไป",
+      "ในย่อหน้าแนวนอน span แบบอินไลน์อาจวาดระยะขอบในด้านบนและล่างเลยแนวบรรทัด กล่องบรรทัดใช้ความสูงบรรทัดของ span ในการคำนวณ ตัวอย่างมีสามบรรทัดสูงบรรทัดละ `24px` แม้เพิ่มระยะขอบในรอบตัวอักษรกลางด้านละ `12px` ย่อหน้ายังคงสูง `72px` พื้นหลังจึงอาจทับบรรทัดข้างเคียง ระยะขอบในทางซ้ายขวายังกินพื้นที่และอาจส่งผลต่อการตัดบรรทัด",
+      "ลองใช้ `display: inline-block` กับ span ระยะขอบในแนวตั้งจะร่วมกำหนดความสูงบรรทัด ในตัวอย่างนี้บรรทัดกลางสูง `48px` ทำให้ย่อหน้าสูง `96px` หากพื้นที่หลังคำอื่นไม่พอ ป้ายทั้งอันจะย้ายไปบรรทัดถัดไป"
+    ],
+    "css": "p {\n  margin: 0;\n  font: 16px/24px system-ui;\n}\np span {\n  padding: 12px;\n  background: #8ebafe66;\n}",
+    "html": "<p>A<br><span>B</span><br>C</p>",
+    "source": "https://www.w3.org/TR/CSS22/visudet.html#line-height"
+  },
+  {
+    "id": "paint-and-space",
+    "en": [
+      "Keep the padding and change what it paints",
+      "The purple band in the preview belongs to the wrapper’s background. By default that background extends across the padding and underneath the border. A translucent or dashed border can reveal the color beneath. If you also give A an opaque background, it covers the middle of the wrapper and makes the inset easy to see.",
+      "Change `background-clip` on the wrapper to `content-box`. The purple strip disappears. Inspect the box dimensions and the distance from A to the border. All the padding is still there. Choose `padding-box` when the goal is to color the inset but keep the background out from under a translucent border."
+    ],
+    "tw": [
+      "保留內距，改變底色範圍",
+      "預覽中的紫色帶來自外框背景。預設情況下，背景會鋪滿內距並延伸到邊框下方。半透明或虛線邊框可能會露出底下的顏色。若 A 本身也有不透明背景，就會蓋住外框中央，讓內距更容易辨識。",
+      "將外框的 `background-clip` 改為 `content-box`，紫色帶就會消失。檢查盒子尺寸以及 A 和邊框之間的距離。內距依然完整保留。若希望內距有底色，又不希望半透明邊框下方透出背景，可選 `padding-box`。"
+    ],
+    "cn": [
+      "保留内边距，改变底色范围",
+      "预览中的紫色带来自外框背景。默认情况下，背景会铺满内边距并延伸到边框下方。半透明或虚线边框可能会露出底下的颜色。如果 A 本身也有不透明背景，就会盖住外框中央，让内边距更容易辨认。",
+      "将外框的 `background-clip` 改为 `content-box`，紫色带就会消失。检查盒子尺寸以及 A 和边框之间的距离。内边距依然完整保留。如果希望内边距有底色，又不希望半透明边框下方透出背景，可以选 `padding-box`。"
+    ],
+    "ja": [
+      "余白を残して背景の範囲を変える",
+      "プレビューの紫の帯は外枠の背景です。既定ではパディング全体から境界線の下まで背景が塗られます。半透明の線や破線なら、その下の色が見えることがあります。A にも不透明な背景があると外枠の中央を覆うので、内側の余白が見分けやすくなります。",
+      "外枠の `background-clip` を `content-box` に変えると紫の帯が消えます。ボックスの寸法と A から境界線までの距離を調べると、パディングはすべて残っています。余白には色を付け、半透明の境界線の下には背景を見せたくないときは `padding-box` を選びます。"
+    ],
+    "ko": [
+      "안쪽 여백을 유지하며 배경 범위 바꾸기",
+      "미리보기의 보라색 띠는 바깥 상자의 배경입니다. 기본적으로 배경은 안쪽 여백을 채우고 테두리 밑까지 이어집니다. 반투명 테두리나 점선 사이로 밑의 색이 보일 수 있습니다. A에도 불투명한 배경이 있으면 바깥 상자 가운데를 가려 안쪽 여백을 알아보기 쉽습니다.",
+      "바깥 상자의 `background-clip`을 `content-box`로 바꾸면 보라색 띠가 사라집니다. 상자 크기와 A에서 테두리까지의 거리를 확인하면 안쪽 여백이 모두 남아 있습니다. 여백에는 색을 칠하되 반투명 테두리 밑으로 배경이 비치지 않게 하려면 `padding-box`를 고릅니다."
+    ],
+    "th": [
+      "คงระยะขอบในแล้วเปลี่ยนขอบเขตพื้นหลัง",
+      "แถบสีม่วงในตัวอย่างมาจากพื้นหลังของกรอบ ตามค่าเริ่มต้นพื้นหลังจะคลุมระยะขอบในและต่อไปใต้เส้นขอบ เส้นขอบโปร่งแสงหรือเส้นประอาจเผยสีที่อยู่ข้างใต้ เมื่อ A มีพื้นหลังทึบด้วย จะบังส่วนกลางของกรอบ ทำให้เห็นระยะขอบในชัดขึ้น",
+      "เปลี่ยน `background-clip` ของกรอบเป็น `content-box` แถบสีม่วงจะหายไป ลองตรวจขนาดกล่องและระยะจาก A ถึงเส้นขอบ ระยะขอบในยังอยู่ครบ เลือก `padding-box` เมื่อต้องการให้สีคลุมระยะขอบในแต่ไม่ต้องการให้พื้นหลังอยู่ใต้เส้นขอบโปร่งแสง"
+    ],
+    "source": "https://www.w3.org/TR/css-backgrounds-3/#background-clip"
+  },
+  {
+    "id": "negative-results",
+    "en": [
+      "What happens if the value is negative?",
+      "A literal negative length is invalid for padding. Try adding `padding: -8px` at the end of the first rule. The browser ignores that extra declaration and keeps `12px`. The keyword `auto` also fails here. To pull two boxes closer together, first reduce their positive spacing. Only consider a negative margin when overlap is intentional.",
+      "A calculation can produce a different result. In the second rule, `calc(4px - 12px)` is a valid calculation. Its result falls outside the allowed range for padding, so the browser limits the final value to zero. The preceding `12px` does not return. In a fluid layout, use a lower bound such as `max(8px, 5% - 12px)` to keep some room on narrow screens."
+    ],
+    "tw": [
+      "算出負值時會發生什麼事？",
+      "內距不能直接寫負長度。試著在第一條規則末尾加上 `padding: -8px`。瀏覽器會忽略這筆宣告，保留 `12px`。關鍵字 `auto` 在這裡也無效。若想讓兩個盒子更靠近，先減少原本的正間距。只有刻意要讓它們重疊時，才考慮負外距。",
+      "透過運算可能會得到不同的結果。第二條規則中的 `calc(4px - 12px)` 是合法運算。結果超出內距的允許範圍，瀏覽器就將最終值限制為零。前面的 `12px` 不會恢復。若版面會隨寬度調整，可用 `max(8px, 5% - 12px)` 設定下限，讓窄螢幕仍有留白。"
+    ],
+    "cn": [
+      "算出负值时会发生什么？",
+      "内边距不能直接写负长度。试着在第一条规则末尾加上 `padding: -8px`。浏览器会忽略这条声明，保留 `12px`。关键字 `auto` 在这里也无效。如果想让两个盒子更靠近，先减小原本的正间距。只有刻意要让它们重叠时，才考虑负外边距。",
+      "通过计算可能会得到不同的结果。第二条规则中的 `calc(4px - 12px)` 是合法运算。结果超出内边距的允许范围，浏览器就将最终值限制为零。前面的 `12px` 不会恢复。若布局会随宽度调整，可以用 `max(8px, 5% - 12px)` 设置下限，让窄屏上仍有留白。"
+    ],
+    "ja": [
+      "値が負になったらどうなるか",
+      "負の長さをパディングに直接書くと無効です。最初の規則の末尾に `padding: -8px` を足してみます。ブラウザーが追加した宣言を無視し、`12px` が残ります。`auto` も無効です。ボックスを近づけるには、まず既存の正の間隔を小さくします。意図的に重ねるときだけ負のマージンを検討します。",
+      "計算を使うと結果が変わることがあります。次の規則の `calc(4px - 12px)` は有効な計算です。結果がパディングの範囲外なので、ブラウザーが最終値をゼロに制限します。先に指定した `12px` には戻りません。幅に応じたレイアウトでは `max(8px, 5% - 12px)` のように下限を付けると狭い画面にも余白が残ります。"
+    ],
+    "ko": [
+      "결과가 음수면 어떻게 될까?",
+      "안쪽 여백에 음수 길이를 직접 쓰면 무효입니다. 첫 규칙 끝에 `padding: -8px`을 추가해 봅니다. 브라우저가 이 선언을 무시해 `12px`이 남습니다. `auto`도 여기서는 유효하지 않습니다. 두 상자를 가깝게 하려면 먼저 기존의 양수 간격을 줄입니다. 의도적으로 겹치려는 경우에만 음수 바깥 여백을 고려합니다.",
+      "계산식이라면 결과가 달라질 수 있습니다. 두 번째 규칙의 `calc(4px - 12px)`는 유효한 계산식입니다. 결과가 안쪽 여백의 허용 범위를 벗어나 브라우저가 최종 값을 0으로 제한합니다. 앞선 `12px`로 돌아가지 않습니다. 너비에 맞춰 변하는 레이아웃에서 `max(8px, 5% - 12px)`처럼 하한을 주면 좁은 화면에도 여백이 남습니다."
+    ],
+    "th": [
+      "ถ้าค่าที่ได้เป็นลบจะเกิดอะไรขึ้น",
+      "การเขียนความยาวติดลบให้ระยะขอบในโดยตรงเป็นค่าที่ไม่ถูกต้อง ลองเพิ่ม `padding: -8px` ท้ายกฎแรก เบราว์เซอร์จะข้ามค่าที่เพิ่มแล้วใช้ `12px` ต่อไป คีย์เวิร์ด `auto` ก็ใช้ไม่ได้ที่นี่ หากต้องการให้สองกล่องใกล้กันขึ้น ให้ลดระยะที่เป็นบวกก่อน พิจารณาระยะขอบนอกติดลบเฉพาะเมื่อตั้งใจให้ทับกัน",
+      "เมื่อใช้สูตรคำนวณ ผลลัพธ์อาจต่างออกไป ในกฎที่สอง `calc(4px - 12px)` เป็นสูตรที่ใช้ได้ แต่ผลอยู่นอกช่วงที่อนุญาตสำหรับระยะขอบใน เบราว์เซอร์จึงจำกัดค่าสุดท้ายไว้ที่ศูนย์ โดยไม่กลับไปใช้ `12px` ก่อนหน้า ในเลย์เอาต์ที่ปรับตามความกว้าง ให้กำหนดค่าต่ำสุดด้วย `max(8px, 5% - 12px)` เพื่อให้ยังมีที่ว่างบนจอแคบ"
+    ],
+    "css": ".tile {\n  padding: 12px;\n}\n.tile.compact {\n  padding: calc(4px - 12px);\n}\n.tile.fluid {\n  padding: max(8px, 5% - 12px);\n}",
+    "html": "<div class=\"tile\">A</div>\n<div class=\"tile compact\">B</div>\n<div class=\"tile fluid\">C</div>",
+    "source": "https://www.w3.org/TR/css-values-4/#calc-range"
+  },
+  {
+    "id": "unexpected-inset",
+    "en": [
+      "Trace an unexpected inset",
+      "Inspect the box that owns the empty strip. A list may have default padding on its container and a margin on its first item. Turn off one declaration at a time. Padding on the container separates the first child’s margin from the container’s outer edge. Removing the last bit of top padding can allow the two top margins to collapse in normal block flow.",
+      "Expand shorthands in the inspector. A later `padding: 8px` can reset a carefully chosen `padding-left: 32px` at equal priority. Put the exception after the shorthand. If your layout combines logical and physical sides, check which declarations map to the same edge in the current writing mode.",
+      "For a table, select the cell itself. Padding applies to table cells. Trying to add it to a row or row group will leave the text against the same edge."
+    ],
+    "tw": [
+      "找出意料之外的內距",
+      "檢查這段空白屬於哪個盒子。清單容器可能有預設內距，第一個項目也可能有外距。一次關閉一筆宣告。容器內距把第一個子元素的外距和容器外緣隔開。在一般區塊流中，移除最後一點上內距，可能讓兩個上外距開始折疊。",
+      "在檢查器中展開簡寫。優先順序相同時，後面的 `padding: 8px` 會重設先前特別指定的 `padding-left: 32px`。把例外放在簡寫之後。若版面混用邏輯方向與實體方向，請依目前書寫模式查看哪些宣告對應同一邊。",
+      "遇到表格時，請選取儲存格本身。內距可套用在儲存格上。加在表格列或列群組上，文字的位置就不會改變。"
+    ],
+    "cn": [
+      "找出意料之外的内边距",
+      "检查这段空白属于哪个盒子。列表容器可能有默认内边距，第一项也可能有外边距。一次关闭一条声明。容器内边距把第一个子元素的外边距和容器外缘隔开。在普通块流中，移除最后一点上内边距，可能让两个上外边距开始折叠。",
+      "在检查器中展开简写。优先级相同时，后面的 `padding: 8px` 会重置先前特意指定的 `padding-left: 32px`。把例外放在简写之后。如果布局混用逻辑方向与物理方向，请根据当前书写模式查看哪些声明对应同一边。",
+      "遇到表格时，请选中单元格本身。内边距可以应用在单元格上。加在表格行或行组上，文字的位置就不会改变。"
+    ],
+    "ja": [
+      "予想外の余白の出所を調べる",
+      "空白がどのボックスにあるか確認します。リストではコンテナーに既定のパディングがあり、最初の項目にもマージンがあるかもしれません。宣言を 1 つずつ無効にします。コンテナーのパディングは最初の子のマージンをコンテナーの外側から隔てています。通常のブロックフローで上のパディングをゼロにすると、2 つの上マージンが相殺されることがあります。",
+      "開発者ツールで一括指定を展開します。優先度が同じなら、後にある `padding: 8px` が先に調整した `padding-left: 32px` を上書きします。例外を一括指定の後に書きます。論理方向と物理方向が混在するなら、現在の書字方向でどの宣言が同じ辺に当たるか確認します。",
+      "表ではセル自体を選びます。パディングはセルに適用できます。行や行グループに指定しても文字の位置は変わりません。"
+    ],
+    "ko": [
+      "예상 밖의 여백 찾기",
+      "빈 공간이 어느 상자에 속하는지 확인합니다. 목록 컨테이너에는 기본 안쪽 여백이, 첫 항목에는 바깥 여백이 있을 수 있습니다. 선언을 한 번에 하나씩 꺼 봅니다. 컨테이너의 안쪽 여백은 첫 자식의 바깥 여백과 컨테이너 바깥 가장자리를 분리합니다. 일반 블록 흐름에서 위쪽 안쪽 여백을 완전히 없애면 두 위쪽 바깥 여백이 상쇄될 수 있습니다.",
+      "검사기에서 단축 속성을 펼칩니다. 우선순위가 같으면 뒤의 `padding: 8px`이 앞에서 따로 준 `padding-left: 32px`을 덮어씁니다. 예외를 단축 속성 뒤에 둡니다. 논리 방향과 물리 방향을 함께 쓴다면 지금 쓰기 모드에서 어떤 선언이 같은 변에 적용되는지 확인합니다.",
+      "표라면 셀 자체를 선택합니다. 안쪽 여백은 셀에 적용됩니다. 행이나 행 그룹에 줘도 글자 위치는 그대로입니다."
+    ],
+    "th": [
+      "ตามหาที่มาของระยะขอบในที่เกินมา",
+      "ตรวจว่าช่องว่างเป็นของกล่องใด คอนเทนเนอร์ของรายการอาจมีระยะขอบในเริ่มต้นและรายการแรกอาจมีระยะขอบนอก ลองปิดการประกาศทีละรายการ ระยะขอบในของคอนเทนเนอร์คั่นระยะขอบนอกของลูกตัวแรกจากขอบนอกของคอนเทนเนอร์ เมื่อล้างระยะขอบในด้านบนจนหมด ระยะขอบนอกด้านบนทั้งสองอาจยุบรวมกันในบล็อกปกติ",
+      "ขยายรูปย่อในเครื่องมือนักพัฒนา หากลำดับความสำคัญเท่ากัน `padding: 8px` ที่ตามมาอาจเขียนทับ `padding-left: 32px` ที่ตั้งไว้ ให้เขียนข้อยกเว้นไว้หลังรูปย่อ หากใช้ทั้งด้านเชิงตรรกะและด้านทางกายภาพ ตรวจว่าค่าใดตรงกับด้านเดียวกันในโหมดการเขียนปัจจุบัน",
+      "สำหรับตาราง ให้เลือกเซลล์โดยตรง ระยะขอบในมีผลกับเซลล์ หากใส่ที่แถวหรือกลุ่มแถว ตำแหน่งข้อความจะยังอยู่ที่เดิม"
+    ],
+    "css": ".callout {\n  padding: 8px;\n  padding-left: 32px;\n}\nth, td {\n  padding: 8px 12px;\n}"
+  }
+]

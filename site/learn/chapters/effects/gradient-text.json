@@ -1,0 +1,172 @@
+[
+  {
+    "id": "paint-order",
+    "en": [
+      "Treat the letters as the painting area",
+      "A gradient supplies an image for the heading’s background. The text would usually paint in front of that image. Setting `color: transparent` lets the image show through. Apply `(background-clip:text)` to the same element to confine that paint to the letter shapes. The preview’s rectangular first state isolates what happens before the clip takes effect.",
+      "Keep the words as ordinary heading text. Change the phrase in the inspector and try selecting or copying it. The layout, font metrics and document outline still come from the heading. A duplicate layer of text would have to track every change in wrapping, spelling and font loading."
+    ],
+    "tw": [
+      "用字形界定繪製範圍",
+      "漸層提供標題的背景影像。文字通常會畫在影像前方。設定 `color: transparent` 就能透出影像。在同一元素套用 `(background-clip:text)`，讓背景只畫在字形內。預覽的第一個狀態刻意保留矩形，讓你觀察裁切生效前的結果。",
+      "保留一般的標題文字。在檢查器裡改寫句子，再試著選取或複製。版面配置、字型度量和文件大綱仍由標題決定。若額外複製一層文字，換行、拼字和字型載入有變時都得同步處理。"
+    ],
+    "cn": [
+      "用字形界定绘制区域",
+      "渐变为标题提供背景图像。文字通常会画在图像前方。设置 `color: transparent` 就能透出图像。在同一个元素上应用 `(background-clip:text)`，让背景只画在字形内。预览的第一个状态刻意保留矩形，方便观察裁剪生效前的结果。",
+      "保留普通的标题文本。在检查器里改写句子，再试着选择或复制。布局、字体度量和文档大纲仍由标题决定。若额外复制一层文字，换行、拼写和字体加载发生变化时都得同步处理。"
+    ],
+    "ja": [
+      "文字の形を描画領域にする",
+      "グラデーションは見出しの背景画像になります。通常、文字はその画像より前に描かれます。`color: transparent` を指定すると画像が透けて見えます。同じ要素に `(background-clip:text)` を付けると文字の形の中だけに背景が描かれます。プレビューの最初の長方形は切り取り前の状態を示します。",
+      "見出しの語句は通常のテキストのままにします。インスペクターで書き換え、選択やコピーを試します。レイアウト、フォントのメトリクス、文書のアウトラインは引き続き見出しで決まります。文字を複製して重ねると、折り返し、表記、フォントの読み込みの変化に毎回合わせる必要があります。"
+    ],
+    "ko": [
+      "글자 모양을 그리기 영역으로 쓰기",
+      "그라데이션을 제목의 배경 이미지로 씁니다. 글자는 보통 그 이미지 위에 그려집니다. `color: transparent`를 지정하면 이미지가 비칩니다. 같은 요소에 `(background-clip:text)`를 붙이면 글자 모양 안에만 배경이 그려집니다. 미리보기의 첫 번째 사각형은 클리핑이 적용되기 전의 모습입니다.",
+      "제목의 단어는 일반 텍스트로 둡니다. 검사기에서 문구를 바꾸고 선택하거나 복사해 보세요. 레이아웃, 글꼴 메트릭, 문서 개요는 계속 제목에서 결정됩니다. 글자를 복제해 겹치면 줄바꿈, 철자, 글꼴 로딩이 바뀔 때마다 맞춰야 합니다."
+    ],
+    "th": [
+      "ใช้รูปตัวอักษรเป็นพื้นที่วาด",
+      "การไล่สีทำหน้าที่เป็นภาพพื้นหลังหัวข้อ ปกติข้อความจะวาดทับภาพนี้ เมื่อตั้ง `color: transparent` จะมองเห็นภาพด้านหลัง ใส่ `(background-clip:text)` ที่องค์ประกอบเดียวกันเพื่อให้พื้นหลังแสดงเฉพาะในรูปตัวอักษร สี่เหลี่ยมในสถานะแรกของตัวอย่างแสดงผลก่อนการตัด",
+      "เก็บคำในหัวข้อเป็นข้อความปกติ ลองแก้ข้อความในเครื่องมือตรวจองค์ประกอบแล้วเลือกหรือคัดลอก เลย์เอาต์ เมตริกฟอนต์ และโครงร่างเอกสารยังมาจากหัวข้อ ถ้าซ้อนข้อความอีกชุดต้องคอยปรับตามทุกครั้งที่เปลี่ยนการตัดบรรทัด การสะกด และการโหลดฟอนต์"
+    ]
+  },
+  {
+    "id": "fallback-stack",
+    "en": [
+      "Build two independent fallbacks",
+      "Start with ordinary opaque letters against the intended surface. In a browser that rejects the feature test, this remains the only treatment. Include both clipping and transparency inside the same test so one is never enabled without the other.",
+      "Behind the gradient, set an opaque color that also contrasts with the surrounding surface. If the image layer disappears, the clipped color still fills the letters. Test this by disabling `background-image` alone. A later `background` shorthand can reset both clipping and color, turning the words into an empty rectangle. Inspect the winning declarations after theme overrides."
+    ],
+    "tw": [
+      "準備兩種獨立的備援方式",
+      "先在預定底色上使用一般不透明文字。若瀏覽器未通過功能測試，就只保留這個呈現方式。把裁切和文字透明設定放在同一個測試內，確保兩者一起啟用。",
+      "漸層下方設一個同樣能和周圍底色形成對比的不透明顏色。影像層消失時，裁切後的底色仍能填滿字形。測試時只關閉 `background-image`。後面的 `background` 簡寫可能同時重設裁切和底色，讓整段文字變成空白矩形。套用佈景主題後要檢查最後生效的宣告。"
+    ],
+    "cn": [
+      "准备两种独立的回退方案",
+      "先在预定底色上使用普通的不透明文字。若浏览器未通过特性检测，就只保留这种呈现方式。把裁剪和文字透明设置放在同一个测试中，确保两者一起启用。",
+      "渐变下方设置一个同样能和周围底色形成对比的不透明颜色。图像层消失时，裁剪后的底色仍能填满字形。测试时只关闭 `background-image`。后面的 `background` 简写可能同时重置裁剪和底色，让整段文字变成空白矩形。应用主题后检查最终生效的声明。"
+    ],
+    "ja": [
+      "二段階のフォールバックを用意する",
+      "まず予定した背景に通常の不透明な文字を載せます。機能テストを通らないブラウザーではこの表示だけが残ります。切り取りと文字の透明化を同じテスト内に入れて一緒に有効にします。",
+      "グラデーションの下にも周囲と十分なコントラストのある不透明色を指定します。画像の層が消えても切り取った背景色で文字が埋まります。`background-image` だけを無効にして確認します。後の `background` 一括指定が切り取りと色を両方リセットし、文字が空の長方形に変わることがあります。テーマで上書きした後にどの宣言が適用されたか確認します。"
+    ],
+    "ko": [
+      "독립적인 폴백 두 가지 준비하기",
+      "먼저 예정한 배경 위에 일반 불투명 글자를 놓습니다. 기능 검사를 통과하지 않는 브라우저에서는 이 모양만 남습니다. 클리핑과 투명도 설정을 같은 검사 안에 넣어 항상 함께 적용합니다.",
+      "그라데이션 아래에도 주변과 대비되는 불투명한 색을 지정합니다. 이미지 층이 사라져도 잘린 배경색이 글자를 채웁니다. `background-image`만 끄고 확인하세요. 뒤의 `background` 단축 속성이 클리핑과 배경색을 모두 초기화해 글이 빈 사각형처럼 보일 수 있습니다. 테마가 덮어쓴 뒤 최종 적용된 선언을 확인합니다."
+    ],
+    "th": [
+      "เตรียมค่าสำรองแยกกันสองจุด",
+      "เริ่มจากตัวอักษรทึบปกติบนพื้นสีที่ตั้งใจใช้ เบราว์เซอร์ที่ไม่ผ่านการตรวจฟีเจอร์จะแสดงเพียงแบบนี้ ใส่ทั้งการตัดและการทำข้อความโปร่งใสไว้ในการตรวจเดียวกันเพื่อให้ทำงานพร้อมกันเสมอ",
+      "ใต้ชั้นไล่สี ให้กำหนดสีทึบที่ต่างจากพื้นรอบข้างชัดเจนด้วย แม้ชั้นภาพหายไป สีพื้นหลังที่ถูกตัดยังเติมเต็มตัวอักษร ลองปิดเฉพาะ `background-image` การใช้พร็อพเพอร์ตีแบบย่อ `background` ทีหลังอาจรีเซ็ตทั้งการตัดและสีจนข้อความกลายเป็นสี่เหลี่ยมว่าง หลังใช้ธีมแล้วตรวจการประกาศที่มีผลจริง"
+    ],
+    "css": ".banner {\n  background: white;\n  color: #132642;\n  padding: 1em;\n}\n.banner h2 {\n  width: fit-content;\n  margin: 0;\n  color: #0b4a83;\n  font-size: 2rem;\n  line-height: 1.2;\n  overflow-wrap: anywhere;\n}\n@supports (background-clip: text) {\n  .banner h2 {\n    background-color: #0b4a83;\n    background-image: linear-gradient(90deg, #0b4a83, #8b2d63);\n    background-clip: text;\n    color: transparent;\n  }\n}\n@media print, (forced-colors: active) {\n  .banner h2 {\n    background: none;\n    color: CanvasText;\n  }\n}",
+    "html": "<section class=\"banner\" lang=\"en\">\n  <h2>Autumn workshops</h2>\n</section>",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background-clip"
+  },
+  {
+    "id": "gradient-width",
+    "en": [
+      "Control how much of the gradient is visible",
+      "Consider a short heading in a `600px` column. If it stretches to the full column and its ink spans `150px` at the start, the letters sample roughly the first quarter of a horizontal gradient. The final color can be completely absent from the text. `width: fit-content` brings the far stop closer to the last letter.",
+      "The heading still has a single background when it wraps. A short second line can return to the starting hue. Try widening the window, changing to a longer translation, and switching the font. If several words need independent color sweeps, wrap each phrase in its own styled element."
+    ],
+    "tw": [
+      "控制字形內可見的漸層範圍",
+      "想像一個短標題放在 `600px` 寬的欄位。若標題延展到整欄，文字只占起點的 `150px`，字形就只會取到水平漸層前面約四分之一的顏色。尾端顏色可能完全看不到。用 `width: fit-content` 讓尾端色標更靠近最後一個字。",
+      "標題換行後仍共用同一個背景。第二行較短時，顏色可能又回到起始色調。試著拉寬視窗、切換較長的譯文，再換字型。若多組文字各自需要一段漸層，請將各詞組放在分別套用樣式的元素中。"
+    ],
+    "cn": [
+      "控制字形内可见的渐变范围",
+      "想象一个短标题放在 `600px` 宽的列中。若标题铺满整列，文字只占起点的 `150px`，字形就只会取到水平渐变前面约四分之一的颜色。末端颜色可能完全看不到。用 `width: fit-content` 让末端色标更靠近最后一个字。",
+      "标题换行后仍共用同一个背景。第二行较短时，颜色可能又回到起始色调。试着拉宽窗口、切换较长的译文，再换字体。若多组文字各自需要一段渐变，请把各词组放在分别应用样式的元素中。"
+    ],
+    "ja": [
+      "文字に見えるグラデーションの範囲を調整する",
+      "幅 `600px` の列に短い見出しがあるとします。見出しが列全体に広がり文字が先頭の `150px` に収まれば、横方向のグラデーションの約 4 分の 1 しか使いません。末尾の色が文字に全く現れないこともあります。`width: fit-content` で終点を最後の文字に近づけます。",
+      "折り返しても見出しの背景は一つです。短い 2 行目の色は始点の色合いに戻ることがあります。ウィンドウを広げ、長い翻訳に切り替え、フォントも変えてみます。語句ごとに別のグラデーションを見せる場合は、それぞれを個別に装飾した要素で囲みます。"
+    ],
+    "ko": [
+      "글자에 보이는 그라데이션 범위 조절하기",
+      "너비 `600px`인 열에 짧은 제목이 있다고 합시다. 제목이 열 전체로 늘어나고 글자는 앞쪽 `150px`만 차지하면 가로 그라데이션에서 처음 4분의 1 정도만 보입니다. 끝 색은 글자에 전혀 나타나지 않을 수도 있습니다. `width: fit-content`로 마지막 색 지점을 마지막 글자에 가깝게 둡니다.",
+      "줄바꿈해도 제목의 배경은 하나입니다. 짧은 두 번째 줄은 시작 색조로 돌아갈 수 있습니다. 창을 넓히고 긴 번역으로 바꾸고 글꼴도 바꿔 보세요. 문구마다 별도의 그라데이션이 필요하면 각 문구를 따로 꾸민 요소로 감쌉니다."
+    ],
+    "th": [
+      "ควบคุมช่วงไล่สีที่เห็นในข้อความ",
+      "ลองนึกถึงหัวข้อสั้นในคอลัมน์กว้าง `600px` ถ้าหัวข้อยืดเต็มคอลัมน์แต่ตัวอักษรกินพื้นที่เพียง `150px` แรก จะเห็นสีราวหนึ่งในสี่แรกของการไล่สีแนวนอน สีปลายทางอาจไม่ปรากฏบนข้อความเลย ใช้ `width: fit-content` ดึงจุดสีสุดท้ายให้ใกล้ตัวอักษรสุดท้าย",
+      "เมื่อหัวข้อตัดบรรทัดก็ยังใช้พื้นหลังเดียวกัน บรรทัดที่สองสั้น ๆ อาจกลับไปใช้โทนสีเริ่มต้น ลองขยายหน้าต่าง เปลี่ยนเป็นคำแปลที่ยาวขึ้น และสลับฟอนต์ หากต้องการให้แต่ละวลีไล่สีเอง ให้ครอบแต่ละวลีในองค์ประกอบที่ตกแต่งแยกกัน"
+    ]
+  },
+  {
+    "id": "color-check",
+    "en": [
+      "Check the weakest color",
+      "Against the white banner, the two stops `#0b4a83` and `#8b2d63` have contrast ratios of about 9.05 to 1 and 7.91 to 1. Those numbers describe the endpoints. Check intermediate colors, especially if you add a bright stop in the middle. A gradient that crosses a photo also needs testing against the pixels beneath each part of the text.",
+      "The preview uses different, brighter colors for a large heading. Its blue `#2786ba` against white is about 4.03 to 1. That falls short of the usual WCAG AA minimum of 4.5 to 1 for ordinary small text. Recheck the palette before reusing a display style for captions or body copy."
+    ],
+    "tw": [
+      "找出對比最弱的顏色",
+      "在白色橫幅上，兩個色標 `#0b4a83` 和 `#8b2d63` 的對比約為 9.05 比 1 和 7.91 比 1。這些數字只代表兩端。請檢查中間的顏色，尤其是在中段加上明亮色標時。若漸層文字橫跨照片，還要逐段比對下方的像素。",
+      "預覽的大型標題使用另一組較亮的配色。其中藍色 `#2786ba` 對白色的對比約為 4.03 比 1。這低於一般小字常用的 WCAG AA 最低要求 4.5 比 1。將展示標題的樣式用於圖說或內文前，請重新檢查配色。"
+    ],
+    "cn": [
+      "找出对比最弱的颜色",
+      "在白色横幅上，两个色标 `#0b4a83` 和 `#8b2d63` 的对比约为 9.05 比 1 和 7.91 比 1。这些数字只代表两端。请检查中间的颜色，尤其是在中段添加明亮色标时。若渐变文字横跨照片，还要逐段对比下方的像素。",
+      "预览的大型标题使用另一组较亮的配色。其中蓝色 `#2786ba` 对白色的对比约为 4.03 比 1。这低于普通小字常用的 WCAG AA 最低要求 4.5 比 1。将展示标题的样式用于图注或正文前，请重新检查配色。"
+    ],
+    "ja": [
+      "最も弱い色のコントラストを確かめる",
+      "白いバナーに対して二つのカラーストップ `#0b4a83` と `#8b2d63` のコントラスト比は約 9.05 対 1 と 7.91 対 1 です。この値は両端のものです。特に途中に明るい色を加える場合は中間色も確認します。写真を横切る文字なら、それぞれの位置の背後にあるピクセルとの比較も必要です。",
+      "プレビューの大きな見出しにはもっと明るい別の色を使っています。青の `#2786ba` と白の比は約 4.03 対 1 です。通常サイズの小さな文字に対する WCAG AA の一般的な最低値 4.5 対 1 を下回ります。大見出しの配色をキャプションや本文に使う前に確認し直します。"
+    ],
+    "ko": [
+      "대비가 가장 약한 색 확인하기",
+      "흰 배너 위에서 두 색 지점 `#0b4a83`과 `#8b2d63`의 명암비는 약 9.05 대 1과 7.91 대 1입니다. 이 값은 양 끝에 해당합니다. 특히 가운데 밝은 색을 추가하면 중간색도 확인합니다. 그라데이션 글자가 사진을 가로지르면 글자 각 부분 아래의 픽셀과도 비교해야 합니다.",
+      "미리보기의 큰 제목은 더 밝은 다른 색을 사용합니다. 파란색 `#2786ba`와 흰색의 명암비는 약 4.03 대 1입니다. 일반적인 작은 글자에 적용되는 WCAG AA의 보통 최솟값 4.5 대 1보다 낮습니다. 큰 제목 스타일을 캡션이나 본문에 쓰기 전에 색상표를 다시 확인하세요."
+    ],
+    "th": [
+      "ตรวจสีที่มีความต่างต่ำสุด",
+      "บนแบนเนอร์สีขาว จุดสี `#0b4a83` และ `#8b2d63` มีอัตราส่วนความต่างสีประมาณ 9.05 ต่อ 1 และ 7.91 ต่อ 1 ค่านี้บอกเฉพาะสองปลาย ให้ตรวจสีระหว่างทางด้วย โดยเฉพาะเมื่อเพิ่มจุดสีสว่างตรงกลาง ข้อความไล่สีบนภาพถ่ายต้องเทียบกับพิกเซลใต้ข้อความแต่ละส่วนด้วย",
+      "หัวข้อขนาดใหญ่ในตัวอย่างใช้สีอีกชุดที่สว่างกว่า สีน้ำเงิน `#2786ba` บนสีขาวมีอัตราส่วนประมาณ 4.03 ต่อ 1 ต่ำกว่าเกณฑ์ขั้นต่ำทั่วไปของ WCAG AA ที่ 4.5 ต่อ 1 สำหรับข้อความขนาดเล็กทั่วไป ตรวจชุดสีใหม่ก่อนนำสไตล์หัวข้อใหญ่ไปใช้กับคำบรรยายหรือเนื้อความ"
+    ],
+    "source": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+  },
+  {
+    "id": "missing-letters",
+    "en": [
+      "Recover text in print and forced colors",
+      "Print preview can omit decorative backgrounds. A forced color palette can also remove gradient images. In either case the transparent foreground can leave a blank line. The banner switches back to a system text color and removes the image. Inspect the print result with background graphics disabled, then test forced colors separately.",
+      "If the words still disappear, inspect inherited `-webkit-text-fill-color`. A transparent fill from an older rule can win over an opaque text color. Remove that rule or reset the fill to `currentColor` in the affected mode. Also inspect a nested link, icon and focus outline before applying transparency to a heading that contains controls."
+    ],
+    "tw": [
+      "在列印和強制色彩模式恢復文字",
+      "列印預覽可能省略裝飾背景。強制色彩模式也可能移除漸層影像。兩者都可能因前景透明而留下一行空白。橫幅範例會改回系統文字色並移除影像。關閉背景圖形檢查列印結果，再另外測試強制色彩模式。",
+      "若文字仍消失，請檢查繼承的 `-webkit-text-fill-color`。舊規則帶來的透明填色可能蓋過不透明的文字色。移除該規則，或在受影響的模式下將填色重設為 `currentColor`。標題若包含控制項，套用透明設定前也要檢查內部連結、圖示和焦點外框。"
+    ],
+    "cn": [
+      "在打印和强制颜色模式下恢复文字",
+      "打印预览可能省略装饰背景。强制颜色模式也可能移除渐变图像。两种情况下，透明的前景都可能留下一行空白。横幅示例会改回系统文字色并移除图像。关闭背景图形检查打印结果，再单独测试强制颜色模式。",
+      "若文字仍然消失，检查继承的 `-webkit-text-fill-color`。旧规则带来的透明填色可能盖过不透明的文字色。移除该规则，或在受影响的模式下将填色重置为 `currentColor`。标题若包含控件，应用透明设置前也要检查内部链接、图标和焦点轮廓。"
+    ],
+    "ja": [
+      "印刷と強制カラーで文字を復元する",
+      "印刷プレビューでは装飾用の背景が省略されることがあります。強制カラーでもグラデーション画像が取り除かれることがあります。どちらも前景が透明なままだと空白の行になるおそれがあります。バナーの例ではシステムの文字色に戻し、画像を外します。背景グラフィックを無効にして印刷を確認し、強制カラーも別に試します。",
+      "それでも文字が消える場合は継承した `-webkit-text-fill-color` を調べます。以前のルールの透明な塗りが不透明な文字色より優先されることがあります。そのルールを外すか対象のモードで `currentColor` に戻します。見出しに操作部品がある場合は透明にする前に内側のリンク、アイコン、フォーカス枠も確認します。"
+    ],
+    "ko": [
+      "인쇄와 강제 색상에서 글자 복원하기",
+      "인쇄 미리보기는 장식용 배경을 생략할 수 있습니다. 강제 색상 팔레트도 그라데이션 이미지를 없앨 수 있습니다. 두 경우 모두 전경이 투명하면 빈 줄이 남을 수 있습니다. 배너 예제에서는 시스템 글자색으로 되돌리고 이미지를 없앱니다. 배경 그래픽을 끄고 인쇄 결과를 확인한 다음 강제 색상도 따로 시험합니다.",
+      "그래도 글자가 사라지면 상속된 `-webkit-text-fill-color`를 확인합니다. 기존 규칙의 투명한 채우기 색이 불투명한 글자색보다 우선할 수 있습니다. 해당 규칙을 제거하거나 문제가 생기는 모드에서 채우기 색을 `currentColor`로 되돌립니다. 제목에 컨트롤이 있다면 투명도를 적용하기 전에 내부 링크와 아이콘, 포커스 윤곽선도 확인합니다."
+    ],
+    "th": [
+      "คืนข้อความเมื่อพิมพ์และเมื่อบังคับสี",
+      "ตัวอย่างก่อนพิมพ์อาจละพื้นหลังตกแต่ง โหมดบังคับสีก็อาจเอาภาพไล่สีออก ทั้งสองกรณีอาจเหลือบรรทัดว่างเมื่อสีข้อความโปร่งใส แบนเนอร์ตัวอย่างกลับไปใช้สีข้อความระบบและนำภาพออก ลองปิดกราฟิกพื้นหลังเพื่อตรวจงานพิมพ์แล้วทดสอบโหมดบังคับสีแยกต่างหาก",
+      "ถ้าคำยังหาย ให้ตรวจ `-webkit-text-fill-color` ที่สืบทอดมา สีเติมโปร่งใสจากกฎเก่าอาจมีผลเหนือสีข้อความทึบ ลบกฎนั้นหรือคืนสีเติมเป็น `currentColor` ในโหมดที่มีปัญหา ก่อนทำให้หัวข้อที่มีตัวควบคุมโปร่งใส ให้ตรวจลิงก์ ไอคอน และเส้นโฟกัสภายในด้วย"
+    ],
+    "source": "https://drafts.csswg.org/css-color-adjust/#forced"
+  }
+]

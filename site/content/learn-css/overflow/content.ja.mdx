@@ -1,26 +1,32 @@
 ---
-title: "角丸を保ちながら影が切れるのを防ぐには？"
-description: "影を描画するボックスと内容を切り抜く層を分け、切り抜きを行う祖先を順に確認します。"
+title: "CSS の overflow で切り抜きとスクロールを制御するには"
+description: "visible、hidden、clip、auto、scroll を比較します。角丸のカードで影を残して画像を切り抜き、キーボードですべての操作部に移動できるか確かめます。"
 ---
 import Diagram from '~/site/content/learn-css/components/Diagram.astro'
 import Example from '~/site/content/learn-css/components/Example.astro'
 import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
-外側のカードに角丸と影を指定します。内側のラッパーに角丸を継承させて `overflow: hidden` を指定します。影はカードの外まで広がり、画像は内側で切り抜かれます。
-
 ブロックボックスの `overflow` はパディングボックスを越えた部分の扱いを決めます。両軸とも `visible` なら外側まで描画します。`hidden` と `clip` はどちらも切り取りますが、スクリプトでスクロールできるのは前者です。必要な場合だけバーを出すには `auto`、収まる場合にも要求するには `scroll` を使います。
+
+外側のカードに角丸と影を指定します。内側のラッパーに角丸を継承させて `overflow: hidden` を指定します。影はカードの外まで広がり、画像は内側で切り抜かれます。
 
 ## 最初に切れる境界を探す \{#mechanism\}
 
 各祖先の overflow を一時的に切り替えます。欠けていた縁が戻ったら、そのボックスと `clip-path`、描画の封じ込めを調べます。z-index を上げると描画順は変わりますが、切り抜き範囲は広がりません。
 
-スクロールが必要なカルーセルなら祖先の overflow は残します。スクロール領域の内側にぼかしとオフセットのための余白を取ります。中央だけでなく最初と最後のカードも試してください。
+スクロールが必要なカルーセルなら祖先の overflow は残します。影のぼかしとオフセットを考慮して[スクロール領域の内側に余白を取ります](/learn-css/box-shadow-scroll-cut)。中央だけでなく最初と最後のカードも試してください。
 
 <Diagram lesson="overflow" title="切り抜く位置" alt="左ではカードに密着した祖先が縁で影を切り取ります。右では影の内側で切り抜きます。" caption="ボックスは子を切り抜く場合でも自身の外側の影を描画できます。その影が祖先に切り取られることはあります。" />
 
 ## 試してみる \{#try\}
 
 <Lab client:visible lesson="overflow" title="切り抜く位置" caption="外側のラッパーを visible にすると、画像の角は丸いままで影が縁の外まで広がります。" />
+
+## 輪郭と影を別々に変える \{#two-switches\}
+
+`32px` を選び、曲線を見やすくします。山の絵の下の角を見ながら `hidden` から `visible` に切り替えます。山は同じ曲線の内側に収まり、画像の下の影がドットの背景に広がります。切り替えているのはカード全体をぴったり包む、もう一つ外側の要素です。
+
+外側を visible にしたまま `0px` を選びます。絵の角は直角になり、影も新しい輪郭に従います。次にコード例と同じ半径の `12px` を試します。イラストは切り抜きが分かりやすいように使っています。コードでは単色のブロックを使うので、画像ファイルなしで再現できます。
 
 ## ネイティブ CSS \{#css\}
 
@@ -32,10 +38,168 @@ import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
 <Example lesson="overflow" />
 
-Tab キーでカード内を移動します。フォーカスの輪郭や浮動する操作部品が切れる場合は、切り抜く層の外に出してください。
+カードにリンクやボタンがあれば、Tab キーで順に移動します。フォーカスの輪郭や浮動する操作部品が切れる場合は、切り抜く層の外に出してください。
+
+## 描画のはみ出しとスクロール範囲を区別する \{#ink-or-content\}
+
+幅 160px、高さ 80px のカードに、横 12px、縦 8px ずらしたぼかしなしの影を付けます。影は右と下に出ます。カードをぴったり包む要素を調べると、`clientWidth` も `scrollWidth` も 160px、高さも両方 80px になることがあります。描画だけが外に出る部分をインクオーバーフローと呼びます。スクロールできる距離は 12px 増えません。
+
+外側の幅は 160px のまま、カード自体を 172px に広げます。今度は実際に幅の広い子孫ボックスがあり、`overflow: auto` なら横にスクロールできます。影が切れたときはスクロールバーを追加する前に二つの幅を比べましょう。
+
+```html
+<section class="window"><article>A</article></section>
+```
+
+```css
+.window {
+  width: 160px;
+  overflow: visible;
+}
+
+.window > article {
+  width: 160px;
+  height: 80px;
+  background: #def;
+  color: #234;
+  box-shadow: 12px 8px 0 #345;
+}
+```
+
+[技術資料 · www.w3.org](https://www.w3.org/TR/css-overflow-3/#ink-overflow)
+
+## どのボックスが影を描くか確認する \{#own-shadow\}
+
+ボックスは子をクリップしながら、自分の外側の影を描けます。同じカードに影と `border-radius: 12px` と `overflow: hidden` を指定してみます。中身が画像だけならこれで十分な場合があります。次にカードをぴったり包む要素を作り、そちらに hidden を指定します。影は新しいボックスの子孫が描くものなので、外側の要素が切り取れるようになります。
+
+画像だけを切り抜くなら二層に分けます。縁からはみ出す操作部品は、切り抜く領域と兄弟にできます。半径を再調整する前に、カルーセルやリンク、アニメーションの部品が余分なラッパーを挿入していないか確認します。
+
+## スクロールを指定して hidden と clip を比べる \{#script-scroll\}
+
+高さ 80px のパネルに 180px 分の内容を入れます。開発者ツールでパネルの `scrollTop` を 48 にして値を読み直します。`overflow: hidden` ならスクロールバーが見えなくても 48 が返ります。`clip` ならパネル自身はゼロのままです。子孫にフォーカスを移すと、ホイール操作だけでは分からない移動にも気付けます。
+
+すべての内容を読める必要があるなら `auto` を選びます。長いリストでスクロールバーを隠し、フォーカス移動だけに頼ると操作しにくくなります。[縦方向のフレックスコンテナー内でリストがスクロールしない](/learn-css/flex-scroll-child)場合は、リストを囲む要素の高さが縮められるか確認します。
+
+消えても構わない装飾なら切り抜く方法が適しています。リンク先が見えなくなる場合は構造を変えるか、内容を表示する操作を用意します。
+
+```html
+<div class="crop"><div>A</div></div>
+```
+
+```css
+.crop {
+  height: 80px;
+  overflow: hidden;
+}
+
+.crop > div {
+  height: 180px;
+  background: linear-gradient(#ade, #ace);
+  color: #123;
+}
+```
+
+[技術資料 · www.w3.org](https://www.w3.org/TR/css-overflow-3/#overflow-control)
+
+## 明暗どちらの背景でも影を確認する \{#tone\}
+
+例のカードは幅 192px です。影は下に 6px ずらし、ぼかし半径は 16px、横のずれはゼロです。白地ではよく見える半透明の黒も、濃いグレーの上では見分けにくくなります。カードに `color-scheme: light dark` を指定し、`light-dark()` で使用中の配色に応じて影の濃さを選んでいます。
+
+調査中は不透明な紫に変え、ぼかしをゼロにしてみます。輪郭が明確になるので境界を追いやすくなります。クリップの位置を特定したら、ぼかしと両方の配色を戻します。システム設定を上書きできるページでは特に、実際のテーマ切り替えでも試します。
+
+## 横スクロールの両端でカードの影を守る \{#rail-ends\}
+
+幅 252px の一覧で、112px のカード 3 枚と 16px の溝 2 本は合計 368px です。パディングがないと、最後までスクロールしたところで末尾のカードが右端に付きます。影には右にあと 4px 必要です。溝を広げてもカード同士が離れるだけで、末尾は端に付いたままです。スクロールコンテナーの外にマージンを付けても変わりません。
+
+一覧自体に 12px のパディングを付けます。右端までスクロールしても右と下にくっきりした影が収まる余裕ができます。内幅が 252px でスクロールバーの専用領域がなければ、スクロール幅は 392px、横の最大移動量は 140px です。ぼかした影に変えたら、もう一度両端を確認します。
+
+```html
+<div class="rail" tabindex="0">
+  <b>A</b><b>B</b><b>C</b>
+</div>
+```
+
+```css
+.rail {
+  display: flex;
+  box-sizing: border-box;
+  width: 252px;
+  overflow: auto;
+  gap: 16px;
+  padding: 12px;
+}
+
+.rail > b {
+  flex: 0 0 112px;
+  height: 72px;
+  background: #def;
+  color: #123;
+  box-shadow: 4px 6px 0 #669;
+}
+```
+
+## hidden がフロートを収めていなかったか調べる \{#float-containment\}
+
+`overflow: hidden` を `clip` に替えると親の高さがなくなる場合があります。通常のブロックの中に高さ 64px のフロート画像だけを置いたとします。hidden の場合はブロックが新しい整形コンテキストを作り、自動の高さにフロートを含めます。clip だけだと高さゼロの親から画像がはみ出し、つぶれた領域でクリップされて消えることがあります。
+
+親の中にフロートを独立して収めたいときは `display: flow-root` を指定します。その上で切り取るかどうかを選べます。もともとフロートを親の高さに含めるためだけに overflow を使っていたなら、flow-root と visible の組み合わせで足りることがあります。
+
+```html
+<div class="frame"><div class="thumbnail">A</div></div>
+```
+
+```css
+.frame {
+  display: flow-root;
+  overflow: clip;
+}
+
+.thumbnail {
+  float: left;
+  width: 96px;
+  height: 64px;
+  background: #def;
+  color: #123;
+}
+```
+
+## 必要なクリップ境界を少しだけ外に広げる \{#extend-clip\}
+
+クリップが必要なときは、対応ブラウザーで `overflow-clip-margin` を使うと境界を外側に移せます。祖先に `overflow: clip` を指定し、子に右へ 12px 伸びるぼかしなしの影を付けます。クリップマージンを 8px にすると、祖先の外側 6px の点では影が見え、10px の点はまだ範囲外です。
+
+この実験では `clip` を使います。祖先が `overflow: hidden` の場合、このプロパティで境界は広がりません。使いたい値に対応しているか調べ、実際に描画された端を確認します。既定のクリップ境界でも使えるレイアウトにして、必ず確保したい空間にはパディングを使います。
+
+```html
+<div class="edge"><div>A</div></div>
+```
+
+```css
+.edge {
+  width: 160px;
+  overflow: clip;
+  overflow-clip-margin: 8px;
+}
+
+.edge > div {
+  height: 80px;
+  background: #def;
+  color: #123;
+  box-shadow: 12px 0 0 #345;
+}
+```
+
+[技術資料 · www.w3.org](https://www.w3.org/TR/css-overflow-3/#overflow-clip-margin)
+
+## キーボードでカードを確認する \{#reachable-controls\}
+
+サムネイルの切り抜きと、フォーカスリングが切れる問題は対処が異なります。Tab で最初の操作部品に移り、次のカードから逆向きにもたどります。四方の輪郭がすべて見えるか、ボタンの角が隠れていないか確認します。キーボードのフォーカスが見分けにくくても、マウスでは一部に触れられる場合があります。
+
+操作部品は画像を切り抜く範囲の外に置きます。カードを包むリンクが自分の輪郭を描き、内側の要素が画像をクリップする形にできます。カードが別のスクロールコンテナー内にあるなら、その境界も確認します。フォーカスのあるカードの周りに余裕を設けるか、輪郭がよく見える位置までスクロールできるようにします。
 
 ## 関連する資料 \{#related\}
 
+- [CSS の box-shadow プロパティ](/learn-css/box-shadow)
+- [入れ子の角の半径を合わせる](/learn-css/border-radius)
+- [ブロック整形コンテキスト](/learn-css/formatting-context)
 - [z-index を上げても隠れるのはなぜですか？](/learn-css/z-index)
 - [CSS を学ぶ](/learn-css)
 - [宣言](/reference/rules/declarations)

@@ -6,19 +6,25 @@ import Diagram from '~/site/content/learn-css/components/Diagram.astro'
 import Example from '~/site/content/learn-css/components/Example.astro'
 import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
-要让徽标紧贴卡片一角，可以给卡片设置 `position: relative`，给徽标设置 `position: absolute`。调整卡片尺寸，徽标与角落的距离应当保持不变。
+要让角标紧贴卡片一角，可以给卡片设置 `position: relative`，给角标设置 `position: absolute`。调整卡片尺寸，角标与角落的距离应当保持不变。
 
 ## 判断谁需要保留原来的空间 \{#mechanism\}
 
 普通布局使用 `static`，此时设置偏移量不起作用。`relative` 允许盒子偏移，同时保留原来的空间。`sticky` 也保留空间，滚动到指定阈值时才调整位置。
 
-需要叠在内容上且不占据常规流空间的元素可用 `absolute`。它会寻找最近的、能建立绝对定位包含块的祖先。希望控件固定在视口内时可用 `fixed`。应用了变换的祖先也能成为它的包含块。如果控件随页面滚走，请检查这些祖先。
+需要叠在内容上且不占据常规流空间的元素可用 `absolute`。它会寻找最近的、能建立绝对定位包含块的祖先。希望控件固定在视口内时可用 `fixed`。[应用了变换的祖先也能成为它的包含块](/learn-css/fixed-inside-transform)。如果控件随页面滚走，请检查这些祖先。
 
 <Diagram lesson="position" title="B 相对哪个盒子定位？" alt="当 A 为 static 时，B 在外框的右上角。把 A 改成 relative 后，B 移到了 A 的右上角。" caption="两处偏移量仍是 8px，只有包含块发生了变化。" />
 
 ## 动手试一试 \{#try\}
 
 <Lab client:visible lesson="position" title="B 相对哪个盒子定位？" caption="把 A 改为 relative。注意外框没动，B 却移动了。" />
+
+## 改变宽度，保持偏移量不变 \{#move-anchor\}
+
+让 A 保持 `static`，先选 128px，再选 208px。A 从中央向两侧变宽。B 则停在标有 `relative` 的外框角落。从标记结构看，B 是 A 的子元素，但在这个状态下，A 没有为它建立定位基准。
+
+把 A 改成 `relative`，再调一次宽度。B 现在会跟着 A 的右上角。A 保持居中，所以宽度增加 80px，右边缘就向右移动 40px。B 与这条边的距离仍是 8px。如果应用里移动的是另一个盒子，先沿着祖先元素向上查找。
 
 ## 原生 CSS \{#css\}
 
@@ -30,10 +36,181 @@ import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
 <Example lesson="position" />
 
-换上一个长标题。如果徽标挡住文字，请为它预留空间，或用 Flexbox 让两者都留在常规流中。
+换上一个长标题。如果角标挡住文字，请为它预留空间，或用 Flexbox 让两者都留在常规流中。
+
+## 比较常规流中的三个盒子 \{#reserved-space\}
+
+把 A、B、C 从上往下排列，每个高 32px，没有外边距。给 B 设置 `top: 12px`。在静态定位下，B 仍从 32px 开始。把 B 改成 `relative`，画面上的上边缘移到 44px，但 C 还是从 64px 开始。父元素仍高 96px。B 底部的 12px 会和 C 的开头重叠。
+
+只把定位方式改成 `absolute`。B 脱离常规流，起点距已定位父元素的上边缘 12px。C 上移到 32px。现在父元素只高 64px。如果角标需要为自己的文字预留空间，父元素高度的变化就提示你，可以考虑让它留在常规流中。
+
+```html
+<div class="stack"><div>A</div><div class="pin">B</div><div>C</div></div>
+```
+
+```css
+.stack { position: relative; }
+.stack > div { height: 32px; }
+.stack > .pin {
+  position: relative;
+  top: 12px;
+  background: rgb(80 144 224 / 25%);
+}
+```
+
+## 从边框内侧开始测量 \{#padding-reference\}
+
+普通的已定位块通常会用内边距盒作为绝对定位的包含块。卡片总宽 240px，边框 4px，内边距 16px。角标没有外边距，设置 `right: 8px`，它的右边缘距离卡片最外侧就是 12px。这是 4px 边框加上 8px 偏移。角标可以落在内边距区域里。
+
+改成 `right: 10%`。内边距盒宽 232px，偏移约为 23.2px。现在距离最外缘约 27.2px。如果设计稿从文字栏开始测量，就要把内边距算进去，或者另外加一个内层作为定位基准。
+
+```html
+<article class="card">A <span class="badge">B</span></article>
+```
+
+```css
+.card {
+  box-sizing: border-box;
+  position: relative;
+  width: 240px;
+  border: 4px solid;
+  padding: 16px;
+}
+
+.badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+}
+```
+
+[技术资料 · www.w3.org](https://www.w3.org/TR/css-position-3/#def-cb)
+
+## 绝对定位的项目看起来没动？ \{#auto-insets\}
+
+B 夹在两个块级兄弟元素之间。把它设成绝对定位，移除所有偏移设置。在这种简单的块布局里，浏览器会根据 B 原本会排在哪里推算出一个静态位置。B 看起来可能仍在 A 正下方。这时要看 C。它的上边缘已经上移，所以即使 B 看似没动，也可能遮住 C。
+
+明确设置 `top: 0`，观察 B 移到父元素顶部。再移除这条声明，把父元素改为网格或弹性容器。布局模式和对齐方式都可能影响静态位置。如果依靠这个默认行为把图标放在角落，以后改变布局就容易让图标错位。
+
+## 用两侧偏移决定宽度 \{#opposing-edges\}
+
+要让图注横跨图片，可以在普通非替换块上设置 `left: 16px` 和 `right: 24px`，宽度保持自动。包含块宽 240px，没有外边距或其他限制时，图注的外框宽度是 200px。包住图片的容器变宽，图注也会跟着变宽，两侧仍留出相同距离。
+
+让图注保持没有内边距和边框，再加上 `width: 48px`。这三个指定尺寸不可能同时成立。在水平从左到右的容器里，使用默认对齐方式时，左侧优先，盒子从 16px 开始。包含块改为从右到左时，右侧优先，盒子的左边缘距左侧 168px。
+
+```html
+<div class="photo"><span>A</span></div>
+```
+
+```css
+.photo {
+  position: relative;
+  width: 240px;
+  height: 120px;
+}
+
+.photo > span {
+  position: absolute;
+  left: 16px;
+  right: 24px;
+  bottom: 8px;
+  background: silver;
+  color: #222;
+}
+```
+
+[技术资料 · www.w3.org](https://www.w3.org/TR/css-position-3/#abspos-layout)
+
+## 固定在角落，还是跟随行尾？ \{#direction-aware\}
+
+标题末尾的通知数量，可能需要随文档方向换边。把物理偏移换成 `inset-block-start: 8px` 和 `inset-inline-end: 8px`，再给卡片设 `dir="rtl"`。在水平书写时，角标现在靠近左上角。方向改回 `ltr`，角标又回到右上角。
+
+如果标记指向照片右侧的某个位置，所有语言版本可能都要保留在那里。这种设计就保留 `right`。测试逻辑方向的写法时，先移除原来的物理声明。否则可能无意中同时指定相对的两侧，或者让两条声明争用同一条边。
+
+## 为什么固定按钮会跟着面板滚走？ \{#fixed-descendant\}
+
+把固定定位的按钮放进普通卡片，再滚动文档。卡片只设置 `relative`，不会接管按钮的定位。设置 `top: 8px` 时，按钮会留在视口上边缘附近。接着给卡片加上 `transform: translateY(0)`。虽然没有移动任何像素，这个值仍会为固定定位的后代建立包含块。卡片滚出视口时，按钮也可能一起离开。
+
+在开发者工具中暂时关掉变换。如果按钮跳回原位，就要决定它应该属于哪一层。全页共用的操作可以移到应用变换的子树之外。如果操作本来就该留在卡片内，用绝对定位的子元素通常更容易表达这层关系。
+
+```html
+<article class="story">A <button type="button">B</button></article>
+```
+
+```css
+.story {
+  position: relative;
+  transform: translateY(0);
+  width: 240px;
+  min-height: 150vh;
+}
+
+.story > button {
+  position: fixed;
+  top: 8px;
+  right: 8px;
+}
+```
+
+[技术资料 · www.w3.org](https://www.w3.org/TR/css-transforms-1/#transform-rendering)
+
+## 居中时，两组百分比分别看哪个盒子？ \{#two-percentages\}
+
+卡片宽 240px、高 120px。角标没有外边距时，`left: 50%` 和 `top: 50%` 会把它的左上角放在水平 120px、垂直 60px 的位置。[角标中心仍在卡片中心的右下方](/learn-css/absolute-lost-center)。这组偏移百分比以包含块的尺寸为基准。
+
+普通 HTML 角标宽 48px、高 32px 时，`translate(-50%, -50%)` 会让它左移 24px、上移 16px。这组百分比看的是角标自己的变换参考盒。它的左上角现在位于水平 96px、垂直 44px。如果角标还有动画在使用 transform，请确认最终样式同时保留了两种变换。
+
+```html
+<div class="cover"><span>B</span></div>
+```
+
+```css
+.cover {
+  position: relative;
+  width: 240px;
+  height: 120px;
+}
+
+.cover > span {
+  position: absolute;
+  width: 48px;
+  height: 32px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+```
+
+## 判断角标能否覆盖内容 \{#long-labels\}
+
+把一位数的角标换成“等待确认”这类较长的本地化状态文字。试试占两行的标题，再放大字号。如果两段文字都传递信息，就要确保能同时看清。只有知道角标最宽会占多少时，才适合用固定内边距预留一条空间。
+
+如果标题和状态都可能变长，可以采用下面的换行布局。两者都留在常规流中。状态可以单独排到下一行，过长的标识符也能在盒子内断行。地图标记等确实需要叠放的设计，再考虑绝对定位。标记如果同时是控件，还要确认键盘焦点清晰可见。
+
+```html
+<div class="summary">
+  <strong>Order 1634</strong>
+  <span>Waiting for confirmation</span>
+</div>
+```
+
+```css
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+```
 
 ## 延伸阅读 \{#related\}
 
+- [CSS inset 属性](/learn-css/inset)
+- [CSS inset-inline-end 属性](/learn-css/inset-inline-end)
+- [层叠上下文如何影响 z-index](/learn-css/z-index)
 - [为什么 position sticky 不生效？](/learn-css/sticky)
 - [学习 CSS](/learn-css)
 - [声明](/reference/rules/declarations)

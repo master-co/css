@@ -1,0 +1,121 @@
+[
+  {
+    "id": "choose-a-fit",
+    "keys": [
+      "stretch",
+      "round",
+      "repeat",
+      "space"
+    ],
+    "en": [
+      "Choose what happens at the ends",
+      "Stretch a single strip from corner to corner. A smooth gradient tolerates the change in proportions. A row of circles can turn into ovals.",
+      "Keep whole copies and resize their length to fit. This is useful for a dashed frame where half a dash at either corner would stand out.",
+      "Center one tile and continue on both sides at the same scale. The edge can end partway through a tile. Use a pattern that joins cleanly where two copies meet.",
+      "Ask for complete tiles with equal gaps before, between and after them. A very short side may have no room for a complete tile. Check the top edge in your browser. If a short dark stripe touches the pale right corner, the browser has drawn part of an extra tile."
+    ],
+    "tw": [
+      "決定兩端的處理方式",
+      "把單一長條從一個角拉伸到另一個角。平滑的漸層通常能接受比例改變，一排圓點卻可能變成橢圓。",
+      "保留完整的圖案，調整每份圖案的長度來填滿邊框。虛線框若在兩角只剩半截虛線會很顯眼，這時就適合使用。",
+      "把一份圖案置中，再以相同比例往兩側重複。兩端可能停在圖案中間。選擇頭尾能自然銜接的圖案。",
+      "要求完整的圖案，在最前、圖案之間和最後留下均等空隙。太短的邊可能連一份完整圖案都放不下。在瀏覽器中觀察頂邊。若有一小段深色條紋緊貼淺色的右上角，就表示瀏覽器多畫了半截圖案。"
+    ],
+    "cn": [
+      "决定两端的处理方式",
+      "把一条图案从一个角拉伸到另一个角。平滑的渐变通常能接受比例变化，一排圆点却可能变成椭圆。",
+      "保留完整的图案，调整每份图案的长度来填满边框。如果虚线框在两角只剩半截虚线会很显眼，就适合用这个值。",
+      "把一份图案居中，再以相同比例向两侧重复。两端可能停在图案中间。选择首尾能自然衔接的图案。",
+      "要求完整的图案，在最前、图案之间和最后留下均等空隙。太短的边可能连一份完整图案都放不下。在浏览器中观察顶边。如果有一小段深色条纹紧贴浅色的右上角，说明浏览器多画了部分图案。"
+    ],
+    "ja": [
+      "両端の処理を選ぶ",
+      "1 本の帯を角から角まで引き伸ばします。滑らかなグラデーションなら比率の変化が目立ちにくい一方、丸を並べた模様では丸が楕円になることがあります。",
+      "模様を途中で切らずに長さを調整して収めます。両端で線が半端に切れると目立つ破線の枠に向いています。",
+      "1 枚を中央に置き、同じ倍率のまま左右に繰り返します。端では模様が途中で切れることがあります。隣の模様と自然につながる画像を選びます。",
+      "完全な模様を並べ、先頭、模様の間、末尾に均等な空きを取る指定です。短すぎる辺には 1 枚も収まらない場合があります。ブラウザーで上辺を見てください。右上の薄い色の角に短い濃色の帯が接していたら、余分なタイルの一部が描かれています。"
+    ],
+    "ko": [
+      "양 끝을 처리하는 방법 선택하기",
+      "조각 하나를 모서리에서 모서리까지 늘립니다. 부드러운 그라데이션은 비율이 바뀌어도 자연스럽지만 원형 무늬는 타원으로 변할 수 있습니다.",
+      "온전한 무늬만 들어가도록 각 무늬의 길이를 조절합니다. 모서리 옆에서 선이 반쯤 잘리면 눈에 띄는 파선 테두리에 적합합니다.",
+      "타일 한 장을 가운데 놓고 같은 배율로 양쪽에 반복합니다. 양 끝에서는 타일 중간이 잘릴 수 있습니다. 두 장이 맞닿는 곳이 자연스럽게 이어지는 무늬를 선택하세요.",
+      "온전한 타일을 놓고 앞뒤와 사이에 같은 간격을 두도록 요청합니다. 변이 너무 짧으면 한 장도 들어가지 않을 수 있습니다. 브라우저에서 윗변을 보세요. 오른쪽 위의 옅은 색 모서리에 짧고 진한 색 띠가 붙어 있다면 타일 한 장의 일부가 더 그려진 것입니다."
+    ],
+    "th": [
+      "เลือกวิธีจัดการปลายทั้งสองข้าง",
+      "ยืดแถบเดียวจากมุมถึงมุม การไล่สีแบบเรียบมักดูดีแม้สัดส่วนเปลี่ยน แต่ลายวงกลมอาจถูกยืดเป็นวงรี",
+      "เก็บลายให้ครบทุกชิ้นแล้วปรับความยาวแต่ละชิ้นให้พอดี เหมาะกับกรอบเส้นประที่เส้นขาดครึ่งใกล้มุมแล้วดูสะดุดตา",
+      "วางลายหนึ่งชิ้นตรงกลางแล้วทำซ้ำออกไปทั้งสองด้านด้วยสัดส่วนเดิม ปลายขอบอาจตัดกลางลาย ควรเลือกลายที่ต่อกันได้สนิท",
+      "ขอให้วางลายเต็มชิ้นและเว้นช่องเท่า ๆ กันก่อนชิ้นแรก ระหว่างชิ้น และหลังชิ้นสุดท้าย ด้านที่สั้นมากอาจใส่ลายเต็มชิ้นไม่ได้เลย ลองดูขอบบนในเบราว์เซอร์ ถ้ามีแถบสีเข้มสั้น ๆ ติดกับมุมขวาบนสีอ่อน แสดงว่าเบราว์เซอร์วาดลายเพิ่มมาอีกส่วนหนึ่ง"
+    ]
+  },
+  {
+    "id": "count-the-tiles",
+    "en": [
+      "Predict how many tiles fit",
+      "Measure the space between the corners. With `box-sizing: content-box` the example has a 188px border box, and two 10px corners leave 168px for the top edge. Before counting tiles, the browser scales that strip proportionally to the required 10px height.",
+      "Suppose the scaled strip is 36px long. Four copies use 144px, five use 180px. With `round`, five is the closest count, so each copy takes `168 / 5` or 33.6px. With `space` the intended layout keeps four copies and splits the remaining 24px into five gaps of 4.8px."
+    ],
+    "tw": [
+      "預估可以排幾份圖案",
+      "量出兩個角之間的距離。範例採用 `box-sizing: content-box`，邊框盒寬 188px，扣掉兩個 10px 的角，上邊還有 168px。計算份數前，瀏覽器會先把長條按比例縮放到需要的 10px 高。",
+      "假設縮放後的長條長 36px。四份占 144px，五份占 180px。使用 `round` 時，五份最接近，因此每份長 `168 / 5`，也就是 33.6px。依照 `space` 的規則則保留四份，剩下的 24px 分成五個 4.8px 的空隙。"
+    ],
+    "cn": [
+      "估算能排几份图案",
+      "量出两个角之间的距离。示例采用 `box-sizing: content-box`，边框盒宽 188px，扣除两个 10px 的角，上边还剩 168px。计算份数之前，浏览器先将条带按比例缩放到需要的 10px 高。",
+      "假设缩放后的条带长 36px。四份占 144px，五份占 180px。使用 `round` 时，五份最接近，所以每份长 `168 / 5`，也就是 33.6px。按照 `space` 的规则则保留四份，剩下的 24px 分成五个 4.8px 的空隙。"
+    ],
+    "ja": [
+      "タイルの枚数を予測する",
+      "角と角の間を測ります。例の `box-sizing: content-box` ではボーダーボックスの幅は 188px です。両端の角を 10px ずつ引くと上辺に 168px 残ります。枚数を決める前に、ブラウザーは帯の縦横比を保って必要な高さの 10px に合わせます。",
+      "調整後の帯が長さ 36px なら、4 枚で 144px、5 枚で 180px です。`round` では最も近い 5 枚になり、1 枚の長さは `168 / 5` で 33.6px です。`space` の規則では 4 枚を残し、余った 24px を 4.8px ずつ 5 か所に分けます。"
+    ],
+    "ko": [
+      "들어갈 타일 수 예측하기",
+      "두 모서리 사이를 재세요. 예제처럼 `box-sizing: content-box`를 쓸 때 테두리 상자 너비는 188px입니다. 10px인 모서리 두 개를 빼면 위쪽 변에 168px이 남습니다. 개수를 정하기 전에 브라우저는 띠의 비율을 유지하며 필요한 높이인 10px에 맞춥니다.",
+      "조절한 띠의 길이가 36px이라면 네 장은 144px, 다섯 장은 180px입니다. `round`에서는 다섯 장이 가장 가까워서 한 장 길이가 `168 / 5`인 33.6px이 됩니다. `space` 규칙에 따르면 네 장을 남기고 여분 24px을 다섯 곳에 4.8px씩 나눕니다."
+    ],
+    "th": [
+      "คำนวณจำนวนชิ้นที่วางได้",
+      "วัดระยะระหว่างสองมุม ตัวอย่างนี้ใช้ `box-sizing: content-box` จึงได้กล่องรวมขอบกว้าง 188px หักมุมสองข้างข้างละ 10px จะเหลือขอบบนยาว 168px ก่อนนับจำนวนชิ้น เบราว์เซอร์จะปรับแถบตามสัดส่วนให้สูง 10px ตามที่กำหนด",
+      "สมมติว่าปรับแล้วแถบยาว 36px สี่ชิ้นใช้ 144px ห้าชิ้นใช้ 180px เมื่อใช้ `round` จำนวนที่ใกล้ที่สุดคือห้าชิ้น แต่ละชิ้นจึงยาว `168 / 5` หรือ 33.6px ตามกฎของ `space` จะเก็บไว้สี่ชิ้นแล้วแบ่งพื้นที่ที่เหลือ 24px เป็นห้าช่อง ช่องละ 4.8px"
+    ],
+    "source": "https://drafts.csswg.org/css-backgrounds/#border-image-process"
+  },
+  {
+    "id": "control-each-axis",
+    "en": [
+      "Separate the two directions",
+      "For a ticket with a repeating horizontal pattern and uninterrupted side rails, use `round stretch`. The first keyword controls horizontal tiling, the second vertical tiling. If the slice includes `fill`, the center follows both settings. The corners always fit their own rectangles.",
+      "Apply `(border-image-repeat:round_stretch)` to the ticket in Master CSS. Resize the ticket in one direction at a time. If the number of horizontal repeats changes when you make it taller, inspect the source dimensions. A percentage cut from a generated gradient changes height with the box, which changes the scale of each strip."
+    ],
+    "tw": [
+      "分開控制兩個方向",
+      "票券上下有重複圖案、左右需要連續直線時，使用 `round stretch`。第一個關鍵字控制水平重複，第二個控制垂直重複。切片若包含 `fill`，中央就會同時套用這兩個設定。四個角則各自填滿所屬的矩形。",
+      "使用 Master CSS 時，把 `(border-image-repeat:round_stretch)` 加在票券上。一次只調整一個方向的尺寸。若增加高度卻改變了水平方向的重複次數，請檢查來源尺寸。漸層依盒子大小產生，按百分比切出的長條高度也跟著變，進而改變每條的縮放比例。"
+    ],
+    "cn": [
+      "分开控制两个方向",
+      "票券上下有重复图案、左右需要连续直线时，使用 `round stretch`。第一个关键字控制水平重复，第二个控制垂直重复。切片如果包含 `fill`，中央会同时应用这两个设置。四个角则各自填满所属的矩形。",
+      "使用 Master CSS 时，把 `(border-image-repeat:round_stretch)` 加在票券上。一次只调整一个方向的尺寸。如果增加高度却改变了水平方向的重复次数，请检查来源尺寸。渐变依据盒子大小生成，按百分比切出的条带高度也跟着变，进而改变每条的缩放比例。"
+    ],
+    "ja": [
+      "2 方向を別々に指定する",
+      "上下の模様を繰り返し、左右を途切れない線にしたいチケットには `round stretch` を使います。最初のキーワードが横方向、次が縦方向の繰り返しです。切り分けの指定に `fill` があれば中央には両方が効きます。四隅はそれぞれの長方形に収まります。",
+      "Master CSS ではチケットに `(border-image-repeat:round_stretch)` を付けます。縦と横を別々に変えて試します。高さを増やして横の繰り返し回数が変わる場合は元画像の寸法を確認します。生成されたグラデーションを割合で切ると、帯の高さがボックスに応じて変わり、帯の拡大率にも影響します。"
+    ],
+    "ko": [
+      "두 방향을 따로 제어하기",
+      "위아래에 반복 무늬를 넣고 양옆에는 끊기지 않는 선을 쓰는 티켓이라면 `round stretch`를 사용하세요. 첫 키워드는 가로 반복, 두 번째는 세로 반복을 정합니다. 조각을 자를 때 `fill`을 지정했다면 중앙에는 둘 다 적용됩니다. 모서리는 각각의 사각형에 맞춰집니다.",
+      "Master CSS에서는 티켓에 `(border-image-repeat:round_stretch)`를 적용합니다. 한 번에 한 방향으로만 크기를 바꾸세요. 높이를 늘렸는데 가로 반복 횟수가 바뀐다면 원본 크기를 확인합니다. 생성한 그라데이션을 백분율로 자르면 상자에 따라 띠의 높이도 변해서 각 띠의 배율이 달라집니다."
+    ],
+    "th": [
+      "ควบคุมสองทิศทางแยกกัน",
+      "สำหรับตั๋วที่มีลายซ้ำด้านบนล่างและเส้นต่อเนื่องด้านข้าง ใช้ `round stretch` คำแรกควบคุมการทำซ้ำแนวนอน คำที่สองควบคุมแนวตั้ง ถ้าแบ่งส่วนภาพโดยใส่ `fill` ตรงกลางจะใช้ทั้งสองค่า ส่วนมุมจะพอดีกับกรอบสี่เหลี่ยมของแต่ละมุมเสมอ",
+      "ใน Master CSS ใส่ `(border-image-repeat:round_stretch)` บนตั๋ว ลองเปลี่ยนขนาดทีละทิศทาง ถ้าเพิ่มความสูงแล้วจำนวนลายซ้ำแนวนอนเปลี่ยน ให้ตรวจขนาดภาพต้นทาง เมื่อตัดภาพไล่สีด้วยเปอร์เซ็นต์ ความสูงแถบจะเปลี่ยนตามกล่อง ทำให้อัตราขยายของแต่ละแถบเปลี่ยนด้วย"
+    ],
+    "classes": "(border-image-repeat:round_stretch)"
+  }
+]

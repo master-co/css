@@ -8,13 +8,19 @@ To pin a badge to a card, give the card `position: relative` and the badge `posi
 
 Use `static` for normal flow. Insets have no effect. With `relative`, the original space remains even when an inset moves the box. With `sticky`, the box keeps its space and shifts once it reaches a scroll threshold.
 
-Use `absolute` for an overlay that needs no space of its own in the flow. It uses its nearest ancestor that establishes an absolute containing block. Use `fixed` for a viewport control. A transformed ancestor can become its containing block, so check the ancestors if it scrolls away.
+Use `absolute` for an overlay that needs no space of its own in the flow. It uses its nearest ancestor that establishes an absolute containing block. Use `fixed` for a viewport control. [A transformed ancestor can become its containing block](/learn-css/fixed-inside-transform), so check the ancestors if it scrolls away.
 
 <Diagram lesson="position" title="Which box anchors B?" alt="With A static, B sits in the top right of the outer frame. With A relative, B moves inside A." caption="The offsets stay at 8px. Only the containing block changes." />
 
 ## Try it \{#try\}
 
 <Lab client:visible lesson="position" title="Which box anchors B?" caption="Switch A to relative. Watch B move while the outer frame stays put." />
+
+## Change the width without changing the inset \{#move-anchor\}
+
+Leave A on `static` and select 128px, then 208px. A grows from its center. B stays at the same corner of the outer frame, the box labeled `relative`. B is a child of A in the markup, but A does not establish its positioning reference in this state.
+
+Select `relative` for A and repeat the width change. B now follows the top right corner of A. When the width increases by 80px, that edge moves 40px to the right because A remains centered. The gap from B to that edge is still 8px. If you see a different box move in your application, start with the ancestor chain.
 
 ## Native CSS \{#css\}
 
@@ -28,8 +34,179 @@ With the preset, each of the five keywords is also a class. Put `relative` on A,
 
 Try a long title. Reserve room for the badge if it covers text, or keep both items in the flow with Flexbox.
 
+## Compare three boxes in normal flow \{#reserved-space\}
+
+Stack A, B and C with a height of 32px each and no margins. Give B `top: 12px`. With static positioning B still starts at 32px. Switch B to `relative`. Its painted top moves to 44px, but C starts at 64px as before. The parent is still 96px tall. The lower 12px of B now overlap the beginning of C.
+
+Change only the positioning mode to `absolute`. B leaves the flow and starts 12px below the top of its positioned parent. C moves up to 32px. The parent now measures 64px. When a badge must reserve space for its own label, this change in the parent’s height is a signal to consider an in-flow layout.
+
+```html
+<div class="stack"><div>A</div><div class="pin">B</div><div>C</div></div>
+```
+
+```css
+.stack { position: relative; }
+.stack > div { height: 32px; }
+.stack > .pin {
+  position: relative;
+  top: 12px;
+  background: rgb(80 144 224 / 25%);
+}
+```
+
+## Measure from the inside of the border \{#padding-reference\}
+
+A plain positioned block usually supplies its padding box as the absolute containing block. Give the card a total width of 240px, a 4px border and 16px of padding. With `right: 8px` and no margins, the right edge of the badge is 12px from the outside of the card. That is 4px of border plus the 8px inset. The badge can sit over the padding.
+
+Switch to `right: 10%`. The padding box is 232px wide, so the inset is about 23.2px. The distance to the outer edge is now about 27.2px. If your design measures from the text column instead, account for the padding or anchor a separate inner wrapper.
+
+```html
+<article class="card">A <span class="badge">B</span></article>
+```
+
+```css
+.card {
+  box-sizing: border-box;
+  position: relative;
+  width: 240px;
+  border: 4px solid;
+  padding: 16px;
+}
+
+.badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+}
+```
+
+[Technical source · www.w3.org](https://www.w3.org/TR/css-position-3/#def-cb)
+
+## An absolute item can appear to stay in place \{#auto-insets\}
+
+Remove all the insets from an absolutely positioned B between two block siblings. In this simple block layout, the browser uses a static position based on where B would have gone in the flow. B may still appear just below A. The clue is C. Its top has moved up, so it can be covered by B even when B seems unchanged.
+
+Set `top: 0` explicitly and watch B move to the parent’s top. Now remove it and change the layout of the parent to a grid or a flex container. The layout mode and alignment can affect the static position. Relying on this default to place an icon in a corner makes the icon sensitive to a later layout change.
+
+## Let two edges determine the width \{#opposing-edges\}
+
+To stretch a caption across an image, give an ordinary non-replaced block `left: 16px` and `right: 24px` and leave the width automatic. In a 240px containing block with no margins or extra constraints, the caption’s outer width is 200px. Its box grows as the image wrapper widens. The two insets continue to reserve the same space.
+
+Add `width: 48px` with no padding or border on the caption. All three requested distances cannot hold. Under default alignment in a horizontal left-to-right container, the left edge wins. The box begins at 16px. With a right-to-left containing block, the right edge wins and the box begins at 168px from the left.
+
+```html
+<div class="photo"><span>A</span></div>
+```
+
+```css
+.photo {
+  position: relative;
+  width: 240px;
+  height: 120px;
+}
+
+.photo > span {
+  position: absolute;
+  left: 16px;
+  right: 24px;
+  bottom: 8px;
+  background: silver;
+  color: #222;
+}
+```
+
+[Technical source · www.w3.org](https://www.w3.org/TR/css-position-3/#abspos-layout)
+
+## Choose a physical corner or the end of a line \{#direction-aware\}
+
+A notification count beside the last word of a title may need to swap sides when the document direction changes. Replace the physical offsets with `inset-block-start: 8px` and `inset-inline-end: 8px`. Set `dir="rtl"` on the card. In horizontal writing, the badge now sits near the top left. Change the direction back to `ltr` and it returns to the top right.
+
+A marker attached to the right edge of a photograph may need to stay there in every locale. Keep `right` for that design. When testing a logical replacement, remove the old physical declaration first. Otherwise you may accidentally set both opposing edges or have two declarations compete for the same edge.
+
+## Why a fixed button scrolls with a panel \{#fixed-descendant\}
+
+Place a fixed button inside a normal card and scroll the document. A `relative` card by itself does not capture that button. At `top: 8px` the button stays near the viewport edge. Now add `transform: translateY(0)` to the card. The transform moves no pixels, yet its value establishes a containing block for fixed descendants. Scrolling the card past the top can carry the button away.
+
+Temporarily turn the transform off in developer tools. If the button snaps back, decide who should own it. Put a page-wide action outside the transformed subtree. For an action meant to stay inside the card, an absolutely positioned child often states the intended relationship more clearly.
+
+```html
+<article class="story">A <button type="button">B</button></article>
+```
+
+```css
+.story {
+  position: relative;
+  transform: translateY(0);
+  width: 240px;
+  min-height: 150vh;
+}
+
+.story > button {
+  position: fixed;
+  top: 8px;
+  right: 8px;
+}
+```
+
+[Technical source · www.w3.org](https://www.w3.org/TR/css-transforms-1/#transform-rendering)
+
+## Center a badge using two reference boxes \{#two-percentages\}
+
+On a 240px by 120px card, `left: 50%` and `top: 50%` place the badge’s top left corner at 120px and 60px when there are no margins. [The badge’s center is still below and to the right of the card center](/learn-css/absolute-lost-center). The percentages in these insets refer to the dimensions of the containing block.
+
+For an ordinary HTML badge measuring 48px by 32px, `translate(-50%, -50%)` shifts it left by 24px and up by 16px. Those percentages use the badge’s own transform reference box. Its top left corner is now at 96px and 44px. If the badge shares a transform with an animation, make sure both operations survive in the final style.
+
+```html
+<div class="cover"><span>B</span></div>
+```
+
+```css
+.cover {
+  position: relative;
+  width: 240px;
+  height: 120px;
+}
+
+.cover > span {
+  position: absolute;
+  width: 48px;
+  height: 32px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+```
+
+## Decide whether the badge can overlap \{#long-labels\}
+
+Replace a one-digit badge with a translated status such as “Waiting for confirmation”. Test a title that reaches a second line and increase the text size. If both pieces carry information, their boxes must stay readable together. Reserving a fixed strip with padding works only when you know how wide the badge can become.
+
+For a title and status that can both grow, use the wrapping arrangement below. Each remains in the flow. The status can move to its own line, and a long identifier can break inside its box. Keep absolute positioning for a genuinely overlapping design, such as a marker on a map. Check keyboard focus visibility when the marker is also a control.
+
+```html
+<div class="summary">
+  <strong>Order 1634</strong>
+  <span>Waiting for confirmation</span>
+</div>
+```
+
+```css
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+```
+
 ## Related reading \{#related\}
 
+- [CSS inset](/learn-css/inset)
+- [CSS inset-inline-end](/learn-css/inset-inline-end)
+- [How stacking contexts affect z-index](/learn-css/z-index)
 - [Why is position sticky not working?](/learn-css/sticky)
 - [Learn CSS](/learn-css)
 - [Declarations](/reference/rules/declarations)

@@ -1,30 +1,34 @@
 ---
 title: "学习 CSS"
-description: "先用原生 CSS 解决布局问题，再对照实现同一效果的 Master CSS 标记和编译后的声明。"
+description: "查阅 260 个 CSS 属性，动手排查布局问题，对照原生 CSS、Master CSS 类名和实际编译结果。"
 ---
+import Contents from '~/site/content/learn-css/components/Contents.astro'
 import Directory from '~/site/content/learn-css/components/Directory.astro'
 import Diagram from '~/site/content/learn-css/components/Diagram.astro'
 import PropertyTable from '~/site/content/learn-css/components/PropertyTable.astro'
 
-可以从页面上出现的现象入手，也可以直接查属性。每个示例一次只改变一个条件。先预测哪个元素会移动，再切换设置，最后到自己的页面上试一试。
+<Contents />
 
-[CSS 属性](#properties) · [CSS 工作原理](#principle) · [排查问题](#diagnostic) · [实战示例](#recipe)
+## 从你遇到的问题开始 \{#paths\}
 
-- **定位** · [CSS position 的五个值该怎么选？](/learn-css/position) · [为什么 position sticky 不生效？](/learn-css/sticky)
-- **层叠与裁剪** · [为什么调高 z-index 还是被遮挡？](/learn-css/z-index) · [如何保留圆角又不让阴影被裁掉？](/learn-css/overflow)
-- **Grid 和 Flexbox** · [CSS Grid 的 auto-fit 和 auto-fill 有什么区别？](/learn-css/auto-fit) · [Flexbox 换行时 gap 如何分配？](/learn-css/gap)
+- **改了样式却没生效。** 先找出[哪条声明生效](/learn-css/cascade-order)，再比较[选择器优先级](/learn-css/specificity)。把一条规则移到另一个[层叠层](/learn-css/cascade-layers)，结果会变吗？
+- **卡片比所在列宽。** 用[盒模型](/learn-css/box-model)量到边框外沿，再检查项目的[最小宽度](/learn-css/min-width)。在[自适应卡片网格](/learn-css/intrinsic-card-grid)中试试这两个步骤。
+- **角标消失了。** 先确定[相对哪个盒子定位](/learn-css/position)，再判断是[被其他元素遮住](/learn-css/z-index)，还是[被卡片裁掉](/learn-css/overflow)。如果标题滚动后消失，检查 [sticky 跟随哪个滚动容器](/learn-css/sticky)。
+- **还有空间就换行了。** 使用 Flexbox 时，算上项目间的 [gap](/learn-css/gap)，再看[哪个项目会换到下一行](/learn-css/flex-wrap-early)。使用 Grid 时，移除一张卡片，对比 [auto-fit 和 auto-fill](/learn-css/auto-fit)，再调整[容器宽度](/learn-css/container-queries)。
 
 <Diagram lesson="index" title="两种写法都能留出 24px 的间距" alt="A 与 B 相距 24 像素。下方两种写法都建立了 Flex 容器，并设置了相同的间距。" caption="在容器上指定间距。如果给每个子元素都加外边距，最外侧的空白也会改变。" />
 
 ## 查找 CSS 属性 \{#properties\}
 
-在浏览器中使用页内查找，或从下方选择分类。每行展示默认预设生成的一条声明。点击声明即可查看属性说明，动手比较不同的值。含 var() 的值需要相应的主题令牌。示例中出现 fade 等动画名称时，还需要定义同名的关键帧规则。
+点击 CSS 声明就能试用其他值。采用默认预设时，同一行的类会生成这条声明。表格中的 `var()` 引用主题令牌，例如 `fg-blue-60` 使用 `var(--color-blue-60)`。使用 `fade` 这样的动画名称时，还需要同名的关键帧规则。
 
 [定位](#positioning) · [布局](#layout) · [尺寸和间距](#size) · [文字排版](#type) · [颜色和背景](#paint) · [边框和效果](#effects) · [动效](#motion) · [交互和无障碍](#interaction)
 
 ## 使用预设 \{#preset\}
 
 从左向右读可以找到对应的类，反过来读则能核对输出值及其单位。`(cursor:pointer)` 这类写法需要保留圆括号。在已注册的名称后直接写冒号，接下来就会被解析为选择器。
+
+一个类可能生成表格以外的声明。例如 `grid-cols(3)` 同时设置 `display: grid` 和 `grid-template-columns`。打开[两列示例](/learn-css/grid-template-columns)也能看到这两条声明。有些类还会生成带前缀的声明，例如 `-webkit-user-select`。
 
 [安装 Master CSS](/guide/installation) · [声明](/reference/rules/declarations) · [MCP](/reference/tools/mcp)
 
@@ -62,11 +66,11 @@ import PropertyTable from '~/site/content/learn-css/components/PropertyTable.ast
 
 ## CSS 工作原理 \{#principle\}
 
-<Directory kind="principle" />
+<Directory kind="principle" title="CSS Grid 的 auto-fit 和 auto-fill 有什么区别？" />
 
 ## 排查问题 \{#diagnostic\}
 
-<Directory kind="diagnostic" />
+<Directory kind="diagnostic" title="为什么 position sticky 不生效？" />
 
 ## 实战示例 \{#recipe\}
 

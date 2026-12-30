@@ -1,0 +1,129 @@
+[
+  {
+    "id": "one-tile",
+    "keys": [
+      "100% 100%",
+      "50% 100%",
+      "contain",
+      "cover"
+    ],
+    "en": [
+      "Size a single opening",
+      "The opaque mask covers the full 180px by 88px area. You see the entire colored gradient.",
+      "The tile is 90px wide and 88px tall. Centering leaves 45px uncovered at each side. The visible strip shows the middle half of the original gradient.",
+      "Fit the whole image while preserving its natural proportions. This gradient has no natural aspect ratio, so it fills the area.",
+      "Cover the whole area while preserving natural proportions. This looks identical to `contain` for the sample gradient. An image with a fixed aspect ratio exposes the difference."
+    ],
+    "tw": [
+      "決定單一開口的大小",
+      "不透明遮罩蓋滿 180px × 88px 的區域，可以看見整條彩色漸層。",
+      "遮罩圖塊寬 90px、高 88px。置中後左右各留 45px 未覆蓋。可見的長條取自原本漸層中間的一半。",
+      "保留圖片原有比例，讓整張圖放得下。這個漸層沒有固有長寬比，因此會填滿區域。",
+      "保留原有比例並覆蓋整個區域。在範例漸層上看起來和 `contain` 一樣。換成有固定長寬比的圖片就能看出差別。"
+    ],
+    "cn": [
+      "决定单个开口的大小",
+      "不透明蒙版覆盖整个 180px × 88px 区域，可以看见整条彩色渐变。",
+      "蒙版图块宽 90px、高 88px。居中后左右各留 45px 未覆盖。可见的长条取自原来渐变中间的一半。",
+      "保留图片原有比例，让整张图放得下。这个渐变没有固有宽高比，因此会填满区域。",
+      "保留原有比例并覆盖整个区域。在示例渐变上看起来和 `contain` 一样。换成有固定宽高比的图片就能看出差别。"
+    ],
+    "ja": [
+      "一つの窓の大きさを決める",
+      "不透明なマスクが 180px × 88px の全域を覆い、色のグラデーション全体が見えます。",
+      "タイルは幅 90px、高さ 88px です。中央に置くと左右に 45px ずつ覆われない部分が残ります。見える帯は元のグラデーションの中央半分です。",
+      "画像の固有の縦横比を保って全体を収めます。グラデーションには固有の縦横比がないので領域いっぱいに広がります。",
+      "固有の縦横比を保って領域全体を覆います。例のグラデーションでは `contain` と同じに見えます。縦横比が固定の画像に替えると違いが分かります。"
+    ],
+    "ko": [
+      "창 하나의 크기 정하기",
+      "불투명한 마스크가 180px × 88px 영역 전체를 덮습니다. 색 그라데이션이 전부 보입니다.",
+      "타일의 너비는 90px이고 높이는 88px입니다. 중앙에 놓으면 좌우에 각각 45px씩 덮이지 않습니다. 보이는 띠는 원래 그라데이션의 가운데 절반입니다.",
+      "이미지의 고유 비율을 유지하며 전체가 들어가게 맞춥니다. 이 그라데이션은 고유 종횡비가 없어서 영역을 채웁니다.",
+      "고유 비율을 유지하며 영역 전체를 덮습니다. 예제 그라데이션에서는 `contain`과 같아 보입니다. 종횡비가 고정된 이미지로 바꾸면 차이가 드러납니다."
+    ],
+    "th": [
+      "กำหนดขนาดช่องเปิดเดียว",
+      "มาสก์ทึบคลุมพื้นที่ 180px × 88px ทั้งหมด จึงเห็นการไล่สีครบ",
+      "แผ่นมาสก์กว้าง 90px สูง 88px เมื่อจัดกึ่งกลางจะเหลือด้านละ 45px ที่ไม่ถูกคลุม แถบที่เห็นคือครึ่งกลางของการไล่สีเดิม",
+      "คงสัดส่วนเดิมของภาพและให้ภาพอยู่ในพื้นที่ทั้งหมด การไล่สีนี้ไม่มีอัตราส่วนประจำจึงขยายเต็มพื้นที่",
+      "คงสัดส่วนเดิมและคลุมพื้นที่ทั้งหมด ในตัวอย่างไล่สีจะดูเหมือน `contain` เปลี่ยนเป็นภาพที่มีอัตราส่วนแน่นอนแล้วจะเห็นความต่าง"
+    ]
+  },
+  {
+    "id": "square-stencil",
+    "en": [
+      "Fit a square stencil to a rectangle",
+      "Imagine a square PNG with transparent corners and an opaque star in the middle. Use the same 180px by 88px panel, centered positioning and no repetition. With `contain` the PNG measures 88px on each side and leaves 46px at either end. Every point of the star fits.",
+      "With `cover` the PNG measures 180px on each side. The panel shows only its middle 88px vertically, cropping 46px at the top and bottom. Covering the area with the image still leaves any transparent parts of the star stencil transparent."
+    ],
+    "tw": [
+      "把正方形遮罩放進矩形",
+      "想像一張正方形 PNG，四角透明，中央是不透明的星星。沿用 180px × 88px 的面板，置中且不重複。使用 `contain` 時，PNG 邊長 88px，左右各留 46px，每個星角都放得下。",
+      "使用 `cover` 時，PNG 邊長 180px。面板在垂直方向只顯示中間的 88px，上下各裁掉 46px。圖片雖然蓋滿整個區域，星形遮罩的透明部分仍是透明的。"
+    ],
+    "cn": [
+      "把正方形蒙版放进矩形",
+      "想象一张正方形 PNG，四角透明，中央是不透明的星星。沿用 180px × 88px 的面板，居中且不重复。使用 `contain` 时，PNG 边长 88px，左右各留 46px，每个星角都放得下。",
+      "使用 `cover` 时，PNG 边长 180px。面板在垂直方向只显示中间的 88px，上下各裁掉 46px。图片虽然覆盖整个区域，星形蒙版的透明部分仍是透明的。"
+    ],
+    "ja": [
+      "正方形の型を長方形に収める",
+      "四隅が透明で中央に不透明な星がある正方形の PNG を想像します。同じ 180px × 88px のパネルで中央に置き、反復は無効にします。`contain` なら PNG は一辺 88px で、左右に 46px ずつ空き、星の先端まで収まります。",
+      "`cover` なら一辺 180px です。パネルに見えるのは縦の中央 88px だけで、上下が 46px ずつ切れます。画像で全域を覆っても星の型の透明な部分は透明なままです。"
+    ],
+    "ko": [
+      "직사각형에 정사각형 마스크 맞추기",
+      "모서리가 투명하고 가운데에 불투명한 별이 있는 정사각형 PNG를 떠올려 보세요. 같은 180px × 88px 패널에 반복 없이 중앙 정렬합니다. `contain`이면 PNG의 한 변이 88px이고 좌우에 각각 46px씩 남습니다. 별의 모든 꼭짓점이 들어갑니다.",
+      "`cover`를 지정하면 한 변이 180px입니다. 세로로 가운데 88px만 보여서 위아래가 각각 46px씩 잘립니다. 이미지가 영역 전체를 덮어도 별 모양 마스크의 투명한 부분은 여전히 투명합니다."
+    ],
+    "th": [
+      "จัดแม่แบบจัตุรัสให้พอดีกับสี่เหลี่ยมผืนผ้า",
+      "ลองนึกถึง PNG จัตุรัสที่มุมโปร่งใสและมีดาวทึบตรงกลาง ใช้แผง 180px × 88px เดิม จัดกึ่งกลางและไม่ปูซ้ำ เมื่อใช้ `contain` ภาพจะกว้างและสูง 88px เหลือด้านซ้ายและขวาข้างละ 46px จึงเห็นปลายดาวครบ",
+      "เมื่อใช้ `cover` ภาพจะกว้างและสูง 180px แผงแสดงแนวตั้งเฉพาะ 88px ตรงกลาง จึงตัดด้านบนและล่างข้างละ 46px แม้ภาพคลุมทั้งพื้นที่ ส่วนโปร่งใสของแม่แบบดาวยังโปร่งใสอยู่"
+    ],
+    "source": "https://drafts.csswg.org/css-backgrounds/#background-size"
+  },
+  {
+    "id": "pair-the-layers",
+    "en": [
+      "Give two masks different sizes",
+      "Make two openings in the same gradient using two opaque mask images. The first tile is 36px wide and sits at the left. The second is 72px wide and sits at the right. With default additive compositing, the 72px gap between them stays transparent.",
+      "A single `mask-size` value would repeat for both layers. Separate sizes with a comma and put the positions in the same order. If the whole panel shows up, check for `mask-repeat: repeat` or a later `mask` shorthand that reset your sizes.",
+      "Sizing here applies to image layers. When a URL points to an SVG `mask` element, that element defines its own region."
+    ],
+    "tw": [
+      "替兩層遮罩設定不同尺寸",
+      "用兩張不透明的遮罩圖片，在同一條漸層上開兩個窗。第一個圖塊寬 36px，靠左。第二個寬 72px，靠右。採預設的相加合成方式，兩者中間的 72px 空隙會保持透明。",
+      "`mask-size` 若只有一個值，兩層就會重複使用它。用逗號隔開尺寸，並依相同順序指定位置。若整個面板都出現了，請檢查是否有 `mask-repeat: repeat`，或後面的 `mask` 簡寫重設了尺寸。",
+      "這裡的尺寸適用於圖片圖層。若網址指向 SVG 的 `mask` 元素，區域會由該元素自行定義。"
+    ],
+    "cn": [
+      "为两层蒙版设置不同尺寸",
+      "用两张不透明的蒙版图片，在同一条渐变上开两个窗。第一个图块宽 36px，靠左。第二个宽 72px，靠右。采用默认的相加合成方式，两者中间的 72px 空隙会保持透明。",
+      "`mask-size` 如果只有一个值，两层就会重复使用它。用逗号隔开尺寸，并按相同顺序指定位置。如果整个面板都出现了，请检查是否有 `mask-repeat: repeat`，或后面的 `mask` 简写重置了尺寸。",
+      "这里的尺寸适用于图片图层。如果网址指向 SVG 的 `mask` 元素，区域会由该元素自行定义。"
+    ],
+    "ja": [
+      "マスクごとにサイズを変える",
+      "同じグラデーションに不透明なマスク画像を二つ使い、窓を二つ開けます。1 枚目は幅 36px で左寄せ、2 枚目は幅 72px で右寄せです。既定の加算合成では間の 72px が透明なまま残ります。",
+      "`mask-size` が一つなら両方で繰り返し使われます。サイズをカンマで区切り、位置も同じ順番で指定します。全域が見えたら `mask-repeat: repeat` や後の `mask` 一括指定によるサイズのリセットを確認します。",
+      "このサイズ指定は画像レイヤーに適用されます。URL が SVG の `mask` 要素を指す場合は、その要素自体が領域を定義します。"
+    ],
+    "ko": [
+      "두 마스크에 다른 크기 지정하기",
+      "불투명한 마스크 이미지 두 장으로 같은 그라데이션에 창 두 개를 냅니다. 첫 타일은 너비 36px로 왼쪽에, 둘째는 72px로 오른쪽에 둡니다. 기본 더하기 합성에서는 사이의 72px이 투명하게 남습니다.",
+      "`mask-size` 값이 하나면 두 레이어에 반복해서 씁니다. 쉼표로 크기를 나누고 위치도 같은 순서로 지정합니다. 패널 전체가 보인다면 `mask-repeat: repeat`나 뒤쪽 `mask` 단축 속성이 크기를 초기화했는지 확인합니다.",
+      "이 크기 설정은 이미지 레이어에 적용됩니다. URL이 SVG `mask` 요소를 가리키면 해당 요소가 자체 영역을 정의합니다."
+    ],
+    "th": [
+      "กำหนดขนาดมาสก์สองชั้นให้ต่างกัน",
+      "ใช้ภาพมาสก์ทึบสองภาพเปิดช่องสองช่องบนแถบไล่สีเดียวกัน แผ่นแรกกว้าง 36px ชิดซ้าย แผ่นที่สองกว้าง 72px ชิดขวา การรวมแบบบวกที่เป็นค่าเริ่มต้นทำให้ช่องว่าง 72px ระหว่างสองแผ่นยังโปร่งใส",
+      "หากระบุ `mask-size` ค่าเดียว ทั้งสองเลเยอร์จะใช้ค่านี้ซ้ำ คั่นขนาดด้วยจุลภาคและระบุตำแหน่งตามลำดับเดียวกัน หากเห็นทั้งแผง ให้ตรวจ `mask-repeat: repeat` หรือ `mask` แบบย่อที่ตามมาแล้วรีเซ็ตขนาด",
+      "การกำหนดขนาดนี้ใช้กับเลเยอร์ภาพ หาก URL ชี้ไปยังองค์ประกอบ `mask` ของ SVG องค์ประกอบนั้นจะกำหนดพื้นที่เอง"
+    ],
+    "css": ".windows {\n  width: 180px;\n  height: 88px;\n  background: linear-gradient(90deg, #2783b7, #8461ba);\n  mask-image: linear-gradient(black, black),\n    linear-gradient(black, black);\n  mask-size: 36px 100%, 72px 100%;\n  mask-position: left, right;\n  mask-repeat: no-repeat;\n}",
+    "html": "<div class=\"windows\"></div>",
+    "source": "https://drafts.csswg.org/css-masking-1/#the-mask-image-rendering-model"
+  }
+]

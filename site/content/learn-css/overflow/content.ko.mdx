@@ -1,26 +1,32 @@
 ---
-title: "둥근 모서리를 유지하면서 그림자가 잘리지 않게 하려면?"
-description: "그림자를 그리는 상자와 내용을 자르는 레이어를 분리하고 잘림을 일으키는 조상을 확인합니다."
+title: "CSS overflow로 잘림과 스크롤을 제어하는 방법"
+description: "visible, hidden, clip, auto, scroll을 비교합니다. 모서리가 둥근 카드에서 그림자를 남기고 이미지를 자른 다음 키보드로 모든 컨트롤에 접근할 수 있는지 확인합니다."
 ---
 import Diagram from '~/site/content/learn-css/components/Diagram.astro'
 import Example from '~/site/content/learn-css/components/Example.astro'
 import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
-바깥쪽 카드에 모서리 반경과 그림자를 지정합니다. 내부 래퍼가 반경을 상속하도록 하고 `overflow: hidden`을 적용합니다. 그림자는 카드 밖까지 퍼지고 이미지는 안에서 잘립니다.
-
 블록 상자의 `overflow`는 패딩 상자를 벗어난 콘텐츠의 처리를 정합니다. 두 축이 모두 `visible`이면 밖에도 그릴 수 있습니다. `hidden`과 `clip`은 모두 잘라 내지만 전자만 스크립트로 스크롤할 수 있습니다. 필요할 때만 스크롤바를 표시하려면 `auto`, 내용이 들어맞아도 요청하려면 `scroll`을 씁니다.
+
+바깥쪽 카드에 모서리 반경과 그림자를 지정합니다. 내부 래퍼가 반경을 상속하도록 하고 `overflow: hidden`을 적용합니다. 그림자는 카드 밖까지 퍼지고 이미지는 안에서 잘립니다.
 
 ## 처음 잘리는 경계 찾기 \{#mechanism\}
 
 각 조상의 overflow를 잠시 바꿔 봅니다. 사라졌던 가장자리가 다시 나타나면 해당 상자를 검사합니다. `clip-path`와 페인트 격리도 확인합니다. z-index를 높이면 그리는 순서는 달라지지만 잘리는 영역은 넓어지지 않습니다.
 
-조상이 스크롤해야 하는 캐러셀이라면 overflow를 유지합니다. 스크롤 영역 안에 흐림과 오프셋을 위한 공간을 둡니다. 가운데 카드 외에 첫 카드와 마지막 카드도 확인합니다.
+조상이 스크롤해야 하는 캐러셀이라면 overflow를 유지합니다. 그림자의 흐림과 오프셋을 고려해 [스크롤 영역 안에 여유 공간을 둡니다](/learn-css/box-shadow-scroll-cut). 가운데 카드 외에 첫 카드와 마지막 카드도 확인합니다.
 
 <Diagram lesson="overflow" title="어디에서 잘라야 할까요?" alt="왼쪽은 카드에 꼭 맞는 조상이 경계에서 그림자를 자릅니다. 오른쪽은 그림자 안쪽에서 자릅니다." caption="상자는 자식을 자르면서 자신의 바깥 그림자를 그릴 수 있습니다. 조상이 이 그림자를 자를 수도 있습니다." />
 
 ## 직접 해 보기 \{#try\}
 
 <Lab client:visible lesson="overflow" title="어디에서 잘라야 할까요?" caption="바깥 래퍼를 visible로 바꿉니다. 이미지는 둥근 모서리를 유지하고 그림자는 경계 밖으로 퍼집니다." />
+
+## 윤곽과 그림자를 따로 바꾸기 \{#two-switches\}
+
+곡선이 잘 보이게 `32px`을 선택하세요. 산 그림의 아래쪽 두 모서리를 보면서 `hidden`에서 `visible`로 바꾸세요. 산은 같은 곡선 안에 있고 이미지 아래 그림자는 점무늬 배경으로 퍼집니다. 이 스위치는 카드 전체를 빈틈없이 한 번 더 감싼 바깥 래퍼를 제어합니다.
+
+바깥을 visible로 두고 `0px`을 선택하세요. 그림 모서리가 직각으로 바뀌고 그림자도 새 윤곽을 따릅니다. 코드 예제의 반지름인 `12px`도 다시 시험하세요. 삽화는 잘리는 부분을 알아보기 쉽게 보여 줍니다. 코드에는 단색 블록을 사용해 이미지 파일 없이도 재현할 수 있습니다.
 
 ## 네이티브 CSS \{#css\}
 
@@ -32,10 +38,168 @@ import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
 <Example lesson="overflow" />
 
-Tab 키로 카드를 탐색합니다. 포커스 윤곽선이나 떠 있는 컨트롤이 잘리면 자르는 레이어 밖으로 옮기세요.
+카드에 링크나 버튼이 있다면 Tab 키로 차례로 이동하세요. 포커스 윤곽선이나 떠 있는 컨트롤이 잘리면 자르는 레이어 밖으로 옮기세요.
+
+## 그림이 넘친 경우와 스크롤 영역이 넘친 경우 구분하기 \{#ink-or-content\}
+
+너비 160px, 높이 80px인 카드에 가로 12px, 세로 8px 이동한 흐림 없는 그림자를 주세요. 그림자가 오른쪽과 아래로 삐져나옵니다. 카드를 딱 맞게 감싼 래퍼에서 `clientWidth`와 `scrollWidth`는 모두 160px, 두 높이도 모두 80px로 나올 수 있습니다. 이렇게 그려진 부분만 넘친 영역을 잉크 오버플로라고 합니다. 스크롤 거리가 12px 늘어나지는 않습니다.
+
+래퍼를 160px로 유지하고 카드 자체의 너비를 172px로 늘려 보세요. 이제 실제로 더 넓은 자손 상자가 있습니다. `overflow: auto`를 사용하면 래퍼를 가로로 스크롤할 수 있습니다. 그림자가 잘릴 때는 스크롤바가 필요한지 결정하기 전에 두 너비를 따로 확인하세요.
+
+```html
+<section class="window"><article>A</article></section>
+```
+
+```css
+.window {
+  width: 160px;
+  overflow: visible;
+}
+
+.window > article {
+  width: 160px;
+  height: 80px;
+  background: #def;
+  color: #234;
+  box-shadow: 12px 8px 0 #345;
+}
+```
+
+[기술 자료 · www.w3.org](https://www.w3.org/TR/css-overflow-3/#ink-overflow)
+
+## 어느 상자가 그림자를 그리는지 확인하기 \{#own-shadow\}
+
+상자는 자식을 자르면서 자신의 바깥 그림자를 그릴 수 있습니다. 그림자와 `border-radius: 12px`, `overflow: hidden`을 한 카드에 함께 지정해 보세요. 안에 이미지만 있다면 이것으로 충분할 수 있습니다. 이제 카드를 딱 맞는 래퍼로 감싸고 래퍼에 hidden을 지정하세요. 그림자가 새 상자의 자손에 속하므로 래퍼가 잘라낼 수 있습니다.
+
+이미지만 잘라야 한다면 두 겹으로 나누세요. 가장자리 밖으로 나올 컨트롤은 잘리는 영역과 형제로 둘 수 있습니다. 반지름을 다시 바꾸기 전에 캐러셀, 링크, 애니메이션 컴포넌트가 래퍼를 하나 더 넣었는지 확인하세요.
+
+## 스크롤을 요청해 hidden과 clip 비교하기 \{#script-scroll\}
+
+높이 80px인 패널에 180px짜리 콘텐츠를 넣습니다. 개발자 도구에서 패널의 `scrollTop`을 48로 지정한 뒤 다시 읽어 보세요. `overflow: hidden`에서는 스크롤바가 보이지 않아도 48을 반환할 수 있습니다. `clip`으로 바꾸면 패널 자체는 0에 머뭅니다. 자손에 포커스를 옮기면 마우스 휠 시험만으로 놓친 움직임을 찾을 수도 있습니다.
+
+독자가 모든 내용을 봐야 한다면 `auto`를 선택하세요. 긴 목록에서 스크롤바를 숨기고 포커스 이동에만 의존하면 조작하기 어렵습니다. [세로 플렉스 컨테이너 안에서 목록이 여전히 스크롤되지 않는다면](/learn-css/flex-scroll-child) 목록을 감싼 요소의 높이가 줄어들 수 있는지 확인하세요.
+
+잘라도 되는 대상은 사라져도 괜찮은 장식입니다. 링크 대상이 잘리는 곳에 있다면 구조를 바꾸거나 내용을 표시할 방법을 제공하세요.
+
+```html
+<div class="crop"><div>A</div></div>
+```
+
+```css
+.crop {
+  height: 80px;
+  overflow: hidden;
+}
+
+.crop > div {
+  height: 180px;
+  background: linear-gradient(#ade, #ace);
+  color: #123;
+}
+```
+
+[기술 자료 · www.w3.org](https://www.w3.org/TR/css-overflow-3/#overflow-control)
+
+## 두 배경에서 모두 그림자 확인하기 \{#tone\}
+
+예제 카드의 너비는 192px입니다. 그림자는 아래로 6px 이동하고 흐림 반경은 16px이며 가로로는 이동하지 않습니다. 흰색에서 잘 보이는 반투명 검은색도 짙은 회색 위에서는 구분하기 어려울 수 있습니다. 예제는 카드에 `color-scheme: light dark`를 지정하고 `light-dark()`로 사용 중인 색상 모드에 따라 연하거나 진한 그림자를 선택합니다.
+
+조사할 때는 불투명한 보라색으로 바꾸고 흐림을 0으로 설정해 보세요. 경계가 선명해져 추적하기 쉽습니다. 잘리는 지점을 찾으면 흐림과 두 색상값을 복원하세요. 시스템 설정과 다른 모드를 선택할 수 있는 사이트라면 페이지의 실제 테마 전환 기능으로도 시험하세요.
+
+## 가로 스크롤 목록 양 끝 카드의 그림자 지키기 \{#rail-ends\}
+
+너비 252px인 이 목록에서 112px 카드 세 개와 16px 간격 두 개는 368px을 차지합니다. 패딩이 없으면 끝까지 스크롤했을 때 마지막 카드가 오른쪽 가장자리에 붙습니다. 그림자는 오른쪽으로 4px이 더 필요합니다. 간격을 늘려도 카드끼리만 멀어지고 마지막 카드는 여전히 끝에 붙습니다. 스크롤 컨테이너 바깥에 마진을 더해도 소용없습니다.
+
+목록 자체에 패딩을 12px 주세요. 오른쪽 끝까지 스크롤해도 오른쪽과 아래에 선명한 그림자가 들어갈 여유가 생깁니다. 내부 너비가 252px이고 스크롤바 전용 공간이 없으면 스크롤 너비는 392px, 최대 가로 이동 거리는 140px입니다. 그림자를 흐리게 바꾼다면 양 끝을 다시 확인하세요.
+
+```html
+<div class="rail" tabindex="0">
+  <b>A</b><b>B</b><b>C</b>
+</div>
+```
+
+```css
+.rail {
+  display: flex;
+  box-sizing: border-box;
+  width: 252px;
+  overflow: auto;
+  gap: 16px;
+  padding: 12px;
+}
+
+.rail > b {
+  flex: 0 0 112px;
+  height: 72px;
+  background: #def;
+  color: #123;
+  box-shadow: 4px 6px 0 #669;
+}
+```
+
+## hidden이 플로트도 감싸고 있었는지 확인하기 \{#float-containment\}
+
+`overflow: hidden`을 `clip`으로 바꾸면 부모 높이가 사라질 수 있습니다. 일반 블록에 높이 64px인 플로트 이미지 하나만 있다고 해 보세요. hidden에서는 블록이 새 서식 맥락을 만들고 자동 높이에 플로트를 포함합니다. clip만 사용하면 플로트가 높이 0인 부모 밖으로 튀어나오면서 높이가 사라진 영역에 잘려 보이지 않을 수 있습니다.
+
+플로트를 부모 안에 독립적으로 포함하려면 부모에 `display: flow-root`를 적용하세요. 그 뒤에 자를지 따로 정할 수 있습니다. 원래 overflow를 쓴 목적이 플로트를 부모 높이에 포함하기 위한 것뿐이었다면 flow-root에 visible을 조합해도 충분할 수 있습니다.
+
+```html
+<div class="frame"><div class="thumbnail">A</div></div>
+```
+
+```css
+.frame {
+  display: flow-root;
+  overflow: clip;
+}
+
+.thumbnail {
+  float: left;
+  width: 96px;
+  height: 64px;
+  background: #def;
+  color: #123;
+}
+```
+
+## 잘림 경계를 몇 픽셀 바깥으로 옮기기 \{#extend-clip\}
+
+꼭 잘라야 한다면 `overflow-clip-margin`을 지원하는 브라우저에서 경계를 바깥으로 옮길 수 있습니다. 조상에 `overflow: clip`을 주고 자식에 오른쪽으로 12px 뻗는 흐림 없는 그림자를 주세요. 잘림 여유를 8px로 설정해 보세요. 이제 조상 바깥쪽 6px 지점에서는 그림자가 보이지만 10px 지점은 여전히 잘립니다.
+
+이 실험에는 `clip`을 사용하세요. 조상이 `overflow: hidden`이면 이 속성으로 경계를 확장할 수 없습니다. 사용하려는 값의 지원 여부를 확인한 뒤 실제로 그려진 경계를 살펴보세요. 기본 잘림 경계로도 사용할 수 있게 구성하고 반드시 필요한 공간은 패딩으로 확보하세요.
+
+```html
+<div class="edge"><div>A</div></div>
+```
+
+```css
+.edge {
+  width: 160px;
+  overflow: clip;
+  overflow-clip-margin: 8px;
+}
+
+.edge > div {
+  height: 80px;
+  background: #def;
+  color: #123;
+  box-shadow: 12px 0 0 #345;
+}
+```
+
+[기술 자료 · www.w3.org](https://www.w3.org/TR/css-overflow-3/#overflow-clip-margin)
+
+## 키보드로 카드 확인하기 \{#reachable-controls\}
+
+미리보기 이미지를 자르는 일과 포커스 테두리가 잘리는 문제는 다르게 다뤄야 합니다. Tab으로 첫 컨트롤에 포커스를 옮겨 보세요. 다음 카드에서도 역순으로 돌아와 보세요. 네 방향의 외곽선이 모두 보이고 버튼 모서리가 가려지지 않는지 확인하세요. 키보드 포커스가 잘 보이지 않아도 마우스로는 컨트롤의 일부를 누를 수 있습니다.
+
+컨트롤을 미디어 잘림 영역 밖에 두세요. 카드를 감싼 링크가 자체 외곽선을 그리고 안쪽 요소가 그림을 자르게 할 수 있습니다. 카드가 다른 스크롤 컨테이너 안에 있으면 그 경계도 확인하세요. 포커스가 있는 카드 둘레에 공간을 충분히 두거나 표시가 뚜렷이 보이는 위치로 스크롤할 수 있게 하세요.
 
 ## 관련 자료 \{#related\}
 
+- [CSS box-shadow 속성](/learn-css/box-shadow)
+- [중첩된 패널의 모서리 반지름 맞추기](/learn-css/border-radius)
+- [블록 서식 맥락](/learn-css/formatting-context)
 - [z-index를 높여도 가려지는 이유는 무엇인가요?](/learn-css/z-index)
 - [CSS 학습](/learn-css)
 - [선언](/reference/rules/declarations)

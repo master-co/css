@@ -1,0 +1,118 @@
+[
+  {
+    "id": "who-supplies-it",
+    "keys": [
+      "initial",
+      "inherit",
+      "unset",
+      "revert"
+    ],
+    "en": [
+      "Who supplies the value?",
+      "Use the initial value from the property's definition. For `display` that is `inline` even on a `div`. The browser’s default style for the element does not set this initial value.",
+      "Take the computed value from the parent, even for properties that usually stay local. In this example the parent is a block, so `display: inherit` would make B a block too.",
+      "Ask whether the property normally inherits. For `display` take the initial value. For `font-size` read the parent.",
+      "When set in an author rule here, roll past author declarations on this element for this property. A user rule can supply a value before the browser's own stylesheet gets a turn."
+    ],
+    "tw": [
+      "值從哪裡來",
+      "取規格定義的屬性初始值。`display` 即使設在 `div` 上也會取 `inline`。瀏覽器替個別元素指定的預設樣式不會改變這個初始值。",
+      "沿用父元素的計算值，平常不繼承的屬性也一樣。此例的父元素是區塊，設 `display: inherit` 也會讓 B 成為區塊。",
+      "先判斷屬性平常會不會繼承。`display` 取初始值，`font-size` 則看父元素。",
+      "在這裡的作者規則中使用，會略過此元素上這個屬性的作者宣告。若使用者有提供規則，會先於瀏覽器自己的樣式表採用。"
+    ],
+    "cn": [
+      "值从哪里来",
+      "取规范定义的属性初始值。`display` 即使设在 `div` 上也取 `inline`。浏览器为具体元素指定的默认样式不会改变这个初始值。",
+      "沿用父元素的计算值，通常不继承的属性也一样。本例的父元素是块，设 `display: inherit` 也会让 B 成为块。",
+      "先判断属性平时是否继承。`display` 取初始值，`font-size` 则看父元素。",
+      "用在这里的作者规则中，会跳过此元素上这个属性的作者声明。如果用户提供了规则，会先于浏览器自己的样式表采用。"
+    ],
+    "ja": [
+      "値の決まり方",
+      "プロパティ定義の初期値を使います。`display` は `div` でも `inline` です。ブラウザーが要素に設定した既定スタイルとは別に決まります。",
+      "通常は継承しないプロパティでも親の計算値を受け取ります。例の親はブロックなので `display: inherit` を指定すると B もブロックになります。",
+      "通常の継承の有無で決めます。`display` は初期値、`font-size` は親の値を使います。",
+      "この例の作成者規則に書くと、この要素の該当プロパティについて作成者の宣言をさかのぼります。ブラウザーの規則より先にユーザーの規則が使われることがあります。"
+    ],
+    "ko": [
+      "값의 출처",
+      "속성 정의에 있는 초깃값을 사용합니다. `display`는 `div`에서도 `inline`입니다. 이 초깃값은 브라우저가 요소에 지정하는 기본 스타일과 별개입니다.",
+      "평소에 상속하지 않는 속성도 부모의 계산값을 받습니다. 이 예제의 부모는 블록이므로 `display: inherit`을 설정하면 B도 블록이 됩니다.",
+      "해당 속성이 원래 상속되는지 확인합니다. `display`는 초깃값을 쓰고 `font-size`는 부모 값을 따릅니다.",
+      "이 예제의 작성자 규칙에 쓰면 이 요소에서 해당 속성의 작성자 선언을 건너뜁니다. 브라우저 자체 스타일보다 사용자 규칙이 먼저 값을 제공할 수 있습니다."
+    ],
+    "th": [
+      "ค่ามาจากไหน",
+      "ใช้ค่าเริ่มต้นที่ระบุในนิยามพร็อพเพอร์ตี สำหรับ `display` ค่านี้คือ `inline` แม้ใช้กับ `div` ค่านี้แยกจากสไตล์ที่เบราว์เซอร์กำหนดให้แต่ละองค์ประกอบ",
+      "รับค่าที่คำนวณได้จากองค์ประกอบแม่แม้พร็อพเพอร์ตีนั้นปกติจะไม่สืบทอด ในตัวอย่างนี้แม่เป็นบล็อก ดังนั้น `display: inherit` จะทำให้ B เป็นบล็อกด้วย",
+      "ตรวจว่าพร็อพเพอร์ตีสืบทอดตามปกติหรือไม่ `display` ใช้ค่าเริ่มต้น ส่วน `font-size` ใช้ค่าของแม่",
+      "เมื่อใช้ในกฎของผู้เขียนเว็บดังตัวอย่าง จะข้ามการประกาศของผู้เขียนสำหรับพร็อพเพอร์ตีนี้บนองค์ประกอบนี้ กฎของผู้ใช้อาจเป็นตัวกำหนดค่าก่อนถึงสไตล์ชีตของเบราว์เซอร์"
+    ]
+  },
+  {
+    "id": "two-unsets",
+    "en": [
+      "One keyword, two results",
+      "The section sets a `24px` font size and an `18px` left margin. On the child, `unset` gives you the parent's `24px` type and a fresh `0px` margin. The parent's own margin still moves the entire group.",
+      "Change both declarations on the child to `inherit`. The inner margin now adds another `18px`. Replace the font declaration with `font-size: initial` and inspect the result. The initial keyword `medium` follows the user's font settings, so avoid assuming a particular pixel size."
+    ],
+    "tw": [
+      "一個關鍵字，兩種結果",
+      "區段設定 `24px` 字級和 `18px` 左外距。子元素用 `unset`，字級沿用父層的 `24px`，左外距回到 `0px`。父層本身的外距仍會移動整組內容。",
+      "把子元素的兩項宣告都改成 `inherit`，內層就會多出 `18px` 外距。再把字級改成 `font-size: initial` 看看。字級初始值 `medium` 會受使用者的字型設定影響，不宜假定它是固定的像素值。"
+    ],
+    "cn": [
+      "一个关键字，两种结果",
+      "区段设置了 `24px` 字号和 `18px` 左外边距。子元素使用 `unset`，字号沿用父元素的 `24px`，左外边距回到 `0px`。父元素自身的外边距仍会移动整组内容。",
+      "把子元素的两条声明都改成 `inherit`，内层就会多出 `18px` 的外边距。再把字号改成 `font-size: initial` 看看。字号初始值 `medium` 会受用户字体设置影响，不宜假定它是固定的像素值。"
+    ],
+    "ja": [
+      "同じキーワードで異なる結果",
+      "セクションには `24px` の文字サイズと `18px` の左マージンがあります。子に `unset` を使うと文字サイズは親の `24px` を引き継ぎ、左マージンは `0px` になります。親自身のマージンで全体は引き続き移動します。",
+      "子の両方の宣言を `inherit` に変えると内側にもう `18px` 加わります。次に `font-size: initial` にして値を確認します。初期値の `medium` はユーザーのフォント設定に左右されるため、一定のピクセル数を前提にしないようにします。"
+    ],
+    "ko": [
+      "키워드 하나로 나오는 두 가지 결과",
+      "구역의 글꼴 크기는 `24px`, 왼쪽 마진은 `18px`입니다. 자식에 `unset`을 쓰면 글꼴 크기는 부모의 `24px`을 따르고 왼쪽 마진은 `0px`이 됩니다. 부모 자체의 마진 때문에 전체 묶음은 여전히 이동합니다.",
+      "자식의 두 선언을 모두 `inherit`으로 바꾸면 안쪽에 마진 `18px`이 더 생깁니다. 글꼴 크기만 `font-size: initial`로 바꿔 결과를 확인하세요. 초깃값 `medium`은 사용자 글꼴 설정의 영향을 받으므로 특정 픽셀 값으로 단정하지 마세요."
+    ],
+    "th": [
+      "คีย์เวิร์ดเดียวให้ผลสองแบบ",
+      "ส่วนนี้มีขนาดตัวอักษร `24px` และระยะขอบนอกซ้าย `18px` เมื่อกำหนด `unset` ให้ตัวลูก ขนาดตัวอักษรจะตามแม่ที่ `24px` ส่วนระยะขอบนอกซ้ายกลับเป็น `0px` ระยะขอบของแม่ยังเลื่อนทั้งกลุ่มอยู่",
+      "เปลี่ยนการประกาศทั้งสองรายการของลูกเป็น `inherit` จะมีระยะขอบเพิ่มอีก `18px` ด้านใน จากนั้นลองใช้ `font-size: initial` แล้วตรวจค่า ค่าเริ่มต้น `medium` ขึ้นอยู่กับการตั้งค่าฟอนต์ของผู้ใช้ จึงไม่ควรยึดจำนวนพิกเซลตายตัว"
+    ],
+    "css": "section {\n  font-size: 24px;\n  margin-left: 18px;\n}\ndiv {\n  font-size: unset;\n  margin-left: unset;\n}",
+    "html": "<section>A<div>B</div></section>"
+  },
+  {
+    "id": "previous-layer",
+    "en": [
+      "Recover an earlier layer",
+      "Suppose a base layer uses `display: grid` on B. A later layer changes it to `flex` and then requests `revert-layer`. The earlier grid wins because both declarations in the later layer are skipped. Switching to `revert` skips the base layer too. The browser supplies `block` for this `div` in a clean document."
+    ],
+    "tw": [
+      "回到較早的層",
+      "假設基礎層替 B 設了 `display: grid`。較晚的層先改成 `flex`，再指定 `revert-layer`。後一層的兩個宣告都會略過，先前的網格就會生效。換成 `revert`，連基礎層也會略過。在沒有其他樣式的文件裡，瀏覽器會替這個 `div` 提供 `block`。"
+    ],
+    "cn": [
+      "回到先前的层",
+      "假设基础层给 B 设置了 `display: grid`。后面的层先改成 `flex`，再指定 `revert-layer`。这一层的两条声明都会跳过，先前的网格就会生效。换成 `revert`，连基础层也会跳过。在没有其他样式的文档中，浏览器会为这个 `div` 提供 `block`。"
+    ],
+    "ja": [
+      "前のレイヤーに戻す",
+      "基本レイヤーで B に `display: grid` を指定します。後のレイヤーで `flex` に変え、続けて `revert-layer` を指定すると、後のレイヤーの両方の宣言が除外され、先のグリッドが有効になります。`revert` にすると基本レイヤーも除外されます。他のスタイルがなければブラウザーがこの `div` に `block` を適用します。"
+    ],
+    "ko": [
+      "앞선 레이어로 돌아가기",
+      "기본 레이어에서 B에 `display: grid`를 지정합니다. 뒤쪽 레이어에서 `flex`로 바꾼 다음 `revert-layer`를 지정하면 뒤쪽 레이어의 두 선언을 건너뛰고 앞선 그리드가 적용됩니다. `revert`로 바꾸면 기본 레이어도 건너뜁니다. 다른 스타일이 없는 문서라면 브라우저가 이 `div`에 `block`을 적용합니다."
+    ],
+    "th": [
+      "กลับไปยังเลเยอร์ก่อนหน้า",
+      "สมมติว่าเลเยอร์พื้นฐานกำหนด `display: grid` ให้ B เลเยอร์ถัดมาเปลี่ยนเป็น `flex` แล้วกำหนด `revert-layer` ระบบจะข้ามการประกาศทั้งสองรายการในเลเยอร์หลัง กริดเดิมจึงมีผล หากเปลี่ยนเป็น `revert` จะข้ามเลเยอร์พื้นฐานไปด้วย เมื่อไม่มีสไตล์อื่น เบราว์เซอร์จะใช้ `block` กับ `div` นี้"
+    ],
+    "css": "@layer base, edit;\n@layer base {\n  .sample { display: grid; }\n}\n@layer edit {\n  .sample {\n    display: flex;\n    display: revert-layer;\n  }\n}",
+    "html": "<div class=\"sample\">B</div>",
+    "source": "https://www.w3.org/TR/css-cascade-5/#revert-layer"
+  }
+]

@@ -1,0 +1,81 @@
+[
+  {
+    "id": "marker-edge",
+    "keys": [
+      "0",
+      "24px",
+      "auto"
+    ],
+    "en": [
+      "Find the leading block edge",
+      "In the preview, `vertical-lr` puts the first column on the left. A marker with zero margin starts against that side.",
+      "Apply `iys(24)` to the marker. The label is `32px` wide including padding, so its far edge reaches `56px` from the left. The physical top offset remains `16px`.",
+      "Remove the anchor. If the opposite side is automatic too, the marker uses its static position. In this empty frame that can look like zero. Add a normal block before the marker to reveal the difference."
+    ],
+    "tw": [
+      "找出區塊軸的起點側",
+      "預覽採用 `vertical-lr`，第一行直排文字在左邊。外距為零的標記就從這一側開始。",
+      "將 `iys(24)` 套用在標記上。標籤連同內距寬 `32px`，所以另一端距左側 `56px`。實體上方偏移量維持 `16px`。",
+      "移除定位限制。若另一側也是自動，標記會使用靜態位置。這個空框裡可能看起來和零一樣。試著在標記前加一個一般區塊，觀察差異。"
+    ],
+    "cn": [
+      "找出块轴的起始边",
+      "预览采用 `vertical-lr`，第一行竖排文字在左边。外边距为零的标记就从这一侧开始。",
+      "将 `iys(24)` 应用在标记上。标签连同内边距宽 `32px`，所以另一端距左侧 `56px`。物理上方偏移量保持为 `16px`。",
+      "移除定位限制。若另一侧也是自动，标记会使用静态位置。这个空框里可能看起来和零一样。试着在标记前加一个普通块，观察差异。"
+    ],
+    "ja": [
+      "ブロックの開始辺を探す",
+      "プレビューでは `vertical-lr` により最初の行が左側にあります。マージンがゼロのマーカーはその辺に接します。",
+      "マーカーに `iys(24)` を付けます。ラベルはパディング込みで幅 `32px` なので、反対側の端は左から `56px` です。物理的な上のオフセットは `16px` のままです。",
+      "位置の指定を外します。反対側も自動ならマーカーは静的位置を使います。この空の枠ではゼロと同じに見えることがあります。マーカーの前に通常のブロックを足して違いを確かめます。"
+    ],
+    "ko": [
+      "블록 시작 가장자리 찾기",
+      "미리 보기는 `vertical-lr`로 첫 줄이 왼쪽에 옵니다. 바깥 여백이 0인 표시는 그쪽 끝에 붙습니다.",
+      "표시에 `iys(24)`를 붙입니다. 레이블은 안쪽 여백을 포함해 너비 `32px`이므로 반대편 끝은 왼쪽에서 `56px` 떨어집니다. 물리적 위쪽 오프셋은 `16px`을 유지합니다.",
+      "위치 제약을 풉니다. 반대쪽도 자동이면 표시는 정적 위치를 사용합니다. 이 빈 틀에서는 0과 같아 보일 수 있습니다. 표시 앞에 일반 블록을 추가해 차이를 확인합니다."
+    ],
+    "th": [
+      "หาขอบเริ่มต้นของบล็อก",
+      "ตัวอย่างใช้ `vertical-lr` จึงมีบรรทัดแรกทางซ้าย เครื่องหมายที่ไม่มีระยะขอบนอกจะเริ่มชิดด้านนี้",
+      "ใส่ `iys(24)` ที่เครื่องหมาย ป้ายรวมระยะขอบในกว้าง `32px` ขอบอีกข้างจึงอยู่ห่างจากด้านซ้าย `56px` ส่วนระยะจากขอบบนทางกายภาพยังเป็น `16px`",
+      "ยกเลิกการยึดด้านนี้ หากอีกด้านเป็นอัตโนมัติด้วย เครื่องหมายจะใช้ตำแหน่งตามการไหลปกติ ในกรอบว่างนี้อาจดูเหมือนศูนย์ ลองเพิ่มบล็อกปกติก่อนเครื่องหมายเพื่อดูความต่าง"
+    ]
+  },
+  {
+    "id": "rotate-the-corner",
+    "en": [
+      "Keep the marker beside the first line",
+      "Use a logical inline offset for the other coordinate when the marker must rotate with the page. In horizontal left-to-right writing, the pair here places it `24px` below the top and `16px` from the left. Switch to `vertical-rl`. The same marker now sits `24px` from the right and `16px` down. Keeping a physical top offset would make both coordinates target the top in horizontal writing.",
+      "The absolutely positioned number leaves no room for itself in the line. The heading’s `56px` of inline-start padding covers the `16px` offset, the `32px` marker and an `8px` gap. Change `writing-mode` on `.page`, keeping the number and title in the same writing mode. The gap should stay at `8px`."
+    ],
+    "tw": [
+      "讓標記跟著第一行移動",
+      "若標記需要跟著頁面方向改變，另一個座標也請用邏輯行內偏移量。在由左至右的橫排中，這組值讓標記距頂端 `24px`、距左側 `16px`。切換成 `vertical-rl`，同一個標記就會距右側 `24px`、距頂端 `16px`。若保留實體上方偏移量，橫排時兩個座標就都會指向上方。",
+      "絕對定位的編號不會在文字行內占位。標題行首的 `56px` 內距包含 `16px` 偏移量、`32px` 的標記和 `8px` 間距。在 `.page` 上更改 `writing-mode`，讓編號與標題使用相同的書寫模式。間距應維持 `8px`。"
+    ],
+    "cn": [
+      "让标记跟着第一行移动",
+      "如果标记需要跟着页面方向改变，另一个坐标也请用逻辑行内偏移量。在从左到右的横排中，这组值让标记距顶部 `24px`、距左侧 `16px`。切换成 `vertical-rl`，同一个标记就会距右侧 `24px`、距顶部 `16px`。若保留物理顶部偏移量，横排时两个坐标就都会指向顶部。",
+      "绝对定位的编号不会在文本行内占位。标题行首的 `56px` 内边距包含 `16px` 偏移量、`32px` 的标记和 `8px` 间距。在 `.page` 上更改 `writing-mode`，让编号与标题使用相同的书写模式。间距应保持 `8px`。"
+    ],
+    "ja": [
+      "マーカーを最初の行に沿わせる",
+      "ページの向きに追従させるなら、もう一つの座標にも論理的なインライン方向のオフセットを使います。左から右の横書きでは上から `24px`、左から `16px` です。`vertical-rl` では右から `24px`、上から `16px` です。物理的な上のオフセットを残すと、横書きのときに両方とも上の指定になります。",
+      "絶対配置の番号は行内に場所を取りません。見出しの行頭にある `56px` のパディングには、`16px` のオフセットと `32px` のマーカー、`8px` の隙間が含まれます。`.page` の `writing-mode` を変え、番号と見出しの書字モードを揃えます。隙間が `8px` のままか確かめます。"
+    ],
+    "ko": [
+      "표시를 첫 줄 옆에 두기",
+      "페이지의 쓰기 모드를 따라가려면 다른 좌표에도 논리적 인라인 오프셋을 줍니다. 왼쪽에서 오른쪽으로 가로쓰기를 하면 위에서 `24px`, 왼쪽에서 `16px` 떨어집니다. `vertical-rl`로 바꾸면 오른쪽에서 `24px`, 위에서 `16px` 떨어집니다. 물리적 위쪽 오프셋을 유지하면 가로쓰기에서 두 좌표가 모두 위쪽을 가리킵니다.",
+      "절대 위치로 배치한 번호는 줄 안에서 자리를 차지하지 않습니다. 제목의 줄 시작 쪽 안쪽 여백 `56px`은 오프셋 `16px`, 표시 `32px`, 간격 `8px`을 합친 값입니다. 번호와 제목이 같은 쓰기 모드를 유지하도록 `.page`에서 `writing-mode`를 바꾸세요. 간격은 `8px`로 유지됩니다."
+    ],
+    "th": [
+      "ให้เครื่องหมายอยู่ข้างบรรทัดแรกเสมอ",
+      "หากเครื่องหมายต้องเปลี่ยนตำแหน่งตามแนวหน้า ให้ใช้ระยะเยื้องเชิงตรรกะตามแกนอินไลน์กับอีกพิกัดด้วย เมื่อเขียนแนวนอนจากซ้ายไปขวา คู่นี้วางเครื่องหมายห่างจากด้านบน `24px` และซ้าย `16px` เปลี่ยนเป็น `vertical-rl` แล้วเครื่องหมายจะอยู่ห่างจากขวา `24px` และบน `16px` ถ้าคงระยะจากขอบบนทางกายภาพไว้ ทั้งสองพิกัดจะกำหนดด้านบนเมื่อเขียนแนวนอน",
+      "ตัวเลขที่วางแบบสัมบูรณ์ไม่จองพื้นที่ในบรรทัด ระยะขอบในต้นบรรทัดของหัวข้อ `56px` รวมระยะเยื้อง `16px` เครื่องหมาย `32px` และช่องว่าง `8px` ลองเปลี่ยน `writing-mode` ที่ `.page` เพื่อให้ตัวเลขและหัวข้อใช้โหมดการเขียนเดียวกัน ช่องว่างควรคงที่ `8px`"
+    ],
+    "css": ".page {\n  position: relative;\n  box-sizing: border-box;\n  width: 200px;\n  height: 160px;\n  margin: 0;\n  padding-block-start: 24px;\n  padding-inline-start: 56px;\n  font: 600 16px/24px system-ui;\n  background: #e7dffc;\n  color: #173659;\n}\n.page > .marker {\n  position: absolute;\n  inset-block-start: 24px;\n  inset-inline-start: 16px;\n  inline-size: 32px;\n  text-align: center;\n  background: #173659;\n  color: white;\n}",
+    "html": "<h2 class=\"page\">\n  <span class=\"marker\">1</span>\n  Tides\n</h2>"
+  }
+]

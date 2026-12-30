@@ -1,0 +1,218 @@
+[
+  {
+    "id": "lookup",
+    "keys": [
+      "var(--size,teal)",
+      "var(--tone,teal)"
+    ],
+    "en": [
+      "Read the values on B",
+      "The lookup returns `12px`. Substitution succeeds, so there is no reason to use `teal` yet. Only when the browser computes `color` does it discover that a length cannot be a color. The inherited property takes the parent’s `rgb(149, 60, 104)`.",
+      "The symbol ∅ marks a missing value in this example. Looking up `--tone` therefore selects the fallback. The browser can compute `teal` as `rgb(0, 128, 128)`. The bottom border uses `currentColor`, so it changes with the text without a second lookup."
+    ],
+    "tw": [
+      "讀取 B 的值",
+      "查到的值是 `12px`，代入成功，此時不會用到 `teal`。等到計算 `color`，瀏覽器才發現長度不能當成顏色。這個屬性預設會繼承，所以取用父元素的 `rgb(149, 60, 104)`。",
+      "這裡的 ∅ 代表這個例子沒有設定該值。查找 `--tone` 時就會取用備援值。瀏覽器能把 `teal` 計算成 `rgb(0, 128, 128)`。底部框線使用 `currentColor`，不必再查一次變數，就能跟著文字變色。"
+    ],
+    "cn": [
+      "读取 B 的值",
+      "查到的值是 `12px`，代入成功，此时不会用到 `teal`。等到计算 `color`，浏览器才发现长度不能用作颜色。这个属性默认继承，因此采用父元素的 `rgb(149, 60, 104)`。",
+      "这里的 ∅ 表示此示例没有设置该值。查找 `--tone` 时就会采用回退值。浏览器能把 `teal` 计算为 `rgb(0, 128, 128)`。底部边框使用 `currentColor`，无需再次查找变量，就能跟随文字变色。"
+    ],
+    "ja": [
+      "B の値を読む",
+      "参照先の値は `12px` です。置換できるので、まだ `teal` の出番はありません。`color` を計算する段階で初めて、長さを色として使えないと分かります。既定で継承するプロパティなので、親の `rgb(149, 60, 104)` を使います。",
+      "この例では ∅ が値の未設定を表します。`--tone` を参照するとフォールバック値が選ばれます。`teal` は `rgb(0, 128, 128)` と計算できます。下辺の線は `currentColor` を使うため、変数を再度参照せずに文字と一緒に色が変わります。"
+    ],
+    "ko": [
+      "B의 값 읽기",
+      "조회한 값은 `12px`입니다. 치환이 가능하므로 아직 `teal`을 쓸 이유가 없습니다. `color`를 계산할 때 비로소 길이를 색으로 쓸 수 없다는 사실이 드러납니다. 기본적으로 상속되는 속성이라 부모의 `rgb(149, 60, 104)`를 사용합니다.",
+      "이 예제에서 ∅는 값이 없다는 표시입니다. `--tone`을 조회하면 폴백 값이 선택됩니다. 브라우저는 `teal`을 `rgb(0, 128, 128)`로 계산할 수 있습니다. 아래쪽 테두리는 `currentColor`를 써서 다시 변수를 조회하지 않고도 글자와 함께 색이 바뀝니다."
+    ],
+    "th": [
+      "อ่านค่าบน B",
+      "ค้นได้ค่า `12px` จึงแทนค่าได้และยังไม่ต้องใช้ `teal` เมื่อคำนวณ `color` เบราว์เซอร์จึงพบว่าความยาวใช้เป็นสีไม่ได้ พร็อพเพอร์ตีนี้สืบทอดโดยปริยาย จึงใช้ `rgb(149, 60, 104)` จากองค์ประกอบแม่",
+      "ในตัวอย่างนี้ ∅ แสดงว่าไม่มีการกำหนดค่า เมื่อค้นหา `--tone` จึงเลือกค่าสำรอง เบราว์เซอร์คำนวณ `teal` เป็น `rgb(0, 128, 128)` ได้ เส้นขอบล่างใช้ `currentColor` จึงเปลี่ยนสีตามข้อความโดยไม่ต้องค้นหาตัวแปรซ้ำ"
+    ]
+  },
+  {
+    "id": "parse-or-compute",
+    "en": [
+      "Which declaration survives the cascade?",
+      "The two labels below have the same first declaration. On A the browser can reject `color: 12px` while parsing. The earlier navy declaration still participates and wins. On B the syntax of the variable reference is valid. That later declaration wins the cascade before the value is substituted.",
+      "When B’s winning value proves invalid, navy is already out of the running. The result for this inherited property is the parent’s purple. Disable the last declaration in developer tools. Both labels turn navy. This isolates the stage where the second example failed."
+    ],
+    "tw": [
+      "階層串接後留下哪個宣告？",
+      "這兩個標籤都有相同的第一條宣告。A 的 `color: 12px` 在解析時就能被判定為無效，較早寫的深藍色宣告仍能參與比較並勝出。B 的變數參照語法正確，這條較晚寫的宣告在代入變數之前就已勝出。",
+      "等到發現 B 勝出的值無效，深藍色已經出局。這個屬性會繼承，所以結果是父元素的紫色。在開發者工具停用最後一條宣告，兩個標籤都會變成深藍色。這樣就能定位第二個例子在哪個階段失效。"
+    ],
+    "cn": [
+      "哪个声明能通过层叠比较？",
+      "两个标签都有相同的第一条声明。A 的 `color: 12px` 在解析时就能被判定无效，较早写的深蓝色声明仍能参与层叠并胜出。B 的变量引用语法正确，这条较晚写的声明在代入变量之前就已胜出。",
+      "等到发现 B 胜出的值无效，深蓝色已经出局。这个属性会继承，所以结果是父元素的紫色。在开发者工具中停用最后一条声明，两个标签都会变成深蓝色。这样就能定位第二个例子在哪个阶段失效。"
+    ],
+    "ja": [
+      "どの宣言がカスケードで残るか",
+      "2 つのラベルは最初の宣言が同じです。A の `color: 12px` は解析時に無効と分かるので、先の紺の宣言がカスケードに残って勝ちます。B は変数参照の構文が正しいため、後の宣言が変数の置換前にカスケードで勝ちます。",
+      "B で採用した値が無効だと判明する頃には、紺はすでに候補から外れています。継承するプロパティなので親の紫になります。開発者ツールで最後の宣言を無効にしてみてください。両方が紺になり、2 番目の例がどこで失敗したかを切り分けられます。"
+    ],
+    "ko": [
+      "캐스케이드에서 남는 선언은 무엇일까",
+      "두 레이블은 첫 번째 선언이 같습니다. A의 `color: 12px`는 구문 분석 중에 무효로 판정할 수 있어 앞선 남색 선언이 캐스케이드에 남아 이깁니다. B의 변수 참조는 구문이 유효하므로 변수를 치환하기 전에 뒤의 선언이 캐스케이드에서 이깁니다.",
+      "B에서 이긴 값이 무효로 드러났을 때는 남색이 이미 후보에서 빠진 뒤입니다. 상속되는 속성이라 부모의 보라색을 씁니다. 개발자 도구에서 마지막 선언을 비활성화하면 두 레이블 모두 남색이 됩니다. 이렇게 두 번째 예제가 어느 단계에서 실패했는지 가려낼 수 있습니다."
+    ],
+    "th": [
+      "การประกาศใดชนะในคาสเคด",
+      "ป้ายทั้งสองมีการประกาศแรกเหมือนกัน ที่ A เบราว์เซอร์ปฏิเสธ `color: 12px` ได้ตั้งแต่แยกวิเคราะห์ การประกาศสีน้ำเงินเข้มก่อนหน้าจึงยังเป็นตัวเลือกและชนะ ที่ B การอ้างตัวแปรมีไวยากรณ์ถูกต้อง การประกาศที่อยู่ทีหลังจึงชนะในคาสเคดก่อนแทนค่าตัวแปร",
+      "เมื่อพบว่าค่าที่ชนะบน B ใช้ไม่ได้ สีน้ำเงินเข้มก็หลุดจากตัวเลือกไปแล้ว พร็อพเพอร์ตีนี้สืบทอดได้จึงใช้สีม่วงขององค์ประกอบแม่ ลองปิดการประกาศสุดท้ายในเครื่องมือสำหรับนักพัฒนา ทั้งสองป้ายจะเป็นสีน้ำเงินเข้ม ทำให้ระบุได้ว่าตัวอย่างที่สองมีปัญหาในขั้นตอนไหน"
+    ],
+    "css": "section {\n  --size: 12px;\n  color: purple;\n}\n\nb { color: navy; }\nb:first-child { color: 12px; }\nb:last-child { color: var(--size, teal); }",
+    "html": "<section><b>A</b> <b>B</b></section>",
+    "source": "https://www.w3.org/TR/css-variables-1/#invalid-variables"
+  },
+  {
+    "id": "destination",
+    "keys": [
+      "padding",
+      "color",
+      "background-color"
+    ],
+    "en": [
+      "Test the same token in three destinations",
+      "The substitution produces a valid length. Seeing the correct padding confirms the token can travel from the section to its child. It says nothing about the other two uses.",
+      "The color cannot accept the length. It inherits purple. This result can be hard to spot if the theme happens to use a parent color close to the intended fallback.",
+      "The background also rejects the length, but its initial value is transparent because the property does not normally inherit. The section’s yellow can show through. Inspect the child’s computed background to distinguish a transparent surface from a yellow fill."
+    ],
+    "tw": [
+      "把同一個值代入三種屬性",
+      "代入後是有效的長度。內距符合預期，代表值能從區段傳給子元素。其他兩種用途仍要個別確認。",
+      "文字顏色不能使用長度，因此繼承紫色。如果主題剛好讓父元素的顏色很接近預期的備援色，這個問題就不容易被察覺。",
+      "背景色同樣不接受長度。這個屬性預設不繼承，因此會回到透明的初始值，透出區段的黃色。檢查子元素背景色的計算值，就能分辨它是透明還是真的填了黃色。"
+    ],
+    "cn": [
+      "把同一个值代入三个属性",
+      "代入后是有效的长度。内边距符合预期，说明值能从区块传给子元素。其他两种用途仍要单独确认。",
+      "文字颜色不能使用长度，因此继承紫色。如果主题恰好让父元素的颜色接近预期的回退色，这个问题就不容易察觉。",
+      "背景色同样不接受长度。这个属性默认不继承，因此会回到透明的初始值，透出区块的黄色。检查子元素背景色的计算值，就能区分它是透明还是真的填了黄色。"
+    ],
+    "ja": [
+      "同じ値を 3 つのプロパティで試す",
+      "置換で有効な長さが得られます。パディングが合えば、値がセクションから子へ届くことは分かります。残る 2 つの用途は個別に確かめます。",
+      "文字色には長さを使えないので紫を継承します。テーマで親の色がフォールバックの色に近いと、気づきにくい問題です。",
+      "背景色にも長さは使えません。通常は継承しないため初期値の透明に戻り、セクションの黄色が透けて見えます。子の背景色の計算値で、透明なのか黄色で塗られているのか区別できます。"
+    ],
+    "ko": [
+      "같은 값을 세 속성에 넣기",
+      "치환 결과는 유효한 길이입니다. 패딩이 맞으면 값이 섹션에서 자식으로 전달된다는 점은 알 수 있습니다. 나머지 두 용도는 따로 확인해야 합니다.",
+      "글자색에는 길이를 쓸 수 없어 보라색을 상속받습니다. 테마에서 부모 색상이 의도한 폴백 색상과 비슷하면 문제를 놓치기 쉽습니다.",
+      "배경색에도 길이를 쓸 수 없습니다. 이 속성은 기본적으로 상속되지 않으므로 초깃값인 투명색으로 돌아갑니다. 섹션의 노란색이 비쳐 보일 수 있습니다. 자식의 배경색 계산값을 보면 투명한지 노란색으로 채웠는지 구분할 수 있습니다."
+    ],
+    "th": [
+      "ลองค่าเดียวกันกับสามพร็อพเพอร์ตี",
+      "ผลจากการแทนค่าเป็นความยาวที่ใช้ได้ ถ้าระยะขอบด้านในถูกต้องก็ยืนยันได้ว่าค่าส่งจากส่วนแม่มาถึงลูกแล้ว อีกสองตำแหน่งยังต้องตรวจแยกกัน",
+      "สีตัวอักษรใช้ความยาวไม่ได้จึงสืบทอดสีม่วง ถ้าธีมใช้สีขององค์ประกอบแม่ใกล้กับสีสำรองที่ตั้งใจไว้ ปัญหานี้อาจสังเกตได้ยาก",
+      "สีพื้นหลังก็ไม่รับความยาว แต่พร็อพเพอร์ตีนี้ไม่สืบทอดตามปกติจึงกลับเป็นค่าเริ่มต้นโปร่งใส สีเหลืองของส่วนแม่อาจมองทะลุมาได้ ตรวจค่าสีพื้นหลังที่คำนวณได้ของลูกเพื่อแยกว่าพื้นผิวโปร่งใสหรือถูกเติมด้วยสีเหลืองจริง"
+    ],
+    "css": "section {\n  --size: 12px;\n  color: purple;\n  background: lemonchiffon;\n}\n\nb {\n  display: inline-block;\n  padding: var(--size, 4px);\n  color: var(--size, teal);\n  background-color: var(--size, white);\n}",
+    "html": "<section><b>B</b></section>"
+  },
+  {
+    "id": "support-test",
+    "en": [
+      "Check the substituted value with CSS.supports",
+      "With B selected as `$0` in a browser console that provides the shortcut, read `getComputedStyle($0).getPropertyValue(\"--size\")`. For this literal you can test `CSS.supports(\"color\", \"12px\")` directly. It returns `false`. Now test `CSS.supports(\"color\", \"var(--size, teal)\")`. It returns `true` even on the failing page.",
+      "The second test can confirm that a browser understands the syntax. It receives no element and cannot resolve that element’s variables. When the token is part of a larger expression, try the complete substituted expression against its destination property. For a final check, inspect the computed result on the real element."
+    ],
+    "tw": [
+      "用 CSS.supports 測試代入後的值",
+      "若瀏覽器主控台支援 `$0` 代表所選元素，選取 B 後執行 `getComputedStyle($0).getPropertyValue(\"--size\")`。這裡拿到的是單純的值，可以直接測 `CSS.supports(\"color\", \"12px\")`，結果是 `false`。再測 `CSS.supports(\"color\", \"var(--size, teal)\")`，即使頁面上的顏色出錯，結果仍是 `true`。",
+      "第二個測試只能確認瀏覽器看得懂這個語法。它沒有收到任何元素，無從解析該元素的變數。當變數只是運算式的一部分，要把完整代入後的運算式拿去測試目標屬性。最後再回到實際元素查看計算結果。"
+    ],
+    "cn": [
+      "用 CSS.supports 测试代入后的值",
+      "如果浏览器控制台支持用 `$0` 代表所选元素，选中 B 后执行 `getComputedStyle($0).getPropertyValue(\"--size\")`。这里拿到的是简单的值，可以直接测试 `CSS.supports(\"color\", \"12px\")`，结果是 `false`。再测 `CSS.supports(\"color\", \"var(--size, teal)\")`，即使页面上的颜色出错，结果仍是 `true`。",
+      "第二个测试只能确认浏览器理解这个语法。它没有收到任何元素，无法解析该元素的变量。如果变量只是表达式的一部分，要用完整代入后的表达式测试目标属性。最后再回到实际元素查看计算结果。"
+    ],
+    "ja": [
+      "置換後の値を CSS.supports で試す",
+      "選択した要素を `$0` で参照できるコンソールなら、B を選び `getComputedStyle($0).getPropertyValue(\"--size\")` を実行します。ここでは単純な値なので `CSS.supports(\"color\", \"12px\")` を直接試せます。結果は `false` です。次に `CSS.supports(\"color\", \"var(--size, teal)\")` を試します。色が間違っているページでも `true` が返ります。",
+      "後者で確認できるのはブラウザーが構文を理解することです。要素を引数に取らないため、その要素の変数は解決できません。変数が式の一部なら、置換後の式全体を代入先のプロパティで試します。最後は実際の要素で計算結果を調べます。"
+    ],
+    "ko": [
+      "치환한 값을 CSS.supports로 검사하기",
+      "선택한 요소를 `$0`으로 참조할 수 있는 브라우저 콘솔에서 B를 선택한 후 `getComputedStyle($0).getPropertyValue(\"--size\")`를 실행합니다. 여기서는 단순한 값이라 `CSS.supports(\"color\", \"12px\")`를 바로 시험할 수 있습니다. 결과는 `false`입니다. 이제 `CSS.supports(\"color\", \"var(--size, teal)\")`를 시험하세요. 색상이 잘못 나오는 페이지에서도 `true`가 나옵니다.",
+      "두 번째 검사는 브라우저가 구문을 이해하는지 확인합니다. 요소를 전달받지 않으므로 그 요소의 변수를 해석할 수 없습니다. 변수가 더 큰 식의 일부라면 치환을 마친 식 전체를 대상 속성으로 검사하세요. 마지막으로 실제 요소에서 계산 결과를 확인합니다."
+    ],
+    "th": [
+      "ตรวจค่าหลังแทนด้วย CSS.supports",
+      "ในคอนโซลที่ใช้ `$0` แทนองค์ประกอบที่เลือกได้ ให้เลือก B แล้วเรียก `getComputedStyle($0).getPropertyValue(\"--size\")` ค่าที่ได้ในที่นี้เป็นค่าเดี่ยวจึงทดสอบ `CSS.supports(\"color\", \"12px\")` ได้โดยตรง ผลคือ `false` จากนั้นลอง `CSS.supports(\"color\", \"var(--size, teal)\")` แม้ในหน้าที่แสดงสีผิดก็ยังได้ `true`",
+      "การทดสอบครั้งหลังยืนยันได้ว่าเบราว์เซอร์เข้าใจไวยากรณ์ แต่ไม่ได้รับองค์ประกอบจึงหาค่าตัวแปรขององค์ประกอบนั้นไม่ได้ ถ้าตัวแปรเป็นส่วนหนึ่งของนิพจน์ ให้ใช้นิพจน์เต็มหลังแทนค่าแล้วทดสอบกับพร็อพเพอร์ตีปลายทาง สุดท้ายตรวจผลที่คำนวณได้บนองค์ประกอบจริง"
+    ]
+  },
+  {
+    "id": "repair-boundary",
+    "en": [
+      "Give the label a color of its own",
+      "If a theme passes one token into spacing and text, split it into a length and a color at the point where the theme is defined. Keep the original `--size` for padding. Assign the label’s foreground through `--label-ink`. Check every assignment, including values set by scripts and state selectors.",
+      "This local label lets a theme set its value directly on the label, so the registration requests `inherits: false`. A bad local value such as `12px` computes to the registered initial teal. A valid `purple` stays purple. An assignment on the parent alone will not reach this child. If a whole subtree needs the theme color, reconsider that inheritance choice."
+    ],
+    "tw": [
+      "替標籤準備獨立的色彩值",
+      "若主題把同一個變數傳給間距和文字，請從定義主題的地方就把長度和顏色分開。內距繼續使用原本的 `--size`，標籤前景色改由 `--label-ink` 提供。檢查每一處賦值，包括指令碼和狀態選擇器的設定。",
+      "這裡讓主題直接在標籤上設定顏色，所以註冊時指定 `inherits: false`。若標籤上的值是無效的 `12px`，計算結果會回到註冊的藍綠色初始值。有效的 `purple` 會維持紫色。只在父元素設定，顏色就傳不到這個子元素。若整個子樹都要套用主題色，請重新評估是否該繼承。"
+    ],
+    "cn": [
+      "给标签准备独立的颜色值",
+      "如果主题把同一个变量传给间距和文字，请在定义主题时就把长度和颜色分开。内边距继续使用原来的 `--size`，标签前景色改由 `--label-ink` 提供。检查每一处赋值，包括脚本和状态选择器的设置。",
+      "这里让主题直接在标签上设置颜色，所以注册时指定 `inherits: false`。如果标签上的值是无效的 `12px`，计算结果会回到注册的蓝绿色初始值。有效的 `purple` 会保持紫色。只在父元素上设置，颜色就传不到这个子元素。如果整个子树都要使用主题色，请重新考虑是否应该继承。"
+    ],
+    "ja": [
+      "ラベル専用の色を用意する",
+      "テーマが余白と文字に同じ変数を渡しているなら、テーマの定義元で長さと色を分けます。パディングには元の `--size` を使い、ラベルの前景色は `--label-ink` で渡します。スクリプトや状態セレクターも含めて設定箇所をすべて調べます。",
+      "この例ではテーマがラベルに直接色を指定するため、登録時に `inherits: false` を使います。ラベルに `12px` のような無効な値が入れば、登録した初期値の青緑になります。有効な `purple` は紫のままです。親だけの指定は子に届きません。配下全体にテーマ色が必要なら継承の設定を再検討します。"
+    ],
+    "ko": [
+      "레이블에 별도 색상 값 주기",
+      "테마가 간격과 글자에 같은 변수를 전달한다면 테마를 정의하는 곳에서 길이와 색상을 분리합니다. 패딩에는 원래 `--size`를 쓰고 레이블 전경색은 `--label-ink`로 설정하세요. 스크립트와 상태 선택자를 포함해 값을 지정하는 위치를 모두 확인합니다.",
+      "이 예제는 테마에서 레이블에 직접 색을 지정하므로 등록할 때 `inherits: false`를 씁니다. 레이블에 `12px`처럼 무효인 값을 주면 등록한 초깃값 청록색으로 계산됩니다. 유효한 `purple`은 보라색을 유지합니다. 부모에만 지정하면 이 자식에 전달되지 않습니다. 하위 트리 전체에 테마 색이 필요하다면 상속 여부를 다시 검토하세요."
+    ],
+    "th": [
+      "กำหนดค่าสีแยกให้ป้าย",
+      "ถ้าธีมส่งตัวแปรเดียวกันให้ทั้งระยะห่างและตัวอักษร ให้แยกความยาวกับสีตั้งแต่จุดที่กำหนดธีม ใช้ `--size` เดิมกับระยะขอบด้านใน แล้วใช้ `--label-ink` สำหรับสีตัวอักษรของป้าย ตรวจทุกจุดที่กำหนดค่า รวมถึงสคริปต์และซีเล็กเตอร์ตามสถานะ",
+      "ตัวอย่างนี้ให้ธีมกำหนดสีที่ป้ายโดยตรงจึงลงทะเบียนด้วย `inherits: false` ถ้าป้ายได้ค่าผิดประเภทอย่าง `12px` ผลจะกลับเป็นสีเขียวอมฟ้าที่ลงทะเบียนเป็นค่าเริ่มต้น ส่วน `purple` ที่ใช้ได้ยังคงเป็นสีม่วง การกำหนดเฉพาะที่องค์ประกอบแม่จะไม่ส่งค่าถึงลูกนี้ ถ้าต้องใช้สีธีมกับทั้งกลุ่มลูกให้พิจารณาการสืบทอดอีกครั้ง"
+    ],
+    "css": "@property --label-ink {\n  syntax: \"<color>\";\n  inherits: false;\n  initial-value: teal;\n}\n\nsection { --size: 12px; }\nb {\n  --label-ink: purple;\n  padding: var(--size);\n  color: var(--label-ink, crimson);\n}",
+    "html": "<section><b>B</b></section>",
+    "source": "https://www.w3.org/TR/css-properties-values-api-1/#calculation-of-computed-values"
+  },
+  {
+    "id": "compiled-fallback",
+    "en": [
+      "What the compiled class can guarantee",
+      "Replace the last `color` declaration with the class on B. Leave the property registration in your stylesheet. The compiled rule passes the variable reference through to the browser. In a supporting engine, removing `--label-ink: purple` still gives teal because the registration supplies a value. With the registration also removed and no other definition, the fallback finally gives crimson."
+    ],
+    "tw": [
+      "編譯後的類別能保證什麼",
+      "拿掉最後一條 `color` 宣告，改把類別加在 B 上。保留樣式表裡的屬性註冊。編譯後的規則會把變數參照交給瀏覽器處理。在支援註冊的引擎裡，拿掉 `--label-ink: purple` 仍會得到藍綠色，因為註冊提供了值。連註冊也拿掉，且沒有其他定義時，才會用到備援的深紅色。"
+    ],
+    "cn": [
+      "编译后的类能保证什么",
+      "去掉最后一条 `color` 声明，改为给 B 添加类。保留样式表中的属性注册。编译后的规则会把变量引用交给浏览器处理。在支持注册的引擎中，去掉 `--label-ink: purple` 仍会得到蓝绿色，因为注册提供了值。连注册也去掉，且没有其他定义时，才会用到回退的深红色。"
+    ],
+    "ja": [
+      "コンパイルしたクラスが保証する範囲",
+      "最後の `color` 宣言を外し、B にクラスを付けます。スタイルシートのプロパティ登録は残します。コンパイルされた規則は変数参照をブラウザーに渡します。登録をサポートする環境では `--label-ink: purple` を消しても登録から値が得られるので青緑です。登録も消してほかに定義がなければ、初めてフォールバック値の深紅になります。"
+    ],
+    "ko": [
+      "컴파일한 클래스가 보장하는 범위",
+      "마지막 `color` 선언을 빼고 B에 클래스를 붙입니다. 스타일시트의 속성 등록은 유지합니다. 컴파일한 규칙은 변수 참조를 브라우저에 전달합니다. 등록을 지원하는 엔진에서는 `--label-ink: purple`을 지워도 등록한 값이 있어 청록색이 됩니다. 등록까지 없애고 다른 정의도 없어야 폴백 값인 진홍색이 나옵니다."
+    ],
+    "th": [
+      "คลาสที่คอมไพล์แล้วรับประกันอะไรได้บ้าง",
+      "เอาการประกาศ `color` สุดท้ายออกแล้วใส่คลาสบน B เก็บการลงทะเบียนพร็อพเพอร์ตีในสไตล์ชีตไว้ กฎที่คอมไพล์แล้วส่งการอ้างตัวแปรไปให้เบราว์เซอร์ ในเอนจินที่รองรับการลงทะเบียน แม้ลบ `--label-ink: purple` ก็ยังได้สีเขียวอมฟ้าเพราะมีค่าจากการลงทะเบียน เมื่อลบการลงทะเบียนด้วยและไม่มีนิยามอื่นจึงจะได้สีแดงเข้มจากค่าสำรอง"
+    ],
+    "classes": "(color:var(--label-ink,crimson))"
+  }
+]

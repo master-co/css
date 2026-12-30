@@ -1,0 +1,187 @@
+[
+  {
+    "id": "probe",
+    "en": [
+      "Prove the query matched",
+      "Pick the first `b` element in developer tools. Add a temporary property such as `--hit: yes` to the rule inside `@container`. Look at the computed value on that element. Use a fresh name that is absent from its ancestors so inheritance cannot give a false positive.",
+      "If `yes` appears while the labels still stack, the condition worked. Trace `display` on the label. A selector such as `section > b` outside the query can keep it at `block`. If the marker is absent, check the selector without the condition, then inspect the ancestors."
+    ],
+    "tw": [
+      "確認查詢確實符合",
+      "在開發者工具選取第一個 `b` 元素。替 `@container` 內的規則暫時加上 `--hit: yes`，查看該元素的計算值。挑一個祖先元素都沒用過的名稱，以免繼承來的值讓你誤判。",
+      "若出現 `yes`，標籤卻依舊上下排列，代表條件已經成立。追查標籤的 `display`，查詢外的 `section > b` 就可能讓它維持 `block`。若看不到標記，先把條件拿掉測試選擇器，再檢查祖先元素。"
+    ],
+    "cn": [
+      "确认查询确实匹配",
+      "在开发者工具中选中第一个 `b` 元素。给 `@container` 内的规则临时加上 `--hit: yes`，查看该元素的计算值。挑一个祖先元素都没用过的名称，避免继承来的值造成误判。",
+      "如果出现 `yes`，标签却仍然上下排列，说明条件已经成立。追查标签的 `display`，查询外的 `section > b` 就可能让它保持 `block`。如果看不到标记，先去掉条件测试选择器，再检查祖先元素。"
+    ],
+    "ja": [
+      "クエリーが一致したか確認する",
+      "開発者ツールで最初の `b` 要素を選びます。`@container` 内の規則に一時的に `--hit: yes` を加え、その要素の計算値を調べます。継承による誤判定を避けるために、祖先が使っていない名前にします。",
+      "`yes` が出てもラベルが縦に並ぶなら、条件は成立しています。ラベルの `display` を追います。クエリーの外の `section > b` で `block` のままになることがあります。印が見つからなければ条件を外してセレクターを確かめ、それから祖先を調べます。"
+    ],
+    "ko": [
+      "쿼리가 일치했는지 확인하기",
+      "개발자 도구에서 첫 번째 `b` 요소를 선택합니다. `@container` 안의 규칙에 임시로 `--hit: yes`를 넣고 해당 요소의 계산값을 확인합니다. 상속으로 잘못 판단하지 않도록 조상이 쓰지 않는 새 이름을 고르세요.",
+      "`yes`가 보이는데도 레이블이 세로로 쌓이면 조건은 충족된 것입니다. 레이블의 `display`를 추적하세요. 쿼리 밖의 `section > b` 같은 선택자가 `block`을 유지할 수 있습니다. 표시가 없다면 조건을 빼고 선택자를 확인한 다음 조상을 조사하세요."
+    ],
+    "th": [
+      "ตรวจว่าคิวรีตรงเงื่อนไขจริง",
+      "เลือกองค์ประกอบ `b` ตัวแรกในเครื่องมือสำหรับนักพัฒนา เพิ่มพร็อพเพอร์ตีชั่วคราวอย่าง `--hit: yes` ในกฎภายใน `@container` แล้วดูค่าที่คำนวณได้บนองค์ประกอบนั้น เลือกชื่อใหม่ที่องค์ประกอบบรรพบุรุษไม่ได้ใช้เพื่อไม่ให้ค่าที่สืบทอดมาทำให้เข้าใจผิด",
+      "ถ้าเห็น `yes` แต่ป้ายยังเรียงแนวตั้ง แสดงว่าเงื่อนไขผ่านแล้ว ให้ไล่ดู `display` ของป้าย ซีเล็กเตอร์อย่าง `section > b` นอกคิวรีอาจคงค่า `block` ไว้ ถ้าไม่พบตัวบ่งชี้ ลองทดสอบซีเล็กเตอร์โดยถอดเงื่อนไขออกก่อนแล้วจึงตรวจองค์ประกอบบรรพบุรุษ"
+    ],
+    "css": "section {\n  container: card / inline-size;\n  width: 200px;\n}\n\n@container card (width > 160px) {\n  b {\n    --hit: yes;\n    display: inline-block;\n  }\n}\n\nsection > b { display: block; }",
+    "html": "<section><b>A</b><b>B</b></section>"
+  },
+  {
+    "id": "computed-pair",
+    "keys": [
+      "container-name: card",
+      "container: card",
+      "container: card / inline-size"
+    ],
+    "en": [
+      "Read the two computed container properties",
+      "A width query needs a suitable container type as well as the right name. With `container-type: inline-size` already in effect in horizontal writing, `(container-name:card)` only changes the name. It preserves the type and the query can run.",
+      "The shorthand writes both properties. Without the slash and the type, it changes the name to `card` and resets the type to `normal`. Moving it below a separate type declaration can silently disable size queries.",
+      "When both settings belong to one component, set them together. Inspect the two computed longhands on the rendered section after applying themes or variants. Another shorthand can still replace the pair."
+    ],
+    "tw": [
+      "一起看容器兩個屬性的計算值",
+      "查詢寬度除了名稱正確，還需要合適的容器類型。水平書寫且 `container-type: inline-size` 已生效時，`(container-name:card)` 只改名稱。類型保持原樣，查詢可以運作。",
+      "簡寫會同時指定兩個屬性。省略斜線和類型，名稱會改成 `card`，類型卻被重設成 `normal`。若把這條簡寫移到獨立的類型宣告之後，尺寸查詢可能就悄悄失效。",
+      "當兩項設定屬於同一元件，可以一起指定。套用主題或元件變體後，在實際顯示的區段檢查 `container-name` 和 `container-type` 的計算值。其他簡寫仍可能同時覆蓋它們。"
+    ],
+    "cn": [
+      "同时查看两个容器属性的计算值",
+      "查询宽度除了名称正确，还需要合适的容器类型。水平书写且 `container-type: inline-size` 已生效时，`(container-name:card)` 只改名称。类型保持原样，查询可以运行。",
+      "简写会同时指定两个属性。省略斜线和类型，名称会改成 `card`，类型却被重置为 `normal`。把这条简写移到单独的类型声明之后，尺寸查询可能就悄悄失效。",
+      "如果两项设置属于同一组件，可以一起指定。应用主题或组件变体后，在实际渲染的区块检查 `container-name` 和 `container-type` 的计算值。其他简写仍可能同时覆盖它们。"
+    ],
+    "ja": [
+      "コンテナーの 2 つの計算値を読む",
+      "幅のクエリーには名前に加えて適切なコンテナー型が必要です。横書きで `container-type: inline-size` がすでに有効なら、`(container-name:card)` は名前だけを変更します。型が保たれるのでクエリーは機能します。",
+      "一括指定は両方のプロパティを設定します。スラッシュと型を省くと、名前が `card` になり型は `normal` に戻ります。型を個別に宣言した後にこの一括指定を移すだけで、サイズクエリーが効かなくなることがあります。",
+      "2 つの設定を同じコンポーネントで管理するなら、まとめて指定します。テーマやバリエーションの適用後に、描画されたセクションで両方の個別プロパティの計算値を確認します。別の一括指定で両方とも上書きされることがあります。"
+    ],
+    "ko": [
+      "컨테이너 속성 두 개의 계산값 읽기",
+      "너비 쿼리에는 이름과 함께 적절한 컨테이너 유형도 필요합니다. 가로쓰기에서 `container-type: inline-size`가 이미 적용됐다면 `(container-name:card)`는 이름만 바꿉니다. 유형이 유지되어 쿼리가 작동합니다.",
+      "단축 속성은 두 속성을 함께 설정합니다. 슬래시와 유형을 빼면 이름은 `card`가 되고 유형은 `normal`로 초기화됩니다. 별도의 유형 선언 뒤로 이 단축 속성을 옮기는 것만으로도 크기 쿼리가 작동하지 않을 수 있습니다.",
+      "두 설정을 같은 컴포넌트에서 관리한다면 함께 지정하세요. 테마나 변형을 적용한 후 렌더링된 섹션에서 두 개별 속성의 계산값을 확인합니다. 다른 단축 속성으로 둘 다 바뀔 수 있습니다."
+    ],
+    "th": [
+      "อ่านค่าที่คำนวณได้ของทั้งสองพร็อพเพอร์ตี",
+      "คิวรีความกว้างต้องใช้ทั้งชื่อที่ตรงและประเภทคอนเทนเนอร์ที่เหมาะสม ถ้าเขียนแนวนอนและมี `container-type: inline-size` ทำงานอยู่แล้ว `(container-name:card)` จะเปลี่ยนเฉพาะชื่อ ประเภทคงเดิมจึงใช้คิวรีได้",
+      "พร็อพเพอร์ตีแบบย่อกำหนดทั้งสองค่า ถ้าละเครื่องหมายทับกับประเภท ชื่อจะเปลี่ยนเป็น `card` แต่ประเภทจะกลับเป็น `normal` เพียงย้ายแบบย่อไปอยู่หลังการประกาศประเภทแยกก็อาจทำให้คิวรีขนาดหยุดทำงานได้",
+      "เมื่อทั้งสองค่าอยู่ในความดูแลของคอมโพเนนต์เดียวกัน ให้กำหนดพร้อมกัน หลังใช้ธีมหรือรูปแบบย่อย ให้ตรวจค่าที่คำนวณได้ของพร็อพเพอร์ตีแยกทั้งสองบนส่วนที่แสดงจริง แบบย่ออีกชุดอาจเขียนทับได้ทั้งคู่"
+    ],
+    "source": "https://www.w3.org/TR/css-conditional-5/#container-shorthand"
+  },
+  {
+    "id": "exact-name",
+    "en": [
+      "Find the nearest eligible ancestor",
+      "Read the names on each ancestor starting from the label’s parent. They are case-sensitive. A container named `Card` will not match `card`. An element can carry several names. The list `card panel` makes the same box available to queries for either name.",
+      "In the nested example the inner and outer boxes both have the right name and type. The inner box is selected and its `120px` width fails the test. There is no second attempt on the wider outer box. Rename the inner box to `slot` and compare. Now the query reaches the `200px` section and the labels sit together."
+    ],
+    "tw": [
+      "找出最近且符合資格的祖先",
+      "從標籤的父元素開始，逐層查看祖先的名稱。名稱有大小寫之分，`Card` 無法符合 `card`。同一個元素也可以有多個名稱。設為 `card panel` 後，查詢這兩個名稱中的任一個都能選到這個盒子。",
+      "巢狀範例的內外兩層名稱和類型都符合。查詢會選中內層，而它只有 `120px` 寬，條件不成立。瀏覽器不會再往外試一次。把內層名稱改成 `slot` 再比較，這次查詢就能選到 `200px` 的區段，兩個標籤會排在一起。"
+    ],
+    "cn": [
+      "找到最近且符合资格的祖先",
+      "从标签的父元素开始，逐层查看祖先的名称。名称区分大小写，`Card` 无法匹配 `card`。同一元素可以有多个名称。设为 `card panel` 后，查询这两个名称中的任意一个都能选中这个盒子。",
+      "嵌套示例的内外两层名称和类型都符合。查询会选中内层，而它只有 `120px` 宽，条件不成立。浏览器不会再向外试一次。把内层名称改成 `slot` 再比较，这次查询就能选中 `200px` 的区块，两个标签会排在一起。"
+    ],
+    "ja": [
+      "最も近い候補を特定する",
+      "ラベルの親から順に祖先の名前を読みます。大文字と小文字を区別するため、`Card` は `card` に一致しません。1 つの要素に複数の名前を付けることもできます。`card panel` とすれば、どちらの名前でも同じボックスを選べます。",
+      "入れ子の例では内外ともに名前と型が一致します。選ばれるのは内側で、幅が `120px` しかないため条件は成立しません。幅の広い外側で再試行はしません。内側の名前を `slot` に変えて比較します。今度は `200px` のセクションが選ばれてラベルが横に並びます。"
+    ],
+    "ko": [
+      "가장 가까운 후보 찾기",
+      "레이블의 부모에서 시작해 조상 이름을 차례로 읽습니다. 대소문자를 구분하므로 `Card`는 `card`와 일치하지 않습니다. 한 요소에 이름을 여러 개 붙여도 됩니다. `card panel`을 쓰면 두 이름 중 어느 쪽으로도 같은 상자를 선택할 수 있습니다.",
+      "중첩 예제에서는 안팎 모두 이름과 유형이 맞습니다. 안쪽 상자가 선택되는데 너비가 `120px`이라 조건을 충족하지 못합니다. 더 넓은 바깥 상자로 다시 시도하지 않습니다. 안쪽 이름을 `slot`으로 바꿔 보세요. 이제 `200px` 섹션이 선택되고 레이블이 나란히 놓입니다."
+    ],
+    "th": [
+      "หาองค์ประกอบบรรพบุรุษที่เข้าเกณฑ์และอยู่ใกล้ที่สุด",
+      "เริ่มจากองค์ประกอบแม่ของป้ายแล้วไล่อ่านชื่อขึ้นไปทีละชั้น ชื่อแยกตัวพิมพ์เล็กใหญ่ `Card` จึงไม่ตรงกับ `card` องค์ประกอบหนึ่งมีได้หลายชื่อ เมื่อตั้งเป็น `card panel` ก็เลือกกล่องเดียวกันนี้ด้วยชื่อใดก็ได้ในสองชื่อ",
+      "ในตัวอย่างซ้อนกัน ทั้งกล่องในและนอกมีชื่อกับประเภทที่ตรง กล่องในถูกเลือกแต่กว้างเพียง `120px` จึงไม่ผ่านเงื่อนไข เบราว์เซอร์จะไม่ลองซ้ำกับกล่องนอกที่กว้างกว่า ลองเปลี่ยนชื่อกล่องในเป็น `slot` คราวนี้คิวรีจะไปถึงส่วนกว้าง `200px` และป้ายจะอยู่บรรทัดเดียวกัน"
+    ],
+    "css": "section, div { container: card / inline-size; }\nsection { width: 200px; }\ndiv { width: 120px; }\nb { display: block; }\n\n@container card (width > 160px) {\n  b { display: inline-block; }\n}",
+    "html": "<section>\n  <div><b>A</b><b>B</b></div>\n</section>",
+    "source": "https://www.w3.org/TR/css-conditional-5/#container-rule"
+  },
+  {
+    "id": "no-box",
+    "en": [
+      "Check whether the wrapper still has a measurable box",
+      "A compact variant sometimes changes the container to `display: contents` to remove an extra level of layout. The element remains in the DOM and its computed container properties can look right, yet it no longer generates a principal box to measure. Temporarily restore `display: block` and inspect the marker again.",
+      "A non-replaced `inline` wrapper around text also cannot provide this size containment. Try an `inline-block` with a definite width. If that restores the marker, decide which persistent box should own the available space before moving the query. Switching the whole component to an inline block can change line breaks."
+    ],
+    "tw": [
+      "確認外層還有可量測的盒子",
+      "緊湊版元件有時會用 `display: contents` 消去一層排版。元素仍在 DOM 裡，容器屬性的計算值看起來也正確，卻已經沒有主要盒子可量。暫時改回 `display: block`，再檢查一次標記。",
+      "包住文字的非替換 `inline` 元素也無法作為這個尺寸查詢的容器。試著指定明確寬度並改用 `inline-block`。如果標記恢復，先找出哪個一直存在的盒子應該決定可用空間，再移動查詢。把整個元件改成行內區塊可能改變換行位置。"
+    ],
+    "cn": [
+      "确认外层还有可测量的盒子",
+      "紧凑版组件有时会用 `display: contents` 去掉一层布局。元素仍在 DOM 里，容器属性的计算值看起来也正确，却已没有主盒子可以测量。暂时改回 `display: block`，再检查一次标记。",
+      "包裹文本的非替换 `inline` 元素也不能作为这个尺寸查询的容器。试着指定明确宽度并改用 `inline-block`。如果标记恢复，先找出哪个始终存在的盒子应该决定可用空间，再移动查询。把整个组件改成行内块可能改变换行位置。"
+    ],
+    "ja": [
+      "ラッパーに測れるボックスがあるか調べる",
+      "小型のバリエーションでは `display: contents` でレイアウトを 1 階層減らすことがあります。要素は DOM に残り、コンテナーの計算値も正しく見えますが、測定する主要ボックスが生成されません。一時的に `display: block` に戻し、印をもう一度確かめます。",
+      "テキストを囲む非置換の `inline` 要素でも必要なサイズ封じ込めができません。幅を明示した `inline-block` を試します。印が戻ったら、常に存在するどのボックスで利用可能な幅が決まるかを調べてからクエリーを移します。コンポーネント全体をインラインブロックにすると改行位置が変わることがあります。"
+    ],
+    "ko": [
+      "래퍼에 측정할 상자가 남아 있는지 확인하기",
+      "작은 화면용 변형에서 `display: contents`로 레이아웃 단계를 하나 줄이기도 합니다. 요소는 DOM에 남아 있고 컨테이너 속성의 계산값도 맞아 보이지만 측정할 주 상자가 생성되지 않습니다. 잠시 `display: block`으로 돌려놓고 표시를 다시 확인하세요.",
+      "텍스트를 감싼 비대체 `inline` 요소도 필요한 크기 격리를 제공하지 못합니다. 너비를 명시한 `inline-block`을 써 보세요. 표시가 돌아오면 항상 존재하는 상자 중 어디서 사용 가능한 공간이 결정되는지 확인한 뒤 쿼리를 옮기세요. 컴포넌트 전체를 인라인 블록으로 바꾸면 줄바꿈 위치가 달라질 수 있습니다."
+    ],
+    "th": [
+      "ตรวจว่าตัวครอบยังมีกล่องให้วัดหรือไม่",
+      "รูปแบบกะทัดรัดอาจใช้ `display: contents` เพื่อลดชั้นการจัดวาง องค์ประกอบยังอยู่ใน DOM และค่าคอนเทนเนอร์ที่คำนวณได้ก็ดูถูกต้อง แต่ไม่มีกล่องหลักให้วัดแล้ว ลองเปลี่ยนกลับเป็น `display: block` ชั่วคราวแล้วตรวจตัวบ่งชี้อีกครั้ง",
+      "องค์ประกอบ `inline` แบบไม่ถูกแทนที่ซึ่งครอบข้อความอยู่ก็แยกการคำนวณขนาดตามที่ต้องการไม่ได้เช่นกัน ลองใช้ `inline-block` ที่กำหนดความกว้างแน่นอน ถ้าตัวบ่งชี้กลับมา ให้หากล่องที่มีอยู่เสมอและเป็นตัวกำหนดพื้นที่ก่อนย้ายคิวรี การเปลี่ยนทั้งคอมโพเนนต์เป็นอินไลน์บล็อกอาจเปลี่ยนจุดขึ้นบรรทัดใหม่"
+    ],
+    "source": "https://www.w3.org/TR/css-conditional-5/#size-features"
+  },
+  {
+    "id": "borderline",
+    "en": [
+      "Test just below, at and above the boundary",
+      "A reported width of `200px` can be misleading on a padded wrapper. Use `border-box` and add `20px` of padding on each side with no border. That leaves exactly `160px` of content. The condition uses `>`, so the labels still stack. Reducing the padding to `19.5px` per side leaves `161px` and activates the rule.",
+      "Keep the padding fixed at `20px` and try outer widths of `199px`, `200px` and `201px`. Expect two stacked results and one horizontal result. If the design calls for a horizontal row starting at `160px` of content, change the operator to `>=` and run the three cases again."
+    ],
+    "tw": [
+      "測試剛好低於、等於和超過門檻的情況",
+      "外層有內距時，看到寬度是 `200px` 可能讓人誤判。採用 `border-box`，左右各留 `20px` 內距，不設邊框，內容剛好剩 `160px`。條件用的是 `>`，所以標籤仍然上下排列。兩側內距各減到 `19.5px`，內容就有 `161px`，規則也會生效。",
+      "固定兩側內距各 `20px`，依序把外寬調成 `199px`、`200px`、`201px`。預期前兩次上下排列、第三次並排。若設計要求內容寬度從 `160px` 起就要並排，改用 `>=`，再跑一次這三種情況。"
+    ],
+    "cn": [
+      "测试刚好低于、等于和超过阈值的情况",
+      "外层有内边距时，看到宽度为 `200px` 可能让人误判。使用 `border-box`，左右各留 `20px` 内边距，不设边框，内容刚好剩下 `160px`。条件用的是 `>`，因此标签仍然上下排列。把两侧内边距各减至 `19.5px`，内容就有 `161px`，规则也会生效。",
+      "固定两侧内边距各 `20px`，依次把外宽调成 `199px`、`200px`、`201px`。预期前两次上下排列、第三次并排。如果设计要求内容宽度从 `160px` 起就并排，改用 `>=`，再测一遍这三种情况。"
+    ],
+    "ja": [
+      "境界の直前・一致・直後を試す",
+      "パディングがあると、表示される幅が `200px` でも判断を誤ることがあります。`border-box` で左右に `20px` ずつパディングを取り、境界線を付けないと、内容はちょうど `160px` です。条件は `>` なのでラベルは縦に並びます。左右を `19.5px` ずつに減らすと内容が `161px` になり規則が効きます。",
+      "左右のパディングを `20px` ずつに固定し、外幅を `199px`、`200px`、`201px` と変えます。最初の 2 回は縦並び、最後は横並びになるはずです。内容が `160px` になった時点で横並びにする要件なら `>=` に変えて 3 つのケースを再確認します。"
+    ],
+    "ko": [
+      "경곗값 전후와 경곗값 자체 테스트하기",
+      "패딩이 있는 래퍼는 표시된 너비가 `200px`이어도 주의해야 합니다. `border-box`를 쓰고 테두리 없이 좌우에 `20px`씩 패딩을 주면 콘텐츠 너비가 딱 `160px`입니다. 조건에 `>`를 썼으므로 레이블은 여전히 세로로 쌓입니다. 좌우 패딩을 `19.5px`씩으로 줄이면 콘텐츠가 `161px`이 되어 규칙이 적용됩니다.",
+      "좌우 패딩을 `20px`씩으로 고정하고 바깥 너비를 `199px`, `200px`, `201px`로 바꿔 보세요. 처음 두 번은 세로로, 마지막은 가로로 나와야 합니다. 콘텐츠 너비 `160px`부터 가로로 배열해야 한다면 `>=`로 바꾸고 세 경우를 다시 확인하세요."
+    ],
+    "th": [
+      "ทดสอบต่ำกว่า เท่ากับ และสูงกว่าเกณฑ์เล็กน้อย",
+      "ตัวเลขความกว้าง `200px` อาจทำให้เข้าใจผิดเมื่อตัวครอบมีระยะขอบด้านใน ใช้ `border-box` ไม่มีเส้นขอบและเว้นด้านในซ้ายขวาข้างละ `20px` พื้นที่เนื้อหาจะเหลือ `160px` พอดี เงื่อนไขใช้ `>` ป้ายจึงยังเรียงแนวตั้ง ลดระยะด้านในเหลือข้างละ `19.5px` พื้นที่เนื้อหาจะเป็น `161px` และกฎเริ่มทำงาน",
+      "คงระยะด้านในข้างละ `20px` แล้วลองปรับความกว้างภายนอกเป็น `199px`, `200px` และ `201px` สองครั้งแรกควรเรียงแนวตั้งและครั้งสุดท้ายเรียงแนวนอน ถ้าแบบกำหนดให้เริ่มเรียงแนวนอนเมื่อเนื้อหากว้าง `160px` ให้เปลี่ยนเป็น `>=` แล้วลองทั้งสามกรณีอีกครั้ง"
+    ],
+    "css": "section {\n  container: card / inline-size;\n  box-sizing: border-box;\n  width: 200px;\n  padding-inline: 20px;\n}\n\nb { display: block; }\n\n@container card (width > 160px) {\n  b { display: inline-block; }\n}",
+    "html": "<section><b>A</b><b>B</b></section>"
+  }
+]

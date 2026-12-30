@@ -1,0 +1,123 @@
+[
+  {
+    "id": "shared-clearance",
+    "en": [
+      "Measure the area the header covers",
+      "Routes stays pinned over the top 28px of the 108px panel. The East entry begins after that header and the first 120px entry, at 148px. A link that scrolls 148px puts the name behind the header. Reserving 28px at the top changes the scroll distance to 120px and leaves East readable.",
+      "Try West next. Its original offset is 268px and the adjusted offset is 240px. Both destinations get the same correction because the rule is on their shared scroller. No entry needs to know how tall the header is."
+    ],
+    "tw": [
+      "量出頁首遮住的區域",
+      "Routes 吸附在 108px 高面板的頂端，占了上方 28px。East 位於頁首與第一筆 120px 的項目之後，起點是 148px。若連結讓面板捲動 148px，名稱就會藏在頁首後方。頂端預留 28px 後，捲動距離變成 120px，East 就能看清楚。",
+      "接著試 West。原本的偏移量為 268px，調整後為 240px。因為規則設在共用的捲動容器上，兩個目標都多留了 28px，不必逐項設定頁首高度。"
+    ],
+    "cn": [
+      "量出页头遮住的区域",
+      "Routes 吸附在 108px 高面板的顶部，占了上方 28px。East 位于页头与第一条 120px 的项目之后，起点是 148px。如果链接让面板滚动 148px，名称就会藏在页头后面。顶部预留 28px 后，滚动距离变成 120px，East 就能看清楚。",
+      "接着试 West。原来的偏移量是 268px，调整后为 240px。因为规则设在共用的滚动容器上，两个目标都多留了 28px，无须逐项设置页头高度。"
+    ],
+    "ja": [
+      "ヘッダーが覆う領域を測る",
+      "Routes は高さ 108px のパネルの上端 28px を覆います。East はヘッダーと最初の 120px の項目の後、148px の位置に始まります。リンクで 148px 移動すると名前はヘッダーの裏です。上に 28px を確保すると移動量は 120px になり、East が読めます。",
+      "次に West を試します。元の位置は 268px で、調整後の移動量は 240px です。共通のスクロールコンテナーに規則があるので両方に同じ補正が効きます。各項目はヘッダーの高さを知る必要がありません。"
+    ],
+    "ko": [
+      "머리글이 덮는 영역 재기",
+      "Routes는 높이 108px인 패널의 위쪽 28px을 덮고 있습니다. East는 머리글과 첫 120px 항목 뒤인 148px 지점에 시작합니다. 링크를 따라 148px 스크롤하면 이름이 머리글 뒤에 숨어 버립니다. 위에 28px을 확보하면 이동 거리가 120px로 바뀌어 East를 읽을 수 있습니다.",
+      "다음으로 West를 시험합니다. 원래 위치는 268px이고 조정한 이동 거리는 240px입니다. 공통 스크롤 컨테이너에 규칙을 지정해 두 목적지 모두 같은 보정을 받습니다. 각 항목이 머리글 높이를 알 필요는 없습니다."
+    ],
+    "th": [
+      "วัดพื้นที่ที่ส่วนหัวบัง",
+      "Routes ติดขอบบนและบังพื้นที่ 28px แรกของแผงสูง 108px รายการ East เริ่มหลังส่วนหัวกับรายการแรกสูง 120px จึงอยู่ที่ 148px ถ้าเปิดลิงก์แล้วเลื่อน 148px ชื่อจะอยู่หลังส่วนหัว เมื่อเผื่อด้านบน 28px ระยะเลื่อนจะเหลือ 120px และอ่าน East ได้",
+      "ลอง West ต่อ ตำแหน่งเดิมคือ 268px ระยะที่ปรับแล้วคือ 240px ทั้งสองจุดหมายได้รับการแก้เท่ากันเพราะกฎอยู่บนกล่องเลื่อนที่ใช้ร่วมกัน แต่ละรายการไม่ต้องรู้ความสูงส่วนหัว"
+    ]
+  },
+  {
+    "id": "viewing-insets",
+    "keys": [
+      "auto",
+      "0",
+      "28px",
+      "10%"
+    ],
+    "en": [
+      "Choose the viewing inset",
+      "Let the browser decide. This usually gives no inset, although a browser may account for an obstruction.",
+      "Ask for no reserved space. A sticky element can cover content placed at that edge.",
+      "Inset all four sides equally. If only the top is covered, prefer `scroll-padding-top` or `scroll-pt(28)` in Master CSS.",
+      "Use the scrollport’s matching dimension. Here the top inset is 10.8px, too small for the 28px header. The content’s full height does not enter that calculation."
+    ],
+    "tw": [
+      "選擇可視區域的內縮量",
+      "由瀏覽器決定。通常不內縮，但瀏覽器可能會考慮遮擋物。",
+      "明確不預留空間。吸附元素可能蓋住對齊該邊緣的內容。",
+      "四邊等量內縮。若只有頂端被覆蓋，優先使用 `scroll-padding-top`，或 Master CSS 的 `scroll-pt(28)`。",
+      "使用捲動可視區域對應的尺寸。這裡頂端內縮 10.8px，不足以容納 28px 的頁首。完整內容高度不參與這個計算。"
+    ],
+    "cn": [
+      "选择可视区域的内缩量",
+      "由浏览器决定。通常不内缩，但浏览器可能会考虑遮挡物。",
+      "明确不预留空间。粘性定位元素可能盖住对齐该边缘的内容。",
+      "四边等量内缩。如果只有顶部被覆盖，优先使用 `scroll-padding-top`，或 Master CSS 的 `scroll-pt(28)`。",
+      "使用滚动可视区域对应的尺寸。这里顶部内缩 10.8px，不足以容纳 28px 的页头。完整内容高度不参与这个计算。"
+    ],
+    "ja": [
+      "表示領域の内側への距離を選ぶ",
+      "ブラウザーに任せます。通常はゼロですが、遮るものを考慮する場合があります。",
+      "明示的に余白を取りません。その縁に配置した内容が追従要素に隠れる場合があります。",
+      "四辺とも同じだけ内側に寄せます。上だけが隠れるなら `scroll-padding-top` または Master CSS の `scroll-pt(28)` を使います。",
+      "スクロールポートの対応する寸法が基準です。ここでは上が 10.8px なので 28px のヘッダーには足りません。内容全体の高さは計算に使いません。"
+    ],
+    "ko": [
+      "표시 영역의 안쪽 거리 고르기",
+      "브라우저에 맡깁니다. 대개 여백이 없지만 브라우저가 가리는 요소를 고려할 수도 있습니다.",
+      "여백을 명시적으로 없앱니다. 가장자리에 정렬된 콘텐츠가 상단에 붙은 요소 뒤에 가려질 수 있습니다.",
+      "네 변에 같은 거리를 둡니다. 위쪽만 덮였다면 `scroll-padding-top`이나 Master CSS의 `scroll-pt(28)`을 씁니다.",
+      "스크롤포트의 해당 치수를 사용합니다. 여기서는 위쪽이 10.8px이라서 28px 머리글에 부족합니다. 콘텐츠 전체 높이는 계산에 들어가지 않습니다."
+    ],
+    "th": [
+      "เลือกระยะร่นของพื้นที่มองเห็น",
+      "ให้เบราว์เซอร์ตัดสิน ปกติไม่ร่น แต่อาจคำนึงถึงสิ่งที่บังอยู่",
+      "ระบุว่าไม่กันพื้นที่ไว้ ส่วนที่ติดขอบอาจบังเนื้อหาที่จัดตรงขอบนั้น",
+      "ร่นเท่ากันทั้งสี่ด้าน หากบังเฉพาะด้านบน ให้ใช้ `scroll-padding-top` หรือ `scroll-pt(28)` ใน Master CSS",
+      "อิงขนาดด้านที่ตรงกันของช่องมองเห็นในกล่องเลื่อน ด้านบนจึงร่น 10.8px ซึ่งไม่พอสำหรับหัวสูง 28px ความสูงทั้งหมดของเนื้อหาไม่ได้ใช้ในการคำนวณนี้"
+    ],
+    "classes": "scroll-pt(28)",
+    "source": "https://www.w3.org/TR/css-scroll-snap-1/#scroll-padding"
+  },
+  {
+    "id": "header-token",
+    "en": [
+      "Keep the inset in sync with the bar",
+      "Use one custom property for a known single-line toolbar and its scroll inset. In a document that scrolls as a whole, put the inset on `html`. In a nested agenda like this one, put it on the element with the scrollbar.",
+      "Increase the text size and try the longest translated title. If the header wraps, a fixed one-line estimate becomes stale. Give the header enough room and update the inset to match its actual occupied height. A larger viewing inset still cannot create extra scroll range at the end."
+    ],
+    "tw": [
+      "讓內縮量跟著工具列高度改變",
+      "已知是單行工具列時，用同一個自訂屬性設定列高與捲動內縮量。若整份文件一起捲動，把內縮量設在 `html`。像這裡的巢狀議程，則設在有捲軸的元素上。",
+      "放大字級，試試最長的翻譯標題。若頁首換行，原先單行的估計值就會失準。為頁首保留足夠空間，並依實際占用高度更新內縮量。即使加大可視區域的內縮量，也不會在末端多出可捲動距離。"
+    ],
+    "cn": [
+      "让内缩量跟着工具栏高度改变",
+      "已知是单行工具栏时，用同一个自定义属性设置行高和滚动内缩量。如果整份文档一起滚动，把内缩量设在 `html`。像这里的嵌套议程，则设在有滚动条的元素上。",
+      "放大字号，试试最长的翻译标题。如果页头换行，原来单行的估计值就会失准。为页头保留足够空间，并根据实际占用高度更新内缩量。即使加大可视区域的内缩量，也不会在末尾多出可滚动距离。"
+    ],
+    "ja": [
+      "バーの高さと余白を同期する",
+      "一行と決まったツールバーなら高さとスクロール時の余白に同じカスタムプロパティを使います。文書全体がスクロールするなら `html` に指定します。この予定表のような入れ子の領域ではスクロールバーのある要素に指定します。",
+      "文字を大きくし、翻訳で最も長い見出しを試します。ヘッダーが折り返すと一行の見積もりは合わなくなります。必要な場所を確保し、実際に占める高さに合わせて余白を更新します。余白を増やしても末尾のスクロール範囲は増えません。"
+    ],
+    "ko": [
+      "막대 높이와 여백 맞추기",
+      "도구 모음이 한 줄로 정해져 있으면 높이와 스크롤 여백에 같은 사용자 지정 속성을 씁니다. 문서 전체가 스크롤된다면 `html`에 여백을 지정합니다. 이 일정표처럼 중첩된 영역이라면 스크롤 막대가 있는 요소에 지정합니다.",
+      "글자 크기를 키우고 가장 긴 번역 제목을 시험합니다. 머리글이 줄을 바꾸면 한 줄 기준의 추정값은 맞지 않습니다. 충분한 공간을 확보하고 실제 차지하는 높이에 맞춰 여백을 갱신합니다. 여백을 늘려도 끝에 스크롤 범위가 더 생기지는 않습니다."
+    ],
+    "th": [
+      "กำหนดระยะร่นให้ตรงกับแถบ",
+      "หากแถบเครื่องมือมีหนึ่งบรรทัดแน่นอน ให้ใช้คัสตอมพร็อพเพอร์ตีตัวเดียวกันสำหรับความสูงกับระยะร่นการเลื่อน หากทั้งเอกสารเลื่อนด้วยกันให้ตั้งบน `html` ส่วนกำหนดการที่ซ้อนอยู่แบบนี้ให้ตั้งที่องค์ประกอบที่มีแถบเลื่อน",
+      "ขยายตัวอักษรและลองชื่อแปลที่ยาวที่สุด หากส่วนหัวตัดบรรทัด ค่าประมาณจากหนึ่งบรรทัดจะใช้ไม่ได้อีก เผื่อที่ให้พอแล้วปรับระยะร่นให้ตรงกับความสูงที่ใช้จริง แม้เพิ่มระยะร่นก็ไม่ได้เพิ่มช่วงเลื่อนที่ท้ายเนื้อหา"
+    ],
+    "css": ".agenda {\n  --bar: 2.5rem;\n  height: 9rem;\n  overflow: auto;\n  scroll-padding-top: var(--bar);\n}\n\n.agenda header {\n  position: sticky;\n  top: 0;\n  line-height: var(--bar);\n  color: white;\n  background: #26466f;\n}\n\n.agenda article {\n  min-height: 10rem;\n}",
+    "html": "<a href=\"#lunch\">Lunch</a>\n<section class=\"agenda\">\n  <header>Saturday</header>\n  <article>Registration</article>\n  <article id=\"lunch\">Lunch</article>\n</section>"
+  }
+]

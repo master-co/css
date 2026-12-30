@@ -1,0 +1,187 @@
+[
+  {
+    "id": "two-colors",
+    "keys": [
+      "transparent",
+      "inherit",
+      "currentColor"
+    ],
+    "en": [
+      "Read three outcomes on the same border",
+      "The border still occupies two pixels. Its transparent color lets the pale background show through. Check the width before concluding that B has no border.",
+      "Each side of B takes the computed border color of the corresponding side of its parent. The four purple sides come from the surrounding article. Only the color longhands are involved in this change.",
+      "The border follows B’s own text color, which is teal here because B inherited `color`. Give B a different text color. Its border now tracks that local change. Switch back to `inherit` and the dashed line turns purple again."
+    ],
+    "tw": [
+      "同一條框線的三種結果",
+      "框線仍占 2px，只是顏色完全透明，會透出淺色背景。先檢查寬度，再判斷 B 是否有框線。",
+      "B 的每一邊都取得父層對應那一邊的框線顏色計算值。四條紫色框線來自外層的 article。這次改變只涉及各邊的顏色屬性。",
+      "框線跟著 B 自己的文字顏色。這裡 B 繼承了 `color`，所以是藍綠色。替 B 指定不同的文字顏色，框線就會跟著改。切回 `inherit`，虛線又會變成紫色。"
+    ],
+    "cn": [
+      "同一条边框的三种结果",
+      "边框仍占 2px，只是颜色完全透明，能透出浅色背景。先检查宽度，再判断 B 是否有边框。",
+      "B 的每条边都取得父元素对应那条边的边框颜色计算值。四条紫色边框来自外层 article。这次变化只涉及各边的颜色属性。",
+      "边框跟随 B 自身的文字颜色。这里 B 继承了 `color`，所以是蓝绿色。给 B 指定不同的文字颜色，边框就会跟着改变。切回 `inherit`，虚线又会变为紫色。"
+    ],
+    "ja": [
+      "同じ境界線で三つの結果を読む",
+      "境界線は 2px の幅を保っています。色が完全に透明なので明るい背景が透けて見えます。B に線がないと判断する前に幅を確認します。",
+      "B の各辺に、親の対応する辺の境界線色の計算値が渡ります。四辺の紫は外側の article に由来します。ここで変わるのは各辺の色のプロパティだけです。",
+      "B 自身の文字色に線の色が従います。B が `color` を継承しているので、ここでは青緑です。B の文字色を変えると線の色も変わります。`inherit` に戻すと破線は再び紫になります。"
+    ],
+    "ko": [
+      "같은 테두리에서 세 가지 결과 읽기",
+      "테두리 너비는 여전히 2px입니다. 색만 완전히 투명해 밝은 배경이 비칩니다. B에 테두리가 없다고 판단하기 전에 너비를 확인하세요.",
+      "B의 각 변은 부모의 해당 변에서 계산한 테두리 색을 받습니다. 네 변의 보라색은 바깥 article에서 옵니다. 이번에는 각 변의 색상 속성만 바뀝니다.",
+      "테두리가 B 자신의 글자색을 따릅니다. 여기서는 B가 `color`를 상속받아 청록색입니다. B의 글자색을 바꾸면 테두리도 따라 바뀝니다. `inherit`로 돌리면 파선이 다시 보라색이 됩니다."
+    ],
+    "th": [
+      "อ่านผลสามแบบจากเส้นขอบเดียวกัน",
+      "เส้นขอบยังกินพื้นที่ 2px แต่สีโปร่งใสทั้งหมดจึงมองผ่านไปเห็นพื้นหลังสีอ่อน ตรวจความหนาก่อนสรุปว่า B ไม่มีเส้นขอบ",
+      "ขอบแต่ละด้านของ B รับค่าสีเส้นขอบที่คำนวณแล้วจากด้านเดียวกันของตัวแม่ สีม่วงทั้งสี่ด้านมาจาก article ที่ครอบอยู่ การเปลี่ยนนี้มีผลเฉพาะพร็อพเพอร์ตีสีของแต่ละด้าน",
+      "เส้นขอบตามสีข้อความของ B เอง ในที่นี้เป็นสีเขียวอมฟ้าเพราะ B สืบทอด `color` ลองกำหนดสีข้อความใหม่ให้ B เส้นขอบจะเปลี่ยนตาม เมื่อสลับกลับเป็น `inherit` เส้นประก็กลับเป็นสีม่วง"
+    ]
+  },
+  {
+    "id": "local-first",
+    "en": [
+      "Why a parent’s important color can lose on a child",
+      "A declaration participates in the cascade on the element it matches. Give the outer element a teal color with an ID selector and `!important`. A plain type selector can still make a span inside it navy. The two declarations affect different elements. The span’s own cascade already supplied a color before inheritance would fill in a missing value.",
+      "Disable the span rule. The child now receives teal. Set `color: inherit` on the span and it also takes teal, this time by explicit request. The importance flag on the parent does not travel with the color. Check for a link or control with a browser rule of its own when an otherwise inherited text color changes."
+    ],
+    "tw": [
+      "父層有 important，為什麼子元素還能換色？",
+      "宣告只在選擇器符合的元素上參與階層串接。替外層用 ID 選擇器和 `!important` 設定藍綠色，裡面的 span 仍可用單純的型別選擇器改成深藍色。兩條宣告作用在不同元素。還沒輪到繼承補上缺少的值，span 自己的串接就已經決定了顏色。",
+      "停用 span 的規則，子元素就會取得藍綠色。替它設定 `color: inherit`，結果也是藍綠色，這次則是明確要求繼承。父層的重要性標記不會跟著顏色傳下來。遇到文字顏色突然改變，也要檢查連結或控制項是否有瀏覽器自己的規則。"
+    ],
+    "cn": [
+      "父元素有 important，为什么子元素还能换色？",
+      "声明只在选择器匹配的元素上参与层叠。用 ID 选择器和 `!important` 给外层指定蓝绿色，里面的 span 仍可以用简单的类型选择器改成深蓝色。两条声明作用在不同元素上。还没轮到继承补上缺少的值，span 自己的层叠就已经决定了颜色。",
+      "禁用 span 的规则，子元素就会得到蓝绿色。给它设置 `color: inherit`，结果也是蓝绿色，这次则是明确要求继承。父元素的重要性标记不会随着颜色传下来。遇到文字颜色突然变化，也要检查链接或控件是否有浏览器自带的规则。"
+    ],
+    "ja": [
+      "親の色が important でも子の色を変えられる理由",
+      "宣言がカスケードに参加するのはセレクターが一致した要素です。外側に ID セレクターと `!important` で青緑を指定しても、内側の span は単純な型セレクターで紺にできます。対象の要素が違うためです。継承で空きを埋める前に、span 自身のカスケードで色が決まっています。",
+      "span の規則を無効にすると子は青緑を受け取ります。`color: inherit` を指定しても青緑になりますが、今度は継承を明示しています。親の重要度は色と一緒に渡りません。文字色が変わる箇所では、リンクや操作部品にブラウザーの規則が適用されていないかも確認します。"
+    ],
+    "ko": [
+      "부모 색에 important가 있어도 자식 색을 바꿀 수 있는 이유",
+      "선언은 선택자가 일치하는 요소에서 캐스케이드에 참여합니다. 바깥 요소에 ID 선택자와 `!important`로 청록색을 주어도 안쪽 span은 단순한 유형 선택자로 남색을 지정할 수 있습니다. 두 선언의 대상 요소가 다릅니다. 상속으로 빈 값을 채우기 전에 span 자체의 캐스케이드가 이미 색을 정했습니다.",
+      "span 규칙을 끄면 자식이 청록색을 받습니다. `color: inherit`를 주어도 청록색이 되지만 이번에는 상속을 명시했습니다. 부모의 중요도 표시는 색과 함께 전달되지 않습니다. 글자색이 달라지는 곳에서는 링크나 컨트롤에 브라우저 자체 규칙이 있는지도 확인하세요."
+    ],
+    "th": [
+      "ทำไมลูกเปลี่ยนสีได้แม้แม่ใช้ important",
+      "การประกาศมีส่วนในคาสเคดเฉพาะบนองค์ประกอบที่ตรงกับซีเล็กเตอร์ ลองใช้ซีเล็กเตอร์ ID ร่วมกับ `!important` กำหนดสีเขียวอมฟ้าให้ตัวแม่ ส่วน span ข้างในยังใช้ซีเล็กเตอร์ชนิดองค์ประกอบธรรมดากำหนดสีน้ำเงินเข้มได้ การประกาศทั้งสองมีผลคนละองค์ประกอบ คาสเคดของ span กำหนดสีไปแล้วก่อนที่การสืบทอดจะเติมค่าที่ขาด",
+      "ปิดกฎของ span แล้วลูกจะได้สีเขียวอมฟ้า กำหนด `color: inherit` ก็ได้สีเดียวกันแต่ครั้งนี้เป็นการขอให้สืบทอดโดยตรง สถานะความสำคัญของแม่ไม่ได้ส่งต่อพร้อมสี ถ้าสีข้อความเปลี่ยนกลางทาง ให้ตรวจว่าลิงก์หรือตัวควบคุมมีกฎของเบราว์เซอร์เองหรือไม่"
+    ],
+    "css": "#panel { color: teal !important; }\nspan { color: navy; }",
+    "html": "<div id=\"panel\">A <span>B</span></div>"
+  },
+  {
+    "id": "line-height-ratio",
+    "en": [
+      "Inherit a ratio or a length",
+      "Set a parent’s font to 20px and its `line-height` to `1.5`. A child with a 12px font inherits the number and uses an 18px line height. Replace the parent’s value with `150%`. The parent still uses 30px, but the percentage computes to that length on the parent. The 12px child now inherits 30px too.",
+      "Compare the two children in the example. Developer tools can report pixel lengths for both even though the unitless value remains a ratio during inheritance. Increase just the children’s font size. The first line height scales with the new size. The second keeps the length resolved on the parent."
+    ],
+    "tw": [
+      "繼承的是比例，還是長度？",
+      "父層字級 20px，`line-height` 設成 `1.5`。字級 12px 的子元素繼承這個數字，行高是 18px。把父層改成 `150%`。父層行高依舊是 30px，但這個百分比在父層就已經計算成長度，所以字級 12px 的子元素也會繼承到 30px。",
+      "比較範例裡兩個子元素。開發者工具可能都顯示像素長度，即使無單位數字在繼承時仍是比例。只放大子元素的字級，第一個行高會跟著變，第二個則保留在父層算出的長度。"
+    ],
+    "cn": [
+      "继承的是比例还是长度？",
+      "父元素字号 20px，`line-height` 设为 `1.5`。字号 12px 的子元素继承这个数字，行高为 18px。把父元素改成 `150%`。父元素的行高仍为 30px，但这个百分比在父元素上就已经计算成长度，所以字号 12px 的子元素也会继承 30px。",
+      "比较示例中的两个子元素。开发者工具可能都显示像素长度，即使无单位数值在继承时仍然是比例。只放大子元素的字号，第一个行高会跟着变化，第二个则保留在父元素上算出的长度。"
+    ],
+    "ja": [
+      "倍率と長さのどちらを継承する？",
+      "親のフォントサイズを 20px、`line-height` を `1.5` にします。フォントサイズ 12px の子は数値を継承し、行の高さは 18px です。親を `150%` に変えても親の行は 30px のままですが、割合は親の段階で長さに計算されます。12px の子も今度は 30px を継承します。",
+      "例の二つの子を比べます。単位のない数値は倍率として継承されても、開発者ツールでは両方ともピクセルで表示されることがあります。子の文字だけを大きくすると、前者の行の高さは連動し、後者は親で計算した長さを維持します。"
+    ],
+    "ko": [
+      "비율을 상속할까, 길이를 상속할까?",
+      "부모의 글자 크기를 20px, `line-height`를 `1.5`로 설정합니다. 12px 글자를 쓰는 자식은 숫자를 상속해 줄 높이가 18px이 됩니다. 부모 값을 `150%`로 바꾸세요. 부모의 줄 높이는 여전히 30px이지만 백분율이 부모에서 그 길이로 계산됩니다. 이제 12px 자식도 30px을 상속합니다.",
+      "예제의 두 자식을 비교하세요. 단위 없는 값은 비율로 상속되지만 개발자 도구에서는 두 값 모두 픽셀 길이로 보일 수 있습니다. 자식의 글자 크기만 키워 보세요. 첫 번째 줄 높이는 새 크기에 맞춰 늘어나고 두 번째는 부모에서 계산한 길이를 유지합니다."
+    ],
+    "th": [
+      "สืบทอดอัตราส่วนหรือความยาว",
+      "ตั้งขนาดตัวอักษรแม่เป็น 20px และ `line-height` เป็น `1.5` ลูกที่ใช้ตัวอักษร 12px จะสืบทอดตัวเลขและได้ความสูงบรรทัด 18px ลองเปลี่ยนค่าของแม่เป็น `150%` แม่ยังใช้ 30px เท่าเดิม แต่เปอร์เซ็นต์ถูกคำนวณเป็นความยาวนี้ที่แม่แล้ว ลูกขนาด 12px จึงสืบทอด 30px ไปด้วย",
+      "เปรียบเทียบลูกสองตัวในตัวอย่าง เครื่องมือนักพัฒนาอาจแสดงทั้งคู่เป็นพิกเซลแม้ค่าที่ไม่มีหน่วยยังสืบทอดเป็นอัตราส่วน ลองขยายเฉพาะตัวอักษรของลูก ความสูงบรรทัดของลูกตัวแรกจะปรับตามขนาดใหม่ ส่วนแบบที่สองคงความยาวที่คำนวณจากแม่ไว้"
+    ],
+    "css": ".ratio, .percent { font-size: 20px; }\n.ratio { line-height: 1.5; }\n.percent { line-height: 150%; }\nsmall { display: block; font-size: 12px; }",
+    "html": "<div class=\"ratio\"><small>A<br>B</small></div>\n<div class=\"percent\"><small>A<br>B</small></div>",
+    "source": "https://www.w3.org/TR/css-inline-3/#line-height-property"
+  },
+  {
+    "id": "resolve-here",
+    "en": [
+      "Choose where an em becomes pixels",
+      "A parent with 20px text and `padding: 1em` computes each side to 20px. Give a child with 12px text `padding: inherit`. It receives 20px of padding. If you want the spacing to scale with the child’s font, set `padding: 1em` directly on the child.",
+      "An unregistered custom property gives you another choice. Store `--space: 1em` on the parent. Let the child inherit that token sequence and use `padding: var(--space)` there. The em is resolved in the child’s padding declaration, so it produces 12px. Registering the variable as a typed length can change when that conversion happens."
+    ],
+    "tw": [
+      "決定 em 在哪一層換成像素",
+      "父層文字為 20px，`padding: 1em` 會把每一邊的內距算成 20px。替字級 12px 的子元素設 `padding: inherit`，它會得到 20px 內距。如果間距要配合子元素自己的字級，直接在子元素上寫 `padding: 1em`。",
+      "還有一個做法是用未註冊的自訂屬性。在父層存 `--space: 1em`，讓子元素繼承這段值，再於子元素上寫 `padding: var(--space)`。這時 em 在子元素的內距宣告裡才換算，結果是 12px。若將變數註冊成有型別的長度，換算時機可能會改變。"
+    ],
+    "cn": [
+      "决定 em 在哪一层换算为像素",
+      "父元素的文字为 20px，`padding: 1em` 会把每条边的内边距算成 20px。给字号 12px 的子元素设置 `padding: inherit`，它会得到 20px 的内边距。如果间距要随子元素自己的字号变化，就直接在子元素上写 `padding: 1em`。",
+      "还可以使用未注册的自定义属性。在父元素存下 `--space: 1em`，让子元素继承这段值，再在子元素上写 `padding: var(--space)`。这时 em 在子元素的内边距声明里才换算，结果为 12px。如果把变量注册为有类型的长度，换算时机可能改变。"
+    ],
+    "ja": [
+      "em をどこでピクセルに変えるか選ぶ",
+      "親の文字が 20px なら、`padding: 1em` は各辺で 20px と計算されます。文字が 12px の子に `padding: inherit` を指定すると、受け取るパディングは 20px です。子の文字サイズに合わせるなら子に直接 `padding: 1em` を指定します。",
+      "未登録のカスタムプロパティを使う手もあります。親に `--space: 1em` を保存し、子でこのトークン列を継承して `padding: var(--space)` と書きます。子のパディング宣言で em が解決されるので結果は 12px です。変数を長さ型で登録すると変換のタイミングが変わることがあります。"
+    ],
+    "ko": [
+      "em이 픽셀로 바뀌는 곳 선택하기",
+      "글자 크기 20px인 부모에서 `padding: 1em`은 각 변에 20px로 계산됩니다. 글자 크기 12px인 자식에 `padding: inherit`를 주면 패딩 20px을 받습니다. 자식 글자 크기에 맞춰 간격을 조절하려면 자식에 `padding: 1em`을 직접 지정합니다.",
+      "등록하지 않은 사용자 지정 속성을 써도 됩니다. 부모에 `--space: 1em`을 저장하고 자식이 이 토큰을 상속한 뒤 `padding: var(--space)`로 사용하게 하세요. 자식의 패딩 선언에서 em이 계산되므로 결과는 12px입니다. 변수를 길이 타입으로 등록하면 변환 시점이 달라질 수 있습니다."
+    ],
+    "th": [
+      "เลือกจุดที่ em เปลี่ยนเป็นพิกเซล",
+      "ตัวแม่ใช้ตัวอักษร 20px จึงคำนวณ `padding: 1em` เป็น 20px ทุกด้าน ถ้ากำหนด `padding: inherit` ให้ลูกที่ใช้ตัวอักษร 12px ลูกจะได้แพดดิง 20px หากอยากให้ระยะปรับตามตัวอักษรของลูก ให้ตั้ง `padding: 1em` ที่ลูกโดยตรง",
+      "อีกทางคือใช้คัสตอมพร็อพเพอร์ตีที่ไม่ได้ลงทะเบียน เก็บ `--space: 1em` ไว้ที่แม่ ให้ลูกสืบทอดชุดค่านี้แล้วใช้ `padding: var(--space)` ที่ลูก หน่วย em จะถูกคำนวณในกฎแพดดิงของลูกจึงได้ 12px หากลงทะเบียนตัวแปรเป็นชนิดความยาว จังหวะที่แปลงค่าอาจเปลี่ยนไป"
+    ],
+    "css": ".parent {\n  --space: 1em;\n  font-size: 20px;\n  padding: 1em;\n}\n\n.parent > div { font-size: 12px; }\n.fixed { padding: inherit; }\n.local { padding: var(--space); }",
+    "html": "<div class=\"parent\">\n  <div class=\"fixed\">A</div>\n  <div class=\"local\">B</div>\n</div>"
+  },
+  {
+    "id": "missing-box",
+    "en": [
+      "Follow the parent even when its box is missing",
+      "A wrapper with `display: contents` can pass its color to text even though it has no box to click in a layout overlay. In the example, the outer panel is purple, but B is teal. The intermediate span supplies the nearer value. Changing its display to `inline` makes its box return without changing B’s color.",
+      "In a web component, check slot assignment too. A slotted element inherits through its assigned slot in the flattened tree. Open the shadow root and inspect the slot’s computed color when the host alone does not explain a label. In ordinary markup, walk up one parent at a time and stop at the first element where the computed value changes. Inspect that element for a local declaration, including a shorthand."
+    ],
+    "tw": [
+      "看不到盒子，也要追蹤父元素",
+      "套用 `display: contents` 的外層即使在排版輔助工具裡沒有盒子可點，仍能把文字顏色傳下去。範例裡外層面板是紫色，B 卻是藍綠色，因為中間的 span 提供了更近的值。把它的 display 改成 `inline`，盒子會回來，B 的顏色不會變。",
+      "若是網頁元件，也要看插槽分配。放進插槽的元素會沿著攤平後的樹，從分配到的插槽繼承。若只看宿主元素還解釋不了標籤顏色，展開陰影根節點，檢查 slot 的計算顏色。一般標記則可以逐層往上找，停在計算值發生變化的地方。檢查該元素自己的宣告，也別漏掉簡寫。"
+    ],
+    "cn": [
+      "看不到盒子，也要追踪父元素",
+      "应用 `display: contents` 的外层即使在布局辅助工具里没有盒子可点，仍能把文字颜色传下去。示例里外层面板是紫色，B 却是蓝绿色，因为中间的 span 提供了更近的值。把它的 display 改成 `inline`，盒子重新出现，B 的颜色不变。",
+      "使用 Web 组件时，还要看插槽分配。进入插槽的元素沿着扁平化后的树，从分配到的插槽继承。如果只看宿主元素无法解释标签颜色，展开影子根节点，检查 slot 的计算颜色。普通标记中可以逐层往上找，停在计算值发生变化的地方。检查该元素自身的声明，也别漏掉简写。"
+    ],
+    "ja": [
+      "ボックスが見えない親もたどる",
+      "`display: contents` のラッパーには、レイアウトのオーバーレイで選べるボックスがなくても文字色を渡す働きがあります。例では外側のパネルが紫でも B は青緑です。間にある span がより近い値を供給するためです。display を `inline` に変えるとボックスが戻りますが、B の色は変わりません。",
+      "ウェブコンポーネントならスロットへの割り当ても確認します。割り当てられた要素は平坦化されたツリーでそのスロットから継承します。ホストだけではラベルの色を説明できない場合は、シャドウルートを開き slot の計算済みの色を見ます。通常のマークアップでは一つずつ親をたどり、計算値が変わるところで止めます。その要素の宣言を一括指定も含めて確認しましょう。"
+    ],
+    "ko": [
+      "상자가 보이지 않는 부모도 추적하기",
+      "`display: contents`인 래퍼는 레이아웃 오버레이에서 선택할 상자가 없어도 글자색을 전달합니다. 예제에서 바깥 패널은 보라색이지만 B는 청록색입니다. 중간 span이 더 가까운 값을 주기 때문입니다. display를 `inline`으로 바꾸면 상자는 돌아오고 B의 색은 그대로입니다.",
+      "웹 컴포넌트에서는 슬롯 할당도 확인하세요. 슬롯에 배정된 요소는 평탄화된 트리에서 해당 슬롯을 통해 상속받습니다. 호스트만으로 레이블 색을 설명하기 어렵다면 섀도 루트를 열고 slot의 계산된 색을 확인하세요. 일반 마크업에서는 부모를 하나씩 거슬러 올라가 계산값이 달라지는 곳에서 멈춥니다. 그 요소에 적용된 선언을 단축 속성까지 살펴보세요."
+    ],
+    "th": [
+      "ตามหาตัวแม่แม้มองไม่เห็นกล่อง",
+      "ตัวครอบที่ใช้ `display: contents` ยังส่งสีข้อความให้ลูกได้ แม้ไม่มีกรอบให้คลิกในเครื่องมือแสดงเลย์เอาต์ ในตัวอย่างแผงนอกเป็นสีม่วงแต่ B เป็นสีเขียวอมฟ้า เพราะ span ที่คั่นอยู่ให้ค่าที่ใกล้กว่า พอเปลี่ยน display เป็น `inline` กล่องจะกลับมาแต่สีของ B คงเดิม",
+      "ถ้าใช้เว็บคอมโพเนนต์ ให้ตรวจการจัดลงช่อง slot ด้วย องค์ประกอบที่ถูกจัดลงช่องจะสืบทอดผ่าน slot ที่ได้รับในต้นไม้แบบคลี่เรียบ ถ้าดูแค่โฮสต์แล้วยังอธิบายสีป้ายไม่ได้ ให้เปิด shadow root และดูสีที่คำนวณแล้วของ slot สำหรับมาร์กอัปปกติให้ไล่ขึ้นไปทีละชั้นจนเจอจุดที่ค่าคำนวณเปลี่ยน แล้วตรวจการประกาศบนองค์ประกอบนั้นรวมถึงพร็อพเพอร์ตีแบบย่อ"
+    ],
+    "css": ".panel { color: purple; }\n.panel > span {\n  display: contents;\n  color: teal;\n}",
+    "html": "<div class=\"panel\">A <span><b>B</b></span></div>"
+  }
+]

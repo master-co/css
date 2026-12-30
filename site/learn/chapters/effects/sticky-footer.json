@@ -1,0 +1,187 @@
+[
+  {
+    "id": "short-and-long",
+    "en": [
+      "Follow the middle row",
+      "On a short page the footer should finish at the lower edge of the window. On a long page it should appear after the final paragraph. Keep all three regions in normal flow and let the page grid grow beyond its minimum height whenever a row needs more space.",
+      "The sample uses `align-content: start` to make the initial behavior easy to see. With three automatic rows, the space left after the content sits below the footer. Apply `(grid-template-rows:auto_1fr_auto)` to the grid and the middle row takes the extra height. Leave the footer’s own position unchanged.",
+      "The word “sticky” describes the short-page result here. Setting `position: sticky` would introduce a separate behavior tied to a scroll boundary and an inset. To verify this recipe, inspect the footer after scrolling. Its position can remain `static` throughout."
+    ],
+    "tw": [
+      "看中間一列如何分配空間",
+      "短頁面的頁尾應落在視窗下緣。長頁面的頁尾則應接在最後一段之後。讓三個區域都留在一般排版流程中，任何一列需要更多空間時，就讓頁面網格長得比最小高度更高。",
+      "範例用 `align-content: start` 讓起始狀態容易看清楚。三列高度都自動時，排完內容剩下的空間會留在頁尾下方。把 `(grid-template-rows:auto_1fr_auto)` 放在網格上，中間一列就會接手多出的高度。頁尾本身的定位維持不變。",
+      "這裡說的「黏在底部」描述的是短頁面的結果。設定 `position: sticky` 會另行啟用與捲動邊界、內縮距離有關的行為。驗證這種排版時，捲動後檢查頁尾，定位可以一直維持 `static`。"
+    ],
+    "cn": [
+      "看中间一行如何分配空间",
+      "短页面的页脚应该落在窗口下边缘。长页面的页脚则应接在最后一段之后。让三个区域都留在正常文档流中，任何一行需要更多空间时，就让页面网格长得比最小高度更高。",
+      "示例用 `align-content: start` 让初始状态更容易看清。三行高度都自动时，排完内容剩下的空间会留在页脚下方。把 `(grid-template-rows:auto_1fr_auto)` 放在网格上，中间一行就会接收多出的高度。页脚本身的定位保持不变。",
+      "这里说的“贴在底部”描述的是短页面的效果。设置 `position: sticky` 会另外启用与滚动边界、内缩距离有关的行为。验证这种布局时，滚动后检查页脚，定位可以一直保持 `static`。"
+    ],
+    "ja": [
+      "中央の行の変化を見る",
+      "短いページではフッターがウィンドウの下端で終わり、長いページでは最後の段落の後に現れるようにします。三つの領域を通常フローに置き、どの行でも必要に応じてページのグリッドを最小高さより大きくできるようにします。",
+      "例では初期状態を分かりやすくするため `align-content: start` を使います。自動サイズの 3 行では内容を置いた残りの空間がフッターの下に来ます。グリッドに `(grid-template-rows:auto_1fr_auto)` を付けると中央の行が余った高さを受け取ります。フッター自体の位置指定は変えません。",
+      "ここでいう「下端に付く」とは短いページでの見え方です。`position: sticky` はスクロール境界とインセットに応じた別の動きを生みます。スクロール後のフッターを調べてみると、この配置では位置指定が常に `static` のままでも構いません。"
+    ],
+    "ko": [
+      "가운데 행의 변화 살펴보기",
+      "짧은 페이지에서는 푸터가 창 아래쪽 끝에 닿고 긴 페이지에서는 마지막 문단 뒤에 나타나야 합니다. 세 영역을 일반 흐름에 두고 어느 행이든 공간이 더 필요하면 페이지 그리드가 최소 높이보다 커질 수 있게 합니다.",
+      "예제는 초기 상태를 쉽게 볼 수 있도록 `align-content: start`를 사용합니다. 세 행이 모두 자동 크기라면 콘텐츠를 배치하고 남은 공간은 푸터 아래에 놓입니다. 그리드에 `(grid-template-rows:auto_1fr_auto)`를 붙이면 가운데 행이 여분의 높이를 차지합니다. 푸터 자체의 위치 지정은 그대로 둡니다.",
+      "여기서 ‘아래에 붙는다’는 말은 짧은 페이지에서 보이는 결과를 뜻합니다. `position: sticky`를 지정하면 스크롤 경계와 인셋을 따르는 별도 동작이 생깁니다. 이 배치에서는 스크롤 후 푸터를 검사해도 위치 지정이 계속 `static`이어도 됩니다."
+    ],
+    "th": [
+      "ดูการเปลี่ยนแปลงของแถวกลาง",
+      "หน้าสั้นควรมีส่วนท้ายจบที่ขอบล่างของหน้าต่าง หน้ายาวควรมีส่วนท้ายต่อจากย่อหน้าสุดท้าย ให้ทั้งสามพื้นที่อยู่ในลำดับการไหลปกติและปล่อยให้กริดของหน้าสูงเกินค่าต่ำสุดได้เมื่อแถวใดต้องการพื้นที่เพิ่ม",
+      "ตัวอย่างใช้ `align-content: start` เพื่อให้เห็นพฤติกรรมตั้งต้นได้ง่าย เมื่อทั้งสามแถวมีขนาดอัตโนมัติ พื้นที่เหลือหลังวางเนื้อหาจะอยู่ใต้ส่วนท้าย ใส่ `(grid-template-rows:auto_1fr_auto)` ที่กริดแล้วแถวกลางจะรับความสูงส่วนเกิน ไม่ต้องเปลี่ยนตำแหน่งของส่วนท้ายเอง",
+      "คำว่า “ติดขอบ” ในที่นี้บอกลักษณะของหน้าสั้น การตั้ง `position: sticky` จะเพิ่มพฤติกรรมอีกอย่างที่อิงขอบการเลื่อนและระยะจากขอบ ลองตรวจส่วนท้ายหลังเลื่อน ในรูปแบบนี้ตำแหน่งยังเป็น `static` ได้ตลอด"
+    ]
+  },
+  {
+    "id": "height-budget",
+    "en": [
+      "Account for the space outside the grid",
+      "In the `180px` high preview, the body has `12px` margins at the top and bottom, leaving a grid minimum of `156px`. With `16px` text and a line height of `1.4`, the header and footer each occupy about `34.4px` including padding. The flexible middle row takes the remaining `87.2px`.",
+      "If a short page scrolls by a few pixels, inspect the total of the outer margins, borders and padding. A content-box minimum can have padding added outside it. Avoid subtracting a guessed footer height. Let the automatic row measure it, especially when footer links can wrap."
+    ],
+    "tw": [
+      "算進網格外的空間",
+      "預覽高度為 `180px`，扣掉 `body` 上下各 `12px` 的外距後，網格的最小高度為 `156px`。字級為 `16px`、行高為 `1.4` 時，頁首和頁尾加上內距各占約 `34.4px`。中間的彈性列取得剩下約 `87.2px`。",
+      "若短頁面也能捲動幾個像素，請檢查外距、邊框和內距總和。以內容盒計算最小高度時，內距可能會額外加在外面。不必猜測頁尾高度再扣掉。讓自動列量出實際高度，尤其是頁尾連結可能換行時。"
+    ],
+    "cn": [
+      "算上网格外的空间",
+      "预览高度为 `180px`，扣除 `body` 上下各 `12px` 的外边距后，网格的最小高度为 `156px`。字号为 `16px`、行高为 `1.4` 时，页眉和页脚加上内边距各占约 `34.4px`。中间的弹性行获得剩下约 `87.2px`。",
+      "若短页面也能滚动几个像素，检查外边距、边框和内边距总和。以内容盒计算最小高度时，内边距可能额外加在外面。不必猜测页脚高度再扣除。让自动行测出实际高度，尤其是页脚链接可能换行时。"
+    ],
+    "ja": [
+      "グリッド外の空間も計算する",
+      "プレビューの高さ `180px` から `body` の上下のマージンを `12px` ずつ引くと、グリッドの最小高さは `156px` です。フォントサイズが `16px`、行の高さが `1.4` なら、ヘッダーとフッターはパディング込みでそれぞれ約 `34.4px` を占めます。中央の行が伸びて残りの約 `87.2px` を使います。",
+      "短いページでも数ピクセルスクロールする場合は外側のマージン、境界線、パディングの合計を調べます。内容ボックス基準の最小高さにはパディングが外側に加わります。フッターの高さを推測して引く必要はありません。リンクが折り返す場合は特に、自動サイズの行に実寸を計算させます。"
+    ],
+    "ko": [
+      "그리드 밖 공간도 계산하기",
+      "미리보기 높이 `180px`에서 `body`의 위아래 마진을 각각 `12px`씩 빼면 그리드의 최소 높이는 `156px`입니다. 글꼴 크기가 `16px`이고 줄 높이가 `1.4`이면 헤더와 푸터가 패딩을 포함해 각각 약 `34.4px`을 차지합니다. 가운데 행이 늘어나 남은 약 `87.2px`을 채웁니다.",
+      "짧은 페이지도 몇 픽셀씩 스크롤된다면 바깥 마진과 테두리, 패딩의 합을 확인합니다. 콘텐츠 상자 기준 최소 높이에서는 패딩이 바깥에 더해집니다. 푸터 높이를 짐작해서 빼지 마세요. 특히 링크가 줄바꿈될 수 있다면 자동 크기 행이 실측하도록 둡니다."
+    ],
+    "th": [
+      "นับพื้นที่นอกกริดด้วย",
+      "ตัวอย่างสูง `180px` เมื่อหักมาร์จินบนและล่างของ `body` ด้านละ `12px` กริดจะมีความสูงขั้นต่ำ `156px` เมื่อขนาดตัวอักษรเป็น `16px` และความสูงบรรทัดเป็น `1.4` ส่วนหัวและส่วนท้ายรวมแพดดิงแล้วสูงประมาณ `34.4px` ต่อส่วน แถวกลางจะยืดเต็มพื้นที่ที่เหลือประมาณ `87.2px`",
+      "ถ้าหน้าสั้นยังเลื่อนได้สองสามพิกเซล ให้ตรวจผลรวมมาร์จินภายนอก เส้นขอบ และแพดดิง การคิดความสูงต่ำสุดจากกล่องเนื้อหาอาจเพิ่มแพดดิงด้านนอก อย่าเดาความสูงส่วนท้ายเพื่อนำมาลบ ให้แถวอัตโนมัติวัดเองโดยเฉพาะเมื่อลิงก์ส่วนท้ายตัดบรรทัดได้"
+    ]
+  },
+  {
+    "id": "viewport-units",
+    "keys": [
+      "100vh",
+      "100svh",
+      "100dvh"
+    ],
+    "en": [
+      "Choose the height on mobile",
+      "A useful fallback for older engines. It corresponds to the large viewport, so the bottom of a short page may sit behind browser controls while they are expanded.",
+      "Reserve the smaller viewport with the browser controls shown. The minimum stays stable as those controls retract, which can leave some space below a short page.",
+      "Follow the dynamic viewport as the controls appear and disappear. This can move the footer while a visitor scrolls. The browser need not update the size on every frame of the transition. Test both toolbar positions on a real device."
+    ],
+    "tw": [
+      "選擇行動裝置上的高度",
+      "舊版引擎可採用的備援值。它對應大型檢視區，所以瀏覽器控制列展開時，短頁面底部可能落在控制列後面。",
+      "依瀏覽器控制列顯示時的較小檢視區預留空間。控制列收合後，最小高度仍維持穩定，短頁面下方可能因此留下空間。",
+      "隨控制列的出現和消失調整動態檢視區。讀者捲動時頁尾也可能移動。瀏覽器不一定會在轉場的每一幀更新尺寸。請在真實裝置測試控制列的兩種位置。"
+    ],
+    "cn": [
+      "选择移动设备上的高度",
+      "旧版引擎可采用的回退值。它对应大视口，所以浏览器控件展开时，短页面底部可能落在控件后面。",
+      "按浏览器控件显示时的较小视口预留空间。控件收起后，最小高度仍保持稳定，短页面下方可能因此留出空间。",
+      "随控件的出现和消失调整动态视口。读者滚动时页脚也可能移动。浏览器不一定会在过渡的每一帧更新尺寸。请在真实设备上测试工具栏的两种位置。"
+    ],
+    "ja": [
+      "モバイルで高さを選ぶ",
+      "古い環境向けのフォールバック値です。大きいビューポートに相当するため、ブラウザーの操作部が広がっている間は短いページの下端が隠れることがあります。",
+      "操作部の表示時に合わせた小さいビューポートを確保します。操作部が収納されても最小高さは安定するため、短いページの下に空きができることがあります。",
+      "操作部が現れたり消えたりすると動的ビューポートに追従します。スクロール中にフッターが動くことがあります。ブラウザーは変化の途中で毎フレーム寸法を更新するとは限りません。実機でツールバーの両方の状態を試します。"
+    ],
+    "ko": [
+      "모바일 높이 선택하기",
+      "구형 엔진의 폴백 값으로 쓸 수 있습니다. 큰 뷰포트에 해당하므로 브라우저 컨트롤이 펼쳐지면 짧은 페이지 아래쪽이 가려질 수 있습니다.",
+      "브라우저 컨트롤이 보이는 작은 뷰포트만큼 확보합니다. 컨트롤이 접혀도 최소 높이는 유지되어 짧은 페이지 아래에 공간이 남을 수 있습니다.",
+      "컨트롤이 나타나거나 사라질 때 동적 뷰포트를 따릅니다. 사용자가 스크롤하는 동안 푸터가 움직일 수 있습니다. 브라우저는 전환하는 모든 프레임에서 크기를 갱신할 필요는 없습니다. 실제 기기에서 도구 모음의 두 상태를 시험하세요."
+    ],
+    "th": [
+      "เลือกความสูงบนมือถือ",
+      "เป็นค่าสำรองสำหรับเอนจินรุ่นเก่า ค่านี้อิงวิวพอร์ตขนาดใหญ่ เมื่อส่วนควบคุมเบราว์เซอร์ขยายอยู่จึงอาจบังขอบล่างของหน้าสั้น",
+      "จองความสูงของวิวพอร์ตเล็กเมื่อแสดงส่วนควบคุมเบราว์เซอร์ ความสูงต่ำสุดยังคงที่เมื่อส่วนควบคุมหด จึงอาจมีที่ว่างใต้หน้าสั้น",
+      "ปรับตามวิวพอร์ตแบบไดนามิกเมื่อส่วนควบคุมปรากฏหรือหายไป จึงอาจเห็นส่วนท้ายขยับระหว่างเลื่อน เบราว์เซอร์ไม่จำเป็นต้องอัปเดตขนาดทุกเฟรมระหว่างการเปลี่ยนแปลง ควรทดสอบสถานะแถบเครื่องมือทั้งสองแบบบนอุปกรณ์จริง"
+    ],
+    "source": "https://drafts.csswg.org/css-values-4/#viewport-variants"
+  },
+  {
+    "id": "page-shell",
+    "en": [
+      "Adapt a short confirmation page",
+      "Here the body margin is zero. Put the space inside the header, main and footer, so the page can use the full viewport minimum without subtraction. The earlier height declaration remains available if the browser rejects the dynamic unit. The footer links wrap onto new lines and their row grows automatically.",
+      "Keep the three regions as direct children of the grid. A framework may insert a root element between the body and those regions. If the grid inspector shows one large child, move the grid rules to the element whose children are the three regions."
+    ],
+    "tw": [
+      "套用到簡短的確認頁面",
+      "這裡將文件主體的外距歸零。把空間留在頁首、主要內容和頁尾內部，頁面就能直接用完整檢視區高度作為最小值，不必再相減。瀏覽器若不接受動態單位，前一條高度宣告仍然有效。頁尾連結可以換行，所在列也會自動增高。",
+      "三個區域都必須是網格的直接子元素。框架可能在文件主體和這些區域之間插入根元素。若網格檢查器只顯示一個大項目，請將網格規則移到直接包含三個區域的元素。"
+    ],
+    "cn": [
+      "应用到简短的确认页面",
+      "这里将文档主体的外边距归零。把空间留在页眉、主要内容和页脚内部，页面就能直接用完整视口高度作为最小值，不必再相减。浏览器若不接受动态单位，前一条高度声明仍然有效。页脚链接可以换行，所在行也会自动增高。",
+      "三个区域都必须是网格的直接子元素。框架可能在文档主体和这些区域之间插入根元素。若网格检查器只显示一个大项目，请把网格规则移到直接包含三个区域的元素上。"
+    ],
+    "ja": [
+      "短い確認ページに応用する",
+      "ここでは文書本体のマージンをゼロにしています。余白をヘッダー、メイン、フッターの内側に取ると、引き算をせずにビューポート全体の高さを最小値にできます。ブラウザーが動的単位を認識しなければ前の高さの宣言が残ります。フッターのリンクは折り返せて、行の高さも自動的に増えます。",
+      "三つの領域はグリッドの直接の子にします。フレームワークが文書本体と各領域の間にルート要素を挿入することがあります。グリッドインスペクターに大きな子が一つしか見えなければ、三つの領域を直接含む要素にグリッドのルールを移します。"
+    ],
+    "ko": [
+      "짧은 확인 페이지에 적용하기",
+      "문서 본문 마진을 0으로 둡니다. 헤더와 메인, 푸터 안쪽에 여백을 넣으면 뺄셈 없이 뷰포트 전체 높이를 최솟값으로 쓸 수 있습니다. 브라우저가 동적 단위를 인식하지 못하면 앞서 쓴 높이 선언이 남습니다. 푸터 링크는 다음 줄로 넘어갈 수 있고 행 높이는 자동으로 늘어납니다.",
+      "세 영역을 그리드의 직계 자식으로 둡니다. 프레임워크가 문서 본문과 각 영역 사이에 루트 요소를 삽입할 수 있습니다. 그리드 검사기에 큰 자식 하나만 보이면 세 영역을 직접 담은 요소로 그리드 규칙을 옮깁니다."
+    ],
+    "th": [
+      "ปรับใช้กับหน้ายืนยันสั้น ๆ",
+      "ตัวอย่างนี้กำหนดมาร์จินของตัวเอกสารเป็นศูนย์ เว้นที่ว่างภายในส่วนหัว เนื้อหาหลัก และส่วนท้าย เพื่อใช้ความสูงวิวพอร์ตทั้งหมดเป็นค่าต่ำสุดโดยไม่ต้องลบออก หากเบราว์เซอร์ไม่รับหน่วยไดนามิก การประกาศความสูงก่อนหน้ายังใช้ได้ ลิงก์ส่วนท้ายขึ้นบรรทัดใหม่ได้และแถวจะสูงขึ้นเอง",
+      "ให้ทั้งสามส่วนเป็นลูกโดยตรงของกริด เฟรมเวิร์กอาจแทรกองค์ประกอบรากระหว่างตัวเอกสารกับส่วนเหล่านี้ ถ้าเครื่องมือตรวจกริดแสดงลูกใหญ่เพียงตัวเดียว ให้ย้ายกฎกริดไปที่องค์ประกอบซึ่งมีทั้งสามส่วนเป็นลูกโดยตรง"
+    ],
+    "css": "body {\n  margin: 0;\n}\n.page {\n  display: grid;\n  grid-template-rows: auto 1fr auto;\n  min-height: 100vh;\n  min-height: 100dvh;\n  overflow-wrap: anywhere;\n}\n.page > * {\n  padding: 1rem;\n}\n.page footer {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 1rem;\n}",
+    "html": "<div class=\"page\" lang=\"en\">\n  <header>Workshop registration</header>\n  <main><h1>Booking confirmed</h1></main>\n  <footer>\n    <a href=\"/directions\" tabindex=\"0\">Directions</a>\n    <a href=\"/access\" tabindex=\"0\">Accessibility</a>\n  </footer>\n</div>"
+  },
+  {
+    "id": "long-test",
+    "en": [
+      "Verify the last paragraph stays reachable",
+      "Replace the confirmation with a long receipt. Scroll to its final line, then continue to the footer. The line should remain above the first footer link. Repeat with enlarged text and a translated footer. If two scrollbars compete, inspect whether the middle row has its own height and `overflow: auto`.",
+      "A full-height application with a permanently visible command bar is a different layout decision. It may need a fixed height for the grid and an independently scrolling middle pane. For an ordinary document, retain the minimum height and let the page itself scroll. This also keeps a keyboard user moving through one sequence from the first heading to the footer links."
+    ],
+    "tw": [
+      "確認仍能讀到最後一段",
+      "把確認訊息換成長收據。捲動到最後一行，再繼續前往頁尾。最後一行應留在第一個頁尾連結上方。放大文字並換上翻譯後的頁尾再試。若兩條捲軸互相干擾，請檢查中間列是否另設高度和 `overflow: auto`。",
+      "全高應用程式若要讓操作列常駐，版面需求就不同。可能需要設好網格高度，再讓中間面板獨立捲動。一般文件請保留最小高度，讓頁面本身捲動。這樣鍵盤使用者也能沿著單一路徑，從第一個標題移到頁尾連結。"
+    ],
+    "cn": [
+      "确认仍能读到最后一段",
+      "把确认消息换成长收据。滚动到最后一行，再继续前往页脚。最后一行应该留在第一个页脚链接上方。放大文字并换成翻译后的页脚再试。若两条滚动条相互干扰，检查中间行是否单独设置了高度和 `overflow: auto`。",
+      "全高应用若要让操作栏始终可见，布局需求就不同。可能需要固定网格高度，再让中间面板独立滚动。普通文档请保留最小高度，让页面本身滚动。这样键盘用户也能沿着单一路径，从第一个标题移到页脚链接。"
+    ],
+    "ja": [
+      "最後の段落まで読めるか確認する",
+      "確認文を長い明細に置き換えます。最終行までスクロールし、そのままフッターまで進みます。最終行はフッターの最初のリンクより上に残るはずです。文字を拡大し、翻訳したフッターでも試します。スクロールバーが二つ競合するなら、中央の行に独自の高さと `overflow: auto` がないか調べます。",
+      "コマンドバーを常に表示する画面いっぱいのアプリでは要件が異なります。グリッドの高さを固定し、中央を独立してスクロールさせる必要があるかもしれません。通常の文書は最小高さを保ってページ全体をスクロールさせます。キーボードでも最初の見出しからフッターのリンクまで一連の流れで移動できます。"
+    ],
+    "ko": [
+      "마지막 문단까지 읽을 수 있는지 확인하기",
+      "확인 문구를 긴 영수증으로 바꿉니다. 마지막 줄까지 스크롤한 뒤 푸터까지 계속 이동합니다. 마지막 줄은 푸터 첫 링크보다 위에 있어야 합니다. 글자를 키우고 번역된 푸터로 다시 확인합니다. 스크롤바가 두 개 생겨 서로 방해하면 가운데 행에 별도 높이와 `overflow: auto`가 있는지 확인합니다.",
+      "명령 모음이 항상 보이는 전체 높이 앱은 다른 레이아웃이 필요합니다. 그리드 높이를 고정하고 가운데 패널만 따로 스크롤해야 할 수 있습니다. 일반 문서는 최소 높이를 유지하고 페이지 자체가 스크롤되게 합니다. 그러면 키보드로도 첫 제목부터 푸터 링크까지 한 흐름으로 이동할 수 있습니다."
+    ],
+    "th": [
+      "ตรวจว่ายังอ่านย่อหน้าสุดท้ายได้",
+      "เปลี่ยนคำยืนยันเป็นใบเสร็จยาว เลื่อนไปบรรทัดสุดท้ายแล้วเลื่อนต่อถึงส่วนท้าย บรรทัดนั้นควรอยู่เหนือลิงก์แรกในส่วนท้าย ลองซ้ำเมื่อขยายข้อความและใช้ส่วนท้ายที่แปลแล้ว ถ้าแถบเลื่อนสองอันทำงานแข่งกัน ให้ตรวจว่าแถวกลางกำหนดความสูงเองและมี `overflow: auto` หรือไม่",
+      "แอปเต็มความสูงที่ต้องแสดงแถบคำสั่งตลอดเวลามีความต้องการต่างออกไป อาจต้องกำหนดความสูงกริดคงที่และให้แผงกลางเลื่อนแยกได้ สำหรับเอกสารทั่วไป ให้คงความสูงต่ำสุดแล้วปล่อยให้ทั้งหน้าเลื่อน วิธีนี้ทำให้ผู้ใช้แป้นพิมพ์เดินทางต่อเนื่องจากหัวข้อแรกถึงลิงก์ส่วนท้ายได้"
+    ]
+  }
+]

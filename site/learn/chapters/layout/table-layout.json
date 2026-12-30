@@ -1,0 +1,178 @@
+[
+  {
+    "id": "measure-cells",
+    "en": [
+      "Why are the columns narrower than half the table?",
+      "The demo uses a `200px` table with two columns, separate borders and `4px` of horizontal border spacing. Count three spaces in each row. There is one at each outer edge and another between the cells. Together they use `12px`, leaving `188px` to divide.",
+      "With `fixed`, both columns get `94px`. Each cell uses `6px` of padding on each side, leaving `82px` for its text. The long number in the second row can break because the cells allow it. That makes the row taller without pushing the second column sideways. Measure the cells in the first row to confirm their widths match those in the second."
+    ],
+    "tw": [
+      "為什麼每欄不到表格的一半寬？",
+      "範例的表格寬 `200px`，有兩欄，使用分離邊框，水平邊框間距為 `4px`。每列有三道間距，兩側各一道，兩個儲存格之間還有一道。合計用掉 `12px`，剩下 `188px` 可以分配。",
+      "選擇 `fixed` 時，每欄分到 `94px`。儲存格左右內距各 `6px`，留給文字的寬度為 `82px`。因為儲存格容許長字串斷行，第二列的長數字能換行。列高因此增加，第二欄卻不會往旁邊移。量測第一列的儲存格，確認寬度與第二列一致。"
+    ],
+    "cn": [
+      "为什么每列还不到表格的一半宽？",
+      "示例的表格宽 `200px`，有两列，使用分离边框，水平边框间距为 `4px`。每行有三处间距，两侧各一处，两个单元格之间还有一处。合计用掉 `12px`，剩下 `188px` 可以分配。",
+      "选择 `fixed` 时，每列分到 `94px`。单元格左右内边距各 `6px`，留给文字的宽度为 `82px`。因为单元格允许长字符串断行，第二行的长数字可以换行。行高因此增加，第二列却不会向旁边移动。测量第一行的单元格，确认宽度与第二行一致。"
+    ],
+    "ja": [
+      "各列が表の幅の半分より狭い理由",
+      "デモの表は幅 `200px` で 2 列あり、境界線は分離され、横方向の間隔は `4px` です。各行には外側の左右に 1 つずつ、セルの間に 1 つ、計 3 つの間隔があります。合わせて `12px` を使うので、配分できる幅は `188px` です。",
+      "`fixed` では各列に `94px` が割り当てられます。各セルの左右のパディングが `6px` ずつなので、文字に使えるのは `82px` です。セルが長い文字列の折り返しを許しているので、2 行目の長い数字が折り返されます。行は高くなりますが、2 列目は横に押されません。1 行目のセルを測り、2 行目と同じ幅か確認します。"
+    ],
+    "ko": [
+      "각 열이 표 너비의 절반보다 좁은 이유",
+      "예제 표는 너비가 `200px`이고 열이 두 개입니다. 테두리가 분리되어 있고 가로 테두리 간격은 `4px`입니다. 행마다 양쪽 가장자리에 하나씩, 셀 사이에 하나로 간격이 총 세 개입니다. 합계 `12px`을 쓰므로 나눌 너비는 `188px`입니다.",
+      "`fixed`를 고르면 각 열이 `94px`을 받습니다. 셀마다 좌우 안쪽 여백이 각각 `6px`이므로 글자에 쓸 너비는 `82px`입니다. 셀이 긴 문자열의 줄바꿈을 허용해 두 번째 행의 긴 숫자가 줄을 바꿉니다. 행은 높아지지만 두 번째 열이 옆으로 밀리지는 않습니다. 첫 행의 셀을 측정해 다음 행과 너비가 같은지 확인합니다."
+    ],
+    "th": [
+      "ทำไมแต่ละคอลัมน์กว้างไม่ถึงครึ่งตาราง",
+      "ตารางในตัวอย่างกว้าง `200px` มีสองคอลัมน์ ใช้เส้นขอบแยกและเว้นระยะแนวนอน `4px` นับช่องว่างในหนึ่งแถวจะได้สามช่อง คือริมซ้ายและขวาอย่างละช่องกับระหว่างเซลล์อีกหนึ่งช่อง รวมใช้ไป `12px` เหลือให้แบ่ง `188px`",
+      "เมื่อใช้ `fixed` แต่ละคอลัมน์ได้ `94px` แต่ละเซลล์มีระยะขอบในซ้ายขวาข้างละ `6px` จึงเหลือให้ข้อความ `82px` ตัวเลขยาวในแถวที่สองขึ้นบรรทัดใหม่ได้เพราะเซลล์อนุญาตให้ตัดข้อความยาว แถวจึงสูงขึ้นแต่ไม่ดันคอลัมน์ที่สองไปข้าง ๆ วัดเซลล์ในแถวแรกเพื่อยืนยันว่ากว้างเท่ากับเซลล์ในแถวที่สอง"
+    ]
+  },
+  {
+    "id": "column-inputs",
+    "keys": [
+      "auto",
+      "fixed"
+    ],
+    "en": [
+      "What information determines the widths?",
+      "The initial algorithm considers content across rows, including long unbroken values, along with width hints. In the demo the first column can take extra space because of the number further down. Choose this for short, varied data when labels and values should influence the proportions.",
+      "Set a definite table width or a percentage that resolves in the parent. An explicit width on a `col` takes priority. For remaining columns the browser looks at widths on cells in the first row. Any unassigned columns share what is left. Later rows cannot renegotiate those shares by introducing a long name."
+    ],
+    "tw": [
+      "哪些資訊會影響欄寬？",
+      "預設演算法會參考多列內容，包括無法斷行的長值，也會考慮指定的寬度。範例的第一欄會因為下方的長數字而獲得較多空間。資料量少且長短不一，希望標籤與數值能影響比例時，適合這種方式。",
+      "請設定明確的表格寬度，或可依父元素算出的百分比。`col` 上明確指定的寬度優先。其餘各欄會參考第一列儲存格的寬度設定，再由尚未指定寬度的欄平分剩餘空間。後面的列即使出現長名稱，也不會改變已分配的欄寬。"
+    ],
+    "cn": [
+      "哪些信息会影响列宽？",
+      "默认算法会参考多行内容，包括无法断行的长值，也会考虑指定的宽度。示例的第一列会因为下方的长数字而获得更多空间。数据量少且长短不一，希望标签和数值能影响比例时，适合这种方式。",
+      "请设置明确的表格宽度，或可根据父元素算出的百分比。`col` 上明确指定的宽度优先。其余各列会参考第一行单元格的宽度设置，再由尚未指定宽度的列平分剩余空间。后面的行即使出现长名称，也不会改变已分配的列宽。"
+    ],
+    "ja": [
+      "列幅を決める情報",
+      "既定のアルゴリズムは幅の指定に加え、途中で折り返せない長い値など複数行の内容も考慮します。デモでは後の行の数字に合わせて 1 列目が広がります。少量で長さの異なるデータに対して、ラベルや値を幅の比率に反映させたい場合に使います。",
+      "表の幅を確定させるか、親から算出できるパーセント値を指定します。`col` に指定した幅が優先されます。残りの列では最初の行のセルに指定した幅を調べます。まだ幅のない列は残りを等分します。後続の行に長い名前があっても、この配分は変わりません。"
+    ],
+    "ko": [
+      "열 너비를 결정하는 정보",
+      "기본 알고리즘은 너비 지정과 함께 끊을 수 없는 긴 값 등 여러 행의 내용을 고려합니다. 예제에서는 뒤에 나오는 숫자 때문에 첫 열이 더 넓어질 수 있습니다. 양이 적고 길이가 다양한 데이터에서 레이블과 값에 따라 비율을 정하고 싶을 때 씁니다.",
+      "표에 확정 너비나 부모를 기준으로 계산할 수 있는 백분율을 지정합니다. `col`에 지정한 너비가 우선합니다. 남은 열은 첫 행의 셀에 지정한 너비를 살펴봅니다. 너비가 정해지지 않은 열은 나머지를 똑같이 나눕니다. 뒤쪽 행에 긴 이름이 등장해도 배분이 바뀌지 않습니다."
+    ],
+    "th": [
+      "ข้อมูลใดกำหนดความกว้างคอลัมน์",
+      "วิธีเริ่มต้นพิจารณาเนื้อหาหลายแถว รวมถึงค่ายาวที่แบ่งบรรทัดไม่ได้ ร่วมกับความกว้างที่กำหนดไว้ ในตัวอย่างคอลัมน์แรกอาจได้พื้นที่มากขึ้นเพราะตัวเลขในแถวถัดไป เหมาะกับข้อมูลจำนวนไม่มากที่ยาวสั้นต่างกันและต้องการให้ป้ายกับค่ามีผลต่อสัดส่วน",
+      "ตั้งความกว้างตารางที่แน่นอนหรือเปอร์เซ็นต์ที่คำนวณจากองค์ประกอบแม่ได้ ความกว้างที่ระบุบน `col` มีผลก่อน จากนั้นจึงดูความกว้างของเซลล์แถวแรกสำหรับคอลัมน์ที่เหลือ คอลัมน์ที่ยังไม่มีขนาดจะแบ่งพื้นที่ที่เหลือเท่า ๆ กัน ชื่อยาวในแถวถัดไปจะไม่เปลี่ยนส่วนแบ่งนี้"
+    ],
+    "source": "https://www.w3.org/TR/CSS22/tables.html#fixed-table-layout"
+  },
+  {
+    "id": "reserve-ends",
+    "en": [
+      "Reserve the first and last columns",
+      "Consider a price list with a code, a description and a price. At a table width of `360px`, assign `96px` to the code and `80px` to the price. With no border spacing or borders, that leaves `184px` for the description. At `440px` the middle gets `264px`. Use `colgroup` to make this choice independent of how the headings are worded.",
+      "Try a very narrow parent. The two specified widths already add up to `176px`. At that width the middle can run out of room entirely. Consider giving the table a practical minimum width and making its wrapper horizontally scrollable if readers need to compare all three columns."
+    ],
+    "tw": [
+      "預留第一欄與最後一欄",
+      "價目表包含編號、說明與價格。表格寬 `360px` 時，編號分配 `96px`，價格分配 `80px`。若沒有邊框間距和邊框，就剩 `184px` 給說明。表格寬 `440px` 時，中間欄分到 `264px`。透過 `colgroup` 設定，欄寬配置就不受標題措辭影響。",
+      "試著把父元素縮得很窄。兩個指定寬度已經合計 `176px`。表格縮到這個寬度時，中間欄可能完全沒有空間。若讀者需要對照三欄資料，可為表格設定實用的最小寬度，並讓外層元素能橫向捲動。"
+    ],
+    "cn": [
+      "预留第一列和最后一列",
+      "价目表包含编号、说明和价格。表格宽 `360px` 时，编号分配 `96px`，价格分配 `80px`。若没有边框间距和边框，就剩 `184px` 给说明。表格宽 `440px` 时，中间列分到 `264px`。通过 `colgroup` 设置，列宽分配就不受标题措辞影响。",
+      "试着把父元素缩得很窄。两个指定宽度已经合计 `176px`。表格缩到这个宽度时，中间列可能完全没有空间。若读者需要对照三列数据，可为表格设置实用的最小宽度，并让外层元素能横向滚动。"
+    ],
+    "ja": [
+      "最初と最後の列の幅を確保する",
+      "コード、説明、価格が並ぶ価格表を考えます。表の幅が `360px` のとき、コードに `96px`、価格に `80px` を割り当てます。境界線とその間隔がなければ説明には `184px` 残ります。表が `440px` なら中央の列は `264px` です。`colgroup` を使うと見出しの文言に左右されずに設定できます。",
+      "親要素をかなり狭くしてみましょう。指定済みの 2 列だけで `176px` になります。表がこの幅になると、中央の列の余地がなくなることがあります。3 列を見比べる必要があれば、表に実用的な最小幅を設け、外側の要素を横スクロールできるようにします。"
+    ],
+    "ko": [
+      "첫 열과 마지막 열 너비 확보하기",
+      "코드, 설명, 가격이 있는 가격표를 생각해 봅니다. 표 너비가 `360px`일 때 코드에 `96px`, 가격에 `80px`을 줍니다. 테두리와 테두리 간격이 없다면 설명에 `184px`이 남습니다. 표가 `440px`이면 가운데 열이 `264px`을 받습니다. `colgroup`을 쓰면 머리글 문구와 독립적으로 이 비율을 설정할 수 있습니다.",
+      "부모를 아주 좁혀 봅니다. 지정한 두 열의 너비만 합쳐도 `176px`입니다. 이 너비에서는 가운데 열에 공간이 전혀 남지 않을 수 있습니다. 세 열을 비교해야 한다면 표에 읽기 좋은 최소 너비를 지정하고 감싸는 요소에 가로 스크롤을 제공하는 방법을 고려합니다."
+    ],
+    "th": [
+      "กันพื้นที่ให้คอลัมน์แรกและสุดท้าย",
+      "ลองดูตารางราคาที่มีรหัส รายละเอียด และราคา เมื่อตารางกว้าง `360px` ให้รหัส `96px` และราคา `80px` ถ้าไม่มีเส้นขอบหรือระยะระหว่างเส้นขอบ จะเหลือ `184px` ให้รายละเอียด เมื่อกว้าง `440px` คอลัมน์กลางจะได้ `264px` ใช้ `colgroup` เพื่อกำหนดขนาดโดยไม่ขึ้นกับข้อความหัวตาราง",
+      "ลองทำให้องค์ประกอบแม่แคบมาก ความกว้างที่ระบุสองค่ารวมกันก็ `176px` แล้ว ที่ความกว้างนี้คอลัมน์กลางอาจไม่เหลือพื้นที่เลย ถ้าผู้อ่านต้องเปรียบเทียบทั้งสามคอลัมน์ ลองกำหนดความกว้างขั้นต่ำที่อ่านได้จริงให้ตารางแล้วให้ตัวห่อเลื่อนแนวนอนได้"
+    ],
+    "css": ".prices {\n  width: 100%;\n  table-layout: fixed;\n  border-spacing: 0;\n}\n.prices .code {\n  width: 96px;\n}\n.prices .price {\n  width: 80px;\n}",
+    "html": "<table class=\"prices\">\n  <colgroup>\n    <col class=\"code\">\n    <col>\n    <col class=\"price\">\n  </colgroup>\n  <tr>\n    <th scope=\"row\">P-12</th>\n    <td>12 × 500 ml</td>\n    <td>€48</td>\n  </tr>\n</table>"
+  },
+  {
+    "id": "first-row",
+    "en": [
+      "Check the first row before adding more width rules",
+      "Try moving a width declaration from the first row to a cell in the last row of a fixed table. In the scores table, change `th:first-child` to `td:first-child`. The `180px` and `60px` columns become two `120px` columns. The browser can determine column widths once it knows the table width, columns and first row. It can start laying out the table without measuring every later cell for width. This does not cap row heights or guarantee a faster page.",
+      "Make sure the first row accounts for every column. A heading with `colspan=\"2\"` covers two columns, but its width alone cannot express that one should take three times the space of the other. Specify individual column widths for that split."
+    ],
+    "tw": [
+      "新增寬度規則前先檢查第一列",
+      "試著將固定排版表格的寬度宣告從第一列移到最後一列的儲存格。在分數表中把 `th:first-child` 改成 `td:first-child`，原本寬 `180px` 和 `60px` 的兩欄就會變成各寬 `120px`。瀏覽器知道表格寬度、欄設定與第一列資訊後，就可以決定欄寬，不用先量完後續每個儲存格的寬度就能開始排版。列高仍能增加，頁面也不保證會變快。",
+      "確認第一列涵蓋所有欄。標題設為 `colspan=\"2\"` 可以橫跨兩欄，但只指定這個標題的寬度，無法表達其中一欄要占另一欄的三倍。若要這樣分配，請分別指定各欄寬度。"
+    ],
+    "cn": [
+      "添加宽度规则前先检查第一行",
+      "试着将固定布局表格的宽度声明从第一行移到最后一行的单元格。在得分表中把 `th:first-child` 改成 `td:first-child`，原本宽 `180px` 和 `60px` 的两列就会变成各宽 `120px`。浏览器知道表格宽度、列设置和第一行信息后，就可以决定列宽，不用先量完后续每个单元格的宽度就能开始布局。行高仍能增加，页面也不保证会变快。",
+      "确认第一行涵盖所有列。标题设置 `colspan=\"2\"` 可以横跨两列，但只指定这个标题的宽度，无法表达其中一列要占另一列的三倍。若要这样分配，请分别指定各列宽度。"
+    ],
+    "ja": [
+      "幅の指定を増やす前に最初の行を確認する",
+      "固定レイアウトの表で幅の宣言を最初の行から最後の行のセルに移してみます。得点表で `th:first-child` を `td:first-child` に変えると、幅 `180px` と `60px` の 2 列がそれぞれ `120px` になります。ブラウザーは表の幅、列、最初の行がわかれば列幅を決められます。後続の全セルの幅を測る前にレイアウトを始められます。行の高さは制限されず、ページが必ず速くなるわけでもありません。",
+      "最初の行が全列を網羅しているか確認します。`colspan=\"2\"` の見出しは 2 列を覆いますが、その幅だけでは片方をもう片方の 3 倍にする指定はできません。必要な配分は列ごとの幅で指定します。"
+    ],
+    "ko": [
+      "너비 규칙을 늘리기 전에 첫 행 확인하기",
+      "고정 레이아웃 표에서 너비 선언을 첫 행에서 마지막 행의 셀로 옮겨 봅니다. 점수표에서 `th:first-child`를 `td:first-child`로 바꾸면 너비가 `180px`과 `60px`이던 두 열이 각각 `120px`이 됩니다. 브라우저는 표 너비와 열, 첫 행을 알면 열 너비를 정할 수 있습니다. 나머지 모든 셀의 너비를 측정하기 전에 레이아웃을 시작할 수 있습니다. 행 높이는 여전히 늘어날 수 있고 페이지가 꼭 빨라지는 것도 아닙니다.",
+      "첫 행이 모든 열을 포함하는지 확인합니다. `colspan=\"2\"`인 머리글은 두 열에 걸치지만 머리글의 너비만으로 한 열을 다른 열의 세 배로 만들 수는 없습니다. 이런 배분은 열마다 너비를 지정합니다."
+    ],
+    "th": [
+      "ตรวจแถวแรกก่อนเพิ่มกฎความกว้าง",
+      "ลองย้ายการกำหนดความกว้างจากแถวแรกไปที่เซลล์ในแถวสุดท้ายของตารางแบบคงที่ ในตารางคะแนน ลองเปลี่ยน `th:first-child` เป็น `td:first-child` สองคอลัมน์ที่เคยกว้าง `180px` และ `60px` จะกว้างคอลัมน์ละ `120px` เบราว์เซอร์กำหนดความกว้างคอลัมน์ได้เมื่อรู้ความกว้างตาราง ข้อมูลคอลัมน์ และแถวแรก จึงเริ่มจัดวางได้ก่อนวัดความกว้างของทุกเซลล์ที่เหลือ ความสูงของแถวยังเพิ่มได้และหน้าเว็บก็ไม่ได้เร็วขึ้นเสมอไป",
+      "ตรวจว่าแถวแรกครอบคลุมทุกคอลัมน์ หัวตารางที่มี `colspan=\"2\"` จะกินสองคอลัมน์ แต่ความกว้างของหัวตารางเพียงค่าเดียวบอกไม่ได้ว่าคอลัมน์หนึ่งต้องกว้างเป็นสามเท่าของอีกคอลัมน์ ถ้าต้องการสัดส่วนนี้ให้กำหนดความกว้างแยกแต่ละคอลัมน์"
+    ],
+    "css": ".scores {\n  table-layout: fixed;\n  width: 240px;\n  border-spacing: 0;\n}\n.scores th, .scores td {\n  padding: 0;\n  outline: 1px solid;\n}\n.scores th:first-child {\n  width: 180px;\n}",
+    "html": "<table class=\"scores\">\n  <tr><th scope=\"col\">A</th><th scope=\"col\">B</th></tr>\n  <tr><td>129</td><td>43</td></tr>\n</table>"
+  },
+  {
+    "id": "long-data",
+    "en": [
+      "Keep a long value readable",
+      "The demonstration uses `overflow-wrap: break-word`. It allows a long token to break when it no longer fits in the fixed cell. Try `overflow-wrap: anywhere` in an automatic table. Those extra break opportunities also count when measuring the minimum content width, so the column can become narrower before the whole table spills out.",
+      "Test a real tracking code, a translated heading and a large amount with its currency symbol. Let descriptions wrap. If splitting a number would make it ambiguous, keep just that value together with `white-space: nowrap` and budget enough width for it. Check that zooming and keyboard navigation still let readers reach every value."
+    ],
+    "tw": [
+      "讓長資料仍然好讀",
+      "示範使用 `overflow-wrap: break-word`。固定寬度的儲存格放不下長字串時，允許字串斷行。換成自動排版表格後，試試 `overflow-wrap: anywhere`。這些新增的斷行機會也會納入最小內容寬度的計算，整張表溢出前，欄還能再縮窄。",
+      "請用實際的追蹤碼、翻譯過的標題，以及含貨幣符號的大額數字測試。說明文字可以換行。若數字分行會造成誤解，可只對該值設定 `white-space: nowrap` 並留足寬度。放大頁面、用鍵盤操作時也要能查看所有數值。"
+    ],
+    "cn": [
+      "让长数据依然易读",
+      "示例使用 `overflow-wrap: break-word`。固定宽度的单元格放不下长字符串时，允许字符串断行。换成自动布局表格后，试试 `overflow-wrap: anywhere`。这些新增的断行机会也会计入最小内容宽度，整张表溢出前，列还能再缩窄。",
+      "请用实际的跟踪码、翻译过的标题和含货币符号的大额数字测试。说明文字可以换行。如果数字分行会造成误解，可只对该值设置 `white-space: nowrap` 并留足宽度。放大页面、用键盘操作时也要能查看所有数值。"
+    ],
+    "ja": [
+      "長い値を読みやすく保つ",
+      "デモでは `overflow-wrap: break-word` を使います。長い文字列が固定幅のセルに収まらないときに途中で折り返せます。自動レイアウトの表では `overflow-wrap: anywhere` も試します。増えた改行候補が最小コンテンツ幅の計算にも使われるため、表全体がはみ出す前に列をさらに狭くできます。",
+      "実際の追跡番号、翻訳した見出し、通貨記号付きの大きな金額を試します。説明は折り返せるようにします。数字が分かれると誤読しやすい場合は、その値だけ `white-space: nowrap` でまとめ、十分な幅を確保します。拡大時やキーボード操作でもすべての値を確認できるようにします。"
+    ],
+    "ko": [
+      "긴 값도 읽을 수 있게 하기",
+      "예제는 `overflow-wrap: break-word`를 사용합니다. 긴 문자열이 고정된 셀에 들어가지 않을 때 중간에서 줄을 바꿀 수 있습니다. 자동 레이아웃 표에서는 `overflow-wrap: anywhere`도 시험합니다. 추가된 줄바꿈 지점이 최소 콘텐츠 너비 계산에도 반영되어 표 전체가 넘치기 전에 열을 더 좁힐 수 있습니다.",
+      "실제 운송장 번호, 번역된 머리글, 통화 기호를 포함한 큰 금액으로 시험합니다. 설명은 줄바꿈을 허용합니다. 숫자가 나뉘어 헷갈릴 수 있다면 그 값에만 `white-space: nowrap`을 적용하고 충분한 너비를 확보합니다. 확대하거나 키보드를 사용할 때도 모든 값을 볼 수 있는지 확인합니다."
+    ],
+    "th": [
+      "ทำให้ค่ายาวยังอ่านได้",
+      "ตัวอย่างใช้ `overflow-wrap: break-word` เพื่อให้แบ่งข้อความยาวที่ใส่ไม่พอดีเซลล์ขนาดคงที่ได้ ลองใช้ `overflow-wrap: anywhere` ในตารางแบบอัตโนมัติ จุดตัดบรรทัดที่เพิ่มขึ้นจะมีผลต่อการคำนวณความกว้างเนื้อหาขั้นต่ำด้วย จึงลดความกว้างคอลัมน์ได้อีกก่อนที่ทั้งตารางจะล้น",
+      "ทดสอบด้วยรหัสติดตามจริง หัวตารางที่แปลแล้ว และยอดเงินจำนวนมากพร้อมสัญลักษณ์สกุลเงิน ให้รายละเอียดขึ้นบรรทัดใหม่ได้ หากแบ่งตัวเลขแล้วอาจทำให้อ่านผิด ให้ใช้ `white-space: nowrap` เฉพาะค่านั้นและเผื่อความกว้างให้พอ ตรวจว่าเมื่อซูมหรือใช้แป้นพิมพ์ยังเข้าถึงทุกค่าได้"
+    ],
+    "css": ".prices td {\n  overflow-wrap: anywhere;\n}\n.prices td:last-child {\n  white-space: nowrap;\n}",
+    "source": "https://www.w3.org/TR/css-text-3/#overflow-wrap-property"
+  }
+]

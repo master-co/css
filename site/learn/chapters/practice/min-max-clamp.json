@@ -1,0 +1,227 @@
+[
+  {
+    "id": "upper-or-lower",
+    "keys": [
+      "min(50%, 100px)",
+      "max(60px, 50%)",
+      "clamp(60px, 50%, 100px)"
+    ],
+    "en": [
+      "Name the boundary you need",
+      "A thumbnail should use half the column but stop growing at `100px`. Pick the smaller candidate. A and B keep their original widths. Only C changes because `110px` exceeds the cap.",
+      "A label needs at least `60px` even when half the column is smaller. Pick the larger candidate. A grows to the floor. C is free to reach `110px` again.",
+      "Use both limits when the design calls for a range. First compare half the width against the ceiling. Then compare that result against the floor. In a `160px` column the preferred width is `80px` and survives both comparisons."
+    ],
+    "tw": [
+      "先決定需要哪一道界線",
+      "縮圖要占半欄，最多只能長到 `100px`。取兩者中較小的值。A 和 B 都維持原寬，只有 C 的 `110px` 超過上限，需要調整。",
+      "即使半欄不夠寬，標籤也至少要有 `60px`。取兩者中較大的值。A 會長到下限，C 則又能長到 `110px`。",
+      "設計要求一段範圍時，同時加上兩個限制。先拿半欄寬度和上限比較，再拿結果和下限比較。欄寬 `160px` 時，期望的寬度是 `80px`，經過兩次比較都能保留。"
+    ],
+    "cn": [
+      "先确定需要哪条边界",
+      "缩略图要占半栏，最多只能增大到 `100px`。取两者中较小的值。A 和 B 都保持原宽，只有 C 的 `110px` 超过上限，需要调整。",
+      "即使半栏不够宽，标签也至少要有 `60px`。取两者中较大的值。A 增大到下限，C 则又能达到 `110px`。",
+      "设计要求一个范围时，同时加上两个限制。先拿半栏宽度与上限比较，再拿结果与下限比较。栏宽 `160px` 时，首选宽度为 `80px`，经过两次比较都能保留。"
+    ],
+    "ja": [
+      "必要な境界を決める",
+      "サムネイルの幅を列の半分にしつつ `100px` で止めるには、小さい方を取ります。A と B は元の幅を保ちます。`110px` が上限を超える C だけが変わります。",
+      "列の半分が狭くてもラベルに最低 `60px` 必要なら、大きい方を取ります。A は下限まで広がり、C は再び `110px` まで広がれます。",
+      "幅の範囲が決まっている場合は両方の制限を使います。まず列の半分を上限と比較し、その結果を下限と比較します。`160px` の列では希望する幅 `80px` が両方の比較を経ても残ります。"
+    ],
+    "ko": [
+      "필요한 경계 정하기",
+      "썸네일이 열의 절반을 차지하되 `100px`까지만 커져야 한다면 작은 쪽을 택합니다. A와 B는 원래 너비를 유지합니다. `110px`이 상한을 넘는 C만 달라집니다.",
+      "열의 절반이 좁더라도 레이블에 최소 `60px`이 필요하면 큰 쪽을 택합니다. A는 하한까지 커지고 C는 다시 `110px`까지 늘어날 수 있습니다.",
+      "디자인에서 범위를 정했다면 두 제한을 함께 씁니다. 먼저 열 너비의 절반을 상한과 비교하고 그 결과를 하한과 비교합니다. 열 너비가 `160px`이면 두 번 비교해도 선호 너비 `80px`이 그대로 유지됩니다."
+    ],
+    "th": [
+      "เลือกขอบเขตที่ต้องการ",
+      "ถ้าภาพย่อควรกว้างครึ่งคอลัมน์แต่ไม่เกิน `100px` ให้เลือกค่าที่น้อยกว่า A และ B ยังมีความกว้างเดิม มีเพียง C ที่เปลี่ยนเพราะ `110px` เกินเพดาน",
+      "ถ้าป้ายต้องกว้างอย่างน้อย `60px` แม้ครึ่งคอลัมน์จะแคบกว่านั้น ให้เลือกค่าที่มากกว่า A จะขยายถึงขีดจำกัดล่าง ส่วน C กลับไปกว้างได้ถึง `110px`",
+      "หากแบบกำหนดช่วงไว้ ให้ใช้ขีดจำกัดทั้งสองด้าน เทียบครึ่งคอลัมน์กับเพดานก่อน แล้วนำผลไปเทียบกับค่าขั้นต่ำ ในคอลัมน์กว้าง `160px` ค่าที่ต้องการคือ `80px` และยังคงเดิมหลังเทียบทั้งสองครั้ง"
+    ],
+    "source": "https://www.w3.org/TR/css-values-4/#comp-func"
+  },
+  {
+    "id": "solve-the-bounds",
+    "en": [
+      "Find both turning points",
+      "To see where the first bound stops controlling the size, solve `50% × width = 60px`. That happens at a container width of `120px`. For the upper bound, the same calculation gives `200px`. Between those widths every two extra pixels of container width add one pixel to the child.",
+      "Test either side of each boundary. At `119px` the result is `60px`. At `121px` it becomes `60.5px`. At `199px` expect `99.5px` and at `201px` expect `100px`. Rounding the measurements too early can hide the switch."
+    ],
+    "tw": [
+      "找出兩個轉折點",
+      "想知道下限何時不再決定尺寸，可以解 `50% × width = 60px`。容器寬 `120px` 時就會達到。用相同算法算上限，得到 `200px`。在這兩個寬度之間，容器每增加兩個像素，子元素就會增加一個像素。",
+      "試試兩道界線的前後。容器寬 `119px` 時結果是 `60px`，到 `121px` 就變成 `60.5px`。寬 `199px` 時應是 `99.5px`，寬 `201px` 時則是 `100px`。太早把量到的數字四捨五入，可能看不出切換的時機。"
+    ],
+    "cn": [
+      "找出两个转折点",
+      "想知道下限何时不再决定尺寸，可以解 `50% × width = 60px`。容器宽 `120px` 时就会达到。用同样的方法计算上限，得到 `200px`。在这两个宽度之间，容器每增加两个像素，子元素就增加一个像素。",
+      "试试两条边界的前后。容器宽 `119px` 时结果是 `60px`，到 `121px` 就变为 `60.5px`。宽 `199px` 时应为 `99.5px`，宽 `201px` 时则是 `100px`。过早将测量值四舍五入可能看不出切换的时机。"
+    ],
+    "ja": [
+      "二つの切り替わりを求める",
+      "下限が効かなくなる境目は `50% × width = 60px` を解くと分かります。コンテナー幅 `120px` が境目です。上限について同様に求めると `200px` です。この区間ではコンテナーが 2 ピクセル広がるごとに子が 1 ピクセル広がります。",
+      "両方の境目の前後を試します。幅 `119px` では `60px`、`121px` では `60.5px` です。`199px` なら `99.5px`、`201px` なら `100px` になります。測定値を早く丸めすぎると切り替わりが分からなくなります。"
+    ],
+    "ko": [
+      "두 전환점 구하기",
+      "하한이 적용되는 구간의 끝을 찾으려면 `50% × width = 60px`을 풀어 보세요. 컨테이너 너비가 `120px`인 지점입니다. 상한도 같은 방식으로 계산하면 `200px`입니다. 두 너비 사이에서는 컨테이너가 두 픽셀 넓어질 때마다 자식이 한 픽셀 넓어집니다.",
+      "두 경계의 양쪽을 시험하세요. `119px`에서는 결과가 `60px`이고 `121px`에서는 `60.5px`이 됩니다. `199px`에서는 `99.5px`이고 `201px`에서는 `100px`입니다. 측정값을 너무 일찍 반올림하면 전환점을 놓칠 수 있습니다."
+    ],
+    "th": [
+      "หาจุดเปลี่ยนทั้งสอง",
+      "แก้สมการ `50% × width = 60px` เพื่อหาจุดที่ค่าขั้นต่ำหยุดกำหนดขนาด คำตอบคือคอนเทนเนอร์กว้าง `120px` คำนวณแบบเดียวกันกับขีดจำกัดบนจะได้ `200px` ระหว่างสองจุดนี้ ทุกครั้งที่คอนเทนเนอร์กว้างขึ้นสองพิกเซล ลูกจะกว้างขึ้นหนึ่งพิกเซล",
+      "ลองทดสอบทั้งสองฝั่งของแต่ละขอบเขต ที่ `119px` ได้ `60px` และที่ `121px` กลายเป็น `60.5px` ที่ `199px` ควรได้ `99.5px` ส่วนที่ `201px` ได้ `100px` ถ้าปัดเศษเร็วเกินไปอาจมองไม่เห็นจุดเปลี่ยน"
+    ]
+  },
+  {
+    "id": "derive-the-middle",
+    "en": [
+      "Derive a preferred size from a design",
+      "A compact illustration should be `80px` wide inside a `160px` card and `160px` wide inside a `480px` card. Its width changes by `80px` across a `320px` interval. Divide the two differences to get a slope of `0.25`. That gives the percentage term `25%`.",
+      "A quarter of the narrow card accounts for only `40px`. Add another `40px` to hit the first target. Check the second target with `0.25 × 480 + 40 = 160`. In a `320px` card the result should fall halfway between the targets at `120px`.",
+      "A comparison function can take a sum directly. In the Master CSS class `(width:clamp(80px,25%_+_40px,160px))`, the underscores keep the required spaces around the plus sign."
+    ],
+    "tw": [
+      "從設計稿推回期望值",
+      "小插圖在 `160px` 的卡片裡要寬 `80px`，到了 `480px` 的卡片裡要寬 `160px`。卡片寬度改變 `320px`，插圖寬度改變 `80px`。拿兩個差值相除，得到斜率 `0.25`，也就是算式裡的 `25%`。",
+      "窄卡片的四分之一只有 `40px`，再加 `40px` 才能達到第一個目標。用 `0.25 × 480 + 40 = 160` 驗算另一端。卡片寬 `320px` 時，結果應在兩個目標正中間，也就是 `120px`。",
+      "比較函式裡可以直接寫加法。Master CSS 類別 `(width:clamp(80px,25%_+_40px,160px))` 用底線保留加號兩邊所需的空格。"
+    ],
+    "cn": [
+      "从设计稿反推首选值",
+      "小插图在 `160px` 的卡片里要宽 `80px`，到了 `480px` 的卡片里要宽 `160px`。卡片宽度改变 `320px`，插图宽度改变 `80px`。用两个差值相除，得到斜率 `0.25`，即算式中的 `25%`。",
+      "窄卡片的四分之一只有 `40px`，再加上 `40px` 才能达到第一个目标。用 `0.25 × 480 + 40 = 160` 验算另一端。卡片宽 `320px` 时，结果应在两个目标正中间，也就是 `120px`。",
+      "比较函数里可以直接写加法。Master CSS 类 `(width:clamp(80px,25%_+_40px,160px))` 用下划线保留加号两边所需的空格。"
+    ],
+    "ja": [
+      "デザインから希望の幅を導く",
+      "幅 `160px` のカードでは挿絵を `80px`、幅 `480px` のカードでは `160px` にします。カードの幅が `320px` 変わる間に挿絵の幅は `80px` 変わります。二つの差を割ると傾きが `0.25` となり、式の中の `25%` が得られます。",
+      "狭いカードの 4 分の 1 は `40px` です。最初の目標に合わせてさらに `40px` を足します。もう一方は `0.25 × 480 + 40 = 160` で確かめられます。幅 `320px` のカードなら両端のちょうど中間の `120px` です。",
+      "比較関数には加算式を直接書けます。Master CSS のクラス `(width:clamp(80px,25%_+_40px,160px))` では、プラス記号の前後に必要な空白をアンダースコアで表します。"
+    ],
+    "ko": [
+      "시안에서 선호 너비 구하기",
+      "너비 `160px` 카드에서는 삽화가 `80px`, 너비 `480px` 카드에서는 `160px`이어야 합니다. 카드가 `320px` 넓어지는 동안 삽화는 `80px` 넓어집니다. 두 차이를 나누면 기울기가 `0.25`이므로 식의 백분율 항은 `25%`입니다.",
+      "좁은 카드의 4분의 1은 `40px`뿐입니다. 첫 목표에 맞추려면 `40px`을 더합니다. 반대쪽은 `0.25 × 480 + 40 = 160`으로 검산합니다. 너비 `320px` 카드에서는 두 목표의 중간인 `120px`이 됩니다.",
+      "비교 함수에 덧셈식을 바로 넣을 수 있습니다. Master CSS 클래스 `(width:clamp(80px,25%_+_40px,160px))`에서는 더하기 기호 양옆에 필요한 공백을 밑줄로 표시합니다."
+    ],
+    "th": [
+      "หาค่าที่ต้องการจากแบบ",
+      "ภาพประกอบขนาดเล็กควรกว้าง `80px` ในการ์ดกว้าง `160px` และกว้าง `160px` ในการ์ดกว้าง `480px` เมื่อการ์ดกว้างขึ้น `320px` ภาพจะกว้างขึ้น `80px` หารผลต่างสองค่านี้จะได้ความชัน `0.25` จึงได้พจน์เปอร์เซ็นต์เป็น `25%`",
+      "หนึ่งในสี่ของการ์ดแคบมีเพียง `40px` ให้บวกอีก `40px` เพื่อถึงเป้าหมายแรก ตรวจอีกปลายด้วย `0.25 × 480 + 40 = 160` เมื่อการ์ดกว้าง `320px` ผลควรอยู่กึ่งกลางระหว่างสองเป้าหมายคือ `120px`",
+      "ฟังก์ชันเปรียบเทียบรับนิพจน์บวกได้โดยตรง ในคลาส Master CSS `(width:clamp(80px,25%_+_40px,160px))` ขีดล่างแทนช่องว่างที่จำเป็นทั้งสองข้างของเครื่องหมายบวก"
+    ],
+    "css": "article { width: 320px; }\ndiv {\n  width: clamp(80px, 25% + 40px, 160px);\n  aspect-ratio: 2;\n  background: #cfe7fa;\n  color: #194975;\n}",
+    "html": "<article><div>A</div></article>",
+    "classes": "(width:clamp(80px,25%_+_40px,160px))"
+  },
+  {
+    "id": "smaller-than-the-floor",
+    "en": [
+      "When the card is narrower than the minimum",
+      "Inside a `40px` slot the expression `clamp(60px, 50%, 100px)` still requests `60px`. It has no fourth input that knows about the available room. Decide whether the floor protects something essential. A control may need a new row. A decorative swatch could simply shrink.",
+      "For the swatch, cap the whole result with `min(100%, …)`. That returns `40px` here. Another option is `max-width: 100%`. In both cases account for borders and padding. With `content-box`, adding `10px` of padding at each end would make a `40px` content box occupy `60px` again."
+    ],
+    "tw": [
+      "卡片比下限還窄時",
+      "只有 `40px` 的空間，`clamp(60px, 50%, 100px)` 仍會要求 `60px`。它沒有第四個參數可以得知剩餘空間。先想想下限保護的是什麼。控制項可能需要另起一行，裝飾色塊則可以直接縮小。",
+      "色塊可以在整個算式外面套上 `min(100%, …)`，這裡會得到 `40px`。也可以設 `max-width: 100%`。兩種做法都要把框線和內距算進去。使用 `content-box` 時，若兩端各加 `10px` 內距，`40px` 的內容盒又會占用 `60px`。"
+    ],
+    "cn": [
+      "卡片比下限还窄时",
+      "只有 `40px` 的空间时，`clamp(60px, 50%, 100px)` 仍会要求 `60px`。它没有第四个参数可以得知剩余空间。先想想下限保护的是什么。控件可能需要另起一行，装饰色块则可以直接缩小。",
+      "色块可以在整个算式外面套上 `min(100%, …)`，这里会得到 `40px`。也可以设置 `max-width: 100%`。两种做法都要把边框和内边距算进去。使用 `content-box` 时，若两端各加 `10px` 内边距，`40px` 的内容盒又会占用 `60px`。"
+    ],
+    "ja": [
+      "カードが下限より狭い場合",
+      "幅 `40px` の枠でも `clamp(60px, 50%, 100px)` は `60px` を要求します。空き幅を考慮する 4 番目の引数はありません。下限で何を守るのかを考えます。操作部品なら次の行に移す必要があっても、装飾用の色見本なら縮められます。",
+      "色見本なら式全体を `min(100%, …)` で囲むと、この場合は `40px` になります。`max-width: 100%` を指定する方法もあります。どちらでも境界線とパディングに注意します。`content-box` で両端に `10px` ずつパディングを加えると、幅 `40px` の内容ボックスがまた `60px` を占めます。"
+    ],
+    "ko": [
+      "카드가 하한보다 좁은 경우",
+      "가용 너비가 `40px`이어도 `clamp(60px, 50%, 100px)`의 결과는 `60px`입니다. 남은 공간까지 살피는 네 번째 인수는 없습니다. 하한으로 무엇을 지켜야 하는지 생각하세요. 컨트롤은 다음 줄로 옮겨야 할 수 있지만 장식용 색상 견본은 줄일 수 있습니다.",
+      "색상 견본이라면 식 전체를 `min(100%, …)`으로 감싸세요. 여기서는 `40px`이 됩니다. `max-width: 100%`를 쓰는 방법도 있습니다. 두 경우 모두 테두리와 패딩을 고려해야 합니다. `content-box`에서 양쪽에 `10px`씩 패딩을 넣으면 너비 `40px`인 콘텐츠 상자가 다시 `60px`을 차지합니다."
+    ],
+    "th": [
+      "เมื่อการ์ดแคบกว่าค่าขั้นต่ำ",
+      "ในช่องกว้าง `40px` นิพจน์ `clamp(60px, 50%, 100px)` ยังขอพื้นที่ `60px` ไม่มีอาร์กิวเมนต์ที่สี่สำหรับตรวจพื้นที่ที่เหลือ ลองพิจารณาว่าค่าขั้นต่ำปกป้องอะไร ตัวควบคุมอาจต้องขึ้นแถวใหม่แต่แถบสีตกแต่งอาจย่อได้",
+      "สำหรับแถบสี ให้ครอบทั้งสูตรด้วย `min(100%, …)` ในกรณีนี้จะได้ `40px` อีกวิธีคือตั้ง `max-width: 100%` ทั้งสองวิธีต้องคำนึงถึงเส้นขอบและระยะด้านใน เมื่อใช้ `content-box` ถ้าเพิ่มระยะด้านในข้างละ `10px` กล่องเนื้อหากว้าง `40px` จะกลับมากินพื้นที่ `60px` อีกครั้ง"
+    ],
+    "css": "section { width: 40px; }\ndiv {\n  box-sizing: border-box;\n  width: min(100%, clamp(60px, 50%, 100px));\n  padding-inline: 10px;\n}",
+    "html": "<section><div>A</div></section>",
+    "classes": "box-border (width:min(100%,clamp(60px,50%,100px)))"
+  },
+  {
+    "id": "reversed-limits",
+    "en": [
+      "Which limit wins a conflict?",
+      "Try `clamp(100px, 50%, 60px)`. The inner `min()` can return at most `60px`. The outer `max()` always selects `100px`. Even a very wide card gets the same result. The browser keeps the argument order you wrote.",
+      "If the design requires the smaller cap to win, put it outside the calculation with `min(60px, max(100px, 50%))`. That produces `60px` throughout. A constant result across all three examples is a reason to inspect the two limits, especially when separate theme variables supply them."
+    ],
+    "tw": [
+      "上下限衝突時聽誰的",
+      "試試 `clamp(100px, 50%, 60px)`。裡面的 `min()` 最多只能回傳 `60px`，外面的 `max()` 每次都會選 `100px`。卡片再寬也得到相同結果。瀏覽器會保留你寫的參數順序。",
+      "若設計要求以較小的上限為準，把它放在最外層，寫成 `min(60px, max(100px, 50%))`。這時所有寬度都得到 `60px`。三個例子若都算出固定值，值得檢查上下限，特別是兩者來自不同主題變數時。"
+    ],
+    "cn": [
+      "上下限冲突时谁优先",
+      "试试 `clamp(100px, 50%, 60px)`。里面的 `min()` 最多只能返回 `60px`，外面的 `max()` 每次都会选 `100px`。卡片再宽也是同一个结果。浏览器保留你写下的参数顺序。",
+      "若设计要求以较小的上限为准，把它放在最外层，写成 `min(60px, max(100px, 50%))`。此时所有宽度都得到 `60px`。三个例子如果都算出固定值，值得检查上下限，特别是两者来自不同主题变量时。"
+    ],
+    "ja": [
+      "上下限が矛盾するときの優先順位",
+      "`clamp(100px, 50%, 60px)` を試します。内側の `min()` は最大でも `60px` です。外側の `max()` は必ず `100px` を選びます。カードがどれだけ広くても同じです。ブラウザーは指定した引数の順序を保ちます。",
+      "小さい方の上限を優先する設計なら、外側に置いて `min(60px, max(100px, 50%))` と書きます。どの幅でも `60px` になります。三つの例がすべて一定なら、特に上下限を別のテーマ変数から取るときは値の関係を確認しましょう。"
+    ],
+    "ko": [
+      "두 제한이 충돌할 때",
+      "`clamp(100px, 50%, 60px)`을 시험하세요. 안쪽 `min()`은 최대 `60px`을 반환합니다. 바깥 `max()`는 항상 `100px`을 선택합니다. 카드가 아무리 넓어도 결과는 같습니다. 브라우저는 작성한 인수 순서를 유지합니다.",
+      "더 작은 상한이 우선해야 한다면 바깥에 놓고 `min(60px, max(100px, 50%))`로 작성합니다. 모든 너비에서 `60px`이 됩니다. 세 예제에서 값이 모두 같다면 두 제한을 확인하세요. 특히 서로 다른 테마 변수가 값을 제공할 때 주의하세요."
+    ],
+    "th": [
+      "เมื่อขอบเขตขัดกัน ค่าใดชนะ",
+      "ลอง `clamp(100px, 50%, 60px)` ฟังก์ชัน `min()` ด้านในคืนค่าได้มากสุด `60px` ส่วน `max()` ด้านนอกจะเลือก `100px` เสมอ แม้การ์ดจะกว้างมากก็ได้ผลเดิม เบราว์เซอร์คงลำดับอาร์กิวเมนต์ตามที่เขียนไว้",
+      "หากแบบต้องการให้เพดานที่ต่ำกว่าชนะ ให้วางเพดานไว้ด้านนอกเป็น `min(60px, max(100px, 50%))` ทุกความกว้างจะได้ `60px` เมื่อทั้งสามตัวอย่างให้ค่าคงที่เหมือนกัน ให้ตรวจขีดจำกัดทั้งสอง โดยเฉพาะเมื่อมาจากตัวแปรธีมคนละตัว"
+    ]
+  },
+  {
+    "id": "after-the-calculation",
+    "en": [
+      "Why Flexbox can still produce 40px",
+      "A width of `clamp(60px, 50%, 100px)` does not set `min-width`. In a `120px` flex row, the first item starts at `60px`. Its neighbor needs `80px` and cannot shrink. The first item has to yield `20px` and ends at `40px`.",
+      "Replace `min-width: 0` with `min-width: 60px`. The item now stops at `60px`, but the pair overflows the row by `20px`. Inspect the flex sizing step when the browser reports a final width outside the range of the calculation."
+    ],
+    "tw": [
+      "為什麼 Flexbox 還能算出 40px",
+      "把寬度寫成 `clamp(60px, 50%, 100px)`，並沒有設定 `min-width`。在 `120px` 寬的 Flex 橫列裡，第一項從 `60px` 開始。旁邊的項目需要 `80px` 又不能縮小。第一項得讓出 `20px`，最後只剩 `40px`。",
+      "把 `min-width: 0` 換成 `min-width: 60px`。第一項現在會停在 `60px`，但兩項合計超出整列 `20px`。若瀏覽器顯示的最終寬度落在算式範圍之外，請檢查 Flex 的尺寸分配步驟。"
+    ],
+    "cn": [
+      "为什么 Flexbox 还能算出 40px",
+      "把宽度写成 `clamp(60px, 50%, 100px)`，并没有设置 `min-width`。在 `120px` 宽的 Flex 横行中，第一项从 `60px` 开始。相邻项需要 `80px` 又不能缩小。第一项只能让出 `20px`，最后剩下 `40px`。",
+      "把 `min-width: 0` 换成 `min-width: 60px`。第一项现在会停在 `60px`，但两项合计超出整行 `20px`。如果浏览器显示的最终宽度落在算式范围外，请检查 Flex 的尺寸分配步骤。"
+    ],
+    "ja": [
+      "Flexbox で 40px まで縮む理由",
+      "幅に `clamp(60px, 50%, 100px)` を指定しても `min-width` は設定されません。幅 `120px` のフレックス行で最初の項目は `60px` から始まります。隣は `80px` 必要で縮めないので、最初の項目が `20px` を譲って `40px` になります。",
+      "`min-width: 0` を `min-width: 60px` に変えると、最初の項目は `60px` で止まりますが、二つで行を `20px` はみ出します。最終幅が式の範囲外にあるときは、フレックスのサイズ配分も確認します。"
+    ],
+    "ko": [
+      "Flexbox에서 40px까지 줄어드는 이유",
+      "너비를 `clamp(60px, 50%, 100px)`로 지정해도 `min-width`는 설정되지 않습니다. 너비 `120px`인 플렉스 행에서 첫 항목은 `60px`로 시작합니다. 옆 항목은 `80px`을 차지하고 줄어들 수 없습니다. 첫 항목이 `20px`을 양보해 너비가 `40px`이 됩니다.",
+      "`min-width: 0`을 `min-width: 60px`로 바꾸세요. 첫 항목이 `60px`에서 멈추지만 둘을 합치면 행을 `20px` 넘습니다. 브라우저에 표시되는 최종 너비가 계산식 범위를 벗어난다면 플렉스 크기 분배 단계도 확인하세요."
+    ],
+    "th": [
+      "ทำไม Flexbox ยังลดเหลือ 40px ได้",
+      "การตั้งความกว้างเป็น `clamp(60px, 50%, 100px)` ไม่ได้กำหนด `min-width` เมื่อแถวเฟล็กซ์กว้าง `120px` รายการแรกเริ่มที่ `60px` ส่วนรายการข้างกันต้องใช้ `80px` และหดไม่ได้ รายการแรกจึงต้องคืน `20px` และเหลือ `40px`",
+      "เปลี่ยน `min-width: 0` เป็น `min-width: 60px` รายการแรกจะหยุดที่ `60px` แต่ผลรวมทั้งคู่จะล้นแถว `20px` ถ้าความกว้างสุดท้ายที่เบราว์เซอร์แสดงอยู่นอกช่วงของสูตร ให้ตรวจขั้นตอนการแบ่งขนาดของเฟล็กซ์ด้วย"
+    ],
+    "css": "section {\n  display: flex;\n  width: 120px;\n}\nb {\n  width: clamp(60px, 50%, 100px);\n  min-width: 0;\n}\ni { flex: 0 0 80px; }",
+    "html": "<section><b>A</b><i>B</i></section>",
+    "source": "https://www.w3.org/TR/css-flexbox-1/#resolve-flexible-lengths"
+  }
+]

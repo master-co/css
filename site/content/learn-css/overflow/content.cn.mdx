@@ -1,26 +1,32 @@
 ---
-title: "如何保留圆角又不让阴影被裁掉？"
-description: "分开负责绘制阴影和裁剪内容的盒子，并检查所有可能裁剪内容的祖先。"
+title: "CSS overflow 如何控制裁剪与滚动？"
+description: "比较 visible、hidden、clip、auto 和 scroll。用圆角卡片演示如何裁剪图片、保留阴影，再用键盘检查每个控件是否都能操作。"
 ---
 import Diagram from '~/site/content/learn-css/components/Diagram.astro'
 import Example from '~/site/content/learn-css/components/Example.astro'
 import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
-给外层卡片设置圆角和阴影。让内层容器继承圆角，再设置 `overflow: hidden`。阴影可以延伸到卡片外，图片则在内部裁剪。
-
 块盒的 `overflow` 决定超出内边距盒的内容如何显示。两轴都为 `visible` 时，内容可以绘制到外面。`hidden` 和 `clip` 都会裁剪，只有前者允许用脚本滚动。需要时才显示滚动条可用 `auto`，内容放得下也要求滚动条则用 `scroll`。
+
+给外层卡片设置圆角和阴影。让内层容器继承圆角，再设置 `overflow: hidden`。阴影可以延伸到卡片外，图片则在内部裁剪。
 
 ## 定位第一处裁剪边界 \{#mechanism\}
 
-逐个临时切换祖先的 overflow。缺失的边缘重新出现时，就检查对应的盒子。也要检查 `clip-path` 和绘制局限。提高 z-index 可以改变绘制顺序，却无法扩大裁剪范围。
+逐个临时切换祖先的 overflow。缺失的边缘重新出现时，就检查对应的盒子。也要检查 `clip-path` 以及是否设置了绘制限制。提高 z-index 可以改变绘制顺序，却无法扩大裁剪范围。
 
-如果祖先是需要滚动的轮播容器，就保留其 overflow，在滚动区域内部为模糊和偏移留出空间。除中间的卡片外，还要检查第一张和最后一张。
+如果祖先是需要滚动的轮播容器，就保留其 overflow，[在滚动区域内为阴影的模糊和偏移留出空间](/learn-css/box-shadow-scroll-cut)。除中间的卡片外，还要检查第一张和最后一张。
 
 <Diagram lesson="overflow" title="在哪一层裁剪？" alt="左图中紧贴卡片的祖先在边缘截断了阴影。右图中的裁剪发生在阴影内侧。" caption="盒子在裁剪子元素的同时仍能绘制自己的外阴影。不过，祖先依然可能裁掉这层阴影。" />
 
 ## 动手试一试 \{#try\}
 
 <Lab client:visible lesson="overflow" title="在哪一层裁剪？" caption="将紧贴卡片的外层容器切换到 visible。图片仍带圆角，阴影则延伸到边缘之外。" />
+
+## 分别改变轮廓和阴影 \{#two-switches\}
+
+先选 `32px`，让弧线更明显。看着山景图下方的两个角，再从 `hidden` 切换到 `visible`。山景仍留在原来的弧线内，图片下方的阴影则延伸到了点状背景上。这个开关控制的是紧贴整张卡片、额外包在外面的一层。
+
+让外层保持可见，再选 `0px`。插图现在变成直角，阴影也会跟着新的轮廓变化。接着试试 `12px`，这就是代码示例中的半径。插图是为了让裁剪效果容易辨认。代码里使用纯色色块，无需图片文件也能重现。
 
 ## 原生 CSS \{#css\}
 
@@ -32,10 +38,168 @@ import Lab from '~/site/content/learn-css/components/Lab.svelte'
 
 <Example lesson="overflow" />
 
-按 Tab 键依次访问卡片内的控件。若焦点轮廓或浮动控件被截断，请将它们移到裁剪层外。
+如果卡片中有链接或按钮，请按 Tab 键依次访问。若焦点轮廓或浮动控件被截断，请将它们移到裁剪层外。
+
+## 区分绘制溢出和可滚动溢出 \{#ink-or-content\}
+
+做一张宽 160px、高 80px 的卡片，加上水平偏移 12px、垂直偏移 8px 的无模糊阴影。阴影会伸出右边缘和下边缘。检查紧贴卡片的外层，`clientWidth` 和 `scrollWidth` 都可能是 160px，两个高度也都可能是 80px。这段多绘制出来的范围称为绘制溢出，不会额外增加 12px 的滚动距离。
+
+让外层保持 160px，把卡片本身加宽到 172px。现在里面确实有一个更宽的后代盒子。使用 `overflow: auto` 时，外层就能水平滚动。遇到阴影被裁掉，先分别检查这两个宽度，再判断是否需要滚动条。
+
+```html
+<section class="window"><article>A</article></section>
+```
+
+```css
+.window {
+  width: 160px;
+  overflow: visible;
+}
+
+.window > article {
+  width: 160px;
+  height: 80px;
+  background: #def;
+  color: #234;
+  box-shadow: 12px 8px 0 #345;
+}
+```
+
+[技术资料 · www.w3.org](https://www.w3.org/TR/css-overflow-3/#ink-overflow)
+
+## 先找出阴影画在哪个盒子上 \{#own-shadow\}
+
+盒子可以裁剪子元素，同时绘制自己的外阴影。试着把阴影、`border-radius: 12px` 和 `overflow: hidden` 放在同一张卡片上。如果里面只有图片，这样可能就够了。接着用一层紧贴卡片的容器包住它，在容器上设置 hidden。阴影现在属于新容器的后代，因此可能被这层容器裁掉。
+
+如果只有图片需要裁剪，可以使用两层的版本。需要伸出边缘的控件可以和裁剪区放在同一级。再次调整半径前，先看看轮播、链接或动画组件有没有额外包上一层。
+
+## 用滚动指令比较 hidden 和 clip \{#script-scroll\}
+
+把高 180px 的内容放进 80px 高的面板。在开发者工具中把面板的 `scrollTop` 设为 48，再读取它的值。使用 `overflow: hidden` 时，即使看不见滚动条，面板仍能返回 48。换成 `clip`，面板本身会停在零。也可以把焦点移到后代元素，发现只用鼠标滚轮测不到的移动。
+
+读者需要浏览全部内容时，选择 `auto`。长列表如果隐藏滚动条，只靠移动焦点来浏览，很难操作。如果[纵向 Flex 容器中的列表仍然无法滚动](/learn-css/flex-scroll-child)，请检查包裹列表的元素能否缩小高度。
+
+可以放心隐藏的装饰才适合直接裁掉。如果链接会跳到裁剪范围之外，请调整结构或提供能显示内容的操作方式。
+
+```html
+<div class="crop"><div>A</div></div>
+```
+
+```css
+.crop {
+  height: 80px;
+  overflow: hidden;
+}
+
+.crop > div {
+  height: 180px;
+  background: linear-gradient(#ade, #ace);
+  color: #123;
+}
+```
+
+[技术资料 · www.w3.org](https://www.w3.org/TR/css-overflow-3/#overflow-control)
+
+## 让两种背景下都能看清模糊边缘 \{#tone\}
+
+示例中的卡片宽 192px。阴影向下偏移 6px，模糊半径为 16px，水平方向没有偏移。半透明黑色在白底上很容易看见，换成深灰底就可能很难辨认。示例在卡片上设置 `color-scheme: light dark`，用 `light-dark()` 根据当前配色选择较淡或较浓的阴影。
+
+排查时可以暂时换成不透明的紫色，把模糊设为零。边缘清晰就更容易追踪。找到裁剪位置后，还原模糊和两组颜色。也请用页面实际的主题切换功能测试，尤其是网页允许覆盖系统偏好时。
+
+## 给滚动列表的首尾卡片留出空间 \{#rail-ends\}
+
+在这条宽 252px 的列表里，三张 112px 的卡片和两道 16px 间距共占 368px。没有内边距时，滚到末尾，最后一张会紧贴右边缘。阴影还需要向右多绘制 4px。增大间距会拉开卡片，最后一张依然贴边。在滚动容器外面加外边距也无济于事。
+
+给列表本身加上 12px 内边距。滚到最右边时，右侧和下方都应该容得下这个硬边阴影。可视内宽为 252px、滚动条没有额外占位时，滚动宽度变成 392px，最大水平滚动量为 140px。如果把硬边换成模糊阴影，记得回头检查首尾两端。
+
+```html
+<div class="rail" tabindex="0">
+  <b>A</b><b>B</b><b>C</b>
+</div>
+```
+
+```css
+.rail {
+  display: flex;
+  box-sizing: border-box;
+  width: 252px;
+  overflow: auto;
+  gap: 16px;
+  padding: 12px;
+}
+
+.rail > b {
+  flex: 0 0 112px;
+  height: 72px;
+  background: #def;
+  color: #123;
+  box-shadow: 4px 6px 0 #669;
+}
+```
+
+## 检查 hidden 是否还在包含浮动元素 \{#float-containment\}
+
+把 `overflow: hidden` 换成 `clip` 之后，父元素高度可能会塌陷。假设一个普通块里只有一张高 64px 的浮动图片。使用 hidden 时，块会建立新的格式化上下文，计算自动高度会把图片算进去。只用 clip 时，浮动图片可能伸出一个高度为零的父元素，随后整张被缩到零高的裁剪区隐藏。
+
+如果需要父元素独立包含浮动元素，可以设置 `display: flow-root`。接着就能单独决定是否裁剪。如果当初使用 overflow 只是为了让父元素高度包含浮动元素，使用 flow-root 并保持内容可见可能就够了。
+
+```html
+<div class="frame"><div class="thumbnail">A</div></div>
+```
+
+```css
+.frame {
+  display: flow-root;
+  overflow: clip;
+}
+
+.thumbnail {
+  float: left;
+  width: 96px;
+  height: 64px;
+  background: #def;
+  color: #123;
+}
+```
+
+## 把需要保留的裁剪边界向外移 \{#extend-clip\}
+
+如果确实需要裁剪，支持 `overflow-clip-margin` 的浏览器可以把裁剪边界向外推。让祖先元素使用 `overflow: clip`，子元素有一道向右延伸 12px 的硬边阴影。试着把裁剪边界扩大 8px。此时在祖先外侧 6px 的位置可以看到阴影，外侧 10px 的位置仍然在裁剪范围之外。
+
+这个实验需要配合 `clip`。如果祖先使用 `overflow: hidden`，这个属性不会为它扩大裁剪范围。先检查准备使用的值是否受支持，再观察实际绘制的边缘。即使用默认裁剪边界，布局也要能正常使用。必须留出的空间请用内边距处理。
+
+```html
+<div class="edge"><div>A</div></div>
+```
+
+```css
+.edge {
+  width: 160px;
+  overflow: clip;
+  overflow-clip-margin: 8px;
+}
+
+.edge > div {
+  height: 80px;
+  background: #def;
+  color: #123;
+  box-shadow: 12px 0 0 #345;
+}
+```
+
+[技术资料 · www.w3.org](https://www.w3.org/TR/css-overflow-3/#overflow-clip-margin)
+
+## 用键盘走过整张卡片 \{#reachable-controls\}
+
+缩略图需要裁剪，焦点轮廓如果被裁掉，处理方式就不同了。用 Tab 移到第一个控件，再从下一张卡片往回走。检查四周的焦点轮廓是否完整，按钮的角落是否被遮住。即使键盘焦点很难看清，鼠标仍有可能点到控件露出来的部分。
+
+把控件放在媒体裁剪区外。包住卡片的链接可以自行绘制轮廓，再由里面的元素负责裁剪图片。如果整张卡片还在另一个滚动容器中，也要查看那一层的边界。在获得焦点的卡片周围预留足够空间，或者把它滚动到能清楚看见焦点指示的位置。
 
 ## 延伸阅读 \{#related\}
 
+- [CSS box-shadow 属性](/learn-css/box-shadow)
+- [计算内外层圆角半径](/learn-css/border-radius)
+- [块级格式化上下文](/learn-css/formatting-context)
 - [为什么调高 z-index 还是被遮挡？](/learn-css/z-index)
 - [学习 CSS](/learn-css)
 - [声明](/reference/rules/declarations)

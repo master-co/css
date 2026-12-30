@@ -19,7 +19,7 @@
     "after": "fit-content",
     "classes": "w-fit",
     "html": "<section><article class=\"sample\">2026</article></section>",
-    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } article { margin-inline: auto; background: #c8deff; color: #173659; font: 600 16px/40px system-ui; padding-inline: 12px; }",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } article { box-sizing: border-box; margin-inline: auto; background: #c8deff; color: #173659; font: 600 16px/40px system-ui; padding-inline: 12px; }",
     "related": [
       "margin-inline",
       "intrinsic-sizes"
@@ -50,7 +50,7 @@
       "파란 상자가 이미 가운데라면 안쪽 숫자는 text-align으로 맞춥니다."
     ],
     "th": [
-      "ตรวจความกว้างของกล่องที่มีพื้นหลังก่อน หากบล็อกเต็มบรรทัดจะไม่เหลือพื้นที่ให้ระยะขอบอัตโนมัติแบ่งกัน",
+      "ตรวจความกว้างของกล่องที่มีพื้นหลังก่อน หากบล็อกเต็มบรรทัดจะไม่เหลือพื้นที่ให้ระยะขอบนอกอัตโนมัติแบ่งกัน",
       "เปลี่ยนป้ายปีเป็น fit-content พื้นสีน้ำเงินจะหดพอดีปีและระยะขอบใน ส่วนระยะขอบทั้งสองแบ่งพื้นที่ที่เหลือ",
       "หากกล่องสีน้ำเงินอยู่กลางแล้ว ใช้ text-align จัดตัวเลขภายในให้อยู่กลาง"
     ]
@@ -75,7 +75,7 @@
     "after": "96px",
     "classes": "h(96)",
     "html": "<article class=\"sample\"><div></div></article><i>B</i>",
-    "css": "b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } article { width: 180px; outline: 1px dashed #7788a2; } div { height: 75%; background: #8ab3ee; } i { width: 168px; }",
+    "css": "i { box-sizing: border-box; width: 180px; display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #e7dffc; color: #46366e; } article { width: 180px; outline: 1px dashed #7788a2; } div { height: 75%; background: #8ab3ee; }",
     "related": [
       "percentage-bases",
       "height"
@@ -92,7 +92,7 @@
     ],
     "ja": [
       "空の子に割合で高さを付ける前に親の高さを確定します。内容に合わせる親は同じ子の高さに依存し得ます。",
-      "親を 96px にすると空の帯が 72px になり、印の B は親の下に移ります。",
+      "親を 96px にすると空のバーが 72px になり、印の B は親の下に移ります。",
       "途中の要素を順番に確認します。一つでも高さが auto なら割合の基準が途切れる場合があります。"
     ],
     "cn": [
@@ -102,7 +102,7 @@
     ],
     "ko": [
       "빈 자식에 백분율 높이를 주기 전에 부모 높이를 확정합니다. 내용에 맞춘 부모도 같은 자식의 높이에 의존할 수 있습니다.",
-      "부모를 96px로 지정하면 빈 띠가 72px 높이가 되고 B가 부모 아래로 이동합니다.",
+      "부모 높이를 96px로 지정하면 빈 막대의 높이가 72px이 되고 B가 부모 아래로 이동합니다.",
       "중간 요소를 하나씩 확인합니다. 한 곳이라도 높이가 auto이면 백분율 기준이 끊길 수 있습니다."
     ],
     "th": [
@@ -131,7 +131,7 @@
     "after": "auto",
     "classes": "w-auto",
     "html": "<section><article class=\"sample\">100%</article></section>",
-    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } section { width: 160px; } article { background: #c8deff; color: #173659; border: 2px solid #7386a3; padding: 16px 20px; }",
+    "css": "section { width: 160px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } article { box-sizing: content-box; background: #c8deff; color: #173659; border: 2px solid #7386a3; padding: 16px 20px; }",
     "related": [
       "box-sizing",
       "padding-inline",
@@ -150,7 +150,7 @@
     "ja": [
       "通常のブロックを親に合わせるなら自動幅を試します。content-box の 100% はパディングや境界線を足す前に全幅を使います。",
       "auto にすると幅 160px から左右の計 44px が引かれ、内容に 116px 残ります。",
-      "割合が必要ならそのまま border-box で余白も幅に含めます。"
+      "パーセント指定を保つ場合は、border-box でパディングと境界線も幅に含めます。"
     ],
     "cn": [
       "普通块要占满父元素时可以试用自动宽度。content-box 下的 100% 在计算内边距和边框前就用完了宽度。",
@@ -159,7 +159,7 @@
     ],
     "ko": [
       "일반 블록이 부모를 채워야 한다면 자동 너비를 시도합니다. content-box의 100%는 안쪽 여백과 테두리를 더하기 전에 전체 너비를 씁니다.",
-      "auto로 바꾸면 160px에서 양쪽 합계 44px를 빼고 내용에 116px가 남습니다.",
+      "auto로 바꾸면 160px에서 양쪽 합계 44px을 빼고 내용에 116px이 남습니다.",
       "백분율이 꼭 필요하면 그대로 두고 border-box로 추가 크기를 포함합니다."
     ],
     "th": [
@@ -188,7 +188,7 @@
     "after": "1",
     "classes": "shrink(1)",
     "html": "<section><b class=\"sample\">A</b><i>48</i></section>",
-    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { width: 152px; display: flex; align-items: center; gap: 8px; } b { flex-basis: 132px; } i { flex: none; width: 36px; }",
+    "css": "section { width: 152px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { box-sizing: content-box; display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: flex; align-items: center; gap: 8px; } b { flex-basis: 132px; } i { flex: none; width: 36px; }",
     "related": [
       "flex-negative-space",
       "min-width"
@@ -243,8 +243,8 @@
     "before": "auto",
     "after": "0px",
     "classes": "min-h(0)",
-    "html": "<section><b>A</b><article class=\"sample\"><div tabindex=\"0\"><i>B</i><b>C</b><i>D</i></div></article></section>",
-    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: flex; flex-direction: column; height: 96px; } section > b { flex: none; } article { flex: 1; } div { height: 100%; overflow-y: auto; }",
+    "html": "<section><b>A</b><article class=\"sample\"><div role=\"region\" aria-label=\"B–D\" tabindex=\"0\"><i>B</i><b>C</b><i>D</i></div></article></section>",
+    "css": "section { width: 200px; height: 96px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: flex; flex-direction: column; } section > b { flex: none; } article { flex: 1; } div { height: 100%; overflow-y: auto; }",
     "related": [
       "overflow-y",
       "flex-direction",
@@ -257,27 +257,27 @@
     ],
     "tw": [
       "讓包住捲動區的 Flex 項目能縮到小於內容高度。只在內層清單設定溢位無法縮小外層。",
-      "將文章的最小高度設為零。清單在 A 下方取得 64px，在裡面捲動即可看到 D。",
+      "將 `article` 的最小高度設為零。清單在 A 下方取得 64px，在裡面捲動即可看到 D。",
       "沿著 Flex 祖先往上查到限制高度的元素。另一個自動最小尺寸可能仍讓整頁捲動。"
     ],
     "ja": [
       "スクロール領域を包むフレックス項目を内容より低くできるようにします。内側の overflow だけでは外側を縮められません。",
-      "記事の最小高をゼロにすると A の下に 64px が残ります。一覧内をスクロールして D を確認します。",
+      "`article` の最小高さをゼロにすると A の下に 64px が残ります。一覧内をスクロールして D を確認します。",
       "高さを制限する祖先までたどります。他の自動最小サイズでページ全体が動くこともあります。"
     ],
     "cn": [
       "让包裹滚动区的 Flex 项目能够缩到小于内容高度。只设置内层列表的溢出无法缩小外层。",
-      "把文章最小高度设为零。列表在 A 下方得到 64px，在里面滚动即可看到 D。",
+      "把 `article` 的最小高度设为零。列表在 A 下方得到 64px，在里面滚动即可看到 D。",
       "逐层检查到限制高度的 Flex 祖先。另一个自动最小尺寸可能仍让整页滚动。"
     ],
     "ko": [
       "스크롤 영역을 감싼 플렉스 항목이 내용 높이보다 작아질 수 있게 합니다. 안쪽 목록의 overflow만으로는 바깥을 줄일 수 없습니다.",
-      "글 영역의 최소 높이를 0으로 바꾸면 A 아래 목록에 64px가 남습니다. 안에서 스크롤해 D를 확인합니다.",
+      "`article`의 최소 높이를 0으로 바꾸면 A 아래 목록에 64px이 남습니다. 안에서 스크롤해 D를 확인합니다.",
       "높이 제한까지 플렉스 조상을 모두 확인합니다. 다른 자동 최솟값으로 페이지가 스크롤될 수 있습니다."
     ],
     "th": [
       "ให้รายการ Flex ที่ครอบพื้นที่เลื่อนหดต่ำกว่าความสูงเนื้อหาได้ การตั้ง overflow เฉพาะรายการด้านในไม่ทำให้กล่องนอกหด",
-      "ตั้งความสูงต่ำสุดของบทความเป็นศูนย์ รายการจะมีพื้นที่ 64px ใต้ A ลองเลื่อนภายในเพื่อดู D",
+      "ตั้งความสูงขั้นต่ำของ `article` เป็นศูนย์ รายการจะมีพื้นที่ 64px ใต้ A ลองเลื่อนภายในเพื่อดู D",
       "ตรวจบรรพบุรุษ Flex ทุกชั้นจนถึงจุดจำกัดความสูง ค่าต่ำสุดอัตโนมัติอีกชั้นอาจยังทำให้ทั้งหน้าเลื่อน"
     ]
   },
@@ -358,7 +358,7 @@
     "after": "0px",
     "classes": "basis(0)",
     "html": "<section><b class=\"sample\">A</b><i>B</i></section>",
-    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: flex; align-items: center; } b, i { flex-grow: 1; min-width: 0; } b { width: 80px; } i { flex-basis: 0; }",
+    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { box-sizing: content-box; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: flex; align-items: center; } b, i { flex-grow: 1; min-width: 0; } b { width: 80px; } i { flex-basis: 0; }",
     "related": [
       "flex-grow",
       "flex-free-space"
@@ -376,7 +376,7 @@
     "ja": [
       "伸長率の前に基準を比べます。同じ係数なら異なる初期寸法に同じ量の余白を足します。",
       "A は幅 80px、B はゼロから始まります。A の基準をゼロにすると外幅はどちらも 100px になります。",
-      "余白や最小値の違いで揃わない場合もあります。計算後の境界ボックスを確認します。"
+      "パディングや最小値の違いで揃わない場合もあります。計算後の境界ボックスを確認します。"
     ],
     "cn": [
       "比较增长之前先看基准。相同因子会在不同的初始尺寸上增加等量的剩余空间。",
@@ -385,7 +385,7 @@
     ],
     "ko": [
       "늘어나는 양보다 먼저 기준을 비교합니다. 계수가 같으면 다른 시작 크기에 같은 여유 공간을 더합니다.",
-      "A는 너비 80px에서 시작하고 B는 0에서 시작합니다. A의 기준도 0으로 바꾸면 바깥 너비가 모두 100px가 됩니다.",
+      "A는 너비 80px에서 시작하고 B는 0에서 시작합니다. A의 기준도 0으로 바꾸면 바깥 너비가 모두 100px이 됩니다.",
       "안쪽 여백이나 최소 크기가 다르면 여전히 어긋날 수 있습니다. 계산이 끝난 테두리 상자를 봅니다."
     ],
     "th": [
@@ -414,39 +414,39 @@
     "after": "minmax(0, 1fr) 44px",
     "classes": "(grid-template-columns:minmax(0,_1fr)_44px)",
     "html": "<section class=\"sample\"><article><div>123456789012345678</div></article><i>B</i></section>",
-    "css": "section { width: 200px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } b, i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #c8deff; color: #173659; } i { background: #e7dffc; color: #46366e; } section { display: grid; gap: 8px; align-items: center; width: 144px; } article { min-width: auto; } div { width: 152px; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 16px/32px monospace; background: #c8deff; color: #173659; }",
+    "css": "section { width: 144px; height: 120px; background: #8a98ae26; outline: 1px dashed #8493a8; } i { display: block; padding: 6px; font: 600 16px/20px system-ui; text-align: center; background: #e7dffc; color: #46366e; } section { display: grid; gap: 8px; align-items: center; } div { width: 152px; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 16px/32px monospace; background: #c8deff; color: #173659; }",
     "related": [
       "grid-fr",
       "min-width",
       "overflow-wrap"
     ],
     "en": [
-      "A bare flexible track can inherit a large minimum contribution from its contents. Use a zero track minimum when the inner label can truncate.",
+      "The automatic minimum of a `1fr` track can grow to accommodate a wide grid item. Use a zero track minimum when the inner label can truncate.",
       "Replace 1fr with minmax(0, 1fr). The first column now gets 92px and the fixed 44px badge fits beside it.",
       "The track can shrink even if content still overflows. Check the label’s own clipping or wrapping rule."
     ],
     "tw": [
-      "只寫彈性軌道時，內容可能造成很大的最小尺寸。若內部標籤可截斷，可將軌道下限設為零。",
+      "`1fr` 軌道的自動下限可能被較寬的網格項目撐大。若內部標籤可截斷，可將軌道下限設為零。",
       "將 1fr 換成 minmax(0, 1fr)。第一欄分得 92px，旁邊就放得下固定 44px 的徽章。",
       "軌道縮小後，內容仍可能溢位。請檢查標籤本身的裁切或換行規則。"
     ],
     "ja": [
-      "比率だけの列には内容由来の大きな最小幅が働く場合があります。ラベルを省略できるなら列の最小値をゼロにします。",
+      "`1fr` の列の自動最小幅は、幅の広いグリッドアイテムに合わせて大きくなることがあります。ラベルを省略できるなら列の最小値をゼロにします。",
       "1fr を minmax(0, 1fr) に変えると最初の列が 92px になり、固定幅 44px のバッジも収まります。",
       "列が縮んでも内容ははみ出せます。ラベルの切り抜きや折り返しも確認します。"
     ],
     "cn": [
-      "只写弹性轨道时，内容可能带来很大的最小尺寸。如果内部标签可截断，可将轨道下限设为零。",
+      "`1fr` 轨道的自动下限可能被较宽的网格项撑大。如果内部标签可截断，可将轨道下限设为零。",
       "把 1fr 换成 minmax(0, 1fr)。第一列分得 92px，旁边就能放下固定 44px 的徽标。",
       "轨道缩小后内容仍可能溢出。检查标签自身的裁剪或换行规则。"
     ],
     "ko": [
-      "비율만 지정한 열의 최소 너비는 내용 때문에 커질 수 있습니다. 안쪽 레이블을 잘라도 된다면 트랙 최솟값을 0으로 둡니다.",
-      "1fr을 minmax(0, 1fr)로 바꾸면 첫 열은 92px가 되고 고정 너비 44px 배지도 옆에 들어갑니다.",
+      "`1fr` 열의 자동 최소 너비는 너비가 큰 그리드 항목에 맞춰 커질 수 있습니다. 안쪽 레이블을 잘라도 된다면 트랙 최솟값을 0으로 둡니다.",
+      "1fr을 minmax(0, 1fr)로 바꾸면 첫 열은 92px이 되고 고정 너비 44px 배지도 옆에 들어갑니다.",
       "트랙이 줄어도 내용은 넘칠 수 있습니다. 레이블의 잘림이나 줄바꿈 규칙을 확인합니다."
     ],
     "th": [
-      "แทร็กที่ระบุเพียงสัดส่วนอาจมีขนาดต่ำสุดมากตามเนื้อหา หากตัดป้ายภายในได้ให้กำหนดค่าต่ำสุดของแทร็กเป็นศูนย์",
+      "ความกว้างขั้นต่ำอัตโนมัติของแทร็ก `1fr` อาจเพิ่มขึ้นตามความกว้างของรายการกริด หากตัดป้ายภายในได้ให้กำหนดค่าต่ำสุดของแทร็กเป็นศูนย์",
       "แทน 1fr ด้วย minmax(0, 1fr) คอลัมน์แรกจะกว้าง 92px และป้ายคงที่ 44px จึงพอดีข้างกัน",
       "แม้แทร็กหดเนื้อหาก็อาจล้น ตรวจการตัดหรือขึ้นบรรทัดใหม่ของป้ายด้วย"
     ]
@@ -515,9 +515,9 @@
     "title": {
       "en": "Why does Tab jump across my grid?",
       "tw": "為什麼按 Tab 時焦點在網格中跳來跳去？",
-      "ja": "Tab でグリッドの焦点が飛ぶ理由",
+      "ja": "Tab キーでグリッド内のフォーカスが飛ぶ理由",
       "cn": "为什么按 Tab 时焦点在网格中跳来跳去？",
-      "ko": "Tab 키로 그리드를 이동할 때 초점이 뛰는 이유",
+      "ko": "Tab 키를 누르면 그리드에서 포커스가 위아래로 오가는 이유",
       "th": "ทำไมกด Tab แล้วโฟกัสกระโดดใน Grid"
     },
     "values": [
@@ -540,7 +540,7 @@
       "Keep the markup in reading order. Positive tabindex values introduce another order to maintain."
     ],
     "tw": [
-      "有編號的步驟若須與鍵盤順序一致，請移除密集排列。回填空格可能讓後面的步驟提早出現。",
+      "有編號的步驟若須與鍵盤順序一致，請移除密集配置。回填空格可能讓後面的步驟提早出現。",
       "將焦點移到連結 1，按兩次 Tab。焦點先到 2，再到 3。切換為 row 後重試，比較路徑。",
       "請依閱讀順序撰寫標記。正的 tabindex 會多出另一套要維護的順序。"
     ],
@@ -555,8 +555,8 @@
       "标记按阅读顺序编写。正的 tabindex 会额外引入一套需要维护的顺序。"
     ],
     "ko": [
-      "번호 순서와 키보드 순서를 맞추려면 조밀한 배치를 해제합니다. 빈칸을 채우면 뒤의 단계가 앞에 보일 수 있습니다.",
-      "링크 1에 초점을 두고 Tab을 두 번 누르면 2, 3 순으로 이동합니다. row로 바꾸고 경로를 비교합니다.",
+      "번호 순서와 키보드 순서를 맞추려면 촘촘한 배치를 해제합니다. 빈칸을 채우면 뒤의 단계가 앞에 보일 수 있습니다.",
+      "링크 1에 포커스를 두고 Tab을 두 번 누르면 2, 3 순으로 이동합니다. row로 바꾸고 경로를 비교합니다.",
       "마크업은 읽기 순서로 작성합니다. 양수 tabindex는 관리할 순서를 하나 더 만듭니다."
     ],
     "th": [

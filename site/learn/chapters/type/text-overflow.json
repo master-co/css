@@ -1,0 +1,355 @@
+[
+  {
+    "id": "line-edge",
+    "en": [
+      "What changes when the marker appears?",
+      "The filename contains 26 characters. The example gives it a line about 15 digits wide in a monospace font. Wrapping is disabled, so the extension already lies beyond the visible edge before you touch the switch. Look at the last visible letters of sunrise.",
+      "Changing to `ellipsis` makes the browser reserve room at the end of the line for a marker. It hides enough of the filename to paint that marker inside the edge. The exact number of letters you can still read depends on the font that supplies the ellipsis. A marker need not occupy exactly one cell.",
+      "Inspect the element after switching. Its width and its text node have stayed the same. The Master CSS class `ellipsis` sets the way the hidden continuation is signaled. The example supplies the width, clipping and wrapping rules separately."
+    ],
+    "tw": [
+      "省略號出現時，哪裡改變了？",
+      "檔名有 26 個字元。範例使用等寬字型，一行大約容得下 15 個數字。這裡禁止自動折行，所以在你切換之前，副檔名就已超出可見邊緣。留意 sunrise 最後還看得到哪幾個字母。",
+      "改用 `ellipsis` 時，瀏覽器會在行尾為省略符號留出空間，隱藏部分檔名，讓符號能畫在邊緣內側。還能讀到幾個字母，取決於實際用來顯示省略號的字型。省略號不一定剛好占一格。",
+      "切換後檢查元素，它的寬度與文字節點都維持原樣。Master CSS 的 `ellipsis` 類別指定如何標示被隱藏的後續內容。範例另外設定了寬度、裁切與折行規則。"
+    ],
+    "cn": [
+      "省略号出现时，哪里变了？",
+      "文件名有 26 个字符。示例使用等宽字体，一行大约能放下 15 个数字。这里禁止自动换行，所以在你切换之前，扩展名就已超出可见边缘。留意 sunrise 最后还能看到哪几个字母。",
+      "改用 `ellipsis` 时，浏览器会在行尾给省略标记留出空间，隐藏部分文件名，让标记能绘制在边缘内侧。还能读到几个字母，取决于实际用来显示省略号的字体。省略号不一定恰好占一格。",
+      "切换后检查元素，它的宽度和文本节点都没变。Master CSS 的 `ellipsis` 类指定如何标示被隐藏的后续内容。示例另外设置了宽度、裁剪和换行规则。"
+    ],
+    "ja": [
+      "省略記号で何が変わるか",
+      "ファイル名は 26 文字です。例では等幅フォントを使い、数字が約 15 個並ぶ幅を確保しています。折り返しを無効にしているので、切り替える前から拡張子は見える範囲の外にあります。sunrise のどの文字まで見えるかに注目してください。",
+      "`ellipsis` にすると、ブラウザーは行末に省略記号の場所を空けます。記号が端の内側に収まるように、ファイル名の一部を隠します。どの文字まで読めるかは、省略記号を表示するフォントによって変わります。記号の幅がちょうど 1 文字分とは限りません。",
+      "切り替えたあとも要素の幅とテキストノードは変わりません。Master CSS の `ellipsis` クラスは隠れた続きの示し方を指定します。この例では幅、切り取り、折り返しを別に設定しています。"
+    ],
+    "ko": [
+      "말줄임표가 생기면 달라지는 부분",
+      "파일 이름은 26자입니다. 예제에서는 고정폭 글꼴로 숫자가 약 15개 들어갈 너비를 줍니다. 자동 줄바꿈을 막아 두어 전환하기 전부터 확장자는 보이는 영역 밖에 있습니다. sunrise의 어느 글자까지 보이는지 살펴보세요.",
+      "`ellipsis`로 바꾸면 브라우저는 줄 끝에 말줄임표를 넣을 자리를 확보합니다. 표시가 가장자리 안에 들어갈 만큼 파일 이름의 일부를 숨깁니다. 어디까지 읽을 수 있는지는 말줄임표가 어떤 글꼴로 표시되는가에 따라 달라집니다. 정확히 한 칸을 차지한다고 볼 수는 없습니다.",
+      "전환한 뒤 요소를 검사하면 너비와 텍스트 노드는 그대로입니다. Master CSS의 `ellipsis` 클래스는 뒤에 숨은 내용이 있음을 어떻게 알릴지 지정합니다. 예제에서는 너비와 잘림, 줄바꿈 규칙을 따로 설정합니다."
+    ],
+    "th": [
+      "สิ่งที่เปลี่ยนเมื่อจุดไข่ปลาปรากฏ",
+      "ชื่อไฟล์มี 26 อักขระ ตัวอย่างใช้ฟอนต์ความกว้างคงที่และกำหนดบรรทัดให้กว้างประมาณตัวเลข 15 หลัก เนื่องจากปิดการตัดบรรทัดอัตโนมัติ นามสกุลไฟล์จึงอยู่นอกขอบที่มองเห็นตั้งแต่ก่อนสลับค่า ลองสังเกตว่าเห็นคำว่า sunrise ถึงตัวอักษรไหน",
+      "เมื่อเปลี่ยนเป็น `ellipsis` เบราว์เซอร์จะเผื่อที่ท้ายบรรทัดสำหรับเครื่องหมาย โดยซ่อนส่วนของชื่อไฟล์เท่าที่จำเป็นเพื่อวาดเครื่องหมายภายในขอบ จะอ่านได้ถึงตัวอักษรใดขึ้นอยู่กับฟอนต์ที่ใช้แสดงจุดไข่ปลา เครื่องหมายนี้อาจไม่ได้กว้างเท่ากับหนึ่งช่องพอดี",
+      "ตรวจองค์ประกอบหลังสลับค่า ความกว้างและโหนดข้อความยังอยู่เหมือนเดิม คลาส `ellipsis` ของ Master CSS กำหนดวิธีบอกว่ายังมีข้อความที่ซ่อนอยู่ ตัวอย่างกำหนดความกว้าง การตัดส่วนเกิน และการตัดบรรทัดแยกกัน"
+    ]
+  },
+  {
+    "id": "marker-choice",
+    "keys": [
+      "clip",
+      "ellipsis"
+    ],
+    "en": [
+      "Choose how to show a cutoff",
+      "The initial value leaves the content visible right up to the clipping edge. That edge may cut through a letter. This is useful when a scrolling strip already gives readers a way to reach the rest of the text and a marker would obscure useful detail.",
+      "Show a continuation mark, typically a single ellipsis character. The browser may use another mark suited to the language or writing mode. A box too narrow for the first character and a marker can clip the marker itself. Reserve usable space for the label even in a compact row."
+    ],
+    "tw": [
+      "如何標示被截斷的文字",
+      "初始值會讓內容一直顯示到裁切邊緣，邊緣可能切到字母的一部分。當讀者已能在捲動列中查看後續文字，而省略號會遮住有用的細節時，適合這樣顯示。",
+      "用記號標示還有下文，通常是一個省略號字元。瀏覽器也可能依語言或書寫模式選用其他記號。框窄到容不下第一個字元與省略號時，連省略號本身也可能被裁切。即使版面緊湊，還是得替標籤留出可讀的空間。"
+    ],
+    "cn": [
+      "如何标示被截断的文字",
+      "初始值会让内容一直显示到裁剪边缘，边缘可能切过字母的一部分。当读者已能在滚动条带中查看后续文字，而省略号会遮住有用的细节时，适合这样显示。",
+      "用记号表示还有下文，通常是一个省略号字符。浏览器也可能根据语言或书写模式选择其他记号。框窄到放不下第一个字符和省略号时，连省略号本身也可能被裁剪。即使布局紧凑，仍要给标签留出可读的空间。"
+    ],
+    "ja": [
+      "切れ目の示し方を選ぶ",
+      "初期値では切り取り位置まで内容を表示します。文字の途中で切れることもあります。横にスクロールして続きが読める欄で、記号が大切な情報を隠してしまう場合に使えます。",
+      "続きがあることを示す記号を表示します。通常は 1 文字の省略記号です。言語や書字モードに応じて別の記号が使われる場合もあります。先頭の文字と記号が入らないほど狭いと、記号自体も切れることがあります。詰めて並べる場合でもラベルに読めるだけの幅を残します。"
+    ],
+    "ko": [
+      "잘린 부분을 알리는 방법 선택하기",
+      "초깃값은 잘리는 가장자리까지 내용을 보여 줍니다. 글자가 중간에서 잘릴 수 있습니다. 스크롤로 나머지를 읽을 수 있는 띠 모양 영역에서 기호가 중요한 정보를 가릴 때 유용합니다.",
+      "내용이 이어짐을 알리는 기호를 표시합니다. 보통 말줄임표 한 글자를 쓰며 언어나 쓰기 모드에 따라 다른 기호가 쓰이기도 합니다. 첫 글자와 기호가 함께 들어가지 못할 만큼 좁으면 기호 자체도 잘릴 수 있습니다. 좁은 행에서도 레이블을 읽을 수 있을 만큼 공간을 남겨 두세요."
+    ],
+    "th": [
+      "เลือกวิธีแสดงจุดที่ถูกตัด",
+      "ค่าเริ่มต้นแสดงเนื้อหาจนถึงขอบที่ตัด ขอบอาจตัดผ่านกลางตัวอักษร เหมาะกับแถบที่ผู้อ่านเลื่อนดูข้อความที่เหลือได้อยู่แล้วและเครื่องหมายอาจบังรายละเอียดสำคัญ",
+      "แสดงเครื่องหมายว่ามีข้อความต่อ โดยทั่วไปเป็นจุดไข่ปลาอักขระเดียว เบราว์เซอร์อาจเลือกเครื่องหมายอื่นให้เหมาะกับภาษาหรือโหมดการเขียน หากกรอบแคบเกินกว่าจะวางทั้งอักขระแรกและเครื่องหมายได้ เครื่องหมายเองก็อาจถูกตัด เผื่อพื้นที่ให้อ่านป้ายกำกับได้แม้จะแสดงในแถวที่แคบ"
+    ],
+    "source": "https://www.w3.org/TR/css-overflow-3/#text-overflow"
+  },
+  {
+    "id": "one-line-label",
+    "en": [
+      "Build a single-line label",
+      "Start with a label whose text is a direct child. An ordinary inline span grows along the line and has no width of its own that you can cap with `max-inline-size`. Give it a block box. Here the limit is 14 times the advance of the digit zero in the label’s font. A narrower parent can reduce it further.",
+      "Set `white-space: nowrap` to keep the words on one line. Set `overflow: hidden` to clip the part beyond the edge. Finally, `text-overflow: ellipsis` requests the marker. Remove each declaration in turn. One change lets the words wrap, one lets them spill out, and one leaves a hard cutoff.",
+      "Master CSS supplies those three declarations together with `truncate`. Keep the block display and size limit on the label as well. If the name fits, the browser has no reason to draw dots."
+    ],
+    "tw": [
+      "製作單行標籤",
+      "先讓文字直接放在標籤裡。一般行內 span 會沿著文字行延伸，無法用 `max-inline-size` 限制它本身的寬度。讓它產生區塊盒。這裡的上限是標籤字型中數字零前進寬度的 14 倍。父層更窄時，標籤還能繼續縮小。",
+      "用 `white-space: nowrap` 讓文字保持單行，再以 `overflow: hidden` 裁掉超出邊緣的部分。最後用 `text-overflow: ellipsis` 要求顯示省略號。逐一移除這三項宣告試試看。分別會看到文字折行、文字跑出框外，以及文字直接被截斷。",
+      "Master CSS 的 `truncate` 一次提供這三項宣告。標籤仍需保留區塊顯示方式和尺寸限制。名稱放得下時，瀏覽器就不會畫出省略號。"
+    ],
+    "cn": [
+      "制作单行标签",
+      "先把文字直接放在标签里。普通行内 span 会沿着文字行延伸，无法用 `max-inline-size` 限制它本身的宽度。让它生成块级盒。这里的上限是标签字体中数字零的字符前进宽度的 14 倍。父级更窄时，标签还能继续缩小。",
+      "用 `white-space: nowrap` 让文字保持单行，再用 `overflow: hidden` 裁掉超出边缘的部分。最后用 `text-overflow: ellipsis` 请求显示省略号。逐一移除这三条声明试试看。分别会看到文字换行、文字跑出框外，以及文字直接被截断。",
+      "Master CSS 的 `truncate` 一次提供这三条声明。标签仍需保留块级显示方式和尺寸限制。名称放得下时，浏览器就不会绘制省略号。"
+    ],
+    "ja": [
+      "1 行のラベルを作る",
+      "ラベルの直下にテキストを置きます。通常のインラインの span は行に沿って広がり、`max-inline-size` で自分の幅を制限できません。ブロックボックスを作るように指定します。ここではラベルのフォントで数字のゼロが占める送り幅の 14 倍が上限です。親がそれより狭いとさらに縮みます。",
+      "`white-space: nowrap` で単語を 1 行に収め、`overflow: hidden` で端を越えた部分を切り取ります。最後に `text-overflow: ellipsis` で省略記号を指定します。宣言を一つずつ外すと、順に、折り返し、枠からのはみ出し、記号のない切れ目を確認できます。",
+      "Master CSS の `truncate` はこの三つの宣言をまとめて指定します。ラベルのブロック表示とサイズの制限も残してください。名前が収まれば記号は表示されません。"
+    ],
+    "ko": [
+      "한 줄 레이블 만들기",
+      "레이블 바로 안에 텍스트를 둡니다. 일반 인라인 span은 줄을 따라 늘어나며 `max-inline-size`로 자체 너비를 제한할 수 없습니다. 블록 상자를 만들도록 지정하세요. 여기서 상한은 레이블 글꼴에서 숫자 0의 전진 너비에 14를 곱한 값입니다. 부모가 더 좁으면 레이블도 더 작아집니다.",
+      "`white-space: nowrap`으로 한 줄을 유지하고 `overflow: hidden`으로 가장자리 밖의 부분을 자릅니다. 마지막으로 `text-overflow: ellipsis`로 말줄임표를 요청합니다. 선언을 하나씩 빼 보면 차례대로 줄이 바뀌고, 텍스트가 넘치고, 기호 없이 잘리는 모습을 볼 수 있습니다.",
+      "Master CSS에서는 `truncate`로 이 세 선언을 함께 적용합니다. 레이블의 블록 표시와 크기 제한도 그대로 두세요. 이름이 들어갈 자리가 충분하면 브라우저는 말줄임표를 그리지 않습니다."
+    ],
+    "th": [
+      "สร้างป้ายกำกับบรรทัดเดียว",
+      "เริ่มด้วยการวางข้อความในป้ายกำกับโดยตรง span แบบอินไลน์ทั่วไปขยายไปตามบรรทัดและใช้ `max-inline-size` จำกัดความกว้างของตัวเองไม่ได้ ให้สร้างกล่องแบบบล็อก ในที่นี้จำกัดความกว้างไว้ที่ 14 เท่าของระยะเลื่อนปากกาเมื่อเขียนเลขศูนย์ในฟอนต์ของป้าย ถ้าองค์ประกอบแม่แคบกว่านั้น ป้ายจะหดลงได้อีก",
+      "ตั้ง `white-space: nowrap` เพื่อเก็บคำไว้บรรทัดเดียว ใช้ `overflow: hidden` ตัดส่วนที่เกินขอบ แล้วใช้ `text-overflow: ellipsis` เพื่อขอให้แสดงจุดไข่ปลา ลองเอาการประกาศออกทีละรายการ จะเห็นข้อความตัดบรรทัด ล้นออกนอกกรอบ และถูกตัดโดยไม่มีเครื่องหมาย ตามลำดับ",
+      "Master CSS รวมการประกาศทั้งสามไว้ใน `truncate` ให้คงการแสดงผลแบบบล็อกและข้อจำกัดขนาดของป้ายไว้ด้วย เมื่อชื่อพอดีกับพื้นที่ เบราว์เซอร์จะไม่วาดจุดไข่ปลา"
+    ],
+    "css": ".station {\n  display: block;\n  max-inline-size: 14ch;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}",
+    "html": "<span class=\"station\">Southbank Railway Station</span>",
+    "classes": "truncate"
+  },
+  {
+    "id": "row-and-label",
+    "en": [
+      "Find the box that owns the line",
+      "A row has an icon, a two-line description and a button. Only the first line of the description should shorten. Putting an ellipsis on the flex container cannot mark overflow inside its child’s line. Inspect the element with the name in it. That element needs its own clipping and marker rules. The date beneath it should be free to wrap.",
+      "The description also has a second job. As a flex item with a content-based automatic minimum size, it can insist on enough space for the entire name. In that case the button moves out of view while the name still fits its own box. Give the description `min-inline-size: 0` to let it yield space to the button. Set the ellipsis on the name inside it.",
+      "Narrow the row. The button should remain available, the date may take more lines, and only the name should show a marker."
+    ],
+    "tw": [
+      "找出文字行所在的盒子",
+      "一列中有圖示、兩行說明和一顆按鈕。你只想縮短說明的第一行。在 Flex 容器設定省略號，無法標出子元素文字行內的溢位。請檢查放名稱的元素，裁切與省略號規則應設在它本身。下方的日期仍可自由折行。",
+      "說明區還有另一項任務。它是 Flex 項目，自動最小尺寸若以內容為準，就可能堅持保留足以顯示整個名稱的空間。這時按鈕被擠出畫面，名稱在自己的盒子裡卻仍放得下。給說明區 `min-inline-size: 0`，讓它能縮小，騰出按鈕所需的空間。省略號則設在裡面的名稱上。",
+      "縮窄整列。按鈕應該仍能使用，日期可以多占幾行，只有名稱會顯示省略號。"
+    ],
+    "cn": [
+      "找到文字行所在的盒子",
+      "一行中有图标、两行说明和一个按钮。你只想缩短说明的第一行。在弹性容器上设置省略号，无法标出子元素文字行内的溢出。请检查放名称的元素，裁剪和省略号规则应设在它本身。下方的日期仍可以自由换行。",
+      "说明区还有另一项任务。它是弹性项，自动最小尺寸如果取决于内容，就可能坚持保留足以显示整个名称的空间。这时按钮被挤出屏幕，名称在自己的盒子里却仍放得下。给说明区设置 `min-inline-size: 0`，让它能缩小，腾出按钮所需的空间。省略号则设置在里面的名称上。",
+      "缩窄整行。按钮应该仍能使用，日期可以多占几行，只有名称会显示省略号。"
+    ],
+    "ja": [
+      "行を作るボックスを特定する",
+      "アイコン、2 行の説明、ボタンが横に並び、説明の最初の行だけを短くしたいとします。フレックスコンテナーに省略記号を設定しても、子の中の行で起きるはみ出しには表示されません。名前を入れた要素を調べ、その要素自体に切り取りと記号の規則を設定します。下の日付は折り返せるようにしておきます。",
+      "説明欄にはもう一つ役割があります。フレックスアイテムとして内容に基づく自動最小サイズが働くと、名前全体を表示できる幅を要求することがあります。ボタンが画面外に押し出されても、名前は自分の枠に収まったままです。説明欄に `min-inline-size: 0` を指定して、ボタンに場所を譲れるようにします。省略記号は中の名前に設定します。",
+      "行の幅を狭めて確認します。ボタンは使えるままで、日付は複数行になっても、記号が付くのは名前だけです。"
+    ],
+    "ko": [
+      "텍스트 줄을 만드는 상자 찾기",
+      "한 행에 아이콘, 두 줄 설명, 버튼이 있고 설명의 첫 줄만 줄이고 싶다고 가정합니다. 플렉스 컨테이너에 말줄임표를 설정해도 자식 내부의 줄에서 넘친 텍스트에는 표시되지 않습니다. 이름을 담은 요소를 찾아 그 요소에 잘림과 말줄임표 규칙을 설정합니다. 아래의 날짜는 자유롭게 줄을 바꿀 수 있어야 합니다.",
+      "설명 영역에는 또 다른 역할이 있습니다. 이 플렉스 항목의 자동 최소 크기가 콘텐츠를 기준으로 정해지면 이름 전체가 보일 만큼 공간을 요구할 수 있습니다. 그러면 버튼이 화면 밖으로 밀려나도 이름은 자기 상자 안에 들어갑니다. 설명 영역에 `min-inline-size: 0`을 주어 버튼에 공간을 양보할 수 있게 하세요. 말줄임표는 그 안에 있는 이름에 설정합니다.",
+      "행을 좁혀 보세요. 버튼은 계속 사용할 수 있고, 날짜는 여러 줄이 될 수 있으며, 말줄임표는 이름에만 보여야 합니다."
+    ],
+    "th": [
+      "หากล่องที่สร้างบรรทัดข้อความ",
+      "แถวหนึ่งมีไอคอน คำอธิบายสองบรรทัด และปุ่ม คุณต้องการย่อเฉพาะบรรทัดแรกของคำอธิบาย การตั้งจุดไข่ปลาบนคอนเทนเนอร์เฟล็กซ์ไม่สามารถแสดงเครื่องหมายสำหรับข้อความที่ล้นบรรทัดภายในองค์ประกอบลูกได้ ตรวจองค์ประกอบที่มีชื่ออยู่ข้างในแล้วตั้งกฎการตัดและเครื่องหมายที่องค์ประกอบนั้น ให้วันที่ด้านล่างยังตัดบรรทัดได้ตามปกติ",
+      "ส่วนคำอธิบายยังมีอีกหน้าที่ ในฐานะรายการเฟล็กซ์ที่มีขนาดต่ำสุดอัตโนมัติอิงตามเนื้อหา ส่วนนี้อาจขอพื้นที่พอแสดงชื่อทั้งหมด ปุ่มจึงถูกดันพ้นหน้าจอทั้งที่ชื่อยังพอดีกับกล่องของตัวเอง ตั้ง `min-inline-size: 0` ให้ส่วนคำอธิบายหดเพื่อเหลือที่ให้ปุ่ม แล้วตั้งจุดไข่ปลาที่ชื่อด้านใน",
+      "ลองลดความกว้างของแถว ปุ่มควรยังใช้งานได้ วันที่อาจมีหลายบรรทัด และควรเห็นเครื่องหมายเฉพาะที่ชื่อ"
+    ],
+    "css": ".record {\n  display: flex;\n  align-items: center;\n  gap: 0.5rem;\n  max-inline-size: 21rem;\n}\n\n.description {\n  flex: 1;\n  min-inline-size: 0;\n}\n\n.description strong {\n  display: block;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}",
+    "html": "<div class=\"record\">\n  <span aria-hidden=\"true\">◇</span>\n  <div class=\"description\">\n    <strong>Coastal wildlife observation notes</strong>\n    <time datetime=\"2026-05-08\">Friday 8 May 2026</time>\n  </div>\n  <button type=\"button\">Open</button>\n</div>",
+    "source": "https://www.w3.org/TR/css-flexbox-1/#min-size-auto"
+  },
+  {
+    "id": "file-extensions",
+    "en": [
+      "Keep the extension visible",
+      "Imagine choosing between two exports with the same long name. One ends in `.csv`, the other in `.pdf`. Hiding the only difference makes the list difficult to use. Separate the stem and the extension in the markup. Give only the stem permission to shrink and keep the extension next to it.",
+      "The example uses a monospace font. Both `.csv` and `.pdf` occupy four cells, so `calc(100% - 4ch)` limits the stem to the space left over. As an `inline-block` it uses only the width it needs. In a wide parent, lower the row limit from `26ch` to `18ch`. The dot stays next to the name, but now the stem and its ellipsis share just fourteen cells.",
+      "Keep the two `span` elements adjacent on the same line. Select the whole name and paste it into a text editor. You should get `ticket-sales-august.csv` with no extra spaces or line breaks. If you need to preserve `.tar.gz`, reserve `7ch` for it. Check the actual suffix width if you switch to a proportional font."
+    ],
+    "tw": [
+      "保留副檔名",
+      "兩個匯出檔案有相同的長檔名，一個以 `.csv` 結尾，另一個是 `.pdf`。隱藏唯一的差異會讓清單難以使用。在標記中將主檔名和副檔名分開，只讓主檔名縮小，副檔名緊跟在旁邊。",
+      "範例使用等寬字型，`.csv` 和 `.pdf` 都占四格。`calc(100% - 4ch)` 用剩餘的寬度限制主檔名。把主檔名設為 `inline-block`，它就只占所需的寬度。在夠寬的父層裡，把這列的寬度上限從 `26ch` 調低至 `18ch`。句點仍緊接在檔名後面，但主檔名和省略號合計只剩十四格。",
+      "讓兩個 `span` 在同一行緊鄰。選取整個檔名，貼到文字編輯器，應該會得到 `ticket-sales-august.csv`，不會多出空格或換行。若要保留 `.tar.gz`，就得替它預留 `7ch`。換成比例字型時，請重新量出副檔名的實際寬度。"
+    ],
+    "cn": [
+      "保留扩展名",
+      "两个导出文件有相同的长文件名，一个以 `.csv` 结尾，另一个是 `.pdf`。隐藏唯一的差异会让列表难以使用。在标记中将主文件名和扩展名分开，只让主文件名收缩，扩展名紧跟在旁边。",
+      "示例使用等宽字体，`.csv` 和 `.pdf` 都占四格。`calc(100% - 4ch)` 用剩余宽度限制主文件名。将主文件名设为 `inline-block`，它就只占所需的宽度。在足够宽的父级中，将这一行的宽度上限从 `26ch` 降至 `18ch`。点号仍紧跟在文件名后面，但主文件名和省略号合计只剩十四格。",
+      "让两个 `span` 在同一行紧挨着。选中整个文件名，粘贴到文本编辑器，应该能得到 `ticket-sales-august.csv`，不会多出空格或换行。如果要保留 `.tar.gz`，就得为它预留 `7ch`。换用非等宽字体时，请重新测量扩展名的实际宽度。"
+    ],
+    "ja": [
+      "拡張子を残す",
+      "同じ長い名前の書き出しファイルが二つあり、末尾だけが `.csv` と `.pdf` で違うとします。唯一の違いを隠すと一覧から選びにくくなります。マークアップで名前の本体と拡張子を分け、本体だけが縮むようにして、そのすぐ後ろに拡張子を置きます。",
+      "この例は等幅フォントなので、`.csv` も `.pdf` も 4 マス分です。`calc(100% - 4ch)` で残りの幅を本体の上限とします。`inline-block` にした本体は必要なだけ幅を取ります。親の幅を十分に取り、行の幅の上限を `26ch` から `18ch` に下げてみてください。ピリオドは名前のすぐ後ろに続きますが、本体と省略記号に使える幅は合わせて 14 マスになります。",
+      "二つの `span` は同じ行に隙間なく並べます。名前全体を選択してテキストエディターに貼り付け、余分な空白や改行のない `ticket-sales-august.csv` になるか確認します。`.tar.gz` を残すには `7ch` を確保します。プロポーショナルフォントに変えるときは拡張子の実際の幅を測ってください。"
+    ],
+    "ko": [
+      "확장자 남기기",
+      "이름이 똑같이 긴 두 내보내기 파일 중 하나는 `.csv`, 다른 하나는 `.pdf`로 끝납니다. 유일한 차이를 숨기면 목록에서 고르기 어렵습니다. 마크업에서 이름 본문과 확장자를 분리하세요. 본문만 줄어들 수 있게 하고 확장자는 바로 옆에 둡니다.",
+      "예제의 고정폭 글꼴에서는 `.csv`와 `.pdf` 모두 네 칸을 차지합니다. `calc(100% - 4ch)`로 남은 너비를 이름 본문의 상한으로 지정합니다. `inline-block`으로 만든 본문은 필요한 너비만 차지합니다. 부모 요소를 넉넉히 넓힌 뒤 행의 너비 상한을 `26ch`에서 `18ch`로 줄여 보세요. 점은 여전히 이름 바로 뒤에 붙지만 본문과 말줄임표가 함께 쓸 공간은 열네 칸으로 줄어듭니다.",
+      "두 `span`을 같은 줄에 공백 없이 붙여 두세요. 파일 이름 전체를 선택해 텍스트 편집기에 붙여 넣어 봅니다. 여분의 공백이나 줄바꿈 없이 `ticket-sales-august.csv`가 나와야 합니다. `.tar.gz`를 남기려면 `7ch`를 확보하세요. 가변폭 글꼴로 바꾼다면 확장자의 실제 너비를 측정하세요."
+    ],
+    "th": [
+      "เก็บนามสกุลไฟล์ไว้",
+      "ลองนึกถึงไฟล์ส่งออกสองไฟล์ที่ชื่อยาวเหมือนกัน ไฟล์หนึ่งลงท้ายด้วย `.csv` อีกไฟล์ลงท้ายด้วย `.pdf` ถ้าซ่อนจุดต่างเพียงจุดเดียวนี้ การเลือกจากรายการจะยากขึ้น แยกส่วนชื่อกับนามสกุลในมาร์กอัป ให้หดได้เฉพาะส่วนชื่อและวางนามสกุลติดกัน",
+      "ตัวอย่างใช้ฟอนต์ความกว้างคงที่ `.csv` และ `.pdf` จึงใช้พื้นที่อย่างละสี่ช่อง ใช้ `calc(100% - 4ch)` เพื่อจำกัดความกว้างของส่วนชื่อไว้เท่าพื้นที่ที่เหลือ เมื่อกำหนดเป็น `inline-block` ส่วนชื่อจะใช้ความกว้างเท่าที่จำเป็น ลองขยายองค์ประกอบแม่ให้กว้างพอแล้วลดความกว้างสูงสุดของแถวจาก `26ch` เป็น `18ch` จุดยังติดท้ายชื่อ แต่ส่วนชื่อกับจุดไข่ปลามีที่รวมกันเพียงสิบสี่ช่อง",
+      "วาง `span` ทั้งสองติดกันในบรรทัดเดียว เลือกชื่อไฟล์ทั้งชื่อแล้ววางในโปรแกรมแก้ไขข้อความ ควรได้ `ticket-sales-august.csv` โดยไม่มีช่องว่างหรือการขึ้นบรรทัดใหม่เกินมา หากต้องเก็บ `.tar.gz` ไว้ ให้เผื่อ `7ch` ถ้าเปลี่ยนเป็นฟอนต์ที่ตัวอักษรกว้างไม่เท่ากัน ให้วัดความกว้างจริงของนามสกุลอีกครั้ง"
+    ],
+    "css": ".file {\n  max-inline-size: 26ch;\n  font-family: monospace;\n  white-space: nowrap;\n}\n\n.stem {\n  display: inline-block;\n  max-inline-size: calc(100% - 4ch);\n  overflow: hidden;\n  text-overflow: ellipsis;\n  vertical-align: top;\n}",
+    "html": "<div class=\"file\">\n  <span class=\"stem\">ticket-sales-august</span><span class=\"extension\">.csv</span>\n</div>"
+  },
+  {
+    "id": "reading-direction",
+    "en": [
+      "Which end gets the ellipsis?",
+      "For a horizontal line in a left-to-right block the marker appears at the right edge. Change the block’s base direction to right-to-left and its inline end is on the left. The browser removes content at that visual edge. In a sentence containing both Arabic words and an English reference, that can differ from deleting characters from the end of the source string.",
+      "If a person supplies the title and the language is unknown, `dir=\"auto\"` on the title lets HTML determine a base direction from the text. Test the two sample lines. A shared interface language alone cannot tell you which edge each title needs. In a vertical writing mode, check the top and bottom edges instead."
+    ],
+    "tw": [
+      "省略號出現在哪一端？",
+      "在由左至右的水平書寫區塊中，省略號會出現在右緣。把區塊的基本方向改成由右至左，行內結尾就在左邊。瀏覽器從畫面上那一端隱藏內容。當句子同時含有阿拉伯文和英文編號時，結果可能和直接刪除原始字串末尾的字元不同。",
+      "如果標題由使用者提供，且無法預先得知語言，在標題上設定 `dir=\"auto\"`，HTML 就能從文字判斷基本方向。試試範例中的兩行。光靠共用的介面語言，無法判斷每個標題該在哪一端顯示省略號。使用直排書寫模式時，請檢查上下邊緣。"
+    ],
+    "cn": [
+      "省略号出现在哪一端？",
+      "在从左到右的水平书写块中，省略号会出现在右边缘。把块的基本方向改成从右到左，行内末端就在左边。浏览器从视觉上的这一端隐藏内容。当句子同时包含阿拉伯文和英文编号时，结果可能跟直接删除原始字符串末尾的字符不同。",
+      "如果标题由用户提供，且无法预先得知语言，在标题上设置 `dir=\"auto\"`，HTML 就能从文字判断基本方向。试试示例中的两行。仅凭共用的界面语言，无法判断每个标题该在哪一端显示省略号。使用竖排书写模式时，请检查上下边缘。"
+    ],
+    "ja": [
+      "どちらの端に記号が付くか",
+      "横書きで左から右に読むブロックでは記号が右端に付きます。ブロックの基本方向を右から左に変えると、インラインの終端は左側です。ブラウザーは見た目のその端で内容を隠します。アラビア語の文に英字の番号が入る場合などは、元の文字列の末尾から文字を削った結果と異なることがあります。",
+      "利用者が入力するタイトルの言語が事前に分からないなら、タイトルに `dir=\"auto\"` を付けて HTML が文字列から基本方向を決められるようにします。例の 2 行を試してください。共通の表示言語だけでは、個々のタイトルのどちら側に記号が必要か判断できません。縦書きでは上下の端を確認します。"
+    ],
+    "ko": [
+      "어느 쪽에 말줄임표가 붙을까?",
+      "가로쓰기에서 왼쪽에서 오른쪽으로 읽는 블록은 오른쪽 가장자리에 표시가 붙습니다. 블록의 기본 방향을 오른쪽에서 왼쪽으로 바꾸면 인라인 끝은 왼쪽입니다. 브라우저는 화면상 그 끝에서 내용을 숨깁니다. 아랍어 문장에 영문 참조 번호가 섞여 있으면 원래 문자열의 끝에서 문자를 삭제한 결과와 다를 수 있습니다.",
+      "사용자가 입력한 제목의 언어를 미리 알 수 없다면 제목에 `dir=\"auto\"`를 설정해 HTML이 내용으로 기본 방향을 결정하도록 합니다. 두 예시 줄을 시험해 보세요. 공통으로 쓰는 인터페이스 언어만으로 각 제목에 필요한 방향을 결정할 수 없습니다. 세로쓰기 모드에서는 위아래 가장자리를 확인합니다."
+    ],
+    "th": [
+      "จุดไข่ปลาอยู่ด้านไหน",
+      "บรรทัดแนวนอนในบล็อกที่อ่านจากซ้ายไปขวาจะแสดงเครื่องหมายที่ขอบขวา เมื่อเปลี่ยนทิศทางหลักของบล็อกเป็นขวาไปซ้าย ปลายแนวอินไลน์จะอยู่ทางซ้าย เบราว์เซอร์ซ่อนเนื้อหาตรงขอบนั้นตามที่เห็นบนจอ ในประโยคที่มีทั้งคำภาษาอาหรับและรหัสภาษาอังกฤษ ผลอาจต่างจากการลบอักขระท้ายสตริงต้นฉบับ",
+      "หากผู้ใช้ป้อนชื่อเรื่องเองและไม่ทราบภาษาล่วงหน้า ให้ตั้ง `dir=\"auto\"` ที่ชื่อเรื่องเพื่อให้ HTML กำหนดทิศทางหลักจากข้อความ ลองทดสอบทั้งสองบรรทัด ภาษาของอินเทอร์เฟซเพียงอย่างเดียวไม่เพียงพอจะบอกว่าแต่ละชื่อเรื่องต้องใช้ขอบใด ในโหมดการเขียนแนวตั้ง ให้ตรวจขอบบนและล่างแทน"
+    ],
+    "css": ".subject {\n  inline-size: 12ch;\n  overflow: hidden;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}",
+    "html": "<p class=\"subject\" dir=\"auto\">Booking details for AX39</p>\n<p class=\"subject\" dir=\"auto\" lang=\"ar\">تفاصيل الحجز للرحلة AX39</p>",
+    "source": "https://www.w3.org/TR/css-overflow-3/#text-overflow-examples"
+  },
+  {
+    "id": "cropped-lines",
+    "en": [
+      "Why a clipped paragraph has no marker",
+      "A card fits two lines of its summary. A third line exists below them, hidden by a fixed height. Every word fits inside its own line. The overflow is in the direction that lines stack, so `text-overflow` has no line end to mark. Making the card shorter can even slice through the second line without producing any dots.",
+      "Remove the fixed height first. If the missing text comes back below the second line, decide whether the card can grow. For a compact preview with a firm line budget, look at line clamping and provide a way to read the complete summary. Adding `nowrap` would collapse this design to a single line and discard the useful second line as well."
+    ],
+    "tw": [
+      "段落被裁掉，為何沒有省略號？",
+      "卡片只能顯示兩行摘要。第三行在下方，被固定高度擋住。每個詞都放得進所在的行。溢位發生在各行堆疊的方向，`text-overflow` 找不到要標示的行尾。繼續縮短卡片甚至會切到第二行，仍看不到省略號。",
+      "先移除固定高度。如果缺少的文字在第二行下方重現，再決定能否讓卡片增高。若精簡預覽確實有行數限制，可以考慮限制顯示行數的功能，並提供閱讀完整摘要的方式。加上 `nowrap` 會讓整段只剩一行，連有用的第二行也無法顯示。"
+    ],
+    "cn": [
+      "段落被裁掉，为什么没有省略号？",
+      "卡片只能显示两行摘要。第三行在下方，被固定高度挡住。每个词都放得进所在的行。溢出发生在各行堆叠的方向，`text-overflow` 找不到需要标示的行尾。继续缩短卡片甚至会切到第二行，仍然看不到省略号。",
+      "先移除固定高度。如果缺少的文字在第二行下方重新出现，再决定能否让卡片增高。若精简预览确实有行数限制，可以考虑限制显示行数的功能，并提供阅读完整摘要的方式。加上 `nowrap` 会让整段只剩一行，连有用的第二行也无法显示。"
+    ],
+    "ja": [
+      "段落が切れても記号が付かない理由",
+      "カードには要約が 2 行入ります。その下の 3 行目は固定した高さに隠れています。各単語はそれぞれの行に収まり、はみ出しているのは行を積み重ねる方向です。`text-overflow` が記号を付ける行末はありません。さらに高さを縮めると、記号がないまま 2 行目の途中で切れることさえあります。",
+      "まず高さの固定を外します。2 行目の下に隠れた文章が戻ったら、カードを伸ばせるか検討します。短いプレビューで行数を決める必要がある場合は、表示行数を制限する機能を検討し、要約の全文を読める手段も用意してください。`nowrap` を加えると 1 行になり、使えるはずの 2 行目まで失われます。"
+    ],
+    "ko": [
+      "문단을 잘라도 말줄임표가 없는 이유",
+      "카드에 요약이 두 줄 들어갑니다. 그 아래의 셋째 줄은 고정 높이 때문에 가려집니다. 각 단어는 자기 줄에 들어갑니다. 줄이 쌓이는 방향으로 넘쳤으니 `text-overflow`가 표시할 줄 끝이 없습니다. 카드를 더 낮추면 아무 표시 없이 두 번째 줄 중간이 잘릴 수도 있습니다.",
+      "먼저 고정 높이를 제거합니다. 둘째 줄 아래에 사라진 글이 돌아오면 카드를 늘려도 될지 결정하세요. 미리 보기를 정해진 줄 수로 제한해야 한다면 줄 수 제한 기능을 검토하고 요약 전체를 읽을 방법을 제공합니다. `nowrap`을 추가하면 한 줄만 남으므로 유용한 두 번째 줄까지 잃게 됩니다."
+    ],
+    "th": [
+      "ทำไมย่อหน้าที่ถูกตัดจึงไม่มีเครื่องหมาย",
+      "การ์ดแสดงข้อความสรุปได้สองบรรทัด บรรทัดที่สามอยู่ถัดลงไปและถูกซ่อนด้วยความสูงคงที่ ทุกคำพอดีกับบรรทัดของตัวเอง ส่วนที่ล้นอยู่ในทิศที่เรียงบรรทัดต่อกัน จึงไม่มีปลายบรรทัดให้ `text-overflow` ใส่เครื่องหมาย ลดความสูงลงอีกอาจตัดผ่านกลางบรรทัดที่สองโดยยังไม่มีจุดไข่ปลาเลย",
+      "ลองเอาความสูงคงที่ออกก่อน หากข้อความกลับมาใต้บรรทัดที่สอง ให้ตัดสินใจว่าการ์ดขยายได้หรือไม่ ถ้าตัวอย่างย่อต้องแสดงไม่เกินจำนวนบรรทัดที่กำหนด ให้พิจารณาใช้การจำกัดจำนวนบรรทัดและมีทางให้อ่านสรุปทั้งหมด การเพิ่ม `nowrap` จะเหลือเพียงบรรทัดเดียว ทำให้เสียบรรทัดที่สองซึ่งยังมีประโยชน์ไปด้วย"
+    ]
+  },
+  {
+    "id": "open-to-read",
+    "en": [
+      "Let people read the full name",
+      "A marker tells someone that part of the name is missing. It gives them no control to reveal the rest. In a document picker, making the full name available only while a pointer hovers over it leaves people using touch or a keyboard without a dependable way to compare files.",
+      "Use a native disclosure when the row already has more information to show. Put the complete name in its summary. Limit the inner span so that the disclosure triangle keeps its space. In the open state, allow the name to wrap, including within a long reference. The original name is present only once.",
+      "Tap the summary to open the row. Close it, focus the summary and press Space to open it again. Check that the name can grow to several lines with enlarged text and that the size and date below it remain visible."
+    ],
+    "tw": [
+      "讓讀者查看完整名稱",
+      "省略號告訴讀者有部分名稱沒顯示，卻沒有提供展開的操作。在文件選擇器中，若只有指標停留時才能看到完整名稱，使用觸控或鍵盤的人就難以確實比對檔案。",
+      "若這列本來就有更多資訊可顯示，可用原生的展開元件。將完整名稱放在摘要裡，限制內層 span 的寬度，替展開用的三角形保留空間。展開後允許名稱折行，即使很長的編號也能從中斷行。原始名稱只需放一次。",
+      "先輕觸摘要展開這列。收合後，讓摘要取得焦點，再按空白鍵展開。放大文字，確認名稱可延伸到多行，下面的大小與日期都還看得到。"
+    ],
+    "cn": [
+      "让读者查看完整名称",
+      "省略号告诉读者有部分名称没显示，却没有提供展开的操作。在文档选择器中，如果只有指针悬停时才能看到完整名称，使用触控或键盘的人就难以可靠地对比文件。",
+      "如果这一行本来就有更多信息可显示，可以用原生的展开组件。把完整名称放在摘要里，限制内层 span 的宽度，为展开用的三角形留出空间。展开后允许名称换行，即使很长的编号也能从中断开。原始名称只需放一次。",
+      "先轻触摘要展开这一行。折叠后，让摘要获得焦点，再按空格键展开。放大文字，确认名称可占用多行，下面的大小与日期都还能看到。"
+    ],
+    "ja": [
+      "名前全体を読めるようにする",
+      "記号からは名前の一部が隠れていると分かりますが、続きを表示する操作はできません。ファイルを選ぶ画面で、ポインターを重ねたときしか名前の全体が見えないと、タッチやキーボードで操作する人は確実に比較できません。",
+      "行にほかの情報もある場合は HTML 標準の開閉要素を使えます。要約に完全な名前を入れます。内側の span の幅を制限して開閉用の三角形の場所を空けます。開いている間は名前を折り返せるようにし、長い番号の途中でも折り返しを許可します。名前を記述するのは一度だけです。",
+      "要約をタップして行を開きます。一度閉じてから要約にフォーカスを移し、スペースキーでもう一度開きます。文字を拡大したときに名前が複数行に伸び、その下のサイズや日付も読めることを確認します。"
+    ],
+    "ko": [
+      "전체 이름을 읽을 수 있게 하기",
+      "말줄임표는 이름의 일부가 보이지 않는다는 사실을 알려 주지만 나머지를 표시하는 기능은 없습니다. 문서 선택 창에서 포인터를 올릴 때만 전체 이름을 보여 주면 터치나 키보드로 조작하는 사람은 파일을 확실하게 비교하기 어렵습니다.",
+      "행에 더 표시할 정보가 있다면 HTML의 기본 펼침 요소를 사용합니다. 요약에 전체 이름을 넣고 안쪽 span의 너비를 제한해 펼침 삼각형의 자리를 남겨 두세요. 펼친 상태에서는 긴 참조 번호 중간까지 포함해 이름의 줄바꿈을 허용합니다. 원래 이름은 한 번만 넣습니다.",
+      "요약을 탭해 행을 펼칩니다. 접은 다음 요약에 포커스를 두고 스페이스 키로 다시 펼쳐 보세요. 글자를 키웠을 때 이름이 여러 줄로 늘어나고 아래의 크기와 날짜도 계속 보이는지 확인하세요."
+    ],
+    "th": [
+      "เปิดอ่านชื่อเต็มได้",
+      "เครื่องหมายบอกว่ามีบางส่วนของชื่อถูกซ่อน แต่ใช้เปิดดูส่วนที่เหลือไม่ได้ หากตัวเลือกเอกสารแสดงชื่อเต็มเฉพาะตอนชี้เมาส์ ผู้ที่ใช้หน้าจอสัมผัสหรือแป้นพิมพ์จะเปรียบเทียบไฟล์ได้ยาก",
+      "ถ้าแถวนั้นมีข้อมูลอื่นให้ดูอยู่แล้ว ใช้องค์ประกอบเปิดปิดรายละเอียดของ HTML ใส่ชื่อเต็มในส่วนสรุป จำกัดความกว้างของ span ด้านในเพื่อเหลือที่ให้สามเหลี่ยมเปิดปิด เมื่อเปิดแล้วให้ชื่อตัดบรรทัดได้ รวมถึงภายในรหัสอ้างอิงยาว ระบุชื่อจริงเพียงครั้งเดียว",
+      "แตะส่วนสรุปเพื่อเปิดแถว ปิดแถวแล้วย้ายโฟกัสไปที่ส่วนสรุป กดแป้นเว้นวรรคเพื่อเปิดอีกครั้ง เมื่อขยายตัวอักษร ตรวจว่าชื่อขยายได้หลายบรรทัดและยังเห็นขนาดกับวันที่ด้านล่าง"
+    ],
+    "css": ".document {\n  max-inline-size: 22ch;\n}\n\n.document summary span {\n  display: inline-block;\n  max-inline-size: calc(100% - 2em);\n  vertical-align: top;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.document[open] summary span {\n  white-space: normal;\n  overflow-wrap: anywhere;\n}",
+    "html": "<details class=\"document\">\n  <summary>\n    <span>Coastal survey photographs 27100905.zip</span>\n  </summary>\n  <p>8 MB · 7 May 2026</p>\n</details>",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details"
+  },
+  {
+    "id": "measure-overflow",
+    "en": [
+      "Measure the label before changing CSS",
+      "For horizontal text, select the label in developer tools and compare its `scrollWidth` with its `clientWidth`. A content width of 246 pixels in a visible area of 150 pixels confirms horizontal overflow. Both measurements include padding. Keep icons and decorative generated content out of this test because they can also contribute to the measured width.",
+      "These numbers tell you whether content extends past the box. They cannot tell you that a marker was painted. If the content is wider and you still see the full text beyond the border, inspect `overflow` on that label. If the two numbers match but a parent is clipping the row, inspect the width of the parent and the minimum size of the label.",
+      "Repeat after the intended font loads. A change in letter widths can alter where the text ends without changing any of those CSS declarations."
+    ],
+    "tw": [
+      "改 CSS 前先量標籤",
+      "對水平文字，在開發者工具中選取標籤，比較它的 `scrollWidth` 與 `clientWidth`。若內容寬 246 像素，可見區只有 150 像素，就能確認有水平溢位。兩項量測都包含內距。測試時先排除圖示與裝飾用的生成內容，它們也會影響量到的寬度。",
+      "這兩個數字能告訴你內容是否超出盒子，無法證實省略號已經畫出來。若內容較寬，邊框外卻還能看到全文，請檢查該標籤的 `overflow`。若數字相同，父層卻裁掉了這列的一部分，請檢查父層寬度與標籤最小尺寸。",
+      "等指定字型載入後再量一次。即使 CSS 宣告不變，字寬的差異也可能改變文字結束的位置。"
+    ],
+    "cn": [
+      "改 CSS 前先测量标签",
+      "对于水平文字，在开发者工具中选中标签，比较它的 `scrollWidth` 和 `clientWidth`。如果内容宽 246 像素，可见区域只有 150 像素，就能确认有水平溢出。两项测量都包含内边距。测试时先排除图标和装饰用的生成内容，它们也会影响测得的宽度。",
+      "这两个数字能告诉你内容是否超出盒子，无法证实省略号已经绘制出来。若内容较宽，边框外却还能看到全文，请检查该标签的 `overflow`。若数字相同，父级却裁掉了这一行的一部分，请检查父级宽度和标签的最小尺寸。",
+      "等指定字体加载后再量一次。即使 CSS 声明不变，字宽的差异也可能改变文字结束的位置。"
+    ],
+    "ja": [
+      "CSS を変える前に幅を測る",
+      "横書きの場合、開発者ツールでラベルを選び、`scrollWidth` と `clientWidth` を比べます。表示幅 150 ピクセルに対して内容が 246 ピクセルあれば、水平方向にはみ出しています。どちらの値もパディングを含みます。アイコンや装飾用の生成コンテンツも幅に影響するので、検証中は外します。",
+      "この二つの数値で枠を越えたかは分かりますが、記号が描かれたかまでは分かりません。内容のほうが広く、枠外まで全文が見える場合はラベルの `overflow` を確認します。数値が同じで親が行を切り取っている場合は、親の幅とラベルの最小サイズを調べます。",
+      "指定したフォントの読み込み後にもう一度測ります。CSS の宣言が変わらなくても文字幅の違いで末尾の位置は変わります。"
+    ],
+    "ko": [
+      "CSS를 바꾸기 전에 레이블 측정하기",
+      "가로쓰기라면 개발자 도구에서 레이블을 선택하고 `scrollWidth`와 `clientWidth`를 비교합니다. 보이는 영역은 150픽셀인데 내용이 246픽셀이라면 가로로 넘친 상태입니다. 두 값 모두 안쪽 여백을 포함합니다. 아이콘과 장식용으로 생성한 콘텐츠도 너비에 영향을 주므로 테스트에서는 빼 두세요.",
+      "이 숫자들로 내용이 상자를 벗어났는지는 알 수 있지만 말줄임표가 그려졌는지는 알 수 없습니다. 내용이 더 넓은데도 테두리 밖까지 전체 텍스트가 보인다면 레이블의 `overflow`를 확인하세요. 두 값이 같은데 부모가 행을 자른다면 부모 너비와 레이블의 최소 크기를 확인합니다.",
+      "지정한 글꼴이 로드된 뒤 다시 측정하세요. CSS 선언이 그대로여도 글자 너비가 바뀌면 텍스트가 끝나는 위치가 달라집니다."
+    ],
+    "th": [
+      "วัดป้ายกำกับก่อนเปลี่ยน CSS",
+      "สำหรับข้อความแนวนอน เลือกป้ายในเครื่องมือสำหรับนักพัฒนาแล้วเปรียบเทียบ `scrollWidth` กับ `clientWidth` ถ้าเนื้อหากว้าง 246 พิกเซลในพื้นที่ที่มองเห็นได้ 150 พิกเซล แสดงว่าล้นแนวนอน ทั้งสองค่ารวมระยะขอบใน ให้นำไอคอนและเนื้อหาตกแต่งที่สร้างด้วย CSS ออกจากการทดสอบ เพราะอาจมีผลต่อความกว้างที่วัดได้ด้วย",
+      "ตัวเลขทั้งสองบอกว่าเนื้อหาเกินกล่องหรือไม่ แต่บอกไม่ได้ว่ามีการวาดเครื่องหมายหรือยัง ถ้าเนื้อหากว้างกว่าและยังเห็นข้อความเต็มเลยเส้นขอบออกไป ให้ตรวจ `overflow` ของป้ายนั้น หากสองค่าเท่ากันแต่องค์ประกอบแม่ตัดบางส่วนของแถว ให้ตรวจความกว้างขององค์ประกอบแม่และขนาดต่ำสุดของป้าย",
+      "วัดอีกครั้งเมื่อโหลดฟอนต์ที่ต้องการแล้ว ความกว้างตัวอักษรที่เปลี่ยนไปอาจทำให้ตำแหน่งสิ้นสุดข้อความเปลี่ยนได้แม้ไม่ได้เปลี่ยนการประกาศ CSS"
+    ],
+    "source": "https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollWidth"
+  }
+]

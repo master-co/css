@@ -1,0 +1,198 @@
+[
+  {
+    "id": "offset-math",
+    "en": [
+      "Multiply the size difference by the percentage",
+      "The source is `240px` by `100px`. With `object-fit: cover` in a `120px` by `100px` frame, its height already fits, so it keeps its original size. The horizontal difference is `120px − 240px = −120px`. Multiply that difference by the horizontal position to find the offset of the image’s left edge from the frame’s left edge.",
+      "At `50%` the image begins at `−60px`. Its center line at `120px` lands at `60px` in the frame. The circle’s center at `210px` lands at `150px`, outside the visible area. Moving to `100%` shifts the image another `60px` left. The circle now sits at `90px`, fully visible."
+    ],
+    "tw": [
+      "用尺寸差乘以百分比",
+      "原圖寬 `240px`、高 `100px`，放進寬 `120px`、高 `100px` 的框並套用 `object-fit: cover`。高度剛好符合，所以圖片維持原尺寸。橫向尺寸差為 `120px − 240px = −120px`。將這個差乘以水平位置的百分比，就能算出圖片左緣相對於外框左緣的位移。",
+      "設為 `50%` 時，圖片從 `−60px` 開始。原本位於 `120px` 的中線落在框內的 `60px` 處。原本位於 `210px` 的圓心則落在 `150px` 處，超出可見範圍。改成 `100%`，圖片再往左移 `60px`。圓心現在位於 `90px` 處，整個圓都看得見。"
+    ],
+    "cn": [
+      "用尺寸差乘以百分比",
+      "原图宽 `240px`、高 `100px`，放入宽 `120px`、高 `100px` 的框并应用 `object-fit: cover`。高度刚好符合，所以图片保持原尺寸。横向尺寸差为 `120px − 240px = −120px`。将这个差乘以水平位置的百分比，就能算出图片左边缘相对外框左边缘的偏移量。",
+      "设为 `50%` 时，图片从 `−60px` 开始。原本位于 `120px` 的中线落在框内的 `60px` 处。原本位于 `210px` 的圆心则落在 `150px` 处，超出了可见范围。改为 `100%`，图片再往左移 `60px`。圆心现在位于 `90px` 处，整个圆都看得见。"
+    ],
+    "ja": [
+      "サイズの差にパーセント値を掛ける",
+      "元画像は幅 `240px`、高さ `100px` です。幅 `120px`、高さ `100px` の枠で `object-fit: cover` を指定すると、高さがすでに合っているため画像は元のサイズを保ちます。幅の差は `120px − 240px = −120px` です。これに横位置のパーセント値を掛けると、枠の左端から画像の左端までのずれが求まります。",
+      "`50%` なら画像は `−60px` から始まります。元の `120px` にある中心線は枠内の `60px` に来ます。`210px` の位置にある円の中心は `150px` に来るため、表示範囲外です。`100%` にするとさらに左へ `60px` 動きます。円の中心は `90px` になり、全体が見えます。"
+    ],
+    "ko": [
+      "크기 차이에 백분율 곱하기",
+      "원본은 너비 `240px`, 높이 `100px`입니다. 너비 `120px`, 높이 `100px`인 프레임에 `object-fit: cover`를 적용하면 높이가 이미 맞아 원래 크기를 유지합니다. 너비 차이는 `120px − 240px = −120px`입니다. 이 차이에 가로 위치의 백분율을 곱하면 프레임 왼쪽 끝을 기준으로 이미지 왼쪽 끝이 얼마나 이동하는지 알 수 있습니다.",
+      "`50%`에서 이미지는 `−60px`부터 시작합니다. 원본의 `120px`에 있는 중심선은 프레임의 `60px`에 놓입니다. `210px`에 있는 원의 중심은 `150px`에 놓여 보이는 영역 밖에 있습니다. `100%`로 바꾸면 이미지가 왼쪽으로 `60px` 더 이동합니다. 원의 중심이 `90px`에 놓여 원 전체가 보입니다."
+    ],
+    "th": [
+      "คูณผลต่างของขนาดด้วยเปอร์เซ็นต์",
+      "ต้นฉบับกว้าง `240px` สูง `100px` เมื่อใช้ `object-fit: cover` ในกรอบกว้าง `120px` สูง `100px` ความสูงพอดีอยู่แล้ว ภาพจึงคงขนาดเดิม ผลต่างแนวนอนคือ `120px − 240px = −120px` นำผลต่างนี้คูณด้วยเปอร์เซ็นต์ตำแหน่งแนวนอนเพื่อหาระยะจากขอบซ้ายของกรอบถึงขอบซ้ายของภาพ",
+      "ที่ `50%` ภาพเริ่มที่ `−60px` เส้นกึ่งกลางที่ตำแหน่ง `120px` ของภาพจึงอยู่ที่ `60px` ในกรอบ ส่วนจุดศูนย์กลางวงกลมที่ `210px` จะอยู่ที่ `150px` นอกพื้นที่ที่มองเห็น เปลี่ยนเป็น `100%` ภาพจะเลื่อนไปทางซ้ายอีก `60px` จุดศูนย์กลางวงกลมจึงอยู่ที่ `90px` และเห็นวงกลมทั้งวง"
+    ]
+  },
+  {
+    "id": "pick-a-side",
+    "keys": [
+      "center",
+      "left",
+      "right",
+      "25% 50%",
+      "right 8px top 0"
+    ],
+    "en": [
+      "Match edges or corresponding points",
+      "The default aligns both centers. Half of any extra image width lies outside each side.",
+      "Match the two left edges. A single horizontal keyword leaves the other axis centered. The right-hand circle disappears.",
+      "Match the two right edges. In Master CSS, apply `object-right` to the image. The center line now touches the frame’s left edge.",
+      "Align the image’s quarter point with the frame’s quarter point. The image starts at `−30px`, placing the line at `90px` and leaving the circle outside.",
+      "Offset the image’s right edge inward by `8px` and align the tops. The gap can expose the background even with `cover`."
+    ],
+    "tw": [
+      "對齊邊緣或相同比例的位置",
+      "預設讓兩個中心重合。圖片多出的寬度在左右各超出一半。",
+      "對齊兩個左緣。只寫一個水平關鍵字時，另一軸維持置中。右邊的圓會消失。",
+      "對齊兩個右緣。使用 Master CSS 時，將 `object-right` 放在圖片上。中線此時碰到外框左緣。",
+      "圖片四分之一處對齊外框四分之一處。圖片從 `−30px` 開始，中線位於 `90px`，圓仍在框外。",
+      "圖片右緣從外框右緣往內移 `8px`，兩者頂端對齊。即使用 `cover`，空隙也可能露出背景。"
+    ],
+    "cn": [
+      "对齐边缘或相同比例的位置",
+      "默认让两个中心重合。图片多出的宽度在左右各超出一半。",
+      "对齐两个左边缘。只写一个水平关键字时，另一轴保持居中。右边的圆会消失。",
+      "对齐两个右边缘。使用 Master CSS 时，将 `object-right` 放在图片上。中线此时碰到外框左边缘。",
+      "图片四分之一处对齐外框四分之一处。图片从 `−30px` 开始，中线位于 `90px`，圆仍在框外。",
+      "图片右边缘从外框右边缘向内移 `8px`，两者顶端对齐。即使用 `cover`，空隙也可能露出背景。"
+    ],
+    "ja": [
+      "端や同じ比率の点を揃える",
+      "既定では両方の中心を合わせます。余った幅の半分ずつが左右にはみ出します。",
+      "左端同士を揃えます。横のキーワードが 1 つなら縦は中央のままです。右側の円は見えなくなります。",
+      "右端同士を揃えます。Master CSS では画像に `object-right` を付けます。中心線が枠の左端に来ます。",
+      "画像の 4 分の 1 の点を枠の 4 分の 1 の点に合わせます。画像は `−30px` から始まり、線は `90px` に来ます。円は枠の外です。",
+      "右端を枠の右から `8px` 内側にずらし、上端同士を揃えます。`cover` でも隙間に背景が見えることがあります。"
+    ],
+    "ko": [
+      "가장자리나 같은 비율의 지점 맞추기",
+      "기본값으로 양쪽 중심을 맞춥니다. 초과한 너비의 절반씩이 양옆으로 나갑니다.",
+      "왼쪽 끝끼리 맞춥니다. 가로 키워드 하나만 쓰면 세로는 가운데에 맞춥니다. 오른쪽 원은 보이지 않습니다.",
+      "오른쪽 끝끼리 맞춥니다. Master CSS에서는 이미지에 `object-right`를 붙입니다. 중심선이 프레임의 왼쪽 끝에 닿습니다.",
+      "이미지의 4분의 1 지점을 프레임의 4분의 1 지점에 맞춥니다. 이미지는 `−30px`부터 시작하고 선은 `90px`에 놓이며 원은 밖에 남습니다.",
+      "오른쪽 끝을 프레임 오른쪽에서 안으로 `8px` 옮기고 위쪽 끝끼리 맞춥니다. `cover`에서도 틈으로 배경이 드러날 수 있습니다."
+    ],
+    "th": [
+      "จัดขอบหรือจุดที่มีสัดส่วนเดียวกันให้ตรงกัน",
+      "ค่าเริ่มต้นจัดกึ่งกลางทั้งสองให้ตรงกัน ความกว้างส่วนเกินของภาพจะล้นออกสองข้างข้างละครึ่ง",
+      "จัดขอบซ้ายให้ตรงกัน เมื่อใช้คำแนวนอนคำเดียว อีกแกนจะยังอยู่กึ่งกลาง วงกลมด้านขวาจะหายไป",
+      "จัดขอบขวาให้ตรงกัน ใน Master CSS ให้ใส่ `object-right` บนภาพ เส้นกึ่งกลางจะชิดขอบซ้ายของกรอบ",
+      "จัดจุดหนึ่งในสี่ของภาพให้ตรงกับจุดหนึ่งในสี่ของกรอบ ภาพจะเริ่มที่ `−30px` เส้นจึงอยู่ที่ `90px` และวงกลมยังอยู่นอกกรอบ",
+      "เลื่อนขอบขวาของภาพเข้ามา `8px` จากขอบขวาของกรอบแล้วจัดขอบบนให้ตรงกัน ช่องที่เหลืออาจเผยพื้นหลังแม้ใช้ `cover`"
+    ],
+    "source": "https://www.w3.org/TR/css-images-3/#the-object-position"
+  },
+  {
+    "id": "center-a-subject",
+    "en": [
+      "Can you put the circle in the exact center?",
+      "To move the circle’s center from `210px` to `60px`, the image would have to begin at `−150px`. Divide that offset by the available difference of `−120px`. The required position is `125%`. Try it and look at the right edge. The image now ends at `90px`, leaving a `30px` strip of background exposed.",
+      "Values outside the usual range are valid. Here no horizontal position can center the subject while covering the whole frame at this scale. Keep `right` if the empty strip is distracting. If centering is essential, choose a photograph with more space beyond the subject or prepare a different crop."
+    ],
+    "tw": [
+      "能讓圓心剛好位於正中央嗎？",
+      "要把圓心從 `210px` 移到 `60px`，圖片得從 `−150px` 開始。用這個位移除以尺寸差 `−120px`，算出所需位置是 `125%`。試著套用後查看右緣。圖片現在到 `90px` 就結束，右邊露出一條寬 `30px` 的背景。",
+      "超出一般範圍的值仍然有效。在目前倍率下，無論選哪個水平位置都無法同時讓主體置中並填滿外框。若右邊空白太醒目，可保留 `right`。如果一定要置中，請改選主體外側留有更多空間的照片，或另備一張裁圖。"
+    ],
+    "cn": [
+      "能让圆心刚好位于正中央吗？",
+      "要把圆心从 `210px` 移到 `60px`，图片得从 `−150px` 开始。用这个偏移量除以尺寸差 `−120px`，算出所需位置是 `125%`。试着应用后查看右边缘。图片现在到 `90px` 就结束，右边露出一条宽 `30px` 的背景。",
+      "超出一般范围的值仍然有效。在当前缩放倍数下，无论选哪个水平位置都无法同时让主体居中并填满外框。如果右边空白太醒目，可保留 `right`。如果必须居中，请改选主体外侧留有更多空间的照片，或另备一张裁图。"
+    ],
+    "ja": [
+      "円の中心を枠の中央に置けるか",
+      "円の中心を `210px` から `60px` に移すには、画像を `−150px` から始める必要があります。このずれを幅の差 `−120px` で割ると、必要な位置は `125%` です。指定して右端を確認します。画像は `90px` で終わり、幅 `30px` の背景が露出します。",
+      "通常の範囲を超えた値も有効です。この倍率では、どの横位置でも被写体を中央に置きながら枠全体を覆うことはできません。空白が気になる場合は `right` のままにします。中央が必須なら、被写体の外側に余裕のある写真を選ぶか、別の切り抜きを用意します。"
+    ],
+    "ko": [
+      "원의 중심을 정확히 가운데에 놓을 수 있을까?",
+      "원의 중심을 `210px`에서 `60px`로 옮기려면 이미지가 `−150px`에서 시작해야 합니다. 이 이동량을 너비 차이 `−120px`로 나누면 필요한 위치는 `125%`입니다. 적용하고 오른쪽 끝을 살펴봅니다. 이미지가 `90px`에서 끝나 너비 `30px`의 배경이 드러납니다.",
+      "일반적인 범위를 벗어난 값도 유효합니다. 이 배율에서는 어떤 가로 위치로도 피사체를 가운데 놓으면서 프레임까지 채울 수는 없습니다. 빈 부분이 거슬리면 `right`를 유지합니다. 꼭 가운데 놓아야 한다면 피사체 바깥쪽에 여유가 더 있는 사진을 고르거나 따로 자른 이미지를 준비합니다."
+    ],
+    "th": [
+      "วางจุดศูนย์กลางวงกลมไว้ตรงกลางพอดีได้ไหม",
+      "หากจะย้ายจุดศูนย์กลางจาก `210px` ไปที่ `60px` ภาพต้องเริ่มที่ `−150px` นำระยะนี้หารด้วยผลต่างความกว้าง `−120px` จะได้ตำแหน่งที่ต้องใช้คือ `125%` ลองตั้งแล้วดูขอบขวา ภาพจะสิ้นสุดที่ `90px` เหลือแถบพื้นหลังกว้าง `30px`",
+      "ค่าเกินช่วงที่ใช้กันทั่วไปก็ใช้ได้ ที่อัตราขยายนี้ไม่มีตำแหน่งแนวนอนใดที่ทั้งจัดตัวแบบไว้ตรงกลางและปิดเต็มกรอบได้ ถ้าพื้นที่ว่างดึงสายตาให้ใช้ `right` ต่อไป ถ้าต้องจัดกลางจริง ๆ ให้เลือกภาพที่เหลือพื้นที่ด้านนอกตัวแบบมากขึ้นหรือเตรียมภาพที่ตัดมาอีกแบบ"
+    ],
+    "css": ".diagram {\n  width: 120px;\n  height: 100px;\n  object-fit: cover;\n  object-position: 125% 50%;\n  background: #153557;\n}",
+    "html": "<img class=\"diagram\" alt=\"\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='100'%3E%3Crect width='240' height='100' fill='%23d5e4f6'/%3E%3Ccircle cx='210' cy='50' r='22' fill='%235363a6'/%3E%3Cpath d='M120 0V100' stroke='%238ba0bb' stroke-width='4'/%3E%3C/svg%3E\">"
+  },
+  {
+    "id": "portrait-focus",
+    "en": [
+      "Keep a face high in a landscape crop",
+      "A portrait photo with a `2 / 3` ratio fills a `240px` by `180px` card using `cover`. The fitted photo is `360px` tall. Suppose the subject’s eyes are one quarter of the way down, at `90px`. Centering vertically would hide the first `90px` and put the eyes on the very top edge.",
+      "Set the vertical position to `25%`. Only `45px` is cut from the top, leaving the eyes `45px` below the top edge. This works because the point one quarter down the image now aligns with the point one quarter down the frame. Test another face before sharing this setting across a whole directory."
+    ],
+    "tw": [
+      "在橫幅裁圖中保留上方的人臉",
+      "一張比例為 `2 / 3` 的直式照片，以 `cover` 填滿寬 `240px`、高 `180px` 的卡片。縮放後照片高 `360px`。假設眼睛在從上往下四分之一的地方，距頂端 `90px`。垂直置中會裁掉上方 `90px`，使眼睛剛好壓在頂緣。",
+      "把垂直位置設為 `25%`，上方只裁掉 `45px`，眼睛就會落在頂緣下方 `45px`。這是因為照片由上往下四分之一處對齊了外框的四分之一處。要把這個設定用在整份名錄前，請再換一張人像測試。"
+    ],
+    "cn": [
+      "在横幅裁图中保留上方的人脸",
+      "一张比例为 `2 / 3` 的竖版照片，以 `cover` 填满宽 `240px`、高 `180px` 的卡片。缩放后照片高 `360px`。假设眼睛在从上往下四分之一处，距顶部 `90px`。垂直居中会裁掉上方 `90px`，使眼睛正好压在顶边。",
+      "把垂直位置设为 `25%`，上方只裁掉 `45px`，眼睛就会落在顶边下方 `45px`。这是因为照片从上往下四分之一处对齐了外框的四分之一处。要把这个设置用在整份名录前，请再换一张人像测试。"
+    ],
+    "ja": [
+      "横長に切り抜いても顔を上部に残す",
+      "比率 `2 / 3` の縦長の写真で、幅 `240px`、高さ `180px` のカードを `cover` で覆います。拡大縮小後の高さは `360px` です。目が上から 4 分の 1、つまり `90px` にあるとします。縦方向の中央に置くと上の `90px` が切れ、目が上端に重なります。",
+      "縦位置を `25%` にします。上から切れるのは `45px` だけで、目が上端から `45px` 下に来ます。画像の上から 4 分の 1 の点が、枠の上から 4 分の 1 の点に揃うためです。名簿全体に適用する前に別の人の写真でも試してください。"
+    ],
+    "ko": [
+      "가로로 자른 사진의 위쪽에 얼굴 남기기",
+      "비율이 `2 / 3`인 세로 사진으로 너비 `240px`, 높이 `180px`인 카드를 `cover`로 채웁니다. 크기를 맞춘 사진 높이는 `360px`입니다. 눈이 위에서 4분의 1인 `90px` 지점에 있다고 가정합니다. 세로로 가운데 맞추면 위쪽 `90px`이 잘려 눈이 맨 위 경계에 놓입니다.",
+      "세로 위치를 `25%`로 지정하면 위에서 `45px`만 잘려 눈이 위쪽 경계에서 `45px` 아래에 놓입니다. 이미지에서 위로부터 4분의 1인 지점을 프레임에서 위로부터 4분의 1인 지점에 맞추기 때문입니다. 명단 전체에 이 설정을 적용하기 전 다른 인물 사진으로도 확인합니다."
+    ],
+    "th": [
+      "เก็บใบหน้าไว้ด้านบนของภาพแนวนอน",
+      "ใช้ภาพบุคคลแนวตั้งสัดส่วน `2 / 3` เติมการ์ดกว้าง `240px` สูง `180px` ด้วย `cover` ภาพหลังปรับขนาดสูง `360px` สมมติว่าดวงตาอยู่ที่หนึ่งในสี่จากด้านบนหรือ `90px` การจัดกึ่งกลางแนวตั้งจะตัดส่วนบนออก `90px` ทำให้ดวงตาอยู่ชิดขอบบนพอดี",
+      "ตั้งตำแหน่งแนวตั้งเป็น `25%` ด้านบนจะถูกตัดเพียง `45px` เหลือดวงตาอยู่ต่ำกว่าขอบบน `45px` เพราะจุดหนึ่งในสี่จากด้านบนของภาพตรงกับจุดหนึ่งในสี่จากด้านบนของกรอบ ลองกับภาพคนอื่นก่อนนำค่านี้ไปใช้ทั้งรายชื่อ"
+    ],
+    "css": ".portrait {\n  width: 240px;\n  height: 180px;\n  object-fit: cover;\n  object-position: center 25%;\n}",
+    "html": "<img class=\"portrait\" alt=\"\"\n  src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='360'%3E%3Crect width='240' height='360' fill='%23d6e8ff'/%3E%3Cpath d='M20 330V240Q120 90 220 240V330' fill='%2343729b'/%3E%3Ccircle cx='120' cy='100' r='72' fill='%23f7d8a4'/%3E%3Cpath d='M92 90h1M147 90h1M100 125Q120 145 140 125' fill='none' stroke='%23253851' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E\">"
+  },
+  {
+    "id": "space-changes-sign",
+    "en": [
+      "What happens when the image is smaller?",
+      "Switch the wide `.diagram` image to `contain`. It becomes `120px` wide and `50px` high. The horizontal difference is now zero. Switching between `left` and `right` will not move the image. The vertical difference is positive, so `top` places all `50px` of unused space below the image and `bottom` places it above.",
+      "Use a contrasting background on the element to see which edge is uncovered. Compare `0% center` with `12px center`. Even with no room left horizontally, the length moves the image right by `12px` and exposes a strip on the left. If the picture still will not move, inspect the element that actually draws it. CSS backgrounds take `background-position` on their host."
+    ],
+    "tw": [
+      "圖片比較小時會怎樣？",
+      "把 `.diagram` 寬圖改用 `contain`，會得到寬 `120px`、高 `50px` 的圖片。橫向尺寸差現在是零，切換 `left` 和 `right` 不會移動圖片。垂直尺寸差是正值，所以 `top` 會把剩下的 `50px` 全留在圖片下方，`bottom` 則留在上方。",
+      "為元素加上對比明顯的背景，觀察哪一側露出來。比較 `0% center` 和 `12px center`。即使水平方向沒有剩餘空間，指定長度仍會讓圖片向右移 `12px`，在左側露出一條背景。若圖片始終不動，請檢查實際繪製圖片的元素。CSS 背景要在所屬元素上設定 `background-position`。"
+    ],
+    "cn": [
+      "图片较小时会怎样？",
+      "把 `.diagram` 宽图改用 `contain`，会得到宽 `120px`、高 `50px` 的图片。横向尺寸差现在是零，切换 `left` 和 `right` 不会移动图片。垂直尺寸差是正值，所以 `top` 会把剩下的 `50px` 全留在图片下方，`bottom` 则留在上方。",
+      "给元素加上对比明显的背景，观察哪一侧露出来。比较 `0% center` 和 `12px center`。即使水平方向没有剩余空间，指定长度仍会让图片向右移 `12px`，在左侧露出一条背景。如果图片始终不动，请检查实际绘制图片的元素。CSS 背景要在所属元素上设置 `background-position`。"
+    ],
+    "ja": [
+      "画像が小さくなるとどうなるか",
+      "横長の画像 `.diagram` を `contain` に変えます。幅 `120px`、高さ `50px` になります。幅の差はゼロなので `left` と `right` を切り替えても動きません。高さの差は正なので、`top` では余った `50px` がすべて下に、`bottom` では上に来ます。",
+      "要素に目立つ背景を設定し、どの端が空くか調べます。`0% center` と `12px center` を比べます。横に余りがなくても、長さを指定すると画像が右へ `12px` ずれ、左に背景が見えます。動かない場合は実際に画像を描画している要素を確認します。CSS の背景ならその要素に `background-position` を指定します。"
+    ],
+    "ko": [
+      "이미지가 작아지면 어떻게 될까?",
+      "가로로 긴 이미지 `.diagram`에 `contain`을 적용합니다. 너비 `120px`, 높이 `50px`이 됩니다. 이제 너비 차이가 0이라 `left`와 `right`를 바꿔도 움직이지 않습니다. 높이 차이는 양수이므로 `top`은 남은 `50px`을 모두 이미지 아래에 두고 `bottom`은 위에 둡니다.",
+      "요소에 대비가 뚜렷한 배경을 주고 어느 쪽이 드러나는지 확인합니다. `0% center`와 `12px center`를 비교합니다. 가로로 공간이 남지 않아도 길이를 지정하면 이미지가 오른쪽으로 `12px` 이동하고 왼쪽에 배경이 드러납니다. 그래도 움직이지 않으면 실제로 이미지를 그리는 요소를 확인합니다. CSS 배경이라면 해당 요소에 `background-position`을 지정합니다."
+    ],
+    "th": [
+      "เมื่อภาพเล็กกว่ากรอบจะเกิดอะไรขึ้น",
+      "เปลี่ยนภาพแนวกว้าง `.diagram` ไปใช้ `contain` จะได้ภาพกว้าง `120px` สูง `50px` ผลต่างแนวนอนเป็นศูนย์ สลับ `left` กับ `right` แล้วภาพจึงไม่ขยับ ผลต่างแนวตั้งเป็นบวก เมื่อใช้ `top` พื้นที่ว่าง `50px` จะอยู่ใต้ภาพทั้งหมด ส่วน `bottom` จะให้พื้นที่อยู่เหนือภาพ",
+      "ตั้งสีพื้นหลังที่ตัดกับภาพบนองค์ประกอบเพื่อดูว่าขอบไหนว่าง ลองเทียบ `0% center` กับ `12px center` แม้แนวนอนไม่มีที่เหลือ ค่าความยาวยังเลื่อนภาพไปทางขวา `12px` แล้วเผยแถบพื้นหลังทางซ้าย ถ้ายังไม่ขยับ ให้ตรวจว่าองค์ประกอบไหนวาดภาพจริง หากเป็นพื้นหลัง CSS ให้ตั้ง `background-position` บนองค์ประกอบนั้น"
+    ],
+    "css": ".diagram {\n  width: 120px;\n  height: 100px;\n  object-fit: contain;\n  object-position: 12px center;\n  background: #153557;\n}"
+  }
+]

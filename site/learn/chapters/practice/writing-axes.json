@@ -1,0 +1,116 @@
+[
+  {
+    "id": "follow-first-line",
+    "keys": [
+      "horizontal-tb",
+      "vertical-rl",
+      "vertical-lr"
+    ],
+    "en": [
+      "Follow the second block",
+      "Here `direction` is `ltr`. The inline axis runs from left to right. The next block, DEF, begins below ABC. The first letter of each block starts after the left border and padding.",
+      "Read down the first column. To find the next block, move left. The two letters A and D have the same top inset because they share the same inline start.",
+      "Read down the first column again. This time the next block is to the right. The suffix in the vertical mode tells you which way the columns advance."
+    ],
+    "tw": [
+      "從第二個區塊判斷方向",
+      "此例的 `direction` 是 `ltr`，行內方向由左往右。下一個區塊 DEF 從 ABC 下方開始。兩段的首字母都會留出左邊框和內距。",
+      "沿著第一欄往下讀，再往左找下一個區塊。A 和 D 的行內起點相同，所以兩個字母與上緣的距離一致。",
+      "第一欄同樣往下讀，下一個區塊這次在右邊。直排模式名稱末尾的字母會告訴你欄位推進的方向。"
+    ],
+    "cn": [
+      "从第二个块判断方向",
+      "这里的 `direction` 是 `ltr`，行内方向从左到右。下一个块 DEF 从 ABC 下方开始。两段的首字母都会留出左边框和内边距。",
+      "沿第一列向下读，再向左找下一个块。A 和 D 的行内起点相同，所以两个字母距离上边缘一样远。",
+      "第一列同样向下读，这次下一个块在右边。竖排模式名称末尾的字母表示各列推进的方向。"
+    ],
+    "ja": [
+      "次のブロックを追う",
+      "ここでは `direction` が `ltr` なので行内は左から右へ進みます。次のブロック DEF は ABC の下に来ます。どちらも左の罫線とパディングを空けて始まります。",
+      "最初の列を下へ読み、左に移ると次のブロックがあります。A と D の行内方向の始端は同じなので、上端からの距離がそろいます。",
+      "最初の列はやはり下へ読みます。次のブロックは右側です。縦書きの値の末尾を見ると、列がどちらへ進むかが分かります。"
+    ],
+    "ko": [
+      "두 번째 블록 따라가기",
+      "이 예제는 `direction`이 `ltr`이므로 인라인 방향은 왼쪽에서 오른쪽입니다. 다음 블록 DEF는 ABC 아래에 놓입니다. 두 블록 모두 왼쪽 테두리와 패딩을 지나 첫 글자가 시작됩니다.",
+      "첫 열을 아래로 읽은 뒤 왼쪽으로 이동하면 다음 블록이 있습니다. A와 D는 인라인 시작점이 같아서 위쪽 가장자리에서 같은 거리만큼 떨어집니다.",
+      "첫 열은 마찬가지로 아래로 읽습니다. 이번에는 다음 블록이 오른쪽에 있습니다. 세로쓰기 값의 끝 두 글자를 보면 열이 진행되는 방향을 알 수 있습니다."
+    ],
+    "th": [
+      "ดูตำแหน่งของบล็อกถัดไป",
+      "ในตัวอย่างนี้ `direction` เป็น `ltr` แนวอินไลน์จึงไปจากซ้ายไปขวา บล็อกถัดไปคือ DEF อยู่ใต้ ABC ตัวอักษรแรกของแต่ละบล็อกเริ่มหลังเส้นขอบและระยะห่างด้านในทางซ้าย",
+      "อ่านลงมาตามคอลัมน์แรกแล้วมองไปทางซ้ายเพื่อหาบล็อกถัดไป A กับ D ห่างจากขอบบนเท่ากันเพราะมีจุดเริ่มต้นแนวอินไลน์เดียวกัน",
+      "อ่านคอลัมน์แรกลงมาเหมือนเดิม คราวนี้บล็อกถัดไปอยู่ทางขวา ตัวอักษรท้ายชื่อโหมดแนวตั้งบอกทิศทางการเรียงคอลัมน์"
+    ],
+    "source": "https://www.w3.org/TR/css-writing-modes-4/#block-flow"
+  },
+  {
+    "id": "measure-outer-edge",
+    "en": [
+      "Why the ruler reads 117px",
+      "The example sets `box-sizing: content-box` on the section. Its inline content measures `112px`. The blue `5px` border brings the outside measurement to `117px`. The `8px` padding belongs to each child. The text therefore begins `13px` from the section's outside edge.",
+      "Change that declaration to `box-sizing: border-box`. Now the outside measures `112px` and the content has `107px`. Keep the browser's box model panel open when copying this sample into a site with a global reset."
+    ],
+    "tw": [
+      "外框為什麼量到 117px",
+      "範例在區段上明確設定 `box-sizing: content-box`。內容的行內尺寸是 `112px`，再加上 `5px` 的藍色邊框，外側量起來共 `117px`。`8px` 的內距設在各子元素上，所以文字起點距離區段外緣 `13px`。",
+      "將這筆宣告改為 `box-sizing: border-box`。現在外側量起來是 `112px`，留給內容的有 `107px`。把範例移到有全站重設樣式的網站時，可以開著瀏覽器的盒模型面板比對。"
+    ],
+    "cn": [
+      "为什么外框量到 117px",
+      "示例在区段上明确设置了 `box-sizing: content-box`。内容的行内尺寸为 `112px`，加上 `5px` 的蓝色边框，从外侧量一共 `117px`。`8px` 的内边距设在各子元素上，所以文字起点距离区段外缘 `13px`。",
+      "将这条声明改为 `box-sizing: border-box`。现在外部尺寸为 `112px`，内容占 `107px`。把示例移到有全局重置样式的网站时，可以打开浏览器的盒模型面板对照。"
+    ],
+    "ja": [
+      "外寸が 117px になる理由",
+      "この例ではセクションに `box-sizing: content-box` を明示しています。内容の行内サイズ `112px` に青い罫線 `5px` を足すと、外寸は `117px` になります。`8px` のパディングは各子要素にあるため、文字はセクションの外端から `13px` の位置で始まります。",
+      "この宣言を `box-sizing: border-box` に変えると外寸が `112px`、内容が `107px` になります。リセット CSS があるサイトに移すときは、開発者ツールのボックスモデルで寸法を見比べましょう。"
+    ],
+    "ko": [
+      "바깥 치수가 117px인 이유",
+      "이 예제는 구역에 `box-sizing: content-box`를 명시합니다. 콘텐츠의 인라인 크기 `112px`에 파란 테두리 `5px`을 더하면 바깥 치수가 `117px`입니다. `8px` 안쪽 여백은 각 자식에 적용되므로 글자는 구역 바깥쪽에서 `13px` 떨어진 곳에서 시작합니다.",
+      "이 선언을 `box-sizing: border-box`로 바꾸면 바깥 치수가 `112px`이 되고 콘텐츠에는 `107px`이 남습니다. 전역 초기화 스타일이 있는 사이트로 옮긴다면 개발자 도구의 박스 모델을 열어 치수를 비교하세요."
+    ],
+    "th": [
+      "ทำไมวัดด้านนอกได้ 117px",
+      "ตัวอย่างกำหนด `box-sizing: content-box` ให้ส่วนนี้โดยตรง เนื้อหามีขนาดตามแนวอินไลน์ `112px` เมื่อรวมเส้นขอบสีน้ำเงิน `5px` จึงวัดด้านนอกได้ `117px` ระยะขอบใน `8px` อยู่ที่องค์ประกอบลูกแต่ละตัว ข้อความจึงเริ่มห่างจากขอบนอกของส่วนนี้ `13px`",
+      "ลองเปลี่ยนการประกาศนี้เป็น `box-sizing: border-box` ขนาดด้านนอกจะเป็น `112px` และเหลือพื้นที่เนื้อหา `107px` เมื่อคัดลอกไปยังเว็บที่รีเซ็ตสไตล์ทั้งไซต์ ให้เปิดแผงโมเดลกล่องในเครื่องมือนักพัฒนาเพื่อเทียบขนาด"
+    ]
+  },
+  {
+    "id": "inset-the-second-column",
+    "en": [
+      "Separate two columns",
+      "For a vertical caption, place a gap before the second block with `margin-block-start`. In `vertical-rl` it adds space on the right of DEF. Change to `vertical-lr` and it moves to the left. Returning to horizontal writing puts it above DEF.",
+      "Set `dir=\"rtl\"` on the section to test another variable. The blue line in both vertical modes moves to the bottom. Check which column contains ABC again. Its side still follows `writing-mode`."
+    ],
+    "tw": [
+      "拉開兩欄的距離",
+      "直排圖說可用 `margin-block-start` 在第二段前留白。`vertical-rl` 會把這段空間放在 DEF 右邊，`vertical-lr` 則放在左邊。切回橫排，留白就會移到 DEF 上方。",
+      "接著在區段設 `dir=\"rtl\"`，只改變文字方向。兩種直排模式下，藍線都會移到底部。再看 ABC 位在哪一欄，左右順序還是由 `writing-mode` 決定。"
+    ],
+    "cn": [
+      "拉开两列之间的距离",
+      "竖排图注可用 `margin-block-start` 在第二段之前留白。`vertical-rl` 会把这段空间放在 DEF 右侧，`vertical-lr` 则放在左侧。切回横排，留白会移到 DEF 上方。",
+      "接着给区段设置 `dir=\"rtl\"`，只改文字方向。两种竖排模式下蓝线都会移到底部。再看 ABC 位于哪一列，左右顺序依旧由 `writing-mode` 决定。"
+    ],
+    "ja": [
+      "列の間を空ける",
+      "縦書きのキャプションで 2 段落目の前に余白を取るには `margin-block-start` を使います。`vertical-rl` では DEF の右側、`vertical-lr` では左側に空きます。横書きに戻すと DEF の上です。",
+      "今度はセクションに `dir=\"rtl\"` を付けます。どちらの縦書きでも青い線は下端に移ります。ABC の列が左右どちらにあるかも確かめてください。列の並びは引き続き `writing-mode` で決まります。"
+    ],
+    "ko": [
+      "두 열 사이 띄우기",
+      "세로로 쓴 그림 설명에서 두 번째 블록 앞을 띄우려면 `margin-block-start`를 씁니다. `vertical-rl`에서는 DEF 오른쪽에, `vertical-lr`에서는 왼쪽에 여백이 생깁니다. 가로쓰기로 돌아가면 DEF 위로 이동합니다.",
+      "이번에는 구역에 `dir=\"rtl\"`을 지정하세요. 세로쓰기 두 모드 모두 파란 선이 아래로 옮겨 갑니다. ABC가 어느 열에 있는지 다시 살펴보세요. 열의 좌우 순서는 여전히 `writing-mode`가 결정합니다."
+    ],
+    "th": [
+      "เว้นระยะระหว่างคอลัมน์",
+      "ในคำบรรยายแนวตั้ง ใช้ `margin-block-start` เพื่อเว้นที่ก่อนบล็อกที่สอง โหมด `vertical-rl` จะเว้นทางขวาของ DEF ส่วน `vertical-lr` จะเว้นทางซ้าย เมื่อกลับเป็นแนวนอน ช่องว่างจะอยู่เหนือ DEF",
+      "จากนั้นลองกำหนด `dir=\"rtl\"` ให้ส่วนนี้ เส้นสีน้ำเงินจะย้ายไปด้านล่างในโหมดแนวตั้งทั้งสองแบบ สังเกตอีกครั้งว่าคอลัมน์ ABC อยู่ข้างไหน ลำดับซ้ายขวายังคงขึ้นอยู่กับ `writing-mode`"
+    ],
+    "css": "section {\n  writing-mode: vertical-rl;\n  inline-size: 112px;\n  block-size: 76px;\n  border-inline-start: 5px solid #4f88df;\n}\ndiv { padding-inline-start: 8px; }\ndiv + div { margin-block-start: 12px; }",
+    "html": "<section><div>ABC</div><div>DEF</div></section>",
+    "source": "https://www.w3.org/TR/css-writing-modes-4/#logical-to-physical"
+  }
+]

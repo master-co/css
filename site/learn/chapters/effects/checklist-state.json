@@ -1,0 +1,117 @@
+[
+  {
+    "id": "state-sources",
+    "keys": [
+      ":checked",
+      "[checked]",
+      "form.reset()"
+    ],
+    "en": [
+      "Which items count as done?",
+      "The browser matches a checkbox as soon as its live state changes. A click on the label, the Space key on the control, and a script setting `input.checked` all update the match. Apply `(text-decoration-line:line-through):checked+span` to the input. Its selector sends the decoration to the next span.",
+      "An attribute selector reads the markup. Clear item 02 and inspect it. The original attribute can still be present while the box is empty. Use it to find tasks checked by default.",
+      "Resetting the form restores the default checks. Whether tasks stay complete after a reload depends on how the application saves them."
+    ],
+    "tw": [
+      "哪些項目算完成了？",
+      "勾選狀態一改變，瀏覽器就會重新比對。點選標籤、在核取方塊按空白鍵，或用程式設定 `input.checked` 都會更新結果。把 `(text-decoration-line:line-through):checked+span` 放在輸入元件，選擇器會把刪除線畫在緊接著的 span 上。",
+      "屬性選擇器看的是標記。取消勾選 02 再檢查元素，方塊已空白，原本的屬性卻可能還在。要找預設勾選的項目時才用這種寫法。",
+      "重設表單會還原預設勾選狀態。重新載入後是否保留完成紀錄，取決於應用程式如何儲存資料。"
+    ],
+    "cn": [
+      "哪些项目算完成了？",
+      "勾选状态一变，浏览器就会重新匹配。点击标签、在复选框上按空格键，或用脚本设置 `input.checked` 都会更新匹配结果。把 `(text-decoration-line:line-through):checked+span` 放在输入控件上，选择器会给紧随其后的 span 画删除线。",
+      "属性选择器读取的是标记。取消勾选 02 再检查元素，方框已经空了，原来的属性却可能还在。查找默认勾选的项目时才用这种写法。",
+      "重置表单会恢复默认勾选状态。重新加载后是否保留完成记录，取决于应用如何保存数据。"
+    ],
+    "ja": [
+      "完了の判定に使う状態",
+      "チェックの状態が変わるたびにブラウザーが判定します。ラベルをクリックしても、チェックボックスでスペースキーを押しても、スクリプトで `input.checked` を設定しても反映されます。入力欄に `(text-decoration-line:line-through):checked+span` を付けると、セレクターがその直後の span に取り消し線を引きます。",
+      "属性セレクターが参照するのはマークアップです。02 のチェックを外して要素を調べると、チェックボックスが空でも元の属性が残っていることがあります。初期状態でチェックが入る項目を探すときに使います。",
+      "フォームをリセットすると初期のチェック状態に戻ります。再読み込み後も完了状態を保持するかどうかは、アプリでの保存方法によります。"
+    ],
+    "ko": [
+      "완료 상태를 판단하는 기준",
+      "체크 상태가 바뀔 때마다 브라우저가 다시 판단합니다. 레이블을 클릭하거나 체크박스에서 스페이스바를 누르거나 스크립트로 `input.checked`를 설정해도 반영됩니다. 입력 요소에 `(text-decoration-line:line-through):checked+span`을 붙이면 선택자가 바로 다음 span에 취소선을 그립니다.",
+      "속성 선택자는 마크업을 읽습니다. 02의 체크를 풀고 요소를 검사해 보세요. 체크박스는 비어도 기존 속성은 남아 있을 수 있습니다. 기본으로 체크되는 항목을 찾을 때 씁니다.",
+      "폼을 초기화하면 기본 체크 상태로 돌아갑니다. 새로고침 뒤에도 완료 기록을 유지할지는 앱의 저장 방식에 달려 있습니다."
+    ],
+    "th": [
+      "รู้ได้อย่างไรว่ารายการใดเสร็จแล้ว",
+      "เบราว์เซอร์ตรวจสถานะปัจจุบันทุกครั้งที่มีการเปลี่ยนแปลง ทั้งการคลิกป้ายกำกับ กดแป้นเว้นวรรคบนช่องทำเครื่องหมาย และกำหนด `input.checked` ผ่านสคริปต์ ใส่ `(text-decoration-line:line-through):checked+span` ที่ช่องทำเครื่องหมาย ซีเล็กเตอร์จะขีดฆ่าข้อความใน span ที่อยู่ถัดไปทันที",
+      "ซีเล็กเตอร์แอตทริบิวต์อ่านจากมาร์กอัป ลองเอาเครื่องหมายถูกที่ 02 ออกแล้วตรวจองค์ประกอบ แม้ช่องจะว่าง แอตทริบิวต์เดิมก็อาจยังอยู่ ใช้รูปแบบนี้เมื่อต้องการหาช่องที่เลือกไว้ตั้งแต่ต้น",
+      "การรีเซ็ตฟอร์มจะคืนค่าเริ่มต้นของแต่ละช่อง เมื่อโหลดหน้าใหม่จะยังเห็นว่างานเสร็จแล้วหรือไม่ ขึ้นอยู่กับวิธีที่แอปบันทึกข้อมูล"
+    ],
+    "source": "https://html.spec.whatwg.org/multipage/input.html#concept-input-checked-dirty"
+  },
+  {
+    "id": "task-and-date",
+    "en": [
+      "Keep the due date legible",
+      "Give the task name and its due date separate elements. A line drawn across their parent can run through both descendants even when the date declares `text-decoration: none`. Place the line on the task name alone.",
+      "In this packing list, let the name wrap beside the checkbox and put the date on a second row under it. Press the date to check the task, then use the reset button. Both the native check and its line should return together."
+    ],
+    "tw": [
+      "保留清楚的期限",
+      "把任務名稱和期限放在不同元素。若在父元素畫刪除線，即使日期宣告了 `text-decoration: none`，線條仍可能穿過兩者。只在任務名稱上畫線。",
+      "這份裝箱清單讓名稱在核取方塊右側換行，日期排在名稱下方的第二列。點日期勾選項目，再按重設按鈕。核取記號和刪除線應該一起還原。"
+    ],
+    "cn": [
+      "让截止日期保持清晰",
+      "把任务名称和截止日期放在不同元素里。若给父元素画删除线，即使日期声明了 `text-decoration: none`，线条仍可能穿过两者。只给任务名称加删除线。",
+      "这份装箱清单让名称在复选框右侧换行，日期排在名称下方的第二行。点击日期勾选项目，再按重置按钮。勾选标记和删除线应该一起恢复。"
+    ],
+    "ja": [
+      "期限を読みやすく保つ",
+      "作業名と期限は別の要素に入れます。親に取り消し線を引くと、日付に `text-decoration: none` を指定しても両方に線がかかることがあります。作業名だけに線を指定します。",
+      "この荷造りリストではチェックボックスの右で名前を折り返し、その下の 2 行目に日付を配置します。日付をクリックしてチェックを入れ、リセットボタンを押します。チェックも線も一緒に元に戻ることを確認します。"
+    ],
+    "ko": [
+      "마감일을 읽기 쉽게 유지하기",
+      "할 일의 이름과 마감일을 별도 요소에 넣습니다. 부모에 취소선을 그으면 날짜에 `text-decoration: none`을 선언해도 두 요소 모두에 선이 그어질 수 있습니다. 이름에만 취소선을 적용하세요.",
+      "이 짐 싸기 목록은 체크박스 오른쪽에서 이름을 줄바꿈하고 아래 두 번째 행에 날짜를 배치합니다. 날짜를 눌러 항목을 체크한 다음 초기화 버튼을 누릅니다. 체크 표시와 선이 함께 원래 상태로 돌아와야 합니다."
+    ],
+    "th": [
+      "ให้วันครบกำหนดยังอ่านง่าย",
+      "แยกชื่องานกับวันครบกำหนดไว้คนละองค์ประกอบ หากขีดฆ่าที่องค์ประกอบแม่ เส้นอาจพาดผ่านทั้งคู่แม้จะประกาศ `text-decoration: none` ที่วันที่ จึงควรขีดฆ่าเฉพาะชื่องาน",
+      "รายการจัดกระเป๋านี้ให้ชื่องานตัดบรรทัดได้ทางขวาของช่องทำเครื่องหมาย และวางวันที่ในแถวที่สองใต้ชื่อ ลองกดวันที่เพื่อเลือกงานแล้วกดปุ่มรีเซ็ต ทั้งเครื่องหมายถูกและเส้นขีดฆ่าควรกลับสู่สถานะเดิมพร้อมกัน"
+    ],
+    "css": ".task {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr);\n  align-items: start;\n  column-gap: .5em;\n  padding: .5em;\n  overflow-wrap: anywhere;\n}\n.task time {\n  grid-column: 2;\n}\n.task input:checked + span {\n  text-decoration-line: line-through;\n}",
+    "html": "<form lang=\"en\">\n  <label class=\"task\">\n    <input type=\"checkbox\" name=\"packed\" value=\"adapter\">\n    <span>Pack the travel adapter</span>\n    <time datetime=\"2027-04-10\">10 Apr</time>\n  </label>\n  <button type=\"reset\">Reset</button>\n</form>",
+    "source": "https://drafts.csswg.org/css-text-decor-3/#line-decoration"
+  },
+  {
+    "id": "missing-strike",
+    "en": [
+      "When a check changes without its line",
+      "Inspect the input’s `nextElementSibling`. Spaces and comments between the elements are harmless. An intervening SVG takes the span’s place in the selector. Also check for a wrapper that moved the two elements into different parents.",
+      "If a label click works but the native check immediately disappears, try toggling the control with Space. If both attempts revert, watch for a render that replaces the input with one carrying stale data. Correct the saved state before tweaking selector specificity."
+    ],
+    "tw": [
+      "只有勾選記號，沒有刪除線",
+      "查看輸入元件的 `nextElementSibling`。元素間的空白和註解不影響結果。中間若插入 SVG，選擇器看到的下一個元素就不再是 span。也要檢查額外的包裝是否讓兩者有不同的父元素。",
+      "若點標籤有反應，但勾選記號隨即消失，試著在核取方塊按空白鍵。兩種操作都會還原時，觀察畫面更新時是否用舊資料重新建立輸入元件。先修正儲存的狀態，再調整選擇器權重。"
+    ],
+    "cn": [
+      "勾选成功，却没有删除线",
+      "检查输入控件的 `nextElementSibling`。元素之间的空白和注释不影响结果。中间若插入 SVG，选择器看到的下一个元素就不再是 span。也要检查额外的包裹层是否让两者有了不同的父元素。",
+      "如果点击标签有反应，但勾选标记立刻消失，试试在复选框上按空格键。两种操作都会还原时，观察渲染时是否用旧数据重新创建了输入控件。先修正保存的状态，再考虑调整选择器优先级。"
+    ],
+    "ja": [
+      "チェックだけが切り替わるとき",
+      "入力要素の `nextElementSibling` を調べます。要素間の空白やコメントは影響しません。間に SVG があると、次の要素が SVG になり span に一致しません。ラッパーを追加した結果、親が別々になっていないかも確認します。",
+      "ラベルをクリックすると一瞬だけチェックが付く場合は、スペースキーでも試します。両方ともすぐに元に戻るなら、描画時に古いデータの入力要素に置き換わっていないか調べます。セレクターの詳細度を調整する前に、保存する状態を修正します。"
+    ],
+    "ko": [
+      "체크만 바뀌고 선이 안 그어질 때",
+      "입력 요소의 `nextElementSibling`을 확인합니다. 요소 사이의 공백과 주석은 영향을 주지 않습니다. SVG를 사이에 넣으면 선택자에서 span이 올 자리를 SVG가 차지합니다. 감싸는 요소를 추가하면서 부모가 달라졌는지도 확인하세요.",
+      "레이블을 눌렀을 때 체크가 잠깐 나타났다가 사라지면 스페이스바로도 시도합니다. 두 경우 모두 원래대로 돌아가면 렌더링 과정에서 오래된 데이터가 있는 입력 요소로 교체되는지 확인하세요. 선택자 명시도를 조절하기 전에 저장된 상태부터 바로잡습니다."
+    ],
+    "th": [
+      "เมื่อเปลี่ยนเครื่องหมายถูกแล้วเส้นไม่เปลี่ยน",
+      "ตรวจ `nextElementSibling` ของช่องทำเครื่องหมาย ช่องว่างและคอมเมนต์ HTML ระหว่างองค์ประกอบไม่มีผล แต่ถ้าแทรก SVG ไว้ตรงกลาง SVG จะอยู่ในตำแหน่งที่ซีเล็กเตอร์ต้องการให้เป็น span ตรวจด้วยว่าการเพิ่มตัวครอบทำให้ทั้งคู่มีองค์ประกอบแม่ต่างกันหรือไม่",
+      "ถ้าคลิกป้ายกำกับแล้วเครื่องหมายถูกปรากฏแวบเดียว ลองกดแป้นเว้นวรรคบนช่อง หากทั้งสองวิธีกลับสู่สถานะเดิม ให้ดูว่าตอนเรนเดอร์มีการเปลี่ยนช่องเดิมเป็นช่องที่ใช้ข้อมูลเก่าหรือไม่ แก้สถานะที่บันทึกไว้ก่อนปรับความเจาะจงของซีเล็กเตอร์"
+    ],
+    "source": "https://www.w3.org/TR/selectors-4/#adjacent-sibling-combinators"
+  }
+]

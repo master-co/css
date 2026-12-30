@@ -1,0 +1,188 @@
+[
+  {
+    "id": "locate-pivot",
+    "en": [
+      "Locate the pivot in the unrotated box",
+      "Read the arrow’s dimensions before any rotation. Its box is 128px wide and 32px high. Starting from the top left, the center lies 64px across and 16px down. With `left center` the vertical coordinate stays at 16px and the horizontal coordinate becomes zero. Nothing in the page layout has moved.",
+      "Imagine pinning the paper to a board at that point. The midpoint of the right edge now has twice the distance to travel for the same angle. At 20 degrees, the midpoint of the right edge moves down by approximately 44px around the left pivot, compared with 22px around the center.",
+      "The Master CSS class `(transform-origin:left_center)` selects the pin position. Keep the rotation on the very same element. Setting the pin on its parent has no effect on the child’s own rotation."
+    ],
+    "tw": [
+      "在旋轉前的盒子上找軸心",
+      "先看箭頭還沒旋轉時的尺寸。盒子寬 128px、高 32px，從左上角算起，中心點向右 64px、向下 16px。設成 `left center` 後，垂直座標仍是 16px，水平座標變為零。頁面排版位置保持不變。",
+      "想像把紙釘在這個點上。同樣的角度下，右緣中點走過的距離變成兩倍。旋轉 20 度時，以左側為軸會讓右緣中點下降約 44px，以中央為軸則約為 22px。",
+      "Master CSS class `(transform-origin:left_center)` 指定軸心。旋轉要套用在同一個元素上。把軸心設在父元素，不會改變子元素自身的旋轉中心。"
+    ],
+    "cn": [
+      "在旋转前的盒子上找原点",
+      "先看箭头还没旋转时的尺寸。盒子宽 128px、高 32px，从左上角算起，中心点向右 64px、向下 16px。设为 `left center` 后，垂直坐标仍是 16px，水平坐标变为零。页面布局位置没有变化。",
+      "想象把纸钉在这个点上。旋转角度相同时，右边缘中点走过的距离变成两倍。旋转 20 度时，以左侧为轴会让右边缘中点下降约 44px，以中央为轴则约为 22px。",
+      "Master CSS 类 `(transform-origin:left_center)` 用来指定原点。请把旋转应用在同一个元素上。把原点设在父元素上，不会改变子元素自身的旋转中心。"
+    ],
+    "ja": [
+      "回転前のボックスで支点を探す",
+      "矢印を回す前のボックスは幅 128px、高さ 32px です。左上から右に 64px、下に 16px の点が中心です。`left center` に変えると縦の座標は 16px のまま、横はゼロになります。レイアウト上の位置は変わりません。",
+      "その点で紙を板に留めたと考えます。同じ角度でも右辺の中点が動く距離は 2 倍になります。20 度回すと左辺を支点にした場合は右辺の中点が約 44px 下がり、中央を支点にした場合は約 22px 下がります。",
+      "Master CSS のクラス `(transform-origin:left_center)` で支点を指定します。回転も同じ要素に指定してください。親に支点を指定しても子自身の回転の中心は変わりません。"
+    ],
+    "ko": [
+      "회전 전 상자에서 중심 찾기",
+      "회전하기 전 화살표 상자는 너비 128px, 높이 32px입니다. 왼쪽 위에서 오른쪽으로 64px, 아래로 16px 떨어진 지점이 중앙입니다. `left center`로 바꾸면 세로 좌표는 16px 그대로이고 가로 좌표는 0이 됩니다. 레이아웃 위치는 달라지지 않습니다.",
+      "그 지점에 핀으로 종이를 고정했다고 생각해 보세요. 같은 각도를 돌려도 오른쪽 변의 중점이 이동하는 거리는 두 배가 됩니다. 20도 회전하면 왼쪽을 중심으로 할 때는 오른쪽 변의 중점이 약 44px, 가운데를 중심으로 할 때는 약 22px 내려갑니다.",
+      "Master CSS 클래스 `(transform-origin:left_center)`로 중심을 지정합니다. 회전도 같은 요소에 적용하세요. 부모에서 지정한 중심은 자식 자체의 회전에 영향을 주지 않습니다."
+    ],
+    "th": [
+      "หาจุดหมุนในกล่องก่อนหมุน",
+      "ก่อนหมุน กล่องลูกศรกว้าง 128px สูง 32px จากมุมซ้ายบน จุดกึ่งกลางอยู่ทางขวา 64px และลงมา 16px เมื่อใช้ `left center` พิกัดแนวตั้งยังเป็น 16px แต่พิกัดแนวนอนกลายเป็นศูนย์ ตำแหน่งในเลย์เอาต์ยังเหมือนเดิม",
+      "ลองนึกถึงกระดาษที่ปักหมุดไว้ตรงจุดนั้น เมื่อหมุนมุมเท่ากัน จุดกึ่งกลางขอบขวาจะเคลื่อนเป็นระยะสองเท่า ที่มุม 20 องศา หากหมุนรอบขอบซ้าย จุดกึ่งกลางขอบขวาจะเลื่อนลงประมาณ 44px เทียบกับ 22px เมื่อหมุนรอบกลางกล่อง",
+      "คลาส Master CSS `(transform-origin:left_center)` ใช้กำหนดจุดหมุน ให้กำหนดการหมุนบนองค์ประกอบเดียวกันด้วย จุดหมุนบนองค์ประกอบแม่ไม่มีผลต่อการหมุนของลูกเอง"
+    ]
+  },
+  {
+    "id": "origin-units",
+    "keys": [
+      "center",
+      "left center",
+      "top left",
+      "50% 100%",
+      "8px 8px",
+      "50% 50% -40px"
+    ],
+    "en": [
+      "Choose the reference point",
+      "A single keyword places both coordinates at 50%. This suits a spinner whose outline should stay centered as it turns.",
+      "Equivalent to `0% 50%`. The midpoint follows the box height, useful for a hinge that must stay halfway along an edge.",
+      "Fix the upper left corner. A menu can grow outward from the corner touching its trigger, even when its final width varies.",
+      "Put the pivot at the bottom center. This works for a needle with a vertical stem of variable length.",
+      "Anchor the rotation to a small detail exactly 8px from each edge at the top left. Lengths keep that distance when the box grows.",
+      "The last length moves the origin behind the element. A rotation around the y-axis now traces a wider path. A percentage in the third position invalidates the declaration."
+    ],
+    "tw": [
+      "選擇參考點",
+      "單獨使用這個關鍵字，兩個座標都是 50%。適合旋轉時輪廓要維持置中的載入圖示。",
+      "相當於 `0% 50%`。盒高改變時，中點也會跟著移動，適合要保持在側邊中央的鉸鏈。",
+      "固定左上角。即使選單最後的寬度不一，也能從緊貼觸發按鈕的角落展開。",
+      "將軸心放在底邊中央，適合長度可變的垂直指針。",
+      "將軸心對準距左邊和頂邊各 8px 的細節。使用長度值，盒子變大時仍維持這段距離。",
+      "最後一個長度會將軸心移到元素後方。此時繞 y 軸旋轉的路徑更寬。第三個位置如果填百分比，整個宣告都會失效。"
+    ],
+    "cn": [
+      "选择参考点",
+      "单独使用这个关键字，两个坐标都是 50%。适合旋转时轮廓需要保持居中的加载图标。",
+      "相当于 `0% 50%`。盒子高度改变时，中点也会跟着移动，适合需要保持在侧边中央的铰链。",
+      "固定左上角。即使菜单最终的宽度不一，也能从紧贴触发按钮的角落展开。",
+      "将原点放在底边中央，适合长度可变的垂直指针。",
+      "将原点对准距左边和顶边各 8px 的细节。使用长度值，盒子变大时仍能保持这段距离。",
+      "最后一个长度将原点移到元素后方。此时绕 y 轴旋转的路径更宽。第三个位置若填百分比，整条声明都会失效。"
+    ],
+    "ja": [
+      "基準点を選ぶ",
+      "このキーワード一つで両方の座標が 50% になります。中央を保って回転する読み込みアイコンに向きます。",
+      "`0% 50%` と同じです。高さが変わっても側面の中点に支点を置けます。",
+      "左上の角を固定します。幅が変わるメニューも、開閉ボタンと接する角から広げられます。",
+      "下辺の中央を支点にします。長さが変わる縦向きの針に向きます。",
+      "左端と上端からそれぞれ 8px の小さな目印に支点を合わせます。長さで指定すればボックスが大きくなっても距離は一定です。",
+      "最後の長さで支点を要素の奥に移します。y 軸の周りを回すと大きな弧を描きます。3 番目にパーセントを指定すると宣言全体が無効になります。"
+    ],
+    "ko": [
+      "기준점 선택하기",
+      "이 키워드 하나만 쓰면 두 좌표가 모두 50%입니다. 회전하는 동안 윤곽이 중앙에 머물러야 하는 로딩 아이콘에 어울립니다.",
+      "`0% 50%`와 같습니다. 상자 높이가 바뀌어도 옆면 가운데에 경첩을 둘 수 있습니다.",
+      "왼쪽 위 모서리를 고정합니다. 최종 너비가 달라도 메뉴가 여는 버튼에 닿는 모서리부터 펼쳐질 수 있습니다.",
+      "아래쪽 변의 중앙에 회전 중심을 둡니다. 길이가 변하는 세로 바늘에 알맞습니다.",
+      "왼쪽과 위쪽 가장자리에서 각각 8px 떨어진 작은 표식에 회전 중심을 맞춥니다. 길이로 지정하면 상자가 커져도 거리가 유지됩니다.",
+      "마지막 길이는 중심을 요소 뒤로 옮깁니다. y축 주위로 돌리면 더 큰 호를 그립니다. 세 번째 자리에 백분율을 쓰면 선언 전체가 무효입니다."
+    ],
+    "th": [
+      "เลือกจุดอ้างอิง",
+      "ใช้คีย์เวิร์ดนี้ตัวเดียวแล้วทั้งสองพิกัดจะเป็น 50% เหมาะกับไอคอนโหลดที่ต้องอยู่ตรงกลางขณะหมุน",
+      "เท่ากับ `0% 50%` จุดกึ่งกลางเปลี่ยนตามความสูงกล่อง เหมาะกับบานพับที่ต้องอยู่กลางขอบด้านข้าง",
+      "ตรึงมุมซ้ายบน เมนูจึงขยายออกจากมุมที่ติดกับปุ่มเปิดได้แม้ความกว้างสุดท้ายจะแตกต่างกัน",
+      "วางจุดหมุนไว้กึ่งกลางขอบล่าง เหมาะกับเข็มแนวตั้งที่เปลี่ยนความยาวได้",
+      "ให้จุดหมุนตรงกับเครื่องหมายเล็ก ๆ ที่ห่างจากขอบบนและขอบซ้ายด้านละ 8px การใช้ค่าความยาวจะรักษาระยะนี้เมื่อกล่องใหญ่ขึ้น",
+      "ความยาวค่าสุดท้ายย้ายจุดหมุนไปด้านหลังองค์ประกอบ เมื่อหมุนรอบแกน y จะเห็นแนวโค้งกว้างขึ้น หากค่าที่สามเป็นเปอร์เซ็นต์ การประกาศทั้งชุดจะใช้ไม่ได้"
+    ],
+    "source": "https://drafts.csswg.org/css-transforms/#transform-origin-property"
+  },
+  {
+    "id": "fixed-axle",
+    "en": [
+      "Mount a hand on a clock face",
+      "Use the clock face as the positioning container. The hand is 4px wide, so placing its left edge 2px before the horizontal midpoint centers the shaft. The bottom edge sits halfway up the face. Those two layout decisions put the axle at the center before any rotation.",
+      "Now rotate around the bottom midpoint of the hand. In a left-to-right page a quarter turn points it toward three o’clock. Change the hand’s height from 40px to 52px. The tip extends farther, while the base remains attached to the axle. A fixed 40px vertical origin would put the pivot partway up the longer hand.",
+      "If the tip describes a circle around the wrong point, temporarily remove the rotation and check the base alignment first. Adjust the position on the face before adjusting the pivot within the hand."
+    ],
+    "tw": [
+      "把指針裝在鐘面上",
+      "讓鐘面作為定位容器。指針寬 4px，將左緣放在水平中點前 2px，針身就會置中。再把底邊放在鐘面高度的一半，旋轉前就能讓轉軸對準鐘面中心。",
+      "現在以指針底邊的中點為軸旋轉。在由左往右書寫的頁面，轉四分之一圈就會指向三點鐘。把指針高度從 40px 改為 52px，針尖會伸得更遠，底端仍固定在轉軸上。如果垂直軸心用固定的 40px，指針加長後軸心就會落在針身上。",
+      "若針尖繞著錯誤的點畫圓，暫時移除旋轉，先看底端是否對齊。先調整指針在鐘面的位置，再調整指針內的軸心。"
+    ],
+    "cn": [
+      "把指针装在钟面上",
+      "让钟面作为定位容器。指针宽 4px，把左边缘放在水平中点前 2px，针身就会居中。再把底边放在钟面高度的一半，旋转前就能让转轴对准钟面中心。",
+      "现在绕指针底边的中点旋转。在从左到右书写的页面，转四分之一圈就会指向三点钟。把指针高度从 40px 改为 52px，针尖会伸得更远，底端仍固定在转轴上。如果垂直原点使用固定的 40px，指针加长后原点就会落在针身上。",
+      "若针尖绕着错误的点画圆，暂时移除旋转，先看底端是否对齐。先调整指针在钟面上的位置，再调整指针内的原点。"
+    ],
+    "ja": [
+      "時計の針を文字盤に取り付ける",
+      "文字盤を配置の基準にします。針の幅は 4px なので、左端を水平の中点より 2px 左に置くと針の軸が中央に揃います。下端は文字盤の高さの半分に置きます。これで回転する前に軸が文字盤の中心に来ます。",
+      "針の下辺の中央を支点に回します。左から右に書くページでは 4 分の 1 回転すると 3 時を指します。針の高さを 40px から 52px に変えると、先端は遠くまで伸びても根元は軸に付いたままです。縦の支点を 40px に固定していたら長い針の途中に支点が来ます。",
+      "違う点を中心に針先が円を描く場合、いったん回転を外して根元の位置を確認します。文字盤の上で位置を直してから針の中の支点を調整します。"
+    ],
+    "ko": [
+      "시계판에 바늘 달기",
+      "시계판을 위치 지정의 기준으로 삼습니다. 바늘 너비가 4px이므로 왼쪽 가장자리를 가로 중점에서 2px 왼쪽에 놓으면 바늘이 가운데 맞춰집니다. 아래쪽 변을 시계판 높이의 절반에 둡니다. 이렇게 배치하면 회전하기 전에 축이 시계판 중앙에 옵니다.",
+      "이제 바늘 아래쪽 변의 중점을 중심으로 회전합니다. 왼쪽에서 오른쪽으로 쓰는 페이지에서는 4분의 1바퀴 돌리면 세 시를 가리킵니다. 바늘 높이를 40px에서 52px로 바꿔도 끝은 더 멀리 뻗고 밑부분은 축에 붙어 있습니다. 세로 중심을 40px로 고정했다면 길어진 바늘 중간에 축이 생깁니다.",
+      "바늘 끝이 엉뚱한 지점을 중심으로 원을 그린다면 회전을 잠시 끄고 밑부분 정렬부터 확인하세요. 시계판 위의 위치를 조정한 다음 바늘 안의 회전 중심을 조정합니다."
+    ],
+    "th": [
+      "ติดเข็มกับหน้าปัดนาฬิกา",
+      "ใช้หน้าปัดเป็นกล่องอ้างอิงตำแหน่ง เข็มกว้าง 4px จึงวางขอบซ้ายก่อนถึงกึ่งกลางแนวนอน 2px เพื่อให้ก้านเข็มอยู่กลางหน้าปัด วางขอบล่างไว้ที่ครึ่งความสูงของหน้าปัด สองตำแหน่งนี้ทำให้แกนเข็มอยู่กลางหน้าปัดก่อนหมุน",
+      "หมุนรอบกึ่งกลางขอบล่างของเข็ม ในหน้าที่อ่านจากซ้ายไปขวา เมื่อหมุนหนึ่งในสี่รอบจะชี้ไปที่สามนาฬิกา ลองเพิ่มความสูงเข็มจาก 40px เป็น 52px ปลายเข็มจะยื่นไกลขึ้นแต่โคนยังติดกับแกน หากตรึงจุดหมุนแนวตั้งที่ 40px เมื่อเข็มยาวขึ้นจุดหมุนจะมาอยู่บนก้านเข็ม",
+      "หากปลายเข็มวาดวงกลมรอบจุดที่ผิด ให้ปิดการหมุนชั่วคราวแล้วตรวจแนวโคนเข็มก่อน ปรับตำแหน่งบนหน้าปัดให้เรียบร้อยแล้วจึงปรับจุดหมุนภายในเข็ม"
+    ],
+    "css": ".clock {\n  position: relative;\n  width: 120px;\n  height: 120px;\n  border: 2px solid currentColor;\n  border-radius: 50%;\n}\n.hand {\n  position: absolute;\n  left: calc(50% - 2px);\n  bottom: 50%;\n  width: 4px;\n  height: 40px;\n  background: currentColor;\n  transform-origin: 50% 100%;\n  transform: rotate(90deg);\n}",
+    "html": "<div class=\"clock\" aria-hidden=\"true\">\n  <span class=\"hand\"></span>\n</div>"
+  },
+  {
+    "id": "reference-frame",
+    "en": [
+      "Why an SVG needle orbits its dial",
+      "Copying the same rotation to an SVG path changes the reference frame. An SVG shape without its own CSS layout box normally starts with an origin at `0 0`. The initial `transform-box` uses the SVG viewport. Centering the origin can therefore put it in the center of the entire drawing, even when the path occupies just one corner.",
+      "For a vertical rectangular hand, set `transform-box: fill-box` and `transform-origin: 50% 100%` on the shape. The browser now measures the percentages against the shape’s own bounding box. If a decorative tail extends below the axle, the bottom of that rectangle is too low. Measure the distance from the top to the intended axle and use that length for the second coordinate.",
+      "Test by rotating through a half turn. A correctly placed axle stays over the same point in both positions."
+    ],
+    "tw": [
+      "SVG 指針為什麼繞著錶盤跑",
+      "把同樣的旋轉套用到 SVG 路徑時，參考框可能會改變。沒有獨立 CSS 排版盒的 SVG 圖形通常以 `0 0` 為起始原點。`transform-box` 的初始設定會使用 SVG 檢視區。因此，即使路徑只占畫面一角，軸心設為中央也可能指向整幅圖的中心。",
+      "對垂直矩形指針設定 `transform-box: fill-box` 和 `transform-origin: 50% 100%`，瀏覽器就會依圖形本身的邊界框計算百分比。如果裝飾用的尾端延伸到轉軸下方，框底就太低了。量出頂端到預定轉軸的距離，將這段長度當成第二個座標。",
+      "試著旋轉半圈。位置正確時，兩個狀態的轉軸會對準同一點。"
+    ],
+    "cn": [
+      "SVG 指针为什么绕着表盘跑",
+      "把同样的旋转应用到 SVG 路径时，参考框可能会改变。没有独立 CSS 布局盒的 SVG 图形通常以 `0 0` 为初始原点。`transform-box` 的初始设置使用 SVG 视口。因此，即使路径只占画面一角，把原点设为中央也可能指向整幅图的中心。",
+      "对竖直的矩形指针设置 `transform-box: fill-box` 和 `transform-origin: 50% 100%`，浏览器就会按照图形本身的边界框计算百分比。如果装饰性的尾端延伸到转轴下方，框底就太低了。量出顶端到预定转轴的距离，将这段长度作为第二个坐标。",
+      "试着旋转半圈。位置正确时，两个状态的转轴会对准同一点。"
+    ],
+    "ja": [
+      "SVG の針が文字盤を周回する理由",
+      "同じ回転を SVG パスに適用すると基準が変わります。CSS のレイアウトボックスを持たない SVG 図形は通常 `0 0` が原点です。`transform-box` の初期値では SVG ビューポートを基準にします。そのため片隅だけを占めるパスでも、支点を中央にすると絵全体の中央に来ることがあります。",
+      "縦長の長方形の針に `transform-box: fill-box` と `transform-origin: 50% 100%` を指定します。これで図形自体の外接矩形を基準に割合が計算されます。装飾が軸の下まで伸びている場合、矩形の下端では低すぎます。上端から軸までの距離を測り、2 番目の座標にその長さを指定します。",
+      "半回転させてみます。正しい位置なら回す前後で軸が同じ点に重なります。"
+    ],
+    "ko": [
+      "SVG 바늘이 시계판을 도는 이유",
+      "같은 회전을 SVG 경로에 적용하면 기준이 달라집니다. 자체 CSS 레이아웃 상자가 없는 SVG 도형은 보통 원점이 `0 0`입니다. `transform-box`의 초깃값은 SVG 뷰포트를 기준으로 합니다. 따라서 경로가 한쪽 구석만 차지해도 원점을 중앙으로 지정하면 그림 전체의 한가운데일 수 있습니다.",
+      "세로로 긴 직사각형 바늘에 `transform-box: fill-box`와 `transform-origin: 50% 100%`를 지정하세요. 이제 백분율은 도형 자체의 경계 상자를 기준으로 계산됩니다. 장식용 꼬리가 축 아래까지 뻗어 있다면 상자 아래쪽 끝은 너무 낮습니다. 위쪽 끝에서 원하는 축까지의 거리를 재고 두 번째 좌표에 그 길이를 씁니다.",
+      "반 바퀴 돌려 보세요. 축이 제대로 놓였다면 두 상태에서 같은 점에 겹칩니다."
+    ],
+    "th": [
+      "ทำไมเข็ม SVG จึงโคจรรอบหน้าปัด",
+      "เมื่อใช้การหมุนแบบเดิมกับพาธ SVG กรอบอ้างอิงจะเปลี่ยนไป รูปทรง SVG ที่ไม่มีกล่องเลย์เอาต์ CSS ของตัวเองมักเริ่มที่จุดกำเนิด `0 0` ค่าเริ่มต้นของ `transform-box` อ้างอิงวิวพอร์ต SVG ดังนั้นแม้พาธจะอยู่เพียงมุมเดียว การตั้งจุดหมุนไว้ตรงกลางก็อาจหมายถึงกลางภาพทั้งหมด",
+      "สำหรับเข็มรูปสี่เหลี่ยมผืนผ้าแนวตั้ง ให้กำหนด `transform-box: fill-box` และ `transform-origin: 50% 100%` บนรูปทรง เบราว์เซอร์จะคำนวณเปอร์เซ็นต์จากกรอบที่ครอบรูปทรงนั้น หากมีหางตกแต่งยื่นลงไปใต้แกน ขอบล่างของกรอบจะต่ำเกินไป ให้วัดระยะจากขอบบนถึงแกนที่ต้องการแล้วใช้ความยาวนั้นเป็นพิกัดที่สอง",
+      "ลองหมุนครึ่งรอบ หากวางแกนถูกตำแหน่ง แกนจะทับจุดเดิมทั้งก่อนและหลังหมุน"
+    ],
+    "source": "https://drafts.csswg.org/css-transforms/#transform-box"
+  }
+]

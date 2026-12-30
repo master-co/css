@@ -8,7 +8,8 @@
     "classes": "(background-color:rgb(0_0_0/.5))",
     "values": [
       "transparent",
-      "rgb(0 0 0/.5)"
+      "rgb(0 0 0/.5)",
+      "rgb(0 0 0/.75)"
     ],
     "html": "<section><b class=\"sample\"></b></section>",
     "css": "section { width:192px; padding-block:16px; background:linear-gradient(90deg,#fff 50%,#58bcec 50%); outline:1px solid #96a4ae; } b { display:block; height:48px; }",
@@ -28,7 +29,7 @@
     },
     "en": [
       "A translucent source mixes with the colors underneath. One declared color can produce multiple visible colors across the same box.",
-      "Add the half-transparent black band. It darkens white to gray on the left and blue to dark blue on the right. The edges show the unchanged backdrop.",
+      "Add the half-transparent black band. It darkens white to gray on the left and blue to dark blue on the right. The strips above and below the band show the original colors.",
       "Sampling a final pixel gives the composite color. Reusing that opaque sample over another surface loses the original transparency."
     ],
     "tw": [
@@ -86,32 +87,32 @@
     },
     "en": [
       "Each transform function changes the coordinate system used by the next. Moving along a rotated x-axis can move an object vertically.",
-      "A begins 48px right of its dashed origin. Put the quarter turn first. The same translation now sends A down by 48px.",
+      "Measure from the dashed square at the top left. A starts 48px to its right. Put the quarter turn first and watch the 48px shift move from x to y. A is now below the starting square.",
       "The dashed slot never moves. Transforms affect painting after layout, so the next sibling still sees the original position."
     ],
     "tw": [
       "每個變形函式都會改變下一個函式使用的座標系統。沿著旋轉後的 x 軸移動，可能變成垂直位移。",
-      "A 起初在虛線框右方 48px。把旋轉 90 度放在前面，同樣的平移就會讓 A 向下 48px。",
+      "以左上角的虛線框為起點，A 起初向右平移 48px。把旋轉 90 度寫在前面，觀察 48px 的位移從 x 軸轉到 y 軸，A 就會出現在起點下方。",
       "虛線框始終沒有移動。變形發生在排版之後，下一個兄弟元素仍按原本的位置排列。"
     ],
     "cn": [
       "每个变换函数都会改变下一个函数使用的坐标系。沿旋转后的 x 轴移动，可能变成垂直位移。",
-      "A 起初在虚线框右方 48px。把旋转 90 度放在前面，同样的平移会让 A 向下 48px。",
+      "以左上角的虚线框为起点，A 起初向右平移 48px。把旋转 90 度写在前面，观察 48px 的位移从 x 轴转到 y 轴，A 就会出现在起点下方。",
       "虚线框始终不动。变换发生在布局之后，下一个兄弟元素仍按原来的位置排列。"
     ],
     "ja": [
       "変形関数は次の関数が使う座標系を変えます。回転した x 軸に沿う移動が縦の移動になることがあります。",
-      "最初の A は破線の枠から右に 48px ずれます。90 度の回転を先にすると同じ移動量で下に 48px ずれます。",
+      "左上の破線の枠が基準です。最初の A はそこから右に 48px ずれています。90 度の回転を先に書くと、48px の移動が x 軸から y 軸に変わり、A は基準の枠の下に現れます。",
       "破線の枠は動きません。変形は配置の後に描画に作用するので、次の兄弟要素には元の位置が使われます。"
     ],
     "ko": [
       "각 변환 함수는 다음 함수가 쓰는 좌표계를 바꿉니다. 회전한 x축을 따라 움직이면 세로로 이동할 수 있습니다.",
-      "처음 A는 점선에서 오른쪽으로 48px 떨어져 있습니다. 90도 회전을 먼저 하면 같은 이동으로 A가 아래로 48px 내려갑니다.",
-      "점선 자리는 움직이지 않습니다. 변환은 배치 후 그리기에 영향을 주므로 다음 형제는 원래 위치를 기준으로 배치됩니다."
+      "왼쪽 위의 파선 사각형을 기준으로 보세요. 처음에는 A가 오른쪽으로 48px 이동해 있습니다. 90도 회전을 먼저 쓰면 48px 이동하는 축이 x축에서 y축으로 바뀌고 A가 기준 사각형 아래에 나타납니다.",
+      "왼쪽 위의 파선 사각형은 움직이지 않습니다. 변환은 배치 후 그리기에 영향을 주므로 다음 형제는 원래 위치를 기준으로 배치됩니다."
     ],
     "th": [
       "ฟังก์ชันแปลงแต่ละตัวเปลี่ยนระบบพิกัดที่ตัวถัดไปใช้ การเคลื่อนตามแกน x ที่หมุนแล้วจึงอาจเป็นแนวตั้ง",
-      "ตอนแรก A อยู่ขวากรอบเส้นประ 48px เมื่อหมุน 90 องศาก่อน การเลื่อนระยะเดิมจะพา A ลง 48px",
+      "วัดจากกรอบเส้นประด้านซ้ายบน ตอนแรก A เลื่อนไปทางขวา 48px เมื่อเขียนการหมุน 90 องศาไว้ก่อน ระยะเลื่อน 48px จะเปลี่ยนจากแกน x เป็นแกน y ทำให้ A อยู่ใต้กรอบเริ่มต้น",
       "กรอบเส้นประยังอยู่ที่เดิม การแปลงมีผลตอนวาดหลังจัดผัง องค์ประกอบถัดไปจึงยังใช้ตำแหน่งเดิม"
     ]
   },
@@ -124,7 +125,11 @@
     "classes": "(animation-timing-function:ease-in)",
     "values": [
       "linear",
-      "ease-in"
+      "ease-in",
+      "ease-out",
+      "ease-in-out",
+      "steps(4,start)",
+      "steps(4,end)"
     ],
     "html": "<section><b class=\"sample\">A</b></section>",
     "css": "@keyframes drift { to { translate:144px; } } section { background:linear-gradient(90deg,transparent 71px,#7399b7 71px 73px,transparent 73px); } b { display:block; width:32px; text-align:center; background:#c8e5fc; color:#19324b; animation-name:drift; animation-duration:4s; animation-delay:-2s; animation-play-state:paused; }",
@@ -144,32 +149,32 @@
     },
     "en": [
       "An easing function converts elapsed time into progress. Freeze an animation halfway through its duration to compare two curves at the same instant.",
-      "Linear moves A’s left edge 72px along a 144px path. Choose ease-in and it falls short of the marker because the start is slower.",
+      "Follow the left edge of A. The marker sits halfway along a `144px` path. Try `ease-in` and `ease-out`, then compare the two step functions. The readout shows the distance traveled.",
       "The negative delay samples two seconds into the animation. Keep the duration fixed while testing or the same delay will sample a different fraction."
     ],
     "tw": [
       "緩動函式把經過的時間換成進度。把動畫停在時長的一半，即可在同一時刻比較兩條曲線。",
-      "linear 讓 A 的左邊緣沿 144px 路徑前進 72px。改成 ease-in，因為起步較慢，還沒抵達標記。",
+      "看 A 的左緣。標記位於 `144px` 路徑的中點。試試 `ease-in` 和 `ease-out`，再比較兩個階梯函式。下方顯示實際移動的距離。",
       "負延遲會取動畫開始後兩秒的畫面。測試時保持時長固定，否則相同延遲會對應不同的時間比例。"
     ],
     "cn": [
       "缓动函数把经过的时间换成进度。将动画停在时长的一半，可以在同一时刻比较两条曲线。",
-      "linear 让 A 的左边缘沿 144px 路径前进 72px。改成 ease-in，因起步较慢，还没到达标记。",
+      "看 A 的左边缘。标记位于 `144px` 路径的中点。试试 `ease-in` 和 `ease-out`，再比较两个阶跃函数。下方显示实际移动的距离。",
       "负延迟会取动画开始后两秒的画面。测试时保持时长固定，否则相同延迟会对应不同的时间比例。"
     ],
     "ja": [
       "イージング関数は経過時間を進捗に変換します。時間の半分でアニメーションを止めると同じ時点で曲線を比べられます。",
-      "linear では A の左端が 144px の経路を 72px 進みます。ease-in は出だしが遅いので目印に届きません。",
+      "A の左端に注目します。目印は `144px` の経路の中点です。`ease-in` と `ease-out` を試し、次に二つのステップ関数を比べます。下の数値は移動距離です。",
       "負の遅延で開始から 2 秒後を表示します。再生時間を変えると同じ遅延でも時間の割合が変わるので固定します。"
     ],
     "ko": [
       "이징 함수는 경과 시간을 진행률로 바꿉니다. 재생 시간의 절반에서 멈추면 같은 시점의 두 곡선을 비교할 수 있습니다.",
-      "linear에서는 A의 왼쪽 끝이 144px 경로에서 72px 이동합니다. ease-in은 출발이 느려 표시선에 닿지 못합니다.",
+      "A의 왼쪽 끝을 보세요. 표시는 `144px` 경로의 중간에 있습니다. `ease-in`과 `ease-out`을 시험하고 두 계단 함수를 비교하세요. 아래 수치는 이동 거리입니다.",
       "음수 지연으로 시작 2초 뒤를 봅니다. 재생 시간을 바꾸면 같은 지연이 다른 비율을 가리키므로 시간을 유지하세요."
     ],
     "th": [
       "ฟังก์ชันอีซิงแปลงเวลาที่ผ่านไปเป็นความคืบหน้า หยุดภาพตรงครึ่งเวลาเพื่อเทียบสองเส้นโค้งในจังหวะเดียวกัน",
-      "เมื่อใช้ linear ขอบซ้าย A จะเดินทาง 72px จากระยะ 144px เลือก ease-in แล้วจะยังไม่ถึงขีดเพราะเริ่มช้ากว่า",
+      "ดูขอบซ้ายของ A เส้นกำกับอยู่กึ่งกลางเส้นทางยาว `144px` ลอง `ease-in` กับ `ease-out` แล้วเทียบฟังก์ชันแบบขั้นบันไดทั้งสอง ค่าใต้ภาพคือระยะที่เลื่อนไป",
       "ค่าหน่วงติดลบแสดงภาพหลังเริ่มสองวินาที หากเปลี่ยนระยะเวลา ค่าหน่วงเดิมจะตรงกับสัดส่วนเวลาที่ต่างกัน จึงควรคงระยะเวลาไว้"
     ]
   }

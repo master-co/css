@@ -1,0 +1,153 @@
+[
+  {
+    "id": "path-lookup",
+    "keys": [
+      "across",
+      "down",
+      "none"
+    ],
+    "en": [
+      "Select a path by name",
+      "The matching `@keyframes` rule ends at a horizontal translation of 120px. With linear timing, A has moved 60px halfway through the cycle.",
+      "Only the name changes. This rule ends 100px lower, so the same halfway sample places A 50px below its starting point.",
+      "Remove this animation. The separate duration, delay and play state are still set on the square. Assign another name to reuse them."
+    ],
+    "tw": [
+      "依名稱選擇路徑",
+      "對應的 `@keyframes` 規則以水平位移 120px 結束。採線性緩動，時間過半時 A 已移動 60px。",
+      "只改名稱。這條規則的終點在下方 100px，因此同樣在一半處取樣，A 會落在起點下方 50px。",
+      "移除此動畫。方塊上另設的時長、延遲與播放狀態都還在。換個名稱就能沿用這些設定。"
+    ],
+    "cn": [
+      "按名称选择路径",
+      "对应的 `@keyframes` 规则以水平位移 120px 结束。采用线性缓动，时间过半时 A 已移动 60px。",
+      "只改名称。这条规则的终点在下方 100px，因此同样在一半处采样，A 会落在起点下方 50px。",
+      "移除此动画。方块上另设的时长、延迟和播放状态都还在。换个名称就能沿用这些设置。"
+    ],
+    "ja": [
+      "名前で経路を選ぶ",
+      "対応する `@keyframes` ルールは横方向に 120px 移動して終わります。線形のイージングなので、時間の半分で A は 60px 移動しています。",
+      "名前だけを変えます。こちらの終点は 100px 下なので、同じ中間点で A は開始位置の 50px 下にあります。",
+      "このアニメーションを外します。正方形に個別に指定した再生時間や遅延、再生状態は残ります。別の名前を指定すれば再利用できます。"
+    ],
+    "ko": [
+      "이름으로 경로 선택하기",
+      "해당 `@keyframes` 규칙은 가로로 120px 이동한 지점에서 끝납니다. 선형 이징이므로 시간이 절반 지나면 A는 60px 이동합니다.",
+      "이름만 바꿉니다. 이 규칙의 끝점은 100px 아래이므로 같은 중간 시점에 A는 시작 위치에서 50px 아래에 있습니다.",
+      "이 애니메이션을 제거합니다. 정사각형에 따로 지정한 재생 시간, 지연, 재생 상태는 남습니다. 다른 이름을 지정하면 다시 쓸 수 있습니다."
+    ],
+    "th": [
+      "เลือกเส้นทางตามชื่อ",
+      "กฎ `@keyframes` ที่ตรงกันจบด้วยการเลื่อนตามแนวนอน 120px เมื่อใช้จังหวะเส้นตรงและเวลาผ่านไปครึ่งหนึ่ง A จะเลื่อนไป 60px",
+      "เปลี่ยนเฉพาะชื่อ กฎนี้จบต่ำลงมา 100px ดังนั้นเมื่อดูที่กึ่งกลางเวลาเดียวกัน A จึงอยู่ต่ำกว่าจุดเริ่ม 50px",
+      "นำแอนิเมชันนี้ออก ระยะเวลา เวลาหน่วง และสถานะการเล่นที่กำหนดแยกไว้บนสี่เหลี่ยมยังอยู่ ระบุชื่ออื่นเพื่อใช้ค่าเดิมได้"
+    ]
+  },
+  {
+    "id": "second-name",
+    "en": [
+      "Keep the timing of a second effect",
+      "Suppose a tile moves for two seconds and fades for 300ms. The two duration values line up with the two names by position. To drop just the movement, set the first name to `none` as shown here. The fade stays in the second position and still takes 300ms.",
+      "If you instead use `animation-name: tile-fade` alone, that name becomes the first entry and gets the two-second duration. Inspect both lists when removing an effect changes another effect’s speed."
+    ],
+    "tw": [
+      "保留第二個效果的時長",
+      "假設圖塊移動兩秒，淡入則花 300ms。兩個時長依位置對應兩個名稱。若只要移除移動效果，請像這裡一樣將第一個名稱設為 `none`。淡入仍在第二個位置，維持 300ms。",
+      "若只寫 `animation-name: tile-fade`，這個名稱就成了第一項，會分到兩秒。移除某個效果後若另一個效果變速，請同時檢查兩份清單。"
+    ],
+    "cn": [
+      "保留第二个效果的时长",
+      "假设图块移动两秒，淡入则花 300ms。两个时长按位置对应两个名称。如果只要移除移动效果，请像这里一样将第一个名称设为 `none`。淡入仍在第二个位置，保持 300ms。",
+      "如果只写 `animation-name: tile-fade`，这个名称就成了第一项，会分到两秒。移除某个效果后若另一个效果变速，请同时检查两份列表。"
+    ],
+    "ja": [
+      "二つ目の効果の時間を保つ",
+      "タイルの移動に 2 秒、フェードインに 300ms を使うとします。二つの時間が順に二つの名前に対応します。移動だけを外すには、例のように最初の名前を `none` にします。フェードは 2 番目のままで、300ms も変わりません。",
+      "`animation-name: tile-fade` だけにすると、この名前が先頭になり、2 秒が割り当てられます。効果を一つ外して別の速度が変わったら両方のリストを確認します。"
+    ],
+    "ko": [
+      "두 번째 효과의 재생 시간 유지하기",
+      "타일의 이동에 2초, 서서히 나타나는 효과에 300ms를 씁니다. 두 시간은 순서대로 두 이름에 대응합니다. 이동만 제거하려면 예제처럼 첫 번째 이름을 `none`으로 설정합니다. 나타나는 효과는 두 번째 자리에 남아 300ms를 유지합니다.",
+      "`animation-name: tile-fade`만 쓰면 이 이름이 첫 항목이 되어 2초를 배정받습니다. 효과 하나를 지운 뒤 다른 효과의 속도가 바뀌었다면 두 목록을 함께 확인하세요."
+    ],
+    "th": [
+      "คงระยะเวลาของเอฟเฟกต์ที่สอง",
+      "สมมติว่าไทล์เลื่อนนานสองวินาทีและค่อย ๆ ปรากฏใน 300ms ระยะเวลาสองค่าจับคู่กับสองชื่อตามตำแหน่ง หากจะตัดเฉพาะการเลื่อน ให้ตั้งชื่อแรกเป็น `none` ตามตัวอย่าง เอฟเฟกต์ปรากฏยังอยู่ตำแหน่งที่สองและยังใช้เวลา 300ms",
+      "หากใช้เพียง `animation-name: tile-fade` ชื่อนี้จะเป็นรายการแรกและได้เวลาสองวินาที หากลบเอฟเฟกต์หนึ่งแล้วอีกเอฟเฟกต์เปลี่ยนความเร็ว ให้ตรวจทั้งสองรายการ"
+    ],
+    "css": "@keyframes tile-move { from { translate: 8px; } }\n@keyframes tile-fade { from { opacity: 0; } }\n@media (prefers-reduced-motion: no-preference) {\n  .tile {\n    animation-name: tile-move, tile-fade;\n    animation-duration: 2s, 300ms;\n  }\n  .tile.still { animation-name: none, tile-fade; }\n}",
+    "html": "<div class=\"tile still\">June</div>",
+    "source": "https://drafts.csswg.org/css-animations/#animation-name"
+  },
+  {
+    "id": "shadowed-keyframes",
+    "en": [
+      "Look for a second rule with the same name",
+      "Two `@keyframes` rules named `down` in the same stylesheet and cascade layer do not merge their paths. If both apply, the later rule wins as a whole. Search the delivered stylesheet for both definitions. A component-specific name such as `menu-enter-down` can prevent collisions with an unrelated animation."
+    ],
+    "tw": [
+      "尋找同名規則",
+      "若同一份樣式表的同一個串接層裡有兩條名為 `down` 的 `@keyframes` 規則，且兩者都適用，瀏覽器會整組採用後面的規則，兩條路徑不會合併。請在送到瀏覽器的樣式表搜尋兩個定義。取用元件專屬的名稱，例如 `menu-enter-down`，可以避免和其他動畫撞名。"
+    ],
+    "cn": [
+      "查找同名规则",
+      "如果同一份样式表的同一个层叠层中有两条名为 `down` 的 `@keyframes` 规则，且两者都适用，浏览器会整组采用后面的规则，两条路径不会合并。请在发送到浏览器的样式表中搜索两个定义。采用组件专属的名称，例如 `menu-enter-down`，可以避免和其他动画重名。"
+    ],
+    "ja": [
+      "同じ名前のルールを探す",
+      "同じスタイルシートの同じカスケードレイヤーに `down` という `@keyframes` が二つあっても経路は結合されません。両方が有効なら後の定義全体が使われます。配信されたスタイルシートで両方の定義を探します。`menu-enter-down` のようにコンポーネントに固有の名前を付けると衝突を避けられます。"
+    ],
+    "ko": [
+      "같은 이름의 규칙 찾기",
+      "같은 스타일시트와 캐스케이드 레이어에 `down`이라는 `@keyframes` 규칙이 두 개 있어도 경로는 합쳐지지 않습니다. 둘 다 적용 가능하면 뒤쪽 정의 전체가 쓰입니다. 전송된 스타일시트에서 두 정의를 모두 찾아보세요. `menu-enter-down`처럼 컴포넌트에 맞는 이름을 지으면 무관한 애니메이션과의 충돌을 피할 수 있습니다."
+    ],
+    "th": [
+      "มองหากฎชื่อซ้ำ",
+      "กฎ `@keyframes` สองกฎที่ชื่อ `down` ในสไตล์ชีตเดียวกันและอยู่ในคาสเคดเลเยอร์เดียวกันจะไม่รวมเส้นทางกัน หากใช้ได้ทั้งคู่ กฎหลังจะชนะทั้งชุด ค้นหานิยามทั้งสองในสไตล์ชีตที่ส่งถึงเบราว์เซอร์ การตั้งชื่อเฉพาะคอมโพเนนต์ เช่น `menu-enter-down` ช่วยเลี่ยงชื่อซ้ำกับแอนิเมชันอื่น"
+    ],
+    "source": "https://drafts.csswg.org/css-animations/#keyframes"
+  },
+  {
+    "id": "keyword-as-name",
+    "en": [
+      "When a keyframe name looks like a direction",
+      "The handle pauses a quarter of the way from 80px to zero, at 60px. Here `reverse` names the keyframes. Replace both animation declarations with `animation: 1s linear -250ms paused reverse` and inspect the computed values. The shorthand assigns `reverse` to `animation-direction`, leaving `animation-name` at `none`. The handle sits at the left edge.",
+      "Leave `reverse` in the shorthand and add `animation-name: reverse` after it. The path now runs backward from zero to 80px, so the handle sits at `20px`. To recover `60px`, remove `reverse` from the shorthand and keep the separate name. For a single declaration, rename the keyframes to `scrub-back` and use only `animation: 1s linear -250ms paused scrub-back`.",
+      "For Master CSS, start with the original example. Replace only the name declaration with `(animation-name:reverse)` on the handle. Keep the shorthand in `components`. An unlayered shorthand would override the class in `utilities` and reset the name. If you omit `@master/css/base.css`, put `@layer components, utilities;` before either layer first appears, including in generated CSS."
+    ],
+    "tw": [
+      "簡寫把名稱當成播放方向時",
+      "滑塊從 80px 移向零，走了四分之一的路程就暫停在 60px。這裡的 `reverse` 是關鍵影格名稱。把兩條動畫宣告合併成 `animation: 1s linear -250ms paused reverse`，再檢查計算值。簡寫會將 `reverse` 指派給 `animation-direction`，`animation-name` 便是 `none`。滑塊停在左緣。",
+      "保留簡寫中的 `reverse`，在它之後加上 `animation-name: reverse`。路徑現在反過來從零走向 80px，滑塊會停在 `20px`。若要回到 `60px`，請移除簡寫中的 `reverse`，保留獨立的名稱宣告。若只想寫一條宣告，則把關鍵影格改名為 `scrub-back`，只使用 `animation: 1s linear -250ms paused scrub-back`。",
+      "使用 Master CSS 時，從原始範例開始，只移除名稱宣告，改在滑塊加上 `(animation-name:reverse)`。請把簡寫留在 `components` 串接層。未分層的簡寫會覆寫 `utilities` 層的類別，重設名稱。若未載入 `@master/css/base.css`，請先寫 `@layer components, utilities;`，再載入使用其中任一層的樣式，包括編譯器產生的 CSS。"
+    ],
+    "cn": [
+      "简写把名称当成播放方向时",
+      "滑块从 80px 移向零，走了四分之一的路程就暂停在 60px。这里的 `reverse` 是关键帧名称。把两条动画声明合并成 `animation: 1s linear -250ms paused reverse`，再检查计算值。简写会将 `reverse` 分配给 `animation-direction`，`animation-name` 就是 `none`。滑块停在左边缘。",
+      "保留简写中的 `reverse`，在它后面加上 `animation-name: reverse`。路径现在反过来从零走向 80px，滑块会停在 `20px`。要回到 `60px`，请移除简写中的 `reverse`，保留单独的名称声明。如果只想写一条声明，就把关键帧改名为 `scrub-back`，只使用 `animation: 1s linear -250ms paused scrub-back`。",
+      "使用 Master CSS 时，从原始示例开始，只移除名称声明，改在滑块上添加 `(animation-name:reverse)`。请把简写留在 `components` 层叠层。未分层的简写会覆盖 `utilities` 层的类，重置名称。如果未加载 `@master/css/base.css`，请先写 `@layer components, utilities;`，再加载使用其中任一层的样式，包括编译器生成的 CSS。"
+    ],
+    "ja": [
+      "一括指定で名前が再生方向と解釈されるとき",
+      "つまみは 80px からゼロに向けて 4 分の 1 進み、60px の位置で一時停止します。ここでは `reverse` がキーフレーム名です。アニメーションの 2 つの宣言を `animation: 1s linear -250ms paused reverse` に置き換え、計算値を確認します。一括指定では `reverse` が `animation-direction` に割り当てられ、`animation-name` は `none` のままです。つまみは左端に残ります。",
+      "一括指定に `reverse` を残し、その後に `animation-name: reverse` を追加します。経路が逆になってゼロから 80px に向かうため、つまみは `20px` で止まります。`60px` に戻すには、一括指定から `reverse` を外し、個別の名前の宣言を残します。宣言を 1 つにする場合は、キーフレームを `scrub-back` に改名して `animation: 1s linear -250ms paused scrub-back` だけを指定します。",
+      "Master CSS では元の例から名前の宣言だけを外し、つまみに `(animation-name:reverse)` を付けます。一括指定は `components` レイヤーに残します。レイヤー外に置くと `utilities` レイヤーのクラスを上書きし、名前がリセットされます。`@master/css/base.css` を読み込まない場合は、先に `@layer components, utilities;` を書き、その後にこれらのレイヤーを使うスタイルを読み込みます。コンパイラーが生成する CSS も同様です。"
+    ],
+    "ko": [
+      "단축 속성이 이름을 재생 방향으로 해석할 때",
+      "손잡이가 80px에서 0을 향해 4분의 1만큼 이동한 뒤 60px에서 일시 정지합니다. 여기서 `reverse`는 키프레임 이름입니다. 애니메이션 선언 두 개를 `animation: 1s linear -250ms paused reverse`로 바꾸고 계산값을 확인하세요. 단축 속성이 `reverse`를 `animation-direction`에 할당해 `animation-name`은 `none`이 됩니다. 손잡이는 왼쪽 끝에 남습니다.",
+      "단축 속성에 `reverse`를 남겨 두고 그 뒤에 `animation-name: reverse`를 추가합니다. 이동 방향이 바뀌어 0에서 80px 쪽으로 움직이므로 손잡이가 `20px`에서 멈춥니다. `60px`로 되돌리려면 단축 속성에서 `reverse`를 빼고 별도의 이름 선언은 그대로 둡니다. 선언을 하나만 쓰려면 키프레임 이름을 `scrub-back`으로 바꾸고 `animation: 1s linear -250ms paused scrub-back`만 지정합니다.",
+      "Master CSS에서는 원래 예제에서 이름 선언만 빼고 손잡이에 `(animation-name:reverse)`를 붙입니다. 단축 속성은 `components` 레이어에 남겨 둡니다. 레이어 밖에 두면 `utilities` 레이어의 클래스를 덮어써 이름을 초기화합니다. `@master/css/base.css`를 불러오지 않는다면 생성된 CSS까지 포함해 두 레이어 중 어느 하나라도 처음 등장하기 전에 `@layer components, utilities;`를 작성합니다."
+    ],
+    "th": [
+      "เมื่อรูปย่อตีความชื่อเป็นทิศทางการเล่น",
+      "ตัวเลื่อนเคลื่อนจาก 80px ไปทางศูนย์ได้หนึ่งในสี่ของระยะทางแล้วหยุดชั่วคราวที่ 60px ในที่นี้ `reverse` คือชื่อคีย์เฟรม ลองแทนการประกาศแอนิเมชันทั้งสองด้วย `animation: 1s linear -250ms paused reverse` แล้วตรวจค่าที่คำนวณได้ รูปย่อกำหนด `reverse` ให้กับ `animation-direction` ส่วน `animation-name` จึงเป็น `none` ตัวเลื่อนค้างอยู่ที่ขอบซ้าย",
+      "คง `reverse` ไว้ในรูปย่อแล้วเพิ่ม `animation-name: reverse` ต่อท้าย เส้นทางจะย้อนกลับจากศูนย์ไปยัง 80px ตัวเลื่อนจึงหยุดที่ `20px` หากต้องการให้กลับไปที่ `60px` ให้เอา `reverse` ออกจากรูปย่อแล้วเก็บการประกาศชื่อแยกไว้ หากต้องการใช้การประกาศเดียว ให้เปลี่ยนชื่อคีย์เฟรมเป็น `scrub-back` แล้วใช้เพียง `animation: 1s linear -250ms paused scrub-back`",
+      "เมื่อใช้ Master CSS ให้เริ่มจากตัวอย่างเดิม ลบเฉพาะการประกาศชื่อแล้วเพิ่ม `(animation-name:reverse)` ที่ตัวเลื่อน เก็บรูปย่อไว้ในเลเยอร์ `components` หากเขียนนอกเลเยอร์จะทับคลาสในเลเยอร์ `utilities` และรีเซ็ตชื่อ หากไม่ได้โหลด `@master/css/base.css` ให้เขียน `@layer components, utilities;` ก่อนที่เลเยอร์ใดเลเยอร์หนึ่งจะปรากฏครั้งแรก โดยนับรวมเลเยอร์ใน CSS ที่สร้างขึ้นด้วย"
+    ],
+    "css": "@keyframes reverse {\n  from { translate: 80px; }\n  to { translate: 0; }\n}\n.scrub {\n  width: 96px;\n  background: #d3e6fa;\n}\n@layer components, utilities;\n@layer components {\n  .handle {\n    display: block;\n    width: 16px;\n    height: 16px;\n    background: #18538e;\n    animation: 1s linear -250ms paused;\n    animation-name: reverse;\n  }\n}",
+    "html": "<div class=\"scrub\" aria-hidden=\"true\"><span class=\"handle\"></span></div>",
+    "classes": "(animation-name:reverse)",
+    "source": "https://drafts.csswg.org/css-animations/#animation"
+  }
+]

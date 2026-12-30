@@ -1,0 +1,230 @@
+[
+  {
+    "id": "gesture-budget",
+    "en": [
+      "Check that the strip can scroll first",
+      "The strip has a 180px opening. The inner row is 380px wide with 20px padding at each end, so it needs 420px. There are 240px of horizontal movement available. In the first state, swipe left to reveal more of the row. Return to the start before testing the second state.",
+      "With `pan-y pinch-zoom`, the browser can still handle vertical panning and pinch zoom. A sideways drag no longer asks the browser to scroll this row by touch. No custom drag handler is attached in this example, so the row stays still. Changing the gesture policy does not change the row’s width or remove the overflow."
+    ],
+    "tw": [
+      "先確認長條確實能捲動",
+      "長條的可視寬度是 180px。內層那列寬 380px，兩端各有 20px 的內距，共需要 420px，所以水平方向能移動 240px。第一種狀態下向左滑，露出更多內容。回到起點後再試第二種狀態。",
+      "使用 `pan-y pinch-zoom` 時，瀏覽器仍可處理垂直平移與雙指縮放。橫向拖曳不再讓瀏覽器以觸控捲動這一列。範例沒有綁定自訂的拖曳處理程式，所以長條會停在原處。改變手勢設定不會改變列寬，也不會消除溢位。"
+    ],
+    "cn": [
+      "先确认长条确实能滚动",
+      "长条的可视宽度是 180px。内层那一行宽 380px，两端各有 20px 的内边距，共需要 420px，所以水平方向能移动 240px。第一种状态下向左滑，露出更多内容。回到起点后再试第二种状态。",
+      "使用 `pan-y pinch-zoom` 时，浏览器仍可处理垂直平移和双指缩放。横向拖动不再让浏览器通过触摸滚动这一行。示例没有绑定自定义拖动处理程序，所以长条会停在原处。改变手势设置不会改变行宽，也不会消除溢出。"
+    ],
+    "ja": [
+      "まず横にスクロールできるか確かめる",
+      "帯の表示幅は 180px です。内側の行は幅 380px に左右各 20px のパディングがあり、計 420px 必要です。横に 240px 移動できます。最初の状態で左にスワイプして行の続きが見えるか確認します。先頭に戻してから次の状態を試します。",
+      "`pan-y pinch-zoom` でもブラウザーは縦のパンとピンチズームを扱えます。横にドラッグしてもブラウザーのタッチ操作では行がスクロールしなくなります。この例には独自のドラッグ処理がないため帯は止まったままです。ジェスチャーの設定を変えても行の幅やはみ出しは変わりません。"
+    ],
+    "ko": [
+      "먼저 목록이 스크롤되는지 확인하기",
+      "목록의 표시 너비는 180px입니다. 안쪽 행 너비가 380px이고 양 끝 패딩이 각각 20px이라 총 420px이 필요합니다. 가로로 240px을 이동할 수 있습니다. 첫 상태에서 왼쪽으로 밀어 행의 나머지를 봅니다. 시작 위치로 돌아온 뒤 두 번째 상태를 시험합니다.",
+      "`pan-y pinch-zoom`에서도 브라우저는 세로 이동과 두 손가락 확대를 처리할 수 있습니다. 옆으로 끌어도 브라우저가 터치로 이 행을 스크롤하지 않습니다. 이 예제에는 별도 드래그 처리기가 없으므로 목록이 움직이지 않습니다. 제스처 설정을 바꿔도 행 너비나 넘침은 바뀌지 않습니다."
+    ],
+    "th": [
+      "ตรวจว่าแถบเลื่อนได้ก่อน",
+      "ช่องที่มองเห็นกว้าง 180px แถวในกว้าง 380px และมีแพดดิงปลายละ 20px จึงใช้พื้นที่ 420px เลื่อนแนวนอนได้ 240px ลองปัดไปทางซ้ายในสถานะแรกเพื่อดูส่วนที่เหลือของแถว กลับไปจุดเริ่มก่อนทดสอบสถานะที่สอง",
+      "เมื่อใช้ `pan-y pinch-zoom` เบราว์เซอร์ยังจัดการการเลื่อนแนวตั้งและการซูมด้วยสองนิ้วได้ การลากด้านข้างไม่ทำให้เบราว์เซอร์เลื่อนแถวด้วยการสัมผัสอีก ตัวอย่างนี้ไม่มีโค้ดลากที่กำหนดเอง แถบจึงอยู่นิ่ง การเปลี่ยนกฎท่าทางไม่เปลี่ยนความกว้างแถวหรือทำให้ส่วนเกินหายไป"
+    ]
+  },
+  {
+    "id": "browser-gestures",
+    "keys": [
+      "auto",
+      "manipulation",
+      "pan-y pinch-zoom",
+      "pan-x pinch-zoom",
+      "none"
+    ],
+    "en": [
+      "Which gestures the browser may handle",
+      "Keep normal browser handling. Start here for a list that relies on native scrolling.",
+      "Allow panning in both directions and continuous zoom such as pinching. This excludes additional gestures such as double-tap zoom.",
+      "Leave vertical movement and pinch zoom to the browser while a component handles horizontal dragging.",
+      "Allow horizontal movement and pinch zoom. A vertical swipe starting on this surface may no longer scroll the page.",
+      "Block native panning and zooming for gestures starting here. Restrict this to surfaces that genuinely need both axes and provide accessible alternatives."
+    ],
+    "tw": [
+      "瀏覽器可以處理哪些手勢",
+      "保留瀏覽器的一般處理方式。清單若依靠原生捲動，從這個值開始。",
+      "允許兩個方向的平移與雙指縮放等連續縮放。排除輕點兩下縮放等額外手勢。",
+      "垂直移動與雙指縮放交給瀏覽器，元件則處理橫向拖曳。",
+      "允許水平移動與雙指縮放。從這個表面開始垂直滑動時，頁面可能不再捲動。",
+      "從這裡開始的手勢無法使用原生平移與縮放。只在確實需要兩軸的操作區使用，並提供無障礙的替代方式。"
+    ],
+    "cn": [
+      "浏览器可以处理哪些手势",
+      "保留浏览器的常规处理方式。列表如果依靠原生滚动，从这个值开始。",
+      "允许两个方向的平移和双指缩放等连续缩放。排除轻点两下缩放等额外手势。",
+      "垂直移动和双指缩放交给浏览器，组件则处理横向拖动。",
+      "允许水平移动和双指缩放。从这个表面开始垂直滑动时，页面可能不再滚动。",
+      "从这里开始的手势无法使用原生平移和缩放。只在确实需要两轴的操作区使用，并提供无障碍的替代方式。"
+    ],
+    "ja": [
+      "ブラウザーに任せるジェスチャー",
+      "ブラウザーの通常の動作を保ちます。標準のスクロールを使うリストではここから始めます。",
+      "両方向のパンとピンチなどの連続ズームを許可します。ダブルタップでのズームなど追加のジェスチャーは除きます。",
+      "縦の移動とピンチズームはブラウザーに任せ、横のドラッグを部品が扱います。",
+      "横の移動とピンチズームを許可します。この領域から縦にスワイプするとページがスクロールしなくなる場合があります。",
+      "ここから始まるジェスチャーで標準のパンとズームを止めます。両軸が本当に必要な操作面に限定し、利用しやすい代替手段を用意します。"
+    ],
+    "ko": [
+      "브라우저가 처리할 수 있는 제스처",
+      "브라우저의 일반 처리를 유지합니다. 기본 스크롤에 의존하는 목록은 여기서 시작합니다.",
+      "양방향 이동과 두 손가락 확대 같은 연속 확대를 허용합니다. 두 번 탭해 확대하는 등의 추가 제스처는 제외합니다.",
+      "세로 이동과 두 손가락 확대는 브라우저에 맡기고 가로 드래그는 컴포넌트가 처리합니다.",
+      "가로 이동과 두 손가락 확대를 허용합니다. 이 영역에서 세로로 밀면 페이지가 스크롤되지 않을 수 있습니다.",
+      "여기서 시작한 제스처의 기본 이동과 확대를 막습니다. 두 축이 모두 꼭 필요한 조작 영역에 제한하고 접근 가능한 대안을 제공합니다."
+    ],
+    "th": [
+      "ท่าทางที่เบราว์เซอร์จัดการได้",
+      "คงการจัดการตามปกติของเบราว์เซอร์ เริ่มตรงนี้สำหรับรายการที่อาศัยการเลื่อนมาตรฐาน",
+      "อนุญาตการเลื่อนทั้งสองแนวและซูมต่อเนื่องเช่นการใช้นิ้วถ่างจอ ไม่รวมท่าทางเสริมเช่นแตะสองครั้งเพื่อซูม",
+      "ให้เบราว์เซอร์จัดการการเคลื่อนแนวตั้งและซูมด้วยสองนิ้ว ส่วนคอมโพเนนต์จัดการการลากแนวนอน",
+      "อนุญาตการเคลื่อนแนวนอนและซูมด้วยสองนิ้ว การปัดแนวตั้งที่เริ่มบนพื้นที่นี้อาจไม่เลื่อนหน้าอีก",
+      "ปิดการเลื่อนและซูมมาตรฐานสำหรับท่าทางที่เริ่มตรงนี้ จำกัดเฉพาะพื้นที่ที่ต้องใช้ทั้งสองแกนจริง ๆ และเตรียมทางเลือกที่ทุกคนเข้าถึงได้"
+    ],
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/touch-action"
+  },
+  {
+    "id": "native-strip",
+    "en": [
+      "Keep native scrolling when it solves the task",
+      "For a shelf of destinations, native horizontal scrolling may already be the desired interaction. The three 8rem items extend past the 15rem window. With the shelf focused, test the arrow keys. Keyboard behavior varies by platform, so the links also let a reader go straight to the first or last destination.",
+      "Narrow the window and start a vertical swipe over the middle destination. In a long page you should still be able to scroll past the shelf. Reserving horizontal gestures here without adding custom controls could leave the last destination unreachable by touch."
+    ],
+    "tw": [
+      "原生捲動已經足夠時就保留它",
+      "橫排的目的地清單可能只需要原生水平捲動。三個 8rem 的項目超出 15rem 的可視寬度。讓清單取得焦點後試試方向鍵。各平台的鍵盤行為不同，這裡也提供連結，讓讀者直接前往第一個或最後一個目的地。",
+      "縮窄視窗，在中間的目的地上垂直滑動。在較長的頁面上，應該仍能捲過這排清單。若在這裡攔下水平手勢卻沒有提供自訂控制項，觸控使用者可能就無法移到最後一個目的地。"
+    ],
+    "cn": [
+      "原生滚动已经足够时就保留它",
+      "横排的目的地列表可能只需要原生水平滚动。三个 8rem 的项目超出 15rem 的可视宽度。让列表获得焦点后试试方向键。各平台的键盘行为不同，这里也提供链接，让读者直接前往第一个或最后一个目的地。",
+      "缩窄窗口，在中间的目的地上垂直滑动。在长页面中，应该仍能滚过这排列表。如果在这里拦下水平手势却没有提供自定义控件，触屏用户可能就无法移到最后一个目的地。"
+    ],
+    "ja": [
+      "標準のスクロールで足りるときは残す",
+      "行き先を横に並べるだけなら標準の横スクロールで目的を果たせます。8rem の項目三つは 15rem の表示幅を超えます。リストにフォーカスして矢印キーを試します。キーボードの動作は環境によって違うため、最初と最後の行き先に直接移動できるリンクも用意します。",
+      "ウィンドウを狭くし、中央の行き先から縦にスワイプします。長いページではこのリストを越えてスクロールできるはずです。独自の操作手段を加えず横のジェスチャーだけ確保すると、タッチで最後の行き先に届かなくなるおそれがあります。"
+    ],
+    "ko": [
+      "기본 스크롤로 충분하면 유지하기",
+      "목적지를 가로로 나열한 목록은 기본 가로 스크롤로 충분할 수 있습니다. 8rem 항목 세 개가 15rem 표시 너비를 넘어갑니다. 목록에 포커스를 두고 방향키를 시험합니다. 플랫폼마다 키보드 동작이 다르므로 첫 목적지와 마지막 목적지로 바로 이동할 링크도 제공합니다.",
+      "창을 좁히고 가운데 목적지 위에서 세로로 밀어 봅니다. 긴 페이지에서는 이 목록을 지나 스크롤할 수 있어야 합니다. 별도 컨트롤을 추가하지 않고 가로 제스처만 확보하면 터치로 마지막 목적지에 도달하지 못할 수 있습니다."
+    ],
+    "th": [
+      "เก็บการเลื่อนมาตรฐานไว้เมื่อเพียงพอ",
+      "สำหรับแถวจุดหมาย การเลื่อนแนวนอนมาตรฐานอาจเพียงพอ สามรายการขนาด 8rem ยื่นเกินช่องกว้าง 15rem ลองปุ่มลูกศรเมื่อแถวมีโฟกัส การทำงานของแป้นพิมพ์ต่างกันตามแพลตฟอร์ม จึงมีลิงก์ให้ไปจุดหมายแรกหรือสุดท้ายโดยตรงด้วย",
+      "ลดความกว้างหน้าต่างแล้วเริ่มปัดแนวตั้งบนจุดหมายตรงกลาง ในหน้ายาวควรยังเลื่อนผ่านแถวนี้ได้ หากกันท่าทางแนวนอนไว้โดยไม่มีตัวควบคุมเพิ่มเติม ผู้ใช้จอสัมผัสอาจไปไม่ถึงจุดหมายสุดท้าย"
+    ],
+    "css": ".destinations {\n  display: flex;\n  width: 15rem;\n  max-width: 100%;\n  overflow-x: auto;\n  touch-action: auto;\n}\n\n.destinations span {\n  flex: 0 0 8rem;\n  padding-block: 1rem;\n}",
+    "html": "<a href=\"#park\" tabindex=\"0\">Park</a>\n<a href=\"#harbor\" tabindex=\"0\">Harbor</a>\n<section class=\"destinations\" tabindex=\"0\" aria-label=\"Stops\">\n  <span id=\"park\">Park</span>\n  <span>Market</span>\n  <span id=\"harbor\">Harbor</span>\n</section>"
+  },
+  {
+    "id": "ancestor-policy",
+    "en": [
+      "Trace the gesture from the starting point",
+      "The browser considers the touched element and relevant ancestors. For a pan, follow the chain up to and including the nearest scroll container. For zooming, check farther up toward the document. Each participating restriction matters. A child that allows everything cannot reopen a gesture blocked by a participating parent.",
+      "Start the same swipe on a caption, a photo and the gap between slides. If only one starting point fails, compare the boxes at those coordinates and their ancestor chains. A decorative overlay can make the gesture start on a different element."
+    ],
+    "tw": [
+      "從手勢起點往上追查",
+      "瀏覽器會考慮觸碰到的元素及相關祖先。平移時，往上追查到最近的捲動容器，包含容器本身。縮放時，要再往上檢查到文件。每個參與判定的限制都有影響。即使子元素全部允許，也無法重新開放參與判定的父元素所禁止的手勢。",
+      "分別從圖說、相片與投影片之間的空隙開始相同的滑動。若只有某個起點失敗，比較各座標下的盒子及其祖先。裝飾覆蓋層可能讓手勢從另一個元素開始。"
+    ],
+    "cn": [
+      "从手势起点向上追查",
+      "浏览器会考虑触碰到的元素和相关祖先。平移时，向上追查到最近的滚动容器，包括容器本身。缩放时，要再向上检查到文档。每个参与判断的限制都有影响。即使子元素全部允许，也无法重新开放参与判断的父元素所禁止的手势。",
+      "分别从图注、照片和幻灯片之间的空隙开始相同的滑动。如果只有某个起点失败，比较各坐标下的盒子及其祖先。装饰覆盖层可能让手势从另一个元素开始。"
+    ],
+    "ja": [
+      "ジェスチャーの開始位置からたどる",
+      "ブラウザーは触った要素と関連する祖先を考慮します。パンなら最も近いスクロールコンテナーを含むところまでたどります。ズームならさらに文書まで調べます。判定に加わる各制限が効きます。子ですべて許可しても、判定に加わる親で禁止した動作は復活しません。",
+      "説明文、写真、スライドの隙間から同じ方向にスワイプします。特定の開始位置だけで失敗するなら、その座標のボックスと祖先の連なりを比べます。装飾の層によって別の要素から開始する場合もあります。"
+    ],
+    "ko": [
+      "제스처 시작 지점부터 추적하기",
+      "브라우저는 터치한 요소와 관련 조상을 고려합니다. 이동은 가장 가까운 스크롤 컨테이너 자체까지 포함해서 따라갑니다. 확대는 더 위 문서까지 확인합니다. 판정에 참여하는 각 제한이 영향을 줍니다. 자식이 모든 동작을 허용해도 판정에 참여하는 부모가 막은 제스처를 다시 허용할 수 없습니다.",
+      "설명과 사진, 슬라이드 사이 틈에서 같은 제스처를 시작합니다. 한 지점에서만 실패하면 각 좌표의 상자와 조상 경로를 비교합니다. 장식 오버레이가 있으면 다른 요소에서 시작될 수 있습니다."
+    ],
+    "th": [
+      "ไล่จากจุดเริ่มท่าทาง",
+      "เบราว์เซอร์พิจารณาองค์ประกอบที่แตะและบรรพบุรุษที่เกี่ยวข้อง สำหรับการเลื่อนให้ไล่ขึ้นไปถึงกล่องเลื่อนที่ใกล้ที่สุดรวมตัวกล่องนั้นด้วย สำหรับการซูมให้ตรวจขึ้นไปถึงเอกสาร ข้อจำกัดทุกตัวที่ร่วมพิจารณามีผล ลูกที่อนุญาตทุกอย่างไม่อาจเปิดท่าทางที่แม่ซึ่งร่วมพิจารณาปิดไว้",
+      "ลองปัดแบบเดียวกันโดยเริ่มที่คำบรรยาย ภาพถ่าย และช่องระหว่างสไลด์ ถ้าไม่ทำงานเพียงจุดเดียวให้เทียบกล่อง ณ พิกัดเหล่านั้นกับสายบรรพบุรุษ ชั้นตกแต่งอาจทำให้ท่าทางเริ่มบนอีกองค์ประกอบ"
+    ],
+    "source": "https://www.w3.org/TR/pointerevents3/#determining-supported-direct-manipulation-behavior"
+  },
+  {
+    "id": "cancelled-drag",
+    "en": [
+      "Handle a drag that becomes a scroll",
+      "Suppose a person touches a photo and your code starts tracking movement on `pointerdown`. If the browser takes over a vertical scroll, the application can receive `pointercancel`. Clear the temporary drag indicator and abandon the pending slide change. Waiting only for `pointerup` can leave a slide stuck halfway.",
+      "Set the gesture policy before contact. Applying a different class in the press handler is too late for that gesture. Lift the finger and start again after each change. A diagonal start is worth testing because the browser must decide which motion it will handle."
+    ],
+    "tw": [
+      "處理拖曳轉為捲動的情況",
+      "假設使用者觸碰相片，程式在 `pointerdown` 時開始追蹤移動。若瀏覽器接手垂直捲動，應用程式可能收到 `pointercancel`。這時要清除暫時的拖曳提示，取消尚未完成的投影片切換。若只等 `pointerup`，投影片可能卡在半途。",
+      "手指接觸前就要設定好手勢。在按下時的處理程式才換類別，對這次手勢已經太晚。每次變更後抬起手指再重新開始。也要試試斜向起步，因為瀏覽器必須決定接手哪個動作。"
+    ],
+    "cn": [
+      "处理拖动转为滚动的情况",
+      "假设用户触碰照片，代码在 `pointerdown` 时开始跟踪移动。如果浏览器接管垂直滚动，应用可能收到 `pointercancel`。这时要清除临时的拖动提示，取消尚未完成的幻灯片切换。如果只等 `pointerup`，幻灯片可能卡在半途。",
+      "手指接触前就要设置好手势。在按下时的处理程序里才换类名，对这次手势已经太晚。每次变更后抬起手指再重新开始。也要试试斜向起步，因为浏览器必须决定接管哪个动作。"
+    ],
+    "ja": [
+      "ドラッグがスクロールに変わる場合に備える",
+      "写真に触れたとき `pointerdown` で移動の追跡を始めたとします。ブラウザーが縦スクロールを引き受けると、アプリケーションに `pointercancel` が届くことがあります。一時的なドラッグ表示を消し、保留中のスライド切り替えを中止します。`pointerup` だけを待つと途中で止まる場合があります。",
+      "ジェスチャーは触れる前に設定します。押したときの処理でクラスを変えてもそのジェスチャーには間に合いません。変更ごとに指を離してやり直します。ブラウザーがどの動きを扱うか判断する必要があるため、斜めから始める場合も試します。"
+    ],
+    "ko": [
+      "드래그가 스크롤로 바뀔 때 처리하기",
+      "사용자가 사진을 터치해 코드가 `pointerdown`에서 움직임 추적을 시작했다고 합시다. 브라우저가 세로 스크롤을 맡으면 애플리케이션이 `pointercancel`을 받을 수 있습니다. 임시 드래그 표시를 지우고 대기 중인 슬라이드 변경을 취소합니다. `pointerup`만 기다리면 슬라이드가 중간에 멈출 수 있습니다.",
+      "접촉 전에 제스처 정책을 정합니다. 누르기 처리기에서 클래스를 바꾸면 해당 제스처에는 이미 늦습니다. 바꿀 때마다 손가락을 떼고 다시 시작합니다. 브라우저가 처리할 움직임을 결정해야 하므로 대각선에서 시작하는 경우도 시험합니다."
+    ],
+    "th": [
+      "จัดการเมื่อลากแล้วกลายเป็นเลื่อน",
+      "สมมติว่าผู้ใช้แตะภาพและโค้ดเริ่มติดตามการเคลื่อนที่เมื่อเกิด `pointerdown` ถ้าเบราว์เซอร์รับช่วงการเลื่อนแนวตั้ง แอปอาจได้รับ `pointercancel` ให้ล้างตัวบอกการลากชั่วคราวและยกเลิกการเปลี่ยนสไลด์ที่ค้างอยู่ การรอเฉพาะ `pointerup` อาจทำให้สไลด์ค้างกลางทาง",
+      "ตั้งกฎท่าทางก่อนแตะ การเปลี่ยนคลาสในโค้ดที่ทำงานเมื่อกดสายเกินไปสำหรับท่าทางนั้น หลังเปลี่ยนแต่ละครั้งให้ยกนิ้วแล้วเริ่มใหม่ ลองเริ่มแนวทแยงด้วยเพราะเบราว์เซอร์ต้องตัดสินใจว่าจะจัดการการเคลื่อนแบบใด"
+    ]
+  },
+  {
+    "id": "alternative-inputs",
+    "en": [
+      "Offer a way to move without dragging",
+      "Give a custom carousel Previous and Next buttons that work by tap and keyboard. Keep them reachable when the page is zoomed. A keyboard shortcut alone cannot help someone using a single pointer who finds a sustained drag difficult.",
+      "Test each route independently. Use one finger to move vertically through the page, two fingers to zoom, then navigate every slide with single taps. A mouse wheel or scrollbar tests another input path and cannot confirm the touch behavior."
+    ],
+    "tw": [
+      "提供不必拖曳的移動方式",
+      "自訂輪播要有能用輕觸與鍵盤操作的上一張、下一張按鈕。放大頁面後仍要能移到這些按鈕。若使用者只能操作單一指標，又不方便持續拖曳，光有鍵盤快速鍵並不能幫上忙。",
+      "分別測試各種方式。單指垂直捲動頁面，雙指縮放，再用單次輕觸逐一切換所有投影片。滑鼠滾輪或捲軸走的是另一種輸入途徑，無法證明觸控行為正確。"
+    ],
+    "cn": [
+      "提供无须拖动的移动方式",
+      "自定义轮播要有能用轻触和键盘操作的上一张、下一张按钮。放大页面后仍要能移到这些按钮。如果用户只能操作单个指针，又不方便持续拖动，光有键盘快捷键并不能帮上忙。",
+      "分别测试各种方式。单指垂直滚动页面，双指缩放，再用单次轻触逐一切换所有幻灯片。鼠标滚轮或滚动条走的是另一种输入途径，无法证明触控行为正确。"
+    ],
+    "ja": [
+      "ドラッグ以外の移動手段を用意する",
+      "独自のカルーセルにはタップとキーボードで使える前後のボタンを用意します。ページを拡大しても届くようにします。一本のポインターで操作し、ドラッグを続けるのが難しい人にはキーボードショートカットだけでは足りません。",
+      "手段ごとに試します。指一本でページを縦に移動し、二本で拡大し、一回ずつのタップで全スライドを移動します。マウスホイールやスクロールバーの試験は別の入力経路なので、タッチの動作は確認できません。"
+    ],
+    "ko": [
+      "드래그 없이 이동할 방법 제공하기",
+      "사용자 지정 캐러셀에 탭과 키보드로 작동하는 이전 및 다음 버튼을 둡니다. 페이지를 확대해도 닿도록 합니다. 포인터 하나로 조작하면서 오래 끌기 어려운 사람에게는 키보드 단축키만으로 부족합니다.",
+      "각 경로를 따로 시험합니다. 한 손가락으로 페이지를 세로로 이동하고 두 손가락으로 확대한 뒤 한 번씩 탭해 모든 슬라이드를 이동합니다. 마우스 휠이나 스크롤 막대는 다른 입력 경로라서 터치 동작을 확인할 수 없습니다."
+    ],
+    "th": [
+      "เพิ่มวิธีเลื่อนโดยไม่ต้องลาก",
+      "ให้สไลด์แบบกำหนดเองมีปุ่มก่อนหน้าและถัดไปที่ใช้ได้ทั้งแตะและแป้นพิมพ์ ซูมหน้าแล้วต้องยังเข้าถึงปุ่มได้ แป้นลัดอย่างเดียวช่วยคนที่ใช้ตัวชี้เดียวและลากต่อเนื่องได้ลำบากไม่ได้",
+      "ทดสอบแต่ละวิธีแยกกัน ใช้นิ้วเดียวเลื่อนหน้าขึ้นลง สองนิ้วซูม แล้วแตะครั้งละครั้งเพื่อไปให้ครบทุกสไลด์ ล้อเมาส์หรือแถบเลื่อนทดสอบอีกเส้นทางหนึ่ง จึงยืนยันพฤติกรรมสัมผัสไม่ได้"
+    ],
+    "source": "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html"
+  }
+]

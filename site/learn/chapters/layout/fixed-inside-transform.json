@@ -1,0 +1,130 @@
+[
+  {
+    "id": "measure-two-corners",
+    "en": [
+      "Watch which corner B follows",
+      "B has a `4px` offset from the top and right. A card with `transform: translateX(0)` supplies both reference edges even though the transformation leaves the card visually unchanged. Turning the transform off makes the edges of the preview viewport the reference. The dashed card is still in the same place.",
+      "Test on a longer page. Put the card `60px` below the top and scroll down `32px`. With the transform, B starts `64px` down and moves to `32px`. With no capturing ancestor it stays `4px` below the viewport edge throughout the scroll."
+    ],
+    "tw": [
+      "觀察 B 跟著哪個角落",
+      "B 的上方和右方偏移量都是 `4px`。卡片設有 `transform: translateX(0)` 時，雖然外觀位置沒有改變，這兩個基準邊都由卡片提供。關閉變形後，基準改成預覽檢視區的邊緣。虛線卡片仍在原位。",
+      "在較長的頁面測試。將卡片放在距頂端 `60px` 處，往下捲動 `32px`。有變形時，B 一開始距頂端 `64px`，捲動後變成 `32px`。若沒有祖先元素建立這個定位基準，B 在捲動過程中會一直距檢視區上緣 `4px`。"
+    ],
+    "cn": [
+      "观察 B 跟着哪个角落",
+      "B 的顶部和右侧偏移量都是 `4px`。卡片设有 `transform: translateX(0)` 时，虽然视觉位置没有改变，这两个基准边都由卡片提供。关闭变换后，基准改为预览视口的边缘。虚线卡片仍在原位。",
+      "在较长的页面上测试。将卡片放在距顶部 `60px` 处，向下滚动 `32px`。有变换时，B 起初距顶部 `64px`，滚动后变为 `32px`。如果没有祖先元素建立这个定位基准，B 在滚动过程中会始终距视口上边缘 `4px`。"
+    ],
+    "ja": [
+      "B がどの角に追従するかを見る",
+      "B の指定は上と右から `4px` です。カードの `transform: translateX(0)` は見た目の位置を変えなくても、両方の基準をカードにします。変形を外すとプレビューのビューポートの辺が基準になります。破線のカードは元の位置です。",
+      "長いページで試します。カードを上から `60px` に置き、`32px` 下へスクロールします。変形があると B は上から `64px` の位置から `32px` の位置に動きます。基準を作る祖先がなければスクロール中もビューポートの上端から `4px` を保ちます。"
+    ],
+    "ko": [
+      "B가 따라가는 모서리 확인하기",
+      "B는 위쪽과 오른쪽에서 각각 `4px` 떨어지도록 지정되어 있습니다. 카드에 `transform: translateX(0)`이 있으면 겉으로는 카드가 움직이지 않아도 양쪽 기준이 모두 카드가 됩니다. 변환을 끄면 미리 보기 뷰포트가 기준입니다. 점선 카드는 제자리에 있습니다.",
+      "긴 페이지에서 시험합니다. 카드를 위에서 `60px` 위치에 놓고 아래로 `32px` 스크롤합니다. 변환이 있으면 B가 위에서 `64px` 지점에서 `32px` 지점으로 이동합니다. 기준을 만드는 조상이 없으면 스크롤하는 내내 뷰포트 위쪽 끝에서 `4px`을 유지합니다."
+    ],
+    "th": [
+      "ดูว่า B ตามมุมใด",
+      "B อยู่ห่างจากด้านบนและขวาด้านละ `4px` การ์ดที่มี `transform: translateX(0)` จะเป็นขอบอ้างอิงทั้งสองด้าน แม้ตำแหน่งที่เห็นของการ์ดไม่เปลี่ยน เมื่อปิดการแปลง ขอบวิวพอร์ตของตัวอย่างจะเป็นฐานอ้างอิง การ์ดเส้นประยังอยู่ที่เดิม",
+      "ทดสอบในหน้าที่ยาวขึ้น วางการ์ดห่างจากด้านบน `60px` แล้วเลื่อนลง `32px` เมื่อมีการแปลง B เริ่มที่ระยะ `64px` แล้วเลื่อนมาอยู่ที่ `32px` หากไม่มีองค์ประกอบบรรพบุรุษที่สร้างจุดอ้างอิงนี้ B จะอยู่ห่างจากขอบบนของวิวพอร์ต `4px` ตลอดเวลาที่เลื่อน"
+    ],
+    "source": "https://www.w3.org/TR/css-transforms-1/#transform-rendering"
+  },
+  {
+    "id": "ancestor-chain",
+    "keys": [
+      "transform: none",
+      "translate: 0",
+      "will-change: transform",
+      "contain: paint",
+      "position: relative"
+    ],
+    "en": [
+      "Walk outward from the control",
+      "The ancestor’s transform no longer supplies a fixed positioning containing block. Inspect the next ancestor if the control jumps to another card.",
+      "An individual transform can still be present when the transform list reads `none`. Zero displacement and an absent transform have different effects here.",
+      "A hint left on a finished transition can establish the reference before any visible animation. Remove unnecessary hints after checking the component’s animation states.",
+      "Layout and paint containment can both capture the fixed child. Paint containment can also clip it at the ancestor’s edge.",
+      "Relative positioning by itself can anchor an absolute child. A fixed child continues looking for a fixed positioning containing block."
+    ],
+    "tw": [
+      "從控制項逐層往外查",
+      "這一層的變形不再提供固定定位的包含塊。若控制項跳到另一張卡片，請繼續檢查上一層。",
+      "即使變形清單顯示 `none`，仍可能有獨立的變形屬性生效。在這裡，位移為零和完全沒有變形會產生不同結果。",
+      "轉場結束後留下的提示，可能在任何動畫可見之前就建立定位基準。請檢查元件的動畫狀態，再移除不需要的提示。",
+      "排版與繪製包含都可能成為固定子元素的定位基準。繪製包含還可能在祖先元素的邊緣裁切它。",
+      "單靠相對定位就能為絕對定位的子元素建立基準。固定定位的子元素仍會繼續尋找自己的包含塊。"
+    ],
+    "cn": [
+      "从控件逐层向外查",
+      "这一层的变换不再提供固定定位的包含块。如果控件跳到另一张卡片，请继续检查上一层。",
+      "即使变换列表显示 `none`，仍可能有独立的变换属性生效。在这里，位移为零和完全没有变换会产生不同结果。",
+      "过渡结束后留下的提示，可能在任何动画可见之前就建立定位基准。请检查组件的动画状态，再移除不需要的提示。",
+      "布局与绘制包含都可能成为固定子元素的定位基准。绘制包含还可能在祖先元素的边缘裁剪它。",
+      "单靠相对定位就能为绝对定位的子元素建立基准。固定定位的子元素仍会继续寻找自己的包含块。"
+    ],
+    "ja": [
+      "操作部から祖先をさかのぼる",
+      "この祖先の変形は固定配置の包含ブロックを作らなくなります。別のカードに移ったら、さらに外側を調べます。",
+      "変形リストが `none` でも個別の変形が残っていることがあります。移動量ゼロと変形なしではここでの効果が違います。",
+      "トランジションの後も残るヒントが、実際に見える動きの前から基準を作ることがあります。部品のアニメーションの状態を調べ、不要なヒントを外します。",
+      "レイアウトの封じ込めと描画の封じ込めはどちらも固定配置の子の基準を作れます。描画の封じ込めは祖先の端で子を切り取ることもあります。",
+      "相対配置だけでも絶対配置の子の基準を作れます。固定配置の子は固定配置用の包含ブロックを探し続けます。"
+    ],
+    "ko": [
+      "컨트롤에서 조상을 따라 올라가기",
+      "해당 조상의 변환이 더는 고정 위치의 컨테이닝 블록을 만들지 않습니다. 다른 카드로 옮겨 갔다면 상위 조상을 계속 살펴봅니다.",
+      "변환 목록이 `none`이어도 개별 변환 속성이 남을 수 있습니다. 이동량이 0인 것과 변환이 없는 것은 여기서 효과가 다릅니다.",
+      "전환 후에도 남은 힌트가 화면에 움직임이 보이기 전부터 위치 기준을 만들 수 있습니다. 컴포넌트의 애니메이션 상태를 확인한 뒤 불필요한 힌트를 제거합니다.",
+      "레이아웃 격리와 페인트 격리 모두 고정 자식의 기준이 될 수 있습니다. 페인트 격리는 조상 가장자리에서 자식을 자르기도 합니다.",
+      "상대 위치 자체로 절대 위치 자식의 기준이 될 수 있습니다. 고정 위치 자식은 고정 위치용 컨테이닝 블록을 계속 찾습니다."
+    ],
+    "th": [
+      "ไล่จากองค์ประกอบที่ตรึงขึ้นไปยังองค์ประกอบบรรพบุรุษ",
+      "การแปลงขององค์ประกอบชั้นนี้ไม่สร้างบล็อกอ้างอิงสำหรับตำแหน่งตรึงอีก หากองค์ประกอบที่ตรึงย้ายไปที่การ์ดอื่นให้ตรวจชั้นถัดไป",
+      "แม้รายการการแปลงจะแสดง `none` ก็อาจมีพร็อพเพอร์ตีการแปลงรายตัวอยู่ ในกรณีนี้การเลื่อนเป็นระยะศูนย์กับการไม่มีการแปลงให้ผลต่างกัน",
+      "คำใบ้ที่ยังค้างหลังการเปลี่ยนผ่านอาจสร้างฐานอ้างอิงก่อนที่ภาพจะเริ่มเคลื่อนไหว ตรวจสถานะแอนิเมชันของคอมโพเนนต์ก่อนนำคำใบ้ที่ไม่จำเป็นออก",
+      "ทั้งการจำกัดเลย์เอาต์และการจำกัดการวาดอาจเป็นฐานให้ลูกที่ตรึง การจำกัดการวาดยังอาจตัดลูกตรงขอบขององค์ประกอบบรรพบุรุษด้วย",
+      "การวางแบบสัมพัทธ์เพียงอย่างเดียวเป็นฐานให้ลูกแบบสัมบูรณ์ได้ ส่วนลูกที่ตรึงจะค้นหาบล็อกอ้างอิงสำหรับตำแหน่งตรึงต่อไป"
+    ],
+    "source": "https://www.w3.org/TR/css-position-3/#def-cb"
+  },
+  {
+    "id": "animate-the-surface",
+    "en": [
+      "Move the effect to a sibling",
+      "Move the transform to the artwork A and put the fixed link B beside it in the markup. Use Tab to focus B. A moves `24px` to the right, instantly if reduced motion is enabled. Scroll during the transition and once it ends. B should stay `4px` from the top of the viewport. Press Enter to return to A.",
+      "After moving an interactive control, verify that keyboard focus still reaches it at a sensible point in the page. Changing the element’s parent can change its position in the navigation sequence."
+    ],
+    "tw": [
+      "將效果移到同層元素",
+      "只在卡片圖案 A 上設定變形，把固定連結 B 放在同一層。按 Tab 讓 B 取得焦點，A 會往右移 `24px`。若啟用減少動態效果，A 會立即就位。請在轉場進行中和結束後分別捲動頁面，B 應一直距檢視區頂端 `4px`。按 Enter 回到 A。",
+      "移動互動控制項後，請確認鍵盤焦點仍會在合理的時機到達該項目。改變父元素可能會改變它在導覽順序中的位置。"
+    ],
+    "cn": [
+      "把效果移到同级元素",
+      "只在卡片图案 A 上设置变换，把固定链接 B 放在同一层。按 Tab 让 B 获得焦点，A 会向右移动 `24px`。如果启用减少动态效果，A 会立即就位。请在过渡过程中和结束后分别滚动页面，B 应始终距视口顶部 `4px`。按 Enter 回到 A。",
+      "移动交互控件后，请确认键盘焦点仍会在合理的时机到达该项。改变父元素可能会改变它在导航顺序中的位置。"
+    ],
+    "ja": [
+      "効果を兄弟要素に移す",
+      "変形はカードの絵 A にだけ指定し、固定配置のリンク B はその兄弟要素にします。Tab キーで B にフォーカスすると、A が右へ `24px` 移動します。動きを抑える設定ではすぐに移動します。トランジションの途中と終了後にページをスクロールし、いずれも B がビューポート上端から `4px` の位置に留まるか確認します。Enter キーで A に戻れます。",
+      "操作部を移動した後は、キーボードフォーカスが自然な順序で届くか確認します。親を変えると移動順での位置も変わることがあります。"
+    ],
+    "ko": [
+      "효과를 형제 요소로 옮기기",
+      "변환은 카드 그림 A에만 적용하고 고정 링크 B는 형제 요소로 둡니다. Tab 키로 B에 포커스를 두면 A가 오른쪽으로 `24px` 이동합니다. 동작 줄이기 설정을 켰다면 즉시 이동합니다. 전환 도중과 끝난 뒤에 페이지를 스크롤해 보세요. B는 뷰포트 위쪽 끝에서 `4px` 떨어진 자리에 그대로 있어야 합니다. Enter 키로 A에 돌아갑니다.",
+      "컨트롤을 옮긴 뒤 키보드 포커스가 여전히 자연스러운 순서로 도달하는지 확인합니다. 부모를 바꾸면 탐색 순서도 달라질 수 있습니다."
+    ],
+    "th": [
+      "ย้ายเอฟเฟกต์ไปยังองค์ประกอบระดับเดียวกัน",
+      "กำหนดการแปลงเฉพาะภาพ A ในการ์ด แล้ววางลิงก์ B ที่ตรึงไว้เป็นองค์ประกอบระดับเดียวกัน กด Tab เพื่อโฟกัส B แล้ว A จะเลื่อนไปทางขวา `24px` หากเปิดการลดการเคลื่อนไหวไว้ A จะย้ายไปทันที ลองเลื่อนหน้าระหว่างและหลังการเปลี่ยนผ่าน B ควรอยู่ห่างจากขอบบนของวิวพอร์ต `4px` ตลอด กด Enter เพื่อกลับไปที่ A",
+      "เมื่อย้ายลิงก์ ให้ตรวจว่าโฟกัสจากแป้นพิมพ์ยังไปถึงลิงก์ตามลำดับที่เหมาะสม การเปลี่ยนองค์ประกอบแม่อาจเปลี่ยนตำแหน่งของลิงก์ในลำดับการนำทาง"
+    ],
+    "css": ".card {\n  min-height: 180vh;\n}\n.card-surface {\n  width: max-content;\n  transform: translateX(0);\n}\n.card:focus-within .card-surface {\n  transform: translateX(24px);\n}\n@media (prefers-reduced-motion: no-preference) {\n  .card-surface {\n    transition: transform 2s;\n  }\n}\n.page-action {\n  position: fixed;\n  top: 4px;\n  right: 4px;\n}",
+    "html": "<div class=\"card\">\n  <div class=\"card-surface\" id=\"artwork\" tabindex=\"-1\">A</div>\n  <a class=\"page-action\" href=\"#artwork\" tabindex=\"0\">B → A</a>\n</div>"
+  }
+]

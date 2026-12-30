@@ -1,0 +1,204 @@
+[
+  {
+    "id": "two-axes",
+    "en": [
+      "Read the two alignment settings together",
+      "Trace a line from A to C. That is the main axis in this example. The `justify-content` setting distributes spare room along it. A line at right angles to that path is the cross axis, where `align-items` centers each box.",
+      "After the switch to `column`, each box is `32px` tall. Three boxes use `96px` of the available `120px`. With `space-between` the remaining `24px` is split into two intervals of `12px`. The boxes sit halfway across the `200px` width because cross-axis centering is still active.",
+      "If you remove the specified height, the column can become just tall enough for its children. Once the spare height is gone, the intervals disappear. Use `gap` when you need a minimum distance regardless of spare room."
+    ],
+    "tw": [
+      "一起讀懂兩個對齊設定",
+      "從 A 連一條線到 C，這就是範例的主軸。`justify-content` 沿著這條軸分配多餘空間。與這條線垂直的是交叉軸，`align-items` 讓每個方塊在這條軸上置中。",
+      "切到 `column` 後，每個方塊高 `32px`。三個方塊在可用的 `120px` 中占了 `96px`。`space-between` 會把剩下的 `24px` 分成兩個 `12px` 的間隔。交叉軸的置中設定仍然有效，所以方塊位在 `200px` 寬度的中央。",
+      "如果移除指定高度，容器可能剛好只和子元素疊起來一樣高。沒有多餘高度時，兩個間隔也會消失。若無論剩餘空間多少都要保留最小間隔，請用 `gap`。"
+    ],
+    "cn": [
+      "结合两个对齐设置来理解",
+      "从 A 连一条线到 C，这就是示例的主轴。`justify-content` 沿着这条轴分配多余空间。与这条线垂直的是交叉轴，`align-items` 让每个盒子在这条轴上居中。",
+      "切换到 `column` 后，每个盒子高 `32px`。三个盒子占了可用高度 `120px` 中的 `96px`。`space-between` 会把剩下的 `24px` 分成两个 `12px` 的间隔。交叉轴的居中设置仍然有效，所以盒子位于 `200px` 宽度的中央。",
+      "如果移除指定高度，容器可能刚好只和子元素叠起来一样高。没有多余高度时，两个间隔也会消失。如果无论剩余空间多少都要保留最小间隔，请用 `gap`。"
+    ],
+    "ja": [
+      "二つの整列指定を一緒に読む",
+      "A から C に線を引くと、例の主軸が分かります。`justify-content` はこの軸に沿って余りを配分します。この線と直角に交わるのが交差軸で、`align-items` が各ボックスをその軸の中央に置きます。",
+      "`column` にすると各ボックスの高さは `32px` です。三つで高さ `120px` のうち `96px` を使います。`space-between` で残る `24px` を `12px` ずつ二つの間隔に分けます。交差軸の中央揃えも有効なので、各ボックスは幅 `200px` の中央に置かれます。",
+      "高さの指定を外すと縦並びの子がちょうど収まる高さになり、余りがなくなると間隔も消えます。余りに関係なく最小限の間隔を確保するなら `gap` を使います。"
+    ],
+    "ko": [
+      "두 정렬 설정 함께 읽기",
+      "A에서 C까지 선을 그어 보세요. 이 선이 예제의 주축입니다. `justify-content`는 이 축을 따라 남는 공간을 분배합니다. 이 선과 직각인 축은 교차축이며 `align-items`가 각 상자를 이 축의 가운데 놓습니다.",
+      "`column`으로 바꾸면 각 상자의 높이는 `32px`입니다. 세 상자가 가용 높이 `120px` 중 `96px`을 차지합니다. `space-between`이 나머지 `24px`을 각각 `12px`인 두 간격으로 나눕니다. 교차축 가운데 정렬도 그대로여서 상자들은 `200px` 너비의 가운데에 놓입니다.",
+      "지정한 높이를 지우면 컨테이너가 자식을 쌓은 높이에 딱 맞을 수 있습니다. 남는 높이가 사라지면 간격도 사라집니다. 남는 공간과 관계없이 최소 간격이 필요하면 `gap`을 쓰세요."
+    ],
+    "th": [
+      "อ่านการจัดแนวสองค่าคู่กัน",
+      "ลากเส้นจาก A ไป C นั่นคือแกนหลักในตัวอย่างนี้ `justify-content` แบ่งพื้นที่เหลือตามแกนนี้ ส่วนแกนที่ตั้งฉากกันคือแกนขวางที่ `align-items` ใช้จัดแต่ละกล่องกึ่งกลาง",
+      "เมื่อเปลี่ยนเป็น `column` แต่ละกล่องสูง `32px` สามกล่องใช้ `96px` จากพื้นที่ `120px` ค่า `space-between` แบ่ง `24px` ที่เหลือเป็นสองช่วง ช่วงละ `12px` กล่องยังอยู่กึ่งกลางความกว้าง `200px` เพราะการจัดกลางแกนขวางยังมีผลอยู่",
+      "หากเอาความสูงที่ระบุไว้ออก คอลัมน์อาจสูงแค่พอดีลูก เมื่อไม่มีความสูงเหลือ ระยะห่างก็หายไป หากต้องการเว้นระยะขั้นต่ำไม่ว่าจะมีพื้นที่เหลือหรือไม่ให้ใช้ `gap`"
+    ]
+  },
+  {
+    "id": "four-directions",
+    "keys": [
+      "row",
+      "row-reverse",
+      "column",
+      "column-reverse"
+    ],
+    "en": [
+      "Locate the first item",
+      "Start at the inline start. In horizontal English text the first item sits on the left. With `dir=\"rtl\"` on the container it starts on the right.",
+      "Use the inline axis in reverse. In a right-to-left row the first item moves to the left. The characters inside each label keep their own text direction.",
+      "Start where the first block goes. In horizontal writing this is the top. In `vertical-rl` it is the right side, and successive items move left.",
+      "Begin at the end of the block axis. In horizontal writing the first item starts at the bottom. Check that your scrollable list opens at the end you intend before using this for a message history."
+    ],
+    "tw": [
+      "找出第一個項目的位置",
+      "從行內起點開始。橫排英文的第一項在左邊。若容器設有 `dir=\"rtl\"`，就會從右邊開始。",
+      "反轉行內軸的排列方向。在由右到左的橫列裡，第一項會移到左側。每個標籤的文字仍保有自己的書寫方向。",
+      "從第一個區塊放置的位置開始。水平書寫時是上方，採用 `vertical-rl` 時則在右側，後續項目往左排。",
+      "從區塊軸的終點開始。水平書寫時第一項在底部。要用在訊息記錄前，請確認可捲動清單開啟時停在預期的那一端。"
+    ],
+    "cn": [
+      "找出第一项的位置",
+      "从行内起点开始。横排英文的第一项在左边。如果容器设置了 `dir=\"rtl\"`，就会从右边开始。",
+      "反转行内轴的排列方向。在从右到左的横排里，第一项会移到左侧。标签里的文字仍保留自己的书写方向。",
+      "从第一个块放置的位置开始。水平书写时是上方，采用 `vertical-rl` 时则在右侧，后续项向左排列。",
+      "从块轴的终点开始。水平书写时第一项在底部。要用在消息记录之前，请确认可滚动列表打开时停在预期的那一端。"
+    ],
+    "ja": [
+      "最初の項目の位置を調べる",
+      "インライン始端から始めます。横書きの英語では最初の項目は左に来ます。コンテナーに `dir=\"rtl\"` を指定すると右から始まります。",
+      "インライン軸を逆に進みます。右から左の行では最初の項目が左に移ります。各ラベル内の文字の向きはそのままです。",
+      "最初のブロックを置く位置から始めます。横書きでは上、`vertical-rl` では右に置き、続く項目は左に進みます。",
+      "ブロック軸の終端から始めます。横書きでは最初の項目が下に来ます。メッセージ履歴に使う前に、スクロールできる一覧を開いたとき意図した端が見えるか確かめます。"
+    ],
+    "ko": [
+      "첫 항목의 위치 찾기",
+      "인라인 시작에서 출발합니다. 영어 가로쓰기에서는 첫 항목이 왼쪽에 옵니다. 컨테이너에 `dir=\"rtl\"`을 지정하면 오른쪽에서 시작합니다.",
+      "인라인 축의 반대 방향으로 진행합니다. 오른쪽에서 왼쪽으로 쓰는 행에서는 첫 항목이 왼쪽으로 갑니다. 각 레이블 안 글자의 방향은 유지됩니다.",
+      "첫 블록이 놓일 곳에서 시작합니다. 가로쓰기에서는 위쪽입니다. `vertical-rl`에서는 오른쪽에서 시작해 다음 항목이 왼쪽으로 갑니다.",
+      "블록 축 끝에서 시작합니다. 가로쓰기에서는 첫 항목이 아래에 놓입니다. 대화 기록에 쓰기 전에 스크롤 목록을 열었을 때 의도한 쪽 끝이 보이는지 확인하세요."
+    ],
+    "th": [
+      "หาตำแหน่งรายการแรก",
+      "เริ่มที่ต้นแกนอินไลน์ ในภาษาอังกฤษแนวนอน รายการแรกอยู่ทางซ้าย หากคอนเทนเนอร์มี `dir=\"rtl\"` จะเริ่มทางขวา",
+      "กลับทิศการเรียงตามแกนอินไลน์ ในแถวขวาไปซ้าย รายการแรกจะย้ายไปอยู่ซ้าย ข้อความภายในป้ายแต่ละอันยังคงทิศเดิม",
+      "เริ่มตรงตำแหน่งที่วางบล็อกแรก ในโหมดเขียนแนวนอนคือด้านบน ส่วน `vertical-rl` จะเริ่มทางขวาแล้วเรียงรายการต่อไปทางซ้าย",
+      "เริ่มที่ปลายแกนบล็อก ในโหมดเขียนแนวนอนรายการแรกจะอยู่ล่างสุด ก่อนใช้กับประวัติข้อความ ให้ตรวจว่าเมื่อเปิดรายการที่เลื่อนได้แล้วเห็นปลายด้านที่ต้องการ"
+    ],
+    "source": "https://www.w3.org/TR/css-flexbox-1/#flex-direction-property"
+  },
+  {
+    "id": "switch-the-toolbar",
+    "en": [
+      "Switch a toolbar when its panel gets wider",
+      "A compact toolbar stacks a project name above a group of actions. Start with `column` on the toolbar. The buttons inside their own flex container can stay side by side. Flex direction is local to each container and is not inherited.",
+      "When the surrounding panel reaches `30rem`, place the project name and the action group in one row. Keep the query on the outer panel so that a narrow sidebar still stacks them on a wide screen. Choose the threshold by trying real project names and translated button labels.",
+      "In Master CSS, `flex flex-col` gives the toolbar its narrow arrangement. Check whether your items have a length set on `flex-basis` before switching directions. A starting width of `12rem` in a row becomes a starting height of `12rem` in a column. Use `auto` if the stacked version should follow content height."
+    ],
+    "tw": [
+      "依面板寬度切換工具列",
+      "精簡工具列把專案名稱排在一組操作按鈕上方。先在工具列設定 `column`。按鈕有自己的 Flex 容器，仍然能並排。排列方向只作用於各自的容器，子元素不會繼承。",
+      "外層面板達到 `30rem` 時，讓專案名稱和操作群組排成一列。以外層面板為查詢對象，即使畫面很寬，窄側欄仍能維持上下排列。請用實際的專案名稱和翻譯後的按鈕文字找出合適的門檻。",
+      "使用 Master CSS 時，`flex flex-col` 就能建立工具列的窄版排列。換方向前，檢查項目的 `flex-basis` 是否有指定長度。橫排的 `12rem` 起始寬度，到了直向排列就變成 `12rem` 起始高度。如果直向時應該讓高度跟著內容，請用 `auto`。"
+    ],
+    "cn": [
+      "根据面板宽度切换工具栏",
+      "紧凑工具栏把项目名称排在一组操作按钮上方。先在工具栏上设置 `column`。按钮有自己的 Flex 容器，依然能并排。排列方向只作用于各自的容器，子元素不会继承。",
+      "外层面板达到 `30rem` 时，让项目名称和操作组排成一行。把外层面板作为查询对象，即使屏幕很宽，窄侧栏也能保持上下排列。用真实的项目名称和翻译后的按钮文字找出合适的门槛。",
+      "使用 Master CSS 时，`flex flex-col` 就能建立工具栏的窄版排列。切换方向前，检查各项的 `flex-basis` 有没有指定长度。横排的 `12rem` 起始宽度到了纵排就变成 `12rem` 起始高度。如果纵排时应该让高度跟随内容，请用 `auto`。"
+    ],
+    "ja": [
+      "パネルの幅でツールバーの向きを変える",
+      "狭いツールバーではプロジェクト名の下に操作ボタンをまとめます。ツールバーにまず `column` を指定します。ボタンは別のフレックスコンテナーに入っているため横並びを保てます。フレックスの向きはコンテナーごとの設定で、継承されません。",
+      "外側のパネルが `30rem` に達したら名前と操作グループを一行に並べます。外側のパネルをクエリーの対象にすると、広い画面でも狭いサイドバーでは縦並びを保てます。実際のプロジェクト名と翻訳したボタンの文言で境界を決めます。",
+      "Master CSS では `flex flex-col` で狭いときの配置を作れます。切り替える前に項目の `flex-basis` に長さが指定されていないか調べます。横並びで開始幅が `12rem` なら、縦並びでは開始時の高さが `12rem` になります。縦並びで内容の高さを使うなら `auto` にします。"
+    ],
+    "ko": [
+      "패널 너비에 따라 도구 모음 전환하기",
+      "좁은 도구 모음에서는 프로젝트 이름을 작업 버튼 묶음 위에 놓습니다. 도구 모음은 `column`으로 시작합니다. 버튼들은 별도의 플렉스 컨테이너에 있어서 계속 나란히 놓을 수 있습니다. 플렉스 방향은 컨테이너마다 따로 정하고 상속되지 않습니다.",
+      "바깥 패널이 `30rem`에 도달하면 이름과 작업 묶음을 한 줄로 놓습니다. 바깥 패널을 쿼리 대상으로 두면 넓은 화면에서도 좁은 사이드바 안에서는 세로 배치가 유지됩니다. 실제 프로젝트 이름과 번역한 버튼 문구로 기준 너비를 정하세요.",
+      "Master CSS에서는 `flex flex-col`로 좁은 배치를 만듭니다. 방향을 바꾸기 전에 항목의 `flex-basis`에 길이가 있는지 확인하세요. 가로 배치의 시작 너비 `12rem`은 세로 배치에서 시작 높이 `12rem`이 됩니다. 세로로 쌓을 때 콘텐츠 높이를 쓰려면 `auto`를 선택하세요."
+    ],
+    "th": [
+      "สลับทิศแถบเครื่องมือตามความกว้างแผง",
+      "แถบเครื่องมือขนาดเล็กวางชื่อโครงการเหนือกลุ่มปุ่ม เริ่มด้วย `column` ที่แถบเครื่องมือ ส่วนปุ่มมีคอนเทนเนอร์เฟล็กซ์ของตัวเองจึงเรียงข้างกันต่อได้ ทิศเฟล็กซ์กำหนดแยกในแต่ละคอนเทนเนอร์และไม่สืบทอด",
+      "เมื่อแผงด้านนอกกว้างถึง `30rem` ให้วางชื่อโครงการกับกลุ่มปุ่มในแถวเดียวกัน ใช้แผงด้านนอกเป็นเป้าหมายคิวรีเพื่อให้ยังเรียงซ้อนในแถบด้านข้างแคบแม้จอกว้าง เลือกเกณฑ์ด้วยชื่อโครงการจริงและข้อความปุ่มที่แปลแล้ว",
+      "ใน Master CSS ใช้ `flex flex-col` จัดแถบเครื่องมือแบบแคบ ก่อนเปลี่ยนทิศให้ตรวจว่ารายการระบุความยาวใน `flex-basis` ไว้หรือไม่ ความกว้างตั้งต้น `12rem` ในแถวจะกลายเป็นความสูงตั้งต้น `12rem` ในคอลัมน์ หากต้องการให้ความสูงเมื่อเรียงซ้อนตามเนื้อหาให้ใช้ `auto`"
+    ],
+    "css": ".project { container-type: inline-size; }\n\n.toolbar, .actions {\n  display: flex;\n  gap: 0.75rem;\n}\n\n.toolbar {\n  flex-direction: column;\n  overflow-wrap: anywhere;\n}\n\n.actions { flex-wrap: wrap; }\n\n@container (min-width: 30rem) {\n  .toolbar {\n    flex-direction: row;\n    align-items: center;\n    justify-content: space-between;\n  }\n}",
+    "html": "<section class=\"project\">\n  <div class=\"toolbar\">\n    <strong>Trail maps</strong>\n    <div class=\"actions\">\n      <button type=\"button\">Edit</button>\n      <button type=\"button\">Export</button>\n    </div>\n  </div>\n</section>",
+    "classes": "flex flex-col"
+  },
+  {
+    "id": "reverse-a-line",
+    "en": [
+      "Reverse items or stack lines differently?",
+      "Arrange four badges so only two fit in a row. In left-to-right text with `row-reverse` and ordinary wrapping, the first badge sits at the right edge of the first row. The second sits to its left. The third starts at the right edge of the next row.",
+      "To place the second row above the first while keeping the badges in each row left to right, use `flex-flow: row wrap-reverse`. The shorthand sets both direction and wrapping. A later `flex-flow: column` also resets wrapping to `nowrap`, so keep both values if both matter."
+    ],
+    "tw": [
+      "要反轉項目，還是改變各行的堆疊方向？",
+      "排列四個徽章，讓每列只放得下兩個。文字從左往右，搭配 `row-reverse` 和一般換行時，第一個徽章在首列右端，第二個在它左邊。第三個從下一列右端開始。",
+      "若要讓第二列排在第一列上方，同時保留每列內從左往右的順序，可以用 `flex-flow: row wrap-reverse`。這個簡寫同時設定方向和換行。若後面再寫 `flex-flow: column`，也會把換行重設為 `nowrap`。兩者都重要時，記得保留兩個值。"
+    ],
+    "cn": [
+      "要反转项目，还是改变各行的堆叠方向？",
+      "排列四个徽章，让每行只放得下两个。文字从左到右，搭配 `row-reverse` 和普通换行时，第一个徽章在首行右端，第二个在它左边。第三个从下一行右端开始。",
+      "如果要让第二行排在第一行上方，同时保留每行内从左到右的顺序，可以用 `flex-flow: row wrap-reverse`。这个简写同时设置方向和换行。如果后面再写 `flex-flow: column`，也会把换行重置为 `nowrap`。两者都重要时，记得保留两个值。"
+    ],
+    "ja": [
+      "項目の向きと行を積む向き",
+      "四つのバッジを一行に二つずつ入る幅で並べます。左から右の文書で `row-reverse` と通常の折り返しを使うと、一つ目は一行目の右端、二つ目はその左です。三つ目は次の行の右端から始まります。",
+      "各行の左から右の順を保って二行目を一行目の上に置くには `flex-flow: row wrap-reverse` を使います。この一括指定は向きと折り返しを両方設定します。後から `flex-flow: column` と書くと折り返しも `nowrap` に戻るので、両方が重要なら二つの値を明記します。"
+    ],
+    "ko": [
+      "항목을 뒤집을까, 줄 쌓는 방향을 바꿀까?",
+      "배지 네 개를 한 줄에 두 개씩 들어가게 배치하세요. 왼쪽에서 오른쪽으로 쓰는 문서에서 `row-reverse`와 일반 줄바꿈을 쓰면 첫 배지는 첫 줄 오른쪽 끝에, 둘째 배지는 그 왼쪽에 놓입니다. 셋째 배지는 다음 줄 오른쪽 끝에서 시작합니다.",
+      "줄 안에서는 왼쪽에서 오른쪽 순서를 유지하고 둘째 줄을 첫 줄 위에 놓으려면 `flex-flow: row wrap-reverse`를 쓰세요. 이 단축 속성은 방향과 줄바꿈을 모두 설정합니다. 뒤에 `flex-flow: column`이라고 쓰면 줄바꿈도 `nowrap`으로 초기화되므로 둘 다 필요할 때는 두 값을 명시하세요."
+    ],
+    "th": [
+      "กลับทิศรายการหรือกลับทิศที่ใช้เรียงแถว",
+      "วางป้ายสี่ป้ายให้พอดีแถวละสองป้าย ในเอกสารซ้ายไปขวา เมื่อใช้ `row-reverse` และขึ้นแถวใหม่แบบปกติ ป้ายแรกอยู่ริมขวาแถวแรก ป้ายที่สองอยู่ทางซ้ายของป้ายแรก ส่วนป้ายที่สามเริ่มจากริมขวาแถวถัดไป",
+      "ถ้าต้องการวางแถวที่สองเหนือแถวแรกโดยยังเรียงซ้ายไปขวาภายในแถว ให้ใช้ `flex-flow: row wrap-reverse` รูปย่อนี้กำหนดทั้งทิศและการขึ้นแถวใหม่ หากเขียน `flex-flow: column` ตามหลัง การขึ้นแถวใหม่ก็จะถูกตั้งกลับเป็น `nowrap` ด้วย ถ้าต้องใช้ทั้งสองอย่างให้เขียนครบทั้งสองค่า"
+    ],
+    "css": ".badges {\n  display: flex;\n  flex-flow: row-reverse wrap;\n  gap: 0.5rem;\n  width: min(100%, 20rem);\n}\n.badges a {\n  box-sizing: border-box;\n  flex: 0 0 calc(50% - 0.25rem);\n  overflow-wrap: anywhere;\n  padding: 0.5rem;\n  background: #89b4ec44;\n  border-radius: 0.5rem;\n}",
+    "html": "<nav class=\"badges\" aria-label=\"Flexbox\">\n  <a href=\"/learn-css/flex\" tabindex=\"0\">A · flex</a>\n  <a href=\"/learn-css/flex-grow\" tabindex=\"0\">B · flex-grow</a>\n  <a href=\"/learn-css/flex-shrink\" tabindex=\"0\">C · flex-shrink</a>\n  <a href=\"/learn-css/flex-basis\" tabindex=\"0\">D · flex-basis</a>\n</nav>"
+  },
+  {
+    "id": "navigation-order",
+    "en": [
+      "Check keyboard and reading order",
+      "Changing the flow direction leaves the source sequence intact. In the four-link example, the default Tab sequence remains A, B, C, D after a visual reversal. A keyboard user can end up moving across the screen in the opposite direction to the displayed steps.",
+      "Write a sequence of instructions or checkout steps in the order people should follow. Change between a row and a column when space demands it. Reserve a reversed direction for arrangements that still make sense in source order. Test with Tab and Shift+Tab, and read the content with styles disabled to verify the sequence."
+    ],
+    "tw": [
+      "確認鍵盤與閱讀順序",
+      "改變排列方向會保留原始碼順序。在四個連結的範例中，即使畫面反轉，預設的 Tab 順序仍是 A、B、C、D。鍵盤使用者移動焦點的方向，可能因此和畫面上的步驟相反。",
+      "操作說明或結帳步驟應依讀者實際執行的順序編寫。空間改變時，在橫列和直向排列之間切換。只有在依原始碼順序閱讀仍然合理時才反轉方向。試用 Tab 和 Shift+Tab，並停用樣式閱讀一次，確認順序合理。"
+    ],
+    "cn": [
+      "确认键盘与阅读顺序",
+      "改变排列方向会保留源代码顺序。在四个链接的示例中，即使画面反转，默认的 Tab 顺序仍是 A、B、C、D。键盘用户移动焦点的方向因此可能和画面上的步骤相反。",
+      "操作说明或结账步骤应按照读者实际执行的顺序编写。空间改变时，在横排和纵排之间切换。只有在按源代码顺序阅读依然合理时才反转方向。试用 Tab 和 Shift+Tab，再禁用样式阅读一次，确认顺序合理。"
+    ],
+    "ja": [
+      "キーボード操作と読み順を確認する",
+      "配置の向きを変えてもソースの順序は変わりません。4 つのリンクの例では、見た目を逆にしても既定の Tab 移動順は A、B、C、D です。キーボード操作では表示された手順と逆向きにフォーカスが移る場合があります。",
+      "説明や購入手続きは利用者が進むべき順序で書きます。幅に応じて横並びと縦並びを切り替えます。逆方向の配置はソース順で読んでも意味が通る場合に使います。Tab と Shift+Tab を試し、スタイルを無効にして読んでも順序が自然か確かめます。"
+    ],
+    "ko": [
+      "키보드 순서와 읽기 순서 확인하기",
+      "배치 방향을 바꿔도 소스 순서는 그대로입니다. 링크가 네 개인 예제에서는 화면에서 순서를 뒤집어도 기본 Tab 이동 순서는 A, B, C, D입니다. 키보드 사용자는 화면에 표시된 단계의 반대 방향으로 포커스를 옮기게 될 수 있습니다.",
+      "사용 설명이나 결제 단계는 사용자가 따라야 할 순서로 작성하세요. 공간이 달라지면 가로와 세로 배치를 전환하세요. 소스 순서대로 읽어도 의미가 통할 때만 역방향을 쓰세요. Tab과 Shift+Tab을 시험하고 스타일을 끈 상태에서도 내용을 읽어 순서를 확인하세요."
+    ],
+    "th": [
+      "ตรวจลำดับแป้นพิมพ์และการอ่าน",
+      "การเปลี่ยนทิศจัดวางยังคงลำดับในซอร์สไว้ ในตัวอย่างที่มีสี่ลิงก์ แม้กลับทิศบนหน้าจอ ลำดับ Tab เริ่มต้นก็ยังเป็น A, B, C, D ผู้ใช้แป้นพิมพ์จึงอาจต้องเลื่อนโฟกัสสวนทางกับลำดับขั้นตอนที่แสดง",
+      "เขียนคำแนะนำหรือขั้นตอนชำระเงินตามลำดับที่ควรทำ เมื่อพื้นที่เปลี่ยนให้สลับระหว่างแถวกับคอลัมน์ ใช้ทิศย้อนกลับเฉพาะกรณีที่อ่านตามลำดับซอร์สแล้วยังเข้าใจ ทดสอบด้วย Tab และ Shift+Tab แล้วปิดสไตล์เพื่ออ่านทวนลำดับ"
+    ],
+    "source": "https://www.w3.org/TR/css-flexbox-1/#order-accessibility"
+  }
+]

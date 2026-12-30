@@ -1,0 +1,116 @@
+[
+  {
+    "id": "counting",
+    "keys": [
+      ":nth-child(even)",
+      ":nth-child(even of :not([hidden]))",
+      ":nth-child(even):not([hidden])"
+    ],
+    "en": [
+      "Which rows get a stripe?",
+      "With four siblings A through D, positions two and four mean B and D. Sorting changes who gets the color because position is counted from one in document order. A second `tbody` starts counting over.",
+      "Filter the siblings first, then choose every second match. With A hidden, the sequence becomes B, C, D and only C gets the stripe. Use this form if filtering adds a `hidden` attribute.",
+      "This changes the order of operations. Choose even positions in the full list and then discard hidden matches. Hiding A leaves B and D striped, including the first visible row."
+    ],
+    "tw": [
+      "哪些列會有底色？",
+      "同一層的 A 到 D 四列中，第二列和第四列是 B 和 D。位置依文件順序從一算起，所以排序會改變上色的項目。第二個 `tbody` 會重新計數。",
+      "先篩選同層元素，再選出位於偶數位置的項目。隱藏 A 後只剩 B、C、D，只有 C 會上色。若篩選時會加上 `hidden` 屬性，使用這種寫法。",
+      "這種寫法的運算順序不同。先從完整清單選出偶數位置，再排除已隱藏的項目。隱藏 A 後仍是 B 和 D 上色，連第一個可見項目也有底色。"
+    ],
+    "cn": [
+      "哪些行会有底色？",
+      "同级的 A 到 D 四行中，第二行和第四行是 B 和 D。位置按文档顺序从一算起，所以排序会改变上色的项目。第二个 `tbody` 会重新计数。",
+      "先筛选同级元素，再选出排在偶数位置的项。隐藏 A 后只剩 B、C、D，只有 C 会上色。若筛选时会加上 `hidden` 属性，使用这种写法。",
+      "这种写法的运算顺序不同。先从完整列表选出偶数位置，再排除已隐藏的项目。隐藏 A 后仍是 B 和 D 上色，连第一个可见项也有底色。"
+    ],
+    "ja": [
+      "色が付く行を見分ける",
+      "兄弟要素 A から D の 4 行では、2 番目と 4 番目は B と D です。文書順に 1 から数えるので、並べ替えると色の付く項目が変わります。2 つ目の `tbody` で数え直します。",
+      "兄弟要素を絞り込んでから偶数番目を選びます。A を隠すと B、C、D が残り、C だけに色が付きます。絞り込みで `hidden` 属性を付ける場合に使います。",
+      "この書き方は処理の順番が違います。全体から偶数番目を選んで、非表示の項目を除きます。A を隠しても B と D に色が付き、見えている最初の行にも色が付きます。"
+    ],
+    "ko": [
+      "어떤 행에 줄무늬가 생길까?",
+      "형제인 A부터 D까지 네 행에서 두 번째와 네 번째는 B와 D입니다. 문서 순서대로 1부터 세므로 정렬하면 색이 붙는 항목이 바뀝니다. 두 번째 `tbody`에서는 처음부터 다시 셉니다.",
+      "형제를 먼저 거른 다음 짝수 번째를 선택합니다. A를 숨기면 B, C, D가 남아 C에만 색이 붙습니다. 필터링할 때 `hidden` 속성을 추가한다면 이 형태를 씁니다.",
+      "이 형태는 처리 순서가 다릅니다. 전체 목록에서 짝수 위치를 고른 뒤 숨겨진 항목을 제외합니다. A를 숨겨도 B와 D에 색이 남아 첫 번째 보이는 행에도 색이 붙습니다."
+    ],
+    "th": [
+      "แถวไหนบ้างที่มีพื้นสี",
+      "ในสี่แถว A ถึง D ที่เป็นพี่น้องกัน ลำดับสองและสี่คือ B กับ D ตำแหน่งนับจากหนึ่งตามลำดับในเอกสาร เมื่อเรียงใหม่รายการที่มีสีจึงเปลี่ยนไป เมื่อขึ้น `tbody` ที่สองจะเริ่มนับใหม่",
+      "กรององค์ประกอบพี่น้องก่อนแล้วค่อยเลือกลำดับคู่ เมื่อซ่อน A จะเหลือ B, C, D และมีเพียง C ที่มีสี ใช้รูปแบบนี้ถ้าการกรองเพิ่มแอตทริบิวต์ `hidden`",
+      "รูปแบบนี้สลับลำดับการทำงาน เลือกตำแหน่งคู่จากรายการทั้งหมดก่อนแล้วตัดรายการที่ซ่อนออก เมื่อซ่อน A จึงยังมีสีที่ B กับ D รวมถึงแถวแรกที่เห็น"
+    ]
+  },
+  {
+    "id": "filter-model",
+    "en": [
+      "Match the filter your app uses",
+      "This shipment list hides the first record in place. Toggle its attribute in the inspector and watch the stripe move. To use Master CSS, remove the final CSS rule below and add `(background-color:#d7edff):nth-child(even_of_:not([hidden]))` to every row in `tbody`. The underscores encode the spaces around `of`.",
+      "If the app hides rows with `.excluded`, use `:not(.excluded)` after `of`. This selector tests only the specified condition. It cannot discover every reason a row might be invisible. For older clients without filtered counting, removing excluded rows from the rendered list lets ordinary even counting work."
+    ],
+    "tw": [
+      "配合應用程式的篩選方式",
+      "這份出貨清單將第一筆留在原處隱藏。用元素檢查器切換屬性，觀察條紋如何移動。改用 Master CSS 時，移除下方最後一條 CSS 規則，並在 `tbody` 中的每一列加上 `(background-color:#d7edff):nth-child(even_of_:not([hidden]))`。底線代表 `of` 前後的空格。",
+      "若應用程式用 `.excluded` 隱藏資料列，請在 `of` 後面改用 `:not(.excluded)`。選擇器只檢查指定條件，無法發現資料列不可見的所有原因。若舊版瀏覽器不支援篩選後計數，從渲染的清單移除排除列，就能照常計算偶數位置。"
+    ],
+    "cn": [
+      "配合应用的筛选方式",
+      "这份发货清单把第一条记录留在原处隐藏。用元素检查器切换属性，观察条纹如何移动。改用 Master CSS 时，移除下方最后一条 CSS 规则，并在 `tbody` 中的每一行加上 `(background-color:#d7edff):nth-child(even_of_:not([hidden]))`。下划线表示 `of` 前后的空格。",
+      "如果应用通过 `.excluded` 隐藏数据行，请在 `of` 后面改用 `:not(.excluded)`。选择器只检查指定条件，无法发现数据行不可见的所有原因。若旧版浏览器不支持筛选后计数，从渲染的列表中移除被排除的行，就能照常计算偶数位置。"
+    ],
+    "ja": [
+      "アプリの絞り込み方法に合わせる",
+      "この出荷一覧は最初のレコードを残したまま隠しています。インスペクターで属性を切り替え、しま模様の移動を確認します。Master CSS を使うには、次の CSS の最後のルールを外し、`tbody` の全行に `(background-color:#d7edff):nth-child(even_of_:not([hidden]))` を付けます。アンダースコアは `of` の前後の空白を表します。",
+      "`.excluded` で行を隠す場合は `of` の後に `:not(.excluded)` を指定します。セレクターは指定された条件だけを調べるため、非表示になるすべての理由は特定できません。絞り込んだ順番を扱えない古い環境では、除外する行を描画する一覧から取り除けば通常の偶数指定が使えます。"
+    ],
+    "ko": [
+      "앱의 필터 방식에 맞추기",
+      "이 배송 목록은 첫 번째 기록을 그대로 둔 채 숨깁니다. 검사기에서 속성을 전환해 줄무늬가 이동하는지 보세요. Master CSS를 쓰려면 아래 CSS의 마지막 규칙을 빼고 `tbody` 안의 모든 행에 `(background-color:#d7edff):nth-child(even_of_:not([hidden]))`을 추가합니다. 밑줄은 `of` 양쪽의 공백을 나타냅니다.",
+      "`.excluded`로 행을 숨긴다면 `of` 뒤에 `:not(.excluded)`를 씁니다. 선택자는 지정한 조건만 확인하므로 행이 보이지 않는 모든 이유를 찾아낼 수는 없습니다. 필터링 후 순서를 셀 수 없는 구형 환경에서는 렌더링하는 목록에서 해당 행을 빼면 일반 짝수 계산을 쓸 수 있습니다."
+    ],
+    "th": [
+      "ใช้เงื่อนไขเดียวกับตัวกรองของแอป",
+      "รายการจัดส่งนี้ซ่อนระเบียนแรกไว้ที่เดิม ลองสลับแอตทริบิวต์ในเครื่องมือตรวจองค์ประกอบแล้วดูแถบสีย้ายตำแหน่ง หากใช้ Master CSS ให้ลบกฎสุดท้ายใน CSS ด้านล่าง แล้วเพิ่ม `(background-color:#d7edff):nth-child(even_of_:not([hidden]))` ที่ทุกแถวใน `tbody` ขีดล่างแทนช่องว่างรอบ `of`",
+      "ถ้าแอปซ่อนแถวด้วย `.excluded` ให้ใช้ `:not(.excluded)` หลัง `of` ซีเล็กเตอร์ตรวจเฉพาะเงื่อนไขที่ระบุ จึงไม่รู้ทุกสาเหตุที่ทำให้แถวมองไม่เห็น ถ้าเบราว์เซอร์เก่าไม่รองรับการนับหลังกรอง ให้นำแถวที่ตัดออกจากรายการที่จะเรนเดอร์ แล้วใช้การนับลำดับคู่ตามปกติ"
+    ],
+    "css": ".shipments {\n  border-collapse: collapse;\n  color: #16385b;\n  background: white;\n}\n.shipments th, .shipments td {\n  padding: .25em 1em;\n  text-align: end;\n}\n.shipments tbody > tr:nth-child(even of :not([hidden])) {\n  background-color: #d7edff;\n}",
+    "html": "<table class=\"shipments\">\n  <thead>\n    <tr><th scope=\"col\">ID</th><th scope=\"col\">kg</th></tr>\n  </thead>\n  <tbody>\n    <tr hidden><th scope=\"row\">A</th><td>12</td></tr>\n    <tr><th scope=\"row\">B</th><td>18</td></tr>\n    <tr><th scope=\"row\">C</th><td>23</td></tr>\n    <tr><th scope=\"row\">D</th><td>27</td></tr>\n  </tbody>\n</table>",
+    "classes": "(background-color:#d7edff):nth-child(even_of_:not([hidden]))"
+  },
+  {
+    "id": "inspect-cells",
+    "en": [
+      "When a matching row looks blank",
+      "Inspect one colored row and one cell inside it. Cells paint above row backgrounds. A white fill on every cell can cover the entire stripe. Remove the fill on ordinary cells or apply the alternating color directly to the cells. Keep a pinned header opaque if other cells move behind it.",
+      "Add a visible selection indicator separate from the stripes. Sorting or filtering should never appear to change the selection. Check the table in print preview with background graphics disabled. Row and column headers should still make every number identifiable."
+    ],
+    "tw": [
+      "選擇器命中，整列卻沒有底色",
+      "檢查一列已上色的資料和其中一個儲存格。儲存格畫在列背景上方。若每格都填白色，整條底色就會被遮住。移除一般儲存格的填色，或直接對儲存格交替上色。若有其他儲存格從固定標題後方移過，請維持標題不透明。",
+      "另設可見的選取標記。排序或篩選不應讓人誤以為選取的項目改變了。在列印預覽關掉背景圖形，再看能否透過列和欄標題辨認每個數字。"
+    ],
+    "cn": [
+      "选择器命中，整行却没有底色",
+      "检查一行已上色的数据和其中一个单元格。单元格绘制在行背景上方。若每格都填白色，整条底色就会被遮住。移除普通单元格的填色，或直接给单元格交替上色。若有其他单元格从固定表头后方移过，请保持表头不透明。",
+      "单独设置可见的选中标记。排序或筛选不应让人误以为选中的项目改变了。在打印预览中关闭背景图形，再看能否通过行列标题辨认每个数字。"
+    ],
+    "ja": [
+      "行に一致するのに色が見えないとき",
+      "色が付いた行とその中のセルを一つ調べます。セルは行の背景より手前に描画されます。全セルが白ならしま模様が隠れてしまいます。通常のセルの塗りを外すか、セルに直接交互の色を指定します。背後を別のセルが通る固定見出しには不透明な背景を残します。",
+      "選択状態はしま模様とは別の見える印で示します。並べ替えや絞り込みで選択が変わったように見えないようにします。印刷プレビューで背景グラフィックを無効にしても、行と列の見出しから各数値を識別できるか確認します。"
+    ],
+    "ko": [
+      "행이 일치하는데 색이 안 보일 때",
+      "색이 있는 행과 그 안의 셀 하나를 검사합니다. 셀은 행 배경 위에 그려집니다. 모든 셀에 흰색을 칠하면 줄무늬가 완전히 가려집니다. 일반 셀의 배경색을 없애거나 셀에 직접 번갈아 색을 지정하세요. 뒤로 다른 셀이 지나가는 고정 머리글은 불투명하게 유지합니다.",
+      "선택 상태에는 줄무늬와 별도로 눈에 보이는 표시를 둡니다. 정렬하거나 필터링해도 선택이 바뀐 것처럼 보이지 않아야 합니다. 인쇄 미리보기에서 배경 그래픽을 끄고도 행과 열의 머리글로 각 숫자를 식별할 수 있는지 확인하세요."
+    ],
+    "th": [
+      "เมื่อเลือกแถวถูกแต่ไม่เห็นสี",
+      "ตรวจแถวที่มีสีและเซลล์หนึ่งช่องในแถวนั้น เซลล์จะวาดทับพื้นหลังของแถว ถ้าทุกเซลล์เติมสีขาว แถบสีอาจถูกบังทั้งหมด ลบสีพื้นของเซลล์ทั่วไปหรือให้สีสลับที่เซลล์โดยตรง หัวตารางที่ตรึงไว้ควรทึบหากมีเซลล์อื่นเลื่อนผ่านด้านหลัง",
+      "เพิ่มเครื่องหมายแสดงการเลือกที่มองเห็นได้แยกจากแถบสี การเรียงหรือกรองไม่ควรดูเหมือนเปลี่ยนรายการที่เลือก ลองปิดกราฟิกพื้นหลังในตัวอย่างก่อนพิมพ์ แล้วตรวจว่ายังระบุตัวเลขทุกตัวจากหัวแถวและหัวคอลัมน์ได้"
+    ],
+    "source": "https://www.w3.org/TR/CSS22/tables.html#table-layers"
+  }
+]

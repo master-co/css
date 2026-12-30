@@ -1,0 +1,190 @@
+[
+  {
+    "id": "choose-the-table-model",
+    "keys": [
+      "separate",
+      "collapse"
+    ],
+    "en": [
+      "Choose who draws the seam",
+      "Each cell has its own border box. In the example A contributes a 3px blue edge and B a 5px purple edge. Even with `border-spacing: 0`, both lines are visible. Their widths add up to 8px. Choose this model for spaced cells or when individual cells need independent decoration.",
+      "A and B share a grid line. The browser chooses one border for their meeting edge, here the 5px purple line. The table in the example becomes 3px narrower. Cell spacing no longer contributes. This model suits a dense price list with a continuous grid and a stronger line above a total."
+    ],
+    "tw": [
+      "誰來畫儲存格之間的線",
+      "每個儲存格都有自己的邊框盒。範例中 A 提供 3px 的藍線，B 提供 5px 的紫線。即使設為 `border-spacing: 0`，兩條線都看得見，寬度合計 8px。需要儲存格間距，或要為各格獨立加上裝飾時，適合這個模式。",
+      "A 和 B 共用一條格線。瀏覽器從交界處的框線中選出一條，這裡是 5px 的紫線。範例的表格因此窄了 3px。儲存格間距不再占用空間。這個模式適合緊湊的價目表，格線可以連續，總計上方也能加粗。"
+    ],
+    "cn": [
+      "谁来画单元格之间的线",
+      "每个单元格都有自己的边框盒。示例中 A 提供 3px 的蓝线，B 提供 5px 的紫线。即使设为 `border-spacing: 0`，两条线都看得见，宽度合计 8px。需要单元格间距，或要为各格单独添加装饰时，适合这种模式。",
+      "A 和 B 共用一条网格线。浏览器从交界处的边框中选出一条，这里是 5px 的紫线。示例的表格因此窄了 3px。单元格间距不再占用空间。这种模式适合紧凑的价目表，网格线可以连续，总计上方也能加粗。"
+    ],
+    "ja": [
+      "セルの境目を誰が描くか選ぶ",
+      "セルごとにボーダーボックスがあります。例では A が青の 3px、B が紫の 5px の線を持ちます。`border-spacing: 0` でも両方が見え、合計で 8px です。セルの間隔を空けたり、各セルを独立して装飾したりする場合に向きます。",
+      "A と B が 1 本の罫線を共有します。境目に使う線をブラウザーが選びます。例では紫の 5px の線が選ばれ、表の幅が 3px 狭くなります。セルの間隔は場所を取りません。罫線をつなぎ、合計の上だけ太くするような密度の高い料金表に向きます。"
+    ],
+    "ko": [
+      "셀 사이 경계를 그릴 방식 선택하기",
+      "셀마다 자체 테두리 상자가 있습니다. 예제의 A는 파란 3px 선, B는 보라색 5px 선을 가집니다. `border-spacing: 0`이어도 두 선이 모두 보이며 합계는 8px입니다. 셀 간격을 두거나 각 셀을 별도로 꾸미고 싶을 때 적합합니다.",
+      "A와 B가 격자선 하나를 공유합니다. 브라우저가 경계에 쓸 테두리 하나를 고릅니다. 여기서는 보라색 5px 선입니다. 예제 표는 3px 좁아지고 셀 간격은 공간을 차지하지 않습니다. 격자선이 이어지고 합계 위에 굵은 선이 필요한 촘촘한 가격표에 적합합니다."
+    ],
+    "th": [
+      "เลือกวิธีวาดแนวต่อของเซลล์",
+      "แต่ละเซลล์มีกล่องรวมขอบของตัวเอง ในตัวอย่าง A มีเส้นสีน้ำเงิน 3px และ B มีเส้นสีม่วง 5px แม้ใช้ `border-spacing: 0` ก็ยังเห็นทั้งสองเส้น รวมกว้าง 8px เหมาะเมื่อต้องการเว้นระยะระหว่างเซลล์หรือตกแต่งแต่ละเซลล์แยกกัน",
+      "A กับ B ใช้เส้นตารางร่วมกันหนึ่งเส้น เบราว์เซอร์เลือกเส้นขอบเพียงเส้นเดียวที่แนวต่อ ในที่นี้คือเส้นสีม่วง 5px ตารางตัวอย่างจึงแคบลง 3px ระยะห่างเซลล์ไม่มีผลต่อขนาดอีกต่อไป เหมาะกับตารางราคาแบบกระชับที่มีเส้นตารางต่อเนื่องและเส้นหนาเหนือยอดรวม"
+    ]
+  },
+  {
+    "id": "resolve-a-conflict",
+    "en": [
+      "Predict which line wins",
+      "Start with the style on each side. If either side proposes `hidden`, it suppresses the shared line. A side with `none` yields to a visible neighbor. This explains why removing the border from just one cell can leave a line on screen.",
+      "Among visible candidates, compare widths first. A 5px dashed line beats a 3px solid line. For equal widths, the familiar styles rank in this order, from strongest to weakest, `double`, `solid`, `dashed`, `dotted`. The two strokes of a double line count as one border of the declared width.",
+      "If only color differs, a cell takes priority over a row. Between equal cells in the same row of a horizontal left-to-right table, the left cell wins. Change B’s left width to 3px in the example. A’s blue line wins the tie even though the rule targeting B has a more specific selector."
+    ],
+    "tw": [
+      "預測哪一條線會勝出",
+      "先看交界兩側的樣式。任一邊指定 `hidden` 就會隱藏共用線。設為 `none` 的一邊則會讓給看得見的鄰邊。這就是只移除一個儲存格的框線時，畫面上可能還有線的原因。",
+      "在可見的候選線條中，先比較寬度。5px 的虛線會贏過 3px 的實線。寬度相同時，常用樣式的優先順序由高到低是 `double`、`solid`、`dashed`、`dotted`。雙線的兩道筆畫合起來算作一條指定寬度的框線。",
+      "如果只有顏色不同，儲存格比列優先。在水平、由左向右的表格中，同一列兩格若其他條件相同，左邊的儲存格勝出。把範例中 B 的左框線改成 3px。雖然選取 B 的選擇器權重較高，平手時仍由 A 的藍線勝出。"
+    ],
+    "cn": [
+      "预测哪条线会胜出",
+      "先看交界两侧的样式。任意一边指定 `hidden` 就会隐藏共用线。设为 `none` 的一边则会让给可见的邻边。这就是只移除一个单元格的边框时，画面上可能还有线的原因。",
+      "在可见的候选线条中，先比较宽度。5px 的虚线会胜过 3px 的实线。宽度相同时，常用样式的优先顺序从高到低是 `double`、`solid`、`dashed`、`dotted`。双线的两道笔画合起来算作一条指定宽度的边框。",
+      "如果只有颜色不同，单元格比行优先。在水平、从左向右的表格中，同一行两格如果其他条件相同，左边的单元格胜出。把示例中 B 的左边框改成 3px。虽然选中 B 的选择器优先级更高，平手时仍由 A 的蓝线胜出。"
+    ],
+    "ja": [
+      "どの線が優先されるか予測する",
+      "境目の両側のスタイルを調べます。片方でも `hidden` があれば共有の線が消えます。`none` の辺は隣の見える線に譲ります。片方のセルだけ境界線を取り除いても画面に線が残るのはこのためです。",
+      "表示する候補では太さを先に比べます。5px の破線は 3px の実線より優先されます。太さが等しいとき、よく使うスタイルは `double`、`solid`、`dashed`、`dotted` の順で優先されます。二重線は 2 本まとめて指定した太さの 1 つの境界線です。",
+      "色だけが異なるとき、セルは行より優先されます。横書きで左から右へ進む表の同じ行にある、他の条件が等しいセルなら左側が優先されます。例で B の左の線を 3px に変えます。B を選ぶセレクターの詳細度のほうが高くても、同点の場合は A の青い線が優先されます。"
+    ],
+    "ko": [
+      "어느 선이 우선할지 예측하기",
+      "경계 양쪽의 스타일을 먼저 봅니다. 한쪽이라도 `hidden`이면 공유 선이 사라집니다. `none`인 쪽은 이웃의 보이는 선에 양보합니다. 한 셀에서만 테두리를 없애도 화면에 선이 남을 수 있는 이유입니다.",
+      "보이는 후보 중에서는 너비를 먼저 비교합니다. 5px 파선이 3px 실선보다 우선합니다. 너비가 같을 때 흔히 쓰는 스타일의 우선순위는 `double`, `solid`, `dashed`, `dotted` 순입니다. 이중선의 두 획은 합쳐서 선언한 너비의 테두리 하나로 계산합니다.",
+      "색상만 다르면 셀이 행보다 우선합니다. 가로로 왼쪽에서 오른쪽으로 쓰는 표에서 같은 행의 두 셀이 나머지 조건도 같으면 왼쪽 셀이 우선합니다. 예제에서 B의 왼쪽 선 너비를 3px로 바꿔 보세요. B의 선택자 명시도가 더 높아도 조건이 같으면 A의 파란 선이 우선합니다."
+    ],
+    "th": [
+      "คาดว่าเส้นใดจะชนะ",
+      "ตรวจรูปแบบเส้นสองด้านของแนวต่อก่อน ถ้าด้านใดเป็น `hidden` เส้นร่วมจะหายไป ด้านที่เป็น `none` จะยอมให้เส้นที่มองเห็นได้ของด้านข้างชนะ จึงอาจยังเห็นเส้นแม้เอาขอบของเซลล์หนึ่งออกแล้ว",
+      "ในบรรดาเส้นที่มองเห็นได้ ให้เทียบความกว้างก่อน เส้นประ 5px ชนะเส้นทึบ 3px หากกว้างเท่ากัน รูปแบบที่ใช้บ่อยเรียงจากสำคัญมากไปน้อยคือ `double`, `solid`, `dashed`, `dotted` เส้นคู่ทั้งสองขีดนับรวมเป็นขอบเดียวตามความกว้างที่ประกาศ",
+      "หากต่างกันเฉพาะสี ขอบของเซลล์มีความสำคัญเหนือขอบของแถว สำหรับเซลล์สองช่องในแถวเดียวกันที่มีเงื่อนไขอื่นเท่ากันในตารางแนวนอนจากซ้ายไปขวา เซลล์ซ้ายชนะ ลองเปลี่ยนขอบซ้ายของ B ในตัวอย่างเป็น 3px เส้นสีน้ำเงินของ A จะชนะแม้ความเจาะจงของซีเล็กเตอร์ที่เลือก B จะสูงกว่า"
+    ],
+    "source": "https://www.w3.org/TR/CSS22/tables.html#border-conflict-resolution"
+  },
+  {
+    "id": "emphasize-a-total",
+    "en": [
+      "Put a double rule above the total",
+      "Apply `(border-collapse:collapse)` to the table itself in Master CSS. Keep the line rules on the cells so you can see which ones meet. Here a 6px double border across the first row of the footer competes with a 1px solid line under the last data row.",
+      "The wider footer border wins along both columns. Reduce it to 1px and the double style still has priority, but the line may be too thin to show two distinct strokes. Leave enough thickness when the two strokes carry meaning.",
+      "The column and row labels use header cells with `scope`. That preserves the relationship between each value and its label when color or line weight cannot be seen."
+    ],
+    "tw": [
+      "在總計上方加雙線",
+      "使用 Master CSS 時，把 `(border-collapse:collapse)` 加在表格本身。線條規則留在儲存格上，方便辨識相接的是哪些邊。範例中表尾首列的 6px 雙線，會與最後一列資料底部的 1px 實線競爭。",
+      "較粗的表尾框線在兩欄都勝出。把它縮到 1px，雙線樣式仍有優先權，但線條可能太細，看不出兩道筆畫。若雙線有特別含義，要保留足夠的厚度。",
+      "欄與列的標籤都使用帶有 `scope` 的標頭儲存格。即使看不見顏色或線條粗細，數值與標籤之間的關係仍然存在。"
+    ],
+    "cn": [
+      "在合计上方加双线",
+      "使用 Master CSS 时，把 `(border-collapse:collapse)` 加在表格本身。线条规则留在单元格上，方便辨认相接的是哪些边。示例中表尾首行的 6px 双线会与最后一行数据底部的 1px 实线竞争。",
+      "更粗的表尾边框在两列都胜出。把它缩到 1px，双线样式仍有优先权，但线条可能太细，看不出两道笔画。如果双线有特殊含义，应该保留足够的厚度。",
+      "列和行的标签都使用带有 `scope` 的表头单元格。即使看不见颜色或线条粗细，数值和标签之间的关系仍然存在。"
+    ],
+    "ja": [
+      "合計の上に二重線を引く",
+      "Master CSS では表自体に `(border-collapse:collapse)` を付けます。どの辺が接するかを追いやすくするため、線はセルに指定します。例ではフッターの最初の行の上にある 6px の二重線と、最後のデータ行の下の 1px の実線が競合します。",
+      "両方の列で太いフッターの線が優先されます。1px に減らしても二重線のスタイルが優先されますが、細すぎて 2 本に見えないことがあります。2 本であることに意味があれば十分な太さを確保します。",
+      "列と行のラベルには `scope` を付けた見出しセルを使います。色や線の太さが見えなくても、各値とラベルの関係を保てます。"
+    ],
+    "ko": [
+      "합계 위에 이중선 넣기",
+      "Master CSS에서는 표 자체에 `(border-collapse:collapse)`를 적용합니다. 어느 변이 만나는지 보이도록 선 규칙은 셀에 둡니다. 예제에서는 표 바닥글 첫 행 위의 6px 이중선이 마지막 데이터 행 아래의 1px 실선과 경쟁합니다.",
+      "두 열 모두 더 굵은 바닥글 테두리가 우선합니다. 너비를 1px로 줄여도 이중선 스타일이 우선하지만 선이 너무 얇아 두 획을 구분하기 어려울 수 있습니다. 두 획에 의미가 있다면 두께를 충분히 확보하세요.",
+      "열과 행 레이블은 `scope`를 지정한 머리글 셀을 사용합니다. 색상이나 선 굵기가 보이지 않아도 각 값과 레이블의 관계가 유지됩니다."
+    ],
+    "th": [
+      "ใส่เส้นคู่เหนือยอดรวม",
+      "ใน Master CSS ให้ใส่ `(border-collapse:collapse)` ที่ตารางเอง วางกฎเส้นบนเซลล์เพื่อให้เห็นว่าขอบใดมาชนกัน ตัวอย่างนี้เส้นคู่ 6px ด้านบนของแถวแรกในส่วนท้ายตารางจะแข่งกับเส้นทึบ 1px ใต้แถวข้อมูลสุดท้าย",
+      "ขอบส่วนท้ายที่หนากว่าจะชนะทั้งสองคอลัมน์ แม้ลดเหลือ 1px รูปแบบเส้นคู่ยังชนะ แต่อาจบางจนแยกสองเส้นไม่ออก หากเส้นคู่มีความหมายควรกำหนดความหนาให้พอ",
+      "ป้ายกำกับคอลัมน์และแถวใช้เซลล์หัวตารางที่กำหนด `scope` จึงรักษาความสัมพันธ์ของแต่ละค่ากับป้ายกำกับไว้แม้มองไม่เห็นสีหรือความหนาเส้น"
+    ],
+    "css": ".invoice {\n  border-collapse: collapse;\n}\n\n.invoice :is(th, td) {\n  border: 1px solid #7596a9;\n  padding: .5rem 1rem;\n}\n\n.invoice tfoot > tr:first-child > * {\n  border-top: 6px double #27485d;\n}",
+    "html": "<table class=\"invoice\">\n  <thead>\n    <tr><th scope=\"col\">SKU</th><th scope=\"col\">USD</th></tr>\n  </thead>\n  <tbody>\n    <tr><th scope=\"row\">A</th><td>12</td></tr>\n    <tr><th scope=\"row\">B</th><td>18</td></tr>\n  </tbody>\n  <tfoot>\n    <tr><th scope=\"row\">Σ</th><td>30</td></tr>\n  </tfoot>\n</table>",
+    "source": "https://www.w3.org/WAI/tutorials/tables/two-headers/"
+  },
+  {
+    "id": "stick-a-header",
+    "en": [
+      "Keep a divider on a sticky header",
+      "When a header sticks and the rows move underneath, watch the line directly below the heading. A collapsed line belongs to a shared boundary. If the line scrolls away or gets covered, switch to separate borders and set `border-spacing: 0`. Give the header its own bottom border and an opaque background.",
+      "For the body, draw only one side of each internal horizontal seam. This example uses the bottom edge of every cell, so the first data row contributes no extra line under the header. Scroll through several rows, then check the final row and the table’s outside edge for an unwanted second border."
+    ],
+    "tw": [
+      "讓固定表頭保有分隔線",
+      "表頭固定、資料列從下方捲過時，觀察標題正下方的線。合併的框線屬於共用邊界。若線條跟著捲走或被蓋住，改用分離框線並設為 `border-spacing: 0`。替表頭設定自己的下框線和不透明背景。",
+      "表格主體的每道水平接縫只畫其中一邊。範例採用每個儲存格的底邊，因此第一列資料不會在表頭下方多畫一條線。捲過幾列，再檢查最後一列和表格外緣是否多了一道框線。"
+    ],
+    "cn": [
+      "让固定表头保留分隔线",
+      "表头固定、数据行从下面滚过时，观察标题正下方的线。合并的边框属于共用边界。如果线条跟着滚走或被遮住，改用分离边框并设置 `border-spacing: 0`。给表头设置自己的下边框和不透明背景。",
+      "表格主体的每道水平接缝只画其中一边。示例采用每个单元格的底边，因此第一行数据不会在表头下方多画一条线。滚过几行，再检查最后一行和表格外缘是否多了一道边框。"
+    ],
+    "ja": [
+      "固定した見出しに仕切り線を残す",
+      "見出しを固定してデータ行をその下にスクロールさせ、見出しの直下の線を観察します。結合した線は共有の境目です。線が一緒に流れたり隠れたりしたら、分離した境界線に切り替えて `border-spacing: 0` にします。見出しに独自の下線と不透明な背景を付けます。",
+      "表本体の横の境目は片側だけに線を付けます。例では各セルの下辺を使うため、最初のデータ行が見出しの下に余計な線を足すことはありません。数行スクロールしてから最終行と表の外端に線が重なっていないか確認します。"
+    ],
+    "ko": [
+      "고정 머리글에 구분선 유지하기",
+      "머리글이 고정되고 데이터 행이 밑으로 지나갈 때 제목 바로 아래의 선을 살펴보세요. 합쳐진 선은 공유하는 경계에 속합니다. 선이 함께 스크롤되거나 가려지면 테두리를 분리하고 `border-spacing: 0`을 설정하세요. 머리글에 자체 아래 테두리와 불투명한 배경을 줍니다.",
+      "표 본문의 각 가로 경계는 한쪽에만 선을 그립니다. 이 예제는 모든 셀의 아래쪽 변을 사용하므로 첫 데이터 행이 머리글 밑에 선을 더하지 않습니다. 여러 행을 스크롤한 뒤 마지막 행과 표의 바깥 가장자리에 불필요한 두 번째 선이 없는지 확인하세요."
+    ],
+    "th": [
+      "รักษาเส้นคั่นใต้หัวตารางที่ตรึงไว้",
+      "เมื่อตรึงหัวตารางแล้วแถวข้อมูลเลื่อนผ่านใต้หัวตาราง ให้ดูเส้นใต้หัวข้อโดยตรง ขอบที่รวมกันเป็นของแนวร่วม หากเส้นเลื่อนหายหรือถูกบัง ให้เปลี่ยนเป็นขอบแยกแล้วตั้ง `border-spacing: 0` ใส่เส้นขอบล่างและพื้นหลังทึบให้หัวตารางเอง",
+      "ในส่วนข้อมูล วาดเพียงด้านเดียวของแนวต่อแนวนอนแต่ละแนว ตัวอย่างนี้ใช้ขอบล่างของทุกเซลล์ แถวข้อมูลแรกจึงไม่เพิ่มเส้นใต้หัวตารางอีกเส้น ลองเลื่อนผ่านหลายแถวแล้วตรวจแถวสุดท้ายกับขอบนอกของตารางว่ามีเส้นที่สองเกินมาหรือไม่"
+    ],
+    "css": ".window {\n  max-height: 7rem;\n  overflow: auto;\n}\n\n.report {\n  border-collapse: separate;\n  border-spacing: 0;\n}\n\n.report :is(th, td) {\n  border: 0;\n  border-bottom: 1px solid #91aabb;\n  padding: .75rem;\n}\n\n.report thead th {\n  position: sticky;\n  top: 0;\n  color: #15364d;\n  background: #e9f3fa;\n  border-bottom-width: 2px;\n}",
+    "html": "<div class=\"window\" tabindex=\"0\">\n  <table class=\"report\">\n    <thead>\n      <tr><th scope=\"col\">ID</th><th scope=\"col\">USD</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>A</td><td>12</td></tr>\n      <tr><td>B</td><td>18</td></tr>\n      <tr><td>C</td><td>24</td></tr>\n    </tbody>\n  </table>\n</div>"
+  },
+  {
+    "id": "check-each-source",
+    "en": [
+      "Inspect both sides before changing selectors",
+      "The cascade picks declarations for each element first. Border conflict resolution runs on the results. Even if `border-right-width: 1px !important` wins on one cell, its neighbor’s 3px left border can still win the shared edge.",
+      "Inspect both cells and any row, column or group border meeting that edge. A transparent 5px solid border can beat a visible 3px line and make the seam look empty. If the problem is inside a nested table, check its own model too. The property is inherited, and a rule on the inner table can override it."
+    ],
+    "tw": [
+      "修改選擇器前先查兩邊",
+      "階層串接先為每個元素決定生效的宣告，框線衝突再依這些結果處理。即使 `border-right-width: 1px !important` 在某個儲存格生效，隔壁儲存格的 3px 左框線仍可能在交界處勝出。",
+      "檢查兩個儲存格，以及在該邊相遇的列、欄和群組框線。透明的 5px 實線可能贏過看得見的 3px 線條，讓接縫看似空白。若問題出在巢狀表格，也要檢查內層表格的模式。這個屬性會繼承，內層表格上的規則則可以覆寫它。"
+    ],
+    "cn": [
+      "修改选择器前先检查两边",
+      "层叠先为每个元素决定生效的声明，边框冲突再根据这些结果处理。即使 `border-right-width: 1px !important` 在某个单元格生效，相邻单元格的 3px 左边框仍可能在交界处胜出。",
+      "检查两个单元格，以及在该边相遇的行、列和分组边框。透明的 5px 实线可能胜过可见的 3px 线条，让接缝看似空白。如果问题出在嵌套表格，也要检查内层表格的模式。这个属性会继承，内层表格上的规则则可以覆盖它。"
+    ],
+    "ja": [
+      "セレクターを変える前に両側を調べる",
+      "まずカスケードが要素ごとに有効な宣言を決め、その結果を使って境界線の競合が解決されます。片方のセルで `border-right-width: 1px !important` が採用されても、境目では隣のセルの左辺にある 3px の線が優先されることがあります。",
+      "両方のセルに加えて、その辺に接する行、列、グループの線も調べます。透明な 5px の実線が見える 3px の線より優先されて、境目が空白に見える場合もあります。入れ子の表なら内側の表のモードも確認します。このプロパティは継承され、内側の表のルールで上書きできます。"
+    ],
+    "ko": [
+      "선택자를 바꾸기 전에 양쪽 확인하기",
+      "캐스케이드가 먼저 각 요소에 적용할 선언을 고릅니다. 그 결과를 바탕으로 테두리 충돌을 해결합니다. 한 셀에 `border-right-width: 1px !important`가 적용되어도 경계에서는 이웃 셀의 3px 왼쪽 테두리가 우선할 수 있습니다.",
+      "두 셀과 그 경계에서 만나는 행, 열, 그룹의 테두리를 모두 확인하세요. 투명한 5px 실선이 보이는 3px 선보다 우선해서 경계가 빈 것처럼 보일 수 있습니다. 중첩된 표에서 생긴 문제라면 안쪽 표의 모드도 확인하세요. 이 속성은 상속되며 안쪽 표에 지정한 규칙이 덮어쓸 수 있습니다."
+    ],
+    "th": [
+      "ตรวจทั้งสองด้านก่อนเปลี่ยนซีเล็กเตอร์",
+      "คาสเคดเลือกการประกาศที่มีผลกับแต่ละองค์ประกอบก่อน จากนั้นจึงใช้ผลที่ได้ตัดสินข้อขัดแย้งของเส้นขอบ แม้ `border-right-width: 1px !important` มีผลกับเซลล์หนึ่ง ขอบซ้ายขนาด 3px ของเซลล์ข้างเคียงก็ยังชนะที่แนวร่วมได้",
+      "ตรวจทั้งสองเซลล์รวมถึงขอบของแถว คอลัมน์ หรือกลุ่มที่มาชนกันตรงนั้น เส้นทึบโปร่งใส 5px อาจชนะเส้น 3px ที่มองเห็นได้ ทำให้แนวต่อดูว่างเปล่า ถ้าปัญหาเกิดในตารางซ้อน ให้ตรวจโหมดของตารางชั้นในด้วย พร็อพเพอร์ตีนี้สืบทอดได้และกฎบนตารางชั้นในเขียนทับได้"
+    ],
+    "source": "https://drafts.csswg.org/css-tables-3/#border-conflict-resolution-algorithm"
+  }
+]

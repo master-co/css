@@ -1,0 +1,157 @@
+[
+  {
+    "id": "paint-limit",
+    "en": [
+      "Read the holes in the border",
+      "A dashed border leaves gaps where you can inspect the paint below. On this ticket the mint surface first extends under the 6px border. Switching to `content-box` removes a 24px band on every side, including the 18px padding. The text and dashes stay in place.",
+      "If the border is opaque and continuous, it conceals the outer band in either case. Try a translucent stroke while choosing a clip. Look at a corner too, since rounded corners also curve the background’s edge."
+    ],
+    "tw": [
+      "從框線空隙觀察底色",
+      "框線採用虛線時，可以從空隙觀察底色。票券的薄荷綠起初延伸到 6px 的框線下方。換成 `content-box` 後，四周各有 24px 不再著色，其中包含 18px 的內距。文字與虛線的位置不變。",
+      "如果框線不透明而且連續，兩種設定都會遮住最外側的色帶。選擇裁切範圍時可以暫用半透明的框線。也看看角落，圓角會讓背景邊緣跟著彎曲。"
+    ],
+    "cn": [
+      "从边框空隙观察底色",
+      "虚线边框留下空隙，可以观察下面的颜色。票券的薄荷绿起初延伸到 6px 的边框下方。改成 `content-box` 后，四周各有 24px 不再着色，其中包括 18px 的内边距。文字和虚线的位置不变。",
+      "如果边框不透明且连续，两种设置都会遮住最外侧的色带。选择裁剪范围时可以暂时使用半透明的边框。也看看角落，圆角会使背景边缘跟着弯曲。"
+    ],
+    "ja": [
+      "破線の隙間から下地を見る",
+      "破線の隙間から下の色を確認できます。チケットのミント色は最初、6px の枠線の下まで広がります。`content-box` に変えると 18px のパディングを含め、各辺から 24px の帯で色が消えます。文字と破線の位置は変わりません。",
+      "不透明な実線ならどちらでも一番外側の帯は隠れます。範囲を選ぶ間は半透明の線で試します。角丸を付けると背景の縁も曲がるので、角も確認しましょう。"
+    ],
+    "ko": [
+      "파선 틈에서 바탕색 읽기",
+      "파선 테두리는 아래 색을 확인할 수 있는 틈을 남깁니다. 티켓의 민트색은 처음에 6px 테두리 아래까지 펼쳐집니다. `content-box`로 바꾸면 각 변에서 패딩 18px을 포함해 폭 24px만큼의 색이 사라집니다. 문자와 파선의 위치는 그대로입니다.",
+      "불투명한 실선이면 두 경우 모두 맨 바깥 띠가 가려집니다. 범위를 정할 때는 반투명 테두리로 시험합니다. 둥근 모서리에서는 배경 가장자리도 휘므로 모서리도 살펴봅니다."
+    ],
+    "th": [
+      "ดูสีพื้นผ่านช่องของเส้นประ",
+      "เส้นขอบแบบประมีช่องให้ดูสีที่อยู่ข้างใต้ ตอนแรกพื้นสีเขียวมิ้นต์ของตั๋วขยายไปใต้เส้นขอบ 6px เปลี่ยนเป็น `content-box` แล้วแถบกว้าง 24px รอบทุกด้านรวมแพดดิง 18px จะไม่มีสี ข้อความและเส้นประยังอยู่ที่เดิม",
+      "ถ้าเป็นเส้นทึบต่อเนื่อง แถบด้านนอกสุดจะถูกบังทั้งสองกรณี ลองใช้เส้นกึ่งโปร่งใสตอนเลือกขอบเขตการตัด ตรวจที่มุมด้วยเพราะมุมโค้งทำให้ขอบพื้นหลังโค้งตาม"
+    ]
+  },
+  {
+    "id": "box-limits",
+    "keys": [
+      "border-box",
+      "padding-box",
+      "content-box"
+    ],
+    "en": [
+      "Choose the outermost painted edge",
+      "The default includes the border area. A translucent border mixes with this background.",
+      "Stop at the inside of the border. A translucent border now shows whatever lies behind the element.",
+      "Leave the entire padding clear as well. Use this for a swatch that should sit inside an unpainted frame."
+    ],
+    "tw": [
+      "選擇最外側的著色邊緣",
+      "預設值包含框線區域，半透明框線會與這層背景混色。",
+      "停在框線內側。此時透過半透明框線看到的是元素後方的內容。",
+      "連內距也保持透明。適合放在無底色外框裡的色票。"
+    ],
+    "cn": [
+      "选择最外侧的着色边缘",
+      "默认值包括边框区域，半透明边框会与这层背景混色。",
+      "停在边框内侧。此时透过半透明边框看到的是元素后面的内容。",
+      "连内边距也保持透明。适合放在无底色外框里的色样。"
+    ],
+    "ja": [
+      "塗る範囲の外縁を選ぶ",
+      "初期値で枠線の領域を含みます。半透明の枠線はこの背景と混ざります。",
+      "枠線の内側で止まります。半透明の枠線から要素の後ろが見えます。",
+      "パディングもすべて透明にします。塗りのない枠内の色見本に向いています。"
+    ],
+    "ko": [
+      "칠할 바깥 경계 고르기",
+      "기본값은 테두리 영역까지 포함합니다. 반투명한 테두리가 이 배경과 섞입니다.",
+      "테두리 안쪽에서 멈춥니다. 반투명한 테두리 너머로 요소 뒤가 보입니다.",
+      "패딩까지 모두 비웁니다. 바탕색 없는 테두리 안에 놓을 색상 견본에 적합합니다."
+    ],
+    "th": [
+      "เลือกขอบนอกสุดที่จะลงสี",
+      "ค่าเริ่มต้นรวมพื้นที่เส้นขอบ เส้นขอบกึ่งโปร่งใสจะผสมกับพื้นหลังนี้",
+      "หยุดที่ขอบในของเส้นขอบ ตอนนี้เส้นขอบกึ่งโปร่งใสจะเผยสิ่งที่อยู่ด้านหลังองค์ประกอบ",
+      "เว้นพื้นที่แพดดิงทั้งหมดให้โปร่งใสด้วย เหมาะกับแถบตัวอย่างสีภายในกรอบที่ไม่ลงสีพื้น"
+    ],
+    "source": "https://www.w3.org/TR/css-backgrounds-3/#background-clip"
+  },
+  {
+    "id": "gradient-frame",
+    "en": [
+      "Make a gradient frame with two layers",
+      "Reserve 5px with a transparent border. The white gradient in front stops at the padding edge, so the second layer shows only in the frame. Swap only the two `background-clip` values. The frame becomes transparent. The lower layer is clipped and the white image still starts inside the border. Swap the two `background-origin` values as well and white fills the frame.",
+      "The example below uses `border-box` for the lower gradient’s origin so the gradient spans the full width. Otherwise `no-repeat` can leave the border itself empty even though the clip permits paint there. The solid background color always uses the last layer’s clip. A single color cannot independently fill the center when that last layer covers the frame.",
+      "Background clipping applies to paint on this element. A child photo can still cover rounded corners. Size and clip that child separately."
+    ],
+    "tw": [
+      "兩層背景做出漸層外框",
+      "用透明框線保留 5px。前方的白色漸層停在內距外緣，第二層只從外框露出。只對調 `background-clip` 的兩個值，外框就會變透明。下層被裁切，白色圖片仍從框線內側開始。再把 `background-origin` 的兩個值也對調，白色才會填滿外框。",
+      "下方範例將下層漸層的定位區域擴大到 `border-box`，使漸層橫跨整個寬度。否則即使裁切範圍包含框線，`no-repeat` 仍可能讓框線空白。純色背景一律採用最後一層的裁切範圍。若最後一層涵蓋外框，就無法用單一底色獨立填滿中央。",
+      "背景裁切只影響這個元素的背景。子元素的相片仍可能蓋住圓角，要另外設定相片尺寸與裁切範圍。"
+    ],
+    "cn": [
+      "两层背景做出渐变外框",
+      "用透明边框预留 5px。前面的白色渐变停在内边距外缘，第二层只从外框露出。只对调 `background-clip` 的两个值，外框就会变透明。下层被裁剪，白色图片仍从边框内侧开始。再把 `background-origin` 的两个值也对调，白色才会填满外框。",
+      "下面的示例将下层渐变的定位区域扩大到 `border-box`，使渐变横跨整个宽度。否则即使裁剪范围包括边框，`no-repeat` 仍可能让边框空白。纯色背景总是使用最后一层的裁剪范围。如果最后一层覆盖外框，就无法用单一底色独立填满中央。",
+      "背景裁剪只影响这个元素的背景。子元素的照片仍可能盖住圆角，需要另外设置照片尺寸和裁剪范围。"
+    ],
+    "ja": [
+      "二層でグラデーションの枠を作る",
+      "透明な枠線で 5px を確保します。手前の白いグラデーションはパディングの外縁で止まり、二層目は枠にだけ見えます。`background-clip` の二つの値だけを入れ替えると枠が透明になります。下の層は切り取られ、白い画像は引き続き枠線の内側から始まります。`background-origin` の二つの値も入れ替えると枠まで白くなります。",
+      "次の例では下のグラデーションの配置領域を `border-box` に広げ、幅全体に行き渡らせます。そうしないと、枠まで塗れる設定でも `no-repeat` で枠が空くことがあります。背景色には必ず最後の層のクリップが適用されます。最後の層が枠を覆う場合、単一の背景色だけで中央を独立して塗ることはできません。",
+      "背景のクリップはこの要素の背景に作用します。子の写真は角丸を覆うことがあるので、子のサイズと切り取りを別に指定します。"
+    ],
+    "ko": [
+      "두 레이어로 그라데이션 테두리 만들기",
+      "투명한 테두리로 5px을 확보합니다. 앞의 흰 그라데이션이 패딩 바깥 가장자리에서 멈춰 두 번째 레이어가 테두리에서만 보입니다. `background-clip`의 두 값만 맞바꾸면 테두리가 투명해집니다. 아래 레이어가 잘리고 흰 이미지는 여전히 테두리 안쪽에서 시작합니다. `background-origin`의 두 값도 맞바꾸면 흰색이 테두리까지 채웁니다.",
+      "다음 예제는 아래쪽 그라데이션의 위치 지정 영역을 `border-box`까지 넓혀 전체 너비를 채웁니다. 그렇지 않으면 클립 범위가 테두리를 포함해도 `no-repeat` 때문에 테두리가 빌 수 있습니다. 단색 배경에는 항상 마지막 레이어의 클립이 적용됩니다. 마지막 레이어가 테두리를 덮으면 배경색 하나로 가운데만 따로 채울 수 없습니다.",
+      "배경 클리핑은 이 요소의 배경에 적용됩니다. 자식 사진이 둥근 모서리를 가릴 수 있으므로 자식의 크기와 잘라낼 범위는 따로 정합니다."
+    ],
+    "th": [
+      "ทำกรอบไล่สีด้วยสองชั้น",
+      "ใช้เส้นขอบโปร่งใสกันที่ไว้ 5px ภาพไล่สีขาวชั้นหน้าหยุดที่ขอบนอกของแพดดิง จึงเห็นชั้นที่สองเฉพาะส่วนกรอบ ลองสลับเฉพาะสองค่าของ `background-clip` กรอบจะโปร่งใสเพราะชั้นล่างถูกตัด ส่วนภาพสีขาวยังเริ่มจากขอบในของเส้นขอบ เมื่อสลับสองค่าของ `background-origin` ด้วย สีขาวจึงจะเต็มกรอบ",
+      "ตัวอย่างด้านล่างขยายพื้นที่จัดตำแหน่งของภาพไล่สีชั้นล่างเป็น `border-box` ให้สีพาดเต็มความกว้าง มิฉะนั้น `no-repeat` อาจทำให้ส่วนกรอบว่างแม้ขอบเขตการตัดจะวาดได้ถึงตรงนั้น สีพื้นหลังใช้ขอบเขตการตัดของชั้นสุดท้ายเสมอ เมื่อชั้นสุดท้ายคลุมกรอบจึงใช้สีพื้นเพียงสีเดียวเติมตรงกลางแยกไม่ได้",
+      "การตัดพื้นหลังมีผลกับพื้นหลังขององค์ประกอบนี้ ภาพลูกยังอาจบังมุมโค้ง ให้กำหนดขนาดและการตัดของภาพลูกแยกกัน"
+    ],
+    "css": ".ticket {\n  width: 112px;\n  padding: 16px;\n  border: 5px solid transparent;\n  border-radius: 18px;\n  color: #183759;\n  background-image: linear-gradient(white, white),\n    linear-gradient(90deg, teal, royalblue);\n  background-origin: padding-box, border-box;\n  background-clip: padding-box, border-box;\n  background-repeat: no-repeat;\n}",
+    "html": "<div class=\"ticket\">Seat 04</div>"
+  },
+  {
+    "id": "gradient-label",
+    "en": [
+      "Keep gradient text readable",
+      "With `text`, the background shows through the shapes of the letters. Opaque text hides the effect. Make the text transparent only where this clip is supported, and supply a solid background color under the gradient so disabling the image leaves dark letters on a white surface.",
+      "Check the palest part of the gradient against the surrounding surface. Print the page with background graphics off and test forced colors. Restore a visible foreground in both modes."
+    ],
+    "tw": [
+      "讓漸層文字保持清晰",
+      "使用 `text` 時，背景從字形裡透出來。不透明的文字會蓋住效果。只在支援這個裁切方式時將文字設為透明，並在漸層下方加上純色背景，讓停用圖片後白色底面上仍看得到深色文字。",
+      "檢查漸層最淺的部分與周圍底面的對比。關閉背景圖形後列印頁面，也試試強制色彩模式。這兩種情況都要恢復可見的前景色。"
+    ],
+    "cn": [
+      "让渐变文字保持清晰",
+      "使用 `text` 时，背景从字形里透出来。不透明的文字会盖住效果。只在支持这种裁剪方式时将文字设为透明，并在渐变下方加上纯色背景，让停用图片后白色底面上仍然能看到深色文字。",
+      "检查渐变最浅的部分与周围底面的对比。关闭背景图形后打印页面，也试试强制颜色模式。这两种情况下都要恢复可见的前景色。"
+    ],
+    "ja": [
+      "グラデーション文字の読みやすさを保つ",
+      "`text` では文字の形に背景が見えます。文字が不透明だと効果が隠れます。この切り取りに対応する場合だけ文字を透明にします。グラデーションの下に単色の背景を置いておくと、画像を無効にしても白地に濃い文字が残ります。",
+      "グラデーションの最も淡い部分と周囲の色のコントラストを確認します。背景の印刷をオフにして印刷し、強制カラーモードも試します。どちらでも見える前景色に戻します。"
+    ],
+    "ko": [
+      "그라데이션 글자를 읽기 쉽게 유지하기",
+      "`text`에서는 글자 모양으로 배경이 보입니다. 글자가 불투명하면 효과가 가려집니다. 이 방식의 클리핑을 지원할 때만 글자를 투명하게 하고, 그라데이션 아래 단색 배경을 깔아 이미지를 꺼도 흰 바탕에 짙은 글자가 남도록 합니다.",
+      "그라데이션에서 가장 옅은 부분과 주변 바탕의 대비를 확인합니다. 배경 그래픽을 끄고 인쇄해 보고 강제 색상 모드도 시험합니다. 두 경우 모두 전경색을 보이게 복원합니다."
+    ],
+    "th": [
+      "ทำให้ตัวอักษรไล่สีอ่านง่าย",
+      "เมื่อใช้ `text` จะเห็นพื้นหลังตามรูปตัวอักษร ข้อความทึบจะบังเอฟเฟกต์นี้ ทำให้ข้อความโปร่งใสเฉพาะเมื่อรองรับการตัดแบบนี้ และใส่สีพื้นใต้ภาพไล่สีเพื่อให้ยังเห็นตัวอักษรเข้มบนพื้นขาวเมื่อปิดภาพ",
+      "ตรวจคอนทราสต์ของส่วนที่อ่อนที่สุดในภาพไล่สีกับพื้นรอบ ๆ ลองพิมพ์หน้าโดยปิดกราฟิกพื้นหลังและทดสอบโหมดบังคับสี คืนค่าสีตัวอักษรที่มองเห็นได้ทั้งสองกรณี"
+    ],
+    "css": ".zone {\n  color: #183759;\n  font: bold 2rem sans-serif;\n  width: fit-content;\n}\n\n@supports (background-clip: text) {\n  .zone {\n    background-color: #183759;\n    background-image: linear-gradient(90deg, #14436c, #18534f);\n    background-clip: text;\n    color: transparent;\n  }\n}\n\n@media print, (forced-colors: active) {\n  .zone {\n    background: none;\n    color: CanvasText;\n  }\n}",
+    "html": "<div class=\"zone\">Platform 9</div>",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background-clip"
+  }
+]

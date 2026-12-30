@@ -1,0 +1,239 @@
+[
+  {
+    "id": "candidate-offsets",
+    "en": [
+      "Find the available stopping points",
+      "Oak, Ash and Elm each occupy 80px. Inside an 80px window, the row starts line up with scroll offsets of 0, 80 and 160px. Those are the three positions offered by the rows. In the first state the container ignores them and can stop at 64px, with 16px of Oak still showing.",
+      "Enable mandatory vertical snapping. A short movement that finishes near Ash can now settle at 80px, placing Ash flush with the top. At exactly halfway, either neighbor might look equally close. The browser can consider direction and momentum when choosing. Check whether the final edge aligns, without assuming the same gesture always selects the same row."
+    ],
+    "tw": [
+      "找出可用的吸附位置",
+      "Oak、Ash 與 Elm 各占 80px。在高 80px 的可視區域裡，三列的起點分別對應捲動偏移量 0、80、160px。這是各列提供的三個位置。第一種狀態下容器會忽略它們，可以停在 64px，讓 Oak 還露出 16px。",
+      "啟用垂直強制吸附後，短距離移動若在 Ash 附近結束，就可能停在 80px，讓 Ash 緊貼頂端。剛好在中點時，兩個相鄰位置看起來一樣近。瀏覽器選擇時可以考慮方向與慣性。請檢查最後的邊緣是否對齊，別假定同一個手勢每次都會選中同一列。"
+    ],
+    "cn": [
+      "找出可用的吸附位置",
+      "Oak、Ash 和 Elm 各占 80px。在高 80px 的可视区域里，三行的起点分别对应滚动偏移量 0、80、160px。这是各行提供的三个位置。第一种状态下容器会忽略它们，可以停在 64px，让 Oak 还露出 16px。",
+      "启用垂直强制吸附后，短距离移动如果在 Ash 附近结束，就可能停在 80px，让 Ash 紧贴顶部。刚好在中点时，两个相邻位置看起来一样近。浏览器选择时可以考虑方向和惯性。请检查最终的边缘是否对齐，别假定同一个手势每次都会选中同一行。"
+    ],
+    "ja": [
+      "止まれる位置を求める",
+      "Oak、Ash、Elm は各 80px です。高さ 80px の表示領域では、行の開始位置はそれぞれスクロール量 0、80、160px に対応します。これが各行の提供する三つの位置です。最初の状態ではコンテナーがそれを無視するため、64px の位置で止まって Oak を 16px 残せます。",
+      "縦方向の強制スナップを有効にすると、Ash の近くで終わる短い動きが 80px で止まり、Ash が上端にそろうことがあります。ちょうど中間では両隣が同じ距離に見えます。ブラウザーは方向や慣性も考慮できます。同じジェスチャーで必ず同じ行が選ばれると決めず、最後に縁がそろうか確認します。"
+    ],
+    "ko": [
+      "정지할 수 있는 위치 찾기",
+      "Oak, Ash, Elm이 각각 80px을 차지합니다. 높이 80px인 표시 영역에서 행 시작점은 스크롤 위치 0, 80, 160px에 해당합니다. 각 행이 제공하는 세 위치입니다. 첫 상태에서 컨테이너는 이 위치를 무시하고 64px에 멈춰 Oak가 16px 남을 수 있습니다.",
+      "세로 필수 스냅을 켜면 Ash 근처에서 끝나는 짧은 이동은 80px에 정착해 Ash가 위에 맞닿을 수 있습니다. 정확히 절반 지점이면 양쪽이 똑같이 가깝습니다. 브라우저가 방향과 관성도 고려할 수 있습니다. 같은 제스처가 늘 같은 행을 선택한다고 가정하지 말고 최종 가장자리가 맞는지 확인합니다."
+    ],
+    "th": [
+      "หาตำแหน่งที่หยุดได้",
+      "Oak, Ash และ Elm ใช้พื้นที่อย่างละ 80px ในช่องสูง 80px จุดเริ่มแต่ละแถวตรงกับระยะเลื่อน 0, 80 และ 160px นี่คือสามตำแหน่งที่แถวเสนอให้ ในสถานะแรกกล่องไม่ใช้ตำแหน่งเหล่านี้ จึงหยุดที่ 64px โดยยังเห็น Oak 16px ได้",
+      "เปิดการบังคับสแนปแนวตั้งแล้ว การเลื่อนสั้นที่จบใกล้ Ash อาจไปหยุดที่ 80px ให้ Ash ชิดด้านบน ตรงครึ่งทางพอดีสองตำแหน่งข้างเคียงจะใกล้เท่ากัน เบราว์เซอร์อาจพิจารณาทิศทางและแรงเฉื่อยร่วมด้วย ตรวจว่าขอบสุดท้ายตรงหรือไม่ โดยไม่คิดว่าท่าทางเดิมจะเลือกแถวเดิมเสมอ"
+    ],
+    "source": "https://www.w3.org/TR/css-scroll-snap-1/#choosing"
+  },
+  {
+    "id": "snap-policy",
+    "keys": [
+      "none",
+      "y mandatory",
+      "y proximity",
+      "x mandatory",
+      "inline proximity",
+      "both"
+    ],
+    "en": [
+      "Choose an axis and a stopping rule",
+      "Disable snapping on the container. Descendant alignment rules can remain ready for a different layout.",
+      "Settle on an available vertical snap position when scrolling finishes. Useful for consecutive, equally sized pages.",
+      "Allow the browser to adjust a nearby vertical destination. The threshold is browser-defined, so a reader can also stop between distant targets.",
+      "Require horizontal alignment. It has no vertical effect on the tree list, which has no horizontal travel.",
+      "Follow the container’s writing mode. The inline axis runs vertically in vertical writing.",
+      "Consider both axes independently. Omitting the strictness selects proximity. The two axes can even take positions from different elements."
+    ],
+    "tw": [
+      "選擇軸向與吸附規則",
+      "關閉容器上的吸附。後代的對齊規則可以保留，供另一種版面使用。",
+      "捲動結束時停在可用的垂直吸附位置。適合連續且等高的頁面。",
+      "允許瀏覽器微調到附近的垂直目的地。門檻由瀏覽器決定，讀者也能停在相距較遠的目標之間。",
+      "要求水平對齊。樹名清單沒有水平移動空間，垂直方向也不受這個值影響。",
+      "跟隨容器的書寫模式。直排時行內軸是垂直的。",
+      "分別考慮兩個軸。省略嚴格程度時採用鄰近吸附。兩個軸甚至可以分別採用不同元素的位置。"
+    ],
+    "cn": [
+      "选择轴向与吸附规则",
+      "关闭容器上的吸附。后代的对齐规则可以保留，供另一种布局使用。",
+      "滚动结束时停在可用的垂直吸附位置。适合连续且等高的页面。",
+      "允许浏览器微调到附近的垂直目标。阈值由浏览器决定，读者也能停在相距较远的目标之间。",
+      "要求水平对齐。树名列表没有水平移动空间，垂直方向也不受这个值影响。",
+      "跟随容器的书写模式。竖排时行内轴是垂直的。",
+      "分别考虑两个轴。省略严格程度时采用邻近吸附。两个轴甚至可以分别采用不同元素的位置。"
+    ],
+    "ja": [
+      "軸と止まり方を選ぶ",
+      "コンテナーでスナップを無効にします。子孫の整列規則は別のレイアウト用に残せます。",
+      "スクロール終了時に使える縦のスナップ位置に止まります。同じ高さのページが連続する場合に向きます。",
+      "近くの縦の位置への調整をブラウザーに任せます。しきい値はブラウザーが決めるので、離れた対象の間にも止まれます。",
+      "横方向の整列を必須にします。木の名前の一覧は横に動く余地がなく、縦方向にも影響しません。",
+      "コンテナーの書字方向に従います。縦書きではインライン軸が縦になります。",
+      "両軸を独立に考えます。厳密さを省くと近接時のスナップになります。軸ごとに異なる要素の位置を使う場合もあります。"
+    ],
+    "ko": [
+      "축과 정지 규칙 고르기",
+      "컨테이너에서 스냅을 끕니다. 자손의 정렬 규칙은 다른 레이아웃에 쓰도록 남길 수 있습니다.",
+      "스크롤이 끝나면 가능한 세로 스냅 위치에 정착합니다. 같은 높이의 페이지가 이어질 때 적합합니다.",
+      "가까운 세로 위치로 브라우저가 조정할 수 있습니다. 기준 거리는 브라우저가 정하므로 먼 대상 사이에도 멈출 수 있습니다.",
+      "가로 정렬을 필수로 합니다. 나무 이름 목록은 가로로 움직일 여지가 없으며 이 값은 세로에도 영향이 없습니다.",
+      "컨테이너의 쓰기 모드를 따릅니다. 세로쓰기에서는 인라인 축이 세로입니다.",
+      "두 축을 독립적으로 고려합니다. 엄격도를 생략하면 가까울 때 스냅합니다. 두 축이 서로 다른 요소에서 위치를 가져올 수도 있습니다."
+    ],
+    "th": [
+      "เลือกแกนและกฎการหยุด",
+      "ปิดการสแนปที่กล่อง คงกฎจัดแนวของลูกหลานไว้ใช้ในเลย์เอาต์อื่นได้",
+      "เมื่อเลื่อนจบให้หยุดที่ตำแหน่งสแนปแนวตั้งที่มี เหมาะกับหน้าขนาดเท่ากันเรียงต่อเนื่อง",
+      "ให้เบราว์เซอร์ปรับไปจุดหมายแนวตั้งใกล้ ๆ ได้ เกณฑ์ระยะขึ้นกับเบราว์เซอร์ จึงยังหยุดระหว่างเป้าหมายที่ห่างกันได้",
+      "บังคับจัดแนวนอน รายชื่อต้นไม้ไม่มีระยะให้เลื่อนแนวนอนและค่านี้ไม่ส่งผลในแนวตั้ง",
+      "ตามโหมดเขียนของกล่อง เมื่อเขียนแนวตั้งแกนอินไลน์จะเป็นแนวตั้ง",
+      "พิจารณาสองแกนแยกกัน เมื่อละระดับความเข้มงวดจะสแนปเมื่ออยู่ใกล้ สองแกนอาจใช้ตำแหน่งจากคนละองค์ประกอบได้"
+    ],
+    "source": "https://www.w3.org/TR/css-scroll-snap-1/#scroll-snap-type"
+  },
+  {
+    "id": "parent-and-items",
+    "en": [
+      "Connect the scroller and its cards",
+      "This route strip uses horizontal proximity snapping. Its three 10rem cards and two 1rem gaps take 32rem. In an 18rem window that leaves 14rem of horizontal travel. The second card can align at 11rem. The third starts at 22rem, beyond the available range, so it cannot reach the left edge.",
+      "In Master CSS put `(scroll-snap-type:x_proximity)` on the scrolling strip and `(scroll-snap-align:start)` on each card. Keep the item widths from shrinking. If all three cards squeeze into the window, there is no movement to adjust."
+    ],
+    "tw": [
+      "連接捲動容器與卡片",
+      "這排路線採用水平鄰近吸附。三張 10rem 的卡片與兩個 1rem 的間隙共占 32rem。在 18rem 的可視寬度裡，水平能移動 14rem。第二張可以在 11rem 對齊。第三張從 22rem 處開始，超過可移動範圍，因此無法抵達左緣。",
+      "在 Master CSS 中，將 `(scroll-snap-type:x_proximity)` 放在捲動長條上，每張卡片都加上 `(scroll-snap-align:start)`。要避免卡片寬度縮小。如果三張都擠進可視範圍，就沒有移動可以調整。"
+    ],
+    "cn": [
+      "连接滚动容器和卡片",
+      "这排路线采用水平邻近吸附。三张 10rem 的卡片与两个 1rem 的间隙共占 32rem。在 18rem 的可视宽度里，水平能移动 14rem。第二张可以在 11rem 对齐。第三张从 22rem 处开始，超出可移动范围，因此无法到达左边缘。",
+      "在 Master CSS 中，将 `(scroll-snap-type:x_proximity)` 放在滚动条带上，每张卡片都加上 `(scroll-snap-align:start)`。要避免卡片宽度缩小。如果三张都挤进可视范围，就没有移动可以调整。"
+    ],
+    "ja": [
+      "スクロールコンテナーとカードを組み合わせる",
+      "この経路の列は横方向に近接時のスナップを使います。10rem のカード三枚と 1rem の間隔二つで計 32rem です。表示幅 18rem なら横に動けるのは 14rem です。二枚目は 11rem でそろいます。三枚目は範囲外の 22rem から始まるので左端に到達できません。",
+      "Master CSS ではスクロールする列に `(scroll-snap-type:x_proximity)`、各カードに `(scroll-snap-align:start)` を付けます。カード幅が縮まないようにします。三枚とも表示幅に収まると調整できる動きがありません。"
+    ],
+    "ko": [
+      "스크롤 컨테이너와 카드 연결하기",
+      "경로 띠는 가까워지면 가로로 스냅합니다. 10rem 카드 세 장과 1rem 간격 두 곳이 총 32rem을 차지합니다. 18rem 표시 영역에서는 가로로 14rem 움직일 수 있습니다. 두 번째 카드는 11rem에서 정렬됩니다. 세 번째 시작점은 범위 밖인 22rem이라서 왼쪽 끝에 닿을 수 없습니다.",
+      "Master CSS에서는 스크롤 띠에 `(scroll-snap-type:x_proximity)`를 넣고 각 카드에 `(scroll-snap-align:start)`를 적용합니다. 항목 너비가 줄어들지 않게 합니다. 세 장이 모두 영역에 들어가 버리면 조정할 이동이 없습니다."
+    ],
+    "th": [
+      "เชื่อมกล่องเลื่อนกับการ์ด",
+      "แถบเส้นทางนี้สแนปแนวนอนเมื่อเข้าใกล้ การ์ด 10rem สามใบกับช่อง 1rem สองช่องใช้พื้นที่รวม 32rem ในช่องมองเห็นกว้าง 18rem จึงเลื่อนแนวนอนได้ 14rem ใบที่สองจัดตรงที่ 11rem ใบที่สามเริ่มที่ 22rem เกินช่วงเลื่อนจึงไปไม่ถึงขอบซ้าย",
+      "ใน Master CSS ใส่ `(scroll-snap-type:x_proximity)` ที่กล่องเลื่อนและ `(scroll-snap-align:start)` บนการ์ดแต่ละใบ ป้องกันรายการหดความกว้าง หากทั้งสามใบเบียดกันจนพอดีช่องจะไม่มีระยะเลื่อนให้ปรับ"
+    ],
+    "css": ".routes {\n  display: flex;\n  gap: 1rem;\n  width: 18rem;\n  max-width: 100%;\n  overflow-x: auto;\n  scroll-snap-type: x proximity;\n}\n\n.routes article {\n  flex: 0 0 10rem;\n  scroll-snap-align: start;\n  background: #dcf3ed;\n  color: #163c3d;\n  padding-block: 1rem;\n}",
+    "html": "<section class=\"routes\" tabindex=\"0\" aria-label=\"Routes\">\n  <article>Riverside</article>\n  <article>Old Market</article>\n  <article>Hilltop</article>\n</section>",
+    "classes": "(scroll-snap-type:x_proximity) (scroll-snap-align:start)"
+  },
+  {
+    "id": "long-content",
+    "en": [
+      "Keep the middle of a long section readable",
+      "A heading is a small target. If two headings are separated by several screens of text, requiring the reader to stop on a heading can make the paragraphs between them hard to reach. Try a three-screen chapter, stop halfway through and release. Increase text size and repeat.",
+      "For long reading, allow proximity snapping or turn it off. If the section itself is the unit of navigation, give the entire section the alignment. A snap area larger than the visible region can allow free scrolling within its oversized portion. A short heading alone cannot describe that space."
+    ],
+    "tw": [
+      "讓長章節的中段也讀得到",
+      "標題是很小的目標。若兩個標題之間隔了好幾個畫面的文字，強制讀者停在標題上可能讓中間段落很難抵達。找一篇長達三個畫面的章節，捲到一半後放手。再放大字級重試。",
+      "長文可以使用鄰近吸附或關閉吸附。若導覽單位是章節，將對齊規則設在整個章節上。吸附區域比可視範圍更大時，超出的部分可以有自由捲動的空間。只用短標題無法涵蓋這段空間。"
+    ],
+    "cn": [
+      "让长章节的中段也能读到",
+      "标题是很小的目标。如果两个标题之间隔了好几屏文字，强制读者停在标题上可能让中间段落很难到达。找一篇长达三屏的章节，滚动到一半后松手。再放大字号重试。",
+      "长文可以使用邻近吸附或关闭吸附。如果导航单位是章节，将对齐规则设在整个章节上。吸附区域比可视范围更大时，超出的部分可以有自由滚动的空间。只用短标题无法覆盖这段空间。"
+    ],
+    "ja": [
+      "長い節の途中も読めるようにする",
+      "見出しは小さな対象です。見出しの間に数画面分の文字があると、必ず見出しで止まる設定では途中の段落に移動しにくくなります。三画面分の長さの節で途中までスクロールし、指を離します。文字を大きくしてもう一度試します。",
+      "長文では近接時だけスナップするか、無効にします。節が移動の単位なら節全体に整列を指定します。スナップ領域が表示範囲より大きい場合は、その大きな領域の中を自由にスクロールできる余地があります。短い見出しだけではこの範囲を表せません。"
+    ],
+    "ko": [
+      "긴 절의 중간도 읽을 수 있게 하기",
+      "제목은 작은 대상입니다. 두 제목 사이에 여러 화면 분량의 텍스트가 있다면 반드시 제목에 멈추도록 할 때 중간 단락에 도달하기 어려울 수 있습니다. 세 화면 길이의 절을 중간까지 스크롤하고 손을 뗍니다. 글자를 키워 반복합니다.",
+      "긴 글에서는 가까울 때만 스냅하거나 끕니다. 절 자체가 탐색 단위라면 절 전체에 정렬을 지정합니다. 스냅 영역이 보이는 범위보다 크면 그 안에서 넘치는 부분을 자유롭게 스크롤할 수 있습니다. 짧은 제목만으로는 그 공간을 나타낼 수 없습니다."
+    ],
+    "th": [
+      "ให้ยังอ่านกลางส่วนยาวได้",
+      "หัวข้อเป็นเป้าหมายเล็ก หากสองหัวข้อมีข้อความคั่นหลายหน้าจอ การบังคับให้หยุดตรงหัวข้ออาจทำให้เข้าถึงย่อหน้าระหว่างนั้นยาก ลองส่วนที่ยาวสามหน้าจอ เลื่อนไปครึ่งทางแล้วปล่อย ขยายตัวอักษรและลองอีกครั้ง",
+      "บทความยาวควรสแนปเฉพาะเมื่อเข้าใกล้หรือปิดไป หากใช้ทั้งส่วนเป็นหน่วยนำทางให้กำหนดการจัดแนวกับทั้งส่วน พื้นที่สแนปที่ใหญ่กว่าพื้นที่มองเห็นอาจเปิดให้เลื่อนอิสระภายในส่วนที่เกิน หัวข้อสั้น ๆ อย่างเดียวครอบคลุมพื้นที่นั้นไม่ได้"
+    ],
+    "source": "https://www.w3.org/TR/css-scroll-snap-1/#snap-overflow"
+  },
+  {
+    "id": "layout-change",
+    "en": [
+      "Watch what happens after the list changes",
+      "Stop with Ash aligned. In developer tools insert a new row of the same height before Oak. After layout, the browser can adjust the scroll position to keep Ash as the snapped target. A change in the numeric offset can therefore preserve the same visible content.",
+      "Repeat after removing Ash itself. The old target is gone and the browser must reevaluate its options. Reserve image dimensions and avoid rebuilding every card when a small update would do. Keeping the same target element helps preserve the reader’s place."
+    ],
+    "tw": [
+      "觀察清單變更後的吸附位置",
+      "讓 Ash 對齊後停下。在開發者工具裡，於 Oak 前插入同樣高度的新列。重新排版後，瀏覽器可以調整捲動位置，讓 Ash 繼續當作吸附目標。因此即使偏移量數值改變，畫面仍能維持相同內容。",
+      "再移除 Ash 本身重試。原目標消失後，瀏覽器必須重新評估可用位置。請預留圖片尺寸，局部更新就夠用時，避免重建所有卡片。保留同一個目標元素有助於維持讀者的位置。"
+    ],
+    "cn": [
+      "观察列表变更后的吸附位置",
+      "让 Ash 对齐后停下。在开发者工具中，在 Oak 前插入同样高度的新行。重新布局后，浏览器可以调整滚动位置，让 Ash 继续作为吸附目标。因此即使偏移量数值改变，屏幕仍能显示相同内容。",
+      "再移除 Ash 本身重试。原目标消失后，浏览器必须重新评估可用位置。请预留图片尺寸，局部更新就够用时，避免重建所有卡片。保留同一个目标元素有助于维持读者的位置。"
+    ],
+    "ja": [
+      "リスト変更後の位置を観察する",
+      "Ash がそろった状態で止めます。開発者ツールで Oak の前に同じ高さの行を挿入します。再レイアウト後も Ash がスナップ先になるようブラウザーが位置を調整できます。つまり数値上の位置が変わっても同じ内容が見える場合があります。",
+      "次に Ash 自体を削除します。元の対象が消えたので、ブラウザーは候補を再評価する必要があります。画像の寸法を確保し、小さな更新で済むときに全カードを作り直すのを避けます。同じ要素を残すと読者の位置を保ちやすくなります。"
+    ],
+    "ko": [
+      "목록 변경 후 위치 관찰하기",
+      "Ash가 정렬된 상태로 멈춥니다. 개발자 도구에서 Oak 앞에 같은 높이의 행을 삽입합니다. 레이아웃이 끝나면 브라우저가 Ash를 스냅 대상으로 유지하도록 스크롤 위치를 조정할 수 있습니다. 따라서 숫자 위치가 달라져도 같은 내용이 보일 수 있습니다.",
+      "이번에는 Ash 자체를 제거합니다. 원래 대상이 사라져 브라우저가 후보를 다시 평가해야 합니다. 이미지 크기를 확보하고 작은 수정으로 충분하다면 모든 카드를 다시 만들지 않습니다. 같은 대상 요소를 유지하면 독자의 위치를 보존하기 쉽습니다."
+    ],
+    "th": [
+      "สังเกตหลังรายการเปลี่ยน",
+      "หยุดเมื่อ Ash อยู่ตรงแนว ใช้เครื่องมือนักพัฒนาแทรกแถวสูงเท่ากันไว้ก่อน Oak หลังจัดเลย์เอาต์ใหม่ เบราว์เซอร์อาจปรับตำแหน่งเลื่อนเพื่อคง Ash เป็นเป้าหมายสแนป ตัวเลขระยะเลื่อนจึงอาจเปลี่ยนเพื่อรักษาเนื้อหาที่เห็นไว้เหมือนเดิม",
+      "ลองอีกครั้งโดยลบ Ash เอง เมื่อเป้าหมายเดิมหายไป เบราว์เซอร์ต้องประเมินตัวเลือกใหม่ กันขนาดภาพไว้และเลี่ยงการสร้างการ์ดใหม่ทั้งหมดเมื่อแก้เพียงเล็กน้อยก็พอ การเก็บองค์ประกอบเป้าหมายเดิมช่วยรักษาตำแหน่งของผู้อ่าน"
+    ],
+    "source": "https://www.w3.org/TR/css-scroll-snap-1/#re-snap"
+  },
+  {
+    "id": "fast-movement",
+    "en": [
+      "Distinguish alignment from visiting every row",
+      "Mandatory snapping constrains where scrolling ends. A fast movement can still pass over Ash on the way from Oak to Elm. If one intermediate destination must interrupt a directional scroll, test `scroll-snap-stop: always` on that destination. A direct jump to a specified endpoint can still skip it.",
+      "Compare a slow drag, a quick flick and a direct jump. If even a slow approach cannot settle on Ash, inspect that row’s alignment and the available vertical range first."
+    ],
+    "tw": [
+      "區分吸附對齊與逐列停留",
+      "強制吸附限制的是捲動結束的位置。從 Oak 快速移向 Elm 時，仍可能經過 Ash 而不停下。若某個中間目的地必須攔下有方向的捲動，試著在該目的地使用 `scroll-snap-stop: always`。直接跳到指定終點仍可能略過它。",
+      "比較慢速拖曳、快速撥動與直接跳轉。若慢慢接近也無法停在 Ash，先檢查該列的對齊設定和垂直可移動範圍。"
+    ],
+    "cn": [
+      "区分吸附对齐与逐行停留",
+      "强制吸附限制的是滚动结束的位置。从 Oak 快速移向 Elm 时，仍可能经过 Ash 而不停下。如果某个中间目标必须拦下有方向的滚动，试试在该目标上使用 `scroll-snap-stop: always`。直接跳到指定终点仍可能跳过它。",
+      "比较慢速拖动、快速滑动和直接跳转。如果慢慢接近也无法停在 Ash，先检查该行的对齐设置和垂直可移动范围。"
+    ],
+    "ja": [
+      "整列と全行に止まることを区別する",
+      "強制スナップが制約するのはスクロールの終了位置です。Oak から Elm に速く移動すると Ash を通り過ぎることがあります。方向を持つスクロールを特定の途中の位置で止めたい場合は、そこに `scroll-snap-stop: always` を試します。終点を指定した直接移動では飛ばす場合があります。",
+      "ゆっくりしたドラッグ、速いフリック、直接移動を比べます。ゆっくり近づいても Ash に止まれないなら、まずその行の整列と縦の移動範囲を調べます。"
+    ],
+    "ko": [
+      "정렬과 모든 행에 멈추기 구분하기",
+      "필수 스냅은 스크롤이 끝나는 위치를 제한합니다. Oak에서 Elm으로 빠르게 이동하면 여전히 Ash를 지나칠 수 있습니다. 방향이 있는 스크롤을 특정 중간 지점에서 멈춰야 한다면 그 대상에 `scroll-snap-stop: always`를 시험합니다. 지정한 끝점으로 직접 이동하면 여전히 건너뛸 수 있습니다.",
+      "느린 드래그와 빠른 쓸기, 직접 이동을 비교합니다. 천천히 접근해도 Ash에 멈출 수 없으면 해당 행의 정렬과 세로 이동 범위를 먼저 확인합니다."
+    ],
+    "th": [
+      "แยกการจัดแนวออกจากการหยุดทุกแถว",
+      "การบังคับสแนปกำหนดตำแหน่งที่เลื่อนจบ การเคลื่อนเร็วจาก Oak ไป Elm ยังผ่าน Ash โดยไม่หยุดได้ หากต้องการให้การเลื่อนตามทิศหยุดที่จุดกลางเฉพาะ ให้ลอง `scroll-snap-stop: always` ตรงจุดนั้น การกระโดดไปปลายทางที่ระบุโดยตรงยังอาจข้ามได้",
+      "เทียบการลากช้า ปัดเร็ว และกระโดดตรง หากเข้าใกล้ช้า ๆ แล้วยังหยุดที่ Ash ไม่ได้ ให้ตรวจการจัดแนวของแถวนั้นและระยะเลื่อนแนวตั้งก่อน"
+    ]
+  }
+]

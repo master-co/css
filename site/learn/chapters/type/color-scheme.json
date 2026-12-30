@@ -1,0 +1,123 @@
+[
+  {
+    "id": "palette-decision",
+    "keys": [
+      "normal",
+      "light",
+      "dark",
+      "light dark",
+      "only light"
+    ],
+    "en": [
+      "Who chooses the palette",
+      "Use the schemes supported by the document, if declared. Otherwise leave the choice to browser defaults.",
+      "Offer a light surface to the browser. Pair any custom field colors with a light background.",
+      "Offer a dark surface. The platform may adapt the input, focus treatment and scrollbar independently.",
+      "Support both. The browser uses the preferred scheme if it supports it. Without a matching preference or an override, it picks the first supported scheme in the list.",
+      "Restrict the surface to light and opt out of automatic scheme overrides. Use this sparingly for regions that truly depend on a light palette."
+    ],
+    "tw": [
+      "由誰選擇配色",
+      "若文件已宣告支援的配色方案，就沿用該設定。否則交給瀏覽器的預設行為。",
+      "告知瀏覽器這裡支援淺色表面。自訂欄位顏色時，記得搭配淺色背景。",
+      "告知瀏覽器這裡支援深色表面。平台可能分別調整輸入欄位、焦點樣式與捲軸。",
+      "同時支援兩者。瀏覽器若支援使用者偏好的方案，就採用該方案。沒有相符的偏好或強制覆寫時，採用清單中第一個支援的方案。",
+      "限定使用淺色，並停用自動覆寫配色方案的行為。只在確實依賴淺色的區域謹慎使用。"
+    ],
+    "cn": [
+      "由谁选择配色",
+      "如果文档已声明支持的配色方案，就沿用该设置。否则交给浏览器的默认行为。",
+      "告知浏览器这里支持浅色表面。自定义字段颜色时，记得搭配浅色背景。",
+      "告知浏览器这里支持深色表面。平台可能分别调整输入框、焦点样式和滚动条。",
+      "同时支持两者。浏览器如果支持用户偏好的方案，就采用该方案。没有匹配的偏好或强制覆盖时，采用列表中第一个支持的方案。",
+      "限定使用浅色，并停用自动覆盖配色方案的行为。只在确实依赖浅色的区域谨慎使用。"
+    ],
+    "ja": [
+      "配色を誰が選ぶか",
+      "文書に対応する配色の指定があればそれを使います。なければブラウザーの既定の動作に任せます。",
+      "明るい面に対応するとブラウザーに伝えます。フォームの色を独自に指定するなら明るい背景に合わせます。",
+      "暗い面に対応すると伝えます。プラットフォームが入力欄、フォーカス表示、スクロールバーを個別に調整する場合があります。",
+      "両方に対応します。ブラウザーが利用者の希望する配色に対応していればそれを選びます。一致する設定も強制的な上書きもなければ、対応する配色のうちリストで最初に指定したものを選びます。",
+      "明るい配色に限定し、自動的な配色の上書きを抑えます。明るい配色が不可欠な部分だけに慎重に使います。"
+    ],
+    "ko": [
+      "색 구성표를 선택하는 주체",
+      "문서에 지원하는 색 구성표가 명시되어 있다면 따릅니다. 없다면 브라우저 기본 동작에 맡깁니다.",
+      "밝은 표면을 지원한다고 브라우저에 알립니다. 입력 필드 색을 직접 지정했다면 밝은 배경과 조합합니다.",
+      "어두운 표면을 지원한다고 알립니다. 플랫폼에서 입력 필드와 초점 표시, 스크롤바를 각각 조정할 수 있습니다.",
+      "두 가지 모두 지원합니다. 사용자가 선호하는 색 구성표를 브라우저가 지원하면 해당 구성표를 선택합니다. 일치하는 사용자 설정이나 강제 재정의가 없으면 목록에서 지원하는 첫 번째 구성표를 선택합니다.",
+      "밝은 색 구성표로 제한하고 자동 전환을 막습니다. 밝은 색이 꼭 필요한 영역에만 신중히 사용합니다."
+    ],
+    "th": [
+      "ใครเป็นผู้เลือกชุดสี",
+      "ใช้ชุดสีที่เอกสารประกาศว่ารองรับ ถ้าไม่ได้ประกาศไว้ให้เป็นไปตามค่าเริ่มต้นของเบราว์เซอร์",
+      "แจ้งเบราว์เซอร์ว่ารองรับพื้นผิวสว่าง จับคู่สีช่องกรอกที่กำหนดเองกับพื้นหลังสว่าง",
+      "แจ้งว่ารองรับพื้นผิวมืด แพลตฟอร์มอาจปรับช่องกรอก การแสดงโฟกัส และแถบเลื่อนแยกกัน",
+      "รองรับทั้งสองแบบ หากเบราว์เซอร์รองรับชุดสีที่ผู้ใช้ต้องการ ก็จะเลือกชุดนั้น หากไม่มีค่าที่ตรงกับความต้องการและไม่มีการบังคับใช้ชุดสี เบราว์เซอร์จะเลือกชุดสีแรกในรายการที่รองรับ",
+      "จำกัดให้ใช้ชุดสีสว่างและป้องกันการเปลี่ยนชุดสีอัตโนมัติ ใช้อย่างระมัดระวังเฉพาะบริเวณที่ต้องพึ่งชุดสีสว่างจริง ๆ"
+    ],
+    "source": "https://www.w3.org/TR/css-color-adjust-1/#color-scheme-prop"
+  },
+  {
+    "id": "preview-card",
+    "en": [
+      "Preview a receipt inside a settings panel",
+      "A settings page can follow the device preference while a receipt preview keeps a light paper surface. The outer panel opts into both schemes. The receipt changes the inherited scheme for its own subtree. In a dark environment, compare the two inputs and the text surrounding them.",
+      "Both regions pair `Canvas` with `CanvasText`. That lets the browser select compatible colors as the scheme changes. If one region has custom brand colors, set the matching foreground and background together. A dark field surrounded by a white rectangle is a clue to inspect which colors are fixed and which are system colors."
+    ],
+    "tw": [
+      "在設定面板預覽收據",
+      "設定頁可以跟隨裝置偏好，收據預覽則維持淺色紙面。外層面板支援兩種配色，收據會為自己和後代元素改變繼承來的方案。切換到深色環境，比較兩個輸入欄位與周圍文字。",
+      "兩個區域都讓 `Canvas` 與 `CanvasText` 成對使用，方案改變時瀏覽器就能選取相配的顏色。若其中一區有品牌色，請同時設定相配的前景和背景。看到白色矩形裡有深色欄位時，檢查哪些顏色固定不變，哪些採用系統色。"
+    ],
+    "cn": [
+      "在设置面板预览收据",
+      "设置页可以跟随设备偏好，收据预览则保持浅色纸面。外层面板支持两种配色，收据会为自己和后代元素改变继承来的方案。切换到深色环境，比较两个输入框和周围文字。",
+      "两个区域都让 `Canvas` 和 `CanvasText` 成对使用，方案改变时浏览器就能选取相配的颜色。如果其中一区有品牌色，请同时设置相配的前景和背景。看到白色矩形里有深色输入框时，检查哪些颜色固定不变，哪些采用系统色。"
+    ],
+    "ja": [
+      "設定パネルで領収書をプレビューする",
+      "設定ページを端末の設定に合わせつつ、領収書のプレビューは明るい紙面にできます。外側のパネルは両方の配色に対応し、領収書は自分と子孫に対して継承した配色を切り替えます。暗い環境で二つの入力欄と周りの文字を比べてください。",
+      "両方の領域で `Canvas` と `CanvasText` を対にします。配色が変わってもブラウザーが適切な組み合わせを選べます。一方の領域でブランドカラーを使う場合は前景色と背景色を合わせて指定します。白い長方形の中に暗い入力欄があれば、どの色が固定でどれがシステム色か確認します。"
+    ],
+    "ko": [
+      "설정 패널 안에서 영수증 미리 보기",
+      "설정 페이지는 기기 환경설정을 따르면서 영수증 미리 보기는 밝은 종이색을 유지할 수 있습니다. 바깥 패널은 두 색 구성표를 모두 지원합니다. 영수증은 자신과 하위 요소에 적용할 색 구성표를 바꿉니다. 어두운 환경에서 두 입력 필드와 주변 글자를 비교합니다.",
+      "두 영역 모두 `Canvas`와 `CanvasText`를 짝지어 사용합니다. 색 구성표가 달라져도 브라우저가 어울리는 색을 선택할 수 있습니다. 특정 영역에서 브랜드 색을 쓴다면 그에 맞는 전경과 배경을 함께 지정합니다. 흰 사각형에 어두운 입력 필드가 보이면 어떤 색이 고정이고 어떤 색이 시스템 색인지 확인합니다."
+    ],
+    "th": [
+      "แสดงตัวอย่างใบเสร็จในแผงตั้งค่า",
+      "หน้าตั้งค่าสามารถใช้ชุดสีตามอุปกรณ์ขณะที่ตัวอย่างใบเสร็จยังเป็นกระดาษสีอ่อน แผงด้านนอกรองรับทั้งสองชุดสี ส่วนใบเสร็จเปลี่ยนชุดสีที่สืบทอดมาสำหรับตัวเองและองค์ประกอบข้างใน ในสภาพแวดล้อมแบบมืด ลองเทียบช่องกรอกทั้งสองและข้อความรอบ ๆ",
+      "ทั้งสองบริเวณจับคู่ `Canvas` กับ `CanvasText` เพื่อให้เบราว์เซอร์เลือกสีที่เข้ากันเมื่อชุดสีเปลี่ยน หากบริเวณหนึ่งใช้สีแบรนด์ ให้กำหนดสีพื้นหน้าและพื้นหลังที่สอดคล้องกัน หากเห็นช่องกรอกมืดบนสี่เหลี่ยมขาว ให้ตรวจว่าสีใดกำหนดตายตัวและสีใดเป็นสีระบบ"
+    ],
+    "css": ".settings {\n  color-scheme: light dark;\n}\n\n.receipt {\n  color-scheme: light;\n}\n\n.settings, .receipt {\n  color: CanvasText;\n  background: Canvas;\n  padding: 1rem;\n}\n\n.settings input {\n  border: 1px solid currentColor;\n  padding: 0.2em 0.4em;\n}",
+    "html": "<section class=\"settings\">\n  <label>Name <input size=\"8\" value=\"Mira\"></label>\n  <div class=\"receipt\">\n    <label>Copy <input size=\"8\" value=\"Mira\"></label>\n  </div>\n</section>"
+  },
+  {
+    "id": "scheme-query",
+    "en": [
+      "Test preference and local overrides separately",
+      "A media query such as `@media (prefers-color-scheme: dark)` lets the page respond to the user’s preference. A descendant with `color-scheme: light` can still sit inside a document where that query matches. If a global dark rule sets text to white, it may also affect that light preview. Inspect both regions with the preference toggled and scope custom colors to the component that owns the surface."
+    ],
+    "tw": [
+      "分開測試偏好與區域設定",
+      "透過 `@media (prefers-color-scheme: dark)` 這類媒體查詢，頁面能回應使用者的偏好。即使後代元素設定 `color-scheme: light`，文件中的這項查詢仍可能符合。如果全域深色規則把文字改成白色，淺色預覽也可能受影響。切換偏好後分別檢查兩區，將自訂色彩的作用範圍限制在負責該表面的元件。"
+    ],
+    "cn": [
+      "分别测试偏好和局部设置",
+      "通过 `@media (prefers-color-scheme: dark)` 这类媒体查询，页面可以响应用户的偏好。即使后代元素设置 `color-scheme: light`，文档中的这项查询仍可能匹配。如果全局深色规则把文字改成白色，浅色预览也可能受影响。切换偏好后分别检查两区，将自定义色彩的作用范围限制在负责该表面的组件。"
+    ],
+    "ja": [
+      "利用者の設定と局所的な指定を分けて試す",
+      "`@media (prefers-color-scheme: dark)` のようなメディアクエリーは利用者の設定に応答します。子孫に `color-scheme: light` が指定されていても、文書でこのクエリーが一致することがあります。ページ全体のダーク用の規則で文字を白くすると、明るいプレビューにも影響し得ます。設定を切り替えて両方の領域を調べ、独自の色はその面を管理する部品に限定します。"
+    ],
+    "ko": [
+      "사용자 선호와 구성 요소별 설정 따로 테스트하기",
+      "`@media (prefers-color-scheme: dark)` 같은 미디어 쿼리는 사용자 선호에 반응합니다. 하위 요소에 `color-scheme: light`를 지정해도 문서에서 이 쿼리가 일치할 수 있습니다. 전역 다크 모드 규칙에서 글자를 흰색으로 지정하면 밝은 미리 보기도 영향을 받을 수 있습니다. 선호 설정을 전환해 두 영역을 검사하고 사용자 지정 색은 해당 표면을 관리하는 구성 요소에만 적용합니다."
+    ],
+    "th": [
+      "ทดสอบความต้องการของผู้ใช้แยกจากการกำหนดเฉพาะส่วน",
+      "มีเดียคิวรีอย่าง `@media (prefers-color-scheme: dark)` ให้หน้าตอบสนองต่อความต้องการของผู้ใช้ แม้องค์ประกอบลูกหลานจะใช้ `color-scheme: light` คิวรีในเอกสารนั้นก็ยังตรงเงื่อนไขได้ หากกฎโหมดมืดทั่วหน้ากำหนดให้ข้อความเป็นสีขาว ตัวอย่างพื้นสว่างก็อาจได้รับผลด้วย ลองเปลี่ยนค่าความต้องการแล้วตรวจทั้งสองบริเวณ จำกัดสีที่กำหนดเองไว้กับคอมโพเนนต์ที่ดูแลพื้นผิวนั้น"
+    ]
+  }
+]
