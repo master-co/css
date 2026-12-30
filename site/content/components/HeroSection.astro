@@ -1,7 +1,11 @@
 ---
 import '@master/internal-site/home/hero.css'
 import IconArrowRight from '@master/icons-astro/native/16/soft/arrow-right'
+import Link from '@master/internal-site/components/Link.svelte'
 import { siteOf } from '@master/internal-site/astro/site-context'
+import { newUntil } from '@master/internal-site/utils/new-content'
+import localizedPosts from '~/site/.categories/blog-localized.json'
+import type { BlogPost } from '~/site/scripts/blog-posts'
 import CopyCommand from './CopyCommand.svelte'
 import HeroVideo from './HeroVideo.svelte'
 import HeroCanvas from '@master/internal-site/home/HeroCanvas.svelte'
@@ -9,15 +13,24 @@ import HomeAction from '@master/internal-site/home/HomeAction.astro'
 import { homeSections, installPrompt } from './home-content'
 
 /** A cut-stone title, a stone action and liquid-glass controls share one lamp over a sculpted gold field. */
-const { t } = siteOf(Astro)
+const { locale, t } = siteOf(Astro)
+/** The newest post. New leaves on its day, as it does on the blog's index; the link stays until the next post. */
+const [post] = (localizedPosts as Record<string, BlogPost[]>)[locale] ?? localizedPosts.en
+const product = 'Master CSS '
+const named = post.title.startsWith(product)
 ---
 
 <section data-glyph-host id={homeSections.hero} class="relative overflow-hidden isolate home-hero">
   <HeroCanvas client:load class="home-hero-field" />
   <div class="relative app-wrapper home-hero-body home-section-wrap">
-    {/* One line of markup: the title's text nodes are exactly its words and the single gap the glass mask walks.
-        The title opens the body, so it drops the top margin the shared hero keeps for an announcement above it. */}
-    <h1 class="home-display mt(0)" data-glass-title><span class="home-display-line">{t('A markup-driven CSS orchestration language')}</span><span class="home-title-gap">{' '}</span><span class="home-display-line">{t('for developers and AI agents.')}</span></h1>
+    <Link class="pl-sm home-glass home-hero-pill" href={post.pathname}>
+      <span class="-ml-xs home-hero-pill-badge" data-new-until={newUntil(post.date.slice(0, 10))}>{t('New')}</span>
+      {/* The page already names the product, so the line starts at the version. */}
+      <span class="home-hero-pill-label">{named && <span class="sr-only">{product}</span>}{named ? post.title.slice(product.length) : post.title}</span>
+      <IconArrowRight aria-hidden="true" size={14} />
+    </Link>
+    {/* One line of markup: the title's text nodes are exactly its words and the single gap the glass mask walks. */}
+    <h1 class="home-display" data-glass-title><span class="home-display-line">{t('A markup-driven CSS orchestration language')}</span><span class="home-title-gap">{' '}</span><span class="home-display-line">{t('for developers and AI agents.')}</span></h1>
     <div class="home-hero-actions">
       <HomeAction href="/guide/introduction" variant="primary">
         {t('Get started')}

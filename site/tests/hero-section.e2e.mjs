@@ -1,5 +1,6 @@
 /** MASTER_HERO_BROWSER=webkit MASTER_HERO_MATRIX=full node --test site/tests/hero-section.e2e.mjs. On macOS, MASTER_HERO_GPU=metal tests native Chromium graphics. */
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { after, before, test } from 'node:test'
 import { chromium, webkit } from '@playwright/test'
 
@@ -7,6 +8,7 @@ const browserName = process.env.MASTER_HERO_BROWSER ?? 'chromium'
 const base = process.env.MASTER_HERO_URL ?? 'http://localhost:3000'
 const full = process.env.MASTER_HERO_MATRIX === 'full'
 const setupLabels = { en: 'Set up with your AI agent', tw: '用 AI agent 設定' }
+const posts = JSON.parse(readFileSync(new URL('../.categories/blog-localized.json', import.meta.url), 'utf8'))
 const setupPromptStart = 'You are working in an existing web application.'
 // The copied prompt names no release, so a pasted prompt stays current.
 // Output reaches the display's density up to nine million pixels and steps down at runtime on a slow GPU.
@@ -195,7 +197,9 @@ for (const width of full ? [320, 390, 768, 1440, 1920] : [390, 1440]) {
         assert.ok(scheme === 'light' ? state.actionBackground[0] < 80 && state.actionInk[0] > 200 : state.actionBackground[0] > 200 && state.actionInk[0] < 80, 'the primary action reverses the page theme')
         assert.equal(await section.locator('.home-command-label').textContent(), setupLabels[locale])
         assert.equal(await section.locator('.home-action-primary').getAttribute('href'), `${locale === 'tw' ? '/tw' : ''}/guide/introduction`)
-        assert.equal(await section.locator('.home-hero-pill').count(), 0, 'the hero carries no announcement badge')
+        const pill = section.locator('.home-hero-pill'), [post] = posts[locale]
+        assert.equal(new URL(await pill.getAttribute('href'), base).pathname, `${locale === 'tw' ? '/tw' : ''}${post.pathname.replace(/^\/tw(?=\/)/, '')}`, 'the badge opens the newest post')
+        assert.equal((await pill.locator('.home-hero-pill-label').textContent()).trim(), post.title, 'the badge names the newest post in full')
         assert.deepEqual(errors, [])
       } finally { await context.close() }
     })
