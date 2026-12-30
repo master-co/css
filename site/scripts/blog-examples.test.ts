@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { test } from 'node:test'
@@ -9,6 +9,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { transformWithOxc } from 'vite'
 import { configuredExampleCSS, configuredMarkupClasses } from '@master/internal-site/css/configured-example.ts'
+import { illustrations as backfill } from '../content/blog/master-css-v2-4/illustrations'
 import { illustrations as classNames } from '../content/blog/master-css-v2-3/illustrations'
 import { illustrations as computedNames } from '../content/blog/master-css-v2-2/illustrations'
 import { sceneHeight, sceneWidth, type Theme } from '@master/internal-site/demo/illustration-materials.ts'
@@ -90,6 +91,34 @@ test('the Vite app gets static rules from its source and prerender rules from em
   } finally { remove() }
 })
 
+test('the 2.4 page delivers the notice\'s other classes and an observer for the one the build never saw', () => {
+  const source = article('master-css-v2-4')
+  const notice = fences(source).find(fence => fence.language === 'html')!.text
+  const [classNames] = notice.match(/(?<=class=")[^"]+/)!
+  const known = classNames.split(' ').filter(name => name !== backfill.backfill.labels.missing)
+  assert.deepEqual(known, backfill.backfill.labels.known)
+  const { root, remove } = project({
+    'package.json': JSON.stringify({ type: 'module', devDependencies: { vite: '*' } }),
+    'index.html': `<body class="${known.join(' ')}"><script type="module" src="/main.js"></script>`,
+    'main.js': "import './style.css'",
+    'style.css': "@import '@master/css';",
+    'vite.config.js': `import masterCSS from '@master/css-vite'; export default { plugins: [${namedFence(source, 'vite.config.ts').trim()}] }`
+  })
+  try {
+    const built = spawnSync(process.execPath, [fileURLToPath(new URL('node_modules/vite/bin/vite.js', repository)), 'build'], { cwd: root, encoding: 'utf8', timeout: 60000 })
+    assert.equal(built.status, 0, built.stderr || built.stdout)
+    const files = readdirSync(join(root, 'dist/assets'))
+    const css = files.filter(name => name.endsWith('.css')).map(name => readFileSync(join(root, 'dist/assets', name), 'utf8')).join('')
+    for (const name of known) assert.ok(css.includes(`.${name}{`), name)
+    assert.ok(!css.includes(backfill.backfill.labels.addedRule))
+    assert.ok(configuredExampleCSS('', configuredMarkupClasses(notice)).includes(backfill.backfill.labels.addedRule))
+    assert.ok(files.filter(name => name.endsWith('.js')).length > 1, 'The engine and the program are separate files.')
+  } finally { remove() }
+  for (const [, file] of source.matchAll(/css-(?:preset|runtime)@2\.4\.0\/([^"]+)/g)) {
+    assert.ok(['preset', 'runtime'].some(name => existsSync(new URL(`packages/${name}/${file}`, repository))), file)
+  }
+})
+
 test('the 2.3 lint report is what the command prints', () => {
   const source = article('master-css-v2-3')
   const { root, remove } = project({ 'index.html': namedFence(source, 'index.html'), 'master.css': "@import '@master/css';" })
@@ -104,12 +133,12 @@ test('the 2.3 lint report is what the command prints', () => {
 
 test('the release figures keep their labels and size in both themes', async () => {
   const decode = (value: string) => value.replace(/&(amp|lt|gt|quot|#39);/g, (_, name: string) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" })[name]!)
-  for (const [name, figure] of [['v2-3-class-names', classNames['class-names']], ['v2-2-computed-names', computedNames['computed-names']]] as const) {
+  for (const [name, figure] of [['v2-4-backfill', backfill.backfill], ['v2-3-class-names', classNames['class-names']], ['v2-2-computed-names', computedNames['computed-names']]] as const) {
     const scene = (await import(`../assets/images/blog/source/${name}.ts`)).default as { id: string, render(theme: Theme): { html: string } }
     assert.equal(scene.id, name)
     for (const theme of ['light', 'dark'] as const) {
       const labels = [...scene.render(theme).html.matchAll(/<span [^>]*data-label>(.*?)<\/span>/gs)].map(match => decode(match[1])).filter(label => label !== '}')
-      assert.deepEqual(labels.sort(), Object.values(figure.labels).sort())
+      assert.deepEqual(labels.sort(), Object.values(figure.labels).flat().sort())
       const png = readFileSync(new URL(`../assets/images/blog/${name}-${theme}.png`, import.meta.url))
       assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [sceneWidth * 2, sceneHeight * 2])
     }

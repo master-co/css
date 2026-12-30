@@ -199,7 +199,7 @@ for (const route of ['/blog', '/tw/blog', '/404', '/tw/404']) test(`${browserNam
       assert.equal(await page.locator('.ui-not-found .ui-search-trigger').evaluate(element => element === document.activeElement), true)
     } else {
       const links = await page.locator('.blog-entry-link').evaluateAll(elements => elements.map(element => new URL(element.href).pathname.replace(/^\/tw\//, '/')).sort())
-      assert.deepEqual(links, ['/blog/master-css-v2', '/blog/master-css-v2-2', '/blog/master-css-v2-3', '/blog/nextjs-progressive-rendering', '/blog/vite-css-generation'])
+      assert.deepEqual(links, ['/blog/master-css-v2', '/blog/master-css-v2-2', '/blog/master-css-v2-3', '/blog/master-css-v2-4', '/blog/nextjs-progressive-rendering', '/blog/vite-css-generation'])
     }
     await page.screenshot({ path: new URL(`${route.replaceAll('/', '-')}-320-enlarged.png`, output).pathname, fullPage: true })
     assert.deepEqual(errors, [])

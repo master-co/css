@@ -72189,6 +72189,7 @@
     "/blog/master-css-v2": "6c48b094845323cd",
     "/blog/master-css-v2-2": "3c21939e50e09df9",
     "/blog/master-css-v2-3": "3c21939e50e09df9",
+    "/blog/master-css-v2-4": "3c21939e50e09df9",
     "/blog/nextjs-progressive-rendering": "3c21939e50e09df9",
     "/blog/vite-css-generation": "3c21939e50e09df9",
     "/cn": "d01a5c11a8f5e24e",
@@ -72198,6 +72199,7 @@
     "/cn/blog/master-css-v2": "6c48b094845323cd",
     "/cn/blog/master-css-v2-2": "3c21939e50e09df9",
     "/cn/blog/master-css-v2-3": "3c21939e50e09df9",
+    "/cn/blog/master-css-v2-4": "3c21939e50e09df9",
     "/cn/blog/nextjs-progressive-rendering": "3c21939e50e09df9",
     "/cn/blog/vite-css-generation": "3c21939e50e09df9",
     "/cn/guide": "5d756edd1074abd4",
@@ -72727,6 +72729,7 @@
     "/ja/blog/master-css-v2": "6c48b094845323cd",
     "/ja/blog/master-css-v2-2": "3c21939e50e09df9",
     "/ja/blog/master-css-v2-3": "3c21939e50e09df9",
+    "/ja/blog/master-css-v2-4": "3c21939e50e09df9",
     "/ja/blog/nextjs-progressive-rendering": "3c21939e50e09df9",
     "/ja/blog/vite-css-generation": "3c21939e50e09df9",
     "/ja/guide": "5d756edd1074abd4",
@@ -73211,6 +73214,7 @@
     "/ko/blog/master-css-v2": "6c48b094845323cd",
     "/ko/blog/master-css-v2-2": "3c21939e50e09df9",
     "/ko/blog/master-css-v2-3": "3c21939e50e09df9",
+    "/ko/blog/master-css-v2-4": "3c21939e50e09df9",
     "/ko/blog/nextjs-progressive-rendering": "3c21939e50e09df9",
     "/ko/blog/vite-css-generation": "3c21939e50e09df9",
     "/ko/guide": "5d756edd1074abd4",
@@ -74607,6 +74611,7 @@
     "/tw/blog/master-css-v2": "6c48b094845323cd",
     "/tw/blog/master-css-v2-2": "3c21939e50e09df9",
     "/tw/blog/master-css-v2-3": "3c21939e50e09df9",
+    "/tw/blog/master-css-v2-4": "3c21939e50e09df9",
     "/tw/blog/nextjs-progressive-rendering": "3c21939e50e09df9",
     "/tw/blog/vite-css-generation": "3c21939e50e09df9",
     "/tw/guide": "5d756edd1074abd4",
@@ -75086,6 +75091,6 @@
     "/tw/reference/truncation": "24ce4a63f5869955"
   },
   "approval": {
-    "reference": "tests/css-contract-qa-2026-12-30-blog.md"
+    "reference": "tests/css-contract-qa-2026-12-30-blog-2-4.md"
   }
 }

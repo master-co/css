@@ -3397,6 +3397,13 @@
       "brotli": 31957,
       "inlineBytes": 1742
     },
+    "/blog/master-css-v2-4": {
+      "files": 19,
+      "depth": 1,
+      "gzip": 37101,
+      "brotli": 31957,
+      "inlineBytes": 1742
+    },
     "/blog/master-css-v2": {
       "files": 27,
       "depth": 1,

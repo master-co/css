@@ -94,6 +94,6 @@ class 後綴仍然只接受單一的簡單查詢，因此查詢清單請寫在�
 
 ## 升級 \{#upgrade\}
 
-請一起更新所有 `@master/css` 套件。[最新版本](/blog/master-css-v2-3)已包含本文介紹的所有內容。class 語法、設定、manifest 格式與 layer 順序都沒有改變。
+請一起更新所有 `@master/css` 套件。[最新版本](/blog/master-css-v2-4)已包含本文介紹的所有內容。class 語法、設定、manifest 格式與 layer 順序都沒有改變。
 
 Master CSS 使用 Lightning CSS 最佳化原生 CSS，而 Lightning CSS 目前還無法解析容器查詢清單與計算出的名稱。編譯器會保護這些值，同時照常最佳化樣式表的其餘部分。這兩項限制都已在上游追蹤：[parcel-bundler/lightningcss#1210](https://github.com/parcel-bundler/lightningcss/issues/1210) 與 [parcel-bundler/lightningcss#1442](https://github.com/parcel-bundler/lightningcss/issues/1442)。

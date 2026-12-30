@@ -1,0 +1,100 @@
+---
+title: "Master CSS 2.4：为构建时未出现的类名补上样式"
+description: "使用预先构建 CSS 的页面，现在可以为首次在浏览器中出现的类名生成规则；服务器也能把页面的每个部分连同它的 CSS 一起流式发送。"
+figures:
+  "BlogIllustration:backfill":
+    title: "只有缺少规则的类名会加载引擎"
+    alt: "提示消息有四个类名。已交付的样式表包含 flex、gap-sm 与 p-md 的规则，因此不需要加载任何内容。bg-yellow/.1 没有规则，所以页面会加载引擎，由引擎把规则添加到第二份样式表。"
+    caption: "新增的样式表只包含已交付样式表缺少的规则。如果从未遇到缺少规则的类名，页面就不会加载引擎。"
+    description:
+      - title: "flex、gap-sm、p-md"
+        text: "构建生成的样式表已有它们的规则，不会加载任何内容。"
+      - title: "bg-yellow/.1"
+        text: "没有任何样式表包含它的规则。页面会加载引擎，并把规则放进另一份样式表。"
+---
+
+import BlogIllustration from './components/BlogIllustration.astro'
+
+Master CSS 2.4 让页面保留预先构建的 CSS，同时仍能为首次在浏览器中出现的类名添加样式。以流式方式输出 HTML 的服务器，也能把页面的每个部分连同该部分需要的 CSS 一起发送。两者都是需要自行开启的选项，因此项目升级后，输出仍与原来相同。
+
+## 补齐构建时看不到的类名 \{#backfill\}
+
+构建会为源代码中找到的类名生成 CSS。之后才出现的名称，例如来自 CMS 内容或 API 响应的类名，就没有规则。过去你可以把它加入安全列表，或让项目改用会在浏览器中运行 Master CSS 的模式。现在可以保留 `static`，再开启 `backfill`：
+
+```ts name=vite.config.ts
+masterCSS({ mode: 'static', backfill: true })
+```
+
+假设页面加载后，CMS 返回了这条提示消息，而源代码中从未出现 `bg-yellow/.1`：
+
+```html
+<aside class="flex gap-sm p-md bg-yellow/.1">
+  Orders placed today ship on Monday.
+</aside>
+```
+
+页面只会生成这一条规则，已交付的样式表则保持不变：
+
+<BlogIllustration id="backfill" />
+
+在遇到缺少规则的类名之前，页面只会加载一个压缩后约 4 KB 的观察程序。第一个这样的类名出现时，才会加载引擎与项目的程序。在加载完成前，这个类名没有样式，因此请把必须立即生效的类名保留在会被扫描的源代码或[安全列表](/reference/directives/scanning#safelist)中。
+
+`backfill` 可在 Vite、Webpack、Next.js、Astro 与 Nuxt 集成中搭配 `static` 与 `prerender` 使用。SvelteKit 需要多加一个导入。[补齐缺少的类名](/guide/rendering-modes#backfill)说明设置方式，并与渐进式渲染进行比较。
+
+## 让页面与它的 CSS 一起流式输出 \{#stream-a-page-with-its-css\}
+
+`renderHTML()` 要有完整页面才能写出页面的 CSS，因此只要一个查询较慢，它上方的所有内容都得等待。`createHTMLTransformStream()` 则在页面离开服务器的途中处理：它把某个部分需要的规则放在该部分之前，再一起发送。
+
+在 Astro 中，为按需渲染的页面设置一个选项：
+
+```js name=astro.config.mjs
+masterCSS({ mode: 'prerender', stream: true })
+```
+
+在自己的服务器上，让页面通过渲染器：
+
+```tsx name=server.tsx
+const renderer = createServerRenderer({ manifest })
+
+export async function render() {
+  const page = await renderToReadableStream(<App />, { bootstrapModules: ['/client.js'] })
+  return new Response(page.pipeThrough(renderer.createHTMLTransformStream()), {
+    headers: { 'content-type': 'text/html' }
+  })
+}
+```
+
+我们测量了一个 React 页面，它的三个区段分别在 60、150 与 300 毫秒后完成，服务器与浏览器在同一台机器上。在无头 Chromium 中，页头在 12 毫秒后绘制，原来则需要 316 毫秒，数值为加载 21 次的中位数。WebKit 在两种情况下的绘制时间大致相同。
+
+在 Cloudflare Workers 及其他无法加载原生插件的宿主上，请从 `@master/css-server/edge` 导入这个函数，并传入编译好的程序。流式页面没有水合清单，因此不支持 `progressive`；之后才出现的类名请使用 `backfill`。完整示例请参阅[流式输出页面](/guide/rendering-modes#streaming)。
+
+## 条件规则在 Chromium 中的开销更低 \{#conditional-rules-cost-less-in-chromium\}
+
+脚本插入顶层 `@media` 规则时，Chromium 会重新计算整个文档的样式。运行时现在把条件放进样式规则里，Chromium 就只会重新计算选择器匹配到的元素：
+
+```css
+/* 2.3 */
+@media (width >= 64rem) { .flex\@md { display: flex; } }
+
+/* 2.4 */
+.flex\@md { @media (width >= 64rem) { display: flex; } }
+```
+
+两种写法匹配的元素相同，优先级也相同。在一个有 40,000 个元素的文档中，插入一条条件规则并更新样式只需 3 毫秒，原来则需要 30 毫秒；数值为同一台机器上用无头 Chromium 运行 25 次的中位数。WebKit 两种写法所需的时间相同。`runtime` 与 `progressive` 页面无需修改即可受益，不支持嵌套声明的浏览器则沿用原来的写法。
+
+## 不使用构建工具的页面只需一个文件 \{#one-file-for-pages-without-a-build\}
+
+从 CDN 加载运行时的页面，会分别请求脚本与程序。`standalone.min.js` 同时包含两者，压缩后约 50 KB：
+
+```html
+<link rel="stylesheet" href="https://cdn.master.co/css-preset@2.4.0/src/base.css">
+<script src="https://cdn.jsdelivr.net/npm/@master/css-runtime@2.4.0/dist/standalone.min.js"></script>
+```
+
+如果 HTML 文件必须离线使用，请把 `base.css` 与 `standalone.min.js` 的内容都粘贴进去。有构建流程的项目不需要 `standalone.min.js`，因为项目会根据自己的主题编译程序。
+
+## 升级 \{#upgrade\}
+
+请把所有 `@master/css` 软件包一起更新。默认模式仍是 `static`，`backfill` 与 `stream` 在你设置之前都保持关闭。类语法、配置、manifest 格式，以及构建与服务器生成的 CSS 都没有变化。
+
+此外，结束标签含有空格（例如 `</title >`）时，`renderHTML()` 不会再把 style 元素放到错误的位置。

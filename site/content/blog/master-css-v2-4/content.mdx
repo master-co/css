@@ -1,0 +1,85 @@
+import BlogIllustration from './components/BlogIllustration.astro'
+
+Master CSS 2.4 lets a page keep its prebuilt CSS and still style a class that first appears in the browser. A server that streams its HTML can send each part of a page together with the CSS that part needs. Both are options you turn on, so a project that upgrades keeps the output it has.
+
+## Backfill the classes a build cannot see \{#backfill\}
+
+A build generates CSS for the class names it finds in your source. A name that arrives later, in a CMS entry or an API response, has no rule. Until now you could add it to a safelist or move the project to a mode that runs Master CSS in the browser. Now you can keep `static` and turn on `backfill`:
+
+```ts name=vite.config.ts
+masterCSS({ mode: 'static', backfill: true })
+```
+
+Suppose a CMS returns this notice after the page has loaded, and `bg-yellow/.1` appears nowhere in your source:
+
+```html
+<aside class="flex gap-sm p-md bg-yellow/.1">
+  Orders placed today ship on Monday.
+</aside>
+```
+
+The page generates that one rule and leaves the stylesheet you delivered as it is:
+
+<BlogIllustration id="backfill" />
+
+Until a class is missing, the page loads only an observer of about 4 KB, compressed. The engine and the project's program follow only when the first one appears. The missing class has no styles until they arrive, so keep a class that must work at once in scanned source or in a [safelist](/reference/directives/scanning#safelist).
+
+`backfill` works with `static` and `prerender` in the Vite, Webpack, Next.js, Astro and Nuxt integrations. SvelteKit needs one more import. [Backfill](/guide/rendering-modes#backfill) describes the setup and compares it with progressive rendering.
+
+## Stream a page with its CSS \{#stream-a-page-with-its-css\}
+
+`renderHTML()` needs the whole page before it can write the page's CSS, so one slow query holds back everything above it. `createHTMLTransformStream()` works on the page as it leaves the server. It puts the rules a part needs in front of that part and sends both.
+
+In Astro, set one option for pages rendered on demand:
+
+```js name=astro.config.mjs
+masterCSS({ mode: 'prerender', stream: true })
+```
+
+On your own server, pipe the page through the renderer:
+
+```tsx name=server.tsx
+const renderer = createServerRenderer({ manifest })
+
+export async function render() {
+  const page = await renderToReadableStream(<App />, { bootstrapModules: ['/client.js'] })
+  return new Response(page.pipeThrough(renderer.createHTMLTransformStream()), {
+    headers: { 'content-type': 'text/html' }
+  })
+}
+```
+
+We measured a React page whose three sections finish after 60, 150 and 300 ms, with the server and the browser on one machine. In headless Chromium, the header painted after 12 ms instead of 316 ms, the median of 21 loads. WebKit painted at about the same time for both.
+
+On Cloudflare Workers and other hosts that cannot load native addons, import the function from `@master/css-server/edge` and pass it the compiled program. A streamed page carries no hydration manifest, so it does not support `progressive`. Use `backfill` for the classes that appear later. [Stream the page](/guide/rendering-modes#streaming) has the complete examples.
+
+## Conditional rules cost less in Chromium \{#conditional-rules-cost-less-in-chromium\}
+
+When a script inserts a top-level `@media` rule, Chromium recalculates the styles of the whole document. The runtime now puts the condition inside the style rule, and Chromium recalculates only the elements that the selector matches:
+
+```css
+/* 2.3 */
+@media (width >= 64rem) { .flex\@md { display: flex; } }
+
+/* 2.4 */
+.flex\@md { @media (width >= 64rem) { display: flex; } }
+```
+
+Both forms match the same elements with the same specificity. In a document of 40,000 elements, inserting one conditional rule and updating styles took 3 ms instead of 30 ms, the median of 25 runs in headless Chromium on one machine. WebKit took the same time for both. `runtime` and `progressive` pages get this without a change, and browsers without nested declarations keep the old form.
+
+## One file for pages without a build \{#one-file-for-pages-without-a-build\}
+
+A page that loads the runtime from a CDN requests a script and a program. `standalone.min.js` holds both, about 50 KB compressed:
+
+```html
+<link rel="stylesheet" href="https://cdn.master.co/css-preset@2.4.0/src/base.css">
+<script src="https://cdn.jsdelivr.net/npm/@master/css-runtime@2.4.0/dist/standalone.min.js"></script>
+```
+
+For an HTML file that has to work offline, paste the content of `base.css` and `standalone.min.js` into it. Projects with a build do not need `standalone.min.js`: they compile a program from their own theme.
+
+## Upgrade \{#upgrade\}
+
+Update all `@master/css` packages together. `static` is still the default mode, and `backfill` and `stream` are off until you set them. Class syntax, configuration, the manifest format and the CSS of builds and servers are unchanged.
+
+`renderHTML()` also no longer misplaces its style element after a closing tag that contains a space, such as `</title >`.

@@ -1,0 +1,100 @@
+---
+title: "Master CSS 2.4：ビルド時になかったクラスにもスタイルを"
+description: "ビルド済みの CSS を使うページで、ブラウザーに初めて現れたクラスのルールを生成できます。サーバーは、ページの各部分をその CSS と一緒にストリーミングできます。"
+figures:
+  "BlogIllustration:backfill":
+    title: "エンジンを読み込むのは、ルールのないクラスだけ"
+    alt: "お知らせには 4 つのクラスがあります。配信済みのスタイルシートには flex、gap-sm、p-md のルールがあるため、何も読み込みません。bg-yellow/.1 にはルールがないため、ページがエンジンを読み込み、エンジンが 2 つ目のスタイルシートにルールを追加します。"
+    caption: "追加されるスタイルシートには、配信済みのものに足りないルールだけが入ります。ルールのないクラスが現れなければ、エンジンは読み込まれません。"
+    description:
+      - title: "flex、gap-sm、p-md"
+        text: "ビルドしたスタイルシートにルールがあります。何も読み込みません。"
+      - title: "bg-yellow/.1"
+        text: "どのスタイルシートにもルールがありません。ページがエンジンを読み込み、ルールは別のスタイルシートに入ります。"
+---
+
+import BlogIllustration from './components/BlogIllustration.astro'
+
+Master CSS 2.4 では、ビルド済みの CSS を保ったまま、ブラウザーに初めて現れたクラスにもスタイルを付けられます。HTML をストリーミングするサーバーは、ページの各部分を、その部分に必要な CSS と一緒に送れます。どちらも有効にして初めて働くオプションなので、アップグレードしただけなら出力は変わりません。
+
+## ビルドから見えないクラスを補う \{#backfill\}
+
+ビルドは、ソースで見つけたクラス名の CSS を生成します。CMS の記事や API レスポンスに含まれ、後から届く名前にはルールがありません。これまでは、その名前をセーフリストに加えるか、ブラウザーで Master CSS を動かすモードへプロジェクトを移す必要がありました。これからは `static` のまま `backfill` を有効にできます。
+
+```ts name=vite.config.ts
+masterCSS({ mode: 'static', backfill: true })
+```
+
+たとえば、ページの読み込み後に CMS が次のお知らせを返し、`bg-yellow/.1` がソースのどこにもないとします。
+
+```html
+<aside class="flex gap-sm p-md bg-yellow/.1">
+  Orders placed today ship on Monday.
+</aside>
+```
+
+ページはこのルールだけを生成し、配信済みのスタイルシートはそのまま残します。
+
+<BlogIllustration id="backfill" />
+
+ルールのないクラスが現れるまで、ページが読み込むのは圧縮後で約 4 KB の監視スクリプトだけです。エンジンとプロジェクトのプログラムは、最初の 1 つが現れたときに読み込みます。届くまでそのクラスにはスタイルが付かないため、すぐに効く必要があるクラスは、スキャン対象のソースか[セーフリスト](/reference/directives/scanning#safelist)に入れておいてください。
+
+`backfill` は、Vite、Webpack、Next.js、Astro、Nuxt の各インテグレーションで、`static` と `prerender` に使えます。SvelteKit ではインポートがもう 1 つ必要です。設定方法とプログレッシブレンダリングとの違いは、[足りないクラスを補う](/guide/rendering-modes#backfill)で説明しています。
+
+## ページを CSS と一緒にストリーミングする \{#stream-a-page-with-its-css\}
+
+`renderHTML()` がページの CSS を書き出すには、ページ全体が必要です。そのため、遅いクエリーが 1 つあるだけで、それより上の内容もすべて待たされます。`createHTMLTransformStream()` は、サーバーから送り出されるページをその場で処理します。各部分に必要なルールをその部分の前に置き、一緒に送ります。
+
+Astro では、オンデマンドでレンダリングするページのためにオプションを 1 つ設定します。
+
+```js name=astro.config.mjs
+masterCSS({ mode: 'prerender', stream: true })
+```
+
+独自のサーバーでは、ページをレンダラーに通します。
+
+```tsx name=server.tsx
+const renderer = createServerRenderer({ manifest })
+
+export async function render() {
+  const page = await renderToReadableStream(<App />, { bootstrapModules: ['/client.js'] })
+  return new Response(page.pipeThrough(renderer.createHTMLTransformStream()), {
+    headers: { 'content-type': 'text/html' }
+  })
+}
+```
+
+3 つのセクションが 60、150、300 ミリ秒後に完成する React ページを、サーバーとブラウザーを同じマシンで動かして測定しました。ヘッドレス Chromium でヘッダーが描画されるまでの時間は、316 ミリ秒から 12 ミリ秒になりました（21 回読み込んだ中央値）。WebKit では、どちらもほぼ同じ時間でした。
+
+Cloudflare Workers など、ネイティブアドオンを読み込めないホストでは、この関数を `@master/css-server/edge` からインポートし、コンパイル済みのプログラムを渡します。ストリーミングしたページには hydration マニフェストがないため、`progressive` には対応しません。後から現れるクラスには `backfill` を使ってください。完全な例は[ページをストリーミングする](/guide/rendering-modes#streaming)にあります。
+
+## Chromium で条件付きルールの負担が小さくなる \{#conditional-rules-cost-less-in-chromium\}
+
+スクリプトがトップレベルの `@media` ルールを挿入すると、Chromium は文書全体のスタイルを再計算します。ランタイムは条件をスタイルルールの中に置くようになり、Chromium が再計算するのはセレクターに一致する要素だけになりました。
+
+```css
+/* 2.3 */
+@media (width >= 64rem) { .flex\@md { display: flex; } }
+
+/* 2.4 */
+.flex\@md { @media (width >= 64rem) { display: flex; } }
+```
+
+どちらの書き方も、一致する要素と詳細度は同じです。40,000 個の要素がある文書で、条件付きルールを 1 つ挿入してスタイルを更新する時間は、30 ミリ秒から 3 ミリ秒になりました。1 台のマシンのヘッドレス Chromium で 25 回実行した中央値です。WebKit では、どちらも同じ時間でした。`runtime` と `progressive` のページは変更なしでこの恩恵を受けられます。入れ子の宣言に対応していないブラウザーでは、従来の書き方を使います。
+
+## ビルドのないページは 1 つのファイルで \{#one-file-for-pages-without-a-build\}
+
+CDN からランタイムを読み込むページは、スクリプトとプログラムを別々にリクエストします。`standalone.min.js` にはその両方が入っていて、圧縮後で約 50 KB です。
+
+```html
+<link rel="stylesheet" href="https://cdn.master.co/css-preset@2.4.0/src/base.css">
+<script src="https://cdn.jsdelivr.net/npm/@master/css-runtime@2.4.0/dist/standalone.min.js"></script>
+```
+
+オフラインで動かす必要がある HTML ファイルには、`base.css` と `standalone.min.js` の内容を両方とも貼り付けてください。ビルドのあるプロジェクトは自分のテーマからプログラムをコンパイルするため、`standalone.min.js` は必要ありません。
+
+## アップグレード \{#upgrade\}
+
+すべての `@master/css` パッケージをまとめて更新してください。既定のモードは `static` のままで、`backfill` と `stream` は設定するまで無効です。クラスの構文、設定、マニフェストの形式、ビルドやサーバーが生成する CSS は変わりません。
+
+また、`</title >` のように空白を含む閉じタグがあっても、`renderHTML()` が style 要素を誤った位置に置くことはなくなりました。

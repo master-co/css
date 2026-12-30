@@ -1,0 +1,100 @@
+---
+title: "Master CSS 2.4: 빌드에 없던 클래스에도 스타일 적용"
+description: "이제 미리 빌드한 CSS를 쓰는 페이지가 브라우저에 처음 나타난 클래스의 규칙을 생성할 수 있습니다. 서버는 페이지의 각 부분을 그 CSS와 함께 스트리밍할 수 있습니다."
+figures:
+  "BlogIllustration:backfill":
+    title: "규칙이 없는 클래스만 엔진을 불러옵니다"
+    alt: "알림에는 클래스가 네 개 있습니다. 전달된 스타일시트에는 flex, gap-sm, p-md의 규칙이 있으므로 아무것도 불러오지 않습니다. bg-yellow/.1에는 규칙이 없으므로 페이지가 엔진을 불러오고, 엔진이 두 번째 스타일시트에 규칙을 추가합니다."
+    caption: "추가된 스타일시트에는 전달된 스타일시트에 없는 규칙만 들어갑니다. 규칙이 없는 클래스가 나타나지 않으면 엔진을 불러오지 않습니다."
+    description:
+      - title: "flex, gap-sm, p-md"
+        text: "빌드한 스타일시트에 규칙이 있습니다. 아무것도 불러오지 않습니다."
+      - title: "bg-yellow/.1"
+        text: "어느 스타일시트에도 규칙이 없습니다. 페이지가 엔진을 불러오고, 규칙은 별도의 스타일시트에 들어갑니다."
+---
+
+import BlogIllustration from './components/BlogIllustration.astro'
+
+Master CSS 2.4에서는 미리 빌드한 CSS를 유지하면서도 브라우저에 처음 나타난 클래스에 스타일을 적용할 수 있습니다. HTML을 스트리밍하는 서버는 페이지의 각 부분을 그 부분에 필요한 CSS와 함께 보낼 수 있습니다. 둘 다 직접 켜는 옵션이므로, 업그레이드만으로는 출력이 바뀌지 않습니다.
+
+## 빌드가 볼 수 없는 클래스 채우기 \{#backfill\}
+
+빌드는 소스에서 찾은 클래스 이름의 CSS를 생성합니다. CMS 콘텐츠나 API 응답에 담겨 나중에 도착하는 이름에는 규칙이 없습니다. 지금까지는 그 이름을 안전 목록에 추가하거나, 브라우저에서 Master CSS를 실행하는 모드로 프로젝트를 옮겨야 했습니다. 이제 `static`을 그대로 두고 `backfill`을 켜면 됩니다.
+
+```ts name=vite.config.ts
+masterCSS({ mode: 'static', backfill: true })
+```
+
+페이지를 불러온 뒤 CMS가 다음 알림을 반환하고, `bg-yellow/.1`은 소스 어디에도 없다고 가정해 보겠습니다.
+
+```html
+<aside class="flex gap-sm p-md bg-yellow/.1">
+  Orders placed today ship on Monday.
+</aside>
+```
+
+페이지는 이 규칙 하나만 생성하고, 전달된 스타일시트는 그대로 둡니다.
+
+<BlogIllustration id="backfill" />
+
+규칙이 없는 클래스가 나타나기 전까지 페이지는 압축 기준 약 4 KB인 관찰 스크립트만 불러옵니다. 엔진과 프로젝트의 프로그램은 그런 클래스가 처음 나타날 때 불러옵니다. 도착하기 전까지는 해당 클래스에 스타일이 없으므로, 즉시 적용되어야 하는 클래스는 스캔 대상 소스나 [안전 목록](/reference/directives/scanning#safelist)에 두세요.
+
+`backfill`은 Vite, Webpack, Next.js, Astro, Nuxt 통합에서 `static`과 `prerender`에 사용할 수 있습니다. SvelteKit에서는 가져오기를 하나 추가해야 합니다. 설정 방법과 점진적 렌더링과의 비교는 [빠진 클래스 채우기](/guide/rendering-modes#backfill)를 참고하세요.
+
+## 페이지를 CSS와 함께 스트리밍하기 \{#stream-a-page-with-its-css\}
+
+`renderHTML()`은 전체 페이지가 있어야 페이지의 CSS를 쓸 수 있으므로, 느린 쿼리 하나가 그 위의 모든 내용을 붙잡아 둡니다. `createHTMLTransformStream()`은 페이지가 서버를 떠나는 동안 처리합니다. 각 부분에 필요한 규칙을 그 부분 앞에 넣어 함께 보냅니다.
+
+Astro에서는 요청 시 렌더링하는 페이지에 옵션 하나를 설정하세요.
+
+```js name=astro.config.mjs
+masterCSS({ mode: 'prerender', stream: true })
+```
+
+직접 운영하는 서버에서는 페이지를 렌더러에 통과시키세요.
+
+```tsx name=server.tsx
+const renderer = createServerRenderer({ manifest })
+
+export async function render() {
+  const page = await renderToReadableStream(<App />, { bootstrapModules: ['/client.js'] })
+  return new Response(page.pipeThrough(renderer.createHTMLTransformStream()), {
+    headers: { 'content-type': 'text/html' }
+  })
+}
+```
+
+세 섹션이 각각 60, 150, 300밀리초 뒤에 완성되는 React 페이지를, 서버와 브라우저를 같은 기기에서 실행해 측정했습니다. 헤드리스 Chromium에서 헤더가 그려지기까지 걸린 시간은 316밀리초에서 12밀리초로 줄었습니다(21회 불러온 중앙값). WebKit에서는 두 경우가 거의 같았습니다.
+
+Cloudflare Workers처럼 네이티브 애드온을 불러올 수 없는 호스트에서는 `@master/css-server/edge`에서 이 함수를 가져와 컴파일한 프로그램을 전달하세요. 스트리밍한 페이지에는 hydration 매니페스트가 없으므로 `progressive`를 지원하지 않습니다. 나중에 나타나는 클래스에는 `backfill`을 사용하세요. 전체 예제는 [페이지 스트리밍하기](/guide/rendering-modes#streaming)에 있습니다.
+
+## Chromium에서 조건부 규칙의 비용 감소 \{#conditional-rules-cost-less-in-chromium\}
+
+스크립트가 최상위 `@media` 규칙을 삽입하면 Chromium은 문서 전체의 스타일을 다시 계산합니다. 이제 런타임은 조건을 스타일 규칙 안에 넣으므로, Chromium은 선택자와 일치하는 요소만 다시 계산합니다.
+
+```css
+/* 2.3 */
+@media (width >= 64rem) { .flex\@md { display: flex; } }
+
+/* 2.4 */
+.flex\@md { @media (width >= 64rem) { display: flex; } }
+```
+
+두 형식은 일치하는 요소와 명시도가 같습니다. 요소가 40,000개인 문서에서 조건부 규칙 하나를 삽입하고 스타일을 갱신하는 시간은 30밀리초에서 3밀리초로 줄었습니다. 기기 한 대의 헤드리스 Chromium에서 25회 실행한 중앙값입니다. WebKit에서는 두 형식의 시간이 같았습니다. `runtime`과 `progressive` 페이지에는 별도 수정 없이 적용되며, 중첩 선언을 지원하지 않는 브라우저는 기존 형식을 유지합니다.
+
+## 빌드가 없는 페이지를 위한 단일 파일 \{#one-file-for-pages-without-a-build\}
+
+CDN에서 런타임을 불러오는 페이지는 스크립트와 프로그램을 따로 요청합니다. `standalone.min.js`에는 둘이 모두 들어 있으며, 압축 기준 약 50 KB입니다.
+
+```html
+<link rel="stylesheet" href="https://cdn.master.co/css-preset@2.4.0/src/base.css">
+<script src="https://cdn.jsdelivr.net/npm/@master/css-runtime@2.4.0/dist/standalone.min.js"></script>
+```
+
+오프라인에서 동작해야 하는 HTML 파일에는 `base.css`와 `standalone.min.js`의 내용을 모두 붙여 넣으세요. 빌드가 있는 프로젝트는 자체 테마로 프로그램을 컴파일하므로 `standalone.min.js`가 필요하지 않습니다.
+
+## 업그레이드 \{#upgrade\}
+
+모든 `@master/css` 패키지를 함께 업데이트하세요. 기본 모드는 여전히 `static`이고, `backfill`과 `stream`은 설정하기 전까지 꺼져 있습니다. 클래스 문법, 설정, 매니페스트 형식, 빌드와 서버가 생성하는 CSS는 바뀌지 않았습니다.
+
+또한 `</title >`처럼 닫는 태그에 공백이 있어도 `renderHTML()`이 style 요소를 잘못된 위치에 넣지 않습니다.

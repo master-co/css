@@ -1,0 +1,11 @@
+---
+import light from '../../../../assets/images/blog/v2-4-backfill-light.png'
+import dark from '../../../../assets/images/blog/v2-4-backfill-dark.png'
+import BlogFigure from '../../components/BlogFigure.astro'
+import { illustrations } from '../illustrations'
+
+interface Props { id: keyof typeof illustrations }
+const { id } = Astro.props
+---
+
+<BlogFigure {id} figure={illustrations[id]} images={{ light, dark }} />
