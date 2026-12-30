@@ -1,6 +1,6 @@
 ---
 name: master-css-doc-illustrations
-description: "Design and produce explanatory technical illustrations for Master CSS Guide, Reference, and Blog articles. Choose visual grammar and fidelity for syntax anatomy, scope, mechanisms, delivery sequences and comparisons; refine content-sized scenes in the site design system, render light/dark images, and verify reader inference and article integration. Exclude homepage icons, brand design, photography, and statistical charts."
+description: "Design and produce the figures of Master CSS Guide, Reference, and Blog articles: drawings that explain syntax anatomy, scope, mechanisms, sequences and comparisons, and data figures that show recorded measurements. Choose the kind of figure and its fidelity, draw it in the site design system for light and dark, and verify reader inference and article integration. Exclude homepage icons, brand design and photography."
 ---
 
 # Master CSS documentation illustrations
@@ -17,7 +17,7 @@ Every Guide, Reference and Blog article outside the Integrations category requir
 - State what the reader should **see**, and which visible feature establishes it: a repeated identity, a changed dimension, an enclosed scope, a precise attachment or a conditional path. If only the labels carry that claim, reconsider the composition before polishing it.
 - Verify objects, arrows, conditions, and labels against current source/tests. Existing diagrams are evidence of presentation, not proof of behavior.
 - Distinguish containment from sequence, data transfer from execution, and an optional path from the default. Do not imply measured speed through arbitrary line lengths, clock faces, or percentages.
-- Retain an existing working demo or shared-data specimen when it teaches behavior well, and use the required image to explain a complementary relationship. Follow the writing skill's [demo design check](../master-css-writing/references/review-and-validation.md#demo-design-check); a working demo replaces neither the image nor visual review. Use standard plotting tools for measured data.
+- Retain an existing working demo or shared-data specimen when it teaches behavior well, and use the required image to explain a complementary relationship. Follow the writing skill's [demo design check](../master-css-writing/references/review-and-validation.md#demo-design-check); a working demo replaces neither the image nor visual review. Measured values go in a [data figure](references/data-figures.md), which is HTML from a recorded snapshot and does not replace the image either.
 
 Form a brief before drawing: the reader's question, what they already know, the inference the image should enable, the evidence that makes it true, and the most likely wrong inference to prevent. Keep this in working notes or a concise source comment when useful; do not add process language to the article. Define what this figure leaves to prose, code or a live demo. A syntax anatomy figure need not also become a complete execution model.
 
@@ -25,7 +25,7 @@ For small visual edits, preserve the established relationships and scope; recomp
 
 ## Compose and produce
 
-Read [composition](references/composition.md) to choose a visual structure and [visual language](references/visual-language.md) when drawing or changing the treatment. Read [production and validation](references/production-and-validation.md) for rendering, theme selection, integration, and checks.
+For a figure of measured values, follow [data figures](references/data-figures.md) instead of the steps below. For a drawing, read [composition](references/composition.md) to choose a visual structure and [visual language](references/visual-language.md) when drawing or changing the treatment. Read [production and validation](references/production-and-validation.md) for rendering, theme selection, integration, and checks.
 
 1. Choose the visual grammar for the inference: anatomy, containment, mapping, sequence, mechanism or comparison. Set the fidelity deliberately: preserve exact teaching evidence while simplifying irrelevant context. Use the [selection and fidelity guidance](references/composition.md); the existing primitives are drawing tools, not a required layout.
 2. Decide how position, shape, boundaries, line style and colour encode the relationship. Keep each meaning consistent, preserve object identity across stages, and attach labels to their actual referents. Establish a focal subject and a reading path before polishing material. Use a container only for an actual artifact, group or boundary.

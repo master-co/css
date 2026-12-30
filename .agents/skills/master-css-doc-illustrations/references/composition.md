@@ -39,13 +39,15 @@ For anatomy, keep the source intact and legible. Bracket exactly the relevant su
 
 ## Make the subject carry the explanation
 
-Decide what the reader must notice before choosing cards, arrows or icons. Useful subjects include the actual control being styled, a fragment of markup, a boundary around its real contents, or a repeated artifact whose identity survives a transformation. A literal specimen often communicates a visual property better than a metaphor; an abstract diagram is useful when the relationship itself is invisible. Avoid decorative metaphors that introduce a second concept the reader must learn.
+Decide what the reader must notice before choosing cards, arrows or icons. Useful subjects include the actual control being styled, a fragment of markup, a boundary around its real contents, or a repeated artifact whose identity survives a transformation. Start from the thing itself at its real size: the notice that lost its color, the class string as it is written, the stylesheet with its actual rules. A row of labelled pills joined by arrows names the parts and shows none of them. A literal specimen often communicates a visual property better than a metaphor; an abstract diagram is useful when the relationship itself is invisible. Avoid decorative metaphors that introduce a second concept the reader must learn.
 
 For a comparison, preserve the invariant visibly and isolate the changing property. Keep labels, baseline, scale, material and unrelated geometry matched. A changed padding value should change the drawn padding, not merely the caption beneath identical cards. A shared definition should have one recognizable identity across its uses. A scope boundary should surround the affected content; a leader explaining a substring should attach to that substring, not to an arbitrary point on its surrounding card.
 
 When replacing a weak figure, consider genuinely different ways to explain it before choosing one. Do not mistake variants of the same box arrangement for different concepts. Choose the structure that makes the reader's intended inference easiest; this is not a requirement to publish multiple candidates or request a preference each time.
 
 **Reusing styles study:** four text cards and connecting arrows stated that `.action` was shared and `px-lg` was local, but the two output cards concealed the only visible change. One definition feeding two matched button specimens makes the common identity visible; dimension marks expose the two horizontal padding values, with a restrained accent identifying the local override. This is a worked example of reasoning from the subject, not a template for other articles. The live demo still owns hover and focus behavior; the static figure does not pretend to demonstrate those states.
+
+**Master CSS 2.4 backfill:** pills named “page”, “observer” and “engine” joined by arrows said that a missing class loads the engine, but not which class or what it changes. The revised drawing sets the real notice above its class string. A bracket under each part of the string leads to the stylesheet that holds its rule, and the one missing class passes the engine on the way. The notice, the string and the rule text are all exact.
 
 Use two quick critiques while composing:
 

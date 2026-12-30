@@ -23,6 +23,16 @@ For each section, check the evidence, its contribution to the central argument, 
 
 End with a judgment or next step established by the article, such as choosing a rendering mode based on when class names become known. Link to the implementation guide. Add a call to action only when it serves the reader's goal.
 
+## Pace a release article
+
+A release article that is only prose and code asks the reader to imagine every result. Give each main change something to look at beside its claim: the drawing of its mechanism, its measurement as a [data figure](../../master-css-doc-illustrations/references/data-figures.md), or the example with its result.
+
+- Open with the numbers that decide whether to read on, two to four of them, each with what it was before or without the feature.
+- Introduce a figure with the sentence it proves, and put the condition or the exception right after it. Two figures never follow each other without text between them.
+- Close with the choice the reader has to make, as a table, when the release adds an option beside others.
+- A change that has no measurement and needs no drawing keeps its short example. Do not add a figure to fill a section.
+- Use a video only when motion is the subject, on the article about what it shows. Give it a poster, captions or a text equivalent, and do not play it with sound.
+
 ## Claims and evidence
 
 | Claim | Required verification |
@@ -30,7 +40,7 @@ End with a judgment or next step established by the article, such as choosing a 
 | What a rendering mode produces | Current public interface, source or tests, and actual output |
 | Why a mechanism may improve a result | Causal chain and applicability; identify the inference |
 | Faster or smaller than an alternative | Comparable workload, versions, environment, baseline, metric, and measurement method |
-| Measurements or charts | Data source, units, conditions, and meaningful variation |
+| Measurements or charts | A committed snapshot and the script that recorded it, units, conditions, and meaningful variation |
 | User experience or author story | User-provided material or credible public evidence; never invent a real event |
 | Newly released, currently supported, or framework version | Current release evidence or official documentation; a checkout does not establish publication |
 
@@ -58,13 +68,13 @@ This states the mechanism and measurement boundary. Do not use the revision if i
 
 - Inspect same-type Blog metadata, page modules, and MDX. Use the article layout and current category flow; do not blindly copy possibly stale configuration from a neighboring page.
 - Align titles and summaries with the actual argument. Use known author, date, and publication information. Preserve an existing date rather than implying republication after polishing; identify missing information in the delivery note.
-- Code, screenshots, charts, and portable text support the same argument. Retain necessary settings and results. Add visuals when they improve understanding.
+- Code, screenshots, charts, and portable text support the same argument. Retain necessary settings and results. Every number in the text matches the snapshot its figure reads.
 - Let the argument determine length. Do not impose word counts, three-part structures, fixed calls to action, or keyword density.
 
 ## Site integration
 
 - `/blog` lists every article under `site/content/blog`, newest first, with RSS at `/blog/rss.xml`. `site/i18n/sections.ts` lists the blog's languages; there is no Thai edition, and a Thai blog address redirects to the English page.
-- Each article needs a cover in its metadata or a few lines of code in `site/content/blog/specimens.ts` for its entry on the index. Keep its figures in its own `illustrations.ts`, so that a new figure does not make the translations of other articles stale.
+- Each article needs a cover in its metadata or a few lines of code in `site/content/blog/specimens.ts` for its entry on the index. Keep its drawings in its own `illustrations.ts` and its measurements in its own `figures.ts`, so that a new figure does not make the translations of other articles stale.
 - `site/utils/moved-posts.ts` lists the articles first published at master.co. Their RSS identity stays the old address, so subscribers do not see them twice. Never publish an article at a former slug from that list: a browser may still hold the permanent redirect from that address to master.co.
 - Date a release article with the day the release was published. It may say what used to happen and how to upgrade; verify each claim against the release notes and source.
 
