@@ -1,5 +1,5 @@
 /** Render an authored scene in the repository's Playwright Chromium, with the site's tokens and Geist variable font. */
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -17,6 +17,8 @@ if (!/^[a-z][a-z0-9-]*$/.test(scene.id)) throw new Error('Scene id must be a keb
 const output = resolve(destination)
 await mkdir(output, { recursive: true })
 const scratch = await mkdtemp(join(tmpdir(), 'illustration-'))
+// The site's tokens alias the theme of Master UI. Only that layer is loaded: its component classes share names with the scene's.
+const library = await readFile(new URL(import.meta.resolve('@master/ui/standalone.css')), 'utf8')
 const browser = await chromium.launch()
 
 try {
@@ -28,6 +30,13 @@ try {
     const file = join(scratch, `${stem}.html`)
     await writeFile(file, html)
     await page.goto(pathToFileURL(file).href)
+    await page.evaluate(css => {
+      const sheet = new CSSStyleSheet()
+      sheet.replaceSync(css)
+      const theme = [...sheet.cssRules].filter(rule => rule instanceof CSSLayerBlockRule && rule.name.split('.')[0] === 'theme')
+      if (!theme.length) throw new Error('Master UI delivers no theme layer')
+      document.head.prepend(Object.assign(document.createElement('style'), { textContent: theme.map(rule => rule.cssText).join('\n') }))
+    }, library)
     const missing = await page.evaluate(async fonts => {
       await Promise.all(fonts.map(font => document.fonts.load(font)))
       await document.fonts.ready
