@@ -37,6 +37,7 @@ Runtime does not expose a global event bus or tooling observer API. Third-party 
 - `MasterCSSRuntime`
 - `MasterCSSRuntime.start({ program, root, emittedGlobals, hydrationManifest, engine, enginePrefetch })`; `program` is a `Uint8Array`, an `ArrayBuffer` or an async loader of either.
 - The global bundle fetches the matching `default-program.bin` beside an explicit script file, or `dist/default-program.bin` inside the confirmed Master CDN/jsDelivr npm package entries. For the known `cdn.master.co` runtime paths, fetch uses the jsDelivr npm destination directly to avoid the redirect's missing CORS headers; other hosts retain their origin. It starts loading immediately but waits for initial document parsing before observing/revealing a runtime-only page; a blocking script then also reads the hydration manifest that follows it. The build compiles the program from the preset manifest.
+- `./standalone` (`dist/standalone.min.js`): the global bundle with the default program inside, for one `<script>` that may be inlined. The build writes the program in as escaped bytes after minification.
 - `ready()`, `observe()`, `disconnect()`, `refresh()`, immutable `snapshot()` including its `engine` state
 - readonly-array rule ensure/delete methods; they throw `RUNTIME_ENGINE_NOT_READY` and start the engine until it is ready
 - `binding`, `undefined` until the engine is ready
@@ -59,7 +60,7 @@ Mutable registries, DOM nodes, layers, and binding sessions are internal.
 - `src/layer.ts`
 - `src/utility-layer.ts`
 - `src/css-runtime.ts`
-- `src/global.min.ts`
+- `src/global.min.ts`, `src/standalone.min.ts`, `src/global-start.ts`
 - `src/nested-rule.ts`
 - `src/register-global.ts`
 

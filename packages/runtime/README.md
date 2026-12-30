@@ -116,6 +116,16 @@ The optional `hidden` attribute prevents the unstyled first paint. Handled start
 
 Load the script with `defer` on a page that carries pre-rendered CSS and a hydration manifest. A blocking script in the `<head>` runs before that CSS is parsed, so it downloads the program even when the page never needs it; it still hydrates the CSS once the document is parsed.
 
+### One script
+
+`dist/standalone.min.js` is the same runtime with the default program inside, about 50 KB with Brotli. It makes no request, so it also works from `file://`, under a policy without `connect-src`, and inlined into the page:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/@master/css-runtime@2/dist/standalone.min.js"></script>
+```
+
+A page whose CSS is pre-rendered is better served by the two files: it never downloads the program unless it needs it.
+
 To try a local build, serve `packages/preset/src/base.css`, `dist/global.min.js`, and `dist/default-program.bin` in one directory. Replace the corresponding URLs above with relative URLs. The IIFE does not read global options or custom programs. Use ESM `await MasterCSSRuntime.start({ program, emittedGlobals })` for custom inputs.
 
 ## API

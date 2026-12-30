@@ -34,7 +34,9 @@
     "runtime",
     "cdn"
   ],
-  "sideEffects": false,
+  "sideEffects": [
+    "./dist/standalone.min.js"
+  ],
   "browser": "./dist/global.min.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -46,6 +48,10 @@
     "./default-program": {
       "types": "./dist/default-program.d.ts",
       "default": "./dist/default-program.js"
+    },
+    "./standalone": {
+      "types": "./dist/standalone.min.d.ts",
+      "default": "./dist/standalone.min.js"
     }
   },
   "files": [
