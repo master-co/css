@@ -237,6 +237,8 @@ struct StoredRule {
     ir: GeneratedRuleIr,
     matcher_type: Option<UtilityMatcherType>,
     state_token: String,
+    /// The cascade families its declarations set, computed when a delta first asks.
+    families: std::sync::OnceLock<Vec<String>>,
 }
 
 struct NativeDeclarationCandidate {
@@ -343,6 +345,7 @@ pub struct EngineSession {
     theme_text: Option<String>,
     theme_dirty: bool,
     theme_batch_depth: usize,
+    taken_css: css_delta::TakenCss,
     disposed: bool,
 }
 
@@ -368,6 +371,7 @@ pub use custom_container::{
 };
 pub use custom_media::{custom_media_branches, parse_custom_media_query};
 mod class_apply;
+mod css_delta;
 mod execution_state;
 mod generation;
 mod hosted_stylesheet;

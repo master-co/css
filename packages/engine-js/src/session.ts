@@ -2,6 +2,7 @@
 // theme variables and keyframes those rules reference, counted over what the host
 // already emits, as the Rust `EngineSession` (session.rs, resources.rs, keyframes.rs,
 // theme_batch.rs) keeps them.
+import { CSSDelta } from './delta'
 import { declarationAnimationReferences, generateClassRules } from './generate'
 import { compareStoredRules, type StoredRule } from './order'
 import { cssEscape, decodeProgram } from './program'
@@ -51,7 +52,7 @@ const sameGlobals = (left: Globals, right: Globals) => sameCounts(left.variables
 /** Counts are `u32`, which adding saturates. */
 const addCount = (count: number, added: number) => Math.min(count + added, 0xffffffff)
 
-function renderTheme(nodes: ThemeNode[], active: Set<string>): string {
+export function renderTheme(nodes: ThemeNode[], active: Set<string>): string {
   let text = ''
   for (const node of nodes) {
     if (node.type === 'declaration') {
@@ -104,6 +105,7 @@ class Session implements EngineSession {
   private themeText: string | undefined
   private themeDirty = false
   private batchDepth = 0
+  private delta = new CSSDelta()
   private disposed = false
 
   constructor(private program: Program, private globals: Globals) {
@@ -266,11 +268,11 @@ class Session implements EngineSession {
     return mutations
   }
 
-  /** The emitted keyframes, each wrapped in the containers it was declared in. */
-  private keyframesText() {
+  /** Keyframes, each wrapped in the containers it was declared in. */
+  private keyframesText(frames = this.keyframeResources()) {
     let text = ''
     let path: { id: string, prelude: string }[] = []
-    for (const frame of this.keyframeResources()) {
+    for (const frame of frames) {
       const containers = frame.containers ?? []
       let common = 0
       while (common < path.length && common < containers.length && path[common].id === containers[common].id) common++
@@ -457,6 +459,8 @@ class Session implements EngineSession {
   refresh(program: Uint8Array, emittedGlobals?: EmittedGlobals): Transition {
     this.assertActive()
     this.program = decode(program)
+    // Tokens are taken by name, and another program may give them other values.
+    this.delta.variables.clear()
     return this.rebuild(emittedGlobals === undefined ? this.globals : globalsOf(emittedGlobals))
   }
 
@@ -505,6 +509,11 @@ class Session implements EngineSession {
     }
   }
 
+  takeCSSDelta() {
+    this.assertActive()
+    return this.delta.take(this.layers, this.themeVariableNames, this.program.theme, this.keyframeResources(), (frame) => this.keyframesText([frame]))
+  }
+
   dispose() {
     for (const rules of this.layers) rules.length = 0
     for (const rules of this.layerRules) rules.clear()
@@ -518,6 +527,7 @@ class Session implements EngineSession {
     this.themeVariableNames = []
     this.themeText = undefined
     this.themeDirty = false
+    this.delta = new CSSDelta()
     this.disposed = true
   }
 }

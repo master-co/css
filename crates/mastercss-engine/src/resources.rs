@@ -14,6 +14,17 @@ impl EngineSession {
     }
 
     pub(crate) fn render_theme_rule_text(&self) -> Option<String> {
+        self.render_theme_text(
+            &self
+                .theme_variable_names
+                .iter()
+                .map(String::as_str)
+                .collect(),
+        )
+    }
+
+    /// The theme declarations of the `active` variables, or `None` without any.
+    pub(crate) fn render_theme_text(&self, active: &HashSet<&str>) -> Option<String> {
         fn render(nodes: &[mastercss_schema::ThemeNode], active: &HashSet<&str>) -> String {
             let mut text = String::new();
             for node in nodes {
@@ -42,12 +53,7 @@ impl EngineSession {
             }
             text
         }
-        let active = self
-            .theme_variable_names
-            .iter()
-            .map(String::as_str)
-            .collect();
-        let text = render(&self.compiled.theme, &active);
+        let text = render(&self.compiled.theme, active);
         (!text.is_empty()).then_some(text)
     }
 

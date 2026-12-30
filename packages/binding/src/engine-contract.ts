@@ -40,6 +40,7 @@ export interface MasterCSSNativeEngineSession extends Disposable {
   keyframeDefinitions(): readonly MasterCSSKeyframeDefinition[]
   executionState(classNames: readonly string[]): MasterCSSEngineExecutionState
   inspect(className: string): MasterCSSEngineInspection
+  takeCSSDelta(): readonly string[]
   snapshot(): MasterCSSEngineSnapshot
   dispose(): void
 }
@@ -51,6 +52,7 @@ export interface MasterCSSNativeRenderSession extends Disposable {
   ensureClassRules(classNames: readonly string[]): void
   ensureStylesheetResources(nativeCSS: string): void
   emittedGlobals(): MasterCSSEmittedGlobals
+  takeCSSDelta(): readonly string[]
   snapshot(): MasterCSSServerRender
   snapshotForClassNames(classNames: readonly string[]): MasterCSSServerRender
   dispose(): void

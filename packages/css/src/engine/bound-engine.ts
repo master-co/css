@@ -74,6 +74,11 @@ export default class BoundEngine implements MasterCSSEngine {
     ))
   }
 
+  takeCSSDelta() {
+    this.assertActive()
+    return this.invoke(() => freezeResult(this.session.takeCSSDelta()))
+  }
+
   snapshot() {
     this.assertActive()
     return this.invoke(() => freezeResult<MasterCSSEngineSnapshot>(

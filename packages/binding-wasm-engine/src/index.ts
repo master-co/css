@@ -30,6 +30,7 @@ interface GeneratedEngineSession {
   refresh(program: Uint8Array, ...emittedGlobals: GeneratedEmittedGlobals | []): string
   refreshManifest(manifestJSON: string, emittedGlobalsJSON?: string): string
   keyframeDefinitions(): string
+  takeCSSDelta(): string[]
   snapshot(): string
   executionState(classNames: string[]): string
   inspect(className: string): string
@@ -41,6 +42,7 @@ interface GeneratedRenderSession {
   ensureClasses(classNames: string[], supported?: readonly boolean[]): void
   ensureStylesheetResources(nativeCSS: string): void
   emittedGlobals(): string
+  takeCSSDelta(): string[]
   snapshot(): string
   snapshotForClasses(classNames: string[]): string
   dispose(): void
@@ -342,6 +344,10 @@ function engineSession(
       assertActive()
       return JSON.parse(session.keyframeDefinitions()) as readonly MasterCSSKeyframeDefinition[]
     },
+    takeCSSDelta() {
+      assertActive()
+      return session.takeCSSDelta()
+    },
     snapshot() {
       assertActive()
       return JSON.parse(session.snapshot()) as MasterCSSWasmEngineSnapshot
@@ -394,6 +400,10 @@ function renderSession(
     emittedGlobals() {
       assertActive()
       return JSON.parse(session.emittedGlobals()) as unknown
+    },
+    takeCSSDelta() {
+      assertActive()
+      return session.takeCSSDelta()
     },
     snapshot() {
       assertActive()

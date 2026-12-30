@@ -16,6 +16,7 @@ export async function renderClassNames(
         binding.ensureClassRules(classNames),
       ensureStylesheetResources: (nativeCSS) => binding.ensureStylesheetResources(nativeCSS),
       emittedGlobals: () => binding.emittedGlobals(),
+      takeCSSDelta: () => binding.takeCSSDelta(),
       snapshot: () => binding.snapshot(),
       snapshotForClasses: (classNames) => binding.snapshotForClassNames(classNames),
       dispose: () => binding.dispose()

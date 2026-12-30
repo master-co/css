@@ -43,6 +43,7 @@ export interface BindingRenderSession {
   ensureClasses(classNames: readonly string[]): void
   ensureStylesheetResources(nativeCSS: string): void
   emittedGlobals(): MasterCSSEmittedGlobals
+  takeCSSDelta(): readonly string[]
   snapshot(): BindingRenderResult
   snapshotForClasses(classNames: readonly string[]): BindingRenderResult
   dispose(): void
@@ -104,6 +105,17 @@ export class MasterCSSRenderSession implements Disposable {
     this.assertActive()
     this.#session.ensureStylesheetResources(nativeCSS)
     return this
+  }
+
+  /**
+   * Renders classes and takes the CSS the page does not have yet: complete top-level
+   * rules to append, in order, after everything taken before. A rule that a new one
+   * must not override is repeated after it.
+   */
+  takeCSSDelta(classNames: readonly string[] = []) {
+    this.assertActive()
+    if (classNames.length) this.#session.ensureClasses(classNames)
+    return freezeArray(this.#session.takeCSSDelta())
   }
 
   snapshot() {

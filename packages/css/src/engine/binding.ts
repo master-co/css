@@ -128,6 +128,13 @@ export interface MasterCSSEngine extends Disposable {
   keyframeDefinitions(): readonly MasterCSSKeyframeDefinition[]
   executionState(classNames: readonly string[]): MasterCSSEngineExecutionState
   inspect(className: string): MasterCSSEngineInspection
+  /**
+   * Takes the CSS the host does not have yet, for hosts that append CSS as classes
+   * arrive: complete top-level rules to append, in order, after everything taken
+   * before. A rule that a new one must not override is repeated after it, so the
+   * appended rules cascade like `snapshot().text`.
+   */
+  takeCSSDelta(): readonly string[]
   snapshot(): MasterCSSEngineSnapshot
   dispose(): void
 }
@@ -141,6 +148,7 @@ export interface BindingEngineSession {
   keyframeDefinitions(): readonly MasterCSSKeyframeDefinition[]
   executionState(classNames: readonly string[]): MasterCSSEngineExecutionState
   inspect(className: string): MasterCSSEngineInspection
+  takeCSSDelta(): readonly string[]
   snapshot(): MasterCSSEngineSnapshot
   dispose(): void
 }

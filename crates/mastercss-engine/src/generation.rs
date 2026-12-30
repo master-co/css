@@ -169,6 +169,7 @@ impl EngineSession {
                 },
                 matcher_type: Some(matched.matcher_type),
                 state_token: matched.state_token.clone(),
+                families: Default::default(),
             });
         });
         generated

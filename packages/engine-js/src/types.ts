@@ -115,5 +115,10 @@ export interface EngineSession {
   keyframeDefinitions(): readonly KeyframeDefinition[]
   executionState(classNames: readonly string[]): ExecutionState
   snapshot(): Snapshot
+  /**
+   * Takes the CSS the host does not have yet: complete top-level rules to append in
+   * order after everything taken before.
+   */
+  takeCSSDelta(): string[]
   dispose(): void
 }

@@ -118,6 +118,7 @@ export function createRenderSessionSync(
         native.ensureClassRules(classNames),
       ensureStylesheetResources: (nativeCSS) => native.ensureStylesheetResources(nativeCSS),
       emittedGlobals: () => native.emittedGlobals(),
+      takeCSSDelta: () => native.takeCSSDelta(),
       snapshot: () => native.snapshot(),
       snapshotForClasses: (classNames) => native.snapshotForClassNames(classNames),
       dispose: () => native.dispose()

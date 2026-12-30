@@ -277,7 +277,7 @@ impl EngineSession {
 
 /// The text of keyframe resources in order, sharing the containers consecutive
 /// frames have in common.
-fn keyframes_text_of(frames: &[EngineKeyframeResourceIr]) -> String {
+pub(crate) fn keyframes_text_of(frames: &[EngineKeyframeResourceIr]) -> String {
     let mut text = String::new();
     let mut path: &[mastercss_schema::KeyframeContainer] = &[];
     for frame in frames {

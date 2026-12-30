@@ -87,6 +87,7 @@ function bindSession(session: EngineSession) {
         message: 'Master CSS class inspection is unavailable in the JavaScript engine; use @master/css/node.'
       })
     },
+    takeCSSDelta: () => call(() => session.takeCSSDelta()),
     snapshot: () => call(() => session.snapshot()) as unknown as MasterCSSEngineSnapshot,
     dispose,
     [Symbol.dispose]: dispose

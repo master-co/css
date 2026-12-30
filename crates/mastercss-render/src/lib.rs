@@ -120,6 +120,13 @@ impl RenderSession {
         self.engine.emitted_globals_snapshot()
     }
 
+    /// Takes the CSS of the classes ensured since the last call; see
+    /// [`EngineSession::take_css_delta`].
+    pub fn take_css_delta(&mut self) -> Result<Vec<String>, EngineError> {
+        self.flush_stylesheets()?;
+        self.engine.take_css_delta()
+    }
+
     pub fn snapshot(&mut self) -> Result<ServerRenderIr, EngineError> {
         self.flush_stylesheets()?;
         let snapshot = self.hydratable_snapshot(self.engine.snapshot()?)?;

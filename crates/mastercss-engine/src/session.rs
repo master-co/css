@@ -123,6 +123,7 @@ impl EngineSession {
             theme_text: None,
             theme_dirty: false,
             theme_batch_depth: 0,
+            taken_css: Default::default(),
             disposed: false,
         };
         session.initialize_variable_resources();
@@ -413,6 +414,7 @@ impl EngineSession {
         };
         self.manifest_json = Some(json);
         self.compiled = program;
+        self.taken_css.forget_variables();
         self.rebuild(emitted)
     }
 
@@ -432,6 +434,7 @@ impl EngineSession {
             self.manifest_json = None;
         }
         self.compiled = program;
+        self.taken_css.forget_variables();
         self.rebuild(emitted)
     }
 
@@ -1081,6 +1084,7 @@ impl EngineSession {
         self.theme_variable_names.clear();
         self.theme_text = None;
         self.theme_dirty = false;
+        self.taken_css = Default::default();
         self.disposed = true;
     }
 
@@ -1104,6 +1108,7 @@ impl EngineSession {
             theme_text: None,
             theme_dirty: false,
             theme_batch_depth: 0,
+            taken_css: Default::default(),
             disposed: false,
         };
         session.initialize_variable_resources();

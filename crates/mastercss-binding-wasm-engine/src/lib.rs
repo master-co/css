@@ -191,6 +191,11 @@ impl WasmEngineSession {
         Ok(state.to_json())
     }
 
+    #[wasm_bindgen(js_name = takeCSSDelta)]
+    pub fn take_css_delta(&mut self) -> Result<Vec<String>, JsValue> {
+        self.inner.take_css_delta().map_err(js_error)
+    }
+
     pub fn snapshot(&self) -> Result<String, JsValue> {
         let snapshot = self.inner.snapshot().map_err(js_error)?;
         Ok(snapshot.to_json())
@@ -255,6 +260,11 @@ impl WasmRenderSession {
     #[wasm_bindgen(js_name = emittedGlobals)]
     pub fn emitted_globals(&mut self) -> Result<String, JsValue> {
         render_value(&self.inner.emitted_globals().map_err(js_error)?)
+    }
+
+    #[wasm_bindgen(js_name = takeCSSDelta)]
+    pub fn take_css_delta(&mut self) -> Result<Vec<String>, JsValue> {
+        self.inner.take_css_delta().map_err(js_error)
     }
 
     pub fn snapshot(&mut self) -> Result<String, JsValue> {

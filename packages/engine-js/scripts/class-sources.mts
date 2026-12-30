@@ -331,6 +331,8 @@ export function themeEngineCases(): EngineCase[] {
     '(color:var(--color-red,blue))', '(background:var(--stripe))', '(width:var(--spacing-xs))', '(color:var(--color-a))', '(gap:var(--gutter))',
     '(color:var(--color-x_y))'
   ]
+  // Other values for the same tokens, which a session's taken CSS has to follow.
+  const recolored = JSON.parse(JSON.stringify(manifest).replaceAll('#00f', '#0ff').replaceAll('"8px"', '"9px"')) as ManifestSource
   const steps: EngineCaseStep[] = [
     { op: 'ensure', classes: classes.slice(0, 10) },
     { op: 'ensure', classes },
@@ -339,6 +341,9 @@ export function themeEngineCases(): EngineCase[] {
     { op: 'delete', classes: ['fg-a'] },
     { op: 'delete', classes },
     { op: 'ensure', classes: classes.slice(5) },
+    { op: 'refresh', manifest: recolored },
+    { op: 'ensure', classes },
+    { op: 'refresh', manifest },
     { op: 'delete', classes }
   ]
   const feature = (value: string) => ({ type: 'feature', value })

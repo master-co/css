@@ -142,6 +142,11 @@ impl NodeEngineSession {
         )
     }
 
+    #[napi(js_name = "takeCSSDelta")]
+    pub fn take_css_delta(&mut self) -> Result<Vec<String>> {
+        self.inner.take_css_delta().map_err(to_napi_error)
+    }
+
     #[napi]
     pub fn snapshot(&self) -> Result<String> {
         to_json(&self.inner.snapshot().map_err(to_napi_error)?)

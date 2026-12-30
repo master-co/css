@@ -34,6 +34,7 @@ export interface MasterCSSEngineWasmProviderContract {
     keyframeDefinitions(): readonly MasterCSSKeyframeDefinition[]
     executionState(classNames: readonly string[]): MasterCSSEngineExecutionState
     inspect(className: string): MasterCSSEngineInspection
+    takeCSSDelta(): readonly string[]
     snapshot(): MasterCSSEngineSnapshot
     dispose(): void
   }>>
@@ -46,6 +47,7 @@ export interface MasterCSSEngineWasmProviderContract {
     ensureClassRules(classNames: readonly string[]): void
     ensureStylesheetResources(nativeCSS: string): void
     emittedGlobals(): MasterCSSEmittedGlobals
+    takeCSSDelta(): readonly string[]
     snapshot(): MasterCSSServerRender
     snapshotForClassNames(classNames: readonly string[]): MasterCSSServerRender
     dispose(): void
@@ -114,6 +116,7 @@ export async function createWasmEngineBindingSession(
     keyframeDefinitions: () => session.keyframeDefinitions(),
     executionState: (classNames) => session.executionState([...classNames]) as MasterCSSEngineExecutionState,
     inspect: (className) => session.inspect(className) as MasterCSSEngineInspection,
+    takeCSSDelta: () => session.takeCSSDelta(),
     snapshot: () => session.snapshot() as MasterCSSEngineSnapshot
   }
   return Object.freeze(bound)
@@ -137,6 +140,7 @@ export async function createWasmRenderBindingSession(
       session.ensureClassRules(classNames),
     ensureStylesheetResources: (nativeCSS) => session.ensureStylesheetResources(nativeCSS),
     emittedGlobals: () => session.emittedGlobals() as MasterCSSEmittedGlobals,
+    takeCSSDelta: () => session.takeCSSDelta(),
     snapshot: () => session.snapshot() as MasterCSSServerRender,
     snapshotForClassNames: (classNames) =>
       session.snapshotForClassNames(classNames) as MasterCSSServerRender

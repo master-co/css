@@ -33,6 +33,8 @@ browsers accept only programs.
 - `createEngine({ program })` from `.` for universal async loading; `{ manifest }`
   works only in Node.
 - `createEngineSync()` from `./node` for native-only Node loading.
+- `takeCSSDelta()` on engines and render sessions: the CSS a host appends to what it took
+  before. Snapshots and transitions stay the way to keep a stylesheet sorted and exact.
 - `compileRuntimeProgram()` (native, else Wasm) and `compileRuntimeProgramSync()`
   (native) from `./node`, which compile the programs browsers execute.
 - Manifest v6, generated rule, engine state, and emitted-global types.

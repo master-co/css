@@ -26,6 +26,7 @@ interface MasterCSSWasmEngineProviderSession {
     readonly mutations: readonly unknown[]
   }
   keyframeDefinitions(): readonly MasterCSSKeyframeDefinition[]
+  takeCSSDelta(): string[]
   snapshot(): {
     readonly version: number
     readonly rules: readonly unknown[]
@@ -50,6 +51,7 @@ interface MasterCSSWasmRenderProviderSession {
   ensureClassRules(classNames: readonly string[]): void
   ensureStylesheetResources(nativeCSS: string): void
   emittedGlobals(): unknown
+  takeCSSDelta(): string[]
   snapshot(): unknown
   snapshotForClassNames(classNames: readonly string[]): unknown
   dispose(): void

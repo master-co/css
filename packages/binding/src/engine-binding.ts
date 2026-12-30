@@ -65,6 +65,8 @@ export interface MasterCSSEngineBindingSession extends Disposable {
   keyframeDefinitions(): readonly MasterCSSKeyframeDefinition[]
   executionState(classNames: readonly string[]): MasterCSSEngineExecutionState
   inspect(className: string): MasterCSSEngineInspection
+  /** Takes complete top-level rules to append after everything taken before. */
+  takeCSSDelta(): readonly string[]
   snapshot(): MasterCSSEngineSnapshot
   dispose(): void
 }
@@ -77,6 +79,8 @@ export interface MasterCSSRenderBindingSession extends Disposable {
   ensureClassRules(classNames: readonly string[]): void
   ensureStylesheetResources(nativeCSS: string): void
   emittedGlobals(): MasterCSSEmittedGlobals
+  /** Takes complete top-level rules to append after everything taken before. */
+  takeCSSDelta(): readonly string[]
   snapshot(): MasterCSSServerRender
   snapshotForClassNames(classNames: readonly string[]): MasterCSSServerRender
   dispose(): void

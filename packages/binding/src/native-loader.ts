@@ -45,6 +45,7 @@ export interface NativeEngineSession {
   refresh(manifestJSON: string, emittedGlobalsJSON?: string): string
   refreshProgram(program: Uint8Array, emittedGlobalsJSON?: string): string
   keyframeDefinitions(): string
+  takeCSSDelta(): string[]
   snapshot(): string
   executionState(classNames: string[]): string
   inspect(className: string): string
@@ -72,6 +73,7 @@ export interface NativeRenderSession {
   ensureClasses(classNames: string[]): void
   ensureStylesheetResources(nativeCSS: string): void
   emittedGlobals(): string
+  takeCSSDelta(): string[]
   snapshot(): string
   snapshotForClasses(classNames: string[]): string
   dispose(): void

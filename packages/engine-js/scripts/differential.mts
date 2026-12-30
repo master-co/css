@@ -8,6 +8,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { compileRuntimeProgram, createWasmEngineSession } from '../../binding-wasm-engine/src/node.ts'
+import { cascadeFamily } from '../src/delta.ts'
 import { createEngineSession, decodeProgram, type EngineSession, type Program } from '../src/index.ts'
 import { corpusEngineCases, fuzzClasses, markupClasses, noiseClasses, rustTestClasses, stateClasses, themeEngineCases, tokenClasses, utilityClasses, valueClasses, type EngineCase, type ManifestSource } from './class-sources.mts'
 import { recipeSources } from './recipe-sources.mts'
@@ -23,13 +24,13 @@ const EXAMPLE_LIMIT = 5
 
 type RustSession = Awaited<ReturnType<typeof createWasmEngineSession>>
 type Operation = 'ensure' | 'delete' | 'executionState' | 'snapshot' | 'keyframeDefinitions'
-  | 'registerEmittedGlobals' | 'replaceEmittedGlobals' | 'refresh' | 'batchEnsure' | 'batchDelete'
+  | 'registerEmittedGlobals' | 'replaceEmittedGlobals' | 'refresh' | 'batchEnsure' | 'batchDelete' | 'takeCSSDelta'
 
 interface OperationStats { compared: number, mismatched: number, examples: unknown[] }
 interface SourceStats {
   candidates: number
   rustValid?: number
-  operations: Partial<Record<Operation, OperationStats>>
+  operations: Partial<Record<Operation | 'expected' | 'cascade', OperationStats>>
 }
 
 const sources = new Map<string, SourceStats>()
@@ -197,6 +198,72 @@ async function runClassSet(name: string, classes: Iterable<string>, manifestSour
   }
 }
 
+/** Deterministic order, so a delta sees classes unlike the sorted output. */
+function shuffled(classes: Iterable<string>, state = seed) {
+  const list = [...classes]
+  for (let index = list.length - 1; index > 0; index--) {
+    state = (Math.imul(state, 1103515245) + 12345) >>> 0
+    const other = state % (index + 1)
+    ;[list[index], list[other]] = [list[other], list[index]]
+  }
+  return list
+}
+
+/** The families a rule's declarations set, read without the engine's tokenizer. */
+function familiesOf(text: string) {
+  const plain = text.replace(/\\./gs, '_').replace(/"[^"]*"|'[^']*'/g, '""')
+  return new Set([...plain.matchAll(/[{;]\s*(-?[\w-]+)\s*:(?![^{}]*\{)/g)].map(([, property]) => cascadeFamily(property)))
+}
+
+/**
+ * Takes a page's CSS in batches from both engines. Appended in order, every two rules
+ * of a layer that set a common family must end up as the snapshot orders them.
+ */
+async function runDeltas(name: string, classes: Iterable<string>, manifestSource: ManifestSource = 'default') {
+  const program = await programFor(manifestSource)
+  const list = shuffled(new Set(classes))
+  source(name).candidates = list.length
+  const stats = source(name).operations.cascade ??= { compared: 0, mismatched: 0, examples: [] }
+  const pageSize = 160
+  for (let start = 0; start < list.length; start += pageSize) {
+    const [rust, js] = await sessions(program)
+    const page = list.slice(start, start + pageSize)
+    const appended: string[] = []
+    const step = (operation: Operation, subject: string, classNames: string[]) => {
+      const target = operation === 'batchDelete' ? 'deleteClassRules' : 'ensureClassRules'
+      compare(name, operation, subject, () => rust[target](classNames), () => js[target](classNames))
+      const delta = compare(name, 'takeCSSDelta', subject, () => rust.takeCSSDelta(), () => js.takeCSSDelta())
+      if (Array.isArray(delta)) appended.push(...delta)
+    }
+    for (let index = 0; index < page.length; index += 16) {
+      const batch = page.slice(index, index + 16)
+      step('batchEnsure', `${name}[${start + index}]`, batch)
+      // A class that leaves and returns is delivered again.
+      if (index % 48 === 32) {
+        step('batchDelete', `${name}[${start + index}] deleted`, batch.slice(0, 4))
+        step('batchEnsure', `${name}[${start + index}] returned`, batch.slice(0, 4))
+      }
+    }
+    const { rules } = js.snapshot()
+    const css = appended.join('')
+    const texts = new Map<string, number>()
+    for (const { text } of rules) texts.set(text, (texts.get(text) ?? 0) + 1)
+    // Branches of one class may generate the same text, which has no position of its own.
+    const known = rules.filter((rule) => texts.get(rule.text) === 1)
+      .map((rule) => ({ rule, last: css.lastIndexOf(rule.text), families: familiesOf(rule.text) }))
+    for (const [index, left] of known.entries()) {
+      stats.compared++
+      const wrong = left.last < 0 ? left : known.slice(index + 1).find((right) => right.rule.layer === left.rule.layer
+        && right.last < left.last && right.families.size && [...right.families].some((family) => left.families.has(family)))
+      if (!wrong) continue
+      stats.mismatched++
+      if (stats.examples.length < EXAMPLE_LIMIT) stats.examples.push({ subject: left.rule.className, difference: wrong.rule.className })
+    }
+    rust.dispose()
+    js.dispose()
+  }
+}
+
 /** Bytes no program decodes from: a truncated program, or none at all. */
 const invalidProgram = (program: Uint8Array, kind: 'truncated' | 'garbage') => kind === 'truncated' ? program.slice(0, program.length >> 1) : Uint8Array.from([0x4d, 0x43, 0x53, 0x53, 1, 2, 3])
 
@@ -228,6 +295,7 @@ async function runEngineCases(name: string, cases: EngineCase[]) {
       }
       compare(name, 'snapshot', subject, () => rust.snapshot(), () => js.snapshot())
       compare(name, 'executionState', subject, () => rust.executionState([...connected]), () => js.executionState([...connected]))
+      compare(name, 'takeCSSDelta', subject, () => rust.takeCSSDelta(), () => js.takeCSSDelta())
     }
     compare(name, 'keyframeDefinitions', engineCase.id, () => rust.keyframeDefinitions(), () => js.keyframeDefinitions())
     rust.dispose()
@@ -331,6 +399,8 @@ await runEngineCases('corpus engineCases', corpusEngineCases(root))
 await runEngineCases('theme manifests', themeEngineCases())
 await runClassSet('rust tests', rustTestClasses(root))
 await runClassSet('site + examples', markup.classes)
+await runDeltas('deltas: site + examples', markup.classes)
+await runDeltas(`deltas: states (seed ${seed})`, stateClasses(manifest, fuzzCount, seed + 1))
 await runClassSet('preset utilities', utilityClasses(manifest))
 await runClassSet(`fuzz (seed ${seed})`, fuzzClasses(manifest, fuzzCount, seed))
 await runClassSet('token utilities', tokenClasses((decodeProgram(await programFor('default')) as { program: Program }).program))
@@ -340,6 +410,7 @@ await runClassSet(`states and conditions (seed ${seed})`, stateClasses(manifest,
 const recipes = await recipeSources(fuzzCount, seed)
 await runClassSet(`recipes and functions (seed ${seed})`, recipes.classes, recipes.manifest)
 await runClassSet(`@apply (seed ${seed})`, recipes.applyClasses, recipes.manifest)
+await runDeltas(`deltas: recipes and @apply (seed ${seed})`, [...recipes.classes, ...recipes.applyClasses], recipes.manifest)
 await runEngineCases('keyframes and emitted globals', [...recipes.engineCases, ...globalsCases()])
 const elapsed = performance.now() - startedAt
 

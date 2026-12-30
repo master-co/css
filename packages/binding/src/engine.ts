@@ -88,6 +88,7 @@ export function createNativeEngineSession(
       keyframeDefinitions: () => parse(session.keyframeDefinitions()),
       executionState: (classNames) => parse(session.executionState([...classNames])),
       inspect: (className) => parse(session.inspect(className)),
+      takeCSSDelta: () => session.takeCSSDelta(),
       snapshot: () => parse(session.snapshot()),
       dispose,
       [Symbol.dispose]: dispose
@@ -125,6 +126,7 @@ export function createNativeRenderSession(
         session.ensureClasses([...classNames]),
       ensureStylesheetResources: (nativeCSS) => session.ensureStylesheetResources(nativeCSS),
       emittedGlobals: () => parse(session.emittedGlobals()),
+      takeCSSDelta: () => session.takeCSSDelta(),
       snapshot: () => parse(session.snapshot()),
       snapshotForClassNames: (classNames) => parse(session.snapshotForClasses([...classNames])),
       dispose,

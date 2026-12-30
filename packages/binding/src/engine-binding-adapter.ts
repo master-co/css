@@ -40,6 +40,7 @@ export function bindEngineBindingSession(
     keyframeDefinitions: () => invoke(() => session.keyframeDefinitions()),
     executionState: (classNames) => invoke(() => session.executionState(classNames)),
     inspect: (className) => invoke(() => session.inspect(className)),
+    takeCSSDelta: () => invoke(() => session.takeCSSDelta()),
     snapshot: () => invoke(() => session.snapshot()),
     dispose,
     [Symbol.dispose]: dispose
@@ -70,6 +71,7 @@ export function bindRenderBindingSession(
     ensureStylesheetResources: (nativeCSS) =>
       invoke(() => session.ensureStylesheetResources(nativeCSS)),
     emittedGlobals: () => invoke(() => session.emittedGlobals()),
+    takeCSSDelta: () => invoke(() => session.takeCSSDelta()),
     snapshot: () => invoke(() => session.snapshot()),
     snapshotForClassNames: (classNames) =>
       invoke(() => session.snapshotForClassNames(classNames)),

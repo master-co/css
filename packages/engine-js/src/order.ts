@@ -10,6 +10,8 @@ export interface StoredRule {
   ir: GeneratedRule
   /** The condition features rules sort by. The reported ones write `-0` as `0`, as the Rust JSON does. */
   features: ConditionFeature[]
+  /** The cascade families its declarations set, computed when a delta first asks. */
+  families?: Set<string>
 }
 
 const sign = (value: number) => value < 0 ? -1 : value > 0 ? 1 : 0
