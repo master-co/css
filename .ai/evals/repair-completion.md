@@ -109,7 +109,7 @@ keywords, and measured states do not prove correctness outside their coverage.
 The result supports a broader fixed-cohort replication before claiming a general
 repair improvement or promoting the instructions into the official skill.
 
-Archive: `/Users/aron/master-css-evaluations/2026-11-01-repair-completion`.
+Archive: `~/master-css-evaluations/2026-11-01-repair-completion`.
 It contains frozen sources/tools, original provenance, prompts/events, proposed
 and retained snapshots, final verification, decisions, audits and test logs.
 Result SHA-256:

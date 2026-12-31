@@ -18,8 +18,9 @@ Source and tests establish current behavior; deeper `.ai/*.md` documents explain
 - Project configuration lives in `.codex/config.toml` for Codex and `.mcp.json` for Claude Code. Use only the servers relevant to the task.
 - For Svelte integration, example, or fixture changes, use `svelte` to retrieve the relevant documentation and run `svelte-autofixer` on changed components or `.svelte.ts`/`.svelte.js` modules before the existing project checks.
 - Use `astro-docs` for the Astro site and integration; use `next-devtools` for Next.js integrations and examples. Discover the intended development server and verify its project path before reading routes, logs, or errors. Prefer installed, version-matched framework documentation when current remote docs differ.
-- `master-css` runs this checkout's built MCP executable with `site/` as its root. Use its workspace, manifest, inspection, and lint tools for site styling; use its preview/apply flow for file changes. This is a local checkout configuration: update the executable and root paths when moving it to another checkout. It does not replace the source and Rust ownership rules below.
+- `master-css` runs this checkout's built MCP executable with `site/` as its root. Use its workspace, manifest, inspection, and lint tools for site styling; use its preview/apply flow for file changes. Its paths are relative to the repository root, so start the agent there and build `packages/mcp` first; each worktree then inspects and edits its own files. It does not replace the source and Rust ownership rules below.
 - Use `cloudflare-docs` for Cloudflare hosting and deployment configuration.
+- Agent configuration is shared by every contributor. Never commit an absolute home or temporary path, or a preview entry for one worktree: `.claude/launch.json` keeps one relative `site` entry that works from any checkout and takes a free port from `PORT`. `bun run check:ai-context` rejects machine paths in agent configuration and context files.
 
 ## Project Contracts
 

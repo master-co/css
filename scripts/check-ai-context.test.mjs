@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { evaluateSourceBudgets } from './check-ai-context.mjs'
+import { evaluateSourceBudgets, findMachinePaths } from './check-ai-context.mjs'
 
 const policy = {
   limits: {
@@ -56,4 +56,26 @@ test('enforces bounded exceptions and rejects stale exceptions', () => {
   ], exceptionPolicy).violations, [
     'src/data.ts: exception ceiling exceeded (7/6 lines, 14/80 bytes).'
   ])
+})
+
+test('rejects machine paths in agent configuration and context', () => {
+  const rejected = [
+    '"cd /Users/dev/repo/site"',
+    '"--root=/home/dev/repo"',
+    'file:///Users/dev/repo/a.css',
+    '--config ../../private/tmp/claude-501/scratchpad/a.mjs',
+    '"C:\\\\Users\\\\dev\\\\repo"'
+  ]
+  for (const content of rejected) {
+    assert.equal(findMachinePaths([{ path: '.claude/launch.json', content }]).length, 1, content)
+  }
+  const accepted = ['./packages/mcp', '~/evaluations/a', '~/site/assets/images/home/icons/a', '@master/internal-site/home/icons']
+  for (const content of accepted) {
+    assert.deepEqual(findMachinePaths([{ path: '.ai/commands.md', content }]), [], content)
+  }
+  assert.deepEqual(findMachinePaths([{ path: '.mcp.json', content: '{\n"a": "/Users/dev/repo"\n}' }]), [
+    '.mcp.json:2: machine path /Users/dev; use a path relative to the repository root or ~/.'
+  ])
+  assert.deepEqual(findMachinePaths([{ path: '.claude/settings.local.json', content: '/Users/dev/repo' }]), [])
+  assert.deepEqual(findMachinePaths([{ path: 'packages/a/tests/a.test.ts', content: '/Users/dev/repo' }]), [])
 })

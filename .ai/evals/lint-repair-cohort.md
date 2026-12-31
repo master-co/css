@@ -157,7 +157,7 @@ Package checks were not rerun for unchanged code; passing checks and unrelated
 type-check/Reference failures remain documented in the [lint validation record](lint-coverage.md#checks-and-known-unrelated-failures).
 No public API, CSS output, lint policy, dependency or official skill changed.
 
-Archive: `/Users/aron/master-css-evaluations/2026-11-01-lint-repair-cohort` contains
+Archive: `~/master-css-evaluations/2026-11-01-lint-repair-cohort` contains
 frozen source/tools, original source provenance, prompts/events, accepted and
 rejected workspaces, host assessments, audits and per-turn manual classifications.
 Observations SHA-256:

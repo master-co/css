@@ -162,7 +162,7 @@ claimed by this source commit.
 Usage totaled 2,201,464 input tokens (1,906,176 cached) and 16,539 output tokens.
 These are raw counts, not a billing or causal-efficiency estimate.
 
-Archive: `/Users/aron/master-css-evaluations/2026-11-01-final-acceptance` contains
+Archive: `~/master-css-evaluations/2026-11-01-final-acceptance` contains
 the frozen protocol/sources/tools/skill hashes, original provenance, complete run,
 prompts/events, all source snapshots, host checks, automated and manual audits,
 validation logs and final delivery hashes. Observations SHA-256:

@@ -162,7 +162,7 @@ all scored navigation differences, guarded helper/evidence files, source/tool
 hashes, browser executable and raw model usage.
 
 External archive:
-`/Users/aron/master-css-evaluations/2026-11-01-diagnostic-navigation`.
+`~/master-css-evaluations/2026-11-01-diagnostic-navigation`.
 It retains calibration, original provenance, frozen sources/tools, all 32 formal
 workspaces/events, reports, requests, output verification, observations, analysis
 and audit helpers. Observation SHA-256:

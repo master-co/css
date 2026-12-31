@@ -170,7 +170,7 @@ does not establish seven-case success, general stability, handling of every
 conflict, or a causal effect of the guidance. Full-cohort replication and more
 reliable disclosure of prior diagnostics remain separate follow-up work.
 
-Archive: `/Users/aron/master-css-evaluations/2026-11-01-state-reconciliation` contains
+Archive: `~/master-css-evaluations/2026-11-01-state-reconciliation` contains
 frozen sources/tools, the parent run and retained-input bundle, preflight, both
 formal runs, all source copies and prompts/events, independent verification,
 automated audits, manual classifications and validation logs. Observations SHA-256:

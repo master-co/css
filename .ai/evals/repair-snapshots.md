@@ -150,7 +150,7 @@ That follow-up is tracked separately in the [navigation experiment](diagnostic-n
 Validation: 23 focused summary, browser-diagnostic, color, evaluation and protocol
 tests passed, along with scoped script ESLint and `check:ai-context`. External
 evidence is archived under
-`/Users/aron/master-css-evaluations/2026-11-01-repair-snapshots`, including separate
+`~/master-css-evaluations/2026-11-01-repair-snapshots`, including separate
 calibration, frozen sources/tools, formal inputs, reports, events, final workspaces,
 observations, comparison and audits. Observation SHA-256:
 `385bbac44cb27f573c9f74a7e98c425e32c90cdd039729eb60cc3796339007ba`.

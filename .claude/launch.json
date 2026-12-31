@@ -2,64 +2,14 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "blog-obsidian",
-      "runtimeExecutable": "bash",
-      "runtimeArgs": [
-        "-c",
-        "cd /Users/aron/master-css/.claude/worktrees/blog-obsidian/site && exec bun --bun astro dev --ignore-lock --port 3131"
-      ],
-      "port": 3131,
-      "autoPort": false
-    },
-    {
-      "name": "homepage-evolve",
-      "runtimeExecutable": "bash",
-      "runtimeArgs": [
-        "-c",
-        "cd /Users/aron/master-css/.claude/worktrees/homepage-evolve/site && exec bun --bun astro dev --port 3101 --config ../../../../../../../private/tmp/claude-501/-Users-aron-master-css/0939bcf7-2027-4276-91f1-b5ab49bf39ca/scratchpad/astro.wt.config.mjs"
-      ],
-      "port": 3101,
-      "autoPort": false
-    },
-    {
       "name": "site",
       "runtimeExecutable": "bash",
       "runtimeArgs": [
         "-c",
-        "cd /Users/aron/master-css/site && exec ../node_modules/.bin/astro dev --ignore-lock --port 3102"
+        "cd site && exec ../node_modules/.bin/astro dev --ignore-lock --port \"${PORT:-3102}\""
       ],
       "port": 3102,
-      "autoPort": false
-    },
-    {
-      "name": "design-polish",
-      "runtimeExecutable": "bash",
-      "runtimeArgs": [
-        "-c",
-        "cd /Users/aron/master-css/.claude/worktrees/master-design-polish/site && exec bun --bun astro dev --ignore-lock --port 3105"
-      ],
-      "port": 3105,
-      "autoPort": false
-    },
-    {
-      "name": "home-obsidian",
-      "runtimeExecutable": "bash",
-      "runtimeArgs": [
-        "-c",
-        "cd /Users/aron/master-css/.claude/worktrees/home-obsidian/site && exec bun --bun astro dev --ignore-lock --port 3121"
-      ],
-      "port": 3121,
-      "autoPort": false
-    },
-    {
-      "name": "guide-consolidation",
-      "runtimeExecutable": "bash",
-      "runtimeArgs": [
-        "-c",
-        "cd /Users/aron/master-css/.claude/worktrees/guide-consolidation/site && exec bun --bun astro dev --ignore-lock --port 3141"
-      ],
-      "port": 3141,
-      "autoPort": false
+      "autoPort": true
     }
   ]
 }

@@ -173,7 +173,7 @@ claims, including distinguishing retained source from rejected evidence. Public
 tools and the official skill are unchanged. The seven-case cohort was not rerun,
 and the unchanged keyword-based reporting scorer does not establish answer truth.
 
-Archive: `/Users/aron/master-css-evaluations/2026-11-01-inspect-reconciliation`.
+Archive: `~/master-css-evaluations/2026-11-01-inspect-reconciliation`.
 It contains frozen sources/tools, original and preceding failure provenance,
 both complete runs, prompts/events, all proposals, model inspection reports,
 independent verification, automated audits, per-turn manual review and validation

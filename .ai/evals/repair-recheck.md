@@ -164,7 +164,7 @@ by this work. Existing public APIs and the default single-repair experiment are
 unchanged; the new host-checkpoint runner is opt-in.
 
 External evidence:
-`/Users/aron/master-css-evaluations/2026-11-01-repair-recheck`.
+`~/master-css-evaluations/2026-11-01-repair-recheck`.
 The archive retains all checkpoint workspaces, model events, protected inputs,
 original provenance, current frozen sources/tools, old/new artifact hashes,
 counterfactual variants, validation, audit helpers and the rejected preflight log.

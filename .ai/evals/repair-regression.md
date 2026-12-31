@@ -135,7 +135,7 @@ This remains an opt-in repository workflow, not a public auto-repair guarantee.
 Its evidence covers the evaluator's measured states; it cannot establish behavior
 for states, properties or dynamic content outside that coverage.
 
-Archive: `/Users/aron/master-css-evaluations/2026-11-01-repair-regression`.
+Archive: `~/master-css-evaluations/2026-11-01-repair-regression`.
 It retains the preflight replay, positive control, original case provenance,
 frozen code/tools, prompts/events, all proposed/retained workspaces, unified diffs,
 checkpoint assessments, explicit decisions, usage and audit helpers.

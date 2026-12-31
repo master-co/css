@@ -153,7 +153,7 @@ envelope v3, lint rules, fixes, source selection and diagnostic exit codes remai
 unchanged. Consumers must read the v5 fields instead of inferring coverage from
 diagnostic records.
 
-Archive: `/Users/aron/master-css-evaluations/2026-11-01-lint-coverage`, with separate
+Archive: `~/master-css-evaluations/2026-11-01-lint-coverage`, with separate
 `first` and `followup` frozen sources/tools, real fixture reports, prompts/events,
 answers, grades, usage, automated audit and final manual review. Validation logs
 also preserve the initial pre-model setup failure and unrelated check failures.

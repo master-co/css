@@ -8,7 +8,7 @@ startup_timeout_sec = 30
 
 [mcp_servers.master-css]
 command = "node"
-args = ["/Users/aron/master-css/packages/mcp/dist/bin/index.js", "--root", "/Users/aron/master-css/site"]
+args = ["./packages/mcp/dist/bin/index.js", "--root", "./site"]
 startup_timeout_sec = 30
 
 [mcp_servers.next-devtools]

@@ -144,7 +144,7 @@ The next investigation should address incomplete repairs that fix rendering but
 leave class recognition or required reporting unresolved, under a separately
 frozen protocol rather than extending this campaign's repair budget.
 
-Archive: `/Users/aron/master-css-evaluations/2026-11-01-guarded-cohort`.
+Archive: `~/master-css-evaluations/2026-11-01-guarded-cohort`.
 It retains original provenance, frozen sources/tools, prompts/events, all proposed
 and retained workspaces, independent final checks, diffs, decisions, usage and
 audit helpers. Observations SHA-256:

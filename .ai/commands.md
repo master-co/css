@@ -25,9 +25,10 @@ bun run test:ai-context
 
 `bun run check:ai-context` enforces production, support-code, and AI-context line/byte
 budgets. Generated files need an explicit marker; exceptional static data needs a
-bounded entry in `.ai/context/source-budget.json`.
+bounded entry in `.ai/context/source-budget.json`. It also rejects absolute home and temporary
+paths in agent configuration and AI context; write them relative to the repository root or `~/`.
 
-Run site orchestration from the repository root (`/Users/aron/master/css`). Use `bun run dev:site` for normal site development, `bun run dev:site:clean` when Astro or Vite caches need to be reset, and `bun run build:site` for a full site build after package dist warm-up.
+Run site orchestration from the repository root. Use `bun run dev:site` for normal site development, `bun run dev:site:clean` when Astro or Vite caches need to be reset, and `bun run build:site` for a full site build after package dist warm-up.
 
 `bun run type-check` runs package-local type-check scripts through Turbo for all packages, including framework-specific checkers such as Vue's `vue-tsc`.
 

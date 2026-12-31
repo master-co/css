@@ -128,7 +128,7 @@ validation and scoped script lint apply to the identical frozen implementation;
 they were not rerun. The campaign itself supplies seven fresh end-to-end repair
 observations. No package code, public API, official skill or evaluator changed.
 
-Archive: `/Users/aron/master-css-evaluations/2026-11-01-completion-cohort`.
+Archive: `~/master-css-evaluations/2026-11-01-completion-cohort`.
 It retains frozen source/tools, original provenance, historical comparison
 reports, all proposals and retained copies, independent verification, prompts,
 events, diffs, decisions, usage, automated and manual audits, and prior test logs.
