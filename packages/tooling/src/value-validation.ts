@@ -1,6 +1,6 @@
 import { cssSyntaxStatus, CSS_SYNTAX_CHECK } from './syntax-validation'
 import { cssGrammar, MASTER_CSS_GRAMMAR_DATA } from '@master/css-binding/css-grammar'
-import type { MasterCSSDiagnostic, MasterCSSValueStatus } from '@master/css-binding/tooling'
+import type { MasterCSSDiagnostic, MasterCSSSyntaxStatus, MasterCSSValueStatus } from '@master/css-binding/tooling'
 
 export interface DeclarationValidation {
   readonly property: string
@@ -23,11 +23,18 @@ export function validateRuleDeclarations(text: string): DeclarationValidation[] 
 }
 
 export function withCSSValueValidation<T extends {
-  readonly cssSyntaxStatus?: import('@master/css-binding/tooling').MasterCSSSyntaxStatus
+  readonly cssSyntaxStatus?: MasterCSSSyntaxStatus
   readonly className: string
   readonly rules: readonly { readonly text: string }[]
   readonly diagnostics?: readonly MasterCSSDiagnostic[]
-}>(result: T) {
+}>(result: T): T & {
+  cssSyntaxStatus: MasterCSSSyntaxStatus
+  cssValueStatus: MasterCSSValueStatus
+  browserSupport: 'not-checked'
+  checks: (typeof CSS_SYNTAX_CHECK | typeof CSS_VALUE_CHECK)[]
+  declarations: DeclarationValidation[]
+  diagnostics: MasterCSSDiagnostic[]
+} {
   const declarations = result.rules.flatMap((rule) => validateRuleDeclarations(rule.text))
   const diagnostics = [...(result.diagnostics || [])]
   for (const declaration of declarations) {
@@ -47,7 +54,7 @@ export function withCSSValueValidation<T extends {
     : declarations.some((d) => d.status === 'unknown') ? 'unknown'
       : declarations.length ? 'valid' : 'not-checked'
   const syntax = result.rules.map(rule => cssSyntaxStatus(rule.text))
-  const syntaxStatus: import('@master/css-binding/tooling').MasterCSSSyntaxStatus = result.cssSyntaxStatus === 'invalid' || syntax.includes('invalid') ? 'invalid'
+  const syntaxStatus: MasterCSSSyntaxStatus = result.cssSyntaxStatus === 'invalid' || syntax.includes('invalid') ? 'invalid'
     : result.cssSyntaxStatus === 'unknown' || syntax.includes('unknown') ? 'unknown' : syntax.length ? 'valid' : result.cssSyntaxStatus ?? 'not-checked'
   if (syntax.includes('invalid')) diagnostics.push({ code: 'CSS_PARSE_ERROR', phase: 'css-syntax', severity: 'error', message: 'Invalid CSS token structure in expanded declarations, selectors or queries', range: { start: 0, end: result.className.length }, notes: [] })
   const checks = [...(syntax.length ? [CSS_SYNTAX_CHECK] : []), ...(declarations.length ? [CSS_VALUE_CHECK] : [])]

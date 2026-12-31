@@ -50,20 +50,21 @@
     "@master/css-tooling": "workspace:*",
     "@master/css-preset": "workspace:*",
     "@typescript-eslint/utils": "^8.72.0",
-    "typescript-eslint": "^8.72.0"
+    "@master/css-schema": "workspace:*"
+  },
+  "peerDependencies": {
+    "eslint": ">=9.0.0"
   },
   "devDependencies": {
     "@angular-eslint/template-parser": "^22.6.0",
     "@master/css-internal": "workspace:*",
-    "@master/css-schema": "workspace:*",
     "@angular/compiler": "^22.2.3",
     "@typescript-eslint/rule-tester": "^8.72.0",
     "eslint": "^10.13.0",
     "eslint-mdx": "^3.8.2",
-    "eslint-plugin-markdown": "^5.1.0",
     "eslint-plugin-mdx": "^3.8.2",
     "svelte-eslint-parser": "^1.10.0",
-    "ts-node": "^10.9.2",
-    "vue-eslint-parser": "^10.4.1"
+    "vue-eslint-parser": "^10.4.1",
+    "typescript-eslint": "^8.72.0"
   }
 }

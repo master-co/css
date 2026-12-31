@@ -143,6 +143,31 @@ function collectReachableDeclarationFailures(entrypoints) {
   for (const entrypoint of entrypoints) visit(entrypoint.file, entrypoint.id)
 }
 
+/** Every module a published declaration names must be one its consumer can install and import. */
+function collectDeclarationSpecifierFailures(manifest, file, source, packageByName) {
+  const declared = new Set([
+    manifest.name,
+    ...Object.keys(manifest.dependencies ?? {}),
+    ...Object.keys(manifest.peerDependencies ?? {}),
+    ...Object.keys(manifest.optionalDependencies ?? {})
+  ])
+  // Comments and the text of string constants, such as code templates, import nothing.
+  const code = source.replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$|= "(?:[^"\\]|\\.)*";$/gm, '')
+  for (const [, specifier] of code.matchAll(moduleSpecifierPattern)) {
+    if (/^(?:[.#]|[a-z]+:)/.test(specifier) || nodeBuiltins.has(specifier)) continue
+    const { packageName, subpath } = splitPackageSpecifier(specifier)
+    const location = `${path.relative(process.cwd(), file)}: declaration imports ${specifier}`
+    if (!declared.has(packageName)) {
+      failures.push(`${location}, but ${manifest.name} does not declare ${packageName}`)
+      continue
+    }
+    const exports = packageByName.get(packageName)?.manifest.exports
+    if (exports && !Object.keys(exports).some(key => path.posix.matchesGlob(subpath, key))) {
+      failures.push(`${location}, which ${packageName} does not export`)
+    }
+  }
+}
+
 assert.equal(existsSync(apiCensusPath), true, `API census ${apiCensusPath} must exist before artifact validation.`)
 const apiCensus = JSON.parse(readFileSync(apiCensusPath, 'utf8'))
 const browserSubpaths = new Set(
@@ -156,6 +181,7 @@ const browserSubpaths = new Set(
 const packageByName = new Map()
 const browserEntrypoints = []
 const declarationEntrypoints = []
+const publishedDeclarations = []
 
 for (const directory of readdirSync(packagesRoot)) {
   const packageRoot = path.join(packagesRoot, directory)
@@ -216,6 +242,7 @@ for (const directory of readdirSync(packagesRoot)) {
     if (!textArtifactExtensions.has(path.extname(file))) continue
     artifactCount++
     const source = readFileSync(file, 'utf8')
+    if (file.endsWith('.d.ts')) publishedDeclarations.push({ manifest, file, source })
     forbiddenSpecifierPattern.lastIndex = 0
     const match = forbiddenSpecifierPattern.exec(source)
     if (match) {
@@ -226,6 +253,9 @@ for (const directory of readdirSync(packagesRoot)) {
 
 collectBrowserArtifactFailures(browserEntrypoints, packageByName)
 collectReachableDeclarationFailures(declarationEntrypoints)
+for (const { manifest, file, source } of publishedDeclarations) {
+  collectDeclarationSpecifierFailures(manifest, file, source, packageByName)
+}
 
 assert.equal(
   failures.length,

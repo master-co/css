@@ -57,7 +57,8 @@
     "@master/css-server": "workspace:*",
     "@master/css-schema": "workspace:*",
     "@master/css-vite": "workspace:*",
-    "@nuxt/kit": "^4.6.2"
+    "@nuxt/kit": "^4.6.2",
+    "@nuxt/schema": "^4.6.2"
   },
   "devDependencies": {
     "@master/css-internal": "workspace:*",
@@ -66,7 +67,6 @@
     "@nuxt/eslint": "^1.17.0",
     "@nuxt/eslint-config": "^1.17.0",
     "@nuxt/module-builder": "^1.0.3",
-    "@nuxt/schema": "^4.6.2",
     "@nuxt/test-utils": "^4.3.4",
     "@vue/test-utils": "^2.5.1",
     "changelogen": "^0.6.2",

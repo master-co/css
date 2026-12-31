@@ -6,6 +6,12 @@ import type { MasterCSSCompiler, MasterCSSStylesheetAsset, MasterCSSStylesheetBu
 import type { MasterCSSVitePluginContext } from '../core'
 import type { LocalStylesheet } from './local-stylesheet'
 
+interface BuildStylesheet {
+  source: string
+  assets: MasterCSSStylesheetAsset[]
+  resources?: MasterCSSStylesheetComposition['resources']
+}
+
 function digest(source: string | Uint8Array) {
   return createHash('sha256').update(source).digest('hex').slice(0, 20)
 }
@@ -28,7 +34,7 @@ export function prepareBuildStylesheet(
   slotCSSRule: string,
   extracted: MasterCSSStylesheetComposition,
   locals: readonly LocalStylesheet[] = []
-) {
+): BuildStylesheet | undefined {
   if (locals.length) return prepareLocalBuildStylesheets(compiler, source, slotCSSRule, extracted, locals)
   const managed = {
     entry: 'master-css-managed',

@@ -7,6 +7,7 @@ import { pureCSSCache } from './pure-css-cache'
 import { deepFreeze } from './deep-freeze'
 import { fileStampsCurrent, fileStats, settledFileStamps, type FileStamp } from './file-stamps'
 import { createCompilerBindingSessionSync, manifestOf, MasterCSSManifestReference, type MasterCSSManifestSource } from '@master/css-binding/compiler/node'
+import type { MasterCSSCompiledStylesheet } from '@master/css-binding/compiler'
 import {
   MasterCSSError
 } from '@master/css-schema'
@@ -14,7 +15,8 @@ import type { MasterCSSManifest } from '@master/css-schema/manifest'
 import type {
   CSSDirectiveExtractionPolicy,
   CSSDirectiveReference,
-  CSSDefinitionSource
+  CSSDefinitionSource,
+  CSSOutputMapping
 } from '@master/css-schema/css-directives'
 import {
   type CompileCSSOptions,
@@ -650,13 +652,20 @@ function toCompileCSSManifestResult(
   }
 }
 
+type CompiledCSSManifestGraph = CompileCSSResult & {
+  outputMappings: CSSOutputMapping[]
+  sourceTexts: Record<string, string>
+  directives: CompileCSSResult
+  stylesheets: MasterCSSCompiledStylesheet[]
+} & Pick<CompileCSSManifestResult, 'manifest' | 'resolutionManifest' | 'manifestReference' | 'resolutionManifestReference'>
+
 /** Compile original files independently before merging their manifest and native output. */
 export function compileCSSManifestGraph(
   graph: PreparedCSSImportGraph,
   options: CompileCSSManifestInternalOptions & {
     mapReferences?: (file: string, source: string, references: CSSDirectiveReference[]) => readonly CSSDirectiveReference[]
   } = {}
-) {
+): CompiledCSSManifestGraph {
   const references = Object.entries(graph.files).flatMap(([file, source]) => {
     const parsed = compileCSS(source, { from: file, preserveNativeCSS: false })
     const references = parsed.references || []

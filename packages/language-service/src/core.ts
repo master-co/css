@@ -49,35 +49,35 @@ export class MasterCSSLanguageService implements Disposable {
     this.dispose()
   }
 
-  inspectSyntax(...params: Parameters<typeof inspectSyntax>) {
+  inspectSyntax(...params: Parameters<typeof inspectSyntax>): ReturnType<typeof inspectSyntax> | undefined {
     if (this.settings.inspectSyntax && this.isDocumentAccepted(params[0]))
       return inspectSyntax.call(this, ...params)
   }
 
-  renderSyntaxColors(...params: Parameters<typeof renderSyntaxColors>) {
+  renderSyntaxColors(...params: Parameters<typeof renderSyntaxColors>): ReturnType<typeof renderSyntaxColors> | undefined {
     if (this.settings.renderSyntaxColors && this.isDocumentAccepted(params[0]))
       return renderSyntaxColors.call(this, ...params)
   }
 
-  editSyntaxColors(...params: Parameters<typeof editSyntaxColors>) {
+  editSyntaxColors(...params: Parameters<typeof editSyntaxColors>): ReturnType<typeof editSyntaxColors> | undefined {
     if (this.settings.editSyntaxColors && this.isDocumentAccepted(params[0]))
       return editSyntaxColors.call(this, ...params)
   }
 
-  formatDirectives(...params: Parameters<typeof formatDirectives>) {
+  formatDirectives(...params: Parameters<typeof formatDirectives>): ReturnType<typeof formatDirectives> | undefined {
     if (this.settings.formatDirectives && this.isDocumentAccepted(params[0]))
       return formatDirectives.call(this, ...params)
   }
 
-  renderSemanticTokens(...params: Parameters<typeof renderSemanticTokens>) {
+  renderSemanticTokens(...params: Parameters<typeof renderSemanticTokens>): ReturnType<typeof renderSemanticTokens> | undefined {
     if (this.isDocumentAccepted(params[0])) return renderSemanticTokens.call(this, ...params)
   }
 
-  renderSemanticTokensAtPosition(...params: Parameters<typeof renderSemanticTokensAtPosition>) {
+  renderSemanticTokensAtPosition(...params: Parameters<typeof renderSemanticTokensAtPosition>): ReturnType<typeof renderSemanticTokensAtPosition> | undefined {
     if (this.isDocumentAccepted(params[0])) return renderSemanticTokensAtPosition.call(this, ...params)
   }
 
-  suggestSyntax(...params: Parameters<typeof suggestSyntax>) {
+  suggestSyntax(...params: Parameters<typeof suggestSyntax>): ReturnType<typeof suggestSyntax> | undefined {
     if (this.settings.suggestSyntax && this.isDocumentAccepted(params[0]))
       return suggestSyntax.call(this, ...params)
   }

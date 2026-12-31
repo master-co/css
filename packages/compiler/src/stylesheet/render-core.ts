@@ -5,7 +5,7 @@ import type { MasterCSSManifestReference } from '@master/css-binding/compiler/no
 import type {
   MasterCSSHydrationManifest
 } from '@master/css-schema/hydration-manifest'
-import type { MasterCSSEngineSnapshot } from '@master/css'
+import type { MasterCSSEngineSnapshot } from '@master/css-binding/tooling'
 
 interface MasterCSSRenderBindingResult {
   readonly outputMappings: CSSOutputMapping[]

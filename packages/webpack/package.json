@@ -57,7 +57,8 @@
     "@master/css-compiler": "workspace:*",
     "@master/css-tooling": "workspace:*",
     "consola": "^3.4.2",
-    "webpack-virtual-modules": "^0.6.2"
+    "webpack-virtual-modules": "^0.6.2",
+    "@master/css-schema": "workspace:*"
   },
   "devDependencies": {
     "@master/css-internal": "workspace:*",

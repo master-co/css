@@ -1,13 +1,16 @@
+import type { CSSOutputMapping } from '@master/css-schema/css-directives'
 import { compileDeliveredSource } from './delivery'
 import { renderCompiledManifestCSS, type RenderCompiledManifestCSSResult } from './render'
 import { mapStylesheetError } from './source-context'
 import type { CompileRenderedStylesheetResult, CompileRenderedStylesheetOptions } from './types'
 
+type DeliveredSource = NonNullable<Awaited<ReturnType<typeof compileDeliveredSource>>>
+
 /** The delivered entry with its rendered globals appended, mapped to the authored sources. */
 export function renderDeliveredEntry(
-  result: NonNullable<Awaited<ReturnType<typeof compileDeliveredSource>>>,
+  result: DeliveredSource,
   generated: Pick<RenderCompiledManifestCSSResult, 'nativeCSS' | 'generatedCSS' | 'outputMappings'>
-) {
+): { entry: DeliveredSource['stylesheets'][number], css: string, outputMappings: CSSOutputMapping[], sourceMap: string } {
   const entry = result.stylesheets.find(asset => asset.id === result.entry)!
   const nativeCSS = entry.css
   if (!generated.generatedCSS) return { entry, css: nativeCSS, outputMappings: [], sourceMap: entry.sourceMap }

@@ -5,6 +5,12 @@ import { createCompilerSync } from '@master/css-compiler/node'
 import type { MasterCSSStylesheetComposition, MasterCSSStylesheetDeliveryOptions } from '@master/css-compiler/stylesheet'
 import type { MasterCSSCompiler, MasterCSSStylesheetAsset } from '@master/css-compiler'
 
+interface BuildStylesheets {
+  source: string
+  assets: MasterCSSStylesheetAsset[]
+  resources: NonNullable<MasterCSSStylesheetComposition['resources']>[number][]
+}
+
 function digest(source: string | Uint8Array) {
   return createHash('sha256').update(source).digest('hex').slice(0, 20)
 }
@@ -40,7 +46,7 @@ function retainedStylesheetAssets(compiler: MasterCSSCompiler, assets: readonly 
  * Compose each registered source at its own host slot, preserving chunk ownership,
  * then flatten the complete graph into the host CSS asset.
  */
-export function prepareBuildStylesheets(source: string, replacements: readonly { slot: string, result: MasterCSSStylesheetComposition }[]) {
+export function prepareBuildStylesheets(source: string, replacements: readonly { slot: string, result: MasterCSSStylesheetComposition }[]): BuildStylesheets | undefined {
   using compiler = createCompilerSync()
   const entry = './master-css-host.css'
   const graph = new Map([[entry, { id: entry, href: entry, css: source }]])

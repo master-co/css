@@ -123,6 +123,8 @@ function createSourceMatchCandidates(source: string, cwd: string) {
   return candidates
 }
 
+type BindingScannerRule = BindingScannerState['engine']['rules'][number]
+
 export class ScannerCSSView {
   constructor(readonly scanner: MasterCSSScanner) { }
 
@@ -134,15 +136,11 @@ export class ScannerCSSView {
     return this.scanner.state.engine.text
   }
 
-  get utilitiesLayer() {
+  get utilitiesLayer(): { rules: (BindingScannerRule & { name: string })[] } {
     return {
       rules: this.scanner.state.engine.rules
-        .filter((
-          { layer }: BindingScannerState['engine']['rules'][number]
-        ) => layer === 'utilities')
-        .map((
-          rule: BindingScannerState['engine']['rules'][number]
-        ) => ({ ...rule, name: rule.className }))
+        .filter(({ layer }) => layer === 'utilities')
+        .map(rule => ({ ...rule, name: rule.className }))
     }
   }
 }
@@ -193,7 +191,7 @@ export class MasterCSSScanner extends EventEmitter implements AsyncDisposable {
   readonly nativeClassNames = new ScannerStateSetView(() => this.state.nativeClasses || [])
   readonly usedNativeClasses = new ScannerStateSetView(() => this.state.usedNativeClasses || [])
   /** Current successful source snapshot, including empty and virtual inputs. */
-  get sources() { return this.state.sources }
+  get sources(): BindingScannerState['sources'] { return this.state.sources }
   initialized = false
   initializing?: Promise<this>
   resetDependencies: string[] = []
@@ -572,7 +570,7 @@ export class MasterCSSScanner extends EventEmitter implements AsyncDisposable {
     return state
   }
 
-  get state() {
+  get state(): BindingScannerState {
     return this.bindingState || this.syncBindingState()
   }
 
