@@ -16,6 +16,10 @@
   "/guide/reusing-styles": { "title": "CSS の再利用：トークン、コンポーネント、ミックスイン" },
   "/guide/route-level-styles": { "title": "ルート単位の CSS と共通デザイントークン" },
   "/guide/scanning-and-pruning": { "title": "クラスのスキャンと生成されないユーティリティ" },
+  "/guide/security": {
+    "title": "CSS のセキュリティ：CSP と npm provenance",
+    "description": "レンダリングモードごとに必要な Content Security Policy（CSP）、信頼できないクラス名がページに入るのを防ぐ方法、Master CSS の npm パッケージを検証する方法。"
+  },
   "/guide/syntax-tutorial": { "title": "CSS クラスの構文チュートリアル" },
   "/guide/theme": { "title": "CSS のテーマ変数とデザイントークン" },
   "/guide/typography": { "title": "CSS タイポグラフィ：テキストスタイルとフォントトークン" },

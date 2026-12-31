@@ -151,7 +151,7 @@ For a page that works offline, paste the content of this file into an inline scr
 
 `hidden` is optional. It prevents an unstyled first paint; handled program-loading errors and the runtime's three-second startup timeout reveal the content. If JavaScript is disabled or the script itself cannot download, it cannot remove the attribute. Omit `hidden` when content must stay readable in those cases, or deliver static CSS.
 
-For a Content Security Policy, allow the CDN and its jsDelivr redirect target for scripts, stylesheet loading and program fetching (`connect-src`), and allow the runtime's generated stylesheet. No Wasm is fetched. See [Runtime rendering](/guide/rendering-modes#runtime-rendering) for loading and hydration behavior.
+For a Content Security Policy, allow the CDN and its jsDelivr redirect target for scripts, stylesheet loading and program fetching (`connect-src`), and put the nonce of `style-src` on the runtime script so that the rules it generates apply. No Wasm is fetched. [Security](/guide/security#content-security-policy) shows the policy of each rendering mode. See [Runtime rendering](/guide/rendering-modes#runtime-rendering) for loading and hydration behavior.
 
 ## CLI \{#cli\}
 

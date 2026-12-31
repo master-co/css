@@ -42,6 +42,7 @@ export const footerNavGroups = [
       { name: 'Installation', href: '/guide/installation' },
       { name: 'Learn CSS', href: '/learn-css' },
       { name: 'Reference', href: '/reference' },
+      { name: 'Security', href: '/guide/security' },
     ]
   },
   {
@@ -64,6 +65,7 @@ export const footerNavGroups = [
     name: 'Legal',
     links: [
       { name: 'Licensing', href: `${repositoryURL}#license` },
+      { name: 'Security Policy', href: `${repositoryURL}/security/policy` },
       { name: 'Trademark Policy', href: 'https://master.co/brand/master-css#trademark-policy' },
     ]
   },

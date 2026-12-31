@@ -190,7 +190,7 @@ CDN 安裝會直接在瀏覽器執行 Master CSS，不需要建置工具。它�
 
 `hidden` 為可選屬性，可避免首次繪製時出現無樣式內容；已處理的程式載入錯誤，以及執行階段三秒啟動逾時，都會顯示內容。若停用 JavaScript 或指令碼本身無法下載，就無法移除該屬性。若這些情況下內容仍必須可讀，請省略 `hidden`，或提供靜態 CSS。
 
-若有內容安全政策，請允許 CDN 與其 jsDelivr 重新導向目標載入指令碼、樣式表及擷取程式（`connect-src`），並允許執行階段產生的樣式表。不會擷取 Wasm。載入與 hydration 行為請參閱[執行階段渲染](/guide/rendering-modes#runtime-rendering)。
+若使用 Content Security Policy，請允許 CDN 與其 jsDelivr 重新導向目標載入指令碼、樣式表及擷取程式（`connect-src`），並在執行階段指令碼加上 `style-src` 中的 nonce，讓它產生的規則能夠套用。不會擷取 Wasm。[安全性](/guide/security#content-security-policy)列出各渲染模式的政策。載入與 hydration 行為請參閱[執行階段渲染](/guide/rendering-modes#runtime-rendering)。
 
 ## CLI \{#cli\}
 

@@ -1,0 +1,167 @@
+---
+{
+  "title": "セキュリティ",
+  "description": "厳格な Content Security Policy のもとで Master CSS を使い、信頼できないクラス名がページに入るのを防ぎ、インストールするパッケージを検証します。",
+  "category": "ビルドと配信",
+  "figures": {
+    "SecurityIllustration": {
+      "title": "ポリシーのうち各モードに必要な部分",
+      "alt": "四つの部分からなる Content Security Policy と、その下に並ぶ各モード。静的モード（static）に必要なのは、スタイルシートファイルのための style-src 'self' だけ。事前レンダリング（prerender）には nonce も、backfill には script-src と connect-src も必要。プログレッシブ（progressive）とランタイム（runtime）には四つすべてが必要。",
+      "caption": "どのモードもスタイルシートファイルを読み込みます。nonce は style 要素のために、スクリプトと接続の許可はブラウザーで動くエンジンのために必要です。",
+      "description": [
+        {
+          "title": "Stylesheet file（スタイルシートファイル）、style-src 'self'",
+          "text": "どのモードも、ビルドで生成した CSS をファイルから読み込みます。静的モードに必要なのはこれだけです。"
+        },
+        {
+          "title": "Style element（style 要素）、nonce",
+          "text": "事前レンダリングモードとプログレッシブモードは、ページの CSS を style#master-css に入れます。ランタイムモードは、この要素をブラウザーで作成します。"
+        },
+        {
+          "title": "Engine script（エンジンのスクリプト）、script-src 'self'",
+          "text": "backfill、プログレッシブモード、ランタイムモードは、自分のオリジンからスクリプトを読み込みます。"
+        },
+        {
+          "title": "Engine data（エンジンのデータ）、connect-src 'self'",
+          "text": "同じ三つは、ランタイムプログラムも取得します。プログレッシブモードは、ページの hydration マニフェストも読み込みます。"
+        }
+      ]
+    }
+  }
+}
+---
+
+import SecurityIllustration from './components/SecurityIllustration.astro'
+
+## 概要 [sr-only] \{#overview\}
+レンダリングモードに合った Content Security Policy を書き、ページで誰のクラス名を受け入れるかを決め、インストールするパッケージを検証します。セキュリティ審査でよく聞かれる質問への回答は、[最後の表](#security-review)にまとめています。
+
+既定では、Master CSS はビルド中にだけ動作します。ブラウザーに届くのはスタイルシートで、Master CSS のスクリプトは届きません。サーバーやブラウザーでも動作するモードは[レンダリングモード](/guide/rendering-modes)で説明しています。こうしたモードでは、ポリシーで許可するものがそれぞれ少し増えます。
+
+---
+
+## Content Security Policy でスタイルを許可する \{#content-security-policy\}
+[Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP) は、ページで使えるスクリプト、スタイル、接続を列挙したものです。どのモードでも、`'unsafe-inline'`、`'unsafe-eval'`、`'wasm-unsafe-eval'` は必要ありません。
+
+<SecurityIllustration />
+
+最も簡単に許可できるのは静的モード（static）です。CSS が、自分のオリジンから配信されるファイルだからです。
+
+```txt
+Content-Security-Policy: default-src 'self'
+```
+
+ポリシーは本番ビルドで検証してください。開発サーバーが独自のインラインスタイルやインラインスクリプトを追加するためです。
+
+### ページに nonce を付ける \{#nonce\}
+事前レンダリング（prerender）、プログレッシブ（progressive）、ランタイム（runtime）の各モードは style 要素を使います。この要素には [nonce](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce) が必要です。nonce は、レスポンスごとに新しく生成するランダムな値です。独自のサーバーでは、ヘッダーと `renderHTML()` に同じ nonce を指定します。
+
+```ts name=server.ts
+import { randomBytes } from 'node:crypto'
+import { createServerRenderer } from '@master/css-server'
+import manifest from 'virtual:master-css-manifest'
+
+const renderer = createServerRenderer({ manifest })
+
+export function respond(html: string) {
+  const nonce = randomBytes(16).toString('base64')
+  return new Response(renderer.renderHTML(html, { nonce }).html, {
+    headers: {
+      'content-type': 'text/html; charset=utf-8',
+      'content-security-policy': `default-src 'self'; style-src 'self' 'nonce-${nonce}'`
+    }
+  })
+}
+```
+
+nonce をどこから得るかは、何がページをレンダリングするかによって異なります。
+
+| ページ | 対応方法 |
+| --- | --- |
+| オンデマンドでレンダリングする Astro のページ | ミドルウェアでヘッダーを設定します。Master CSS はそのヘッダーから nonce を読み取ります。 |
+| 独自のサーバー | `renderHTML()` に `nonce` を渡します。ストリーミングする場合は [`createHTMLTransformStream()`](/guide/rendering-modes#streaming) に渡します。 |
+| オンデマンドでレンダリングする Nuxt のページ | スクリプトに nonce を付けます。style 要素には、nonce を持つ最初のスクリプトの nonce が使われます。 |
+| ランタイムモード | ランタイムを読み込むスクリプトに nonce を付けるか、`MasterCSSRuntime.start({ nonce })` で nonce を渡します。 |
+| SvelteKit | 静的モードを使います。`kit.csp` が `style-src` に nonce を追加するのは、SvelteKit 自身がインラインスタイルを書き込む場合だけです。 |
+| 事前にビルドするページ全般（事前レンダリングした Next.js のルートなど） | 静的モードを使います。ファイルには、レスポンスごとに新しい nonce を持たせることができません。 |
+
+[ストリーミングするページ](/guide/rendering-modes#streaming)には小さなインラインスクリプトも含まれるため、同じ nonce を `script-src` にも指定します。
+
+[`backfill`](/guide/rendering-modes#backfill) に nonce は必要ありません。JavaScript で作成するスタイルシート（constructed stylesheet）にルールを追加するためです。事前レンダリングモードと組み合わせる場合、ページ自体の style 要素には引き続き nonce が必要です。
+
+### Trusted Types を必須にする \{#trusted-types\}
+どのモードも、[`require-trusted-types-for 'script'`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/require-trusted-types-for) を送信するページで動作します。Master CSS は Trusted Types のポリシーを作成しないため、`trusted-types` に追加する名前はありません。
+
+### 自分のオリジンからファイルを読み込む \{#own-origin\}
+可能であれば、ランタイムとそのプログラムは自分のオリジンから配信してください。そうすればポリシーでほかのアドレスを許可せずに済み、訪問者のリクエストがほかの会社に見られることもありません。[CDN](/guide/installation#cdn) を使う場合は、URL に正確なバージョンを書き、スクリプト、スタイル、接続のそれぞれで CDN を許可します。
+
+---
+
+## 誰のクラス名を受け入れるかを決める \{#untrusted-class-names\}
+サーバー、ランタイム、`backfill` は、見つけたクラス名をすべて CSS に変換します。そのため、コメント、CMS のフィールド、チャットメッセージの中では、`class` は `style` と同じ力を持ちます。
+
+| クラス名を選べる人にできること | できないこと |
+| --- | --- |
+| 要素のスタイルを変える、移動する、非表示にする | マークアップを追加する |
+| ポリシーが許可する任意のアドレスから画像を読み込む | スクリプトを実行する |
+| `:has()` などのセレクターを使って、ページに何が含まれているかを知る | そのクラスのルールの外に CSS を書く |
+
+他者が書いた HTML では、この属性を削除するか、自分で選んだクラスだけを許可してください。[DOMPurify](https://github.com/cure53/DOMPurify) では次のように書きます。
+
+```js
+const html = DOMPurify.sanitize(comment, { FORBID_ATTR: ['class', 'style'] })
+```
+
+`backfill` を使わない静的モードでは、ソースにないクラスの CSS は生成されません。そのため、他者のマークアップにできるのは、すでに配信しているクラスの再利用だけです。また、ポリシーに `img-src` を指定すると、クラスから読み込めるアドレスを制限できます。
+
+---
+
+## インストールするパッケージを検証する \{#verify-packages\}
+Master CSS のパッケージは、[GitHub Actions](https://github.com/master-co/css/actions/workflows/release.yml) から [npm provenance](https://docs.npmjs.com/generating-provenance-statements/) 付きで公開しています。provenance は、各パッケージをビルドしたコミットとワークフローを示す署名付きの記録です。Master CSS のパッケージをインストールしたプロジェクトで次のコマンドを実行し、すべてのパッケージの署名を検証します。provenance があるパッケージでは、その provenance も検証します。
+
+```bash
+npm audit signatures
+```
+
+インストールスクリプトを持つ Master CSS のパッケージはありません。ほかの依存関係にも不要であれば、インストールスクリプトを無効にします。
+
+```bash
+npm ci --ignore-scripts
+```
+
+ライセンスの確認や脆弱性スキャナーのために、インストールするパッケージの一覧が必要な場合は、[SBOM](https://docs.npmjs.com/cli/commands/npm-sbom/) を書き出します。
+
+```bash
+npm sbom --sbom-format cyclonedx > sbom.json
+```
+
+ロックファイルをコミットし、Master CSS のパッケージはすべて同じバージョンにそろえてください。
+
+---
+
+## ツールがアクセスできる範囲を把握する \{#tools\}
+パッケージは利用状況のデータを収集しません。CLI、ビルドインテグレーション、ESLint プラグイン、言語サーバーはプロジェクトを読み取りますが、ネットワークリクエストは行いません。`npm create @master/css` はパッケージマネージャーを実行し、パッケージのダウンロードはパッケージマネージャーが行います。
+
+ブラウザーでランタイムがリクエストするのは自身のファイルだけで、リクエスト先は、そのファイルを配信しているアドレスです。
+
+[MCP サーバー](/guide/ai-coding#connect-the-mcp-server)は、コーディングエージェントに一つのプロジェクトフォルダーへのアクセスを許可します。ファイルに書き込むのは、プレビューを行い、その後にファイルが変更されていない場合だけです。プロジェクト内のコードを実行するツールは、`mastercss_contract_check` だけです。実行するのは、依存関係として宣言したパッケージのコントラクトチェッカーです。
+
+---
+
+## セキュリティ審査に回答する \{#security-review\}
+
+| 質問 | 回答 |
+| --- | --- |
+| どこで動作しますか？ | ビルドの中で動作します。`backfill` と、静的モード以外の[レンダリングモード](/guide/rendering-modes)は、サーバー、ブラウザー、またはその両方で動作させることもできます。 |
+| `'unsafe-inline'` と `'unsafe-eval'` なしで動作しますか？ | はい、すべてのモードで動作します。[Content Security Policy](#content-security-policy) を参照してください。 |
+| データの収集や、開発元への通信を行いますか？ | いいえ。[ツールがアクセスできる範囲](#tools)を参照してください。 |
+| パッケージがどこでビルドされたかを確認できますか？ | はい、`npm audit signatures` で確認できます。provenance の形式は [SLSA](https://slsa.dev/spec/v1.0/provenance) に基づいています。 |
+| インストール時にコードが実行されますか？ | いいえ。パッケージにインストールスクリプトはありません。 |
+| ライセンスは何ですか？ | [MIT](https://github.com/master-co/css/blob/main/LICENSE) です。 |
+| SOC 2 や ISO 27001 の認証を受けていますか？ | いいえ。これらは組織とそのサービスを監査するものです。Master CSS は、利用する側の組織やサービスの中で動作するライブラリーです。 |
+| セキュリティ修正が提供されるのはどのバージョンですか？ | 最新リリースです。[セキュリティポリシー](https://github.com/master-co/css/security/policy)を参照してください。 |
+
+---
+
+## 脆弱性を報告する \{#report-a-vulnerability\}
+公開の Issue には書かず、非公開で報告してください。報告先、記載する内容、回答までの期間の目安は、[セキュリティポリシー](https://github.com/master-co/css/security/policy)で説明しています。

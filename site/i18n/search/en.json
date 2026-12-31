@@ -16,6 +16,10 @@
   "/guide/reusing-styles": { "title": "Reusing CSS with tokens, components and mixins" },
   "/guide/route-level-styles": { "title": "Route-level CSS and shared design tokens" },
   "/guide/scanning-and-pruning": { "title": "Class scanning and missing utility classes" },
+  "/guide/security": {
+    "title": "CSS security: Content Security Policy and npm provenance",
+    "description": "Which Content Security Policy each rendering mode needs, how to keep untrusted class names out, and how to verify the npm packages of Master CSS."
+  },
   "/guide/syntax-tutorial": { "title": "CSS class syntax tutorial" },
   "/guide/theme": { "title": "CSS theme variables and design tokens" },
   "/guide/typography": { "title": "CSS typography: text styles and font tokens" },

@@ -2,12 +2,14 @@ import { readLocalizedDocument } from '@master/internal-site/build/localization.
 import { demoCopy } from '@master/internal-site/utils/document-copy.js'
 import { translateSite } from './translations'
 import { deliveryIllustrationMarkdown } from '../content/guide/optimizing-css-delivery/illustrations'
+import { securityIllustration } from '../content/guide/security/illustration'
+import { figureCopy, figureMarkdown } from './figure-copy'
 import { localizedContentFile } from './localized-content'
 import { extractReferenceMdx, portableMarkdown } from '../reference/markdown'
 import { deliveryFlow, deliveryFlowMarkdown } from './delivery-flows'
 import { firstPaintMarkdown, resourceWaterfalls, resourceWaterfallsMarkdown } from './first-paint-examples'
 
-export const deliveryGuideSlugs = ['rendering-modes', 'scanning-and-pruning', 'route-level-styles', 'optimizing-css-delivery'] as const
+export const deliveryGuideSlugs = ['rendering-modes', 'scanning-and-pruning', 'route-level-styles', 'optimizing-css-delivery', 'security'] as const
 
 export async function deliveryGuideContent(siteRoot: string, slug: string, locale = 'en') {
   if (!deliveryGuideSlugs.includes(slug as typeof deliveryGuideSlugs[number])) throw new Error(`Unsupported delivery guide: ${slug}`)
@@ -21,6 +23,7 @@ async function deliveryContent(siteRoot: string, section: string, slug: string, 
   const result = await extractReferenceMdx(file, [], [], {
     overview: 'include',
     component: (name, attributes) => name === 'DeliveryIllustration' ? deliveryIllustrationMarkdown(String(attributes.id)) : name === 'ArticleTOC' ? '' : name === 'DeliveryFlow' ? deliveryFlowMarkdown(String(attributes.name), demoCopy(frontmatter, locale, `DeliveryFlow:${attributes.name}`, deliveryFlow(String(attributes.name))))
+      : name === 'SecurityIllustration' ? figureMarkdown(figureCopy(frontmatter, locale, 'SecurityIllustration', securityIllustration))
       : name === 'ResourceWaterfall' ? resourceWaterfallsMarkdown(demoCopy(frontmatter, locale, 'ResourceWaterfall', resourceWaterfalls), { resources: t('Resources shown'), marker: t('Marker') })
         : name === 'FirstPaintComparison' ? firstPaintMarkdown(t)
           : name === 'ModeImg' ? `![${String(attributes.alt)}](${String(attributes.src)})` : undefined

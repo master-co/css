@@ -1,0 +1,167 @@
+---
+{
+  "title": "ความปลอดภัย",
+  "description": "ใช้ Master CSS ภายใต้ Content Security Policy ที่เข้มงวด กันชื่อคลาสจากแหล่งที่ไม่น่าเชื่อถือไม่ให้เข้ามาในหน้า และตรวจสอบแพ็กเกจที่ติดตั้ง",
+  "category": "การบิลด์และการส่ง CSS",
+  "figures": {
+    "SecurityIllustration": {
+      "title": "ส่วนของนโยบายที่แต่ละโหมดต้องใช้",
+      "alt": "Content Security Policy ที่มีสี่ส่วน ด้านล่างแสดงว่าโหมดสแตติกต้องใช้เพียง style-src 'self' สำหรับไฟล์สไตล์ชีต โหมดพรีเรนเดอร์ต้องใช้ nonce เพิ่ม ส่วน backfill ต้องใช้ script-src และ connect-src เพิ่ม ขณะที่โหมดโปรเกรสซีฟและโหมดรันไทม์ต้องใช้ครบทั้งสี่ส่วน",
+      "caption": "ทุกโหมดโหลดไฟล์สไตล์ชีต ส่วน nonce มีไว้สำหรับเอลิเมนต์ style และการอนุญาตสคริปต์กับการเชื่อมต่อมีไว้สำหรับเอนจินบนเบราว์เซอร์",
+      "description": [
+        {
+          "title": "ไฟล์สไตล์ชีต (style-src 'self')",
+          "text": "ทุกโหมดโหลด CSS ที่ได้จากการบิลด์เป็นไฟล์ โหมดสแตติกไม่ต้องใช้ส่วนอื่นอีก"
+        },
+        {
+          "title": "เอลิเมนต์ style (nonce)",
+          "text": "โหมดพรีเรนเดอร์และโหมดโปรเกรสซีฟใส่ CSS ของหน้าไว้ใน style#master-css ส่วนโหมดรันไทม์สร้างเอลิเมนต์นี้ในเบราว์เซอร์"
+        },
+        {
+          "title": "สคริปต์ของเอนจิน (script-src 'self')",
+          "text": "โหมดโปรเกรสซีฟ โหมดรันไทม์ และ backfill โหลดสคริปต์จาก origin ของคุณเอง"
+        },
+        {
+          "title": "ข้อมูลของเอนจิน (connect-src 'self')",
+          "text": "ทั้งสามแบบข้างต้นดึงโปรแกรมของรันไทม์ และโหมดโปรเกรสซีฟยังโหลดแมนิเฟสต์ไฮเดรชันของหน้าด้วย"
+        }
+      ]
+    }
+  }
+}
+---
+
+import SecurityIllustration from './components/SecurityIllustration.astro'
+
+## ภาพรวม [sr-only] \{#overview\}
+เขียน Content Security Policy ให้เหมาะกับโหมดการเรนเดอร์ที่ใช้ กำหนดว่าหน้าจะยอมรับชื่อคลาสจากใคร และตรวจสอบแพ็กเกจที่ติดตั้ง [ตารางสุดท้าย](#security-review) ตอบคำถามที่พบบ่อยในการตรวจสอบความปลอดภัย
+
+โดยค่าเริ่มต้น Master CSS ทำงานเฉพาะขณะบิลด์ เบราว์เซอร์ได้รับสไตล์ชีตโดยไม่มีสคริปต์ของ Master CSS คู่มือ [โหมดการเรนเดอร์](/guide/rendering-modes) อธิบายโหมดที่ทำงานบนเซิร์ฟเวอร์ของคุณหรือในเบราว์เซอร์ด้วย ซึ่งแต่ละโหมดต้องให้นโยบายของคุณอนุญาตเพิ่มขึ้นอีกเล็กน้อย
+
+---
+
+## อนุญาตสไตล์ของคุณใน Content Security Policy \{#content-security-policy\}
+[Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP) ระบุสคริปต์ สไตล์ และการเชื่อมต่อที่หน้าใช้ได้ ไม่มีโหมดใดต้องใช้ `'unsafe-inline'`, `'unsafe-eval'` หรือ `'wasm-unsafe-eval'`
+
+<SecurityIllustration />
+
+นโยบายของโหมดสแตติกเรียบง่ายที่สุด เพราะ CSS ของโหมดนี้เป็นไฟล์จาก origin ของคุณเอง:
+
+```txt
+Content-Security-Policy: default-src 'self'
+```
+
+ทดสอบนโยบายกับบิลด์สำหรับโปรดักชัน เพราะเซิร์ฟเวอร์สำหรับพัฒนาจะเพิ่มสไตล์และสคริปต์แบบอินไลน์ของตัวเองเข้ามา
+
+### กำหนด nonce ให้หน้า \{#nonce\}
+โหมดพรีเรนเดอร์ โหมดโปรเกรสซีฟ และโหมดรันไทม์ใช้เอลิเมนต์ style ซึ่งต้องมี [nonce](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce) คือค่าสุ่มที่สร้างใหม่ในทุกการตอบกลับ บนเซิร์ฟเวอร์ของคุณเอง ให้ใส่ nonce ค่าเดียวกันทั้งในเฮดเดอร์และใน `renderHTML()`:
+
+```ts name=server.ts
+import { randomBytes } from 'node:crypto'
+import { createServerRenderer } from '@master/css-server'
+import manifest from 'virtual:master-css-manifest'
+
+const renderer = createServerRenderer({ manifest })
+
+export function respond(html: string) {
+  const nonce = randomBytes(16).toString('base64')
+  return new Response(renderer.renderHTML(html, { nonce }).html, {
+    headers: {
+      'content-type': 'text/html; charset=utf-8',
+      'content-security-policy': `default-src 'self'; style-src 'self' 'nonce-${nonce}'`
+    }
+  })
+}
+```
+
+ที่มาของ nonce ขึ้นอยู่กับว่าหน้าเรนเดอร์ด้วยอะไร:
+
+| หน้า | สิ่งที่ต้องทำ |
+| --- | --- |
+| Astro ที่เรนเดอร์เมื่อมีคำขอ | ตั้งค่าเฮดเดอร์ในมิดเดิลแวร์ของคุณ แล้ว Master CSS จะอ่าน nonce จากเฮดเดอร์นั้น |
+| เซิร์ฟเวอร์ของคุณเอง | ส่ง `nonce` ให้ `renderHTML()` หรือส่งให้ [`createHTMLTransformStream()`](/guide/rendering-modes#streaming) เมื่อสตรีมหน้า |
+| Nuxt ที่เรนเดอร์เมื่อมีคำขอ | ใส่ nonce ให้สคริปต์ของคุณ เอลิเมนต์ style จะใช้ nonce ของสคริปต์แรกที่มี nonce |
+| โหมดรันไทม์ | ใส่ nonce ให้สคริปต์ที่โหลดรันไทม์ หรือส่ง nonce ให้ `MasterCSSRuntime.start({ nonce })` |
+| SvelteKit | ใช้โหมดสแตติก เพราะ `kit.csp` จะเพิ่ม nonce ของตัวเองลงใน `style-src` เฉพาะเมื่อ SvelteKit เขียนสไตล์แบบอินไลน์เอง |
+| หน้าใด ๆ ที่บิลด์ไว้ล่วงหน้า เช่น เส้นทางของ Next.js ที่พรีเรนเดอร์ไว้ | ใช้โหมดสแตติก เพราะไฟล์ไม่สามารถมี nonce ใหม่ในทุกการตอบกลับได้ |
+
+[หน้าที่สตรีม](/guide/rendering-modes#streaming) มีสคริปต์สั้น ๆ แบบอินไลน์อยู่ด้วย จึงต้องใส่ nonce ค่าเดียวกันใน `script-src`
+
+[`backfill`](/guide/rendering-modes#backfill) ไม่ต้องใช้ nonce เพราะเพิ่มกฎลงในสไตล์ชีตที่สร้างด้วย JavaScript (constructed stylesheet) แต่เมื่อใช้ร่วมกับโหมดพรีเรนเดอร์ เอลิเมนต์ style ของหน้ายังต้องมี nonce
+
+### บังคับใช้ Trusted Types \{#trusted-types\}
+ทุกโหมดทำงานได้บนหน้าที่ส่ง [`require-trusted-types-for 'script'`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/require-trusted-types-for) และ Master CSS ไม่ได้สร้างนโยบาย Trusted Types จึงไม่มีชื่อที่ต้องเพิ่มใน `trusted-types`
+
+### โหลดไฟล์จาก origin ของคุณเอง \{#own-origin\}
+หากทำได้ ให้เสิร์ฟรันไทม์และโปรแกรมของรันไทม์ด้วยตัวเอง เมื่อทำเช่นนี้ นโยบายไม่ต้องอนุญาตที่อยู่อื่นใด และไม่มีบริษัทอื่นเห็นคำขอของผู้เข้าชม หากใช้ [CDN](/guide/installation#cdn) ให้ระบุเวอร์ชันที่แน่นอนใน URL และอนุญาต CDN นั้นสำหรับสคริปต์ สไตล์ และการเชื่อมต่อ
+
+---
+
+## กำหนดว่าจะยอมรับชื่อคลาสจากใคร \{#untrusted-class-names\}
+เซิร์ฟเวอร์ รันไทม์ และ `backfill` เปลี่ยนทุกชื่อคลาสที่พบให้เป็น CSS ดังนั้น `class` ในความคิดเห็น ฟิลด์ของ CMS หรือข้อความแชทจึงมีความสามารถเทียบเท่า `style`:
+
+| สิ่งที่ผู้กำหนดชื่อคลาสทำได้ | สิ่งที่ทำไม่ได้ |
+| --- | --- |
+| จัดสไตล์ ย้าย และซ่อนเอลิเมนต์ | เพิ่มมาร์กอัป |
+| โหลดรูปภาพจากที่อยู่ใดก็ได้ที่นโยบายของคุณอนุญาต | รันสคริปต์ |
+| สืบหาว่าหน้ามีอะไรอยู่บ้างด้วยซีเล็กเตอร์อย่าง `:has()` | เขียน CSS นอกกฎของคลาสนั้น |
+
+ลบแอตทริบิวต์นี้ออกจาก HTML ที่ผู้อื่นเขียน หรืออนุญาตเฉพาะคลาสที่คุณเลือกไว้ ตัวอย่างต่อไปนี้ใช้ [DOMPurify](https://github.com/cure53/DOMPurify):
+
+```js
+const html = DOMPurify.sanitize(comment, { FORBID_ATTR: ['class', 'style'] })
+```
+
+ในโหมดสแตติกที่ไม่ใช้ `backfill` คลาสที่ไม่อยู่ในซอร์สของคุณจะไม่มี CSS มาร์กอัปของผู้อื่นจึงใช้ซ้ำได้เฉพาะคลาสที่คุณส่ง CSS ไปอยู่แล้ว นอกจากนี้ `img-src` ในนโยบายของคุณยังจำกัดที่อยู่ที่คลาสโหลดรูปภาพได้ด้วย
+
+---
+
+## ตรวจสอบแพ็กเกจที่ติดตั้ง \{#verify-packages\}
+แพ็กเกจ Master CSS เผยแพร่จาก [GitHub Actions](https://github.com/master-co/css/actions/workflows/release.yml) พร้อม [npm provenance](https://docs.npmjs.com/generating-provenance-statements/) ซึ่งเป็นบันทึกที่มีลายเซ็นดิจิทัลและระบุคอมมิตกับเวิร์กโฟลว์ที่บิลด์แต่ละแพ็กเกจ ในโปรเจกต์ที่ติดตั้งแพ็กเกจเหล่านี้แล้ว ให้ตรวจสอบลายเซ็นของทุกแพ็กเกจ และตรวจสอบข้อมูลที่มา (provenance) ของแพ็กเกจที่มีข้อมูลนี้:
+
+```bash
+npm audit signatures
+```
+
+ไม่มีแพ็กเกจ Master CSS ใดที่มีสคริปต์ติดตั้ง (install script) หากดีเพนเดนซีอื่นของคุณไม่ต้องใช้สคริปต์ติดตั้งเช่นกัน ให้ปิดการทำงานของสคริปต์ติดตั้ง:
+
+```bash
+npm ci --ignore-scripts
+```
+
+หากต้องการรายการสิ่งที่ติดตั้งเพื่อตรวจสอบสัญญาอนุญาตหรือใช้กับเครื่องมือสแกนช่องโหว่ ให้สร้าง [SBOM](https://docs.npmjs.com/cli/commands/npm-sbom/):
+
+```bash
+npm sbom --sbom-format cyclonedx > sbom.json
+```
+
+คอมมิต lockfile ของคุณ และใช้แพ็กเกจ Master CSS เวอร์ชันเดียวกันทั้งหมด
+
+---
+
+## ดูว่าเครื่องมือเข้าถึงอะไรได้บ้าง \{#tools\}
+แพ็กเกจเหล่านี้ไม่เก็บข้อมูลการใช้งาน ทั้ง CLI, อินทิเกรชันสำหรับบิลด์, ปลั๊กอิน ESLint และ language server ต่างอ่านโปรเจกต์ของคุณโดยไม่ส่งคำขอเครือข่าย ส่วน `npm create @master/css` เรียกใช้ตัวจัดการแพ็กเกจของคุณ ซึ่งจะดาวน์โหลดแพ็กเกจ
+
+ในเบราว์เซอร์ รันไทม์ขอเฉพาะไฟล์ของตัวเองจากที่อยู่ที่คุณใช้เสิร์ฟไฟล์เหล่านั้น
+
+[เซิร์ฟเวอร์ MCP](/guide/ai-coding#connect-the-mcp-server) ให้เอเจนต์เขียนโค้ดเข้าถึงโฟลเดอร์โปรเจกต์ได้หนึ่งโฟลเดอร์ เซิร์ฟเวอร์นี้เขียนไฟล์หลังสร้างพรีวิวแล้วเท่านั้น และเขียนเฉพาะเมื่อไฟล์ไม่ได้เปลี่ยนไปหลังสร้างพรีวิว มีเครื่องมือหนึ่งตัวที่รันโค้ดจากโปรเจกต์ของคุณ คือ `mastercss_contract_check` ซึ่งรันตัวตรวจข้อตกลง (contract checker) ของแพ็กเกจที่คุณประกาศเป็นดีเพนเดนซี
+
+---
+
+## ตอบคำถามในการตรวจสอบความปลอดภัย \{#security-review\}
+
+| คำถาม | คำตอบ |
+| --- | --- |
+| Master CSS ทำงานที่ใด | ในขั้นตอนการบิลด์ของคุณ ส่วน `backfill` และ [โหมดการเรนเดอร์](/guide/rendering-modes) อื่นนอกจากโหมดสแตติกยังทำงานบนเซิร์ฟเวอร์ของคุณ ในเบราว์เซอร์ หรือทั้งสองที่ได้ด้วย |
+| ทำงานได้โดยไม่ใช้ `'unsafe-inline'` และ `'unsafe-eval'` หรือไม่ | ได้ ในทุกโหมด ดู [Content Security Policy](#content-security-policy) |
+| เก็บข้อมูลหรือส่งข้อมูลกลับไปยังผู้พัฒนาหรือไม่ | ไม่เก็บและไม่ส่ง ดู [สิ่งที่เครื่องมือเข้าถึงได้](#tools) |
+| ตรวจสอบได้หรือไม่ว่าแพ็กเกจบิลด์ที่ใด | ได้ ด้วย `npm audit signatures` ข้อมูลที่มา (provenance) ใช้รูปแบบของ [SLSA](https://slsa.dev/spec/v1.0/provenance) |
+| การติดตั้งทำให้มีการรันโค้ดหรือไม่ | ไม่ แพ็กเกจเหล่านี้ไม่มีสคริปต์ติดตั้ง |
+| ใช้สัญญาอนุญาตใด | [MIT](https://github.com/master-co/css/blob/main/LICENSE) |
+| ได้รับการรับรอง SOC 2 หรือ ISO 27001 หรือไม่ | ไม่ได้รับ การรับรองเหล่านี้ตรวจประเมินองค์กรและบริการขององค์กร ส่วน Master CSS เป็นไลบรารีที่ทำงานอยู่ในองค์กรและบริการของคุณ |
+| เวอร์ชันใดได้รับการแก้ไขด้านความปลอดภัย | รีลีสล่าสุด ดู [นโยบายความปลอดภัย](https://github.com/master-co/css/security/policy) |
+
+---
+
+## รายงานช่องโหว่ \{#report-a-vulnerability\}
+รายงานช่องโหว่เป็นการส่วนตัว อย่าเปิดเป็น issue สาธารณะ [นโยบายความปลอดภัย](https://github.com/master-co/css/security/policy) อธิบายว่าต้องส่งรายงานไปที่ใด ต้องให้ข้อมูลอะไรบ้าง และคาดว่าจะได้รับคำตอบเมื่อใด

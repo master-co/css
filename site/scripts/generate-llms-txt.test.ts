@@ -828,7 +828,7 @@ test('Guide ownership keeps authoring discoverable and pruning at one workflow o
   assert.deepEqual(ordered, expected.map(slug => `/guide/${slug}`))
   assert.equal(authoring.entries.find(entry => entry.url.endsWith('/scanning-and-pruning'))?.title, 'Scanning class names')
   const build = sections.find(section => section.id === 'build-and-delivery')!
-  assert.deepEqual(build.entries.map(entry => entry.url), ['/guide/optimizing-css-delivery'])
+  assert.deepEqual(build.entries.map(entry => entry.url), ['/guide/optimizing-css-delivery', '/guide/security'])
   const scanning = await deliveryGuideContent(root, 'scanning-and-pruning')
   const delivery = await deliveryGuideContent(root, 'optimizing-css-delivery')
   for (const [oldAnchor, target] of [

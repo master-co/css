@@ -234,7 +234,7 @@ export async function render() {
 }
 ```
 
-第一个 style 元素位于 `<head>` 的末尾。之后每个 style 元素后面都有一小段脚本，将它移到 `<head>`，因此 React 水合时看到的仍是自己渲染的标记。使用 Content Security Policy 时，请传入该响应的 nonce：`createHTMLTransformStream({ nonce })`。
+第一个 style 元素位于 `<head>` 的末尾。之后每个 style 元素后面都有一小段脚本，将它移到 `<head>`，因此 React 水合时看到的仍是自己渲染的标记。使用[内容安全策略](/guide/security#content-security-policy)时，请传入该响应的 nonce：`createHTMLTransformStream({ nonce })`。
 
 在不支持 Node.js 原生插件的宿主上，例如 Cloudflare Workers，不使用渲染器：从 `@master/css-server/edge` 导入 `createHTMLTransformStream`，并为每个响应调用 `createHTMLTransformStream({ program })`，其中 `program` 来自 `virtual:master-css-program`。
 
@@ -457,6 +457,6 @@ cssRuntime.ensureClassRules(['grid', 'gap-md'])
 请一同测量运行时 JavaScript、程序交付、初始化、DOM 观察与 CSSOM 处理。仅看压缩后 JavaScript 大小无法说明交互成本。测量结果与条件请参阅[基准测试](/benchmarks)。
 
 ### 用户生成的标记 \{#user-generated-markup\}
-运行时或 `backfill` 观察到的，以及服务器渲染的每个类名都会成为 CSS，因此 `class` 属性与 `style` 属性一样强大，包括原生声明、`url()` 以及 `:has()` 等选择器。页面渲染他人编写的标记，例如评论、CMS 富文本或聊天消息时，HTML 清理器应像处理 `style` 一样处理 `class`：移除，或只允许自行选择的类名。仅转义属性值并不足够，因为类名本身就是输入。
+运行时或 `backfill` 观察到的，以及服务器渲染的每个类名都会成为 CSS，因此 `class` 属性与 `style` 属性一样强大，包括原生声明、`url()` 以及 `:has()` 等选择器。页面渲染他人编写的标记，例如评论、CMS 富文本或聊天消息时，HTML 清理器应像处理 `style` 一样处理 `class`：移除，或只允许自行选择的类名。仅转义属性值并不足够，因为类名本身就是输入。[安全](/guide/security#untrusted-class-names)指南列出了类名能做什么，以及如何移除类名。
 
 运行时状态、交付产物、自定义启动入口与引擎宿主，请参阅 [runtime](/reference/packages#css-runtime)、[server](/reference/packages#css-server) 与 [engine](/reference/packages#css) 软件包。

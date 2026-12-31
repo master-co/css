@@ -1,0 +1,167 @@
+---
+{
+  "title": "安全性",
+  "description": "在嚴格的 Content Security Policy 下執行 Master CSS，把不受信任的類別名稱擋在頁面之外，並驗證你安裝的套件。",
+  "category": "建置與交付",
+  "figures": {
+    "SecurityIllustration": {
+      "title": "各模式需要政策的哪些部分",
+      "alt": "一份分成四個部分的 Content Security Policy。下方列出各模式：static 只需要 style-src 'self'，用來載入樣式表檔案；prerender 還需要 nonce；backfill 除了 style-src 'self'，還需要 script-src 與 connect-src；progressive 與 runtime 四個部分都需要。",
+      "caption": "每種模式都會載入樣式表檔案。nonce 用於 style 元素，指令碼與連線則用於瀏覽器中的引擎。",
+      "description": [
+        {
+          "title": "樣式表檔案（Stylesheet file）：style-src 'self'",
+          "text": "每種模式都會從檔案載入建置產生的 CSS。static 模式不需要其他項目。"
+        },
+        {
+          "title": "style 元素（Style element）：nonce",
+          "text": "prerender 與 progressive 模式把頁面的 CSS 放在 style#master-css。runtime 模式則在瀏覽器中建立這個元素。"
+        },
+        {
+          "title": "引擎指令碼（Engine script）：script-src 'self'",
+          "text": "backfill、progressive 與 runtime 模式會從你自己的來源載入指令碼。"
+        },
+        {
+          "title": "引擎資料（Engine data）：connect-src 'self'",
+          "text": "這三種模式也會擷取執行階段程式。progressive 模式還會載入頁面的 hydration manifest。"
+        }
+      ]
+    }
+  }
+}
+---
+
+import SecurityIllustration from './components/SecurityIllustration.astro'
+
+## 概覽 [sr-only] \{#overview\}
+撰寫符合渲染模式的 Content Security Policy，決定頁面接受誰提供的類別名稱，並驗證你安裝的套件。[最後一張表](#security-review)回答安全審查的常見問題。
+
+Master CSS 預設只在建置時執行，瀏覽器會收到樣式表，不會收到 Master CSS 的指令碼。[渲染模式](/guide/rendering-modes)介紹還會在伺服器或瀏覽器中運作的模式，每一種都需要政策多允許一些項目。
+
+---
+
+## 在 Content Security Policy 中允許你的樣式 \{#content-security-policy\}
+[Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP)（CSP，內容安全政策）列出頁面可以使用的指令碼、樣式與連線。沒有任何模式需要 `'unsafe-inline'`、`'unsafe-eval'` 或 `'wasm-unsafe-eval'`。
+
+<SecurityIllustration />
+
+靜態（static）模式最容易放行，因為它的 CSS 就是你自己來源（origin）上的檔案：
+
+```txt
+Content-Security-Policy: default-src 'self'
+```
+
+請以正式建置的結果測試政策。開發伺服器會自行加入行內樣式與指令碼。
+
+### 為頁面提供 nonce \{#nonce\}
+預先渲染（prerender）、漸進式（progressive）與執行階段（runtime）模式會使用 style 元素，這個元素需要 [nonce](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce)，也就是每次回應都重新產生的隨機值。在自己的伺服器上，請將同一個 nonce 放入標頭，並傳給 `renderHTML()`：
+
+```ts name=server.ts
+import { randomBytes } from 'node:crypto'
+import { createServerRenderer } from '@master/css-server'
+import manifest from 'virtual:master-css-manifest'
+
+const renderer = createServerRenderer({ manifest })
+
+export function respond(html: string) {
+  const nonce = randomBytes(16).toString('base64')
+  return new Response(renderer.renderHTML(html, { nonce }).html, {
+    headers: {
+      'content-type': 'text/html; charset=utf-8',
+      'content-security-policy': `default-src 'self'; style-src 'self' 'nonce-${nonce}'`
+    }
+  })
+}
+```
+
+nonce 從哪裡來，取決於由什麼渲染頁面：
+
+| 頁面 | 做法 |
+| --- | --- |
+| 隨需渲染的 Astro 頁面 | 在中介軟體中設定標頭，Master CSS 會從標頭讀取 nonce。 |
+| 你自己的伺服器 | 將 `nonce` 傳給 `renderHTML()`；採用串流輸出時，則傳給 [`createHTMLTransformStream()`](/guide/rendering-modes#streaming)。 |
+| 隨需渲染的 Nuxt 頁面 | 在你的指令碼加上 nonce。style 元素會採用第一個帶有 nonce 的指令碼所用的值。 |
+| 執行階段模式 | 在載入執行階段的指令碼加上 nonce，或將它傳給 `MasterCSSRuntime.start({ nonce })`。 |
+| SvelteKit | 使用靜態模式。只有 SvelteKit 自己寫入行內樣式時，`kit.csp` 才會將它的 nonce 加入 `style-src`。 |
+| 任何事先建置的頁面，例如預先渲染的 Next.js 路由 | 使用靜態模式。檔案無法在每次回應時帶入新的 nonce。 |
+
+[串流輸出的頁面](/guide/rendering-modes#streaming)還包含小段的行內指令碼，因此也請將同一個 nonce 加入 `script-src`。
+
+[Backfill](/guide/rendering-modes#backfill) 不需要 nonce，因為它會將規則加入以 JavaScript 建構的樣式表（constructed stylesheet）。若搭配預先渲染模式，頁面本身的 style 元素仍需要 nonce。
+
+### 要求使用 Trusted Types \{#trusted-types\}
+每種模式都能在送出 [`require-trusted-types-for 'script'`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/require-trusted-types-for) 的頁面上運作。Master CSS 不會建立 Trusted Types 政策，因此不需要在 `trusted-types` 加入任何名稱。
+
+### 從自己的來源載入檔案 \{#own-origin\}
+可以的話，請從自己的伺服器提供執行階段及其程式。這樣政策就不必允許其他位址，其他公司也看不到訪客的請求。若使用 [CDN](/guide/installation#cdn)，請在網址中寫出確切版本，並將該 CDN 加入指令碼、樣式與連線的允許來源。
+
+---
+
+## 決定接受誰提供的類別名稱 \{#untrusted-class-names\}
+伺服器、執行階段與 backfill 會將看到的每個類別名稱轉成 CSS。因此，在留言、CMS 欄位或聊天訊息中，`class` 與 `style` 一樣強大：
+
+| 能選擇類別名稱的人可以 | 但不能 |
+| --- | --- |
+| 設定元素的樣式、移動與隱藏元素 | 加入標記 |
+| 從政策允許的任何位址載入圖片 | 執行指令碼 |
+| 透過 `:has()` 等選擇器得知頁面包含哪些內容 | 在該類別的規則之外撰寫 CSS |
+
+請從他人撰寫的 HTML 中移除這個屬性，或只允許你挑選的類別。使用 [DOMPurify](https://github.com/cure53/DOMPurify) 時：
+
+```js
+const html = DOMPurify.sanitize(comment, { FORBID_ATTR: ['class', 'style'] })
+```
+
+在未啟用 backfill 的靜態模式中，原始碼裡沒有的類別不會產生 CSS，因此他人的標記只能重用你已經傳遞的類別。在政策中設定 `img-src`，也能限制類別可以從哪些位址載入圖片。
+
+---
+
+## 驗證你安裝的套件 \{#verify-packages\}
+Master CSS 套件從 [GitHub Actions](https://github.com/master-co/css/actions/workflows/release.yml) 發布，並附上 [npm provenance](https://docs.npmjs.com/generating-provenance-statements/)（來源證明），也就是經過簽署的紀錄，載明每個套件由哪個 commit 與工作流程建置。在已安裝這些套件的專案中，檢查每個套件的簽章；若套件附有來源證明，也一併檢查：
+
+```bash
+npm audit signatures
+```
+
+Master CSS 的套件都沒有安裝指令碼。如果其他相依套件也都不需要，請停用安裝指令碼：
+
+```bash
+npm ci --ignore-scripts
+```
+
+若要列出安裝的內容，供授權審查或漏洞掃描工具使用，請輸出 [SBOM](https://docs.npmjs.com/cli/commands/npm-sbom/)（軟體物料清單）：
+
+```bash
+npm sbom --sbom-format cyclonedx > sbom.json
+```
+
+請提交 lockfile，並讓所有 Master CSS 套件維持相同版本。
+
+---
+
+## 了解工具能存取什麼 \{#tools\}
+這些套件不會收集使用資料。CLI、建置整合、ESLint 外掛與語言伺服器會讀取你的專案，不會發出網路請求。`npm create @master/css` 會執行你的套件管理工具，由它下載套件。
+
+在瀏覽器中，執行階段只會請求自己的檔案，位址就是你提供這些檔案的位置。
+
+[MCP 伺服器](/guide/ai-coding#connect-the-mcp-server)讓程式開發代理存取一個專案資料夾。它只會在預覽之後寫入檔案；如果檔案在預覽後有變更，就不會寫入。其中一項工具 `mastercss_contract_check` 會執行專案中的程式碼，也就是你宣告的相依套件所提供的契約檢查器。
+
+---
+
+## 回答安全審查 \{#security-review\}
+
+| 問題 | 回答 |
+| --- | --- |
+| 它在哪裡執行？ | 在你的建置流程中。Backfill 與靜態以外的[渲染模式](/guide/rendering-modes)也可以在你的伺服器、瀏覽器，或同時在兩者中執行。 |
+| 沒有 `'unsafe-inline'` 與 `'unsafe-eval'` 也能運作嗎？ | 可以，所有模式都可以。請參閱 [Content Security Policy](#content-security-policy)。 |
+| 它會收集資料或對外回傳資料嗎？ | 不會。請參閱[工具能存取什麼](#tools)。 |
+| 我們能查證套件在哪裡建置嗎？ | 可以，使用 `npm audit signatures`。來源證明採用 [SLSA](https://slsa.dev/spec/v1.0/provenance) 的格式。 |
+| 安裝時會執行程式碼嗎？ | 不會。這些套件沒有安裝指令碼。 |
+| 採用什麼授權？ | [MIT](https://github.com/master-co/css/blob/main/LICENSE)。 |
+| 是否通過 SOC 2 或 ISO 27001 認證？ | 沒有。這些稽核的對象是組織及其服務，而 Master CSS 是在你的組織與服務中執行的函式庫。 |
+| 哪些版本會收到安全性修正？ | 最新版本。請參閱[安全政策](https://github.com/master-co/css/security/policy)。 |
+
+---
+
+## 回報漏洞 \{#report-a-vulnerability\}
+請私下回報，不要開公開的 issue。[安全政策](https://github.com/master-co/css/security/policy)說明該向哪裡回報、應包含哪些內容，以及預計何時會收到回覆。

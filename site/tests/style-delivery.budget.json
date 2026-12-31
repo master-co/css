@@ -310,6 +310,13 @@
       "brotli": 32425,
       "inlineBytes": 1802
     },
+    "/guide/security": {
+      "files": 26,
+      "depth": 1,
+      "gzip": 42035,
+      "brotli": 36033,
+      "inlineBytes": 1883
+    },
     "/guide/syntax-tutorial": {
       "files": 32,
       "depth": 1,

@@ -234,7 +234,7 @@ export async function render() {
 }
 ```
 
-第一個 style 元素位於 `<head>` 的結尾。之後每個 style 元素後面都有一小段指令碼，將它移到 `<head>`，因此 React hydration 時看到的仍是自己渲染的標記。使用 Content Security Policy 時，請傳入該回應的 nonce：`createHTMLTransformStream({ nonce })`。
+第一個 style 元素位於 `<head>` 的結尾。之後每個 style 元素後面都有一小段指令碼，將它移到 `<head>`，因此 React hydration 時看到的仍是自己渲染的標記。使用 [Content Security Policy](/guide/security#content-security-policy) 時，請傳入該回應的 nonce：`createHTMLTransformStream({ nonce })`。
 
 在不支援 Node.js 原生附加元件的主機上，例如 Cloudflare Workers，不使用渲染器：從 `@master/css-server/edge` 匯入 `createHTMLTransformStream`，並為每個回應呼叫 `createHTMLTransformStream({ program })`，其中 `program` 來自 `virtual:master-css-program`。
 
@@ -457,6 +457,6 @@ cssRuntime.ensureClassRules(['grid', 'gap-md'])
 請一起測量執行階段 JavaScript、程式傳遞、初始化、DOM 觀察與 CSSOM 處理。單看壓縮後 JavaScript 大小，無法說明互動成本。測量結果與條件請參閱[基準測試](/benchmarks)。
 
 ### 使用者產生的標記 \{#user-generated-markup\}
-執行階段或 `backfill` 觀察到的，以及伺服器渲染的每個類別都會成為 CSS，因此 `class` 屬性與 `style` 屬性一樣強大，包含原生宣告、`url()` 及 `:has()` 等選擇器。頁面渲染他人撰寫的標記，例如留言、CMS 豐富文字或聊天訊息時，HTML 淨化器應以處理 `style` 的方式處理 `class`：移除，或只允許自行挑選的類別。只跳脫屬性值並不足夠，因為類別名稱本身就是輸入。
+執行階段或 `backfill` 觀察到的，以及伺服器渲染的每個類別都會成為 CSS，因此 `class` 屬性與 `style` 屬性一樣強大，包含原生宣告、`url()` 及 `:has()` 等選擇器。頁面渲染他人撰寫的標記，例如留言、CMS 豐富文字或聊天訊息時，HTML 淨化器應以處理 `style` 的方式處理 `class`：移除，或只允許自行挑選的類別。只跳脫屬性值並不足夠，因為類別名稱本身就是輸入。[安全性](/guide/security#untrusted-class-names)列出類別名稱能做到哪些事，以及如何移除它。
 
 執行階段狀態、傳遞產物、自訂啟動進入點與引擎主機，請參閱 [執行階段](/reference/packages#css-runtime)、[server](/reference/packages#css-server) 與 [engine](/reference/packages#css) 套件。

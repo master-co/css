@@ -16,6 +16,10 @@
   "/guide/reusing-styles": { "title": "用令牌、组件与混入复用 CSS" },
   "/guide/route-level-styles": { "title": "路由级 CSS 与共享设计令牌" },
   "/guide/scanning-and-pruning": { "title": "类名扫描与缺失的工具类" },
+  "/guide/security": {
+    "title": "CSS 安全：内容安全策略（CSP）与 npm 来源证明",
+    "description": "各渲染模式需要怎样的 Content Security Policy，如何防止不可信的类名进入页面，以及如何验证 Master CSS 的 npm 软件包。"
+  },
   "/guide/syntax-tutorial": { "title": "CSS 类语法教程" },
   "/guide/theme": { "title": "CSS 主题变量与设计令牌" },
   "/guide/typography": { "title": "CSS 排版：文本样式与字体令牌" },

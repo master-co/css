@@ -16,6 +16,10 @@
   "/guide/reusing-styles": { "title": "以 token、元件與 mixin 重用 CSS" },
   "/guide/route-level-styles": { "title": "路由層級 CSS 與共用設計 token" },
   "/guide/scanning-and-pruning": { "title": "Class 名稱掃描與缺少的 utility class" },
+  "/guide/security": {
+    "title": "CSS 安全性：Content Security Policy（CSP）與 npm provenance",
+    "description": "了解各渲染模式需要怎樣的 Content Security Policy、何時需要 nonce、如何擋下不受信任的 class 名稱，以及如何驗證 Master CSS 的 npm 套件。"
+  },
   "/guide/syntax-tutorial": { "title": "CSS class 語法教學" },
   "/guide/theme": { "title": "CSS 主題變數與設計 token" },
   "/guide/typography": { "title": "CSS 排版：文字樣式與字型 token" },

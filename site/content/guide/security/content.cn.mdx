@@ -1,0 +1,167 @@
+---
+{
+  "title": "安全",
+  "description": "在严格的内容安全策略下运行 Master CSS，防止不可信的类名进入页面，并验证安装的软件包。",
+  "category": "构建与交付",
+  "figures": {
+    "SecurityIllustration": {
+      "title": "各模式需要策略中的哪些部分",
+      "alt": "一条内容安全策略，分为四个部分。策略下方列出各模式：静态模式只需要 style-src 'self' 来加载样式表文件；预渲染还需要 nonce；backfill 还需要 script-src 和 connect-src；渐进式和运行时模式四个部分都需要。",
+      "caption": "所有模式都会加载样式表文件。nonce 供 style 元素使用，脚本和连接供浏览器中的引擎使用。",
+      "description": [
+        {
+          "title": "样式表文件（Stylesheet file），style-src 'self'",
+          "text": "所有模式都从文件加载构建生成的 CSS。静态模式不需要其他部分。"
+        },
+        {
+          "title": "style 元素（Style element），nonce",
+          "text": "预渲染和渐进式模式把页面的 CSS 放在 style#master-css 中。运行时模式则在浏览器中创建该元素。"
+        },
+        {
+          "title": "引擎脚本（Engine script），script-src 'self'",
+          "text": "backfill、渐进式和运行时模式会从你自己的源加载一个脚本。"
+        },
+        {
+          "title": "引擎数据（Engine data），connect-src 'self'",
+          "text": "上述三种模式都会获取运行时程序。渐进式模式还会加载页面的水合清单。"
+        }
+      ]
+    }
+  }
+}
+---
+
+import SecurityIllustration from './components/SecurityIllustration.astro'
+
+## 概览 [sr-only] \{#overview\}
+编写与渲染模式相匹配的内容安全策略（Content Security Policy，CSP），决定页面接受谁写的类名，并验证安装的软件包。[最后一张表](#security-review)解答安全评审中的常见问题。
+
+默认情况下，Master CSS 只在构建时运行。浏览器会收到一份样式表，不会收到 Master CSS 的脚本。[渲染模式](/guide/rendering-modes)介绍了还会在服务器或浏览器中运行的模式，每一种对策略的要求都会稍多一些。
+
+---
+
+## 在内容安全策略中放行样式 \{#content-security-policy\}
+[内容安全策略](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP)列出页面可以使用的脚本、样式和连接。所有模式都不需要 `'unsafe-inline'`、`'unsafe-eval'` 或 `'wasm-unsafe-eval'`。
+
+<SecurityIllustration />
+
+静态模式最容易放行，因为它的 CSS 就是你自己的源（origin）上的一个文件：
+
+```txt
+Content-Security-Policy: default-src 'self'
+```
+
+请在生产构建上测试策略。开发服务器会自行添加内联样式和脚本。
+
+### 为页面提供 nonce \{#nonce\}
+预渲染、渐进式和运行时模式会使用 style 元素，该元素需要 [nonce](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce)，也就是每次响应都会重新生成的随机值。在自己的服务器上，请在响应头和 `renderHTML()` 中使用同一个 nonce：
+
+```ts name=server.ts
+import { randomBytes } from 'node:crypto'
+import { createServerRenderer } from '@master/css-server'
+import manifest from 'virtual:master-css-manifest'
+
+const renderer = createServerRenderer({ manifest })
+
+export function respond(html: string) {
+  const nonce = randomBytes(16).toString('base64')
+  return new Response(renderer.renderHTML(html, { nonce }).html, {
+    headers: {
+      'content-type': 'text/html; charset=utf-8',
+      'content-security-policy': `default-src 'self'; style-src 'self' 'nonce-${nonce}'`
+    }
+  })
+}
+```
+
+nonce 的来源取决于页面由什么渲染：
+
+| 页面 | 处理方式 |
+| --- | --- |
+| 按需渲染的 Astro 页面 | 在中间件中设置该响应头，Master CSS 会从中读取 nonce。 |
+| 自己的服务器 | 把 `nonce` 传给 `renderHTML()`；流式输出时，则传给 [`createHTMLTransformStream()`](/guide/rendering-modes#streaming)。 |
+| 按需渲染的 Nuxt 页面 | 为你的脚本加上 nonce。style 元素会沿用第一个带有 nonce 的脚本的值。 |
+| 运行时模式 | 为加载运行时的脚本加上 nonce，或把它传给 `MasterCSSRuntime.start({ nonce })`。 |
+| SvelteKit | 使用静态模式。只有在 SvelteKit 自己写入内联样式时，`kit.csp` 才会把它的 nonce 加到 `style-src` 中。 |
+| 任何提前构建的页面，例如预渲染的 Next.js 路由 | 使用静态模式。文件无法在每次响应中带上新的 nonce。 |
+
+[流式页面](/guide/rendering-modes#streaming)还包含一些小段内联脚本，因此请在 `script-src` 中加入同一个 nonce。
+
+[Backfill](/guide/rendering-modes#backfill) 不需要 nonce，因为它把规则添加到由脚本构造的样式表（constructed stylesheet）中。如果与预渲染模式搭配使用，页面自身的 style 元素仍然需要 nonce。
+
+### 要求使用 Trusted Types \{#trusted-types\}
+页面发送 [`require-trusted-types-for 'script'`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/require-trusted-types-for) 时，所有模式都能正常工作。Master CSS 不会创建 Trusted Types 策略，因此无需在 `trusted-types` 中添加任何名称。
+
+### 从自己的源加载文件 \{#own-origin\}
+条件允许时，请自行托管运行时及其程序。这样策略无需放行其他地址，其他公司也看不到访客的请求。如果使用 [CDN](/guide/installation#cdn)，请在 URL 中写明确切的版本号，并在策略中为脚本、样式和连接放行该 CDN。
+
+---
+
+## 决定接受谁写的类名 \{#untrusted-class-names\}
+服务器、运行时和 backfill 会把遇到的每个类名都转换为 CSS。因此，在评论、CMS 字段或聊天消息中，`class` 与 `style` 一样强大：
+
+| 能决定类名的人可以 | 但不能 |
+| --- | --- |
+| 设置元素的样式，移动或隐藏元素 | 添加标记 |
+| 从策略允许的任何地址加载图片 | 运行脚本 |
+| 借助 `:has()` 等选择器探知页面包含的内容 | 在该类的规则之外编写 CSS |
+
+请从他人编写的 HTML 中移除该属性，或只允许你选定的类名。使用 [DOMPurify](https://github.com/cure53/DOMPurify) 时：
+
+```js
+const html = DOMPurify.sanitize(comment, { FORBID_ATTR: ['class', 'style'] })
+```
+
+在未启用 backfill 的静态模式中，源代码中没有的类名不会生成 CSS，因此他人编写的标记只能复用你已经交付的类。策略中的 `img-src` 还会限制类可以加载哪些地址。
+
+---
+
+## 验证安装的软件包 \{#verify-packages\}
+Master CSS 软件包通过 [GitHub Actions](https://github.com/master-co/css/actions/workflows/release.yml) 发布，并附带 [npm 来源证明（provenance）](https://docs.npmjs.com/generating-provenance-statements/)。这是一份经过签名的记录，说明每个软件包由哪个提交和哪个工作流构建。在已安装这些软件包的项目中，请检查每个软件包的签名；对于附有来源证明的软件包，还要检查其来源证明：
+
+```bash
+npm audit signatures
+```
+
+Master CSS 的所有软件包都没有安装脚本。如果你的其他依赖也都不需要，请禁用安装脚本：
+
+```bash
+npm ci --ignore-scripts
+```
+
+要列出安装的内容，供许可证审查或漏洞扫描工具使用，请生成 [SBOM](https://docs.npmjs.com/cli/commands/npm-sbom/)（软件物料清单）：
+
+```bash
+npm sbom --sbom-format cyclonedx > sbom.json
+```
+
+请将锁文件提交到代码仓库，并让所有 Master CSS 软件包保持相同版本。
+
+---
+
+## 了解工具能访问什么 \{#tools\}
+这些软件包不收集任何使用数据。CLI、构建集成、ESLint 插件和语言服务器会读取你的项目，但不会发起网络请求。`npm create @master/css` 会运行你的包管理器，由包管理器下载软件包。
+
+在浏览器中，运行时只请求它自己的文件，请求的地址就是你提供这些文件的地址。
+
+[MCP 服务器](/guide/ai-coding#connect-the-mcp-server)让编程代理可以访问一个项目文件夹。它只会在预览之后写入文件，前提是文件在预览后没有变化。其中一个工具 `mastercss_contract_check` 会运行项目中的代码，也就是你声明为依赖的软件包所提供的契约检查器。
+
+---
+
+## 回答安全评审 \{#security-review\}
+
+| 问题 | 回答 |
+| --- | --- |
+| 它在哪里运行？ | 在你的构建过程中。backfill 以及静态模式以外的[渲染模式](/guide/rendering-modes)也可以在你的服务器上、浏览器中或同时在两者中运行。 |
+| 不使用 `'unsafe-inline'` 和 `'unsafe-eval'` 能正常工作吗？ | 能，所有模式都可以。请参阅[内容安全策略](#content-security-policy)。 |
+| 它会收集或回传数据吗？ | 不会。请参阅[工具能访问什么](#tools)。 |
+| 能核实软件包是在哪里构建的吗？ | 能，使用 `npm audit signatures`。来源证明采用 [SLSA](https://slsa.dev/spec/v1.0/provenance) 格式。 |
+| 安装时会运行代码吗？ | 不会。这些软件包没有安装脚本。 |
+| 采用什么许可证？ | [MIT](https://github.com/master-co/css/blob/main/LICENSE)。 |
+| 它是否通过了 SOC 2 或 ISO 27001 认证？ | 没有。这两项审核针对的是组织及其服务，而 Master CSS 是在你的组织和服务中运行的库。 |
+| 哪些版本会获得安全修复？ | 最新发布的版本。请参阅[安全政策](https://github.com/master-co/css/security/policy)。 |
+
+---
+
+## 报告漏洞 \{#report-a-vulnerability\}
+请私下报告，不要公开提交 issue。[安全政策](https://github.com/master-co/css/security/policy)说明了该向哪里报告、应包含哪些内容，以及预计何时会收到答复。

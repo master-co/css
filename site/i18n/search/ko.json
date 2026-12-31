@@ -16,6 +16,10 @@
   "/guide/reusing-styles": { "title": "토큰, 컴포넌트, 믹스인으로 CSS 재사용" },
   "/guide/route-level-styles": { "title": "라우트 단위 CSS와 공유 디자인 토큰" },
   "/guide/scanning-and-pruning": { "title": "클래스 스캔과 누락된 유틸리티 클래스" },
+  "/guide/security": {
+    "title": "CSS 보안: Content Security Policy(CSP)와 npm provenance",
+    "description": "렌더링 모드별로 필요한 콘텐츠 보안 정책(CSP), 신뢰할 수 없는 클래스 이름을 막는 방법, Master CSS npm 패키지를 검증하는 방법을 확인합니다."
+  },
   "/guide/syntax-tutorial": { "title": "CSS 클래스 구문 튜토리얼" },
   "/guide/theme": { "title": "CSS 테마 변수와 디자인 토큰" },
   "/guide/typography": { "title": "CSS 타이포그래피: 텍스트 스타일과 글꼴 토큰" },

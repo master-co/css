@@ -1,0 +1,134 @@
+import SecurityIllustration from './components/SecurityIllustration.astro'
+
+## Overview [sr-only] \{#overview\}
+Write a Content Security Policy that fits your rendering mode, decide whose class names a page accepts, and verify the packages you install. The [last table](#security-review) answers the usual questions of a security review.
+
+By default, Master CSS runs only while you build. The browser receives a stylesheet and no Master CSS script. [Rendering modes](/guide/rendering-modes) describes the modes that also work on your server or in the browser, and each of them asks a little more of your policy.
+
+---
+
+## Allow your styles in a Content Security Policy \{#content-security-policy\}
+A [Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP) lists the scripts, styles and connections a page may use. No mode needs `'unsafe-inline'`, `'unsafe-eval'` or `'wasm-unsafe-eval'`.
+
+<SecurityIllustration />
+
+Static mode is the simplest to allow, because its CSS is a file of your own origin:
+
+```txt
+Content-Security-Policy: default-src 'self'
+```
+
+Test the policy on a production build. Development servers add inline styles and scripts of their own.
+
+### Give the page a nonce \{#nonce\}
+Prerender, progressive and runtime mode use a style element, which needs a [nonce](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce): a random value that is new in every response. On your own server, put the same nonce in the header and in `renderHTML()`:
+
+```ts name=server.ts
+import { randomBytes } from 'node:crypto'
+import { createServerRenderer } from '@master/css-server'
+import manifest from 'virtual:master-css-manifest'
+
+const renderer = createServerRenderer({ manifest })
+
+export function respond(html: string) {
+  const nonce = randomBytes(16).toString('base64')
+  return new Response(renderer.renderHTML(html, { nonce }).html, {
+    headers: {
+      'content-type': 'text/html; charset=utf-8',
+      'content-security-policy': `default-src 'self'; style-src 'self' 'nonce-${nonce}'`
+    }
+  })
+}
+```
+
+Where the nonce comes from depends on what renders the page:
+
+| Page | What to do |
+| --- | --- |
+| Astro, rendered on demand | Set the header in your middleware. Master CSS reads the nonce from it. |
+| Your own server | Pass `nonce` to `renderHTML()`, or to [`createHTMLTransformStream()`](/guide/rendering-modes#streaming) when you stream. |
+| Nuxt, rendered on demand | Put the nonce on your scripts. The style element takes the nonce of the first script that has one. |
+| Runtime mode | Give the nonce to the script that loads the runtime, or pass it to `MasterCSSRuntime.start({ nonce })`. |
+| SvelteKit | Use static mode. `kit.csp` adds its nonce to `style-src` only when SvelteKit writes inline styles itself. |
+| Any page built ahead of time, such as a prerendered Next.js route | Use static mode. A file cannot carry a new nonce in every response. |
+
+A [streamed page](/guide/rendering-modes#streaming) also contains small inline scripts, so put the same nonce in `script-src`.
+
+[Backfill](/guide/rendering-modes#backfill) needs no nonce, because it adds its rules to a constructed stylesheet. Combined with prerender mode, the style element of the page still needs one.
+
+### Require Trusted Types \{#trusted-types\}
+Every mode works on pages that send [`require-trusted-types-for 'script'`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/require-trusted-types-for). Master CSS creates no Trusted Types policy, so there is no name to add to `trusted-types`.
+
+### Load files from your own origin \{#own-origin\}
+Serve the runtime and its program yourself when you can. The policy then allows no other address, and no other company sees your visitors' requests. If you use a [CDN](/guide/installation#cdn), write the exact version in the URL and allow the CDN for scripts, styles and connections.
+
+---
+
+## Decide whose class names you accept \{#untrusted-class-names\}
+The server, the runtime and backfill turn every class name they see into CSS. In a comment, a CMS field or a chat message, `class` is therefore as powerful as `style`:
+
+| Someone who chooses class names can | They cannot |
+| --- | --- |
+| Style, move and hide elements | Add markup |
+| Load an image from any address your policy allows | Run a script |
+| Find out what a page contains, with selectors such as `:has()` | Write CSS outside the rule of that class |
+
+Remove the attribute from HTML that other people write, or allow only classes you choose. With [DOMPurify](https://github.com/cure53/DOMPurify):
+
+```js
+const html = DOMPurify.sanitize(comment, { FORBID_ATTR: ['class', 'style'] })
+```
+
+In static mode without backfill, a class that is not in your source gets no CSS, so other people's markup can only reuse the classes you already deliver. An `img-src` in your policy also limits the addresses a class can load.
+
+---
+
+## Verify the packages you install \{#verify-packages\}
+Master CSS packages are published from [GitHub Actions](https://github.com/master-co/css/actions/workflows/release.yml) with [npm provenance](https://docs.npmjs.com/generating-provenance-statements/), a signed record of the commit and workflow that built each one. In a project that has installed them, check the signature of every package, and the provenance of each one that has it:
+
+```bash
+npm audit signatures
+```
+
+No Master CSS package has an install script. If none of your other dependencies needs one, turn install scripts off:
+
+```bash
+npm ci --ignore-scripts
+```
+
+To list what you install, for a license review or a vulnerability scanner, write an [SBOM](https://docs.npmjs.com/cli/commands/npm-sbom/):
+
+```bash
+npm sbom --sbom-format cyclonedx > sbom.json
+```
+
+Commit your lockfile, and keep all Master CSS packages at the same version.
+
+---
+
+## Know what the tools can reach \{#tools\}
+The packages collect no usage data. The CLI, the build integrations, the ESLint plugin and the language server read your project and make no network requests. `npm create @master/css` runs your package manager, which downloads the packages.
+
+In the browser, the runtime requests only its own files from the address you serve them at.
+
+The [MCP server](/guide/ai-coding#connect-the-mcp-server) gives a coding agent access to one project folder. It writes a file only after a preview, and only if the file has not changed since. One tool, `mastercss_contract_check`, runs code from your project: the contract checker of a package you declare as a dependency.
+
+---
+
+## Answer a security review \{#security-review\}
+
+| Question | Answer |
+| --- | --- |
+| Where does it run? | In your build. Backfill and the [rendering modes](/guide/rendering-modes) other than static can also run on your server, in the browser or both. |
+| Does it work without `'unsafe-inline'` and `'unsafe-eval'`? | Yes, in every mode. See [Content Security Policy](#content-security-policy). |
+| Does it collect data or call home? | No. See [what the tools can reach](#tools). |
+| Can we check where a package was built? | Yes, with `npm audit signatures`. The provenance uses the [SLSA](https://slsa.dev/spec/v1.0/provenance) format. |
+| Does installing it run code? | No. The packages have no install scripts. |
+| What is the license? | [MIT](https://github.com/master-co/css/blob/main/LICENSE). |
+| Is it certified for SOC 2 or ISO 27001? | No. Those audit an organization and its services, and Master CSS is a library that runs in yours. |
+| Which versions get security fixes? | The latest release. See the [security policy](https://github.com/master-co/css/security/policy). |
+
+---
+
+## Report a vulnerability \{#report-a-vulnerability\}
+Report it privately, not in a public issue. The [security policy](https://github.com/master-co/css/security/policy) explains where to write, what to include and when to expect an answer.

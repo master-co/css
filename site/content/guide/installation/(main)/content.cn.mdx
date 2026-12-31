@@ -190,7 +190,7 @@ CDN 安装会直接在浏览器中运行 Master CSS，无需构建工具。它�
 
 `hidden` 是可选属性，可防止首次绘制时出现无样式内容；已处理的程序加载错误和运行时三秒启动超时都会显示内容。如果禁用 JavaScript 或脚本本身无法下载，就无法移除此属性。如果这些情况下内容仍必须可读，请省略 `hidden` 或提供静态 CSS。
 
-如果有内容安全策略，请允许 CDN 及其 jsDelivr 重定向目标加载脚本、样式表和获取程序（`connect-src`），并允许运行时生成的样式表。不会获取 Wasm。加载和水合行为请参阅[运行时渲染](/guide/rendering-modes#runtime-rendering)。
+如果使用内容安全策略，请允许从 CDN 及其 jsDelivr 重定向目标加载脚本和样式表，以及获取程序（`connect-src`），并为运行时脚本添加 `style-src` 中的 nonce，使其生成的规则生效。不会获取 Wasm。[安全](/guide/security#content-security-policy)指南列出了各渲染模式所需的策略。加载和水合行为请参阅[运行时渲染](/guide/rendering-modes#runtime-rendering)。
 
 ## CLI \{#cli\}
 

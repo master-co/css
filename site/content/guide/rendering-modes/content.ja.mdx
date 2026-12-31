@@ -234,7 +234,7 @@ export async function render() {
 }
 ```
 
-最初の style 要素は `<head>` の末尾に入ります。それ以降の style 要素の直後には、要素を `<head>` へ移す小さなスクリプトが続くため、React は自身が描画したマークアップをハイドレートできます。Content Security Policy を使う場合は、レスポンスの nonce を `createHTMLTransformStream({ nonce })` のように渡します。
+最初の style 要素は `<head>` の末尾に入ります。それ以降の style 要素の直後には、要素を `<head>` へ移す小さなスクリプトが続くため、React は自身が描画したマークアップをハイドレートできます。[Content Security Policy](/guide/security#content-security-policy) を使う場合は、レスポンスの nonce を `createHTMLTransformStream({ nonce })` のように渡します。
 
 Cloudflare Workers など、Node.js のネイティブアドオンを使えないホストでは、レンダラーを使いません。`@master/css-server/edge` から `createHTMLTransformStream` をインポートし、レスポンスごとに `createHTMLTransformStream({ program })` を呼び出します。`program` は `virtual:master-css-program` から取得します。
 
@@ -457,6 +457,6 @@ cssRuntime.ensureClassRules(['grid', 'gap-md'])
 ランタイム JavaScript、プログラムの配信、初期化、DOM 監視、CSSOM の処理を合わせて測定します。圧縮した JavaScript のサイズだけでは操作コストは分かりません。測定と条件は[ベンチマーク](/benchmarks)を参照してください。
 
 ### ユーザーが作成するマークアップ \{#user-generated-markup\}
-ランタイムや `backfill` が観測するクラスと、サーバーが処理するクラスはすべて CSS になるため、`class` 属性は `style` 属性と同じ力を持ちます。ネイティブ宣言、`url()`、`:has()` などのセレクターも含みます。コメント、CMS のリッチテキスト、チャットなど他者が記述したマークアップを描画する場合は、HTML サニタイザーで `style` と同様に `class` を扱ってください。削除するか、選んだクラスだけを許可します。属性値をエスケープするだけでは不十分です。クラス名自体が入力だからです。
+ランタイムや `backfill` が観測するクラスと、サーバーが処理するクラスはすべて CSS になるため、`class` 属性は `style` 属性と同じ力を持ちます。ネイティブ宣言、`url()`、`:has()` などのセレクターも含みます。コメント、CMS のリッチテキスト、チャットなど他者が記述したマークアップを描画する場合は、HTML サニタイザーで `style` と同様に `class` を扱ってください。削除するか、選んだクラスだけを許可します。属性値をエスケープするだけでは不十分です。クラス名自体が入力だからです。クラス名でできることの一覧とクラスを削除する方法は、[セキュリティ](/guide/security#untrusted-class-names)を参照してください。
 
 ランタイムの状態、配信アーティファクト、独自の起動エントリー、エンジンホストは、[runtime](/reference/packages#css-runtime)、[server](/reference/packages#css-server)、[engine](/reference/packages#css) の各パッケージを参照してください。

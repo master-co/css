@@ -1,0 +1,167 @@
+---
+{
+  "title": "보안",
+  "description": "엄격한 Content Security Policy에서 Master CSS를 실행하고, 신뢰할 수 없는 클래스 이름이 페이지에 들어오지 않게 하며, 설치하는 패키지를 검증합니다.",
+  "category": "빌드와 전달",
+  "figures": {
+    "SecurityIllustration": {
+      "title": "각 모드에 필요한 정책 항목",
+      "alt": "네 부분으로 이루어진 Content Security Policy와 그 아래에 표시된 각 모드입니다. 정적 모드(static)에는 스타일시트 파일을 위한 style-src 'self'만 필요합니다. 사전 렌더링 모드(prerender)에는 nonce도 필요하고, backfill에는 script-src와 connect-src도 필요하며, 점진적 모드(progressive)와 런타임 모드(runtime)에는 네 부분이 모두 필요합니다.",
+      "caption": "모든 모드는 스타일시트 파일을 불러옵니다. nonce는 style 요소에 필요하고, 스크립트와 연결은 브라우저에서 실행되는 엔진에 필요합니다.",
+      "description": [
+        {
+          "title": "스타일시트 파일(Stylesheet file), style-src 'self'",
+          "text": "모든 모드는 빌드에서 생성한 CSS를 파일로 불러옵니다. 정적 모드에는 그 밖에 필요한 항목이 없습니다."
+        },
+        {
+          "title": "style 요소(Style element), nonce",
+          "text": "사전 렌더링 모드와 점진적 모드는 페이지의 CSS를 style#master-css에 넣습니다. 런타임 모드는 브라우저에서 이 요소를 만듭니다."
+        },
+        {
+          "title": "엔진 스크립트(Engine script), script-src 'self'",
+          "text": "backfill, 점진적 모드, 런타임 모드는 자체 출처에서 스크립트를 불러옵니다."
+        },
+        {
+          "title": "엔진 데이터(Engine data), connect-src 'self'",
+          "text": "backfill, 점진적 모드, 런타임 모드는 런타임 프로그램도 가져옵니다. 점진적 모드는 페이지의 hydration 매니페스트도 불러옵니다."
+        }
+      ]
+    }
+  }
+}
+---
+
+import SecurityIllustration from './components/SecurityIllustration.astro'
+
+## 개요 [sr-only] \{#overview\}
+렌더링 모드에 맞는 Content Security Policy를 작성하고, 페이지에서 누구의 클래스 이름을 허용할지 정하고, 설치하는 패키지를 검증하세요. 보안 검토에서 흔히 나오는 질문에 대한 답은 [마지막 표](#security-review)에 있습니다.
+
+기본적으로 Master CSS는 빌드하는 동안에만 실행됩니다. 브라우저는 스타일시트를 받으며 Master CSS 스크립트는 받지 않습니다. 서버나 브라우저에서도 동작하는 모드는 [렌더링 모드](/guide/rendering-modes)에서 설명합니다. 이런 모드를 사용하면 정책에서 허용할 항목이 모드마다 조금씩 늘어납니다.
+
+---
+
+## Content Security Policy에서 스타일 허용하기 \{#content-security-policy\}
+[Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP)는 페이지가 사용할 수 있는 스크립트, 스타일, 연결을 지정합니다. 어떤 모드에도 `'unsafe-inline'`, `'unsafe-eval'`, `'wasm-unsafe-eval'`은 필요하지 않습니다.
+
+<SecurityIllustration />
+
+정적 모드의 CSS는 자체 출처(origin)에서 제공하는 파일이므로 허용하기가 가장 간단합니다:
+
+```txt
+Content-Security-Policy: default-src 'self'
+```
+
+정책은 프로덕션 빌드에서 테스트하세요. 개발 서버는 자체 인라인 스타일과 스크립트를 추가합니다.
+
+### 페이지에 nonce 넣기 \{#nonce\}
+사전 렌더링 모드, 점진적 모드, 런타임 모드는 style 요소를 사용하며, 이 요소에는 응답마다 새로 생성하는 무작위 값인 [nonce](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce)가 필요합니다. 직접 운영하는 서버에서는 헤더와 `renderHTML()`에 같은 nonce를 지정하세요:
+
+```ts name=server.ts
+import { randomBytes } from 'node:crypto'
+import { createServerRenderer } from '@master/css-server'
+import manifest from 'virtual:master-css-manifest'
+
+const renderer = createServerRenderer({ manifest })
+
+export function respond(html: string) {
+  const nonce = randomBytes(16).toString('base64')
+  return new Response(renderer.renderHTML(html, { nonce }).html, {
+    headers: {
+      'content-type': 'text/html; charset=utf-8',
+      'content-security-policy': `default-src 'self'; style-src 'self' 'nonce-${nonce}'`
+    }
+  })
+}
+```
+
+nonce를 어디에서 가져오는지는 페이지를 렌더링하는 주체에 따라 다릅니다:
+
+| 페이지 | 할 일 |
+| --- | --- |
+| 요청 시 렌더링하는 Astro 페이지 | 미들웨어에서 헤더를 설정하세요. Master CSS가 이 헤더에서 nonce를 읽습니다. |
+| 직접 운영하는 서버 | `nonce`를 `renderHTML()`에 전달하세요. 스트리밍한다면 [`createHTMLTransformStream()`](/guide/rendering-modes#streaming)에 전달하세요. |
+| 요청 시 렌더링하는 Nuxt 페이지 | 스크립트에 nonce를 넣으세요. style 요소는 nonce가 있는 첫 번째 스크립트의 nonce를 사용합니다. |
+| 런타임 모드 | 런타임을 불러오는 스크립트에 nonce를 넣거나 `MasterCSSRuntime.start({ nonce })`에 전달하세요. |
+| SvelteKit | 정적 모드를 사용하세요. `kit.csp`는 SvelteKit이 직접 인라인 스타일을 작성할 때만 `style-src`에 nonce를 추가합니다. |
+| 사전 렌더링한 Next.js 라우트처럼 미리 빌드하는 모든 페이지 | 정적 모드를 사용하세요. 파일에는 응답마다 새로운 nonce를 담을 수 없습니다. |
+
+[스트리밍한 페이지](/guide/rendering-modes#streaming)에는 작은 인라인 스크립트도 들어 있으므로 같은 nonce를 `script-src`에도 넣으세요.
+
+[`backfill`](/guide/rendering-modes#backfill)은 스크립트로 생성한 스타일시트 객체(constructed stylesheet)에 규칙을 추가하므로 nonce가 필요하지 않습니다. 사전 렌더링 모드와 함께 사용할 때는 페이지 자체의 style 요소에 여전히 nonce가 필요합니다.
+
+### Trusted Types 요구하기 \{#trusted-types\}
+모든 모드는 [`require-trusted-types-for 'script'`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/require-trusted-types-for)를 보내는 페이지에서도 동작합니다. Master CSS는 Trusted Types 정책을 만들지 않으므로 `trusted-types`에 추가할 이름이 없습니다.
+
+### 자체 출처에서 파일 불러오기 \{#own-origin\}
+가능하면 런타임과 런타임 프로그램을 직접 제공하세요. 그러면 정책에서 다른 주소를 허용하지 않아도 되고, 다른 회사가 방문자의 요청을 볼 수 없습니다. [CDN](/guide/installation#cdn)을 사용한다면 URL에 정확한 버전을 명시하고, 정책에서 스크립트, 스타일, 연결에 CDN을 허용하세요.
+
+---
+
+## 누구의 클래스 이름을 허용할지 정하기 \{#untrusted-class-names\}
+서버, 런타임, `backfill`은 발견한 모든 클래스 이름을 CSS로 변환합니다. 따라서 댓글, CMS 필드, 채팅 메시지에 있는 `class`는 `style`만큼 강력합니다:
+
+| 클래스 이름을 정하는 사람이 할 수 있는 일 | 할 수 없는 일 |
+| --- | --- |
+| 요소의 스타일을 바꾸거나 요소를 옮기고 숨기기 | 마크업 추가하기 |
+| 정책이 허용하는 주소라면 어디서든 이미지 불러오기 | 스크립트 실행하기 |
+| `:has()` 같은 선택자로 페이지에 무엇이 있는지 알아내기 | 해당 클래스의 규칙 밖에 CSS 작성하기 |
+
+다른 사람이 작성한 HTML에서는 이 속성을 제거하거나 직접 선택한 클래스만 허용하세요. [DOMPurify](https://github.com/cure53/DOMPurify)를 사용한다면 다음과 같이 작성하세요:
+
+```js
+const html = DOMPurify.sanitize(comment, { FORBID_ATTR: ['class', 'style'] })
+```
+
+`backfill`을 사용하지 않는 정적 모드에서는 소스에 없는 클래스에 CSS가 생성되지 않으므로, 다른 사람의 마크업은 이미 전달하고 있는 클래스만 재사용할 수 있습니다. 정책에 `img-src`를 지정하면 클래스가 불러올 수 있는 주소도 제한됩니다.
+
+---
+
+## 설치하는 패키지 검증하기 \{#verify-packages\}
+Master CSS 패키지는 [GitHub Actions](https://github.com/master-co/css/actions/workflows/release.yml)에서 [npm provenance](https://docs.npmjs.com/generating-provenance-statements/)와 함께 게시됩니다. provenance는 각 패키지를 빌드한 커밋과 워크플로를 담은 서명된 기록입니다. 패키지를 설치한 프로젝트에서 모든 패키지의 서명을 확인하고, provenance가 있는 패키지는 그 provenance도 확인하세요:
+
+```bash
+npm audit signatures
+```
+
+어떤 Master CSS 패키지에도 설치 스크립트가 없습니다. 다른 의존성에도 필요하지 않다면 설치 스크립트 실행을 끄세요:
+
+```bash
+npm ci --ignore-scripts
+```
+
+라이선스 검토나 취약점 스캐너에 쓸 설치된 패키지 목록이 필요하다면 [SBOM](https://docs.npmjs.com/cli/commands/npm-sbom/)을 생성하세요:
+
+```bash
+npm sbom --sbom-format cyclonedx > sbom.json
+```
+
+잠금 파일을 커밋하고 모든 Master CSS 패키지를 같은 버전으로 유지하세요.
+
+---
+
+## 도구가 접근할 수 있는 범위 알아보기 \{#tools\}
+패키지는 사용 데이터를 수집하지 않습니다. CLI, 빌드 통합, ESLint 플러그인, 언어 서버는 프로젝트를 읽으며 네트워크 요청을 보내지 않습니다. `npm create @master/css`는 패키지 관리자를 실행하고, 패키지 관리자가 패키지를 다운로드합니다.
+
+브라우저에서 런타임은 자체 파일만 요청하며, 그 파일을 제공하는 주소로만 요청을 보냅니다.
+
+[MCP 서버](/guide/ai-coding#connect-the-mcp-server)는 코딩 에이전트가 프로젝트 폴더 하나에 접근할 수 있게 합니다. 미리보기를 거친 뒤에만 파일을 쓰며, 그 후 파일이 바뀌었다면 쓰지 않습니다. 프로젝트의 코드를 실행하는 도구는 `mastercss_contract_check` 하나이며, 의존성으로 선언한 패키지의 계약 검사기를 실행합니다.
+
+---
+
+## 보안 검토 질문에 답하기 \{#security-review\}
+
+| 질문 | 답변 |
+| --- | --- |
+| 어디에서 실행되나요? | 빌드에서 실행됩니다. `backfill`과 정적 모드가 아닌 [렌더링 모드](/guide/rendering-modes)는 서버나 브라우저, 또는 둘 모두에서도 실행될 수 있습니다. |
+| `'unsafe-inline'`과 `'unsafe-eval'` 없이 동작하나요? | 예, 모든 모드에서 동작합니다. [Content Security Policy](#content-security-policy)를 참고하세요. |
+| 데이터를 수집하거나 외부로 전송하나요? | 아니요. [도구가 접근할 수 있는 범위](#tools)를 참고하세요. |
+| 패키지가 어디에서 빌드되었는지 확인할 수 있나요? | 예, `npm audit signatures`로 확인할 수 있습니다. provenance는 [SLSA](https://slsa.dev/spec/v1.0/provenance) 형식을 따릅니다. |
+| 설치할 때 코드가 실행되나요? | 아니요. 패키지에 설치 스크립트가 없습니다. |
+| 라이선스는 무엇인가요? | [MIT](https://github.com/master-co/css/blob/main/LICENSE)입니다. |
+| SOC 2나 ISO 27001 인증을 받았나요? | 아니요. 이러한 인증은 조직과 그 조직의 서비스를 심사 대상으로 하며, Master CSS는 사용자의 조직과 서비스 안에서 실행되는 라이브러리입니다. |
+| 어떤 버전에 보안 수정이 제공되나요? | 최신 릴리스에 제공됩니다. [보안 정책](https://github.com/master-co/css/security/policy)을 참고하세요. |
+
+---
+
+## 취약점 신고하기 \{#report-a-vulnerability\}
+공개 이슈에 올리지 말고 비공개로 신고하세요. 신고할 곳, 포함할 내용, 답변을 받을 수 있는 시기는 [보안 정책](https://github.com/master-co/css/security/policy)에서 설명합니다.

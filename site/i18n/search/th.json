@@ -16,6 +16,10 @@
   "/guide/reusing-styles": { "title": "การใช้ CSS ซ้ำด้วยโทเค็น คอมโพเนนต์ และมิกซ์อิน" },
   "/guide/route-level-styles": { "title": "CSS ระดับเส้นทางและโทเค็นการออกแบบที่ใช้ร่วมกัน" },
   "/guide/scanning-and-pruning": { "title": "การสแกนคลาสและคลาสยูทิลิตีที่หายไป" },
+  "/guide/security": {
+    "title": "ความปลอดภัยของ CSS: CSP และ npm provenance",
+    "description": "ดูว่าแต่ละโหมดการเรนเดอร์ต้องใช้ Content Security Policy แบบใด วิธีกันชื่อคลาสจากแหล่งที่ไม่น่าเชื่อถือไม่ให้เข้ามาในหน้า และวิธีตรวจสอบแพ็กเกจ npm ของ Master CSS"
+  },
   "/guide/syntax-tutorial": { "title": "บทเรียนไวยากรณ์คลาส CSS" },
   "/guide/theme": { "title": "ตัวแปรธีมของ CSS และโทเค็นการออกแบบ" },
   "/guide/typography": { "title": "ไทโปกราฟี CSS: สไตล์ข้อความและโทเค็นฟอนต์" },
