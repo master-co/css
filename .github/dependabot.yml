@@ -1,0 +1,16 @@
+version: 2
+# Actions are pinned to commits, which Dependabot moves to the newest release in one pull request a week.
+# Packages are upgraded by hand, with their release notes.
+updates:
+  - package-ecosystem: github-actions
+    directories: ["/", "/.github/actions/*"]
+    schedule:
+      interval: weekly
+    # A release that was taken over is usually found within days.
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: CI(Actions)
