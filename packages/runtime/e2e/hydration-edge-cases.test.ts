@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test'
 import { renderClassNamesSync } from '@master/css/node'
+import { createServerRenderer } from '@master/css-server'
 import defaultManifestJSON from '@master/css-preset/default-manifest.json' with { type: 'json' }
 import type { MasterCSSManifest } from '@master/css-schema/manifest'
 import {
@@ -668,6 +669,22 @@ test('progressive hydration matches bucketed theme variables', async ({ page }) 
   expect(result.nativeThemeRuleCount).toBe(1)
   expect(result.text).toContain('--color-red-60')
   expect(result.text).toContain('--color-blue-60')
+})
+
+test('progressive hydration accepts custom properties whose text is escaped for HTML', async ({ page }) => {
+  const warnings: string[] = []
+  page.on('console', (message) => {
+    if (message.type() === 'warning') warnings.push(message.text())
+  })
+  using renderer = createServerRenderer({ manifest: defaultManifest })
+  const { html } = renderer.renderHTML(`<!doctype html><html><head></head><body><p class="(--label:'</style><b>') (content:var(--label)):before (left:7px)"></p></body></html>`, { hydrationManifest: 'inject' })
+  expect(html).toContain(`--label:'\\3c /style>\\3c b>'`)
+  await page.setContent(html)
+  await startCSSRuntimeAsync(page)
+  expect(warnings).toEqual([])
+  expect(await page.evaluate(() => globalThis.__MASTER_CSS_RUNTIME_TEST__.progressive)).toBe(true)
+  await expect(page.locator('p')).toHaveCSS('left', '7px')
+  expect(await page.locator('p').evaluate(element => getComputedStyle(element, '::before').content)).toBe('"</style><b>"')
 })
 
 test('progressive hydration rejects reordered theme variable buckets', async ({ page }) => {

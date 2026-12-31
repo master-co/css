@@ -63,6 +63,8 @@
     "@master/css-binding": "workspace:*",
     "@master/css": "workspace:*",
     "@master/css-compiler": "workspace:*",
-    "@master/css-tooling": "workspace:*"
+    "@master/css-tooling": "workspace:*",
+    "fast-check": "^5.0.1",
+    "parse5": "~8.0.1"
   }
 }

@@ -233,7 +233,7 @@ describe('renderNextBuildOutputs', () => {
     expect(output.cssBytes).toBeGreaterThan(0)
     // Only the style element itself may close the raw-text context.
     expect(html.match(/<\/style/gi)).toHaveLength(1)
-    expect(readMasterStyle(html)).toContain(`content:'\\3c /style><script>alert(1)</script>'`)
+    expect(readMasterStyle(html)).toContain(`content:'\\3c /style>\\3c script>alert(1)\\3c /script>'`)
   })
 
   it('does not duplicate globals already emitted by project CSS entries', async () => {

@@ -102,6 +102,11 @@ async function loadEngine(
   }
 }
 
+/** A rule without the escapes that keep pre-rendered CSS from looking like HTML, which custom properties preserve. */
+function plainText(rule: CSSRule) {
+  return rule.cssText.replaceAll('\\3c ', '<')
+}
+
 function runtimeDisposedError() {
   return new MasterCSSError({
     code: 'RUNTIME_DISPOSED',
@@ -479,14 +484,14 @@ export class MasterCSSRuntime extends RuntimeHost implements Disposable {
           : []
         const { cssRules } = expected as CSSLayerBlockRule
         if (texts.length && cssRules.length !== texts.length) return false
-        if (actual.cssText === expected.cssText) return true
+        if (plainText(actual) === plainText(expected)) return true
         // A runtime that had this stylesheet before wrote the rules it inserted its own way.
         for (const [position, text] of texts.entries()) {
           if ((actual as CSSLayerBlockRule).cssRules?.[position]?.cssText === cssRules[position].cssText) continue
           ;(expected as CSSLayerBlockRule).deleteRule(position)
           insertGeneratedRule(expected as CSSLayerBlockRule, text, position)
         }
-        return actual.cssText === expected.cssText
+        return plainText(actual) === plainText(expected)
       })
     } finally {
       expectedStyle.remove()
