@@ -6,7 +6,7 @@
       "runtimeExecutable": "bash",
       "runtimeArgs": [
         "-c",
-        "cd /Users/aron/master-css/.claude/worktrees/blog-obsidian/site && exec bun --bun astro dev --ignore-lock --port 3131"
+        "cd ./.claude/worktrees/blog-obsidian/site && exec bun --bun astro dev --ignore-lock --port 3131"
       ],
       "port": 3131,
       "autoPort": false
@@ -16,7 +16,7 @@
       "runtimeExecutable": "bash",
       "runtimeArgs": [
         "-c",
-        "cd /Users/aron/master-css/.claude/worktrees/homepage-evolve/site && exec bun --bun astro dev --port 3101 --config ../../../../../../../private/tmp/claude-501/-Users-aron-master-css/0939bcf7-2027-4276-91f1-b5ab49bf39ca/scratchpad/astro.wt.config.mjs"
+        "cd ./.claude/worktrees/homepage-evolve/site && exec bun --bun astro dev --port 3101"
       ],
       "port": 3101,
       "autoPort": false
@@ -26,7 +26,7 @@
       "runtimeExecutable": "bash",
       "runtimeArgs": [
         "-c",
-        "cd /Users/aron/master-css/site && exec ../node_modules/.bin/astro dev --ignore-lock --port 3102"
+        "cd ./site && exec ../node_modules/.bin/astro dev --ignore-lock --port 3102"
       ],
       "port": 3102,
       "autoPort": false
@@ -36,7 +36,7 @@
       "runtimeExecutable": "bash",
       "runtimeArgs": [
         "-c",
-        "cd /Users/aron/master-css/.claude/worktrees/master-design-polish/site && exec bun --bun astro dev --ignore-lock --port 3105"
+        "cd ./.claude/worktrees/master-design-polish/site && exec bun --bun astro dev --ignore-lock --port 3105"
       ],
       "port": 3105,
       "autoPort": false
@@ -46,7 +46,7 @@
       "runtimeExecutable": "bash",
       "runtimeArgs": [
         "-c",
-        "cd /Users/aron/master-css/.claude/worktrees/home-obsidian/site && exec bun --bun astro dev --ignore-lock --port 3121"
+        "cd ./.claude/worktrees/home-obsidian/site && exec bun --bun astro dev --ignore-lock --port 3121"
       ],
       "port": 3121,
       "autoPort": false
@@ -56,7 +56,7 @@
       "runtimeExecutable": "bash",
       "runtimeArgs": [
         "-c",
-        "cd /Users/aron/master-css/.claude/worktrees/guide-consolidation/site && exec bun --bun astro dev --ignore-lock --port 3141"
+        "cd ./.claude/worktrees/guide-consolidation/site && exec bun --bun astro dev --ignore-lock --port 3141"
       ],
       "port": 3141,
       "autoPort": false

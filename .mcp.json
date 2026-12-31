@@ -12,9 +12,9 @@
       "type": "stdio",
       "command": "node",
       "args": [
-        "/Users/aron/master-css/packages/mcp/dist/bin/index.js",
+        "./packages/mcp/dist/bin/index.js",
         "--root",
-        "/Users/aron/master-css/site"
+        "./site"
       ]
     },
     "next-devtools": {
