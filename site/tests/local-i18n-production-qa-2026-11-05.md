@@ -4,7 +4,7 @@ This delivery implements English at the root plus Japanese `/ja`, Taiwan Traditi
 
 ## Source and package ownership
 
-`/Users/aron/master/packages/internal-site` owns localization, nested MDX selection, shared UI and the single terminology glossary. `/Users/aron/master/site` owns Master content; this checkout owns Master CSS content and its generated technical Reference adapters. Canonical metadata retains publication identity, authors, dates and ordering. Translated metadata and article copy live in sibling MDX, with short interface copy in local dictionaries.
+`~/master/packages/internal-site` owns localization, nested MDX selection, shared UI and the single terminology glossary. `~/master/site` owns Master content; this checkout owns Master CSS content and its generated technical Reference adapters. Canonical metadata retains publication identity, authors, dates and ordering. Translated metadata and article copy live in sibling MDX, with short interface copy in local dictionaries.
 
 The actual packed shared package was installed into this consumer for validation. Its SHA-256 is `1639ab12dac39b0c19268e8626a416d52e85beebf85ee9e3511064c7c9be1ee6`; the local archive is `/tmp/master-local-i18n/master-internal-site-0.1.3.tgz`. The tracked `0.1.3` dependency pin and lockfile remain unchanged. A fresh registry installation of that old published version does not contain these local shared-source changes: use the validated local archive for this delivery. Package publication and consumer version upgrades are separate work. Nothing was deployed or published.
 
@@ -48,7 +48,7 @@ All 375 ordinary public pages have the selected language, their own RC canonical
 
 Each translated page delivers the same external CSS hashes and inline CSS hash as its English page. The measured document-bundle partition and exact budget changes are recorded in `local-i18n-style-qa-2026-11-05.md`; no unrelated styles were added to the homepage. The final Japanese/Korean hero word-boundary rule preserves the font and hierarchy. Only two approved Japanese headline dictionary values changed, with semantic wrap hints.
 
-Master's separate final audit checked 238 HTML files, 215 Markdown files, five RSS feeds, ten llms files, 228 sitemap entries and 45 groups of social artwork shared with English. Its static verifier resolved 17,631 local URLs without errors. See `/Users/aron/master/site/tests/local-i18n-production-qa-2026-11-05.md`.
+Master's separate final audit checked 238 HTML files, 215 Markdown files, five RSS feeds, ten llms files, 228 sitemap entries and 45 groups of social artwork shared with English. Its static verifier resolved 17,631 local URLs without errors. See `~/master/site/tests/local-i18n-production-qa-2026-11-05.md`.
 
 ## Browser and visual checks
 

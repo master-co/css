@@ -6,7 +6,7 @@ Status: final smaller-logo, no-connector pair approved by the user on 2026-11-02
 
 - Master: `site/public/brand/v2/logo/mark/master-mark-on-light.svg` in this checkout, rasterized proportionally to `master-reference.png` (800px wide). The official three-piece silhouette and champagne gold are identity references.
 - Astro: [official press resources](https://astro.build/press/), [gradient mark SVG](https://astro.build/assets/press/astro-icon-light-gradient.svg), retrieved 2026-11-02 and retained as `astro-official.svg`; proportional raster input `astro-reference.png` (600px tall). Theme-appropriate graphite/ivory A with magenta flame. This is an editorial integration illustration, not a new combined brand or a statement of partnership. Upstream usage guidance remains at the linked source; this record does not establish endorsement or written consent.
-- `hero-light.png` and `hero-dark.png`: homepage `.home-hero` captures from the existing `http://localhost:3000` server, verified by its process working directory as `/Users/aron/master-css/site`. Captured at 1440 × 1000 with reduced motion and Chromium Metal; material references only. No homepage code was changed.
+- `hero-light.png` and `hero-dark.png`: homepage `.home-hero` captures from the existing `http://localhost:3000` server, verified by its process working directory as this checkout's `site/`. Captured at 1440 × 1000 with reduced motion and Chromium Metal; material references only. No homepage code was changed.
 
 ## Generation and outputs
 

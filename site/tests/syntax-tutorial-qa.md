@@ -71,7 +71,7 @@ confirmed native token scope, derived-token definition scope, and the need to
 deliver generated CSS into a shadow root.
 
 Screenshots, the browser script and measurements are in the local task artifact
-folder `/Users/aron/.codex/visualizations/2026/09/29/01a0eb9d-b459-7f73-8392-a10a270ef62d/syntax-tutorial-qa/`.
+folder `~/.codex/visualizations/2026/09/29/01a0eb9d-b459-7f73-8392-a10a270ef62d/syntax-tutorial-qa/`.
 Browser interaction checks used Chromium; no cross-browser claim is made. Engine
 and compiler production code and public APIs are unchanged.
 
@@ -98,7 +98,7 @@ ten animation specimens, initial pause, Play/Pause/Replay, actual durations and
 easing, finite iteration, reduced motion, dialog entrance and Escape focus
 return, no JavaScript errors and no document overflow. Screenshots and results
 are in the local task artifact directory:
-`/Users/aron/.codex/visualizations/2026/09/30/01a0f0fe-6e0e-7073-bb30-10154ee9ba3c/animation-shorthand/`.
+`~/.codex/visualizations/2026/09/30/01a0f0fe-6e0e-7073-bb30-10154ee9ba3c/animation-shorthand/`.
 
 The regenerated production CSS snapshot includes the intended animation theme
 and mixin changes and retirement of the animation recipe route. Its old baseline

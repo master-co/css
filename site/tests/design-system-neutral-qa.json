@@ -203,7 +203,7 @@
     "warning": "HTML and CSS measurements are separate; compression values are local estimates. Do not infer a universal CSS or network transfer reduction."
   },
   "evidence": {
-    "directory": "/Users/aron/.codex/visualizations/2026/10/27/01a17ed9-dfd1-73f0-bd8f-d17b1b4ba8ef/design-system-neutral-refinement",
+    "directory": "~/.codex/visualizations/2026/10/27/01a17ed9-dfd1-73f0-bd8f-d17b1b4ba8ef/design-system-neutral-refinement",
     "visualReview": "review.html",
     "designDecisions": "round-two-design-review.json",
     "cssDecision": "css-qa-decision.json",
