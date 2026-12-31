@@ -1,6 +1,6 @@
 import { SourcePolicy } from '@master/css-tooling/scanner/node'
 import { dirname, isAbsolute, posix, relative, resolve, sep } from 'node:path'
-import fg from 'fast-glob'
+import { escapePath, globSync } from 'tinyglobby'
 import {
   compileCSS,
   collectStandaloneCSSDirectiveExtractionPolicy,
@@ -66,7 +66,7 @@ function normalizeSourcePattern(pattern: string, file?: string, cwd = process.cw
   }
   const [, parents, rest] = /^((?:\.\.(?:\/|$))*)(.*?)\/?$/su.exec(posix.normalize(pattern))!
   const directory = toGlobSeparators(relative(cwd, resolve(cwd, dirname(file), parents)))
-  return [directory && fg.escapePath(directory), rest === '.' ? '' : rest].filter(Boolean).join('/') || '.'
+  return [directory && escapePath(directory), rest === '.' ? '' : rest].filter(Boolean).join('/') || '.'
 }
 
 export function mergeStylesheetDirectives(...directives: (Partial<StylesheetDirectives> | undefined)[]) {
@@ -151,8 +151,9 @@ export function resolveStylesheetSourcePaths(options: StylesheetSourceOptions, c
   const paths = new Set<string>()
   const policy = new SourcePolicy(cwd, options)
   if (options.include?.length) {
-    for (const sourcePath of fg.sync([...options.include], {
+    for (const sourcePath of globSync([...options.include], {
       cwd,
+      expandDirectories: false,
       ignore: options.exclude ? [...options.exclude] : undefined
     })) {
       if (sourcePath && policy.accepts(sourcePath, true)) paths.add(sourcePath)

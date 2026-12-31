@@ -11,7 +11,7 @@ import {
 } from '@master/css-compiler/diagnostics'
 import defaultManifestJSON from '@master/css-preset/default-manifest.json' with { type: 'json' }
 import type { MasterCSSManifest } from '@master/css-schema/manifest'
-import fg from 'fast-glob'
+import { glob } from 'tinyglobby'
 import path from 'node:path'
 import { readFile } from 'node:fs/promises'
 import { parseMaxWarnings } from './options'
@@ -70,7 +70,7 @@ export default async function runInspect(specifiedSourcePaths: string[] = [], op
     }
     // Source paths name route and component stylesheets imported from JavaScript, outside the CSS entry graph.
     const routeStylesheets = specifiedSourcePaths.length
-      ? (await fg([...specifiedSourcePaths], { cwd, absolute: true, onlyFiles: true, ignore: ['**/node_modules/**'] })).sort()
+      ? (await glob([...specifiedSourcePaths], { cwd, expandDirectories: false, absolute: true, onlyFiles: true, ignore: ['**/node_modules/**'] })).sort()
       : []
     if (specifiedSourcePaths.length && !routeStylesheets.length) throw new Error(`No route stylesheet matched: ${specifiedSourcePaths.join(', ')}`)
     const nonCSS = routeStylesheets.filter(file => path.extname(file) !== '.css')

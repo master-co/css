@@ -3,20 +3,27 @@ import path from 'node:path'
 import type { Stats } from 'node:fs'
 import type { SourcePolicy } from '@master/css-tooling/scanner/node'
 
-type SourceGlob = Pick<typeof import('fast-glob'), 'generateTasks'>
 const normalize = (value: string) => value.replace(/\\/g, '/')
 // `path.matchesGlob` has no `dot` option, and discovery reads dot directories such as
 // `.vitepress`: spell a leading dot of a name alike in paths and patterns, as an ordinary character.
 const revealDots = (value: string) => value.replace(/(^|[/{,(|])\.(?=[^./,)}|])/g, '$1\uE000')
 
-export function createSourceWatchPlan(fg: SourceGlob, policy: SourcePolicy, patterns: string[], ignore: readonly string[] = []) {
+/** The literal directories a glob starts with: nothing outside them can match. */
+function globBase(pattern: string) {
+  const segments = pattern.split('/').slice(0, -1)
+  const dynamic = segments.findIndex(segment => /[*?{}()[\]\\]/.test(segment))
+  return (dynamic < 0 ? segments : segments.slice(0, dynamic)).join('/') || (pattern.startsWith('/') ? '/' : '.')
+}
+
+export function createSourceWatchPlan(policy: SourcePolicy, patterns: string[], ignore: readonly string[] = []) {
   const cwd = policy.projectDir
   // Paths of existing files are not globs; discovery selects exactly those files.
   const files = patterns.filter(pattern => policy.namesFile(pattern)).map(pattern => path.resolve(cwd, pattern))
   const globs = patterns.filter(pattern => !policy.namesFile(pattern)).map(normalize)
-  const tasks = fg.generateTasks(globs, { cwd, ignore: ignore.map(normalize) })
-  const negative = [...ignore.map(normalize), ...globs.filter(pattern => /^!(?!\()/.test(pattern)).map(pattern => pattern.slice(1))]
-  const bases = [...tasks.map(task => path.resolve(cwd, task.base)), ...files.map(file => path.dirname(file))]
+  const isNegative = (pattern: string) => /^!(?!\()/.test(pattern)
+  const positive = globs.filter(pattern => !isNegative(pattern))
+  const negative = [...ignore.map(normalize), ...globs.filter(isNegative).map(pattern => pattern.slice(1))]
+  const bases = [...positive.map(pattern => path.resolve(cwd, globBase(pattern))), ...files.map(file => path.dirname(file))]
   // The project directory never enters the pattern: its own name may hold glob characters.
   const match = (file: string, pattern: string) => {
     const absolute = path.resolve(cwd, file)
@@ -26,12 +33,10 @@ export function createSourceWatchPlan(fg: SourceGlob, policy: SourcePolicy, patt
       revealDots(path.posix.normalize(pattern))
     )
   }
-  const excluded = (file: string) => tasks.length + files.length > 0
-    && tasks.every(task => task.negative.some(pattern => match(file, pattern)))
-    && (!files.length || negative.some(pattern => match(file, pattern)))
-  const matches = (file: string) => (files.includes(path.resolve(cwd, file)) && !negative.some(pattern => match(file, pattern)))
-    || tasks.some(task => task.positive.some(pattern => match(file, pattern))
-      && !task.negative.some(pattern => match(file, pattern)))
+  const excluded = (file: string) => positive.length + files.length > 0
+    && negative.some(pattern => match(file, pattern))
+  const matches = (file: string) => (files.includes(path.resolve(cwd, file)) || positive.some(pattern => match(file, pattern)))
+    && !excluded(file)
   const contains = (parent: string, child: string) => {
     const relative = path.relative(parent, child)
     return relative === '' || (!relative.startsWith(`..${path.sep}`) && relative !== '..' && !path.isAbsolute(relative))

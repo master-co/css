@@ -42,6 +42,12 @@ const rootByPackageName: Record<string, string> = {
 }
 
 // Repository-private packages bundled into their published consumers.
+// Large packages of which a consumer needs a small part, bundled instead of installed.
+const bundledPackagesByPackageName: Record<string, RegExp[]> = {
+  '@master/css-language-service': [/^colorjs\.io(?:\/|$)/, /^js-beautify(?:\/|$)/],
+  '@master/css-tooling': [/^mdn-data(?:\/|$)/]
+}
+
 const privateInternalPackagePattern = /^@master\/css-(?:internal|engine-js)(?:\/|$)/
 // Rolldown also checks resolved IDs: a Windows drive path is not a package import.
 const bareImportPattern = /^(?![a-zA-Z]:[/\\])[^./\\\0]/
@@ -58,6 +64,17 @@ const externalLanguageSyntaxJSON: TsdownPlugin = {
         }
       }
     }
+  }
+}
+
+/** The published language tooling reads only the syntax of each property. */
+const mdnPropertySyntaxes: TsdownPlugin = {
+  name: 'mdn-property-syntaxes',
+  load(id) {
+    if (!/[/\\]mdn-data[/\\]css[/\\]properties\.json$/.test(id)) return
+    const properties = JSON.parse(readFileSync(id, 'utf8')) as Record<string, { syntax: string }>
+    const syntaxes = Object.fromEntries(Object.entries(properties).map(([name, { syntax }]) => [name, { syntax }]))
+    return { code: `export default ${JSON.stringify(syntaxes)}`, moduleType: 'js' }
   }
 }
 
@@ -108,8 +125,13 @@ export default defineConfig({
   root: rootByPackageName[packageJSON.name || ''] || 'src',
   tsconfig: './tsconfig.prod.json',
   fixedExtension: false,
+  // npm never publishes a nested `node_modules`, where unbundled output puts bundled packages.
+  outputOptions: options => ({
+    ...options,
+    entryFileNames: chunk => `${chunk.name.replace(/^(?:.*\/)?node_modules\//, 'vendor/')}.js`
+  }),
   deps: {
-    alwaysBundle: [privateInternalPackagePattern],
+    alwaysBundle: [privateInternalPackagePattern, ...bundledPackagesByPackageName[packageJSON.name || ''] || []],
     dts: {
       alwaysBundle: [privateInternalPackagePattern],
       neverBundle: ['@master/css-binding', '@master/css-tooling', '@master/css-language-server', '@master/css-mcp'].includes(packageJSON.name || '')
@@ -120,6 +142,7 @@ export default defineConfig({
   plugins: [
     preserveDeclarationRelativeImports,
     externalVirtualModules,
+    mdnPropertySyntaxes,
     ...(packageJSON.name === '@master/css-language-service' ? [externalLanguageSyntaxJSON] : [])
   ],
   // A common source root keeps cross-package declarations inside the temporary output.

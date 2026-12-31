@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { URI } from 'vscode-uri'
 import { expect, test } from 'vitest'
 import { connect } from './connection'
-import createDocument from '../src/utils/create-document'
+import createDocument from './create-document'
 import { withFixture } from './setup'
 
 withFixture('monorepo', async (context) => {

@@ -26,7 +26,7 @@ import {
 } from '@master/css-language-service/common'
 import { createToolingSession } from '@master/css-tooling'
 import { SEMANTIC_TOKENS_LEGEND } from '@master/css-tooling/language'
-import glob from 'fast-glob'
+import { glob } from 'tinyglobby'
 import { URI } from 'vscode-uri'
 import { CSSDirectiveError, type CSSDirectiveSourceReference } from '@master/css-schema/css-directives'
 import {
@@ -543,9 +543,13 @@ export class MasterCSSLanguageServer implements Disposable {
         resolvedWorkspaceDirectories.add(workspaceDir)
       }
     } else {
-      const patterns = (typeof workspaces === 'string' ? [workspaces] : workspaces ?? []).filter(Boolean);
+      const patterns = (typeof workspaces === 'string' ? [workspaces] : workspaces ?? [])
+        .filter(Boolean)
+        // `packages/**` names the directories below `packages`, not `packages` itself.
+        .map(pattern => pattern.replace(/(^|\/)\*\*\/?$/, '$1**/*'));
       (await glob(patterns, {
         cwd: workspaceFolderCWD,
+        expandDirectories: false,
         absolute: true,
         onlyDirectories: true,
         ignore: ['**/node_modules/**']

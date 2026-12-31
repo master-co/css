@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import fg from 'fast-glob'
+import { globSync } from 'tinyglobby'
 import { describe, expect, it } from 'vitest'
 import { MasterCSSScanner } from '../helpers/scanner'
 import { collectStylesheetDirectives, removeStylesheetDirectiveStatements } from '../../src/stylesheet/directives'
@@ -304,7 +304,7 @@ it('treats the declaring directory as a path and only the authored pattern as a 
   }
   const match = (file: string, source: string) => {
     const { include, exclude } = collectStylesheetDirectives(source, join(root, file), root)
-    return fg.sync(include, { cwd: root, ignore: exclude }).sort()
+    return globSync(include, { cwd: root, expandDirectories: false, ignore: exclude }).sort()
   }
 
   expect(match('app/(shop)/shop.css', '@source "./**/*.tsx";')).toEqual(['app/(shop)/page.tsx'])

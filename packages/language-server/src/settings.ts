@@ -3,7 +3,6 @@ import {
   type MasterCSSLanguageServiceSettings
 } from '@master/css-language-service'
 import { createDefu } from 'defu'
-import type { Pattern } from 'fast-glob'
 import type { MasterCSSDesignSystemOptions } from '@master/css-tooling/lint'
 
 export const defaultLanguageServerSettings: Readonly<MasterCSSLanguageServerSettings> = Object.freeze({
@@ -14,7 +13,7 @@ export const defaultLanguageServerSettings: Readonly<MasterCSSLanguageServerSett
 
 export type MasterCSSLanguageServerSettings = MasterCSSLanguageServiceSettings & {
   /** `'auto'`, one glob or a list of globs, relative to each workspace folder. */
-  workspaces?: Pattern | readonly Pattern[]
+  workspaces?: string | readonly string[]
   verbose?: boolean
   /** Opt-in checks for authored CSS in this workspace's managed stylesheet graph. */
   designSystem?: MasterCSSDesignSystemOptions

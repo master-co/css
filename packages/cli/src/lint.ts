@@ -17,7 +17,7 @@ import { SourcePolicy } from '@master/css-tooling/scanner/node'
 import { loadProjectManifest } from '@master/css-compiler/project'
 import defaultManifestJSON from '@master/css-preset/default-manifest.json' with { type: 'json' }
 import type { MasterCSSManifest } from '@master/css-schema/manifest'
-import fg from 'fast-glob'
+import { globSync } from 'tinyglobby'
 import fs from 'node:fs'
 import path from 'node:path'
 import { parseMaxWarnings } from './options'
@@ -78,8 +78,9 @@ function normalizeSourcePatterns(specifiedSourcePaths?: string[]) {
 }
 
 function resolveSourcePaths(policy: SourcePolicy, sourcePatterns: string[], ignore: string[] = []) {
-  return fg.sync(policy.globPatterns(sourcePatterns), {
+  return globSync(policy.globPatterns(sourcePatterns), {
     cwd: policy.projectDir,
+    expandDirectories: false,
     ignore,
     onlyFiles: true,
     // As the source policy and the build integrations do: dot directories such as

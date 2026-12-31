@@ -20,9 +20,8 @@ import { createDependencyRebuild } from './dependency-rebuild'
 // Chokidar reports one change of a path per 50 ms and drops the rest; check after it.
 const CHANGE_THROTTLE_MS = 100
 const DEFAULT_SOURCE_PATTERNS = ['**/*.{html,htm,js,mjs,jsx,cjs,ts,tsx,mts,cts,svelte,astro,vue,md,mdx,pug,php}']
-type FastGlob = Pick<typeof import('fast-glob'), 'sync' | 'generateTasks'>
+type GlobSync = typeof import('tinyglobby').globSync
 type Chokidar = typeof import('chokidar').default
-type Bytes = (value: number) => string
 type ScannerModule = typeof import('@master/css-tooling/scanner/node')
 type StylesheetModule = typeof import('@master/css-compiler/stylesheet')
 type ProjectModule = typeof import('@master/css-compiler/project')
@@ -30,9 +29,8 @@ type ProjectModule = typeof import('@master/css-compiler/project')
 let scannerModulePromise: Promise<ScannerModule> | undefined
 let stylesheetModulePromise: Promise<StylesheetModule> | undefined
 let projectModulePromise: Promise<ProjectModule> | undefined
-let fastGlobModulePromise: Promise<FastGlob> | undefined
+let globSyncPromise: Promise<GlobSync> | undefined
 let chokidarModulePromise: Promise<Chokidar> | undefined
-let bytesPromise: Promise<Bytes> | undefined
 
 export interface GenerateOptions {
   strict?: boolean
@@ -82,13 +80,14 @@ function filesystemSourceIdentity(cwd: string, source: string) {
 function resolveSourcePaths(
   scanner: MasterCSSScanner,
   policy: SourcePolicy,
-  fg: FastGlob,
+  globSync: GlobSync,
   sourcePatterns: string[],
   ignore: readonly string[] = [],
   explicit = false
 ) {
-  const sources = fg.sync(policy.globPatterns(sourcePatterns), {
+  const sources = globSync(policy.globPatterns(sourcePatterns), {
     cwd: scanner.cwd,
+    expandDirectories: false,
     ignore: [...ignore],
     // As the source policy and the build integrations do: dot directories such as
     // `.vitepress` hold sources, and links can loop back into the project.
@@ -118,11 +117,16 @@ async function prepareScanner(
   await scanSourceFiles(scanner, sourcePaths)
 }
 
+/** A size such as `512B` or `1.5KB`. */
+export function formatBytes(size: number) {
+  const exponent = size < 1024 ? 0 : Math.min(3, Math.floor(Math.log2(size) / 10))
+  return `${Number((size / 1024 ** exponent).toFixed(2))}${['B', 'KB', 'MB', 'GB'][exponent]}`
+}
+
 async function reportExport(scanner: MasterCSSScanner, css: string, filename = DEFAULT_SCAN_OUTPUT) {
   const filepath = path.resolve(scanner.cwd, filename)
   if (scanner.options.verbose) {
-    const bytes = await loadBytes()
-    process.stderr.write(`${filename} exported ${bytes(Buffer.byteLength(css))}\n`)
+    process.stderr.write(`${filename} exported ${formatBytes(Buffer.byteLength(css))}\n`)
   }
   scanner.emit('export', filename, filepath)
 }
@@ -182,10 +186,10 @@ export default async function runGenerate(specifiedSourcePaths: string[] = [], o
   ])
   const [
     { MasterCSSScanner, SourcePolicy },
-    fg
+    globSync
   ] = await Promise.all([
     loadCSSScanner(),
-    loadFastGlob()
+    loadGlobSync()
   ])
   const { watch, output, verbose, cwd } = options
   const scanner = new MasterCSSScanner({
@@ -272,7 +276,7 @@ export default async function runGenerate(specifiedSourcePaths: string[] = [], o
   const scanPaths = () => resolveSourcePaths(
     scanner,
     policy,
-    fg,
+    globSync,
     sourcePatterns,
     specifiedSourcePaths.length ? [] : scanner.options.exclude,
     specifiedSourcePaths.length > 0
@@ -390,7 +394,7 @@ export default async function runGenerate(specifiedSourcePaths: string[] = [], o
     const rebuildDependency = createDependencyRebuild(() => rebuild(), () => pipelineReady)
     // Retain the original ancestor coverage across rotations so deleting and
     // recreating a formerly missing source directory remains observable.
-    const sourcePlan = createSourceWatchPlan(fg, policy, sourcePatterns,
+    const sourcePlan = createSourceWatchPlan(policy, sourcePatterns,
       specifiedSourcePaths.length ? [] : scanner.options.exclude)
     const startSourceWatcher = async (reconcile = false) => {
       if (stopped) return
@@ -502,17 +506,12 @@ function loadProjectModule() {
   return projectModulePromise
 }
 
-function loadFastGlob() {
-  fastGlobModulePromise ||= import('fast-glob').then((mod) => mod.default || mod)
-  return fastGlobModulePromise
+function loadGlobSync() {
+  globSyncPromise ||= import('tinyglobby').then((mod) => mod.globSync)
+  return globSyncPromise
 }
 
 function loadChokidar() {
   chokidarModulePromise ||= import('chokidar').then((mod) => mod.default)
   return chokidarModulePromise
-}
-
-function loadBytes() {
-  bytesPromise ||= import('bytes').then((mod) => (mod as unknown as { default?: Bytes }).default || mod as unknown as Bytes)
-  return bytesPromise
 }

@@ -30,6 +30,7 @@
     "tests/**/*.test.ts",
     "tests/**/test.ts",
     "tests/setup.ts",
+    "tests/create-document.ts",
     "tests/connection.ts"
   ]
 }

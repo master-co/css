@@ -1,6 +1,6 @@
 import { SourcePolicy } from '@master/css-tooling/scanner/node'
 import { extname } from 'node:path'
-import fg from 'fast-glob'
+import { glob } from 'tinyglobby'
 import { renderClassNamesSync } from '@master/css/node'
 import { createMasterCSSInspectionReport, captureMasterCSSProject, type MasterCSSDesignSystemOptions } from '@master/css-compiler/diagnostics'
 import { createToolingSessionSync } from '@master/css-tooling/node'
@@ -42,8 +42,9 @@ export async function resolveSourceFiles(context: MasterCSSMCPContext, explicitP
   const patterns = [...(explicitPatterns ?? defaultPatterns)]
   context.validateGlobPatterns(patterns)
   const policy = new SourcePolicy(context.root, { exclude: ignore })
-  const sources = await fg(policy.globPatterns(patterns), {
+  const sources = await glob(policy.globPatterns(patterns), {
     cwd: context.root,
+    expandDirectories: false,
     ignore,
     onlyFiles: true,
     // Dot directories such as `.vitepress` hold sources, as a project scan reads them.
@@ -62,7 +63,7 @@ export async function scanProject(context: MasterCSSMCPContext, options: ScanPro
   let routeStylesheets: string[] | undefined
   if (options.routeStylesheets?.length) {
     context.validateGlobPatterns(options.routeStylesheets)
-    const sources = await fg(options.routeStylesheets, { cwd: context.root, ignore: DEFAULT_IGNORE_PATTERNS, onlyFiles: true, followSymbolicLinks: false })
+    const sources = await glob(options.routeStylesheets, { cwd: context.root, expandDirectories: false, ignore: DEFAULT_IGNORE_PATTERNS, onlyFiles: true, followSymbolicLinks: false })
     if (sources.some(source => !source.endsWith('.css'))) throw new Error('routeStylesheets must match .css files only.')
     routeStylesheets = await Promise.all(sources.sort().map(source => context.resolveExistingFile(source)))
   }

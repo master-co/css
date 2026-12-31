@@ -9,7 +9,7 @@ import {
 import { SourcePolicy } from '@master/css-tooling/scanner/node'
 import { validateClassNames } from '@master/css-tooling/validator'
 import { discoverManifestEntries, loadProjectManifest } from '../project/manifest'
-import fg from 'fast-glob'
+import { globSync } from 'tinyglobby'
 import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -92,8 +92,9 @@ function normalizeGlobPatterns(patterns: readonly string[]) {
 }
 
 function resolveSourcePaths(cwd: string, sourcePatterns: readonly string[], ignore: readonly string[] = []) {
-  return fg.sync(new SourcePolicy(cwd).globPatterns(sourcePatterns), {
+  return globSync(new SourcePolicy(cwd).globPatterns(sourcePatterns), {
     cwd,
+    expandDirectories: false,
     ignore: normalizeGlobPatterns(ignore),
     onlyFiles: true,
     // Dot directories such as `.vitepress` hold sources, as the source policy reads them.

@@ -1,6 +1,6 @@
 import { readFile, realpath, stat } from 'node:fs/promises'
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path'
-import fg from 'fast-glob'
+import { glob } from 'tinyglobby'
 import { isContained } from './paths'
 import type MasterCSSMCPContext from './context'
 import { startChecker, type CheckedFile } from './contract-checker'
@@ -211,7 +211,7 @@ export async function discoverContracts(context: MasterCSSMCPContext) {
     }
   }
   const files = accepted.length
-    ? (await fg(accepted, { cwd: context.root, ignore: DEFAULT_IGNORE_PATTERNS, onlyFiles: true, followSymbolicLinks: false })).sort()
+    ? (await glob(accepted, { cwd: context.root, expandDirectories: false, ignore: DEFAULT_IGNORE_PATTERNS, onlyFiles: true, followSymbolicLinks: false })).sort()
     : []
   if (files.length > MAX_PROJECT_CONTRACT_FILES) {
     warn('CONTRACT_FILES_TRUNCATED', `The project's contract patterns match ${files.length} files; only the first ${MAX_PROJECT_CONTRACT_FILES} are read.`)

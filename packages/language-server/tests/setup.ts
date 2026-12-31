@@ -3,7 +3,7 @@ import { MasterCSSLanguageServer, type MasterCSSLanguageServerSettings, type Mas
 import { beforeAll, describe } from 'vitest'
 import { resolve } from 'node:path'
 import { URI } from 'vscode-uri'
-import createDocument from '../src/utils/create-document'
+import createDocument from './create-document'
 import { connect } from './connection'
 import { TextDocument } from 'vscode-languageserver-textdocument'
 
