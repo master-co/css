@@ -110,7 +110,20 @@ Use the CDN runtime for a plain HTML page with the default preset. Keep the scri
 
 The IIFE starts automatically and registers the document runtime as `globalThis.masterCSSRuntime`. It starts the engine and program download immediately, then waits for the initial document to finish parsing before observing classes and revealing the page. The bundle includes the JavaScript engine. The Master CDN and jsDelivr npm package entries load `dist/default-program.bin` inside that package; explicit `.js` URLs load `default-program.bin` beside the script. Keep both artifacts from the same build.
 
-The program is fetched binary data, so its preload uses `as="fetch" crossorigin`, including on the same origin. The classic script preload uses `as="script"`. For `cdn.master.co`, both the binary preload and runtime fetch use its jsDelivr destination directly, because the Master CDN redirect does not carry CORS headers. The CDN must serve the program with CORS headers. A Content Security Policy must permit the CDN and its jsDelivr redirect target for script/style loading and program fetching (`connect-src`), as well as the generated stylesheet. No Wasm is loaded, so `wasm-unsafe-eval` is not needed.
+The program is fetched binary data, so its preload uses `as="fetch" crossorigin`, including on the same origin. The classic script preload uses `as="script"`. For `cdn.master.co`, both the binary preload and runtime fetch use its jsDelivr destination directly, because the Master CDN redirect does not carry CORS headers. The CDN must serve the program with CORS headers. No Wasm is loaded and no code is evaluated from strings, so a page needs neither `wasm-unsafe-eval` nor `unsafe-eval`.
+
+## Content Security Policy
+
+The runtime writes its rules to a style element, which a policy without `'unsafe-inline'` applies only with a nonce. It uses the nonce of the first element in the document that has one, such as the script that loads it or the `<meta property="csp-nonce">` of Vite:
+
+```html
+<!-- Content-Security-Policy: script-src 'nonce-R4nd0m'; style-src 'self' 'nonce-R4nd0m'; connect-src 'self' -->
+<script nonce="R4nd0m" src="/master-css/global.min.js"></script>
+```
+
+Pass `MasterCSSRuntime.start({ nonce })` when no element of the page carries it. `connect-src` allows the program, and the external hydration manifest of a progressive page. From the CDN, allow it and its jsDelivr redirect target for scripts, stylesheets and connections.
+
+`startBackfill()` adds its rules to a constructed stylesheet and needs no nonce.
 
 The optional `hidden` attribute prevents the unstyled first paint. Handled startup failures, including a three-second timeout, reveal the content. If the runtime script itself cannot load or JavaScript is disabled, it cannot remove `hidden`; omit it when content must remain readable or use static CSS.
 

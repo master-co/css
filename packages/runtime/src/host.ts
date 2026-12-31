@@ -123,7 +123,8 @@ export default class RuntimeHost {
   constructor(
     protected readonly root: Document | ShadowRoot,
     emittedGlobals: MasterCSSEmittedGlobals | undefined,
-    protected hydrationManifest: MasterCSSHydrationManifest | undefined
+    protected hydrationManifest: MasterCSSHydrationManifest | undefined,
+    private readonly nonce: string | undefined
   ) {
     this.keyframeHost = new KeyframeHost(() => this.getStyleSheet(), () => this.keyframeDefinitions)
     this.emittedGlobals = cloneEmittedGlobals(emittedGlobals)
@@ -174,8 +175,17 @@ export default class RuntimeHost {
     return isDocumentRoot(this.root) ? this.root : this.root.ownerDocument
   }
 
+  /** A nonce-based Content Security Policy applies a style element only with the nonce of the page. */
+  protected createStyleElement() {
+    const document = this.getOwnerDocument()
+    const style = document.createElement('style')
+    const nonce = this.nonce ?? document.querySelector<HTMLElement>('[nonce]')?.nonce
+    if (nonce) style.nonce = nonce
+    return style
+  }
+
   protected createRuntimeStyle() {
-    this.style = this.getOwnerDocument().createElement('style')
+    this.style = this.createStyleElement()
     this.style.id = MASTER_CSS_RUNTIME_STYLE_ID
     this.style.setAttribute('blocking', 'render')
     this.container.append(this.style)

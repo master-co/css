@@ -36,6 +36,11 @@ export interface MasterCSSRuntimeStartOptions extends MasterCSSRuntimeOptions {
   /** `idle` starts a deferred engine when the browser is idle, before a class needs it. */
   readonly enginePrefetch?: 'none' | 'idle'
   readonly startupTimeoutMs?: number
+  /**
+   * The Content Security Policy nonce of the style elements the runtime creates.
+   * By default, that of the first element in the document with a `nonce` attribute.
+   */
+  readonly nonce?: string
   readonly onDiagnostic?: (diagnostic: MasterCSSDiagnostic) => void
 }
 

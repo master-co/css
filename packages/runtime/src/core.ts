@@ -152,7 +152,7 @@ export class MasterCSSRuntime extends RuntimeHost implements Disposable {
     hydrationManifest: MasterCSSHydrationManifest | undefined,
     loaded?: LoadedEngine
   ) {
-    super(root, options.emittedGlobals, hydrationManifest)
+    super(root, options.emittedGlobals, hydrationManifest, options.nonce)
     this.programSource = options.program
     this.renderedClassNames = getRenderedClassNames(hydrationManifest)
     this.engineBinding = options.binding || 'auto'
@@ -462,7 +462,7 @@ export class MasterCSSRuntime extends RuntimeHost implements Disposable {
   private matchesEngineSnapshotText(snapshot: MasterCSSEngineSnapshot) {
     const sheet = this.getStyleSheet()
     if (!sheet) return false
-    const expectedStyle = this.getOwnerDocument().createElement('style')
+    const expectedStyle = this.createStyleElement()
     expectedStyle.media = 'not all'
     expectedStyle.textContent = snapshot.text
     this.container.append(expectedStyle)

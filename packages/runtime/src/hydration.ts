@@ -76,9 +76,8 @@ function resolveExternalHydrationManifestURL(root: Document | ShadowRoot, source
 
 async function importHydrationManifest(url: string): Promise<MasterCSSHydrationManifest> {
   try {
-    // The manifest URL is only known at runtime, and the JSON module import is deliberate:
-    // it stays within script-src so strict CSP without connect-src still hydrates. The ignore
-    // comments keep bundlers from trying to resolve the specifier at build time.
+    // The manifest URL is only known at runtime. The ignore comments keep bundlers from trying
+    // to resolve the specifier at build time.
     const value: unknown = (await import(/* @vite-ignore */ /* webpackIgnore: true */ url, { with: { type: 'json' } })).default
     const hydrationManifest = validateHydrationManifest(value)
     if (hydrationManifest) return hydrationManifest
