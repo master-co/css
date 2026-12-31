@@ -8,8 +8,8 @@ permissions:
 
 jobs:
   check:
-    # The commit hook and the PR title check already apply this policy; a direct push can skip
-    # both (--no-verify, rebuilt or web-edited commits), so check every pushed commit again here.
+    # The commit hook already applies this policy; --no-verify, squash merges and web-edited
+    # commits can skip it, so check every pushed commit again here.
     # It reports without gating the release, which resolves such a commit to no release anyway.
     runs-on: ubuntu-latest
     timeout-minutes: 10
