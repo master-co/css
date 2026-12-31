@@ -79,6 +79,9 @@ console.log(result.classNames)
 console.log(result.diagnostics)
 ```
 
+Under a Content Security Policy, `style#master-css` takes the nonce that the page's scripts carry. Pass
+`nonce` when they have none.
+
 ### `createServerRenderer()`
 
 Create a manifest-scoped renderer when one process renders multiple documents.

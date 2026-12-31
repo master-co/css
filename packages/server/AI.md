@@ -61,6 +61,7 @@ session, and live CSS state are internal.
 - Preserve sorted CSS output.
 - Update existing `style#master-css` instead of injecting duplicates.
 - Take positions from `src/html-parser.ts`: htmlparser2 ends a closing tag at its name, so the token after `</title >` would start inside the tag.
+- `style#master-css` takes the `nonce` option, its own nonce, or that of the page's first script with one, so hosts that only put a nonce on scripts (SvelteKit, Nuxt modules) need no option. The hydration manifest is a data block, which no policy blocks.
 - Edit the page source by offsets and never reserialize it: htmlparser2 follows neither the CDATA, script-escaping nor optional-tag rules of browsers, so a serialized page can differ from the authored DOM.
 - Insert into the document's own `<head>`, or after the doctype when a page has neither `<html>` nor `<head>`.
 - Replace the parser only for a demonstrated need.

@@ -66,6 +66,15 @@ describe('Astro server middleware', () => {
     expect(html).not.toContain('--color-host:')
   })
 
+  it('gives its style element the nonce of the page\'s policy', async () => {
+    const middleware = createMasterCSSMiddleware(defaultManifest)
+    const response = await middleware({} as never, vi.fn(async () => new Response('<html><head></head><body class="block"></body></html>', {
+      headers: { 'content-type': 'text/html', 'content-security-policy': 'script-src \'self\' \'nonce-a+b/c=\'; style-src \'nonce-a+b/c=\'' }
+    })) as never) as Response
+
+    expect(await response.text()).toContain('<style id="master-css" nonce="a+b/c=">')
+  })
+
   it('does not consume non-HTML responses', async () => {
     const response = new Response('{"ok":true}', {
       headers: {

@@ -53,7 +53,8 @@ export function createMasterCSSMiddleware(
     const prerender = context.isPrerendered ? prerenderStylesheets() : undefined
     const rendered = renderer.renderHTML(await response.text(), {
       hydrationManifest: hydrate ? 'inject' : false,
-      stylesheets: await prerender?.stylesheets()
+      stylesheets: await prerender?.stylesheets(),
+      nonce: nonceOf(response)
     })
     return createResponse(response, rendered.html)
   }

@@ -50,6 +50,15 @@ describe('Svelte server hook renderer', () => {
       .toHaveLength(1)
   })
 
+  test('gives the style element the nonce of the page\'s scripts', async () => {
+    const html = await renderWithHandle(createMasterCSSHandle({ manifest: defaultManifest }), [
+      '<html><head></head><body class="fg-red">',
+      '<script nonce="a+b/c=">start()</script></body></html>'
+    ])
+
+    expect(html).toContain('<style id="master-css" nonce="a+b/c=">')
+  })
+
   test('isolates render state between responses', async () => {
     const handle = createMasterCSSHandle({ manifest: defaultManifest })
     const first = await renderWithHandle(handle, [

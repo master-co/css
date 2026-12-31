@@ -40,6 +40,11 @@ export interface MasterCSSHTMLDocumentOptions {
   readonly stylesheets?: readonly MasterCSSServerStylesheet[]
   /** Resolves the page's stylesheet links. */
   readonly documentURL?: string
+  /**
+   * The Content Security Policy nonce of `style#master-css`. By default, that of the
+   * page's first script with one. An existing style element keeps its own.
+   */
+  readonly nonce?: string
 }
 
 export interface MasterCSSHTMLRenderResult {
@@ -139,15 +144,23 @@ export function renderHTMLWithSnapshot(
   const source = external && hydrated && escapeAttributeValue(externalSource(external, hydrated))
   const script = hydrationOption === 'inject' && hydrated && serializeMasterCSSHydrationManifest(hydrated)
 
+  const nonce = options.nonce === undefined
+    ? styleElement?.element.attribs.nonce ?? document.nonce
+    : escapeAttributeValue(options.nonce)
+  const attributes = {
+    ...(nonce ? { nonce } : {}),
+    ...(source === undefined ? {} : { [MASTER_CSS_HYDRATION_MANIFEST_ATTR]: source })
+  }
+
   let insertedStyle = ''
   let insertedScript = ''
   const css = styleText(snapshot.cssText)
   if (styleElement) {
-    edits.push(replaceElement(html, styleElement, css, { [MASTER_CSS_HYDRATION_MANIFEST_ATTR]: source }))
+    edits.push(replaceElement(html, styleElement, css, { [MASTER_CSS_HYDRATION_MANIFEST_ATTR]: undefined, ...attributes }))
   } else {
     insertedStyle = openingTag('style', {
       id: MASTER_CSS_RUNTIME_STYLE_ID,
-      ...(source === undefined ? {} : { [MASTER_CSS_HYDRATION_MANIFEST_ATTR]: source })
+      ...attributes
     }) + css + '</style>'
   }
   if (script) {

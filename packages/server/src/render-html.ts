@@ -18,13 +18,14 @@ export function renderHTML(
     hydrationManifest,
     stylesheets,
     documentURL,
+    nonce,
     manifest,
     emittedGlobals,
     maxCachedClasses
   } = options
   const renderer = createServerRenderer({ manifest, emittedGlobals, maxCachedClasses })
   try {
-    return renderer.renderHTML(html, { hydrationManifest, stylesheets, documentURL })
+    return renderer.renderHTML(html, { hydrationManifest, stylesheets, documentURL, nonce })
   } finally {
     renderer.dispose()
   }
@@ -37,12 +38,13 @@ export function createHTMLRenderSession(
     hydrationManifest,
     stylesheets,
     documentURL,
+    nonce,
     manifest,
     emittedGlobals,
     maxCachedClasses
   } = options
   const renderer = createServerRenderer({ manifest, emittedGlobals, maxCachedClasses })
-  return bindHTMLRenderSessionInternal(renderer, { hydrationManifest, stylesheets, documentURL }, true)
+  return bindHTMLRenderSessionInternal(renderer, { hydrationManifest, stylesheets, documentURL, nonce }, true)
 }
 
 export interface MasterCSSHTMLStreamOptions

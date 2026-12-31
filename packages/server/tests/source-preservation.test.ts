@@ -82,6 +82,24 @@ test('fills placeholders in place and is idempotent', () => {
   }
 })
 
+test('gives the style element the nonce of the page', () => {
+  const page = (scripts: string, placeholder = '') => `<html><head>${scripts}${placeholder}</head><body class="block"></body></html>`
+  const renderWith = (html: string, nonce?: string) => renderHTML(html, { manifest, nonce }).html
+  const script = '<script nonce="a+b/c=" src="/app.js"></script>'
+  const styled = (nonce: string) => `<style id="master-css" nonce="${nonce}">${block}</style>`
+  expect(renderWith(page(`<script src="/a.js"></script>${script}<script nonce="d"></script>`)))
+    .toBe(page(`<script src="/a.js"></script>${script}<script nonce="d"></script>`, styled('a+b/c=')))
+  expect(renderWith(page(script), 'e"f')).toBe(page(script, styled('e&quot;f')))
+  expect(renderWith(page(''), 'e')).toBe(page('', styled('e')))
+  // Only the page's own scripts tell its nonce, and an empty option adds none.
+  expect(renderWith('<html><head></head><body class="block"><p nonce="x">a</p></body></html>')).toContain(style)
+  expect(renderWith(page(script), '')).toBe(page(script, style))
+  // A placeholder without a nonce takes one; its own stays unless the option names another.
+  expect(renderWith(page(script, '<style id="master-css"></style>'))).toBe(page(script, styled('a+b/c=')))
+  expect(renderWith(page(script, '<style id="master-css" nonce="g"></style>'))).toBe(page(script, styled('g')))
+  expect(renderWith(page(script, '<style id="master-css" nonce="g"></style>'), 'h')).toBe(page(script, styled('h')))
+})
+
 test('escapes an external hydration source as an attribute value', () => {
   expect(render('<html><head></head><body class="block"></body></html>', { type: 'external', source: '/m.json?a=1&lang=en&copy="2"' }))
     .toContain('<style id="master-css" data-master-css-hydration-manifest="/m.json?a=1&amp;lang=en&amp;copy=&quot;2&quot;">')

@@ -25,6 +25,8 @@ export interface ParsedHTML {
   readonly styleElement?: SourceElement
   readonly hydrationScripts: readonly SourceElement[]
   readonly nativeStyleElements: Element[]
+  /** The nonce the page's own scripts carry, in its source form. */
+  readonly nonce?: string
 }
 
 export default function parseHTML(html: string): ParsedHTML {
@@ -33,6 +35,7 @@ export default function parseHTML(html: string): ParsedHTML {
   const documentElements: SourceElement[] = []
   const hydrationScripts: SourceElement[] = []
   const nativeStyleElements: Element[] = []
+  let nonce: string | undefined
 
   const indexOfTagEnd = (index: number) => {
     const end = html.indexOf('>', index)
@@ -43,6 +46,7 @@ export default function parseHTML(html: string): ParsedHTML {
     if (source && element.type === 'tag') {
       documentElements.push(source)
     } else if (source && element.type === 'script') {
+      nonce ||= element.attribs.nonce
       if (element.attribs.id === MASTER_CSS_HYDRATION_MANIFEST_SCRIPT_ID
         && !hasAncestor(element, UNSAFE_PLACEHOLDER_ANCESTORS)) hydrationScripts.push(source)
     } else if (element.type === 'style') {
@@ -81,6 +85,7 @@ export default function parseHTML(html: string): ParsedHTML {
     headElement,
     styleElement,
     hydrationScripts,
-    nativeStyleElements
+    nativeStyleElements,
+    nonce
   }
 }
