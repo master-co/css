@@ -97,7 +97,7 @@ for (const suffix of ['PROJECT', 'SUBDOMAIN', 'MODE']) {
   const value = site.env[`PAGES_${suffix === 'MODE' ? 'RELEASE_MODE' : suffix}`]
   assert.equal(value, `\${{ vars.CLOUDFLARE_PAGES_${suffix} }}`)
 }
-assert.equal(site.steps.find(step => step.uses === 'actions/download-artifact@v7').with.name, '${{ needs.release.outputs.artifact_name }}', 'Site retries must use the owning release attempt artifact')
+assert.equal(site.steps.find(step => step.uses?.startsWith('actions/download-artifact@')).with.name, '${{ needs.release.outputs.artifact_name }}', 'Site retries must use the owning release attempt artifact')
 const siteRuns = site.steps.map(step => step.run ?? '').join('\n')
 assert.doesNotMatch(JSON.stringify(site), /CLOUDFLARE_API_TOKEN|CLOUDFLARE_ACCOUNT_ID|wrangler pages deploy/, 'Git App delivery must not use Cloudflare credentials or upload commands')
 const order = ['pages-site-release.mjs plan', 'pages-site-release.mjs preflight', 'bun run build:site', 'pages-site-release.mjs identity',
@@ -111,7 +111,7 @@ for (const command of order) {
 const delivery = site.steps.find(step => step.run === 'node scripts/pages-site-release.mjs deliver')
 assert.equal(delivery.env.GITHUB_TOKEN, '${{ secrets.GITHUB_TOKEN }}')
 assert.equal(site.steps.filter(step => step.env?.GITHUB_TOKEN).length, 1, 'Do not expose the repository write token during site dependency builds')
-const receipt = site.steps.find(step => step.uses === 'actions/upload-artifact@v7' && step.with.path === 'release-artifacts/site-delivery.json')
+const receipt = site.steps.find(step => step.uses?.startsWith('actions/upload-artifact@') && step.with.path === 'release-artifacts/site-delivery.json')
 assert.equal(receipt?.if, '${{ always() && steps.plan.outputs.deliver == \'true\' }}', 'Keep recovery receipts when a delivery step fails after an external write')
 assert.equal(receipt.with.name, 'site-delivery-${{ github.sha }}-${{ github.run_attempt }}', 'Retain each owning workflow attempt independently')
 const registry = releaseWorkflow.jobs['mcp-registry']

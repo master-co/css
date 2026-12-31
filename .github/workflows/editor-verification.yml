@@ -28,7 +28,7 @@ jobs:
           - { package: binding-linux-arm64-musl, runner: ubuntu-24.04-arm, musl: true }
           - { package: binding-linux-x64-musl, runner: ubuntu-24.04, musl: true }
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
@@ -51,7 +51,7 @@ jobs:
       - name: Preserve artifact modes in transport
         shell: bash
         run: tar -czf editor-${{ matrix.package }}.tgz -C packages ${{ matrix.package }}
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: editor-${{ matrix.package }}
           path: editor-${{ matrix.package }}.tgz
@@ -68,7 +68,7 @@ jobs:
     outputs:
       version: ${{ steps.editor.outputs.version }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -91,7 +91,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup-bun
@@ -102,7 +102,7 @@ jobs:
         env:
           EDITOR_VERSION: ${{ needs.version.outputs.version }}
         run: node packages/vscode/scripts/editor-version.mjs --stamp "$EDITOR_VERSION"
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           pattern: editor-binding-*
           path: editor-native
@@ -129,7 +129,7 @@ jobs:
           bun run --filter @master/css-vscode vscode:package -- --out-dir vsix/masterco
           bun run --filter @master/css-vscode vscode:package -- --publisher master --out-dir vsix/master
           node packages/vscode/scripts/verify-vsix-archives.mjs --marketplace-dir packages/vscode/vsix/masterco --open-vsx-dir packages/vscode/vsix/master --proof packages/vscode/vsix/inventory.json
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: editor-vsix
           path: packages/vscode/vsix/
@@ -154,14 +154,14 @@ jobs:
           - { target: alpine-arm64, runner: ubuntu-24.04-arm, musl: true }
           - { target: alpine-x64, runner: ubuntu-24.04, musl: true }
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           name: editor-vsix
           path: candidate-vsix
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: "26"
       - name: Install isolated official VS Code testing tools
@@ -227,7 +227,7 @@ jobs:
               --proof "proofs/$EDITOR_TARGET-$publisher.json" \
               --playwright-module "$RUNNER_TEMP/editor-browser/node_modules/playwright/index.mjs"
           done
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ always() }}
         with:
           name: editor-proof-${{ matrix.target }}
@@ -247,19 +247,19 @@ jobs:
         env:
           RESULTS: ${{ toJSON(needs) }}
         run: node -e 'for (const job of Object.values(JSON.parse(process.env.RESULTS))) if (job.result !== "success") process.exit(1)'
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
       - name: Use the editor version of this revision's release
         env:
           EDITOR_VERSION: ${{ needs.version.outputs.version }}
         run: node packages/vscode/scripts/editor-version.mjs --stamp "$EDITOR_VERSION"
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           pattern: editor-proof-*
           path: proofs
           merge-multiple: true
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           name: editor-vsix
           path: candidate-vsix

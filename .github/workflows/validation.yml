@@ -46,7 +46,7 @@ jobs:
       full: ${{ steps.range.outputs.full }}
       range_valid: ${{ steps.range.outputs.range_valid }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -110,7 +110,7 @@ jobs:
       TURBO_SCM_BASE: ${{ needs.preflight.outputs.base_sha }}
       TURBO_SCM_HEAD: ${{ needs.preflight.outputs.head_sha }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -183,7 +183,7 @@ jobs:
       TURBO_SCM_BASE: ${{ needs.preflight.outputs.base_sha }}
       TURBO_SCM_HEAD: ${{ needs.preflight.outputs.head_sha }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           fetch-depth: 0
       - uses: ./.github/actions/setup-bun
@@ -355,7 +355,7 @@ jobs:
           echo "origin=$origin" >> "$GITHUB_OUTPUT"
       - name: Hand the built site to the browser jobs
         if: ${{ steps.consumers.outputs.site_affected == 'true' }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: site-build-${{ github.sha }}
           path: site/out/
@@ -380,7 +380,7 @@ jobs:
         shell: bash
         run: find .turbo/cache -type f -mtime +7 -delete || true
       - if: ${{ always() && github.event_name != 'pull_request' }}
-        uses: actions/cache/save@v6
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .turbo/cache
           key: ${{ runner.os }}-${{ runner.arch }}-bun-1.5.0-turbo-build-${{ github.ref_name }}-${{ github.run_id }}
@@ -395,13 +395,13 @@ jobs:
       matrix:
         browser: [chromium, firefox, webkit]
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup-bun
         with:
           turbo-cache: "false"
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           name: site-build-${{ github.sha }}
           path: site/out
@@ -415,7 +415,7 @@ jobs:
           node site/scripts/verify-release-site.mjs --out site/out --origin "$SITE_ORIGIN" --browsers "$BROWSER" --report "site/test-results/release-site-$BROWSER.json"
       - name: Retain this browser's evidence
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: site-browser-${{ matrix.browser }}-${{ github.sha }}
           path: |
@@ -433,17 +433,17 @@ jobs:
     if: ${{ needs.quality_linux.outputs.site_affected == 'true' }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version-file: .nvmrc
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           name: site-build-${{ github.sha }}
           path: site/out
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           pattern: site-browser-*-${{ github.sha }}
           path: site/test-results
@@ -451,7 +451,7 @@ jobs:
       - name: Join the browser reports of this build
         run: node site/scripts/merge-release-site-reports.mjs site/test-results/release-site.json site/test-results/release-site-{chromium,firefox,webkit}.json
       - name: Retain site validation evidence
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: site-validation-${{ github.sha }}
           path: |
@@ -467,7 +467,7 @@ jobs:
     needs: preflight
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           fetch-depth: 0
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
@@ -507,7 +507,7 @@ jobs:
             runner: windows-2025
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           fetch-depth: 0
       - uses: ./.github/actions/setup-bun
@@ -527,7 +527,7 @@ jobs:
         run: node scripts/binding-package-smoke.mjs packages/${{ matrix.package }}
       - name: Upload release-binding artifacts
         if: ${{ inputs.release_build }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: mastercss-${{ matrix.package }}
           path: |
@@ -549,7 +549,7 @@ jobs:
             runner: ubuntu-24.04
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           fetch-depth: 0
       - name: Build, pack, install, and load addon smoke in musl
@@ -570,7 +570,7 @@ jobs:
             '
       - name: Upload release-binding artifacts
         if: ${{ inputs.release_build }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: mastercss-${{ matrix.package }}
           path: |
@@ -587,7 +587,7 @@ jobs:
       TURBO_SCM_BASE: ${{ needs.preflight.outputs.base_sha }}
       TURBO_SCM_HEAD: ${{ needs.preflight.outputs.head_sha }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           fetch-depth: 0
       - uses: ./.github/actions/setup-bun
@@ -610,7 +610,7 @@ jobs:
           bun run turbo "${args[@]}"
       - name: Retain E2E failure and retry diagnostics
         if: ${{ always() }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: e2e-diagnostics-${{ github.sha }}
           path: |
@@ -625,7 +625,7 @@ jobs:
         shell: bash
         run: find .turbo/cache -type f -mtime +7 -delete || true
       - if: ${{ always() && github.event_name != 'pull_request' }}
-        uses: actions/cache/save@v6
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .turbo/cache
           key: ${{ runner.os }}-${{ runner.arch }}-bun-1.5.0-turbo-e2e-${{ github.ref_name }}-${{ github.run_id }}
@@ -638,7 +638,7 @@ jobs:
       TURBO_SCM_BASE: ${{ needs.preflight.outputs.base_sha }}
       TURBO_SCM_HEAD: ${{ needs.preflight.outputs.head_sha }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           fetch-depth: 0
       - uses: ./.github/actions/setup-bun
@@ -679,7 +679,7 @@ jobs:
         shell: bash
         run: find .turbo/cache -type f -mtime +7 -delete || true
       - if: ${{ always() && github.event_name != 'pull_request' }}
-        uses: actions/cache/save@v6
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .turbo/cache
           key: ${{ runner.os }}-${{ runner.arch }}-bun-1.5.0-turbo-compat-${{ github.ref_name }}-${{ github.run_id }}
@@ -692,7 +692,7 @@ jobs:
       TURBO_SCM_BASE: ${{ needs.preflight.outputs.base_sha }}
       TURBO_SCM_HEAD: ${{ needs.preflight.outputs.head_sha }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           fetch-depth: 0
       - uses: ./.github/actions/setup-bun
@@ -733,7 +733,7 @@ jobs:
         shell: bash
         run: find .turbo/cache -type f -mtime +7 -delete || true
       - if: ${{ always() && github.event_name != 'pull_request' }}
-        uses: actions/cache/save@v6
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .turbo/cache
           key: ${{ runner.os }}-${{ runner.arch }}-bun-1.5.0-turbo-compat-${{ github.ref_name }}-${{ github.run_id }}

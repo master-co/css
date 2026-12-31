@@ -61,14 +61,14 @@ jobs:
       contents: write
       id-token: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           fetch-depth: 0
       - uses: ./.github/actions/setup-bun
         with:
           turbo-cache-scope: build
       - name: Download Tier-1 native artifacts
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           pattern: mastercss-binding-*
           path: binding-artifacts
@@ -108,7 +108,7 @@ jobs:
           echo "artifact_name=npm-release-${GITHUB_SHA}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
       - name: Preserve publication inventory and recovery evidence
         if: ${{ always() }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: npm-release-${{ github.sha }}-${{ github.run_attempt }}
           path: |
@@ -119,7 +119,7 @@ jobs:
           retention-days: 90
       - name: Preserve complete release notes
         if: ${{ always() }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-notes-${{ github.sha }}-${{ github.run_attempt }}
           path: release-artifacts/release-notes.md
@@ -149,7 +149,7 @@ jobs:
       PAGES_SUBDOMAIN: ${{ vars.CLOUDFLARE_PAGES_SUBDOMAIN }}
       PAGES_RELEASE_MODE: ${{ vars.CLOUDFLARE_PAGES_MODE }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
@@ -168,7 +168,7 @@ jobs:
           RELEASE_VERSION: ${{ needs.release.outputs.version }}
       - name: Download the completed npm cohort evidence from its owning attempt
         if: ${{ steps.plan.outputs.deliver == 'true' && needs.release.outputs.released == 'true' }}
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           name: ${{ needs.release.outputs.artifact_name }}
           path: release-artifacts/npm
@@ -179,7 +179,7 @@ jobs:
       - name: Download the site that validation verified for this delivery
         if: ${{ steps.plan.outputs.deliver == 'true' && env.SITE_DELIVERY == 'site' }}
         continue-on-error: true
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           name: site-validation-${{ github.sha }}
           path: site
@@ -204,7 +204,7 @@ jobs:
         run: node scripts/pages-site-release.mjs manifest
       - name: Retain the verified site output
         if: ${{ steps.plan.outputs.deliver == 'true' }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: site-release-${{ github.sha }}
           path: |
@@ -221,7 +221,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Retain exact Git deployment and canonical verification results
         if: ${{ always() && steps.plan.outputs.deliver == 'true' }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: site-delivery-${{ github.sha }}-${{ github.run_attempt }}
           path: release-artifacts/site-delivery.json
@@ -238,7 +238,7 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
@@ -255,12 +255,12 @@ jobs:
           version=$(node packages/vscode/scripts/editor-version.mjs --npm-version "$EDITOR_NPM_VERSION")
           node packages/vscode/scripts/editor-version.mjs --stamp "$version"
       - name: Download the exact VSIX candidates verified in this release run
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           name: editor-vsix
           path: candidate-vsix
       - name: Download every installed extension-host proof from this run
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           pattern: editor-proof-*
           path: editor-proofs
@@ -276,7 +276,7 @@ jobs:
         env:
           OVSX_PAT: ${{ secrets.OVSX_PAT }}
       - name: Preserve the exact editor candidates before publication
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: editor-release-${{ github.sha }}
           path: |
@@ -342,7 +342,7 @@ jobs:
       actions: read
       id-token: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
@@ -373,7 +373,7 @@ jobs:
           MASTER_CSS_RELEASE_RECOVERY: "1"
       - name: Preserve recovery evidence even after partial failure
         if: ${{ always() && steps.evidence.outcome == 'success' }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: npm-release-${{ github.sha }}-${{ github.run_attempt }}
           path: |

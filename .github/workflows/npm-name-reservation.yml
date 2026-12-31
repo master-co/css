@@ -37,7 +37,7 @@ jobs:
       contents: read
       actions: read
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
@@ -59,7 +59,7 @@ jobs:
           NPM_PACKAGE_BOOTSTRAP_TOKEN: ${{ inputs.stage && ((inputs.selection == 'nuxt-canary' && inputs.confirm == 'STAGE NUXT NAME ONLY' && !inputs.canary_run_id) || (inputs.selection == 'remaining-four' && inputs.confirm == 'STAGE REMAINING FOUR NAMES ONLY' && inputs.canary_run_id)) && secrets.NPM_PACKAGE_BOOTSTRAP_TOKEN || '' }}
       - name: Retain prepared archives, staging identifiers, and verification receipts
         if: ${{ always() }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: npm-name-reservation-${{ github.sha }}-${{ github.run_attempt }}
           path: reservation-artifacts/
