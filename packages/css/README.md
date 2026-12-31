@@ -108,6 +108,10 @@ Use Discussions for technical support so answers remain available to other users
 
 Our [Code of Conduct](https://github.com/master-co/css/blob/main/.github/CODE_OF_CONDUCT.md) applies to all Master CSS community channels.
 
+## Security
+
+Every package is published from GitHub Actions with npm provenance, which `npm audit signatures` checks, and runs no install script. The [security guide](https://css.master.co/guide/security) covers Content Security Policy, untrusted class names and the supply chain. Report a vulnerability privately, as the [security policy](https://github.com/master-co/css/blob/main/.github/SECURITY.md) says.
+
 ## Contributing
 Please see our [CONTRIBUTING](https://github.com/master-co/css/blob/main/.github/CONTRIBUTING.md) for workflow.
 
