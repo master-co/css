@@ -61,14 +61,14 @@ jobs:
       contents: write
       id-token: write
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       - uses: ./.github/actions/setup-bun
         with:
           turbo-cache-scope: build
       - name: Download Tier-1 native artifacts
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: mastercss-binding-*
           path: binding-artifacts
@@ -149,7 +149,7 @@ jobs:
       PAGES_SUBDOMAIN: ${{ vars.CLOUDFLARE_PAGES_SUBDOMAIN }}
       PAGES_RELEASE_MODE: ${{ vars.CLOUDFLARE_PAGES_MODE }}
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
@@ -168,7 +168,7 @@ jobs:
           RELEASE_VERSION: ${{ needs.release.outputs.version }}
       - name: Download the completed npm cohort evidence from its owning attempt
         if: ${{ steps.plan.outputs.deliver == 'true' && needs.release.outputs.released == 'true' }}
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ${{ needs.release.outputs.artifact_name }}
           path: release-artifacts/npm
@@ -179,7 +179,7 @@ jobs:
       - name: Download the site that validation verified for this delivery
         if: ${{ steps.plan.outputs.deliver == 'true' && env.SITE_DELIVERY == 'site' }}
         continue-on-error: true
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: site-validation-${{ github.sha }}
           path: site
@@ -238,7 +238,7 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
@@ -255,12 +255,12 @@ jobs:
           version=$(node packages/vscode/scripts/editor-version.mjs --npm-version "$EDITOR_NPM_VERSION")
           node packages/vscode/scripts/editor-version.mjs --stamp "$version"
       - name: Download the exact VSIX candidates verified in this release run
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: editor-vsix
           path: candidate-vsix
       - name: Download every installed extension-host proof from this run
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: editor-proof-*
           path: editor-proofs
@@ -285,7 +285,7 @@ jobs:
           if-no-files-found: error
           retention-days: 90
       - name: Azure login for VSCE
-        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
@@ -342,7 +342,7 @@ jobs:
       actions: read
       id-token: write
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
