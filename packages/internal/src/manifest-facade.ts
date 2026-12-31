@@ -51,6 +51,10 @@ export function toServerManifestFileURL(relativePath: string, format: string) {
   if (format === 'cjs') return `new URL(${path}, require('node:url').pathToFileURL(__filename).href).href`
 }
 
+/**
+ * JSON module syntax is evaluated from a string so that no bundler parses it. Browsers without
+ * that syntax, and pages whose Content Security Policy forbids `eval`, fetch the manifest instead.
+ */
 export function toBrowserManifestFacadeModule(urlExpression: string) {
   return [
     `const masterCSSManifestURL = ${urlExpression};`,
@@ -59,7 +63,7 @@ export function toBrowserManifestFacadeModule(urlExpression: string) {
     `try {`,
     `    loadMasterCSSManifestModule = new Function('specifier', "return import(specifier, { with: { type: 'json' } })");`,
     `} catch (error) {`,
-    `    if (error?.name !== 'SyntaxError') throw error;`,
+    `    if (!['SyntaxError', 'EvalError'].includes(error?.name)) throw error;`,
     `}`,
     `let masterCSSManifest;`,
     `if (loadMasterCSSManifestModule) {`,
@@ -102,7 +106,7 @@ export function toUniversalManifestFacadeModule(urlExpression: string) {
     `    try {`,
     `        load = new Function('specifier', "return import(specifier, { with: { type: 'json' } })");`,
     `    } catch (error) {`,
-    `        if (error?.name !== 'SyntaxError') throw error;`,
+    `        if (!['SyntaxError', 'EvalError'].includes(error?.name)) throw error;`,
     `        const response = await fetch(specifier);`,
     `        if (!response.ok) throw new Error(\`Cannot load the Master CSS manifest from \${specifier} (HTTP \${response.status}).\`);`,
     `        return response.json();`,

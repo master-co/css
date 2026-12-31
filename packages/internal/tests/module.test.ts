@@ -127,7 +127,7 @@ describe('@master/css-internal module helpers', () => {
     expect(source).toContain("load(specifier, { with: { type: 'json' } })")
     expect(source).toContain(`return import(specifier, options)`)
     expect(source).toContain(`with: { type: 'json' }`)
-    expect(source).toContain(`if (error?.name !== 'SyntaxError') throw error;`)
+    expect(source).toContain(`if (!['SyntaxError', 'EvalError'].includes(error?.name)) throw error;`)
     expect(source).toContain('const response = await fetch(specifier)')
     expect(source).not.toContain('readFile')
   })
@@ -147,7 +147,10 @@ describe('@master/css-internal module helpers', () => {
     expect(fetch).not.toHaveBeenCalled()
   })
 
-  it('falls back to fetch only when import attributes fail to compile', async () => {
+  it.each([
+    ['import attributes fail to compile', new SyntaxError('Unsupported import attributes')],
+    ['a Content Security Policy forbids eval', new EvalError('Blocked by policy')]
+  ])('falls back to fetch when %s', async (_reason, failure) => {
     const NativeFunction = globalThis.Function
     const fetch = vi.fn(async () => ({
       ok: true,
@@ -158,7 +161,7 @@ describe('@master/css-internal module helpers', () => {
 })
     }))
     vi.stubGlobal('Function', vi.fn(function MockFunction(...args: string[]) {
-      if (args.at(-1)?.includes(`with: { type: 'json' }`)) throw new SyntaxError('Unsupported import attributes')
+      if (args.at(-1)?.includes(`with: { type: 'json' }`)) throw failure
       return NativeFunction(...args)
     }))
     vi.stubGlobal('fetch', fetch)
@@ -187,16 +190,16 @@ describe('@master/css-internal module helpers', () => {
     expect(fetch).not.toHaveBeenCalled()
   })
 
-  it('does not fetch for non-syntax loader construction errors', async () => {
+  it('does not fetch for other loader construction errors', async () => {
     const fetch = vi.fn()
     vi.stubGlobal('Function', vi.fn(function MockFunction() {
-      throw new EvalError('Blocked by policy')
+      throw new TypeError('Broken realm')
     }))
     vi.stubGlobal('fetch', fetch)
 
     await expect(importGeneratedModule(
       toBrowserManifestFacadeModule(JSON.stringify(dataManifestURL))
-    )).rejects.toThrow('Blocked by policy')
+    )).rejects.toThrow('Broken realm')
 
     expect(fetch).not.toHaveBeenCalled()
   })
