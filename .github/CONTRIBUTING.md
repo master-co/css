@@ -2,6 +2,9 @@
 
 For usage questions, ideas, and bug-report routing, see the [support guide](./SUPPORT.md).
 
+Found a vulnerability? Report it privately, as the [security policy](./SECURITY.md) says, and not in an issue or a
+pull request.
+
 ```bash
 bun install --frozen-lockfile
 ```
@@ -19,6 +22,10 @@ cd packages/css
 ```bash
 bun run test --watch
 ```
+
+A change in behavior comes with an automated test that fails without it, and so does a bug fix. Code that reads
+class names, stylesheets or HTML also gets input that is malformed, hostile and very long:
+[`packages/server/tests/fuzz.test.ts`](../packages/server/tests/fuzz.test.ts) shows how to generate it.
 
 ### Contributing your test cases
 Taking the CSS project as an example, create a focused `*.test.ts` file under `packages/css/tests` for unit testing:

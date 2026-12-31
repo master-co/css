@@ -24,6 +24,11 @@ bugs, documentation errors, and specific implementation requests. Link a related
 discussion instead of opening duplicate support requests. See
 [Releases](https://github.com/master-co/css/releases) for version changes.
 
+## Vulnerabilities
+
+Do not open an issue or a discussion for a vulnerability. Report it privately, as the
+[security policy](./SECURITY.md) says.
+
 ## Discord
 
 [Discord](https://discord.com/invite/sZNKpAAAw6) remains a secondary community space
@@ -39,4 +44,5 @@ All channels follow the [Code of Conduct](./CODE_OF_CONDUCT.md).
 可使用中文或英文。提問時附上 Master CSS 版本、框架、渲染模式、預期結果與實際結果，
 並盡可能提供最小重現範例。可重現的錯誤請到
 [Issues](https://github.com/master-co/css/issues/new/choose) 回報。
+安全漏洞請勿公開張貼，請依[安全政策](./SECURITY.md)私下回報。
 Discord 保留既有交流，作為次要社群空間；維護者不承諾即時回覆。

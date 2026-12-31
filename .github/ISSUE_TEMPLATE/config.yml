@@ -6,3 +6,6 @@ contact_links:
   - name: Questions & Discussions
     url: https://github.com/master-co/css/discussions
     about: Ask usage questions and discuss ideas here. English and Chinese are welcome.
+  - name: Report a vulnerability
+    url: https://github.com/master-co/css/security/policy
+    about: Report security problems privately. Please do not open a public issue.
